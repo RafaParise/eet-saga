@@ -113,7 +113,7 @@ O melhor desses jogos está nos detalhes. Esta página reúne, por assunto, tudo
 | **O que ficou para trás no Black Pits** | Perdido | À venda no BG1 e no BG2 | 720 | P28 ✅ |
 | **Arsenal no começo do Black Pits** | Começo com quase nada | Um de cada no chão, com arma para toda perícia, nos dois Black Pits | 730 1240 | P7 ✅ P173 🧪 |
 | **Dos Nomes Proibidos** | "Tanar'ri" e "baatezu" aparecem sem explicação, herança do corte de "demônio" e "diabo" nos livros de 1989 | Um livro à venda em cinco jogos conta essa história | 930 | P63 ✅ |
-| **Item que gruda** | O Escudo Grande da Deirdre não sai mais do inventário | Conserto pronto, em prova | 1260 | P196 🔨 |
+| **Item que gruda** | O Escudo Grande da Deirdre não sai mais do inventário | Nada mais fica preso, invisível ou inexistente na mochila | 1260 | P196 🔨 |
 | **Bolsas cheias** | Uma bolsa com centenas de itens demora a abrir e trava ao rolar | Em medição, para abrir na hora | em trabalho | P197 🔨 |
 | **Limpeza final** | Restos e repetições que só confundem | Aproveitar o que faz sentido e tirar do caminho o que está quebrado | na fila | P195 📋 |
 
@@ -246,8 +246,3 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 
 Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 ✅, testes sem ninguém por perto P75 ✅, toda queda investigada P24 ✅, nenhum pedido esquecido P135 ✅, organização, espaço e custo P45 ✅ P73 ✅ P74 ✅ P136 ✅ P137 ✅ P160 🔨.
 
-## Chegaram agora
-
-Ainda sem lugar nas seções acima.
-
-- Componente 1260: Nada mais fica preso, invisível ou inexistente na mochila
