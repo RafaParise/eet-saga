@@ -5,7 +5,7 @@ Um lado e o registro de cada mod: que arquivos o componente mudou ou criou. O ou
 abriu um arquivo dele. Arquivo que toda prova abre (tabelas e listas gerais, menu) nao distingue nada: componente que so tem desses sai como GERAL, e precisa de motivo escrito.
 Abrir nao e conferir: o resultado certo e da prova (saida 0 no placar); aqui se diz quais provas valem para ele.
 Preparar: gcc -O2 -shared -fPIC -o ~/.cache/eet-p168/abriu.so ferramentas/abriu.c -ldl
-Medir:    LD_PRELOAD=~/.cache/eet-p168/abriu.so UVABRIU=PASTA/NOME-DA-PROVA <a prova>      (a pasta tem de existir)
+Medir:    UVABRIU_SO=~/.cache/eet-p168/abriu.so UVABRIU=PASTA/NOME-DA-PROVA <a prova>      (a pasta tem de existir)
 Uso: python3 cobertura_componentes.py JOGO --abertos PASTA [--placar ~/.cache/eet-final] [--motivos docs/componentes-motivos.json] [--md SAIDA] [--conferir]
   --conferir: saida 1 se houver componente sem prova certa e sem motivo. Motivo: {"MOD:NUMERO": "por que"} ou {"MOD:*": "..."}
 """

@@ -19,3 +19,37 @@ def test_preparo_liga_variavel_de_area_e_a_morte():
 def test_diz_por_que_nao_da():
     assert "LOCALS" in g.preparo(gat(["global(a,LOCALS,1)"]), "ar0100")[1]
     assert g.preparo(gat(["global(a,GLOBAL,1)", "global(a,GLOBAL,2)"]), "ar0100")[1].startswith("IMPOSSIVEL")
+
+
+NADA = '0 0 0 0 0 0 0 0 0 0 0 0 ""OB\n'
+ACAO = 'AC\n120OB\n' + NADA + 'OB\n' + NADA + 'OB\n' + NADA + '0 0 0 0 0"cena%d" "" AC\n'
+
+
+def roteiro(n):
+    bloco = 'CR\nCO\nTR\n16399 %d 0 0 0 "AR0100X" "" OB\n' + NADA + 'TR\nCO\nRS\nRE\n100' + ACAO + 'RE\nRE\n50' + ACAO + 'RE\nRS\nCR\n'
+    return ("SC\n" + "".join(bloco % (i, i, i) for i in range(n)) + "SC\n").encode()
+
+
+def test_marca_so_o_bloco_pedido_em_cada_resposta_e_nao_muda_o_resto():
+    import historia_intacta as h
+    antes, depois = h.bcs(roteiro(3)), h.bcs(g.marcar(roteiro(3), {1: 42}))
+    assert len(depois) == 3 and depois[0] == antes[0] and depois[2] == antes[2] and depois[1][0] == antes[1][0]
+    for (peso, a), (peso2, d) in zip(antes[1][1], depois[1][1]):
+        assert peso == peso2 and d[1:] == a and d[0].startswith("30OB") and '"GLOBALUVG42"' in d[0]
+
+
+def test_bloco_que_nao_existe_e_erro():
+    import pytest
+    with pytest.raises(AssertionError):
+        g.marcar(roteiro(2), {5: 1})
+
+
+def test_o_que_acaba_o_jogo_vai_sozinho_e_ninguem_se_perde():
+    da = [{"id": i, "faz": [("endcredits", "")] if i == 3 else [("startcutscene", "x")]} for i in range(8)]
+    z = g.dividir(da, 3)
+    assert [[x["id"] for x in q] for q in z] == [[0, 1, 2], [4, 5, 6], [7], [3]]
+
+
+def test_le_a_marca_do_log(tmp_path):
+    (tmp_path / "jogo.log").write_text("INFO: LUA: UVREF gat 4 1\nINFO: LUA: UVREF gat 5 0\nINFO: LUA: UVREF gat 6 nil\n")
+    assert g.ler_marcas(tmp_path) == {4: True, 5: False, 6: False}

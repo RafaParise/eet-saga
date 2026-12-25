@@ -1,24 +1,36 @@
 #!/usr/bin/env python3
-"""provar_gatilhos_area.py - P169, numa COPIA: vai a cada area, liga as variaveis que o gatilho de historia espera e ve se ELE dispara (o roteiro e o do jogo, sem mudar nada)
+"""provar_gatilhos_area.py - P169, numa COPIA: vai a cada area, liga as variaveis que o gatilho de historia espera e ve se ELE dispara
 
 Entram os gatilhos que `gatilhos_chefes.py` acha em roteiro de area e que so dependem de variavel e de morte (a morte entra pela variavel que o motor liga quando alguem morre, SPRITE_IS_DEAD).
-Disparou = a variavel que a resposta do bloco muda ficou com o valor dela, ou a cena comecou (o jogo tira a barra lateral da tela).
+Na copia, cada um desses blocos ganha UMA acao a mais no comeco da resposta: ligar a variavel UVG<numero>, so dele. Condicao, ordem dos blocos e o resto da resposta ficam como no jogo.
+Disparou = a variavel dele ligou (lida em jogo e no save do fim). Os roteiros voltam ao que eram no fim, mesmo com erro.
 Quem nao dispara na partida de varios e repetido SOZINHO: outro gatilho da mesma area pode ter levado a equipe embora.
-Uso: python3 provar_gatilhos_area.py COPIA DESTINO [--so AR2300,ID1100] --plano    --plano: so le, diz o que da para disparar e o que nao da, com o motivo
+Uso: python3 provar_gatilhos_area.py COPIA DESTINO [--so AR2300,ID1100] [--por-partida 9]    (~4 min por partida; quem ja tem resultado em DESTINO/resultado.json nao repete)
+     python3 provar_gatilhos_area.py COPIA --plano    so le: diz o que da para disparar e o que nao da, com o motivo
 Saida 0 = todos os que dao dispararam; 1 = algum nao disparou nem sozinho, ou condicao impossivel; 2 = sem prova
 """
 import argparse
 import collections
 import json
+import os
 import re
+import struct
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatilhos_chefes as gc  # noqa: E402
 import historia_intacta as h  # noqa: E402
+import prova_rapida as p  # noqa: E402
+import provar_cancoes as can  # noqa: E402
+import provar_estresse_recrutas as pe  # noqa: E402
+import provar_volta as v  # noqa: E402
 
 LONGE = 2 ** 30
+E = p.r.eval_
+NADA = '0 0 0 0 0 0 0 0 0 0 0 0 ""OB\n'
+BLOCO = re.compile(rb"CR\s+CO\s.*?CO\s+RS\s.*?RS\s+CR", re.S)  # o mesmo molde do historia_intacta.bcs: a conta dos blocos tem de bater
+FIM_DE_JOGO = {"endcredits", "movetocampaign"}
 # (nome do gatilho) -> valores que o fazem verdadeiro e falso, dado o numero do roteiro
 SERVE = {"global": lambda v, n: v == n, "globalgt": lambda v, n: v > n, "globallt": lambda v, n: v < n,
          "globaltimerexpired": lambda v, n: 0 < v < 100, "globaltimernotexpired": lambda v, n: v >= LONGE}
@@ -79,12 +91,124 @@ def planejar(l, gat, dono):
     return out
 
 
+def marcar(bcs, quais):
+    """o roteiro com `SetGlobal("UVG<n>","GLOBAL",1)` na frente de cada resposta dos blocos de {bloco: n}"""
+    pos = -1
+
+    def troca(m):
+        nonlocal pos
+        pos += 1
+        if pos not in quais:
+            return m[0]
+        acao = f'AC\n30OB\n{NADA}OB\n{NADA}OB\n{NADA}1 0 0 0 0"GLOBALUVG{quais[pos]}" "" AC\n'.encode()
+        novo, n = re.subn(rb"(?m)^(RE\r?\n\d+)(?=AC)", lambda r: r[1] + acao, m[0])
+        assert n, f"bloco {pos} sem resposta"
+        return novo
+    novo = BLOCO.sub(troca, bcs)
+    assert not set(quais) - set(range(pos + 1)), f"bloco que nao existe: {sorted(quais)}, ha {pos + 1}"
+    return novo
+
+
+def fases(lote):
+    """lote = [gatilho com "n"]. Cada um: ir a area, por as variaveis, dar tempo ao roteiro e ler a marca"""
+    out = []
+    for x in lote:
+        a = x["area"].upper()
+        poe = " ".join(E(f'SetGlobal("{k}","{onde}",{val})') for (k, onde), val in x["prep"].items())
+        out += [(9000, f"{E('EndCutSceneMode()')} uvC:MoveToArea('{a}')"), (6000, poe), (300, f"uvLog('gat {x['n']} ' .. tostring(uvC:GetGlobal('UVG{x['n']}','GLOBAL')))")]
+    return [(ms, "uvSolta() " + y) for ms, y in out] + [(1500, E("EndCutSceneMode()")), (5000, E(f'SetGlobal("{pe.MARCA}","GLOBAL",1)') + " " + E("SaveGame(1)")), (300, "uvLog('fim')")]
+
+
+def passos(lote):
+    return "".join(f"log:UVREF.gat.{x['n']}[^0-9] " * 3 for x in lote) + "log:UVREF.fim saves:s,1"
+
+
+def ler_marcas(pasta):
+    """{n: disparou} do que a partida chegou a ler; o save do fim confirma, e pega a cena que ainda corria na hora da leitura"""
+    out = {}
+    for x in pe.linhas_de(pasta):
+        if m := re.match(r"gat (\d+) (\S+)", x):
+            out[int(m[1])] = out.get(int(m[1]), False) or m[2] in ("1", "1.0")
+    s = pe.do_bloco(pasta / "s", 1)
+    if s:
+        g = v.gam_de(s).read_bytes()
+        o, n = struct.unpack_from("<II", g, 0x38)
+        for i in range(n):
+            r = g[o + 84 * i:o + 84 * i + 84]
+            if (m := re.match(rb"(?i)UVG(\d+)\0", r)) and struct.unpack_from("<i", r, 0x28)[0] and int(m[1]) in out:
+                out[int(m[1])] = True
+    return out
+
+
+def dividir(da, quantos):
+    """lotes de ate `quantos`, sem separar a area a toa; o que acaba o jogo vai sozinho"""
+    lotes, solto = [], [x for x in da if any(n in FIM_DE_JOGO for n, _ in x["faz"])]
+    for x in da:
+        if x in solto:
+            continue
+        if not lotes or len(lotes[-1]) >= quantos:
+            lotes.append([])
+        lotes[-1].append(x)
+    return lotes + [[x] for x in solto]
+
+
+def disparar(l, copia, destino, da, base, por_partida):
+    """{id: "disparou" | "nao disparou" | "sem prova"}; grava a cada partida em destino/resultado.json, para a rodada interrompida continuar"""
+    guarda = destino / "resultado.json"
+    destino.mkdir(parents=True, exist_ok=True)
+    feito = json.loads(guarda.read_text(encoding="utf-8")) if guarda.exists() else {}
+    for n, x in enumerate(da):
+        x["n"] = n
+    por_rot = collections.defaultdict(dict)
+    for x in da:
+        rot, b = x["id"].split("#")
+        por_rot[rot][int(b)] = x["n"]
+
+    def por(arq, dados):
+        tmp = arq.with_name(arq.name + ".uv")
+        tmp.write_bytes(dados)
+        os.replace(tmp, arq)  # arquivo novo: a copia pode dividir o disco com o jogo
+
+    def joga(lote, nome):
+        antes = {}
+        try:
+            for rot in {x["id"].split("#")[0] for x in lote}:
+                arq = l.over.get(f"{rot}.bcs") or copia / "override" / f"{rot}.bcs"
+                antes[arq] = arq.read_bytes() if arq.exists() else None
+                por(arq, marcar(l.ler(rot, "bcs"), por_rot[rot]))
+            try:
+                r = p.rodar(copia, destino, {nome: fases(lote)}, {nome: passos(lote)}, base=base, ganchos=pe.GANCHOS, juntos=1, extra=pe.AJUDA)
+                erros = [y for y in r[nome] if y.startswith("ERRO")]
+            except p.subprocess.TimeoutExpired:
+                erros = ["passou do prazo da partida"]
+        finally:
+            for arq, d in antes.items():
+                por(arq, d) if d is not None else arq.unlink(missing_ok=True)
+        m = ler_marcas(destino / nome)
+        print(f"{nome}: {sum(m.values())} de {len(lote)} dispararam, {len(lote) - len(m)} sem leitura" + "".join(f"; {y[:120]}" for y in erros), flush=True)
+        return m
+
+    falta = [x for x in da if feito.get(x["id"]) not in ("disparou", "nao disparou")]
+    lotes = dividir(falta, por_partida)
+    for i, lote in enumerate(lotes):
+        m = joga(lote, f"lote{i}")
+        feito |= {x["id"]: "disparou" for x in lote if m.get(x["n"])}
+        guarda.write_text(json.dumps(feito, indent=1), encoding="utf-8")
+    for x in [x for x in falta if feito.get(x["id"]) != "disparou"]:
+        m = joga([x], f"so-{x['id'].replace('#', '-')}")
+        feito[x["id"]] = "sem prova" if x["n"] not in m else "disparou" if m[x["n"]] else "nao disparou"
+        guarda.write_text(json.dumps(feito, indent=1), encoding="utf-8")
+    return feito
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("copia", type=Path)
     a.add_argument("destino", type=Path, nargs="?")
     a.add_argument("--so", type=lambda s: s.lower().split(","))
     a.add_argument("--plano", action="store_true")
+    a.add_argument("--por-partida", type=int, default=9)
+    a.add_argument("--base", type=Path, default=can.BASE)
     a = a.parse_args(argv)
     l, gat, _, _, _, dono, _, usa = gc.levantar(a.copia)
     gc.dar_jogo(gat, dono, usa, {}, {})
@@ -98,8 +222,16 @@ def main(argv=None):
             print("  ", x["id"], x["motivo"], x["faz"])
     if a.plano:
         return 0
-    print("SEM PROVA: o disparo em jogo ainda nao foi escrito; por enquanto so --plano")
-    return 2
+    if not a.destino or not a.copia.resolve().name.startswith("_prova"):
+        sys.exit("falta o DESTINO, ou a pasta nao e uma copia _prova-*")
+    feito = disparar(l, a.copia.resolve(), a.destino, da, a.base, a.por_partida)
+    c = collections.Counter(feito.get(x["id"], "sem prova") for x in da)
+    for x in da:
+        if feito.get(x["id"]) != "disparou":
+            print(f"  {x['id']} ({x['jogo']}): {feito.get(x['id'], 'sem prova')}; faz {x['faz']}, com {x['prep']}")
+    impossivel = sum(x["motivo"].startswith("IMPOSSIVEL") for x in plano)
+    print(f"{len(da)} gatilhos: {dict(c)}; {impossivel} com condicao impossivel")
+    return 1 if c["nao disparou"] or impossivel else 2 if c["sem prova"] else 0
 
 
 if __name__ == "__main__":

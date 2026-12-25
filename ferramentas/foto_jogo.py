@@ -41,6 +41,8 @@ PERFIL = ".local/share/Baldur's Gate - Enhanced Edition Trilogy"
 
 
 # pelo registro do jogo, nao pelo relogio: com a maquina cheia a espera fixa clicava antes de o menu existir (23/12)
+# P168: o gamescope apaga o LD_PRELOAD; quem quer anotar o que o jogo abre passa a biblioteca em UVABRIU_SO (e a pasta em UVABRIU). Sem a variavel, nada muda
+ANOTA = '${UVABRIU_SO:+env LD_PRELOAD="$UVABRIU_SO"} '
 MENU = "log:Trilogy.v2 log:Trilogy.v2 log:Trilogy.v2 espera:6 tecla:Escape log:loaded.font.NORMAL espera:4 tecla:Escape espera:5"
 # 4 s entre "Um jogador" e "Novo jogo": com 2 s, em 25/12, quatro campanhas pararam nesse menu com a maquina cheia
 CRIAR = "clique:390,315 espera:4 clique:390,315 espera:4 clique:CHARGEN/IMPORT_BUTTON espera:1.5 clique:640,435 espera:2"  # ate a lista de importar
@@ -224,7 +226,7 @@ def main(argv=None):
         if a.perfil:
             shutil.copytree(a.perfil, perfil, dirs_exist_ok=True)
         fim = Path(casa) / "fim"  # o gamescope as vezes nao fecha quando o jogo morre cedo: o roteiro avisa por arquivo
-        dentro = f"trap 'echo $? >{shlex.quote(str(fim))}' EXIT\ncd {shlex.quote(str(jogo))}\n./BaldursGateII >{shlex.quote(str(destino / 'jogo.log'))} 2>&1 & J=$!\n" \
+        dentro = f"trap 'echo $? >{shlex.quote(str(fim))}' EXIT\ncd {shlex.quote(str(jogo))}\n{ANOTA}./BaldursGateII >{shlex.quote(str(destino / 'jogo.log'))} 2>&1 & J=$!\n" \
                  f"{corpo}\nkill -0 $J 2>/dev/null; V=$?\nkill -9 $J 2>/dev/null\nexit $V"
         guiao = Path(casa) / "roteiro.sh"  # em arquivo: um argumento passa de 128 KB numa partida de 1 h e o sistema recusa (E2BIG)
         guiao.write_text(dentro, encoding="utf-8")

@@ -18,7 +18,7 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [COMPONENTES.md](COMPONENTES.md) | Os 78 componentes, um a um |
 
-Em números: 316 programas em Python e 764 testes automáticos.
+Em números: 316 programas em Python e 768 testes automáticos.
 
 ## Como o trabalho é conferido
 

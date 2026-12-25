@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P169: disparo dos gatilhos de área por marca na copia
 - P171: a prova aponta so o defeito real (save gravado antes da abertura do BG1); prazos fora da comparação
 - P19 reaberto: detector de ingles frase a frase, 210 textos traduzidos (falta instalar); P171: a prova insiste até o save nascer; P195 a P198 registrados
 - P122: figura do inventário cabe nos 128x160 do motor e alabarda cresce na mão; foto_jogo percebe o jogo que caiu

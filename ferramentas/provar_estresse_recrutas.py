@@ -4,6 +4,8 @@
 Uma partida por jogo (BG1, Dragonspear, BG2, Trono de Bhaal, IWD1 e IWD2), dez recrutaveis em cada; as seis juntas passam por todos. As pessoas sao as DE VERDADE do save (MoveGlobal
 traz quem ja mora nele; so quem nasce depois e criado). As ordens: entrar com vaga; entrar com a equipe cheia (o jogo abre "Remover membros" e sai um sorteado, as vezes o proprio que
 chegou); dois de uma vez; sair; entrar e sair no mesmo instante; trocar os retratos de lugar. Grava a cada bloco e, no meio, recarrega e segue.
+Cada ordem so sai com a janela "Remover membros" fechada e a conversa acabada, e so para quem ela serve (chamar quem esta fora, dispensar quem esta dentro), como no jogo de gente:
+em 25/12 a ordem dada por cima da conversa de quem acabava de sair pos a mesma pessoa duas vezes na fila de espera do motor (CInfGame+0x6670, que nao confere) e derrubou o jogo.
 Confere pelo NOME INTERNO da ficha (0x280), nunca pela posicao: em cada save cada pessoa existe o mesmo numero de vezes que na chegada (equipe + fora dela + areas gravadas), ninguem com mais
 de um lugar na equipe, no maximo seis, quem entrou por ultimo esta dentro, quem saiu por ultimo esta fora, e a ficha de quem foi mexido (classe, kit, nivel, atributos, itens) e a de antes.
 Uso: python3 ferramentas/provar_estresse_recrutas.py COPIA DESTINO [--semente 166] [--jogos bg1,iwd2] [--juntos 1] [--so-comparar]   (~4 min por jogo)
@@ -62,9 +64,36 @@ function uvPega(vaga)
     uvLog('tirou ' .. uvN .. '.' .. n .. ' ' .. tostring(worldScreen:GetPickPartyPortrait(i)))
     worldScreen:OnPickPartyPortraitButtonClick(i)
     worldScreen:RemoveCharacterFromParty()
+    uvTirou = Infinity_GetClockTicks()
     n = n + 1
   end
   if Infinity_IsMenuOnStack('WORLD_PICKPARTY') then worldScreen:OnPickPartyDoneButtonClick() end
+end
+uvPresas, uvTirou = 0, 0
+function uvPreso(vaga)  -- true = ainda nao: a fase volta para a vez dela
+  local janela = Infinity_IsMenuOnStack('WORLD_PICKPARTY')
+  if janela or Infinity_IsMenuOnStack('WORLD_DIALOG') or game:GetCharacterOverflowCount() > 0
+    or (uvTirou > uvDito and Infinity_GetClockTicks() - uvTirou < 3500) then  -- quem saiu pela janela ainda vem perguntar se e isso mesmo, e "fique" poe ele de volta na fila
+    uvPresas = uvPresas + 1
+    if uvPresas <= 80 then
+      if janela and uvPresas % 5 == 0 then uvPega(vaga) end
+      uvN, uvQ = uvN - 1, Infinity_GetClockTicks() + 300
+      return true
+    end
+    uvLog('PRESO janela ' .. tostring(janela) .. ' a mais ' .. tostring(game:GetCharacterOverflowCount()))
+  end
+  uvPresas = 0
+  return false
+end
+function uvDentro(nome, retratos)  -- a tabela do motor tem so quem esta na equipe; o nome interno ela nao da, o retrato sim
+  for _, c in pairs(characters or {}) do
+    local r = string.lower(string.sub(tostring(c.portrait), 1, 8))
+    for _, x in ipairs(retratos) do if x == r then return true end end
+  end
+  return false
+end
+function uvOrdem(quer, nome, retratos, f)
+  if uvDentro(nome, retratos) == quer then uvLog('dispensada ' .. (quer and 'entra ' or 'sai ') .. nome) else f() end
 end
 """
 
@@ -122,13 +151,21 @@ def lugares(l, area, quantos):
     return pl.escolher(busca, a, quantos, perto)[0]
 
 
-def fases(area, postos, gente, blocos, no_save, pedra, calma=1):
+def retratos_de(cre):
+    """os dois retratos da ficha, como o motor os mostra (8 letras)"""
+    return sorted({res(cre[a:a + 8]).lower() for a in (0x34, 0x3C)} - {"", "none"})
+
+
+def fases(area, postos, gente, blocos, no_save, pedra, retratos, calma=1):
     """calma: quantas vezes mais devagar entre chegar e tirar (1 = no limite do motor; 3 = ritmo de gente). gente = {nome: ficha a criar}; no_save = nomes que o save ja traz; pedra = os que nascem petrificados"""
     um = lambda q, a: E(f'ActionOverride("{q}",{a})')  # noqa: E731
     salva = E("SaveGame(1)")
     x0, y0 = postos[0]
     onde = {q: postos[1 + i] for i, q in enumerate(gente)}
     chama = lambda q: E(f'MoveGlobal("{area}","{q}",[{onde[q][0]}.{onde[q][1]}])')  # noqa: E731
+    lista = lambda q: "{" + ",".join(f"'{x}'" for x in retratos[q]) + "}"  # noqa: E731
+    so_se = lambda q, quer, x: f"uvOrdem({quer}, '{q}', {lista(q)}, function() {x} end)"  # noqa: E731
+    calmo = lambda vaga, x: f"if uvPreso({vaga}) then return end " + x  # noqa: E731
     out = [(12000, f"uvA('SetGlobal(\"UVP166\",\"GLOBAL\",1)') uvC:MoveToArea('{area}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x0}.{y0}]))"))]
     for q, arq in gente.items():
         out.append((400, chama(q) if q in no_save else f"C:CreateCreature('{arq}') " + um(q, f"JumpToPoint([{onde[q][0]}.{onde[q][1]}])")))
@@ -137,15 +174,15 @@ def fases(area, postos, gente, blocos, no_save, pedra, calma=1):
     for b, bloco in enumerate(blocos):
         for o, quem, vaga in bloco:
             if o == "retratos":
-                out.append((600, f"if characters then worldScreen:SwapPortraits({1 + vaga % 5}, {1 + vaga // 5 % 5}) end"))
+                out.append((600, calmo(vaga, f"if characters then worldScreen:SwapPortraits({1 + vaga % 5}, {1 + vaga // 5 % 5}) end")))
                 continue
             if o == "sai":
-                out.append((1200, um(quem[0], "LeaveParty()")))
+                out.append((1200, calmo(vaga, so_se(quem[0], "false", um(quem[0], "LeaveParty()")))))
                 continue
-            out.append((400, " ".join(chama(q) for q in quem)))  # quem foi dispensado pode ter ido para a estalagem dele
-            out.append((1200 * calma, " ".join(um(q, "JoinParty()") + (" " + um(q, "LeaveParty()") if o == "vaivem" else "") for q in quem)))
+            out.append((400, calmo(vaga, " ".join(so_se(q, "true", chama(q)) for q in quem))))  # quem foi dispensado pode ter ido para a estalagem dele
+            out.append((1200 * calma, calmo(vaga, " ".join(so_se(q, "true", um(q, "JoinParty()") + (" " + um(q, "LeaveParty()") if o == "vaivem" else "")) for q in quem))))
             out.append((1300 * calma, f"uvPega({vaga})"))
-        out += [(1500, "uvPega(1)"), (4500, E(f'SetGlobal("{MARCA}","GLOBAL",{b + 1})') + " " + salva), (300, f"uvLog('bloco{b}')")]
+        out += [(1500, "uvPega(1)"), (4500, calmo(1, E(f'SetGlobal("{MARCA}","GLOBAL",{b + 1})') + " " + salva)), (300, f"uvLog('bloco{b}')")]
         if b == 1:  # o 3o save rapido da partida
             out += [(1000, E('SetGlobal("UVSUJO","GLOBAL",1)')), (14000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-3')"), (300, "uvLog('recarregou')")]
     return [(ms, "uvSolta() " + x) for ms, x in out] + [(500, "uvLog('fim')")]
@@ -281,7 +318,7 @@ def main(argv=None):
     if not a.so_comparar:
         casos = {}
         for j in a.jogos:
-            casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), {q: fichas[q] for q in grupos[j]}, planos[j][:a.ate], no_save, pedra, a.calma)
+            casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), {q: fichas[q] for q in grupos[j]}, planos[j][:a.ate], no_save, pedra, {q: retratos_de(l.ler(fichas[q], "cre")) for q in grupos[j]}, a.calma)
         r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=a.base, ganchos=GANCHOS, juntos=a.juntos, extra=AJUDA)
         for j, z in r.items():
             print(*(f"{j}: {x}" for x in z if x.startswith("ERRO")), sep="\n", end="\n" if any(x.startswith("ERRO") for x in z) else "")
@@ -300,6 +337,7 @@ def main(argv=None):
               + (f"{len(z)} problema(s)" if z else "certo"))
         print(*(f"  {x}" for x in z), sep="\n", end="\n" if z else "")
         ruim += len(z)
+        print(f"  {sum(x.startswith('dispensada ') for x in linhas)} ordens nao serviam a quem estava, {sum(x.startswith('PRESO') for x in linhas)} dadas com a janela presa")
         if any(s["sujo"] for s in saves[3:]) or "recarregou" not in linhas:
             print(f"{j}: SEM PROVA, a recarga nao aconteceu")
             falta += 1
