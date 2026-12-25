@@ -95,3 +95,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1210 | A gravação por intervalo espera a abertura da campanha acabar |
 | 1230 | O pergaminho de Encontrar Familiar à venda em toda loja que tem pergaminhos |
 | 1240 | Black Pits 1 e 2: o monte de equipamento do começo, com arma para toda perícia |
+| 1260 | Nada mais fica preso, invisível ou inexistente na mochila |

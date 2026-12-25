@@ -6,13 +6,14 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 106 |
 | Provado em cópia | 12 |
-| Em andamento | 35 |
-| Na fila | 18 |
+| Em andamento | 37 |
+| Na fila | 16 |
 | Aguarda decisão | 2 |
-| Fora do escopo | 25 |
+| Guardado para a versão 2 | 24 |
+| Encerrado | 1 |
 | **Total** | **198** |
 
-## Concluído (106)
+## ✅ Concluído (106)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -110,7 +111,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P140 | Revisar todas as combinações de classe dupla e multiclasse, com kits e raças, novas e antigas | Na versão final: programa que gera 100% das combinações permitidas e sai 0: troca, período adormecido, volta, perícias, magias, vida, TAC0 e HLA certos; amostra de cada família jogada, com save antes e depois |
 | P141 | Revisar a progressão de todas as classes nível a nível: ao subir costumam aparecer coisas quebradas e cálculos errados | Na versão final: programa que percorre cada classe, kit e combinação do nível 1 ao máximo e sai 0 para vida, TAC0, salvaguardas, perícias, magias por nível, poderes ganhos, XP e HLA contra as tabelas; subida real em jogo de cada classe, com o save conferido em cada nível de marco |
 | P146 | Revisar o mago desvairado e todos os efeitos da magia desvairada (cores feias, mudança de sexo e todas as outras possibilidades), que podem quebrar o jogo | Na versão final: 100% das linhas da tabela de surto forçadas em jogo, uma a uma, com save antes, durante e depois: nada trava, cor, sexo, corpo e ficha voltam ou mudam como o texto diz, e a aparência escolhida na janela sobrevive; docs com cada linha e o resultado |
-| P149 | Criaturas do Icewind Dale 1 com os números do jogo original, no lugar do rebalanceamento do mod (fala do Rafael à sessão do univo-core, 24/12 22h: 'voltar ao original por favor') | Na versão final: criaturas_originais.py --conferir e itens_do_iwd.py --com-monstros --conferir saem 0, e lutas em jogo contra um fraco, um médio e o Belhifet com o save conferido |
+| P149 | Criaturas do Icewind Dale 1 com os números do jogo original, no lugar do rebalanceamento do mod | Na versão final: criaturas_originais.py --conferir e itens_do_iwd.py --com-monstros --conferir saem 0, e lutas em jogo contra um fraco, um médio e o Belhifet com o save conferido |
 | P151 | Estalagem: quem tem missão no lugar fica enquanto ela durar e DEPOIS vai para a estalagem | Na versão final: docs com cada recrutável que tem missão, quando ela acaba e o que o leva à estalagem, inclusive missão resolvida sem recrutar (ex.: Dynaheir libertada e recusada); programa em 0 para quem fica de fora; um deles visto na estalagem com foto |
 | P155 | Feitiços ocultos ou inacessíveis (Escuridão, Transformação Drow e TODOS os outros) viram opção de escolha na criação e na subida de nível | Na versão final: docs com todo feitiço do jogo que não se alcança hoje (HIDESPL, sem pergaminho, fora da lista da classe, só de criatura), cada um liberado ou com motivo (ex.: peça interna de outro feitiço); programa em 0; Escuridão e Transformação Drow escolhidas e lançadas com foto |
 | P156 | Pergaminho para cada feitiço que estava oculto ou inacessível | Na versão final: todo feitiço arcano liberado tem pergaminho com nome, ícone e preço, à venda ou achado em cada jogo da saga; programa em 0; um comprado, aprendido e lançado com foto |
@@ -123,7 +124,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P167 | Teste de estresse: milhares de poções e itens ao mesmo tempo | Na versão final: prova com milhares de itens e poções usados, guardados e largados; ficha, peso, pilhas e save certos no fim; saída 0 |
 | P170 | Icewind Dale: o gatilho do caminho certo para pegar a espada longa de paladino não dispara | Na versão final: o caminho percorrido em jogo dispara e a espada é pega, com foto; causa do defeito em docs |
 
-## Provado em cópia (12)
+## 🧪 Provado em cópia (12)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -140,7 +141,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P172 | Pergaminho de Encontrar Familiar (Encontrar Demônio Serviçal, scrl6d) à venda em todos os lugares | Na versão final: toda loja que vende e já tem pergaminho, mais a do Black Pits 1 e a do 2, tem o scrl6d no estoque; programa conta 0 sem, em todos os jogos; compra feita numa loja de cada jogo e a magia aprendida; entra na versão final por fala dele de 25/12 (não na versão 2) |
 | P173 | Começo do Black Pits com todos os tipos de arma de arremesso no chão (ou armas conforme as perícias da equipe criada), para dar para vencer sem levar dano | Na versão final: Black Pits 1 e 2: no primeiro lugar em que a equipe anda, monte com adaga, machado, martelo, lança e dardo de arremesso, funda com balas e o resto do arsenal do P7; foto do monte aberto nos dois; conferir_arsenal.py em 0 nos dois; toda perícia que a criação oferece com pelo menos uma arma no monte |
 
-## Em andamento (35)
+## 🔨 Em andamento (37)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -169,6 +170,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P148 | Auditoria final única, já pedida antes, incluindo magias, classes, duplas, progressão, personagens, transformações, magia desvairada e itens | Na versão final: um comando só roda todas as conferências dos pedidos desta fala e as de antes (P55, P107) e sai 0; relatório em docs com o que não deu para testar e o motivo |
 | P152 | Citar para ele as magias iguais do Icewind Dale 2 | Docs com a lista das magias do IWD2 que já existem na saga (mesmo nome e nome trocado), com a diferença de números de cada uma, entregue a ele |
 | P160 | Dividir o trabalho do EET entre as sessões abertas no PC, sem uma atrapalhar a outra, para acelerar | Cada sessão com a sua cópia de prova e a sua lista, resultados devolvidos e lidos aqui, defeitos achados consertados ou anotados |
+| P165 | Teste de estresse: milhares de cliques, telas e comportamento errado | Na versão final: programa que dá milhares de cliques sorteados (semente gravada) em todas as telas, sem queda nem trava, com o save abrindo no fim; saída 0 |
 | P171 | Save que o jogo grava sozinho ao começar uma campanha (ex.: Black Pits): carregar esse save tem de começar do jeito certo, com a cena de abertura e tudo no lugar, em vez de vir todo bugado | Na versão final: para CADA campanha do menu (BG1, SoD, BG2, ToB, Black Pits 1 e 2, IWD1, IWD2), programa começa um jogo novo, sai, carrega cada save que o jogo gravou sozinho no começo e compara com o jogo novo: cena de abertura vista, mesma área, mesma equipe, mesmos itens, ouro e variáveis, jogo respondendo a clique; saída 0 |
 | P174 | Levantar todos os bugs conhecidos dos jogos originais (BG1, SoD, BG2, ToB, Black Pits, IWD1, IWD2 e o motor), na internet e nos fóruns, e pôr na auditoria | Docs/BUGS-CONHECIDOS.md com cada achado com link, data, o que causa, se existe na nossa versão (medido no arquivo ou em jogo, não por suposição), conserto ou motivo de não consertar; programa bugs_conhecidos.py na auditoria única, saída 0 na versão final; lista das fontes lidas e das que não abriram |
 | P175 | Levantar todos os bugs conhecidos de CADA mod instalado, na internet, nos fóruns e nos repositórios, e pôr na auditoria | Tabela com 100% dos mods do WeiDU.log da versão final: fonte lida, relatos abertos e fechados depois da nossa versão, e cada achado com link, data, o que causa, se existe na nossa versão (medido no arquivo ou em jogo, não por suposição), conserto ou motivo de não consertar; bugs_conhecidos.py em 0 |
@@ -178,9 +180,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P181 | Feitiços que ficam inúteis na dificuldade máxima (ex.: Dormir) adaptados para funcionar, se couber dentro das regras | Na versão final, na dificuldade em que ele joga: docs com 100% dos feitiços que têm limite de nível ou dado de vida ou que a dificuldade anula, o que a dificuldade muda (medido em jogo), a regra do livro e a decisão de cada um; Dormir e os outros adaptados pegam as mesmas criaturas que pegariam na dificuldade normal, e nenhuma a mais, provado em jogo antes e depois; saída 0 |
 | P184 | Guia do lugar COMPLETO: todas as missões daquele local, feitas e por fazer, sem deixar nenhuma para trás, com as missões novas dos mods e do Unfinished Business, tudo em português | Na versão final: programa lista 100% das missões de todos os jogos e mods (títulos do diário e variáveis de missão) e diz em que lugar do guia cada uma aparece; 0 fora do guia sem motivo escrito; 0 texto em inglês no guia; em jogo, uma missão do Unfinished Business e uma de outro mod vistas por fazer e depois feitas, com foto; saída 0 |
 | P191 | Revisar as habilidades passivas, vantagens e fraquezas de TODAS as raças e sub-raças (o duergar e a cegueira são só exemplo), pelo contexto, pela história e pelas regras reais | Na versão final: docs com cada raça e sub-raça jogável e cada característica do livro (visão, resistências, imunidades, bônus, fraquezas, poderes): fonte com livro e página ou arquivo do jogo original, o que o jogo tem hoje e a decisão; programa em 0 para característica sem fonte, ou que cabe no motor e falta; efeito de cada uma medido em jogo, saída 0 |
+| P196 | Item que, posto no inventário, não pode mais ser removido por estar mal feito | Na versão final: programa em 0 para item alcançável que não se largue, mova ou tire sem ser maldito de propósito (os malditos de verdade listados com o motivo); prova em jogo de vestir, tirar e largar um exemplar de cada caso consertado |
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
 
-## Na fila (18)
+## 📋 Na fila (16)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -190,33 +193,30 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P91 | Recrutáveis e equipe criada na saga toda, sem exceção | Na versão final: um recrutável e um criado levados por todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2), provas de passagem e viagem em 0 |
 | P104 | Os melhores e mais modernos pacotes de modelos de personagens e NPC, instalados | Docs com cada pacote achado, versão, sim ou não e motivo; os sim no WeiDU.log da versão final, com foto antes e depois |
 | P109 | Itens que os jogos originais deixaram para terminar depois ou com nome estranho: terminar e organizar, sem remover nada | Na versão final: lista de cada item inacabado dos quatro jogos com nome, descrição, ícone e lugar onde se acha, ou o motivo; conferência de só acréscimo em 0 |
-| P150 | Lista da EET congelada: pedido novo vai para a versão 2; na final só conserto de defeito (fala ao univo-core, 24/12 22h36: 'pode reduzir e congelar por favor') | Memoria/VERSAO-2.md existe, e na troca da versão final nenhum item entrou no jogo sem pedido até P149 ou defeito |
+| P150 | Lista da EET congelada: pedido novo vai para a versão 2; na final só conserto de defeito | Memoria/VERSAO-2.md existe, e na troca da versão final nenhum item entrou no jogo sem pedido até P149 ou defeito |
 | P153 | Feitiços literalmente iguais, só escritos de outra forma: manter apenas um, na melhor versão | Na versão final: programa que compara EFEITO por EFEITO (não o nome) todos os feitiços que se aprendem, com 0 par igual fora dos motivos escritos; docs com cada par, qual ficou e por quê; pergaminho, loja, livro de magias e save que tinham o retirado passam a ter o que ficou; os parecidos com número diferente continuam (P93) |
 | P163 | Auditoria: efeitos sobre outros efeitos, como magia sobre resistência natural | Na versão final: programa que lança em jogo cada tipo de dano e de estado contra resistência natural, de item e de magia, somadas, e compara com a regra; saída 0 e docs com a tabela |
-| P165 | Teste de estresse: milhares de cliques, telas e comportamento errado | Na versão final: programa que dá milhares de cliques sorteados (semente gravada) em todas as telas, sem queda nem trava, com o save abrindo no fim; saída 0 |
 | P166 | Teste de estresse: as diversas possibilidades de recrutamento | Na versão final: programa que recruta, dispensa e troca os recrutáveis em ordens sorteadas, com a equipe cheia e em cada jogo, sem sumir nem duplicar ninguém; saída 0 |
 | P168 | Estressar todos os componentes: tentar quebrar o jogo de todas as formas | Na versão final: docs com cada componente instalado, a prova de estresse que passou por ele e o resultado; nenhum sem prova ou motivo |
 | P169 | Gatilhos de chefes e da saga conhecidos por falhar | Na versão final: lista de todo gatilho de chefe e de fim de capítulo dos jogos da saga, tirada dos arquivos, com os defeitos conhecidos e cada um disparado em jogo ou com motivo; saída 0 |
 | P179 | Revisar todos os feitiços e contrafeitiços, uns contra os outros: cada remoção (Dissipar, Brecha, Remover Magia, Ruptura e as demais) contra cada proteção | Na versão final: programa que lança em jogo cada contrafeitiço contra cada proteção e cada estado que ele devia tirar ou não tirar, e compara com a regra (texto do jogo, arquivo original e livro); docs com a tabela inteira, cada casa certa ou com o motivo; saída 0 |
 | P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feiticos em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
 | P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
-| P196 | Item que, posto no inventário, não pode mais ser removido por estar mal feito | Na versão final: programa em 0 para item alcançável que não se largue, mova ou tire sem ser maldito de propósito (os malditos de verdade listados com o motivo); prova em jogo de vestir, tirar e largar um exemplar de cada caso consertado |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 
-## Aguarda decisão (2)
+## 💬 Aguarda decisão (2)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P42 | A mesma versão no celular | EET abre no A12 |
 
-## Fora do escopo (25)
+## 💡 Guardado para a versão 2 (24)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
-| P44 | Travou numa cena: aparece /reta e não dá para fechar | Causa achada e a cena passa |
 | P49 | Todos os mods de personagens recrutáveis possíveis, com as missões próprias deles, em todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2) | Docs com cada mod achado, sim ou não e motivo; os sim no WeiDU.log da versão final, e um recrutado e conversando em cada jogo, com foto |
-| P78 | Instalar todos os mods de personagens que der, inclusive os adultos (fora só o que não instala, com motivo) | Cada mod do docs/ESCOLHER-PERSONAGENS.txt no WeiDU.log da versão final, ou em docs com o erro que o impediu; testar_tudo.sh passa |
+| P78 | Instalar todos os mods de personagens que der | Cada mod do docs/ESCOLHER-PERSONAGENS.txt no WeiDU.log da versão final, ou em docs com o erro que o impediu; testar_tudo.sh passa |
 | P79 | Traduzir para português todo o texto dos mods de personagens | 0 texto em inglês na versão final (corrigir_textos.py --conferir), falas dos mods incluídas |
 | P80 | Símbolo * à esquerda do nome de todo personagem que veio de mod | Conferência na versão final: todo recrutável de mod começa com *, nenhum original começa; foto em jogo |
 | P115 | Remaster dos ícones e figuras de todos os itens de todos os jogos: mesma arte, só melhorada | Na versão final: todo ícone (mochila, chão, descrição) melhorado com o mesmo desenho e as mesmas cores, comparação automática com o original sem desvio de forma, folha antes e depois olhada; os originais guardados; 0 item de fora sem motivo |
@@ -239,3 +239,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P192 | Luz e escuridão valendo para as raças: drow e outras enxergam mais longe à noite e no escuro, quem não tem infravisão sofre penalidade no escuro, e as raças sensíveis ao sol sofrem no sol | Docs com a regra do livro para cada raça e o que o motor permite; em jogo, alcance de visão e acerto medidos de dia, de noite, na masmorra e no sol, com drow, duergar, humano, elfo e as demais; inimigos seguem a mesma regra ou há o motivo escrito; saída 0 |
 | P193 | Traços da raça à vista no modelo: asas do elfo avariel, chifres do tiefling, olhos brilhantes de magia do aasimar, e o mesmo para todas as raças e sub-raças | Lista de 100% das raças e sub-raças com os traços do livro e o desenho de cada um, ou o motivo; em jogo, foto de cada uma, homem e mulher, no mapa e no inventário, com e sem elmo e armadura, em todos os movimentos |
 | P194 | Traços da classe à vista no modelo: aura de magia do dançarino das sombras; discípulo de dragão que ganha mais escamas conforme a defesa melhora e asas no nível máximo, até virar meio-dragão; e o mesmo revisto para todas as classes e kits | Lista de 100% das classes e kits: o que aparece no corpo, em que nível e a fonte, ou o motivo de nada aparecer; em jogo, foto do discípulo em cada etapa das escamas e com as asas, e da aura do dançarino; volta igual ao gravar e carregar; nenhuma regra original mudada |
+
+## ➖ Encerrado (1)
+
+| Nº | Pedido | Critério de aceite |
+|---|---|---|
+| P44 | Travou numa cena: aparece /reta e não dá para fechar | Causa achada e a cena passa |

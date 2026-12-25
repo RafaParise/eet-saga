@@ -6,6 +6,18 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 > **Situação:** em desenvolvimento, com 106 de 198 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
+## O que muda para quem joga
+
+A lista completa, assunto por assunto, com o antes e o depois, está em **[DIFERENCAS.md](DIFERENCAS.md)**. Alguns exemplos:
+
+- **Uma equipe, sete campanhas.** Itens, níveis, ouro e abates seguem do Black Pits ao Trono de Bhaal, com ida e volta ao Vale do Vento Gelado no meio.
+- **O jogo avisa antes de fechar uma porta.** Um guia mostra as missões de cada lugar, e cada ponto sem volta diz o que se perde.
+- **Nenhum companheiro some para sempre.** Quem brigava ou ia embora espera na estalagem.
+- **O que os autores deixaram pronto e esquecido volta.** Armas, livros, feitiços e cenas que existiam nos arquivos e ninguém alcançava.
+- **O texto diz a verdade.** Feitiços e itens descrevem o que de fato fazem.
+- **Os detalhes de fã.** A flecha aparece na corda do arco, a clava do ettin tem tamanho de ettin, e o ícone é igual ao que está na mão do personagem.
+- **Nada da história muda.** O que é novo se acrescenta; o que diverge tem o motivo escrito.
+
 ## O que há aqui
 
 | Pasta ou página | Conteúdo |
@@ -16,9 +28,11 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [COMPONENTES.md](COMPONENTES.md) | Os 79 componentes, um a um |
+| [DIFERENCAS.md](DIFERENCAS.md) | Tudo o que difere do original: novidades, correções, gatilhos e o que voltou |
+| [PEDIDOS.md](PEDIDOS.md) | Os 198 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 80 componentes, um a um |
 
-Em números: 316 programas em Python e 772 testes automáticos.
+Em números: 320 programas em Python e 788 testes automáticos.
 
 ## Como o trabalho é conferido
 

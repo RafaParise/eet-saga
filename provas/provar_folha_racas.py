@@ -23,6 +23,7 @@ VERDE, OGRO, PELO, AZUL = (104, 128, 60), (150, 120, 70), (140, 95, 55), (80, 11
 PELE = {5: VERDE, 6: VERDE, 7: VERDE, 8: OGRO, 9: OGRO, 13: OGRO, 10: PELO, 11: PELO, 12: PELO, 14: AZUL}
 ELMO, ARMADURA, ESCUDO, ARMA = 0, 1, 2, 9
 VAGA = {7: ELMO, 2: ARMADURA, 12: ESCUDO}
+MUNICAO, ALJAVA = {15: "AROW01", 27: "BOLT01", 18: "BULL01"}, 13  # sem ela o motor guarda o arco e a foto sai de mao vazia (25/12)
 NAO_E_CORPO = {5, 14, 31, 0, 1, 3, 4, 6, 8, 9, 10, 11, 13, 28, 32}  # flecha, bala, virote, aneis, livros, cintos, luvas...
 COMUM = re.compile(r"^(SW1H|SW2H|DAGG|AX1H|HAMM|BLUN|STAF|SPER|HALB|BOW|XBOW|SLNG|SHLD|HELM|LEAT|CHAN|PLAT|DART)\d+$")
 
@@ -116,6 +117,7 @@ def main(argv=None):
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--sexos", default="m,f")
     ap.add_argument("--grupos", type=int, help="so os N primeiros, para calibrar")
+    ap.add_argument("--tipos", type=lambda s: s.split(","), help="so estes pares de letras (ex.: BS,CB,SL)")
     ap.add_argument("--so-folha", action="store_true")
     ap.add_argument("--listar", action="store_true")
     ap.add_argument("--juntos", type=int, default=1)
@@ -125,7 +127,7 @@ def main(argv=None):
     k = K(a.copia)
     k.pega("ANIMATE", 0x3F0)
     ts = tipos(k)
-    grupos = grade(ts)[:a.grupos]
+    grupos = grade([t for t in ts if t[0] in a.tipos] if a.tipos else ts)[:a.grupos]
     if a.listar:
         print(len(ts), "tipos:", *(f"{t[0]}={t[1]}@{t[2]}" for t in ts))
         return 0
@@ -152,7 +154,8 @@ def main(argv=None):
             continue
         for f, linha in enumerate(grupos):
             for ln, (_, item, vaga) in enumerate(linha):
-                itens = [(item, vaga)] + ([("SW1H01", ARMA)] if vaga != ARMA else [])
+                bala = MUNICAO.get(struct.unpack_from("<H", k.pega(item, ITM), 0x1C)[0])
+                itens = [(item, vaga)] + ([("SW1H01", ARMA)] if vaga != ARMA else [(bala, ALJAVA)] if bala else [])
                 for c, r in enumerate(ORDEM):
                     nome = nome_de(f + n * s, ln, c)
                     postos[a.copia / f"override/{nome}.CRE"] = criatura(bytes(b), nome, ga.numero(r, s, 1), s, cor.get(r), itens)

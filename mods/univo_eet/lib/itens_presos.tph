@@ -1,0 +1,28 @@
+// itens_presos.tph - P196: o que chegava a mochila e nao se via, nao se movia ou nao existia. Confere: ferramentas/itens_presos.py JOGO sai 0.
+// Nomes do sorteio que nao existem (o motor deixa a vaga nula: tesouro que some calado): o iwd2_eet trocou BOW07, RING07 e RING09 tambem DENTRO de XBOW07, BDRING07 e BDRING09; ZZZ3BC e o ZZZ6BC do Icewind Dale
+// (que ja esta na linha); ULBOW5A.ITM levou a extensao junto; 00DART92 nao existe em nenhum dos jogos; BDSW1H11 ja faltava no Dragonspear.
+COPY_EXISTING ~rndtres.2da~ ~override~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~BDZRING07Z~ ~BDRING07~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~BDZRING09Z~ ~BDRING09~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~XZBOW07Z~ ~XBOW07~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~ULBOW5A\.ITM~ ~ULBOW5A~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~ZZZ3BC~ ~ZZZ6BC~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~00DART92~ ~Z0DART95~
+BUT_ONLY
+
+COPY_EXISTING ~rndwep.2da~ ~override~
+              ~rndequip.2da~ ~override~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~BDSW1H11~ ~SW1H08~
+BUT_ONLY IF_EXISTS
+
+// As cinco pedras da armadilha no bau do necromante (Icewind Dale 1) vinham sem icone: ocupavam a vaga sem ninguem ver. Sao olhos de lince, como a MISC17.
+ACTION_FOR_EACH uv_p IN zmisc16 zmisc17 zmisc18 zmisc19 zmisc20 BEGIN
+  COPY_EXISTING ~%uv_p%.itm~ ~override~
+    PATCH_IF BYTE_AT 0x3a = 0 BEGIN WRITE_ASCII 0x3a ~IMISC17~ #8 END
+  BUT_ONLY IF_EXISTS
+END
+
+// O escudo grande da Deirdre era a copia das criaturas: comprado, nao saia mais da mochila. Ela ja vende os outros escudos grandes.
+COPY_EXISTING ~11deird.sto~ ~override~
+  REMOVE_STORE_ITEM ~shld18~
+BUT_ONLY IF_EXISTS

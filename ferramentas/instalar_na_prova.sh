@@ -1,6 +1,7 @@
 #!/bin/bash
 # Reinstala componentes do univo_eet numa COPIA de prova (~/Jogos/_prova-*), nunca na versao final.
 # Uso: bash ferramentas/instalar_na_prova.sh ~/Jogos/_prova-fichas 650 660
+#      bash ferramentas/instalar_na_prova.sh COPIA --tirar     tira todos os do ORDEM e guarda a lista em COPIA/univo_eet/postos.txt (refazer_interface.sh)
 set -u
 tudo() {  # numa funcao o bash le o arquivo inteiro antes: editar com ele rodando nao estraga mais a copia (25/12)
 C=$(realpath "$1"); shift
@@ -10,7 +11,15 @@ W() { (cd "$C" && ./weidu univo_eet/univo_eet.tp2 --game . --noautoupdate --no-e
 posto() { grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$1 " "$C/WeiDU.log"; }
 # Cada um destes le o que o anterior JA instalou: um por chamada, nesta ordem (25/12: 975 e 980 na mesma chamada davam 21 magias a menos).
 # Pedir um refaz tambem os que vem depois dele: o --force-install deixa no lugar velho o que ja estava posto, e o 985 ficava ANTES do 977 (25/12).
-ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1200 1160"
+ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1200 1160"
+if [ "${1:-}" = --tirar ]; then
+  fora=(); lista=$(cat "$C/univo_eet/postos.txt" 2>/dev/null)
+  for n in $ORDEM; do posto $n && { fora+=(--force-uninstall "$n"); lista+=" $n"; }; done
+  echo $lista > "$C/univo_eet/postos.txt"  # antes de tirar: se cair no meio, a proxima vez ainda sabe o que repor
+  [ ${#fora[@]} -eq 0 ] || W "${fora[@]}" > ~/.cache/eet-audit/weidu-$(basename "$C")-tirar.log 2>&1
+  for n in $ORDEM; do posto $n && { echo "nao tirou o $n"; exit 1; }; done
+  echo "tirados:$lista"; exit 0
+fi
 em_ordem=(); resto=(); tirar=()
 for n in $ORDEM; do if [[ " $* " == *" $n "* ]] || { [ ${#em_ordem[@]} -gt 0 ] && posto $n; }; then em_ordem+=("$n"); posto $n && tirar+=(--force-uninstall "$n"); fi; done
 for n in "$@"; do [[ " $ORDEM " == *" $n "* ]] || resto+=("$n"); done

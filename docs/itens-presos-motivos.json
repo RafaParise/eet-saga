@@ -1,0 +1,122 @@
+[
+ {
+  "classe": "PRESO",
+  "item": "fam(cat|dus|fai|fer|imp|psd|qua|rab)\\w*|uvf\\d\\d\\d",
+  "motivo": "o familiar guardado na mochila: sai pela conversa com ele, como no original"
+ },
+ {
+  "classe": "PRESO",
+  "item": "aeriebab",
+  "motivo": "o bebê da Aerie, de história; original do BG2"
+ },
+ {
+  "classe": "PRESO",
+  "item": "baring",
+  "motivo": "só do Baeloth, original do BG1EE"
+ },
+ {
+  "classe": "PRESO",
+  "item": "misc84|wwnboo|wweboo",
+  "motivo": "o Boo do Minsc e o que o Wilson faz dele; original"
+ },
+ {
+  "classe": "PRESO",
+  "item": "misc88",
+  "motivo": "o pé de coelho da Alora, original do BG1"
+ },
+ {
+  "classe": "PRESO",
+  "item": "misc89_?",
+  "motivo": "o amuleto do Edwin, original"
+ },
+ {
+  "classe": "PRESO",
+  "item": "npring01",
+  "motivo": "o anel de sinete da Nália, original do BG2"
+ },
+ {
+  "classe": "PRESO",
+  "item": "imoenhp1",
+  "motivo": "o cinto que protege a Imoen no começo do BG2; o roteiro o tira em ar1512"
+ },
+ {
+  "classe": "PRESO",
+  "item": "ohhc\\w+|ohhexam\\d|ohhprisn",
+  "motivo": "os itens da Hexxat, original do BG2EE"
+ },
+ {
+  "classe": "PRESO",
+  "item": "ohncat",
+  "motivo": "item de missão do BG2EE, o gato que se leva ao dono: o roteiro das áreas oh6100 e oh6200 cuida dele"
+ },
+ {
+  "classe": "PRESO",
+  "item": "bprng1",
+  "motivo": "o anel de escravo do Black Pits, original"
+ },
+ {
+  "classe": "PRESO",
+  "item": "ohrwil[ct]\\d|p3-12m4",
+  "motivo": "garras de urso (Wilson e a forma de animal)"
+ },
+ {
+  "classe": "PRESO",
+  "item": "bdbelt12|bdchanca|bdfinca\\d|bdhelmca|bdshldca|bdsw1hca|potn(10|11|28|34|52)|ring05",
+  "motivo": "a Caelar e a Imoen morta do Dragonspear: a vaga da ficha é presa no original, e a história as leva embora"
+ },
+ {
+  "classe": "PRESO",
+  "item": "dw#sarr\\d|dw#ptn\\d\\d|helm15_|mage06|sarevo|sw2h05|chwraith|invulner",
+  "motivo": "o Sarevok inimigo: tem o nome de roteiro do recrutável, mas estas fichas não entram na equipe"
+ },
+ {
+  "classe": "PRESO",
+  "item": "mihp1|min1hp|minhp1|monhp1",
+  "motivo": "o item que segura a morte durante a cena; o roteiro o põe e o tira (169, DestroyItem)"
+ },
+ {
+  "classe": "PRESO",
+  "item": "nocircle|bdskiedr",
+  "motivo": "esconde o círculo durante a cena do Dragonspear, original"
+ },
+ {
+  "classe": "PRESO",
+  "item": "bdtrain1|cdhlysym|cifade|csalring|dw#missl|dw#noptn|dw#spbit|idmnhpam|ringtom|spidgi1|stonring|unicael|unichill|wand4ca|z0ciabi1|z0cibar1|z0cikeg\\d|z0citrn1|z0cwswdc|z4cimirr",
+  "motivo": "o roteiro o dá à própria criatura (Myself ou o nome dela), nunca à equipe; lido em 25/12/2026"
+ },
+ {
+  "classe": "MALDITO",
+  "item": "bdmiscx6",
+  "motivo": "é de missão, não se veste, e o nome já diz Amaldiçoada"
+ },
+ {
+  "classe": "MALDITO",
+  "item": "compon04",
+  "motivo": "componente de forja, não se veste; igual ao original"
+ },
+ {
+  "classe": "MALDITO",
+  "item": "vexed",
+  "motivo": "a descrição avisa que há mais a descobrir ao vestir; igual ao original"
+ },
+ {
+  "classe": "INVISIVEL",
+  "item": "princess",
+  "motivo": "anel de teste, só no console do Dragonspear (bddebug)"
+ },
+ {
+  "classe": "SEM NOME",
+  "item": "swordi",
+  "motivo": "marcador do BG1 na ficha SWORD, igual ao original"
+ },
+ {
+  "classe": "FANTASMA",
+  "item": "bdsw1h16",
+  "motivo": "já faltava no Dragonspear original: a criatura fica sem a arma, nada chega ao jogador"
+ },
+ {
+  "classe": "SEM NOME",
+  "item": "00empty",
+  "motivo": "o nada do sorteio do Icewind Dale: o motor o troca por vaga nula, provado em partida em 25/12/2026 (provar_sorteios.py)"
+ }
+]

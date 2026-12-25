@@ -5,6 +5,7 @@ O corpo nasce de um corpo do proprio jogo (todos os movimentos dele), na escala 
 As armas sao as do jogo na mesma escala, em volta do ponto do pe. A 3a letra do conjunto (WGS) fica a do jogo: a figura de arma do inventario (WPS*) sai dela.
 gerar_corpos.py folha SAIDA.png JOGO [--so gnomo,orc] [--classe B] [--nivel 1]     folha para olhar, nada instalado
 gerar_corpos.py figuras SAIDA.png JOGO                                              as figuras do inventario
+gerar_corpos.py cortadas JOGO JOGO    depois de instalar: arma que passa da tela da figura e sairia cortada no inventario
 gerar_corpos.py montar JOGO JOGO      grava ~/Jogos/_corpos (corpos, armas, figuras e INI); quem instala e o gerar_aparencias.py
 """
 import argparse
@@ -316,11 +317,34 @@ def ajuste(nome):
     return sx, sy, (de, de if sy < 1 and base[1] not in "HO" else CHAO), (QUEIXO[base][0], MEIO)
 
 
+def arma_na_tela(t, nome, mao):
+    """a arma na escala da raca, com o cabo parado na mao; do lado em que ela passaria da tela que o motor pinta, cresce menos no comprimento e a ponta aparece. A que cabe sai igual"""
+    import bonecos_gigantes as bg
+    sx, sy, chao, meio = ajuste(nome)
+    nova = estica(t, sx, sy, chao, meio)
+    p = bg.mao.pontos((nova, TELA_X, TELA_Y), 1)
+    la = np.array([(mao[0] - meio[0]) * sx + meio[1], (mao[1] - chao[0]) * sy + chao[1]])  # a mao na figura da raca
+    ex, ey = bg.cabe(p, la, 1, .5) if len(p) else ((1, 1), (1, 1))
+    if min(*ex, *ey) == 1:
+        return nova
+    m, cx, cy = bg.amplia((t, TELA_X, TELA_Y), mao, (tuple(sx * e for e in ex), tuple(sy * e for e in ey)), 0)
+    x0, y0 = (int(round(v)) for v in (TELA_X - cx + la[0] - mao[0], TELA_Y - cy + la[1] - mao[1]))
+    o, (h, w) = np.zeros_like(t), m.shape
+    a, b, c, d = max(0, y0), min(o.shape[0], y0 + h), max(0, x0), min(o.shape[1], x0 + w)
+    o[a:b, c:d] = m[a - y0:b - y0, c - x0:d - x0]
+    return o
+
+
 def arma_da_figura(f, nome, resto):
     """a figura de uma arma, escudo ou elmo no tamanho da raca, em volta do mesmo ponto do corpo: a mao nao sai do cabo"""
-    n = next(n for x in ARMAS_DA_FIGURA[FIGURAS[nome][0]] if f.tem(n := f"WP{x}{resto}INV", BAM))
-    qs, cic, pal, _ = le_quadros(f.k.pega(n, BAM))
-    return grava_bam(desmonta(estica(mesa(qs), *ajuste(nome))), [[0, 0, 1, 1]], pal)
+    acha = lambda q: next(n for x in ARMAS_DA_FIGURA[FIGURAS[nome][0]] if f.tem(n := f"WP{x}{q}INV", BAM))  # noqa: E731
+    qs, _, pal, _ = le_quadros(f.k.pega(acha(resto), BAM))
+    import bonecos_gigantes as bg  # aqui dentro: ele usa este arquivo
+    if bg.assenta_no_corpo(resto):  # escudo e elmo: encolher tiraria do lugar; na raca grande o alto do elmo fica fora da tela
+        t = estica(mesa(qs), *ajuste(nome))
+    else:
+        t = arma_na_tela(mesa(qs), nome, bg.mao_da_figura(*le_quadros(f.k.pega(acha("CL"), BAM))[:2]))
+    return grava_bam(desmonta(t), [[0, 0, 1, 1]], pal)
 
 
 def forra(t, buraco):
@@ -534,6 +558,33 @@ def tarefas(f):
 _F = None
 
 
+def passa_da_tela(b):
+    """quantos pontos da figura ficam fora da tela que o motor pinta: (esquerda, direita, cima, baixo)"""
+    import bonecos_gigantes as bg
+    qs, cic, _, _ = le_quadros(b)
+    p = bg.mao.pontos((mesa([qs[cic[0][0]], qs[cic[0][2]]]), TELA_X, TELA_Y), 1)
+    larg, alt = bg.TELA_DO_BONECO
+    return tuple(int(max(0, v)) for v in (-p[:, 0].min(), p[:, 0].max() - larg + 1, -p[:, 1].min(), p[:, 1].max() - alt + 1)) if len(p) else (0,) * 4
+
+
+def cortadas(jogo, folga=4):
+    """le as figuras INSTALADAS das racas novas; saida 1 se alguma arma passar da tela mais do que `folga` pontos. Escudo e elmo so se contam: o alto do elmo na raca grande e limite aceito"""
+    import bonecos_gigantes as bg
+    f = g.Fonte(jogo, corpos=False)
+    ruins, pouco, corpo = [], 0, 0
+    for nome, (como, *_) in tarefas(f):
+        if como == "arma_da_figura" and any(z := passa_da_tela(f.k.pega(nome, BAM))):
+            if bg.assenta_no_corpo(nome[3:-3]):
+                corpo += 1
+            elif max(z) > folga:
+                ruins.append(f"{nome}: fora da tela {z} (esquerda, direita, cima, baixo)")
+            else:
+                pouco += 1
+    print(f"armas cortadas na figura: {len(ruins)}; {pouco} com ate {folga} pontos fora; {corpo} escudos e elmos passam (limite aceito)")
+    print(*ruins[:20], sep="\n")
+    return int(bool(ruins))
+
+
 def _abre_fonte(jogo):
     global _F
     _F = g.Fonte(jogo, corpos=False)
@@ -585,13 +636,15 @@ def montar(jogo, processos=8):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("acao", choices=("folha", "figuras", "montar"))
+    p.add_argument("acao", choices=("folha", "figuras", "montar", "cortadas"))
     p.add_argument("saida", type=Path, help="a imagem; em montar, repita a pasta do jogo")
     p.add_argument("jogo", type=Path)
     p.add_argument("--so", default=",".join(RACAS))
     p.add_argument("--classe", default="B")
     p.add_argument("--nivel", default="1")
     a = p.parse_args(argv)
+    if a.acao == "cortadas":
+        return cortadas(a.jogo)
     if a.acao == "montar":
         montar(a.jogo)
         return 0

@@ -93,3 +93,20 @@ def test_barba_sai_e_o_peito_fecha():
     novo, _, _ = c.tira_cabeca(t, 62, 51, False, False)
     peito = novo[c.TELA_Y + 66:c.TELA_Y + 80, c.TELA_X + 56:c.TELA_X + 68]
     assert not ((novo >= 76) & (novo < 88)).any() and ((peito >= 28) & (peito < 40)).all()
+
+
+def test_arma_que_passa_da_tela_da_figura_encolhe_so_no_comprimento_e_a_que_cabe_fica_igual():
+    """o motor pinta a figura em 128 por 160 e corta o resto: na raca grande a ponta da lamina sumia (P122, 25/12)"""
+    mao = np.array([40.0, 90.0])
+
+    def tela(y0, y1):
+        t = np.zeros((320, 320), np.uint8)
+        t[c.TELA_Y + y0:c.TELA_Y + y1, c.TELA_X + 37:c.TELA_X + 43] = 45
+        return t
+    curta, longa = tela(80, 95), tela(20, 95)
+    for nome in ("ogro", "kobold"):
+        assert (c.arma_na_tela(curta, nome, mao) == c.estica(curta, *c.ajuste(nome))).all()
+    antes, depois = (np.argwhere(t) - (c.TELA_Y, c.TELA_X) for t in (c.estica(longa, *c.ajuste("ogro")), c.arma_na_tela(longa, "ogro", mao)))
+    assert antes[:, 0].min() < 0 <= depois[:, 0].min() <= 3                              # a ponta aparece, e a arma vai ate a borda
+    assert abs(int(antes[:, 0].max()) - int(depois[:, 0].max())) <= 1                     # do lado que cabia, nada muda
+    assert abs(int(np.ptp(antes[:, 1])) - int(np.ptp(depois[:, 1]))) <= 1                  # a grossura e a da raca

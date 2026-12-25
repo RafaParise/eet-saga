@@ -12,7 +12,10 @@ if [ $inteira = 1 ]; then
   # a interface por cima apaga a ficha das racas novas, que o passo seguinte repoe: esse aviso sozinho nao e erro (25/12: parou a montagem por ele)
   [ $r = 0 ] || [ "$(grep -v '^$' <<<"$S" | tail -n 1 | grep -c '^ui.menu sem uvRacaInfo')" = 1 ] || { echo "PAROU saida $r"; exit 1; }
 fi
+# os 975 em diante saem ANTES da aparencia: com eles postos o WeiDU repunha tudo a cada passo (1 h) e o arco do 1070 ficava com o nome dela (25/12)
+p tirar-univo_eet bash instalar_na_prova.sh "$C" --tirar
 p aparencia bash refazer_aparencia.sh "$C" --sem-corpos
-p univo_eet bash instalar_na_prova.sh "$C" 975 980 "$@"
+p univo_eet bash instalar_na_prova.sh "$C" 975 980 $(cat "$C/univo_eet/postos.txt") "$@"
+rm -f "$C/univo_eet/postos.txt"
 p interface-conferida python3 iwd2_ui.py conferir "$C"
 echo "$(date +%T) TUDO saida 0"

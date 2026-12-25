@@ -151,7 +151,7 @@ PASSOS = [
     ("univo-golpes", None, "univo_eet", "univo_eet/univo_eet.tp2", [995]),
     ("univo-estalagem", None, "univo_eet", "univo_eet/univo_eet.tp2", [1000, 1010, 1020, 1030, 1040, 1050, 1060, 1070, 1080, 1090, 1100]),  # P94 (1100), P138 (1090, Aihonen), P126 (1080), P105 (1070), P118 (1060), P126 (1050), P94 (1040), P127 (1030), P138 (1020), P151 (1010) e P25: Kivan, Coran, Faldorn e Eldoth
     # P121 (1110), P106 (1120) e P129 (1130): passo proprio porque o 1130 le os bonecos que o 1050 e o 1060 ja mudaram
-    ("univo-figuras", None, "univo_eet", "univo_eet/univo_eet.tp2", [1110, 1120, 1130, 1140, 1150, 1170, 1175, 1180, 1190, 1210, 1230, 1240]),  # P146 (1140), P93 (1170), P163 (1175), P109 (1180, 1190)
+    ("univo-figuras", None, "univo_eet", "univo_eet/univo_eet.tp2", [1110, 1120, 1130, 1140, 1150, 1170, 1175, 1180, 1190, 1210, 1230, 1240, 1260]),  # P146 (1140), P93 (1170), P163 (1175), P109 (1180, 1190)
     # P122: o desenho sai dos bonecos que o 1130 deixou
     ("univo-gigantes", None, "univo_eet", "univo_eet/univo_eet.tp2", [1200]),
     # P127: a cor de partida sai do icone e das tintas que o 1110 deixou. Sempre o ultimo

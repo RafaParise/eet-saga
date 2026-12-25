@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P122: arma comum aparece inteira na figura das raças grandes (414 desenhos saíam cortados; sobram 20, com até 4 pontos)
+- P196: detector de item preso, invisível ou inexistente, e o componente 1260 que conserta; a montagem da interface tira os 975 em diante antes da aparência
 - P166: IWD1 inteiro certo (40 ordens, 29 trocas com a equipe cheia)
 - P122: componente 1200, itens gigantes com boneco maior, na montagem e no portão; P165: tela de atalhos sem categoria vazia; o portão final passa a contar o detector de inglês
 - P169: relatos publicos lidos (Skie, Guthma, M'darfein); prova do Sarevok ao Dragonspear

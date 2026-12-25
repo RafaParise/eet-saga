@@ -56,7 +56,7 @@ def fases(onde):
         return [(5000, SALVA), (FOTO, f"uvLog('fez {nome}')")]
     out = [(800, "uvLog('comeca')")] + [(120, eval_(f'ActionOverride("{n}",JumpToPoint([{x + 72 * i - 60}.{y + (i % 2) * 44}]))')) for i, n in enumerate(nomes)] + [(300, eval_(f"MoveViewPoint([{x + 84}.{y}],INSTANT)"))]
     out += pinta(0, OUTRA, "UVK") + pinta(1, UMA, "UVX") + pinta(2, UMA, "UVK") + [(1500, "uvLog('primeira')")] + pinta(1, OUTRA, "UVX") + pinta(2, OUTRA, "UVX") + parada("pintada")
-    out += [(800, eval_('SetGlobal("UVSUJO","GLOBAL",1)')), (13000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-2')")] + parada("carregada")
+    out += [(800, eval_('SetGlobal("UVSUJO","GLOBAL",1)')), (13000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida')")] + parada("carregada")
     out += [(300, eval_(f'ActionOverride("{n}",Kill(Myself))')) for n in nomes] + [(6000, "uvLog('mortos')")] + parada("morta")
     out += [(4500, eval_(f'ActionOverride(Player1,ReallyForceSpellRES("SPPR712","{n}"))')) for n in nomes] + [(8000, "uvLog('ressuscitou')")] + parada("viva")
     return out + pinta(1, TERCEIRA, "UVX") + pinta(2, TERCEIRA, "UVX") + parada("repintada") + [(500, "uvLog('acabou')")]
