@@ -334,7 +334,7 @@ def main(argv=None):
         fs = [(ms, z.replace("{x}", str(x + 60)).replace("{y}", str(y + 40))) for ms, z in fases(o.gente, o.ondas)]
         espera = lambda n, k: f"log:UVREF.{n} " * 4 + f"saves:{n},{k} "  # noqa: E731
         passos = espera("comeco", 1) + "log:UVREF.onda.3 foto:luta1 log:UVREF.onda.6 foto:luta2 " + espera("lutou", 2) + espera("venceu", 3) + "foto:venceu " + espera("fim", 4)
-        r = p.rodar(o.copia, o.destino, {caso: fs}, {caso: passos}, base=partida, extra=extra(ls, o.gente), ini=(f"Game Options/BD_NIGHTMARE_MODE={int(o.pesadelo)}",))
+        r = p.rodar(o.copia, o.destino, {caso: fs}, {caso: passos}, base=partida, extra=extra(ls, o.gente), ini=(f"Game Options/BD_NIGHTMARE_MODE={int(o.pesadelo)}",), prazo=900)
         print(*(z for z in r[caso] if z.startswith(("ERRO", "onda"))), sep="\n")
     log = (o.destino / caso / "jogo.log").read_text(errors="replace")
     linhas = lambda q: sorted({n.upper() for m in re.findall(rf"UVREF {q} (.*)", log) for n in m.split()})  # noqa: E731

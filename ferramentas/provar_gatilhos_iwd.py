@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""provar_gatilhos_iwd.py - P169, numa COPIA: dispara em jogo os gatilhos do Icewind Dale 1 com relato publico de defeito (IWD1_EET, issues 29 e 35) e le o resultado no save
+"""provar_gatilhos_iwd.py - P169, numa COPIA: dispara em jogo os gatilhos com relato publico de defeito (Icewind Dale 1: IWD1_EET, issues 29 e 35; Baldur 1) e le o resultado no save
 
   trolls    os 10 trolls e mortos-vivos do IWD com o anel IDTRLREG (e o do BG2, de controle): 300 de corte nao mata, derruba; 200 de fogo no chao mata        (issue 29)
   purvis    achar o corpo na casa do Baldemar, ouvir o Purvis e sair: ele tem de esperar la fora, ativo e hostil                                             (35, 1)
   vaarglan  recusar ajuda ao Vaarglan: os seis tem de ficar para a luta                                                                                       (35, 2)
   malavon   Malavon entra na luta e tranca a saida; morto, a saida tem de voltar                                                                              (35, 3)
   templo    Everard solto: a porta do templo de Tempus (fim do IWD1) abre e leva para dentro                                                                  (35, 4)
+  sarevok, sarevok-imoen, sarevok-morta    Sarevok morto: a cena que as conversas do palacio chamam leva ao Dragonspear, capitulo 7, com a Imoen fora, na equipe ou morta (gibberlings3 29207 e 29449)
 Uso: python3 provar_gatilhos_iwd.py COPIA DESTINO [--casos trolls,templo] [--juntos 1] [--so-comparar]   (~2 min por caso). Saida 0 = certo; 1 = defeito; 2 = sem prova
 """
 import argparse
@@ -24,7 +25,8 @@ from lojas_itens import Leitor, res  # noqa: E402
 
 E = p.r.eval_
 TROLLS = ["dlsnotr", "invistrl", "revnant", "rndrevn", "rndstrol", "troll", "trollsno", "trollt", "trolly", "wtsnotro"]
-CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo"]
+SAREVOK = ["sarevok", "sarevok-imoen", "sarevok-morta"]
+CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo", *SAREVOK]
 MORTO, INATIVA = 0x800 | 0x400 | 0x200 | 0x100 | 0x80 | 0x40, 0x100
 # o heroi do save tem 12 de vida: em 25/12 o bando do Vaarglan o matou antes de a cena ser gravada
 IMORTAL = [(700, E('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0))')), (700, E('ActionOverride(Player1,XEquipItem("MINHP1",Myself,SLOT_RING_LEFT,EQUIP))'))]
@@ -87,7 +89,16 @@ def fases(caso, l):
                 out.append((350, E(f"ActionOverride(Player1,ApplyDamage({alvo[n]},{quanto},{tipo}))")))
             out += [(2500, salva(1 if quanto == 300 else 2)), (300, "uvLog('um')" if quanto == 300 else "uvLog('dois')")]
         return [(ms, "uvSolta() " + x) for ms, x in out] + [(500, "uvLog('fim')")]
-    if caso == "purvis":
+    if caso in SAREVOK:
+        out = [(300, g(CHAPTER=7, SPRITE_IS_DEADSAREVOK=1, ENDOFBG1=0))]
+        if caso == "sarevok-morta":
+            out.append((300, g(SPRITE_IS_DEADIMOEN2=1)))
+        out += vai("BG0108", 700, 480)
+        if caso == "sarevok-imoen":
+            out += [(1500, E('MoveGlobal("BG0108","imoen2",[720.520])')), (2500, E('ActionOverride("imoen2",JoinParty())'))]
+        # a mesma linha que o Belt e os companheiros mandam na conversa
+        out += [(4000, salva(1))] + um + [(60000, E("StartCutSceneMode()") + " " + E('StartCutSceneEx("c#st2so2",TRUE)'))]
+    elif caso == "purvis":
         out = vai("ID9106", 440, 640) + [(300, g(BODY_COUNT=4))] + vai("ID9107", 640, 470, 9000) + [(30000, "uvLog('cena')"), (4000, salva(1))] + um + vai("ID9106", 440, 640) + [(5000, "")]
     elif caso == "vaarglan":
         out = [(300, g(HOSTTOWER_ENCOUNTER=1))] + vai("ID9100", 2350, 1330, 8000)[:1] + IMORTAL + vai("ID9100", 2350, 1330)[1:] + [(45000, "uvLog('cena')"), (3000, salva(1))] + um + [(15000, "")]
@@ -103,7 +114,7 @@ def fases(caso, l):
 
 
 def passos(caso):
-    return "log:UVREF.um " * 5 + "saves:s1,1 foto:um " + "log:UVREF.dois " * 3 + "saves:s2,1 foto:dois log:UVREF.fim"
+    return "log:UVREF.um " * 5 + "saves:s1,1 foto:um " + "log:UVREF.dois " * 5 + "saves:s2,1 foto:dois log:UVREF.fim"
 
 
 def ler(save, area):
@@ -145,6 +156,13 @@ def julgar(caso, s1, s2, trolls=()):
             elif dois and dois[0]["vivo"]:
                 ruim.append(f"{n}: o fogo nao matou, vida {dois[0]['vida']}, estado {dois[0]['estado']:#x}")
         return ruim
+    if caso in SAREVOK:
+        ruim = [] if s1["onde"] == "BG0108" else [f"SEM PROVA, a equipe nem estava no palacio: {s1['onde']}"]
+        if not s2["onde"].startswith("BD"):
+            ruim.append(f"a cena acabou e a equipe esta em {s2['onde']}, nao no Dragonspear")
+        if not 7 <= s2["glob"].get("CHAPTER", 0) < 13 or not s2["glob"].get("ENDOFBG1"):
+            ruim.append(f"o capitulo ou o fim do Baldur 1 nao virou: CHAPTER={s2['glob'].get('CHAPTER')}, ENDOFBG1={s2['glob'].get('ENDOFBG1')}")
+        return ruim
     if caso == "purvis":
         ruim = [] if s1["glob"].get("THURLOW_MURDER") == 2 else [f"a conversa na casa nao fechou: THURLOW_MURDER={s1['glob'].get('THURLOW_MURDER')}, era 2"]
         if s2["glob"].get("THURLOW_MURDER") != 3:
@@ -162,7 +180,7 @@ def julgar(caso, s1, s2, trolls=()):
     return ruim + ([] if s2["saidas"].get("To1101") else ["Everard solto e a entrada do templo continua desligada"]) + ([] if s2["portas"].get("AR1100TowerDoor") else ["Everard solto e a porta continua fechada"])
 
 
-ONDE = {"trolls": ("BG2700",) * 2, "purvis": ("ID9107", "ID9106"), "vaarglan": ("ID9100",) * 2, "malavon": ("ID8010",) * 2, "templo": ("ID1100",) * 2}
+ONDE = {"trolls": ("BG2700",) * 2, "purvis": ("ID9107", "ID9106"), "vaarglan": ("ID9100",) * 2, "malavon": ("ID8010",) * 2, "templo": ("ID1100",) * 2, **{c: ("BG0108",) * 2 for c in SAREVOK}}
 
 
 def main(argv=None):

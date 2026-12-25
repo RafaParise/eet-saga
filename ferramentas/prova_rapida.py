@@ -74,16 +74,16 @@ def limpo(menu):
     return re.sub(r"""\tlabel\n\t\{\n\t\tarea 0 0 1 1\n\t\ttext lua "uv(?:Entra\('\w+'\)|Tick\(\))"\n\t\ttext style "label"\n\t\}\n""", "", menu)
 
 
-def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=()):
-    """{caso: linhas UVREF}. base: a pasta do save, ou {caso: pasta}. passos: {caso: texto com os passos depois de entrar}. ini: 'CHAVE=N' a mais no perfil da prova. O override volta como estava, mesmo com erro."""
+def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400):
+    """{caso: linhas UVREF}. base: a pasta do save, ou {caso: pasta}. passos: {caso: texto com os passos depois de entrar}. ini: 'CHAVE=N' a mais no perfil da prova. prazo: segundos por partida, contando a abertura. O override volta como estava, mesmo com erro."""
     copia, destino = Path(copia).resolve(), Path(destino)
     if not copia.name.startswith("_prova"):
         sys.exit("so roda numa copia chamada _prova-*: mexe no override")
     with tranca(copia):
-        return _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini)
+        return _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo)
 
 
-def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini):
+def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo=400):
     menu, alvo = copia / "override/ui.menu", copia / "override" / r.LUA
     if alvo.exists() and time.time() - alvo.stat().st_mtime < 600:  # prova das antigas, sem tranca, ou processo que morreu agora ha pouco
         sys.exit(f"outra prova esta usando esta copia ({alvo}); NAO apagar o arquivo: esperar, ou conferir que nenhum provar_*.py esta vivo")
@@ -106,7 +106,7 @@ def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini):
             de = Path(base[nome] if isinstance(base, dict) else base)
             shutil.copytree(de, Path(t) / "save" / (de.name if de.name.startswith("0") else "000000007-Prova"))
             subprocess.run([sys.executable, f.__file__, str(copia), str(destino / nome), "--perfil", t, f"--ini=UVPARTE={list(casos).index(nome)}", *(f"--ini={x}" for x in ini),
-                            *f"{ENTRA} {passos.get(nome, FIM)}".split()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=400)
+                            *f"{ENTRA} {passos.get(nome, FIM)}".split()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=prazo)
         log = (destino / nome / "jogo.log").read_text(errors="replace")
         # campo '?' nulo = o motor desenhando a ficha antes de ela chegar: aparece em toda partida, com ou sem os nossos mods
         return list(dict.fromkeys(re.findall(r"UVREF (.*)|(nao veio no log.*|.*(?:Invalid token|attempt to(?! index field '\?')|syntax error|bad argument).*)", log)))

@@ -29,3 +29,11 @@ def test_ficha_parecida_nao_conta():
 def test_vaarglan_acusa_quem_sumiu():
     s = {"atores": [{"nome": "VAARGLAN", "hostil": True, "vivo": True}]}
     assert "9100_PSHAR" in g.julgar("vaarglan", s, s)[0]
+
+
+def test_sarevok_so_vale_se_chegou_ao_dragonspear_com_o_capitulo_certo():
+    import provar_gatilhos_iwd as g
+    um = {"onde": "BG0108", "glob": {"CHAPTER": 7}}
+    assert g.julgar("sarevok", um, {"onde": "BD0120", "glob": {"CHAPTER": 7, "ENDOFBG1": 1}}) == []
+    assert any("nao no Dragonspear" in x for x in g.julgar("sarevok", um, {"onde": "BG0110", "glob": {"CHAPTER": 7, "ENDOFBG1": 1}}))
+    assert any("capitulo" in x for x in g.julgar("sarevok-imoen", um, {"onde": "BD0120", "glob": {"CHAPTER": 13}}))

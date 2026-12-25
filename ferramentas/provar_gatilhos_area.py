@@ -6,6 +6,7 @@ Na copia, cada um desses blocos ganha UMA acao a mais no comeco da resposta: lig
 Disparou = a variavel dele ligou (lida em jogo e no save do fim). Os roteiros voltam ao que eram no fim, mesmo com erro.
 Quem nao dispara na partida de varios e repetido SOZINHO: outro gatilho da mesma area pode ter levado a equipe embora.
 Uso: python3 provar_gatilhos_area.py COPIA DESTINO [--so AR2300,ID1100] [--por-partida 9]    (~4 min por partida; quem ja tem resultado em DESTINO/resultado.json nao repete)
+     python3 provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS.md    so escreve o documento, com o resultado que ja ha em DESTINO
      python3 provar_gatilhos_area.py COPIA --plano    so le: diz o que da para disparar e o que nao da, com o motivo
 Saida 0 = todos os que dao dispararam; 1 = algum nao disparou nem sozinho, ou condicao impossivel; 2 = sem prova
 """
@@ -27,6 +28,7 @@ import provar_estresse_recrutas as pe  # noqa: E402
 import provar_volta as v  # noqa: E402
 
 LONGE = 2 ** 30
+CONHECIDOS = Path(__file__).resolve().parent.parent / "docs/gatilhos-conhecidos.json"
 E = p.r.eval_
 NADA = '0 0 0 0 0 0 0 0 0 0 0 0 ""OB\n'
 BLOCO = re.compile(rb"CR\s+CO\s.*?CO\s+RS\s.*?RS\s+CR", re.S)  # o mesmo molde do historia_intacta.bcs: a conta dos blocos tem de bater
@@ -82,8 +84,9 @@ def planejar(l, gat, dono):
             continue
         area = sorted(dono[g["roteiro"]])[0]
         prep, motivo = preparo(g, area)
-        if g["outras"] and not motivo.startswith("IMPOSSIVEL"):
-            motivo = "depende de " + ", ".join(sorted(set(g["outras"])))
+        outras = set(g["outras"]) - {"true"}
+        if outras and not motivo.startswith("IMPOSSIVEL"):
+            motivo = "depende de " + ", ".join(sorted(outras))
         if g["roteiro"] not in blocos:
             blocos[g["roteiro"]] = h.bcs(l.ler(g["roteiro"], "bcs"))
         out.append({"id": f"{g['roteiro']}#{g['bloco']}", "area": area, "jogo": g["jogo"], "faz": g["faz"], "prep": prep, "motivo": motivo,
@@ -177,7 +180,7 @@ def disparar(l, copia, destino, da, base, por_partida):
                 antes[arq] = arq.read_bytes() if arq.exists() else None
                 por(arq, marcar(l.ler(rot, "bcs"), por_rot[rot]))
             try:
-                r = p.rodar(copia, destino, {nome: fases(lote)}, {nome: passos(lote)}, base=base, ganchos=pe.GANCHOS, juntos=1, extra=pe.AJUDA)
+                r = p.rodar(copia, destino, {nome: fases(lote)}, {nome: passos(lote)}, base=base, ganchos=pe.GANCHOS, juntos=1, extra=pe.AJUDA, prazo=700)
                 erros = [y for y in r[nome] if y.startswith("ERRO")]
             except p.subprocess.TimeoutExpired:
                 erros = ["passou do prazo da partida"]
@@ -201,12 +204,53 @@ def disparar(l, copia, destino, da, base, por_partida):
     return feito
 
 
+def situacao(g, plano, feito, chama):
+    """(prova, motivo) de um gatilho de historia; prova: "disparou", "nao disparou", "sem prova" ou "" (nao entra no disparo por variavel, e o motivo diz por que)"""
+    x = plano.get(f"{g['roteiro']}#{g['bloco']}")
+    if x:
+        return ("", x["motivo"]) if x["motivo"] else (feito.get(x["id"], "sem prova"), "")
+    if g["roteiro"] in chama:
+        quem = sorted(chama[g["roteiro"]])
+        ok = [q for q in quem if feito.get(q) == "disparou"]
+        return "", f"passo de cena; quem a comeca: {', '.join(quem[:3])}" + (" (disparou em jogo)" if ok else "")
+    outras = {q.lstrip("!") for q in g["outras"]}
+    if outras & {"walkedtotrigger", "entered", "clicked", "opened"}:
+        return "", "depende do jogador: pisar, clicar ou abrir"
+    if gc.PROPRIO in g["mortes"]:
+        return "", "dispara na morte do dono do roteiro"
+    return "", "roteiro de criatura ou do jogo todo, fora do disparo por area"
+
+
+def documento(gat, plano, feito, conhecidos):
+    plano = {x["id"]: x for x in plano}
+    chama = collections.defaultdict(set)
+    for g in gat:
+        for n, alvo in g["faz"]:
+            if n in gc.CENA and alvo:
+                chama[alvo].add(f"{g['roteiro']}#{g['bloco']}")
+    linhas = [(g, *situacao(g, plano, feito, chama)) for g in gat]
+    c = collections.Counter(p or "fora do disparo por variavel" for _, p, _ in linhas)
+    out = ["# Gatilhos de historia da saga (P169)", "", "Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS.md`. Nao editar a mao.", "",
+           f"{len(gat)} blocos de roteiro que movem a historia (cena, capitulo, tela de texto, fim de campanha). Em jogo: " + ", ".join(f"{n} {k}" for k, n in c.most_common()) + ".", "",
+           "\"Disparou\" = o jogo aberto, as variaveis da condicao postas, e o proprio bloco marcou que rodou. Nao prova que a cena inteira termina bem.", "",
+           "## Defeitos conhecidos por relato publico", "", "| Relato | Jogo | Situacao | Prova |", "|---|---|---|---|"]
+    out += [f"| {x['relato']} | {x['jogo']} | {x['situacao']} | {x['prova']} |" for x in conhecidos]
+    for jogo in sorted({g["jogo"] for g in gat}):
+        z = [x for x in linhas if x[0]["jogo"] == jogo]
+        out += ["", f"## {jogo} ({len(z)})", "", "| Roteiro e bloco | Espera | Faz | Em jogo | Motivo |", "|---|---|---|---|---|"]
+        for g, prova, motivo in z:
+            espera = "; ".join([f"morte de {q}" if not q.startswith("!") else f"{q[1:]} vivo" for q in g["mortes"]] + g["vars"] + sorted(set(g["outras"]) - {"true"}))
+            out.append(f"| {g['roteiro']}#{g['bloco']} | {espera[:160].replace('|', '/') or 'nada'} | {'; '.join(f'{n} {a}'.strip() for n, a in g['faz'])} | {prova or '-'} | {motivo} |")
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("copia", type=Path)
     a.add_argument("destino", type=Path, nargs="?")
     a.add_argument("--so", type=lambda s: s.lower().split(","))
     a.add_argument("--plano", action="store_true")
+    a.add_argument("--md", type=Path)
     a.add_argument("--por-partida", type=int, default=9)
     a.add_argument("--base", type=Path, default=can.BASE)
     a = a.parse_args(argv)
@@ -221,6 +265,11 @@ def main(argv=None):
         if x["motivo"].startswith("IMPOSSIVEL"):
             print("  ", x["id"], x["motivo"], x["faz"])
     if a.plano:
+        return 0
+    if a.md:
+        guarda = a.destino / "resultado.json"
+        a.md.write_text(documento(gat, planejar(l, gat, dono), json.loads(guarda.read_text(encoding="utf-8")) if guarda.exists() else {}, json.loads(CONHECIDOS.read_text(encoding="utf-8"))), encoding="utf-8")
+        print(f"escrito {a.md}")
         return 0
     if not a.destino or not a.copia.resolve().name.startswith("_prova"):
         sys.exit("falta o DESTINO, ou a pasta nao e uma copia _prova-*")

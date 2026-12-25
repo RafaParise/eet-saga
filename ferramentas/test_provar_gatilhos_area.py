@@ -53,3 +53,13 @@ def test_o_que_acaba_o_jogo_vai_sozinho_e_ninguem_se_perde():
 def test_le_a_marca_do_log(tmp_path):
     (tmp_path / "jogo.log").write_text("INFO: LUA: UVREF gat 4 1\nINFO: LUA: UVREF gat 5 0\nINFO: LUA: UVREF gat 6 nil\n")
     assert g.ler_marcas(tmp_path) == {4: True, 5: False, 6: False}
+
+
+def test_documento_separa_o_que_disparou_do_que_so_tem_motivo():
+    base = {"mortes": [], "vars": [], "outras": [], "jogo": "BG2"}
+    gat = [{**base, "roteiro": "ar0100", "bloco": 1, "faz": [("startcutscene", "cena1")]}, {**base, "roteiro": "cena1", "bloco": 0, "faz": [("chapter", "3")]},
+           {**base, "roteiro": "porta", "bloco": 0, "outras": ["clicked"], "faz": [("startcutscene", "x")]}, {**base, "roteiro": "ar0200", "bloco": 0, "faz": [("startcutscene", "y")]}]
+    plano = [{"id": "ar0100#1", "motivo": ""}, {"id": "ar0200#0", "motivo": ""}]
+    t = g.documento(gat, plano, {"ar0100#1": "disparou"}, [])
+    assert "| ar0100#1 | nada | startcutscene cena1 | disparou |" in t and "quem a comeca: ar0100#1 (disparou em jogo)" in t
+    assert "| ar0200#0 | nada | startcutscene y | sem prova |" in t and "pisar, clicar ou abrir" in t

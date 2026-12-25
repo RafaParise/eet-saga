@@ -24,7 +24,7 @@ MESMA = 4  # medido em 25/12: tela que nao abriu da 0 a 1; a mais parecida das q
 TELAS = (("inventario", "i"), ("ficha", "r"), ("diario", "j"), ("mapa", "m"), ("magias", "w"))
 # janela: (texto do botao, fecha com)
 JANELAS = (("retrato", "APPEARANCE_BUTTON"), ("sons", "SOUNDS_BUTTON"), ("roteiro", "SCRIPT_BUTTON"), ("biografia", "BIOGRAPHY_BUTTON"))
-ERRO = re.compile(r".*(?:Invalid token|attempt to(?! index field '\?')|syntax error|bad argument|string not found).*")
+ERRO = re.compile(r".*(?:Invalid token|attempt to(?! index field '\?')|syntax error|bad argument|string not found: [A-Z0-9_]+$).*", re.M)  # texto escrito direto no botao ("Guia") tambem da "not found" e aparece certo; chave de verdade e toda maiuscula
 
 
 def fases(caso):

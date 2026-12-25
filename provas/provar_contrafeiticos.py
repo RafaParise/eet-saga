@@ -32,7 +32,8 @@ CONTRA = ["SPPR303", "SPWI302", "SPWI326", "SPCL231", "SPWI321", "SPWI322", "SPW
 TIRA = {58, 220, 221, 229, 230, 337}
 # abrem janela, criam gente, mudam de area ou param o tempo: nao cabem num bicho parado
 NAO_CABE = {67: "invoca", 127: "invoca", 151: "invoca", 331: "invoca", 236: "imagem projetada", 260: "sequenciador", 257: "sequenciador", 258: "sequenciador", 214: "abre a escolha", 310: "para o tempo",
-            186: "leva embora", 211: "aprisiona", 213: "labirinto", 124: "teleporta", 13: "mata", 238: "desintegra", 134: "petrifica", 209: "mata", 122: "cria item"}
+            186: "leva embora", 211: "aprisiona", 213: "labirinto", 124: "teleporta", 13: "mata", 238: "desintegra", 134: "petrifica", 209: "mata", 122: "cria item",
+            239: "abre o mapa e para o mundo"}
 SEM_TIPO = {6, 8}  # invocacao e sequenciador
 # quem tem um destes vai sozinho no bicho: ou muda o que entra depois, ou tira a pessoa de acao
 SOZINHO = {100, 101, 102, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 212, 223, 226, 227, 228, 259, 292, 318, 321, 324, 326, 5, 24, 39, 45, 74, 76, 109, 128, 135, 154, 157, 158, 175, 185, 241, 20, 166, 53, 335,

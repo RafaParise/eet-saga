@@ -127,8 +127,8 @@ def lista():
             ("cancao", "controle: cancao de 6 s, parada ha 15 s", False, "autor", "UVTCAN1", {"ficha": BARDO, "efs": [(251, 0, 0, "UVTCAN1")]}, None, "canta"),
         ],
         "perto": [
-            ("perto", "inimigo encostado", True, "autor", "UVTPERT", {"efs": [(232, 0, 8, "UVTPERT")], "lado": 4}, {"lado": 255, "longe": 30}, ""),
-            ("perto", "controle: inimigo longe", False, "autor", "UVTPERT", {"efs": [(232, 0, 8, "UVTPERT")], "lado": 4}, {"lado": 255, "longe": 280}, ""),
+            ("perto", "inimigo encostado", True, "autor", "UVTPERT", {"efs": [(232, 0, 8, "UVTPERT")], "lado": 28}, {"lado": 255, "longe": 30}, ""),
+            ("perto", "controle: inimigo longe", False, "autor", "UVTPERT", {"efs": [(232, 0, 8, "UVTPERT")], "lado": 28}, {"lado": 255, "longe": 280}, ""),
         ],
         "pericia": [("pericia", "uma pessoa com 3, outra com 1, e quem le", True, "autor", None, {}, None, "")],
     }
@@ -166,10 +166,10 @@ def fases(caso, gente, cria):
     out = [(800, "uvLog('comeca')"), *junto(cria, 250), (2500, "uvLog('criados')")]
     out += faz("bate", 'Attack("{b}")') + faz("encanta", 'ApplySpellRES("UVTCHAR",Myself)') + faz("canta", "BattleSong()")
     if caso == "pericia":
-        out += [(500, " ".join(E(f'ActionOverride("uvtp0{i}a",SetGlobal("UVTDIP","LOCALS",{z}))') for i, z in ((0, 3), (1, 1)))), (500, E('SetGlobal("UVTPRON","GLOBAL",1)')), (4000, "uvLog('espera')"),
+        out += [(500, " ".join(E(f'ActionOverride("uvtp0{i}a",SetGlobal("UVTDIP","LOCALS",{z}))') for i, z in ((0, 3), (1, 1)))), (500, E('SetGlobal("UVTPRON","GLOBAL",1)')), (8000, "uvLog('espera')"),
                 (300, " ".join(f"uvLog('pericia {i} ' .. Infinity_GetScriptVarInt('UVTR{i}'))" for i in (0, 1)))]
     elif caso == "quieto":
-        out += [(9000, "uvLog('cantaram')")] + faz("canta", "MoveToPoint([900.560])") + [(15000, "uvLog('pararam')")] + faz("fogo", 'ApplySpellRES("UVTFOGO",Myself)') + [(2500, "uvLog('fogo')")]
+        out += [(9000, "uvLog('cantaram')")] + faz("canta", "FindTraps()") + [(15000, "uvLog('pararam')")] + faz("fogo", 'ApplySpellRES("UVTFOGO",Myself)') + [(2500, "uvLog('fogo')")]
     else:
         out += [(24000 if caso == "golpes" else 9000, "uvLog('espera')")]
     return out + [(3000, E("SaveGame(1)")), (800, "uvLog('salvo.')"), (400, "uvLog('fim')")]

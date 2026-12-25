@@ -4,7 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
-- P169: disparo dos gatilhos de área por marca na copia
+- P166: IWD1 inteiro certo (40 ordens, 29 trocas com a equipe cheia)
+- P122: componente 1200, itens gigantes com boneco maior, na montagem e no portão; P165: tela de atalhos sem categoria vazia; o portão final passa a contar o detector de inglês
+- P169: relatos publicos lidos (Skie, Guthma, M'darfein); prova do Sarevok ao Dragonspear
+- P169: disparo dos gatilhos de area por marca na copia
 - P171: a prova aponta so o defeito real (save gravado antes da abertura do BG1); prazos fora da comparação
 - P19 reaberto: detector de ingles frase a frase, 210 textos traduzidos (falta instalar); P171: a prova insiste até o save nascer; P195 a P198 registrados
 - P122: figura do inventário cabe nos 128x160 do motor e alabarda cresce na mão; foto_jogo percebe o jogo que caiu
@@ -25,7 +28,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Troca simulada em 0, espera o Rafael
 - P89: os 75 talentos do IWD2 com destino; tela de poderes de alto nível descartada com prova; 2 textos para a próxima montagem
 - P142 fechado na copia; fontes do P122 (desenho parado) e do P109
-- Provar_porta devolve a data da área
+- Provar_porta devolve a data da area
 - Catalogo único (P107) na auditoria; matriz sem celula aberta; roteiro da candidata
 - Reguas da flecha (elmo de fabrica) e dos golpes (motivos); machado Z1AX1HHO com os três golpes na próxima montagem; candidata congelada
 - Provar_final: portões dos componentes 977 a 1160
@@ -61,7 +64,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P155 e P156 na copia: componente 977 (feiticos ocultos viram escolha, com pergaminho nos 6 jogos); instalar_na_prova.sh refaz os componentes seguintes na ordem
 - Proximo e o P155
 - P154 na copia: componente 985 (textos dos feiticos e das sub-racas dizem o que o arquivo faz) e auditar_subracas.py
-- P158 na copia: círculo da área visto e medido em jogo, igual ao raio do projétil
+- P158 na copia: círculo da area visto e medido em jogo, igual ao raio do projétil
 - P157 e P159 vistos em jogo na copia; conferir da interface acusa a ficha das racas apagada; foto_jogo aponta o mouse e guarda o Baldur.lua
 - P93: 126 de 126 casos certos em jogo na copia; imunidade da própria magia não barra mais o resto (Casco, IWPR222, IWWI601) e a auditoria confere isso; 975 e 980 em chamadas separadas
 - P157 a P159: opções do motor lidas do executável e página Todas as Opções gerada da mesma tabela; Sair da partida grava as opções
@@ -132,7 +135,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P83 e P97: criacao de personagem do IWD2 na copia, provada clicando; equipe do Rafael no topo dos prontos; prova rapida
 - P83: todas as opções do IWD2 na copia, provadas mudando, gravando e reabrindo
 - P83: loja do IWD2 (sete telas) na copia, provada clicando; conferência de lojas pedidas que não existem
-- P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opções e capítulo com desenho próprio, na copia; console consertado
+- P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opções e capitulo com desenho próprio, na copia; console consertado
 - P83: diário, mapas, recipiente e saque do IWD2 na copia; pedidos de equipe fixa, aparencias e retratos
 - Regra do Rafael: dados originais, sem reequilibrar
 - Decisão do Rafael: todos os kits e as habilidades de classe de todos os jogos

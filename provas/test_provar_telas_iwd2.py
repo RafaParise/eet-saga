@@ -20,3 +20,10 @@ def test_tela_igual_a_vista_do_jogo_reprova(tmp_path):
         Image.new("RGB", (64, 36), (cor,) * 3).save(tmp_path / f"bg1-{n}.png")
     falta = t.conferir(tmp_path, "jogos-a")[1]
     assert "abrir bg1-mapa (igual a vista do jogo)" in falta and not any("bg1-ficha" in x for x in falta)
+
+
+def test_chave_que_falta_acusa_e_texto_direto_nao():
+    import provar_telas_iwd2 as m
+    assert m.ERRO.search("INFO: LUA: UI string not found: GUIA_TITLE")
+    assert not m.ERRO.search("INFO: LUA: UI string not found: Guia") and not m.ERRO.search("INFO: LUA: UI string not found: O que falta")
+    assert m.ERRO.search("ERROR: attempt to call a nil value")

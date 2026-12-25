@@ -91,6 +91,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1175 | A Concha Divina dá 10 de resistência a eletricidade, fogo, frio e ácido, como diz o texto dela |
 | 1180 | Itens que o original deixou por terminar: as quatro Poções de Poder de classe, a Pedra Fria, o diário da Vicross e a Carta do Traidor |
 | 1190 | Falas que tratavam homem por mulher e mulher por homem na tradução oficial |
+| 1200 | Itens gigantes com tamanho de gigante no boneco e no inventário |
 | 1210 | A gravação por intervalo espera a abertura da campanha acabar |
 | 1230 | O pergaminho de Encontrar Familiar à venda em toda loja que tem pergaminhos |
 | 1240 | Black Pits 1 e 2: o monte de equipamento do começo, com arma para toda perícia |

@@ -236,7 +236,18 @@ def ultimas(bloco):
     return out
 
 
-def conferir(saves, blocos, gente, tirados):
+def ler_puladas(linhas):
+    """{bloco: {nome}} das ordens que a propria prova nao deu, porque a pessoa ja estava (ou ainda nao estava) na equipe: delas nao se cobra o resultado"""
+    out, b = collections.defaultdict(set), 0
+    for x in linhas:
+        if m := re.match(r"dispensada (?:entra|sai) (\S+)", x):
+            out[b].add(m[1].lower())
+        elif m := re.match(r"bloco(\d+)$", x):
+            b = int(m[1]) + 1
+    return dict(out)
+
+
+def conferir(saves, blocos, gente, tirados, puladas={}):  # noqa: B006 (so leitura)
     """[problema]. saves = [chegada, bloco 0, ...]; tirados = {bloco: [retrato de quem saiu pela tela]}"""
     ruim, gente = [], [q.lower() for q in gente]
     base = {q: len(saves[0]["todos"].get(q, [])) for q in gente}
@@ -263,6 +274,8 @@ def conferir(saves, blocos, gente, tirados):
                 ruim.append(f"{nome}: {q} itens: faltam {sorted((a - d).elements())}, a mais {sorted((d - a).elements())}")
         for q, o in ultimas(blocos[b]).items():
             q = q.lower()
+            if q in puladas.get(b, ()):
+                continue
             if o == "entra" and q not in s["equipe"] and s["todos"].get(q) and not s["todos"][q][0][1]["retratos"] & set(tirados.get(b, [])):
                 ruim.append(f"{nome}: {q} foi chamado e nao esta na equipe")
             if o == "sai" and q in s["equipe"]:
@@ -319,7 +332,7 @@ def main(argv=None):
         casos = {}
         for j in a.jogos:
             casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), {q: fichas[q] for q in grupos[j]}, planos[j][:a.ate], no_save, pedra, {q: retratos_de(l.ler(fichas[q], "cre")) for q in grupos[j]}, a.calma)
-        r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=a.base, ganchos=GANCHOS, juntos=a.juntos, extra=AJUDA)
+        r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=a.base, ganchos=GANCHOS, juntos=a.juntos, extra=AJUDA, prazo=700)
         for j, z in r.items():
             print(*(f"{j}: {x}" for x in z if x.startswith("ERRO")), sep="\n", end="\n" if any(x.startswith("ERRO") for x in z) else "")
     ruim = falta = 0
@@ -332,14 +345,18 @@ def main(argv=None):
         saves, linhas = [ler(s) for s in pastas], linhas_de(a.destino / j)
         tirados = ler_tirados(linhas)
         trocas = sum(map(len, tirados.values()))
-        z = conferir(saves, planos[j], grupos[j], tirados)
+        puladas = sum(x.startswith("dispensada ") for x in linhas)
+        z = conferir(saves, planos[j], grupos[j], tirados, ler_puladas(linhas))
         print(f"{j} ({AREAS[j]}): {sum(map(len, planos[j][:a.ate]))} ordens em {len(grupos[j])} pessoas, {trocas} trocas com a equipe cheia, equipe nos saves {[len(s['equipe']) for s in saves]}: "
               + (f"{len(z)} problema(s)" if z else "certo"))
         print(*(f"  {x}" for x in z), sep="\n", end="\n" if z else "")
         ruim += len(z)
-        print(f"  {sum(x.startswith('dispensada ') for x in linhas)} ordens nao serviam a quem estava, {sum(x.startswith('PRESO') for x in linhas)} dadas com a janela presa")
+        print(f"  {puladas} ordens puladas (nao serviam a quem estava), {sum(x.startswith('PRESO') for x in linhas)} dadas com a janela presa")
         if any(s["sujo"] for s in saves[3:]) or "recarregou" not in linhas:
             print(f"{j}: SEM PROVA, a recarga nao aconteceu")
+            falta += 1
+        elif puladas > sum(map(len, planos[j][:a.ate])) // 4:
+            print(f"{j}: SEM PROVA, a prova pulou {puladas} ordens")
             falta += 1
         elif trocas < MINIMO:
             print(f"{j}: SEM PROVA, {trocas} trocas com a equipe cheia, o minimo e {MINIMO}")

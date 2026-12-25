@@ -83,3 +83,10 @@ def test_sorteio_repete_e_cobre():
     planos = [pe.sortear(random.Random(s), um["bg1"]) for s in range(40)]
     assert all(len(b) == pe.ORDENS for x in planos for b in x)
     assert {o for x in planos for b in x for o, _, _ in b} == {"entra", "dois", "vaivem", "retratos", "sai"}
+
+
+def test_ordem_que_a_prova_pulou_nao_e_cobrada_so_naquele_bloco():
+    s = partida()
+    s[1]["equipe"].append("p7")
+    assert any("p7 foi dispensado" in x for x in pe.conferir(s, PLANO, GENTE, {}, pe.ler_puladas(["bloco0", "dispensada sai p7"])))
+    assert pe.conferir(s, PLANO, GENTE, {}, pe.ler_puladas(["dispensada sai p7", "bloco0"])) == []

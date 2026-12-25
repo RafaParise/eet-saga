@@ -1106,7 +1106,8 @@ def opcao_teclas():
               "\tlabel { area 6 0 172 32 text lua \"getUiString(keycategories[rowNumber][2])\" text style 'label' text point 10 text align center center }",
               "\tlabel { area 188 0 29 31 bam UI2OPLIG frame lua \"rowNumber == keyCategory and 2 or 0\" }", "}",
               f"area {e(71)} {e(67)} 222 266", "rowheight 38", "hidehighlight", 'table "keycategories"', "var keyCategory",
-              "action", lua("keyString = ''\nInfinity_StopKeybind()\nkey = 0"))
+              # clicar abaixo da ultima categoria deixa keyCategory sem linha e a lista da direita da erro (P165, 16 erros em 377 acoes)
+              "action", lua("if keybindings[keyCategory] == nil then keyCategory = 1 end\nkeyString = ''\nInfinity_StopKeybind()\nkey = 0"))
     s += item("list", "column { width 100", "\tlabel { area 0 0 278 32 bam UI2OPTEC frame 0 }", "\tlabel { area 278 0 278 32 bam UI2OPTEC frame 1 }",
               "\tlabel { area 10 0 390 32 text lua \"getHotkeyName(keyCategory,rowNumber)\" text style 'label' text point 11 text align left center }",
               "\tlabel { area 400 0 146 32 text lua \"formatKeyCode(keybindings[keyCategory][rowNumber][6])\" text style 'normal' text upper text align right center }",

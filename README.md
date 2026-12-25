@@ -16,9 +16,9 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [COMPONENTES.md](COMPONENTES.md) | Os 78 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 79 componentes, um a um |
 
-Em números: 316 programas em Python e 768 testes automáticos.
+Em números: 316 programas em Python e 772 testes automáticos.
 
 ## Como o trabalho é conferido
 
