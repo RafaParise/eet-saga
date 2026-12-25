@@ -5,7 +5,7 @@ Uma partida por jogo (BG1, Dragonspear, BG2, Trono de Bhaal, IWD1 e IWD2), dez r
 traz quem ja mora nele; so quem nasce depois e criado). As ordens: entrar com vaga; entrar com a equipe cheia (o jogo abre "Remover membros" e sai um sorteado, as vezes o proprio que
 chegou); dois de uma vez; sair; entrar e sair no mesmo instante; trocar os retratos de lugar. Grava a cada bloco e, no meio, recarrega e segue.
 Cada ordem so sai com a janela "Remover membros" fechada e a conversa acabada, e so para quem ela serve (chamar quem esta fora, dispensar quem esta dentro), como no jogo de gente:
-em 25/12 a ordem dada por cima da conversa de quem acabava de sair pos a mesma pessoa duas vezes na fila de espera do motor (CInfGame+0x6670, que nao confere) e derrubou o jogo.
+e a seguinte espera a pessoa obedecer; em 25/12 a ordem dada por cima da conversa de quem acabava de sair pos a mesma pessoa duas vezes na fila de espera do motor (CInfGame+0x6670, que nao confere) e derrubou o jogo.
 Confere pelo NOME INTERNO da ficha (0x280), nunca pela posicao: em cada save cada pessoa existe o mesmo numero de vezes que na chegada (equipe + fora dela + areas gravadas), ninguem com mais
 de um lugar na equipe, no maximo seis, quem entrou por ultimo esta dentro, quem saiu por ultimo esta fora, e a ficha de quem foi mexido (classe, kit, nivel, atributos, itens) e a de antes.
 Uso: python3 ferramentas/provar_estresse_recrutas.py COPIA DESTINO [--semente 166] [--jogos bg1,iwd2] [--juntos 1] [--so-comparar]   (~4 min por jogo)
@@ -48,7 +48,8 @@ function uvFala()  -- a resposta muda a cada passo: sempre a ultima prendeu a pa
   if n > 0 then worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[n - uvPasso % n].marker) else worldScreen:StepDialog() end
   return ''
 end
-function uvSolta() if e:GetActiveEngine() == worldScreen and worldScreen:CheckIfPaused() then worldScreen:TogglePauseGame(true) end end
+-- com a janela "Remover membros" aberta o jogo fica parado, como para o jogador: solto, quem ainda vinha entrar entrava por cima dela, e o motor caiu (IWD2, 25/12)
+function uvSolta() if e:GetActiveEngine() == worldScreen and worldScreen:CheckIfPaused() and not Infinity_IsMenuOnStack('WORLD_PICKPARTY') then worldScreen:TogglePauseGame(true) end end
 function uvPega(vaga)
   local n = 0
   if Infinity_IsMenuOnStack('WORLD_PICKPARTY') then
@@ -91,6 +92,17 @@ function uvDentro(nome, retratos)  -- a tabela do motor tem so quem esta na equi
     for _, x in ipairs(retratos) do if x == r then return true end end
   end
   return false
+end
+uvEsperas = 0
+function uvEspera(quem)  -- a ordem de entrar so conta quando a pessoa entrou ou a janela abriu: quem ainda estava se despedindo obedece segundos depois. Quem nao obedece perde a ordem
+  local falta = {}
+  for nome, retratos in pairs(quem) do if not uvDentro(nome, retratos) then falta[#falta + 1] = nome end end
+  if #falta > game:GetCharacterOverflowCount() then
+    uvEsperas = uvEsperas + 1
+    if uvEsperas <= (Infinity_IsMenuOnStack('WORLD_PICKPARTY') and 5 or 40) then uvN, uvQ = uvN - 1, Infinity_GetClockTicks() + 300 return end
+    if game:GetCharacterOverflowCount() == 0 then for _, nome in ipairs(falta) do uvLog('nao atendeu ' .. nome) uvA('ActionOverride("' .. nome .. '",ClearActions(Myself))') end end
+  end
+  uvEsperas = 0
 end
 function uvOrdem(quer, nome, retratos, f)
   if uvDentro(nome, retratos) == quer then uvLog('dispensada ' .. (quer and 'entra ' or 'sai ') .. nome) else f() end
@@ -181,6 +193,8 @@ def fases(area, postos, gente, blocos, no_save, pedra, retratos, calma=1):
                 continue
             out.append((400, calmo(vaga, " ".join(so_se(q, "true", chama(q)) for q in quem))))  # quem foi dispensado pode ter ido para a estalagem dele
             out.append((1200 * calma, calmo(vaga, " ".join(so_se(q, "true", um(q, "JoinParty()") + (" " + um(q, "LeaveParty()") if o == "vaivem" else "")) for q in quem))))
+            if o != "vaivem":
+                out.append((300, "uvEspera({" + ",".join(f"['{q}']={lista(q)}" for q in quem) + "})"))
             out.append((1300 * calma, f"uvPega({vaga})"))
         out += [(1500, "uvPega(1)"), (4500, calmo(1, E(f'SetGlobal("{MARCA}","GLOBAL",{b + 1})') + " " + salva)), (300, f"uvLog('bloco{b}')")]
         if b == 1:  # o 3o save rapido da partida
@@ -191,7 +205,7 @@ def fases(area, postos, gente, blocos, no_save, pedra, retratos, calma=1):
 def passos(blocos=BLOCOS, calma=1):
     t = "log:UVREF.chegada " * 4 + "saves:s,1 foto:chegada "
     for b in range(blocos):
-        t += f"log:UVREF.bloco{b} " * (4 * calma) + f"saves:s{b},1 foto:bloco{b} " + "log:UVREF.recarregou " * 2 * (b == 1)
+        t += f"log:UVREF.bloco{b} " * (6 * calma) + f"saves:s{b},1 foto:bloco{b} " + "log:UVREF.recarregou " * 2 * (b == 1)
     return t + "log:UVREF.fim"
 
 
@@ -240,7 +254,7 @@ def ler_puladas(linhas):
     """{bloco: {nome}} das ordens que a propria prova nao deu, porque a pessoa ja estava (ou ainda nao estava) na equipe: delas nao se cobra o resultado"""
     out, b = collections.defaultdict(set), 0
     for x in linhas:
-        if m := re.match(r"dispensada (?:entra|sai) (\S+)", x):
+        if m := re.match(r"(?:dispensada (?:entra|sai)|nao atendeu) (\S+)", x):
             out[b].add(m[1].lower())
         elif m := re.match(r"bloco(\d+)$", x):
             b = int(m[1]) + 1
@@ -345,7 +359,7 @@ def main(argv=None):
         saves, linhas = [ler(s) for s in pastas], linhas_de(a.destino / j)
         tirados = ler_tirados(linhas)
         trocas = sum(map(len, tirados.values()))
-        puladas = sum(x.startswith("dispensada ") for x in linhas)
+        puladas = sum(x.startswith(("dispensada ", "nao atendeu ")) for x in linhas)
         z = conferir(saves, planos[j], grupos[j], tirados, ler_puladas(linhas))
         print(f"{j} ({AREAS[j]}): {sum(map(len, planos[j][:a.ate]))} ordens em {len(grupos[j])} pessoas, {trocas} trocas com a equipe cheia, equipe nos saves {[len(s['equipe']) for s in saves]}: "
               + (f"{len(z)} problema(s)" if z else "certo"))

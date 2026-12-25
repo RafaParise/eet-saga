@@ -36,6 +36,15 @@ function uvEntra(onde)
   elseif onde == 'jogador' then Infinity_PopMenu() startEngine:OnLoadGameButtonClick() end
   return ''
 end
+-- o valor de uma variavel GLOBAL. C:GetGlobal NAO devolve nada ao Lua: so escreve na tela (medido em 25/12)
+function uvLe(nome) return tonumber(Infinity_GetScriptVarInt(nome)) or 0 end
+-- tela de texto de capitulo: o relogio das fases mora na barra do jogo e para enquanto ela esta aberta; 3 s depois de abrir, aperta PRONTO
+function uvCapitulo()
+  local t = Infinity_GetClockTicks()
+  if not uvCapT or t - uvCapT > 20000 then uvCapT, uvCapFoi = t, false uvLog('tela de capitulo') end
+  if t - uvCapT > 3000 and not uvCapFoi and chapterScreen:IsDoneButtonClickable() then uvCapFoi = true chapterScreen:OnDoneButtonClick() end
+  return ''
+end
 function uvD(nome, t, fundo)
   if type(t) ~= 'table' then uvLog(nome .. ' = ' .. tostring(t)) return end
   for k, v in pairs(t) do
@@ -45,6 +54,8 @@ function uvD(nome, t, fundo)
 end
 """
 GANCHOS = {"name 'START_MAIN'": "uvEntra('menu')", "name 'START_SP'": "uvEntra('jogador')", "name 'LOAD'": "uvEntra('lista')", "name 'LEFT_SIDEBAR'": "uvTick()"}
+
+CAPITULO = {"name 'CHAPTER'": "uvCapitulo()", "name 'EPILOGUE'": "uvCapitulo()"}  # so para quem pedir, em `ganchos`
 
 
 def lua(casos, extra=""):
@@ -71,7 +82,7 @@ def tranca(copia, avisa=print):
 
 def limpo(menu):
     """o ui.menu sem nenhum gancho de prova, mesmo posto duas vezes"""
-    return re.sub(r"""\tlabel\n\t\{\n\t\tarea 0 0 1 1\n\t\ttext lua "uv(?:Entra\('\w+'\)|Tick\(\))"\n\t\ttext style "label"\n\t\}\n""", "", menu)
+    return re.sub(r"""\tlabel\n\t\{\n\t\tarea 0 0 1 1\n\t\ttext lua "uv(?:Entra\('\w+'\)|Tick\(\)|Capitulo\(\))"\n\t\ttext style "label"\n\t\}\n""", "", menu)
 
 
 def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400):

@@ -37,3 +37,13 @@ def test_pasta_vazia_nao_conta(tmp_path):
     (tmp_path / "cheia").mkdir()
     (tmp_path / "cheia/12.txt").write_text("x.itm\ny.spl\n")
     assert cc.abertos(tmp_path) == {"cheia": {"x.itm", "y.spl"}}
+
+
+def test_motivo_que_aponta_prova_so_vale_com_ela_certa(tmp_path):
+    x, m = um({"z.cre"}, {}), {"MOD:1": {"prova": "volta", "porque": "confere o ouro"}}
+    (tmp_path / "volta.saida").write_text("0\n")
+    assert "confere o ouro" in cc.motivo(m, x, cc.placar(tmp_path)) and cc.motivo(m, x, {"volta": False}) is None and cc.motivo(m, x) is None
+
+
+def test_nome_misturado_volta_ao_certo():
+    assert cc.nome_legivel("RecrutÃ¡veis") == "Recrutáveis" and cc.nome_legivel("Ladrões") == "Ladrões"

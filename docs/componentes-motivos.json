@@ -1,0 +1,30 @@
+{
+ "UNIVO_EET:400": {
+  "prova": "estalagem",
+  "porque": "quem espera na Estalagem do Braço Amigo numa partida nova: a prova abre uma e acha cada um, vivo e recrutável"
+ },
+ "UNIVO_EET:1000": {
+  "prova": "estalagem",
+  "porque": "o mesmo da 400, para Kivan, Coran, Faldorn e Eldoth"
+ },
+ "UNIVO_CONTINUIDADE:0": {
+  "prova": "viagem",
+  "porque": "itens na volta do Vale do Vento Gelado: a prova vai, volta e confere cada item da equipe"
+ },
+ "UNIVO_CONTINUIDADE:1": {
+  "prova": "viagem",
+  "porque": "ouro na volta do Vale do Vento Gelado: a prova compara antes e depois"
+ },
+ "UNIVO_EET:680": {
+  "prova": "racas",
+  "porque": "gnomo em qualquer escola de magia: a prova cria um gnomo transmutador"
+ },
+ "UNIVO_EET:1070": {
+  "prova": "arco",
+  "porque": "a flecha na corda: a prova fotografa o arqueiro mirando e atirando"
+ },
+ "BP-BGT-WORLDMAP:0": {
+  "prova": "mapa",
+  "porque": "o mapa do mundo: a prova abre o mapa em cada região e viaja por ele"
+ }
+}

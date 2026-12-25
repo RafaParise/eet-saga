@@ -10,7 +10,8 @@
 Uso: python3 provar_gatilhos_iwd.py COPIA DESTINO [--casos trolls,templo] [--juntos 1] [--so-comparar]   (~2 min por caso). Saida 0 = certo; 1 = defeito; 2 = sem prova
 """
 import argparse
-import re
+import contextlib
+import os
 import struct
 import sys
 from pathlib import Path
@@ -51,10 +52,35 @@ def controle(l):
     sys.exit("nenhum troll de controle")
 
 
-def simbolo(l, arq, n):
-    a = l.over.get(f"{arq}.ids")
-    t = (a.read_bytes() if a else l.jogo.conteudo(arq, 0x3F0)).decode("latin-1")
-    return next(m[2] for x in t.splitlines() if (m := re.match(r"\s*(0x[0-9a-fA-F]+|\d+)\s+(\w+)", x)) and int(m[1], 0) == n)
+def nome_de(n):
+    """o nome interno que o bicho ganha na copia, para ser o alvo certo"""
+    return f"UV{n}"
+
+
+@contextlib.contextmanager
+def nomeados(copia, l, bichos):
+    """as fichas dos bichos no override da copia com nome interno proprio; ao sair, tudo como estava"""
+    if bichos and not copia.resolve().name.startswith("_prova"):
+        sys.exit("so numa copia chamada _prova-*")
+    antes = {}
+    try:
+        for n in bichos:
+            arq = l.over.get(f"{n}.cre") or copia / "override" / f"{n}.cre"
+            antes[arq] = arq.read_bytes() if arq.exists() else None
+            b = bytearray(l.ler(n, "cre"))
+            b[0x280:0x2A0] = nome_de(n).encode().ljust(32, b"\0")
+            troca_arquivo(arq, bytes(b))
+        yield
+    finally:
+        for arq, d in antes.items():
+            troca_arquivo(arq, d) if d is not None else arq.unlink(missing_ok=True)
+
+
+def troca_arquivo(arq, dados):
+    """arquivo novo no lugar do velho: a copia pode dividir o disco com o jogo"""
+    tmp = arq.with_name(arq.name + ".uv")
+    tmp.write_bytes(dados)
+    os.replace(tmp, arq)
 
 
 def espacados(l, area, quantos, passo=160, centro=(1500, 1500)):
@@ -78,7 +104,7 @@ def fases(caso, l):
         bichos = [*TROLLS, controle(l)]
         postos = espacados(l, "bg2700", len(bichos))
         out = [(12000, f"uvA('SetGlobal(\"UVP169\",\"GLOBAL\",1)') uvC:MoveToArea('BG2700')")]
-        alvo = {n: f'[0.0.{simbolo(l, "race", l.ler(n, "cre")[0x272])}.{simbolo(l, "class", l.ler(n, "cre")[0x273])}]' for n in bichos}
+        alvo = {n: f'"{nome_de(n)}"' for n in bichos}  # pelo nome: "o mais perto desta raca" errava o invisivel e o vizinho igual (25/12)
         out += IMORTAL
         for tipo, quanto in (("SLASHING", 300), ("FIRE", 200)):
             for n, (x, y) in zip(bichos, postos):
@@ -194,10 +220,11 @@ def main(argv=None):
     a = a.parse_args(argv)
     l = Leitor(a.copia)
     if not a.so_comparar:
-        r = p.rodar(a.copia, a.destino, {c: fases(c, l) for c in a.casos}, {c: passos(c) for c in a.casos}, base=a.base, ganchos=pe.GANCHOS, juntos=a.juntos, extra=pe.AJUDA + ULTIMA)
+        with nomeados(a.copia, l, [*TROLLS, controle(l)] if "trolls" in a.casos else []):
+            r = p.rodar(a.copia, a.destino, {c: fases(c, l) for c in a.casos}, {c: passos(c) for c in a.casos}, base=a.base, ganchos={**pe.GANCHOS, **p.CAPITULO}, juntos=a.juntos, extra=pe.AJUDA + ULTIMA)
         for c, z in r.items():
             print(*(f"{c}: {x}" for x in z if x.startswith("ERRO")), sep="\n")
-    ruim = falta = 0
+    ruim = falta = mudos = 0
     for c in a.casos:
         saves = [pe.do_bloco(a.destino / c / f"s{n}", n) for n in (1, 2)]
         if None in saves:
@@ -207,8 +234,9 @@ def main(argv=None):
         z = julgar(c, *(ler(s, q) for s, q in zip(saves, ONDE[c])), [*TROLLS, controle(l)])
         print(f"{c}: {'certo' if not z else ''}", *z, sep="\n  " if z else "")
         ruim += len(z)
-    print(f"{len(a.casos)} casos: {ruim} defeito(s), {falta} sem prova")
-    return 1 if ruim else 2 if falta else 0
+        mudos += sum("SEM PROVA" in x for x in z)
+    print(f"{len(a.casos)} casos: {ruim - mudos} defeito(s), {falta + mudos} sem prova")
+    return 1 if ruim > mudos else 2 if falta or mudos else 0
 
 
 if __name__ == "__main__":

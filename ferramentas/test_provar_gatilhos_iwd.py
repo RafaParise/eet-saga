@@ -1,5 +1,6 @@
 """P169: o julgamento dos trolls separa defeito do jogo de golpe que nao chegou, e reconhece a ficha com a 1a letra trocada pelo save. Sem jogo."""
 import provar_gatilhos_iwd as g
+import pytest
 
 
 def save(ficha, vida, vivo=True):
@@ -37,3 +38,18 @@ def test_sarevok_so_vale_se_chegou_ao_dragonspear_com_o_capitulo_certo():
     assert g.julgar("sarevok", um, {"onde": "BD0120", "glob": {"CHAPTER": 7, "ENDOFBG1": 1}}) == []
     assert any("nao no Dragonspear" in x for x in g.julgar("sarevok", um, {"onde": "BG0110", "glob": {"CHAPTER": 7, "ENDOFBG1": 1}}))
     assert any("capitulo" in x for x in g.julgar("sarevok-imoen", um, {"onde": "BD0120", "glob": {"CHAPTER": 13}}))
+
+
+def test_bicho_ganha_nome_na_copia_e_tudo_volta_mesmo_com_erro(tmp_path):
+    copia = tmp_path / "_prova-x"
+    (copia / "override").mkdir(parents=True)
+    tinha = copia / "override/troll.cre"
+    tinha.write_bytes(bytes(0x2D4))
+
+    class L:
+        over = {"troll.cre": tinha}
+        ler = staticmethod(lambda n, t: bytes(0x2D4))
+    with pytest.raises(RuntimeError), g.nomeados(copia, L, ["troll", "revnant"]):
+        assert [(copia / f"override/{n}.cre").read_bytes()[0x280:].split(b"\0")[0] for n in ("troll", "revnant")] == [b"UVtroll", b"UVrevnant"]
+        raise RuntimeError
+    assert [f.name for f in (copia / "override").iterdir()] == ["troll.cre"] and tinha.read_bytes() == bytes(0x2D4)

@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P166, P168, P169 e P180: a prova lê variável do jogo de verdade (GetGlobal não devolve nada ao Lua), aperta Pronto na tela de capítulo e espera a pessoa entrar na equipe; desfile dos componentes sem prova
 - P122: arma comum aparece inteira na figura das raças grandes (414 desenhos saíam cortados; sobram 20, com até 4 pontos)
 - P196: detector de item preso, invisível ou inexistente, e o componente 1260 que conserta; a montagem da interface tira os 975 em diante antes da aparência
 - P166: IWD1 inteiro certo (40 ordens, 29 trocas com a equipe cheia)

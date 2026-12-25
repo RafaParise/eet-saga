@@ -161,7 +161,6 @@ def montar(base, l, gente, sorte):
 
 
 LUA = r"""
-function uvLe(nome) return uvC:GetGlobal(nome, 'GLOBAL') end
 function uvPoe(nome, x) uvA('SetGlobal("' .. nome .. '","GLOBAL",' .. x .. ')') end
 -- le o que saiu na onda passada e manda a proxima: nunca o mesmo feitico nos dois lados da mesma onda, senao a variavel nao diria de quem foi
 function uvOnda(k)

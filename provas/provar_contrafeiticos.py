@@ -18,6 +18,7 @@ Saida 0 = tudo como a regra; 1 = algo diferente; 2 = falta prova.
 import argparse
 import collections
 import json
+import re
 import struct
 import sys
 import time
@@ -245,7 +246,7 @@ def julgar(x, contra, gente, ss, solto=()):
             quadro[s] = [sum(n for k, n in z.items() if k[3] == s) for z in (cf, cd)]
         ficou = [k for k in cf if min(cf[k], cd[k]) > cq[k]]
         sumiu = [k for k in cf if cd[k] < cq[k] and (k[3], k[0]) not in solto]
-        diz = "; ".join([f"FICOU {k[3]} op {k[0]}" for k in ficou[:6]] + [f"SUMIU {k[3]} op {k[0]}" for k in sumiu[:6]])
+        diz = "; ".join([f"FICOU {k[3]} op {k[0]}" for k in ficou[:6]] + [f"SUMIU {k[3]} op {k[0]}" for k in sumiu[:None if contra == "nada" else 6]])
         out.append((not diz, g, sp, diz or f"{sum(cf.values())} efeitos, {sum((cf - cq).values())} tirados"))
     return out, quadro
 
@@ -311,7 +312,7 @@ def main(argv=None):
             js, quadro = julgar(x, k, z, saves(o.destino / c), solto)
             if k == "nada":
                 for *_, diz in js:
-                    solto |= {(t.split()[1], int(t.split()[3])) for t in diz.split("; ") if t.startswith("SUMIU")}
+                    solto |= {(m[1], int(m[2])) for m in map(re.compile(r"SUMIU (\S*) op (\d+)").match, diz.split("; ")) if m}
                 if "nada" not in casos:
                     continue
             tabela.setdefault(k, {}).update(quadro)

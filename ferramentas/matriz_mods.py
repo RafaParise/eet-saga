@@ -103,7 +103,7 @@ def pasta_do_registro(jogo, tp2):
             return None
     m = re.search(r'^\s*BACKUP\s+[~"]([^~"]+)[~"]', decodificar(p.read_bytes()), re.M | re.I)
     p = jogo
-    for parte in m[1].strip("/").split("/") if m else ["?"]:
+    for parte in m[1].replace("\\", "/").strip("/").split("/") if m else ["?"]:
         p = next((x for x in p.iterdir() if x.name.lower() == parte.lower()), None) if p else None
     return p
 

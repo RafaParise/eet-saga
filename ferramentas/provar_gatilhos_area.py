@@ -118,7 +118,7 @@ def fases(lote):
     for x in lote:
         a = x["area"].upper()
         poe = " ".join(E(f'SetGlobal("{k}","{onde}",{val})') for (k, onde), val in x["prep"].items())
-        out += [(9000, f"{E('EndCutSceneMode()')} uvC:MoveToArea('{a}')"), (6000, poe), (300, f"uvLog('gat {x['n']} ' .. tostring(uvC:GetGlobal('UVG{x['n']}','GLOBAL')))")]
+        out += [(9000, f"{E('EndCutSceneMode()')} uvC:MoveToArea('{a}')"), (6000, poe), (300, f"uvLog('gat {x['n']} ' .. uvLe('UVG{x['n']}'))")]
     return [(ms, "uvSolta() " + y) for ms, y in out] + [(1500, E("EndCutSceneMode()")), (5000, E(f'SetGlobal("{pe.MARCA}","GLOBAL",1)') + " " + E("SaveGame(1)")), (300, "uvLog('fim')")]
 
 
@@ -180,7 +180,7 @@ def disparar(l, copia, destino, da, base, por_partida):
                 antes[arq] = arq.read_bytes() if arq.exists() else None
                 por(arq, marcar(l.ler(rot, "bcs"), por_rot[rot]))
             try:
-                r = p.rodar(copia, destino, {nome: fases(lote)}, {nome: passos(lote)}, base=base, ganchos=pe.GANCHOS, juntos=1, extra=pe.AJUDA, prazo=700)
+                r = p.rodar(copia, destino, {nome: fases(lote)}, {nome: passos(lote)}, base=base, ganchos={**pe.GANCHOS, **p.CAPITULO}, juntos=1, extra=pe.AJUDA, prazo=700)
                 erros = [y for y in r[nome] if y.startswith("ERRO")]
             except p.subprocess.TimeoutExpired:
                 erros = ["passou do prazo da partida"]

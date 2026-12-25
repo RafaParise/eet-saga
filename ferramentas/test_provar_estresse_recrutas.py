@@ -1,6 +1,8 @@
 """P166: o conferidor acusa quem some, se repete, muda de ficha, fica na equipe depois de dispensado ou nao entra? E o sorteio repete com a semente e cobre todos? Sem jogo."""
 import copy
 import random
+import shutil
+import subprocess
 
 import provar_estresse_recrutas as pe
 import pytest
@@ -90,3 +92,26 @@ def test_ordem_que_a_prova_pulou_nao_e_cobrada_so_naquele_bloco():
     s[1]["equipe"].append("p7")
     assert any("p7 foi dispensado" in x for x in pe.conferir(s, PLANO, GENTE, {}, pe.ler_puladas(["bloco0", "dispensada sai p7"])))
     assert pe.conferir(s, PLANO, GENTE, {}, pe.ler_puladas(["dispensada sai p7", "bloco0"])) == []
+
+
+def test_a_proxima_ordem_espera_a_pessoa_entrar_e_quem_nao_obedece_perde_a_ordem(tmp_path):
+    luajit = shutil.which("luajit")
+    if not luajit:
+        pytest.skip("sem luajit")
+    (tmp_path / "t.lua").write_text("""
+characters, sobra, janela, log, mandou, uvN, uvQ, uvDito = {}, 0, false, {}, {}, 10, 0, 0
+game = {GetCharacterOverflowCount = function() return sobra end}
+function Infinity_GetClockTicks() return 1000 end
+function Infinity_IsMenuOnStack() return janela end
+function uvLog(t) log[#log + 1] = t end
+function uvA(t) mandou[#mandou + 1] = t end
+""" + pe.AJUDA + """
+local quem = {anomen = {'nanomen'}}
+uvEspera(quem) assert(uvN == 9)                                             -- nem entrou nem ha janela: a fase volta
+characters = {{portrait = 'NANOMEN'}} uvN = 10 uvEspera(quem) assert(uvN == 10 and #log == 0)
+characters, sobra, janela = {}, 1, true uvEspera(quem) assert(uvN == 10)     -- a janela abriu por causa dele: segue
+sobra, janela = 0, false for _ = 1, 40 do uvN = 10 uvEspera(quem) assert(uvN == 9) end
+uvN = 10 uvEspera(quem) assert(uvN == 10 and log[1] == 'nao atendeu anomen' and mandou[1]:find('ClearActions'))
+""")
+    subprocess.run([luajit, tmp_path / "t.lua"], check=True)
+    assert pe.ler_puladas(["bloco0", "nao atendeu Anomen"]) == {1: {"anomen"}}
