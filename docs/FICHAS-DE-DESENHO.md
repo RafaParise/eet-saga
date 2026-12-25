@@ -1,0 +1,146 @@
+# Fichas de desenho de todos os itens visíveis (P130)
+
+Gerado por `ferramentas/gerar_ficha_desenho.py`; a ficha completa fica em `~/Jogos/_fichas-desenho/fichas.json` (texto comprado, fora do git).
+Tamanho, material e cor saem de palavras do texto: são pista para ler a ficha, não decisão.
+
+| Tipo | Itens | Desenhos de ícone | Bonecos | Dividem ícone com item de outro nome | Texto fala em tamanho grande | Texto contradiz os dados |
+|---|---|---|---|---|---|---|
+| espada longa, bastarda, katana | 272 | 165 | 8 | 134 | 16 | 72 |
+| armadura | 249 | 176 | 7 | 76 | 6 | 6 |
+| escudo | 136 | 114 | 13 | 28 | 29 | 7 |
+| machado | 113 | 72 | 2 | 55 | 14 | 16 |
+| adaga | 109 | 70 | 3 | 53 | 2 | 37 |
+| elmo | 106 | 79 | 20 | 33 | 5 | 0 |
+| arco | 85 | 57 | 2 | 42 | 3 | 12 |
+| maça | 79 | 50 | 3 | 44 | 7 | 18 |
+| cajado | 79 | 50 | 7 | 38 | 2 | 12 |
+| martelo | 75 | 42 | 2 | 48 | 18 | 16 |
+| espada curta | 72 | 40 | 2 | 43 | 1 | 14 |
+| capa | 63 | 50 | 2 | 19 | 1 | 1 |
+| besta | 56 | 41 | 1 | 23 | 1 | 14 |
+| alabarda | 49 | 28 | 1 | 30 | 4 | 9 |
+| mangual | 48 | 31 | 4 | 19 | 0 | 11 |
+| estrela da manhã | 42 | 20 | 2 | 29 | 1 | 6 |
+| arma de arremesso | 42 | 26 | 1 | 24 | 1 | 5 |
+| lança | 40 | 27 | 1 | 21 | 2 | 9 |
+| funda | 32 | 24 | 1 | 14 | 3 | 2 |
+
+1747 itens visíveis, 1162 artes a desenhar, 82 bonecos de hoje; 1 sem ícone que abra: BDDAGG02
+
+## Texto fala em tamanho grande (candidatos do P122)
+- AX1H13 Saqueador do Gelo (machado)
+- BDBONE02 Clava de Ettin (maça)
+- BDBOW05 Arco Curto Selvagem (arco)
+- BDHALB01 Pique da Tempestade (alabarda)
+- BDHELM05 Caneca de Batalha (elmo)
+- BDLEAT02 Armadura de Pele Goblin (armadura)
+- BDLEAT03 Traje de Raconteur (armadura)
+- BDSW1H07 Faca da Família Pritchard (adaga)
+- BEETSHLD Escudo de Besouro Rinoceronte (escudo)
+- BLUN11 Esmaga Crânio de Krotan (maça)
+- BLUN29 Estrela da Tempestade +5 (maça)
+- BLUN36 Clava +1 (maça)
+- BOW11 Braço Forte (arco)
+- CDAX2H5 Machado de Duas Mãos +4: O Estandarte de Batalha (machado)
+- CDAX2H6 Machado de Duas Mãos +5: O Estandarte de Batalha (machado)
+- CDSW2H07 Arauto (espada longa, bastarda, katana)
+- CDYOUNG Ira Jovem +5 (machado)
+- CONE Ciclocone (elmo)
+- DART06 Pedra Gigante (arma de arremesso)
+- DNTSHD1 Escudo Partido de Tiernon +1 (escudo)
+- DNTSHD2 Escudo Partido de Tiernon +2 (escudo)
+- DW#KAKAT Katana Mágica +2 (espada longa, bastarda, katana)
+- DW#SHSPI Ficha de Mudança de Forma para Aranha (adaga)
+- GIVING A Estrela Dedicada +3 (estrela da manhã)
+- GLIMGLM Capa de Glimglam +1 (capa)
+- GSLEEP Sono do Gigante +3 (martelo)
+- HALB09 Onda (alabarda)
+- HAMM04 Esmigalhador de Patelas (martelo)
+- HAMM05 Punho de Borok (martelo)
+- HAMM06 Arremessador Anão (martelo)
+- HAMM07 Martelo dos Relâmpagos (martelo)
+- HAMM09 Crom Faeyr (martelo)
+- HAMM11 Martelo da Runa +5 (martelo)
+- HELMPAT Elmo do Patriota (elmo)
+- IDREAVER A Saqueadora da Donzela da Neve +2 (espada longa, bastarda, katana)
+- INTRCES Intercessão +1 (espada longa, bastarda, katana)
+- J2HAXE Machado de Joril +3 (machado)
+- JAMISON Funda de Jamison +4 (funda)
+- KINETIC Lança Cinética +2 (lança)
+- LEAT20 Pele de Aeger (armadura)
+- LONESOM Estrada Solitária +3 (machado)
+- MISC4Q A Espada do Ogro (espada longa, bastarda, katana)
+- MYSTERY Mistério dos Mortos +3 (escudo)
+- NYMSHLD Escudo de Besouro Rinoceronte de Nym +2 (escudo)
+- OHBSHLD1 Escudo de Kazrah (escudo)
+- OHIOUN01 Pedra Ioun Vermelha Escura (elmo)
+- OHIOUN03 Pedra Ioun Clara (elmo)
+- ORRSHLD Escudo de Besouro Rinoceronte de Orrick +3 (escudo)
+- PLAT17 Armadura de T'rachie (armadura)
+- PLAT24 O Bastião de Magma (armadura)
+- SECRET05 Grande Unidade de Metal (armadura)
+- SERRATE Lâmina Óssea Serrilhada +3 (espada longa, bastarda, katana)
+- SHLD02P Escudo Grande de Alta Qualidade (escudo)
+- SHLD05 Escudo Grande (escudo)
+- SHLD05A Escudo Grande (escudo)
+- SHLD06 Escudo Grande +1 (escudo)
+- SHLD06A Escudo Grande +1 (escudo)
+- SHLD15 Escudo Grande (escudo)
+- SHLD15A Escudo Grande (escudo)
+- SHLD16 Escudo Grande (escudo)
+- SHLD16A Escudo Grande (escudo)
+- SHLD30 Escudo Grande +2 (escudo)
+- SHLD30A Escudo Grande +2 (escudo)
+- SPER12 Espigão de Ixil +6 (lança)
+- STAF21 Cajado do Aríete +4 (cajado)
+- STAF22 Cajado do Aríete +6 (cajado)
+- SW1H34 Albruin (espada longa, bastarda, katana)
+- SW1P01 Corte da Víbora (espada longa, bastarda, katana)
+- SW2H07 Arauto (espada longa, bastarda, katana)
+- SW2H21 Montante Psiônico (espada longa, bastarda, katana)
+- U2HAM2A Martelo de Guerra Gigante (martelo)
+- U2HAX2A Machado de Duas Mãos de Fogo +1 (machado)
+- U2HAX3A Machado de Duas Mãos Infectado +2 (machado)
+- U2HAX3B Machado de Duas Mãos +2: Doador de Vida (machado)
+- U2HAX4A Machado de Duas Mãos de Translocação Maior +2 (machado)
+- U2HAX4B Machado de Duas Mãos de Resistência +3 (machado)
+- U2HAX5A Fado do Adversário +4 (machado)
+- UHALB2C Alabarda Gigante (alabarda)
+- ULBOW1A Arco Longo Imenso (arco)
+- USHLD2A Escudo Grande Reforçado +1 (escudo)
+- USHLD2B Escudo Grande +1 de Desvio de Projéteis (escudo)
+- USHLD3A Escudo Grande Reforçado +2 (escudo)
+- USHLD3B Escudo Torre +3 (escudo)
+- USHLD4A Escudo Grande de Força +1 (escudo)
+- UTSWD2A Montante Gigante (espada longa, bastarda, katana)
+- VALIANT Valente +2 (espada longa, bastarda, katana)
+- WAS2H Adaga de Joril (espada longa, bastarda, katana)
+- XBOW08 Besta de Cabelo de Gigante (besta)
+- Z0AX2HBD Grande Morte (machado)
+- Z0HALB96 Alabarda Maciça do Ódio +4 (alabarda)
+- Z0HAMMSC Chama-Tempestades (martelo)
+- Z0HAMT01 Martelo de Arremesso (martelo)
+- Z0HAMT02 Martelo de Arremesso de Mestre (martelo)
+- Z0HAMT03 Martelo de Arremesso +1 (martelo)
+- Z0HAMT04 Martelo de Arremesso +2 (martelo)
+- Z0HAMT05 Martelo de Arremesso +3 (martelo)
+- Z0HAMT06 Martelo de Arremesso +4 (martelo)
+- Z0HAMT08 Martelo de Arremesso do Retorno (martelo)
+- Z0HAMT10 Martelo de Arremesso do Trovão +2 (martelo)
+- Z0SHLD16 Escudo Grande +1 (escudo)
+- Z0SHLD85 Escudo de Corpo da Resistência à Magia +1 (escudo)
+- Z0SHLD86 Escudo de Corpo da Proteção contra Encantos +1 (escudo)
+- Z0SHLD87 Escudo de Corpo da Resistência à Magia (escudo)
+- Z0SLNGSS Pardal (funda)
+- Z0SWDBWR Ira (espada longa, bastarda, katana)
+- Z1CLUBMK Memórias de Kuldahar (maça)
+- Z1SHLDKD Cabeça-Dura (escudo)
+- Z1SHLDSG Gorro do Gigante Triste (escudo)
+- Z5CLUBBT Tocha Eterna de Belib (maça)
+- Z6SWDCSS Cimitarra das Almas +3 (espada longa, bastarda, katana)
+- ZZ35LS Cicatriz de Letto (espada curta)
+- ZZH6DH Martelo Anão Mata-Gigantes +5 (martelo)
+- ZZH8GK Matadora de Gigantes +1, +4 contra gigantes (funda)
+- ZZN6GC Cutelo de Guktok +2 (machado)
+- ZZR6WB Praga Alada (espada longa, bastarda, katana)
+- ZZS6SC Esmagadora da Perdição da Aranha Maligna +2 (maça)

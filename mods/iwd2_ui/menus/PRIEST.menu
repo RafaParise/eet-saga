@@ -1,0 +1,1029 @@
+`
+unmemorizingPriestSpell = ui2Acende
+`
+menu
+{
+	name 'PRIEST'
+	align center top
+	greyscale lua "priestBookEnabled == false"
+	onOpen
+	"
+			pushSidebars()
+			setPriestBookLevel(1, true)
+		"
+	onClose
+	"
+			popSidebars()
+		"
+	button
+	{
+		enabled "CurrentlyInGame()"
+		on escape
+		action
+		"
+			e:SelectEngine(worldScreen)
+		"
+	}
+	label
+	{
+		enabled "ui2Monta('priest')"
+		area 0 0 1 1
+	}
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2LIVRO
+	}
+	label
+	{
+		area 28 29 264 36
+		text lua "characters[id].name"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 27 102 266 420
+		bitmap lua "characters[id].portrait"
+	}
+	button
+	{
+		area 349 24 131 31
+		bam UI2ABCLA
+		sequence 0
+		text lua "'Mago'"
+		text style "button"
+		text point 9
+		action
+		"
+			e:GetActiveEngine():OnLeftPanelButtonClick(5)
+		"
+	}
+	button
+	{
+		area 488 24 130 31
+		bam UI2ABCLA
+		sequence 1
+		text lua "'Sacerdote'"
+		text style "button"
+		text point 9
+		frame 2
+		action
+		"
+			
+		"
+	}
+	label
+	{
+		area 324 64 292 24
+		text lua "Infinity_FetchString(11944)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 630 64 292 24
+		text lua "Infinity_FetchString(11945)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 324 500 239 25
+		text lua "ui2VagasNome('priest')"
+		text style "label"
+		text align center center
+		text point 9
+	}
+	label
+	{
+		area 575 499 41 26
+		text lua "ui2Vagas('priest')"
+		text style "normal"
+		text align center center
+		text point 9
+	}
+	label
+	{
+		area 950 26 50 48
+		text lua "currentSpellLevel"
+		text style "label"
+		text align center center
+	}
+	button
+	{
+		area 950 26 50 48
+		tooltip lua "getUiString('LEVEL_LABEL')"
+	}
+	button
+	{
+		area 947 79 54 49
+		bam UI2NIVEL
+		sequence 0
+		frame lua "getSpellHighlight(1)"
+		enabled "maxPriestPage > 0"
+		action "setPriestBookLevel(1)"
+	}
+	button
+	{
+		area 947 129 54 49
+		bam UI2NIVEL
+		sequence 1
+		frame lua "getSpellHighlight(2)"
+		enabled "maxPriestPage > 1"
+		action "setPriestBookLevel(2)"
+	}
+	button
+	{
+		area 947 179 54 49
+		bam UI2NIVEL
+		sequence 2
+		frame lua "getSpellHighlight(3)"
+		enabled "maxPriestPage > 2"
+		action "setPriestBookLevel(3)"
+	}
+	button
+	{
+		area 947 229 54 49
+		bam UI2NIVEL
+		sequence 3
+		frame lua "getSpellHighlight(4)"
+		enabled "maxPriestPage > 3"
+		action "setPriestBookLevel(4)"
+	}
+	button
+	{
+		area 947 279 54 49
+		bam UI2NIVEL
+		sequence 4
+		frame lua "getSpellHighlight(5)"
+		enabled "maxPriestPage > 4"
+		action "setPriestBookLevel(5)"
+	}
+	button
+	{
+		area 947 329 54 49
+		bam UI2NIVEL
+		sequence 5
+		frame lua "getSpellHighlight(6)"
+		enabled "maxPriestPage > 5"
+		action "setPriestBookLevel(6)"
+	}
+	button
+	{
+		area 947 379 54 49
+		bam UI2NIVEL
+		sequence 6
+		frame lua "getSpellHighlight(7)"
+		enabled "maxPriestPage > 6"
+		action "setPriestBookLevel(7)"
+	}
+	label
+	{
+		area 325 100 37 41
+		text lua "ui2Conta(1)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[1] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 372 100 41 41
+		enabled "ui2Mem[1] ~= nil"
+		bam lua "ui2Mem[1].icon"
+		opacity lua "ui2Mem[1].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 372 100 41 41
+		enabled "ui2Aceso(1)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 372 100 41 41
+		enabled "ui2Mem[1] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[1].name)"
+		action "ui2Tira(1, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[1])"
+	}
+	label
+	{
+		area 426 100 37 41
+		text lua "ui2Conta(2)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[2] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 474 100 41 41
+		enabled "ui2Mem[2] ~= nil"
+		bam lua "ui2Mem[2].icon"
+		opacity lua "ui2Mem[2].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 474 100 41 41
+		enabled "ui2Aceso(2)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 474 100 41 41
+		enabled "ui2Mem[2] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[2].name)"
+		action "ui2Tira(2, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[2])"
+	}
+	label
+	{
+		area 527 100 37 41
+		text lua "ui2Conta(3)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[3] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 575 100 41 41
+		enabled "ui2Mem[3] ~= nil"
+		bam lua "ui2Mem[3].icon"
+		opacity lua "ui2Mem[3].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 575 100 41 41
+		enabled "ui2Aceso(3)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 575 100 41 41
+		enabled "ui2Mem[3] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[3].name)"
+		action "ui2Tira(3, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[3])"
+	}
+	label
+	{
+		area 325 150 37 41
+		text lua "ui2Conta(4)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[4] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 372 150 41 41
+		enabled "ui2Mem[4] ~= nil"
+		bam lua "ui2Mem[4].icon"
+		opacity lua "ui2Mem[4].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 372 150 41 41
+		enabled "ui2Aceso(4)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 372 150 41 41
+		enabled "ui2Mem[4] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[4].name)"
+		action "ui2Tira(4, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[4])"
+	}
+	label
+	{
+		area 426 150 37 41
+		text lua "ui2Conta(5)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[5] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 474 150 41 41
+		enabled "ui2Mem[5] ~= nil"
+		bam lua "ui2Mem[5].icon"
+		opacity lua "ui2Mem[5].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 474 150 41 41
+		enabled "ui2Aceso(5)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 474 150 41 41
+		enabled "ui2Mem[5] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[5].name)"
+		action "ui2Tira(5, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[5])"
+	}
+	label
+	{
+		area 527 150 37 41
+		text lua "ui2Conta(6)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[6] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 575 150 41 41
+		enabled "ui2Mem[6] ~= nil"
+		bam lua "ui2Mem[6].icon"
+		opacity lua "ui2Mem[6].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 575 150 41 41
+		enabled "ui2Aceso(6)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 575 150 41 41
+		enabled "ui2Mem[6] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[6].name)"
+		action "ui2Tira(6, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[6])"
+	}
+	label
+	{
+		area 325 200 37 41
+		text lua "ui2Conta(7)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[7] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 372 200 41 41
+		enabled "ui2Mem[7] ~= nil"
+		bam lua "ui2Mem[7].icon"
+		opacity lua "ui2Mem[7].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 372 200 41 41
+		enabled "ui2Aceso(7)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 372 200 41 41
+		enabled "ui2Mem[7] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[7].name)"
+		action "ui2Tira(7, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[7])"
+	}
+	label
+	{
+		area 426 200 37 41
+		text lua "ui2Conta(8)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[8] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 474 200 41 41
+		enabled "ui2Mem[8] ~= nil"
+		bam lua "ui2Mem[8].icon"
+		opacity lua "ui2Mem[8].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 474 200 41 41
+		enabled "ui2Aceso(8)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 474 200 41 41
+		enabled "ui2Mem[8] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[8].name)"
+		action "ui2Tira(8, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[8])"
+	}
+	label
+	{
+		area 527 200 37 41
+		text lua "ui2Conta(9)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[9] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 575 200 41 41
+		enabled "ui2Mem[9] ~= nil"
+		bam lua "ui2Mem[9].icon"
+		opacity lua "ui2Mem[9].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 575 200 41 41
+		enabled "ui2Aceso(9)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 575 200 41 41
+		enabled "ui2Mem[9] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[9].name)"
+		action "ui2Tira(9, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[9])"
+	}
+	label
+	{
+		area 325 250 37 41
+		text lua "ui2Conta(10)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[10] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 372 250 41 41
+		enabled "ui2Mem[10] ~= nil"
+		bam lua "ui2Mem[10].icon"
+		opacity lua "ui2Mem[10].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 372 250 41 41
+		enabled "ui2Aceso(10)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 372 250 41 41
+		enabled "ui2Mem[10] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[10].name)"
+		action "ui2Tira(10, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[10])"
+	}
+	label
+	{
+		area 426 250 37 41
+		text lua "ui2Conta(11)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[11] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 474 250 41 41
+		enabled "ui2Mem[11] ~= nil"
+		bam lua "ui2Mem[11].icon"
+		opacity lua "ui2Mem[11].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 474 250 41 41
+		enabled "ui2Aceso(11)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 474 250 41 41
+		enabled "ui2Mem[11] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[11].name)"
+		action "ui2Tira(11, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[11])"
+	}
+	label
+	{
+		area 527 250 37 41
+		text lua "ui2Conta(12)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[12] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 575 250 41 41
+		enabled "ui2Mem[12] ~= nil"
+		bam lua "ui2Mem[12].icon"
+		opacity lua "ui2Mem[12].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 575 250 41 41
+		enabled "ui2Aceso(12)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 575 250 41 41
+		enabled "ui2Mem[12] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[12].name)"
+		action "ui2Tira(12, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[12])"
+	}
+	label
+	{
+		area 325 300 37 40
+		text lua "ui2Conta(13)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[13] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 372 300 41 40
+		enabled "ui2Mem[13] ~= nil"
+		bam lua "ui2Mem[13].icon"
+		opacity lua "ui2Mem[13].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 372 300 41 40
+		enabled "ui2Aceso(13)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 372 300 41 40
+		enabled "ui2Mem[13] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[13].name)"
+		action "ui2Tira(13, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[13])"
+	}
+	label
+	{
+		area 426 300 37 40
+		text lua "ui2Conta(14)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[14] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 474 300 41 40
+		enabled "ui2Mem[14] ~= nil"
+		bam lua "ui2Mem[14].icon"
+		opacity lua "ui2Mem[14].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 474 300 41 40
+		enabled "ui2Aceso(14)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 474 300 41 40
+		enabled "ui2Mem[14] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[14].name)"
+		action "ui2Tira(14, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[14])"
+	}
+	label
+	{
+		area 527 300 37 40
+		text lua "ui2Conta(15)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[15] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 575 300 41 40
+		enabled "ui2Mem[15] ~= nil"
+		bam lua "ui2Mem[15].icon"
+		opacity lua "ui2Mem[15].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 575 300 41 40
+		enabled "ui2Aceso(15)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 575 300 41 40
+		enabled "ui2Mem[15] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[15].name)"
+		action "ui2Tira(15, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[15])"
+	}
+	label
+	{
+		area 325 349 37 41
+		text lua "ui2Conta(16)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[16] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 372 349 41 41
+		enabled "ui2Mem[16] ~= nil"
+		bam lua "ui2Mem[16].icon"
+		opacity lua "ui2Mem[16].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 372 349 41 41
+		enabled "ui2Aceso(16)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 372 349 41 41
+		enabled "ui2Mem[16] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[16].name)"
+		action "ui2Tira(16, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[16])"
+	}
+	label
+	{
+		area 426 349 37 41
+		text lua "ui2Conta(17)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[17] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 474 349 41 41
+		enabled "ui2Mem[17] ~= nil"
+		bam lua "ui2Mem[17].icon"
+		opacity lua "ui2Mem[17].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 474 349 41 41
+		enabled "ui2Aceso(17)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 474 349 41 41
+		enabled "ui2Mem[17] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[17].name)"
+		action "ui2Tira(17, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[17])"
+	}
+	label
+	{
+		area 527 349 37 41
+		text lua "ui2Conta(18)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[18] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 575 349 41 41
+		enabled "ui2Mem[18] ~= nil"
+		bam lua "ui2Mem[18].icon"
+		opacity lua "ui2Mem[18].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 575 349 41 41
+		enabled "ui2Aceso(18)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 575 349 41 41
+		enabled "ui2Mem[18] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[18].name)"
+		action "ui2Tira(18, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[18])"
+	}
+	label
+	{
+		area 325 399 37 41
+		text lua "ui2Conta(19)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[19] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 372 399 41 41
+		enabled "ui2Mem[19] ~= nil"
+		bam lua "ui2Mem[19].icon"
+		opacity lua "ui2Mem[19].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 372 399 41 41
+		enabled "ui2Aceso(19)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 372 399 41 41
+		enabled "ui2Mem[19] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[19].name)"
+		action "ui2Tira(19, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[19])"
+	}
+	label
+	{
+		area 426 399 37 41
+		text lua "ui2Conta(20)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[20] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 474 399 41 41
+		enabled "ui2Mem[20] ~= nil"
+		bam lua "ui2Mem[20].icon"
+		opacity lua "ui2Mem[20].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 474 399 41 41
+		enabled "ui2Aceso(20)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 474 399 41 41
+		enabled "ui2Mem[20] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[20].name)"
+		action "ui2Tira(20, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[20])"
+	}
+	label
+	{
+		area 527 399 37 41
+		text lua "ui2Conta(21)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[21] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 575 399 41 41
+		enabled "ui2Mem[21] ~= nil"
+		bam lua "ui2Mem[21].icon"
+		opacity lua "ui2Mem[21].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 575 399 41 41
+		enabled "ui2Aceso(21)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 575 399 41 41
+		enabled "ui2Mem[21] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[21].name)"
+		action "ui2Tira(21, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[21])"
+	}
+	label
+	{
+		area 325 449 37 41
+		text lua "ui2Conta(22)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[22] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 372 449 41 41
+		enabled "ui2Mem[22] ~= nil"
+		bam lua "ui2Mem[22].icon"
+		opacity lua "ui2Mem[22].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 372 449 41 41
+		enabled "ui2Aceso(22)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 372 449 41 41
+		enabled "ui2Mem[22] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[22].name)"
+		action "ui2Tira(22, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[22])"
+	}
+	label
+	{
+		area 426 449 37 41
+		text lua "ui2Conta(23)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[23] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 474 449 41 41
+		enabled "ui2Mem[23] ~= nil"
+		bam lua "ui2Mem[23].icon"
+		opacity lua "ui2Mem[23].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 474 449 41 41
+		enabled "ui2Aceso(23)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 474 449 41 41
+		enabled "ui2Mem[23] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[23].name)"
+		action "ui2Tira(23, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[23])"
+	}
+	label
+	{
+		area 527 449 37 41
+		text lua "ui2Conta(24)"
+		text style "normal"
+		text align center center
+		enabled "ui2Mem[24] ~= nil"
+		text point 9
+	}
+	label
+	{
+		area 575 449 41 41
+		enabled "ui2Mem[24] ~= nil"
+		bam lua "ui2Mem[24].icon"
+		opacity lua "ui2Mem[24].castableCount == 0 and 100 or 255"
+		align center center
+	}
+	label
+	{
+		area 575 449 41 41
+		enabled "ui2Aceso(24)"
+		bam FLASHBR
+		usealpha lua "true"
+		frame lua "math.floor((ui2Quadro - ui2Luz[2]) / 3)"
+		align center center
+	}
+	button
+	{
+		area 575 449 41 41
+		enabled "ui2Mem[24] ~= nil"
+		tooltip lua "Infinity_FetchString(ui2Mem[24].name)"
+		action "ui2Tira(24, removePriestSpell)"
+		actionAlt "showSpellDetails(ui2Mem[24])"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 272 53 bam UI2LINHA }
+			label { area 3 4 42 42 enabled "ui2Con[rowNumber] ~= nil" bam lua "ui2Con[rowNumber].icon" align center center }
+			label { area 52 2 212 47 enabled "ui2Con[rowNumber] ~= nil" text lua "Infinity_FetchString(ui2Con[rowNumber].name)" text style 'normal' text align left center }
+		}
+		area 628 99 295 425
+		rowheight 53
+		hidehighlight
+		table "ui2Linhas8()"
+		var currentBookSpell
+		scrollbar 'UI2ROLA'
+		sound ""
+		action
+		"
+			local v = ui2Con[currentBookSpell]
+			if v and #bottomSpells < #bottomSpellsPlaceHolder then
+				Infinity_PlaySound('GAM_24')
+				priestScreen:MemorizeSpell(v.level, v.index)
+				ui2Acende(v.resref)
+			end
+		"
+		actionAlt
+		"
+			if ui2Con[currentBookSpell] then
+				showSpellDetails(ui2Con[currentBookSpell])
+			end
+		"
+	}
+}

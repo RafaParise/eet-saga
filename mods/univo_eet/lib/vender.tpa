@@ -1,0 +1,29 @@
+// Poe o item na loja. Ja vende? So liga o estoque sem fim (se pedido); nunca duplica nem diminui o que havia.
+DEFINE_PATCH_FUNCTION uv_vender INT_VAR lote = 1 lote2 = 0 estoque = 0 infinito = 0 STR_VAR item = ~~ BEGIN
+  READ_LONG 0x34 uv_io
+  READ_LONG 0x38 uv_iq
+  uv_achou = 0
+  FOR (uv_i = 0; uv_i < uv_iq; ++uv_i) BEGIN
+    READ_ASCII (uv_io + uv_i * 28) uv_item (8) NULL
+    PATCH_IF ~%uv_item%~ STRING_EQUAL_CASE ~%item%~ BEGIN
+      uv_achou = 1
+      PATCH_IF infinito BEGIN WRITE_LONG (uv_io + uv_i * 28 + 24) 1 END
+    END
+  END
+  PATCH_IF NOT uv_achou BEGIN
+    uv_p = uv_io + uv_iq * 28
+    INSERT_BYTES uv_p 28
+    WRITE_ASCIIE uv_p ~%item%~ #8
+    WRITE_SHORT (uv_p + 10) lote
+    WRITE_SHORT (uv_p + 12) lote2 // cargas da segunda habilidade
+    WRITE_LONG (uv_p + 16) 1 // identificado
+    WRITE_LONG (uv_p + 20) estoque
+    WRITE_LONG (uv_p + 24) infinito
+    WRITE_LONG 0x38 (uv_iq + 1)
+    // as outras tabelas que ficam depois dos itens andam 28 bytes: o que a loja compra, bebidas e curas
+    PATCH_FOR_EACH uv_o IN 0x2c 0x4c 0x70 BEGIN
+      READ_LONG uv_o uv_v
+      PATCH_IF uv_v >= uv_p BEGIN WRITE_LONG uv_o (uv_v + 28) END
+    END
+  END
+END

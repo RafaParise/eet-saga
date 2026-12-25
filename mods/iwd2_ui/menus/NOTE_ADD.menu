@@ -1,0 +1,139 @@
+menu
+{
+	name 'NOTE_ADD'
+	align center center
+	modal
+	onOpen
+	"
+			if colorChoice == nil then
+				colorChoice = Infinity_FindUIItemByName('BUTTON_mapNoteColor_' .. mapScreen:GetColorChoice())
+			end
+		"
+	onClose "colorChoice = nil"
+	label
+	{
+		area 0 0 356 338
+		mosaic UI2ANOTA
+	}
+	edit
+	{
+		name "mapNoteEditArea"
+		area 27 28 302 128
+		var mapNoteEdit
+		scrollbar 'UI2ROLA'
+		text style "edit"
+	}
+	button
+	{
+		name "BUTTON_mapNoteColor_0"
+		area 27 163 33 32
+		bam UI2NOTA
+		highlightgroup colorChoice
+		sequence 0
+		action "mapScreen:OnColorChoice(0)"
+	}
+	button
+	{
+		name "BUTTON_mapNoteColor_1"
+		area 65 163 34 32
+		bam UI2NOTA
+		highlightgroup colorChoice
+		sequence 1
+		action "mapScreen:OnColorChoice(1)"
+	}
+	button
+	{
+		name "BUTTON_mapNoteColor_2"
+		area 104 163 33 32
+		bam UI2NOTA
+		highlightgroup colorChoice
+		sequence 2
+		action "mapScreen:OnColorChoice(2)"
+	}
+	button
+	{
+		name "BUTTON_mapNoteColor_3"
+		area 142 163 33 32
+		bam UI2NOTA
+		highlightgroup colorChoice
+		sequence 3
+		action "mapScreen:OnColorChoice(3)"
+	}
+	button
+	{
+		name "BUTTON_mapNoteColor_4"
+		area 180 163 34 32
+		bam UI2NOTA
+		highlightgroup colorChoice
+		sequence 4
+		action "mapScreen:OnColorChoice(4)"
+	}
+	button
+	{
+		name "BUTTON_mapNoteColor_5"
+		area 219 163 33 32
+		bam UI2NOTA
+		highlightgroup colorChoice
+		sequence 5
+		action "mapScreen:OnColorChoice(5)"
+	}
+	button
+	{
+		name "BUTTON_mapNoteColor_6"
+		area 257 163 34 32
+		bam UI2NOTA
+		highlightgroup colorChoice
+		sequence 6
+		action "mapScreen:OnColorChoice(6)"
+	}
+	button
+	{
+		name "BUTTON_mapNoteColor_7"
+		area 296 163 33 32
+		bam UI2NOTA
+		highlightgroup colorChoice
+		sequence 7
+		action "mapScreen:OnColorChoice(7)"
+	}
+	button
+	{
+		area 78 201 200 31
+		bam UI2MED
+		sequence 0
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			mapScreen:OnUserNoteDoneButtonClick()
+			Infinity_PopMenu('NOTE_ADD',0,0)
+		"
+	}
+	button
+	{
+		area 78 239 200 31
+		bam UI2MED
+		sequence 1
+		text "DELETE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			mapScreen:OnUserNoteDeleteButtonClick()
+			Infinity_PopMenu('NOTE_ADD',0,0)
+		"
+	}
+	button
+	{
+		area 78 278 200 30
+		bam UI2MED
+		sequence 2
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu('NOTE_ADD',0,0)
+		"
+	}
+}

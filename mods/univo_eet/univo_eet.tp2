@@ -1,0 +1,802 @@
+// univo_eet - ajustes proprios do EET do Rafael (pedidos de 22/12/2026, docs/LOJAS-E-ITENS-UNICOS.md).
+// So ACRESCENTA: nenhum item do jogo e alterado e nada da historia muda. Instalar depois dos mods de item e do CDTweaks, antes do EET_end.
+BACKUP ~univo_eet/backup~
+AUTHOR ~Rafael e Univo~
+VERSION ~v0.1~
+
+LANGUAGE ~Portugues do Brasil~ ~pt_br~ ~univo_eet/tra/pt_br/setup.tra~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @1 DESIGNATED 100 LABEL ~univo_eet-arremesso~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~dagg05.itm~ AND FILE_EXISTS_IN_GAME ~bddagg04.itm~ AND FILE_EXISTS_IN_GAME ~ax1h04.itm~
+  AND FILE_EXISTS_IN_GAME ~bdax1h04.itm~ AND FILE_EXISTS_IN_GAME ~bdhamm03.itm~ AND FILE_EXISTS_IN_GAME ~bdhamm04.itm~
+  AND FILE_EXISTS_IN_GAME ~sper04.itm~ @3
+
+// Os que faltavam: copias dos genericos do jogo, com encantamento +n (ataque, dano e enchantment).
+DEFINE_PATCH_MACRO ~uv_encantar~ BEGIN // uv_n = encantamento, uv_soma = quanto somar ao que a base ja tem
+  LOCAL_SET uv_flags = LONG_AT 0x18
+  WRITE_LONG 0x18 (uv_flags BOR 0x40) // magico
+  WRITE_LONG 0x60 uv_n
+  WRITE_LONG 0x34 uv_preco
+  WRITE_SHORT 0x42 uv_saber
+  READ_LONG 0x64 uv_ho
+  READ_SHORT 0x68 uv_hq
+  FOR (uv_h = 0; uv_h < uv_hq; ++uv_h) BEGIN
+    WRITE_SHORT (uv_ho + uv_h * 0x38 + 0x14) (SHORT_AT (uv_ho + uv_h * 0x38 + 0x14) + uv_soma)
+    WRITE_SHORT (uv_ho + uv_h * 0x38 + 0x1a) (SHORT_AT (uv_ho + uv_h * 0x38 + 0x1a) + uv_soma)
+  END
+END
+
+COPY_EXISTING ~bddagg04.itm~ ~override/uvdagg2.itm~
+  SAY NAME2 @110 SAY DESC @111
+  SET uv_n = 2 SET uv_soma = 1 SET uv_preco = 60 SET uv_saber = 20
+  LAUNCH_PATCH_MACRO ~uv_encantar~
+
+COPY_EXISTING ~bdax1h04.itm~ ~override/uvaxe2.itm~
+  SAY NAME2 @120 SAY DESC @121
+  SET uv_n = 2 SET uv_soma = 1 SET uv_preco = 60 SET uv_saber = 20
+  LAUNCH_PATCH_MACRO ~uv_encantar~
+
+COPY_EXISTING ~bdhamm04.itm~ ~override/uvhamm2.itm~
+  SAY NAME2 @130 SAY DESC @131
+  SET uv_n = 2 SET uv_soma = 1 SET uv_preco = 60 SET uv_saber = 20
+  LAUNCH_PATCH_MACRO ~uv_encantar~
+
+COPY_EXISTING ~sper04.itm~ ~override/uvsper1.itm~
+  SAY NAME2 @140 SAY DESC @141
+  SET uv_n = 1 SET uv_soma = 1 SET uv_preco = 15 SET uv_saber = 10
+  LAUNCH_PATCH_MACRO ~uv_encantar~
+
+COPY_EXISTING ~sper04.itm~ ~override/uvsper2.itm~
+  SAY NAME2 @142 SAY DESC @143
+  SET uv_n = 2 SET uv_soma = 2 SET uv_preco = 60 SET uv_saber = 20
+  LAUNCH_PATCH_MACRO ~uv_encantar~
+
+INCLUDE ~univo_eet/lib/lojas.tpa~
+
+ACTION_DEFINE_ARRAY uv_comum BEGIN dagg05 ax1h04 bdhamm03 sper04 END
+ACTION_DEFINE_ARRAY uv_mais1 BEGIN bddagg04 bdax1h04 bdhamm04 uvsper1 END
+ACTION_DEFINE_ARRAY uv_mais2 BEGIN uvdagg2 uvaxe2 uvhamm2 uvsper2 END
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.sto$~ ~override~
+  LPF uv_loja RET vende encantada = melhor END
+  PATCH_IF vende BEGIN
+    PHP_EACH uv_comum AS _i => item BEGIN
+      LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END
+    END
+    PATCH_IF encantada >= 1 BEGIN
+      PHP_EACH uv_mais1 AS _i => item BEGIN
+        LPF uv_vender INT_VAR lote = 10 estoque = 4 STR_VAR item END
+      END
+    END
+    PATCH_IF encantada >= 2 BEGIN
+      PHP_EACH uv_mais2 AS _i => item BEGIN
+        LPF uv_vender INT_VAR lote = 10 estoque = 2 STR_VAR item END
+      END
+    END
+  END
+BUT_ONLY
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @10 DESIGNATED 200 LABEL ~univo_eet-machado-duas-maos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ax1h01.itm~ AND FILE_EXISTS_IN_GAME ~halb01.itm~ @3
+
+// Base: o machado de batalha comum. 1d12, duas maos, alcance 2, golpe e desenho no corpo da alabarda (arma de haste com lamina).
+OUTER_FOR (uv_n = 0; uv_n <= 3; ++uv_n) BEGIN
+  COPY_EXISTING ~ax1h01.itm~ ~override/uvaxd%uv_n%.itm~
+    READ_LONG 0x18 uv_flags
+    WRITE_LONG 0x18 (uv_flags BOR 0x2) // duas maos
+    WRITE_ASCII 0x22 ~HB~ #2
+    WRITE_LONG 0x4c (14 - uv_n)
+    WRITE_BYTE 0x26 14 // forca minima
+    READ_LONG 0x64 uv_ho
+    READ_SHORT 0x68 uv_hq
+    FOR (uv_h = 0; uv_h < uv_hq; ++uv_h) BEGIN
+      WRITE_SHORT (uv_ho + uv_h * 0x38 + 0x0e) 2
+      WRITE_BYTE  (uv_ho + uv_h * 0x38 + 0x12) (9 - uv_n)
+      WRITE_SHORT (uv_ho + uv_h * 0x38 + 0x14) uv_n
+      WRITE_BYTE  (uv_ho + uv_h * 0x38 + 0x16) 12
+      WRITE_BYTE  (uv_ho + uv_h * 0x38 + 0x18) 1
+      WRITE_SHORT (uv_ho + uv_h * 0x38 + 0x1a) uv_n
+      WRITE_SHORT (uv_ho + uv_h * 0x38 + 0x2c) 0
+      WRITE_SHORT (uv_ho + uv_h * 0x38 + 0x2e) 35
+      WRITE_SHORT (uv_ho + uv_h * 0x38 + 0x30) 65
+    END
+    SAY NAME1 @210
+    SAY UNIDENTIFIED_DESC @220
+    SAY NAME2 @210
+    WRITE_LONG 0x34 20
+    PATCH_IF uv_n > 0 BEGIN
+      WRITE_LONG 0x18 (uv_flags BOR 0x42)
+      WRITE_LONG 0x60 uv_n
+      WRITE_SHORT 0x42 (15 * uv_n + 5)
+    END
+    PATCH_IF uv_n = 1 BEGIN SAY NAME2 @211 SAY DESC @221 WRITE_LONG 0x34 1500 WRITE_ASCII 0x3a ~iax1h02~ #8 END
+    PATCH_IF uv_n = 2 BEGIN SAY NAME2 @212 SAY DESC @222 WRITE_LONG 0x34 3500 WRITE_ASCII 0x3a ~iax1h02~ #8 END
+    PATCH_IF uv_n = 3 BEGIN SAY NAME2 @213 SAY DESC @223 WRITE_LONG 0x34 8000 WRITE_ASCII 0x3a ~iax1h02~ #8 END
+END
+
+INCLUDE ~univo_eet/lib/lojas.tpa~
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.sto$~ ~override~
+  LPF uv_loja RET vende encantada = melhor armas END
+  PATCH_IF vende AND armas BEGIN // so quem ja vende arma
+    LPF uv_vender INT_VAR lote = 0 estoque = 5 STR_VAR item = ~uvaxd0~ END
+    PATCH_IF encantada >= 1 BEGIN LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item = ~uvaxd1~ END END
+    PATCH_IF encantada >= 2 BEGIN LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item = ~uvaxd2~ END END
+    PATCH_IF encantada >= 3 BEGIN LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item = ~uvaxd3~ END END
+  END
+BUT_ONLY
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @20 DESIGNATED 300 LABEL ~univo_eet-unicos-sem-repeticao~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~baldur.bcs~ AND FILE_EXISTS_IN_GAME ~baldur25.bcs~ AND FILE_EXISTS_IN_GAME ~bdbaldur.bcs~ @3
+
+// Os scripts globais das tres campanhas (campaign.2da): BG1 e BG2, Trono de Bhaal, Dragonspear.
+EXTEND_TOP ~baldur.bcs~ ~univo_eet/lib/unicos.baf~
+EXTEND_TOP ~baldur25.bcs~ ~univo_eet/lib/unicos.baf~
+EXTEND_TOP ~bdbaldur.bcs~ ~univo_eet/lib/unicos.baf~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @30 DESIGNATED 400 LABEL ~univo_eet-recrutaveis-na-estalagem~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~baldur.gam~ AND FILE_EXISTS_IN_GAME ~bg2301.are~ AND FILE_EXISTS_IN_GAME ~bg2302.are~
+  AND FILE_EXISTS_IN_GAME ~bg2303.are~ @3
+
+INCLUDE ~univo_eet/lib/estalagem.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @40 DESIGNATED 500 LABEL ~univo_eet-recrutaveis-equipados~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~xan_.cre~ AND FILE_EXISTS_IN_GAME ~minsc7_.cre~ AND FILE_EXISTS_IN_GAME ~bdmkhi7.cre~ @3
+
+// So itens e proficiencias; XP, nivel, atributos e magias de cada versao ficam os do EET.
+INCLUDE ~univo_eet/lib/vestir.tpa~
+INCLUDE ~univo_eet/lib/equipamento.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @50 DESIGNATED 600 LABEL ~univo_eet-subracas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~m_zzsubr.lua~ AND FILE_EXISTS_IN_GAME ~sr_drow.spl~ AND FILE_EXISTS_IN_GAME ~sr_emoon.spl~ @51
+
+INCLUDE ~univo_eet/lib/subracas.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @60 DESIGNATED 610 LABEL ~univo_eet-magias-drow-visiveis~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~hidespl.2da~ @3
+
+// O jogo traz as tres, prontas e com pergaminho, mas as esconde das listas de escolha (IS_HIDDEN = 1).
+COPY_EXISTING ~hidespl.2da~ ~override~
+  REPLACE_TEXTUALLY ~^\(\(SPWI126\|SPWI228\|SPPR116\)[ 	]+\)1~ ~\10~
+BUT_ONLY
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @70 DESIGNATED 620 LABEL ~univo_eet-ninguem-vai-embora~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bg2301.are~ AND FILE_EXISTS_IN_GAME ~ar0406.are~ @3
+
+// Nenhuma fala muda: quem se despedia para sempre passa a esperar na estalagem (docs/NINGUEM-VAI-EMBORA.md).
+COMPILE ~univo_eet/lib/espera.d~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @80 DESIGNATED 630 LABEL ~univo_eet-pericias-nunca-se-perdem~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~splprot.2da~ AND FILE_EXISTS_IN_GAME ~campaign.2da~ @3
+
+INCLUDE ~univo_eet/lib/pericias.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @90 DESIGNATED 640 LABEL ~univo_eet-tela-da-classe-dupla~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~clastext.2da~ AND FILE_EXISTS_IN_GAME ~weapprof.2da~ @3
+
+INCLUDE ~univo_eet/lib/duplatela.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @91 DESIGNATED 650 LABEL ~univo_eet-fichas-coerentes~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+COMPILE ~univo_eet/lib/uvmagia.baf~
+OUTER_SET uv_parte = 650
+INCLUDE ~univo_eet/lib/fichas_funcoes.tpa~
+INCLUDE ~univo_eet/lib/fichas.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @92 DESIGNATED 660 LABEL ~univo_eet-capacetes-variados~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+OUTER_SET uv_parte = 660
+INCLUDE ~univo_eet/lib/fichas_funcoes.tpa~
+INCLUDE ~univo_eet/lib/fichas.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @93 DESIGNATED 670 LABEL ~univo_eet-classes-fracas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~clastext.2da~ @3
+
+INCLUDE ~univo_eet/lib/classes.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @94 DESIGNATED 680 LABEL ~univo_eet-toda-raca-toda-classe~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~clsrcreq.2da~ AND FILE_EXISTS_IN_GAME ~k_m_h.2da~ AND FILE_EXISTS_IN_GAME ~k_m_g.2da~ @3
+
+INCLUDE ~univo_eet/lib/racas.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @95 DESIGNATED 690 LABEL ~univo_eet-objetos-do-oficio~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+COMPILE ~univo_eet/lib/uvpocao.baf~
+INCLUDE ~univo_eet/lib/fichas_funcoes.tpa~
+INCLUDE ~univo_eet/lib/objetos.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @96 DESIGNATED 700 LABEL ~univo_eet-vagas-de-feiticeiro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/vagas.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @97 DESIGNATED 710 LABEL ~univo_eet-arremesso-nas-estalagens~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvdagg2.itm~ AND FILE_EXISTS_IN_GAME ~uvsper2.itm~ @3 // criados pelo 100
+
+INCLUDE ~univo_eet/lib/lojas.tpa~
+ACTION_DEFINE_ARRAY uv_comum BEGIN dagg05 ax1h04 bdhamm03 sper04 END
+ACTION_DEFINE_ARRAY uv_mais1 BEGIN bddagg04 bdax1h04 bdhamm04 uvsper1 END
+ACTION_DEFINE_ARRAY uv_mais2 BEGIN uvdagg2 uvaxe2 uvhamm2 uvsper2 END
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.sto$~ ~override~
+  LPF uv_loja INT_VAR hospedaria = 1 RET vende encantada = melhor armas END
+  PATCH_IF vende AND armas BEGIN // so a que ja vende arma: quem serve sopa continua servindo sopa
+    PHP_EACH uv_comum AS _i => item BEGIN
+      LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END
+    END
+    PATCH_IF encantada >= 1 BEGIN
+      PHP_EACH uv_mais1 AS _i => item BEGIN
+        LPF uv_vender INT_VAR lote = 10 estoque = 4 STR_VAR item END
+      END
+    END
+    PATCH_IF encantada >= 2 BEGIN
+      PHP_EACH uv_mais2 AS _i => item BEGIN
+        LPF uv_vender INT_VAR lote = 10 estoque = 2 STR_VAR item END
+      END
+    END
+  END
+BUT_ONLY
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @98 DESIGNATED 720 LABEL ~univo_eet-unicos-do-black-pits-a-venda~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~highhedg.sto~ AND FILE_EXISTS_IN_GAME ~ribald.sto~ @3
+
+// Os unicos que so existiam no Black Pits. Os da 1a parte na Cerca Alta (BG1), os da 2a no Mercado do Aventureiro (BG2): um exemplar de cada.
+INCLUDE ~univo_eet/lib/lojas.tpa~
+COPY_EXISTING ~highhedg.sto~ ~override~
+  PATCH_FOR_EACH item IN ~brac19~ ~clck30~ ~clck31~ BEGIN
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item END
+  END
+BUT_ONLY
+COPY_EXISTING ~ribald.sto~ ~override~
+  PATCH_FOR_EACH item IN ~blun16~ ~blun23~ BEGIN
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item END
+  END
+BUT_ONLY
+EXTEND_TOP ~baldur.bcs~ ~univo_eet/lib/blackpits.baf~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @99 DESIGNATED 730 LABEL ~univo_eet-arsenal-do-black-pits~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~oh9310.are~ @3
+
+// um de cada: botas, bracais, capacetes, escudos, as armas brancas da equipe do Rafael e as de arremesso (estas em lote)
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_arsenal BEGIN
+  ~bdmisc35~ => 0 ~brac05~ => 0 ~helm01~ => 0 ~helm12~ => 0 ~helm09~ => 0 ~helm08~ => 0
+  ~helm13~ => 0 ~helm10~ => 0 ~helm11~ => 0 ~helm15~ => 0 ~bdhelmj3~ => 0 ~helm22~ => 0
+  ~bdhelm08~ => 0 ~bdhelm03~ => 0 ~elfhelm~ => 0 ~band01~ => 0 ~shld08~ => 0 ~shld08a~ => 0
+  ~shld09~ => 0 ~shld09a~ => 0 ~shld10~ => 0 ~shld10a~ => 0 ~shld01~ => 0 ~shld01a~ => 0
+  ~shld11~ => 0 ~shld11a~ => 0 ~shld12~ => 0 ~shld12a~ => 0 ~shld03~ => 0 ~shld03a~ => 0
+  ~shld13~ => 0 ~shld13a~ => 0 ~shld14~ => 0 ~shld14a~ => 0 ~shld05~ => 0 ~shld05a~ => 0
+  ~shld15~ => 0 ~shld15a~ => 0 ~shld16~ => 0 ~shld16a~ => 0 ~blun06q~ => 0 ~blun02q~ => 0
+  ~blun37~ => 0 ~blun38~ => 0 ~blun04q~ => 0 ~dagg01q~ => 0 ~staf01~ => 0 ~hamm01q~ => 0
+  ~dagg05~ => 10 ~ax1h04~ => 10 ~bdhamm03~ => 10 ~sper04~ => 10 ~dart01~ => 20
+END
+
+COPY_EXISTING ~oh9310.are~ ~override~
+  LPF fj_are_structure
+    INT_VAR
+      fj_type = 4 // monte no chao, ao lado de onde a cutbp00 poe a equipe (Player1 em 906.702)
+      fj_loc_x = 950
+      fj_loc_y = 655
+      fj_trap_loc_x = 950
+      fj_trap_loc_y = 655
+      fj_box_left = 934
+      fj_box_top = 643
+      fj_box_right = 966
+      fj_box_bottom = 667
+      fj_vertex_0 = 934 + (643 << 16)
+      fj_vertex_1 = 966 + (643 << 16)
+      fj_vertex_2 = 966 + (667 << 16)
+      fj_vertex_3 = 934 + (667 << 16)
+    STR_VAR
+      fj_structure_type = container
+      fj_name = ~UVARSEN~
+  END
+  // Os itens vao gravados no monte: o motor joga fora monte vazio ao abrir a area, e CreateItem por roteiro cai no nada (visto em 23/12/2026).
+  READ_LONG 0x70 uv_co
+  READ_SHORT 0x74 uv_cn
+  READ_SHORT 0x76 uv_in
+  READ_LONG 0x78 uv_io
+  SET uv_c = 0 - 1
+  FOR (uv_i = 0; uv_i < uv_cn; ++uv_i) BEGIN
+    READ_ASCII (uv_co + uv_i * 0xc0) uv_nome (32) NULL
+    PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~UVARSEN~ BEGIN SET uv_c = uv_co + uv_i * 0xc0 END
+  END
+  PATCH_IF uv_c < 0 BEGIN PATCH_FAIL ~arsenal: o monte nao entrou na area~ END
+  SET uv_p = uv_io + uv_in * 0x14
+  SET uv_q = 0
+  PHP_EACH uv_arsenal AS uv_item => uv_carga BEGIN
+    SET uv_q += 1
+  END
+  INSERT_BYTES uv_p (uv_q * 0x14)
+  // toda tabela que fica depois dos itens anda junto
+  PATCH_FOR_EACH uv_o IN 0x54 0x5c 0x60 0x68 0x70 0x7c 0x84 0x88 0x90 0xa0 0xa8 0xb0 0xb8 0xbc 0xc0 0xc4 0xcc BEGIN
+    READ_LONG uv_o uv_v
+    PATCH_IF uv_v >= uv_p AND uv_v > 0 BEGIN WRITE_LONG uv_o (uv_v + uv_q * 0x14) END
+  END
+  PATCH_IF uv_c >= uv_p BEGIN SET uv_c += uv_q * 0x14 END
+  WRITE_LONG (uv_c + 0x40) uv_in // o primeiro dele: os nossos entram no fim da lista
+  WRITE_LONG (uv_c + 0x44) uv_q
+  WRITE_SHORT 0x76 (uv_in + uv_q)
+  SET uv_k = 0
+  PHP_EACH uv_arsenal AS uv_item => uv_carga BEGIN
+    WRITE_ASCIIE (uv_p + uv_k * 0x14) ~%uv_item%~ #8
+    WRITE_SHORT (uv_p + uv_k * 0x14 + 0xa) uv_carga
+    WRITE_LONG (uv_p + uv_k * 0x14 + 0x10) 1 // identificado
+    SET uv_k += 1
+  END
+BUT_ONLY
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @740 DESIGNATED 740 LABEL ~univo_eet-sub-raca-na-criacao~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~M_zzSUBR.lua~ @3
+
+INCLUDE ~univo_eet/lib/telasubraca.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @750 DESIGNATED 750 LABEL ~univo_eet-bonus-de-sub-raca~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~sr_svirf.spl~ @3
+
+INCLUDE ~univo_eet/lib/bonusraca.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @760 DESIGNATED 760 LABEL ~univo_eet-poder-de-kit-com-duas-classes~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~m_uvperi.lua~ AND FILE_EXISTS_IN_GAME ~campaign.2da~ @3
+
+INCLUDE ~univo_eet/lib/kitmulti.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @770 DESIGNATED 770 LABEL ~univo_eet-familiar-de-cada-um~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~K#FAMSUM.bcs~ AND FILE_EXISTS_IN_GAME ~campaign.2da~ @3
+
+INCLUDE ~univo_eet/lib/familiar.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @780 DESIGNATED 780 LABEL ~univo_eet-neera-convidada~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~NEERA_.bcs~ AND FILE_EXISTS_IN_GAME ~NEERAP_.dlg~ AND FILE_EXISTS_IN_GAME ~OH2010.bcs~ @3
+
+INCLUDE ~univo_eet/lib/convidado.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @790 DESIGNATED 790 LABEL ~univo_eet-universo-unico~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~kuork1.sto~ AND FILE_EXISTS_IN_GAME ~50nym2.sto~ @3
+
+INCLUDE ~univo_eet/lib/universo.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @800 DESIGNATED 800 LABEL ~univo_eet-pontas-soltas-iwd2~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~50nym2.sto~ AND FILE_EXISTS_IN_GAME ~63riki.sto~ AND FILE_EXISTS_IN_GAME ~z1gengle.itm~ @3
+
+INCLUDE ~univo_eet/lib/iwd2solto.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @829 DESIGNATED 810 LABEL ~univo_eet-feitico-do-tempo~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~fciwdelm.dlg~ AND FILE_EXISTS_IN_GAME ~id1006.bcs~ AND FILE_EXISTS_IN_GAME ~iw1000.bcs~ @3
+
+INCLUDE ~univo_eet/lib/feiticotempo.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @819 DESIGNATED 820 LABEL ~univo_eet-guia~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ui.menu~ AND FILE_EXISTS_IN_GAME ~bgee.lua~ @3
+
+INCLUDE ~univo_eet/lib/guia.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @828 DESIGNATED 830 LABEL ~univo_eet-unicos-saga~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~baldur.bcs~ AND FILE_EXISTS_IN_GAME ~baldur25.bcs~ AND FILE_EXISTS_IN_GAME ~bdbaldur.bcs~ @3
+
+EXTEND_TOP ~baldur.bcs~ ~univo_eet/lib/unicos2.baf~
+EXTEND_TOP ~baldur25.bcs~ ~univo_eet/lib/unicos2.baf~
+EXTEND_TOP ~bdbaldur.bcs~ ~univo_eet/lib/unicos2.baf~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @827 DESIGNATED 840 LABEL ~univo_eet-avisos-sem-volta~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~aran.dlg~ AND FILE_EXISTS_IN_GAME ~bodhi.dlg~ AND FILE_EXISTS_IN_GAME ~c6elhan2.dlg~ AND FILE_EXISTS_IN_GAME ~ppguy01.dlg~ AND FILE_EXISTS_IN_GAME ~bdschael.dlg~ @3
+
+COMPILE EVALUATE_BUFFER ~univo_eet/lib/avisos.d~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @826 DESIGNATED 850 LABEL ~univo_eet-recrutaveis-completos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvdagg2.itm~ AND FILE_EXISTS_IN_GAME ~keldor8.cre~ @3 // o 100 e o BG2
+
+INCLUDE ~univo_eet/lib/recrutas.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @825 DESIGNATED 860 LABEL ~univo_eet-defeitos-do-original~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~songlist.2da~ @3
+
+INCLUDE ~univo_eet/lib/defeitos.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @824 DESIGNATED 870 LABEL ~univo_eet-soltos-do-baldurs-gate~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~sw2h08_.itm~ AND FILE_EXISTS_IN_GAME ~ribald3.sto~ AND FILE_EXISTS_IN_GAME ~ulgoth.sto~ @3
+
+INCLUDE ~univo_eet/lib/soltos.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @823 DESIGNATED 880 LABEL ~univo_eet-fossos-negros-ao-bg1~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bpnajim.dlg~ AND FILE_EXISTS_IN_GAME ~bg2600.bcs~ @3
+
+INCLUDE ~univo_eet/lib/fossos.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @891 DESIGNATED 890 LABEL ~univo_eet-aviso-do-fim-do-vale~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~id1104.are~ AND FILE_EXISTS_IN_GAME ~id9603.are~ AND FILE_EXISTS_IN_GAME ~iw6201.are~ @3
+
+INCLUDE ~univo_eet/lib/fimdovale.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @894 DESIGNATED 900 LABEL ~univo_eet-itens-acabados~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bdamul05.itm~ AND FILE_EXISTS_IN_GAME ~ring37.itm~ AND FILE_EXISTS_IN_GAME ~bdwaizah.sto~ @3
+
+INCLUDE ~univo_eet/lib/acabados.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @897 DESIGNATED 910 LABEL ~univo_eet-arca-da-colecao~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bag04.sto~ AND FILE_EXISTS_IN_GAME ~kusmith.sto~ AND FILE_EXISTS_IN_GAME ~50nym2.sto~ @3
+
+INCLUDE ~univo_eet/lib/arca.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @898 DESIGNATED 920 LABEL ~univo_eet-fichas-completas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/campos.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @901 DESIGNATED 930 LABEL ~univo_eet-nomes-proibidos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bdbook03.itm~ AND FILE_EXISTS_IN_GAME ~kusmith.sto~ AND FILE_EXISTS_IN_GAME ~50nym2.sto~ @3
+
+INCLUDE ~univo_eet/lib/planos.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @902 DESIGNATED 940 LABEL ~univo_eet-universo-unico-iwd2~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~kuork1.sto~ AND FILE_EXISTS_IN_GAME ~z0potn66.itm~ @3
+
+INCLUDE ~univo_eet/lib/universo2.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @903 DESIGNATED 950 LABEL ~univo_eet-lobos-do-bg1~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~wolfdr.cre~ AND FILE_EXISTS_IN_GAME ~bg5601.bcs~ @3
+
+INCLUDE ~univo_eet/lib/lobos_bg1.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @904 DESIGNATED 960 LABEL ~univo_eet-balas-atordoantes~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~z0bull92.itm~ @3
+
+INCLUDE ~univo_eet/lib/universo3.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Os icones sao arte do IWD2 comprado: ficam fora do git. Antes de instalar: python3 ferramentas/provar_kits_iwd2.py --icones mods/univo_eet/arte_kits
+BEGIN @905 DESIGNATED 970 LABEL ~univo_eet-kits-do-iwd2~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ilmendu.spl~ AND FILE_EXISTS_IN_GAME ~ghoult.itm~ AND FILE_EXISTS ~univo_eet/arte_kits/spin263b.bam~ @3
+
+OUTER_SPRINT uvk_icones ~univo_eet/arte_kits~
+INCLUDE ~univo_eet/lib/kits_iwd2.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// O univo_eet/magias_iwd2/ e gerado NA HORA para cada instalacao (tem arte do IWD2 comprado, fora do git): gerar_magias_iwd2.py JOGO, com o 975 e o 980 tirados.
+BEGIN @907 DESIGNATED 975 LABEL ~univo_eet-magias-do-iwd2~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/magias_iwd2/magias_dados.tpa~ @3
+
+INCLUDE ~univo_eet/lib/magias_iwd2.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// O univo_eet/ocultos/ e gerado NA HORA para cada instalacao: gerar_ocultos.py JOGO, com o 975 posto e o 977 tirado.
+BEGIN @909 DESIGNATED 977 LABEL ~univo_eet-feiticos-ocultos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/ocultos/magias_dados.tpa~ AND FILE_EXISTS_IN_GAME ~idwi904.spl~ @3
+
+INCLUDE ~univo_eet/lib/ocultos.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// O dominios_dados.tpa e gerado NA HORA para cada instalacao (o numero da magia muda): kits_iwd2.py JOGO --dominios JOGO/univo_eet/lib/dominios_dados.tpa
+// O instalar_mods.py e o instalar_na_prova.sh fazem isso. Depois de todo mod que mexe em feitico (so o 985, dos textos, vem depois).
+BEGIN @906 DESIGNATED 980 LABEL ~univo_eet-dominios-do-iwd2~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvk2285.spl~ AND FILE_EXISTS ~univo_eet/lib/dominios_dados.tpa~ @3
+
+OUTER_SPRINT uvg_dados ~univo_eet/lib/dominios_dados.tpa~
+INCLUDE ~univo_eet/lib/dominios_iwd2.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// O textos_certos.tph vem do univo-core (textos_certos.py --gerar): le o texto na hora e troca no mesmo numero. Depois do 970, 975 e 980.
+BEGIN @908 DESIGNATED 985 LABEL ~univo_eet-textos-certos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvk2285.spl~ AND FILE_EXISTS_IN_GAME ~sr_svirf.spl~ @3
+
+INCLUDE ~univo_eet/lib/textos_certos.tph~
+INCLUDE ~univo_eet/lib/acertos_textos.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// O alto_nivel.tph vem da a12 (P96). Confere: ferramentas/alto_nivel.py JOGO sai 0.
+BEGIN @910 DESIGNATED 990 LABEL ~univo_eet-alto-nivel~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~cdidrww.spl~ AND FILE_EXISTS_IN_GAME ~cdidrbb.spl~ @3
+
+INCLUDE ~univo_eet/lib/alto_nivel.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// O golpes_variados.tph vem do pc-linux/univo-windows (P118): so os tres pesos de animacao do ataque. Depois do cdtweaks 60 e de todo mod de arma. Confere: golpes_variados.py JOGO sai 0.
+BEGIN @911 DESIGNATED 995 LABEL ~univo_eet-golpes-variados~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/golpes_variados.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @912 DESIGNATED 1000 LABEL ~univo_eet-mais-recrutaveis-na-estalagem~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~baldur.gam~ AND FILE_EXISTS_IN_GAME ~bg2301.are~ AND FILE_EXISTS_IN_GAME ~bg2302.are~
+  AND FILE_EXISTS_IN_GAME ~bg2303.are~ @3
+
+INCLUDE ~univo_eet/lib/estalagem_mais.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P151: quem tem missao no lugar fica ate ela acabar; recusado, vai para a estalagem em vez de sumir. Os dois arquivos saem de gerar_espera.py --inicial --aplicar.
+BEGIN @913 DESIGNATED 1010 LABEL ~univo_eet-depois-da-missao-na-estalagem~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bg2301.are~ AND FILE_EXISTS_IN_GAME ~ar0406.are~ AND FILE_EXISTS_IN_GAME ~bg2700.bcs~ @3
+
+COMPILE ~univo_eet/lib/espera_inicial.d~
+INCLUDE ~univo_eet/lib/espera_inicial.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// O itens_certos.tph vem do univo-core (itens_certos.py --gerar): so o texto. Depois de todo mod de itens. Confere: auditar_itens_texto.py JOGO sai 0.
+BEGIN @914 DESIGNATED 1020 LABEL ~univo_eet-itens-certos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/itens_certos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// O cor_que_segura.tph vem do univo-windows (P127): a cor propria do item valia so no instante de vestir. Depois de todo mod de itens. Confere: aceita_tinta.py JOGO sai 0.
+BEGIN @915 DESIGNATED 1030 LABEL ~univo_eet-cor-que-segura~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/cor_que_segura.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @916 DESIGNATED 1040 LABEL ~univo_eet-protecao-do-paladino~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~clabpa01.2da~ AND FILE_EXISTS_IN_GAME ~spcl213.spl~ @3
+
+INCLUDE ~univo_eet/lib/protecao_paladino.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// O bonecos_certos.tph vem do univo-core (P126). Depois da aparencia e de todo mod de itens.
+BEGIN @917 DESIGNATED 1050 LABEL ~univo_eet-bonecos-certos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/bonecos_certos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P118: a estocada que o 995 ligou nao tinha desenho em dois lugares. Nos corpos antigos do BG1 ele passa a existir (univo-core; univo_eet/estocada/ e gerado NA HORA:
+// estocada_antiga.py JOGO JOGO/univo_eet/estocada). Nestas doze armas de duas maos com letras de uma, nao ha A6 em altura nenhuma: voltam a so dois golpes.
+BEGIN @918 DESIGNATED 1060 LABEL ~univo_eet-estocada-antiga~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/estocada~ @3
+
+INCLUDE ~univo_eet/lib/estocada_antiga.tph~
+
+// halfling homem, em toda classe (5003, 5103, 5303, 6003, 6203, 6503): o escudo era procurado na altura WQH, que nao tem escudo em jogo nenhum; a arma e o elmo ja usam WQS
+COPY_EXISTING_REGEXP GLOB ~^[56][0-9][0-9][0-9]\.ini$~ ~override~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~^height_code_shield=WQH~ ~height_code_shield=WQS~
+BUT_ONLY
+
+ACTION_FOR_EACH uv_n IN ohbwing ohbwing2 dw#shbrp dw#shear dw#shfir dw#shsal dw#shspi dw#shwe1 dw#shwe2 dw#shwe3 dw#shwol dw#shwyv BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_n%.itm~ BEGIN
+    COPY_EXISTING ~%uv_n%.itm~ ~override~
+      READ_LONG 0x64 uv_h
+      READ_SHORT 0x68 uv_q
+      FOR (uv_i = 0; uv_i < uv_q; ++uv_i) BEGIN
+        READ_SHORT (uv_h + 0x38 * uv_i + 0x30) uv_jab
+        PATCH_IF uv_jab > 0 BEGIN
+          READ_SHORT (uv_h + 0x38 * uv_i + 0x2c) uv_alto
+          SET uv_alto = (uv_alto * 100) / (100 - uv_jab)
+          WRITE_SHORT (uv_h + 0x38 * uv_i + 0x2c) uv_alto
+          WRITE_SHORT (uv_h + 0x38 * uv_i + 0x2e) (100 - uv_alto)
+          WRITE_SHORT (uv_h + 0x38 * uv_i + 0x30) 0
+        END
+      END
+    BUT_ONLY
+  END
+END
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P105 e P117: a flecha na corda (desenho do pc-linux). univo_eet/flecha/ e gerado NA HORA: gerar_flecha.py JOGO JOGO/univo_eet/flecha. Confere: flecha_na_corda.py JOGO sai 0.
+BEGIN @919 DESIGNATED 1070 LABEL ~univo_eet-flecha-na-corda~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/flecha~ @3
+
+COPY ~univo_eet/flecha~ ~override~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P126 (univo-core): o Chapeu de Mago so existia para homem humano. univo_eet/chapeu/ e gerado NA HORA: chapeu_antigo.py JOGO JOGO/univo_eet/chapeu. E a tinta de um item (P129).
+BEGIN @920 DESIGNATED 1080 LABEL ~univo_eet-chapeu-em-todos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/chapeu~ @3
+
+INCLUDE ~univo_eet/lib/chapeu_antigo.tph~
+INCLUDE ~univo_eet/lib/tinta_blun13.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @921 DESIGNATED 1090 LABEL ~univo_eet-aihonen-sempre-5~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/aihonen.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+BEGIN @922 DESIGNATED 1100 LABEL ~univo_eet-cancoes-nos-kits~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~#bard6.spl~ AND FILE_EXISTS_IN_GAME ~fjblade.spl~ @3
+
+INCLUDE ~univo_eet/lib/cancoes_kits.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P121 (univo-core): o icone de 16 itens passa a ter a cor que o texto diz. univo_eet/icones/ e lib/icones_certos.tph sao gerados NA HORA: icones_certos.py JOGO JOGO/univo_eet/icones --bg1 BG1
+BEGIN @923 DESIGNATED 1110 LABEL ~univo_eet-icones-certos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/icones~ @3
+
+INCLUDE ~univo_eet/lib/icones_certos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P106 (univo-core): os cursores do IWD2 comprado. univo_eet/cursor/ e gerado NA HORA: cursor_iwd2.py JOGO/univo_eet/cursor
+BEGIN @924 DESIGNATED 1120 LABEL ~univo_eet-cursor-iwd2~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/cursor~ @3
+
+INCLUDE ~univo_eet/lib/cursor_iwd2.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P129 (univo-core): elmos H0 a H5 e bordao do mapa iguais ao icone e ao inventario. SEMPRE o ultimo dos bonecos. univo_eet/elmos/ e gerado NA HORA: elmos_iguais.py JOGO JOGO/univo_eet/elmos
+BEGIN @925 DESIGNATED 1130 LABEL ~univo_eet-elmos-iguais~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/elmos~ @3
+
+INCLUDE ~univo_eet/lib/elmos_iguais.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P146: no surto 98 ("Mudanca de cor") o jogo original troca tres cores por 8.000.000 s, na pratica para sempre, por cima das que a pessoa escolheu. Passa a durar um dia de jogo (7200 s).
+BEGIN @926 DESIGNATED 1140 LABEL ~univo_eet-surto-de-cor-passa~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+COPY_EXISTING ~spwm198.spl~ ~override~
+  LPF ALTER_EFFECT INT_VAR check_globals = 0 check_headers = 1 match_opcode = 7 match_duration = 8000000 duration = 7200 END
+BUT_ONLY
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P142 (telemetria): feiticeiro recrutavel com o campo do kit zerado (Baeloth) ganhava a vaga a mais do mago especialista em cada circulo
+BEGIN @927 DESIGNATED 1150 LABEL ~univo_eet-kit-vazio~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/kit_vazio.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P93: cinco magias que o Icewind Dale 1 da ao druida e que na saga so o clerigo aprendia: Protecao contra o Mal, Remover Medo, Zona de Ar Puro, Esfera Solar Caustica e Raio de Sol.
+// So tira a proibicao (bit 31 do campo 0x1E); o clerigo continua com todas. Confere: classes_divinas.py JOGO sai 0.
+BEGIN @939 DESIGNATED 1170 LABEL ~univo_eet-druida-do-iwd1~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+COPY_EXISTING ~sppr107.spl~ ~override~ ~sppr108.spl~ ~override~ ~sppr318.spl~ ~override~ ~sppr614.spl~ ~override~ ~sppr707.spl~ ~override~
+  READ_LONG 0x1e uv_nao
+  WRITE_LONG 0x1e (uv_nao BAND 0x7fffffff)
+BUT_ONLY
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P163: a Concha Divina (Ilmater e Os Quebrantados, do iwd2_eet) da 10 de resistencia a eletricidade, fogo, frio e acido, como diz o texto dela no Icewind Dale 2.
+// O instalador do mod escreve o icone e o texto em posicao errada (achado do pc-linux). Confere: defeitos.py JOGO --conferir sai 0.
+BEGIN @948 DESIGNATED 1175 LABEL ~univo_eet-concha-divina~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ohpilm4.spl~ @3
+
+INCLUDE ~univo_eet/lib/concha_ilmater.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P109 (telemetria): os sete itens que o original comecou e nao terminou. Antes do 1160, que e sempre o ultimo. Confere: itens_inacabados.py JOGO sai 0.
+BEGIN @929 DESIGNATED 1180 LABEL ~univo_eet-itens-inacabados~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ption2k.itm~ AND FILE_EXISTS_IN_GAME ~ption2l.itm~ AND FILE_EXISTS_IN_GAME ~ption2m.itm~ AND FILE_EXISTS_IN_GAME ~ption2n.itm~
+  AND FILE_EXISTS_IN_GAME ~potn41.itm~ AND FILE_EXISTS_IN_GAME ~hgstone.itm~ AND FILE_EXISTS_IN_GAME ~ohnnote5.itm~ AND FILE_EXISTS_IN_GAME ~bdscrl03.itm~
+  AND FILE_EXISTS_IN_GAME ~trrak01.sto~ AND FILE_EXISTS_IN_GAME ~hgkar01.sto~ AND FILE_EXISTS_IN_GAME ~ohnvicro.cre~ AND FILE_EXISTS_IN_GAME ~bddssen.cre~ @3
+
+INCLUDE ~univo_eet/lib/inacabados.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P109 (telemetria): 14 falas com o texto de homem e o de mulher trocados na traducao oficial. So troca os dois de lugar.
+BEGIN @938 DESIGNATED 1190 LABEL ~univo_eet-falas-trocadas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/falas_trocadas.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P171: nenhuma campanha grava mais sozinha no meio da abertura. Confere: provar_save_inicial.py COPIA DESTINO sai 0.
+BEGIN @949 DESIGNATED 1210 LABEL ~univo_eet-gravacao-intervalo~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_COMPONENT ~cdtweaks/setup-cdtweaks.tp2~ ~3354~ @3
+
+INCLUDE ~univo_eet/lib/intervalo.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P172: Encontrar Familiar a venda em toda loja que ja tem pergaminho. Confere: familiar_a_venda.py JOGO sai 0.
+BEGIN @950 DESIGNATED 1230 LABEL ~univo_eet-familiar-a-venda~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~scrl6d.itm~ @3
+
+INCLUDE ~univo_eet/lib/familiar_venda.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P173: o arsenal do 730 tambem no Black Pits 2, com arma para toda pericia. Confere: conferir_arsenal.py JOGO sai 0.
+BEGIN @951 DESIGNATED 1240 LABEL ~univo_eet-arsenal-do-black-pits-2~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~oh8000.are~ AND FILE_EXISTS_IN_GAME ~oh8100.are~ @3
+REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~730~ @3
+
+INCLUDE ~univo_eet/lib/arsenal2.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P127 (univo-core): a parte de arma, escudo ou elmo sem cor propria saia branca. Ganha a do icone. SEMPRE o ultimo. univo_eet/lib/tinta_inicial.tph e gerado NA HORA: ver gerar_tinta_inicial() no instalar_mods.py
+BEGIN @928 DESIGNATED 1160 LABEL ~univo_eet-tinta-inicial~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/lib/tinta_inicial.tph~ @3
+
+INCLUDE ~univo_eet/lib/tinta_inicial.tph~

@@ -1,0 +1,68 @@
+menu
+{
+	name 'WORLD_LEVEL_UP_BUTTONS'
+	align center bottom
+	ignoreEsc
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1365 213 1 1
+	}
+	button
+	{
+		enabled "draggedPortrait == nil and Infinity_CanLevelUp(0)"
+		area 817 5 59 59
+		sequence 0
+		action "selectPortrait(0)"
+		actionAlt "Infinity_OnPortraitRClick(0)"
+		pulse 1
+	}
+	button
+	{
+		enabled "draggedPortrait == nil and Infinity_CanLevelUp(1)"
+		area 880 5 59 59
+		sequence 0
+		action "selectPortrait(1)"
+		actionAlt "Infinity_OnPortraitRClick(1)"
+		pulse 1
+	}
+	button
+	{
+		enabled "draggedPortrait == nil and Infinity_CanLevelUp(2)"
+		area 943 5 59 59
+		sequence 0
+		action "selectPortrait(2)"
+		actionAlt "Infinity_OnPortraitRClick(2)"
+		pulse 1
+	}
+	button
+	{
+		enabled "draggedPortrait == nil and Infinity_CanLevelUp(3)"
+		area 1006 5 58 59
+		sequence 0
+		action "selectPortrait(3)"
+		actionAlt "Infinity_OnPortraitRClick(3)"
+		pulse 1
+	}
+	button
+	{
+		enabled "draggedPortrait == nil and Infinity_CanLevelUp(4)"
+		area 1068 5 59 59
+		sequence 0
+		action "selectPortrait(4)"
+		actionAlt "Infinity_OnPortraitRClick(4)"
+		pulse 1
+	}
+	button
+	{
+		enabled "draggedPortrait == nil and Infinity_CanLevelUp(5)"
+		area 1131 5 59 59
+		sequence 0
+		action "selectPortrait(5)"
+		actionAlt "Infinity_OnPortraitRClick(5)"
+		pulse 1
+	}
+}

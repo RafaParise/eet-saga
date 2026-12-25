@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""corrigir_textos.py - conserta erros de traducao e digitacao nos textos pt-BR do jogo JA INSTALADO (P46, 24/12/2026).
+
+As trocas ficam em traducao/correcoes_tlk.json (trecho errado, trecho certo, por que). Vale para o dialog.tlk e o dialogf.tlk;
+so muda o trecho, nunca a posicao nem o resto do texto. Troca tambem os textos inteiros de traducao/restos_ingles.json (P19: o que o jogador ve e
+sobrou em ingles), achados pela impressao digital do ingles. Rodar de novo nao muda nada. O instalar_mods.py chama no fim.
+
+  python3 ferramentas/corrigir_textos.py PASTA_DO_JOGO [--aplicar | --desfazer | --conferir]     (--desfazer so volta os trechos)
+Saidas: 0 certo; 1 (--conferir) sobrou erro ou a correcao nao esta no jogo; 2 nao deu para rodar.
+"""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import consertar_tlk_eet as C  # noqa: E402
+import instalar_mods as I  # noqa: E402
+
+LISTA = Path(__file__).resolve().parent.parent / "traducao" / "correcoes_tlk.json"
+
+
+def trocas(arq=LISTA):
+    pares = [(a, b) for a, b, _ in json.loads(Path(arq).read_text(encoding="utf-8"))["trocas"]]
+    for a, b in pares:
+        if a in b:
+            raise ValueError(f"troca que se repete sozinha: {a!r}")
+    return pares
+
+
+RESTOS = LISTA.with_name("restos_ingles.json")
+
+
+def digital(bruto):
+    return hashlib.sha1(bruto.replace(b"\r\n", b"\n").strip()).hexdigest()[:16]
+
+
+def restos(arq=RESTOS):
+    return json.loads(Path(arq).read_text(encoding="utf-8"))["textos"]
+
+
+def traduzir_restos(entradas, lista):
+    """(entradas novas, [(posicao, 'texto em ingles', comeco do portugues)])"""
+    out, feitas = [], []
+    for i, (cab, bruto) in enumerate(entradas):
+        pt = lista.get(digital(bruto)) if len(bruto) > 2 else None
+        if pt:
+            bruto = entradas[int(pt[1:])][1] if pt[0] == "=" else pt.encode()
+            feitas.append((i, "(em ingles)", bruto[:50].decode("utf-8", "ignore")))
+        out.append((cab, bruto))
+    return out, feitas
+
+
+def corrigir(entradas, pares):
+    """(entradas novas, [(posicao, errado, certo)])."""
+    bytes_ = [(a.encode(), b.encode()) for a, b in pares]
+    out, feitas = [], []
+    for i, (cab, bruto) in enumerate(entradas):
+        for (a, b), (ta, tb) in zip(bytes_, pares):
+            if a in bruto:
+                bruto = bruto.replace(a, b)
+                feitas.append((i, ta, tb))
+        out.append((cab, bruto))
+    return out, feitas
+
+
+def presas(arq=LISTA):
+    """[(titulo, errado, certo)]: trocas que so valem no texto cuja 1a linha e o titulo (numeros de magia, comuns demais para trocar no jogo todo)"""
+    return [tuple(x[:3]) for x in json.loads(Path(arq).read_text(encoding="utf-8")).get("no_texto", [])]
+
+
+def corrigir_presas(entradas, regras):
+    out, feitas = [], []
+    for i, (cab, bruto) in enumerate(entradas):
+        titulo = bruto.replace(b"\r\n", b"\n").split(b"\n", 1)[0].strip()
+        for t, a, b in regras:
+            # o novo pode conter o velho ("4,5 m" dentro de "14,5 m" nao; "Raio de 4 m" em "Raio de 4 metros" sim): so troca se o novo ainda nao esta la
+            if titulo == t.encode() and a.encode() in bruto and b.encode() not in bruto:
+                bruto = bruto.replace(a.encode(), b.encode())
+                feitas.append((i, f"{t}: {a}", b))
+        out.append((cab, bruto))
+    return out, feitas
+
+
+def numeradas(arq=LISTA):
+    """[(numero do texto, linha errada, linha certa)]: textos do jogo original, cujo numero nunca muda (descricao de item nao tem titulo)"""
+    return [tuple(x[:3]) for x in json.loads(Path(arq).read_text(encoding="utf-8")).get("no_numero", [])]
+
+
+def corrigir_numeradas(entradas, regras):
+    out, feitas = list(entradas), []
+    for i, a, b in regras:
+        if i >= len(out):  # texto que so existe com os mods
+            continue
+        cab, bruto = out[i]
+        linhas = bruto.split(b"\n")
+        for n, l in enumerate(linhas):
+            if l.strip(b" -\r") == a.encode():  # a linha inteira: "Peso: 1" nao pode casar com "Peso: 15"
+                linhas[n] = l.replace(a.encode(), b.encode())
+                feitas.append((i, a, b))
+                break
+        out[i] = (cab, b"\n".join(linhas))
+    return out, feitas
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("pasta", type=Path)
+    g = ap.add_mutually_exclusive_group()
+    for x in ("--aplicar", "--desfazer", "--conferir"):
+        g.add_argument(x, action="store_true")
+    a = ap.parse_args(argv)
+    lang = a.pasta / "lang/pt_BR"
+    if not (lang / "dialog.tlk").is_file():
+        print(f"NAO da: falta {lang / 'dialog.tlk'}")
+        return 2
+    if (a.aplicar or a.desfazer) and I.weidu_na_base(a.pasta.resolve().parent):
+        print("NAO da: ha WeiDU aberto nesta base")
+        return 2
+    pares, regras, nums = trocas(), presas(), numeradas()
+    if a.desfazer:
+        regras = [(t, b, x) for t, x, b in regras]
+        nums = [(i, b, x) for i, x, b in nums]
+        pares = [(b, x) for x, b in pares]
+    ruim = 0
+    for nome in ("dialog.tlk", "dialogf.tlk"):
+        if not (lang / nome).is_file():
+            continue
+        lingua, entradas = C.ler(lang / nome)
+        novas, feitas = corrigir(entradas, pares)
+        novas, mais = corrigir_presas(novas, regras)
+        feitas += mais
+        novas, mais = corrigir_numeradas(novas, nums)
+        feitas += mais
+        if not a.desfazer:
+            novas, mais = traduzir_restos(novas, restos())
+            feitas += mais
+        print(f"{nome}: {len(feitas)} trechos a trocar")
+        for i, ta, tb in feitas if nome == "dialog.tlk" else ():
+            print(f"  {i}: {ta!r} -> {tb!r}")
+        if a.conferir:
+            tudo = b"\0".join(b for _, b in entradas)
+            faltam = [b for _, b in pares if b.encode() not in tudo]
+            for f in faltam:
+                print(f"  nao esta no jogo: {f!r}")
+            ruim += len(feitas) + len(faltam)
+        elif (a.aplicar or a.desfazer) and feitas:
+            C.gravar(lang / nome, lingua, novas)
+    if a.conferir:
+        print(f"[{'FAIL' if ruim else 'PASS'}] {len(pares) + len(regras) + len(nums)} correcoes")
+        return 1 if ruim else 0
+    print("gravado" if a.aplicar or a.desfazer else "simulacao: nada gravado (use --aplicar)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

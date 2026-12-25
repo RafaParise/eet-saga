@@ -1,0 +1,249 @@
+`
+-- fora da criacao nao ha pagina por baixo da janela: ela desenha a propria
+function ui2SemPagina()
+	return not (Infinity_IsMenuOnStack('CHARGEN') or Infinity_IsMenuOnStack('CHARGEN_DUALCLASS'))
+end
+function ui2RetratoCg()
+	local c = characters and characters[currentID]
+	return c and c.portrait or ''
+end
+-- grade de magias de seis por linha
+function ui2Grade(t)
+	return makeTable(math.max(4, math.ceil(#t / 6)))
+end
+function ui2NaGrade(linha, coluna)
+	return (linha - 1) * 6 + coluna
+end
+-- a equipe do Rafael abre a lista dos prontos, sempre nesta ordem (P97); os outros ficam como o jogo os da
+function ui2EquipePrimeiro()
+	local lugar = {}
+	for i, v in ipairs(character_select) do
+		lugar[v] = 100 + i
+		for k, n in ipairs({'Rafael Parise', 'Elowen Aster', 'Valkyrja Hilde', 'Astrid Siefried', 'Kaira Solveig', 'Boddil Gunnhildr'}) do
+			if v.name:sub(1, #n) == n then lugar[v] = k end
+		end
+	end
+	table.sort(character_select, function(a, b) return lugar[a] < lugar[b] end)
+end
+`
+menu
+{
+	name 'CHARGEN'
+	align center center
+	ignoreesc
+	onOpen
+	"
+			gender = 2
+			randomCharacter = 0
+			uvAparZera()
+		"
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+	}
+	label
+	{
+		area 223 28 578 37
+		text "CHARGEN_TITLE"
+		text style "title"
+		text align center center
+	}
+	label
+	{
+		area 29 193 269 423
+		bitmap lua "chargen.portrait"
+	}
+	text
+	{
+		area 728 196 265 416
+		text lua "zzCreateCharInfo(chargen.information)"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 351 145 324 41
+		bam UI2GRA
+		sequence 0
+		clickable lua "createCharScreen:GetCurrentStep() == 0"
+		glow lua "createCharScreen:GetCurrentStep() == 0"
+		text "GENDER_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 351 189 324 41
+		bam UI2GRA
+		sequence 1
+		clickable lua "createCharScreen:GetCurrentStep() == 3"
+		glow lua "createCharScreen:GetCurrentStep() == 3"
+		text "RACE_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 351 234 324 41
+		bam UI2GRA
+		sequence 0
+		clickable lua "createCharScreen:GetCurrentStep() == 4"
+		glow lua "createCharScreen:GetCurrentStep() == 4"
+		text "CLASS_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 351 279 324 41
+		bam UI2GRA
+		sequence 1
+		clickable lua "createCharScreen:GetCurrentStep() == 7"
+		glow lua "createCharScreen:GetCurrentStep() == 7"
+		text "ALIGNMENT_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 351 324 324 41
+		bam UI2GRA
+		sequence 0
+		clickable lua "createCharScreen:GetCurrentStep() == 8"
+		glow lua "createCharScreen:GetCurrentStep() == 8"
+		text "ABILITIES_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 351 369 324 41
+		bam UI2GRA
+		sequence 1
+		clickable lua "createCharScreen:GetCurrentStep() == 9"
+		glow lua "createCharScreen:GetCurrentStep() == 9"
+		text "SKILLS_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 351 413 324 41
+		bam UI2GRA
+		sequence 0
+		clickable lua "createCharScreen:GetCurrentStep() == 15"
+		glow lua "createCharScreen:GetCurrentStep() == 15"
+		text "APPEARANCE_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 351 458 324 41
+		bam UI2GRA
+		sequence 1
+		clickable lua "createCharScreen:GetCurrentStep() == 17"
+		glow lua "createCharScreen:GetCurrentStep() == 17"
+		text "NAME_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 45 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "IMPORT_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			createCharScreen:OnImportCharacterButtonClick()
+		"
+	}
+	button
+	{
+		area 261 704 150 32
+		bam UI2BTN
+		sequence 1
+		text "BIOGRAPHY_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "createCharScreen:GetCurrentStep() >= 17"
+		action
+		"
+			createCharScreen:OnBiographyButtonClick()
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 2
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		enabled "createCharScreen:IsMainBackButtonClickable()"
+		action
+		"
+			createCharScreen:OnMainBackButtonClick()
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 2
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		enabled "not createCharScreen:IsMainBackButtonClickable()"
+		action
+		"
+			createCharScreen:OnMainCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "CREATE_PARTY_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "createCharScreen:IsAdvancedButtonClickable() == true"
+		text point 9
+		action
+		"
+			createCharScreen:OnAdvancedButtonClick()
+		"
+	}
+	button
+	{
+		area 828 704 150 32
+		bam UI2BTN
+		sequence 1
+		text lua "chargenAcceptOrExport()"
+		text style "button"
+		text point 10
+		clickable lua "createCharScreen:IsChargenComplete()"
+		action
+		"
+			uvAparAceita()
+			createCharScreen:AcceptCharacter(-1)
+		"
+	}
+}

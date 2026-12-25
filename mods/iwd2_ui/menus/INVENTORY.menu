@@ -1,0 +1,287 @@
+menu
+{
+	name 'INVENTORY'
+	align center top
+	ignoreEsc
+	onOpen
+	"
+			Infinity_ActivateInventory()
+			pushSidebars()
+			doubleClickEventScheduled = nil
+		"
+	onClose
+	"
+			Infinity_PopMenu('CHARACTER_COLOR')
+			Infinity_PopMenu('ITEM_DESCRIPTION')
+			popSidebars()
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2INV
+	}
+	label
+	{
+		area 28 29 264 36
+		text lua "characters[id].name"
+		text style "label"
+		text align center center
+	}
+	button
+	{
+		area 28 29 264 36
+		tooltip lua "characters[id].class"
+	}
+	label
+	{
+		area 736 26 264 28
+		text "QUICK_WEAPONS_LABEL"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 735 166 142 29
+		text "QUIVER_LABEL"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 735 256 142 28
+		text "QUICK_ITEMS_LABEL"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 735 346 142 28
+		text lua "getUiString('GROUND_LABEL') .. ' ' .. Infinity_GetCurrentGroundPage() + 1 .. '/' .. Infinity_GetMaxGroundPage() + 1"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	button
+	{
+		area 461 130 128 160
+		paperdoll 1
+		actionDrag "Infinity_SwapWithAppearance()"
+	}
+	label
+	{
+		area 929 180 62 26
+		text lua "characters[id].gold"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 910 311 69 41
+		text lua "characters[id].AC.current"
+		text style "label"
+		text align center center
+	}
+	button
+	{
+		area 896 220 97 144
+		tooltip lua "getUiString('ARMOR_CLASS_LABEL')"
+	}
+	label
+	{
+		area 909 448 69 51
+		text lua "characters[id].HP.current .. '\n' .. characters[id].HP.max"
+		text style "label"
+		text align center center
+	}
+	button
+	{
+		area 896 374 97 143
+		tooltip lua "getUiString('HIT_POINTS_LABEL')"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 244 26 enabled "inventoryStats[rowNumber][1] == 1" text lua "inventoryStats[rowNumber][2]" text style 'normal' text color 'D' text align left center text useFontZoom 0 }
+			label { area 224 0 20 26 enabled "inventoryStats[rowNumber][1] == 1 and inventoryShow[inventoryStats[rowNumber][3]] == 0" text lua "'v'" text style 'normal' text color 'D' text align center center text useFontZoom 0 }
+			label { area 6 0 238 -1 enabled "inventoryStats[rowNumber][1] == 2 or inventoryStats[rowNumber][1] == 3" text lua "inventoryStats[rowNumber][2]" text style 'normal' text align left center }
+			label { area 6 0 238 -1 enabled "inventoryStats[rowNumber][1] == 3" text lua "inventoryStats[rowNumber][3]" text style 'normal' text align right center }
+		}
+		area 29 105 264 415
+		rowheight dynamic
+		hidehighlight
+		table "buildInventoryStats()"
+		var inventoryVar
+		scrollbar 'UI2ROLA'
+		scrollbar func "inventoryScroll"
+		action
+		"
+			local l = inventoryStats[inventoryVar]
+			if l ~= nil and l[1] == 1 and l[3] ~= nil then
+				inventoryShow[l[3]] = inventoryShow[l[3]] == 1 and 0 or 1
+			end
+		"
+	}
+	text
+	{
+		area 326 488 182 41
+		text lua "TEXT_inventoryError"
+		text style normal
+		text point 10
+	}
+	label
+	{
+		area 518 485 62 46
+		text lua "getInventoryTHAC0()"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	button
+	{
+		area 518 485 62 46
+		tooltip lua "getUiString('THAC0_LABEL')"
+	}
+	label
+	{
+		area 582 485 62 46
+		text lua "getInventoryDamage()"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	button
+	{
+		area 582 485 62 46
+		tooltip lua "getUiString('DAMAGE_LABEL')"
+	}
+	label
+	{
+		area 646 485 62 46
+		text lua "characters[id].proficiencies.numAttacks.current"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	button
+	{
+		area 646 485 62 46
+		tooltip lua "getUiString('NUM_ATTACKS_LABEL')"
+	}
+	button
+	{
+		area 436 357 150 23
+		encumbrance
+	}
+	label
+	{
+		area 487 358 50 22
+		mosaic UI2PESO
+	}
+	slot { name "slot_inv_1" area 768 63 46 46 bam UI2SLOT slotinfo "characters[id].equipment.weapon0" }
+	slot { name "slot_inv_2" area 768 114 46 46 bam UI2SLOT slotinfo "characters[id].equipment.weapon1" }
+	slot { name "slot_inv_3" area 905 63 46 46 bam UI2SLOT slotinfo "characters[id].equipment.weapon2" }
+	slot { name "slot_inv_4" area 905 114 46 46 bam UI2SLOT slotinfo "characters[id].equipment.weapon3" }
+	slot { name "slot_inv_5" area 732 292 46 46 bam UI2SLOT slotinfo "characters[id].equipment.personal0" }
+	slot { name "slot_inv_15" area 732 202 46 46 bam UI2SLOT slotinfo "characters[id].equipment.quiver0" }
+	slot { name "slot_inv_6" area 782 292 46 46 bam UI2SLOT slotinfo "characters[id].equipment.personal1" }
+	slot { name "slot_inv_16" area 782 202 46 46 bam UI2SLOT slotinfo "characters[id].equipment.quiver1" }
+	slot { name "slot_inv_7" area 832 292 46 46 bam UI2SLOT slotinfo "characters[id].equipment.personal2" }
+	slot { name "slot_inv_17" area 832 202 46 46 bam UI2SLOT slotinfo "characters[id].equipment.quiver2" }
+	slot { name "slot_inv_11" area 326 28 46 46 bam UI2SLOT slotinfo "characters[id].equipment.armor" }
+	slot { name "slot_inv_12" area 326 174 46 46 bam UI2SLOT slotinfo "characters[id].equipment.gauntlets" }
+	slot { name "slot_inv_13" area 490 28 46 46 bam UI2SLOT slotinfo "characters[id].equipment.helmet" }
+	slot { name "slot_inv_14" area 571 28 46 46 bam UI2SLOT slotinfo "characters[id].equipment.amulet" }
+	slot { name "slot_inv_21" area 653 28 46 46 bam UI2SLOT slotinfo "characters[id].equipment.belt" }
+	slot { name "slot_inv_22" area 326 101 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ringleft" }
+	slot { name "slot_inv_23" area 653 101 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ringright" }
+	slot { name "slot_inv_24" area 408 28 46 46 bam UI2SLOT slotinfo "characters[id].equipment.cloak" }
+	slot { name "slot_inv_25" area 653 174 46 46 bam UI2SLOT slotinfo "characters[id].equipment.boots" }
+	slot { name "slot_inv_26" area 818 63 46 46 bam UI2SLOT slotinfo "characters[id].equipment.shield" }
+	slot { name "slot_inv_30" area 321 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group0" }
+	slot { name "slot_inv_31" area 321 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group1" }
+	slot { name "slot_inv_32" area 370 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group2" }
+	slot { name "slot_inv_33" area 370 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group3" }
+	slot { name "slot_inv_34" area 419 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group4" }
+	slot { name "slot_inv_35" area 419 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group5" }
+	slot { name "slot_inv_36" area 467 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group6" }
+	slot { name "slot_inv_37" area 467 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group7" }
+	slot { name "slot_inv_38" area 516 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group8" }
+	slot { name "slot_inv_39" area 516 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group9" }
+	slot { name "slot_inv_40" area 564 383 47 46 bam UI2SLOT slotinfo "characters[id].equipment.group10" }
+	slot { name "slot_inv_41" area 564 434 47 46 bam UI2SLOT slotinfo "characters[id].equipment.group11" }
+	slot { name "slot_inv_42" area 613 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group12" }
+	slot { name "slot_inv_43" area 613 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group13" }
+	slot { name "slot_inv_44" area 662 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group14" }
+	slot { name "slot_inv_45" area 662 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.group15" }
+	list
+	{
+		column { width 100 label { area 0 0 100 106 } }
+		area 732 383 146 148
+		hidehighlight
+		rowheight 106
+		table "makeTable(Infinity_GetMaxGroundPage() + 1)"
+		scrollbar func "groundScroll"
+	}
+	slot { name "slot_inv_68" area 732 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ground0" actionScroll "scrollGroundItems()" }
+	slot { name "slot_inv_69" area 782 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ground1" actionScroll "scrollGroundItems()" }
+	slot { name "slot_inv_70" area 832 383 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ground2" actionScroll "scrollGroundItems()" }
+	slot { name "slot_inv_71" area 732 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ground3" actionScroll "scrollGroundItems()" }
+	slot { name "slot_inv_72" area 782 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ground4" actionScroll "scrollGroundItems()" }
+	slot { name "slot_inv_73" area 832 434 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ground5" actionScroll "scrollGroundItems()" }
+	slot { name "slot_inv_74" area 732 485 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ground6" actionScroll "scrollGroundItems()" }
+	slot { name "slot_inv_75" area 782 485 46 46 bam UI2SLOT slotinfo "characters[id].equipment.ground7" actionScroll "scrollGroundItems()" }
+	button
+	{
+		area 832 485 46 46
+		enabled "Infinity_GetMaxGroundPage() > 0"
+		text lua "'>'"
+		text style "label"
+		action
+		"
+			if Infinity_GetCurrentGroundPage() < Infinity_GetMaxGroundPage() then
+				Infinity_OnGroundPage(1)
+			else
+				Infinity_OnGroundPage(-Infinity_GetMaxGroundPage())
+			end
+			forceGroundScroll = true
+		"
+	}
+	button
+	{
+		area 323 244 53 54
+		bam UI2COR
+		colordisplay 6
+		action "Infinity_PushMenu('CHARACTER_COLOR', 0, 0)"
+	}
+	button
+	{
+		area 323 296 53 53
+		bam UI2COR
+		colordisplay 3
+		action "Infinity_PushMenu('CHARACTER_COLOR', 0, 0)"
+	}
+	button
+	{
+		area 649 244 54 54
+		bam UI2COR
+		colordisplay 2
+		action "Infinity_PushMenu('CHARACTER_COLOR', 0, 0)"
+	}
+	button
+	{
+		area 649 296 54 53
+		bam UI2COR
+		colordisplay 1
+		action "Infinity_PushMenu('CHARACTER_COLOR', 0, 0)"
+	}
+	label
+	{
+		area 0 0 1024 554
+		enabled "shouldGreyOutInventory()"
+		fill 0 0 0 200
+	}
+}

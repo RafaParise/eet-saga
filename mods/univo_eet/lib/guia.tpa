@@ -1,0 +1,19 @@
+// P29: guia por lugar, aberto pelo diario. Cada area diz onde a equipe esta (UVLUGAR); a tela le o diario do jogo.
+INCLUDE ~univo_eet/lib/guialugar.tpa~
+ACTION_PHP_EACH uv_lugar AS uv_s => uv_n BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_s%.bcs~ BEGIN
+    EXTEND_TOP ~%uv_s%.bcs~ ~univo_eet/lib/guia.baf~ EVALUATE_BUFFER
+  END
+END
+COPY ~univo_eet/lib/guia.lua~ ~override/m_uvguia.lua~
+  APPEND_FILE TEXT ~univo_eet/lib/guiadados.lua~
+COPY - ~univo_eet/lib/guiabotao.menu~ ~univo_eet/lib/guiabotao.menu~
+  READ_ASCII 0 uv_botao (SOURCE_SIZE)
+COPY_EXISTING ~ui.menu~ ~override~
+  uv_p = INDEX_BUFFER (~name 'JOURNAL'~)
+  uv_b = INDEX_BUFFER (~^[^a-zA-Z{}]*button~ uv_p)
+  PATCH_IF uv_p < 0 OR uv_b < uv_p BEGIN PATCH_FAIL ~ui.menu sem o diario conhecido~ END
+  INSERT_BYTES uv_b STRING_LENGTH ~%uv_botao%~
+  WRITE_ASCIIE uv_b ~%uv_botao%~
+  APPEND_FILE TEXT ~univo_eet/lib/guia.menu~
+BUT_ONLY

@@ -1,0 +1,654 @@
+// itens_certos.tph - P138: a descrição do item diz o número que o arquivo faz. GERADO por itens_certos.py; não editar à mão.
+// Depois de todo mod de itens. Só o texto muda, e cada item ganha texto próprio. Linha que não estiver como aqui fica como está, com aviso.
+
+ACTION_IF FILE_EXISTS_IN_GAME ~ax2hcm01.itm~ BEGIN
+  COPY_EXISTING ~ax2hcm01.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 9\($\)~ ~Fator de Velocidade: 7\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: AX2HCM01 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdamul05.itm~ BEGIN
+  COPY_EXISTING ~bdamul05.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 1\($\)~ ~Peso: 0\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: BDAMUL05 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bddagg03.itm~ BEGIN
+  COPY_EXISTING ~bddagg03.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 0 \($\)~ ~Fator de Velocidade: 1 \1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: BDDAGG03 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdleat04.itm~ BEGIN
+  COPY_EXISTING ~bdleat04.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^ 4 Força\($\)~ ~ 6 Força\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: BDLEAT04 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdmisc13.itm~ BEGIN
+  COPY_EXISTING ~bdmisc13.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: BDMISC13 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdxbow01.itm~ BEGIN
+  COPY_EXISTING ~bdxbow01.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 5\($\)~ ~Peso: 6\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: BDXBOW01 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~blun27.itm~ BEGIN
+  COPY_EXISTING ~blun27.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 4\($\)~ ~Fator de Velocidade: 0\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: BLUN27 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dw#dwkat.itm~ BEGIN
+  COPY_EXISTING ~dw#dwkat.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 6\($\)~ ~Peso: 4\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: DW#DWKAT sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dwsw1h01.itm~ BEGIN
+  COPY_EXISTING ~dwsw1h01.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 1d8\+3 (corte)\($\)~ ~Dano: 1d8+4 (corte)\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: DWSW1H01 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~leat02.itm~ BEGIN
+  COPY_EXISTING ~leat02.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 5\($\)~ ~Peso: 15\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: LEAT02 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~misc5a.itm~ BEGIN
+  COPY_EXISTING ~misc5a.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 1\($\)~ ~Peso: 0\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: MISC5A sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohbcom05.itm~ BEGIN
+  COPY_EXISTING ~ohbcom05.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: OHBCOM05 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohbrew02.itm~ BEGIN
+  COPY_EXISTING ~ohbrew02.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 6\($\)~ ~Fator de Velocidade: 2\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: OHBREW02 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohbrew05.itm~ BEGIN
+  COPY_EXISTING ~ohbrew05.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 2\($\)~ ~Fator de Velocidade: 0\1~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 2\($\)~ ~Peso: 3\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: OHBREW05 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohhclaw.itm~ BEGIN
+  COPY_EXISTING ~ohhclaw.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 2\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: OHHCLAW sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohnslng1.itm~ BEGIN
+  COPY_EXISTING ~ohnslng1.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 1\($\)~ ~Peso: 0\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: OHNSLNG1 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~potn48.itm~ BEGIN
+  COPY_EXISTING ~potn48.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 1\($\)~ ~Peso: 0\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: POTN48 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~shld19.itm~ BEGIN
+  COPY_EXISTING ~shld19.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 4\($\)~ ~Peso: 10\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: SHLD19 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~shld19a.itm~ BEGIN
+  COPY_EXISTING ~shld19a.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 4\($\)~ ~Peso: 10\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: SHLD19A sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sper03.itm~ BEGIN
+  COPY_EXISTING ~sper03.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 3\($\)~ ~Fator de Velocidade: 6\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: SPER03 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sw1h09.itm~ BEGIN
+  COPY_EXISTING ~sw1h09.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^4 Força\($\)~ ~5 Força\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: SW1H09 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sw1h15a.itm~ BEGIN
+  COPY_EXISTING ~sw1h15a.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^8 Força\($\)~ ~10 Força\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: SW1H15A sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sw1hwk.itm~ BEGIN
+  COPY_EXISTING ~sw1hwk.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^ 8 Força\($\)~ ~ 5 Força\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: SW1HWK sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sw2h03.itm~ BEGIN
+  COPY_EXISTING ~sw2h03.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 7\($\)~ ~Fator de Velocidade: 10\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: SW2H03 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~t-hamm04.itm~ BEGIN
+  COPY_EXISTING ~t-hamm04.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^ 9 Força\($\)~ ~ 4 Força\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: T-HAMM04 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ttleat.itm~ BEGIN
+  COPY_EXISTING ~ttleat.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 5\($\)~ ~Peso: 10\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: TTLEAT sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0ax2h01.itm~ BEGIN
+  COPY_EXISTING ~z0ax2h01.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 10\($\)~ ~Peso: 20\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0AX2H01 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0boot09.itm~ BEGIN
+  COPY_EXISTING ~z0boot09.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 2\($\)~ ~Peso: 4\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0BOOT09 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0bowc92.itm~ BEGIN
+  COPY_EXISTING ~z0bowc92.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 9\($\)~ ~Peso: 3\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0BOWC92 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0bull96.itm~ BEGIN
+  COPY_EXISTING ~z0bull96.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 1d4 \+1\($\)~ ~Dano: 1d4 +2\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0BULL96 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0bwlx99.itm~ BEGIN
+  COPY_EXISTING ~z0bwlx99.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 6\($\)~ ~Fator de Velocidade: 4\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0BWLX99 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0club92.itm~ BEGIN
+  COPY_EXISTING ~z0club92.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 1\($\)~ ~Fator de Velocidade: 4\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0CLUB92 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0dagg95.itm~ BEGIN
+  COPY_EXISTING ~z0dagg95.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 1\($\)~ ~Fator de Velocidade: 2\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0DAGG95 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0halb96.itm~ BEGIN
+  COPY_EXISTING ~z0halb96.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 5\($\)~ ~Fator de Velocidade: 10\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0HALB96 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0misc29.itm~ BEGIN
+  COPY_EXISTING ~z0misc29.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 130\($\)~ ~Peso: 13\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0MISC29 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0shld16.itm~ BEGIN
+  COPY_EXISTING ~z0shld16.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^ 15 Força\($\)~ ~ 14 Força\1~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 12\($\)~ ~Peso: 25\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0SHLD16 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0shld17.itm~ BEGIN
+  COPY_EXISTING ~z0shld17.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 20\($\)~ ~Peso: 12\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0SHLD17 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0stafdd.itm~ BEGIN
+  COPY_EXISTING ~z0stafdd.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 1d8 \+2\($\)~ ~Dano: 1d6 +2\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0STAFDD sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0swdb96.itm~ BEGIN
+  COPY_EXISTING ~z0swdb96.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 1d10 \+3\($\)~ ~Dano: 2d4 +3\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0SWDB96 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0swdc96.itm~ BEGIN
+  COPY_EXISTING ~z0swdc96.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 1d8 \+4\($\)~ ~Dano: 1d6 +4\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0SWDC96 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z1flalbc.itm~ BEGIN
+  COPY_EXISTING ~z1flalbc.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 6\($\)~ ~Fator de Velocidade: 5\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z1FLALBC sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z1gengbo.itm~ BEGIN
+  COPY_EXISTING ~z1gengbo.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z1GENGBO sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z1genvbo.itm~ BEGIN
+  COPY_EXISTING ~z1genvbo.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z1GENVBO sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z5keydu.itm~ BEGIN
+  COPY_EXISTING ~z5keydu.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 1\($\)~ ~Peso: 0\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z5KEYDU sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z5swdlwb.itm~ BEGIN
+  COPY_EXISTING ~z5swdlwb.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 7\($\)~ ~Peso: 4\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z5SWDLWB sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6halbpb.itm~ BEGIN
+  COPY_EXISTING ~z6halbpb.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 6\($\)~ ~Fator de Velocidade: 8\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6HALBPB sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6heart1.itm~ BEGIN
+  COPY_EXISTING ~z6heart1.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6HEART1 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6heart6.itm~ BEGIN
+  COPY_EXISTING ~z6heart6.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6HEART6 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6heart7.itm~ BEGIN
+  COPY_EXISTING ~z6heart7.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6HEART7 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6heart8.itm~ BEGIN
+  COPY_EXISTING ~z6heart8.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6HEART8 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6stele1.itm~ BEGIN
+  COPY_EXISTING ~z6stele1.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6STELE1 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6stele2.itm~ BEGIN
+  COPY_EXISTING ~z6stele2.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6STELE2 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6stele3.itm~ BEGIN
+  COPY_EXISTING ~z6stele3.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6STELE3 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6stele4.itm~ BEGIN
+  COPY_EXISTING ~z6stele4.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6STELE4 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6stele5.itm~ BEGIN
+  COPY_EXISTING ~z6stele5.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6STELE5 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6swdlha.itm~ BEGIN
+  COPY_EXISTING ~z6swdlha.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 5\($\)~ ~Peso: 4\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z6SWDLHA sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~zamul01z.itm~ BEGIN
+  COPY_EXISTING ~zamul01z.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 11\($\)~ ~Peso: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: ZAMUL01Z sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~zzg7ts.itm~ BEGIN
+  COPY_EXISTING ~zzg7ts.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 2d4\+1, \+4 contra trolls\($\)~ ~Dano: 1d4+1, +4 contra trolls\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: ZZG7TS sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~zzl6gh.itm~ BEGIN
+  COPY_EXISTING ~zzl6gh.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 2\($\)~ ~Fator de Velocidade: 1\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: ZZL6GH sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END

@@ -1,0 +1,30 @@
+// P52: a Arca da Colecao. Duas bolsas de mesmo arquivo dividem o conteudo: a que se compra num jogo abre a mesma colecao em todos,
+// e quem perder a sua compra outra sem perder nada. 32767 e o tamanho que o proprio IWD2 usa nas bolsas dele.
+INCLUDE ~univo_eet/lib/vender.tpa~
+COPY_EXISTING ~bag04.itm~ ~override/uvarca.itm~
+  SAY NAME1 @895
+  SAY NAME2 @895
+  SAY UNIDENTIFIED_DESC @896
+  SAY DESC @896
+  WRITE_LONG 0x34 10
+  WRITE_LONG 0x4c 0
+COPY_EXISTING ~bag04.sto~ ~override/uvarca.sto~
+  SAY 0xc @895 // NAME1 e 0x8, que na loja e o tipo
+  WRITE_SHORT 0x22 32767
+  WRITE_LONG 0x38 0
+  uv_f = BUFFER_LENGTH
+  uv_n = 0
+  FOR (uv_t = 0; uv_t < 74; ++uv_t) BEGIN
+    PATCH_IF uv_t != 36 BEGIN // tudo menos outra bolsa: a arca dentro da arca sumiria
+      INSERT_BYTES (uv_f + uv_n * 4) 4
+      WRITE_LONG (uv_f + uv_n * 4) uv_t
+      uv_n += 1
+    END
+  END
+  WRITE_LONG 0x2c uv_f
+  WRITE_LONG 0x30 uv_n
+ACTION_FOR_EACH uv_l IN ~bpding01~ ~highhedg~ ~taerum~ ~bdwaizah~ ~ribald~ ~sarbar01~ ~25spell~ ~kusmith~ ~50nym2~ BEGIN
+  COPY_EXISTING ~%uv_l%.sto~ ~override~
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 infinito = 1 STR_VAR item = ~uvarca~ END
+  BUT_ONLY
+END

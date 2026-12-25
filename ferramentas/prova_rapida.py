@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""prova_rapida.py - roda fases de Lua numa partida de uma COPIA (_prova-*), varios casos ao mesmo tempo, sem as esperas fixas do menu.
+
+O proprio Lua abre a tela Carregar e um clique entra na 1a partida da lista (LoadGame chamado de dentro do desenho da tela DERRUBA o jogo); cada caso le o numero dele em 'Program Options' UVPARTE.
+Fase = (ms de folga DEPOIS, Lua). uvLog('x') vira 'UVREF x' no jogo.log; uvA([[ACAO]]) manda a acao pelo console; uvD(nome, tabela, fundo) despeja uma tabela.
+Uso direto (medir algo): python3 ferramentas/prova_rapida.py COPIA DESTINO --base PASTA_DO_SAVE --fases ARQUIVO.py [passos do foto_jogo...]
+  ARQUIVO.py = um dicionario {caso: [(ms, "lua"), ...]}; as linhas UVREF de cada caso saem na tela.
+"""
+import argparse
+import concurrent.futures
+import contextlib
+import fcntl
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import foto_jogo as f  # noqa: E402
+import provar_reforma as r  # noqa: E402
+
+BASE = Path.home() / "Jogos/_fotos-provas/iwd2ui/partida/000000007-(Abdel)-Prologue Start"
+ENTRA = "pula:UVREF.menu log:UVREF.lista espera:1.5 clique:LOAD/LOAD_BUTTON log:UVREF.fase.1[.]"
+FIM = "log:UVREF.fim"
+CARGA = r"""
+function uvEntra(onde)
+  local t = Infinity_GetClockTicks()
+  if uvOnde ~= onde then uvOnde, uvDesde = onde, t uvLog(onde) return '' end
+  if t - uvDesde < 1200 then return '' end
+  uvDesde = t + 60000
+  if onde == 'menu' then startEngine:SetEngineState(1) Infinity_TransitionMenu('START_SP')
+  elseif onde == 'jogador' then Infinity_PopMenu() startEngine:OnLoadGameButtonClick() end
+  return ''
+end
+function uvD(nome, t, fundo)
+  if type(t) ~= 'table' then uvLog(nome .. ' = ' .. tostring(t)) return end
+  for k, v in pairs(t) do
+    if type(v) == 'table' and (fundo or 0) > 0 then uvD(nome .. '.' .. tostring(k), v, fundo - 1)
+    else uvLog(nome .. '.' .. tostring(k) .. ' = ' .. string.sub((string.gsub(tostring(v), '\n', '|')), 1, 120)) end
+  end
+end
+"""
+GANCHOS = {"name 'START_MAIN'": "uvEntra('menu')", "name 'START_SP'": "uvEntra('jogador')", "name 'LOAD'": "uvEntra('lista')", "name 'LEFT_SIDEBAR'": "uvTick()"}
+
+
+def lua(casos, extra=""):
+    # uvD do MOTOR e o relogio da fala: aqui o nome e da funcao que despeja, e o relogio vira uvDito
+    t = re.sub(r"\buvD\b", "uvDito", r.MOTOR) + CARGA + extra + "\nlocal n = Infinity_GetINIValue('Program Options', 'UVPARTE', 0)\n"
+    for i, fases in enumerate(casos.values()):
+        t += f"if n == {i} then uvP = {{\n" + "".join(f"  {{{ms}, function() {x} end}},\n" for ms, x in fases) + "} end\n"
+    return t
+
+
+@contextlib.contextmanager
+def tranca(copia, avisa=print):
+    """uma prova por copia: a segunda ESPERA a primeira (25/12: duas ao mesmo tempo trocaram o gancho uma da outra). A tranca morre com o processo; o gancho que um processo morto deixou sai aqui."""
+    pasta = Path.home() / ".cache/eet-trancas"
+    pasta.mkdir(parents=True, exist_ok=True)
+    with open(pasta / copia.name, "w") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            avisa(f"outra prova esta usando {copia.name}: esperando ela acabar", flush=True)
+            fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def limpo(menu):
+    """o ui.menu sem nenhum gancho de prova, mesmo posto duas vezes"""
+    return re.sub(r"""\tlabel\n\t\{\n\t\tarea 0 0 1 1\n\t\ttext lua "uv(?:Entra\('\w+'\)|Tick\(\))"\n\t\ttext style "label"\n\t\}\n""", "", menu)
+
+
+def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=()):
+    """{caso: linhas UVREF}. base: a pasta do save, ou {caso: pasta}. passos: {caso: texto com os passos depois de entrar}. ini: 'CHAVE=N' a mais no perfil da prova. O override volta como estava, mesmo com erro."""
+    copia, destino = Path(copia).resolve(), Path(destino)
+    if not copia.name.startswith("_prova"):
+        sys.exit("so roda numa copia chamada _prova-*: mexe no override")
+    with tranca(copia):
+        return _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini)
+
+
+def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini):
+    menu, alvo = copia / "override/ui.menu", copia / "override" / r.LUA
+    if alvo.exists() and time.time() - alvo.stat().st_mtime < 600:  # prova das antigas, sem tranca, ou processo que morreu agora ha pouco
+        sys.exit(f"outra prova esta usando esta copia ({alvo}); NAO apagar o arquivo: esperar, ou conferir que nenhum provar_*.py esta vivo")
+    original = limpo(menu.read_bytes().decode("utf-8")).encode("utf-8")
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # sem isto o `timeout` mata sem passar pelo finally e o gancho fica na copia
+
+    texto = lua(casos, extra)
+    com_gancho = r.gancho(original.decode("utf-8"), {**GANCHOS, **(ganchos or {})}).encode("utf-8")
+
+    def armar():
+        """(re)poe o Lua e o gancho: em 25/12 seis partidas abriram sem eles, porque algo de fora tirou o arquivo no meio da rodada"""
+        for onde, quer in ((alvo, texto.encode("utf-8")), (menu, com_gancho)):
+            if not onde.exists() or onde.read_bytes() != quer:
+                onde.write_bytes(quer)
+
+    def joga(nome):
+        armar()
+        shutil.rmtree(destino / nome, ignore_errors=True)
+        with tempfile.TemporaryDirectory(prefix="uvrap-", dir=Path.home() / ".cache") as t:
+            de = Path(base[nome] if isinstance(base, dict) else base)
+            shutil.copytree(de, Path(t) / "save" / (de.name if de.name.startswith("0") else "000000007-Prova"))
+            subprocess.run([sys.executable, f.__file__, str(copia), str(destino / nome), "--perfil", t, f"--ini=UVPARTE={list(casos).index(nome)}", *(f"--ini={x}" for x in ini),
+                            *f"{ENTRA} {passos.get(nome, FIM)}".split()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=400)
+        log = (destino / nome / "jogo.log").read_text(errors="replace")
+        # campo '?' nulo = o motor desenhando a ficha antes de ela chegar: aparece em toda partida, com ou sem os nossos mods
+        return list(dict.fromkeys(re.findall(r"UVREF (.*)|(nao veio no log.*|.*(?:Invalid token|attempt to(?! index field '\?')|syntax error|bad argument).*)", log)))
+    try:
+        armar()
+        with concurrent.futures.ThreadPoolExecutor(juntos) as fila:
+            return dict(zip(casos, ([a or "ERRO " + b for a, b in x] for x in fila.map(joga, casos))))
+    finally:
+        menu.write_bytes(original)
+        alvo.unlink(missing_ok=True)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--base", type=Path, default=BASE)
+    ap.add_argument("--fases", type=Path, required=True)
+    ap.add_argument("passos", nargs="*")
+    a = ap.parse_args(argv)
+    casos = eval(a.fases.read_text(encoding="utf-8"), {})  # arquivo nosso
+    ruim = 0
+    for nome, linhas in rodar(a.copia, a.destino, casos, {n: " ".join(a.passos) or FIM for n in casos}, a.base).items():
+        print(f"== {nome}", *(x for x in linhas if not re.match(r"fase |menu$|jogador$|lista$|console ", x)), sep="\n")
+        ruim |= not linhas or any(x.startswith("ERRO") for x in linhas)
+    return int(ruim)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

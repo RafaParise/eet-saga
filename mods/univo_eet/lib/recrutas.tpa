@@ -1,0 +1,718 @@
+// GERADO por ferramentas/gerar_recrutas.py: mudar la, nao aqui. Arma +2 comum de perto e a distancia para quem ainda nao tinha (P26).
+INCLUDE ~univo_eet/lib/vestir.tpa~
+COPY_EXISTING ~aerbod01.cre~ ~override~ // aerie
+  LPF uv_saber INT_VAR qual = 102 pontos = 1 END
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~aerie.cre~ ~override~ // aerie
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~aerie10.cre~ ~override~ // aerie
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~aerie11.cre~ ~override~ // aerie
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~aerie6.cre~ ~override~ // aerie
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~aerie7.cre~ ~override~ // aerie
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~aerie9.cre~ ~override~ // aerie
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~anomen10.cre~ ~override~ // anomen
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~anomen6.cre~ ~override~ // anomen
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~anomen7.cre~ ~override~ // anomen
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~anomen8.cre~ ~override~ // anomen
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~anomen9.cre~ ~override~ // anomen
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~bdimoen.cre~ ~override~ // imoen2
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY
+COPY_EXISTING ~bdmkhi7.cre~ ~override~ // mkhiin
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~bdshimoe.cre~ ~override~ // imoen2
+  ADD_CRE_ITEM ~dagg15~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+BUT_ONLY
+COPY_EXISTING ~cebear01.cre~ ~override~ // cernd
+  LPF uv_saber INT_VAR qual = 90 pontos = 1 END
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~cernd10.cre~ ~override~ // cernd
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~cernd12.cre~ ~override~ // cernd
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~cernd13.cre~ ~override~ // cernd
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~cernd13b.cre~ ~override~ // cernd
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~dorn10.cre~ ~override~ // dorn
+  ADD_CRE_ITEM ~sw2h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~dorn12.cre~ ~override~ // dorn
+  ADD_CRE_ITEM ~sw2h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~dorn14.cre~ ~override~ // dorn
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~INV3~
+BUT_ONLY
+COPY_EXISTING ~dorn8.cre~ ~override~ // dorn
+  ADD_CRE_ITEM ~sw2h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~dorn9.cre~ ~override~ // dorn
+  ADD_CRE_ITEM ~sw2h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~dynahe.cre~ ~override~ // dynaheir
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~dynahe2.cre~ ~override~ // dynaheir
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~dynahe4.cre~ ~override~ // dynaheir
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~dynahe6.cre~ ~override~ // dynaheir
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~dynahe7.cre~ ~override~ // dynaheir
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~edwin.cre~ ~override~ // edwin
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~edwin11.cre~ ~override~ // edwin
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~edwin12.cre~ ~override~ // edwin
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~edwin13.cre~ ~override~ // edwin
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV4~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~edwin15.cre~ ~override~ // edwin
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~INV2~
+BUT_ONLY
+COPY_EXISTING ~edwin2.cre~ ~override~ // edwin
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~edwin4.cre~ ~override~ // edwin
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~edwin6.cre~ ~override~ // edwin
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~edwin7.cre~ ~override~ // edwin
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~edwin7_.cre~ ~override~ // edwin
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~edwin9.cre~ ~override~ // edwin
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~faldor.cre~ ~override~ // faldorn
+  ADD_CRE_ITEM ~uvsper2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~faldor5.cre~ ~override~ // faldorn
+  ADD_CRE_ITEM ~uvsper2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~haer10.cre~ ~override~ // haerdalis
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~haer11.cre~ ~override~ // haerdalis
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~haer13.cre~ ~override~ // haerdalis
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~haer15.cre~ ~override~ // haerdalis
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~haer19.cre~ ~override~ // haerdalis
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~imoen.cre~ ~override~ // imoen2
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~imoen10.cre~ ~override~ // imoen2
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~imoen211.cre~ ~override~ // imoen2
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~imoen213.cre~ ~override~ // imoen2
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~imoen6.cre~ ~override~ // imoen2
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV6~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~imoendrm.cre~ ~override~ // imoen2
+  LPF uv_saber INT_VAR qual = 90 pontos = 1 END
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV6~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~jahei12b.cre~ ~override~ // jaheira
+  ADD_CRE_ITEM ~z0club93~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~jahei14.cre~ ~override~ // jaheira
+  ADD_CRE_ITEM ~z0club93~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~jaheir11.cre~ ~override~ // jaheira
+  ADD_CRE_ITEM ~z0club93~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~jaheir12.cre~ ~override~ // jaheira
+  ADD_CRE_ITEM ~z0club93~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~jaheir7.cre~ ~override~ // jaheira
+  ADD_CRE_ITEM ~z0club93~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~jaheir8.cre~ ~override~ // jaheira
+  ADD_CRE_ITEM ~z0club93~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~jan10.cre~ ~override~ // jan
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~jan11.cre~ ~override~ // jan
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~jan12.cre~ ~override~ // jan
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~jan8.cre~ ~override~ // jan
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~keldor10.cre~ ~override~ // keldorn
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON3~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~keldor12.cre~ ~override~ // keldorn
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON3~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~keldor8.cre~ ~override~ // keldorn
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON3~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~keldor9.cre~ ~override~ // keldorn
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON3~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~korgan11.cre~ ~override~ // korgan
+  ADD_CRE_ITEM ~ax1h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON4~
+  ADD_CRE_ITEM ~uvaxe2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~korgan12.cre~ ~override~ // korgan
+  ADD_CRE_ITEM ~ax1h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON4~
+  ADD_CRE_ITEM ~uvaxe2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~korgan15.cre~ ~override~ // korgan
+  ADD_CRE_ITEM ~uvaxe2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON4~
+BUT_ONLY
+COPY_EXISTING ~korgan8.cre~ ~override~ // korgan
+  ADD_CRE_ITEM ~ax1h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON4~
+  ADD_CRE_ITEM ~uvaxe2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~korgan9.cre~ ~override~ // korgan
+  ADD_CRE_ITEM ~ax1h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON4~
+  ADD_CRE_ITEM ~uvaxe2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~minsc10.cre~ ~override~ // minsc
+  ADD_CRE_ITEM ~sw2h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~bow17~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~minsc12.cre~ ~override~ // minsc
+  ADD_CRE_ITEM ~sw2h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~bow17~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~minsc7.cre~ ~override~ // minsc
+  ADD_CRE_ITEM ~sw2h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~bow17~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~minsc8.cre~ ~override~ // minsc
+  ADD_CRE_ITEM ~sw2h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~bow17~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~minsc9.cre~ ~override~ // minsc
+  ADD_CRE_ITEM ~sw2h11~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~bow17~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~nalia10.cre~ ~override~ // nalia
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~nalia11.cre~ ~override~ // nalia
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~nalia13.cre~ ~override~ // nalia
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~nalia15.cre~ ~override~ // nalia
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~nalia8.cre~ ~override~ // nalia
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~neera.cre~ ~override~ // neera
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~neera10.cre~ ~override~ // neera
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~neera11.cre~ ~override~ // neera
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~neera12.cre~ ~override~ // neera
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~neera13.cre~ ~override~ // neera
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~neera15.cre~ ~override~ // neera
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~neera2.cre~ ~override~ // neera
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~neera4.cre~ ~override~ // neera
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~neera6.cre~ ~override~ // neera
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~neera7.cre~ ~override~ // neera
+  LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+BUT_ONLY
+COPY_EXISTING ~neera8.cre~ ~override~ // neera
+  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~ohhex10.cre~ ~override~ // hexxat
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~ohhex11.cre~ ~override~ // hexxat
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~ohhex13.cre~ ~override~ // hexxat
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~ohhex15.cre~ ~override~ // hexxat
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~ohhex25.cre~ ~override~ // hexxat
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+BUT_ONLY
+COPY_EXISTING ~ohhex8.cre~ ~override~ // hexxat
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~ohhex9.cre~ ~override~ // hexxat
+  ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+BUT_ONLY
+COPY_EXISTING ~ohhfak10.cre~ ~override~ // ohhfak
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~ohhfak11.cre~ ~override~ // ohhfak
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~ohhfak13.cre~ ~override~ // ohhfak
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~ohhfak15.cre~ ~override~ // ohhfak
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~ohhfak8.cre~ ~override~ // ohhfak
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~ohhfak9.cre~ ~override~ // ohhfak
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~rasaad10.cre~ ~override~ // rasaad
+  ADD_CRE_ITEM ~ohsw1h55~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~rasaad11.cre~ ~override~ // rasaad
+  ADD_CRE_ITEM ~ohsw1h55~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~rasaad12.cre~ ~override~ // rasaad
+  ADD_CRE_ITEM ~ohsw1h55~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~rasaad13.cre~ ~override~ // rasaad
+  ADD_CRE_ITEM ~ohsw1h55~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~rasaad8.cre~ ~override~ // rasaad
+  ADD_CRE_ITEM ~ohsw1h55~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~rasaad9.cre~ ~override~ // rasaad
+  ADD_CRE_ITEM ~ohsw1h55~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~sarev1.cre~ ~override~ // sarevok
+  LPF uv_saber INT_VAR qual = 90 pontos = 1 END
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV4~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~sarevo.cre~ ~override~ // sarevok
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~sarevo2.cre~ ~override~ // sarevok
+  LPF uv_saber INT_VAR qual = 90 pontos = 1 END
+  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV4~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~sharte.cre~ ~override~ // sharteel
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON4~
+BUT_ONLY
+COPY_EXISTING ~sharte4.cre~ ~override~ // sharteel
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON4~
+BUT_ONLY
+COPY_EXISTING ~sharte6.cre~ ~override~ // sharteel
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON4~
+BUT_ONLY
+COPY_EXISTING ~skie.cre~ ~override~ // skie
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~skie6.cre~ ~override~ // skie
+  ADD_CRE_ITEM ~xbow09~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bolt06~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
+BUT_ONLY
+COPY_EXISTING ~valyg11.cre~ ~override~ // valygar
+  ADD_CRE_ITEM ~bow17~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY
+COPY_EXISTING ~valyg12.cre~ ~override~ // valygar
+  ADD_CRE_ITEM ~bow17~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY
+COPY_EXISTING ~valyg8.cre~ ~override~ // valygar
+  ADD_CRE_ITEM ~bow17~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY
+COPY_EXISTING ~valyg9.cre~ ~override~ // valygar
+  ADD_CRE_ITEM ~bow17~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY
+COPY_EXISTING ~viconi11.cre~ ~override~ // viconia
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~viconi13.cre~ ~override~ // viconia
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~viconi6.cre~ ~override~ // viconia
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~viconi8.cre~ ~override~ // viconia
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~viconi9.cre~ ~override~ // viconia
+  ADD_CRE_ITEM ~blun21~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
+  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
+  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
+BUT_ONLY
+COPY_EXISTING ~xan4.cre~ ~override~ // xan
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~xan6.cre~ ~override~ // xan
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~xan_.cre~ ~override~ // xan
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~xzar2.cre~ ~override~ // xzar
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~xzar4.cre~ ~override~ // xzar
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~xzar6.cre~ ~override~ // xzar
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~xzar_.cre~ ~override~ // xzar
+  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+BUT_ONLY
+COPY_EXISTING ~yoshi10.cre~ ~override~ // yoshimo
+  ADD_CRE_ITEM ~dagg15~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY
+COPY_EXISTING ~yoshi11.cre~ ~override~ // yoshimo
+  ADD_CRE_ITEM ~dagg15~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY
+COPY_EXISTING ~yoshi12.cre~ ~override~ // yoshimo
+  ADD_CRE_ITEM ~dagg15~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY
+COPY_EXISTING ~yoshi7.cre~ ~override~ // yoshimo
+  ADD_CRE_ITEM ~dagg15~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY
+COPY_EXISTING ~yoshi8.cre~ ~override~ // yoshimo
+  ADD_CRE_ITEM ~dagg15~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
+  ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV3~
+  ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~INV4~
+BUT_ONLY

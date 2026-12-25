@@ -1,0 +1,97 @@
+menu
+{
+	name 'ITEM_DESCRIPTION'
+	align center top
+	modal
+	onOpen
+	"
+			Infinity_PlaySound('GAM_03')
+			computeSplitPosition(itemDesc.item.description, 'itemDescriptionSplit')
+		"
+	onClose
+	"
+			Infinity_PlaySound('GAM_04')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 0 1 1
+	}
+	label
+	{
+		area 184 19 657 616
+		mosaic UI2ITEM
+	}
+	label
+	{
+		area 230 66 457 39
+		text lua "itemDesc.item.name"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 751 63 46 46
+		bam UI2SLOT
+		icon lua "itemDesc.item.icon"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 550 26 enabled "rowNumber == 1 and itemDesc.item.identified == 0" text lua "Infinity_FetchString(17108)" text style 'normal' text color 'D' text align center center }
+			label { area 0 0 550 -1 enabled "rowNumber == 2" text lua "itemDesc.item.description" text style 'normal' }
+			label { area 0 0 550 250 enabled "rowNumber == 3" bam lua "itemDesc.item.descPicture" sequence 0 frame 0 align center center }
+		}
+		area 213 162 599 392
+		rowheight dynamic
+		hidehighlight
+		table "makeTable(3)"
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 210 572 199 31
+		bam UI2MED
+		sequence 0
+		text lua "itemDescLeftButtonText()"
+		text style "button"
+		text point 10
+		enabled "itemDescLeftButtonEnabled()"
+		clickable lua "itemDesc.item.identified == 1 or Infinity_GetSpellIdentifyEnabled(itemDesc.id)"
+		action
+		"
+			itemDescLeftButtonAction()
+		"
+	}
+	button
+	{
+		area 413 572 200 31
+		bam UI2MED
+		sequence 1
+		text lua "uvTinta and uvTinta() and 'Usar a tinta' or itemDescRightButtonText()"
+		text style "button"
+		text point 10
+		enabled "itemDescRightButtonEnabled() or uvTinta and uvTinta()"
+		clickable lua "itemDesc.item.identified == 1 or Infinity_GetScrollIdentifyEnabled(itemDesc.id)"
+		action
+		"
+			if uvTinta and uvTinta() then uvTintaUsa() else itemDescRightButtonAction() end
+		"
+	}
+	button
+	{
+		area 617 572 199 31
+		bam UI2MED
+		sequence 2
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+}

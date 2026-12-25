@@ -1,0 +1,223 @@
+menu
+{
+	name 'CHARGEN_ABILITIES'
+	align center center
+	modal
+	ignoreesc
+	onOpen
+	"
+			Infinity_PlaySound('GAM_03')
+			ticksPassed = 0
+			ticksStarting = 0
+		"
+	onClose
+	"
+			Infinity_PlaySound('GAM_04')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 223 28 578 37
+		text "LEVEL_UP_TITLE"
+		text style "title"
+		text align center center
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "ui2SemPagina()"
+		bitmap lua "ui2RetratoCg()"
+	}
+	label
+	{
+		area 323 78 678 659
+		mosaic UI2CGATR
+	}
+	label
+	{
+		area 333 82 461 28
+		text "ABILITIES_TITLE"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	label
+	{
+		area 358 151 262 36
+		text "TOTAL_ROLL_NORMAL"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 634 151 38 36
+		text lua "chargen.totalRoll"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	list
+	{
+		column { width 82
+			label { area 2 0 212 40 text lua "getUiString(chargen.ability[rowNumber].name)" text style 'label' text point 11 text align right center }
+			label { area 228 0 42 40 text lua "chargen.ability[rowNumber].roll" text style 'label' text point 11 text align center center }
+		}
+		column { width 9 label { area 0 0 23 45  bam UI2MAIS frame lua "currentCellCheck(2)" } }
+		column { width 9 label { area 0 0 23 45  bam UI2MENOS frame lua "currentCellCheck(3)" } }
+		area 354 194 322 277
+		rowheight 46
+		hidehighlight
+		table "chargen.ability"
+		var currentChargenAbility
+		action
+		"
+			if ticksStarting <= 10 then
+				if cellNumber == 2 then
+					createCharScreen:OnAbilityPlusMinusButtonClick(currentChargenAbility, true)
+				elseif cellNumber == 3 then
+					createCharScreen:OnAbilityPlusMinusButtonClick(currentChargenAbility, false)
+				end
+			end
+			cellNumber = nil
+			ticksPassed = 0
+			ticksStarting = 0
+		"
+		actionUpdate
+		"
+			ticksStarting = ticksStarting + 1
+			if ticksStarting > 10 then
+				if cellNumber == 2 then
+					createCharScreen:OnAbilityPlusMinusButtonClick(currentChargenAbility, true)
+				elseif cellNumber == 3 then
+					createCharScreen:OnAbilityPlusMinusButtonClick(currentChargenAbility, false)
+				end
+			end
+		"
+	}
+	label
+	{
+		area 351 477 324 34
+		text lua "'Pontos livres: ' .. chargen.extraAbilityPoints"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	button
+	{
+		area 351 516 324 41
+		bam UI2GRA
+		sequence 0
+		text "REROLL_BUTTON"
+		text style "button"
+		text point 10
+		on R
+		action
+		"
+			createCharScreen:OnAbilityReRollButtonClick()
+		"
+	}
+	button
+	{
+		area 351 562 324 41
+		bam UI2GRA
+		sequence 1
+		text "STORE_BUTTON"
+		text style "button"
+		text point 10
+		on S
+		action
+		"
+			createCharScreen:OnAbilityStoreButtonClick()
+		"
+	}
+	button
+	{
+		area 351 608 324 41
+		bam UI2GRA
+		sequence 0
+		text "RECALL_BUTTON"
+		text style "button"
+		text point 10
+		on C
+		clickable lua "createCharScreen:IsAbilityRecallButtonClickable()"
+		action
+		"
+			createCharScreen:OnAbilityRecallButtonClick()
+		"
+	}
+	button
+	{
+		on '8'
+		action "createCharScreen:OnCheatyMcCheaterson()"
+	}
+	text
+	{
+		area 730 196 266 417
+		text lua "abilityOrGeneralHelp()"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		on return
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+}

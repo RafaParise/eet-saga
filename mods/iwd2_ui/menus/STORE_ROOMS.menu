@@ -1,0 +1,198 @@
+menu
+{
+	name 'STORE_ROOMS'
+	align center top
+	ignoreEsc
+	onOpen
+	"
+			storeScreen:SetRoomType(0)
+			storeScreen:UpdateRentRoomPanel()
+			store.roomText = ''
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 553 1 1
+	}
+	label
+	{
+		area 161 0 671 554
+		mosaic UI2LQUAR
+	}
+	label
+	{
+		area 832 0 192 486
+		mosaic UI2LUM
+	}
+	label
+	{
+		area 172 29 304 36
+		text "ROOMS_TITLE"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 512 29 305 36
+		text lua "Infinity_FetchString(storeScreen:GetStoreName())"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 886 115 102 26
+		text lua "game:GetPartyGold()"
+		text style "gold"
+		text align center center
+	}
+	label
+	{
+		area 180 106 288 23
+		text lua "'Qualidade do quarto'"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 177 495 160 26
+		text "COST_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 365 495 102 26
+		text lua "storeScreen:GetRoomCost()"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	button
+	{
+		area 174 146 143 122
+		bam UI2QUART
+		sequence 0
+		clickable lua "storeScreen:IsRoomTypeClickable(1)"
+		action
+		"
+			storeScreen:SetRoomType(1)
+			selectedRoom = Infinity_FindUIItemByName('BUTTON_room_peasant')
+		"
+	}
+	button
+	{
+		name "BUTTON_room_peasant"
+		area 170 276 150 32
+		bam UI2BTN
+		sequence 0
+		text "PEASANT_BUTTON"
+		text style "button"
+		text point 10
+		glow lua "storeScreen:GetRoomType() == 1"
+		clickable lua "storeScreen:IsRoomTypeClickable(1)"
+		action "storeScreen:SetRoomType(1)"
+	}
+	button
+	{
+		area 332 146 143 122
+		bam UI2QUART
+		sequence 1
+		clickable lua "storeScreen:IsRoomTypeClickable(2)"
+		action
+		"
+			storeScreen:SetRoomType(2)
+			selectedRoom = Infinity_FindUIItemByName('BUTTON_room_merchant')
+		"
+	}
+	button
+	{
+		name "BUTTON_room_merchant"
+		area 328 276 149 32
+		bam UI2BTN
+		sequence 1
+		text "MERCHANT_BUTTON"
+		text style "button"
+		text point 10
+		glow lua "storeScreen:GetRoomType() == 2"
+		clickable lua "storeScreen:IsRoomTypeClickable(2)"
+		action "storeScreen:SetRoomType(2)"
+	}
+	button
+	{
+		area 174 320 143 122
+		bam UI2QUART
+		sequence 2
+		clickable lua "storeScreen:IsRoomTypeClickable(3)"
+		action
+		"
+			storeScreen:SetRoomType(3)
+			selectedRoom = Infinity_FindUIItemByName('BUTTON_room_noble')
+		"
+	}
+	button
+	{
+		name "BUTTON_room_noble"
+		area 170 451 150 32
+		bam UI2BTN
+		sequence 2
+		text "NOBLE_BUTTON"
+		text style "button"
+		text point 10
+		glow lua "storeScreen:GetRoomType() == 3"
+		clickable lua "storeScreen:IsRoomTypeClickable(3)"
+		action "storeScreen:SetRoomType(3)"
+	}
+	button
+	{
+		area 332 320 143 122
+		bam UI2QUART
+		sequence 3
+		clickable lua "storeScreen:IsRoomTypeClickable(4)"
+		action
+		"
+			storeScreen:SetRoomType(4)
+			selectedRoom = Infinity_FindUIItemByName('BUTTON_room_royal')
+		"
+	}
+	button
+	{
+		name "BUTTON_room_royal"
+		area 328 451 149 32
+		bam UI2BTN
+		sequence 0
+		text "ROYAL_BUTTON"
+		text style "button"
+		text point 10
+		glow lua "storeScreen:GetRoomType() == 4"
+		clickable lua "storeScreen:IsRoomTypeClickable(4)"
+		action "storeScreen:SetRoomType(4)"
+	}
+	button
+	{
+		area 849 157 149 32
+		bam UI2BTN
+		sequence 0
+		text "RENT_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "storeScreen:GetRoomType() > 0 and storeScreen:GetRoomCost() <= game:GetPartyGold()"
+		action
+		"
+			storeScreen:OnRentRoomButtonClick()
+		"
+	}
+	list
+	{
+		column { width 100 label { area 0 0 266 -1 text lua "store.roomText" text style 'normal' } }
+		area 517 105 300 416
+		rowheight dynamic
+		hidehighlight
+		table "makeTable(1)"
+		scrollbar 'UI2ROLA'
+	}
+}

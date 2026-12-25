@@ -1,0 +1,122 @@
+menu
+{
+	name 'ITEM_ABILITIES'
+	align center top
+	onOpen "initAbilities()"
+	label
+	{
+		area 0 0 1024 554
+		fill 0 0 0 120
+	}
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 0 1 1
+	}
+	label
+	{
+		area 323 45 383 494
+		mosaic UI2HAB
+	}
+	label
+	{
+		area 352 73 326 26
+		text "ITEM_ABILITIES_TITLE"
+		text style "label"
+		text align center center
+	}
+	text
+	{
+		area 414 112 262 41
+		enabled "characters[id].equipment[selectedSlot].abilities[1] ~= nil"
+		text lua "characters[id].equipment[selectedSlot].abilities[1].text"
+		text style "label"
+		text point 10
+		text align center center
+		action "selectedAbility = 1"
+	}
+	button
+	{
+		area 349 109 46 46
+		bam UI2SLOT
+		frame lua "selectedAbility == 1 and 2 or 0"
+		enabled "characters[id].equipment[selectedSlot].abilities[1] ~= nil"
+		icon lua "characters[id].equipment[selectedSlot].abilities[1].icon"
+		action "selectedAbility = 1"
+	}
+	text
+	{
+		area 414 163 262 41
+		enabled "characters[id].equipment[selectedSlot].abilities[2] ~= nil"
+		text lua "characters[id].equipment[selectedSlot].abilities[2].text"
+		text style "label"
+		text point 10
+		text align center center
+		action "selectedAbility = 2"
+	}
+	button
+	{
+		area 349 160 46 46
+		bam UI2SLOT
+		frame lua "selectedAbility == 2 and 2 or 0"
+		enabled "characters[id].equipment[selectedSlot].abilities[2] ~= nil"
+		icon lua "characters[id].equipment[selectedSlot].abilities[2].icon"
+		action "selectedAbility = 2"
+	}
+	text
+	{
+		area 414 214 262 41
+		enabled "characters[id].equipment[selectedSlot].abilities[3] ~= nil"
+		text lua "characters[id].equipment[selectedSlot].abilities[3].text"
+		text style "label"
+		text point 10
+		text align center center
+		action "selectedAbility = 3"
+	}
+	button
+	{
+		area 349 211 46 46
+		bam UI2SLOT
+		frame lua "selectedAbility == 3 and 2 or 0"
+		enabled "characters[id].equipment[selectedSlot].abilities[3] ~= nil"
+		icon lua "characters[id].equipment[selectedSlot].abilities[3].icon"
+		action "selectedAbility = 3"
+	}
+	text
+	{
+		area 354 269 297 198
+		text 11322
+		text style normal
+	}
+	button
+	{
+		area 350 479 150 32
+		bam UI2BTN
+		sequence 0
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			local itemNum = characters[id].equipment[selectedSlot].abilities[selectedAbility].itemNum
+			Infinity_SelectItemAbility(selectedAbility - 1, itemNum, characters[id].equipment[selectedSlot].id)
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 530 479 150 32
+		bam UI2BTN
+		sequence 1
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+}

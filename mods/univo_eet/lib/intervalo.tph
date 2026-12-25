@@ -1,0 +1,11 @@
+// P171: o cdtweaks 3354 nasce com o relogio vencido e gravava no primeiro instante de toda campanha, no meio da abertura; carregar esse save perdia a cena.
+// O bloco novo arma o relogio primeiro; so depois disso a primeira gravacao (vaga 1) pode acontecer. As outras tres vagas nao mudam.
+ACTION_FOR_EACH uv_b IN baldur baldur25 bdbaldur BEGIN
+  COPY_EXISTING ~%uv_b%.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      SET uv_n = 0
+      REPLACE_EVALUATE ~GlobalLT("A7-IntervalSaveSlot","GLOBAL",1)~ BEGIN SET uv_n += 1 END ~GlobalLT("A7-IntervalSaveSlot","GLOBAL",1) Global("UV_INTERVALO","GLOBAL",1)~
+      PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~%uv_b%.bcs: a gravacao por intervalo mudou (%uv_n% pontos)~ END
+    END
+  EXTEND_TOP ~%uv_b%.bcs~ ~univo_eet/lib/intervalo.baf~
+END

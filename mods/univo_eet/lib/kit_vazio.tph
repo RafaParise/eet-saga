@@ -1,0 +1,26 @@
+// P142 (telemetria): o Baeloth do jogo comprado vem com o campo do kit zerado, e o motor olha o bit "sem kit" (0x4000) para saber se a pessoa e de classe pura.
+// Sem ele, ao subir de nivel da a vaga a mais do mago especialista em cada circulo (medido: 7 por dia, a MXSPLSRC manda 6; com 0x4000, 6).
+// A lista nao e escrita a mao: todo RECRUTAVEL (nome de roteiro na pdialog.2da) feiticeiro com kit zero.
+// Mago fica de fora: nele o zero pode ser uma escola perdida (e35.cre e o Edwin, conjurador no jogo comprado), e a vaga a mais e dele por direito.
+ACTION_CLEAR_ARRAY uv_recruta
+COPY_EXISTING ~pdialog.2da~ ~override~
+  COUNT_2DA_ROWS 2 uv_linhas
+  FOR (uv_i = 0; uv_i < uv_linhas; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 0 2 uv_nome
+    TO_LOWER uv_nome
+    SET $uv_recruta(~%uv_nome%~) = 1
+  END
+BUT_ONLY
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+    READ_ASCII 0x0 uv_tipo (8)
+    READ_LONG 0x244 uv_kit
+    READ_BYTE 0x273 uv_classe
+    READ_ASCII 0x280 uv_nome (32) NULL
+    TO_LOWER uv_nome
+    PATCH_IF ~%uv_tipo%~ STR_EQ ~CRE V1.0~ AND uv_kit = 0 AND uv_classe = 19 AND VARIABLE_IS_SET $uv_recruta(~%uv_nome%~) BEGIN
+      WRITE_LONG 0x244 0x40000000
+    END
+  END
+BUT_ONLY

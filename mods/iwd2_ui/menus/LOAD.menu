@@ -1,0 +1,573 @@
+`
+function ui2SavesRola(top, height, contentHeight)
+	if forceScroll then
+		forceScroll = false
+		return -currentPage * 127
+	end
+	currentPage = math.floor((-top + 63) / 127)
+	return nil
+end
+`
+menu
+{
+	name 'LOAD'
+	align center center
+	ignoreEsc
+	onOpen "currentPage = 0"
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2SALVO
+	}
+	label
+	{
+		area 224 28 576 36
+		text lua "getUiString(gameSaves.isImporting ~= 1 and 'LOAD_TITLE' or 'IMPORT_TITLE')"
+		text style "title"
+		text align center center
+	}
+	list
+	{
+		column { width 100 label { area 0 0 0 0 } }
+		area 0 100 995 638
+		rowheight 127
+		hidehighlight
+		table "makeTable(#gameSaves.files)"
+		scrollbar 'UI2ROLA'
+		scrollbar func "ui2SavesRola"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 1] and gameSaves.files[currentPage + 1].hasScreenShot"
+		area 38 108 132 98
+		bitmap res "gameSaves.files[currentPage + 1].screenshot"
+		bitmap area 10 0 170 128
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 1] ~= nil"
+		area 204 119 441 23
+		text lua "gameSaves.files[currentPage + 1].slotName"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 1] ~= nil"
+		area 204 151 441 23
+		text lua "gameSaves.files[currentPage + 1].chapter"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 1] ~= nil"
+		area 204 175 441 23
+		text lua "gameSaves.files[currentPage + 1].time"
+		text style "normal"
+		text align left center
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 1] and gameSaves.files[currentPage + 1].hasPortrait0"
+		area 689 116 24 39
+		bitmap res "gameSaves.files[currentPage + 1].portrait0"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 1] and gameSaves.files[currentPage + 1].hasPortrait1"
+		area 724 116 25 39
+		bitmap res "gameSaves.files[currentPage + 1].portrait1"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 1] and gameSaves.files[currentPage + 1].hasPortrait2"
+		area 760 116 25 39
+		bitmap res "gameSaves.files[currentPage + 1].portrait2"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 1] and gameSaves.files[currentPage + 1].hasPortrait3"
+		area 689 169 24 38
+		bitmap res "gameSaves.files[currentPage + 1].portrait3"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 1] and gameSaves.files[currentPage + 1].hasPortrait4"
+		area 724 169 25 38
+		bitmap res "gameSaves.files[currentPage + 1].portrait4"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 1] and gameSaves.files[currentPage + 1].hasPortrait5"
+		area 760 169 25 38
+		bitmap res "gameSaves.files[currentPage + 1].portrait5"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		area 803 114 149 32
+		bam UI2BTN
+		sequence 0
+		text lua "getUiString(gameSaves.isImporting ~= 1 and 'LOAD_BUTTON' or 'IMPORT_BUTTON')"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 1] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			loadScreen:LoadGame(gameSaves.files[currentPage + 1].fileName)
+		"
+	}
+	button
+	{
+		area 803 166 149 32
+		bam UI2BTN
+		sequence 0
+		text "DELETE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 1] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			popup2Button(15305, 'DELETE_BUTTON', function() loadScreen:DeleteGame(gameSaves.files[currentPage + 1].slotIndex) end)
+		"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 2] and gameSaves.files[currentPage + 2].hasScreenShot"
+		area 38 238 132 99
+		bitmap res "gameSaves.files[currentPage + 2].screenshot"
+		bitmap area 10 0 170 128
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 2] ~= nil"
+		area 204 250 441 23
+		text lua "gameSaves.files[currentPage + 2].slotName"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 2] ~= nil"
+		area 204 282 441 23
+		text lua "gameSaves.files[currentPage + 2].chapter"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 2] ~= nil"
+		area 204 306 441 23
+		text lua "gameSaves.files[currentPage + 2].time"
+		text style "normal"
+		text align left center
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 2] and gameSaves.files[currentPage + 2].hasPortrait0"
+		area 689 247 24 38
+		bitmap res "gameSaves.files[currentPage + 2].portrait0"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 2] and gameSaves.files[currentPage + 2].hasPortrait1"
+		area 724 247 25 38
+		bitmap res "gameSaves.files[currentPage + 2].portrait1"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 2] and gameSaves.files[currentPage + 2].hasPortrait2"
+		area 760 247 25 38
+		bitmap res "gameSaves.files[currentPage + 2].portrait2"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 2] and gameSaves.files[currentPage + 2].hasPortrait3"
+		area 689 300 24 38
+		bitmap res "gameSaves.files[currentPage + 2].portrait3"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 2] and gameSaves.files[currentPage + 2].hasPortrait4"
+		area 724 300 25 38
+		bitmap res "gameSaves.files[currentPage + 2].portrait4"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 2] and gameSaves.files[currentPage + 2].hasPortrait5"
+		area 760 300 25 38
+		bitmap res "gameSaves.files[currentPage + 2].portrait5"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		area 803 244 149 32
+		bam UI2BTN
+		sequence 0
+		text lua "getUiString(gameSaves.isImporting ~= 1 and 'LOAD_BUTTON' or 'IMPORT_BUTTON')"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 2] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			loadScreen:LoadGame(gameSaves.files[currentPage + 2].fileName)
+		"
+	}
+	button
+	{
+		area 803 297 149 32
+		bam UI2BTN
+		sequence 0
+		text "DELETE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 2] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			popup2Button(15305, 'DELETE_BUTTON', function() loadScreen:DeleteGame(gameSaves.files[currentPage + 2].slotIndex) end)
+		"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 3] and gameSaves.files[currentPage + 3].hasScreenShot"
+		area 38 369 132 98
+		bitmap res "gameSaves.files[currentPage + 3].screenshot"
+		bitmap area 10 0 170 128
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 3] ~= nil"
+		area 204 380 441 23
+		text lua "gameSaves.files[currentPage + 3].slotName"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 3] ~= nil"
+		area 204 412 441 23
+		text lua "gameSaves.files[currentPage + 3].chapter"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 3] ~= nil"
+		area 204 436 441 24
+		text lua "gameSaves.files[currentPage + 3].time"
+		text style "normal"
+		text align left center
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 3] and gameSaves.files[currentPage + 3].hasPortrait0"
+		area 689 378 24 38
+		bitmap res "gameSaves.files[currentPage + 3].portrait0"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 3] and gameSaves.files[currentPage + 3].hasPortrait1"
+		area 724 378 25 38
+		bitmap res "gameSaves.files[currentPage + 3].portrait1"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 3] and gameSaves.files[currentPage + 3].hasPortrait2"
+		area 760 378 25 38
+		bitmap res "gameSaves.files[currentPage + 3].portrait2"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 3] and gameSaves.files[currentPage + 3].hasPortrait3"
+		area 689 430 24 38
+		bitmap res "gameSaves.files[currentPage + 3].portrait3"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 3] and gameSaves.files[currentPage + 3].hasPortrait4"
+		area 724 430 25 38
+		bitmap res "gameSaves.files[currentPage + 3].portrait4"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 3] and gameSaves.files[currentPage + 3].hasPortrait5"
+		area 760 430 25 38
+		bitmap res "gameSaves.files[currentPage + 3].portrait5"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		area 803 375 149 32
+		bam UI2BTN
+		sequence 0
+		text lua "getUiString(gameSaves.isImporting ~= 1 and 'LOAD_BUTTON' or 'IMPORT_BUTTON')"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 3] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			loadScreen:LoadGame(gameSaves.files[currentPage + 3].fileName)
+		"
+	}
+	button
+	{
+		area 803 428 149 32
+		bam UI2BTN
+		sequence 0
+		text "DELETE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 3] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			popup2Button(15305, 'DELETE_BUTTON', function() loadScreen:DeleteGame(gameSaves.files[currentPage + 3].slotIndex) end)
+		"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 4] and gameSaves.files[currentPage + 4].hasScreenShot"
+		area 38 499 132 99
+		bitmap res "gameSaves.files[currentPage + 4].screenshot"
+		bitmap area 10 0 170 128
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 4] ~= nil"
+		area 204 511 441 23
+		text lua "gameSaves.files[currentPage + 4].slotName"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 4] ~= nil"
+		area 204 543 441 23
+		text lua "gameSaves.files[currentPage + 4].chapter"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 4] ~= nil"
+		area 204 567 441 23
+		text lua "gameSaves.files[currentPage + 4].time"
+		text style "normal"
+		text align left center
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 4] and gameSaves.files[currentPage + 4].hasPortrait0"
+		area 689 508 24 39
+		bitmap res "gameSaves.files[currentPage + 4].portrait0"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 4] and gameSaves.files[currentPage + 4].hasPortrait1"
+		area 724 508 25 39
+		bitmap res "gameSaves.files[currentPage + 4].portrait1"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 4] and gameSaves.files[currentPage + 4].hasPortrait2"
+		area 760 508 25 39
+		bitmap res "gameSaves.files[currentPage + 4].portrait2"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 4] and gameSaves.files[currentPage + 4].hasPortrait3"
+		area 689 561 24 38
+		bitmap res "gameSaves.files[currentPage + 4].portrait3"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 4] and gameSaves.files[currentPage + 4].hasPortrait4"
+		area 724 561 25 38
+		bitmap res "gameSaves.files[currentPage + 4].portrait4"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 4] and gameSaves.files[currentPage + 4].hasPortrait5"
+		area 760 561 25 38
+		bitmap res "gameSaves.files[currentPage + 4].portrait5"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		area 803 506 149 32
+		bam UI2BTN
+		sequence 0
+		text lua "getUiString(gameSaves.isImporting ~= 1 and 'LOAD_BUTTON' or 'IMPORT_BUTTON')"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 4] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			loadScreen:LoadGame(gameSaves.files[currentPage + 4].fileName)
+		"
+	}
+	button
+	{
+		area 803 558 149 32
+		bam UI2BTN
+		sequence 0
+		text "DELETE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 4] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			popup2Button(15305, 'DELETE_BUTTON', function() loadScreen:DeleteGame(gameSaves.files[currentPage + 4].slotIndex) end)
+		"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 5] and gameSaves.files[currentPage + 5].hasScreenShot"
+		area 38 630 132 98
+		bitmap res "gameSaves.files[currentPage + 5].screenshot"
+		bitmap area 10 0 170 128
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 5] ~= nil"
+		area 204 641 441 23
+		text lua "gameSaves.files[currentPage + 5].slotName"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 5] ~= nil"
+		area 204 673 441 23
+		text lua "gameSaves.files[currentPage + 5].chapter"
+		text style "normal"
+		text align left center
+	}
+	label
+	{
+		enabled "gameSaves.files[currentPage + 5] ~= nil"
+		area 204 698 441 23
+		text lua "gameSaves.files[currentPage + 5].time"
+		text style "normal"
+		text align left center
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 5] and gameSaves.files[currentPage + 5].hasPortrait0"
+		area 689 639 24 38
+		bitmap res "gameSaves.files[currentPage + 5].portrait0"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 5] and gameSaves.files[currentPage + 5].hasPortrait1"
+		area 724 639 25 38
+		bitmap res "gameSaves.files[currentPage + 5].portrait1"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 5] and gameSaves.files[currentPage + 5].hasPortrait2"
+		area 760 639 25 38
+		bitmap res "gameSaves.files[currentPage + 5].portrait2"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 5] and gameSaves.files[currentPage + 5].hasPortrait3"
+		area 689 691 24 39
+		bitmap res "gameSaves.files[currentPage + 5].portrait3"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 5] and gameSaves.files[currentPage + 5].hasPortrait4"
+		area 724 691 25 39
+		bitmap res "gameSaves.files[currentPage + 5].portrait4"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		enabled "gameSaves.files[currentPage + 5] and gameSaves.files[currentPage + 5].hasPortrait5"
+		area 760 691 25 39
+		bitmap res "gameSaves.files[currentPage + 5].portrait5"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+	}
+	button
+	{
+		area 803 636 149 32
+		bam UI2BTN
+		sequence 0
+		text lua "getUiString(gameSaves.isImporting ~= 1 and 'LOAD_BUTTON' or 'IMPORT_BUTTON')"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 5] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			loadScreen:LoadGame(gameSaves.files[currentPage + 5].fileName)
+		"
+	}
+	button
+	{
+		area 803 689 149 32
+		bam UI2BTN
+		sequence 0
+		text "DELETE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "gameSaves.files[currentPage + 5] ~= nil"
+		actionScroll "onScroll(length(gameSaves.files) - 5)"
+		action
+		"
+			popup2Button(15305, 'DELETE_BUTTON', function() loadScreen:DeleteGame(gameSaves.files[currentPage + 5].slotIndex) end)
+		"
+	}
+	button
+	{
+		area 840 28 149 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			loadScreen:OnMainCancelButtonClick()
+		"
+	}
+}

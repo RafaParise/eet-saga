@@ -1,0 +1,26 @@
+// P36: ver telasubraca.lua. So mexe na janela CHARGEN_RACE.
+COPY ~univo_eet/lib/telasubraca.lua~ ~override/M_UVSUBT.lua~
+COPY_EXISTING ~ui.menu~ ~override~
+  SET uv_a = INDEX_BUFFER(~name 'CHARGEN_RACE'~)
+  SET uv_b = INDEX_BUFFER(~name 'CHARGEN_CLASS'~)
+  PATCH_IF uv_a < 0 OR uv_b <= uv_a BEGIN PATCH_FAIL ~ui.menu sem a janela de raca antes da de classe~ END
+  READ_ASCII uv_a uv_janela (uv_b - uv_a)
+  INNER_PATCH_SAVE uv_nova ~%uv_janela%~ BEGIN
+    COUNT_REGEXP_INSTANCES ~area[ %TAB%]+221 599 0 0~ uv_botao
+    COUNT_REGEXP_INSTANCES ~Infinity_PopMenu(); createCharScreen:OnDoneButtonClick()~ uv_prontos
+    COUNT_REGEXP_INSTANCES ~Infinity_PopMenu()[ %TAB%%WNL%%LNL%]+createCharScreen:OnCancelButtonClick()~ uv_voltas
+    PATCH_IF uv_botao != 1 OR uv_prontos != 3 OR uv_voltas != 3 BEGIN
+      PATCH_FAIL ~janela de raca diferente da conhecida: %uv_botao% %uv_prontos% %uv_voltas%~
+    END
+    REPLACE_TEXTUALLY EVALUATE_REGEXP ~area[ %TAB%]+221 599 0 0~ ~bam GUIOSTUL
+		area 103 600 234 44
+		text style "button"
+		text lua "uvSubNome()"~
+    REPLACE_TEXTUALLY EVALUATE_REGEXP ~onSubraceButton(currSubrace)[ %TAB%%WNL%%LNL%]+Infinity_PopMenu(); createCharScreen:OnDoneButtonClick()~ ~uvSubPronto()~
+    REPLACE_TEXTUALLY EVALUATE_REGEXP ~Infinity_PopMenu(); createCharScreen:OnDoneButtonClick()~ ~uvSubPronto()~
+    REPLACE_TEXTUALLY EVALUATE_REGEXP ~Infinity_PopMenu()[ %TAB%%WNL%%LNL%]+createCharScreen:OnCancelButtonClick()~ ~uvSubVolta()~
+  END
+  DELETE_BYTES uv_a (uv_b - uv_a)
+  INSERT_BYTES uv_a STRING_LENGTH ~%uv_nova%~
+  WRITE_ASCIIE uv_a ~%uv_nova%~
+BUT_ONLY

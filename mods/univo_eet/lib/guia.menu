@@ -1,0 +1,93 @@
+
+menu
+{
+	name 'UV_GUIA'
+	align center center
+	modal
+	label
+	{
+		area 0 0 864 710
+		mosaic GUIJRNL
+	}
+	label
+	{
+		area 82 12 700 40
+		text "Guia"
+		text style title
+	}
+	label
+	{
+		area 140 152 584 28
+		text lua "uvGuiaTitulo()"
+		text style "parchment"
+		text point 16
+		text align center center
+	}
+	label
+	{
+		area 140 180 584 26
+		text lua "uvGuiaResumo()"
+		text style "parchment"
+		text align center center
+	}
+	list
+	{
+		column
+		{
+			width 100
+			label
+			{
+				area 0 0 -1 -1
+				pad 6 6 6 6
+				text lua "uvGuiaLinha(rowNumber)"
+				text style "parchment"
+			}
+		}
+		area 140 212 600 362
+		rowheight dynamic
+		table "uvGuiaLinhas"
+		var uvGuiaSel
+		hidehighlight
+		scrollbar 'GUISBR'
+		action
+		"
+			uvGuiaClique()
+		"
+	}
+	button
+	{
+		area 116 606 200 44
+		bam GUIOSTUM
+		text "Este lugar"
+		text style "button"
+		action
+		"
+			uvGuiaPag = 1
+			uvGuiaMonta()
+		"
+	}
+	button
+	{
+		area 332 606 200 44
+		bam GUIOSTUM
+		text "O que falta"
+		text style "button"
+		action
+		"
+			uvGuiaPag = 2
+			uvGuiaMonta()
+		"
+	}
+	button
+	{
+		area 548 606 200 44
+		bam GUIOSTUM
+		on escape
+		text "DONE_BUTTON"
+		text style "button"
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+}

@@ -1,0 +1,5 @@
+{
+ "SEM CENA:baldur:cut101a": "de fábrica: o BG2EE comprado tem o mesmo bloco (6 do baldur.bcs, espera PlayEndCredits = 1) e também não tem a cena",
+ "SEM CENA:bdbaldur:d_sdd117": "de fábrica: bloco de teste do Dragonspear (variável debug_sdd); o BGEE comprado tem o mesmo e também não tem a cena",
+ "SEM LUGAR:ship:kaishwlf": "de fábrica: o ship.bcs dos jogos comprados cita kaishwlf do mesmo jeito"
+}

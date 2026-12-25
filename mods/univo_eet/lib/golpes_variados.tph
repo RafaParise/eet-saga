@@ -1,0 +1,60 @@
+// P118 da EET: toda arma de mão ganha os três golpes que o motor sorteia (alto, revés, estocada). Só mexe nos três pesos de animação do ataque.
+// Entra DEPOIS do cdtweaks 60 (Weapon Animation Tweaks) e de todo mod de itens. Rodar de novo não muda nada.
+// novo = peso do golpe que a arma não tinha; teto = o máximo de um golpe só. Os mesmos números moram em golpes_variados.py.
+OUTER_SET univo_novo = 20
+OUTER_SET univo_teto = 60
+OUTER_SET univo_piso = 5
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG  0x18 univo_flags
+    READ_SHORT 0x1c univo_tipo
+    READ_BYTE  0x22 univo_letra
+    READ_BYTE  0x3a univo_icone
+    READ_LONG  0x64 univo_oh
+    READ_SHORT 0x68 univo_nh
+    PATCH_IF (univo_flags BAND 4) = 4 && univo_icone != 0 && univo_letra != 0 && univo_letra != 32 &&
+             (univo_tipo = 16 || univo_tipo = 17 || (univo_tipo >= 19 && univo_tipo <= 23) || univo_tipo = 25 || univo_tipo = 26 ||
+              univo_tipo = 29 || univo_tipo = 30 || univo_tipo = 44 || univo_tipo = 57 || univo_tipo = 69) BEGIN
+      FOR (univo_i = 0; univo_i < univo_nh; ++univo_i) BEGIN
+        SET univo_o = univo_oh + univo_i * 0x38
+        PATCH_IF univo_o + 0x38 <= SOURCE_SIZE BEGIN
+          READ_BYTE univo_o univo_ataque
+          SET univo_soma = 0
+          SET univo_zeros = 0
+          FOR (univo_k = 0; univo_k < 3; ++univo_k) BEGIN
+            READ_SHORT (univo_o + 0x2c + univo_k * 2) univo_v
+            SET $univo_p(~%univo_k%~) = univo_v
+            SET univo_soma += univo_v
+            PATCH_IF univo_v = 0 BEGIN SET univo_zeros += 1 END
+          END
+          PATCH_IF univo_ataque = 1 && univo_soma = 100 BEGIN
+            FOR (univo_k = 0; univo_k < 3; ++univo_k) BEGIN
+              PATCH_IF $univo_p(~%univo_k%~) = 0 BEGIN
+                SET $univo_p(~%univo_k%~) = univo_novo
+              END ELSE BEGIN
+                SET $univo_p(~%univo_k%~) = $univo_p(~%univo_k%~) * (100 - univo_novo * univo_zeros) / 100
+                PATCH_IF $univo_p(~%univo_k%~) < univo_piso BEGIN SET $univo_p(~%univo_k%~) = univo_piso END
+              END
+            END
+            SET univo_m = 0
+            PATCH_IF $univo_p(~1~) > $univo_p(~%univo_m%~) BEGIN SET univo_m = 1 END
+            PATCH_IF $univo_p(~2~) > $univo_p(~%univo_m%~) BEGIN SET univo_m = 2 END
+            SET univo_a = (univo_m + 1) MODULO 3
+            SET univo_b = (univo_m + 2) MODULO 3
+            SET $univo_p(~%univo_m%~) = 100 - $univo_p(~%univo_a%~) - $univo_p(~%univo_b%~)
+            PATCH_IF $univo_p(~%univo_m%~) > univo_teto BEGIN
+              SET univo_x = $univo_p(~%univo_m%~) - univo_teto
+              SET $univo_p(~%univo_m%~) = univo_teto
+              SET $univo_p(~%univo_a%~) = $univo_p(~%univo_a%~) + univo_x / 2
+              SET $univo_p(~%univo_b%~) = $univo_p(~%univo_b%~) + univo_x - univo_x / 2
+            END
+            FOR (univo_k = 0; univo_k < 3; ++univo_k) BEGIN
+              WRITE_SHORT (univo_o + 0x2c + univo_k * 2) $univo_p(~%univo_k%~)
+            END
+          END
+        END
+      END
+    END
+  END
+BUT_ONLY

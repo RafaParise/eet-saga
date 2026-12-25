@@ -1,0 +1,17 @@
+// bonecos_certos.tph - P126 da EET: quatro dados que faziam 372 dos 424 bonecos "faltarem". Nenhum desenho novo. Depois da aparência e de todo mod de itens.
+// 1. Halfling do BG1 antigo (ladrão 5617, clérigo 5625): o escudo era procurado na altura WPH, que não tem escudo em jogo nenhum; a arma já usa WPS.
+ACTION_FOR_EACH uv_ini IN ~5617~ ~5625~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_ini%.ini~ BEGIN
+    COPY_EXISTING ~%uv_ini%.ini~ ~override~
+      REPLACE_TEXTUALLY CASE_INSENSITIVE ~^height_code_shield=WPH~ ~height_code_shield=WPS~
+    BUT_ONLY
+  END
+END
+// 2. Cajado Sussurrante: é de UMA mão (o texto diz e o arquivo também), mas o boneco Q3 só tem os golpes de duas: sumia da mão. CL (madeira) tem todos.
+ACTION_IF FILE_EXISTS_IN_GAME ~z1stafws.itm~ BEGIN
+  COPY_EXISTING ~z1stafws.itm~ ~override~
+    READ_BYTE 0x18 uv_marcas
+    READ_ASCII 0x22 uv_letras (2)
+    PATCH_IF (uv_marcas BAND 2) = 0 && ~%uv_letras%~ STRING_EQUAL_CASE ~Q3~ BEGIN WRITE_ASCII 0x22 ~CL~ #2 END
+  BUT_ONLY
+END

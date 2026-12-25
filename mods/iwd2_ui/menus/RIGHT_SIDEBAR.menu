@@ -1,0 +1,176 @@
+`
+-- cor da barra de vida do Icewind Dale 2: o motor so entrega a vida no texto do retrato ("12/12")
+function ui2Vida(id)
+	local a, b = string.match(Infinity_GetPortraitTooltip(id) or "", "(%-?%d+)%s*/%s*(%d+)")
+	a, b = tonumber(a), tonumber(b)
+	if not a or not b or b <= 0 then return 0 end
+	local p = a / b
+	if p >= 1 then return 1 elseif p >= 0.5 then return 2 elseif p >= 0.25 then return 3 end
+	return 4
+end
+`
+menu
+{
+	name 'RIGHT_SIDEBAR'
+	align center bottom
+	ignoreEsc
+	onOpen
+	"
+			if(worldScreen == e:GetActiveEngine() and game:GetPartyAI()) then aiButtonToggle = 1 end
+			if(worldScreen == e:GetActiveEngine()) then Infinity_PushMenu('WORLD_LEVEL_UP_BUTTONS') end
+		"
+	onClose
+	"
+			Infinity_PopMenu('WORLD_LEVEL_UP_BUTTONS')
+		"
+	label
+	{
+		name 'rightSidebarBackground'
+		area 0 0 1366 214
+		mosaic UI2BAIXO
+	}
+	button
+	{
+		area 817 5 59 59
+		portrait 0
+		enabled "Infinity_GetNumCharacters() > 0"
+		glow lua "draggedPortrait and mouseOverPortrait == 0"
+		action "Infinity_OnPortraitLClick(0)"
+		actionAlt "onPortraitRClick(0)"
+		actionDbl "Infinity_OnPortraitDblClick(0)"
+		actionDrag "Infinity_SwapWithPortrait(0)"
+		actionEnter "mouseOverPortrait = 0"
+		actionExit "mouseOverPortrait = -1"
+		actionSimpleDrag "draggedPortrait = 0"
+		actionSimpleDrop "swapPortraits(0)"
+		tooltip lua "Infinity_GetPortraitTooltip(0)"
+		clickable lua "sidebarsGreyed ~= 1"
+	}
+	label
+	{
+		area 819 67 57 5
+		enabled "Infinity_GetNumCharacters() > 0"
+		bam UI2VIDA
+		frame lua "ui2Vida(0)"
+	}
+	button
+	{
+		area 880 5 59 59
+		portrait 1
+		enabled "Infinity_GetNumCharacters() > 1"
+		glow lua "draggedPortrait and mouseOverPortrait == 1"
+		action "Infinity_OnPortraitLClick(1)"
+		actionAlt "onPortraitRClick(1)"
+		actionDbl "Infinity_OnPortraitDblClick(1)"
+		actionDrag "Infinity_SwapWithPortrait(1)"
+		actionEnter "mouseOverPortrait = 1"
+		actionExit "mouseOverPortrait = -1"
+		actionSimpleDrag "draggedPortrait = 1"
+		actionSimpleDrop "swapPortraits(1)"
+		tooltip lua "Infinity_GetPortraitTooltip(1)"
+		clickable lua "sidebarsGreyed ~= 1"
+	}
+	label
+	{
+		area 881 67 58 5
+		enabled "Infinity_GetNumCharacters() > 1"
+		bam UI2VIDA
+		frame lua "ui2Vida(1)"
+	}
+	button
+	{
+		area 943 5 59 59
+		portrait 2
+		enabled "Infinity_GetNumCharacters() > 2"
+		glow lua "draggedPortrait and mouseOverPortrait == 2"
+		action "Infinity_OnPortraitLClick(2)"
+		actionAlt "onPortraitRClick(2)"
+		actionDbl "Infinity_OnPortraitDblClick(2)"
+		actionDrag "Infinity_SwapWithPortrait(2)"
+		actionEnter "mouseOverPortrait = 2"
+		actionExit "mouseOverPortrait = -1"
+		actionSimpleDrag "draggedPortrait = 2"
+		actionSimpleDrop "swapPortraits(2)"
+		tooltip lua "Infinity_GetPortraitTooltip(2)"
+		clickable lua "sidebarsGreyed ~= 1"
+	}
+	label
+	{
+		area 944 67 58 5
+		enabled "Infinity_GetNumCharacters() > 2"
+		bam UI2VIDA
+		frame lua "ui2Vida(2)"
+	}
+	button
+	{
+		area 1006 5 58 59
+		portrait 3
+		enabled "Infinity_GetNumCharacters() > 3"
+		glow lua "draggedPortrait and mouseOverPortrait == 3"
+		action "Infinity_OnPortraitLClick(3)"
+		actionAlt "onPortraitRClick(3)"
+		actionDbl "Infinity_OnPortraitDblClick(3)"
+		actionDrag "Infinity_SwapWithPortrait(3)"
+		actionEnter "mouseOverPortrait = 3"
+		actionExit "mouseOverPortrait = -1"
+		actionSimpleDrag "draggedPortrait = 3"
+		actionSimpleDrop "swapPortraits(3)"
+		tooltip lua "Infinity_GetPortraitTooltip(3)"
+		clickable lua "sidebarsGreyed ~= 1"
+	}
+	label
+	{
+		area 1007 67 57 5
+		enabled "Infinity_GetNumCharacters() > 3"
+		bam UI2VIDA
+		frame lua "ui2Vida(3)"
+	}
+	button
+	{
+		area 1068 5 59 59
+		portrait 4
+		enabled "Infinity_GetNumCharacters() > 4"
+		glow lua "draggedPortrait and mouseOverPortrait == 4"
+		action "Infinity_OnPortraitLClick(4)"
+		actionAlt "onPortraitRClick(4)"
+		actionDbl "Infinity_OnPortraitDblClick(4)"
+		actionDrag "Infinity_SwapWithPortrait(4)"
+		actionEnter "mouseOverPortrait = 4"
+		actionExit "mouseOverPortrait = -1"
+		actionSimpleDrag "draggedPortrait = 4"
+		actionSimpleDrop "swapPortraits(4)"
+		tooltip lua "Infinity_GetPortraitTooltip(4)"
+		clickable lua "sidebarsGreyed ~= 1"
+	}
+	label
+	{
+		area 1070 67 57 5
+		enabled "Infinity_GetNumCharacters() > 4"
+		bam UI2VIDA
+		frame lua "ui2Vida(4)"
+	}
+	button
+	{
+		area 1131 5 59 59
+		portrait 5
+		enabled "Infinity_GetNumCharacters() > 5"
+		glow lua "draggedPortrait and mouseOverPortrait == 5"
+		action "Infinity_OnPortraitLClick(5)"
+		actionAlt "onPortraitRClick(5)"
+		actionDbl "Infinity_OnPortraitDblClick(5)"
+		actionDrag "Infinity_SwapWithPortrait(5)"
+		actionEnter "mouseOverPortrait = 5"
+		actionExit "mouseOverPortrait = -1"
+		actionSimpleDrag "draggedPortrait = 5"
+		actionSimpleDrop "swapPortraits(5)"
+		tooltip lua "Infinity_GetPortraitTooltip(5)"
+		clickable lua "sidebarsGreyed ~= 1"
+	}
+	label
+	{
+		area 1132 67 58 5
+		enabled "Infinity_GetNumCharacters() > 5"
+		bam UI2VIDA
+		frame lua "ui2Vida(5)"
+	}
+}

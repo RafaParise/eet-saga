@@ -1,0 +1,124 @@
+// P66: o que falta a classe fraca, medido com ferramentas/medir_classes.py (docs/CLASSES.md). So acrescimo: nenhum poder original sai.
+// Monge: fraco so do 1 ao 11 (punho sem magia). Ladrao de classe unica: ~10% do dano do guerreiro do 14 ao fim. Discipulo de dragao: so as duas imunidades.
+// A mxspldd.2da tem 2 a menos que a do feiticeiro, mas o motor soma 1 a quem tem kit (GetMaxMemorizedSpellsMage): na ficha falta 1, como diz a descricao. Nao mexer.
+INCLUDE ~univo_eet/lib/feitico.tpa~
+
+// efeito que so vale para quem e SO daquela classe (o guerreiro/ladrao tambem le a tabela do ladrao, e nao precisa de ajuda)
+DEFINE_ACTION_FUNCTION uv_so_classe
+  INT_VAR classe = 0 op = 0 p1 = 0 p2 = 0 n = 0
+  STR_VAR spl = ~~ eff = ~~
+BEGIN
+  CREATE EFF VERSION ~V2.0~ ~%eff%~
+    WRITE_LONG 0x10 op
+    WRITE_LONG 0x14 1
+    WRITE_LONG 0x1c p1
+    WRITE_LONG 0x20 p2
+    WRITE_LONG 0x24 9
+    WRITE_SHORT 0x2c 100
+  COPY_EXISTING ~%spl%.spl~ ~override~
+    LPF uv_efeito INT_VAR n op = 177 p1 = classe p2 = 5 STR_VAR recurso = EVAL ~%eff%~ END
+END
+
+// poe AP_<spl> nos niveis dados (lista separada por espaco) numa linha nova da tabela de habilidades
+DEFINE_ACTION_FUNCTION uv_na_tabela
+  STR_VAR tabela = ~~ spl = ~~ niveis = ~~
+BEGIN
+  COPY_EXISTING ~%tabela%.2da~ ~override~
+    COUNT_2DA_COLS colunas
+    COUNT_2DA_ROWS colunas linhas
+    TEXT_SPRINT linha ~%spl%~
+    FOR (nivel = 1; nivel < colunas; ++nivel) BEGIN
+      PATCH_IF (~ %niveis% ~ STRING_CONTAINS_REGEXP ~ %nivel% ~) = 0 BEGIN
+        TEXT_SPRINT linha ~%linha% AP_%spl%~
+      END ELSE BEGIN
+        TEXT_SPRINT linha ~%linha% ****~
+      END
+    END
+    INSERT_2DA_ROW linhas colunas ~%linha%~
+END
+
+// monge
+LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = ~uvmoin~ END
+COPY_EXISTING ~uvmoin.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 278 p1 = 2 END
+  LPF uv_efeito INT_VAR n = 1 op = 73 p1 = 2 END
+LAF uv_spl INT_VAR efeitos = 1 STR_VAR nome = ~uvmofi~ END
+COPY_EXISTING ~uvmofi.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 321 STR_VAR recurso = ~uvmoin~ END
+LAF uv_spl INT_VAR efeitos = 1 STR_VAR nome = ~uvmovi~ END
+COPY_EXISTING ~uvmovi.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 18 p1 = 3 END
+
+// ladrao: acerto e dano; meio ataque (6 = 1/2 no opcode 1)
+LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = ~uvlago~ END
+LAF uv_so_classe INT_VAR classe = 4 op = 278 p1 = 1 n = 0 STR_VAR spl = ~uvlago~ eff = ~uvlagoa~ END
+LAF uv_so_classe INT_VAR classe = 4 op = 73 p1 = 1 n = 1 STR_VAR spl = ~uvlago~ eff = ~uvlagob~ END
+LAF uv_spl INT_VAR efeitos = 1 STR_VAR nome = ~uvlaat~ END
+LAF uv_so_classe INT_VAR classe = 4 op = 1 p1 = 6 n = 0 STR_VAR spl = ~uvlaat~ eff = ~uvlaata~ END
+
+// discipulo de dragao: 109 e 175 = paralisia, 185 = segurar (varinha e magia); 5 e 241 = encantar e controlar
+LAF uv_spl INT_VAR efeitos = 3 STR_VAR nome = ~uvddpa~ END
+COPY_EXISTING ~uvddpa.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 101 p2 = 109 END
+  LPF uv_efeito INT_VAR n = 1 op = 101 p2 = 175 END
+  LPF uv_efeito INT_VAR n = 2 op = 101 p2 = 185 END
+LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = ~uvdden~ END
+COPY_EXISTING ~uvdden.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 101 p2 = 5 END
+  LPF uv_efeito INT_VAR n = 1 op = 101 p2 = 241 END
+
+// quem e quem sai das tabelas do jogo: o kit que um mod trouxe entra junto
+COPY_EXISTING - ~kitlist.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 1; l < linhas; ++l) BEGIN
+    READ_2DA_ENTRY l 1 colunas kit
+    READ_2DA_ENTRY l 5 colunas tabela
+    READ_2DA_ENTRY l 8 colunas classe
+    TO_LOWER tabela
+    PATCH_IF classe = 20 BEGIN DEFINE_ASSOCIATIVE_ARRAY uv_monge BEGIN ~%tabela%~ => 1 END END
+    PATCH_IF classe = 4 BEGIN
+      DEFINE_ASSOCIATIVE_ARRAY uv_ladrao BEGIN ~%tabela%~ => 1 END
+      PATCH_IF ~%kit%~ STRING_EQUAL_CASE ~SWASHBUCKLER~ BEGIN DEFINE_ASSOCIATIVE_ARRAY uv_ladrao BEGIN ~%tabela%~ => 0 END END
+    END
+  END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_monge BEGIN ~clabmo01~ => 1 END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ladrao BEGIN ~clabth01~ => 1 END
+
+ACTION_PHP_EACH uv_monge AS tab => x BEGIN
+  LAF uv_na_tabela STR_VAR tabela = EVAL ~%tab%~ spl = ~UVMOIN~ niveis = ~1~ END
+  LAF uv_na_tabela STR_VAR tabela = EVAL ~%tab%~ spl = ~UVMOFI~ niveis = ~12~ END
+  LAF uv_na_tabela STR_VAR tabela = EVAL ~%tab%~ spl = ~UVMOVI~ niveis = ~1 3 5 7~ END
+END
+ACTION_PHP_EACH uv_ladrao AS tab => acerto BEGIN
+  ACTION_IF acerto = 1 BEGIN
+    LAF uv_na_tabela STR_VAR tabela = EVAL ~%tab%~ spl = ~UVLAGO~ niveis = ~4 8 12 16 20 24~ END
+  END
+  LAF uv_na_tabela STR_VAR tabela = EVAL ~%tab%~ spl = ~UVLAAT~ niveis = ~10 20~ END
+END
+LAF uv_na_tabela STR_VAR tabela = ~clabso01~ spl = ~UVDDPA~ niveis = ~7~ END
+LAF uv_na_tabela STR_VAR tabela = ~clabso01~ spl = ~UVDDEN~ niveis = ~13~ END
+
+// a descricao da classe conta o que ela ganhou
+COPY_EXISTING - ~clastext.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  SET classe_col = 0 - 1
+  FOR (l = 0; l < linhas; ++l) BEGIN
+    READ_2DA_ENTRY l 0 colunas nome
+    READ_2DA_ENTRY l 1 colunas classe
+    READ_2DA_ENTRY l 4 colunas descricao
+    SET fala = 0
+    PATCH_IF classe = 20 BEGIN SET fala = 101 END
+    PATCH_IF classe = 4 BEGIN SET fala = 102 END
+    PATCH_IF classe = 4 AND ~%nome%~ STRING_EQUAL_CASE ~SWASHBUCKLER~ BEGIN SET fala = 103 END
+    PATCH_IF ~%nome%~ STRING_EQUAL_CASE ~DRAGON_DISCIPLE~ BEGIN SET fala = 104 END
+    PATCH_IF fala > 0 AND descricao > 0 BEGIN DEFINE_ASSOCIATIVE_ARRAY uv_fala BEGIN ~%descricao%~ => ~%fala%~ END END
+  END
+ACTION_PHP_EACH uv_fala AS ref => fala BEGIN
+  ACTION_GET_STRREF ref antes
+  OUTER_SPRINT mais (AT ~%fala%~)
+  STRING_SET_EVALUATE ref ~%antes%
+
+%mais%~
+END

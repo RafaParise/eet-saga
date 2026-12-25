@@ -1,0 +1,19 @@
+// P94: Protecao contra o Mal do paladino. No BG1 e no BG2 sao 60 s por toque e UM USO A MAIS POR NIVEL (1 a 40). O IWDification 100 trocou por um uso so, longo;
+// o acertos_fichas.py devolveu os 60 s e o toque, mas os usos ficaram em 1. Aqui eles voltam, em toda tabela de paladino que so da um (as quatro do BG e as tres do Icewind Dale 2).
+ACTION_FOR_EACH uv_t IN clabpa01 clabpa02 clabpa03 clabpa04 ohplhelm ohplilm ohplmyst BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_t%.2da~ BEGIN
+    COPY_EXISTING ~%uv_t%.2da~ ~override~
+      SET uv_n = 0
+      REPLACE_EVALUATE CASE_INSENSITIVE ~GA_SPCL213~ BEGIN SET uv_n += 1 END ~GA_SPCL213~
+      PATCH_IF uv_n = 1 BEGIN
+        TEXT_SPRINT uv_linha ~UVPROMAL   ****~
+        FOR (uv_k = 2; uv_k <= 50; ++uv_k) BEGIN
+          PATCH_IF uv_k <= 40 BEGIN TEXT_SPRINT uv_linha ~%uv_linha%       GA_SPCL213~ END ELSE BEGIN TEXT_SPRINT uv_linha ~%uv_linha%       ****~ END
+        END
+        COUNT_2DA_COLS uv_c
+        COUNT_2DA_ROWS uv_c uv_l
+        INSERT_2DA_ROW uv_l uv_c ~%uv_linha%~
+      END
+    BUT_ONLY
+  END
+END

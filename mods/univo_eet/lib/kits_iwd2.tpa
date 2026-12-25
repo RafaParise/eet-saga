@@ -1,0 +1,607 @@
+// P96 da EET: os kits do Icewind Dale 2 recebem os poderes, os alinhamentos e a classe pura que têm no IWD2 (números em kits-iwd2-conversoes.json).
+// Só acrescenta: nenhum poder do mod sai. Entra DEPOIS do iwd2_eet, do cdtweaks e do univo_eet 760. Conferir: kits_iwd2.py JOGO.
+// Personagem já criado não recebe: o motor só dá o poder do nível 1 na criação.
+
+// Quem inclui define uvk_icones: a pasta com os spin263b a spin271b.bam do IWD2 dele (tirar com: provar_kits_iwd2.py --icones PASTA).
+ACTION_FOR_EACH n IN 263 264 265 266 267 268 269 270 271 BEGIN COPY ~%uvk_icones%/spin%n%b.bam~ ~override~ END
+
+// ---------------------------------------------------------------------------------------------------------------- funções
+// efeito no fim da forma dada; as formas são preenchidas em ordem
+DEFINE_PATCH_FUNCTION uvk_efeito
+  INT_VAR forma = 0 op = 0 alvo = 2 p1 = 0 p2 = 0 tempo = 0 resiste = 3 dura = 0
+  STR_VAR rec = ~~
+BEGIN
+  READ_LONG 0x64 ho
+  READ_LONG 0x6a eo
+  SET h = ho + forma * 0x28
+  READ_SHORT (h + 0x1e) tem
+  SET fim = BUFFER_LENGTH // SOURCE_SIZE é o tamanho de antes do remendo: não acompanha o INSERT_BYTES
+  PATCH_IF tem = 0 BEGIN WRITE_SHORT (h + 0x20) ((fim - eo) / 0x30) END
+  WRITE_SHORT (h + 0x1e) (tem + 1)
+  INSERT_BYTES fim 0x30
+  WRITE_SHORT fim op
+  WRITE_BYTE (fim + 0x02) alvo
+  WRITE_LONG (fim + 0x04) p1
+  WRITE_LONG (fim + 0x08) p2
+  WRITE_BYTE (fim + 0x0c) tempo
+  WRITE_BYTE (fim + 0x0d) resiste
+  WRITE_LONG (fim + 0x0e) dura
+  WRITE_BYTE (fim + 0x12) 100
+  WRITE_ASCIIE (fim + 0x14) ~%rec%~ #8
+END
+
+// poder inato novo, com uma forma por nível de 1 a "formas"
+DEFINE_ACTION_FUNCTION uvk_poder
+  INT_VAR formas = 50 alvo = 1 veloz = 1 anima = 0 escola = 0 marcas = 0x4000
+  STR_VAR nome = ~~ icone = ~~ som = ~~
+BEGIN
+  CREATE SPL ~%nome%~
+  COPY_EXISTING ~%nome%.spl~ ~override~
+    WRITE_LONG 0x08 (0 - 1)
+    WRITE_LONG 0x0c (0 - 1)
+    WRITE_ASCIIE 0x10 ~%som%~ #8
+    WRITE_LONG 0x18 marcas
+    WRITE_SHORT 0x1c 4
+    WRITE_SHORT 0x22 anima
+    WRITE_BYTE 0x25 escola
+    WRITE_LONG 0x34 1
+    WRITE_ASCIIE 0x3a ~%icone%~ #8
+    WRITE_LONG 0x50 (0 - 1)
+    WRITE_LONG 0x54 (0 - 1)
+    WRITE_LONG 0x64 0x72
+    WRITE_SHORT 0x68 formas
+    WRITE_LONG 0x6a (0x72 + formas * 0x28)
+    INSERT_BYTES 0x72 (formas * 0x28)
+    FOR (i = 0; i < formas; ++i) BEGIN
+      SET h = 0x72 + i * 0x28
+      WRITE_BYTE h 1
+      WRITE_SHORT (h + 0x02) 4
+      WRITE_ASCIIE (h + 0x04) ~%icone%~ #8
+      WRITE_BYTE (h + 0x0c) alvo
+      WRITE_SHORT (h + 0x0e) 1
+      WRITE_SHORT (h + 0x10) (i + 1)
+      WRITE_SHORT (h + 0x12) veloz
+      WRITE_SHORT (h + 0x26) 1
+    END
+END
+
+// linha nova na tabela do kit: célula no nível 1
+DEFINE_ACTION_FUNCTION uvk_no_nivel_1
+  STR_VAR tabela = ~~ celula = ~~
+BEGIN
+  COPY_EXISTING ~%tabela%.2da~ ~override~
+    COUNT_2DA_COLS colunas
+    COUNT_2DA_ROWS colunas linhas
+    TEXT_SPRINT linha ~UVKIT %celula%~
+    FOR (n = 2; n < colunas; ++n) BEGIN TEXT_SPRINT linha ~%linha% ****~ END
+    INSERT_2DA_ROW linhas colunas ~%linha%~
+END
+
+// devolve ao kit um poder da classe pura, nos níveis que a tabela da classe pura diz
+DEFINE_ACTION_FUNCTION uvk_devolver
+  STR_VAR pura = ~~ tabela = ~~ celula = ~~
+BEGIN
+  ACTION_CLEAR_ARRAY uvk_nivel
+  COPY_EXISTING - ~%pura%.2da~ ~override~
+    COUNT_2DA_COLS colunas
+    COUNT_2DA_ROWS colunas linhas
+    FOR (l = 0; l < linhas; ++l) BEGIN
+      FOR (n = 1; n < colunas; ++n) BEGIN
+        READ_2DA_ENTRY l n colunas c
+        PATCH_IF ~%c%~ STRING_EQUAL_CASE ~%celula%~ BEGIN SET $uvk_nivel(~%n%~) = 1 END
+      END
+    END
+  COPY_EXISTING ~%tabela%.2da~ ~override~
+    COUNT_2DA_COLS colunas
+    COUNT_2DA_ROWS colunas linhas
+    TEXT_SPRINT linha ~UVPURA~
+    SET ha = 0
+    FOR (n = 1; n < colunas; ++n) BEGIN
+      PATCH_IF VARIABLE_IS_SET $uvk_nivel(~%n%~) BEGIN
+        TEXT_SPRINT linha ~%linha% %celula%~
+        SET ha = 1
+      END ELSE BEGIN
+        TEXT_SPRINT linha ~%linha% ****~
+      END
+    END
+    PATCH_IF ha BEGIN INSERT_2DA_ROW linhas colunas ~%linha%~ END
+      ELSE BEGIN PATCH_FAIL ~%celula% não está em %pura%.2da~ END
+END
+
+// célula (linha, coluna) pelos nomes; "de" copia o valor de outra linha ou coluna em vez de usar "valor"
+DEFINE_ACTION_FUNCTION uvk_celula
+  STR_VAR tabela = ~~ linha = ~~ coluna = ~~ valor = ~1~
+BEGIN
+  COPY_EXISTING ~%tabela%.2da~ ~override~
+    COUNT_2DA_COLS colunas
+    SET cab = colunas - 1 // o cabeçalho tem uma coluna a menos: não tem o nome da linha
+    READ_2DA_ENTRIES_NOW uvk_t cab
+    SET achou = 0
+    FOR (l = 1; l < uvk_t; ++l) BEGIN
+      READ_2DA_ENTRY_FORMER uvk_t l 0 nome
+      PATCH_IF ~%nome%~ STRING_EQUAL_CASE ~%linha%~ BEGIN
+        FOR (c = 0; c < cab; ++c) BEGIN
+          READ_2DA_ENTRY_FORMER uvk_t 0 c titulo
+          PATCH_IF ~%titulo%~ STRING_EQUAL_CASE ~%coluna%~ BEGIN
+            SET_2DA_ENTRY l (c + 1) cab ~%valor%~
+            SET achou = 1
+          END
+        END
+      END
+    END
+    PATCH_IF !achou BEGIN PATCH_FAIL ~%tabela%.2da não tem %linha% por %coluna%~ END
+  BUT_ONLY
+END
+
+// ícone de estado novo (retrato e ficha)
+DEFINE_ACTION_FUNCTION uvk_estado
+  INT_VAR texto = 0
+  STR_VAR bam = ~~
+  RET indice
+BEGIN
+  COPY_EXISTING ~statdesc.2da~ ~override~
+    COUNT_2DA_ROWS 3 indice
+    INSERT_2DA_ROW indice 3 ~%indice% %texto% %bam%~
+END
+
+// ---------------------------------------------------------------------------------------------------------------- nomes e estados
+OUTER_SET uvk_t_ilmater = RESOLVE_STR_REF(~Resistência de Ilmater~)
+OUTER_SET uvk_t_vigilia = RESOLVE_STR_REF(~Vigília de Helm~)
+OUTER_SET uvk_t_escudo  = RESOLVE_STR_REF(~Escudo de Helm~)
+OUTER_SET uvk_t_golpe   = RESOLVE_STR_REF(~Golpe Destruidor~)
+LAF uvk_estado INT_VAR texto = uvk_t_ilmater STR_VAR bam = ~IDSDMNDU~ RET uvk_i_ilmater = indice END
+LAF uvk_estado INT_VAR texto = uvk_t_vigilia STR_VAR bam = ~IDOHPLH1~ RET uvk_i_vigilia = indice END
+LAF uvk_estado INT_VAR texto = uvk_t_escudo STR_VAR bam = ~IWSPSHLD~ RET uvk_i_escudo = indice END
+LAF uvk_estado INT_VAR texto = uvk_t_golpe STR_VAR bam = ~OHTMPS2D~ RET uvk_i_golpe = indice END
+
+// ---------------------------------------------------------------------------------------------------------------- os dez poderes ativos
+// Ilmater: Toque da Dor. A arma dura até acertar (3000 s no original); -2 de Força e Destreza por 10 rodadas
+COPY_EXISTING ~ghoult.itm~ ~override/uvk2270.itm~
+  READ_LONG 0x64 ho
+  READ_LONG 0x6a eo
+  READ_SHORT 0x70 globais
+  PATCH_IF SHORT_AT 0x68 != 1 OR SHORT_AT 0x6e != 0 BEGIN PATCH_FAIL ~ghoult.itm mudou de forma~ END
+  DELETE_BYTES (eo + globais * 0x30) (SOURCE_SIZE - eo - globais * 0x30)
+  SAY NAME1 ~Toque da Dor~
+  SAY NAME2 ~Toque da Dor~
+  WRITE_SHORT (ho + 0x14) 0
+  WRITE_BYTE (ho + 0x18) 0
+  WRITE_SHORT (ho + 0x1a) 0
+  WRITE_SHORT (ho + 0x1e) 3
+  WRITE_SHORT (ho + 0x20) globais
+  WRITE_SHORT (ho + 0x22) 1
+  WRITE_SHORT (ho + 0x24) 1
+  FOR (i = 0; i < 3; ++i) BEGIN
+    SET e = eo + (globais + i) * 0x30
+    INSERT_BYTES e 0x30
+    WRITE_BYTE (e + 0x02) 2
+    WRITE_BYTE (e + 0x0d) 2
+    WRITE_BYTE (e + 0x12) 100
+    PATCH_IF i < 2 BEGIN
+      WRITE_SHORT e (i = 0 ? 44 : 15)
+      WRITE_LONG (e + 0x04) (0 - 2)
+      WRITE_LONG (e + 0x0e) 60
+    END ELSE BEGIN
+      WRITE_SHORT e 139
+      WRITE_LONG (e + 0x04) RESOLVE_STR_REF(~Toque da Dor~)
+      WRITE_BYTE (e + 0x0c) 1
+    END
+  END
+LAF uvk_poder INT_VAR formas = 1 alvo = 5 veloz = 7 anima = 9 escola = 7 marcas = 0 STR_VAR nome = ~uvk2270~ icone = ~spin270b~ som = ~cas_p03~ END
+COPY_EXISTING ~uvk2270.spl~ ~override~
+  SAY NAME1 ~Toque da Dor~
+  SAY UNIDENTIFIED_DESC ~Toque da Dor
+
+Alcance: Toque
+Duração: Até acertar; 10 rodadas em quem é tocado
+Tempo de Lançamento: 7
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+A mão do sacerdote de Ilmater se enche da dor que ele carrega. A primeira criatura que ele acertar perde 2 pontos de Força e 2 de Destreza por 10 rodadas. O toque em si não causa dano.~
+  LPF uvk_efeito INT_VAR op = 111 alvo = 1 p1 = 1 resiste = 2 dura = 3000 STR_VAR rec = ~uvk2270~ END
+
+// Ilmater: Resistência de Ilmater, +6 de Constituição
+LAF uvk_poder INT_VAR veloz = 7 anima = 10 escola = 8 STR_VAR nome = ~uvk2267~ icone = ~spin267b~ som = ~cas_p06~ END
+COPY_EXISTING ~uvk2267.spl~ ~override~
+  SAY NAME1 ~Resistência de Ilmater~
+  SAY UNIDENTIFIED_DESC ~Resistência de Ilmater
+
+Alcance: Toque
+Duração: 1 rodada/nível
+Tempo de Lançamento: 7
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+Ilmater dá a quem o sacerdote toca a força de suportar: +6 de Constituição enquanto o poder durar.~
+  FOR (n = 0; n < 50; ++n) BEGIN
+    SET s = 6 * (n + 1)
+    LPF uvk_efeito INT_VAR forma = n op = 321 tempo = 1 STR_VAR rec = ~uvk2267~ END
+    LPF uvk_efeito INT_VAR forma = n op = 10 p1 = 6 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 142 p2 = uvk_i_ilmater dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 139 p1 = uvk_t_ilmater tempo = 1 END
+    LPF uvk_efeito INT_VAR forma = n op = 174 tempo = 4 dura = s STR_VAR rec = ~eff_e04~ END
+  END
+
+// Lathander: Renovação de Lathander, cura 2 pontos por nível
+LAF uvk_poder INT_VAR veloz = 0 escola = 7 marcas = 0 STR_VAR nome = ~uvk2271~ icone = ~spin271b~ som = ~eff_hand~ END
+COPY_EXISTING ~uvk2271.spl~ ~override~
+  SAY NAME1 ~Renovação de Lathander~
+  SAY UNIDENTIFIED_DESC ~Renovação de Lathander
+
+Alcance: Toque
+Duração: Instantânea
+Tempo de Lançamento: 0
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O Senhor da Manhã renova quem o sacerdote toca: cura 2 pontos de vida por nível do sacerdote.~
+  FOR (n = 0; n < 50; ++n) BEGIN
+    LPF uvk_efeito INT_VAR forma = n op = 17 p1 = 2 * (n + 1) tempo = 1 resiste = 2 END
+    LPF uvk_efeito INT_VAR forma = n op = 174 tempo = 1 resiste = 2 STR_VAR rec = ~eff_p26~ END
+  END
+
+// Selûne: Liberdade de Selûne, os efeitos da Ação Livre (SPPR403) desta instalação com 1 rodada por nível
+COPY_EXISTING ~sppr403.spl~ ~override/uvk2268.spl~
+  READ_LONG 0x64 ho
+  READ_SHORT 0x68 nh
+  READ_LONG 0x6a eo
+  READ_SHORT 0x70 globais
+  READ_SHORT (ho + 0x1e) por_forma
+  READ_SHORT (ho + 0x20) primeiro
+  SET total = (SOURCE_SIZE - eo) / 0x30
+  PATCH_IF ho != 0x72 OR eo != ho + nh * 0x28 OR SHORT_AT 0x6e != 0 BEGIN PATCH_FAIL ~sppr403.spl mudou de forma~ END
+  // a duração da 1ª forma é a do ícone de estado
+  SET base = 0
+  FOR (k = 0; k < por_forma; ++k) BEGIN
+    PATCH_IF SHORT_AT (eo + (primeiro + k) * 0x30) = 142 BEGIN SET base = LONG_AT (eo + (primeiro + k) * 0x30 + 0x0e) END
+  END
+  PATCH_IF base < 6 BEGIN PATCH_FAIL ~não achei a duração da sppr403.spl~ END
+  SET fim = SOURCE_SIZE
+  INSERT_BYTES fim (50 * por_forma * 0x30)
+  FOR (n = 0; n < 50; ++n) BEGIN
+    FOR (k = 0; k < por_forma; ++k) BEGIN
+      SET de = eo + (primeiro + k) * 0x30
+      SET para = fim + (n * por_forma + k) * 0x30
+      FOR (b = 0; b < 0x30; b += 4) BEGIN WRITE_LONG (para + b) (LONG_AT (de + b)) END
+      PATCH_IF LONG_AT (para + 0x0e) = base BEGIN WRITE_LONG (para + 0x0e) (6 * (n + 1)) END
+    END
+  END
+  DELETE_BYTES (eo + globais * 0x30) ((total - globais) * 0x30)
+  INSERT_BYTES (ho + 0x28) (49 * 0x28)
+  DELETE_BYTES (ho + 50 * 0x28) ((nh - 1) * 0x28)
+  WRITE_SHORT 0x68 50
+  WRITE_LONG 0x6a (ho + 50 * 0x28)
+  FOR (n = 49; n >= 0; --n) BEGIN
+    SET h = ho + n * 0x28
+    FOR (b = 0; b < 0x28; b += 4) BEGIN WRITE_LONG (h + b) (LONG_AT (ho + b)) END
+    WRITE_SHORT (h + 0x02) 4
+    WRITE_ASCII (h + 0x04) ~spin268b~ #8
+    WRITE_BYTE (h + 0x0c) 1
+    WRITE_SHORT (h + 0x0e) 1
+    WRITE_SHORT (h + 0x10) (n + 1)
+    WRITE_SHORT (h + 0x12) 7
+    WRITE_SHORT (h + 0x20) (globais + n * por_forma)
+  END
+  WRITE_LONG 0x18 0x4000
+  WRITE_SHORT 0x1c 4
+  WRITE_LONG 0x1e 0
+  WRITE_LONG 0x34 1
+  WRITE_ASCII 0x3a ~spin268b~ #8
+  SAY NAME1 ~Liberdade de Selûne~
+  SAY UNIDENTIFIED_DESC ~Liberdade de Selûne
+
+Alcance: Toque
+Duração: 1 rodada/nível
+Tempo de Lançamento: 7
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+A deusa dos viajantes não deixa ninguém preso: enquanto o poder durar, quem o sacerdote toca fica imune ao que limita o movimento, como na magia Ação Livre (Teia, Imobilizar, Graxa, Emaranhar).~
+
+// Selûne: Escudo da Lua, +15% de resistência à magia
+LAF uvk_poder INT_VAR veloz = 1 anima = 15 escola = 1 STR_VAR nome = ~uvk2269~ icone = ~spin269b~ som = ~cas_m06~ END
+COPY_EXISTING ~uvk2269.spl~ ~override~
+  SAY NAME1 ~Escudo da Lua~
+  SAY UNIDENTIFIED_DESC ~Escudo da Lua
+
+Alcance: Toque
+Duração: 1 rodada/nível
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+A luz da lua envolve quem o sacerdote toca e dá +15% de resistência à magia enquanto o poder durar.~
+  FOR (n = 0; n < 50; ++n) BEGIN
+    SET s = 6 * (n + 1)
+    LPF uvk_efeito INT_VAR forma = n op = 321 tempo = 1 STR_VAR rec = ~uvk2269~ END
+    LPF uvk_efeito INT_VAR forma = n op = 166 p1 = 15 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 142 p2 = 63 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 139 p1 = RESOLVE_STR_REF(~Escudo da Lua~) tempo = 1 END
+    LPF uvk_efeito INT_VAR forma = n op = 174 tempo = 1 STR_VAR rec = ~eff_m06~ END
+    LPF uvk_efeito INT_VAR forma = n op = 174 tempo = 4 dura = s STR_VAR rec = ~eff_e03~ END
+  END
+
+// Helm: Vigília de Helm, CA 2 pontos melhor e mais 2 contra projéteis
+LAF uvk_poder INT_VAR veloz = 1 anima = 15 escola = 1 STR_VAR nome = ~uvk2265~ icone = ~spin265b~ som = ~cas_m06~ END
+COPY_EXISTING ~uvk2265.spl~ ~override~
+  SAY NAME1 ~Vigília de Helm~
+  SAY UNIDENTIFIED_DESC ~Vigília de Helm
+
+Alcance: Toque
+Duração: 1 rodada/nível
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O Vigilante guarda quem o sacerdote toca: +2 na Classe de Armadura e mais +2 contra projéteis enquanto o poder durar.~
+  FOR (n = 0; n < 50; ++n) BEGIN
+    SET s = 6 * (n + 1)
+    LPF uvk_efeito INT_VAR forma = n op = 321 tempo = 1 STR_VAR rec = ~uvk2265~ END
+    LPF uvk_efeito INT_VAR forma = n op = 0 p1 = 2 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 0 p1 = 2 p2 = 2 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 142 p2 = uvk_i_vigilia dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 139 p1 = uvk_t_vigilia tempo = 1 END
+    LPF uvk_efeito INT_VAR forma = n op = 174 tempo = 1 STR_VAR rec = ~eff_m06~ END
+    LPF uvk_efeito INT_VAR forma = n op = 174 tempo = 4 dura = s STR_VAR rec = ~eff_e03~ END
+  END
+
+// Helm: Escudo de Helm, +2 nos cinco testes de resistência
+LAF uvk_poder INT_VAR veloz = 1 anima = 15 escola = 1 STR_VAR nome = ~uvk2266~ icone = ~spin266b~ som = ~cas_m06~ END
+COPY_EXISTING ~uvk2266.spl~ ~override~
+  SAY NAME1 ~Escudo de Helm~
+  SAY UNIDENTIFIED_DESC ~Escudo de Helm
+
+Alcance: Toque
+Duração: 1 rodada/nível
+Tempo de Lançamento: 1
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O escudo do Vigilante cobre quem o sacerdote toca: +2 em todas as Jogadas de Salvamento enquanto o poder durar.~
+  FOR (n = 0; n < 50; ++n) BEGIN
+    SET s = 6 * (n + 1)
+    LPF uvk_efeito INT_VAR forma = n op = 321 tempo = 1 STR_VAR rec = ~uvk2266~ END
+    LPF uvk_efeito INT_VAR forma = n op = 325 p1 = 2 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 142 p2 = uvk_i_escudo dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 139 p1 = uvk_t_escudo tempo = 1 END
+    LPF uvk_efeito INT_VAR forma = n op = 174 tempo = 1 STR_VAR rec = ~eff_m06~ END
+    LPF uvk_efeito INT_VAR forma = n op = 174 tempo = 4 dura = s STR_VAR rec = ~eff_e03~ END
+  END
+
+// Oghma: Identificar. O motor só aceita a SPWI110 memorizada na lista de MAGO (CScreenInventory::GetSpellIdentifyEnabled > CGameSprite::HaveSpell):
+// copiada como poder ela não acende o botão. O Conhecimento alto identifica ao abrir a descrição (CheckItemIdentify), e é o que este poder dá por 1 turno.
+LAF uvk_poder INT_VAR formas = 1 alvo = 5 veloz = 1 anima = 16 escola = 3 marcas = 0 STR_VAR nome = ~uvk2285~ icone = ~spwi110b~ som = ~cas_m03~ END
+COPY_EXISTING ~uvk2285.spl~ ~override~
+  SAY NAME1 ~Identificar~
+  SAY UNIDENTIFIED_DESC ~Identificar
+
+Alcance: 0
+Duração: 1 turno
+Tempo de Lançamento: 1
+Área de Efeito: O sacerdote
+Jogada de Salvamento: Nenhuma
+
+Oghma abre ao sacerdote o que ele sabe. Enquanto o poder durar, basta abrir a descrição de um objeto que está com o sacerdote para identificá-lo: o nome, o que faz e se é amaldiçoado.~
+  LPF uvk_efeito INT_VAR op = 321 alvo = 1 tempo = 1 STR_VAR rec = ~uvk2285~ END
+  LPF uvk_efeito INT_VAR op = 21 alvo = 1 p1 = 200 dura = 60 END
+  LPF uvk_efeito INT_VAR op = 139 alvo = 1 p1 = RESOLVE_STR_REF(~Identificar: por 1 turno, abra a descrição do objeto~) tempo = 1 END
+
+// Tempus: Força de Tempus, +6 de Força
+LAF uvk_poder INT_VAR veloz = 10 anima = 10 escola = 8 STR_VAR nome = ~uvk2264~ icone = ~spin264b~ som = ~cas_m08~ END
+COPY_EXISTING ~uvk2264.spl~ ~override~
+  SAY NAME1 ~Força de Tempus~
+  SAY UNIDENTIFIED_DESC ~Força de Tempus
+
+Alcance: Toque
+Duração: 1 rodada/nível
+Tempo de Lançamento: 10
+Área de Efeito: Uma criatura
+Jogada de Salvamento: Nenhuma
+
+O Senhor das Batalhas dá a quem o sacerdote toca +6 de Força enquanto o poder durar. A Força não passa de 25.~
+  FOR (n = 0; n < 50; ++n) BEGIN
+    SET s = 6 * (n + 1)
+    LPF uvk_efeito INT_VAR forma = n op = 321 tempo = 1 STR_VAR rec = ~uvk2264~ END
+    LPF uvk_efeito INT_VAR forma = n op = 44 p1 = 6 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 142 p2 = 21 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 139 p1 = RESOLVE_STR_REF(~Força de Tempus~) tempo = 1 END
+    LPF uvk_efeito INT_VAR forma = n op = 174 tempo = 4 dura = s STR_VAR rec = ~eff_e02~ END
+  END
+
+// Talos: Golpe Destruidor, TAC0 2 pontos melhor e +2 no dano, só no próprio sacerdote
+LAF uvk_poder INT_VAR alvo = 5 veloz = 5 anima = 10 escola = 8 STR_VAR nome = ~uvk2263~ icone = ~spin263b~ som = ~cas_p03~ END
+COPY_EXISTING ~uvk2263.spl~ ~override~
+  SAY NAME1 ~Golpe Destruidor~
+  SAY UNIDENTIFIED_DESC ~Golpe Destruidor
+
+Alcance: 0
+Duração: 1 rodada/nível
+Tempo de Lançamento: 5
+Área de Efeito: O sacerdote
+Jogada de Salvamento: Nenhuma
+
+A fúria de Talos guia os golpes do sacerdote: +2 para acertar e +2 de dano enquanto o poder durar.~
+  FOR (n = 0; n < 50; ++n) BEGIN
+    SET s = 6 * (n + 1)
+    LPF uvk_efeito INT_VAR forma = n op = 321 alvo = 1 tempo = 1 STR_VAR rec = ~uvk2263~ END
+    LPF uvk_efeito INT_VAR forma = n op = 54 alvo = 1 p1 = 2 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 73 alvo = 1 p1 = 2 dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 142 alvo = 1 p2 = uvk_i_golpe dura = s END
+    LPF uvk_efeito INT_VAR forma = n op = 139 alvo = 1 p1 = uvk_t_golpe tempo = 1 END
+    LPF uvk_efeito INT_VAR forma = n op = 174 alvo = 1 tempo = 4 dura = s STR_VAR rec = ~eff_e04~ END
+  END
+
+// ---------------------------------------------------------------------------------------------------------------- os três bônus fixos
+LAF uvk_poder INT_VAR formas = 1 alvo = 5 veloz = 0 STR_VAR nome = ~uvkeltal~ END
+COPY_EXISTING ~uvkeltal.spl~ ~override~ // Talos: 25% contra eletricidade
+  LPF uvk_efeito INT_VAR op = 29 alvo = 1 p1 = 25 tempo = 9 resiste = 2 END
+LAF uvk_poder INT_VAR formas = 1 alvo = 5 veloz = 0 STR_VAR nome = ~uvkexlat~ END
+COPY_EXISTING ~uvkexlat.spl~ ~override~ // Lathander: expulsa como 2 níveis acima
+  LPF uvk_efeito INT_VAR op = 323 alvo = 1 p1 = 2 tempo = 9 resiste = 2 END
+LAF uvk_poder INT_VAR formas = 1 alvo = 5 veloz = 0 STR_VAR nome = ~uvkpemas~ END
+COPY_EXISTING ~uvkpemas.spl~ ~override~ // Mask: +5% em esconder-se, mover-se em silêncio e punga
+  LPF uvk_efeito INT_VAR op = 275 alvo = 1 p1 = 5 tempo = 9 resiste = 2 END
+  LPF uvk_efeito INT_VAR op = 59 alvo = 1 p1 = 5 tempo = 9 resiste = 2 END
+  LPF uvk_efeito INT_VAR op = 92 alvo = 1 p1 = 5 tempo = 9 resiste = 2 END
+
+// ---------------------------------------------------------------------------------------------------------------- quem ganha o quê
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uvk_ganha BEGIN
+  ~OHILMATER~, ~GA_uvk2270~ => 1
+  ~OHILMATER~, ~GA_uvk2267~ => 1
+  ~LATHANDER~, ~GA_uvk2271~ => 1
+  ~LATHANDER~, ~AP_uvkexlat~ => 1
+  ~OHSELUNE~, ~GA_uvk2268~ => 1
+  ~OHSELUNE~, ~GA_uvk2269~ => 1
+  ~HELM~, ~GA_uvk2265~ => 1
+  ~HELM~, ~GA_uvk2266~ => 1
+  ~OHOGHMA~, ~GA_uvk2285~ => 1
+  ~OHTEMPUS~, ~GA_uvk2264~ => 1
+  ~OHMASK~, ~AP_uvkpemas~ => 1
+  ~TALOS~, ~GA_uvk2263~ => 1
+  ~TALOS~, ~AP_uvkeltal~ => 1
+END
+
+// tabela, número e texto de cada kit, lidos da kitlist desta instalação
+ACTION_CLEAR_ARRAY uvk_tab
+ACTION_CLEAR_ARRAY uvk_num
+ACTION_CLEAR_ARRAY uvk_fala
+COPY_EXISTING - ~kitlist.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 0; l < linhas; ++l) BEGIN
+    READ_2DA_ENTRY l 0 colunas numero
+    READ_2DA_ENTRY l 1 colunas kit
+    READ_2DA_ENTRY l 4 colunas ajuda
+    READ_2DA_ENTRY l 5 colunas tabela
+    PATCH_IF IS_AN_INT ajuda BEGIN
+      TO_UPPER kit
+      SPRINT $uvk_tab(~%kit%~) ~%tabela%~
+      SPRINT $uvk_num(~%numero%~) ~%kit%~
+      SPRINT $uvk_fala(~%ajuda%~) ~%kit%~
+    END
+  END
+// a descrição tem versões por campanha (BG1, Dragonspear)
+ACTION_FOR_EACH t IN ~clastext~ ~bgclatxt~ ~sodcltxt~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%t%.2da~ BEGIN
+    COPY_EXISTING - ~%t%.2da~ ~override~
+      COUNT_2DA_COLS colunas
+      COUNT_2DA_ROWS colunas linhas
+      FOR (l = 0; l < linhas; ++l) BEGIN
+        READ_2DA_ENTRY l 2 colunas numero
+        READ_2DA_ENTRY l 4 colunas ajuda
+        PATCH_IF IS_AN_INT ajuda AND VARIABLE_IS_SET $uvk_num(~%numero%~) BEGIN
+          PATCH_IF ajuda > 0 BEGIN SPRINT $uvk_fala(~%ajuda%~) $uvk_num(~%numero%~) END
+        END
+      END
+  END
+END
+
+ACTION_PHP_EACH uvk_ganha AS par => x BEGIN
+  OUTER_SPRINT tabela $uvk_tab(~%par_0%~)
+  LAF uvk_no_nivel_1 STR_VAR tabela = EVAL ~%tabela%~ celula = EVAL ~%par_1%~ END
+END
+
+// desvantagens que o IWD2 não tem: expulsar mortos-vivos, Curar pelas Mãos, golpes do monge, montante
+ACTION_FOR_EACH kit IN ~OHSELUNE~ ~OHOGHMA~ ~OHBANE~ ~PL_HELM~ BEGIN
+  OUTER_SPRINT tabela $uvk_tab(~%kit%~)
+  COPY_EXISTING ~%tabela%.2da~ ~override~
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~AP_SPCL235~ ~****~
+END
+OUTER_SPRINT tabela $uvk_tab(~PL_MYSTRA~)
+LAF uvk_devolver STR_VAR pura = ~clabpa01~ tabela = EVAL ~%tabela%~ celula = ~GA_SPCL211~ END
+OUTER_SPRINT tabela $uvk_tab(~BROKEN_ONES~)
+ACTION_FOR_EACH poder IN ~GA_SPCL811~ ~GA_SPCL815~ ~GA_SPCL820~ BEGIN
+  LAF uvk_devolver STR_VAR pura = ~clabmo01~ tabela = EVAL ~%tabela%~ celula = EVAL ~%poder%~ END
+END
+LAF uvk_celula STR_VAR tabela = ~weapprof~ linha = ~TWOHANDEDSWORD~ coluna = ~PL_ILMATER~ valor = ~2~ END
+ACTION_FOR_EACH outra IN ~FIGHTER~ ~MAGE~ ~RANGER~ BEGIN // clérigo de Mask vira o mesmo que qualquer clérigo
+  LAF uvk_celula STR_VAR tabela = ~dualclas~ linha = ~OHMASK~ coluna = EVAL ~%outra%~ END
+END
+
+// alinhamentos que o IWD2 aceita
+LAF uvk_celula STR_VAR tabela = ~alignmnt~ linha = ~OHOGHMA~ coluna = ~N_G~ END
+LAF uvk_celula STR_VAR tabela = ~alignmnt~ linha = ~OHOGHMA~ coluna = ~N_E~ END
+LAF uvk_celula STR_VAR tabela = ~alignmnt~ linha = ~OHBANE~ coluna = ~L_N~ END
+LAF uvk_celula STR_VAR tabela = ~alignmnt~ linha = ~OHMASK~ coluna = ~N_N~ END
+
+// ---------------------------------------------------------------------------------------------------------------- textos
+// o poder do mod que já se chamava Resistência de Ilmater fica, com o nome que as descrições de paladino e monge já usam
+// texto NOVO para ele: o WeiDU junta textos iguais, e mudar o antigo mudaria também o nome do poder do IWD2
+OUTER_SET uvk_t_favor = RESOLVE_STR_REF(~Favor de Ilmater~)
+COPY_EXISTING ~ilmendu.spl~ ~override~
+  READ_LONG NAME1 uvk_nome
+  READ_LONG UNIDENTIFIED_DESC uvk_desc
+  WRITE_LONG NAME1 uvk_t_favor
+  READ_LONG 0x6a eo
+  FOR (e = eo; e < SOURCE_SIZE; e += 0x30) BEGIN
+    PATCH_IF SHORT_AT e = 139 AND LONG_AT (e + 0x04) = uvk_nome BEGIN WRITE_LONG (e + 0x04) uvk_t_favor END
+  END
+COPY_EXISTING ~statdesc.2da~ ~override~
+  REPLACE_TEXTUALLY EVALUATE_REGEXP ~^183\([ %TAB%]+\)%uvk_nome%\([ %TAB%]\)~ ~183\1%uvk_t_favor%\2~
+ACTION_GET_STRREF uvk_desc antes
+OUTER_PATCH_SAVE depois ~%antes%~ BEGIN
+  REPLACE_TEXTUALLY CASE_SENSITIVE ~A resistência de Ilmater:~ ~FAVOR DE ILMATER:~
+END
+STRING_SET_EVALUATE uvk_desc ~%depois%~
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uvk_mais BEGIN
+  ~OHILMATER~ => ~- Pode usar Toque da Dor uma vez por dia: a primeira criatura que acertar perde 2 de Força e 2 de Destreza por 10 rodadas.
+- Pode usar Resistência de Ilmater uma vez por dia: +6 de Constituição em quem tocar, por 1 rodada por nível.~
+  ~LATHANDER~ => ~- Expulsa mortos-vivos como se estivesse 2 níveis acima.
+- Pode usar Renovação de Lathander uma vez por dia: cura 2 pontos de vida por nível em quem tocar.~
+  ~OHSELUNE~ => ~- Pode usar Liberdade de Selûne uma vez por dia: Ação Livre em quem tocar, por 1 rodada por nível.
+- Pode usar Escudo da Lua uma vez por dia: +15% de resistência à magia em quem tocar, por 1 rodada por nível.~
+  ~HELM~ => ~- Pode usar Vigília de Helm uma vez por dia: +2 na Classe de Armadura e mais +2 contra projéteis em quem tocar, por 1 rodada por nível.
+- Pode usar Escudo de Helm uma vez por dia: +2 em todas as Jogadas de Salvamento de quem tocar, por 1 rodada por nível.~
+  ~OHOGHMA~ => ~- Pode usar Identificar uma vez por dia: por 1 turno, abrir a descrição de um objeto que está com ele o identifica.~
+  ~OHTEMPUS~ => ~- Pode usar Força de Tempus uma vez por dia: +6 de Força em quem tocar, por 1 rodada por nível.~
+  ~OHMASK~ => ~- +5% em Esconder-se nas Sombras, Mover-se em Silêncio e Punga.~
+  ~TALOS~ => ~- 25% de resistência a eletricidade.
+- Pode usar Golpe Destruidor uma vez por dia: +2 para acertar e +2 de dano, por 1 rodada por nível.~
+  ~OHBANE~ => ~~
+  ~PL_ILMATER~ => ~~
+  ~PL_HELM~ => ~~
+  ~PL_MYSTRA~ => ~- Pode usar Curar pelas Mãos como todo paladino.~
+  ~BROKEN_ONES~ => ~- Tem o Golpe Atordoante, a cura própria e a Palma Vibrante de todo monge.~
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uvk_tendencia BEGIN
+  ~OHOGHMA~ => ~Tendência restrita a Bom e Neutro, Neutro e Ordeiro, Neutro, Neutro e Caótico e Mau e Neutro.~
+  ~OHBANE~ => ~Tendência restrita a Neutro e Ordeiro, Mau e Ordeiro, Mau e Neutro e Mau e Caótico.~
+  ~OHMASK~ => ~Tendência restrita a Neutro, Neutro e Caótico, Mau e Ordeiro, Mau e Neutro e Mau e Caótico.~
+END
+ACTION_PHP_EACH uvk_fala AS ref => kit BEGIN
+  ACTION_IF VARIABLE_IS_SET $uvk_mais(~%kit%~) BEGIN
+    OUTER_SPRINT mais $uvk_mais(~%kit%~)
+    ACTION_GET_STRREF ref antes
+    OUTER_PATCH_SAVE depois ~%antes%@@FIM@@~ BEGIN // o $ do WeiDU é fim de linha, não de texto
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~A resistência de Ilmater:~ ~FAVOR DE ILMATER:~
+      REPLACE_TEXTUALLY ~Pode usar Resistência de Ilmater~ ~Pode usar Favor de Ilmater~
+      REPLACE_TEXTUALLY ~
+- Não pode repelir mortos-vivos\.~ ~~
+      REPLACE_TEXTUALLY ~
+- Não pode usar \(Curar pelas Mãos\|o Golpe Estonteante\|a Palma Tremenda\)\.~ ~~
+      REPLACE_TEXTUALLY ~
+- \(Não tem Proteção contra o Mal como habilidade inata\|Só tem dois espaços de arma\|Não pode chegar à Maestria com Montantes\|Só pode ter classe dupla com Ladrão\)\.~ ~~
+      PATCH_IF VARIABLE_IS_SET $uvk_tendencia(~%kit%~) BEGIN
+        SPRINT tendencia $uvk_tendencia(~%kit%~)
+        REPLACE_TEXTUALLY ~Tendência restrita a [^
+@]*~ ~%tendencia%~
+      END
+      REPLACE_TEXTUALLY ~Desvantagens:[
+ ]*@@FIM@@~ ~Desvantagens:
+- Nenhuma além das que todo paladino tem.~
+      REPLACE_TEXTUALLY ~@@FIM@@~ ~~
+      PATCH_IF NOT ~%mais%~ STRING_EQUAL ~~ BEGIN
+        COUNT_REGEXP_INSTANCES CASE_SENSITIVE ~Vantagens:~ vezes
+        PATCH_IF vezes = 1 BEGIN
+          REPLACE_TEXTUALLY CASE_SENSITIVE ~Vantagens:~ ~Vantagens:
+%mais%~
+        END ELSE BEGIN
+          PATCH_WARN ~a descrição %ref% de %kit% não tem a lista de vantagens~
+        END
+      END
+    END
+    STRING_SET_EVALUATE ref ~%depois%~
+  END
+END

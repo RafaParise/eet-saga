@@ -1,0 +1,11 @@
+// cursor_iwd2.tph - P106: os 24 cursores do IWD2 (solto e apertado) no lugar dos do BG2. O motor lê o nome CURSORS; desinstalar devolve os de antes.
+// Antes de instalar: python3 cursor_iwd2.py PASTA_DO_MOD/cursor   (arte comprada: fora do git)
+ACTION_IF !FILE_EXISTS ~%MOD_FOLDER%/cursor/CURSORS.BAM~ BEGIN
+  FAIL ~cursor_iwd2: rode antes o cursor_iwd2.py; falta %MOD_FOLDER%/cursor/CURSORS.BAM~
+END
+ACTION_IF !FILE_EXISTS ~%MOD_FOLDER%/cursor/BOX8.PVRZ~ BEGIN
+  FAIL ~cursor_iwd2: rode antes o cursor_iwd2.py; falta %MOD_FOLDER%/cursor/BOX8.PVRZ~
+END
+COPY ~%MOD_FOLDER%/cursor/CURSORS.BAM~ ~override~
+// a moldura da dica (o texto que abre ao parar o mouse): o pergaminho do BG2 vira a pedra e o filete do IWD2
+COPY ~%MOD_FOLDER%/cursor/BOX8.PVRZ~ ~override~

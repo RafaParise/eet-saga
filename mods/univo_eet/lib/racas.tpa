@@ -1,0 +1,15 @@
+// P70: nenhuma raca proibida em nenhuma classe, como na 5a edicao. O CDTweaks (2360, 2380, 2357, 2371) ja libera quase tudo; sobra o gnomo mago,
+// que so podia ser ilusionista. Conferir com ferramentas/conferir_racas.py.
+COPY_EXISTING ~clsrcreq.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 0; l < linhas; ++l) BEGIN
+    FOR (c = 1; c < colunas; ++c) BEGIN
+      READ_2DA_ENTRY l c colunas v
+      PATCH_IF ~%v%~ STRING_EQUAL ~0~ BEGIN SET_2DA_ENTRY l c colunas 1 END
+    END
+  END
+BUT_ONLY
+
+// a lista de escolas do humano, inclusive o mago sem escola
+COPY_EXISTING ~k_m_h.2da~ ~override/k_m_g.2da~

@@ -1,0 +1,1758 @@
+// Gerado por ferramentas/gerar_unicos.py; nao editar a mao. Unico repetido que a equipe ja tem sai das lojas.
+
+IF // O Presente Perdido
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_amul01","GLOBAL",0)
+  PartyHasItem("amul01")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpxith03","amul01",1)
+    RemoveStoreItem("ohbimim","amul01",1)
+    RemoveStoreItem("sto0706","amul01",1)
+    RemoveStoreItem("sto4906","amul01",1)
+    RemoveStoreItem("trcar04","amul01",1)
+    SetGlobal("uv_ja_amul01","GLOBAL",1)
+    Continue()
+END
+
+IF // Colar de Prata
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_amul09","GLOBAL",0)
+  PartyHasItem("amul09")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("kugerth","amul09",1)
+    RemoveStoreItem("tiernon","amul09",1)
+    SetGlobal("uv_ja_amul09","GLOBAL",1)
+    Continue()
+END
+
+IF // Colar de Ouro
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_amul10","GLOBAL",0)
+  PartyHasItem("amul10")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdhorst","amul10",1)
+    RemoveStoreItem("bernard","amul10",1)
+    RemoveStoreItem("bernard2","amul10",1)
+    RemoveStoreItem("crobar01","amul10",1)
+    RemoveStoreItem("ppinn01","amul10",1)
+    RemoveStoreItem("sevbar01","amul10",1)
+    RemoveStoreItem("uddrow22","amul10",1)
+    RemoveStoreItem("uddrow23","amul10",1)
+    RemoveStoreItem("udsvir04","amul10",1)
+    RemoveStoreItem("uhmer01","amul10",1)
+    RemoveStoreItem("uhmer02","amul10",1)
+    SetGlobal("uv_ja_amul10","GLOBAL",1)
+    Continue()
+END
+
+IF // Colar de Pérolas
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_amul11","GLOBAL",0)
+  PartyHasItem("amul11")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdhorst","amul11",1)
+    RemoveStoreItem("tiernon","amul11",1)
+    SetGlobal("uv_ja_amul11","GLOBAL",1)
+    Continue()
+END
+
+IF // Amuleto de Heliotrópio
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_amul13","GLOBAL",0)
+  PartyHasItem("amul13")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bernard","amul13",1)
+    RemoveStoreItem("bernard2","amul13",1)
+    RemoveStoreItem("crobar01","amul13",1)
+    RemoveStoreItem("ppinn01","amul13",1)
+    RemoveStoreItem("sevbar01","amul13",1)
+    RemoveStoreItem("uddrow22","amul13",1)
+    RemoveStoreItem("udsvir04","amul13",1)
+    RemoveStoreItem("uhmer02","amul13",1)
+    SetGlobal("uv_ja_amul13","GLOBAL",1)
+    Continue()
+END
+
+IF // O Protetor
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_amul14","GLOBAL",0)
+  PartyHasItem("amul14")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("amsmug01","amul14",1)
+    RemoveStoreItem("amsmug02","amul14",1)
+    RemoveStoreItem("arled","amul14",1)
+    RemoveStoreItem("bpxith01","amul14",1)
+    RemoveStoreItem("bpxith02","amul14",1)
+    RemoveStoreItem("bpxith03","amul14",1)
+    RemoveStoreItem("inn3351","amul14",1)
+    RemoveStoreItem("ohbimim","amul14",1)
+    RemoveStoreItem("ohnimim","amul14",1)
+    RemoveStoreItem("ribald","amul14",1)
+    RemoveStoreItem("sto0706","amul14",1)
+    RemoveStoreItem("sto4906","amul14",1)
+    RemoveStoreItem("trgeni01","amul14",1)
+    SetGlobal("uv_ja_amul14","GLOBAL",1)
+    Continue()
+END
+
+IF // Amuleto Escudo
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_amul15","GLOBAL",0)
+  PartyHasItem("amul15")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11elytha","amul15",1)
+    RemoveStoreItem("41zack1","amul15",1)
+    RemoveStoreItem("41zack2","amul15",1)
+    RemoveStoreItem("41zack3","amul15",1)
+    RemoveStoreItem("bpxith01","amul15",1)
+    RemoveStoreItem("bpxith02","amul15",1)
+    RemoveStoreItem("bpxith03","amul15",1)
+    RemoveStoreItem("ohbimim","amul15",1)
+    RemoveStoreItem("sto0706","amul15",1)
+    RemoveStoreItem("sto4906","amul15",1)
+    SetGlobal("uv_ja_amul15","GLOBAL",1)
+    Continue()
+END
+
+IF // Última Flecha de Rhyte +2
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ax1h06","GLOBAL",0)
+  PartyHasItem("ax1h06")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","ax1h06",1)
+    RemoveStoreItem("bdjegg01","ax1h06",1)
+    SetGlobal("uv_ja_ax1h06","GLOBAL",1)
+    Continue()
+END
+
+IF // K'logarath
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ax1h16","GLOBAL",0)
+  PartyHasItem("ax1h16")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("amsmug02","ax1h16",1)
+    SetGlobal("uv_ja_ax1h16","GLOBAL",1)
+    Continue()
+END
+
+IF // Amuleto de Proteção +1
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdamul24","GLOBAL",0)
+  PartyHasItem("bdamul24")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11elytha","zamul14z",1)
+    RemoveStoreItem("53myrvek","zamul14z",1)
+    RemoveStoreItem("bdbeleg4","bdamul24",1)
+    RemoveStoreItem("bdkazzre","bdamul24",1)
+    RemoveStoreItem("bdwaizah","bdamul24",1)
+    SetGlobal("uv_ja_bdamul24","GLOBAL",1)
+    Continue()
+END
+
+IF // Amuleto de Proteção +1
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_zamul14z","GLOBAL",0)
+  PartyHasItem("zamul14z")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11elytha","zamul14z",1)
+    RemoveStoreItem("53myrvek","zamul14z",1)
+    RemoveStoreItem("bdbeleg4","bdamul24",1)
+    RemoveStoreItem("bdkazzre","bdamul24",1)
+    RemoveStoreItem("bdwaizah","bdamul24",1)
+    SetGlobal("uv_ja_zamul14z","GLOBAL",1)
+    Continue()
+END
+
+IF // Trevo
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdbelt01","GLOBAL",0)
+  PartyHasItem("bdbelt01")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdnazram","bdbelt01",1)
+    SetGlobal("uv_ja_bdbelt01","GLOBAL",1)
+    Continue()
+END
+
+IF // Cinto da Lâmina Hábil
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdbelt02","GLOBAL",0)
+  PartyHasItem("bdbelt02")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdwaizah","bdbelt02",1)
+    SetGlobal("uv_ja_bdbelt02","GLOBAL",1)
+    Continue()
+END
+
+IF // Cinto do Embotamento
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdbelt13","GLOBAL",0)
+  PartyHasItem("bdbelt13")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdpolvi","bdbelt13",1)
+    SetGlobal("uv_ja_bdbelt13","GLOBAL",1)
+    Continue()
+END
+
+IF // Golpe-duro
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdblun07","GLOBAL",0)
+  PartyHasItem("bdblun07")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdwaizah","bdblun07",1)
+    SetGlobal("uv_ja_bdblun07","GLOBAL",1)
+    Continue()
+END
+
+IF // Botas da Velocidade
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdboot05","GLOBAL",0)
+  PartyHasItem("bdboot05")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","zboot01z",1)
+    SetGlobal("uv_ja_bdboot05","GLOBAL",1)
+    Continue()
+END
+
+IF // Botas da Velocidade
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_zboot01z","GLOBAL",0)
+  PartyHasItem("zboot01z")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","zboot01z",1)
+    SetGlobal("uv_ja_zboot01z","GLOBAL",1)
+    Continue()
+END
+
+IF // As Patas do Guepardo
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_boot01","GLOBAL",0)
+  PartyHasItem("boot01")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","boot01",1)
+    RemoveStoreItem("bpelan02","boot01",1)
+    RemoveStoreItem("bpelan03","boot01",1)
+    RemoveStoreItem("sarbar01","boot01",1)
+    SetGlobal("uv_ja_boot01","GLOBAL",1)
+    Continue()
+END
+
+IF // Manoplas da Habilidade em Armas
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdbrac09","GLOBAL",0)
+  PartyHasItem("bdbrac09")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdkazzre","bdbrac09",1)
+    SetGlobal("uv_ja_bdbrac09","GLOBAL",1)
+    Continue()
+END
+
+IF // Braçais da Defesa CA 6
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdbrac13","GLOBAL",0)
+  PartyHasItem("bdbrac13")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdbeleg4","bdbrac13",1)
+    RemoveStoreItem("bdkazzre","bdbrac13",1)
+    RemoveStoreItem("bdwaizah","bdbrac13",1)
+    SetGlobal("uv_ja_bdbrac13","GLOBAL",1)
+    Continue()
+END
+
+IF // Braçais da Defesa CA 5
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdbrac14","GLOBAL",0)
+  PartyHasItem("bdbrac14")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdkazzre","bdbrac14",1)
+    RemoveStoreItem("bdnazram","bdbrac14",1)
+    SetGlobal("uv_ja_bdbrac14","GLOBAL",1)
+    Continue()
+END
+
+IF // Elmo
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdhelm03","GLOBAL",0)
+  PartyHasItem("bdhelm03")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdbeleg2","bdhelm08",1)
+    SetGlobal("uv_ja_bdhelm03","GLOBAL",1)
+    Continue()
+END
+
+IF // Elmo
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdhelm08","GLOBAL",0)
+  PartyHasItem("bdhelm08")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdbeleg2","bdhelm08",1)
+    SetGlobal("uv_ja_bdhelm08","GLOBAL",1)
+    Continue()
+END
+
+IF // Bandana do Foco
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdhelm15","GLOBAL",0)
+  PartyHasItem("bdhelm15")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdwaizah","bdhelm15",1)
+    SetGlobal("uv_ja_bdhelm15","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje de Raconteur
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdleat03","GLOBAL",0)
+  PartyHasItem("bdleat03")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdwaizah","bdleat03",1)
+    SetGlobal("uv_ja_bdleat03","GLOBAL",1)
+    Continue()
+END
+
+IF // O Abraço da Noite
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdleat07","GLOBAL",0)
+  PartyHasItem("bdleat07")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdwaizah","bdleat07",1)
+    SetGlobal("uv_ja_bdleat07","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel da Ação Livre
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdring09","GLOBAL",0)
+  PartyHasItem("bdring09")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdnazram","bdring09",1)
+    SetGlobal("uv_ja_bdring09","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Resistência ao Fogo
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdring12","GLOBAL",0)
+  PartyHasItem("bdring12")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","zring02z",1)
+    SetGlobal("uv_ja_bdring12","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Resistência ao Fogo
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_zring02z","GLOBAL",0)
+  PartyHasItem("zring02z")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","zring02z",1)
+    SetGlobal("uv_ja_zring02z","GLOBAL",1)
+    Continue()
+END
+
+IF // Broquel do Punho
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_bdshld01","GLOBAL",0)
+  PartyHasItem("bdshld01")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdbeleg2","bdshld01",1)
+    SetGlobal("uv_ja_bdshld01","GLOBAL",1)
+    Continue()
+END
+
+IF // Cinturão Dourado de Urnst
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_belt02","GLOBAL",0)
+  PartyHasItem("belt02")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpelan01","belt02",1)
+    RemoveStoreItem("bpelan02","belt02",1)
+    RemoveStoreItem("bpelan03","belt02",1)
+    RemoveStoreItem("hobart","belt02",1)
+    RemoveStoreItem("ohbimim","belt02",1)
+    RemoveStoreItem("ohnimim","belt02",1)
+    SetGlobal("uv_ja_belt02","GLOBAL",1)
+    Continue()
+END
+
+IF // Destruidor das Colinas
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_belt03","GLOBAL",0)
+  PartyHasItem("belt03")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60iselor","belt03",1)
+    RemoveStoreItem("60nathan","belt03",1)
+    RemoveStoreItem("bpelan01","belt03",1)
+    RemoveStoreItem("bpelan02","belt03",1)
+    RemoveStoreItem("bpelan03","belt03",1)
+    RemoveStoreItem("ohbimim","belt03",1)
+    RemoveStoreItem("ohnimim","belt03",1)
+    RemoveStoreItem("ppumb01","belt03",1)
+    RemoveStoreItem("sto1117","belt03",1)
+    RemoveStoreItem("sto4907","belt03",1)
+    RemoveStoreItem("temtalos","belt03",1)
+    SetGlobal("uv_ja_belt03","GLOBAL",1)
+    Continue()
+END
+
+IF // Perdição dos Elfos
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_belt04","GLOBAL",0)
+  PartyHasItem("belt04")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("00bashs1","belt04",1)
+    RemoveStoreItem("60sheemi","belt04",1)
+    RemoveStoreItem("bpelan01","belt04",1)
+    RemoveStoreItem("bpelan02","belt04",1)
+    RemoveStoreItem("bpelan03","belt04",1)
+    RemoveStoreItem("ohbimim","belt04",1)
+    RemoveStoreItem("ohnimim","belt04",1)
+    SetGlobal("uv_ja_belt04","GLOBAL",1)
+    Continue()
+END
+
+IF // Cinturão de Força de Gigante da Colina
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_belt06","GLOBAL",0)
+  PartyHasItem("belt06")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpelan02","belt06",1)
+    RemoveStoreItem("ribald","belt06",1)
+    SetGlobal("uv_ja_belt06","GLOBAL",1)
+    Continue()
+END
+
+IF // Cinturão de Beatificação
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0belt05","GLOBAL",0)
+  PartyHasItem("z0belt05")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11elytha","z0belt05",1)
+    SetGlobal("uv_ja_z0belt05","GLOBAL",1)
+    Continue()
+END
+
+IF // Cinturão de Gond
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_beltgon","GLOBAL",0)
+  PartyHasItem("beltgon")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("kuork1","beltgon",1)
+    SetGlobal("uv_ja_beltgon","GLOBAL",1)
+    Continue()
+END
+
+IF // Cinturão de Gond
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_cdgond","GLOBAL",0)
+  PartyHasItem("cdgond")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("kuork1","beltgon",1)
+    SetGlobal("uv_ja_cdgond","GLOBAL",1)
+    Continue()
+END
+
+IF // A Dorminhoca
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_blun16","GLOBAL",0)
+  PartyHasItem("blun16")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohbsdwm","blun16",1)
+    RemoveStoreItem("ribald","blun16",1)
+    SetGlobal("uv_ja_blun16","GLOBAL",1)
+    Continue()
+END
+
+IF // Clava de Osso
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_blun23","GLOBAL",0)
+  PartyHasItem("blun23")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohbsdwm","blun23",1)
+    RemoveStoreItem("ribald","blun23",1)
+    SetGlobal("uv_ja_blun23","GLOBAL",1)
+    Continue()
+END
+
+IF // Sussurros Calçados
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_boot02","GLOBAL",0)
+  PartyHasItem("boot02")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("40bdawn","boot02",1)
+    RemoveStoreItem("63riki","boot02",1)
+    RemoveStoreItem("bdwaizah","boot02",1)
+    RemoveStoreItem("ohbimim","boot02",1)
+    SetGlobal("uv_ja_boot02","GLOBAL",1)
+    Continue()
+END
+
+IF // Sussurros Calçados
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_boot02zh","GLOBAL",0)
+  PartyHasItem("boot02zh")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("40bdawn","boot02",1)
+    RemoveStoreItem("63riki","boot02",1)
+    RemoveStoreItem("bdwaizah","boot02",1)
+    RemoveStoreItem("ohbimim","boot02",1)
+    SetGlobal("uv_ja_boot02zh","GLOBAL",1)
+    Continue()
+END
+
+IF // Sentidos do Gato
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_boot04","GLOBAL",0)
+  PartyHasItem("boot04")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("00bashs1","boot04",1)
+    RemoveStoreItem("41zack1","boot04",1)
+    RemoveStoreItem("41zack2","boot04",1)
+    RemoveStoreItem("41zack3","boot04",1)
+    RemoveStoreItem("bpelan01","boot04",1)
+    RemoveStoreItem("bpelan02","boot04",1)
+    RemoveStoreItem("bpelan03","boot04",1)
+    RemoveStoreItem("ohbimim","boot04",1)
+    SetGlobal("uv_ja_boot04","GLOBAL",1)
+    Continue()
+END
+
+IF // Botas do Gárgula
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_boot12","GLOBAL",0)
+  PartyHasItem("boot12")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("amsmug02","boot12",1)
+    RemoveStoreItem("bpelan03","boot12",1)
+    SetGlobal("uv_ja_boot12","GLOBAL",1)
+    Continue()
+END
+
+IF // Braçais da Morte
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_brac03","GLOBAL",0)
+  PartyHasItem("brac03")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpelan03","brac03",1)
+    RemoveStoreItem("gorch","brac03",1)
+    RemoveStoreItem("ohbimim","brac03",1)
+    RemoveStoreItem("ohnimim","brac03",1)
+    SetGlobal("uv_ja_brac03","GLOBAL",1)
+    Continue()
+END
+
+IF // O Protetor do Vale
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_brac04","GLOBAL",0)
+  PartyHasItem("brac04")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("50tahvo","brac04",1)
+    RemoveStoreItem("bpelan01","brac04",1)
+    RemoveStoreItem("bpelan02","brac04",1)
+    RemoveStoreItem("bpelan03","brac04",1)
+    RemoveStoreItem("ohbimim","brac04",1)
+    SetGlobal("uv_ja_brac04","GLOBAL",1)
+    Continue()
+END
+
+IF // O segundo Braço na Espada de Xarrnous
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_brac09","GLOBAL",0)
+  PartyHasItem("brac09")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpelan02","brac09",1)
+    RemoveStoreItem("bpelan03","brac09",1)
+    RemoveStoreItem("ohbimim","brac09",1)
+    RemoveStoreItem("ohnimim","brac09",1)
+    SetGlobal("uv_ja_brac09","GLOBAL",1)
+    Continue()
+END
+
+IF // Manoplas de Esmagamento
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_brac19","GLOBAL",0)
+  PartyHasItem("brac19")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpelan02","brac19",1)
+    RemoveStoreItem("bpelan03","brac19",1)
+    RemoveStoreItem("highhedg","brac19",1)
+    SetGlobal("uv_ja_brac19","GLOBAL",1)
+    Continue()
+END
+
+IF // Braçais da Pérola Gélida
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_braceip","GLOBAL",0)
+  PartyHasItem("braceip")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("hobart","braceip",1)
+    SetGlobal("uv_ja_braceip","GLOBAL",1)
+    Continue()
+END
+
+IF // A Espada de Myrloch Vale +3
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_cdmyr","GLOBAL",0)
+  PartyHasItem("cdmyr")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("kusmith","myrloch",1)
+    SetGlobal("uv_ja_cdmyr","GLOBAL",1)
+    Continue()
+END
+
+IF // A Espada de Myrloch Vale +3
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_myrloch","GLOBAL",0)
+  PartyHasItem("myrloch")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("kusmith","myrloch",1)
+    SetGlobal("uv_ja_myrloch","GLOBAL",1)
+    Continue()
+END
+
+IF // Mistério dos Mortos +3
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_cdmyst","GLOBAL",0)
+  PartyHasItem("cdmyst")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ldd_nym","mystery",1)
+    SetGlobal("uv_ja_cdmyst","GLOBAL",1)
+    Continue()
+END
+
+IF // Mistério dos Mortos +3
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_mystery","GLOBAL",0)
+  PartyHasItem("mystery")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ldd_nym","mystery",1)
+    SetGlobal("uv_ja_mystery","GLOBAL",1)
+    Continue()
+END
+
+IF // Malha Malévola +2
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_chainbm","GLOBAL",0)
+  PartyHasItem("chainbm")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("w#oswald","chainbm",1)
+    SetGlobal("uv_ja_chainbm","GLOBAL",1)
+    Continue()
+END
+
+IF // Capa de Deslocamento
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck03","GLOBAL",0)
+  PartyHasItem("clck03")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("00bashs1","clck03",1)
+    RemoveStoreItem("60sheemi","clck03",1)
+    RemoveStoreItem("63riki","clck03",1)
+    RemoveStoreItem("bpelan02","clck03",1)
+    RemoveStoreItem("bpelan03","clck03",1)
+    RemoveStoreItem("ohbimim","clck03",1)
+    RemoveStoreItem("trmer02","clck03",1)
+    RemoveStoreItem("ulgoth","clck03",1)
+    SetGlobal("uv_ja_clck03","GLOBAL",1)
+    Continue()
+END
+
+IF // Sussurros do Silêncio
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck06","GLOBAL",0)
+  PartyHasItem("clck06")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("63riki","clck06",1)
+    SetGlobal("uv_ja_clck06","GLOBAL",1)
+    Continue()
+END
+
+IF // Capa da Ninfa
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck07","GLOBAL",0)
+  PartyHasItem("clck07")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("gorch","clck07",1)
+    RemoveStoreItem("ohbimim","clck07",1)
+    SetGlobal("uv_ja_clck07","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje de Magos de Resistência ao Frio
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck09","GLOBAL",0)
+  PartyHasItem("clck09")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck09",1)
+    RemoveStoreItem("25spell2","clck09",1)
+    RemoveStoreItem("bdbeleg4","clck09",1)
+    RemoveStoreItem("bdkazzre","clck09",1)
+    RemoveStoreItem("bpelan02","clck09",1)
+    RemoveStoreItem("bpelan03","clck09",1)
+    RemoveStoreItem("jayes","clck09",1)
+    RemoveStoreItem("ohbimim","clck09",1)
+    RemoveStoreItem("ohnimim","clck09",1)
+    RemoveStoreItem("tiernon","clck09",1)
+    SetGlobal("uv_ja_clck09","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje de Magos de Resistência ao Fogo
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck10","GLOBAL",0)
+  PartyHasItem("clck10")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck10",1)
+    RemoveStoreItem("25spell2","clck10",1)
+    RemoveStoreItem("bdbeleg4","clck10",1)
+    RemoveStoreItem("bdkazzre","clck10",1)
+    RemoveStoreItem("bpelan02","clck10",1)
+    RemoveStoreItem("bpelan03","clck10",1)
+    RemoveStoreItem("ohbimim","clck10",1)
+    RemoveStoreItem("ohnimim","clck10",1)
+    SetGlobal("uv_ja_clck10","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje de Magos de Resistência à Eletricidade
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck11","GLOBAL",0)
+  PartyHasItem("clck11")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck11",1)
+    RemoveStoreItem("25spell2","clck11",1)
+    RemoveStoreItem("bdbeleg4","clck11",1)
+    RemoveStoreItem("bdkazzre","clck11",1)
+    RemoveStoreItem("bpelan02","clck11",1)
+    RemoveStoreItem("bpelan03","clck11",1)
+    RemoveStoreItem("ohbimim","clck11",1)
+    RemoveStoreItem("ohnimim","clck11",1)
+    SetGlobal("uv_ja_clck11","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Patife
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck12","GLOBAL",0)
+  PartyHasItem("clck12")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck12",1)
+    RemoveStoreItem("25spell2","clck12",1)
+    RemoveStoreItem("bdbeleg4","clck12",1)
+    RemoveStoreItem("bdkazzre","clck12",1)
+    RemoveStoreItem("bpelan01","clck12",1)
+    RemoveStoreItem("bpelan02","clck12",1)
+    RemoveStoreItem("bpelan03","clck12",1)
+    RemoveStoreItem("ohbimim","clck12",1)
+    RemoveStoreItem("ohngduke","clck12",1)
+    RemoveStoreItem("ohnimim","clck12",1)
+    RemoveStoreItem("ribald","clck12",1)
+    SetGlobal("uv_ja_clck12","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Viajante
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck13","GLOBAL",0)
+  PartyHasItem("clck13")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11elytha","clck13",1)
+    RemoveStoreItem("25spell","clck13",1)
+    RemoveStoreItem("25spell2","clck13",1)
+    RemoveStoreItem("50nym2","clck13",1)
+    RemoveStoreItem("amsmug01","clck13",1)
+    RemoveStoreItem("amsmug02","clck13",1)
+    RemoveStoreItem("arled","clck13",1)
+    RemoveStoreItem("bdbeleg4","clck13",1)
+    RemoveStoreItem("bdherod","clck13",1)
+    RemoveStoreItem("bdkazzre","clck13",1)
+    RemoveStoreItem("bpelan01","clck13",1)
+    RemoveStoreItem("bpelan02","clck13",1)
+    RemoveStoreItem("bpelan03","clck13",1)
+    RemoveStoreItem("ohbimim","clck13",1)
+    RemoveStoreItem("ohngduke","clck13",1)
+    RemoveStoreItem("ohnimim","clck13",1)
+    RemoveStoreItem("tiernon","clck13",1)
+    SetGlobal("uv_ja_clck13","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Aventureiro
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck14","GLOBAL",0)
+  PartyHasItem("clck14")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck14",1)
+    RemoveStoreItem("25spell2","clck14",1)
+    RemoveStoreItem("60sheemi","clck14",1)
+    RemoveStoreItem("bdbeleg4","clck14",1)
+    RemoveStoreItem("bdkazzre","clck14",1)
+    RemoveStoreItem("bpelan01","clck14",1)
+    RemoveStoreItem("bpelan02","clck14",1)
+    RemoveStoreItem("bpelan03","clck14",1)
+    RemoveStoreItem("ohbimim","clck14",1)
+    RemoveStoreItem("ohngduke","clck14",1)
+    RemoveStoreItem("ohnimim","clck14",1)
+    RemoveStoreItem("trgeni01","clck14",1)
+    SetGlobal("uv_ja_clck14","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Aventureiro
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_rgclc14a","GLOBAL",0)
+  PartyHasItem("rgclc14a")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck14",1)
+    RemoveStoreItem("25spell2","clck14",1)
+    RemoveStoreItem("60sheemi","clck14",1)
+    RemoveStoreItem("bdbeleg4","clck14",1)
+    RemoveStoreItem("bdkazzre","clck14",1)
+    RemoveStoreItem("bpelan01","clck14",1)
+    RemoveStoreItem("bpelan02","clck14",1)
+    RemoveStoreItem("bpelan03","clck14",1)
+    RemoveStoreItem("ohbimim","clck14",1)
+    RemoveStoreItem("ohngduke","clck14",1)
+    RemoveStoreItem("ohnimim","clck14",1)
+    RemoveStoreItem("trgeni01","clck14",1)
+    SetGlobal("uv_ja_rgclc14a","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Arquimago Bom
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck15","GLOBAL",0)
+  PartyHasItem("clck15")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck15",1)
+    RemoveStoreItem("25spell2","clck15",1)
+    RemoveStoreItem("bpelan03","clck15",1)
+    RemoveStoreItem("highhedg","clck15",1)
+    RemoveStoreItem("trmer04","clck15",1)
+    SetGlobal("uv_ja_clck15","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Arquimago Bom
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_rgclc15a","GLOBAL",0)
+  PartyHasItem("rgclc15a")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck15",1)
+    RemoveStoreItem("25spell2","clck15",1)
+    RemoveStoreItem("bpelan03","clck15",1)
+    RemoveStoreItem("highhedg","clck15",1)
+    RemoveStoreItem("trmer04","clck15",1)
+    SetGlobal("uv_ja_rgclc15a","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Arquimago Neutro
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck16","GLOBAL",0)
+  PartyHasItem("clck16")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck16",1)
+    RemoveStoreItem("25spell2","clck16",1)
+    RemoveStoreItem("bpelan03","clck16",1)
+    RemoveStoreItem("highhedg","clck16",1)
+    RemoveStoreItem("ohngduke","clck16",1)
+    RemoveStoreItem("ribald2","clck16",1)
+    SetGlobal("uv_ja_clck16","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Arquimago Neutro
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_rgclc16a","GLOBAL",0)
+  PartyHasItem("rgclc16a")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck16",1)
+    RemoveStoreItem("25spell2","clck16",1)
+    RemoveStoreItem("bpelan03","clck16",1)
+    RemoveStoreItem("highhedg","clck16",1)
+    RemoveStoreItem("ohngduke","clck16",1)
+    RemoveStoreItem("ribald2","clck16",1)
+    SetGlobal("uv_ja_rgclc16a","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Arquimago Mau
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck17","GLOBAL",0)
+  PartyHasItem("clck17")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck17",1)
+    RemoveStoreItem("25spell2","clck17",1)
+    RemoveStoreItem("bpelan03","clck17",1)
+    RemoveStoreItem("uddrow23","clck17",1)
+    SetGlobal("uv_ja_clck17","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Arquimago Mau
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_rgclc17a","GLOBAL",0)
+  PartyHasItem("rgclc17a")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck17",1)
+    RemoveStoreItem("25spell2","clck17",1)
+    RemoveStoreItem("bpelan03","clck17",1)
+    RemoveStoreItem("uddrow23","clck17",1)
+    SetGlobal("uv_ja_rgclc17a","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje do Arquimago Mau
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_rgclc17b","GLOBAL",0)
+  PartyHasItem("rgclc17b")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","clck17",1)
+    RemoveStoreItem("25spell2","clck17",1)
+    RemoveStoreItem("bpelan03","clck17",1)
+    RemoveStoreItem("uddrow23","clck17",1)
+    SetGlobal("uv_ja_rgclc17b","GLOBAL",1)
+    Continue()
+END
+
+IF // Capa da Bravura
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_clck30","GLOBAL",0)
+  PartyHasItem("clck30")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpelan02","clck30",1)
+    RemoveStoreItem("bpelan03","clck30",1)
+    RemoveStoreItem("highhedg","clck30",1)
+    SetGlobal("uv_ja_clck30","GLOBAL",1)
+    Continue()
+END
+
+IF // Adaga de Arremesso Envenenada
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_dagg16","GLOBAL",0)
+  PartyHasItem("dagg16")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("arled","dagg16",1)
+    RemoveStoreItem("bdwaizah","dagg16",1)
+    RemoveStoreItem("bmthief","dagg16",1)
+    RemoveStoreItem("shop03","dagg16",1)
+    RemoveStoreItem("shthstor","dagg16",1)
+    RemoveStoreItem("slshop02","dagg16",1)
+    SetGlobal("uv_ja_dagg16","GLOBAL",1)
+    Continue()
+END
+
+IF // Escama de Dragão Negro
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_dragarm","GLOBAL",0)
+  PartyHasItem("dragarm")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("50tahvo","dragarm",1)
+    SetGlobal("uv_ja_dragarm","GLOBAL",1)
+    Continue()
+END
+
+IF // Elmo de Proteção contra Encantamento
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_helm06","GLOBAL",0)
+  PartyHasItem("helm06")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("inn3351","helm06",1)
+    RemoveStoreItem("kpchap01","helm06",1)
+    RemoveStoreItem("ohbhuegr","helm06",1)
+    RemoveStoreItem("ohnhuegr","helm06",1)
+    RemoveStoreItem("temlath","helm06",1)
+    SetGlobal("uv_ja_helm06","GLOBAL",1)
+    Continue()
+END
+
+IF // Atração de Projéteis
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_leat06","GLOBAL",0)
+  PartyHasItem("leat06")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("stocheap","leat06",1)
+    SetGlobal("uv_ja_leat06","GLOBAL",1)
+    Continue()
+END
+
+IF // Armadura de Couro Cravejado de Telbar
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_leat07_","GLOBAL",0)
+  PartyHasItem("leat07_")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpbren03","leat07_",1)
+    RemoveStoreItem("taeru3","leat07_",1)
+    SetGlobal("uv_ja_leat07_","GLOBAL",1)
+    Continue()
+END
+
+IF // Armadura das Sombras
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_leat08","GLOBAL",0)
+  PartyHasItem("leat08")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohbhuegr","leat08",1)
+    RemoveStoreItem("taerum","leat08",1)
+    SetGlobal("uv_ja_leat08","GLOBAL",1)
+    Continue()
+END
+
+IF // Lira da Progressão
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_lyre","GLOBAL",0)
+  PartyHasItem("lyre")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("53kadres","lyre",1)
+    RemoveStoreItem("kugerth","lyre",1)
+    SetGlobal("uv_ja_lyre","GLOBAL",1)
+    Continue()
+END
+
+IF // A Garra de Kazgaroth
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_misc72","GLOBAL",0)
+  PartyHasItem("misc72")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("highhedg","misc72",1)
+    SetGlobal("uv_ja_misc72","GLOBAL",1)
+    Continue()
+END
+
+IF // A Defesa Prática
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_plat08","GLOBAL",0)
+  PartyHasItem("plat08")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("trmer02","plat08",1)
+    SetGlobal("uv_ja_plat08","GLOBAL",1)
+    Continue()
+END
+
+IF // Armadura de Enkidu
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_plat21","GLOBAL",0)
+  PartyHasItem("plat21")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("amsmug02","plat21",1)
+    SetGlobal("uv_ja_plat21","GLOBAL",1)
+    Continue()
+END
+
+IF // Passaporte de Batalista
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring02","GLOBAL",0)
+  PartyHasItem("ring02")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("25spell","ring02",1)
+    RemoveStoreItem("25spell2","ring02",1)
+    RemoveStoreItem("bpxith01","ring02",1)
+    RemoveStoreItem("bpxith02","ring02",1)
+    RemoveStoreItem("bpxith03","ring02",1)
+    RemoveStoreItem("ohbimim","ring02",1)
+    SetGlobal("uv_ja_ring02","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel do Druida
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring03","GLOBAL",0)
+  PartyHasItem("ring03")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11elytha","ring03",1)
+    RemoveStoreItem("50nym2","ring03",1)
+    RemoveStoreItem("60iselor","ring03",1)
+    RemoveStoreItem("60nathan","ring03",1)
+    RemoveStoreItem("amcler02","ring03",1)
+    RemoveStoreItem("doghma","ring03",1)
+    RemoveStoreItem("govwau01","ring03",1)
+    RemoveStoreItem("ohbimim","ring03",1)
+    RemoveStoreItem("ohnimim","ring03",1)
+    RemoveStoreItem("ribald","ring03",1)
+    RemoveStoreItem("sartem01","ring03",1)
+    RemoveStoreItem("temple","ring03",1)
+    RemoveStoreItem("temsup","ring03",1)
+    SetGlobal("uv_ja_ring03","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel do Ladrão da Areia
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring05","GLOBAL",0)
+  PartyHasItem("ring05")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpxith02","ring05",1)
+    RemoveStoreItem("bpxith03","ring05",1)
+    RemoveStoreItem("ohbimim","ring05",1)
+    RemoveStoreItem("ohnimim","ring05",1)
+    RemoveStoreItem("ulgoth","ring05",1)
+    SetGlobal("uv_ja_ring05","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel dos Príncipes
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring06","GLOBAL",0)
+  PartyHasItem("ring06")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpxith01","ring06",1)
+    RemoveStoreItem("bpxith02","ring06",1)
+    RemoveStoreItem("bpxith03","ring06",1)
+    RemoveStoreItem("gorch","ring06",1)
+    RemoveStoreItem("ohbimim","ring06",1)
+    RemoveStoreItem("ohnimim","ring06",1)
+    RemoveStoreItem("ribald","ring06",1)
+    SetGlobal("uv_ja_ring06","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Ouro
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring10","GLOBAL",0)
+  PartyHasItem("ring10")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdhorst","ring10",1)
+    RemoveStoreItem("tiernon","ring10",1)
+    SetGlobal("uv_ja_ring10","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Prata
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring11","GLOBAL",0)
+  PartyHasItem("ring11")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("kugerth","ring11",1)
+    SetGlobal("uv_ja_ring11","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Jade
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring13","GLOBAL",0)
+  PartyHasItem("ring13")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdhorst","ring13",1)
+    SetGlobal("uv_ja_ring13","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Heliotrópio
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring15","GLOBAL",0)
+  PartyHasItem("ring15")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdhorst","ring15",1)
+    SetGlobal("uv_ja_ring15","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Chamas Dançantes
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring17","GLOBAL",0)
+  PartyHasItem("ring17")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("tiernon","ring17",1)
+    SetGlobal("uv_ja_ring17","GLOBAL",1)
+    Continue()
+END
+
+IF // Muleta do Habitante da Superfície
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring21","GLOBAL",0)
+  PartyHasItem("ring21")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdherod","ring21",1)
+    RemoveStoreItem("ohbimim","ring21",1)
+    RemoveStoreItem("ohnimim","ring21",1)
+    RemoveStoreItem("sto0706","ring21",1)
+    RemoveStoreItem("sto4906","ring21",1)
+    SetGlobal("uv_ja_ring21","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Regeneração
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ring31","GLOBAL",0)
+  PartyHasItem("ring31")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpxith03","ring31",1)
+    RemoveStoreItem("ohbimim","ring31",1)
+    RemoveStoreItem("ohnimim","ring31",1)
+    SetGlobal("uv_ja_ring31","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Regeneração
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0ring97","GLOBAL",0)
+  PartyHasItem("z0ring97")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpxith03","ring31",1)
+    RemoveStoreItem("ohbimim","ring31",1)
+    RemoveStoreItem("ohnimim","ring31",1)
+    SetGlobal("uv_ja_z0ring97","GLOBAL",1)
+    Continue()
+END
+
+IF // Escudo de Pellan
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_shld19","GLOBAL",0)
+  PartyHasItem("shld19")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","shld19",1)
+    RemoveStoreItem("bpgorc03","shld19a",1)
+    SetGlobal("uv_ja_shld19","GLOBAL",1)
+    Continue()
+END
+
+IF // Escudo de Pellan
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_shld19a","GLOBAL",0)
+  PartyHasItem("shld19a")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","shld19",1)
+    RemoveStoreItem("bpgorc03","shld19a",1)
+    SetGlobal("uv_ja_shld19a","GLOBAL",1)
+    Continue()
+END
+
+IF // Cajado de Golpe
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_staf05","GLOBAL",0)
+  PartyHasItem("staf05")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("kpchap01","staf05",1)
+    RemoveStoreItem("ohbsdwm","staf05",1)
+    RemoveStoreItem("ohngduke","staf05",1)
+    RemoveStoreItem("temlath","staf05",1)
+    RemoveStoreItem("trmer02","staf05",1)
+    SetGlobal("uv_ja_staf05","GLOBAL",1)
+    Continue()
+END
+
+IF // Cajado-maça +2
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_staf06","GLOBAL",0)
+  PartyHasItem("staf06")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdpolvi","staf06",1)
+    RemoveStoreItem("ohbsdwm","staf06",1)
+    RemoveStoreItem("ppumb01","staf06",1)
+    RemoveStoreItem("ribald","staf06",1)
+    RemoveStoreItem("temtalos","staf06",1)
+    SetGlobal("uv_ja_staf06","GLOBAL",1)
+    Continue()
+END
+
+IF // Cajado-lança +2
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_staf07","GLOBAL",0)
+  PartyHasItem("staf07")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bshop01","staf07",1)
+    RemoveStoreItem("ohbsdwm","staf07",1)
+    RemoveStoreItem("ohnsdwm","staf07",1)
+    RemoveStoreItem("trcar04","staf07",1)
+    SetGlobal("uv_ja_staf07","GLOBAL",1)
+    Continue()
+END
+
+IF // Cajado do Clérigo
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_staf19","GLOBAL",0)
+  PartyHasItem("staf19")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ppumb01","staf19",1)
+    RemoveStoreItem("sarbar01","staf19",1)
+    RemoveStoreItem("temtalos","staf19",1)
+    SetGlobal("uv_ja_staf19","GLOBAL",1)
+    Continue()
+END
+
+IF // A Espada Sibilante
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_sw1h09","GLOBAL",0)
+  PartyHasItem("sw1h09")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bernard5","sw1h09",1)
+    RemoveStoreItem("bernard6","sw1h09",1)
+    RemoveStoreItem("bpthar03","sw1h09_",1)
+    RemoveStoreItem("ohbsdwm","sw1h09",1)
+    RemoveStoreItem("ohnsdwm","sw1h09",1)
+    RemoveStoreItem("ribald3","sw1h09",1)
+    RemoveStoreItem("tiernon","sw1h09",1)
+    RemoveStoreItem("trmer04a","sw1h09",1)
+    RemoveStoreItem("type3","sw1h09",1)
+    SetGlobal("uv_ja_sw1h09","GLOBAL",1)
+    Continue()
+END
+
+IF // A Espada Sibilante
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_sw1h09_","GLOBAL",0)
+  PartyHasItem("sw1h09_")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bernard5","sw1h09",1)
+    RemoveStoreItem("bernard6","sw1h09",1)
+    RemoveStoreItem("bpthar03","sw1h09_",1)
+    RemoveStoreItem("ohbsdwm","sw1h09",1)
+    RemoveStoreItem("ohnsdwm","sw1h09",1)
+    RemoveStoreItem("ribald3","sw1h09",1)
+    RemoveStoreItem("tiernon","sw1h09",1)
+    RemoveStoreItem("trmer04a","sw1h09",1)
+    RemoveStoreItem("type3","sw1h09",1)
+    SetGlobal("uv_ja_sw1h09_","GLOBAL",1)
+    Continue()
+END
+
+IF // Cimitarra +3, Morte Gélida
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_sw1h15a","GLOBAL",0)
+  PartyHasItem("sw1h15a")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("tiernon","sw1h15a",1)
+    SetGlobal("uv_ja_sw1h15a","GLOBAL",1)
+    Continue()
+END
+
+IF // Espada de Balduran
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_sw1h18","GLOBAL",0)
+  PartyHasItem("sw1h18")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohbsdwm","wa2s1h",1)
+    RemoveStoreItem("wmart2","wa2s1h",1)
+    SetGlobal("uv_ja_sw1h18","GLOBAL",1)
+    Continue()
+END
+
+IF // Espada de Balduran
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_wa2s1h","GLOBAL",0)
+  PartyHasItem("wa2s1h")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohbsdwm","wa2s1h",1)
+    RemoveStoreItem("wmart2","wa2s1h",1)
+    SetGlobal("uv_ja_wa2s1h","GLOBAL",1)
+    Continue()
+END
+
+IF // Machado de Batalha +2: Defensor
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_u1hax3b","GLOBAL",0)
+  PartyHasItem("u1hax3b")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("tiernon","u1hax3b",1)
+    SetGlobal("uv_ja_u1hax3b","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel do Guerreiro
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0ring99","GLOBAL",0)
+  PartyHasItem("z0ring99")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("50limha","z0ring99",1)
+    SetGlobal("uv_ja_z0ring99","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje da Infusão
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_urobe1a","GLOBAL",0)
+  PartyHasItem("urobe1a")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","z0robe99",1)
+    RemoveStoreItem("kuork1","urobe1a",1)
+    SetGlobal("uv_ja_urobe1a","GLOBAL",1)
+    Continue()
+END
+
+IF // Traje da Infusão
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0robe99","GLOBAL",0)
+  PartyHasItem("z0robe99")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","z0robe99",1)
+    RemoveStoreItem("kuork1","urobe1a",1)
+    SetGlobal("uv_ja_z0robe99","GLOBAL",1)
+    Continue()
+END
+
+IF // Amuleto dos Sensatos
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_wa2amu","GLOBAL",0)
+  PartyHasItem("wa2amu")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bpxith03","wa2amu",1)
+    RemoveStoreItem("wmart2","wa2amu",1)
+    SetGlobal("uv_ja_wa2amu","GLOBAL",1)
+    Continue()
+END
+
+IF // Druid's Stone
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0amulds","GLOBAL",0)
+  PartyHasItem("z0amulds")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60iselor","z0amulds",1)
+    RemoveStoreItem("60nathan","z0amulds",1)
+    SetGlobal("uv_ja_z0amulds","GLOBAL",1)
+    Continue()
+END
+
+IF // Throwing Daggers +2
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0dagg84","GLOBAL",0)
+  PartyHasItem("z0dagg84")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","z0dagg84",1)
+    RemoveStoreItem("63riki","z0dagg84",1)
+    SetGlobal("uv_ja_z0dagg84","GLOBAL",1)
+    Continue()
+END
+
+IF // Throwing Hammer of Thunder +2
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0hamt10","GLOBAL",0)
+  PartyHasItem("z0hamt10")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("53heggr","z0hamt10",1)
+    SetGlobal("uv_ja_z0hamt10","GLOBAL",1)
+    Continue()
+END
+
+IF // Morningstar of Thorns +1
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0mstr95","GLOBAL",0)
+  PartyHasItem("z0mstr95")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("41zack1","z0mstr95",1)
+    RemoveStoreItem("41zack2","z0mstr95",1)
+    RemoveStoreItem("41zack3","z0mstr95",1)
+    SetGlobal("uv_ja_z0mstr95","GLOBAL",1)
+    Continue()
+END
+
+IF // Wizards Ring
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0ring21","GLOBAL",0)
+  PartyHasItem("z0ring21")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60iselor","z0ring21",1)
+    RemoveStoreItem("60nathan","z0ring21",1)
+    SetGlobal("uv_ja_z0ring21","GLOBAL",1)
+    Continue()
+END
+
+IF // Every God Ring
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0ring25","GLOBAL",0)
+  PartyHasItem("z0ring25")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60iselor","z0ring25",1)
+    RemoveStoreItem("60nathan","z0ring25",1)
+    SetGlobal("uv_ja_z0ring25","GLOBAL",1)
+    Continue()
+END
+
+IF // Bard's Ring
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0ring68","GLOBAL",0)
+  PartyHasItem("z0ring68")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60iselor","z0ring68",1)
+    RemoveStoreItem("60nathan","z0ring68",1)
+    SetGlobal("uv_ja_z0ring68","GLOBAL",1)
+    Continue()
+END
+
+IF // Protection from Evil Ring
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0ring74","GLOBAL",0)
+  PartyHasItem("z0ring74")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11ragnib","z0ring74",1)
+    SetGlobal("uv_ja_z0ring74","GLOBAL",1)
+    Continue()
+END
+
+IF // Chameleon Ring of Dexterity
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0ring75","GLOBAL",0)
+  PartyHasItem("z0ring75")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11elytha","z0ring75",1)
+    SetGlobal("uv_ja_z0ring75","GLOBAL",1)
+    Continue()
+END
+
+IF // Ring of the Wise
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0ring80","GLOBAL",0)
+  PartyHasItem("z0ring80")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11ragnib","z0ring80",1)
+    SetGlobal("uv_ja_z0ring80","GLOBAL",1)
+    Continue()
+END
+
+IF // Ring of Frost Resistance
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0ring94","GLOBAL",0)
+  PartyHasItem("z0ring94")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("53myrvek","z0ring94",1)
+    SetGlobal("uv_ja_z0ring94","GLOBAL",1)
+    Continue()
+END
+
+IF // Sling of Spell Resistance
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0slng94","GLOBAL",0)
+  PartyHasItem("z0slng94")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("41zack1","z0slng94",1)
+    RemoveStoreItem("41zack2","z0slng94",1)
+    RemoveStoreItem("41zack3","z0slng94",1)
+    SetGlobal("uv_ja_z0slng94","GLOBAL",1)
+    Continue()
+END
+
+IF // Incendiary Staff +2
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0staf88","GLOBAL",0)
+  PartyHasItem("z0staf88")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("53kadres","z0staf88",1)
+    SetGlobal("uv_ja_z0staf88","GLOBAL",1)
+    Continue()
+END
+
+IF // Staff of Corrosion
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z0staf94","GLOBAL",0)
+  PartyHasItem("z0staf94")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11elytha","z0staf94",1)
+    SetGlobal("uv_ja_z0staf94","GLOBAL",1)
+    Continue()
+END
+
+IF // Doom Bolter
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z5bwhxdb","GLOBAL",0)
+  PartyHasItem("z5bwhxdb")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("51dragu","z5bwhxdb",1)
+    SetGlobal("uv_ja_z5bwhxdb","GLOBAL",1)
+    Continue()
+END
+
+IF // Wandering Hunter's Armor
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z5hide06","GLOBAL",0)
+  PartyHasItem("z5hide06")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("50tahvo","z5hide06",1)
+    SetGlobal("uv_ja_z5hide06","GLOBAL",1)
+    Continue()
+END
+
+IF // Zuvembie
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_z6leatzu","GLOBAL",0)
+  PartyHasItem("z6leatzu")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("w#oswald","z6leatzu",1)
+    SetGlobal("uv_ja_z6leatzu","GLOBAL",1)
+    Continue()
+END
+
+IF // Colar dos Projéteis
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_zamul01z","GLOBAL",0)
+  PartyHasItem("zamul01z")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("40bdawn","zamul01z",1)
+    RemoveStoreItem("60iselor","zamul01z",1)
+    RemoveStoreItem("60nathan","zamul01z",1)
+    SetGlobal("uv_ja_zamul01z","GLOBAL",1)
+    Continue()
+END
+
+IF // Botas do Norte
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_zboot03z","GLOBAL",0)
+  PartyHasItem("zboot03z")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("11elytha","zboot03z",1)
+    RemoveStoreItem("50nym2","zboot03z",1)
+    RemoveStoreItem("60sheemi","zboot03z",1)
+    RemoveStoreItem("tiernon","zboot03z",1)
+    SetGlobal("uv_ja_zboot03z","GLOBAL",1)
+    Continue()
+END
+
+IF // Cota de Talas +1
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_zplat02z","GLOBAL",0)
+  PartyHasItem("zplat02z")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("60sheemi","zplat02z",1)
+    RemoveStoreItem("kusmith","zplat02z",1)
+    RemoveStoreItem("tiernon","zplat02z",1)
+    RemoveStoreItem("waukeen","zplat02z",1)
+    SetGlobal("uv_ja_zplat02z","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Ação Livre
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_zring09z","GLOBAL",0)
+  PartyHasItem("zring09z")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("53malavo","zring09z",1)
+    RemoveStoreItem("60sheemi","zring09z",1)
+    SetGlobal("uv_ja_zring09z","GLOBAL",1)
+    Continue()
+END
+
+IF // o freio, depois de todos
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("UVUNICOS","GLOBAL",20)
+    Continue()
+END

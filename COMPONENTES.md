@@ -1,0 +1,96 @@
+# Componentes
+
+Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que se passa ao WeiDU.
+
+## iwd2_ui
+
+| Nº | O que faz |
+|---|---|
+| 0 | Interface do Icewind Dale 2 |
+
+## univo_aparencia
+
+| Nº | O que faz |
+|---|---|
+| 0 | Aparencias a escolha |
+| 1 | Rupert com a janela de cores |
+| 2 | Racas novas na criacao |
+| 3 | O corpo escolhido volta depois de ressuscitar |
+
+## univo_eet
+
+| Nº | O que faz |
+|---|---|
+| 100 | Armas de arremesso em todas as lojas |
+| 200 | Machados de duas mãos |
+| 300 | Item único que a equipe já tem sai das lojas |
+| 400 | Recrutáveis sem missão presa ao lugar esperam na Estalagem do Braço Amigo (só jogo novo) |
+| 500 | Recrutáveis do BG1 e de Dragonspear com equipamento e proficiências do Rafael |
+| 600 | Sistema de raças e sub-raças: toda raça tem as suas, e cada recrutável traz a dele na ficha |
+| 610 | Luzes Dançantes, Escuridão e Fogo das Fadas aparecem na escolha de magias |
+| 620 | Quem se despede da equipe para sempre passa a esperar na estalagem |
+| 630 | Na classe dupla, as estrelas de perícia da classe antiga continuam valendo sempre |
+| 640 | Classe dupla: um manual antes da escolha e um resumo do que muda antes de confirmar |
+| 650 | Ninguém com arma ou armadura que não pode usar, e todo conjurador com magias |
+| 660 | Capacetes de formas variadas |
+| 670 | Classes fracas reforçadas: monge no começo, ladrão de classe única e discípulo do dragão |
+| 680 | Toda raça pode ser qualquer classe, também o gnomo em todas as escolas de magia |
+| 690 | Quem não faz magia leva o que o ofício pede: poção de cura, antídoto e uns trocados |
+| 700 | Feiticeiros com a quantidade certa de magias por dia |
+| 710 | Armas de arremesso também nas estalagens que vendem armas |
+| 720 | Os itens únicos do Black Pits à venda no BG1 e no BG2 |
+| 730 | Arsenal no começo do Black Pits: um de cada, no chão |
+| 740 | Sub-raça escolhida na criação do personagem, também com o mouse |
+| 750 | Bônus das sub-raças contra goblins, gigantes e aberrações passam a valer |
+| 760 | Quem tem duas classes recebe os poderes do nível ao subir, com ou sem kit |
+| 770 | Um familiar para cada pessoa da equipe que lança Encontrar Familiar |
+| 780 | Neera acompanha como convidada na missão dela, com a equipe cheia (BG1) |
+| 790 | Universo único: magias, poções, munição, bolsas e armas comuns de um jogo da saga à venda nos outros |
+| 800 | Icewind Dale 2: os nove objetos prontos que ninguém entregava estão à venda, e a carta de Garradun pode ser aberta |
+| 810 | A viagem ao Vale do Vento Gelado acontece por um feitiço acidental do seu personagem (Maladernoth, o lugar e o baú continuam) |
+| 820 | Guia no diário: as missões de cada lugar, em curso, feitas e por descobrir, e o que falta em cada parte da saga |
+| 830 | Único que a equipe já tem sai das lojas, agora em todos os jogos da saga |
+| 840 | Aviso antes de cada ponto sem volta (navio para Brynnlaw, Suldanessellar e o fim do Trono de Bhaal), com a escolha de ficar |
+| 850 | Recrutáveis do BG2 e os que faltavam: arma +2 comum de perto e à distância, com perícia |
+| 860 | Defeitos do jogo original: lugares mudos ganham a música que faltava e um caixote de Dragonspear deixa de sair vazio |
+| 870 | Baldur's Gate: dezesseis armas, escudos e armaduras e seis livros prontos que ninguém entregava estão à venda, o Orgulho de Durlag fica completo e o lich Korkorran carrega o capuz que fez |
+| 880 | Dos Fossos Negros ao começo de Baldur's Gate com a mesma equipe: níveis, itens, bolsas, ouro e abates seguem, sem exportar ninguém |
+| 890 | Aviso antes do fim do Icewind Dale 1, do Heart of Winter e do Icewind Dale 2, quando a equipe é levada embora sem perguntar |
+| 900 | Itens que o original não terminou ficam prontos e à venda: Medalhão Fantasma e Anel das Tempestades |
+| 910 | Arca da Coleção: guarda tudo o que a equipe junta na saga inteira, à venda em todos os jogos, e todas abrem o mesmo conteúdo |
+| 920 | Fichas completas: gente que o original deixou sem sexo ou sem tendência passa a ter |
+| 930 | Dos Nomes Proibidos: um livro à venda em BG1, Dragonspear, BG2, IWD1 e IWD2 explica que tanar'ri é demônio e baatezu é diabo |
+| 940 | Universo único, parte do Icewind Dale 2: as lojas dos outros jogos passam a vender as armas, munições e poções comuns que só existiam lá |
+| 950 | Lobos do BG1: quatro lobos dos encontros de estrada voltam a aparecer (o Stratagems tinha estragado o nome deles) |
+| 960 | Universo único, balas atordoantes: as lojas dos outros jogos também vendem as do Icewind Dale 2 |
+| 970 | Kits do Icewind Dale 2: sacerdotes, paladinos e monges de lá recebem os poderes, as tendências e a classe pura que têm no original |
+| 975 | Magias do Icewind Dale 2: as 48 que faltavam na saga, com os números do original, as criaturas delas e os pergaminhos |
+| 977 | Feitiços ocultos: a Transformação Drow, a Porta Dimensional e mais seis passam a ser escolhidos, com pergaminho à venda em cada jogo; e o Ferir do sacerdote passa a ser o do Icewind Dale |
+| 980 | Magias de domínio do Icewind Dale 2: cada clérigo de lá lança uma por dia em cada nível, à escolha entre as duas do seu deus |
+| 985 | Textos certos: a descrição de cada feitiço e de cada sub-raça diz o que ele faz, e os arquivos que um mod estragou voltam ao original |
+| 990 | Poderes de alto nível e formas do druida como no original: os paladinos do Icewind Dale 2 na tabela do paladino, e o Lobo da Neve e o Besouro Broca sem a aceleração que não era deles |
+| 995 | Três golpes para toda arma de mão: de cima, de revés e de ponta, sem tirar nenhum e sem mudar dano, acerto nem velocidade |
+| 1000 | Kivan, Coran, Faldorn e Eldoth também esperam na Estalagem do Braço Amigo (só jogo novo) |
+| 1010 | Quem tem missão no lugar fica até ela acabar e, se não for levado, espera na estalagem em vez de sumir do jogo |
+| 1020 | Itens certos: a descrição de cada item diz o número que ele faz |
+| 1030 | A cor própria do item vale enquanto ele está vestido |
+| 1040 | Paladino com um uso a mais da Proteção contra o Mal por nível, como no Baldur's Gate |
+| 1050 | Arma e escudo que sumiam da mão de alguns corpos voltam a aparecer |
+| 1060 | O golpe de ponta de machados, maças, clavas, martelos e manguais também nos corpos antigos do Baldur's Gate 1 |
+| 1070 | A flecha aparece na corda quando o arqueiro mira |
+| 1080 | O Chapéu de Mago aparece na cabeça de todas as raças e dos dois sexos |
+| 1090 | Lâmina de Aihonen +5 sempre, também na descrição |
+| 1100 | Espadachim, Bufão e Escaldo também tocam as seis canções do Icewind Dale, e voltam à própria quando quiserem |
+| 1110 | O ícone de cada item mostra a cor que a descrição diz |
+| 1120 | Cursores do Icewind Dale 2 |
+| 1130 | Elmos e bordão do boneco iguais ao ícone e à figura do inventário |
+| 1140 | A mudança de cor da magia desvairada passa em um dia, e as cores escolhidas voltam |
+| 1150 | Baeloth faz por dia as magias da tabela do feiticeiro, sem uma a mais por círculo |
+| 1160 | Toda parte de arma, escudo e elmo tem cor própria, a do ícone |
+| 1170 | O druida aprende as cinco magias que o Icewind Dale 1 dá a ele e que aqui só o clérigo tinha |
+| 1175 | A Concha Divina dá 10 de resistência a eletricidade, fogo, frio e ácido, como diz o texto dela |
+| 1180 | Itens que o original deixou por terminar: as quatro Poções de Poder de classe, a Pedra Fria, o diário da Vicross e a Carta do Traidor |
+| 1190 | Falas que tratavam homem por mulher e mulher por homem na tradução oficial |
+| 1210 | A gravação por intervalo espera a abertura da campanha acabar |
+| 1230 | O pergaminho de Encontrar Familiar à venda em toda loja que tem pergaminhos |
+| 1240 | Black Pits 1 e 2: o monte de equipamento do começo, com arma para toda perícia |

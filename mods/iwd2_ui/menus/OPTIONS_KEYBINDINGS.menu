@@ -1,0 +1,109 @@
+menu
+{
+	name 'OPTIONS_KEYBINDINGS'
+	align center top
+	onOpen
+	"
+			key = 0
+			keyCategory = 1
+			keyString = ''
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2OPLIS
+	}
+	label
+	{
+		area 357 29 310 39
+		text "ASSIGN_KEYS_TITLE"
+		text style "title"
+		text align center center
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 184 32 bam UI2OPMEI }
+			label { area 6 0 172 32 text lua "getUiString(keycategories[rowNumber][2])" text style 'label' text point 10 text align center center }
+			label { area 188 0 29 31 bam UI2OPLIG frame lua "rowNumber == keyCategory and 2 or 0" }
+		}
+		area 91 86 222 266
+		rowheight 38
+		hidehighlight
+		table "keycategories"
+		var keyCategory
+		action
+		"
+			keyString = ''
+			Infinity_StopKeybind()
+			key = 0
+		"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 278 32 bam UI2OPTEC frame 0 }
+			label { area 278 0 278 32 bam UI2OPTEC frame 1 }
+			label { area 10 0 390 32 text lua "getHotkeyName(keyCategory,rowNumber)" text style 'label' text point 11 text align left center }
+			label { area 400 0 146 32 text lua "formatKeyCode(keybindings[keyCategory][rowNumber][6])" text style 'normal' text upper text align right center }
+			label { area 560 0 29 31 bam UI2OPLIG frame lua "rowNumber == key and 2 or 0" }
+		}
+		area 320 86 616 342
+		rowheight 38
+		hidehighlight
+		table "keybindings[keyCategory]"
+		var key
+		scrollbar 'UI2ROLA'
+		action
+		"
+			keyString = ''
+			if keybindings[keyCategory][key] ~= nil then
+				Infinity_StartKeybind(key)
+			end
+		"
+		actionDbl
+		"
+			if keybindings[keyCategory][key] ~= nil then
+				Infinity_StopKeybind()
+				key = 0
+			end
+		"
+	}
+	label
+	{
+		area 91 430 527 38
+		text lua "displayHelp() == '' and getUiString('ASSIGN_KEYS_SUBTITLE') or displayHelp()"
+		text style "label"
+		text point 10
+		text align left center
+	}
+	button
+	{
+		area 628 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "REVERT_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			keyString = ''
+			revertKeymap()
+		"
+	}
+	button
+	{
+		area 786 433 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			helpString = 'GAMEPLAY_DESCRIPTION'
+			Infinity_StopKeybind()
+			Infinity_PopMenu()
+		"
+	}
+}

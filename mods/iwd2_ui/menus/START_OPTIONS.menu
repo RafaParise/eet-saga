@@ -1,0 +1,111 @@
+menu
+{
+	name 'START_OPTIONS'
+	align center top
+	ignoreEsc
+	label
+	{
+		area 0 0 1366 768
+		mosaic UI2INICI
+	}
+	label
+	{
+		area 528 29 310 39
+		text "OPTIONS_TITLE"
+		text style "title"
+		text align center center
+	}
+	button
+	{
+		area 807 87 297 36
+		bam UI2OPB
+		sequence 0
+		text "SOUND_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_SOUND')
+		"
+	}
+	button
+	{
+		area 807 125 297 36
+		bam UI2OPB
+		sequence 1
+		text "GRAPHICS_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_GRAPHICS')
+		"
+	}
+	button
+	{
+		area 807 164 297 36
+		bam UI2OPB
+		sequence 2
+		text "GAMEPLAY_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_GAMEPLAY')
+		"
+	}
+	button
+	{
+		area 807 215 297 36
+		bam UI2OPB
+		sequence 3
+		text "LANGUAGE_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_LANGUAGE')
+		"
+	}
+	button
+	{
+		area 807 253 297 36
+		bam UI2OPB
+		sequence 0
+		text "MOVIES_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			e:SelectEngine(moviesScreen)
+		"
+	}
+	button
+	{
+		area 807 305 297 35
+		bam UI2OPB
+		sequence 1
+		text lua "'Todas as Opções'"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_UVTODAS')
+		"
+	}
+	button
+	{
+		area 881 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+			e:SelectEngine(startEngine)
+		"
+	}
+}

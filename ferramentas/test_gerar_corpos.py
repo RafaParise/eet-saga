@@ -1,0 +1,95 @@
+"""as contas do gerador de corpos, sem arquivo do jogo"""
+import struct
+
+import bam_foto
+import cabecas
+import gerar_corpos as c
+import numpy as np
+
+
+def test_bam_vai_e_volta():
+    qs = [(np.array([[0, 0, 5], [80, 1, 0]], np.uint8), 1, 2), (np.zeros((1, 1), np.uint8), 0, 0)]
+    b = c.grava_bam(qs, [[0, 1, 0], [1]], bytes(1024))
+    lidos, ciclos, _, _ = c.le_quadros(b)
+    assert ciclos == [[0, 1, 0], [1]]
+    assert [(m.tolist(), x, y) for m, x, y in lidos] == [(m.tolist(), x, y) for m, x, y in qs]
+
+
+def test_escala_mantem_o_pe():
+    m, cx, cy = c.escala(np.full((60, 20), 50, np.uint8), 10, 60, .5, .5)
+    assert m.shape == (30, 10) and (cx, cy) == (5, 30)
+
+
+def test_cabeca_vai_ao_lugar_do_elmo_e_tira_a_velha():
+    corpo = np.zeros((70, 21), np.uint8)
+    corpo[12:70, 5:16] = 60          # couro
+    corpo[0:12, 5:16] = 80           # cabelo da cabeca velha
+    elmo = np.zeros((70, 21), np.uint8)
+    elmo[0:12, 5:16] = 9
+    m, cx, cy = c.prega("goblin", (corpo, 10, 70), (elmo, 10, 70), 0, 1, 1, 5)
+    assert not ((m >= 76) & (m < 88)).any()           # o goblin nao tem cabelo
+    y, x = np.nonzero((m >= 40) & (m < 52))
+    assert abs(x.mean() - cx) < 1 and -75 < y.mean() - cy < -55
+
+
+def test_toda_cabeca_usa_so_as_tintas_do_jogo_e_muda_com_a_direcao():
+    for nome in cabecas.CABECAS:
+        frente, costas = cabecas.desenho(nome, 0, 5), cabecas.desenho(nome, 8, 5)
+        assert frente != costas and set(frente.values()) <= set(range(4, 16)) | set(range(40, 52)) | set(range(76, 88))
+
+
+def test_loba_muda_o_pelo_e_guarda_o_olho_vermelho():
+    pal = bytearray(1024)
+    pal[40:43], pal[80:83] = bytes((20, 40, 90)), bytes((10, 20, 200))  # azul, verde, vermelho
+    novo = c.pelo_claro(bytes(pal))
+    assert novo[80:83] == bytes((10, 20, 200)) and max(novo[40:43]) - min(novo[40:43]) < 25
+
+
+def test_elmo_casa_pelo_ciclo_quando_o_corpo_tem_quadro_a_mais():
+    assert c.par_do_elmo([[0, 1], [3, 4]], [[0, 1], [2, 3]]) == {0: 0, 1: 1, 3: 2, 4: 3}
+
+
+def test_armadura_completa_vem_do_desenho_de_cada_classe():
+    """o nivel 4 do corpo B mora em CHMC4 (clerigo) e CHMF4 (guerreiro); ate 24/12/2026 o gerador procurava CHMB4, que nao existe"""
+    from types import SimpleNamespace as N
+    nomes = [f"CHM{x}G1" for x in ("B1", "B2", "B3", "C4", "F4", "T1", "T4", "W1", "W4")]
+    feito = dict(c.tarefas(N(k=N(r={(n, c.BAM): 0 for n in nomes}, ov={}, j=None))))
+    assert feito["ZGMF4G1"] == ("corpo", "gnomo", "F", "4", "G1") and feito["ZGMC4G1"] == ("corpo", "gnomo", "C", "4", "G1")
+    assert feito["ZGMT4G1"][2:4] == ("T", "4") and "ZRMF4G1" in feito and not any(n[3:5] == "B4" for n in feito)
+
+
+def test_figura_em_dois_quadros_vai_e_volta():
+    alto, baixo = np.full((64, 20), 50, np.uint8), np.full((70, 18), 9, np.uint8)
+    q = c.desmonta(c.mesa([(alto, -25, -16), (baixo, -26, 0)]))
+    assert [(m.tolist(), x, y) for m, x, y in q] == [(alto.tolist(), -25, -16), (baixo.tolist(), -26, 0)]
+
+
+def test_figura_crescida_leva_a_arma_junto():
+    """a mao e o cabo no mesmo ponto antes de crescer continuam no mesmo ponto depois, em toda raca"""
+    for nome in c.FIGURAS:
+        mao, cabo = np.zeros((320, 320), np.uint8), np.zeros((320, 320), np.uint8)
+        mao[c.TELA_Y + 84:c.TELA_Y + 94, c.TELA_X + 28:c.TELA_X + 38] = 45
+        cabo[c.TELA_Y + 84:c.TELA_Y + 94, c.TELA_X + 28:c.TELA_X + 38] = 9
+        a, b = (np.argwhere(c.estica(t, *c.ajuste(nome))) for t in (mao, cabo))
+        assert len(a) and (a == b).all()
+
+
+def test_estica_nao_inventa_tinta():
+    t = np.zeros((320, 320), np.uint8)
+    t[100:120, 100:110], t[100:120, 110:120] = 45, 80
+    assert set(np.unique(c.estica(t, 1.42, 1.5, (131, 154), (62, 62)))) == {0, 45, 80}
+
+
+def test_cada_raca_e_sexo_tem_letra_propria_para_as_armas_da_figura():
+    letras = [c.RACAS[n][4][2] for n in c.FIGURAS]
+    assert len(set(letras)) == len(letras) == 18 and not set(letras) & set("SMLNH")  # S M L N H sao do jogo
+
+
+def test_barba_sai_e_o_peito_fecha():
+    t = np.zeros((320, 320), np.uint8)
+    t[c.TELA_Y + 50:c.TELA_Y + 100, c.TELA_X + 40:c.TELA_X + 84] = 30   # roupa
+    t[c.TELA_Y + 40:c.TELA_Y + 50, c.TELA_X + 56:c.TELA_X + 68] = 45    # rosto
+    t[c.TELA_Y + 50:c.TELA_Y + 80, c.TELA_X + 56:c.TELA_X + 68] = 80    # barba
+    novo, _, _ = c.tira_cabeca(t, 62, 51, False, False)
+    peito = novo[c.TELA_Y + 66:c.TELA_Y + 80, c.TELA_X + 56:c.TELA_X + 68]
+    assert not ((novo >= 76) & (novo < 88)).any() and ((peito >= 28) & (peito < 40)).all()

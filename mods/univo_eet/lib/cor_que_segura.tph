@@ -1,0 +1,9 @@
+// P127 (univo-windows): a cor própria do item vale enquanto ele está vestido. Só troca o "quando" do efeito 7 de 0 para 2; cor e lugar ficam.
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF (SOURCE_SIZE > 0x71) BEGIN
+    READ_SHORT 0x18 marcas
+    PATCH_IF ((marcas BAND 4) = 4) BEGIN
+      LPF ALTER_EFFECT INT_VAR silent = 1 check_headers = 0 check_globals = 1 match_opcode = 7 match_timing = 0 timing = 2 END
+    END
+  END
+BUT_ONLY

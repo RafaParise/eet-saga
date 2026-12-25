@@ -1,0 +1,46 @@
+// Indice das armas, lido UMA vez: $uv_arma(item) = encantamento. Abrir o .itm a cada linha de cada loja levava minutos.
+ACTION_IF NOT VARIABLE_IS_SET uv_indice BEGIN
+  OUTER_SET uv_indice = 1
+  COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+    PATCH_IF SOURCE_SIZE >= 0x72 BEGIN
+      READ_SHORT 0x1c uv_cat
+      PATCH_IF (uv_cat >= 0x0f AND uv_cat <= 0x1e AND uv_cat != 0x1c) OR uv_cat = 0x45 OR uv_cat = 0x39 BEGIN
+        SPRINT uv_res ~%SOURCE_RES%~
+        TO_LOWER uv_res
+        READ_LONG 0x60 uv_enc
+        SET $uv_arma(~%uv_res%~) = uv_enc
+      END
+    END
+  BUT_ONLY
+END
+
+// Loja de verdade = tipo 0, com a opcao de comprar ligada e pelo menos 1 item (as vazias sao tecnicas).
+// melhor = maior encantamento entre as armas que ela vende; armas = vende alguma arma, sem
+// contar os genericos que o componente 100 pos em toda loja (senao a livraria passaria a "vender arma").
+// hospedaria = 1: em vez da loja, taverna (1) ou estalagem (2).
+DEFINE_PATCH_FUNCTION uv_loja INT_VAR hospedaria = 0 RET vende melhor armas BEGIN
+  vende = 0
+  melhor = 0
+  armas = 0
+  PATCH_IF SOURCE_SIZE >= 0x9c BEGIN
+    READ_ASCII 0 uv_ass (8)
+    PATCH_IF ~%uv_ass%~ STR_EQ ~STORV1.0~ AND ((hospedaria = 0 AND LONG_AT 0x8 = 0) OR (hospedaria = 1 AND (LONG_AT 0x8 = 1 OR LONG_AT 0x8 = 2))) AND (LONG_AT 0x10 BAND 1) AND LONG_AT 0x38 > 0 BEGIN
+      vende = 1
+      READ_LONG 0x34 uv_io
+      READ_LONG 0x38 uv_iq
+      FOR (uv_i = 0; uv_i < uv_iq; ++uv_i) BEGIN
+        READ_ASCII (uv_io + uv_i * 28) uv_item (8) NULL
+        TO_LOWER uv_item
+        PATCH_IF VARIABLE_IS_SET $uv_arma(~%uv_item%~) BEGIN
+          uv_enc = $uv_arma(~%uv_item%~)
+          PATCH_IF uv_enc > melhor BEGIN melhor = uv_enc END
+          PATCH_IF NOT (~%uv_item%~ STR_EQ ~dagg05~ OR ~%uv_item%~ STR_EQ ~ax1h04~ OR ~%uv_item%~ STR_EQ ~bdhamm03~ OR ~%uv_item%~ STR_EQ ~sper04~) BEGIN
+            armas = 1
+          END
+        END
+      END
+    END
+  END
+END
+
+INCLUDE ~univo_eet/lib/vender.tpa~

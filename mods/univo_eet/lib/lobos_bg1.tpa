@@ -1,0 +1,10 @@
+// Lobos dos encontros de estrada do BG1 (P82 do EET, 24/12/2026). O Stratagems ("lobos realistas") troca o texto "wolf" por "dw#rnwlf" nestes
+// roteiros e estraga os nomes que comecam igual: WOLFDI, WOLFDR, WOLFVA e WOLFWI viram criaturas que nao existem, e esses lobos nunca aparecem.
+// Entra DEPOIS do Stratagems. So devolve o nome original; o lobo comum continua sendo o do Stratagems.
+ACTION_FOR_EACH uv_area IN bg5600 bg5601 bg5700 bg5701 bg5800 bg5801 bg5900 bg5901 bg6000 bg6001 bg6100 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_area%.bcs~ BEGIN
+    COPY_EXISTING ~%uv_area%.bcs~ ~override~
+      REPLACE_TEXTUALLY CASE_INSENSITIVE ~"dw#rnwlf\(di\|dr\|va\|wi\)"~ ~"WOLF\1"~
+    BUT_ONLY
+  END
+END

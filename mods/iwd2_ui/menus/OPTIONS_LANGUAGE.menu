@@ -1,0 +1,101 @@
+menu
+{
+	name 'OPTIONS_LANGUAGE'
+	align center top
+	ignoreEsc
+	modal
+	onOpen
+	"
+			showsubtitles = Infinity_GetINIValue('Program Options', 'Display Subtitles', 1)
+			findCurrentLanguage()
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2OPCAO
+	}
+	label
+	{
+		area 357 29 310 39
+		text "LANGUAGE_TITLE"
+		text style "title"
+		text align center center
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 412 32 bam UI2OPLIN }
+			label { area 6 0 398 32 text lua "languages[rowNumber][4]" text style 'label' text point 11 text align center center }
+			label { area 413 0 29 31 bam UI2OPLIG frame lua "rowNumber == language_idx and 2 or 0" }
+		}
+		area 91 86 467 304
+		rowheight 38
+		hidehighlight
+		table "languages"
+		var language
+		scrollbar 'UI2ROLA'
+		action
+		"
+			if language > 0 then
+				language_idx = language
+			end
+		"
+	}
+	label
+	{
+		area 91 431 412 32
+		bam UI2OPLIN
+	}
+	label
+	{
+		area 97 431 397 32
+		text "SHOW_SUBTITLES_LABEL"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	text
+	{
+		area 504 431 29 31
+		bam UI2OPLIG
+		frame lua "showsubtitles == 0 and 0 or 2"
+		action "showsubtitles = showsubtitles == 0 and 1 or 0"
+	}
+	text
+	{
+		area 566 93 367 314
+		text lua "Infinity_FetchString(engine_mode == 0 and 32208 or 102626) .. '\n\n' .. languageDetails() .. '\n\n' .. Infinity_FetchString(engine_mode == 0 and 32129 or 102624)"
+		text style "normal"
+		text align left top
+		pad 0 0 14 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 628 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 786 433 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_SetLanguage(languages[language_idx][1], showsubtitles)
+			Infinity_PopMenu()
+		"
+	}
+}

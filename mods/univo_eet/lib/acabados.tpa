@@ -1,0 +1,20 @@
+// P62: itens que o original comecou e nao terminou. So acrescenta: o que ja faziam continua.
+INCLUDE ~univo_eet/lib/vender.tpa~
+// Medalhao Fantasma: o efeito (281: +5 no surto de magia) existia, com descricao "(provisorio)"
+COPY_EXISTING ~bdamul05.itm~ ~override~
+  SAY DESC @892
+  WRITE_LONG 0x34 3000
+BUT_ONLY
+// Anel das Tempestades: tinha nome e desenho, sem texto nem poder. 28 = frio e 29 = eletricidade, somando
+COPY_EXISTING ~ring37.itm~ ~override~
+  SAY DESC @893
+  WRITE_LONG 0x34 4500
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 28 target = 1 parameter1 = 15 timing = 2 END
+  LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 29 target = 1 parameter1 = 30 timing = 2 END
+BUT_ONLY
+COPY_EXISTING ~bdwaizah.sto~ ~override~
+  LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item = ~bdamul05~ END
+BUT_ONLY
+COPY_EXISTING ~ribald.sto~ ~override~
+  LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item = ~ring37~ END
+BUT_ONLY

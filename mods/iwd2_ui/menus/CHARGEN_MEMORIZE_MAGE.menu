@@ -1,0 +1,204 @@
+menu
+{
+	name 'CHARGEN_MEMORIZE_MAGE'
+	align center center
+	modal
+	ignoreesc
+	onOpen
+	"
+			Infinity_PlaySound('GAM_03')
+			table.sort(chargen.choose_spell, sortByMageSpellName)
+			currentChargenMemorizeMageSpell = nil
+			needSpecialist = false
+		"
+	onClose
+	"
+			Infinity_PlaySound('GAM_04')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 223 28 578 37
+		text "LEVEL_UP_TITLE"
+		text style "title"
+		text align center center
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "ui2SemPagina()"
+		bitmap lua "ui2RetratoCg()"
+	}
+	label
+	{
+		area 323 78 678 659
+		mosaic UI2CGLIS
+	}
+	label
+	{
+		area 333 82 461 28
+		text lua "chargen.title"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	label
+	{
+		area 349 142 329 50
+		bam UI2CABEC
+	}
+	label
+	{
+		area 358 151 262 36
+		text "SPELLS_REMAINING_NORMAL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 634 151 38 36
+		text lua "chargen.extraSpells"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	list
+	{
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 1)] and chargen.choose_spell[ui2NaGrade(rowNumber, 1)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 1)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 1)].key].groundicon" align center center }
+			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 1)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 1)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 1)].count" text style 'normal' text align right bottom }
+		}
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 2)] and chargen.choose_spell[ui2NaGrade(rowNumber, 2)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 2)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 2)].key].groundicon" align center center }
+			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 2)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 2)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 2)].count" text style 'normal' text align right bottom }
+		}
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 3)] and chargen.choose_spell[ui2NaGrade(rowNumber, 3)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 3)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 3)].key].groundicon" align center center }
+			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 3)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 3)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 3)].count" text style 'normal' text align right bottom }
+		}
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 4)] and chargen.choose_spell[ui2NaGrade(rowNumber, 4)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 4)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 4)].key].groundicon" align center center }
+			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 4)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 4)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 4)].count" text style 'normal' text align right bottom }
+		}
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 5)] and chargen.choose_spell[ui2NaGrade(rowNumber, 5)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 5)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 5)].key].groundicon" align center center }
+			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 5)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 5)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 5)].count" text style 'normal' text align right bottom }
+		}
+		column { width 15
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 6)] and chargen.choose_spell[ui2NaGrade(rowNumber, 6)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 6)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 6)].key].groundicon" align center center }
+			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 6)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 6)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 6)].count" text style 'normal' text align right bottom }
+		}
+		area 350 203 343 436
+		rowheight 54
+		hidehighlight
+		table "ui2Grade(chargen.choose_spell)"
+		var ui2LinhaMagia
+		scrollbar 'UI2ROLA'
+		action
+		"
+			local i = ui2NaGrade(ui2LinhaMagia, math.min(math.max(cellNumber or 1, 1), 6))
+			currentChargenMemorizeMageSpell = chargen.choose_spell[i] and i or nil
+			if currentChargenMemorizeMageSpell then
+				if getMageFrame(i, false) then
+					createCharScreen:OnMemorizeMageSpellButtonClick(i, 1)
+				end
+			end
+			cellNumber = nil
+		"
+		actionAlt
+		"
+			local i = ui2NaGrade(ui2LinhaMagia, math.min(math.max(cellNumber or 1, 1), 6))
+			currentChargenMemorizeMageSpell = chargen.choose_spell[i] and i or nil
+			if currentChargenMemorizeMageSpell then
+				if getMageFrame(i, true) then
+					createCharScreen:OnMemorizeMageSpellButtonClick(i, -1)
+				end
+			end
+			cellNumber = nil
+		"
+	}
+	label
+	{
+		area 341 641 353 31
+		text lua "'Clique: memoriza mais uma. Botão direito: tira.'"
+		text style "normal"
+		text align center center
+		text point 9
+	}
+	text
+	{
+		area 730 196 266 417
+		text lua "mageMemorizeSpellOrGeneralHelp()"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		on return
+		clickable lua "createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text lua "nextOrDone()"
+		text style "button"
+		text point 10
+		clickable lua "createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+}

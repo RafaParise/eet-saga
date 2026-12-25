@@ -1,0 +1,43 @@
+// feitico invisivel, instantaneo, com N efeitos permanentes no alvo; e a lista das pericias (usado por pericias.tpa e duplatela.tpa)
+DEFINE_ACTION_FUNCTION uv_spl
+  INT_VAR efeitos = 0
+  STR_VAR nome = ~~
+BEGIN
+  CREATE SPL ~%nome%~
+    WRITE_LONG 0x8 (0 - 1)
+    WRITE_LONG 0x50 (0 - 1)
+    WRITE_SHORT 0x1c 4
+    WRITE_LONG 0x34 1
+    INSERT_BYTES 0x72 (0x28 + 0x30 * efeitos)
+    WRITE_LONG 0x64 0x72
+    WRITE_SHORT 0x68 1
+    WRITE_LONG 0x6a 0x9a
+    WRITE_SHORT 0x6e 0
+    WRITE_SHORT 0x70 0
+    WRITE_BYTE 0x72 1
+    WRITE_SHORT (0x72 + 0x2) 4
+    WRITE_BYTE (0x72 + 0xc) 5
+    WRITE_SHORT (0x72 + 0xe) 1
+    WRITE_SHORT (0x72 + 0x10) 1
+    WRITE_SHORT (0x72 + 0x1e) efeitos
+    WRITE_SHORT (0x72 + 0x20) 0
+    WRITE_SHORT (0x72 + 0x26) 1
+END
+
+DEFINE_PATCH_FUNCTION uv_efeito
+  INT_VAR n = 0 op = 0 p1 = 0 p2 = 0
+  STR_VAR recurso = ~~
+BEGIN
+  o = 0x9a + 0x30 * n
+  WRITE_SHORT o op
+  WRITE_BYTE (o + 0x2) 2
+  WRITE_LONG (o + 0x4) p1
+  WRITE_LONG (o + 0x8) p2
+  WRITE_BYTE (o + 0xc) 9
+  WRITE_BYTE (o + 0x12) 100
+  WRITE_ASCIIE (o + 0x14) ~%recurso%~ #8
+END
+
+ACTION_DEFINE_ARRAY uv_pericias BEGIN
+  89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 111 112 113 114 115
+END

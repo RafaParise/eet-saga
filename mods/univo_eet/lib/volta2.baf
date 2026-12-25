@@ -1,0 +1,18 @@
+IF
+  GlobalGT("FC_GLOBAL_IWD_VARIABLE","GLOBAL",11)
+  GlobalLT("FC_GLOBAL_IWD_VARIABLE","GLOBAL",99)
+  Global("UVVOLTOU2","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("UVVOLTOU2","GLOBAL",1)
+    SetCutSceneLite(FALSE)
+    EndCutSceneMode()
+    UnhideGUI()
+    ActionOverride(Player1,ApplySpellRES("idimbltr",Myself))
+    ActionOverride(Player2,ApplySpellRES("idimbltr",Myself))
+    ActionOverride(Player3,ApplySpellRES("idimbltr",Myself))
+    ActionOverride(Player4,ApplySpellRES("idimbltr",Myself))
+    ActionOverride(Player5,ApplySpellRES("idimbltr",Myself))
+    ActionOverride(Player6,ApplySpellRES("idimbltr",Myself))
+    Continue()
+END

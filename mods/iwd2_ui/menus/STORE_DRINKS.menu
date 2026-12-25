@@ -1,0 +1,132 @@
+menu
+{
+	name 'STORE_DRINKS'
+	align center top
+	ignoreEsc
+	onOpen
+	"
+			storeScreen:UpdateBuyDrinksPanel()
+			store.drinkText = ''
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 553 1 1
+	}
+	label
+	{
+		area 161 0 671 554
+		mosaic UI2LBEBE
+	}
+	label
+	{
+		area 832 0 192 486
+		mosaic UI2LUM
+	}
+	label
+	{
+		area 172 29 304 36
+		text "DRINKS_TITLE"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 512 29 305 36
+		text lua "Infinity_FetchString(storeScreen:GetStoreName())"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 886 115 102 26
+		text lua "game:GetPartyGold()"
+		text style "gold"
+		text align center center
+	}
+	label
+	{
+		area 173 106 64 23
+		text "COST_LABEL"
+		text style "label"
+		text align center center
+		text point 9
+	}
+	label
+	{
+		area 255 106 212 23
+		text "DRINKS_TITLE"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 521 106 288 23
+		text "RUMORS_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 279 49 bam UI2LBEB frame lua "rowNumber == selectedDrinks and 1 or 0" }
+			label { area 4 6 58 34 enabled "store.drinks[rowNumber] ~= nil" text lua "store.drinks[rowNumber].value" text style 'gold' text point 10 text align center center }
+			label { area 84 3 186 40 enabled "store.drinks[rowNumber] ~= nil" text lua "store.drinks[rowNumber].name" text style 'normal' text point 11 text align center center }
+			label { area 0 1 278 44 enabled "store.drinks[rowNumber] ~= nil and (store.drinks[rowNumber].valid == 0 or store.drinks[rowNumber].value > game:GetPartyGold())" rectangle 1 rectangle opacity 150 }
+		}
+		area 172 140 304 392
+		hidehighlight
+		rowheight 49
+		table "ui2Loja(store.drinks, 8)"
+		var storeDrinksVar
+		scrollbar 'UI2ROLA'
+		action
+		"
+			local v = store.drinks[storeDrinksVar]
+			if v == nil then
+				return
+			end
+			if selectedDrinks == storeDrinksVar then
+				selectedDrinks = 0
+			elseif v.valid == 1 and v.value <= game:GetPartyGold() then
+				selectedDrinks = storeDrinksVar
+			end
+		"
+	}
+	button
+	{
+		area 849 157 149 32
+		bam UI2BTN
+		sequence 0
+		text lua "'BEBER'"
+		text style "button"
+		text point 10
+		clickable lua "selectedDrinks ~= 0 and store.drinks[selectedDrinks] ~= nil and store.drinks[selectedDrinks].value <= game:GetPartyGold()"
+		action
+		"
+			storeScreen:OnBuyDrinkButtonClick(selectedDrinks - 1)
+			if store.drinks[selectedDrinks].value > game:GetPartyGold() then
+				selectedDrinks = 0
+			end
+		"
+	}
+	label
+	{
+		area 584 150 132 90
+		mosaic lua "store.qualityIcon"
+	}
+	list
+	{
+		column { width 100 label { area 0 0 266 -1 text lua "store.drinkText" text style 'normal' } }
+		area 517 246 300 275
+		rowheight dynamic
+		hidehighlight
+		table "makeTable(1)"
+		scrollbar 'UI2ROLA'
+	}
+}

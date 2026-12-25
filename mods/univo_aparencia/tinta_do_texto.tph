@@ -1,0 +1,68 @@
+// Gerado por texto_e_desenho.py; não editar à mão. Texto e ícone concordam, a figura não: troca a tinta de uma parte (P121).
+
+ACTION_IF FILE_EXISTS_IN_GAME ~HAMM10.itm~ THEN BEGIN // aço negro
+  COPY_EXISTING ~HAMM10.itm~ ~override~
+    LPF ALTER_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter2 = 21 parameter1 = 21 END // era 97
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~SHLD31A.itm~ THEN BEGIN // aço negro
+  COPY_EXISTING ~SHLD31A.itm~ ~override~
+    LPF ALTER_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter2 = 37 parameter1 = 65 END // era 200
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~Z0SHLDMM.itm~ THEN BEGIN // escudo preto
+  COPY_EXISTING ~Z0SHLDMM.itm~ ~override~
+    LPF ALTER_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter2 = 37 parameter1 = 254 END // era 28
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~Z0SWDBRC.itm~ THEN BEGIN // adamantina preta
+  COPY_EXISTING ~Z0SWDBRC.itm~ ~override~
+    LPF ALTER_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter2 = 21 parameter1 = 29 END // era 27
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BDSHLDCA.itm~ THEN BEGIN // não tinha tinta: saía da cor de quem veste
+  COPY_EXISTING ~BDSHLDCA.itm~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 124 parameter2 = 32 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 72 parameter2 = 34 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 182 parameter2 = 36 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 79 parameter2 = 37 END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~MISC9P.itm~ THEN BEGIN // não tinha tinta: saía da cor de quem veste
+  COPY_EXISTING ~MISC9P.itm~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 254 parameter2 = 48 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 254 parameter2 = 49 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 66 parameter2 = 50 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 136 parameter2 = 52 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 66 parameter2 = 53 END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~OHDMASK.itm~ THEN BEGIN // não tinha tinta: saía da cor de quem veste
+  COPY_EXISTING ~OHDMASK.itm~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 79 parameter2 = 48 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 72 parameter2 = 49 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 72 parameter2 = 50 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 182 parameter2 = 52 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 63 parameter2 = 53 END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~SHARARM.itm~ THEN BEGIN // não tinha tinta: saía da cor de quem veste
+  COPY_EXISTING ~SHARARM.itm~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 24 parameter2 = 0 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 29 parameter2 = 1 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 27 parameter2 = 2 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 100 parameter2 = 4 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 probability1 = 100 parameter1 = 27 parameter2 = 5 END
+  BUT_ONLY
+END

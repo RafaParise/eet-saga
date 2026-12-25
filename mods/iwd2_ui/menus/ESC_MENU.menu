@@ -1,0 +1,153 @@
+menu
+{
+	name 'ESC_MENU'
+	align center top
+	ignoreEsc
+	onOpen "pushSidebars()"
+	onClose "popSidebars()"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2OPCOE
+	}
+	label
+	{
+		area 357 29 310 39
+		text "OPTIONS_TITLE"
+		text style "title"
+		text align center center
+	}
+	button
+	{
+		area 636 87 297 36
+		bam UI2OPB
+		sequence 0
+		text "LOAD_GAME_BUTTON"
+		text style "button"
+		text point 11
+		clickable lua "canClickSaveLoad()"
+		action
+		"
+			popup2Button(19531, 'LOAD_BUTTON', function() optionsScreen:LoadGame() end)
+		"
+	}
+	button
+	{
+		area 636 125 297 36
+		bam UI2OPB
+		sequence 1
+		text "SAVE_GAME_BUTTON"
+		text style "button"
+		text point 11
+		clickable lua "canClickSaveLoad()"
+		action
+		"
+			optionsScreen:SaveGame(0)
+		"
+	}
+	button
+	{
+		area 636 164 297 36
+		bam UI2OPB
+		sequence 2
+		text "QUIT_GAME_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			if e:IsTouchUI() then
+				popup3Button(16456,
+				'CANCEL_BUTTON', nil,
+				'MAIN_MENU_BUTTON', function() optionsScreen:QuitGame() end,
+				'SAVE_BUTTON', function() optionsScreen:SaveGame(0) end
+				)
+			else
+				popup4Button(16456,
+				'CANCEL_BUTTON', nil,
+				'QUIT_BUTTON', function() flushDeferredOptions() Infinity_ShutdownGame() end,
+				'MAIN_MENU_BUTTON', function() optionsScreen:QuitGame() end,
+				'SAVE_BUTTON', function() optionsScreen:SaveGame(0) end
+				)
+			end
+		"
+	}
+	button
+	{
+		area 636 215 297 36
+		bam UI2OPB
+		sequence 3
+		text "GRAPHICS_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_GRAPHICS')
+		"
+	}
+	button
+	{
+		area 636 253 297 36
+		bam UI2OPB
+		sequence 0
+		text "SOUND_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_SOUND')
+		"
+	}
+	button
+	{
+		area 636 292 297 36
+		bam UI2OPB
+		sequence 1
+		text "GAMEPLAY_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_GAMEPLAY')
+		"
+	}
+	button
+	{
+		area 636 343 297 36
+		bam UI2OPB
+		sequence 2
+		text "ASSIGN_KEYS_BUTTON"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_KEYBINDINGS')
+		"
+	}
+	button
+	{
+		area 636 381 297 36
+		bam UI2OPB
+		sequence 3
+		text lua "'Todas as Opções'"
+		text style "button"
+		text point 11
+		action
+		"
+			Infinity_PushMenu('OPTIONS_UVTODAS')
+		"
+	}
+	button
+	{
+		area 710 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "RETURN_GAME_BUTTON"
+		text style "button"
+		text point 10
+		text point 9
+		action
+		"
+			e:SelectEngine(worldScreen)
+		"
+	}
+}

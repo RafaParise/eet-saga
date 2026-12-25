@@ -1,0 +1,11 @@
+// estocada_antiga.tph - a estocada (A5) das armas de concussão, machado e mangual nos corpos antigos do BG1. INCLUDE junto do golpes_variados.tph (995).
+// Antes de instalar: python3 estocada_antiga.py JOGO PASTA_DO_MOD/estocada   (gera os BAM a partir dos do próprio jogo; a pasta fica fora do git)
+// Só entra onde falta: arquivo que o jogo já tem não é trocado.
+ACTION_IF !DIRECTORY_EXISTS ~%MOD_FOLDER%/estocada~ BEGIN
+  FAIL ~estocada_antiga: rode antes o estocada_antiga.py; falta a pasta %MOD_FOLDER%/estocada~
+END
+ACTION_BASH_FOR ~%MOD_FOLDER%/estocada~ ~.*\.BAM~ BEGIN
+  ACTION_IF !FILE_EXISTS_IN_GAME ~%BASH_FOR_FILE%~ BEGIN
+    COPY ~%BASH_FOR_FILESPEC%~ ~override~
+  END
+END

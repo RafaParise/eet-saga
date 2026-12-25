@@ -1,0 +1,132 @@
+// univo_aparencia - modelos e as sete cores a escolha na criacao (P98, P101, P102, P103 do Rafael, 24/12/2026).
+// So acrescenta: bonecos do BG1 com nome proprio (o NostalgiaPack trocaria as placas dos novos), mantos do mago fixos, magias de cor.
+// A pasta dados/ e montada do jogo dele por ferramentas/gerar_aparencias.py; nao faz parte do projeto.
+BACKUP ~univo_aparencia/backup~
+AUTHOR ~Rafael e Univo~
+VERSION ~v0.1~
+
+BEGIN ~Aparencias a escolha~ DESIGNATED 0 LABEL ~univo_aparencia-tudo~
+REQUIRE_PREDICATE GAME_IS ~eet~ ~So para o EET~
+REQUIRE_PREDICATE FILE_EXISTS ~univo_aparencia/dados/ids.txt~ ~Falta montar: ferramentas/gerar_aparencias.py~
+
+MAKE_BIFF ~uvapar0~ BEGIN ~univo_aparencia/dados/bam0~ ~^.+\.bam$~ END
+MAKE_BIFF ~uvapar1~ BEGIN ~univo_aparencia/dados/bam1~ ~^.+\.bam$~ END
+MAKE_BIFF ~uvapar2~ BEGIN ~univo_aparencia/dados/bam2~ ~^.+\.bam$~ END
+MAKE_BIFF ~uvapar3~ BEGIN ~univo_aparencia/dados/bam3~ ~^.+\.bam$~ END
+MAKE_BIFF ~uvapar4~ BEGIN ~univo_aparencia/dados/bam4~ ~^.+\.bam$~ END
+MAKE_BIFF ~uvcores~ BEGIN ~univo_aparencia/dados/spl~ ~^.+\.spl$~ END
+COPY ~univo_aparencia/dados/solto~ ~override~
+COPY ~univo_aparencia/m_uvapar.lua~ ~override/M_UVAPAR.lua~
+COPY - ~univo_aparencia/dados/ids.txt~ ~univo_aparencia/dados/ids.txt~
+  READ_ASCII 0 uv_ids (BUFFER_LENGTH)
+APPEND ~animate.ids~ ~%uv_ids%~
+// P109: icones que nao existem em jogo nenhum (os dois primeiros ja faltavam no Dragonspear) dao lugar aos do mesmo desenho, que existem
+COPY_EXISTING ~bdamul05.itm~ ~override~
+  WRITE_ASCII 0x3A ~imisc5v~ #8
+BUT_ONLY
+COPY_EXISTING ~bddagg02.itm~ ~override~
+  WRITE_ASCII 0x3A ~idagg01~ #8
+  WRITE_ASCII 0x58 ~cdagg01~ #8
+BUT_ONLY
+COPY_EXISTING ~staf11.itm~ ~override~
+  WRITE_ASCII 0x44 ~gstaf01~ #8
+BUT_ONLY
+// P147, P121: a tinta do jogo comprado de volta onde o NostalgiaPack afastou o item do proprio icone, e quatro itens da cor que o texto diz
+INCLUDE ~univo_aparencia/tinta_original.tph~
+INCLUDE ~univo_aparencia/tinta_do_texto.tph~
+// P144: lobisomem femea (0x7E10 e 0x7E20) nas criaturas femeas e na transformacao de jogadora
+ACTION_IF FILE_EXISTS_IN_GAME ~7E10.ini~ BEGIN
+  INCLUDE ~univo_aparencia/dados/lobas.tpa~
+END
+
+// P128, P131, P132: as tintas do Rupert deixam de ser bebidas e passam a abrir a janela; cores que ele nao tinha; a janela na conversa.
+// dados/tinta e montada do jogo dele por ferramentas/gerar_tintas.py. Os 702 frascos continuam a venda, com o mesmo codigo: os das mochilas e dos saves valem.
+BEGIN ~Rupert com a janela de cores~ DESIGNATED 1 LABEL ~univo_aparencia-rupert~
+REQUIRE_COMPONENT ~univo_aparencia/univo_aparencia.tp2~ ~0~ ~Falta o componente 0~
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~jl#rup_g.sto~ ~Falta o mod do Rupert~
+REQUIRE_PREDICATE FILE_EXISTS ~univo_aparencia/dados/tinta/rupert.d~ ~Falta montar: ferramentas/gerar_tintas.py~
+
+COPY ~univo_aparencia/dados/tinta/P~ ~override~
+  SAY NAME1 ~Tintura para tecido - grande~
+  SAY NAME2 ~Frasco grande de tintura para tecido~
+  SAY DESC ~Este frasco contém tintura encantada, que muda a cor da maioria dos tipos comuns de roupa. O conteúdo deste frasco grande afeta a cor primária das roupas do usuário. A mudança é permanente.
+
+Para usar: abra a descrição do frasco (botão direito) e escolha "Usar a tinta". A janela mostra como fica antes de gastar.~
+
+COPY ~univo_aparencia/dados/tinta/N~ ~override~
+  SAY NAME1 ~Tintura para tecido - pequena~
+  SAY NAME2 ~Frasco pequeno de tintura para tecido~
+  SAY DESC ~Este frasco contém tintura encantada, que muda a cor da maioria dos tipos comuns de roupa. O conteúdo deste frasco pequeno afeta a cor secundária das roupas do usuário. A mudança é permanente.
+
+Para usar: abra a descrição do frasco (botão direito) e escolha "Usar a tinta". A janela mostra como fica antes de gastar.~
+
+COPY ~univo_aparencia/dados/tinta/L~ ~override~
+  SAY NAME1 ~Tintura para couro~
+  SAY NAME2 ~Frasco de tintura para couro~
+  SAY DESC ~Este frasco contém tintura encantada, que muda a cor da maioria dos tipos comuns de couro. O conteúdo deste frasco afeta as botas do usuário, além de correias de armadura, certas partes de vestes de mago e outras peças de vestuário. A mudança é permanente.
+
+Para usar: abra a descrição do frasco (botão direito) e escolha "Usar a tinta". A janela mostra como fica antes de gastar.~
+
+COPY ~univo_aparencia/dados/tinta/A~ ~override~
+  SAY NAME1 ~Tinta para armadura~
+  SAY NAME2 ~Frasco grande de tinta~
+  SAY DESC ~Este frasco contém tinta encantada, que muda a cor da maioria dos tipos de armadura. O conteúdo deste frasco grande afeta armaduras comuns, além da cor principal de certas vestes de mago. A mudança é permanente.
+
+Para usar: abra a descrição do frasco (botão direito) e escolha "Usar a tinta". A janela mostra como fica antes de gastar.~
+
+COPY ~univo_aparencia/dados/tinta/M~ ~override~
+  SAY NAME1 ~Tinta para detalhes~
+  SAY NAME2 ~Frasco pequeno de tinta~
+  SAY DESC ~Este frasco contém tinta encantada, que muda a cor de pequenos objetos decorativos. O conteúdo deste frasco pequeno afeta coisas como fivelas de cinto e amuletos. A mudança é permanente.
+
+Para usar: abra a descrição do frasco (botão direito) e escolha "Usar a tinta". A janela mostra como fica antes de gastar.~
+
+COPY ~univo_aparencia/dados/tinta/H~ ~override~
+  SAY NAME1 ~Tintura para cabelo~
+  SAY NAME2 ~Frasco de tintura para cabelo~
+  SAY DESC ~Este frasco contém tintura encantada. Ela muda permanentemente a cor do cabelo do usuário.
+
+Para usar: abra a descrição do frasco (botão direito) e escolha "Usar a tinta". A janela mostra como fica antes de gastar.~
+
+COPY ~univo_aparencia/dados/tinta/S~ ~override~
+  SAY NAME1 ~Pigmento para a pele~
+  SAY NAME2 ~Frasco de pigmento para a pele~
+  SAY DESC ~Este frasco contém pigmento encantado. Ele muda permanentemente a cor da pele do usuário.
+
+Para usar: abra a descrição do frasco (botão direito) e escolha "Usar a tinta". A janela mostra como fica antes de gastar.~
+
+COPY ~univo_aparencia/dados/tinta/icones~ ~override~
+COPY_EXISTING ~jl#rup_g.sto~ ~override/UVRUPERT.sto~
+  SAY 0xc ~Rupert: pintar ou levar a tinta~
+COPY ~univo_aparencia/dados/tinta/M_UVQUEM.lua~ ~override/M_UVQUEM.lua~
+COPY ~univo_aparencia/m_uvrupe.lua~ ~override/M_UVRUPE.lua~
+COMPILE ~univo_aparencia/dados/tinta/rupert.d~ USING ~univo_aparencia/rupert.tra~
+
+// P111, P112: as nove racas do Complete Book of Humanoids na criacao. dados/raca e montada por ferramentas/gerar_racas.py a partir de docs/racas-jogaveis.json.
+BEGIN ~Racas novas na criacao~ DESIGNATED 2 LABEL ~univo_aparencia-racas~
+REQUIRE_COMPONENT ~univo_aparencia/univo_aparencia.tp2~ ~0~ ~Falta o componente 0~
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~m_zzsubr.lua~ ~Falta o mod Subrace~
+REQUIRE_PREDICATE FILE_EXISTS ~univo_aparencia/dados/raca/racas.tpa~ ~Falta montar: ferramentas/gerar_racas.py~
+
+INCLUDE ~univo_aparencia/dados/raca/racas.tpa~
+COPY ~univo_aparencia/dados/raca/spl~ ~override~
+COPY ~univo_aparencia/dados/raca/M_UVRACD.lua~ ~override/M_UVRACD.lua~
+  EVALUATE_BUFFER
+COPY ~univo_aparencia/m_uvraca.lua~ ~override/M_UVRACA.lua~
+COPY ~univo_aparencia/m_uvapar.lua~ ~override/M_UVAPAR.lua~
+COPY_EXISTING ~ui.menu~ ~override~
+  SET uv_ok = 0
+  REPLACE_EVALUATE ~zzCreateCharInfo(chargen\.information)~ BEGIN SET uv_ok += 1 END ~uvRacaInfo(chargen.information)~
+  PATCH_IF uv_ok != 1 BEGIN PATCH_FAIL ~a tela da criacao mudou: %uv_ok% ponto(s) achado(s)~ END
+ACTION_FOR_EACH uv_b IN baldur baldur25 bdbaldur BEGIN
+  EXTEND_TOP ~%uv_b%.bcs~ ~univo_aparencia/dados/raca/roteiro.baf~
+END
+
+// P112, P119, P98: ressuscitar devolvia qualquer pessoa ao corpo padrao da classe. dados/fica e montada por ferramentas/gerar_corpo_fica.py. Tem de ser o ultimo: pega tudo o que ressuscita.
+BEGIN ~O corpo escolhido volta depois de ressuscitar~ DESIGNATED 3 LABEL ~univo_aparencia-fica~
+REQUIRE_COMPONENT ~univo_aparencia/univo_aparencia.tp2~ ~0~ ~Falta o componente 0~
+REQUIRE_PREDICATE FILE_EXISTS ~univo_aparencia/dados/fica/fica.tpa~ ~Falta montar: ferramentas/gerar_corpo_fica.py~
+COPY ~univo_aparencia/dados/fica/spl~ ~override~
+COPY ~univo_aparencia/dados/fica/M_UVMARC.lua~ ~override/M_UVMARC.lua~
+COPY ~univo_aparencia/m_uvapar.lua~ ~override/M_UVAPAR.lua~
+INCLUDE ~univo_aparencia/dados/fica/fica.tpa~

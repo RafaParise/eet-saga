@@ -1,0 +1,80 @@
+menu
+{
+	name 'UV_GUIA'
+	align center top
+	modal
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2DIARI
+	}
+	label
+	{
+		area 300 31 262 36
+		text lua "uvGuiaTitulo()"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 84 90 834 25
+		text lua "uvGuiaResumo()"
+		text style "normal"
+		text align center center
+	}
+	list
+	{
+		column { width 100 label { area 0 0 -1 -1 pad 6 6 6 6 text lua "uvGuiaLinha(rowNumber)" text style 'normal' } }
+		area 84 120 863 351
+		rowheight dynamic
+		table "uvGuiaLinhas"
+		var uvGuiaSel
+		hidehighlight
+		scrollbar 'UI2ROLA'
+		action "uvGuiaClique()"
+	}
+	button
+	{
+		area 63 484 149 32
+		bam UI2BTN
+		sequence 0
+		text "Este lugar"
+		text style "button"
+		text point 10
+		glow lua "uvGuiaPag == 1"
+		action
+		"
+			uvGuiaPag = 1
+			uvGuiaMonta()
+		"
+	}
+	button
+	{
+		area 212 484 150 32
+		bam UI2BTN
+		sequence 0
+		text "O que falta"
+		text style "button"
+		text point 10
+		glow lua "uvGuiaPag == 2"
+		action
+		"
+			uvGuiaPag = 2
+			uvGuiaMonta()
+		"
+	}
+	button
+	{
+		area 812 484 149 32
+		bam UI2BTN
+		sequence 0
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+}

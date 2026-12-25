@@ -1,0 +1,11 @@
+IF
+  Global("UVFOSSOS","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("UVFOSSOS","GLOBAL",2)
+    SetCutSceneLite(FALSE)
+    EndCutSceneMode()
+    UnhideGUI()
+    AddJournalEntry(@886,INFO)
+    Continue()
+END

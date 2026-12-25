@@ -1,0 +1,63 @@
+// Componente 985 (P154): a descricao de cada sub-raca diz o que o arquivo faz. Usa uv_troca do textos_certos.tph. Quem confere: ferramentas/auditar_subracas.py
+// Arquivo errado: o texto do mod Subrace promete e a magia nao trazia. 59 mover em silencio, 275 esconder-se, 69 indetectavel
+DEFINE_PATCH_FUNCTION uv_se_falta INT_VAR op = 0 valor = 0 BEGIN
+  READ_LONG 0x6a uv_fo
+  SET uv_tem = 0
+  FOR (uv_f = uv_fo; uv_f + 48 <= BUFFER_LENGTH; uv_f += 48) BEGIN
+    PATCH_IF SHORT_AT uv_f = op BEGIN SET uv_tem = 1 END
+  END
+  PATCH_IF uv_tem = 0 BEGIN
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = op power = 1 target = 2 timing = 9 parameter1 = valor END
+  END
+END
+
+COPY_EXISTING ~sr_tiefl.spl~ ~override~
+  LPF uv_se_falta INT_VAR op = 59 valor = 10 END
+  LPF uv_se_falta INT_VAR op = 275 valor = 10 END
+BUT_ONLY
+COPY_EXISTING ~sr_svirf.spl~ ~override~
+  LPF uv_se_falta INT_VAR op = 69 valor = 0 END
+BUT_ONLY
+
+// Texto errado. O numero do texto de cada sub-raca sai da tabela da tela: ['nome'] = {numero, descricao}
+DEFINE_ACTION_FUNCTION uv_texto_sub INT_VAR numero = 0 STR_VAR de = ~~ para = ~~ feito = ~~ BEGIN
+  OUTER_SET ref = 0 - 1
+  COPY_EXISTING - ~m_zzsubr.lua~ ~override~
+    REPLACE_EVALUATE ~'\] = {%numero%, \([0-9]+\)}~ BEGIN SET ref = %MATCH1% END ~'] = {%numero%, %MATCH1%}~
+  ACTION_IF ref < 0 BEGIN FAIL ~acertos das sub-racas: a %numero% nao esta na tabela da tela~ END
+  ACTION_GET_STRREF ref txt
+  OUTER_PATCH ~~ BEGIN
+    LPF uv_troca STR_VAR txt de para feito RET txt END
+  END
+  STRING_SET_EVALUATE ref ~%txt%~
+END
+
+OUTER_SPRINT uv_luz ~Cegueira à Luz, sob a luz do dia: -1 no PACA0 e nas jogadas de salvamento, -5 nas habilidades de ladrão e alcance da visão menor~
+ACTION_FOR_EACH uv_n IN 3 6 BEGIN
+  LAF uv_texto_sub INT_VAR numero = uv_n STR_VAR de = ~Cegueira à Luz: -1 no PACA0 e nas jogadas de salvamento sob a luz do dia~ para = EVAL ~%uv_luz%~ feito = EVAL ~%uv_luz%~ END
+END
+// drow
+LAF uv_texto_sub INT_VAR numero = 3 STR_VAR de = ~\+2 Achar Armadilhas~ para = ~+10 Achar Armadilhas~ feito = ~+10 Achar Armadilhas~ END
+LAF uv_texto_sub INT_VAR numero = 3 STR_VAR de = ~Fogo das Fadas 3/dia~ para = ~Fogo das Fadas 3/dia
+ Luzes Dançantes 1/dia
+ Escuridão 1/dia~ feito = ~Luzes Dançantes 1/dia~ END
+LAF uv_texto_sub INT_VAR numero = 3 STR_VAR de = ~Desvantagens:~ para = ~Desvantagens:
+ -2 Reputação~ feito = ~-2 Reputação~ END
+// anao cinzento e anao dourado
+LAF uv_texto_sub INT_VAR numero = 6 STR_VAR de = ~Desvantagens:~ para = ~Desvantagens:
+ -1 Reputação~ feito = ~-1 Reputação~ END
+ACTION_FOR_EACH uv_n IN 5 6 BEGIN
+  LAF uv_texto_sub INT_VAR numero = uv_n STR_VAR de = ~\+2 bônus de esquiva contra gigantes~ para = ~+4 na Classe de Armadura contra gigantes~ feito = ~+4 na Classe de Armadura contra gigantes~ END
+END
+// gnomo das profundezas
+LAF uv_texto_sub INT_VAR numero = 9 STR_VAR de = ~\+2 bônus racial em Achar Armadilhas~ para = ~+10 em Achar Armadilhas~ feito = ~+10 em Achar Armadilhas~ END
+LAF uv_texto_sub INT_VAR numero = 9 STR_VAR de = ~\+2 Contra armas de arremesso~ para = ~+2 na Classe de Armadura contra projéteis~ feito = ~+2 na Classe de Armadura contra projéteis~ END
+
+// Elemental do Fogo e da Terra: a cura de 3d10 na volta nao existe no arquivo nem no motor. Visto em jogo em 25/12/2026: vida 22 antes, durante e depois.
+ACTION_FOR_EACH uv_s IN sppr731 sppr732 BEGIN
+  COPY_EXISTING - ~%uv_s%.spl~ ~override~
+    READ_LONG 0x50 ref
+    READ_STRREF 0x50 txt
+    LPF uv_troca STR_VAR txt de = ~ *Quando o druida volta para a forma humana, ele é curado de 3D10 pontos de dano\.~ para = ~~ feito = ~pontos de dano~ RET txt END
+  STRING_SET_EVALUATE ref ~%txt%~
+END

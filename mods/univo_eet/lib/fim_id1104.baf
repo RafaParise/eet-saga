@@ -1,0 +1,9 @@
+IF
+  Global("UVFIM1","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("UVFIM1","GLOBAL",1)
+    DisplayStringHead(Player1,@890)
+    AddJournalEntry(@887,INFO)
+    Continue()
+END

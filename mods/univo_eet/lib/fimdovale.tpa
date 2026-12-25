@@ -1,0 +1,4 @@
+// P30: o fim do Icewind Dale 1, do Heart of Winter e do 2 leva a equipe embora sem perguntar. O aviso vem na sala anterior, de onde ainda se volta.
+ACTION_FOR_EACH uv_a IN ~id1104~ ~id9603~ ~iw6201~ BEGIN
+  EXTEND_TOP ~%uv_a%.bcs~ ~univo_eet/lib/fim_%uv_a%.baf~ EVALUATE_BUFFER
+END

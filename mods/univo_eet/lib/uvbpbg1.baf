@@ -1,0 +1,22 @@
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    FadeToColor([20.0],0)
+    Wait(2)
+    SetGlobal("UVFOSSOS","GLOBAL",1)
+    SetGlobal("Chapter","GLOBAL",-1)
+    MoveToCampaign("BG1")
+    ActionOverride(Player2,LeaveAreaLUA("BG2600","",[1059.667],S))
+    ActionOverride(Player3,LeaveAreaLUA("BG2600","",[1156.677],S))
+    ActionOverride(Player4,LeaveAreaLUA("BG2600","",[1013.742],S))
+    ActionOverride(Player5,LeaveAreaLUA("BG2600","",[1238.585],S))
+    ActionOverride(Player6,LeaveAreaLUA("BG2600","",[1277.490],S))
+    LeaveAreaLUAPanic("BG2600","",[1110.600],S)
+    LeaveAreaLUA("BG2600","",[1110.600],S)
+    Wait(1)
+    FadeFromColor([20.0],0)
+    EndCutSceneMode()
+    UnhideGUI()
+END

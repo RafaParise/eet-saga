@@ -1,0 +1,126 @@
+menu
+{
+	name 'OPTIONS_GRAPHICS'
+	align center top
+	ignoreEsc
+	modal
+	onOpen
+	"
+			if e:HasDirectX() then
+				appendDirectXOption()
+			end
+			appendNewOptions()
+			ui2OpcoesEmPt()
+			ui2SemBarraAntiga()
+			ui2TiraNomeadas(graphicsToggles)
+			panelID = 6
+			helpString = 18038
+			selectedGraphicOpt = 0
+			fontSizeSLDR = Infinity_GetOption(22, 6)
+			fontSizeCancel = fontSizeSLDR
+			ui2LeOpcoes(graphicsToggles, 6)
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2OPCAO
+	}
+	label
+	{
+		area 357 29 310 39
+		text "GRAPHICS_TITLE"
+		text style "title"
+		text align center center
+	}
+	label
+	{
+		area 91 86 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 86 236 32
+		text "FONT_SIZE_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 17204
+		"
+	}
+	slider
+	{
+		area 343 86 182 32
+		position "fontSizeSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 7
+		pad 14 6 14 0
+		action
+		"
+			Infinity_ChangeOption(22, fontSizeSLDR, 6)
+			helpString = 17204
+		"
+	}
+	list
+	{
+		column { width 88
+			label { area 0 0 412 32 bam UI2OPLIN }
+			label { area 6 0 382 32 text lua "getUiString(graphicsToggles[rowNumber][1])" text style 'label' text point 11 text align right center }
+		}
+		column { width 12
+			label { area 2 0 29 31 bam UI2OPLIG frame lua "graphicsToggles[rowNumber][4]" }
+		}
+		area 91 124 467 342
+		rowheight 38
+		hidehighlight
+		table "graphicsToggles"
+		var selectedGraphicOpt
+		scrollbar 'UI2ROLA'
+		action
+		"
+			ui2CliqueOpcao(graphicsToggles, selectedGraphicOpt)
+		"
+	}
+	text
+	{
+		area 566 93 367 314
+		text lua "getStringFromAmbiguousSource(helpString) .. (helpString == 18038 and '\n\n' .. formatGraphicsInfoString() or '')"
+		text style "normal"
+		text align left top
+		pad 0 0 14 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 628 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			Infinity_ChangeOption(22, fontSizeCancel, 6)
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 786 433 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_ChangeOption(22, fontSizeSLDR, 6)
+			ui2GravaOpcoes(graphicsToggles, 6, true)
+			Infinity_PopMenu()
+		"
+	}
+}

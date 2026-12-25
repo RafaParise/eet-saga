@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""provar_golpes.py - P118, numa COPIA com o componente 995: o golpe que cada arma nao usava, visto em jogo.
+
+O sorteio e do motor (20% cada vez); para a foto nao depender de sorte, a prova poe uma copia da arma com o golpe NOVO em 100% e fotografa a luta em rajada.
+Uso: python3 ferramentas/provar_golpes.py COPIA DESTINO --base SAVE --equipe SAVE [--so-folha] [--arco]     (~1 min). --arco = P105 e P117: um arqueiro atira, e a flecha se ve na corda e no ar. Folha em DESTINO/folha.png: uma linha por arma; olhar se a arma aparece na mao em todo quadro.
+Saida 0 = a luta aconteceu com cada arma na mao; 2 = a partida nao acabou.
+"""
+import argparse
+import shutil
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gerar_magias_iwd2 as gm  # noqa: E402
+import prova_rapida as p  # noqa: E402
+import provar_magias_novas as pn  # noqa: E402
+import provar_volta as v  # noqa: E402
+
+E, EU, FOTOS = pn.E, pn.LANCA, 12
+CAMPO = "1250.600"  # terra lisa, longe da torre onde o LONGE cai
+ALVO = "uvmalva"  # o nome de script que esta prova poe na criatura do alvo
+# arma do jogo: qual dos tres golpes ela nao usava (0 = de cima, 1 = reves, 2 = estocada)
+ARMAS = {"blun04": ("maça", 2), "ax1h01": ("machado", 2), "sw1h04": ("espada longa", 2), "sw2h01": ("espada de duas mãos", 2), "dagg01": ("adaga", 0), "halb01": ("alabarda", 0)}
+
+
+def so_um(d, golpe):
+    """a arma com 100% no golpe pedido, em todo ataque de mao"""
+    b = bytearray(d)
+    o, n = struct.unpack_from("<IH", b, 0x64)
+    for k in range(o, o + 0x38 * n, 0x38):
+        struct.pack_into("<3H", b, k + 0x2C, *(100 if i == golpe else 0 for i in range(3)))
+    struct.pack_into("<II", b, 0x1E, 0, struct.unpack_from("<I", b, 0x22)[0] & 0x0000FFFF)  # sem classe proibida; as letras do boneco ficam
+    return bytes(b)
+
+
+def fases():
+    out = [(800, "uvLog('comeca')"), (900, E(f'ActionOverride(Player1,JumpToPoint([{pn.LONGE}]))')), (900, E(f'ActionOverride("{EU}",JumpToPoint([{pn.LONGE}]))')), (800, E(f'ActionOverride(Player1,CreateCreature("uvmalva",[{pn.LONGE}],0))') + " game:SelectAll() game:CenterOnGroupLeader()")]
+    for i in range(len(ARMAS)):
+        out += [(500, E(f'ActionOverride("{EU}",GiveItemCreate("uvgolp{i}",Myself,1,0,0))')), (500, E(f'ActionOverride("{EU}",XEquipItem("uvgolp{i}",Myself,SLOT_WEAPON,EQUIP))')),
+                (1500, E(f'ActionOverride("{EU}",AttackReevaluate(NearestEnemyOf(Myself),3000))') + f" game:SelectAll() game:CenterOnGroupLeader()"), (10000, f"uvLog('luta {i}.')")]
+    return out + [(3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
+
+
+def com_nome(cre):
+    b = bytearray(cre)
+    b[0x280:0x2A0] = ALVO.encode().ljust(32, b"\0")
+    return bytes(b)
+
+
+def em_volta(longe=70, perto=55):
+    """quatro pontos em volta do arqueiro (direita, baixo, esquerda, cima), no formato do script"""
+    x, y = map(int, CAMPO.split("."))
+    return [f"{x + dx}.{y + dy}" for dx, dy in ((longe, 0), (0, perto), (-longe, 0), (0, -perto))]
+
+
+def fases_lados():
+    """o arqueiro no lugar e o alvo em cada lado dele: numa direcao so, o braco esconde a haste da flecha (25/12)"""
+    out = fases_arco()[:1] + [(700, E(f'ActionOverride("{EU}",JumpToPoint([{CAMPO}]))'))] + fases_arco()[1:-3]
+    for i, onde in enumerate(em_volta()):
+        out += [(900, E(f'ActionOverride("{ALVO}",JumpToPoint([{onde}]))')), (900, E(f'ActionOverride("{EU}",AttackReevaluate(NearestEnemyOf(Myself),3000))')), (300, E(f"MoveViewPoint([{CAMPO}],INSTANT)")),
+                (9000, f"uvLog('luta {i}.')")]
+    return out + [(3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
+
+
+def fases_arco():
+    da = lambda i, onde, q=1: [(500, E(f'ActionOverride("{EU}",GiveItemCreate("{i}",Myself,{q},0,0))')), (700, E(f'ActionOverride("{EU}",XEquipItem("{i}",Myself,{onde},EQUIP))'))]  # noqa: E731
+    return [(800, "uvLog('comeca')"), (800, E(f'ActionOverride(Player1,CreateCreature("uvmalva",[{pn.LONGE}],0))') + " game:SelectAll() game:CenterOnGroupLeader()"),
+            *da("arow01", "SLOT_AMMO", 20), *da("bow01", "SLOT_WEAPON"), (1200, E(f'ActionOverride("{EU}",AttackReevaluate(NearestEnemyOf(Myself),3000))') + " game:SelectAll() game:CenterOnGroupLeader()"),
+            (12000, "uvLog('luta 0.')"), (3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
+
+
+def folha(pasta, destino, fotos=None):
+    from PIL import Image, ImageDraw  # noqa: PLC0415
+    lado = 230
+    if fotos:  # uma so arma: em linhas de seis, mais larga, para caber o voo da flecha
+        o = Image.new("RGB", (6 * 330, 230 * (fotos // 6)))
+        for k in range(fotos):
+            if (f := pasta / f"g0_{k}.png").is_file():
+                o.paste(Image.open(f).convert("RGB").crop((495, 230, 825, 460)), (330 * (k % 6), 230 * (k // 6)))
+        return o.save(destino)
+    o = Image.new("RGB", (lado * FOTOS, (lado + 16) * len(ARMAS)))
+    for i, (nome, _) in enumerate(ARMAS.values()):
+        ImageDraw.Draw(o).text((4, (lado + 16) * i + 2), nome.encode("ascii", "ignore").decode(), fill="yellow")
+        for k in range(FOTOS):
+            f = pasta / f"g{i}_{k}.png"
+            if f.is_file():
+                o.paste(Image.open(f).convert("RGB").crop((525, 230, 755, 460)), (lado * k, (lado + 16) * i + 16))
+    o.save(destino)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--base", type=Path, default=p.BASE)
+    ap.add_argument("--equipe", type=Path)
+    ap.add_argument("--corpo", type=lambda x: int(x, 0), help="numero do modelo (ANIMATE.IDS), ex.: 0x5611 = corpo antigo do BG1")
+    ap.add_argument("--arco", action="store_true")
+    ap.add_argument("--lados", action="store_true", help="com --arco: o alvo em quatro lados do arqueiro, seis fotos em cada")
+    ap.add_argument("--so-folha", action="store_true")
+    a = ap.parse_args(argv)
+    a.copia = a.copia.resolve()
+    if not a.so_folha:
+        l = gm.Leitor(a.copia)
+        reg, molde = next(z for z in v.criados(v.gam_de(a.equipe).read_bytes()) if z[1][0x273] == 2)
+        base = a.destino / "base"
+        shutil.rmtree(base, ignore_errors=True)
+        shutil.copytree(a.base, base)
+        gam, lutador = v.gam_de(base), bytearray(pn.ficha(molde, 2, (20, 0)))
+        if a.corpo:
+            struct.pack_into("<I", lutador, 0x28, a.corpo)
+        lutador[0x53] = 5  # ataques por rodada: mais golpes na janela das fotos
+        gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
+        postos = {a.copia / "override/uvmalva.cre": com_nome(pn.alvo(l, "a")), **{a.copia / f"override/uvgolp{i}.itm": so_um(l.ler(n, "itm"), g) for i, (n, (_, g)) in enumerate(ARMAS.items())}}
+        try:
+            for f, b in postos.items():
+                f.write_bytes(b)
+            fs = fases_lados() if a.arco and a.lados else fases_arco() if a.arco else fases()
+            passos = "log:UVREF.luta.0[.] " + "".join((f"log:UVREF.luta.{k // 6}[.] " if a.lados and k and k % 6 == 0 else "") + f"foto:g0_{k} espera:0.12 " for k in range(24)) if a.arco else "".join(f"log:UVREF.luta.{i}[.] " + "".join(f"foto:g{i}_{k} espera:0.35 " for k in range(FOTOS)) for i in range(len(ARMAS)))
+            for x in p.rodar(a.copia, a.destino, {"golpes": fs}, {"golpes": passos + "log:UVREF.fim saves:s0,0"}, base=base)["golpes"]:
+                if x.startswith(("ERRO", "nao")):
+                    print(x)
+        finally:
+            for f in postos:
+                f.unlink(missing_ok=True)
+    folha(a.destino / "golpes", a.destino / "folha.png", 24 if a.arco else None)
+    ss = pn.lidos(a.destino / "golpes")
+    if not ss:
+        print("SEM PROVA: a partida nao acabou")
+        return 2
+    print("folha em", a.destino / "folha.png")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,61 @@
+import struct
+
+import provar_estresse_feiticos as e
+
+
+def feitico(efs_por_hab, globais=1):
+    n = len(efs_por_hab)
+    oe = 0x72 + 40 * n
+    b = bytearray(oe)
+    b[:8] = b"SPL V1  "
+    struct.pack_into("<IHIHH", b, 0x64, 0x72, n, oe, 0, globais)
+    j, corpo = globais, b"".join(struct.pack("<H46x", 900 + g) for g in range(globais))
+    for k, q in enumerate(efs_por_hab):
+        struct.pack_into("<HH", b, 0x72 + 40 * k + 0x1E, q, j)
+        corpo += b"".join(struct.pack("<H46x", 100 * (k + 1) + i) for i in range(q))
+        j += q
+    return bytes(b) + corpo
+
+
+def ops(b, k):
+    oh, _, oe = struct.unpack_from("<IHI", b, 0x64)
+    n, j = struct.unpack_from("<HH", b, oh + 40 * k + 0x1E)
+    return [struct.unpack_from("<H", b, oe + 48 * i)[0] for i in range(j, j + n)]
+
+
+def test_marca_entra_em_toda_habilidade_e_nada_se_perde():
+    b = e.marca(feitico([2, 0, 3]), 7)
+    assert ops(b, 0) == [265, 265, 100, 101] and ops(b, 1) == [265, 265] and ops(b, 2) == [265, 265, 300, 301, 302]
+    j, n = struct.unpack_from("<HH", b, 0x6E)
+    oe = struct.unpack_from("<I", b, 0x6A)[0]
+    assert (j, n, struct.unpack_from("<H", b, oe)[0]) == (0, 1, 900)
+    assert (len(b) - oe) == 48 * (1 + 5 + 6) and b.count(b"UVF0007") == 3 and b.count(b"UVH0007") == 3
+
+
+def pessoa(efeitos=(), estado=0, pos=(1, 1)):
+    return {"efeitos": list(efeitos), "estado": estado, "vida": 10, "ea": 2, "pos": pos}
+
+
+def retrato(hora, eu=None, outro=None):
+    return {"hora": hora, "equipe": {"EU": eu or pessoa(), "UVT1": outro or pessoa()}, "gente": {}, "outros": {}}
+
+
+def partida(**k):
+    s = {"comeco": retrato(100), "lutou": retrato(300), "venceu": retrato(20000, outro=pessoa(pos=(9, 9))), "recarregou": retrato(20010, outro=pessoa(pos=(9, 9)))}
+    return {**s, **k}
+
+
+def test_partida_certa_nao_acusa_nada():
+    assert e.conferir(partida(), {"A": [], "B": []}) == []
+
+
+def test_acusa_feitico_que_nao_saiu_efeito_preso_estado_e_relogio():
+    ruim = retrato(20000, eu=pessoa([(39, 0, 0, 0x1000, 5000 * 15, "SPWI116")], 0x80), outro=pessoa(pos=(9, 9)))
+    t = "\n".join(e.conferir(partida(venceu=ruim), {"A": ["SPWI999"], "B": []}))
+    assert "SPWI999" in t and "SPWI116 efeito 39 venceu e ficou em 1" in t and "estado 0x80" in t and "recarregou: a equipe" in t
+    assert "o relogio andou" in "\n".join(e.conferir(partida(venceu=retrato(400)), {"A": [], "B": []}))
+
+
+def test_efeito_que_ainda_vale_ou_e_permanente_nao_e_preso():
+    s = retrato(100, eu=pessoa([(39, 0, 0, 0x1000, 9999 * 15, "A"), (78, 0, 0, 1, 0, "B"), (101, 0, 0, 9, 0, "")]))
+    assert not e.presos(s) and e.para_sempre(s, retrato(1)) == {"B": {78}, "": {101}}

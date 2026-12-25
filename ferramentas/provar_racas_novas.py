@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""provar_racas_novas.py - P111, P112, numa COPIA: o que cada raca nova recebe em jogo, contra docs/racas-jogaveis.json: raca, vida, CA, efeitos, poderes por nivel, sol e sombra.
+
+Tres partidas ao mesmo tempo, cinco pessoas cada; o save e lido depois. Saida 0 = tudo igual ao livro.
+Uso: python3 ferramentas/provar_racas_novas.py COPIA DESTINO --base SAVE --equipe SAVE [--so-comparar]
+"""
+import argparse
+import shutil
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gerar_racas as gr  # noqa: E402
+import prova_rapida as p  # noqa: E402
+import provar_classes as pc  # noqa: E402
+import provar_progressao as g  # noqa: E402
+import provar_volta as v  # noqa: E402
+import ver_ficha_raca as ver  # noqa: E402
+from provar_reforma import eval_  # noqa: E402
+
+CASOS = {"a": [("orc", 1), ("goblin", 1), ("hobgoblin", 1), ("kobold", 1), ("gnoll", 1)],
+         "b": [("bugbear", 1), ("meio-ogro", 1), ("ogro", 1), ("ogro mago", 5), ("humano", 5)],
+         "c": [("ogro mago", n) for n in (1, 2, 3, 4)] + [("humano", 1)]}
+VIDA = 40
+
+
+def fases(gente):
+    cada = lambda acao: [(200, eval_(f'ActionOverride("{v.MARCA}{i}",{acao(*x)})')) for i, x in enumerate(gente)]  # noqa: E731
+    da = [z for z, (n, _) in zip(cada(lambda n, _: f'ApplySpellRES("UVR{gr.RACAS.get(n, ("ORC",))[0]}",Myself)'), gente) if n != "humano"]
+    usa = [z for z, (n, k) in zip(cada(lambda *_: 'SpellRES("UVOINV",Myself)'), gente) if n == "ogro mago" and k > 1]
+    return ([(800, "uvLog('comeca')")] + da + [(200, eval_("DayNight(NOON)")), (9000, "uvLog('dia')"), (3500, eval_("SaveGame(1)"))] + usa + [(9000, "uvLog('usou')")]
+            + [(200, eval_("DayNight(MIDNIGHT)")), (15000, "uvLog('noite')"), (3500, eval_("SaveGame(1)")), (500, "uvLog('acabou')")])
+
+
+def conferir(nome, nivel, dia, noite):
+    """[o que nao bate]; dia e noite = ver.resumo() da mesma pessoa"""
+    if nome == "humano":
+        return [f"humano mudou: {x}" for x in (dia, noite) if x["raca"] != 1 or any(e[0] in (278, 98, 171, 178) for e in x["efeitos"])]
+    r, out = gr.dados()[nome], []
+    ops = lambda x, op: [e for e in x["efeitos"] if e[0] == op]  # noqa: E731
+    def exige(o_que, tem, quer):
+        if tem != quer:
+            out.append(f"{o_que}: {tem}, o certo e {quer}")
+    exige("raca", dia["raca"], gr.RACAS[nome][1])
+    exige("vida a mais", dia["vida"][1] - VIDA, r["vida_nivel_1"])  # o motor soma no maximo da ficha, nao deixa efeito
+    exige("CA natural", [e[1:3] for e in ops(dia, 0)], [(r["ca"], 16)] if r["ca"] < 10 else [])
+    exige("infravisao", len(ops(dia, 63)), int(any("infravisao" in x for x in r["outros"])))
+    exige("experiencia", [e[1:3] for e in ops(dia, 104)], [(50, 2)] if nome == "ogro mago" else [])
+    exige("sol de dia", [e[1] for e in ops(dia, 278)], [-1] if nome in gr.SOL else [])
+    exige("sol de noite", len(ops(noite, 278)), 0)
+    exige("contra gnomo e anao", sorted(e[1:3] for e in ops(dia, 178)), [(4, 4), (6, 4)] if nome in ("ogro", "meio-ogro") else [])
+    if nome == "ogro mago":
+        quer = sorted(m for n, ps in gr.PODERES.items() if n <= nivel for m, _, _ in ps)
+        exige("poderes", sorted(dia["prontas"]), quer)
+        exige("poderes depois de usar a invisibilidade", sorted(noite["prontas"]), quer)
+        exige("regeneracao", [e[1:3] for e in ops(dia, 98)], [(6, 3)] if nivel >= 3 else [])
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--base", type=Path)
+    ap.add_argument("--equipe", type=Path)
+    ap.add_argument("--so-comparar", action="store_true")
+    a, ruins = ap.parse_args(argv), 0  # erro de Lua tambem reprova
+    if not a.so_comparar:
+        reg, molde = next(z for z in v.criados(v.gam_de(a.equipe).read_bytes()) if z[1][0x273] == 2)
+        bases = {}
+        for caso, gente in CASOS.items():
+            fichas = []
+            for _, nivel in gente:
+                b = bytearray(pc.nua(molde, 2, 0, (nivel, 1)))
+                g.sem_memorizadas(b)
+                struct.pack_into("<HH", b, 0x24, VIDA, VIDA)
+                struct.pack_into("<I", b, 0x18, (0, 2000, 4000, 8000, 16000)[nivel - 1])
+                fichas.append((reg, bytes(b)))
+            pasta = a.destino / f"base-{caso}"
+            shutil.rmtree(pasta, ignore_errors=True)
+            shutil.copytree(a.base, pasta)
+            gam = v.gam_de(pasta)
+            gam.write_bytes(v.montar(gam.read_bytes(), fichas))
+            bases[caso] = pasta
+        for caso, linhas in p.rodar(a.copia, a.destino, {c: fases(x) for c, x in CASOS.items()}, dict.fromkeys(CASOS, "log:UVREF.usou foto:dia log:UVREF.acabou foto:noite saves:save,2"), base=bases).items():
+            erros = [f"{caso}: {x}" for x in linhas if x.startswith("ERRO")]
+            ruins += len(erros)
+            print(*erros, sep="\n")
+    for caso, gente in CASOS.items():
+        ps = sorted((a.destino / caso / "save").glob("000000001-*"), key=lambda q: (struct.unpack_from("<I", v.gam_de(q).read_bytes(), 8)[0], len(q.name)))
+        if len(ps) < 2:
+            print(f"{caso}: {len(ps)} save(s), faltou")
+            ruins += 1
+            continue
+        dia, noite = ([ver.resumo(b) for _, b in list(ver.pessoas(v.gam_de(q).read_bytes()))[1:]] for q in (ps[0], ps[-1]))
+        for (nome, nivel), x, y in zip(gente, dia, noite, strict=True):
+            f = conferir(nome, nivel, x, y)
+            ruins += bool(f)
+            print(f"{nome} nivel {nivel}: " + ("; ".join(f) or "igual ao livro"))
+    return int(bool(ruins))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

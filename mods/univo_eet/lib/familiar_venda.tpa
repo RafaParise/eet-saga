@@ -1,0 +1,33 @@
+// P172: toda loja, taverna, estalagem ou templo que vende e ja tem pergaminho passa a ter o de Encontrar Familiar (scrl6d).
+// Estoque 2, o mais comum nas lojas em que o jogo ja o poe. Recipiente (tipo 5) fica de fora: ali nada se compra.
+INCLUDE ~univo_eet/lib/vender.tpa~
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE >= 0x72 BEGIN
+    READ_SHORT 0x1c uv_cat
+    PATCH_IF uv_cat = 0x0b BEGIN
+      SPRINT uv_res ~%SOURCE_RES%~
+      TO_LOWER uv_res
+      SET $uv_perg(~%uv_res%~) = 1
+    END
+  END
+BUT_ONLY
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.sto$~ ~override~
+  PATCH_IF SOURCE_SIZE >= 0x9c BEGIN
+    READ_ASCII 0 uv_ass (8)
+    PATCH_IF ~%uv_ass%~ STR_EQ ~STORV1.0~ AND LONG_AT 0x8 != 5 AND (LONG_AT 0x10 BAND 1) BEGIN
+      READ_LONG 0x34 uv_ini
+      READ_LONG 0x38 uv_num
+      SET uv_tem = 0
+      FOR (uv_j = 0; uv_j < uv_num; ++uv_j) BEGIN
+        READ_ASCII (uv_ini + uv_j * 28) uv_nome (8) NULL
+        TO_LOWER uv_nome
+        PATCH_IF VARIABLE_IS_SET $uv_perg(~%uv_nome%~) BEGIN SET uv_tem = 1 END
+      END
+      PATCH_IF uv_tem BEGIN
+        LPF uv_vender INT_VAR estoque = 2 STR_VAR item = ~scrl6d~ END
+      END
+    END
+  END
+BUT_ONLY

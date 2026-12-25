@@ -1,0 +1,136 @@
+// P65: no jogo original, quem tem duas classes, com ou sem kit, sobe de nivel sem receber o poder daquele nivel (docs/CLASSES.md, fim do bloco P65).
+// AddKit(N) so grava N no campo do kit e refaz a tabela: quem nao tem kit usa TRUECLASS (0x4000), o mesmo valor que a ficha dele ja tem.
+// Sair da equipe e voltar entrega, porque refaz a tabela. A acao AddKit com o proprio kit faz a mesma conta, sem dobrar: aqui ela roda uma vez, em quem subiu, assim que a tela fecha.
+// Lua (a ficha sabe quem subiu) > UVKIT0..5, um por lugar de retrato > script de mundo acha o PlayerN daquele lugar (UVKITP) > AddKit do kit que ele tem.
+// Precisa do 630: e nele que o botao de subir de nivel passa por uvPericias().
+<<<<<<<< .../m_uvkit.lua
+-- univo_eet 760: o poder de kit de quem tem duas classes (lib/kitmulti.tpa explica)
+local function retrato(f)
+  local c = f.classlevel
+  return tostring(f.level.current) .. tostring(c.first and c.first.details) .. tostring(c.second and c.second.details) .. tostring(c.third and c.third.details)
+end
+function uvKitGuarda()
+  local f = characters[currentID]
+  uvKit = f and f.classlevel.second and { quem = currentID, antes = retrato(f) } or nil
+end
+-- chamada a cada quadro pela ficha
+function uvKitVolta()
+  local d = uvKit
+  if not d then return true end
+  local agora = Infinity_GetClockTicks()
+  if e:GetActiveEngine() == createCharScreen then d.abriu, d.fim = true, nil return true end
+  if not d.abriu then return true end
+  if not d.fim then d.fim = agora + 400 return true end -- a ficha leva um instante para se refazer
+  if agora < d.fim then return true end
+  local f = characters[d.quem]
+  if not d.lugar then
+    if not f or retrato(f) == d.antes then uvKit = nil return true end -- desistiu
+    d.lugar = -1
+  elseif currentID == d.quem then -- o lugar do retrato a ficha nao diz: clica um por um ate a pessoa aparecer
+    local c = C or (CLUAConsole and CLUAConsole:new())
+    if c then c:Eval('SetGlobal("UVKIT' .. d.lugar .. '","GLOBAL",1)') end
+    uvKit = nil
+    return true
+  end
+  d.lugar = d.lugar + 1
+  if d.lugar > 5 then Infinity_Log('UVKIT sem retrato') uvKit = nil return true end
+  Infinity_OnPortraitLClick(d.lugar)
+  d.fim = agora + 60
+  return true
+end
+>>>>>>>>
+COPY ~.../m_uvkit.lua~ ~override/m_uvkit.lua~
+COPY_EXISTING ~ui.menu~ ~override~
+  COUNT_REGEXP_INSTANCES ~clickable lua "uvPericiasAbre() and CurrentlyInGame()~ botoes
+  COUNT_REGEXP_INSTANCES ~uvPericias()~ vezes
+  PATCH_IF botoes != 1 OR vezes != 1 BEGIN PATCH_FAIL ~falta o 630 no ui.menu~ END
+  REPLACE_TEXTUALLY ~clickable lua "uvPericiasAbre() and CurrentlyInGame()~ ~clickable lua "uvPericiasAbre() and uvKitVolta() and CurrentlyInGame()~
+  REPLACE_TEXTUALLY ~uvPericias()~ ~uvKitGuarda() uvPericias()~
+BUT_ONLY
+
+// todos os kits desta instalacao, com "sem kit" e as escolas de magia: a outra classe de quem as tem tambem da poder (ladrao/ilusionista)
+ACTION_CLEAR_ARRAY uv_kits
+COPY_EXISTING - ~kit.ids~ ~override~
+  REPLACE_EVALUATE ~^\(0x[0-9a-fA-F]+\)[ %TAB%]+\([A-Za-z0-9_]+\)~ BEGIN
+    TEXT_SPRINT uv_nome ~%MATCH2%~
+    SET uv_valor = ~%MATCH1%~
+    PATCH_IF uv_valor != 0 AND !(~%uv_nome%~ STR_EQ ~MAGESCHOOL_GENERALIST~) BEGIN SET $uv_kits(~%uv_nome%~) = uv_valor END // o generalista e o proprio TRUECLASS
+  END ~%MATCH0%~
+
+OUTER_SPRINT uv_baf ~~
+OUTER_FOR (uv_n = 1; uv_n <= 6; ++uv_n) BEGIN
+  ACTION_PHP_EACH uv_kits AS uv_nome => uv_valor BEGIN
+    OUTER_SPRINT uv_baf ~%uv_baf%
+IF
+  Global("UVKITP","GLOBAL",%uv_n%)
+  Kit(Player%uv_n%,%uv_nome%)
+THEN
+  RESPONSE #100
+    SetGlobal("UVKITP","GLOBAL",0)
+    ActionOverride(Player%uv_n%,AddKit(%uv_nome%))
+    Continue()
+END
+~
+  END
+END
+// ficha com o campo do kit zerado (muito recrutavel e assim): Kit(TRUECLASS) nao a reconhece, e o valor certo dela e TRUECLASS
+OUTER_FOR (uv_n = 1; uv_n <= 6; ++uv_n) BEGIN
+  OUTER_SPRINT uv_baf ~%uv_baf%
+IF
+  Global("UVKITP","GLOBAL",%uv_n%)
+  Kit(Player%uv_n%,0)
+THEN
+  RESPONSE #100
+    SetGlobal("UVKITP","GLOBAL",0)
+    ActionOverride(Player%uv_n%,AddKit(TRUECLASS))
+    Continue()
+END
+~
+END
+// kit que o KIT.IDS nao conhece: nao faz nada. So depois de resolver um se olha o proximo
+OUTER_SPRINT uv_baf ~%uv_baf%
+IF
+  GlobalGT("UVKITP","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("UVKITP","GLOBAL",0)
+    Continue()
+END
+~
+OUTER_FOR (uv_l = 0; uv_l < 6; ++uv_l) BEGIN
+  OUTER_FOR (uv_n = 1; uv_n <= 6; ++uv_n) BEGIN
+    OUTER_SPRINT uv_baf ~%uv_baf%
+IF
+  Global("UVKIT%uv_l%","GLOBAL",1)
+  Global("UVKITP","GLOBAL",0)
+  InPartySlot(Player%uv_n%,%uv_l%)
+THEN
+  RESPONSE #100
+    SetGlobal("UVKIT%uv_l%","GLOBAL",0)
+    SetGlobal("UVKITP","GLOBAL",%uv_n%)
+    Continue()
+END
+~
+  END
+END
+<<<<<<<< .../uvkit.baf
+// gerado pelo univo_eet 760
+>>>>>>>>
+COPY ~.../uvkit.baf~ ~override/uvkit.baf~
+  INSERT_BYTES SOURCE_SIZE (STRING_LENGTH ~%uv_baf%~)
+  WRITE_ASCIIE SOURCE_SIZE ~%uv_baf%~
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_mundo BEGIN ~baldur~ => 1 ~baldur25~ => 1 ~bdbaldur~ => 1 END
+COPY_EXISTING - ~campaign.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 1; l < linhas; ++l) BEGIN // a linha 0 e o cabecalho
+    READ_2DA_ENTRY l 1 colunas mundo
+    TO_LOWER mundo
+    SET $uv_mundo(~%mundo%~) = 1
+  END
+ACTION_PHP_EACH uv_mundo AS mundo => x BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%mundo%.bcs~ BEGIN
+    EXTEND_TOP ~%mundo%.bcs~ ~override/uvkit.baf~
+  END
+END

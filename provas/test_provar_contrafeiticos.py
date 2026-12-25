@@ -1,0 +1,56 @@
+"""a regra do motor em provar_contrafeiticos.py, sem jogo"""
+import pytest
+
+pr = pytest.importorskip("provar_contrafeiticos", reason="precisa das ferramentas da EET")
+
+
+def ef(op=1, poder=3, modo=0, escola=1, dissipa=1, nivel=10, tipo=1, fonte="A", p2=0):
+    return (op, poder, 0, p2, modo, 9999, escola, dissipa, nivel, tipo, fonte)
+
+
+@pytest.mark.parametrize("dele,meu,sorteio,sai", [
+    (10, 10, 50, False), (10, 10, 51, True),  # igual: 49 em 100
+    (10, 20, 0, False), (10, 20, 1, True),  # dez acima: so o 0 falha
+    (10, 6, 90, False), (10, 6, 91, True),  # quatro abaixo: 9 em 100
+    (22, 10, 99, False), (15, 10, 99, False),  # cinco abaixo ou mais: nunca (Legado de Bhaal soma 12)
+])
+def test_dissipar(dele, meu, sorteio, sai):
+    assert (pr.sobra([ef(nivel=dele)], [(58, 0, 0x20001, 0)], meu, sorteio) == []) == sai
+
+
+def test_dissipar_respeita_a_marca_e_o_modo_zero_tira_tudo():
+    fica = ef(dissipa=0)
+    assert pr.sobra([ef(nivel=40), fica], [(58, 0, 0, 0)], 1, 0) == [fica]
+
+
+def test_tipo_tira_ate_o_nivel_e_poupa_o_permanente():
+    alto, fixo, outro = ef(poder=9), ef(modo=9), ef(tipo=2)
+    assert pr.sobra([ef(), alto, fixo, outro], [(221, 5, 1, 0)], 1) == [alto, fixo, outro]
+
+
+def test_um_so_tira_o_de_maior_nivel_e_tudo_da_mesma_magia():
+    a, b, a0 = ef(poder=7, fonte="A"), ef(poder=5, fonte="B"), ef(poder=0, fonte="A")
+    assert pr.sobra([b, a, a0], [(230, 8, 1, 0)], 1) == [b]
+    assert pr.sobra([ef(poder=9), b], [(230, 8, 1, 0)], 1) == [ef(poder=9)]
+
+
+def test_um_so_nunca_escolhe_nivel_zero():
+    so = [ef(poder=0)]
+    assert pr.sobra(so, [(230, 9, 1, 0)], 1) == so
+
+
+def test_quem_barra():
+    eu = ("X", 1, 4)
+    assert pr.barra(ef(op=205, p2=4), (230, 8, 1, 5), eu) and not pr.barra(ef(op=205, p2=1), (230, 8, 1, 5), eu)
+    assert pr.barra(ef(op=204, p2=1), (221, 9, 2, 5), eu) and pr.barra(ef(op=101, p2=230), (230, 8, 1, 5), eu)
+
+
+def test_escudo_de_feitico_barra_o_fender_pelo_tipo_15():
+    fender = ("SPWI513", 1, 15)
+    assert pr.barra(ef(op=226, p2=15), (221, 9, 2, 5), fender) and not pr.barra(ef(op=226, p2=4), (221, 9, 2, 5), fender)
+
+
+def test_grupos_poem_todos_uma_vez_e_isolam_quem_protege():
+    censo = {"P": [ef(op=102)], **{f"N{i}": [ef(op=54)] for i in range(13)}, "VAZIO": []}
+    g = pr.grupos(censo)
+    assert ["P"] in g and sorted(sum(g, [])) == sorted(["P", *(f"N{i}" for i in range(13))]) and max(map(len, g)) <= pr.NO_GRUPO

@@ -1,0 +1,14 @@
+// Recrutaveis que esperam na Estalagem do Braco Amigo (docs/PERSONAGENS-NA-ESTALAGEM.md). So vale para JOGO NOVO.
+// SO entra aqui quem se encontra a toa. Quem tem o encontro preso a uma missao (Dynaheir cativa, Branwen petrificada...) fica
+// onde a historia o poe; para esses, o CDTweaks 1075 poe a estalagem na conversa de despedida.
+// nome em baldur.gam => area x y (posicoes medidas por ferramentas/posicoes_livres.py)
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_estalagem BEGIN
+  ajanti , bg2301 => "376.690"
+  minsc , bg2302 => "728.738"
+  quayle_ , bg2302 => "664.738"
+  safana , bg2302 => "728.786"
+  edwin , bg2303 => "680.810"
+  tiax , bg2303 => "680.762"
+END
+
+INCLUDE ~univo_eet/lib/estalagem_mover.tpa~

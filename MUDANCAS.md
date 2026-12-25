@@ -1,0 +1,342 @@
+# Histórico de mudanças
+
+Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` seguido de número é o pedido em [PEDIDOS.md](PEDIDOS.md).
+
+## 25/12/2026
+
+- P171: a prova aponta so o defeito real (save gravado antes da abertura do BG1); prazos fora da comparação
+- P19 reaberto: detector de ingles frase a frase, 210 textos traduzidos (falta instalar); P171: a prova insiste até o save nascer; P195 a P198 registrados
+- P122: figura do inventário cabe nos 128x160 do motor e alabarda cresce na mão; foto_jogo percebe o jogo que caiu
+- P171: resultado da rodada de ajuste
+- P191 a P194 registrados: passivas das racas, luz e escuridão, tracos no modelo
+- P166: provas da fila de equipe cheia e do sorteio com ritmo ajustavel
+- P172 e P173: componentes 1230 e 1240 com conferidor e teste; P171: prova volta ao mundo pela Lua; aval dos talentos; P182 a P190 registrados
+- P179 a P181 registrados; causa dos feiticos inuteis na dificuldade máxima; prova do save do começo; roteiro da montagem
+- P122: bonecos gigantes, prova em jogo e motivos da cobertura; P169: leitor dos gatilhos de chefe
+- P174 a P178: primeira colheita de bugs conhecidos, medida na versão final; guarda sem equipe tirada
+- P171: causa do save do começo e componente 1210; guarda sem equipe no roteiro; P81 e P164 prontos; P172 e P173 registrados
+- Decisões do Rafael: itens gigantes liberados, regras B, recrutáveis e rostos repetidos na versão 2
+- Rupert pinta quem esta no retrato (PartySlot), filete da dica inteiro, P167 pronto e trabalho dividido
+- 1180 e 1190 (P109), aviso do diário em pedra (P100), P159 provado; Rupert volta a copia por defeito de vaga
+- Depois da troca feito; espada da missão da Voz, opções e criacao provadas na final
+- Druida com as cinco magias do IWD1 (1170), Concha Divina (1175), provas novas no portão e 16 pedidos provados na versão final
+- Versão final trocada; Terremoto provado (P162); pedidos de estresse P163 a P170
+- Troca simulada em 0, espera o Rafael
+- P89: os 75 talentos do IWD2 com destino; tela de poderes de alto nível descartada com prova; 2 textos para a próxima montagem
+- P142 fechado na copia; fontes do P122 (desenho parado) e do P109
+- Provar_porta devolve a data da área
+- Catalogo único (P107) na auditoria; matriz sem celula aberta; roteiro da candidata
+- Reguas da flecha (elmo de fabrica) e dos golpes (motivos); machado Z1AX1HHO com os três golpes na próxima montagem; candidata congelada
+- Provar_final: portões dos componentes 977 a 1160
+- 1150 (Baeloth sem magia a mais por círculo) e 1160 (cor própria em toda parte de arma, escudo e elmo); prova dos recrutáveis por nível (P142); docs das animações (P105) e da mão com a arma (P117)
+- Gancho das provas no fim do menu de magias (a queda era nossa); auditar_tudo acha a foto da história num clone; XP do Subrace anotada no P84
+- Dica e cursores do IWD2 vistos em jogo; 1110 devolve a tinta de 113 itens; flecha nos quatro lados; drow até o fim
+- Foto_jogo: 4 s entre Um jogador e Novo jogo
+- Falta a celula do Rupert nos Fossos Negros
+- Nota do bp2
+- Tinta corrigida
+- 1110 a 1140 na copia: ícones, cursores, elmos e bordao, surto de cor (P121, P106, P129, P146); formas do druida em foto (P94)
+- Prova_criacao_iwd2: CAMPANHA=bp1|bp2 cria nos Fossos Negros, e reprova quando a partida não entra no jogo
+- Foto_jogo: quando a prova para num log que não vem, guarda a tela em que parou (parou.png)
+- Prova em jogo das cancoes do Icewind Dale nos bardos recrutados (P94)
+- Herói importado mantem corpo, raça e cores na janela de aparencia (P97, P38), provado em jogo na copia
+- 1100: as seis cancoes do Icewind Dale nos três kits de bardo (P94), falta ver em jogo
+- Fotos do chapéu de mago (P126) e dos quatro itens de cor duvidosa (P129), na prova dos corpos
+- 1090: Lâmina de Aihonen +5 sempre, também na descrição (P161, decisão do Rafael)
+- 1080 (chapéu em todas as racas)
+- 1060 (estocada nos corpos antigos do BG1, escudo do halfling) e 1070 (flecha na corda visivel), no fim da pilha
+- Flecha_na_corda: os corpos antigos do BG1 (WPL, WPM, WPS) também ganham a flecha, com tabela da mão própria; flechas() leva os 12 arquivos; falta ver em jogo
+- Matriz: motivos do 1030 e do 1050
+- Flecha_na_corda: haste clara com contorno escuro, penas e ponta de metal; a de 1 ponto conta como falta e e trocada; falta ver em jogo (P105, P117)
+- P94: usos da Proteção do paladino provados em jogo
+- Componentes 1020 a 1050 (itens certos, cor que segura, usos da Proteção do paladino, bonecos); P151 provado
+- Foto_jogo: campanha pelo nome, com as alturas numa tabela so (o roteiro black-pits abria o Icewind Dale); falta ver em jogo
+- P151: componente 1010 (recusado depois da missão espera na estalagem), gerador, portão e prova; prova dos golpes (P118)
+- Provar_dominios_jogo: a magia medida sai da instalação (uvw214 deixou de existir com a versão de sacerdote da Força do Touro); falta ver em jogo
+- P93 provado na copia (28 pergaminhos e Ferir); componentes 995 (golpes, P118) e 1000 (quatro na estalagem, P25)
+- Ferir do IWD1 (977), alto nível (990), provas de todos os pergaminhos novos
+- P155 e P93 na copia: Porta Dimensional contra grade e porta maciça, 1298 áreas auditadas; clérigo ganha as três do uvmmon7; P159 rodando
+- P155 e P156 provados na copia: vaca acerta so o alvo, provas em jogo, docs/FEITICOS-OCULTOS.md
+- P155 e P156 na copia: componente 977 (feiticos ocultos viram escolha, com pergaminho nos 6 jogos); instalar_na_prova.sh refaz os componentes seguintes na ordem
+- Proximo e o P155
+- P154 na copia: componente 985 (textos dos feiticos e das sub-racas dizem o que o arquivo faz) e auditar_subracas.py
+- P158 na copia: círculo da área visto e medido em jogo, igual ao raio do projétil
+- P157 e P159 vistos em jogo na copia; conferir da interface acusa a ficha das racas apagada; foto_jogo aponta o mouse e guarda o Baldur.lua
+- P93: 126 de 126 casos certos em jogo na copia; imunidade da própria magia não barra mais o resto (Casco, IWPR222, IWWI601) e a auditoria confere isso; 975 e 980 em chamadas separadas
+- P157 a P159: opções do motor lidas do executável e página Todas as Opções gerada da mesma tabela; Sair da partida grava as opções
+- P93: raios das áreas na escala certa, Laço Elétrico e Casco de Tartaruga consertados; provas com inimigo; tranca por copia; P157 a P159 registrados
+- P93: provador das magias novas do IWD2 em jogo; 3 grupos rodados; Laço Elétrico sem ferir (aberto)
+- P93: as 48 magias do IWD2 geradas da ficha original e instaladas na copia (975); testes
+- P93: as 48 magias do IWD2 em dados, leitor de criatura e de ficha; domínio provado em jogo (P96); P153 a P156 registrados; lista das magias iguais (P152)
+
+## 24/12/2026
+
+- Domínio: a prova clica no quinto poder
+- Respostas do Rafael nos pedidos e na versão 2
+- P95/P96: prova dos 15 kits do IWD2 na criacao e do domínio em jogo; genero e raça certos no motor da criacao; P99: gerador local de retratos
+- P96: magias de domínio do IWD2 no componente 980; poder de kit novo aceito nas comparações; destino do mapa medido de novo
+- Provas clicam pelo nome do botão, nas duas interfaces; P97: os seis iguais em jogo; P78: causa das vozes mudas
+- P78: Jini fora por decisão do Rafael
+- P96: prova em jogo dos dez poderes dos kits do IWD2, na bateria final
+- P96: kits do IWD2 no componente 970; P121: tinta de mais 4 itens; P107: nome legivel de cada aparencia no EEKeeper
+- P78 e P87, parcial: ordem dos mods de personagem e o que cada um mudou do original
+- P119: figuras das racas provadas em jogo no clone
+- P119: cada raça nova com figura própria no inventário, arma e elmo na mesma escala; P96: paladino provado em jogo
+- Resposta do Rafael sobre os retratos: B com amostra antes
+- Copia: criaturas do IWD1 com os números originais (P149), nomes (P108), Proteção contra o Mal do paladino (P96), balas atordoantes em todas as lojas; detector de figura igual no inventário (P119); lista congelada
+- P80: conferência e remendo do asterisco nos recrutáveis de mod, com a previsao dos pacotes baixados
+- Prova dos corpos olhada; motivo do CDDETECT acertado
+- Racas novas com corpo de armadura completa; flecha na corda; tinta e ícones do original; lobos do BG1; guia de missões le a ação certa; portões novos da final
+- Ressuscitar não troca mais o corpo escolhido (componente 3 do univo_aparencia); mira das provas pelo ui.menu; armas de monstro do IWD seguras; P99 na copia
+- Itens do IWD com os números do original (181), 14 textos, som que faltava; criacao das racas 13 de 13; roteiro e troca da final
+- P148: auditoria unica por pedido; P95: kits da saga em 0; provas de corpos e racas reprovam com erro de Lua; equipe de racas novas para a passagem
+- Criacao das racas novas em qualquer classe e sexo com conferência do save; P93: tabela das 309 magias do IWD2; sim dele para a final registrado
+- Bloco 13: racas novas provadas na criacao e em jogo; rodada.json nas provas
+- Nove racas do Complete Book of Humanoids na criacao de personagem (componente 2 do univo_aparencia), números do livro, testes e provas
+- Corpos das nove racas novas provados em jogo na copia, nos dois sexos; focinho do kobold, gnoll e bugbear; 0 par repetido nos modelos novos
+- Bloco 12: corpos das racas provados em jogo; seis racas no meio
+- P145: 31 transformacoes ida e volta em 0; P144: lobisomem femea a partir do original
+- Corpos das racas: montagem, prova em jogo e ligacao com a janela; P145: a forma volta por poder ou Dissipar Magia; P138: relatorio dos feiticos
+- P141: régua dos kits (urso, mago desvairado, discípulo do dragão); gerador de corpos por raça e sexo
+- P140: 49 duplas em 0; P119/P134/P143/P144: cabecas próprias por raça e sexo
+- P146: tabela do surto linha a linha e petrificação
+- P138: 21 números de item que so a traducao errava
+- P130: ficha de desenho de todos os itens visíveis
+- P145: prova das transformacoes do jogador; surtos com repintura pela janela
+- Itens: lista do que o texto diz e o arquivo não faz; surtos sem resistência
+- P140: classe dupla para patrulheiro não fecha mais a tela (componente 640); prova de 15 duplas; P146: prova dos surtos
+- P138: raio, tempo e alcance dos textos de feitiço; P140: prova de todas as classes duplas
+- P139, P141: progressao de todas as classes por tabela e em jogo; P138: auditor dos feiticos e dos números nos textos
+- Janela do Rupert na copia (P128, P131, P132); pedidos P138 a P148 da revisão geral
+- Medidas de 24/12 que estavam so em rascunho: itens vestidos, Rupert e corpos de monstro
+- P137 provado
+- Triagem da pergunta do endereco
+- P136 provado
+- Triagem da fala de continuar
+- P136: projeto no NVMe
+- P135 provado
+- P135: copia dos pedidos e do historico em outro disco a cada commit
+- P133 e P134: racas novas com corpo de personagem e itens na escala delas; medido que os corpos de monstro não mostram equipamento
+- P131 e P132: Rupert pinta na hora ou vende a tinta com previa; P128 corrigido
+- P130 e regra geral: todos os itens com ícone e boneco proprios; os casos citados são exemplos
+- Pedidos P127 a P129: itens pintaveis, janela do Rupert com preço, ícone e bonecos iguais
+- Corrige a contagem de códigos de escudo
+- Pedidos P123 a P126: bonecos de armaduras, elmos, escudos, bolsas e arma guardada; medido o que ha hoje
+- P119 e P120: corpo e armas com nome próprio aceitos pelo motor, provado na copia; pedidos P121 e P122
+- P103 e P113 provados na copia; P119 e P120: racas com corpo repetido e armas com boneco repetido, medidos
+- P98, P101 a P103, P110, P113, P114: janela de aparência na criação e no inventário, provada na cópia; pedidos P115 a P118
+- Univo_aparencia: fontes do mod no repositório
+- P98 e P101 a P103: troca de modelo e sete cores provadas na copia; mod univo_aparencia com 175 modelos; pedidos P107 a P114
+- Pedidos P101 a P106: aparencias por raça, cores, bonecos antigos e novos, pacotes de modelos, animações
+- P83 e P97: criacao de personagem do IWD2 na copia, provada clicando; equipe do Rafael no topo dos prontos; prova rapida
+- P83: todas as opções do IWD2 na copia, provadas mudando, gravando e reabrindo
+- P83: loja do IWD2 (sete telas) na copia, provada clicando; conferência de lojas pedidas que não existem
+- P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opções e capítulo com desenho próprio, na copia; console consertado
+- P83: diário, mapas, recipiente e saque do IWD2 na copia; pedidos de equipe fixa, aparencias e retratos
+- Regra do Rafael: dados originais, sem reequilibrar
+- Decisão do Rafael: todos os kits e as habilidades de classe de todos os jogos
+- P83: livros de magia do IWD2 na copia e barra de rolagem consertada; P92 e P93, kits e magias dos IWD
+- P83: inventário, cores, ficha e informacoes com as telas do IWD2, na copia
+- P83 em andamento
+- P83: leitor das telas do IWD2 e HUD dele numa copia, com clique provado
+- Regras da saga decididas pelo Rafael: talentos, perícias e sub-racas próprias
+- P83 a P88: interface clássica guardada com volta, explicação do IWD2 e plano das quatro frentes
+- Triagem: sim dele para apagar as cópias, ja feito
+- Pedido: HUD do Icewind Dale 2 na saga toda
+- P77: escolha dele registrada, 130 de 131
+- P78 a P82: todos os mods de personagens; baixador com filtro e teste; ordem da montagem nova
+- P76 e P77: todos os componentes instalados ou não, e a lista de personagens para escolher; P10 e P75 prontos
+- P49: sim ou não com motivo para cada mod de personagem da lista
+- P75: todos os testes do jogo num comando e de madrugada
+- P10: vozes do IWD2 na versão final; prova de som pela gravacao do jogo
+- P10: IWD2 baixado; vozes comparadas pelo som (30 iguais, 12 novas); transcritor local das legendas
+- P10: Heroic aberto para baixar o IWD2 do GOG
+- P10: GOG aberto em janela própria para ele logar
+- P10: aguardando o instalador offline do IWD2
+- Quedas de 24/12 tratadas: todas de provas e montagem
+- Auditoria final em 0: P19, P45 e P55 prontos
+- P19: nove textos do diário do IWD1 e as interjeicoes que restavam em ingles
+- P19: Icewind Dale 2 em português na versão final; fichas por regra e nomes a mão; 940 vende o comum do IWD2 nos outros jogos
+- P19: nomes do IWD2 traduzidos a mão e falas curtas no tradutor local
+- P19: tradutor do IWD2 que roda no próprio PC, com conferência e retomada; P20 pronto
+- P19: restos em ingles fora do IWD2 traduzidos (falta instalar)
+- P43: a versão modificada do Rafael roda no Linux pelo motor nativo, com save dele carregado e gravado
+- P57: os 42 recrutáveis até o Trono; P20: comparação visual e quadros
+- P63: conteúdo cortado com fonte, livro dos nomes proibidos (930); P57: prova do Trono para os 42 recrutáveis
+- P64: companheiros e personagens importantes conferidos com a wiki, com link e motivo
+- P46: fichas sem campo quebrado (componente 920) e biografias dos companheiros revisadas, com teste
+- P55: auditoria unica com relatorio; P31, P21 e P48 fechados
+- P47: editor de personagem que não quebra a ficha, com prova; P17
+- Lote 2 na versão final; conferencias ajustadas; P53, P18 e P22 provados
+- Prova de quem se despede e espera (P35)
+- P11: falas dos companheiros no Vale instalam de verdade e foram ouvidas em jogo; condição trocada do mod corrigida
+- P18 comparado, P74 medido, fotos dos grupos, falas dos companheiros em português
+- Prova do BG2 ao Trono de Bhaal (0) e recrutável nas viagens ao Vale
+- Aviso do fim do Vale vale também em combate; prova em 0
+- 890 aviso antes do fim do Vale, 900 itens inacabados, prova dos avisos
+- 880: dos Fossos Negros a Fortaleza da Vela com a mesma equipe, com prova
+- Capuz do Korkorran devolvido, itens orfaos contam efeito de magia, viagem 1 em 0
+- Baldur's Gate: 16 objetos prontos sem dono a venda (870), interface e efeito devolvidos na volta do Vale (810), matriz e pontas soltas
+- Ultimas falas do IWD1 em português; ingles medido por fala alcancavel
+- Defeitos do original: varredura de referencias quebradas com motivos, musicas mudas e caixote vazio (860)
+- Recrutáveis completos (850), magias por classe conferidas (P37), conferencias novas na bateria
+- Guia de missões no diário (820), unicos sem repetição na saga (830), provas de viagem e guia
+- Viagem ao Vale do Vento Gelado: traducao (104 textos), feitiço acidental (810), prova de ida e volta; compra provada em 5 lojas
+- Matriz mod x jogo, universo único (790) e pontas soltas do IWD2 (800); prova de compra; emboscada não e falha do mapa
+- Instalador: foto nova quando o passo ganha componente; convite na bateria; 780 na versão final
+
+## 23/12/2026
+
+- 780 provado em copia; prova dos objetos sem sorte; ler_spl le a versão final
+- P34 e P65 prontos; componente 780: Neera convidada com a equipe cheia (em prova numa copia)
+- Triagem: prioridade de memória para o EET
+- Triagem da fala de 23/12 23h28
+- P23 pronto (1 h de jogo sem queda); 760 e 770 na versão final; bateria em andamento
+- P33: a Neera acompanha como convidada com 6 na equipe (motor provado em copia); desenho do componente 780
+- P34 provado em copia (familiar de cada um, com mochila); provas semkit e familiar entram na bateria final
+- Prova do familiar: copia os saves na hora certa (o jogo guarda so 4)
+- P1 pronto; 760 vale com e sem kit; 770: um familiar para cada pessoa da equipe, em prova; lançador de provas
+- Passagem: a prova seleciona a equipe antes de viajar; classes unidas espera o mundo; queda da prova fechada
+- P66 pronto: tabela de todas as classes e kits; componente 760 (poder de kit com duas classes) escrito, em prova; desenho do familiar por pessoa (P34)
+- P65: multiclasse com kit nunca ganha o poder ao subir (defeito do jogo original), conserto desenhado; roteiro longo da prova vai em arquivo
+- Lote dos recrutáveis 22 de 22: a prova lê as vagas do Anel de Acuidade; passagem com folga na despedida da Imoen
+- P8, P24, P36 e P60 prontos; prova de 1 h de jogo; defeito das classes unidas registrado
+- Passagem BG1 > Dragonspear > BG2 com a equipe do Rafael provada numa cópia, sem perder nada; kits na prova das classes; sair e voltar nas classes unidas
+- Provas esperam a máquina ter folga e repetem o que ficou sem prova; auditor vê kit e efeito 319 (P60); prova da passagem BG1 > Dragonspear > BG2
+- Pedidos de 23/12 à noite registrados (Boddil, cópia idêntica, cache do Gradle)
+- Mapa-múndi grande na versão final com nomes e ligações do original, prova de viagem pelo mapa e bônus de raça conferido
+- Bônus de sub-raça contra tipos de criatura (750), Boddil sem um lote de martelos, prova em cópia idêntica e foto do arsenal na versão final
+- Disco em 4,3 GB trava a instalação do 730 e 740
+- Equipe do Rafael provada na versão final (P38); arsenal do Black Pits (730) provado numa cópia
+- P2 e P27 prontos na versão final; provar_hla.py prova o nível épico em cinco trechos da saga
+- Lojas 710 e 720, título do Icewind Dale II no menu, prova das 8 campanhas e atalho da versão final
+- Versão final: continuidade 5, vagas 700, retratos, vozes e dificuldade aplicados; leitura confere retratos e vozes
+- Pedidos medidos nela
+- Consertos achados na versão final: itens únicos ficam com o dono (continuidade 5), vagas de feiticeiro (700), vozes de feitiço e retratos no piloto
+- P55: provar_final.sh junta as provas da versão final; auditor reconhece sorteio de tesouro
+- Piloto da EET-iwd: pronta (23/12/2026 18:12)
+- P59: objetos do ofício (690) e Garrick e Quayle no BG2, provados em jogo numa cópia; instalador atualiza os nossos mods a cada passo
+- Piloto da EET-iwd: parou (23/12/2026 17:58)
+- P66 e P70 provados em jogo numa cópia: reforço das classes fracas (sem o falso defeito do discípulo de dragão) e toda raça em toda classe (univo_eet 680)
+- P66: classes medidas por nível (medir_classes.py) e reforço das fracas (univo_eet 670), instalado e medido numa cópia; falta a prova em jogo
+- P58 a P60: fichas coerentes (650) e capacetes variados (660), provados em jogo numa cópia; auditor de todas as fichas; passo univo-fichas no instalador
+- P65: vigia no lançador põe o save "Classes unidas" ao lado, provado em jogo numa cópia; manual explica; provas_dupla.sh
+- P67 e P68: arma proibida e partida sem depuração provadas em jogo numa cópia; manual avisa da mochila cheia
+- Quedas da sondagem da classe dupla tratadas
+- P68 e P69: manual e resumo da classe dupla (univo_eet 640), provados em jogo numa cópia; desistir não apaga mais as perícias (defeito do jogo original); passo novo no instalador
+- P56/P57: prova do lote sem teclado (uvTick); grupo 4 dos dispensados: 20 de 20 iguais, numa cópia
+- P65: conversor de classe dupla provado em jogo; P67: estrelas da classe antiga nunca se perdem (univo_eet 630); pedidos P68 e P69
+- P65: classe dupla volta a evoluir sem a marca de classe original, provado em jogo; prova dos dispensados sem teclado; docs/CLASSES.md
+- P32: consertador dos saves quebrados (só em cópia), provado em jogo com duas equipes dele
+- P32: o caminho dele pela tela Remover membros não quebra em duas equipes; prova liberada ao Univo
+- P32: três cenários sem quebrar; prova pela tela Remover membros, sem teclado; pedidos P65 e P66
+- P32: vida base cai 1 ponto em algumas voltas (achado nos saves); provas com recarga na partida e com 5 voltas
+- Vozes: regra do IWD2 como base mais o que só o IWD1 tem
+- Provar_volta: posição nunca negativa (o teste falhava)
+- 20 recrutáveis provados do BG1 ao BG2 numa cópia; P32 em prova com a equipe dele; foto_jogo espera pelo log
+- Recrutáveis do BG1 e de Dragonspear chegam ao BG2 (provado numa cópia); equipamento dos dispensados; pedidos P58 a P64
+- Instalador: passos itens-iwd e continuidade no fim; piloto e vigia seguem o último passo da lista
+- Captura SoD > BG2: itens e ouro voltam nos escombros (provado numa cópia); pedidos P53 a P57
+- Passagens entre jogos levantadas; mod de continuidade: volta do IWD sem perder itens nem ouro (itens provados numa cópia)
+- Itens perdidos do IWD1 devolvidos (mod itens_iwd, provado numa cópia); console do jogo no foto_jogo
+- Pedidos de continuidade, itens e colecao
+- Triagem de correções do IWD e recrutáveis (P48, P49)
+- Biografia da equipe entregue pelo script de mundo (o motor apaga o campo 74 na criação); leitor da lista de mods; pedidos P48 e P49
+- Pedidos P46 e P47
+- Lista de pedidos do Rafael: 45 itens com critério de pronto
+- Equipe: cor da sub-raca antes da do Rupert e .bio junto; pedidos do Black Pits e do feitiço
+- Mapa-mundi com todos os jogos provado numa copia; pedido do arsenal do Black Pits registrado
+- Piloto da EET-iwd ligado
+- Sim do Rafael: provas apagadas, vozes-jogador liberado, piloto da EET-iwd autorizado
+- Interface e Black Pits > BG1 provados com foto na EET-iwd; roteiros prontos no foto_jogo
+- Vozes de jogador do IWD1 no EET (mod gerado e provado com foto); piloto e vigia para qualquer base; menu com as campanhas do IWD
+- IWD1 instalado na base EET-iwd; passos de IWD, LeUI e Nostalgia; músicas em minúsculas; vozes de jogador que faltam
+- IWD1 e IWD2: baixador com commit fixo; decisões do Rafael e ordem da próxima instalação
+- Menu de campanhas em pt-BR nas duas versões; como se chega ao Icewind Dale e o Black Pits antes do BG1
+- Tela preta resolvida: shaders do LightingPack com inteiro em float; o instalador conserta e o teste reprova shader recusado
+
+## 22/12/2026
+
+- Falta só o teste dele
+- Piloto da EET-saga: pronta (22/12/2026 23:22)
+- Instalador: saída 3 do WeiDU (instalado com aviso) segue e é testada; faltando componente, continua parando
+- Piloto da EET-saga: parou (22/12/2026 22:25)
+- Iconv das instalações guardado como executável: num clone fora do NTFS ele não rodava e os acentos quebravam
+- IWDification sem 160 e 170: conflito com a progressão de magia do CDTweaks 2391 e 2401, a da versão do Rafael
+- Piloto da EET-saga: parou (22/12/2026 18:09)
+- Piloto automático da EET-saga: espera, retoma falha de tela, confere e relata
+- Rupert e hammers no Linux: barra dupla, sobras de conversão do Windows e tabela de codificação do pt_br
+- Conferência final da cópia nova num comando, dificuldade do BG1 (simulação) e as 2 quedas fechadas: teste por SSH do notebook
+- Duas quedas da principal registradas: conexão X11 perdida e lsfg-vk na saída, a confirmar
+- SCS do BG2: fora os 4 que só o Ascension permite (25 componentes)
+- SCS do BG2 (29 componentes) com o sim do Rafael; 69 textos em pt-BR; fora os que mudam história, regra ou pedem o Ascension
+- Instalador: mod sem LANGUAGE (bggo), idioma de todos os passos conferido antes, acento quebrado exige desfazer
+- Instalador: iconv grava também na gêmea em maiúsculas (0 acento quebrado no UB)
+- Instalador: iconv que acha o arquivo em maiúsculas (acentos do pt-BR) e conferência de acentos a cada passo
+- Instalador: mods de conteúdo, itens e univo_eet na ordem do PONTAS-SOLTAS; disco medido a cada passo; base terminada recusa mod de antes do EET_end
+- IWDification completo em pt-BR aprovado e no instalador; 620 (2ª etapa) aprovado instalado numa cópia
+- Componente 620, 2ª etapa: 110 falas de 42 pessoas; corrige o laço de quem voltava e ia embora de novo (falta provar instalado)
+- Base antiga do EET aposentada (reversível); hostis ficam como no original
+- Componente 620: quem se despedia para sempre espera na estalagem (66 falas, 23 pessoas), provado numa cópia
+- Traduções antigas nos termos oficiais; trava contra 'staff' = equipe
+- IWDification em pt-BR: 295 textos revisados; montar tira do jogo as frases que o mod procura
+- Tradutor: termos oficiais com acento na instrução
+- Tradutor em paralelo com termos oficiais; IWDification 30 e 40 aprovados na cópia
+- Traduzir_tlk: sobras em inglês da edição oficial do BG1; traduzir_mods: lotes em paralelo e IWDification
+- Prova do IWDification 30 e 40 em andamento
+- Traduzir_tlk: 203 textos em inglês na base instalada (capítulos, mapa do BG1, feitiços do SCS) passam a pt-BR
+- Antiga com defeito provado
+- Instalar_mods: recusa base com WeiDU aberto por fora
+- Instalar_mods: um instalador por vez em cada base, com trava herdada pelo WeiDU
+- Instalar_mods: tira o CDTweaks 3123 da lista compartilhada (falha na base antiga e travava o instalador)
+- Dois instaladores na base antiga
+- Mod univo_eet: sistema de raças e sub-raças (600) e magias drow visíveis (610), provados numa cópia; equipe do Rafael na lista de prontos
+- Mod univo_eet: equipamento e proficiências de 33 recrutáveis (componente 500), provado numa cópia; prova em paralelo
+- Equipe criada: defeito dos especiais repetidos provado num save; plano do convidado e dos familiares
+- Mod univo_eet: 6 recrutáveis sem missão presa ao lugar esperam na estalagem; medidor de posições livres
+- UB: duas correções da revisão r48; método do CDTweaks para mover recrutáveis anotado
+- Mod univo_eet: único que a equipe já tem sai da loja (20 itens), provado numa cópia do jogo
+- Únicos repetidos: leitor com scripts e diálogos, candidatos ao corte e a passagem de equipamento do EET
+- MSFM em pt-BR: descrições dos 4 componentes usados revisadas; fala só o Staff of Wizardry, fora da seleção
+- Mod univo_eet: arremesso em toda loja e machado de duas mãos, provado numa cópia do jogo
+- Rupert e Hammers em pt-BR revisados; validador recusa texto sem acento e a montagem usa os rótulos oficiais das fichas
+- Fila de tradução com trava, reaproveitamento e títulos iguais; UB em pt-BR completo e revisado
+- Guia no jogo e viagem entre os jogos: pedido, regra da história e plano
+- Pedido das lojas e itens únicos: leitor, medidas no EET e plano
+- Crash_eet: fonte das unidades no parise-linux e aviso claro com o SSD solto
+- Corrige a contagem dos recrutáveis (31 de 33; 25 no baldur.gam)
+- Molde dos recrutáveis lido por script: defeitos, onde nascem no EET e proposta de grupos na estalagem
+- Triagem dos mods novos fechada pelo código; tradutor com UB, Rupert, Hammers e MSFM; pedido dos personagens na estalagem
+- Pontas soltas: triagem dos mods e SHA dos 5 pacotes novos
+- Crash_eet: quedas do jogo viram relatório no projeto; base = versão modificada do Rafael
+- Pesquisa do remaster visual: mods que não mudam regras, com a medida dos mapas
+- Textos regex do cdtweaks fechados
+- Consertar_tlk_eet: devolve ao pt_BR os textos do BG1 que o EET gravou no en_US (23.406 falas mudas)
+
+## 21/12/2026
+
+- Tradução do SCS completa (567 textos) e revisada; marcador de gênero facultativo na validação; nomes oficiais no cdtweaks e subrace
+- Tradução dos mods: SCS no traduzir_mods, instalar_mods --idioma pt_BR, glossário (PACA0), pesquisa da base
+- Testar_estabilidade: -9 do sistema reprova, pasta sem executável devolve 2; testes fora do _logs real
+- ORDENS: teste aprovado; tradução dos mods vira projeto à parte (decisão do Rafael)
+- Testar_estabilidade: nunca sem tela (2), saída antes do tempo reprova, SIGKILL no fim, EET_end lido do WeiDU.log, menu ausente reprova (régua do coordenador 10/10; suíte 118)
+- ORDENS: revisão 22h52 (WeiDU.log lido e não usado; código 2 do jogo vira erro de execução)
+- ORDENS: o teste real das 22h27 não tem log (não vale); jogo fechado enquanto o SCS instala
+- ORDENS: EET_end sem diferenciar maiúsculas
+- ORDENS: revisão do testar_estabilidade das 22h24 (saída 0 cedo ainda passa; sem tela e EET_END faltam)
+- ORDENS: aviso no topo (A-D velhos; a tarefa atual é a do fim; a volta das 22h16 girou)
+- ORDENS: o 100% funcional era falso (teste sem tela); mods pt_BR rodando; consertar testar_estabilidade
+- Instalar_mods: registro velho não pula passo (o eet/ refeito em pt_BR deixou SCS, IWDification, PPE, HGO, Lighting e EET_end de fora, calado; o jogo abria com o aviso do EET_end)
+- Passos do Rafael não conferidos)
+- Test_testar_jogo: acrescido teste versão não lida+menu e WeiDU.log pt_BR/en_US
+- Testar_jogo: fallback quando versão não lida mas jogo chegou ao menu (motor Linux não imprime versão)
+- Corrijo testar_jogo.py: adiciono modo --headless para ambientes sem display
+- ORDENS: revisão do coordenador de 21/12 11h55 (testar_jogo saiu 2
+- Eet: relato da instalação dos mods pt_BR concluida (classic-movies, subrace, cdtweaks) e proximo passo atualizado
+- Eet: ptbr_tudo encadeia refazer pt_BR, acrescentar e instalar mods (simulação por default) com testes (92 verdes)
+- EET: commit pre-reinstalação pt_BR
+- Eet: traduzir_mods acha o mod em inglês na foto mais nova quando a pasta ativa ainda não tem (refazer pt_BR); erro claro com --pasta; 2 testes (87)
+- Eet: adicionar seção Feito pelo Univo e finalizar rodada 15
+- Eet: acrescentar medição de mods (cdtweaks, classic-movies, subrace) e atualizar proximo passo
+- Eet: restaurar seção 02:05 e acrescentar novas versões depois dela
+- EET: primeiro commit local (memória, ferramentas, tradução recuperada, docs); jogos fora

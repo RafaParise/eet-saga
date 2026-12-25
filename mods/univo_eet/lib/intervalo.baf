@@ -1,0 +1,8 @@
+IF
+  !Global("UV_INTERVALO","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RealSetGlobalTimer("A7-IntervalSaveTimer","GLOBAL",THREE_HOURS)
+    SetGlobal("UV_INTERVALO","GLOBAL",1)
+    Continue()
+END

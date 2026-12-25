@@ -1,0 +1,92 @@
+menu
+{
+	name 'CHARGEN_DUALCLASS'
+	align center center
+	ignoreesc
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+	}
+	label
+	{
+		area 223 28 578 37
+		text "DUALCLASS_TITLE"
+		text style "title"
+		text align center center
+	}
+	label
+	{
+		area 221 83 580 26
+		text lua "characters[currentID].name .. ' - ' .. characters[currentID].class"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 29 193 269 423
+		bitmap lua "characters[currentID].portrait"
+	}
+	text
+	{
+		area 728 196 265 416
+		text lua "uvDuplaTexto()"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 351 145 324 41
+		bam UI2GRA
+		sequence 0
+		clickable lua "createCharScreen:GetCurrentStep() == const.STEP_DUALCLASS_CLASS"
+		glow lua "createCharScreen:GetCurrentStep() == const.STEP_DUALCLASS_CLASS"
+		text "CLASS_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 351 189 324 41
+		bam UI2GRA
+		sequence 1
+		clickable lua "createCharScreen:GetCurrentStep() == const.STEP_DUALCLASS_PROFICIENCIES"
+		glow lua "createCharScreen:GetCurrentStep() == const.STEP_DUALCLASS_PROFICIENCIES"
+		text "SKILLS_BUTTON"
+		text style "button"
+		text point 11
+		action "createCharScreen:OnMenuButtonClick()"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "createCharScreen:GetCurrentStep() == const.STEP_DUALCLASS_DONE"
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+}

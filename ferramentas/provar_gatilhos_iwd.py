@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""provar_gatilhos_iwd.py - P169, numa COPIA: dispara em jogo os gatilhos do Icewind Dale 1 com relato publico de defeito (IWD1_EET, issues 29 e 35) e le o resultado no save
+
+  trolls    os 10 trolls e mortos-vivos do IWD com o anel IDTRLREG (e o do BG2, de controle): 300 de corte nao mata, derruba; 200 de fogo no chao mata        (issue 29)
+  purvis    achar o corpo na casa do Baldemar, ouvir o Purvis e sair: ele tem de esperar la fora, ativo e hostil                                             (35, 1)
+  vaarglan  recusar ajuda ao Vaarglan: os seis tem de ficar para a luta                                                                                       (35, 2)
+  malavon   Malavon entra na luta e tranca a saida; morto, a saida tem de voltar                                                                              (35, 3)
+  templo    Everard solto: a porta do templo de Tempus (fim do IWD1) abre e leva para dentro                                                                  (35, 4)
+Uso: python3 provar_gatilhos_iwd.py COPIA DESTINO [--casos trolls,templo] [--juntos 1] [--so-comparar]   (~2 min por caso). Saida 0 = certo; 1 = defeito; 2 = sem prova
+"""
+import argparse
+import re
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import prova_rapida as p  # noqa: E402
+import provar_cancoes as can  # noqa: E402
+import provar_estresse_recrutas as pe  # noqa: E402
+import provar_passagem as pas  # noqa: E402
+import provar_volta as v  # noqa: E402
+from lojas_itens import Leitor, res  # noqa: E402
+
+E = p.r.eval_
+TROLLS = ["dlsnotr", "invistrl", "revnant", "rndrevn", "rndstrol", "troll", "trollsno", "trollt", "trolly", "wtsnotro"]
+CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo"]
+MORTO, INATIVA = 0x800 | 0x400 | 0x200 | 0x100 | 0x80 | 0x40, 0x100
+# o heroi do save tem 12 de vida: em 25/12 o bando do Vaarglan o matou antes de a cena ser gravada
+IMORTAL = [(700, E('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0))')), (700, E('ActionOverride(Player1,XEquipItem("MINHP1",Myself,SLOT_RING_LEFT,EQUIP))'))]
+# o Vaarglan so ataca se a conversa for pela ultima resposta
+ULTIMA = r"""
+function uvFala()
+  local t = Infinity_GetClockTicks()
+  if t - uvDito < 700 then return '' end
+  uvDito = t
+  local n = #worldPlayerDialogChoices
+  if n > 0 then worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[n].marker) else worldScreen:StepDialog() end
+  return ''
+end
+"""
+
+
+def controle(l):
+    """um troll do BG2 com o anel de fabrica, para a prova saber que o metodo mata troll que funciona"""
+    for n in l.nomes("cre"):
+        if n.startswith("troll") and n not in TROLLS and b"trollreg" in l.ler(n, "cre").lower():
+            return n
+    sys.exit("nenhum troll de controle")
+
+
+def simbolo(l, arq, n):
+    a = l.over.get(f"{arq}.ids")
+    t = (a.read_bytes() if a else l.jogo.conteudo(arq, 0x3F0)).decode("latin-1")
+    return next(m[2] for x in t.splitlines() if (m := re.match(r"\s*(0x[0-9a-fA-F]+|\d+)\s+(\w+)", x)) and int(m[1], 0) == n)
+
+
+def espacados(l, area, quantos, passo=160, centro=(1500, 1500)):
+    """postos com `passo` de folga entre si: com 48 (o do `escolher`) o alvo mais perto do heroi podia ser o troll do posto vizinho"""
+    livres = [pe.pl.centro(c) for c in pe.pl.candidatas(pe.pl.ler_busca(l.ler(area + "sr", "bmp")), pe.pl.ler_area(l.ler(area, "are")))[0]]
+    out = []
+    for x in sorted(livres, key=lambda q: pe.pl.dist(q, centro)):
+        if all(pe.pl.dist(x, y) >= passo for y in out):
+            out.append(x)
+            if len(out) == quantos:
+                return out
+    sys.exit(f"{area}: so {len(out)} postos com {passo} de folga")
+
+
+def fases(caso, l):
+    g = lambda **k: " ".join(E(f'SetGlobal("{a}","GLOBAL",{b})') for a, b in k.items())  # noqa: E731
+    salva = lambda n: E(f'SetGlobal("{pe.MARCA}","GLOBAL",{n})') + " " + E("SaveGame(1)")  # noqa: E731
+    vai = lambda a, x, y, ms=12000: [(ms, f"uvA('SetGlobal(\"UVP169\",\"GLOBAL\",1)') uvC:MoveToArea('{a}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x}.{y}]))"))]  # noqa: E731
+    um = [(300, "uvLog('um')")]
+    if caso == "trolls":
+        bichos = [*TROLLS, controle(l)]
+        postos = espacados(l, "bg2700", len(bichos))
+        out = [(12000, f"uvA('SetGlobal(\"UVP169\",\"GLOBAL\",1)') uvC:MoveToArea('BG2700')")]
+        alvo = {n: f'[0.0.{simbolo(l, "race", l.ler(n, "cre")[0x272])}.{simbolo(l, "class", l.ler(n, "cre")[0x273])}]' for n in bichos}
+        out += IMORTAL
+        for tipo, quanto in (("SLASHING", 300), ("FIRE", 200)):
+            for n, (x, y) in zip(bichos, postos):
+                out.append((250, E(f"ActionOverride(Player1,JumpToPoint([{x}.{y}]))")))
+                if quanto == 300:
+                    out.append((500, E(f'CreateCreature("{n}",[{x + 20}.{y}],0)')))  # pelo Lua ele nascia no canto do mapa e o golpe nao o alcancava (25/12)
+                    out.append((400, E(f"ActionOverride({alvo[n]},ChangeEnemyAlly(Myself,NEUTRAL))")))  # parado no posto: o alvo e o mais perto do heroi
+                out.append((350, E(f"ActionOverride(Player1,ApplyDamage({alvo[n]},{quanto},{tipo}))")))
+            out += [(2500, salva(1 if quanto == 300 else 2)), (300, "uvLog('um')" if quanto == 300 else "uvLog('dois')")]
+        return [(ms, "uvSolta() " + x) for ms, x in out] + [(500, "uvLog('fim')")]
+    if caso == "purvis":
+        out = vai("ID9106", 440, 640) + [(300, g(BODY_COUNT=4))] + vai("ID9107", 640, 470, 9000) + [(30000, "uvLog('cena')"), (4000, salva(1))] + um + vai("ID9106", 440, 640) + [(5000, "")]
+    elif caso == "vaarglan":
+        out = [(300, g(HOSTTOWER_ENCOUNTER=1))] + vai("ID9100", 2350, 1330, 8000)[:1] + IMORTAL + vai("ID9100", 2350, 1330)[1:] + [(45000, "uvLog('cena')"), (3000, salva(1))] + um + [(15000, "")]
+    elif caso == "malavon":
+        out = vai("ID8010", 1500, 700) + [(6000, g(Golem_Commands=2, SPRITE_IS_DEADMUMBER_HULK=4, SPRITE_IS_DEADMSIMULACRUM=1) + " " + E('SetGlobal("MAP_GROUP_HOSTILE1","ID8010",1)')),
+                                          (3000, salva(1))] + um + [(500, E('Kill("Malavon")')), (500, E('Kill("Malavon")')), (7000, E('Kill("Malavon")'))]
+    else:
+        out = vai("ID1100", 760, 700) + [(3000, salva(1))] + um + [(6000, g(FREED_EVERARD=1))]
+    out += [(4000, salva(2)), (300, "uvLog('dois')")]
+    if caso == "templo":
+        out += [(8000, E('ActionOverride(Player1,MoveToPoint([716.560]))')), (4000, salva(3)), (300, "uvLog('tres')")]
+    return [(ms, "uvSolta() " + x) for ms, x in out] + [(500, "uvLog('fim')")]
+
+
+def passos(caso):
+    return "log:UVREF.um " * 5 + "saves:s1,1 foto:um " + "log:UVREF.dois " * 3 + "saves:s2,1 foto:dois log:UVREF.fim"
+
+
+def ler(save, area):
+    """{"glob": {nome: n}, "atores": [(nome do ator, ficha de origem, hostil, ativo, vivo, vida)], "saidas": {nome: ligada}, "portas": {nome: aberta}, "onde": area do jogador}"""
+    g = v.gam_de(save).read_bytes()
+    o, n = struct.unpack_from("<II", g, 0x38)
+    glob = {g[o + 84 * i:o + 84 * i + 32].split(b"\0")[0].decode("latin-1").upper(): struct.unpack_from("<i", g, o + 84 * i + 0x28)[0] for i in range(n)}
+    a = next((d for q, d in pas.ler_sav(pas.arquivo(save, "baldur.sav").read_bytes()).items() if q.upper() == f"{area.upper()}.ARE"), None)
+    out = {"glob": glob, "atores": [], "saidas": {}, "portas": {}, "onde": res(g[struct.unpack_from("<I", g, 0x20)[0] + 0x18:][:8]).upper()}
+    if a is None:
+        return out
+    nome = lambda z: z[:32].split(b"\0")[0].decode("latin-1")  # noqa: E731
+    o, n = struct.unpack_from("<IH", a, 0x54)
+    for i in range(n):
+        r = a[o + 272 * i:o + 272 * (i + 1)]
+        co, ct = struct.unpack_from("<II", r, 0x88)
+        if ct:
+            c = a[co:co + ct]
+            est = struct.unpack_from("<I", c, 0x20)[0]
+            out["atores"].append({"nome": nome(r), "interno": res(c[0x280:0x2A0]), "ficha": res(r[0x80:0x88]).lower().lstrip("*"), "hostil": c[0x270] >= 200, "vivo": not est & 0xFC0, "estado": est,
+                                  "vida": struct.unpack_from("<h", c, 0x24)[0], "xy": struct.unpack_from("<HH", r, 0x20), "locais": c.count(b"IWIHIDDEN") + c.count(b"IwIHidden")})
+    o, n = struct.unpack_from("<I", a, 0x5C)[0], struct.unpack_from("<H", a, 0x5A)[0]
+    out["saidas"] = {nome(a[o + 196 * i:]): not struct.unpack_from("<I", a, o + 196 * i + 0x60)[0] & INATIVA for i in range(n) if struct.unpack_from("<H", a, o + 196 * i + 0x20)[0] == 2}
+    n, o = struct.unpack_from("<II", a, 0xA4)
+    out["portas"] = {nome(a[o + 200 * i:]): bool(struct.unpack_from("<I", a, o + 200 * i + 0x28)[0] & 1) for i in range(n)}
+    return out
+
+
+def julgar(caso, s1, s2, trolls=()):
+    """[defeito]; [] = certo"""
+    if caso == "trolls":
+        ruim = []
+        for n in trolls:
+            um, dois = ([x for x in s["atores"] if x["ficha"][-len(n) + 1:] == n[1:] and len(x["ficha"]) in (len(n), len(n) - 1)] for s in (s1, s2))
+            if um and um[0]["vida"] > 40:
+                ruim.append(f"{n}: SEM PROVA, o golpe nao o alcancou (vida {um[0]['vida']})")
+            elif not um or not um[0]["vivo"]:
+                ruim.append(f"{n}: o corte matou (ou ele nao veio): a regeneracao nao segurou")
+            elif dois and dois[0]["vivo"]:
+                ruim.append(f"{n}: o fogo nao matou, vida {dois[0]['vida']}, estado {dois[0]['estado']:#x}")
+        return ruim
+    if caso == "purvis":
+        ruim = [] if s1["glob"].get("THURLOW_MURDER") == 2 else [f"a conversa na casa nao fechou: THURLOW_MURDER={s1['glob'].get('THURLOW_MURDER')}, era 2"]
+        if s2["glob"].get("THURLOW_MURDER") != 3:
+            ruim.append(f"o Purvis nao acordou la fora: THURLOW_MURDER={s2['glob'].get('THURLOW_MURDER')}, era 3")
+        return ruim + ([] if any(x["nome"].lower() == "purvis" and x["hostil"] and x["vivo"] for x in s2["atores"]) else ["nenhum Purvis vivo e hostil la fora"])
+    if caso == "vaarglan":
+        tem = {x["nome"].upper() for x in s2["atores"] if x["hostil"] and x["vivo"]}
+        falta = {"VAARGLAN", "ALPHEUS", "9100_PSHAR", "9100_MERCWAR1", "9100_MERCWAR2", "9100_MERCTHF"} - tem
+        return [f"sumiram da luta: {sorted(falta)}"] if falta else []
+    if caso == "malavon":
+        ruim = [] if s1["saidas"].get("To8009") is False else ["a saida nem chegou a trancar: a prova nao mediu a cena"]
+        ruim += [] if s2["glob"].get("SPRITE_IS_DEADMALAVON") else ["Malavon nao morreu"]
+        return ruim + ([] if s2["saidas"].get("To8009") else ["Malavon morto e a saida continua trancada"])
+    ruim = [] if s1["saidas"].get("To1101") is False else ["o templo ja nasce aberto: a prova nao mediu a cena"]
+    return ruim + ([] if s2["saidas"].get("To1101") else ["Everard solto e a entrada do templo continua desligada"]) + ([] if s2["portas"].get("AR1100TowerDoor") else ["Everard solto e a porta continua fechada"])
+
+
+ONDE = {"trolls": ("BG2700",) * 2, "purvis": ("ID9107", "ID9106"), "vaarglan": ("ID9100",) * 2, "malavon": ("ID8010",) * 2, "templo": ("ID1100",) * 2}
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("copia", type=Path)
+    a.add_argument("destino", type=Path)
+    a.add_argument("--base", type=Path, default=can.BASE)
+    a.add_argument("--casos", type=lambda s: s.split(","), default=CASOS)
+    a.add_argument("--juntos", type=int, default=1)
+    a.add_argument("--so-comparar", action="store_true")
+    a = a.parse_args(argv)
+    l = Leitor(a.copia)
+    if not a.so_comparar:
+        r = p.rodar(a.copia, a.destino, {c: fases(c, l) for c in a.casos}, {c: passos(c) for c in a.casos}, base=a.base, ganchos=pe.GANCHOS, juntos=a.juntos, extra=pe.AJUDA + ULTIMA)
+        for c, z in r.items():
+            print(*(f"{c}: {x}" for x in z if x.startswith("ERRO")), sep="\n")
+    ruim = falta = 0
+    for c in a.casos:
+        saves = [pe.do_bloco(a.destino / c / f"s{n}", n) for n in (1, 2)]
+        if None in saves:
+            print(f"{c}: SEM PROVA, falta o save {saves.index(None) + 1}")
+            falta += 1
+            continue
+        z = julgar(c, *(ler(s, q) for s, q in zip(saves, ONDE[c])), [*TROLLS, controle(l)])
+        print(f"{c}: {'certo' if not z else ''}", *z, sep="\n  " if z else "")
+        ruim += len(z)
+    print(f"{len(a.casos)} casos: {ruim} defeito(s), {falta} sem prova")
+    return 1 if ruim else 2 if falta else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

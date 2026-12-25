@@ -1,0 +1,102 @@
+// P173: o monte do componente 730 so existia no Black Pits 1, e sem espada, arco, besta nem funda. Aqui:
+//  - oh9310 (Black Pits 1): o monte ganha o que faltava para toda pericia da criacao;
+//  - oh8000 (Black Pits 2, a taverna da primeira luta) e oh8100 (a sala em que a equipe acorda sem nada: a cena ohbcut03 destroi todo o equipamento): monte inteiro.
+// Item do monte = carga da pilha (0 = peca unica).
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_falta BEGIN
+  ~sw1h01~ => 0 ~sw1h04~ => 0 ~sw1h07~ => 0 ~sw2h01~ => 0 ~sw1h43~ => 0 ~sw1h20~ => 0 ~sw1h46~ => 0 ~sw1h48~ => 0 ~halb01~ => 0
+  ~xbow01~ => 0 ~bow01~ => 0 ~bow05~ => 0 ~slng01~ => 0 ~bolt01~ => 80 ~arow01~ => 80 ~bull01~ => 80
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_base BEGIN
+  ~bdmisc35~ => 0 ~brac05~ => 0 ~helm01~ => 0 ~helm12~ => 0 ~helm09~ => 0 ~helm08~ => 0
+  ~helm13~ => 0 ~helm10~ => 0 ~helm11~ => 0 ~helm15~ => 0 ~bdhelmj3~ => 0 ~helm22~ => 0
+  ~bdhelm08~ => 0 ~bdhelm03~ => 0 ~elfhelm~ => 0 ~band01~ => 0 ~shld08~ => 0 ~shld08a~ => 0
+  ~shld09~ => 0 ~shld09a~ => 0 ~shld10~ => 0 ~shld10a~ => 0 ~shld01~ => 0 ~shld01a~ => 0
+  ~shld11~ => 0 ~shld11a~ => 0 ~shld12~ => 0 ~shld12a~ => 0 ~shld03~ => 0 ~shld03a~ => 0
+  ~shld13~ => 0 ~shld13a~ => 0 ~shld14~ => 0 ~shld14a~ => 0 ~shld05~ => 0 ~shld05a~ => 0
+  ~shld15~ => 0 ~shld15a~ => 0 ~shld16~ => 0 ~shld16a~ => 0 ~blun06q~ => 0 ~blun02q~ => 0
+  ~blun37~ => 0 ~blun38~ => 0 ~blun04q~ => 0 ~dagg01q~ => 0 ~staf01~ => 0 ~hamm01q~ => 0
+  ~dagg05~ => 10 ~ax1h04~ => 10 ~bdhamm03~ => 10 ~sper04~ => 10 ~dart01~ => 20
+END
+
+// area => lugar do monte novo, em chao livre a um passo da equipe (0 = o monte ja existe)
+OUTER_SET $uv_montex(~oh9310~) = 0    OUTER_SET $uv_montey(~oh9310~) = 0
+OUTER_SET $uv_montex(~oh8000~) = 720  OUTER_SET $uv_montey(~oh8000~) = 520
+OUTER_SET $uv_montex(~oh8100~) = 2500 OUTER_SET $uv_montey(~oh8100~) = 1375
+
+ACTION_FOR_EACH uv_area IN ~oh9310~ ~oh8000~ ~oh8100~ BEGIN
+  OUTER_SET uv_x = $uv_montex(~%uv_area%~)
+  OUTER_SET uv_y = $uv_montey(~%uv_area%~)
+  COPY_EXISTING ~%uv_area%.are~ ~override~
+    PATCH_IF uv_x > 0 BEGIN
+      LPF fj_are_structure
+        INT_VAR
+          fj_type = 4
+          fj_loc_x = uv_x
+          fj_loc_y = uv_y
+          fj_trap_loc_x = uv_x
+          fj_trap_loc_y = uv_y
+          fj_box_left = uv_x - 16
+          fj_box_top = uv_y - 12
+          fj_box_right = uv_x + 16
+          fj_box_bottom = uv_y + 12
+          fj_vertex_0 = (uv_x - 16) + ((uv_y - 12) << 16)
+          fj_vertex_1 = (uv_x + 16) + ((uv_y - 12) << 16)
+          fj_vertex_2 = (uv_x + 16) + ((uv_y + 12) << 16)
+          fj_vertex_3 = (uv_x - 16) + ((uv_y + 12) << 16)
+        STR_VAR
+          fj_structure_type = container
+          fj_name = ~UVARSEN~
+      END
+    END
+    READ_LONG 0x70 uv_co
+    READ_SHORT 0x74 uv_cn
+    READ_SHORT 0x76 uv_in
+    READ_LONG 0x78 uv_io
+    SET uv_c = 0 - 1
+    FOR (uv_i = 0; uv_i < uv_cn; ++uv_i) BEGIN
+      READ_ASCII (uv_co + uv_i * 0xc0) uv_nome (32) NULL
+      PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~UVARSEN~ BEGIN SET uv_c = uv_co + uv_i * 0xc0 END
+    END
+    PATCH_IF uv_c < 0 BEGIN PATCH_FAIL ~arsenal: sem o monte em %uv_area%~ END
+    PATCH_IF uv_x > 0 BEGIN // monte novo: os itens dele comecam no fim da lista
+      WRITE_LONG (uv_c + 0x40) uv_in
+      WRITE_LONG (uv_c + 0x44) 0
+    END
+    READ_LONG (uv_c + 0x40) uv_pri
+    READ_LONG (uv_c + 0x44) uv_qtd
+    SET uv_k = uv_pri + uv_qtd // os novos entram logo depois dos que o monte ja tem
+    SET uv_p = uv_io + uv_k * 0x14
+    SET uv_q = 0
+    PHP_EACH uv_falta AS uv_item => uv_carga BEGIN SET uv_q += 1 END
+    PATCH_IF uv_x > 0 BEGIN PHP_EACH uv_base AS uv_item => uv_carga BEGIN SET uv_q += 1 END END
+    // quem tem os itens depois dos nossos anda; todas as contas ANTES de crescer o arquivo
+    FOR (uv_i = 0; uv_i < uv_cn; ++uv_i) BEGIN
+      SET uv_d = uv_co + uv_i * 0xc0
+      READ_LONG (uv_d + 0x40) uv_v
+      PATCH_IF uv_d != uv_c AND uv_v >= uv_k BEGIN WRITE_LONG (uv_d + 0x40) (uv_v + uv_q) END
+    END
+    WRITE_LONG (uv_c + 0x44) (uv_qtd + uv_q)
+    WRITE_SHORT 0x76 (uv_in + uv_q)
+    // toda tabela que fica depois dos itens anda junto
+    PATCH_FOR_EACH uv_o IN 0x54 0x5c 0x60 0x68 0x70 0x7c 0x84 0x88 0x90 0xa0 0xa8 0xb0 0xb8 0xbc 0xc0 0xc4 0xcc BEGIN
+      READ_LONG uv_o uv_v
+      PATCH_IF uv_v >= uv_p AND uv_v > 0 BEGIN WRITE_LONG uv_o (uv_v + uv_q * 0x14) END
+    END
+    INSERT_BYTES uv_p (uv_q * 0x14)
+    SET uv_k = 0
+    PATCH_IF uv_x > 0 BEGIN
+      PHP_EACH uv_base AS uv_item => uv_carga BEGIN
+        WRITE_ASCIIE (uv_p + uv_k * 0x14) ~%uv_item%~ #8
+        WRITE_SHORT (uv_p + uv_k * 0x14 + 0xa) uv_carga
+        WRITE_LONG (uv_p + uv_k * 0x14 + 0x10) 1 // identificado
+        SET uv_k += 1
+      END
+    END
+    PHP_EACH uv_falta AS uv_item => uv_carga BEGIN
+      WRITE_ASCIIE (uv_p + uv_k * 0x14) ~%uv_item%~ #8
+      WRITE_SHORT (uv_p + uv_k * 0x14 + 0xa) uv_carga
+      WRITE_LONG (uv_p + uv_k * 0x14 + 0x10) 1
+      SET uv_k += 1
+    END
+  BUT_ONLY
+END

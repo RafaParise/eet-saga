@@ -1,0 +1,104 @@
+// Componente 1180 (P109): item que o original comecou e nao terminou, e que nenhum lugar entrega. O motivo de cada um: docs/itens-inacabados.json (a parte "terminar").
+// Nada do que ja se consegue muda. Os desenhos saem do jogo instalado, na hora: nenhum desenho comprado viaja com o mod.
+INCLUDE ~univo_eet/lib/vender.tpa~
+
+// Troca a cor de um BAM V1 pela paleta: claro e escuro de cada tom ficam, so a cor muda. O verde puro (transparente) e o ciano puro (sombra) sao do motor.
+DEFINE_PATCH_FUNCTION uv_tingir INT_VAR r_claro = 0 r_escuro = 0 g_claro = 0 g_escuro = 0 b_claro = 0 b_escuro = 0 BEGIN // peso em % do canal mais forte e do mais fraco
+  READ_ASCII 0 uv_ass (4)
+  PATCH_IF ~%uv_ass%~ STR_EQ ~BAMC~ BEGIN
+    READ_LONG 8 uv_cheio
+    DECOMPRESS_REPLACE_FILE 12 (SOURCE_SIZE - 12) uv_cheio
+    READ_ASCII 0 uv_ass (4)
+    PATCH_IF ~%uv_ass%~ STR_EQ ~BAMC~ BEGIN DELETE_BYTES 0 12 END
+  END
+  READ_ASCII 0 uv_ass (8)
+  PATCH_IF NOT (~%uv_ass%~ STR_EQ ~BAM V1  ~) BEGIN PATCH_FAIL ~%SOURCE_FILE%: nao e BAM V1~ END
+  READ_LONG 0x10 uv_pal
+  FOR (uv_i = 0; uv_i < 256; ++uv_i) BEGIN
+    SET uv_o = uv_pal + 4 * uv_i
+    READ_BYTE uv_o uv_b
+    READ_BYTE (uv_o + 1) uv_g
+    READ_BYTE (uv_o + 2) uv_r
+    PATCH_IF NOT (uv_r = 0 AND uv_g = 255) BEGIN
+      SET uv_x = uv_r > uv_g ? uv_r : uv_g
+      SET uv_x = uv_x > uv_b ? uv_x : uv_b
+      SET uv_n = uv_r < uv_g ? uv_r : uv_g
+      SET uv_n = uv_n < uv_b ? uv_n : uv_b
+      WRITE_BYTE uv_o ((uv_x * b_claro + uv_n * b_escuro) / 100)
+      WRITE_BYTE (uv_o + 1) ((uv_x * g_claro + uv_n * g_escuro) / 100)
+      WRITE_BYTE (uv_o + 2) ((uv_x * r_claro + uv_n * r_escuro) / 100)
+    END
+  END
+END
+
+// Pocao de Poder de cada classe: tinha nome, preco, quem pode beber e o nome do desenho; faltavam o efeito, a descricao e o desenho.
+// Vira a parte da classe na Pocao de Poder comum (potn41), com o som e o icone dela. acerto e ladrao = 1: fica com essa parte da comum.
+// Todo numero e o da comum. Mago e sacerdote ficam so com a vida: nem os livros nem os quatro jogos tem pocao que suba o nivel de lancador (o +2 que esteve aqui era inventado).
+DEFINE_ACTION_FUNCTION uv_pocao INT_VAR descricao = 0 acerto = 0 ladrao = 0 monge = 0 r_claro = 0 r_escuro = 0 g_claro = 0 g_escuro = 0 b_claro = 0 b_escuro = 0 STR_VAR item = ~~ BEGIN
+  COPY_EXISTING ~%item%.itm~ ~override~
+    READ_LONG 0x08 uv_nome1
+    READ_LONG 0x0c uv_nome2
+    READ_LONG 0x1e uv_uso
+    READ_LONG 0x34 uv_preco
+    READ_ASCII 0x3a uv_icone (8) NULL
+    READ_ASCII 0x44 uv_chao (8) NULL
+  BUT_ONLY
+  COPY_EXISTING ~potn41.itm~ ~override/%item%.itm~
+    WRITE_LONG 0x08 uv_nome1
+    WRITE_LONG 0x0c uv_nome2
+    SAY DESC (AT descricao)
+    WRITE_LONG 0x1e (uv_uso BOR (monge * 0x20000000))
+    WRITE_LONG 0x34 uv_preco
+    WRITE_ASCIIE 0x3a ~%uv_icone%~ #8
+    WRITE_ASCIIE 0x44 ~%uv_chao%~ #8
+    READ_LONG 0x64 uv_h
+    WRITE_ASCIIE (uv_h + 4) ~%uv_icone%~ #8
+    PATCH_IF NOT acerto BEGIN
+      LPF DELETE_EFFECT INT_VAR check_globals = 0 match_opcode = 54 END
+    END
+    PATCH_IF NOT ladrao BEGIN
+      PATCH_FOR_EACH uv_op IN 90 91 92 275 BEGIN
+        LPF DELETE_EFFECT INT_VAR check_globals = 0 match_opcode = uv_op END
+      END
+    END
+  OUTER_PATCH ~~ BEGIN TO_LOWER uv_icone TO_LOWER uv_chao END
+  COPY_EXISTING ~ipotn41.bam~ ~override/%uv_icone%.bam~
+    LPF uv_tingir INT_VAR r_claro r_escuro g_claro g_escuro b_claro b_escuro END
+  COPY_EXISTING ~gpotn01.bam~ ~override/%uv_chao%.bam~
+    LPF uv_tingir INT_VAR r_claro r_escuro g_claro g_escuro b_claro b_escuro END
+END
+LAF uv_pocao INT_VAR descricao = 940 monge = 1 r_escuro = 100 g_escuro = 100 b_claro = 100 STR_VAR item = ~ption2k~ END // azul
+LAF uv_pocao INT_VAR descricao = 941 monge = 1 r_claro = 92 g_claro = 92 b_claro = 100 STR_VAR item = ~ption2l~ END // prata
+LAF uv_pocao INT_VAR descricao = 942 ladrao = 1 monge = 1 r_escuro = 100 g_claro = 100 b_escuro = 100 STR_VAR item = ~ption2m~ END // verde
+LAF uv_pocao INT_VAR descricao = 943 acerto = 1 r_claro = 100 g_claro = 72 b_escuro = 100 STR_VAR item = ~ption2n~ END // ouro
+// Adratha, a Bruxa, em Trademeet: a mesma que ja vende a Pocao de Poder comum
+COPY_EXISTING ~trrak01.sto~ ~override~
+  PATCH_FOR_EACH item IN ~ption2k~ ~ption2l~ ~ption2m~ ~ption2n~ BEGIN
+    LPF uv_vender INT_VAR lote = 1 estoque = 2 STR_VAR item END
+  END
+BUT_ONLY
+
+// Pedra Fria: ja tinha os efeitos e a historia, sem ficha nem preco, com lixo no icone da habilidade e a figura de um elmo.
+// Tipo 34 (gema) nao cabe no espaco rapido e nenhuma outra gema do jogo tem uso dali: passa a 0 (diversos), como os outros objetos de uso.
+COPY_EXISTING ~hgstone.itm~ ~override~
+  SAY DESC @944
+  WRITE_LONG 0x18 (LONG_AT 0x18 BAND 0b11111111111111111111111111111110) // pode ser vendida: nao e de missao
+  WRITE_SHORT 0x1c 0
+  WRITE_LONG 0x34 1500 // o preco do anel de resistencia ao fogo do original (ring02)
+  WRITE_ASCIIE 0x58 ~CMISC16~ #8
+  READ_LONG 0x64 uv_h
+  WRITE_ASCIIE (uv_h + 4) ~IMISC39~ #8
+BUT_ONLY
+// Karthis al-Hezzar, na Torre do Vigia
+COPY_EXISTING ~hgkar01.sto~ ~override~
+  LPF uv_vender INT_VAR lote = 3 estoque = 1 STR_VAR item = ~hgstone~ END
+BUT_ONLY
+
+// Diario da Vicross: texto inteiro, sem ninguem que o entregue. Vai com ela.
+COPY_EXISTING ~ohnvicro.cre~ ~override~
+  ADD_CRE_ITEM ~ohnnote5~ #0 #0 #0 ~IDENTIFIED~ ~INV15 INV14 INV13 INV12 INV11 INV10 INV9 INV8 INV7~
+BUT_ONLY
+// Carta do Traidor ("esperem do lado de fora de Lanca-de-dragao"): com a oficial da cruzada que guarda o portao do castelo. Escolha nossa: o original nao diz com quem.
+COPY_EXISTING ~bddssen.cre~ ~override~
+  ADD_CRE_ITEM ~bdscrl03~ #0 #0 #0 ~IDENTIFIED~ ~INV15 INV14 INV13 INV12 INV11 INV10 INV9 INV8 INV7~
+BUT_ONLY

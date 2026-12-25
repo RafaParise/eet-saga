@@ -1,0 +1,253 @@
+menu
+{
+	name 'CHARACTER_INFORMATION'
+	align center top
+	modal
+	ignoreesc
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 0 1 1
+	}
+	label
+	{
+		area 184 4 652 621
+		mosaic UI2INFO
+	}
+	label
+	{
+		area 215 33 595 36
+		text lua "Infinity_FetchString(13707)"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 239 85 264 25
+		text lua "characters[currentID].name"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 518 85 266 25
+		text lua "characters[currentID].class"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 236 128 267 36
+		text lua "Infinity_FetchString(characters[currentID].Stats.bestenemy.strRef)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 521 128 259 36
+		text lua "characters[currentID].Stats.bestenemy.current"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 236 177 267 36
+		text lua "Infinity_FetchString(characters[currentID].Stats.timespent.strRef)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 521 177 259 36
+		text lua "characters[currentID].Stats.timespent.current"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 236 225 267 36
+		text lua "Infinity_FetchString(characters[currentID].Stats.favspell.strRef)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 521 225 259 36
+		text lua "characters[currentID].Stats.favspell.current"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 236 274 267 36
+		text lua "Infinity_FetchString(characters[currentID].Stats.favweapon.strRef)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 521 274 259 36
+		text lua "characters[currentID].Stats.favweapon.current"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 234 329 86 23
+		text "CHAPTER_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 701 329 86 23
+		text "GAME_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 234 371 86 36
+		text lua "characters[currentID].Stats.partychapxp.current .. '%'"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 332 371 356 36
+		text lua "Infinity_FetchString(characters[currentID].Stats.partychapxp.strRef)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 701 371 86 36
+		text lua "characters[currentID].Stats.partygamexp.current .. '%'"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 234 420 86 36
+		text lua "characters[currentID].Stats.partychapkills.current .. '%'"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 332 420 356 36
+		text lua "Infinity_FetchString(characters[currentID].Stats.partychapkills.strRef)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 701 420 86 36
+		text lua "characters[currentID].Stats.partygamekills.current .. '%'"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 234 469 86 35
+		text lua "characters[currentID].Stats.chapxpvalue.current"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 332 469 356 35
+		text lua "Infinity_FetchString(characters[currentID].Stats.chapxpvalue.strRef)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 701 469 86 35
+		text lua "characters[currentID].Stats.gamexpvalue.current"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 234 517 86 36
+		text lua "characters[currentID].Stats.chapkills.current"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 332 517 356 36
+		text lua "Infinity_FetchString(characters[currentID].Stats.chapkills.strRef)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 701 517 86 36
+		text lua "characters[currentID].Stats.gamekills.current"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	button
+	{
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 234 565 200 30
+		bam UI2MED
+		sequence 1
+		text "BIOGRAPHY_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PushMenu('CHARACTER_BIO')
+		"
+	}
+	button
+	{
+		area 587 565 200 30
+		bam UI2MED
+		sequence 2
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+}

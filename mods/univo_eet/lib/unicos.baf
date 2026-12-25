@@ -1,0 +1,213 @@
+// Unico que a equipe ja tem sai da loja, uma vez por item. Tabela e motivos: docs/LOJAS-E-ITENS-UNICOS.md.
+// Mesmo metodo do jogo (ohngduke.bcs, e o Taerom no baldur.bcs). Continue(): os blocos do jogo seguem rodando no mesmo ciclo.
+
+IF // Amarradora de Sepulturas +2
+  Global("uv_tem_dagg04","GLOBAL",0)
+  PartyHasItem("dagg04")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohngduke","dagg04",1)
+    SetGlobal("uv_tem_dagg04","GLOBAL",1)
+    Continue()
+END
+
+IF // Amuleto de Diorito
+  Global("uv_tem_amul17","GLOBAL",0)
+  PartyHasItem("amul17")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ulgoth","amul17",1)
+    SetGlobal("uv_tem_amul17","GLOBAL",1)
+    Continue()
+END
+
+IF // Anel de Senso de Perigo
+  Global("uv_tem_ring36","GLOBAL",0)
+  PartyHasItem("ring36")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdwaizah","ring36",1)
+    SetGlobal("uv_tem_ring36","GLOBAL",1)
+    Continue()
+END
+
+IF // Arauto +3
+  Global("uv_tem_sw2h07","GLOBAL",0)
+  OR(2)
+    PartyHasItem("sw2h07")
+    PartyHasItem("cdsw2h07")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("uddrow23","sw2h07",1)
+    SetGlobal("uv_tem_sw2h07","GLOBAL",1)
+    Continue()
+END
+
+IF // Arco de Tansheron +3
+  Global("uv_tem_bow15","GLOBAL",0)
+  OR(2)
+    PartyHasItem("bow15")
+    PartyHasItem("cattibow")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("trmer02","bow15",1)
+    SetGlobal("uv_tem_bow15","GLOBAL",1)
+    Continue()
+END
+
+IF // Armadura de Couro de Karajah
+  Global("uv_tem_leat09","GLOBAL",0)
+  PartyHasItem("leat09")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ribald","leat09",1)
+    SetGlobal("uv_tem_leat09","GLOBAL",1)
+    Continue()
+END
+
+IF // Capa do Lich
+  Global("uv_tem_ohbclck1","GLOBAL",0)
+  PartyHasItem("ohbclck1")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohnimim","ohbclck1",1)
+    SetGlobal("uv_tem_ohbclck1","GLOBAL",1)
+    Continue()
+END
+
+IF // Escudo de Kazrah +4
+  Global("uv_tem_ohbshld1","GLOBAL",0)
+  PartyHasItem("ohbshld1")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohnhuegr","ohbshld1",1)
+    SetGlobal("uv_tem_ohbshld1","GLOBAL",1)
+    Continue()
+END
+
+IF // Colar da Forma Estavel
+  Global("uv_tem_amul24","GLOBAL",0)
+  PartyHasItem("amul24")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdnazram","amul24",1)
+    SetGlobal("uv_tem_amul24","GLOBAL",1)
+    Continue()
+END
+
+IF // Coracao do Golem +2
+  Global("uv_tem_dagg03","GLOBAL",0)
+  PartyHasItem("dagg03")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohngduke","dagg03",1)
+    SetGlobal("uv_tem_dagg03","GLOBAL",1)
+    Continue()
+END
+
+IF // Espada Flamejante +1
+  Global("uv_tem_sw1h53","GLOBAL",0)
+  PartyHasItem("sw1h53")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bernard","sw1h53",1)
+    RemoveStoreItem("bernard2","sw1h53",1)
+    RemoveStoreItem("ribald","sw1h53",1)
+    SetGlobal("uv_tem_sw1h53","GLOBAL",1)
+    Continue()
+END
+
+IF // A Foice do Exercito +1
+  Global("uv_tem_xbow06","GLOBAL",0)
+  PartyHasItem("xbow06")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bernard","xbow06",1)
+    RemoveStoreItem("bernard2","xbow06",1)
+    RemoveStoreItem("taerum","xbow06",1)
+    SetGlobal("uv_tem_xbow06","GLOBAL",1)
+    Continue()
+END
+
+IF // Adaga de Veneno +2
+  Global("uv_tem_misc75","GLOBAL",0)
+  PartyHasItem("misc75")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohngduke","misc75",1)
+    RemoveStoreItem("taerum","misc75",1)
+    SetGlobal("uv_tem_misc75","GLOBAL",1)
+    Continue()
+END
+
+IF // Funda da Pontaria Certeira +1
+  Global("uv_tem_slng11","GLOBAL",0)
+  PartyHasItem("slng11")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("stoblack","slng11",1)
+    SetGlobal("uv_tem_slng11","GLOBAL",1)
+    Continue()
+END
+
+IF // Lamina de Suryris +2
+  Global("uv_tem_halb03","GLOBAL",0)
+  PartyHasItem("halb03")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ribald","halb03",1)
+    SetGlobal("uv_tem_halb03","GLOBAL",1)
+    Continue()
+END
+
+IF // Matador de Coracoes +3
+  Global("uv_tem_bow10","GLOBAL",0)
+  PartyHasItem("bow10")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ribald3","bow10",1)
+    SetGlobal("uv_tem_bow10","GLOBAL",1)
+    Continue()
+END
+
+IF // O Vencedor
+  Global("uv_tem_ring20","GLOBAL",0)
+  PartyHasItem("ring20")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ribald","ring20",1)
+    SetGlobal("uv_tem_ring20","GLOBAL",1)
+    Continue()
+END
+
+IF // Pedra Ioun Rosa Empoeirada
+  Global("uv_tem_helm19","GLOBAL",0)
+  PartyHasItem("helm19")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdnazram","helm19",1)
+    SetGlobal("uv_tem_helm19","GLOBAL",1)
+    Continue()
+END
+
+IF // Presente da Paz
+  Global("uv_tem_helm04","GLOBAL",0)
+  PartyHasItem("helm04")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ohnhuegr","helm04",1)
+    SetGlobal("uv_tem_helm04","GLOBAL",1)
+    Continue()
+END
+
+IF // Presente de Talos
+  Global("uv_tem_boot05","GLOBAL",0)
+  PartyHasItem("boot05")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("bdpolvi","boot05",1)
+    RemoveStoreItem("kpchap01","boot05",1)
+    RemoveStoreItem("temlath","boot05",1)
+    SetGlobal("uv_tem_boot05","GLOBAL",1)
+    Continue()
+END

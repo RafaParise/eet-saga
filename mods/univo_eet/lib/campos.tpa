@@ -1,0 +1,13 @@
+// P46: campos que o original deixou vazios em gente de verdade (medido por ferramentas/campos_fichas.py; o que ficou vazio tem motivo em docs/campos-motivos.json).
+// Sexo: 0 vira o do proprio boneco (animacao de mulher ou de homem). Tendencia: 0 (nenhuma) vira neutra, 0x22, que nao muda lado nem magia de protecao.
+DEFINE_ACTION_FUNCTION uv_byte INT_VAR onde = 0 valor = 0 STR_VAR ficha = ~~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%ficha%.cre~ BEGIN
+    COPY_EXISTING ~%ficha%.cre~ ~override~
+      READ_BYTE onde uv_tem
+      PATCH_IF uv_tem = 0 BEGIN WRITE_BYTE onde valor END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH ficha IN ~bd03thug~ ~bd04thug~ ~bd05thug~ ~bd06thug~ ~bdcomm1~ ~bdcomm2~ ~bdcomm3~ ~bdcomm4~ ~bdcomm5~ ~bdcomm6~ ~bdcomm7~ ~bdlorddu~ ~bdnobm1~ ~bdnobm2~ ~bdnobm3~ ~bdnobm4~ ~bdnobm5~ ~bdnobm6~ ~bdnobm7~ ~bdrefuge~ ~gentmg01~ BEGIN LAF uv_byte INT_VAR onde = 0x275 valor = 1 STR_VAR ficha END END
+ACTION_FOR_EACH ficha IN ~bdcomf1~ ~bdcomf2~ ~bdcomf3~ ~bdcomf4~ ~bdcomf5~ ~bdcomf6~ ~bdcomf7~ ~bdnobf1~ ~bdnobf2~ ~bdnobf3~ ~bdnobf4~ ~bdnobf5~ ~bdnobf6~ ~bdnobf7~ BEGIN LAF uv_byte INT_VAR onde = 0x275 valor = 2 STR_VAR ficha END END
+ACTION_FOR_EACH ficha IN ~00arif~ ~00chi~ ~00cow~ ~00cowded~ ~00hadya~ ~00jabir~ ~00nur~ ~00rogba1~ ~00rogba2~ ~00rogbas~ ~00solba1~ ~00solba2~ ~00solbas~ ~20dedvf~ ~20dedvm~ ~21spdqn~ ~50bones~ ~50corpse~ ~51beawa~ ~51beefd~ ~51beefi~ ~51catba~ ~53pod~ ~53vicisc~ ~63zigmal~ ~67puddy~ ~ardend~ ~bdstonec~ ~bdtarget~ ~becky~ ~beetled~ ~bportal1~ ~celvan~ ~chicke~ ~deadb01~ ~deadb02~ ~deadb03~ ~diane~ ~dkhalid~ ~dreampc~ ~dw#repr1~ ~eecorpse~ ~eepomab~ ~eyeegl01~ ~eyesek01~ ~eyesnt01~ ~eyevig01~ ~idcat~ ~nchick~ ~ohbmc~ ~pries10a~ ~rscomn01~ ~rscomn02~ ~rscomn03~ ~rscomn04~ ~slavedf1~ ~slavedf2~ ~slavedm1~ ~slavedm2~ ~ubnimfur~ ~ubsvlast~ BEGIN LAF uv_byte INT_VAR onde = 0x27b valor = 0x22 STR_VAR ficha END END

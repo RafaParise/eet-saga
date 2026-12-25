@@ -1,0 +1,36 @@
+{
+ "cor": {
+  "MISC9P preto IHELM00": "visto em 25/12: capacete preto; os chifres claros baixam a conta",
+  "SHLD31A preto ISHLDZS": "visto em 25/12: placas pretas com ferragem verde",
+  "Z0AX2HBB marrom IAX1HBB": "visto em 25/12: o cabo é de madeira escura; é uma parte pequena do desenho",
+  "Z0SWDCCS prateado ISWDCCS": "visto em 25/12: a lâmina é prateada; o cabo de carvalho e o escuro baixam a conta",
+  "Z1SHLDCT marrom ISHLDCT": "visto em 25/12: madeira velha, quase preta, como o texto diz (danificada pelo tempo)",
+  "Z6CLCKIR verde ICLCKIR": "visto em 25/12: a seda verde é o forro, que o desenho fechado não mostra",
+  "Z6CLCKIR branco ICLCKIR": "visto em 25/12: manto de pano cru, claro",
+  "ZZJ5ST prateado IZZJ5ST": "visto em 25/12: a lâmina é prateada",
+  "Z0AX2HBD cinza IUVMORTE": "o texto diz ferro preto: é a cor certa",
+  "Z0SHLDBU cinza IUVOURIC": "o texto diz ferro preto enferrujado: é a cor certa",
+  "Z0SHLDRF cinza IUVPRESA": "o texto diz ferro vermelho: é a cor certa",
+  "Z5DAGGLT preto IUVLAMIA": "visto em 25/12: a lâmina ficou preta; o cabo marrom e a guarda clara baixam a conta",
+  "Z0SWDBRC preto IUVCAOS": "a adamantina preta é o arame do cabo; a lâmina é de ouro vermelho",
+  "Z0SPERIM cinza ISPERIM": "visto em 25/12: só a ponta é de aço, o cabo é de carvalho",
+  "Z0FLAL96 cinza IFLALM5": "visto em 25/12: a cabeça arde de um lado e congela do outro, como o texto diz; a cor é a do fogo"
+ },
+ "forma": {
+  "figura GENÉRICO *": "o motor escolhe a figura pelas duas letras do tipo, uma para dezenas de itens; figura própria é o P130 e o P133, na versão 2",
+  "ícone ERRO Z0BOWP02": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO Z0BOWP98": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO BDHELM15": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO BDBLUN09": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO LEAT23": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO OHBBLUN1": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO Z0SHLDBU": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO NYMDAGG": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO BLUN39": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO HELM32": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO Z0MACEAR": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO Z5DAGGLT": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO Z0HALBHL": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026",
+  "ícone ERRO ZZ05WE": "arte original do jogo de onde o item veio, sem a forma do texto; desenhar a forma é o P130, que o Rafael pôs na versão 2 em 24/12/2026"
+ }
+}

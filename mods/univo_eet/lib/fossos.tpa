@@ -1,0 +1,4 @@
+// P5 e P6: do Black Pits ao comeco do BG1 com a mesma equipe, sem exportar. O roteiro de Candlekeep (BG2600) ja prepara de 1 a 6 pessoas.
+COMPILE EVALUATE_BUFFER ~univo_eet/lib/fossos.d~
+COMPILE ~univo_eet/lib/uvbpbg1.baf~
+EXTEND_BOTTOM ~bg2600.bcs~ ~univo_eet/lib/fossos.baf~ EVALUATE_BUFFER

@@ -1,0 +1,21 @@
+menu
+{
+	name 'luaHistoryMenu'
+	align right bottom
+	offset 500 -246
+	label
+	{
+		area 0 0 808 300
+		bam GUWBTP30
+	}
+	list
+	{
+		column { width 100 label { area 0 0 -1 -1 text lua "luaEditHistory[rowNumber]" text style "list" } }
+		area 20 10 400 298
+		rowheight 24
+		var luaEditHistoryListSelected
+		table "luaEditHistory"
+		scrollbar 'GUISCRC'
+		action "luaEdit = luaEditHistory[luaEditHistoryListSelected]"
+	}
+}

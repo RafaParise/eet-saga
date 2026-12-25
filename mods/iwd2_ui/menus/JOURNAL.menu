@@ -1,0 +1,211 @@
+menu
+{
+	name 'JOURNAL'
+	align center top
+	modal
+	onOpen
+	"
+			reinitQuests()
+			buildQuestDisplay()
+			chapter = math.max(0, Infinity_GetMaxChapterPage())
+			journalMode = 0
+			local tf = next(textflashes)
+			if tf then
+				setSelectedQuest(textflashes[tf][5])
+				textflashes[tf] = nil
+			end
+			pushSidebars()
+		"
+	onClose
+	"
+			showJournal = 0
+			if not wasPaused then
+				worldScreen:TogglePauseGame(true)
+			end
+		"
+	label
+	{
+		area 0 0 1 1
+		mosaic lua "pauseJournal()"
+	}
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2DIARI
+	}
+	label
+	{
+		area 300 31 262 36
+		text lua "chapterText()"
+		text style "label"
+		text align center center
+	}
+	button
+	{
+		area 589 23 60 50
+		bam UI2VIRA
+		sequence 0
+		action "incrChapter(-1)"
+	}
+	button
+	{
+		area 672 23 60 50
+		bam UI2VIRA
+		sequence 1
+		action "incrChapter(1)"
+	}
+	list
+	{
+		column { width 100
+			label { enabled "questEnabled(rowNumber) and getFinished(rowNumber) == journalMode" area 0 0 -1 -1 text lua "LeUIquestDisplay(rowNumber) and '-' or '+'" text style 'normal' text color 'D' }
+			label { enabled "questEnabled(rowNumber) and getFinished(rowNumber) == journalMode" area 12 0 -1 -1 pad 0 0 0 10 text lua "getQuestText(rowNumber)" text style 'normal' text color 'D' }
+			label { enabled "objectiveEnabled(rowNumber) and getFinished(rowNumber) == journalMode" area 20 0 -1 -1 text lua "getObjectiveText(rowNumber)" text style 'normal' text color 140 200 140 255 }
+			label { enabled "entryEnabled(rowNumber) and getFinished(rowNumber) == journalMode" area 20 0 -1 -1 text lua "getEntryText(rowNumber)" text style 'normal' }
+		}
+		enabled "journalMode == 0 or journalMode == 1"
+		area 84 87 863 384
+		rowheight dynamic
+		hidehighlight
+		table "questDisplay"
+		var selectedQuest
+		scrollbar 'UI2ROLA'
+		action
+		"
+			local q = questDisplay[selectedQuest]
+			if q and q.quest then
+				local c = journalCollapsed and 'expanded' or 'hidden'
+				if q[c] then q[c] = nil else q[c] = 1 end
+			end
+		"
+	}
+	list
+	{
+		column { width 100
+			label { enabled "getTitleEnabled(journalDisplay, rowNumber)" area 0 0 -1 -1 pad 0 16 0 0 text lua "getTitleText(journalDisplay, rowNumber)" text style 'normal' text color 140 200 140 255 }
+			label { enabled "getJournalEnabled(journalDisplay, rowNumber)" area 0 0 -1 -1 pad 0 16 0 0 text lua "getJournalText(journalDisplay, rowNumber)" text style 'normal' }
+		}
+		enabled "journalMode == 2"
+		area 84 87 863 384
+		rowheight dynamic
+		hidehighlight
+		table "journalDisplay"
+		var selectedJournal
+		scrollbar 'UI2ROLA'
+		action
+		"
+			journalNoteEditRef = getJournalEntryRef(journalDisplay, selectedJournal)
+			journalNoteEdit = Infinity_FetchString(journalNoteEditRef)
+			Infinity_PushMenu('EDIT_JOURNAL')
+		"
+	}
+	list
+	{
+		column { width 100
+			label { enabled "getTitleEnabled(userDisplay, rowNumber)" area 0 0 -1 -1 pad 0 16 0 0 text lua "getTitleText(userDisplay, rowNumber)" text style 'normal' text color 140 200 140 255 }
+			label { enabled "getJournalEnabled(userDisplay, rowNumber)" area 0 0 -1 -1 pad 0 16 0 0 text lua "getJournalText(userDisplay, rowNumber)" text style 'normal' }
+		}
+		enabled "journalMode == 3"
+		area 84 87 863 384
+		rowheight dynamic
+		hidehighlight
+		table "userDisplay"
+		var selectedUser
+		scrollbar 'UI2ROLA'
+		action
+		"
+			journalNoteEditRef = getJournalEntryRef(userDisplay, selectedUser)
+			journalNoteEdit = Infinity_FetchString(journalNoteEditRef)
+			Infinity_PushMenu('EDIT_JOURNAL')
+		"
+	}
+	button
+	{
+		area 63 484 149 32
+		bam UI2BTN
+		sequence 0
+		text "QUESTS_BUTTON"
+		text style "button"
+		text point 10
+		glow lua "journalMode == 0"
+		text point 8
+		action
+		"
+			journalMode = 0
+		"
+	}
+	button
+	{
+		area 212 484 150 32
+		bam UI2BTN
+		sequence 0
+		text "DONE_QUESTS_BUTTON"
+		text style "button"
+		text point 10
+		glow lua "journalMode == 1"
+		text point 8
+		action
+		"
+			journalMode = 1
+		"
+	}
+	button
+	{
+		area 362 484 150 32
+		bam UI2BTN
+		sequence 0
+		text "JOURNAL_BUTTON"
+		text style "button"
+		text point 10
+		glow lua "journalMode == 2"
+		text point 8
+		action
+		"
+			journalMode = 2
+		"
+	}
+	button
+	{
+		area 512 484 150 32
+		bam UI2BTN
+		sequence 0
+		text "USER_BUTTON"
+		text style "button"
+		text point 10
+		glow lua "journalMode == 3"
+		text point 8
+		action
+		"
+			journalMode = 3
+		"
+	}
+	button
+	{
+		area 662 484 150 32
+		bam UI2BTN
+		sequence 0
+		text "Guia"
+		text style "button"
+		text point 10
+		action
+		"
+			uvGuiaAbre(1)
+		"
+	}
+	button
+	{
+		area 812 484 149 32
+		bam UI2BTN
+		sequence 0
+		text "ADD_BUTTON"
+		text style "button"
+		text point 10
+		enabled "journalMode == 3"
+		clickable lua "chapter == Infinity_GetMaxChapterPage()"
+		action
+		"
+			journalNoteEdit = ''
+			journalNoteEditRef = nil
+			Infinity_PushMenu('EDIT_JOURNAL')
+		"
+	}
+}

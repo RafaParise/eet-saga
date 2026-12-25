@@ -1,0 +1,90 @@
+menu
+{
+	name 'MAGE_CONTINGENCY'
+	align center top
+	modal
+	onOpen "refreshMageContingency()"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 0 1 1
+	}
+	label
+	{
+		area 184 19 657 616
+		mosaic UI2ITEM
+	}
+	label
+	{
+		area 230 66 457 39
+		text "CONTINGENCY_TITLE"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 377 165 160 26
+		text "CONDITION_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 537 165 100 26
+		text "TARGET_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 637 165 141 26
+		text "SPELL_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	list
+	{
+		column { width 27 label { area 2 0 154 -1 text lua "getUiString(mageBookStrings[preparedSpells[rowNumber].resref].title)" text style 'normal' text align left center } }
+column { width 27 label { area 2 0 154 -1 text lua "Infinity_FetchString(preparedSpells[rowNumber].condition)" text style 'normal' text align left center } }
+column { width 16 label { area 2 0 88 -1 text lua "Infinity_FetchString(preparedSpells[rowNumber].target)" text style 'normal' text align left center } }
+column { width 8 label { enabled "preparedSpells[rowNumber].spells[1] ~= nil" area 0 0 -1 -1 bam lua "preparedSpells[rowNumber].spells[1].icon" align center center } }
+column { width 8 label { enabled "preparedSpells[rowNumber].spells[2] ~= nil" area 0 0 -1 -1 bam lua "preparedSpells[rowNumber].spells[2].icon" align center center } }
+column { width 8 label { enabled "preparedSpells[rowNumber].spells[3] ~= nil" area 0 0 -1 -1 bam lua "preparedSpells[rowNumber].spells[3].icon" align center center } }
+column { width 5 label { area 0 0 -1 -1 text lua "'X'" text style 'label' align center center enabled "preparedSpells[rowNumber].dispellable" } }
+		area 213 196 599 358
+		rowheight 60
+		hidehighlight
+		table "preparedSpells"
+		var "currentContingencySpell"
+		scrollbar 'UI2ROLA'
+		action
+		"
+			if cellNumber == 7 and preparedSpells[currentContingencySpell].dispellable then
+				if Infinity_GetOption(41, 9) == 1 then
+					popup2Button(engine_mode == 0 and 24398 or 32665, 'YES_BUTTON', function() mageScreen:OnDispellButtonClick(currentContingencySpell) end, 'NO_BUTTON')
+				else
+					mageScreen:OnDispellButtonClick(currentContingencySpell)
+				end
+			end
+		"
+	}
+	button
+	{
+		area 617 572 199 31
+		bam UI2MED
+		sequence 2
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu('MAGE_CONTINGENCY')
+		"
+	}
+}

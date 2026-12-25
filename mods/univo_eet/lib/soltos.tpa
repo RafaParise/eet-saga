@@ -1,0 +1,78 @@
+// P22 e P62: equipamento pronto do Baldur's Gate que nenhum lugar entrega (medido por ferramentas/itens_orfaos.py; os que ficaram fora: docs/PONTAS-SOLTAS.md).
+INCLUDE ~univo_eet/lib/vender.tpa~
+
+// O elmo so tinha texto provisorio, e o montante de Durlag, so a ficha
+COPY_EXISTING ~helm35.itm~ ~override~
+  SAY DESC @882
+BUT_ONLY
+
+// O Orgulho de Durlag ganha o que a torre explica: os metamorfos que tomaram a casa. 178 acerto e 179 dano contra a raca, so com a arma na mao.
+ACTION_IF NOT VARIABLE_IS_SET uv_doppel BEGIN OUTER_SET uv_doppel = IDS_OF_SYMBOL (~race~ ~DOPPLEGANGER~) END
+ACTION_IF uv_doppel < 1 BEGIN FAIL ~race.ids sem DOPPLEGANGER~ END
+COPY_EXISTING ~sw2h08_.itm~ ~override~
+  SAY DESC @883
+  PATCH_FOR_EACH uv_op IN 178 179 BEGIN
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = uv_op target = 1 parameter1 = uv_doppel parameter2 = 4 timing = 2 special = 3 END
+  END
+BUT_ONLY
+
+// Portao de Baldur, Beregost: a Drusus
+COPY_EXISTING ~taerum.sto~ ~override~
+  PATCH_FOR_EACH item IN ~sw1h78~ BEGIN
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item END
+  END
+BUT_ONLY
+// Barba de Ulgoth, a porta da Torre de Durlag
+COPY_EXISTING ~ulgoth.sto~ ~override~
+  PATCH_FOR_EACH item IN ~sw2h08_~ BEGIN
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item END
+  END
+BUT_ONLY
+// Dragonspear
+COPY_EXISTING ~bdwaizah.sto~ ~override~
+  PATCH_FOR_EACH item IN ~bddagg02~ ~bdleat04~ BEGIN
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item END
+  END
+BUT_ONLY
+// Athkatla, Mercado do Aventureiro
+COPY_EXISTING ~ribald.sto~ ~override~
+  PATCH_FOR_EACH item IN ~helm35~ ~ohbrew05~ ~shld05p~ ~shld06p~ ~shld09p~ BEGIN
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item END
+  END
+BUT_ONLY
+COPY_EXISTING ~ribald.sto~ ~override~
+  LPF uv_vender INT_VAR lote = 1 estoque = 1 STR_VAR item = ~ohbrew01~ END
+BUT_ONLY
+// O balcao especial do mesmo mercado: os de +3 e +4 e a espada amaldicoada
+COPY_EXISTING ~ribald3.sto~ ~override~
+  PATCH_FOR_EACH item IN ~ohbrew02~ ~sw1p01~ ~pstafm0~ BEGIN
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item END
+  END
+BUT_ONLY
+COPY_EXISTING ~ribald3.sto~ ~override~
+  LPF uv_vender INT_VAR lote = 0 lote2 = 5 estoque = 1 STR_VAR item = ~sw1hwk~ END
+BUT_ONLY
+// Trono de Bhaal, Saradush
+COPY_EXISTING ~sarbar01.sto~ ~override~
+  PATCH_FOR_EACH item IN ~shld07p~ BEGIN
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item END
+  END
+BUT_ONLY
+COPY_EXISTING ~sarbar01.sto~ ~override~
+  LPF uv_vender INT_VAR lote = 0 lote2 = 1 estoque = 1 STR_VAR item = ~ohdsw03~ END
+BUT_ONLY
+// Livros de Dragonspear com texto completo e sem dono, e um apito de ankheg
+COPY_EXISTING ~bdwaizah.sto~ ~override~
+  PATCH_FOR_EACH item IN ~bdbook03~ ~bdbook05~ ~bdbook06~ ~bdbook07~ ~bdbook08~ ~bdbook09~ BEGIN
+    LPF uv_vender INT_VAR lote = 1 estoque = 1 STR_VAR item END
+  END
+  LPF uv_vender INT_VAR lote = 3 estoque = 1 STR_VAR item = ~bdmisc07~ END
+BUT_ONLY
+// Duas receitas do Dennaton que ninguem prepara: a Vara do Labirinto e as Aguas Turbulentas
+COPY_EXISTING ~ribald3.sto~ ~override~
+  PATCH_FOR_EACH item IN ~ohbrew03~ ~ohbrew04~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 1 STR_VAR item END END
+BUT_ONLY
+// O capuz que o Korkorran fez para andar ao sol: o roteiro da Hexxat ja pergunta se ela o veste, e ninguem o entregava. Fica com quem o fez.
+COPY_EXISTING ~ohhkork.cre~ ~override~
+  ADD_CRE_ITEM ~ohhkork~ #0 #0 #0 ~IDENTIFIED~ ~INV15 INV14 INV13 INV12 INV11~
+BUT_ONLY

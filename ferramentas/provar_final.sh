@@ -1,0 +1,120 @@
+#!/bin/bash
+# P55: todas as conferencias da versao final num comando. As que so leem rodam no jogo instalado; as que jogam, numa COPIA instantanea dele, uma por vez.
+# Uso: bash ferramentas/provar_final.sh leitura | jogo [NOME...] | jogo campanhas | resumo
+#   COPIA (padrao ~/Jogos/_prova-final) tem de ser tirada depois da ultima instalacao: cp -a --reflink=always ~/Jogos/EET-iwd/eet ~/Jogos/_prova-final
+#   bash ferramentas/provar_final.sh copiar          tira a COPIA (que nao pode existir) e guarda a impressao digital do jogo (caminho, tamanho e data de cada arquivo)
+#   bash ferramentas/provar_final.sh vale NOME...    0 = a prova passou numa copia IDENTICA ao jogo de agora (Rafael, 23/12/2026: copia identica vale como pronto)
+#   bash ferramentas/provar_final.sh jogo faltam     so as provas que ainda nao valem para o jogo de agora
+# Antes de cada partida espera a maquina ter folga (2 GB de memoria e carga abaixo do numero de nucleos, ate 10 min); saida 2 (a partida nao acabou = sem prova) repete ate 3 vezes.
+# Resultado de cada prova em ~/.cache/eet-final/NOME.txt e NOME.saida (0 = passou). Saida 0 = tudo o que foi pedido passou.
+set -u
+cd "$(dirname "$0")/.." || exit 2
+JOGO=${JOGO:-$HOME/Jogos/EET-iwd/eet}; COPIA=${COPIA:-$HOME/Jogos/_prova-final}; Q=${Q:-$HOME/.cache/eet-final}; BASE=$HOME/.cache/eet-prova-volta/base
+mkdir -p "$Q"; ruim=0
+r() { local n=$1; shift; timeout 900 "$@" > "$Q/$n.txt" 2>&1 </dev/null; local s=$?; echo $s > "$Q/$n.saida"; echo "$n: saida $s"; [ $s = 0 ] || ruim=1; }
+# maquina cheia faz a partida perder os cliques (23/12: 3 provas "falharam" com carga 39 e a troca cheia)
+folga() { for _ in $(seq 60); do
+    awk -v n="$(nproc)" -v l="$(cut -d' ' -f1 /proc/loadavg)" '/^MemAvailable/ {exit !($2 > 2000000 && l < n)}' /proc/meminfo && return; sleep 10; done; echo "sem folga em 10 min: vai assim mesmo"; }
+rj() { local antes=$ruim k; for k in 1 2 3; do ruim=$antes; folga; r "$@"; case $(cat "$Q/$1.saida") in 2|124) ;; *) return 0 ;; esac; done; }
+F=ferramentas
+# ui.menu entra pelo conteudo, sem data: as provas o trocam e devolvem byte a byte
+digital() { (cd "$1" && { find . -type f ! -iname '*.log' ! -path ./override/ui.menu -printf '%P %s %T@\n' | LC_ALL=C sort; sha256sum override/ui.menu; } | sha256sum | cut -d' ' -f1); }
+tem() { grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$1 " "$JOGO/WeiDU.log"; }  # portao de componente novo so vale para o jogo que o tem: a candidata congelada em 25/12 nao tem o 1180
+case "${1:-}" in
+leitura)
+  r fichas python3 $F/auditar_fichas.py "$JOGO" & r oficio python3 $F/gerar_objetos.py "$JOGO" --conferir & r racas-tabela python3 $F/conferir_racas.py "$JOGO" &
+  r vozes python3 $F/vozes_jogador.py --conferir "$JOGO" & r vozes-iwd2 python3 $F/vozes_iwd2.py --conferir "$JOGO" &
+  r retratos python3 $F/retratos.py "$JOGO" --conferir & r vozes-feitico python3 $F/vozes_feitico.py "$JOGO" --conferir &
+  r arsenal python3 $F/conferir_arsenal.py "$JOGO" & r universo python3 $F/universo.py "$JOGO" --conferir & r defeitos python3 $F/defeitos.py "$JOGO" --conferir & r magias python3 $F/conferir_magias.py "$JOGO" & r kits-iwd2 python3 $F/kits_iwd2.py "$JOGO" & r recrutas python3 $F/medir_recrutaveis.py "$JOGO" & r unicos python3 $F/gerar_unicos.py "$JOGO" --conferir & r lojas python3 $F/lojas_itens.py "$JOGO" --conferir & r mapa-leitura python3 $F/mapa.py "$JOGO" --conferir &
+  r campos python3 $F/campos_fichas.py "$JOGO" --conferir & r textos python3 $F/corrigir_textos.py "$JOGO" --conferir & r ingles python3 $F/achar_ingles.py "$JOGO" & r iwd2 python3 $F/traduzir_local.py "$JOGO" conferir & r wiki python3 $F/fichas_wiki.py "$JOGO" --conferir & r itens-iwd python3 $F/itens_do_iwd.py "$JOGO" --conferir & r criaturas-iwd python3 $F/criaturas_originais.py "$JOGO" --conferir & r acertos python3 $F/acertos_fichas.py "$JOGO" --conferir & r corpos-racas python3 $F/corpos_racas.py "$JOGO" & r nomes python3 $F/nomes.py "$JOGO" --conferir & r sons python3 $F/sons_que_faltam.py "$JOGO" & r telas-iwd2 python3 $F/iwd2_ui.py conferir "$JOGO" & r corpo-volta python3 $F/gerar_corpo_fica.py conferir "$JOGO" & r referencias python3 $F/referencias.py "$JOGO" --conferir & r flecha python3 $F/flecha_na_corda.py "$JOGO" & r mao python3 $F/mao_e_arma.py "$JOGO" --originais "Baldur's Gate Enhanced Edition" "Baldur's Gate II Enhanced Edition" "Icewind Dale Enhanced Edition" --motivos docs/mao-e-arma-motivos.json --processos 6 & wait
+  # componentes 977 a 1160 (25/12): estavam so no roteiro, e a troca passaria sem eles
+  r alto-nivel python3 $F/alto_nivel.py "$JOGO" & r golpes python3 $F/golpes_variados.py "$JOGO" & r itens-texto python3 $F/auditar_itens_texto.py "$JOGO" & r habilidades python3 $F/habilidades_originais.py "$JOGO" & r aihonen python3 $F/conferir_aihonen.py "$JOGO" & r cancoes-leitura python3 $F/conferir_cancoes.py "$JOGO" & r ocultos python3 $F/gerar_ocultos.py "$JOGO" --conferir & r tinta-itens python3 $F/aceita_tinta.py "$JOGO" --originais "Baldur's Gate Enhanced Edition" "Baldur's Gate II Enhanced Edition" "Icewind Dale Enhanced Edition" & r cor-figura python3 $F/cor_e_figura.py "$JOGO" --ferramentas ferramentas --motivos docs/p129-motivos.json --originais "Baldur's Gate Enhanced Edition" "Baldur's Gate II Enhanced Edition" "Icewind Dale Enhanced Edition" & r bonecos python3 $F/cobertura_bonecos.py "$JOGO" --motivos docs/cobertura-motivos.json --originais "Baldur's Gate Enhanced Edition" "Baldur's Gate II Enhanced Edition" "Icewind Dale Enhanced Edition" & r pasta python3 $F/conferir_pasta.py "$JOGO" & if tem 1180; then r inacabados python3 $F/itens_inacabados.py "$JOGO" & fi; wait
+  cat "$Q"/{fichas,oficio,racas-tabela,vozes,vozes-iwd2,retratos,vozes-feitico,lojas,arsenal,mapa-leitura,universo,unicos,recrutas,magias,defeitos,campos,textos,iwd2,wiki,itens-iwd,kits-iwd2,criaturas-iwd,acertos,corpos-racas,nomes,sons,telas-iwd2,corpo-volta,referencias,flecha,mao,alto-nivel,golpes,itens-texto,habilidades,aihonen,cancoes-leitura,ocultos,tinta-itens,cor-figura,bonecos,pasta,inacabados}.saida | grep -qv '^0$' && ruim=1 ;;
+jogo)
+  shift; [ "${1:-}" = campanhas ] && { r campanhas python3 $F/provar_campanhas.py "$JOGO" "$Q/campanhas"; exit $ruim; }  # so abre o jogo: roda no instalado
+  [[ $(basename "$COPIA") == _prova* && -d $COPIA ]] || { echo "falta a copia $COPIA"; exit 2; }
+  EQ=$(find "$HOME/Jogos/_saves-do-windows" -type d -path '*Morte De Gorion*/000000007-(Rafael Parise)-Pr*' | sort | head -1)
+  TODAS="mapa racas paladino importado kits-jogo dominios subraca hla objetos classes unidas pericias tela cancelar arma reforma lote dispensados passagem semkit familiar convite compra soltos guia avisos viagem viagem2 vale2 fossos fimdovale trono arca volta falas espera magia_iwd edicao som quadros surtos formas progressao duplas corpos racas-jogo corpo-fica estalagem depois porta cancoes aprender recrutaveis-nivel rupert mira golpes-jogo arco criaturas-jogo magias-novas ocultos-jogo cria-cores cria-grupo cria-manto6 cria-manto7 cria-manto8 justica opcoes estresse-itens"
+  tem 1180 && TODAS="$TODAS inacabados-jogo"
+  if [ "${1:-}" = lista ]; then # so diz os nomes das que ainda nao valem
+    agora=$(digital "$JOGO"); l=""
+    for n in $TODAS; do [ "$(cat "$Q/$n.saida" 2>/dev/null)" = 0 ] && [ "$(cat "$Q/$n.digital" 2>/dev/null)" = "$agora" ] || l="$l $n"; done
+    echo $l; exit 0
+  fi
+  if [ "${1:-}" = faltam ]; then
+    agora=$(digital "$JOGO"); set --
+    for n in $TODAS; do [ "$(cat "$Q/$n.saida" 2>/dev/null)" = 0 ] && [ "$(cat "$Q/$n.digital" 2>/dev/null)" = "$agora" ] || set -- "$@" "$n"; done
+    echo "faltam: $*"; [ $# -gt 0 ] || exit 0
+  fi
+  [ $# -gt 0 ] || set -- $TODAS
+  for n in "$@"; do digital "$COPIA" > "$Q/$n.digital"; case $n in
+    racas) rj racas python3 $F/provar_racas.py "$COPIA" "$Q/racas" --sem-depuracao ;;
+    subraca) rj subraca python3 $F/provar_subraca.py "$COPIA" "$Q/subraca" ;;
+    mapa) rj mapa python3 $F/provar_mapa.py "$COPIA" "$Q/mapa" --base "$BASE" ;;
+    hla) rj hla python3 $F/provar_hla.py "$COPIA" "$Q/hla" --base "$BASE" --equipe "$EQ" ;;
+    objetos) rj objetos python3 $F/provar_objetos.py "$COPIA" "$Q/objetos" --base "$BASE" ;;
+    classes) rj classes python3 $F/provar_classes.py "$COPIA" "$Q/classes" --base "$BASE" --equipe "$EQ" --sem-depuracao ;;
+    unidas|pericias|tela|cancelar|arma) rj "$n" env COPIA="$COPIA" SAIDA="$Q/$n" bash $F/provas_dupla.sh "$n" ;;
+    reforma) rj reforma env COPIA="$COPIA" SAIDA="$Q/reforma" bash $F/provar_reforma_equipes.sh ;;
+    lote) rj lote python3 $F/provar_lote.py "$COPIA" "$Q/lote" ;;
+    dispensados) rj dispensados python3 $F/provar_lote.py "$COPIA" "$Q/dispensados" --dispensados ;;
+    passagem) rj passagem python3 $F/provar_passagem.py "$COPIA" "$Q/passagem" --base "$BASE" --equipe "$EQ" ;;
+    semkit) rj semkit python3 $F/provar_dupla.py "$COPIA" "$Q/semkit" --base "$BASE" --equipe "$EQ" --sem-kit ;;
+    familiar) rj familiar python3 $F/provar_familiar.py "$COPIA" "$Q/familiar" --base "$BASE" --equipe "$EQ" ;;
+    convite) rj convite python3 $F/provar_convite.py "$COPIA" "$Q/convite" --base "$BASE" --equipe "$EQ" ;;
+    compra|vale2|guia|avisos|viagem|fimdovale|trono|arca|volta|falas|espera|magia_iwd|edicao) rj "$n" python3 "$F/provar_$n.py" "$COPIA" "$Q/$n" --base "$BASE" --equipe "$EQ" ;;
+    som) rj som python3 $F/provar_vozes.py "$COPIA" "$Q/som" --base "$BASE" --equipe "$EQ" ;;
+    quadros) rj quadros python3 $F/medir_quadros.py "$COPIA" "$Q/quadros" --base "$BASE" --equipe "$EQ" --minimo 25 ;;
+    viagem2) rj viagem2 python3 $F/provar_viagem.py "$COPIA" "$Q/viagem2" --base "$BASE" --equipe "$EQ" --segunda ;;
+    fossos) rj fossos python3 $F/provar_fossos.py "$COPIA" "$Q/fossos" ;;
+    surtos) rj surtos python3 $F/provar_surtos.py "$COPIA" "$Q/surtos" --base "$BASE" --equipe "$EQ" ;;
+    formas) rj formas python3 $F/provar_surtos.py "$COPIA" "$Q/formas" --base "$BASE" --equipe "$EQ" --formas ;;
+    progressao) rj progressao python3 $F/provar_progressao.py "$COPIA" "$Q/progressao" --base "$BASE" --equipe "$EQ" ;;
+    duplas) rj duplas python3 $F/provar_duplas_todas.py "$COPIA" "$Q/duplas" --base "$BASE" --equipe "$EQ" ;;
+    importado) rj importado python3 $F/provar_importado.py "$COPIA" "$Q/importado" ;;
+    paladino) rj paladino python3 $F/provar_paladino.py "$COPIA" "$Q/paladino" --base "$BASE" --equipe "$EQ" ;;
+    kits-jogo) rj kits-jogo python3 $F/provar_kits_jogo.py "$COPIA" "$Q/kits-jogo" --base "$BASE" --equipe "$EQ" ;;
+    dominios) rj dominios python3 $F/provar_dominios_jogo.py "$COPIA" "$Q/dominios" --base "$BASE" --equipe "$EQ" ;;
+    corpos) rj corpos python3 $F/provar_corpos.py "$COPIA" "$Q/corpos" --base "$BASE" --equipe "$EQ" ;;
+    racas-jogo) rj racas-jogo python3 $F/provar_racas_novas.py "$COPIA" "$Q/racas-jogo" --base "$BASE" --equipe "$EQ" ;;
+    estalagem) rj estalagem bash -c "bash $F/prova_criacao_iwd2.sh '$COPIA' p25 estalagem && python3 $F/provar_estalagem.py '$COPIA' && python3 $F/provar_estalagem.py '$COPIA' --recrutar" ;;
+    depois) rj depois python3 $F/provar_depois.py "$COPIA" "$Q/depois" ;;
+    cancoes) rj cancoes python3 $F/provar_cancoes.py "$COPIA" "$Q/cancoes" --base "$BASE" ;;
+    inacabados-jogo) rj inacabados-jogo python3 $F/provar_inacabados.py "$COPIA" "$Q/inacabados-jogo" --base "$BASE" ;;
+    # P93, P102, P103, P105, P113, P114, P118, P128, P131, P132, P149, P155, P158 (25/12): so rodavam na copia de montagem
+    desenvolvedor) folga; timeout 1800 python3 $F/provar_uma_hora.py "$COPIA" "$Q/desenvolvedor" --base "$BASE" --equipe "$EQ" --minutos 16 --desenvolvedor > "$Q/desenvolvedor.txt" 2>&1; echo $? > "$Q/desenvolvedor.saida"; echo "desenvolvedor: saida $(cat "$Q/desenvolvedor.saida")"  # P159, ~18 min: fora do "faltam"
+          [ "$(cat "$Q/desenvolvedor.saida")" = 0 ] || ruim=1 ;;
+    estresse-itens) rj estresse-itens python3 $F/provar_estresse_itens.py "$COPIA" "$Q/estresse-itens" ;;  # P167
+    opcoes) rj opcoes python3 $F/provar_opcoes.py "$COPIA" "$Q/opcoes" ;;  # P157
+    justica) rj justica python3 $F/provar_justica.py "$COPIA" "$Q/justica" --base "$BASE" --equipe "$EQ" ;;  # P170
+    rupert|mira) rj "$n" python3 "$F/provar_$n.py" "$COPIA" "$Q/$n" ;;
+    golpes-jogo) rj golpes-jogo python3 $F/provar_golpes.py "$COPIA" "$Q/golpes-jogo" --base "$BASE" --equipe "$EQ" ;;
+    arco) rj arco python3 $F/provar_golpes.py "$COPIA" "$Q/arco" --base "$BASE" --equipe "$EQ" --arco ;;
+    criaturas-jogo) rj criaturas-jogo python3 $F/provar_criaturas_iwd.py "$COPIA" "$Q/criaturas-jogo" --base "$BASE" ;;
+    magias-novas) rj magias-novas python3 $F/provar_magias_novas.py "$COPIA" "$Q/magias-novas" --base "$BASE" --equipe "$EQ" ;;
+    ocultos-jogo) rj ocultos-jogo python3 $F/provar_ocultos.py "$COPIA" "$Q/ocultos-jogo" --base "$BASE" --equipe "$EQ" ;;
+    cria-cores|cria-grupo|cria-manto[678]) rj "$n" bash $F/prova_criacao_iwd2.sh "$COPIA" "final-$n" "${n#cria-}" ;;
+    porta|aprender) rj "$n" python3 "$F/provar_$n.py" "$COPIA" "$Q/$n" --base "$BASE" --equipe "$EQ" ;;
+    # ~25 min, acima do limite de r(). A pasta leva a impressao digital: a fila nao repete grupo que ja deu 0, e o 0 de outra copia nao serve
+    recrutaveis-nivel) folga; bash $F/provar_recrutaveis_fila.sh "$COPIA" "$Q/$n/$(cut -c1-12 "$Q/$n.digital")" > "$Q/$n.txt" 2>&1; echo $? > "$Q/$n.saida"; echo "$n: saida $(cat "$Q/$n.saida")"; [ "$(cat "$Q/$n.saida")" = 0 ] || ruim=1 ;;
+    corpo-fica) rj corpo-fica python3 $F/provar_corpo_fica.py "$COPIA" "$Q/corpo-fica" --base "$BASE" --equipe "$HOME/.cache/eet-racas-equipe" ;;
+    soltos) rj soltos python3 $F/provar_compra.py "$COPIA" "$Q/soltos" --base "$BASE" --soltos ;;
+    hora) folga; timeout 5400 python3 $F/provar_uma_hora.py "$COPIA" "$Q/hora" --base "$BASE" --equipe "$EQ" > "$Q/hora.txt" 2>&1; echo $? > "$Q/hora.saida"; echo "hora: saida $(cat "$Q/hora.saida")"  # ~65 min: fora do "faltam"
+          [ "$(cat "$Q/hora.saida")" = 0 ] || ruim=1 ;;
+    *) echo "prova desconhecida: $n"; exit 2 ;; esac; done ;;
+copiar)
+  [[ $(basename "$COPIA") == _prova* && ! -e $COPIA ]] || { echo "a copia $COPIA ja existe ou nao se chama _prova*"; exit 2; }
+  cp -a --reflink=always "$JOGO" "$COPIA" || exit 2
+  a=$(digital "$JOGO"); b=$(digital "$COPIA")
+  [ "$a" = "$b" ] || { echo "a copia saiu diferente do jogo"; exit 1; }
+  echo "$a" > "$COPIA.digital"; echo "copia identica: $COPIA $a" ;;
+vale)
+  shift; [ $# -gt 0 ] || exit 2
+  agora=$(digital "$JOGO")
+  for n in "$@"; do
+    if [ "$(cat "$Q/$n.saida" 2>/dev/null)" = 0 ] && [ "$(cat "$Q/$n.digital" 2>/dev/null)" = "$agora" ]; then echo "$n: vale"
+    else echo "$n: NAO vale (falhou, ou o jogo mudou depois da prova)"; ruim=1; fi; done ;;
+resumo) for f in "$Q"/*.saida; do echo "$(basename "$f" .saida): $(cat "$f")"; done; grep -hv '^0$' "$Q"/*.saida >/dev/null && ruim=1 ;;
+*) sed -n 2,8p "$0"; exit 2 ;;
+esac
+exit $ruim

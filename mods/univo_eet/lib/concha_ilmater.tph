@@ -1,0 +1,25 @@
+// Concha Divina (OHPILM4, clerigo de Ilmater): o kits.tph do iwd2_eet grava o icone e o texto do fim em posicao fixa errada (0x132 e 0x15E).
+// O numero do texto virou resistencia a acido (284411) e o do icone foi parar no frio; o icone e o aviso ficaram em 0. Aqui cada um volta ao lugar.
+// Os numeros certos sao lidos do proprio arquivo; os 10 de resistencia sao os do arquivo do mod (iwd2_eet/kits/spl/ohpilm4.spl). Com o arquivo ja certo, nao mexe.
+DEFINE_PATCH_MACRO uv_concha BEGIN
+  LOCAL_SET uv_texto = 0
+  LOCAL_SET uv_icone = 0
+  READ_LONG 0x64 uv_ho
+  READ_LONG 0x6a uv_fo
+  READ_SHORT (uv_ho + 0x1e) uv_q
+  FOR (uv_e = 0; uv_e < uv_q; ++uv_e) BEGIN
+    PATCH_IF SHORT_AT (uv_fo + 48 * uv_e) = 27 BEGIN READ_LONG (uv_fo + 48 * uv_e + 4) uv_texto END
+    PATCH_IF SHORT_AT (uv_fo + 48 * uv_e) = 28 BEGIN READ_LONG (uv_fo + 48 * uv_e + 8) uv_icone END
+  END
+  PATCH_IF uv_texto > 5000 AND uv_icone > 0 BEGIN
+    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 27 parameter1 = 10 END
+    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 28 parameter2 = 0 END
+    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 142 parameter2 = uv_icone END
+    LPF ALTER_SPELL_EFFECT INT_VAR match_opcode = 139 parameter1 = uv_texto END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohpilm4.spl~ BEGIN
+  COPY_EXISTING ~ohpilm4.spl~ ~override~
+    LAUNCH_PATCH_MACRO uv_concha
+  BUT_ONLY
+END

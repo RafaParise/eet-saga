@@ -1,0 +1,622 @@
+menu
+{
+	name 'CHARACTER_COLOR'
+	align center center
+	ignoreesc
+	modal
+	onOpen
+	"
+			Infinity_UpdateLuaStats()
+			uvAparAbre()
+		"
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2APAR
+	}
+	label
+	{
+		area 223 28 578 37
+		text lua "uvModo and uvModoTitulo() or getUiString('COLOR_CHOICES_TITLE')"
+		text style "title"
+		text align center center
+	}
+	text
+	{
+		area 222 83 580 26
+		text lua "uvAparNome()"
+		text style "label"
+		text point 11
+		text align center center
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 262 34 fill 90 74 40 160 enabled "rowNumber == uvLinha" }
+			label { area 6 0 254 34 text lua "uvModelos[uvVistos[rowNumber]].nome" text style 'normal' text point 10 text align left center }
+		}
+		area 36 152 288 460
+		rowheight 34
+		hidehighlight
+		table "uvVistos"
+		var uvLinha
+		scrollbar 'UI2ROLA'
+		action "uvAparModelo(uvLinha)"
+	}
+	button
+	{
+		area 36 630 288 32
+		bam UI2OPB
+		text lua "uvTodas and 'Só os da raça' or 'Todos os modelos'"
+		text style "button"
+		text point 10
+		action "uvTodas = not uvTodas
+			uvAparFiltra()"
+	}
+	label
+	{
+		area 363 148 128 160
+		enabled "uvAparTem(1)"
+		bam lua "uvAparBam(1)"
+		sequence 0
+		frame lua "uvAparQuadro(1,1)"
+	}
+	label
+	{
+		area 363 148 128 160
+		enabled "uvAparTem(1)"
+		bam lua "uvAparBam(2)"
+		sequence 0
+		frame lua "uvAparQuadro(1,2)"
+	}
+	label
+	{
+		area 363 148 128 160
+		enabled "uvAparTem(1)"
+		bam lua "uvAparBam(3)"
+		sequence 0
+		frame lua "uvAparQuadro(1,3)"
+	}
+	label
+	{
+		area 363 148 128 160
+		enabled "uvAparTem(1)"
+		bam lua "uvAparBam(4)"
+		sequence 0
+		frame lua "uvAparQuadro(1,4)"
+	}
+	label
+	{
+		area 363 148 128 160
+		enabled "uvAparTem(1)"
+		bam lua "uvAparBam(5)"
+		sequence 0
+		frame lua "uvAparQuadro(1,5)"
+	}
+	label
+	{
+		area 363 148 128 160
+		enabled "uvAparTem(1)"
+		bam lua "uvAparBam(6)"
+		sequence 0
+		frame lua "uvAparQuadro(1,6)"
+	}
+	label
+	{
+		area 363 148 128 160
+		enabled "uvAparTem(1)"
+		bam lua "uvAparBam(7)"
+		sequence 0
+		frame lua "uvAparQuadro(1,7)"
+	}
+	text
+	{
+		area 348 303 158 18
+		text lua "uvAparLegenda(1)"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 525 148 128 160
+		enabled "uvAparTem(2)"
+		bam lua "uvAparBam(1)"
+		sequence 0
+		frame lua "uvAparQuadro(2,1)"
+	}
+	label
+	{
+		area 525 148 128 160
+		enabled "uvAparTem(2)"
+		bam lua "uvAparBam(2)"
+		sequence 0
+		frame lua "uvAparQuadro(2,2)"
+	}
+	label
+	{
+		area 525 148 128 160
+		enabled "uvAparTem(2)"
+		bam lua "uvAparBam(3)"
+		sequence 0
+		frame lua "uvAparQuadro(2,3)"
+	}
+	label
+	{
+		area 525 148 128 160
+		enabled "uvAparTem(2)"
+		bam lua "uvAparBam(4)"
+		sequence 0
+		frame lua "uvAparQuadro(2,4)"
+	}
+	label
+	{
+		area 525 148 128 160
+		enabled "uvAparTem(2)"
+		bam lua "uvAparBam(5)"
+		sequence 0
+		frame lua "uvAparQuadro(2,5)"
+	}
+	label
+	{
+		area 525 148 128 160
+		enabled "uvAparTem(2)"
+		bam lua "uvAparBam(6)"
+		sequence 0
+		frame lua "uvAparQuadro(2,6)"
+	}
+	label
+	{
+		area 525 148 128 160
+		enabled "uvAparTem(2)"
+		bam lua "uvAparBam(7)"
+		sequence 0
+		frame lua "uvAparQuadro(2,7)"
+	}
+	text
+	{
+		area 510 303 158 18
+		text lua "uvAparLegenda(2)"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 687 148 128 160
+		enabled "uvAparTem(3)"
+		bam lua "uvAparBam(1)"
+		sequence 0
+		frame lua "uvAparQuadro(3,1)"
+	}
+	label
+	{
+		area 687 148 128 160
+		enabled "uvAparTem(3)"
+		bam lua "uvAparBam(2)"
+		sequence 0
+		frame lua "uvAparQuadro(3,2)"
+	}
+	label
+	{
+		area 687 148 128 160
+		enabled "uvAparTem(3)"
+		bam lua "uvAparBam(3)"
+		sequence 0
+		frame lua "uvAparQuadro(3,3)"
+	}
+	label
+	{
+		area 687 148 128 160
+		enabled "uvAparTem(3)"
+		bam lua "uvAparBam(4)"
+		sequence 0
+		frame lua "uvAparQuadro(3,4)"
+	}
+	label
+	{
+		area 687 148 128 160
+		enabled "uvAparTem(3)"
+		bam lua "uvAparBam(5)"
+		sequence 0
+		frame lua "uvAparQuadro(3,5)"
+	}
+	label
+	{
+		area 687 148 128 160
+		enabled "uvAparTem(3)"
+		bam lua "uvAparBam(6)"
+		sequence 0
+		frame lua "uvAparQuadro(3,6)"
+	}
+	label
+	{
+		area 687 148 128 160
+		enabled "uvAparTem(3)"
+		bam lua "uvAparBam(7)"
+		sequence 0
+		frame lua "uvAparQuadro(3,7)"
+	}
+	text
+	{
+		area 672 303 158 18
+		text lua "uvAparLegenda(3)"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 849 148 128 160
+		enabled "uvAparTem(4)"
+		bam lua "uvAparBam(1)"
+		sequence 0
+		frame lua "uvAparQuadro(4,1)"
+	}
+	label
+	{
+		area 849 148 128 160
+		enabled "uvAparTem(4)"
+		bam lua "uvAparBam(2)"
+		sequence 0
+		frame lua "uvAparQuadro(4,2)"
+	}
+	label
+	{
+		area 849 148 128 160
+		enabled "uvAparTem(4)"
+		bam lua "uvAparBam(3)"
+		sequence 0
+		frame lua "uvAparQuadro(4,3)"
+	}
+	label
+	{
+		area 849 148 128 160
+		enabled "uvAparTem(4)"
+		bam lua "uvAparBam(4)"
+		sequence 0
+		frame lua "uvAparQuadro(4,4)"
+	}
+	label
+	{
+		area 849 148 128 160
+		enabled "uvAparTem(4)"
+		bam lua "uvAparBam(5)"
+		sequence 0
+		frame lua "uvAparQuadro(4,5)"
+	}
+	label
+	{
+		area 849 148 128 160
+		enabled "uvAparTem(4)"
+		bam lua "uvAparBam(6)"
+		sequence 0
+		frame lua "uvAparQuadro(4,6)"
+	}
+	label
+	{
+		area 849 148 128 160
+		enabled "uvAparTem(4)"
+		bam lua "uvAparBam(7)"
+		sequence 0
+		frame lua "uvAparQuadro(4,7)"
+	}
+	text
+	{
+		area 834 303 158 18
+		text lua "uvAparLegenda(4)"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 372 330 42 42
+		bam UVACOR
+		sequence 0
+		frame lua "uvEsc[uvPartes[1][1]] or 0"
+	}
+	text
+	{
+		area 347 372 91 20
+		text lua "uvModo and uvModoParte(1) or uvPartes[1][2]"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 347 329 91 64
+		enabled "uvParte == 1"
+		fill 220 190 110 45
+	}
+	button
+	{
+		area 347 329 91 64
+		action "uvAparParte(1)"
+	}
+	label
+	{
+		area 465 330 42 42
+		bam UVACOR
+		sequence 0
+		frame lua "uvEsc[uvPartes[2][1]] or 0"
+	}
+	text
+	{
+		area 440 372 91 20
+		text lua "uvModo and uvModoParte(2) or uvPartes[2][2]"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 440 329 91 64
+		enabled "uvParte == 2"
+		fill 220 190 110 45
+	}
+	button
+	{
+		area 440 329 91 64
+		action "uvAparParte(2)"
+	}
+	label
+	{
+		area 558 330 42 42
+		bam UVACOR
+		sequence 0
+		frame lua "uvEsc[uvPartes[3][1]] or 0"
+	}
+	text
+	{
+		area 533 372 91 20
+		text lua "uvModo and uvModoParte(3) or uvPartes[3][2]"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 533 329 91 64
+		enabled "uvParte == 3"
+		fill 220 190 110 45
+	}
+	button
+	{
+		area 533 329 91 64
+		action "uvAparParte(3)"
+	}
+	label
+	{
+		area 651 330 42 42
+		bam UVACOR
+		sequence 0
+		frame lua "uvEsc[uvPartes[4][1]] or 0"
+	}
+	text
+	{
+		area 626 372 91 20
+		text lua "uvModo and uvModoParte(4) or uvPartes[4][2]"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 626 329 91 64
+		enabled "uvParte == 4"
+		fill 220 190 110 45
+	}
+	button
+	{
+		area 626 329 91 64
+		action "uvAparParte(4)"
+	}
+	label
+	{
+		area 744 330 42 42
+		bam UVACOR
+		sequence 0
+		frame lua "uvEsc[uvPartes[5][1]] or 0"
+	}
+	text
+	{
+		area 719 372 91 20
+		text lua "uvModo and uvModoParte(5) or uvPartes[5][2]"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 719 329 91 64
+		enabled "uvParte == 5"
+		fill 220 190 110 45
+	}
+	button
+	{
+		area 719 329 91 64
+		action "uvAparParte(5)"
+	}
+	label
+	{
+		area 837 330 42 42
+		bam UVACOR
+		sequence 0
+		frame lua "uvEsc[uvPartes[6][1]] or 0"
+	}
+	text
+	{
+		area 812 372 91 20
+		text lua "uvModo and uvModoParte(6) or uvPartes[6][2]"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 812 329 91 64
+		enabled "uvParte == 6"
+		fill 220 190 110 45
+	}
+	button
+	{
+		area 812 329 91 64
+		action "uvAparParte(6)"
+	}
+	label
+	{
+		area 930 330 42 42
+		bam UVACOR
+		sequence 0
+		frame lua "uvEsc[uvPartes[7][1]] or 0"
+	}
+	text
+	{
+		area 905 372 91 20
+		text lua "uvModo and uvModoParte(7) or uvPartes[7][2]"
+		text style 'normal'
+		text point 10
+		text align center center
+	}
+	label
+	{
+		area 905 329 91 64
+		enabled "uvParte == 7"
+		fill 220 190 110 45
+	}
+	button
+	{
+		area 905 329 91 64
+		action "uvAparParte(7)"
+	}
+	label
+	{
+		area 347 402 650 253
+		mosaic UVAGRAD
+	}
+	list
+	{
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 1 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 2 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 3 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 4 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 5 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 6 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 7 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 8 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 9 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 10 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 11 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 12 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 13 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 14 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 15 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 16 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 17 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 18 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 19 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 20 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 21 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 22 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 23 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 24 and 1 or 0" } }
+		column { width 4 label { area 0 0 26 23 bam UVAMARC sequence 0 frame lua "uvEsc[uvPartes[uvParte][1]] == (rowNumber - 1) * 25 + 25 and 1 or 0" } }
+		area 347 402 650 253
+		rowheight 23
+		hidehighlight
+		table "makeTable(11)"
+		var uvLinhaCor
+		action "uvAparPinta((uvLinhaCor - 1) * 25 + math.min(math.max(cellNumber or 1, 1), 25))"
+	}
+	button
+	{
+		on return
+		action
+		"
+			if uvModo and not uvModoPode() then return end
+			local sai = uvAparPronto()
+			if (e:GetActiveEngine() == createCharScreen) then
+				createCharScreen:OnDoneButtonClick()
+			end
+			Infinity_PopMenu('CHARACTER_COLOR')
+			if sai then sai() end
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			local sai = uvAparVolta()
+			Infinity_PopMenu('CHARACTER_COLOR')
+			if sai then sai() end
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text lua "uvModo and uvModoCancela() or getUiString('CANCEL_BUTTON')"
+		text style "button"
+		text point 10
+		action
+		"
+			local sai = uvAparVolta()
+			Infinity_PopMenu('CHARACTER_COLOR')
+			if sai then sai() end
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text lua "uvModo and 'Pintar agora' or getUiString('DONE_BUTTON')"
+		text style "button"
+		text point 10
+		clickable lua "not uvModo or uvModoPode()"
+		action
+		"
+			if uvModo and not uvModoPode() then return end
+			local sai = uvAparPronto()
+			if (e:GetActiveEngine() == createCharScreen) then
+				createCharScreen:OnDoneButtonClick()
+			end
+			Infinity_PopMenu('CHARACTER_COLOR')
+			if sai then sai() end
+		"
+	}
+	button
+	{
+		area 41 704 150 32
+		bam UI2BTN
+		sequence 0
+		text lua "'Outra pessoa'"
+		text style "button"
+		text point 10
+		enabled "uvModo ~= nil and uvModo.rupert ~= nil"
+		clickable lua "Infinity_GetNumCharacters() > 1"
+		action
+		"
+			uvRupOutra()
+		"
+	}
+	button
+	{
+		area 828 704 150 32
+		bam UI2BTN
+		sequence 1
+		text lua "'Levar a tinta'"
+		text style "button"
+		text point 10
+		enabled "uvModo ~= nil and uvModo.rupert ~= nil"
+		clickable lua "uvModoPode()"
+		action
+		"
+			uvRupLeva()
+		"
+	}
+}

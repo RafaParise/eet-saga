@@ -1,0 +1,268 @@
+menu
+{
+	name 'LEFT_SIDEBAR'
+	align center bottom
+	ignoreEsc
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1365 213 1 1
+	}
+	label { enabled "codeId(97) ~= nil" on A action "keyPress(97)"}
+	label { enabled "codeId(98) ~= nil" on B action "keyPress(98)"}
+	label { enabled "codeId(99) ~= nil" on C action "keyPress(99)"}
+	label { enabled "codeId(100) ~= nil" on D action "keyPress(100)"}
+	label { enabled "codeId(101) ~= nil" on E action "keyPress(101)"}
+	label { enabled "codeId(102) ~= nil" on F action "keyPress(102)"}
+	label { enabled "codeId(103) ~= nil" on G action "keyPress(103)"}
+	label { enabled "codeId(104) ~= nil" on H action "keyPress(104)"}
+	label { enabled "codeId(105) ~= nil" on I action "keyPress(105)"}
+	label { enabled "codeId(106) ~= nil" on J action "keyPress(106)"}
+	label { enabled "codeId(107) ~= nil" on K action "keyPress(107)"}
+	label { enabled "codeId(108) ~= nil" on L action "keyPress(108)"}
+	label { enabled "codeId(109) ~= nil" on M action "keyPress(109)"}
+	label { enabled "codeId(110) ~= nil" on N action "keyPress(110)"}
+	label { enabled "codeId(111) ~= nil" on O action "keyPress(111)"}
+	label { enabled "codeId(112) ~= nil" on P action "keyPress(112)"}
+	label { enabled "codeId(113) ~= nil" on Q action "keyPress(113)"}
+	label { enabled "codeId(114) ~= nil" on R action "keyPress(114)"}
+	label { enabled "codeId(115) ~= nil" on S action "keyPress(115)"}
+	label { enabled "codeId(116) ~= nil" on T action "keyPress(116)"}
+	label { enabled "codeId(117) ~= nil" on U action "keyPress(117)"}
+	label { enabled "codeId(118) ~= nil" on V action "keyPress(118)"}
+	label { enabled "codeId(119) ~= nil" on W action "keyPress(119)"}
+	label { enabled "codeId(120) ~= nil" on X action "keyPress(120)"}
+	label { enabled "codeId(121) ~= nil" on Y action "keyPress(121)"}
+	label { enabled "codeId(122) ~= nil" on Z action "keyPress(122)"}
+	button
+	{
+		area 939 105 51 39
+		bam UI2RODA
+		sequence 2
+		tooltip lua "getTooltipWithHotkey(1,16306)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			if showJournal == 0 and e:GetActiveEngine() == worldScreen then
+				wasPaused = worldScreen:CheckIfPaused()
+			end
+			e:GetActiveEngine():OnLeftPanelButtonClick(4)
+		"
+	}
+	button
+	{
+		area 977 99 62 42
+		bam UI2RODA
+		sequence 3
+		tooltip lua "getTooltipWithHotkey(0,16307)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			if showJournal == 0 and e:GetActiveEngine() == worldScreen then
+				wasPaused = worldScreen:CheckIfPaused()
+			end
+			e:GetActiveEngine():OnLeftPanelButtonClick(3)
+		"
+	}
+	button
+	{
+		area 1026 104 58 41
+		bam UI2RODA
+		sequence 4
+		tooltip lua "getTooltipWithHotkey(5,16309) .. '\n' .. getTooltipWithHotkey(6,14930)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			if showJournal == 0 and e:GetActiveEngine() == worldScreen then
+				wasPaused = worldScreen:CheckIfPaused()
+			end
+			e:GetActiveEngine():OnLeftPanelButtonClick(5)
+		"
+		actionAlt
+		"
+			if showJournal == 0 and e:GetActiveEngine() == worldScreen then
+				wasPaused = worldScreen:CheckIfPaused()
+			end
+			e:GetActiveEngine():OnLeftPanelButtonClick(6)
+		"
+	}
+	button
+	{
+		area 939 150 50 41
+		bam UI2RODA
+		sequence 7
+		tooltip lua "getTooltipWithHotkey(4,16310)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			if showJournal == 1 then
+				e:GetActiveEngine():OnLeftPanelButtonClick(2)
+			end
+			e:GetActiveEngine():OnLeftPanelButtonClick(1)
+		"
+		actionAlt
+		"
+			fromAreaMap = false
+			worldMapScreen:StartWorldMap(0)
+			e:SelectEngine(worldMapScreen)
+		"
+	}
+	button
+	{
+		area 975 154 66 46
+		bam UI2RODA
+		sequence 6
+		tooltip lua "getTooltipWithHotkey(3,16308)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			if showJournal == 0 and e:GetActiveEngine() == worldScreen then
+				wasPaused = worldScreen:CheckIfPaused()
+			end
+			e:GetActiveEngine():OnLeftPanelButtonClick(0)
+			e:GetActiveEngine():OnLeftPanelButtonClick(2)
+		"
+	}
+	button
+	{
+		area 1029 150 52 42
+		bam UI2RODA
+		sequence 5
+		tooltip lua "getTooltipWithHotkey(7,16311)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			if showJournal == 0 and e:GetActiveEngine() == worldScreen then
+				wasPaused = worldScreen:CheckIfPaused()
+			end
+			e:GetActiveEngine():OnLeftPanelButtonClick(7)
+		"
+	}
+	button
+	{
+		area 908 81 39 46
+		bam UI2RODA
+		sequence 0
+		enabled "worldScreen == e:GetActiveEngine() and showJournal == 0"
+		actionDbl "game:CenterOnGroupLeader()"
+		tooltip lua "Infinity_FetchString(10485)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			game:SelectAll()
+		"
+	}
+	button
+	{
+		area 1071 80 40 44
+		bam UI2RODA
+		sequence 1
+		tooltip lua "getTooltipWithHotkey(31,11942)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			e:GetActiveEngine():OnRestButtonClick()
+		"
+	}
+	button
+	{
+		area 907 169 40 45
+		bam UI2RODA
+		sequence 8
+		enabled "worldScreen == e:GetActiveEngine() and showJournal == 0"
+		toggle aiButtonToggle
+		tooltip lua "getPartyAITooltip()"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			game:ToggleAI()
+		"
+	}
+	button
+	{
+		enabled "worldScreen == e:GetActiveEngine() and showJournal == 0"
+		area 1140 78 33 58
+		bam UI2RODA
+		sequence 9
+		toggle highlightButtonToggle
+		tooltip lua "Infinity_FetchString(engine_mode == 0 and 32729 or 103144)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action "worldScreen:SetHighlightEnabled(highlightButtonToggle == 1)"
+	}
+	button
+	{
+		enabled "worldScreen == e:GetActiveEngine() and showJournal == 0"
+		area 12 16 146 46
+		text lua "Infinity_FetchString(engine_mode == 0 and 32217 or 99897)"
+		text style "label"
+		text point 9
+		toggle groundItemsButtonToggle
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			if(groundItemsButtonToggle == 1) then
+				worldScreen:StartGroundItems()
+			else
+				worldScreen:StopGroundItems()
+			end
+		"
+	}
+	button
+	{
+		enabled "worldScreen == e:GetActiveEngine() and showJournal == 0"
+		area 1208 16 146 46
+		text lua "Infinity_FetchString(engine_mode == 0 and 31813 or 74261)"
+		text style "label"
+		text point 9
+		clickable lua "sidebarsGreyed ~= 1"
+		action "worldScreen:OnQuickSaveButtonClick(false)"
+		actionAlt "worldScreen:OnQuickSaveButtonClick(true)"
+	}
+	list
+	{
+		column { width 100 label { area 0 0 690 -1 text lua "clean(combatLog[rowNumber])" text style "normal" } }
+		enabled "not (worldScreen == e:GetActiveEngine() and showJournal == 0)"
+		area 184 83 711 125
+		rowheight dynamic
+		table "combatLog"
+		hideHighlight
+		scrollbar 'UI2ROLA'
+	}
+	label
+	{
+		area 1113 132 82 82
+		bam UI2GLOBO
+		frame lua "math.floor(timer:GetCurrentTime() / 4) % 32"
+	}
+	button
+	{
+		enabled "worldScreen == e:GetActiveEngine() and showJournal == 0"
+		area 1113 132 82 82
+		tooltip lua "worldScreen:GetCurrentTimeString()"
+		clickable lua "sidebarsGreyed ~= 1"
+		action "worldScreen:TogglePauseGame(true)"
+	}
+	button
+	{
+		enabled "worldScreen ~= e:GetActiveEngine() or showJournal == 1"
+		area 1113 132 82 82
+		tooltip lua "getTooltipWithHotkey(2,16313)"
+		clickable lua "sidebarsGreyed ~= 1"
+		action
+		"
+			if showJournal == 1 then
+				e:GetActiveEngine():OnLeftPanelButtonClick(2)
+			end
+			e:GetActiveEngine():OnLeftPanelButtonClick(0)
+		"
+	}
+	label
+	{
+		area 0 0 1 1
+		text lua "uvAparTick and uvAparTick() or ''"
+		text style 'normal'
+	}
+}

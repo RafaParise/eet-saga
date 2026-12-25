@@ -1,0 +1,131 @@
+menu
+{
+	name 'CHARGEN_CUSTOMSOUNDS'
+	align center center
+	modal
+	ignoreesc
+	onOpen
+	"
+			Infinity_PlaySound('GAM_03')
+			currentChargenCustomSound = 1
+			prepareSounds(chargen.customSound)
+		"
+	onClose
+	"
+			Infinity_PlaySound('GAM_04')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 223 28 578 37
+		text "LEVEL_UP_TITLE"
+		text style "title"
+		text align center center
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "ui2SemPagina()"
+		bitmap lua "ui2RetratoCg()"
+	}
+	label
+	{
+		area 323 78 678 659
+		mosaic UI2CGLIS
+	}
+	label
+	{
+		area 333 82 461 28
+		text "SOUND_TITLE"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 324 41 bam UI2GRA sequence 0 frame lua "rowNumber == currentChargenCustomSound and 2 or 0" }
+			label { area 8 0 308 41 text lua "getSoundStringRef(rowNumber, chargen.customSound)" text style 'button' text point 10 text align center center }
+		}
+		area 351 145 345 527
+		rowheight 45
+		hidehighlight
+		table "chargen.customSound"
+		var currentChargenCustomSound
+		scrollbar 'UI2ROLA'
+		action
+		"
+			createCharScreen:OnSoundItemSelect(chargen.customSound[currentChargenCustomSound].index-1)
+			createCharScreen:OnPlayButtonClick()
+		"
+	}
+	text
+	{
+		area 730 196 266 417
+		text "SOUND_DESCRIPTION"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		on return
+		clickable lua "createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+}

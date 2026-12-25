@@ -1,0 +1,363 @@
+menu
+{
+	name 'MAGE_CHOOSE_CONTINGENCY'
+	align center top
+	ignoreesc
+	modal
+	onOpen "currentContingencyCondition = 0 currentContingencyTarget = 0"
+	label
+	{
+		enabled "ui2MontaSequencia()"
+		area 0 0 1 1
+	}
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2SEQ
+	}
+	label
+	{
+		area 28 29 264 36
+		text lua "mageBookTitle()"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	list
+	{
+		column { width 100 label { area 0 0 236 -1 text lua "Infinity_FetchString(contingencyDescription)" text style 'normal' } }
+		area 31 106 263 412
+		rowheight dynamic
+		hidehighlight
+		table "makeTable(1)"
+		scrollbar 'UI2ROLA'
+	}
+	label
+	{
+		area 324 64 292 24
+		text "CONDITION_NORMAL"
+		text style "label"
+		text align center center
+		enabled "showContingency == true"
+		text point 10
+	}
+	list
+	{
+		column { width 100
+	label { enabled "rowNumber ~= currentContingencyCondition and rowNumber ~= currentContingencyCondition_hover" area 0 0 270 -1 text lua "Infinity_FetchString(contingencyConditions[rowNumber].strref)" text style 'normal' text color D text align left center }
+	label { enabled "rowNumber == currentContingencyCondition and rowNumber ~= currentContingencyCondition_hover" area 0 0 270 -1 text lua "Infinity_FetchString(contingencyConditions[rowNumber].strref)" text style 'normal' text color S text align left center }
+	label { enabled "rowNumber == currentContingencyCondition_hover" area 0 0 270 -1 text lua "Infinity_FetchString(contingencyConditions[rowNumber].strref)" text style 'normal' text color H text align left center }
+}
+		enabled "showContingency == true"
+		area 326 101 290 184
+		rowheight dynamic
+		hidehighlight
+		table "contingencyConditions"
+		var currentContingencyCondition
+		scrollbar 'UI2ROLA'
+		action "contingencyDescription = contingencyConditions[currentContingencyCondition].desc"
+		actionEnter "currentContingencyCondition_hover = mouseoverRow"
+		actionExit "currentContingencyCondition_hover = 0"
+	}
+	label
+	{
+		area 324 289 292 25
+		text "TARGET_NORMAL"
+		text style "label"
+		text align center center
+		enabled "showContingency == true"
+		text point 10
+	}
+	list
+	{
+		column { width 100
+	label { enabled "rowNumber ~= currentContingencyTarget and rowNumber ~= currentContingencyTarget_hover" area 0 0 270 -1 text lua "Infinity_FetchString(contingencyTargets[rowNumber].strref)" text style 'normal' text color D text align left center }
+	label { enabled "rowNumber == currentContingencyTarget and rowNumber ~= currentContingencyTarget_hover" area 0 0 270 -1 text lua "Infinity_FetchString(contingencyTargets[rowNumber].strref)" text style 'normal' text color S text align left center }
+	label { enabled "rowNumber == currentContingencyTarget_hover" area 0 0 270 -1 text lua "Infinity_FetchString(contingencyTargets[rowNumber].strref)" text style 'normal' text color H text align left center }
+}
+		enabled "showContingency == true"
+		area 326 326 290 93
+		rowheight dynamic
+		hidehighlight
+		table "contingencyTargets"
+		var currentContingencyTarget
+		scrollbar 'UI2ROLA'
+		action "contingencyDescription = contingencyTargets[currentContingencyTarget].desc"
+		actionEnter "currentContingencyTarget_hover = mouseoverRow"
+		actionExit "currentContingencyTarget_hover = 0"
+	}
+	label
+	{
+		area 346 431 46 46
+		enabled "#bottomSpellsPlaceHolder >= 1"
+		bam UI2SLOT
+	}
+	label
+	{
+		area 346 431 46 46
+		enabled "bottomSpells[1] ~= nil"
+		bam lua "bottomSpells[1].icon"
+		align center center
+	}
+	button
+	{
+		area 346 431 46 46
+		enabled "bottomSpells[1] ~= nil"
+		tooltip lua "Infinity_FetchString(bottomSpells[1].name)"
+		action
+		"
+			Infinity_PlaySound('GAM_44')
+			mageScreen:UnSequenceSpell(bottomSpells[1].resref, bottomSpells[1].masterResref)
+			table.remove(sequencerSpells, 1)
+			bottomSpells = sequencerSpells
+		"
+	}
+	label
+	{
+		area 445 431 47 46
+		enabled "#bottomSpellsPlaceHolder >= 2"
+		bam UI2SLOT
+	}
+	label
+	{
+		area 445 431 47 46
+		enabled "bottomSpells[2] ~= nil"
+		bam lua "bottomSpells[2].icon"
+		align center center
+	}
+	button
+	{
+		area 445 431 47 46
+		enabled "bottomSpells[2] ~= nil"
+		tooltip lua "Infinity_FetchString(bottomSpells[2].name)"
+		action
+		"
+			Infinity_PlaySound('GAM_44')
+			mageScreen:UnSequenceSpell(bottomSpells[2].resref, bottomSpells[2].masterResref)
+			table.remove(sequencerSpells, 2)
+			bottomSpells = sequencerSpells
+		"
+	}
+	label
+	{
+		area 545 431 46 46
+		enabled "#bottomSpellsPlaceHolder >= 3"
+		bam UI2SLOT
+	}
+	label
+	{
+		area 545 431 46 46
+		enabled "bottomSpells[3] ~= nil"
+		bam lua "bottomSpells[3].icon"
+		align center center
+	}
+	button
+	{
+		area 545 431 46 46
+		enabled "bottomSpells[3] ~= nil"
+		tooltip lua "Infinity_FetchString(bottomSpells[3].name)"
+		action
+		"
+			Infinity_PlaySound('GAM_44')
+			mageScreen:UnSequenceSpell(bottomSpells[3].resref, bottomSpells[3].masterResref)
+			table.remove(sequencerSpells, 3)
+			bottomSpells = sequencerSpells
+		"
+	}
+	label
+	{
+		area 324 500 239 25
+		text "SPELLS_LABEL"
+		text style "label"
+		text align center center
+		text point 9
+	}
+	label
+	{
+		area 575 499 41 26
+		text lua "#bottomSpells .. '/' .. #bottomSpellsPlaceHolder"
+		text style "normal"
+		text align center center
+		text point 9
+	}
+	label
+	{
+		area 630 64 292 24
+		text lua "Infinity_FetchString(11945)"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 950 26 50 48
+		text lua "currentSpellLevel"
+		text style "label"
+		text align center center
+	}
+	button
+	{
+		area 947 79 54 49
+		bam UI2NIVEL
+		sequence 0
+		frame lua "getSpellHighlight(1)"
+		enabled "maxMagePage > 0"
+		action "setMageBookLevel(1)"
+	}
+	button
+	{
+		area 947 129 54 49
+		bam UI2NIVEL
+		sequence 1
+		frame lua "getSpellHighlight(2)"
+		enabled "maxMagePage > 1"
+		action "setMageBookLevel(2)"
+	}
+	button
+	{
+		area 947 179 54 49
+		bam UI2NIVEL
+		sequence 2
+		frame lua "getSpellHighlight(3)"
+		enabled "maxMagePage > 2"
+		action "setMageBookLevel(3)"
+	}
+	button
+	{
+		area 947 229 54 49
+		bam UI2NIVEL
+		sequence 3
+		frame lua "getSpellHighlight(4)"
+		enabled "maxMagePage > 3"
+		action "setMageBookLevel(4)"
+	}
+	button
+	{
+		area 947 279 54 49
+		bam UI2NIVEL
+		sequence 4
+		frame lua "getSpellHighlight(5)"
+		enabled "maxMagePage > 4"
+		action "setMageBookLevel(5)"
+	}
+	button
+	{
+		area 947 329 54 49
+		bam UI2NIVEL
+		sequence 5
+		frame lua "getSpellHighlight(6)"
+		enabled "maxMagePage > 5"
+		action "setMageBookLevel(6)"
+	}
+	button
+	{
+		area 947 379 54 49
+		bam UI2NIVEL
+		sequence 6
+		frame lua "getSpellHighlight(7)"
+		enabled "maxMagePage > 6"
+		action "setMageBookLevel(7)"
+	}
+	button
+	{
+		area 947 429 54 48
+		bam UI2NIVEL
+		sequence 7
+		frame lua "getSpellHighlight(8)"
+		enabled "maxMagePage > 7"
+		action "setMageBookLevel(8)"
+	}
+	button
+	{
+		area 947 479 54 48
+		bam UI2NIVEL
+		sequence 8
+		frame lua "getSpellHighlight(9)"
+		enabled "maxMagePage > 8"
+		action "setMageBookLevel(9)"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 272 53 bam UI2LINHA }
+			label { area 3 4 42 42 enabled "ui2Con[rowNumber] ~= nil" bam lua "ui2Con[rowNumber].icon" align center center }
+			label { area 52 2 212 47 enabled "ui2Con[rowNumber] ~= nil" text lua "Infinity_FetchString(ui2Con[rowNumber].name) .. ' (' .. ui2Con[rowNumber].castableCount .. ')'" text style 'normal' text align left center }
+		}
+		area 628 99 295 425
+		rowheight 53
+		hidehighlight
+		table "ui2Linhas8()"
+		var currentBookSpell
+		scrollbar 'UI2ROLA'
+		sound ""
+		action
+		"
+			local v = bookSpells[currentBookSpell]
+			if v then
+				if #bottomSpells < #bottomSpellsPlaceHolder then
+					Infinity_PlaySound('GAM_24')
+					mageScreen:SequenceSpell(v.resref, v.masterResref)
+				end
+				contingencyDescription = v.description
+			end
+		"
+		actionAlt
+		"
+			if bookSpells[currentBookSpell] then
+				contingencyDescription = bookSpells[currentBookSpell].description
+			end
+		"
+	}
+	button
+	{
+		on return
+		clickable lua "contingencyComplete()"
+		action
+		"
+			Infinity_PopMenu()
+			mageScreen:DoneSequencingSpells()
+			e:SelectEngine(worldScreen)
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+			mageScreen:CancelSequencingSpells()
+			e:SelectEngine(worldScreen)
+		"
+	}
+	button
+	{
+		area 325 23 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+			mageScreen:CancelSequencingSpells()
+			e:SelectEngine(worldScreen)
+		"
+	}
+	button
+	{
+		area 771 23 149 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "contingencyComplete()"
+		action
+		"
+			Infinity_PopMenu()
+			mageScreen:DoneSequencingSpells()
+			e:SelectEngine(worldScreen)
+		"
+	}
+}

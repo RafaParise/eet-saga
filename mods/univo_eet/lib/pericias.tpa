@@ -1,0 +1,134 @@
+// P67: na classe dupla, a pericia da classe antiga nunca adormece nem se perde; o limite da classe nova so vale para ponto novo.
+// No motor (docs/CLASSES.md) a pericia guarda dois numeros: bits 0-2 = os que valem agora, bits 3-5 = os da classe antiga.
+// uvperi olha cada pericia: antiga maior que a atual => uvpe<pericia><estrelas> deixa as duas iguais a antiga. Depois disso nao ha mais o que fazer,
+// entao repetir o feitico nao acumula nada.
+INCLUDE ~univo_eet/lib/feitico.tpa~
+
+// uma linha por pericia no splprot.2da: "a pericia vale exatamente X" (VALUE -1 = o X vem do efeito)
+COPY_EXISTING ~splprot.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  PHP_EACH uv_pericias AS i => p BEGIN
+    SET $uv_linha(~%p%~) = linhas
+    INSERT_2DA_ROW linhas colunas ~%linhas%_UVPERICIA_%p% %p% -1 1~
+    ++linhas
+  END
+BUT_ONLY
+
+// 15 combinacoes por pericia: antiga de 1 a 5, atual de 0 ate antiga - 1
+LAF uv_spl INT_VAR efeitos = 24 * 15 STR_VAR nome = ~uvperi~ END
+OUTER_SET n = 0
+ACTION_PHP_EACH uv_pericias AS i => p BEGIN
+  OUTER_FOR (antiga = 1; antiga <= 5; ++antiga) BEGIN
+    LAF uv_spl INT_VAR efeitos = 1 STR_VAR nome = EVAL ~uvpe%p%%antiga%~ END
+    COPY_EXISTING ~uvpe%p%%antiga%.spl~ ~override~
+      LPF uv_efeito INT_VAR n = 0 op = 233 p1 = 9 * antiga p2 = p END
+    OUTER_SET linha = $uv_linha(~%p%~)
+    COPY_EXISTING ~uvperi.spl~ ~override~
+      FOR (atual = 0; atual < antiga; ++atual) BEGIN
+        LPF uv_efeito INT_VAR n op = 326 p1 = 8 * antiga + atual p2 = linha STR_VAR recurso = EVAL ~uvpe%p%%antiga%~ END
+        ++n
+      END
+  END
+END
+
+// Ao abrir a tela de subir de nivel o reforco sai: o jogo soma "limite menos estrelas" de cada arma da classe nova para saber se ha onde por o ponto,
+// e uma arma acima do limite deixaria a conta negativa e o ponto novo sumiria. Zerar UVPERI faz o script devolver o reforco assim que a tela fecha.
+LAF uv_spl INT_VAR efeitos = 24 * 5 STR_VAR nome = ~uvpelim~ END
+OUTER_SET n = 0
+ACTION_PHP_EACH uv_pericias AS i => p BEGIN
+  COPY_EXISTING ~uvpelim.spl~ ~override~
+    FOR (antiga = 1; antiga <= 5; ++antiga) BEGIN
+      LPF uv_efeito INT_VAR n op = 321 STR_VAR recurso = EVAL ~uvpe%p%%antiga%~ END
+      ++n
+    END
+END
+<<<<<<<< .../m_uvperi.lua
+-- univo_eet 630: tira o reforco das pericias antes da tela de subir de nivel (lib/pericias.tpa explica)
+uvAbre = 0
+uvTinha = {}
+-- as estrelas que a ficha mostra ("Adaga +++++"), antes de mudar qualquer coisa; o "+" deixa de aceitar ponto que nao renderia nada
+function uvGuarda()
+  uvTinha = {}
+  local p = characters[currentID].proficiencies
+  for l in (p.weapons.current .. '\n' .. p.fightingstyles.current .. '\n'):gmatch('(.-)\n') do
+    local nome, n = l:match('^(.-)%s*(%++)%s*$')
+    if nome then uvTinha[nome] = #n end
+  end
+  if uvMais then return end
+  uvMais = plusButtonClickable
+  local function rende(k)
+    local p = chargen.proficiency[k]
+    local nome = type(p.name) == 'number' and Infinity_FetchString(p.name) or p.name
+    return p.value >= (uvTinha[nome] or 0)
+  end
+  plusButtonClickable = function(k)
+    if not uvMais(k) then return false end
+    if not CurrentlyInGame() or rende(k) then return true end
+    for j = 1, #chargen.proficiency do
+      if uvMais(j) and rende(j) then return false end
+    end
+    return true -- nao ha onde render: aceita, senao a tela nao fecharia
+  end
+end
+function uvPericias()
+  uvGuarda()
+  local c = C or (CLUAConsole and CLUAConsole:new()) -- se o jogo nao tiver criado o C
+  if not c then characterScreen:OnLevelUpButtonClick() return end
+  for i = 1, 6 do c:Eval('ApplySpellRES("uvpelim",Player' .. i .. ')') end
+  c:Eval('SetGlobal("UVPERI","GLOBAL",0)')
+  uvAbre = Infinity_GetClockTicks() + 400 -- o efeito so sai no proximo passo do jogo; a tela le a ficha ao abrir
+end
+function uvPericiasAbre()
+  if uvAbre > 0 and Infinity_GetClockTicks() > uvAbre then
+    uvAbre = 0
+    characterScreen:OnLevelUpButtonClick()
+  end
+  return true
+end
+>>>>>>>>
+COPY ~.../m_uvperi.lua~ ~override/m_uvperi.lua~
+COPY_EXISTING ~ui.menu~ ~override~
+  COUNT_REGEXP_INSTANCES ~characterScreen:OnLevelUpButtonClick()~ vezes
+  COUNT_REGEXP_INSTANCES ~clickable lua "CurrentlyInGame() and characterScreen:IsLevelUpButtonClickable()"~ botoes
+  COUNT_REGEXP_INSTANCES ~characterScreen:OnDualClassButtonClick()~ duplas
+  PATCH_IF vezes != 1 OR botoes != 1 OR duplas != 1 BEGIN PATCH_FAIL ~ui.menu com outro botao de subir de nivel~ END
+  REPLACE_TEXTUALLY ~characterScreen:OnLevelUpButtonClick()~ ~uvPericias()~
+  REPLACE_TEXTUALLY ~characterScreen:OnDualClassButtonClick()~ ~uvGuarda() characterScreen:OnDualClassButtonClick()~
+  REPLACE_TEXTUALLY ~clickable lua "CurrentlyInGame() and characterScreen:IsLevelUpButtonClickable()"~
+                    ~clickable lua "uvPericiasAbre() and CurrentlyInGame() and characterScreen:IsLevelUpButtonClickable()"~
+BUT_ONLY
+
+// o script de mundo de cada campanha chama o feitico a cada 60 s de relogio
+<<<<<<<< .../uvperi.baf
+IF
+  OR(2)
+    Global("UVPERI","GLOBAL",0)
+    RealGlobalTimerExpired("UVPERT","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("UVPERI","GLOBAL",1)
+    RealSetGlobalTimer("UVPERT","GLOBAL",60)
+    ApplySpellRES("uvperi",Player1)
+    ApplySpellRES("uvperi",Player2)
+    ApplySpellRES("uvperi",Player3)
+    ApplySpellRES("uvperi",Player4)
+    ApplySpellRES("uvperi",Player5)
+    ApplySpellRES("uvperi",Player6)
+    Continue()
+END
+>>>>>>>>
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_mundo BEGIN ~baldur~ => 1 ~baldur25~ => 1 ~bdbaldur~ => 1 END
+COPY_EXISTING - ~campaign.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 1; l < linhas; ++l) BEGIN // a linha 0 e o cabecalho
+    READ_2DA_ENTRY l 1 colunas mundo
+    TO_LOWER mundo
+    SET $uv_mundo(~%mundo%~) = 1
+  END
+ACTION_PHP_EACH uv_mundo AS mundo => x BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%mundo%.bcs~ BEGIN
+    EXTEND_TOP ~%mundo%.bcs~ ~.../uvperi.baf~
+  END
+END

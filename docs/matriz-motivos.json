@@ -1,0 +1,193 @@
+{
+ "ARESTORATIONP": {
+  "BG1": "similar: o EE Fixpack corrige este jogo (medido); o conteudo cortado que este mod devolve e de outro",
+  "BP": "impossivel: o Black Pits e so arena, loja e prisao: nao tem cidade, estrada, missao da saga nem recrutavel",
+  "IWD1": "similar: o iwd1_eet ja traz o Fixpack, o Item Upgrade e o Unfinished Business do Icewind Dale, e o ITENS_IWD devolve o que a conversao perdeu",
+  "IWD2": "similar: nao existe mod publico de conteudo cortado do IWD2 para o EET; o nosso UNIVO_EET 800 poe a venda os itens prontos que ele nunca entregou e o 860 trata as referencias quebradas",
+  "SoD": "similar: o EE Fixpack corrige este jogo (medido); o conteudo cortado que este mod devolve e de outro",
+  "ToB": "similar: o EE Fixpack corrige este jogo (medido); o conteudo cortado que este mod devolve e de outro"
+ },
+ "ARESTORATIONP:5": {
+  "BG2": "vale: o componente so mexe em 3 conversas do Trono de Bhaal (YAGCON, HEAD1, AMSMITH); no BG2 nao ha experiencia cortada que ele devolva"
+ },
+ "BANTERPACK": {
+  "*": "vale: conversas entre companheiros do BG2, que nao pertencem a area nenhuma; acontecem onde os dois estiverem na equipe (a medida segue areas e nao as ve)"
+ },
+ "BGEECLASSICMOVIES": {
+  "*": "vale: os videos sao do BG1; os outros jogos abrem com os proprios videos originais"
+ },
+ "C#ENDLESSBG1": {
+  "*": "impossivel: conta o que acontece em Portao de Baldur entre o fim do BG1 e o Dragonspear; fora dali reescreveria a historia (P31)",
+  "BP": "impossivel: o Black Pits e so arena, loja e prisao: nao tem cidade, estrada, missao da saga nem recrutavel"
+ },
+ "CDTWEAKS:1080": {
+  "*": "similar: UNIVO_EET 790 poe o comum da saga a venda neste jogo"
+ },
+ "CDTWEAKS:1100": {
+  "*": "impossivel: o Black Pits e so arena, loja e prisao: nao tem cidade, estrada, missao da saga nem recrutavel"
+ },
+ "CDTWEAKS:1270": {
+  "*": "impossivel: conserta a troca de capitulo da mina de Manto-Obscuro, que so existe no BG1"
+ },
+ "CDTWEAKS:130": {
+  "*": "vale: regra de dialogo, script e humor da equipe, igual em toda a saga"
+ },
+ "CDTWEAKS:3121": {
+  "*": "vale: regra de dialogo, script e humor da equipe, igual em toda a saga"
+ },
+ "CDTWEAKS:3197": {
+  "*": "impossivel: o Black Pits e so arena, loja e prisao: nao tem cidade, estrada, missao da saga nem recrutavel"
+ },
+ "CDTWEAKS:3230": {
+  "*": "impossivel: e o ferreiro Taerom, de Beregost, com a carapaca de ankheg que se leva a ele"
+ },
+ "CDTWEAKS:4041": {
+  "*": "vale: o recrutavel e o mesmo em toda a saga e leva a mudanca com ele; este jogo so nao tem ficha propria dele"
+ },
+ "CDTWEAKS:4050": {
+  "*": "vale: o recrutavel e o mesmo em toda a saga e leva a mudanca com ele; este jogo so nao tem ficha propria dele"
+ },
+ "CDTWEAKS:4071": {
+  "*": "vale: o recrutavel e o mesmo em toda a saga e leva a mudanca com ele; este jogo so nao tem ficha propria dele"
+ },
+ "CDTWEAKS:4140": {
+  "*": "vale: regra de dialogo, script e humor da equipe, igual em toda a saga"
+ },
+ "CDTWEAKS:4170": {
+  "*": "impossivel: o Black Pits e so arena, loja e prisao: nao tem cidade, estrada, missao da saga nem recrutavel"
+ },
+ "HAMMERS:0": {
+  "*": "impossivel: item unico, um so na saga (P28); vender de novo aqui repetiria o unico"
+ },
+ "HAMMERS:35": {
+  "*": "similar: UNIVO_EET 730 da o arsenal de arremesso no comeco do Black Pits"
+ },
+ "HAMMERS:50": {
+  "*": "impossivel: item unico, um so na saga (P28); vender de novo aqui repetiria o unico"
+ },
+ "IWDIFICATION:90": {
+  "*": "vale: e a magia Metamorfosear-se, igual em toda a saga; a contagem e so das formas"
+ },
+ "LEUI-BG1EE": {
+  "*": "vale: a interface e uma so para a saga toda"
+ },
+ "MSFM:10": {
+  "*": "impossivel: item unico, um so na saga (P28); vender de novo aqui repetiria o unico"
+ },
+ "MSFM:12": {
+  "*": "impossivel: item unico, um so na saga (P28); vender de novo aqui repetiria o unico"
+ },
+ "MSFM:13": {
+  "*": "similar: UNIVO_EET 790 poe o comum da saga a venda neste jogo"
+ },
+ "NOSTALGIAPACK:40": {
+  "*": "vale: o recrutavel e o mesmo em toda a saga e leva a mudanca com ele; este jogo so nao tem ficha propria dele"
+ },
+ "NOSTALGIAPACK:60": {
+  "*": "impossivel: e a farda do Punho Flamejante, tropa que nao existe neste jogo"
+ },
+ "NOSTALGIAPACK:80": {
+  "*": "impossivel: e a farda dos guardas de Amn no BG1; neste jogo eles nao aparecem"
+ },
+ "STRATAGEMS": {
+  "*": "similar: a luta mudada so existe no lugar dela; as criaturas dos outros jogos recebem a IA geral do SCS (6000 a 6040, 6100, 6500), medida nos sete"
+ },
+ "STRATAGEMS:3015": {
+  "*": "similar: UNIVO_EET 790 poe o comum da saga a venda neste jogo"
+ },
+ "STRATAGEMS:5080": {
+  "*": "impossivel: refaz as telas de texto de capitulo do BG1; os outros jogos usam as proprias"
+ },
+ "UB": {
+  "BG1": "similar: o EE Fixpack corrige este jogo (medido); o conteudo cortado que este mod devolve e de outro",
+  "BP": "impossivel: o Black Pits e so arena, loja e prisao: nao tem cidade, estrada, missao da saga nem recrutavel",
+  "IWD1": "similar: o iwd1_eet ja traz o Fixpack, o Item Upgrade e o Unfinished Business do Icewind Dale, e o ITENS_IWD devolve o que a conversao perdeu",
+  "IWD2": "similar: nao existe mod publico de conteudo cortado do IWD2 para o EET; o nosso UNIVO_EET 800 poe a venda os itens prontos que ele nunca entregou e o 860 trata as referencias quebradas",
+  "SoD": "similar: o EE Fixpack corrige este jogo (medido); o conteudo cortado que este mod devolve e de outro",
+  "ToB": "similar: o EE Fixpack corrige este jogo (medido); o conteudo cortado que este mod devolve e de outro"
+ },
+ "UNIVO_APARENCIA": {
+  "BP": "vale: visto em jogo em 25/12: orc no Black Pits 1 e ogro mago no 2, com nome, ficha e janela de aparencia certos (fossos-raca-bp1 e fossos-raca-bp2-ficha)"
+ },
+ "UNIVO_CONTINUIDADE:1": {
+  "*": "impossivel: conserta a volta do Icewind Dale; os outros jogos nao tomam ouro na volta"
+ },
+ "UNIVO_CONTINUIDADE:5": {
+  "*": "impossivel: conserta a ida do Dragonspear ao BG2; as outras passagens sao conferidas no P51"
+ },
+ "UNIVO_EET:1030": {
+  "BP": "vale: a troca é geral, em todo item com cor própria; nenhum dos que tinham o defeito está à venda ou no chão dos Fossos Negros, e o que a equipe levar para lá já vai certo"
+ },
+ "UNIVO_EET:1050": {
+  "*": "vale: o escudo dos corpos de halfling do BG1 é do corpo, e aparece em qualquer jogo; os dois itens acertados são do Icewind Dale 2 e vão com a equipe"
+ },
+ "UNIVO_EET:620": {
+  "*": "impossivel: o Black Pits e so arena, loja e prisao: nao tem cidade, estrada, missao da saga nem recrutavel"
+ },
+ "UNIVO_EET:700": {
+  "*": "vale: a quantidade de magias do feiticeiro e tabela, igual em toda a saga"
+ },
+ "UNIVO_EET:710": {
+  "*": "similar: UNIVO_EET 100 (arremesso em toda loja que vende arma) vale neste jogo"
+ },
+ "UNIVO_EET:720": {
+  "*": "impossivel: item unico, um so na saga (P28); vender de novo aqui repetiria o unico"
+ },
+ "UNIVO_EET:730": {
+  "*": "similar: UNIVO_EET 100 e 710 vendem as mesmas armas neste jogo; o arsenal pronto e do comeco do Black Pits"
+ },
+ "UNIVO_EET:770": {
+  "*": "vale: e a magia Encontrar Familiar, igual em toda a saga; a contagem e so das criaturas"
+ },
+ "UNIVO_EET:800": {
+  "*": "vale: sao objetos e lojas do Icewind Dale 2; nos outros jogos quem devolve o que ficou sem uso e o UB, o Almateria e o ITENS_IWD"
+ },
+ "UNIVO_EET:810": {
+  "BP": "vale: a viagem ao Vale sai da Costa da Espada; o Black Pits vem antes dela"
+ },
+ "UNIVO_EET:840": {
+  "BP": "similar: UNIVO_EET 880 (a saida dos Fossos e uma escolha na conversa com o Najim)",
+  "IWD1": "similar: UNIVO_EET 890"
+ },
+ "UNIVO_EET:860": {
+  "*": "vale: ferramentas/defeitos.py varre os 7 jogos; a lista de musicas serve ao BG2 e ao ToB, e o resto que sobrou tem motivo em docs/defeitos-motivos.json"
+ },
+ "UNIVO_EET:870": {
+  "*": "vale: itens do Baldur's Gate e de Dragonspear; o que cada outro jogo deixou sem uso esta no 800 (IWD2), no ITENS_IWD (IWD1) e no 730 (Black Pits)"
+ },
+ "UNIVO_EET:880": {
+  "*": "vale: a passagem e so do Black Pits ao BG1"
+ },
+ "UNIVO_EET:890": {
+  "*": "vale: so os dois Icewind Dale tem fim sem aviso depois do 840 e do 880"
+ },
+ "UNIVO_EET:900": {
+  "*": "vale: a varredura de textos provisorios olhou os itens dos 7 jogos; so estes dois (Dragonspear e BG2) estavam inacabados"
+ },
+ "UNIVO_EET:920": {
+  "*": "vale: a varredura olhou todas as fichas usadas; onde nao mudou nada, nao havia campo vazio em gente"
+ },
+ "UNIVO_EET:930": {
+  "*": "vale: o livro esta a venda em BG1, Dragonspear, BG2, IWD1 e IWD2; os Fossos Negros nao tem livraria e quem sai deles chega ao BG1 ou ao BG2"
+ },
+ "UNIVO_EET:950": {
+  "BP": "impossivel: os lobos são dos encontros de estrada do BG1, e os Fossos Negros não têm viagem"
+ },
+ "UNIVO_EET:1060": {
+  "*": "vale: o golpe de ponta é desenho do corpo, e aparece em qualquer jogo com quem usa os corpos antigos; as doze armas acertadas à parte são de mod e vão com a equipe"
+ },
+ "UNIVO_EET:1090": {
+  "*": "vale: a Lâmina de Aihonen é achada no Icewind Dale 1 e vai com a equipe; a descrição é do item e vale onde ele estiver"
+ },
+ "UNIVO_APARENCIA:1": {
+  "BP": "impossivel: o Rupert so entra em BG2302, AR0704, AR5003 e AR5501 (varredura de 25/12); no Black Pits a mesma janela abre na criacao"
+ },
+ "UNIVO_EET:1150": {
+  "BP": "impossivel: nos Fossos Negros o Baeloth e o dono da arena e nao entra na equipe; a magia a mais so aparecia em quem sobe de nivel com voce"
+ },
+ "UNIVO_EET:1180": {
+  "BP": "impossivel: nenhum dos itens inacabados e dos Fossos Negros (lista inteira em docs/ITENS-INACABADOS.md, 25/12)",
+  "IWD1": "vale: a triagem dos 442 itens sem fonte nao achou nenhum do Icewind Dale por terminar; as pocoes e a pedra vao com a equipe",
+  "IWD2": "similar: os dez do Icewind Dale 2 ja foram terminados pelo UNIVO_EET 800"
+ }
+}

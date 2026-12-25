@@ -1,0 +1,95 @@
+menu
+{
+	name 'STORE_CHOOSER'
+	align center top
+	ignoreEsc
+	onOpen
+	"
+			identifyText = ''
+			local nome = storeScreen:GetMenuName(storeCurMenuId)
+			Infinity_PushMenu(nome)
+			pushSidebars()
+			storePanelButtonHighlightGroup = Infinity_FindUIItemByName('BUTTON_storechooser_' .. storeScreen:GetPanelButtonId(storeCurMenuId))
+		"
+	onClose
+	"
+			Infinity_PopMenu(storeScreen:GetMenuName(storeCurMenuId))
+			popSidebars()
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 553 1 1
+	}
+	label
+	{
+		area 0 0 161 554
+		mosaic UI2LLADO
+	}
+	label
+	{
+		area 832 486 192 68
+		mosaic UI2LPE
+	}
+	button
+	{
+		area 849 492 149 32
+		bam UI2BTN
+		sequence 0
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			storeScreen:OnMainDoneButtonClick()
+		"
+	}
+	button
+	{
+		name 'BUTTON_storechooser_0'
+		area 31 100 103 98
+		enabled "storeScreen:GetPanelButtonEnabled(0)"
+		bam UI2LABA
+		highlightgroup storePanelButtonHighlightGroup
+		sequence lua "storeScreen:GetPanelButtonSequence(0)"
+		tooltip lua "getBuySellTooltip()"
+		action "setStoreMainPanel(0)"
+	}
+	button
+	{
+		name 'BUTTON_storechooser_1'
+		area 31 209 103 98
+		enabled "storeScreen:GetPanelButtonEnabled(1)"
+		bam UI2LABA
+		highlightgroup storePanelButtonHighlightGroup
+		sequence lua "storeScreen:GetPanelButtonSequence(1)"
+		tooltip lua "Infinity_FetchString(storeScreen:GetPanelButtonToolTip(1))"
+		action "setStoreMainPanel(1)"
+	}
+	button
+	{
+		name 'BUTTON_storechooser_2'
+		area 31 317 103 99
+		enabled "storeScreen:GetPanelButtonEnabled(2)"
+		bam UI2LABA
+		highlightgroup storePanelButtonHighlightGroup
+		sequence lua "storeScreen:GetPanelButtonSequence(2)"
+		tooltip lua "Infinity_FetchString(storeScreen:GetPanelButtonToolTip(2))"
+		action "setStoreMainPanel(2)"
+	}
+	button
+	{
+		name 'BUTTON_storechooser_3'
+		area 31 426 103 99
+		enabled "storeScreen:GetPanelButtonEnabled(3)"
+		bam UI2LABA
+		highlightgroup storePanelButtonHighlightGroup
+		sequence lua "storeScreen:GetPanelButtonSequence(3)"
+		tooltip lua "Infinity_FetchString(storeScreen:GetPanelButtonToolTip(3))"
+		action "setStoreMainPanel(3)"
+	}
+}

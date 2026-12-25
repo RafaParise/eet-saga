@@ -1,0 +1,237 @@
+menu
+{
+	name 'OPTIONS_SOUND'
+	align center top
+	ignoreEsc
+	modal
+	onOpen
+	"
+			panelID = 7
+			helpString = 18040
+			ambientSLDR = Infinity_GetOption(1, 7)
+			sfxSLDR = Infinity_GetOption(2, 7)
+			voiceSLDR = Infinity_GetOption(3, 7)
+			musicSLDR = Infinity_GetOption(4, 7)
+			movieSLDR = Infinity_GetOption(22, 7)
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2OPCAO
+	}
+	label
+	{
+		area 357 29 310 39
+		text "SOUND_TITLE"
+		text style "title"
+		text align center center
+	}
+	label
+	{
+		area 91 86 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 86 236 32
+		text "AMBIENT_VOLUME_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 18008
+		"
+	}
+	slider
+	{
+		area 343 86 182 32
+		position "ambientSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 40
+		pad 14 6 14 0
+		action
+		"
+			helpString = 18008
+		"
+	}
+	label
+	{
+		area 91 124 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 124 236 32
+		text "SFX_VOLUME_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 18009
+		"
+	}
+	slider
+	{
+		area 343 124 182 32
+		position "sfxSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 40
+		pad 14 6 14 0
+		action
+		"
+			helpString = 18009
+		"
+	}
+	label
+	{
+		area 91 163 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 163 236 32
+		text "VOICE_VOLUME_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 18010
+		"
+	}
+	slider
+	{
+		area 343 163 182 32
+		position "voiceSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 40
+		pad 14 6 14 0
+		action
+		"
+			helpString = 18010
+		"
+	}
+	label
+	{
+		area 91 201 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 201 236 32
+		text "MUSIC_VOLUME_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 18011
+		"
+	}
+	slider
+	{
+		area 343 201 182 32
+		position "musicSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 40
+		pad 14 6 14 0
+		action
+		"
+			helpString = 18011
+		"
+	}
+	label
+	{
+		area 91 239 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 239 236 32
+		text "MOVIE_VOLUME_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 18012
+		"
+	}
+	slider
+	{
+		area 343 239 182 32
+		position "movieSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 40
+		pad 14 6 14 0
+		action
+		"
+			helpString = 18012
+		"
+	}
+	button
+	{
+		area 160 316 297 36
+		bam UI2OPB
+		sequence 0
+		text "CHARACTER_SOUNDS_LABEL"
+		text style "button"
+		text point 11
+		action "Infinity_PushMenu('OPTIONS_CHARACTER_SOUND')"
+	}
+	text
+	{
+		area 566 93 367 314
+		text lua "getStringFromAmbiguousSource(helpString)"
+		text style "normal"
+		text align left top
+		pad 0 0 14 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 628 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			panelID = 8
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 786 433 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_ChangeOption(1, ambientSLDR, 7)
+			Infinity_ChangeOption(2, sfxSLDR, 7)
+			Infinity_ChangeOption(3, voiceSLDR, 7)
+			Infinity_ChangeOption(4, musicSLDR, 7)
+			Infinity_ChangeOption(22, movieSLDR, 7)
+			panelID = 8
+			Infinity_PopMenu()
+		"
+	}
+}

@@ -1,0 +1,355 @@
+menu
+{
+	name 'CHARGEN_PROFICIENCIES'
+	align center center
+	modal
+	ignoreesc
+	onOpen
+	"
+			Infinity_PlaySound('GAM_03')
+			cannotFurtherSpecialize = false
+			currentChargenProficiency = nil
+			currentChargenThiefSkill = nil
+			levelUpInfoToggle = 0
+			ticksPassed = 0
+			ticksStarting = 0
+		"
+	onClose
+	"
+			Infinity_PlaySound('GAM_04')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 223 28 578 37
+		text "LEVEL_UP_TITLE"
+		text style "title"
+		text align center center
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "ui2SemPagina()"
+		bitmap lua "ui2RetratoCg()"
+	}
+	label
+	{
+		area 323 78 678 659
+		mosaic UI2CGLIS
+	}
+	label
+	{
+		area 333 82 461 28
+		text lua "getProficienciesTitle()"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	label
+	{
+		area 349 142 329 50
+		bam UI2CABEC
+	}
+	label
+	{
+		area 358 151 262 36
+		text "PROF_SLOTS_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 634 151 38 36
+		text lua "chargen.extraProficiencySlots"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	list
+	{
+		column { width 85
+			label { area 0 0 274 46 bam UI2CGLIA }
+			label { area 8 2 186 42 text lua "Infinity_FetchString(chargen.proficiency[rowNumber].name)" text style 'normal' text align left center }
+			label { area 196 16 14 14 enabled "chargen.proficiency[rowNumber].value > 0" bam UI2PONTO frame 0 }
+			label { area 211 16 14 14 enabled "chargen.proficiency[rowNumber].value > 1" bam UI2PONTO frame 0 }
+			label { area 226 16 14 14 enabled "chargen.proficiency[rowNumber].value > 2" bam UI2PONTO frame 0 }
+			label { area 241 16 14 14 enabled "chargen.proficiency[rowNumber].value > 3" bam UI2PONTO frame 0 }
+			label { area 256 16 14 14 enabled "chargen.proficiency[rowNumber].value > 4" bam UI2PONTO frame 0 }
+		}
+		column { width 8 label { area 0 0 23 45  bam UI2MAIS frame lua "getPlusFrame(2)" } }
+		column { width 8 label { area 0 0 23 45  bam UI2MENOS frame lua "getMinusFrame(3)" } }
+		enabled "#chargen.thief_skill > 0"
+		area 354 194 343 237
+		rowheight 46
+		hidehighlight
+		table "chargen.proficiency"
+		var currentChargenProficiency
+		scrollbar 'UI2ROLA'
+		action
+		"
+			currentChargenThiefSkill = nil
+			if cellNumber ~= 2 and cellNumber ~= 3 then cannotFurtherSpecialize = false end
+			if ticksStarting <= 10 then
+				local v = chargen.proficiency[currentChargenProficiency]
+				if v and ((cellNumber == 2 and plusButtonClickable(currentChargenProficiency)) or (cellNumber == 3 and minusButtonClickable(currentChargenProficiency))) then
+					local antes = v.value
+					createCharScreen:OnProficiencyPlusMinusButtonClick(v.id, cellNumber == 2)
+					cannotFurtherSpecialize = antes == chargen.proficiency[currentChargenProficiency].value
+				end
+			end
+			cellNumber = nil
+			ticksPassed = 0
+			ticksStarting = 0
+		"
+		actionUpdate
+		"
+			currentChargenThiefSkill = nil
+			if cellNumber ~= 2 and cellNumber ~= 3 then cannotFurtherSpecialize = false end
+			ticksStarting = ticksStarting + 1
+			if ticksStarting > 10 then
+				local v = chargen.proficiency[currentChargenProficiency]
+				if v and ((cellNumber == 2 and plusButtonClickable(currentChargenProficiency)) or (cellNumber == 3 and minusButtonClickable(currentChargenProficiency))) then
+					local antes = v.value
+					createCharScreen:OnProficiencyPlusMinusButtonClick(v.id, cellNumber == 2)
+					cannotFurtherSpecialize = antes == chargen.proficiency[currentChargenProficiency].value
+				end
+			end
+		"
+	}
+	list
+	{
+		column { width 85
+			label { area 0 0 274 46 bam UI2CGLIA }
+			label { area 8 2 186 42 text lua "Infinity_FetchString(chargen.proficiency[rowNumber].name)" text style 'normal' text align left center }
+			label { area 196 16 14 14 enabled "chargen.proficiency[rowNumber].value > 0" bam UI2PONTO frame 0 }
+			label { area 211 16 14 14 enabled "chargen.proficiency[rowNumber].value > 1" bam UI2PONTO frame 0 }
+			label { area 226 16 14 14 enabled "chargen.proficiency[rowNumber].value > 2" bam UI2PONTO frame 0 }
+			label { area 241 16 14 14 enabled "chargen.proficiency[rowNumber].value > 3" bam UI2PONTO frame 0 }
+			label { area 256 16 14 14 enabled "chargen.proficiency[rowNumber].value > 4" bam UI2PONTO frame 0 }
+		}
+		column { width 8 label { area 0 0 23 45  bam UI2MAIS frame lua "getPlusFrame(2)" } }
+		column { width 8 label { area 0 0 23 45  bam UI2MENOS frame lua "getMinusFrame(3)" } }
+		enabled "#chargen.thief_skill == 0"
+		area 354 194 343 474
+		rowheight 46
+		hidehighlight
+		table "chargen.proficiency"
+		var currentChargenProficiency
+		scrollbar 'UI2ROLA'
+		action
+		"
+			currentChargenThiefSkill = nil
+			if cellNumber ~= 2 and cellNumber ~= 3 then cannotFurtherSpecialize = false end
+			if ticksStarting <= 10 then
+				local v = chargen.proficiency[currentChargenProficiency]
+				if v and ((cellNumber == 2 and plusButtonClickable(currentChargenProficiency)) or (cellNumber == 3 and minusButtonClickable(currentChargenProficiency))) then
+					local antes = v.value
+					createCharScreen:OnProficiencyPlusMinusButtonClick(v.id, cellNumber == 2)
+					cannotFurtherSpecialize = antes == chargen.proficiency[currentChargenProficiency].value
+				end
+			end
+			cellNumber = nil
+			ticksPassed = 0
+			ticksStarting = 0
+		"
+		actionUpdate
+		"
+			currentChargenThiefSkill = nil
+			if cellNumber ~= 2 and cellNumber ~= 3 then cannotFurtherSpecialize = false end
+			ticksStarting = ticksStarting + 1
+			if ticksStarting > 10 then
+				local v = chargen.proficiency[currentChargenProficiency]
+				if v and ((cellNumber == 2 and plusButtonClickable(currentChargenProficiency)) or (cellNumber == 3 and minusButtonClickable(currentChargenProficiency))) then
+					local antes = v.value
+					createCharScreen:OnProficiencyPlusMinusButtonClick(v.id, cellNumber == 2)
+					cannotFurtherSpecialize = antes == chargen.proficiency[currentChargenProficiency].value
+				end
+			end
+		"
+	}
+	label
+	{
+		area 349 436 329 50
+		enabled "#chargen.thief_skill > 0"
+		bam UI2CABEC
+	}
+	label
+	{
+		area 358 445 262 36
+		text "SKILLS_LABEL"
+		text style "label"
+		text align center center
+		enabled "#chargen.thief_skill > 0"
+		text point 10
+	}
+	label
+	{
+		area 634 445 38 36
+		text lua "chargen.extraSkillPoints"
+		text style "label"
+		text align center center
+		enabled "#chargen.thief_skill > 0"
+		text point 11
+	}
+	list
+	{
+		column { width 85
+			label { area 0 0 274 46 bam UI2CGLIN }
+			label { area 8 2 206 42 text lua "Infinity_FetchString(chargen.thief_skill[rowNumber].name)" text style 'normal' text align left center }
+			label { area 216 2 52 42 text lua "chargen.thief_skill[rowNumber].value" text style 'normal' text align center center }
+		}
+		column { width 8 label { area 0 0 23 45 enabled "createCharScreen:IsThiefSkillPlusMinusButtonClickable()" bam UI2MAIS frame lua "currentCellCheck(2)" } }
+		column { width 8 label { area 0 0 23 45 enabled "createCharScreen:IsThiefSkillPlusMinusButtonClickable()" bam UI2MENOS frame lua "currentCellCheck(3)" } }
+		enabled "#chargen.thief_skill > 0"
+		area 354 489 343 184
+		rowheight 46
+		hidehighlight
+		table "chargen.thief_skill"
+		var currentChargenThiefSkill
+		scrollbar 'UI2ROLA'
+		action
+		"
+			currentChargenProficiency = nil
+			if ticksStarting <= 10 then
+				local v = chargen.thief_skill[currentChargenThiefSkill]
+				if v and createCharScreen:IsThiefSkillPlusMinusButtonClickable() and (cellNumber == 2 or cellNumber == 3) then
+					for i = 1, 5 do createCharScreen:OnThiefSkillPlusMinusButtonClick(v.id, cellNumber == 2) end
+				end
+			end
+			cellNumber = nil
+			ticksPassed = 0
+			ticksStarting = 0
+		"
+		actionUpdate
+		"
+			currentChargenProficiency = nil
+			ticksStarting = ticksStarting + 1
+			if ticksStarting > 10 then
+				local v = chargen.thief_skill[currentChargenThiefSkill]
+				if v and createCharScreen:IsThiefSkillPlusMinusButtonClickable() and (cellNumber == 2 or cellNumber == 3) then
+					for i = 1, 5 do createCharScreen:OnThiefSkillPlusMinusButtonClick(v.id, cellNumber == 2) end
+				end
+			end
+		"
+	}
+	text
+	{
+		area 730 196 266 417
+		text lua "proficiencyOrGeneralHelp()"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 786 626 150 32
+		enabled "chargen.levelingUp"
+		bam UI2BTN
+		sequence 0
+		text "INFORMATION_BUTTON"
+		text style "button"
+		text point 10
+		toggle "levelUpInfoToggle"
+		action
+		"
+			currentChargenProficiency = nil
+			currentChargenThiefSkill = nil
+		"
+	}
+	button
+	{
+		on return
+		clickable lua "(chargen.levelingUp and createCharScreen:IsHighLevelAbilitiesButtonClickable()) or createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			if chargen.levelingUp and createCharScreen:IsHighLevelAbilitiesButtonClickable() then
+				createCharScreen:OnHighLevelAbilitiesButtonClick()
+			elseif createCharScreen:IsDoneButtonClickable() then
+				createCharScreen:OnDoneButtonClick()
+			end
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			for k, v in pairs(chargen.proficiency) do
+				while plusButtonClickable(k) do
+					local points = chargen.extraProficiencySlots
+					createCharScreen:OnProficiencyPlusMinusButtonClick(v.id, true)
+					if points == chargen.extraProficiencySlots then break end
+				end
+			end
+			for k, v in pairs(chargen.thief_skill) do
+				while createCharScreen:IsThiefSkillPlusMinusButtonClickable() do
+					local points = chargen.extraSkillPoints
+					createCharScreen:OnThiefSkillPlusMinusButtonClick(v.id, true)
+					if points == chargen.extraSkillPoints then break end
+				end
+			end
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			for k, v in pairs(chargen.proficiency) do
+				while plusButtonClickable(k) do
+					local points = chargen.extraProficiencySlots
+					createCharScreen:OnProficiencyPlusMinusButtonClick(v.id, true)
+					if points == chargen.extraProficiencySlots then break end
+				end
+			end
+			for k, v in pairs(chargen.thief_skill) do
+				while createCharScreen:IsThiefSkillPlusMinusButtonClickable() do
+					local points = chargen.extraSkillPoints
+					createCharScreen:OnThiefSkillPlusMinusButtonClick(v.id, true)
+					if points == chargen.extraSkillPoints then break end
+				end
+			end
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text lua "getUiString((chargen.levelingUp and createCharScreen:IsHighLevelAbilitiesButtonClickable()) and 'HIGH_LEVEL_ABILITIES_BUTTON' or 'DONE_BUTTON')"
+		text style "button"
+		text point 10
+		clickable lua "(chargen.levelingUp and createCharScreen:IsHighLevelAbilitiesButtonClickable()) or createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			if chargen.levelingUp and createCharScreen:IsHighLevelAbilitiesButtonClickable() then
+				createCharScreen:OnHighLevelAbilitiesButtonClick()
+			elseif createCharScreen:IsDoneButtonClickable() then
+				createCharScreen:OnDoneButtonClick()
+			end
+		"
+	}
+}

@@ -1,0 +1,82 @@
+menu
+{
+	name 'OPTIONS_UVTODAS'
+	align center top
+	ignoreEsc
+	modal
+	onOpen
+	"
+			ui2Uma = 0
+			helpString = 'As que mudam o motor passam a valer ao carregar uma partida; as que pedem fechar o jogo dizem isso.'
+			ui2LeTodas()
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2OPCAO
+	}
+	label
+	{
+		area 357 29 310 39
+		text lua "'Todas as Opções'"
+		text style "title"
+		text align center center
+	}
+	list
+	{
+		column { width 88
+			label { area 0 0 412 32 bam UI2OPLIN }
+			label { area 6 0 382 32 text lua "getUiString(ui2Todas[rowNumber][1])" text style 'label' text point 11 text align right center }
+		}
+		column { width 12
+			label { area 2 0 29 31 bam UI2OPLIG frame lua "ui2Todas[rowNumber][4]" }
+		}
+		area 91 86 467 378
+		rowheight 34
+		hidehighlight
+		table "ui2Todas"
+		var ui2Uma
+		scrollbar 'UI2ROLA'
+		action
+		"
+			ui2CliqueOpcao(ui2Todas, ui2Uma)
+		"
+	}
+	text
+	{
+		area 566 93 367 314
+		text lua "getStringFromAmbiguousSource(helpString)"
+		text style "normal"
+		text align left top
+		pad 0 0 14 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 628 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 786 433 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			ui2GravaTodas()
+			Infinity_PopMenu()
+		"
+	}
+}

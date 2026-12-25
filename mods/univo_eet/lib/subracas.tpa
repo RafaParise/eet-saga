@@ -1,0 +1,267 @@
+// Componente 600: sistema de raca e sub-raca (pedido do Rafael, 22/12/2026, docs/RACAS-E-SUBRACAS.md).
+// Completa o mod Subrace (sub-racas 1 a 11) com as 12 a 23 e grava a sub-raca na ficha de cada recrutavel, onde o EEKeeper le.
+// Atributo de recrutavel NAO muda: o numero publicado ja inclui a raca dele.
+
+// Efeito gravado na ficha (formato EFF V2, 264 bytes, igual ao que o jogo salva). variavel = nome da variavel local (opcode 187).
+DEFINE_PATCH_FUNCTION uv_efeito INT_VAR opcode = 0 parameter1 = 0 parameter2 = 0 STR_VAR variavel = ~~ BEGIN
+  READ_LONG 0x2c4 uv_eo
+  READ_LONG 0x2c8 uv_en
+  SET uv_fim = uv_eo + uv_en * 264
+  INSERT_BYTES uv_fim 264
+  PATCH_FOR_EACH uv_o IN 0x2a0 0x2a8 0x2b0 0x2b8 0x2bc BEGIN
+    READ_LONG uv_o uv_v
+    PATCH_IF uv_v >= uv_fim BEGIN WRITE_LONG uv_o (uv_v + 264) END
+  END
+  WRITE_LONG 0x2c8 (uv_en + 1)
+  WRITE_LONG (uv_fim + 0x08) opcode
+  WRITE_LONG (uv_fim + 0x0c) 2
+  WRITE_LONG (uv_fim + 0x14) parameter1
+  WRITE_LONG (uv_fim + 0x18) parameter2
+  WRITE_LONG (uv_fim + 0x1c) 9
+  WRITE_SHORT (uv_fim + 0x24) 100
+  WRITE_LONG (uv_fim + 0x80) (0 - 1)
+  WRITE_LONG (uv_fim + 0x84) (0 - 1)
+  WRITE_LONG (uv_fim + 0x9c) (0 - 1)
+  WRITE_LONG (uv_fim + 0xc4) 1
+  PATCH_IF opcode = 187 BEGIN
+    WRITE_LONG (uv_fim + 0x40) 1
+    WRITE_ASCIIE (uv_fim + 0xa0) ~%variavel%~ #32
+  END
+END
+
+// Icone com o nome da sub-raca: e por ele que a tela da ficha mostra "Elfo ( Avariel )".
+DEFINE_ACTION_FUNCTION uv_icone INT_VAR ref = 0 RET indice BEGIN
+  OUTER_SET indice = 0 - 1
+  COPY_EXISTING ~statdesc.2da~ ~override~
+    COUNT_2DA_ROWS 3 uv_l
+    FOR (uv_i = 0; uv_i < uv_l; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 0 3 uv_n
+      PATCH_IF uv_n > indice BEGIN SET indice = uv_n END
+    END
+    SET indice += 1
+    INSERT_2DA_ROW uv_l 3 ~%indice% %ref% SRSUBICO~
+  BUT_ONLY
+END
+
+// Magia que aplica a sub-raca ao protagonista, no molde das do mod Subrace. A lista sao trios "opcode param1 param2".
+DEFINE_ACTION_FUNCTION uv_magia INT_VAR icone = 0 STR_VAR nome = ~~ fixos = ~~ passivos = ~~ inatas = ~~ BEGIN
+  COPY_EXISTING ~sr_aasim.spl~ ~override/%nome%.spl~
+    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = (0 - 1) END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 142 power = 1 target = 2 timing = 9 parameter2 = icone END
+    INNER_PATCH ~%fixos%~ BEGIN // atributos: timing 1, como no mod
+      REPLACE_EVALUATE ~\([0-9]+\) \(-?[0-9]+\) \([0-9]+\);~ BEGIN
+        SET $uv_fixo(~%MATCH1%~ ~%MATCH2%~ ~%MATCH3%~) = 1
+      END ~~
+    END
+    PHP_EACH uv_fixo AS uv_t => uv_x BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = uv_t_0 power = 1 target = 2 timing = 1 parameter1 = uv_t_1 parameter2 = uv_t_2 END
+    END
+    INNER_PATCH ~%passivos%~ BEGIN
+      REPLACE_EVALUATE ~\([0-9]+\) \(-?[0-9]+\) \([0-9]+\);~ BEGIN
+        SET $uv_passivo(~%MATCH1%~ ~%MATCH2%~ ~%MATCH3%~) = 1
+      END ~~
+    END
+    PHP_EACH uv_passivo AS uv_t => uv_x BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = uv_t_0 power = 1 target = 2 timing = 9 parameter1 = uv_t_1 parameter2 = uv_t_2 END
+    END
+    INNER_PATCH ~%inatas%~ BEGIN
+      REPLACE_EVALUATE ~\([a-z0-9_]+\);~ BEGIN
+        SET $uv_inata(~%MATCH1%~) = 1
+      END ~~
+    END
+    PHP_EACH uv_inata AS uv_t => uv_x BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 power = 1 target = 2 timing = 9 STR_VAR resource = EVAL ~%uv_t%~ END
+    END
+END
+
+// Poderes de nascenca dos drow: as magias do jogo, em versao inata (1 vez por dia cada).
+DEFINE_ACTION_FUNCTION uv_inata_de STR_VAR magia = ~~ nova = ~~ BEGIN
+  COPY_EXISTING ~%magia%.spl~ ~override/%nova%.spl~
+    WRITE_SHORT 0x1c 4
+    WRITE_LONG 0x1e 0
+    WRITE_LONG 0x34 1
+    READ_LONG 0x64 uv_ho
+    READ_SHORT 0x68 uv_hn
+    READ_LONG 0x6a uv_fo
+    SET uv_max = 0
+    FOR (uv_h = 0; uv_h < uv_hn; ++uv_h) BEGIN
+      WRITE_BYTE (uv_ho + 40 * uv_h + 2) 4 // botao de habilidades
+      READ_SHORT (uv_ho + 40 * uv_h + 0x1e) uv_q
+      READ_SHORT (uv_ho + 40 * uv_h + 0x20) uv_p
+      PATCH_IF uv_q + uv_p > uv_max BEGIN SET uv_max = uv_q + uv_p END
+    END
+    FOR (uv_e = 0; uv_e < uv_max; ++uv_e) BEGIN
+      READ_ASCII (uv_fo + 48 * uv_e + 0x14) uv_r (8) NULL
+      PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~%magia%~ BEGIN WRITE_ASCIIE (uv_fo + 48 * uv_e + 0x14) ~%nova%~ #8 END
+    END
+END
+
+LAF uv_inata_de STR_VAR magia = ~spwi126~ nova = ~uvdluz~ END
+LAF uv_inata_de STR_VAR magia = ~spwi228~ nova = ~uvdesc~ END
+
+COPY_EXISTING ~sr_drow.spl~ ~override~ // o protagonista drow
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 power = 1 target = 2 timing = 9 STR_VAR resource = ~uvdluz~ END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 power = 1 target = 2 timing = 9 STR_VAR resource = ~uvdesc~ END
+BUT_ONLY
+
+// numero => raca, magia, atributos, passivos, inatas. Nomes e descricoes: textos 600 + numero (menu) e 700 + numero (descricao).
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_sub BEGIN
+  12, 2, ~uvs_sol~  => ~19 1 0;10 -1 0;~
+  13, 2, ~uvs_bosq~ => ~44 1 0;19 -1 0;~
+  14, 2, ~uvs_avar~ => ~15 1 0;49 1 0;10 -1 0;~
+  15, 4, ~uvs_escu~ => ~~
+  16, 5, ~uvs_leve~ => ~~
+  17, 6, ~uvs_roch~ => ~~
+  18, 3, ~uvs_mlua~ => ~~
+  19, 3, ~uvs_mbos~ => ~~
+  20, 3, ~uvs_mdro~ => ~~
+  21, 7, ~uvs_omon~ => ~~
+  22, 7, ~uvs_ocin~ => ~49 1 0;10 -1 0;~
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_pas BEGIN // 59 mover em silencio, 275 esconder-se, 104 experiencia, 37 salvamento contra magia
+  13 => ~59 5 0;275 5 0;~
+  14 => ~104 95 2;~
+  19 => ~59 5 0;275 5 0;~
+  20 => ~37 1 0;104 95 2;~
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ina BEGIN 20 => ~srffire;uvdluz;uvdesc;~ END
+
+OUTER_SPRINT uv_titulos ~~  OUTER_SPRINT uv_nomes ~~  OUTER_SPRINT uv_extra ~~  OUTER_SPRINT uv_resumo ~~  OUTER_SPRINT uv_blocos ~~
+OUTER_FOR (uv_r = 2; uv_r <= 7; ++uv_r) BEGIN OUTER_SPRINT $uv_linhas(~%uv_r%~) ~~ END
+ACTION_PHP_EACH uv_sub AS uv_s => uv_atr BEGIN
+  OUTER_SET uv_num = uv_s_0
+  OUTER_SET uv_t6 = 600 + uv_num
+  OUTER_SET uv_t7 = 700 + uv_num
+  OUTER_SET uv_nome = RESOLVE_STR_REF ((AT ~%uv_t6%~))
+  OUTER_SET uv_desc = RESOLVE_STR_REF ((AT ~%uv_t7%~))
+  LAF uv_icone INT_VAR ref = uv_nome RET uv_ic = indice END
+  OUTER_SET $uv_ico(~%uv_num%~) = uv_ic
+  OUTER_SPRINT uv_p ~~  OUTER_SPRINT uv_i ~~
+  ACTION_IF VARIABLE_IS_SET $uv_pas(~%uv_num%~) BEGIN OUTER_SPRINT uv_p $uv_pas(~%uv_num%~) END
+  ACTION_IF VARIABLE_IS_SET $uv_ina(~%uv_num%~) BEGIN OUTER_SPRINT uv_i $uv_ina(~%uv_num%~) END
+  LAF uv_magia INT_VAR icone = uv_ic STR_VAR nome = EVAL ~%uv_s_2%~ fixos = EVAL ~%uv_atr%~ passivos = EVAL ~%uv_p%~ inatas = EVAL ~%uv_i%~ END
+  OUTER_SPRINT uv_titulos ~%uv_titulos%	['%uv_nome%'] = {%uv_num%, %uv_desc%},%WNL%~
+  OUTER_SPRINT uv_nomes ~%uv_nomes%	elseif (chr == %uv_num%) then return Infinity_FetchString(%uv_nome%)%WNL%~
+  OUTER_SPRINT uv_extra ~%uv_extra%		{%uv_nome%, %uv_desc%, %uv_num%},%WNL%~
+  OUTER_SPRINT uv_resumo ~%uv_resumo%	{nil, %uv_s_1%, %uv_nome%, %uv_num%},%WNL%~
+  OUTER_SPRINT uv_l $uv_linhas(~%uv_s_1%~)
+  OUTER_SPRINT $uv_linhas(~%uv_s_1%~) ~%uv_l%			{%uv_nome%, %uv_desc%, %uv_num%},%WNL%~
+  OUTER_SPRINT uv_blocos ~%uv_blocos%
+IF Global("Player_Change_Subrace","GLOBAL",0) Global("Pl_SUBRACE","GLOBAL",%uv_num%) THEN RESPONSE #100
+SetGlobal("Player_Change_Subrace","GLOBAL",2)
+ActionOverride(Player1,SetGlobal("SUBRACE","LOCALS",%uv_num%))
+ActionOverride(Player1,ApplySpellRES("%uv_s_2%",Myself))
+Continue() END~
+END
+
+// A tela: menu de escolha, descricao, resumo e ficha. A linha "raca pura" (10) vira a sub-raca padrao da raca.
+COPY_EXISTING ~m_zzsubr.lua~ ~override~
+  SET uv_ok = 0
+  REPLACE_EVALUATE ~zZsubrTitleTable = {~ BEGIN SET uv_ok += 1 END ~zZsubrTitleTable = {%WNL%%uv_titulos%~
+  REPLACE_EVALUATE ~	else return ""~ BEGIN SET uv_ok += 1 END ~%uv_nomes%	else return ""~
+  REPLACE_EVALUATE ~\({[0-9]+, [0-9]+, 11},[ 	%WNL%]*}[ 	%WNL%]*end[ 	%WNL%]*createSubraceTableEx()\)~ BEGIN
+    SET uv_ok += 1
+    INNER_PATCH_SAVE uv_m ~%MATCH1%~ BEGIN REPLACE_TEXTUALLY ~, 11},~ ~, 11},%WNL%%uv_extra%~ END
+  END ~%uv_m%~
+  REPLACE_EVALUATE ~\({nil, 2, [0-9]+, 11},\)~ BEGIN SET uv_ok += 1 END ~%MATCH1%%WNL%%uv_resumo%~
+  REPLACE_EVALUATE ~~~~~ or char.PC ~= 1 then~~~~~ BEGIN SET uv_ok += 1 END ~ then~ // a ficha dos recrutaveis tambem mostra
+  FOR (uv_r = 2; uv_r <= 7; ++uv_r) BEGIN
+    SPRINT uv_l $uv_linhas(~%uv_r%~)
+    REPLACE_EVALUATE ~\(if race == %uv_r% then[^{]*{[^{]*\){[0-9]+, [0-9]+, 10},~ BEGIN SET uv_ok += 1 END ~%MATCH1%%WNL%%uv_l%~
+  END
+  PATCH_IF uv_ok != 11 BEGIN PATCH_FAIL ~subracas: a tela do mod Subrace mudou, %uv_ok% de 11 pontos achados~ END
+BUT_ONLY
+
+// O mesmo gancho do mod, nas mesmas campanhas, para os numeros novos
+<<<<<<<< univo_eet/inline/subracas.baf
+%uv_blocos%
+>>>>>>>>
+ACTION_FOR_EACH uv_b IN baldur baldur25 bdbaldur BEGIN
+  EXTEND_TOP ~%uv_b%.bcs~ ~univo_eet/inline/subracas.baf~ EVALUATE_BUFFER
+END
+
+// Ficha de cada recrutavel. Viconia, Baeloth, Haer'Dalis e Caelar ja recebem 3, 3, 2 e 1 pelos scripts do mod Subrace.
+// Humano (23) so grava a variavel: "Humano ( Humano )" na tela seria piada. Hexxat, M'Khiin e Wilson: a raca da ficha ja diz tudo.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_quem BEGIN
+  14 => ~aerie aerie6 aerie7 aerie9 aerie10 aerie11 aerie12~
+  11 => ~coran coran5 xan_ xan4 xan6~
+  13 => ~kivan kivan4 kivan6~
+  15 => ~kagain kagain2 kagain4 kagain6 yeslic yeslic5 korgan8 korgan9 korgan11 korgan12 korgan15~
+  16 => ~alora alora6 montar montar2 montar4 montar6 mazzy8 mazzy9 mazzy11 mazzy12 mazzy15~
+  17 => ~quayle_ quayle4 quayle6 tiax tiax4 tiax6 glint7 jan8 jan10 jan11 jan12 jan15~
+  18 => ~khalid khalid2 khalid4 khalid6 khalid7 jaheir jaheir2 jaheir4 jaheir6 jaheir7 jaheir7_ jaheir8 jaheir11 jaheir12 jahei12b jahei14~
+  19 => ~neera neera2 neera4 neera6 neera7 neera8 neera10 neera11 neera12 neera13 neera15~
+  21 => ~dorn dorn2 dorn4 dorn6 dorn7 dorn8 dorn9 dorn10 dorn12 dorn14~
+  23 => ~ajanti ajanti4 ajanti6 branwe branwe5 corwin7 dynahe dynahe2 dynahe4 dynahe6 dynahe7 edwin edwin2 edwin4 edwin6 edwin7 edwin7_
+         edwin9 edwin11 edwin12 edwin13 edwin15 eldoth eldoth5 faldor faldor5 garric garric2 garric4 garric6 imoen imoen1 imoen2 imoen4
+         imoen6 imoen6_ imoen10 imoen15 bdimoen imoen211 imoen213 minsc minsc2 minsc4 minsc6 minsc7 minsc7_ minsc8 minsc9 minsc10 minsc12
+         minsc14 rasaad rasaad2 rasaad4 rasaad6 rasaad7 rasaad8 rasaad9 rasaad10 rasaad11 rasaad12 rasaad13 safana safana4 safana6
+         safana7 sharte sharte4 sharte6 skie skie6 voghil7 xzar_ xzar2 xzar4 xzar6 anomen6 anomen7 anomen8 anomen9 anomen10 anomen12
+         cernd10 cernd12 cernd13 cernd14 keldor8 keldor9 keldor10 keldor12 keldor14 nalia8 nalia10 nalia11 nalia13 nalia15 nalia18
+         sarevok valyg8 valyg9 valyg11 valyg12 valyg14 yoshi7 yoshi8 yoshi10 yoshi11 yoshi12~
+END
+OUTER_SET $uv_ico(~11~) = 0 - 1
+COPY_EXISTING - ~sr_emoon.spl~ ~override~ // o indice do icone que o mod Subrace deu ao elfo da lua nesta instalacao
+  READ_LONG 0x6a uv_fo
+  READ_SHORT 0x70 uv_fq
+  READ_SHORT ((LONG_AT 0x64) + 0x1e) uv_q
+  FOR (uv_e = 0; uv_e < uv_q + uv_fq; ++uv_e) BEGIN
+    PATCH_IF SHORT_AT (uv_fo + 48 * uv_e) = 142 BEGIN
+      READ_LONG (uv_fo + 48 * uv_e + 8) uv_v
+      SET $uv_ico(~11~) = uv_v
+    END
+  END
+BUT_ONLY
+ACTION_IF $uv_ico(~11~) < 0 BEGIN FAIL ~subracas: sr_emoon.spl sem icone~ END
+
+ACTION_PHP_EACH uv_quem AS uv_n => uv_cres BEGIN
+  OUTER_PATCH ~%uv_cres% ~ BEGIN
+    REPLACE_EVALUATE ~\([a-z0-9_]+\)~ BEGIN SET $uv_ficha(~%uv_n%~ ~%MATCH1%~) = 1 END ~~
+  END
+END
+ACTION_PHP_EACH uv_ficha AS uv_f => uv_x BEGIN
+  COPY_EXISTING ~%uv_f_1%.cre~ ~override~
+    PATCH_IF BYTE_AT 0x33 != 1 BEGIN PATCH_FAIL ~subracas: %uv_f_1%.cre sem efeitos V2~ END
+    PATCH_IF uv_f_0 != 23 BEGIN
+      SET uv_ic = $uv_ico(~%uv_f_0%~)
+      LPF uv_efeito INT_VAR opcode = 142 parameter2 = uv_ic END
+    END
+    PATCH_IF uv_f_0 = 11 BEGIN // o que o mod da ao elfo da lua, fora os atributos
+      LPF uv_efeito INT_VAR opcode = 59 parameter1 = 10 END
+      LPF uv_efeito INT_VAR opcode = 275 parameter1 = 10 END
+    END
+    PATCH_IF uv_f_0 = 13 OR uv_f_0 = 19 BEGIN
+      LPF uv_efeito INT_VAR opcode = 59 parameter1 = 5 END
+      LPF uv_efeito INT_VAR opcode = 275 parameter1 = 5 END
+    END
+    LPF uv_efeito INT_VAR opcode = 187 parameter1 = uv_f_0 STR_VAR variavel = ~SUBRACE~ END
+  BUT_ONLY
+END
+
+// Drow recrutaveis: Luzes Dancantes e Escuridao 1 vez por dia (o Fogo das Fadas ja vem do mod Subrace) e as magias no grimorio
+ACTION_FOR_EACH uv_f IN viconi viconi4 viconi6 viconi6_ viconi7 viconi8 viconi9 viconi11 viconi13 viconi16 baeloth baelot7 BEGIN
+  COPY_EXISTING ~%uv_f%.cre~ ~override~
+    ADD_KNOWN_SPELL ~UVDLUZ~ #0 ~innate~
+    ADD_KNOWN_SPELL ~UVDESC~ #0 ~innate~
+    ADD_MEMORIZED_SPELL ~UVDLUZ~ #0 ~innate~
+    ADD_MEMORIZED_SPELL ~UVDESC~ #0 ~innate~
+    PATCH_IF BYTE_AT 0x273 = 19 BEGIN
+      ADD_KNOWN_SPELL ~SPWI126~ #0 ~wizard~
+      ADD_KNOWN_SPELL ~SPWI228~ #1 ~wizard~
+      // feiticeiro: cada magia conhecida leva as cargas do nivel; copia o numero de cargas de uma que ele ja tem
+      SET uv_c1 = 0
+      SET uv_c2 = 0
+      READ_LONG 0x2b0 uv_mo
+      READ_LONG 0x2b4 uv_mn
+      FOR (uv_i = 0; uv_i < uv_mn; ++uv_i) BEGIN
+        READ_ASCII (uv_mo + 12 * uv_i) uv_r (8) NULL
+        PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~SPWI112~ BEGIN SET uv_c1 += 1 END
+        PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~SPWI212~ BEGIN SET uv_c2 += 1 END
+      END
+      PATCH_IF uv_c1 > 0 BEGIN ADD_MEMORIZED_SPELL ~SPWI126~ #0 ~wizard~ (uv_c1) END
+      PATCH_IF uv_c2 > 0 BEGIN ADD_MEMORIZED_SPELL ~SPWI228~ #1 ~wizard~ (uv_c2) END
+    END ELSE BEGIN
+      ADD_KNOWN_SPELL ~SPPR116~ #0 ~priest~
+    END
+  BUT_ONLY
+END

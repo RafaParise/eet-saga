@@ -1,0 +1,199 @@
+menu
+{
+	name 'OPTIONS_FEEDBACK'
+	align center top
+	ignoreEsc
+	modal
+	onOpen
+	"
+			panelID = 9
+			ui2Som = 0
+			helpString = 'FEEDBACK_HELP'
+			markerFeedSLDR = Infinity_GetOption(8, 9)
+			locatorFeedSLDR = Infinity_GetOption(9, 9)
+			ttDelaySLDR = Infinity_GetOption(1, 8)
+			ui2LeOpcoes(messagesToggles, 9)
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2OPCAO
+	}
+	label
+	{
+		area 357 29 310 39
+		text "FEEDBACK_TITLE"
+		text style "title"
+		text align center center
+	}
+	label
+	{
+		area 91 86 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 86 236 32
+		text "MARKER_FEEDBACK_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 'MARKER_FEEDBACK_HELP'
+		"
+	}
+	slider
+	{
+		area 343 86 182 32
+		position "markerFeedSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 6
+		pad 14 6 14 0
+		action
+		"
+			helpString = 'MARKER_FEEDBACK_HELP'
+		"
+	}
+	label
+	{
+		area 91 124 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 124 236 32
+		text "LOCATOR_FEEDBACK_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 'LOCATOR_FEEDBACK_HELP'
+		"
+	}
+	slider
+	{
+		area 343 124 182 32
+		position "locatorFeedSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 5
+		pad 14 6 14 0
+		action
+		"
+			helpString = 'LOCATOR_FEEDBACK_HELP'
+		"
+	}
+	label
+	{
+		area 91 163 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 163 236 32
+		text "TOOLTIP_DELAY_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 'TOOLTIP_DELAY_DESCRIPTION'
+		"
+	}
+	slider
+	{
+		area 343 163 182 32
+		position "ttDelaySLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 40
+		pad 14 6 14 0
+		action
+		"
+			helpString = 'TOOLTIP_DELAY_DESCRIPTION'
+		"
+	}
+	label
+	{
+		area 91 201 443 32
+		bam UI2OPFAI
+	}
+	label
+	{
+		area 91 201 443 32
+		text "FEEDBACK_MESSAGES_LABEL"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	list
+	{
+		column { width 88
+			label { area 0 0 412 32 bam UI2OPLIN }
+			label { area 6 0 382 32 text lua "getUiString(messagesToggles[rowNumber][1])" text style 'label' text point 11 text align right center }
+		}
+		column { width 12
+			label { area 2 0 29 31 bam UI2OPLIG frame lua "messagesToggles[rowNumber][4]" }
+		}
+		area 91 239 467 222
+		rowheight 37
+		hidehighlight
+		table "messagesToggles"
+		var ui2Som
+		scrollbar 'UI2ROLA'
+		action
+		"
+			ui2CliqueOpcao(messagesToggles, ui2Som)
+		"
+	}
+	text
+	{
+		area 566 93 367 314
+		text lua "getStringFromAmbiguousSource(helpString)"
+		text style "normal"
+		text align left top
+		pad 0 0 14 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 628 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			panelID = 8
+			helpString = 'GAMEPLAY_DESCRIPTION'
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 786 433 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_ChangeOption(8, markerFeedSLDR, 9)
+			Infinity_ChangeOption(9, locatorFeedSLDR, 9)
+			Infinity_ChangeOption(1, ttDelaySLDR, 8)
+			ui2GravaOpcoes(messagesToggles, 9)
+			panelID = 8
+			helpString = 'GAMEPLAY_DESCRIPTION'
+			Infinity_PopMenu()
+		"
+	}
+}

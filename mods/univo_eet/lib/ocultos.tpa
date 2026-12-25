@@ -1,0 +1,58 @@
+// P155 e P156 da EET: feitico pronto que ninguem alcancava vira escolha, com pergaminho a venda. As copias vem de univo_eet/ocultos/, gerado NA HORA:
+//   python3 ferramentas/gerar_ocultos.py JOGO
+INCLUDE ~univo_eet/lib/vender.tpa~
+
+COPY_EXISTING ~hidespl.2da~ ~override~
+  REPLACE_TEXTUALLY ~^\(SPWI402[ 	]+\)1~ ~\10~
+BUT_ONLY
+
+// o texto dizia alcance 0; o arquivo salta ate onde o lancador enxerga, como o proprio texto conta adiante. O pergaminho usa o mesmo texto
+COPY_EXISTING - ~spwi402.spl~ ~override~
+  READ_LONG 0x50 uvo_ref
+ACTION_GET_STRREF uvo_ref uvo_txt
+OUTER_PATCH_SAVE uvo_txt ~%uvo_txt%~ BEGIN
+  REPLACE_TEXTUALLY ~Alcance: 0~ ~Alcance: Visão do lançador~
+END
+STRING_SET_EVALUATE uvo_ref ~%uvo_txt%~
+
+// o iwd1_eet trouxe a Nevoa Corrosiva de Malavon com 1d8 por rodada; no Icewind Dale sao 3d8
+COPY_EXISTING ~idwi904.spl~ ~override~
+  LPF ALTER_EFFECT INT_VAR match_opcode = 12 dicenumber = 3 END
+BUT_ONLY
+
+// pecas da Mortalha de Fogo que mostravam uma fala de personagem no lugar do nome
+ACTION_FOR_EACH uv_n IN ~idwi511x~ ~idwi511y~ ~iwwi511x~ ~iwwi511y~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_n%.spl~ BEGIN
+    COPY_EXISTING ~%uv_n%.spl~ ~override~ SAY NAME1 ~Mortalha de Fogo~ BUT_ONLY
+  END
+END
+
+// Ferir: o jogador aprende a do Icewind Dale 1 (numero novo); a do BG2 fica so para os inimigos, que a lancam em si mesmos (181 comandos de script)
+APPEND ~hidespl.2da~ ~SPPR608 1 0 0~ UNLESS ~SPPR608~
+
+DEFINE_PATCH_FUNCTION uvo_troca STR_VAR de = ~~ para = ~~ BEGIN // magias que a criatura sabe e tem memorizadas
+  PATCH_FOR_EACH uv_t IN 0x2a0 0x2b0 BEGIN
+    READ_LONG uv_t uv_o
+    READ_LONG (uv_t + 4) uv_q
+    FOR (uv_i = 0; uv_i < uv_q; ++uv_i) BEGIN
+      READ_ASCII (uv_o + uv_i * 12) uv_r (8) NULL
+      PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~%de%~ BEGIN WRITE_ASCIIE (uv_o + uv_i * 12) ~%para%~ #8 END
+    END
+  END
+END
+
+DEFINE_PATCH_FUNCTION uvo_lanca STR_VAR de = ~~ para = ~~ BEGIN // pergaminho que lanca: outra magia, em uma criatura tocada, com o texto da nova
+  READ_LONG 0x64 uv_h
+  READ_LONG 0x6a uv_f
+  READ_ASCII (uv_f + 0x14) uv_r (8) NULL
+  PATCH_IF NOT ~%uv_r%~ STRING_EQUAL_CASE ~%de%~ BEGIN PATCH_FAIL ~%SOURCE_FILE%: esperava %de%, achou %uv_r%~ END
+  WRITE_ASCIIE (uv_f + 0x14) ~%para%~ #8
+  WRITE_BYTE (uv_h + 0xc) 1
+  INNER_ACTION BEGIN
+    COPY_EXISTING - ~%para%.spl~ ~override~ READ_LONG 0x50 uv_ref
+  END
+  WRITE_LONG 0x54 uv_ref
+END
+
+COPY ~univo_eet/ocultos/copiar~ ~override~
+INCLUDE ~univo_eet/ocultos/magias_dados.tpa~

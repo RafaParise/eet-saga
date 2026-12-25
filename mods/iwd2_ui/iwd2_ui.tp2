@@ -1,0 +1,31 @@
+// iwd2_ui - a interface do Icewind Dale 2 na saga toda (pedido P83 do Rafael, 24/12/2026). Por cima da LeUI; desinstalar devolve a classica.
+// A pasta arte/ NAO faz parte do projeto: ferramentas/iwd2_ui.py a gera do Icewind Dale 2 comprado por ele. Instalar por ultimo.
+BACKUP ~iwd2_ui/backup~
+AUTHOR ~Rafael e Univo~
+VERSION ~v0.1~
+
+BEGIN ~Interface do Icewind Dale 2~ DESIGNATED 0 LABEL ~iwd2_ui-tudo~
+REQUIRE_PREDICATE GAME_IS ~eet~ ~So para o EET~
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ui.menu~ ~Falta o ui.menu da LeUI~
+REQUIRE_PREDICATE FILE_EXISTS ~iwd2_ui/arte/UI2BAIXO.MOS~ ~Falta a arte: rode ferramentas/iwd2_ui.py montar~
+
+COPY ~iwd2_ui/arte~ ~override~
+
+// Cada arquivo de menus/ tem o nome do menu que ele troca inteiro. No ui.menu todo menu comeca em "menu" e acaba no primeiro "}" da coluna 0.
+ACTION_BASH_FOR ~iwd2_ui/menus~ ~^.+\.menu$~ BEGIN
+  OUTER_SPRINT uv_nome ~%BASH_FOR_RES%~
+  OUTER_SPRINT uv_arquivo ~%BASH_FOR_FILESPEC%~
+  COPY_EXISTING ~ui.menu~ ~override~
+    SET uv_n = INDEX_BUFFER(~^[ %TAB%]*name[ %TAB%]+['"]%uv_nome%['"]~)
+    PATCH_IF uv_n < 0 AND ~%uv_nome%~ STR_EQ ~OPTIONS_UVTODAS~ BEGIN  // pagina nossa, que a LeUI nao tem: entra no fim
+      APPEND_FILE TEXT ~%uv_arquivo%~
+    END ELSE BEGIN
+      PATCH_IF uv_n < 0 BEGIN PATCH_FAIL ~ui.menu sem o menu %uv_nome%~ END
+      SET uv_a = RINDEX_BUFFER(~^menu~ uv_n)
+      SET uv_b = INDEX_BUFFER(~^}~ uv_n)
+      PATCH_IF uv_a < 0 OR uv_b < uv_n BEGIN PATCH_FAIL ~menu %uv_nome% fora do molde~ END
+      DELETE_BYTES uv_a (uv_b + 1 - uv_a)
+      INSERT_FILE uv_a ~%uv_arquivo%~
+    END
+  BUT_ONLY
+END

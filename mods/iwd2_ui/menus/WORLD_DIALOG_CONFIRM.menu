@@ -1,0 +1,25 @@
+menu
+{
+	name 'WORLD_DIALOG_CONFIRM'
+	align center bottom
+	ignoreEsc
+	offset 0 -2
+	button
+	{
+		area 0 0 324 41
+		bam UI2GRA
+		text lua "dialogButtonText"
+		enabled "getDialogButtonEnabled()"
+		clickable lua "getDialogButtonClickable()"
+		text style "button"
+		action
+		"
+			if(gameOptions.m_bConfirmDialog == true and #worldPlayerDialogChoices > 0) then
+				worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[worldPlayerDialogSelection].marker)
+				worldPlayerDialogSelection = 0
+			else
+				worldScreen:StepDialog()
+			end
+		"
+	}
+}

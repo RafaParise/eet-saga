@@ -1,0 +1,130 @@
+menu
+{
+	name 'SPELL_DESCRIPTION'
+	align center top
+	modal
+	onOpen
+	"
+			Infinity_PlaySound('GAM_03')
+			if(e:GetActiveEngine() == worldScreen) then
+				worldScreenWasPaused = worldScreen:CheckIfPaused()
+				if worldScreenWasPaused == false then
+					worldScreen:TogglePauseGame(true)
+				end
+			end
+			showEraseButton = not characters[id].hasSorcererBook
+		"
+	onClose
+	"
+			if(e:GetActiveEngine() == worldScreen) then
+				if worldScreenWasPaused == false then
+					worldScreen:TogglePauseGame(true)
+				end
+				worldScreenWasPaused = false
+			end
+			Infinity_PlaySound('GAM_04')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 0 1 1
+	}
+	label
+	{
+		area 239 23 549 571
+		mosaic UI2MAGIA
+	}
+	label
+	{
+		area 267 51 439 26
+		text 16189
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 316 90 342 25
+		text lua "Infinity_FetchString(currentSpell.name)"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 719 51 41 41
+		bam lua "currentSpell.icon"
+		align center center
+	}
+	button
+	{
+		area 272 86 22 33
+		bam UI2SETA
+		sequence 0
+		enabled "inSpellBook()"
+		action "incrSpellDescription(-1)"
+	}
+	button
+	{
+		area 679 86 22 33
+		bam UI2SETA
+		sequence 1
+		enabled "inSpellBook()"
+		action "incrSpellDescription(1)"
+	}
+	list
+	{
+		column { width 100 label { area 0 0 462 -1 text lua "Infinity_FetchString(currentSpell.description)" text style 'normal' } }
+		area 268 129 496 400
+		rowheight dynamic
+		hidehighlight
+		table "makeTable(1)"
+		scrollbar 'UI2ROLA'
+	}
+	label
+	{
+		name "spellDescriptionSplit"
+		enabled "false"
+		area 0 0 480 -1
+		text lua "''"
+		text style normal
+	}
+	button
+	{
+		on escape
+		action
+		"
+			Infinity_PopMenu('SPELL_DESCRIPTION')
+		"
+	}
+	button
+	{
+		area 412 538 199 30
+		bam UI2MED
+		sequence 0
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu('SPELL_DESCRIPTION')
+		"
+	}
+	button
+	{
+		area 615 536 150 32
+		bam UI2BTN
+		sequence 1
+		text "REMOVE_BUTTON"
+		text style "button"
+		text point 10
+		enabled "isWizSpellMode() and showEraseButton"
+		action
+		"
+			popup2Button(engine_mode == 0 and 24485 or 63745, 'REMOVE_BUTTON', function() mageScreen:EraseKnownSpell(currentSpell.resref); Infinity_PopMenu('SPELL_DESCRIPTION') end)
+		"
+	}
+}

@@ -1,0 +1,11 @@
+// chapeu_antigo.tph - P126: o Chapéu de Mago (MH) e o elmo JC nas alturas de corpo que não os tinham, inclusive as das raças novas. Pode ir no FIM da pilha.
+// Antes de instalar: python3 chapeu_antigo.py JOGO PASTA_DO_MOD/chapeu   (gera os BAM a partir dos do próprio jogo; a pasta fica fora do git)
+// Só entra onde falta: arquivo que o jogo já tem não é trocado.
+ACTION_IF !DIRECTORY_EXISTS ~%MOD_FOLDER%/chapeu~ BEGIN
+  FAIL ~chapeu_antigo: rode antes o chapeu_antigo.py; falta a pasta %MOD_FOLDER%/chapeu~
+END
+ACTION_BASH_FOR ~%MOD_FOLDER%/chapeu~ ~.*\.BAM~ BEGIN
+  ACTION_IF !FILE_EXISTS_IN_GAME ~%BASH_FOR_FILE%~ BEGIN
+    COPY ~%BASH_FOR_FILESPEC%~ ~override~
+  END
+END

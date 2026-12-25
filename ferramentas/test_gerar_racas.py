@@ -1,0 +1,118 @@
+"""as racas novas sem arquivo do jogo: efeitos, textos, roteiro e o Lua da criacao com um motor de mentira"""
+import struct
+import subprocess
+from pathlib import Path
+
+import gerar_aparencias as g
+import gerar_racas as r
+
+MOD = Path(__file__).resolve().parent.parent / "mods" / "univo_aparencia"
+RACAS = r.dados()
+CINZA = [[(i, i, i)] * 12 for i in range(256)]
+
+
+def efeitos(b):
+    o, n = struct.unpack_from("<I", b, 0x6A)[0], struct.unpack_from("<H", b, 0x72 + 0x1E)[0]
+    assert len(b) == o + 48 * n
+    return [(*struct.unpack_from("<H2xii", b, o + 48 * i), struct.unpack_from("<i", b, o + 48 * i + 0x2C)[0]) for i in range(n)]
+
+
+def test_cada_raca_leva_os_numeros_do_livro():
+    for nome, x in RACAS.items():
+        e = efeitos(r.magia(r.da_raca(nome, x)))
+        assert e[0] == (72, r.RACAS[nome][1], 2, 0)
+        assert [p for op, p, *_ in e if op == 18] == ([x["vida_nivel_1"]] if x["vida_nivel_1"] else [])
+        assert [(p, t) for op, p, t, _ in e if op == 0] == ([(x["ca"], 16)] if x["ca"] < 10 else [])
+    assert [(p, s) for op, p, _, s in efeitos(r.magia(r.da_raca("meio-ogro", RACAS["meio-ogro"]))) if op == 178] == [(6, -4), (4, -2)]
+
+
+def test_numeros_e_siglas_sem_repeticao_e_corpo_existente():
+    assert len({x[1] for x in r.RACAS.values()}) == len({x[0] for x in r.RACAS.values()}) == 9
+    assert set(r.RACAS) == set(RACAS) == {x[0] for x in g.RACAS[6:]}
+
+
+def test_nenhuma_classe_do_livro_fica_de_fora_sem_aviso():
+    for x in RACAS.values():
+        for c in [*x["niveis"], *x["multi"]]:
+            assert c in r.CLASSES or c in r.SEM_MOTOR
+
+
+def test_poder_a_vontade_tira_e_devolve():
+    molde = bytearray(r.magia([r.efeito(20, res=b"SPWI206")]))
+    b = r.inata(molde, "UVOINV", "SPWI206", True)
+    o = struct.unpack_from("<I", b, 0x6A)[0]
+    assert [e[0] for e in efeitos(b)] == [172, 171, 20]
+    assert [b[o + 48 * i + 0x14:o + 48 * i + 0x1C].rstrip(b"\0") for i in range(3)] == [b"UVOINV"] * 3
+    assert struct.unpack_from("<H", b, 0x1C)[0] == 4 and b[0x72 + 2] == 4
+
+
+def test_roteiro_tem_um_bloco_por_pessoa():
+    t = r.roteiro({})
+    assert t.count("UVRSOL") == 6 and all(t.count(f'"UVOGM{n}"') == 6 for n in range(2, 6))
+
+
+MOTOR = """
+textos = { [1096] = 'Humano', [201096] = 'Humano(a)' }
+function Infinity_FetchString(n) return textos[n] or 'T' .. n end
+createCharScreen, const = {}, { STEP_DUALCLASS_CLASS = 99 }
+passo, tela = 1, createCharScreen
+function createCharScreen:GetCurrentStep() return passo end
+e = {} function e:GetActiveEngine() return tela end
+chargen = { races = {}, class = {}, alignment = {}, ability = {} }
+for i = 1, 7 do chargen.races[i] = { name = i, desc = i, id = i } end
+for i = 1, 21 do chargen.class[i] = { id = i } end
+for i, a in ipairs({ 0x11, 0x12, 0x13, 0x21, 0x22, 0x23, 0x31, 0x32, 0x33 }) do chargen.alignment[i] = { id = a } end
+function rola(...) for i, v in ipairs({ ... }) do chargen.ability[i] = { roll = v } end end
+function getRaceSubraceTitle() return 'titulo' end
+function zzSubrClaickable() return true end
+function classOrGeneralHelp() return 'c' end
+function alignmentOrGeneralHelp() return 'a' end
+function abilityOrGeneralHelp() return 'n' end
+function zzCreateCharInfo(t) return t end
+function ids(t) local n, l = 0, {} for _ in pairs(t) do n = n + 1 end assert(n == #t, "chave a mais na lista") for i, x in ipairs(t) do l[i] = x.id end return table.concat(l, ' ') end
+function escolhe(corpo) getRaceSubraceTitle(0) for i, x in ipairs(chargen.races) do if x.uv and x.uv.corpo == corpo or not x.uv and x.id == -corpo then currentChargenRace = i end end end
+"""
+
+
+def lua(prova):
+    dados = r.lua(RACAS, CINZA)
+    for i, s in enumerate(x[0] for x in r.RACAS.values()):
+        dados = dados.replace(f"%uv_n{s}%", str(9000 + i)).replace(f"%uv_d{s}%", str(9100 + i))
+    codigo = MOTOR + dados + (MOD / "m_uvraca.lua").read_text(encoding="utf-8") + "\nuvRacaInfo('')\n" + prova
+    p = subprocess.run(["luajit", "-"], input=codigo, capture_output=True, text=True, timeout=20)
+    assert p.returncode == 0, p.stderr
+    return p.stdout.split("\n")[:-1]
+
+
+CORPO = {x[0]: i for i, x in enumerate(g.RACAS)}
+
+
+def test_lista_ganha_nove_linhas_uma_vez_so():
+    assert lua("getRaceSubraceTitle(0) getRaceSubraceTitle(0) print(#chargen.races, chargen.races[8].id, chargen.races[16].uv.magia)") == ["16\t1\tUVROGM"]
+
+
+def test_classes_do_ogro_e_volta_ao_humano():
+    s = lua(f"escolhe({CORPO['ogro']}) classOrGeneralHelp() print(ids(chargen.class), zzSubrClaickable()) escolhe({CORPO['orc']}) classOrGeneralHelp() print(ids(chargen.class))"
+            " escolhe(-1) classOrGeneralHelp() print(#chargen.class, zzSubrClaickable())")
+    assert s == ["2 21\tfalse", "2 3 4 9 21", "21\ttrue"]
+
+
+def test_so_o_ogro_mago_perde_tendencia():
+    s = lua(f"escolhe({CORPO['ogro mago']}) alignmentOrGeneralHelp() print(ids(chargen.alignment)) escolhe({CORPO['kobold']}) alignmentOrGeneralHelp() print(#chargen.alignment)")
+    assert s == ["17 18 19", "9"]
+
+
+def test_atributos_somam_o_ajuste_e_param_no_limite():
+    s = lua(f"escolhe({CORPO['ogro']}) rola('18/76', 15, 12, 10, 9, 3) abilityOrGeneralHelp() currentChargenClass = 2 classOrGeneralHelp() for _, a in ipairs(uvRacaAcoes()) do print(a) end")
+    assert s == [f'ApplySpellRES("{x}",Myself)' for x in ("UVROGR", "UVN120", "UVN208", "UVN314", "UVN408", "UVN602")]
+
+
+def test_ladrao_leva_a_tabela_dele_e_a_classe_dupla_nao_conta():
+    s = lua(f"escolhe({CORPO['goblin']}) rola(10, 10, 10, 10, 10, 10) abilityOrGeneralHelp() classOrGeneralHelp() for i, c in ipairs(chargen.class) do if c.id == 4 then currentChargenClass = i end end"
+            " print(table.concat(uvRacaAcoes(), ' ')) passo = 99 print(uvRacaNova(), uvRacaAcoes())")
+    assert s == ['ApplySpellRES("UVRGOB",Myself) ApplySpellRES("UVN109",Myself) ApplySpellRES("UVN609",Myself) ApplySpellRES("UVTGOB",Myself)', "nil\tnil"]
+
+
+def test_resumo_mostra_a_raca_verdadeira():
+    s = lua(f"escolhe({CORPO['orc']}) rola(17, 10, 10, 10, 10, 10) abilityOrGeneralHelp() print(uvRacaInfo('Nome\\nHumano(a)\\nGuerreiro'))")
+    assert s[:3] == ["Nome", "T9000", "Guerreiro"] and "FOR 17 -> 18 (de 6 a 18)" in s and "CAR 10 -> 8 (de 3 a 12)" in s

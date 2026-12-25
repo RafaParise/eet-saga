@@ -1,0 +1,731 @@
+// GERADO por ferramentas/gerar_equipamento.py a partir do molde do Rafael: mudar la, nao aqui.
+// uv_vestir: posicao item reserva quantidade (a pilha maxima do item manda)
+ACTION_DEFINE_ARRAY uv_itens BEGIN
+  ~amul01~ ~amul15~ ~amul17~ ~arow01~ ~arow02~ ~arow04~ ~arow05~ ~arow08~ ~arow09~ ~arow10~ ~arow11~ ~arow14~
+  ~ax1h01~ ~ax1h04~ ~ax1h05~ ~ax1h11~ ~ax1h17~ ~bag02_~ ~band02~ ~bapotion~ ~baring~ ~bdamul24~ ~bdarow03~ ~bdax1h04~
+  ~bdax1h05~ ~bdbelt01~ ~bdbelt03~ ~bdbelt12~ ~bdbelt13~ ~bdbelt14~ ~bdblun07~ ~bdbow06~ ~bdbrac09~ ~bdbrac13~ ~bdbrac14~ ~bdchan05~
+  ~bddagg04~ ~bdhelm03~ ~bdhelm04~ ~bdhelm08~ ~bdhelm11~ ~bdhelm15~ ~bdhelm17~ ~bdhelmj3~ ~bdleat03~ ~bdleat06~ ~bdleat07~ ~bdmisc35~
+  ~bdplat04~ ~bdring06~ ~bdshld04~ ~bdshld07~ ~bdsw1h13~ ~belt01~ ~belt06~ ~blun01~ ~blun04~ ~blun05~ ~blun07~ ~blun13~
+  ~blun15~ ~blun21~ ~blun36~ ~bolt01~ ~bolt02~ ~bolt03~ ~bolt04~ ~bolt05~ ~bolt06~ ~boot02~ ~boot03~ ~boot05~
+  ~bow02~ ~bow03~ ~bow04~ ~bow05~ ~bow06~ ~bow16~ ~bow17~ ~bow18~ ~brac05~ ~brac15~ ~brac20~ ~bull01~
+  ~bull02~ ~bull03~ ~bull04~ ~bull07~ ~bull08~ ~bull09~ ~chan01~ ~chan04~ ~chan05~ ~chan12~ ~clck01~ ~clck02~
+  ~clck04~ ~clck06~ ~clck07~ ~clck12~ ~clck13~ ~clck14~ ~clck15~ ~clck16~ ~clck17~ ~dagg01~ ~dagg05~ ~dagg15~
+  ~dagg16~ ~dart01~ ~dart02~ ~dart03~ ~dart11~ ~halb01~ ~halb02~ ~halb07~ ~hamm02~ ~hamm08~ ~helm01~ ~helm03~
+  ~helm04~ ~helm08~ ~helm09~ ~helm10~ ~helm11~ ~helm12~ ~helm13~ ~helm14~ ~helm18~ ~helm20~ ~leat01~ ~leat04~
+  ~leat08~ ~leat10~ ~leat11~ ~leat12~ ~leat15~ ~mihp1~ ~misc84~ ~misc88~ ~misc89_~ ~monhp1~ ~nebelt01~ ~ohblun51~
+  ~ohdart50~ ~ohshld50~ ~ohsw1h51~ ~ohsw1h53~ ~ohsw1h55~ ~plat01~ ~plat04~ ~plat05~ ~plat06_~ ~plat14~ ~potn03~ ~potn08~
+  ~potn09~ ~potn10~ ~potn11~ ~potn12~ ~potn13~ ~potn14~ ~potn17~ ~potn19~ ~potn20~ ~potn21~ ~potn24~ ~potn25~
+  ~potn26~ ~potn28~ ~potn37~ ~potn39~ ~potn43~ ~potn44~ ~potn45~ ~potn46~ ~potn52~ ~quiver02~ ~rgclc14a~ ~rgclc15a~
+  ~rgclc16a~ ~rgclc17a~ ~rgclc17b~ ~ring05~ ~ring21~ ~ring36~ ~ring40~ ~rsboot~ ~rsbrac~ ~scrl75~ ~scrl82~ ~scrl84~
+  ~shld01a~ ~shld02a~ ~shld02p~ ~shld03a~ ~shld03p~ ~shld04a~ ~shld08~ ~shld08a~ ~shld08p~ ~shld11~ ~shld13~ ~shld13a~
+  ~shld17~ ~shld17a~ ~shld30a~ ~slng01~ ~slng02~ ~slng04~ ~slng10~ ~sper04~ ~sper05~ ~staf01~ ~staf02~ ~staf06~
+  ~staf07~ ~staf18~ ~stafn1~ ~sw1h01~ ~sw1h04~ ~sw1h05~ ~sw1h07~ ~sw1h20~ ~sw1h22~ ~sw1h41~ ~sw1h42~ ~sw1h48~
+  ~sw1h55~ ~sw2h01~ ~sw2h02~ ~sw2h07a~ ~sw2h11~ ~sw2hd1~ ~wa2amu~ ~wand02~ ~wand03~ ~wand10~ ~wand12_~ ~xbow01~
+  ~xbow04~ ~xbow06~ ~xbow07~ ~xbow09~
+END
+LAUNCH_ACTION_MACRO ~uv_ler_itens~
+
+// Ajantis
+ACTION_FOR_EACH uv_c IN ~ajanti~ ~ajanti4~ ~ajanti6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdarow03 bdmisc35 belt01 bow17 brac05 helm10 plat01 shld02p sw1h42 sw2h11 ~ ocupa = ~ 0 1 2 3 7 8 9 10 11 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 89 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 93 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 104 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 2 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~helm10~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~plat01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld02p~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~sw1h42~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~sw2h11~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON3~ item = ~bow17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bdarow03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bdarow03~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Alora
+ACTION_FOR_EACH uv_c IN ~alora~ ~alora6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ arow05 bdmisc35 belt01 bow18 brac05 dagg15 leat04 ~ ocupa = ~ 1 2 3 7 8 9 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 105 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 114 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~dagg15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~dagg15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~bow18~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~arow05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~arow05~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Baeloth
+ACTION_FOR_EACH uv_c IN ~baeloth~ ~baelot7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdbelt01 bdmisc35 brac15 clck02 clck17 helm18 ohdart50 potn10 potn19 potn25 rgclc17b ring40 shld08p staf06 ~ ocupa = ~ 0 1 2 3 4 7 8 9 10 17 18 19 20 21 ~ END
+    LPF uv_saber INT_VAR qual = 102 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 106 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~helm18~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~rgclc17b~ reserva = ~clck17~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld08p~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~LRING~ item = ~ring40~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~bdbelt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~staf06~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~WEAPON2~ item = ~ohdart50~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~CLOAK~ item = ~clck02~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn25~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn19~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn10~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~INV1~ item = ~ohdart50~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Branwen
+ACTION_FOR_EACH uv_c IN ~branwe~ ~branwe5~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdmisc35 belt01 brac05 bull03 bull08 hamm08 helm01 plat01 potn08 potn17 shld30a slng04 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 18 19 ~ END
+    LPF uv_saber INT_VAR qual = 97 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~HELMET~ item = ~helm01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~ARMOR~ item = ~plat01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~SHIELD~ item = ~shld30a~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~WEAPON1~ item = ~hamm08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~WEAPON2~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn17~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Coran
+ACTION_FOR_EACH uv_c IN ~coran~ ~coran5~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ arow08 bdhelm03 bdmisc35 belt01 bow17 brac05 leat04 sw1h41 ~ ocupa = ~ 0 1 3 7 8 9 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 90 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 104 pontos = 3 END
+    LPF uv_saber INT_VAR qual = 113 pontos = 2 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~bow17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~sw1h41~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~arow08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~arow08~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Corwin
+ACTION_FOR_EACH uv_c IN ~corwin7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ arow04 bdmisc35 belt01 brac05 helm13 leat15 potn09 potn17 potn52 sw1h42 ~ ocupa = ~ 0 1 2 3 7 8 10 13 14 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 89 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 104 pontos = 5 END
+    LPF uv_saber INT_VAR qual = 114 pontos = 3 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~helm13~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~sw1h42~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~WEAPON2~ item = ~sw1h42~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~arow04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~arow04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn52~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn09~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Dorn
+ACTION_FOR_EACH uv_c IN ~dorn~ ~dorn2~ ~dorn4~ ~dorn6~ ~dorn7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdhelm04 bdmisc35 belt01 blun13 bolt04 brac05 plat05 potn10 potn19 potn20 sw2h07a xbow07 ~ ocupa = ~ 0 1 2 3 7 8 9 10 11 13 14 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 93 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 103 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 111 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 114 pontos = 3 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~plat05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~blun13~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~xbow07~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~blun13~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON3~ item = ~sw2h07a~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bolt04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bolt04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn19~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn20~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn10~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Dynaheir
+ACTION_FOR_EACH uv_c IN ~dynahe~ ~dynahe2~ ~dynahe4~ ~dynahe6~ ~dynahe7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdmisc35 belt01 brac05 bull03 bull04 clck15 dagg15 helm20 potn17 potn24 potn37 rgclc15a slng04 ~ ocupa = ~ 0 1 3 7 8 9 10 13 14 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~helm20~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~rgclc15a~ reserva = ~clck15~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~dagg15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn37~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn24~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn17~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Edwin
+ACTION_FOR_EACH uv_c IN ~edwin~ ~edwin2~ ~edwin4~ ~edwin6~ ~edwin7_~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ band02 bdbrac14 bdmisc35 belt01 clck17 dagg15 ohdart50 potn19 potn37 potn46 staf07 ~ ocupa = ~ 0 1 2 3 7 8 9 10 18 19 20 21 ~ END
+    LPF uv_saber INT_VAR qual = 106 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~band02~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~clck17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~dagg15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~staf07~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~WEAPON2~ item = ~ohdart50~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn19~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn37~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn46~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~INV1~ item = ~ohdart50~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Eldoth
+ACTION_FOR_EACH uv_c IN ~eldoth~ ~eldoth5~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ arow14 bdmisc35 belt01 bow17 brac05 chan12 ohsw1h55 shld08a ~ ocupa = ~ 1 2 3 7 8 9 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 95 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 104 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~chan12~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld08a~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~ohsw1h55~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~bow17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~arow14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~arow14~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Faldorn
+ACTION_FOR_EACH uv_c IN ~faldor~ ~faldor5~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdhelmj3 bdmisc35 belt01 brac05 dart11 leat10 shld08 sper04 sper05 ~ ocupa = ~ 0 1 2 3 7 8 9 10 11 12 ~ END
+    LPF uv_saber INT_VAR qual = 98 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 106 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelmj3~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat10~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~sper05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~WEAPON2~ item = ~dart11~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~WEAPON3~ item = ~dart11~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 10 STR_VAR lugar = ~WEAPON4~ item = ~sper04~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Garrick
+ACTION_FOR_EACH uv_c IN ~garric~ ~garric2~ ~garric4~ ~garric6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdbrac14 bdhelm11 bdleat03 bdmisc35 bdsw1h13 belt01 bolt05 ohshld50 quiver02 xbow09 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 91 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 103 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm11~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~bdleat03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~ohshld50~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~xbow09~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~bdsw1h13~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~QUIVER1~ item = ~quiver02~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bolt05~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Glint
+ACTION_FOR_EACH uv_c IN ~glint7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdbelt03 bdblun07 bdbrac14 bdhelm03 bdleat07 bdmisc35 bull08 ohshld50 potn10 potn17 potn52 slng04 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 115 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~bdleat07~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~ohshld50~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~bdbelt03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~bdblun07~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn52~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn10~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Imoen
+ACTION_FOR_EACH uv_c IN ~imoen1~ ~imoen2~ ~imoen4~ ~imoen6_~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ arow09 bdbrac14 bdmisc35 bow18 chan12 ohshld50 potn08 potn14 ring05 sw1h55 wand12_ ~ ocupa = ~ 1 2 3 5 8 9 10 13 14 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 94 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 105 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~chan12~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~ohshld50~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 8 STR_VAR lugar = ~RRING~ item = ~ring05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~sw1h55~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~bow18~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~arow09~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~arow09~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~wand12_~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn14~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Jaheira
+ACTION_FOR_EACH uv_c IN ~jaheir~ ~jaheir2~ ~jaheir4~ ~jaheir6~ ~jaheir7_~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdhelmj3 bdmisc35 belt01 brac20 bull03 bull04 ohsw1h55 plat14 slng10 staf18 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 102 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 107 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 111 pontos = 2 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelmj3~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~plat14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~ohsw1h55~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~GLOVES~ item = ~brac20~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~staf18~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~slng10~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull03~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Kagain
+ACTION_FOR_EACH uv_c IN ~kagain~ ~kagain2~ ~kagain4~ ~kagain6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ ax1h11 bdhelm03 bdmisc35 belt01 bolt03 brac05 chan04 shld13a xbow07 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 92 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 103 pontos = 3 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 2 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~chan04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld13a~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~ax1h11~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~xbow07~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bolt03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bolt03~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Khalid
+ACTION_FOR_EACH uv_c IN ~khalid~ ~khalid2~ ~khalid4~ ~khalid6~ ~khalid7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ arow04 bdbrac14 bdmisc35 belt01 bow17 helm09 plat14 potn19 potn21 potn44 shld30a sw1h41 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 90 pontos = 3 END
+    LPF uv_saber INT_VAR qual = 104 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 2 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~helm09~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~plat14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld30a~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~sw1h41~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~bow17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~arow04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~arow04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn19~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn44~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn21~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Kivan
+ACTION_FOR_EACH uv_c IN ~kivan~ ~kivan4~ ~kivan6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ arow10 bdhelm03 bdmisc35 belt01 bow16 brac05 halb07 leat04 ~ ocupa = ~ 0 1 3 7 8 9 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 99 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 104 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 111 pontos = 2 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~halb07~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~bow16~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~arow10~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~arow10~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Minsc
+ACTION_FOR_EACH uv_c IN ~minsc~ ~minsc2~ ~minsc4~ ~minsc6~ ~minsc7_~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ arow08 bdbrac14 bdhelmj3 bdmisc35 belt01 blun15 bow16 leat15 potn26 potn45 sw2h11 ~ ocupa = ~ 0 1 2 3 7 8 9 10 11 13 14 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 93 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 104 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 111 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 114 pontos = 3 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelmj3~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~blun15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~sw2h11~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~blun15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON3~ item = ~bow16~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~arow08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~arow08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn45~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn26~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// M'Khiin
+ACTION_FOR_EACH uv_c IN ~bdmkhi7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ arow04 arow08 bow18 ~ ocupa = ~ 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 92 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 102 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 105 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~WEAPON2~ item = ~bow18~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~arow04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~arow08~ reserva = ~~ END
+  BUT_ONLY
+END
+
+// Montaron
+ACTION_FOR_EACH uv_c IN ~montar~ ~montar2~ ~montar4~ ~montar6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdhelm03 bdmisc35 bdsw1h13 belt01 brac05 bull08 leat04 potn08 potn14 shld02a slng04 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 18 19 ~ END
+    LPF uv_saber INT_VAR qual = 91 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 107 pontos = 2 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld02a~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~bdsw1h13~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn08~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Neera
+ACTION_FOR_EACH uv_c IN ~neera~ ~neera2~ ~neera4~ ~neera6~ ~neera7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdbrac14 bdmisc35 belt01 bull04 clck16 dagg15 potn20 potn37 potn44 rgclc16a slng04 staf18 ~ ocupa = ~ 1 2 3 7 8 9 10 13 14 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~rgclc16a~ reserva = ~clck16~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~dagg15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~staf18~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn20~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn37~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn44~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Quayle
+ACTION_FOR_EACH uv_c IN ~quayle_~ ~quayle4~ ~quayle6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdhelm03 bdmisc35 belt01 brac05 bull08 clck13 ohblun51 shld03p slng04 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 115 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~clck13~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld03p~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~ohblun51~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull08~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Rasaad
+ACTION_FOR_EACH uv_c IN ~rasaad~ ~rasaad2~ ~rasaad4~ ~rasaad6~ ~rasaad7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdhelm15 belt06 bull04 clck01 ohsw1h51 potn17 potn24 potn52 ring36 rsboot rsbrac slng04 sw1h55 wa2amu ~ ocupa = ~ 0 3 4 6 7 8 10 11 12 13 14 17 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 94 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 95 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~HELMET~ item = ~bdhelm15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~rsbrac~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~LRING~ item = ~ring36~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~AMULET~ item = ~wa2amu~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt06~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~rsboot~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~sw1h55~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON3~ item = ~ohsw1h51~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON4~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~CLOAK~ item = ~clck01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn52~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn24~ reserva = ~~ END
+  BUT_ONLY
+END
+
+// Safana
+ACTION_FOR_EACH uv_c IN ~safana~ ~safana4~ ~safana6~ ~safana7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdmisc35 belt01 brac05 dart03 leat12 ohdart50 ohsw1h53 potn13 potn20 potn37 ~ ocupa = ~ 1 3 7 8 9 10 18 19 20 21 ~ END
+    LPF uv_saber INT_VAR qual = 95 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 106 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 113 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat12~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~ohsw1h53~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~WEAPON2~ item = ~dart03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn13~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn20~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn37~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~INV1~ item = ~ohdart50~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Shar-Teel
+ACTION_FOR_EACH uv_c IN ~sharte~ ~sharte4~ ~sharte6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdmisc35 belt01 brac05 dagg15 dagg16 helm01 plat04 sw1h42 ~ ocupa = ~ 0 1 2 3 7 8 9 10 11 ~ END
+    LPF uv_saber INT_VAR qual = 89 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 96 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 114 pontos = 3 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~helm01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~plat04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~dagg15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~sw1h42~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~WEAPON2~ item = ~dagg16~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~WEAPON3~ item = ~dagg16~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Skie
+ACTION_FOR_EACH uv_c IN ~skie~ ~skie6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdbrac14 bdmisc35 bdsw1h13 belt01 bolt04 leat08 potn08 shld17 xbow06 ~ ocupa = ~ 1 2 3 7 8 9 10 13 14 18 ~ END
+    LPF uv_saber INT_VAR qual = 91 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 103 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~xbow06~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~bdsw1h13~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bolt04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bolt04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn08~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Tiax
+ACTION_FOR_EACH uv_c IN ~tiax~ ~tiax4~ ~tiax6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdhelm03 bdmisc35 belt01 brac05 bull09 leat04 shld11 slng04 staf18 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 ~ END
+    LPF uv_saber INT_VAR qual = 102 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm03~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~leat04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~shld11~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~staf18~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull09~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull09~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Viconia
+ACTION_FOR_EACH uv_c IN ~viconi~ ~viconi4~ ~viconi6_~ ~viconi7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdbrac14 bdmisc35 bdplat04 bdshld04 belt01 blun21 bull08 helm08 potn17 potn21 potn43 slng04 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 101 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 107 pontos = 1 END
+    LPF uv_saber INT_VAR qual = 112 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~helm08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~bdplat04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~bdshld04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~blun21~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn21~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn43~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Voghiln
+ACTION_FOR_EACH uv_c IN ~voghil7~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ ax1h05 ax1h17 bdbrac14 bdhelm17 chan12 hamm08 potn08 potn37 potn45 ~ ocupa = ~ 0 1 2 3 9 10 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 92 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 97 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 114 pontos = 3 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~bdhelm17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~chan12~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~ax1h17~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~bdbrac14~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~hamm08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~ax1h05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~potn45~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~potn37~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Xan
+ACTION_FOR_EACH uv_c IN ~xan_~ ~xan4~ ~xan6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ band02 bddagg04 bdmisc35 belt01 brac05 clck14 dagg15 rgclc14a ~ ocupa = ~ 0 1 3 7 8 9 10 11 ~ END
+    LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~band02~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~rgclc14a~ reserva = ~clck14~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~WEAPON1~ item = ~dagg15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 40 STR_VAR lugar = ~WEAPON2~ item = ~bddagg04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 40 STR_VAR lugar = ~WEAPON3~ item = ~bddagg04~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Xzar
+ACTION_FOR_EACH uv_c IN ~xzar_~ ~xzar2~ ~xzar4~ ~xzar6~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdmisc35 belt01 brac05 clck17 dagg15 dagg16 potn08 rgclc17a scrl82 scrl84 ~ ocupa = ~ 1 2 3 7 8 9 10 18 19 20 ~ END
+    LPF uv_saber INT_VAR qual = 96 pontos = 1 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~rgclc17a~ reserva = ~clck17~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~dagg15~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~WEAPON1~ item = ~dagg16~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~WEAPON2~ item = ~dagg16~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM1~ item = ~potn08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM2~ item = ~scrl82~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 6 STR_VAR lugar = ~QITEM3~ item = ~scrl84~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END
+
+// Yeslick
+ACTION_FOR_EACH uv_c IN ~yeslic~ ~yeslic5~ BEGIN
+  COPY_EXISTING ~%uv_c%.cre~ ~override~
+    LPF uv_despir STR_VAR lista = ~ bdmisc35 belt01 brac05 bull09 hamm08 helm01 plat01 shld13 slng04 ~ ocupa = ~ 0 1 2 3 7 8 9 10 13 14 21 ~ END
+    LPF uv_saber INT_VAR qual = 97 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 107 pontos = 2 END
+    LPF uv_saber INT_VAR qual = 114 pontos = 3 END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~HELMET~ item = ~helm01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~ARMOR~ item = ~plat01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~SHIELD~ item = ~hamm08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~GLOVES~ item = ~brac05~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BELT~ item = ~belt01~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~BOOTS~ item = ~bdmisc35~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON1~ item = ~hamm08~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~WEAPON2~ item = ~slng04~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER1~ item = ~bull09~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 80 STR_VAR lugar = ~QUIVER2~ item = ~bull09~ reserva = ~~ END
+    LPF uv_vestir INT_VAR qtd = 0 STR_VAR lugar = ~INV1~ item = ~shld13~ reserva = ~~ END
+    LPF uv_empunhar END
+  BUT_ONLY
+END

@@ -1,0 +1,1897 @@
+// textos_certos.tph - P154: o texto dos feitiços diz o que o arquivo faz. GERADO por textos_certos.py; não editar à mão.
+
+DEFINE_PATCH_FUNCTION uv_troca STR_VAR txt = ~~ de = ~~ para = ~~ feito = ~~ RET txt BEGIN
+  TEXT_SPRINT velho ~%txt%~
+  INNER_PATCH_SAVE txt ~%velho%~ BEGIN
+    REPLACE_TEXTUALLY CASE_SENSITIVE EVALUATE_REGEXP ~%de%~ ~%para%~
+  END
+  achou = 0 - 1
+  INNER_PATCH ~%txt%~ BEGIN
+    achou = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%feito%~)
+  END
+  PATCH_IF achou < 0 BEGIN
+    PATCH_WARN ~textos_certos: %SOURCE_FILE% sem a linha esperada para "%feito%"; ficou como estava~
+  END
+END
+
+DEFINE_PATCH_FUNCTION uv_junta STR_VAR txt = ~~ mais = ~~ RET txt BEGIN
+  achou = 0 - 1
+  INNER_PATCH_SAVE limpo ~%txt%~ BEGIN
+    achou = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%mais%~)
+    fim = BUFFER_LENGTH
+    segue = fim > 0
+    WHILE segue BEGIN
+      READ_BYTE (fim - 1) letra
+      PATCH_IF letra = 32 || letra = 10 || letra = 13 || letra = 9 BEGIN
+        fim -= 1
+        DELETE_BYTES fim 1
+        segue = fim > 0
+      END ELSE BEGIN
+        segue = 0
+      END
+    END
+  END
+  PATCH_IF achou < 0 BEGIN
+    TEXT_SPRINT txt ~%limpo%
+
+%mais%~
+  END
+END
+
+// Horror: alcance, duração (texto próprio: o outro feitiço da mesma linha está certo)
+ACTION_FOR_EACH f IN ~spin105~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*12 metros[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Duração[ 	]*:\)[ 	]*1 turno[ 	]*$~ para = ~\1 3 rodadas~ feito = ~Duração: 3 rodadas~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+        PATCH_IF mudou BEGIN SAY_EVALUATED 0x50 ~%txt%~ END
+      BUT_ONLY
+  END
+END
+
+// Símbolo, Morte: alcance (texto próprio: o outro feitiço da mesma linha está certo)
+ACTION_FOR_EACH f IN ~spwi897~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*30 metros[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+        PATCH_IF mudou BEGIN SAY_EVALUATED 0x50 ~%txt%~ END
+      BUT_ONLY
+  END
+END
+
+// Abrir: alcance
+ACTION_FOR_EACH f IN ~spwi207~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Aceleração em Massa: alcance
+ACTION_FOR_EACH f IN ~spwi635~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Visão do lançador[ 	]*$~ para = ~\1 5 metros~ feito = ~Alcance: 5 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Arma Encantada: alcance
+ACTION_FOR_EACH f IN ~spwi417~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*0[ 	]*$~ para = ~\1 Toque~ feito = ~Alcance: Toque~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Armadilha da Caveira: alcance
+ACTION_FOR_EACH f IN ~spwi313~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*18 metros[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Cacodemônio: alcance
+ACTION_FOR_EACH f IN ~spwi707~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*0[ 	]*$~ para = ~\1 11 metros~ feito = ~Alcance: 11 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Cegueira: alcance
+ACTION_FOR_EACH f IN ~spdm101~ ~spwi106~ ~uvw106~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*12 metros[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Chamar Serpe: alcance
+ACTION_FOR_EACH f IN ~spwi619~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*36 metros[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Chicote de Proteções de Khelben: alcance
+ACTION_FOR_EACH f IN ~spwi705~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*9 metros[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Chuva de Meteoros: alcance
+ACTION_FOR_EACH f IN ~spwi911~ ~uvw911~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*82 metros[ 	]*$~ para = ~\1 15 metros~ feito = ~Alcance: 15 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Cometa: alcance
+ACTION_FOR_EACH f IN ~spwi925~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*80 metros[ 	]*$~ para = ~\1 15 metros~ feito = ~Alcance: 15 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Conhecer Alinhamento: alcance
+ACTION_FOR_EACH f IN ~sppr209~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*9 metros[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Conjurar Animais: alcance
+ACTION_FOR_EACH f IN ~sppr604~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*55 metros[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Conjurar Elemental da Terra Menor: alcance
+ACTION_FOR_EACH f IN ~spwi521~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Conjurar Elemental da Água Menor: alcance
+ACTION_FOR_EACH f IN ~spwi526~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Conjurar Elemental do Ar Menor: alcance
+ACTION_FOR_EACH f IN ~spwi520~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Conjurar Elemental do Fogo Menor: alcance
+ACTION_FOR_EACH f IN ~spwi516~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Contingência: alcance
+ACTION_FOR_EACH f IN ~spwi617~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 0~ feito = ~Alcance: 0~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Contágio: alcance
+ACTION_FOR_EACH f IN ~spwi409~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*27,5 metros[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Convocar Sombra: alcance
+ACTION_FOR_EACH f IN ~spwi525~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Destruição Rastejante: alcance, quem pega
+ACTION_FOR_EACH f IN ~sppr717~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*73 metros[ 	]*$~ para = ~\1 49 metros~ feito = ~Alcance: 49 metros~ RET txt END
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os inimigos do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Deterioração Dolorosa: alcance
+ACTION_FOR_EACH f IN ~sppr610~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*9 metros[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Drenagem Menor de Larloch: alcance
+ACTION_FOR_EACH f IN ~spin104~ ~spwi119~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*9 metros[ 	]*$~ para = ~\1 27 metros~ feito = ~Alcance: 27 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Encantamento Terrível: alcance
+ACTION_FOR_EACH f IN ~spwi316~ ~uvw316~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*18 metros[ 	]*$~ para = ~\1 11 metros~ feito = ~Alcance: 11 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Escudo dos Arcontes: alcance
+ACTION_FOR_EACH f IN ~sppr701~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Toque[ 	]*$~ para = ~\1 0~ feito = ~Alcance: 0~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Espelho Físico: alcance
+ACTION_FOR_EACH f IN ~sppr525~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*27,5 metros[ 	]*$~ para = ~\1 0~ feito = ~Alcance: 0~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Espreitador Invisível: alcance
+ACTION_FOR_EACH f IN ~spwi601~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*36,5 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Fagulhas da Lua: alcance
+ACTION_FOR_EACH f IN ~sppr260~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*6 metros[ 	]*$~ para = ~\1 4 metros~ feito = ~Alcance: 4 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Deva: alcance
+ACTION_FOR_EACH f IN ~spcl923~ ~sppr726~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*40m[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Deva Caído: alcance
+ACTION_FOR_EACH f IN ~spcl935~ ~sppr727~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*40m[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Djinn: alcance
+ACTION_FOR_EACH f IN ~spwi718~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*36 metros[ 	]*$~ para = ~\1 8 metros~ feito = ~Alcance: 8 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Efreet: alcance
+ACTION_FOR_EACH f IN ~spwi717~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*36 metros[ 	]*$~ para = ~\1 8 metros~ feito = ~Alcance: 8 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Hakeashar: alcance
+ACTION_FOR_EACH f IN ~spwi719~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*36,5 metros[ 	]*$~ para = ~\1 8 metros~ feito = ~Alcance: 8 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Insetos: alcance
+ACTION_FOR_EACH f IN ~sppr319~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*30 m[ 	]*$~ para = ~\1 18 metros~ feito = ~Alcance: 18 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Planetariano: alcance
+ACTION_FOR_EACH f IN ~spwi923~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*40 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Planetariano Sombrio: alcance
+ACTION_FOR_EACH f IN ~spwi924~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*40 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Vermes: alcance
+ACTION_FOR_EACH f IN ~spwi623~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*36,5 metros[ 	]*$~ para = ~\1 8 metros~ feito = ~Alcance: 8 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocar Ínfero: alcance
+ACTION_FOR_EACH f IN ~spwi807~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*0[ 	]*$~ para = ~\1 11 metros~ feito = ~Alcance: 11 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocação de Elementais Maior: alcance
+ACTION_FOR_EACH f IN ~sppr724~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*9 metros[ 	]*$~ para = ~\1 11 metros~ feito = ~Alcance: 11 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocação de Monstro IV: alcance
+ACTION_FOR_EACH f IN ~spwi610~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*7 metros[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocação de Monstro V: alcance
+ACTION_FOR_EACH f IN ~spwi724~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*7 metros[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocação de Monstro VI: alcance
+ACTION_FOR_EACH f IN ~spwi819~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*7 metros[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invocação de Monstro VII: alcance
+ACTION_FOR_EACH f IN ~spwi901~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*7 metros[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Jato de Cores: alcance
+ACTION_FOR_EACH f IN ~spwi105~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*15 metros[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Levantar Vários Mortos: alcance
+ACTION_FOR_EACH f IN ~sppr729~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*9 metros[ 	]*$~ para = ~\1 0~ feito = ~Alcance: 0~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Louvação: alcance, área
+ACTION_FOR_EACH f IN ~sppr203~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 0~ feito = ~Alcance: 0~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Raio de 18 metros[ 	]*$~ para = ~\1 Raio de 9 metros~ feito = ~Área de Efeito: Raio de 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Lâmina de Força de Mordenkainen: alcance
+ACTION_FOR_EACH f IN ~spwi725~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance Visual do Lançador[ 	]*$~ para = ~\1 0~ feito = ~Alcance: 0~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Monstros Semi-Sombras: alcance
+ACTION_FOR_EACH f IN ~spwi527~ ~uvw527~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Monstros das Sombras: alcance
+ACTION_FOR_EACH f IN ~spwi432~ ~uvw432~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Alcance visual do lançador[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Nuvem Fedorenta: alcance
+ACTION_FOR_EACH f IN ~spwi213~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*27 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Névoa da Morte: alcance
+ACTION_FOR_EACH f IN ~spwi614~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*9 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Ordem: alcance
+ACTION_FOR_EACH f IN ~sppr102~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*27 metros[ 	]*$~ para = ~\1 11 metros~ feito = ~Alcance: 11 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Palavra de Poder: Dormir: alcance
+ACTION_FOR_EACH f IN ~spwi220~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*27,5 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Portão: alcance
+ACTION_FOR_EACH f IN ~sppr703~ ~spwi905~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*0[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Praga de Insetos: alcance
+ACTION_FOR_EACH f IN ~sppr517~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*120 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Prole de Aranhas: alcance, duração
+ACTION_FOR_EACH f IN ~spwi423~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*36,5 metros[ 	]*$~ para = ~\1 8 metros~ feito = ~Alcance: 8 metros~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Duração[ 	]*:\)[ 	]*6 rodadas \+ 1 rodada/nível[ 	]*$~ para = ~\1 6 rodadas + 1 rodada/nível (máximo de 24 rodadas)~ feito = ~Duração: 6 rodadas + 1 rodada/nível (máximo de 24 rodadas)~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Proteção contra o Mal, Raio de 3 m: alcance, quem pega
+ACTION_FOR_EACH f IN ~sppr408~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Toque[ 	]*$~ para = ~\1 0~ feito = ~Alcance: 0~ RET txt END
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os aliados do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Proteção contra o Plano Negativo: alcance
+ACTION_FOR_EACH f IN ~sppr413~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Toque[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Pó Brilhante: alcance
+ACTION_FOR_EACH f IN ~ohpmys4~ ~spwi224~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*9 metros[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Raio: alcance
+ACTION_FOR_EACH f IN ~spcl722~ ~spdr301~ ~spwi308~ ~uvw308~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*21 metros[ 	]*$~ para = ~\1 30 metros~ feito = ~Alcance: 30 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Raio de Sol: alcance, quem pega
+ACTION_FOR_EACH f IN ~sppr707~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*7 metros[ 	]*$~ para = ~\1 0~ feito = ~Alcance: 0~ RET txt END
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os inimigos do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Ressurreição: alcance
+ACTION_FOR_EACH f IN ~sppr712~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*Toque[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Serviçal Aéreo: alcance
+ACTION_FOR_EACH f IN ~sppr601~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*13,5 metros[ 	]*$~ para = ~\1 6 metros~ feito = ~Alcance: 6 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Seta da Glória: alcance
+ACTION_FOR_EACH f IN ~sppr612~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*18 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Surdez: alcance
+ACTION_FOR_EACH f IN ~spwi223~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*55 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Símbolo, Atordoar: alcance
+ACTION_FOR_EACH f IN ~sppr718~ ~spwi816~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*30 metros[ 	]*$~ para = ~\1 21 metros~ feito = ~Alcance: 21 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Símbolo, Medo: alcance
+ACTION_FOR_EACH f IN ~spwi811~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*27 metros[ 	]*$~ para = ~\1 21 metros~ feito = ~Alcance: 21 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Símbolo, Medo: alcance
+ACTION_FOR_EACH f IN ~sppr706~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*27 metros[ 	]*$~ para = ~\1 9 metros~ feito = ~Alcance: 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Símbolo, Morte: alcance
+ACTION_FOR_EACH f IN ~sppr719~ ~spwi817~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*30 metros[ 	]*$~ para = ~\1 21 metros~ feito = ~Alcance: 21 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Tempestade da Vingança: alcance
+ACTION_FOR_EACH f IN ~sppr722~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*80 metros[ 	]*$~ para = ~\1 15 metros~ feito = ~Alcance: 15 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Tempestade de Fogo: alcance
+ACTION_FOR_EACH f IN ~sppr705~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*36 metros[ 	]*$~ para = ~\1 24 metros~ feito = ~Alcance: 24 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Terremoto: alcance
+ACTION_FOR_EACH f IN ~sppr720~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*110 metros[ 	]*$~ para = ~\1 12 metros~ feito = ~Alcance: 12 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Veneno: alcance
+ACTION_FOR_EACH f IN ~sppr411~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Alcance[ 	]*:\)[ 	]*4,5 metros[ 	]*$~ para = ~\1 3 metros~ feito = ~Alcance: 3 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Conhecer Alinhamento: duração
+ACTION_FOR_EACH f IN ~spwi208~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Duração[ 	]*:\)[ 	]*Instantânea[ 	]*$~ para = ~\1 5 rodadas~ feito = ~Duração: 5 rodadas~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Crescimento de Espinhos: duração
+ACTION_FOR_EACH f IN ~sppr324~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Duração[ 	]*:\)[ 	]*1 turno[ 	]*$~ para = ~\1 13 rodadas~ feito = ~Duração: 13 rodadas~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Escudo do Caos Melhorado: duração
+ACTION_FOR_EACH f IN ~spwi723~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Duração[ 	]*:\)[ 	]*2 turnos[ 	]*$~ para = ~\1 10 turnos~ feito = ~Duração: 10 turnos~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Parede de Luz Lunar: duração
+ACTION_FOR_EACH f IN ~ohselu3~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Duração[ 	]*:\)[ 	]*5 rodadas[ 	]*$~ para = ~\1 1 turno~ feito = ~Duração: 1 turno~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Proteção contra Raios: duração
+ACTION_FOR_EACH f IN ~sppr407~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Duração[ 	]*:\)[ 	]*5 rodadas/nível[ 	]*$~ para = ~\1 5 rodadas/nível (máximo de 9 turnos)~ feito = ~Duração: 5 rodadas/nível (máximo de 9 turnos)~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Privilégio dos Espíritos: tempo na explicação
+ACTION_FOR_EACH f IN ~spcl941~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~da morte por 10 turnos~ para = ~da morte por 5 turnos~ feito = ~da morte por 5 turnos~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Achar Armadilhas: área
+ACTION_FOR_EACH f IN ~ohoord2~ ~sppr205~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*O lançador[ 	]*$~ para = ~\1 Raio de 4,5 metros~ feito = ~Área de Efeito: Raio de 4,5 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Cone de Frio: área
+ACTION_FOR_EACH f IN ~spwi503~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Cone de 4 metros com arco de 90 graus[ 	]*$~ para = ~\1 Cone de 5,5 metros com arco de 90 graus~ feito = ~Área de Efeito: Cone de 5,5 metros com arco de 90 graus~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~num cone de 4 metros~ para = ~num cone de 5,5 metros~ feito = ~num cone de 5,5 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Escuridão Raio de 3 Metros: área
+ACTION_FOR_EACH f IN ~spwi228~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Raio de 3 metros[ 	]*$~ para = ~\1 Raio de 4,5 metros~ feito = ~Área de Efeito: Raio de 4,5 metros~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~^Escuridão Raio de 3 Metros~ para = ~Escuridão, Raio de 4,5 metros~ feito = ~Escuridão, Raio de 4,5 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE refnome ~Escuridão, Raio de 4,5 metros~ END
+  END
+END
+
+// Esfera Vitriólica: área
+ACTION_FOR_EACH f IN ~spwi431~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Raio de 2,5 metros[ 	]*$~ para = ~\1 Raio de 1,5 metro~ feito = ~Área de Efeito: Raio de 1,5 metro~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Globo de Invulnerabilidade: área
+ACTION_FOR_EACH f IN ~spwi602~ ~uvw602~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Esfera com raio de 1,5 metro[ 	]*$~ para = ~\1 O lançador~ feito = ~Área de Efeito: O lançador~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Globo de Invulnerabilidade Menor: área
+ACTION_FOR_EACH f IN ~spwi406~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Esfera de raio de 1,5 metros[ 	]*$~ para = ~\1 O lançador~ feito = ~Área de Efeito: O lançador~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Grande Grito: área
+ACTION_FOR_EACH f IN ~spwi806~ ~uvw806~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Cone de 10 metros em um arco de 15 graus[ 	]*$~ para = ~\1 Cone de 5,5 metros em um arco de 15 graus~ feito = ~Área de Efeito: Cone de 5,5 metros em um arco de 15 graus~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~cone de 10 metros~ para = ~cone de 5,5 metros~ feito = ~cone de 5,5 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Grito: área
+ACTION_FOR_EACH f IN ~spwi430~ ~uvw430~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Cone de 10 metros em um arco de 15 graus[ 	]*$~ para = ~\1 Cone de 5,5 metros em um arco de 15 graus~ feito = ~Área de Efeito: Cone de 5,5 metros em um arco de 15 graus~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Jato de Espinhos: área
+ACTION_FOR_EACH f IN ~sppr426~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Cone de 10 metros com arco de 90 graus[ 	]*$~ para = ~\1 Cone de 5,5 metros com arco de 90 graus~ feito = ~Área de Efeito: Cone de 5,5 metros com arco de 90 graus~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~10 metros de cumprimento~ para = ~5,5 metros de comprimento~ feito = ~5,5 metros de comprimento~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Mortalha de Fogo: área
+ACTION_FOR_EACH f IN ~spwi524~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Raio de 3,5m[ 	]*$~ para = ~\1 Raio de 1,8 metro~ feito = ~Área de Efeito: Raio de 1,8 metro~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~raio de 3,5 metros~ para = ~raio de 1,8 metro~ feito = ~raio de 1,8 metro~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Oração: área
+ACTION_FOR_EACH f IN ~sppr316~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Raio de 18m[ 	]*$~ para = ~\1 Raio de 9 metros~ feito = ~Área de Efeito: Raio de 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Palavra de Poder: Cegar: área, quem pega
+ACTION_FOR_EACH f IN ~spwi815~ ~uvw815~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Raio de 2 metros[ 	]*$~ para = ~\1 Raio de 1 metro~ feito = ~Área de Efeito: Raio de 1 metro~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~raio de 2 metros~ para = ~raio de 1 metro~ feito = ~raio de 1 metro~ RET txt END
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os inimigos do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Recitação: área
+ACTION_FOR_EACH f IN ~sppr420~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*Raio de 18 metros[ 	]*$~ para = ~\1 Raio de 9 metros~ feito = ~Área de Efeito: Raio de 9 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Repelir Mortos-vivos: área
+ACTION_FOR_EACH f IN ~sppr515~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*O lançador[ 	]*$~ para = ~\1 Raio de 3 metros~ feito = ~Área de Efeito: Raio de 3 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Repulsão: área
+ACTION_FOR_EACH f IN ~spwm101d~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Área de Efeito[ 	]*:\)[ 	]*O lançador[ 	]*$~ para = ~\1 Raio de 3 metros~ feito = ~Área de Efeito: Raio de 3 metros~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Aura de Desespero: quem pega
+ACTION_FOR_EACH f IN ~spcl103~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os inimigos do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Confusão: quem pega
+ACTION_FOR_EACH f IN ~sppr709~ ~spwi401~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os inimigos do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Dissipar Invisibilidade: quem pega
+ACTION_FOR_EACH f IN ~sppr309~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os inimigos do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Invisibilidade, Raio de 3 m: quem pega
+ACTION_FOR_EACH f IN ~ohmask4~ ~spwi307~ ~uvw307~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os aliados do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Lamento da Banshee: quem pega
+ACTION_FOR_EACH f IN ~spin681~ ~spwi913~ ~uvw913~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os inimigos do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Maldição: quem pega
+ACTION_FOR_EACH f IN ~sppr112~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os inimigos do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Murchamento Horrendo de Abi-Dalzim: quem pega
+ACTION_FOR_EACH f IN ~spwi812~ ~uvw812~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~Só atinge os inimigos do lançador.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Campo de Teletransporte: teste
+ACTION_FOR_EACH f IN ~spwi421~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Jogada de Salvamento[ 	]*:\)[ 	]*Anula[ 	]*$~ para = ~\1 Nenhuma~ feito = ~Jogada de Salvamento: Nenhuma~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~As vítimas recebem uma jogada de Salvamento contra Feitiço para evitar o efeito\.~ para = ~Não há jogada de Salvamento.~ feito = ~Não há jogada de Salvamento.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Causar Ferimentos Críticos: teste
+ACTION_FOR_EACH f IN ~sppr524~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Jogada de Salvamento[ 	]*:\)[ 	]*Nenhuma[ 	]*$~ para = ~\1 1/2~ feito = ~Jogada de Salvamento: 1/2~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Centelhas Lunares: teste
+ACTION_FOR_EACH f IN ~ohselu1~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~As criaturas que sofrem esse dano têm que enfrentar um desvio de meio do dano causado pelas esferas luminosas\.~ para = ~Quem passa numa jogada de Salvamento contra Feitiço sofre só metade do dano.~ feito = ~Quem passa numa jogada de Salvamento contra Feitiço sofre só metade do dano.~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~Moonshine: Este ato~ para = ~Este ato~ feito = ~Este ato~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Dardos de Osso: teste
+ACTION_FOR_EACH f IN ~spwi627~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Jogada de Salvamento[ 	]*:\)[ 	]*Nenhuma[ 	]*$~ para = ~\1 Especial~ feito = ~Jogada de Salvamento: Especial~ RET txt END
+        LPF uv_troca STR_VAR txt de = ~reduzida em 3 pontos~ para = ~reduzida em 2 a 5 pontos~ feito = ~reduzida em 2 a 5 pontos~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Lâmina Negra do Desastre: teste
+ACTION_FOR_EACH f IN ~spwi915~ ~uvw915~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Jogada de Salvamento[ 	]*:\)[ 	]*Nenhuma[ 	]*$~ para = ~\1 Especial~ feito = ~Jogada de Salvamento: Especial~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Nuvem Assassina: teste
+ACTION_FOR_EACH f IN ~spwi502~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Jogada de Salvamento[ 	]*:\)[ 	]*Nenhuma[ 	]*$~ para = ~\1 Especial~ feito = ~Jogada de Salvamento: Especial~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Rebento de Nuvens: teste
+ACTION_FOR_EACH f IN ~sppr325~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Jogada de Salvamento[ 	]*:\)[ 	]*Nenhuma[ 	]*$~ para = ~\1 Especial~ feito = ~Jogada de Salvamento: Especial~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Remover Magia: teste
+ACTION_FOR_EACH f IN ~ohpmys5~ ~spwi302~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_troca STR_VAR txt de = ~^\([ 	]*Jogada de Salvamento[ 	]*:\)[ 	]*Anula[ 	]*$~ para = ~\1 Nenhuma~ feito = ~Jogada de Salvamento: Nenhuma~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Graxa: ajuste do teste
+ACTION_FOR_EACH f IN ~spwi101~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~A jogada de Salvamento tem bônus de +2.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Lâmina Fantasma: dano e cura
+ACTION_FOR_EACH f IN ~spwi518~ ~uvw518~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~Cada golpe causa 1d10+3 pontos de dano.~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// Mudança de Forma: Lobisomem Maior: estado
+ACTION_FOR_EACH f IN ~spcl644~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+        READ_LONG 0x08 refnome
+        READ_LONG 0x50 ref
+        READ_STRREF 0x50 txt
+        TEXT_SPRINT antes ~%txt%~
+        LPF uv_junta STR_VAR txt mais = ~- Regeneração: 1 ponto de vida a cada 2 segundos~ RET txt END
+        mudou = NOT (~%txt%~ STRING_COMPARE ~%antes%~ = 0)
+      BUT_ONLY
+    ACTION_IF mudou BEGIN STRING_SET_EVALUATE ref ~%txt%~ END
+  END
+END
+
+// ---- pergaminhos com texto de outra versão: passam a usar o do feitiço que lançam ----
+ACTION_IF FILE_EXISTS_IN_GAME ~scrl8i.itm~ && FILE_EXISTS_IN_GAME ~spwi707.spl~ BEGIN
+  COPY_EXISTING ~spwi707.spl~ ~override~
+    READ_LONG 0x50 ref
+  BUT_ONLY
+  COPY_EXISTING ~scrl8i.itm~ ~override~
+    WRITE_LONG 0x54 ref
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~scrl9b.itm~ && FILE_EXISTS_IN_GAME ~spwi807.spl~ BEGIN
+  COPY_EXISTING ~spwi807.spl~ ~override~
+    READ_LONG 0x50 ref
+  BUT_ONLY
+  COPY_EXISTING ~scrl9b.itm~ ~override~
+    WRITE_LONG 0x54 ref
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~scrl9n.itm~ && FILE_EXISTS_IN_GAME ~spwi905.spl~ BEGIN
+  COPY_EXISTING ~spwi905.spl~ ~override~
+    READ_LONG 0x50 ref
+  BUT_ONLY
+  COPY_EXISTING ~scrl9n.itm~ ~override~
+    WRITE_LONG 0x54 ref
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr203c.itm~ && FILE_EXISTS_IN_GAME ~sppr203.spl~ BEGIN
+  COPY_EXISTING ~sppr203.spl~ ~override~
+    READ_LONG 0x50 ref
+  BUT_ONLY
+  COPY_EXISTING ~sppr203c.itm~ ~override~
+    WRITE_LONG 0x54 ref
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~cdid716.itm~ && FILE_EXISTS_IN_GAME ~sppr716.spl~ BEGIN
+  COPY_EXISTING ~sppr716.spl~ ~override~
+    READ_LONG 0x50 ref
+  BUT_ONLY
+  COPY_EXISTING ~cdid716.itm~ ~override~
+    WRITE_LONG 0x54 ref
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~scrl5h.itm~ && FILE_EXISTS_IN_GAME ~spwi411.spl~ BEGIN
+  COPY_EXISTING ~spwi411.spl~ ~override~
+    READ_LONG 0x50 ref
+  BUT_ONLY
+  COPY_EXISTING ~scrl5h.itm~ ~override~
+    WRITE_LONG 0x54 ref
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr727z.itm~ && FILE_EXISTS_IN_GAME ~sppr706.spl~ BEGIN
+  COPY_EXISTING ~sppr706.spl~ ~override~
+    READ_LONG 0x50 ref
+  BUT_ONLY
+  COPY_EXISTING ~sppr727z.itm~ ~override~
+    WRITE_LONG 0x54 ref
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ubscp402.itm~ && FILE_EXISTS_IN_GAME ~sppr402.spl~ BEGIN
+  COPY_EXISTING ~sppr402.spl~ ~override~
+    READ_LONG 0x50 ref
+  BUT_ONLY
+  COPY_EXISTING ~ubscp402.itm~ ~override~
+    WRITE_LONG 0x54 ref
+  BUT_ONLY
+END
+
+// ---- arquivos que um mod mudou: voltam ao jogo original ----
+
+// Forma de Aparição: 2 rodadas por nível, do 1º ao 20º (estava em 1 turno fixo). Os efeitos ficam os que estão.
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi315.spl~ BEGIN
+  COPY_EXISTING ~spwi315.spl~ ~override~
+    READ_LONG 0x64 hab
+    READ_SHORT 0x68 quantas
+    READ_LONG 0x6a efe
+    READ_SHORT (hab + 0x1e) n
+    READ_SHORT (hab + 0x20) pri
+    PATCH_IF quantas = 1 && efe > hab BEGIN
+      total = (BUFFER_LENGTH - efe) / 0x30
+      FOR (nivel = 2; nivel <= 20; ++nivel) BEGIN
+        fim = BUFFER_LENGTH
+        INSERT_BYTES fim (0x30 * n)
+        FOR (i = 0; i < 0x30 * n; i += 4) BEGIN
+          WRITE_LONG (fim + i) (LONG_AT (efe + 0x30 * pri + i))
+        END
+      END
+      INSERT_BYTES (hab + 0x28) (0x28 * 19)
+      efe += 0x28 * 19
+      WRITE_LONG 0x6a efe
+      WRITE_SHORT 0x68 20
+      FOR (nivel = 2; nivel <= 20; ++nivel) BEGIN
+        este = hab + 0x28 * (nivel - 1)
+        FOR (i = 0; i < 0x28; i += 4) BEGIN
+          WRITE_LONG (este + i) (LONG_AT (hab + i))
+        END
+        WRITE_SHORT (este + 0x10) nivel
+        WRITE_SHORT (este + 0x20) (total + n * (nivel - 2))
+      END
+      FOR (nivel = 1; nivel <= 20; ++nivel) BEGIN
+        READ_SHORT (hab + 0x28 * (nivel - 1) + 0x20) pri
+        FOR (i = pri; i < pri + n; ++i) BEGIN
+          PATCH_IF LONG_AT (efe + 0x30 * i + 0x0e) = 60 BEGIN
+            WRITE_LONG (efe + 0x30 * i + 0x0e) (12 * nivel)
+          END
+        END
+      END
+    END
+  BUT_ONLY
+END
+
+// duração trocada só onde o valor é o errado
+ACTION_FOR_EACH caso IN ~spwi916 180 300~ ~sppr313 8 6~ BEGIN
+  OUTER_PATCH_SAVE f ~%caso%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+  OUTER_PATCH_SAVE de ~%caso%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]* \([0-9]*\) .*~ ~\1~ END
+  OUTER_PATCH_SAVE para ~%caso%~ BEGIN REPLACE_TEXTUALLY ~^.* ~ ~~ END
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f%.spl~ BEGIN
+    COPY_EXISTING ~%f%.spl~ ~override~
+      READ_LONG 0x6a efe
+      FOR (e = efe; e + 0x30 <= SOURCE_SIZE; e += 0x30) BEGIN
+        PATCH_IF LONG_AT (e + 0x0e) = de BEGIN
+          WRITE_LONG (e + 0x0e) para
+        END
+      END
+    BUT_ONLY
+  END
+END
+
+// Redemoinho: pega aliados e inimigos, como no Icewind Dale 1
+ACTION_IF FILE_EXISTS_IN_GAME ~whirlw.pro~ BEGIN
+  COPY_EXISTING ~whirlw.pro~ ~override~
+    PATCH_IF SOURCE_SIZE > 0x203 BEGIN
+      READ_LONG 0x200 marcas
+      WRITE_LONG 0x200 (marcas BAND BNOT 0x40)
+    END
+  BUT_ONLY
+END
+
+// Salamandra de Fogo: 1d8+1, como o texto diz
+ACTION_IF FILE_EXISTS_IN_GAME ~plysala.itm~ BEGIN
+  COPY_EXISTING ~plysala.itm~ ~override~
+    READ_LONG 0x64 golpe
+    PATCH_IF SHORT_AT (golpe + 0x1a) = 0 BEGIN
+      WRITE_SHORT (golpe + 0x1a) 1
+    END
+  BUT_ONLY
+END

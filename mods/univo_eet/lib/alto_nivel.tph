@@ -1,0 +1,28 @@
+// alto_nivel.tph - P96 do EET: poderes de alto nível e formas do druida como no original (a12, 24/12/2026)
+// Conferir depois: python3 alto_nivel.py JOGO (sai 0). Provado por provar_alto_nivel.py. Instalar depois do iwd2_eet e do IWDification;
+// antes ou depois do kits_iwd2.tph e do dominios_iwd2.tph, tanto faz (provado).
+
+// 1. Paladinos do IWD2: o iwd2_eet deu a eles a tabela PA4, que é a do Guarda Negro (Invocar Deva Caído). A do paladino é a Pa0.
+COPY_EXISTING ~luabbr.2da~ ~override~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~^\(PL_ILMATER\|PL_HELM\|PL_MYSTRA\)\([ %TAB%]+\)PA4~ ~\1\2Pa0~
+BUT_ONLY
+
+// 2. Lobo da Neve e Besouro Broca do druida: no IWD1 e na descrição não há Aceleração. O IWDification usa a arma da Metamorfose do mago,
+//    que a tem no original. O druida ganha uma arma própria sem ela; a do mago não muda.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uvf_formas BEGIN
+  ~cdidrbb~, ~cdia480~ => ~uvfbb~
+  ~cdidrww~, ~cdia482~ => ~uvfww~
+END
+ACTION_PHP_EACH uvf_formas AS uvf_x => uvf_nova BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uvf_x_0%.spl~ AND FILE_EXISTS_IN_GAME ~%uvf_x_1%.itm~ BEGIN
+    COPY_EXISTING ~%uvf_x_1%.itm~ ~override/%uvf_nova%.itm~
+      LPF DELETE_EFFECT INT_VAR check_headers = 0 match_opcode = 16 END
+    COPY_EXISTING ~%uvf_x_0%.spl~ ~override~
+      LPF ALTER_EFFECT INT_VAR match_opcode = 111 STR_VAR match_resource = EVAL ~%uvf_x_1%~ resource = EVAL ~%uvf_nova%~ END
+    BUT_ONLY
+    // SPWI630 tira da mão, pelo nome, as armas de metamorfose: passa a conhecer também a nova; e a cópia dela para sacerdote (uvwNNN), se já existir
+    COPY_EXISTING_REGEXP GLOB ~^\(spwi630\|uvw[0-9][0-9][0-9]\)\.spl$~ ~override~
+      LPF CLONE_EFFECT INT_VAR silent = 1 match_opcode = 112 STR_VAR match_resource = EVAL ~%uvf_x_1%~ resource = EVAL ~%uvf_nova%~ END
+    BUT_ONLY
+  END
+END

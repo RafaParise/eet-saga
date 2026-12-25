@@ -1,0 +1,138 @@
+menu
+{
+	name 'CHARGEN_BIO'
+	align center center
+	modal
+	ignoreesc
+	onOpen
+	"
+			generateBioText()
+			createBioEditBackup = createBioEdit
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 223 28 578 37
+		text "LEVEL_UP_TITLE"
+		text style "title"
+		text align center center
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "ui2SemPagina()"
+		bitmap lua "ui2RetratoCg()"
+	}
+	label
+	{
+		area 323 78 678 659
+		mosaic UI2CGTXT
+	}
+	label
+	{
+		area 333 82 461 28
+		text "BIOGRAPHY_TITLE"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	edit
+	{
+		name "createBioEditArea"
+		area 356 150 318 417
+		var createBioEdit
+		scrollbar 'UI2ROLA'
+		text style "edit"
+	}
+	button
+	{
+		area 351 580 324 41
+		bam UI2GRA
+		sequence 0
+		text "CLEAR_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			createBioEdit = ''
+		"
+	}
+	button
+	{
+		area 351 627 324 41
+		bam UI2GRA
+		sequence 1
+		text "REVERT_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			createBioEdit = createBioEditBackup
+		"
+	}
+	text
+	{
+		area 730 196 266 417
+		text lua "chargen.information"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		on return
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+}

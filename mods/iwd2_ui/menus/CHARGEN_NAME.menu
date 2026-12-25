@@ -1,0 +1,85 @@
+menu
+{
+	name 'CHARGEN_NAME'
+	align center center
+	modal
+	ignoreesc
+	onOpen
+	"
+			Infinity_PlaySound('GAM_03')
+			charNameEdit = chargen.name or ''
+			Infinity_FocusTextEdit('charNameEditArea')
+		"
+	onClose
+	"
+			Infinity_PlaySound('GAM_04')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 334 220 356 169
+		mosaic UI2CGNOM
+	}
+	label
+	{
+		area 362 248 298 28
+		text "ENTER_NAME_LABEL"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	edit
+	{
+		name "charNameEditArea"
+		area 367 292 287 25
+		var charNameEdit
+		text style "edit"
+		maxlines 1
+		maxchars 20
+		action
+		"
+			if key_pressed == 13 then
+				return 0
+			end
+			return 1
+		"
+	}
+	button
+	{
+		area 358 328 150 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 514 328 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		on return
+		clickable lua "createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+}

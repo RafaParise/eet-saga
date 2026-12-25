@@ -1,0 +1,144 @@
+menu
+{
+	name 'STORE_DONATE'
+	align center top
+	ignoreEsc
+	onOpen
+	"
+			storeScreen:UpdateDonatePanel()
+			store.donateText = ''
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 553 1 1
+	}
+	label
+	{
+		area 161 0 671 554
+		mosaic UI2LDOAR
+	}
+	label
+	{
+		area 832 0 192 486
+		mosaic UI2LUM
+	}
+	label
+	{
+		area 172 29 304 36
+		text "DONATE_TITLE"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 512 29 305 36
+		text lua "Infinity_FetchString(storeScreen:GetStoreName())"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 886 115 102 26
+		text lua "game:GetPartyGold()"
+		text style "gold"
+		text align center center
+	}
+	label
+	{
+		area 180 106 288 23
+		text "ENTER_DONATION_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 177 495 160 26
+		text lua "getUiString('DONATE_TITLE')"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 179 160 290 249
+		bam UI2PRATO
+		frame lua "getDonationFrame()"
+	}
+	edit
+	{
+		name "storeDonateAmountEditArea"
+		area 365 493 102 31
+		var storeDonateAmountEdit
+		text style "edit"
+		text point 12
+		text align center center
+		maxlines 1
+		action
+		"
+			-- so algarismos
+			if tonumber(letter_pressed) ~= nil or not letter_pressed then
+				return 1
+			else
+				return 0
+			end
+		"
+	}
+	button
+	{
+		area 278 426 45 42
+		bam GUIOSW
+		clickable lua "isStorePlusMinusButtonClickable(reverseButtonPosition)"
+		sequence lua "reverseButtonPosition and 1 or 3"
+		action
+		"
+			storePlusMinusButtonClick(reverseButtonPosition)
+		"
+		actionHold
+		"
+			storePlusMinusButtonClick(reverseButtonPosition)
+		"
+	}
+	button
+	{
+		area 323 426 45 42
+		bam GUIOSW
+		clickable lua "isStorePlusMinusButtonClickable(not reverseButtonPosition)"
+		sequence lua "reverseButtonPosition and 0 or 4"
+		action
+		"
+			storePlusMinusButtonClick(not reverseButtonPosition)
+		"
+		actionHold
+		"
+			storePlusMinusButtonClick(not reverseButtonPosition)
+		"
+	}
+	button
+	{
+		area 849 157 149 32
+		bam UI2BTN
+		sequence 0
+		text "DONATE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "storeScreen:IsDonateButtonClickable()"
+		action
+		"
+			storeScreen:OnDonateButtonClick()
+		"
+	}
+	list
+	{
+		column { width 100 label { area 0 0 266 -1 text lua "store.donateText" text style 'normal' } }
+		area 517 105 300 416
+		rowheight dynamic
+		hidehighlight
+		table "makeTable(1)"
+		scrollbar 'UI2ROLA'
+	}
+}

@@ -1,0 +1,9 @@
+// P61: musicas que o original cita e nunca trouxe. MX1602 toca em AR1602, AR2010 e AR5501; MX2202, em AR5003: ficavam mudas.
+COPY_EXISTING ~songlist.2da~ ~override~
+  PATCH_IF NOT FILE_EXISTS ~music/mx1602.mus~ BEGIN REPLACE_TEXTUALLY CASE_INSENSITIVE ~MX1602\.MUS~ ~MX1600.MUS~ END
+  PATCH_IF NOT FILE_EXISTS ~music/mx2202.mus~ BEGIN REPLACE_TEXTUALLY CASE_INSENSITIVE ~MX2202\.MUS~ ~MX2100.MUS~ END
+BUT_ONLY
+// Caixote da BD5000 (Dragonspear): sorteia RNDWEP04, que nao existe , e saia so com o porrete: passa ao sorteio mais comum dos caixotes de la.
+COPY_EXISTING ~bd5000.are~ ~override~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~RNDWEP04~ ~RNDTRE06~ (8)
+BUT_ONLY

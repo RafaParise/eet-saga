@@ -1,0 +1,373 @@
+# Retratos repetidos (P99)
+
+Gerado por `ferramentas/retratos_unicos.py --doc`; não editar à mão. Base lida: `_leitura-24dez`.
+1859 personagens com nome falam no jogo, com 2857 rostos distintos ao todo. A comparação é pela imagem: acha o desenho
+recolorido, borrado, espelhado ou recortado. Só contam fichas com conversa que o jogo usa: área, começo, tabela, roteiro, conversa ou magia.
+
+| Falta | Quantos |
+|---|---|
+| A. Rosto em personagens de nome diferente | 99 rostos, 249 personagens |
+| B. Rosto de personagem também em genérico | 191 rostos |
+| C. Personagem com mais de um rosto | 24 |
+| D. Pronto com rosto de personagem | 6 de 16 |
+| E. Lista da criação com rosto de personagem | 20 de 371 |
+
+Rostos do pacote PPE que ninguém usa: 23. Personagens de A que precisam de rosto novo: 150 (109 de gente, 41 de criatura). Resolver A e B só com desenho novo, sem mexer nos genéricos: 341 (245 de gente, 96 de criatura).
+
+## A. Mesmo rosto, personagens diferentes
+
+- `ajantisl`: ajantis; gallus
+- `aloral`: alora; meryll
+- `amsmith`: kerrick, o ferreiro; tio gerhardt
+- `arngrl01`: meronia; missy
+- `baelothl`: baeloth; stannel eibor
+- `bdalalai`: al-alai; caminhante das chamas
+- `bdberta`: berta; nathbaera
+- `bdcrommu`: crommus; ozil
+- `bddosia`: dosia; katheera
+- `bdhalat`: halatathlaer; morentherene
+- `bdsickly`: sickly; simbja
+- `bdsnorga`: guthma; snorgash
+- `bdziatar`: vyxein; ziatar
+- `benjy`: benjy; dabron sashenstar
+- `bpelan`: adsaan; elan garaq; ziyaad
+- `bpnajim`: aataqah; bashshar al rachid; dola fadoon; malaaq; najim
+- `branwel`: aerie; branwen
+- `breg01`: nym; visaj
+- `c6bran`: branet al-thon; kestor; sir jolus; sir william reirrac
+- `caelarl`: caelar argent; mandal graye
+- `chloe`: chloe; petrine
+- `dezkie`: dezkiel; hayes; thalantyr o conjurador
+- `dopdur`: durlag matador-de-trolls; garradun tanner
+- `fhuth07m`: arden thurlow; cayia
+- `genmhlfl`: bunsen; deagle elmwood; zelnick
+- `gervis`: gervisse; ribald
+- `jael01`: hindra jae'llat; matrona ellaviir
+- `keldda`: kelddath ormlyr; lorde maluradek
+- `kivanl`: andor; kivan
+- `kpsham01`: ashra; borok-tosst; d'hey-jazerrion; discipulo da cabala enroscada; inhatri; inquisidor venomin; sashkta
+- `laerta`: laerta; louise
+- `mgncl02m`: irmao ferg; irmao gus
+- `mkhiinl`: gar olho-mau; m'khiin
+- `ohbimim`: goxxa, o alhoon; mithykyl; morhizulosh
+- `ohbthass`: embaixador jasper; thassk kun
+- `palin`: palin; rufie
+- `pbhunt01`: aawill; dolon daemba
+- `plebea03`: kaitlin; myara; veira
+- `plebea07`: henrette; kurttu
+- `plebea15`: farthing; olma, a cozinheira; sarah
+- `plebea16`: carita; imoen; uda, a cozinheira
+- `plebeu04`: alai; borland; chrost; ekim cyre; guthewulfe henghelm; lachluger; quincy
+- `plebeu23`: diyab; gohar; solgen; thurston; wade
+- `plebeu24`: davis; loman; marlon; rengaard; rupert
+- `ppduel2`: dirbish, o preto; dunbar; ven
+- `pplove`: algor; dale, o pastor
+- `s9demm2`: lea'liyl; y'tossi
+- `s9dfwm1`: hreidmar orcslayer; jorun tamewater; thenry
+- `s9dfwm2`: dargab, o escravagista; urbek stonefoe
+- `s9dfwm3`: legdoril; olap tamewater
+- `s9dfwm4`: barud barzam; draug fea
+- `s9fem1`: firtha kerdos; sari
+- `s9gmf1`: aruma blane; sersa
+- `s9gmm1`: bered; morohem
+- `s9gmm4`: svaltid hanarsen; yi kwon
+- `s9gnl1`: garclax; gominhas
+- `s9gnm1`: quoningar; zack boosenburry
+- `s9gnm2`: procurador; puddy talltale
+- `s9hem1`: bessen; maxiel de silverymoon
+- `s9hem2`: isair; lin
+- `s9hfm2`: farthendell; smethy
+- `s9hfm3`: arlond; togan
+- `s9hfm4`: joldenan; marinheiro finch
+- `s9hfm6`: iko; jalin tix
+- `s9hobm1`: battuks; gerg
+- `s9km6`: kalden; sombra de sir erris
+- `s9km8`: sombra de sir giles; sombra de sir zierkki
+- `s9lfm10`: ryokoi; screed
+- `s9lfm2`: lanca blanchard; strachan lamina-de-fogo; urold
+- `s9lfm20`: delag; illigmar
+- `s9lfm21`: eforf; isherwood
+- `s9lfm22`: gardush; kadence; sten
+- `s9lfm23`: menon; vivick
+- `s9lfm34`: koshi; leevi
+- `s9lfm35`: revanek; tahvo, o mestre de caca
+- `s9lich1`: odamaron; vongoethe
+- `s9mle3`: cahl-hyred; christian; galteran; mineiro lesley; sherman; terminsel
+- `s9mle5`: billy; capitao bob holmes; hes; lumbar grundwall; mineiro cory; tick
+- `s9mle6`: fenster; sharik nefal; swift thomas
+- `s9mle7`: berden; greyhand; mineiro dilak; pequeno hannu; radeel
+- `s9mle8`: dath; mineiro dink; mineiro marvin; saablic tan; shilo chen
+- `s9ogrm2`: boz; drush
+- `s9prem1`: denham fisher; weimin min
+- `s9prem2`: koluhm bonecutter; stalman
+- `s9prem3`: ragni bellows; wurn; zorl
+- `s9prem4`: hadbruki; sir laren
+- `s9tfm8`: kachiko; tamile
+- `s9wizm1`: imascus; phaen dos trapos; semaj
+- `s9wizm2`: ming-hua dai; nadinal; valin geldencross
+- `s9wizm3`: gracien; harshom, o senhor das feras
+- `s9wizm6`: karun, o negro; naaman
+- `shartell`: rhian; shar-teel
+- `skiel`: nalia; skie; talana
+- `tanova`: shyressa; tanova
+- `trrak03`: jafir; jalaal
+- `vaelasa`: carynara, a driade; vaelasa
+- `weenog01`: capitao pudu; weenog
+- `willia`: sir william de thorpe; theodon
+- `yagashrs`: brogrob; yaga-shura
+
+## A mesma pessoa com outro nome (não conta em A)
+
+
+## C. Mesmo personagem, rostos diferentes (fichas)
+
+- agog: `s9gol2` (50agog); `s9gol1` (50agogh)
+- belhifet: `bdbelhif` (bdbelhif); `belhif01` (belhif)
+- branet al-thon: `c6bran` (c6bran); `william` (william)
+- capitao bob holmes: `s9mle5` (bob); `pirbob01` (pirbob01)
+- dargab, o escravagista: `s9dfwm5` (51dargab); `s9dfwm2` (52dargab)
+- darryl: `darryl` (darryl); `darryl2` (darryl2)
+- duque eltan: `deltan` (bdeltan, deltan, deltan2); `s9nbm3` (c#stelta); `s9nbm4` (chgood07)
+- faldorn: `faldorn` (cefald01, cefald04, cefaldor); `faldornl` (faldor, faldor5)
+- hannah: `hannah` (hannah); `ohhspi01` (kftown01); `kftown02` (kftown02)
+- harrold: `cragmoon` (cragmoon); `tour2` (tour2)
+- imoen: `imoenl` (bdccimo, bdimdead, bdimoen, bdshimoe, csimoen, cuimoen2); `plebea16` (u!kimoen)
+- irmao pol: `ohbpol` (ohbpol); `shupol01` (shupol01)
+- jovem ned: `sailned` (sailned); `youngned` (youngned)
+- lorde roenall: `kproen01` (kproen01); `quint` (quint)
+- marcus: `marcus` (bdact06, bdact10); `markus` (marcus)
+- marinheiro newf: `pirpir12` (pirpir12); `sailnew` (sailnew)
+- nym: `breg01` (uddrow10); `nymnym01` (nym)
+- pala fentan: `pala` (pala, pala02); `vara` (vara)
+- quayle: `quayle` (quayle, quayle4, quayle6, quayle_); `quaylem` (quayle4, quayle6, quayle_, quaylem)
+- sir william reirrac: `c6bran` (c6will); `demson` (demson)
+- suna seni: `sunal` (ppsuna, resuna, suna); `resuna` (resuna)
+- tarnor: `tarnor` (tarnor); `tarnor_` (tarnor_)
+- valas: `s9elfm6` (dw#drja1); `loveone3` (loveone3)
+- viconia: `viconial` (viconi, viconi4); `nviconl` (viconi16, viconi6); `bdviconl` (viconi7)
+
+## D. Prontos da lista de importar
+
+- BGBARD.chr (Jade): alora; meryll
+- BGCLERIC.chr (Jagan Battleforge): arkanis
+- BGFIGHT.chr (Abdel): visao de sonho
+- BGFIGHTM.chr (Canderous): xan
+- BGRANGER.chr (Faenerys): faldorn
+- BGTHIEF.chr (Halen): montaron
+
+## E. Lista da criação
+
+- NEDWIN: edwin (pelo nome do arquivo)
+- NMINSC: minsc (pelo nome do arquivo)
+- NJAHEIR: jaheira (pelo nome do arquivo)
+- YANNER5: nonin
+- BDIMOEN: imoen (pelo nome do arquivo)
+- ISAM001: mercenario do punho flamejante; oficial do punho flamejante; sargento do punho flamejante
+- ISAM011: molzhan de tymora
+- ISAM021: torlo
+- ISAM023: sir ryan trawl
+- ISAF013: madae
+- CLERIA01: trazedora do amanhecer alvanna
+- PLEBEU04: alai; borland; chrost; ekim cyre
+- PLEBEU23: diyab; gohar; solgen; thurston
+- PLEBEU24: davis; loman; marlon; rengaard
+- PLEBEA03: kaitlin; myara; veira
+- PLEBEA07: henrette; kurttu
+- PLEBEA12: agente do governo; aldeao; campeao de shar; campesino(a)
+- PLEBEA13: claire
+- PLEBEA15: farthing; olma, a cozinheira; sarah
+- PLEBEA16: carita; imoen; uda, a cozinheira
+
+## B. Personagem que divide o rosto com genérico
+
+- `aphril`: aphril | cruzado(ra); guarda de'arnise; soldado roenall
+- `bdchickw`: melicamp | galinha
+- `bdidylet`: idyletia | planetariano
+- `bdjulann`: julann | espirito do bosque
+- `bdvessan`: vessanal | vendedor
+- `bheye`: ghlouralk | olhador; olho que nao ve
+- `bpelan`: adsaan; elan garaq; ziyaad | rakshasa
+- `bpnajim`: aataqah; bashshar al rachid; dola fadoon; malaaq; najim | genio; guardiao
+- `bpxithis`: xithiss | o cerebro mestre
+- `branwel`: aerie; branwen | estatua
+- `breg01`: nym; visaj | drow; drow assassino
+- `c6yean`: yeanasha | assassino(a); bandido; bandido de turmish; ladrao das sombras; rufiao
+- `deathk`: aerie | cavaleiro demonio
+- `delthy`: delthyr | condutor de caravana
+- `dopdur`: durlag matador-de-trolls; garradun tanner | duplicador
+- `egirl1`: ahmadora | crianca perdida; garota
+- `egirl2`: dillsandra | garota; garota escrava
+- `elmin1`: elminster | velho
+- `famfer`: llylla | furao
+- `fampsd`: soarsmen | pseudo dragao; pseudo-dragao
+- `genmhlfl`: bunsen; deagle elmwood; zelnick | artista do circo; cacador de recompensas; campones(esa); clerigo(a) da cruzada; homem halfling
+- `giantfir`: rei lothar | gigante do fogo
+- `gorbel`: carston | bolha de vidro
+- `isaf013l`: madae | cruzado(ra) recruta; patrulheiro(a) da cruzada; sacerdote de tyr; tenente de caelar
+- `jondal`: jondalar | marinheiro de ingrath; soldado de inverno remoto
+- `kpsham01`: ashra; borok-tosst; d'hey-jazerrion; discipulo da cabala enroscada; inhatri; inquisidor venomin; sashkta | arqueiro yuan-ti; assassino das presas da vibora; cacador de recompensas; cozinheiro yuan-ti; eldatino(a)
+- `moondog`: cerebus | cachorro; cao de caca; cao de guerra; cao infernal
+- `nbodhis`: bodhi | cortesa(o)
+- `nelles`: ellesime | visao de sonho
+- `nerilsa`: rilsa | 
+- `njonm`: jon honesto | mago
+- `ohbimim`: goxxa, o alhoon; mithykyl; morhizulosh | devorador de mentes; mercador de objetos magicos
+- `ohhkeno`: keno | cavaleiro fantasma; espirito da floresta; guarda espectral
+- `ohhspi01`: hannah | aranha; aranha de ginafae
+- `ohhspi02`: aocha | aranha; aranha espirito
+- `ohnamani`: amanis khal | cacador de recompensas; ladrao das sombras; personagem misterioso; pessoa misteriosa
+- `palin`: palin; rufie | lobo; lobo das estepes; lobo terrivel; seguidor de beodaewn
+- `pbhunt01`: aawill; dolon daemba | tiefling
+- `plebea03`: kaitlin; myara; veira | campesino(a); campones(esa); camponesa; cozinheira; demonio
+- `plebea07`: henrette; kurttu | aldeao prisioneiro; campesino(a); campones; campones(esa); camponesa
+- `plebea13`: claire | aldeao; aldeao prisioneiro; campesino(a); campones(esa); camponesa
+- `plebea15`: farthing; olma, a cozinheira; sarah | aldeao; aldeao prisioneiro; campesino(a); campones(esa); camponesa
+- `plebea16`: carita; imoen; uda, a cozinheira | campesino(a); campones(esa); camponesa; escrava; malicia
+- `plebeu04`: alai; borland; chrost; ekim cyre; guthewulfe henghelm; lachluger; quincy | campesino(a); campones; campones(esa); cozinheiro(a); escravo
+- `plebeu23`: diyab; gohar; solgen; thurston; wade | aprendiz; bebado da taverna; campesino(a); campones; campones(esa)
+- `plebeu24`: davis; loman; marlon; rengaard; rupert | aldeao prisioneiro; campesino(a); campones; campones(a); campones(esa)
+- `ppduel2`: dirbish, o preto; dunbar; ven | assassino; assassino(a); bandido; ladrao das sombras atirador; preferido de cyric
+- `s9beh2`: vaxall | esfera ancia; mae do enxame
+- `s9demm1`: maurezhi | abishai branco menor; cambionte; cavaleiro demonio; guarda glabrezu; tanar'ri
+- `s9demm2`: lea'liyl; y'tossi | abishai; cavaleiro demonio; guarda glabrezu; lorde demonio menor; marilith
+- `s9demm3`: xei win toh | balor; cavaleiro demonio; guarda glabrezu; lemure; nabassu
+- `s9dfwf2`: zama rogadimne | anao furioso; aventureiro(a); clerigo anao; cruzado(ra) elite
+- `s9dfwm1`: hreidmar orcslayer; jorun tamewater; thenry | cruzado(ra); dormitorio de harhord; escravo guerreiro duergar; guarda da ponte; mercenario(a)
+- `s9dfwm2`: dargab, o escravagista; urbek stonefoe | escravo guerreiro duergar; gladiador; guarda da cruzada; guerreiro anao insano; habitante local
+- `s9dfwm3`: legdoril; olap tamewater | anao; clerigo duergar; guarda da cruzada; mercenario do punho flamejante; soldado(a) de aguas profundas
+- `s9dfwm4`: barud barzam; draug fea | anao de profunrocha; clerigo duergar; clerigo(a) da cruzada; cruzado(ra); soldado(a) de aguas profundas
+- `s9dfwm5`: dargab, o escravagista | anao escravo; clerigo(a) da cruzada; comandante duergar; milicia de vau da adaga; rufiao
+- `s9dfwm6`: dragu ironbreaker | clerigo anao; cruzado(ra); cruzado(ra) elite; guerreiro duergar; soldado(a) de aguas profundas
+- `s9drwm2`: celeridrider | drow; drow salteador; guarda da matrona
+- `s9drwm3`: cradoldrider | carrasco; drow; mestre da espada drow
+- `s9drwm7`: spithdrider | drow
+- `s9drwm8`: morvyn | drow spelljammer; guarda dos ovos
+- `s9elff1`: elytharra | elfo[a] guerreiro[a]; esquilo; mago de guerra de aguas profundas; mago jae'llat; mago(a) da cruzada
+- `s9elff3`: lennah | clerigo(a) da cruzada; elfa; elfo[a] guerreiro[a]; feiticeiro sombrio
+- `s9elff5`: eleanya | capitao da prisao; cruzado(ra); cruzado(ra) elite; elfo(a) mago(a); elfo[a] guerreiro[a]
+- `s9elfm1`: m'darfein | adepto; capitao da prisao; cruzado(ra); elfo[a] guerreiro[a]; soldado(a) de aguas profundas
+- `s9elfm11`: jeremon | cruzado(ra) elite; elfo[a] guerreiro[a]; soldado(a) de aguas profundas
+- `s9elfm2`: saralon d'frayn | arqueiro(a) da cruzada; assassino(a); elfo guarda; elfo[a] guerreiro[a]; soldado(a) de aguas profundas
+- `s9elfm3`: tsol silverblade | cruzado(ra) elite; elfo guarda; escravo guarda; gladiador; soldado(a) de aguas profundas
+- `s9elfm6`: valas | arqueiro(a) da cruzada; cacador de recompensas; coelho; elfo; guarda de ponte-forte
+- `s9elfm8`: gaius | clerigo(a) da cruzada; elfo[a]; lenhador; marinheiro; sargenta da cruzada
+- `s9elfm9`: gallchobhair | cruzado(ra); elfo[a]; elfo[a] guerreiro[a]; guarda da cruzada
+- `s9fem1`: firtha kerdos; sari | campesino(a); campones(esa); camponesa; cliente da taverna; comida
+- `s9geni2`: dormamus | efreeti; guardiao
+- `s9ghul1`: mal-kalen | carnical maior
+- `s9gith2`: riti | githyanki
+- `s9gmf1`: aruma blane; sersa | monge; monge(ja) da penitencia; monge[ja]
+- `s9gmf2`: supervisor de shar razvan | monge; monge(ja) da lua brilhante; monge[ja]
+- `s9gmm1`: bered; morohem | monge(ja) alma do sol amarrado(a); monge(ja) de shar; monge[ja]
+- `s9gmm2`: nonin | monge; monge alma do sol; monge(ja) alma do sol amarrado(a); monge[ja]
+- `s9gmm3`: salisam harbash | monge; monge(ja) alma do sol amarrado(a)
+- `s9gmm4`: svaltid hanarsen; yi kwon | monge; monge(ja) da sala da dor; monge[ja]
+- `s9gnf1`: maralie fiddlebender | mago(a) da cruzada; refugiado(a)
+- `s9gnl1`: garclax; gominhas | capitao gnoll
+- `s9gnl2`: ludrug | mercenario(a)
+- `s9gnl3`: ingot | mercenario(a)
+- `s9gnl5`: gnaler | gnoll
+- `s9gnm1`: quoningar; zack boosenburry | patrulheiro(a) da cruzada
+- `s9gol1`: agog | ; bigorna; campeao golem de gelo; golem de barro; golem de barro menor
+- `s9gol2`: agog | golem carcereiro; golem de barro menor; golem de carne aprimorado; golem de pedra menor
+- `s9hef2`: pairi | cruzado(ra) recruta; ladino(a); ladrao das sombras; refugiado(a)
+- `s9hem1`: bessen; maxiel de silverymoon | arqueiro(a) da coalizao; campones; ceifador negro; feiticeiro de shar; mercenario
+- `s9hem2`: isair; lin | clerigo(a) da cruzada; cruzado(ra) recruta; escavador; mercenario(a) de shar; refugiado(a)
+- `s9hff3`: mabledale | cruzado(ra) recruta; ladrao das sombras; mulher halfling
+- `s9hfm2`: farthendell; smethy | cruzado(ra); enlutado(a); homem halfling; mendigo; milicia de vau da adaga
+- `s9hfm3`: arlond; togan | guarda de ponte-forte; marinheiro; milicia de vau da adaga; oficial halfling; patrulheiro(a) da cruzada
+- `s9hfm4`: joldenan; marinheiro finch | batedor de vau da adaga; campesino(a); guerreiro halfling; halfling; milicia de vau da adaga
+- `s9hfm5`: quinn | cruzado(ra) recruta; escravo; halfling; ladrao das sombras; ladrao do mercado clandestino
+- `s9hfm6`: iko; jalin tix | anunciador da cidade; aventureiro(a); clerigo(a) da cruzada; guarda da cruzada; halfling mensageiro morto
+- `s9hobm1`: battuks; gerg | hobgoblin arqueiro; mercenario(a)
+- `s9hobm5`: tersus | mercenario(a)
+- `s9impm2`: khelben | diabrete
+- `s9impm3`: piergeiron | diabrete
+- `s9km2`: levin rayn | cavaleiro da manha; cavaleiro da ordem; cavaleiro do escudo; cruzado(ra) elite; sargenta da cruzada
+- `s9km6`: kalden; sombra de sir erris | cavaleiro da manha; cavaleiro de waukeen; cruzado(ra) elite; sargenta da cruzada
+- `s9km7`: sombra de sir geddian | cavaleiro da ordem; cruzado(ra) elite; elite de yaga shura; paladino de tyr
+- `s9km8`: sombra de sir giles; sombra de sir zierkki | cavaleiro da ordem; cruzado(ra) elite; paladino de tyr; sargenta da cruzada
+- `s9lff11`: berena elkan | cruzado(ra); cultista
+- `s9lff14`: kail | cruzado(ra); guarda de'arnise
+- `s9lff6`: yi niu | cruzado(ra) recruta; cultista carrasco
+- `s9lff9`: corianna | cruzado(ra); guarda da cruzada; soldado de il-khan
+- `s9lfm1`: black geoffrey | capita da milicia; cruzado(ra); guarda; guarda alibakkar; matador de magos
+- `s9lfm10`: ryokoi; screed | guarda; guarda da coroa de cobre; guarda de ponte-forte
+- `s9lfm12`: ghille-laider | colega de tripulacao; cruzado batedor; guarda de ponte-forte; guarda roenall; vigilante
+- `s9lfm13`: ulbrec dinnsmore | aventureiro(a); cruzado(ra); guarda da cruzada; guarda de'arnise; vigilante
+- `s9lfm14`: anson | vigilante
+- `s9lfm16`: caulder | cruzado(ra); guarda da cruzada; guarda da liga dos comerciantes; vigilante
+- `s9lfm18`: gable | guarda cultista; guarda da liga dos comerciantes; vigilante
+- `s9lfm19`: harlesford | guarda cultista; guarda da liga dos comerciantes; porteiro; vigilante
+- `s9lfm2`: lanca blanchard; strachan lamina-de-fogo; urold | arqueiro(a) da cruzada; guarda; guarda lurraxol; soldado de targos
+- `s9lfm20`: delag; illigmar | capitao; cultista carrasco
+- `s9lfm21`: eforf; isherwood | capitao; cultista mago; guarda
+- `s9lfm22`: gardush; kadence; sten | cultista louco; guarda da prisao
+- `s9lfm23`: menon; vivick | cultista; guarda-costas do chef; patrulheiro(a) da cruzada; porteiro
+- `s9lfm24`: genthore | arqueiro(a) da cruzada; guarda; guarda da cruzada; mercenario(a); soldado de yaga shura
+- `s9lfm25`: niles | capitao da guarda; cruzado(ra); gladiador; guarda da cruzada
+- `s9lfm27`: shawford crale | cruzado(ra); guarda; guarda da cruzada; soldado de il-khan
+- `s9lfm28`: tabard mooncalf | guarda; guarda da cruzada; soldado de il-khan
+- `s9lfm29`: tarran | guarda; guarda da cruzada; soldado de il-khan; soldado de yaga shura
+- `s9lfm3`: brogan | ; cruzado(ra); guarda; guarda alibakkar; guarda lurraxol
+- `s9lfm33`: jari | ceifador negro; guarda de aguas profundas; lutador(a); milicia de vau da adaga
+- `s9lfm34`: koshi; leevi | guarda; guarda de aguas profundas
+- `s9lfm35`: revanek; tahvo, o mestre de caca | guarda da cruzada; guarda do anfiteatro; milicia de vau da adaga
+- `s9lfm36`: jarden | guarda; guarda herege; milicia de vau da adaga; soldado
+- `s9lfm37`: turg | capitao da guarda de elite; guarda herege; lutador(a); milicia de vau da adaga
+- `s9lfm39`: hendron | guarda de elite; guarda do portao de shar; lutador(a); milicia de vau da adaga
+- `s9lfm4`: crandall | capitao da guarda; cruzado(ra) recruta; guarda; guarda da coroa de cobre; guarda de lorde logan
+- `s9lfm44`: tyrian | capitao mercenario; cultista; guarda negro; milicia de vau da adaga
+- `s9lfm45`: vilhelm | cultista; guarda negro; mercenario[a]; sargento de vau da adaga
+- `s9lfm5`: eldgull | cruzado(ra) recruta; guarda; guarda alibakkar; guarda da coroa de cobre; guarda de amn
+- `s9lfm55`: jiang dai | arqueiro(a) da cruzada; capitao de tethyr; humano cultista
+- `s9lfm6`: hedron kerdos | adepto; cruzado(ra) recruta; guarda; guarda alibakkar; guarda de amn
+- `s9lfm66`: dunbar | cruzado(ra); guarda; guarda da milicia; mercenario(a)
+- `s9lfm69`: eldarin | arqueiro(a) da cruzada; guarda; mercenario(a)
+- `s9lfm7`: jon honesto | cruzado(ra) recruta; guarda cultista; guarda de ponte-forte; soldado de milicia
+- `s9lfm8`: magdar shenlen | cruzado(ra) recruta; guarda de pimlico; guarda de ponte-forte; mateiro(a)
+- `s9lfm9`: reig redwaters | cruzado(ra) recruta; gladiador; guarda; guarda de ponte-forte; mateiro(a)
+- `s9lich1`: odamaron; vongoethe | lich de fogo
+- `s9lich2`: alchra diagott | lich; sacerdote fantasmagorico
+- `s9mle3`: cahl-hyred; christian; galteran; mineiro lesley; sherman; terminsel | agente do governo; campesino(a); campones; campones(esa); cliente
+- `s9mle5`: billy; capitao bob holmes; hes; lumbar grundwall; mineiro cory; tick | ; aldeao prisioneiro; artista; botequineiro; campesino(a)
+- `s9mle6`: fenster; sharik nefal; swift thomas | ; aldeao prisioneiro; campesino(a); campones; campones(esa)
+- `s9mle7`: berden; greyhand; mineiro dilak; pequeno hannu; radeel | aldeao prisioneiro; campesino(a); campones; campones(esa); cidada(o)
+- `s9mle8`: dath; mineiro dink; mineiro marvin; saablic tan; shilo chen | aldeao prisioneiro; campesino(a); campones; campones(esa); crupie
+- `s9nbm3`: duque eltan | nobre
+- `s9nbm4`: duque eltan | nobre
+- `s9ogrm2`: boz; drush | ogro; ogro estivador
+- `s9orc2`: olaf rassmusen | mercenario(a); orc; orog elite; soldado-escravo orc
+- `s9orc3`: derg, o orc | arqueiro orc; campones(esa); mercenario(a); neo-orog salteador
+- `s9orc4`: gorg | campones(esa); mercenario(a); soldado de il-khan
+- `s9orc5`: kratuuk | lider orog; mercenario(a); orc
+- `s9orc6`: blahg'mah | mercenario(a); orc; orc elite
+- `s9orc7`: stubnok | mercenario(a); orog elite; soldado de il-khan
+- `s9orc8`: harcourt rustblade | arqueiro orc; mercenario(a); orc cultista
+- `s9pref1`: thvara baelm | clerigo(a) da cruzada; sacerdote de tyr; sacerdotisa de ilmater; sacerdotisa de umberlee
+- `s9prem1`: denham fisher; weimin min | clerigo; clerigo(a) da cruzada; iniciado; sacerdote; sacerdote de cyric
+- `s9prem2`: koluhm bonecutter; stalman | clerigo(a) da cruzada; sacerdote; sacerdote de helm; sacerdote de oghma; sacerdote de waukeen
+- `s9prem3`: ragni bellows; wurn; zorl | clerigo de ilmater; clerigo(a) da cruzada; sacerdote de oghma; sacerdote de talos; sacerdote de tyr
+- `s9prem4`: hadbruki; sir laren | clerigo(a) da cruzada; sacerdote de oghma; sacerdote de tyr; sacerdote de waukeen
+- `s9skel1`: sordirsin, o presudo | esqueleto guerreiro; esqueleto mago
+- `s9tff1`: deirdre gallaway | assassino; bandido; ladrao das sombras; natas
+- `s9tff5`: alyra | assassino(a); ladrao das sombras
+- `s9tfm1`: kickshaw | assassino; bandido; contrabandista; espiao da coalizao; ladrao das sombras
+- `s9tfm8`: kachiko; tamile | assassino(a) de shar; bandido; espiao da coalizao; ladrao das sombras; ladrao(a) das sombras
+- `s9tifm2`: elgiad | tiefling
+- `s9trl5`: nilthiri | troll
+- `s9urf1`: lorde pyros | elemental da terra maior; elemental da terra menor
+- `s9wizf1`: limha | feiticeira de shar; feiticeira de turmish; feiticeiro sombrio; mago(a) da cruzada
+- `s9wizf2`: suoma, a ancia | feiticeiro sombrio; mago; mago(a) da cruzada
+- `s9wizf3`: layene | mago(a) da cruzada; mago(a) de guerra da coalizao
+- `s9wizm1`: imascus; phaen dos trapos; semaj | aprendiz; feiticeiro sombrio; mago; mago da milicia; mago(a) da cruzada
+- `s9wizm2`: ming-hua dai; nadinal; valin geldencross | aprendiz; feiticeiro sombrio; mago(a) da cruzada
+- `s9wizm3`: gracien; harshom, o senhor das feras | aprendiz; feiticeiro de shar; mago(a) da cruzada
+- `s9wizm4`: malacazar | aprendiz; mago; mago(a) da cruzada
+- `s9wizm5`: kysus | aprendiz; mago; mago de il-khan; mago(a) da cruzada; mago(a) de yaga shura
+- `s9wizm6`: karun, o negro; naaman | dram; feiticeiro sombrio; horror desconhecido; mago de batalha de tethyr; mago traficante de escravos
+- `s9wizm7`: janos | aprendiz; feiticeiro sombrio; mago da milicia; mago de il-khan; mago(a) da cruzada
+- `tanova`: shyressa; tanova | aprendiz
+- `uhogre03`: maferan | escravo minotauro; minotauro
+- `weenog01`: capitao pudu; weenog | goblin de sacrificio; voz estranha
+- `yagashrs`: brogrob; yaga-shura | escravo fomoriano; gigante fomoriano

@@ -1,0 +1,618 @@
+# Itens: o que o texto diz x o que o arquivo faz
+
+Gerado por `ferramentas/auditar_itens_texto.py`.
+
+## Velocidade (190)
+- AEGIS2 (300648) Aegis-Fang: texto 2, arquivo 1
+- AMAUNAT (275070) Legado de Amaunator +3: texto 1, arquivo 3
+- APPLEBN (275156) Ruína-das-maçãs +1: texto 2, arquivo 1
+- AURIL (274678) Sopro de Auril +3: texto 2, arquivo 0
+- AX1H19 (229030) Machado Dourado: texto 7, arquivo 6
+- AX2HCM01 (284093) O Atordoador: texto 9, arquivo 7
+- BAEL (274993) A Lâmina de Bael +3: texto 3, arquivo 2
+- BDDAGG03 (245209) Lâmina de Jóias +1: texto 0, arquivo 1
+- BDSKGR05 (6742) Espada Longa: texto 5, arquivo 1
+- BESS (274999) O Amor da Bess Negra +3: texto 5, arquivo 4
+- BIRON (274828) Ferro de Sangue +4: texto 1, arquivo 0
+- BITEME (274674) Lança de Kerish +3: texto 5, arquivo 3
+- BLOODGF (274853) Sangue da Escuridão Fria +4: texto 1, arquivo 0
+- BLUN22 (39490) Sangue Negro: texto 4, arquivo 1
+- BLUN23 (39493) Clava de Osso: texto 4, arquivo 2
+- BLUN24 (39495) Rangedora: texto 4, arquivo 2
+- BLUN26 (66375) Clava de Detonação +3: texto 4, arquivo 1
+- BLUN27 (273112) Clava de Detonação +5: texto 4, arquivo 0
+- BLUN36 (229036) Clava +1: texto 4, arquivo 3
+- BLUN38 (229039) Clava da Noite: texto 4, arquivo 3
+- BLUN39 (229041) A Debulhadora: texto 6, arquivo 5
+- CARSOMYR (10292) Carsomyr +5: texto 8, arquivo 5
+- CDGLOOM (283938) Penumbra: texto 5, arquivo 3
+- CDMYR (283939) A Espada de Myrloch Vale +3: texto 4, arquivo 2
+- CDXBOWBM (283951) Besta de Bren Muller: texto 4, arquivo 3
+- CLBHAND (275455) Arco Longo Composto da Mão: texto 7, arquivo 6
+- CWSPGRD (274775) Espada Longa da Ação +4: texto 4, arquivo 3
+- CYNICIS (275097) Cinismo +4: texto 5, arquivo 3
+- DAISY (275011) Margarida +3: texto 4, arquivo 2
+- DARTMEL (10043) Adaga de Osso: texto 1, arquivo 0
+- DARTZIL (275060) Dardo Magnífico de Zilzanzer +1: texto 1, arquivo 0
+- DAYS (275284) A Espada dos Dias +3: texto 1, arquivo 0
+- DAZER (275194) Atordoadora: texto 4, arquivo 3
+- DEBIAN (274880) Cajado da Destruição de Debian +3: texto 2, arquivo 1
+- DEMOSUM4 (36338) Montante +2: texto 8, arquivo 4
+- DEVA (60877) Maça de Rompimento +2: texto 6, arquivo 5
+- DW#KILSW (7346) Varscona: texto 3, arquivo 1
+- FANGGF (274863) Presa da Escuridão Fria +4: texto 1, arquivo 0
+- FIREKIS (274735) Beijo de Fogo +3: texto 1, arquivo 0
+- FLAILSK (275146) Mangual da Caveira +4: texto 5, arquivo 3
+- GODBOW (6866) Arco Curto: texto 6, arquivo 0
+- GORCAMB (36338) Montante +2: texto 8, arquivo 4
+- GORWOM4 (46690) Mangual Drow +3: texto 4, arquivo 3
+- GULLWYN (275058) Adaga do Porto Seguro +3: texto 1, arquivo 0
+- HALBRD01 (6653) Alabarda: texto 3, arquivo 9
+- HGBER01 (19045) Montante +1: texto 9, arquivo 5
+- J2HAXE (274682) Machado de Joril +3: texto 9, arquivo 6
+- KILLSW01 (7346) Varscona: texto 3, arquivo 1
+- KINETIC (275076) Lança Cinética +2: texto 6, arquivo 4
+- KRIS (275301) Adaga de Osso de Linfa Preta +3: texto 2, arquivo 1
+- LOVER (274884) Amante +4: texto 1, arquivo 0
+- LSHAND (275360) Espada Longa da Mão +3: texto 5, arquivo 3
+- LUCKY (275017) A Cimitarra da Sorte +2: texto 4, arquivo 3
+- LXBOWBM (275252) Besta de Bren Muller: texto 4, arquivo 3
+- MARILI (4421) Espada Flamejante: texto 4, arquivo 1
+- MORADIN (275046) Bastão do Sopro de Moradin +2: texto 3, arquivo 2
+- MYRLOCH (274991) A Espada de Myrloch Vale +3: texto 4, arquivo 2
+- NPSW05 (51947) Entropia: texto 0, arquivo 1
+- NPSW06 (51949) Espada do Caos: texto 0, arquivo 1
+- NYMDAGG (274759) Adaga de Nym +2: texto 1, arquivo 0
+- OHBREW02 (100439) Lança +4, Perdição do Abismo: texto 6, arquivo 2
+- OHBREW05 (100445) Drowbasla: texto 2, arquivo 0
+- OHBWING2 (102529) Justiça Sombria: texto 5, arquivo 0
+- PEACEKE (275272) Mantenedora-da-paz +3: texto 2, arquivo 1
+- POKER (275297) Atiçador do Fraco +3: texto 8, arquivo 6
+- QUOST (275463) Bastão dos Elementos de Quost +4: texto 1, arquivo 0
+- REDEMT (275406) Redenção +4: texto 1, arquivo 0
+- RELIAN (275013) Dependência +4: texto 1, arquivo 0
+- SCEPTRE (274888) Cetro da Tirania +4: texto 2, arquivo 1
+- SENDAI (46690) Mangual Drow +3: texto 4, arquivo 1
+- SERRATE (275307) Lâmina Óssea Serrilhada +3: texto 10, arquivo 8
+- SHAKTI1 (3043) Espada Curta +4: texto 1, arquivo 0
+- SHARSWD (18966) Espada Bastarda +1: texto 7, arquivo 3
+- SHSTAFF (275345) Cajado da Mão +3: texto 4, arquivo 2
+- SLAYER (274727) Matadora +5: texto 3, arquivo 1
+- SPER03 (6653) Traidora: texto 3, arquivo 6
+- SPER11 (66372) Prego de Ixil +4: texto 6, arquivo 2
+- SPER12 (273111) Espigão de Ixil +6: texto 2, arquivo 1
+- STAF09 (39625) Cajado de Ordem: texto 1, arquivo 2
+- STAF12 (39628) Cajado do Poder: texto 1, arquivo 2
+- STAFBES (275465) Bastão Sitiante +2: texto 3, arquivo 2
+- SVIAN (274830) Clava de Svian +5: texto 1, arquivo 0
+- SW1H18 (220882) Espada de Balduran: texto 7, arquivo 8
+- SW1H28 (39451) Corta-gargantas: texto 1, arquivo 0
+- SW1H60 (66203) Angurvadal +4: texto 0, arquivo 1
+- SW1H68C (51884) Tição Espectral +4: texto 2, arquivo 1
+- SW1H69C (51884) Tição Espectral +5: texto 2, arquivo 0
+- SW2H03 (19044) Espada Amaldiçoada de Loucura: texto 7, arquivo 10
+- SW2H14 (34090) Lilarcor: texto 8, arquivo 7
+- TELSWD (70785) Espada Longa +3: texto 3, arquivo 2
+- U1HAM3A (275266) Martelo Corrosivo +2: texto 3, arquivo 2
+- U1HAM3B (275350) Martelo de Guerra das Faíscas +2: texto 3, arquivo 2
+- U1HAM4A (275372) Martelo de Guerra +3: Doador de Vida: texto 3, arquivo 1
+- U1HAM4B (275412) Martelo de Guerra Santificado +3: texto 3, arquivo 1
+- U1HAM5A (275136) Martelo de Guerra Translocador +3: texto 3, arquivo 1
+- U1HAM5B (274434) Martelo de Guerra +4: Defensor: texto 3, arquivo 0
+- U1HAX2A (274803) Machado de Batalha Carregado +2: texto 7, arquivo 5
+- U1HAX3A (275364) Machado de Batalha Venenoso +2: texto 7, arquivo 5
+- U1HAX3B (274545) Machado de Batalha +2: Defensor: texto 7, arquivo 5
+- U1HAX4A (274777) Machado de Batalha +3: Fadiga: texto 7, arquivo 4
+- U1HAX4B (275467) Verdade de Benorg +3: texto 4, arquivo 3
+- U2HAM3A (275352) Martelo de Guerra Santificado +2: texto 3, arquivo 2
+- U2HAM4A (275408) Martelo de Guerra das Estrelas +4: texto 3, arquivo 0
+- U2HAX3B (274919) Machado de Duas Mãos +2: Doador de Vida: texto 9, arquivo 7
+- U2HAX4A (275131) Machado de Duas Mãos de Translocação Maior +2: texto 9, arquivo 7
+- UBSWD2A (275202) Espada Bastarda Translocadora +1: texto 8, arquivo 7
+- UBSWD2B (275240) Espada Bastarda Flamejante +1: texto 8, arquivo 7
+- UBSWD3A (275282) Espada Bastarda +2: Doadora de Vida: texto 8, arquivo 6
+- UBSWD3B (275278) Espada Bastarda da Ação +1: texto 8, arquivo 7
+- UBSWD4A (275428) Espada Bastarda +3: Defensora: texto 8, arquivo 5
+- UBSWD4B (275402) Espada Bastarda de Translocação Maior +3: texto 8, arquivo 5
+- UBSWD4C (275378) Espada Bastarda +2: Conflagração: texto 8, arquivo 6
+- UBSWD5A (275424) Espada Bastarda Maligna +4: texto 8, arquivo 4
+- UBSWD5B (274943) Espada Bastarda +3: Incineradora: texto 8, arquivo 5
+- UDAGG1A (275150) Adaga de Fogo +1: texto 2, arquivo 1
+- UDAGG1B (275169) Adaga Extraplanar: texto 2, arquivo 1
+- UDAGG2A (274715) Adaga Estática +1: texto 2, arquivo 1
+- UDAGG2B (275200) Adaga do Mago +1: texto 2, arquivo 1
+- UDAGG3A (275264) Adaga de Fogo +2: texto 2, arquivo 0
+- UDAGG3B (274531) Adaga do Mago +2: texto 2, arquivo 0
+- UDAGG3C (275260) Adaga de Vida +2: texto 2, arquivo 0
+- UDAGG4A (275370) Adaga do Caos +3: texto 2, arquivo 0
+- UDAGG4B (275368) Adaga do Mago +3: texto 2, arquivo 0
+- UDAGG5A (274794) Adaga do Mago +4: texto 2, arquivo 0
+- UDART2A (275179) Dardos do Louco Furioso: texto 2, arquivo 1
+- UDART3A (274838) Dardo de Fogo +2: texto 2, arquivo 0
+- UDART3B (275033) Dardo Cegante +2: texto 2, arquivo 0
+- UDART4A (274941) Dardo Estático +3: texto 2, arquivo 0
+- UFLAL2A (275198) Mangual Corrompido +1: texto 7, arquivo 6
+- UFLAL2B (274527) Mangual Martelo +2: texto 7, arquivo 5
+- UFLAL3A (274780) Mangual Rápido +2: texto 7, arquivo 5
+- UFLAL4A (274904) Mangual de Fogo +3: texto 7, arquivo 4
+- UFLAL5A (274937) Mangual Chocante +4: texto 7, arquivo 3
+- UHALB3C (275366) Alabarda da Vida +2: texto 8, arquivo 7
+- UHALB4A (275430) Alabarda da Perdição +3: texto 8, arquivo 6
+- UHALB4B (275432) Alabarda das Estrelas +3: texto 8, arquivo 6
+- UHXBW3A (275256) Besta Pesada da Defesa +2: texto 9, arquivo 8
+- UHXBW3B (275258) Besta Pesada da Velocidade +2: texto 9, arquivo 8
+- UHXBW4A (275438) Besta Pesada Reforçada +4: texto 9, arquivo 8
+- UHXBW5A (275436) Besta Pesada de Repetição +3: texto 9, arquivo 7
+- ULBOW2B (275228) Arco Longo +2: Defensor: texto 6, arquivo 5
+- ULBOW3A (275254) Arco Longo +2: Protetor: texto 6, arquivo 5
+- ULBOW3C (275457) Arco Longo da Ação +2: texto 6, arquivo 5
+- ULBOW5A (274786) Arco Longo +4: Martelo: texto 6, arquivo 3
+- ULSWD3A (274533) Espada Longa Flamejante +2: texto 4, arquivo 3
+- ULSWD3B (274971) Espada Longa da Confusão +2: texto 4, arquivo 3
+- ULSWD3C (275362) Dom da Vida +2: texto 4, arquivo 3
+- ULSWD4A (275380) Imobilizadora +3: texto 4, arquivo 2
+- ULSWD4B (275394) Espada Longa +3: Executora: texto 4, arquivo 2
+- ULSWD5A (274775) Espada Longa da Ação +4: texto 4, arquivo 1
+- ULXBW3A (275337) Besta Leve da Defesa +2: texto 5, arquivo 3
+- ULXBW3B (275335) Besta Leve da Velocidade +2: texto 5, arquivo 3
+- ULXBW5A (275434) Besta Leve de Repetição +3: texto 5, arquivo 2
+- UMSTR3B (274737) Maça Estrela Santificada +3: texto 6, arquivo 4
+- UMSTR3C (274939) Maça-estrela de Translocação Menor +2: texto 6, arquivo 5
+- UMSTR4A (275414) Maça Estrela dos Deuses +3: texto 6, arquivo 4
+- UMSTR4B (275410) Estrela Estática +3: texto 6, arquivo 4
+- UMSTR5B (274798) Maça Estrela +4: Defensora: texto 6, arquivo 3
+- USSWD3B (275339) A Promessa de um Deus Menor +2: texto 2, arquivo 1
+- USSWD3C (275341) Espada Curta da Ação +2: texto 2, arquivo 1
+- USSWD4A (275376) Espada Curta das Sombras +3: texto 2, arquivo 0
+- USSWD4B (275396) Espada Curta Estática +3: texto 2, arquivo 0
+- USSWD5A (275416) Espada Curta da Saúde +4: texto 2, arquivo 0
+- UTSWD3A (275333) Montante +2: Martelador: texto 9, arquivo 8
+- UTSWD3B (275331) Montante +2: Defensor: texto 9, arquivo 8
+- UTSWD4A (275426) Montante +4: Caluniadora: texto 9, arquivo 6
+- UTSWD4B (275400) Montante +3: Ruína: texto 9, arquivo 7
+- WHTASH (274985) A Lança do Freixo Branco +3: texto 5, arquivo 3
+- WITHERY (275262) Mirrada +2: texto 1, arquivo 0
+- XSW1H09 (7347) Espada Curta +2: texto 0, arquivo 1
+- XU2HAM3 (6716) Martelo de Guerra: texto 4, arquivo 3
+- XUSSWD3 (6747) Espada Curta : texto 3, arquivo 2
+- Z0AX1HCK (298637) Beijo das Nuvens: texto 2, arquivo 1
+- Z0BWLX99 (298731) Besta Leve da Precisão: texto 6, arquivo 4
+- Z0CLUB92 (298893) Clava da Ruptura: texto 1, arquivo 4
+- Z0CWHAMD (6716) Martelo de Guerra: texto 4, arquivo 5
+- Z0CWHAME (298416) Martelo das Chamas +1: texto 3, arquivo 4
+- Z0CWSKX1 (298985) Montante dos Sem Alma +5: texto 5, arquivo 9
+- Z0CWSPEB (18932) Lança +1: texto 5, arquivo 7
+- Z0DAGG95 (298236) Adaga da Proteção: texto 1, arquivo 2
+- Z0HALB96 (298789) Alabarda Maciça do Ódio +4: texto 5, arquivo 10
+- Z1FLALBC (298527) Sinos Negros: texto 6, arquivo 5
+- Z6CWPUS1 (298529) Mangual da Pústula: texto 4, arquivo 7
+- Z6HALBPB (298799) Praga do Pudu: texto 6, arquivo 8
+- ZZ36DGD (274906) Sonho do Deus Morto +4, +6 contra criaturas boas: texto 2, arquivo 1
+- ZZG7TS (274995) Matadora-de-troll +1, +4 contra Trolls: texto 6, arquivo 2
+- ZZL6GH (298260) Caça-Goblins: texto 2, arquivo 1
+- ZZM5MH (274622) Arauto do Sofrimento +3: texto 5, arquivo 4
+- ZZN6GC (275295) Cutelo de Guktok +2: texto 8, arquivo 6
+- ZZS6SC (275001) Esmagadora da Perdição da Aranha Maligna +2: texto 3, arquivo 2
+
+## Dano (96)
+- ANGAROW (17540) Flecha de Fogo: texto (1, 6, 0), arquivo (1, 6, 2)
+- AROW1A (17534) Flecha +2: texto (1, 6, 0), arquivo (1, 6, 2)
+- AROWKC (17540) Flecha de Fogo: texto (1, 6, 0), arquivo (1, 6, 2)
+- ARROPHE2 (17540) Flecha de Fogo: texto (1, 6, 0), arquivo (1, 6, 2)
+- ARROPHEO (18976) Espada Curta +1: texto (1, 6, 1), arquivo (0, 6, 0)
+- AURIL (274678) Sopro de Auril +3: texto (10, 4, 10), arquivo (1, 4, 3)
+- AURSTAF (66366) Cajado do Aríete +4: texto (1, 6, 10), arquivo (1, 10, 3)
+- BDAROW02 (255824) Flecha do Vazio +3: texto (1, 6, 3), arquivo (0, 0, 0)
+- BDBULL02 (255826) Bala da Escuridão +3: texto (1, 4, 4), arquivo (0, 0, 0)
+- BDHAMM02 (103157) Martelo do Vazio: texto (1, 4, 4), arquivo (0, 0, 0)
+- BDSTAF02 (256519) O Cajado do Pastoreiro de Almas: texto (1, 6, 2), arquivo (1, 6, 0)
+- BDSW1H06 (103155) Espada do Vazio: texto (1, 8, 3), arquivo (0, 0, 0)
+- BLUN13 (36460) Mangual +2
+: texto (1, 6, 2), arquivo (1, 6, 3)
+- BOWPHEO (18976) Espada Curta +1: texto (1, 6, 1), arquivo (0, 6, 0)
+- CARSOMYR (10292) Carsomyr +5: texto (1, 10, 2), arquivo (1, 10, 5)
+- CHALCY1 (7348) A Lâmina da Sombra: texto (1, 6, 3), arquivo (1, 6, 5)
+- CHALCY2 (7348) A Lâmina da Sombra: texto (1, 6, 3), arquivo (1, 6, 5)
+- CLBHAND (275455) Arco Longo Composto da Mão: texto (1, 6, 2), arquivo (0, 6, 2)
+- COMPS18 (20882) Espada de Balduran: texto (2, 4, 4), arquivo (2, 4, 0)
+- DARTMEL (10043) Adaga de Osso: texto (1, 3, 1), arquivo (1, 4, 4)
+- DEBIAN (274880) Cajado da Destruição de Debian +3: texto (1, 8, 3), arquivo (1, 6, 3)
+- DEMOSUM4 (36338) Montante +2: texto (1, 10, 2), arquivo (1, 10, 4)
+- DEVA (60877) Maça de Rompimento +2: texto (1, 6, 3), arquivo (3, 6, 3)
+- DW#BALWP (71048) Mangual +3: texto (1, 6, 4), arquivo (1, 4, 0)
+- DW#KILSW (7346) Varscona: texto (1, 8, 2), arquivo (1, 10, 1000)
+- DWSW1H01 (46667) Cimitarra Drow +3: texto (1, 8, 3), arquivo (1, 8, 4)
+- FLAM01 (17652) Lança-chamas: texto (1, 4, 1), arquivo (0, 6, 0)
+- FRAG01 (17652) Granada de Fragmentação: texto (1, 4, 1), arquivo (0, 6, 0)
+- FROSTY (17652) Raio da Morte do Sr. Frio: texto (1, 4, 1), arquivo (0, 6, 0)
+- GORCAMB (36338) Montante +2: texto (1, 10, 2), arquivo (1, 10, 4)
+- HALBRD01 (6653) Alabarda: texto (1, 6, 3), arquivo (1, 10, 0)
+- HGBER01 (19045) Montante +1: texto (1, 10, 1), arquivo (2, 10, 0)
+- HQDAGG (274427) Adaga de Alta Qualidade: texto (1, 4, 1), arquivo (1, 4, 0)
+- IDREAVER (275238) A Saqueadora da Donzela da Neve +2: texto (2, 4, 2), arquivo (0, 4, 0)
+- JHOSWD2 (274416) Lâmina Restaurada de Aihonen +5: texto (1, 8, 1), arquivo (1, 8, 5)
+- JHOSWD3 (274870) Lâmina Cantante de Aihonen +5: texto (1, 8, 1), arquivo (1, 8, 5)
+- KILLSW01 (7346) Varscona: texto (1, 8, 2), arquivo (1, 10, 1000)
+- LASER (17652) Laser: texto (1, 4, 1), arquivo (0, 6, 0)
+- LIGHT (17652) Vara de Projéteis Mágicos: texto (1, 4, 1), arquivo (0, 6, 0)
+- MARILI (4421) Espada Flamejante: texto (1, 8, 1), arquivo (1, 8, 0)
+- MYBOLT (18976) Espada Curta +1: texto (1, 6, 1), arquivo (0, 6, 0)
+- NATURE (274436) Cajado da Fúria da Natureza +1: texto (6, 8, 0), arquivo (1, 6, 1)
+- OHBWING2 (102529) Justiça Sombria: texto (1, 10, 5), arquivo (1, 10, 1000)
+- OHDSW03 (90190) Espada de Ouropel: texto (10, 6, 0), arquivo (2, 4, 5)
+- PULS01 (17652) Vara de Projéteis Mágicos: texto (1, 4, 1), arquivo (0, 6, 0)
+- PULS02 (17652) Vara de Projéteis Mágicos: texto (1, 4, 1), arquivo (0, 6, 0)
+- RAVAG02 (39528) Lâmina de Osso: texto (2, 4, 3), arquivo (1, 4, 4)
+- SEKOLAH (274874) Seta do Fogo de Sekolah: texto (3, 6, 0), arquivo (0, 8, 0)
+- SENDAI (46690) Mangual Drow +3: texto (1, 6, 4), arquivo (1, 6, 6)
+- SHAKTI1 (3043) Espada Curta +4: texto (1, 6, 2), arquivo (1, 6, 4)
+- SHARSWD (18966) Espada Bastarda +1: texto (2, 4, 1), arquivo (2, 4, 4)
+- STAF12 (39628) Cajado do Poder: texto (10, 6, 0), arquivo (1, 6, 2)
+- STAF13 (39629) Cajado do Raio e do Trovão: texto (10, 6, 0), arquivo (1, 6, 2)
+- SW1H14 (18976) Espada Curta +1: texto (1, 6, 1), arquivo (1, 6, 2)
+- SW1H19 (222695) A Vingança do Vampiro: texto (1, 8, 1), arquivo (0, 0, 0)
+- SW1H31 (39453) Estrela do Dia: texto (3, 6, 0), arquivo (1, 8, 2)
+- SW1H51 (60102) Fúria Celestial: texto (10, 6, 0), arquivo (1, 10, 3)
+- SW1H68C (51884) Tição Espectral +4: texto (1, 8, 3), arquivo (1, 8, 4)
+- SW1H69C (51884) Tição Espectral +5: texto (1, 8, 3), arquivo (1, 8, 5)
+- SW2H13 (10292) Perdição das Aranhas: texto (1, 10, 2), arquivo (1, 4, 2)
+- TONGGF (274865) Língua da Escuridão Fria +4: texto (10, 4, 10), arquivo (1, 10, 4)
+- U1HAX4B (275467) Verdade de Benorg +3: texto (1, 8, 3), arquivo (1, 8, 4)
+- XAROW11 (17534) Flecha +2: texto (1, 6, 0), arquivo (1, 6, 2)
+- XBOLT06 (19358) Seta +2: texto (1, 8, 0), arquivo (1, 8, 2)
+- XCLUB (6703) Clava: texto (1, 6, 0), arquivo (1, 6, 1)
+- XSTAFHMG (6731) Cajado: texto (1, 6, 0), arquivo (1, 6, 1)
+- XU2HAM3 (6716) Martelo de Guerra: texto (1, 4, 1), arquivo (1, 4, 3)
+- XUSSWD3 (6747) Espada Curta : texto (1, 6, 0), arquivo (1, 6, 2)
+- Z0AX1HCK (298637) Beijo das Nuvens: texto (1, 6, 3), arquivo (0, 6, 0)
+- Z0BULL96 (298141) Balas do Ácido +1: texto (1, 4, 1), arquivo (1, 4, 2)
+- Z0CWARWF (17534) Flecha +2: texto (1, 6, 0), arquivo (1, 6, 2)
+- Z0CWBLTA (19358) Seta +2: texto (1, 8, 0), arquivo (1, 8, 2)
+- Z0CWBLUC (19359) Mangual +1: texto (1, 6, 2), arquivo (1, 8, 1)
+- Z0CWBLUF (19361) Maça +1: texto (1, 6, 2), arquivo (1, 8, 1)
+- Z0CWBLUI (19363) Maça-estrela +1: texto (2, 4, 1), arquivo (1, 8, 1)
+- Z0CWDRI3 (19361) Maça +1: texto (1, 6, 2), arquivo (1, 8, 1)
+- Z0CWHAMA (6716) Martelo de Guerra: texto (1, 4, 1), arquivo (1, 8, 0)
+- Z0CWHAMC (10212) Martelo de Guerra +1: texto (1, 4, 2), arquivo (1, 8, 1)
+- Z0CWHAMD (6716) Martelo de Guerra: texto (1, 4, 1), arquivo (10, 3, 0)
+- Z0CWHAME (298416) Martelo das Chamas +1: texto (1, 4, 2), arquivo (1, 8, 1)
+- Z0CWSKX1 (298985) Montante dos Sem Alma +5: texto (1, 10, 5), arquivo (2, 6, 2)
+- Z0CWSPEB (18932) Lança +1: texto (1, 6, 1), arquivo (1, 8, 1)
+- Z0CWSWDF (18966) Espada Bastarda +1: texto (2, 4, 1), arquivo (1, 10, 1)
+- Z0CWSWDL (19045) Montante +1: texto (1, 10, 1), arquivo (2, 6, 1)
+- Z0STAFDD (298688) Deleite de Delnar: texto (1, 8, 2), arquivo (1, 6, 2)
+- Z0SWDB93 (299115) Espada Bastarda do Heroísmo: texto (1, 10, 3), arquivo (2, 4, 3)
+- Z0SWDB96 (299117) Espada Bastarda +3: Fogo Frio: texto (1, 10, 3), arquivo (2, 4, 3)
+- Z0SWDC96 (298365) Cimitarra +4: texto (1, 8, 4), arquivo (1, 6, 4)
+- Z0SWDL09 (298367) Lâmina da Lua de Selûne: texto (1, 8, 2), arquivo (0, 6, 0)
+- Z4AX1HAI (298627) Machado de Gelo de Auril: texto (1, 8, 0), arquivo (0, 8, 0)
+- Z6CWISA1 (298359) Cimitarra +4: Icor: texto (1, 8, 4), arquivo (1, 12, 5)
+- Z6CWMAD1 (298480) Maça-estrela do Ácido +2: texto (2, 4, 2), arquivo (2, 6, 2)
+- Z6CWPUS1 (298529) Mangual da Pústula: texto (1, 6, 3), arquivo (1, 8, 3)
+- ZZ36DGD (274906) Sonho do Deus Morto +4, +6 contra criaturas boas: texto (2, 4, 4), arquivo (1, 8, 4)
+- ZZG7TS (274995) Matadora-de-troll +1, +4 contra Trolls: texto (2, 4, 1), arquivo (1, 4, 1)
+- ZZH6DH (298458) Martelo Anão Mata-Gigantes +5: texto (2, 4, 6), arquivo (1, 8, 5)
+
+## Força (94)
+- AMAUNAT (275070) Legado de Amaunator +3: texto 11, arquivo 0
+- BDBLUNGH (229036) Clava +1: texto 5, arquivo 0
+- BDLEAT04 (262518) Vestimenta do Metamorfo: texto 4, arquivo 6
+- BDSKGR05 (6742) Espada Longa: texto 6, arquivo 0
+- BELT06 (39637) Cinturão de Força de Gigante da Colina: texto 19, arquivo 0
+- BELT07 (39638) Cinturão de Força de Gigante da Pedra: texto 20, arquivo 0
+- BELT08 (39639) Cinturão de Força de Gigante do Gelo: texto 21, arquivo 0
+- BELT15 (229032) Cinturão Punho Forte: texto 19, arquivo 0
+- BELTSTR (274709) Cinturão de Stromnos: texto 19, arquivo 0
+- BLCKBOW (275009) O Arco Negro +3: texto 12, arquivo 6
+- BLCKSHD (17659) Escudo Grande +1: texto 15, arquivo 14
+- BLUN19 (39483) Braço do Malhador: texto 18, arquivo 0
+- BOWMESS (274537) Mensageiro de Sseth +1: texto 12, arquivo 6
+- CARSOMYR (10292) Carsomyr +5: texto 14, arquivo 13
+- DEVA (60877) Maça de Rompimento +2: texto 10, arquivo 0
+- DW#KILSW (7346) Varscona: texto 6, arquivo 5
+- DW#PTN15 (17984) Poção Vermelha: texto 3, arquivo 0
+- DW#PTN16 (17991) Poção Violeta: texto 25, arquivo 0
+- DW#PTN44 (17875) Poção de Força: texto 18, arquivo 0
+- DW#SHEAR (301495) Ficha de Mudança de Forma para Elemental da Terra: texto 25, arquivo 0
+- DW#SHFIR (301493) Ficha de Mudança de Forma para Elemental do Fogo: texto 22, arquivo 0
+- DW#SHNEA (301495) Ficha de Mudança de Forma para Elemental da Terra: texto 25, arquivo 0
+- DW#SHNFI (301493) Ficha de Mudança de Forma para Elemental do Fogo: texto 22, arquivo 0
+- DW#SHNSP (301491) Ficha de Mudança de Forma para Aranha: texto 16, arquivo 0
+- DW#SHNW2 (301479) Ficha de Lobisomem: texto 19, arquivo 0
+- DW#SHNW3 (301481) Ficha de Lobisomem Maior: texto 21, arquivo 0
+- DW#SHNWO (301485) Ficha de Mudança de Forma para Lobo: texto 17, arquivo 0
+- DW#SHSPI (301491) Ficha de Mudança de Forma para Aranha: texto 16, arquivo 0
+- DW#SHWE2 (301479) Ficha de Lobisomem: texto 19, arquivo 0
+- DW#SHWE3 (301481) Ficha de Lobisomem Maior: texto 21, arquivo 0
+- DW#SHWOL (301485) Ficha de Mudança de Forma para Lobo: texto 17, arquivo 0
+- GODBOW (6866) Arco Curto: texto 3, arquivo 0
+- HALBRD01 (6653) Alabarda: texto 5, arquivo 13
+- HALBSHA (2348) Lâmina de Suryris: texto 13, arquivo 11
+- HAMM09 (60863) Crom Faeyr: texto 25, arquivo 0
+- IPLAT05 (6685) Armadura da Escuridão: texto 15, arquivo 14
+- KILLSW01 (7346) Varscona: texto 6, arquivo 5
+- LONGCLEV (275390) Cutelo Longo +4: texto 3, arquivo 13
+- LUCKY (275017) A Cimitarra da Sorte +2: texto 8, arquivo 10
+- MIELIKK (275210) Cutelo de Mielikki +1: texto 8, arquivo 10
+- MISC99 (6653) Armadura de Placas: texto 5, arquivo 12
+- OHNPOTN1 (93615) Poção de Dragão Verde: texto 25, arquivo 0
+- POTN15 (17984) Poção Vermelha: texto 3, arquivo 0
+- POTN16 (17991) Poção Violeta: texto 25, arquivo 0
+- POTN44 (17875) Poção de Força: texto 18, arquivo 0
+- SBOWEBU (275142) Arco Curto do Entusiasmo +3: texto 6, arquivo 3
+- SKELSHLD (39970) Broquel +1: texto 4, arquivo 0
+- SKELWASU (19045) Montante +1: texto 14, arquivo 13
+- SPINE (274515) Fura-coluna +1: texto 4, arquivo 3
+- STDEATH (7348) A Lâmina da Sombra: texto 5, arquivo 4
+- STORM (275054) Arco da Tempestade +2: texto 15, arquivo 3
+- SW1H09 (207347) A Espada Sibilante: texto 4, arquivo 5
+- SW1H15A (274690) Cimitarra +3, Morte Gélida: texto 8, arquivo 10
+- SW1HWK (51884) Raio Solar da Alma: texto 8, arquivo 5
+- SW2HDEAT (39471) Ladra de Almas: texto 14, arquivo 13
+- T-HAMM04 (300651) Martelo de Arremesso +1: texto 9, arquivo 4
+- TALONGF (274855) Garra da Escuridão Fria +4: texto 8, arquivo 10
+- UFLAL2A (275198) Mangual Corrompido +1: texto 11, arquivo 13
+- UFLAL2B (274527) Mangual Martelo +2: texto 11, arquivo 13
+- UFLAL3A (274780) Mangual Rápido +2: texto 11, arquivo 13
+- UFLAL4A (274904) Mangual de Fogo +3: texto 11, arquivo 13
+- UFLAL5A (274937) Mangual Chocante +4: texto 11, arquivo 13
+- UHXBW3A (275256) Besta Pesada da Defesa +2: texto 11, arquivo 12
+- UHXBW3B (275258) Besta Pesada da Velocidade +2: texto 11, arquivo 12
+- UHXBW5A (275436) Besta Pesada de Repetição +3: texto 11, arquivo 12
+- ULBOW2A (275226) Arco Longo +1: Protetor: texto 12, arquivo 6
+- ULBOW3C (275457) Arco Longo da Ação +2: texto 12, arquivo 6
+- ULBOW5A (274786) Arco Longo +4: Martelo: texto 12, arquivo 6
+- UTSWD1A (275181) Montante Impecável: texto 13, arquivo 14
+- UTSWD3B (275331) Montante +2: Defensor: texto 13, arquivo 14
+- UTSWD4A (275426) Montante +4: Caluniadora: texto 13, arquivo 14
+- UTSWD4B (275400) Montante +3: Ruína: texto 13, arquivo 14
+- VALIANT (274723) Valente +2: texto 8, arquivo 10
+- WITHERY (275262) Mirrada +2: texto 4, arquivo 3
+- WWERING (66416) Combinado com a Lágrima da Ninfa, ele passa a permitir que druidas utilizem as energias naturais do mundo em volta deles.
+
+ESTATÍSTICAS:
+
+Habilidades Equipadas:
+- 1 feitiço adicional de druida de nível 6 e 7
+
+Peso: 1: texto 5, arquivo 0
+- XAX1H03 (6696) Machado de Batalha de Mauletar: texto 10, arquivo 0
+- XBLUN07 (19363) Maça-estrela +1: texto 11, arquivo 0
+- XCHAN03 (6673) Cota de Malha +2: texto 8, arquivo 0
+- XCLUB (6703) Clava: texto 5, arquivo 0
+- XLBOW04 (17643) Arco Longo +1: texto 6, arquivo 0
+- XLEAT03 (6652) Armadura de Couro: texto 4, arquivo 0
+- XSLNG02 (18923) Funda +1: texto 3, arquivo 0
+- XSTAFHMG (6731) Cajado: texto 5, arquivo 0
+- XSW1H09 (7347) Espada Curta +2: texto 5, arquivo 0
+- XU2HAM3 (6716) Martelo de Guerra: texto 9, arquivo 0
+- XUSSWD3 (6747) Espada Curta : texto 5, arquivo 0
+- XXBOW06 (7353) A Foice do Exército: texto 8, arquivo 0
+- Z0CWBOWI (17643) Arco Longo +1: texto 6, arquivo 12
+- Z0CWSKX1 (298985) Montante dos Sem Alma +5: texto 14, arquivo 13
+- Z0CWSWDL (19045) Montante +1: texto 14, arquivo 13
+- Z0SHLD16 (17659) Escudo Grande +1: texto 15, arquivo 14
+- Z6CWISA1 (298359) Cimitarra +4: Icor: texto 10, arquivo 8
+- Z6CWISA2 (298357) Cimitarra: Rastros de Sangue: texto 10, arquivo 8
+- ZZD5WOH (274895) Vento do Céu +4, +5 contra elementais: texto 8, arquivo 10
+
+## Peso (85)
+- BDAMUL05 (302128) Medalhão Fantasma: texto 1, arquivo 0
+- BDAX1HGH (219049) Machado de Batalha +1: texto 7, arquivo 0
+- BDBLUNGH (229036) Clava +1: texto 3, arquivo 0
+- BDCHANGH (216273) Cota de Talas +1: texto 20, arquivo 0
+- BDCLCKGH (210034) Traje do Patife: texto 4, arquivo 0
+- BDMISC13 (245489) Musgo Cobalto: texto 0, arquivo 1
+- BDSKGR05 (6742) Espada Longa: texto 4, arquivo 0
+- BDSW1HEL (218973) Espada Longa +1: texto 4, arquivo 0
+- BDSW1HGH (218976) Espada Curta +1: texto 3, arquivo 0
+- BDSW2HGH (219045) Montante +1: texto 12, arquivo 0
+- BDXBOW01 (245259) Besta Astral: texto 5, arquivo 6
+- BONEAM (275310) Talismã de Osso: texto 3, arquivo 0
+- CARSOMYR (10292) Carsomyr +5: texto 10, arquivo 7
+- CHEVIL10 (39474) Chama do Norte: texto 10, arquivo 9
+- DAGG24 (71036) Adaga +3: texto 0, arquivo 1
+- DASBOOT (6824) As Patas do Guepardo: texto 4, arquivo 0
+- DW#DWKAT (301770) Katana Drow +3: texto 6, arquivo 4
+- DW#KILSW (7346) Varscona: texto 3, arquivo 1
+- DW#PTN48 (17662) Frasco de Líquido Misterioso: texto 1, arquivo 0
+- ELFGLOV (284158) Luvas Costuradas Élficas: texto 3, arquivo 2
+- GITH (48658) Espada Prateada: texto 15, arquivo 10
+- GODBOW (6866) Arco Curto: texto 2, arquivo 0
+- HALBRD01 (6653) Alabarda: texto 5, arquivo 15
+- KILLSW01 (7346) Varscona: texto 3, arquivo 1
+- LEAT02 (16269) Armadura de Couro +1: texto 5, arquivo 15
+- LEAT12 (34186) Armadura de Couro +3: texto 15, arquivo 4
+- MISC5A (9689) Parte do Aparelho de Fissura: texto 1, arquivo 0
+- MISC7A (17258) Frango: texto 1, arquivo 2
+- MISC7B (17258) Frango: texto 1, arquivo 2
+- MISC99 (6653) Armadura de Placas: texto 5, arquivo 50
+- OHBCOM05 (96050) Pena da Asa da Planotariana: texto 0, arquivo 1
+- OHBCOM09 (91260) Pétalas de Rosa: texto 1, arquivo 0
+- OHBLUN50 (101662) Clava +1: texto 1, arquivo 2
+- OHBREW03 (100437) Vara do Labirinto: texto 1, arquivo 5
+- OHBREW05 (100445) Drowbasla: texto 2, arquivo 3
+- OHHCLAW (81993) A Garra do Leopardo Negro: texto 2, arquivo 1
+- OHHCLOAK (81687) Capa do Dragomir: texto 4, arquivo 3
+- OHHSTAT1 (95122) Estátua de Ouro: texto 1, arquivo 1000
+- OHNSLNG1 (88864) Funda Desvairada: texto 1, arquivo 0
+- PLOT02H (70689) Baralho de Muitas Coisas: texto 0, arquivo 1
+- POTN48 (17662) Frasco de Líquido Misterioso: texto 1, arquivo 0
+- SHLD19 (21314) Escudo de Pellan: texto 4, arquivo 10
+- SHLD19A (21314) Escudo de Pellan: texto 4, arquivo 10
+- SW1H68C (51884) Tição Espectral +4: texto 3, arquivo 2
+- SW1H69C (51884) Tição Espectral +5: texto 3, arquivo 1
+- TTLEAT (16269) Armadura de Couro +1: texto 5, arquivo 10
+- USHLD2A (274824) Escudo Grande Reforçado +1: texto 15, arquivo 12
+- WWERING (66416) Combinado com a Lágrima da Ninfa, ele passa a permitir que druidas utilizem as energias naturais do mundo em volta deles.
+
+ESTATÍSTICAS:
+
+Habilidades Equipadas:
+- 1 feitiço adicional de druida de nível 6 e 7
+
+Peso: 1: texto 15, arquivo 1
+- XCHAN03 (6673) Cota de Malha +2: texto 40, arquivo 0
+- XCLCK17 (10064) Traje do Arquimago Mau: texto 6, arquivo 0
+- XCLUB (6703) Clava: texto 3, arquivo 0
+- XLBOW04 (17643) Arco Longo +1: texto 3, arquivo 0
+- XLEAT03 (6652) Armadura de Couro: texto 15, arquivo 5
+- XSTAFHMG (6731) Cajado: texto 4, arquivo 0
+- XU2HAM3 (6716) Martelo de Guerra: texto 6, arquivo 0
+- XUSSWD3 (6747) Espada Curta : texto 3, arquivo 0
+- XXBOW06 (7353) A Foice do Exército: texto 5, arquivo 0
+- Z0AX2H01 (274676) Machado de Duas Mãos: texto 10, arquivo 20
+- Z0AX2H96 (298620) Machado de Duas Mãos da Fenda +5: texto 10, arquivo 20
+- Z0BOOT09 (297872) Botas do Galho Seco: texto 2, arquivo 4
+- Z0BOWC92 (298147) Arco Longo Composto da Resistência à Magia: texto 9, arquivo 3
+- Z0CWDRI3 (19361) Maça +1: texto 8, arquivo 12
+- Z0CWHAMD (6716) Martelo de Guerra: texto 6, arquivo 8
+- Z0CWWIT2 (298349) Lâmina da Aparição: texto 7, arquivo 4
+- Z0MISC29 (297623) Corpo de Mulher: texto 130, arquivo 13
+- Z0MSTR86 (298470) Maça-Estrela da Glória : texto 0, arquivo 8
+- Z0SHLD16 (17659) Escudo Grande +1: texto 12, arquivo 25
+- Z0SHLD17 (298914) Escudo de Corpo +1, +4 contra Projéteis: texto 20, arquivo 12
+- Z0SHLD93 (298977) Escudo Pequeno da Fortitude: texto 6, arquivo 3
+- Z1GENGBO (297639) Garrafa Tocada por Fantasma: texto 0, arquivo 1
+- Z1GENVBO (297641) Garrafa de Veira: texto 0, arquivo 1
+- Z5KEYDU (297964) Chave Duergar: texto 1, arquivo 0
+- Z5SWDLWB (298349) Lâmina da Aparição: texto 7, arquivo 4
+- Z6HEART1 (297713) Coração Ressecado: texto 0, arquivo 1
+- Z6HEART6 (297713) Coração Ressecado: texto 0, arquivo 1
+- Z6HEART7 (297713) Coração Ressecado: texto 0, arquivo 1
+- Z6HEART8 (297713) Coração Ressecado: texto 0, arquivo 1
+- Z6STELE1 (297715) Estela Religiosa: texto 0, arquivo 1
+- Z6STELE2 (297715) Estela Religiosa: texto 0, arquivo 1
+- Z6STELE3 (297715) Estela Religiosa: texto 0, arquivo 1
+- Z6STELE4 (297715) Estela Religiosa: texto 0, arquivo 1
+- Z6STELE5 (297716) Estela Religiosa: texto 0, arquivo 1
+- Z6SWDLHA (298411) "Cera Sumat", Vingadora Sagrada: texto 5, arquivo 4
+- ZAMUL01Z (299682) Colar dos Projéteis: texto 11, arquivo 1
+- ZSHLD19Z (299709) Escudo Grande +2: texto 4, arquivo 10
+
+## Acerto (63)
+- AROWTRN (274574) Flecha de Translocação +1: texto 3, arquivo -3
+- ARROPHEO (18976) Espada Curta +1: texto 1, arquivo 32767
+- AURSTAF (66366) Cajado do Aríete +4: texto 4, arquivo 3
+- AX1H10 (39524) Ponta Celeste: texto 3, arquivo 0
+- BDBLUN06 (262237) O Cajado Desconjurado: texto 2, arquivo -2
+- BDBONE02 (245622) Clava de Ettin: texto 5, arquivo -5
+- BOWPHEO (18976) Espada Curta +1: texto 1, arquivo 0
+- CARSOMYR (10292) Carsomyr +5: texto 2, arquivo 5
+- CDXBOWBM (283951) Besta de Bren Muller: texto 5, arquivo 3
+- CHALCY1 (7348) A Lâmina da Sombra: texto 3, arquivo 5
+- CHALCY2 (7348) A Lâmina da Sombra: texto 3, arquivo 5
+- COMPS18 (20882) Espada de Balduran: texto 4, arquivo 0
+- CYNICIS (275097) Cinismo +4: texto 2, arquivo 4
+- DAISY (275011) Margarida +3: texto 5, arquivo 3
+- DARTMEL (10043) Adaga de Osso: texto 1, arquivo 4
+- DEMOSUM4 (36338) Montante +2: texto 2, arquivo 4
+- DEVA (60877) Maça de Rompimento +2: texto 2, arquivo 3
+- DW#BALWP (71048) Mangual +3: texto 3, arquivo 5
+- DW#KILSW (7346) Varscona: texto 2, arquivo 50
+- DW#UDKAK (301693) Katana Mágica +2: texto 2, arquivo 0
+- GORCAMB (36338) Montante +2: texto 2, arquivo 4
+- GORWOM4 (46690) Mangual Drow +3: texto 3, arquivo 4
+- HALBRD01 (6653) Alabarda: texto 3, arquivo 0
+- HGBER01 (19045) Montante +1: texto 1, arquivo 5
+- HOLDFST (275138) Flecha de Contenção +1: texto 1, arquivo -1
+- J#JANBOL (304627) Companheiro Enxameiro Mestre de Flash: texto 1, arquivo 0
+- JHOSWD2 (274416) Lâmina Restaurada de Aihonen +5: texto 1, arquivo 5
+- JHOSWD3 (274870) Lâmina Cantante de Aihonen +5: texto 1, arquivo 5
+- KILLSW01 (7346) Varscona: texto 2, arquivo 50
+- LXBOWBM (275252) Besta de Bren Muller: texto 5, arquivo 3
+- MARILI (4421) Espada Flamejante: texto 1, arquivo 2
+- MYBOLT (18976) Espada Curta +1: texto 1, arquivo 0
+- OHBWING2 (102529) Justiça Sombria: texto 5, arquivo 50
+- PSTAFM0E (227624) Legado de Narbucchad +1: texto 2, arquivo 1
+- RAVAG02 (39528) Lâmina de Osso: texto 3, arquivo 0
+- SENDAI (46690) Mangual Drow +3: texto 3, arquivo 6
+- SHAKTI1 (3043) Espada Curta +4: texto 2, arquivo 4
+- SHARSWD (18966) Espada Bastarda +1: texto 1, arquivo 4
+- SW1H14 (18976) Espada Curta +1: texto 1, arquivo 2
+- SW1H18 (220882) Espada de Balduran: texto 4, arquivo 0
+- SW1H68C (51884) Tição Espectral +4: texto 3, arquivo 4
+- SW1H69C (51884) Tição Espectral +5: texto 3, arquivo 5
+- U1HAX4B (275467) Verdade de Benorg +3: texto 3, arquivo 4
+- U2HAM2A (275196) Martelo de Guerra Gigante: texto 2, arquivo -2
+- UAROW3B (275288) Flecha Martelo +1: texto 5, arquivo -5
+- UHALB2C (275185) Alabarda Gigante: texto 1, arquivo -1
+- UHXBW2A (275190) Besta Pesada Melhorada: texto 4, arquivo 1
+- UHXBW3A (275256) Besta Pesada da Defesa +2: texto 4, arquivo 2
+- UHXBW3B (275258) Besta Pesada da Velocidade +2: texto 4, arquivo 2
+- UHXBW4A (275438) Besta Pesada Reforçada +4: texto 4, arquivo 2
+- UHXBW5A (275436) Besta Pesada de Repetição +3: texto 5, arquivo 3
+- ULXBW2A (275192) Besta Leve Melhorada: texto 4, arquivo 1
+- ULXBW3A (275337) Besta Leve da Defesa +2: texto 4, arquivo 2
+- ULXBW3B (275335) Besta Leve da Velocidade +2: texto 4, arquivo 2
+- ULXBW5A (275434) Besta Leve de Repetição +3: texto 5, arquivo 3
+- UTSWD2A (275206) Montante Gigante: texto 1, arquivo -1
+- XXBOW06 (7353) A Foice do Exército: texto 1, arquivo 3
+- Z0CWSKX1 (298985) Montante dos Sem Alma +5: texto 5, arquivo 2
+- Z0SLNG89 (298285) Funda da Resistência +1: texto 1, arquivo 2
+- Z0SWDLDB (298401) Perdição da Morte: texto 4, arquivo -4
+- Z5DAGGSH (298248) Gancho de Sulo: texto 2, arquivo -2
+- Z6CWISA1 (298359) Cimitarra +4: Icor: texto 4, arquivo 5
+- ZZL6GH (298260) Caça-Goblins: texto 2, arquivo 0
+
+## Destreza (28)
+- BRAC07 (7383) As Mãos Brigonas: texto 18, arquivo 0
+- DW#PTN16 (17991) Poção Violeta: texto 3, arquivo 0
+- DW#PTN19 (17859) Poção de Agilidade: texto 18, arquivo 0
+- DW#SHBRP (301483) Ficha de Mudança de Forma para Urso: texto 12, arquivo 0
+- DW#SHEAR (301495) Ficha de Mudança de Forma para Elemental da Terra: texto 10, arquivo 0
+- DW#SHFIR (301493) Ficha de Mudança de Forma para Elemental do Fogo: texto 25, arquivo 0
+- DW#SHNBR (301483) Ficha de Mudança de Forma para Urso: texto 12, arquivo 0
+- DW#SHNEA (301495) Ficha de Mudança de Forma para Elemental da Terra: texto 10, arquivo 0
+- DW#SHNFI (301493) Ficha de Mudança de Forma para Elemental do Fogo: texto 25, arquivo 0
+- DW#SHNSA (301489) Ficha de Mudança de Forma para Salamandra: texto 19, arquivo 0
+- DW#SHNSP (301491) Ficha de Mudança de Forma para Aranha: texto 16, arquivo 0
+- DW#SHNW1 (301477) Ficha de Lobisomem Menor: texto 16, arquivo 0
+- DW#SHNW2 (301479) Ficha de Lobisomem: texto 17, arquivo 0
+- DW#SHNW3 (301481) Ficha de Lobisomem Maior: texto 20, arquivo 0
+- DW#SHNWO (301485) Ficha de Mudança de Forma para Lobo: texto 18, arquivo 0
+- DW#SHNWY (301487) Ficha de Mudança de Forma para Wyvern: texto 17, arquivo 0
+- DW#SHSAL (301489) Ficha de Mudança de Forma para Salamandra: texto 19, arquivo 0
+- DW#SHSPI (301491) Ficha de Mudança de Forma para Aranha: texto 16, arquivo 0
+- DW#SHWE1 (301477) Ficha de Lobisomem Menor: texto 16, arquivo 0
+- DW#SHWE2 (301479) Ficha de Lobisomem: texto 17, arquivo 0
+- DW#SHWE3 (301481) Ficha de Lobisomem Maior: texto 20, arquivo 0
+- DW#SHWOL (301485) Ficha de Mudança de Forma para Lobo: texto 18, arquivo 0
+- DW#SHWYV (301487) Ficha de Mudança de Forma para Wyvern: texto 17, arquivo 0
+- NPCHAN (51942) Armadura da Família Corthala: texto 18, arquivo 32786
+- NPSW04 (51945) Espada da Família Corthala: texto 18, arquivo 32786
+- POTN16 (17991) Poção Violeta: texto 3, arquivo 0
+- POTN19 (17859) Poção de Agilidade: texto 18, arquivo 0
+- XBRAC07 (7383) As Mãos Brigonas: texto 18, arquivo 0
+
+## Inteligência (9)
+- BELT15 (229032) Cinturão Punho Forte: texto 6, arquivo 0
+- DW#PTN15 (17984) Poção Vermelha: texto 25, arquivo 0
+- OHDSW2HA (80754) Espada Abissal: texto 1, arquivo 512
+- OHDSW2HB (80755) Espada Abissal: texto 1, arquivo 512
+- OHDSW2HC (80756) Espada Abissal: texto 1, arquivo 512
+- OHDSW2HD (80757) Espada Abissal: texto 1, arquivo 512
+- OHNPOTN1 (93615) Poção de Dragão Verde: texto 3, arquivo 0
+- POTN15 (17984) Poção Vermelha: texto 25, arquivo 0
+- WANDTRP (274908) Vara de Detecção de Armadilha: texto 9, arquivo 521
+
+## Constituição (6)
+- DW#PTN16 (17991) Poção Violeta: texto 3, arquivo 0
+- DW#PTN28 (17953) Poção de Fortitude: texto 18, arquivo 0
+- NPSW04 (51945) Espada da Família Corthala: texto 16, arquivo 24080
+- OHNPOTN1 (93615) Poção de Dragão Verde: texto 3, arquivo 0
+- POTN16 (17991) Poção Violeta: texto 3, arquivo 0
+- POTN28 (17953) Poção de Fortitude: texto 18, arquivo 0
+
+## Sabedoria (5)
+- DW#PTN15 (17984) Poção Vermelha: texto 3, arquivo 512
+- DW#PTN43 (17874) Poção de Discernimento: texto 18, arquivo 512
+- HARP (274891) A Harpa Sem Cordas: texto 13, arquivo 525
+- POTN15 (17984) Poção Vermelha: texto 3, arquivo 512
+- POTN43 (17874) Poção de Discernimento: texto 18, arquivo 512
+
+## Carisma (2)
+- RING30 (39598) Anel de Influência Humana: texto 18, arquivo 0
+- ZRING30Z (299704) Anel do Encanto: texto 18, arquivo 0
+
+578 numeros diferentes em 423 itens, 360 textos

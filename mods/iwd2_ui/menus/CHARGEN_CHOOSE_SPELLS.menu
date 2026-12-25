@@ -1,0 +1,220 @@
+`
+-- 0 solta, 2 escolhida, 3 ja conhecida
+function ui2QuadroMagia(i)
+	local m = chargen.choose_spell[i]
+	return m and (m.known and 3 or m.enabled and 2) or 0
+end
+`
+menu
+{
+	name 'CHARGEN_CHOOSE_SPELLS'
+	align center center
+	modal
+	ignoreesc
+	onOpen
+	"
+			Infinity_PlaySound('GAM_03')
+			table.sort(chargen.choose_spell, sortBySpellName)
+			currentChargenChooseMageSpell = nil
+			for idx, spell in pairs(chargen.choose_spell) do
+				if spell.enabled then
+					createCharScreen:OnLearnMageSpellButtonClick(idx)
+				end
+			end
+			needSpecialist = false
+		"
+	onClose
+	"
+			Infinity_PlaySound('GAM_04')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 223 28 578 37
+		text "LEVEL_UP_TITLE"
+		text style "title"
+		text align center center
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "ui2SemPagina()"
+		bitmap lua "ui2RetratoCg()"
+	}
+	label
+	{
+		area 323 78 678 659
+		mosaic UI2CGLIS
+	}
+	label
+	{
+		area 333 82 461 28
+		text lua "getUiString(chargen.title) .. ': ' .. getUiString('LEVEL_LABEL') .. ' ' .. chargen.currentSpellLevelChoice"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	label
+	{
+		area 349 142 329 50
+		bam UI2CABEC
+	}
+	label
+	{
+		area 358 151 262 36
+		text "SPELLS_REMAINING_NORMAL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 634 151 38 36
+		text lua "chargen.extraSpells"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	list
+	{
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMagia(ui2NaGrade(rowNumber, 1))" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 1)] ~= nil" bam lua "spellBook[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 1)].key].groundicon" align center center }
+		}
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMagia(ui2NaGrade(rowNumber, 2))" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 2)] ~= nil" bam lua "spellBook[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 2)].key].groundicon" align center center }
+		}
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMagia(ui2NaGrade(rowNumber, 3))" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 3)] ~= nil" bam lua "spellBook[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 3)].key].groundicon" align center center }
+		}
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMagia(ui2NaGrade(rowNumber, 4))" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 4)] ~= nil" bam lua "spellBook[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 4)].key].groundicon" align center center }
+		}
+		column { width 17
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMagia(ui2NaGrade(rowNumber, 5))" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 5)] ~= nil" bam lua "spellBook[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 5)].key].groundicon" align center center }
+		}
+		column { width 15
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMagia(ui2NaGrade(rowNumber, 6))" }
+			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 6)] ~= nil" bam lua "spellBook[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 6)].key].groundicon" align center center }
+		}
+		area 350 203 343 429
+		rowheight 54
+		hidehighlight
+		table "ui2Grade(chargen.choose_spell)"
+		var ui2LinhaMagia
+		scrollbar 'UI2ROLA'
+		action
+		"
+			local i = ui2NaGrade(ui2LinhaMagia, math.min(math.max(cellNumber or 1, 1), 6))
+			currentChargenChooseMageSpell = chargen.choose_spell[i] and i or nil
+			if currentChargenChooseMageSpell then
+				if not chargen.choose_spell[i].known then
+					createCharScreen:OnLearnMageSpellButtonClick(i)
+				end
+				needSpecialist = false
+				if chargen.extraSpells == 0 and not createCharScreen:IsDoneButtonClickable() then
+					createCharScreen:OnLearnMageSpellButtonClick(i)
+					needSpecialist = true
+				end
+			end
+			cellNumber = nil
+		"
+		actionAlt
+		"
+			local i = ui2NaGrade(ui2LinhaMagia, math.min(math.max(cellNumber or 1, 1), 6))
+			currentChargenChooseMageSpell = chargen.choose_spell[i] and i or nil
+			if currentChargenChooseMageSpell then
+				needSpecialist = false
+			end
+			cellNumber = nil
+		"
+	}
+	button
+	{
+		area 351 637 324 41
+		bam UI2GRA
+		sequence 0
+		text lua "Infinity_FetchString(engine_mode == 0 and 24411 or 34210)"
+		text style "button"
+		text point 10
+		clickable lua "chargen.extraSpells > 0"
+		text point 11
+		action
+		"
+			autopickSpells()
+		"
+	}
+	text
+	{
+		area 730 196 266 417
+		text lua "chooseSpellOrGeneralHelp()"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		on return
+		clickable lua "createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text lua "nextOrDone()"
+		text style "button"
+		text point 10
+		clickable lua "createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+}

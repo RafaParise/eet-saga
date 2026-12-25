@@ -1,0 +1,622 @@
+// univo_eet em pt-BR (UTF-8), escrito para o EET do Rafael
+@1 = ~Armas de arremesso em todas as lojas~
+@2 = ~Este mod é só para o EET (Enhanced Edition Trilogy).~
+@3 = ~Falta um dos itens de base do jogo.~
+@10 = ~Machados de duas mãos~
+@20 = ~Item único que a equipe já tem sai das lojas~
+@30 = ~Recrutáveis sem missão presa ao lugar esperam na Estalagem do Braço Amigo (só jogo novo)~
+@40 = ~Recrutáveis do BG1 e de Dragonspear com equipamento e proficiências do Rafael~
+@110 = ~Adaga de Arremesso +2~
+@111 = ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. O encantamento, mais forte que o habitual, guia a lâmina até o alvo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+2
+Dano (arremessado): 1d4+2
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+@120 = ~Machado de Arremesso +2~
+@121 = ~Um machado de cabo curto, equilibrado para o arremesso e encantado com esmero. Ao contrário dos modelos mais caros, este não volta à mão de quem o arremessa.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+3
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+@130 = ~Martelo de Arremesso +2~
+@131 = ~Um martelo de cabeça compacta, equilibrado para o arremesso e encantado para acertar com mais força.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+@140 = ~Azagaia +1~
+@141 = ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta foi encantada.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d6+1
+Dano (arremessado): 1d6+1
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+@142 = ~Azagaia +2~
+@143 = ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta foi encantada.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+2
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+@210 = ~Machado de Duas Mãos~
+@211 = ~Machado de Duas Mãos +1~
+@212 = ~Machado de Duas Mãos +2~
+@213 = ~Machado de Duas Mãos +3~
+@220 = ~Este machado de lâmina larga e cabo comprido exige as duas mãos. O que perde em rapidez e em defesa, por não deixar espaço para um escudo, ele devolve em cada golpe.
+
+ESTATÍSTICAS:
+
+Dano: 1d12
+Tipo de Dano: Corte
+Fator de Velocidade: 9
+Tipo de Proficiência: Machado
+Tipo: Duas mãos
+Requer:
+ 14 Força
+
+Peso: 14~
+@221 = ~Este machado de lâmina larga e cabo comprido exige as duas mãos. O que perde em rapidez e em defesa, por não deixar espaço para um escudo, ele devolve em cada golpe. O aço foi encantado, o que o deixa mais leve e mais certeiro.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano: 1d12+1
+Tipo de Dano: Corte
+Fator de Velocidade: 8
+Tipo de Proficiência: Machado
+Tipo: Duas mãos
+Requer:
+ 14 Força
+
+Peso: 13~
+@222 = ~Este machado de lâmina larga e cabo comprido exige as duas mãos. O que perde em rapidez e em defesa, por não deixar espaço para um escudo, ele devolve em cada golpe. O aço foi encantado, o que o deixa mais leve e mais certeiro.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d12+2
+Tipo de Dano: Corte
+Fator de Velocidade: 7
+Tipo de Proficiência: Machado
+Tipo: Duas mãos
+Requer:
+ 14 Força
+
+Peso: 12~
+@223 = ~Este machado de lâmina larga e cabo comprido exige as duas mãos. O que perde em rapidez e em defesa, por não deixar espaço para um escudo, ele devolve em cada golpe. O aço foi encantado, o que o deixa mais leve e mais certeiro.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d12+3
+Tipo de Dano: Corte
+Fator de Velocidade: 6
+Tipo de Proficiência: Machado
+Tipo: Duas mãos
+Requer:
+ 14 Força
+
+Peso: 11~
+
+// 600: racas e sub-racas. 6xx = nome no menu e na ficha; 7xx = descricao.
+@50 = ~Sistema de raças e sub-raças: toda raça tem as suas, e cada recrutável traz a dele na ficha~
+@51 = ~Instale antes o mod Subrace (sub-raças de Icewind Dale II).~
+@60 = ~Luzes Dançantes, Escuridão e Fogo das Fadas aparecem na escolha de magias~
+@612 = ~Elfo do Sol~
+@613 = ~Elfo do Bosque~
+@614 = ~Avariel~
+@615 = ~Anão do Escudo~
+@616 = ~Halfling Pés-Leves~
+@617 = ~Gnomo das Rochas~
+@618 = ~Meio-Elfo da Lua~
+@619 = ~Meio-Elfo do Bosque~
+@620 = ~Meio-Drow~
+@621 = ~Meio-Orc da Montanha~
+@622 = ~Meio-Orc Cinzento~
+@712 = ~Os elfos do sol, ou elfos dourados, têm pele cor de bronze e cabelos dourados, acobreados ou negros. São o povo de Evermeet e das antigas cortes élficas: estudiosos da magia, pacientes e orgulhosos da própria linhagem.
+
+Vantagens:
+ +1 Inteligência
+
+Desvantagens:
+ -1 Constituição~
+@713 = ~Os elfos do bosque, ou elfos acobreados, vivem em pequenas comunidades nas florestas antigas, como Shilmista e a Floresta Alta. São mais fortes que os outros elfos, reservados com estranhos e melhores caçadores do que estudiosos.
+
+Vantagens:
+ +1 Força
+ +5 Mover-se em Silêncio
+ +5 Esconder-se nas Sombras
+
+Desvantagens:
+ -1 Inteligência~
+@714 = ~Os avariel são os elfos alados, raríssimos em Faerûn, devotos de Aerdrie Faenya. Têm ossos leves e feições delicadas. Quem perde as asas, como Aerie, carrega para sempre a saudade do céu.
+
+Vantagens:
+ +1 Destreza
+ +1 Sabedoria
+
+Desvantagens:
+ -1 Constituição
+ Não voa: o jogo não tem voo para personagens
+ Recebe apenas 95% da experiência~
+@715 = ~Os anões do escudo são os anões mais comuns do norte de Faerûn. Perderam muitos reinos para orcs e goblins, e carregam a memória de cada salão que caiu. São ferreiros, mineiros e guerreiros teimosos.
+
+É a sub-raça padrão: tem as vantagens e desvantagens de todo anão, sem outras mudanças.~
+@716 = ~Os pés-leves são os halflings mais comuns de Faerûn. Gostam de viajar, de gente nova e de histórias, e se misturam bem com os outros povos.
+
+É a sub-raça padrão: tem as vantagens e desvantagens de todo halfling, sem outras mudanças.~
+@717 = ~Os gnomos das rochas são os gnomos mais comuns da superfície. Inventores, joalheiros e ilusionistas, levam a curiosidade e o bom humor muito a sério.
+
+É a sub-raça padrão: tem as vantagens e desvantagens de todo gnomo, sem outras mudanças.~
+@718 = ~Filhos de humanos e elfos da lua, os elfos que mais convivem com os humanos. É a origem mais comum entre os meio-elfos de Faerûn.
+
+É a sub-raça padrão: tem as vantagens e desvantagens de todo meio-elfo, sem outras mudanças.~
+@719 = ~Filhos de humanos e elfos do bosque, criados perto da mata ou dentro dela. Herdam o passo leve do lado élfico.
+
+Vantagens:
+ +5 Mover-se em Silêncio
+ +5 Esconder-se nas Sombras
+
+Desvantagens:
+ nenhuma~
+@720 = ~Filhos de humanos e drow, raros e malvistos nos dois mundos. Herdam um pouco da magia do Subterrâneo, sem a resistência à magia nem a fraqueza à luz do dia.
+
+Vantagens:
+ +1 nas Jogadas de Salvamento contra magias
+ Fogo das Fadas 1/dia
+ Luzes Dançantes 1/dia
+ Escuridão 1/dia
+
+Desvantagens:
+ Recebe apenas 95% da experiência~
+@721 = ~Descendentes dos orcs da montanha, os mais numerosos do norte, que descem da Espinha do Mundo para saquear.
+
+É a sub-raça padrão: tem as vantagens e desvantagens de todo meio-orc, sem outras mudanças.~
+@722 = ~Descendentes dos orcs cinzentos, tribos andarilhas e muito religiosas, guiadas por clérigos e presságios.
+
+Vantagens:
+ +1 Sabedoria
+
+Desvantagens:
+ -1 Constituição~
+
+@70 = ~Quem se despede da equipe para sempre passa a esperar na estalagem~
+@80 = ~Na classe dupla, as estrelas de perícia da classe antiga continuam valendo sempre~
+@90 = ~Classe dupla: um manual antes da escolha e um resumo do que muda antes de confirmar~
+@91 = ~Ninguém com arma ou armadura que não pode usar, e todo conjurador com magias~
+@92 = ~Capacetes de formas variadas~
+@93 = ~Classes fracas reforçadas: monge no começo, ladrão de classe única e discípulo do dragão~
+@94 = ~Toda raça pode ser qualquer classe, também o gnomo em todas as escolas de magia~
+@95 = ~Quem não faz magia leva o que o ofício pede: poção de cura, antídoto e uns trocados~
+@96 = ~Feiticeiros com a quantidade certa de magias por dia~
+@101 = ~Reforço da saga (Univo):
+- Nível 1: disciplina do noviço, +2 para acertar e +2 de dano. No nível 12 os punhos já são mágicos e ela dá lugar a eles.
+- Níveis 1, 3, 5 e 7: +3 pontos de vida em cada um.~
+@102 = ~Reforço da saga (Univo), só para o ladrão de classe única:
+- Níveis 4, 8, 12, 16, 20 e 24: +1 para acertar e +1 de dano em cada um.
+- Níveis 10 e 20: meio ataque a mais por rodada em cada um.~
+@103 = ~Reforço da saga (Univo), só para o ladrão de classe única:
+- Níveis 10 e 20: meio ataque a mais por rodada em cada um.~
+@104 = ~Reforço da saga (Univo):
+- Nível 7: imune a paralisia.
+- Nível 13: imune a encantamento e controle.~
+@97 = ~Armas de arremesso também nas estalagens que vendem armas~
+@98 = ~Os itens únicos do Black Pits à venda no BG1 e no BG2~
+@99 = ~Arsenal no começo do Black Pits: um de cada, no chão~
+@740 = ~Sub-raça escolhida na criação do personagem, também com o mouse~
+@750 = ~Bônus das sub-raças contra goblins, gigantes e aberrações passam a valer~
+@760 = ~Quem tem duas classes recebe os poderes do nível ao subir, com ou sem kit~
+@770 = ~Um familiar para cada pessoa da equipe que lança Encontrar Familiar~
+@780 = ~Neera acompanha como convidada na missão dela, com a equipe cheia (BG1)~
+@781 = ~Já somos seis. Venha conosco como convidada até resolvermos o seu problema.~
+@782 = ~Sim, <CHARNAME>? Ainda estou aqui, e ainda não explodi nada. Hoje.~
+@783 = ~Abriu uma vaga no grupo, Neera. Entre de vez.~
+@784 = ~Vamos nos separar por enquanto. Espere por mim aqui.~
+@785 = ~Vamos nos separar por enquanto. Espere por mim na Estalagem do Braço Amigo.~
+@786 = ~Não é nada. Vamos em frente.~
+@790 = ~Universo único: magias, poções, munição, bolsas e armas comuns de um jogo da saga à venda nos outros~
+@800 = ~Icewind Dale 2: os nove objetos prontos que ninguém entregava estão à venda, e a carta de Garradun pode ser aberta~
+@801 = ~Mangual Lacerante dos Elementos +5~
+@802 = ~Um mangual feito para quem não pretende golpear duas vezes. A cabeça de ferro arde de um lado e congela do outro, e a ferida que ela abre continua sangrando.
+
+ESTATÍSTICAS:
+
+Dano: 1d6 +5
+TAC0: +5
+Tipo de dano: contusão
+Especial:
+– Chama: +1d6 de dano de fogo
+– Gelo: +1d6 de dano de frio
+– Lacerante: a ferida continua sangrando~
+@803 = ~Armadura de Couro contra Encantos~
+@804 = ~Couro batido e tratado com óleos encantados. Quem a veste não se deixa levar por amizades que nasceram de um feitiço.
+
+ESTATÍSTICAS:
+
+Classe de Armadura: 8
+Especial:
+– Imunidade à magia Enfeitiçar Pessoa
+
+Requer: 4 de Força~
+@805 = ~Anel da Vigília~
+@806 = ~Uma argola simples de metal, sempre um pouco fria. Quem a usa sente-se desperto, mesmo na terceira noite sem descanso.
+
+ESTATÍSTICAS:
+
+Imunidade à magia Sono~
+@807 = ~Anel da Beleza~
+@808 = ~Este anel recebeu a bênção de Sune, deusa da beleza, do amor e da paixão.
+
+ESTATÍSTICAS:
+
+Carisma: +1~
+@809 = ~Escudo Grande da Sorte~
+@811 = ~Escudo do Bárbaro~
+@813 = ~Broquel do Santuário +1~
+@814 = ~Um escudo redondo e pequeno, preso ao antebraço, leve e levemente morno ao toque.
+
+ESTATÍSTICAS:
+
+Classe de Armadura: +1
+Especial:
+– Lança Santuário uma vez por dia
+
+Requer: 4 de Força~
+@815 = ~Arco Curto Composto +1~
+@816 = ~Feito de camadas de chifre, madeira ou osso, com a curva invertida: continua com forma de arco mesmo sem a corda.
+
+ESTATÍSTICAS:
+
+Dano: +2
+TAC0: +1
+Tipo de dano: projétil
+Velocidade: 5
+Proficiência: arco curto
+Duas mãos
+
+Requer: 3 de Força~
+@817 = ~Vara da Dispensa~
+@818 = ~Aponte a vara para uma criatura invocada e diga a palavra de comando: se ela não resistir, volta na hora para o plano de onde veio.
+
+ESTATÍSTICAS:
+
+Lança a magia Dispensar
+
+Requer: 9 de Inteligência~
+@820 = ~Carta em pergaminho gasto, lacrada com cera. Do lado de fora, com letra trêmula: "De Garradun Tanner, para minha amada Raina, aos cuidados do Capitão Mariner, Inverno Remoto".
+
+A cera é barata e o pergaminho cede com um pouco de vapor. Com cuidado, dá para copiar o que está escrito e devolver o lacre ao lugar (use a carta para abri-la).~
+@821 = ~Carta de Garradun, aberta~
+@810 = ~Um escudo grande de metal, com runas que brilham de leve no escuro. Dizem que quem o carrega tropeça sempre para o lado certo.
+
+ESTATÍSTICAS:
+
+Classe de Armadura: +2
+Especial:
+– Testes de resistência: +1 em todos
+
+Requer: 12 de Força~
+@812 = ~Um escudo grande de metal, coberto de runas grosseiras que brilham de leve no escuro. Quem o carrega aguenta mais uma noite, mais um golpe e mais um inverno.
+
+ESTATÍSTICAS:
+
+Classe de Armadura: +2
+Especial:
+– Constituição: +1
+
+Requer: 12 de Força~
+@822 = ~A letra por dentro é firme e apressada, nada parecida com a do lado de fora. O texto é curto e vai direto ao ponto:
+
+Targos: três navios ou menos, e talvez algumas dezenas de infantes e arqueiros. Dois sacerdotes no pavilhão do templo, com recrutas trazidos de Luskan. A tomada das vias de água pelos goblins parece ter fechado a passagem de novos reforços. Não ouvi falar de reforços vindos de outro lugar além dos nossos amigos de Luskan.
+
+Bremen: a cidade deve cair logo. Targos não consegue mover navios pela baía, graças aos nossos aliados scrags. Pelo que contam os soldados feridos de Bremen, eles não vão resistir. Vocês poderão trazer forças do norte sem temer ataques de lá.
+
+Bryn Shander: com as nossas forças em campo e o Vau de Shaengarne em nossas mãos, a capital não consegue abastecer as cidades ao redor. Os ataques rápidos dos bugbears às caravanas tornaram quase impossível que as Dez Cidades se ajudem. Bosque Desolado mandou quase todos os homens aptos para Bryn Shander, em vez de mandá-los a Targos, e Abrigo-leste fez o mesmo. As duas estão prontas para cair, se quisermos ampliar o nosso domínio na região. Uns trezentos ou quatrocentos homens esperam em Bryn Shander, com um punhado de voluntários do Clã Battlehammer. A maioria é milícia, com poucos mercenários experientes. Não precisamos nos preocupar com Silverymoon nem com as outras comunidades do leste: só dois voluntários chegaram, e já estão fora de ação.~
+@830 = ~Sim, estou pronto.~
+@829 = ~A viagem ao Vale do Vento Gelado acontece por um feitiço acidental do seu personagem (Maladernoth, o lugar e o baú continuam)~
+@831 = ~Então fiquem juntos, perto do fogo, e não digam nada. É um feitiço de distância: uma palavra a mais e ele vira outra coisa. Muito bem... *Ele começa a recitar, para no meio do verso e arregala os olhos.* <CHARNAME>, por que as suas mãos estão brilhando?~
+@832 = ~Não sou eu! As palavras estão saindo sozinhas!~
+@833 = ~Achei que faltava um verso. Só completei.~
+@834 = ~Esse verso não é meu! Isso não dobra a distância, dobra os anos! Há alguma coisa no seu sangue, uma coisa muito velha, e ela está puxando a correnteza para trás!~
+@835 = ~Escute, depressa. Não consigo mais parar, só segurar a porta. Se vocês caírem no passado, nem uma palavra sobre o que ainda vai acontecer. São mercenários do sul e pronto. Quando terminarem o que precisa ser feito lá, o feitiço se desfaz e traz vocês para cá.~
+@836 = ~Para que ano estamos indo?~
+@837 = ~Maladernoth, segure isso!~
+@838 = ~Se eu soubesse, não estaria gritando!~
+@839 = ~Desta vez fiz tudo diferente. Nada de versos, só gestos, e você fica de boca fechada. Assim. Agora é só... Ah, não. O ar está com cheiro de neve outra vez. <CHARNAME>, o que você fez?~
+@840 = ~Nada! Nem abri a boca!~
+@841 = ~Talvez eu tenha espirrado.~
+@842 = ~É o eco da primeira viagem. Ele ficou guardado no seu sangue, e o meu feitiço o acordou. Está puxando para trás de novo, só que menos: umas seis décadas, talvez. Vocês já conhecem a regra. Silêncio sobre o que ainda vai acontecer!~
+@843 = ~E eu passei quatro dias olhando para esta lareira. Quatro dias, <CHARNAME>. Vocês voltam com meses de barba e cicatriz, e o meu chá ainda nem acabou.~
+@844 = ~Para não enlouquecer, fui reler as crônicas de Abrigo-leste. As de quase noventa anos atrás. Lá estava: forasteiros do sul, que ninguém sabia de onde vinham, salvaram o vale e sumiram no meio de um clarão. Meu avô me contava essa história na hora de dormir. Eu mandava ele inventar uma melhor.~
+@845 = ~Então sempre fomos nós.~
+@846 = ~E as feras que atacavam o seu povo agora?~
+@847 = ~O mal que voltou a se mexer agora tinha raiz lá atrás, e vocês o arrancaram pela raiz. Na noite em que partiram, as feras debandaram e os mortos sossegaram. Não me peça para explicar. Sou um mago mediano, e este assunto é para deuses ou para bêbados.~
+@848 = ~E desta vez não passou nem uma hora. O eco se gastou inteiro na volta: eu senti o laço se romper. Pode espirrar à vontade, <CHARNAME>. Acabou.~
+@849 = ~Se a sua magia nos puxar de novo, Maladernoth, quem paga a conta é você.~
+@850 = ~O feitiço que saiu errado
+
+Maladernoth ia nos mandar ao Vale do Vento Gelado, mas eu disse um verso que não conhecia, e o feitiço de distância virou feitiço de tempo. Ele diz que foi alguma coisa no meu sangue. Estamos caindo no passado, sem saber em que ano. A regra é uma só: não contar a ninguém o que ainda vai acontecer. Quando terminarmos o que precisa ser feito, o feitiço nos traz de volta.~
+@851 = ~Perdidos no passado
+
+Chegamos a Abrigo-leste, no Vale do Vento Gelado, e o ano aqui é 1281. Faltam quase noventa anos para o dia em que saímos da Barba de Ulgoth: ninguém que eu conheço nasceu ainda, fora os elfos. Somos mercenários do sul e pronto. É preciso atravessar este inverno sem mudar o que está por vir.~
+@852 = ~O eco
+
+O feitiço de Maladernoth acordou o que restava da primeira viagem no meu sangue. Voltamos a cair no passado, desta vez umas seis décadas. A regra continua: silêncio sobre a nossa época.~
+@853 = ~De volta à Barba de Ulgoth
+
+Para nós foram meses. Para Maladernoth, quatro dias. Ele achou a nossa história nas crônicas de Abrigo-leste, escrita quase noventa anos atrás: forasteiros do sul que salvaram o vale e sumiram num clarão. Sempre fomos nós.~
+@854 = ~O laço se rompeu
+
+Voltamos a Athkatla quase no mesmo instante em que saímos. Maladernoth sentiu o eco se gastar por inteiro. Não haverá outra viagem.~
+@855 = ~Que frio é este? E que ano é este?~
+@856 = ~Targos, sessenta anos atrás
+
+O feitiço nos deixou no porto de Targos, no ano de 1310, com uma horda de goblins às portas da cidade. Faltam quase sessenta anos para o dia em que saímos de Athkatla.~
+@857 = ~Neve outra vez. Ninguém comenta o futuro, combinado?~
+@819 = ~Guia no diário: as missões de cada lugar, em curso, feitas e por descobrir, e o que falta em cada parte da saga~
+@828 = ~Único que a equipe já tem sai das lojas, agora em todos os jogos da saga~
+@827 = ~Aviso antes de cada ponto sem volta (navio para Brynnlaw, Suldanessellar e o fim do Trono de Bhaal), com a escolha de ficar~
+@870 = ~Só mais uma coisa, antes que eu dê a ordem. Depois que esse navio zarpar, você não volta tão cedo a Athkatla. Quem espera por você nesta cidade vai continuar esperando, ou vai desistir e resolver do jeito dele. (O que ainda falta fazer em Athkatla e arredores está no diário, em Guia, na página "O que falta".)~
+@871 = ~Já resolvi o que precisava. Pode mandar zarpar.~
+@872 = ~Pensando bem, ainda tenho assuntos a resolver aqui.~
+@873 = ~Estou pronto para partir.~
+@874 = ~Tem certeza? Quando o navio deixar o porto, esta cidade ficará para trás por muito tempo, com todas as promessas que você fez aos vivos. Eles são tão impacientes. (O que ainda falta fazer em Athkatla e arredores está no diário, em Guia, na página "O que falta".)~
+@875 = ~Antes que eu abra o caminho, ouça. O que nos espera do outro lado não dá a ninguém o tempo de voltar atrás. Se deixou alguma palavra por cumprir em Athkatla ou nas terras de Amn, cumpra agora: depois de Suldanessellar, não haverá outra ocasião. (O que ainda falta está no diário, em Guia, na página "O que falta".)~
+@876 = ~Não deixei nada para trás. Abra o caminho.~
+@877 = ~Que assim seja. Para trás!~
+@878 = ~Pese bem as tuas palavras, filho de Bhaal. Desta passagem não há regresso: o que ficou por fazer em Faerûn ficará por fazer. (O que ainda falta está no diário, em Guia, na página "O que falta".)~
+@879 = ~Então ouça antes: quando a caravana cruzar o portão, não haverá meia-volta. Lança-de-dragão fica longe, e o que você deixar por fazer em Portão de Baldur ficará por fazer. (O que ainda falta está no diário, em Guia, na página "O que falta".)~
+@880 = ~Não falta nada. Vamos embora.~
+@881 = ~Chegou a hora de terminar.~
+@826 = ~Recrutáveis do BG2 e os que faltavam: arma +2 comum de perto e à distância, com perícia~
+@825 = ~Defeitos do jogo original: lugares mudos ganham a música que faltava e um caixote de Dragonspear deixa de sair vazio~
+@824 = ~Baldur's Gate: dezesseis armas, escudos e armaduras e seis livros prontos que ninguém entregava estão à venda, o Orgulho de Durlag fica completo e o lich Korkorran carrega o capuz que fez~
+@882 = ~O aço deste elmo foi polido até devolver o rosto de quem o encara. Contra um basilisco ou uma medusa, é tudo o que se quer: o olhar volta para o dono. Quem o usa aprende a não se olhar nele antes do café.
+
+ESTATÍSTICAS:
+
+Habilidades Equipadas:
+- Imunidade a petrificação
+
+Peso: 2~
+@883 = ~Durlag Matatroll não costumava brandir montantes, e esta lâmina larga, feita na forja da torre, passou anos só na parede do salão, orgulho da casa e do anfitrião. Quando os metamorfos vieram com os rostos da família dele, foi ela que saiu da parede. As marcas no fio são daquela noite, e o aço parece não ter esquecido quem as fez.
+
+ESTATÍSTICAS:
+
+Habilidades Equipadas:
+- PACA0 e dano: +3 contra metamorfos
+
+PACA0: +2
+Dano: 1d10+2 (cortante)
+Fator de Velocidade: 8
+Tipo de Proficiência: Montante
+Tipo: Duas mãos
+Requer:
+ 13 Força
+
+Peso: 10~
+@823 = ~Dos Fossos Negros ao começo de Baldur's Gate com a mesma equipe: níveis, itens, bolsas, ouro e abates seguem, sem exportar ninguém~
+@885 = ~Najim, estamos prontos. Mas não nos deixe em qualquer lugar: leve-nos à Fortaleza da Vela, onde a minha história começa.~
+@886 = ~Dos Fossos Negros à Fortaleza da Vela
+
+O djinni cumpriu a palavra. Num piscar de olhos o cheiro de sangue e enxofre dos Fossos Negros deu lugar ao de feno e livros velhos. Estamos na Fortaleza da Vela, com tudo o que ganhamos lá embaixo. Gorion não vai acreditar em uma palavra, e talvez seja melhor assim.~
+@891 = ~Aviso antes do fim do Icewind Dale 1, do Heart of Winter e do Icewind Dale 2, quando a equipe é levada embora sem perguntar~
+@887 = ~O fim da história está perto
+
+Depois desta porta não há caminho de volta para a Abrigo-leste que conhecemos. O que deixamos guardado em baús, casas e chão por aqui fica para trás. Se falta buscar alguma coisa ou terminar um assunto, a hora é agora.~
+@888 = ~O covil está logo adiante
+
+Quando isto acabar, a magia de Maladernoth pode nos puxar de volta para casa sem aviso. O que ficou guardado no Vale do Vento Gelado se perde. Se falta buscar alguma coisa ou terminar um assunto, a hora é agora.~
+@889 = ~A última batalha está perto
+
+Vencendo os gêmeos, nada mais nos prende a este tempo, e o laço da magia de Maladernoth deve nos puxar de volta. O que ficou guardado por estas terras se perde. Se falta buscar alguma coisa ou terminar um assunto, a hora é agora.~
+@890 = ~Se falta alguma coisa por aqui, a hora é agora. Depois não tem volta.~
+@892 = ~A pedra deste medalhão parece mudar de lugar quando ninguém olha. Magos desvairados juram que ela puxa a magia solta para o lado menos pior; os outros magos juram que é melhor ficar longe de quem a usa.
+
+ESTATÍSTICAS:
+
+Habilidades Equipadas:
+- Surto de magia desvairada: +5 no resultado
+
+Peso: 1~
+@893 = ~Marinheiros da Costa da Espada contam que este anel foi tirado do dedo de um capitão cujo navio nunca afundou, embora ele tivesse feito de tudo para isso. O metal vibra de leve antes da chuva e fica gelado antes da neve.
+
+ESTATÍSTICAS:
+
+Habilidades Equipadas:
+- Resistência à eletricidade: +30%
+- Resistência ao frio: +15%
+
+Peso: 0~
+@894 = ~Itens que o original não terminou ficam prontos e à venda: Medalhão Fantasma e Anel das Tempestades~
+@895 = ~Arca da Coleção~
+@896 = ~Por fora é uma arca de viagem do tamanho de um pão. Por dentro ninguém achou o fundo, e já teve gente procurando com corda e lanterna.
+
+Quem a fez vendeu várias, em lugares e épocas que não combinam, e todas dão no mesmo lugar: o que se guarda numa aparece em qualquer outra. Serve para armas, livros, cartas, chaves velhas e tudo aquilo que um aventureiro sensato jogaria fora.
+
+ESTATÍSTICAS:
+
+Capacidade: 32.767 itens
+Aceita qualquer objeto, menos outra bolsa
+Peso: 0~
+@897 = ~Arca da Coleção: guarda tudo o que a equipe junta na saga inteira, à venda em todos os jogos, e todas abrem o mesmo conteúdo~
+@898 = ~Fichas completas: gente que o original deixou sem sexo ou sem tendência passa a ter~
+@899 = ~Dos Nomes Proibidos: Tratado dos Planos Inferiores~
+@900 = ~Dos Nomes Proibidos: Tratado dos Planos Inferiores
+
+"Houve um tempo em que as palavras certas foram riscadas dos livros. Mães assustadas batiam à porta dos escribas, e os escribas, que também tinham aluguel a pagar, raspavam o pergaminho. Onde estava escrito demônio, puseram um nome estrangeiro. Onde estava escrito diabo, puseram outro. As criaturas, até onde sei, não foram consultadas.
+
+Desfaço aqui o serviço da raspadeira.
+
+DEMÔNIO é o nome antigo do que os sábios chamam de TANAR'RI. Nascem do Abismo, cujas camadas ninguém terminou de contar. Não têm lei nem palavra: obedecem ao mais forte enquanto ele for o mais forte. O que se combina com um demônio vale até ele se entediar. Entre os seus príncipes está Demogorgon, o de duas cabeças, que nem consigo mesmo entra em acordo.
+
+DIABO é o nome antigo do que os sábios chamam de BAATEZU. Vêm dos Nove Infernos, também chamados de Baator, e lá tudo é degrau, posto e contrato. Um diabo cumpre a palavra dada, ao pé da letra, e é na letra que mora o prejuízo. Leia duas vezes. Depois não assine.
+
+As duas raças se odeiam mais do que odeiam a nós, e travam entre si a Guerra Sangrenta, mais velha que os reinos dos homens. Quem invoca um deles deve lembrar que está pedindo emprestado um soldado de uma guerra que não é sua.
+
+Sobre o círculo de invocação, só um conselho: ele existe para proteger quem está do lado de fora. Verifique de que lado você está antes de começar."
+
+Peso: 1~
+@901 = ~Dos Nomes Proibidos: um livro à venda em BG1, Dragonspear, BG2, IWD1 e IWD2 explica que tanar'ri é demônio e baatezu é diabo~
+@902 = ~Universo único, parte do Icewind Dale 2: as lojas dos outros jogos passam a vender as armas, munições e poções comuns que só existiam lá~
+@903 = ~Lobos do BG1: quatro lobos dos encontros de estrada voltam a aparecer (o Stratagems tinha estragado o nome deles)~
+@904 = ~Universo único, balas atordoantes: as lojas dos outros jogos também vendem as do Icewind Dale 2~
+@905 = ~Kits do Icewind Dale 2: sacerdotes, paladinos e monges de lá recebem os poderes, as tendências e a classe pura que têm no original~
+@906 = ~Magias de domínio do Icewind Dale 2: cada clérigo de lá lança uma por dia em cada nível, à escolha entre as duas do seu deus~
+@907 = ~Magias do Icewind Dale 2: as 48 que faltavam na saga, com os números do original, as criaturas delas e os pergaminhos~
+@908 = ~Textos certos: a descrição de cada feitiço e de cada sub-raça diz o que ele faz, e os arquivos que um mod estragou voltam ao original~
+@909 = ~Feitiços ocultos: a Transformação Drow, a Porta Dimensional e mais seis passam a ser escolhidos, com pergaminho à venda em cada jogo; e o Ferir do sacerdote passa a ser o do Icewind Dale~
+@910 = ~Poderes de alto nível e formas do druida como no original: os paladinos do Icewind Dale 2 na tabela do paladino, e o Lobo da Neve e o Besouro Broca sem a aceleração que não era deles~
+@911 = ~Três golpes para toda arma de mão: de cima, de revés e de ponta, sem tirar nenhum e sem mudar dano, acerto nem velocidade~
+@912 = ~Kivan, Coran, Faldorn e Eldoth também esperam na Estalagem do Braço Amigo (só jogo novo)~
+@913 = ~Quem tem missão no lugar fica até ela acabar e, se não for levado, espera na estalagem em vez de sumir do jogo~
+@914 = ~Itens certos: a descrição de cada item diz o número que ele faz~
+@915 = ~A cor própria do item vale enquanto ele está vestido~
+@916 = ~Paladino com um uso a mais da Proteção contra o Mal por nível, como no Baldur's Gate~
+@917 = ~Arma e escudo que sumiam da mão de alguns corpos voltam a aparecer~
+@918 = ~O golpe de ponta de machados, maças, clavas, martelos e manguais também nos corpos antigos do Baldur's Gate 1~
+@919 = ~A flecha aparece na corda quando o arqueiro mira~
+@920 = ~O Chapéu de Mago aparece na cabeça de todas as raças e dos dois sexos~
+@921 = ~Lâmina de Aihonen +5 sempre, também na descrição~
+@922 = ~Espadachim, Bufão e Escaldo também tocam as seis canções do Icewind Dale, e voltam à própria quando quiserem~
+@923 = ~O ícone de cada item mostra a cor que a descrição diz~
+@924 = ~Cursores do Icewind Dale 2~
+@925 = ~Elmos e bordão do boneco iguais ao ícone e à figura do inventário~
+@926 = ~A mudança de cor da magia desvairada passa em um dia, e as cores escolhidas voltam~
+@927 = ~Baeloth faz por dia as magias da tabela do feiticeiro, sem uma a mais por círculo~
+@928 = ~Toda parte de arma, escudo e elmo tem cor própria, a do ícone~
+@930 = ~Canção do Espadachim~
+@931 = ~Canção do Bufão~
+@932 = ~Canção do Escaldo~
+@933 = ~Canção do Espadachim
+
+Volta à canção própria do Espadachim: enquanto ela durar, os aliados a 9 metros ganham +1 para sorte e imunidade ao medo. Toca-se uma canção por vez, com a habilidade Canção de Bardo.~
+@934 = ~Canção do Bufão
+
+Volta à canção própria do Bufão, que confunde os inimigos a 9 metros e, a partir do 15º nível, também os deixa lentos; no 20º, inconscientes. Toca-se uma canção por vez, com a habilidade Canção de Bardo.~
+@935 = ~Canção do Escaldo
+
+Volta à canção própria do Escaldo: os aliados a 9 metros ganham +2 para atingir, dano e CA; a partir do 15º nível, +4 e imunidade ao medo; no 20º, também a atordoamento e confusão. Toca-se uma canção por vez, com a habilidade Canção de Bardo.~
+@936 = ~- Aprende também as seis canções dos bardos comuns, nos mesmos níveis (1º, 3º, 5º, 7º, 9º e 11º), e volta à canção própria quando quiser.~
+@937 = ~- Nenhuma.~
+@929 = ~Itens que o original deixou por terminar: as quatro Poções de Poder de classe, a Pedra Fria, o diário da Vicross e a Carta do Traidor~
+@940 = ~A Poção de Poder comum serve a todos e não é a melhor para ninguém. Esta foi destilada para quem estuda o arcano: deixa de lado a pontaria e as mãos leves e guarda só o vigor, que é o que costuma faltar a um mago. Não muda as magias.
+
+ESTATÍSTICAS:
+
+Pontos de Vida: +20% temporários (apenas base)
+Duração: 4 turnos
+
+Usável por:
+ Magos, Feiticeiros e multiclasses de mago
+
+Peso: 1~
+@941 = ~Preparada nos templos, com água abençoada no lugar do vinho, esta versão da Poção de Poder dá por algum tempo mais vigor a quem serve a uma divindade. Não muda as magias.
+
+ESTATÍSTICAS:
+
+Pontos de Vida: +20% temporários (apenas base)
+Duração: 4 turnos
+
+Usável por:
+ Clérigos, Druidas, Xamãs e multiclasses de clérigo
+
+Peso: 1~
+@942 = ~Feita sob encomenda para quem vive das próprias mãos, esta versão da Poção de Poder as deixa mais firmes e o passo, mais leve. Não aumenta o multiplicador de golpes por trás.
+
+ESTATÍSTICAS:
+
+Esconder-se nas Sombras: +20% (apenas base)
+Bater Carteiras: +20% (apenas base)
+Abrir Trancas: +20% (apenas base)
+Achar/Desarmar Armadilhas: +20% (apenas base)
+Pontos de Vida: +20% temporários (apenas base)
+Duração: 4 turnos
+
+Usável por:
+ Ladrões, Bardos e multiclasses de ladrão
+
+Peso: 1~
+@943 = ~Densa e amarga, esta versão da Poção de Poder é a preferida dos soldados: por algum tempo, quem a bebe luta como um veterano.
+
+ESTATÍSTICAS:
+
+PACA0: Configurada para 80% da base atual
+Pontos de Vida: +20% temporários (apenas base)
+Duração: 4 turnos
+
+Usável por:
+ Guerreiros, Paladinos, Rangers, Monges e multiclasses de guerreiro
+
+Peso: 1~
+@944 = ~Esta pedra preciosa se parece com um diamante... mas seu branco é brilhante e opaco, e ela irradia um campo de frio em torno dela tão intenso que torna impossível tocá-la. Mesmo envolvida em várias camadas de panos ela esfria o ar à volta dela.
+
+ESTATÍSTICAS:
+
+Habilidades de Carga:
+– Abraço do gelo três vezes por dia
+  Resistência ao Fogo: configurada para 100%
+  Resistência ao Frio: +25%
+  Dano: 1d10 de frio em quem usa a pedra, na hora e outra vez depois de 10 e de 20 segundos
+  Duração: 5 rodadas
+
+Peso: 0~
+@938 = ~Falas que tratavam homem por mulher e mulher por homem na tradução oficial~
+@939 = ~O druida aprende as cinco magias que o Icewind Dale 1 dá a ele e que aqui só o clérigo tinha~
+@948 = ~A Concha Divina dá 10 de resistência a eletricidade, fogo, frio e ácido, como diz o texto dela~
+@949 = ~A gravação por intervalo espera a abertura da campanha acabar~
+@950 = ~O pergaminho de Encontrar Familiar à venda em toda loja que tem pergaminhos~
+@951 = ~Black Pits 1 e 2: o monte de equipamento do começo, com arma para toda perícia~

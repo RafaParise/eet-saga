@@ -1,0 +1,1157 @@
+// GERADO por ferramentas/gerar_objetos.py: mudar la, nao aqui.
+ACTION_FOR_EACH uv_c IN ~amasana~ ~bdchalme~ ~monktu7~ ~riftm01~ ~sarbha03~ ~townc01~ ~trcar02~ ~worker01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 4 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bbegg2~ ~bdcampf3~ ~bdrefy8~ ~bdthug07~ ~carbos~ ~carbos_~ ~conpanel~ ~feldan~ ~games5~ ~kpsold05~ ~monktu13~ ~monktu2~ ~ohdbbro~ ~pirpir07~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 5 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdcampf4~ ~bdcampf6~ ~bdcoun01~ ~bdhoach~ ~bdkorde7~ ~bdpcrus~ ~bdpries1~ ~bdrcrus~ ~bdshis05~ ~bdshme01~ ~bdtakos~ ~bsailor3~ ~celvan~ ~crothf02~ ~digger~ ~druid3~ ~garkid01~ ~head1~ ~ishclo01~ ~karan1~ ~merc~ ~monktu14~ ~osprey~ ~plgirl01~ ~prihel~ ~radeel~ ~talvilon~ ~trmer03~ ~yarin~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 6 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdophyll~ ~bptim~ ~cordyr~ ~guamur~ ~laurel~ ~monktu11~ ~monktu3~ ~nadari~ ~priss~ ~read2~ ~rsdinitt~ ~salvanas~ ~sarthf01~ ~shank_~ ~u!krais~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 7 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdact04~ ~bddwarf~ ~bdfenste~ ~bdrefg1~ ~bdshis10~ ~bdthug01~ ~bdthug02~ ~bounty2~ ~c#stophl~ ~c6squire~ ~cldad~ ~daduer1~ ~daduer2~ ~dadwarf~ ~dandal~ ~fatesp~ ~games2~ ~games3~ ~gatewa~ ~gaxir~ ~habib~ ~head2~ ~helmbyr~ ~kpsold09~ ~laryss~ ~loveone4~ ~mgappr03~ ~monktu6~ ~mourner6~ ~ohbshort~ ~prophet2~ ~read4~ ~rsdmnk~ ~rsdmnka~ ~sarbha01~ ~shop02~ ~voisou~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 8 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~acolyted~ ~bdclovis~ ~bdshis06~ ~bdshis08~ ~bdure10a~ ~bounty~ ~bpregina~ ~clrani01~ ~crew7~ ~daduer4~ ~dw#amara~ ~dw#pumb3~ ~ffrecep~ ~games4~ ~garjum~ ~gemfar02~ ~mersil2~ ~monktu1~ ~monktu12~ ~monktu9~ ~ohbcurel~ ~ohbmardu~ ~ohdbfath~ ~piato~ ~pirpir10~ ~rsdmnk06~ ~rsdmnkd~ ~sarelf04~ ~suelf1~ ~tanadv05~ ~toady~ ~trainer1~ ~uddrow14~ ~uhkid02~ ~voieas~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 9 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~amshep01~ ~attslim~ ~bdalmur~ ~bdbridge~ ~bdcampf5~ ~bdccarc1~ ~bdcru41~ ~bdcruam5~ ~bdcrum41~ ~bdcruml5~ ~bdcrumlb~ ~bdcrur28~ ~bdcrur40~ ~bdcrus20~ ~bdcrus28~ ~bdcrus83~ ~bdcult22~ ~bddsarc3~ ~bdfamar2~ ~bdff1002~ ~bdfist25~ ~bdfist99~ ~bdfscou2~ ~bdguar59~ ~bdkorme1~ ~bdporios~ ~bdrefy7~ ~bdshis07~ ~bdwtr30~ ~bdwtr32~ ~bdwtr45~ ~bdwtr46~ ~bdwtr51~ ~bdwtr91~ ~bdwtr92~ ~bdzidra2~ ~bendal~ ~bharval~ ~crothf01~ ~dhalf1~ ~digger_b~ ~dreself1~ ~flampun~ ~galile~ ~govwau01~ ~head3~ ~helmpr~ ~jessup~ ~jondal~ ~karan~ ~leaggu3~ ~malavons~ ~nethbarb~ ~obe~ ~ohdkryll~ ~ohnellis~ ~ohrfdw3~ ~pirgrd01~ ~pumber2~ ~rethug03~ ~rsdmnk01~ ~sarbha02~ ~sarelf03~ ~senjack~ ~shank~ ~shista~ ~simmeon~ ~trcar01~ ~uddrow12~ ~ulf~ ~willia_~ ~worker02~ ~zeke~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 10 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~acolyte3~ ~anomen10~ ~bdclovi2~ ~bdcru100~ ~bdcru48~ ~bdcrubb2~ ~bdcruc43~ ~bdcrue46~ ~bdcrur27~ ~bdcrus51~ ~bdcruz03~ ~bdcultx~ ~bddagf40~ ~bddagf49~ ~bddosia1~ ~bdff1709~ ~bdffsol2~ ~bdfist60~ ~bdfist81~ ~bdfist83~ ~bdfist94~ ~bdfistx3~ ~bdguar21~ ~bdkorde8~ ~bdkorde9~ ~bdkorme9~ ~bdmel~ ~bdmerc02~ ~bdmorli2~ ~bdrefx6~ ~bdrefx7~ ~bdshis09~ ~bdteam51~ ~bdure2d~ ~bdwtr42~ ~bdwtr48a~ ~bdwtr55~ ~bdwtr56~ ~bdwtr81~ ~bperasmu~ ~bpfargus~ ~bpkranco~ ~bpllyrk~ ~bpsamjo2~ ~bpsamjoh~ ~crew5~ ~dawnmas~ ~dreppi~ ~dw#izefi~ ~eldathyf~ ~ffbiff01~ ~ffcust06~ ~flam2~ ~fsspir1~ ~games~ ~head5~ ~kprang01~ ~kpsold04~ ~mersil~ ~messed~ ~monktu10~ ~nemagreb~ ~obshal04~ ~ohddoor1~ ~ohdhpr~ ~ohnquaid~ ~ohnwanme~ ~ohrbmm~ ~ohrropm1~ ~ohrropm2~ ~ohrropm3~ ~plfarm05~ ~poghma4~ ~poghma5~ ~ppinn01~ ~raemon~ ~reband04~ ~rsdinita~ ~rsdmnk07~ ~sargrd13~ ~saripg02~ ~scsain~ ~sctelwyn~ ~suelf2~ ~suelf7~ ~suelfw5~ ~trftow04~ ~trthf03~ ~ttxan~ ~uddrow15~ ~uhkid03~ ~valyg14~ ~valyg8~ ~valyg9~ ~voiwes~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 11 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~aerie12~ ~aewimer3~ ~albion~ ~ammgrd05~ ~arval~ ~bdanji~ ~bdbfort2~ ~bdbguard~ ~bdccoff2~ ~bdccrec1~ ~bdccrec3~ ~bdcoase2~ ~bdcru42~ ~bdcru57~ ~bdcruml1~ ~bdcruml9~ ~bdcrus22~ ~bdcrus37~ ~bdcrus49~ ~bdcult02~ ~bdcult03~ ~bdcult23~ ~bdcult24~ ~bdcult41~ ~bddagf30~ ~bddagf31~ ~bddagf47~ ~bddagf52~ ~bddagf59~ ~bddagf70~ ~bddagoff~ ~bddausto~ ~bddssen2~ ~bddssen3~ ~bdfamar1~ ~bdff1271~ ~bdfist30~ ~bdfist32~ ~bdfisx35~ ~bdguar58~ ~bdhalasa~ ~bdhester~ ~bdkorde5~ ~bdkorme4~ ~bdlluis~ ~bdteam11~ ~bdteam13~ ~bdteam42~ ~bdteam52~ ~bdumar~ ~bdwave31~ ~bdwave41~ ~bdwave45~ ~bdwave46~ ~bdwave50~ ~bdwtr47~ ~bdwtr50~ ~bdwtr52~ ~bdwtr90~ ~bdwtrx37~ ~bdzare~ ~belmin~ ~bhelm~ ~bpapple~ ~bpcarlos~ ~bpwylli2~ ~bpwyllia~ ~c6extr01~ ~crew2~ ~crew3~ ~daduer3~ ~daryl~ ~flamwiz~ ~garkid02~ ~glad2~ ~habib2~ ~jan8~ ~jl#rupr4~ ~kpsold08~ ~lothan~ ~mirian~ ~monktu4~ ~monktu5~ ~ohnwarwi~ ~ohrgeld~ ~parda1~ ~pirprv01~ ~plfarm04~ ~poghm10~ ~rsdinitm~ ~rsdmnk02~ ~ruffian~ ~sarelf01~ ~sarelf02~ ~sarpel01~ ~suelfw1~ ~suelfw11~ ~suelfw12~ ~suelfw9~ ~surgeo~ ~tdr8a~ ~tdr8b~ ~tolmag02~ ~tralit~ ~vvamn2~ ~vvshad6~ ~wilmat~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 12 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~acolyte1~ ~arnwar01~ ~arnwar02~ ~bdbence~ ~bdcru106~ ~bdcruc49~ ~bdcrue32~ ~bdcrus12~ ~bdcrus47~ ~bdcrus90~ ~bdcrusf5~ ~bdcrval~ ~bdcult44~ ~bddagf21~ ~bddagf22~ ~bddagf54~ ~bddagf57~ ~bddagf61~ ~bddagfx3~ ~bddm03~ ~bddm04~ ~bddm05~ ~bddssen4~ ~bdff1248~ ~bdfinal4~ ~bdfist37~ ~bdfist63~ ~bdfscout~ ~bdgolt~ ~bdguar23~ ~bdinsa02~ ~bdkorme3~ ~bdlieutg~ ~bdmesse3~ ~bdpolvi~ ~bdpriest~ ~bdsahgd2~ ~bdsallo2~ ~bdschael~ ~bdsoral2~ ~bdteam22~ ~bdteam34~ ~bdteam43~ ~bdtherl2~ ~bdthug06~ ~bdurold~ ~bdvalis~ ~bdwave14~ ~bdwtr36~ ~bdwtr40~ ~bdwtr41~ ~bdwtr48c~ ~bdwtr49~ ~bdwtr57~ ~bdzaviak~ ~bhguard2~ ~bperwen~ ~c#stcorw~ ~c6drow2~ ~cernd10~ ~chante~ ~crew6~ ~dreppi2~ ~dw#drct6~ ~eldathh~ ~eldathyn~ ~gellan~ ~haer10~ ~haer13~ ~hapip~ ~head4~ ~jl#rupr2~ ~korgan15~ ~kpsold01~ ~leaggu5~ ~loveone2~ ~mersil3~ ~monktu8~ ~nadine~ ~natash~ ~neira~ ~nethay01~ ~ohbmort~ ~ohhaunt~ ~ohhumol~ ~ohnamani~ ~ohnbarad~ ~ohnfmer1~ ~ohnking~ ~ohnknock~ ~ohnmerc2~ ~ohnredw6~ ~ohnrwbou~ ~ohnrwme2~ ~ohnzavia~ ~ohrconf~ ~ohrhdw1~ ~ohrhorva~ ~pallon~ ~parda~ ~pgond~ ~pirexe01~ ~plfarm06~ ~pries10a~ ~prophet4~ ~quinn~ ~read3~ ~remage01~ ~rielev~ ~rsdapp03~ ~sargrd12~ ~saripg01~ ~sarrein2~ ~slilmat~ ~suelfw4~ ~suelfw6~ ~trgyp04~ ~trmtow03~ ~trthf01~ ~uddoor03~ ~uddrow32~ ~uhkid01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 13 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~12nolan~ ~41cathin~ ~41priesf~ ~arnwar04~ ~bdbartle~ ~bdbsent1~ ~bdccsol1~ ~bdccsol2~ ~bdcru114~ ~bdcru121~ ~bdcru122~ ~bdcru123~ ~bdcru40~ ~bdcru54~ ~bdcru55~ ~bdcrue42~ ~bdcrue51~ ~bdcrue53~ ~bdcrum42~ ~bdcrur41~ ~bdcrur42~ ~bdcrus23~ ~bdcrus35~ ~bdcrus36~ ~bdcrus82~ ~bdcrus94~ ~bdcrus98~ ~bdcult01~ ~bdcult26~ ~bddagf32~ ~bddagf51~ ~bddanin2~ ~bddcler3~ ~bdff1000~ ~bdff1001~ ~bdfinal2~ ~bdfist26~ ~bdfist91~ ~bdfistcl~ ~bdfistex~ ~bdgarro2~ ~bdgarrus~ ~bdguar24~ ~bdhormor~ ~bdinsa07~ ~bdkorde4~ ~bdkorme6~ ~bdkorme8~ ~bdlieutc~ ~bdmerccr~ ~bdonoro~ ~bdteam12~ ~bdtristi~ ~bdtrust2~ ~bdwave24~ ~bdwave44~ ~bdwave51~ ~bdwave52~ ~bdwtr31~ ~bdwtr44~ ~bdwtr53~ ~booter~ ~bounha~ ~bpgorch~ ~bpkranc2~ ~bpthbkgd~ ~braiwa3~ ~ccguard2~ ~cltcut01~ ~cyrando~ ~dadrow10~ ~docsol01~ ~drowspe~ ~dw#repr2~ ~dw#rnlr4~ ~egenia~ ~everard2~ ~flampun2~ ~flyfgt02~ ~gaal01~ ~gatewa2~ ~jan11~ ~jl#ruprt~ ~keldor12~ ~keldor9~ ~kpgate01~ ~kpgate02~ ~leaggu1~ ~leaggu2~ ~monk~ ~ohbimasc~ ~ohnmerc1~ ~ohnmiron~ ~ohnwmc13~ ~ohrdmh1~ ~ohrfdw1~ ~ohrphm~ ~ohrrolf~ ~ohrshr22~ ~pirsea03~ ~ppnalj~ ~prophet3~ ~pumberl~ ~pwauk1~ ~ragefa~ ~rsdinitf~ ~rsdmnk03~ ~rsdmnk04~ ~rsdmnkc~ ~sargrd02~ ~sargrd14~ ~saripg04~ ~shthlt01~ ~suelf11~ ~suelfw3~ ~suelfw8~ ~tenya~ ~tenya2~ ~ttminsc~ ~valran01~ ~valyg12~ ~voinor~ ~vvamn1~ ~walla~ ~yssold16~ ~yusef~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 14 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~20kntvir~ ~51duecl~ ~52duecl~ ~acolyte~ ~amtarc01~ ~amtcle01~ ~anomen6~ ~bdasha04~ ~bdaun2~ ~bdauziel~ ~bdcccle1~ ~bdccmag2~ ~bdcru43~ ~bdcrubb1~ ~bdcrubbm~ ~bdcruc42~ ~bdcruc48~ ~bdcrue30~ ~bdcrum32~ ~bdcrus38~ ~bdcrus53~ ~bdcrus91~ ~bdcruw43~ ~bdcult04~ ~bdcult27~ ~bdcult42~ ~bdcultx2~ ~bddagfx1~ ~bddamarr~ ~bddm01~ ~bdfist40~ ~bdfist61~ ~bdfist62~ ~bdfist80~ ~bdfist82~ ~bdfistcc~ ~bdfistx1~ ~bdguar20~ ~bdguar60~ ~bdhelvda~ ~bdkjarva~ ~bdkorme2~ ~bdolvena~ ~bdpremat~ ~bdsahgd3~ ~bdshis04~ ~bdshkorl~ ~bdsorali~ ~bdspenss~ ~bdtherli~ ~bdure2e~ ~bdwave21~ ~bdwtr43~ ~bdwtr54~ ~bdwtr82~ ~bhoisig~ ~bpciril~ ~bpdevlin~ ~bpowyn~ ~bpththf~ ~bylanna~ ~c6extr02~ ~cefgt04~ ~cernd13b~ ~chante2~ ~cscleric~ ~csgaal~ ~cultd2~ ~cultt4~ ~dreampc~ ~dw#refg1~ ~dw#remg2~ ~dw#remg3~ ~dw#takiy~ ~eldathl~ ~genth02~ ~haer11~ ~haer19~ ~heartg4~ ~idiot01~ ~iron5~ ~jan15~ ~jarev3~ ~jl#rupr3~ ~kamir~ ~latlara~ ~leaggu4~ ~leaggu6~ ~leaggu7~ ~mage8a~ ~mage8b~ ~mgass02~ ~nemphr~ ~obssol02~ ~ohbrgua2~ ~ohdhsen2~ ~ohdsumm~ ~ohnredw3~ ~ohnredw4~ ~ohnscrme~ ~ohnwmc34~ ~ohrbssm2~ ~ohrdws03~ ~ohrhmkel~ ~ohrshrn3~ ~pcapt06~ ~pirmur08~ ~poghma7~ ~ppduelc~ ~rsdmnk05~ ~saripg03~ ~seniya~ ~sewdue01~ ~simage1~ ~slapri~ ~suelf6~ ~suelfw14~ ~suelfw15~ ~suelfw7~ ~uddoor02~ ~uddrow01~ ~uddrow18~ ~uddrow33~ ~ulraun~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 15 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~00solbas~ ~40druidm~ ~41priesm~ ~51barud~ ~61alchem~ ~amcler01~ ~barsail2~ ~bassil~ ~bdbfor15~ ~bdccoff1~ ~bdccsol3~ ~bdchal04~ ~bdchal06~ ~bdcru120~ ~bdcru56~ ~bdcruc45~ ~bdcrue41~ ~bdcrue52~ ~bdcruml2~ ~bdcruml3~ ~bdcrumla~ ~bdcrur43~ ~bdcrus34~ ~bdcrus48~ ~bdcrus81~ ~bdcrus96~ ~bdcruw44~ ~bdcruw46~ ~bdcult21~ ~bddagf46~ ~bddagf50~ ~bddagf72~ ~bddarnas~ ~bddeep2~ ~bddm09~ ~bddosia~ ~bddrowas~ ~bdelandr~ ~bdffmerc~ ~bdfinal3~ ~bdfist38~ ~bdfist93~ ~bdfistcx~ ~bdfrair~ ~bdgarrol~ ~bdheste2~ ~bdmapgua~ ~bdmari~ ~bdmizhe2~ ~bdpfaug~ ~bdsahgd1~ ~bdsimone~ ~bdstrun2~ ~bdteam41~ ~bdteam53~ ~bdteleri~ ~bdure2c~ ~bdwave23~ ~bdwave32~ ~bdwave33~ ~bdwtr58a~ ~bdwtr58b~ ~bdwtr58c~ ~bjorni~ ~bodfgt03~ ~bpcarlo2~ ~bpowy2~ ~bpthcl~ ~crew1~ ~cultd5~ ~cultt2~ ~docsol02~ ~drowsor~ ~flyfgt01~ ~flyfgt03~ ~jarev4~ ~kaysmg04~ ~keldor10~ ~lysan~ ~mgappr01~ ~mgappr02~ ~murdaugh~ ~oghmonk1~ ~ohbgla02~ ~ohhghst1~ ~ohhghst2~ ~ohnregi~ ~ohntelan~ ~ohrbsm~ ~ohrdmh2~ ~ohrdws04~ ~ohrhhelm~ ~ohrkilli~ ~ohrlemze~ ~ohrmemb1~ ~ohrmemb2~ ~ohrmemb3~ ~ohrovsw~ ~ohrranhm~ ~ohrshrn6~ ~parmonk~ ~pcapt02~ ~pirmur01~ ~pirmur03~ ~plass02~ ~plass03~ ~ppmur~ ~ppnalj2~ ~pptiax~ ~prophet1~ ~resar~ ~rsdmnk08~ ~rsdmnkb~ ~sargrd15~ ~sargrd16~ ~shth04~ ~suelf8~ ~termer01~ ~termer02~ ~trcar03~ ~trcut06~ ~uddrow04~ ~uddrow34~ ~valran03~ ~valyg11~ ~vvshad10~ ~waylane~ ~yago~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 16 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~00rogba2~ ~00rogbas~ ~10kicksh~ ~11phaen~ ~12phaen~ ~20sabrin~ ~41nate~ ~41zack~ ~53despgu~ ~60pbsorc~ ~acolyte2~ ~akae~ ~amduel01~ ~amduel02~ ~ammonk01~ ~anomen12~ ~anomen7~ ~arenthis~ ~arnwar03~ ~bdaun~ ~bdbelben~ ~bdbridg1~ ~bdccmag1~ ~bdccsol4~ ~bdcorint~ ~bdcru107~ ~bdcru44~ ~bdcru50~ ~bdcru53~ ~bdcrue31~ ~bdcrue44~ ~bdcrue55~ ~bdcrum30~ ~bdcrum31~ ~bdcrumf7~ ~bdcruml6~ ~bdcrus11~ ~bdcrus24~ ~bdcrus29~ ~bdcrus33~ ~bdcrus46~ ~bdcrus84~ ~bdcrus85~ ~bdcrus93~ ~bdcruw49~ ~bdcruz02~ ~bdcult30~ ~bddazzo~ ~bddcler1~ ~bddelton~ ~bddm02~ ~bddm06~ ~bddm07~ ~bddosia2~ ~bddssen~ ~bddugraf~ ~bdffmage~ ~bdfist31~ ~bdfist96~ ~bdfist97~ ~bdhelvd2~ ~bdinsa04~ ~bdinsa06~ ~bdjayvis~ ~bdkherr~ ~bdlieutd~ ~bdlieute~ ~bdmadele~ ~bdmerc03~ ~bdmesse1~ ~bdmesse2~ ~bdmizhen~ ~bdmordau~ ~bdmorlis~ ~bdravoc~ ~bdtaiel2~ ~bdure2b~ ~bdwave15~ ~bdwave25~ ~bdwave28~ ~bdwave35~ ~bdwave54~ ~bdwtr35~ ~bdwtr48b~ ~bdwtr62~ ~bdwtr80~ ~bdwtrx3~ ~bdysseth~ ~bhgaal01~ ~bpthbarb~ ~breg03~ ~c6safa~ ~caehan~ ~cechalle~ ~celogan~ ~cernd12~ ~cernd13~ ~chgood06~ ~crew4~ ~cult1~ ~cushad5~ ~dgmag01~ ~drshsp01~ ~dw#pumb4~ ~flamang~ ~gereth~ ~heartg5~ ~hlcleric~ ~jade4~ ~jael02~ ~jaga3~ ~keldor14~ ~khellor~ ~obshal01~ ~ohdhrt1~ ~ohdhsen~ ~ohhkwon~ ~ohnrwme1~ ~ohrblynn~ ~ohrbssm1~ ~ohrbssm3~ ~ohrcoren~ ~ohrdwrf2~ ~ohrfiddi~ ~ohrfilli~ ~ohrherat~ ~ohrhgua1~ ~ohrhmon1~ ~ohrslara~ ~ohrsscar~ ~ohrtwofo~ ~oisig~ ~parthf~ ~pcapt04~ ~pcapt05~ ~phoenix~ ~rawleigh~ ~reband05~ ~senorc03~ ~sewdue02~ ~spjeag~ ~suelf10~ ~tirthold~ ~tobban01~ ~tolmag01~ ~trevil02~ ~trfued05~ ~ttbran~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 17 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~40rangrc~ ~41clerif~ ~51hstmu~ ~52barud~ ~60initia~ ~60nate~ ~61ypblad~ ~aesold~ ~amcarras~ ~ammag01~ ~arnfgt04~ ~arnwar06~ ~bdasery~ ~bdasha03~ ~bdasha06~ ~bdbfor10~ ~bdbfor13~ ~bdccrec2~ ~bdccsol5~ ~bdchorst~ ~bdcoogan~ ~bdcruc46~ ~bdcruc47~ ~bdcrucm7~ ~bdcrue34~ ~bdcrue43~ ~bdcrue50~ ~bdcruml8~ ~bdcrus54~ ~bdcrus80~ ~bdcrus97~ ~bddagf53~ ~bddagf71~ ~bddelanc~ ~bddeneld~ ~bddsarc2~ ~bddssen1~ ~bdesteba~ ~bdfinal1~ ~bdfist41~ ~bdfist64~ ~bdfist84~ ~bdfist85~ ~bdfist86~ ~bdfist92~ ~bdfist98~ ~bdguar2x~ ~bdhalas2~ ~bdhormo2~ ~bdinsa05~ ~bdisabel~ ~bdkharm~ ~bdkharm2~ ~bdlugg~ ~bdphilo~ ~bdsindre~ ~bdwarma1~ ~bdwave34~ ~bdwtr38~ ~bdwtr39~ ~bdwtr93~ ~bhguard~ ~bpalueno~ ~c6bruen~ ~c6extr03~ ~c6extr04~ ~cefgt02~ ~cltiva01~ ~cultt3~ ~cushad2~ ~dadrow1~ ~daelf~ ~digger_a~ ~dw#remg1~ ~dw#rnlr5~ ~gromg11~ ~heartg1~ ~isla~ ~izefia~ ~jade1~ ~jael04~ ~kaypal02~ ~keeper~ ~kent~ ~obshal03~ ~ohbgua10~ ~ohhcab25~ ~ohhcabri~ ~ohhculak~ ~ohhweimi~ ~ohngduke~ ~ohnhayes~ ~ohnlea~ ~ohnredw~ ~ohrcloak~ ~ohrfdw2~ ~ohrropm4~ ~ohrropml~ ~ohrshsor~ ~ohrssm01~ ~pbhunt05~ ~pirmur05~ ~plmetr01~ ~ppaph2~ ~pptiax2~ ~rethug02~ ~rigen02~ ~sarjai01~ ~shthlt02~ ~shthstor~ ~suelfw10~ ~suelfw13~ ~suelfw2~ ~tdr6a~ ~trskin06~ ~vvpriest~ ~vvshad5~ ~yssold14~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 18 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~21xuki~ ~50pairi~ ~61venomi~ ~amcst04~ ~ar18prie~ ~arntra02~ ~barl~ ~bdahdrek~ ~bdasha02~ ~bdasha05~ ~bdashati~ ~bdbargh2~ ~bdbf2~ ~bdcaela2~ ~bdcoasen~ ~bdcru105~ ~bdcru110~ ~bdcru49~ ~bdcru52~ ~bdcru58~ ~bdcruaf5~ ~bdcrue33~ ~bdcruml4~ ~bdcrus13~ ~bdcrus32~ ~bdcrus39~ ~bdcrus52~ ~bdcrus92~ ~bdcrus95~ ~bdcrus99~ ~bdcruw48~ ~bddagf42~ ~bddagf60~ ~bddanine~ ~bddcler2~ ~bddrowft~ ~bddssen7~ ~bdffsol1~ ~bdfinal5~ ~bdfist21~ ~bdfist22~ ~bdfist23~ ~bdfist24~ ~bdfist35~ ~bdfist36~ ~bdfist42~ ~bdfist95~ ~bdfistm1~ ~bdfistm3~ ~bdguar22~ ~bdheldmo~ ~bdhensle~ ~bdinsa03~ ~bdjulann~ ~bdleosis~ ~bdteam21~ ~bdteam23~ ~bdthirri~ ~bdturm02~ ~bdturm04~ ~bdvichan~ ~bdwave27~ ~bdwilch~ ~bdwilhm~ ~bdwtr37~ ~bdwtr83~ ~bdwtr94~ ~bdwtr95~ ~bhcapt01~ ~braiwa4~ ~c6gener~ ~c6regis~ ~c6wulf~ ~copamb01~ ~cultd1~ ~cultd3~ ~cultt2a~ ~cutamgrd~ ~dabron~ ~daghaun2~ ~demfig02~ ~flamsco~ ~fsmage02~ ~ginafae~ ~gppri1~ ~greyhand~ ~hawker01~ ~hlfight~ ~jaerto3~ ~jaga1~ ~jarev1~ ~jaylos~ ~kaol~ ~kieres~ ~killmonk~ ~mage14a~ ~obssol01~ ~ohbdrgd~ ~ohbmesse~ ~ohnredw2~ ~ohnredw8~ ~ohrbull1~ ~ohrbull2~ ~ohrherm~ ~ohrovs1~ ~ohrsahan~ ~ohrsgua1~ ~ohrshr30~ ~ohrtadda~ ~ohrtallu~ ~ohrtreya~ ~pbhunt02~ ~plmetg02~ ~ppaphril~ ~ppbhaal~ ~ppduel2~ ~ppmag01~ ~ppright~ ~pries12a~ ~pthral01~ ~ramazi~ ~reband03~ ~recler01~ ~samia~ ~sartro02~ ~sewyag04~ ~spmugg2~ ~suelf9~ ~suendel4~ ~suna~ ~takiyah~ ~telalu1~ ~trfued11~ ~trskind2~ ~uddoor01~ ~udtrap01~ ~vakthf01~ ~vulfgt02~ ~william~ ~zilarc01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 19 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~00arif~ ~00solba1~ ~00solba2~ ~20dereth~ ~41oria~ ~52zama~ ~65rucol4~ ~amcst02~ ~amcst03~ ~ammerc02~ ~ammgrd01~ ~amtgen01~ ~anomen8~ ~anomen9~ ~ar18dwaf~ ~bdalachi~ ~bdcru109~ ~bdcruc44~ ~bdcrzake~ ~bdcult25~ ~bdcult28~ ~bdcult43~ ~bddssen6~ ~bdesseri~ ~bdfist27~ ~bdgiddia~ ~bdkorlas~ ~bdlieuta~ ~bdlieutf~ ~bdrhayla~ ~bdschae2~ ~bdstysic~ ~bdteam31~ ~bdteam32~ ~bdteam33~ ~bdtutor~ ~bdwave26~ ~bdwave47~ ~bdwtrx35~ ~bdwtrx36~ ~bpaluena~ ~bpciri2~ ~braiwa1~ ~c6drow1~ ~c6mess~ ~cefgt03~ ~cernd14~ ~cor~ ~cultd4~ ~cultd6~ ~cultt3a~ ~dadrow14~ ~dagmag01~ ~dw#repr1~ ~dw#talmg~ ~gorgua02~ ~hajanos~ ~heartg3~ ~jahei1~ ~jan10~ ~jan12~ ~keldor8~ ~kendak~ ~kproen02~ ~kryll~ ~loutm01~ ~mourner8~ ~naliames~ ~ohbgua12~ ~ohhkeno~ ~ohndaxus~ ~ohnguar1~ ~ohnpotme~ ~ohnredw7~ ~ohnthfi1~ ~ohnthkni~ ~ohrhmfen~ ~ohrovidi~ ~ohrropm5~ ~ohrsbg~ ~ohrshr23~ ~ohrtheye~ ~pardru~ ~phanda~ ~pirmur11~ ~pirmur13~ ~plfarm02~ ~plfarm03~ ~ppdra2~ ~ppsanik~ ~rigen03~ ~sarmil02~ ~shth06~ ~termer03~ ~tobpar02~ ~trcut07~ ~uddrow35~ ~udtrap06~ ~vakola~ ~vara~ ~yssold15~ ~zilfgt02~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 20 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~00rogba1~ ~20kris~ ~41shamaf~ ~53ginafd~ ~53kadres~ ~aeextort~ ~amsmug01~ ~bdakanna~ ~bdcccae~ ~bdcccor~ ~bdcoun03~ ~bdcru51~ ~bdcrue54~ ~bdcuvier~ ~bddeep~ ~bddm08~ ~bddrowfi~ ~bdfistm2~ ~bdguar57~ ~bdlieutb~ ~bdwave22~ ~bdwynan~ ~bperdiem~ ~braiwa5~ ~cltcut03~ ~corgeig~ ~danno~ ~drizzt~ ~drowpm~ ~dw#drct3~ ~dw#drctc~ ~gall~ ~garren~ ~genth01~ ~gentmg01~ ~gromg03~ ~gromg05~ ~gromg13~ ~hlarch~ ~jahei4~ ~mgkhol01~ ~mookft01~ ~ohbrgua1~ ~ohdtread~ ~ohnmerc3~ ~ohnmmer1~ ~ohnrwt4~ ~ohnthkn1~ ~ohnthkn2~ ~ohrdwrf1~ ~ohrdws01~ ~ohrghell~ ~ohrhgua2~ ~ohrjolst~ ~ohrlemp~ ~ohrovs9~ ~ohrphyll~ ~ohrsgma1~ ~ohrshdmm~ ~ohrshm9~ ~ohrshr20~ ~ohrshrn1~ ~ohrshrn2~ ~plmetg01~ ~ppshad01~ ~ppwanev~ ~proptal~ ~senorc01~ ~shupol01~ ~sppain~ ~suelf13~ ~suendel7~ ~tdr10a~ ~tdr10b~ ~termer05~ ~uddrow03~ ~uddrow30~ ~udsvir03~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 21 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~11koluhm~ ~11oswald~ ~40druidf~ ~52dueclx~ ~60nateh~ ~amarch01~ ~arnwar10~ ~bdandrus~ ~bdcruw45~ ~bdcruw47~ ~bddssen5~ ~bdferrus~ ~bdffwiz~ ~bdinsa01~ ~bdjamven~ ~bdjulan2~ ~bdtrist2~ ~bdwave36~ ~bharken~ ~booter02~ ~braiwa2~ ~c6elf1~ ~cedruid1~ ~cedruid2~ ~cefald01~ ~chgood08~ ~cltcut02~ ~daghaun1~ ~doghma~ ~dw#drctf~ ~dw#drja2~ ~haer15~ ~heartg2~ ~kaysmg01~ ~obshal06~ ~ohb1aeri~ ~ohb2dorn~ ~ohbdro02~ ~ohbgua13~ ~ohhhafsa~ ~ohhmirri~ ~ohralor~ ~ohrmocom~ ~ohrmurun~ ~ohrovs2~ ~ohrovsm~ ~ohrsepho~ ~pcapt03~ ~pirmur12~ ~pridem~ ~ryan~ ~sartem01~ ~scjerlia~ ~sphurg~ ~suelleg1~ ~suendel3~ ~talkni01~ ~talkni02~ ~temsup~ ~tobpar03~ ~tobpar06~ ~uddrow36~ ~vulfgt01~ ~warsage~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 22 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~40ilium~ ~53oswald~ ~61ypblax~ ~61ypfigh~ ~61ypfigx~ ~63tasha~ ~amaran~ ~bdchal02~ ~bdchal03~ ~bdhalbaz~ ~bdolonei~ ~bdprst01~ ~bdturm01~ ~c#stlmst~ ~chalpc03~ ~chalpc08~ ~chalpc14~ ~chang01~ ~chsam01~ ~dadrow11~ ~demfig01~ ~dgdru01~ ~dgfig01~ ~durlagt~ ~entar~ ~flyfgt04~ ~fsmage01~ ~gordeck9~ ~gorwom06~ ~gpthief1~ ~hlmage~ ~jarlaxle~ ~kontik~ ~l-breg3~ ~loutm02~ ~meliss01~ ~obshal02~ ~obssol03~ ~ohb1keld~ ~ohb1mnsc~ ~ohb2blth~ ~ohbbclt4~ ~ohbgla01~ ~ohbgua11~ ~ohbhort~ ~ohblea~ ~ohblngg1~ ~ohbmolza~ ~ohdterp~ ~ohhghuf~ ~ohnredw5~ ~ohnvg01~ ~ohnvrw1~ ~ohrdanys~ ~ohrdws02~ ~ohrhgua3~ ~ohrjassa~ ~ohrshr11~ ~ohrshr12~ ~ohrshr21~ ~pbhunt01~ ~ppdesh~ ~ppdradee~ ~ppduel1~ ~ppireni1~ ~raelis~ ~sargrd08~ ~sarkis02~ ~sendai2~ ~senken01~ ~tanthf01~ ~tanwiz04~ ~thalan~ ~tobpar01~ ~tobpar05~ ~uddrow50~ ~udtrap02~ ~vakfgt01~ ~zilmag01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 23 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~41bishop~ ~41clerim~ ~53malavo~ ~ammerc01~ ~ar18thif~ ~bdangath~ ~bdbarghe~ ~bdstrunk~ ~bdwarma2~ ~bdwarma3~ ~bdwtr61~ ~c6drizz~ ~cefgt01~ ~chalpc05~ ~chalpc06~ ~cushad3~ ~cutammag~ ~druidad~ ~dw#remg4~ ~genmag01~ ~genthf01~ ~gorcamb4~ ~gordeck7~ ~gpmage1~ ~gromg08~ ~hlrevan~ ~jade3~ ~jahei3~ ~loutm03~ ~naldirt~ ~ohb1neer~ ~ohb2korg~ ~ohbbclt2~ ~ohbberyl~ ~ohbdulf~ ~ohbpol~ ~ohbstirv~ ~ohddef01~ ~ohddef02~ ~ohdtree1~ ~ohhayesh~ ~ohnredw1~ ~ohnvgk~ ~ohramphi~ ~ohrfassa~ ~ohrhaldo~ ~ohrmeems~ ~ohrrazva~ ~ohrshani~ ~ohrshdm9~ ~ohrshmer~ ~ohrshr31~ ~ohrshrn5~ ~ohrshsos~ ~ohrtorca~ ~pirmur04~ ~rengaa~ ~sargrd07~ ~sarmag01~ ~sengua01~ ~shandal2~ ~shugod01~ ~sincylia~ ~suendel1~ ~suendel8~ ~sumoon~ ~vvsansuk~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 24 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~00hadya~ ~11denham~ ~20emma~ ~41mystic~ ~41shamam~ ~50thvara~ ~51harsho~ ~61grishu~ ~63mourn~ ~alhel~ ~amduel03~ ~bandoth~ ~bdcaelar~ ~bdchal05~ ~bdolone2~ ~cadder~ ~chsam02~ ~elmin2~ ~gorarc~ ~gordeck8~ ~gordecka~ ~jael01~ ~ohb1rasd~ ~ohbarzol~ ~ohbdro03~ ~ohbfeldr~ ~ohbgc01~ ~ohbgezzt~ ~ohbleoka~ ~ohbmercy~ ~ohbsmnk1~ ~ohbtartl~ ~ohdcru02~ ~ohdneo04~ ~ohdsaem~ ~ohnfeldr~ ~ohnrwt2~ ~ohnvoghi~ ~ohramb~ ~ohrbrait~ ~ohrdwrf3~ ~ohrsdg1~ ~ohrsgua2~ ~ohrshr32~ ~ohrshrn4~ ~ppsime~ ~ppumb01~ ~sargrd09~ ~sarkis03~ ~sendai3~ ~trevil03~ ~yaga05~ ~zilfgt01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 25 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~00jabir~ ~11ragnib~ ~51zama~ ~53heggr~ ~65brutai~ ~ammgrd04~ ~ar18mage~ ~bhnalla~ ~chalpc12~ ~chtaz02~ ~cutbalth~ ~cutmelis~ ~elmin5~ ~gdruid~ ~gorcar~ ~gordeck5~ ~harpass1~ ~jolus~ ~kproen03~ ~nalbarg~ ~o#hajan~ ~ohb2phar~ ~ohbbann2~ ~ohbbclt3~ ~ohbtimmo~ ~ohbvoghi~ ~ohdcrcut~ ~ohdneo03~ ~ohdppet~ ~ohdtree3~ ~ohhhafiz~ ~ohhjiang~ ~ohnmolza~ ~ohnrwt1~ ~ohnrwt3~ ~ohnvgb~ ~ohrsdg2~ ~ppdesh2~ ~ppsaem~ ~ppsuna~ ~sargrd05~ ~sarkis04~ ~sengua02~ ~sengua03~ ~shugmg01~ ~suendel2~ ~uddoor08~ ~uddoor09~ ~uddrow02~ ~uddrow17~ ~ulcast~ ~z61grish~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 26 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~50limha~ ~52dolon~ ~62redwi3~ ~63cedrin~ ~63vese~ ~65skxvm~ ~66haorc1~ ~673skxvm~ ~alex~ ~bdcaela3~ ~c6elven2~ ~chalpc15~ ~chevil10~ ~chgood07~ ~cutamfig~ ~dradee2~ ~dw#drctb~ ~gorcamb2~ ~hlketta2~ ~isaea~ ~jael03~ ~jklshm~ ~malavon~ ~ohb2sarv~ ~ohbdmnk1~ ~ohbdmnk2~ ~ohbgerro~ ~ohbsmnk2~ ~ohdcru01~ ~ohnvicro~ ~ohrhdeep~ ~ohrmassa~ ~ohrsgma2~ ~parfig16~ ~ppsaem2~ ~ppsaem3~ ~resuna~ ~sendai8~ ~sengua04~ ~senpri01~ ~shugar01~ ~shugfg01~ ~suelf12~ ~tolger~ ~udchal~ ~uddoor05~ ~yaga04~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 27 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~00nur~ ~25spell~ ~53majras~ ~62saabl2~ ~63kntxvm~ ~67redwi3~ ~amcapt01~ ~ammonk03~ ~badson~ ~bazdra01~ ~c6catti~ ~c6elvenw~ ~cdbethla~ ~chalpc11~ ~dradee~ ~fuagnon~ ~mage20b~ ~obshal07~ ~ohbellra~ ~ohdcru04~ ~ohhkichi~ ~ohrcollu~ ~ohrshcru~ ~ohrshmon~ ~sargrd06~ ~sendai~ ~sendai5~ ~suelhan~ ~tanwiz03~ ~tanwiz1~ ~yaga02~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 28 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~41lysara~ ~41necrom~ ~53dropr~ ~53imphra~ ~63buvai~ ~63fynne~ ~64orrick~ ~66haorc3~ ~67toral~ ~amsaemon~ ~bazeye01~ ~chalpc16~ ~chang02~ ~dw#drcta~ ~elmin1~ ~gbard~ ~halbaz~ ~hgnya01~ ~hprelate~ ~ohbhorff~ ~ohbmardi~ ~ohbsymm~ ~ohbthkni~ ~ohbvogff~ ~ohhphrey~ ~ohrcuddy~ ~ppcowled~ ~sarevok~ ~sarkis01~ ~shugpr01~ ~tolger2~ ~uddoor06~ ~vvcat~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 29 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~62redwin~ ~63orricf~ ~63thaymm~ ~bazmonk~ ~bdentar~ ~c#stelta~ ~chalpc04~ ~chalpc13~ ~daqilue~ ~fsmage04~ ~gordeck6~ ~gormad1~ ~jklsum~ ~ohbjoker~ ~ohdbald~ ~ohddef03~ ~ohdnaima~ ~ohdneo01~ ~ohdneo02~ ~ohdppal~ ~ohdppe01~ ~ohhiqbal~ ~ppwanev2~ ~ppworker~ ~sendai4~ ~sendai6~ ~sendai7~ ~vvarkan~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 30 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~50limha2~ ~62skxvm~ ~63kav~ ~64orrich~ ~67buvai~ ~bazeye02~ ~chalpc01~ ~chalpc02~ ~chalpc09~ ~elmin3~ ~ohbbael~ ~ohbstann~ ~ohdcru03~ ~ohdrdef~ ~ohralor2~ ~ohrmass2~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 31 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~63thaymf~ ~67skxvm~ ~arkanisg~ ~arnwar07~ ~c6elhan~ ~chalpc07~ ~chalpc10~ ~illasera~ ~mel01~ ~ohb2smon~ ~ohbbclt1~ ~ohbfelff~ ~ohbrw01~ ~ohdppe02~ ~ohdtree0~ ~ohdtree2~ ~ohhqais~ ~ohrfass2~ ~senmonk~ ~sewyag01~ ~susuneer~ ~yaga03~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 32 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~amnis3~ ~amnis3a~ ~amnis3b~ ~amnis4~ ~arkani3~ ~bdbfort4~ ~bdephrik~ ~bdff1697~ ~bdffgirl~ ~bdffvida~ ~bdffxxii~ ~bdfistcd~ ~bdfistce~ ~bdfistcf~ ~bdfistxx~ ~bdgu1697~ ~bdguar53~ ~bdguar54~ ~bdguar56~ ~bdjenks~ ~bdlucill~ ~bdmugg1~ ~bdmugg3~ ~bdriggs~ ~bork~ ~bouncer~ ~caldo~ ~dadrow19~ ~dadrow24~ ~dadrow26~ ~dadrow7~ ~delryng1~ ~dratan~ ~druff1~ ~druff2~ ~dw#c3bt1~ ~dw#c3bt2~ ~dw#c3bt3~ ~dw#c3cbt~ ~dw#dafla~ ~ffcust08~ ~flam4~ ~gphil03~ ~gsarch02~ ~halfen~ ~halfen2~ ~housen~ ~housen2~ ~housen3~ ~housen4~ ~housen5~ ~housen6~ ~hunter~ ~hunter1~ ~hunter2~ ~inspect~ ~ironelit~ ~ironguar~ ~korgoo01~ ~korpimg1~ ~kpgrd01~ ~lddarchr~ ~lobar~ ~marl~ ~o#hapri~ ~ohdrikko~ ~ppsail03~ ~prisong1~ ~prisong2~ ~prisonk1~ ~slaver2~ ~slaver4~ ~stguard2~ ~stguard3~ ~surly~ ~tanadv02~ ~tantug02~ ~trfued02~ ~trfued03~ ~trfued04~ ~trfued06~ ~trfued07~ ~trfued08~ ~uhman02~ ~uhmer02~ ~vicg3~ ~watch2~ ~yscara05~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bandita~ ~banditcy~ ~c#stsdp2~ ~caedmo~ ~elkart~ ~fergus~ ~ffhunt1~ ~flamc7~ ~iron14~ ~iron8~ ~irongu01~ ~nethgua2~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 5 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdshme02~ ~chgood01~ ~flam5~ ~guard1~ ~guard2~ ~housg3~ ~iron12~ ~iron13~ ~iron3~ ~knott~ ~kpsold03~ ~rsdapp~ ~whitkd~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 6 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bandit~ ~c#stsdpr~ ~c#stsrg1~ ~c#stsrg2~ ~ffhunt3~ ~flamal~ ~flame4~ ~housg4~ ~merchg~ ~nethgua1~ ~rsdapp02~ ~sguard1~ ~watchn~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 7 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bandic~ ~bdkorde6~ ~chgood04~ ~copamb05~ ~flam12~ ~flam7~ ~flame3~ ~flamen2~ ~flamgate~ ~flamhusb~ ~housg2~ ~kpsold02~ ~trfued10~ ~udcom01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 8 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdberta~ ~bdcrus88~ ~bdgass5~ ~bdshis01~ ~benjy~ ~ccguard1~ ~copamb02~ ~ffhunt~ ~iron9~ ~irongu02~ ~irongu03~ ~jugdar01~ ~ohdhsqr~ ~rsdapp01~ ~uddrow06~ ~uddrow11~ ~uddrow21~ ~uddrow26~ ~udsvir04~ ~vai~ ~watch6~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 9 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~amnise2~ ~banditc~ ~bdcrur34~ ~bdkher1~ ~bdkorme7~ ~bdpritch~ ~bdsindr3~ ~bdure10b~ ~bguard1~ ~chgood05~ ~fafight~ ~flam5b~ ~flame2~ ~flamvai~ ~hick~ ~iron10~ ~iron2~ ~iron7~ ~jhasso~ ~sguard4~ ~tanadv04~ ~tantug03~ ~uddrow22~ ~uddrow23~ ~vvamn3~ ~watchm~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 10 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~amnis~ ~amnise4~ ~bdcrur31~ ~bdcrur32~ ~bdcrus89~ ~credus~ ~ffhunt2~ ~ffusher2~ ~flam9~ ~flamen~ ~flamgg~ ~guard~ ~housg5~ ~kproen04~ ~pirpir02~ ~sarson01~ ~sorrel~ ~uddrow25~ ~watchn3~ ~yssold02~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 11 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~amnise~ ~bardol~ ~bddagf38~ ~bdfritz~ ~bdkher2~ ~bdshis02~ ~bdure10c~ ~bill~ ~flam11~ ~flame~ ~flame1~ ~friend~ ~guard3~ ~housg1~ ~irlent~ ~iron4~ ~iron6~ ~lakada~ ~mongo~ ~sguard3~ ~ysgrunt~ ~yssold12~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 12 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~amnise5~ ~anothug~ ~bandcap~ ~bdbfor14~ ~bdcrur30~ ~bdshis03~ ~chimp5~ ~flambrid~ ~housg6~ ~jonavi~ ~pirpir03~ ~sardw05~ ~sarelf05~ ~sarelf06~ ~sarmat01~ ~tanadv03~ ~trfued09~ ~uddrow07~ ~uddrow13~ ~uddrow20~ ~uddrow24~ ~udsvir05~ ~udsvir06~ ~udsvir07~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 13 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~amnise3~ ~bandcr~ ~bdbfor11~ ~bdbfor16~ ~bdcrus87~ ~bdkorme5~ ~bdqing~ ~bdsindr2~ ~chgood02~ ~chgood03~ ~dw#daflu~ ~flam13~ ~flam5a~ ~flam6~ ~gantol~ ~hmelvin~ ~iron11~ ~irongu~ ~laola~ ~sarcult~ ~udcom02~ ~udcom03~ ~uddrow08~ ~uddrow09~ ~warrid~ ~watch~ ~watch9~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 14 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bunkin~ ~dalton~ ~kproen05~ ~ohdguar1~ ~ohnglad~ ~pheoarch~ ~watchn2~ ~yssold01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 15 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdbfort3~ ~bdbfort9~ ~brelm~ ~pppirate~ ~sarbul05~ ~sarcult2~ ~sarmil01~ ~tantug01~ ~yssold13~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 16 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdbfort8~ ~bdcrur33~ ~bddagf35~ ~bddagf36~ ~bddagf37~ ~bdkharmy~ ~sardw04~ ~sguard2~ ~tanadv01~ ~trlgrd01~ ~uddrow05~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 17 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdaudam~ ~korgan8~ ~sargrd01~ ~uddrow16~ ~udsvir02~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 18 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdbf1~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 19 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~korgan11~ ~korgan12~ ~korgan9~ ~mgket01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 20 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~aemess~ ~ceigarol~ ~conlan~ ~digby~ ~dolan~ ~doogal~ ~dw#rnlr2~ ~erevain~ ~gallor~ ~iquinva~ ~karrl~ ~mwater~ ~perdue~ ~presfig~ ~terl~ ~ubsvlast~ ~watch3~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bandit2~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 7 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~poisod~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 8 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdtyle~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 10 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~10cranda~ ~10reig~ ~12caulde~ ~12traine~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 11 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~12kadenc~ ~bandit4~ ~bdgass3~ ~dw#rnlr3~ ~glad1~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 12 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~10eldgul~ ~11deads~ ~12harles~ ~12recrui~ ~12weapon~ ~bdbellow~ ~bdffdopp~ ~m05elf1~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 13 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~10brogan~ ~41henchm~ ~bpbellow~ ~jemel~ ~ohnbello~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 14 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~12illigm~ ~12menon~ ~12merc~ ~12soldsp~ ~copamb03~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 15 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~10jon~ ~10screed~ ~12anson~ ~12drill~ ~12gable~ ~12niles~ ~12tabard~ ~12tarran~ ~copamb04~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 16 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~12archer~ ~kalwrk01~ ~ppsailor~ ~qcirc03~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 17 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~12mess~ ~bdtaield~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 18 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~12tarsol~ ~m05elf2~ ~ohbbello~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 19 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~11ghille~ ~bdccsar1~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 20 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~arngrl01~ ~bhalf1~ ~bmthief~ ~ffcust01~ ~ishadft1~ ~jenkal~ ~mook~ ~mook02~ ~mrshade~ ~mugger2~ ~mugger3~ ~sewerf5~ ~slaver3~ ~tanadv06~ ~telka~ ~thief2~ ~thief3~ ~travin~ ~turpin~ ~vvshad1~ ~vvshad3~ ~vvshad4~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~nemeklin~ ~vvshad12~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 6 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~smuggl~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 7 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~rsdapp04~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 10 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~arnwar08~ ~vvshad11~ ~vvshad9~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 11 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~spmugg3~ ~vvshad8~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 12 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bddirla~ ~trthf02~ ~vvshad2~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 13 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~vvshad7~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 14 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdbfort7~ ~dmark1~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 16 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~spmugg~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 18 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~aldwin~ ~cdbell~ ~csgayl~ ~csthief1~ ~csthief2~ ~dhania~ ~doug~ ~dshop01~ ~eepomab~ ~erdane~ ~halftr~ ~hobart~ ~hobart2~ ~lddthief~ ~lellyn~ ~pomab~ ~thief5~ ~wwswoo~ ~zhurlo~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~pick1~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 8 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdgass4~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 9 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~cutgrd04~ ~sjmugg3~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 10 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdgass2~ ~cutgrd01~ ~rsbassan~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 11 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~neb_~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 12 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdrhonda~ ~cutgrd02~ ~kaysmg02~ ~pomimg~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 13 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~kaysmg03~ ~shthdr01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 15 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdclara~ ~bdgass1~ ~pick2~ ~sjmugg2~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 16 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdmercz~ ~sjmugg~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 17 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~50jari~ ~rssorrem~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 18 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~cutgrd03~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 19 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~ohhfak8~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 20 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdbelt~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~yssold03~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 14 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~ammerc04~ ~sardw02~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 15 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~sarbul07~ ~sardw01~ ~sardw03~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 17 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~senorc02~ ~udsvir01~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 19 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~senorc04~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 20 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~bdcrus50~ ~sarbul06~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 21 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~udsvir08~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 22 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~amarch02~ ~bdeltan~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 24 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~ammerc03~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 26 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~10magdr~ ~11ulbrec~ ~12isher~ ~60sheemh~ ~60sheemi~ ~62elfig~ ~62elfig2~ ~dw#rnlr1~ ~fleezum~ ~fleezum2~ ~flozem~ ~flozem2~ ~harald~ ~kelly~ ~mercwar1~ ~mercwar2~ ~roald~ ~shelhai~ ~ttbelt~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~drowvan~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 12 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~10black~ ~uddrow37~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 13 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~ohbbrodl~ ~ohbglend~ ~pala~ ~pala02~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 14 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~arnman10~ ~ohbmerle~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 15 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~12black~ ~51duewa~ ~ohblittl~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 16 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~12blanc~ ~41lusold~ ~52duebox~ ~60conlan~ ~bdblock~ ~bdjospil~ ~tiernon~ ~z60mezwa~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 17 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~52duewax~ ~60katchm~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 18 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~12olap~ ~51duebo~ ~60pbfigt~ ~63grdlw4~ ~cupris1~ ~ohdby02~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 19 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~51hntmn~ ~67puddy~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 20 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~10jorun~ ~41warrio~ ~52duebo~ ~arntra03~ ~kaypal03~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 21 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~10blanc~ ~52duele~ ~52duewa~ ~60conlah~ ~63grdlw3~ ~arntra05~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 22 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~52harhor~ ~63grdlw2~ ~67harc~ ~cupris2~ ~deltan~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 23 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~41rahm~ ~60mezwar~ ~63grdfn~ ~63grdlw1~ ~66hagob~ ~67pusju~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 24 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~51dragu~ ~63grdfp~ ~63grdlw5~ ~63grdlw6~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 25 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~62hagob~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 26 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~62hagob1~ ~63grdmn~ ~67hagobe~ ~slcent~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 27 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~51harhor~ ~63grdar~ ~63grdcom~ ~63grdfea~ ~67ehagob~ ~67trmal~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 28 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~62tsol~ ~66pudu~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 29 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~63grdfna~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 31 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~63grdmna~ ~63grdmp~ ~66hagob1~ ~66hagob3~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 32 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~avaricem~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 23 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~11deird~ ~66eltob~ ~antenos~ ~arnman03~ ~arnman04~ ~dirtllew~ ~mercthf~ ~nym~ ~yoshi10~ ~yoshi11~ ~yoshi12~ ~yoshi7~ ~yoshi8~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~50hnt~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 13 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~50hnt3~ ~vera~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 14 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~40rangrm~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 15 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~50hnt2~ ~50hnt_1~ ~50hnt_2~ ~50leevi~ ~arntra06~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 16 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~50hnt_5~ ~palern~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 17 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~52mnkf~ ~52ven~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 19 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~30enneli~ ~52salisa~ ~60vifan1~ ~arnman09~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 20 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~50hnt_4~ ~52mnkm~ ~60vifang~ ~arnman05~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 21 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~31brasto~ ~50hnt_3~ ~52mnkmlx~ ~arntra04~ ~z31brast~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 22 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~40rangrf~ ~52aruma~ ~52mnkfl~ ~52mnkflx~ ~63mnkf~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 23 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~31brastd~ ~52salisx~ ~52venh~ ~63tilzen~ ~ammonk08~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 24 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~52mnkmh~ ~66morvyn~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 25 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~52mnkml~ ~67ormis~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 26 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~41assass~ ~50nym~ ~50tahvo~ ~63mnkm~ ~63phaen~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 27 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~63formis~ ~63zigmal~ ~66bisbe~ ~66mnk1~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 28 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~61prisu1~ ~63mnkmh~ ~ammonk07~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 29 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~52svalti~ ~63riki~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 30 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~60khree~ ~stdeath~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 31 END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH uv_c IN ~63mnkfh~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END
+      LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn20~ END
+      LPF uv_roteiro STR_VAR nome = ~uvpocao~ END
+      READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 32 END
+    BUT_ONLY
+  END
+END

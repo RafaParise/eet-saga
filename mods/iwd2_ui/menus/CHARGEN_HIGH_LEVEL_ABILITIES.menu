@@ -1,0 +1,123 @@
+menu
+{
+	name 'CHARGEN_HIGH_LEVEL_ABILITIES'
+	align center center
+	ignoreesc
+	onOpen
+	"
+			currentHLASelection = nil
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 223 28 578 37
+		text "LEVEL_UP_TITLE"
+		text style "title"
+		text align center center
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "ui2SemPagina()"
+		bitmap lua "ui2RetratoCg()"
+	}
+	label
+	{
+		area 323 78 678 659
+		mosaic UI2CGLIS
+	}
+	label
+	{
+		area 333 82 461 28
+		text "HIGH_LEVEL_ABILITIES_TITLE"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	label
+	{
+		area 349 142 329 50
+		bam UI2CABEC
+	}
+	label
+	{
+		area 358 151 262 36
+		text "HIGH_LEVEL_ABILITIES_TITLE"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 634 151 38 36
+		text lua "chargen.numHLAs"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	list
+	{
+		column { width 85
+			label { area 0 0 274 46 bam UI2CGLIN }
+			label { area 2 1 44 44 bam lua "chargen.HLAs[rowNumber].icon" align center center }
+			label { area 50 2 190 42 text lua "Infinity_FetchString(chargen.HLAs[rowNumber].name)" text style 'normal' text align left center }
+			label { area 240 2 30 42 enabled "chargen.HLAs[rowNumber].count > 0" text lua "chargen.HLAs[rowNumber].count" text style 'normal' text align center center }
+		}
+		column { width 8 label { area 0 0 23 45  bam UI2MAIS frame lua "chargenHLAPlusMinusFrame(false, 2, rowNumber)" } }
+		column { width 8 label { area 0 0 23 45  bam UI2MENOS frame lua "chargenHLAPlusMinusFrame(true, 3, rowNumber)" } }
+		area 354 194 343 474
+		rowheight 46
+		hidehighlight
+		table "chargen.HLAs"
+		var currentHLASelection
+		scrollbar 'UI2ROLA'
+		action
+		"
+			if cellNumber == 2 and chargenHLAPlusMinusFrame(false, 2, currentHLASelection) ~= 3 then
+				createCharScreen:OnHLAButtonClick(currentHLASelection, 1)
+			elseif cellNumber == 3 and chargenHLAPlusMinusFrame(true, 3, currentHLASelection) ~= 3 then
+				createCharScreen:OnHLAButtonClick(currentHLASelection, -1)
+			end
+			cellNumber = nil
+		"
+	}
+	text
+	{
+		area 730 196 266 417
+		text lua "Infinity_FetchString(chargenHLADescription())"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		on return
+		clickable lua "createCharScreen:IsDoneButtonClickable()"
+		action
+		"
+			createCharScreen:OnDoneButtonClick()
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+}

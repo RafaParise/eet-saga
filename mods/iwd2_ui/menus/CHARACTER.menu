@@ -1,0 +1,385 @@
+`
+ui2Aba = 1
+function ui2Ficha()
+	local r = {}
+	local function onde(t, nome)
+		for i, l in ipairs(t) do
+			if l[2] == getUiString(nome) then return i end
+		end
+		return #t + 1
+	end
+	if ui2Aba == 1 or ui2Aba == 3 then
+		local p = onde(recordInfos, "PROFICIENCIES_LABEL")
+		if ui2Aba == 1 then
+			table.insert(r, {4, characterDescString(characters[currentID])})
+			table.insert(r, {4, ""})
+		end
+		for i, l in ipairs(recordInfos) do
+			if (i < p) == (ui2Aba == 1) then
+				if l[1] == 2 then table.insert(r, {3, l[2]}) else table.insert(r, {4, l[2]}) end
+			end
+		end
+	elseif ui2Aba == 2 then
+		local p = onde(recordStats, "COMBAT_STATS_LABEL")
+		for i, l in ipairs(recordStats) do
+			if i >= p then table.insert(r, l) end
+		end
+	else
+		table.insert(r, {1, getUiString("KIT_DESC_LABEL")})
+		table.insert(r, {4, characters[currentID].kitDesc})
+	end
+	return r
+end
+function ui2Tabela()
+	ui2Linhas = ui2Ficha()
+	return ui2Linhas
+end
+`
+menu
+{
+	name 'CHARACTER'
+	modal lua "not CurrentlyInGame()"
+	align center top
+	ignoreEsc
+	onopen
+	"
+			if(CurrentlyInGame()) then
+				pushSidebars()
+			end
+			characterViewable = characterScreen:IsCharacterViewable()
+			updateAttrTable()
+		"
+	onclose
+	"
+			popSidebars()
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2FICHA
+	}
+	label
+	{
+		area 28 29 264 36
+		text lua "characters[currentID].class"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 330 29 147 36
+		text lua "characters[currentID].name"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 27 102 266 420
+		bitmap lua "characters[currentID].portrait"
+	}
+	label
+	{
+		area 324 100 57 38
+		text lua "string.upper(string.sub(Infinity_FetchString(attributeItems[1][2]), 1, 3))"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	button
+	{
+		area 324 100 160 38
+		tooltip lua "Infinity_FetchString(attributeItems[1][2])"
+	}
+	label
+	{
+		area 389 100 94 38
+		text lua "displayAttr(1)"
+		text style "label"
+		text align center center
+		enabled "characterViewable"
+	}
+	label
+	{
+		area 324 148 57 39
+		text lua "string.upper(string.sub(Infinity_FetchString(attributeItems[2][2]), 1, 3))"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	button
+	{
+		area 324 148 160 39
+		tooltip lua "Infinity_FetchString(attributeItems[2][2])"
+	}
+	label
+	{
+		area 389 148 94 39
+		text lua "displayAttr(2)"
+		text style "label"
+		text align center center
+		enabled "characterViewable"
+	}
+	label
+	{
+		area 324 198 57 39
+		text lua "string.upper(string.sub(Infinity_FetchString(attributeItems[3][2]), 1, 3))"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	button
+	{
+		area 324 198 160 39
+		tooltip lua "Infinity_FetchString(attributeItems[3][2])"
+	}
+	label
+	{
+		area 389 198 94 39
+		text lua "displayAttr(3)"
+		text style "label"
+		text align center center
+		enabled "characterViewable"
+	}
+	label
+	{
+		area 324 247 57 38
+		text lua "string.upper(string.sub(Infinity_FetchString(attributeItems[4][2]), 1, 3))"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	button
+	{
+		area 324 247 160 38
+		tooltip lua "Infinity_FetchString(attributeItems[4][2])"
+	}
+	label
+	{
+		area 389 247 94 38
+		text lua "displayAttr(4)"
+		text style "label"
+		text align center center
+		enabled "characterViewable"
+	}
+	label
+	{
+		area 324 298 57 39
+		text lua "string.upper(string.sub(Infinity_FetchString(attributeItems[5][2]), 1, 3))"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	button
+	{
+		area 324 298 160 39
+		tooltip lua "Infinity_FetchString(attributeItems[5][2])"
+	}
+	label
+	{
+		area 389 298 94 39
+		text lua "displayAttr(5)"
+		text style "label"
+		text align center center
+		enabled "characterViewable"
+	}
+	label
+	{
+		area 324 347 57 38
+		text lua "string.upper(string.sub(Infinity_FetchString(attributeItems[6][2]), 1, 3))"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	button
+	{
+		area 324 347 160 38
+		tooltip lua "Infinity_FetchString(attributeItems[6][2])"
+	}
+	label
+	{
+		area 389 347 94 38
+		text lua "displayAttr(6)"
+		text style "label"
+		text align center center
+		enabled "characterViewable"
+	}
+	button
+	{
+		area 550 28 96 39
+		bam UI2ABA
+		sequence 0
+		frame lua "ui2Aba == 1 and 2 or 0"
+		tooltip lua "Infinity_FetchString(13707)"
+		action "ui2Aba = 1"
+	}
+	button
+	{
+		area 655 28 96 39
+		bam UI2ABA
+		sequence 1
+		frame lua "ui2Aba == 2 and 2 or 0"
+		tooltip lua "getUiString('COMBAT_STATS_LABEL')"
+		action "ui2Aba = 2"
+	}
+	button
+	{
+		area 760 28 96 39
+		bam UI2ABA
+		sequence 2
+		frame lua "ui2Aba == 3 and 2 or 0"
+		tooltip lua "getUiString('PROFICIENCIES_LABEL')"
+		action "ui2Aba = 3"
+	}
+	button
+	{
+		area 865 28 96 39
+		bam UI2ABA
+		sequence 3
+		frame lua "ui2Aba == 4 and 2 or 0"
+		tooltip lua "getUiString('KIT_DESC_LABEL')"
+		action "ui2Aba = 4"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 430 28 enabled "ui2Linhas[rowNumber][1] == 1" text lua "ui2Linhas[rowNumber][2]" text style 'normal' text color 'D' text align left center }
+			label { area 0 0 270 23 enabled "ui2Linhas[rowNumber][1] == 2" text lua "ui2Linhas[rowNumber][2]" text style 'normal' text align left center }
+			label { area 280 0 150 23 enabled "ui2Linhas[rowNumber][1] == 2" text lua "ui2Linhas[rowNumber][3]" text style 'normal' text align left center }
+			label { area 0 2 22 -1 enabled "ui2Linhas[rowNumber][1] == 3" bam lua "ui2Linhas[rowNumber][2].bam" sequence lua "ui2Linhas[rowNumber][2].current" }
+			label { area 26 0 404 -1 enabled "ui2Linhas[rowNumber][1] == 3" text lua "getStatusString(ui2Linhas[rowNumber][2].strRef)" text style 'normal' text align left center }
+			label { area 0 0 430 -1 enabled "ui2Linhas[rowNumber][1] == 4" text lua "ui2Linhas[rowNumber][2]" text style 'normal' text align left center }
+		}
+		enabled "characterViewable"
+		area 522 84 476 364
+		rowheight dynamic
+		hidehighlight
+		table "ui2Tabela()"
+		scrollbar 'UI2ROLA'
+	}
+	label
+	{
+		area 582 488 62 38
+		text lua "characters[currentID].AC.current"
+		text style "label"
+		text align center center
+	}
+	button
+	{
+		area 516 463 136 72
+		tooltip lua "getUiString('ARMOR_CLASS_LABEL')"
+	}
+	label
+	{
+		area 749 481 69 51
+		text lua "characters[currentID].HP.current .. '\n' .. characters[currentID].HP.max"
+		text style "label"
+		text align center center
+	}
+	button
+	{
+		area 685 463 135 72
+		tooltip lua "getUiString('HIT_POINTS_LABEL')"
+	}
+	button
+	{
+		area 328 393 149 32
+		bam UI2BTN
+		sequence 0
+		text 'INFORMATION_BUTTON'
+		text style "button"
+		text point 10
+		clickable lua "characterViewable"
+		action
+		"
+			Infinity_PushMenu('CHARACTER_INFORMATION')
+		"
+	}
+	button
+	{
+		area 328 428 149 32
+		bam UI2BTN
+		sequence 1
+		text 'REFORM_PARTY_BUTTON'
+		text style "button"
+		text point 10
+		clickable lua "CurrentlyInGame() and characterScreen:IsReformPartyButtonClickable()"
+		action
+		"
+			characterScreen:OnReformPartyButtonClick()
+		"
+	}
+	button
+	{
+		area 328 462 149 32
+		bam UI2BTN
+		sequence 2
+		text 'CUSTOMIZE_BUTTON'
+		text style "button"
+		text point 10
+		clickable lua "CurrentlyInGame() and characterScreen:IsMultiPlayerModifyable()"
+		action
+		"
+			characterScreen:OnCustomizeButtonClick()
+		"
+	}
+	button
+	{
+		area 328 497 149 32
+		bam UI2BTN
+		sequence 0
+		text 'EXPORT_BUTTON'
+		text style "button"
+		text point 10
+		clickable lua "CurrentlyInGame() and characterScreen:IsExportButtonClickable()"
+		action
+		"
+			characterScreen:OnExportButtonClick()
+		"
+	}
+	button
+	{
+		area 838 467 150 32
+		bam UI2BTN
+		sequence 0
+		text 'LEVEL_UP_BUTTON'
+		text style "button"
+		text point 10
+		enabled "CurrentlyInGame()"
+		clickable lua "uvPericiasAbre() and uvKitVolta() and CurrentlyInGame() and characterScreen:IsLevelUpButtonClickable()"
+		action
+		"
+			uvKitGuarda() uvPericias()
+		"
+	}
+	button
+	{
+		area 838 467 150 32
+		bam UI2BTN
+		sequence 0
+		text 'DONE_BUTTON'
+		text style "button"
+		text point 10
+		on escape
+		enabled "not CurrentlyInGame()"
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 838 502 150 32
+		bam UI2BTN
+		sequence 1
+		text 'DUAL_CLASS_BUTTON'
+		text style "button"
+		text point 10
+		clickable lua "uvDuplaVolta() and CurrentlyInGame() and characterScreen:IsDualClassButtonClickable()"
+		action
+		"
+			uvGuarda() uvDuplaGuarda() characterScreen:OnDualClassButtonClick()
+		"
+	}
+}

@@ -1,0 +1,343 @@
+`
+-- linhas da lista da loja: no minimo as que cabem na tela, para as molduras vazias aparecerem como no IWD2
+function ui2Loja(t, n)
+	return makeTable(math.max(n, t and #t or 0))
+end
+-- a lista de identificar traz tambem os itens que nao servem: aqui ficam so os que servem
+ui2Ident = {}
+function ui2LojaIdent()
+	ui2Ident = {}
+	for k, v in ipairs(store.identifyItems or {}) do
+		if v.valid and v.valid ~= 0 then table.insert(ui2Ident, k) end
+	end
+	return ui2Loja(ui2Ident, 6)
+end
+function ui2Item()
+	return store.identifyItems[ui2Ident[rowNumber]]
+end
+function ui2EscolheGrupo(v, k)
+	local n, s = v.item.count, v.numInStock or 0
+	storeScreen:SelectGroupItem(k - 1, true)
+	if n > 1 then
+		storeScreen:SetGroupItemCount(k - 1, n)
+	elseif s > 1 then
+		storeScreen:SetGroupItemCount(k - 1, s)
+	end
+end
+function ui2TudoDaLoja()
+	for k, v in ipairs(store.storeItems) do
+		if v.valid == 1 and v.highlight == 0 then
+			storeScreen:SelectStoreItem(k - 1, true)
+			if v.maxCount > 1 then storeScreen:SetStoreItemCount(k - 1, v.maxCount) end
+			if not storeScreen:IsBuyItemButtonClickable() then
+				storeScreen:SelectStoreItem(k - 1, false)
+				break
+			end
+		end
+	end
+end
+function ui2TudoDoGrupo()
+	for k, v in ipairs(store.groupItems) do
+		if v.valid == 1 and v.highlight == 0 then
+			ui2EscolheGrupo(v, k)
+			if not storeScreen:IsSellItemButtonClickable() then
+				storeScreen:SelectGroupItem(k - 1, false)
+				break
+			end
+		end
+	end
+end
+function ui2Rouba()
+	local nomes = {}
+	for k, v in pairs(store.storeItems) do
+		if v.highlight == 1 then
+			for i = 1, math.max(1, v.amountSelected) do table.insert(nomes, v.item.name) end
+			storeScreen:SelectStoreItem(k - 1, false)
+		end
+	end
+	for _, nome in pairs(nomes) do
+		local qual = 0
+		for k, v in pairs(store.storeItems) do
+			if v.highlight == 1 then
+				qual = 0
+				break
+			end
+			if v.item.name == nome then qual = k end
+		end
+		if qual == 0 then break end
+		storeScreen:SelectStoreItem(qual - 1, true)
+		storeScreen:OnStealItemButtonClick()
+	end
+end
+`
+menu
+{
+	name 'STORE_BUYSELL'
+	align center top
+	ignoreEsc
+	onOpen
+	"
+			storeScreen:UpdateBuySellPanel()
+			uvRupVista = nil
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 553 1 1
+	}
+	label
+	{
+		area 161 0 671 554
+		mosaic UI2LVEND
+	}
+	label
+	{
+		area 832 0 192 486
+		mosaic UI2LTRES
+	}
+	label
+	{
+		area 172 29 304 36
+		text lua "checkContainerText('BUY_SELL_TITLE','CONTAINER_TITLE')"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 512 29 305 36
+		text lua "Infinity_FetchString(storeScreen:GetStoreName())"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 886 115 102 26
+		text lua "game:GetPartyGold()"
+		text style "gold"
+		text align center center
+	}
+	label
+	{
+		area 207 106 236 23
+		text lua "checkContainerText('STORE_LABEL', 'CONTAINER_TITLE')"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 548 106 235 23
+		text "GROUP_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	button
+	{
+		area 444 104 20 29
+		enabled "storeScreen:IsContainer()"
+		bam UI2TUDO
+		action "ui2TudoDaLoja()"
+	}
+	button
+	{
+		area 785 104 20 29
+		bam UI2TUDO
+		action "ui2TudoDoGrupo()"
+	}
+	label
+	{
+		area 177 495 160 26
+		text "COST_LABEL"
+		text style "label"
+		text align center center
+		enabled "not storeScreen:IsContainer()"
+		text point 10
+	}
+	label
+	{
+		area 365 495 102 26
+		text lua "storeScreen:GetStoreCost()"
+		text style "normal"
+		text align center center
+		enabled "not storeScreen:IsContainer()"
+		text point 10
+	}
+	label
+	{
+		area 516 495 160 26
+		text "PRICE_LABEL"
+		text style "label"
+		text align center center
+		enabled "not storeScreen:IsContainer()"
+		text point 10
+	}
+	label
+	{
+		area 704 495 102 26
+		text lua "storeScreen:GetGroupCost()"
+		text style "normal"
+		text align center center
+		enabled "not storeScreen:IsContainer()"
+		text point 10
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 279 56 bam UI2LLIN }
+			label { area 1 3 46 46 enabled "store.storeItems[rowNumber] ~= nil" bam UI2SLOT frame lua "getStoreSlotHighlight(store.storeItems[rowNumber].highlight)" icon lua "store.storeItems[rowNumber].item.icon" tint lua "store.storeItems[rowNumber].item.tint" usages lua "getItemUsages()" count lua "store.storeItems[rowNumber].amountSelected" align center center }
+			label { area 62 3 156 48 enabled "store.storeItems[rowNumber] ~= nil" text lua "store.storeItems[rowNumber].label" text style 'normal' text point 11 text align left center }
+			label { area 218 3 56 48 enabled "store.storeItems[rowNumber] ~= nil and not storeScreen:IsContainer()" text lua "store.storeItems[rowNumber].value" text style 'gold' text point 10 text align center center }
+			label { area 0 1 278 50 enabled "store.storeItems[rowNumber] ~= nil and (store.storeItems[rowNumber].valid == 0 and store.storeItems[rowNumber].highlight == 0)" rectangle 1 rectangle opacity 150 }
+		}
+		area 172 142 304 338
+		hidehighlight
+		rowheight 56
+		table "ui2Loja(store.storeItems, 6)"
+		var storeItemsVar
+		scrollbar 'UI2ROLA'
+		action
+		"
+			local v = store.storeItems[storeItemsVar]
+			if v then
+				local marca = v.highlight ~= 1
+				storeScreen:SelectStoreItem(storeItemsVar - 1, marca)
+				if marca and storeScreen:IsContainer() and v.maxCount > 1 then
+					storeScreen:SetStoreItemCount(storeItemsVar - 1, v.maxCount)
+				end
+			end
+		"
+		actionalt
+		"
+			if store.storeItems[storeItemsVar] then
+				showItemDescription(store.storeItems[storeItemsVar], 2)
+			end
+		"
+		actionDbl
+		"
+			local v = store.storeItems[storeItemsVar]
+			if v and v.valid ~= 0 and v.maxCount > 1 then
+				popupRequester(v.maxCount, storeSplitStack, storeScreen:IsContainer())
+			end
+		"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 279 56 bam UI2LLIN }
+			label { area 1 3 46 46 enabled "store.groupItems[rowNumber] ~= nil" bam UI2SLOT frame lua "getStoreSlotHighlight(store.groupItems[rowNumber].highlight)" icon lua "store.groupItems[rowNumber].item.icon" tint lua "store.groupItems[rowNumber].item.tint" usages lua "store.groupItems[rowNumber].item.usages" count lua "store.groupItems[rowNumber].count" align center center }
+			label { area 62 3 156 48 enabled "store.groupItems[rowNumber] ~= nil" text lua "store.groupItems[rowNumber].label" text style 'normal' text point 11 text align left center }
+			label { area 218 3 56 48 enabled "store.groupItems[rowNumber] ~= nil and not storeScreen:IsContainer()" text lua "store.groupItems[rowNumber].value" text style 'gold' text point 10 text align center center }
+			label { area 0 1 278 50 enabled "store.groupItems[rowNumber] ~= nil and (store.groupItems[rowNumber].valid == 0 and store.groupItems[rowNumber].item.isBag ~= 1)" rectangle 1 rectangle opacity 150 }
+		}
+		area 512 142 305 338
+		hidehighlight
+		rowheight 56
+		table "ui2Loja(store.groupItems, 6)"
+		var storeGroupItemsVar
+		scrollbar 'UI2ROLA'
+		action
+		"
+			local v = store.groupItems[storeGroupItemsVar]
+			if v == nil then
+				return
+			end
+			if v.item.isBag == 1 then
+				showItemDescription(v, 1)
+				itemDescRightButtonAction()
+			elseif v.valid ~= 0 then
+				if v.highlight ~= 1 then
+					ui2EscolheGrupo(v, storeGroupItemsVar)
+				else
+					storeScreen:SelectGroupItem(storeGroupItemsVar - 1, false)
+				end
+			end
+		"
+		actionalt
+		"
+			if store.groupItems[storeGroupItemsVar] then
+				showItemDescription(store.groupItems[storeGroupItemsVar], 1)
+			end
+		"
+		actionDbl
+		"
+			local v = store.groupItems[storeGroupItemsVar]
+			if v and v.valid ~= 0 then
+				local n = v.item.count
+				if n <= 1 then n = v.numInStock or 0 end
+				if n > 1 then popupRequester(n, groupSplitStack, true) end
+			end
+		"
+	}
+	button
+	{
+		area 855 157 140 76
+		encumbrance
+	}
+	button
+	{
+		area 849 244 149 32
+		bam UI2BTN
+		sequence 0
+		text lua "checkContainerText('BUY_BUTTON', 'TO_BACKPACK_BUTTON')"
+		text style "button"
+		text point 10
+		clickable lua "storeScreen:IsBuyItemButtonClickable() and storeScreen:GetStoreCost() <= game:GetPartyGold()"
+		action
+		"
+			storeScreen:OnBuyItemButtonClick()
+		"
+	}
+	button
+	{
+		area 849 282 149 32
+		bam UI2BTN
+		sequence 1
+		text lua "checkContainerText('SELL_BUTTON', 'TO_CONTAINER_BUTTON')"
+		text style "button"
+		text point 10
+		clickable lua "storeScreen:IsSellItemButtonClickable()"
+		action
+		"
+			storeScreen:OnSellItemButtonClick()
+		"
+	}
+	button
+	{
+		area 849 319 149 32
+		bam UI2BTN
+		sequence 2
+		text "STEAL_BUTTON"
+		text style "button"
+		text point 10
+		enabled "(not storeScreen:IsContainer()) and storeScreen:IsStealEnabled()"
+		clickable lua "canSteal()"
+		action
+		"
+			ui2Rouba()
+		"
+	}
+	button
+	{
+		area 849 319 149 32
+		bam UI2BTN
+		sequence 2
+		text "CLOSE_CONTAINER_BUTTON"
+		text style "button"
+		text point 10
+		enabled "storeScreen:IsCloseBagButtonClickable()"
+		action
+		"
+			storeScreen:OnCloseBagButtonClick()
+		"
+	}
+	label
+	{
+		area 0 0 1 1
+		text lua "uvRupLoja and uvRupLoja() or ''"
+		text style 'normal'
+	}
+}

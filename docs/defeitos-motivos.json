@@ -1,0 +1,18 @@
+{
+ "conversa de criatura:*:*": "a criatura so nao tem o que dizer: inimigo, figurante ou cena; o motor ignora a conversa ausente (igual no original)",
+ "roteiro de area:*:*": "o motor ignora o roteiro ausente: interior sem acontecimento (igual no original)",
+ "roteiro de criatura:*:*": "o motor ignora o roteiro ausente: a criatura usa os outros que tem (igual no original)",
+ "saida de area:ar2900:ar2906": "porta desligada no proprio original (bandeira 0x800)",
+ "saida de area:bg1200:bg01xx": "porta de modelo do Graphical Overhaul, desligada",
+ "saida de area:bg1300:bg01xx": "porta de modelo do Graphical Overhaul, desligada",
+ "saida de area:bg2622:ar2621": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele",
+ "saida de area:bg2622:ar2623": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele",
+ "saida de area:bg2623:ar2622": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele",
+ "saida de area:bg2624:ar2621": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele",
+ "saida de area:bg2634:ar2635": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele",
+ "saida de area:bg2635:ar2634": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele",
+ "saida de area:bg2636:ar2637": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele",
+ "saida de area:bg2637:ar2636": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele",
+ "saida de area:bg2637:ar2638": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele",
+ "saida de area:bg2638:ar2637": "interior cortado de Forte da Vela no BG1 original: nenhuma area, conversa ou roteiro leva ate ele"
+}

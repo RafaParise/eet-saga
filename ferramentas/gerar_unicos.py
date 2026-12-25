@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""gerar_unicos.py - componente 830: unico que a equipe ja tem sai das lojas, para os que a tabela a mao do 300 nao cobre (P28, 24/12/2026)
+
+Entra na tabela o unico (unicos_repetidos.py) vendido numa loja da saga e que tambem existe em outro lugar. Ficam fora: os que o 300 ja trata e o
+generico com nome bonito (GENERICO: +N sem historia, bracais de defesa), que pode repetir. So lojas de verdade (recipiente nao).
+Os blocos so correm de 20 em 20 segundos de jogo (UVUNICOS): 100 perguntas por ciclo no roteiro do mundo pesariam.
+Uso: python3 ferramentas/gerar_unicos.py JOGO [--gerar mods/univo_eet/lib/unicos2.baf] [--conferir]
+  --conferir: saida 1 se algum unico de loja repetido nao esta nem no 300 nem no 830
+"""
+import argparse
+import collections
+import re
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lojas_itens import Leitor, ler_sto  # noqa: E402
+from unicos_repetidos import agrupar, levantar  # noqa: E402
+
+LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib"
+GENERICO = re.compile(r"Bra[çc]ais de Defesa|Cajado Marcial|Anel para Abrir|Amuleto de \d+%|Anel de Proteção \+|Capa de Proteção \+|"
+                      r"^(Bastard Sword|Greatsword|Greataxe|Scimitar|Warhammer|Throwing Hammer|Heavy Crossbow|Light Crossbow|Longsword|Short Sword|Dagger|Spear|"
+                      r"Halberd|Mace|Morningstar|Flail|Club|Quarterstaff|Longbow|Shortbow|Composite \w+|Ninja-to|Espada Longa Melhorada) ?(\+\d)?$")
+
+
+def repetidos(l):
+    """[(nome, [arquivos], {loja: [arquivos que ela vende]})]"""
+    vende = collections.defaultdict(lambda: collections.defaultdict(list))
+    for s in l.nomes("sto"):
+        d = l.ler(s, "sto")
+        if d[:8] == b"STORV1.0" and struct.unpack_from("<I", d, 8)[0] != 5:
+            for i, _q, _f in ler_sto(d)[2]:
+                vende[i][s].append(i)
+    out = []
+    for x in agrupar(*levantar(l)).values():
+        if len(x["saga"]) < 2 or not any(f.startswith("loja:") for f in x["saga"]) or GENERICO.search(x["nome"]):
+            continue
+        lojas = collections.defaultdict(list)
+        for a in x["arquivos"]:
+            for s in vende.get(a, ()):
+                lojas[s].append(a)
+        if lojas:
+            out.append((x["nome"], sorted(a for a, onde in x["arquivos"].items() if onde), dict(lojas)))
+    return out
+
+
+def tratados(texto):
+    return {m.lower() for m in re.findall(r'RemoveStoreItem\("[^"]+","([^"]+)"', texto)}
+
+
+def baf(lista):
+    t = ["// Gerado por ferramentas/gerar_unicos.py; nao editar a mao. Unico repetido que a equipe ja tem sai das lojas."]
+    for nome, arqs, lojas in lista:
+        for a in arqs:
+            var = "uv_ja_" + re.sub(r"\W", "_", a)
+            tira = "\n".join(f'    RemoveStoreItem("{s}","{i}",1)' for s, itens in sorted(lojas.items()) for i in itens)
+            t.append(f'\nIF // {nome}\n  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")\n  Global("{var}","GLOBAL",0)\n  PartyHasItem("{a}")\nTHEN\n  RESPONSE #100\n{tira}\n'
+                     f'    SetGlobal("{var}","GLOBAL",1)\n    Continue()\nEND')
+    t.append('\nIF // o freio, depois de todos\n  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")\nTHEN\n  RESPONSE #100\n    SetGlobalTimer("UVUNICOS","GLOBAL",20)\n    Continue()\nEND')
+    return "\n".join(t) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("jogo", type=Path)
+    ap.add_argument("--gerar", type=Path)
+    ap.add_argument("--conferir", action="store_true")
+    a = ap.parse_args(argv)
+    ja = tratados((LIB / "unicos.baf").read_text(encoding="utf-8"))
+    todos = repetidos(Leitor(a.jogo))
+    novos = [x for x in todos if not ja & set(x[1])]
+    print(f"{len(todos)} unicos repetidos com loja; {len(todos) - len(novos)} no 300; {len(novos)} para o 830")
+    if a.gerar:
+        a.gerar.write_text(baf(novos), encoding="utf-8")
+    if a.conferir:
+        arq = LIB / "unicos2.baf"
+        no830 = tratados(arq.read_text(encoding="utf-8")) if arq.exists() else set()
+        fora = [x[0] for x in novos if not no830 & {i for v in x[2].values() for i in v}]
+        print("sem trava:", ", ".join(fora) or "nenhum")
+        return int(bool(fora))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

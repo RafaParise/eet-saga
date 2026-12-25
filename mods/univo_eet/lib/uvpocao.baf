@@ -1,0 +1,43 @@
+IF
+  StateCheck(Myself,STATE_POISONED)
+  HasItem("dw#ptn20",Myself)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_pocao","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_pocao","LOCALS",12)
+    UseItem("dw#ptn20",Myself)
+END
+
+IF
+  StateCheck(Myself,STATE_POISONED)
+  HasItem("potn20",Myself)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_pocao","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_pocao","LOCALS",12)
+    UseItem("potn20",Myself)
+END
+
+IF
+  HPPercentLT(Myself,50)
+  HasItem("dw#ptn08",Myself)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_pocao","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_pocao","LOCALS",12)
+    UseItem("dw#ptn08",Myself)
+END
+
+IF
+  HPPercentLT(Myself,50)
+  HasItem("potn08",Myself)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_pocao","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_pocao","LOCALS",12)
+    UseItem("potn08",Myself)
+END

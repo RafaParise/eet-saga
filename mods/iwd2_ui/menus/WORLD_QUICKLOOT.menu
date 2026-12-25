@@ -1,0 +1,177 @@
+menu
+{
+	name 'WORLD_QUICKLOOT'
+	enabled "showJournal == 0"
+	align center bottom
+	offset 0 -218
+	ignoreEsc
+	onOpen "setQuickLootOffset()"
+	button
+	{
+		area 0 6 34 40
+		bam UI2VIRA
+		scaleToClip
+		sequence 0
+		enabled "worldScreen:GroundScrollEnabled(-1)"
+		action "worldScreen:OnGroundScroll(-1)"
+	}
+	button
+	{
+		area 576 6 34 40
+		bam UI2VIRA
+		scaleToClip
+		sequence 1
+		enabled "worldScreen:GroundScrollEnabled(1)"
+		action "worldScreen:OnGroundScroll(1)"
+	}
+	button
+	{
+		area 36 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(0)"
+		tooltip lua "getGroundItemProperty(0,'name')"
+		tint lua "getGroundItemProperty(0,'tint')"
+		icon lua "getGroundItemProperty(0,'icon')"
+		count lua "getGroundItemProperty(0,'count')"
+		usages lua "getGroundItemProperty(0,'usages')"
+		action "groundItemClick(0)"
+		actionAlt "showGroundItemDescription(0)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(0,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+	button
+	{
+		area 90 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(1)"
+		tooltip lua "getGroundItemProperty(1,'name')"
+		tint lua "getGroundItemProperty(1,'tint')"
+		icon lua "getGroundItemProperty(1,'icon')"
+		count lua "getGroundItemProperty(1,'count')"
+		usages lua "getGroundItemProperty(1,'usages')"
+		action "groundItemClick(1)"
+		actionAlt "showGroundItemDescription(1)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(1,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+	button
+	{
+		area 144 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(2)"
+		tooltip lua "getGroundItemProperty(2,'name')"
+		tint lua "getGroundItemProperty(2,'tint')"
+		icon lua "getGroundItemProperty(2,'icon')"
+		count lua "getGroundItemProperty(2,'count')"
+		usages lua "getGroundItemProperty(2,'usages')"
+		action "groundItemClick(2)"
+		actionAlt "showGroundItemDescription(2)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(2,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+	button
+	{
+		area 198 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(3)"
+		tooltip lua "getGroundItemProperty(3,'name')"
+		tint lua "getGroundItemProperty(3,'tint')"
+		icon lua "getGroundItemProperty(3,'icon')"
+		count lua "getGroundItemProperty(3,'count')"
+		usages lua "getGroundItemProperty(3,'usages')"
+		action "groundItemClick(3)"
+		actionAlt "showGroundItemDescription(3)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(3,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+	button
+	{
+		area 252 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(4)"
+		tooltip lua "getGroundItemProperty(4,'name')"
+		tint lua "getGroundItemProperty(4,'tint')"
+		icon lua "getGroundItemProperty(4,'icon')"
+		count lua "getGroundItemProperty(4,'count')"
+		usages lua "getGroundItemProperty(4,'usages')"
+		action "groundItemClick(4)"
+		actionAlt "showGroundItemDescription(4)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(4,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+	button
+	{
+		area 306 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(5)"
+		tooltip lua "getGroundItemProperty(5,'name')"
+		tint lua "getGroundItemProperty(5,'tint')"
+		icon lua "getGroundItemProperty(5,'icon')"
+		count lua "getGroundItemProperty(5,'count')"
+		usages lua "getGroundItemProperty(5,'usages')"
+		action "groundItemClick(5)"
+		actionAlt "showGroundItemDescription(5)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(5,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+	button
+	{
+		area 360 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(6)"
+		tooltip lua "getGroundItemProperty(6,'name')"
+		tint lua "getGroundItemProperty(6,'tint')"
+		icon lua "getGroundItemProperty(6,'icon')"
+		count lua "getGroundItemProperty(6,'count')"
+		usages lua "getGroundItemProperty(6,'usages')"
+		action "groundItemClick(6)"
+		actionAlt "showGroundItemDescription(6)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(6,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+	button
+	{
+		area 414 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(7)"
+		tooltip lua "getGroundItemProperty(7,'name')"
+		tint lua "getGroundItemProperty(7,'tint')"
+		icon lua "getGroundItemProperty(7,'icon')"
+		count lua "getGroundItemProperty(7,'count')"
+		usages lua "getGroundItemProperty(7,'usages')"
+		action "groundItemClick(7)"
+		actionAlt "showGroundItemDescription(7)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(7,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+	button
+	{
+		area 468 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(8)"
+		tooltip lua "getGroundItemProperty(8,'name')"
+		tint lua "getGroundItemProperty(8,'tint')"
+		icon lua "getGroundItemProperty(8,'icon')"
+		count lua "getGroundItemProperty(8,'count')"
+		usages lua "getGroundItemProperty(8,'usages')"
+		action "groundItemClick(8)"
+		actionAlt "showGroundItemDescription(8)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(8,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+	button
+	{
+		area 522 0 52 52
+		bam STONSLOT
+		enabled "getSlotContainerId(9)"
+		tooltip lua "getGroundItemProperty(9,'name')"
+		tint lua "getGroundItemProperty(9,'tint')"
+		icon lua "getGroundItemProperty(9,'icon')"
+		count lua "getGroundItemProperty(9,'count')"
+		usages lua "getGroundItemProperty(9,'usages')"
+		action "groundItemClick(9)"
+		actionAlt "showGroundItemDescription(9)"
+		actionEnter "mouseOverQuicklootContainer = getSlotContainerId(9,'containerId')"
+		actionExit "mouseOverQuicklootContainer = nil"
+	}
+}

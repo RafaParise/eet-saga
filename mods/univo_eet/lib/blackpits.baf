@@ -1,0 +1,51 @@
+// Quem trouxe o unico do Black Pits nao o ve de novo na loja. Mesmo metodo do unicos.baf.
+
+IF // Manoplas de Esmagamento
+  Global("uv_tem_brac19","GLOBAL",0)
+  PartyHasItem("brac19")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("highhedg","brac19",1)
+    SetGlobal("uv_tem_brac19","GLOBAL",1)
+    Continue()
+END
+
+IF // Capa da Bravura
+  Global("uv_tem_clck30","GLOBAL",0)
+  PartyHasItem("clck30")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("highhedg","clck30",1)
+    SetGlobal("uv_tem_clck30","GLOBAL",1)
+    Continue()
+END
+
+IF // Capa de Protecao Melhorada
+  Global("uv_tem_clck31","GLOBAL",0)
+  PartyHasItem("clck31")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("highhedg","clck31",1)
+    SetGlobal("uv_tem_clck31","GLOBAL",1)
+    Continue()
+END
+
+IF // A Dorminhoca
+  Global("uv_tem_blun16","GLOBAL",0)
+  PartyHasItem("blun16")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ribald","blun16",1)
+    SetGlobal("uv_tem_blun16","GLOBAL",1)
+    Continue()
+END
+
+IF // Clava de Osso
+  Global("uv_tem_blun23","GLOBAL",0)
+  PartyHasItem("blun23")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ribald","blun23",1)
+    SetGlobal("uv_tem_blun23","GLOBAL",1)
+    Continue()
+END

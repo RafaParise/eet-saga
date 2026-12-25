@@ -1,0 +1,133 @@
+menu
+{
+	name 'STORE_HEALING'
+	align center top
+	ignoreEsc
+	onOpen
+	"
+			storeScreen:UpdateBuySpellPanel()
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 553 1 1
+	}
+	label
+	{
+		area 161 0 671 554
+		mosaic UI2LIDEN
+	}
+	label
+	{
+		area 832 0 192 486
+		mosaic UI2LUM
+	}
+	label
+	{
+		area 172 29 304 36
+		text "HEALING_TITLE"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 512 29 305 36
+		text lua "Infinity_FetchString(storeScreen:GetStoreName())"
+		text style "label"
+		text align center center
+	}
+	label
+	{
+		area 886 115 102 26
+		text lua "game:GetPartyGold()"
+		text style "gold"
+		text align center center
+	}
+	label
+	{
+		area 180 106 288 23
+		text "STORE_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 177 495 160 26
+		text "COST_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 365 495 102 26
+		text lua "storeScreen:GetSpellCost()"
+		text style "normal"
+		text align center center
+		text point 10
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 279 56 bam UI2LLIN }
+			label { area 1 3 46 46 enabled "store.healingSpells[rowNumber] ~= nil" bam UI2SLOT frame lua "getStoreSlotHighlight(store.healingSpells[rowNumber].highlight)" icon lua "store.healingSpells[rowNumber].icon" tint lua "store.healingSpells[rowNumber].tint" align center center }
+			label { area 62 3 156 48 enabled "store.healingSpells[rowNumber] ~= nil" text lua "Infinity_FetchString(store.healingSpells[rowNumber].name)" text style 'normal' text point 11 text align left center }
+			label { area 218 3 56 48 enabled "store.healingSpells[rowNumber] ~= nil" text lua "store.healingSpells[rowNumber].value" text style 'gold' text point 10 text align center center }
+			label { area 0 1 278 50 enabled "store.healingSpells[rowNumber] ~= nil and (store.healingSpells[rowNumber].valid == 0 or store.healingSpells[rowNumber].value > game:GetPartyGold())" rectangle 1 rectangle opacity 150 }
+		}
+		area 172 142 304 338
+		hidehighlight
+		rowheight 56
+		table "ui2Loja(store.healingSpells, 6)"
+		var healingSpellsVar
+		scrollbar 'UI2ROLA'
+		action
+		"
+			local v = store.healingSpells[healingSpellsVar]
+			if v == nil then
+				return
+			end
+			if v.highlight == 1 then
+				storeScreen:SelectSpellItem(healingSpellsVar - 1, false)
+				store.spellText = ''
+			elseif v.valid == 1 and v.value <= game:GetPartyGold() then
+				storeScreen:SelectSpellItem(healingSpellsVar - 1, true)
+			end
+		"
+		actionAlt
+		"
+			local v = store.healingSpells[healingSpellsVar]
+			if v then
+				popupDetails(16189, v.name, v.description, v.icon)
+			end
+		"
+	}
+	button
+	{
+		area 849 157 149 32
+		bam UI2BTN
+		sequence 0
+		text "BUY_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "storeScreen:GetSpellCost() > 0"
+		action
+		"
+			storeScreen:OnBuySpellButtonClick()
+			store.spellText = ''
+		"
+	}
+	list
+	{
+		column { width 100 label { area 0 0 266 -1 text lua "store.spellText" text style 'normal' } }
+		area 517 105 300 416
+		rowheight dynamic
+		hidehighlight
+		table "makeTable(1)"
+		scrollbar 'UI2ROLA'
+	}
+}

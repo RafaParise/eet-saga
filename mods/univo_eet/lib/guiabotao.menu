@@ -1,0 +1,11 @@
+	button
+	{
+		area 332 94 201 44
+		bam GUIOSTUM
+		text "Guia"
+		text style "button"
+		action
+		"
+			uvGuiaAbre(1)
+		"
+	}

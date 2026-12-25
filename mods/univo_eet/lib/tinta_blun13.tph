@@ -1,0 +1,12 @@
+// Gerado por cor_e_figura.py; não editar à mão. Devolve a tinta original aos itens em que ela combina melhor com o ícone (P147).
+
+ACTION_IF FILE_EXISTS_IN_GAME ~BLUN13.itm~ THEN BEGIN // 15.3 -> 9.9
+  COPY_EXISTING ~BLUN13.itm~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 8 END
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 9 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 0 opcode = 7 target = 1 timing = 2 parameter1 = 247 parameter2 = 21 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 1 opcode = 7 target = 1 timing = 2 parameter1 = 99 parameter2 = 20 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 2 opcode = 7 target = 1 timing = 2 parameter1 = 90 parameter2 = 16 END
+  BUT_ONLY
+END

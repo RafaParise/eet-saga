@@ -1,0 +1,62 @@
+// P22, P48 e P53: o que o Icewind Dale 2 deixou pronto e ninguem entrega. So acrescenta: vende nas lojas de la e deixa abrir a carta lacrada.
+INCLUDE ~univo_eet/lib/vender.tpa~
+
+// nome e descricao proprios em portugues: os originais so existem em ingles
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_solto BEGIN
+  z0flal96 => 801  z0leat99 => 803  z0ring77 => 805  z0ring86 => 807  z0shld89 => 809
+  z0shld90 => 811  z0shld95 => 813  z0bowp02 => 815  z0wand40 => 817
+END
+ACTION_PHP_EACH uv_solto AS uv_i => uv_t BEGIN
+  OUTER_SET uv_d = uv_t + 1
+  COPY_EXISTING ~%uv_i%.itm~ ~override~
+    SAY NAME2 (AT uv_t)
+    SAY DESC (AT uv_d)
+  BUT_ONLY
+END
+
+// Nym, em Kuldahar: o preco de cada um decide quando da para comprar. O mangual de 200 mil fica com o Riki, no fim do caminho.
+COPY_EXISTING ~50nym2.sto~ ~override~
+  PATCH_FOR_EACH item IN ~z0leat99~ ~z0ring77~ ~z0ring86~ ~z0shld89~ ~z0shld90~ ~z0shld95~ ~z0bowp02~ BEGIN
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item END
+  END
+  LPF uv_vender INT_VAR lote = 10 estoque = 1 STR_VAR item = ~z0wand40~ END
+BUT_ONLY
+COPY_EXISTING ~63riki.sto~ ~override~
+  LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item = ~z0flal96~ END
+BUT_ONLY
+
+// Carta de Garradun: usar a lacrada cria a aberta, uma vez. A lacrada fica, porque o Denham e o Ragni pedem ela; o Ingrat aceita a aberta.
+COPY_EXISTING ~z1gengle.itm~ ~override~
+  READ_SHORT 0x68 uv_h
+  READ_LONG 0x64 uv_ho
+  READ_LONG 0x6a uv_fo
+  PATCH_IF uv_h = 0 BEGIN
+    SAY DESC @820
+    READ_SHORT 0x70 uv_fq
+    WRITE_LONG 0x6a (uv_ho + 56)
+    WRITE_SHORT 0x68 1
+    INSERT_BYTES uv_ho 56
+    WRITE_BYTE uv_ho 3             // magico: usa-se pela vaga rapida ou pela mochila
+    WRITE_BYTE (uv_ho + 2) 3       // vaga de objeto
+    READ_ASCII 0x3a uv_icone (8) NULL
+    WRITE_ASCIIE (uv_ho + 4) ~%uv_icone%~ #8
+    WRITE_BYTE (uv_ho + 0xc) 5     // em si mesmo
+    WRITE_SHORT (uv_ho + 0x1e) 1
+    WRITE_SHORT (uv_ho + 0x20) uv_fq
+    WRITE_SHORT (uv_ho + 0x22) 1   // uma vez
+    WRITE_SHORT (uv_ho + 0x24) 0   // e a carta fica
+    WRITE_SHORT (uv_ho + 0x2a) 1
+    uv_f = uv_ho + 56 + uv_fq * 48
+    INSERT_BYTES uv_f 48
+    WRITE_SHORT uv_f 122           // cria objeto na mochila
+    WRITE_BYTE (uv_f + 2) 1
+    WRITE_LONG (uv_f + 4) 1
+    WRITE_BYTE (uv_f + 0xc) 1
+    WRITE_BYTE (uv_f + 0x12) 100
+    WRITE_ASCIIE (uv_f + 0x14) ~z1gengol~ #8
+  END
+BUT_ONLY
+COPY_EXISTING ~z1gengol.itm~ ~override~
+  SAY NAME2 @821
+  SAY DESC @822
+BUT_ONLY

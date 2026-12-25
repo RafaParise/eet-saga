@@ -1,0 +1,155 @@
+`
+ui2Painel = 1
+`
+menu
+{
+	name 'AREA_MAP_TITLE'
+	align right top
+	ignoreesc
+	label { enabled "codeId(97) ~= nil" on A action "keyPress(97)"}
+	label { enabled "codeId(98) ~= nil" on B action "keyPress(98)"}
+	label { enabled "codeId(99) ~= nil" on C action "keyPress(99)"}
+	label { enabled "codeId(100) ~= nil" on D action "keyPress(100)"}
+	label { enabled "codeId(101) ~= nil" on E action "keyPress(101)"}
+	label { enabled "codeId(102) ~= nil" on F action "keyPress(102)"}
+	label { enabled "codeId(103) ~= nil" on G action "keyPress(103)"}
+	label { enabled "codeId(104) ~= nil" on H action "keyPress(104)"}
+	label { enabled "codeId(105) ~= nil" on I action "keyPress(105)"}
+	label { enabled "codeId(106) ~= nil" on J action "keyPress(106)"}
+	label { enabled "codeId(107) ~= nil" on K action "keyPress(107)"}
+	label { enabled "codeId(108) ~= nil" on L action "keyPress(108)"}
+	label { enabled "codeId(109) ~= nil" on M action "keyPress(109)"}
+	label { enabled "codeId(110) ~= nil" on N action "keyPress(110)"}
+	label { enabled "codeId(111) ~= nil" on O action "keyPress(111)"}
+	label { enabled "codeId(112) ~= nil" on P action "keyPress(112)"}
+	label { enabled "codeId(113) ~= nil" on Q action "keyPress(113)"}
+	label { enabled "codeId(114) ~= nil" on R action "keyPress(114)"}
+	label { enabled "codeId(115) ~= nil" on S action "keyPress(115)"}
+	label { enabled "codeId(116) ~= nil" on T action "keyPress(116)"}
+	label { enabled "codeId(117) ~= nil" on U action "keyPress(117)"}
+	label { enabled "codeId(118) ~= nil" on V action "keyPress(118)"}
+	label { enabled "codeId(119) ~= nil" on W action "keyPress(119)"}
+	label { enabled "codeId(120) ~= nil" on X action "keyPress(120)"}
+	label { enabled "codeId(121) ~= nil" on Y action "keyPress(121)"}
+	label { enabled "codeId(122) ~= nil" on Z action "keyPress(122)"}
+	label
+	{
+		area 0 0 184 768
+		enabled "ui2Painel == 1"
+		mosaic UI2MAPA
+	}
+	label
+	{
+		area 12 23 145 28
+		text lua "Infinity_FetchString(16310)"
+		text style "label"
+		text align center center
+		enabled "ui2Painel == 1"
+		text point 9
+	}
+	button
+	{
+		area 12 23 145 28
+		enabled "ui2Painel == 1"
+		action "ui2Painel = 0"
+	}
+	button
+	{
+		area 10 20 150 32
+		bam UI2BTN
+		sequence 0
+		text lua "Infinity_FetchString(16310)"
+		text style "button"
+		text point 10
+		enabled "ui2Painel == 0"
+		action
+		"
+			ui2Painel = 1
+		"
+	}
+	button
+	{
+		area 10 69 29 31
+		enabled "ui2Painel == 1"
+		bam UI2OPC
+		sequence lua "showNotes == 1 and 1 or 0"
+		toggle showNotes
+	}
+	label
+	{
+		area 42 72 115 25
+		text "WORLD_MAP_NOTES_LABEL"
+		text style "label"
+		text align center center
+		enabled "ui2Painel == 1"
+		text point 7
+	}
+	text
+	{
+		area 16 118 137 210
+		enabled "ui2Painel == 1"
+		text lua "areaMapHover ~= -1 and mapnoteSettings[areaMapHover] and Infinity_FetchString(mapnoteSettings[areaMapHover].text) or ''"
+		text style normal
+		text point 10
+	}
+	button
+	{
+		area 10 358 29 31
+		enabled "ui2Painel == 1"
+		bam UI2OPC
+		sequence lua "mapScreen:DisplayExploredMap() and 1 or 0"
+		action "mapScreen:ToggleDisplayExploredMap()"
+	}
+	label
+	{
+		area 42 361 115 26
+		text lua "'Explorado'"
+		text style "label"
+		text align center center
+		enabled "ui2Painel == 1"
+		text point 7
+	}
+	button
+	{
+		area 10 435 150 32
+		bam UI2BTN
+		sequence 0
+		text "WORLD_MAP_BUTTON"
+		text style "button"
+		text point 10
+		enabled "ui2Painel == 1"
+		action
+		"
+			fromAreaMap = true
+			worldMapScreen:StartWorldMap(0)
+			e:SelectEngine(worldMapScreen)
+		"
+	}
+	button
+	{
+		area 10 486 150 32
+		bam UI2BTN
+		sequence 1
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		enabled "ui2Painel == 1"
+		action
+		"
+			e:GetActiveEngine():OnLeftPanelButtonClick(0)
+		"
+	}
+	button
+	{
+		area 30 582 108 142
+		enabled "ui2Painel == 1"
+		bam UI2ESFER
+		tooltip lua "getUiString('WORLD_MAP_BUTTON')"
+		action
+		"
+			fromAreaMap = true
+			worldMapScreen:StartWorldMap(0)
+			e:SelectEngine(worldMapScreen)
+		"
+	}
+}

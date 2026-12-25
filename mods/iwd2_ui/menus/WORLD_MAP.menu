@@ -1,0 +1,85 @@
+menu
+{
+	name 'WORLD_MAP'
+	align center center
+	label
+	{
+		area 0 0 1366 768
+		fill 0 0 0 255
+	}
+	map
+	{
+		area 22 20 1170 730
+		worldmap
+		action
+		"
+			worldMapScreen:OnMapMouseDown(eventXCoord,eventYCoord)
+			if singleClickTravel and worldMapScreen:IsTravelButtonClickable() then
+				worldMapScreen:TravelToSelected()
+			end
+		"
+		actionDbl "worldMapScreen:TravelToSelected()"
+		actionDrag "worldMapScreen:OnMapMouseMove(eventXCoord,eventYCoord)"
+	}
+	label
+	{
+		area 0 0 1366 768
+		mosaic UI2MUNDI
+		ignoreEvents
+	}
+	label
+	{
+		area 1194 23 145 28
+		text "WORLD_MAP_TITLE"
+		text style "label"
+		text align center center
+		text point 9
+	}
+	button
+	{
+		area 1192 384 150 32
+		bam UI2BTN
+		sequence 0
+		text "TRAVEL_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "worldMapScreen:IsTravelButtonClickable()"
+		action
+		"
+			worldMapScreen:TravelToSelected()
+		"
+	}
+	button
+	{
+		area 1192 435 150 32
+		bam UI2BTN
+		sequence 1
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			if worldMapScreen:IsTravelButtonVisible() or fromAreaMap then
+				worldMapScreen:OnCancelButtonClick()
+			else
+				e:GetActiveEngine():OnLeftPanelButtonClick(0)
+			end
+			fromAreaMap = false
+		"
+	}
+	button
+	{
+		area 1212 582 108 142
+		bam UI2ESFER
+		action
+		"
+			if worldMapScreen:IsTravelButtonVisible() or fromAreaMap then
+				worldMapScreen:OnCancelButtonClick()
+			else
+				e:GetActiveEngine():OnLeftPanelButtonClick(0)
+			end
+			fromAreaMap = false
+		"
+	}
+}

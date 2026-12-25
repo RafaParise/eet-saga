@@ -1,0 +1,44 @@
+#!/bin/bash
+# Reinstala componentes do univo_eet numa COPIA de prova (~/Jogos/_prova-*), nunca na versao final.
+# Uso: bash ferramentas/instalar_na_prova.sh ~/Jogos/_prova-fichas 650 660
+set -u
+tudo() {  # numa funcao o bash le o arquivo inteiro antes: editar com ele rodando nao estraga mais a copia (25/12)
+C=$(realpath "$1"); shift
+case "$C" in */Jogos/_prova-*) ;; *) echo "so em copia _prova-*"; exit 2;; esac
+AQUI=$(cd "$(dirname "$0")/.." && pwd)
+W() { (cd "$C" && ./weidu univo_eet/univo_eet.tp2 --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --language 0 "$@" </dev/null); }
+posto() { grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$1 " "$C/WeiDU.log"; }
+# Cada um destes le o que o anterior JA instalou: um por chamada, nesta ordem (25/12: 975 e 980 na mesma chamada davam 21 magias a menos).
+# Pedir um refaz tambem os que vem depois dele: o --force-install deixa no lugar velho o que ja estava posto, e o 985 ficava ANTES do 977 (25/12).
+ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1160"
+em_ordem=(); resto=(); tirar=()
+for n in $ORDEM; do if [[ " $* " == *" $n "* ]] || { [ ${#em_ordem[@]} -gt 0 ] && posto $n; }; then em_ordem+=("$n"); posto $n && tirar+=(--force-uninstall "$n"); fi; done
+for n in "$@"; do [[ " $ORDEM " == *" $n "* ]] || resto+=("$n"); done
+mkdir -p "$C/univo_eet" ~/.cache/eet-audit
+cp -r "$AQUI/mods/univo_eet/." "$C/univo_eet/"
+instala() {
+  local L r args=(); L=~/.cache/eet-audit/weidu-$(basename "$C")-$1.log
+  for n in "$@"; do args+=(--force-install "$n"); done
+  W "${args[@]}" > "$L" 2>&1; r=$?
+  grep -nE "ERROR|Fatal|WARN|SUCCESS|PARSE|near line" "$L" | cut -c1-250 | head -20; echo "weidu $r ($L)"; return $r
+}
+[ ${#resto[@]} -eq 0 ] || instala "${resto[@]}" || exit 1
+[ ${#tirar[@]} -eq 0 ] || W "${tirar[@]}" > ~/.cache/eet-audit/weidu-$(basename "$C")-tirar.log 2>&1 || { echo "nao tirou: ${tirar[*]}"; exit 1; }
+for n in ${em_ordem[@]+"${em_ordem[@]}"}; do
+  case $n in  # os numeros livres e os pares valem so para esta instalacao: geram-se na hora, com ele e os de depois ja tirados
+    975) python3 "$AQUI/ferramentas/gerar_magias_iwd2.py" "$C" || exit 2;;
+    977) python3 "$AQUI/ferramentas/gerar_ocultos.py" "$C" || exit 2;;
+    1080) rm -rf -- "$C/univo_eet/chapeu"; python3 "$AQUI/ferramentas/chapeu_antigo.py" "$C" "$C/univo_eet/chapeu" || exit 2;;
+    1070) python3 "$AQUI/ferramentas/gerar_flecha.py" "$C" "$C/univo_eet/flecha" || exit 2;;
+    1060) python3 "$AQUI/ferramentas/estocada_antiga.py" "$C" "$C/univo_eet/estocada" || exit 2;;
+    1110) rm -rf -- "$C/univo_eet/icones"; python3 "$AQUI/ferramentas/icones_certos.py" "$C" "$C/univo_eet/icones" --originais "$AQUI/Baldur's Gate Enhanced Edition" "$AQUI/Baldur's Gate II Enhanced Edition" "$AQUI/Icewind Dale Enhanced Edition" || exit 2;;
+    1120) python3 "$AQUI/ferramentas/cursor_iwd2.py" "$C/univo_eet/cursor" || exit 2;;
+    1130) rm -rf -- "$C/univo_eet/elmos"; python3 "$AQUI/ferramentas/elmos_iguais.py" "$C" "$C/univo_eet/elmos" || exit 2;;
+    1160) python3 "$AQUI/ferramentas/aceita_tinta.py" "$C" --itens "$C/univo_eet/aceita-tinta.json" > /dev/null
+      python3 "$AQUI/ferramentas/tinta_inicial.py" "$C" --fichas "$C/univo_eet/aceita-tinta.json" --saida "$C/univo_eet/lib/tinta_inicial.tph" || exit 2;;
+    980) python3 "$AQUI/ferramentas/kits_iwd2.py" "$C" --dominios "$C/univo_eet/lib/dominios_dados.tpa" || exit 2;;
+  esac
+  instala $n || exit 1
+done
+}
+tudo "$@"; exit

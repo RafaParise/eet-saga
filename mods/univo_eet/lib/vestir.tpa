@@ -1,0 +1,77 @@
+// Funcoes do componente 500 (equipamento e proficiencias dos recrutaveis). A tabela esta em equipamento.tpa.
+
+// Le cada item UMA vez (o WeiDU gasta ~13 ms por arquivo aberto): $uv_marcas(item) e $uv_pilhas(item)
+DEFINE_ACTION_MACRO ~uv_ler_itens~ BEGIN
+  ACTION_PHP_EACH uv_itens AS uv_q => uv_i BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_i%.itm~ BEGIN
+      COPY_EXISTING - ~%uv_i%.itm~ ~override~
+        READ_LONG 0x18 uv_a
+        READ_SHORT 0x38 uv_b
+        SET $uv_marcas(~%uv_i%~) = uv_a
+        SET $uv_pilhas(~%uv_i%~) = uv_b
+      BUT_ONLY
+    END
+  END
+END
+
+// Tira o que vai ser reposto (lista) e o que e comum (nem magico, nem preso ao personagem) das posicoes que a tabela ocupa
+// e das armas e aljavas. Item magico ou proprio nunca sai: se a posicao for usada, ele vai para a mochila.
+DEFINE_PATCH_FUNCTION uv_despir STR_VAR lista = ~~ ocupa = ~~ BEGIN
+  READ_LONG 0x2b8 uv_so
+  READ_LONG 0x2bc uv_io
+  READ_LONG 0x2c0 uv_iq
+  SPRINT uv_fora ~~
+  FOR (uv_s = 0; uv_s < 37; ++uv_s) BEGIN
+    READ_SSHORT (uv_so + uv_s * 2) uv_i
+    PATCH_IF uv_i >= 0 AND uv_i < uv_iq BEGIN
+      READ_ASCII (uv_io + uv_i * 20) uv_it (8) NULL
+      TO_LOWER uv_it
+      SET uv_tira = 0
+      SET uv_usa = 0
+      INNER_PATCH ~%lista%~ BEGIN
+        SET uv_ix = INDEX_BUFFER (CASE_INSENSITIVE EXACT_MATCH ~ %uv_it% ~)
+        PATCH_IF uv_ix >= 0 BEGIN SET uv_tira = 1 END
+      END
+      INNER_PATCH ~%ocupa%~ BEGIN
+        SET uv_ix = INDEX_BUFFER (CASE_INSENSITIVE EXACT_MATCH ~ %uv_s% ~)
+        PATCH_IF uv_ix >= 0 BEGIN SET uv_usa = 1 END
+      END
+      PATCH_IF NOT uv_tira AND (uv_usa OR (uv_s >= 9 AND uv_s <= 16)) BEGIN
+        SET uv_fl = 0x40 // item que nao existe: nao mexe
+        PATCH_IF VARIABLE_IS_SET $uv_marcas(~%uv_it%~) BEGIN SET uv_fl = $uv_marcas(~%uv_it%~) END ELSE
+        PATCH_IF FILE_EXISTS_IN_GAME ~%uv_it%.itm~ BEGIN
+          INNER_PATCH_FILE ~%uv_it%.itm~ BEGIN READ_LONG 0x18 uv_fl END
+        END
+        PATCH_IF (uv_fl BAND 0x44) = 0x4 BEGIN SET uv_tira = 1 END // da para largar e nao e magico
+      END
+      PATCH_IF uv_tira BEGIN SPRINT uv_fora ~%uv_fora% %uv_it%~ END
+    END
+  END
+  // so depois de ler tudo: tirar um item renumera os outros
+  INNER_PATCH_SAVE uv_fora ~%uv_fora% ~ BEGIN REPLACE_TEXTUALLY ~^ +~ ~~ END
+  WHILE NOT (~%uv_fora%~ STR_EQ ~~) BEGIN
+    INNER_PATCH_SAVE uv_um ~%uv_fora%~ BEGIN REPLACE_TEXTUALLY ~ .*$~ ~~ END
+    INNER_PATCH_SAVE uv_fora ~%uv_fora%~ BEGIN REPLACE_TEXTUALLY ~^[^ ]+ +~ ~~ END
+    REMOVE_CRE_ITEM ~%uv_um%~
+  END
+  // as proficiencias (efeito 233) saem todas; uv_saber poe as da tabela
+  LPF DELETE_CRE_EFFECT INT_VAR opcode_to_delete = 233 END
+END
+
+DEFINE_PATCH_FUNCTION uv_saber INT_VAR qual = 0 pontos = 0 BEGIN
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 233 target = 2 timing = 9 parameter1 = pontos parameter2 = qual probability1 = 100 END
+END
+
+DEFINE_PATCH_FUNCTION uv_vestir INT_VAR qtd = 1 STR_VAR lugar = ~~ item = ~~ reserva = ~~ BEGIN
+  PATCH_IF NOT VARIABLE_IS_SET $uv_pilhas(~%item%~) AND NOT (~%reserva%~ STR_EQ ~~) BEGIN SPRINT item ~%reserva%~ END
+  PATCH_IF NOT VARIABLE_IS_SET $uv_pilhas(~%item%~) BEGIN PATCH_FAIL ~univo_eet: falta %item%.itm~ END
+  SET uv_pilha = $uv_pilhas(~%item%~)
+  PATCH_IF uv_pilha > 1 AND qtd > uv_pilha BEGIN SET qtd = uv_pilha END
+  ADD_CRE_ITEM ~%item%~ (qtd) (0) (0) ~IDENTIFIED~ ~%lugar%~
+END
+
+DEFINE_PATCH_FUNCTION uv_empunhar BEGIN // comeca com a primeira arma na mao
+  READ_LONG 0x2b8 uv_so
+  WRITE_SHORT (uv_so + 0x4c) 0
+  WRITE_SHORT (uv_so + 0x4e) 0
+END

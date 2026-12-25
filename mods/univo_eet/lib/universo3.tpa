@@ -1,0 +1,63 @@
+// Gerado por ferramentas/universo.py --gerar em 24/12/2026, depois de as Balas Atordoantes ganharem nome proprio (P108). O comum de um jogo da saga a venda nos outros (P54).
+INCLUDE ~univo_eet/lib/vender.tpa~
+
+
+ACTION_IF FILE_EXISTS_IN_GAME ~bdwaizah.sto~ BEGIN
+  COPY_EXISTING ~bdwaizah.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bull92~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~bpding01.sto~ BEGIN
+  COPY_EXISTING ~bpding01.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bull92~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~kusmith.sto~ BEGIN
+  COPY_EXISTING ~kusmith.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bull92~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~ribald.sto~ BEGIN
+  COPY_EXISTING ~ribald.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bull92~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~sarbar01.sto~ BEGIN
+  COPY_EXISTING ~sarbar01.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bull92~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~taerum.sto~ BEGIN
+  COPY_EXISTING ~taerum.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bull92~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END

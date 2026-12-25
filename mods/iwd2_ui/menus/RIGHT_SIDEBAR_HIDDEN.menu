@@ -1,0 +1,10 @@
+menu
+{
+	name 'RIGHT_SIDEBAR_HIDDEN'
+	align center bottom
+	ignoreEsc
+	label
+	{
+		area 0 0 1 1
+	}
+}

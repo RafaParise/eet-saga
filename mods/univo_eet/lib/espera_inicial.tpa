@@ -1,0 +1,7 @@
+// GERADO por ferramentas/gerar_espera.py --inicial: nao editar.
+COPY_EXISTING ~bg2700.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~ActionOverride("Montaron",DestroySelf())~ ~ActionOverride("Montaron",SetGlobal("KickedOut","LOCALS",1)) ActionOverride("Montaron",SetLeavePartyDialogueFile()) ActionOverride("Montaron",ChangeAIScript("",DEFAULT)) ActionOverride("Montaron",MoveBetweenAreas("BG2301",[1288.798],S))~
+    REPLACE_TEXTUALLY ~ActionOverride("Xzar",DestroySelf())~ ~ActionOverride("Xzar",SetGlobal("KickedOut","LOCALS",1)) ActionOverride("Xzar",SetLeavePartyDialogueFile()) ActionOverride("Xzar",ChangeAIScript("",DEFAULT)) ActionOverride("Xzar",MoveBetweenAreas("BG2301",[888.762],S))~
+  END
+BUT_ONLY

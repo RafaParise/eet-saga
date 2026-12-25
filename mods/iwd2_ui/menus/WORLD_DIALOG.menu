@@ -1,0 +1,92 @@
+menu
+{
+	name 'WORLD_DIALOG'
+	align center bottom
+	ignoreEsc
+	onOpen
+	"
+			step = 1
+			Infinity_PopMenu('ITEM_DESCRIPTION')
+			Infinity_PopMenu('POPUP_DETAILS')
+			Infinity_PushMenu('WORLD_DIALOG_CONFIRM')
+			if(isTouchActionbar() and not dialogViewMode) then
+				Infinity_PushMenu('WORLD_DIALOG_LEFT')
+				Infinity_PushMenu('WORLD_DIALOG_RIGHT')
+			end
+			greySidebars()
+		"
+	onClose
+	"
+			Infinity_PopMenu('WORLD_DIALOG_CONFIRM')
+			Infinity_PopMenu('WORLD_DIALOG_LEFT')
+			Infinity_PopMenu('WORLD_DIALOG_RIGHT')
+			ungreySidebars()
+		"
+	label
+	{
+		name "worldDialogBackground"
+		area 0 0 1024 364
+		mosaic UI2FALA
+	}
+	label
+	{
+		name "worldDialogPortraitArea"
+		area 28 31 90 141
+		bitmap lua "getDialogPortrait()"
+	}
+	handle
+	{
+		name "dialogHandleY"
+		area 0 0 1 1
+	}
+	label
+	{
+		area 910 45 90 25
+		text lua "game:GetPartyGold()"
+		text style "gold"
+		text align center center
+	}
+	text
+	{
+		name "worldPlayerDialogFake"
+		enabled "step == 1"
+		area 142 14 740 284
+		text lua "getDialogText(2)"
+		text style "normal"
+	}
+	list
+	{
+		column { width 100
+			text { enabled "rowNumber < B3DialogTextI" opacity lua "step == 1 and 0 or 255" area 0 0 -1 -1 text style 'normal' text lua "B3DialogTable[rowNumber]" }
+			text { enabled "rowNumber == B3DialogTextI" pad 0 0 0 12 area 0 0 -1 -1 text style 'normal' text lua "B3DialogTable[rowNumber]" }
+			label { enabled "rowNumber >= B3DialogResponsesStart and rowNumber <= B3DialogResponsesEnd and dialogEntryGreyed()" area 0 0 -1 -1 rectangle 1 rectangle opacity 100 }
+			text { enabled "rowNumber >= B3DialogResponsesStart and rowNumber <= B3DialogResponsesEnd" area 0 0 -1 -1 text style 'normal' text lua "getDialogEntryText(rowNumber - B3DialogResponsesStart + 1)" }
+			text { enabled "rowNumber > B3DialogResponsesEnd" area 0 0 -1 -1 text style 'normal' text lua "B3DialogTable[rowNumber]" }
+		}
+		name "worldPlayerDialogChoicesList"
+		area 142 14 740 284
+		rowheight dynamic
+		hideHighlight
+		table "makeDialogTable()"
+		var "worldPlayerDialogSelection"
+		scrollbar 'UI2ROLA'
+		scrollbar func "dialogScroll"
+		actionEnter
+		"
+			if(gameOptions.m_bConfirmDialog == true) then return end
+			worldPlayerDialogSelection = mouseoverRow - B3DialogResponsesStart + 1
+		"
+		actionExit
+		"
+			if(gameOptions.m_bConfirmDialog == true) then return end
+			worldPlayerDialogSelection = 0
+		"
+		action
+		"
+			worldPlayerDialogSelection = mouseoverRow - B3DialogResponsesStart + 1
+			if((gameOptions.m_bConfirmDialog == true) or (worldPlayerDialogSelection <= 0) or (worldPlayerDialogSelection > #worldPlayerDialogChoices)) then return end
+			worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[worldPlayerDialogSelection].marker)
+			worldPlayerDialogSelection = 0
+		"
+	}
+}

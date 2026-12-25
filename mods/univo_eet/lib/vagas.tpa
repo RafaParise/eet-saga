@@ -1,0 +1,33 @@
+// O feiticeiro guarda cada magia conhecida tantas vezes quantas pode lancar por dia: 9 conhecidas x 6 = 54 anotadas, com 6 vagas. O ADD_MEMORIZED_SPELL do WeiDU
+// iguala as vagas as anotadas (54), e a cada viagem o jogo multiplica de novo (visto no Baeloth, 23/12/2026). Vagas = anotadas / conhecidas do circulo.
+COPY_EXISTING_REGEXP ~.+\.cre~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+    READ_BYTE 0x273 uv_classe
+    READ_ASCII 0 uv_sig (8)
+    PATCH_IF uv_classe = 19 AND ~%uv_sig%~ STRING_EQUAL ~CRE V1.0~ BEGIN
+      READ_LONG 0x2a0 uv_ko
+      READ_LONG 0x2a4 uv_kn
+      READ_LONG 0x2a8 uv_vo
+      READ_LONG 0x2ac uv_vn
+      FOR (uv_i = 0; uv_i < uv_vn; ++uv_i) BEGIN
+        SET uv_v = uv_vo + uv_i * 16
+        READ_SHORT uv_v uv_circulo
+        READ_SHORT (uv_v + 2) uv_vagas
+        READ_SHORT (uv_v + 6) uv_tipo
+        READ_LONG (uv_v + 12) uv_anotadas
+        PATCH_IF uv_tipo = 1 AND uv_vagas > 9 AND uv_vagas = uv_anotadas BEGIN
+          SET uv_sabe = 0
+          FOR (uv_k = 0; uv_k < uv_kn; ++uv_k) BEGIN
+            READ_SHORT (uv_ko + uv_k * 12 + 8) uv_c
+            READ_SHORT (uv_ko + uv_k * 12 + 10) uv_t
+            PATCH_IF uv_c = uv_circulo AND uv_t = 1 BEGIN SET uv_sabe += 1 END
+          END
+          PATCH_IF uv_sabe > 0 BEGIN
+            WRITE_SHORT (uv_v + 2) (uv_anotadas / uv_sabe)
+            WRITE_SHORT (uv_v + 4) (uv_anotadas / uv_sabe)
+          END
+        END
+      END
+    END
+  END
+BUT_ONLY

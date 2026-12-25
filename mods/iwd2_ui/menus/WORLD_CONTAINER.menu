@@ -1,0 +1,238 @@
+menu
+{
+	name 'WORLD_CONTAINER'
+	align center bottom
+	ignoreEsc
+	onOpen "lootPage = 0 itemPage = 0"
+	label
+	{
+		area 0 0 1024 159
+		mosaic UI2CAIXA
+	}
+	label
+	{
+		area 79 36 96 87
+		bam lua "loot.containerIcon"
+		align center center
+	}
+	list
+	{
+		column { width 100 label { area 0 0 281 106 } }
+		area 192 26 305 107
+		hidehighlight
+		rowheight 106
+		table "makeTable(20)"
+		scrollbar 'UI2ROLA'
+		scrollbar func "lootScroll"
+	}
+	list
+	{
+		column { width 100 label { area 0 0 112 106 } }
+		area 652 26 135 107
+		hidehighlight
+		rowheight 106
+		table "makeTable(7)"
+		scrollbar 'UI2ROLA'
+		scrollbar func "groupScroll"
+	}
+	button
+	{
+		area 192 28 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(0,'name')"
+		tint lua "getContainerItemProperty(0,'tint')"
+		icon lua "getContainerItemProperty(0,'icon')"
+		count lua "getContainerItemProperty(0,'count')"
+		usages lua "getContainerItemProperty(0,'usages')"
+		action "worldScreen:OnContainerButtonClick(0)"
+		actionAlt "showContainerItemDescription(0)"
+		actionScroll "scrollContainerItems()"
+	}
+	button
+	{
+		area 250 28 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(1,'name')"
+		tint lua "getContainerItemProperty(1,'tint')"
+		icon lua "getContainerItemProperty(1,'icon')"
+		count lua "getContainerItemProperty(1,'count')"
+		usages lua "getContainerItemProperty(1,'usages')"
+		action "worldScreen:OnContainerButtonClick(1)"
+		actionAlt "showContainerItemDescription(1)"
+		actionScroll "scrollContainerItems()"
+	}
+	button
+	{
+		area 306 28 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(2,'name')"
+		tint lua "getContainerItemProperty(2,'tint')"
+		icon lua "getContainerItemProperty(2,'icon')"
+		count lua "getContainerItemProperty(2,'count')"
+		usages lua "getContainerItemProperty(2,'usages')"
+		action "worldScreen:OnContainerButtonClick(2)"
+		actionAlt "showContainerItemDescription(2)"
+		actionScroll "scrollContainerItems()"
+	}
+	button
+	{
+		area 362 28 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(3,'name')"
+		tint lua "getContainerItemProperty(3,'tint')"
+		icon lua "getContainerItemProperty(3,'icon')"
+		count lua "getContainerItemProperty(3,'count')"
+		usages lua "getContainerItemProperty(3,'usages')"
+		action "worldScreen:OnContainerButtonClick(3)"
+		actionAlt "showContainerItemDescription(3)"
+		actionScroll "scrollContainerItems()"
+	}
+	button
+	{
+		area 419 28 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(4,'name')"
+		tint lua "getContainerItemProperty(4,'tint')"
+		icon lua "getContainerItemProperty(4,'icon')"
+		count lua "getContainerItemProperty(4,'count')"
+		usages lua "getContainerItemProperty(4,'usages')"
+		action "worldScreen:OnContainerButtonClick(4)"
+		actionAlt "showContainerItemDescription(4)"
+		actionScroll "scrollContainerItems()"
+	}
+	button
+	{
+		area 192 83 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(5,'name')"
+		tint lua "getContainerItemProperty(5,'tint')"
+		icon lua "getContainerItemProperty(5,'icon')"
+		count lua "getContainerItemProperty(5,'count')"
+		usages lua "getContainerItemProperty(5,'usages')"
+		action "worldScreen:OnContainerButtonClick(5)"
+		actionAlt "showContainerItemDescription(5)"
+		actionScroll "scrollContainerItems()"
+	}
+	button
+	{
+		area 250 83 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(6,'name')"
+		tint lua "getContainerItemProperty(6,'tint')"
+		icon lua "getContainerItemProperty(6,'icon')"
+		count lua "getContainerItemProperty(6,'count')"
+		usages lua "getContainerItemProperty(6,'usages')"
+		action "worldScreen:OnContainerButtonClick(6)"
+		actionAlt "showContainerItemDescription(6)"
+		actionScroll "scrollContainerItems()"
+	}
+	button
+	{
+		area 306 83 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(7,'name')"
+		tint lua "getContainerItemProperty(7,'tint')"
+		icon lua "getContainerItemProperty(7,'icon')"
+		count lua "getContainerItemProperty(7,'count')"
+		usages lua "getContainerItemProperty(7,'usages')"
+		action "worldScreen:OnContainerButtonClick(7)"
+		actionAlt "showContainerItemDescription(7)"
+		actionScroll "scrollContainerItems()"
+	}
+	button
+	{
+		area 362 83 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(8,'name')"
+		tint lua "getContainerItemProperty(8,'tint')"
+		icon lua "getContainerItemProperty(8,'icon')"
+		count lua "getContainerItemProperty(8,'count')"
+		usages lua "getContainerItemProperty(8,'usages')"
+		action "worldScreen:OnContainerButtonClick(8)"
+		actionAlt "showContainerItemDescription(8)"
+		actionScroll "scrollContainerItems()"
+	}
+	button
+	{
+		area 419 83 46 46
+		bam UI2SLOT
+		tooltip lua "getContainerItemProperty(9,'name')"
+		tint lua "getContainerItemProperty(9,'tint')"
+		icon lua "getContainerItemProperty(9,'icon')"
+		count lua "getContainerItemProperty(9,'count')"
+		usages lua "getContainerItemProperty(9,'usages')"
+		action "worldScreen:OnContainerButtonClick(9)"
+		actionAlt "showContainerItemDescription(9)"
+		actionScroll "scrollContainerItems()"
+	}
+	label
+	{
+		area 550 36 75 84
+		encumbrance
+	}
+	button
+	{
+		area 652 28 46 46
+		bam UI2SLOT
+		tooltip lua "getGroupItemProperty(0,'name')"
+		tint lua "getGroupItemProperty(0,'tint')"
+		icon lua "getGroupItemProperty(0,'icon')"
+		count lua "getGroupItemProperty(0,'count')"
+		usages lua "getGroupItemProperty(0,'usages')"
+		action "worldScreen:OnContainerButtonClick(10)"
+		actionAlt "showGroupItemDescription(0)"
+		actionScroll "scrollGroupItems()"
+	}
+	button
+	{
+		area 708 28 46 46
+		bam UI2SLOT
+		tooltip lua "getGroupItemProperty(1,'name')"
+		tint lua "getGroupItemProperty(1,'tint')"
+		icon lua "getGroupItemProperty(1,'icon')"
+		count lua "getGroupItemProperty(1,'count')"
+		usages lua "getGroupItemProperty(1,'usages')"
+		action "worldScreen:OnContainerButtonClick(11)"
+		actionAlt "showGroupItemDescription(1)"
+		actionScroll "scrollGroupItems()"
+	}
+	button
+	{
+		area 652 83 46 46
+		bam UI2SLOT
+		tooltip lua "getGroupItemProperty(2,'name')"
+		tint lua "getGroupItemProperty(2,'tint')"
+		icon lua "getGroupItemProperty(2,'icon')"
+		count lua "getGroupItemProperty(2,'count')"
+		usages lua "getGroupItemProperty(2,'usages')"
+		action "worldScreen:OnContainerButtonClick(12)"
+		actionAlt "showGroupItemDescription(2)"
+		actionScroll "scrollGroupItems()"
+	}
+	button
+	{
+		area 708 83 46 46
+		bam UI2SLOT
+		tooltip lua "getGroupItemProperty(3,'name')"
+		tint lua "getGroupItemProperty(3,'tint')"
+		icon lua "getGroupItemProperty(3,'icon')"
+		count lua "getGroupItemProperty(3,'count')"
+		usages lua "getGroupItemProperty(3,'usages')"
+		action "worldScreen:OnContainerButtonClick(13)"
+		actionAlt "showGroupItemDescription(3)"
+		actionScroll "scrollGroupItems()"
+	}
+	button
+	{
+		area 876 36 29 31
+		bam UI2OPC
+		sequence 0
+		action "worldScreen:TakeAllFromContainer()"
+	}
+	label
+	{
+		area 846 100 90 25
+		text lua "game:GetPartyGold()"
+		text style "gold"
+	}
+}

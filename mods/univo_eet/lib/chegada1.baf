@@ -1,0 +1,10 @@
+IF
+  Global("UVTEMPO","GLOBAL",1)
+  Global("UVCHEGOU1","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("UVCHEGOU1","GLOBAL",1)
+    AddJournalEntry(@851,INFO)
+    DisplayStringHead(Player1,@855)
+    Continue()
+END

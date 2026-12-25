@@ -1,0 +1,136 @@
+menu
+{
+	name 'WORLD_ACTIONBAR'
+	enabled "showJournal == 0"
+	align center bottom
+	ignoreEsc
+	onOpen
+	"
+			Infinity_PushMenu('WORLD_MESSAGES')
+			if(groundItemsButtonToggle == 1) then
+				worldScreen:StartGroundItems()
+			end
+			worldScreen:SetHighlightEnabled(highlightButtonToggle == 1)
+		"
+	onClose
+	"
+			Infinity_PopMenu('WORLD_QUICKLOOT')
+			Infinity_PopMenu('WORLD_MESSAGES')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1365 213 1 1
+	}
+	button
+	{
+		area 179 15 48 49
+		actionBar 0
+		enabled "buttonArray:GetButtonEnabled(0)"
+		tooltip lua "getActionBarTooltip(0)"
+		action "buttonArray:OnLButtonPressed(0)"
+		actionAlt "buttonArray:OnRButtonPressed(0)"
+	}
+	button
+	{
+		area 231 15 49 49
+		actionBar 1
+		enabled "buttonArray:GetButtonEnabled(1)"
+		tooltip lua "getActionBarTooltip(1)"
+		action "buttonArray:OnLButtonPressed(1)"
+		actionAlt "buttonArray:OnRButtonPressed(1)"
+	}
+	button
+	{
+		area 284 15 48 49
+		actionBar 2
+		enabled "buttonArray:GetButtonEnabled(2)"
+		tooltip lua "getActionBarTooltip(2)"
+		action "buttonArray:OnLButtonPressed(2)"
+		actionAlt "buttonArray:OnRButtonPressed(2)"
+	}
+	button
+	{
+		area 336 15 49 49
+		actionBar 3
+		enabled "buttonArray:GetButtonEnabled(3)"
+		tooltip lua "getActionBarTooltip(3)"
+		action "buttonArray:OnLButtonPressed(3)"
+		actionAlt "buttonArray:OnRButtonPressed(3)"
+	}
+	button
+	{
+		area 389 15 48 49
+		actionBar 4
+		enabled "buttonArray:GetButtonEnabled(4)"
+		tooltip lua "getActionBarTooltip(4)"
+		action "buttonArray:OnLButtonPressed(4)"
+		actionAlt "buttonArray:OnRButtonPressed(4)"
+	}
+	button
+	{
+		area 441 15 49 49
+		actionBar 5
+		enabled "buttonArray:GetButtonEnabled(5)"
+		tooltip lua "getActionBarTooltip(5)"
+		action "buttonArray:OnLButtonPressed(5)"
+		actionAlt "buttonArray:OnRButtonPressed(5)"
+	}
+	button
+	{
+		area 494 15 48 49
+		actionBar 6
+		enabled "buttonArray:GetButtonEnabled(6)"
+		tooltip lua "getActionBarTooltip(6)"
+		action "buttonArray:OnLButtonPressed(6)"
+		actionAlt "buttonArray:OnRButtonPressed(6)"
+	}
+	button
+	{
+		area 546 15 49 49
+		actionBar 7
+		enabled "buttonArray:GetButtonEnabled(7)"
+		tooltip lua "getActionBarTooltip(7)"
+		action "buttonArray:OnLButtonPressed(7)"
+		actionAlt "buttonArray:OnRButtonPressed(7)"
+	}
+	button
+	{
+		area 599 15 48 49
+		actionBar 8
+		enabled "buttonArray:GetButtonEnabled(8)"
+		tooltip lua "getActionBarTooltip(8)"
+		action "buttonArray:OnLButtonPressed(8)"
+		actionAlt "buttonArray:OnRButtonPressed(8)"
+	}
+	button
+	{
+		area 651 15 49 49
+		actionBar 9
+		enabled "buttonArray:GetButtonEnabled(9)"
+		tooltip lua "getActionBarTooltip(9)"
+		action "buttonArray:OnLButtonPressed(9)"
+		actionAlt "buttonArray:OnRButtonPressed(9)"
+	}
+	button
+	{
+		area 703 15 49 49
+		actionBar 10
+		enabled "buttonArray:GetButtonEnabled(10)"
+		tooltip lua "getActionBarTooltip(10)"
+		action "buttonArray:OnLButtonPressed(10)"
+		actionAlt "buttonArray:OnRButtonPressed(10)"
+	}
+	button
+	{
+		area 756 15 49 49
+		actionBar 11
+		enabled "buttonArray:GetButtonEnabled(11)"
+		tooltip lua "getActionBarTooltip(11)"
+		action "buttonArray:OnLButtonPressed(11)"
+		actionAlt "buttonArray:OnRButtonPressed(11)"
+	}
+}

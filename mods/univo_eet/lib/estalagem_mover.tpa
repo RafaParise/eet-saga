@@ -1,0 +1,21 @@
+// Leva para a area e a posicao da tabela uv_estalagem (nome em baldur.gam, area => "x.y") quem esta fora do grupo. So vale para JOGO NOVO.
+COPY_EXISTING ~baldur.gam~ ~override~
+  READ_LONG 0x30 uv_o
+  READ_LONG 0x34 uv_n
+  PHP_EACH uv_estalagem AS uv_q => uv_xy BEGIN
+    SET uv_achou = 0
+    INNER_PATCH_SAVE uv_x ~%uv_xy%~ BEGIN REPLACE_TEXTUALLY ~\..*~ ~~ END
+    INNER_PATCH_SAVE uv_y ~%uv_xy%~ BEGIN REPLACE_TEXTUALLY ~^.*\.~ ~~ END
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      SET uv_b = uv_o + uv_i * 0x160
+      READ_ASCII (uv_b + 0x0c) uv_nome (8) NULL
+      PATCH_IF (~%uv_nome%~ STRING_EQUAL_CASE ~%uv_q_0%~) BEGIN
+        WRITE_ASCIIE (uv_b + 0x18) ~%uv_q_1%~ #8
+        WRITE_SHORT (uv_b + 0x20) uv_x
+        WRITE_SHORT (uv_b + 0x22) uv_y
+        SET uv_achou += 1
+      END
+    END
+    PATCH_IF uv_achou != 1 BEGIN PATCH_FAIL ~univo_eet: %uv_q_0% aparece %uv_achou% vez(es) em baldur.gam~ END
+  END
+BUT_ONLY

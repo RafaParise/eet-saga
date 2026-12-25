@@ -1,0 +1,96 @@
+menu
+{
+	name 'CHARACTER_SELECT'
+	align center center
+	ignoreesc
+	onOpen
+	"
+			selectedCharacter = 0
+			currentPage = 0
+			ui2Pronto = 1
+			ui2EquipePrimeiro()
+		"
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+	}
+	label
+	{
+		area 223 28 578 37
+		text "IMPORT_TITLE"
+		text style "title"
+		text align center center
+	}
+	label
+	{
+		area 221 83 580 26
+		text lua "character_select[ui2Pronto] and character_select[ui2Pronto].name or ''"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "character_select[ui2Pronto] ~= nil"
+		bitmap lua "character_select[ui2Pronto].portrait"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 324 41 bam UI2GRA sequence 0 frame lua "rowNumber == ui2Pronto and 2 or 0" }
+			label { area 8 0 308 41 text lua "character_select[rowNumber].name" text style 'button' text point 9 text align center center }
+		}
+		area 351 145 345 512
+		rowheight 45
+		hidehighlight
+		table "character_select"
+		var ui2Pronto
+		scrollbar 'UI2ROLA'
+		action
+		"
+			ui2Pronto = math.max(ui2Pronto, 1)
+		"
+	}
+	text
+	{
+		area 728 196 265 416
+		text lua "character_select[ui2Pronto] and character_select[ui2Pronto].desc or ''"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			createCharScreen:OnCancelButtonClick()
+			Infinity_PopMenu('CHARACTER_SELECT')
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text "IMPORT_BUTTON"
+		text style "button"
+		text point 10
+		on return
+		clickable lua "character_select[ui2Pronto] ~= nil"
+		action
+		"
+			createCharScreen:OnPrerollCharacterPick(character_select[ui2Pronto].id)
+			Infinity_PopMenu('CHARACTER_SELECT')
+		"
+	}
+}

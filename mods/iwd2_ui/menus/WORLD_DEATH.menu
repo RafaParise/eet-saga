@@ -1,0 +1,53 @@
+menu
+{
+	name 'WORLD_DEATH'
+	align center bottom
+	ignoreEsc
+	modal
+	onopen
+	"
+			Infinity_PopMenu('WORLD_MESSAGES')
+		"
+	label
+	{
+		area 0 0 1024 178
+		mosaic UI2MORTE
+	}
+	label
+	{
+		area 340 31 346 82
+		text lua "worldDeathText()"
+		text style "label"
+		text align center center
+	}
+	button
+	{
+		area 305 122 199 30
+		bam UI2MED
+		sequence 2
+		text "LOAD_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "worldDeathLoadClickable()"
+		action
+		"
+			Infinity_PopMenu('WORLD_DEATH')
+			worldScreen:OnDeathLoad()
+		"
+	}
+	button
+	{
+		area 518 122 200 30
+		bam UI2MED
+		sequence 1
+		text lua "worldDeathQuitText()"
+		text style "button"
+		text point 10
+		clickable lua "worldDeathQuitClickable()"
+		action
+		"
+			Infinity_PopMenu('WORLD_DEATH')
+			worldScreen:OnDeathQuit()
+		"
+	}
+}

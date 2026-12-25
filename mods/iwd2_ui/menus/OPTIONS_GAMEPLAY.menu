@@ -1,0 +1,438 @@
+`
+-- na lista de jogabilidade estas sao do painel de mensagens (9)
+ui2Do9 = {[38] = true, [45] = true, [41] = true, [43] = true, [44] = true, [46] = true}
+function ui2PainelDe(v, p)
+	return p == 8 and ui2Do9[v[3]] and 9 or p
+end
+function ui2LeOpcoes(t, p)
+	for _, v in ipairs(t) do
+		if v[3] == 104 then
+			v[5] = clickToLevelUp and 1 or 0
+		elseif v[3] == 106 then
+			v[5] = reverseButtonPosition and 1 or 0
+		elseif v[3] == 107 then
+			v[5] = singleClickTravel and 1 or 0
+		elseif v[3] == 108 then
+			v[5] = journalCollapsed and 1 or 0
+		else
+			v[5] = Infinity_GetOption(v[3], ui2PainelDe(v, p))
+		end
+		v[4] = v[5] == 0 and 0 or 2
+		v[6] = 0
+	end
+end
+function ui2GravaOpcoes(t, p, soMudadas)
+	for _, v in ipairs(t) do
+		local s = nil
+		if soMudadas and v[6] ~= 1 then
+			s = nil
+		elseif v[3] == 104 then
+			clickToLevelUp, s = v[5] == 1, 'LEUI_CLICK_TO_LEVEL_UP_LABEL'
+		elseif v[3] == 106 then
+			reverseButtonPosition, s = v[5] == 1, 'LEUI_REVERSE_BUTTON_POSITIONS_LABEL'
+		elseif v[3] == 107 then
+			singleClickTravel, s = v[5] == 1, 'LEUI_SINGLE_CLICK_TRAVEL_LABEL'
+		elseif v[3] == 108 then
+			journalCollapsed, s = v[5] == 1, 'LEUI_JOURNAL_COLLAPSED_LABEL'
+		else
+			Infinity_ChangeOption(v[3], v[5], ui2PainelDe(v, p))
+		end
+		if s then
+			options['LeUI'][LeUI_uiStrings[s]] = v[5] == 1 and '1' or '0'
+		end
+	end
+end
+-- clique no texto explica; no botao redondo, liga ou desliga
+function ui2CliqueOpcao(t, i)
+	local v = t[i]
+	if v == nil then return end
+	helpString = v[2]
+	if cellNumber == 2 then
+		v[4] = toggleFrame(v[4])
+		v[5] = v[4] == 0 and 0 or 1
+		v[6] = 1
+	end
+end
+function ui2EscolheUma(t, i, ajuda)
+	helpString = ajuda
+	for k, v in ipairs(t) do v[4] = k == i and 2 or 0 end
+end
+function ui2GravaUma(t, p)
+	for _, v in ipairs(t) do
+		if v[4] == 2 then Infinity_ChangeOption(v[3], 1, p) end
+	end
+end
+-- so o texto na tela: LeUI_uiStrings fica em ingles porque e a chave em que a opcao esta gravada
+function ui2OpcoesEmPt()
+	for n, v in pairs({
+		LEUI_CLICK_TO_LEVEL_UP = {'Subir de Nível com um Clique', 'Ative esta opção para subir de nível clicando no retrato do personagem.'},
+		LEUI_REVERSE_BUTTON_POSITIONS = {'Inverter Pronto e Cancelar', 'Ative esta opção para trocar de lugar os botões Pronto e Cancelar nas telas que ainda usam a disposição antiga.'},
+		LEUI_SINGLE_CLICK_TRAVEL = {'Viajar com um Clique', 'Ative esta opção para viajar com um clique só no mapa do mundo.'},
+		LEUI_JOURNAL_COLLAPSED = {'Diário Recolhido', 'Ative esta opção para o diário abrir com as missões recolhidas.'},
+	}) do
+		uiStrings[n .. '_LABEL'], uiStrings[n .. '_DESCRIPTION'] = v[1], v[2]
+	end
+end
+-- as opcoes que o motor so conhece por nome (tabela TELA de opcoes_motor.py) moram todas na pagina Todas as Opcoes: saem das outras listas
+function ui2TiraNomeadas(t)
+	for i = #t, 1, -1 do
+		if t[i][3] < 0 then table.remove(t, i) end
+	end
+end
+-- de fabrica: na primeira vez grava o nosso valor; depois vale o que o jogador escolher. O motor le de novo ao carregar um jogo
+function ui2DeFabrica()
+	for _, v in ipairs(ui2Todas) do
+		if (tonumber(Infinity_GetINIValue('Univo Opcoes', v[8], 0)) or 0) == 0 then
+			Infinity_SetINIValue(v[7], v[8], v[9])
+			Infinity_SetINIValue('Univo Opcoes', v[8], 1)
+		end
+	end
+end
+function ui2LeTodas()
+	for _, v in ipairs(ui2Todas) do
+		v[5] = getDeferredOption(v[7], v[8]) == 0 and 0 or 1
+		v[4], v[6] = v[5] == 0 and 0 or 2, 0
+	end
+end
+-- grava ja no perfil e outra vez ao sair: fechar as opcoes faz o motor escrever o valor velho por cima
+function ui2GravaTodas()
+	for _, v in ipairs(ui2Todas) do
+		if v[6] == 1 then
+			setDeferredOption(v[7], v[8], v[5])
+			Infinity_SetINIValue(v[7], v[8], v[5])
+		end
+	end
+end
+-- os botoes que a faixa do IWD2 nao tem saem da lista de graficos
+function ui2SemBarraAntiga()
+	for i = #graphicsToggles, 1, -1 do
+		local n = graphicsToggles[i][3]
+		if n >= 100 and n <= 103 then table.remove(graphicsToggles, i) end
+	end
+end
+ui2Pausas = {}
+function ui2JuntaPausas()
+	ui2Pausas = {}
+	for _, t in ipairs({characterPauseToggles, autoPauseToggles}) do
+		for _, v in ipairs(t) do table.insert(ui2Pausas, v) end
+	end
+end
+ui2Todas = {
+	{'Modo de Depuração e Console', 'Liga as teclas de trapaça e o console. Na partida, Ctrl+Espaço abre o console, onde se escreve um comando, como C:AddGold(1000).', -500, 0, 0, 0, 'Program Options', 'Debug Mode', 1},
+	{'Console Sem o Modo de Depuração', 'Libera o console com Ctrl+Espaço mesmo com o Modo de Depuração desligado.', -501, 0, 0, 0, 'Game Options', 'Cheats', 1},
+	{'Modo de Desenvolvedor', 'Nas conversas, manda às ferramentas de teste a tabela de respostas do diálogo. Sem uma ferramenta dessas, nada muda na tela.', -502, 0, 0, 0, 'Program Options', 'Developer Mode', 1},
+	{'Editar a Interface (F11)', 'Com ela ligada, F11 deixa arrastar os botões e painéis pela tela.\n\nVem desligada: um F11 sem querer tira os botões do lugar.', -503, 0, 0, 0, 'Program Options', 'UI Edit Mode', 0},
+	{'Números dos Textos', 'Põe o número de cada texto na frente dele, para achar uma fala nos arquivos.\n\nVem desligada: aparece em toda frase do jogo.', -504, 0, 0, 0, 'Program Options', 'Strref On', 0},
+	{'Escrever a Ação de Cada Criatura', 'Escreve, em cima de cada criatura, o que ela está fazendo.\n\nVem desligada: cobre a cena.', -505, 0, 0, 0, 'Game Options', 'Render Actions', 0},
+	{'Desenhar o Caminho', 'Desenha no chão o caminho que cada personagem vai fazer.\n\nVem desligada: risca o mapa o tempo todo.', -506, 0, 0, 0, 'Game Options', 'Render Path', 0},
+	{'Desenhar as Saídas da Área', 'Desenha o contorno das regiões que levam a outra área.\n\nVem desligada: risca o mapa o tempo todo.', -507, 0, 0, 0, 'Game Options', 'Render Travel Regions', 0},
+	{'Desenhar o Mapa de Passagem', 'Com Shift apertado, pinta por onde se pode andar na área.\n\nVem desligada: Shift também serve para dar ordens em fila.', -508, 0, 0, 0, 'Game Options', 'Render Search Map', 0},
+	{'Desenhar os Obstáculos do Momento', 'Com Ctrl apertado, pinta portas fechadas e o espaço ocupado por cada criatura.\n\nVem desligada: Ctrl também serve às teclas de atalho.', -509, 0, 0, 0, 'Game Options', 'Render Dynamic Search Map', 0},
+	{'Área das Magias ao Mirar', 'Mostra no chão o tamanho da área que a magia vai atingir, antes de lançar.', -510, 0, 0, 0, 'Game Options', 'Show AOE', 1},
+	{'Contas do Combate', 'Escreve na caixa de mensagens todos os fatores de cada ataque e de cada dano.', -511, 0, 0, 0, 'Game Options', 'Extra Combat Info', 1},
+	{'Vida em Cima da Cabeça', 'Mostra a vida em cima de quem acabou de ser ferido ou curado.', -512, 0, 0, 0, 'Game Options', 'HP Over Head', 1},
+	{'Mais Avisos nas Ações', 'Mostra avisos a mais quando uma ordem não pode ser cumprida.', -513, 0, 0, 0, 'Game Options', 'Extra Feedback', 1},
+	{'Tremor no Golpe Crítico', 'A tela treme quando alguém da equipe acerta um golpe crítico.', -514, 0, 0, 0, 'Game Options', 'Critical Hit Screen Shake', 1},
+	{'Marcar Passagens com Tab', 'Com Tab apertado, marca também as regiões de interação, além de portas e baús.', -515, 0, 0, 0, 'Game Options', 'Show Triggers On Tab', 1},
+	{'Atalhos nas Dicas', 'A dica que aparece sobre um botão mostra também a tecla dele.', -516, 0, 0, 0, 'Game Options', 'Hotkeys On Tooltips', 1},
+	{'Marcar Pergaminhos Novos', 'Pinta de verde o pergaminho que o mago ainda pode escrever no grimório.', -517, 0, 0, 0, 'Game Options', 'Show Learnable Spells', 1},
+	{'Data e Hora na Pausa', 'Ao pausar, escreve a data e a hora do jogo.', -518, 0, 0, 0, 'Game Options', 'Show Date On Pause', 1},
+	{'Pausar no Mapa da Área', 'O jogo para enquanto o mapa da área está aberto.', -519, 0, 0, 0, 'Game Options', 'Pausing Map', 1},
+	{'Caminho Recalculado', 'Os personagens refazem o caminho enquanto andam, em vez de insistir no primeiro.', -520, 0, 0, 0, 'Game Options', 'Enhanced Path Search', 1},
+	{'Neblina', 'Mostra a neblina nas áreas que têm neblina.', -521, 0, 0, 0, 'Game Options', 'Enable Fog', 1},
+	{'Repetir Falas na Caixa', 'O que aparece escrito em cima de um personagem aparece também na caixa de mensagens.', -522, 0, 0, 0, 'Game Options', 'Duplicate Floating Text', 1},
+	{'Itens Rápidos no Lugar Certo', 'Cada botão de item rápido fica preso ao espaço dele no inventário.', -523, 0, 0, 0, 'Game Options', 'Quick Item Mapping', 1},
+	{'Dicas do Tutorial', 'Mostra as dicas do tutorial.', -524, 0, 0, 0, 'Game Options', 'Tutorial State', 1},
+	{'Apagar o Contorno das Armadilhas', 'O contorno de armadilhas e portas secretas achadas some depois de um tempo.\n\nVem desligada: tira uma informação da tela.', -525, 0, 0, 0, 'Game Options', 'Expire Trap Highlights', 0},
+	{'Pausar em Toda Conversa', 'O jogo para durante todas as conversas, inclusive as que não param sozinhas.\n\nVem desligada: há cenas que andam enquanto se conversa.', -526, 0, 0, 0, 'Game Options', 'Force Dialog Pause', 0},
+	{'Confirmar as Respostas', 'Nas conversas, o número escolhe a resposta e só depois a confirmação a envia.\n\nVem desligada: pede um passo a mais em cada fala.', -527, 0, 0, 0, 'Game Options', 'Confirm Dialog', 0},
+	{'Botão de Aprender Sempre Aceso', 'Na descrição de um pergaminho, o botão de escrever a magia fica aceso sem a conferência de costume.\n\nVem desligada: o botão acende até quando a magia não pode ser aprendida.', -528, 0, 0, 0, 'Game Options', 'All Learn Spell Info', 0},
+	{'Inverter a Roda do Mouse', 'Troca o sentido da roda do mouse na aproximação da câmera.\n\nVem desligada: é questão de costume.', -529, 0, 0, 0, 'Program Options', 'Reverse Mouse Wheel Zoom', 0},
+	{'Limitar Clérigo e Patrulheiro', 'O clérigo que também é patrulheiro recebe magias de druida só até o 3º nível, o máximo do patrulheiro. Desligada, recebe todas.', -530, 0, 0, 0, 'Game Options', 'Cleric Ranger Spells', 1},
+	{'Ataque Furtivo da 3ª Edição', 'Troca a punhalada pelas costas pelo ataque furtivo da 3ª edição.\n\nVem desligada: as regras daqui são as da 2ª edição.', -531, 0, 0, 0, 'Game Options', '3E Thief Sneak Attack', 0},
+	{'Experiência Extra no Legado de Bhaal', 'Dá a experiência a mais no modo Legado de Bhaal.', -532, 0, 0, 0, 'Game Options', 'Nightmare Bonus XP', 1},
+	{'Ouro Extra no Legado de Bhaal', 'Dá o ouro a mais no modo Legado de Bhaal.\n\nVem desligada: deixa o modo mais fácil.', -533, 0, 0, 0, 'Game Options', 'Nightmare Bonus Gold', 0},
+	{'Salvar de Tempos em Tempos', 'Grava a partida sozinha a intervalos regulares.', -534, 0, 0, 0, 'Script', 'IntervalSaveEnabled', 1},
+	{'Salvar Também em Combate', 'A gravação automática acontece mesmo no meio de uma luta.\n\nVem desligada: pode gravar uma luta já perdida.', -535, 0, 0, 0, 'Script', 'IntervalSaveCombat', 0},
+	{'Caminho Rente às Paredes', 'Muda o custo do caminho perto de paredes e obstáculos.\n\nVem desligada: altera como todos andam.', -536, 0, 0, 0, 'Game Options', 'Terrain Hugging', 0},
+	{'Não Tocar os Vídeos', 'Pula todos os vídeos.\n\nVem desligada: tira os vídeos do jogo.', -537, 0, 0, 0, 'Program Options', 'Disable Movies', 0},
+	{'Sem Propaganda de Dragonspear', 'O menu inicial não mostra mais o convite para comprar o Cerco de Dragonspear.', -538, 0, 0, 0, 'Program Options', 'Never Show Nuisance SOD', 1},
+	{'Sem Brilho ao Lançar Magia', 'Tira o brilho das mãos de quem lança magia.\n\nVem desligada: serve só a computador lento.', -539, 0, 0, 0, 'Game Options', 'Disable Casting Glows', 0},
+	{'Sem Efeitos Visuais Compostos', 'Tira os efeitos visuais feitos de várias partes.\n\nVem desligada: serve só a computador lento.', -540, 0, 0, 0, 'Game Options', 'Disable VEFVidCells', 0},
+	{'Sem Som nos Efeitos Visuais', 'Tira o som dos efeitos visuais.\n\nVem desligada: serve só a computador lento.', -541, 0, 0, 0, 'Game Options', 'Disable VVC Sounds', 0},
+	{'Borrão Mais Leve', 'Desenha de um jeito mais simples o borrão de quem está acelerado ou turvo.\n\nVem desligada: serve só a computador lento.', -542, 0, 0, 0, 'Game Options', 'Faster Blur', 0},
+	{'Menos Animações no Cenário', 'Reduz as animações do cenário.\n\nVem desligada: serve só a computador lento.', -543, 0, 0, 0, 'Game Options', 'Low End Machine 2', 0},
+	{'Menos Sons (1)', 'Carrega menos sons do ambiente.\n\nVem desligada: serve só a computador com pouca memória.', -544, 0, 0, 0, 'Game Options', 'Low Mem Sounds 1', 0},
+	{'Menos Sons (2)', 'Carrega menos sons ainda.\n\nVem desligada: serve só a computador com pouca memória.', -545, 0, 0, 0, 'Game Options', 'Low Mem Sounds 2', 0},
+	{'Sem Texto na Caixa de Mensagens', 'A caixa de mensagens da partida fica vazia.\n\nVem desligada: esconde o que acontece no jogo.', -546, 0, 0, 0, 'Game Options', 'Disable Display Text', 0},
+	{'Fotos da Tela em BMP', 'A tecla de fotografar a tela grava em BMP, sem perda, em vez do formato menor.\n\nVem desligada: cada foto ocupa vários megas.', -547, 0, 0, 0, 'Program Options', 'BMP Screensaves', 0},
+	{'Jogo Mudo', 'Tira todo o som do jogo.\n\nVem desligada: tira o som do jogo. Pede fechar e abrir o jogo.', -548, 0, 0, 0, 'Program Options', 'Disable Sound', 0},
+	{'Anotar o Tempo de Cada Quadro', 'Grava num arquivo quanto cada quadro demorou, para medir lentidão.\n\nVem desligada: só serve para medir.', -549, 0, 0, 0, 'Graphics', 'Log Frame Times', 0},
+	{'Aliviar Quando Ficar Lento', 'Quando o jogo perde velocidade, corta sozinho passos, brilhos e sons até voltar ao normal.\n\nVem desligada: tira efeitos sem avisar.', -550, 0, 0, 0, 'Game Options', 'Automated Speed Adjustment', 0},
+	{'No Alívio: Parar o Cenário', 'Junto do alívio automático, para as animações do cenário durante a luta.\n\nVem desligada: tira efeitos sem avisar.', -551, 0, 0, 0, 'Game Options', 'Disable Statics During Combat', 0},
+	{'No Alívio: Calar os Passos', 'Junto do alívio automático, cala os passos durante a luta.\n\nVem desligada: tira sons sem avisar.', -552, 0, 0, 0, 'Game Options', 'Disable Foot Steps During Combat', 0},
+	{'No Alívio: Calar o Ambiente', 'Junto do alívio automático, cala os sons do lugar durante a luta.\n\nVem desligada: tira sons sem avisar.', -553, 0, 0, 0, 'Game Options', 'Disable Placed Sounds During Combat', 0},
+}
+ui2DeFabrica()
+`
+menu
+{
+	name 'OPTIONS_GAMEPLAY'
+	align center top
+	ignoreEsc
+	modal
+	onOpen
+	"
+			panelID = 8
+			helpString = 'GAMEPLAY_DESCRIPTION'
+			selectedOpt = 0
+			if Infinity_GetOption(59, 8) ~= 0 and toggleTitles[1][3] == 65 then
+				removeStoryModeOption()
+			elseif Infinity_GetOption(59, 8) == 0 and toggleTitles[1][3] ~= 65 then
+				addStoryModeOption()
+			end
+			if Infinity_CanCloudSave() == false and (toggleTitles[1][3] == 60 or toggleTitles[2][3] == 60) then
+				removeOptionFromList(toggleTitles, 60)
+			end
+			keyboardSLDR = Infinity_GetOption(3, 8)
+			mouseSLDR = Infinity_GetOption(2, 8)
+			difficultySLDR = Infinity_GetOption(12, 8)
+			ui2TiraNomeadas(toggleTitles)
+			ui2LeOpcoes(toggleTitles, 8)
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2OPJOG
+	}
+	label
+	{
+		area 357 29 310 39
+		text "GAMEPLAY_TITLE"
+		text style "title"
+		text align center center
+	}
+	label
+	{
+		area 91 86 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 86 236 32
+		text "KEYBOARD_SCRLSPEED_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 'KEYBOARD_SCRLSPEED_DESCRIPTION'
+		"
+	}
+	slider
+	{
+		area 343 86 182 32
+		position "keyboardSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 40
+		pad 14 6 14 0
+		action
+		"
+			helpString = 'KEYBOARD_SCRLSPEED_DESCRIPTION'
+		"
+	}
+	label
+	{
+		area 91 124 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 124 236 32
+		text "MOUSE_SCRLSPEED_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 'MOUSE_SCRLSPEED_DESCRIPTION'
+		"
+	}
+	slider
+	{
+		area 343 124 182 32
+		position "mouseSLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 40
+		pad 14 6 14 0
+		action
+		"
+			helpString = 'MOUSE_SCRLSPEED_DESCRIPTION'
+		"
+	}
+	label
+	{
+		area 91 163 443 32
+		bam UI2OPBAR
+	}
+	text
+	{
+		area 97 163 236 32
+		text "DIFFICULTY_LABEL"
+		text style "label"
+		text point 11
+		text align right center
+		action
+		"
+			helpString = 'DIFFICULTY_DESCRIPTION'
+		"
+	}
+	slider
+	{
+		area 343 163 182 32
+		position "difficultySLDR"
+		mosaic UI2OPTRI
+		bam UI2OPPUX
+		frame 0
+		settings 5
+		pad 14 6 14 0
+		enabled "Infinity_GetOption(59, 8) == 0 and toggleTitles[1][4] == 0"
+		action
+		"
+			helpString = 'DIFFICULTY_DESCRIPTION'
+		"
+	}
+	label
+	{
+		area 343 163 182 32
+		enabled "Infinity_GetOption(59, 8) ~= 0"
+		text "DIFFICULTY_LABEL_LEGACYOFBHAAL"
+		text style "label"
+		text point 11
+		text align center center
+	}
+	label
+	{
+		area 343 163 182 32
+		enabled "Infinity_GetOption(59, 8) == 0 and toggleTitles[1][4] ~= 0"
+		text "DIFFICULTY_LABEL_STORYMODE"
+		text style "label"
+		text point 11
+		text align center center
+	}
+	list
+	{
+		column { width 88
+			label { area 0 0 412 32 bam UI2OPLIN }
+			label { area 6 0 382 32 text lua "getUiString(toggleTitles[rowNumber][1])" text style 'label' text point 11 text align right center }
+		}
+		column { width 12
+			label { area 2 0 29 31 bam UI2OPLIG frame lua "toggleTitles[rowNumber][4]" }
+		}
+		area 91 201 467 228
+		rowheight 38
+		hidehighlight
+		table "toggleTitles"
+		var selectedOpt
+		scrollbar 'UI2ROLA'
+		action
+		"
+			ui2CliqueOpcao(toggleTitles, selectedOpt)
+		"
+	}
+	button
+	{
+		area 91 433 150 32
+		bam UI2BTN
+		sequence 1
+		text "FEEDBACK_BUTTON"
+		text style "button"
+		text point 10
+		text point 9
+		action
+		"
+			Infinity_PushMenu('OPTIONS_FEEDBACK')
+		"
+	}
+	button
+	{
+		area 248 433 150 32
+		bam UI2BTN
+		sequence 2
+		text "AUTO_PAUSE_BUTTON"
+		text style "button"
+		text point 10
+		text point 9
+		action
+		"
+			Infinity_PushMenu('OPTIONS_AUTOPAUSE')
+		"
+	}
+	button
+	{
+		area 598 351 297 36
+		bam UI2OPB
+		sequence 0
+		text "ASSIGN_KEYS_BUTTON"
+		text style "button"
+		text point 11
+		action "Infinity_PushMenu('OPTIONS_KEYBINDINGS')"
+	}
+	button
+	{
+		area 598 389 297 36
+		bam UI2OPB
+		sequence 0
+		text "SCS_DIFFICULTY_BUTTON"
+		text style "button"
+		text point 11
+		enabled "dwAnyDifficultyActive"
+		action "Infinity_PushMenu('DW_DIFFICULTY_FINETUNE')"
+	}
+	text
+	{
+		area 566 93 367 236
+		text lua "getStringFromAmbiguousSource(helpString)"
+		text style "normal"
+		text align left top
+		pad 0 0 14 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 628 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			panelID = 8
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 786 433 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_ChangeOption(3, keyboardSLDR, 8)
+			Infinity_ChangeOption(2, mouseSLDR, 8)
+			Infinity_ChangeOption(12, difficultySLDR + 1, 8)
+			ui2GravaOpcoes(toggleTitles, 8)
+			panelID = 8
+			Infinity_PopMenu()
+		"
+	}
+}

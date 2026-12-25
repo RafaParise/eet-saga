@@ -1,0 +1,91 @@
+menu
+{
+	name 'CHAPTER'
+	align center center
+	ignoreEsc
+	onOpen
+	"
+			text_CHAPTERSCROLL_top = nil
+			textOpacity = 0
+			computeSplitPosition(text_CHAPTERSCROLL, 'chapterSplit')
+			Infinity_SetBackground('BACKGROUND')
+		"
+	onClose "Infinity_SetBackground(nil)"
+	label
+	{
+		area 0 0 1024 768
+		mosaic lua "chapterBackground"
+	}
+	label
+	{
+		area 247 45 527 38
+		text lua "chapterTitle"
+		text style "title"
+		text align center center
+	}
+	label
+	{
+		name "chapterSplit"
+		enabled "false"
+		area 44 0 772 -1
+		text lua "text_CHAPTERSCROLL:sub(startPos, curPos)"
+		text style normal
+		scrollbar 'UI2ROLA'
+	}
+	list
+	{
+		column { width 100
+			label { enabled "rowNumber == 1" opacity lua "textOpacity" area 0 0 40 38 bam INITIALS sequence lua "text_CHAPTERSCROLL:byte(startPos - 1) - 1" }
+			label { enabled "rowNumber == 1" opacity lua "textOpacity" area 44 0 772 -1 text lua "text_CHAPTERSCROLL:sub(startPos, splitPos - 1)" text style normal }
+			label { enabled "rowNumber == 2" opacity lua "textOpacity" area 0 0 -1 -1 pad 0 0 16 0 text lua "text_CHAPTERSCROLL:sub(splitPos + 1)" text style normal }
+		}
+		enabled "splitPos ~= -1"
+		rowheight dynamic
+		hidehighlight
+		table "makeTable(2)"
+		area 96 478 832 148
+		scrollbar 'UI2ROLA'
+		scrollbar func 'UpdateChapterScroll'
+		scrollbar hide lua 'text_CHAPTERSCROLL_auto == 1'
+		action "text_CHAPTERSCROLL_auto = 0"
+	}
+	text
+	{
+		enabled "splitPos == -1"
+		name "text_CHAPTERSCROLL_item"
+		area 96 478 832 148
+		text lua "text_CHAPTERSCROLL"
+		text style normal
+		scrollbar 'UI2ROLA'
+		scrollbar func 'UpdateChapterScroll'
+		scrollbar hide lua 'text_CHAPTERSCROLL_auto == 1'
+		action "text_CHAPTERSCROLL_auto = 0"
+	}
+	button
+	{
+		area 234 677 263 50
+		bam UI2BFRM
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		clickable lua "chapterScreen:IsDoneButtonClickable()"
+		action
+		"
+			chapterScreen:OnDoneButtonClick()
+		"
+	}
+	button
+	{
+		area 527 677 263 50
+		bam UI2BFRM
+		sequence 2
+		text "REPLAY_BUTTON"
+		text style "button"
+		clickable lua "chapterScreen:IsReplayButtonClickable()"
+		action
+		"
+			text_CHAPTERSCROLL_top = nil
+			chapterScreen:OnReplayButtonClick()
+		"
+	}
+}

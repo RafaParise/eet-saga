@@ -1,0 +1,15 @@
+// P63: em 1989 a TSR trocou os nomes demonio e diabo por tanar'ri e baatezu no AD&D (Dragon 154, fev/1990), e os jogos usam ora um, ora outro
+// sem explicar. O livro liga os dois. So acrescenta: nenhum texto do original muda.
+INCLUDE ~univo_eet/lib/vender.tpa~
+COPY_EXISTING ~bdbook03.itm~ ~override/uvplanos.itm~
+  SAY NAME1 @899
+  SAY NAME2 @899
+  SAY UNIDENTIFIED_DESC @900
+  SAY DESC @900
+  WRITE_LONG 0x34 15
+  WRITE_LONG 0x4c 1
+ACTION_FOR_EACH uv_l IN ~highhedg~ ~bdwaizah~ ~ribald~ ~sarbar01~ ~kusmith~ ~50nym2~ BEGIN
+  COPY_EXISTING ~%uv_l%.sto~ ~override~
+    LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item = ~uvplanos~ END
+  BUT_ONLY
+END

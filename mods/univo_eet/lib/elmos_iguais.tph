@@ -1,0 +1,7 @@
+// elmos_iguais.tph - P129: elmos H0 a H5 e bordão QS do boneco do mapa iguais ao ícone e à figura do inventário (que são os do BG1, do NostalgiaPack 30).
+// Antes de instalar: python3 elmos_iguais.py JOGO PASTA_DO_MOD/elmos   (gera os BAM a partir dos do próprio jogo; a pasta fica fora do git)
+// Vai no FIM da pilha, depois da aparência das raças novas, da estocada e do chapéu. Aparência refeita = desinstalar este, gerar e instalar de novo.
+ACTION_IF !DIRECTORY_EXISTS ~%MOD_FOLDER%/elmos~ BEGIN
+  FAIL ~elmos_iguais: rode antes o elmos_iguais.py; falta a pasta %MOD_FOLDER%/elmos~
+END
+COPY ~%MOD_FOLDER%/elmos~ ~override~

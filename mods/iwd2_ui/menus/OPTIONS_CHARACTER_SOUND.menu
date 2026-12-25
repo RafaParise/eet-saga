@@ -1,0 +1,153 @@
+menu
+{
+	name 'OPTIONS_CHARACTER_SOUND'
+	align center top
+	ignoreEsc
+	modal
+	onOpen
+	"
+			panelID = 7
+			helpString = 18041
+			ui2Som = 0
+			commandSel = 0
+			selectSel = 0
+			for _, t in ipairs({soundsToggles, command, selectOpt}) do
+				ui2LeOpcoes(t, 7)
+			end
+		"
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2OPCAO
+	}
+	label
+	{
+		area 357 29 310 39
+		text "CHARACTER_SOUNDS_LABEL"
+		text style "title"
+		text align center center
+	}
+	list
+	{
+		column { width 88
+			label { area 0 0 412 32 bam UI2OPLIN }
+			label { area 6 0 382 32 text lua "getUiString(soundsToggles[rowNumber][1])" text style 'label' text point 11 text align right center }
+		}
+		column { width 12
+			label { area 2 0 29 31 bam UI2OPLIG frame lua "soundsToggles[rowNumber][4]" }
+		}
+		area 91 86 467 116
+		rowheight 38
+		hidehighlight
+		table "soundsToggles"
+		var ui2Som
+		scrollbar 'UI2ROLA'
+		action
+		"
+			ui2CliqueOpcao(soundsToggles, ui2Som)
+		"
+	}
+	label
+	{
+		area 91 201 217 32
+		bam UI2OPTIT
+	}
+	text
+	{
+		area 96 201 207 32
+		text "COMMAND_SOUNDS_BUTTON"
+		text style "label"
+		text point 11
+		text align center center
+		action "helpString = 18016"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 184 32 bam UI2OPMEI }
+			label { area 6 0 170 32 text lua "getUiString(command[rowNumber][1])" text style 'label' text point 11 text align right center }
+			label { area 188 0 29 31 bam UI2OPLIG frame lua "command[rowNumber][4]" }
+		}
+		area 91 239 222 116
+		rowheight 38
+		hidehighlight
+		table "command"
+		var commandSel
+		action
+		"
+			ui2EscolheUma(command, commandSel, 18016)
+		"
+	}
+	label
+	{
+		area 316 201 218 32
+		bam UI2OPTIT
+	}
+	text
+	{
+		area 321 201 208 32
+		text "SELECTION_BUTTON"
+		text style "label"
+		text point 11
+		text align center center
+		action "helpString = 11352"
+	}
+	list
+	{
+		column { width 100
+			label { area 0 0 184 32 bam UI2OPMEI }
+			label { area 6 0 170 32 text lua "getUiString(selectOpt[rowNumber][1])" text style 'label' text point 11 text align right center }
+			label { area 188 0 29 31 bam UI2OPLIG frame lua "selectOpt[rowNumber][4]" }
+		}
+		area 316 239 222 116
+		rowheight 38
+		hidehighlight
+		table "selectOpt"
+		var selectSel
+		action
+		"
+			ui2EscolheUma(selectOpt, selectSel, 11352)
+		"
+	}
+	text
+	{
+		area 566 93 367 314
+		text lua "getStringFromAmbiguousSource(helpString)"
+		text style "normal"
+		text align left top
+		pad 0 0 14 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 628 433 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action
+		"
+			helpString = 18040
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 786 433 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			ui2GravaUma(command, 7)
+			ui2GravaUma(selectOpt, 7)
+			ui2GravaOpcoes(soundsToggles, 7)
+			helpString = 18040
+			Infinity_PopMenu()
+		"
+	}
+}

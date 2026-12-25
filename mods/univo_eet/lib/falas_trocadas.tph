@@ -1,0 +1,35 @@
+// Componente 1190 (P109): falas em que a traducao oficial trocou o texto de homem com o de mulher ("a chamada heroina" para ele, "o chamado heroi" para ela). Medido em 25/12/2026.
+// Os dois textos trocam de lugar; nenhuma palavra muda e a voz fica. So troca se o texto de homem ainda tiver a marca de mulher: instalar de novo, ou depois de outro mod consertar, nao desfaz.
+DEFINE_ACTION_FUNCTION uv_destroca INT_VAR ref = 0 STR_VAR marca = ~~ voz = ~~ BEGIN
+  ACTION_GET_STRREF ref uv_ele
+  ACTION_GET_STRREF_F ref uv_ela
+  ACTION_IF (~%uv_ele%~ STRING_CONTAINS_REGEXP ~%marca%~) = 0 AND (~%uv_ela%~ STRING_CONTAINS_REGEXP ~%marca%~) BEGIN
+    ACTION_IF ~%voz%~ STR_EQ ~~ BEGIN
+      STRING_SET_EVALUATE ref ~%uv_ela%~ ~%uv_ele%~
+    END ELSE BEGIN
+      STRING_SET_EVALUATE ref ~%uv_ela%~ [%voz%] ~%uv_ele%~ [%voz%]
+    END
+  END ELSE BEGIN
+    PRINT ~fala %ref%: ja esta certa, ou e outro texto; ficou como estava~
+  END
+END
+LAF uv_destroca INT_VAR ref = 40589 STR_VAR marca = ~A senhora precisar~ END
+LAF uv_destroca INT_VAR ref = 41227 STR_VAR marca = ~uma mulher~ END
+LAF uv_destroca INT_VAR ref = 54565 STR_VAR marca = ~senhora~ END
+LAF uv_destroca INT_VAR ref = 74203 STR_VAR marca = ~viva~ END
+LAF uv_destroca INT_VAR ref = 218109 STR_VAR marca = ~descerebrada~ END
+LAF uv_destroca INT_VAR ref = 239476 STR_VAR marca = ~hero.*na~ voz = ~BD39476~ END
+LAF uv_destroca INT_VAR ref = 242393 STR_VAR marca = ~pronta~ voz = ~BD42393~ END
+LAF uv_destroca INT_VAR ref = 243986 STR_VAR marca = ~A hero.*na~ voz = ~BD43986~ END
+LAF uv_destroca INT_VAR ref = 248653 STR_VAR marca = ~uma comerciante~ END
+LAF uv_destroca INT_VAR ref = 258645 STR_VAR marca = ~a chamada hero~ END
+LAF uv_destroca INT_VAR ref = 263722 STR_VAR marca = ~trai.*oeira~ END
+LAF uv_destroca INT_VAR ref = 267161 STR_VAR marca = ~vista~ END
+LAF uv_destroca INT_VAR ref = 267188 STR_VAR marca = ~uma filha~ END
+LAF uv_destroca INT_VAR ref = 270516 STR_VAR marca = ~distra.*da~ END
+// Safana fala de si mesma: "nao sou querida" vale para jogador e jogadora
+ACTION_GET_STRREF 230595 uv_ele
+ACTION_GET_STRREF_F 230595 uv_ela
+ACTION_IF (~%uv_ele%~ STRING_CONTAINS_REGEXP ~sou querida~) = 0 AND (~%uv_ela%~ STRING_CONTAINS_REGEXP ~sou querido~) = 0 BEGIN
+  STRING_SET_EVALUATE 230595 ~%uv_ele%~ ~%uv_ele%~
+END

@@ -1,0 +1,12 @@
+{
+ "CORPO VAZIO Q[HO]FR[12]  A1*": "arte original do BG1 (NostalgiaPack): o quadro já vem vazio nela (índice 65535), em direção que o par A1/A1E não usa",
+ "VAZIO WPS MH W2": "a direção leste do W2 é um ponto só em todo elmo e corpo do jogo (o quadro 39, reserva); quem desenha o leste é o W2E, e lá o elmo está inteiro",
+ "VAZIO WPS JC W2": "a direção leste do W2 é um ponto só em todo elmo e corpo do jogo (o quadro 39, reserva); quem desenha o leste é o W2E, e lá o elmo está inteiro",
+ "VAZIO WPS H2 W2": "a direção leste do W2 é um ponto só em todo elmo e corpo do jogo (o quadro 39, reserva); quem desenha o leste é o W2E, e lá o elmo está inteiro",
+ "FALTA WP* YW INV": "asas da WINGS01B: nenhuma criatura, loja, baú, feitiço ou roteiro da saga usa o item, e o desenho YW não existe nem nos jogos comprados",
+ "FALTA WP* ZW INV": "asas da WINGS01 e da BDERINYE: só em demônias (simdemon, da cena cutdn3b, e as erínias), marcadas para não cair; a figura do inventário nunca abre para elas",
+ "CURTO WP* V3 *": "item gigante (P122): é o porrete comum (CL) aumentado, e o CL de fábrica tem os mesmos quadros curtos e vazio nos mesmos movimentos",
+ "VAZIO WP* V3 *": "item gigante (P122): é o porrete comum (CL) aumentado, e o CL de fábrica tem os mesmos quadros curtos e vazio nos mesmos movimentos",
+ "CURTO WP* VB *": "item gigante (P122): é o martelo comum (WH) aumentado, e o WH de fábrica tem os mesmos quadros curtos e vazio nos mesmos movimentos",
+ "VAZIO WP* VB *": "item gigante (P122): é o martelo comum (WH) aumentado, e o WH de fábrica tem os mesmos quadros curtos e vazio nos mesmos movimentos"
+}

@@ -1,0 +1,31 @@
+"""P169: o julgamento dos trolls separa defeito do jogo de golpe que nao chegou, e reconhece a ficha com a 1a letra trocada pelo save. Sem jogo."""
+import provar_gatilhos_iwd as g
+
+
+def save(ficha, vida, vivo=True):
+    return {"atores": [{"ficha": ficha, "vida": vida, "vivo": vivo, "estado": 0}]}
+
+
+def test_troll_certo_cai_e_so_morre_no_fogo():
+    assert g.julgar("trolls", save("roll", 1), save("roll", 0, False), ["troll"]) == []
+
+
+def test_corte_que_mata_e_defeito():
+    assert "o corte matou" in g.julgar("trolls", save("roll", 0, False), save("roll", 0, False), ["troll"])[0]
+
+
+def test_vida_cheia_e_falta_de_prova_e_nao_defeito():
+    assert "SEM PROVA" in g.julgar("trolls", save("roll", 46), save("roll", 46), ["troll"])[0]
+
+
+def test_fogo_que_nao_mata_e_defeito():
+    assert "o fogo nao matou" in g.julgar("trolls", save("roll", 1), save("roll", 1), ["troll"])[0]
+
+
+def test_ficha_parecida_nao_conta():
+    assert "nao veio" in g.julgar("trolls", save("rollsno", 1), save("rollsno", 1), ["troll"])[0]
+
+
+def test_vaarglan_acusa_quem_sumiu():
+    s = {"atores": [{"nome": "VAARGLAN", "hostil": True, "vivo": True}]}
+    assert "9100_PSHAR" in g.julgar("vaarglan", s, s)[0]

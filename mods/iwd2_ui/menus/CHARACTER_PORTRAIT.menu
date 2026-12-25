@@ -1,0 +1,235 @@
+menu
+{
+	name 'CHARACTER_PORTRAIT'
+	align center center
+	modal
+	ignoreesc
+	onOpen
+	"
+			Infinity_PlaySound('GAM_03')
+			portraitTable = {}
+			selPortrait = 1
+			local primeiro = createCharScreen:GetCurrentPortrait():upper()
+			local sexo, atual = gender == 1 and 'M#' or 'F#', primeiro
+			if CurrentlyInGame() then
+				sexo = characters[currentID].gender == 15729749 and 'M#' or 'F#'
+				atual = characters[currentID].portrait
+			end
+			local p = primeiro
+			repeat
+				local dele = p:sub(1, 2)
+				if (dele ~= 'M#' and dele ~= 'F#') or dele == sexo then
+					table.insert(portraitTable, p)
+					if comparePortrait(p, atual) then selPortrait = #portraitTable end
+				end
+				createCharScreen:IncCurrentPortrait()
+				p = createCharScreen:GetCurrentPortrait():upper()
+			until p == primeiro
+			scrollPortrait = selPortrait - 1
+		"
+	onClose
+	"
+			Infinity_PlaySound('GAM_04')
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 223 28 578 37
+		text "LEVEL_UP_TITLE"
+		text style "title"
+		text align center center
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "ui2SemPagina()"
+		bitmap lua "ui2RetratoCg()"
+	}
+	label
+	{
+		area 323 78 678 659
+		mosaic UI2CGRET
+	}
+	label
+	{
+		area 333 82 461 28
+		text "APPEARANCE_TITLE"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	label
+	{
+		area 378 147 269 423
+		bitmap lua "portraitTable[selPortrait]"
+	}
+	button
+	{
+		area 333 330 35 59
+		bam UI2PORTA
+		sequence 0
+		action
+		"
+			selPortrait = selPortrait - 1
+			if selPortrait < 1 then
+				selPortrait = #portraitTable
+			end
+			scrollPortrait = nil
+		"
+	}
+	button
+	{
+		area 656 330 34 59
+		bam UI2PORTA
+		sequence 1
+		action
+		"
+			selPortrait = selPortrait + 1
+			if selPortrait > #portraitTable then
+				selPortrait = 1
+			end
+			scrollPortrait = nil
+		"
+	}
+	label
+	{
+		area 351 582 324 41
+		text lua "getPortrait(selPortrait) .. '   ' .. selPortrait .. '/' .. #portraitTable"
+		text style "normal"
+		text align center center
+		text point 11
+	}
+	list
+	{
+		column { width 100
+			label { area 2 2 57 90 bitmap lua "portraitTable[rowNumber]" }
+			label { enabled "selPortrait == rowNumber" area 66 0 176 94 text lua "getPortrait(rowNumber)" text style 'normal' text color S text align left center }
+			label { enabled "selPortrait ~= rowNumber" area 66 0 176 94 text lua "getPortrait(rowNumber)" text style 'normal' text color D text align left center }
+		}
+		area 729 196 266 417
+		rowheight 94
+		hidehighlight
+		table "portraitTable"
+		var selPortrait
+		scrollbar 'UI2ROLA'
+		scrollbar func "portraitScroll"
+	}
+	button
+	{
+		on 'left'
+		action
+		"
+			selPortrait = selPortrait - 1
+			if selPortrait < 1 then
+				selPortrait = #portraitTable
+			end
+			scrollPortrait = nil
+		"
+	}
+	button
+	{
+		on 'right'
+		action
+		"
+			selPortrait = selPortrait + 1
+			if selPortrait > #portraitTable then
+				selPortrait = 1
+			end
+			scrollPortrait = nil
+		"
+	}
+	button
+	{
+		on up
+		action
+		"
+			scrollPortrait = -1
+		"
+	}
+	button
+	{
+		on down
+		action
+		"
+			scrollPortrait = 1
+		"
+	}
+	button
+	{
+		on pageup
+		action
+		"
+			scrollPortrait = -4
+		"
+	}
+	button
+	{
+		on pagedown
+		action
+		"
+			scrollPortrait = 4
+		"
+	}
+	button
+	{
+		on return
+		action
+		"
+			setCurrentPortrait(selPortrait)
+			Infinity_PopMenu()
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "BACK_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+			createCharScreen:OnCancelButtonClick()
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			setCurrentPortrait(selPortrait)
+			Infinity_PopMenu()
+			createCharScreen:OnDoneButtonClick()
+		"
+	}
+}

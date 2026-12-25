@@ -1,0 +1,74 @@
+menu
+{
+	name 'SAVE_NEWSAVE'
+	align center center
+	modal
+	onOpen
+	"
+			if currentSave ~= 1 then
+				newSaveName = gameSaves.files[currentSave].slotName
+			else
+				newSaveName = ''
+				Infinity_FocusTextEdit('newSaveNameArea')
+			end
+		"
+	label
+	{
+		area 0 0 416 206
+		mosaic UI2SALVA
+	}
+	label
+	{
+		area 29 29 359 26
+		text "ENTER_SAVE_LABEL"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	edit
+	{
+		name "newSaveNameArea"
+		area 35 69 348 23
+		var newSaveName
+		text style "edit"
+		maxlines 1
+		action
+		"
+			if (key_pressed == 13) then
+				Infinity_FocusTextEdit('')
+				completeSave()
+				return -1
+			end
+			return 1
+		"
+	}
+	label
+	{
+		area 29 108 359 25
+		text lua "gameSaves.currentGameInfo.chapter .. ' ' .. gameSaves.currentGameInfo.time"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	button
+	{
+		area 191 146 199 31
+		bam UI2MED
+		sequence 2
+		text lua "getUiString(currentSave == 1 and 'SAVE_BUTTON' or 'OVERWRITE_BUTTON')"
+		text style "button"
+		text point 10
+		action "completeSave()"
+	}
+	button
+	{
+		area 27 146 130 31
+		bam UI2ABCLA
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		on escape
+		action "Infinity_PopMenu('SAVE_NEWSAVE')"
+	}
+}

@@ -1,0 +1,18 @@
+{
+ "icone que falta \\| SPCL9\\d\\d ": "poder de alto nivel: o motor usa o icone da habilidade (...B), que existe; o ...C do cabecalho falta desde o BG2:EE",
+ "nivel do texto diferente \\| SPWI92\\d ": "magia de alto nivel: o texto original diz 10, o circulo do arquivo e 9",
+ "nivel do texto diferente \\| SPRA30\\d ": "copia da magia de druida dada ao mestre das feras; o texto e o da magia original",
+ "tempo do texto diferente \\| SPWI510 ": "a escolha da escola e instantanea; a magia de cada escola leva o tempo do texto",
+ "tempo do texto diferente \\| SPPR650 ": "original: texto 6 e arquivo 5 tambem em ingles",
+ "tempo do texto diferente \\| SPPR409 ": "original: texto 9 e arquivo 1 tambem em ingles",
+ "cita o que falta \\| SPWI630 ": "tira das maos o que sobrou de outras magias; os nomes que faltam sao de jogos que nao trazem o item, e nao fazem nada",
+ "cita o que falta \\| (DW#SOLDI|SPIN186) ": "tira as frutas de outras versoes da magia; nome que falta nao faz nada",
+ "nivel do texto diferente \\| IDWI517 |tempo do texto diferente \\| IDWI517 ": "versao do Icewind Dale por dentro da SPWI517",
+ "raio do texto diferente \\| (SPWI228|SPWI815) ": "o projetil de abertura e menor do que a area da magia, que e feita por outro efeito",
+ "cita o que falta \\| (IWIN274|IWIN996|SPIN968) ": "poder interno que nenhuma magia, item ou criatura do jogo usa (conferido em 24/12/2026)",
+ "cita o que falta \\| \\S+ \\| efeito (215 -> (SPDISMA|ICAMOR)|112 -> GBERRY[2-7]|172 -> SPWI492|174 -> (DROWCHNG|MISC_18C|WERE_01)|177 -> GOLADA01|111 -> 00CWYUT2) ": "poder interno; o recurso nao existe em nenhum dos jogos originais comprados (BG1, BG2 e IWD1, medido em 24/12/2026): sobra de fabrica, o motor ignora",
+ "cita o que falta \\| (OHSMODE1|OHSMODE4|K#REST) \\| efeito 248 -> OHSTORY ": "modo historia (dificuldade minima): o BG2:EE original cita e tambem nao traz este arquivo, que so existe no IWD:EE (medido em 24/12/2026)",
+ "CDDETECT.*114 bytes|cortado.*CDDETECT": "vem assim do Baldur's Gate EE comprado: uma pele de lobo salva com a extensao errada; nenhum arquivo do jogo a chama (24/12/2026)",
+ "cita o que falta \\| UVW630 ": "o Escudo Antimagia tira da mao as armas criadas por magia; os nomes que faltam sao os do Icewind Dale, que na saga tem outro arquivo: tirar o que nao existe nao faz nada",
+ "a propria imunidade barra \\| DW#LICIM ": "do Stratagems: a imunidade do lich a um tipo de criatura; de fabrica no mod, nao mexemos"
+}

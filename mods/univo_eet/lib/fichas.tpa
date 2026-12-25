@@ -1,0 +1,4189 @@
+// GERADO por ferramentas/gerar_fichas.py: mudar la, nao aqui.
+ACTION_IF uv_parte = 650 BEGIN
+  COPY_EXISTING ~10reig.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~11deagle.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~11denham.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h05~ novo = ~blun05~ nome = ~WEAPON1~ END
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~xbow05~ novo = ~slng02~ nome = ~WEAPON2~ END
+    ADD_CRE_ITEM ~bull01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+    LPF uv_trocar INT_VAR lugar = 13 STR_VAR velho = ~bolt02~ novo = ~~ nome = ~QUIVER1~ END
+  BUT_ONLY
+  COPY_EXISTING ~11elytha.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~11maxiel.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~11ragnib.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~ax1h02~ novo = ~blun05~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~12nolan.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~20sabrin.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h20~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~41shamam.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~dart02~ novo = ~slng02~ nome = ~WEAPON1~ END
+    ADD_CRE_ITEM ~bull01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+  BUT_ONLY
+  COPY_EXISTING ~50ghoar.cre~ ~override~
+    ADD_CRE_ITEM ~arow01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+  BUT_ONLY
+  COPY_EXISTING ~50limha.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~53ginafd.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr314~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr314~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~53oswald.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~60initia.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~61alchem.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr314~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr314~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~62saabl1.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi907~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi907~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~62saralo.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr116~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr116~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr206~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr206~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr409~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr409~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr408~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr408~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr508~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr508~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr513~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr513~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr507~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr507~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr613~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr613~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr602~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr602~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr604~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr604~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr713~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr713~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~62skxvm.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~63kntxvm.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~63orricf.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi618~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi618~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi713~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi713~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi718~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi718~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi818~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi818~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi801~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi801~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi907~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi907~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi909~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi909~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi912~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi912~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~64orrich.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi618~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi618~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi713~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi713~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi718~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi718~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi818~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi818~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi801~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi801~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi907~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi907~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi909~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi909~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi912~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi912~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~64orrick.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi618~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi618~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi713~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi713~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi718~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi718~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi818~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi818~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi801~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi801~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi907~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi907~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi909~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi909~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi912~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi912~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~65htmst4.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~65rucol2.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~65rucol3.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~65rucol4.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~65rucol6.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~65rucol7.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~65skxvm.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~65skxvm2.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~66dharsh.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~67buvai.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi618~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi618~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi907~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi907~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi909~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi909~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~67skxvm.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~67toral.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr116~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr116~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr206~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr206~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr409~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr409~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr408~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr408~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr508~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr508~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr513~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr513~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr507~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr507~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr613~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr613~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr602~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr602~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr604~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr604~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr608~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr608~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr713~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr713~ #6 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr701~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr701~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~acolpois.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~amelm01.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck16~ novo = ~clck15~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~amsi.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~arnfgt04.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~helm01~ novo = ~~ nome = ~HELMET~ END
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~chan04~ novo = ~leat05~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld01~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~arntra06.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h01~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~arnwar02.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~helm01~ novo = ~~ nome = ~HELMET~ END
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~chan04~ novo = ~leat05~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld01~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~avaricem.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~helm01~ novo = ~~ nome = ~HELMET~ END
+  BUT_ONLY
+  COPY_EXISTING ~badson.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr116~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr116~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr206~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr206~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr314~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr314~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr409~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr409~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr508~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr508~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr613~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr613~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdahdrek.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdalyth.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdcrue51.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~blun36~ novo = ~staf02~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdcrus9d.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~blun36~ novo = ~staf02~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bddausto.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bddeneld.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~helm01~ novo = ~~ nome = ~HELMET~ END
+  BUT_ONLY
+  COPY_EXISTING ~bddodwd.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bddrowas.cre~ ~override~
+    ADD_CRE_ITEM ~bolt01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+  BUT_ONLY
+  COPY_EXISTING ~bdfenste.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdffgirl.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdffxxii.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdfistxx.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdgarrol.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdguar23.cre~ ~override~
+    ADD_CRE_ITEM ~arow01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+  BUT_ONLY
+  COPY_EXISTING ~bdhormo2.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdjayvis.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdkharmy.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdmadele.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdonoro.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdphilo.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdpolvi.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdrhayla.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld04~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdthug01.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdthug02.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdthug07.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~bdtutor.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdure3a.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdwtr61.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bdwtr90.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~belmin.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bharken.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr116~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr116~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr206~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr206~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr314~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr314~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr409~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr409~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr508~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr508~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr613~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr613~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bhoisig.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~bmthief.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~bmugg1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld01~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~bpbrenda.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~helm01~ novo = ~~ nome = ~HELMET~ END
+  BUT_ONLY
+  COPY_EXISTING ~bperdiem.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr116~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr116~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr206~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr206~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr314~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr314~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr409~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr409~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr508~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr508~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr613~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr613~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~c6elvenw.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~cdbethla.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr116~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr116~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr206~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr206~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr314~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr314~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr409~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr409~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr508~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr508~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr613~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr613~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~chgood04.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 8 STR_VAR velho = ~boot07~ novo = ~~ nome = ~BOOTS~ END
+  BUT_ONLY
+  COPY_EXISTING ~chgood05.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 8 STR_VAR velho = ~boot07~ novo = ~~ nome = ~BOOTS~ END
+  BUT_ONLY
+  COPY_EXISTING ~chsam02.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck15~ novo = ~clck17~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~clcoti01.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~cragmoon.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~crothf01.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~chan01~ novo = ~leat05~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~csthief1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~ctraitor.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h04~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~cuchol.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~hamm01~ novo = ~staf01~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~cult3.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~d2fue.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~deadb02.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~degard.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck16~ novo = ~clck17~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~delthy.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi104~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi104~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~denaini.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~digger_a.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sper01~ novo = ~staf01~ nome = ~WEAPON1~ END
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~digger_b.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sper01~ novo = ~staf01~ nome = ~WEAPON1~ END
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~divine.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~dmark1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~helm01~ novo = ~~ nome = ~HELMET~ END
+  BUT_ONLY
+  COPY_EXISTING ~dopfue.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~dradee.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck16~ novo = ~clck15~ nome = ~ARMOR~ END
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi907~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi907~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~dradee2.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck16~ novo = ~clck15~ nome = ~ARMOR~ END
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi907~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi907~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~dreself1.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~dsbody01.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~edion.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi618~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi618~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi713~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi713~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi907~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi907~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi909~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi909~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~egenia.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~excult1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~ax1h01~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~ffactor2.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck15~ novo = ~clck16~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~ffrecep.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~ffusher1.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~flam2.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h04~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~flamang.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h04~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~flyfgt02.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~helm01~ novo = ~~ nome = ~HELMET~ END
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~chan04~ novo = ~leat05~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld01~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~flyfgt04.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~sw1h04~ novo = ~staf01~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~forthe.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~gbard.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi104~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi104~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi219~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi219~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi316~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi316~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi307~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi307~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi426~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi426~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi411~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi411~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi508~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi508~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi506~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi506~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi607~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi607~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~gerhardt.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~blun02~ novo = ~staf01~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~ginafae.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~gorarc.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr314~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr314~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr409~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr409~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr508~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr508~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~hajanos.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi104~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi104~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~ishadmt1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~ishadth1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~jade1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~leat05~ novo = ~clck17~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~bow06~ novo = ~slng02~ nome = ~WEAPON1~ END
+    ADD_CRE_ITEM ~bull01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+    LPF uv_trocar INT_VAR lugar = 11 STR_VAR velho = ~sw1h07~ novo = ~staf01~ nome = ~WEAPON3~ END
+    LPF uv_trocar INT_VAR lugar = 13 STR_VAR velho = ~arow03~ novo = ~~ nome = ~QUIVER1~ END
+    LPF uv_trocar INT_VAR lugar = 14 STR_VAR velho = ~arow05~ novo = ~~ nome = ~QUIVER2~ END
+    LPF uv_trocar INT_VAR lugar = 15 STR_VAR velho = ~arow08~ novo = ~~ nome = ~QUIVER3~ END
+    LPF uv_trocar INT_VAR lugar = 16 STR_VAR velho = ~arow02~ novo = ~~ nome = ~QUIVER4~ END
+  BUT_ONLY
+  COPY_EXISTING ~jahei1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~leat05~ novo = ~clck17~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~bow06~ novo = ~slng02~ nome = ~WEAPON1~ END
+    ADD_CRE_ITEM ~bull01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+    LPF uv_trocar INT_VAR lugar = 11 STR_VAR velho = ~sw1h07~ novo = ~staf01~ nome = ~WEAPON3~ END
+    LPF uv_trocar INT_VAR lugar = 13 STR_VAR velho = ~arow03~ novo = ~~ nome = ~QUIVER1~ END
+    LPF uv_trocar INT_VAR lugar = 14 STR_VAR velho = ~arow05~ novo = ~~ nome = ~QUIVER2~ END
+    LPF uv_trocar INT_VAR lugar = 15 STR_VAR velho = ~arow08~ novo = ~~ nome = ~QUIVER3~ END
+    LPF uv_trocar INT_VAR lugar = 16 STR_VAR velho = ~arow02~ novo = ~~ nome = ~QUIVER4~ END
+  BUT_ONLY
+  COPY_EXISTING ~jarev1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~leat05~ novo = ~clck16~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~bow06~ novo = ~slng02~ nome = ~WEAPON1~ END
+    ADD_CRE_ITEM ~bull01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+    LPF uv_trocar INT_VAR lugar = 11 STR_VAR velho = ~sw1h07~ novo = ~staf01~ nome = ~WEAPON3~ END
+    LPF uv_trocar INT_VAR lugar = 13 STR_VAR velho = ~arow03~ novo = ~~ nome = ~QUIVER1~ END
+    LPF uv_trocar INT_VAR lugar = 14 STR_VAR velho = ~arow05~ novo = ~~ nome = ~QUIVER2~ END
+    LPF uv_trocar INT_VAR lugar = 15 STR_VAR velho = ~arow08~ novo = ~~ nome = ~QUIVER3~ END
+    LPF uv_trocar INT_VAR lugar = 16 STR_VAR velho = ~arow02~ novo = ~~ nome = ~QUIVER4~ END
+  BUT_ONLY
+  COPY_EXISTING ~jatermin.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck16~ novo = ~clck15~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~jayes.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~joia.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h04~ novo = ~staf01~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~jondal.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~kaysmg02.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw2h01~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~kendak.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr116~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr116~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr206~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr206~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr409~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr409~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr508~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr508~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr613~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr613~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~kolvar.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld01a~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~kprang01.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~lellyn.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~maevar.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~mookft01.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~helm01~ novo = ~~ nome = ~HELMET~ END
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~chan04~ novo = ~leat05~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld01~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~murdaugh.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi104~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi104~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi426~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi426~ #3 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~naliames.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~ohblngns.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~ohdhsen.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h01~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~ohdhsen2.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h01~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~ohdzara.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~ohnquaid.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~oisig.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~pardru.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~chan01~ novo = ~leat05~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~pbhunt01.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi104~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi104~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi316~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi316~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi426~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi426~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~pbhunt05.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld02~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~pirsal02.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~plfarm02.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h20~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~ppireni1.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi611~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi611~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi618~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi618~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi710~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi710~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi713~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi713~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi718~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi718~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi804~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi804~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi813~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi813~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi818~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi818~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi801~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi801~ #7 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi902~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi902~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi907~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi907~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi909~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi909~ #8 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi912~ #8 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi912~ #8 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~ppnalj.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi104~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi104~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~ppsuna.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~ppthf02.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~xbow01~ novo = ~bow05~ nome = ~WEAPON1~ END
+    ADD_CRE_ITEM ~arow01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+  BUT_ONLY
+  COPY_EXISTING ~pridem.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~ax1h01~ novo = ~blun04~ nome = ~WEAPON1~ END
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~pwauk2.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~repthf1.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~xbow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+    ADD_CRE_ITEM ~arow01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+  BUT_ONLY
+  COPY_EXISTING ~rethie01.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~rethug03.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h07~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~roger.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~rsjasper.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~ryan.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~sw1h20~ novo = ~blun04~ nome = ~WEAPON2~ END
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~salvanas.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~sevdru01.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~sevpat05.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld01~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~sincylia.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr111~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr111~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr109~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr109~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr116~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr116~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr208~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr208~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr214~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr214~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr206~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr206~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (2)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr308~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr308~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr316~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr316~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr314~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr314~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr403~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr403~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr406~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr406~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr409~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr409~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr503~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr503~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr508~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr508~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr607~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr607~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr603~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr603~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr613~ #5 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr613~ #5 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr711~ #6 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr711~ #6 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~smuggl.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~chan01~ novo = ~leat05~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h01~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~tanadv05.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~chan01~ novo = ~clck16~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld03~ novo = ~~ nome = ~SHIELD~ END
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~blun04~ novo = ~staf01~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~tanadv06.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~tanally1.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~tellan.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 11 STR_VAR velho = ~sw1h07~ novo = ~staf01~ nome = ~WEAPON3~ END
+  BUT_ONLY
+  COPY_EXISTING ~teltief3.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck16~ novo = ~clck17~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~temsup.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~thief2.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~travin.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~bow01~ novo = ~bow05~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~trevil01.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~sw1h04~ novo = ~blun04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~trfued05.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~~ novo = ~sw1h04~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~trskin02.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~trtavp05.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi107~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi107~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi209~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi209~ #1 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~uddrow14.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~dwhalb01~ novo = ~dwblun01~ nome = ~WEAPON1~ END
+  BUT_ONLY
+  COPY_EXISTING ~uddrow15.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 9 STR_VAR velho = ~dwxbow01~ novo = ~slng02~ nome = ~WEAPON1~ END
+    ADD_CRE_ITEM ~bull01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+    LPF uv_trocar INT_VAR lugar = 13 STR_VAR velho = ~dwbolt03~ novo = ~~ nome = ~QUIVER1~ END
+  BUT_ONLY
+  COPY_EXISTING ~udelf05.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~dart01~ novo = ~slng01~ nome = ~WEAPON2~ END
+    ADD_CRE_ITEM ~bull01~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1 QUIVER2 QUIVER3~
+  BUT_ONLY
+  COPY_EXISTING ~udsvir03.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 10 STR_VAR velho = ~hamm02~ novo = ~staf02~ nome = ~WEAPON2~ END
+  BUT_ONLY
+  COPY_EXISTING ~uhmer01.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~ulf.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~helm08~ novo = ~~ nome = ~HELMET~ END
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~chan01~ novo = ~leat05~ nome = ~ARMOR~ END
+    LPF uv_trocar INT_VAR lugar = 2 STR_VAR velho = ~shld01a~ novo = ~shld08~ nome = ~SHIELD~ END
+  BUT_ONLY
+  COPY_EXISTING ~vaarglan.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck16~ novo = ~clck17~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~vaarglnd.cre~ ~override~
+    LPF uv_trocar INT_VAR lugar = 1 STR_VAR velho = ~clck16~ novo = ~clck17~ nome = ~ARMOR~ END
+  BUT_ONLY
+  COPY_EXISTING ~valestis.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~walla.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr108~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr108~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr203~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr203~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr303~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr303~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr401~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr401~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr404~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr404~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr417~ #3 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr417~ #3 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr502~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr502~ #4 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr505~ #4 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr505~ #4 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~warsage.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~spwi110~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi110~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi114~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi114~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi112~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi112~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi113~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi113~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi120~ #0 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi120~ #0 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi212~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi212~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi206~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi206~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi208~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi208~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi211~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi211~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi201~ #1 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi201~ #1 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi326~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi326~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi304~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi304~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi311~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi311~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi305~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi305~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi310~ #2 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi310~ #2 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi408~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi408~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi405~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi405~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi410~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi410~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi401~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi401~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi406~ #3 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi406~ #3 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi511~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi511~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi519~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi519~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi503~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi503~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi515~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi515~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi513~ #4 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi513~ #4 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi609~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi609~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi602~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi602~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi613~ #5 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi613~ #5 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi701~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi701~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi708~ #6 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi708~ #6 ~wizard~ (1)
+      ADD_KNOWN_SPELL ~spwi808~ #7 ~wizard~
+      ADD_MEMORIZED_SPELL ~spwi808~ #7 ~wizard~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+  COPY_EXISTING ~wilmat.cre~ ~override~
+    LPF uv_sem_magia RET uv_vazia END
+    PATCH_IF uv_vazia BEGIN
+      ADD_KNOWN_SPELL ~sppr103~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr103~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr101~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr101~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr107~ #0 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr107~ #0 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr215~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr215~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr212~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr212~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr202~ #1 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr202~ #1 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr315~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr315~ #2 ~priest~ (1)
+      ADD_KNOWN_SPELL ~sppr317~ #2 ~priest~
+      ADD_MEMORIZED_SPELL ~sppr317~ #2 ~priest~ (1)
+      LPF uv_roteiro END
+    END
+  BUT_ONLY
+END ELSE BEGIN
+  ACTION_FOR_EACH uv_c IN ~10blanc~ ~11ghille~ ~12blanc~ ~12illigm~ ~12menon~ ~amelm01~ ~anomen6~ ~anomen8~ ~anomen9~ ~anothug~ ~arnwar07~ ~bdbf1~ ~bdbf2~ ~bdbfor11~ ~bdbsent1~ ~bdccsar1~ ~bdccsol1~ ~bdcru40~ ~bdcru51~ ~bdcruaf5~ ~bdcruc44~ ~bdcrue33~ ~bdcrue42~ ~bdcrue55~ ~bdcrur30~ ~bdcrus23~ ~bdcrus32~ ~bdcrus35~ ~bdcrus36~ ~bdcrus39~ ~bdcrus50~ ~bdcrus52~ ~bdcrus82~ ~bdcrus94~ ~bdcrusx2~ ~bdcrux34~ ~bdcrux41~ ~bddcler3~ ~bddreon2~ ~bdguar22~ ~bdguar24~ ~bdguar5a~ ~bdheldmo~ ~bdleosis~ ~bdmerccr~ ~bdphilo~ ~bdtherli~ ~bdturm04~ ~bdwave51~ ~bdwave52~ ~dw#c51~ ~keldor8~ ~korgan11~ ~korgan12~ ~korgan9~ ~loutcapt~ ~mgass03~ ~ohb2korg~ ~ohdtree2~ ~ohnavrum~ ~ohnmmer1~ ~ohrdwrf3~ ~ohrshg02~ ~slguard1~ ~sphurg~ ~spjeag~ ~tanadv03~ ~trfued02~ ~trfued07~ ~trlgrd01~ ~uddrow33~ ~vakfgt01~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~ LPF uv_forma STR_VAR velho = ~helm01~ novo = ~bdhelmj3~ END BUT_ONLY
+  END
+  ACTION_FOR_EACH uv_c IN ~12mess~ ~alexan~ ~bdanji~ ~bdasha04~ ~bdbfort2~ ~bdccoff2~ ~bdccrec3~ ~bdcru105~ ~bdcru121~ ~bdcru42~ ~bdcru52~ ~bdcru54~ ~bdcruc48~ ~bdcrue31~ ~bdcrue44~ ~bdcruml1~ ~bdcruml6~ ~bdcruml9~ ~bdcrur27~ ~bdcrus11~ ~bdcrus22~ ~bdcrus24~ ~bdcrus33~ ~bdcrus46~ ~bdcrus49~ ~bdcrus84~ ~bdcrus85~ ~bdcrus93~ ~bdcrux30~ ~bdcrux32~ ~bdcruz02~ ~bddssen2~ ~bddssen3~ ~bdforcw5~ ~bdguar2x~ ~bdivann~ ~bdkorme9~ ~bdlieutc~ ~bdlluis~ ~bdsallo2~ ~bdshis03~ ~bdtherl2~ ~bdwave31~ ~bdwave34~ ~bdwave35~ ~bdwave36~ ~bdwave50~ ~bdwave54~ ~beast~ ~berinvar~ ~bpcarlos~ ~camitis~ ~corpse1~ ~dabron~ ~firban03~ ~fleezum~ ~fleezum2~ ~gorgua02~ ~hlrevan~ ~jarev2~ ~jenkal~ ~korgan15~ ~korgan8~ ~korgoo01~ ~korgoo02~ ~korshag~ ~kpsold01~ ~kpsold02~ ~kpsold04~ ~kpsold09~ ~lamalh~ ~mgass02~ ~ohb2dorn~ ~ohbgc01~ ~ohbthr01~ ~ohdcru02~ ~ohdppal~ ~ohrlemp~ ~ohrovidi~ ~ohrsbg~ ~ohrsgma1~ ~rigen01~ ~sendai_~ ~senorc01~ ~slaver1~ ~tantug01~ ~teynga~ ~trfued03~ ~trfued06~ ~trple01~ ~uddrow32~ ~yssold04~ ~yssold15~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~ LPF uv_forma STR_VAR velho = ~helm01~ novo = ~helm08~ END BUT_ONLY
+  END
+  ACTION_FOR_EACH uv_c IN ~12isher~ ~12olap~ ~anomen12~ ~anomen7~ ~bdasha06~ ~bdbf5~ ~bdbfort3~ ~bdbfort4~ ~bdbfort9~ ~bdbguard~ ~bdbridge~ ~bdccoff1~ ~bdccsol3~ ~bdchal06~ ~bdcru106~ ~bdcru43~ ~bdcrubb2~ ~bdcrue41~ ~bdcrue46~ ~bdcrue53~ ~bdcruml2~ ~bdcruml3~ ~bdcruml5~ ~bdcrumla~ ~bdcrur28~ ~bdcrur34~ ~bdcrur40~ ~bdcrus29~ ~bdcrus34~ ~bdcrus48~ ~bdcrus51~ ~bdcrus81~ ~bdcruz01~ ~bdcruz03~ ~bdcrval~ ~bdforcw2~ ~bdforcw6~ ~bdguar21~ ~bdinsa02~ ~bdkjarva~ ~bdkorme8~ ~bdlieutg~ ~bdmapgua~ ~bdpedro~ ~bdroark~ ~bdtharan~ ~bdturm01~ ~bdwave32~ ~bdwave33~ ~bhelm~ ~bpapple~ ~bpcarlo2~ ~bpthbarb~ ~carsto~ ~cohrvale~ ~cult1~ ~drakar~ ~flozem2~ ~gordeck1~ ~hafiz~ ~jacil~ ~jatermin~ ~kaypal03~ ~keldor14~ ~kendak~ ~kpgate01~ ~kpgate02~ ~kpsold05~ ~loutm01~ ~molkar~ ~nerilsa~ ~obshal04~ ~ohbbclt2~ ~ohbgua10~ ~ohblngg1~ ~ohbthkni~ ~ohddef02~ ~ohdhamms~ ~ohdtread~ ~ohrdwrf2~ ~ohrshg01~ ~pirpir07~ ~pthral07~ ~repthf2~ ~repthf3~ ~tanadv04~ ~tantug03~ ~termer01~ ~wilf~ ~wsmith01~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~ LPF uv_forma STR_VAR velho = ~helm01~ novo = ~helm12~ END BUT_ONLY
+  END
+  ACTION_FOR_EACH uv_c IN ~10brogan~ ~50hghost~ ~aesold~ ~bdasery~ ~bdbfort8~ ~bdchal03~ ~bdcru49~ ~bdcruc45~ ~bdcrucm7~ ~bdcrue32~ ~bdcrue34~ ~bdcrue43~ ~bdcrue52~ ~bdcrue54~ ~bdcruml8~ ~bdcrus47~ ~bdcrus54~ ~bdcrus80~ ~bdcrus90~ ~bdcrusf5~ ~bdcrux40~ ~bdcrzake~ ~bddsarc2~ ~bddsarch~ ~bddssen1~ ~bdforcw4~ ~bdfrair~ ~bdguar23~ ~bdguar5b~ ~bdkorde9~ ~bdleopas~ ~bdlieuta~ ~bdmunsc2~ ~bdnan~ ~bdwave47~ ~bodfgt03~ ~bpgorch~ ~bpregina~ ~cultt1~ ~dgfig01~ ~gphil03~ ~hlkoshi~ ~jade2~ ~keldor12~ ~keldor9~ ~kpsold08~ ~obshal02~ ~obssol03~ ~ohb1keld~ ~ohbgla02~ ~ohbgua11~ ~ohbgua12~ ~ohbleoka~ ~ohdham03~ ~ohnthkn1~ ~ohramb~ ~ohrsdg2~ ~ohrsgma2~ ~peter~ ~plmetg01~ ~presfig~ ~pthral09~ ~rsdinitf~ ~senorc03~ ~slaver4~ ~slguard2~ ~tanadv01~ ~vicg3~ ~yssold13~ ~zal~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~ LPF uv_forma STR_VAR velho = ~helm01~ novo = ~helm15~ END BUT_ONLY
+  END
+  ACTION_FOR_EACH uv_c IN ~copamb02~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~ LPF uv_forma STR_VAR velho = ~helm22~ novo = ~bdhelmj3~ END BUT_ONLY
+  END
+  ACTION_FOR_EACH uv_c IN ~ohdppe01~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~ LPF uv_forma STR_VAR velho = ~helm22~ novo = ~helm08~ END BUT_ONLY
+  END
+  ACTION_FOR_EACH uv_c IN ~ccguard1~ ~guard1~ ~ohblittl~ ~ohdtree1~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~ LPF uv_forma STR_VAR velho = ~helm22~ novo = ~helm12~ END BUT_ONLY
+  END
+  ACTION_FOR_EACH uv_c IN ~copamb05~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~ LPF uv_forma STR_VAR velho = ~helm22~ novo = ~helm15~ END BUT_ONLY
+  END
+END

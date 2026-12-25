@@ -1,0 +1,261 @@
+// P34: um familiar para cada pessoa da equipe que lanca Encontrar Familiar. O do protagonista fica como o EET fez (K#FAMSUM); os outros usam o nosso caminho:
+//   vaga 1..8 (UVFOCn = 1 ocupada); a criatura se chama uvfam<n>; quem lancou guarda em LOCALS a vaga (UVFAM) e a vida que ganhou (UVFAMPV).
+//   forma 1..24 = os oito familiares (pela tendencia) em tres idades: ate o capitulo 12 (BG1), 13 a 19 (BG2) e depois (Trono de Bhaal), como no EET.
+//   criatura e item uvf<forma><vaga>, conversa uvfd<forma>. O item da mochila liga a global uvfam<n> e o script de mundo traz o familiar para perto do dono.
+//   morte: o script de mundo cobra do dono o mesmo que o original (1 de Constituicao, a vida extra e o dano), quando ele estiver na equipe.
+ACTION_DEFINE_ARRAY uv_fam BEGIN FAMPSD_ FAMFAIR_ FAMFER_ FAMRAB_ FAMCAT_ FAMIMP_ FAMDUST_ FAMQUAS_ FAMPSD FAMFAIR FAMFER FAMRAB FAMCAT FAMIMP FAMDUST FAMQUAS FAMPSD25 FAMFAI25 FAMFER25 FAMRAB25 FAMCAT25 FAMIMP25 FAMDUS25 FAMQUA25 END
+ACTION_DEFINE_ARRAY uv_tend BEGIN ~~ CHAOTIC_GOOD LAWFUL_NEUTRAL NEUTRAL CHAOTIC_NEUTRAL LAWFUL_EVIL NEUTRAL_EVIL CHAOTIC_EVIL END
+ACTION_DEFINE_ARRAY uv_pvs BEGIN 4 6 9 12 24 END
+ACTION_DEFINE_ARRAY uv_danos BEGIN 6 9 12 18 36 END
+OUTER_SET uv_vagas = 8
+
+OUTER_SPRINT uv_invoca ~~
+OUTER_SPRINT uv_tira ~~
+OUTER_FOR (uv_i = 0; uv_i < 24; ++uv_i) BEGIN
+  OUTER_SPRINT uv_base $uv_fam(~%uv_i%~)
+  OUTER_SET uv_num = uv_i + 1
+  ACTION_IF uv_num < 10 BEGIN OUTER_SPRINT uv_f ~0%uv_num%~ END ELSE BEGIN OUTER_SPRINT uv_f ~%uv_num%~ END
+  OUTER_SET uv_idade = uv_i / 8
+  OUTER_SET uv_k = uv_i - 8 * uv_idade
+  OUTER_SET uv_pv = uv_idade = 2 ? 24 : (uv_k = 5 ? (uv_idade = 0 ? 4 : 9) : (uv_idade = 0 ? 6 : 12))
+  ACTION_MATCH ~%uv_idade%~ WITH
+    ~0~ BEGIN OUTER_SPRINT uv_cap ~GlobalLT("Chapter","GLOBAL",13)~ END
+    ~1~ BEGIN OUTER_SPRINT uv_cap ~GlobalGT("Chapter","GLOBAL",12) GlobalLT("Chapter","GLOBAL",20)~ END
+    DEFAULT OUTER_SPRINT uv_cap ~GlobalGT("Chapter","GLOBAL",19)~
+  END
+  ACTION_IF uv_k = 0 BEGIN
+    OUTER_SPRINT uv_quem ~OR(2) Alignment(LastSummonerOf(Myself),LAWFUL_GOOD) Alignment(LastSummonerOf(Myself),NEUTRAL_GOOD)~
+  END ELSE BEGIN
+    OUTER_SPRINT uv_t $uv_tend(~%uv_k%~)
+    OUTER_SPRINT uv_quem ~Alignment(LastSummonerOf(Myself),%uv_t%)~
+  END
+
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_base%.cre~ OR NOT FILE_EXISTS_IN_GAME ~%uv_base%.itm~ BEGIN FAIL ~falta %uv_base%~ END
+  COPY_EXISTING - ~%uv_base%.cre~ ~override~
+    READ_ASCII 0x2cc uv_conversa
+  // qualquer um da equipe conversa; quem fala e quem o guarda na mochila
+  COPY_EXISTING ~%uv_conversa%.dlg~ ~override/uvfd%uv_f%.dlg~
+    DECOMPILE_AND_PATCH BEGIN
+      REPLACE_TEXTUALLY EXACT_MATCH ~!InPartySlot(LastTalkedToBy,0)~ ~False()~
+      REPLACE_TEXTUALLY EXACT_MATCH ~InPartySlot(LastTalkedToBy,0)~ ~True()~
+      SPRINT uv_saidas ~~
+      FOR (uv_n = 1; uv_n <= uv_vagas; ++uv_n) BEGIN
+        SPRINT uv_saidas ~~~~~%uv_saidas%
+  IF ~Name("uvfam%uv_n%",Myself)~ THEN DO ~GivePartyAllEquipment() GiveItemCreate("uvf%uv_f%%uv_n%",LastTalkedToBy,0,0,0) DestroySelf()~ EXIT~~~~~
+      END
+      COUNT_REGEXP_INSTANCES ~~~~~IF ~~ THEN DO ~[^~]*GiveItemCreate("[^~]*~ EXIT~~~~~ uv_vezes
+      PATCH_IF uv_vezes = 0 BEGIN PATCH_FAIL ~%uv_conversa%: sem a mochila~ END
+      REPLACE_TEXTUALLY ~~~~~IF ~~ THEN DO ~[^~]*GiveItemCreate("[^~]*~ EXIT~~~~~ ~~~~~%uv_saidas%~~~~~
+      REPLACE_TEXTUALLY EXACT_MATCH ~Player1~ ~LastTalkedToBy~
+    END
+    // o WeiDU recompila com o nome antigo e cada resposta pularia para a conversa do protagonista: troca o destino das transicoes
+    READ_LONG 0x10 uv_nt
+    READ_LONG 0x14 uv_ot
+    FOR (uv_x = 0; uv_x < uv_nt; ++uv_x) BEGIN
+      READ_ASCII (uv_ot + 0x20 * uv_x + 0x14) uv_destino
+      PATCH_IF (~%uv_destino%~ STR_EQ ~%uv_conversa%~) BEGIN
+        WRITE_LONG (uv_ot + 0x20 * uv_x + 0x14) 0
+        WRITE_LONG (uv_ot + 0x20 * uv_x + 0x18) 0
+        WRITE_ASCIIE (uv_ot + 0x20 * uv_x + 0x14) ~uvfd%uv_f%~
+      END
+    END
+
+  OUTER_FOR (uv_n = 1; uv_n <= uv_vagas; ++uv_n) BEGIN
+    COPY_EXISTING ~%uv_base%.cre~ ~override/uvf%uv_f%%uv_n%.cre~
+      WRITE_ASCIIE 0x280 ~uvfam%uv_n%~ #32
+      WRITE_ASCIIE 0x2cc ~uvfd%uv_f%~ #8
+      LPF DELETE_EFFECT INT_VAR match_opcode = 232 STR_VAR match_resource = ~K#FAMKIL~ END
+    COPY_EXISTING ~%uv_base%.itm~ ~override/uvf%uv_f%%uv_n%.itm~
+      LPF ALTER_EFFECT INT_VAR match_opcode = 265 STR_VAR resource = EVAL ~uvfam%uv_n%~ END
+    OUTER_SPRINT uv_invoca ~%uv_invoca%
+IF
+  Global("K#FAMPRO","GLOBAL",1)
+  Global("UVVAGA","LOCALS",%uv_n%)
+  %uv_cap%
+  %uv_quem%
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("UVFOC%uv_n%","GLOBAL",1)
+    ActionOverride(LastSummonerOf(Myself),SetGlobal("UVFAM","LOCALS",%uv_n%))
+    ActionOverride(LastSummonerOf(Myself),SetGlobal("UVFAMPV","LOCALS",%uv_pv%))
+    ChangeStat(LastSummonerOf(Myself),MAXHITPOINTS,%uv_pv%,ADD)
+    ActionOverride(LastSummonerOf(Myself),ApplySpellRES("K#CURE%uv_pv%",Myself))
+    SetGlobal("SPRITE_IS_DEADuvfam%uv_n%","GLOBAL",0)
+    SetGlobal("uvfam%uv_n%","GLOBAL",0)
+    CreateCreatureObject("uvf%uv_f%%uv_n%",Myself,0,0,0)
+    CreateVisualEffectObject("spanisum","uvfam%uv_n%")
+    ActionOverride("uvfam%uv_n%",SetNumTimesTalkedTo(0))
+    ActionOverride("uvfam%uv_n%",MakeGlobalOverride())
+    ActionOverride("uvfam%uv_n%",ChangeEnemyAlly(Myself,FAMILIAR))
+    ActionOverride("uvfam%uv_n%",AddFamiliar())
+    SetInterrupt(TRUE)
+    DestroySelf()
+END
+~
+  END
+END
+
+// a criatura invisivel do EET: os nossos blocos vem antes da recusa "so o protagonista", e so valem quando quem lancou nao e ele
+OUTER_SPRINT uv_topo ~
+IF
+  NextTriggerObject(Player1)
+  Summoned(Myself)
+THEN
+  RESPONSE #100
+    SetGlobal("K#FAMPRO","GLOBAL",0)
+END
+
+IF
+  Global("K#FAMPRO","GLOBAL",1)
+  NextTriggerObject(LastSummonerOf(Myself))
+  GlobalGT("UVFAM","LOCALS",0)
+THEN
+  RESPONSE #100
+    DisplayStringNoName(Myself,8537)
+    DestroySelf()
+END
+~
+OUTER_FOR (uv_n = 1; uv_n <= uv_vagas; ++uv_n) BEGIN
+  OUTER_SPRINT uv_topo ~%uv_topo%
+IF
+  Global("TUTFAM01","GLOBAL",1)
+  Global("K#FAMPRO","GLOBAL",1)
+  Global("UVVAGA","LOCALS",0)
+  Global("UVFOC%uv_n%","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("UVVAGA","LOCALS",%uv_n%)
+END
+~
+END
+OUTER_SPRINT uv_topo ~%uv_topo%%uv_invoca%~
+
+// K#FAMREM: o EET o lanca em cada um ao trocar de jogo, para o familiar ser chamado de novo na idade certa
+OUTER_SPRINT uv_itens ~~
+OUTER_FOR (uv_n = 1; uv_n <= uv_vagas; ++uv_n) BEGIN
+  OUTER_SPRINT uv_itens ~~
+  OUTER_FOR (uv_num = 1; uv_num <= 24; ++uv_num) BEGIN
+    ACTION_IF uv_num < 10 BEGIN OUTER_SPRINT uv_f ~0%uv_num%~ END ELSE BEGIN OUTER_SPRINT uv_f ~%uv_num%~ END
+    OUTER_SPRINT uv_itens ~%uv_itens%    ActionOverride(LastSummonerOf(Myself),DestroyItem("uvf%uv_f%%uv_n%"))
+~
+  END
+  ACTION_PHP_EACH uv_pvs AS uv_x => uv_pv BEGIN
+    OUTER_SPRINT uv_tira ~%uv_tira%
+IF
+  NextTriggerObject(LastSummonerOf(Myself))
+  Global("UVFAM","LOCALS",%uv_n%)
+  NextTriggerObject(LastSummonerOf(Myself))
+  Global("UVFAMPV","LOCALS",%uv_pv%)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    ActionOverride(LastSummonerOf(Myself),SetGlobal("UVFAM","LOCALS",0))
+    ActionOverride(LastSummonerOf(Myself),SetGlobal("UVFAMPV","LOCALS",0))
+    ChangeStat(LastSummonerOf(Myself),MAXHITPOINTS,-%uv_pv%,ADD)
+%uv_itens%    ActionOverride("uvfam%uv_n%",DropInventory())
+    ActionOverride("uvfam%uv_n%",DestroySelf())
+    ActionOverride("uvfam%uv_n%",RemoveFamiliar())
+    SetGlobal("uvfam%uv_n%","GLOBAL",0)
+    SetGlobal("UVFOC%uv_n%","GLOBAL",0)
+    SetInterrupt(TRUE)
+    DestroySelf()
+END
+~
+  END
+END
+
+// o script de mundo: cobranca da morte, e a volta da mochila
+OUTER_SPRINT uv_mundial ~~
+OUTER_FOR (uv_p = 1; uv_p <= 6; ++uv_p) BEGIN
+  ACTION_PHP_EACH uv_pvs AS uv_x => uv_pv BEGIN
+    OUTER_SET uv_dano = $uv_danos(~%uv_x%~)
+    OUTER_SPRINT uv_mundial ~%uv_mundial%
+IF
+  Global("UVFCOBRA","GLOBAL",%uv_p%)
+  NextTriggerObject(Player%uv_p%)
+  Global("UVFAMPV","LOCALS",%uv_pv%)
+THEN
+  RESPONSE #100
+    SetGlobal("UVFCOBRA","GLOBAL",0)
+    ActionOverride(Player%uv_p%,SetGlobal("UVFAM","LOCALS",0))
+    ActionOverride(Player%uv_p%,SetGlobal("UVFAMPV","LOCALS",0))
+    ActionOverride(Player%uv_p%,DisplayString(Myself,21004))
+    ActionOverride(Player%uv_p%,DisplayString(Myself,8536))
+    ChangeStat(Player%uv_p%,CON,-1,ADD)
+    ChangeStat(Player%uv_p%,MAXHITPOINTS,-%uv_pv%,ADD)
+    ApplyDamage(Player%uv_p%,%uv_dano%,MAGIC)
+    Continue()
+END
+~
+  END
+END
+OUTER_FOR (uv_n = 1; uv_n <= uv_vagas; ++uv_n) BEGIN
+  OUTER_FOR (uv_p = 1; uv_p <= 6; ++uv_p) BEGIN
+    OUTER_SPRINT uv_mundial ~%uv_mundial%
+IF
+  Global("UVFOC%uv_n%","GLOBAL",1)
+  Global("UVFCOBRA","GLOBAL",0)
+  Dead("uvfam%uv_n%")
+  NextTriggerObject(Player%uv_p%)
+  Global("UVFAM","LOCALS",%uv_n%)
+THEN
+  RESPONSE #100
+    SetGlobal("UVFOC%uv_n%","GLOBAL",0)
+    SetGlobal("SPRITE_IS_DEADuvfam%uv_n%","GLOBAL",0)
+    ActionOverride("uvfam%uv_n%",RemoveFamiliar())
+    SetGlobal("UVFCOBRA","GLOBAL",%uv_p%)
+    Continue()
+END
+
+IF
+  Global("uvfam%uv_n%","GLOBAL",1)
+  NextTriggerObject(Player%uv_p%)
+  Global("UVFAM","LOCALS",%uv_n%)
+THEN
+  RESPONSE #100
+    SetGlobal("uvfam%uv_n%","GLOBAL",0)
+    MoveGlobalObject("uvfam%uv_n%",Player%uv_p%)
+END
+~
+  END
+  // (o bloco do dono nao tem Continue: com ele este aqui valeria na mesma passada) o dono nao esta na equipe: aparece ao lado do protagonista
+  OUTER_SPRINT uv_mundial ~%uv_mundial%
+IF
+  Global("uvfam%uv_n%","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("uvfam%uv_n%","GLOBAL",0)
+    MoveGlobalObject("uvfam%uv_n%",Player1)
+    Continue()
+END
+~
+END
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_bafs BEGIN ~uvfsum~ => ~topo~ ~uvfrem~ => ~tira~ ~uvfmun~ => ~mundial~ END
+ACTION_PHP_EACH uv_bafs AS uv_arq => uv_var BEGIN
+  OUTER_SPRINT uv_texto $uv(~%uv_var%~)
+<<<<<<<< .../uvfam.baf
+// gerado pelo univo_eet 770
+>>>>>>>>
+  COPY ~.../uvfam.baf~ ~override/%uv_arq%.baf~
+    INSERT_BYTES SOURCE_SIZE (STRING_LENGTH ~%uv_texto%~)
+    WRITE_ASCIIE SOURCE_SIZE ~%uv_texto%~
+END
+EXTEND_TOP ~K#FAMSUM.bcs~ ~override/uvfsum.baf~
+EXTEND_TOP ~K#FAMREM.bcs~ ~override/uvfrem.baf~
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_mundo BEGIN ~baldur~ => 1 ~baldur25~ => 1 ~bdbaldur~ => 1 END
+COPY_EXISTING - ~campaign.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 1; l < linhas; ++l) BEGIN // a linha 0 e o cabecalho
+    READ_2DA_ENTRY l 1 colunas mundo
+    TO_LOWER mundo
+    SET $uv_mundo(~%mundo%~) = 1
+  END
+ACTION_PHP_EACH uv_mundo AS mundo => x BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%mundo%.bcs~ BEGIN
+    EXTEND_TOP ~%mundo%.bcs~ ~override/uvfmun.baf~
+  END
+END

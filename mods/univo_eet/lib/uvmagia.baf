@@ -1,0 +1,283 @@
+IF
+  HPPercentLT(Myself,60)
+  HaveSpellRES("sppr607")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("sppr607",Myself)
+END
+
+IF
+  HPPercentLT(Myself,60)
+  HaveSpellRES("sppr502")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("sppr502",Myself)
+END
+
+IF
+  HPPercentLT(Myself,60)
+  HaveSpellRES("sppr401")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("sppr401",Myself)
+END
+
+IF
+  HPPercentLT(Myself,60)
+  HaveSpellRES("sppr315")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("sppr315",Myself)
+END
+
+IF
+  HPPercentLT(Myself,60)
+  HaveSpellRES("sppr215")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("sppr215",Myself)
+END
+
+IF
+  HPPercentLT(Myself,60)
+  HaveSpellRES("sppr103")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("sppr103",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_spwi408","LOCALS")
+  HaveSpellRES("spwi408")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_spwi408","LOCALS",60)
+    SpellRES("spwi408",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_spwi212","LOCALS")
+  HaveSpellRES("spwi212")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_spwi212","LOCALS",60)
+    SpellRES("spwi212",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_spwi114","LOCALS")
+  HaveSpellRES("spwi114")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_spwi114","LOCALS",60)
+    SpellRES("spwi114",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_spwi511","LOCALS")
+  HaveSpellRES("spwi511")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_spwi511","LOCALS",60)
+    SpellRES("spwi511",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_spwi120","LOCALS")
+  HaveSpellRES("spwi120")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_spwi120","LOCALS",60)
+    SpellRES("spwi120",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_sppr603","LOCALS")
+  HaveSpellRES("sppr603")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_sppr603","LOCALS",60)
+    SpellRES("sppr603",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_sppr406","LOCALS")
+  HaveSpellRES("sppr406")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_sppr406","LOCALS",60)
+    SpellRES("sppr406",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_sppr202","LOCALS")
+  HaveSpellRES("sppr202")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_sppr202","LOCALS",60)
+    SpellRES("sppr202",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_sppr111","LOCALS")
+  HaveSpellRES("sppr111")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_sppr111","LOCALS",60)
+    SpellRES("sppr111",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  !GlobalTimerNotExpired("uv_sppr101","LOCALS")
+  HaveSpellRES("sppr101")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SetGlobalTimer("uv_sppr101","LOCALS",60)
+    SpellRES("sppr101",Myself)
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  HaveSpellRES("spwi713")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("spwi713",NearestEnemyOf(Myself))
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  HaveSpellRES("spwi211")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("spwi211",NearestEnemyOf(Myself))
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  HaveSpellRES("spwi112")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("spwi112",NearestEnemyOf(Myself))
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  HaveSpellRES("sppr503")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("sppr503",NearestEnemyOf(Myself))
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  HaveSpellRES("sppr208")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("sppr208",NearestEnemyOf(Myself))
+END
+
+IF
+  See(NearestEnemyOf(Myself))
+  HaveSpellRES("sppr116")
+  !StateCheck(Myself,STATE_SILENCED)
+  ActionListEmpty()
+  !GlobalTimerNotExpired("uv_magia","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("uv_magia","LOCALS",6)
+    SpellRES("sppr116",NearestEnemyOf(Myself))
+END

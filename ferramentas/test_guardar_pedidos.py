@@ -1,0 +1,36 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import guardar_pedidos as g
+
+
+class Teste(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.d, self.l = Path(t.name) / "copia", Path(t.name) / "l.json"
+
+    def poe(self, *ids):
+        self.l.write_text(json.dumps({"itens": [{"id": i} for i in ids]}))
+
+    def test_guarda_cada_versao_e_nao_repete(self):
+        self.poe("P1")
+        a = g.guardar_lista(self.l, self.d, "1")
+        self.assertEqual(g.guardar_lista(self.l, self.d, "2"), a)
+        self.poe("P1", "P2")
+        g.guardar_lista(self.l, self.d, "3")
+        self.assertEqual(len(g.copias(self.d)), 2)
+
+    def test_pedido_que_sumiu_e_recusado_e_a_copia_boa_fica(self):
+        self.poe("P1", "P2")
+        a = g.guardar_lista(self.l, self.d, "1")
+        self.poe("P1")
+        with self.assertRaises(ValueError):
+            g.guardar_lista(self.l, self.d, "2")
+        self.assertEqual(g.ids(a.read_text()), {"P1", "P2"})
+
+
+if __name__ == "__main__":
+    unittest.main()

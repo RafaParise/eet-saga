@@ -1,0 +1,119 @@
+// cancoes_kits.tpa - P94: as seis canções do Icewind Dale também para Espadachim, Bufão e Escaldo (o IWDification 50 só as deu ao bardo sem kit).
+// Decisão do Rafael (24/12/2026): habilidade de classe de todo jogo entra, sempre somando. Os mesmos níveis do bardo comum; toca-se uma por vez, e um poder a mais devolve a canção própria.
+// Depois do IWDification. Confere: conferir_cancoes.py JOGO sai 0. Em jogo: provar_cancoes.py COPIA DESTINO.
+
+ACTION_FOR_EACH uv_n IN 1 2 3 BEGIN
+  ACTION_MATCH uv_n WITH
+    1 BEGIN OUTER_SPRINT uv_kit ~blade~  OUTER_SPRINT uv_tab ~clabba02~ OUTER_SPRINT uv_spl ~uvbare~ OUTER_SPRINT uv_som ~FJBLADEB~ OUTER_SET uv_nome = 930 OUTER_SET uv_desc = 933 END
+    2 BEGIN OUTER_SPRINT uv_kit ~jester~ OUTER_SPRINT uv_tab ~clabba03~ OUTER_SPRINT uv_spl ~uvbarb~ OUTER_SPRINT uv_som ~SPCL751A~ OUTER_SET uv_nome = 931 OUTER_SET uv_desc = 934 END
+    DEFAULT       OUTER_SPRINT uv_kit ~skald~  OUTER_SPRINT uv_tab ~clabba04~ OUTER_SPRINT uv_spl ~uvbars~ OUTER_SPRINT uv_som ~SPCL542A~ OUTER_SET uv_nome = 932 OUTER_SET uv_desc = 935
+  END
+
+  // o ícone da canção comum com os canais de cor trocados: um tom para cada kit, tirado do próprio jogo
+  ACTION_FOR_EACH uv_l IN ~~ ~b~ BEGIN
+    COPY_EXISTING ~bard1%uv_l%.bam~ ~override/%uv_spl%%uv_l%.bam~
+      READ_ASCII 0 uv_v (4)
+      READ_LONG 0x10 uv_p
+      FOR (uv_i = 1; uv_i < 256 AND ~%uv_v%~ STR_EQ ~BAM ~; ++uv_i) BEGIN  // comprimido (BAMC), fica com a cor da canção comum
+        READ_BYTE uv_p + 4 * uv_i uv_b
+        READ_BYTE uv_p + 4 * uv_i + 1 uv_g
+        READ_BYTE uv_p + 4 * uv_i + 2 uv_r
+        PATCH_IF uv_n = 1 BEGIN WRITE_BYTE uv_p + 4 * uv_i uv_r WRITE_BYTE uv_p + 4 * uv_i + 2 uv_b END
+        PATCH_IF uv_n = 2 BEGIN WRITE_BYTE uv_p + 4 * uv_i + 1 uv_r WRITE_BYTE uv_p + 4 * uv_i + 2 uv_g END
+        PATCH_IF uv_n = 3 BEGIN WRITE_BYTE uv_p + 4 * uv_i uv_g WRITE_BYTE uv_p + 4 * uv_i + 1 uv_b END
+      END
+  END
+
+  // o poder que devolve a canção própria: o mesmo da Balada, com outro destino
+  OUTER_SPRINT uv_tn (AT uv_nome)
+  OUTER_SPRINT uv_td (AT uv_desc)
+  COPY_EXISTING ~#bard1.spl~ ~override/%uv_spl%.spl~
+    SAY_EVALUATED 0x8 ~%uv_tn%~
+    SAY_EVALUATED 0x50 ~%uv_td%~
+    WRITE_ASCIIE 0x3a ~%uv_spl%b~ #8
+    READ_LONG 0x64 uv_h
+    WRITE_ASCIIE uv_h + 4 ~%uv_spl%~ #8
+    READ_LONG 0x6a uv_f
+    FOR (uv_i = uv_f; uv_i < SOURCE_SIZE; uv_i += 0x30) BEGIN
+      READ_SHORT uv_i uv_o
+      PATCH_IF uv_o = 171 OR uv_o = 172 BEGIN WRITE_ASCIIE uv_i + 0x14 ~%uv_spl%~ #8 END
+      PATCH_IF uv_o = 251 BEGIN WRITE_ASCIIE uv_i + 0x14 ~%uv_som%~ #8 END
+    END
+
+  COPY_EXISTING ~%uv_tab%.2da~ ~override~
+    PATCH_IF !(INDEX_BUFFER (CASE_INSENSITIVE ~GA_#BARD1~) >= 0) BEGIN
+      COUNT_2DA_COLS uv_c
+      TEXT_SPRINT uv_a ~UVCANCAO~
+      TEXT_SPRINT uv_b ~UVPROPRIA~
+      FOR (uv_i = 1; uv_i < uv_c; ++uv_i) BEGIN
+        PATCH_IF uv_i <= 11 AND uv_i MODULO 2 = 1 BEGIN SET uv_q = (uv_i + 1) / 2 TEXT_SPRINT uv_a ~%uv_a% GA_#BARD%uv_q%~ END ELSE BEGIN TEXT_SPRINT uv_a ~%uv_a% ****~ END
+        PATCH_IF uv_i = 1 BEGIN TEXT_SPRINT uv_b ~%uv_b% GA_%uv_spl%~ END ELSE BEGIN TEXT_SPRINT uv_b ~%uv_b% ****~ END
+      END
+      COUNT_2DA_ROWS uv_c uv_r
+      INSERT_2DA_ROW uv_r uv_c ~%uv_a%~
+      SET uv_r += 1
+      INSERT_2DA_ROW uv_r uv_c ~%uv_b%~
+    END
+  BUT_ONLY
+
+  // a descrição do kit: sai a desvantagem que o IWDification escreveu, entra a vantagem
+  OUTER_SET uv_ref = 0 - 1
+  COPY_EXISTING - ~kitlist.2da~ ~override~
+    COUNT_2DA_COLS uv_c
+    READ_2DA_ENTRIES_NOW uv_k uv_c
+    FOR (uv_i = 0; uv_i < uv_k; ++uv_i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_k uv_i 1 uv_x
+      PATCH_IF ~%uv_x%~ STRING_EQUAL_CASE ~%uv_kit%~ BEGIN READ_2DA_ENTRY_FORMER uv_k uv_i 4 uv_ref END
+    END
+  ACTION_IF uv_ref > 0 BEGIN
+    ACTION_GET_STRREF uv_ref uv_txt
+    OUTER_SPRINT uv_mais @936
+    OUTER_SPRINT uv_nada @937
+    ACTION_IF uv_n != 2 BEGIN OUTER_SPRINT uv_nada ~~ END
+    OUTER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~- Não conhece automaticamente as canções disponíveis aos bardos comuns\.[%WNL%]*~ ~%uv_nada%~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~[%WNL%]+Desvantagens:~ ~%LNL%%uv_mais%%LNL%%LNL%Desvantagens:~
+    END
+    STRING_SET_EVALUATE uv_ref ~%uv_txt%~
+  END
+END
+
+// alto nível: escolhida a Canção Melhorada, quem não era bardo sem kit ficava sem o poder que volta a ela (#bard7). Agora todo bardo troca de canção, e todos o ganham
+COPY_EXISTING ~spcl920.spl~ ~override~
+  LPF DELETE_EFFECT INT_VAR check_headers = 1 check_globals = 0 match_opcode = 146 STR_VAR match_resource = ~#bard7a~ END
+BUT_ONLY
+
+// ficha pronta de bardo com kit (.chr) traz as inatas escritas: o motor não lhe aplica a tabela de novo. Entram as do 1o nível
+ACTION_BASH_FOR ~characters~ ~.*\.[cC][hH][rR]$~ BEGIN
+  COPY ~%BASH_FOR_FILESPEC%~ ~%BASH_FOR_FILESPEC%~
+    READ_LONG 0x28 uv_o
+    READ_LONG 0x2c uv_t
+    READ_ASCII uv_o uv_v (4)
+    PATCH_IF ~%uv_v%~ STR_EQ ~CRE ~ AND uv_o + uv_t <= SOURCE_SIZE BEGIN
+      READ_BYTE uv_o + 0x273 uv_classe
+      READ_SHORT uv_o + 0x246 uv_q
+      TEXT_SPRINT uv_spl ~~
+      PATCH_IF uv_classe = 5 BEGIN
+        PATCH_MATCH uv_q WITH
+          0x400d BEGIN TEXT_SPRINT uv_spl ~UVBARE~ END
+          0x400e BEGIN TEXT_SPRINT uv_spl ~UVBARB~ END
+          0x400f BEGIN TEXT_SPRINT uv_spl ~UVBARS~ END
+          DEFAULT
+        END
+      END
+      PATCH_IF ~%uv_spl%~ STR_CMP ~~ BEGIN
+        READ_ASCII uv_o uv_cre (uv_t)
+        INNER_PATCH_SAVE uv_cre ~%uv_cre%~ BEGIN
+          ADD_KNOWN_SPELL ~#BARD1~ #0 ~INNATE~
+          ADD_MEMORIZED_SPELL ~#BARD1~ #0 ~INNATE~
+          ADD_KNOWN_SPELL ~%uv_spl%~ #0 ~INNATE~
+          ADD_MEMORIZED_SPELL ~%uv_spl%~ #0 ~INNATE~
+        END
+        SET uv_m = STRING_LENGTH ~%uv_cre%~
+        INSERT_BYTES (uv_o + uv_t) (uv_m - uv_t)
+        WRITE_ASCIIE uv_o ~%uv_cre%~
+        WRITE_LONG 0x2c uv_m
+      END
+    END
+  BUT_ONLY
+END

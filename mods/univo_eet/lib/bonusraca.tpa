@@ -1,0 +1,24 @@
+// Componente 750 (P36): os bonus das sub-racas contra um tipo de criatura passam a valer.
+// O mod Subrace usa o opcode 177 na propria pessoa ("aplique se EU for goblin"): o motor descarta na entrada e o bonus nunca existiu.
+// 178 = acerto contra o tipo, 219 = defesa contra o tipo; o valor vai no campo "special", como no arco bdbow01 do proprio jogo.
+OUTER_SET uv_feitos = 0
+ACTION_FOR_EACH uv_m IN sr_dwgld sr_duerg sr_svirf BEGIN
+  COPY_EXISTING ~%uv_m%.spl~ ~override~
+    READ_LONG 0x6a uv_fo
+    FOR (uv_f = uv_fo; uv_f + 48 <= SOURCE_SIZE; uv_f += 48) BEGIN
+      READ_SHORT uv_f uv_op
+      READ_ASCII (uv_f + 0x14) uv_r (8) NULL
+      SET uv_novo = 0
+      PATCH_IF uv_op = 177 AND ~%uv_r%~ STRING_EQUAL_CASE ~SRSVATK~ BEGIN SET uv_novo = 178 SET uv_valor = 1 END
+      PATCH_IF uv_op = 177 AND ~%uv_r%~ STRING_EQUAL_CASE ~SRDWACG~ BEGIN SET uv_novo = 219 SET uv_valor = 4 END
+      PATCH_IF uv_novo BEGIN
+        WRITE_SHORT uv_f uv_novo
+        WRITE_LONG (uv_f + 0x14) 0
+        WRITE_LONG (uv_f + 0x18) 0
+        WRITE_LONG (uv_f + 0x2c) uv_valor
+        SET uv_feitos += 1
+      END
+    END
+  BUT_ONLY
+END
+ACTION_IF uv_feitos != 11 BEGIN FAIL ~bonus de raca: %uv_feitos% de 11 efeitos achados, o mod Subrace mudou~ END

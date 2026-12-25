@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""provar_estresse_recrutas.py - P166, numa COPIA: recruta, dispensa e troca os recrutaveis em ordem sorteada, com a equipe cheia, em cada jogo da saga. Ninguem some nem se repete?
+
+Uma partida por jogo (BG1, Dragonspear, BG2, Trono de Bhaal, IWD1 e IWD2), dez recrutaveis em cada; as seis juntas passam por todos. As pessoas sao as DE VERDADE do save (MoveGlobal
+traz quem ja mora nele; so quem nasce depois e criado). As ordens: entrar com vaga; entrar com a equipe cheia (o jogo abre "Remover membros" e sai um sorteado, as vezes o proprio que
+chegou); dois de uma vez; sair; entrar e sair no mesmo instante; trocar os retratos de lugar. Grava a cada bloco e, no meio, recarrega e segue.
+Confere pelo NOME INTERNO da ficha (0x280), nunca pela posicao: em cada save cada pessoa existe o mesmo numero de vezes que na chegada (equipe + fora dela + areas gravadas), ninguem com mais
+de um lugar na equipe, no maximo seis, quem entrou por ultimo esta dentro, quem saiu por ultimo esta fora, e a ficha de quem foi mexido (classe, kit, nivel, atributos, itens) e a de antes.
+Uso: python3 ferramentas/provar_estresse_recrutas.py COPIA DESTINO [--semente 166] [--jogos bg1,iwd2] [--juntos 1] [--so-comparar]   (~4 min por jogo)
+Saida 0 = tudo certo; 1 = alguem sumiu, se repetiu ou mudou; 2 = partida que nao acabou ou trocas de menos com a equipe cheia (sem prova). A semente repete a falha.
+"""
+import argparse
+import collections
+import random
+import re
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auditar_progressao as ap_  # noqa: E402
+import posicoes_livres as pl  # noqa: E402
+import prova_rapida as p  # noqa: E402
+import provar_cancoes as can  # noqa: E402
+import provar_passagem as pas  # noqa: E402
+import provar_recrutaveis_nivel as rn  # noqa: E402
+import provar_volta as v  # noqa: E402
+from lojas_itens import Leitor, res  # noqa: E402
+
+E = p.r.eval_
+# sem inimigo por perto: em 25/12 a AR5200 matou a Alora, o Tiax e o Quayle (equipamento de morto cai no chao) e a IW1000 tem 37 goblins
+AREAS = {"bg1": "BG2700", "sod": "BD1000", "bg2": "AR0300", "tob": "AR5500", "iwd1": "ID1000", "iwd2": "IW1100"}
+POR_PARTIDA, BLOCOS, ORDENS, MINIMO = 10, 5, 8, 8  # MINIMO = trocas com a equipe cheia, por partida
+MARCA = "UVBLOCO"  # vai em cada save: a janela de troca para o relogio do jogo, e tres saves seguidos tinham a mesma hora (25/12)
+GANCHOS = {"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}
+# classe e raca, kit, niveis, atributos: o que entrar e sair da equipe nao pode mudar
+FIXOS = {"raca e classe": (0x272, 2), "kit": (0x244, 4), "niveis": (0x234, 3), "atributos": (0x238, 7), "sexo": (0x275, 1), "tendencia": (0x27B, 1)}
+AJUDA = r"""
+uvPasso = 0
+function uvFala()  -- a resposta muda a cada passo: sempre a ultima prendeu a partida na conversa do Yoshimo, que volta ao comeco (25/12)
+  local t = Infinity_GetClockTicks()
+  if t - uvDito < 700 then return '' end
+  uvDito, uvPasso = t, uvPasso + 1
+  local n = #worldPlayerDialogChoices
+  uvLog('fala ' .. string.sub((string.gsub(tostring(worldNPCDialogText), '%s+', ' ')), 1, 70) .. (n > 0 and ' => ' .. string.sub(tostring(worldPlayerDialogChoices[n - uvPasso % n].text), 1, 50) or ''))
+  if n > 0 then worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[n - uvPasso % n].marker) else worldScreen:StepDialog() end
+  return ''
+end
+function uvSolta() if e:GetActiveEngine() == worldScreen and worldScreen:CheckIfPaused() then worldScreen:TogglePauseGame(true) end end
+function uvPega(vaga)
+  local n = 0
+  if Infinity_IsMenuOnStack('WORLD_PICKPARTY') then
+    local q, quem = 0, ''
+    for i = 0, 9 do local r = worldScreen:GetPickPartyPortrait(i) if r ~= '' then q, quem = q + 1, quem .. ' ' .. tostring(r) end end
+    uvLog('janela com ' .. q .. ' pronto ' .. tostring(worldScreen:IsPickPartyDoneButtonClickable()) .. quem)  -- os 5 convidados da equipe cheia e um que chegou = 6: tem de bastar tirar um
+  end
+  while Infinity_IsMenuOnStack('WORLD_PICKPARTY') and not worldScreen:IsPickPartyDoneButtonClickable() and n < 4 do
+    local ha = {}
+    for i = 0, 6 do if worldScreen:GetPickPartyPortrait(i) ~= '' then ha[#ha+1] = i end end
+    if #ha == 0 then break end
+    local i = ha[(vaga + n) % #ha + 1]
+    uvLog('tirou ' .. uvN .. '.' .. n .. ' ' .. tostring(worldScreen:GetPickPartyPortrait(i)))
+    worldScreen:OnPickPartyPortraitButtonClick(i)
+    worldScreen:RemoveCharacterFromParty()
+    n = n + 1
+  end
+  if Infinity_IsMenuOnStack('WORLD_PICKPARTY') then worldScreen:OnPickPartyDoneButtonClick() end
+end
+"""
+
+
+def sortear(sorte, nomes):
+    """[blocos]; bloco = [(ordem, nomes, vaga)]. `dentro` e so uma estimativa, para a equipe viver cheia: quem julga e o save"""
+    dentro, blocos = [], []
+
+    def entra(q, vaga):
+        dentro.append(q)
+        if len(dentro) > 5:
+            dentro.pop(vaga % len(dentro))
+
+    for b in range(BLOCOS):
+        bloco = []
+        while len(bloco) < ORDENS:
+            fora = [q for q in nomes if q not in dentro]
+            vaga, sorteio = sorte.randrange(60), sorte.random()
+            if len(dentro) < 5 or sorteio < 0.55:
+                q = sorte.choice(fora)
+                bloco.append(("entra", [q], vaga))
+                entra(q, vaga)
+            elif sorteio < 0.70:
+                dois = sorte.sample(fora, 2)
+                bloco.append(("dois", dois, vaga))
+                for q in dois:
+                    entra(q, vaga)
+            elif sorteio < 0.80:
+                bloco.append(("vaivem", [sorte.choice(fora)], vaga))
+            elif sorteio < 0.90:
+                bloco.append(("retratos", [], vaga))
+            else:
+                q = sorte.choice(dentro)
+                dentro.remove(q)
+                bloco.append(("sai", [q], vaga))
+        blocos.append(bloco)
+    return blocos
+
+
+def repartir(sorte, nomes):
+    """{jogo: dez nomes}; todos aparecem ao menos uma vez"""
+    todos = sorted(nomes)
+    sorte.shuffle(todos)
+    out = {j: todos[i::len(AREAS)] for i, j in enumerate(AREAS)}
+    for j, z in out.items():
+        z += sorte.sample([q for q in todos if q not in z], max(0, POR_PARTIDA - len(z)))
+    return out
+
+
+def lugares(l, area, quantos):
+    """pontos livres e juntos, no lugar mais aberto de uma AMOSTRA de 60 casas (o `escolher` sozinho compara todas com todas: minutos numa area de 65 mil casas)"""
+    busca, a = pl.ler_busca(l.ler(area + "sr", "bmp")), pl.ler_area(l.ler(area, "are"))
+    pontos = [pl.centro(c) for c in pl.candidatas(busca, a)[0]]
+    perto = max(pontos[::max(1, len(pontos) // 60)], key=lambda x: sum(pl.dist(x, y) < 150 for y in pontos))
+    return pl.escolher(busca, a, quantos, perto)[0]
+
+
+def fases(area, postos, gente, blocos, no_save, pedra, calma=1):
+    """calma: quantas vezes mais devagar entre chegar e tirar (1 = no limite do motor; 3 = ritmo de gente). gente = {nome: ficha a criar}; no_save = nomes que o save ja traz; pedra = os que nascem petrificados"""
+    um = lambda q, a: E(f'ActionOverride("{q}",{a})')  # noqa: E731
+    salva = E("SaveGame(1)")
+    x0, y0 = postos[0]
+    onde = {q: postos[1 + i] for i, q in enumerate(gente)}
+    chama = lambda q: E(f'MoveGlobal("{area}","{q}",[{onde[q][0]}.{onde[q][1]}])')  # noqa: E731
+    out = [(12000, f"uvA('SetGlobal(\"UVP166\",\"GLOBAL\",1)') uvC:MoveToArea('{area}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x0}.{y0}]))"))]
+    for q, arq in gente.items():
+        out.append((400, chama(q) if q in no_save else f"C:CreateCreature('{arq}') " + um(q, f"JumpToPoint([{onde[q][0]}.{onde[q][1]}])")))
+    out += [(2500, E(f'ActionOverride(Player1,ReallyForceSpell("{q}",WIZARD_STONE_TO_FLESH))')) for q in gente if q in pedra]
+    out += [(1500, " ".join(um(q, "SetNumTimesTalkedTo(1)") for q in gente)), (5000, salva), (300, "uvLog('chegada')")]
+    for b, bloco in enumerate(blocos):
+        for o, quem, vaga in bloco:
+            if o == "retratos":
+                out.append((600, f"if characters then worldScreen:SwapPortraits({1 + vaga % 5}, {1 + vaga // 5 % 5}) end"))
+                continue
+            if o == "sai":
+                out.append((1200, um(quem[0], "LeaveParty()")))
+                continue
+            out.append((400, " ".join(chama(q) for q in quem)))  # quem foi dispensado pode ter ido para a estalagem dele
+            out.append((1200 * calma, " ".join(um(q, "JoinParty()") + (" " + um(q, "LeaveParty()") if o == "vaivem" else "") for q in quem)))
+            out.append((1300 * calma, f"uvPega({vaga})"))
+        out += [(1500, "uvPega(1)"), (4500, E(f'SetGlobal("{MARCA}","GLOBAL",{b + 1})') + " " + salva), (300, f"uvLog('bloco{b}')")]
+        if b == 1:  # o 3o save rapido da partida
+            out += [(1000, E('SetGlobal("UVSUJO","GLOBAL",1)')), (14000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-3')"), (300, "uvLog('recarregou')")]
+    return [(ms, "uvSolta() " + x) for ms, x in out] + [(500, "uvLog('fim')")]
+
+
+def passos(blocos=BLOCOS, calma=1):
+    t = "log:UVREF.chegada " * 4 + "saves:s,1 foto:chegada "
+    for b in range(blocos):
+        t += f"log:UVREF.bloco{b} " * (4 * calma) + f"saves:s{b},1 foto:bloco{b} " + "log:UVREF.recarregou " * 2 * (b == 1)
+    return t + "log:UVREF.fim"
+
+
+def ficha(f):
+    o, n = struct.unpack_from("<II", f, 0x2BC)
+    return {"fixo": {k: f[a:a + t] for k, (a, t) in FIXOS.items()}, "itens": sorted(res(f[o + 20 * i:o + 20 * i + 8]).lower() for i in range(n)),
+            "retratos": {res(f[a:a + 8]).lower() for a in (0x34, 0x3C)}, "xp": struct.unpack_from("<I", f, 0x18)[0], "estado": struct.unpack_from("<I", f, 0x20)[0]}
+
+
+def ler(save):
+    """{"equipe": [nome], "todos": {nome: [(onde, ficha)]}, "sujo": a recarga nao aconteceu}"""
+    g = v.gam_de(save).read_bytes()
+    equipe, todos = [], collections.defaultdict(list)
+    for off in (0x20, 0x30):
+        o, n = struct.unpack_from("<II", g, off)
+        for i in range(n):
+            r = g[o + 352 * i:o + 352 * (i + 1)]
+            co, ct = struct.unpack_from("<II", r, 4)
+            if not ct:
+                continue
+            f = g[co:co + ct]
+            nome = res(f[0x280:0x2A0]).lower()
+            if off == 0x20:
+                equipe.append(nome)
+            todos[nome].append(("equipe" if off == 0x20 else res(r[0x18:0x20]).upper(), ficha(f)))
+    for n, a in pas.ler_sav(pas.arquivo(save, "baldur.sav").read_bytes()).items():
+        if n.upper().endswith(".ARE"):
+            o, q = struct.unpack_from("<IH", a, 0x54)
+            for i in range(q):
+                co, ct = struct.unpack_from("<II", a, o + 272 * i + 0x88)
+                if ct:
+                    todos[res(a[co + 0x280:co + 0x2A0]).lower()].append((n.upper(), ficha(a[co:co + ct])))
+    return {"equipe": equipe, "todos": dict(todos), "sujo": b"UVSUJO" in g.upper(), "hora": struct.unpack_from("<I", g, 8)[0]}
+
+
+def ultimas(bloco):
+    """{nome: "entra" | "sai" | None}: a ultima ordem dada a cada um; None = nao da para cobrar (vaivem; e, de dois juntos com a equipe cheia, a janela so atende um)"""
+    out = {}
+    for o, quem, _ in bloco:
+        for q in quem:
+            out[q] = None if o in ("vaivem", "dois") else "sai" if o == "sai" else "entra"
+    return out
+
+
+def conferir(saves, blocos, gente, tirados):
+    """[problema]. saves = [chegada, bloco 0, ...]; tirados = {bloco: [retrato de quem saiu pela tela]}"""
+    ruim, gente = [], [q.lower() for q in gente]
+    base = {q: len(saves[0]["todos"].get(q, [])) for q in gente}
+    ruim += [f"chegada: {q} nao veio" for q, n in base.items() if not n]
+    if ruim:
+        return ruim
+    for b, s in enumerate(saves[1:]):
+        nome = f"bloco{b}"
+        if len(s["equipe"]) > 6:
+            ruim.append(f"{nome}: {len(s['equipe'])} pessoas na equipe")
+        ruim += [f"{nome}: {q} tem {n} lugares na equipe" for q, n in collections.Counter(s["equipe"]).items() if n > 1]
+        for q in gente:
+            tem = s["todos"].get(q, [])
+            if len(tem) != base[q]:  # a Imoen do prologo e a da estrada ja sao duas no jogo original
+                ruim.append(f"{nome}: {q} " + (f"SUMIU (estava em {saves[b]['todos'][q][0][0]})" if not tem and saves[b]["todos"].get(q)
+                                               else f"existe {len(tem)} vezes, eram {base[q]}: {[o for o, _ in tem]}"))
+            if not tem:
+                continue
+            antes, agora = saves[0]["todos"][q][0][1], tem[0][1]
+            ruim += [f"{nome}: {q} mudou {k}: {antes['fixo'][k].hex()} -> {agora['fixo'][k].hex()}" for k in antes["fixo"] if antes["fixo"][k] != agora["fixo"][k]]
+            # o amuleto da Hexxat troca de arquivo sozinho com o tempo (ohhexam1 a 4)
+            a, d = (collections.Counter(re.sub(r"^ohhexam\d$", "ohhexam", i) for i in x["itens"]) for x in (antes, agora))
+            if a != d:
+                ruim.append(f"{nome}: {q} itens: faltam {sorted((a - d).elements())}, a mais {sorted((d - a).elements())}")
+        for q, o in ultimas(blocos[b]).items():
+            q = q.lower()
+            if o == "entra" and q not in s["equipe"] and s["todos"].get(q) and not s["todos"][q][0][1]["retratos"] & set(tirados.get(b, [])):
+                ruim.append(f"{nome}: {q} foi chamado e nao esta na equipe")
+            if o == "sai" and q in s["equipe"]:
+                ruim.append(f"{nome}: {q} foi dispensado e continua na equipe")
+    return ruim
+
+
+def ler_tirados(linhas):
+    """{bloco: [retratos]} pelas linhas 'tirou FASE.N RETRATO' e 'blocoN' do jogo.log"""
+    out, b = collections.defaultdict(list), 0
+    for x in linhas:
+        if m := re.match(r"tirou \S+ (\S+)", x):
+            out[b].append(m.group(1)[:8].lower())  # o motor cola o retrato grande no pequeno quando este tem 8 letras
+        elif m := re.match(r"bloco(\d+)$", x):
+            b = int(m.group(1)) + 1
+    return dict(out)
+
+
+def linhas_de(pasta):
+    return re.findall(r"UVREF (.*)", (pasta / "jogo.log").read_text(errors="replace")) if (pasta / "jogo.log").exists() else []
+
+
+def bloco_do(gam):
+    """o numero que o bloco gravou no save (0 = o da chegada)"""
+    o, n = struct.unpack_from("<II", gam, 0x38)
+    return next((struct.unpack_from("<i", gam, o + 84 * i + 0x28)[0] for i in range(n) if gam[o + 84 * i:o + 84 * i + 32].split(b"\0")[0].upper() == MARCA.encode()), 0)
+
+
+def do_bloco(pasta, b):
+    """a gravacao rapida do bloco b (0 = chegada), ou None: so ha quatro lugares, e eles se repetem"""
+    return next((s for s in sorted(pasta.glob("000000001-*")) if bloco_do(v.gam_de(s).read_bytes()) == b), None) if pasta.is_dir() else None
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("copia", type=Path)
+    a.add_argument("destino", type=Path)
+    a.add_argument("--base", type=Path, default=can.BASE)
+    a.add_argument("--semente", type=int, default=166)
+    a.add_argument("--jogos", type=lambda s: s.lower().split(","), default=list(AREAS))
+    a.add_argument("--juntos", type=int, default=1)
+    a.add_argument("--calma", type=int, default=1, help="repete a mesma sequencia N vezes mais devagar entre chegar e tirar")
+    a.add_argument("--ate", type=int, default=BLOCOS, help="so os N primeiros blocos (achar onde quebra); a prova que vale e a inteira")
+    a.add_argument("--so-comparar", action="store_true")
+    a = a.parse_args(argv)
+    l = Leitor(a.copia)
+    fichas = {q.nome: q.arq for q in rn.casos(l, ap_.Auditoria(a.copia))}
+    no_save = {q for q in fichas if q.lower() in ler(a.base)["todos"]}
+    pedra = {q for q, arq in fichas.items() if struct.unpack_from("<I", l.ler(arq, "cre"), 0x20)[0] & rn.PEDRA}
+    sorte = random.Random(a.semente)
+    grupos = repartir(sorte, fichas)
+    planos = {j: sortear(sorte, grupos[j]) for j in AREAS}  # sempre os seis: a semente vale igual com --jogos
+    if not a.so_comparar:
+        casos = {}
+        for j in a.jogos:
+            casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), {q: fichas[q] for q in grupos[j]}, planos[j][:a.ate], no_save, pedra, a.calma)
+        r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=a.base, ganchos=GANCHOS, juntos=a.juntos, extra=AJUDA)
+        for j, z in r.items():
+            print(*(f"{j}: {x}" for x in z if x.startswith("ERRO")), sep="\n", end="\n" if any(x.startswith("ERRO") for x in z) else "")
+    ruim = falta = 0
+    for j in a.jogos:
+        pastas = [do_bloco(a.destino / j / n, b) for b, n in enumerate(("s", *(f"s{b}" for b in range(a.ate))))]
+        if None in pastas:
+            print(f"{j}: SEM PROVA, a partida so chegou ao save {pastas.index(None)} de {len(pastas)}")
+            falta += 1
+            continue
+        saves, linhas = [ler(s) for s in pastas], linhas_de(a.destino / j)
+        tirados = ler_tirados(linhas)
+        trocas = sum(map(len, tirados.values()))
+        z = conferir(saves, planos[j], grupos[j], tirados)
+        print(f"{j} ({AREAS[j]}): {sum(map(len, planos[j][:a.ate]))} ordens em {len(grupos[j])} pessoas, {trocas} trocas com a equipe cheia, equipe nos saves {[len(s['equipe']) for s in saves]}: "
+              + (f"{len(z)} problema(s)" if z else "certo"))
+        print(*(f"  {x}" for x in z), sep="\n", end="\n" if z else "")
+        ruim += len(z)
+        if any(s["sujo"] for s in saves[3:]) or "recarregou" not in linhas:
+            print(f"{j}: SEM PROVA, a recarga nao aconteceu")
+            falta += 1
+        elif trocas < MINIMO:
+            print(f"{j}: SEM PROVA, {trocas} trocas com a equipe cheia, o minimo e {MINIMO}")
+            falta += 1
+    print(f"semente {a.semente}: {len(a.jogos) - falta} de {len(a.jogos)} partidas valem, {ruim} problema(s)")
+    return 1 if ruim else 2 if falta else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

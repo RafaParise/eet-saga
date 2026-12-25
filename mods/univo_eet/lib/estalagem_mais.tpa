@@ -1,0 +1,11 @@
+// Decisao do Rafael (24/12/2026, P25): vao tambem os quatro que so tinham uma fala estranhando o lugar. Nada no jogo os prende: nem script de area, nem dialogo.
+// Componente a parte do 400 porque ele esta no meio da pilha. Posicoes medidas por ferramentas/posicoes_livres.py; grupos em docs/PERSONAGENS-NA-ESTALAGEM.md.
+ACTION_CLEAR_ARRAY uv_estalagem
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_estalagem BEGIN
+  kivan , bg2301 => "344.762"
+  coran , bg2301 => "472.654"
+  faldor , bg2302 => "696.690"
+  eldoth , bg2303 => "744.798"
+END
+
+INCLUDE ~univo_eet/lib/estalagem_mover.tpa~

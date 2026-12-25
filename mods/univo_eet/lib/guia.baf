@@ -1,0 +1,7 @@
+IF
+  !Global("UVLUGAR","GLOBAL",%uv_n%)
+THEN
+  RESPONSE #100
+    SetGlobal("UVLUGAR","GLOBAL",%uv_n%)
+    Continue()
+END

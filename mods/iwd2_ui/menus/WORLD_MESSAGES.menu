@@ -1,0 +1,41 @@
+menu
+{
+	name 'WORLD_MESSAGES'
+	enabled "showJournal == 0"
+	align center bottom
+	ignoreEsc
+	onOpen
+	"
+			chatboxScrollToBottom = 1
+		"
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1365 213 1 1
+	}
+	label
+	{
+		name 'messagesRect'
+		area 178 74 719 140
+	}
+	list
+	{
+		column { width 100 label { area 0 0 690 -1 text lua "clean(combatLog[rowNumber])" text style "normal" } }
+		name "worldMessageBox"
+		area 184 83 711 125
+		rowheight dynamic
+		table "combatLog"
+		hideHighlight
+		scrollbar 'UI2ROLA'
+		scrollbar func "chatboxScroll"
+		scrollbar skipReset
+	}
+	handle
+	{
+		name 'messagesHandleY'
+		area 0 0 1 1
+	}
+}

@@ -1,0 +1,83 @@
+menu
+{
+	name 'EDIT_JOURNAL'
+	align center top
+	modal
+	onOpen
+	"
+			editMode = 1
+			Infinity_FocusTextEdit('journalNoteEditArea')
+		"
+	onClose "editMode = 0"
+	label
+	{
+		area 0 0 1 1
+		mosaic lua "pauseJournal()"
+	}
+	label
+	{
+		area 0 0 1024 554
+		mosaic UI2DIARI
+	}
+	label
+	{
+		area 300 31 262 36
+		text "JOURNAL_LABEL"
+		text style "label"
+		text align center center
+	}
+	edit
+	{
+		name "journalNoteEditArea"
+		area 84 87 863 384
+		text style "edit"
+		var journalNoteEdit
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 63 484 149 32
+		bam UI2BTN
+		sequence 0
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			if journalNoteEditRef == nil then
+				Infinity_OnAddUserEntry(journalNoteEdit)
+			else
+				Infinity_OnEditUserEntry(journalNoteEditRef, journalNoteEdit)
+			end
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 212 484 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+	button
+	{
+		area 812 484 149 32
+		bam UI2BTN
+		sequence 0
+		text "DELETE_BUTTON"
+		text style "button"
+		text point 10
+		clickable lua "journalNoteEditRef and journalMode == 3"
+		action
+		"
+			Infinity_OnEditUserEntry(journalNoteEditRef, nil)
+			Infinity_PopMenu()
+		"
+	}
+}

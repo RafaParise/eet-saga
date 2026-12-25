@@ -1,0 +1,80 @@
+// Funcoes dos componentes 650 e 660. A lista de pessoas esta em fichas.tpa (gerado).
+
+// O item velho vai para a mochila (o ADD_CRE_ITEM desloca quem ocupa o lugar) e o novo entra. Nao faz nada se a ficha ja mudou.
+DEFINE_PATCH_FUNCTION uv_trocar INT_VAR lugar = 0 STR_VAR velho = ~~ novo = ~~ nome = ~~ BEGIN
+  READ_LONG 0x2b8 uv_so
+  READ_LONG 0x2bc uv_io
+  READ_LONG 0x2c0 uv_iq
+  READ_SSHORT (uv_so + lugar * 2) uv_i
+  SPRINT uv_it ~~
+  PATCH_IF uv_i >= 0 AND uv_i < uv_iq BEGIN READ_ASCII (uv_io + uv_i * 20) uv_it (8) NULL END
+  PATCH_IF (~%uv_it%~ STRING_COMPARE_CASE ~%velho%~) = 0 BEGIN
+    PATCH_IF uv_i >= 0 BEGIN // para o primeiro lugar livre da mochila
+      SET uv_p = 0 - 1
+      FOR (uv_s = 21; uv_s < 37 AND uv_p < 0; ++uv_s) BEGIN
+        READ_SSHORT (uv_so + uv_s * 2) uv_x
+        PATCH_IF uv_x < 0 BEGIN SET uv_p = uv_s END
+      END
+      PATCH_IF uv_p >= 0 BEGIN
+        WRITE_SHORT (uv_so + uv_p * 2) uv_i
+        WRITE_SHORT (uv_so + lugar * 2) 0xffff
+      END ELSE BEGIN
+        SPRINT novo ~~ // mochila cheia: fica como estava
+      END
+    END
+    PATCH_IF NOT (~%novo%~ STR_EQ ~~) BEGIN
+      SET uv_n = 0
+      PATCH_IF lugar >= 13 AND lugar <= 16 BEGIN SET uv_n = 40 END
+      ADD_CRE_ITEM ~%novo%~ (uv_n) (0) (0) ~IDENTIFIED~ ~%nome%~
+      PATCH_IF lugar = 9 BEGIN // comeca com a arma na mao, nao de punho vazio
+        READ_LONG 0x2b8 uv_so
+        WRITE_SHORT (uv_so + 0x4c) 0
+        WRITE_SHORT (uv_so + 0x4e) 0
+      END
+    END
+  END
+END
+
+// Troca so o desenho do capacete, no mesmo lugar e com as mesmas marcas.
+DEFINE_PATCH_FUNCTION uv_forma STR_VAR velho = ~~ novo = ~~ BEGIN
+  READ_LONG 0x2b8 uv_so
+  READ_LONG 0x2bc uv_io
+  READ_LONG 0x2c0 uv_iq
+  READ_SSHORT uv_so uv_i
+  PATCH_IF uv_i >= 0 AND uv_i < uv_iq BEGIN
+    READ_ASCII (uv_io + uv_i * 20) uv_it (8) NULL
+    PATCH_IF (~%uv_it%~ STRING_COMPARE_CASE ~%velho%~) = 0 BEGIN WRITE_ASCIIE (uv_io + uv_i * 20) ~%novo%~ #8 END
+  END
+END
+
+DEFINE_PATCH_FUNCTION uv_sem_magia RET uv_vazia BEGIN
+  READ_LONG 0x2a4 uv_a
+  READ_LONG 0x2b4 uv_b
+  SET uv_vazia = (uv_a + uv_b) = 0
+END
+
+// Poe o roteiro no primeiro espaco vazio, do de menor prioridade para o de maior. Todos ocupados: nao troca nenhum.
+DEFINE_PATCH_FUNCTION uv_roteiro STR_VAR nome = ~uvmagia~ BEGIN
+  SET uv_feito = 0
+  PATCH_FOR_EACH uv_o IN 0x268 0x260 0x258 0x250 BEGIN
+    READ_ASCII uv_o uv_r (8) NULL
+    PATCH_IF NOT uv_feito AND ((~%uv_r%~ STRING_COMPARE_CASE ~none~) = 0 OR (~%uv_r%~ STR_EQ ~~)) BEGIN
+      WRITE_ASCIIE uv_o ~%nome%~ #8
+      SET uv_feito = 1
+    END
+  END
+END
+
+// Da um objeto a quem ainda nao tem um igual, no primeiro lugar rapido livre (ou na mochila).
+DEFINE_PATCH_FUNCTION uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~~ BEGIN
+  READ_LONG 0x2bc uv_io
+  READ_LONG 0x2c0 uv_iq
+  SET uv_tem = 0
+  FOR (uv_i = 0; uv_i < uv_iq; ++uv_i) BEGIN
+    READ_ASCII (uv_io + uv_i * 20) uv_it (8) NULL
+    PATCH_IF (~%uv_it%~ STRING_COMPARE_CASE ~%objeto%~) = 0 BEGIN SET uv_tem = 1 END
+  END
+  PATCH_IF NOT uv_tem BEGIN
+    ADD_CRE_ITEM ~%objeto%~ (quantos) (0) (0) ~IDENTIFIED~ ~QITEM1 QITEM2 QITEM3 INV1 INV2 INV3 INV4 INV5 INV6 INV7 INV8 INV9 INV10 INV11 INV12 INV13 INV14 INV15 INV16~
+  END
+END

@@ -1,0 +1,241 @@
+// P68 e P69: na tela da classe dupla, um manual antes da escolha e um resumo do que muda antes de confirmar (docs/CLASSES.md).
+// Troca o texto da tela e devolve as estrelas que o jogo apaga quando se cancela; nenhuma regra muda. Tudo o que o resumo afirma sai daqui, das tabelas e dos itens desta instalacao, para nunca desmentir o jogo:
+// por isso o componente e o ultimo de todos. Se algo nosso falhar, a tela volta ao texto original.
+
+// Defeito do jogo original (23/12/2026, provado sem nada nosso): escolher a classe e depois CANCELAR apaga todas as estrelas de pericia, para sempre.
+// uvdc<pericia><estrelas> devolve cada uma; quem chama e o uvDuplaVolta() do duplatela.lua, assim que a tela fecha
+INCLUDE ~univo_eet/lib/feitico.tpa~
+ACTION_PHP_EACH uv_pericias AS i => p BEGIN
+  OUTER_FOR (estrelas = 1; estrelas <= 5; ++estrelas) BEGIN
+    LAF uv_spl INT_VAR efeitos = 1 STR_VAR nome = EVAL ~uvdc%p%%estrelas%~ END
+    COPY_EXISTING ~uvdc%p%%estrelas%.spl~ ~override~
+      LPF uv_efeito INT_VAR n = 0 op = 233 p1 = estrelas p2 = p END
+  END
+END
+
+// uvdm tira do livro as magias de mago de 1o nivel: quem estava virando mago ja as tinha aprendido na tela quando desistiu (e antes nao sabia nenhuma)
+ACTION_CLEAR_ARRAY uv_de_mago
+OUTER_SET quantas = 0
+OUTER_FOR (n = 101; n < 200; ++n) BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~spwi%n%.spl~ BEGIN
+    OUTER_SPRINT $uv_de_mago(~%quantas%~) ~SPWI%n%~
+    OUTER_SET quantas = quantas + 1
+  END
+END
+LAF uv_spl INT_VAR efeitos = quantas STR_VAR nome = ~uvdm~ END
+COPY_EXISTING ~uvdm.spl~ ~override~
+  PHP_EACH uv_de_mago AS i => magia BEGIN
+    SET qual = i
+    LPF uv_efeito INT_VAR n = qual op = 172 STR_VAR recurso = EVAL ~%magia%~ END
+  END
+
+// arma, armadura ou escudo: a classe pode usar? As marcas sao as do item (0x1e). Enquanto a antiga dorme o jogo exige a classe nova E a combinacao;
+// depois, so a combinacao (CInfGame::CheckItemUsableByClass)
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_uma BEGIN 1 => 0x40000 2 => 0x800 3 => 0x80 4 => 0x400000 11 => 0x40000000 12 => 0x200000 END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_par BEGIN
+  102 => 0x2000 201 => 0x2000 103 => 0x100 301 => 0x100 104 => 0x80000 401 => 0x80000 203 => 0x4000 302 => 0x4000
+  204 => 0x20000 402 => 0x20000 211 => 0x1000 1102 => 0x1000 304 => 0x200 403 => 0x200 312 => 0x400 1203 => 0x400
+END
+ACTION_DEFINE_ARRAY uv_tipos BEGIN 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 115 a2 a3 a4 e1 e2 e3 e4 k END
+ACTION_PHP_EACH uv_tipos AS i => t BEGIN
+  OUTER_SET $uv_total(~%t%~) = 0
+  ACTION_PHP_EACH uv_par AS par => x BEGIN
+    OUTER_SET $uv_agora(~%par%~ ~%t%~) = 0
+    OUTER_SET $uv_volta(~%par%~ ~%t%~) = 0
+  END
+END
+// os itens COMUNS de cada tipo respondem por ele (ler os 6 mil do jogo levava minutos); o tipo sai do proprio item, nao do nome do arquivo
+ACTION_DEFINE_ARRAY uv_comuns BEGIN
+  sw1h01 sw1h02 sw1h04 sw1h05 sw1h07 sw1h08 sw1h20 sw1h21 sw1h43 sw1h44 sw1h45 sw2h01 sw2h02 ax1h01 ax1h02 ax1h04 dagg01 dagg02 dagg05
+  hamm01 hamm02 blun01 blun02 blun03 blun04 blun05 blun06 blun07 sper01 sper02 halb01 halb02 staf01 staf02 xbow01 xbow02 xbow04 bow01 bow02 bow03 bow05 bow06 dart01 dart02 slng01 slng02
+  leat01 leat04 leat10 chan01 chan04 chan07 plat01 plat04 plat06 helm01 helm02 helm03
+END
+// o desenho do escudo nao diz o tamanho (C6 e pequeno, medio e grande): aqui o tipo vem do item
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_escudo BEGIN
+  shld08 => e1 shld09 => e1 shld20 => e1 shld01 => e2 shld02 => e2 shld25 => e2 shld03 => e3 shld04 => e3 shld29 => e3 shld05 => e4 shld06 => e4 shld23 => e4
+END
+ACTION_PHP_EACH uv_escudo AS item => t BEGIN OUTER_SPRINT $uv_comuns(~%item%~) ~%item%~ END
+ACTION_PHP_EACH uv_comuns AS i => item BEGIN ACTION_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN
+COPY_EXISTING - ~%item%.itm~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c tipo
+    READ_BYTE 0x31 pericia
+    READ_ASCII 0x22 anima (2)
+    TO_LOWER anima
+    SET marcas = LONG_AT 0x1e
+    SPRINT t ~~
+    PATCH_IF tipo = 2 AND (~%anima%~ STR_EQ ~2a~ OR ~%anima%~ STR_EQ ~3a~ OR ~%anima%~ STR_EQ ~4a~) BEGIN
+      INNER_PATCH ~%anima%~ BEGIN READ_ASCII 0 t (1) END
+      SPRINT t ~a%t%~
+    END ELSE PATCH_IF VARIABLE_IS_SET $uv_escudo(~%item%~) BEGIN
+      SPRINT t $uv_escudo(~%item%~)
+    END ELSE PATCH_IF tipo = 7 BEGIN
+      SPRINT t ~k~
+    END ELSE PATCH_IF (pericia >= 89 AND pericia <= 107) OR pericia = 115 BEGIN
+      SPRINT t ~%pericia%~
+    END
+    PATCH_IF ~%t%~ STRING_COMPARE ~~ BEGIN
+      SET $uv_total(~%t%~) = $uv_total(~%t%~) + 1
+      PHP_EACH uv_par AS par => combina BEGIN
+        PATCH_IF (marcas BAND combina) = 0 BEGIN
+          SET $uv_volta(~%par%~ ~%t%~) = $uv_volta(~%par%~ ~%t%~) + 1
+          SET nova = par MODULO 100
+          SET bit = $uv_uma(~%nova%~)
+          PATCH_IF (marcas BAND bit) = 0 BEGIN SET $uv_agora(~%par%~ ~%t%~) = $uv_agora(~%par%~ ~%t%~) + 1 END
+        END
+      END
+    END
+  END
+END END
+
+OUTER_SPRINT saida ~-- gerado na instalacao do univo_eet 640 (lib/duplatela.tpa): nao editar
+uvDD = { usa = {}, total = {}, xp = {}, thac0 = {}, protecoes = {}, poderes = {}, classes = {}, pericias = {} }
+~
+ACTION_PHP_EACH uv_par AS par => x BEGIN
+  OUTER_SPRINT saida ~%saida%uvDD.usa[%par%] = {}
+~
+END
+ACTION_PHP_EACH uv_tipos AS i => t BEGIN
+  ACTION_IF IS_AN_INT ~%t%~ BEGIN OUTER_SPRINT chave ~%t%~ END ELSE BEGIN OUTER_SPRINT chave ~'%t%'~ END
+  OUTER_SET n = $uv_total(~%t%~)
+  OUTER_SPRINT saida ~%saida%uvDD.total[%chave%] = %n%
+~
+  ACTION_PHP_EACH uv_par AS par => x BEGIN
+    OUTER_SET a = $uv_agora(~%par%~ ~%t%~)
+    OUTER_SET v = $uv_volta(~%par%~ ~%t%~)
+    OUTER_SPRINT saida ~%saida%uvDD.usa[%par%][%chave%] = { %a%, %v% }
+~
+  END
+END
+
+// nome da classe ou do kit que a ficha mostra => numero da classe e se e kit
+COPY_EXISTING - ~clastext.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 0; l < linhas; ++l) BEGIN
+    READ_2DA_ENTRY l 1 colunas classe
+    READ_2DA_ENTRY l 2 colunas kit
+    READ_2DA_ENTRY l 5 colunas nome
+    PATCH_IF IS_AN_INT classe AND IS_AN_INT kit AND IS_AN_INT nome BEGIN
+      PATCH_IF nome > 0 BEGIN
+        PATCH_IF kit = 0x4000 BEGIN SPRINT k ~false~ END ELSE BEGIN SPRINT k ~true~ END
+        SPRINT saida ~%saida%uvDD.classes[#uvDD.classes + 1] = { %nome%, %classe%, %k% }
+~
+      END
+    END
+  END
+COPY_EXISTING - ~weapprof.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 0; l < linhas; ++l) BEGIN
+    READ_2DA_ENTRY l 1 colunas id
+    READ_2DA_ENTRY l 2 colunas nome
+    PATCH_IF IS_AN_INT id AND IS_AN_INT nome BEGIN
+      PATCH_IF id >= 89 AND id <= 115 AND nome > 0 BEGIN
+        SPRINT saida ~%saida%uvDD.pericias[#uvDD.pericias + 1] = { %id%, %nome% }
+~
+      END
+    END
+  END
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_classe BEGIN ~mage~ => 1 ~fighter~ => 2 ~cleric~ => 3 ~thief~ => 4 ~druid~ => 11 ~ranger~ => 12 END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tabela BEGIN ~xplevel~ => ~xp~ ~thac0~ => ~thac0~ END
+ACTION_PHP_EACH uv_tabela AS tabela => campo BEGIN
+  COPY_EXISTING - ~%tabela%.2da~ ~override~
+    COUNT_2DA_COLS colunas
+    COUNT_2DA_ROWS colunas linhas
+    FOR (l = 0; l < linhas; ++l) BEGIN
+      READ_2DA_ENTRY l 0 colunas nome
+      TO_LOWER nome
+      PATCH_IF VARIABLE_IS_SET $uv_classe(~%nome%~) BEGIN
+        SET id = $uv_classe(~%nome%~)
+        SPRINT lista ~~
+        FOR (k = 1; k < colunas; ++k) BEGIN
+          READ_2DA_ENTRY l k colunas v
+          SPRINT lista ~%lista%%v%,~
+        END
+        SPRINT saida ~%saida%uvDD.%campo%[%id%] = { %lista% }
+~
+      END
+    END
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_prot BEGIN 1 => ~savewiz~ 2 => ~savewar~ 3 => ~saveprs~ 4 => ~saverog~ 11 => ~saveprs~ 12 => ~savewar~ END
+ACTION_PHP_EACH uv_prot AS id => tabela BEGIN
+  COPY_EXISTING - ~%tabela%.2da~ ~override~
+    COUNT_2DA_COLS colunas
+    SPRINT lista ~~
+    FOR (l = 0; l < 5; ++l) BEGIN
+      READ_2DA_ENTRY l 1 colunas v
+      SPRINT lista ~%lista%%v%,~
+    END
+    SPRINT saida ~%saida%uvDD.protecoes[%id%] = { %lista% }
+~
+END
+
+// poderes que a tabela da classe da por nivel. Sem nome proprio, vale o aviso que o poder escreve na tela (efeito 139); sem nenhum dos dois, fica fora do resumo e no registro
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_sem_nome BEGIN
+  ~cdidrps~ => ~Imunidade a veneno~
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_clab BEGIN 1 => ~clabma01~ 2 => ~clabfi01~ 3 => ~clabpr01~ 4 => ~clabth01~ 11 => ~clabdr01~ 12 => ~clabrn01~ END
+ACTION_PHP_EACH uv_clab AS id => tabela BEGIN
+  OUTER_SPRINT saida ~%saida%uvDD.poderes[%id%] = {}
+~
+  ACTION_CLEAR_ARRAY uv_pega
+  OUTER_SET pega = 0
+  ACTION_IF FILE_EXISTS_IN_GAME ~%tabela%.2da~ BEGIN
+    COPY_EXISTING - ~%tabela%.2da~ ~override~
+      COUNT_2DA_COLS colunas
+      COUNT_2DA_ROWS colunas linhas
+      FOR (k = 1; k < colunas; ++k) BEGIN
+        FOR (l = 0; l < linhas; ++l) BEGIN
+          READ_2DA_ENTRY l k colunas v
+          TO_LOWER v
+          PATCH_IF (~%v%~ STRING_MATCHES_REGEXP ~[ag][ap]_.+~) = 0 BEGIN
+            INNER_PATCH ~%v%~ BEGIN READ_ASCII 3 v (BUFFER_LENGTH - 3) END
+            SPRINT $uv_nivel(~%pega%~) ~%k%~
+            SPRINT $uv_magia(~%pega%~) ~%v%~
+            ++pega
+          END
+        END
+      END
+    OUTER_FOR (q = 0; q < pega; ++q) BEGIN
+      OUTER_SPRINT nivel $uv_nivel(~%q%~)
+      OUTER_SPRINT magia $uv_magia(~%q%~)
+      OUTER_SPRINT nome ~~
+      ACTION_IF VARIABLE_IS_SET $uv_sem_nome(~%magia%~) BEGIN
+        OUTER_SPRINT nome $uv_sem_nome(~%magia%~)
+        OUTER_SPRINT nome ~'%nome%'~
+      END ELSE ACTION_IF FILE_EXISTS_IN_GAME ~%magia%.spl~ BEGIN
+        COPY_EXISTING - ~%magia%.spl~ ~override~
+          READ_SLONG 0x8 ref
+          READ_LONG 0x6a efeitos ELSE 0
+          FOR (o = efeitos; ref <= 0 AND efeitos > 0 AND o + 0x30 <= SOURCE_SIZE; o += 0x30) BEGIN
+            PATCH_IF SHORT_AT o = 139 BEGIN READ_SLONG (o + 4) ref END
+          END
+          PATCH_IF ref > 0 BEGIN SPRINT nome ~%ref%~ END
+      END
+      ACTION_IF ~%nome%~ STR_EQ ~~ BEGIN
+        PRINT ~univo_eet 640: poder sem nome, fora do resumo: classe %id% nivel %nivel% %magia%~
+      END ELSE BEGIN
+        OUTER_SPRINT saida ~%saida%table.insert(uvDD.poderes[%id%], { %nivel%, %nome% })
+~
+      END
+    END
+  END
+END
+<<<<<<<< .../m_uvdupd.lua
+%saida%
+>>>>>>>>
+COPY ~.../m_uvdupd.lua~ ~override/m_uvdupd.lua~ EVALUATE_BUFFER
+COPY ~univo_eet/lib/duplatela.lua~ ~override/m_uvdupl.lua~
+
+COPY_EXISTING ~ui.menu~ ~override~
+  COUNT_REGEXP_INSTANCES ~text 10811\b.*$~ textos
+  COUNT_REGEXP_INSTANCES ~characterScreen:OnDualClassButtonClick()~ botoes
+  COUNT_REGEXP_INSTANCES ~characterScreen:IsDualClassButtonClickable()~ acesos
+  PATCH_IF textos != 1 OR botoes != 1 OR acesos != 1 BEGIN PATCH_FAIL ~ui.menu com outra tela de classe dupla~ END
+  REPLACE_TEXTUALLY CASE_SENSITIVE EVALUATE_REGEXP ~text 10811\b.*$~ ~text lua "uvDuplaTexto()"~
+  REPLACE_TEXTUALLY ~clickable lua "CurrentlyInGame() and characterScreen:IsDualClassButtonClickable()"~
+                    ~clickable lua "uvDuplaVolta() and CurrentlyInGame() and characterScreen:IsDualClassButtonClickable()"~
+  REPLACE_TEXTUALLY ~characterScreen:OnDualClassButtonClick()~ ~uvDuplaGuarda() characterScreen:OnDualClassButtonClick()~
+BUT_ONLY

@@ -1,0 +1,18 @@
+#!/bin/bash
+# Reinstala a interface numa COPIA e tudo o que tem de vir depois dela, na ordem: interface, aparencia (sem corpos), univo_eet do 975 em diante.
+# refazer_interface.sh COPIA [--sem-interface] [COMPONENTE...]   (~50 min; em systemd-run. --sem-interface: ela ja entrou, segue dali; COMPONENTE: novos do univo_eet, ex. 1210)
+# Saida 0 = a ultima linha e "TUDO saida 0".
+cd "$(dirname "$0")" || exit 2
+C=$(realpath "$1"); [[ $(basename "$C") == _prova* ]] || { echo "so numa copia _prova*"; exit 2; }
+shift; inteira=1; [ "$1" = --sem-interface ] && { inteira=0; shift; }
+p() { echo "$(date +%T) $1"; shift; "$@" || { echo "PAROU saida $?"; exit 1; }; }
+if [ $inteira = 1 ]; then
+  echo "$(date +%T) interface"
+  S=$(python3 iwd2_ui.py instalar "$C" --aplicar 2>&1); r=$?; echo "$S"
+  # a interface por cima apaga a ficha das racas novas, que o passo seguinte repoe: esse aviso sozinho nao e erro (25/12: parou a montagem por ele)
+  [ $r = 0 ] || [ "$(grep -v '^$' <<<"$S" | tail -n 1 | grep -c '^ui.menu sem uvRacaInfo')" = 1 ] || { echo "PAROU saida $r"; exit 1; }
+fi
+p aparencia bash refazer_aparencia.sh "$C" --sem-corpos
+p univo_eet bash instalar_na_prova.sh "$C" 975 980 "$@"
+p interface-conferida python3 iwd2_ui.py conferir "$C"
+echo "$(date +%T) TUDO saida 0"

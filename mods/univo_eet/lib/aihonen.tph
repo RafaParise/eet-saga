@@ -1,0 +1,16 @@
+// aihonen.tph - P138, decisão do Rafael (25/12/2026): a Lâmina de Aihonen dá +5 SEMPRE. O arquivo já é assim no Icewind Dale original (acerto, dano, encantamento e a vida a mais);
+// a descrição é que prometia o bônus só perto do Lago Dinneshere. Só os números mudam; a história fica como está. Confere: conferir_aihonen.py JOGO sai 0.
+ACTION_FOR_EACH uv_n IN jhoswd2 jhoswd3 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_n%.itm~ BEGIN
+    COPY_EXISTING ~%uv_n%.itm~ ~override~
+      READ_STRREF 0x54 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~\+1, \+5 se o usuário permanecer próximo ao Lago Dinneshere~ ~+5~
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~\(\+[0-9]+\) se o usuário permanecer próximo ao Lago Dinneshere~ ~\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+      ELSE BEGIN PATCH_WARN ~aihonen: %uv_n% sem a linha esperada; ficou como estava~ END
+    BUT_ONLY
+  END
+END

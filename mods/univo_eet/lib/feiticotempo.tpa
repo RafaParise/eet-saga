@@ -1,0 +1,14 @@
+// P4: a conversa e, na chegada, a primeira linha do diario no passado. So entra se a conversa do mod tiver a forma conhecida (42 estados).
+ACTION_IF NOT VARIABLE_IS_SET uv_tempo_ok BEGIN
+  COPY_EXISTING ~fciwdelm.dlg~ ~override~
+    READ_LONG 0x8 uv_estados
+  BUT_ONLY
+  ACTION_IF uv_estados != 42 BEGIN FAIL ~fciwdelm.dlg: %uv_estados% estados, esperava 42~ END
+END
+COMPILE EVALUATE_BUFFER ~univo_eet/lib/feiticotempo.d~
+EXTEND_TOP ~id1006.bcs~ ~univo_eet/lib/chegada1.baf~ EVALUATE_BUFFER
+EXTEND_TOP ~iw1000.bcs~ ~univo_eet/lib/chegada2.baf~ EVALUATE_BUFFER
+// Na volta o mago puxa conversa no instante em que a cena termina e a interface ficava escondida: devolve uma vez, depois que ele encerra a historia.
+// O idimbltr (do proprio mod) tira o efeito 360 da ida: ele so o tirava dos companheiros que ja vem com roteiro, nunca dos criados.
+EXTEND_TOP ~bg1001.bcs~ ~univo_eet/lib/volta1.baf~
+EXTEND_TOP ~ar0406.bcs~ ~univo_eet/lib/volta2.baf~

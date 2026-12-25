@@ -1,0 +1,206 @@
+// Gerado por ferramentas/universo.py --gerar; nao editar a mao. O comum de um jogo da saga a venda nos outros (P54).
+INCLUDE ~univo_eet/lib/vender.tpa~
+
+
+ACTION_IF FILE_EXISTS_IN_GAME ~25spell.sto~ BEGIN
+  COPY_EXISTING ~25spell.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0potn79~ ~z0potn73~ ~z0potn85~ ~z0potn75~ ~z0potn77~ ~z0potn72~ ~z0potn76~ ~z0potn86~ ~z0potn82~ ~z0potn70~
+      ~z0potn71~ ~fcptn01~ ~z0potn87~ ~z0potn83~ ~z0potn84~ ~z0potn68~ ~z0potn66~ ~z0potn67~ ~z0potn69~ ~z0potn74~
+      ~z0potn80~ ~z0potn78~ ~z0potn81~ ~z0potn88~ ~z0misc31~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 5 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0wand42~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 10 estoque = 1 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~bdonoro.sto~ BEGIN
+  COPY_EXISTING ~bdonoro.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0potn79~ ~z0potn73~ ~z0potn85~ ~z0potn75~ ~z0potn77~ ~z0potn72~ ~z0potn76~ ~z0potn86~ ~z0potn82~ ~z0potn70~
+      ~z0potn71~ ~fcptn01~ ~z0potn87~ ~z0potn83~ ~z0potn84~ ~z0potn68~ ~z0potn66~ ~z0potn67~ ~z0potn69~ ~z0potn74~
+      ~z0potn80~ ~z0potn78~ ~z0potn81~ ~z0potn88~ ~z0misc31~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 5 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0wand42~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 10 estoque = 1 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~bdwaizah.sto~ BEGIN
+  COPY_EXISTING ~bdwaizah.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bowc02~ ~z0amul32~ ~z0amul31~ ~z0helm19~ ~z0helm18~ ~z0sper95~ ~z0brac18~ ~z0brac17~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 1 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0bull89~ ~z0bull87~ ~z0bull88~ ~z0bull90~ ~z0bull96~ ~z0arow90~ ~z0arow85~ ~z0arow99~ ~z0arow97~ ~z0arow88~
+      ~z0arow96~ ~z0arow95~ ~z0arow02~ ~z0arow87~ ~z0bolt02~ ~z0bolt05~ ~z0bolt93~ ~z0bolt96~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~bpding01.sto~ BEGIN
+  COPY_EXISTING ~bpding01.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bowc02~ ~z0amul32~ ~z0amul31~ ~z0helm19~ ~z0helm18~ ~z0sper95~ ~z0brac18~ ~z0brac17~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 1 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0potn79~ ~z0potn73~ ~z0potn85~ ~z0potn75~ ~z0potn77~ ~z0potn72~ ~z0potn76~ ~z0potn86~ ~z0potn82~ ~z0potn70~
+      ~z0potn71~ ~fcptn01~ ~z0potn87~ ~z0potn83~ ~z0potn84~ ~z0potn68~ ~z0potn66~ ~z0potn67~ ~z0potn69~ ~z0potn74~
+      ~z0potn80~ ~z0potn78~ ~z0potn81~ ~z0potn88~ ~z0misc31~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 5 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0wand42~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 10 estoque = 1 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0bull89~ ~z0bull87~ ~z0bull88~ ~z0bull90~ ~z0bull96~ ~z0arow90~ ~z0arow85~ ~z0arow99~ ~z0arow97~ ~z0arow88~
+      ~z0arow96~ ~z0arow95~ ~z0arow02~ ~z0arow87~ ~z0bolt02~ ~z0bolt05~ ~z0bolt93~ ~z0bolt96~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~highhedg.sto~ BEGIN
+  COPY_EXISTING ~highhedg.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0potn79~ ~z0potn73~ ~z0potn85~ ~z0potn75~ ~z0potn77~ ~z0potn72~ ~z0potn76~ ~z0potn86~ ~z0potn82~ ~z0potn70~
+      ~z0potn71~ ~fcptn01~ ~z0potn87~ ~z0potn83~ ~z0potn84~ ~z0potn68~ ~z0potn66~ ~z0potn67~ ~z0potn69~ ~z0potn74~
+      ~z0potn80~ ~z0potn78~ ~z0potn81~ ~z0potn88~ ~z0misc31~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 5 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0wand42~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 10 estoque = 1 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~kuork1.sto~ BEGIN
+  COPY_EXISTING ~kuork1.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0wand42~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 10 estoque = 1 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~kuoswald.sto~ BEGIN
+  COPY_EXISTING ~kuoswald.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0potn79~ ~z0potn73~ ~z0potn85~ ~z0potn75~ ~z0potn77~ ~z0potn72~ ~z0potn76~ ~z0potn86~ ~z0potn82~ ~z0potn70~
+      ~z0potn71~ ~fcptn01~ ~z0potn87~ ~z0potn83~ ~z0potn84~ ~z0potn68~ ~z0potn66~ ~z0potn67~ ~z0potn69~ ~z0potn74~
+      ~z0potn80~ ~z0potn78~ ~z0potn81~ ~z0potn88~ ~z0misc31~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~kusmith.sto~ BEGIN
+  COPY_EXISTING ~kusmith.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bowc02~ ~z0amul32~ ~z0amul31~ ~z0helm19~ ~z0helm18~ ~z0sper95~ ~z0brac18~ ~z0brac17~ ~z0ax2h90~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 1 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0bull89~ ~z0bull87~ ~z0bull88~ ~z0bull90~ ~z0bull96~ ~z0arow90~ ~z0arow85~ ~z0arow99~ ~z0arow97~ ~z0arow88~
+      ~z0arow96~ ~z0arow95~ ~z0arow02~ ~z0arow87~ ~z0bolt02~ ~z0bolt05~ ~z0bolt93~ ~z0bolt96~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~ribald.sto~ BEGIN
+  COPY_EXISTING ~ribald.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0dagg88~ ~z0dagg87~ ~z0halb88~ ~z0halb87~ ~z0bows97~ ~z0bows96~ ~z0bowl89~ ~z0bowl88~ ~z0bowc97~ ~z0bowc02~
+      ~z0bwlx93~ ~z0bwlx92~ ~z0bwhx92~ ~z0bwhx91~ ~z0amul32~ ~z0amul31~ ~z0staf97~ ~z0staf96~ ~z0swdc96~ ~z0swdc95~
+      ~z0club97~ ~z0swdb87~ ~z0swdb86~ ~z0swdl87~ ~z0swdl86~ ~z0slng97~ ~z0slng96~ ~z0helm19~ ~z0helm18~ ~z0sper97~
+      ~z0sper95~ ~z0brac18~ ~z0brac17~ ~z0ax1h92~ ~z0ax1h91~ ~z0ax2h89~ ~z0ax2h88~ ~z0flal92~ ~z0hamm86~ ~z0hamm85~
+      ~z0mace97~ ~z0mace96~ ~z0mstr87~ ~z0swdt87~ ~z0swdt86~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 1 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0potn79~ ~z0potn73~ ~z0potn85~ ~z0potn75~ ~z0potn77~ ~z0potn72~ ~z0potn76~ ~z0potn86~ ~z0potn82~ ~z0potn70~
+      ~z0potn71~ ~fcptn01~ ~z0potn87~ ~z0potn83~ ~z0potn84~ ~z0potn68~ ~z0potn66~ ~z0potn67~ ~z0potn69~ ~z0potn74~
+      ~z0potn80~ ~z0potn78~ ~z0potn81~ ~z0potn88~ ~z0misc31~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 5 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0wand42~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 10 estoque = 1 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0bull97~ ~z0bull89~ ~z0bull87~ ~z0bull88~ ~z0bull90~ ~z0bull91~ ~z0bull96~ ~z0arow92~ ~z0arow90~ ~z0arow85~
+      ~z0arow99~ ~z0arow97~ ~z0arow88~ ~z0arow96~ ~z0arow95~ ~z0arow02~ ~z0arow87~ ~z0arow89~ ~z0bolt97~ ~z0bolt02~
+      ~z0bolt05~ ~z0bolt93~ ~z0bolt96~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~sarbar01.sto~ BEGIN
+  COPY_EXISTING ~sarbar01.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0dagg88~ ~z0dagg87~ ~z0halb88~ ~z0halb87~ ~z0bows97~ ~z0bows96~ ~z0bowl89~ ~z0bowl88~ ~z0bowc97~ ~z0bowc02~
+      ~z0bwlx93~ ~z0bwlx92~ ~z0bwhx92~ ~z0bwhx91~ ~z0amul32~ ~z0amul31~ ~z0staf97~ ~z0staf96~ ~z0swdc96~ ~z0swdc95~
+      ~z0club97~ ~z0swdb87~ ~z0swdb86~ ~z0swdl87~ ~z0swdl86~ ~z0slng97~ ~z0slng96~ ~z0helm19~ ~z0helm18~ ~z0sper97~
+      ~z0sper95~ ~z0brac18~ ~z0brac17~ ~z0ax1h92~ ~z0ax1h91~ ~z0ax2h89~ ~z0ax2h88~ ~z0flal92~ ~z0hamm86~ ~z0hamm85~
+      ~z0mace97~ ~z0mace96~ ~z0mstr87~ ~z0swdt87~ ~z0swdt86~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 1 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0bull97~ ~z0bull89~ ~z0bull87~ ~z0bull88~ ~z0bull90~ ~z0bull91~ ~z0bull96~ ~z0arow92~ ~z0arow90~ ~z0arow85~
+      ~z0arow99~ ~z0arow97~ ~z0arow88~ ~z0arow96~ ~z0arow95~ ~z0arow02~ ~z0arow87~ ~z0arow89~ ~z0bolt97~ ~z0bolt02~
+      ~z0bolt05~ ~z0bolt93~ ~z0bolt96~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~taerum.sto~ BEGIN
+  COPY_EXISTING ~taerum.sto~ ~override~
+    PATCH_FOR_EACH item IN
+      ~z0bowc02~ ~z0amul32~ ~z0amul31~ ~z0helm19~ ~z0helm18~ ~z0sper95~ ~z0brac18~ ~z0brac17~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 1 estoque = 1 STR_VAR item END END
+    END
+    PATCH_FOR_EACH item IN
+      ~z0bull89~ ~z0bull87~ ~z0bull88~ ~z0bull90~ ~z0bull96~ ~z0arow90~ ~z0arow85~ ~z0arow99~ ~z0arow97~ ~z0arow88~
+      ~z0arow96~ ~z0arow95~ ~z0arow02~ ~z0arow87~ ~z0bolt02~ ~z0bolt05~ ~z0bolt93~ ~z0bolt96~
+    BEGIN
+      PATCH_IF FILE_EXISTS_IN_GAME ~%item%.itm~ BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 5 STR_VAR item END END
+    END
+  BUT_ONLY
+END
