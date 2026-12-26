@@ -14,3 +14,9 @@ def test_recusado_e_o_que_nao_anda_o_relogio():
 
 def test_so_o_parado_mexe_no_giro():
     assert "UVQGIRO" not in str(d.fases("ligado")) and str(d.fases("parado")).count("UVQGIRO") == 1
+
+
+def test_nenhuma_espera_passa_de_40_segundos():
+    for c in d.CASOS:
+        x = d.fases(c)
+        assert all(f"fase.{i}[.]" in d.passos(c) for i in range(4, len(x) + 1)) and max(ms for ms, _ in x) < 20000

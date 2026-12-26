@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Provar_estresse_feiticos andar: a equipe inteira anda, julgada pela posição no save (P180); falta a partida que confirma
+- Provar_cena_chegada --varre: um Escape por chegada, em instantes diferentes depois do adeus (P50)
+- P286: tom das falas do mago a decidir; direcao de ator em ingles nas falas da Visionaria (P19)
+- Candidata com 1750, 1760 e 1770 montada: 15 de 15; titulo oficial no nome dos diarios tem motivo
+- Respostas do Rafael (P275 aprovado, P276 como esta) e pedidos P283 a P285
 - Bloco 90: 1780 liberado pelo parise-linux, com os passos para por no mod
 - Provar_cena_chegada: rearma o capítulo e a cena a cada carregamento (P50); o save foi gravado com a cena ja disparada
 - Bloco 90: item recolhido depois da saida da area some (parise-linux)

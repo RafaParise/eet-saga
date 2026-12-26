@@ -33,6 +33,11 @@ def test_cada_vez_recarrega_e_so_escape_aperta_tecla():
     assert "Escape" in c.passos(2, True) and "Escape" not in c.passos(2, False)
 
 
+def test_a_varredura_aperta_um_escape_por_vez_cada_vez_mais_tarde():
+    x = c.passos(3, False, 0.25)
+    assert x.count("tecla:Escape") == 3 and [z for z in x.split() if z.startswith("espera")] == ["espera:0.01", "espera:0.26", "espera:0.51"]
+
+
 def test_a_vez_so_conta_com_a_conversa_desta_vez(tmp_path):
     """logo depois do LoadGame a variavel ainda vale 1, da vez passada"""
     roda = tmp_path / "x.lua"
@@ -44,6 +49,7 @@ function Infinity_GetClockTicks() return 0 end
 function uvLe() return sabe end
 function uvLog(x) saiu[#saiu + 1] = x end
 function uvFala() end function uvTick() end
+uvD = 0
 loadScreen = {{LoadGame = function() end}}
 {c.LUA}
 local fs = {{{corpo}}}
@@ -57,6 +63,9 @@ local agora, foi = 0, nil
 function Infinity_GetClockTicks() return agora end
 worldScreen, e = 'mundo', {{GetActiveEngine = function() return foi or 'opcoes' end, SelectEngine = function(_, m) foi = m end}}
 for _, t in ipairs({{5000, 6000, 8000}}) do agora = t uvTick() end assert(foi == 'mundo')
+worldPlayerDialogChoices = {{{{text = 'Saudacoes'}}, {{text = 'Ate logo.'}}}}
+uvFala() assert(saiu[#saiu]:find('^adeus')) agora = 9000 uvTick()
+assert(table.concat(saiu, ','):find('barra 2 1000 ms'))
 """)
     q = subprocess.run(["luajit", str(roda)], capture_output=True, text=True)
     assert q.returncode == 0, q.stderr

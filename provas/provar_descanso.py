@@ -28,8 +28,10 @@ def fases(caso):
     return out + [(9000, E(f'SetGlobalTimer("UVR{VEZES:02d}","GLOBAL",1)')), (2000, "uvLog('fim')")]
 
 
-def passos(_caso):
-    return "log:UVREF.chegou[.] foto:casa " + "log:UVREF.fase.20[.] log:UVREF.fase.40[.] foto:meio log:UVREF.fim foto:fim"
+def passos(caso):
+    """uma espera por fase: o foto_jogo.py encerra a partida se uma linha do log demora mais de 40 s (26/12, parou no 3º clique)"""
+    n = len(fases(caso))
+    return "log:UVREF.chegou[.] foto:casa " + " ".join(f"log:UVREF.fase.{i}[.]" + " foto:meio" * (i == n // 2) for i in range(4, n + 1)) + " log:UVREF.fim foto:fim"
 
 
 def ler(log):

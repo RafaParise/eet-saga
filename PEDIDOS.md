@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 105 |
 | Provado em cópia | 21 |
 | Em andamento | 49 |
-| Na fila | 19 |
+| Na fila | 23 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 83 |
 | Encerrado | 2 |
-| **Total** | **282** |
+| **Total** | **286** |
 
 ## ✅ Concluído (105)
 
@@ -203,7 +203,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
 | P276 | Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o que for acrescentado depois (a apoteose do discípulo de dragão e o voo são só exemplos) | Docs com um livro de regras da saga em português: 100% das regras (combate, salvamento, classes, kits, raças, magias, itens, descanso, morte, perícias), cada uma com livro e página, o que o jogo faz hoje medido no arquivo ou em jogo, e a decisão (igual ao livro, corrigida, ou o motor não permite e por quê); edição de base escolhida por ele; na versão final, programa em 0 para diferença sem motivo escrito; enredo original sem mudança |
 
-## 📋 Na fila (19)
+## 📋 Na fila (23)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -226,6 +226,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P240 | Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens | Na versão final: em todo encontro aleatório da saga o número de inimigos acompanha quantos são na equipe, contando os 2 convidados, com o mínimo por tamanho de equipe escrito em docs; medido em jogo com 1, 3, 6 e 8 pessoas; equipe pequena de nível 1 continua com chance de vencer; ganho de experiência medido antes e depois e dito a ele; o jogo não engasga com o grupo maior; saída 0 |
 | P281 | Icewind Dale 1 comeca sem nada; tudo o que se ganha nele (itens, livros, ouro, derrotas, inimigo mais forte, diário, notas) entra junto no Icewind Dale 2, da equipe e dos convidados | Na versão final, em partida: equipe e convidados chegam ao IWD1 sem nada; na ida ao IWD2 o que e da saga fica no baú e 100% do que veio do IWD1 chega com eles (item, carga, conteúdo de bolsa, ouro), contado no save; ficha (derrotas, inimigo mais forte, XP) e diário iguais antes e depois |
 | P282 | Voltar dos dois Icewind Dale para o lugar onde a saga parou com tudo o que se ganhou nos dois, sem perder nada fora do que a história tira, e poder usar e colecionar até o fim do Trono de Bhaal | Na versão final, em partida: do lugar de partida ao IWD1, ao IWD2 e de volta ao MESMO lugar, com 100% dos itens dos dois jogos, os da saga de volta do baú, convidados inclusive; e uma amostra desses itens segue na mochila, na bolsa e na Arca da Colecao até o fim do Trono |
+| P283 | Convidado que morre: não ressuscita sozinho na ida ao Vale; da para levar o corpo (no inventário) até ter feitiço, pergaminho ou templo, e ressuscita sem problema em qualquer jogo | Na versão final, em partida: convidado morto antes da ida a cada Vale e antes de cada passagem; o corpo vai com a equipe, sobrevive a salvar e carregar, e volta a vida por magia de sacerdote, pergaminho e templo, com ficha, itens e vaga de convidado iguais; quem morre sem corpo pelas regras tem o motivo escrito |
+| P284 | Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada | Na versão final: programa lista 100% das áreas de cada jogo e diz se da para voltar a ela depois do fim dele, com o caminho ou o motivo da história que impede; em partida, com cada jogo concluido: ida e volta a todos os outros, uma missão esquecida feita em cada um, sem travar a história e sem perder item, ficha ou diário |
+| P285 | Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta) | Na versão final: docs e guia do jogo com 100% das missões que se excluem e dos pontos sem volta de todos os jogos, tirados dos roteiros por programa; aviso em jogo antes de cada um, com o que se perde, e a escolha de seguir ou ficar; foto de um aviso em cada jogo |
+| P286 | Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide | Ele aprova o texto novo por escrito; na versão final: as falas aprovadas nas duas idas e nas duas voltas, com foto; nenhuma fala original do Icewind Dale mudada; cada fato citado conferido no texto do jogo |
 
 ## 💬 Aguarda decisão (3)
 

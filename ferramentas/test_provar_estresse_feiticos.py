@@ -1,4 +1,5 @@
 import struct
+import re
 import subprocess
 
 import provar_estresse_feiticos as e
@@ -187,17 +188,29 @@ def test_cada_dificuldade_so_ve_as_suas_partidas(tmp_path):
     assert e.proximo_resto(tmp_path, "normal") == "normal-resto3" and e.proximo_resto(tmp_path, "pesadelo") == "pesadelo-resto"
 
 
-def test_a_ordem_de_andar_espera_o_mundo_e_a_conversa_tem_resposta():
-    assert any("uvAnda()" in x and "return end" in x for _, x in e.fases(3, 4))
-    assert "UVANDOU" in e.LUA and list(e.CONVERSA.values()) == ["uvFala()"]
+def test_a_conversa_tem_resposta_e_a_luta_nao_espera_ordem_de_andar():
+    assert not any("MoveToPoint" in x for _, x in e.fases(3, 4)) and list(e.CONVERSA.values()) == ["uvFala()"]
+
+
+def test_a_equipe_inteira_recebe_a_ordem_cada_um_para_um_ponto():
+    """26/12: com uma pessoa so, o protagonista parado na boca de um beco a prendia, e o jogo levava a culpa"""
+    fs = [x for _, x in e.ordens([(8, 6), (24, 18), (40, 30)], ["EU", "UVT0"], 3) if "MoveToPoint" in x]
+    assert len(fs) == 3 and all("Player1" in x and '"UVT0"' in x for x in fs)
+    assert [re.findall(r"MoveToPoint\(\[(.+?)\]", x) for x in fs] == [["8.6", "24.18"], ["24.18", "40.30"], ["40.30", "8.6"]]
 
 
 def test_quem_andou_se_ve_pela_posicao_no_save():
-    """26/12: a pessoa parou a 6 pontos do destino, porque havia gente no ponto exato; a ordem nunca terminou e a prova a dava por presa"""
-    assert e.conferir(partida(), {"A": [], "B": []}, andou=False) == []
-    parada = {k: retrato(h, outro=pessoa(pos=(1, 1))) for k, h in (("venceu", 20000), ("recarregou", 20010))}
-    for andou in (True, False):
-        assert any("UVT1 nao andou" in x for x in e.conferir(partida(**parada), {"A": [], "B": []}, andou=andou))
+    a = {"EU": {"pos": (1040, 540)}, "UVT2": {"pos": (1040, 516)}, "UVT3": {"pos": (1080, 660)}}
+    assert e.parados(a, {"EU": {"pos": (1200, 540)}, "UVT2": {"pos": (1042, 522)}}) == ["UVT2", "UVT3"]
+    assert e.parados(a, {q: {"pos": (984, 784)} for q in a}) == []
+
+
+def test_andar_so_usa_partida_inteira(tmp_path, monkeypatch):
+    monkeypatch.setattr(e, "Leitor", lambda c: type("L", (), {"ler": lambda *a: b""})())
+    monkeypatch.setattr(e.pl, "ler_busca", lambda b: [])
+    (tmp_path / "normal-1de8").mkdir()
+    (tmp_path / "normal-1de8/jogo.log").write_text("UVREF contado\n")
+    assert e.andar(tmp_path, tmp_path) == 2
 
 
 def test_o_relogio_salta_uma_vez_so():
@@ -216,23 +229,3 @@ def test_o_destino_de_quem_anda_e_o_centro_de_uma_casa_livre_da_multidao():
         assert q[0] % 16 == 8 and q[1] % 12 == 6
         assert min(e.pl.dist(q, z) for z in multidao) >= 60 and e.pl.dist(q, eu) >= 60
     assert min(e.pl.dist(a, b) for a in ps for b in ps if a != b) >= 100
-
-
-def test_cada_tentativa_usa_outro_destino_e_diz_se_a_pessoa_ouviu():
-    txt = e.extra([(0, "AA", 1, True)], 45, [(1144, 666), (1000, 600)])
-    assert "uvPontos = {'1144.666','1000.600'}" in txt and "{x}" not in txt
-    assert "UVOUVIU" in e.LUA and "#uvPontos" in e.LUA
-
-
-def test_a_ordem_de_andar_troca_de_ponto_e_acaba_quando_ela_chega(tmp_path):
-    roda = tmp_path / "x.lua"
-    roda.write_text("""
-uvN, uvQ, vezes, chega = 5, 0, {}, false
-function Infinity_GetClockTicks() return 0 end
-function uvLe(n) return n == 'UVANDOU' and (chega and 1 or 0) or #vezes end
-function uvA(x) local q = x:match('MoveToPoint%(%[(.-)%]') if q then vezes[#vezes + 1] = q end end
-function uvLog(x) print(x) end
-""" + e.extra([], 45, [(8, 6), (24, 18)]) + "uvLog = print while uvAnda() do end print(table.concat(vezes, ' ')) uvAndando, chega = 3, true assert(not uvAnda())")
-    r = subprocess.run(["luajit", str(roda)], capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr
-    assert r.stdout.split("\n")[:3] == ["nao andou, ouviu 7", "8.6 24.18 8.6 24.18 8.6 24.18 8.6", "andou em 3"]

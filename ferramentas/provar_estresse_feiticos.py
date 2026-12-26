@@ -4,9 +4,10 @@
 A lista sai dos dados (auditar_feiticos.do_jogador: pergaminhos, faixas de sacerdote e poderes de classe). `armar` poe em cada feitico da COPIA dois efeitos 265 (variavel global):
 UVF<n> em quem lanca e UVH<n> em quem recebe. Assim o jogo mesmo diz quais sairam, por lado, e quais acertaram alguem; nada mais no feitico muda. `desarmar` devolve os arquivos.
 A cada onda, o lado A (aliado) e o lado B (inimigo) recebem feiticos DIFERENTES que ainda nao sairam do lado deles, ate acabar a lista. Depois o lado B morre, passa mais de um dia,
-a equipe anda, grava, RECARREGA e grava de novo.
+grava, RECARREGA e grava de novo. Se a equipe anda depois da luta, quem diz e o `andar`.
 Uso: python3 provar_estresse_feiticos.py armar|desarmar|listar COPIA
      python3 provar_estresse_feiticos.py provar COPIA DESTINO --resto [--pesadelo]     mais uma partida, so com os feiticos que nessa dificuldade ainda nao sairam dos dois lados
+     python3 provar_estresse_feiticos.py andar COPIA DESTINO [--parte normal-3de8,...]     recarrega a ultima gravacao de cada partida ja jogada e manda a equipe andar; ~1 min cada
      python3 provar_estresse_feiticos.py cobertura COPIA DESTINO     quantos sairam dos dois lados em cada dificuldade, e quais faltam (0 = nenhum)
      python3 provar_estresse_feiticos.py provar COPIA DESTINO --parte K/N [--gente 45] [--ondas 20] [--semente 180] [--pesadelo] [--so-comparar]     uma partida com 1/N da lista, ~4 min; --pesadelo = Legado de Bhaal
 Limite do MOTOR (26/12, lido no executavel e em duas quedas): so cabem 2000 efeitos visuais vivos ao mesmo tempo (CGameObjectArray::Add, numeros 0 a 1999, valendo depois de 15.000 objetos criados na sessao).
@@ -18,6 +19,7 @@ import collections
 import json
 import random
 import re
+import shutil
 import struct
 import sys
 from pathlib import Path
@@ -190,20 +192,6 @@ function uvFecha()
     uvLog('janela ' .. uvJanelas)
   end
 end
--- a equipe tem de andar DEPOIS da luta, mas pelo relogio do mundo: um Parar o Tempo atrasado (36 s) congela todos, e a ordem dada nele se perde (26/12)
--- cada tentativa vai para outro ponto, todos no centro de uma casa do mapa de busca: MoveToPoint, e nao o NoInterrupt: esse nao aceita cancelar, e quem travou num gargalo ouviu 1 ordem de 7 (26/12)
-uvAndando = 0
-function uvAnda()  -- true = ainda nao chegou: a fase volta para a vez dela
-  if uvLe('UVANDOU') > 0 then uvLog('andou em ' .. uvAndando) return false end
-  if uvAndando >= 50 then uvLog('nao andou, ouviu ' .. uvLe('UVOUVIU')) return false end
-  if uvAndando % 8 == 0 then
-    uvA('ActionOverride("UVT1",ClearActions(Myself))') uvA('ActionOverride("UVT1",IncrementGlobal("UVOUVIU","GLOBAL",1))')
-    uvA('ActionOverride("UVT1",MoveToPoint([' .. uvPontos[uvAndando / 8 % #uvPontos + 1] .. ']))') uvA('ActionOverride("UVT1",SetGlobal("UVANDOU","GLOBAL",1))')
-  end
-  uvAndando = uvAndando + 1
-  uvN, uvQ = uvN - 1, Infinity_GetClockTicks() + 3000
-  return true
-end
 function uvPoe(nome, x) uvA('SetGlobal("' .. nome .. '","GLOBAL",' .. x .. ')') end
 -- le o que saiu na onda passada e manda a proxima: nunca o mesmo feitico nos dois lados da mesma onda, senao a variavel nao diria de quem foi
 function uvOnda(k)
@@ -275,11 +263,10 @@ def destinos(casas, multidao, eu, quantos=4):
     return out
 
 
-def extra(ls, gente, pontos=((0, 0),)):
+def extra(ls, gente):
     """ls: a saida de da_parte"""
     s = ",".join(f"[{k}]={{'{n.lower()}',{alvo},{'true' if h else 'false'},{i}}}" for k, (i, n, alvo, h) in enumerate(ls))
-    ps = ",".join(f"'{x}.{y}'" for x, y in pontos)
-    return LUA + f"uvPontos = {{{ps}}}\nuvS, uvGente, uvOrdem, uvFeito = {{{s}}}, {gente}, {{}}, {{A={{}}, B={{}}}}\n"
+    return LUA + f"uvS, uvGente, uvOrdem, uvFeito = {{{s}}}, {gente}, {{}}, {{A={{}}, B={{}}}}\n"
 
 
 def fases(gente, ondas):
@@ -291,7 +278,7 @@ def fases(gente, ondas):
            (3000, f"for n = 0, {gente - 1} do for _, q in ipairs({{'A','B'}}) do uvA('ActionOverride(\"UV'..q..string.format('%03d', n)..'\",ClearActions(Myself))') end end"),
            (5000, f"for n = 0, {gente - 1} do uvA('ActionOverride(\"UVB'..string.format('%03d', n)..'\",Kill(Myself))') end"),
            # UM salto so: dois seguidos (ou dois descansos) deixam efeito vencido em gente da area mesmo sem luta; um, nao. Esse caso se prova a parte, em provar_tempo_parado.py (26/12)
-           (5000, ""), (ASSENTA, E("AdvanceTime(9000)")), (ASSENTA, ""), (9000, "if uvAnda() then return end"), (5000, salva), (500, "uvLog('venceu')"),
+           (5000, ""), (ASSENTA, E("AdvanceTime(9000)")), (ASSENTA, ""), (9000, ""), (5000, salva), (500, "uvLog('venceu')"),
            (1000, E('SetGlobal("UVSUJO","GLOBAL",1)')), (12000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-3')"), (5000, salva), (500, "uvLog('fim')")]
     return [(ms, "uvFecha() " + pe.SOLTA + x) for ms, x in fs]
 
@@ -403,7 +390,7 @@ def proximo_resto(destino, dif):
     return nome
 
 
-def conferir(snaps, faltou, andou=True):
+def conferir(snaps, faltou):
     """[problema]"""
     ruim = [f"lado {q}: {len(ns)} feitico(s) nao sairam: {' '.join(ns[:30])}" for q, ns in faltou.items() if ns]
     a, vc, re_ = snaps["comeco"], snaps["venceu"], snaps["recarregou"]
@@ -417,9 +404,6 @@ def conferir(snaps, faltou, andou=True):
         for q, f in s["equipe"].items():
             if q in a["equipe"] and f["estado"] & ~a["equipe"][q]["estado"]:
                 ruim.append(f"{nome}: {q} com estado {f['estado']:#x} que nao tinha no comeco")
-    # quem julga e a posicao no save: com alguem parado no ponto exato a ordem de andar nunca termina, e a pessoa que chegou a 6 pontos dele levava culpa (pesadelo 4/4, 26/12)
-    if "UVT1" in vc["equipe"] and vc["equipe"]["UVT1"]["pos"] == snaps["lutou"]["equipe"].get("UVT1", {}).get("pos"):
-        ruim.append("UVT1 nao andou depois da luta" + ("" if andou else ", nem com a ordem repetida por 150 s"))
     if ficou := no_labirinto(snaps["lutou"]) & no_labirinto(vc):
         ruim.append(f"entrou no Labirinto na luta e nao voltou: {sorted(ficou)}")
     luta = any(f["ea"] >= 200 and not f["estado"] & MORTO for f in vc["gente"].values())
@@ -428,9 +412,54 @@ def conferir(snaps, faltou, andou=True):
     return ruim
 
 
+def ordens(pontos, nomes, rodadas=3):
+    """a equipe inteira anda junta, cada um para um ponto: com uma pessoa so, o protagonista parado na boca de um beco da muralha a prendia (26/12)"""
+    quem = ["Player1" if q == "EU" else f'"{q}"' for q in nomes]
+    fs = [(3000, "uvLog('comeca')")]
+    for k in range(rodadas):
+        fs.append((10000, " ".join(E(f"ActionOverride({q},{z})") for m, q in enumerate(quem)
+                                   for z in ("ClearActions(Myself)", "MoveToPoint([{}.{}])".format(*pontos[(k + m) % len(pontos)])))))
+    return [*fs, (5000, E("SaveGame(1)")), (500, "uvLog('fim')")]
+
+
+def parados(antes, depois, perto=20):
+    """quem nao saiu do lugar. Quem julga e a posicao no save: o MoveToPoint nunca se da por encerrado, nem com gente sa parada no ponto exato (26/12)"""
+    return sorted(q for q, f in antes.items() if q not in depois or pl.dist(f["pos"], depois[q]["pos"]) < perto)
+
+
+def andar(copia, destino, so=()):
+    """a equipe anda depois de cada luta ja jogada? Recarrega a ultima gravacao dela, sem combate, e da tres ordens a cada um. ~1 min por partida"""
+    l, d, casos, base, passos = Leitor(copia), destino / "andar", {}, {}, {}
+    livre = pl.ler_busca(l.ler(f"{AREA}sr".lower(), "bmp"))
+    for f in sorted(destino.glob("*-*/jogo.log")):
+        n = f.parent.name
+        if not re.fullmatch(r"(normal|pesadelo)-(\d+de\d+|resto\d*)", n) or so and n not in so or not inteiras([((), f.read_text(errors="replace"))]):
+            continue
+        base[n] = d / "base" / n
+        shutil.rmtree(base[n], ignore_errors=True)
+        shutil.copytree(pe.novo_em(f.parent / "fim", f.parent / "venceu"), base[n])
+        eq, are = ler(base[n])["equipe"], pl.ler_area(pas.ler_sav(pas.arquivo(base[n], "baldur.sav").read_bytes())[f"{AREA}.ARE"])
+        livres, alcanca = pl.candidatas(livre, are)[:2]
+        pontos = destinos(set(livres) & set(alcanca), [*are["gente"], *(z["pos"] for z in eq.values())], eq["EU"]["pos"], 6)
+        if not pontos:
+            sys.exit(f"{n}: sem lugar livre em {AREA} para a equipe andar")
+        casos[n], passos[n] = ordens(pontos, eq), "log:UVREF.fim " * 3 + "saves:s,1 foto:fim"
+    if not casos:
+        print("SEM PROVA: nenhuma partida inteira em", destino)
+        return 2
+    p.rodar(copia, d, casos, passos, base=base, extra=extra([], 0), ganchos=CONVERSA, juntos=1, prazo=240)
+    pior = 0
+    for n in casos:
+        s = pe.novo_em(d / n / "s", None) if (d / n / "s").is_dir() else None
+        fica = parados(ler(base[n])["equipe"], ler(s)["equipe"]) if s else None
+        print(f"{n}:", "SEM PROVA, nao gravou" if fica is None else "a equipe inteira andou" if not fica else f"nao sairam do lugar: {' '.join(fica)}")
+        pior = max(pior, 2 if fica is None else int(bool(fica)))
+    return pior
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("acao", choices=("armar", "desarmar", "listar", "provar", "cobertura"))
+    ap.add_argument("acao", choices=("armar", "desarmar", "listar", "provar", "cobertura", "andar"))
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path, nargs="?")
     ap.add_argument("--base", type=Path, default=can.BASE)
@@ -463,6 +492,8 @@ def main(argv=None):
             print("  faltam:", *(z[1] for z in r[:60]))
             print("  lancados sem acertar ninguem, sempre:", *sem_alvo_nunca(todos, js))
         return int(bool(falta))
+    if o.acao == "andar":
+        return andar(o.copia, o.destino, () if o.parte == "1/1" else o.parte.split(","))
     if o.resto:
         dif = "pesadelo" if o.pesadelo else "normal"
         ls = resto(todos, js := jogadas(o.destino, dif, todos))
@@ -479,15 +510,7 @@ def main(argv=None):
         partida.mkdir(parents=True, exist_ok=True)
         for x in o.base.iterdir():
             (partida / x.name).write_bytes(arquivos.get(x.name) or x.read_bytes())
-        g = arquivos["BALDUR.gam"]
-        eu = struct.unpack_from("<HH", g, struct.unpack_from("<I", g, 0x20)[0] + 352 + 0x20)
-        are = pl.ler_area(pas.ler_sav(arquivos["BALDUR.SAV"])[f"{AREA}.ARE"])
-        livres, alcanca = pl.candidatas(pl.ler_busca(l.ler(f"{AREA}sr".lower(), "bmp")), are)[:2]
-        pontos = destinos(set(livres) & set(alcanca), are["gente"], eu)
-        if not pontos:
-            sys.exit(f"sem lugar livre em {AREA} para a equipe andar depois da luta")
-        print("destinos:", *pontos)
-        ajuda, fs = extra(ls, o.gente, pontos), fases(o.gente, o.ondas)
+        ajuda, fs = extra(ls, o.gente), fases(o.gente, o.ondas)
         espera = lambda n, k: f"log:UVREF.{n} " * max(4, 2 + o.ondas * ONDA // 40000) + f"saves:{n},{k} "  # noqa: E731
         passos = espera("comeco", 1) + "log:UVREF.onda.3 foto:luta1 log:UVREF.onda.6 foto:luta2 " + "log:UVREF.lutou " * 7 + espera("lutou", 2) + "log:UVREF.venceu " * 5 + espera("venceu", 3) + "foto:venceu " + espera("fim", 4)
         r = p.rodar(o.copia, o.destino, {caso: fs}, {caso: passos}, base=partida, extra=ajuda, ganchos=CONVERSA, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(o.pesadelo)}",), prazo=1100)
@@ -521,8 +544,7 @@ def main(argv=None):
     print("fica para sempre:", *(f"{r or '-'}:{'/'.join(map(str, sorted(z)))}" for r, z in sorted(fica.items())))
     a_mais = snaps["venceu"]["outros"] - snaps["comeco"]["outros"]
     print("gente que a luta deixou na area:", dict(a_mais))
-    print("ordem de andar:", *re.findall(r"UVREF (andou em \d+|nao andou.*)", log))
-    ruim = conferir(snaps, faltou, "UVREF nao andou" not in log)
+    ruim = conferir(snaps, faltou)
     print(*ruim or ["tudo certo"], sep="\n")
     return int(bool(ruim))
 
