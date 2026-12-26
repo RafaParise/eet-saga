@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 105 de 259 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 106 de 270 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -320,8 +320,19 @@ Ainda sem lugar nas seções acima.
 - P255 📋 O familiar dos recrutáveis age sozinho: segue o dono, ataca inimigos e o resto, por roteiro automático
 - P256 📋 Recrutável que só alcança a magia lendo pergaminho não começa com familiar: só ganha um se o Rafael fizer isso jogando
 - P257 📋 O familiar de cada recrutável é escolhido pela história, personalidade e características dele, entre todos os familiares (originais e acrescentados)
-- P258 📋 Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms
+- P258 ✅ Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms
 - P259 📋 Criatura evocada específica vira companheira do recrutável, personalizada como os familiares, só no que o Rafael aprovar da revisão
+- P260 📋 Analisar TODOS os companheiros da saga que evocam criatura específica que só eles podem, e aplicar a decisão A a cada um (os exemplos Tiax, Faldorn e Hexxat são regra geral)
+- P261 📋 Companheiro animal ou criatura pode ser guardado no inventário; animal grande e morto-vivo num compartimento mágico ou artefato que caiba na história do jogo
+- P262 📋 Companheiro animal e familiar podem ser ressuscitados por poder ou pergaminho, e tudo volta como se nunca tivessem morrido
+- P263 📋 Patrulheiro pode escolher ter ou não um animal como companheiro
+- P264 📋 Todo recrutável em que caiba já começa com familiar ou animal companheiro, escolhido pela personalidade, história e contexto dele
+- P265 📋 Toda criatura morta deixa cadáver que fica no lugar até a equipe descansar ou viajar, inclusive recrutáveis e personagens criados
+- P266 📋 O cadáver de companheiro, familiar ou animal pode ser coletado e carregado no inventário, ocupando espaço e peso, como os corpos das missões; ao ressuscitar, o ícone some e ele surge do feitiço, como o familiar
+- P267 📋 Ícone de cadáver próprio para cada recrutável e para cada personagem da equipe que o Rafael trouxe
+- P268 📋 Para personagem criado depois, ícone de cadáver genérico por raça, sexo e tipo de personagem
+- P269 📋 Familiares e companheiros não ocupam o limite de criaturas evocadas
+- P270 📋 Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
@@ -357,10 +368,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 259 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 270 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 120 componentes, um a um |
 
-Em números: 463 programas em Python e 1412 testes automáticos.
+Em números: 466 programas em Python e 1422 testes automáticos.
 
 ## Como o trabalho é conferido
 

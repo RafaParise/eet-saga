@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""provar_ida_ao_vale.py - ida e volta aos dois Icewind Dale com seis na equipe, dois convidados e três familiares, numa CÓPIA (P82; pc-linux, 26/12/2026)
+
+É a provar_viagem.py da EET (a conversa com o Maladernoth, a cena de ida e a de volta do próprio jogo) com mais cinco ao lado: Minsc e Dynaheir como
+7º e 8º, e o familiar do protagonista e de dois criados. Um dos familiares leva um item de marca. Confere em cada parada quem está com a equipe,
+e na volta: vida, itens e dono de cada um, e a equipe pelas mesmas contas da prova da EET.
+Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--so-comparar]     ~4 min
+     --segunda: Athkatla e Icewind Dale 2 (IW1000); sem ela, Barba de Ulgoth e Icewind Dale 1 (ID1006)
+     --mochila: o familiar do 2º viaja guardado na mochila do dono
+     --sem-convidados, --sem-familiares: controle, para saber de quem é o defeito
+Saída 0 = os cinco foram e voltaram iguais; 1 = sumiu ou mudou algo; 2 = a partida não chegou lá
+"""
+import argparse
+import re
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
+
+import provar_dois_convidados as dois  # noqa: E402
+import provar_viagem as vi  # noqa: E402
+
+p, r, v, c = vi.p, vi.r, vi.v, vi.c
+BASE = Path.home() / ".cache/eet-prova-volta/base"
+SAVES = Path.home() / "Jogos/_saves-do-windows"
+DONOS = ("Player1", '"UVT0"', '"UVT1"')
+BICHOS = ("uvfam0", "uvfam1", "uvfam2")
+MARCA = "MISC07"  # colar comum: vai com o 3º familiar
+FAMILIAR = dois.FAMILIAR
+
+
+def equipe():
+    """o save do Rafael de onde a prova da EET tira os criados (só leitura)"""
+    return next(iter(sorted(x for x in SAVES.glob("**/000000007-(Rafael Parise)-Pr*") if "Morte De Gorion" in str(x))), None)
+
+
+def em(quem, *acoes):
+    return " ".join(r.eval_(f'ActionOverride("{quem}",{a})') for a in acoes)
+
+
+def extras(convidados=True, familiares=True):
+    """o que se faz antes da viagem, no lugar em que o save começa: [(ms, Lua)]"""
+    ev = r.eval_
+    cria = " ".join(f"C:CreateCreature('{f}') " + em(q, "SetNumTimesTalkedTo(1)", "ClearActions(Myself)") for q, f in dois.DOIS.items())
+    # a ordem é a da conversa de convite: global primeiro. Com ele por último, quem acabou de ser criado fica para trás na primeira viagem (visto em 26/12)
+    vira = " ".join(em(q, "MakeGlobalOverride()", "ChangeEnemyAlly(Myself,FAMILIAR)", "AddFamiliar()", *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")),
+                       "JumpToObject(Player1)") for q in dois.DOIS)
+    chama = [(5000, ev(f'ActionOverride({q},ReallyForceSpellRES("SPWI123",{q}))')) for q in DONOS]  # uma de cada vez: juntas, só um nasce
+    if not convidados:
+        cria = vira = ""
+    if not familiares:
+        chama = [(1000, "")] * 3  # as fases contam igual com e sem eles
+    return [(3000, ev('SetGlobal("TUTFAM01","GLOBAL",1)') + " " + cria), (4000, vira), *chama, (2000, "uvLog('nomes')")]
+
+
+def fases(rota, mochila=False, convidados=True, familiares=True):
+    base = vi.fases(rota)
+    marca = r.eval_(f'ActionOverride("uvfam2",GiveItemCreate("{MARCA}",Myself,1,0,0))')
+    if not familiares:
+        marca = ""
+    if mochila:  # as mesmas ações da conversa "entre na mochila": a conversa dele escolhe o item certo da forma
+        marca += " " + r.eval_('ActionOverride("uvfam1",Dialogue("UVT0"))')
+    return [base[0], *extras(convidados, familiares), base[1], (9000, marca), *base[2:]]
+
+
+def lua(rota, mochila=False, **quem):
+    acha = ", ".join(f"'{x}'" for x in vi.ACHA + rota["falas"] + (["mochila"] if mochila else []))
+    fala = re.sub(r"uvAcha = \{.*?\}", lambda _: f"uvAcha = {{{acha}}}", vi.conv.FALA, count=1)
+    return r.MOTOR + fala + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases(rota, mochila, **quem)) + "}\n"
+
+
+def passos(rota, mochila=False):
+    """os da prova da EET, com as fases dela empurradas pelas minhas"""
+    k = len(extras()) + 1
+    t, novo = vi.passos(rota), []
+    for x in t:
+        if m := re.search(r"UVREF\.fase\.(\d+)", x):
+            n = int(m[1])
+            x = x.replace(f"fase.{n}[", f"fase.{n if n == 1 else n + k - 1 if n == 2 else n + k}[")
+        novo.append(x)
+    return novo
+
+
+def locais(b):
+    """{nome: valor} das variáveis guardadas na ficha (efeito 187)"""
+    o, n = struct.unpack_from("<II", b, 0x2C4)
+    return {c.txt(b[i + 0xA0:i + 0xC0]).upper(): struct.unpack_from("<i", b, i + 0x14)[0] for i in range(o, o + 264 * n, 264) if struct.unpack_from("<I", b, i + 8)[0] == 187}
+
+
+def donos(save):
+    """{pessoa da equipe: vaga do familiar dela}"""
+    g = v.gam_de(save).read_bytes()
+    o, n = struct.unpack_from("<II", g, 0x20)
+    out = {}
+    for i in range(o, o + 352 * n, 352):
+        a, t = struct.unpack_from("<II", g, i + 4)
+        b = g[a:a + t]
+        nome = "Player1" if struct.unpack_from("<H", g, i + 2)[0] == 0 else c.txt(b[0x280:0x2A0])
+        out[nome] = {x: y for x, y in locais(b).items() if x.startswith("UVFAM")}
+    return out
+
+
+def os_cinco(s):
+    """{nome: dados} dos convidados e familiares, os do jogo e os da nossa vaga"""
+    return {n.upper(): x for n, x in s["fora"].items() if n.upper() in dois.DOIS or (x["ea"] == FAMILIAR and "fam" in n.lower()) or n.lower() in BICHOS}
+
+
+def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, familiares=True):
+    """o que mudou com os cinco; gente e quem = {parada: ...}, lugares = {parada: área esperada}"""
+    ruim, a = [], os_cinco(gente["antes"])
+    nela = {n for n, x in a.items() if x["area"] == lugares["antes"] and x["ea"] == FAMILIAR}
+    esperados, bichos = set(dois.DOIS) if convidados else set(), (3 - mochila) * familiares
+    if falta := esperados - nela:
+        return [f"SEM PROVA: antes da viagem {sorted(falta)} não estava com a equipe"]
+    if len(nela - set(dois.DOIS)) != bichos:
+        return [f"SEM PROVA: esperava {bichos} familiares soltos antes da viagem, vieram {sorted(nela - set(dois.DOIS))}"]
+    for parada in ("chegada", "volta"):
+        d = os_cinco(gente[parada])
+        for n in sorted(nela):
+            x = d.get(n)
+            if not x or x["area"] != lugares[parada] or x["ea"] != FAMILIAR:
+                ruim.append(f"{parada}: {n} não está com a equipe: {x and (x['area'], x['ea'])}")
+                continue
+            if x["vida"] != a[n]["vida"]:
+                ruim.append(f"{parada}: {n} tinha {a[n]['vida']} de vida máxima e tem {x['vida']}")
+            if sorted(x["itens"]) != sorted(a[n]["itens"]):
+                ruim.append(f"{parada}: {n} itens {sorted(a[n]['itens'])} -> {sorted(x['itens'])}")
+        if quem[parada] != quem["antes"]:
+            ruim.append(f"{parada}: o que os donos guardam mudou: {quem['antes']} -> {quem[parada]}")
+        for q, x in gente["antes"]["equipe"].items():
+            y = gente[parada]["equipe"].get(q)
+            if y and (y["vida"], y["con"]) != (x["vida"], x["con"]):
+                ruim.append(f"{parada}: {q} vida e Constituição {(x['vida'], x['con'])} -> {(y['vida'], y['con'])}")
+    if mochila:
+        for parada in ("antes", "chegada", "volta"):
+            com = [q for q, x in gente[parada]["equipe"].items() if any(i.startswith("UVF") for i in x["itens"])]
+            if parada == "antes" and com != ["UVT0"]:
+                return [f"SEM PROVA: o familiar não entrou na mochila do dono: {com}"]
+            if com != ["UVT0"]:
+                ruim.append(f"{parada}: o familiar guardado não está na mochila do dono; em baú: {baus[parada]}")
+    return ruim
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--base", type=Path, default=BASE)
+    ap.add_argument("--equipe", type=Path)
+    ap.add_argument("--segunda", action="store_true")
+    ap.add_argument("--mochila", action="store_true")
+    ap.add_argument("--sem-convidados", action="store_true")
+    ap.add_argument("--sem-familiares", action="store_true")
+    ap.add_argument("--so-comparar", action="store_true")
+    a = ap.parse_args(argv)
+    a.equipe = a.equipe or equipe()
+    rota, com = vi.ROTAS[a.segunda], {"convidados": not a.sem_convidados, "familiares": not a.sem_familiares}
+    if not a.so_comparar:
+        p.jogar(a, lua(rota, a.mochila, **com), passos(rota, a.mochila), 4)
+    lidas, gente, quem, baus = {}, {}, {}, {}
+    for nome in vi.PARADAS:
+        s = v.ultimo(a.destino / "partida" / nome)
+        if not s:
+            print(f"SEM PROVA: a partida não chegou a {nome}")
+            return 2
+        x = lidas[nome] = vi.pas.ler(s)
+        gente[nome], quem[nome] = p.ler(s), donos(s)
+        baus[nome] = [f"{k} {i}" for k, its in x["baus"].items() for i in its if i.startswith("UVF")]
+        print(f"{nome}: {x['area']}, {len(x['fichas'])} na equipe, {sum(x['itens'].values())} itens com ela |", {n: (y["area"], y["ea"], y["vida"], len(y["itens"])) for n, y in os_cinco(gente[nome]).items()})
+    log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
+    ruim = vi.comparar(lidas, log, rota) + comparar(gente, dict(zip(vi.PARADAS, (rota["de"], rota["chega"], rota["de"]))), quem, baus, a.mochila, **com)
+    ruim += ["Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]
+    print(*ruim or ["todos os que saíram com a equipe foram e voltaram, com a vida e os itens"], sep="\n")
+    return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""provar_dono_fora.py - o familiar de quem sai da equipe, numa CÓPIA (P229, P236; univo-core, 26/12/2026)
+
+No BG2 (AR0700) a Aerie entra na vaga do 6º, chama o familiar, é dispensada, a equipe viaja sem ela, e ela volta. Em cada parada: onde está o familiar e quanta vida
+a Aerie tem. O pedido: dispensada, o familiar fica com ELA e a vida extra também; na volta, os dois voltam juntos.
+Uso: python3 provar_dono_fora.py COPIA DESTINO [--base SAVE_DO_BG2] [--so-comparar]     ~3 min
+Saída 0 = como no pedido; 1 = algo diferente; 2 = sem prova
+"""
+import argparse
+import struct
+import sys
+from pathlib import Path
+
+import provar_trono as t
+
+pp = t.pp
+DONA, LONGE = "AERIE", "AR0800"
+PARADAS = ("antes", "junto", "saiu", "longe", "voltou")
+
+
+def fases():
+    ev, salva = pp.r.eval_, pp.r.eval_("SaveGame(1)")
+
+    def ela(*acoes):
+        return " ".join(ev(f'ActionOverride("{DONA}",{x})') for x in acoes)
+    return [(8000, ev('SetGlobal("TUTFAM01","GLOBAL",1)') + " " + ev("ActionOverride(Player6,LeaveParty())") + " " + ev(f'MoveGlobal("AR0700","{DONA}",[912.660])')),
+            (8000, ela("ClearActions(Myself)", "SetNumTimesTalkedTo(1)", "JoinParty()")), (7000, salva),
+            (7000, ela(f'ReallyForceSpellRES("SPWI123","{DONA}")')), (7000, salva),
+            (12000, ela("LeaveParty()")), (7000, salva),
+            (20000, f"game:SelectAll() uvC:MoveToArea('{LONGE}')"), (7000, salva),
+            (9000, ev(f'MoveGlobalObject("{DONA}",Player1)')), (9000, ela("ClearActions(Myself)", "JoinParty()")), (7000, salva), (2000, "uvLog('fim')")]
+
+
+def passos():
+    r = pp.v.ABRE
+    for i, (n, parada) in enumerate(zip((3, 5, 7, 9, 12), PARADAS), 1):
+        r += f"log:UVREF.faz.{n}[.] log:UVREF.faz.{n}[.] foto:{parada} saves:{parada},{i} "
+    return r.split()
+
+
+def ler(save):
+    """{área da equipe, na equipe?, vida da dona, área dela, familiar: (área, nível)}"""
+    g = pp.v.gam_de(save).read_bytes()
+    x = {"equipe": "", "dentro": False, "vida": None, "dona": None, "bicho": None}
+    for onde, desloc in ((True, 0x20), (False, 0x30)):
+        o, n = struct.unpack_from("<II", g, desloc)
+        for p in range(o, o + 352 * n, 352):
+            co, ct = struct.unpack_from("<II", g, p + 4)
+            b, area = g[co:co + ct], pp.c.txt(g[p + 0x18:p + 0x20]).upper()
+            nome = pp.c.txt(b[0x280:0x2A0]).upper()
+            if onde and struct.unpack_from("<H", g, p + 2)[0] == 0:
+                x["equipe"] = area
+            if nome == DONA:
+                x |= {"dentro": onde, "vida": struct.unpack_from("<H", b, 0x26)[0], "dona": area}
+            if nome.startswith("UVFAM"):
+                x["bicho"] = (area, b[0x234])
+    return x
+
+
+def comparar(s):
+    ruim, extra = [], (s["junto"]["vida"] or 0) - (s["antes"]["vida"] or 0)
+    if not s["antes"]["dentro"] or not s["junto"]["bicho"] or extra <= 0:
+        return [f"SEM PROVA: a dona não entrou ou o familiar não nasceu: {s['antes']} / {s['junto']}"]
+    for n in ("saiu", "longe"):
+        if s[n]["dentro"]:
+            return [f"SEM PROVA: em '{n}' ela ainda está na equipe"]
+    if s["longe"]["equipe"] != LONGE:
+        return [f"SEM PROVA: a equipe não viajou: {s['longe']['equipe']}"]
+    for n in ("saiu", "longe", "voltou"):
+        if s[n]["vida"] != s["junto"]["vida"]:
+            ruim.append(f"{n}: a vida dela era {s['junto']['vida']} e está em {s[n]['vida']}")
+        if not s[n]["bicho"] or s[n]["bicho"][0] != s[n]["dona"]:
+            ruim.append(f"{n}: ela está em {s[n]['dona']!r} e o familiar em {s[n]['bicho'] and s[n]['bicho'][0]!r}")
+    if not s["voltou"]["dentro"]:
+        ruim.append("voltou: ela não entrou de novo na equipe")
+    return ruim
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--base", type=Path, default=t.BASE)
+    ap.add_argument("--so-comparar", action="store_true")
+    a = ap.parse_args(argv)
+    a.consertado = False
+    if not a.so_comparar and t.jogar(a, t.moldura(fases()), passos()):
+        return 2
+    lidas = {}
+    for n in PARADAS:
+        s = pp.v.ultimo(a.destino / "partida" / n)
+        if not s:
+            print(f"SEM PROVA: a partida não chegou a {n}")
+            return 2
+        lidas[n] = ler(s)
+        print(n, lidas[n])
+    ruim = comparar(lidas)
+    print(*ruim or ["o familiar e a vida extra ficam com a dona, fora e na volta"], sep="\n")
+    return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

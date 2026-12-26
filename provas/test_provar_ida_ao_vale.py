@@ -1,0 +1,64 @@
+"""provar_ida_ao_vale.py: o que a comparação cobra dos cinco, sem abrir o jogo"""
+import copy
+import struct
+
+import provar_ida_ao_vale as t
+
+LUG = {"antes": "BG1001", "chegada": "ID1006", "volta": "BG1001"}
+DONO = {"Player1": {}, "UVT0": {"UVFAM": 1, "UVFAMPV": 6}, "UVT1": {"UVFAM": 2, "UVFAMPV": 6}}
+
+
+def cena(area, mochila=False):
+    um = lambda itens=(): {"area": area, "ea": 3, "vida": 12, "con": 10, "itens": list(itens)}  # noqa: E731
+    fora = {"MINSC": um(["SW2H01"]), "Dynaheir": um(["STAF01"]), "FAMPSD_": um(), "uvfam1": um(), "uvfam2": um([t.MARCA]), "KIVAN2": {**um(), "ea": 128}}
+    if mochila:
+        fora["uvfam1"]["area"] = ""
+    return {"fora": fora, "equipe": {q: {"vida": 40, "con": 15, "itens": ["UVFCAT_1"] if mochila and q == "UVT0" else []} for q in DONO}}
+
+
+def caso(mochila=False):
+    return {k: cena(a, mochila) for k, a in LUG.items()}, {k: copy.deepcopy(DONO) for k in LUG}, {k: [] for k in LUG}
+
+
+def test_tudo_igual_passa():
+    for m in (False, True):
+        g, q, b = caso(m)
+        assert t.comparar(g, LUG, q, b, m) == []
+
+
+def test_cada_falta_aparece():
+    def muda(f, mochila=False):
+        g, q, b = caso(mochila)
+        f(g, q)
+        return t.comparar(g, LUG, q, b, mochila)
+    for f, trecho in ((lambda g, q: g["chegada"]["fora"]["MINSC"].update(area="BG1001"), "MINSC não está"), (lambda g, q: g["volta"]["fora"].pop("uvfam2"), "UVFAM2 não está"),
+                      (lambda g, q: g["volta"]["fora"]["Dynaheir"].update(ea=128), "DYNAHEIR não está"), (lambda g, q: g["volta"]["fora"]["uvfam2"].update(itens=[]), "UVFAM2 itens"),
+                      (lambda g, q: g["volta"]["fora"]["uvfam1"].update(vida=6), "UVFAM1 tinha"), (lambda g, q: g["volta"]["equipe"]["UVT0"].update(vida=34), "UVT0 vida"),
+                      (lambda g, q: q["volta"]["UVT0"].pop("UVFAM"), "donos guardam")):
+        r = muda(f)
+        assert len(r) == 1 and trecho in r[0], (trecho, r)
+    r = muda(lambda g, q: g["chegada"]["equipe"]["UVT0"].update(itens=[]), True)
+    assert len(r) == 1 and "não está na mochila" in r[0]
+
+
+def test_sem_prova_quando_os_cinco_nao_sairam():
+    for f, mochila in ((lambda g: g["antes"]["fora"].pop("MINSC"), False), (lambda g: g["antes"]["fora"].pop("uvfam1"), False), (lambda g: g["antes"]["equipe"]["UVT0"].update(itens=[]), True)):
+        g, q, b = caso(mochila)
+        f(g)
+        assert t.comparar(g, LUG, q, b, mochila)[0].startswith("SEM PROVA")
+
+
+def test_passos_esperam_as_fases_certas():
+    rota = t.vi.ROTAS[False]
+    fs, ps = t.fases(rota), " ".join(t.passos(rota))
+    assert "MoveToArea('BG1001')" in fs[7][1] and "SaveGame" in fs[9][1] and "StartDialog" in fs[10][1] and "IDTOEET" in fs[12][1]
+    assert ps.index("fase.10[") < ps.index("saves:antes") < ps.index("fase.12[") < ps.index("saves:chegada") < ps.index("fase.14[") < ps.index("saves:volta")
+
+
+def test_locais_le_o_efeito_da_ficha():
+    b = bytearray(0x2D4 + 264)
+    struct.pack_into("<II", b, 0x2C4, 0x2D4, 1)
+    struct.pack_into("<I", b, 0x2D4 + 8, 187)
+    struct.pack_into("<i", b, 0x2D4 + 0x14, 6)
+    b[0x2D4 + 0xA0:0x2D4 + 0xA7] = b"UVFAMPV"
+    assert t.locais(bytes(b)) == {"UVFAMPV": 6}

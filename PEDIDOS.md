@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 105 |
+| Concluído | 106 |
 | Provado em cópia | 19 |
 | Em andamento | 42 |
-| Na fila | 33 |
+| Na fila | 43 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 55 |
 | Encerrado | 2 |
-| **Total** | **259** |
+| **Total** | **270** |
 
-## ✅ Concluído (105)
+## ✅ Concluído (106)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -122,6 +122,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P164 | Auditoria: acúmulo de vários tipos de magia ao mesmo tempo, e todas juntas | Na versão final: prova em jogo que soma as magias de proteção, melhora e maldição na mesma pessoa, confere ficha e save, deixa vencer e confere que tudo voltou; saída 0 |
 | P167 | Teste de estresse: milhares de poções e itens ao mesmo tempo | Na versão final: prova com milhares de itens e poções usados, guardados e largados; ficha, peso, pilhas e save certos no fim; saída 0 |
 | P170 | Icewind Dale: o gatilho do caminho certo para pegar a espada longa de paladino não dispara | Na versão final: o caminho percorrido em jogo dispara e a espada é pega, com foto; causa do defeito em docs |
+| P258 | Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms | Entregue ao Rafael: cada recrutável que evoca criatura específica (lista de programa sobre todas as fichas), o que os livros e o texto do jogo dizem, o que dá e o que não dá para fazer; ele leu e respondeu o que quer |
 
 ## 🧪 Provado em cópia (19)
 
@@ -194,7 +195,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P228 | O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias | Na versão final: foto com os 8 retratos; clicar no retrato do convidado o seleciona, e dá para trocar item, vestir arma, ver a ficha e lançar magia dele; prova em jogo em 0. O que o motor não deixar fica escrito e dito a ele |
 | P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
 
-## 📋 Na fila (33)
+## 📋 Na fila (43)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -229,8 +230,18 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P255 | O familiar dos recrutáveis age sozinho: segue o dono, ataca inimigos e o resto, por roteiro automático | Na versão final: com cada familiar de recrutável: segue o dono em área nova, escada e viagem, entra na luta quando o dono luta, foge ou para com pouca vida, e obedece ao botão do P230; dono fora da equipe, ele fica com o dono; saída 0, com foto |
 | P256 | Recrutável que só alcança a magia lendo pergaminho não começa com familiar: só ganha um se o Rafael fizer isso jogando | Na versão final: a lista do recrutável marca quem só lê pergaminho; nenhum deles começa com familiar (programa em 0); com o pergaminho lido ou lançado em jogo, passa a ter o dele; saída 0 |
 | P257 | O familiar de cada recrutável é escolhido pela história, personalidade e características dele, entre todos os familiares (originais e acrescentados) | Na versão final: docs com cada recrutável que tem familiar: o escolhido, dois outros pensados, e a razão com a fala, a biografia ou o livro de onde saiu; Rafael vê a lista antes de instalar; o que aparece em jogo é o da lista (programa em 0) |
-| P258 | Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms | Entregue ao Rafael: cada recrutável que evoca criatura específica (lista de programa sobre todas as fichas), o que os livros e o texto do jogo dizem, o que dá e o que não dá para fazer; ele leu e respondeu o que quer |
 | P259 | Criatura evocada específica vira companheira do recrutável, personalizada como os familiares, só no que o Rafael aprovar da revisão | Na versão final: só os casos que ele aprovar: a criatura certa ao lado do dono, com nome e aparência escolhidos, roteiro próprio, regra de duração e de morte aprovada por ele, viagem, salvar e carregar; a habilidade original intacta; saída 0, com foto |
+| P260 | Analisar TODOS os companheiros da saga que evocam criatura específica que só eles podem, e aplicar a decisão A a cada um (os exemplos Tiax, Faldorn e Hexxat são regra geral) | Na versão final: programa sobre 100% dos recrutáveis (habilidade da ficha, da classe, do kit, de alto nível, item exclusivo e roteiro) com o veredito de cada um; cada aplicável tem a criatura sempre a mesma, com nome, aparência e roteiro, pelo tempo que o jogo manda; saída 0, com foto de cada um |
+| P261 | Companheiro animal ou criatura pode ser guardado no inventário; animal grande e morto-vivo num compartimento mágico ou artefato que caiba na história do jogo | Na versão final: cada companheiro permanente se guarda e se solta: pequeno direto na mochila, como o familiar; grande e morto-vivo no objeto próprio, com texto de origem coerente; vida, nome e aparência iguais ao soltar; viaja, salva, carrega e passa de um jogo ao outro guardado; o objeto não se perde nem se vende; saída 0, com foto |
+| P262 | Companheiro animal e familiar podem ser ressuscitados por poder ou pergaminho, e tudo volta como se nunca tivessem morrido | Na versão final: morto o familiar ou o animal, Ressurreição e Levantar os Mortos (magia, pergaminho e serviço de templo) o trazem de volta com nome, nível e aparência, e o dono recupera a Constituição e a vida extra; morto-vivo volta refeito pelo ritual, não por ressurreição; medido antes, morto e depois: iguais; saída 0, com foto |
+| P263 | Patrulheiro pode escolher ter ou não um animal como companheiro | Na versão final: patrulheiro (criado, importado e recrutável, todos os kits) recebe a escolha com os animais que o nível e as regras permitem, com a opção de não ter; recusou, pode aceitar depois; saída 0, com foto |
+| P264 | Todo recrutável em que caiba já começa com familiar ou animal companheiro, escolhido pela personalidade, história e contexto dele | Na versão final: lista de 100% dos recrutáveis com quem tem, qual, a razão com a fala ou o livro, e o motivo de quem não tem; o Rafael vê a lista antes de instalar; em jogo cada um aparece com o seu (programa em 0), com foto |
+| P265 | Toda criatura morta deixa cadáver que fica no lugar até a equipe descansar ou viajar, inclusive recrutáveis e personagens criados | Na versão final: morto de cada tipo (inimigo, inocente, evocado permanente, familiar, animal, recrutável, criado) deixa cadáver que fica depois de salvar, carregar, sair e voltar da mesma casa, e some só ao descansar ou viajar; quem morre sem corpo pelas regras (desintegrado, evocado temporário) tem o motivo escrito; saída 0, com foto |
+| P266 | O cadáver de companheiro, familiar ou animal pode ser coletado e carregado no inventário, ocupando espaço e peso, como os corpos das missões; ao ressuscitar, o ícone some e ele surge do feitiço, como o familiar | Na versão final: recrutável, criado, familiar e animal: corpo no chão vira item com nome e peso; viaja, salva, carrega; Levantar os Mortos, Ressurreição, pergaminho e templo sobre o item tiram o ícone e o põem ao lado com tudo o que era; ninguém em dobro; os corpos das missões originais intactos; saída 0, com foto |
+| P267 | Ícone de cadáver próprio para cada recrutável e para cada personagem da equipe que o Rafael trouxe | Na versão final: programa em 0: cada recrutável da saga e cada um da equipe dele tem ícone próprio de corpo, reconhecível pelo retrato; os que o jogo já tem ficam; folha com todos olhada por ele |
+| P268 | Para personagem criado depois, ícone de cadáver genérico por raça, sexo e tipo de personagem | Na versão final: cada raça e sub-raça jogável, nos dois sexos (e por classe onde a roupa muda), mais cada familiar e animal, tem ícone; programa em 0 sobre a lista de raças; saída 0, com foto |
+| P269 | Familiares e companheiros não ocupam o limite de criaturas evocadas | Na versão final: com familiar, animal e companheiro permanente ao lado, a equipe ainda evoca o limite inteiro; ficha de todos eles fora da conta do motor (programa em 0); saída 0 |
+| P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
 
 ## 💬 Aguarda decisão (3)
 

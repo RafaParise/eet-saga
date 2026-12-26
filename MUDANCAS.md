@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Cadáver, corpo carregado e limite de evocados: pedidos P265 a P270 e desenho; prova da saida despausa
+- Companheiros: desenho com a decisão A (P260 a P264); espera maior na prova da saida
 - Univo P240: prova do descanso com criaturas neutras e hora anotada (noite sem sono e sem prova); 61 de 61 bandos na conta
 - Convidado sobe para a vaga: nome repetido no menu apagava a funcao da biblioteca; teste contra repetição
 - ENCONTROS-FORMULA: grupos vistos em jogo, 49 de 49 na conta
@@ -246,7 +248,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 - Domínio: a prova clica no quinto poder
 - Respostas do Rafael nos pedidos e na versão 2
-- P95/P96: prova dos 15 kits do IWD2 na criacao e do domínio em jogo; genero e raça certos no motor da criacao; P99: gerador local de retratos
+- P95/P96: prova dos 15 kits do IWD2 na criacao e do domínio em jogo; gênero e raça certos no motor da criacao; P99: gerador local de retratos
 - P96: magias de domínio do IWD2 no componente 980; poder de kit novo aceito nas comparações; destino do mapa medido de novo
 - Provas clicam pelo nome do botão, nas duas interfaces; P97: os seis iguais em jogo; P78: causa das vozes mudas
 - P78: Jini fora por decisão do Rafael
