@@ -855,3 +855,17 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/lib/tinta_inicial.tph~ @3
 
 INCLUDE ~univo_eet/lib/tinta_inicial.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P169 (IWD1_EET, issue 29): trolls e revenants do Icewind Dale 1 caem no golpe que os mataria. Confere: ferramentas/provar_gatilhos_iwd.py COPIA DESTINO --casos trolls sai 0
+BEGIN @965 DESIGNATED 1310 LABEL ~univo_eet-trolls-do-iwd1~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/trolls_iwd.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P223: os poderes de filho de Bhaal so saem onde a historia tira (Spellhold), nao no Black Pits 2. Confere: ferramentas/poderes_bhaal.py JOGO sai 0
+BEGIN @966 DESIGNATED 1320 LABEL ~univo_eet-poderes-de-bhaal~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/poderes_bhaal.tph~

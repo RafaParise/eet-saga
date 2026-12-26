@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 106 |
 | Provado em cópia | 14 |
-| Em andamento | 38 |
-| Na fila | 17 |
+| Em andamento | 39 |
+| Na fila | 18 |
 | Aguarda decisão | 2 |
 | Guardado para a versão 2 | 44 |
 | Encerrado | 1 |
-| **Total** | **222** |
+| **Total** | **224** |
 
 ## ✅ Concluído (106)
 
@@ -143,7 +143,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P173 | Começo do Black Pits com todos os tipos de arma de arremesso no chão (ou armas conforme as perícias da equipe criada), para dar para vencer sem levar dano | Na versão final: Black Pits 1 e 2: no primeiro lugar em que a equipe anda, monte com adaga, machado, martelo, lança e dardo de arremesso, funda com balas e o resto do arsenal do P7; foto do monte aberto nos dois; conferir_arsenal.py em 0 nos dois; toda perícia que a criação oferece com pelo menos uma arma no monte |
 | P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
 
-## 🔨 Em andamento (38)
+## 🔨 Em andamento (39)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -185,8 +185,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
 | P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
+| P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
 
-## 📋 Na fila (17)
+## 📋 Na fila (18)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -207,6 +208,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 | P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
+| P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
 ## 💬 Aguarda decisão (2)
 

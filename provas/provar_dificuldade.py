@@ -235,14 +235,15 @@ def fases_reais():
 
 
 def de_verdade(o, k):
-    """uvdx0 morre pela SOMBRA em Legado de Bhaal (marcada, inchada); uvdx1 tem a bandeira 22 (nao incha) e morre pelo original: a experiencia tem de ser a mesma"""
+    """uvdx0 morre pela SOMBRA em Legado de Bhaal (marcada, inchada); uvdx1 tem a bandeira 22 (nao incha) e morre pelo original.
+    A experiencia tem de vir inteira: a dificuldade da 2 x + 1000 por quem ela incha (NightmareUpgrade)"""
     molde, estados = mm.alvo(mm.gm.Leitor(o.copia), "a"), [g.ids(k.ler("splstate", "ids").decode("latin1"))[m] for m in g.MARCA]
     arq = {}
     for i, (f, nivel) in enumerate(REAIS):
         q = bytearray(ficha(molde, f"uvdq{i}", NIVEL, lado=4))
         q[0x234:0x237], q[0x273] = bytes([NIVEL, NIVEL, 1]), 14
         struct.pack_into("<I", q, 0x10, struct.unpack_from("<I", q, 0x10)[0] | SOZINHA)
-        arq |= {f"uvdq{i}.cre": bytes(q), f"uvda{i}.cre": ficha(molde, f"uvda{i}", nivel, NEUTRA, estados[min(nivel // g.SOBE, 3)])}
+        arq |= {f"uvdq{i}.cre": bytes(q), f"uvda{i}.cre": ficha(molde, f"uvda{i}", nivel, NEUTRA, estados[min(nivel // g.SOBE, 3)], lado=255)}  # inimigo: estes feiticos poupam o neutro
     arq["uvdx0.cre"] = ficha(molde, "uvdx0", 4, NEUTRA, estados[0], lado=255, xp=XP)
     x1 = bytearray(ficha(molde, "uvdx1", 4, NEUTRA, lado=255, xp=XP))
     struct.pack_into("<I", x1, 0x10, struct.unpack_from("<I", x1, 0x10)[0] | SOZINHA)
@@ -283,7 +284,7 @@ def de_verdade(o, k):
             relogio = struct.unpack_from("<I", v.gam_de(ultimo).read_bytes(), 8)[0] * 15
             visto.setdefault((f, nivel), []).append("morta" if not vivo else sorted({(e[0], e[2], round((e[5] - relogio) / 900) if e[4] == 4096 else 0) for e in efs}))
         print(f"{caso}: experiencia por quem morreu pela sombra {xp[2] - xp[1]}, pelo original {xp[3] - xp[2]}")
-        ruim |= xp[2] - xp[1] != xp[3] - xp[2] or xp[3] == xp[2]
+        ruim |= xp[2] - xp[1] != (2 * XP + 1000 if caso == "bhaal" else XP) or xp[3] - xp[2] != XP
     for z, xs in visto.items():
         print("ok" if len(xs) < 2 or xs[0] == xs[1] else "ERRO", *z, "(operacao, valor, minutos que faltam):", *xs)
         ruim |= len(xs) > 1 and xs[0] != xs[1]

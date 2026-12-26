@@ -34,8 +34,8 @@ a, af, p, v, mm, E = r.a, r.af, r.p, r.v, r.mm, r.E
 CONTRA = ["SPPR303", "SPWI302", "SPWI326", "SPCL231", "SPWI321", "SPWI322", "SPWI419", "SPWI513", "SPWI515", "SPWI608", "SPWI609", "SPPR505", "SPWI704", "SPWI705", "SPWI805", "SPWI903",
           "SPPR309", "SPWI203", "SPWI630", "SPPR403", "SPPR350", "ILMENDU"]
 # o ApplySpellRES usa sempre a 1a forma do feitico. A do Dissipar do clerigo (SCS) so o relanca em area a partir do alvo: 160 areas juntas derrubaram o jogo 3 vezes, e nada saiu.
-# Lancado de verdade ele funciona em todo nivel (provar_dissipar_clerigo.py). Aqui entra uma copia sem a forma 1
-SEM_FORMA_1 = {"SPPR303": "UVPR303"}
+# Lancado de verdade ele funciona em todo nivel (provar_dissipar_clerigo.py). Contrafeitico de varias formas entra por uma copia so com a ultima
+SEM_FORMA_1 = {n: "UV" + n[2:] for n in ("SPPR303", "SPCL231", "SPWI608", "SPWI805", "SPWI630", "SPPR403", "ILMENDU")}
 TIRA = {58, 220, 221, 229, 230, 337}
 # abrem janela, criam gente, mudam de area ou param o tempo: nao cabem num bicho parado
 NAO_CABE = {67: "invoca", 127: "invoca", 151: "invoca", 331: "invoca", 236: "imagem projetada", 260: "sequenciador", 257: "sequenciador", 258: "sequenciador", 214: "abre a escolha", 310: "para o tempo",
@@ -271,7 +271,7 @@ def julgar(x, contra, gente, ss, solto=()):
         return [(None, "-", [], f"{len(ss)} saves de 2")], quadro
     (_, antes), (t, depois) = ss
     b = x.k.pega(contra, a.SPL) if contra != "nada" else None
-    tira = remocoes(x, contra) if b else []
+    tira = remocoes(x, contra, nivel=NIVEL if contra in SEM_FORMA_1 else pr.NIVEL_ALVO) if b else []
     eu = (contra, b[0x25], b[0x27]) if b else None
     for g, sp in gente:
         if g not in antes or g not in depois:

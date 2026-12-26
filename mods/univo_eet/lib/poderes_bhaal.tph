@@ -1,0 +1,8 @@
+// poderes_bhaal.tph - P223: entrar no Black Pits 2 nao tira do protagonista os seis poderes de filho de Bhaal (SPIN101 a SPIN106, dos sonhos do BG1).
+// A abertura dele lanca a LOSE_ALL (SPIN838), a mesma do roubo da alma, que tira os seis para sempre: faxina de campanha avulsa, sem historia. Sai so essa linha.
+// O roubo da alma no Spellhold (CUT41I) NAO se toca: e a historia (decisao do Rafael, 25/12/2026). Confere: ferramentas/poderes_bhaal.py JOGO sai 0.
+COPY_EXISTING ~oh8000.bcs~ ~override~ ~ohbcut00.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~^[^%WNL%]*LOSE_ALL[^%WNL%]*$~ ~~
+  END
+BUT_ONLY

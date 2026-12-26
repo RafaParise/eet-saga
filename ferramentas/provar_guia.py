@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""provar_guia.py - P29, numa COPIA com o componente 820: o guia abre pelo diario e acerta o lugar e o estado das missoes?
+"""provar_guia.py - P29 e P184, numa COPIA com o componente 820: o guia abre pelo diario e acerta o lugar e o estado das missoes?
 
-Vai a LUGARES, abre a tela do guia, fotografa e escreve no log cada linha; poe no diario uma missao em curso e depois feita, e confere a mudanca.
+Vai ao lugar de cada missao de MISSOES (uma de outro mod e uma do Unfinished Business), abre a tela do guia e ve a missao por descobrir, em curso e feita, com foto de cada estado.
+Na 2a pagina confere que entram tambem as missoes que andam com a equipe (uvGuiaEquipe). A missao e achada pelo NOME: o numero muda a cada montagem.
 Uso: python3 ferramentas/provar_guia.py COPIA DESTINO --base SAVE_DO_EET [--equipe SAVE, ignorada] [--so-comparar]   (~2 min)
 Saida 0 = certo; 1 = lugar, contagem ou estado errado; 2 = a partida nao acabou.
 """
@@ -17,50 +18,69 @@ import provar_familiar as p  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
 
-LUGARES = ("BG3300", "AR0300")
+# (titulo no diario, area em que comeca, mod de onde vem: o titulo esta nos .tra dele)
+MISSOES = (("A Louca da Ponte Vinho de Fogo", "BG4500", "stratagems"), ("Uma lâmpada mágica?", "AR0700", "ub"))
+ESTADOS = ("por descobrir", "em curso", "feita")
 GANCHOS = {**r.GANCHOS, "name 'UV_GUIA'": "uvTick()"}
 DIZ = """
-function uvDiz(rotulo)
+function uvDiz(rotulo, missao)
   uvLog(rotulo .. ' lugar ' .. uvGuiaLugar() .. ' [' .. uvGuiaTitulo() .. '] ' .. uvGuiaResumo())
-  for i = 1, math.min(6, #uvGuiaLinhas) do uvLog(rotulo .. ' linha ' .. uvGuiaLinha(i)) end
+  local andam = 0
+  for i, x in ipairs(uvGuiaLinhas) do
+    if x.anda then andam = andam + 1 end
+    if x.missao == missao then uvLog(rotulo .. ' estado ' .. x.estado .. ' linha ' .. i .. ' de ' .. #uvGuiaLinhas .. ': ' .. uvGuiaLinha(i)) end
+  end
+  uvLog(rotulo .. ' andam ' .. andam)
 end
 """
 
 
-
-def fases(entradas):
-    """[(ms, precisa estar no mundo?, Lua)]; entradas = (entrada do diario, missao) de uma missao do 1o lugar"""
-    e, q = entradas
+def fases(missoes):
+    """[(ms, precisa estar no mundo?, Lua)]; missoes = [(entrada do diario, missao)] na ordem de MISSOES"""
     out = [(1000, True, r.eval_('SetGlobal("UVPROVA","GLOBAL",1)'))]  # liga o console
-    for a in LUGARES:
-        out += [(9000, True, f"game:SelectAll() uvC:MoveToArea('{a}')"), (6000, True, f"reinitQuests() uvGuiaAbre(1) uvDiz('{a}')")]
-        if a == LUGARES[0]:
-            out += [(3000, False, f"uvGuiaAberta[{q}] = true uvDiz('pista')"), (3000, False, "uvGuiaPag = 2 uvGuiaMonta() uvDiz('parte')"), (1500, False, "uvFechar = true"),
-                    (3000, True, r.eval_(f"AddJournalEntry({e},QUEST)")), (3000, True, "uvGuiaAbre(1) uvDiz('em curso')"), (1500, False, "uvFechar = true"),
-                    (3000, True, r.eval_(f"AddJournalEntry({e},QUEST_DONE)")), (3000, True, "uvGuiaAbre(1) uvDiz('feita')"), (1500, False, "uvFechar = true")]
+    fecha = (1500, False, "uvFechar = true")
+    for (_nome, area, _mod), (e, q) in zip(MISSOES, missoes):
+        abre = f"reinitQuests() uvGuiaAberta[{q}] = true uvGuiaAbre(1) uvDiz('{area} "
+        out += [(9000, True, f"game:SelectAll() uvC:MoveToArea('{area}')"), (4000, True, f"{abre}{ESTADOS[0]}', {q})"),
+                (3000, False, f"uvGuiaPag = 2 uvGuiaMonta() uvDiz('{area} parte', {q})"), fecha,
+                (3000, True, r.eval_(f"AddJournalEntry({e},QUEST)")), (4000, True, f"{abre}{ESTADOS[1]}', {q})"), fecha,
+                (3000, True, r.eval_(f"AddJournalEntry({e},QUEST_DONE)")), (4000, True, f"{abre}{ESTADOS[2]}', {q})"), fecha]
     return out + [(1000, False, "uvLog('fim')")]
 
 
-def entrada_de(copia, grupo):
-    """uma missao que o guia mostra naquele lugar, com a 1a entrada dela no diario"""
+def achar(copia):
+    """([(entrada, missao)] de MISSOES, pelo titulo; {area: quantas missoes andam com a equipe naquela parte da saga})"""
     import missoes as m
     from lojas_itens import Leitor
+    from matriz_mods import jogo_da_area
     l = Leitor(copia)
-    linhas, _sem, dia = m.levantar(l)
-    q = next(x["missao"] for x in linhas if m.grupo(x["area"]) == grupo and dia[x["missao"]] and x["quem"] > 0)
-    return dia[q][0], q, l.txt(q).splitlines()[0]
+    dia, _de = m.diario(l.over["bgee.lua"].read_text(encoding="utf-8", errors="replace"))
+    por_nome = {m.limpo(l.txt(q)): q for q in dia if dia[q]}
+    out = []
+    for nome, _area, mod in MISSOES:
+        if m.limpo(nome) not in por_nome:
+            sys.exit(f"a missao '{nome}' ({mod}) nao esta no diario desta copia")
+        out.append((dia[por_nome[m.limpo(nome)]][0], por_nome[m.limpo(nome)]))
+    return out, equipe_do_guia(l.over["m_uvguia.lua"].read_text(encoding="utf-8"), {a: jogo_da_area(a.lower()) for _n, a, _m in MISSOES})
 
 
-def comparar(log, nome):
+def equipe_do_guia(lua, jogos):
+    linhas = dict(re.findall(r"\{jogo = '(\w+)', nome = 0, andam = true, (.*)\},", lua))
+    return {a: len(set(re.findall(r"\{(\d+), \d+\}", linhas.get(j, "")))) for a, j in jogos.items()}
+
+
+def comparar(log, andam):
     ruim = []
-    for a in LUGARES:
-        m = re.search(rf"{a} lugar (\d+) \[(.*?)\] (.*)", log)
+    for nome, a, _mod in MISSOES:
+        m = re.search(rf"{a} {ESTADOS[0]} lugar (\d+) \[(.*?)\] (.*)", log)
         if not m or m[1] == "0" or m[3].startswith("Nenhuma"):
             ruim.append(f"{a}: {m[0] if m else 'o guia nao abriu'}")
-    if not re.search(rf"em curso linha Em curso: {re.escape(nome)}", log):
-        ruim.append(f"'{nome}' devia aparecer em curso")
-    if not re.search(r"UVREF feita lugar .*0 em curso, \d+ por descobrir, 1 feitas", log):
-        ruim.append(f"'{nome}' devia aparecer feita")
+        for i, estado in enumerate(ESTADOS):
+            if not re.search(rf"{a} {estado} estado {i} linha \d+ de \d+: .*{re.escape(nome)}", log):
+                ruim.append(f"'{nome}' devia aparecer {estado} em {a}")
+        x = re.search(rf"{a} parte andam (\d+)", log)
+        if not andam[a] or not x or int(x[1]) != andam[a]:
+            ruim.append(f"{a}, 2a pagina: {x[1] if x else 0} missoes que andam com a equipe, esperava {andam[a]} (e mais de zero)")
     return ruim
 
 
@@ -72,8 +92,8 @@ def main(argv=None):
     ap.add_argument("--equipe")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
-    e, q, nome = entrada_de(a.copia, LUGARES[0][:4].lower())
-    fs = fases((e, q))
+    missoes, andam = achar(a.copia)
+    fs = fases(missoes)
     if not a.so_comparar:
         if not a.copia.resolve().name.startswith("_prova"):
             sys.exit("so roda numa copia chamada _prova-*: mexe no override")
@@ -98,8 +118,8 @@ def main(argv=None):
     if "UVREF fim" not in log:
         print("SEM PROVA: a partida nao chegou ao fim")
         return 2
-    ruim = comparar(log, nome)
-    print(*ruim or [f"guia certo em {', '.join(LUGARES)}; '{nome}' passou de por descobrir a em curso e a feita"], sep="\n")
+    ruim = comparar(log, andam)
+    print(*ruim or [f"guia certo: '{n}' ({mod}) passou de por descobrir a em curso e a feita em {ar}" for n, ar, mod in MISSOES], sep="\n")
     return int(bool(ruim))
 
 

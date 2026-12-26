@@ -101,3 +101,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1280 | Classes reforçadas só com o que os livros dão: monge, ladrão de classe única e discípulo do dragão |
 | 1290 | Feitiços e itens com efeito que nunca agia, consertados: Lança de Alicórnio, Invulnerabilidade, nuvem do golem de ferro e golpe da sombra |
 | 1300 | A janela de cada bolsa mostra o nome da bolsa |
+| 1310 | Trolls e revenants do Icewind Dale caem no golpe que os mataria, como os do Baldur's Gate II |
+| 1320 | Entrar no Black Pits II não tira mais os poderes de filho de Bhaal do protagonista |

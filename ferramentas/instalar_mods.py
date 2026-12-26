@@ -158,6 +158,8 @@ PASSOS = [
     ("univo-gigantes", None, "univo_eet", "univo_eet/univo_eet.tp2", [1200]),
     # P127: a cor de partida sai do icone e das tintas que o 1110 deixou. Sempre o ultimo
     ("univo-tintas", None, "univo_eet", "univo_eet/univo_eet.tp2", [1160]),
+    # P169 (1310) e P223 (1320): so roteiro e magia de historia; nada acima os le
+    ("univo-saga", None, "univo_eet", "univo_eet/univo_eet.tp2", [1310, 1320]),
 ]
 # Mods que nao vem de zip: a pasta que CONTEM a pasta do mod. Os tres primeiros sao os da versao modificada do Rafael.
 NOSSOS = AQUI.parent / "mods"
@@ -168,7 +170,7 @@ PASTAS = {"rupert": _DELE / "rupert", "msfm": _DELE / "msfm", "hammers": _DELE /
           "univo-eet": NOSSOS, "univo-espera": NOSSOS,
           "univo-fichas": NOSSOS,
           "univo-pericias": NOSSOS, "univo-classes": NOSSOS,
-          "univo-classe-dupla": NOSSOS, "univo-magias-iwd2": NOSSOS, "univo-ocultos": NOSSOS, "univo-dominios": NOSSOS, "univo-textos": NOSSOS, "univo-alto-nivel": NOSSOS, "univo-golpes": NOSSOS, "univo-estalagem": NOSSOS, "univo-figuras": NOSSOS, "univo-dificuldade": NOSSOS, "univo-gigantes": NOSSOS, "univo-tintas": NOSSOS}
+          "univo-classe-dupla": NOSSOS, "univo-magias-iwd2": NOSSOS, "univo-ocultos": NOSSOS, "univo-dominios": NOSSOS, "univo-textos": NOSSOS, "univo-alto-nivel": NOSSOS, "univo-golpes": NOSSOS, "univo-estalagem": NOSSOS, "univo-figuras": NOSSOS, "univo-dificuldade": NOSSOS, "univo-gigantes": NOSSOS, "univo-tintas": NOSSOS, "univo-saga": NOSSOS}
 NOMES = [p[0] for p in PASSOS]
 
 
