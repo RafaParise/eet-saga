@@ -33,6 +33,7 @@ TETO = {"BP": 2, "BG1": 2, "SoD": 2, "IWD1": 3}  # maior encantamento a venda; o
 VENDA = {"pergaminho": (1, 2), "pocao": (1, 5), "varinha": (10, 1), "municao": (20, 5), "equipamento": (1, 1), "bolsa": (1, 1)}  # lote (cargas), estoque
 # fontes na saga inteira para ser mercadoria e nao achado (auditado pelos nomes em 24/12/2026); toda magia em pergaminho conta
 MINIMO = {"pergaminho": 1, "pocao": 4, "varinha": 3, "municao": 5, "equipamento": 5, "bolsa": 5, "outro": 5}
+COPIA = re.compile(r"uv[xz]\d+$")  # ficha copiada pelos bandos e emboscadas (1660, 1720): nao e fonte nova; a flecha do rktskelr virou "comum" so pelas copias dele (26/12)
 SEMPRE = {"rgwandc1"}  # estojo de varinhas: bolsa comum, de um mod que so a vende no BG2
 NUNCA = {"colar", "anel", "botas velhas"}  # joia sem poder e sucata
 RE_INGLES = re.compile(r"\b(of|the|potion|wand|arrows?|bolts?|bullets?|scroll|and|from|darts?|summon|cure|shield|sword|axe|bow|helm|helmet|armor|leather|"
@@ -65,7 +66,7 @@ def fontes(l, de):
             d = l.ler(n, "sto")
             if d[:8] == b"STORV1.0":
                 dar(jogos, {i for i, _q, _f in ler_sto(d)[2]}, "sto:" + n)
-        elif e == "cre":
+        elif e == "cre" and not COPIA.match(n):
             d = l.ler(n, "cre")
             if d[:8] == b"CRE V1.0":
                 dar(jogos, {i for i, cai in itens_cre(d)[0] if cai}, "cre:" + n)

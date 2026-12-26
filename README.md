@@ -368,6 +368,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1690: Inimigo aprisionado por magia também conta como caído: ondas, portas e missões que esperavam por ele não travam mais
 - Componente 1700: O familiar atravessa de um jogo ao outro e acompanha o dono que sai da equipe
 - Componente 1710: O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn
+- Componente 1720: Emboscadas de viagem de Baldur's Gate sorteadas, em número à altura da equipe
 
 # Por dentro do projeto
 
@@ -382,9 +383,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 280 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 123 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 124 componentes, um a um |
 
-Em números: 477 programas em Python e 1470 testes automáticos.
+Em números: 479 programas em Python e 1483 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -66,7 +66,7 @@ def ler(save):
         for p in range(o, o + 352 * n, 352):
             co, ct = struct.unpack_from("<II", g, p + 4)
             c = g[co:co + ct]
-            solto |= pp.c.txt(c[0x280:0x2A0]).lower() == "uvfam1"
+            solto |= pp.c.txt(c[0x280:0x2A0]).lower() == "uvfam1" and bool(pp.c.txt(g[p + 0x18:p + 0x20]))  # guardado, ele continua no save, mas sem área
             if onde and re.search(rb"uvf\d\d1\0", c, re.I):
                 com.append(struct.unpack_from("<H", g, p + 2)[0])
     return solto, com

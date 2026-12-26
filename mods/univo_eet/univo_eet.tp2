@@ -1125,6 +1125,14 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/bandos/spawngrp.2da~ @3
 INCLUDE ~univo_eet/lib/consertos_encontros.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P239 e P240 (univo-core): emboscadas de viagem do Baldur's Gate 1 sorteadas. Os arquivos saem do emboscadas_montar.py na montagem. Depois do 1660 (usa as fichas dele), antes do 1610. Prova: provar_emboscadas.py (univo-core)
+BEGIN @1512 DESIGNATED 1720 LABEL ~univo_eet-emboscadas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/emboscadas/bg5600.baf~ AND FILE_EXISTS_IN_GAME ~uvencbm.cre~ @3
+
+INCLUDE ~univo_eet/lib/consertos_emboscadas.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P174 (EE_Fixpack 270; univo-core): no Legado, salvaguarda de 0 a 4 virava 20. As fichas saem do salvaguarda_bhaal.py na montagem: o ULTIMO que mexe em ficha
 BEGIN @1504 DESIGNATED 1610 LABEL ~univo_eet-salvaguarda-legado~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
@@ -1141,6 +1149,7 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvf011.cre~ AND FILE_EXISTS_IN_GAME ~k#fa
 INCLUDE ~univo_eet/lib/familiar_qual.tph~
 INCLUDE ~univo_eet/lib/consertos_familiar_idade.tph~
 INCLUDE ~univo_eet/lib/consertos_familiar_fora.tph~
+INCLUDE ~univo_eet/lib/consertos_familiar_conversa.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P234 (parise-linux): o bau que viaja com a equipe no Dragonspear tambem chega ao BG2, com a mochila. Depois do univo_continuidade. Prova: provar_bau_sod.py (univo-core). Confere: conferir_passagens.py JOGO

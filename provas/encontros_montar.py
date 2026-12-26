@@ -66,6 +66,8 @@ FICHAS = {  # nome: (quem luta: magias e roteiro; de quem é o corpo e a voz; n�
     "uvencbc": ("hobsha01", "acolyte", 3, 16, 20, 6), "uvencbm": ("hobwiz01", "presapp", 3, 11, 20, 6), "uvencem": ("bdskgr07", None, 3, 14, 20, 6),
     "uvencks": ("kobsha01", None, 3, 16, 10, 16),  # o xamã custa 16 para o feiticeiro, que tem Dormir, não caber na verba do nível 1
 }
+BOLSO = 7  # moedas do bandido comum (a auditoria da EET pegou as duas sem nenhuma)
+ARMAS = {"uvencbm": (b"BLUN04", b"DAGG01")}  # o hobgoblin de quem ela tem as magias usa maça; mago não
 CORPO = ((0x28, 0x44), (0xA4, 0x234), (0x271, 0x273), (0x275, 0x276))  # figura, cores e retratos; vozes; tipo e raça; sexo
 ROTEIROS = (0x248, 0x250, 0x258, 0x260, 0x268)
 AR_LIVRE, CIDADE, MASMORRA = 1, 8, 32
@@ -95,10 +97,23 @@ def ficha(luta, corpo, nivel, vida, xp, forca):
     return bytes(d)
 
 
+def equipar(nome, d):
+    """moedas de quem tem corpo de gente, e a arma que a classe usa no lugar da que veio da ficha copiada"""
+    b = bytearray(d)
+    if FICHAS[nome][1]:
+        struct.pack_into("<I", b, 0x1C, BOLSO)
+    if nome in ARMAS:
+        o, q = struct.unpack_from("<II", b, 0x2BC)
+        for z in range(o, o + 20 * q, 20):
+            if b[z:z + 8].split(b"\0")[0].upper() == ARMAS[nome][0]:
+                b[z:z + 8] = ARMAS[nome][1].ljust(8, b"\0")
+    return bytes(b)
+
+
 class Fonte:
     def __init__(self, leitor):
         self.l, self.cre = leitor, {n.lower() for n in leitor.nomes("cre")}
-        self.novas = {n: ficha(leitor.ler(m, "cre"), c and leitor.ler(c, "cre"), *r) for n, (m, c, *r) in FICHAS.items() if {m, c or m} <= self.cre}
+        self.novas = {n: equipar(n, ficha(leitor.ler(m, "cre"), c and leitor.ler(c, "cre"), *r)) for n, (m, c, *r) in FICHAS.items() if {m, c or m} <= self.cre}
         self.velhos = e.grupos(leitor)
         self.memo, self.copias, self._falas = {}, {}, None
         self.prefixo = "uvx"  # emboscadas_montar.py usa uvz: as duas pastas vão ao mesmo jogo

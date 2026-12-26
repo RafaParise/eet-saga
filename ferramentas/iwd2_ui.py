@@ -467,6 +467,7 @@ def conferir(jogo):
     fora = [] if "uvRacaInfo(" in menu or not re.search(r"^~UNIVO_APARENCIA/\S+ #0 #2 ", (jogo / "WeiDU.log").read_text(errors="replace"), re.M | re.I) else \
         ["ui.menu sem uvRacaInfo (racas novas): rode refazer_aparencia.sh COPIA --sem-corpos e depois instalar_na_prova.sh COPIA 975 980"]
     menu = menu.replace("uvRacaInfo(chargen.information)", "zzCreateCharInfo(chargen.information)")  # troca de proposito do univo_aparencia (racas novas)
+    menu = re.sub(r"Infinity_P(?:ush|op)Menu\('UV_CONVIDADOS'\) ", "", menu)  # o 1650 abre e fecha os retratos dos convidados junto da barra
     import iwd2_menus  # ela importa este modulo
     # menus/ sai de iwd2_menus.py: sem gerar de novo, a instalacao leva o menu velho e nada reclama (24/12/2026)
     gerados = iwd2_menus.menus()

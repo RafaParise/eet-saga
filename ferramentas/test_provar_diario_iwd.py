@@ -33,7 +33,13 @@ def test_o_fim_do_iwd2_so_se_liga_ja_dentro_da_area_e_os_outros_antes_de_entrar(
 
 
 def test_cada_fim_liga_sozinho_a_vitoria_dele():
-    assert all(any(k in " ".join(x for _, x in t.fases([1], n, 7)) for k in ("HOW_COMPLETE", "SH_LeaveSeveredHand")) for n in t.ROTEIROS)
+    assert all(any(k in " ".join(x for _, x in t.fases([1], n, 7)) for k in ("IWD1_COMPLETE", "HOW_COMPLETE", "SH_LeaveSeveredHand")) for n in t.ROTEIROS)
+
+
+def test_o_fim_do_iwd1_nao_abre_cena_nenhuma():
+    """HOW_COMPLETE junto da vitoria abria a volta (idtoEET), que levava a equipe a taverna, presa na cena de Hrothgar; END_PORTAL em 0 abre a conversa de antes da luta"""
+    x = t.PREPARO["id1105"]
+    assert "IWDEET_HOW_COMPLETE" not in x and x["Move_To_HoW"] == 1 and x["END_PORTAL"] == 1
 
 
 def test_tira_so_a_cena_e_acha_o_lugar():

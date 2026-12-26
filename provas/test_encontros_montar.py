@@ -191,3 +191,12 @@ def test_descanso_ja_mudado_nao_refaz_a_conta(monkeypatch):
     assert em.mudar_descanso(F(), (["ograo"], 6, 1), 1, {})[3] == 4
     assert em.mudar_descanso(F(), (["uvx426"], 6, 4), 1, {}) is None
     assert em.ja_mudada("uvz001") and not em.ja_mudada("uvencbc")
+
+
+def test_a_maga_tem_adaga_e_as_duas_tem_moedas():
+    d = bytearray(0x300)
+    struct.pack_into("<II", d, 0x2BC, 0x2D4, 2)
+    d[0x2D4:0x2DC], d[0x2E8:0x2F0] = b"BLUN04\0\0", b"RNDTRE03"
+    maga, clerigo, morto = (m.equipar(n, bytes(d)) for n in ("uvencbm", "uvencbc", "uvencem"))
+    assert maga[0x2D4:0x2DC] == b"DAGG01\0\0" and maga[0x2E8:0x2F0] == b"RNDTRE03" and clerigo[0x2D4:0x2DC] == b"BLUN04\0\0"
+    assert [x[0x1C] for x in (maga, clerigo, morto)] == [7, 7, 0]

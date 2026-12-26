@@ -8,6 +8,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import universo as U  # noqa: E402
 
 
+class Fichas:
+    """uma ficha original e duas copias dos bandos, todas com o mesmo item que cai"""
+
+    def nomes(self, e):
+        return []
+
+    def ler(self, n, e):
+        return b"CRE V1.0" if e == "cre" else b""
+
+
 class Bolsas:
     """bag99 ja tem coisa dentro; bag03 esta vazia."""
 
@@ -52,6 +62,13 @@ class Testes(unittest.TestCase):
         t = U.texto_tpa(v, b)
         self.assertEqual(t.count("COPY_EXISTING ~bag03.itm~"), 2)
         self.assertIn("lote = 1 estoque = 2", t)
+
+
+def test_copia_dos_bandos_nao_e_fonte(monkeypatch):
+    monkeypatch.setattr(U, "itens_cre", lambda d: ([("hqarow", True)], None))
+    monkeypatch.setattr(U, "sorteios", lambda t: {})
+    de = {(n, "cre"): {"IWD1"} for n in ("rktskelr", "uvx397", "uvz012", "uvxarope")}
+    assert U.fontes(Fichas(), de)["IWD1"]["hqarow"] == {"cre:rktskelr", "cre:uvxarope"}
 
 
 if __name__ == "__main__":

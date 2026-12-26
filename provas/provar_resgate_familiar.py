@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """provar_resgate_familiar.py - familiar que ficou para trás numa cena volta para o dono, numa CÓPIA (P82, P229; univo-core, 26/12/2026)
 
-No BG2 (AR0700) o protagonista e a segunda pessoa chamam cada um o seu. Os dois são postos noutra área (AR0800), como faz a cena que tira a equipe sem esperar por eles. Meio minuto
+No BG2 (AR0700) o protagonista e a segunda pessoa chamam cada um o seu. A equipe é levada para outra área (AR0800) pessoa por pessoa, com LeaveAreaLUA, como fazem as cenas. Meio minuto
 depois têm de estar com os donos, uma vez só no save. A equipe viaja: eles vão junto. Por fim o da segunda pessoa é guardado na mochila, onde ele continua existindo sem área: o resgate NÃO
 pode puxá-lo para o chão.
 Uso: python3 provar_resgate_familiar.py COPIA DESTINO [--base SAVE_DO_BG2] [--consertado] [--so-comparar]     ~3 min
@@ -19,18 +19,18 @@ import provar_trono as t
 pp = t.pp
 ev = pp.r.eval_
 LONGE = "AR0800"
-PARADAS, SALVA_EM = ("juntos", "longe", "depois", "viagem", "mochila"), (5, 7, 9, 11, 14)
+PARADAS, SALVA_EM = ("juntos", "longe", "depois", "viagem", "mochila"), (5, 7, 9, 11, 15)
 CONSERTOS = ((("baldur.bcs", "baldur25.bcs", "bdbaldur.bcs"), "consertos_familiar_resgate.tph"),)
 NOMES = re.compile(r"(uvfam\d|fam(psd|fair|fer|rab|cat|imp|dust|quas)25|fam(psd|fair|fer|rab|cat|imp|dust|quas))$", re.I)
 
 
 def fases():
     salva = ev("SaveGame(1)")
-    vai = " ".join(ev(f'MoveGlobal("{LONGE}","{n}",[700.700])') for n in ("uvfam1", "fampsd", "famfair", "famfer", "famrab", "famcat", "famimp", "famdust", "famquas"))
+    vai = " ".join(ev(f'ActionOverride(Player{i},LeaveAreaLUA("{LONGE}","",[{680 + 20 * i}.700],0))') for i in range(1, 7))  # o que as cenas fazem: cada pessoa é levada, e ninguém fala do familiar
     return [(1000, ev('SetGlobal("TUTFAM01","GLOBAL",1)')), (7000, ev('ActionOverride(Player2,ReallyForceSpellRES("SPWI123",Player2))')),
-            (7000, ev('ActionOverride(Player1,ReallyForceSpellRES("SPWI123",Player1))')), (6000, salva), (3000, vai), (6000, salva), (24000, "uvLog('espera')"), (6000, salva),
+            (7000, ev('ActionOverride(Player1,ReallyForceSpellRES("SPWI123",Player1))')), (6000, salva), (5000, vai), (6000, salva), (24000, "uvLog('espera')"), (6000, salva),
             (20000, f"game:SelectAll() uvC:MoveToArea('AR1000')"), (6000, salva),
-            (30000, ev('ActionOverride("uvfam1",Dialogue(Player2))')), (1000, "uvLog('guardado')"), (6000, salva), (2000, "uvLog('fim')")]
+            (1500, ev('ActionOverride("uvfam1",ClearActions(Myself))') + " " + ev('ActionOverride("uvfam1",JumpToObject(Player2))')), (30000, ev('ActionOverride("uvfam1",Dialogue(Player2))')), (1000, "uvLog('guardado')"), (6000, salva), (2000, "uvLog('fim')")]
 
 
 def passos():
@@ -60,8 +60,8 @@ def comparar(s):
     todos = s["juntos"][1]
     if len(todos) != 2 or any(a != [s["juntos"][0]] for a in todos.values()):
         return [f"SEM PROVA: eram para ser dois familiares ao lado dos donos: {s['juntos']}"]
-    if any(LONGE not in s["longe"][1].get(n, []) for n in todos):
-        return [f"SEM PROVA: não foram deixados em {LONGE}: {s['longe']}"]
+    if s["longe"][0] != LONGE:
+        return [f"SEM PROVA: a equipe não foi levada a {LONGE}: {s['longe']}"]
     ruim = [f"mochila: {n} está em {a}, e devia estar sem área" for n, a in s["mochila"][1].items() if n == "uvfam1" and a != [""]]
     return ruim + [f"{p}: {n} está em {s[p][1].get(n)}, e a equipe em {s[p][0]}" for p in ("depois", "viagem") for n in todos if s[p][1].get(n) != [s[p][0]]]
 
@@ -85,6 +85,8 @@ def main(argv=None):
         s[nome] = ler(save)
         print(nome, *s[nome])
     ruim = comparar(s)
+    ficaram = [n for n, a in s["longe"][1].items() if a != [s["longe"][0]]]
+    print("logo depois da cena, para trás:", *ficaram or ["ninguém: o motor leva o familiar sozinho"])
     print(*ruim or ["os dois voltam para o dono e seguem a viagem"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 

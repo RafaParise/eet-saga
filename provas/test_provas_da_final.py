@@ -1,0 +1,29 @@
+import json
+
+import provas_da_final as p
+
+
+def test_todo_programa_existe_e_nenhum_poe_conserto():
+    for n, (_, prog, args) in p.PROVAS.items():
+        assert (p.AQUI / prog).exists(), prog
+        assert not {"--consertado", "--montado"} & set(args or []), n
+
+
+def test_montagem_nova_pede_tudo_de_novo(tmp_path):
+    p.anotar(tmp_path, "fora", 0, "velha")
+    p.anotar(tmp_path, "morte", 1, "nova")
+    assert p.estado(tmp_path, "nova") == {"morte": 1} and p.estado(tmp_path, "velha") == {"fora": 0}
+    assert json.loads((tmp_path / "resultado.json").read_text())["morte"]["quando"]
+
+
+def test_so_na_copia_e_a_saida_conta_o_que_falta(tmp_path, monkeypatch):
+    j = tmp_path / "_prova-x"
+    j.mkdir()
+    (j / "WeiDU.log").write_text("a")
+    monkeypatch.setattr(p, "SAIDA", tmp_path / "s")
+    assert p.main(["estado", str(tmp_path)]) == 2 and p.main(["estado", str(j)]) == 2
+    for n in p.PROVAS:
+        p.anotar(tmp_path / "s/_prova-x", n, 0, p.impressao(j))
+    assert p.main(["estado", str(j)]) == 0
+    p.anotar(tmp_path / "s/_prova-x", "fora", 1, p.impressao(j))
+    assert p.main(["estado", str(j)]) == 1

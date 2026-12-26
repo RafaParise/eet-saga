@@ -1,0 +1,5 @@
+// consertos_emboscadas.tph - emboscadas de viagem do Baldur's Gate 1 sorteadas e à altura da equipe (P239 e P240; univo-core, 26/12/2026)
+// univo_eet/emboscadas/ é gerado NA HORA: python3 emboscadas_montar.py montar JOGO JOGO/univo_eet/emboscadas (pasta vazia). DEPOIS do 1660 e de tudo que mexe nos roteiros
+// bg5600 a bg6100 e oh1000; ANTES do 1610 (salvaguarda), que lê as fichas novas. A segunda vez o montar recusa: os roteiros já têm UVFORCA.
+ACTION_BASH_FOR ~univo_eet/emboscadas~ ~.*\.cre~ BEGIN COPY ~%BASH_FOR_FILESPEC%~ ~override~ END
+ACTION_BASH_FOR ~univo_eet/emboscadas~ ~.*\.baf~ BEGIN COMPILE ~%BASH_FOR_FILESPEC%~ END

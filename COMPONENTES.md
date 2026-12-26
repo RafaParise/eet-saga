@@ -139,3 +139,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1690 | Inimigo aprisionado por magia também conta como caído: ondas, portas e missões que esperavam por ele não travam mais |
 | 1700 | O familiar atravessa de um jogo ao outro e acompanha o dono que sai da equipe |
 | 1710 | O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn |
+| 1720 | Emboscadas de viagem de Baldur's Gate sorteadas, em número à altura da equipe |

@@ -71,7 +71,10 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False)
         marca += " " + r.eval_('ActionOverride("uvfam1",JumpToObject("UVT0"))') + " " + r.eval_('ActionOverride("uvfam1",Dialogue("UVT0"))')
     elif mochila:  # no AR0406 a conversa não abriu em duas partidas (26/12): as mesmas ações dela, com o item da forma do coelho no BG2 (uvfd12)
         marca += " " + " ".join(r.eval_(x) for x in ('ActionOverride("uvfam1",GivePartyAllEquipment())', 'ActionOverride("UVT0",GiveItemCreate("uvf121",Myself,0,0,0))', 'ActionOverride("uvfam1",DestroySelf())'))
-    return [base[0], *extras(convidados, familiares, deixados, cap), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
+    # o mago puxa conversa sozinho enquanto ninguém falou com ele, e a viagem começaria no meio do salvar da prova (limpo1c, 26/12): ele espera a vez
+    mago = 'ActionOverride("FCIWDELM",SetNumTimesTalkedTo(%d))'
+    base[3] = (base[3][0], r.eval_(mago % 0) + " " + base[3][1])
+    return [base[0], *extras(convidados, familiares, deixados, cap), base[1], (9000, r.eval_(mago % 1) + " " + marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
 
 
 # esconde a interface logo depois de o conserto da EET rodar: o mesmo estado da partida que travou. Com ela escondida, o relógio da prova também para

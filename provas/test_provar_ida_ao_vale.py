@@ -81,3 +81,9 @@ def test_deixados_nao_podem_estar_com_a_equipe():
         for n in ("MINSC", "Dynaheir"):
             g[k]["fora"][n]["area"] = "BG2600"
     assert t.comparar(g, LUG, q, b, deixados=True) == []
+
+
+def test_o_mago_so_fala_quando_a_prova_chama():
+    fs = [x for _ms, x in t.fases(t.vi.ROTAS[False])]
+    cala, chama, salva = next(i for i, x in enumerate(fs) if "SetNumTimesTalkedTo(1)" in x and "FCIWDELM" in x), next(i for i, x in enumerate(fs) if "StartDialog" in x), next(i for i, x in enumerate(fs) if "SaveGame" in x)
+    assert cala < salva < chama and fs[chama].index("SetNumTimesTalkedTo(0)") < fs[chama].index("StartDialog")

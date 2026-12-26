@@ -53,4 +53,4 @@ def test_ordem_tem_todo_componente():
     assert len(ordem) == len(set(ordem))
     tp2 = re.findall(r"^BEGIN @\d+ DESIGNATED (\d+)", (AQUI.parent / "mods/univo_eet/univo_eet.tp2").read_text(), re.M)
     assert {n for n in tp2 if int(n) >= 975} == set(ordem)
-    assert ordem.index("1360") < ordem.index("1650") < ordem.index("1640") < ordem.index("1660") < ordem.index("1610") < ordem.index("1700") < ordem.index("1690") == len(ordem) - 1
+    assert ordem.index("1360") < ordem.index("1650") < ordem.index("1640") < ordem.index("1660") < ordem.index("1720") < ordem.index("1610") < ordem.index("1700") < ordem.index("1690") == len(ordem) - 1

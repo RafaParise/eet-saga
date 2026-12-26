@@ -1,0 +1,26 @@
+// consertos_familiar_conversa.tph - "entre na minha mochila" guarda o familiar tambem logo depois de chama-lo (P34; univo-core e pc-linux, 26/12/2026). DEPOIS do 770 e do consertos_familiar_idade.tph.
+// Causa e conserto PROVADOS em partida (26/12, 17h27 e 17h40): criatura recem-posta por AddFamiliar() fica com o nome vivo vazio ate a equipe trocar de area; as respostas da mochila so perguntam Name("uvfam<n>",Myself), nenhuma vale,
+// e a conversa morre em "NO VALID REPLIES OR LINKS". Aqui a criatura nasce com a marca UVQUAL (LOCALS = vaga), e cada resposta aceita a marca OU o nome (quem ja esta num save nao tem a marca).
+// Prova: provar_conversa_familiar.py --consertado
+OUTER_FOR (uv_i = 1; uv_i <= 24; ++uv_i) BEGIN
+  ACTION_IF uv_i < 10 BEGIN OUTER_SPRINT uv_f ~0%uv_i%~ END ELSE BEGIN OUTER_SPRINT uv_f ~%uv_i%~ END
+  COPY_EXISTING ~uvfd%uv_f%.dlg~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      FOR (uv_n = 1; uv_n <= 8; ++uv_n) BEGIN
+        REPLACE_TEXTUALLY EXACT_MATCH ~Name("uvfam%uv_n%",Myself)~ ~OR(2)
+  Global("UVQUAL","LOCALS",%uv_n%)
+  Name("uvfam%uv_n%",Myself)~
+      END
+    END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_b IN ~k#famsum~ ~k#famrem~ BEGIN
+  COPY_EXISTING ~%uv_b%.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      FOR (uv_n = 1; uv_n <= 8; ++uv_n) BEGIN
+        REPLACE_TEXTUALLY EXACT_MATCH ~ActionOverride("uvfam%uv_n%",SetNumTimesTalkedTo(0))~ ~ActionOverride("uvfam%uv_n%",SetNumTimesTalkedTo(0))
+    ActionOverride("uvfam%uv_n%",SetGlobal("UVQUAL","LOCALS",%uv_n%))~
+      END
+    END
+  BUT_ONLY
+END

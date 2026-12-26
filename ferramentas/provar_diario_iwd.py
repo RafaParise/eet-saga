@@ -29,9 +29,9 @@ ROTEIROS, E = ("id1105", "id9603", "iw6300"), p.r.eval_
 # a chegada ao Icewind Dale abre a tela do Prologo e leva a equipe a taverna, onde Hrothgar puxa conversa: com a fala aberta o jogo fica parado e nenhuma troca de area acontece (26/12)
 GANCHOS = {**p.CAPITULO, "name 'WORLD_DIALOG_CONFIRM'": p.r.GANCHOS["name 'WORLD_DIALOG_CONFIRM'"]}
 # vitoria marcada; o que segura a cena seguinte (Move_To_HoW e GAME_OVER) ja vai ligado
-# quem venceu ja conhece Hrothgar: sem isto ele se apresenta DEPOIS da vitoria e reabre a anotacao 273905, com e sem o conserto (26/12)
-CONHECIDO = {"KNOW_HROTHGAR": 1, "Join_Posse": 3, "Supply_Quest": 2, "Caravan_Quest": 4}
-PREPARO = {"id1105": {**CONHECIDO, "IWDEET_IWD1_COMPLETE": 1, "IWDEET_HOW_COMPLETE": 1, "Move_To_HoW": 1}, "id9603": {"IWDEET_HOW_COMPLETE": 1}, "iw6300": {"SH_LeaveSeveredHand": 1}}
+# No IWD1, sem o Heart of Winter vencido: com os dois, o roteiro abre a volta (idtoEET), o ID0000 toma a equipe por recem-chegada e a manda a taverna, onde Hrothgar reabria a
+# anotacao 273905 ou, ja conhecido, deixava a cena dele sem fim (26/12, as duas vezes defeito da prova). END_PORTAL: a conversa de antes da luta ja passou
+PREPARO = {"id1105": {"IWDEET_IWD1_COMPLETE": 1, "Move_To_HoW": 1, "END_PORTAL": 1}, "id9603": {"IWDEET_HOW_COMPLETE": 1}, "iw6300": {"SH_LeaveSeveredHand": 1}}
 LUA = """
 uvVoltas = 0
 function uvPoe(nome, x) uvA('SetGlobal("' .. nome .. '","GLOBAL",' .. x .. ')') end
