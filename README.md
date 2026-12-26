@@ -48,6 +48,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Sem teto de experiência** | Limite fixo por classe | Níveis até onde a tabela vai | ajuste | P13 ✅ |
 | **Poderes de alto nível na saga inteira** | Só no Trono de Bhaal | Também no BG1 e nos dois Icewind Dale | ajuste | P12 ✅ |
 | **Qualquer companheiro até o fim** | Kivan, Coran, Ajantis e Branwen, entre outros, não seguem ao BG2 como recrutáveis | Quem entrou na equipe pode ir até o último ato | continuidade | P57 ✅ P91 📋 |
+| **Filho de Bhaal até o fim** | Os poderes do protagonista ficam pelo caminho, e o Black Pits II os tirava | Permanecem na saga inteira; os que Irenicus leva no Spellhold voltam com a alma | 1320 1340 | P223 🧪 P224 🧪 |
 
 ## A história avisa antes de fechar portas
 
@@ -84,6 +85,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Toda raça, qualquer classe** | Combinações proibidas | Liberadas, também o gnomo em todas as escolas de magia | 680 | P70 ✅ |
 | **Novas raças jogáveis** | Orc, goblin, hobgoblin, kobold, gnoll, ogro e parecidas são só inimigos | Escolhíveis, com ajustes, limites e poderes do *Complete Book of Humanoids* (AD&D 2ª edição) | 2 | P111 ✅ P112 🔨 P143 🔨 |
 | **Corpos próprios** | O gnomo usa o corpo do anão; as raças novas têm modelos pobres | Em trabalho: gnomo distinto, modelos refeitos, versões femininas e lobisomens | em trabalho | P119 🔨 P134 🔨 P144 🔨 |
+| **Raças pelos livros** | Traços do livro que o jogo não aplicava | A escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto | 1350 | P191 🔨 |
 
 ## Classes, kits e progressão
 
@@ -97,9 +99,14 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Todos os kits** | Cada jogo com os seus | Os do BG, do IWD1 e do IWD2 juntos; sacerdotes, paladinos e monges do IWD2 com os poderes e as tendências de lá | 970 980 | P95 ✅ P92 ✅ P96 🔨 |
 | **Bardos com mais repertório** | Espadachim, Bufão e Escaldo só com a própria canção | Também as seis canções do Icewind Dale, com volta à própria quando quiserem | 1100 | P94 ✅ |
 | **Paladino e druida completos** | Na junção dos jogos, o paladino perdeu usos da Proteção contra o Mal, cinco magias do druida ficaram só com o clérigo e duas formas ganharam aceleração indevida | Como no jogo de origem | 1040 1170 990 | P37 ✅ P94 ✅ |
-| **Talentos do Icewind Dale 2** | Não existem fora dele | Em trabalho para toda a saga, com cada mecanismo provado em jogo antes | em trabalho | P89 🔨 |
-| **Perícias do Icewind Dale 2** | Na conversão, os testes de perícia dos diálogos viraram testes de atributo | Em trabalho: a perícia volta como alternativa em 61 diálogos | em trabalho | P90 📋 |
+| **Talentos do Icewind Dale 2** | Não existem fora dele | 45 talentos em toda a saga, escolhidos numa janela na ficha; seguem na exportação, no save e na volta da morte | 1360 | P89 🔨 |
+| **Perícias do Icewind Dale 2** | Na conversão, os testes de perícia dos diálogos viraram testes de atributo | 14 perícias na ficha, e a perícia volta como alternativa em 61 conversas: quem passava continua passando | 1360 | P90 📋 |
 | **Regras lado a lado** | | Texto que explica as diferenças de regra do IWD2 | [documento](docs/COMO-FUNCIONA-O-IWD2.md) | P88 ✅ |
+| **Só o que os livros dão** | | Monge, ladrão de classe única e discípulo do dragão reforçados com o que está nos livros, sem vantagem inventada | 1280 | P199 🔨 |
+| **Kits do Icewind Dale 2 com fonte** | | Cada poder vem do jogo original ou de livro; o que não tinha fonte saiu | 1370 | P199 🔨 |
+| **Poderes de classe como eram** | Trocados por mods | Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra; a Aura de Proteção do paladino como no livro | 1400 1390 | P205 🔨 |
+| **O druida soma os dois jogos** | Cada jogo com as suas formas | As formas e as resistências do Baldur's Gate com as do Icewind Dale | 1380 | P205 🔨 |
+| **Nenhuma classe original de fora** | | As dos quatro jogos continuam escolhíveis, e as novas só se somam | conferência | P206 📋 |
 
 ## Magia
 
@@ -112,7 +119,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Alcance à vista** | A área das magias é uma opção escondida | Aparece ao mirar | opções | P158 ✅ |
 | **Magia desvairada sem estrago permanente** | Um surto podia trocar as cores do personagem quase para sempre | Passa em um dia, e as cores escolhidas voltam. As 54 magias de surto foram forçadas em jogo | 1140 | P146 ✅ |
 | **Transformações que voltam certas** | | Cada forma foi provada em jogo: ao voltar, corpo, itens e cores são os de antes | 3 | P145 🧪 |
-| **Feitiços úteis na dificuldade máxima** | Em Legado de Bhaal todo inimigo ganha 12 níveis, e Dormir deixa de funcionar contra qualquer um | Em trabalho: pegar as mesmas criaturas da dificuldade normal, e nenhuma a mais | em trabalho | P181 🔨 |
+| **Feitiços úteis na dificuldade máxima** | Em Legado de Bhaal todo inimigo ganha 12 níveis, e Dormir deixa de funcionar contra qualquer um | Pegam as mesmas criaturas da dificuldade normal, e nenhuma a mais | 1250 | P181 🔨 |
 | **Terremoto** | A magia de 7º nível parecia não fazer nada | Conferida e provada em jogo | revisão | P162 ✅ |
 | **Magias repetidas** | | Lista das que são iguais entre os jogos, para escolher a melhor versão | [documento](docs/MAGIAS-IGUAIS.md) | P152 🔨 P153 📋 |
 
@@ -134,6 +141,9 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Item que gruda** | O Escudo Grande da Deirdre não sai mais do inventário | Nada mais fica preso, invisível ou inexistente na mochila | 1260 | P196 🔨 |
 | **Bolsas cheias** | Uma bolsa com centenas de itens demora a abrir e trava ao rolar | Em medição, para abrir na hora | em trabalho | P197 🔨 |
 | **Limpeza final** | Restos e repetições que só confundem | Aproveitar o que faz sentido e tirar do caminho o que está quebrado | na fila | P195 🧪 |
+| **Armas e textos mal feitos** | Armas que não contavam a perícia, textos que prometiam outra coisa | Consertados | 1270 | P61 ✅ |
+| **Efeitos que nunca agiam** | Lança de Alicórnio, Invulnerabilidade, a nuvem do golem de ferro e o golpe da sombra | Agem | 1290 | P138 🔨 |
+| **A bolsa diz o próprio nome** | A janela de toda bolsa é igual | Mostra o nome dela | 1300 | P197 🔨 |
 
 ## Defeitos do jogo original corrigidos
 
@@ -149,6 +159,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | Flecha que não aparece no arco ao mirar | Aparece na corda e some no disparo | 1070 | P117 ✅ |
 | Uma cena que travou sem deixar fechar | Procurada; sem novo relato | acompanhamento | P44 ➖ |
 | Defeitos conhecidos na internet, jogo a jogo | Em levantamento: relatos de 26 repositórios da comunidade já colhidos e medidos aqui; fóruns começados | [documento](docs/BUGS-CONHECIDOS.md) | P174 🔨 |
+| A Ilha Misteriosa e a caçada de Bodhi no Sanatório ficam abertas no diário depois da conversa que as encerra | O diário fecha junto | 1420 | P87 🔨 |
 
 ## Gatilhos e travas
 
@@ -157,11 +168,13 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | Situação | O que acontece | Como está | Pedido |
 |---|---|---|---|
 | **Justiça Pálida, no Abismo de Dorn** | Pisar no lugar certo não abre a parede. A passagem só funciona depois da missão da Voz, e o jogo não avisa | Causa encontrada e [explicada passo a passo](docs/JUSTICA-PALIDA.md); é regra do original, não defeito | P170 ✅ |
-| **Trolls e revenants que não morrem** | Relato no Icewind Dale 1 convertido: caem e nunca morrem | Causa provável localizada num anel sem o efeito certo; em prova | P169 🔨 |
+| **Trolls e revenants que não morrem** | Relato no Icewind Dale 1 convertido: caem e nunca morrem | Consertado: caem no golpe que os mataria | P169 🔨, componente 1310 |
 | **Torre de Vigia sem monstros** | No primeiro andar nada nasce, por uma combinação de mods | Bloco do roteiro localizado; conserto por fazer | P169 🔨 P176 🔨 |
 | **Chefes que somem ou não atacam** | Purvis, Vaarglan, a saída da casa do Malavon, o Templo de Tempus | Purvis e Malavon certos em jogo; os outros em prova | P169 🔨 |
 | **Save do começo da campanha** | O jogo gravava antes da abertura; carregar esse save começava tudo errado | A gravação espera a abertura acabar | P171 🧪, componente 1210 |
 | **Passagens entre os jogos** | Uma falha aqui custa a saga inteira | Provadas com a mesma equipe; revisão geral em curso | P82 📋 |
+| **A cena que leva ao Cerco de Dragonspear** | Podia prender a tela depois da morte de Sarevok | Consertada | P169 🔨, componente 1330 |
+| **Liga dos Mercadores** | Com os doppelgangers do Stratagems, a missão podia ficar aberta para sempre | Fecha como no original | P87 🔨, componente 1430 |
 
 ## Defeitos de mods corrigidos
 
@@ -172,6 +185,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | Kits do Icewind Dale 2 sem os poderes de origem | Com os poderes, as tendências e a classe pura | 970 | P139 🔨 |
 | Mods que mexem na história | Conferidos arquivo a arquivo contra o original | [documento](docs/HISTORIA-INTACTA.md) | P87 🔨 |
 | Defeitos conhecidos de cada mod e das combinações entre eles | Em levantamento, com projetos parecidos e atualizações | [documento](docs/BUGS-CONHECIDOS.md) | P175 🔨 P176 🔨 P177 🔨 P178 🔨 |
+| Dois arcos curtos e um pergaminho tirados dos baús da masmorra de Irenicus | De volta, ao lado do que o outro mod pôs | 1410 | P87 🔨 |
 
 ## Aparência e cores
 
@@ -258,61 +272,17 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 - **Raça e classe no corpo:** asas, chifres, olhos, escamas e auras P193 💡 P194 💡
 - **Luz e escuridão** valendo para cada raça P192 💡
 - **Escolhas que mudam o alinhamento**, com marca nas respostas P182 💡 P183 💡
-- **A mesma saga no celular** P42 ➖
+- **A mesma saga no celular:** retirada da lista P42 ➖
+- **Mais classes e feiticeiros dos livros**, o discípulo do dragão completo, monge e ladrões revistos P200 💡 P201 💡 P202 💡 P203 💡 P204 💡
+- **Corpos à altura:** modelos para as classes novas, voo, o elemento visível no golpe, um corpo só por personagem e a equipe igual às fotografias P207 💡 P208 💡 P209 💡 P210 💡 P213 💡 P222 💡
+- **Itens das fotografias**, com o que Sarevok, Kagain e Dorn carregam P211 💡 P214 💡 P215 💡 P216 💡
+- **Palavras de feitiço:** dois pacotes, todas as vozes, com legenda; e legenda nas falas P217 💡 P218 💡 P219 💡 P220 💬 P221 💡
+- **Toda opção de fala à vista**, com o requisito quando ele falta P212 💡
+- **Planescape: Torment**, só depois desta saga pronta P225 💬
 
 ## Bastidores
 
 Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 ✅, testes sem ninguém por perto P75 ✅, toda queda investigada P24 ✅, nenhum pedido esquecido P135 ✅, organização, espaço e custo P45 ✅ P73 ✅ P74 ✅ P136 ✅ P137 ✅ P160 🔨.
-
-## Chegaram agora
-
-Ainda sem lugar nas seções acima.
-
-- P199 🔨 Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos)
-- P200 💡 Discípulo de dragão pelas regras da última edição: ao completar a metamorfose ganha as vantagens de meio-dragão (voo, dano e sopro conforme a espécie do dragão, imunidades), para não ser sempre pior que o feiticeiro
-- P201 💡 Monge equilibrado seguindo os livros à risca
-- P202 💡 Ladrões equilibrados seguindo os livros à risca
-- P203 💡 Mais classes e kits para escolher: todas as que existem nos últimos livros de D&D, como as do Baldur's Gate 3, em todas as classes, sem deixar nenhuma de fora; nada que não exista em livro ou nos jogos originais
-- P204 💡 Mais tipos de feiticeiro, como o do caos (magia selvagem) que ele viu num mod: só entram os que existem em livro ou nos jogos originais
-- P205 🔨 Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem
-- P206 📋 Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam
-- P207 💡 Modelos novos para as classes e subclasses novas (e as antigas) que têm característica distinta no corpo; o discípulo de dragão com armadura de escamas e asas é só o exemplo
-- P208 💡 Discípulo de dragão VOANDO na metamorfose completa: o boneco se vê no ar, batendo as asas; o mesmo para toda classe ou forma que voa no livro
-- P209 💡 O elemento da classe aparece nas animações: sopro, garras e golpes com o desenho do fogo, gelo, ácido, raio ou gás conforme a espécie do dragão; o mesmo para todas as classes que causam dano de elemento
-- P210 💡 Um modelo só para o mesmo personagem: o Sarevok tem um corpo como chefe e outro, humano comum, depois; passa a ter um único modelo personalizado, baseado no original e melhorado no remaster, com as características originais. Vale para todo personagem com o mesmo caso
-- P211 💡 Os itens do Sarevok (e de todo personagem marcante) como itens de fato: regras do jogo original, história, modelo e ícone próprios
-- P212 💡 Mostrar nas conversas TODA opção de fala que depende de carisma, classe, raça, kit ou outro requisito do personagem, mesmo quando ele não cumpre: aparece bloqueada, com o requisito dito de forma bem breve e intuitiva. Une ao P182 (escolhas mudam o alinhamento) e ao P183 (cores). Exemplo dele: a conversa com a dragoa Icasaracht no Icewind Dale 1
-- P213 💡 Corpo de cada personagem recrutável igual à foto dele: mesmo modelo de armadura, vestimenta, capacete e arma, no jogo e no inventário; vale para todos
-- P214 💡 Todo item que aparece na foto de um personagem existe de verdade, com ícone e modelo próprios iguais à foto: o que já existe é redesenhado, o que não existe é criado
-- P215 💡 Machado do Kagain +2: criar o item com o modelo e o ícone do machado da foto dele, e ele já vem com o machado
-- P216 💡 Espada do Dorn: ícone, modelo na mão e boneco do Dorn iguais à foto dele (a espada já existe, mas nada bate com a foto)
-- P217 💡 Dois pacotes de palavras de feitiço ao mesmo tempo: o original (as palavras que ele pediu de volta no P16) fica em todos os recrutáveis e em todo personagem criado pelo jogador, desde o começo do jogo; inimigos e os outros personagens usam o outro pacote
-- P218 💡 Todas as variações dos dois pacotes de palavras de feitiço incluídas: cada escola de magia, homem e mulher, e cada voz que o pacote tiver
-- P219 💡 As palavras de feitiço aparecem na legenda quando o personagem conjura, nos dois pacotes de palavras (o original dele e o do jogo)
-- P220 💬 Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas
-- P221 💡 Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2)
-- P222 💡 Corpo ÚNICO de cada um dos 6 da equipe dele (a do jogo modificado que serviu de base): o boneco do mapa e o boneco de papel do inventário exatamente iguais às fotografias que ele mesmo criou
-- P223 🧪 Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2)
-- P224 🧪 Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma
-- P225 💬 Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações
-- Componente 1250: Dormir, Palavras de Poder, Dissipar e os outros feitiços com limite voltam a funcionar em Legado de Bhaal
-- Componente 1270: Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa
-- Componente 1280: Classes reforçadas só com o que os livros dão: monge, ladrão de classe única e discípulo do dragão
-- Componente 1290: Feitiços e itens com efeito que nunca agia, consertados: Lança de Alicórnio, Invulnerabilidade, nuvem do golem de ferro e golpe da sombra
-- Componente 1300: A janela de cada bolsa mostra o nome da bolsa
-- Componente 1310: Trolls e revenants do Icewind Dale caem no golpe que os mataria, como os do Baldur's Gate II
-- Componente 1320: Entrar no Black Pits II não tira mais os poderes de filho de Bhaal do protagonista
-- Componente 1330: A cena que leva ao Cerco de Dragonspear não prende mais a tela quando Sarevok morreu
-- Componente 1340: Os poderes de filho de Bhaal levados no Spellhold voltam com a alma, quando Irenicus cai no Inferno
-- Componente 1350: Raças pelos livros: a escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto
-- Componente 1360: Talentos do Icewind Dale 2, com janela de escolha na ficha
-- Componente 1370: Kits do Icewind Dale II só com o que o jogo original ou os livros dão
-- Componente 1380: O druida soma as formas e as resistências do Baldur's Gate às do Icewind Dale
-- Componente 1390: A Aura de Proteção do paladino, como no livro
-- Componente 1400: Poderes de classe como nos jogos originais: Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra
-- Componente 1410: Baús da masmorra de Irenicus com o que era deles: os dois arcos curtos e o pergaminho, ao lado do que outro mod pôs
-- Componente 1420: O diário fecha a missão junto com a conversa: a Ilha Misteriosa e a caçada de Bodhi no Sanatório
-- Componente 1430: A missão da Liga dos Mercadores fecha como no original com os doppelgangers do Stratagems
 
 # Por dentro do projeto
 
