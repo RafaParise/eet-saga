@@ -3,7 +3,7 @@
 
   python3 provar_cena_chegada.py COPIA DESTINO --base SAVE_NA_ID1006 [--escape] [--conserto] [--vezes 8] [--so-comparar]     ~1 min por vez
 
-Uma partida recarrega o save da chegada e repete a cena e a conversa (a viagem inteira leva 5 min por amostra). O relogio da prova mora na barra do jogo: se a interface nao volta
+Uma partida recarrega o save da chegada, rearma o texto do capitulo e a cena, e repete a conversa (a viagem inteira leva 5 min por amostra). O relogio da prova mora na barra do jogo: se a interface nao volta
 (EHHROTHC), ele para e a vez nao e anotada. --escape aperta Escape de 3 em 3 s desde que a conversa abre, como o jogador impaciente; --conserto joga com o chegada_do_vale.tph, posto e tirado do override.
 O save: a pasta `chegada` que o provar_viagem.py guarda, a gravacao mais nova.
 Saida 0 = a interface voltou todas as vezes; 1 = sumiu e nao voltou; 2 = sem prova: a conversa nao terminou.
@@ -18,7 +18,10 @@ sys.path.insert(0, str(Path.home() / "Projetos/univo-core/entregas-eet"))
 import prova_rapida as p  # noqa: E402
 
 TPH = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/chegada_do_vale.tph"
-GANCHOS = {"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}
+GANCHOS = {"name 'WORLD_DIALOG_CONFIRM'": "uvFala()", **p.CAPITULO}
+# o save foi gravado com a cena ja disparada, e cena nao vai para o save: sem isto a conversa nunca abre (26/12, 1a rodada sem prova). A ordem importa: o capitulo primeiro
+ARMA = ("if uvLe('KNOW_HROTHGAR') == 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 500 return end "
+        """uvA([[SetGlobal("CHAPTER_BREAK_0","GLOBAL",0)]]) uvA([[SetGlobal("CDOpeningCut","ID1006",0)]]) uvLog('armou')""")
 SABE = "KNOW_HROTHGAR,m_nValue=1"
 # uvFalou: a conversa desta vez abriu (logo depois do LoadGame a variavel ainda vale 1, da vez passada). vivo: a barra do jogo esta na tela
 LUA = """
@@ -39,7 +42,7 @@ def fases(vezes, save):
     for k in range(1, vezes + 1):
         if k > 1:
             fs.append((6000, f"uvFalou = false loadScreen:LoadGame('{save}')"))
-        fs += [(14000, "if not uvFalou or uvLe('KNOW_HROTHGAR') ~= 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 500 return end"), (500, f"uvLog('volta {k}')")]
+        fs += [(3000, ARMA), (14000, "if not uvFalou or uvLe('KNOW_HROTHGAR') ~= 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 500 return end"), (500, f"uvLog('volta {k}')")]
     return [*fs, (500, "uvLog('fim')")]
 
 
@@ -77,7 +80,7 @@ def main(argv=None):
         try:
             if b:
                 p.troca(arq, b)
-            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name)}, {nome: passos(o.vezes, o.escape)}, base=o.base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=150 + 80 * o.vezes)
+            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name)}, {nome: passos(o.vezes, o.escape)}, base=o.base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=150 + 110 * o.vezes)
         finally:
             p.troca(arq, antes)
     sem, n, salvas = julgar((o.destino / nome / "jogo.log").read_text(encoding="utf-8", errors="replace"), o.vezes)

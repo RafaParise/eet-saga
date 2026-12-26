@@ -34,6 +34,7 @@ DONOS = ("Player1", '"UVT0"', '"UVT1"')
 BICHOS = ("uvfam0", "uvfam1", "uvfam2")
 MARCA = "MISC07"  # colar comum: vai com o 3º familiar
 BAU = "IWD_CONTAINER"
+PRESOS = ("MISC84",)  # o Bubu: o jogo não deixa ninguém tirá-lo do Minsc (marca "pode largar" desligada no item)
 PARADO = "KHALID"  # recrutável que só está na praça (KHALID4)
 FAMILIAR = dois.FAMILIAR
 
@@ -202,7 +203,7 @@ def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, fami
                 continue
             if x["vida"] != a[n]["vida"]:
                 ruim.append(f"{parada}: {n} tinha {a[n]['vida']} de vida máxima e tem {x['vida']}")
-            if sorted(x["itens"]) != ([] if desarmados and n in dois.DOIS else sorted(a[n]["itens"])):
+            if sorted(x["itens"]) != (sorted(i for i in a[n]["itens"] if i in PRESOS) if desarmados and n in dois.DOIS else sorted(a[n]["itens"])):
                 ruim.append(f"{parada}: {n} itens {sorted(a[n]['itens'])} -> {sorted(x['itens'])}")
         if quem[parada] != quem["antes"]:
             ruim.append(f"{parada}: o que os donos guardam mudou: {quem['antes']} -> {quem[parada]}")
@@ -222,7 +223,7 @@ def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, fami
 
 def no_bau(gente, baus, de):
     """P23: o que os convidados levavam tem de estar no baú da equipe, na chegada e na volta; quem não é convidado fica com o dele"""
-    ruim, levavam = [], Counter(i for n in dois.DOIS for i in os_cinco(gente["antes"])[n]["itens"])
+    ruim, levavam = [], Counter(i for n in dois.DOIS for i in os_cinco(gente["antes"])[n]["itens"] if i not in PRESOS)
     if not levavam:
         return ["SEM PROVA: os convidados já estavam sem nada antes da viagem"]
     parado = {k: next((x["itens"] for n, x in s["fora"].items() if n.upper() == PARADO and x["area"] == de), None) for k, s in gente.items()}

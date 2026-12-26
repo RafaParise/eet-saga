@@ -38,7 +38,8 @@ def test_a_vez_so_conta_com_a_conversa_desta_vez(tmp_path):
     roda = tmp_path / "x.lua"
     corpo = "".join(f"function() {x} end," for _, x in c.fases(2, "s"))
     roda.write_text(f"""
-uvN, uvQ, sabe, saiu = 1, 0, 1, {{}}
+uvN, uvQ, sabe, saiu, armou = 1, 0, 0, {{}}, {{}}
+function uvA(x) armou[#armou + 1] = x end
 function Infinity_GetClockTicks() return 0 end
 function uvLe() return sabe end
 function uvLog(x) saiu[#saiu + 1] = x end
@@ -47,8 +48,11 @@ loadScreen = {{LoadGame = function() end}}
 {c.LUA}
 local fs = {{{corpo}}}
 local function anda(n) for _ = 1, n do local f = fs[uvN] uvN = uvN + 1 if f then f() end end end
-uvFala() anda(4) assert(table.concat(saiu, ',') == 'fala 1,comeca,volta 1')
-anda(5) assert(#saiu == 3) uvFala() anda(3) assert(table.concat(saiu, ',', 4) == 'fala 2,volta 2,fim')
+anda(4) assert(table.concat(saiu, ',') == 'comeca,armou') sabe = 1 uvFala() anda(2) assert(table.concat(saiu, ',', 3) == 'fala 1,volta 1')
+assert(armou[1]:find('CHAPTER_BREAK_0') and armou[2]:find('CDOpeningCut","ID1006",0'))
+anda(5) assert(#saiu == 4 and #armou == 2)  -- o save ainda nao entrou: nao arma
+sabe = 0 anda(1) assert(#armou == 4) sabe = 1 anda(4) assert(#saiu == 5)
+uvFala() anda(3) assert(table.concat(saiu, ',', 6) == 'fala 2,volta 2,fim')
 local agora, foi = 0, nil
 function Infinity_GetClockTicks() return agora end
 worldScreen, e = 'mundo', {{GetActiveEngine = function() return foi or 'opcoes' end, SelectEngine = function(_, m) foi = m end}}

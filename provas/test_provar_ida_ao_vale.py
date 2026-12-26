@@ -112,6 +112,7 @@ def test_desarmados_os_itens_vao_para_o_bau_e_o_parado_nao_perde_nada():
     gente = {"antes": g(["SW2H11"]), "chegada": g([]), "volta": g([])}
     baus = {"antes": {}, "chegada": cheio, "volta": cheio}
     assert t.no_bau(gente, baus, "BG1001") == []
+    assert t.no_bau({**gente, "antes": g(["SW2H11", "MISC84"])}, baus, "BG1001") == []  # o Bubu fica com o Minsc
     assert "faltam no baú" in t.no_bau(gente, {**baus, "volta": {}}, "BG1001")[0]
     assert "não é convidado" in t.no_bau({**gente, "chegada": g([], [])}, baus, "BG1001")[0]
     assert t.no_bau({**gente, "antes": g([])}, baus, "BG1001")[0].startswith("SEM PROVA")

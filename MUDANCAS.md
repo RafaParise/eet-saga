@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Bloco 90: 1780 liberado pelo parise-linux, com os passos para por no mod
+- Provar_cena_chegada: rearma o capítulo e a cena a cada carregamento (P50); o save foi gravado com a cena ja disparada
+- Bloco 90: item recolhido depois da saida da area some (parise-linux)
+- Historico das falas em dia
+- Bloco 90 fechado: sequencia dos dois Vales aprovada pelo Rafael
 - P51 reaberto: na versão final o saque do Icewind Dale ainda some na volta
 - Bloco 90: desenho novo do 1780, a cena decide (parise-linux)
 - Bloco 90: como o 1780 marca os convidados e a hipótese do descanso (parise-linux)
@@ -23,7 +28,6 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Univo P232: foto_diario abre o último save da passagem, e não o do começo
 - Univo P232: história que o jogo reescreve como missão não conta como perda; as quatro passagens com o diário cheio em 0
 - Univo P232: na prova do fim do Icewind Dale a equipe ja conhece Hrothgar, que reabria uma missão depois da vitoria
-- Historico das falas em dia
 - P275 = A; pedidos P276 a P280; 1690 aceita as duas redacoes da morte; bloco 87
 - Univo P232: foto_diario.py compara a tela do diário com o save e fotografa as abas (ainda sem partida)
 - Univo P233: livro deixado no baú do palácio conta como perdido; a prova aceitava baú onde não se volta
