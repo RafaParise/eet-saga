@@ -276,7 +276,7 @@ def tabela(m, conv, base):
     t += [f"| {k} | {'; '.join(f'`{p}` nível {n[0]}' + (f' e mais {len(n) - 1}' if len(n) > 1 else '') for p, n in r['perdas']) or '-'} | "
           f"{'; '.join(f'{a} {x} em vez de {y}' for a, x, y in r['armas']) or '-'} | {', '.join(r['duplas']) or '-'} |" for k, r in m.items() if r["perdas"] or r["armas"] or r["duplas"]]
     t += ["", "## Alinhamento que o IWD2 aceita e a saga não", ""] + [f"- {k}: {', '.join(r['alinhamento'])}" for k, r in m.items() if r["alinhamento"]]
-    t += ["", "## Poderes do mod que o IWD2 não tem (ficam: só se acrescenta)", ""] + [f"- {k}: {', '.join(f'`{x}`' for x in r['a mais'])}" for k, r in m.items() if r["a mais"]]
+    t += ["", "## Poderes do mod que o IWD2 não tem (saem no 1370 os sem fonte, P199)", ""] + [f"- {k}: {', '.join(f'`{x}`' for x in r['a mais'])}" for k, r in m.items() if r["a mais"]]
     t += ["", "## Magias de domínio (1 por dia em cada nível, à escolha entre as duas)", "", "| Kit | Nível | Magia | Na saga existe como | O kit dá |", "|---|---|---|---|---|"]
     t += [f"| {k} | {n} | {nome} (`{x}`) | {', '.join(f'`{p}`' for p in ps) or '**por criar (P93)**'} | {f'`{q}`' if q else 'não'} |" for k, r in m.items() for n, x, nome, ps, q in r["dominio"]]
     return "\n".join(t) + "\n"

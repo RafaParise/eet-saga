@@ -1,0 +1,49 @@
+// passivas_racas.tph - P191 e P206 (do parise-linux, entregas-eet; a parte 4, escudo e rochas, so entra depois de provada em jogo): o que passivas_racas.py acha faltando e cabe em arquivo. Os textos (falas 9551, 9552, 9554 e as do BG1) ficam com o componente de textos.
+
+// 1. P206: a lista de escolas do gnomo veio do humano (componente 680) com a linha 0, "mago sem escola". O motor faz ilusionista de todo gnomo mago sem escola, e a tela
+// mostra "Ilusionista" duas vezes. O ilusionista sobe para a primeira linha, a que ja vem marcada, e a repetida sai. A linha 0 da conta do WeiDU e a assinatura do arquivo
+COPY_EXISTING ~k_m_g.2da~ ~override~
+  COUNT_2DA_ROWS 2 linhas
+  SET zero = 0
+  FOR (i = 1; i < linhas; i = i + 1) BEGIN
+    READ_2DA_ENTRY i 1 2 kit
+    PATCH_IF ~%kit%~ STRING_EQUAL ~0~ BEGIN zero = i END
+  END
+  PATCH_IF zero > 0 BEGIN
+    FOR (i = linhas - 1; i > 0; i = i - 1) BEGIN
+      READ_2DA_ENTRY i 1 2 kit
+      PATCH_IF ~%kit%~ STRING_EQUAL ~26~ BEGIN REMOVE_2DA_ROW i 2 END
+    END
+    SET_2DA_ENTRY zero 1 2 ~26~
+    COUNT_2DA_ROWS 2 linhas
+    FOR (i = 1; i < linhas; i = i + 1) BEGIN SET_2DA_ENTRY i 0 2 ~%i%~ END
+  END
+BUT_ONLY
+
+// 2. halfling: +1 no acerto com dardo, a unica arma so de arremesso que a tabela separa (manual do IWD2, p. 48)
+COPY_EXISTING ~racethac.2da~ ~override~
+  REPLACE_TEXTUALLY ~^\(106[ %TAB%]+DART[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+\)0~ ~\11~
+BUT_ONLY
+
+// 3. sono e encanto de quem veio dos Icewind Dale e a Dominacao Mental do clerigo e do kit de Bane: 90% do elfo e 30% do meio-elfo, como na SPWI506.
+// Potencia 0 de proposito: com o nivel da magia, um globo barraria o teste e deixaria passar o encanto de potencia maior
+ACTION_FOR_EACH m IN spwi936 uvw936 iwin169 idin169 sppr405 ohbane3 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%m%.spl~ BEGIN
+    COPY_EXISTING ~%m%.spl~ ~override~
+      SET tem = 0
+      GET_OFFSET_ARRAY abs SPL_V10_HEADERS
+      PHP_EACH abs AS i => ab BEGIN
+        GET_OFFSET_ARRAY2 efs ab SPL_V10_HEAD_EFFECTS
+        PHP_EACH efs AS j => ef BEGIN
+          READ_SHORT ef op
+          READ_LONG (ef + 8) p2
+          PATCH_IF op = 324 AND (p2 = 15 OR p2 = 19) BEGIN tem = 1 END
+        END
+      END
+      PATCH_IF !tem BEGIN
+        LPF ADD_SPELL_EFFECT INT_VAR opcode = 324 target = 2 parameter2 = 15 resist_dispel = 2 probability1 = 89 insert_point = 0 STR_VAR resource = EVAL ~%SOURCE_RES%~ END
+        LPF ADD_SPELL_EFFECT INT_VAR opcode = 324 target = 2 parameter2 = 19 resist_dispel = 2 probability1 = 29 insert_point = 0 STR_VAR resource = EVAL ~%SOURCE_RES%~ END
+      END
+    BUT_ONLY
+  END
+END

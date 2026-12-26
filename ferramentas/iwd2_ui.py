@@ -98,6 +98,15 @@ def gravar_bam(ciclos):
             + struct.pack(f"<{len(quadros)}H", *range(len(quadros))) + dados)
 
 
+def com_borda_da_escola(ciclos):
+    """Mais um quadro (4) em cada ciclo: o "escolhido" com vermelho e verde trocados, a borda verde que a criacao promete ao mago especialista (P206)."""
+    r = []
+    for qs in ciclos:
+        vm, vd, az, alfa = qs[2].convert("RGBA").split()
+        r.append([*qs, Image.merge("RGBA", (vd, vm, az, alfa))])
+    return r
+
+
 class Arte:
     def __init__(self, jogo):
         self.jogo = jogo
@@ -338,7 +347,7 @@ class Arte:
             "UI2MAIS.BAM": gravar_bam(self.ciclos("GBTNPLUS", (1, 2, 0, 3), [0])),
             "UI2MENOS.BAM": gravar_bam(self.ciclos("GBTNMINS", (1, 2, 0, 3), [0])),
             "UI2PONTO.BAM": gravar_bam(self.ciclos("GUIPFC")),
-            "UI2MAGQ.BAM": gravar_bam(self.ciclos("SPLBUT", (1, 2, 0, 3))),
+            "UI2MAGQ.BAM": gravar_bam(com_borda_da_escola(self.ciclos("SPLBUT", (1, 2, 0, 3)))),
             "UI2PORTA.BAM": gravar_bam(self.ciclos("GBTNPOR", (0, 1, 0, 0))),
         }
 

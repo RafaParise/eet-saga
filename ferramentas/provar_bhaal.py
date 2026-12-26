@@ -31,8 +31,8 @@ PARADAS = ("antes", "iwd1", "iwd2", "blackpits2", "spellhold")
 
 
 def poderes(cre):
-    """os poderes de Bhaal entre as magias conhecidas da ficha (0x2A0), com repeticao: dois sonhos iguais dao dois usos"""
-    o, n = struct.unpack_from("<II", cre, 0x2A0)
+    """os poderes de Bhaal entre as magias memorizadas da ficha (0x2B0), com repeticao, gastas ou nao: dois sonhos iguais dao dois usos (as conhecidas, 0x2A0, nao repetem: medido em 25/12)"""
+    o, n = struct.unpack_from("<II", cre, 0x2B0)
     return sorted(x for i in range(n) if (x := c.txt(cre[o + 12 * i:o + 12 * i + 8]).upper()) in PODERES)
 
 
@@ -52,7 +52,7 @@ def fases():
     fim = ev("EndCutSceneMode()") + " " + ev("FadeFromColor([20.0],0)")
     sai = fim + " " + cand  # no mesmo passo: em 4 s os atores da cena puxam conversa e a barra do jogo, onde mora o relogio, some (25/12)
     return [(5000, da), salva, (12000, "game:SelectAll() uvC:MoveToArea('ID1013')"), salva, (12000, "game:SelectAll() uvC:MoveToArea('IW1006')"), salva,
-            (15000, cena("OHBCUT00")), (15000, sai), salva, (15000, cena("CUT41I")), (15000, sai), salva, (1000, "uvLog('fim')")]
+            (15000, cena("OHBCUT00")), (15000, sai), salva, (15000, ev('StartCutScene("CUT41I")')), (15000, sai), salva, (1000, "uvLog('fim')")]
 
 
 def comparar(lidas):

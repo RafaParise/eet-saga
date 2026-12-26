@@ -1,0 +1,109 @@
+IF
+  HaveKnownSpellRES("SPIN101")
+  !HaveSpellRES("SPIN101")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH101","GLOBAL",1)
+END
+
+IF
+  HaveSpellRES("SPIN101")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH101","GLOBAL",2)
+END
+
+IF
+  HaveKnownSpellRES("SPIN102")
+  !HaveSpellRES("SPIN102")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH102","GLOBAL",1)
+END
+
+IF
+  HaveSpellRES("SPIN102")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH102","GLOBAL",2)
+END
+
+IF
+  HaveKnownSpellRES("SPIN103")
+  !HaveSpellRES("SPIN103")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH103","GLOBAL",1)
+END
+
+IF
+  HaveSpellRES("SPIN103")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH103","GLOBAL",2)
+END
+
+IF
+  HaveKnownSpellRES("SPIN104")
+  !HaveSpellRES("SPIN104")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH104","GLOBAL",1)
+END
+
+IF
+  HaveSpellRES("SPIN104")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH104","GLOBAL",2)
+END
+
+IF
+  HaveKnownSpellRES("SPIN105")
+  !HaveSpellRES("SPIN105")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH105","GLOBAL",1)
+END
+
+IF
+  HaveSpellRES("SPIN105")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH105","GLOBAL",2)
+END
+
+IF
+  HaveKnownSpellRES("SPIN106")
+  !HaveSpellRES("SPIN106")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH106","GLOBAL",1)
+END
+
+IF
+  HaveSpellRES("SPIN106")
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SetGlobal("UVBH106","GLOBAL",2)
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    Rest()
+END

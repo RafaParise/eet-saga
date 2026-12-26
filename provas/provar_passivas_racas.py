@@ -12,12 +12,13 @@ import passivas_racas as pr
 
 MAGIAS = ("SPWI936", "UVW936", "IWIN169", "IDIN169", "SPPR405", "OHBANE3")
 PACOTES = {"UVS_ESCU": {pr.ORC, pr.GOBLIN, pr.HOBGOBLIN, pr.BUGBEAR}, "UVS_ROCH": {pr.KOBOLD, pr.GOBLIN, pr.HOBGOBLIN, pr.BUGBEAR}}
+GIGANTES = ("SR_DWGLD", "SR_DUERG")
 
 
 def main():
     jogo = Path(sys.argv[1] if sys.argv[1:] and sys.argv[1] != "--ver" else Path.home() / "Jogos/_prova-final-pclx").resolve()
     k = pr.K(jogo)
-    antes = {f"{n}.2DA": k.pega(n, pr.DA2) for n in ("K_M_G", "RACETHAC")} | {f"{n}.SPL": k.pega(n, pr.SPL) for n in (*MAGIAS, *PACOTES, "SPWI506")}
+    antes = {f"{n}.2DA": k.pega(n, pr.DA2) for n in ("K_M_G", "RACETHAC")} | {f"{n}.SPL": k.pega(n, pr.SPL) for n in (*MAGIAS, *PACOTES, *GIGANTES, "SPWI506")}
     with tempfile.TemporaryDirectory(prefix="passivas-", dir=Path.home() / ".cache") as tmp:
         m = Path(tmp)
         for x in ("override", "pr", "lang/pt_BR", "lang/en_US"):
@@ -64,6 +65,12 @@ def main():
             if alvo:
                 bom.append(all((324, p) in ops[:alvo[0]] for p in (15, 19)))
         return bool(bom) and all(bom)
+
+    def so_o_219(a, b):
+        """tudo igual, menos o numero escrito no efeito 219"""
+        fo, = struct.unpack_from("<I", a, 0x6A)
+        onde = {o + 44 for o in range(fo, len(a) - 47, 48) if struct.unpack_from("<H", a, o)[0] == 219}
+        return len(a) == len(b) and bool(onde) and {i for i in range(len(a)) if a[i] != b[i]} == onde and {(a[i], b[i]) for i in onde} == {(4, 2)}
     kits = [x[-1] for x in linhas(um["K_M_G.2DA"])[1:]]
     ta, tb = linhas(antes["RACETHAC.2DA"]), linhas(um["RACETHAC.2DA"])
     dif = [(a[0], ta[0][j - 1], x, y) for a, b in zip(ta, tb) for j, (x, y) in enumerate(zip(a, b)) if x != y]
@@ -78,7 +85,8 @@ def main():
         "o teste aponta para a propria magia": all({x[0x14:0x1C].rstrip(b"\0").decode().upper() for x in crus(um[n + ".SPL"])} == {n} for n in MAGIAS),
         "o teste tem potencia 0: globo nenhum o barra": all(x[3] == 0 for n in MAGIAS for x in crus(um[n + ".SPL"])),
         "os outros efeitos dessas magias continuam iguais": all(tira(n) == pr.efeitos(antes[n + ".SPL"]) for n in MAGIAS),
-        "escudo e rochas: +1 contra as quatro racas e +4 contra gigantes": all({e[1] for e in ef[n] if e[0] == 178 and e[2] == 4 and e[3] == 1} == q and [e[1:4] for e in ef[n] if e[0] == 219] == [(5, 3, 4)] for n, q in PACOTES.items()),
+        "escudo e rochas: +1 contra as quatro racas e +2 contra gigantes": all({e[1] for e in ef[n] if e[0] == 178 and e[2] == 4 and e[3] == 1} == q and [e[1:4] for e in ef[n] if e[0] == 219] == [(5, 3, 2)] for n, q in PACOTES.items()),
+        "dourado e duergar: so o numero do efeito 219 muda, de 4 para 2": all(so_o_219(antes[n + ".SPL"], um[n + ".SPL"]) for n in GIGANTES),
         "o icone dos dois pacotes continua": all(tira(n) == pr.efeitos(antes[n + ".SPL"]) for n in PACOTES),
         "a SPWI506, que ja testava, nao muda": um["SPWI506.SPL"] == antes["SPWI506.SPL"],
         "instalar por cima do que ja esta certo nao muda": dois == um,

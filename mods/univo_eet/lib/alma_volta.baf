@@ -1,0 +1,126 @@
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH101","GLOBAL",2)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh101",Player1)
+    ApplySpellRES("uvbh101",Player1)
+    SetGlobal("UVBH101","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH101","GLOBAL",1)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh101",Player1)
+    SetGlobal("UVBH101","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH102","GLOBAL",2)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh102",Player1)
+    ApplySpellRES("uvbh102",Player1)
+    SetGlobal("UVBH102","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH102","GLOBAL",1)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh102",Player1)
+    SetGlobal("UVBH102","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH103","GLOBAL",2)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh103",Player1)
+    ApplySpellRES("uvbh103",Player1)
+    SetGlobal("UVBH103","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH103","GLOBAL",1)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh103",Player1)
+    SetGlobal("UVBH103","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH104","GLOBAL",2)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh104",Player1)
+    ApplySpellRES("uvbh104",Player1)
+    SetGlobal("UVBH104","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH104","GLOBAL",1)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh104",Player1)
+    SetGlobal("UVBH104","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH105","GLOBAL",2)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh105",Player1)
+    ApplySpellRES("uvbh105",Player1)
+    SetGlobal("UVBH105","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH105","GLOBAL",1)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh105",Player1)
+    SetGlobal("UVBH105","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH106","GLOBAL",2)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh106",Player1)
+    ApplySpellRES("uvbh106",Player1)
+    SetGlobal("UVBH106","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("DefeatedJon","GLOBAL",1)
+  Global("UVBH106","GLOBAL",1)
+THEN
+  RESPONSE #100
+    ApplySpellRES("uvbh106",Player1)
+    SetGlobal("UVBH106","GLOBAL",0)
+    Continue()
+END
+

@@ -1,0 +1,8 @@
+IF
+  Global("UVBHCON","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("UVBHCON","GLOBAL",2)
+    ActionOverride(Player1,StartCutSceneEx("uvbhcon",TRUE))
+    Continue()
+END

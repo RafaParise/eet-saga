@@ -103,3 +103,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1300 | A janela de cada bolsa mostra o nome da bolsa |
 | 1310 | Trolls e revenants do Icewind Dale caem no golpe que os mataria, como os do Baldur's Gate II |
 | 1320 | Entrar no Black Pits II não tira mais os poderes de filho de Bhaal do protagonista |
+| 1330 | A cena que leva ao Cerco de Dragonspear não prende mais a tela quando Sarevok morreu |
+| 1340 | Os poderes de filho de Bhaal levados no Spellhold voltam com a alma, quando Irenicus cai no Inferno |
+| 1350 | Raças pelos livros: a escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto |
+| 1370 | Kits do Icewind Dale II só com o que o jogo original ou os livros dão |

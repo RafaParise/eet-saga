@@ -112,7 +112,7 @@ def conferir(jogo):
     por("gnomo das profundezas", "+1 no acerto contra kobolds, goblins, hobgoblins e bugbears", "manual do IWD2, p. 48", sorted(contra("SR_SVIRF")), contra("SR_SVIRF") >= {KOBOLD, GOBLIN, HOBGOBLIN, BUGBEAR})
     por("anao dourado", "+1 no acerto contra aberracoes", "manual do IWD2, p. 46", sorted(contra("SR_DWGLD")), len(contra("SR_DWGLD")) >= 3)
     for n, q, p in (("UVS_ESCU", "anao do escudo", 46), ("SR_DWGLD", "anao dourado", 46), ("SR_DUERG", "duergar", 46), ("UVS_ROCH", "gnomo das rochas", 47)):
-        por(q, "+4 na CA contra gigantes", f"manual do IWD2, p. {p}", gig(n), gig(n) == 4)
+        por(q, "+2 na CA contra gigantes (o manual da 4; o efeito 219 do motor vale sempre 2)", f"manual do IWD2, p. {p}", gig(n), gig(n) == 2)
     im = {p2 for op, _, p2, *_ in pac["SR_DUERG"] if op == 101}
     por("duergar", "imune a paralisia", "manual do IWD2, p. 46", sorted(im), im >= PARALISIA)
     ceg = [n for n, e in pac.items() if any(op == 101 and p2 == 74 for op, _, p2, *_ in e)]

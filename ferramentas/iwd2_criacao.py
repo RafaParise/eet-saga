@@ -304,10 +304,19 @@ def aprender():
     corpo += botao('lua "Infinity_FetchString(engine_mode == 0 and 24411 or 34210)"', 22, 437, "autopickSpells()", 'clickable lua "chargen.extraSpells > 0"', "text point 11",
                    em=EM, arte="UI2GRA")
     lu = """`
--- 0 solta, 2 escolhida, 3 ja conhecida
+-- 0 solta, 2 escolhida, 3 ja conhecida, 4 da escola do especialista (P206: sem uma dessas o motor nao deixa seguir)
 function ui2QuadroMagia(i)
 	local m = chargen.choose_spell[i]
-	return m and (m.known and 3 or m.enabled and 2) or 0
+	return m and (m.known and 3 or m.enabled and 2 or ui2DaEscola(m) and 4) or 0
+end
+-- na de memorizar a borda verde fica mesmo com a magia ja memorizada, como no jogo original
+function ui2QuadroMemoriza(i)
+	local m = chargen.choose_spell[i]
+	return m and (ui2DaEscola(m) and 4 or m.count > 0 and 2) or 0
+end
+function ui2DaEscola(m)
+	local nivel = spellBook[chargen.currentSpellLevelChoice]
+	return nivel and nivel[m.key] and nivel[m.key].specialist
 end
 `
 """
@@ -320,7 +329,8 @@ def memorizar(quem, livro, ordena, ajuda, especial):
     """Clique poe mais uma, botao direito tira: o IWD2 nao tem + e - nesta janela."""
     var = f"currentChargenMemorize{quem}Spell"
     muda = f"if get{quem}Frame(i, {{}}) then\n\tcreateCharScreen:OnMemorize{quem}SpellButtonClick(i, {{}})\nend"
-    corpo = grade(livro, var, "chargen.choose_spell[{i}] and chargen.choose_spell[{i}].count > 0 and 2 or 0", muda.format("false", 1), muda.format("true", -1), "sim")
+    quadro = "ui2QuadroMemoriza({i})" if quem == "Mage" else "chargen.choose_spell[{i}] and chargen.choose_spell[{i}].count > 0 and 2 or 0"
+    corpo = grade(livro, var, quadro, muda.format("false", 1), muda.format("true", -1), "sim")
     corpo += rotulo("lua \"'Clique: memoriza mais uma. Botão direito: tira.'\"", 14, 440, 276, 24, "text point 9", em=EM, estilo="normal")
     return magias(f"CHARGEN_MEMORIZE_{quem.upper()}", 'lua "chargen.title"', f"table.sort(chargen.choose_spell, {ordena})\n{var} = nil{especial}", corpo, ajuda)
 

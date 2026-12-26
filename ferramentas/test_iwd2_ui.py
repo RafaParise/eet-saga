@@ -102,6 +102,22 @@ class Teste(unittest.TestCase):
                          {"CHARACTER_PORTRAIT": {"createCharScreen:OnMainBackButtonClick"},  # Voltar agora leva a janela do genero
                           "CHARGEN_MEMORIZE_MAGE": {"Infinity_FetchString"}, "CHARGEN_MEMORIZE_PRIEST": {"Infinity_FetchString"}})  # grade: o nome vem na descricao
 
+    def test_feitico_da_escola_tem_borda_verde(self):
+        """P206: o motor so deixa o especialista seguir com um feitico da escola, e a ajuda manda procurar a borda verde."""
+        aprende = iwd2_criacao.aprender()
+        self.assertIn("ui2DaEscola(m) and 4", aprende)
+        self.assertIn(".specialist", aprende)
+        m = iwd2_criacao.menus()
+        self.assertEqual(m["CHARGEN_MEMORIZE_MAGE"].count("ui2QuadroMemoriza("), 6)
+        self.assertNotIn("ui2QuadroMemoriza(", m["CHARGEN_MEMORIZE_PRIEST"])
+
+    def test_borda_verde_e_o_quinto_quadro(self):
+        solto, escolhido = quadro(4, 4, (10, 10, 10, 255)), quadro(4, 4, (200, 30, 5, 255))
+        r = u.com_borda_da_escola([[solto, solto, escolhido, solto]])
+        self.assertEqual(len(r[0]), 5)
+        self.assertEqual(r[0][4].getpixel((0, 0)), (30, 200, 5, 255))
+        self.assertEqual(r[0][2].getpixel((0, 0)), (200, 30, 5, 255))
+
     def test_final_recusada(self):
         if (u.FINAL / "WeiDU.log").is_file():
             self.assertEqual(u.main(["instalar", str(u.FINAL), "--aplicar"]), 2)

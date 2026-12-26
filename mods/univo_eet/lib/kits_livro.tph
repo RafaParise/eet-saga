@@ -1,0 +1,73 @@
+// kits_livro.tph - P199: os kits do Icewind Dale 2 so com o que o Icewind Dale 2 ou um livro da (o Rafael, 25/12/2026: "eu nao quero nada que nao exista nos jogos originais ou nos livros").
+// O mod de origem (iwd2_eet) inventou poderes; saem os sem fonte (docs/classes-fontes.json diz a fonte dos que ficam). Os do jogo original (UVK) e as magias de dominio (UVG) nao se tocam. Nenhum kit sai.
+// Quem ja tem um destes kits num save antigo guarda o que ja ganhou. Depois do 970, 980 e 1280. Confere: ferramentas/fontes_classes.py JOGO sai 0
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_sai BEGIN
+  ~ohbane~ => ~GA_OHBANE[23]~
+  ~ohilmate~ => ~GA_SPCL211\|GA_ILMENDU~
+  ~ohmask~ => ~GA_OHMASK[1-6]~
+  ~ohoghma~ => ~GA_OHOGMA2~
+  ~ohselune~ => ~GA_OHSELU[1-3]~
+  ~ohplhelm~ => ~AP_OHPHLM1\|GA_OHPHLM3\|AP_OHPHLM4~
+  ~ohplilm~ => ~AP_OHPILM1\|GA_OHPILM[2-4]\|GA_ILMENDU~
+  ~ohplmyst~ => ~[AG][PA]_OHPMYS[1-7]~
+  ~oholdord~ => ~AP_OHOORD1\|GA_OHOORD2\|GA_SPCL412~
+  ~ohbrkone~ => ~AP_OHBRON1\|GA_ILMENDU\|GA_OHPILM4\|GA_SPCL211~
+END
+ACTION_PHP_EACH uv_sai AS tab => poder BEGIN
+  COPY_EXISTING ~%tab%.2da~ ~override~
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~\b\(%poder%\)\b~ ~****~
+    PATCH_IF ~%tab%~ STRING_EQUAL ~ohplilm~ BEGIN // o segundo Curar pelas Maos: o primeiro e o de todo paladino
+      REPLACE_TEXTUALLY CASE_INSENSITIVE ~^\(ABILITY8[ %TAB%]+\)GA_SPCL211~ ~\1****~
+    END
+    PATCH_IF ~%tab%~ STRING_EQUAL ~ohoghma~ BEGIN // +5 de Conhecimento uma vez (o +1 de pericia do IWD2, 5%), nao em todo nivel
+      REPLACE_TEXTUALLY CASE_INSENSITIVE ~^\(ABILITY1[ %TAB%]+\)AP_OHOGMA1~ ~\1AP_UVFICA~
+      REPLACE_TEXTUALLY CASE_INSENSITIVE ~AP_OHOGMA1~ ~****~
+      REPLACE_TEXTUALLY ~AP_UVFICA~ ~AP_OHOGMA1~
+    END
+  BUT_ONLY
+END
+
+// Dreadmaster: os livros dao imunidade a medo; a encanto e a controle, nenhum
+COPY_EXISTING ~ohbane1.spl~ ~override~
+  LPF DELETE_EFFECT INT_VAR match_opcode = 101 match_parameter2 = 5 END
+  LPF DELETE_EFFECT INT_VAR match_opcode = 101 match_parameter2 = 241 END
+BUT_ONLY
+
+// a descricao: de "Vantagens:" ate as magias de dominio ou o reforco da saga
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_kit_fala BEGIN
+  ~OHBANE~ => 971 ~OHILMATER~ => 972 ~OHMASK~ => 973 ~OHOGHMA~ => 974 ~OHSELUNE~ => 975
+  ~PL_HELM~ => 976 ~PL_ILMATER~ => 977 ~PL_MYSTRA~ => 977 ~OLD_ORDER~ => 978 ~BROKEN_ONES~ => 979
+END
+COPY_EXISTING - ~clastext.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 0; l < linhas; ++l) BEGIN
+    READ_2DA_ENTRY l 0 colunas nome
+    READ_2DA_ENTRY l 4 colunas descricao
+    PHP_EACH uv_kit_fala AS kit => fala BEGIN
+      PATCH_IF descricao > 0 AND ~%nome%~ STRING_EQUAL_CASE ~%kit%~ BEGIN DEFINE_ASSOCIATIVE_ARRAY uv_kit_ref BEGIN ~%descricao%~ => ~%fala%~ END END
+    END
+  END
+ACTION_PHP_EACH uv_kit_ref AS ref => fala BEGIN
+  ACTION_GET_STRREF ref antes
+  OUTER_SPRINT novo (AT ~%fala%~)
+  OUTER_SPRINT resto ~~
+  OUTER_SET corte = 0 - 1
+  OUTER_PATCH ~%antes%~ BEGIN
+    SET corte = INDEX_BUFFER (~Vantagens:~)
+    PATCH_IF corte >= 0 BEGIN
+      SET fim = INDEX_BUFFER (~MAGIAS DE DOM~ corte)
+      PATCH_IF fim < 0 BEGIN SET fim = INDEX_BUFFER (~Reforço da saga (Univo)~ corte) END
+      PATCH_IF fim > 0 BEGIN READ_ASCII fim resto (BUFFER_LENGTH - fim) END
+      READ_ASCII 0 comeco (corte)
+    END
+  END
+  ACTION_IF corte < 0 BEGIN FAIL ~kits_livro: a descricao %ref% nao tem o trecho das vantagens~ END
+  ACTION_IF ~%resto%~ STRING_EQUAL ~~ BEGIN
+    STRING_SET_EVALUATE ref ~%comeco%%novo%~
+  END ELSE BEGIN
+    STRING_SET_EVALUATE ref ~%comeco%%novo%
+
+%resto%~
+  END
+END

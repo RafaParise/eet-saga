@@ -869,3 +869,34 @@ BEGIN @966 DESIGNATED 1320 LABEL ~univo_eet-poderes-de-bhaal~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 
 INCLUDE ~univo_eet/lib/poderes_bhaal.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P191 e P206: a lista de escolas do gnomo, o dardo do halfling e a resistencia dos elfos nas magias dos Icewind Dale. ANTES do 1250, que copia feitico inteiro.
+// Confere: univo-core/entregas-eet/provar_passivas_racas.py, provar_dardo_halfling.py
+BEGIN @968 DESIGNATED 1350 LABEL ~univo_eet-racas-pelos-livros~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~680~ @3
+
+INCLUDE ~univo_eet/lib/passivas_racas.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P169: a cena do Sarevok ao Dragonspear prendia a tela. Depois do EET e do EET_Tweaks. Confere: provar_gatilhos_iwd.py COPIA DESTINO --casos sarevok,sarevok-imoen,sarevok-morta sai 0
+BEGIN @967 DESIGNATED 1330 LABEL ~univo_eet-cena-do-sarevok~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/cena_sarevok.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P224: a alma volta quando o Irenicus cai no Inferno, e com ela os poderes dos sonhos. Confere: ferramentas/provar_alma.py COPIA DESTINO --base SAVE sai 0
+BEGIN @969 DESIGNATED 1340 LABEL ~univo_eet-poderes-voltam-com-a-alma~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/alma_volta.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P199: os kits do Icewind Dale 2 sem os poderes que o mod de origem inventou. Depois do 970, 980 e 1280. Confere: ferramentas/fontes_classes.py JOGO sai 0
+BEGIN @970 DESIGNATED 1370 LABEL ~univo_eet-kits-pelos-livros~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~970~ @3
+
+INCLUDE ~univo_eet/lib/kits_livro.tph~

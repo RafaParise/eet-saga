@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P205: os três feiticos do mago desvairado conferidos nos arquivos
+- P224: poderes de Bhaal voltam com a alma (1340, em prova); P199: kits do IWD2 so com o que tem fonte (1370, por instalar)
+- P89: espelho da escolha por vaga e dados da janela de talentos
+- P191: textos das racas como a tabela do jogo original (Carisma do anão, trancas do elfo, armadilhas do halfling, dardos)
+- P206, P169, P191: borda verde da escola nos geradores da interface; componentes 1330 (cena do Sarevok) e 1350 (racas pelos livros)
+- P89: segunda arma e inimigo perto lidos pela própria pessoa
 - Partes 1 a 3 do 1350 prontas para entrar
 - Prova fecha a tela de capítulo
 - P89: talentos que dependem da hora vão por roteiro (Inspiração, tiros, duas armas, Acuidade)
@@ -155,7 +161,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P135: copia dos pedidos e do historico em outro disco a cada commit
 - P133 e P134: racas novas com corpo de personagem e itens na escala delas; medido que os corpos de monstro não mostram equipamento
 - P131 e P132: Rupert pinta na hora ou vende a tinta com previa; P128 corrigido
-- P130 e regra geral: todos os itens com ícone e boneco proprios; os casos citados são exemplos
+- P130 e regra geral: todos os itens com ícone e boneco próprios; os casos citados são exemplos
 - Pedidos P127 a P129: itens pintaveis, janela do Rupert com preço, ícone e bonecos iguais
 - Corrige a contagem de códigos de escudo
 - Pedidos P123 a P126: bonecos de armaduras, elmos, escudos, bolsas e arma guardada; medido o que ha hoje

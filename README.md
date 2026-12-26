@@ -301,6 +301,10 @@ Ainda sem lugar nas seções acima.
 - Componente 1300: A janela de cada bolsa mostra o nome da bolsa
 - Componente 1310: Trolls e revenants do Icewind Dale caem no golpe que os mataria, como os do Baldur's Gate II
 - Componente 1320: Entrar no Black Pits II não tira mais os poderes de filho de Bhaal do protagonista
+- Componente 1330: A cena que leva ao Cerco de Dragonspear não prende mais a tela quando Sarevok morreu
+- Componente 1340: Os poderes de filho de Bhaal levados no Spellhold voltam com a alma, quando Irenicus cai no Inferno
+- Componente 1350: Raças pelos livros: a escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto
+- Componente 1370: Kits do Icewind Dale II só com o que o jogo original ou os livros dão
 
 # Por dentro do projeto
 
@@ -315,9 +319,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 224 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 87 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 91 componentes, um a um |
 
-Em números: 349 programas em Python e 913 testes automáticos.
+Em números: 352 programas em Python e 932 testes automáticos.
 
 ## Como o trabalho é conferido
 

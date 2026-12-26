@@ -11,9 +11,9 @@ def lidas(**muda):
 
 def test_le_os_poderes_com_repeticao():
     nomes = [b"SPIN101", b"SPWI112", b"SPIN101"]
-    cre = bytearray(0x2A8)
-    struct.pack_into("<II", cre, 0x2A0, len(cre), len(nomes))
-    assert b.poderes(bytes(cre) + b"".join(struct.pack("<8sHH", n, 0, 2) for n in nomes)) == ["SPIN101", "SPIN101"]
+    cre = bytearray(0x2B8)
+    struct.pack_into("<II", cre, 0x2B0, len(cre), len(nomes))
+    assert b.poderes(bytes(cre) + b"".join(struct.pack("<8sI", n, i % 2) for i, n in enumerate(nomes))) == ["SPIN101", "SPIN101"]
 
 
 def test_compara():

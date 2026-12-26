@@ -1,0 +1,32 @@
+// alma_volta.tph - P224: os poderes de filho de Bhaal que o Irenicus leva no Spellhold voltam com a alma, quando ele cai no Inferno (DefeatedJon = 1).
+// Base (docs/VOLTA-DA-ALMA.md): o jogo diz que a alma volta ali (falas 5743, 6426, 49603, 68362). O original nao devolve os seis: devolver e deducao nossa. Nenhuma cena nem fala muda.
+// Quantos: os sonhos do BG1 dao cada poder uma ou duas vezes. O roteiro so enxerga "tem" (HaveKnownSpell) e "tem uso cheio" (HaveSpell), entao a conta e na chegada a Brynnlaw, onde a
+// historia ja descansa a equipe: gasta-se um uso de cada; se sobrar um cheio eram dois; e descansa de novo. Medido em jogo em 25/12/2026.
+// Quem ja passou de Brynnlaw antes deste componente nao tem conta e nao recebe nada. Confere: ferramentas/provar_alma.py COPIA DESTINO --base SAVE sai 0
+INCLUDE ~univo_eet/lib/feitico.tpa~
+
+OUTER_FOR (i = 101; i <= 106; ++i) BEGIN
+  LAF uv_spl INT_VAR efeitos = 1 STR_VAR nome = EVAL ~uvbh%i%~ END
+  COPY_EXISTING ~uvbh%i%.spl~ ~override~
+    LPF uv_efeito INT_VAR n = 0 op = 171 STR_VAR recurso = EVAL ~spin%i%~ END
+END
+
+COPY_EXISTING ~cut41c.bcs~ ~override~ ~cut41d.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    PATCH_IF INDEX_BUFFER (~UVBHCON~) < 0 BEGIN
+      REPLACE_TEXTUALLY ~^\([ %TAB%]*\)Rest()~ ~\1Rest()
+RemoveSpellRES("SPIN101")
+RemoveSpellRES("SPIN102")
+RemoveSpellRES("SPIN103")
+RemoveSpellRES("SPIN104")
+RemoveSpellRES("SPIN105")
+RemoveSpellRES("SPIN106")
+SetGlobal("UVBHCON","GLOBAL",1)~
+    END
+  END
+BUT_ONLY
+
+COMPILE ~univo_eet/lib/uvbhcon.baf~
+EXTEND_TOP ~ar1600.bcs~ ~univo_eet/lib/alma_conta.baf~
+EXTEND_TOP ~ar2900.bcs~ ~univo_eet/lib/alma_volta.baf~
+EXTEND_TOP ~ar2906.bcs~ ~univo_eet/lib/alma_volta.baf~
