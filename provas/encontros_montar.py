@@ -7,7 +7,9 @@ O motor já sabe sortear: um ponto pode citar GRUPOS do spawngrp.2da, e cada vez
   pontos   a lista vira os bandos das espécies que já moram ali, mais os das vizinhas da mesma área ao ar livre, com peso menor (bit 0x20)
   base     534 = 400 x 8/6, mais o que falta para seis de nível 1 terem verba 32: os 2 convidados não entram na conta do motor
   Difficulty 1 nos bandos: a conta do 0x80 começa nele e ainda soma cada membro (com a soma dos membros ali, o nível 1 recebia UM inimigo)
-Ficam intactos: pontos com grupo do próprio BG2, com criatura única, de missão ou sem poder na ficha. Bicho grande sem bando só ganha base e máximo.
+  descanso quem interrompe o sono: os mesmos bandos nas estradas; nas outras listas (Icewind Dale), o máximo sobe conforme a experiência do bicho e o
+           bit 0x40 mistura as criaturas da própria lista. A mais barata vai na frente e todas têm peso: sem isso o motor sorteia para sempre
+Ficam intactos: pontos e descansos com grupo do próprio BG2, com criatura única, de missão ou sem poder na ficha. Bicho grande sem bando só ganha base e máximo.
 Uso: python3 encontros_montar.py medir JOGO [--lista]      experiência esperada por ponto, antes e depois, e pontos que mudam
      python3 encontros_montar.py montar JOGO PASTA         escreve em PASTA (vazia) as áreas, as fichas UVENC* e o spawngrp.2da
      python3 encontros_montar.py conferir JOGO             0 = o jogo já tem os bandos em todos os pontos que deviam mudar; 1 = falta
@@ -51,6 +53,8 @@ DE = {  # espécie do ponto -> bando
 }
 BANDO_DE = {c: b for b, cs in DE.items() for c in cs.split()}
 ESTRADA = ("UVBANDID", "UVGIBBER", "UVHOBGOB", "UVKOBOLD", "UVXVART")  # quem anda em qualquer estrada; só onde já há um destes
+DESC_BASE, MISTURA = 5, 0x20 | 0x40  # no descanso a verba é dificuldade x soma dos níveis, sem dividir por 100
+DESC_MAX = ((1500, 5), (4000, 4))  # experiência do bicho até -> máximo
 SOLTO = ((14, 6), (28, 4), (60, 3))  # bicho sem bando: poder até -> máximo
 FICHAS = {  # nome: (quem luta: magias e roteiro; de quem é o corpo e a voz; nível, vida, experiência, poder)
     "uvencbc": ("hobsha01", "acolyte", 3, 16, 120, 6), "uvencbm": ("hobwiz01", "presapp", 3, 11, 120, 6), "uvencem": ("bdskgr07", None, 3, 14, 120, 6),
@@ -59,7 +63,8 @@ FICHAS = {  # nome: (quem luta: magias e roteiro; de quem é o corpo e a voz; n�
 CORPO = ((0x28, 0x44), (0xA4, 0x234), (0x271, 0x273), (0x275, 0x276))  # figura, cores e retratos; vozes; tipo e raça; sexo
 ROTEIROS = (0x248, 0x250, 0x258, 0x260, 0x268)
 AR_LIVRE, CIDADE, MASMORRA = 1, 8, 32
-S_VER = (6, 18, 42)
+S_VER = (6, 18, 42, 72)
+DESCANSO = "(descanso)"
 
 
 def ficha(luta, corpo, nivel, vida, xp, forca):
@@ -99,9 +104,9 @@ class Fonte:
             self.memo[c] = (e.poder(d), struct.unpack_from("<I", d, 0x14)[0]) if d else (0, 0)
         return self.memo[c]
 
-    def sai(self, nome, base, mx, soma):
+    def sai(self, nome, base, mx, soma, descanso=False):
         """(criaturas, experiência) que saem se o sorteio der este nome."""
-        verba = base * soma // 100
+        verba = base * soma if descanso else base * soma // 100
         b = nome.upper()
         if b in self.bandos:
             conta, n, xp = 1, 0, 0  # o Difficulty; quem faz a conta chegar à verba ainda nasce, e ali para
@@ -116,7 +121,7 @@ class Fonte:
             vezes = max(1, min(verba // p if p else 1, -(-mx // max(1, len(cr)))))
             return vezes * len(cr), vezes * sum(self.pe(c)[1] for c in cr)
         p, x = self.pe(nome)
-        n = e.nascem(base, soma, p, mx)
+        n = min(mx, max(1, verba // p)) if p else mx
         return n, n * x
 
 
@@ -142,6 +147,21 @@ def mudar(fonte, criaturas, base, mx, tipo, da_area):
     return [b.lower() for b in pesos], [min(255, p) for p in pesos.values()], BASE, min(len(fonte.bandos[b]) for b in pesos), True  # o máximo só é conferido entre um bando e outro: o menor deles garante UM por vez
 
 
+def mudar_descanso(fonte, r, tipo, da_area):
+    """(nomes, pesos, dificuldade, máximo, bits do modo) novos do descanso, ou None para deixar como está."""
+    cr, dif, mx = r[:3]
+    if any(c in fonte.velhos for c in cr) or not all(fonte.pe(c)[0] for c in cr):
+        return None
+    if all(c in BANDO_DE for c in cr) and (novo := mudar(fonte, cr, 0, 0, tipo, da_area)):
+        return novo[0], novo[1], DESC_BASE, novo[3], LIGA
+    teto = next((m for x, m in DESC_MAX if max(fonte.pe(c)[1] for c in cr) <= x), 0)
+    varios = len(set(cr)) > 1
+    if teto <= mx and not varios:
+        return None
+    cr = sorted(cr, key=lambda c: fonte.pe(c)[0])
+    return cr, [10] * len(cr), dif, max(mx, teto), MISTURA if varios else 0
+
+
 def area(fonte, d):
     """(bytes novos, [(ponto, antes, depois)]) de uma área."""
     b, feitos = bytearray(d), []
@@ -165,13 +185,26 @@ def area(fonte, d):
         struct.pack_into("<H", b, z + 0x76, nb)
         struct.pack_into("<H", b, z + 0x84, nm)
         feitos.append((nome, (cr, [1] * len(cr), base, mx), (nomes, pesos or [1] * len(nomes), nb, nm)))
+    r = e.descanso(d)
+    if r and r[3] and (r[4] or r[5]) and (novo := mudar_descanso(fonte, r, tipo, da_area + collections.Counter(BANDO_DE[c] for c in r[0] if c in BANDO_DE))):
+        z, = struct.unpack_from("<I", d, 0xC0)
+        modo, = struct.unpack_from("<H", d, z + 0xAC)
+        if not modo & (LIGA | MISTURA):  # já mexido, ou o Siege of Dragonspear com o sorteio próprio dele
+            nomes, pesos, dif, nm, liga = novo
+            for j in range(10):
+                b[z + 0x48 + 8 * j:z + 0x50 + 8 * j] = (nomes[j].upper().encode() if j < len(nomes) else b"").ljust(8, b"\0")
+            struct.pack_into("<HH", b, z + 0x98, len(nomes), dif)
+            struct.pack_into("<H", b, z + 0xA4, nm)
+            struct.pack_into("<H", b, z + 0xAC, modo | liga)
+            b[z + 0xAE:z + 0xB8] = bytes(pesos).ljust(10, b"\0")
+            feitos.append((DESCANSO, (r[0], [1] * len(r[0]), r[1], r[2]), (nomes, pesos, dif, nm)))
     return bytes(b), feitos
 
 
-def esperado(fonte, ponto, soma):
+def esperado(fonte, ponto, soma, descanso=False):
     """(criaturas, experiência) médias de um ponto."""
     nomes, pesos, base, mx = ponto
-    r = [fonte.sai(n, base, mx, soma) for n in nomes]
+    r = [fonte.sai(n, base, mx, soma, descanso) for n in nomes]
     t = sum(pesos)
     return tuple(sum(p * x[k] for p, x in zip(pesos, r)) / t for k in (0, 1))
 
@@ -243,11 +276,14 @@ def main(argv=None):
     if a.lista:
         for n, nome, antes, depois in pts:
             print(f"{n} [{nome}] {' '.join(antes[0])} base {antes[2]} máx {antes[3]} -> {' '.join(f'{x}:{p}' for x, p in zip(depois[0], depois[1]))} base {depois[2]} máx {depois[3]}")
-    print(f"{len(pts)} pontos mudam em {len(areas)} áreas; bandos {len(fonte.bandos)}, fichas novas {len(fonte.novas)}")
-    for s in S_VER:
-        x = [(esperado(fonte, p[2], s), esperado(fonte, p[3], s)) for p in pts]
-        (an, ax), (dn, dx) = ([sum(y[k][j] for y in x) / max(1, len(x)) for j in (0, 1)] for k in (0, 1))
-        print(f"soma dos níveis {s}: por ponto, {an:.1f} -> {dn:.1f} criaturas; {ax:.0f} -> {dx:.0f} de experiência")
+    print(f"bandos {len(fonte.bandos)}, fichas novas {len(fonte.novas)}, {len(areas)} áreas")
+    for que in ("pontos", "descansos"):
+        do = [p for p in pts if (p[1] == DESCANSO) == (que == "descansos")]
+        print(f"{len(do)} {que} mudam")
+        for s in S_VER:
+            x = [(esperado(fonte, p[2], s, que == "descansos"), esperado(fonte, p[3], s, que == "descansos")) for p in do]
+            (an, ax), (dn, dx) = ([sum(y[k][j] for y in x) / max(1, len(x)) for j in (0, 1)] for k in (0, 1))
+            print(f"  soma dos níveis {s}: {an:.1f} -> {dn:.1f} criaturas; {ax:.0f} -> {dx:.0f} de experiência")
     return 0
 
 

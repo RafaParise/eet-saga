@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import provar_casas as c
+import provar_escolha
 import provar_liia
 import provar_resistencias
 import provar_saidas as q
@@ -22,7 +23,7 @@ ITENS, CASOS = ("misc42", "misc43"), ("bau-antes", "bau-depois")
 def fases():
     return [(1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (1500, c.ANTES["bases"]["bd3000"]), (12000, "game:SelectAll() uvC:MoveToArea('BD3000')"),
             (2500, " ".join(E(f'ActionOverride("PlayerChest00",CreateItem("{i}",1,0,0))') for i in ITENS)), (3000, "game:CenterOnGroupLeader() uvLog('acampou.')"),
-            (1500, V("Chapter", 14) + " " + V("CutScene01", 5, "AR0700") + " " + V("UVDEVOLVE", 0)), (15000, "game:SelectAll() uvC:MoveToArea('AR0700')"),
+            (1500, V("Chapter", 14) + " " + V("UVDEVOLVE", 0)), (12000, "game:SelectAll() uvC:MoveToArea('AR0700')"), (5000, V("CutScene01", 5, "AR0700")),  # variavel de area so pega com a area carregada (26/12)
             (3000, E("ActionOverride(Player1,JumpToPoint([2740.930]))")), (3000, "game:SelectAll() game:CenterOnGroupLeader()"), (4000, E("SaveGame(1)")), (500, "uvLog('saiu.')"), (6000, "uvLog('fim')")]
 
 
@@ -30,8 +31,10 @@ PASSOS = "log:UVREF.acampou[.] foto:acampou log:UVREF.saiu[.] foto:saiu saves:fi
 
 
 def ler(pasta):
-    """(quantos dos itens no acampamento, quantos nos escombros); None = falta o save ou uma das areas"""
+    """(quantos dos itens no acampamento, quantos nos escombros); None = falta o save ou uma das areas, ou a devolucao da masmorra nem rodou"""
     g = max((x for x in pasta.rglob("*") if x.name.lower() == "baldur.sav"), key=lambda x: x.stat().st_mtime, default=None)
+    if g and not provar_escolha.globais(next(x for x in g.parent.iterdir() if x.name.lower() == "baldur.gam").read_bytes()).get("UVDEVOLVE"):
+        return None
     a = provar_liia.areas(g.read_bytes()) if g else {}
     if not {"bd3000.are", "ar0700.are"} <= set(a):
         return None

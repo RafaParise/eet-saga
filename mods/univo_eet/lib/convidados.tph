@@ -10,15 +10,20 @@ COPY_EXISTING ~ui.menu~ ~override~
     WRITE_ASCIIE uv_f ~Infinity_PopMenu('UV_CONVIDADOS') ~
     INSERT_BYTES uv_a STRING_LENGTH ~Infinity_PushMenu('UV_CONVIDADOS') ~
     WRITE_ASCIIE uv_a ~Infinity_PushMenu('UV_CONVIDADOS') ~
-    // a tela "quem sai?": o botao novo em cima dos dois que ja ha
+    // a tela "quem sai?": o botao novo em cima dos dois que ja ha, e um oitavo retrato (cinco da equipe, dois convidados e quem chega)
     uv_p = INDEX_BUFFER (~name 'WORLD_PICKPARTY'~)
     uv_a = INDEX_BUFFER (~area 480 34 201 44~ uv_p)
     uv_f = INDEX_BUFFER (~area 480 78 201 44~ uv_p)
     PATCH_IF uv_p < 0 OR uv_a < uv_p OR uv_f < uv_a BEGIN PATCH_FAIL ~ui.menu sem a tela de equipe cheia conhecida~ END
-    WRITE_ASCII uv_f ~area 480 98 201 44~
-    WRITE_ASCII uv_a ~area 480 54 201 44~
+    WRITE_ASCII uv_f ~area 520 98 201 44~
+    WRITE_ASCII uv_a ~area 520 54 201 44~
     uv_b = INDEX_BUFFER (~^[^a-zA-Z{}]*button~ uv_p)
     INSERT_FILE uv_b ~univo_eet/lib/convidadosbotao.menu~
+    // os convidados entram na lista ao abrir, para poderem ser dispensados por ela
+    uv_b = INDEX_BUFFER (~ignoreEsc~ uv_p)
+    PATCH_IF uv_b < uv_p OR uv_b > uv_a BEGIN PATCH_FAIL ~a tela de equipe cheia mudou de cabeca~ END
+    INSERT_BYTES uv_b STRING_LENGTH ~onOpen "uvConvAbreEscolha()" ~
+    WRITE_ASCIIE uv_b ~onOpen "uvConvAbreEscolha()" ~
     APPEND_FILE TEXT ~univo_eet/lib/convidados.menu~
   END
 BUT_ONLY

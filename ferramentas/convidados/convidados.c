@@ -12,6 +12,10 @@
  * uvConvDevolve(): logo depois delas; no mundo devolve tudo, numa das quatro telas fica so quem ela mostra. Quem usa: mods/univo_eet/lib/convidados.menu.
  * P227: uvConvLugar() -> 7 ou 8, o lugar livre para um convidado, ou 0 (ja ha dois, ou ninguem espera na tela "quem sai?");
  * uvConvAceita() -> tira dessa espera quem ia entrar numa equipe cheia e devolve o nome dele nos roteiros (o Lua faz o resto), ou nil.
+ * uvConvEscolha() -> poe os convidados na lista da tela "quem sai?", para poderem ser dispensados por ela;
+ * uvConvChega() -> true uma vez, quando um convidado saiu e quem esperava lugar deve entrar no dele.
+ * uvConvSobe() -> o nome do convidado que deve entrar na vaga que um da equipe deixou (uma vez por saida), ou nil.
+ * Sair (LeaveParty: a tela, a conversa ou o roteiro) faz com o convidado tudo o que faz com um da equipe: conversa de despedida, roteiros, itens da historia.
  * E, sem o Lua: para as condicoes InParty, IsValidForPartyDialogue e InPartyAllowDead, convidado conta como da equipe. */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -52,6 +56,7 @@ static uintptr_t base;
 #define MUNDO EM(char *, CHITIN + 0x1160)
 #define SELECT 0x58f0f0
 #define SAVE 0x311820
+#define SAI 0x457ba0 /* CGameSprite::LeaveParty */
 #define COND 0x161ca0 /* CGameAIBase::EvaluateStatusTrigger; a negacao (!InParty) e feita por quem a chama */
 
 /* CInfGame */
@@ -62,6 +67,10 @@ static uintptr_t base;
 #define ESPERA(j) ((j) + 0x6670)
 #define ESPERA_N(j) EM(int, (j) + 0x6680)
 #define ESPERA_CONTA(j) EM(short, (j) + 0x6690)
+/* a tela "quem sai?" na CScreenWorld: ate 10 pessoas, quantas (-1 = fechada) e se esta aberta */
+#define ESCOLHA(m) ((int *)((m) + 0xa18))
+#define ESCOLHA_N(m) EM(int, (m) + 0xa40)
+#define ESCOLHENDO(m) EM(int, (m) + 0xba4)
 struct no { struct no *prox, *ant; intptr_t dado; };
 #define MARCADOS(j) EM(struct no *, (j) + 0x66c0)
 #define FAMILIARES(j) EM(struct no *, (j) + 0x6730)
@@ -72,6 +81,8 @@ struct no { struct no *prox, *ant; intptr_t dado; };
 #define VIDAMAX(s) EM(short, (s) + 0x558 + 0x26)
 #define NOME(s) EM(char *, (s) + 0x30) /* o nome dele nos roteiros: o CString do tipo vivo (na copia da CRE vem vazio) */
 #define ACAO(s) EM(short, (s) + 0x3f8)
+#define AREA(s) EM(char *, (s) + 0x18)
+#define DA_EQUIPE(area) EM(unsigned char, (area) + 0x201) /* quantos da equipe ha nela; o convidado nao entra na conta */
 #define SELECIONADO(tela) EM(int, (tela) + 0x48)
 
 /* CGameSprite::ProcessAI escreve "membro da equipe" nestas tres copias da alianca de quem estiver numa vaga; devolver a vaga devolve as tres */
@@ -152,8 +163,13 @@ static int l_lista(lua_State *L) {
     int n = 0;
     novatab(L, 0, 0);
     if (!j) return 1;
-    for (struct no *p = FAMILIARES(j); p && n < 8; p = p->prox) {
+    for (struct no *p = FAMILIARES(j), *q; p && n < 8; p = q) {
         int id = (int)p->dado, marcado = 0;
+        q = p->prox;
+        if (!nemp && vaga_de(id) >= 0) { /* ganhou uma vaga de verdade: nao e mais convidado */
+            F(int, 0x2ef760, char *, int)(j, id);
+            continue;
+        }
         char *s = convidado(id), r[9] = {0}, *t = 0;
         if (!s) continue;
         for (struct no *m = MARCADOS(j); m; m = m->prox) marcado |= (int)m->dado == id;
@@ -226,8 +242,49 @@ static int l_aceita(lua_State *L) {
     if ((n = NOME(s))) strncpy(nome, n, 32);
     if (!nome[0]) return 0; /* sem nome nenhum roteiro o alcanca: fica a escolha do jogo */
     F(void, 0x5c2430, char *, int, int)(ESPERA(j), 0, 1);
-    ESPERA_CONTA(j)--;
+    if (ESPERA_CONTA(j) > 0) ESPERA_CONTA(j)--;
     pushstr(L, nome);
+    return 1;
+}
+
+static int l_escolha(lua_State *L) {
+    (void)L;
+    char *j = JOGO, *m = CHITIN ? MUNDO : 0;
+    for (struct no *p = j && m ? FAMILIARES(j) : 0; p; p = p->prox) {
+        int id = (int)p->dado, n = ESCOLHA_N(m), *e = ESCOLHA(m), ja = 0;
+        if (n < 0 || n > 9 || !convidado(id)) continue;
+        for (int i = 0; i < n; i++) ja |= e[i] == id;
+        if (ja) continue;
+        int onde = n - ESPERA_N(j); /* antes de quem espera lugar */
+        if (onde < 0) onde = 0;
+        memmove(e + onde + 1, e + onde, (n - onde) * sizeof *e);
+        e[onde] = id;
+        ESCOLHA_N(m)++;
+    }
+    return 0;
+}
+
+static int saiu; /* um da equipe deixou a vaga dele */
+static int l_sobe(lua_State *L) {
+    char *j = JOGO, *m = CHITIN ? MUNDO : 0;
+    if (!saiu || !j || !m || nemp || ESCOLHENDO(m)) return 0;
+    saiu = 0;
+    if (QUANTOS(j) > 5 || ESPERA_N(j) > 0) return 0;
+    for (struct no *p = FAMILIARES(j); p; p = p->prox) {
+        char *s = convidado((int)p->dado);
+        if (!s || !NOME(s) || !NOME(s)[0]) continue;
+        pushstr(L, NOME(s));
+        return 1;
+    }
+    return 0;
+}
+
+static int abriu; /* um convidado saiu com gente a espera de lugar */
+static int l_chega(lua_State *L) {
+    char *j = JOGO, *m = CHITIN ? MUNDO : 0;
+    int sim = abriu && j && m && !ESCOLHENDO(m);
+    if (sim) abriu = 0, sim = ESPERA_N(j) > 0;
+    pushbool(L, sim);
     return 1;
 }
 
@@ -259,7 +316,7 @@ static int l_acao(lua_State *L) {
 
 static void registra(void) {
     static const struct { const char *nome; int (*f)(lua_State *); } T[] = {
-        {"uvConvidados", l_lista}, {"uvConvSeleciona", l_seleciona}, {"uvConvTela", l_tela}, {"uvConvEstado", l_estado}, {"uvConvAcao", l_acao}, {"uvConvVaga", l_vaga}, {"uvConvLugar", l_lugar}, {"uvConvAceita", l_aceita}, {"uvConvDevolve", l_devolve}, {"uvConvDiag", l_diag}};
+        {"uvConvidados", l_lista}, {"uvConvSeleciona", l_seleciona}, {"uvConvTela", l_tela}, {"uvConvEstado", l_estado}, {"uvConvAcao", l_acao}, {"uvConvVaga", l_vaga}, {"uvConvLugar", l_lugar}, {"uvConvAceita", l_aceita}, {"uvConvEscolha", l_escolha}, {"uvConvChega", l_chega}, {"uvConvSobe", l_sobe}, {"uvConvDevolve", l_devolve}, {"uvConvDiag", l_diag}};
     lua_State *L = LUA;
     if (!L) return;
     getglobal(L, "uvConvEstado"); /* a interface recarregada comeca sem elas */
@@ -321,6 +378,38 @@ static int cond_nova(void *quem, const unsigned short *c) {
     return r;
 }
 
+/* o motor, com quem e so familiar, pula a conversa de despedida, os roteiros e os itens da historia. Com uma vaga emprestada ele faz tudo;
+ * depois a vaga volta ao dono, e quem esperava lugar continua a esperar (entra como convidado, uvConvChega) */
+static short (*sai_velha)(char *);
+static short sai_nova(char *s) {
+    char *j = JOGO, *area = AREA(s);
+    int id = EM(int, s + 0x48);
+    if (!j || !convidado(id)) {
+        if (vaga_de(id) >= 0) saiu = 1;
+        return sai_velha(s);
+    }
+    devolve();
+    int v = poe(id, -1, -1);
+    if (v < 0) return sai_velha(s);
+    int antigo = emp[0].antigo, espera = ESPERA_N(j);
+    nemp = 0;
+    F(int, 0x2ef760, char *, int)(j, id); /* RemoveCharacterFromFamiliars */
+    if (antigo != -1) ESPERA_N(j) = 0;
+    unsigned char n = area ? DA_EQUIPE(area) : 0;
+    short r = sai_velha(s);
+    if (area) DA_EQUIPE(area) = n;
+    if (antigo != -1) {
+        int q = QUANTOS(j);
+        for (int i = q; i > v; i--) VAGA(j, i) = VAGA(j, i - 1);
+        VAGA(j, v) = antigo;
+        QUANTOS(j)++;
+        F(void, 0x2e5900, char *, unsigned char, int)(j, q, 1); /* EnablePortrait: a saida apagou o ultimo */
+        ESPERA_N(j) = espera;
+        abriu = espera > 0;
+    }
+    return r;
+}
+
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
     uintptr_t a = (uintptr_t)alvo;
     p[0] = 0x49, p[1] = 0xbb;
@@ -361,6 +450,8 @@ __attribute__((constructor)) static void entra(void) {
     static const unsigned char C[16] = {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x4c, 0x8d, 0x75, 0x88}; /* ate lea r14,[rbp-0x78] */
     if (memcmp((void *)(base + COND), C, 16)) return;
     if (memcmp((void *)(base + SELECT), S, 13) || memcmp((void *)(base + SAVE), G, 13)) return;
+    static const unsigned char L[14] = {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0xbe, 0xff, 0xff, 0xff, 0xff}; /* ate mov r14d,-1 */
+    if (memcmp((void *)(base + SAI), L, 14)) return;
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;
     uintptr_t r15 = base + 0xa7f7a1;
@@ -370,7 +461,9 @@ __attribute__((constructor)) static void entra(void) {
     salto(t + 20, (void *)(base + SAVE + 17));
     memcpy(t + 64, C, 16);
     salto(t + 80, (void *)(base + COND + 16));
+    memcpy(t + 128, L, 14);
+    salto(t + 142, (void *)(base + SAI + 14));
     mprotect(t, 4096, PROT_READ | PROT_EXEC);
-    save_velho = (void *)t, cond_velha = (void *)(t + 64);
-    if (troca(base + COND, (void *)cond_nova) && troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
+    save_velho = (void *)t, cond_velha = (void *)(t + 64), sai_velha = (void *)(t + 128);
+    if (troca(base + SAI, (void *)sai_nova) && troca(base + COND, (void *)cond_nova) && troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
 }

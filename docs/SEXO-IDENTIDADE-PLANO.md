@@ -1,6 +1,6 @@
 # Corpo, tratamento, origem e afinidade na criação de personagem: PLANO (26/12/2026)
 
-**Estado: só leitura feita. Nada editado no jogo nem no mod. Espera o "sim" do Rafael (respostas às 3 perguntas do fim).** Pedido dele: adaptar as ideias aos livros e jogos oficiais, não copiar.
+**Estado: plano APROVADO pelo Rafael em 26/12/2026 ("sim eu aprovo o plano e gosto muito"). Fica para a VERSÃO 2, por decisão dele no mesmo dia ("pode deixar para segunda versão"): não começar antes da final. Nada escrito ainda.** Pedido dele: adaptar as ideias aos livros e jogos oficiais, não copiar.
 
 ## O que a base tem (medido na `_prova-p198`)
 - O motor guarda UM byte de sexo. Dele saem: o tlk (dialog ou dialogF: 8.516 de 306.239 textos diferem), as vozes, os retratos sugeridos, `Gender()` em conversas (103 arquivos perguntam o de Player1) e em 803 roteiros (a maioria do Stratagems), e o texto da ficha, que só conhece 1 e 2.
@@ -29,4 +29,8 @@ Mudam: `ferramentas/iwd2_criacao.py`, `mods/univo_aparencia/m_uvapar.lua`, `mods
 Novos: `mods/univo_eet/lib/identidade.tph`, `identidade.menu`, `m_uviden.lua`, `identidade.baf`, `identidade.d`; `ferramentas/identidade.py` (confere), `test_identidade.py`, `provar_identidade.py`.
 
 ## Perguntas a ele
-(1) agora ou na versão 2 (P150)? (2) mutável só para elfo? (3) o plano está aprovado?
+Plano: aprovado. Quando: versão 2. Falta uma resposta; até ele dizer outra coisa, vale a recomendação dita a ele:
+- Mutável: só elfo (drow fora, por seguir Lolth: conferir a fonte). Meio-elfo só se ele pedir.
+
+## Ordem do trabalho
+(1) ler os mods de romance e quem reage ao valor 3 como rompimento; (2) `identidade.py` com a lista de 100% dos romances e o teste; (3) variáveis na ficha: provar save, exportar e importar; (4) janela na criação; (5) afinidade; (6) cinturão e descanso; (7) conversas.

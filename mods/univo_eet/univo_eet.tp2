@@ -1101,6 +1101,14 @@ REQUIRE_PREDICATE FILE_CONTAINS_EVALUATED (~ui.menu~ ~UI2BAIXO~) @3
 INCLUDE ~univo_eet/lib/convidados.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P235 (parise-linux): na abertura do Siege of Dragonspear a equipe nao dorme no chao: entra de pe pela porta quando a Imoen sai. So BD0103.BCS e BDCUT01.BCS. Prova: provar_cena_sod.py (univo-core)
+BEGIN @1507 DESIGNATED 1680 LABEL ~univo_eet-abertura-sod~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bd0103.bcs~ AND FILE_EXISTS_IN_GAME ~bdcut01.bcs~ @3
+
+INCLUDE ~univo_eet/lib/cena_sod.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P178 (univo-core): efeito que um item solta sozinho contava como magia lancada em Athkatla. Os arquivos saem do encapuzados.py na montagem, depois do 1250 e do 1360. Confere: encapuzados.py medir JOGO sai 0
 BEGIN @1505 DESIGNATED 1640 LABEL ~univo_eet-magos-encapuzados~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

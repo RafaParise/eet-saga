@@ -33,6 +33,37 @@ Os convidados não mudaram nenhum número da área de conta.
 Os 3 fora dela deram MENOS (6 de 15, 5 de 20, 6 de 20), e os mesmos pontos deram o número certo em outras partidas. Causa provável, lida no executável e não isolada em jogo: a criatura cujo lugar cairia à vista da equipe é descartada, e o ponto para ali. A fórmula é o teto.
 Sem explicação ainda: na 1ª entrada só os pontos 3, 7 e 8 dispararam, os mesmos nas quatro partidas; na 2ª, depois do salto do relógio, dispararam todos.
 
+## Descanso (os encontros ao dormir)
+Lido no executável em 26/12/2026 (`CGameArea::CheckRestEncounter`, chamado por `CInfGame::RestPartyPrivate`), ainda não visto em partida. Campos contados do começo do bloco que o 0xC0 da área aponta.
+
+**Se vem alguém**
+- Um sorteio por HORA, 8 horas: a chance é 0xa8 (de dia) ou 0xaa (de noite), conforme a hora do jogo naquele momento. No primeiro que sai, o descanso é interrompido ali; nunca há dois encontros no mesmo sorteio.
+- Chance total numa noite = 1 − (1 − chance)^8: 4% vira 28%, 8% vira 49%, 10% vira 57%, 16% vira 75%, 20% vira 83%.
+- Chance acima de 100 é garantida, e o motor desconta 100 dela depois de usar.
+- Não vem ninguém com 0xa6 (ligado), 0x98 (quantidade) ou 0xa4 (máximo) em 0.
+- "Descansar até curar" passa de 8 em 8 horas, e só o primeiro bloco sorteia.
+
+**Quantas**
+- **verba = 0x9a × soma dos níveis da equipe. SEM dividir por 100** (é a diferença para os pontos de surgimento). Só a equipe, sem convidados; a soma cabe em 1 byte e dá a volta em 256.
+- **criaturas = verba ÷ poder (0x18 da ficha)**, parte inteira, de 1 até o máximo (0xa4). Poder 0: sai sempre o máximo.
+- Sorteia-se UMA da lista e repete-se ela. Se a sorteada não cabe na verba, sai uma só da primeira da lista.
+- Modo (0xac): 0x02 = uma vez só na área; 0x08 = verba e máximo mudam com a dificuldade; 0x20 = pesos (0xae, 1 byte por criatura); 0x40 = sorteia de novo a cada criatura; 0x200 = a chance muda com a dificuldade.
+- No modo Pesadelo o máximo ganha 1, menos com o bit 0x400.
+- Nascem à vista, perto do primeiro da equipe.
+
+**Grupos RD: aceita, mas a conta não é a dos pontos**
+- O primeiro grupo sorteado vale sempre; não há troca pelo primeiro da lista.
+- O Difficulty do grupo entra na conta ANTES dos membros, e a conta é conferida depois de CADA um, com ou sem o bit 0x80. Difficulty igual ou maior que a verba: nasce UMA criatura só. Menor: nasce o grupo inteiro e começa outro, que pode parar na primeira.
+- Exemplo: RDUNDEAD (100) com 0x9a = 2. Seis de nível 8 (verba 96): 1 criatura. Seis de nível 10 (verba 120): o grupo inteiro e mais 1.
+- O máximo só é conferido entre um grupo e outro.
+- Com o 0x80, soma também o poder de cada membro: o grupo é cortado mais cedo.
+
+**Na saga hoje** (266 áreas com descanso ligado): BG2 52, ToB 26, SoD 30, BG1 66, IWD1 60, IWD2 32. O 0x9a costuma ser 2 em BG2, ToB e BG1, 21 ou 2 no IWD1, 1 no IWD2; no SoD, 2 ou 200 (com 200 quem manda é o máximo). Só o SoD usa o modo.
+
+## Armadilha: combinação que CONGELA o jogo
+Vale para ponto e para descanso. Com 0x40 e 0x20 juntos (0x60), se a primeira sorteada não cabe na verba o motor sorteia de novo ATÉ sair a primeira da lista. **Peso 0 na primeira = nunca sai = o jogo congela.** Pesos todos em 0 dão sempre a última: mesmo defeito.
+Regra: com 0x60, a primeira da lista tem peso 1 ou mais, e é a mais barata. Conferir antes de instalar: `python3 ferramentas/sorteio_sem_fim.py JOGO --montado PASTA` (hoje: 910 sorteios, 0 que congelam).
+
 ## O que serve para o P240
 - Mexer só no máximo não adianta com nível baixo: quem segura é a verba. Mexer só na base não adianta com nível alto: quem segura é o máximo.
 - Base para ter N criaturas de poder P com soma de níveis S: `teto(100 × N × P ÷ S)`. Para 6 gibberlings contra seis de nível 1: 400.

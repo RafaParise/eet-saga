@@ -93,3 +93,28 @@ def test_tabela_guarda_as_colunas_antigas(arq):
     assert g["uvbandid"] == (1, m.BANDOS["UVBANDID"].split()) and len(g["uvurso"][1]) == 5
     with pytest.raises(SystemExit):
         m.tabela(m.Fonte(novo))
+
+
+def desc(nomes, dif, mx, modo=0, tipo=1):
+    d = bytearray(area(descanso=(nomes, mx, 8, 8)))
+    z, = struct.unpack_from("<I", d, 0xC0)
+    struct.pack_into("<H", d, 0x48, tipo)
+    struct.pack_into("<H", d, z + 0x9A, dif)
+    struct.pack_into("<H", d, z + 0xAC, modo)
+    return bytes(d)
+
+
+def test_descanso_de_estrada_usa_os_bandos_e_o_do_icewind_mistura_a_lista(arq):
+    arq |= {("rorog", "cre"): cre(6, 400), ("rxama", "cre"): cre(5, 700), ("rgig", "cre"): cre(9, 9000)}
+    f = m.Fonte(Leitor(arq))
+    novo, feitos = m.area(f, desc((b"GIBBER",), 2, 10))
+    assert feitos[0][0] == m.DESCANSO and e.descanso(novo)[:3] == (["uvgibber", "uvbandid", "uvhobgob", "uvkobold", "uvxvart"], 5, 8)
+    novo, _ = m.area(f, desc((b"ROROG", b"RXAMA"), 21, 3, tipo=0))
+    z = 0x11C
+    assert e.descanso(novo)[:3] == (["rxama", "rorog"], 21, 5) and struct.unpack_from("<H", novo, z + 0xAC)[0] == 0x60 and novo[z + 0xAE:z + 0xB0] == bytes([10, 10])
+    assert m.area(f, novo)[1] == [] and m.area(f, desc((b"RGIG",), 21, 3))[1] == [] and m.area(f, desc((b"RDKOBOLD",), 2, 1))[1] == []
+
+
+def test_verba_do_descanso_nao_divide_por_cem(arq):
+    f = m.Fonte(Leitor(arq | {("bandit", "cre"): cre(6)}))
+    assert (f.sai("gibber", 2, 10, 6, True)[0], f.sai("uvbandid", 5, 8, 6, True)[0], f.sai("uvbandid", 5, 8, 18, True)[0]) == (3, 5, 8)

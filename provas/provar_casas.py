@@ -38,8 +38,9 @@ def fases(caso):
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end")]
     for a, (bau, _) in CASAS[caso].items():
         out += [(1500, ANTES[caso][a])] if caso in ANTES else []
-        out += [(3000, f"game:SelectAll() uvC:MoveToArea('{a.upper()}')"), (9000, f"game:CenterOnGroupLeader() uvLog('e{a}.')"),
-                (2500, E(f'ActionOverride("{bau}",CreateItem("{MARCA.get(caso, {}).get(a, ITEM)}",1,0,0))') + " " + E(f'SetGlobalTimer("UVA{a}","GLOBAL",1)')),
+        out += [(3000, f"game:SelectAll() uvC:MoveToArea('{a.upper()}')"), (9000, f"game:CenterOnGroupLeader() uvLog('e{a}.')")]
+        out += [(1200, "uvSegue(true)")] * 5 if caso in ANTES else []  # o criado do palacio recebe o heroi, e conversa aberta para o jogo
+        out += [                (2500, E(f'ActionOverride("{bau}",CreateItem("{MARCA.get(caso, {}).get(a, ITEM)}",1,0,0))') + " " + E(f'SetGlobalTimer("UVA{a}","GLOBAL",1)')),
                 (1500, "e:GetActiveEngine():OnRestButtonClick()"), (15000, E(f'SetGlobalTimer("UVD{a}","GLOBAL",1)') + f" uvLog('d{a}.')")]
     return out + [(3000, f"game:SelectAll() uvC:MoveToArea('{FORA}')"), (10000, E("SaveGame(1)")), (3000, "uvLog('fora.')"), (8000, "uvLog('fim')")]
 

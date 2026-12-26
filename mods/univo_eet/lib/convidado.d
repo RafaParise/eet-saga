@@ -12,7 +12,7 @@ APPEND ~NEERA_~
   IF ~~ THEN BEGIN uvconvida
     SAY #227748 // a mesma fala, com a voz, de quando ela entra na equipe
     IF ~~ THEN DO ~SetGlobalTimer("NEERATIMER","GLOBAL",ONE_DAY) AddJournalEntry(231609,INFO) SetGlobal("NEERAPARTY","GLOBAL",1) SetGlobal("UVCONVNEERA","GLOBAL",1)
-      SetDialogue("NEERAJ") MakeGlobalOverride() ChangeEnemyAlly(Myself,FAMILIAR) AddFamiliar()~ EXIT
+      SetDialogue("NEERAJ") ChangeEnemyAlly(Myself,FAMILIAR) AddFamiliar() MakeGlobalOverride()~ EXIT
   END
 END
 
@@ -20,10 +20,10 @@ APPEND ~NEERAP_~
   IF ~~ THEN BEGIN uvconvida
     SAY #228131
     IF ~GlobalGT("NEERA_PLOT","GLOBAL",0)~ THEN DO ~SetGlobal("KickedOut","LOCALS",0) SetGlobal("NEERAPARTY","GLOBAL",1) SetGlobal("UVCONVNEERA","GLOBAL",1)
-      ChangeAIScript("NEERA_",OVERRIDE) SetDialogue("NEERAJ") MakeGlobalOverride() ChangeEnemyAlly(Myself,FAMILIAR) AddFamiliar()~ EXIT
+      ChangeAIScript("NEERA_",OVERRIDE) SetDialogue("NEERAJ") ChangeEnemyAlly(Myself,FAMILIAR) AddFamiliar() MakeGlobalOverride()~ EXIT
     IF ~Global("NEERA_PLOT","GLOBAL",0)~ THEN DO ~SetGlobal("KickedOut","LOCALS",0) SetGlobal("NEERAPARTY","GLOBAL",1) SetGlobal("UVCONVNEERA","GLOBAL",1)
       SetGlobalTimer("NEERATIMER","GLOBAL",ONE_DAY)
-      ChangeAIScript("NEERA_",OVERRIDE) SetDialogue("NEERAJ") MakeGlobalOverride() ChangeEnemyAlly(Myself,FAMILIAR) AddFamiliar()~ EXIT
+      ChangeAIScript("NEERA_",OVERRIDE) SetDialogue("NEERAJ") ChangeEnemyAlly(Myself,FAMILIAR) AddFamiliar() MakeGlobalOverride()~ EXIT
   END
 END
 

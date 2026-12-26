@@ -31,6 +31,7 @@ def test_o_clique_e_o_botao_contam():
 def test_uma_area_de_cada_jogo_e_nenhuma_das_que_mexem_na_mochila():
     assert {jogo_da_area(a.lower()) for a in t.AREAS} == set(JOGOS)
     assert not {a.lower() for a in t.AREAS} & {"ar0602", "bd0103", "id0000", "iw0000"}
+    assert not {a.lower() for a in t.AREAS} & {"oh8000", "oh9310"}  # cena na chegada para o relogio da prova
 
 
 def test_escolhe_missoes_diferentes_de_lugar_provado():

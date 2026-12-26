@@ -1,0 +1,103 @@
+// cena_sod.tph - abertura do Siege of Dragonspear: a equipe nao dorme mais no chao em volta da cama do protagonista (P235; parise-linux, 26/12/2026)
+// Cada um tem o seu quarto no palacio: enquanto ele dorme e a Imoen o acorda, os outros nao aparecem (ficam no canto escuro do mapa, fora da tela: com "HP Over Head" ligado, o numero de vida flutua ate sobre quem esta escondido). Quando ela sai para ver o barulho, eles entram pela porta do quarto, de pe, a tempo da luta.
+// Usa so o que o jogo ja usa na noite da visita da Skie: BDHIDE para esconder e BDUNHIDE para mostrar (BD0103 e BDCUT05). Nenhuma fala muda. Pelo CONTEUDO; rodar duas vezes da no mesmo.
+// Medida: test_cena_sod.py; partida: provar_cena_sod.py
+ACTION_IF FILE_EXISTS_IN_GAME ~bd0103.bcs~ AND FILE_EXISTS_IN_GAME ~bdcut01.bcs~ AND FILE_EXISTS_IN_GAME ~bdhide.spl~ AND FILE_EXISTS_IN_GAME ~bdunhide.spl~ BEGIN
+  COPY_EXISTING ~bd0103.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~UVEquipeNoQuarto~ ja
+      PATCH_IF ja = 0 BEGIN
+        // o canto do chao, no original                         o canto escuro, abaixo do quarto da Imoen
+        SPRINT chao_2 ~131\.485~ SPRINT chao_3 ~152\.510~ SPRINT chao_4 ~179\.544~ SPRINT chao_5 ~202\.567~ SPRINT chao_6 ~239\.581~
+        SPRINT longe_2 ~800.1030~ SPRINT longe_3 ~830.1030~ SPRINT longe_4 ~860.1030~ SPRINT longe_5 ~815.1050~ SPRINT longe_6 ~845.1050~
+        achou = 0
+        FOR (n = 2; n <= 6; ++n) BEGIN
+          SPRINT aqui EVAL ~%chao_%n%%~
+          SPRINT vai EVAL ~%longe_%n%%~
+          SPRINT velho EVAL ~ActionOverride(Player%n%,JumpToPoint(\[%aqui%\]))[^A-Za-z]+ActionOverride(Player%n%,Face([NSEW]+))[^A-Za-z]+ActionOverride(Player%n%,SetSequence(SEQ_SLEEP))~
+          COUNT_REGEXP_INSTANCES ~%velho%~ ha
+          achou += ha
+        END
+        PATCH_IF achou = 5 BEGIN
+          FOR (n = 2; n <= 6; ++n) BEGIN
+            SPRINT aqui EVAL ~%chao_%n%%~
+            SPRINT vai EVAL ~%longe_%n%%~
+            SPRINT velho EVAL ~ActionOverride(Player%n%,JumpToPoint(\[%aqui%\]))[^A-Za-z]+ActionOverride(Player%n%,Face([NSEW]+))[^A-Za-z]+ActionOverride(Player%n%,SetSequence(SEQ_SLEEP))~
+            SPRINT novo EVAL ~ActionOverride(Player%n%,JumpToPoint([%vai%]))
+    ActionOverride(Player%n%,Face(SW))
+    ApplySpellRES("bdhide",Player%n%)~
+            REPLACE_TEXTUALLY EVALUATE_REGEXP ~%velho%~ ~%novo%~
+          END
+          // na noite da visita da Skie o proprio jogo ja esconde os cinco, mas ao pe da cama, com o numero de vida a vista: vao para o mesmo canto (o BDCUT05 os leva a sala de manha)
+          SPRINT noite_2 ~78\.511~ SPRINT noite_3 ~102\.529~ SPRINT noite_4 ~129\.552~ SPRINT noite_5 ~160\.576~ SPRINT noite_6 ~195\.601~
+          FOR (n = 2; n <= 6; ++n) BEGIN
+            SPRINT aqui EVAL ~%noite_%n%%~
+            SPRINT vai EVAL ~%longe_%n%%~
+            SPRINT velho EVAL ~MoveGlobal("bd0103",Player%n%,\[%aqui%\])~
+            SPRINT novo EVAL ~MoveGlobal("bd0103",Player%n%,[%vai%])~
+            REPLACE_TEXTUALLY EVALUATE_REGEXP ~%velho%~ ~%novo%~
+          END
+          // marca quem esta escondido, e a rede de seguranca: comecou a luta e ainda ha alguem escondido, mostra
+          REPLACE_TEXTUALLY ~SetGlobal("bd_npc_camp_chapter","global",1)~ ~SetGlobal("bd_npc_camp_chapter","global",1)
+    SetGlobal("UVEquipeNoQuarto","BD0103",1)~
+          SPRINT rede ~IF
+  Global("UVEquipeNoQuarto","BD0103",1)
+  GlobalGT("bd_001_plot","bd0103",1)
+THEN
+  RESPONSE #100
+    SetGlobal("UVEquipeNoQuarto","BD0103",0)
+    ActionOverride(Player2,JumpToPoint([545.175]))
+    ActionOverride(Player3,JumpToPoint([575.195]))
+    ActionOverride(Player4,JumpToPoint([605.215]))
+    ActionOverride(Player5,JumpToPoint([575.232]))
+    ActionOverride(Player6,JumpToPoint([640.235]))
+    SmallWait(2)
+    ApplySpellRES("bdunhide",Player2)
+    ApplySpellRES("bdunhide",Player3)
+    ApplySpellRES("bdunhide",Player4)
+    ApplySpellRES("bdunhide",Player5)
+    ApplySpellRES("bdunhide",Player6)
+    Continue()
+END
+
+~
+          INSERT_BYTES 0 STRING_LENGTH ~%rede%~
+          WRITE_ASCIIE 0 ~%rede%~
+        END ELSE BEGIN
+          PATCH_WARN ~P235: bd0103.bcs mudou de redacao (%achou% de 5), nada trocado~
+        END
+      END
+    END
+  BUT_ONLY
+  // sem a marca no quarto (redacao mudou), a saida da Imoen fica como estava
+  ACTION_IF FILE_CONTAINS_EVALUATED (~bd0103.bcs~ ~UVEquipeNoQuarto~) BEGIN
+    COPY_EXISTING ~bdcut01.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        COUNT_REGEXP_INSTANCES ~UVEquipeNoQuarto~ ja
+        COUNT_REGEXP_INSTANCES ~EndCutSceneMode()~ ha
+        PATCH_IF ja = 0 AND ha = 1 BEGIN
+          REPLACE_TEXTUALLY ~EndCutSceneMode()~ ~SetGlobal("UVEquipeNoQuarto","BD0103",0)
+    ActionOverride(Player2,JumpToPoint([545.175]))
+    ActionOverride(Player3,JumpToPoint([575.195]))
+    ActionOverride(Player4,JumpToPoint([605.215]))
+    ActionOverride(Player5,JumpToPoint([575.232]))
+    ActionOverride(Player6,JumpToPoint([640.235]))
+    SmallWait(2)
+    ApplySpellRES("bdunhide",Player2)
+    ApplySpellRES("bdunhide",Player3)
+    ApplySpellRES("bdunhide",Player4)
+    ApplySpellRES("bdunhide",Player5)
+    ApplySpellRES("bdunhide",Player6)
+    ActionOverride(Player2,MoveToPoint([500.300]))
+    ActionOverride(Player3,MoveToPoint([530.330]))
+    ActionOverride(Player4,MoveToPoint([490.360]))
+    ActionOverride(Player5,MoveToPoint([560.360]))
+    ActionOverride(Player6,MoveToPoint([450.340]))
+    EndCutSceneMode()~
+        END
+      END
+    BUT_ONLY
+  END
+END ELSE BEGIN
+  WARN ~P235: falta bd0103.bcs, bdcut01.bcs, bdhide.spl ou bdunhide.spl (jogo sem o Siege of Dragonspear?), nada trocado~
+END

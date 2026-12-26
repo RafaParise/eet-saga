@@ -13,8 +13,10 @@ Levantado em 23/12/2026 nos roteiros da foto `eet-ANTES-iwdification` e no fonte
 | Ida ao IWD, equipamento de início (`IDP1EQP` a `IDP6EQP`) | cria e veste armadura comum em cada um | RISCO: mochila cheia joga item no chão de uma área de passagem | só lido; testar com a mochila cheia |
 | Volta do IWD, itens (`iwdcrti1` e `2`) | 194 linhas: bolsas (BAGH01 a 03, HOLDING), chaves, livros, a Lâmina de Aihonen, a Cimitarra das Almas | PERDA, e a bolsa deve ir com o conteúdo | CONSERTADO numa cópia, com controle |
 | Volta do IWD, ouro (`idplres3`) | devolve o ouro da saga e só 10% do que se trouxe do IWD | PERDA | consertado; provado só no teste do script |
+| Black Pits > BG1 (`uvbpbg1`) | nada | nada | provado em jogo (`provar_fossos.py`): equipe, níveis, abates, ouro, itens e bolsas iguais |
+| BG2 > Trono (`cut100a`, `ar4000`) | o familiar: `K#FAMREM` o destrói e tira a vida extra, para ser chamado de novo na idade do Trono | PERDA pelos pedidos P229 e P236 | equipe, ficha, ouro, itens e bolsa provados em 26/12 (`provar_trono.py`, no univo-core); o familiar, só lido |
 
-Não levantado: Black Pits > BG1, BG2 > ToB, abates e inimigo mais forte, e as saídas da equipe por diálogo.
+Os 2 convidados: BG2 > Trono provado em 26/12 (`provar_trono.py --convidados`, sem a `convidados.so`). Não provado: os dois na captura do SoD > BG2, e a passagem com a biblioteca. Não levantado: as saídas da equipe por diálogo.
 
 ## Conserto da volta do IWD
 `ferramentas/gerar_continuidade.py --aplicar` monta `mods/univo_continuidade` (0 = itens, 1 = ouro). Entra DEPOIS do `iwd-fim`:

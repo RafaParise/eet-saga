@@ -39,14 +39,14 @@ def golpe(jeito):
     op, tipo = JEITOS[jeito.removesuffix(C)]
     m = {n: bytearray(provar_resistencias.magia([(177, INIMIGO, 2, 1, 0, 0, n)])) for n in ("uvgolpe", "uvpreso")}
     m["uvgolpe"][0x72 + 40 + 2] = 5
-    return {**{f"{n}.spl": bytes(b) for n, b in m.items()}, "uvgolpe.eff": provar_escolha.pt.eff(op, 20 * (op == 146), tipo, 1, rec="SPWI910" * (op == 146)), "uvpreso.eff": provar_escolha.pt.eff(146, 20, 1, 1, rec="SPWI910")}
+    return {**{f"{n}.spl": bytes(b) for n, b in m.items()}, "uvpoupa.spl": provar_resistencias.magia([(318, 0, 0, 1, 0, 0, "uvgolpe"), (206, 0, 0, 1, 0, 0, "uvgolpe")]), "uvgolpe.eff": provar_escolha.pt.eff(op, 20 * (op == 146), tipo, 1, rec="SPWI910" * (op == 146)), "uvpreso.eff": provar_escolha.pt.eff(146, 20, 1, 1, rec="SPWI910")}
 
 
 BATE = E('ActionOverride(Player1,ApplySpellRES("uvgolpe",Myself))')
 BATE_NEUTRO = E('ActionOverride("uvneutro",ApplySpellRES("uvgolpe",Myself))')  # quem mata e um defensor neutro, copia do Iselore ao lado do heroi
 CHAMA_NEUTRO = E('ActionOverride(Player1,CreateCreature("uvneutro",[760.2140],0))')
 # o tempo de cada passo conta DEPOIS dele: a prisao leva 2 s para pegar, e o golpe que vinha 0,7 s depois matava o alvo antes (26/12)
-PRENDE = " ".join(E(f'ActionOverride(Player1,ApplySpellRES("uvpreso","{n}"))') for n in ("6001Black_Neo_Orog4", "6001_Battle_Group2_01"))  # so pega quem ja e INIMIGO: o escondido fica como esta
+PRENDE = " ".join(E(f'ActionOverride("{n}",ApplySpellRES("{m}",Myself))') for n in ("6001Black_Neo_Orog4", "6001_Battle_Group2_01") for m in ("uvpoupa", "uvpreso"))  # so pega quem ja e INIMIGO: o escondido fica como esta; o uvpoupa tira os dois do golpe, para a prisao ter tempo
 VIVE = {"uvvive.spl": provar_resistencias.magia([(208, 1, 0, 9, 0, 0)])}
 
 

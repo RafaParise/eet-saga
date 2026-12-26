@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P245 a P250 na versão 2
+- A : suprimentos, cansaco e viagem com descanso, para a versão 2
+- Convidado sai pela saida completa do motor e sobe para a vaga que abre (prova na fila); 1680 abertura do Dragonspear
+- P241 a P244 vão para a versão 2, por decisão do Rafael
+- Fala da aprovacao ligada a P241 a P244
+- P241 a P244: plano de corpo, identidade e afinidade aprovado pelo Rafael; ordem do trabalho
 - Pedido novo: corpo, identidade e afinidade na criacao; plano so com leitura, esperando o Rafael
 - P239 e P240: prova em jogo dos bandos, um por ponto, tamanho da conta e magia lançada
 - P227/P228: 7o e 8o da equipe entram pela tela do jogo e ganham retrato com item, mochila e barra (1650, provado em copia); 1640 na candidata; reguas do 1610

@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 105 de 244 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 105 de 250 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -297,16 +297,22 @@ Ainda sem lugar nas seções acima.
 - P232 📋 Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
 - P233 📋 Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
 - P234 📋 Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod
-- P235 📋 Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
+- P235 🧪 Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
 - P236 📋 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
 - P237 📋 Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum
 - P238 📋 Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores
 - P239 📋 Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost
 - P240 📋 Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens
-- P241 📋 Corpo na criação de personagem: masculino, feminino, de dupla natureza ou sem sexo, adaptado aos livros e jogos oficiais
-- P242 📋 Identidade, tratamento e origem na criação (masculino, feminino, neutro; de nascença, espírito distinto do nascimento, transmutado, mutável), adaptados aos livros e jogos oficiais
-- P243 📋 Afinidade na criação (homens, mulheres, ambos, sem interesse), separada do corpo e da identidade, fechando os romances que não combinam
-- P244 📋 Reconhecimento pontual em conversa do corpo, da identidade e da origem, coerente com Forgotten Realms, sem reescrever a campanha
+- P241 💡 Corpo na criação de personagem: masculino, feminino, de dupla natureza ou sem sexo, adaptado aos livros e jogos oficiais
+- P242 💡 Identidade, tratamento e origem na criação (masculino, feminino, neutro; de nascença, espírito distinto do nascimento, transmutado, mutável), adaptados aos livros e jogos oficiais
+- P243 💡 Afinidade na criação (homens, mulheres, ambos, sem interesse), separada do corpo e da identidade, fechando os romances que não combinam
+- P244 💡 Reconhecimento pontual em conversa do corpo, da identidade e da origem, coerente com Forgotten Realms, sem reescrever a campanha
+- P245 💡 Suprimentos para acampar: descansar fora de pousada ou casa consome suprimento
+- P246 💡 Cansaço e fadiga realistas, pela Constituição de cada personagem: não dá para viajar dias seguidos a pé sem descansar
+- P247 💡 Viagem muito longa exige suprimento suficiente antes de partir, sem nunca impedir de terminar o jogo
+- P248 💡 A viagem relata quantas vezes a equipe descansou, e os descansos aumentam o tempo de viagem
+- P249 💡 Em cada descanso da viagem rolam os dados: aparecem inimigos ou não
+- P250 💡 Se um personagem precisa descansar, todos descansam junto
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
@@ -327,6 +333,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1630: Diário: uma missão que ganha tarefa nova volta para as missões em curso. E também: a conversa do comerciante da Sete Sóis, a página das magias de Xan e Quayle e a força no arremesso de três adagas
 - Componente 1640: Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados
 - Componente 1650: Retratos do sétimo e do oitavo da equipe, com mochila, ficha e magias
+- Componente 1680: Abertura de Siege of Dragonspear: a equipe não dorme mais no chão; entra de pé pela porta quando a Imoen sai
 
 # Por dentro do projeto
 
@@ -340,10 +347,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 244 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 118 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 250 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 119 componentes, um a um |
 
-Em números: 453 programas em Python e 1379 testes automáticos.
+Em números: 457 programas em Python e 1391 testes automáticos.
 
 ## Como o trabalho é conferido
 

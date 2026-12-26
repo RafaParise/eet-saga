@@ -2,7 +2,21 @@
 `
 -- P228: retratos do 7o e do 8o da equipe. As funcoes uvConv* vem da biblioteca convidados.so; sem ela a lista fica vazia e nada aparece nem recebe clique
 uvConvL = {}
+-- alguem da equipe saiu e ha convidado: 3 segundos depois, de volta ao mundo, ele entra na vaga de verdade. O tempo e para o roteiro que tira uma pessoa e logo poe outra
+function uvConvVagou()
+	local t = Infinity_GetClockTicks()
+	if not uvConvSobe or t < (uvConvQuando or 0) then return end
+	local nome = uvConvSobe()
+	if nome then uvConvNome, uvConvQuando = nome, t + 3000 return end
+	if uvConvNome then
+		local k = C or CLUAConsole:new()
+		k:Eval('ActionOverride("' .. uvConvNome .. '",JoinParty())')
+		uvConvNome = nil
+	end
+end
 function uvConvLe()
+	if uvConvChega and uvConvChega() then uvConvConvida() end -- um convidado saiu: quem esperava lugar entra no dele
+	uvConvVagou()
 	uvConvL = uvConvidados and uvConvidados() or {}
 	table.sort(uvConvL, function(a, b) return a.retrato < b.retrato end) -- a lista do motor muda de ordem; o lugar de cada um na tela, nao
 	return #uvConvL > 0
@@ -38,14 +52,18 @@ end
 function uvConvPode()
 	return uvConvLugar and uvConvLugar() or 0
 end
+function uvConvAbreEscolha()
+	if uvConvEscolha then uvConvEscolha() end
+end
 function uvConvConvida()
 	local nome = uvConvAceita and uvConvAceita()
 	if not nome then return end
 	local k = C or CLUAConsole:new() -- C so existe com a depuracao ligada
-	for _, a in ipairs({'MakeGlobalOverride()', 'ChangeEnemyAlly(Myself,FAMILIAR)', 'AddFamiliar()'}) do
+	-- MakeGlobalOverride por ultimo: na frente, em quem ja e global, ela engole as ordens seguintes (univo-core, 26/12)
+	for _, a in ipairs({'ChangeEnemyAlly(Myself,FAMILIAR)', 'AddFamiliar()', 'MakeGlobalOverride()'}) do
 		k:Eval('ActionOverride("' .. nome .. '",' .. a .. ')')
 	end
-	if worldScreen:IsPickPartyDoneButtonClickable() then worldScreen:OnPickPartyDoneButtonClick() end
+	if Infinity_IsMenuOnStack('WORLD_PICKPARTY') and worldScreen:IsPickPartyDoneButtonClickable() then worldScreen:OnPickPartyDoneButtonClick() end
 end
 -- item largado: o motor so o entrega a elemento do tipo portrait; ha um, coberto pela figura que se ve e se clica. A figura precisa do mesmo actionDrag: sem ele o clique nela engole o item
 function uvConvAbre(n)

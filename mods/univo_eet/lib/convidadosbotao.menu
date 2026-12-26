@@ -1,7 +1,18 @@
 	button
 	{
+		area 454 40 61 91
+		clickable lua "worldScreen:GetPickPartyPortrait(7) ~= ''"
+		bitmap lua "worldScreen:GetPickPartyPortrait(7)"
+		glow lua "worldScreen:GetPickPartyCharacterId(7) == worldScreen:GetPickPartyRemoveCharacterId()"
+		action
+		"
+			worldScreen:OnPickPartyPortraitButtonClick(7)
+		"
+	}
+	button
+	{
 		enabled "uvConvPode() > 0"
-		area 480 10 201 44
+		area 520 10 201 44
 		bam GUIOSTUM
 		text lua "'Levar como ' .. uvConvPode() .. 'º'"
 		text style "button"

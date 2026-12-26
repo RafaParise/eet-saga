@@ -134,3 +134,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1630 | Diário: uma missão que ganha tarefa nova volta para as missões em curso. E também: a conversa do comerciante da Sete Sóis, a página das magias de Xan e Quayle e a força no arremesso de três adagas |
 | 1640 | Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados |
 | 1650 | Retratos do sétimo e do oitavo da equipe, com mochila, ficha e magias |
+| 1680 | Abertura de Siege of Dragonspear: a equipe não dorme mais no chão; entra de pé pela porta quando a Imoen sai |

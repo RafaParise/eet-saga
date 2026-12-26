@@ -3,7 +3,8 @@
 
 Parte de um save do BG2 (o que a prova da passagem BG1 > Dragonspear > BG2 deixou), dá itens de marca e ouro a cada pessoa, salva, chama a CUT100A,
 que é a cena que a Ellesime dispara em Suldanessellar, e salva de novo no Trono (AR4000).
-Uso: python3 provar_trono.py COPIA DESTINO [--base SAVE_DO_BG2] [--so-comparar]     ~2 min
+Uso: python3 provar_trono.py COPIA DESTINO [--base SAVE_DO_BG2] [--convidados] [--so-comparar]     ~2 min
+     --convidados: o Keldorn e a Mazzy (que já moram no save) vão junto como 7º e 8º (aliança de familiar) e têm de chegar também
 Saída 0 = mesma equipe, ficha, experiência, ouro, itens e bolsas; 1 = mudou ou perdeu algo; 2 = a partida não chegou lá
 """
 import argparse
@@ -14,26 +15,39 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
 
+import provar_dois_convidados as dois  # noqa: E402
+import provar_familiar as fam  # noqa: E402
 import provar_passagem as pp  # noqa: E402
 
+DOIS = ("KELDORN", "MAZZY")  # criar gente nova não serve: o save já tem todos os recrutáveis, e a ordem vai para o que está longe
+GLOBAL_DE_NOVO = ("MAZZY",)  # 26/12: dada PRIMEIRO a quem já é global, esta ordem engole as seguintes (Keldorn sem ela virou convidado, Mazzy com ela não); aqui vai por último
 BASE = Path.home() / ".cache/eet-final/passagem/partida/saida"
 
 
-def fases():
+def fases(convidados=False):
     ev, salva = pp.r.eval_, pp.r.eval_("SaveGame(1)")
     da = " ".join(ev(f'GiveItemCreate("{i}",Player{p},1,0,0)') for p, x in pp.DADOS.items() for i in x) + f" uvC:AddGold({pp.OURO})"
-    return [(3000, da), (7000, salva), (45000, ev("StartCutSceneMode()") + " " + ev('StartCutScene("CUT100A")')), (7000, salva), (2000, "uvLog('fim')")]
+    if convidados:
+        def em(q, *acoes):
+            return " ".join(ev(f'ActionOverride("{q}",{x})') for x in acoes)
+        mudos = [f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")]
+        traz = " ".join(ev(f'MoveGlobal("AR0700","{q}",[912.660])') for q in DOIS)
+        vira = " ".join(em(q, "ClearActions(Myself)", "SetNumTimesTalkedTo(1)", "ChangeEnemyAlly(Myself,FAMILIAR)", "AddFamiliar()", *mudos, "JumpToObject(Player1)", *(["MakeGlobalOverride()"] if q in GLOBAL_DE_NOVO else [])) for q in DOIS)
+        antes = [(6000, da + " " + traz), (2000, "uvLog('chegaram')"), (6000, vira)]
+    else:
+        antes = [(1000, da), (1000, "uvLog('sem')"), (2000, "uvLog('convidados')")]
+    return antes + [(7000, salva), (45000, ev("StartCutSceneMode()") + " " + ev('StartCutScene("CUT100A")')), (7000, salva), (2000, "uvLog('fim')")]
 
 
-def lua():
+def lua(convidados=False):
     return (pp.r.MOTOR + "function uvMundo()\n"
             "  if e:GetActiveEngine() ~= worldScreen then e:SelectEngine(worldScreen) uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return true end\n"
             "  if worldScreen:CheckIfPaused() then uvLog('estava pausado') worldScreen:TogglePauseGame(true) end\nend\nuvP = {\n"
-            + "".join(f"  {{{ms}, function() if uvMundo() then return end uvLog('faz {i}.') {x} end}},\n" for i, (ms, x) in enumerate(fases(), 1)) + "}\n")
+            + "".join(f"  {{{ms}, function() if uvMundo() then return end uvLog('faz {i}.') {x} end}},\n" for i, (ms, x) in enumerate(fases(convidados), 1)) + "}\n")
 
 
 def passos():
-    return (pp.v.ABRE + "log:UVREF.faz.2[.] saves:bg2,1 log:UVREF.faz.3[.] espera:3 " + "pula:UVREF.faz.4[.] " * 3 + "saves:trono,2 foto:trono").split()
+    return (pp.v.ABRE + "log:UVREF.faz.4[.] saves:bg2,1 log:UVREF.faz.5[.] espera:3 " + "pula:UVREF.faz.6[.] " * 3 + "saves:trono,2 foto:trono").split()
 
 
 def comparar(antes, depois):
@@ -52,11 +66,26 @@ def comparar(antes, depois):
     return ruim
 
 
+def comparar_convidados(antes, depois):
+    """os dois têm de sair e chegar: mesma área da equipe, ainda convidados, com os mesmos itens"""
+    ruim = []
+    for q in DOIS:
+        a, d = ({n.upper(): x for n, x in s["fora"].items()}.get(q) for s in (antes, depois))
+        if not a or a["ea"] != dois.FAMILIAR or a["area"] != antes["equipe"]["Player1"]["area"]:
+            ruim.append(f"SEM PROVA: {q} não estava com a equipe antes da cena: {a and (a['area'], a['ea'])}")
+        elif not d or d["ea"] != dois.FAMILIAR or d["area"] != "AR4000":
+            ruim.append(f"{q} não chegou ao Trono: {d and (d['area'], d['ea'])}")
+        elif sorted(a["itens"]) != sorted(d["itens"]):
+            ruim.append(f"{q}: itens {a['itens']} -> {d['itens']}")
+    return ruim
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--base", type=Path, default=BASE)
+    ap.add_argument("--convidados", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.so_comparar:
@@ -73,13 +102,13 @@ def main(argv=None):
         original = menu.read_bytes()
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
         try:
-            alvo.write_text(lua(), encoding="utf-8")
+            alvo.write_text(lua(a.convidados), encoding="utf-8")
             menu.write_bytes(pp.r.gancho(original.decode("utf-8")).encode("utf-8"))
             pp.v.partida(a.copia, a.destino / "partida", base, "uvN=1", passos(), ["--sem-depuracao"])
         finally:
             menu.write_bytes(original)
             alvo.unlink(missing_ok=True)
-    lidas = []
+    lidas, gente = [], []
     for nome in ("bg2", "trono"):
         s = pp.v.ultimo(a.destino / "partida" / nome)
         if not s:
@@ -87,10 +116,13 @@ def main(argv=None):
             return 2
         x = pp.ler(s)
         lidas.append(x)
+        gente.append(fam.ler(s))
+        if a.convidados:
+            print(nome, {n: (y["area"], y["ea"], len(y["itens"])) for n, y in gente[-1]["fora"].items() if n.upper() in DOIS})
         print(f"{nome}: {x['area']}, ouro {x['ouro']}, {len(x['fichas'])} na equipe, {sum(x['itens'].values())} itens com ela, bolsa {dict(x['bolsa'] or {})}")
-    ruim = comparar(*lidas)
+    ruim = comparar(*lidas) + (comparar_convidados(*gente) if a.convidados else [])
     print(*ruim or ["mesma equipe, mesmas fichas, nada perdido do BG2 ao Trono de Bhaal"], sep="\n")
-    return int(bool(ruim))
+    return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 
 
 if __name__ == "__main__":

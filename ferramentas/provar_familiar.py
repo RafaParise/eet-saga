@@ -83,6 +83,7 @@ def ler(save):
             nome = "Player1" if onde is dentro and struct.unpack_from("<H", g, p + 2)[0] == 0 else c.txt(b[0x280:0x2A0])
             io, n_i = struct.unpack_from("<II", b, 0x2BC)
             onde[nome] = {"area": c.txt(g[p + 0x18:p + 0x20]).upper(), "vida": struct.unpack_from("<H", b, 0x26)[0], "con": b[0x23D], "ea": b[0x270],
+                          "fala": c.txt(b[0x2CC:0x2D4]).upper(), "roteiros": [c.txt(b[k:k + 8]).upper() for k in range(0x248, 0x270, 8)],
                           "itens": [c.txt(b[io + 20 * k:io + 20 * k + 8]).upper() for k in range(n_i)]}
     return {"equipe": dentro, "fora": fora, "globais": variaveis(g)}
 

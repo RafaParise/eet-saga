@@ -27,7 +27,8 @@ from lojas_itens import Leitor  # noqa: E402
 from matriz_mods import JOGOS, jogo_da_area  # noqa: E402
 
 E = p.r.eval_
-AREAS = ("BG4500", "OH8000", "BD1000", "AR0700", "AR5000", "IW1000", "ID1000", "BG4500")  # uma de cada jogo, e a volta a um lugar calmo
+# uma de cada jogo, e a volta a um lugar calmo. A dos Black Pits e a OH9350: OH8000 e OH9310 abrem cena na chegada, e em cena o relogio da prova para (26/12: parou no lugar 3)
+AREAS = ("BG4500", "OH9350", "BD1000", "AR0700", "AR5000", "IW1000", "ID1000", "BG4500")
 NO_CLIQUE = 4  # o livro aberto pelo botao de verdade
 GANCHOS = {**di.GANCHOS, "name 'UV_LIVRO'": "uvTick()", "name 'ITEM_DESCRIPTION'": "uvTick()"}
 LUA = """

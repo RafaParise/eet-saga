@@ -5,13 +5,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 105 |
-| Provado em cópia | 18 |
+| Provado em cópia | 19 |
 | Em andamento | 42 |
-| Na fila | 29 |
+| Na fila | 24 |
 | Aguarda decisão | 3 |
-| Guardado para a versão 2 | 45 |
+| Guardado para a versão 2 | 55 |
 | Encerrado | 2 |
-| **Total** | **244** |
+| **Total** | **250** |
 
 ## ✅ Concluído (105)
 
@@ -123,7 +123,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P167 | Teste de estresse: milhares de poções e itens ao mesmo tempo | Na versão final: prova com milhares de itens e poções usados, guardados e largados; ficha, peso, pilhas e save certos no fim; saída 0 |
 | P170 | Icewind Dale: o gatilho do caminho certo para pegar a espada longa de paladino não dispara | Na versão final: o caminho percorrido em jogo dispara e a espada é pega, com foto; causa do defeito em docs |
 
-## 🧪 Provado em cópia (18)
+## 🧪 Provado em cópia (19)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -145,6 +145,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
 | P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
+| P235 | Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido | Na versão final: começo do SoD jogado com 6 na equipe, com foto: cada um em lugar que faz sentido (cama, quarto próprio ou de pé), sem mudar o que a história conta; ninguém preso ou perdido depois da cena; saída 0 |
 
 ## 🔨 Em andamento (42)
 
@@ -193,7 +194,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P228 | O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias | Na versão final: foto com os 8 retratos; clicar no retrato do convidado o seleciona, e dá para trocar item, vestir arma, ver a ficha e lançar magia dele; prova em jogo em 0. O que o motor não deixar fica escrito e dito a ele |
 | P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
 
-## 📋 Na fila (29)
+## 📋 Na fila (24)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -216,16 +217,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P232 | Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga | Na versão final: programa conta as anotações e as notas do jogador antes e depois de cada passagem (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2, ida e volta): 0 perdida sem motivo escrito; visto na tela do diário, com foto |
 | P233 | Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam | Na versão final: um livro por jogo na mochila ou na coleção (P52), com ícone próprio visto em foto, abre e mostra as anotações daquele jogo; não some em nenhuma passagem; saída 0 |
 | P234 | Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod | Na versão final: lista das casas possíveis em cada jogo (mods públicos e lugares do próprio jogo), com a escolha dita a ele; em cada uma a equipe entra, descansa de graça, guarda itens em baú que não perde nada e volta depois; o mod da casa do SoD achado com fonte, ou dito que não foi achado; foto de cada uma |
-| P235 | Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido | Na versão final: começo do SoD jogado com 6 na equipe, com foto: cada um em lugar que faz sentido (cama, quarto próprio ou de pé), sem mudar o que a história conta; ninguém preso ou perdido depois da cena; saída 0 |
 | P236 | Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono | Na versão final: vida máxima do dono medida com o familiar, depois de sair da equipe, depois de voltar, de viajar e de carregar: igual em todas; perdida só se o familiar morrer, pela regra do jogo; saída 0 |
 | P237 | Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum | Na versão final: docs com cada familiar dos livros e dos jogos originais (livro e página ou arquivo), o modelo que o motor tem para ele e os números da fonte, ou o motivo de ficar fora; originais intactos (programa em 0); cada um evocado em jogo, com foto |
 | P238 | Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores | Na versão final: a tela abre ao lançar, em qualquer personagem que lance; mostra foto, modelo, habilidades de agora e as futuras por nível, deixa dar nome e cor; evoca o escolhido com esse nome e cor, que sobrevivem a salvar, carregar e viajar; saída 0, com foto |
 | P239 | Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost | Na versão final: programa lista 100% das áreas da saga com encontro de estrada, ponto de surgimento ou emboscada, e cada uma tem tabela sorteada com vários grupos que combinam com o lugar e o nível, com mago e clérigo entre eles, ou motivo escrito; inimigos de missão e da história intactos (programa em 0); mesma área visitada várias vezes em jogo dá grupos diferentes, com foto; saída 0 |
 | P240 | Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens | Na versão final: em todo encontro aleatório da saga o número de inimigos acompanha quantos são na equipe, contando os 2 convidados, com o mínimo por tamanho de equipe escrito em docs; medido em jogo com 1, 3, 6 e 8 pessoas; equipe pequena de nível 1 continua com chance de vencer; ganho de experiência medido antes e depois e dito a ele; o jogo não engasga com o grupo maior; saída 0 |
-| P241 | Corpo na criação de personagem: masculino, feminino, de dupla natureza ou sem sexo, adaptado aos livros e jogos oficiais | Na versão final: os quatro corpos escolhidos na criação, guardados no save e na ficha exportada, com descrição curta e fonte em docs; save antigo abre igual; cinturão do BG1 posto e tirado sem contradição; prova em jogo em 0 |
-| P242 | Identidade, tratamento e origem na criação (masculino, feminino, neutro; de nascença, espírito distinto do nascimento, transmutado, mutável), adaptados aos livros e jogos oficiais | Na versão final: tratamento separado do corpo, origem guardada, mutável só para quem o livro permite e trocando após o descanso; nenhuma conversa sem resposta por causa disso; frases nossas sem gênero forçado; prova em jogo em 0 |
-| P243 | Afinidade na criação (homens, mulheres, ambos, sem interesse), separada do corpo e da identidade, fechando os romances que não combinam | Na versão final: programa lista 100% dos romances da saga e dos mods; cada um não começa quando a afinidade o exclui, sem fala de rompimento e sem mudar o sexo; sem escolha, tudo como hoje; saída 0 |
-| P244 | Reconhecimento pontual em conversa do corpo, da identidade e da origem, coerente com Forgotten Realms, sem reescrever a campanha | Na versão final: lista em docs dos ganchos, cada um com a fonte; cada um visto em partida; nenhuma fala original mudada |
 
 ## 💬 Aguarda decisão (3)
 
@@ -235,7 +231,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
 
-## 💡 Guardado para a versão 2 (45)
+## 💡 Guardado para a versão 2 (55)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -284,6 +280,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P221 | Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2) | Na versão final: programa lista 100% das falas de cada pacote de voz do jogador e cada uma tem legenda em português que bate com o que se ouve; 0 sem legenda, 0 em inglês, 0 de outra fala; revisão feita e registrada por fala (texto oficial, ou transcrita e revisada); saída 0 |
 | P222 | Corpo ÚNICO de cada um dos 6 da equipe dele (a do jogo modificado que serviu de base): o boneco do mapa e o boneco de papel do inventário exatamente iguais às fotografias que ele mesmo criou | Na versão final: lista dos 6 com o que a foto dele mostra (rosto, cabelo, barba, pele, roupa, armadura, capacete, arma, escudo, jóias, cores); cada um com modelo próprio, que ninguém mais no jogo usa, no mapa (parado, andando, golpe, conjuração, queda, em todas as direções) e no inventário; folha com a foto, o boneco do mapa e o do inventário lado a lado, aprovada por ELE um por um; a equipe dele escolhida na tela de seleção já vem com esses corpos e continua com eles ao gravar, carregar, trocar de armadura, morrer e ressuscitar e passar de um jogo da saga ao outro; as fotos dele ficam byte a byte como ele fez; saída 0 |
 | P226 | Versão 2: levar a inteligência de luta do Stratagems aos dois Icewind Dale (inimigos usarem magias, poções, alvos e pedidos de ajuda como no Baldur's Gate) | Na versão 2: programa conta as fichas do Icewind Dale 1 e do 2 que recebem a inteligência do Stratagems, e cada uma que ficar de fora tem o motivo escrito (bicho simples, cena da história); hoje são 6 de 597 e 0 de 982; uma luta de cada tipo (mago, sacerdote, guerreiro, chefe) vista em jogo na dificuldade dele, antes e depois; nenhuma cena, fala ou chefe com defeito; missões e passagens dos dois jogos provadas de novo |
+| P241 | Corpo na criação de personagem: masculino, feminino, de dupla natureza ou sem sexo, adaptado aos livros e jogos oficiais | Na versão final: os quatro corpos escolhidos na criação, guardados no save e na ficha exportada, com descrição curta e fonte em docs; save antigo abre igual; cinturão do BG1 posto e tirado sem contradição; prova em jogo em 0 |
+| P242 | Identidade, tratamento e origem na criação (masculino, feminino, neutro; de nascença, espírito distinto do nascimento, transmutado, mutável), adaptados aos livros e jogos oficiais | Na versão final: tratamento separado do corpo, origem guardada, mutável só para quem o livro permite e trocando após o descanso; nenhuma conversa sem resposta por causa disso; frases nossas sem gênero forçado; prova em jogo em 0 |
+| P243 | Afinidade na criação (homens, mulheres, ambos, sem interesse), separada do corpo e da identidade, fechando os romances que não combinam | Na versão final: programa lista 100% dos romances da saga e dos mods; cada um não começa quando a afinidade o exclui, sem fala de rompimento e sem mudar o sexo; sem escolha, tudo como hoje; saída 0 |
+| P244 | Reconhecimento pontual em conversa do corpo, da identidade e da origem, coerente com Forgotten Realms, sem reescrever a campanha | Na versão final: lista em docs dos ganchos, cada um com a fonte; cada um visto em partida; nenhuma fala original mudada |
+| P245 | Suprimentos para acampar: descansar fora de pousada ou casa consome suprimento | Na versão 2: item de suprimento comprável e achável nos sete jogos; cada descanso ao ar livre consome a quantia da regra pelo tamanho da equipe (6, e 8 com convidados); pousada e casa não consomem; número com livro e página ou jogo de origem; partida em 0 |
+| P246 | Cansaço e fadiga realistas, pela Constituição de cada personagem: não dá para viajar dias seguidos a pé sem descansar | Na versão 2: sem o teto de cansaço da viagem; viagem maior que o limite obriga a descansar; Constituição 3, 10, 18 e 25 medidas em jogo e iguais à tabela da fonte (livro e página); viagem que não é a pé (barco, portal) fica fora, com a lista escrita |
+| P247 | Viagem muito longa exige suprimento suficiente antes de partir, sem nunca impedir de terminar o jogo | Na versão 2: o mapa diz antes de partir quantos descansos e quantos suprimentos a viagem pede, e não deixa ir sem eles; programa percorre 100% das ligações dos mapas da saga e prova que nenhuma equipe sem ouro e sem suprimento fica presa: toda ligação obrigatória tem exceção ou suprimento alcançável; saída 0 |
+| P248 | A viagem relata quantas vezes a equipe descansou, e os descansos aumentam o tempo de viagem | Na versão 2: ao chegar, texto com horas de marcha, número de descansos e suprimentos gastos; o relógio do jogo avança a soma de marcha e descanso, medido em jogo em viagem curta, média e na mais longa; nenhuma missão com prazo fica impossível por isso (lista por programa) |
+| P249 | Em cada descanso da viagem rolam os dados: aparecem inimigos ou não | Na versão 2: um sorteio por descanso, e não um por viagem; a chance e os grupos vêm da regra e da área de origem (junto do P239 e P240); medido em 200 viagens com semente anotada; depois da luta a viagem continua de onde parou |
+| P250 | Se um personagem precisa descansar, todos descansam junto | Na versão 2: quem chega primeiro ao limite para a equipe inteira, com os 2 convidados e familiares; medido em jogo com um de Constituição 6 e cinco de 18: todos descansam no limite dele; saída 0 |
 
 ## ➖ Encerrado (2)
 

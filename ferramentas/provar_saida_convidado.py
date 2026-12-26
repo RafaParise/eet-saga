@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""provar_saida_convidado.py - P227, numa COPIA com o 1650 e 6 na equipe: o convidado sai como qualquer um da equipe.
+
+O Minsc e a Dynaheir entram como 7o e 8o. Depois: (1) o Minsc sai pela tela "quem sai?" aberta pelo jogo; (2) o Xzar entra no lugar dele; (3) o Kivan chega com 8:
+a Dynaheir sai pela mesma tela e ele entra no lugar dela sem outro clique; (4) o Xzar sai por roteiro, LeaveParty();
+(5) um dos seis sai e o Kivan, convidado, passa a ser da equipe.
+Cobra de cada um que saiu: fora da lista, alianca neutra, a conversa de despedida que a PDIALOG.2DA manda e o roteiro WTASIGHT, que o motor so da a quem sai de uma
+vaga de verdade; e a equipe com as mesmas 6 pessoas ate a (5), que troca uma so.
+Uso: python3 ferramentas/provar_saida_convidado.py COPIA_DO_JOGO DESTINO --base SAVE_DO_EET --equipe SAVE [--so-comparar]   (~2 min)
+Saida 0 = tudo isso; 1 = algo diferente; 2 = a partida nao acabou. As fotos (escolha, escolha8) se olham a mao.
+"""
+import argparse
+import os
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import convidados  # noqa: E402
+import provar_dois_convidados as d  # noqa: E402
+import provar_familiar as p  # noqa: E402
+import provar_reforma as r  # noqa: E402
+import provar_volta as v  # noqa: E402
+
+QUEM = {**d.DOIS, "XZAR": "xzar6", "KIVAN": "kivan6"}
+PARADAS = ("antes", "fim")
+NEUTRO = 128
+TIRA = """
+function uvSai(nome)
+  local m = {}
+  for i = 0, 9 do local id = worldScreen:GetPickPartyCharacterId(i) if id ~= -1 then m[#m + 1] = tostring(id) .. '[' .. tostring(worldScreen:GetPickPartyPortrait(i)) .. ']' end end
+  uvLog('escolha ' .. table.concat(m, ' '))
+  for i = 0, 9 do
+    if string.upper(tostring(worldScreen:GetPickPartyPortrait(i))):find(nome, 1, true) == 1 then
+      worldScreen:OnPickPartyPortraitButtonClick(i)
+      worldScreen:RemoveCharacterFromParty()
+      uvLog('tirou ' .. nome .. ' da casa ' .. i)
+      return
+    end
+  end
+  uvLog('ERRO ' .. nome .. ' nao esta na tela')
+end
+function uvQuem(rotulo) local t = {} for _, x in ipairs(uvConvidados()) do t[#t + 1] = string.upper(x.retrato) end table.sort(t) uvLog(rotulo .. ' ' .. #t .. ' ' .. table.concat(t, ' ')) end
+"""
+
+
+def fases():
+    """[(ms de folga DEPOIS, so no mundo?, Lua)]"""
+    ev = r.eval_
+
+    def cria(q, i):
+        return f"C:CreateCreature('{QUEM[q]}') " + ev(f'ActionOverride("{q}",ClearActions(Myself))') + " " + ev(f'ActionOverride("{q}",JumpToPoint([{1000 + 60 * i}.740]))')
+
+    def entra(q):
+        return (4000, True, ev(f'ActionOverride("{q}",ClearActions(Myself))') + " " + ev(f'ActionOverride("{q}",JoinParty())'))
+    leva = (3000, False, "uvConvConvida()")
+    pronto = (6000, False, "worldScreen:OnPickPartyDoneButtonClick()")
+    abre = (2500, True, "e:SelectEngine(characterScreen)"), (3000, False, "characterScreen:OnReformPartyButtonClick()")
+    return [(3000, True, ev("SaveGame(1)")), (3000, True, " ".join(cria(q, i) for i, q in enumerate(QUEM))),  # 1 2
+            entra("MINSC"), leva, entra("DYNAHEIR"), leva, (500, True, "uvQuem('dois')"),  # 3 a 7
+            *abre, (1500, False, "uvSai('MINSC')"), pronto, (500, True, "uvQuem('semMinsc')"),  # 8 a 12
+            entra("XZAR"), leva, (500, True, "uvQuem('comXzar')"),  # 13 a 15
+            entra("KIVAN"), (1500, False, "uvLog('botao ' .. uvConvPode()) uvSai('DYNAH')"), pronto, (500, True, "uvQuem('comKivan')"),  # 16 a 19
+            (6000, True, ev('ActionOverride("XZAR",LeaveParty())')), (500, True, "uvQuem('semXzar')"),  # 20 21
+            (7000, True, ev('ActionOverride("UVT0",LeaveParty())')), (500, True, "uvQuem('subiu')"),  # 22 23
+            (4000, True, p.OLHA + ev("SaveGame(1)")), (1000, False, "uvLog('fim')")]
+
+
+def lua():
+    return r.MOTOR + TIRA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO if mundo else ''}{x} end}},\n" for ms, mundo, x in fases()) + "}\n"
+
+
+def passos():
+    def fase(i):
+        return f"log:UVREF.fase.{i}[.] "
+    return (v.ABRE + fase(1) + "saves:antes,1 " + fase(9) + "espera:1 foto:escolha " + fase(11) + "espera:2 foto:despedida " + fase(16) + "espera:1 foto:escolha8 " + fase(20)
+            + "espera:2 foto:roteiro " + fase(24) + "espera:3 saves:fim,2 foto:fim").split()
+
+
+def despedidas(jogo):
+    """{nome: conversa de despedida} da PDIALOG.2DA"""
+    arq = next(x for x in (jogo / "override").iterdir() if x.name.lower() == "pdialog.2da")
+    return {c[0].upper(): c[1].upper() for c in (x.split() for x in arq.read_text(encoding="latin-1").splitlines()) if len(c) > 1}
+
+
+def comparar(s, log, conversa):
+    ruim = []
+
+    def cobra(certo, texto):
+        if not certo:
+            ruim.append(texto)
+    a, z = s["antes"], s["fim"]
+    cobra(len(a["equipe"]) == 6 and set(z["equipe"]) == set(a["equipe"]) - {"UVT0"} | {"KIVAN"}, f"a equipe mudou: {sorted(a['equipe'])} -> {sorted(z['equipe'])}")
+    for rotulo, deve in (("dois", "DYNAH MINSC"), ("semMinsc", "DYNAH"), ("comXzar", "DYNAH XZAR"), ("comKivan", "KIVAN XZAR"), ("semXzar", "KIVAN"), ("subiu", "")):
+        lido = re.search(rf"UVREF {rotulo} \d+(?:\.0)? ?(.*)", log)
+        achado = lido[1].split() if lido else None
+        cobra(achado is not None and len(achado or []) == len(deve.split()) and all(x.startswith(q) for x, q in zip(achado, deve.split())), f"{rotulo}: deviam ser {deve}, sao {achado}")
+    cobra(re.search(r"UVREF botao 0", log), "com 7o e 8o, a tela ofereceu um terceiro lugar")
+    fora = {n.upper(): x for n, x in z["fora"].items()}
+    for q in ("MINSC", "DYNAHEIR", "XZAR"):
+        x = fora.get(q)
+        cobra(x and x["ea"] == NEUTRO, f"{q} devia estar fora e neutro: {x and x['ea']}")
+        cobra(x and x["fala"] == conversa[q], f"{q}: conversa de despedida {x and x['fala']}, devia ser {conversa[q]}")
+        cobra(x and x["roteiros"][3] == "WTASIGHT", f"{q}: roteiros {x and x['roteiros']}")
+    x = z["equipe"].get("KIVAN")
+    cobra(x and x["ea"] == 2, f"KIVAN devia estar na equipe como qualquer um: {x}")
+    return ruim + re.findall(r"UVREF ERRO (.*)", log) + re.findall(r"UVCONV vaga.*", log)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--base", type=Path)
+    ap.add_argument("--equipe", type=Path)
+    ap.add_argument("--so-comparar", action="store_true")
+    a = ap.parse_args(argv)
+    if not a.so_comparar:
+        if not convidados.serve(a.copia) or "uvConvAbreEscolha" not in (a.copia / "override" / "ui.menu").read_text(encoding="utf-8", errors="replace"):
+            sys.exit("a copia nao tem o componente 1650 com a saida, ou a biblioteca nao conhece o executavel dela")
+        os.environ["UVABRIU_SO"] = str(convidados.compilar())
+        p.jogar(a, lua(), passos(), 5)
+    log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
+    print(*re.findall(r"(?:UVREF (?:dois|sem|com|subiu|escolha|tirou|botao|ERRO)|UVCONV).*", log), sep="\n")
+    lidas = {}
+    for nome in PARADAS:
+        s = v.ultimo(a.destino / "partida" / nome)
+        if not s:
+            print(f"SEM PROVA: a partida nao chegou a {nome}")
+            return 2
+        lidas[nome] = p.ler(s)
+    ruim = comparar(lidas, log, despedidas(a.copia))
+    print(*ruim or ["o convidado sai pela tela e por roteiro com a conversa de despedida dele, e quem chega entra no lugar"], sep="\n")
+    return int(bool(ruim))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
