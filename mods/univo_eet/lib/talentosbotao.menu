@@ -1,6 +1,6 @@
 	button
 	{
-		area 700 36 190 40
+		area 646 36 190 40
 		bam GUIOSTUM
 		text lua "uvTalBotao()"
 		text style "button"

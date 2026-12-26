@@ -1,0 +1,82 @@
+// aura_paladino.tph - P199: a Aura de Protecao do paladino, que o livro da a todo paladino desde o nivel 1 e nenhum dos jogos trouxe.
+// Player's Handbook do AD&D 2 (TSR, 1989), cap. 3, Paladin: "surrounded by an aura of protection with a 10-foot radius. Within this radius, all summoned and specifically evil creatures suffer a -1 penalty
+// to their attack rolls". https://adnd2e.fandom.com/wiki/Paladin_(PHB)
+// So nos INIMIGOS maus ou invocados: o livro nao poupa os da equipe, mas ali quem escolhe companhia e o mestre; aqui Dorn, Viconia e as invocacoes dele perderiam 1 sem aviso.
+// Em todo nivel, tirando a anterior: recruta e save antigo ganham ao subir, e nunca soma. Dois paladinos juntos tambem dao -1 so. O Guarda Negro fica fora (tem a dele, de Desespero).
+// Confere: ferramentas/provar_aura.py e ferramentas/livros_classes.py
+INCLUDE ~univo_eet/lib/feitico.tpa~
+
+// area de 3 m (a da Invisibilidade 3 m do proprio jogo), sem desenho nem som, so em inimigo
+MKDIR ~univo_eet/gerado~
+COPY_EXISTING ~invis10.pro~ ~univo_eet/gerado/uvplaur.pro~
+  WRITE_LONG 0x200 0x40
+  WRITE_SHORT 0x21a 0
+ADD_PROJECTILE ~univo_eet/gerado/uvplaur.pro~
+
+CREATE EFF VERSION ~V2.0~ ~uvplaur~
+  WRITE_LONG 0x10 146
+  WRITE_LONG 0x14 1
+  WRITE_LONG 0x20 1
+  WRITE_LONG 0x24 1
+  WRITE_SHORT 0x2c 100
+  WRITE_ASCII 0x30 ~UVPLAUA~ #8
+
+LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = ~uvplaur~ END
+COPY_EXISTING ~uvplaur.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 321 STR_VAR recurso = ~UVPLAUR~ END
+  WRITE_BYTE (0x9a + 0xc) 1
+  LPF uv_efeito INT_VAR n = 1 op = 272 p1 = 6 p2 = 3 STR_VAR recurso = ~UVPLAUR~ END
+
+LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = ~uvplaua~ END
+COPY_EXISTING ~uvplaua.spl~ ~override~
+  WRITE_SHORT (0x72 + 0x26) uvplaur
+  LPF uv_efeito INT_VAR n = 0 op = 326 p2 = 37 STR_VAR recurso = ~UVPLAUM~ END // splprot 37: alinhamento mau
+  LPF uv_efeito INT_VAR n = 1 op = 326 p2 = 95 STR_VAR recurso = ~UVPLAUM~ END // splprot 95: invocado
+  WRITE_BYTE (0x9a + 0xc) 1
+  WRITE_BYTE (0x9a + 0x30 + 0xc) 1
+
+LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = ~uvplaum~ END
+COPY_EXISTING ~uvplaum.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 321 STR_VAR recurso = ~UVPLAUM~ END
+  WRITE_BYTE (0x9a + 0xc) 1
+  LPF uv_efeito INT_VAR n = 1 op = 278 p1 = 0 - 1 END
+  WRITE_BYTE (0x9a + 0x30 + 0xc) 0
+  WRITE_LONG (0x9a + 0x30 + 0xe) 7
+
+OUTER_SPRINT uv_todos ~~
+OUTER_FOR (uv_n = 1; uv_n <= 50; ++uv_n) BEGIN OUTER_SPRINT uv_todos ~%uv_todos% %uv_n%~ END
+ACTION_FOR_EACH uv_t IN clabpa01 clabpa02 clabpa03 clabpa04 ohplhelm ohplilm ohplmyst BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_t%.2da~ BEGIN
+    LAF uv_na_tabela STR_VAR tabela = EVAL ~%uv_t%~ spl = ~UVPLAUR~ niveis = EVAL ~%uv_todos%~ END
+  END
+END
+
+// a descricao do paladino, antes da linha do alinhamento
+OUTER_SET uv_ref = 0 - 1
+COPY_EXISTING - ~clastext.2da~ ~override~
+  COUNT_2DA_COLS uv_c
+  COUNT_2DA_ROWS uv_c uv_l
+  FOR (uv_k = 0; uv_k < uv_l; ++uv_k) BEGIN
+    READ_2DA_ENTRY uv_k 0 uv_c uv_nome
+    PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~PALADIN~ BEGIN READ_2DA_ENTRY uv_k 4 uv_c uv_ref END
+  END
+ACTION_IF uv_ref > 0 BEGIN
+  ACTION_GET_STRREF uv_ref uv_antes
+  OUTER_SPRINT uv_novo @948
+  OUTER_SET uv_corte = 0 - 1
+  OUTER_SPRINT uv_resto ~~
+  OUTER_PATCH ~%uv_antes%~ BEGIN
+    SET uv_corte = INDEX_BUFFER (~- Alinhamento restrito\|- Alignment restricted~)
+    PATCH_IF uv_corte > 0 BEGIN
+      READ_ASCII 0 uv_antes (uv_corte)
+      READ_ASCII uv_corte uv_resto (BUFFER_LENGTH - uv_corte)
+    END
+  END
+  ACTION_IF uv_corte > 0 BEGIN
+    STRING_SET_EVALUATE uv_ref ~%uv_antes%%uv_novo%
+%uv_resto%~
+  END ELSE BEGIN
+    STRING_SET_EVALUATE uv_ref ~%uv_antes%
+%uv_novo%~
+  END
+END

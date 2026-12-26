@@ -902,7 +902,7 @@ REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~970~ @3
 INCLUDE ~univo_eet/lib/kits_livro.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// P89: talentos do Icewind Dale 2. univo_eet/talentos sai dos jogos comprados: ferramentas/gerar_talentos.py mod JOGO a gera. ANTES da interface (refazer_interface.sh COPIA 1360). Confere: gerar_talentos.py conferir JOGO sai 0
+// P89: talentos do Icewind Dale 2. univo_eet/talentos sai dos jogos comprados: ferramentas/gerar_talentos.py mod JOGO a gera. Por ULTIMO: le o UVFBB do 990, as cancoes do 1100 e as conversas ja mexidas; serve depois da interface. Confere: gerar_talentos.py conferir JOGO sai 0
 BEGIN @945 DESIGNATED 1360 LABEL ~univo_eet-talentos-iwd2~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/talentos~ @3
@@ -916,3 +916,11 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~clabdr04.2da~ AND FILE_EXISTS_IN_GAME ~spcl611.spl~ @3
 
 INCLUDE ~univo_eet/lib/druida_somado.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P199: a aura que o Player's Handbook da a todo paladino. Depois do 1370. Confere: ferramentas/provar_aura.py
+BEGIN @947 DESIGNATED 1390 LABEL ~univo_eet-aura-do-paladino~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~clabpa01.2da~ AND FILE_EXISTS_IN_GAME ~invis10.pro~ @3
+
+INCLUDE ~univo_eet/lib/aura_paladino.tph~

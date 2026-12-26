@@ -21,16 +21,19 @@ import iwd2_talentos as it  # noqa: E402
 
 SEIS = Path.home() / ".cache/eet-p89-seis/000000007-Seis"
 CALA = "uvEntra = function() return '' end"  # de volta ao menu, o gancho apertaria Carregar sozinho
+# na lista de importar ha dois Abdel, o pronto do jogo e o exportado: o exportado (o primeiro que o motor da: ABDEL.CHR vem antes dos BG*.CHR; visto em jogo) vai para o alto
+ACHA = ("function ui2EquipePrimeiro() local n for i, c in ipairs(character_select) do local z = '' for k, x in pairs(c) do z = z .. ' ' .. tostring(k) .. '=' .. string.sub(tostring(x), 1, 24) end "
+        "if string.sub(c.name, 1, 5) == 'Abdel' then n = n or i uvLog('heroi ' .. i .. z) end end if n then table.insert(character_select, 1, table.remove(character_select, n)) end end")
 SALVA = [(3000, E("SaveGame(1)")), (1500, "uvLog('salvo.')"), (400, "uvLog('fim')")]
 # marca Dureza pelo Lua da propria janela: o alvo da prova e a entrega; o clique ja esta provado na outra interface
 MARCA = "for l, i in ipairs(uvTalVistos) do if uvTal[i].n == 69 then uvTalClica(l, 2) end end"
 FASES = {
     "escura": [(9000, "uvLog('pronto')"), (400, "local a = uvTalAbre function uvTalAbre() a() " + MARCA + " uvLog('aberta') end"), (9000, "uvLog('armado')"), *SALVA],
-    "exporta": [(1500, E(f'ActionOverride(Player1,ApplySpellRES("{g.nome(69, 1)}",Myself))')), (1500, E(f'ActionOverride(Player1,ApplySpellRES("{gp.nome(4, 4)}",Myself))')), (3000, "uvLog('postos')"), (300, CALA)],
+    "exporta": [(1500, E(f'ActionOverride(Player1,ApplySpellRES("{g.nome(69, 1)}",Myself))')), (1500, E(f'ActionOverride(Player1,ApplySpellRES("{gp.nome(4, 4)}",Myself))')), (3000, "uvLog('postos')"), (300, CALA + " " + ACHA)],
     "ordem": [(9000, "uvLog('lidos')"),
               # a troca acontece no instante em que a escolha entra na fila, antes de qualquer entrega
               (400, "local a = uvAparEntrega function uvAparEntrega(...) a(...) uvLog('naFila ' .. #uvFila) worldScreen:SwapPortraits(3, 0) uvLog('trocou') end"),
-              (400, "currentID = nil for id_, c in pairs(characters) do if type(c) == 'table' and c.name == 'Abdel' then currentID = id_ end end uvLog('quem ' .. tostring(currentID)) uvTalAbre() " + MARCA + " uvTalPronto()"),
+              (400, "Infinity_UpdateLuaStats() currentID = nil for id_, c in pairs(characters) do if type(c) == 'table' and c.name == 'Abdel' then currentID = id_ end end uvLog('quem ' .. tostring(currentID)) uvTalAbre() " + MARCA + " uvTalPronto()"),
               (12000, "uvLog('entregue')"), *SALVA],
 }
 
@@ -38,8 +41,8 @@ FASES = {
 def passos():
     return {
         "escura": f"log:UVREF.armado {f.FICHA} foto:ficha clique:CHARACTER/uvTalBotao espera:1.5 foto:janela clique:UV_TALENTOS/DONE_BUTTON espera:1 tecla:Escape espera:1 log:UVREF.salvo[.] saves:s0,0 {f.FICHA} foto:depois",
-        "exporta": f"log:UVREF.postos espera:3 {f.FICHA} clique:CHARACTER/EXPORT_BUTTON espera:2 foto:exportar clique:CHARGEN_EXPORT/DONE_BUTTON espera:2 tecla:Escape espera:1.5 "
-                   f"{f.OPCOES} espera:2 clique:ESC_MENU/QUIT_GAME_BUTTON espera:2 clique:642,393 espera:5 {f.campanha('bg1')} {f.CRIAR} foto:lista heroi:1 {f.APARENCIA} {f.JOGAR} espera:14 {f.FICHA} foto:ficha "
+        "exporta": f"log:UVREF.postos espera:3 {f.FICHA} clique:CHARACTER/EXPORT_BUTTON espera:2 foto:exportar clique:CHARACTER_EXPORT/DONE_BUTTON espera:2 foto:exportou tecla:Escape espera:1.5 "
+                   f"{f.OPCOES} espera:2 clique:ESC_MENU/QUIT_GAME_BUTTON espera:2 clique:642,393 espera:5 {f.campanha('bg1')} {f.CRIAR} foto:lista clique:640,156 espera:0.8 foto:escolhido clique:CHARACTER_SELECT/IMPORT_BUTTON {f.APARENCIA} {f.JOGAR} espera:14 {f.FICHA} foto:ficha "
                    "tecla:Escape espera:3 clique:1198,554 espera:5 foto:gravou saves:s1,1",
         "ordem": "log:UVREF.lidos log:UVREF.salvo[.] saves:s0,0 tecla:r espera:2 foto:primeiro clique:969,551 espera:1 foto:quarto",
     }
@@ -50,7 +53,11 @@ def menu_escuro(copia):
     s = (copia / "iwd2_ui/backup/0/ui.menu").read_text(encoding="utf-8", errors="surrogateescape")
     i = s.index("name 'CHARACTER'")
     i = s.index("\n\tbutton", i) + 1
-    return s[:i] + it.ARQUIVOS["talentosbotao.menu"]() + s[i:] + it.escura()
+    s = s[:i] + it.ARQUIVOS["talentosbotao.menu"]() + s[i:] + it.escura()
+    if "uvAparTick" in s:
+        return s
+    i = s.index("\n\tbutton", s.index("name 'LEFT_SIDEBAR'")) + 1
+    return s[:i] + it.RELOGIO + s[i:]
 
 
 def equipe(gam):

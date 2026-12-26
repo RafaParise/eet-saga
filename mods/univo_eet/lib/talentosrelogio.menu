@@ -1,0 +1,6 @@
+	label
+	{
+		area 0 0 1 1
+		text lua "uvAparTick and uvAparTick() or ''"
+		text style 'normal'
+	}

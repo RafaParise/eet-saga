@@ -17,7 +17,7 @@ menu
 	}
 	label
 	{
-		area 140 152 584 28
+		area 140 172 584 28
 		text lua "uvPerAba and uvPerRestam() .. ' pontos de perícia' or uvTalTitulo()"
 		text style "parchment"
 		text point 16
@@ -26,12 +26,12 @@ menu
 	list
 	{
 		column { width 84
-			label { area 0 0 230 30 enabled "not uvTalApagado(rowNumber)" text lua "uvTalNome(rowNumber) .. (uvTalGrau(rowNumber) > 0 and ' ' .. string.rep('+', uvTalGrau(rowNumber)) or '')" text style 'parchment' text align left center }
-			label { area 0 0 230 30 enabled "uvTalApagado(rowNumber)" text lua "uvTalNome(rowNumber) .. (uvTalGrau(rowNumber) > 0 and ' ' .. string.rep('+', uvTalGrau(rowNumber)) or '')" text style 'parchment' text align left center text color 'E' }
+			label { area 0 0 214 30 enabled "not uvTalApagado(rowNumber)" text lua "uvTalNome(rowNumber) .. (uvTalGrau(rowNumber) > 0 and ' ' .. string.rep('+', uvTalGrau(rowNumber)) or '')" text style 'parchment' text align left center }
+			label { area 0 0 214 30 enabled "uvTalApagado(rowNumber)" text lua "uvTalNome(rowNumber) .. (uvTalGrau(rowNumber) > 0 and ' ' .. string.rep('+', uvTalGrau(rowNumber)) or '')" text style 'parchment' text align left center text color 'E' }
 		}
 		column { width 8 label { area 0 0 22 30 enabled "uvTalPodeMais(rowNumber)" text lua "'+'" text style 'parchment' text point 16 text align center center } }
 		column { width 8 label { area 0 0 22 30 enabled "uvTalPodeMenos(rowNumber)" text lua "'-'" text style 'parchment' text point 16 text align center center } }
-		area 130 190 296 390
+		area 150 206 280 366
 		enabled "not uvPerAba"
 		rowheight 30
 		table "uvTalVistos"
@@ -46,12 +46,12 @@ menu
 	list
 	{
 		column { width 84
-			label { area 0 0 230 30 enabled "not uvPerApagado(rowNumber)" text lua "uvPerNome(rowNumber) .. (uvPerValor(rowNumber) > 0 and ' ' .. uvPerValor(rowNumber) or '')" text style 'parchment' text align left center }
-			label { area 0 0 230 30 enabled "uvPerApagado(rowNumber)" text lua "uvPerNome(rowNumber) .. (uvPerValor(rowNumber) > 0 and ' ' .. uvPerValor(rowNumber) or '')" text style 'parchment' text align left center text color 'E' }
+			label { area 0 0 214 30 enabled "not uvPerApagado(rowNumber)" text lua "uvPerNome(rowNumber) .. (uvPerValor(rowNumber) > 0 and ' ' .. uvPerValor(rowNumber) or '')" text style 'parchment' text align left center }
+			label { area 0 0 214 30 enabled "uvPerApagado(rowNumber)" text lua "uvPerNome(rowNumber) .. (uvPerValor(rowNumber) > 0 and ' ' .. uvPerValor(rowNumber) or '')" text style 'parchment' text align left center text color 'E' }
 		}
 		column { width 8 label { area 0 0 22 30 enabled "uvPerPodeMais(rowNumber)" text lua "'+'" text style 'parchment' text point 16 text align center center } }
 		column { width 8 label { area 0 0 22 30 enabled "uvPerPodeMenos(rowNumber)" text lua "'-'" text style 'parchment' text point 16 text align center center } }
-		area 130 190 296 390
+		area 150 206 280 366
 		enabled "uvPerAba"
 		rowheight 30
 		table "uvPer"
@@ -71,7 +71,7 @@ menu
 	}
 	text
 	{
-		area 446 190 290 390
+		area 450 206 280 366
 		text lua "uvPerAba and uvPerTexto() or uvTalTexto()"
 		text style "parchment"
 		text align left top

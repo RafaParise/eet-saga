@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Montagem: o 1360 (talentos) entra por último, depois do 990 e do 1100, gerado na hora
+- Talentos: o 1360 serve antes ou depois da interface, e a janela escura funciona (P89)
+- P199: Aura de Proteção do paladino, do Player's Handbook (1390), provada em jogo; livros_classes.py confere o que o livro dá a cada classe
 - P94: a prova do druida ordena os saves pelo relógio do jogo (com o PC cheio a cópia do passo trazia o save seguinte); druida saída 0
 - Perícias do IWD2 à vista na ficha, na aba das proficiências (P90)
 - P94, P199: o druida soma as formas, resistências e velocidade do Baldur's Gate às do Icewind Dale (1380); o motivo que escondia a perda saiu

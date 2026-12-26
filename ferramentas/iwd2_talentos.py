@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A janela dos talentos do Icewind Dale 2 (P89). A mesma nas duas interfaces; a logica e o m_uvtale.lua do univo_eet, componente 1360.
 
-  gravar    escreve mods/univo_eet/lib/talentos.menu e talentosbotao.menu (a interface escura, que o componente 1360 poe no ui.menu)
+  gravar    escreve em mods/univo_eet/lib os menus que o componente 1360 poe no ui.menu: talentos, talentosbotao e talentosrelogio (interface escura) ou talentospedra (a do Icewind Dale 2)
 Na interface do Icewind Dale 2, o iwd2_menus.py chama talentos() para o menu UV_TALENTOS e BOTAO dentro da ficha.
 """
 import sys
@@ -60,21 +60,23 @@ def escura():
     """a mesma janela no pergaminho da interface escura, com as artes do diario (como o guia)"""
     b = lambda x, w, t, acao, *extra: item("button", f"area {x} 606 {w} 44", "bam GUIOSTUM", f"text {t}", 'text style "button"', *extra, "action", lua(acao))  # noqa: E731
     s = item("label", "area 0 0 864 710", "mosaic GUIJRNL") + item("label", "area 82 12 700 40", "text lua \"uvPerAba and 'Perícias' or 'Talentos'\"", "text style title")
-    s += item("label", "area 140 152 584 28", 'text lua "uvPerAba and uvPerRestam() .. \' pontos de perícia\' or uvTalTitulo()"', 'text style "parchment"', "text point 16", "text align center center")
+    s += item("label", "area 140 172 584 28", 'text lua "uvPerAba and uvPerRestam() .. \' pontos de perícia\' or uvTalTitulo()"', 'text style "parchment"', "text point 16", "text align center center")
     for de, conta, ha, extra in (("uvTal", "string.rep('+', uvTalGrau(rowNumber))", TAL, ()), ("uvPer", "uvPerValor(rowNumber)", PER, ("actionUpdate", lua(SEGURA)))):
         valor = "uvTalGrau" if de == "uvTal" else "uvPerValor"
         linha = f"{de}Nome(rowNumber) .. ({valor}(rowNumber) > 0 and ' ' .. {conta} or '')"
         s += item("list", "column { width 84",
-                  f"\tlabel {{ area 0 0 230 30 enabled \"not {de}Apagado(rowNumber)\" text lua \"{linha}\" text style 'parchment' text align left center }}",
-                  f"\tlabel {{ area 0 0 230 30 enabled \"{de}Apagado(rowNumber)\" text lua \"{linha}\" text style 'parchment' text align left center text color 'E' }}", "}",
+                  f"\tlabel {{ area 0 0 214 30 enabled \"not {de}Apagado(rowNumber)\" text lua \"{linha}\" text style 'parchment' text align left center }}",
+                  f"\tlabel {{ area 0 0 214 30 enabled \"{de}Apagado(rowNumber)\" text lua \"{linha}\" text style 'parchment' text align left center text color 'E' }}", "}",
                   *(f"column {{ width 8 label {{ area 0 0 22 30 enabled \"{de}Pode{q}(rowNumber)\" text lua \"'{x}'\" text style 'parchment' text point 16 text align center center }} }}" for q, x in (("Mais", "+"), ("Menos", "-"))),
-                  "area 130 190 296 390", ha, "rowheight 30", f'table "{"uvTalVistos" if de == "uvTal" else "uvPer"}"', f"var {de}Linha", "scrollbar 'GUISBR'", "action", lua(CLICA if de == "uvTal" else SOMA), *extra)
-    s += item("text", "area 446 190 290 390", 'text lua "uvPerAba and uvPerTexto() or uvTalTexto()"', 'text style "parchment"', "text align left top", "pad 4 4 16 4", "scrollbar 'GUISBR'")
+                  "area 150 206 280 366", ha, "rowheight 30", f'table "{"uvTalVistos" if de == "uvTal" else "uvPer"}"', f"var {de}Linha", "scrollbar 'GUISBR'", "action", lua(CLICA if de == "uvTal" else SOMA), *extra)
+    s += item("text", "area 450 206 280 366", 'text lua "uvPerAba and uvPerTexto() or uvTalTexto()"', 'text style "parchment"', "text align left top", "pad 4 4 16 4", "scrollbar 'GUISBR'")
     s += b(60, 220, FILTRO, "uvTalSoPode = not uvTalSoPode\nuvTalFiltra()", TAL) + b(290, 170, QUAL, OUTRA) + b(470, 160, '"CANCEL_BUTTON"', SAI, "on escape") + b(640, 160, '"DONE_BUTTON"', PRONTO)
     return "\n" + menu(NOME, s, "align center center", "modal")
 
 
-ARQUIVOS = {"talentos.menu": escura, "talentosbotao.menu": lambda: item("button", "area 700 36 190 40", "bam GUIOSTUM", 'text lua "uvTalBotao()"', 'text style "button"', 'enabled "CurrentlyInGame()"', "action", lua(ABRE))}
+# a interface do Icewind Dale 2 ja chama o relogio na barra da esquerda; a escura nao, e sem ele a janela fica em "Lendo a equipe" para sempre (26/12, visto em jogo)
+RELOGIO = item("label", "area 0 0 1 1", 'text lua "uvAparTick and uvAparTick() or \'\'"', "text style 'normal'")
+ARQUIVOS = {"talentosrelogio.menu": lambda: RELOGIO, "talentospedra.menu": lambda: "\n" + talentos(), "talentos.menu": escura, "talentosbotao.menu": lambda: item("button", "area 646 36 190 40", "bam GUIOSTUM", 'text lua "uvTalBotao()"', 'text style "button"', 'enabled "CurrentlyInGame()"', "action", lua(ABRE))}
 
 if __name__ == "__main__":
     if sys.argv[1:] != ["gravar"]:

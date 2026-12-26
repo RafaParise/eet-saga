@@ -307,6 +307,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1360: Talentos do Icewind Dale 2, com janela de escolha na ficha
 - Componente 1370: Kits do Icewind Dale II só com o que o jogo original ou os livros dão
 - Componente 1380: O druida soma as formas e as resistências do Baldur's Gate às do Icewind Dale
+- Componente 1390: A Aura de Proteção do paladino, como no livro
 
 # Por dentro do projeto
 
@@ -321,9 +322,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 224 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 93 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 94 componentes, um a um |
 
-Em números: 366 programas em Python e 989 testes automáticos.
+Em números: 371 programas em Python e 1007 testes automáticos.
 
 ## Como o trabalho é conferido
 

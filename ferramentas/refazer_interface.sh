@@ -8,12 +8,6 @@ shift; inteira=1; [ "$1" = --sem-interface ] && { inteira=0; shift; }
 p() { echo "$(date +%T) $1"; shift; "$@" || { echo "PAROU saida $?"; exit 1; }; }
 # os 975 em diante saem ANTES de tudo: com eles postos o WeiDU repunha todos a cada passo (1 h) e o arco do 1070 ficava com o nome da aparencia (25/12)
 p tirar-univo_eet bash instalar_na_prova.sh "$C" --tirar
-novos=(); for n in "$@"; do [ "$n" = 1360 ] || novos+=("$n"); done
-if [[ " $* " == *" 1360 "* ]]; then  # talentos (P89): depois do que mexe em cancao, SPWI630 e campanhas, ANTES da interface
-  p talentos-gerar python3 gerar_talentos.py mod "$C"
-  p talentos bash instalar_na_prova.sh "$C" 1360
-  p talentos-conferidos python3 gerar_talentos.py conferir "$C"
-fi
 if [ $inteira = 1 ]; then
   echo "$(date +%T) interface"
   S=$(python3 iwd2_ui.py instalar "$C" --aplicar 2>&1); r=$?; echo "$S"
@@ -21,7 +15,8 @@ if [ $inteira = 1 ]; then
   [ $r = 0 ] || [ "$(grep -v '^$' <<<"$S" | tail -n 1 | grep -c '^ui.menu sem uvRacaInfo')" = 1 ] || { echo "PAROU saida $r"; exit 1; }
 fi
 p aparencia bash refazer_aparencia.sh "$C" --sem-corpos
-p univo_eet bash instalar_na_prova.sh "$C" 975 980 $(cat "$C/univo_eet/postos.txt") ${novos[@]+"${novos[@]}"}
+p univo_eet bash instalar_na_prova.sh "$C" 975 980 $(cat "$C/univo_eet/postos.txt") "$@"
 rm -f "$C/univo_eet/postos.txt"
+! grep -qi "^~univo_eet/univo_eet.tp2~ #0 #1360 " "$C/WeiDU.log" || p talentos-conferidos python3 gerar_talentos.py conferir "$C"
 p interface-conferida python3 iwd2_ui.py conferir "$C"
 echo "$(date +%T) TUDO saida 0"
