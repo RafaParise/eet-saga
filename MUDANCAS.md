@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Bateria de jogo rodando
+- Boo e fóruns provados em jogo
 - P175: a cena de derrota recomeçava sozinha e a tela de fim nunca abria (1460), provado em jogo; P35: 12 despedidas a mais (1450, do parise-linux); P87: ação da Brandi mal escrita no 1430, e a instalação agora recusa PARSE ERROR
 - P35: Sequestro do Boo provado em jogo nos 6 casos (1440); roteiro sai antes do LeaveParty nas 49 despedidas (1450); 1470, 1480 e 1490 no tp2, na ordem e na bateria
 - P180: a equipe da prova não morre por dreno nem por dano
@@ -242,7 +244,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P83 e P97: criacao de personagem do IWD2 na copia, provada clicando; equipe do Rafael no topo dos prontos; prova rapida
 - P83: todas as opções do IWD2 na copia, provadas mudando, gravando e reabrindo
 - P83: loja do IWD2 (sete telas) na copia, provada clicando; conferência de lojas pedidas que não existem
-- P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opções e capitulo com desenho próprio, na copia; console consertado
+- P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opções e capítulo com desenho próprio, na copia; console consertado
 - P83: diário, mapas, recipiente e saque do IWD2 na copia; pedidos de equipe fixa, aparencias e retratos
 - Regra do Rafael: dados originais, sem reequilibrar
 - Decisão do Rafael: todos os kits e as habilidades de classe de todos os jogos

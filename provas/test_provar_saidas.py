@@ -70,3 +70,13 @@ def test_remendo_troca_so_a_acao_de_saida():
 def test_quem_ja_saiu_fala_sozinho():
     tem = lambda c, x: any(x in y for _t, y in q.fases(c))  # noqa: E731
     assert tem("familia-depois", "KeldornLeave") and not tem("familia-depois", "StartDialogOverride") and tem("jaheira-depois", "StartDialogOverride")
+
+
+def test_depois_pode_sair_do_jogo_ja_consertado(monkeypatch):
+    antes, feita = "LeaveParty()\nEscapeArea()", 'ChangeAIScript("",DEFAULT)\nLeaveParty()\nEscapeAreaMove("AR0406",1,2,S)'
+    r = {"jaheiraj:527": dict(marcas=[s.marca(antes)], conserta=[dict(antes="EscapeArea()", depois='EscapeAreaMove("AR0406",1,2,S)')])}
+    monkeypatch.setattr(q, "saida_de", lambda l, _d, _f: (7, l))
+    acao = lambda feito: s.ler_dlg(next(iter(q.montar(antes, ["jaheira-depois"], r, None, feito).values())))[0][1][0][1]  # noqa: E731
+    assert acao(feita) == feita and "ChangeAIScript" not in acao(None)
+    with pytest.raises(ValueError):
+        acao(antes)

@@ -5,8 +5,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 105 |
-| Provado em cópia | 17 |
-| Em andamento | 40 |
+| Provado em cópia | 18 |
+| Em andamento | 39 |
 | Na fila | 14 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 44 |
@@ -123,10 +123,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P167 | Teste de estresse: milhares de poções e itens ao mesmo tempo | Na versão final: prova com milhares de itens e poções usados, guardados e largados; ficha, peso, pilhas e save certos no fim; saída 0 |
 | P170 | Icewind Dale: o gatilho do caminho certo para pegar a espada longa de paladino não dispara | Na versão final: o caminho percorrido em jogo dispara e a espada é pega, com foto; causa do defeito em docs |
 
-## 🧪 Provado em cópia (17)
+## 🧪 Provado em cópia (18)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
+| P35 | Recrutável não briga nem vai embora para sempre | Testes do componente 620 na versão final e um caso visto em jogo |
 | P93 | Todas as magias do IWD1, IWD2, BG1, BG2 e EET no jogo | Na versão final: cada uma das 309 magias do IWD2 com par no jogo ou criada, na lista da classe certa, por programa em 0, e uma nova lançada com foto; conferir_magias.py em 0 |
 | P100 | Tela de carregar sem o roxo e nenhuma tela de outra cor: tudo na mesma cor de pedra da interface do IWD2 | Na versão final: foto de cada tela da interface (carregar, gravar, opções, loja, criação, menu inicial, capítulo) com a pedra do IWD2, 0 tela com a arte azul/roxa da interface antiga |
 | P106 | O máximo de aparência do IWD2, até as animações do inventário e dos menus | Na versão final: docs com cada animação da interface do IWD2, feita ou com o motivo de não dar, e foto de cada feita |
@@ -145,12 +146,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
-## 🔨 Em andamento (40)
+## 🔨 Em andamento (39)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P19 | Tudo em português do Brasil, inclusive interjeições e mods | 0 texto em inglês na versão final, fora o que estiver escrito aqui |
-| P35 | Recrutável não briga nem vai embora para sempre | Testes do componente 620 na versão final e um caso visto em jogo |
 | P83 | HUD completo do Icewind Dale 2 em toda a saga (BG1, SoD, BG2, ToB, IWD1, IWD2) | Na versão final: fotos do HUD, inventário, ficha, diário, mapa e magias com a cara do IWD2 em cada jogo, provas da interface em 0; lista do que o motor não permite |
 | P84 | Sub-raças do IWD2 num mod próprio, integrado ao jogo, no lugar do mod Subrace (que parece um remendo) | Na versão final: Subrace fora do WeiDU.log, o nosso no lugar, escolha dentro da tela de raça com a mesma cara do resto, foto e provas racas e subraca em 0 |
 | P86 | As mesmas regras em todos os jogos da saga | Ele escolhe A ou B em docs/COMO-FUNCIONA-O-IWD2.md e a conferência de regras sai 0 na versão final |

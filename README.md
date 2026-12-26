@@ -62,7 +62,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
-| **Ninguém vai embora para sempre** | Brigas, prazos e tratos desfeitos tiram o companheiro do jogo | A fala não muda; muda o destino. Quem se despedia espera na estalagem e pode voltar. São 110 falas de 42 pessoas | 620 | P35 🔨 |
+| **Ninguém vai embora para sempre** | Brigas, prazos e tratos desfeitos tiram o companheiro do jogo | A fala não muda; muda o destino. Quem se despedia espera na estalagem e pode voltar. São 110 falas de 42 pessoas | 620 | P35 🧪 |
 | **Ponto de encontro no Braço Amigo** | Companheiros espalhados e fáceis de perder | Quem não tem missão presa ao lugar espera na estalagem, em grupos por afinidade, Kivan, Coran, Faldorn e Eldoth inclusive | 400 1000 | P25 ✅ |
 | **A missão do lugar vem primeiro** | Quem não é levado some | Fica enquanto a missão durar e depois vai para a estalagem | 1010 | P151 ✅ |
 | **Neera como convidada** | Com a equipe cheia, a missão dela obriga a dispensar alguém | Ela acompanha a missão como sétima pessoa | 780 | P33 ✅ |
@@ -310,7 +310,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 225 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 104 componentes, um a um |
 
-Em números: 408 programas em Python e 1178 testes automáticos.
+Em números: 408 programas em Python e 1179 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -85,10 +85,14 @@ def conversa(texto, acoes):
     return b + struct.pack("<II", fim + 16, len(g)) + struct.pack("<II", fim + 16 + len(g), len(a)) + g + a
 
 
+VAI = re.compile(r"EscapeAreaMove|MoveBetweenAreas", re.I)  # a despedida ja consertada nao tem mais EscapeArea
+
+
 def saida_de(l, dlg, fala):
     """(texto, acoes) da saida desta fala, lidos da copia"""
     _g, ts, texto = s.ler_dlg(l.ler(dlg, "dlg"))[fala]
-    return texto, next(a.strip() for c, a, _p, _n in ts if ("leaveparty" in a.lower() or s.FORA.search(a) or s.LIMBO.search(a)) and not s.DESLIGADA.search(c))
+    vivas = [a.strip() for c, a, _p, _n in ts if not s.DESLIGADA.search(c)]
+    return texto, next(a for a in [x for x in vivas if "leaveparty" in x.lower() or s.FORA.search(x) or s.LIMBO.search(x)] + [x for x in vivas if VAI.search(x)])
 
 
 def remendar(d, fala, acoes):
@@ -110,8 +114,8 @@ def remendar(d, fala, acoes):
     raise ValueError(f"a fala {fala} nao tem saida")
 
 
-def montar(l, casos, respostas, copia=None):
-    """{arquivo: conteudo}; l = o jogo sem o conserto, copia = onde se joga (so os casos de FORA usam)"""
+def montar(l, casos, respostas, copia=None, feito=None):
+    """{arquivo: conteudo}; feito = jogo com o 1450, de onde o "depois" sai como foi instalado; l = o jogo sem o conserto, copia = onde se joga (so os casos de FORA usam)"""
     out = {}
     for caso in casos:
         nome, quando = caso.split("-")
@@ -121,7 +125,10 @@ def montar(l, casos, respostas, copia=None):
             if r_.get("conserta") and s.marca(acoes) not in r_["marcas"]:
                 raise ValueError(f"{dlg} {fala}: o jogo de --original ja tem o conserto, ou outra acao; usar um sem o 1450")
             if quando != "antes":
-                acoes = consertar(acoes, respostas[f"{dlg}:{fala}"].get("conserta", []))
+                pronta = saida_de(feito, dlg, fala)[1] if feito else None
+                if pronta and r_.get("conserta") and s.marca(pronta) in r_["marcas"]:
+                    raise ValueError(f"{dlg} {fala}: o jogo de --instaladas nao tem este conserto")
+                acoes = pronta.replace("\r", "") if pronta else consertar(acoes, r_.get("conserta", []))
             out.update({f"{dlg}.dlg": remendar(copia.ler(dlg, "dlg"), fala, acoes)} if nome in FORA else {f"UVS{RODAR.index(caso)}{i}.dlg": conversa(texto, acoes)})
     return out
 
@@ -238,6 +245,7 @@ def main(argv=None):
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--original", type=Path, default=Path.home() / "Jogos/_prova-helm")
+    ap.add_argument("--instaladas", type=Path, help='jogo com o 1450: o "depois" roda com as acoes de la, na ordem em que foram instaladas (so leitura)')
     ap.add_argument("--casos", default=",".join(RODAR))
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--juntos", type=int, default=1)
@@ -254,7 +262,7 @@ def main(argv=None):
         if faltam:
             sys.exit(f"ficha que nao existe: {faltam}")
         for grupo in [[c for c in casos if c.split("-")[0] not in FORA]] + [[c] for c in casos if c.split("-")[0] in FORA]:  # o dialogo inteiro e um so na copia: um caso por vez
-            arq = montar(o_jogo, grupo, resp, l)
+            arq = montar(o_jogo, grupo, resp, l, Leitor(o.instaladas) if o.instaladas else None)
             antes = {n: f.read_bytes() if (f := achar(o.copia / "override", n)).exists() else None for n in arq}
             try:
                 for n, b in arq.items():
