@@ -53,7 +53,17 @@ def test_sem_corpo_o_destino_e_o_do_controle():
     assert m.comparar_sem_corpo(lidas, log(fica | dict.fromkeys(("sumiu", "carregou", "viajou"), "MINS=vivo"))) == []
 
 
-def test_cinza_entra_nos_dois_retratos_e_so_neles():
-    menu = "".join(f"""\tbitmap lua "uvConvL[{n}] and uvConvL[{n}].retrato or ''"\n\tscaleToClip\n""" for n in (1, 2)) + '\tbitmap lua "outro"\n'
-    novo = m.cinza(menu)
-    assert novo.count("greyscale lua") == 2 and 'greyscale lua "uvConvL[2] and uvConvL[2].vida <= 0"' in novo and novo.replace("greyscale", "") != menu
+def test_o_veu_vem_logo_depois_de_cada_retrato_e_so_deles():
+    peca = """\tbutton\n\t{\n\t\tenabled "x"\n\t\tarea %d 6 59 59\n\t\tbitmap lua "%s"\n\t\tscaleToClip\n\t}\n"""
+    a, b = (peca % (n, f"uvConvL[{n}] and uvConvL[{n}].retrato or ''") for n in (1, 2))
+    outro = peca % (9, "outro")
+    novo = m.escurece(outro + a + b)
+    assert novo.count("fill 0 0 0 150") == 2 and novo.startswith(outro + a + "\tlabel\n") and "area 2 6 59 59\n\t\tfill" in novo
+
+
+def test_retrato_que_nao_escurece_reprova(tmp_path):
+    from PIL import Image
+    for nome, cor in (("vivo8", 100), ("vivo7", 100), ("morto8", 40), ("morto7", 95)):
+        Image.new("RGB", (1280, 720), (cor,) * 3).save(tmp_path / f"{nome}.png")
+    ruim = m.comparar_veu(tmp_path)
+    assert len(ruim) == 1 and "MINSC" in ruim[0]

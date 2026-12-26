@@ -26,6 +26,11 @@ def test_cada_cobranca_reprova_sozinha():
         assert len(ruim) == 1 and pista in ruim[0], (muda, ruim)
 
 
+def test_experiencia_do_desarme_sem_pericia_reprova_mesmo_com_a_dos_horrores():
+    assert any("sem desarmar" in x for x in d.comparar(quadro(sem={"xp": {0: 4027}}, com={"xp": {0: 4047}}, repete={"xp": {0: 4054}})))
+    assert d.comparar(quadro(sem={"xp": {0: 4010}}, com={"xp": {0: 4030}}, repete={"xp": {0: 4037}})) == []
+
+
 def test_desarmar_sem_experiencia_reprova():
     assert any("não deu" in x for x in d.comparar(quadro(com={"xp": {0: 10}}, repete={"xp": {0: 10}})))
 

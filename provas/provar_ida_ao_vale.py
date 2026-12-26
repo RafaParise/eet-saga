@@ -72,10 +72,12 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False)
         marca += " " + r.eval_('ActionOverride("uvfam1",JumpToObject("UVT0"))') + " " + r.eval_('ActionOverride("uvfam1",Dialogue("UVT0"))')
     elif mochila:  # no AR0406 a conversa não abriu em duas partidas (26/12): as mesmas ações dela, com o item da forma do coelho no BG2 (uvfd12)
         marca += " " + " ".join(r.eval_(x) for x in ('ActionOverride("uvfam1",GivePartyAllEquipment())', 'ActionOverride("UVT0",GiveItemCreate("uvf121",Myself,0,0,0))', 'ActionOverride("uvfam1",DestroySelf())'))
-    # o mago puxa conversa sozinho enquanto ninguém falou com ele, e a viagem começaria no meio do salvar da prova (limpo1c, 26/12): ele espera a vez
-    mago = 'ActionOverride("FCIWDELM",SetNumTimesTalkedTo(%d))'
-    base[3] = (base[3][0], r.eval_(mago % 0) + " " + base[3][1])
-    return [base[0], *extras(convidados, familiares, deixados, cap), base[1], (9000, r.eval_(mago % 1) + " " + marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
+    # o mago puxa conversa sozinho assim que vê o herói, e a viagem começaria no meio do salvar da prova (limpo1c, esc-ida1, 26/12).
+    # Ele só aparece a partir do capítulo da rota: a equipe chega um capítulo antes, salva, e só então o capítulo muda, ele surge e fala
+    antes = r.eval_(f'SetGlobal("Chapter","GLOBAL",{rota["capitulo"] - 1})')
+    assert "FCIWDELM" in base[3][1]
+    base[3] = (base[3][0], cap)
+    return [base[0], *extras(convidados, familiares, deixados, antes), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
 
 
 # esconde a interface logo depois de o conserto da EET rodar: o mesmo estado da partida que travou. Com ela escondida, o relógio da prova também para
@@ -226,6 +228,9 @@ def main(argv=None):
         baus[nome] = [f"{k} {i}" for k, its in x["baus"].items() for i in its if i.startswith("UVF")]
         print(f"{nome}: {x['area']}, {len(x['fichas'])} na equipe, {sum(x['itens'].values())} itens com ela |", {n: (y["area"], y["ea"], y["vida"], len(y["itens"])) for n, y in os_cinco(gente[nome]).items()})
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
+    if gente["antes"]["globais"].get("fc_global_iwd_variable", 0) >= rota["tempo"] * 6 - 2 - 2 * (rota["tempo"] == 2):
+        print("SEM PROVA: a viagem começou antes de a prova salvar")
+        return 2
     ruim = vi.comparar(lidas, log, rota) + comparar(gente, dict(zip(vi.PARADAS, (rota["de"], rota["chega"], rota["de"]))), quem, baus, a.mochila, **com)
     ruim += ["Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]
     print(*ruim or ["todos os que saíram com a equipe foram e voltaram, com a vida e os itens"], sep="\n")

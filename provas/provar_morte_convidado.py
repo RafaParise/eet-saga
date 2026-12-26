@@ -6,7 +6,7 @@ muda de área com ele morto, grava, carrega e o ressuscita lá. No fim os dois s
 Com --sem-corpo TIPO (16 = explode, 1024 = desintegra), outra partida: a mesma magia mata o Xzar e, como controle, um dos seis. O destino tem de ser o mesmo: se ele sai da equipe, o
 convidado sai; se fica morto nela, o convidado fica. Depois grava, carrega e viaja.
 No jogo original (CGameSprite::OnDeath) quem é da lista de familiares sai dela ao morrer e vira neutro.
-Uso: python3 provar_morte_convidado.py COPIA DESTINO --base SAVE_DO_EET --equipe SAVE [--so BIBLIOTECA.so] [--sem-corpo TIPO] [--so-comparar]     ~3 min
+Uso: python3 provar_morte_convidado.py COPIA DESTINO --base SAVE_DO_EET --equipe SAVE [--so BIBLIOTECA.so] [--sem-corpo TIPO | --veu] [--so-comparar]     ~3 min
 --so: a biblioteca dos convidados a provar (sem isto, a da EET).
 Saída 0 = tudo isso; 1 = algo diferente; 2 = sem prova. Fotos: morto8, vivo8, morto7, vivo7.
 """
@@ -44,12 +44,29 @@ DEVE = {"dois": "MINS=vivo XZAR=vivo", "morto8": "MINS=vivo XZAR=morto", "carreg
 
 CONTROLE = "UVT4"
 PEDACOS = "UVPEDACO"
-RETRATO = re.compile(r"""^(\s*)bitmap lua "uvConvL\[(\d)\] and uvConvL\[\2\]\.retrato or ''"\n""", re.M)
+RETRATO = re.compile(r"""\tbutton\n\t\{\n(?:\t\t.*\n)*?\t\tarea (.+)\n\t\tbitmap lua "uvConvL\[(\d)\] and uvConvL\[\2\]\.retrato or ''"\n(?:\t\t.*\n)*?\t\}\n""")
+NA_FOTO = {"MINSC": (1146, 458, 1198, 508), "XZAR": (1208, 458, 1260, 508)}  # os dois retratos na foto de 1280x720
 
 
-def cinza(menu):
-    """o retrato do convidado morto em cinza, como o dos seis: o atributo greyscale que o próprio jogo usa nos livros de magia"""
-    return RETRATO.sub(lambda m: m[0] + f'{m[1]}greyscale lua "uvConvL[{m[2]}] and uvConvL[{m[2]}].vida <= 0"\n', menu)
+def escurece(menu):
+    """um véu preto sobre o retrato do convidado morto. O greyscale do jogo não serve: vale para o menu inteiro, e dentro de uma peça é ignorado sem aviso (partida de 26/12, 18h15)"""
+    return RETRATO.sub(lambda m: m[0] + f'\tlabel\n\t{{\n\t\tenabled "uvConvL[{m[2]}] and uvConvL[{m[2]}].vida <= 0"\n\t\tarea {m[1]}\n\t\tfill 0 0 0 150\n\t\tclickable lua "false"\n\t}}\n', menu)
+
+
+def brilho(foto, quem):
+    from PIL import Image, ImageStat
+    with Image.open(foto) as x:
+        return ImageStat.Stat(x.convert("L").crop(NA_FOTO[quem])).mean[0]
+
+
+def comparar_veu(pasta):
+    ruim = []
+    for morto, vivo, quem in (("morto8", "vivo8", "XZAR"), ("morto7", "vivo7", "MINSC")):
+        a, b = brilho(pasta / f"{morto}.png", quem), brilho(pasta / f"{vivo}.png", quem)
+        print(f"retrato do {quem}: brilho {a:.0f} morto, {b:.0f} vivo")
+        if a > b * 0.6:
+            ruim.append(f"o retrato do {quem} morto não escureceu: {a:.0f} contra {b:.0f}")
+    return ruim
 
 
 def magia(tipo):
@@ -151,7 +168,7 @@ def main(argv=None):
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--so", type=Path)
     ap.add_argument("--sem-corpo", type=int, default=0, metavar="TIPO")
-    ap.add_argument("--cinza", action="store_true", help="com o retrato do morto em cinza no menu (só durante a prova)")
+    ap.add_argument("--veu", action="store_true", help="com o véu no retrato do morto (o menu volta ao fim), e cobra o brilho nas fotos")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.so_comparar:
@@ -163,8 +180,8 @@ def main(argv=None):
         menu = a.copia / "override" / "ui.menu"
         original = menu.read_bytes()
         try:
-            if a.cinza:
-                menu.write_bytes(cinza(original.decode("utf-8")).encode("utf-8"))
+            if a.veu:
+                menu.write_bytes(escurece(original.decode("utf-8")).encode("utf-8"))
             if a.sem_corpo:
                 spl.write_bytes(magia(a.sem_corpo))
             p.jogar(a, lua(a.sem_corpo), passos(a.sem_corpo), 5)
@@ -185,6 +202,8 @@ def main(argv=None):
     if a.sem_corpo:
         print({n: (f"{CONTROLE} na equipe" if CONTROLE in x["equipe"] else f"{CONTROLE} fora", x["daqui"].get("XZAR", {}).get("ea")) for n, x in lidas.items()})
     ruim = comparar_sem_corpo(lidas, log) if a.sem_corpo else comparar(lidas, log)
+    if a.veu:
+        ruim += comparar_veu(a.destino / "partida")
     print(*ruim or ["sem corpo, o convidado tem o destino de um dos seis, no save, na carga e na viagem"] if a.sem_corpo else ruim or ["o convidado morto continua na equipe, viaja, grava, carrega e ressuscita como os seis"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 

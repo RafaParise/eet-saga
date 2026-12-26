@@ -126,7 +126,8 @@ def comparar(s):
     for q in ROTEIRO:
         if sem["armada"][q]:
             ruim.append(f"{q}: o roteiro não a desligou")
-    if sem["xp"] != a["xp"]:
+    # os dois Horrores de Elmo ao lado do baú (2000 cada) morrem com o raio da armadilha: esses 4000 são deles, não do desarme
+    if sum(sem["xp"].values()) - sum(a["xp"].values()) not in (0, 2000, 4000):
         ruim.append(f"experiência sem desarmar: {a['xp']} -> {sem['xp']}")
     for q in COM:
         if com["armada"][q]:

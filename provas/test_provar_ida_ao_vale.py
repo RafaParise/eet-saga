@@ -51,7 +51,7 @@ def test_sem_prova_quando_os_cinco_nao_sairam():
 def test_passos_esperam_as_fases_certas():
     rota = t.vi.ROTAS[False]
     fs, ps = [x for _ms, x in t.fases(rota)], " ".join(t.passos(rota))
-    onde = {n: next(i for i, x in enumerate(fs, 1) if q in x) for n, q in (("viaja", "MoveToArea('BG1001')"), ("fala", "StartDialog"), ("sossega", "sossega"), ("cena", "IDTOEET"))}
+    onde = {n: next(i for i, x in enumerate(fs, 1) if q in x) for n, q in (("viaja", "MoveToArea('BG1001')"), ("fala", '"Chapter","GLOBAL",7'), ("sossega", "sossega"), ("cena", "IDTOEET"))}
     salva = [i for i, x in enumerate(fs, 1) if "SaveGame" in x]
     assert salva == [onde["fala"] - 1, onde["fala"] + 1, onde["cena"] + 1] and onde["cena"] == onde["sossega"] + 1
     marcos = [f"fase.{salva[0]}[", "saves:antes", f"pula:UVREF.fase.{salva[1]}[", "saves:chegada", f"pula:UVREF.fase.{onde['sossega']}[", f"log:UVREF.fase.{onde['cena']}[", f"log:UVREF.fase.{salva[2]}[", "saves:volta"]
@@ -71,7 +71,7 @@ def test_locais_le_o_efeito_da_ficha():
 def test_capitulo_so_muda_depois_de_virarem_convidados():
     fs = [x for _ms, x in t.fases(t.vi.ROTAS[True])]
     vira = next(i for i, x in enumerate(fs) if "AddFamiliar" in x)
-    assert [i for i, x in enumerate(fs) if '"Chapter"' in x] == [vira + 1]
+    assert [i for i, x in enumerate(fs) if '"Chapter"' in x][0] == vira + 1
 
 
 def test_deixados_nao_podem_estar_com_a_equipe():
@@ -83,10 +83,12 @@ def test_deixados_nao_podem_estar_com_a_equipe():
     assert t.comparar(g, LUG, q, b, deixados=True) == []
 
 
-def test_o_mago_so_fala_quando_a_prova_chama():
-    fs = [x for _ms, x in t.fases(t.vi.ROTAS[False])]
-    cala, chama, salva = next(i for i, x in enumerate(fs) if "SetNumTimesTalkedTo(1)" in x and "FCIWDELM" in x), next(i for i, x in enumerate(fs) if "StartDialog" in x), next(i for i, x in enumerate(fs) if "SaveGame" in x)
-    assert cala < salva < chama and fs[chama].index("SetNumTimesTalkedTo(0)") < fs[chama].index("StartDialog")
+def test_o_mago_so_surge_depois_de_salvar():
+    for rota in t.vi.ROTAS.values():
+        fs = [x for _ms, x in t.fases(rota)]
+        cap = [(i, int(x.split('"GLOBAL",')[1].split(")")[0])) for i, x in enumerate(fs) if '"Chapter"' in x]
+        salva = next(i for i, x in enumerate(fs) if "SaveGame" in x)
+        assert [n for _i, n in cap] == [rota["capitulo"] - 1, rota["capitulo"]] and cap[0][0] < salva < cap[1][0] and "StartDialog" not in " ".join(fs)
 
 
 def test_escape_so_onde_foi_pedido():
