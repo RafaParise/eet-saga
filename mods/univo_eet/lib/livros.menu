@@ -1,0 +1,75 @@
+
+menu
+{
+	name 'UV_LIVRO'
+	align center center
+	modal
+	label
+	{
+		area 0 0 864 710
+		mosaic GUIJRNL
+	}
+	label
+	{
+		area 82 12 700 40
+		text "JOURNAL_BUTTON"
+		text style title
+	}
+	label
+	{
+		area 140 152 584 28
+		text lua "uvLivroNomes[uvLivroAtual] or ''"
+		text style "parchment"
+		text point 16
+		text align center center
+	}
+	label
+	{
+		area 140 180 584 26
+		text lua "uvLivroResumo()"
+		text style "parchment"
+		text align center center
+	}
+	list
+	{
+		column
+		{
+			width 100
+			label
+			{
+				enabled "uvLivroLinha(rowNumber, true) ~= ''"
+				area 0 0 -1 -1
+				pad 6 10 6 2
+				text lua "uvLivroLinha(rowNumber, true)"
+				text style "parchment"
+				text point 14
+			}
+			label
+			{
+				enabled "uvLivroLinha(rowNumber, false) ~= ''"
+				area 0 0 -1 -1
+				pad 6 2 6 10
+				text lua "uvLivroLinha(rowNumber, false)"
+				text style "parchment"
+			}
+		}
+		area 140 212 600 362
+		rowheight dynamic
+		table "uvLivroLinhas"
+		var uvLivroSel
+		hidehighlight
+		scrollbar 'GUISBR'
+	}
+	button
+	{
+		area 332 606 200 44
+		bam GUIOSTUM
+		on escape
+		text "DONE_BUTTON"
+		text style "button"
+		action
+		"
+			Infinity_PopMenu()
+		"
+	}
+}

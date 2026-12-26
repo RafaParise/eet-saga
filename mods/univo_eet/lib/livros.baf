@@ -1,0 +1,9 @@
+IF
+  Global("UVLIVR%uv_livro%","GLOBAL",0)
+  !InventoryFull(Player1)
+THEN
+  RESPONSE #100
+    SetGlobal("UVLIVR%uv_livro%","GLOBAL",1)
+    GiveItemCreate("uvlivr%uv_livro%",Player1,1,0,0)
+    Continue()
+END

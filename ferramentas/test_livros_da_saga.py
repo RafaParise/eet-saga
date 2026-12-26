@@ -1,0 +1,84 @@
+import collections
+import subprocess
+from pathlib import Path
+
+import bam_foto
+import livros_da_saga as s
+import pytest
+from PIL import Image
+
+LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib"
+V = collections.Counter
+
+
+def test_o_lugar_manda_depois_a_missao_depois_o_vizinho():
+    voto = {100: V(BG2=1), 200: V(BG2=2), 201: V(), 900: V(IWD1=1), 905: V(), 950: V(IWD1=1, BG2=1), 210: V()}
+    jogo, como, dois = s.classificar(voto, {900: 7, 210: 7})  # a 210 esta no meio do BG2, mas e da missao 7, que e do IWD1
+    assert jogo == {100: "BG2", 200: "BG2", 201: "BG2", 900: "IWD1", 905: "IWD1", 950: "IWD1", 210: "IWD1"}
+    assert (como[201], como[210], como[900], dois) == ("vizinho", "missao", "lugar", [950])
+
+
+def test_a_vizinhanca_e_posta_a_prova_sem_ver_a_resposta():
+    jogo = {1: "BG2", 2: "BG2", 3: "ToB", 4: "BG2", 5: "BG2"}
+    assert (3, "ToB", "BG2") in s.erro_do_vizinho(jogo, dict.fromkeys(jogo, "lugar"))
+
+
+def test_tabela_vai_e_volta_e_cobre_quem_nasceu_depois():
+    jogo = {10: "BG2", 11: "BG2", 20: "BP", 30: "BG2", 500: "IWD2"}
+    fx = s.lida(s.tabela(s.faixas(jogo)))
+    assert fx == [(10, "BG2"), (20, "BP"), (30, "BG2"), (500, "IWD2")]
+    assert all(s.pela_tabela(fx, j) == g for j, g in jogo.items())
+    assert s.pela_tabela(fx, 501) == "IWD2" and s.pela_tabela(fx, 9) is None
+
+
+def test_a_arte_e_sempre_a_mesma_e_abre():
+    e = Image.new("RGBA", (300, 300), (200, 30, 30, 255))
+    a, b = (s.gravar_bam([[(s.livro(e, (90, 60, 40), 56, 60), 28, 30)], [(s.livro(e, (90, 60, 40), 32, 32), 0, 0)]]) for _ in range(2))
+    assert a == b and bam_foto.ciclos(a) == [[0], [1]]
+    q = bam_foto.quadro(a, 1)
+    assert q.size == (32, 32) and q.getpixel((0, 0))[3] == 0 and q.getpixel((15, 15))[3] == 255
+
+
+def lua(corpo):
+    """roda o livros.lua com um diario de mentira, no mesmo formato do ui.menu"""
+    base = """
+const = {ENTRY_TYPE_NONE = 0}
+textos = {[1] = 'Missao do Portao\\nresto', [100] = 'a cem', [205] = 'a duzentos e cinco', [300] = 'solta do Vale', [3000001] = 'minha nota', [3000002] = 'nota no Vale', [3000003] = 'a primeira de todas'}
+function Infinity_FetchString(n) return textos[n] end
+function Infinity_GetScriptVarInt() return 9 end
+function Infinity_PushMenu(n) aberto = n end
+uvGuiaDados = {[9] = {jogo = 'ToB'}}
+uvLivroFaixas = {{50, 2}, {200, 6}}
+quests = {{text = 1, objectives = {{entries = {{id = 100, stateType = 1, recvTime = 20, timeStamp = 'Dia 2'}}}, {entries = {{id = 205, stateType = 0}}}, {entries = {{id = 101}}}}}}
+looseEntries = {{text = 300, recvTime = 40, timeStamp = 'Dia 4', stateType = 3}}
+userNotes = {{text = 3000002, recvTime = 50, timeStamp = 'Dia 5'}, {text = 3000001, recvTime = 30, timeStamp = 'Dia 3'}, {text = 3000003, recvTime = 1, timeStamp = 'Dia 1'}}
+"""
+    r = subprocess.run(["luajit", "-"], input=base + (LIB / "livros.lua").read_text() + corpo, capture_output=True, text=True, check=False)
+    assert r.returncode == 0, r.stderr
+    return r.stdout.splitlines()
+
+
+VER = "\nuvLivroAbre({n}) for _, x in ipairs(uvLivroLinhas) do print(x.texto) end print(uvLivroResumo(), aberto)"
+
+
+def test_cada_livro_so_com_o_jogo_dele_em_ordem():
+    assert lua(VER.format(n=2)) == ["Dia 1 - Nota sua", "a primeira de todas", "Dia 2 - Missao do Portao", "a cem", "Dia 3 - Nota sua", "minha nota", "3 anotações\tUV_LIVRO"]
+    assert lua(VER.format(n=6)) == ["Dia 4", "solta do Vale", "Dia 5 - Nota sua", "nota no Vale", "2 anotações\tUV_LIVRO"]
+    assert lua(VER.format(n=1)) == ["As páginas ainda estão em branco.\tUV_LIVRO"]
+
+
+def test_so_com_notas_do_jogador_vale_o_lugar_da_equipe():
+    assert lua("\nquests, looseEntries = {}, {}" + VER.format(n=5))[-1].startswith("3 anotações")
+
+
+def test_nada_se_perde_entre_os_livros():
+    assert lua("\nlocal t = 0 for n = 1, 7 do uvLivroMonta(n) t = t + uvLivroConta end print(t, #uvLivroTodas())") == ["5\t5"]
+
+
+@pytest.mark.parametrize("res,espera", [("UVLIVR3", "3"), ("uvlivr7", "7"), ("UVLIVR8", "nil"), ("BOOK01", "nil")])
+def test_so_os_nossos_livros_tem_o_botao(res, espera):
+    assert lua(f"\nitemDesc = {{item = {{res = '{res}'}}}} print(uvLivroNaMao())") == [espera]
+
+
+def test_sem_item_aberto_nao_quebra():
+    assert lua("\nitemDesc = nil print(uvLivroNaMao()) itemDesc = {} print(uvLivroNaMao())") == ["nil", "nil"]

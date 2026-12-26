@@ -1,0 +1,135 @@
+// livros_saga.tph - P233: um diario de cada jogo para colecionar. Livro de couro com o emblema do jogo; na descricao, "Abrir o diário" mostra o que se anotou ali.
+// O livro so mostra: as anotacoes ficam no diario do jogo. Perdido ou guardado na Arca, nenhuma anotacao some.
+// Antes: python3 ferramentas/livros_da_saga.py JOGO --montar univo_eet/livros (a tabela de que jogo e cada anotacao, e os desenhos). Depois: --conferir sai 0.
+INCLUDE ~univo_eet/lib/guialugar.tpa~ // as areas da saga com roteiro proprio (o mesmo do guia)
+ACTION_IF !FILE_EXISTS ~univo_eet/livros/m_uvlivd.lua~ BEGIN FAIL ~univo_eet/livros nao foi montada: livros_da_saga.py JOGO --montar~ END
+COPY ~univo_eet/livros~ ~override~
+COPY ~univo_eet/lib/livros.lua~ ~override/m_uvlivr.lua~
+
+COPY_EXISTING ~evajour.itm~ ~override/uvlivr1.itm~ // BP
+  SAY NAME1 ~Diário dos Black Pits~
+  SAY NAME2 ~Diário dos Black Pits~
+  SAY UNIDENTIFIED_DESC ~Livro de capa de couro com o emblema de The Black Pits. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  SAY DESC ~Livro de capa de couro com o emblema de The Black Pits. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  WRITE_ASCII 0x3a ~uvlivr1~ #8
+  WRITE_ASCII 0x58 ~uvlivc1~ #8
+  WRITE_LONG 0x34 0 // preco 0: loja nenhuma compra
+  WRITE_LONG 0x4c 0
+
+COPY_EXISTING ~evajour.itm~ ~override/uvlivr2.itm~ // BG1
+  SAY NAME1 ~Diário de Baldur's Gate~
+  SAY NAME2 ~Diário de Baldur's Gate~
+  SAY UNIDENTIFIED_DESC ~Livro de capa de couro com o emblema de Baldur's Gate. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  SAY DESC ~Livro de capa de couro com o emblema de Baldur's Gate. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  WRITE_ASCII 0x3a ~uvlivr2~ #8
+  WRITE_ASCII 0x58 ~uvlivc2~ #8
+  WRITE_LONG 0x34 0 // preco 0: loja nenhuma compra
+  WRITE_LONG 0x4c 0
+
+COPY_EXISTING ~evajour.itm~ ~override/uvlivr3.itm~ // SoD
+  SAY NAME1 ~Diário do Cerco de Dragonspear~
+  SAY NAME2 ~Diário do Cerco de Dragonspear~
+  SAY UNIDENTIFIED_DESC ~Livro de capa de couro com o emblema de Siege of Dragonspear. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  SAY DESC ~Livro de capa de couro com o emblema de Siege of Dragonspear. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  WRITE_ASCII 0x3a ~uvlivr3~ #8
+  WRITE_ASCII 0x58 ~uvlivc3~ #8
+  WRITE_LONG 0x34 0 // preco 0: loja nenhuma compra
+  WRITE_LONG 0x4c 0
+
+COPY_EXISTING ~evajour.itm~ ~override/uvlivr4.itm~ // BG2
+  SAY NAME1 ~Diário de Shadows of Amn~
+  SAY NAME2 ~Diário de Shadows of Amn~
+  SAY UNIDENTIFIED_DESC ~Livro de capa de couro com o emblema de Baldur's Gate II: Shadows of Amn. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  SAY DESC ~Livro de capa de couro com o emblema de Baldur's Gate II: Shadows of Amn. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  WRITE_ASCII 0x3a ~uvlivr4~ #8
+  WRITE_ASCII 0x58 ~uvlivc4~ #8
+  WRITE_LONG 0x34 0 // preco 0: loja nenhuma compra
+  WRITE_LONG 0x4c 0
+
+COPY_EXISTING ~evajour.itm~ ~override/uvlivr5.itm~ // ToB
+  SAY NAME1 ~Diário de Throne of Bhaal~
+  SAY NAME2 ~Diário de Throne of Bhaal~
+  SAY UNIDENTIFIED_DESC ~Livro de capa de couro com o emblema de Baldur's Gate II: Throne of Bhaal. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  SAY DESC ~Livro de capa de couro com o emblema de Baldur's Gate II: Throne of Bhaal. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  WRITE_ASCII 0x3a ~uvlivr5~ #8
+  WRITE_ASCII 0x58 ~uvlivc5~ #8
+  WRITE_LONG 0x34 0 // preco 0: loja nenhuma compra
+  WRITE_LONG 0x4c 0
+
+COPY_EXISTING ~evajour.itm~ ~override/uvlivr6.itm~ // IWD1
+  SAY NAME1 ~Diário de Icewind Dale~
+  SAY NAME2 ~Diário de Icewind Dale~
+  SAY UNIDENTIFIED_DESC ~Livro de capa de couro com o emblema de Icewind Dale. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  SAY DESC ~Livro de capa de couro com o emblema de Icewind Dale. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  WRITE_ASCII 0x3a ~uvlivr6~ #8
+  WRITE_ASCII 0x58 ~uvlivc6~ #8
+  WRITE_LONG 0x34 0 // preco 0: loja nenhuma compra
+  WRITE_LONG 0x4c 0
+
+COPY_EXISTING ~evajour.itm~ ~override/uvlivr7.itm~ // IWD2
+  SAY NAME1 ~Diário de Icewind Dale II~
+  SAY NAME2 ~Diário de Icewind Dale II~
+  SAY UNIDENTIFIED_DESC ~Livro de capa de couro com o emblema de Icewind Dale II. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  SAY DESC ~Livro de capa de couro com o emblema de Icewind Dale II. Guarda tudo o que a equipe anotou nesta parte da saga, na ordem em que aconteceu, inclusive as suas próprias notas.
+
+Clique em "Abrir o diário" para ler. O livro cabe na Arca da Coleção.~
+  WRITE_ASCII 0x3a ~uvlivr7~ #8
+  WRITE_ASCII 0x58 ~uvlivc7~ #8
+  WRITE_LONG 0x34 0 // preco 0: loja nenhuma compra
+  WRITE_LONG 0x4c 0
+
+// Quem entrega: a primeira area de cada jogo com lugar na mochila do protagonista. Ficam fora as areas em que a historia mexe na mochila de todos logo na chegada.
+ACTION_PHP_EACH uv_lugar AS uv_s => uv_n BEGIN
+  OUTER_SET uv_livro = 0
+  ACTION_IF ~%uv_s%~ STRING_MATCHES_REGEXP ~^oh[89]~ = 0 BEGIN OUTER_SET uv_livro = 1 END
+  ACTION_IF ~%uv_s%~ STRING_MATCHES_REGEXP ~^\(bg[0-9]\|oh[123]\)~ = 0 BEGIN OUTER_SET uv_livro = 2 END
+  ACTION_IF ~%uv_s%~ STRING_MATCHES_REGEXP ~^bd[0-9]~ = 0 BEGIN OUTER_SET uv_livro = 3 END
+  ACTION_IF ~%uv_s%~ STRING_MATCHES_REGEXP ~^\(ar[0-3]\|oh[4-7]\)~ = 0 BEGIN OUTER_SET uv_livro = 4 END
+  ACTION_IF ~%uv_s%~ STRING_MATCHES_REGEXP ~^ar[4-6]~ = 0 BEGIN OUTER_SET uv_livro = 5 END
+  ACTION_IF ~%uv_s%~ STRING_MATCHES_REGEXP ~^id[0-9]~ = 0 BEGIN OUTER_SET uv_livro = 6 END
+  ACTION_IF ~%uv_s%~ STRING_MATCHES_REGEXP ~^iw[0-9]~ = 0 BEGIN OUTER_SET uv_livro = 7 END
+  ACTION_IF uv_livro > 0 AND ~%uv_s%~ STRING_MATCHES_REGEXP ~^\(ar0602\|bd0103\|id0000\|iw0000\)$~ != 0 AND FILE_EXISTS_IN_GAME ~%uv_s%.bcs~ BEGIN
+    EXTEND_TOP ~%uv_s%.bcs~ ~univo_eet/lib/livros.baf~ EVALUATE_BUFFER
+  END
+END
+
+// O botao da direita da tela de descricao, que num livro nao tem uso, e a tela do diario daquele jogo
+COPY_EXISTING ~ui.menu~ ~override~
+  REPLACE_TEXTUALLY ~function itemDescRightButtonEnabled()~ ~function itemDescRightButtonEnabled()
+	if uvLivroNaMao and uvLivroNaMao() then return true end~
+  REPLACE_TEXTUALLY ~function itemDescRightButtonText()~ ~function itemDescRightButtonText()
+	if uvLivroNaMao and uvLivroNaMao() then return 'Abrir o diário' end~
+  REPLACE_TEXTUALLY ~function itemDescRightButtonAction()~ ~function itemDescRightButtonAction()
+	if uvLivroNaMao and uvLivroNaMao() then return uvLivroAbre(uvLivroNaMao()) end~
+  uv_onde = INDEX_BUFFER (~uvLivroNaMao and uvLivroNaMao() then return true~)
+  uv_texto = INDEX_BUFFER (~uvLivroNaMao and uvLivroNaMao() then return 'Abrir~)
+  uv_acao = INDEX_BUFFER (~uvLivroNaMao and uvLivroNaMao() then return uvLivroAbre~)
+  PATCH_IF uv_onde < 0 OR uv_texto < 0 OR uv_acao < 0 BEGIN PATCH_FAIL ~ui.menu sem a tela de descricao conhecida~ END
+  APPEND_FILE TEXT ~univo_eet/lib/livros.menu~
+BUT_ONLY

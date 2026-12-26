@@ -8,8 +8,8 @@ import tempfile
 from pathlib import Path
 
 
-def consertar(jogo, tph, nomes, vezes=1, dialogos=(), juntos=()):
-    """{roteiro: (bytes do .bcs, texto)} e {dialogo: (bytes do .dlg, "")}; vezes=2 instala de novo por cima, que tem de dar no mesmo; juntos = outros arquivos do override que o .tph confere (nome inteiro)"""
+def consertar(jogo, tph, nomes, vezes=1, dialogos=(), juntos=(), outros=(), avisos=False):
+    """{roteiro: (bytes do .bcs, texto)} e {dialogo: (bytes do .dlg, "")}; vezes=2 instala de novo por cima, que tem de dar no mesmo; juntos = outros arquivos do override que o .tph confere (nome inteiro); outros = idem, e voltam no resultado; avisos = aceita aviso (o .tph cita roteiros que nao vieram para o rascunho)"""
     jogo, tph = Path(jogo), Path(tph)
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
@@ -18,7 +18,7 @@ def consertar(jogo, tph, nomes, vezes=1, dialogos=(), juntos=()):
         shutil.copy(jogo / "chitin.key", t)
         shutil.copy(jogo / "lang/en_US/dialog.tlk", t / "lang/en_US")
         (t / "data").symlink_to((jogo / "data").resolve())
-        quer = {f"{n}.bcs".lower() for n in nomes} | {f"{n}.dlg".lower() for n in dialogos} | {x.lower() for x in juntos}
+        quer = {f"{n}.bcs".lower() for n in nomes} | {f"{n}.dlg".lower() for n in dialogos} | {x.lower() for x in (*juntos, *outros)}
         for p in (jogo / "override").iterdir():
             if p.suffix.lower() == ".ids" or p.name.lower() in quer:
                 shutil.copy(p, t / "override" / p.name.lower())
@@ -31,9 +31,9 @@ def consertar(jogo, tph, nomes, vezes=1, dialogos=(), juntos=()):
             shutil.copy(tph, m / "x.tph")
             (m / f"m{i}.tp2").write_text(f"BACKUP ~m{i}/backup~\nAUTHOR ~univo~\nBEGIN ~m{i}~\nINCLUDE ~m{i}/x.tph~\n")
             r = weidu(f"m{i}/m{i}.tp2", "--force-install", "0")
-            if "SUCCESSFULLY INSTALLED" not in r or "WARNINGS" in r:
+            if "SUCCESSFULLY INSTALLED" not in r and not (avisos and "INSTALLED WITH WARNINGS" in r) or "WARNINGS" in r and not avisos:
                 raise RuntimeError(r[-1500:])
-        dlgs = {n: ((t / "override" / f"{n}.dlg").read_bytes(), "") for n in dialogos}
+        dlgs = {n: ((t / "override" / f"{n}.dlg").read_bytes(), "") for n in dialogos} | {n: ((t / "override" / n).read_bytes(), "") for n in outros}
         weidu("--out", "out", *[f"{n}.bcs" for n in nomes])
         return {n: ((t / "override" / f"{n}.bcs").read_bytes(), next(p for p in (t / "out").iterdir() if p.name.lower() == f"{n}.baf").read_text()) for n in nomes} | dlgs
 

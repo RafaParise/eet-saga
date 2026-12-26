@@ -26,6 +26,8 @@ from lojas_itens import Leitor  # noqa: E402
 TPH = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/diario_iwd.tph"
 ROTEIROS, E = ("id1105", "id9603", "iw6300"), p.r.eval_
 PARADAS = ("antes", *ROTEIROS)
+# a chegada ao Icewind Dale abre a tela do Prologo e leva a equipe a taverna, onde Hrothgar puxa conversa: com a fala aberta o jogo fica parado e nenhuma troca de area acontece (26/12)
+GANCHOS = {**p.CAPITULO, "name 'WORLD_DIALOG_CONFIRM'": p.r.GANCHOS["name 'WORLD_DIALOG_CONFIRM'"]}
 # vitoria marcada; o que segura a cena seguinte (Move_To_HoW e GAME_OVER) ja vai ligado
 PREPARO = {"id1105": {"IWDEET_IWD1_COMPLETE": 1, "IWDEET_HOW_COMPLETE": 1, "Move_To_HoW": 1}, "id9603": {}, "iw6300": {"SH_LeaveSeveredHand": 1}}
 LUA = """
@@ -62,13 +64,15 @@ def fases(refs):
     return [(ms, pe.SOLTA + x) for ms, x in [*fs, (9000, "uvLog('fim')"), (15000, "")]]
 
 
-def julgar(caso, saves, refs):
-    """(sem prova?, [problema])"""
+def julgar(caso, saves, refs, por=None):
+    """(sem prova?, [problema]); por = {roteiro: anotacoes dele}: roteiro que nao mexeu em nenhuma das suas nao rodou, e ai nada foi provado"""
     if any(saves.get(n) is None for n in PARADAS):
         return True, ["a partida nao gravou em " + ", ".join(n for n in PARADAS if saves.get(n) is None)]
     a, z = saves["antes"], saves["iw6300"]
     if falta := [r for r in refs if r not in a["diario"]]:
         return True, [f"{len(falta)} anotacoes nao entraram no diario: {falta[:6]}"]
+    if parados := [n for n, rs in (por or {}).items() if rs and all(z["diario"].get(r) == a["diario"][r] for r in rs)]:
+        return True, ["o fim nao rodou em " + ", ".join(parados)]
     perdas = d.comparar(a, z)
     if caso == "sem":
         return len(perdas) < len(refs) // 2, [f"controle: {len(perdas)} perdas de {len(refs)}"]
@@ -83,7 +87,8 @@ def main(argv=None):
     ap.add_argument("--so-comparar", action="store_true")
     o = ap.parse_args(argv)
     l, over = Leitor(o.copia), o.copia / "override"
-    refs = sorted({r for n in ROTEIROS for r in citadas(l.ler(n, "bcs"))})
+    por = {n: citadas(l.ler(n, "bcs")) for n in ROTEIROS}
+    refs = sorted({r for rs in por.values() for r in rs})
     if not o.so_comparar:
         sys.path.insert(0, str(Path.home() / "Projetos/univo-core/entregas-eet"))
         import roteiro_consertado
@@ -105,7 +110,7 @@ def main(argv=None):
                 for x, b in novos.items():
                     if caso == "com" or x.suffix.lower() == ".are":
                         x.write_bytes(b)
-                r = p.rodar(o.copia, o.destino, {caso: fases(refs)}, {caso: passos}, base=base, ganchos=p.CAPITULO, extra=LUA, juntos=1, prazo=420)  # a chegada ao ID1105 abre a tela do Prologo
+                r = p.rodar(o.copia, o.destino, {caso: fases(refs)}, {caso: passos}, base=base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=600)
                 print(caso, *(x for x in r[caso] if re.match("ERRO|fim|nao veio", x)))
         finally:
             for x in novos:
@@ -117,7 +122,7 @@ def main(argv=None):
             s = pe.novo_em(o.destino / caso / n, ultimo) if (o.destino / caso / n).is_dir() else None
             saves[n], ultimo = d.ler(s) if s else None, o.destino / caso / n
         print(caso, "|", *(f"{n}: {d.total(s)['diario'] if s else '?'}" for n, s in saves.items()))
-        sem, ruim = julgar(caso, saves, refs)
+        sem, ruim = julgar(caso, saves, refs, por)
         print("SEM PROVA" if sem else "PERDEU" if ruim and caso == "com" else "ok", *ruim[:12], sep="\n  ")
         saida = 2 if sem or saida == 2 else 1 if ruim and caso == "com" else saida
     return saida

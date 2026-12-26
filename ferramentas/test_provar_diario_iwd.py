@@ -31,3 +31,14 @@ def test_acha_as_anotacoes_dos_dois_jeitos_do_roteiro():
 def test_o_fim_do_iwd2_so_se_liga_ja_dentro_da_area():
     fs = [x for _, x in t.fases([1])]
     assert next(i for i, x in enumerate(fs) if "SH_LeaveSeveredHand" in x) > next(i for i, x in enumerate(fs) if "IW6300" in x)
+
+
+def test_roteiro_que_nao_rodou_nao_prova_nada():
+    fim = partida({1: 2, 2: 1, 9: 0})
+    assert t.julgar("com", fim, [1, 2], {"id1105": [1], "iw6300": [2]}) == (True, ["o fim nao rodou em iw6300"])
+    assert t.julgar("com", partida({1: 2, 2: 2, 9: 0}), [1, 2], {"id1105": [1], "iw6300": [2]}) == (False, [])
+    assert not t.julgar("sem", partida({9: 0}), [1, 2], {"id1105": [1], "iw6300": [2]})[0]
+
+
+def test_a_fala_aberta_nao_prende_a_equipe():
+    assert t.GANCHOS["name 'WORLD_DIALOG_CONFIRM'"] == "uvFala()" and "name 'CHAPTER'" in t.GANCHOS
