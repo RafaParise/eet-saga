@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P180: prova do Parar o Tempo em partida de 3 contra 3, 7 casos (sem resultado ainda; a ordem vai direta, sem SmallWait no meio)
+- 1550 (fim do Irenicus) e 1580 (perseguicao no Icewind Dale 2) no mod; fila da candidata com 1630, 1550 e 1580
+- P169: Irenicus no Inferno provado com controle: fim em 16 de 31 golpes como esta, 32 de 32 com o conserto (1550)
 - P169: 209 de 209 gatilhos de area dispararam em jogo; o oh8000#29 pede a variavel de area ja ligada no .are da copia
 - P174: diário que fechava a missão para sempre, Sete Sois, página das magias e força no arremesso (1630); P227 a P230 registrados: equipe com 8 e familiares
 - P169: Irenicus no Inferno, um golpe por combate: fim em 7 de 15 no jogo como esta, 16 de 16 com HPLT 8 (1550, fora do tp2)

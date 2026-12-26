@@ -1067,3 +1067,27 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ui.menu~ AND FILE_EXISTS_IN_GAME ~doppsm.dlg~ AND FILE_EXISTS_IN_GAME ~xan4.cre~ @3
 
 INCLUDE ~univo_eet/lib/restos_relatos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P169 (telemetria): o fim do BG2 saia em 16 de 31 golpes finais; com a janela maior, 32 de 32. Prova: ferramentas/provar_irenicus.py
+BEGIN @1501 DESIGNATED 1550 LABEL ~univo_eet-irenicus-fim~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~hellslay.bcs~ @3
+
+INCLUDE ~univo_eet/lib/irenicus_fim.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P178 (univo-core): 49 roteiros do Icewind Dale 2 mandavam o inimigo atras do 1o da equipe no mapa inteiro. Confere: sem_versao.py JOGO --leva 3 sai 0
+BEGIN @1502 DESIGNATED 1580 LABEL ~univo_eet-perseguicao-iwd2~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~00t04m.bcs~ @3
+
+INCLUDE ~univo_eet/lib/consertos_perseguicao_iwd2.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P35 e P82 (univo-core): cena que so acaba com a fala de uma pessoa so comeca com ela viva. Prova: provar_cena_sem.py (univo-core)
+BEGIN @1503 DESIGNATED 1620 LABEL ~univo_eet-cenas-sem~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ammonk01.bcs~ AND FILE_EXISTS_IN_GAME ~ar1304.bcs~ @3
+
+INCLUDE ~univo_eet/lib/consertos_cenas_sem.tph~

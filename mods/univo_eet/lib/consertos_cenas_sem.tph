@@ -1,0 +1,44 @@
+// consertos_cenas_sem.tph - cena que so acaba com a fala de UMA pessoa so comeca se ela estiver viva (P35, P82; univo-core, 26/12/2026)
+// Provado em partida, com a pessoa morta antes: o jogo fica preso na cena (provar_cena_sem.py). Rodar duas vezes da no mesmo.
+
+// Amkethran: o monge puxa a briga com o sacerdote de Waukeen (AMCLER01); sem o sacerdote nao ha briga
+ACTION_IF FILE_EXISTS_IN_GAME ~ammonk01.bcs~ BEGIN
+  COPY_EXISTING ~ammonk01.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~Global("PriestMonkCutScene","AR5500",0)[^A-Za-z!]+!Dead("amcler01")~ ja
+      PATCH_IF ja = 0 BEGIN
+        REPLACE_TEXTUALLY ~\(Global("PriestMonkCutScene","AR5500",0)\)\([^A-Za-z]+THEN\)~ ~\1 !Dead("amcler01")\2~
+      END
+    END
+  BUT_ONLY
+END
+
+// Fortaleza De'Arnise: morto Roenall, a cena leva a equipe ao mordomo (KPDOMO01). Sem ele, a trama avanca igual (KeepPlot 13), sem a cena
+ACTION_IF FILE_EXISTS_IN_GAME ~ar1304.bcs~ BEGIN
+  COPY_EXISTING ~ar1304.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~Dead("kproen01")[^A-Za-z!]+!Dead("kpdomo01")~ ja
+      PATCH_IF ja = 0 BEGIN
+        REPLACE_TEXTUALLY ~Dead("kproen01")\([^A-Za-z]+Global("KeepPlot","GLOBAL",11)[^A-Za-z]+Global("RoenalControl","GLOBAL",0)[^A-Za-z]+THEN[^A-Za-z]+RESPONSE #100[^A-Za-z]+ClearAllActions()\)~ ~Dead("kproen01") !Dead("kpdomo01")\1~
+        COUNT_REGEXP_INSTANCES ~Dead("kproen01")[^A-Za-z!]+!Dead("kpdomo01")~ foi
+        PATCH_IF foi = 1 BEGIN
+          SPRINT novo ~IF
+  Dead("kproen01")
+  Dead("kpdomo01")
+  Global("KeepPlot","GLOBAL",11)
+  Global("RoenalControl","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("KeepPlot","GLOBAL",13)
+END
+
+~
+          INSERT_BYTES 0 (STRING_LENGTH ~%novo%~)
+          WRITE_ASCIIE 0 ~%novo%~ (STRING_LENGTH ~%novo%~)
+        END ELSE BEGIN
+          PATCH_WARN ~cenas_sem: ar1304.bcs mudou de redacao, nada trocado~
+        END
+      END
+    END
+  BUT_ONLY
+END

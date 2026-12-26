@@ -1,0 +1,42 @@
+// consertos_perseguicao_iwd2.tph - Icewind Dale 2: o mesmo defeito do item 6 do consertos_sem_versao.tph, fora da lista do autor (P178; univo-core, 26/12/2026)
+// O jogo original manda o inimigo em alerta ate o personagem mais PROXIMO que ele percebe (NearestPC, que este motor nao tem). A conversao pos o 1o da equipe, no mapa inteiro, mesmo invisivel ou em Santuario.
+// Um bloco por pessoa, cada um so se ela puder ser percebida. Rodar duas vezes da no mesmo. Medida: sem_versao.py --leva 3; prova da instalacao: test_consertos_sem_versao.py
+ACTION_DEFINE_ARRAY uv_lista2 BEGIN
+  00aatm05 00atb01m 00atb03m 00t00m 00t01m 00t02m 00t03m 00t04m 00t05m 00t06m 00t06mcb 00t07m
+  00t07mcb 00t07mtr 00t08m 00t09m 00t10m 00t11m 00t12m 00t13m 00t14m 00t15m 00t16m 00t17m
+  00t18m 00t19m 00t20m 10reig0 31abra2m 31abra3m 31abra4m 31abra9m 40bdawn1 41hporia 41lysars 41t07mpt
+  51darga0 51t01m 51t02m 51t03m 51t06m 51t07m 51t08m 51t09m 51t10m 51t11m 51t13m 51t14m
+  61raksha
+END
+ACTION_PHP_EACH uv_lista2 AS i => quem BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%quem%.bcs~ BEGIN
+    COPY_EXISTING ~%quem%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        SET meio = INDEX_BUFFER (~!See(\[PC\])[^A-Za-z]+THEN[^A-Za-z]+RESPONSE #100[^A-Za-z]+MoveToObject(Player1)~)
+        WHILE meio >= 0 BEGIN  // ha roteiro com dois blocos iguais
+          SET de = RINDEX_BUFFER (CASE_SENSITIVE ~^IF~ meio)
+          SET ate = INDEX_BUFFER (CASE_SENSITIVE ~^END~ meio) + 3
+          READ_ASCII de bloco (ate - de)
+          DELETE_BYTES de (ate - de)
+          FOR (n = 6; n > 0; --n) BEGIN
+            INNER_PATCH_SAVE um ~%bloco%~ BEGIN
+              REPLACE_TEXTUALLY CASE_SENSITIVE ~^THEN~
+~  OR(2)
+    !StateCheck(Player%n%,STATE_INVISIBLE)
+    !CheckStat(Myself,0,SEEINVISIBLE)
+  OR(2)
+    CheckStat(Player%n%,0,SANCTUARY)
+    !CheckStat(Myself,0,SEEINVISIBLE)
+THEN~
+              REPLACE_TEXTUALLY ~MoveToObject(Player1)~ ~MoveToObject(Player%n%)~
+            END
+            SPRINT um ~%um%%WNL%%WNL%~
+            INSERT_BYTES de (STRING_LENGTH ~%um%~)
+            WRITE_ASCIIE de ~%um%~ (STRING_LENGTH ~%um%~)
+          END
+          SET meio = INDEX_BUFFER (~!See(\[PC\])[^A-Za-z]+THEN[^A-Za-z]+RESPONSE #100[^A-Za-z]+MoveToObject(Player1)~)
+        END
+      END
+    BUT_ONLY
+  END
+END
