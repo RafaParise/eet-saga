@@ -290,6 +290,7 @@ Ainda sem lugar nas seções acima.
 
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
+- Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
 
 # Por dentro do projeto
 
@@ -304,9 +305,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 225 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 100 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 101 componentes, um a um |
 
-Em números: 397 programas em Python e 1120 testes automáticos.
+Em números: 400 programas em Python e 1133 testes automáticos.
 
 ## Como o trabalho é conferido
 

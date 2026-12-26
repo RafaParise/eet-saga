@@ -52,3 +52,28 @@ THEN
     SetGlobal("WWBooGone","GLOBAL",2)
     ChangeAIScript("wwbant",OVERRIDE)
 END
+
+// partida em que as magias da missao ainda nao faziam nada: o "Restos de Boo" da busca e o Boo da recompensa, que nunca chegaram. So depois da conversa de cada um.
+IF
+  InParty(Myself)
+  Global("WWBooGone","GLOBAL",1)
+  Global("WWMinscHorror","LOCALS",2)
+  !PartyHasItem("wweboo")
+  !PartyHasItem("wwnboo")
+  !PartyHasItem("misc84")
+  ActionListEmpty()
+THEN
+  RESPONSE #100
+    GiveItemCreate("wweboo",Myself,1,0,0)
+END
+
+IF
+  InParty(Myself)
+  Global("WWBooGone","GLOBAL",2)
+  Global("WWBooVictory","LOCALS",9)
+  !PartyHasItem("misc84")
+  ActionListEmpty()
+THEN
+  RESPONSE #100
+    GiveItemCreate("misc84",Myself,1,0,0)
+END

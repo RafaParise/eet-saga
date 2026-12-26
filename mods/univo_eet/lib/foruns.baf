@@ -1,0 +1,9 @@
+// partida que ja passou pelo defeito: no BG1 e em Dragonspear ninguem fechou a venda da licenca ainda
+IF
+  !Global("ENDOFBG1","GLOBAL",2)
+  Global("BribedCowled","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("BribedCowled","GLOBAL",0)
+    Continue()
+END

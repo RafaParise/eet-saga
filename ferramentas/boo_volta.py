@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 FALAS = {"minscj": "Minsc", "minscp": "Minsc", "aeriej": "Aerie", "korganj": "Korgan", "mazzyj": "Mazzy"}
+ITEM = {"wwnoboo": "wweboo", "wwfboo": "wwnboo", "wwboo": "misc84"}
 SAI = re.compile(r'EscapeArea(?:Destroy)?\(\d*\)')
 
 
@@ -45,6 +46,27 @@ def julgar(falas):
     return ruim
 
 
+def efeitos(b):
+    """[(efeito, recurso)] do primeiro cabecalho de uma .spl, na ordem em que o motor os aplica"""
+    cab, _, ef = struct.unpack_from("<IHI", b, 0x64)
+    n, i0 = struct.unpack_from("<HH", b, cab + 0x1E)
+    return [(struct.unpack_from("<H", b, ef + 48 * i)[0], b[ef + 48 * i + 0x14:ef + 48 * i + 0x1C].split(b"\0")[0].decode("latin1").lower()) for i in range(i0, i0 + n)]
+
+
+def julgar_magia(nome, efs):
+    """a protecao contra a propria magia (206) barra os efeitos que vem depois dela: tem de ser o ultimo. O item tem de ser criado (122), e o retrato nao muda (107)"""
+    ruim = []
+    if (206, nome) not in efs or efs.index((206, nome)) != len(efs) - 1:
+        ruim.append(f"{nome}.spl: a protecao contra a propria magia nao e o ultimo efeito e barra os seguintes")
+    if (122, ITEM[nome]) not in efs:
+        ruim.append(f"{nome}.spl: nao cria {ITEM[nome]}")
+    if any(op == 107 for op, _ in efs):
+        ruim.append(f"{nome}.spl: troca o retrato")
+    if nome != "wwnoboo" and (321, "wwnoboo") not in efs:
+        ruim.append(f"{nome}.spl: nao desfaz a tristeza")
+    return ruim
+
+
 def main(argv):
     pasta = Path(argv[0]) / "override"
     nomes = {x.name.lower(): x for x in pasta.iterdir()}
@@ -53,6 +75,8 @@ def main(argv):
         return 2
     falas = {d: acoes(nomes[d + ".dlg"].read_bytes()) for d in FALAS if d + ".dlg" in nomes}
     ruim = julgar(falas)
+    for m in ITEM:
+        ruim += julgar_magia(m, efeitos(nomes[m + ".spl"].read_bytes()))
     bcs = nomes["minsc.bcs"].read_bytes().decode("latin1").lower()
     if '"wweboo"' not in bcs.split("en\n")[0]:
         ruim.append("minsc.bcs: o bloco que tira o 'Restos de Boo' nao e o primeiro")

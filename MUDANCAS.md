@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- _prova-boo livre
+- P35: magias do Sequestro do Boo voltam a funcionar (1440, prova em jogo ainda incompleta); P175: relatos de fórum conferidos e componente 1460 escrito, por instalar
+- P180: prova dos seis feitiços que abrem a janela de montar, lançados pela equipe
 - 1450 com uma ação por linha e régua que reprova ações emendadas (parise-linux)
 - P184: guia do lugar mostra também 156 missões que o jogo não registra no diário
 - P35: toda saída tem volta: Sequestro do Boo (1440) e 49 despedidas achadas pelo conteúdo (1450); prova em jogo em andamento

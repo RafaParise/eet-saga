@@ -80,12 +80,12 @@ def problemas(area, ler, existe):
 TIPOS = {"are": 0x3F2, "wed": 0x3E9, "tis": 0x3EB, "pvrz": 0x404}
 
 
-def leitor(jogo):
+def leitor(jogo, override=True):
     """leitura com o indice de cada BIF na memoria; o TIS mora numa tabela propria do BIF (20 bytes por conjunto, numero nos bits 14 a 19)"""
     sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
     import chave_jogo
     k = chave_jogo.K(jogo)
-    over = {p.name.lower(): p for p in (Path(jogo) / "override").iterdir()}
+    over = {p.name.lower(): p for p in (Path(jogo) / "override").iterdir()} if override else {}
     chave = {(n.lower(), t): v for (n, t), v in k.r.items()}
     abertos = {}
 

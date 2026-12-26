@@ -970,3 +970,11 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/saidas/aeriej.dlg~ @3
 
 COPY ~univo_eet/saidas~ ~override~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P175: defeitos contados por jogadores nos foruns e confirmados aqui. Depois do Tweaks e do Stratagems. Confere: ferramentas/conferir_foruns.py JOGO sai 0
+BEGIN @988 DESIGNATED 1460 LABEL ~univo_eet-foruns~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bdboarb2.bcs~ AND FILE_EXISTS_IN_GAME ~bdbaldur.bcs~ @3
+
+INCLUDE ~univo_eet/lib/foruns.tph~

@@ -24,6 +24,7 @@ from provar_familiar import variaveis
 
 E = r.eval_
 MEIO, FIM_ = "meio", "fim"
+TEM = {"premio": "MISC84", "busca": "WWEBOO", "magoa": "WWEBOO", "ferido": "WWEBOO", "confissao": "WWNBOO"}
 RESPOSTAS = ["Espere aqui. Voltaremos", "Adoraríamos ter você", "tenho uma confissão a fazer", "Eu te enganei antes"]
 
 
@@ -47,12 +48,12 @@ def fases():
         "premio": comeca + perde + [(9000, eu("Minsc", 'SetGlobal("WWBooVictory","LOCALS",9)') + " " + eu("Minsc", 'ReallyForceSpellRES("wwboo",Myself)') + " " + E('SetGlobal("WWBooGone","GLOBAL",2)') + " " + eu("Minsc", 'ChangeAIScript("wwbant",OVERRIDE)'))]
         + meio() + [(9000, larga + " " + fala), (4000, grava), (500, "uvLog('coroa')"), (8000, fala), (4000, grava), (500, "uvLog('fim')")],
         "busca": comeca + perde + [(9000, "uvAcha[#uvAcha + 1] = 'Junte-se a mim novamente' " + larga)] + meio()
-        + [(14000, "uvAcha[#uvAcha] = 'Vá esperar na Coroa de Cobre' " + larga)] + coroa,
-        "magoa": comeca + perde + meio() + [(14000, E('SetGlobal("WWHelpFindBoo","GLOBAL",7)') + " " + fala)] + coroa,
-        "ferido": comeca + perde + meio() + [(14000, eu("Minsc", "ApplyDamagePercent(Myself,97,CRUSHING)"))] + coroa,
+        + [(26000, "uvAcha[#uvAcha] = 'Vá esperar na Coroa de Cobre' " + larga)] + coroa,
+        "magoa": comeca + perde + meio() + [(26000, E('SetGlobal("WWHelpFindBoo","GLOBAL",7)') + " " + fala)] + coroa,
+        "ferido": comeca + perde + meio() + [(26000, eu("Minsc", "ApplyDamagePercent(Myself,97,CRUSHING)"))] + coroa,
         "confissao": comeca + [(3000, "uvC:CreateCreature('aerie7') " + eu("Aerie", "SetNumTimesTalkedTo(1)", "JoinParty()"))] + perde
         + [(4000, eu("Minsc", 'ReallyForceSpellRES("wwfboo",Myself)') + " " + E('SetGlobal("WWBooGone","GLOBAL",3)') + " " + E('SetGlobal("MinscWitch","GLOBAL",1)'))] + meio()
-        + [(20000, E('SetGlobal("WWFakeBoo","GLOBAL",1)') + " " + E('SetGlobalTimer("WWFakeBooTimer","GLOBAL",1)') + " " + eu("Minsc", 'SetGlobal("WWThisTrigger","LOCALS",1)', "SmallWait(20)", "StartDialogNoSet(Player1)"))]
+        + [(32000, E('SetGlobal("WWFakeBoo","GLOBAL",1)') + " " + E('SetGlobalTimer("WWFakeBooTimer","GLOBAL",1)') + " " + eu("Minsc", 'SetGlobal("WWThisTrigger","LOCALS",1)', "SmallWait(20)", "StartDialogNoSet(Player1)"))]
         + coroa,
     }
 
@@ -77,6 +78,13 @@ def local(cre, nome):
         if struct.unpack_from("<I", e, 8)[0] == 187 and nome.lower().encode() + b"\0" in e.lower():
             return struct.unpack_from("<i", e, 0x14)[0]
     return 0
+
+
+def tristeza(cre):
+    """efeitos das magias da missao que ainda estao nele"""
+    o, n = struct.unpack_from("<II", cre, 0x2C4)
+    ef = [cre[o + 264 * i:o + 264 * (i + 1)] for i in range(n)]
+    return [struct.unpack_from("<I", e, 8)[0] for e in ef if c.txt(e[0x8C:0x94]).lower() in ("wwnoboo", "wwfboo")]
 
 
 def pessoas(g, nome):
@@ -123,6 +131,10 @@ def julgar(destino, casos):
             continue
         for nome, s in (("meio", m), ("coroa", k), ("fim", f)):
             print(f"   {caso} {nome}: {resumo(s)}" + (f" | {resumo(s, 'Aerie')}" if caso == "confissao" else ""))
+        # sem o item que a magia da missao cria, o Minsc fala a despedida comum e nada aqui vale
+        if TEM[caso] not in m["Minsc"][2]:
+            js.append((None, f"{caso}: no meio falta o {TEM[caso]}, a missao nao comecou como no jogo"))
+            continue
         com_boo = bool(k["Minsc"]) and "MISC84" in k["Minsc"][2] and not k["Minsc"][2] & {"WWEBOO", "WWNBOO"}
         voltou = bool(f["Minsc"]) and f["Minsc"][0] and "MISC84" in f["Minsc"][2] and f["var"].get("wwboogone") == 2
         if caso == "premio":
@@ -132,6 +144,7 @@ def julgar(destino, casos):
             if caso == "busca":
                 js.append((m["Minsc"][0] and m["var"].get("wwboogone") == 1 and not local(m["Minsc"][3], "WWMinscLeavesForevar"), "busca: aceito de volta, a missao continua"))
             js.append((com_boo and espera(k, "Minsc", "AR0406"), f"{caso}: espera na Coroa de Cobre com o Boo"))
+        js.append((bool(f["Minsc"]) and not tristeza(f["Minsc"][3]), f"{caso}: com o Boo, a tristeza foi embora"))
         js.append((voltou, f"{caso}: chamado, volta a equipe com o Boo"))
         if caso == "confissao":
             js.append((None if not m["Aerie"] or not m["Aerie"][0] else espera(k, "Aerie", "AR0607"), "confissao: a Aerie espera no circo"))

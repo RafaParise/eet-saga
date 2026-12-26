@@ -20,3 +20,10 @@ def test_acao_partida_dentro_de_outra():  # a 1a versao do 1440 fez isto com a A
 
 def test_saida_de_outra_missao_nao_e_daqui():
     assert b.julgar({"aeriej": ["LeaveParty()\nEscapeArea()"], "korganj": ["GivePartyAllEquipment()\nEscapeArea()"]}) == []
+
+
+def test_protecao_antes_dos_outros_efeitos_reprova():  # visto em jogo em 26/12: o 206 em primeiro barra o item, a forca e o resto
+    certo = [(321, "wwnoboo"), (321, "wwfboo"), (122, "misc84"), (206, "wwboo")]
+    assert b.julgar_magia("wwboo", certo) == []
+    assert "barra" in b.julgar_magia("wwboo", certo[-1:] + certo[:-1])[0]
+    assert any("nao cria" in x for x in b.julgar_magia("wwboo", [(321, "wwnoboo"), (206, "wwboo")]))

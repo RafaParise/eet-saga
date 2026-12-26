@@ -1,0 +1,19 @@
+// foruns.tph - P175: defeitos contados nos foruns e confirmados neste jogo (26/12/2026). Confere: ferramentas/conferir_foruns.py JOGO sai 0
+
+// 1. Tres cenas de derrota do Siege of Dragonspear matam a equipe sem encerrar a cena. Com a camera da morte do Tweaks, que adia o fim de jogo, a tela ficava presa e so fechando o jogo.
+ACTION_FOR_EACH uv_cena IN bdboarb2 bd3000 bdcook BEGIN
+  COPY_EXISTING ~%uv_cena%.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      REPLACE_TEXTUALLY ~\(Kill(Player5)[%TAB%%WNL% ]*Kill(Player6)\)~ ~\1 EndCutSceneMode()~
+    END
+  BUT_ONLY
+END
+
+// 2. O bloco do BG2 que fecha a venda da licenca de magia (reputacao baixa) corria tambem no BG1 e em Dragonspear: quem fosse mau ali chegava a Athkatla sem poder comprar.
+COPY_EXISTING ~baldur.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~\(GlobalLT("BribedCowled","GLOBAL",2)\)~ ~\1 Global("ENDOFBG1","GLOBAL",2)~
+  END
+BUT_ONLY
+EXTEND_TOP ~baldur.bcs~ ~univo_eet/lib/foruns.baf~
+EXTEND_TOP ~bdbaldur.bcs~ ~univo_eet/lib/foruns.baf~

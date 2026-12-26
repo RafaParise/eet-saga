@@ -21,7 +21,8 @@ from pathlib import Path
 # lidos um a um em 26/12/2026: o texto velho aparece, e o conserto esta la com outra redacao ou nao cabe na saga
 LIDOS = {"renfeld": "a mesma condicao, em outra ordem, e o dissipar entrou", "baldur": "os blocos da Hexxat sao os novos do pacote; os da loja do Taerum sao nossos (tiram 1, so o item unico)",
          "baldur25": "idem, Hexxat", "bd5100aw": "a distancia de 20 esta la; IsValid e IfValid sao o mesmo gatilho", "kagain": "da o machado; outra troca entrou no meio",
-         "sharteel": "da a besta; outra troca entrou no meio", "bdimoenc": "na saga 46150 e o texto certo (bebe a pocao)", "ilgemeff": "Icewind Dale: solta o controle uns 3 s antes, sem travar"}
+         "sharteel": "da a besta; outra troca entrou no meio", "bdimoenc": "na saga 46150 e o texto certo (bebe a pocao)", "hexxat": "os tres blocos achados sao os que o pacote poe", "hexxa25": "idem",
+         "ilwngbuf": "o fim da cena foi para depois da espera, como o pacote manda", "ilgemeff": "Icewind Dale: solta o controle uns 3 s antes, sem travar"}
 TXT = r"(?:~([^~]*)~|\"([^\"]*)\")"
 
 
@@ -94,6 +95,8 @@ def verdito(baf, velho, novo):
             velhos += 1
     if velhos:
         return "VELHO"
+    if not limpo(re.sub(r"\\\d", "", novo)):
+        return "certo"  # o conserto so tirava um pedaco, e o pedaco nao esta la
     fixo = max(re.split(r"\\\d", re.sub(r"//[^\n]*", "", novo)), key=lambda s: len(limpo(s)))
     return "certo" if novos or (limpo(fixo) and limpo(fixo) in curto) or not limpo(novo) else "sumiu"
 
@@ -126,6 +129,7 @@ def main(argv=None):
     a.add_argument("--lado", nargs="*", default=["bg2ee", "bgee"], choices=("bg2ee", "bgee"))
     a.add_argument("--md", type=Path)
     a.add_argument("--baf", type=Path, help="guarda aqui os roteiros desmontados, para ler")
+    a.add_argument("--ler", type=Path, help="julga os roteiros ja desmontados daqui, sem chamar o WeiDU")
     a = a.parse_args(argv)
     base = a.jogo / "eefixpack/files/tph"
     ts = []
@@ -134,7 +138,7 @@ def main(argv=None):
         fontes = [raiz] + [p.read_text(encoding="utf-8", errors="replace") for n in dict.fromkeys(re.findall(r"INCLUDE\s+~eefixpack/files/tph/([\w/\-]+\.tph)~", raiz)) if (p := base / n).is_file()]
         ts += [(c, da_saga(b, lado), texto_da_saga(v, lado), texto_da_saga(n, lado)) for f in fontes for c, bs, v, n in trocas(f) for b in bs]
     ts = list(dict.fromkeys(ts))
-    bafs = desmontar(a.jogo, {b for _, b, _, _ in ts})
+    bafs = {p.stem: p.read_text(encoding="utf-8") for p in a.ler.glob("*.baf")} if a.ler else desmontar(a.jogo, {b for _, b, _, _ in ts})
     if a.baf:
         a.baf.mkdir(parents=True, exist_ok=True)
         for n, t in bafs.items():

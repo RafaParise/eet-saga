@@ -65,3 +65,8 @@ def test_espaco_variavel_e_linha_comentada():
   END""")
     assert [b for _, b, _, _ in r] == [["a", "c"]]
     assert f.verdito("IF\n  X()\nTHEN", r[0][2], r[0][3]) == "VELHO" and f.verdito("IF\n  Y()\nTHEN", r[0][2], r[0][3]) == "certo"
+
+
+def test_conserto_que_so_tira_um_pedaco():
+    assert f.verdito("Dialog(X)", r"Fim()[ %TAB%]*\(Dialog\)", r"\1") == "certo"
+    assert f.verdito("Fim() Dialog(X)", r"Fim()[ %TAB%]*\(Dialog\)", r"\1") == "VELHO"
