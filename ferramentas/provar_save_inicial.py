@@ -15,13 +15,13 @@ import os
 import re
 import shutil
 import struct
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import foto_jogo as f  # noqa: E402
+import prova_rapida as rapida  # noqa: E402
 
 GRAVA = "C:Eval('SaveGame(1)')"
 ABERTURA = "tecla:Escape espera:5 tecla:Escape espera:5 tecla:Escape espera:14"
@@ -83,7 +83,7 @@ def sozinhos(pasta):
 def abrir(jogo, destino, passos, perfil=None):
     """uma partida, quando houver vaga (vaga.sh: no maximo 3 no PC, com reserva)"""
     cmd = [sys.executable, f.__file__, str(jogo), str(destino), "--console", GRAVA, *(["--perfil", str(perfil)] if perfil else []), *passos.split()]
-    subprocess.run([str(Path(__file__).resolve().parent / "vaga.sh"), *cmd], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3700)
+    rapida.jogar([str(Path(__file__).resolve().parent / "vaga.sh"), *cmd], 3700)
 
 
 def campanha(jogo, destino, nome):

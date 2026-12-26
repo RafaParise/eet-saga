@@ -10,12 +10,12 @@ import concurrent.futures
 import re
 import shutil
 import struct
-import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import foto_jogo as f  # noqa: E402
+import prova_rapida as rapida  # noqa: E402
 
 # campanha: (altura na lista da LeUI em 1280x720, areas em que o jogo novo pode comecar)
 AREAS = {"bg1": r"BG2600", "sod": r"BD0120", "soa": r"AR0602", "tob": r"AR4000", "iwd1": r"ID0000", "iwd2": r"IW0000", "bp1": None, "bp2": None}
@@ -45,8 +45,7 @@ def areas(pasta):
 def uma(jogo, destino, nome):
     # processo a parte: o foto_jogo mexe em sinais, que so a linha principal pode
     shutil.rmtree(destino / nome, ignore_errors=True)
-    subprocess.run([sys.executable, str(Path(f.__file__)), str(jogo), str(destino / nome), "--sem-depuracao", *passos(CAMPANHAS[nome][0])],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=280)
+    rapida.jogar([sys.executable, str(Path(f.__file__)), str(jogo), str(destino / nome), "--sem-depuracao", *passos(CAMPANHAS[nome][0])], 280)
 
 
 def julgar(nome, vistas, log=""):

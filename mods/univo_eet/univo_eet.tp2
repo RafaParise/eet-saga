@@ -1091,3 +1091,11 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ammonk01.bcs~ AND FILE_EXISTS_IN_GAME ~ar1304.bcs~ @3
 
 INCLUDE ~univo_eet/lib/consertos_cenas_sem.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P174 (EE_Fixpack 270; univo-core): no Legado, salvaguarda de 0 a 4 virava 20. As fichas saem do salvaguarda_bhaal.py na montagem: o ULTIMO que mexe em ficha
+BEGIN @1504 DESIGNATED 1610 LABEL ~univo_eet-salvaguarda-legado~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/salvaguarda~ @3
+
+COPY ~univo_eet/salvaguarda~ ~override~

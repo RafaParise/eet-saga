@@ -11,13 +11,13 @@ import concurrent.futures
 import shutil
 import signal
 import struct
-import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import comparar_personagem as c  # noqa: E402
 import foto_jogo as f  # noqa: E402
+import prova_rapida as rapida  # noqa: E402
 import provar_equipe as q  # noqa: E402
 import provar_racas as p  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -85,8 +85,7 @@ def main(argv=None):
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
 
         def joga(i):
-            subprocess.run([sys.executable, str(Path(f.__file__)), str(a.copia), str(a.destino / CASOS[i][0]), "--sem-depuracao", f"--ini=UVPARTE={i}", *passos()],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=280)
+            rapida.jogar([sys.executable, str(Path(f.__file__)), str(a.copia), str(a.destino / CASOS[i][0]), "--sem-depuracao", f"--ini=UVPARTE={i}", *passos()], 280)
         try:
             alvo.write_text(lua(), encoding="utf-8")
             menu.write_bytes(r.gancho(original.decode("utf-8"), {"name 'CHARGEN'": "uvTick()", "name 'LEFT_SIDEBAR'": "uvTick()"}).encode("utf-8"))

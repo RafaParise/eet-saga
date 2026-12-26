@@ -10,7 +10,6 @@ import concurrent.futures
 import shutil
 import signal
 import struct
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -20,6 +19,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bam_foto  # noqa: E402
 import foto_jogo as f  # noqa: E402
+import prova_rapida as rapida  # noqa: E402
 import gerar_aparencias as g  # noqa: E402
 import provar_reforma as r  # noqa: E402
 
@@ -121,8 +121,7 @@ def main():
         shutil.rmtree(a.destino / nome, ignore_errors=True)
         with tempfile.TemporaryDirectory(prefix="uvle-", dir=Path.home() / ".cache") as t:
             shutil.copytree(a.base, Path(t) / "save" / a.base.name)
-            subprocess.run([sys.executable, f.__file__, str(a.copia), str(a.destino / nome), "--perfil", t, f"--ini=UVPARTE={list(CASOS).index(nome)}", *passos(nome)],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+            rapida.jogar([sys.executable, f.__file__, str(a.copia), str(a.destino / nome), "--perfil", t, f"--ini=UVPARTE={list(CASOS).index(nome)}", *passos(nome)], 300)
     try:
         for n, b in novos.items():
             (ov / n).write_bytes(b)

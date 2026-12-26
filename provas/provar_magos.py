@@ -6,18 +6,26 @@ O roteiro de cada area da cidade pergunta SpellCast([PC],0) e, se sim, cria o Ex
   mago    Edwin conjura Nublar: tem de vir (o controle)
   anel    o Anel de Controle do Ar (RING28, 2o poder): o item manda lancar SPWI405, magia de mago
   inata   o mesmo anel mandando lancar uma copia da magia marcada como inata, que e o conserto do autor do EE Fixpack
-Uso: python3 provar_magos.py COPIA DESTINO [--casos nada,mago,anel,inata] [--so-comparar]     ~1 min por caso
-Saida 0 = controles certos (a resposta sai escrita); 2 = controle falhou, nada se conclui.
+  golpe       o Arauto (SW2H07) com a Bola de Fogo dele saindo em todo golpe: chama? Tres figurantes ao lado se queimam, e isso prova que ela saiu
+  golpe-novo  o mesmo com o conserto do encapuzados.py: nao pode chamar
+  anel-novo   o anel com o conserto do encapuzados.py: nao pode chamar
+Uso: python3 provar_magos.py COPIA DESTINO [--casos nada,mago,anel,inata,golpe,golpe-novo,anel-novo] [--so-comparar]     ~1 min por caso
+Saida 0 = tudo como se espera; 2 = controle falhou, poder nao saiu ou resposta diferente da esperada.
 """
 import argparse
 import struct
 import sys
 from pathlib import Path
 
+import encapuzados
 import provar_cenas_presas as c
+import provar_dificuldade as d
+from provar_contrafeiticos import efeitos
 
 E = c.E
-CASOS = ("nada", "mago", "anel", "inata")
+CASOS = ("nada", "mago", "anel", "inata", "golpe", "golpe-novo", "anel-novo")
+ESPERA = {"anel": True, "inata": False, "golpe": True, "golpe-novo": False, "anel-novo": False}  # tem de chamar?
+PERTO = ("uvper1", "uvper2", "uvper3")
 MAGO = "edwin9"  # a saga nao tem edwin8: em 26/12 o controle correu sem mago nenhum
 
 
@@ -26,9 +34,13 @@ def fases(caso):
     faz = {
         "nada": [(3000, "uvLog('nada')")],
         "mago": [(3000, f"uvC:CreateCreature('{MAGO}') " + E('ActionOverride("Edwin",SetNumTimesTalkedTo(1))') + " " + E('ActionOverride("Edwin",JoinParty())')), (3000, E('ActionOverride("Edwin",SpellNoDec(Myself,WIZARD_BLUR))'))],
-        "anel": [(3000, E('ActionOverride(Player1,CreateItem("RING28",5,5,5))')), (2500, E('ActionOverride(Player1,EquipItem("RING28"))')), (3000, E('ActionOverride(Player1,UseItemAbility("RING28",Myself,SLOT_RING_LEFT,1))'))],
+        "anel": [(3000, E('ActionOverride(Player1,CreateItem("RING28",5,5,5))')), (2500, E('ActionOverride(Player1,XEquipItem("RING28",Myself,SLOT_RING_LEFT,1))')), (3000, E('ActionOverride(Player1,UseItemSlotAbility(Myself,SLOT_RING_LEFT,1))'))],
     }
-    faz["inata"] = faz["anel"]
+    faz["inata"] = faz["anel-novo"] = faz["anel"]
+    if caso.startswith("golpe"):
+        cria = " ".join(E(f'ActionOverride(Player1,CreateCreature("{n}",[-1.-1],0))') for n in ("uvalvo", *PERTO))
+        faz[caso] = [(2000, cria + " " + E('ActionOverride(Player1,CreateItem("SW2H07",0,0,0))')), (2500, E('ActionOverride(Player1,XEquipItem("SW2H07",Myself,SLOT_WEAPON0,1))')),
+                     (14000, E('ActionOverride(Player1,Attack("uvalvo"))'))]
     return ini + [(500, "uvLog('chegou')")] + faz[caso] + [(9000, "uvLog('fez')"), (500, "uvLog('foto')"), (3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
 
@@ -44,6 +56,38 @@ def inato(ler):
     return {"ring28.itm": anel[:i] + b"UVPROVA\0" + anel[i + 8:], "uvprova.spl": bytes(magia)}
 
 
+def consertado(ler, quem):
+    """{arquivo: bytes} do item `quem` como o encapuzados.py o deixa, com a copia da magia"""
+    pega = lambda n, t: ler(n, t) or b""  # noqa: E731
+    return encapuzados.montar([quem], pega, lambda n: False)
+
+
+def sempre(item):
+    """a mesma arma, com a magia saindo em todo golpe"""
+    b = bytearray(item)
+    for z, *_ in encapuzados.efeitos(item):
+        b[z + 18], b[z + 19] = 100, 0
+    return bytes(b)
+
+
+def arquivos(caso, copia):
+    """{arquivo: bytes} que o caso poe na copia, so durante a partida"""
+    ler = c.Leitor(copia).ler
+    if caso == "inata":
+        return inato(ler)
+    if caso == "anel-novo":
+        return consertado(ler, "ring28")
+    if not caso.startswith("golpe"):
+        return {}
+    molde, out = d.mm.alvo(d.mm.gm.Leitor(copia), "a"), {"sw2h07.itm": ler("sw2h07", "itm")} if caso == "golpe" else consertado(ler, "sw2h07")
+    out["sw2h07.itm"] = sempre(out["sw2h07.itm"])
+    for n in ("uvalvo", *PERTO):
+        b = bytearray(d.ficha(molde, n, 5))
+        struct.pack_into("<hh", b, 0x46, 20, 20)  # todo golpe acerta
+        out[n + ".cre"] = bytes(b)
+    return out
+
+
 def ler(pasta):
     """{o que importa} do save, ou None"""
     g = next((x / "BALDUR.gam" for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), None)
@@ -51,7 +95,15 @@ def ler(pasta):
         return None
     b = g.read_bytes()
     v = {k.lower(): n for k, n in c.provar_boo.variaveis(b).items()}
-    return {"relogio": v.get("spellsbad", 0), "anel invisivel": b"SPWI405" in b.upper() or b"UVPROVA\0" in b.upper(), "mago conjurou": b"SPWI201" in b.upper()}
+    # so na ficha da equipe: o nome da magia esta em todo save, e em 26/12 "o poder pegou" saiu ate no caso em que nada foi usado
+    po, pn = struct.unpack_from("<II", b, 0x20)
+    fontes = set()
+    for z in range(po, po + 0x160 * pn, 0x160):
+        q, n = struct.unpack_from("<II", b, z + 4)
+        fontes |= {e[10] for e in efeitos(b[q:q + n])}
+    gente = d.pr.por_nome(g.parent)
+    queimados = sum(struct.unpack_from("<H", gente[n], 0x24)[0] < d.NEUTRA for n in PERTO if n in gente)
+    return {"relogio": v.get("spellsbad", 0), "anel invisivel": queimados == len(PERTO) or bool(fontes & {"SPWI405", "UVPROVA"} or any(x.startswith("UVMENC") for x in fontes)), "mago conjurou": "SPWI201" in fontes}
 
 
 def julgar(m):
@@ -59,10 +111,20 @@ def julgar(m):
     if not m.get("nada") or not m.get("mago"):
         return [(None, "falta o save de um controle")]
     out = [(m["nada"]["relogio"] == 0, f"nada: relogio {m['nada']['relogio']}"), (m["mago"]["relogio"] > 0, f"mago: relogio {m['mago']['relogio']}{'' if m['mago'].get('mago conjurou', True) else ', e o Nublar NAO pegou: a prova falhou'}")]
-    for k in ("anel", "inata"):
+    for k, tem in ESPERA.items():
         if m.get(k):
-            out.append((None if not m[k]["anel invisivel"] else True, f"{k}: {'CHAMA' if m[k]['relogio'] else 'nao chama'} os Magos Encapuzados; o poder {'pegou' if m[k]['anel invisivel'] else 'NAO pegou'}"))
+            out.append((None if not m[k]["anel invisivel"] else bool(m[k]["relogio"]) == tem, f"{k}: {'CHAMA' if m[k]['relogio'] else 'nao chama'} os Magos Encapuzados; o poder {'pegou' if m[k]['anel invisivel'] else 'NAO pegou'}"))
     return out
+
+
+def forca(base, destino):
+    """a mesma partida com 400 de vida no heroi: a Bola de Fogo pega nele tambem"""
+    outra = destino / "_base-forte" / base.name
+    d.r.shutil.rmtree(outra, ignore_errors=True)
+    d.r.shutil.copytree(base, outra)
+    gam = d.v.gam_de(outra)
+    gam.write_bytes(d.mm.forte(gam.read_bytes()))
+    return outra
 
 
 def main(argv=None):
@@ -80,13 +142,13 @@ def main(argv=None):
             sys.exit(f"{MAGO}.cre nao existe neste jogo")
         base, over = c.provar_boo.base_bg2(a.destino / "_base-bg2/000000007-Prova"), copia / "override"
         for caso in a.casos.split(","):
-            por = inato(c.Leitor(copia).ler) if caso == "inata" else {}
+            por = arquivos(caso, copia)
             nomes = {x.name.lower(): x for x in over.iterdir()}
             guarda = {n: (nomes.get(n, over / n), nomes[n].read_bytes() if n in nomes else None) for n in por}
             try:
                 for n, b in por.items():
                     guarda[n][0].write_bytes(b)
-                print(f"{caso}:", *c.p.rodar(copia, a.destino, {caso: fases(caso)}, {caso: PASSOS}, base=base, juntos=1)[caso], sep="\n   ", flush=True)
+                print(f"{caso}:", *c.p.rodar(copia, a.destino, {caso: fases(caso)}, {caso: PASSOS}, base=forca(base, a.destino) if caso.startswith("golpe") else base, juntos=1)[caso], sep="\n   ", flush=True)
             finally:
                 for x, b in guarda.values():
                     x.write_bytes(b) if b is not None else x.unlink(missing_ok=True)

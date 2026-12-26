@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 105 |
 | Provado em cópia | 18 |
 | Em andamento | 39 |
-| Na fila | 18 |
+| Na fila | 26 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 45 |
 | Encerrado | 2 |
-| **Total** | **230** |
+| **Total** | **238** |
 
 ## ✅ Concluído (105)
 
@@ -190,7 +190,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
 | P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
 
-## 📋 Na fila (18)
+## 📋 Na fila (26)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -212,6 +212,14 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P228 | O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias | Na versão final: foto com os 8 retratos; clicar no retrato do convidado o seleciona, e dá para trocar item, vestir arma, ver a ficha e lançar magia dele; prova em jogo em 0. O que o motor não deixar fica escrito e dito a ele |
 | P229 | Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair | Na versão final: convidado com familiar próprio; dispensado, o familiar continua com ele, e está lá na volta, depois de viajar, salvar e carregar; saída 0, com foto |
 | P230 | Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe | Na versão final: clicar no familiar mostra o botão ligado ou desligado; ligado, ele segue em área nova, escada e viagem; desligado, fica onde está; a escolha sobrevive a salvar e carregar; vale para o familiar de cada um; saída 0, com foto |
+| P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
+| P232 | Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga | Na versão final: programa conta as anotações e as notas do jogador antes e depois de cada passagem (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2, ida e volta): 0 perdida sem motivo escrito; visto na tela do diário, com foto |
+| P233 | Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam | Na versão final: um livro por jogo na mochila ou na coleção (P52), com ícone próprio visto em foto, abre e mostra as anotações daquele jogo; não some em nenhuma passagem; saída 0 |
+| P234 | Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod | Na versão final: lista das casas possíveis em cada jogo (mods públicos e lugares do próprio jogo), com a escolha dita a ele; em cada uma a equipe entra, descansa de graça, guarda itens em baú que não perde nada e volta depois; o mod da casa do SoD achado com fonte, ou dito que não foi achado; foto de cada uma |
+| P235 | Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido | Na versão final: começo do SoD jogado com 6 na equipe, com foto: cada um em lugar que faz sentido (cama, quarto próprio ou de pé), sem mudar o que a história conta; ninguém preso ou perdido depois da cena; saída 0 |
+| P236 | Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono | Na versão final: vida máxima do dono medida com o familiar, depois de sair da equipe, depois de voltar, de viajar e de carregar: igual em todas; perdida só se o familiar morrer, pela regra do jogo; saída 0 |
+| P237 | Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum | Na versão final: docs com cada familiar dos livros e dos jogos originais (livro e página ou arquivo), o modelo que o motor tem para ele e os números da fonte, ou o motivo de ficar fora; originais intactos (programa em 0); cada um evocado em jogo, com foto |
+| P238 | Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores | Na versão final: a tela abre ao lançar, em qualquer personagem que lance; mostra foto, modelo, habilidades de agora e as futuras por nível, deixa dar nome e cor; evoca o escolhido com esse nome e cor, que sobrevivem a salvar, carregar e viajar; saída 0, com foto |
 
 ## 💬 Aguarda decisão (3)
 

@@ -13,7 +13,6 @@ import re
 import shutil
 import signal
 import struct
-import subprocess
 import sys
 from pathlib import Path
 
@@ -79,8 +78,7 @@ def criar(copia, destino, todos, quais):
 
     def joga(i):
         shutil.rmtree(destino / f"parte{i}", ignore_errors=True)
-        subprocess.run([sys.executable, f.__file__, str(copia), str(destino / f"parte{i}"), "--sem-depuracao", f"--ini=UVPARTE={i}", *passos(i, len(todos))],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=400)
+        rapida.jogar([sys.executable, f.__file__, str(copia), str(destino / f"parte{i}"), "--sem-depuracao", f"--ini=UVPARTE={i}", *passos(i, len(todos))], 400)
     try:
         alvo.write_text(lua(todos), encoding="utf-8")
         menu.write_bytes(r.gancho(original.decode("utf-8"), {"name 'CHARGEN'": "uvTick()", "name 'LEFT_SIDEBAR'": "uvTick()"}).encode("utf-8"))

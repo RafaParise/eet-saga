@@ -81,3 +81,39 @@ def test_prazo_estourado_nao_deixa_jogo_orfao(tmp_path):
     assert p.com_prazo([sys.executable, str(filho)], 1.5) is False
     assert not Path("/proc", (tmp_path / "neto").read_text()).exists()
     assert p.com_prazo([sys.executable, "-c", "pass"], 20) is True
+
+
+def test_nenhuma_prova_abre_o_jogo_com_o_prazo_que_deixa_orfao():
+    """quem chama o foto_jogo.py passa por prova_rapida.jogar; o timeout= do subprocess.run mata sem fechar o jogo"""
+    ruins = [a.name for a in sorted(Path(p.__file__).parent.glob("provar_*.py"))
+             for x in a.read_text(encoding="utf-8").split("subprocess.run(")[1:] if "f.__file__" in x[:300] and "timeout=" in x[:600]]
+    assert not ruins
+
+
+def test_jogar_devolve_a_saida_e_avisa_o_prazo():
+    assert p.jogar([sys.executable, "-c", "raise SystemExit(3)"], 20) == 3
+    with pytest.raises(p.subprocess.TimeoutExpired):
+        p.jogar(["sleep", "30"], .3)
+
+
+def test_segundo_sigterm_nao_corta_a_devolucao_do_menu(tmp_path):
+    menu = tmp_path / "ui.menu"
+    menu.write_text("com gancho")
+    cod = f"""import signal, sys, time
+sys.path.insert(0, {str(Path(p.__file__).parent)!r})
+import prova_rapida as p
+from pathlib import Path
+signal.signal(signal.SIGTERM, p.uma_saida)
+try:
+    print("pronto", flush=True)
+    time.sleep(20)
+finally:
+    print("limpando", flush=True)
+    time.sleep(.6)
+    p.troca(Path({str(menu)!r}), b"limpo")
+"""
+    q = p.subprocess.Popen([sys.executable, "-c", cod], stdout=p.subprocess.PIPE, text=True)
+    for fala in ("pronto", "limpando"):
+        assert q.stdout.readline().strip() == fala
+        q.terminate()
+    assert q.wait(20) == 143 and menu.read_text() == "limpo" and [x.name for x in tmp_path.iterdir()] == ["ui.menu"]

@@ -129,5 +129,6 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1580 | Icewind Dale II: o inimigo em alerta procura quem ele consegue perceber, e não mais o primeiro da equipe, invisível ou do outro lado do mapa |
 | 1590 | Três defeitos conhecidos dos mods: os monstros do primeiro andar da Torre de Vigia voltam a nascer, o Defensor Anão respeita a inteligência com habilidades desligadas, e o calendário do Icewind Dale II |
 | 1600 | Os templos do Icewind Dale I e II voltam a vender o que vendiam: Curar Ferimentos Moderados, Curar Doença, Restauração Maior e o desconto do Zack, com o texto certo na tela |
+| 1610 | Legado de Bhaal: o inimigo de salvaguarda muito boa volta a resistir, em vez de falhar sempre |
 | 1620 | O jogo não fica mais preso em duas cenas quando quem devia falar já morreu: o sacerdote de Amkethran e o mordomo da Fortaleza de'Arnise |
 | 1630 | Diário: uma missão que ganha tarefa nova volta para as missões em curso. E também: a conversa do comerciante da Sete Sóis, a página das magias de Xan e Quayle e a força no arremesso de três adagas |

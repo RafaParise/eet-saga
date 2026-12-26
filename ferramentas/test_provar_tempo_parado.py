@@ -1,3 +1,5 @@
+import struct
+
 import provar_tempo_parado as t
 
 BOM = "UVREF cedo {}\nUVREF agiu em 3\nUVREF fim\n"
@@ -26,8 +28,19 @@ def test_so_lanca_quem_deve_e_o_que_acontece_vem_com_o_tempo_parado():
         texto = "\n".join(fs)
         assert (t.PARA in texto) == lanca
         cedo = next(i for i, x in enumerate(fs) if "'cedo '" in x)
-        assert [x for x in fs[cedo + 1:] if "Kill" in x or "AdvanceTime" in x or t.PARA in x] == [t.pe.SOLTA + x for _, x in meio]
+        assert [x for x in fs[cedo + 1:] if "Kill" in x or "AdvanceTime" in x or "RestParty" in x or t.PARA in x] == [t.pe.SOLTA + x for _, x in meio]
 
 
-def test_a_ordem_vai_direta_sem_espera_no_meio():
-    assert "SmallWait" not in t.AGE and t.AGE.index("ClearActions") < t.AGE.index("SetGlobal")
+def test_a_ordem_nao_e_das_que_valem_com_o_tempo_parado():
+    assert "SetGlobal" not in t.AGE and "ReallyForce" not in t.AGE and f'ForceSpellRES("{t.ORDEM}",Myself)' in t.AGE
+
+
+def test_o_feitico_da_ordem_so_poe_a_variavel():
+    oh = 0x72
+    modelo = bytearray(oh + 40 + 48 * 3)
+    struct.pack_into("<IHI", modelo, 0x64, oh, 1, oh + 40)
+    b = t.feitico_da_ordem(bytes(modelo))
+    assert len(b) == oh + 40 + 48 and struct.unpack_from("<IHI", b, 0x64) == (oh, 1, oh + 40)
+    assert struct.unpack_from("<HH", b, oh + 0x1E) == (1, 0) and struct.unpack_from("<H", b, oh + 0x12)[0] == 0
+    ef = b[oh + 40:]
+    assert struct.unpack_from("<H", ef)[0] == 265 and ef[4:8] == b"\1\0\0\0" and ef[20:28].rstrip(b"\0") == b"UVAGIU"

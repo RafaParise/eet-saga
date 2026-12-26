@@ -11,7 +11,6 @@ import collections
 import concurrent.futures
 import shutil
 import struct
-import subprocess
 import sys
 from pathlib import Path
 
@@ -19,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import comparar_personagem as c  # noqa: E402
 import equipe_padrao as q  # noqa: E402
 import foto_jogo as f  # noqa: E402
+import prova_rapida as rapida  # noqa: E402
 
 LUGAR = {n: i for i, n in enumerate("OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER".split(), 1)}  # .chr: linha na lista; os seis vem no alto (P97)
 # nome do campo: (onde, tamanho) na ficha CRE V1.0
@@ -90,8 +90,7 @@ def uma(jogo, destino, nome):
     quem = c.txt((jogo / "characters" / f"{nome}.chr").read_bytes()[8:0x28])
     for _ in range(3):
         shutil.rmtree(destino / nome, ignore_errors=True)
-        subprocess.run([sys.executable, str(Path(f.__file__)), str(jogo), str(destino / nome), "--sem-depuracao", *passos(nome)],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=280)
+        rapida.jogar([sys.executable, str(Path(f.__file__)), str(jogo), str(destino / nome), "--sem-depuracao", *passos(nome)], 280)
         if nome_do_save(destino / nome) == quem:
             return
 

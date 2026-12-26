@@ -47,11 +47,11 @@ def comeco():
 
 def fases(_caso=None):
     m = ONDAS // 2
-    perto = [(3000, E("ActionOverride(Player1,JumpToPoint([700.2090]))") + " game:SelectAll() game:CenterOnGroupLeader()"), (6000, "uvVe('guardas')"), (300, "uvLog('guardas.')")] + [(1500, "uvSegue(true)")] * 5
-    return comeco() + perto + [(500, "uvLog('falou')")] + [(4500, BATE)] * m + [(2500, SALVA), (500, "uvLog('p0.')")] + [(4500, BATE)] * (ONDAS - m) + [(6000, SALVA), (500, "uvLog('p1.')"), (8000, "uvLog('fim')")]
+    perto = [(3000, E("ActionOverride(Player1,JumpToPoint([700.2090]))") + " game:SelectAll() game:CenterOnGroupLeader()"), (6000, "uvVe('guardas')"), (300, "uvLog('guardas.')")] + [(1500, "uvSegue(true)")] * 12  # seis falas e o encerrar; conversa aberta para o jogo
+    return comeco() + perto + [(3000, "uvLog('falou')")] + [(4500, BATE)] * m + [(2500, SALVA), (500, "uvLog('p0.')")] + [(4500, BATE)] * (ONDAS - m) + [(6000, SALVA), (500, "uvLog('p1.')"), (8000, "uvLog('fim')")]
 
 
-PASSOS = "log:UVREF.comecou foto:comecou log:UVREF.guardas[.] foto:guardas log:UVREF.falou log:UVREF.p0[.] foto:p0 saves:p0,0 log:UVREF.p1[.] foto:p1 saves:p1,0 log:UVREF.fim"
+PASSOS = "log:UVREF.comecou foto:comecou log:UVREF.guardas[.] foto:guardas log:UVREF.falou foto:falou log:UVREF.p0[.] foto:p0 saves:p0,0 log:UVREF.p1[.] foto:p1 saves:p1,0 log:UVREF.fim"
 
 
 def ler(pasta):

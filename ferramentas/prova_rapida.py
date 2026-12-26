@@ -80,19 +80,29 @@ def tranca(copia, avisa=print):
         yield
 
 
+def uma_saida(*_):
+    """o 1o SIGTERM encerra pelo finally; os outros nao o interrompem. Funcao vazia, e nao SIG_IGN, porque o SIG_IGN passaria para o jogo aberto depois"""
+    signal.signal(signal.SIGTERM, lambda *_: None)
+    sys.exit(143)
+
+
+def troca(arquivo, dados):
+    """o arquivo inteiro ou nada: morrer no meio deixa o de antes"""
+    novo = arquivo.with_name(arquivo.name + ".uvnovo")
+    novo.write_bytes(dados)
+    novo.replace(arquivo)
+
+
 def limpo(menu):
     """o ui.menu sem nenhum gancho de prova, mesmo posto duas vezes. Lista fechada: o mod tambem poe rotulos uvAlgo() no menu"""
     return re.sub(r"""\tlabel\n\t\{\n\t\tarea 0 0 1 1\n\t\ttext lua "uv(?:Entra\('\w+'\)|(?:Tick|Capitulo|Fala)\(\))"\n\t\ttext style "label"\n\t\}\n""", "", menu)
 
 
-def com_prazo(cmd, prazo):
-    """roda cmd; False se passou do prazo. Encerra com SIGTERM, para o finally do foto_jogo.py fechar o jogo; SIGKILL so se ele nao sair (o do subprocess.run deixava o jogo orfao)"""
-    q = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+def jogar(cmd, prazo, **saida):
+    """codigo de saida do cmd; passou do prazo = TimeoutExpired, como no subprocess.run. Encerra com SIGTERM, para o finally do foto_jogo.py fechar o jogo; SIGKILL so se ele nao sair (o do subprocess.run deixava o jogo orfao)"""
+    q = subprocess.Popen(cmd, **{"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL, **saida})
     try:
-        q.wait(prazo)
-        return True
-    except subprocess.TimeoutExpired:
-        return False
+        return q.wait(prazo)
     finally:
         if q.poll() is None:
             q.terminate()
@@ -101,6 +111,15 @@ def com_prazo(cmd, prazo):
             except subprocess.TimeoutExpired:
                 q.kill()
                 q.wait()
+
+
+def com_prazo(cmd, prazo):
+    """roda cmd; False se passou do prazo"""
+    try:
+        jogar(cmd, prazo)
+        return True
+    except subprocess.TimeoutExpired:
+        return False
 
 
 def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400):
@@ -117,7 +136,7 @@ def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, pra
     if alvo.exists() and time.time() - alvo.stat().st_mtime < 600:  # prova das antigas, sem tranca, ou processo que morreu agora ha pouco
         sys.exit(f"outra prova esta usando esta copia ({alvo}); NAO apagar o arquivo: esperar, ou conferir que nenhum provar_*.py esta vivo")
     original = limpo(menu.read_bytes().decode("utf-8")).encode("utf-8")
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # sem isto o `timeout` mata sem passar pelo finally e o gancho fica na copia
+    signal.signal(signal.SIGTERM, uma_saida)  # sem isto o `timeout` mata sem passar pelo finally e o gancho fica na copia
 
     texto = lua(casos, extra)
     com_gancho = r.gancho(original.decode("utf-8"), {**GANCHOS, **(ganchos or {})}).encode("utf-8")
@@ -147,7 +166,7 @@ def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, pra
         with concurrent.futures.ThreadPoolExecutor(juntos) as fila:
             return dict(zip(casos, ([a or "ERRO " + b for a, b in x] for x in fila.map(joga, casos))))
     finally:
-        menu.write_bytes(original)
+        troca(menu, original)
         alvo.unlink(missing_ok=True)
 
 

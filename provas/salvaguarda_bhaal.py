@@ -6,7 +6,7 @@ Conserto: a ficha guarda 5 e um efeito permanente (33 a 37) da a diferenca. Na d
 Fora: quem a dificuldade nao toca (bandeira 22), os recrutaveis (a salvaguarda deles muda com o nivel) e quem usa item que FIXA a salvaguarda (o Matador: 2).
 Uso: python3 salvaguarda_bhaal.py medir JOGO            quantas fichas ainda caem no defeito (saida 0 = nenhuma; 1 = ha)
      python3 salvaguarda_bhaal.py montar JOGO PASTA     escreve em PASTA as fichas consertadas, para um COPY do WeiDU
-Prova em jogo: provar_salvaguarda.py
+Prova em jogo: provar_salvaguarda.py. A bateria final da EET chama este arquivo com "medir" (portao salvaguarda): nao mudar o nome nem a acao sem avisar la.
 """
 import argparse
 import struct

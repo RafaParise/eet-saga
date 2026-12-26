@@ -12,7 +12,6 @@ import concurrent.futures
 import re
 import shutil
 import struct
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -56,7 +55,7 @@ def jogar(copia, destino, caso):
     shutil.rmtree(destino / caso, ignore_errors=True)
     with tempfile.TemporaryDirectory(prefix="uvimp-", dir=Path.home() / ".cache") as t:
         shutil.copytree(BASE, Path(t) / "save/000000007-Prova")
-        subprocess.run([sys.executable, f.__file__, str(copia), str(destino / caso), "--perfil", t, *CASOS[caso].split()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=400)
+        p.jogar([sys.executable, f.__file__, str(copia), str(destino / caso), "--perfil", t, *CASOS[caso].split()], 400)
 
 
 def olha(cre):

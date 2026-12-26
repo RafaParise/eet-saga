@@ -4,8 +4,8 @@
   python3 provar_tempo_parado.py ~/Jogos/_prova-X DESTINO [--casos so morre ...] [--so-comparar]
 
 Na multidao de 90 (26/12), nas duas partes que tinham Parar o Tempo a equipe nao andou nem com a ordem repetida por 150 s, e recarregando andava.
-Aqui se separa o que o jogador pode encontrar (o dono morre com o tempo parado; dois magos o lancam quase juntos) do que so a prova faz (o relogio
-salta 9000 s). Em todo caso alguem recebe um feitico que vence, para ver se ele sai da ficha.
+Aqui se separa o que o jogador pode encontrar (o dono morre com o tempo parado; dois magos o lancam quase juntos; a equipe descansa com feitico no ar)
+do que so a prova faz (o relogio salta 9000 s). Em todo caso alguem recebe um feitico que vence, para ver se ele sai da ficha.
 
 Saida 0 = em todo caso a equipe voltou a agir e nada vencido ficou; 1 = algum caso prendeu; 2 = sem prova: a partida nao acabou, ou um dos
 controles falhou (sem o feitico a equipe tem de agir logo; com ele, tem de ficar parada).
@@ -13,6 +13,7 @@ controles falhou (sem o feitico a equipe tem de agir logo; com ele, tem de ficar
 import argparse
 import random
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -25,21 +26,24 @@ from lojas_itens import Leitor  # noqa: E402
 
 E, GENTE, PARA = p.r.eval_, 3, "SPWI909"
 LANCA = lambda q, s: f"uvA('ActionOverride(\"{q}\",ReallyForceSpellRES(\"{s}\",Myself))')"  # noqa: E731
-SALTO = [(5000, E("AdvanceTime(9000)")), (5000, E("AdvanceTime(9000)"))]
+PULA = (5000, E("AdvanceTime(9000)"))
+DORME = (20000, E("ActionOverride(Player1,RestParty())"))
 MORRE = [(1000, E('ActionOverride("UVB000",Kill(Myself))'))]
 # caso: (o feitico e lancado?, o que acontece com o tempo parado)
 CASOS = {
     "sem": (False, []),
-    "sem-salto": (False, SALTO),
     "so": (True, []),
-    "salto": (True, SALTO),
     "morre": (True, MORRE),
     "dois": (True, [(1000, LANCA("UVB001", PARA))]),
-    "morre-salto": (True, MORRE + SALTO),
+    "um-salto": (False, [PULA]),
+    "dois-saltos": (False, [PULA, PULA]),
+    "dorme": (False, [DORME]),
+    "dorme-duas": (False, [DORME, DORME]),
 }
-# a ordem nao pode ter espera no meio: com SmallWait antes do SetGlobal ela sumiu 3 de 3 vezes, sem Parar o Tempo nenhum; direta, cumpriu 3 de 3 (sonda de 26/12, 12h51)
-# a ordem se cumpre no lugar: andar dependia do caminho livre, e a 1a rodada (26/12, 12h13) reprovou o controle sem feitico, com dois colegas a 30 pontos do destino
-AGE = '''uvA('ActionOverride("UVT1",ClearActions(Myself))') uvA('ActionOverride("UVT1",SetGlobal("UVAGIU","GLOBAL",1))')'''
+# SetGlobal e ReallyForceSpell estao no INSTANT.IDS: valem ate com o tempo parado, e a 3a rodada (26/12, 13h) deu "agiu" com a tela cinza. ForceSpell nao esta: so se cumpre
+# quando a pessoa age. Andar tambem serviria, mas depende do caminho livre (1a rodada).
+ORDEM = "UVAGIU"
+AGE = f"""uvA('ActionOverride("UVT1",ClearActions(Myself))') uvA('ActionOverride("UVT1",ForceSpellRES("{ORDEM}",Myself))')"""
 LUA = f"""
 uvVez = 0
 function uvPoe(nome, x) uvA('SetGlobal("' .. nome .. '","GLOBAL",' .. x .. ')') end
@@ -52,6 +56,20 @@ function uvAge()  -- true = ainda nao cumpriu: a fase volta para a vez dela, por
   return true
 end
 """
+
+
+def feitico_da_ordem(modelo):
+    """o SPWI102 (em si mesmo) sem demora e com um efeito so: a variavel UVAGIU vira 1 quando ele sai"""
+    oh, _, oe = struct.unpack_from("<IHI", modelo, 0x64)
+    b = bytearray(modelo[:oh + 40])
+    struct.pack_into("<HH", b, 0x6E, 0, 0)
+    struct.pack_into("<H", b, 0x68, 1)
+    struct.pack_into("<I", b, 0x6A, oh + 40)
+    b[oh + 0xC] = 5
+    struct.pack_into("<H", b, oh + 0x12, 0)
+    struct.pack_into("<HH", b, oh + 0x1E, 1, 0)
+    struct.pack_into("<H", b, oh + 0x26, 1)
+    return bytes(b) + struct.pack("<HBBiIBBIBB8sIIiII", 265, 1, 0, 1, 0, 1, 0, 0, 100, 0, ORDEM.encode(), 0, 0, 0, 0, 0)
 
 
 def fases(caso):
@@ -94,7 +112,12 @@ def main(argv=None):
             (partida / x.name).write_bytes(arquivos.get(x.name) or x.read_bytes())
         casos = {c: fases(c) for c in o.casos}
         passos = {c: "log:UVREF.cedo foto:parado " + "log:UVREF.fim " * 8 + "saves:fim,1 foto:fim" for c in o.casos}
-        p.rodar(o.copia, o.destino, casos, passos, base=partida, extra=LUA, juntos=1, prazo=600)
+        spl = o.copia / "override" / f"{ORDEM.lower()}.spl"
+        spl.write_bytes(feitico_da_ordem(Leitor(o.copia).ler("SPWI102", "spl")))
+        try:
+            p.rodar(o.copia, o.destino, casos, passos, base=partida, extra=LUA, juntos=1, prazo=600)
+        finally:
+            spl.unlink()
     saida = 0
     for c in o.casos:
         arq, d = o.destino / c / "jogo.log", o.destino / c / "fim"

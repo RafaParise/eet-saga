@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P231 a P238 registrados: controle dos convidados, diarios, casas, abertura do SoD e familiares
+- Fila da candidata com 1620 e 1610
 - P180: prova do Parar o Tempo em partida de 3 contra 3, 7 casos (sem resultado ainda; a ordem vai direta, sem SmallWait no meio)
 - 1550 (fim do Irenicus) e 1580 (perseguicao no Icewind Dale 2) no mod; fila da candidata com 1630, 1550 e 1580
 - P169: Irenicus no Inferno provado com controle: fim em 16 de 31 golpes como esta, 32 de 32 com o conserto (1550)
