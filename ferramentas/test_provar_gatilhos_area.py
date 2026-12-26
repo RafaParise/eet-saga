@@ -89,3 +89,8 @@ def test_quem_a_cena_de_outro_calou_volta_em_lote_e_nao_sozinho():
         return m
     g.rodadas(da, 9, joga)
     assert jogadas == [("lote0", list(range(9))), ("lote1", list(range(1, 9))), ("lote2", [4, 5, 6, 7, 8]), ("lote3", [7, 8]), ("lote4", [8]), ("so-ar5-1", [5]), ("so-ar7-1", [7])]
+
+
+def test_marca_de_quem_nao_e_do_lote_nao_conta(tmp_path):
+    """26/12: o roteiro leva a marca de todos os gatilhos dele, tambem dos que estao em outro lote ("12 de 9 dispararam"); contar os de fora faria o lote parecer lido e voltar para sempre"""
+    assert g.do_lote({1: True, 7: True, 9: False}, [{"n": 1}, {"n": 2}, {"n": 9}]) == {1: True, 9: False}

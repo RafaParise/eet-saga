@@ -1,0 +1,4 @@
+// sequenciador_mystra.tph - P180: o Paladino de Mystra ganha o Sequenciador Menor no 4o nivel (OHPMYS6), e usar o poder FECHAVA o jogo.
+// A janela de montar busca o titulo e a dica em mageBookStrings (bgee.lua), que so tem os cinco feiticos de mago; sem a linha, o refreshMageBook erra e o motor aborta.
+// Aqui o poder usa a linha do Sequenciador Menor de mago. Quedas de 26/12, 3h23 e 3h53. Confere: provar_sequenciadores.py COPIA DESTINO --equipe SAVE e provar_sequenciadores.py COPIA --linhas saem 0.
+APPEND ~bgee.lua~ ~mageBookStrings.OHPMYS6 = mageBookStrings.SPWI420~ UNLESS ~OHPMYS6~

@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P180: o Sequenciador Menor do Paladino de Mystra fechava o jogo
 - _prova-boo livre
 - P35: magias do Sequestro do Boo voltam a funcionar (1440, prova em jogo ainda incompleta); P175: relatos de fórum conferidos e componente 1460 escrito, por instalar
 - P180: prova dos seis feitiços que abrem a janela de montar, lançados pela equipe

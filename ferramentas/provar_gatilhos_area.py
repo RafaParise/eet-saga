@@ -145,6 +145,11 @@ def ler_marcas(pasta):
     return out
 
 
+def do_lote(marcas, lote):
+    """o roteiro leva a marca de todos os gatilhos dele, tambem dos que estao em outro lote: so os deste contam"""
+    return {x["n"]: marcas[x["n"]] for x in lote if x["n"] in marcas}
+
+
 def dividir(da, quantos):
     """lotes de ate `quantos`, sem separar a area a toa; o que acaba o jogo vai sozinho"""
     lotes, solto = [], [x for x in da if any(n in FIM_DE_JOGO for n, _ in x["faz"])]
@@ -208,7 +213,7 @@ def disparar(l, copia, destino, da, base, por_partida):
         finally:
             for arq, d in antes.items():
                 por(arq, d) if d is not None else arq.unlink(missing_ok=True)
-        m = ler_marcas(destino / nome)
+        m = do_lote(ler_marcas(destino / nome), lote)
         print(f"{nome}: {sum(m.values())} de {len(lote)} dispararam, {len(lote) - len(m)} sem leitura" + "".join(f"; {y[:120]}" for y in erros), flush=True)
         return m
 

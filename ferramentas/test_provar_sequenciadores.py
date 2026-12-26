@@ -47,3 +47,20 @@ def test_acha_quem_lanca_por_nome_e_por_numero():
     assert s.lanca_um_dos_seis(f'31{z}0 0 0 0 0"spwi908" "" AC', {31}) == "SPWI908"
     assert s.lanca_um_dos_seis(f'31{z}2304 0 0 0 0"" "" AC', {31}) is None
     assert s.lanca_um_dos_seis(f'30{z}2420 0 0 0 0"" "" AC', {31}) is None
+
+
+def test_feitico_sem_linha_na_tabela_da_janela_e_acusado(tmp_path):
+    """26/12: o Sequenciador Menor do Paladino de Mystra fechava o jogo"""
+    d = bytearray(0x72 + 48)
+    struct.pack_into("<I", d, 0x6A, 0x72)
+    struct.pack_into("<H", d, 0x72, 257)
+    lua = tmp_path / "bgee.lua"
+
+    class L:
+        over = {"bgee.lua": lua}
+        nomes = staticmethod(lambda ext: ["spwi420", "ohpmys6"])
+        ler = staticmethod(lambda n, ext: bytes(d))
+    lua.write_text("mageBookStrings = {\n\tSPWI420 = {tip = 1},\n}\n")
+    assert s.sem_linha(L)[1] == ["OHPMYS6"]
+    lua.write_text(lua.read_text() + "mageBookStrings.OHPMYS6 = mageBookStrings.SPWI420\n")
+    assert s.sem_linha(L)[1] == []

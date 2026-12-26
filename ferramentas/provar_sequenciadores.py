@@ -5,6 +5,7 @@ A multidao do provar_estresse_feiticos.py nao pode lanca-los: quem nao e da equi
 O motor diz quantas ficaram guardadas (characters[id].sequencerSpells e contingencySpells); o sequenciador e solto num inimigo e tem de sair da lista; a contingencia tem de continuar na lista depois de gravar e recarregar.
 Uso: python3 provar_sequenciadores.py COPIA DESTINO --equipe SAVE [--so-comparar]   (~3 min)
      python3 provar_sequenciadores.py COPIA --quem-mais    so le: criatura, roteiro ou conversa que mande alguem de FORA da equipe lancar um dos seis (saida 1 se houver)
+     python3 provar_sequenciadores.py COPIA --linhas    so le: feitico que abre a janela sem linha em mageBookStrings, que FECHA o jogo ao usar (o OHPMYS6 do Paladino de Mystra, ate 26/12)
 Saida 0 = os seis montados, soltos e guardados; 1 = algum falhou; 2 = a partida nao acabou.
 """
 import argparse
@@ -157,6 +158,20 @@ def quem_mais(copia):
     return out, lidas
 
 
+def sem_linha(l):
+    """feitico que abre a janela de montar (efeito 234 ou 257) e nao tem linha em mageBookStrings: usar fecha o jogo"""
+    abre = set()
+    for n in l.nomes("spl"):
+        d = l.ler(n, "spl")
+        if len(d) >= 0x72:
+            o = struct.unpack_from("<I", d, 0x6A)[0]
+            if any(struct.unpack_from("<H", d, k)[0] in (234, 257) for k in range(o, len(d) - 47, 48)):
+                abre.add(n.upper())
+    t = l.over["bgee.lua"].read_text(encoding="utf-8", errors="replace")
+    tabela = t[t.index("mageBookStrings"):]
+    return sorted(abre), sorted(n for n in abre if not re.search(rf"\b{re.escape(n)}\s*=\s*(?:{{|mageBookStrings)", tabela))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
@@ -165,8 +180,13 @@ def main(argv=None):
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--quem-mais", action="store_true")
+    ap.add_argument("--linhas", action="store_true")
     a = ap.parse_args(argv)
     a.copia = a.copia.resolve()
+    if a.linhas:
+        abre, falta = sem_linha(Leitor(a.copia))
+        print(f"{len(abre)} feiticos abrem a janela de montar; sem linha em mageBookStrings: {falta or 'nenhum'}")
+        return int(bool(falta)) if abre else 2
     if a.quem_mais:
         achou, lidas = quem_mais(a.copia)
         print(*(f"{o}: {s}" for o, s in achou), f"{len(achou)} lugar(es) fora da equipe; acoes de feitico lidas: {lidas}", sep="\n")

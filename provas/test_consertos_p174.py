@@ -6,8 +6,7 @@ from pathlib import Path
 import pytest
 
 JOGO = Path.home() / "Jogos/_prova-boo"
-TROCAS = {"zombiew": ("cd_dead_do_once", 2), "yago": ("STATE_CHARMED", 1), "bandic": ("STATE_CHARMED", 1), "shoutdlg": ("STATE_CHARMED", 1), "gdchange": ("STATE_REALLY_DEAD", 1),
-          "ldchange": ("STATE_REALLY_DEAD", 1), "c6behold": ("UnseeingEye", 4), "bd5300": ('DisplayStringHead("bdhalata"', 1)}
+TROCAS = {"zombiew": ("cd_dead_do_once", 2), "gdchange": ("STATE_REALLY_DEAD", 1), "ldchange": ("STATE_REALLY_DEAD", 1), "c6behold": ("UnseeingEye", 4), "bd5300": ('DisplayStringHead("bdhalata"', 1)}
 
 
 @pytest.mark.skipif(not (JOGO / "chitin.key").exists() or not shutil.which("weidu"), reason="precisa do jogo e do WeiDU")

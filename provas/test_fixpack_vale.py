@@ -70,3 +70,7 @@ def test_espaco_variavel_e_linha_comentada():
 def test_conserto_que_so_tira_um_pedaco():
     assert f.verdito("Dialog(X)", r"Fim()[ %TAB%]*\(Dialog\)", r"\1") == "certo"
     assert f.verdito("Fim() Dialog(X)", r"Fim()[ %TAB%]*\(Dialog\)", r"\1") == "VELHO"
+
+
+def test_roteiro_vazio_nao_e_conserto():
+    assert f.verdito(" // nada\n", "Fim()", "") == "vazio"

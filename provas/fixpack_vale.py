@@ -7,6 +7,7 @@ Para cada troca de texto que o pacote faz num roteiro (COPY_EXISTING de .bcs + R
   VELHO   o texto que o pacote troca continua la: o conserto falta ou foi desfeito
   sumiu   nem o velho nem o novo: outro mod reescreveu o bloco (ler)
   sem     o roteiro nao existe na saga
+  vazio   o roteiro existe e nao tem nenhuma linha
   lido    parece VELHO e nao e: o motivo esta em LIDOS
 Uso: python3 fixpack_vale.py JOGO [--lado bg2ee bgee] [--md ARQ] [--baf PASTA]      Saida 0 = nenhum VELHO; 1 = ha; 2 = nao mediu nada
 """
@@ -75,6 +76,8 @@ def limpo(t):
 def verdito(baf, velho, novo):
     """compara sem espacos nem maiusculas. O velho so conta se, naquele lugar, o texto nao for ja o novo"""
     baf = re.sub(r"//[^\n]*", "", baf)
+    if not baf.strip():
+        return "vazio"  # sem nada dentro, "o velho nao esta la" nao e conserto
     try:
         r = regex(re.sub(r"//[^\n]*", "", velho))
     except re.error:
@@ -126,7 +129,7 @@ def desmontar(jogo, nomes):
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("jogo", type=Path)
-    a.add_argument("--lado", nargs="*", default=["bg2ee", "bgee"], choices=("bg2ee", "bgee"))
+    a.add_argument("--lado", nargs="*", default=["bg2ee", "bgee"], choices=("bg2ee", "bgee", "iwdee"))
     a.add_argument("--md", type=Path)
     a.add_argument("--baf", type=Path, help="guarda aqui os roteiros desmontados, para ler")
     a.add_argument("--ler", type=Path, help="julga os roteiros ja desmontados daqui, sem chamar o WeiDU")
