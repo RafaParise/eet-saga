@@ -42,3 +42,9 @@ def test_loja_cheia_aponta_para_os_itens():
 
 def test_escolhe_repetindo_quando_falta():
     assert b.escolher({5: ["A1"], 14: ["B1"]}, [5, 14], 5) == ["A1", "B1", "A1", "B1", "A1"]
+
+
+def test_fecha_pelo_pronto_e_rola_dentro_da_lista():
+    assert "OnMainDoneButtonClick()" in b.EXTRA and "storeScreen:OnCloseBagButtonClick()" not in b.EXTRA
+    x, y = map(int, b.re.search(r"desce:(\d+),(\d+)", b.passos(["geral"])).groups())
+    assert 320 < x < 580 and 135 < y < 450  # a lista do compartimento, medida na foto de 1280x720

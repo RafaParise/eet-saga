@@ -21,7 +21,7 @@ from provar_reforma import eval_  # noqa: E402
 
 CORES = (149, 47, 122)  # verde, vermelho e azul da pintura do item: longe das cores de fábrica
 SAVE = "000000001-(Abdel)-Gravação-Rápida"  # a primeira gravação da partida; a segunda ganha "-2" (25/12: pedir a "-2" não carregava nada e não dava erro)
-ONDE = "local t = {} for k, v in pairs(characters[id].equipment) do if v.item and v.item.res and v.item.res ~= '' then t[#t + 1] = k .. '=' .. v.item.res end end uvLog('tem %s ' .. table.concat(t, ' '))"
+ONDE = "if e:GetActiveEngine() ~= inventoryScreen then uvLog('%s fora do inventario') return end local t = {} for k, v in pairs(characters[id].equipment) do if v.item and v.item.res and v.item.res ~= '' then t[#t + 1] = k .. '=' .. v.item.res end end uvLog('tem %s ' .. table.concat(t, ' '))"
 
 
 def faz(quem, x):
@@ -53,9 +53,9 @@ def fases_tinta(b, dupla):
     out = [(1200, "uvLog('comeca')")] + [(400, faz(i + 1, f'GiveItemCreate("{n}",Myself,1,0,0)')) for i in (0, 1) for n in dupla[i]]
 
     def ver(nome):
-        o = [(1500, "Infinity_ActivateInventory()")]
+        o = [(1500, "e:SelectEngine(inventoryScreen)")]  # Infinity_ActivateInventory() chamada do mapa não abre nada (25/12)
         for i in (0, 1):
-            o += [(1800, f"Infinity_OnPortraitLClick({i}) Infinity_UpdateLuaStats()"), (300, ONDE % f"{nome}{i}"), (3000, f"uvLog('{nome}{i}')")]
+            o += [(1200, f"Infinity_OnPortraitLClick({i}) Infinity_UpdateLuaStats()"), (300, ONDE % ((f"{nome}{i}",) * 2)), (2000, f"uvLog('{nome}{i}')")]
         return o + [(1500, "e:SelectEngine(worldScreen)")]
     out += ver("fabrica")
     for r in range(rodadas(b)):
@@ -80,11 +80,12 @@ def fases_janela():
     out = [(1200, "uvLog('comeca')")] + [(400, faz(1, f'GiveItemCreate("{n}",Myself,1,0,0)')) for n in ("BAG02", "BAG05", "BAG04")]
     out += [(2500, eval_("ActionOverride(Player1,GiveGoldForce(500))")), (300, "uvLog('ouro ' .. game:GetPartyGold())"), (3500, eval_('ActionOverride(Player1,StartStore("UVRUPERT",Player1))')), (22000, "uvLog('rupert')")]
     # o estado da janela a cada 0,7 s enquanto os cliques andam é o que diz em que linha e parte se clicou
-    out += [(3000, "uvLog('mundo ouro ' .. game:GetPartyGold()) Infinity_ActivateInventory()"), (3000, "uvLog('saiu')")]
+    out += [(3000, "uvLog('mundo ouro ' .. game:GetPartyGold()) e:SelectEngine(inventoryScreen)"), (3000, "uvLog('saiu')")]
     return out + [(500, "uvLog('fim')")]
 
 
-CLIQUES = ("log:UVREF.rupert$ espera:0.5 foto:rupert clique:444,674 espera:1 foto:lista desce:300,400 espera:0.4 foto:fim clique:334,570 espera:0.6 foto:bolsa clique:530,330 espera:0.4 clique:703,338 espera:0.4 clique:936,560 espera:0.6 foto:marcada "
+# a lista tem 4 linhas de 43 pontos a partir de y=163: cajado, pedras, saco e cinto (o escolhido, em 293); a 2a parte dele é o couro; 450 é o vazio abaixo delas
+CLIQUES = ("log:UVREF.rupert$ espera:0.5 foto:rupert clique:444,674 espera:1 foto:lista clique:300,450 espera:0.5 foto:vazio clique:330,293 espera:0.6 foto:bolsa clique:615,330 espera:0.4 clique:936,560 espera:0.6 foto:marcada "
            "clique:803,674 espera:0.8 foto:paga clique:640,674 espera:0.8 clique:640,674 log:UVREF.saiu$ espera:0.4 foto:saiu")
 
 

@@ -279,7 +279,7 @@ Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 
 | [PEDIDOS.md](PEDIDOS.md) | Os 198 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 80 componentes, um a um |
 
-Em números: 321 programas em Python e 798 testes automáticos.
+Em números: 321 programas em Python e 800 testes automáticos.
 
 ## Como o trabalho é conferido
 

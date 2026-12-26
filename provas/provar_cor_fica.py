@@ -31,11 +31,11 @@ PARADAS = ("pintada", "carregada", "morta", "viva", "repintada")
 
 
 def modo9(spl):
-    """a mesma magia, com todo efeito no modo 9: e o conserto proposto"""
+    """a mesma magia, com todo efeito no modo 9: e o conserto proposto (a EET ja o aplicou no gerador em 25/12; a copia de prova ainda tem as UVK no modo 1, que servem de controle)"""
     b = bytearray(spl)
     o = struct.unpack_from("<I", b, 0x6A)[0]
     for i in range(o, len(b), 48):
-        assert b[i + 12] == 1, "a magia de cor ja nao esta no modo 1"
+        assert b[i + 12] in (1, 9), f"modo {b[i + 12]} na magia de cor"
         b[i + 12] = 9
     return bytes(b)
 

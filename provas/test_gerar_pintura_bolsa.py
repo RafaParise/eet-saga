@@ -28,6 +28,11 @@ def test_quem_so_tem_bolsa_abre_a_janela_e_quem_nao_tem_nada_recebe_o_aviso():
     assert s[0] == "SACO\tDetalhe\tTecido" and s[1].startswith("nil\t") and "bolsa que se pinte" in s[1]
 
 
+def test_clicar_no_vazio_da_lista_pede_para_escolher():
+    s = lua("guarda(1, 'SACO') uvItAbre() uvItLinha = 0 print(uvItPeca(), uvItTexto())")
+    assert s == ["nil\tEscolha na lista o que pintar."]
+
+
 def test_paga_por_parte_sem_magia_nenhuma_e_a_cor_e_do_codigo():
     s = lua("""guarda(1, 'SACO') guarda(2, 'SACO') uvItAbre() uvItParte = 2 uvItClica(6) uvItPaga() print(entregue()) faz(uvFila[1].acoes) uvFila = {}
 uvItAbre() uvItOutra() print(uvItPeca().pintada, uvItPeca().cor[2], uvItPeca().cor[1]) uvItVolta() print(entregue()) faz(uvFila[1].acoes) uvFila = {} uvItAbre() print(uvItPeca().pintada, uvItPeca().cor[2])""")

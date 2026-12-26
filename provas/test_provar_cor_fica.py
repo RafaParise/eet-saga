@@ -43,12 +43,16 @@ def test_recarga_que_nao_aconteceu_nao_vale():
     assert c.julgar(d)[1]
 
 
-def test_conserto_muda_so_o_modo_dos_dois_efeitos():
-    velha = c.g.magia(6, 200)
-    nova = c.modo9(velha)
-    o = struct.unpack_from("<I", velha, 0x6A)[0]
-    assert [i for i in range(len(velha)) if velha[i] != nova[i]] == [o + 12, o + 60]
-    assert nova[o + 12] == nova[o + 60] == 9
+def test_modo9_serve_ao_gerador_antigo_e_ao_consertado():
+    o = 0x6A
+    nova = c.modo9(c.g.magia(6, 30))
+    velha = bytearray(nova)
+    ini = c.struct.unpack_from("<I", nova, o)[0]
+    modos = range(ini + 12, len(nova), 48)
+    assert len(modos) == 2 and all(nova[i] == 9 for i in modos)
+    for i in modos:
+        velha[i] = 1
+    assert c.modo9(bytes(velha)) == nova
 
 
 def test_doze_magias_com_nome_de_ate_oito_letras():

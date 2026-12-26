@@ -44,7 +44,7 @@ end
 function uvFecha()
   uvLog(string.format('bolsa %s abriu %s itens %s quadros %d maior %d gasto %d vezes %d', uvB.nome, tostring(uvB.abriu), tostring(uvB.itens), uvB.quadros, uvB.maior, uvB.gasto, uvB.vezes))
   uvB = {}
-  storeScreen:OnCloseBagButtonClick()
+  storeScreen:OnMainDoneButtonClick() -- o Pronto. OnCloseBagButtonClick e da bolsa aberta DENTRO de uma loja: chamado aqui derruba o jogo (25/12)
 end
 """
 LINHA = re.compile(r"bolsa (\w+)-(vazia|cheia)-(antes|depois) abriu (\d+|nil) itens (\d+|nil) quadros (\d+) maior (\d+) gasto (\d+) vezes (\d+)")
@@ -100,7 +100,7 @@ def fases(tipos):
 
 
 def passos(tipos):
-    return " ".join(f"log:UVREF.pediu.{nome} espera:1 desce:280,300 foto:{nome}" for nome, _, _ in casos(tipos)) + " log:UVREF.acabou"
+    return " ".join(f"log:UVREF.pediu.{nome} espera:1 desce:450,300 foto:{nome}" for nome, _, _ in casos(tipos)) + " log:UVREF.acabou"
 
 
 def ler(log):
