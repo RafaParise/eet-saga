@@ -36,6 +36,30 @@ def troca(acoes, consertos):
     return acoes, n
 
 
+def larga(quem):
+    return re.compile(rf'(?m)^[ \t]*ActionOverride\("{quem}",LeaveParty\(\)\)' if quem else r"(?m)^[ \t]*LeaveParty\(\)", re.I)
+
+
+def tira_roteiro(quem):
+    return f'ActionOverride("{quem}",ChangeAIScript("",DEFAULT))' if quem else 'ChangeAIScript("",DEFAULT)'
+
+
+def outro_de(c):
+    """quem o conserto manda por ActionOverride, ou None se e quem fala"""
+    m = re.match(r'ActionOverride\("(\w+)"', c["depois"])
+    return m and m[1]
+
+
+def cedo(acoes, consertos):
+    """o roteiro da equipe sai ANTES do LeaveParty(): fora dela, o DPLAYER2 abria a conversa de dispensa no meio da despedida (visto em jogo com o Minsc, 26/12/2026). So acrescenta."""
+    for c in consertos:
+        quem = outro_de(c)
+        m = larga(quem).search(acoes)
+        if m and not re.search("(?mi)^[ \t]*" + re.escape(tira_roteiro(quem)), acoes[:m.start()]):
+            acoes = acoes[:m.start()] + tira_roteiro(quem) + "\n" + acoes[m.start():]
+    return acoes
+
+
 def juntas(acoes):
     """[linha] com mais de uma acao: o motor so executa a primeira de cada linha de um .dlg (visto em jogo pelo parise-linux, 26/12/2026)"""
     return [x.strip() for x in re.sub(r"//[^\n]*", "", acoes).splitlines() if re.search(r"\)\s*[A-Za-z]\w*\(", re.sub(r'"[^"]*"', '""', x))]
@@ -88,6 +112,7 @@ def consertar(d, lista, fala_de):
                 a = d.acao(t)
                 if a and marca(a[1]) in x["marcas"]:
                     novo, n = troca(a[1], x["conserta"])
+                    novo = cedo(novo, x["conserta"])
                     if n == len(x["conserta"]) and not juntas(novo):
                         d.nova(t, novo)
                         achou += 1
@@ -101,7 +126,7 @@ def sem_volta(d, lista, fala_de):
     ruim = []
     for x in lista:
         acoes = [d.acao(t) for _e, ref, ts in d.estados() if limpo(fala_de(ref)) == limpo(x["texto"]) for t in ts]
-        if not any(a and all(limpo(c["depois"]) in limpo(a[1]) for c in x["conserta"]) and not juntas(a[1]) for a in acoes) or any(a and marca(a[1]) in x["marcas"] for a in acoes):
+        if not any(a and all(limpo(c["depois"]) in limpo(a[1]) for c in x["conserta"]) and not juntas(a[1]) and cedo(a[1], x["conserta"]) == a[1] for a in acoes) or any(a and marca(a[1]) in x["marcas"] for a in acoes):
             ruim.append(f"{x['fala']}: {x['texto'][:70]}")
     return ruim
 

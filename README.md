@@ -291,6 +291,9 @@ Ainda sem lugar nas seções acima.
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
+- Componente 1470: Consertos do EE Fixpack que a junção dos jogos perdeu: o sósia de Candlekeep, os observadores do esgoto e a fala de Halatathlaer
+- Componente 1480: Conversas do Icewind Dale com as respostas que faltavam: Baldemar, Edion, Tarnelm, Denaini, Valesti e outros
+- Componente 1490: O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara
 
 # Por dentro do projeto
 
@@ -305,9 +308,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 225 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 101 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 104 componentes, um a um |
 
-Em números: 405 programas em Python e 1160 testes automáticos.
+Em números: 406 programas em Python e 1167 testes automáticos.
 
 ## Como o trabalho é conferido
 

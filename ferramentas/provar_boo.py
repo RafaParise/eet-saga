@@ -6,7 +6,8 @@
   magoa      a terceira queixa (MINSCJ 366): sai sozinho, espera na Coroa com o Boo e volta
   ferido     quase morto (minsc.bcs e MINSCJ 374): foge, espera na Coroa com o Boo e volta, sem fugir outra vez
   confissao  o Boo era falso e o protagonista confessa, com a Aerie na equipe (MINSCJ 318): os dois saem; ele espera na Coroa, ela no circo
-Uso: python3 provar_boo.py COPIA DESTINO [--casos A,B] [--so-comparar]      5 partidas, ate 3 juntas. Num jogo SEM o 1440 tem de sair 1.
+  korgan     a mesma confissao com o Korgan no lugar da Aerie (MINSCJ 319 e KORGANJ 252): quem manda o Minsc embora e o outro
+Uso: python3 provar_boo.py COPIA DESTINO [--casos A,B] [--so-comparar]      6 partidas, ate 3 juntas. Num jogo SEM o 1440 tem de sair 1.
 Saida 0 = como tem de ser; 1 = diferente; 2 = falta prova.
 """
 import argparse
@@ -24,7 +25,7 @@ from provar_familiar import variaveis
 
 E = r.eval_
 MEIO, FIM_ = "meio", "fim"
-TEM = {"premio": "MISC84", "busca": "WWEBOO", "magoa": "WWEBOO", "ferido": "WWEBOO", "confissao": "WWNBOO"}
+TEM = {"premio": "MISC84", "busca": "WWEBOO", "magoa": "WWEBOO", "ferido": "WWEBOO", "confissao": "WWNBOO", "korgan": "WWNBOO"}
 RESPOSTAS = ["acho que você devia ir", "Espere aqui. Voltaremos", "Adoraríamos ter você", "tenho uma confissão a fazer", "Eu te enganei antes"]
 
 
@@ -55,6 +56,11 @@ def fases():
     def meio(ms=4000):
         return [(ms, grava), (500, "uvLog('meio')")]
     coroa = [(9000, "game:SelectAll() uvC:MoveToArea('AR0406')"), (4000, grava), (500, "uvLog('coroa')"), (11000, fala), (4000, grava), (500, "uvLog('fim')")]
+
+    def confessa(cre, quem):
+        return (comeca + [(3000, f"uvC:CreateCreature('{cre}') " + eu(quem, "SetNumTimesTalkedTo(1)", "JoinParty()"))] + perde
+                + [(4000, eu("Minsc", 'ReallyForceSpellRES("wwfboo",Myself)') + " " + E('SetGlobal("WWBooGone","GLOBAL",3)') + " " + E('SetGlobal("MinscWitch","GLOBAL",1)'))] + meio()
+                + [(45000, E('SetGlobalTimer("WWFakeBooTimer","GLOBAL",1)'))] + coroa)
     return {
         "premio": comeca + perde + [(9000, eu("Minsc", 'SetGlobal("WWBooVictory","LOCALS",9)') + " " + eu("Minsc", 'ReallyForceSpellRES("wwboo",Myself)') + " " + E('SetGlobal("WWBooGone","GLOBAL",2)') + " " + eu("Minsc", 'ChangeAIScript("wwbant",OVERRIDE)'))]
         + meio() + [(9000, larga), (4000, grava), (500, "uvLog('coroa')"), (8000, fala), (4000, grava), (500, "uvLog('fim')")],
@@ -62,10 +68,8 @@ def fases():
         + [(26000, "uvAcha = {'Vá esperar na Coroa de Cobre', 'Adoraríamos ter você'} " + larga)] + coroa,
         "magoa": comeca + perde + meio() + [(26000, E('SetGlobal("WWHelpFindBoo","GLOBAL",7)') + " " + fala)] + coroa,
         "ferido": comeca + perde + meio() + [(26000, eu("Minsc", "ApplyDamagePercent(Myself,97,CRUSHING)"))] + coroa,
-        "confissao": comeca + [(3000, "uvC:CreateCreature('aerie7') " + eu("Aerie", "SetNumTimesTalkedTo(1)", "JoinParty()"))] + perde
-        + [(4000, eu("Minsc", 'ReallyForceSpellRES("wwfboo",Myself)') + " " + E('SetGlobal("WWBooGone","GLOBAL",3)') + " " + E('SetGlobal("MinscWitch","GLOBAL",1)'))] + meio()
-        + [(32000, E('SetGlobalTimer("WWFakeBooTimer","GLOBAL",1)'))]
-        + coroa,
+        "confissao": confessa("aerie7", "Aerie"),
+        "korgan": confessa("korgan8", "Korgan"),
     }
 
 
@@ -166,13 +170,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("--casos", default="premio,busca,magoa,ferido,confissao")
+    ap.add_argument("--casos", default="premio,busca,magoa,ferido,confissao,korgan")
     ap.add_argument("--so-comparar", action="store_true")
-    ap.add_argument("--juntos", type=int, default=2)
+    ap.add_argument("--juntos", type=int, default=3)
     o = ap.parse_args(argv)
     casos = {k: x for k, x in fases().items() if k in o.casos.split(",")}
     if not o.so_comparar:
-        passos = "log:UVREF.meio saves:meio,0 log:UVREF.coroa log:UVREF.coroa foto:coroa saves:coroa,0 log:UVREF.fim foto:fim saves:fim,0"
+        passos = "log:UVREF.meio saves:meio,0 log:UVREF.coroa log:UVREF.coroa log:UVREF.coroa log:UVREF.coroa foto:coroa saves:coroa,0 log:UVREF.fim foto:fim saves:fim,0"
         acha = "uvAcha = {" + ", ".join(f"'{x}'" for x in RESPOSTAS) + "}"
         for nome, linhas in p.rodar(o.copia.resolve(), o.destino, casos, {k: passos for k in casos}, base=base_bg2(o.destino / "000000007-Base"),
                                     ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvDiz() .. uvFala()"}, juntos=o.juntos,

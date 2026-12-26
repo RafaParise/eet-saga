@@ -35,7 +35,9 @@ NIVEL, VIDA, ONDA = 20, 3000, 6500
 GUARDA = "uv180-antes"  # dentro da copia: os feiticos como eram
 QUADRO = 15             # quadros por segundo do relogio do jogo
 # a equipe nao pode morrer de vez, porque sem o protagonista o jogo nao grava: imune a morte direta, pedra, prisao, desintegrar, labirinto e palavra de matar. Os 190 da multidao nao tem nada disso.
-IMUNE = (13, 55, 134, 209, 211, 213, 238)
+# 216 e os seis atributos: quem chega a nivel ou atributo zero morre, tenha a vida que tiver. O dano para no 1 de vida pelo efeito 208 (em 26/12 o protagonista morreu com 3018 de vida e a partida acabou na onda 4)
+IMUNE = (13, 55, 134, 209, 211, 213, 238, 216, 10, 15, 19, 44, 49, 97)
+VIDA_MINIMA = 208
 FORA = {"SPCL342": "familiar: provar_familiar.py", "SPWI123": "familiar: provar_familiar.py", "SPWI722": "abre conversa com quem lanca: so a equipe", "IDWI517": "abre conversa com quem lanca: so a equipe",
         "SPWI424": "abre o mapa (efeito 239) e para o mundo", "SPPR415": "abre o mapa (efeito 239) e para o mundo"}  # as duas ultimas: aviso do nucleo, censo do P179
 # sequenciador (257) e contingencia (234) abrem a tela de magias de quem lanca; quem nao e da equipe nao tem ficha nela, e em 26/12 (03h23) o menu derrubou o jogo
@@ -122,9 +124,14 @@ def desarmar(copia):
 
 
 def imune(op):
-    """efeito 101 permanente, no formato da ficha"""
+    """efeito 101 permanente"""
+    return permanente(101, 0, op)
+
+
+def permanente(op, p1, p2):
+    """efeito permanente em si mesmo, no formato da ficha"""
     e = bytearray(264)
-    struct.pack_into("<IIIiII", e, 8, 101, 1, 0, 0, op, 9)
+    struct.pack_into("<IIIiII", e, 8, op, 1, 0, p1, p2, 9)
     struct.pack_into("<HH", e, 0x24, 100, 0)
     return bytes(e)
 
@@ -145,7 +152,7 @@ def montar(base, l, gente, sorte):
     g = v.gam_de(base).read_bytes()
     o, _ = struct.unpack_from("<II", g, 0x20)
     x0, y0 = struct.unpack_from("<HH", g, o + 0x20)
-    eu, escudo = can.equipe(base)[1], [imune(z) for z in IMUNE]
+    eu, escudo = can.equipe(base)[1], [*(imune(z) for z in IMUNE), permanente(VIDA_MINIMA, 1, 0)]
     reg = g[o:o + 352]
     novo = bytearray(v.montar(g, [(reg, conjurador(eu, None, None, escudo))] * 5))
     no, _ = struct.unpack_from("<II", novo, 0x20)

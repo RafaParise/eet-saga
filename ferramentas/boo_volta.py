@@ -38,6 +38,12 @@ def roteiro_antes(t):
     return True
 
 
+def fila_perdida(t, dono):
+    """quem fala e manda em si mesmo por ActionOverride perde o resto da fila; e nada roda depois que ele sai (visto em jogo, 26/12/2026: nem ele nem a Aerie largavam a equipe)"""
+    sai = re.search(r"(?m)^(?:EscapeAreaMove|MoveBetweenAreas)\(", t)
+    return f'ActionOverride("{dono}",' in t or bool(sai) and 'ActionOverride("Aerie",' in t[sai.start():]
+
+
 def julgar(falas):
     """falas = {dialogo: [acoes]}; devolve [defeito]"""
     ruim = []
@@ -57,6 +63,8 @@ def julgar(falas):
                 ruim.append("sai sem poder ser chamado de volta, " + resumo)
             if f'ActionOverride("{dono}",LeaveParty())' in t and "\nLeaveParty()" in t:
                 ruim.append("larga a equipe duas vezes e perde o resto da fila, " + resumo)
+            if re.search(r"Escape|MoveBetween", t) and fila_perdida(t, dono):
+                ruim.append("perde o resto da fila, " + resumo)
             if re.search(r"Escape|MoveBetween", t) and not roteiro_antes(t):
                 ruim.append("larga a equipe ainda com o roteiro que reabre a conversa, " + resumo)
     return ruim

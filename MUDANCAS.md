@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P35: Sequestro do Boo provado em jogo nos 6 casos (1440); roteiro sai antes do LeaveParty nas 49 despedidas (1450); 1470, 1480 e 1490 no tp2, na ordem e na bateria
+- P180: a equipe da prova não morre por dreno nem por dano
+- P166: o protagonista da prova de recrutas aguenta as brigas entre eles
 - P180: a multidão de feitiços em partes
 - P180: o Sequenciador Menor do Paladino de Mystra também nunca disparava (o par que solta era o do mago)
 - P35: Sequestro do Boo provado em jogo em 4 de 5 casos (1440); falta a confissão do Boo falso

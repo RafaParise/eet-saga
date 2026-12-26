@@ -99,3 +99,11 @@ def test_partida_que_passou_do_limite_do_motor_nao_vira_defeito():
     linha = "INFO: In order to find this temporal ID, we had to search {} entries...  We found a temporal ID: 584\n"
     assert e.passou_do_limite(linha.format(2) + linha.format(1691)) == 0
     assert e.passou_do_limite(linha.format(2000) * 3) == 3
+
+
+def test_a_equipe_nao_morre_por_dreno_nem_por_dano():
+    """26/12: o protagonista morreu com 3018 de vida e a partida acabou na onda 4"""
+    assert {216, 10, 15, 19, 44, 49, 97} <= set(e.IMUNE)
+    b = e.permanente(e.VIDA_MINIMA, 1, 0)
+    assert len(b) == 264 and struct.unpack_from("<IIIiII", b, 8) == (208, 1, 0, 1, 0, 9)
+    assert struct.unpack_from("<IIIiII", e.imune(216), 8) == (101, 1, 0, 0, 216, 9)

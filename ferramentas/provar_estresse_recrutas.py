@@ -15,6 +15,7 @@ import argparse
 import collections
 import random
 import re
+import shutil
 import struct
 import sys
 from pathlib import Path
@@ -28,6 +29,7 @@ import provar_passagem as pas  # noqa: E402
 import provar_recrutaveis_nivel as rn  # noqa: E402
 import provar_volta as v  # noqa: E402
 from lojas_itens import Leitor, res  # noqa: E402
+from provar_magias_novas import forte  # noqa: E402
 
 E = p.r.eval_
 # sem inimigo por perto: em 25/12 a AR5200 matou a Alora, o Tiax e o Quayle (equipamento de morto cai no chao) e a IW1000 tem 37 goblins
@@ -509,12 +511,15 @@ def main(argv=None):
     grupos = repartir(sorte, fichas)
     planos = {j: sortear(sorte, grupos[j]) for j in AREAS}  # sempre os seis: a semente vale igual com --jogos
     if not a.so_comparar:
+        base = a.destino / "base"  # o protagonista tem 12 de vida: morto numa briga de recrutas, a tela de fim de jogo prende a equipe e o save para (bg1, semente 167, 26/12)
+        shutil.copytree(a.base, base, dirs_exist_ok=True)
+        v.gam_de(base).write_bytes(forte(v.gam_de(a.base).read_bytes()))
         casos = {}
         for j in a.jogos:
             gente = {q: fichas[q] for q in grupos[j]}
             antes = passagem(gente, no_save, lugares(l, "bg2600", POR_PARTIDA), {q: roteiro_novo(l, q) for q in gente}) if j == "tob" else ()
             casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), gente, planos[j][:a.ate], no_save, pedra, {q: nomes_de(l.ler(fichas[q], "cre"), l.tlk) for q in grupos[j]}, a.calma, antes)
-        r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=a.base, ganchos={**GANCHOS, **p.CAPITULO}, juntos=a.juntos, extra=AJUDA, prazo=1100)
+        r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=base, ganchos={**GANCHOS, **p.CAPITULO}, juntos=a.juntos, extra=AJUDA, prazo=1100)
         for j, z in r.items():
             print(*(f"{j}: {x}" for x in z if x.startswith("ERRO")), sep="\n", end="\n" if any(x.startswith("ERRO") for x in z) else "")
     ruim = falta = 0

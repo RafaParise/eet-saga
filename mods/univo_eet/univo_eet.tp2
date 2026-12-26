@@ -978,3 +978,27 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bdboarb2.bcs~ AND FILE_EXISTS_IN_GAME ~bdbaldur.bcs~ @3
 
 INCLUDE ~univo_eet/lib/foruns.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P174: consertos do EE Fixpack que a juncao dos jogos perdeu (do univo-core). So o sosia de Candlekeep foi provado em partida; os zumbis de Wenric sao precaucao. Confere: fixpack_vale.py
+BEGIN @989 DESIGNATED 1470 LABEL ~univo_eet-fixpack-perdido~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~gdchange.bcs~ @3
+
+INCLUDE ~univo_eet/lib/consertos_p174.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P174: conversas do Icewind Dale (do univo-core). Vai pelo numero do estado: depois do iwd1_eet, do 1440 e do 1450. Antes de instalar num jogo novo: test_consertos_iwd.py com o JOGO apontado para ele
+BEGIN @990 DESIGNATED 1480 LABEL ~univo_eet-conversas-iwd~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~dbaldemr.dlg~ AND FILE_EXISTS_IN_GAME ~dplanar.dlg~ @3
+
+COMPILE ~univo_eet/lib/consertos_iwd_conversas.d~ USING ~univo_eet/lib/consertos_iwd_conversas.tra~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P180: usar o Sequenciador Menor do Paladino de Mystra fechava o jogo. Confere: ferramentas/provar_sequenciadores.py COPIA --linhas sai 0
+BEGIN @991 DESIGNATED 1490 LABEL ~univo_eet-sequenciador-mystra~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ohpmys6d.spl~ @3
+
+INCLUDE ~univo_eet/lib/sequenciador_mystra.tph~

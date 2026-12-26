@@ -40,3 +40,11 @@ def test_roteiro_sai_antes_de_largar_a_equipe():  # visto em jogo em 26/12: o DP
 def test_largar_a_equipe_duas_vezes_perde_a_fila():  # MINSCJ 366 (a terceira queixa): ficava parado, com as armas do grupo
     t = VOLTA.replace("\nLeaveParty()", '\nActionOverride("Minsc",LeaveParty())\nLeaveParty()')
     assert any("duas vezes" in x for x in b.julgar({"minscj": [t]}))
+
+
+def test_quem_fala_manda_em_si_mesmo():  # MINSCJ 318 (a confissao): nem ele nem a Aerie largavam a equipe
+    t = 'ActionOverride("Aerie",LeaveParty())\n' + VOLTA
+    aerie = 'ActionOverride("Aerie",ChangeAIScript("",DEFAULT))\n'
+    assert b.julgar({"minscj": [aerie + t]}) == []
+    assert any("resto da fila" in x for x in b.julgar({"minscj": [aerie + t.replace("\nLeaveParty()", '\nActionOverride("Minsc",LeaveParty())')]}))
+    assert any("resto da fila" in x for x in b.julgar({"minscj": [aerie + VOLTA + '\nActionOverride("Aerie",LeaveParty())']}))

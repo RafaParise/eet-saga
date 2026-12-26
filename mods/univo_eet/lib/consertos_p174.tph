@@ -1,0 +1,36 @@
+// consertos_p174.tph - consertos do EE Fixpack que a juncao dos jogos perdeu, e um que o proprio pacote nao acerta (P174; univo-core, 26/12/2026)
+// Tudo pelo CONTEUDO; rodar duas vezes da no mesmo (cada troca so entra se o conserto ainda nao esta no roteiro). Medida: fixpack_vale.py e test_consertos_p174.py
+DEFINE_ACTION_FUNCTION P174_TROCA
+  STR_VAR roteiro = "" velho = "" novo = "" pronto = ""
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%roteiro%.bcs~ BEGIN
+    COPY_EXISTING ~%roteiro%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        COUNT_REGEXP_INSTANCES ~%pronto%~ ja
+        COUNT_REGEXP_INSTANCES ~%velho%~ ha
+        PATCH_IF ja = 0 BEGIN
+          PATCH_IF ha = 0 BEGIN
+            PATCH_WARN ~P174: %roteiro%.bcs mudou de redacao, nada trocado~
+          END ELSE BEGIN
+            REPLACE_TEXTUALLY ~%velho%~ ~%novo%~
+          END
+        END
+      END
+    BUT_ONLY
+  END ELSE BEGIN
+    WARN ~P174: %roteiro%.bcs nao existe neste jogo~
+  END
+END
+
+// fazenda dos zumbis (BG0400): ha 20, e Wenric exige exatamente 20. PRECAUCAO: o pacote troca o Die(), e uma morte fora da conta travaria a missao; em partida a perda NAO ficou provada (1 em 150, talvez so o instante do save)
+LAF P174_TROCA STR_VAR roteiro = ~zombiew~ pronto = ~cd_dead_do_once~
+  velho = ~Die()\([^#]+RESPONSE #[0-9]+[^A-Za-z]+\)\(IncrementGlobal("[^"]+","[^"]+",1)\)~
+  novo = ~StateCheck(Myself,STATE_DEAD) Global("cd_dead_do_once","LOCALS",0) \1 SetInterrupt(FALSE) SetGlobal("cd_dead_do_once","LOCALS",1) \2 SetInterrupt(TRUE)~ END
+// DE FORA, provado em partida (provar_p174.py): enfeiticado nao puxa conversa nem com o roteiro velho (shoutdlg; yago e bandic sao o mesmo caso [Provavel])
+// sosia de Candlekeep nao se transforma com o golpe que ja o matou
+LAF P174_TROCA STR_VAR roteiro = ~gdchange~ pronto = ~STATE_REALLY_DEAD~ velho = ~\(AttackedBy(\[ANYONE\],DEFAULT)\)~ novo = ~\1 !StateCheck(Myself,STATE_REALLY_DEAD)~ END
+LAF P174_TROCA STR_VAR roteiro = ~ldchange~ pronto = ~STATE_REALLY_DEAD~ velho = ~\(AttackedBy(\[ANYONE\],DEFAULT)\)~ novo = ~\1 !StateCheck(Myself,STATE_REALLY_DEAD)~ END
+// beholders nos esgotos antes da hora: na AR0701, so com a missao do Olho Cego (o conserto do pacote nao esta no roteiro final da saga)
+LAF P174_TROCA STR_VAR roteiro = ~c6behold~ pronto = ~UnseeingEye~ velho = ~\(GlobalGT("Chapter","GLOBAL",17)\)~ novo = ~\1 OR(2) !Global("UnseeingEye","GLOBAL",2) !AreaCheck("AR0701")~ END
+// a fala de Halatathlaer ia para um nome que nao existe; o pacote procura a linha sem o numero da fala e nao acha
+LAF P174_TROCA STR_VAR roteiro = ~bd5300~ pronto = ~DisplayStringHead("bdhalata"~ velho = ~DisplayStringHead("bdhalat"~ novo = ~DisplayStringHead("bdhalata"~ END

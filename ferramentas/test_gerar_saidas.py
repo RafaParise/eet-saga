@@ -58,3 +58,13 @@ def test_duas_acoes_na_mesma_linha_reprovam():  # o motor so roda a primeira
     assert g.juntas('ActionOverride("Minsc",EscapeAreaMove("AR0406",1,2,S))') == []
     assert g.consertar(g.Dlg(dlg([(2, a)])), [item(a, depois=junto)], FALA)
     assert g.sem_volta(g.Dlg(dlg([(2, "LeaveParty()\n" + junto)])), [item(a, depois=junto)], FALA)
+
+
+def test_roteiro_sai_antes_de_largar_a_equipe():  # sem isto o DPLAYER2 abre a conversa de dispensa no meio da despedida
+    eu = [{"depois": 'SetGlobal("KickedOut","LOCALS",1)\nChangeAIScript("",DEFAULT)\nEscapeAreaMove("AR0406",1,2,S)'}]
+    t = 'SetGlobal("a","GLOBAL",1)\r\nLeaveParty()\r\n' + eu[0]["depois"]
+    n = g.cedo(t, eu)
+    assert n.index("ChangeAIScript") < n.index("LeaveParty") and g.cedo(n, eu) == n
+    outro = [{"depois": 'ActionOverride("Dynaheir",ChangeAIScript("",DEFAULT))'}]
+    n = g.cedo('ActionOverride("Dynaheir",LeaveParty())\nLeaveParty()', outro)
+    assert n.startswith('ActionOverride("Dynaheir",ChangeAIScript("",DEFAULT))\n') and "\nChangeAIScript" not in n
