@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Pedido novo: corpo, identidade e afinidade na criacao; plano so com leitura, esperando o Rafael
+- P239 e P240: prova em jogo dos bandos, um por ponto, tamanho da conta e magia lançada
+- P227/P228: 7o e 8o da equipe entram pela tela do jogo e ganham retrato com item, mochila e barra (1650, provado em copia); 1640 na candidata; reguas do 1610
 - P233: prova em jogo dos sete diarios, entrega, botão e anotação certa em cada um
 - P233: um diário de cada jogo para colecionar (livro de couro com o emblema, botão Abrir o diário)
 - P232: prova das quatro passagens da saga com o diário cheio (289 anotacoes)

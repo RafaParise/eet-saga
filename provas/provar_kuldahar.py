@@ -27,7 +27,7 @@ p, E = q.p, q.E
 OROGUES = [f"6001Black_Neo_Orog{i}" for i in (1, 2, 3, 4, 7, 8, 9, 10)]
 JEITOS = {"comum": (13, 4), "despedacado": (13, 8), "desintegrado": (13, 0x200), "pedra": (134, 0), "neutro": (13, 4), "aprisionado": (146, 1), "misto": (13, 4)}  # efeito e tipo de morte: 13 = matar, 134 = virar pedra, 146 = lancar outra magia na hora
 DEFEITO, C = ("aprisionado", "misto"), "-consertado"  # os que o jogo original nao fecha
-TROCA = ("nodd6001.bcs", "nod26001.bcs", "spwi910.spl")  # o que o conserto muda nesta luta
+TROCA = ("iw6001.bcs", "nodd6001.bcs", "nod26001.bcs", "spwi910.spl")  # o que o conserto muda nesta luta
 CASOS = [*JEITOS, "comum" + C, *(x + C for x in DEFEITO)]
 CONTAS = {"Orogs6001T10_Dead": 8, "SPRITE_IS_DEAD6001Harpy": 5, "SPRITE_IS_DEAD6001_BGrp1": 9, "6001_BGrp2_Dead": 10, "SPRITE_IS_DEAD6001_BGrp3": 6, "SPRITE_IS_DEAD6001_BGrp4": 12, "SPRITE_IS_DEADTreeChoppers": 35}
 ONDAS, INIMIGO = 14, 255
@@ -45,7 +45,8 @@ def golpe(jeito):
 BATE = E('ActionOverride(Player1,ApplySpellRES("uvgolpe",Myself))')
 BATE_NEUTRO = E('ActionOverride("uvneutro",ApplySpellRES("uvgolpe",Myself))')  # quem mata e um defensor neutro, copia do Iselore ao lado do heroi
 CHAMA_NEUTRO = E('ActionOverride(Player1,CreateCreature("uvneutro",[760.2140],0))')
-PRENDE = " ".join(E(f'ActionOverride(Player1,ApplySpellRES("uvpreso","{n}"))') for n in ("6001Black_Neo_Orog1", "6001_Battle_Group2_01"))  # so pega quem ja e INIMIGO: o escondido fica como esta
+# o tempo de cada passo conta DEPOIS dele: a prisao leva 2 s para pegar, e o golpe que vinha 0,7 s depois matava o alvo antes (26/12)
+PRENDE = " ".join(E(f'ActionOverride(Player1,ApplySpellRES("uvpreso","{n}"))') for n in ("6001Black_Neo_Orog4", "6001_Battle_Group2_01"))  # so pega quem ja e INIMIGO: o escondido fica como esta
 VIVE = {"uvvive.spl": provar_resistencias.magia([(208, 1, 0, 9, 0, 0)])}
 
 
@@ -67,7 +68,7 @@ def comeco():
 
 def fases(caso="comum"):
     bate = [(4500, BATE_NEUTRO if caso == "neutro" else BATE)]
-    bate = [(700, PRENDE), (3800, BATE)] if caso.startswith("misto") else bate
+    bate = [(2800, PRENDE), (1900, BATE)] if caso.startswith("misto") else bate
     m = ONDAS // 2
     perto = [(3000, E("ActionOverride(Player1,JumpToPoint([700.2090]))") + " game:SelectAll() game:CenterOnGroupLeader()"), (6000, "uvVe('guardas')"), (300, "uvLog('guardas.')")] + [(1500, "uvSegue(true)")] * 12  # seis falas e o encerrar; conversa aberta para o jogo
     perto += [(1500, CHAMA_NEUTRO)] if caso == "neutro" else []
@@ -83,7 +84,22 @@ def ler(pasta):
     if not g:
         return {}
     v = {k.replace(" ", "").upper(): n for k, n in provar_escolha.globais(g.read_bytes()).items()}
-    return {k: v.get(k.upper(), 0) for k in ("6001_Fight", *CONTAS)} | {"de pe": de_pe(provar_liia.areas((g.parent / next(x.name for x in g.parent.iterdir() if x.name.lower() == "baldur.sav")).read_bytes()).get("iw6001.are", b""))}
+    are = provar_liia.areas(next(x for x in g.parent.iterdir() if x.name.lower() == "baldur.sav").read_bytes()).get("iw6001.are", b"")
+    return {k: v.get(k.upper(), 0) for k in ("6001_Fight", *CONTAS)} | {"de pe": de_pe(are), "presos": presos(are)}
+
+
+def presos(are):
+    """quantos inimigos estao vivos e aprisionados (efeito 211) na area salva"""
+    if not are:
+        return 0
+    o, n, t = struct.unpack_from("<I", are, 0x54)[0], struct.unpack_from("<H", are, 0x58)[0], 0
+    for i in range(n):
+        a, k = struct.unpack_from("<II", are, o + 272 * i + 0x88)
+        c = are[a:a + k]
+        if c[:4] == b"CRE " and c[0x270] == INIMIGO and not struct.unpack_from("<I", c, 0x20)[0] & 0xFC0:
+            e, m = struct.unpack_from("<II", c, 0x2C4)
+            t += any(struct.unpack_from("<I", c, e + 264 * j + 8)[0] == 211 for j in range(m))
+    return t
 
 
 def de_pe(are):
@@ -99,12 +115,16 @@ def de_pe(are):
     return vivos
 
 
-def julgar(u):
+def julgar(u, caso="comum"):
     """(certo? ou None, linhas); u = ler() no fim"""
     if not u:
         return None, ["falta o save do fim"]
     if u["6001_Fight"] != 2 and u["de pe"] != 0:
         return None, [f"{u['de pe']} inimigos ainda de pe: o golpe nao pegou todos"]
+    if caso.startswith("misto") and u["presos"] != 2:
+        return None, [f"{u['presos']} presos em vez de 2: a partida nao mostra o que devia"]
+    if any(u[k] > n for k, n in CONTAS.items()):
+        return False, [f"{k} {u[k]}: contou mais do que os {n} que existem" for k, n in CONTAS.items() if u[k] > n]
     return u["6001_Fight"] == 2, [f"6001_Fight {u['6001_Fight']}", *([f"{k} {u[k]} de {n}" for k, n in CONTAS.items() if u[k] < n] or ["todos os grupos completos"])]
 
 
@@ -142,7 +162,7 @@ def main(argv=None):
                 f.unlink(missing_ok=True)
     r = []
     for c in casos:
-        certo, linhas = julgar(ler(o.destino / c / "p1"))
+        certo, linhas = julgar(ler(o.destino / c / "p1"), c)
         r.append(certo if certo is None else certo == (c not in DEFEITO))
         print(f"{'SEM PROVA' if certo is None else 'fecha' if certo else 'NAO FECHA'} {c}: {'como devia' if r[-1] else 'conferir'}", *linhas, sep="\n   ")
     return 2 if None in r else int(not all(r))

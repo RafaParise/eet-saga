@@ -62,6 +62,8 @@ def copia(spl, velho, novo, nivel):
     oh, nh, fo, g, gn = struct.unpack_from("<IHIHH", b, 0x64)
     cab = bytearray(b[:0x72])
     struct.pack_into("<H", cab, 0x1C, INATA)
+    if not struct.unpack_from("<I", cab, 8)[0]:  # nome 0 e a primeira linha do texto do jogo ("<NO TEXT>"); sem nome e -1
+        struct.pack_into("<i", cab, 8, -1)
 
     def bloco(j, n):
         es = []

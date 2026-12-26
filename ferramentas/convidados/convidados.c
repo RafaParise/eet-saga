@@ -1,12 +1,18 @@
 /* convidados.c - P228/P231: ficha, inventario e magias do 7o e do 8o da equipe (convidados na lista de familiares do motor).
  *
- * O motor so tem 6 vagas de retrato (CInfGame+0x6618) e as telas so abrem quem esta numa delas. Aqui o convidado ocupa UMA vaga so
- * enquanto uma das quatro telas esta aberta; a troca se desfaz ao sair dela e, sempre, antes de salvar.
+ * O motor so tem 6 vagas de retrato (CInfGame+0x6618) e as telas so abrem quem esta numa delas. Aqui o convidado ocupa uma vaga so
+ * enquanto uma das quatro telas esta aberta; a troca se desfaz ao sair dela e, sempre, antes de salvar. Dois ao mesmo tempo so
+ * enquanto um entrega item ao outro.
  * Entra por LD_PRELOAD. So age no executavel cujo BuildID e o de baixo (os enderecos sao dele) e so depois de conferir os bytes que troca;
  * em qualquer outro caso nao faz nada, e o jogo roda como sem ela. Compilar e testar: ferramentas/convidados.py
  *
  * Lua: uvConvidados() -> { {id=, retrato=, dica=, vida=, vidaMax=, sel=}, ... };  uvConvSeleciona(id, junta);  uvConvTela(id): a proxima
- * tela das quatro abre nele;  uvConvEstado() -> vaga trocada ou -1, e as seis vagas;  uvConvAcao(id) -> numero da acao em curso. */
+ * tela das quatro abre nele;  uvConvEstado() -> vaga trocada ou -1, e as seis vagas;  uvConvAcao(id) -> numero da acao em curso.
+ * uvConvVaga(id) -> a vaga (0 a 5) em que ele esta agora, para as funcoes de retrato do jogo (clique, item largado, magia no retrato), ou -1;
+ * uvConvDevolve(): logo depois delas; no mundo devolve tudo, numa das quatro telas fica so quem ela mostra. Quem usa: mods/univo_eet/lib/convidados.menu.
+ * P227: uvConvLugar() -> 7 ou 8, o lugar livre para um convidado, ou 0 (ja ha dois, ou ninguem espera na tela "quem sai?");
+ * uvConvAceita() -> tira dessa espera quem ia entrar numa equipe cheia e devolve o nome dele nos roteiros (o Lua faz o resto), ou nil.
+ * E, sem o Lua: para as condicoes InParty, IsValidForPartyDialogue e InPartyAllowDead, convidado conta como da equipe. */
 #define _GNU_SOURCE
 #include <elf.h>
 #include <link.h>
@@ -42,13 +48,20 @@ static uintptr_t base;
 #define barra F(void, 0x2e1480, char *)
 #define dica F(void *, 0x466f10, char **, char *) /* devolve CString por ponteiro oculto */
 #define fimstr F(void, 0x5c89c0, char **)
+#define ATIVA (CHITIN ? EM(char *, CHITIN + 0x208) : 0) /* a tela aberta */
+#define MUNDO EM(char *, CHITIN + 0x1160)
 #define SELECT 0x58f0f0
 #define SAVE 0x311820
+#define COND 0x161ca0 /* CGameAIBase::EvaluateStatusTrigger; a negacao (!InParty) e feita por quem a chama */
 
 /* CInfGame */
 #define JOGO (CHITIN ? EM(char *, CHITIN + 0x10e0) : 0)
 #define VAGA(j, i) EM(int, (j) + 0x6618 + 4 * (i))
 #define QUANTOS(j) EM(short, (j) + 0x6630)
+/* quem entrou com a equipe cheia espera aqui a tela "quem sai?" (CGameSprite::JoinParty > AddCharacterToOverflow) */
+#define ESPERA(j) ((j) + 0x6670)
+#define ESPERA_N(j) EM(int, (j) + 0x6680)
+#define ESPERA_CONTA(j) EM(short, (j) + 0x6690)
 struct no { struct no *prox, *ant; intptr_t dado; };
 #define MARCADOS(j) EM(struct no *, (j) + 0x66c0)
 #define FAMILIARES(j) EM(struct no *, (j) + 0x6730)
@@ -57,59 +70,75 @@ struct no { struct no *prox, *ant; intptr_t dado; };
 #define RETRATO(s) ((s) + 0x558 + 0x34)
 #define VIDA(s) EM(short, (s) + 0x558 + 0x24)
 #define VIDAMAX(s) EM(short, (s) + 0x558 + 0x26)
+#define NOME(s) EM(char *, (s) + 0x30) /* o nome dele nos roteiros: o CString do tipo vivo (na copia da CRE vem vazio) */
 #define ACAO(s) EM(short, (s) + 0x3f8)
 #define SELECIONADO(tela) EM(int, (tela) + 0x48)
 
 /* CGameSprite::ProcessAI escreve "membro da equipe" nestas tres copias da alianca de quem estiver numa vaga; devolver a vaga devolve as tres */
 static const int ALIANCAS[3] = {0x38, 0x4b40, 0x4b58};
-static unsigned char alianca[3];
-static int vaga = -1, antigo = -1, dentro = -1, quantos, pedido = -1;
+static struct { int dentro, antigo; unsigned char alianca[3]; } emp[2]; /* emprestimos: quem entrou e quem estava (-1 = a vaga era livre) */
+static int nemp, pedido = -1;
 
 static char *sprite(int id) {
     char *s = 0;
     return id != -1 && !getshare(id, &s, 0) ? s : 0;
 }
 
-/* o sprite do convidado, ou 0: esta na lista de familiares, tem classe de personagem e retrato (o gato do mago nao tem) */
+/* o sprite do convidado, ou 0: esta na lista de familiares, tem retrato (o gato do mago nao tem) e nao tem classe de bicho.
+ * Quem acabou de entrar pela tela "quem sai?" passa um tempo com a classe viva em 0 (visto em partida, 26/12): 0 tambem vale */
 static char *convidado(int id) {
     char *j = JOGO;
     if (!j) return 0;
     for (struct no *n = FAMILIARES(j); n; n = n->prox)
         if ((int)n->dado == id) {
             char *s = sprite(id);
-            return s && CLASSE(s) >= 1 && CLASSE(s) <= 21 && RETRATO(s)[0] ? s : 0;
+            return s && CLASSE(s) <= 21 && RETRATO(s)[0] ? s : 0;
         }
     return 0;
 }
 
-static void devolve(void) {
+static int vaga_de(int id) {
     char *j = JOGO;
-    if (vaga < 0) return;
-    if (j) {
-        if (VAGA(j, vaga) != dentro) fprintf(stderr, "UVCONV vaga %d mudou de dono durante a troca: %d\n", vaga, VAGA(j, vaga));
-        VAGA(j, vaga) = antigo;
-        QUANTOS(j) = quantos;
-        char *s = sprite(dentro);
-        for (int i = 0; s && i < 3; i++) EM(unsigned char, s + ALIANCAS[i]) = alianca[i];
-    }
-    vaga = antigo = dentro = -1;
+    for (int i = 0; j && i < 6 && i < QUANTOS(j); i++)
+        if (VAGA(j, i) == id) return i;
+    return -1;
 }
 
-static int poe(int id) {
+/* desfaz o emprestimo k. A vaga e procurada agora: arrastar um retrato troca a ordem da equipe no meio. tela: a aberta, se o dono dela muda de numero */
+static void solta(int k, char *tela) {
+    char *j = JOGO, *s = sprite(emp[k].dentro);
+    int v = vaga_de(emp[k].dentro);
+    if (j && v < 0) fprintf(stderr, "UVCONV vaga: %d saiu delas durante a troca\n", emp[k].dentro);
+    else if (j && emp[k].antigo != -1) VAGA(j, v) = emp[k].antigo;
+    else if (j) { /* a vaga era livre: fecha o buraco */
+        if (tela && SELECIONADO(tela) > v) SELECIONADO(tela)--;
+        for (; v < 5; v++) VAGA(j, v) = VAGA(j, v + 1);
+        VAGA(j, 5) = -1;
+        QUANTOS(j)--;
+    }
+    for (int i = 0; s && i < 3; i++) EM(unsigned char, s + ALIANCAS[i]) = emp[k].alianca[i];
+    if (!k) emp[0] = emp[1];
+    nemp--;
+}
+
+static void devolve(void) {
+    while (nemp) solta(nemp - 1, 0);
+}
+
+/* v: a vaga, ou -1 para escolher; evita: a de quem esta na tela, que nao sai dela no meio de uma entrega de item. Devolve a vaga ou -1 */
+static int poe(int id, int v, int evita) {
     char *j = JOGO;
-    devolve();
-    if (!j || !convidado(id)) return -1;
-    for (int i = 0; i < 6; i++)
-        if (VAGA(j, i) == id) return i; /* ja e da equipe */
-    quantos = QUANTOS(j);
-    if (quantos < 1 || quantos > 6) return -1;
-    vaga = quantos < 6 ? quantos : 5;
-    antigo = VAGA(j, vaga);
-    dentro = id;
-    for (int i = 0; i < 3; i++) alianca[i] = EM(unsigned char, sprite(id) + ALIANCAS[i]);
-    VAGA(j, vaga) = id;
-    QUANTOS(j) = vaga + 1;
-    return vaga;
+    if (vaga_de(id) >= 0) return vaga_de(id);
+    if (!j || !convidado(id) || nemp > 1 || QUANTOS(j) < 1 || QUANTOS(j) > 6) return -1;
+    if (QUANTOS(j) < 6) v = QUANTOS(j)++, VAGA(j, v) = -1;
+    else if (v < 0)
+        for (v = 5; v == evita || (nemp && VAGA(j, v) == emp[0].dentro);) v--;
+    emp[nemp].dentro = id;
+    emp[nemp].antigo = VAGA(j, v);
+    for (int i = 0; i < 3; i++) emp[nemp].alianca[i] = EM(unsigned char, sprite(id) + ALIANCAS[i]);
+    nemp++;
+    VAGA(j, v) = id;
+    return v;
 }
 
 static int id_de(lua_State *L) {
@@ -161,9 +190,50 @@ static int l_tela(lua_State *L) {
     return 1;
 }
 
+static uintptr_t das_quatro(char *tela);
+static int l_vaga(lua_State *L) {
+    char *t = ATIVA;
+    int v = -1;
+    if (t && das_quatro(t)) v = poe(id_de(L), -1, SELECIONADO(t));
+    else if (t && t == MUNDO) v = poe(id_de(L), -1, -1);
+    pushnum(L, v);
+    return 1;
+}
+
+static int l_devolve(lua_State *L) {
+    (void)L;
+    char *t = ATIVA;
+    if (t && das_quatro(t)) { /* fica so quem a tela mostra; o resto sai com ela */
+        for (int k = nemp; k--;)
+            if (vaga_de(emp[k].dentro) != SELECIONADO(t)) solta(k, t);
+    } else devolve();
+    return 0;
+}
+
+static int l_lugar(lua_State *L) {
+    char *j = JOGO;
+    int n = 0;
+    if (j)
+        for (struct no *p = FAMILIARES(j); p; p = p->prox) n += convidado((int)p->dado) != 0;
+    pushnum(L, j && ESPERA_N(j) > 0 && n < 2 ? 7 + n : 0);
+    return 1;
+}
+
+static int l_aceita(lua_State *L) {
+    char *j = JOGO, *s, nome[33] = "", *n;
+    if (!j || ESPERA_N(j) < 1) return 0;
+    if (!(s = sprite((int)*EM(intptr_t *, ESPERA(j) + 8)))) return 0;
+    if ((n = NOME(s))) strncpy(nome, n, 32);
+    if (!nome[0]) return 0; /* sem nome nenhum roteiro o alcanca: fica a escolha do jogo */
+    F(void, 0x5c2430, char *, int, int)(ESPERA(j), 0, 1);
+    ESPERA_CONTA(j)--;
+    pushstr(L, nome);
+    return 1;
+}
+
 static int l_estado(lua_State *L) {
     char *j = JOGO;
-    pushnum(L, vaga);
+    pushnum(L, nemp ? vaga_de(emp[nemp - 1].dentro) : -1);
     for (int i = 0; i < 6; i++) pushnum(L, j ? VAGA(j, i) : -1);
     pushnum(L, j ? QUANTOS(j) : 0);
     return 8;
@@ -189,7 +259,7 @@ static int l_acao(lua_State *L) {
 
 static void registra(void) {
     static const struct { const char *nome; int (*f)(lua_State *); } T[] = {
-        {"uvConvidados", l_lista}, {"uvConvSeleciona", l_seleciona}, {"uvConvTela", l_tela}, {"uvConvEstado", l_estado}, {"uvConvAcao", l_acao}, {"uvConvDiag", l_diag}};
+        {"uvConvidados", l_lista}, {"uvConvSeleciona", l_seleciona}, {"uvConvTela", l_tela}, {"uvConvEstado", l_estado}, {"uvConvAcao", l_acao}, {"uvConvVaga", l_vaga}, {"uvConvLugar", l_lugar}, {"uvConvAceita", l_aceita}, {"uvConvDevolve", l_devolve}, {"uvConvDiag", l_diag}};
     lua_State *L = LUA;
     if (!L) return;
     getglobal(L, "uvConvEstado"); /* a interface recarregada comeca sem elas */
@@ -216,8 +286,9 @@ static void select_novo(char *chitin, char *tela) {
     if (!clique) devolve();
     else if (j) {
         struct no *m = MARCADOS(j);
-        if (pedido == -1 && vaga < 0 && m && !m->prox && convidado((int)m->dado)) pedido = (int)m->dado; /* so ele marcado: a tela abre nele */
-        v = pedido != -1 ? poe(pedido) : -1; /* de uma das quatro para outra: fica quem a pessoa escolheu */
+        if (pedido == -1 && !nemp && m && !m->prox && convidado((int)m->dado)) pedido = (int)m->dado; /* so ele marcado: a tela abre nele */
+        if (pedido != -1) devolve(), v = poe(pedido, -1, -1);
+        /* de uma das quatro para outra: fica quem a pessoa escolheu */
         if (v >= 0) SELECIONADO(tela) = v;
     }
     pedido = -1;
@@ -227,10 +298,26 @@ static void select_novo(char *chitin, char *tela) {
 
 static long (*save_velho)(void *, long, long, long, long);
 static long save_novo(void *j, long a, long b, long c, long d) {
-    int id = dentro, tinha = vaga >= 0;
+    int n = nemp, id[2], v[2];
+    for (int i = 0; i < n; i++) id[i] = emp[i].dentro, v[i] = vaga_de(id[i]);
     devolve();
     long r = save_velho(j, a, b, c, d);
-    if (tinha) poe(id);
+    for (int i = 0; i < n; i++) poe(id[i], v[i], -1);
+    return r;
+}
+
+/* o motor disse que nao: a mesma pergunta com cada convidado numa vaga, so enquanto ela dura */
+static int (*cond_velha)(void *, const unsigned short *);
+static int cond_nova(void *quem, const unsigned short *c) {
+    int r = cond_velha(quem, c);
+    char *j = JOGO;
+    if (r || !j || (*c != 0x4043 && *c != 0x40a8 && *c != 0x40d3)) return r;
+    for (struct no *p = FAMILIARES(j); p && !r; p = p->prox) {
+        int id = (int)p->dado, n = nemp;
+        if (vaga_de(id) >= 0 || poe(id, -1, -1) < 0) continue;
+        r = cond_velha(quem, c);
+        if (nemp > n) solta(nemp - 1, 0);
+    }
     return r;
 }
 
@@ -271,6 +358,8 @@ __attribute__((constructor)) static void entra(void) {
     int certo = 0;
     dl_iterate_phdr(acha, &certo);
     if (!certo) return;
+    static const unsigned char C[16] = {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x4c, 0x8d, 0x75, 0x88}; /* ate lea r14,[rbp-0x78] */
+    if (memcmp((void *)(base + COND), C, 16)) return;
     if (memcmp((void *)(base + SELECT), S, 13) || memcmp((void *)(base + SAVE), G, 13)) return;
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;
@@ -279,7 +368,9 @@ __attribute__((constructor)) static void entra(void) {
     t[10] = 0x49, t[11] = 0xbf; /* movabs r15 */
     memcpy(t + 12, &r15, 8);
     salto(t + 20, (void *)(base + SAVE + 17));
+    memcpy(t + 64, C, 16);
+    salto(t + 80, (void *)(base + COND + 16));
     mprotect(t, 4096, PROT_READ | PROT_EXEC);
-    save_velho = (void *)t;
-    if (troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
+    save_velho = (void *)t, cond_velha = (void *)(t + 64);
+    if (troca(base + COND, (void *)cond_nova) && troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
 }

@@ -1,0 +1,12 @@
+	button
+	{
+		enabled "uvConvPode() > 0"
+		area 480 10 201 44
+		bam GUIOSTUM
+		text lua "'Levar como ' .. uvConvPode() .. 'º'"
+		text style "button"
+		action
+		"
+			uvConvConvida()
+		"
+	}

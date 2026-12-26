@@ -1,0 +1,165 @@
+
+`
+-- P228: retratos do 7o e do 8o da equipe. As funcoes uvConv* vem da biblioteca convidados.so; sem ela a lista fica vazia e nada aparece nem recebe clique
+uvConvL = {}
+function uvConvLe()
+	uvConvL = uvConvidados and uvConvidados() or {}
+	table.sort(uvConvL, function(a, b) return a.retrato < b.retrato end) -- a lista do motor muda de ordem; o lugar de cada um na tela, nao
+	return #uvConvL > 0
+end
+function uvConvVida(n)
+	local x = uvConvL[n]
+	if not x or x.vidaMax <= 0 then return 0 end
+	local p = x.vida / x.vidaMax
+	if p >= 1 then return 1 elseif p >= 0.5 then return 2 elseif p >= 0.25 then return 3 end
+	return 4
+end
+-- f: a funcao de retrato do proprio jogo; ele ocupa uma vaga so enquanto ela roda (no mundo) ou ate a tela fechar (mochila, ficha, magias)
+function uvConvFaz(n, f)
+	local x = uvConvL[n]
+	local v = x and uvConvVaga(x.id) or -1
+	if v < 0 then return 0 end
+	local r = f(v)
+	uvConvDevolve()
+	return r or 0
+end
+-- o brilho de quem pode subir de nivel, como o dos seis; so na tela do mundo
+function uvConvSobe(n)
+	if not uvConvL[n] or draggedPortrait or worldScreen ~= e:GetActiveEngine() then return false end
+	local r = uvConvFaz(n, Infinity_CanLevelUp)
+	return r == true or r == 1
+end
+function uvConvSobeClica(n)
+	if not clickToLevelUp then uvConvFaz(n, Infinity_OnPortraitLClick) return end
+	uvConvTela(uvConvL[n].id)
+	worldScreen:OnLeftPanelButtonClick(4)
+end
+-- P227: na tela "quem sai?" (equipe cheia), levar quem chegou como convidado, sem ninguem sair
+function uvConvPode()
+	return uvConvLugar and uvConvLugar() or 0
+end
+function uvConvConvida()
+	local nome = uvConvAceita and uvConvAceita()
+	if not nome then return end
+	local k = C or CLUAConsole:new() -- C so existe com a depuracao ligada
+	for _, a in ipairs({'MakeGlobalOverride()', 'ChangeEnemyAlly(Myself,FAMILIAR)', 'AddFamiliar()'}) do
+		k:Eval('ActionOverride("' .. nome .. '",' .. a .. ')')
+	end
+	if worldScreen:IsPickPartyDoneButtonClickable() then worldScreen:OnPickPartyDoneButtonClick() end
+end
+-- item largado: o motor so o entrega a elemento do tipo portrait; ha um, coberto pela figura que se ve e se clica. A figura precisa do mesmo actionDrag: sem ele o clique nela engole o item
+function uvConvAbre(n)
+	local x = uvConvL[n]
+	if not x then return end
+	if worldScreen == e:GetActiveEngine() then
+		uvConvTela(x.id)
+		worldScreen:OnLeftPanelButtonClick(3)
+	else
+		uvConvFaz(n, Infinity_OnPortraitLClick)
+	end
+end
+`
+menu
+{
+	name 'UV_CONVIDADOS'
+	align center bottom
+	ignoreEsc
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1365 287 1 1
+	}
+	label
+	{
+		enabled "uvConvLe() and uvConvL[1] ~= nil"
+		area 1219 3 65 70
+		bam UVCONVQ
+		frame lua "uvConvL[1] and uvConvL[1].sel and 1 or 0"
+	}
+	button
+	{
+		enabled "uvConvL[1] ~= nil"
+		area 1222 6 59 59
+		portrait 0
+		clickable lua "false"
+		actionDrag "uvConvFaz(1, Infinity_SwapWithPortrait)"
+	}
+	button
+	{
+		enabled "uvConvL[1] ~= nil"
+		area 1222 6 59 59
+		bitmap lua "uvConvL[1] and uvConvL[1].retrato or ''"
+		scaleToClip
+		action "uvConvFaz(1, Infinity_OnPortraitLClick)"
+		actionAlt "uvConvAbre(1)"
+		actionDbl "uvConvFaz(1, Infinity_OnPortraitDblClick)"
+		actionDrag "uvConvFaz(1, Infinity_SwapWithPortrait)"
+		tooltip lua "uvConvL[1] and uvConvL[1].dica or ''"
+		clickable lua "sidebarsGreyed ~= 1"
+	}
+	button
+	{
+		enabled "uvConvSobe(1)"
+		area 1222 6 59 59
+		sequence 0
+		action "uvConvSobeClica(1)"
+		actionAlt "uvConvAbre(1)"
+		tooltip lua "uvConvL[1] and uvConvL[1].dica or ''"
+		pulse 1
+	}
+	label
+	{
+		enabled "uvConvL[1] ~= nil"
+		area 1223 66 57 5
+		bam UI2VIDA
+		frame lua "uvConvVida(1)"
+	}
+	label
+	{
+		enabled "uvConvL[2] ~= nil"
+		area 1285 3 65 70
+		bam UVCONVQ
+		frame lua "uvConvL[2] and uvConvL[2].sel and 1 or 0"
+	}
+	button
+	{
+		enabled "uvConvL[2] ~= nil"
+		area 1288 6 59 59
+		portrait 0
+		clickable lua "false"
+		actionDrag "uvConvFaz(2, Infinity_SwapWithPortrait)"
+	}
+	button
+	{
+		enabled "uvConvL[2] ~= nil"
+		area 1288 6 59 59
+		bitmap lua "uvConvL[2] and uvConvL[2].retrato or ''"
+		scaleToClip
+		action "uvConvFaz(2, Infinity_OnPortraitLClick)"
+		actionAlt "uvConvAbre(2)"
+		actionDbl "uvConvFaz(2, Infinity_OnPortraitDblClick)"
+		actionDrag "uvConvFaz(2, Infinity_SwapWithPortrait)"
+		tooltip lua "uvConvL[2] and uvConvL[2].dica or ''"
+		clickable lua "sidebarsGreyed ~= 1"
+	}
+	button
+	{
+		enabled "uvConvSobe(2)"
+		area 1288 6 59 59
+		sequence 0
+		action "uvConvSobeClica(2)"
+		actionAlt "uvConvAbre(2)"
+		tooltip lua "uvConvL[2] and uvConvL[2].dica or ''"
+		pulse 1
+	}
+	label
+	{
+		enabled "uvConvL[2] ~= nil"
+		area 1289 66 57 5
+		bam UI2VIDA
+		frame lua "uvConvVida(2)"
+	}
+}

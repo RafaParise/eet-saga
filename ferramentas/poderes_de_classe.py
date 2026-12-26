@@ -172,8 +172,8 @@ class Jogo:
 
 
 def criatura(d):
-    """so o que luta: vida, CA, acerto, ataques, testes, resistencias, niveis e atributos"""
-    return ("criatura", *struct.unpack_from("<HH", d, 0x24), *struct.unpack_from("<hh", d, 0x46), struct.unpack_from("<b", d, 0x52)[0], *d[0x53:0x64], *d[0x234:0x237], *d[0x238:0x23F])
+    """so o que luta: vida, CA, acerto, ataques, testes, resistencias, niveis e atributos. Teste menor que 5 conta como 5, dos dois lados: o 1610 sobe todos a 5 (Legado de Bhaal)"""
+    return ("criatura", *struct.unpack_from("<HH", d, 0x24), *struct.unpack_from("<hh", d, 0x46), struct.unpack_from("<b", d, 0x52)[0], d[0x53], *(max(5, x) for x in d[0x54:0x59]), *d[0x59:0x64], *d[0x234:0x237], *d[0x238:0x23F])
 
 
 def virou(d):

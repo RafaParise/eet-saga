@@ -1093,6 +1093,22 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ammonk01.bcs~ AND FILE_EXISTS_IN_GAME ~ar
 INCLUDE ~univo_eet/lib/consertos_cenas_sem.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P228: retratos do 7o e do 8o da equipe (convidados). Le e muda so o ui.menu. A biblioteca entra pelo crash_eet.py jogar. Prova: ferramentas/provar_retratos_convidado.py
+BEGIN @1506 DESIGNATED 1650 LABEL ~univo_eet-retratos-convidados~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_CONTAINS_EVALUATED (~ui.menu~ ~UI2BAIXO~) @3
+
+INCLUDE ~univo_eet/lib/convidados.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P178 (univo-core): efeito que um item solta sozinho contava como magia lancada em Athkatla. Os arquivos saem do encapuzados.py na montagem, depois do 1250 e do 1360. Confere: encapuzados.py medir JOGO sai 0
+BEGIN @1505 DESIGNATED 1640 LABEL ~univo_eet-magos-encapuzados~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/encapuzados~ @3
+
+COPY ~univo_eet/encapuzados~ ~override~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P174 (EE_Fixpack 270; univo-core): no Legado, salvaguarda de 0 a 4 virava 20. As fichas saem do salvaguarda_bhaal.py na montagem: o ULTIMO que mexe em ficha
 BEGIN @1504 DESIGNATED 1610 LABEL ~univo_eet-salvaguarda-legado~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

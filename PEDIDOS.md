@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 105 |
 | Provado em cópia | 18 |
-| Em andamento | 39 |
-| Na fila | 28 |
+| Em andamento | 42 |
+| Na fila | 29 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 45 |
 | Encerrado | 2 |
-| **Total** | **240** |
+| **Total** | **244** |
 
 ## ✅ Concluído (105)
 
@@ -146,7 +146,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
-## 🔨 Em andamento (39)
+## 🔨 Em andamento (42)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -189,8 +189,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
 | P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
 | P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
+| P227 | Equipe com 8 (6 mais 2 convidados) nas missões que só fazem sentido assim, em toda a saga; exemplo a seguir à risca: resgate da Dynaheir, com o Minsc de 7º e ela de 8ª, sem mandar ninguém embora | Na versão final: programa lista 100% das missões da saga em que um recrutável acompanha, é resgatado ou espera, e cada uma tem convidado ou motivo escrito; partida com 6 na equipe: Minsc convidado, Dynaheir resgatada, os 8 andam, viajam, salvam e carregam, e ninguém precisa sair; saída 0, com foto |
+| P228 | O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias | Na versão final: foto com os 8 retratos; clicar no retrato do convidado o seleciona, e dá para trocar item, vestir arma, ver a ficha e lançar magia dele; prova em jogo em 0. O que o motor não deixar fica escrito e dito a ele |
+| P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
 
-## 📋 Na fila (28)
+## 📋 Na fila (29)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -208,11 +211,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feiticos em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
-| P227 | Equipe com 8 (6 mais 2 convidados) nas missões que só fazem sentido assim, em toda a saga; exemplo a seguir à risca: resgate da Dynaheir, com o Minsc de 7º e ela de 8ª, sem mandar ninguém embora | Na versão final: programa lista 100% das missões da saga em que um recrutável acompanha, é resgatado ou espera, e cada uma tem convidado ou motivo escrito; partida com 6 na equipe: Minsc convidado, Dynaheir resgatada, os 8 andam, viajam, salvam e carregam, e ninguém precisa sair; saída 0, com foto |
-| P228 | O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias | Na versão final: foto com os 8 retratos; clicar no retrato do convidado o seleciona, e dá para trocar item, vestir arma, ver a ficha e lançar magia dele; prova em jogo em 0. O que o motor não deixar fica escrito e dito a ele |
 | P229 | Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair | Na versão final: convidado com familiar próprio; dispensado, o familiar continua com ele, e está lá na volta, depois de viajar, salvar e carregar; saída 0, com foto |
 | P230 | Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe | Na versão final: clicar no familiar mostra o botão ligado ou desligado; ligado, ele segue em área nova, escada e viagem; desligado, fica onde está; a escolha sobrevive a salvar e carregar; vale para o familiar de cada um; saída 0, com foto |
-| P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
 | P232 | Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga | Na versão final: programa conta as anotações e as notas do jogador antes e depois de cada passagem (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2, ida e volta): 0 perdida sem motivo escrito; visto na tela do diário, com foto |
 | P233 | Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam | Na versão final: um livro por jogo na mochila ou na coleção (P52), com ícone próprio visto em foto, abre e mostra as anotações daquele jogo; não some em nenhuma passagem; saída 0 |
 | P234 | Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod | Na versão final: lista das casas possíveis em cada jogo (mods públicos e lugares do próprio jogo), com a escolha dita a ele; em cada uma a equipe entra, descansa de graça, guarda itens em baú que não perde nada e volta depois; o mod da casa do SoD achado com fonte, ou dito que não foi achado; foto de cada uma |
@@ -222,6 +222,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P238 | Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores | Na versão final: a tela abre ao lançar, em qualquer personagem que lance; mostra foto, modelo, habilidades de agora e as futuras por nível, deixa dar nome e cor; evoca o escolhido com esse nome e cor, que sobrevivem a salvar, carregar e viajar; saída 0, com foto |
 | P239 | Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost | Na versão final: programa lista 100% das áreas da saga com encontro de estrada, ponto de surgimento ou emboscada, e cada uma tem tabela sorteada com vários grupos que combinam com o lugar e o nível, com mago e clérigo entre eles, ou motivo escrito; inimigos de missão e da história intactos (programa em 0); mesma área visitada várias vezes em jogo dá grupos diferentes, com foto; saída 0 |
 | P240 | Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens | Na versão final: em todo encontro aleatório da saga o número de inimigos acompanha quantos são na equipe, contando os 2 convidados, com o mínimo por tamanho de equipe escrito em docs; medido em jogo com 1, 3, 6 e 8 pessoas; equipe pequena de nível 1 continua com chance de vencer; ganho de experiência medido antes e depois e dito a ele; o jogo não engasga com o grupo maior; saída 0 |
+| P241 | Corpo na criação de personagem: masculino, feminino, de dupla natureza ou sem sexo, adaptado aos livros e jogos oficiais | Na versão final: os quatro corpos escolhidos na criação, guardados no save e na ficha exportada, com descrição curta e fonte em docs; save antigo abre igual; cinturão do BG1 posto e tirado sem contradição; prova em jogo em 0 |
+| P242 | Identidade, tratamento e origem na criação (masculino, feminino, neutro; de nascença, espírito distinto do nascimento, transmutado, mutável), adaptados aos livros e jogos oficiais | Na versão final: tratamento separado do corpo, origem guardada, mutável só para quem o livro permite e trocando após o descanso; nenhuma conversa sem resposta por causa disso; frases nossas sem gênero forçado; prova em jogo em 0 |
+| P243 | Afinidade na criação (homens, mulheres, ambos, sem interesse), separada do corpo e da identidade, fechando os romances que não combinam | Na versão final: programa lista 100% dos romances da saga e dos mods; cada um não começa quando a afinidade o exclui, sem fala de rompimento e sem mudar o sexo; sem escolha, tudo como hoje; saída 0 |
+| P244 | Reconhecimento pontual em conversa do corpo, da identidade e da origem, coerente com Forgotten Realms, sem reescrever a campanha | Na versão final: lista em docs dos ganchos, cada um com a fonte; cada um visto em partida; nenhuma fala original mudada |
 
 ## 💬 Aguarda decisão (3)
 

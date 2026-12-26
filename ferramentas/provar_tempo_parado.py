@@ -41,11 +41,12 @@ CASOS = {
     "dorme-duas": (False, [DORME, DORME]),
     "duas-5min": (False, [DORME, DORME]),    # sai sozinho com o jogo andando?
     "duas-alheio": (False, [DORME, DORME]),  # quem ficou com o efeito vencido ainda obedece?
+    "uma-alheio": (False, [DORME]),          # o controle dele: com um descanso so, sem efeito vencido, essa pessoa obedece?
     "duas-pressa": (False, [DORME, DORME]),  # e da Mortalha de Fogo, que se relanca em quem esta perto, ou de todo feitico?
 }
 FEITICO = {"duas-pressa": "SPWI305"}  # os outros: SPWI524, a Mortalha de Fogo
 ESPERA = {"duas-5min": 15}            # voltas de 20 s ate a ordem; os outros: 4
-QUEM = {"duas-alheio": "UVA000"}      # quem recebe a ordem do fim; os outros: UVT1, da equipe
+QUEM = {"duas-alheio": "UVA000", "uma-alheio": "UVA000"}      # quem recebe a ordem do fim; os outros: UVT1, da equipe
 # SetGlobal e ReallyForceSpell estao no INSTANT.IDS: valem ate com o tempo parado, e a 3a rodada (26/12, 13h) deu "agiu" com a tela cinza. ForceSpell nao esta: so se cumpre
 # quando a pessoa age. Andar tambem serviria, mas depende do caminho livre (1a rodada).
 ORDEM = "UVAGIU"
@@ -118,11 +119,11 @@ def main(argv=None):
         for x in o.base.iterdir():
             (partida / x.name).write_bytes(arquivos.get(x.name) or x.read_bytes())
         casos = {c: fases(c) for c in o.casos}
-        passos = {c: "log:UVREF.cedo foto:parado " + "log:UVREF.fim " * 8 + "saves:fim,1 foto:fim" for c in o.casos}
+        passos = {c: "log:UVREF.cedo foto:parado " + "log:UVREF.fim " * (4 + ESPERA.get(c, 4)) + "saves:fim,1 foto:fim" for c in o.casos}
         spl = o.copia / "override" / f"{ORDEM.lower()}.spl"
         spl.write_bytes(feitico_da_ordem(Leitor(o.copia).ler("SPWI102", "spl")))
         try:
-            p.rodar(o.copia, o.destino, casos, passos, base=partida, extra=LUA, juntos=1, prazo=600)
+            p.rodar(o.copia, o.destino, casos, passos, base=partida, extra=LUA, juntos=1, prazo=1000)
         finally:
             spl.unlink()
     saida = 0

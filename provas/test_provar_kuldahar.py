@@ -4,7 +4,7 @@ import struct
 
 import provar_kuldahar as k
 
-CHEIO = {"6001_Fight": 2, **k.CONTAS, "de pe": 0}
+CHEIO = {"6001_Fight": 2, **k.CONTAS, "de pe": 0, "presos": 0}
 
 
 def test_julgar():
@@ -62,3 +62,9 @@ def test_de_pe():
 def test_neutro():
     c = k.neutro(bytes(0x2D4))
     assert c[0x270] == 128 and c[0x280:0x289] == b"uvneutro\0" and any("uvneutro" in x for _, x in k.fases("neutro")) and not any("uvneutro" in x for _, x in k.fases("misto-consertado"))
+
+
+def test_misto_sem_preso_nao_prova_e_conta_em_dobro_e_erro():
+    assert k.julgar(CHEIO, "misto")[0] is None and k.julgar({**CHEIO, "presos": 2}, "misto-consertado")[0] is True
+    assert k.julgar({**CHEIO, "Orogs6001T10_Dead": 16})[0] is False
+    assert k.presos(area((255, 0, None), (255, 0x800, None))) == 0 == k.presos(b"")

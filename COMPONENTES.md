@@ -132,3 +132,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1610 | Legado de Bhaal: o inimigo de salvaguarda muito boa volta a resistir, em vez de falhar sempre |
 | 1620 | O jogo não fica mais preso em duas cenas quando quem devia falar já morreu: o sacerdote de Amkethran e o mordomo da Fortaleza de'Arnise |
 | 1630 | Diário: uma missão que ganha tarefa nova volta para as missões em curso. E também: a conversa do comerciante da Sete Sóis, a página das magias de Xan e Quayle e a força no arremesso de três adagas |
+| 1640 | Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados |
+| 1650 | Retratos do sétimo e do oitavo da equipe, com mochila, ficha e magias |

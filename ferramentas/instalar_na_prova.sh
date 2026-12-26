@@ -11,7 +11,7 @@ W() { (cd "$C" && ./weidu univo_eet/univo_eet.tp2 --game . --noautoupdate --no-e
 posto() { grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$1 " "$C/WeiDU.log"; }
 # Cada um destes le o que o anterior JA instalou: um por chamada, nesta ordem (25/12: 975 e 980 na mesma chamada davam 21 magias a menos).
 # Pedir um refaz tambem os que vem depois dele: o --force-install deixa no lugar velho o que ja estava posto, e o 985 ficava ANTES do 977 (25/12).
-ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1370 1290 1300 1350 1250 1200 1160 1310 1320 1330 1340 1380 1390 1400 1410 1420 1430 1440 1450 1460 1470 1480 1490 1510 1530 1540 1570 1560 1590 1600 1630 1550 1580 1620 1360 1610"  # 1610 depois de todos: as fichas saem do jogo como ele esta na hora. 1360 logo antes: le o UVFBB do 990, as cancoes do 1100 e as conversas ja mexidas (26/12: antes de todos, parou a montagem)
+ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1370 1290 1300 1350 1250 1200 1160 1310 1320 1330 1340 1380 1390 1400 1410 1420 1430 1440 1450 1460 1470 1480 1490 1510 1530 1540 1570 1560 1590 1600 1630 1550 1580 1620 1360 1650 1640 1610"  # 1610 depois de todos: as fichas saem do jogo como ele esta na hora. 1360 logo antes: le o UVFBB do 990, as cancoes do 1100 e as conversas ja mexidas (26/12: antes de todos, parou a montagem)
 if [ "${1:-}" = --tirar ]; then
   fora=(); lista=$(cat "$C/univo_eet/postos.txt" 2>/dev/null)
   for n in $ORDEM; do posto $n && { fora+=(--force-uninstall "$n"); lista+=" $n"; }; done
@@ -53,6 +53,7 @@ for n in ${em_ordem[@]+"${em_ordem[@]}"}; do
     1200) rm -rf -- "$C/univo_eet/gigantes" "$C/univo_eet/gigantes-letras.json"; python3 "$AQUI/ferramentas/bonecos_gigantes.py" montar "$C" "$C/univo_eet/gigantes" --tph "$C/univo_eet/lib/gigantes.tph" || exit 2;;
     1160) python3 "$AQUI/ferramentas/aceita_tinta.py" "$C" --itens "$C/univo_eet/aceita-tinta.json" > /dev/null
       python3 "$AQUI/ferramentas/tinta_inicial.py" "$C" --fichas "$C/univo_eet/aceita-tinta.json" --saida "$C/univo_eet/lib/tinta_inicial.tph" || exit 2;;
+    1640) rm -rf -- "$C/univo_eet/encapuzados"; mkdir -p "$C/univo_eet/encapuzados"; python3 "$HOME/Projetos/univo-core/entregas-eet/encapuzados.py" montar "$C" "$C/univo_eet/encapuzados" || exit 2;;
     1610) rm -rf -- "$C/univo_eet/salvaguarda"; mkdir -p "$C/univo_eet/salvaguarda"; python3 "$HOME/Projetos/univo-core/entregas-eet/salvaguarda_bhaal.py" montar "$C" "$C/univo_eet/salvaguarda" || exit 2;;
     980) python3 "$AQUI/ferramentas/kits_iwd2.py" "$C" --dominios "$C/univo_eet/lib/dominios_dados.tpa" || exit 2;;
   esac

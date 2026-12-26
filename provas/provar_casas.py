@@ -3,8 +3,10 @@
 
 O que decide, lido do save gravado DEPOIS de sair: o item continua no bau daquela area, e o relogio andou 8 horas entre antes e depois do descanso.
 O relogio sai do proprio jogo: SetGlobalTimer guarda a hora do momento numa variavel. Ouro contado antes e depois: descansar em casa tem de custar nada.
+Fora depois da 1a rodada (26/12): ar0409 e ar1107 respondem "Voce nao pode descansar agora"; iw1105 e a casa da Veira, que esta la.
 As casas saem do levantamento casas_da_saga.py: porta para a rua, ninguem morando, marca de poder descansar dentro e bau sem tranca.
-Uso: ~/.cache/eet-vaga.sh python3 provar_casas.py COPIA DESTINO [--casos bg1,...] [--so-comparar]      3 partidas de ~3 min. OLHAR AS FOTOS: arquivo nao mostra se a casa presta.
+"bases": o quarto no palacio, o acampamento e o Plano de Bolso. O que se guarda no quarto do BG1 e no do SoD tem de aparecer no bau do acampamento: o bau viaja com a historia.
+Uso: ~/.cache/eet-vaga.sh python3 provar_casas.py COPIA DESTINO [--casos bg1,...] [--so-comparar]      4 partidas de ~3 min. OLHAR AS FOTOS: arquivo nao mostra se a casa presta.
 Saida 0 = todas guardam e deixam descansar; 1 = alguma nao; 2 = falta prova.
 """
 import argparse
@@ -19,9 +21,15 @@ import provar_saidas as q
 p, E = q.p, q.E
 CASAS = {  # area: (bau, o lugar)
     "bg1": {"bg3353": ("Container 2", "Beregost, casa grande vazia"), "bg3344": ("Container 1", "Beregost, casa pequena"), "bg3354": ("Container 1", "Beregost, outra casa pequena"), "bg0110": ("Container 1", "Palacio Ducal, 3o andar (Endless BG1)")},
-    "bg2": {"ar0409": ("Drawer 1", "Athkatla, Favelas"), "ar0525": ("Container 3", "Athkatla, Ponte"), "ar0527": ("Drawer 1", "Athkatla, Ponte"), "ar0710": ("Container 1", "Athkatla, Passeio de Waukeen"), "ar1107": ("Weapon Cabinet", "Colinas de Umar, cabana do patrulheiro")},
-    "iwd": {"id1013": ("Container 1", "Easthaven (IWD1)"), "id2115": ("Locked Crate", "Kuldahar (IWD1)"), "id2106": ("Container 1", "Kuldahar (IWD1)"), "iw1006": ("Crate 1", "Targos (IWD2)"), "iw1105": ("Nightstand", "Targos (IWD2)"), "iw6006": ("Desk", "Kuldahar (IWD2)")},
+    "bg2": {"ar0525": ("Container 3", "Athkatla, Ponte"), "ar0527": ("Drawer 1", "Athkatla, Ponte"), "ar0710": ("Container 1", "Athkatla, Passeio de Waukeen")},
+    "iwd": {"id1013": ("Container 1", "Easthaven (IWD1)"), "id2115": ("Locked Crate", "Kuldahar (IWD1)"), "id2106": ("Container 1", "Kuldahar (IWD1)"), "iw1006": ("Crate 1", "Targos (IWD2)"), "iw6006": ("Desk", "Kuldahar (IWD2)")},
+    "bases": {"bg0110": ("Container 1", "Palacio Ducal, quarto do heroi (BG1)"), "bd0103": ("PlayerChest00", "Palacio Ducal, quarto do heroi (SoD)"), "bd3000": ("PlayerChest00", "acampamento da coalizao (SoD)"), "ar4500": ("Container 1", "Plano de Bolso (ToB)")},
 }
+VAR = lambda n, k, a="GLOBAL": E(f'SetGlobal("{n}","{a}",{k})')  # noqa: E731
+ANTES = {"bases": {  # o ponto da historia de cada base, para nenhuma cena de chegada abrir
+    "bg0110": VAR("C#st_HeroOfBG", 1), "bd0103": VAR("Chapter", 8) + " " + VAR("bd_plot", 56) + " " + VAR("BD_PARTY_ITEMS", 1, "BD0103") + " " + VAR("BD_INTRO_IMOEN_CUT", 1, "BD0103"),
+    "bd3000": VAR("Chapter", 10) + " " + VAR("bd_plot", 310), "ar4500": VAR("Chapter", 20)}}
+MARCA = {"bases": {"bg0110": "misc43", "bd0103": "misc44"}}  # guardados no bau que viaja: no fim, os dois tem de estar no acampamento
 ITEM, HORA = "misc42", 4500  # uma gema que nenhum desses baus tem; 4500 marcas do relogio = uma hora
 FORA = "BG3300"
 
@@ -29,8 +37,9 @@ FORA = "BG3300"
 def fases(caso):
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end")]
     for a, (bau, _) in CASAS[caso].items():
+        out += [(1500, ANTES[caso][a])] if caso in ANTES else []
         out += [(3000, f"game:SelectAll() uvC:MoveToArea('{a.upper()}')"), (9000, f"game:CenterOnGroupLeader() uvLog('e{a}.')"),
-                (2500, E(f'ActionOverride("{bau}",CreateItem("{ITEM}",1,0,0))') + " " + E(f'SetGlobalTimer("UVA{a}","GLOBAL",1)')),
+                (2500, E(f'ActionOverride("{bau}",CreateItem("{MARCA.get(caso, {}).get(a, ITEM)}",1,0,0))') + " " + E(f'SetGlobalTimer("UVA{a}","GLOBAL",1)')),
                 (1500, "e:GetActiveEngine():OnRestButtonClick()"), (15000, E(f'SetGlobalTimer("UVD{a}","GLOBAL",1)') + f" uvLog('d{a}.')")]
     return out + [(3000, f"game:SelectAll() uvC:MoveToArea('{FORA}')"), (10000, E("SaveGame(1)")), (3000, "uvLog('fora.')"), (8000, "uvLog('fim')")]
 
@@ -59,7 +68,11 @@ def ler(pasta, caso):
         return {}
     v = {k.replace(" ", "").upper(): n for k, n in provar_escolha.globais(g.read_bytes()).items()}
     areas = provar_liia.areas(next(x for x in g.parent.iterdir() if x.name.lower() == "baldur.sav").read_bytes())
-    return {a: (ITEM in no_bau(areas[f"{a}.are"], bau) if f"{a}.are" in areas else None, round((v.get(f"UVD{a}".upper(), 0) - v.get(f"UVA{a}".upper(), 0)) / HORA, 1)) for a, (bau, _) in CASAS[caso].items()}
+    out = {}
+    for a, (bau, _) in CASAS[caso].items():
+        item, onde, nele = (MARCA[caso][a], "bd3000", "PlayerChest00") if a in MARCA.get(caso, {}) else (ITEM, a, bau)
+        out[a] = (item in no_bau(areas[f"{onde}.are"], nele) if f"{onde}.are" in areas else None, round((v.get(f"UVD{a}".upper(), 0) - v.get(f"UVA{a}".upper(), 0)) / HORA, 1))
+    return out
 
 
 def julgar(r):

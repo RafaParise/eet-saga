@@ -1,0 +1,54 @@
+import struct
+
+import provar_bandos as t
+
+TEXTO = "2DA V1.0\n0\n           UVA UVB\nDifficulty 1 1\n1 bandit wolf\n2 uvencbc wolf\n3 uvencbm *\n"
+
+
+class M:
+    def ler(self, nome, ext):
+        b = bytearray(0x2D4)
+        struct.pack_into("<I", b, 0x18, 6)
+        return bytes(b)
+
+
+GS = t.grupos(TEXTO)
+PTS = [{"quem": ["uva", "uvb"], "base": 534}, {"quem": ["wolf"], "base": 1}]
+
+
+def test_le_e_acrescenta_colunas():
+    assert GS == {"uva": (1, ["bandit", "uvencbc", "uvencbm"]), "uvb": (1, ["wolf", "wolf"])}
+    novo = t.grupos(t.com_colunas(TEXTO, {"ub000": (1, ["ub0000", "ub0001"])}))
+    assert novo["ub000"] == (1, ["ub0000", "ub0001"]) and {k: novo[k] for k in GS} == GS
+
+
+def test_a_conta_comeca_no_difficulty():
+    assert t.quantos(1, [6] * 8, 32) == 6 and t.quantos(48, [6] * 8, 31) == 1 and t.quantos(1, [6] * 8, 96) == 8
+
+
+def julga(gente, soma):
+    return t.julgar({"UVB1": gente, "UVB2": [(0, 1, 0, False)]}, PTS, GS, M(), soma)
+
+
+def test_certo_e_os_defeitos():
+    assert julga([(0, 0, 0, False), (0, 0, 1, True)], 2)[1] == []  # verba 10: dois
+    assert "a conta para no 2o" in julga([(0, 0, 0, False), (0, 0, 1, True), (0, 0, 2, True)], 2)[1][0]
+    assert "mais de um bando" in julga([(0, 0, 0, False), (0, 1, 0, False)], 2)[1][0]
+    assert "nunca lancou" in julga([(0, 0, 0, False), (0, 0, 1, False)], 2)[1][0]
+
+
+def test_quem_faltou_se_anota_sem_reprovar():
+    linhas, ruim, _ = julga([(0, 0, 1, True)], 2)
+    assert ruim == [] and "faltou [1]" in linhas[0]
+
+
+def test_sem_bando_nenhum_reprova():
+    assert "nenhum bando" in t.julgar({"UVB1": [(1, 0, 0, False)]}, PTS, GS, M(), 2)[1][0]
+
+
+def test_magia_gasta():
+    cre = bytearray(0x2D4) + b"SPPR101\0" + struct.pack("<HH", 1, 0)
+    struct.pack_into("<II", cre, 0x2B0, 0x2D4, 1)
+    assert not t.gastou(bytes(cre))
+    cre[0x2D4 + 8] = 0
+    assert t.gastou(bytes(cre))

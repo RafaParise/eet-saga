@@ -84,13 +84,13 @@ def julgar(caso, st):
     nomes = [x[1] for x in st["dentro"]]
     if len(nomes) != n or ("morto" in caso) != any(x[4] for x in st["dentro"]):
         return None, [f"a partida nem comecou como devia: {len(nomes)} na equipe"]
-    if len({x[2] for x in st["dentro"]}) != 1:
+    if len({x[2] for x in st["dentro"] if not x[4]}) != 1:
         return None, ["a equipe comecou separada, em mais de uma area"]
     for x in paradas(caso)[1:]:
         e = st[x]
         if sorted(y[1] for y in e) != sorted(nomes):
             ruim.append(f"{x}: a equipe mudou, {len(e)} de {n}")
-        ruim += [f"{x}: o {y[0] + 1}o ficou em {y[2] or 'lugar nenhum'}" for y in e if y[2] != "BD0103"]
+        ruim += [f"{x}: o {y[0] + 1}o ficou em {y[2] or 'lugar nenhum'}" for y in e if y[2] != ("NO_AREA" if y[4] else "BD0103")]  # o morto fica sem area no save, no jogo original tambem (antes-morto)
         ruim += [f"{x}: o {y[0] + 1}o ficou escondido" for y in e if y[5]]
         linhas.append(f"{x}: {len(e)} na equipe, em {[y[3] for y in e]}, mortos {[y[0] + 1 for y in e if y[4]]}")
     return not ruim, linhas + ruim

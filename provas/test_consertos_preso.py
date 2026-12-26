@@ -24,8 +24,8 @@ def na_lista():
 def feito(tmp_path_factory):
     nomes = na_lista()
     nada = tmp_path_factory.mktemp("n") / "nada.tph"
-    nada.write_text("".join(f"COPY_EXISTING ~{n}~ ~override~\n" for n in (*(f"{x}.bcs" for x in nomes), *MAGIAS)))
-    return [r.consertar(JOGO, t, nomes, v, outros=MAGIAS) for t, v in ((nada, 1), (TPH, 1), (TPH, 2))]
+    nada.write_text("".join(f"COPY_EXISTING ~{n}~ ~override~\n" for n in (*(f"{x}.bcs" for x in nomes), "iw6001.bcs", *MAGIAS)))
+    return [r.consertar(JOGO, t, [*nomes, "iw6001"], v, outros=MAGIAS) for t, v in ((nada, 1), (TPH, 1), (TPH, 2))]
 
 
 @precisa
@@ -34,14 +34,26 @@ def test_so_copias_no_topo(feito):
     assert uma == duas
     for n in na_lista():
         a, b = velho[n][1], uma[n][1]
-        assert b.endswith(a), n
-        novo = b[:-len(a)]
         com_die = [x for x in re.findall(r"(?ms)^IF$.*?^END$", a) if re.search(r"\bDie\(\)", x)]
-        copias = re.findall(r"(?ms)^IF$.*?^END$", novo)
-        assert len(copias) == len(com_die) > 0 and "Die()" not in novo, n
+        todos = re.findall(r"(?ms)^IF$.*?^END$", b)
+        copias, resto = todos[:len(com_die)], b
+        assert com_die and not any("Die()" in x for x in copias), n
         for i, (x, y) in enumerate(zip(com_die, copias)):
-            y = y.replace(f'  !Global("UVPRESO{i}","LOCALS",1)\n', "").replace(f'    SetGlobal("UVPRESO{i}","LOCALS",1)\n', "").replace('Global("UVPRESO","LOCALS",1)', "Die()")
-            assert x == y, n
+            resto = resto.replace(y, "", 1)
+            topo, poe = f'IF\n  !Global("UVPRESO{i}","LOCALS",1)\n  Global("UVPRESO","LOCALS",1)\n  !StateCheck(Myself,STATE_REALLY_DEAD)\n', f'    SetGlobal("UVPRESO{i}","LOCALS",1)\n'
+            assert y.startswith(topo) and y.count(poe) == x.count("RESPONSE"), n  # presa, viva, e uma vez so
+            y = y.replace(topo, "IF\n", 1).replace(poe, "")
+            assert x == y.replace('Global("UVPRESO","LOCALS",1)', "Die()"), n
+            pula = f'IF\n  !Global("UVPRESO{i}","LOCALS",1)\n'
+            assert resto.count(pula) == 1, n  # o original pula quem ja foi contado preso: ninguem conta duas vezes
+            resto = resto.replace(pula, "IF\n")
+        assert resto.lstrip() == a.lstrip(), n
+
+
+@precisa
+def test_kuldahar_so_ganha_dois_blocos(feito):
+    a, b = (f["iw6001"][1] for f in feito[:2])
+    assert b.endswith(a) and b[:-len(a)].count("RESPONSE") == 2 and b[:-len(a)].count("_HalfDead") == 4
 
 
 @precisa

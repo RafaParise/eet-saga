@@ -151,7 +151,7 @@ def numeros(original, mod, hoje, tab, nome=""):
     novo, trocas, outra = bytearray(hoje), [], []
     for c, o, f in pedacos():
         e, a, h = (struct.unpack_from(f, x, o)[0] for x in (esperado, alvo, hoje))
-        if e == a or h == a:
+        if e == a or h == a or (c == "salvaguardas" and h == 5 > a):  # o 1610 sobe a 5 toda salvaguarda menor (Legado de Bhaal)
             continue
         if h != e or (nome.upper(), c) in DE_PROPOSITO:
             outra.append([c, o, e, h, a])

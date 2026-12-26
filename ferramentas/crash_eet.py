@@ -168,6 +168,22 @@ def vigia_das_classes(pasta, logs):
     return parar
 
 
+def com_convidados(pasta):
+    """o ambiente do jogo, com a biblioteca do 7o e do 8o da equipe (P228) so em jogo com o componente 1650 e com o executavel que ela conhece; falha dela nao impede de jogar"""
+    amb = dict(os.environ)
+    try:
+        import convidados
+        menu = Path(pasta) / "override" / "ui.menu"
+        tem = menu.is_file() and b"UV_CONVIDADOS" in menu.read_bytes()
+        so = convidados.compilar() if tem and convidados.serve(pasta) else None
+    except Exception as e:  # noqa: BLE001
+        print(f"sem os retratos do setimo e do oitavo: {e}")
+        so = None
+    if so:
+        amb["LD_PRELOAD"] = " ".join(x for x in (amb.get("LD_PRELOAD"), str(so)) if x)
+    return amb
+
+
 def jogar(pasta, crashes=CRASHES, logs=LOGS):
     exe = next((pasta / e for e in EXECUTAVEIS if (pasta / e).is_file()), None)
     if exe is None:
@@ -182,7 +198,7 @@ def jogar(pasta, crashes=CRASHES, logs=LOGS):
     inicio = datetime.now()
     tmp = logs / f"jogo-{inicio:%Y%m%d-%H%M%S}.log"
     with open(tmp, "w") as f:
-        p = subprocess.Popen([str(exe)], cwd=pasta, stdout=f, stderr=subprocess.STDOUT)
+        p = subprocess.Popen([str(exe)], cwd=pasta, stdout=f, stderr=subprocess.STDOUT, env=com_convidados(pasta))
         log = tmp.with_name(f"{tmp.stem}-{p.pid}.log")
         tmp.rename(log)
         parar = vigia_das_classes(pasta, logs)

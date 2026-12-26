@@ -71,6 +71,19 @@ class Crash(unittest.TestCase):
         with mock.patch.dict(os.environ, {"DISPLAY": ":0"}):
             return c.jogar(self.jogo, self.crashes, self.logs)
 
+    def test_biblioteca_dos_convidados_so_com_o_1650(self):
+        import convidados
+        exe, menu = self.jogo / "BaldursGateII", self.jogo / "override" / "ui.menu"
+        menu.parent.mkdir(exist_ok=True)
+        with mock.patch.dict(os.environ, {"LD_PRELOAD": ""}):
+            exe.write_bytes(b"\x7fELF" + b"GNU\0" + convidados.build_id())
+            menu.write_text("name 'RIGHT_SIDEBAR'")
+            self.assertEqual(c.com_convidados(self.jogo)["LD_PRELOAD"], "")
+            menu.write_text("name 'UV_CONVIDADOS'")
+            self.assertIn("convidados.so", c.com_convidados(self.jogo)["LD_PRELOAD"])
+            exe.write_bytes(b"\x7fELF" + b"GNU\0" + bytes(20))
+            self.assertEqual(c.com_convidados(self.jogo)["LD_PRELOAD"], "")
+
     def test_jogar_normal_nao_gera_nada(self):
         self.assertEqual(self.falso("exit 0"), 0)
         self.assertEqual(c.ler_indice(self.crashes), {})

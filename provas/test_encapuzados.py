@@ -82,3 +82,10 @@ def test_a_copia_guarda_o_nome_e_a_descricao_da_magia():
 
 def test_item_que_nao_existe_ou_vazio_e_ignorado():
     assert e.montar(["sumiu", "a"], ler({"a": item(golpe=[ef(146, "NAOHA")])}), lambda n: False) == {}
+
+
+def test_a_copia_de_magia_sem_nome_fica_sem_nome():
+    """26/12: a EET achou a UVMENC23 com nome 0, que na tela vira '<NO TEXT>'."""
+    b = bytearray(MAGIAS["spwi304"])
+    struct.pack_into("<I", b, 8, 0)
+    assert struct.unpack_from("<i", e.copia(bytes(b), "spwi304", "uvmenc00", 10), 8)[0] == -1
