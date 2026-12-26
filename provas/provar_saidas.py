@@ -10,7 +10,7 @@ Depois o grupo vai ao lugar onde ela deveria estar e chama. "antes" = as acoes d
            quem roda e o dialogo inteiro da copia com so aquela acao trocada (e devolvido no fim); fala postica por cima dele trava as duas (visto em 26/12)
   prazo    BANOMEN 542 (Anomen vai atras de Saerk): vencidos os quatro dias, ar0505.bcs o apaga; o "depois" roda com o consertos_p35.tph
   mkhiin   BDMKHIIN 25: recusada na arena do Baeloth, sem nunca ter entrado na equipe; "depois" espera no acampamento
-  minscd, skie, naliae, hexxe, tiax   PRIMEIRO encontro: recusados sem nunca ter entrado na equipe (o Minsc leva a Dynaheir; a Hexxat e a de Throne of Bhaal; o Tiax vem do consertos_encontro.tph)
+  minscd, skie, naliae, hexxe, tiax, dynahe, montar, sharte, viconi   PRIMEIRO encontro: recusados sem nunca ter entrado na equipe (o Minsc leva a Dynaheir; a Hexxat e a de Throne of Bhaal; o Tiax vem do consertos_encontro.tph)
   enterro  Nalia 89: CONTROLE, tem de voltar sozinha sem conserto nenhum. Se nao voltar, a leitura dos arquivos inteira precisa ser revista.
 As falas "antes" saem de --original, um jogo SEM o conserto (so leitura); as "depois" sao elas com o conserto, e tem de ser iguais as instaladas se a COPIA tiver o 1450.
 Uso: ~/.cache/eet-vaga.sh python3 provar_saidas.py COPIA DESTINO [--casos A,B] [--so-comparar]      31 partidas de ~2 min. OLHAR AS FOTOS.
@@ -66,8 +66,13 @@ PASSA = {"prazo": "AR0505"}  # onde o roteiro da area decide, antes de o grupo i
 ROTEIRO = {"prazo": ("consertos_p35.tph", "ar0505")}
 SEM_EQUIPE = {"mkhiin": ('SetGlobal("BD_Baeloth_Intro","GLOBAL",6)', 'SetGlobal("bd_npc_camp_chapter","GLOBAL",2)', 'SetGlobal("bd_plot","GLOBAL",199)')}  # antes de entrar na area: a luta com o Baeloth ja passou
 ESCOLHE = {"mkhiin": "teu nome não significa nada"}  # a resposta que abre a fala
-ENCONTRO = {"minscd", "skie", "naliae", "hexxe", "tiax"}  # criados ao lado do grupo, sem entrar nele; ficha com "+" = mais de uma pessoa
+ENCONTRO = {"minscd", "skie", "naliae", "hexxe", "tiax", "dynahe", "montar", "sharte", "viconi"}  # criados ao lado do grupo, sem entrar nele; ficha com "+" = mais de uma pessoa
 CASOS["minscd"] = ("Minsc", "MINSC+DYNAHE", "BG1", 2, "BG2300", [("minsc", 12, 0, "BG2301")], ["minscp_"])
+CASOS["dynahe"] = ("Dynaheir", "MINSC+DYNAHE", "BG1", 2, "BG2300", [("minsc", 12, 0, "BG2301")], ["dynahp"])
+CASOS["montar"] = ("Montaron", "MONTAR2+XZAR2", "BG1", 2, "BG2300", [("montar", 8, 0, "BG2301")], ["montap"])
+CASOS["sharte"] = ("Sharteel", "SHARTE4", "BG1", 2, "BG2300", [("sharte", 5, 0, "BG2301")], ["shartp"])
+CASOS["viconi"] = ("Viconia", "VICONI8", "SOA", 14, "AR0500", [("viconi", 26, 0, "AR0800")], ["viconip"])
+FALA = {"dynahe": "Minsc"}  # quem recusa fala por outra pessoa, e e esta que se chama de volta
 CASOS["skie"] = ("Skie", "SKIE", "BG1", 2, "BG2300", [("skie", 4, 0, "BG2301")], ["skiep"])
 CASOS["naliae"] = ("Nalia", "NALIA8", "SOA", 14, "AR0500", [("nalia", 31, 0, "AR0406")], ["naliap"])
 CASOS["hexxe"] = ("Hexxat", "OHHEX25", "TOB", 20, "AR4500", [("hexxa25a", 15, 0, "AR4500")], ["hexxa25p"])
@@ -80,7 +85,7 @@ FORA = {"anomen": ('SetGlobal("SaerkPlot","GLOBAL",1)', 'SetGlobal("TalkedCor","
         "familia": ('SetGlobal("KeldornLeave","GLOBAL",4)',)}  # a primeira resposta da 19 leva a 20
 RODAR = ("enterro-antes", "jaheira-antes", "jaheira-depois", "nalia-antes", "nalia-depois", "hexxat-antes", "hexxat-depois", "aerie-antes", "aerie-depois", "edwin-antes", "edwin-depois", "keldorn-antes", "keldorn-depois", "anomen-antes", "anomen-depois", "familia-antes", "familia-depois",
          "prazo-antes", "prazo-depois", "mkhiin-antes", "mkhiin-depois",
-         *(f"{x}-{y}" for x in ("minscd", "skie", "naliae", "hexxe", "tiax") for y in ("antes", "depois")))
+         *(f"{x}-{y}" for x in ("minscd", "skie", "naliae", "hexxe", "tiax", "dynahe", "montar", "sharte", "viconi") for y in ("antes", "depois")))
 VISITA = {"aerie": "AR4500"}  # em Throne of Bhaal o Plano de Bolso vem antes de Saradush
 
 
@@ -134,6 +139,8 @@ def remendar(d, fala, acoes):
                 a, b = acoes.encode("latin-1"), bytearray(d)
                 struct.pack_into("<II", b, oa + 8 * ia, len(d), len(a))
                 return bytes(b) + a
+            if s.limpo(velha) == s.limpo(acoes):
+                return bytes(d)  # a copia ja tem o conserto instalado (26/12): joga o que esta la, sem trocar nada
     raise ValueError(f"a fala {fala} nao tem saida")
 
 
@@ -227,7 +234,7 @@ def fases(caso):
     out += [(5000, grava), (500, "uvLog('dentro.')")]
     aceso = FORA.get(nome)
     for i, (_d, _f, tempo, onde) in enumerate(saidas):
-        abre = " ".join(E(x) for x in aceso) + " " + eu(quem, "LeaveParty()", "SetLeavePartyDialogFile()") if aceso else eu(quem, "StartDialogNoSet(Player1)") if solta or nome in DIALOGO else eu(quem, f'StartDialogOverride("UVS{RODAR.index(caso)}{i}",Player1)')
+        abre = " ".join(E(x) for x in aceso) + " " + eu(quem, "LeaveParty()", "SetLeavePartyDialogFile()") if aceso else eu(quem, "StartDialogNoSet(Player1)") if solta or nome in DIALOGO else eu(FALA.get(nome, quem), f'StartDialogOverride("UVS{RODAR.index(caso)}{i}",Player1)')
         out += [(9000, abre), (3500, f"uvVe({i})"), (300, f"uvLog('tela{i}.')")] + [(2500, f"uvEscolhe({json.dumps(ESCOLHE[nome], ensure_ascii=False)})" if nome in ESCOLHE else "uvSegue(true)")] * (3 if aceso or solta or nome in DIALOGO else 1)
         out += [(12000, E(f"AdvanceTime({tempo})"))] if tempo else [(9000, "uvLog('espera')")]
         out += [(12000, f"game:SelectAll() uvC:MoveToArea('{PASSA[nome]}')"), (500, "uvLog('passou')")] if nome in PASSA else []

@@ -75,7 +75,7 @@ def fases(caso):
 
 
 def passos(caso):
-    return "log:UVREF.chegou espera:3 foto:chegou espera:20 foto:cena " + "log:UVREF.livre " * 2 + "foto:livre log:UVREF.fim saves:s0,1 foto:fim"
+    return "log:UVREF.chegou espera:3 foto:chegou espera:20 foto:cena " + "log:UVREF.livre " * 4 + "foto:livre log:UVREF.fim saves:s0,1 foto:fim"
 
 
 def neera_na_historia(pasta):

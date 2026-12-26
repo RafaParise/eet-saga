@@ -140,3 +140,11 @@ def test_resto_e_o_que_faltou_em_todas_as_partidas_de_algum_lado():
 def test_a_ordem_de_andar_espera_o_mundo_e_a_conversa_tem_resposta():
     assert any("uvAnda()" in x and "return end" in x for _, x in e.fases(3, 4))
     assert "UVANDOU" in e.LUA and list(e.CONVERSA.values()) == ["uvFala()"]
+
+
+def test_quem_andou_se_ve_pela_posicao_no_save():
+    """26/12: a pessoa parou a 6 pontos do destino, porque havia gente no ponto exato; a ordem nunca terminou e a prova a dava por presa"""
+    assert e.conferir(partida(), {"A": [], "B": []}, andou=False) == []
+    parada = {k: retrato(h, outro=pessoa(pos=(1, 1))) for k, h in (("venceu", 20000), ("recarregou", 20010))}
+    for andou in (True, False):
+        assert any("UVT1 nao andou" in x for x in e.conferir(partida(**parada), {"A": [], "B": []}, andou=andou))

@@ -1170,22 +1170,10 @@
   "guia": "Pale Justice ambush (EE)"
  },
  {
-  "nome": "Pensamentos Importunos",
-  "area": "id9400",
-  "criatura": "vexing",
-  "guia": "Vexing Thoughts"
- },
- {
   "nome": "O escudo partido de Tiernon",
   "area": "id9501",
   "criatura": "tiernon",
   "guia": "Tiernon's Sundered Shield"
- },
- {
-  "nome": "Convencer a Visionária",
-  "area": "id9502",
-  "criatura": "seer",
-  "guia": "Convince the Seer"
  },
  {
   "nome": "O Sangue de Kossuth",
@@ -1246,5 +1234,113 @@
   "area": "iw6200",
   "criatura": "62puuk",
   "guia": "Blahgmah e Kratuuk"
+ },
+ {
+  "nome": "Pensamentos Importunos",
+  "area": "id9400",
+  "criatura": "vexing",
+  "guia": "Vexing Thoughts"
+ },
+ {
+  "nome": "Convencer a Visionária",
+  "area": "id9502",
+  "criatura": "seer",
+  "guia": "Convince the Seer"
+ },
+ {
+  "nome": "As peles de lobo do inverno",
+  "area": "bg4803",
+  "criatura": "shopkn",
+  "guia": "Wolf Pelts (peles de lobo)"
+ },
+ {
+  "nome": "O Sr. Shade e as calças douradas",
+  "area": "bg0104",
+  "criatura": "mrshade",
+  "guia": "Mr. Shade e as calças douradas"
+ },
+ {
+  "nome": "O cão na jaula",
+  "area": "bd1000",
+  "criatura": "bdbdog",
+  "guia": "Cão na jaula"
+ },
+ {
+  "nome": "A caverna dos trolls na estrada",
+  "area": "bd0060",
+  "criatura": "",
+  "guia": "Caverna de trolls e poço (mapas ao sair)"
+ },
+ {
+  "nome": "O buraco na mata",
+  "area": "bd0066",
+  "criatura": "",
+  "guia": "Gaping Pit (mapas ao sair)"
+ },
+ {
+  "nome": "O clone que escapou",
+  "area": "ar0603",
+  "criatura": "clone1",
+  "guia": "Rescue/defeat the clone (o clone)"
+ },
+ {
+  "nome": "O ensopado de cachorro",
+  "area": "ar1300",
+  "criatura": "",
+  "guia": "Dog Stew (ensopado de cachorro)"
+ },
+ {
+  "nome": "A chave do esgoto",
+  "area": "ar1202",
+  "criatura": "",
+  "guia": "Tazok's Sewer Key (chave do esgoto)"
+ },
+ {
+  "nome": "Grancor e Falik",
+  "area": "ar1202",
+  "criatura": "firwlf01",
+  "guia": "Grancor and Falik (Grancor e Falik)"
+ },
+ {
+  "nome": "As três pedras de invocação",
+  "area": "oh5110",
+  "criatura": "",
+  "guia": "Fil, Winterbrook, Xachrimos stones (pedras de invocação)"
+ },
+ {
+  "nome": "O pagamento da câmara de tortura",
+  "area": "ar2200",
+  "criatura": "dadrow12",
+  "guia": "Torture chamber payment (pagamento da câmara)"
+ },
+ {
+  "nome": "A chave no quartel de Gromnir",
+  "area": "ar5005",
+  "criatura": "",
+  "guia": "Gromnir's Barracks (chave dos esgotos)"
+ },
+ {
+  "nome": "O equipamento de Jon Honesto",
+  "area": "iw1000",
+  "criatura": "10jon",
+  "guia": "Equipamento de Honest John"
+ },
+ {
+  "nome": "A ponte quebrada e a viga",
+  "area": "iw2101",
+  "criatura": "",
+  "guia": "Consertar a ponte com a madeira"
+ },
+ {
+  "nome": "As pedras de proteção",
+  "area": "iw3002",
+  "criatura": "",
+  "guia": "Pedras de proteção (Iron e Black Ward Stones)"
+ },
+ {
+  "nome": "Os geradores de relâmpago",
+  "area": "iw5302",
+  "criatura": "",
+  "guia": "Geradores de raio"
  }
 ]

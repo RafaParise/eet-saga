@@ -27,13 +27,32 @@ O EE Fixpack Beta 2 está nos dois lados, antes do EET (`~/Jogos/EET/bgee/WeiDU.
 Contagem de mortes, na saga toda: `ferramentas/contagens_de_mortes.py`. São 121 contagens; 74 pedem exatamente todas as criaturas que há (lista: `--justos`) e 3 pedem mais do que há:
 | Contagem | O que medi (só arquivo, nada jogado) | Situação |
 |---|---|---|
-| Monstros sombrios do Beorn e do Guello (IWD1, `ID8004` e `LDGUELLO`) | pede 15 mortos; só há 3 (`cduh8004`, na `ID8003`). O IWD comprado é igual | defeito do original: a última conversa do Guello (`Beorn_Quest` 5) nunca abre. **Conserto a escrever** |
+| Monstros sombrios do Beorn e do Guello (IWD1, `ID8004` e `LDGUELLO`) | pede 15 mortos; só há 3 (`cduh8004`, na `ID8003`). O IWD comprado é igual | defeito do original: a última conversa do Guello (`Beorn_Quest` 5) nunca abre. Conserto 1570 escrito (pc-linux); **falta a prova em partida** |
 | Firamb01 (`FIRAMB02` e `03`) | pede 2 mortes; há 1 no mapa | certo (lido em 26/12): o feitiço da transformação (`SPIN851`) mata a forma humana e cria o lobisomem com o mesmo nome interno; são duas mortes |
 | `playersvisible` (`61ARCHON`) | não é morte | motivo escrito |
 
 - **Defesa de Kuldahar (IWD2, `IW6001`):** o relato procede como risco. A luta só fecha com Cedra e os sete grupos mortos, e cada grupo pede exatamente todos: 8 + 5 + 9 + 10 + 6 + 12 + 35. Um que suma sem morrer deixa `6001_Fight` em 1. **A provar em jogo.**
 - **Essência de Oria (IWD2):** no arquivo, ela é ativada quando o cajado se quebra (`41HPORIA`). Falta ver em jogo.
-- **Falta medir:** o resto do arquivo 7 (mandrágora, refeitório, Templo do Gelo, Shawford) e o 5 inteiro (Black Pits).
+- **Icewind Dale 2, arquivo 7 (medido na `_prova-final` em 26/12, só arquivo; o resto está com o univo-core):**
+  - Mandrágora: o item aqui é `z6genmm`; o `IW6102` o cria no ator `FakeRoot` e o `61PVROOT` o reconhece. Certo no arquivo.
+  - Escama de Ogien: não se aplica. A ficha foi refeita nas regras do BG2, sem Destreza máxima, e o texto bate com o efeito.
+  - Templo do Gelo no capítulo 5 (`IW4103`): a saída pede 31 demônios mortos e há 31. Contagem justa: um que suma sem morrer prende a cena. **A provar em jogo.**
+  - Ponte de Shaengarne (`IW2102`): pede 25 mortos e há 25. Contagem justa, e é ela que faz o Ulbrec reconhecer a ponte. **A provar em jogo.**
+  - Refeitório do Corvo Negro (`IW5200` a `IW5202`): toda saída tem chão alcançável. Obstáculo que "some depois" não aparece no arquivo.
+  - Porta da Rainha Remorhaz e pagamento do Shawford: certos no arquivo, medidos pelo univo-core (as dez portas abrem com `z4amulhs`; ele paga 3.000 com a ponte limpa).
+  - Nas duas contagens justas, nenhum dos que contam foge nem se apaga (univo-core, roteiros lidos). Sobra o jeito de matar: vale para as três o resultado da prova de Kuldahar, do pc-linux.
+
+### Black Pits 1 e 2 (arquivo 5, inteiro; medido no arquivo em 26/12 por duas sessões, com o mesmo resultado)
+Nada a consertar: o EE Fixpack instalado já cobre tudo.
+| Relato | O que medi |
+|---|---|
+| Golens que se dividem sem fim na dificuldade máxima (BP2) | acaba: 1 maior > 5 comuns > 10 menores. O `ohb_t302` pede o item `immune1`, que o menor não tem; a dificuldade soma 12 níveis, e o comum fica em 23, abaixo do limite de 25 |
+| Armadilhas que ignoram o uniforme (BP2) | os quatro `ohbloun` têm o bloco do Fixpack |
+| Roteiro `BPPLOT` que segue com o personagem (BP1 > BG1) | sai sozinho fora das três arenas |
+| Anel do Ladrão de Areia com 1 carga | 8 cargas nas lojas de nível 2 e 3 |
+| Capa +2 fora da lista de exclusão | `CLCK31` está na `ITEMEXCL` |
+| Hogarl usa a poção errada quando ferido | roteiro trocado para a de cura (`POTN52`) |
+| Quedas do Llyrk e depois da vitória do BP2 | a primeira foi consertada na 2.6; a segunda é um relato de 2020 sem confirmação. **Não jogadas aqui** |
 
 ## Recompensas (P82; `DUET-RECOMPENSAS.md`, lido em 26/12/2026)
 Quase tudo ali é escolha do jogador, e escolha é história: não se mexe. Os quatro casos com cara de defeito, lidos nos arquivos da `_prova-e` (nenhum jogado):

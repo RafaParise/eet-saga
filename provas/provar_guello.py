@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import provar_escolha
+import provar_kuldahar
 import provar_saidas as q
 import roteiro_consertado
 
@@ -27,8 +28,8 @@ end
 
 
 def conversa(nome):
-    """como um clique do jogador; seis passos fecham qualquer das conversas dele"""
-    return [(6000, E('ActionOverride(Player1,Dialogue("guello"))')), (2500, f"uvVe('{nome}')"), (300, f"uvLog('{nome}.')")] + [(2000, "uvGuello()")] * 6
+    """seis passos fecham qualquer das conversas dele. Dialogue() dado ao heroi nao abre nada (visto em jogo): quem puxa e ele, ja com uma conversa na conta"""
+    return [(6000, q.eu("guello", "SetNumTimesTalkedTo(1)", "StartDialogNoSet(Player1)")), (2500, f"uvVe('{nome}')"), (300, f"uvLog('{nome}.')")] + [(2000, "uvGuello()")] * 6
 
 
 def fases():
@@ -37,12 +38,13 @@ def fases():
            (12000, " ".join(E(x) for x in ('SetGlobal("BEORN_QUEST","GLOBAL",3)', 'SetGlobal("SPRITE_IS_DEADSHIKATA","GLOBAL",1)', 'SetGlobal("SPRITE_IS_DEAD8008_SALAMANDERS","GLOBAL",12)')) + " uvC:MoveToArea('ID8004')"),
            (4000, perto), (2000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('chegou')")]
     out += conversa("um") + conversa("dois") + [(5000, E("SaveGame(1)")), (500, "uvLog('salvo1')")]
-    out += [(12000, "game:SelectAll() uvC:MoveToArea('ID8003')")] + [(4000, E('ActionOverride("8004_HULKS_DEAD",Kill(Myself))'))] * 3 + [(500, "uvLog('mortos')")]
+    out += [(12000, "game:SelectAll() uvC:MoveToArea('ID8003')")] + [(1500, "uvGuello()")] * 10 + [(500, "uvLog('tarnelm')")]  # o velho Tarnelm puxa conversa na chegada, e conversa aberta para o jogo
+    out += [(4000, provar_kuldahar.BATE)] * 3 + [(500, "uvLog('mortos')")]
     out += [(12000, "game:SelectAll() uvC:MoveToArea('ID8004')"), (4000, perto), (2000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('voltou')")]
     return out + conversa("tres") + [(5000, E("SaveGame(1)")), (500, "uvLog('salvo2')"), (8000, "uvLog('fim')")]
 
 
-PASSOS = ("log:UVREF.chegou foto:chegou log:UVREF.um[.] foto:um log:UVREF.dois[.] foto:dois log:UVREF.salvo1 log:UVREF.mortos foto:mortos "
+PASSOS = ("log:UVREF.chegou foto:chegou log:UVREF.um[.] foto:um log:UVREF.dois[.] foto:dois log:UVREF.salvo1 log:UVREF.tarnelm foto:tarnelm log:UVREF.mortos foto:mortos "
           "log:UVREF.voltou foto:voltou log:UVREF.tres[.] foto:tres log:UVREF.salvo2 foto:fim saves:fim,0 log:UVREF.fim")
 
 
@@ -78,13 +80,18 @@ def main(argv=None):
         novo = roteiro_consertado.consertar(o.original, Path(__file__).with_name("consertos_guello.tph"), ROTEIROS)
         arqs = {n: q.achar(copia / "override", f"{n}.bcs") for n in ROTEIROS}
         antes = {n: f.read_bytes() for n, f in arqs.items()}
+        magia = provar_kuldahar.golpe("comum")  # pega todo inimigo da area: os tres tem o mesmo nome, e a ordem pelo nome so acha o primeiro
         try:
+            for n, b in magia.items():
+                (copia / "override" / n).write_bytes(b)
             for c in CASOS:
                 for n, f in arqs.items():
                     f.write_bytes(novo[n][0] if c == "depois" else antes[n])
                 for z in p.rodar(copia, o.destino, {c: fases()}, {c: PASSOS}, base={c: p.BASE}, juntos=1, extra=q.TELA + LUA).values():
                     print(f"== {c}", *(y[:200] for y in z if y.startswith(("FALA", "ERRO", "nao", "escolhe"))), sep="\n   ")
         finally:
+            for n in magia:
+                (copia / "override" / n).unlink(missing_ok=True)
             for n, f in arqs.items():
                 f.write_bytes(antes[n])
     saida, linhas = julgar({c: ler(o.destino / c / "fim") for c in CASOS})

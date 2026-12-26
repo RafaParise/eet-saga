@@ -141,3 +141,17 @@ def test_a_global_do_gatilho_ja_esta_ligada_ao_entrar_e_a_da_area_so_depois():
     com = lambda z: [i for i, y in enumerate(fs) if z in y]  # noqa: E731
     assert com('SetGlobal("RETURN_TO_LONELYWOOD","GLOBAL",1)') == [entra - 1, entra + 1]
     assert com('SetGlobal("PORTA","ID9712",2)') == [entra + 1]
+
+
+def test_filme_da_primeira_entrada_conta_como_visto():
+    """26/12: id9100#3 toca o HOWSEER ao entrar, o relogio da prova para e o #10 e o #11 ficavam sem leitura"""
+    bloco = lambda pede, faz: f'CR\nCO\nTR\n{pede} "" OB\n{g.NADA}TR\nCO\nRS\nRE\n100AC\n30OB\n{g.NADA}AC\nAC\n{faz}OB\n{g.NADA}AC\nRE\nRS\nCR\n'  # noqa: E731
+    bcs = ("SC\n" + bloco('16399 0 0 0 0 "GLOBALHOW_SEER_MOV"', 167) + bloco('16399 0 0 0 0 "MYAREAFILME"', 167) + bloco('16399 0 0 0 0 "GLOBALOUTRA"', 120) + bloco('16399 0 1 0 0 "GLOBALNEGADA"', 167) + "SC\n").encode()
+    assert g.filmes(bcs, "id9100") == {("HOW_SEER_MOV", "GLOBAL"): 1, ("FILME", "ID9100"): 1}
+    assert g.filmes(bcs, "id9100", menos=0) == {("FILME", "ID9100"): 1}
+
+
+def test_o_protagonista_nao_morre_na_chegada():
+    fs = [y for _, y in g.fases([{"n": 7, "area": "iw6400", "prep": {("A", "GLOBAL"): 6}}])]
+    onde = lambda z: next(i for i, y in enumerate(fs) if z in y)  # noqa: E731
+    assert onde("GiveItemCreate(\"MINHP1\"") < onde("XEquipItem(\"MINHP1\"") < onde("MoveToArea('IW6400')")

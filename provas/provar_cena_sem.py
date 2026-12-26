@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """provar_cena_sem.py - P35/P82, numa COPIA: cena do cenas_frageis.py com a pessoa que a encerra MORTA antes, e com ela viva (o controle) (univo-core, 26/12/2026)
 
-  mordomo   BG2, fortaleza De'Arnise (CUT32M): Roenall invade, morre no patio, e a cena seguinte espera o mordomo (KPDOMO01), que o jogador matou antes
+  mordomo   BG2, fortaleza De'Arnise (CUT32M): Roenall invade, morre no patio, e a cena seguinte espera o mordomo (KPDOMO01), que morreu antes
+            Risco BAIXO: so a conversa dele leva KeepPlot a 11; no jogo, ele teria de morrer entre essa conversa e a morte de Roenall. Aqui a variavel e posta a mao
   clerigo   Trono de Bhaal, Amkethran (AMPRMK2): a briga do monge com o clerigo (AMCLER01), morto de longe antes de a equipe chegar
 Na cena a barra some e o relogio da prova para com ela: se ela nunca acaba, o "fim" nunca sai no registro.
 Uso: python3 provar_cena_sem.py COPIA DESTINO [--casos mordomo,clerigo] [--so-comparar]     duas partidas por caso, 1 a 4 min cada
@@ -30,7 +31,7 @@ def fases(caso, morre):
     return ini + meio + [(20000, "uvLog('espera a cena')"), (3000, "uvLog('livre')"), (3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
 
-PASSOS = "log:UVREF.chegou espera:14 foto:cena " + "log:UVREF.livre " * 2 + "foto:livre log:UVREF.fim saves:s0,1"
+PASSOS = "log:UVREF.chegou " * 2 + "espera:14 foto:cena " + "log:UVREF.livre " * 3 + "foto:livre log:UVREF.fim saves:s0,1"
 
 
 def julgar(linhas):
@@ -64,7 +65,7 @@ def main(argv=None):
         for k, m in todos:
             n = nome(k, m)
             shutil.rmtree(a.destino / n, ignore_errors=True)
-            z = c.p.rodar(copia, a.destino, {n: fases(k, m)}, {n: PASSOS}, base=base, juntos=1, ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"})[n]
+            z = c.p.rodar(copia, a.destino, {n: fases(k, m)}, {n: PASSOS}, base=base, juntos=1, ganchos={**c.p.CAPITULO, "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"})[n]
             (a.destino / f"{n}.txt").write_text("\n".join(z))
             print(f"{n}:", *z, sep="\n   ", flush=True)
     ler = lambda k, m: (a.destino / f"{nome(k, m)}.txt").read_text().splitlines() if (a.destino / f"{nome(k, m)}.txt").exists() else []

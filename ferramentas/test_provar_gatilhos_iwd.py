@@ -92,7 +92,9 @@ def test_ponte_e_mao():
     assert len(g.julgar("ponte", antes, cena("IW2102"))) == 3
     assert "SEM PROVA" in g.julgar("ponte", antes, {**certo, "atores": [{"nome": "Ogre_North", "vivo": True}]})[0]
     assert not g.julgar("mao", cena("ID5000"), cena("ID5001"))
-    assert g.julgar("mao", cena("ID5000"), cena("ID5000"))
+    andou = [{**cena("ID5000"), "heroi": (x, 1)} for x in (1, 2)]
+    assert "andou ate a porta" in g.julgar("mao", *andou)[0]
+    assert "SEM PROVA" in g.julgar("mao", andou[0], andou[0])[0]
 
 
 def test_marketh_tem_de_voltar_e_resolver():
@@ -107,7 +109,9 @@ def test_marketh_tem_de_voltar_e_resolver():
 
 
 def test_ginafae_fala_uma_vez_e_parte():
-    antes = cena("ID8006", {"CDRINGDONE": 1}, [("Ginafae", True)])
+    muda = cena("ID8006", {"CDRINGDONE": 1}, [("Ginafae", True)])
+    antes = {**muda, "atores": [{**muda["atores"][0], "falou": 1}]}
+    assert "nem abriu" in g.julgar("ginafae", {**muda, "atores": [{**muda["atores"][0], "falou": 0}]}, antes)[0]
     assert not g.julgar("ginafae", antes, cena("ID8006"))
     assert "nao parte" in g.julgar("ginafae", antes, antes)[0]
     assert "se repete" in g.julgar("ginafae", {**antes, "local": {}}, cena("ID8006"))[0]
@@ -115,7 +119,7 @@ def test_ginafae_fala_uma_vez_e_parte():
 
 
 def test_andora_acusa_manso_e_parado():
-    povo = lambda hostil, x: {**cena("IW4000"), "atores": [{"nome": f"02_{i}", "vivo": True, "hostil": hostil, "xy": (x, i)} for i in range(28)]}  # noqa: E731
+    povo = lambda hostil, x: {**cena("IW4000"), "atores": [{"nome": "none", "ficha": "0dogwld", "roteiros": {"40ANDORA"}, "vivo": True, "hostil": hostil, "xy": (x, i)} for i in range(28)]}  # noqa: E731
     assert not g.julgar("andora", povo(False, 1), povo(True, 2))
     assert "mansos" in g.julgar("andora", povo(False, 1), povo(False, 2))[0]
     assert "saiu do lugar" in g.julgar("andora", povo(False, 1), povo(True, 1))[0]

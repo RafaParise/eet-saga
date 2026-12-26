@@ -36,6 +36,8 @@ SAREVOK = ["sarevok", "sarevok-imoen", "sarevok-morta"]
 PARECIDOS = ["arena", "ponte", "mao", "marketh", "ginafae", "andora"]
 CAPITAES = [*(f"Bugbear_Captain_{i}" for i in range(1, 6)), "Ogre_North", "Ogre_South"]
 CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo", *PARECIDOS, *SAREVOK]
+PORTA_DA_MAO = "clique:262,196 espera:12 clique:262,196 "  # o meio da saida To5001 (280,210 no mapa), com a vista no canto de cima. A ponte levadica da foto, em (760,534), NAO e a saida (26/12)
+ALDEAO = "40ANDORA"  # o roteiro da cidade: no save os aldeoes perdem o nome do mapa
 MORTO, INATIVA, CAIDO = 0x800 | 0x400 | 0x200 | 0x100 | 0x80 | 0x40, 0x100, 0x1
 # o heroi do save tem 12 de vida: em 25/12 o bando do Vaarglan o matou antes de a cena ser gravada
 IMORTAL = [(700, E('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0))')), (700, E('ActionOverride(Player1,XEquipItem("MINHP1",Myself,SLOT_RING_LEFT,EQUIP))'))]
@@ -156,17 +158,17 @@ def fases(caso, l):
     elif caso == "ponte":
         out = vai("IW2102", 1547, 1560) + IMORTAL + [(300, "uvLog('cena')"), (30000, salva(1))] + um + [(300, E(f'Kill("{q}")')) for q in CAPITAES] + [(1000, g(SPRITE_IS_DEAD2102_GTH=30)), (8000, "")]
     elif caso == "mao":
-        out = [(300, g(IWD_CHAPTER=6))] + vai("ID5000", 420, 400) + [(300, "uvLog('cena')"), (3000, salva(1))] + um + [(1000, E("ActionOverride(Player1,MoveToPoint([264.173]))")), (15000, "")]
+        out = [(300, g(IWD_CHAPTER=6))] + vai("ID5000", 420, 400) + [(25000, "uvLog('cena')"), (500, E('MoveViewPoint([0.0],INSTANT)')), (3000, salva(1))] + um + [(45000, "")]  # os 25 s: a cena do Enviado de Larrel. Quem anda e o clique do `passos`: ordem de andar leva ate a porta e nao a atravessa (26/12)
     elif caso == "marketh":  # o prazo de um dia do anel vira um segundo: o que se mede e a volta dele
         out = vai("ID8007", 1400, 340) + IMORTAL + [(25000, "uvLog('cena')"), (3000, salva(1))] + um + [
             (500, g(Marketh_Ring=5) + " " + E('SetGlobalTimer("CDGinaRingTimer","GLOBAL",1)')), (30000, "")]
     elif caso == "ginafae":
-        fala = E('ActionOverride(Player1,StartDialogNoSet("Ginafae"))')
+        fala = E('ActionOverride("Ginafae",StartDialogNoSet(Player1))')  # pelo lado dela: a ordem dada ao heroi nao abriu nada (26/12)
         out = [(300, g(Marketh_Ring=5, Malavon_Curse=1, Ginafae_Eye=1, Ginafae_Promise=1) + " " + E('SetGlobalTimer("CDGinaRingTimer","GLOBAL",1)'))] + vai("ID8006", 740, 1200) + IMORTAL + [
             (2000, fala), (15000, "uvLog('cena')"), (3000, salva(1))] + um + [
             (500, g(Marketh_Ring=7, Marketh_Gone=1) + " " + E('ActionOverride(Player1,GiveItemCreate("PNull",Myself,1,0,0))') + " uvQuer = 'encontrei esta po'"), (1500, fala), (20000, "")]
     elif caso == "andora":
-        out = vai("IW4000", 2850, 1200) + IMORTAL + [(300, "uvLog('cena')"), (4000, salva(1))] + um + [(500, E('SetGlobal("TEAM_2","IW4000",1)')), (20000, "")]
+        out = vai("IW4000", 2850, 1200) + IMORTAL + [(300, "uvLog('cena')"), (4000, salva(1))] + um + [(500, E('SetGlobal("TEAM_2","IW4000",1)')), (30000, ""), (500, E('ActionOverride(Player1,JumpToPoint([3000.600]))')), (25000, "")]  # quem esta longe demora: 5 dos 29 mansos aos 20 s, 3 aos 60 s, todos ao norte. Entao o heroi vai ate la
     else:
         out = vai("ID1100", 760, 700) + [(3000, salva(1))] + um + [(6000, g(FREED_EVERARD=1))]
     out += [(4000, salva(2)), (300, "uvLog('dois')")]
@@ -177,7 +179,7 @@ def fases(caso, l):
 
 def passos(caso):
     # a cena para o relogio das fases: quem tem cena antes do 1o save ganha prazo proprio para ela (Vaarglan, 25/12: a luta estava certa na foto e o prazo acabou)
-    return "log:UVREF.cena " * (4 if caso in ("vaarglan", "purvis", *PARECIDOS) else 0) + "log:UVREF.um " * 5 + "saves:s1,1 foto:um " + "log:UVREF.dois " * 5 + "saves:s2,1 foto:dois log:UVREF.fim"
+    return "log:UVREF.cena " * (4 if caso in ("vaarglan", "purvis", *PARECIDOS) else 0) + "log:UVREF.um " * 5 + "saves:s1,1 foto:um " + (PORTA_DA_MAO if caso == "mao" else "") + "log:UVREF.dois " * 5 + "saves:s2,1 foto:dois log:UVREF.fim"
 
 
 def ler(save, area):
@@ -186,7 +188,7 @@ def ler(save, area):
     o, n = struct.unpack_from("<II", g, 0x38)
     glob = {g[o + 84 * i:o + 84 * i + 32].split(b"\0")[0].decode("latin-1").upper(): struct.unpack_from("<i", g, o + 84 * i + 0x28)[0] for i in range(n)}
     a = next((d for q, d in pas.ler_sav(pas.arquivo(save, "baldur.sav").read_bytes()).items() if q.upper() == f"{area.upper()}.ARE"), None)
-    out = {"glob": glob, "local": {}, "atores": [], "saidas": {}, "portas": {}, "onde": res(g[struct.unpack_from("<I", g, 0x20)[0] + 0x18:][:8]).upper()}
+    out = {"glob": glob, "local": {}, "atores": [], "saidas": {}, "portas": {}, "onde": res(g[struct.unpack_from("<I", g, 0x20)[0] + 0x18:][:8]).upper(), "heroi": struct.unpack_from("<HH", g, struct.unpack_from("<I", g, 0x20)[0] + 0x20)}
     if a is None:
         return out
     nome = lambda z: z[:32].split(b"\0")[0].decode("latin-1")  # noqa: E731
@@ -200,7 +202,8 @@ def ler(save, area):
             c = a[co:co + ct]
             est = struct.unpack_from("<I", c, 0x20)[0] | CAIDO * caido(c)
             out["atores"].append({"nome": nome(r), "interno": res(c[0x280:0x2A0]), "ficha": res(r[0x80:0x88]).lower().lstrip("*"), "hostil": c[0x270] >= 200, "vivo": not est & 0xFC0, "estado": est,
-                                  "vida": struct.unpack_from("<h", c, 0x24)[0], "xy": struct.unpack_from("<HH", r, 0x20), "locais": c.count(b"IWIHIDDEN") + c.count(b"IwIHidden")})
+                                  "vida": struct.unpack_from("<h", c, 0x24)[0], "xy": struct.unpack_from("<HH", r, 0x20), "falou": struct.unpack_from("<I", r, 0x44)[0],
+                                  "roteiros": {res(x[q:q + 8]).upper() for x, de, ate in ((r, 0x50, 0x80), (c, 0x248, 0x270)) for q in range(de, ate, 8)}, "locais": c.count(b"IWIHIDDEN") + c.count(b"IwIHidden")})
     o, n = struct.unpack_from("<I", a, 0x5C)[0], struct.unpack_from("<H", a, 0x5A)[0]
     out["saidas"] = {nome(a[o + 196 * i:]): not struct.unpack_from("<I", a, o + 196 * i + 0x60)[0] & INATIVA for i in range(n) if struct.unpack_from("<H", a, o + 196 * i + 0x20)[0] == 2}
     n, o = struct.unpack_from("<II", a, 0xA4)
@@ -277,17 +280,19 @@ def julgar(caso, s1, s2, trolls=()):
         la = [any(x["nome"].lower() == "ginafae" and x["vivo"] for x in s["atores"]) for s in (s1, s2)]
         if s1["onde"] != "ID8006" or not la[0]:
             return [f"SEM PROVA: em {s1['onde']}, Ginafae presente={la[0]}"]
+        if not any(x["falou"] for x in s1["atores"] if x["nome"].lower() == "ginafae"):
+            return ["SEM PROVA: a conversa com ela nem abriu"]
         ruim = [] if s1["local"].get("CDRINGDONE") == 1 else [f"o aviso da troca do anel nao fechou e se repete: CDRingDone={s1['local'].get('CDRINGDONE')}, era 1"]
         return ruim + (["sem o Marketh e com a pocao, ela nao parte"] if la[1] else [])
     if caso == "andora":
-        z = [{x["nome"]: x for x in s["atores"] if x["vivo"] and (x["nome"].startswith("02_") or x["nome"] == "Odea")} for s in (s1, s2)]
-        if s1["onde"] != "IW4000" or len(z[0]) < 28 or any(x["hostil"] for x in z[0].values()):
-            return [f"SEM PROVA: em {s1['onde']}, {len(z[0])} aldeoes, ja inimigos {sum(x['hostil'] for x in z[0].values())}"]
-        mansos = sorted(n for n, x in z[1].items() if not x["hostil"])
-        andou = [n for n, x in z[1].items() if n in z[0] and x["xy"] != z[0][n]["xy"]]
+        z = [[x for x in s["atores"] if x["vivo"] and ALDEAO in x["roteiros"]] for s in (s1, s2)]
+        if s1["onde"] != "IW4000" or len(z[0]) < 28 or any(x["hostil"] for x in z[0]):
+            return [f"SEM PROVA: em {s1['onde']}, {len(z[0])} aldeoes, ja inimigos {sum(x['hostil'] for x in z[0])}"]
+        mansos = sorted((x["ficha"], x["xy"]) for x in z[1] if not x["hostil"])
+        andou = {x["xy"] for x in z[1]} - {x["xy"] for x in z[0]}
         return ([f"atacada a cidade, {len(mansos)} seguem mansos: {mansos}"] if mansos else []) + ([] if andou else ["inimigos, mas nenhum saiu do lugar"])
     if caso == "mao":
-        return [f"SEM PROVA, a equipe nem estava la fora: {s1['onde']}"] if s1["onde"] != "ID5000" else [] if s2["onde"] == "ID5001" else [f"andou ate a porta e ficou em {s2['onde']}"]
+        return [f"SEM PROVA, a equipe nem estava la fora: {s1['onde']}"] if s1["onde"] != "ID5000" else [] if s2["onde"] == "ID5001" else ["SEM PROVA: o clique nao tirou o heroi do lugar"] if s1.get("heroi") == s2.get("heroi") else [f"andou ate a porta e ficou em {s2['onde']}"]
     ruim = [] if s1["saidas"].get("To1101") is False else ["o templo ja nasce aberto: a prova nao mediu a cena"]
     return ruim + ([] if s2["saidas"].get("To1101") else ["Everard solto e a entrada do templo continua desligada"]) + ([] if s2["portas"].get("AR1100TowerDoor") else ["Everard solto e a porta continua fechada"])
 

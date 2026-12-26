@@ -67,6 +67,16 @@ def test_remendo_troca_so_a_acao_de_saida():
             q.remendar(ruim, 0, acoes)
 
 
+def test_remendar_deixa_quieta_a_copia_que_ja_tem_o_conserto():  # a candidata com o 1450, na bateria da EET (26/12): dava "nao tem saida"
+    import struct
+    acao = 'AddJournalEntry(1,INFO)\r\nSetGlobal("bd_mkhiin_join","global",1)'
+    cab = 0x34
+    d = b"DLG V1.0" + struct.pack("<11I", 1, cab, 1, cab + 16, cab + 48, 0, cab + 48, 0, cab + 48, 1, 0) + struct.pack("<4I", 1, 0, 1, 0xFFFFFFFF) + struct.pack("<5I8sI", 4 | 8, 0, 0, 0, 0, b"", 0) + struct.pack("<II", cab + 56, len(acao)) + acao.encode()
+    assert q.remendar(d, 0, acao.replace("\r", "")) == d
+    with pytest.raises(ValueError):
+        q.remendar(d, 0, "EscapeArea()")
+
+
 def test_quem_ja_saiu_fala_sozinho():
     tem = lambda c, x: any(x in y for _t, y in q.fases(c))  # noqa: E731
     assert tem("familia-depois", "KeldornLeave") and not tem("familia-depois", "StartDialogOverride") and tem("jaheira-depois", "StartDialogOverride")

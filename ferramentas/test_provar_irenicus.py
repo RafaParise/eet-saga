@@ -50,9 +50,15 @@ def test_a_arma_conta_o_acerto_e_tira_vida_por_efeito():
     assert i.quantos(["golpe 0 1 0 1", "golpe 0 3 1 1", "golpe 0 4 1 1", "golpe 1 2 0 1"]) == {0: 3}
 
 
-def test_o_medidor_so_mede():
-    """26/12: 16 combates com acerto e nenhum fim, com e sem conserto: a arma acertava e a vida nao baixava. Quem diz que baixou e um roteiro a parte"""
+def test_o_medidor_fica_fora_de_quem_se_prova():
+    """26/12: 16 combates com acerto e nenhum fim, com e sem conserto: a arma acertava e a vida nao baixava. Quem diz que baixou e um observador; dentro do Irenicus a medida podia ser a causa da falha"""
     m = i.medidor(BCS)
-    assert m.startswith(b'SC\nCR\nCO\nTR\n16407 30 0 0 0 "" "" OB\n') and m.endswith(b"RE\nRS\nCR\nSC\n")
-    assert m.count(b"100AC\n30OB\n") == 1 and b'"GLOBALUVBAIXO"' in m
-    assert sum('ChangeAIScript("uvmede",RACE)' in x for _, x in i.fases(4, [(1, 2), (3, 4)])) == 4 + i.CEDO
+    assert m.count(b'16407 30 0 0 0 "" "" OB\n0 0 0 0 0 0 0 0 0 0 0 0 "hellslay"OB') == 1 and m.count(b'"GLOBALUVBAIXO"') == 2
+    c = i.observador(bytes(range(256)) * 3)
+    assert len(c) == 768 and c[0x248:0x250] == b"uvmede\0\0" and c[0x280:0x286] == b"uvolho" and c[0x250:0x254] == b"None"
+    f = [x for _, x in i.fases(4, [(1, 2), (3, 4), (5, 6)])]
+    assert sum('CreateCreature("uvolho",[5.6]' in x for x in f) == 1 and not any("ChangeAIScript" in x for x in f)
+
+
+def test_no_controle_so_conta_ate_o_golpe_seguinte():
+    assert i.ler(["cedo 0 2 0 0", "cedo 0 2 0 1", "cedo 0 3 1 1", "cedo 1 1 0 1", "cedo 1 1 1 1"], "cedo") == {0: False, 1: True}

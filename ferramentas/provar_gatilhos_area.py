@@ -25,6 +25,7 @@ import historia_intacta as h  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_cancoes as can  # noqa: E402
 import provar_estresse_recrutas as pe  # noqa: E402
+import provar_gatilhos_iwd as iw  # noqa: E402
 import provar_volta as v  # noqa: E402
 
 LONGE = 2 ** 30
@@ -90,6 +91,20 @@ def calar(irmaos, g, prep, area):
     return out
 
 
+def filmes(bcs, area, menos=-1):
+    """{(variavel, escopo): 1} dos blocos que so tocam um filme na primeira entrada (id9100#3, HOWSEER): o filme para o relogio da prova, e em jogo quem chega ao gatilho ja o viu. menos: o bloco que se prova"""
+    out = {}
+    for k, b in enumerate(BLOCO.findall(bcs)):
+        pede = re.findall(rb"(?m)^(\d+) (-?\d+) (\d+) \d+ -?\d+ (?:\[[^\]]*\] )?\"([^\"]*)\" \"[^\"]*\" OB", b.split(b"RS", 1)[0])
+        if k == menos or len(pede) != 1 or not re.search(rb"(?m)^(?:\d+)?AC\r?\n167OB", b):
+            continue
+        num, valor_, nao, nome = pede[0]
+        if (num, valor_, nao) == (b"16399", b"0", b"0") and len(nome) > 6:
+            onde, var = nome[:6].decode().upper(), nome[6:].decode().upper()
+            out[var, area.upper() if onde == "MYAREA" else onde] = 1
+    return out
+
+
 def sinal(resp, prep, area):
     """(variavel, escopo, valor) que a resposta muda e que serve de prova; None = so a cena"""
     for _, acoes in resp:
@@ -117,7 +132,8 @@ def planejar(l, gat, dono):
             motivo = "depende de " + ", ".join(sorted(outras))
         if g["roteiro"] not in blocos:
             blocos[g["roteiro"]] = h.bcs(l.ler(g["roteiro"], "bcs"))
-        out.append({"id": f"{g['roteiro']}#{g['bloco']}", "area": area, "jogo": g["jogo"], "faz": g["faz"], "prep": prep, "motivo": motivo, "antes": {} if motivo else calar(irmaos[g["roteiro"]], g, prep, area),
+        visto = {k: x for k, x in filmes(l.ler(g["roteiro"], "bcs"), area, g["bloco"]).items() if k not in prep}
+        out.append({"id": f"{g['roteiro']}#{g['bloco']}", "area": area, "jogo": g["jogo"], "faz": g["faz"], "prep": prep, "motivo": motivo, "antes": {} if motivo else {**visto, **calar(irmaos[g["roteiro"]], g, prep, area)},
                     "sinal": sinal(blocos[g["roteiro"]][g["bloco"]][1], prep, area), "cena": any(n in gc.CENA for n, _ in g["faz"])})
     return out
 
@@ -142,8 +158,9 @@ def marcar(bcs, quais):
 
 def fases(lote):
     """lote = [gatilho com "n"]. Cada um: por as variaveis, ir a area, por de novo, dar tempo ao roteiro e ler a marca.
-    As globais vao tambem ANTES de entrar: ha area que devolve a equipe, abre conversa ou cena logo na chegada (id9707, id9712, id9713, id9100, 26/12), e a variavel chegava tarde, como nunca chega em jogo"""
-    out = []
+    As globais vao tambem ANTES de entrar: ha area que devolve a equipe, abre conversa ou cena logo na chegada (id9707, id9712, id9713, id9100, 26/12), e a variavel chegava tarde, como nunca chega em jogo.
+    O protagonista nao morre: em id9603 e iw6400 ele morria ao chegar, e o gatilho constava como calado (26/12)"""
+    out = [(500, "uvA('SetGlobal(\"UVP169\",\"GLOBAL\",1)')"), *iw.IMORTAL]
     for x in lote:
         a = x["area"].upper()
         poe, antes = (" ".join(E(f'SetGlobal("{k}","{onde}",{val})') for (k, onde), val in x.get(q, {}).items()) for q in ("prep", "antes"))

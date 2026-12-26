@@ -365,10 +365,9 @@ def conferir(snaps, faltou, andou=True):
         for q, f in s["equipe"].items():
             if q in a["equipe"] and f["estado"] & ~a["equipe"][q]["estado"]:
                 ruim.append(f"{nome}: {q} com estado {f['estado']:#x} que nao tinha no comeco")
-    if not andou:
-        ruim.append("UVT1 nao andou depois da luta, nem com a ordem repetida por 150 s")
-    elif "UVT1" in vc["equipe"] and vc["equipe"]["UVT1"]["pos"] == snaps["lutou"]["equipe"].get("UVT1", {}).get("pos"):
-        ruim.append("UVT1 nao andou depois da luta")
+    # quem julga e a posicao no save: com alguem parado no ponto exato a ordem de andar nunca termina, e a pessoa que chegou a 6 pontos dele levava culpa (pesadelo 4/4, 26/12)
+    if "UVT1" in vc["equipe"] and vc["equipe"]["UVT1"]["pos"] == snaps["lutou"]["equipe"].get("UVT1", {}).get("pos"):
+        ruim.append("UVT1 nao andou depois da luta" + ("" if andou else ", nem com a ordem repetida por 150 s"))
     if mudou := [q for q, f in vc["equipe"].items() if q in re_["equipe"] and outra_ficha(f, re_["equipe"][q])]:
         ruim.append("recarregou: a equipe nao e a mesma que se gravou: " + ", ".join(mudou))
     return ruim

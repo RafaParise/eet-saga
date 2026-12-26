@@ -31,7 +31,7 @@ def fases(caso):
             (2500, "game:SelectAll() game:CenterOnGroupLeader() " + c.E("SaveGame(1)")), (500, "uvLog('salvo1.')"), (20000, c.E(f'SetGlobal("{ALERTA}","{AREA}",1)')), (2500, c.E("SaveGame(1)")), (500, "uvLog('salvo2.')"), (500, "uvLog('fim')")]
 
 
-PASSOS = "log:UVREF.chegou foto:chegou log:UVREF.salvo1[.] saves:s1,1 log:UVREF.salvo2[.] saves:s2,1 foto:fim log:UVREF.fim"
+PASSOS = "log:UVREF.chegou " * 2 + "foto:chegou log:UVREF.salvo1[.] saves:s1,1 log:UVREF.salvo2[.] saves:s2,1 foto:fim log:UVREF.fim"
 
 
 def lugares(pasta):
@@ -105,7 +105,7 @@ def main(argv=None):
                     alvo.write_bytes(velho)
                 else:
                     alvo.unlink(missing_ok=True)
-                print(f"{caso}:", *c.p.rodar(copia, a.destino, {caso: fases(caso)}, {caso: PASSOS}, base=base, juntos=1)[caso], sep="\n   ", flush=True)
+                print(f"{caso}:", *c.p.rodar(copia, a.destino, {caso: fases(caso)}, {caso: PASSOS}, base=base, juntos=1, ganchos=c.p.CAPITULO)[caso], sep="\n   ", flush=True)
         finally:
             alvo.write_bytes(velho) if velho is not None else alvo.unlink(missing_ok=True)
     m = {}

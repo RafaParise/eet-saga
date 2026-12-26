@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P174: Black Pits inteiro medido, nada a consertar; IWD2 em parte. P184: guia com mais 16 missões (224). P177: a prova da Mão clicava na porta errada
+- P166: a queda das 10h58 era a sonda da Neera repetindo a 035850
+- P166: quedas da Neera fechadas, eram da prova (sod da semente 167 certo de ponta a ponta)
+- P177: prova da mão clica na porta, Ginafae fala pelo lado dela, aldeoes achados pelo roteiro; filas da montagem e da bateria do 1540
 - P174: contagens de mortes na bateria de leitura; Firamb01 lido, a conta esta certa
 - 1540 (recusado no primeiro encontro espera) e 1570 (Guello) no mod, com a lista por leva; ainda não montados
 - 1580 reservado
