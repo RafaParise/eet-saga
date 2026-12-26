@@ -442,6 +442,15 @@ def bloco(menu, nome):
     return menu[a:menu.index("\n}", m.start()) + 2]
 
 
+PECA = re.compile(r"\n\t\w+\n\t\{\n(?:(?!\t\})[^\n]*\n)*\t\}")
+
+
+def sem_pintura(menu):
+    """o menu sem o que o univo_item e o univo_bolsa poem de proposito (o botao da tinta e a cor por cima dos icones) e sem linha vazia"""
+    menu = PECA.sub(lambda m: "" if re.search(r"\buvIt(Ic|Abre)", m[0]) else m[0], menu)
+    return "\n".join(x.rstrip() for x in menu.splitlines() if x.strip())
+
+
 def conferir(jogo):
     ov = {f.name.upper(): f for f in (jogo / "override").iterdir()}
     menu = ov["UI.MENU"].read_text(encoding="utf-8", errors="replace")
@@ -456,7 +465,7 @@ def conferir(jogo):
               if not (FONTE / "menus" / f"{n}.menu").is_file() or (FONTE / "menus" / f"{n}.menu").read_text(encoding="utf-8").strip() != x.strip()]
     for f in sorted((FONTE / "menus").glob("*.menu")):
         texto = f.read_text(encoding="utf-8").strip()
-        if texto not in menu:
+        if texto not in menu and sem_pintura(texto) != sem_pintura(bloco(menu, f.stem) or ""):
             falhas.append(f"menu {f.stem} nao e o do projeto")
         for tipo, nome in re.findall(r"\b(bam|mosaic|scrollbar)\s+['\"]?(UI2\w+)", texto):
             if f"{nome}.{'MOS' if tipo == 'mosaic' else 'BAM'}" not in ov:

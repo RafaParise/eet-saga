@@ -1,4 +1,4 @@
-"""Efeito com maximo menor que o minimo e acusado, dado de dano nao; a Lanca e a nuvem tem de estar como o texto e o IWD1 mandam. Sem jogo."""
+"""Efeito com maximo menor que o minimo e acusado, dado de dano nao; a Lanca e a nuvem tem de estar como o texto e o IWD2 original mandam. Sem jogo."""
 import struct
 
 import faixas_certas as fc
@@ -30,5 +30,5 @@ def test_o_brilho_da_lanca_nao_pede_salvamento():
 
 
 def test_a_nuvem_do_golem():
-    assert ve("iwin991", (318, 0, 0, 0), (13, 5, 0, 0), (13, 9, 6, 4), (12, 2, 6, 0)) == []
+    assert ve("iwin991", (318, 0, 0, 0), (13, 4, 0, 0), (13, 6, 5, 4), (12, 1, 10, 0)) == []
     assert len(ve("iwin991", (318, 5, 0, 0), (13, 9, 6, 0), (13, 2, 6, 4), (12, 1, 8, 0))) == 2

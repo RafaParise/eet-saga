@@ -17,6 +17,13 @@ def quadro(w, h, cor, furo=None):
 
 
 class Teste(unittest.TestCase):
+    def test_a_pintura_por_cima_nao_conta_como_menu_velho(self):
+        base = "menu\n{\n\tname 'X'\n\tbutton\n\t{\n\t\tarea 1 2 3 4\n\t}\n}"
+        pinta = "\n\tlabel\n\t{\n\t\tenabled \"uvItIcTem('weapon0',1)\"\n\t}\n"
+        self.assertEqual(u.sem_pintura(base[:-1] + pinta + "}"), u.sem_pintura(base))
+        self.assertNotEqual(u.sem_pintura(base[:-1] + pinta.replace("uvItIcTem", "outraCoisa") + "}"), u.sem_pintura(base))
+        self.assertNotEqual(u.sem_pintura(base.replace("1 2 3 4", "1 2 3 5")), u.sem_pintura(base))
+
     def test_mos_ida_e_volta(self):
         im = quadro(130, 70, (10, 200, 30, 255), (129, 69))
         im.putpixel((0, 0), (0, 255, 0, 255))  # verde puro opaco nao pode virar furo

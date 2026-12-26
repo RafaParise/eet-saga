@@ -95,7 +95,7 @@ def julgar(visto, pasta):
     for o, r, k, itens in visto:
         raca, sr = RACAS[r]
         onde = f"{raca} {CLASSES[k][0] if k else 'classes'}"
-        ruim += [f"{onde}: '{t}' aparece {q} vezes" for t, q in Counter(t for _, _, t in itens).items() if q > 1]
+        ruim += [f"{onde}: '{t}' aparece {q} vezes" for t, q in Counter(t.lower() for _, _, t in itens).items() if q > 1]
         if o == "classes":
             col = req[0].index(raca) + 1
             quer = {x[0] for x in req[1:] if x[col] != "0"} & {n for n, _ in CLASSES.values()}

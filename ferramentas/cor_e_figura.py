@@ -27,6 +27,7 @@ import hashlib
 import io
 import json
 import math
+import re
 import struct
 import sys
 import zlib
@@ -242,8 +243,9 @@ def das_partes(cor, cl):
     return {k & 15: v for k, v in cor.items() if k >> 4 == LUGAR[cl] and k & 15 < 7}
 
 
-def levanta(j, graus, arte=None):
-    """{item: ficha} com o que cada um mostra em cada lugar, e os achados que não dependem dos originais"""
+def levanta(j, graus, arte=None, grandes=None):
+    """{item: ficha} com o que cada um mostra em cada lugar, e os achados que não dependem dos originais.
+    `grandes` = {letras do boneco gigante: letras do comum}: parte que já falta no comum da mesma altura não é falta do ampliado"""
     arte = arte or Arte(j, graus)
     desenho = arte.desenho
     novas = sorted({(x[2], x[3], x[4]) for x in cob.corpos(j)[0] if x[1] == "novo"})
@@ -288,7 +290,8 @@ def levanta(j, graus, arte=None):
         for q in sorted(usadas):
             com = [a for a in d if tem(d[a][1], q)]
             if len(com) * 2 > len(d):
-                achados += [("ALTURA", a, letras, PARTES[q]) for a in d if falta(d[a][1], q)]
+                achados += [("ALTURA", a, letras, PARTES[q]) for a in d if falta(d[a][1], q)
+                            and not (letras in (grandes or {}) and (x := desenho(f"{a}{grandes[letras]}G1", QUADROS)) and falta(x[1], q))]
     return fichas, achados
 
 
@@ -327,11 +330,17 @@ def compara(fichas, originais, lim):
     return out
 
 
-def separa(achados, fichas, originais, achados_la, base=None, motivos=None):
+def ampliadas(jogo):
+    """{letras do boneco gigante: letras do comum} do componente 1200: a mesma arte, maior; {} se ele nao estiver la"""
+    p = Path(jogo) / "univo_eet/lib/gigantes.tph"
+    return {novas: velhas for velhas, novas in re.findall(r"STRING_EQUAL_CASE ~(\w\w)~ BEGIN\s+WRITE_ASCII 0x22 ~(\w\w)~", p.read_text(encoding="utf-8"))} if p.exists() else {}
+
+
+def separa(achados, fichas, originais, achados_la, base=None, motivos=None, grandes=None):
     """(sem motivo, com motivo). Motivos: "de fábrica" = há lá um item com o mesmo ícone, letras e tintas (o nome pode ter mudado ao portar);
     "arte original" = figura e boneco são, byte a byte, os de lá, e então a parte que falta num deles já falta lá; a altura da raça nova responde pela de origem.
     "sem efeito" = NEM APARECE: a tinta não acha a parte em desenho nenhum, e figura e boneco saem iguais. `motivos` = {"TIPO ITEM": "por quê"}, com curingas"""
-    base, aberto, motivo = base or {}, [], []
+    base, grandes, aberto, motivo = base or {}, grandes or {}, [], []
     iguais, artes = collections.defaultdict(set), collections.defaultdict(set)
     for j, x in originais.items():
         for f in x.values():
@@ -354,6 +363,10 @@ def separa(achados, fichas, originais, achados_la, base=None, motivos=None):
             if not de and t == "COR":
                 la = [f"{j}: {x[n]['distância']}, figura {x[n]['cor da figura']}" for j, x in originais.items() if n in x and x[n]["distância"] is not None]
                 d += "; no comprado, " + ("; ".join(la) if la else "não existe com esse nome")
+        if not mot and l in grandes and t in ("ALTURA", "SÓ NA FIGURA", "SÓ NO MAPA"):
+            # o gigante e o boneco comum ampliado: o que falta nele tem de faltar igual no comum, la no comprado
+            de = [j for j, a in achados_la.items() if any(x[0] == t and x[2:4] == (grandes[l], d) and (t != "ALTURA" or x[1] == base.get(n, n)) for x in a)]
+            mot = de and f"boneco {grandes[l]} ampliado, igual ao de fábrica"
         mot = f"{mot}: {', '.join(sorted(de))}" if mot else ""
         if not mot:
             mot = next((m for k, m in (motivos or {}).items() if fnmatch.fnmatchcase(f"{t} {n}", k)), "")
@@ -451,7 +464,8 @@ def main(argv=None):
         j = cob.Jogo(o.jogo, o.ferramentas)
         graus = degrades(j)
         arte = Arte(j, graus)
-        fichas, achados = levanta(j, graus, arte)
+        grandes = ampliadas(o.jogo)
+        fichas, achados = levanta(j, graus, arte, grandes)
         orig, achados_la, jogos = {}, {}, {}
         for p in o.originais:
             x = jogos[p.name] = cob.Jogo(p, o.ferramentas)
@@ -464,7 +478,7 @@ def main(argv=None):
         return 2
     lim = regua(orig)
     lim_tons = regua(orig, dos_tons)
-    aberto, motivo = separa(achados + compara(fichas, orig, lim), fichas, orig, achados_la, cob.bases(o.ferramentas), json.loads(o.motivos.read_text(encoding="utf-8")) if o.motivos else {})
+    aberto, motivo = separa(achados + compara(fichas, orig, lim), fichas, orig, achados_la, cob.bases(o.ferramentas), json.loads(o.motivos.read_text(encoding="utf-8")) if o.motivos else {}, grandes)
     txt = relatorio(fichas, aberto, motivo, lim, lim_tons)
     longe = sorted((n for n, f in fichas.items() if (dos_tons(f) or 0) > lim_tons.get(f["classe"], math.inf)), key=lambda n: -dos_tons(fichas[n]))
     txt += f"\n## Tons claros ou escuros de outra cor (não reprova): {len(longe)} itens\n\n"

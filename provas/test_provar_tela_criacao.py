@@ -38,3 +38,7 @@ def test_a_foto_dos_kits_espera_o_jogo_anotar_a_classe_certa():
 def test_o_xama_nao_tem_pagina_de_kits():
     p = t.passos([1], [10, 11])
     assert "kits.1.20" in p and "kits.1.21" not in p and p.endswith("foto:r1-c11-depois")
+
+
+def test_o_mesmo_nome_com_outra_maiuscula_e_repetido(over):  # o gnomo mago via "Ilusionista" e "ilusionista" (25/12)
+    assert "2 vezes" in t.julgar(t.ler("UVREF kits 1 2 <0#10#berserker|1#25151#Berserker>"), over)[0]

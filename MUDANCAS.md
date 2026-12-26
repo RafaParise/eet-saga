@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P169: prova dos trolls le o inconsciente nos efeitos da ficha e a Imoen entra ja saudada
+- Conferencias: boneco ampliado, pintura por cima do menu e texto do P19 não são defeito; pedidos P219 a P221 (legenda das palavras de feitiço)
+- P217 e P218: dois pacotes de palavras de feitiço (versão 2)
+- Queda das 21h57 com dono
 - Falta o número do componente
 - P181: componente 1250, feitiços com teto valem também em Legado de Bhaal (gerador, 98 decisões, conferência em 0 numa cópia
 - P184: o guia segue a cadeia até a área, ganha o grupo dos companheiros, liga 24 entradas que o jogo esqueceu e se refaz com os números da montagem

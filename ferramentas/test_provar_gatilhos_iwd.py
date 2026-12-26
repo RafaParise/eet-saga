@@ -1,4 +1,6 @@
 """P169: o julgamento dos trolls separa defeito do jogo de golpe que nao chegou, e reconhece a ficha com a 1a letra trocada pelo save. Sem jogo."""
+import struct
+
 import provar_gatilhos_iwd as g
 import pytest
 
@@ -26,6 +28,17 @@ def test_fogo_que_nao_mata_e_defeito():
 def test_troll_de_pe_depois_do_golpe_e_defeito_mesmo_que_o_fogo_mate():
     assert "nao o derrubou" in g.julgar("trolls", save("roll", 1, estado=0), save("roll", 0, False), ["troll"])[0]
     assert "o fogo nao matou" in g.julgar("trolls", save("roll", 1, estado=0), save("roll", 1), ["troll"])[0]
+
+
+def test_inconsciente_se_le_nos_efeitos_e_nao_no_campo_de_estado():
+    def ficha(*ops):
+        c = bytearray(0x2D4 + 264 * len(ops))
+        c[0x33] = 1
+        struct.pack_into("<II", c, 0x2C4, 0x2D4, len(ops))
+        for i, op in enumerate(ops):
+            struct.pack_into("<I", c, 0x2D4 + 264 * i + 8, op)
+        return bytes(c)
+    assert g.caido(ficha(232, 39)) and not g.caido(ficha(232, 208)) and not g.caido(ficha())
 
 
 def test_ficha_parecida_nao_conta():

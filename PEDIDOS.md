@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 106 |
 | Provado em cópia | 13 |
 | Em andamento | 38 |
-| Na fila | 17 |
+| Na fila | 20 |
 | Aguarda decisão | 2 |
-| Guardado para a versão 2 | 39 |
+| Guardado para a versão 2 | 41 |
 | Encerrado | 1 |
-| **Total** | **216** |
+| **Total** | **221** |
 
 ## ✅ Concluído (106)
 
@@ -185,7 +185,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
 | P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
 
-## 📋 Na fila (17)
+## 📋 Na fila (20)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -206,6 +206,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 | P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
+| P219 | As palavras de feitiço aparecem na legenda quando o personagem conjura, nos dois pacotes de palavras (o original dele e o do jogo) | Na versão final: programa lista 100% dos sons de conjuração em uso (cada escola, homem, mulher e cada voz dos dois pacotes) e cada um tem a legenda das palavras ditas; em jogo, com a legenda ligada, conjurar com um mago, um clérigo, uma mulher, um recrutável e um inimigo mostra as palavras certas daquele som, sem repetir nem atrasar o jogo; com a legenda desligada não mostra; saída 0 |
+| P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
+| P221 | Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2) | Na versão final: programa lista 100% das falas de cada pacote de voz do jogador e cada uma tem legenda em português que bate com o que se ouve; 0 sem legenda, 0 em inglês, 0 de outra fala; revisão feita e registrada por fala (texto oficial, ou transcrita e revisada); saída 0 |
 
 ## 💬 Aguarda decisão (2)
 
@@ -214,7 +217,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P42 | A mesma versão no celular | EET abre no A12 |
 
-## 💡 Guardado para a versão 2 (39)
+## 💡 Guardado para a versão 2 (41)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -257,6 +260,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P214 | Todo item que aparece na foto de um personagem existe de verdade, com ícone e modelo próprios iguais à foto: o que já existe é redesenhado, o que não existe é criado | Na versão final: lista por programa com 100% dos itens vistos nas fotos dos recrutáveis e o arquivo do item de cada um; 0 item da foto sem item no jogo; ícone, descrição e modelo na mão conferidos com a foto em folha olhada; em jogo, cada dono começa com o dele; saída 0 |
 | P215 | Machado do Kagain +2: criar o item com o modelo e o ícone do machado da foto dele, e ele já vem com o machado | Na versão final: Kagain recrutado com o Machado do Kagain +2 equipado; foto em jogo do ícone, da figura do inventário e do machado na mão ao lado do retrato, iguais; saída 0 |
 | P216 | Espada do Dorn: ícone, modelo na mão e boneco do Dorn iguais à foto dele (a espada já existe, mas nada bate com a foto) | Na versão final: Dorn recrutado; foto em jogo do ícone da espada, da figura do inventário e do boneco no mapa ao lado do retrato, iguais em forma e cor; saída 0 |
+| P217 | Dois pacotes de palavras de feitiço ao mesmo tempo: o original (as palavras que ele pediu de volta no P16) fica em todos os recrutáveis e em todo personagem criado pelo jogador, desde o começo do jogo; inimigos e os outros personagens usam o outro pacote | Na versão final: programa lista 100% dos conjuradores: recrutáveis (dos cinco jogos e dos mods) e personagens criados ou importados com o pacote original, desde o primeiro feitiço, todos os outros com o segundo, 0 trocado; quem é recrutado passa ao original e continua depois de gravar e carregar; ouvido em jogo, homem e mulher, um recrutável, um criado e um inimigo de cada; saída 0 |
+| P218 | Todas as variações dos dois pacotes de palavras de feitiço incluídas: cada escola de magia, homem e mulher, e cada voz que o pacote tiver | Na versão final: programa lista todos os sons de cada um dos dois pacotes e quem os usa; 0 som do pacote fora do jogo ou sem uso, sem motivo escrito; 0 conjuração muda; saída 0 |
 
 ## ➖ Encerrado (1)
 

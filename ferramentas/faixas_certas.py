@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lojas_itens import Leitor  # noqa: E402
 
 DADO = {12, 17, 18, 67, 127, 146, 148, 151, 331, 333}  # nestes os dois campos sao os dados (3d6)
-NUVEM = [(318, 0, 0), (13, 5, 0), (13, 9, 6), (12, 2, 6)]
+NUVEM = [(318, 0, 0), (13, 4, 0), (13, 6, 5), (12, 1, 10)]  # SPIN991.SPL do Icewind Dale 2 original (data/splspl.bif)
 
 
 def efeitos(b, tipo):

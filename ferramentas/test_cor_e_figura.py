@@ -63,8 +63,8 @@ class Falso:
         return self.r[n, t]
 
 
-def corre(itens, bams=(), **k):
-    return c.levanta(Falso(itens, bams, **k), GRAUS)
+def corre(itens, bams=(), grandes=None, **k):
+    return c.levanta(Falso(itens, bams, **k), GRAUS, grandes=grandes)
 
 
 def test_item_certo_nao_acusa():
@@ -133,6 +133,15 @@ def test_altura_sem_a_parte():
     assert corre(x, b, alturas=("WQL", "WQM", "WQS"))[1] == [("ALTURA", "WQS", "S1", "couro")]
 
 
+def test_altura_que_o_comum_tambem_nao_tem_nao_e_do_ampliado():
+    x = {"X": itm(letras="V1", tintas=((0x10, 0), (0x14, 1)))}
+    b = {"WQLV1G1": bam(METAL + COURO), "WQMV1G1": bam(METAL + COURO), "WQSV1G1": bam(METAL), "WQSS1G1": bam(METAL)}
+    a = ("WQL", "WQM", "WQS")
+    assert ("ALTURA", "WQS", "V1", "couro") in corre(x, b, alturas=a)[1]
+    assert corre(x, b, alturas=a, grandes={"V1": "S1"})[1] == []
+    assert ("ALTURA", "WQS", "V1", "couro") in corre(x, {**b, "WQSS1G1": bam(METAL + COURO)}, alturas=a, grandes={"V1": "S1"})[1]
+
+
 def test_arquivo_que_falta_e_da_outra_ferramenta():
     f, a = corre({"X": itm()}, {"WQLS1G1": None})
     assert a == [] and f["X"]["sem desenho"]
@@ -190,6 +199,22 @@ def test_motivo_escrito_vale_so_para_o_achado_e_o_item_dele():
 def test_altura_da_raca_nova_responde_pela_de_origem():
     a, la = [("ALTURA", "WUN", "DD", "metal")], {"A": [("ALTURA", "WQN", "DD", "metal")]}
     assert c.separa(a, {}, {"A": {}}, la, {"WUN": "WQN"})[0] == [] and c.separa(a, {}, {"A": {}}, la)[0]
+
+
+def test_boneco_ampliado_responde_pelo_comum():
+    a = [("SÓ NA FIGURA", "X", "V1", "metal"), ("ALTURA", "WUN", "V1", "metal"), ("COR", "X", "V1", "d")]
+    la = {"A": [("SÓ NA FIGURA", "OUTRO", "BW", "metal"), ("ALTURA", "WQN", "BW", "metal"), ("COR", "X", "BW", "d")]}
+    f = {"X": ficha(letras="V1", tintas=[(16, 9)])}
+    aberto, m = c.separa(a, f, {"A": {}}, la, {"WUN": "WQN"}, grandes={"V1": "BW"})
+    assert [x[0] for x in aberto] == ["COR"] and all("BW ampliado" in x[4] for x in m) and len(m) == 2
+    assert len(c.separa(a, f, {"A": {}}, la, {"WUN": "WQN"}, grandes={"V1": "CL"})[0]) == 3
+
+
+def test_le_as_letras_do_componente_1200(tmp_path):
+    assert c.ampliadas(tmp_path) == {}
+    (tmp_path / "univo_eet/lib").mkdir(parents=True)
+    (tmp_path / "univo_eet/lib/gigantes.tph").write_text("  PATCH_IF ~%uv_l%~ STRING_EQUAL_CASE ~AX~ BEGIN\n    WRITE_ASCII 0x22 ~V0~ #2\n  END\n")
+    assert c.ampliadas(tmp_path) == {"V0": "AX"}
 
 
 def test_cor_diz_como_e_no_comprado():

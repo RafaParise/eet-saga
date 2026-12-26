@@ -121,7 +121,8 @@ def fases(caso, l):
             out.append((300, g(SPRITE_IS_DEADIMOEN2=1)))
         out += vai("BG0108", 700, 480)
         if caso == "sarevok-imoen":
-            out += [(1500, E('MoveGlobal("BG0108","imoen2",[720.520])')), (2500, E('ActionOverride("imoen2",JoinParty())'))]
+            # sem a marca de "ja conversou" a saudacao dela recomeca para sempre, ja na equipe: 74 vezes em 25/12, e a cena nem comecou
+            out += [(200, E('MoveGlobal("BG0108","imoen2",[720.520])')), (1500, E('ActionOverride("imoen2",SetNumTimesTalkedTo(1))')), (2500, E('ActionOverride("imoen2",JoinParty())'))]
         # a mesma linha que o Belt e os companheiros mandam na conversa
         out += [(4000, salva(1))] + um + [(60000, E("StartCutSceneMode()") + " " + E('StartCutSceneEx("c#st2so2",TRUE)'))]
     elif caso == "purvis":
@@ -160,7 +161,7 @@ def ler(save, area):
         co, ct = struct.unpack_from("<II", r, 0x88)
         if ct:
             c = a[co:co + ct]
-            est = struct.unpack_from("<I", c, 0x20)[0]
+            est = struct.unpack_from("<I", c, 0x20)[0] | CAIDO * caido(c)
             out["atores"].append({"nome": nome(r), "interno": res(c[0x280:0x2A0]), "ficha": res(r[0x80:0x88]).lower().lstrip("*"), "hostil": c[0x270] >= 200, "vivo": not est & 0xFC0, "estado": est,
                                   "vida": struct.unpack_from("<h", c, 0x24)[0], "xy": struct.unpack_from("<HH", r, 0x20), "locais": c.count(b"IWIHIDDEN") + c.count(b"IwIHidden")})
     o, n = struct.unpack_from("<I", a, 0x5C)[0], struct.unpack_from("<H", a, 0x5A)[0]
@@ -168,6 +169,14 @@ def ler(save, area):
     n, o = struct.unpack_from("<II", a, 0xA4)
     out["portas"] = {nome(a[o + 200 * i:]): bool(struct.unpack_from("<I", a, o + 200 * i + 0x28)[0] & 1) for i in range(n)}
     return out
+
+
+def caido(c):
+    """a ficha gravada esta inconsciente? O campo de estado nao guarda o que vem de efeito: so a lista de efeitos (39) diz. Em 25/12 a prova chamou de "de pe" ate os trolls do BG2 no chao"""
+    if c[0x33] != 1:
+        return False
+    o, n = struct.unpack_from("<II", c, 0x2C4)
+    return any(struct.unpack_from("<I", c, o + 264 * i + 8)[0] == 39 for i in range(n))
 
 
 def julgar(caso, s1, s2, trolls=()):
