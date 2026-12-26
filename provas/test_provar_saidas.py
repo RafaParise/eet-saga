@@ -80,3 +80,12 @@ def test_depois_pode_sair_do_jogo_ja_consertado(monkeypatch):
     assert acao(feita) == feita and "ChangeAIScript" not in acao(None)
     with pytest.raises(ValueError):
         acao(antes)
+
+
+def test_quem_nunca_entrou_na_equipe_e_quem_some_por_roteiro():
+    tudo = lambda c: " ".join(y for _t, y in q.fases(c))  # noqa: E731
+    m, z = tudo("mkhiin-depois"), tudo("prazo-antes")
+    assert "CreateCreature" not in m and "BD_Baeloth_Intro" in m and "uvEscolhe" in m and "StartDialogOverride" not in m
+    assert z.index("AdvanceTime(30000)") < z.index("MoveToArea('AR0505')") < z.index("MoveToArea('AR0903')")
+    assert julga("mkhiin-depois", dentro=(), la0=(False, "BD1000"), volta0=(True, "BD1000")) and julga("mkhiin-antes", dentro=())
+    assert julga("jaheira-antes", dentro=()) is None and q.sozinho("prazo-antes") and not q.sozinho("jaheira-antes")

@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""roteiro_consertado.py - instala um .tph num jogo minimo de rascunho e devolve os roteiros que sairam; o jogo so e lido (P35; pc-linux, 26/12/2026)
+Uso: python3 roteiro_consertado.py JOGO TPH ROTEIRO...      escreve o texto de cada um; saida 0 = instalou sem aviso"""
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+def consertar(jogo, tph, nomes, vezes=1):
+    """{roteiro: (bytes do .bcs, texto)}; vezes=2 instala de novo por cima, que tem de dar no mesmo"""
+    jogo, tph = Path(jogo), Path(tph)
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        for d in ("override", "lang/en_US", "out"):
+            (t / d).mkdir(parents=True)
+        shutil.copy(jogo / "chitin.key", t)
+        shutil.copy(jogo / "lang/en_US/dialog.tlk", t / "lang/en_US")
+        (t / "data").symlink_to((jogo / "data").resolve())
+        quer = {f"{n}.bcs".lower() for n in nomes}
+        for p in (jogo / "override").iterdir():
+            if p.suffix.lower() == ".ids" or p.name.lower() in quer:
+                shutil.copy(p, t / "override" / p.name.lower())
+
+        def weidu(*a):
+            return subprocess.run(["weidu", "--game", ".", "--use-lang", "en_US", "--no-exit-pause", "--noautoupdate", "--skip-at-view", *a], cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=100).stdout
+        for i in range(vezes):
+            m = t / f"m{i}"
+            m.mkdir()
+            shutil.copy(tph, m / "x.tph")
+            (m / f"m{i}.tp2").write_text(f"BACKUP ~m{i}/backup~\nAUTHOR ~univo~\nBEGIN ~m{i}~\nINCLUDE ~m{i}/x.tph~\n")
+            r = weidu(f"m{i}/m{i}.tp2", "--force-install", "0")
+            if "SUCCESSFULLY INSTALLED" not in r or "WARNINGS" in r:
+                raise RuntimeError(r[-1500:])
+        weidu("--out", "out", *[f"{n}.bcs" for n in nomes])
+        return {n: ((t / "override" / f"{n}.bcs").read_bytes(), next(p for p in (t / "out").iterdir() if p.name.lower() == f"{n}.baf").read_text()) for n in nomes}
+
+
+if __name__ == "__main__":
+    for n, (_b, texto) in consertar(sys.argv[1], sys.argv[2], [x.lower() for x in sys.argv[3:]]).items():
+        print(f"// {n}", texto, sep="\n")
