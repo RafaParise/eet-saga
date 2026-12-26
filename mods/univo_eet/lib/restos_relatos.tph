@@ -1,0 +1,48 @@
+// restos_relatos.tph - mais relatos publicos medidos na saga (P174, 26/12/2026). Tudo pelo CONTEUDO; rodar duas vezes da no mesmo.
+// Teste: ferramentas/test_restos_relatos.py. Confere: ferramentas/restos_relatos.py JOGO sai 0
+
+// 1. Diario (EE_Fixpack 268). A tela dava a missao por concluida na primeira anotacao que conclui, para sempre: rendida a Korlasz, os Eventos Importantes de Dragonspear ficavam
+// na aba das feitas; o mesmo nas fortalezas do paladino e do clerigo, que recebem tarefa nova. Agora vale a anotacao mais recente; no mesmo instante, a que conclui
+COPY ~univo_eet/lib/restos_diario.lua~ ~override/m_uvdiar.lua~
+COPY_EXISTING ~ui.menu~ ~override~
+  COUNT_REGEXP_INSTANCES ~uvEstadoDaMissao~ ja
+  PATCH_IF ja = 0 BEGIN
+    COUNT_REGEXP_INSTANCES ~~~~~if(quest\.stateType ~= const\.ENTRY_TYPE_COMPLETE) then~~~~~ velho
+    PATCH_IF velho != 1 BEGIN PATCH_FAIL ~ui.menu com outro diario: %velho%~ END
+    REPLACE_TEXTUALLY ~~~~~if(quest\.stateType ~= const\.ENTRY_TYPE_COMPLETE) then[^a-z]+quest\.stateType = stateType[^a-z]+end~~~~~ ~quest.stateType = uvEstadoDaMissao(quest, stateType)~
+  END
+BUT_ONLY
+
+// 2. Sete Sois (EE_Fixpack 255): quem ainda nao falou com o Scar cobrava o comerciante por boatos e por um Jhasso de quem nunca ouviu falar. O aviso dele continua
+COPY_EXISTING ~doppsm.dlg~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~~~~~IF ~~ THEN REPLY #\(200988\|200991\)~~~~~ ~~~~~IF ~GlobalGT("TalkedToScar","GLOBAL",0)~ THEN REPLY #\1~~~~~
+  END
+BUT_ONLY
+
+// 3. Livro de magias (iwdification 46): Retirada Acelerada do Xan e a magia do Quayle ficavam na pagina do circulo errado
+COPY_EXISTING ~xan4.cre~ ~override~ ~xan6.cre~ ~override~ ~quayle.cre~ ~override~ ~quayle6.cre~ ~override~ ~quaylem.cre~ ~override~
+  READ_LONG 0x2a0 uv_o
+  READ_LONG 0x2a4 uv_n
+  FOR (i = 0; i < uv_n; ++i) BEGIN
+    READ_ASCII (uv_o + 12 * i) uv_m (8) NULL
+    READ_SHORT (uv_o + 12 * i + 10) uv_t
+    uv_c = 0
+    PATCH_IF uv_t < 2 AND FILE_EXISTS_IN_GAME ~%uv_m%.spl~ BEGIN
+      INNER_ACTION BEGIN COPY_EXISTING - ~%uv_m%.spl~ ~override~ READ_LONG 0x34 uv_c END
+    END
+    PATCH_IF uv_c > 0 BEGIN WRITE_SHORT (uv_o + 12 * i + 8) (uv_c - 1) END
+  END
+BUT_ONLY IF_EXISTS
+
+// 4. Arremesso sem a forca (ThrownHammers 6 e 7): a Adaga de Meraera, a Adaga de Arremesso +1 e a Adaga Bumerangue. As irmas do proprio jogo (DAGG05, DAGG11) tem a marca 4: a forca entra no dano
+COPY_EXISTING ~t-dagg02.itm~ ~override~ ~t-dagg03.itm~ ~override~ ~cdrdagg.itm~ ~override~
+  READ_LONG 0x64 uv_o
+  READ_SHORT 0x68 uv_n
+  FOR (i = 0; i < uv_n; ++i) BEGIN
+    uv_h = uv_o + 56 * i
+    PATCH_IF BYTE_AT uv_h = 2 AND (LONG_AT (uv_h + 0x26) BAND 5) = 0 BEGIN
+      WRITE_LONG (uv_h + 0x26) (THIS BOR 4)
+    END
+  END
+BUT_ONLY IF_EXISTS

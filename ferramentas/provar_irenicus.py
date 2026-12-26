@@ -6,7 +6,9 @@ devolve 6 de vida por segundo, e o fim depende de UM bloco, hellslay.bcs#0: HPLT
 A prova cria um por vez, neutro (hostil ele paralisa o protagonista antes do golpe: 1 acerto em 8), e o protagonista bate nele com uma arma de prova (na copia) cujo dano vai como EFEITO: em 26/12 o dano comum e o ApplyDamage do console muitas vezes nem baixavam a vida
 (provavel: a Pele de Pedra que o Stratagems lhe da), e a prova culpava o jogo. O dano por efeito do tipo comum tambem nao: 16 combates com acerto, 0 fim, com e sem o conserto. Agora e veneno, e um roteiro de medida
 num observador a parte diz se a vida baixou mesmo de BAIXO: combate em que ela nao baixou nao conta. Cada combate comeca num instante diferente do relogio.
-Dois casos: `como-esta` e `conserto` (HPLT 8: um segundo inteiro de janela). Nos dois, no fim, ele nasce algumas vezes ja com 12 de vida, sem golpe nenhum (o golpe menor quase nunca entrava, e o controle ficava vazio): ali o fim NAO pode sair (nem cedo demais com o conserto).
+UM golpe por combate: no primeiro acerto o protagonista para de bater, e a prova olha 3,5 s. Batendo sem parar, o golpe seguinte dava outra chance ao roteiro, e a janela fixa cortava o fim que ia sair:
+das 5 falhas em 32 contadas em 26/12, 1 era da janela, e o caso com o conserto tambem "falhou" uma vez por ela.
+Dois casos: `como-esta` e `conserto` (HPLT com --janela, 8 se nao disser: um segundo inteiro). Nos dois, no fim, ele nasce algumas vezes com 25 de vida, e 25 de vida cheia, sem golpe nenhum: ali o fim NAO pode sair (nem cedo demais com o conserto).
 Uso: python3 provar_irenicus.py COPIA DESTINO [--golpes 16] [--casos como-esta,conserto] [--so-comparar]
 Os dois casos podem rodar ao mesmo tempo, um por copia (--casos), e depois --so-comparar le os dois.
 Saida 0 = no jogo como esta todo combate com acerto chamou o fim; 1 = algum nao chamou; 2 = sem prova (o conserto e o controle: la todos tem de chamar)
@@ -25,9 +27,19 @@ import provar_gatilhos_iwd as iw  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 E = p.r.eval_
-AREA, QUEM, JANELA, CEDO, VIDA, FERIDO = "BG2700", "hellslay", 8, 8, 217, 12
-VAR, ACERTOS, MEDIDO, LEITURAS = "DEFEATEDJON", "UVHIT", "UVBAIXO", 16
+AREA, QUEM, JANELA, CEDO, VIDA, FERIDO = "BG2700", "hellslay", 8, 6, 217, 25
+VAR, ACERTOS, MEDIDO = "DEFEATEDJON", "UVHIT", "UVBAIXO"
 BAIXO, VENENO = 30, 32 << 16
+LUA = f"""
+-- um combate: espera o primeiro acerto (ate 9 s), manda parar de bater, e olha por 3,5 s se o fim sai; no controle nao ha golpe, so o olhar
+function uvBate(nome, k)
+  local t = Infinity_GetClockTicks()
+  if uvQual ~= nome .. k then uvQual, uvT0, uvT1 = nome .. k, t, nome == 'cedo' and t or nil end
+  if not uvT1 and uvLe('{ACERTOS}') > 0 then uvT1 = t uvA('ActionOverride(Player1,ClearActions(Myself))') end
+  if uvLe('{VAR}') == 0 and t - (uvT1 or uvT0) < (uvT1 and 3500 or 9000) then uvN = uvN - 1 return end
+  uvLog(nome .. ' ' .. k .. ' ' .. uvLe('{ACERTOS}') .. ' ' .. uvLe('{VAR}') .. ' ' .. uvLe('{MEDIDO}') .. ' ' .. t - (uvT1 or uvT0))
+end
+"""
 
 
 def alargar(bcs, vida=JANELA):
@@ -58,15 +70,16 @@ def observador(cre):
 
 
 def ferido(cre):
-    """o mesmo Irenicus, que nasce com FERIDO de vida; a vida cheia e o resto da ficha nao mudam"""
+    """o mesmo Irenicus, que nasce com FERIDO de vida e nao passa disso (com a vida cheia de 217 a medida nunca o viu ferido, 26/12); o resto da ficha nao muda"""
     b = bytearray(cre)
     if struct.unpack_from("<H", b, 0x26)[0] != VIDA:
         raise ValueError("a vida cheia dele nao e a que a prova conhece")
-    struct.pack_into("<H", b, 0x24, FERIDO)
+    struct.pack_into("<HH", b, 0x24, FERIDO, FERIDO)
+    b[0x23D] = 10  # Constituicao 25 soma vida a cada nivel de guerreiro: os 25 do arquivo viravam bem mais em jogo, e o controle ficou vazio (irenicus6, 26/12)
     return bytes(b)
 
 
-def arma(espada, dano, ataques=5):
+def arma(espada, dano, ataques=2):
     """uma espada que qualquer um usa, com tantos ataques por rodada: cada acerto soma 1 em UVHIT e tira `dano` por efeito"""
     b = bytearray(espada)
     b[0x1E:0x22] = bytes(4)
@@ -95,34 +108,25 @@ def fases(golpes, postos):
         nome, n, cre = ("golpe", k, QUEM) if k < golpes else ("cedo", k - golpes, "uvferi")
         out += [(700, " ".join(E(f'SetGlobal("{v}","GLOBAL",0)') for v in (VAR, ACERTOS, MEDIDO)) + " " + eu(f'XEquipItem("UVMATA",Myself,SLOT_WEAPON,EQUIP)')),
                 (900, E(f'CreateCreature("{cre}",[{x1}.{y1}],0)')), (900 + 61 * k, E(f'ActionOverride("{QUEM}",ChangeEnemyAlly(Myself,NEUTRAL))')), (100, eu(f'AttackReevaluate("{QUEM}",200)') if cre == QUEM else "uvSolta()")]
-        out += [(300, f"uvLog('{nome} {n} ' .. uvLe('{ACERTOS}') .. ' ' .. uvLe('{VAR}') .. ' ' .. uvLe('{MEDIDO}'))")] * LEITURAS
+        out += [(100, f"uvBate('{nome}', {n})")]
         out += [(900, eu("ClearActions(Myself)") + " " + " ".join(E(f'ActionOverride("{q}",DestroySelf())') for q in (QUEM, "helljon2")))]  # o golpe certo o troca pelo corpo helljon2
     return [(ms, "uvSolta() " + a) for ms, a in out] + [(500, "uvLog('fim')")]
 
 
 def ler(linhas, nome="golpe"):
-    """{combate: chamou o fim}, so dos combates em que a vida baixou mesmo (ou o fim saiu). No `cedo` so vale ate o golpe seguinte ao que a baixou: o segundo ja o leva a 1 de vida, e ai o fim e certo"""
-    out, qual = {}, {}
-    for x in linhas:
-        if (m := re.match(nome + r" (\d+) (\S+) (\S+) (\S+)", x)) and (float(m[4]) or float(m[3])) and (nome != "cedo" or qual.setdefault(m[1], m[2]) == m[2]):
-            out[int(m[1])] = out.get(int(m[1]), False) or float(m[3]) > 0
-    return out
-
-
-def quantos(linhas):
-    """{combate: acertos na primeira leitura em que o fim ja tinha saido}"""
+    """{combate: chamou o fim}, so dos combates de um acerto em que a vida baixou mesmo (ou o fim saiu); no `cedo`, sem acerto nenhum"""
     out = {}
     for x in linhas:
-        if (m := re.match(r"golpe (\d+) (\S+) (\S+) ", x)) and float(m[3]):
-            out.setdefault(int(m[1]), int(float(m[2])))
+        if (m := re.match(nome + r" (\d+) (\S+) (\S+) (\S+)", x)) and (float(m[4]) or float(m[3])) and int(float(m[2])) == (nome != "cedo"):
+            out[int(m[1])] = float(m[3]) > 0
     return out
 
 
 def julgar(tudo, golpes, cedo):
     """(saida, [linha]). cedo = {caso: {vez: o fim saiu com 12 de vida}}"""
-    linhas = [f"{caso}: {sum(d.values())} de {len(d)} combates em que a vida baixou chamaram o fim" + (f"; falharam {[k for k, v in d.items() if not v]}" if not all(d.values()) else "") for caso, d in tudo.items()]
+    linhas = [f"{caso}: {sum(d.values())} de {len(d)} combates em que a vida baixou chamaram o fim com um golpe so" + (f"; falharam {[k for k, v in d.items() if not v]}" if not all(d.values()) else "") for caso, d in tudo.items()]
     linhas += [f"{caso}: com {FERIDO} de vida o fim saiu {sum(d.values())} de {len(d)} vezes (tem de ser 0)" for caso, d in cedo.items()]
-    if any(any(d.values()) or len(d) < CEDO // 2 - 1 for d in cedo.values()):
+    if any(any(d.values()) or len(d) < CEDO // 2 for d in cedo.values()):
         return 2, linhas
     if any(len(d) < golpes * 3 // 4 for d in tudo.values()) or not all(tudo.get("conserto", {0: True}).values()):
         return 2, linhas
@@ -135,6 +139,7 @@ def main(argv=None):
     a.add_argument("destino", type=Path)
     a.add_argument("--golpes", type=int, default=16)
     a.add_argument("--casos", type=lambda s: s.split(","), default=["como-esta", "conserto"])
+    a.add_argument("--janela", type=int, default=JANELA)
     a.add_argument("--so-comparar", action="store_true")
     a = a.parse_args(argv)
     if not a.copia.resolve().name.startswith("_prova"):
@@ -149,9 +154,9 @@ def main(argv=None):
             try:
                 for q, dados in itens.items():
                     iw.troca_arquivo(q, dados)
-                iw.troca_arquivo(arq, alargar(original) if caso == "conserto" else original)
+                iw.troca_arquivo(arq, alargar(original, a.janela) if caso == "conserto" else original)
                 r = p.rodar(a.copia, a.destino, {caso: fases(a.golpes, iw.espacados(l, AREA.lower(), 4, passo=60))}, {caso: "log:UVREF.golpe.0[^0-9] " * 2 + "log:UVREF.fim " * (2 + a.golpes // 3)},
-                            base=pe.can.BASE, ganchos=pe.GANCHOS, juntos=1, extra=pe.AJUDA, prazo=500)
+                            base=pe.can.BASE, ganchos=pe.GANCHOS, juntos=1, extra=pe.AJUDA + LUA, prazo=500)
                 print(*(z for z in r[caso] if z.startswith("ERRO")), sep="\n", end="")
             finally:
                 iw.troca_arquivo(arq, antes) if antes is not None else arq.unlink(missing_ok=True)
@@ -159,7 +164,6 @@ def main(argv=None):
                     q.unlink(missing_ok=True)
         log = pe.linhas_de(a.destino / caso)
         tudo[caso], cedo[caso] = ler(log), ler(log, "cedo")
-        print(f"{caso}: acertos ate o fim sair, por combate: {quantos(log)}")
     s, linhas = julgar(tudo, a.golpes, cedo)
     print(*linhas, ["certo", "DEFEITO: ha golpe final que nao chama o fim", "SEM PROVA"][s], sep="\n")
     return s

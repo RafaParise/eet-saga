@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P169: 209 de 209 gatilhos de area dispararam em jogo; o oh8000#29 pede a variavel de area ja ligada no .are da copia
+- P174: diário que fechava a missão para sempre, Sete Sois, página das magias e força no arremesso (1630); P227 a P230 registrados: equipe com 8 e familiares
+- P169: Irenicus no Inferno, um golpe por combate: fim em 7 de 15 no jogo como esta, 16 de 16 com HPLT 8 (1550, fora do tp2)
 - P174: prova em jogo dos templos do Icewind Dale (1600) e as duas filas
 - P174: templos do Icewind Dale 1 e 2 vendiam a magia errada (1600); descrição das magias iw*; a prova da Torre de Vigia contava estatua do mapa como monstro novo
 - Conferir dos defeitos conhecidos na auditoria; candidata do 1540 lida em 0

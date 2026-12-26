@@ -156,6 +156,19 @@ def marcar(bcs, quais):
     return novo
 
 
+def com_variaveis(are, vs):
+    """a area ja com as variaveis dela ligadas, {nome: valor}, como fica depois da primeira visita: por SetGlobal so pega com a area aberta, e ai a cena da chegada ja comecou (oh8000#29, 26/12)"""
+    if are[:8] != b"AREAV1.0":
+        raise ValueError("nao e uma area")
+    o, n = struct.unpack_from("<II", are, 0x88)
+    velhas = [are[o + 84 * i:o + 84 * i + 84] for i in range(n)]
+    fica = [q for q in velhas if q[:32].split(b"\0")[0].decode("latin-1").upper() not in {k.upper() for k in vs}]
+    novas = [struct.pack("<32s8xi40x", k.upper().encode(), x) for k, x in vs.items()]
+    out = bytearray(are)
+    struct.pack_into("<II", out, 0x88, len(are), len(fica) + len(novas))
+    return bytes(out) + b"".join(fica + novas)
+
+
 def fases(lote):
     """lote = [gatilho com "n"]. Cada um: por as variaveis, ir a area, por de novo, dar tempo ao roteiro e ler a marca.
     As globais vao tambem ANTES de entrar: ha area que devolve a equipe, abre conversa ou cena logo na chegada (id9707, id9712, id9713, id9100, 26/12), e a variavel chegava tarde, como nunca chega em jogo.
@@ -254,6 +267,11 @@ def disparar(l, copia, destino, da, base, por_partida):
                 arq = l.over.get(f"{rot}.bcs") or copia / "override" / f"{rot}.bcs"
                 antes[arq] = arq.read_bytes() if arq.exists() else None
                 por(arq, marcar(l.ler(rot, "bcs"), por_rot[rot]))
+            for area in {x["area"].lower() for x in lote}:
+                if vs := {k: v for x in lote for (k, onde), v in x.get("antes", {}).items() if onde.lower() == area == x["area"].lower()}:
+                    arq = l.over.get(f"{area}.are") or copia / "override" / f"{area}.are"
+                    antes[arq] = arq.read_bytes() if arq.exists() else None
+                    por(arq, com_variaveis(l.ler(area, "are"), vs))
             try:
                 r = p.rodar(copia, destino, {nome: fases(lote)}, {nome: passos(lote)}, base=base, ganchos={**pe.GANCHOS, **p.CAPITULO}, juntos=1, extra=pe.AJUDA, prazo=700)
                 erros = [y for y in r[nome] if y.startswith("ERRO")]

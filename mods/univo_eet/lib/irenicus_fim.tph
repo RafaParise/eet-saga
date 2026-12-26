@@ -1,0 +1,10 @@
+// irenicus_fim.tph - P169: no Inferno, o golpe final no Irenicus (forma Slayer) nem sempre chamava o fim do BG2 (relatos na Beamdog de 2013 a 2025).
+// O anel dele não deixa a vida passar de 1 para baixo, a arma dele devolve 6 de vida por segundo, e o fim só sai de um bloco do hellslay.bcs, HPLT(Myself,2):
+// a janela é de uma fração de segundo, e o roteiro às vezes passa por cima dela. Com 8 a janela é de um segundo inteiro.
+// Vai pelo conteúdo, então pode instalar duas vezes e aceita o roteiro mexido por outro mod.
+// Confere: provar_irenicus.py COPIA DESTINO (a medida de antes e de depois está em docs/gatilhos-conhecidos.json).
+COPY_EXISTING ~hellslay.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~HPLT(Myself,2)~ ~HPLT(Myself,8)~
+  END
+  BUT_ONLY

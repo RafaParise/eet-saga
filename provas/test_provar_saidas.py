@@ -121,3 +121,10 @@ def test_a_pessoa_de_origem_nao_conta(monkeypatch):
     monkeypatch.setattr(q.pb, "local", lambda c, _n: c)
     assert q.escolher([(False, "BG0102", 0), (False, "BG2301", 1)], "Skie") == (False, "BG2301") and q.escolher([(False, "BG0102", 0)], "Skie") == ()
     assert q.escolher([(False, "BG0102", 0), (True, "BG2301", 1)], "Skie") == (True, "BG2301") and q.escolher([(False, "AR4500", 0)], "Hexxat") == (False, "AR4500")
+
+
+def test_quem_nem_saiu_nao_conta_como_sumido():
+    parado = {"dentro": (None, "BG2700"), "la0": (None, "BG2700"), "volta0": (None, "BG2700")}
+    assert q.julgar(["montar-antes"], lambda c, x: parado[x])[0][0] is None
+    assert q.julgar(["montar-antes"], lambda c, x: ())[0][0] is True
+    assert q.julgar(["montar-depois"], lambda c, x: parado[x])[0][0] is False

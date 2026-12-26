@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 105 |
 | Provado em cópia | 18 |
 | Em andamento | 39 |
-| Na fila | 14 |
+| Na fila | 18 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 45 |
 | Encerrado | 2 |
-| **Total** | **226** |
+| **Total** | **230** |
 
 ## ✅ Concluído (105)
 
@@ -190,7 +190,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
 | P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
 
-## 📋 Na fila (14)
+## 📋 Na fila (18)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -208,6 +208,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feiticos em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
+| P227 | Equipe com 8 (6 mais 2 convidados) nas missões que só fazem sentido assim, em toda a saga; exemplo a seguir à risca: resgate da Dynaheir, com o Minsc de 7º e ela de 8ª, sem mandar ninguém embora | Na versão final: programa lista 100% das missões da saga em que um recrutável acompanha, é resgatado ou espera, e cada uma tem convidado ou motivo escrito; partida com 6 na equipe: Minsc convidado, Dynaheir resgatada, os 8 andam, viajam, salvam e carregam, e ninguém precisa sair; saída 0, com foto |
+| P228 | O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias | Na versão final: foto com os 8 retratos; clicar no retrato do convidado o seleciona, e dá para trocar item, vestir arma, ver a ficha e lançar magia dele; prova em jogo em 0. O que o motor não deixar fica escrito e dito a ele |
+| P229 | Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair | Na versão final: convidado com familiar próprio; dispensado, o familiar continua com ele, e está lá na volta, depois de viajar, salvar e carregar; saída 0, com foto |
+| P230 | Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe | Na versão final: clicar no familiar mostra o botão ligado ou desligado; ligado, ele segue em área nova, escada e viagem; desligado, fica onde está; a escolha sobrevive a salvar e carregar; vale para o familiar de cada um; saída 0, com foto |
 
 ## 💬 Aguarda decisão (3)
 

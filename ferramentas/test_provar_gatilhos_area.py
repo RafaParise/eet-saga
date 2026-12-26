@@ -1,3 +1,7 @@
+import struct
+
+import pytest
+
 import provar_gatilhos_area as g
 
 
@@ -155,3 +159,16 @@ def test_o_protagonista_nao_morre_na_chegada():
     fs = [y for _, y in g.fases([{"n": 7, "area": "iw6400", "prep": {("A", "GLOBAL"): 6}}])]
     onde = lambda z: next(i for i, y in enumerate(fs) if z in y)  # noqa: E731
     assert onde("GiveItemCreate(\"MINHP1\"") < onde("XEquipItem(\"MINHP1\"") < onde("MoveToArea('IW6400')")
+
+
+def test_variavel_de_area_ja_vem_ligada_no_arquivo_da_area():
+    """oh8000#29 (26/12): a cena da primeira entrada na taverna segurava o roteiro da area; a variavel que a cala, por SetGlobal antes de a area existir, nao pegava"""
+    var = lambda nome, x: struct.pack("<32s8xi40x", nome, x)  # noqa: E731
+    are = bytearray(b"AREAV1.0".ljust(0x11C, b"\1")) + var(b"PORTA", 3) + var(b"TAVERNA", 0) + b"fim"
+    struct.pack_into("<II", are, 0x88, 0x11C, 2)
+    b = g.com_variaveis(bytes(are), {"Taverna": 1, "NOVA": 5})
+    o, n = struct.unpack_from("<II", b, 0x88)
+    assert {b[o + 84 * i:o + 84 * i + 32].rstrip(b"\0"): struct.unpack_from("<i", b, o + 84 * i + 0x28)[0] for i in range(n)} == {b"PORTA": 3, b"TAVERNA": 1, b"NOVA": 5}
+    assert o + 84 * n == len(b) and [k for k in range(len(are)) if b[k] != are[k] and not 0x88 <= k < 0x90] == []
+    with pytest.raises(ValueError):
+        g.com_variaveis(bytes(0x200), {"A": 1})

@@ -85,3 +85,9 @@ Consertos prontos nos repositórios e ainda sem versão publicada, a trazer um a
 
 ## Projetos parecidos (P177)
 Só começado: as três extensões do The-Gate-Project, a `IWD_EET_Integration` do subtledoctor e o tópico [megamod com IWD](https://www.gibberlings3.net/forums/topic/40929-yet-another-eet-megamod-help-request/), citado no relato 36 e ainda não lido.
+
+## Medidos em 26/12/2026, à tarde (componente 1630)
+- **EE_Fixpack 268, regra geral:** a tela fechava a missão para sempre na primeira anotação que conclui. Atingia 37 missões longas; agora vale a anotação mais recente.
+- **EE_Fixpack 255, iwdification 46, Thrown Hammers 6 e 7:** consertados no mesmo componente. No executável, a força entra no dano com a marca 1 ou 4 e no acerto com a 1 ou 8.
+- **Não atingem a saga:** EE_Fixpack 305, 288 e 277, IWD_EET_End 14, Unfinished Business 66 e 37. O motivo de cada um está em `bugs-conhecidos.json`.
+- **Seguem abertos:** EE_Fixpack 270 (1610), 266 e 171, Banter Pack 2, MSFM 5 e BGGO 13.

@@ -5,6 +5,7 @@
 (NODD6001 soma Orogs6001T10_Dead; NOD26001 soma 6001_BGrp2_Dead): quem morre de um jeito que nao deixa o roteiro rodar nao conta, e a luta nao acaba.
 Cada caso joga a defesa inteira, onda por onda, com um jeito so de morrer: comum, despedacado, desintegrado (o corpo some) e pedra. Em todos, 6001_Fight tem de chegar a 2.
 O golpe pega todo inimigo da area de uma vez: a ordem pelo NOME, em grupo de nome repetido, vai sempre ao mesmo corpo ja morto (visto na 1a versao desta prova).
+Uma das duas guardas do acampamento (60YTGRD1, em 659,2053) so vira inimiga depois que o grupo chega perto e ela conversa: sem isso os cortadores param em 34 de 35, e a luta nao acaba (visto em 26/12).
 Uso: ~/.cache/eet-vaga.sh python3 provar_kuldahar.py COPIA DESTINO [--casos comum,...] [--so-comparar]      4 partidas de ~2 min. OLHAR AS FOTOS.
 Saida 0 = a luta fecha nos quatro; 1 = em algum, nao; 2 = falta prova.
 """
@@ -46,10 +47,11 @@ def comeco():
 
 def fases(_caso=None):
     m = ONDAS // 2
-    return comeco() + [(4500, BATE)] * m + [(2500, SALVA), (500, "uvLog('p0.')")] + [(4500, BATE)] * (ONDAS - m) + [(6000, SALVA), (500, "uvLog('p1.')"), (8000, "uvLog('fim')")]
+    perto = [(3000, E("ActionOverride(Player1,JumpToPoint([700.2090]))") + " game:SelectAll() game:CenterOnGroupLeader()"), (6000, "uvVe('guardas')"), (300, "uvLog('guardas.')")] + [(1500, "uvSegue(true)")] * 5
+    return comeco() + perto + [(500, "uvLog('falou')")] + [(4500, BATE)] * m + [(2500, SALVA), (500, "uvLog('p0.')")] + [(4500, BATE)] * (ONDAS - m) + [(6000, SALVA), (500, "uvLog('p1.')"), (8000, "uvLog('fim')")]
 
 
-PASSOS = "log:UVREF.comecou foto:comecou log:UVREF.p0[.] foto:p0 saves:p0,0 log:UVREF.p1[.] foto:p1 saves:p1,0 log:UVREF.fim"
+PASSOS = "log:UVREF.comecou foto:comecou log:UVREF.guardas[.] foto:guardas log:UVREF.falou log:UVREF.p0[.] foto:p0 saves:p0,0 log:UVREF.p1[.] foto:p1 saves:p1,0 log:UVREF.fim"
 
 
 def ler(pasta):
@@ -85,7 +87,7 @@ def main(argv=None):
                 for n, b in {**golpe(c), **VIVE}.items():
                     (copia / "override" / n).write_bytes(b)
                 for z in p.rodar(copia, o.destino, {c: fases()}, {c: PASSOS}, base={c: p.BASE}, juntos=1, extra=q.TELA).values():
-                    print(f"== {c}", *(y[:200] for y in z if y.startswith(("ERRO", "nao"))), sep="\n   ")
+                    print(f"== {c}", *(y[:200] for y in z if y.startswith(("ERRO", "nao", "FALA"))), sep="\n   ")
         finally:
             for f in novos:
                 f.unlink(missing_ok=True)

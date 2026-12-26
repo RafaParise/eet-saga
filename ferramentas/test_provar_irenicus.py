@@ -14,7 +14,8 @@ def test_alarga_so_o_numero_da_vida():
 
 
 def test_golpe_que_nao_chama_o_fim_reprova_e_controle_ruim_nao_prova_nada():
-    d = i.ler(["golpe 0 1 0 0", "golpe 0 2 1 0", "golpe 1 3 0 1", "golpe 2 1.0 1.0 1.0", "golpe 3 0 0 0", "golpe 4 2 0 0", "fase 3"])
+    # 1 acerto e a vida baixou: conta. Dois acertos, nenhum acerto ou vida que nao baixou: nao conta
+    d = i.ler(["golpe 0 1 1 1 900", "golpe 1 1 0 1 3500", "golpe 2 1.0 1.0 0 80", "golpe 3 0 0 0 9000", "golpe 4 2 0 1 3500", "golpe 5 1 0 0 3500", "fase 3"])
     assert d == {0: True, 1: False, 2: True}
     nao = {"conserto": dict.fromkeys(range(i.CEDO), False)}
     bom = dict.fromkeys(range(3), True)
@@ -24,10 +25,11 @@ def test_golpe_que_nao_chama_o_fim_reprova_e_controle_ruim_nao_prova_nada():
     assert i.julgar({"como-esta": {0: True}, "conserto": bom}, 3, nao)[0] == 2
 
 
-def test_fim_que_sai_cedo_demais_nao_passa():
+def test_fim_que_sai_cedo_demais_nao_passa_e_controle_vazio_tambem_nao():
     bom, cedo = dict.fromkeys(range(3), True), {"conserto": {0: True, 1: False, 2: False, 3: False}}
     assert i.julgar({"como-esta": bom, "conserto": bom}, 3, cedo)[0] == 2
-    assert i.ler(["golpe 0 1 1 1", "cedo 0 1 0 1", "cedo 0 2 1 1", "cedo 1 0 0 0", "cedo 2 1 0 0", "cedo 3 1 1 1"], "cedo") == {0: False, 3: True}  # so com um acerto, e so se a vida baixou
+    assert i.julgar({"como-esta": bom, "conserto": bom}, 3, {"conserto": {}})[0] == 2
+    assert i.ler(["golpe 0 1 1 1 9", "cedo 0 0 0 1 3500", "cedo 1 0 1 1 200", "cedo 2 0 0 0 3500"], "cedo") == {0: False, 1: True}
 
 
 def test_cada_golpe_cai_num_instante_diferente():
@@ -46,8 +48,7 @@ def test_a_arma_conta_o_acerto_e_tira_vida_por_efeito():
     struct.pack_into("<IHIHH", molde, 0x64, 0x72, 1, 0x72 + 56, 0, 1)
     b = i.arma(bytes(molde), 205)
     ops = [struct.unpack_from("<HBBii", b, 0x72 + 56 + 48 * k) for k in range(3)]
-    assert len(b) == 0x72 + 56 + 48 * 3 and [(o[0], o[3]) for o in ops] == [(1, 5), (265, 1), (12, 205)] and ops[2][4] == i.VENENO
-    assert i.quantos(["golpe 0 1 0 1", "golpe 0 3 1 1", "golpe 0 4 1 1", "golpe 1 2 0 1"]) == {0: 3}
+    assert len(b) == 0x72 + 56 + 48 * 3 and [(o[0], o[3]) for o in ops] == [(1, 2), (265, 1), (12, 205)] and ops[2][4] == i.VENENO
 
 
 def test_o_medidor_fica_fora_de_quem_se_prova():
@@ -60,14 +61,10 @@ def test_o_medidor_fica_fora_de_quem_se_prova():
     assert sum('CreateCreature("uvolho",[5.6]' in x for x in f) == 1 and not any("ChangeAIScript" in x for x in f)
 
 
-def test_no_controle_so_conta_ate_o_golpe_seguinte():
-    assert i.ler(["cedo 0 2 0 0", "cedo 0 2 0 1", "cedo 0 3 1 1", "cedo 1 1 0 1", "cedo 1 1 1 1"], "cedo") == {0: False, 1: True}
-
-
-def test_o_do_controle_so_muda_a_vida_de_agora():
+def test_o_do_controle_so_muda_a_vida_e_a_constituicao():
     cre = bytearray(0x300)
     struct.pack_into("<HH", cre, 0x24, i.VIDA, i.VIDA)
     b = i.ferido(bytes(cre))
-    assert struct.unpack_from("<HH", b, 0x24) == (i.FERIDO, i.VIDA) and [k for k in range(len(b)) if b[k] != cre[k]] == [0x24]
+    assert struct.unpack_from("<HH", b, 0x24) == (i.FERIDO, i.FERIDO) and [k for k in range(len(b)) if b[k] != cre[k]] == [0x24, 0x26, 0x23D] and b[0x23D] == 10 and i.JANELA < i.FERIDO < i.BAIXO
     with pytest.raises(ValueError):
         i.ferido(bytes(0x300))

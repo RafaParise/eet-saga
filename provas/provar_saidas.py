@@ -69,9 +69,10 @@ ESCOLHE = {"mkhiin": "teu nome não significa nada"}  # a resposta que abre a fa
 ENCONTRO = {"minscd", "skie", "naliae", "hexxe", "tiax", "dynahe", "montar", "sharte", "viconi"}  # criados ao lado do grupo, sem entrar nele; ficha com "+" = mais de uma pessoa
 CASOS["minscd"] = ("Minsc", "MINSC+DYNAHE", "BG1", 2, "BG2300", [("minsc", 12, 0, "BG2301")], ["minscp_"])
 CASOS["dynahe"] = ("Dynaheir", "MINSC+DYNAHE", "BG1", 2, "BG2300", [("minsc", 12, 0, "BG2301")], ["dynahp"])
-CASOS["montar"] = ("Montaron", "MONTAR2+XZAR2", "BG1", 2, "BG2300", [("montar", 8, 0, "BG2301")], ["montap"])
+CASOS["montar"] = ("Montaron", "", "BG1", 2, "BG2700", [("montar", 8, 0, "BG2301")], ["montap"])
 CASOS["sharte"] = ("Sharteel", "SHARTE4", "BG1", 2, "BG2300", [("sharte", 5, 0, "BG2301")], ["shartp"])
 CASOS["viconi"] = ("Viconia", "VICONI8", "SOA", 14, "AR0500", [("viconi", 26, 0, "AR0800")], ["viconip"])
+NO_LUGAR = {"montar": ("Montaron", "Xzar")}  # ja estao na area deles, e a fala os manda andar ate um ponto DELA antes de sair: o grupo e que vai ate la
 FALA = {"dynahe": "Minsc"}  # quem recusa fala por outra pessoa, e e esta que se chama de volta
 CASOS["skie"] = ("Skie", "SKIE", "BG1", 2, "BG2300", [("skie", 4, 0, "BG2301")], ["skiep"])
 CASOS["naliae"] = ("Nalia", "NALIA8", "SOA", 14, "AR0500", [("nalia", 31, 0, "AR0406")], ["naliap"])
@@ -229,6 +230,8 @@ def fases(caso):
     visita, solta = VISITA.get(nome), SEM_EQUIPE.get(nome)
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (9000, " ".join(E(x) for x in (f'SetGlobal("Chapter","GLOBAL",{cap})', *(solta or ()))) + f" uvC:MoveToArea('{visita or area}')")]
     out += [(3000, eu(quem, "JumpToObject(Player1)"))] if solta else [(3000, " ".join(f"uvC:CreateCreature('{x}')" for x in cre.split("+")) + (" " + eu(quem, *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT"))) if nome in ENCONTRO else " " + eu(quem, "SetNumTimesTalkedTo(1)", "JoinParty()")))]
+    if nome in NO_LUGAR:
+        out[-1] = (3000, " ".join(eu(x, *(f'ChangeAIScript("",{y})' for y in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT"))) for x in NO_LUGAR[nome]) + " " + E(f'ActionOverride(Player1,JumpToObject("{quem}"))'))
     if visita:  # quem chega a Saradush passou antes pelo Plano de Bolso NA EQUIPE: e la que o jogo troca o roteiro dela pelo de Throne of Bhaal; sem isso o roteiro antigo a apaga (K#PartyToB)
         out += [(9000, f"game:SelectAll() uvC:MoveToArea('{area}')"), (6000, "uvLog('chegou')")]
     out += [(5000, grava), (500, "uvLog('dentro.')")]
@@ -237,7 +240,7 @@ def fases(caso):
         abre = " ".join(E(x) for x in aceso) + " " + eu(quem, "LeaveParty()", "SetLeavePartyDialogFile()") if aceso else eu(quem, "StartDialogNoSet(Player1)") if solta or nome in DIALOGO else eu(FALA.get(nome, quem), f'StartDialogOverride("UVS{RODAR.index(caso)}{i}",Player1)')
         out += [(9000, abre), (3500, f"uvVe({i})"), (300, f"uvLog('tela{i}.')")] + [(2500, f"uvEscolhe({json.dumps(ESCOLHE[nome], ensure_ascii=False)})" if nome in ESCOLHE else "uvSegue(true)")] * (3 if aceso or solta or nome in DIALOGO else 1)
         out += [(12000, E(f"AdvanceTime({tempo})"))] if tempo else [(9000, "uvLog('espera')")]
-        out += [(12000, f"game:SelectAll() uvC:MoveToArea('{PASSA[nome]}')"), (500, "uvLog('passou')")] if nome in PASSA else []
+        out += [(12000, f"game:SelectAll() uvC:MoveToArea('{PASSA[nome]}')"), (500, "uvLog('passou')")] if nome in PASSA else [(20000, "uvLog('passou')")] if nome in NO_LUGAR else []  # o tempo de andar ate o ponto
         out += [(3000, f"game:SelectAll() uvC:MoveToArea('{onde}')"), (12000, grava), (500, f"uvLog('la{i}.')"), (9000, eu(quem, "StartDialogNoSet(Player1)")), (3500, f"uvVe('volta{i}')"), (300, f"uvLog('chama{i}.')")]
         out += [(1800, "uvSegue()")] * (16 if nome == "hexxe" else 8) + [(5000, grava), (500, f"uvLog('volta{i}.')")]
         if i + 1 < len(saidas):  # volta a equipe de qualquer jeito, e sai de la: a proxima saida nao pode ser no lugar da espera
@@ -246,7 +249,7 @@ def fases(caso):
 
 
 def passos(caso):
-    n, meio = len(CASOS[caso.split("-")[0]][5]), "log:UVREF.passou foto:meio " if caso.split("-")[0] in PASSA else ""  # cada log espera so 40 s
+    n, meio = len(CASOS[caso.split("-")[0]][5]), "log:UVREF.passou foto:meio " if caso.split("-")[0] in {*PASSA, *NO_LUGAR} else ""  # cada log espera so 40 s
     return "log:UVREF.dentro[.] saves:dentro,0 " + " ".join(f"log:UVREF.tela{i}[.] foto:fala{i} {meio}log:UVREF.la{i}[.] foto:la{i} saves:la{i},0 log:UVREF.chama{i}[.] foto:chama{i} log:UVREF.volta{i}[.] saves:volta{i},0"
                                                        for i in range(n)) + " log:UVREF.fim"
 
@@ -262,7 +265,7 @@ def onde_esta(destino, caso, parada, quem):
     import provar_liia  # quem nunca entrou na equipe mora na area, dentro do .sav
     s_ = next(x for x in g.parent.iterdir() if x.name.lower() == "baldur.sav")
     todos += [(False, n[:-4].upper(), c) for n, b in provar_liia.areas(s_.read_bytes()).items() if n.endswith(".are") for x, morto, c in fichas(b) if x == quem.lower() and not morto]
-    return escolher(todos, quem)
+    return escolher(todos, quem) or next(((None, a) for _d, a, c in todos if a == CASOS[caso.split("-")[0]][4]), ())
 
 
 def fichas(are):
@@ -298,6 +301,9 @@ def julgar(casos, estado):
             out.append((None, f"{caso}: nem a primeira volta aconteceu {st['la0']}"))
             continue
         some = quando == "antes" and nome != CONTROLE
+        if some and nome not in DIALOGO and la and la[0] is None:  # continua onde estava: a saida nem aconteceu, e "sumiu" seria falso (o Montaron, 26/12)
+            out.append((None, f"{caso}: {quem} nem saiu de {la[1]}"))
+            continue
         out.append((((nome in DIALOGO or not espera) and not voltou) if some else (espera and voltou), f"{caso}: {('fica, mas não pode entrar' if nome in DIALOGO else 'tem de sumir') if some else 'tem de esperar em ' + area + ' e voltar'}; no save esta {la or 'em lugar nenhum'}, depois de chamado {volta or 'em lugar nenhum'}"))
     return out
 

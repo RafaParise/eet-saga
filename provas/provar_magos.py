@@ -18,13 +18,14 @@ import provar_cenas_presas as c
 
 E = c.E
 CASOS = ("nada", "mago", "anel", "inata")
+MAGO = "edwin9"  # a saga nao tem edwin8: em 26/12 o controle correu sem mago nenhum
 
 
 def fases(caso):
     ini = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end uvLog('comeca')"), (9000, E('SetGlobal("Chapter","GLOBAL",14)') + " uvC:MoveToArea('AR0700')")]
     faz = {
         "nada": [(3000, "uvLog('nada')")],
-        "mago": [(3000, "uvC:CreateCreature('edwin8') " + E('ActionOverride("Edwin",SetNumTimesTalkedTo(1))') + " " + E('ActionOverride("Edwin",JoinParty())')), (3000, E('ActionOverride("Edwin",SpellNoDec(Myself,WIZARD_BLUR))'))],
+        "mago": [(3000, f"uvC:CreateCreature('{MAGO}') " + E('ActionOverride("Edwin",SetNumTimesTalkedTo(1))') + " " + E('ActionOverride("Edwin",JoinParty())')), (3000, E('ActionOverride("Edwin",SpellNoDec(Myself,WIZARD_BLUR))'))],
         "anel": [(3000, E('ActionOverride(Player1,CreateItem("RING28",5,5,5))')), (2500, E('ActionOverride(Player1,EquipItem("RING28"))')), (3000, E('ActionOverride(Player1,UseItemAbility("RING28",Myself,SLOT_RING_LEFT,1))'))],
     }
     faz["inata"] = faz["anel"]
@@ -50,14 +51,14 @@ def ler(pasta):
         return None
     b = g.read_bytes()
     v = {k.lower(): n for k, n in c.provar_boo.variaveis(b).items()}
-    return {"relogio": v.get("spellsbad", 0), "anel invisivel": b"SPWI405" in b.upper() or b"UVPROVA\0" in b.upper()}
+    return {"relogio": v.get("spellsbad", 0), "anel invisivel": b"SPWI405" in b.upper() or b"UVPROVA\0" in b.upper(), "mago conjurou": b"SPWI201" in b.upper()}
 
 
 def julgar(m):
     """[(ok, texto)] dos controles e do que se queria saber"""
     if not m.get("nada") or not m.get("mago"):
         return [(None, "falta o save de um controle")]
-    out = [(m["nada"]["relogio"] == 0, f"nada: relogio {m['nada']['relogio']}"), (m["mago"]["relogio"] > 0, f"mago: relogio {m['mago']['relogio']}")]
+    out = [(m["nada"]["relogio"] == 0, f"nada: relogio {m['nada']['relogio']}"), (m["mago"]["relogio"] > 0, f"mago: relogio {m['mago']['relogio']}{'' if m['mago'].get('mago conjurou', True) else ', e o Nublar NAO pegou: a prova falhou'}")]
     for k in ("anel", "inata"):
         if m.get(k):
             out.append((None if not m[k]["anel invisivel"] else True, f"{k}: {'CHAMA' if m[k]['relogio'] else 'nao chama'} os Magos Encapuzados; o poder {'pegou' if m[k]['anel invisivel'] else 'NAO pegou'}"))
@@ -75,6 +76,8 @@ def main(argv=None):
     if not copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
     if not a.so_comparar:
+        if not c.Leitor(copia).ler(MAGO, "cre"):
+            sys.exit(f"{MAGO}.cre nao existe neste jogo")
         base, over = c.provar_boo.base_bg2(a.destino / "_base-bg2/000000007-Prova"), copia / "override"
         for caso in a.casos.split(","):
             por = inato(c.Leitor(copia).ler) if caso == "inata" else {}
