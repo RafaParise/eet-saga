@@ -5,6 +5,7 @@ A pessoa entra na equipe e diz a fala DE VERDADE (texto e acoes lidos do dialogo
 Depois o grupo vai ao lugar onde ela deveria estar e chama. "antes" = as acoes do jogo; "depois" = as mesmas com o conserto do saidas_p35.json.
   jaheira 527, corpo do Khalid   nalia 5, entrada da fortaleza   hexxat 350, Cabrina   aerie 290, Saradush (Throne of Bhaal)   edwin 282, troca pela Neera (BG1)
   keldorn  sai pela 7, volta, e sai de novo pela 42 (suspeita: a volta so roda uma vez)
+           (a Aerie entra na equipe no Plano de Bolso, antes de Saradush, como no jogo: MoveBetweenAreas so leva a area ja visitada, e aerie.bcs apaga quem nao veio com o grupo)
   enterro  Nalia 89: CONTROLE, tem de voltar sozinha sem conserto nenhum. Se nao voltar, a leitura dos arquivos inteira precisa ser revista.
 As falas "antes" saem de --original, um jogo SEM o conserto (so leitura); as "depois" sao elas com o conserto, e tem de ser iguais as instaladas se a COPIA tiver o 1450.
 Uso: ~/.cache/eet-vaga.sh python3 provar_saidas.py COPIA DESTINO [--casos A,B] [--so-comparar]      13 partidas de ~2 min. OLHAR AS FOTOS.
@@ -51,6 +52,7 @@ CASOS = {
 }
 CONTROLE = "enterro"
 RODAR = ("enterro-antes", "jaheira-antes", "jaheira-depois", "nalia-antes", "nalia-depois", "hexxat-antes", "hexxat-depois", "aerie-antes", "aerie-depois", "edwin-antes", "edwin-depois", "keldorn-antes", "keldorn-depois")
+VISITA = {"aerie": "AR4500"}  # em Throne of Bhaal o Plano de Bolso vem antes de Saradush
 
 
 def consertar(acoes, conserta):
@@ -87,7 +89,7 @@ def montar(l, casos, respostas):
         nome, quando = caso.split("-")
         for i, (dlg, fala, _t, _a) in enumerate(CASOS[nome][5]):
             texto, acoes = saida_de(l, dlg, fala)
-            if quando == "depois":
+            if quando != "antes":
                 acoes = consertar(acoes, respostas[f"{dlg}:{fala}"].get("conserta", []))
             out[f"UVS{RODAR.index(caso)}{i}.dlg"] = conversa(texto, acoes)
     return out
@@ -141,8 +143,12 @@ def bases(destino, casos):
 def fases(caso):
     quem, cre, _campanha, cap, area, saidas, _falas = CASOS[caso.split("-")[0]]
     grava = "game:SelectAll() game:CenterOnGroupLeader() " + E("SaveGame(1)")
-    out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (9000, E(f'SetGlobal("Chapter","GLOBAL",{cap})') + f" uvC:MoveToArea('{area}')"),
-           (3000, f"uvC:CreateCreature('{cre}') " + eu(quem, "SetNumTimesTalkedTo(1)", "JoinParty()")), (5000, grava), (500, "uvLog('dentro.')")]
+    visita = VISITA.get(caso.split("-")[0])
+    out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (9000, E(f'SetGlobal("Chapter","GLOBAL",{cap})') + f" uvC:MoveToArea('{visita or area}')"),
+           (3000, f"uvC:CreateCreature('{cre}') " + eu(quem, "SetNumTimesTalkedTo(1)", "JoinParty()"))]
+    if visita:  # quem chega a Saradush passou antes pelo Plano de Bolso NA EQUIPE: e la que o jogo troca o roteiro dela pelo de Throne of Bhaal; sem isso o roteiro antigo a apaga (K#PartyToB)
+        out += [(9000, f"game:SelectAll() uvC:MoveToArea('{area}')"), (6000, "uvLog('chegou')")]
+    out += [(5000, grava), (500, "uvLog('dentro.')")]
     for i, (_d, _f, tempo, onde) in enumerate(saidas):
         out += [(9000, eu(quem, f'StartDialogOverride("UVS{RODAR.index(caso)}{i}",Player1)')), (3500, f"uvVe({i})"), (300, f"uvLog('tela{i}.')"), (2500, "uvSegue(true)")]
         out += [(12000, E(f"AdvanceTime({tempo})"))] if tempo else [(9000, "uvLog('espera')")]

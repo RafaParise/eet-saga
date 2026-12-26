@@ -221,7 +221,9 @@ def relatorio(js, sobra, jogo):
     t = Counter(r for _x, r, _p, _e in js)
     linhas = ["# As saídas da equipe, uma a uma (P35)", "", f"Gerado por `saidas_p35.py` em cima de `{jogo}`; respostas em `saidas_p35.json`. Não editar à mão. Só leitura.", "",
               f"{len(js)} saídas em que alguém vai embora ou some: " + ", ".join(f"{n} {nomes.get(k, k)}" for k, n in t.most_common()) + ".",
-              "Prova de volta = o roteiro que traz a pessoa existe e está ligado. NÃO foi vista partida nenhuma: tudo aqui é lido dos arquivos.", ""]
+              "Prova de volta = o roteiro que traz a pessoa existe e está ligado. Tudo aqui é lido dos arquivos, menos as falas do quadro abaixo, vistas em jogo com `provar_saidas.py`.", "",
+              "## Visto em jogo", "", "| Fala | Resultado |", "|---|---|"]
+    linhas += [f"| {k.upper()} | {v['visto']} |" for k, v in json.loads(RESPOSTAS.read_text(encoding="utf-8")).items() if "visto" in v] + [""]
 
     def tabela(quais, so=None):
         g = {}

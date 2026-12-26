@@ -14,6 +14,7 @@ Uso: python3 fixpack_vale.py JOGO [--lado bg2ee bgee] [--md ARQ] [--baf PASTA]  
 import argparse
 import collections
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -115,15 +116,26 @@ def texto_da_saga(t, lado):
     return re.sub(r'(?i)(Global(?:GT|LT)?\("chapter","GLOBAL",)(\d+)', lambda m: f"{m[1]}{int(m[2]) + 12}", t)
 
 
-def desmontar(jogo, nomes):
-    """{roteiro: texto}; WeiDU numa pasta temporaria, so lendo o jogo"""
-    with tempfile.TemporaryDirectory() as t:
-        (Path(t) / "lang").symlink_to(Path(jogo).resolve() / "lang")  # o WeiDU procura ./lang e grava o weidu.conf onde roda: nunca na pasta do jogo
-        nomes = sorted(nomes)
-        for i in range(0, len(nomes), 400):  # cada chamada carrega o jogo inteiro: uma so
-            subprocess.run(["weidu", "--game", str(Path(jogo).resolve()), "--no-exit-pause", "--noautoupdate", "--skip-at-view", "--use-lang", "en_US", "--log", "w.log", "--out", t,
-                            *[f"{n}.bcs" for n in nomes[i:i + 400]]], cwd=t, capture_output=True, timeout=110)
-        return {p.stem.lower(): p.read_text(encoding="utf-8", errors="replace") for p in Path(t).iterdir() if p.suffix.lower() == ".baf"}
+def desmontar(jogo, nomes, ext="bcs"):
+    """{nome: texto} do WeiDU. Numa pasta temporaria com so o que ele precisa ler (BIFs por atalho, .ids e os arquivos pedidos): com o override inteiro cada chamada levava 80 s, assim 3 (26/12/2026)"""
+    jogo, nomes = Path(jogo).resolve(), sorted({n.lower() for n in nomes})
+    with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as t:
+        t = Path(t)
+        for p in ("override", "lang/en_US", "out"):
+            (t / p).mkdir(parents=True)
+        shutil.copy(jogo / "chitin.key", t)
+        shutil.copy(next(p for p in (jogo / "lang/pt_BR/dialog.tlk", jogo / "lang/en_US/dialog.tlk") if p.is_file()), t / "lang/en_US")
+        (t / "data").symlink_to(jogo / "data")
+        quer = set(nomes)
+        for p in (jogo / "override").iterdir():
+            e = p.suffix.lower()
+            if e == ".ids" or e == f".{ext}" and p.stem.lower() in quer:
+                shutil.copy(p, t / "override")
+        for i in range(0, len(nomes), 400):
+            subprocess.run(["weidu", "--game", str(t), "--no-exit-pause", "--noautoupdate", "--skip-at-view", "--use-lang", "en_US", "--log", "w.log", "--out", "out",
+                            *[f"{n}.{ext}" for n in nomes[i:i + 400]]], cwd=t, capture_output=True, stdin=subprocess.DEVNULL, timeout=110)
+        sai = ".baf" if ext == "bcs" else ".d"
+        return {p.stem.lower(): p.read_text(encoding="utf-8", errors="replace") for p in (t / "out").iterdir() if p.suffix.lower() == sai}
 
 
 def main(argv=None):

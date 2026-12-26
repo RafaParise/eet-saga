@@ -1,7 +1,7 @@
 import boo_volta as b
 
 SOME = 'SG("WWBooGone",4)\r\nLeaveParty()\r\nGivePartyAllEquipment()\r\nEscapeArea()'
-VOLTA = 'SG("WWBooGone",4)\nLeaveParty()\nGivePartyAllEquipment()\nSetGlobal("KickedOut","LOCALS",1)\nEscapeAreaMove("AR0406",1178,1386,S)'
+VOLTA = 'ChangeAIScript("",DEFAULT)\nSetGlobal("KickedOut","LOCALS",1)\nSG("WWBooGone",4)\nLeaveParty()\nGivePartyAllEquipment()\nEscapeAreaMove("AR0406",1178,1386,S)'
 
 
 def test_reprova_quem_some_e_aceita_quem_espera():
@@ -27,3 +27,16 @@ def test_protecao_antes_dos_outros_efeitos_reprova():  # visto em jogo em 26/12:
     assert b.julgar_magia("wwboo", certo) == []
     assert "barra" in b.julgar_magia("wwboo", certo[-1:] + certo[:-1])[0]
     assert any("nao cria" in x for x in b.julgar_magia("wwboo", [(321, "wwnoboo"), (206, "wwboo")]))
+
+
+def test_roteiro_sai_antes_de_largar_a_equipe():  # visto em jogo em 26/12: o DPLAYER2 abria "quer que permaneçamos no grupo?" no meio da despedida
+    tarde = 'SG("WWBooGone",4)\r\nLeaveParty()\r\nGivePartyAllEquipment()\r\nChangeAIScript("",DEFAULT)\r\nSetGlobal("KickedOut","LOCALS",1)\r\nEscapeAreaMove("AR0406",1178,1386,S)'
+    assert "roteiro que reabre" in b.julgar({"minscj": [tarde]})[0]
+    outro = 'SG("WWBooGone",5)\nActionOverride("Minsc",ChangeAIScript("",DEFAULT))\nActionOverride("Minsc",LeaveParty())\nGivePartyAllEquipment()\nActionOverride("Minsc",SetGlobal("KickedOut","LOCALS",1))\nActionOverride("Minsc",EscapeAreaMove("AR0406",1178,1386,S))'
+    assert b.julgar({"mazzyj": [outro]}) == []
+    assert b.julgar({"mazzyj": [outro.replace('ActionOverride("Minsc",ChangeAIScript("",DEFAULT))\n', "")]})
+
+
+def test_largar_a_equipe_duas_vezes_perde_a_fila():  # MINSCJ 366 (a terceira queixa): ficava parado, com as armas do grupo
+    t = VOLTA.replace("\nLeaveParty()", '\nActionOverride("Minsc",LeaveParty())\nLeaveParty()')
+    assert any("duas vezes" in x for x in b.julgar({"minscj": [t]}))

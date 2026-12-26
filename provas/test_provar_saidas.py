@@ -50,3 +50,8 @@ def test_sem_prova():
 def test_rumo_segue_ate_a_volta():
     d = {"a": [("", [("", "", "a", 1), ("", "", "a", 2)], 0), ("", [("", "JoinParty()", "", 0)], 0), ("", [("", "", "", 0)], 0)]}
     assert q.rumo(d) == {("a", 0), ("a", 1)}
+
+
+def test_visita_so_onde_a_prova_a_pede():
+    vai = lambda c: "MoveToArea('AR4500')" in q.fases(c)[1][1] and "MoveToArea('AR5000')" in q.fases(c)[3][1]  # noqa: E731
+    assert vai("aerie-depois") and vai("aerie-antes") and not vai("jaheira-depois")

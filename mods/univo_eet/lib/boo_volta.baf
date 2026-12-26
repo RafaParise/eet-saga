@@ -16,6 +16,7 @@ END
 // aceito de volta no meio da busca: a proxima dispensa pergunta de novo (e a gravacao antiga recupera a missao)
 IF
   InParty(Myself)
+  Global("KickedOut","LOCALS",0)
   Global("WWMinscLeavesForevar","LOCALS",1)
   ActionListEmpty()
 THEN
@@ -25,6 +26,7 @@ END
 
 IF
   InParty(Myself)
+  Global("KickedOut","LOCALS",0)
   Global("WWBooGone","GLOBAL",4)
   HasItem("wweboo",Myself)
   ActionListEmpty()
@@ -33,10 +35,13 @@ THEN
     SetGlobal("WWBooGone","GLOBAL",1)
 END
 
-// na Coroa de Cobre ele ja achou o Boo, como disse que faria; 9 = a festa da volta ja passou
+// na Coroa de Cobre ele ja achou o Boo, como disse que faria; 9 = a festa da volta ja passou. Tambem fora da vista: quem muda de mapa antes de ele sair o encontra onde o deixou
 IF
   !InParty(Myself)
-  AreaCheck("AR0406")
+  ActionListEmpty()
+  OR(2)
+    AreaCheck("AR0406")
+    !See([PC])
   Global("KickedOut","LOCALS",1)
   OR(2)
     Global("WWBooGone","GLOBAL",4)
@@ -56,6 +61,7 @@ END
 // partida em que as magias da missao ainda nao faziam nada: o "Restos de Boo" da busca e o Boo da recompensa, que nunca chegaram. So depois da conversa de cada um.
 IF
   InParty(Myself)
+  Global("KickedOut","LOCALS",0)
   Global("WWBooGone","GLOBAL",1)
   Global("WWMinscHorror","LOCALS",2)
   !PartyHasItem("wweboo")

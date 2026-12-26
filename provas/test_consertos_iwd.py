@@ -1,4 +1,5 @@
 """compila o consertos_iwd_conversas.d num jogo minimo de rascunho e confere que SO mudou o que devia"""
+import os
 import re
 import shutil
 import subprocess
@@ -49,6 +50,9 @@ def test_so_muda_o_que_devia(tmp_path):
     r = subprocess.run(["weidu", "m/m.tp2", "--game", ".", "--use-lang", "en_US", "--no-exit-pause", "--noautoupdate", "--skip-at-view", "--force-install", "0"], cwd=tmp_path, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=100)
     assert "SUCCESSFULLY INSTALLED" in r.stdout and "WARNING" not in r.stdout.replace("WARNING: parsing log", ""), r.stdout[-2500:]
     depois = desmonta(tmp_path, "depois")
+    if os.environ.get("UV_GUARDA"):  # leva as conversas consertadas para a prova em partida (provar_conversas_iwd.py --novos)
+        for p in (tmp_path / "override").glob("*.[dD][lL][gG]"):
+            shutil.copy(p, os.environ["UV_GUARDA"])
     assert not [(n, z) for n, t in depois.items() for z in SOME if z in t]
     novas = {n: sorted(set(emendas(depois[n])) - set(emendas(antes[n]))) for n in DLGS}
     assert not {n: z for n, z in novas.items() if z}

@@ -64,3 +64,33 @@ def test_feitico_sem_linha_na_tabela_da_janela_e_acusado(tmp_path):
     assert s.sem_linha(L)[1] == ["OHPMYS6"]
     lua.write_text(lua.read_text() + "mageBookStrings.OHPMYS6 = mageBookStrings.SPWI420\n")
     assert s.sem_linha(L)[1] == []
+
+
+def feitico(*ef):
+    d = bytearray(0x72 + 48 * len(ef))
+    struct.pack_into("<I", d, 0x6A, 0x72)
+    for i, (op, r) in enumerate(ef):
+        struct.pack_into("<H", d, 0x72 + 48 * i, op)
+        d[0x72 + 48 * i + 20:0x72 + 48 * i + 28] = r.encode().ljust(8, b"\0")
+    return bytes(d)
+
+
+def test_par_que_solta_o_sequenciador_de_outro_e_acusado():
+    """26/12: o OHPMYS6D mandava soltar o spwi420, e o do paladino ficava montado para sempre"""
+    arqs = {"spwi420": feitico((257, "")), "spwi420d": feitico((258, "spwi420"), (172, "spwi420d")),
+            "ohpmys6": feitico((257, "")), "ohpmys6d": feitico((258, "spwi420"), (172, "spwi420d")), "spwi112": feitico((12, ""))}
+
+    class L:
+        nomes = staticmethod(lambda ext: list(arqs))
+        ler = staticmethod(lambda n, ext: arqs[n])
+    assert s.solta_outro(L) == {"OHPMYS6": {258: "SPWI420", 172: "SPWI420D"}}
+    arqs["ohpmys6d"] = feitico((258, "ohpmys6"), (172, "ohpmys6d"))
+    assert s.solta_outro(L) == {}
+    del arqs["ohpmys6d"]
+    assert s.solta_outro(L) == {"OHPMYS6": {}}
+
+
+def test_todo_feitico_tem_marco_no_caminho_e_espera_o_lancamento():
+    assert all(s.PASSOS.count(f"log:UVREF.montou.{x} ") == 2 for x in {**s.SEQ, **s.CONT})
+    lanca = [ms for ms, x in s.fases() if "ForceSpellRES" in x and 'uvalvoa' not in x]
+    assert len(lanca) == 6 and min(lanca) >= 8000  # 5,4 s de lancamento e a janela ainda tem de abrir

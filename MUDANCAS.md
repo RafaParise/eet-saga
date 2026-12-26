@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P180: a multidão de feitiços em partes
+- P180: o Sequenciador Menor do Paladino de Mystra também nunca disparava (o par que solta era o do mago)
+- P35: Sequestro do Boo provado em jogo em 4 de 5 casos (1440); falta a confissão do Boo falso
 - P180: o Sequenciador Menor do Paladino de Mystra fechava o jogo
 - _prova-boo livre
 - P35: magias do Sequestro do Boo voltam a funcionar (1440, prova em jogo ainda incompleta); P175: relatos de fórum conferidos e componente 1460 escrito, por instalar

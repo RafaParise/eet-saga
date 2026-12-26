@@ -5,6 +5,7 @@
 // 4. As tres magias da missao nao faziam nada: o remendo do Unfinished Business contra o bonus repetido poe a protecao contra a propria magia ANTES dos outros efeitos, e
 //    o motor barra tudo o que vem depois dela (visto em jogo, 26/12/2026). O Minsc perdia o Boo sem ficar com o "Restos de Boo", e a recompensa nunca devolvia o Boo.
 //    A protecao vai para o fim. A tristeza vira efeito que sai com a volta do Boo: ele volta a ser quem era, em vez de Forca 19 e armadura 9 fixas. O retrato nao muda (P99).
+// 5. Quem larga a equipe por conta propria perde o roteiro padrao ANTES: fora dela, o DPLAYER2 abria a pergunta "quer que permaneçamos no grupo?" no meio da despedida (visto em jogo, 26/12/2026).
 // Troca pelo CONTEUDO da acao, nunca pelo numero do estado: os numeros mudam com a lista de mods (foi o furo do 620, 26/12/2026).
 // Confere: ferramentas/boo_volta.py JOGO; em jogo, provar_boo.py
 
@@ -26,21 +27,27 @@ DEFINE_PATCH_FUNCTION ~uv_boo_sai~ INT_VAR so_missao = 1 STR_VAR eu = ~~ RET mud
           PATCH_IF ~%uv_quem%~ STR_EQ ~Aerie~ BEGIN SET uv_x = 469 SET uv_y = 437 SPRINT uv_area ~AR0607~ END
           SET uv_outro = INDEX_BUFFER(~ActionOverride("%uv_quem%",EscapeArea())~)
           PATCH_IF uv_outro >= 0 BEGIN
-            REPLACE_TEXTUALLY ~ActionOverride("%uv_quem%",EscapeArea())~ ~ActionOverride("%uv_quem%",SetLeavePartyDialogueFile())%WNL%ActionOverride("%uv_quem%",ChangeAIScript("",DEFAULT))%WNL%ActionOverride("%uv_quem%",SetGlobal("KickedOut","LOCALS",1))%WNL%ActionOverride("%uv_quem%",EscapeAreaMove("%uv_area%",%uv_x%,%uv_y%,S))~
+            REPLACE_TEXTUALLY ~ActionOverride("%uv_quem%",EscapeArea())~ ~ActionOverride("%uv_quem%",SetLeavePartyDialogueFile())%WNL%ActionOverride("%uv_quem%",EscapeAreaMove("%uv_area%",%uv_x%,%uv_y%,S))~
+            SPRINT uv_antes ~ActionOverride("%uv_quem%",ChangeAIScript("",DEFAULT))%WNL%ActionOverride("%uv_quem%",SetGlobal("KickedOut","LOCALS",1))%WNL%~
             PATCH_IF ~%uv_quem%~ STR_EQ ~Minsc~ BEGIN
-              INSERT_BYTES 0 STRING_LENGTH ~ActionOverride("Minsc",SetGlobal("WWMinscLeavesForevar","LOCALS",1))%WNL%ActionOverride("Minsc",DestroyItem("wweboo"))%WNL%ActionOverride("Minsc",DestroyItem("wwnboo"))%WNL%~
-              WRITE_ASCIIE 0 ~ActionOverride("Minsc",SetGlobal("WWMinscLeavesForevar","LOCALS",1))%WNL%ActionOverride("Minsc",DestroyItem("wweboo"))%WNL%ActionOverride("Minsc",DestroyItem("wwnboo"))%WNL%~
+              SPRINT uv_antes ~%uv_antes%ActionOverride("Minsc",SetGlobal("WWMinscLeavesForevar","LOCALS",1))%WNL%ActionOverride("Minsc",DestroyItem("wweboo"))%WNL%ActionOverride("Minsc",DestroyItem("wwnboo"))%WNL%~
             END
+            INSERT_BYTES 0 STRING_LENGTH ~%uv_antes%~
+            WRITE_ASCIIE 0 ~%uv_antes%~
           END
           SET uv_eu = INDEX_BUFFER(~[^,]EscapeArea\(Destroy([0-9]+)\|()\)~)  // depois de virgula e a saida de outro
           PATCH_IF ~%uv_quem%~ STR_EQ ~%eu%~ AND uv_eu >= 0 BEGIN
-            REPLACE_TEXTUALLY ~\([^,]\)EscapeArea()~ ~\1SetInterrupt(TRUE)%WNL%SetLeavePartyDialogueFile()%WNL%ChangeAIScript("",DEFAULT)%WNL%SetGlobal("KickedOut","LOCALS",1)%WNL%EscapeAreaMove("%uv_area%",%uv_x%,%uv_y%,S)~
+            REPLACE_TEXTUALLY ~\([^,]\)EscapeArea()~ ~\1SetInterrupt(TRUE)%WNL%SetLeavePartyDialogueFile()%WNL%EscapeAreaMove("%uv_area%",%uv_x%,%uv_y%,S)~
             // a loja de animais nao tem saida: o original o apagava ali mesmo
-            REPLACE_TEXTUALLY ~\([^,]\)EscapeAreaDestroy([0-9]+)~ ~\1SetInterrupt(TRUE)%WNL%SetLeavePartyDialogueFile()%WNL%ChangeAIScript("",DEFAULT)%WNL%SetGlobal("KickedOut","LOCALS",1)%WNL%MoveBetweenAreas("%uv_area%",[%uv_x%.%uv_y%],S)~
+            REPLACE_TEXTUALLY ~\([^,]\)EscapeAreaDestroy([0-9]+)~ ~\1SetInterrupt(TRUE)%WNL%SetLeavePartyDialogueFile()%WNL%MoveBetweenAreas("%uv_area%",[%uv_x%.%uv_y%],S)~
+            // largar a equipe duas vezes perdia o resto da fila: ele ficava parado ali, com as armas do grupo (visto em jogo, 26/12/2026)
+            PATCH_IF INDEX_BUFFER(~[^,]LeaveParty()~) >= 0 BEGIN REPLACE_TEXTUALLY ~ActionOverride("%uv_quem%",LeaveParty())[%WNL%]*~ ~~ END
+            SPRINT uv_antes ~ChangeAIScript("",DEFAULT)%WNL%SetGlobal("KickedOut","LOCALS",1)%WNL%~
             PATCH_IF ~%uv_quem%~ STR_EQ ~Minsc~ BEGIN
-              INSERT_BYTES 0 STRING_LENGTH ~SetGlobal("WWMinscLeavesForevar","LOCALS",1)%WNL%DestroyItem("wweboo")%WNL%DestroyItem("wwnboo")%WNL%~
-              WRITE_ASCIIE 0 ~SetGlobal("WWMinscLeavesForevar","LOCALS",1)%WNL%DestroyItem("wweboo")%WNL%DestroyItem("wwnboo")%WNL%~
+              SPRINT uv_antes ~%uv_antes%SetGlobal("WWMinscLeavesForevar","LOCALS",1)%WNL%DestroyItem("wweboo")%WNL%DestroyItem("wwnboo")%WNL%~
             END
+            INSERT_BYTES 0 STRING_LENGTH ~%uv_antes%~
+            WRITE_ASCIIE 0 ~%uv_antes%~
           END
         END
       END
@@ -74,7 +81,9 @@ COPY_EXISTING ~minsc.bcs~ ~override~
     // so quem sai de vez encerra a busca: a conversa de despedida ja grava isso
     REPLACE_TEXTUALLY ~\(SetGlobal("WWMinscLeavesForevar","LOCALS",1)[%TAB%%WNL% ]*\)SG("WWBooGone",4)~ ~\1~
     // o ferido que foge: tudo gravado antes de largar a equipe
-    REPLACE_TEXTUALLY ~SG("WWBooGone",4)\([%TAB%%WNL% ]*ClearActions(Myself)\)~ ~SetGlobal("WWMinscLeavesForevar","LOCALS",1) DestroyItem("wweboo") SG("WWBooGone",4)\1~
+    REPLACE_TEXTUALLY ~SG("WWBooGone",4)\([%TAB%%WNL% ]*ClearActions(Myself)\)~ ~SetGlobal("WWMinscLeavesForevar","LOCALS",1) DestroyItem("wweboo") SG("WWBooGone",4)\1 ChangeAIScript("",DEFAULT)~
+    // largar a equipe ja troca a conversa dele pela de dispensa: a do ferido, que o mod quis abrir, mora na MINSCJ
+    REPLACE_TEXTUALLY ~\(SetGlobal("WWMinscLeavesDying","LOCALS",1)[%TAB%%WNL% ]*\)StartDialogNoSet(Player1)~ ~\1SetDialogue("MINSCJ") StartDialogNoSet(Player1)~
   END
 BUT_ONLY
 EXTEND_TOP ~minsc.bcs~ ~univo_eet/lib/boo_volta.baf~

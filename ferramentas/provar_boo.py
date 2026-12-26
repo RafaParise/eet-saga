@@ -25,7 +25,18 @@ from provar_familiar import variaveis
 E = r.eval_
 MEIO, FIM_ = "meio", "fim"
 TEM = {"premio": "MISC84", "busca": "WWEBOO", "magoa": "WWEBOO", "ferido": "WWEBOO", "confissao": "WWNBOO"}
-RESPOSTAS = ["Espere aqui. Voltaremos", "Adoraríamos ter você", "tenho uma confissão a fazer", "Eu te enganei antes"]
+RESPOSTAS = ["acho que você devia ir", "Espere aqui. Voltaremos", "Adoraríamos ter você", "tenho uma confissão a fazer", "Eu te enganei antes"]
+
+
+# cada fala que aparece, para se ver quem abriu a conversa
+DIZ = """
+local uvDisse = ''
+function uvDiz()
+  local t = tostring(worldNPCDialogText):gsub('%s+', ' ')
+  if t ~= uvDisse then uvDisse = t uvLog('diz ' .. t:sub(1, 160)) end
+  return ''
+end
+"""
 
 
 def eu(quem, *acoes):
@@ -46,14 +57,14 @@ def fases():
     coroa = [(9000, "game:SelectAll() uvC:MoveToArea('AR0406')"), (4000, grava), (500, "uvLog('coroa')"), (11000, fala), (4000, grava), (500, "uvLog('fim')")]
     return {
         "premio": comeca + perde + [(9000, eu("Minsc", 'SetGlobal("WWBooVictory","LOCALS",9)') + " " + eu("Minsc", 'ReallyForceSpellRES("wwboo",Myself)') + " " + E('SetGlobal("WWBooGone","GLOBAL",2)') + " " + eu("Minsc", 'ChangeAIScript("wwbant",OVERRIDE)'))]
-        + meio() + [(9000, larga + " " + fala), (4000, grava), (500, "uvLog('coroa')"), (8000, fala), (4000, grava), (500, "uvLog('fim')")],
-        "busca": comeca + perde + [(9000, "uvAcha[#uvAcha + 1] = 'Junte-se a mim novamente' " + larga)] + meio()
-        + [(26000, "uvAcha[#uvAcha] = 'Vá esperar na Coroa de Cobre' " + larga)] + coroa,
+        + meio() + [(9000, larga), (4000, grava), (500, "uvLog('coroa')"), (8000, fala), (4000, grava), (500, "uvLog('fim')")],
+        "busca": comeca + perde + [(9000, "uvAcha = {'Junte-se a mim novamente'} " + larga)] + meio()
+        + [(26000, "uvAcha = {'Vá esperar na Coroa de Cobre', 'Adoraríamos ter você'} " + larga)] + coroa,
         "magoa": comeca + perde + meio() + [(26000, E('SetGlobal("WWHelpFindBoo","GLOBAL",7)') + " " + fala)] + coroa,
         "ferido": comeca + perde + meio() + [(26000, eu("Minsc", "ApplyDamagePercent(Myself,97,CRUSHING)"))] + coroa,
         "confissao": comeca + [(3000, "uvC:CreateCreature('aerie7') " + eu("Aerie", "SetNumTimesTalkedTo(1)", "JoinParty()"))] + perde
         + [(4000, eu("Minsc", 'ReallyForceSpellRES("wwfboo",Myself)') + " " + E('SetGlobal("WWBooGone","GLOBAL",3)') + " " + E('SetGlobal("MinscWitch","GLOBAL",1)'))] + meio()
-        + [(32000, E('SetGlobal("WWFakeBoo","GLOBAL",1)') + " " + E('SetGlobalTimer("WWFakeBooTimer","GLOBAL",1)') + " " + eu("Minsc", 'SetGlobal("WWThisTrigger","LOCALS",1)', "SmallWait(20)", "StartDialogNoSet(Player1)"))]
+        + [(32000, E('SetGlobalTimer("WWFakeBooTimer","GLOBAL",1)'))]
         + coroa,
     }
 
@@ -161,12 +172,12 @@ def main(argv=None):
     o = ap.parse_args(argv)
     casos = {k: x for k, x in fases().items() if k in o.casos.split(",")}
     if not o.so_comparar:
-        passos = "log:UVREF.meio saves:meio,0 log:UVREF.coroa foto:coroa saves:coroa,0 log:UVREF.fim foto:fim saves:fim,0"
+        passos = "log:UVREF.meio saves:meio,0 log:UVREF.coroa log:UVREF.coroa foto:coroa saves:coroa,0 log:UVREF.fim foto:fim saves:fim,0"
         acha = "uvAcha = {" + ", ".join(f"'{x}'" for x in RESPOSTAS) + "}"
         for nome, linhas in p.rodar(o.copia.resolve(), o.destino, casos, {k: passos for k in casos}, base=base_bg2(o.destino / "000000007-Base"),
-                                    ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, juntos=o.juntos,
-                                    extra="local uvDito = 0\n" + cv.FALA.replace("uvAcha = {'como convidada', 'bito d'}", acha).replace("uvD", "uvDito")).items():
-            print(f"== {nome}", *(x for x in linhas if x.startswith(("responde", "ERRO", "nao"))), sep="\n   ")
+                                    ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvDiz() .. uvFala()"}, juntos=o.juntos,
+                                    extra="local uvDito = 0\n" + DIZ + cv.FALA.replace("uvAcha = {'como convidada', 'bito d'}", acha).replace("uvD", "uvDito")).items():
+            print(f"== {nome}", *(x for x in linhas if x.startswith(("diz", "responde", "ERRO", "nao"))), sep="\n   ")
     js = julgar(o.destino, casos)
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRO':9} {z}" for ok, z in js), sep="\n")
     return 2 if any(ok is None for ok, _ in js) else int(not all(ok for ok, _ in js))

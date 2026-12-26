@@ -6,7 +6,9 @@ UVF<n> em quem lanca e UVH<n> em quem recebe. Assim o jogo mesmo diz quais saira
 A cada onda, o lado A (aliado) e o lado B (inimigo) recebem feiticos DIFERENTES que ainda nao sairam do lado deles, ate acabar a lista. Depois o lado B morre, passa mais de um dia,
 a equipe anda, grava, RECARREGA e grava de novo.
 Uso: python3 provar_estresse_feiticos.py armar|desarmar|listar COPIA
-     python3 provar_estresse_feiticos.py provar COPIA DESTINO [--gente 95] [--ondas 26] [--semente 180] [--pesadelo] [--so-comparar]     uma partida, ~6 min; --pesadelo = Legado de Bhaal
+     python3 provar_estresse_feiticos.py provar COPIA DESTINO --parte K/N [--gente 45] [--ondas 14] [--semente 180] [--pesadelo] [--so-comparar]     uma partida com 1/N da lista, ~4 min; --pesadelo = Legado de Bhaal
+Limite do MOTOR (26/12, lido no executavel e em duas quedas): so cabem 2000 efeitos visuais vivos ao mesmo tempo (CGameObjectArray::Add, numeros 0 a 1999, valendo depois de 15.000 objetos criados na sessao).
+Cheio, ele da a um novo o numero de um vivo, e o jogo cai no CGameArea::AIUpdate ou em endereco solto. 190 conjuradores juntos passam disso; partida de verdade nao chega perto. Por isso 45 de cada lado e a lista em partes.
 Saida 0 = tudo certo; 1 = feitico que nao saiu, efeito vencido que ficou, gente presa, save que muda ao recarregar; 2 = a partida nao acabou (queda ou trava: ver jogo.log).
 """
 import argparse
@@ -177,7 +179,7 @@ function uvPoe(nome, x) uvA('SetGlobal("' .. nome .. '","GLOBAL",' .. x .. ')') 
 -- le o que saiu na onda passada e manda a proxima: nunca o mesmo feitico nos dois lados da mesma onda, senao a variavel nao diria de quem foi
 function uvOnda(k)
   for i, lado in pairs(uvOrdem) do
-    if uvLe(string.format('UVF%04d', i)) > 0 then uvFeito[lado][i] = k uvPoe(string.format('UVF%04d', i), 0) end
+    if uvLe(string.format('UVF%04d', uvS[i][4])) > 0 then uvFeito[lado][i] = k uvPoe(string.format('UVF%04d', uvS[i][4]), 0) end
   end
   uvOrdem = {}
   local falta = {}
@@ -213,15 +215,29 @@ function uvConta()
     for i = 1, #t, 12 do uvLog('faltou ' .. lado .. ' ' .. table.concat(t, ' ', i, math.min(i + 11, #t))) end
   end
   local t = {}
-  for i = 0, #uvS do if uvLe(string.format('UVH%04d', i)) == 0 then t[#t + 1] = uvS[i][1] end end
+  for i = 0, #uvS do if uvLe(string.format('UVH%04d', uvS[i][4])) == 0 then t[#t + 1] = uvS[i][1] end end
   for i = 1, #t, 12 do uvLog('sem alvo ' .. table.concat(t, ' ', i, math.min(i + 11, #t))) end
   uvLog('contado')
 end
 """
 
 
+def da_parte(ls, parte):
+    """[(numero na lista inteira, feitico, alvo, hostil)] da parte 'K/N': um a cada N, para toda parte ter de todo nivel. O numero e o do contador que o `armar` pos no arquivo"""
+    k, n = map(int, parte.split("/"))
+    if not 1 <= k <= n:
+        sys.exit(f"parte {parte}: K vai de 1 a N")
+    return [(i, *z) for i, z in enumerate(ls)][k - 1::n]
+
+
+def passou_do_limite(log):
+    """quantas vezes o motor deu a um efeito visual o numero de outro ainda vivo"""
+    return len(re.findall(r"we had to search 2000 entries", log))
+
+
 def extra(ls, gente):
-    s = ",".join(f"[{i}]={{'{n.lower()}',{alvo},{'true' if h else 'false'}}}" for i, (n, alvo, h) in enumerate(ls))
+    """ls: a saida de da_parte"""
+    s = ",".join(f"[{k}]={{'{n.lower()}',{alvo},{'true' if h else 'false'},{i}}}" for k, (i, n, alvo, h) in enumerate(ls))
     return LUA + f"uvS, uvGente, uvOrdem, uvFeito = {{{s}}}, {gente}, {{}}, {{A={{}}, B={{}}}}\n"
 
 
@@ -318,8 +334,9 @@ def main(argv=None):
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path, nargs="?")
     ap.add_argument("--base", type=Path, default=can.BASE)
-    ap.add_argument("--gente", type=int, default=95, help="de cada lado")
-    ap.add_argument("--ondas", type=int, default=26)
+    ap.add_argument("--gente", type=int, default=45, help="de cada lado")
+    ap.add_argument("--ondas", type=int, default=14)
+    ap.add_argument("--parte", default="1/1", metavar="K/N", help="so 1/N da lista de feiticos")
     ap.add_argument("--semente", type=int, default=180)
     ap.add_argument("--pesadelo", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
@@ -331,10 +348,10 @@ def main(argv=None):
         print(len(ls), "feiticos;", *(n for n, *_ in ls))
         print(*(f"fora: {n}: {m}" for n, m in FORA.items()), sep="\n")
         return 0
-    caso = "pesadelo" if o.pesadelo else "normal"
+    caso = ("pesadelo" if o.pesadelo else "normal") + ("" if o.parte == "1/1" else "-" + o.parte.replace("/", "de"))
     if not (o.copia / GUARDA / "lista.json").exists():
         sys.exit("copia sem os contadores: rode `armar` antes")
-    ls, partida = json.loads((o.copia / GUARDA / "lista.json").read_text()), o.destino / f"partida-{caso}"
+    ls, partida = da_parte(json.loads((o.copia / GUARDA / "lista.json").read_text()), o.parte), o.destino / f"partida-{caso}"
     if not o.so_comparar:
         l = Leitor(o.copia)
         arquivos = montar(o.base, l, o.gente, random.Random(o.semente))
@@ -344,12 +361,15 @@ def main(argv=None):
         g = arquivos["BALDUR.gam"]
         x, y = struct.unpack_from("<HH", g, struct.unpack_from("<I", g, 0x20)[0] + 352 + 0x20)
         fs = [(ms, z.replace("{x}", str(x + 60)).replace("{y}", str(y + 40))) for ms, z in fases(o.gente, o.ondas)]
-        espera = lambda n, k: f"log:UVREF.{n} " * 4 + f"saves:{n},{k} "  # noqa: E731
+        espera = lambda n, k: f"log:UVREF.{n} " * max(4, 2 + o.ondas * ONDA // 40000) + f"saves:{n},{k} "  # noqa: E731
         passos = espera("comeco", 1) + "log:UVREF.onda.3 foto:luta1 log:UVREF.onda.6 foto:luta2 " + espera("lutou", 2) + espera("venceu", 3) + "foto:venceu " + espera("fim", 4)
         r = p.rodar(o.copia, o.destino, {caso: fs}, {caso: passos}, base=partida, extra=extra(ls, o.gente), ini=(f"Game Options/BD_NIGHTMARE_MODE={int(o.pesadelo)}",), prazo=900)
         print(*(z for z in r[caso] if z.startswith(("ERRO", "onda"))), sep="\n")
     log = (o.destino / caso / "jogo.log").read_text(errors="replace")
     linhas = lambda q: sorted({n.upper() for m in re.findall(rf"UVREF {q} (.*)", log) for n in m.split()})  # noqa: E731
+    if n := passou_do_limite(log):
+        print(f"SEM PROVA: passou do limite do motor, {n} vezes com 2000 efeitos visuais vivos; uma queda aqui nao e defeito do jogo. Menos gente ou mais partes")
+        return 2
     snaps, ultimo = {}, None
     for nome, pasta in zip(SNAPS, ("comeco", "lutou", "venceu", "fim")):
         d = o.destino / caso / pasta

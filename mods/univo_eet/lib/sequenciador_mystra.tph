@@ -1,4 +1,15 @@
-// sequenciador_mystra.tph - P180: o Paladino de Mystra ganha o Sequenciador Menor no 4o nivel (OHPMYS6), e usar o poder FECHAVA o jogo.
-// A janela de montar busca o titulo e a dica em mageBookStrings (bgee.lua), que so tem os cinco feiticos de mago; sem a linha, o refreshMageBook erra e o motor aborta.
-// Aqui o poder usa a linha do Sequenciador Menor de mago. Quedas de 26/12, 3h23 e 3h53. Confere: provar_sequenciadores.py COPIA DESTINO --equipe SAVE e provar_sequenciadores.py COPIA --linhas saem 0.
+// sequenciador_mystra.tph - P180: o Paladino de Mystra ganha o Sequenciador Menor no 4o nivel (OHPMYS6), com dois defeitos do jogo original.
+// 1) Usar o poder FECHAVA o jogo: a janela de montar busca o titulo e a dica em mageBookStrings (bgee.lua), que so tem os cinco feiticos de mago; sem a linha, o refreshMageBook erra e o motor aborta.
+//    Aqui o poder usa a linha do Sequenciador Menor de mago. Quedas de 26/12, 3h23 e 3h53.
+// 2) Montado, ele nunca disparava nem saia da lista: o OHPMYS6D (o botao de soltar) e copia crua do SPWI420D e manda soltar e tirar os do MAGO. Aqui ele solta e tira os dele.
+// Confere: provar_sequenciadores.py COPIA DESTINO --equipe SAVE e provar_sequenciadores.py COPIA --linhas saem 0.
 APPEND ~bgee.lua~ ~mageBookStrings.OHPMYS6 = mageBookStrings.SPWI420~ UNLESS ~OHPMYS6~
+
+COPY_EXISTING ~ohpmys6d.spl~ ~override~
+  READ_LONG 0x6a uv_ef
+  FOR (uv_k = uv_ef; uv_k + 48 <= SOURCE_SIZE; uv_k += 48) BEGIN
+    READ_SHORT uv_k uv_op
+    PATCH_IF uv_op = 258 BEGIN WRITE_ASCIIE (uv_k + 0x14) ~OHPMYS6~ #8 END
+    PATCH_IF uv_op = 172 BEGIN WRITE_ASCIIE (uv_k + 0x14) ~OHPMYS6D~ #8 END
+  END
+  BUT_ONLY

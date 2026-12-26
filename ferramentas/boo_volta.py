@@ -26,6 +26,18 @@ def malformada(t):
     return any(x.count("(") != x.count(")") for x in fora.splitlines())
 
 
+def roteiro_antes(t):
+    """fora da equipe, o DPLAYER2.bcs abre a conversa de dispensa sozinho: quem sai por conta propria perde esse roteiro ANTES do LeaveParty (visto em jogo, 26/12/2026)"""
+    for quem in [None] + re.findall(r'ActionOverride\("(\w+)",LeaveParty\(\)\)', t):
+        sai, tira = (f'ActionOverride("{quem}",LeaveParty())', f'ActionOverride("{quem}",ChangeAIScript("",DEFAULT))') if quem else ("\nLeaveParty()", '\nChangeAIScript("",DEFAULT)')
+        t2 = "\n" + t
+        if sai in t2 and not -1 < t2.find(tira) < t2.find(sai):
+            if quem and '\nChangeAIScript("",DEFAULT)' in t2[:t2.find(sai)]:
+                continue  # e ele mesmo quem fala
+            return False
+    return True
+
+
 def julgar(falas):
     """falas = {dialogo: [acoes]}; devolve [defeito]"""
     ruim = []
@@ -43,6 +55,10 @@ def julgar(falas):
                 ruim.append("vai para o lugar errado, " + resumo)
             if re.search(r"Escape|MoveBetween", t) and '"KickedOut"' not in t:
                 ruim.append("sai sem poder ser chamado de volta, " + resumo)
+            if f'ActionOverride("{dono}",LeaveParty())' in t and "\nLeaveParty()" in t:
+                ruim.append("larga a equipe duas vezes e perde o resto da fila, " + resumo)
+            if re.search(r"Escape|MoveBetween", t) and not roteiro_antes(t):
+                ruim.append("larga a equipe ainda com o roteiro que reabre a conversa, " + resumo)
     return ruim
 
 

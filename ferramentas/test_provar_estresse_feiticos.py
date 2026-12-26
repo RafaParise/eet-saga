@@ -86,3 +86,16 @@ function uvLog(x) print(x) end
 def test_sequenciador_e_contingencia_nao_vao_para_a_multidao():
     """26/12 03h23: lancado por quem nao e da equipe, CGameEffectSequencerStart abre a tela de magias sem ficha e o jogo aborta"""
     assert {"SPWI420", "SPWI710", "SPWI809", "SPWI617", "SPWI908", "OHPMYS6"} <= set(e.FORA)
+
+
+def test_as_partes_cobrem_a_lista_uma_vez_e_guardam_o_numero_do_contador():
+    ls = [(f"S{i}", 1, False) for i in range(11)]
+    partes = [e.da_parte(ls, f"{k}/4") for k in (1, 2, 3, 4)]
+    assert sorted(z for q in partes for z in q) == [(i, *z) for i, z in enumerate(ls)]
+    assert "[0]={'s1',1,false,1},[1]={'s5',1,false,5}" in e.extra(partes[1], 45)
+
+
+def test_partida_que_passou_do_limite_do_motor_nao_vira_defeito():
+    linha = "INFO: In order to find this temporal ID, we had to search {} entries...  We found a temporal ID: 584\n"
+    assert e.passou_do_limite(linha.format(2) + linha.format(1691)) == 0
+    assert e.passou_do_limite(linha.format(2000) * 3) == 3
