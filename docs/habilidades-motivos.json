@@ -15,7 +15,7 @@
  "spcl212": "IWDification 100 (regra do IWD1): detectar o mal à vontade em vez de 1 turno por uso",
  "spcl242": "conserto do EE Fixpack: a imunidade ao efeito 185 virou o estado HOLD_IMMUNITY; as outras (109 e 175) ficaram",
  "spcl611": "o SCS refaz a troca de forma (a garra carrega a mudança): ataques, dano, armadura, atributos e resistências iguais aos do BG2, conferidos campo a campo em 26/12; a velocidade do urso volta no componente 1380",
- "spcl612": "o SCS refaz a troca de forma (a garra carrega a mudança): ataques, dano, armadura, atributos e resistências iguais aos do BG2, conferidos campo a campo em 26/12; a velocidade do urso volta no componente 1380",
+ "spcl612": "o SCS refaz a troca de forma (a garra carrega a mudança): ataques, dano, armadura e resistências iguais aos do BG2; Força 15 e Destreza 18, como o texto do jogo promete (o arquivo do BG2 traz 18 e 17); a velocidade do urso volta no componente 1380",
  "spcl613": "o SCS refaz a troca de forma (a garra carrega a mudança): ataques, dano, armadura, atributos e resistências iguais aos do BG2, conferidos campo a campo em 26/12; a velocidade do urso volta no componente 1380",
  "spcl924": "a mesma imunidade a veneno do druida chega antes, no 9 (CDIDRPS, do Icewind Dale 1, efeito por efeito igual); as formas e resistências do Baldur's Gate voltaram no componente 1380",
  "spcl321": "conserto do EE Fixpack: tirar atordoamento passou para a magia #cure*, mesmos números",

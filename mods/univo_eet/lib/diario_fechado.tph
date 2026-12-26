@@ -1,0 +1,33 @@
+// diario_fechado.tph - P87: conversa que um mod reescreveu e que fecha a missao sem fechar o diario. So acrescenta acoes; nenhuma fala muda. Confere: ferramentas/diario_fechado.py JOGO sai 0
+
+// Ilha Misteriosa (Baldur's Gate 1): o Stratagems 7060 refez a conversa da Kaishas com varios finais e nenhum apaga as 24 anotacoes da missao, como o original faz: ela ficava aberta para sempre.
+OUTER_SPRINT uv_apaga ~EraseJournalEntry(226940)%WNL%EraseJournalEntry(226941)%WNL%EraseJournalEntry(226942)%WNL%EraseJournalEntry(226943)%WNL%EraseJournalEntry(226951)%WNL%EraseJournalEntry(226952)%WNL%EraseJournalEntry(226953)%WNL%EraseJournalEntry(227023)%WNL%EraseJournalEntry(227024)%WNL%EraseJournalEntry(227025)%WNL%EraseJournalEntry(227053)%WNL%EraseJournalEntry(227072)%WNL%EraseJournalEntry(227191)%WNL%EraseJournalEntry(227196)%WNL%EraseJournalEntry(227197)%WNL%EraseJournalEntry(227228)%WNL%EraseJournalEntry(227229)%WNL%EraseJournalEntry(227230)%WNL%EraseJournalEntry(227252)%WNL%EraseJournalEntry(227265)%WNL%EraseJournalEntry(227266)%WNL%EraseJournalEntry(227438)%WNL%EraseJournalEntry(227456)%WNL%EraseJournalEntry(227457)%WNL%~
+
+ACTION_IF FILE_EXISTS_IN_GAME ~kaish2.dlg~ BEGIN
+  COPY_EXISTING ~kaish2.dlg~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      REPLACE_TEXTUALLY ~~~~~DO ~Enemy()~~~~~ ~~~~~DO ~%uv_apaga%Enemy()~~~~~
+    END
+  BUT_ONLY
+END
+
+// o final em que a Kaishas vive (as duas conversas da Maralee e quem mais puser a mesma variavel)
+ACTION_FOR_EACH uv_quem IN ~marale2~ ~kaish2~ ~delain2~ ~durlyl2~ ~elainy2~ ~urlyle2~ ~delainy2~ ~durlyle2~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_quem%.dlg~ BEGIN
+    COPY_EXISTING ~%uv_quem%.dlg~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        REPLACE_TEXTUALLY ~~~~~DO ~SetGlobal("DMWWNoKillKaishas","GLOBAL",1)~~~~~ ~~~~~DO ~%uv_apaga%SetGlobal("DMWWNoKillKaishas","GLOBAL",1)~~~~~
+      END
+    BUT_ONLY
+  END
+END
+
+// Sanatorio (Baldur's Gate 2): a cacada da Bodhi do Unfinished Business 3 trocou a acao que dava por feita a anotacao 96655 e abria a 96656 da historia principal; o Saemon fecha depois
+// a 96656, que nunca tinha aberto. Voltam as duas; a nota que o mod acrescentou continua.
+ACTION_IF FILE_EXISTS_IN_GAME ~ppbodhi4.dlg~ BEGIN
+  COPY_EXISTING ~ppbodhi4.dlg~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      REPLACE_TEXTUALLY ~~~~~DO ~SetGlobal("AsylumPlot","GLOBAL",41)~~~~~ ~~~~~DO ~EraseJournalEntry(96655)%WNL%AddJournalEntry(96655,QUEST_DONE)%WNL%AddJournalEntry(96656,QUEST)%WNL%SetGlobal("AsylumPlot","GLOBAL",41)~~~~~
+    END
+  BUT_ONLY
+END

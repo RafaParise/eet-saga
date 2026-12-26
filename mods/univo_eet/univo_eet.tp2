@@ -924,3 +924,25 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~clabpa01.2da~ AND FILE_EXISTS_IN_GAME ~invis10.pro~ @3
 
 INCLUDE ~univo_eet/lib/aura_paladino.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P205, parte 2 (parise-linux, 26/12/2026): quatro poderes de classe que um mod deixou diferentes do jogo comprado. Depois do IWDification, do Stratagems e do 1380. Confere: ferramentas/poderes_de_classe.py --jogo JOGO sai 0
+BEGIN @981 DESIGNATED 1400 LABEL ~univo_eet-poderes-de-classe~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~cdiplse.spl~ AND FILE_EXISTS_IN_GAME ~spinhume.spl~ @3
+
+INCLUDE ~univo_eet/lib/poderes_classe.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P87: item original que um mod tirou do bau volta ao lado do novo. Depois do Stratagems. Confere: ferramentas/baus_originais.py JOGO sai 0
+BEGIN @983 DESIGNATED 1410 LABEL ~univo_eet-baus-originais~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/baus_originais.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P87: missao que acabava com o diario aberto, por conversa que um mod reescreveu. Depois do Stratagems e do Unfinished Business. Confere: ferramentas/diario_fechado.py JOGO sai 0
+BEGIN @984 DESIGNATED 1420 LABEL ~univo_eet-diario-fechado~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/diario_fechado.tph~

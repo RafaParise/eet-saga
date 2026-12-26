@@ -52,12 +52,3 @@ END
 // gnomo das profundezas
 LAF uv_texto_sub INT_VAR numero = 9 STR_VAR de = ~\+2 bônus racial em Achar Armadilhas~ para = ~+10 em Achar Armadilhas~ feito = ~+10 em Achar Armadilhas~ END
 LAF uv_texto_sub INT_VAR numero = 9 STR_VAR de = ~\+2 Contra armas de arremesso~ para = ~+2 na Classe de Armadura contra projéteis~ feito = ~+2 na Classe de Armadura contra projéteis~ END
-
-// Elemental do Fogo e da Terra: a cura de 3d10 na volta nao existe no arquivo nem no motor. Visto em jogo em 25/12/2026: vida 22 antes, durante e depois.
-ACTION_FOR_EACH uv_s IN sppr731 sppr732 BEGIN
-  COPY_EXISTING - ~%uv_s%.spl~ ~override~
-    READ_LONG 0x50 ref
-    READ_STRREF 0x50 txt
-    LPF uv_troca STR_VAR txt de = ~ *Quando o druida volta para a forma humana, ele é curado de 3D10 pontos de dano\.~ para = ~~ feito = ~pontos de dano~ RET txt END
-  STRING_SET_EVALUATE ref ~%txt%~
-END

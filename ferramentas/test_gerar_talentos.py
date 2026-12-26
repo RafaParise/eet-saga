@@ -40,7 +40,7 @@ def test_cada_grau_tira_todos_e_grava_a_escolha_na_pessoa(n):
 @pytest.mark.parametrize("n", g.TALENTOS)
 def test_o_que_o_talento_da_e_permanente_e_viaja(n):
     meio = efeitos(ARQ[g.nome(n, 1) + ".spl"])[g.TALENTOS[n][1]:-2]
-    assert (meio or n in {36, 58} | {z for z, *_ in (*g.ROTEIRO.values(), *g.melhoras().values())}) and all(e[5] == 9 for e in meio)
+    assert (meio or n in {36, 58, 69} | {z for z, *_ in (*g.ROTEIRO.values(), *g.melhoras().values())}) and all(e[5] == 9 for e in meio)
 
 
 def test_nomes_cabem_no_motor_e_tudo_que_e_chamado_existe():
@@ -56,8 +56,35 @@ def test_nomes_cabem_no_motor_e_tudo_que_e_chamado_existe():
 
 
 def test_dureza_da_tres_por_grau():
-    assert [[e[3] for e in efeitos(ARQ[f"UVQ69{k}.spl"]) if e[0] == 18] for k in range(1, 6)] == [[3]] * 5
+    assert not any(e[0] == 18 for k in range(1, 6) for e in efeitos(ARQ[f"UVQ69{k}.spl"]))  # na base ela sumia ao importar: quem poe a vida e o roteiro
+    for k in range(1, 6):
+        es = efeitos(ARQ[f"UVQ69V{k}.spl"])
+        assert [(e[3], e[5]) for e in es if e[0] == 18] == [(3 * k, 0)] and [(e[4], e[5]) for e in es if e[0] == 328] == [(1, 0)] and sum(e[0] == 321 for e in es) == 5
 
+
+def test_nenhum_talento_poe_vida_permanente():
+    """vida (18) permanente entra na base, e o jogo refaz a base de quem importa"""
+    assert not [n for n, b in ARQ.items() if n.endswith(".spl") for e in efeitos(b) if e[0] == 18 and e[5] in (1, 4, 7, 9)]
+
+
+def test_roteiro_da_dureza_repoe_e_troca_de_grau():
+    t = g.roteiro_dureza(210)
+    assert t.count("IF\n") == 30 and "!CheckSpellState(Player6,210)" in t and '!Global("UVQ69V","LOCALS",5)' in t and "!StateCheck(Player1,STATE_REALLY_DEAD)" in t
+
+
+class Saga:
+    def __init__(self, ids, ov=()):
+        self.ids, self.ov = ids, dict(ov)
+
+    def pega(self, n, t):
+        return self.ids.encode()
+
+
+def test_estado_da_dureza(tmp_path):
+    f = tmp_path / "x"
+    f.write_bytes(g.magia([g.por(328, 0, 2, dura=9)]))  # 2 usado por um feitico, sem registro
+    assert g.estado_dureza(Saga("65\r\n0 A\r\n1 B\r\n", {"X.SPL": f})) == 3
+    assert g.estado_dureza(Saga("65\r\n0 A\r\n1 B\r\n77 UVQ_DUREZA\r\n", {"X.SPL": f})) == 77
 
 def test_magia_do_roteiro_se_tira_antes_e_dura_mais_que_a_volta():
     for m, (n, _, _) in g.ROTEIRO.items():

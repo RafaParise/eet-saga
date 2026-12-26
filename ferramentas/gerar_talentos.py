@@ -12,6 +12,7 @@ Saida 0 = certo; 1 = falta ou difere.
 """
 import argparse
 import json
+import re
 import shutil
 import struct
 import sys
@@ -171,7 +172,7 @@ TALENTOS = {
     65: ("Espírito da Chama", 1, {"magia": 4}, "+25% de resistência a fogo. Todo dano de fogo que a pessoa causa aumenta 20%.", lambda g: elemento((30, 84), FOGO)),
     67: ("Golpe Atordoante", 1, {"atributo": {"DEX": 13, "WIS": 13}, "tac0": 12}, "Uma vez por dia a cada 4 níveis: por uma rodada, quem é atingido por um golpe desarmado faz um salvamento contra morte ou fica atordoado por uma rodada.", lambda g: []),
     68: ("Conjuração Silenciosa", 1, {"magia": 1}, "A pessoa lança magias mesmo silenciada.", lambda g: [ef(101, 0, 38), ef(169, 0, 34)]),
-    69: ("Dureza", 5, {}, "+3 pontos de vida. Pode ser escolhido até cinco vezes.", lambda g: [ef(18, 3)]),  # a vida entra na ficha de base e o 321 nao a tira: cada grau da so os seus 3
+    69: ("Dureza", 5, {}, "+3 pontos de vida. Pode ser escolhido até cinco vezes.", lambda g: []),  # a vida vem do roteiro_dureza: na base, o jogo a refaz do zero quando a pessoa entra num jogo novo (visto em jogo, 26/12)
     70: ("Combate com Duas Armas", 1, {}, "Com uma arma em cada mão, tira até 2 pontos da penalidade de cada mão.", lambda g: []),
     71: ("Acuidade com Arma", 1, {"tac0": 19, "proficiencia": ["ADAGA", "ESPADA_CURTA"]}, "Com adaga ou espada curta, a Destreza vale no acerto no lugar da Força, quando for melhor.", lambda g: []),
     72: ("Forma Selvagem: Besouro Broca", 1, {"classe": "DRUID", "nivel": 5}, "O druida pode virar um besouro broca uma vez por dia. Quem já tem a forma ganha um uso a mais.", lambda g: [ef(171, rec="CDIDRBB")]),
@@ -434,6 +435,50 @@ FALTA = {}
 FORA = {6, 8, 9, 31, 60, 61, 62, 63, 64, 66}  # decidido com prova ou pelo Rafael (DESENHO-TALENTOS.md do univo-core); no JSON ainda dizem "provar"
 
 
+SEMPRE = 100_000_000  # segundos: 13 mil dias de jogo. Com prazo, a vida (18) fica como efeito; permanente (1, 4, 7 e 9) entra na base
+NOME_ESTADO = "UVQ_DUREZA"
+
+
+def estado_dureza(saga=None):
+    """o estado de feitico que diz 'os pontos da Dureza estao na ficha': o que o 1360 ja registrou na SPLSTATE.IDS, ou o primeiro livre (o 1250 usa os ultimos)"""
+    if saga is None:
+        return 1
+    linhas = [x.split() for x in saga.pega("SPLSTATE", 0x3F0).decode("latin1").splitlines()]
+    postos = {x[1].upper(): int(x[0], 0) for x in linhas if len(x) > 1 and re.fullmatch(r"\d+|0x[0-9a-fA-F]+", x[0])}
+    if NOME_ESTADO in postos:
+        return postos[NOME_ESTADO]
+    usados = {*postos.values(), *(p2 for n in saga.ov if n.endswith((".SPL", ".ITM")) for p2 in estados_postos(saga.ov[n].read_bytes()))}
+    return next(n for n in range(1, 255) if n not in usados)
+
+
+def estados_postos(b):
+    """os estados que um feitico ou item poe (efeito 328), registrados ou nao"""
+    if len(b) < 0x72 or b[:4] not in (b"SPL ", b"ITM "):
+        return []
+    o, = struct.unpack_from("<I", b, 0x6A)
+    return [struct.unpack_from("<i", b, z + 8)[0] for z in range(o, len(b) - 47, 48) if struct.unpack_from("<H", b, z)[0] == 328]
+
+
+def dureza(estado):
+    """UVQ69V<grau>: 3 pontos por grau e o estado, com o mesmo prazo. A morte tira os dois; importar refaz a base e nao os toca"""
+    todas = [f"UVQ69V{z}" for z in range(1, TALENTOS[69][1] + 1)]
+    return {f"{m}.spl": magia([*(ef(321, rec=z, tempo=1) for z in todas), por(18, 3 * k, dura=SEMPRE), por(328, 0, estado, dura=SEMPRE, especial=1), agora(177, 0, 2, rec=f"{m}A")]) for k, m in enumerate(todas, 1)} \
+        | {f"{m}A.eff": eff_var("UVQ69V", k, False) for k, m in enumerate(todas, 1)}
+
+
+def roteiro_dureza(estado, pessoas=tuple(f"Player{i}" for i in range(1, 7)), na_equipe=True):
+    """repoe a vida da Dureza em quem tem o talento e perdeu o efeito (entrou num jogo novo, morreu e voltou) e troca o grau quando ele sobe"""
+    out = ""
+    for i, q in enumerate(pessoas, 1):
+        nome_ = q if na_equipe else f'"{q}"'
+        for k in range(1, TALENTOS[69][1] + 1):
+            r = f'"UVQ69T{i}","GLOBAL"'
+            tem = [*([f"InParty({nome_})"] if na_equipe else []), f"!GlobalTimerNotExpired({r})", f'NextTriggerObject({nome_})\n  Global("UVQ69","LOCALS",{k})', f"!StateCheck({nome_},STATE_REALLY_DEAD)"]
+            out += bloco([*tem, "OR(2)", f"!CheckSpellState({nome_},{estado})", f'NextTriggerObject({nome_})\n  !Global("UVQ69V","LOCALS",{k})'],
+                         [f"SetGlobalTimer({r},{RODADA})", f'ActionOverride({nome_},ApplySpellRES("UVQ69V{k}",Myself))'])
+    return out
+
+
 def nome(n, grau):
     return f"UVQ{n:02d}{grau}"
 
@@ -459,6 +504,7 @@ def arquivos(saga=None, iwd2=None):
             out[f"{eu}.spl"] = magia([*tira, *faz(g), agora(177, 0, 2, rec=f"{eu}A"), ef(177, 0, 2, rec=f"{eu}F")])
         for x, efs in (extra[0] if extra else {}).items():
             out[f"{x}.spl"] = magia(efs)
+    out |= dureza(estado_dureza(saga))
     out["UVQ21P.spl"], listas = forma_extra()
     out |= {f"{m}.2da": b.encode() for m, b in listas.items()}
     return out | ({**formas_novas(saga, iwd2), **das_cancoes(saga)[0]} if saga else {})
@@ -547,8 +593,9 @@ def mod(jogo):
     nomes = "".join(f"COPY_EXISTING ~{m}.spl~ ~override~ SAY 0x08 {fala(a)} SAY 0x50 {fala(b)}\n" for m, (a, b) in textos().items())
     cancao = {q: efs[0][20:28].split(b"\0")[0].decode() for q, efs in das_cancoes(saga)[1].items()}
     nomes += "ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_cancao BEGIN " + " ".join(f"~{q}~ => ~{e}~" for q, e in cancao.items()) + " END\n"
+    nomes += f"APPEND ~splstate.ids~ ~{estado_dureza(saga)} {NOME_ESTADO}~ UNLESS ~{NOME_ESTADO}~\n"
     (pasta / "nomes.tpa").write_text(nomes, encoding="utf-8")
-    (pasta / "roteiro.baf").write_text(espelho() + gp.espelho() + roteiro() + roteiro_cancoes(saga), encoding="utf-8")
+    (pasta / "roteiro.baf").write_text(espelho() + gp.espelho() + roteiro() + roteiro_dureza(estado_dureza(saga)) + roteiro_cancoes(saga), encoding="utf-8")
     (pasta / "m_uvtald.lua").write_text(dados_lua() + gp.dados_lua(), encoding="utf-8")
     return n
 

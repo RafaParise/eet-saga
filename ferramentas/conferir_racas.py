@@ -16,11 +16,14 @@ def proibidas(clsrcreq):
 
 
 def desiguais(listas):
-    """{classe: {raca: conjunto de kits}} > [(classe, raca, kits que so as outras oferecem)]"""
+    """{classe: {raca: conjunto de kits}} > [(classe, raca, kits que so as outras oferecem)]. O gnomo mago sem escola nao conta quando a lista dele tem o ilusionista:
+    o motor faz ilusionista de todo gnomo mago sem escola, e a linha a mais so repetia o nome na tela (componente 1350)"""
     out = []
     for classe, por_raca in listas.items():
         todos = set().union(*por_raca.values())
-        out += [(classe, r, sorted(todos - k)) for r, k in por_raca.items() if todos - k]
+        for r, k in por_raca.items():
+            falta = todos - k - ({"RESERVE"} if (classe, r) == ("MAGE", "GNOME") and "ILLUSIONIST" in k else set())
+            out += [(classe, r, sorted(falta))] if falta else []
     return out
 
 

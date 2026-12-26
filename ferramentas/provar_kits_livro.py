@@ -17,8 +17,8 @@ from fontes_classes import poderes  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 CLERIGO, PALADINO, MONGE = 3, 6, 20
-XP = {CLERIGO: (1, 13001, 2700001), MONGE: (1, 13001, 2700001), PALADINO: (1, 4501, 2700001)}
-NIVEIS = {CLERIGO: (1, 5, 20), MONGE: (1, 5, 20), PALADINO: (1, 3, 17)}
+XP = {CLERIGO: (1, 13001, 2700001), MONGE: (1, 13001, 2700001), PALADINO: (1, 600001, 2700001)}
+NIVEIS = {CLERIGO: (1, 5, 20), MONGE: (1, 5, 20), PALADINO: (1, 10, 17)}
 KITS = (("ohbane", CLERIGO, 0x402D), ("ohilmate", CLERIGO, 0x402A), ("ohmask", CLERIGO, 0x402E), ("ohoghma", CLERIGO, 0x402C), ("ohselune", CLERIGO, 0x402B),
         ("ohplilm", PALADINO, 0x402F), ("ohplhelm", PALADINO, 0x4030), ("ohplmyst", PALADINO, 0x4031), ("oholdord", MONGE, 0x4032), ("ohbrkone", MONGE, 0x4033))
 INSTANTANEOS = {23, 139, 161, 187, 240}  # moral, texto na tela, curar medo, variavel, tirar icone: agem e nao ficam na ficha

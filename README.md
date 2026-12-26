@@ -308,6 +308,9 @@ Ainda sem lugar nas seções acima.
 - Componente 1370: Kits do Icewind Dale II só com o que o jogo original ou os livros dão
 - Componente 1380: O druida soma as formas e as resistências do Baldur's Gate às do Icewind Dale
 - Componente 1390: A Aura de Proteção do paladino, como no livro
+- Componente 1400: Poderes de classe como nos jogos originais: Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra
+- Componente 1410: Baús da masmorra de Irenicus com o que era deles: os dois arcos curtos e o pergaminho, ao lado do que outro mod pôs
+- Componente 1420: O diário fecha a missão junto com a conversa: a Ilha Misteriosa e a caçada de Bodhi no Sanatório
 
 # Por dentro do projeto
 
@@ -322,9 +325,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 224 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 94 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 97 componentes, um a um |
 
-Em números: 373 programas em Python e 1022 testes automáticos.
+Em números: 382 programas em Python e 1039 testes automáticos.
 
 ## Como o trabalho é conferido
 

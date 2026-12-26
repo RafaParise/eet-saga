@@ -4,8 +4,19 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Componentes novos entrando
+- Provar_final: poderes de classe na leitura (1400)
+- Conferir_racas: nome certo da escola de ilusão
+- Conferir_racas: o gnomo mago sem escola é o ilusionista (1350)
+- Main no ramo: conserto da Dureza (72d2304)
+- P89: a vida da Dureza viaja na exportação, sai na morte e volta na ressurreição, sempre uma vez só
 - P168: o desfile só aprova ação que deixou marca
+- P87: componente 1420, a Ilha Misteriosa e o Sanatório fecham o diário; provar_devolvidos.py saída 0 em jogo
+- P87: componente 1410, os arcos curtos e o pergaminho voltam aos baús da masmorra de Irenicus; baus_originais.py cobra baú por baú
+- Main no ramo
+- Prova dos kits: o paladino para no nível 10, onde a Aura de Helm entra; saída 0 em jogo
 - P87: motivo escrito e cobrado por programa para cada mudança grave
+- P199: Aura de Coragem de Helm vai ao nível 10 (5ª edição); P205: componente 1400, quatro poderes de classe como no jogo comprado; @948 repetido
 - P199: SRD 3.5 conferido linha por linha na fonte (90 características); o programa compara o nível do jogo com o do livro
 - Defeito da Dureza na exportação anotado
 - P166: os seis jogos certos na semente 166

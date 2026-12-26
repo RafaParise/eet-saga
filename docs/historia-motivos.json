@@ -34,7 +34,7 @@
   "motivo": "Stratagems (SCS), sim dele: o ogro caçador de recompensa fala uma vez só; a conversa é a mesma"
  },
  "stratagems #7060": {
-  "motivo": "Stratagems (SCS), sim dele: Ilha de Balduran: a mesma conversa regravada, e a luta com os lobisomens refeita; a missão acaba igual"
+  "motivo": "Stratagems (SCS), sim dele: Ilha de Balduran: a mesma conversa regravada, com finais a mais, e a luta com os lobisomens refeita. Os finais novos deixavam a missão aberta no diário: o univo_eet 1420 a fecha (ferramentas/diario_fechado.py)"
  },
  "stratagems #7100": {
   "motivo": "Stratagems (SCS), sim dele: Bassilus chama os mortos-vivos por roteiro novo; as respostas levam ao mesmo combate"
@@ -94,7 +94,7 @@
   "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Suna Seni e Valygar: Hervo aponta para ela em vez das Colinas de Umar; Llarsh ainda conta das terras, então o caminho antigo continua"
  },
  "ub #3": {
-  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Gato e Rato: Bodhi caça a equipe no labirinto do Spellhold no lugar do encontro único; o que vem depois é igual"
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Gato e Rato: Bodhi caça a equipe no labirinto do Spellhold no lugar do encontro único. As duas notas da história principal que ele tirava voltam pelo univo_eet 1420 (ferramentas/diario_fechado.py)"
  },
  "ub #4": {
   "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Gorje: a conversa inteira dele (40 falas) é a versão mais longa que tinha sido cortada; é a maior troca de texto da saga"
@@ -170,5 +170,12 @@
  },
  "univo_continuidade #4": {
   "motivo": "o Quayle do BG2 ganha outro nome interno (UVQUAY) para o do BG1 poder chegar; as condições citam o nome novo e a história é a mesma"
+ },
+ "stratagems #6000": {
+  "tipos": [
+   "item do baú Table 1 original sumiu",
+   "item do baú Crate 3 original sumiu"
+  ],
+  "motivo": "Stratagems (SCS): trocou por arcos longos os dois arcos curtos da masmorra de Irenicus; voltam ao lado deles pelo univo_eet 1410 (ferramentas/baus_originais.py cobra baú por baú)"
  }
 }

@@ -1,0 +1,32 @@
+// baus_originais.tph - AR0602 (masmorra do Irenicus): o Stratagems 6000 trocou por arcos longos os dois arcos curtos da mesa e do caixote ("goblins shift to shortbows"),
+// e o 8000 pos um arco curto no lugar do pergaminho do bau. Aqui o que era do jogo volta AO LADO do que ele pos: nada sai. Confere: ferramentas/baus_originais.py JOGO sai 0
+
+DEFINE_ACTION_FUNCTION UV_VOLTA_AO_BAU STR_VAR uv_area = ~~ uv_bau = ~~ uv_item = ~~ BEGIN
+  COPY_EXISTING ~%uv_area%.are~ ~override~
+    READ_LONG 0x70 uv_oc
+    READ_SHORT 0x74 uv_nc
+    READ_LONG 0x78 uv_oi
+    SET uv_qual = 0  // o ADD_AREA_ITEM conta os baus a partir de 1
+    SET uv_tem = 0
+    FOR (uv_k = 0; uv_k < uv_nc; ++uv_k) BEGIN
+      READ_ASCII (uv_oc + 192 * uv_k) uv_nome (32) NULL
+      PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~%uv_bau%~ BEGIN
+        SET uv_qual = uv_k + 1
+        READ_LONG (uv_oc + 192 * uv_k + 0x40) uv_f
+        READ_LONG (uv_oc + 192 * uv_k + 0x44) uv_n
+        FOR (uv_m = uv_f; uv_m < uv_f + uv_n; ++uv_m) BEGIN
+          READ_ASCII (uv_oi + 20 * uv_m) uv_i (8) NULL
+          PATCH_IF ~%uv_i%~ STRING_EQUAL_CASE ~%uv_item%~ BEGIN SET uv_tem = 1 END
+        END
+      END
+    END
+    PATCH_IF uv_qual = 0 BEGIN PATCH_FAIL ~%uv_area%: falta o bau %uv_bau%~ END
+    PATCH_IF uv_tem = 0 BEGIN
+      LPF ADD_AREA_ITEM INT_VAR container_to_add_to = uv_qual STR_VAR item_to_add = EVAL ~%uv_item%~ END
+    END
+  BUT_ONLY
+END
+
+LAF UV_VOLTA_AO_BAU STR_VAR uv_area = ~ar0602~ uv_bau = ~Table 1~ uv_item = ~bow05~ END
+LAF UV_VOLTA_AO_BAU STR_VAR uv_area = ~ar0602~ uv_bau = ~Crate 3~ uv_item = ~bow05~ END
+LAF UV_VOLTA_AO_BAU STR_VAR uv_area = ~ar0602~ uv_bau = ~Chest 4~ uv_item = ~scrl3g~ END

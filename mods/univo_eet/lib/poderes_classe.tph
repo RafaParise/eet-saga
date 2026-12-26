@@ -1,0 +1,76 @@
+// poderes_classe.tph - P205, parte 2: poderes proprios de classe que um mod deixou diferentes do jogo comprado (poderes_de_classe.py acha; provar_poderes_classe.py ve em jogo)
+
+// 1. Destruir o Mal do paladino (CDIPLSE, trazido pelo IWDification). No Icewind Dale (SPCL122) sao 1d6 + 1d6 a cada 3 niveis ate 11d6 no 30, e so em quem e mau.
+// Aqui a trava dos bons protegia contra SPCL122, que nao e o nome deste arquivo, e o golpe feria qualquer um; no nivel 9 havia +3 de sobra; e o dano parava no nivel 18
+ACTION_IF FILE_EXISTS_IN_GAME ~cdiplse.spl~ BEGIN
+  COPY_EXISTING ~cdiplse.spl~ ~override~
+    LPF ALTER_EFFECT INT_VAR match_opcode = 324 STR_VAR match_resource = ~spcl122~ resource = ~cdiplse~ END
+    LPF ALTER_EFFECT INT_VAR match_opcode = 12 parameter1 = 0 END
+    READ_SHORT 0x68 formas
+    READ_LONG 0x64 ab
+    READ_SHORT (ab + 40 * (formas - 1) + 0x10) ultima
+    PATCH_IF formas = 7 AND ultima = 18 BEGIN
+      FOR (i = 0; i < 4; ++i) BEGIN // niveis 21, 24, 27 e 30, de 8d6 a 11d6: copia a ultima forma e os efeitos dela
+        READ_SHORT 0x68 formas
+        READ_LONG 0x64 ab
+        nova = ab + 40 * formas
+        INSERT_BYTES nova 40
+        FOR (k = 0; k < 40; ++k) BEGIN READ_BYTE (nova - 40 + k) z WRITE_BYTE (nova + k) z END
+        WRITE_SHORT 0x68 (formas + 1)
+        WRITE_SHORT (nova + 0x10) (21 + 3 * i)
+        READ_LONG 0x6a fx
+        fx += 40
+        WRITE_LONG 0x6a fx
+        READ_SHORT (nova + 0x1e) quantos
+        READ_SHORT (nova + 0x20) de
+        fim = BUFFER_LENGTH
+        INSERT_BYTES fim (48 * quantos)
+        FOR (k = 0; k < 48 * quantos; ++k) BEGIN READ_BYTE (fx + 48 * de + k) z WRITE_BYTE (fim + k) z END
+        WRITE_SHORT (nova + 0x20) ((fim - fx) / 48)
+        FOR (k = 0; k < quantos; ++k) BEGIN
+          READ_SHORT (fim + 48 * k) op
+          PATCH_IF op = 12 BEGIN WRITE_LONG (fim + 48 * k + 0x1c) (8 + i) END
+        END
+      END
+    END
+  BUT_ONLY
+END
+
+// 2. Transformacao em Elemental do Fogo e da Terra: ao voltar, 3d10 de cura (SPINHUM do BG2 e do Icewind Dale, e o texto original). O EE Fixpack pos a cura na SPINHUME, que a
+// SPINHUM chama; o instalador do EET trocou a SPINHUM pela do BG1, que nao tem os elementais, e a cura ficou sem quem a chame. A propria SPINHUME ja se barra fora dessas duas formas
+ACTION_IF FILE_EXISTS_IN_GAME ~spinhume.spl~ AND !RESOURCE_CONTAINS ~spinhum.spl~ ~SPINHUME~ BEGIN
+  COPY_EXISTING ~spinhum.spl~ ~override~
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 326 target = 1 timing = 1 insert_point = 0 STR_VAR resource = ~SPINHUME~ END
+  BUT_ONLY
+END
+
+// e o texto volta a dizer da cura: ate 26/12/2026 o 985 tirava a frase, porque a cura nao acontecia. Quem montou com ele a recebe aqui
+ACTION_FOR_EACH uv_s IN sppr731 sppr732 BEGIN
+  COPY_EXISTING - ~%uv_s%.spl~ ~override~
+    READ_LONG 0x50 uv_ref
+    READ_STRREF 0x50 uv_txt
+  ACTION_IF (~%uv_txt%~ STRING_CONTAINS_REGEXP ~3D10~) != 0 BEGIN
+    OUTER_SPRINT uv_cura @982
+    STRING_SET_EVALUATE uv_ref ~%uv_txt% %uv_cura%~
+  END
+END
+
+// 3. Salamandra de Fogo do vingador: o sopro (SPIN160) sai 3 vezes por transformacao, como no BG2 e no texto ("3 vezes por dia"). O EE Fixpack o deixou sem limite, de proposito:
+// ele se devolvia ao ser lancado. Volta a montagem do BG2: a transformacao da os 3 e a Forma Natural tira o que sobrar. Pela arma nao da: o efeito 335 entrega um so, por mais
+// que se repita com outro estado (visto em jogo). A SPINHUMR roda em toda volta e em toda forma nova, entao nada fica para tras;
+// chamada pelo efeito 146 ela roda DEPOIS do resto da lista: os sopros, como a arma, entram com o tempo 4 (na volta seguinte), senao ela os leva embora
+ACTION_IF FILE_EXISTS_IN_GAME ~spin160.spl~ AND FILE_EXISTS_IN_GAME ~spinhumr.spl~ AND RESOURCE_CONTAINS ~plysala.itm~ ~SPIN160~ BEGIN
+  COPY_EXISTING ~plysala.itm~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_headers = 0 match_opcode = 335 STR_VAR match_resource = ~spin160~ END
+  BUT_ONLY
+  COPY_EXISTING ~spcl634.spl~ ~override~
+    FOR (i = 0; i < 3; ++i) BEGIN LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 target = 1 timing = 4 insert_point = "-1" STR_VAR resource = ~SPIN160~ END END
+  BUT_ONLY
+  COPY_EXISTING ~spinhumr.spl~ ~override~
+    FOR (i = 0; i < 3; ++i) BEGIN LPF ADD_SPELL_EFFECT INT_VAR opcode = 172 target = 1 timing = 1 insert_point = 0 STR_VAR resource = ~SPIN160~ END END
+  BUT_ONLY
+  COPY_EXISTING ~spin160.spl~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_headers = 0 match_opcode = 171 STR_VAR match_resource = ~spin160~ END // o que ele se devolvia ao ser lancado
+    LPF DELETE_EFFECT INT_VAR check_headers = 0 match_opcode = 172 STR_VAR match_resource = ~spin160~ END
+  BUT_ONLY
+END

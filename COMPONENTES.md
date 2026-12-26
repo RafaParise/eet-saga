@@ -88,7 +88,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1150 | Baeloth faz por dia as magias da tabela do feiticeiro, sem uma a mais por círculo |
 | 1160 | Toda parte de arma, escudo e elmo tem cor própria, a do ícone |
 | 1170 | O druida aprende as cinco magias que o Icewind Dale 1 dá a ele e que aqui só o clérigo tinha |
-| 1175 | - Aura de Proteção: todo inimigo mau ou invocado a até 3 metros do paladino sofre -1 nas jogadas de ataque. |
+| 1175 | A Concha Divina dá 10 de resistência a eletricidade, fogo, frio e ácido, como diz o texto dela |
 | 1180 | Itens que o original deixou por terminar: as quatro Poções de Poder de classe, a Pedra Fria, o diário da Vicross e a Carta do Traidor |
 | 1190 | Falas que tratavam homem por mulher e mulher por homem na tradução oficial |
 | 1200 | Itens gigantes com tamanho de gigante no boneco e no inventário |
@@ -110,3 +110,6 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1370 | Kits do Icewind Dale II só com o que o jogo original ou os livros dão |
 | 1380 | O druida soma as formas e as resistências do Baldur's Gate às do Icewind Dale |
 | 1390 | A Aura de Proteção do paladino, como no livro |
+| 1400 | Poderes de classe como nos jogos originais: Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra |
+| 1410 | Baús da masmorra de Irenicus com o que era deles: os dois arcos curtos e o pergaminho, ao lado do que outro mod pôs |
+| 1420 | O diário fecha a missão junto com a conversa: a Ilha Misteriosa e a caçada de Bodhi no Sanatório |

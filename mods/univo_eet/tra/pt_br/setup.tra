@@ -696,7 +696,7 @@ Desvantagens:
 - Tendência restrita a Bom e Neutro, Bom e Caótico e Neutro e Caótico.~
 @976 = ~Vantagens:
 - Tem os poderes de todo paladino, como no Icewind Dale II.
-- Nível 3: Aura de Coragem. Os aliados a até 3 metros também ficam livres do medo e recuperam a Moral a cada rodada.
+- Nível 10: Aura de Coragem. Os aliados a até 3 metros também ficam livres do medo e recuperam a Moral a cada rodada.
 
 Desvantagens:
 - Nenhuma além das que todo paladino tem.~
@@ -718,4 +718,8 @@ Desvantagens:
 @945 = ~Talentos do Icewind Dale 2, com janela de escolha na ficha~
 @946 = ~O druida soma as formas e as resistências do Baldur's Gate às do Icewind Dale~
 @947 = ~A Aura de Proteção do paladino, como no livro~
-@948 = ~- Aura de Proteção: todo inimigo mau ou invocado a até 3 metros do paladino sofre -1 nas jogadas de ataque.~
+@980 = ~- Aura de Proteção: todo inimigo mau ou invocado a até 3 metros do paladino sofre -1 nas jogadas de ataque.~
+@981 = ~Poderes de classe como nos jogos originais: Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra~
+@982 = ~Quando o druida volta para a forma humana, ele é curado de 3D10 pontos de dano.~
+@983 = ~Baús da masmorra de Irenicus com o que era deles: os dois arcos curtos e o pergaminho, ao lado do que outro mod pôs~
+@984 = ~O diário fecha a missão junto com a conversa: a Ilha Misteriosa e a caçada de Bodhi no Sanatório~

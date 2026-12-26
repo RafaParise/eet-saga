@@ -27,6 +27,22 @@ ACTION_PHP_EACH uv_sai AS tab => poder BEGIN
   BUT_ONLY
 END
 
+// Paladino de Helm: a aura deixa os aliados IMUNES a medo. A 3.5 da so +4 no salvamento (nivel 3); a imunidade e da 5a edicao, no nivel 10
+COPY_EXISTING ~ohplhelm.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  SET mudou = 0
+  FOR (l = 0; l < linhas; ++l) BEGIN
+    READ_2DA_ENTRY l 3 colunas poder
+    PATCH_IF ~%poder%~ STRING_EQUAL_CASE ~AP_OHPHLM2~ BEGIN
+      SET_2DA_ENTRY l 3 colunas ~****~
+      SET_2DA_ENTRY l 10 colunas ~AP_OHPHLM2~
+      SET mudou = 1
+    END
+  END
+  PATCH_IF mudou = 0 BEGIN PATCH_FAIL ~kits_livro: a Aura de Coragem do Paladino de Helm nao esta no nivel 3~ END
+BUT_ONLY
+
 // Dreadmaster: os livros dao imunidade a medo; a encanto e a controle, nenhum
 COPY_EXISTING ~ohbane1.spl~ ~override~
   LPF DELETE_EFFECT INT_VAR match_opcode = 101 match_parameter2 = 5 END

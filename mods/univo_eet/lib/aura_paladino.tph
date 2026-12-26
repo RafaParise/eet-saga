@@ -62,7 +62,7 @@ COPY_EXISTING - ~clastext.2da~ ~override~
   END
 ACTION_IF uv_ref > 0 BEGIN
   ACTION_GET_STRREF uv_ref uv_antes
-  OUTER_SPRINT uv_novo @948
+  OUTER_SPRINT uv_novo @980
   OUTER_SET uv_corte = 0 - 1
   OUTER_SPRINT uv_resto ~~
   OUTER_PATCH ~%uv_antes%~ BEGIN
