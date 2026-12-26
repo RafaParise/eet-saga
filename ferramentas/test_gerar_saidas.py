@@ -76,3 +76,22 @@ def test_anomen_apagado_em_ar0505_reprova_e_na_ordem_passa():
     assert len(g.anomen_some(apaga)) == 2
     assert g.anomen_some(vai) == []
     assert len(g.anomen_some(vai + apaga[3:])) == 1
+
+
+def test_cada_leva_so_leva_as_suas_e_sem_leva_vao_todas():
+    l = [{"fala": "a:1", "leva": 1450}, {"fala": "b:2", "leva": 1540}]
+    assert [x["fala"] for x in g.da_leva(l, "1540")] == ["b:2"] and g.da_leva(l, None) == l
+
+
+def test_conversa_do_override_nao_abre_os_arquivos_do_jogo(tmp_path):
+    (tmp_path / "override").mkdir()
+    (tmp_path / "override/SKIE.DLG").write_bytes(b"x")
+    assert g.conversas(tmp_path)("skie.dlg") == b"x"  # sem chitin.key na pasta: abrir o resto falharia
+
+
+def test_duas_falas_iguais_sao_consertadas_de_uma_vez():
+    a = "LeaveParty()\nEscapeArea()"
+    d = g.Dlg(dlg([(2, a), (2, a)]))
+    assert g.consertar(d, [item(a), item(a)], FALA) == []
+    n = g.Dlg(d.bytes())
+    assert all(VOLTA in n.acao(ts[0])[1] for _e, _r, ts in n.estados())

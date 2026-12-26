@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P174: contagens de mortes na bateria de leitura; Firamb01 lido, a conta esta certa
+- 1540 (recusado no primeiro encontro espera) e 1570 (Guello) no mod, com a lista por leva; ainda não montados
+- 1580 reservado
+- Foto_jogo: acha a interface do IWD2 com qualquer grafia do arquivo (volta e viagem ficavam sem prova na candidata)
+- Volta sem prova pela 3a vez
 - Ginafae, mão e andora sem prova (erro da prova)
 - P174: conferidor de contagem de mortes na saga toda; achado o Guello (pede 15, ha 3)
 - P177: casos marketh, ginafae e andora na prova de gatilhos do Icewind Dale

@@ -1,0 +1,19 @@
+// consertos_guello.tph - a gratidao do Guello, IWD1 (componente 1570; parise-linux, 26/12/2026)
+// ID8004.BCS e LDGUELLO.BCS esperam 15 mortes de "8004_HULKS_DEAD", e o jogo so tem 3 dessas criaturas (cduh8004, na ID8003). O IWD comprado e igual.
+// Com 15, Beorn_Quest para em 4: a fala 9 do DGUELLO (agradecimento e as Botas dos Esquecidos) nunca abre. So a conta muda, 15 -> 3; nenhuma fala.
+// Pelo CONTEUDO; rodar duas vezes da no mesmo. Medida: test_consertos_guello.py; partida: provar_guello.py
+ACTION_FOR_EACH guello_bcs IN id8004 ldguello BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%guello_bcs%.bcs~ BEGIN
+    COPY_EXISTING ~%guello_bcs%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        REPLACE_TEXTUALLY CASE_INSENSITIVE ~Global("SPRITE_IS_DEAD8004_HULKS_DEAD","GLOBAL",15)~ ~Global("SPRITE_IS_DEAD8004_HULKS_DEAD","GLOBAL",3)~
+        COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~Global("SPRITE_IS_DEAD8004_HULKS_DEAD","GLOBAL",3)~ ha
+        PATCH_IF ha != 1 BEGIN
+          PATCH_WARN ~1570: %guello_bcs%.bcs mudou de redacao (%ha%)~
+        END
+      END
+    BUT_ONLY
+  END ELSE BEGIN
+    WARN ~1570: %guello_bcs%.bcs nao existe neste jogo~
+  END
+END

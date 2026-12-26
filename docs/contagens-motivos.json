@@ -1,3 +1,4 @@
 {
- "playersvisible": "conta quantos da equipe ele ve, nao mortes (61archon)"
+ "playersvisible": "conta quantos da equipe ele ve, nao mortes (61archon)",
+ "sprite_is_deadfiramb01": "a forma humana (FIRAMB04, no mapa) tem o mesmo nome interno do lobisomem (FIRAMB01); o SPIN851 a mata e o cria (efeito 151, modo 1): sao duas mortes"
 }

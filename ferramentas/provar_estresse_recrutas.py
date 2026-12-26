@@ -282,10 +282,11 @@ def fases(area, postos, gente, blocos, no_save, pedra, nomes, calma=1, antes=())
     calmo = lambda vaga, x: f"if uvPreso({vaga}) then return end " + x  # noqa: E731
     quem_e = "uvGente = {" + ",".join(f"{{nome='{q}', nomes={lista(q)}, vem=function() {chama(q)} end}}" for q in gente) + "} "
     out = [(500, "uvA('SetGlobal(\"UVP166\",\"GLOBAL\",1)')"), *antes, (12000, quem_e + f"uvC:MoveToArea('{area}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x0}.{y0}]))"))]
-    for q, arq in gente.items():
-        out.append((400, chama(q) if q in no_save or antes else f"C:CreateCreature('{arq}') " + um(q, f"JumpToPoint([{onde[q][0]}.{onde[q][1]}])")))
+    for q, arq in gente.items():  # calar ao CHEGAR (a passagem ja calou): a Neera dizia "nao quero parte nisso", ia embora, e a ordem dada 2 s depois, seguida do save, derrubava o jogo (3 de 4; sem a ordem, 0 de 5; 26/12)
+        calado = "" if antes else um(q, "SetNumTimesTalkedTo(1)") + " "
+        out.append((400, chama(q) + " " + calado if q in no_save or antes else f"C:CreateCreature('{arq}') " + calado + um(q, f"JumpToPoint([{onde[q][0]}.{onde[q][1]}])")))
     out += [(2500, E(f'ActionOverride(Player1,ReallyForceSpell("{q}",WIZARD_STONE_TO_FLESH))')) for q in gente if q in pedra]
-    out += [(1500, " ".join(um(q, "SetNumTimesTalkedTo(1)") for q in gente)), (5000, salva), (300, "uvLog('chegada')")]
+    out += [(6500, salva), (300, "uvLog('chegada')")]
     for b, bloco in enumerate(blocos):
         for o, quem, vaga in bloco:
             if o == "retratos":

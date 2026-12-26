@@ -238,3 +238,17 @@ def test_a_passagem_troca_o_roteiro_antes_da_viagem():
     assert sum("CreateCreature" in x for x in fs) == 1  # quem nasceu na passagem nao nasce de novo na chegada
     sem = [x for _, x in pe.fases("AR5500", [(0, 0), (1, 1), (2, 2)], gente, [], {"mazzy"}, set(), {q: [q] for q in gente})]
     assert not any("ChangeAIScript" in x for x in sem) and any("CreateCreature('corwin7')" in x for x in sem)
+
+
+def test_cala_ao_chegar_e_nunca_depois():
+    """Queda da Neera (26/12): a ordem de calar ia tarde, a quem ja tinha recusado e estava saindo, e o save logo depois derrubava o jogo"""
+    gente, postos = {"neera": "neera7", "nalia": "nalia8"}, [(0, 0), (1, 1), (2, 2)]
+    fs = [x for _, x in pe.fases("AR1000", postos, gente, [], {"nalia"}, set(), {q: [q] for q in gente})]
+    for q, chega in (("neera", "CreateCreature('neera7')"), ("nalia", 'MoveGlobal("AR1000","nalia"')):
+        com = [i for i, x in enumerate(fs) if f'ActionOverride("{q}",SetNumTimesTalkedTo(1))' in x]
+        assert len(com) == 1 and chega in fs[com[0]].split("uvGente = ")[0]
+        assert fs[com[0]].index(chega) < fs[com[0]].index("SetNumTimesTalkedTo")
+    antes = pe.passagem(gente, {"nalia"}, postos[1:], {q: {} for q in gente})
+    fs = [x for _, x in pe.fases("AR1000", postos, gente, [], {"nalia"}, set(), {q: [q] for q in gente}, antes=antes)]
+    vai = next(i for i, x in enumerate(fs) if "uvC:MoveToArea('AR1000')" in x)
+    assert not any("SetNumTimesTalkedTo" in x for x in fs[vai:])

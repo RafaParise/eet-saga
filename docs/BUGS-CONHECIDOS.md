@@ -28,7 +28,7 @@ Contagem de mortes, na saga toda: `ferramentas/contagens_de_mortes.py`. São 121
 | Contagem | O que medi (só arquivo, nada jogado) | Situação |
 |---|---|---|
 | Monstros sombrios do Beorn e do Guello (IWD1, `ID8004` e `LDGUELLO`) | pede 15 mortos; só há 3 (`cduh8004`, na `ID8003`). O IWD comprado é igual | defeito do original: a última conversa do Guello (`Beorn_Quest` 5) nunca abre. **Conserto a escrever** |
-| Firamb01 (`FIRAMB02` e `03`) | pede 2 mortes; há 1 no mapa | **a ler**: a transformação pode somar a outra |
+| Firamb01 (`FIRAMB02` e `03`) | pede 2 mortes; há 1 no mapa | certo (lido em 26/12): o feitiço da transformação (`SPIN851`) mata a forma humana e cria o lobisomem com o mesmo nome interno; são duas mortes |
 | `playersvisible` (`61ARCHON`) | não é morte | motivo escrito |
 
 - **Defesa de Kuldahar (IWD2, `IW6001`):** o relato procede como risco. A luta só fecha com Cedra e os sete grupos mortos, e cada grupo pede exatamente todos: 8 + 5 + 9 + 10 + 6 + 12 + 35. Um que suma sem morrer deixa `6001_Fight` em 1. **A provar em jogo.**

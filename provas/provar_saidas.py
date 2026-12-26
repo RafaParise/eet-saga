@@ -44,8 +44,8 @@ end
 function uvSegue(so)  -- escolhe a resposta que leva a pessoa de volta a equipe; sem resposta na tela, segue
   local n = worldPlayerDialogChoices and #worldPlayerDialogChoices or 0
   if n == 0 then worldScreen:StepDialog() return end
-  local k = 1
-  if not so then for i, c in ipairs(worldPlayerDialogChoices) do for _, b in ipairs(uvBom) do if string.find(c.text, b, 1, true) then k = i uvLog('escolhe ' .. b) break end end end end
+  local k, melhor = 1, ''  -- a mais longa que combina: 'Sim.' tambem esta em 'Sim. Ate logo.', que e a despedida da Hexxat
+  if not so then for i, c in ipairs(worldPlayerDialogChoices) do for _, b in ipairs(uvBom) do if #b > #melhor and string.find(c.text, b, 1, true) then k = i melhor = b end end end uvLog('escolhe ' .. melhor) end
   worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[k].marker)
 end
 """

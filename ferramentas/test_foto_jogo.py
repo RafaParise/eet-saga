@@ -167,3 +167,11 @@ def test_campanha_pelo_nome_numa_tabela_so():
     r = F.ROTEIROS["black-pits"]
     assert r.index(F.campanha("bp1")) < r.index("foto:bp-menu") < r.index(F.campanha("bg1")) < r.index("foto:bg1-importar")
     assert f"clique:427,{F.ALTURA['iwd1']} " not in r
+
+
+def test_console_sobe_com_qualquer_grafia_do_arquivo(tmp_path):
+    import foto_jogo
+    (tmp_path / "override").mkdir()
+    assert foto_jogo.sobe_console(tmp_path) == 0
+    (tmp_path / "override/UI2BAIXO.mos").touch()
+    assert foto_jogo.sobe_console(tmp_path) == 200

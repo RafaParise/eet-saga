@@ -64,6 +64,22 @@ O ovo de dragão branco|iw5200||z0misc40|Ovo de wyrm branco
 O tesouro do templo da serpente|iw6051|60ytcook|60vifang|Tesouro do templo
 Os prisioneiros dos yuan-ti|iw6101|61prisi1|61prisf2|Prisioneiros dos yuan-ti
 Blahg'mah e Kratuuk|iw6200|62puuk|62kratu|Blahgmah e Kratuuk
+As peles de lobo do inverno|bg4803|shopkn|shopkn|Wolf Pelts (peles de lobo)
+O Sr. Shade e as calças douradas|bg0104|mrshade|mrshade|Mr. Shade e as calças douradas
+O cão na jaula|bd1000|bdbdog|bddeadog|Cão na jaula
+A caverna dos trolls na estrada|bd0060||bdtrol1d|Caverna de trolls e poço (mapas ao sair)
+O buraco na mata|bd0066||bdgob03|Gaping Pit (mapas ao sair)
+O clone que escapou|ar0603|clone1|clone1|Rescue/defeat the clone (o clone)
+O ensopado de cachorro|ar1300||misc7v|Dog Stew (ensopado de cachorro)
+A chave do esgoto|ar1202||key29|Tazok's Sewer Key (chave do esgoto)
+Grancor e Falik|ar1202|firwlf01|firwlf02|Grancor and Falik (Grancor e Falik)
+As três pedras de invocação|oh5110||ohdsums1|Fil, Winterbrook, Xachrimos stones (pedras de invocação)
+O pagamento da câmara de tortura|ar2200|dadrow12|dadrow12|Torture chamber payment (pagamento da câmara)
+A chave no quartel de Gromnir|ar5005||sarkey04|Gromnir's Barracks (chave dos esgotos)
+O equipamento de Jon Honesto|iw1000|10jon|10jon|Equipamento de Honest John
+A ponte quebrada e a viga|iw2101||21supprt|Consertar a ponte com a madeira
+As pedras de proteção|iw3002||z3istone|Pedras de proteção (Iron e Black Ward Stones)
+Os geradores de relâmpago|iw5302||53liggen|Geradores de raio
 """
 
 

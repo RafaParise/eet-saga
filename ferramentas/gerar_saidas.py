@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""gerar_saidas.py - P35 (componente 1450): quem ainda ia embora para sempre passa a esperar num lugar do jogo. Nenhuma fala muda, so a acao.
+"""gerar_saidas.py - P35 (componentes 1450 e 1540): quem ainda ia embora para sempre passa a esperar num lugar do jogo. Nenhuma fala muda, so a acao.
 
 A lista e mods/univo_eet/saidas.json, tirada da leitura do parise-linux (univo-core/entregas-eet/saidas_p35.json). Cada saida e achada pela MARCA da acao mais o TEXTO da fala, nunca pelo numero:
 o numero muda com a lista de mods, e o 620, que ia por numero, deixou 15 falas para tras sem avisar (26/12/2026). Falha em achar uma so = saida 2, e a instalacao para.
-Uso: python3 gerar_saidas.py lista JOGO            refaz o saidas.json (grava o texto de cada fala do JOGO onde a leitura foi feita)
-     python3 gerar_saidas.py montar JOGO PASTA     escreve em PASTA os .dlg consertados
+Cada fala diz a "leva", o componente que a conserta: 1450 = despedida de quem ja andou com a equipe; 1540 = recusa no primeiro encontro.
+Uso: python3 gerar_saidas.py lista JOGO LEVA       refaz o saidas.json (grava o texto de cada fala do JOGO onde a leitura foi feita); fala nova entra na LEVA, as de antes ficam na delas
+     python3 gerar_saidas.py montar JOGO PASTA LEVA   escreve em PASTA os .dlg consertados dessa leva
      python3 gerar_saidas.py conferir JOGO         0 = todas as saidas da lista tem volta, e o Anomen na Ordem (1510); 1 = diz quais nao
 """
 import hashlib
@@ -102,8 +103,10 @@ class Dlg:
 
 def consertar(d, lista, fala_de):
     """conserta o Dlg; devolve [saida que nao foi achada]"""
-    falta = []
+    falta, feitas = [], []
     for x in lista:
+        if (igual := [limpo(x["texto"]), x["marcas"], x["conserta"]]) in feitas:
+            continue  # duas falas com o mesmo texto e a mesma acao (HEXXAT 142 e 162): a primeira ja consertou as duas
         achou = 0
         for _e, ref, ts in d.estados():
             if limpo(fala_de(ref)) != limpo(x["texto"]):
@@ -116,7 +119,9 @@ def consertar(d, lista, fala_de):
                     if n == len(x["conserta"]) and not juntas(novo):
                         d.nova(t, novo)
                         achou += 1
-        if not achou:
+        if achou:
+            feitas.append(igual)
+        else:
             falta.append(f"{x['fala']}: {x['texto'][:70]}")
     return falta
 
@@ -150,31 +155,50 @@ def textos(jogo):
     return fala
 
 
+def conversas(jogo):
+    """ler("nome.dlg") -> bytes ou None: o override e, so se faltar la, os arquivos do jogo (a HEXXA25A nunca saiu do BIF)"""
+    solto, resto = {x.name.lower(): x for x in (Path(jogo) / "override").iterdir() if x.suffix.lower() == ".dlg"}, []
+
+    def ler(nome):
+        if nome in solto:
+            return solto[nome].read_bytes()
+        if not resto:
+            from conferir_foruns import Jogo  # so aqui: montar roda no meio da instalacao, e quase nunca precisa dele
+            resto.append(Jogo(jogo))
+        return resto[0].ler(nome)
+    return ler
+
+
+def da_leva(lista, leva):
+    """as falas do componente pedido; sem ele, todas"""
+    return [x for x in lista if not leva or x["leva"] == int(leva)]
+
+
 def main(argv):
     como, jogo = argv[0], Path(argv[1])
-    fala = textos(jogo)
-    tem = {x.name.lower(): x for x in (jogo / "override").iterdir() if x.suffix.lower() == ".dlg"}
+    fala, ler = textos(jogo), conversas(jogo)
     if como == "lista":
-        out = []
+        out, antes = [], {x["fala"]: x["leva"] for x in json.loads(LISTA.read_text(encoding="utf-8"))}
         for k, v in json.loads(ORIGEM.read_text(encoding="utf-8")).items():
             if v.get("conserta") and v["resposta"] in ("conserto", "suspeita"):
                 nome, n = k.split(":")
-                ref = next(r for e, r, _t in Dlg(tem[nome + ".dlg"].read_bytes()).estados() if e == int(n))
-                out.append({"fala": k, "texto": fala(ref), "marcas": v["marcas"], "por": v["por"], "conserta": [{q: c[q] for q in ("pessoa", "area", "antes", "depois")} for c in v["conserta"]]})
+                ref = next(r for e, r, _t in Dlg(ler(nome + ".dlg")).estados() if e == int(n))
+                out.append({"fala": k, "leva": antes.get(k) or int(argv[2]), "texto": fala(ref), "marcas": v["marcas"], "por": v["por"], "conserta": [{q: c[q] for q in ("pessoa", "area", "antes", "depois")} for c in v["conserta"]]})
         LISTA.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"{len(out)} falas na lista")
         return 0
     por = {}
-    for x in json.loads(LISTA.read_text(encoding="utf-8")):
+    for x in da_leva(json.loads(LISTA.read_text(encoding="utf-8")), argv[3] if como == "montar" else None):
         por.setdefault(x["fala"].split(":")[0], []).append(x)
     ruim, pasta = [], Path(argv[2]) if como == "montar" else None
     if pasta:
         pasta.mkdir(parents=True, exist_ok=True)
     for nome, xs in por.items():
-        if nome + ".dlg" not in tem:
-            ruim += [f"{x['fala']}: nao ha {nome}.dlg no override" for x in xs]
+        b = ler(nome + ".dlg")
+        if not b:
+            ruim += [f"{x['fala']}: nao ha {nome}.dlg neste jogo" for x in xs]
             continue
-        d = Dlg(tem[nome + ".dlg"].read_bytes())
+        d = Dlg(b)
         if pasta:
             ruim += consertar(d, xs, fala)
             (pasta / (nome + ".dlg")).write_bytes(d.bytes())

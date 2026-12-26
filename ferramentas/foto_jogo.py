@@ -120,6 +120,11 @@ def historico(comandos):
     return [f"\nSetPrivateProfileString('Lua Edit','String{i}',[==[{c}]==])\n" for i, c in enumerate(comandos)]
 
 
+def sobe_console(jogo):
+    """200 na interface do IWD2 (console acima da faixa), 0 na LeUI. Com qualquer grafia: na candidata o arquivo e UI2BAIXO.mos, e a prova clicava 200 abaixo (volta e viagem sem prova, 26/12)"""
+    return 200 if any(x.name.lower() == "ui2baixo.mos" for x in (jogo / "override").glob("[Uu][Ii]2*")) else 0
+
+
 def roteiro(passos, destino, sobe=0):
     """O shell que roda DENTRO do gamescope, com o DISPLAY dele. sobe = quanto o console fica acima do lugar da LeUI."""
     q, linhas, usados = shlex.quote, [], 0
@@ -198,7 +203,7 @@ def main(argv=None):
     a.passos = a.passos or ROTEIROS[a.roteiro].split()
     jogo, destino = a.jogo.resolve(), a.destino.resolve()
     a.passos = mirar(a.passos, jogo)
-    corpo = roteiro(a.passos, destino, 200 if (jogo / "override" / "UI2BAIXO.MOS").is_file() else 0)  # interface do IWD2: console acima da faixa
+    corpo = roteiro(a.passos, destino, sobe_console(jogo))
     fotos = [destino / f"{v}.png" for t, v in map(ler_passo, a.passos) if t in ("foto", "ponteiro")]
     if not (jogo / "BaldursGateII").is_file():
         raise SystemExit(f"{jogo}: sem BaldursGateII")

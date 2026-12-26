@@ -30,7 +30,7 @@ NOVOS = ("ohngncap.bcs", "ohnmeret.bcs", "ohnlanne.bcs", "uvneerac.bcs", "ohnlan
 LONGE = "[4326.247]"  # aonde a propria cena leva Lanneth ao sair: a 415 de onde ela espera e a 530 de Mereth
 
 
-def consertados(copia, quais=NOVOS):
+def consertados(copia, quais=NOVOS, tph="consertos_sem_versao.tph"):
     """{arquivo: bytes} que o consertos_sem_versao.tph escreve, instalado num jogo minimo a parte (o override da copia nao e tocado)"""
     with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as t:
         t = Path(t)
@@ -43,8 +43,8 @@ def consertados(copia, quais=NOVOS):
         for x in (copia / "override").iterdir():
             if x.suffix.lower() == ".ids" or x.name.lower() in quais:
                 shutil.copy(x, t / "override" / x.name.lower())
-        shutil.copy(AQUI / "consertos_sem_versao.tph", t / "m")
-        (t / "m/m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~univo~\nBEGIN ~m~\nINCLUDE ~m/consertos_sem_versao.tph~\n")
+        shutil.copy(AQUI / tph, t / "m")
+        (t / "m/m.tp2").write_text(f"BACKUP ~m/backup~\nAUTHOR ~univo~\nBEGIN ~m~\nINCLUDE ~m/{tph}~\n")
         s = subprocess.run(["weidu", "--game", ".", "--use-lang", "en_US", "--no-exit-pause", "--noautoupdate", "--skip-at-view", "m/m.tp2", "--force-install", "0"], cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=110).stdout
         if "SUCCESSFULLY INSTALLED" not in s:
             sys.exit(s[-1500:])
@@ -70,8 +70,8 @@ def fases(caso):
     if caso in ("ettin", "vivo"):
         return ini + [(9000, "uvC:MoveToArea('OH6000')"), (2500, E("ActionOverride(Player1,JumpToPoint([640.700]))") + " uvLog('chegou')"), (15000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('ali')"), *grava]
     gente = [("NEERA8", "[3927.485]"), ("OHNMERET", "[3810.378]"), ("OHNLANNE", "[3921.340]"), ("OHNREDW", "[3769.437]"), ("OHNWARWI", "[3721.410]"), ("OHNELLIS", "[3848.448]")]
-    return ini + [(9000, "uvC:MoveToArea('AR0500')"), (1500, E(f"ActionOverride(Player1,JumpToPoint({LONGE}))") + " " + " ".join(E(f'CreateCreature("{q}",{o},S)') for q, o in gente) + " uvLog('chegou')"),
-                  (9000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('de longe')"), (4000, (E('Kill("OHNLANNE")') if caso == "neera" else "") + " uvLog('golpe')"), (15000, E("ActionOverride(Player1,MoveToPointNoInterrupt([3850.390]))") + " uvLog('anda')"), *grava]
+    return ini + [(9000, "uvC:MoveToArea('AR0500')"), (1500, E('ActionOverride("inspect",DestroySelf())') + " " + E(f"ActionOverride(Player1,JumpToPoint({LONGE}))") + " " + " ".join(E(f'CreateCreature("{q}",{o},S)') for q, o in gente) + " uvLog('chegou')"),
+                  (9000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('de longe')"), (3000, E("SaveGame(1)")), (4000, (E('Kill("OHNLANNE")') if caso == "neera" else "") + " uvLog('golpe')"), (15000, E("ActionOverride(Player1,MoveToPointNoInterrupt([3850.390]))") + " uvLog('anda')"), (45000, "uvLog('espera a cena')"), *grava]
 
 
 def passos(caso):
@@ -80,7 +80,8 @@ def passos(caso):
 
 def neera_na_historia(pasta):
     """a cena da Ponte foi ate o fim? (OHN_NEERA_RENC, que a ultima parte dela escreve); None sem save"""
-    g = next((x / "BALDUR.gam" for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), None)
+    x = max((x for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), key=lambda x: (len(x.name), x.name), default=None)  # a mais nova, pelo nome
+    g = x and x / "BALDUR.gam"
     return None if not g else {k.lower(): v for k, v in provar_boo.variaveis(g.read_bytes()).items()}.get("ohn_neera_renc", 0) == 1
 
 

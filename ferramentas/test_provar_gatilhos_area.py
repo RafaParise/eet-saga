@@ -125,7 +125,7 @@ def test_bloco_anterior_que_tambem_serve_e_calado_pela_condicao_que_so_ele_tem()
 def test_o_que_cala_vai_antes_de_entrar_na_area():
     lua = [x for _, x in g.fases([{"n": 7, "area": "id1105", "prep": {("A", "GLOBAL"): 1}, "antes": {("M", "GLOBAL"): 1}}])]
     onde = lambda t: next(i for i, x in enumerate(lua) if t in x)  # noqa: E731
-    assert onde('"M"') < onde("MoveToArea") < onde('"A"')
+    assert onde('"M"') < onde("MoveToArea") and any('"A"' in x for x in lua[onde("MoveToArea") + 1:])
 
 
 def test_nunca_mexe_no_capitulo_para_calar():
@@ -133,3 +133,11 @@ def test_nunca_mexe_no_capitulo_para_calar():
     x = {"bloco": 2, "outras": [], **gat(["global(A,GLOBAL,1)"])}
     assert g.calar([y, x], x, {("A", "GLOBAL"): 1}, "id1105") == {("B", "GLOBAL"): 1}
     assert g.calar([{**y, "vars": y["vars"][:1]}, x], x, {("A", "GLOBAL"): 1}, "id1105") == {}
+
+
+def test_a_global_do_gatilho_ja_esta_ligada_ao_entrar_e_a_da_area_so_depois():
+    fs = [y for _, y in g.fases([{"n": 7, "area": "id9712", "prep": {("RETURN_TO_LONELYWOOD", "GLOBAL"): 1, ("PORTA", "ID9712"): 2}}])]
+    entra = next(i for i, y in enumerate(fs) if "MoveToArea('ID9712')" in y)
+    com = lambda z: [i for i, y in enumerate(fs) if z in y]  # noqa: E731
+    assert com('SetGlobal("RETURN_TO_LONELYWOOD","GLOBAL",1)') == [entra - 1, entra + 1]
+    assert com('SetGlobal("PORTA","ID9712",2)') == [entra + 1]

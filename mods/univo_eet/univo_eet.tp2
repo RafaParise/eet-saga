@@ -1020,6 +1020,23 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~taerom.dlg~ AND FILE_EXISTS_IN_GAME ~ohnm
 INCLUDE ~univo_eet/lib/consertos_sem_versao.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P35: quem era recusado no PRIMEIRO encontro ia embora para sempre, 16 falas, mais o Tiax e o Eldoth (do parise-linux, 5 casos provados em partida). Depois do 1530, que mexe em minscx. Confere: ferramentas/gerar_saidas.py conferir JOGO sai 0
+BEGIN @995 DESIGNATED 1540 LABEL ~univo_eet-recusado-espera~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/encontros/hexxa25a.dlg~ @3
+
+COPY ~univo_eet/encontros~ ~override~
+INCLUDE ~univo_eet/lib/consertos_encontro.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P174: a gratidao do Guello (IWD1) pedia 15 mortes onde so ha 3 criaturas (do parise-linux). Confere: ferramentas/contagens_de_mortes.py JOGO
+BEGIN @996 DESIGNATED 1570 LABEL ~univo_eet-guello~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~id8004.bcs~ AND FILE_EXISTS_IN_GAME ~ldguello.bcs~ @3
+
+INCLUDE ~univo_eet/lib/consertos_guello.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P178, 2a leva (do univo-core; nenhum visto em partida). O Ajantis so faz sentido com o "NPCs Don't Fight" do Tweaks, que a saga usa. Confere: univo-core/entregas-eet/sem_versao.py JOGO, sem --leva, sai 0
 BEGIN @994 DESIGNATED 1560 LABEL ~univo_eet-consertos-sem-versao-2~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

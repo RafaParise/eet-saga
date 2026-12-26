@@ -141,13 +141,15 @@ def marcar(bcs, quais):
 
 
 def fases(lote):
-    """lote = [gatilho com "n"]. Cada um: ir a area, por as variaveis, dar tempo ao roteiro e ler a marca"""
+    """lote = [gatilho com "n"]. Cada um: por as variaveis, ir a area, por de novo, dar tempo ao roteiro e ler a marca.
+    As globais vao tambem ANTES de entrar: ha area que devolve a equipe, abre conversa ou cena logo na chegada (id9707, id9712, id9713, id9100, 26/12), e a variavel chegava tarde, como nunca chega em jogo"""
     out = []
     for x in lote:
         a = x["area"].upper()
         poe, antes = (" ".join(E(f'SetGlobal("{k}","{onde}",{val})') for (k, onde), val in x.get(q, {}).items()) for q in ("prep", "antes"))
-        if antes:
-            out += [(500, antes)]
+        cedo = " ".join(E(f'SetGlobal("{k}","GLOBAL",{val})') for (k, onde), val in x["prep"].items() if onde.upper() == "GLOBAL")
+        if antes or cedo:
+            out += [(500, f"{antes} {cedo}".strip())]
         out += [(9000, f"{E('EndCutSceneMode()')} uvC:MoveToArea('{a}')"), (6000, poe), (300, f"uvLog('gat {x['n']} ' .. uvLe('UVG{x['n']}'))")]
     return [(ms, "uvSolta() " + y) for ms, y in out] + [(1500, E("EndCutSceneMode()")), (5000, E(f'SetGlobal("{pe.MARCA}","GLOBAL",1)') + " " + E("SaveGame(1)")), (300, "uvLog('fim')")]
 

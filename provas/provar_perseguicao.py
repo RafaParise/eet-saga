@@ -5,7 +5,7 @@ A equipe entra no Vale de Kuldahar (ID2000), o grupo de goblins e posto em alert
   invisivel-velho / invisivel-novo   o 1o da equipe invisivel: com o roteiro velho vem; com o consertado ficam
   visivel-velho / visivel-novo       sem invisibilidade: os dois perseguem
 So vale a partida com o heroi vivo no fim e o tempo de jogo inteiro: em 26/12 ele morreu aos 12 s, o relogio parou e saiu "ninguem veio" (por isso os 400 de vida).
-Uso: python3 provar_perseguicao.py COPIA DESTINO [--casos A,B] [--so-comparar]     4 partidas, ~1 min cada
+Uso: python3 provar_perseguicao.py COPIA DESTINO [--jogo iwd1|iwd2] [--casos A,B] [--so-comparar]     4 partidas, ~1 min cada
 Saida 0 = certo; 1 = errado; 2 = falta prova.
 """
 import argparse
@@ -19,14 +19,16 @@ import provar_cenas_presas as c
 import provar_risco as risco
 from provar_magias_novas import forte  # noqa: E402
 
-AREA, ROTEIRO, MAIOR, TEMPO = "ID2000", "gnteam1m", 60, 20
+MAIOR, TEMPO = 60, 20
+JOGOS = {"iwd1": ("ID2000", "gnteam1m", "MAP_GROUP_HOSTILE1", "consertos_sem_versao.tph"), "iwd2": ("IW2000", "00t04m", "TEAM_4", "consertos_perseguicao_iwd2.tph")}  # area, roteiro, alerta, conserto
+AREA, ROTEIRO, ALERTA, TPH = JOGOS["iwd1"]
 CASOS = {"invisivel-velho": True, "invisivel-novo": False, "visivel-velho": True, "visivel-novo": True}  # caso: os goblins tem de vir?
 
 
 def fases(caso):
     some = c.E('ActionOverride(Player1,ReallyForceSpellRES("SPWI206",Myself))') if caso.startswith("invisivel") else "uvLog('a vista')"
     return [(1500, "if not uvC then uvC = C or CLUAConsole:new() end uvLog('comeca')"), (500, some), (9000, f"uvC:MoveToArea('{AREA}')"), (300, some + " uvLog('chegou')"),
-            (2500, "game:SelectAll() game:CenterOnGroupLeader() " + c.E("SaveGame(1)")), (500, "uvLog('salvo1.')"), (20000, c.E(f'SetGlobal("MAP_GROUP_HOSTILE1","{AREA}",1)')), (2500, c.E("SaveGame(1)")), (500, "uvLog('salvo2.')"), (500, "uvLog('fim')")]
+            (2500, "game:SelectAll() game:CenterOnGroupLeader() " + c.E("SaveGame(1)")), (500, "uvLog('salvo1.')"), (20000, c.E(f'SetGlobal("{ALERTA}","{AREA}",1)')), (2500, c.E("SaveGame(1)")), (500, "uvLog('salvo2.')"), (500, "uvLog('fim')")]
 
 
 PASSOS = "log:UVREF.chegou foto:chegou log:UVREF.salvo1[.] saves:s1,1 log:UVREF.salvo2[.] saves:s2,1 foto:fim log:UVREF.fim"
@@ -77,14 +79,17 @@ def main(argv=None):
     a.add_argument("copia", type=Path)
     a.add_argument("destino", type=Path)
     a.add_argument("--casos", default=",".join(CASOS))
+    a.add_argument("--jogo", choices=JOGOS, default="iwd1", help="iwd2: orcs do Shaengarne (IW2000), roteiro 00T04M")
     a.add_argument("--so-comparar", action="store_true")
     a = a.parse_args(argv)
+    global AREA, ROTEIRO, ALERTA, TPH
+    AREA, ROTEIRO, ALERTA, TPH = JOGOS[a.jogo]
     copia = a.copia.resolve()
     if not copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
     if not a.so_comparar:
         arq = ROTEIRO + ".bcs"
-        novo = c.consertados(copia, (arq,))[arq]
+        novo = c.consertados(copia, (arq,), TPH)[arq]
         alvo = next((x for x in (copia / "override").iterdir() if x.name.lower() == arq), copia / "override" / arq)
         velho = alvo.read_bytes() if alvo.exists() else None
         base = a.destino / "_base/000000007-Prova"

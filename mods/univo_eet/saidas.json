@@ -1,6 +1,7 @@
 [
  {
   "fala": "aeriej:191",
+  "leva": 1450,
   "texto": "Eu... Eu não vou ficar aqui para assistir isso. Adeus, <CHARNAME>. Você... Você obviamente não é a pessoa que eu achava que era...",
   "marcas": [
    "1a55a673"
@@ -17,6 +18,7 @@
  },
  {
   "fala": "aeriej:290",
+  "leva": 1450,
   "texto": "<CHARNAME>! Você não é quem eu achava que era! Eu... Eu não posso ficar com alguém que deseja ver o massacre destes refugiados indefesos.",
   "marcas": [
    "523b75fb"
@@ -33,6 +35,7 @@
  },
  {
   "fala": "anomenj:305",
+  "leva": 1450,
   "texto": "Não ficarei aqui para testemunhar isso. Que você pague pelo seu destino, homem cruel.",
   "marcas": [
    "1a55a673"
@@ -49,6 +52,7 @@
  },
  {
   "fala": "anomenj:397",
+  "leva": 1450,
   "texto": "Eu me envergonho por ficar na sua presença, <CHARNAME>. Eu achava que você era uma pessoa virtuosa, mas vejo que fui um tolo cego. Precisamos nos separar aqui.",
   "marcas": [
    "523b75fb"
@@ -65,6 +69,7 @@
  },
  {
   "fala": "anomenp:24",
+  "leva": 1450,
   "texto": "Você não tem...? Entendo. Então devo ser rejeitado tanto pela minha dama quanto pela ordem pela qual trabalhei como escravo por anos demais. Que assim seja. Para os Nove Infernos com todos vocês!",
   "marcas": [
    "54e2b538"
@@ -81,6 +86,7 @@
  },
  {
   "fala": "anomenp:5",
+  "leva": 1450,
   "texto": "Falso amigo! Irei até meu pai sem você! Detesto pensar que emprestei minha mão a tua causa... reze para que nossos caminhos não se cruzem novamente!",
   "marcas": [
    "678c6982"
@@ -97,6 +103,7 @@
  },
  {
   "fala": "anomenp:6",
+  "leva": 1450,
   "texto": "Nosso período junto foi vil! Da próxima vez que nos encontrarmos, não será sob a aparência de amizade!",
   "marcas": [
    "678c6982"
@@ -113,6 +120,7 @@
  },
  {
   "fala": "baerie25:106",
+  "leva": 1450,
   "texto": "Talvez nós nos encontraremos novamente, <CHARNAME>. Eu... isto dói demais. Eu tenho que ir.",
   "marcas": [
    "6aa43659"
@@ -129,6 +137,7 @@
  },
  {
   "fala": "baerie25:133",
+  "leva": 1450,
   "texto": "Você... você é um monstro! Um monstro cruel e sem coração! Não posso ficar aqui... não deixarei que meu filho seja envenenado pelo teu mal! Espero que você queime no Abismo, <CHARNAME>!",
   "marcas": [
    "6aa43659"
@@ -145,6 +154,7 @@
  },
  {
   "fala": "banome25:83",
+  "leva": 1450,
   "texto": "Você... Você tem razão, <CHARNAME>. Eu não consigo me desvencilhar de meu passado. Eu te amo, minha dama... mas até resolver esses problemas sou mais uma preocupação do que uma ajuda. Não posso permitir que meus demônios pessoais continuem a te colocar em perigo. Adeus, meu amor... talvez eu te encontre novamente um dia.",
   "marcas": [
    "32e1c32c"
@@ -161,6 +171,7 @@
  },
  {
   "fala": "bdmkhiin:25",
+  "leva": 1450,
   "texto": "Com prazer.",
   "marcas": [
    "8cb35f06"
@@ -177,6 +188,7 @@
  },
  {
   "fala": "bvicon25:49",
+  "leva": 1450,
   "texto": "Então não há mais nada a dizer, meu ssinssrigg. Eu te desejo boa sorte no teu destino. Se formos afortunados... talvez eu te encontre novamente.",
   "marcas": [
    "179dc736"
@@ -193,6 +205,7 @@
  },
  {
   "fala": "bvicon25:50",
+  "leva": 1450,
   "texto": "Eu mereci o que carrego e levarei tudo comigo. Eu te desejo sorte no futuro, meu ssinssrigg. Talvez eu te encontre novamente, quem sabe?",
   "marcas": [
    "179dc736"
@@ -209,6 +222,7 @@
  },
  {
   "fala": "bvicon25:63",
+  "leva": 1450,
   "texto": "Então adeus, meu ssrinssrigg. Eu te desejo sucesso na tua missão.",
   "marcas": [
    "179dc736"
@@ -225,6 +239,7 @@
  },
  {
   "fala": "coranj:3",
+  "leva": 1450,
   "texto": "Certo, farei isso por minha... hmmmm... filha. Então amigos, estão comigo ou não? Se não estiverem terei de fazer isso sozinho.",
   "marcas": [
    "523b75fb"
@@ -241,6 +256,7 @@
  },
  {
   "fala": "dornj:319",
+  "leva": 1450,
   "texto": "Nosso trabalho sangrento está feito. Vamos depressa para não arriscarmos ser descobertos. Os guardas da cidade logo serão alertados.",
   "marcas": [
    "b7bcbbe0"
@@ -257,6 +273,7 @@
  },
  {
   "fala": "dornj:935",
+  "leva": 1450,
   "texto": "Entendi... De qualquer forma, eu sempre trabalhei melhor sozinho. Hmm. Não vou fingir que estou aborrecido de me separar de você, <CHARNAME>. Duvido que nos encontremos novamente.",
   "marcas": [
    "51d9daeb"
@@ -273,6 +290,7 @@
  },
  {
   "fala": "dynahj:5",
+  "leva": 1450,
   "texto": "Se tu não mais deseja minha companhia, que assim seja. Não insistirei onde não me querem. Venha Minsc, continuaremos sozinhos.",
   "marcas": [
    "063226b0"
@@ -295,6 +313,7 @@
  },
  {
   "fala": "edwinj:265",
+  "leva": 1450,
   "texto": "(Os desejos deles pecam em visão e originalidade) Se simples moeda é tudo o que querem, talvez eu preferiria viajar com aventureiros mais \"aventurosos\". Pegue o que tenho, e lembre-se de tua escolha quando lhe faltar apoio.",
   "marcas": [
    "81c95f83"
@@ -311,6 +330,7 @@
  },
  {
   "fala": "edwinj:269",
+  "leva": 1450,
   "texto": "(Se eles não querem realizar o combinado, então nosso acordo está encerrado!) Vocês demoraram demais e desperdiçaram meu tempo. Eu encontrarei lacaios mais ativos para cumprir minhas ordens. Passar bem!",
   "marcas": [
    "e0959221"
@@ -327,6 +347,7 @@
  },
  {
   "fala": "edwinj:276",
+  "leva": 1450,
   "texto": "(Se não forem cumprir o combinado, então nosso acordo está encerrado!) Vocês morrerão junto com a bruxa por ficarem do lado dela! Aguardem meu retorno!",
   "marcas": [
    "4585a995"
@@ -343,6 +364,7 @@
  },
  {
   "fala": "edwinj:282",
+  "leva": 1450,
   "texto": "Ótimo! Veja até onde ela leva você! Tua lamentação sobre a minha ausência será ouvida pelos Reinos!",
   "marcas": [
    "5e82f2ef"
@@ -359,6 +381,7 @@
  },
  {
   "fala": "haerdaj:25",
+  "leva": 1450,
   "texto": "Sua loucura excede minha paciência e seu tédio, meu intelecto. Adeus, e até nunca mais, ratos. Entregarei a joia sozinho.",
   "marcas": [
    "ca86679a"
@@ -375,6 +398,7 @@
  },
  {
   "fala": "haerdap:11",
+  "leva": 1450,
   "texto": "Bom, então será como se você nunca tivesse me conhecido. Aquela pedra preciosa ainda precisa ser entregue, por isso parece que eu a entregarei sozinho.",
   "marcas": [
    "0abdf3b6"
@@ -390,7 +414,59 @@
   ]
  },
  {
+  "fala": "hexxa25a:15",
+  "leva": 1540,
+  "texto": "Não se preocupe. Você não vai me ver por muito tempo.",
+  "marcas": [
+   "54e2b538"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. Em Throne of Bhaal. Fica no Plano de Bolso, no lugar dela",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetDialogue(\"HEXXA25P\")\nMoveToPointNoInterrupt([1788.1148])\nFace(SE)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxat:142",
+  "leva": 1540,
+  "texto": "A questão é o que você deseja fazer, <CHARNAME>.",
+  "marcas": [
+   "54e2b538"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. Fica na Coroa de Cobre, no lugar dela",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetDialogue(\"HEXXATP\")\nEscapeAreaMove(\"AR0406\",600,1045,SW)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxat:162",
+  "leva": 1540,
+  "texto": "A questão é o que você deseja fazer, <CHARNAME>.",
+  "marcas": [
+   "54e2b538"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. Fica na Coroa de Cobre, no lugar dela",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetDialogue(\"HEXXATP\")\nEscapeAreaMove(\"AR0406\",600,1045,SW)"
+   }
+  ]
+ },
+ {
   "fala": "hexxatj:350",
+  "leva": 1450,
   "texto": "Recebi uma missão que não cumpri, mas isso vai mudar agora.",
   "marcas": [
    "08c6f0e2"
@@ -407,6 +483,7 @@
  },
  {
   "fala": "hexxatj:361",
+  "leva": 1450,
   "texto": "Eu gostaria que você me acompanhasse nessa expedição, <CHARNAME>, mas saiba que vou fazê-la com ou sem você.",
   "marcas": [
    "08c6f0e2"
@@ -423,6 +500,7 @@
  },
  {
   "fala": "hexxatj:750",
+  "leva": 1450,
   "texto": "Talvez nos encontremos de novo, <CHARNAME>.",
   "marcas": [
    "523b75fb"
@@ -439,6 +517,7 @@
  },
  {
   "fala": "hexxatj:766",
+  "leva": 1450,
   "texto": "Você nem imagina o que isso me custou, <CHARNAME>. Isso lhe custará uma amiga e aliada.",
   "marcas": [
    "523b75fb"
@@ -455,6 +534,7 @@
  },
  {
   "fala": "hexxatj:767",
+  "leva": 1450,
   "texto": "Isso lhe custou mais do que você imagina.",
   "marcas": [
    "523b75fb"
@@ -471,6 +551,7 @@
  },
  {
   "fala": "hexxatj:776",
+  "leva": 1450,
   "texto": "Você nem imagina o que isso me custou, <CHARNAME>. Isso lhe custará uma amiga e aliada.",
   "marcas": [
    "171fc08a"
@@ -487,6 +568,7 @@
  },
  {
   "fala": "hexxatj:777",
+  "leva": 1450,
   "texto": "Isso lhe custou mais do que você imagina.",
   "marcas": [
    "171fc08a"
@@ -503,6 +585,7 @@
  },
  {
   "fala": "hexxatj:785",
+  "leva": 1450,
   "texto": "Não me importo de continuar a falar sobre isso... depois de acabarmos com o lich. Podemos ir agora?",
   "marcas": [
    "523b75fb"
@@ -519,6 +602,7 @@
  },
  {
   "fala": "hexxatj:886",
+  "leva": 1450,
   "texto": "Até logo, <CHARNAME>.",
   "marcas": [
    "21ccab22"
@@ -535,6 +619,7 @@
  },
  {
   "fala": "hexxatj:889",
+  "leva": 1450,
   "texto": "Vou embora quando eu tiver recebido minha recompensa. Vá, <CHARNAME>. Te encontro depois.",
   "marcas": [
    "21ccab22"
@@ -551,6 +636,7 @@
  },
  {
   "fala": "hexxatj:896",
+  "leva": 1450,
   "texto": "Vá, <CHARNAME>! Vou até o fim.",
   "marcas": [
    "21ccab22"
@@ -567,6 +653,7 @@
  },
  {
   "fala": "jagalvar:44",
+  "leva": 1450,
   "texto": "Belo efeito que você tem nas mulheres, <CHARNAME>. Isso se encaixa em sua natureza. Defenda-se se quiser, mas eu pretendo impedir que sua loucura se espalhe!",
   "marcas": [
    "8487efb3"
@@ -583,6 +670,7 @@
  },
  {
   "fala": "jagalvar:46",
+  "leva": 1450,
   "texto": "O fervor que você inspira é perigoso, <CHARNAME>. Seu aprisionamento ajudará a impedir que esse caos se espalhe. Quando eu for Arauto, as coisas mudarão.",
   "marcas": [
    "8487efb3"
@@ -599,6 +687,7 @@
  },
  {
   "fala": "jaheiraj:176",
+  "leva": 1450,
   "texto": "É verdade. <CHARNAME>, eu sei que você não perturbará o equilíbrio, mas se você mudar, nós nos encontraremos novamente. Eu não ficarei feliz se você desvalorizar minha escolha de hoje.",
   "marcas": [
    "9ebb1268"
@@ -615,6 +704,7 @@
  },
  {
   "fala": "jaheiraj:181",
+  "leva": 1450,
   "texto": "<CHARNAME>, encontre teu próprio caminho. Continue no curso que começamos. Não faça de mim uma mentirosa, ou nos encontraremos novamente em circunstâncias violentas.",
   "marcas": [
    "9ebb1268"
@@ -631,6 +721,7 @@
  },
  {
   "fala": "jaheiraj:527",
+  "leva": 1450,
   "texto": "Talvez nós nos encontraremos novamente, mas eu não gostaria disso!",
   "marcas": [
    "8cff0745"
@@ -647,6 +738,7 @@
  },
  {
   "fala": "jaheiraj:594",
+  "leva": 1450,
   "texto": "<CHARNAME>! Como Harpista, não posso tolerar estes atos horríveis! Eu... eu não posso mais ficar ao teu lado!",
   "marcas": [
    "523b75fb"
@@ -663,6 +755,7 @@
  },
  {
   "fala": "jaheiraj:600",
+  "leva": 1450,
   "texto": "Você... Você não é a pessoa que eu achava que era, <CHARNAME>. Não posso mais ficar ao seu lado.",
   "marcas": [
    "523b75fb"
@@ -679,6 +772,7 @@
  },
  {
   "fala": "jaheirap:41",
+  "leva": 1450,
   "texto": "Não sei direito para onde irei. Adeus, <CHARNAME>. Eu não acho que nos encontraremos novamente.",
   "marcas": [
    "381ac554"
@@ -695,6 +789,7 @@
  },
  {
   "fala": "jaheirap:44",
+  "leva": 1450,
   "texto": "Entendo. Bom, não perderei tempo discutindo. Eu irei... eu não posso ir para os Harpistas aqui. Eu irei... para onde? Adeus, <CHARNAME>, eu duvido que nos encontraremos novamente.",
   "marcas": [
    "381ac554"
@@ -711,6 +806,7 @@
  },
  {
   "fala": "jaheirap:62",
+  "leva": 1450,
   "texto": "Então... Então isso é um adeus. Apesar de todas as suas palavras, eles estavam certos. Adeus, <CHARNAME>, não te verei novamente.",
   "marcas": [
    "946c5bf5"
@@ -727,6 +823,7 @@
  },
  {
   "fala": "janj:447",
+  "leva": 1450,
   "texto": "Oh céus. Acho que é hora de verificar o... ah... ahhhh!",
   "marcas": [
    "523b75fb"
@@ -743,6 +840,7 @@
  },
  {
   "fala": "janj:7",
+  "leva": 1450,
   "texto": "Tudo bem. Vocês são um bando de idiotas mal-educados, de qualquer forma. Tenho coisas mais importantes para fazer! Com licença.",
   "marcas": [
    "d3129324"
@@ -759,6 +857,7 @@
  },
  {
   "fala": "kagaij:1",
+  "leva": 1450,
   "texto": "Você perdeu, cabeça oca.",
   "marcas": [
    "418ac33e",
@@ -776,6 +875,7 @@
  },
  {
   "fala": "keldorj:24",
+  "leva": 1450,
   "texto": "Não, não. Esta é uma tarefa que preciso enfrentar sozinho. Oh, já estou tão fatigado, mas sei que não conseguirei descansar até fazer o que tenho que fazer... encontre-me em minha Ordem em três horas e, se os deuses quiserem, este pesadelo já estará terminado.",
   "marcas": [
    "f39c8399"
@@ -792,6 +892,7 @@
  },
  {
   "fala": "keldorj:30",
+  "leva": 1450,
   "texto": "Se eu não estiver lá em dois dias, então fui morto pela mão de Sir William. Rezo para que os deuses te abençoem tanto quanto me amaldiçoaram... adeus, amigo.",
   "marcas": [
    "bb831a32"
@@ -808,6 +909,7 @@
  },
  {
   "fala": "keldorj:310",
+  "leva": 1450,
   "texto": "Você é simplesmente desprezível! <CHARNAME>, o senhor de tudo que é podre e vil! Minha honra exige que eu abandone seu grupo imediatamente!",
   "marcas": [
    "523b75fb"
@@ -824,6 +926,7 @@
  },
  {
   "fala": "keldorj:42",
+  "leva": 1450,
   "texto": "Quando eu tiver resolvido as coisas com minha a Dama Maria, eu te esperarei na ordem.",
   "marcas": [
    "1fff131d"
@@ -840,6 +943,7 @@
  },
  {
   "fala": "keldorp:14",
+  "leva": 1450,
   "texto": "Argh! Eu não posso aguentar toda essa vergonha, rejeitado tanto pelo amor quanto pelo amigo. Eu te amaldiçoo, assim como fui amaldiçoado!",
   "marcas": [
    "59ecba6e"
@@ -856,6 +960,7 @@
  },
  {
   "fala": "keldorp:20",
+  "leva": 1450,
   "texto": "Eu prometi a minhas filhas que as levaria ao circo. Mas não sabia que a oportunidade chegaria tão cedo... Passe bem, <CHARNAME>. Tua bondade não será esquecida.",
   "marcas": [
    "31b378ed"
@@ -872,6 +977,7 @@
  },
  {
   "fala": "mazzyj:228",
+  "leva": 1450,
   "texto": "Tua língua cruel se encaixa bem com teu caráter vil, <CHARNAME>. Não ficarei mais com você!",
   "marcas": [
    "523b75fb"
@@ -887,7 +993,31 @@
   ]
  },
  {
+  "fala": "minsc:12",
+  "leva": 1540,
+  "texto": "Receio que aonde quer que Dynaheir vá, também deverei ir! Tem que ser nós dois ou ninguém.",
+  "marcas": [
+   "fcc855b7"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. Leva a Dynaheir junto. Os dois esperam no Braço Amigo. As ordens a ela vão antes da saída dele; no original vinham depois",
+  "conserta": [
+   {
+    "pessoa": "Dynaheir",
+    "area": "BG2301",
+    "antes": "ActionOverride(\"Dynaheir\",EscapeArea())",
+    "depois": "ActionOverride(\"Dynaheir\",SetGlobal(\"DynaheirGone\",\"GLOBAL\",1))"
+   },
+   {
+    "pessoa": "Minsc",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "ActionOverride(\"Dynaheir\",SetGlobal(\"KickedOut\",\"LOCALS\",1))\nActionOverride(\"Dynaheir\",SetDialogue(\"DYNAHP\"))\nActionOverride(\"Dynaheir\",EscapeAreaMove(\"BG2301\",316,611,S))\nSetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"MINSCP_\")\nEscapeAreaMove(\"BG2301\",356,641,S)"
+   }
+  ]
+ },
+ {
   "fala": "minscj:517",
+  "leva": 1450,
   "texto": "Temo que aonde quer que Dynaheir vá, também deverei ir! Tem que ser nós dois, ou ninguém.",
   "marcas": [
    "6bff3102"
@@ -909,7 +1039,228 @@
   ]
  },
  {
+  "fala": "montar:8",
+  "leva": 1540,
+  "texto": "A noite não é gentil com os tolos. Que a sorte te acompanhe. Vai precisar.",
+  "marcas": [
+   "100a65c0"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. Leva o Xzar junto. Os dois esperam no Braço Amigo, onde ele mesmo já espera quando dispensado",
+  "conserta": [
+   {
+    "pessoa": "Xzar",
+    "area": "BG2301",
+    "antes": "ActionOverride(\"Xzar\",EscapeArea())",
+    "depois": "ActionOverride(\"Xzar\",SetGlobal(\"KickedOut\",\"LOCALS\",1))\nActionOverride(\"Xzar\",SetDialogue(\"XZARP\"))\nActionOverride(\"Xzar\",EscapeAreaMove(\"BG2301\",682,684,S))"
+   },
+   {
+    "pessoa": "Montaron",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"MONTAP\")\nEscapeAreaMove(\"BG2301\",667,725,S)"
+   }
+  ]
+ },
+ {
+  "fala": "montar:9",
+  "leva": 1540,
+  "texto": "Agora você o deixou fora de si! O maldito mago vai tagarelas asneiras por horas! Suma da minha frente! Não vou tolerar vocês dois!",
+  "marcas": [
+   "100a65c0"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. Leva o Xzar junto. Os dois esperam no Braço Amigo, onde ele mesmo já espera quando dispensado",
+  "conserta": [
+   {
+    "pessoa": "Xzar",
+    "area": "BG2301",
+    "antes": "ActionOverride(\"Xzar\",EscapeArea())",
+    "depois": "ActionOverride(\"Xzar\",SetGlobal(\"KickedOut\",\"LOCALS\",1))\nActionOverride(\"Xzar\",SetDialogue(\"XZARP\"))\nActionOverride(\"Xzar\",EscapeAreaMove(\"BG2301\",682,684,S))"
+   },
+   {
+    "pessoa": "Montaron",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"MONTAP\")\nEscapeAreaMove(\"BG2301\",667,725,S)"
+   }
+  ]
+ },
+ {
+  "fala": "nalia:31",
+  "leva": 1540,
+  "texto": "Então muito bem, mas lembre-se do que você fez aqui hoje! Você condenou este lugar, e me condenou junto com ele! ",
+  "marcas": [
+   "ef90de28"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. NaliaMove 3 ainda põe o CORPO dela na fortaleza (ar1303) e a dá como morta: o conserto usa o 4, como a NALIAJ 5. Espera na Coroa de Cobre",
+  "conserta": [
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"NaliaMove\",\"GLOBAL\",3)",
+    "depois": "SetGlobal(\"NaliaMove\",\"GLOBAL\",4)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",1)",
+    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"NALIAP\")\nEscapeAreaMove(\"AR0406\",1528,1818,S)"
+   }
+  ]
+ },
+ {
+  "fala": "nalia:34",
+  "leva": 1540,
+  "texto": "Você é pior do que os monstros que enfrentamos! Ele era apenas um camponês, mas tinha o mesmo direito de existir do que nós! Fora! Não vou permitir que você manche minha casa. Fora daqui!",
+  "marcas": [
+   "aebf8828"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. NaliaMove 3 ainda põe o CORPO dela na fortaleza (ar1303) e a dá como morta: o conserto usa o 4, como a NALIAJ 5. Espera na Coroa de Cobre",
+  "conserta": [
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"NaliaMove\",\"GLOBAL\",3)",
+    "depois": "SetGlobal(\"NaliaMove\",\"GLOBAL\",4)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",1)",
+    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"NALIAP\")\nEscapeAreaMove(\"AR0406\",1528,1818,S)"
+   }
+  ]
+ },
+ {
+  "fala": "nalia:35",
+  "leva": 1540,
+  "texto": "Você... é pior do que qualquer nobre! Ele não era insignificante! Ele era um coitado, mas tinha todo o direito de existir! Fora! Eu não aceitarei você em minha casa! Fora daqui!",
+  "marcas": [
+   "aebf8828"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. NaliaMove 3 ainda põe o CORPO dela na fortaleza (ar1303) e a dá como morta: o conserto usa o 4, como a NALIAJ 5. Espera na Coroa de Cobre",
+  "conserta": [
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"NaliaMove\",\"GLOBAL\",3)",
+    "depois": "SetGlobal(\"NaliaMove\",\"GLOBAL\",4)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",1)",
+    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"NALIAP\")\nEscapeAreaMove(\"AR0406\",1528,1818,S)"
+   }
+  ]
+ },
+ {
+  "fala": "nalia:36",
+  "leva": 1540,
+  "texto": "Eu não acredito em você! Ele não faria isso! Saia daqui e nunca mais volte! Eu prefiro morrer lutando sozinha a deixar você pisar em minha casa novamente!",
+  "marcas": [
+   "ef90de28"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. NaliaMove 3 ainda põe o CORPO dela na fortaleza (ar1303) e a dá como morta: o conserto usa o 4, como a NALIAJ 5. Espera na Coroa de Cobre",
+  "conserta": [
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"NaliaMove\",\"GLOBAL\",3)",
+    "depois": "SetGlobal(\"NaliaMove\",\"GLOBAL\",4)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",1)",
+    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"NALIAP\")\nEscapeAreaMove(\"AR0406\",1528,1818,S)"
+   }
+  ]
+ },
+ {
+  "fala": "nalia:39",
+  "leva": 1540,
+  "texto": "Eu... eu não sei o que dizer. Eu acho que você está mentindo. Você não tem a presença necessária para mentir bem. Saia de perto de mim. Eu prefiro morrer sozinha a ter você em minha casa.",
+  "marcas": [
+   "aebf8828"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. NaliaMove 3 ainda põe o CORPO dela na fortaleza (ar1303) e a dá como morta: o conserto usa o 4, como a NALIAJ 5. Espera na Coroa de Cobre",
+  "conserta": [
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"NaliaMove\",\"GLOBAL\",3)",
+    "depois": "SetGlobal(\"NaliaMove\",\"GLOBAL\",4)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",1)",
+    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"NALIAP\")\nEscapeAreaMove(\"AR0406\",1528,1818,S)"
+   }
+  ]
+ },
+ {
+  "fala": "nalia:61",
+  "leva": 1540,
+  "texto": "Eles parecem se divertir fazendo com que os camponeses implorem por restos de comida. Eu achava que você era melhor do que isso, mas me enganei. Então vá, e eu farei o que puder sozinha.",
+  "marcas": [
+   "ef90de28"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. NaliaMove 3 ainda põe o CORPO dela na fortaleza (ar1303) e a dá como morta: o conserto usa o 4, como a NALIAJ 5. Espera na Coroa de Cobre",
+  "conserta": [
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"NaliaMove\",\"GLOBAL\",3)",
+    "depois": "SetGlobal(\"NaliaMove\",\"GLOBAL\",4)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",1)",
+    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"NALIAP\")\nEscapeAreaMove(\"AR0406\",1528,1818,S)"
+   }
+  ]
+ },
+ {
   "fala": "naliaj:5",
+  "leva": 1450,
   "texto": "Mas... mas você... não, não discutirei isso. Você pensa de forma muito parecida com a dos nobres daqui. Eu achava que você era melhor do que isso. Vá. Eu cuidarei disso sozinha.",
   "marcas": [
    "8c7f071d"
@@ -926,6 +1277,7 @@
  },
  {
   "fala": "naliap:2",
+  "leva": 1450,
   "texto": "O quê?! É isso que eu consigo por ajudar as pessoas? Se você passar por uma torre em chamas em tuas viagens lembre-se do que fez hoje! Adeus!",
   "marcas": [
    "ef90de28"
@@ -954,6 +1306,7 @@
  },
  {
   "fala": "naliap:24",
+  "leva": 1450,
   "texto": "Bom, eu não vou ficar aqui esperando para ver o que os Roenalls reservaram para mim. Como você quiser, então... se eu tiver sorte, não nos encontraremos novamente!",
   "marcas": [
    "54e2b538"
@@ -969,7 +1322,59 @@
   ]
  },
  {
+  "fala": "sharte:5",
+  "leva": 1540,
+  "texto": "Não posso acreditar. Fui derrotada por um homem. Acho que terei de manter minha palavra e deixar minha espada à disposição da sua causa, por mais idiota que ela possa ser.",
+  "marcas": [
+   "b6a35350"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. É vencida no duelo, cumpre a palavra e é recusada. As falas 6 e 7 já a mandavam ao Braço Amigo; esta, não",
+  "conserta": [
+   {
+    "pessoa": "Sharteel",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"SHARTP\")\nEscapeAreaMove(\"BG2301\",952,546,S)"
+   }
+  ]
+ },
+ {
+  "fala": "skie:2",
+  "leva": 1540,
+  "texto": "Quem são vocês? Socorro! Socorro!",
+  "marcas": [
+   "24c06f4c"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. A fuga dela também tirava o Eldoth do jogo (bg1600.bcs, no consertos_encontro.tph). Os guardas continuam atacando",
+  "conserta": [
+   {
+    "pessoa": "Skie",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"SKIEP\")\nEscapeAreaMove(\"BG2301\",571,428,S)"
+   }
+  ]
+ },
+ {
+  "fala": "skie:4",
+  "leva": 1540,
+  "texto": "Socorro! A propriedade está sendo atacada! Socorro!",
+  "marcas": [
+   "24c06f4c"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. A fuga dela também tirava o Eldoth do jogo (bg1600.bcs, no consertos_encontro.tph). Os guardas continuam atacando",
+  "conserta": [
+   {
+    "pessoa": "Skie",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"SKIEP\")\nEscapeAreaMove(\"BG2301\",571,428,S)"
+   }
+  ]
+ },
+ {
   "fala": "valygarp:11",
+  "leva": 1450,
   "texto": "Hm.  Um lado teu que eu não havia notado. Muito bem... encontrarei meu próprio caminho, e provavelmente será melhor assim. Eu te desejo boa sorte, <CHARNAME>.",
   "marcas": [
    "6dd5c8d9"
@@ -985,7 +1390,25 @@
   ]
  },
  {
+  "fala": "viconi:26",
+  "leva": 1540,
+  "texto": "Tudo bem, jaluk. Você é tão fraco quanto eu me lembrava. Se nos encontrarmos novamente, talvez você já esteja forte o suficiente para permitir que eu retribua o favor. Aluve', <CHARNAME>.",
+  "marcas": [
+   "54e2b538"
+  ],
+  "por": "Primeiro encontro: recusada, a pessoa ia embora do jogo e nunca mais podia ser chamada. Espera no cemitério, onde ela já espera quando dispensada",
+  "conserta": [
+   {
+    "pessoa": "Viconia",
+    "area": "AR0800",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetDialogue(\"VICONIP\")\nEscapeAreaMove(\"AR0800\",496,1090,SE)"
+   }
+  ]
+ },
+ {
   "fala": "viconij:499",
+  "leva": 1450,
   "texto": "Que tolice da tua parte. Eu gostaria de pensar que você viverá para se arrepender dessa decisão, mas eu duvido que alguém de vocês... viverá.",
   "marcas": [
    "523b75fb"
@@ -1002,6 +1425,7 @@
  },
  {
   "fala": "viconip:1",
+  "leva": 1450,
   "texto": "Bah! Não aguento mais sua presença inútil e covarde! Oloth plynn dos, abbil medíocre. Se nos encontrarmos novamente, será como inimigos!",
   "marcas": [
    "61eea69b"

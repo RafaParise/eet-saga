@@ -1,0 +1,30 @@
+// consertos_encontro.tph - recrutaveis recusados no PRIMEIRO encontro, a parte que nao e troca de acao numa fala (P35, componente 1540; parise-linux, 26/12/2026)
+// O resto do 1540 esta no saidas_p35.json, no formato do gerar_saidas.py. Pelo CONTEUDO; rodar duas vezes da no mesmo. Medida: test_consertos_encontro.py
+// TIAX: recusado na primeira conversa, nunca mais aceitava (a fala que aceitaria existe, mas nada leva a ela). Fica onde esta e passa a usar o dialogo de espera dele, a TIAXP 2
+<<<<<<<< .../encontro-tiax.d
+ADD_TRANS_ACTION TIAX BEGIN 3 4 7 END BEGIN 0 END ~SetGlobal("KickedOut","LOCALS",1)
+SetDialogue("TIAXP")~
+>>>>>>>>
+ACTION_IF FILE_EXISTS_IN_GAME ~tiax.dlg~ AND FILE_EXISTS_IN_GAME ~tiaxp.dlg~ BEGIN
+  ACTION_IF NOT FILE_CONTAINS_EVALUATED (~tiax.dlg~ ~SetDialogue("TIAXP")~) BEGIN
+    COMPILE ~.../encontro-tiax.d~
+  END
+END ELSE BEGIN
+  WARN ~P35: tiax.dlg ou tiaxp.dlg nao existe neste jogo~
+END
+
+// ELDOTH ia embora se a Skie fugisse da mansao (SkieGone); agora ela espera no Braco Amigo, e ele continua onde estava
+ACTION_IF FILE_EXISTS_IN_GAME ~bg1600.bcs~ BEGIN
+  COPY_EXISTING ~bg1600.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~Global("SkieGone","GLOBAL",1)~ ha
+      PATCH_IF ha = 1 BEGIN
+        REPLACE_TEXTUALLY ~OR(3)\([^A-Za-z]+Dead("Skie")[^!]*Global("Chapter","GLOBAL",7)[^A-Za-z]+\)Global("SkieGone","GLOBAL",1)~ ~OR(2)\1~
+      END ELSE PATCH_IF ha > 1 BEGIN
+        PATCH_WARN ~P35: bg1600.bcs mudou de redacao (%ha%), nada trocado~
+      END
+    END
+  BUT_ONLY
+END ELSE BEGIN
+  WARN ~P35: bg1600.bcs nao existe neste jogo~
+END
