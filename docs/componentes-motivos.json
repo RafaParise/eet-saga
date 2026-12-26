@@ -26,5 +26,157 @@
  "BP-BGT-WORLDMAP:0": {
   "prova": "mapa",
   "porque": "o mapa do mundo: a prova abre o mapa em cada região e viaja por ele"
+ },
+ "BGEECLASSICMOVIES:6": {
+  "prova": "componentes",
+  "porque": "logotipos clássicos na abertura: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "IWDIFICATION:150": {
+  "prova": "componentes",
+  "porque": "magias do bardo pela tabela do Icewind Dale: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "IWDIFICATION:110": {
+  "prova": "componentes",
+  "porque": "Rastrear para todo patrulheiro e todo kit dele: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "PPE:10": {
+  "prova": "componentes",
+  "porque": "retratos de Isandir inteiros no jogo: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:100": {
+  "prova": "componentes",
+  "porque": "camponês em cor apagada: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:140": {
+  "prova": "componentes",
+  "porque": "o guincho certo do Boo: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:150": {
+  "prova": "componentes",
+  "porque": "item de nome próprio sem o +N: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:2211": {
+  "prova": "componentes",
+  "porque": "grão-mestria pelas regras do Baldur's Gate 2: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:2581": {
+  "prova": "componentes",
+  "porque": "magias a mais por Sabedoria: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:2360": {
+  "prova": "componentes",
+  "porque": "toda raça em toda classe simples: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:2380": {
+  "prova": "componentes",
+  "porque": "toda raça em todo kit: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:2371": {
+  "prova": "componentes",
+  "porque": "classe dupla para quem não é humano: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:2357": {
+  "prova": "componentes",
+  "porque": "toda raça em toda multiclasse: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:2391": {
+  "prova": "componentes",
+  "porque": "magias do paladino até o 6º círculo: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:2401": {
+  "prova": "componentes",
+  "porque": "magias do patrulheiro até o 5º círculo: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:2410": {
+  "prova": "componentes",
+  "porque": "druida com um eixo neutro qualquer: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:3030": {
+  "prova": "componentes",
+  "porque": "aprender magia sem falhar: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:3121": {
+  "prova": "componentes",
+  "porque": "reclama da reputação, mas não vai embora: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:3125": {
+  "prova": "componentes",
+  "porque": "neutro contente com reputação média: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:3292": {
+  "prova": "componentes",
+  "porque": "nome do protagonista no save automático: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "CDTWEAKS:3310": {
+  "prova": "componentes",
+  "porque": "jogo novo com a IA da equipe desligada: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "STRATAGEMS:4115": {
+  "prova": "componentes",
+  "porque": "ladrão distribui pontos de 5 em 5: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "LIGHTINGPACK:2": {
+  "prova": "componentes",
+  "porque": "contraste, brilho e gama um pouco acima: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "LIGHTINGPACK:102": {
+  "prova": "componentes",
+  "porque": "temperatura de cor de luz do dia, 6.500 K: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "NOSTALGIAPACK:30": {
+  "prova": "componentes",
+  "porque": "figuras do inventário do Baldur's Gate 1: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "HIDDENGAMEPLAYOPTIONS:103": {
+  "prova": "componentes",
+  "porque": "tecla de atalho para magia de mago e de sacerdote: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "UNIVO_EET:1040": {
+  "prova": "componentes",
+  "porque": "um uso a mais da Proteção contra o Mal por nível: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "UNIVO_EET:610": {
+  "prova": "componentes",
+  "porque": "Luzes Dançantes, Escuridão e Fogo das Fadas na escolha: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "UNIVO_EET:1120": {
+  "prova": "componentes",
+  "porque": "cursores do Icewind Dale 2: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "A7-BANTERACCELERATOR:21": {
+  "prova": "componentes",
+  "porque": "conversas entre companheiros a cada 40 s, 25%: o efeito é cobrado no arquivo que o jogo lê"
+ },
+ "VOZES_IWD:0": {
+  "prova": "vozes",
+  "porque": "as vozes do Icewind Dale na lista da criação, cada fala com o som dela"
+ },
+ "VOZES_IWD2:0": {
+  "prova": "vozes-iwd2",
+  "porque": "as vozes do Icewind Dale 2 na lista da criação, cada fala com o som dela"
+ },
+ "HIDDENGAMEPLAYOPTIONS:0": {
+  "prova": "opcoes",
+  "porque": "a prova abre a página, vira cada opção e confere que ela continua virada depois de sair"
+ },
+ "IWD_EET_INTEGRATION:100": {
+  "prova": "campanhas",
+  "porque": "as campanhas do Icewind Dale no menu: a prova começa cada uma"
+ },
+ "UNIVO_EET:640": {
+  "prova": "tela",
+  "porque": "o manual e o resumo da classe dupla: a prova abre a tela, lê e confirma"
+ },
+ "UNIVO_EET:740": {
+  "prova": "subraca",
+  "porque": "a sub-raça escolhida na criação: a prova cria os personagens"
+ },
+ "UNIVO_EET:880": {
+  "prova": "fossos",
+  "porque": "dos Fossos Negros ao começo do Baldur's Gate: a prova faz a passagem e compara a equipe"
+ },
+ "ARESTORATIONP:13": {
+  "prova": "cena-alameda",
+  "porque": "a cena inteira da saída da masmorra, sem apertar Esc"
  }
 }

@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cobertura_componentes as cc  # noqa: E402
+import historia_intacta as hi  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_cancoes as can  # noqa: E402
 import provar_estresse_recrutas as pe  # noqa: E402
@@ -30,6 +31,7 @@ from provar_passagem import ler_sav  # noqa: E402
 E = p.r.eval_
 CASA, MAX = "AR0300", 2
 ORDEM = ("cre", "itm", "spl", "sto", "dlg", "are")  # a area por ultimo: a equipe so sai de casa depois do resto
+ABERTURA = "ar0602"  # a masmorra de Irenicus comeca numa cena que toma os itens e para o relogio da prova: vai por ultimo, e o Esc a encurta
 ROTEIROS = (0x248, 0x250, 0x258, 0x260, 0x268)
 
 
@@ -56,6 +58,8 @@ def acoes(arquivos, tem, cria, areas, nomes, quantos=MAX):
     por = collections.defaultdict(list)
     for a in sorted(arquivos):
         n, _, t = a.rpartition(".")
+        if len(n) > 8:  # o motor so le 8 letras: nome maior e marcador de mod (dw#marker_file), que jogo nenhum usa
+            continue
         if t in ("cre", "itm", "spl", "sto", "are") and n in tem[t]:
             por[t].append((t, n, nomes.get(n, "") if t == "cre" else ""))
         elif t == "bcs":
@@ -66,13 +70,28 @@ def acoes(arquivos, tem, cria, areas, nomes, quantos=MAX):
     return [x for t in ORDEM for x in list(dict.fromkeys(por[t]))[:quantos]]
 
 
+def chave_da_conversa(estados):
+    """o que ligar para a conversa abrir: [] = nada; None = nenhum estado abre sozinho, ela so entra pela conversa de outro"""
+    serve = []
+    for _, cond, _ in estados:
+        z = [x.strip() for x in cond.split("\n") if x.strip()]
+        if not z:
+            continue  # estado sem condicao nunca comeca conversa: so se chega nele por outro
+        pede = [re.fullmatch(r'Global\("([^"]+)","GLOBAL",(-?\d+)\)', x, re.I) for x in z]
+        abre = [bool(re.fullmatch(r"True\(\)|NumTimesTalkedTo\(0\)", x, re.I)) for x in z]
+        serve.append([f'SetGlobal("{m[1]}","GLOBAL",{m[2]})' for m in pede if m] if all(m or a for m, a in zip(pede, abre)) else None)
+    if not serve:
+        return None
+    return min((x for x in serve if x is not None), key=len, default=[])
+
+
 AJUDA = pe.AJUDA + """
 -- loja aberta por conversa ou roteiro: o mundo para atras dela, como para o jogador, ate alguem sair
 function uvMundo() if e:GetActiveEngine() ~= worldScreen then uvLog('tela esquecida: fechei') e:SelectEngine(worldScreen) end end
 """
 
 
-def fase(x, nomes, i=0):
+def fase(x, nomes, i=0, chaves={}):  # noqa: B006 (so leitura)
     """[(ms, lua)] de uma acao; a marca de que ela aconteceu e UVD<i>, ou a linha no log"""
     t, n, quem = x
     some = lambda q: (300, E(f'ActionOverride("{q}",DestroySelf())')) if q else (300, "")  # noqa: E731
@@ -86,17 +105,21 @@ def fase(x, nomes, i=0):
     if t == "sto":
         return [(3500, E(f'ActionOverride(Player1,StartStore("{n}",Player1))')), (1500, f"if e:GetActiveEngine() == storeScreen then uvLog('loja {i}') end e:SelectEngine(worldScreen)")]
     if t == "dlg":
-        return [(800, f"uvC:CreateCreature('{quem}')"), (9000, E(f'ActionOverride("{nomes[quem]}",StartDialogOverride("{n}",Player1))')), some(nomes[quem])]
+        return [(800, " ".join([E(y) for y in chaves.get(n) or []] + [f"uvC:CreateCreature('{quem}')"])), (9000, E(f'ActionOverride("{nomes[quem]}",StartDialogOverride("{n}",Player1))')), some(nomes[quem])]
     aqui = E(f'ActionOverride(Player1,SetGlobal("UVD{i}","MYAREA",1))')  # duas vezes: a area que leva a equipe embora e a que demora a abrir
     onde = "uvLog('tela do mundo ' .. tostring(e:GetActiveEngine() == worldScreen) .. ' conversa ' .. tostring(Infinity_IsMenuOnStack('WORLD_DIALOG')) .. ' parado ' .. tostring(worldScreen:CheckIfPaused()))"
     return [(3000, f"uvC:MoveToArea('{n.upper()}')"), (4000, aqui), (1000, aqui + " " + onde)]
 
 
-def fases(lote, nomes):
+def em_ordem(lote):
+    return sorted(lote, key=lambda y: (ORDEM.index(y[1][0]), y[1][1].lower() == ABERTURA))
+
+
+def fases(lote, nomes, chaves={}):  # noqa: B006 (so leitura)
     """lote = [(numero, acao)]"""
     out = [(9000, f"uvA('SetGlobal(\"UVP168\",\"GLOBAL\",1)') uvC:MoveToArea('{CASA}')"), *gi.IMORTAL]
-    for i, x in sorted(lote, key=lambda y: ORDEM.index(y[1][0])):
-        fs = fase(x, nomes, i)
+    for i, x in em_ordem(lote):
+        fs = fase(x, nomes, i, chaves)
         out += [(ms, (f"uvMundo() uvLog('vai {i}') " if k == 0 else "") + E("EndCutSceneMode()") + " " + y) for k, (ms, y) in enumerate(fs)]
     salva = E(f'SetGlobal("{pe.MARCA}","GLOBAL",1)') + " " + E("SaveGame(1)")
     out += [(1500, "uvMundo() uvLog('acabou') " + E("EndCutSceneMode()")), (6000, salva), (300, "uvLog('gravou')"), (1000, E('SetGlobal("UVSUJO","GLOBAL",1)')),
@@ -106,8 +129,12 @@ def fases(lote, nomes):
 
 def passos(lote):
     # a linha acaba no numero: com [^0-9] depois dele a marca nunca vinha e o jogo era morto aos 80 s, como se tivesse caido (25/12)
-    t = "".join(f"log:UVREF.vai.{i}$ " * 2 for i, _ in sorted(lote, key=lambda y: ORDEM.index(y[1][0])))
-    return t + "log:UVREF.acabou log:UVREF.gravou saves:s,1 log:UVREF.voltou log:UVREF.fim"
+    marcas, t = [(f"UVREF.vai.{i}$", x) for i, x in em_ordem(lote)] + [("UVREF.acabou", None)], ""
+    for k, (m, _) in enumerate(marcas):
+        cena = k and marcas[k - 1][1][1].lower() == ABERTURA
+        t += f"espera:6 pula:{m} " if cena else ""
+        t += f"log:{m} " * (2 if m != "UVREF.acabou" else 1)
+    return t + "log:UVREF.gravou saves:s,1 log:UVREF.voltou log:UVREF.fim"
 
 
 def julgar(linhas, lote):
@@ -136,6 +163,18 @@ def visitadas(areas):
     return out
 
 
+def onde_parou(gam):
+    """a area em que a equipe estava quando gravou"""
+    o, n = struct.unpack_from("<II", gam, 0x20)
+    return res(gam[o + 0x18:o + 0x20]).lower() if n else ""
+
+
+def com_o_lugar(onde, lote, lugar):
+    """a area de encontro some do save com a marca dentro (26/12: bg5600, bg5601, ar0042, ar0043): da ultima area da partida, vale tambem o lugar da equipe"""
+    ultima = next((i for i, x in reversed(em_ordem(lote)) if x[0] == "are"), None)
+    return {**onde, ultima: onde.get(ultima, set()) | {lugar}} if ultima is not None and lugar else onde
+
+
 def aconteceu(linhas, lote, onde):
     """{numero: True, False ou None = sem como saber} pela marca de cada acao. onde = visitadas() do save, ou None se a partida nao gravou"""
     out, vez = {}, None
@@ -161,6 +200,8 @@ def aconteceu(linhas, lote, onde):
 def proximas(abertas, quantas):
     """as areas vao em partidas so delas: em 26/12 as conversas deixavam a equipe presa e nenhuma das 17 areas depois delas abriu"""
     area = abertas[0][1][0] == "are"
+    if area and abertas[0][1][3] == "de novo":  # sozinha, a equipe grava dentro dela
+        return abertas[:1]
     return [y for y in abertas if (y[1][0] == "are") == area][:quantas]
 
 
@@ -190,6 +231,8 @@ def main(argv=None):
     l, a.destino = Leitor(a.copia), a.destino.resolve()
     cria, areas, nomes = donos(l)
     tem = {t: set(l.nomes(t)) for t in ("cre", "itm", "spl", "sto", "are")}
+    chaves = {n: chave_da_conversa(hi.dlg(l.ler(n, "dlg"))) for n in {x[:-4] for x in cria if x.endswith(".dlg")} if n}
+    cria = {k: x for k, x in cria.items() if not k.endswith(".dlg") or chaves.get(k[:-4], []) is not None}
     guarda = a.destino / "resultado.json"
     if guarda.exists():
         plano = json.loads(guarda.read_text(encoding="utf-8"))
@@ -212,13 +255,13 @@ def main(argv=None):
         lote = [(i, tuple(z[:3])) for i, z in ([suspeita] if suspeita else proximas(abertas, a.por_partida))]
         nome = f"{'so' if suspeita else 'lote'}{lote[0][0]}"
         try:
-            linhas = p.rodar(a.copia, a.destino, {nome: fases(lote, nomes)}, {nome: passos(lote)}, base=a.base, ganchos={**pe.GANCHOS, **p.CAPITULO}, juntos=1, extra=AJUDA + f"uvMarcaDoBloco = '{pe.MARCA}'\n", prazo=900)[nome]
+            linhas = p.rodar(a.copia, a.destino, {nome: fases(lote, nomes, chaves)}, {nome: passos(lote)}, base=a.base, ganchos={**pe.GANCHOS, **p.CAPITULO}, juntos=1, extra=AJUDA + f"uvMarcaDoBloco = '{pe.MARCA}'\n", prazo=900)[nome]
         except p.subprocess.TimeoutExpired:
             linhas = pe.linhas_de(a.destino / nome)
         foi, culpado, motivo = julgar(linhas, lote)
         sav = next((a.destino / nome / "s").glob("000000001*/BALDUR.SAV"), None)
-        marca = aconteceu(linhas, lote, visitadas(areas_do_sav(sav.read_bytes())) if sav else None)
-        for i, x in julgar_marcas([i for i, _ in sorted(lote, key=lambda y: ORDEM.index(y[1][0])) if i in foi], marca, {i: todas[i][3] for i in foi}, {i: todas[i][0] for i in foi}, culpado is not None).items():
+        marca = aconteceu(linhas, lote, com_o_lugar(visitadas(areas_do_sav(sav.read_bytes())), lote, onde_parou((sav.parent / "BALDUR.gam").read_bytes())) if sav else None)
+        for i, x in julgar_marcas([i for i, _ in em_ordem(lote) if i in foi], marca, {i: todas[i][3] for i in foi}, {i: todas[i][0] for i in foi}, culpado is not None).items():
             todas[i][3] = x
         mudas = [i for i in foi if todas[i][3] != "passou"]
         if culpado is not None:

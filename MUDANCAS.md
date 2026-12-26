@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Liga dos Mercadores consertada no ramo
+- P168: conferir_componentes.py cobra em arquivo o efeito dos 30 componentes que não entram em cena
+- Quedas CItem: a prova do desfile criou uma marca do SCS como item; o jogo não tem culpa
 - Componentes novos entrando
 - Provar_final: poderes de classe na leitura (1400)
 - Conferir_racas: nome certo da escola de ilusão
