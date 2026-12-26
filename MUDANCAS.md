@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- 1500 (Cernd) cancelado: a queda era da prova, 6 de 6 voltas sem queda
 - P35: Anomen espera na Ordem (1510) e M'Khiin recusada tem volta (62 falas); P224: a prova da alma pula o filme e passa na candidata; P177: projetos parecidos medidos aqui; P175: trolls do IWD fechados por arquivo; cinco provas novas na bateria
 - Bateria de jogo rodando
 - Boo e fóruns provados em jogo

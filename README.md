@@ -311,7 +311,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 225 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 105 componentes, um a um |
 
-Em números: 409 programas em Python e 1189 testes automáticos.
+Em números: 411 programas em Python e 1195 testes automáticos.
 
 ## Como o trabalho é conferido
 
