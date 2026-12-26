@@ -11,7 +11,7 @@ def test_magia_tira_a_tinta_velha_antes_da_nova():
     o, n = struct.unpack_from("<I", b, 0x6A)[0], struct.unpack_from("<H", b, 0x72 + 0x1E)[0]
     assert (o, n, len(b)) == (0x9A, 2, 0x9A + 2 * 0x30)
     efeitos = [struct.unpack_from("<HBBIIB", b, o + 0x30 * i) for i in range(n)]
-    assert efeitos == [(337, 1, 0, 4, 7, 1), (7, 1, 0, 0x7B, 4, 1)]
+    assert efeitos == [(337, 1, 0, 4, 7, 9), (7, 1, 0, 0x7B, 4, 9)]
 
 
 def test_troca_so_a_chave_inteira():
@@ -60,3 +60,29 @@ def test_numeros_do_gerador_de_corpos_sao_os_da_lista():
     for r, (ele, ela) in enumerate(g.RACAS[6:], 6):
         assert [c.NOVAS[ele], c.NOVAS[ela]] == [g.numero(r, s, 0) & 0xFF for s in (0, 1)]
         assert set(c.SO[ele]) == set(c.SO[ela]) and ("W" not in c.SO[ele] or r == 14)
+
+
+def test_flecha_do_corpo_que_a_propria_montagem_poe(monkeypatch):
+    """25/12: numa copia limpa o WHM24 ainda nao existe no jogo; a flecha tem de usar o corpo desta montagem"""
+    import flecha_na_corda as fl
+    import gerar_aparencias as g
+    import gerar_corpos as gc
+
+    class F:
+        def pega(self, n):
+            if n == "WHM24SA":
+                raise KeyError(n)
+            return n
+
+        def tem(self, n, t):
+            return n != "WHM24SA"
+
+    monkeypatch.setattr(fl, "CORPO", {})
+    monkeypatch.setattr(gc, "RACAS", {})
+    monkeypatch.setattr(gc, "le_quadros", lambda b: b)
+    monkeypatch.setattr(gc, "grava_bam", lambda *a: a)
+    monkeypatch.setattr(g, "le", lambda f, o: ("lido", o))
+    vistos = []
+    monkeypatch.setattr(fl, "antigos", lambda pega, tem: vistos.extend(pega(n) for n in ("WPLBWSA", "WHM24SA")) or [])
+    g.flechas(F(), {"WHM24SA": ("b", "CHMS5SA")})
+    assert vistos == ["WPLBWSA", ("lido", ("b", "CHMS5SA"))]

@@ -1,0 +1,62 @@
+// itens_mal_feitos.tph - P195: itens que chegam ao jogador com defeito. Confere: ferramentas/decidir_itens.py JOGO sai 0.
+
+// Armas sem pericia: o especialista nao ganhava nada com elas. As I* sao copias das comuns; no BG1:EE comprado tem a pericia, no BG2:EE vieram com zero.
+// La cada uma e a comum inteira, menos a quebra da crise do ferro (o efeito 146 cita o nome do arquivo comum): e assim que ficam.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_gemea BEGIN iax1h01 => ax1h01 iblun04 => blun04 ibow03 => bow03 idart01 => dart01 ihamm01 => hamm01 isw1h07 => sw1h07 END
+ACTION_PHP_EACH uv_gemea AS uv_i => uv_c BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_i%.itm~ AND FILE_EXISTS_IN_GAME ~%uv_c%.itm~ THEN BEGIN
+    COPY_EXISTING ~%uv_c%.itm~ ~override/%uv_i%.itm~
+      READ_LONG 0x64 uv_oa
+      READ_SHORT 0x68 uv_na
+      FOR (uv_k = 0; uv_k < uv_na; ++uv_k) BEGIN
+        WRITE_LONG (uv_oa + 56 * uv_k + 0x26) (THIS BAND `2)
+      END
+      LPF DELETE_EFFECT INT_VAR check_globals = 0 match_opcode = 146 END
+  END
+END
+
+// A Adaga Bumerangue +1 do kuo-toa mercador (mod) tambem: adaga = 96
+COPY_EXISTING ~cdrdagg.itm~ ~override~
+  PATCH_IF BYTE_AT 0x31 = 0 BEGIN WRITE_BYTE 0x31 96 END
+BUT_ONLY IF_EXISTS
+
+// Joia Sombria: o botao do atalho citava um desenho que nao existe. Fica o da mochila.
+COPY_EXISTING ~ohrgem01.itm~ ~override~
+  READ_ASCII 0x3a uv_ic (8)
+  READ_LONG 0x64 uv_oa
+  READ_SHORT 0x68 uv_na
+  FOR (uv_k = 0; uv_k < uv_na; ++uv_k) BEGIN
+    READ_ASCII (uv_oa + 56 * uv_k + 4) uv_at (8) NULL
+    PATCH_IF NOT FILE_EXISTS_IN_GAME ~%uv_at%.bam~ BEGIN WRITE_EVALUATED_ASCII (uv_oa + 56 * uv_k + 4) ~%uv_ic%~ #8 END
+  END
+BUT_ONLY IF_EXISTS
+
+// O anel do Diarmid e peca interna do mod de inimigos: parece um anel comum e da imunidade a todo feitico de nivel 2. Sem a marca de mover ele fica com o inimigo.
+COPY_EXISTING ~dw#diarm.itm~ ~override~
+  WRITE_LONG 0x18 (THIS BAND `4)
+BUT_ONLY IF_EXISTS
+
+// O Arauto do Eric promete na descricao a bola de fogo que so o outro Arauto tinha
+ACTION_IF FILE_EXISTS_IN_GAME ~cdsw2h07.itm~ THEN BEGIN
+  COPY_EXISTING ~cdsw2h07.itm~ ~override~
+    SET uv_tem = 0
+    READ_LONG 0x64 uv_oa
+    READ_LONG 0x6a uv_oe
+    READ_SHORT (uv_oa + 0x1e) uv_ne
+    READ_SHORT (uv_oa + 0x20) uv_ie
+    FOR (uv_k = 0; uv_k < uv_ne; ++uv_k) BEGIN
+      PATCH_IF SHORT_AT (uv_oe + 48 * (uv_ie + uv_k)) = 146 BEGIN SET uv_tem = 1 END
+    END
+    PATCH_IF uv_tem = 0 BEGIN
+      LPF ADD_ITEM_EFFECT INT_VAR opcode = 146 type = 1 target = 2 parameter1 = 10 parameter2 = 1 timing = 1 probability1 = 4 STR_VAR resource = ~SPWI304~ END
+    END
+  BUT_ONLY
+END
+
+// As duas setas kuo-toa mais fortes tinham o nome e o texto da comum: a 2 conta como +2, a 3 como +3, e a 3 nao atordoa, prende em teia
+COPY_EXISTING ~kuobolt2.itm~ ~override~
+  SAY IDENTIFIED_DESC @955
+BUT_ONLY IF_EXISTS
+COPY_EXISTING ~kuobolt3.itm~ ~override~
+  SAY IDENTIFIED_DESC @956
+BUT_ONLY IF_EXISTS

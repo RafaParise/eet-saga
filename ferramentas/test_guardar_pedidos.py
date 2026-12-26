@@ -34,3 +34,13 @@ class Teste(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_fala_vai_inteira_e_volta_igual(tmp_path):
+    import guardar_pedidos as gp
+    tem = {"aaaaaaaa": ("2026-12-26T00:04", "quero ## tudo | sem faltar"), "bbbbbbbb": ("2026-12-25T10:00", "outra fala")}
+    arq = tmp_path / "FALAS.md"
+    arq.write_text(gp.escrever_falas(tem, {"aaaaaaaa": {"itens": ["P199", "P200"]}}), encoding="utf-8")
+    assert gp.ler_falas(arq) == tem
+    assert "aaaaaaaa | 2026-12-26T00:04 | P199, P200" in arq.read_text(encoding="utf-8")
+    assert gp.ler_falas(tmp_path / "nao-ha.md") == {}

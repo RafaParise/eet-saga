@@ -34,6 +34,7 @@ function uvQuadro()
   return uvTick()
 end
 function uvAbre(nome, res, novo)
+  if e:GetActiveEngine() ~= inventoryScreen then uvLog('ERRO ' .. nome .. ': a bolsa anterior nao fechou') return end
   uvLojaVelha = uvLojaVelha or ui2Loja
   local usa = novo and function(t, n) if t and #t >= n then return t end return makeTable(n) end or uvLojaVelha
   ui2Loja = function(t, n) local a = Infinity_GetClockTicks() local r = usa(t, n) uvB.gasto = (uvB.gasto or 0) + Infinity_GetClockTicks() - a uvB.vezes = (uvB.vezes or 0) + 1 return r end
@@ -41,10 +42,10 @@ function uvAbre(nome, res, novo)
   Infinity_OpenInventoryContainer(res)
   uvLog('pediu ' .. nome)
 end
+-- so mede: quem fecha e o clique no Pronto. Fechar daqui derruba o jogo (25/12, duas quedas), porque o relogio roda no meio do desenho da janela da loja
 function uvFecha()
   uvLog(string.format('bolsa %s abriu %s itens %s quadros %d maior %d gasto %d vezes %d', uvB.nome, tostring(uvB.abriu), tostring(uvB.itens), uvB.quadros, uvB.maior, uvB.gasto, uvB.vezes))
   uvB = {}
-  storeScreen:OnMainDoneButtonClick() -- o Pronto. OnCloseBagButtonClick e da bolsa aberta DENTRO de uma loja: chamado aqui derruba o jogo (25/12)
 end
 """
 LINHA = re.compile(r"bolsa (\w+)-(vazia|cheia)-(antes|depois) abriu (\d+|nil) itens (\d+|nil) quadros (\d+) maior (\d+) gasto (\d+) vezes (\d+)")
@@ -86,8 +87,11 @@ def arquivos(jogo, tipos, n):
     return out
 
 
+INVERTIDA = False  # True = o conserto abre primeiro. Sem isto o 'depois' herda os itens que o 'antes' ja carregou (25/12: 976 ms contra 32, com so 47 ms na ui2Loja)
+
+
 def casos(tipos):
-    return [(f"{t}-{'cheia' if x == 'C' else 'vazia'}-{'depois' if novo else 'antes'}", f"UVXB{i}{x}", novo) for i, t in enumerate(tipos) for x in "VC" for novo in (False, True)]
+    return [(f"{t}-{'cheia' if x == 'C' else 'vazia'}-{'depois' if novo else 'antes'}", f"UVXB{i}{x}", novo) for i, t in enumerate(tipos) for x in "VC" for novo in ((True, False) if INVERTIDA else (False, True))]
 
 
 def fases(tipos):
@@ -95,12 +99,12 @@ def fases(tipos):
     out += [(400, eval_(f'ActionOverride(Player1,GiveItemCreate("UVXB{i}{x}",Myself,1,0,0))')) for i in range(len(tipos)) for x in "VC"]
     out += [(2500, "e:SelectEngine(inventoryScreen)")]
     for nome, res, novo in casos(tipos):
-        out += [(5000, f"uvAbre('{nome}', '{res}', {'true' if novo else 'false'})"), (1500, "uvFecha()")]
+        out += [(5000, f"uvAbre('{nome}', '{res}', {'true' if novo else 'false'})"), (3000, "uvFecha()")]
     return out + [(500, "uvLog('acabou')")]
 
 
 def passos(tipos):
-    return " ".join(f"log:UVREF.pediu.{nome} espera:1 desce:450,300 foto:{nome}" for nome, _, _ in casos(tipos)) + " log:UVREF.acabou"
+    return " ".join(f"log:UVREF.pediu.{nome} espera:1 desce:450,300 foto:{nome} log:UVREF.bolsa.{nome} clique:1024,475" for nome, _, _ in casos(tipos)) + " log:UVREF.acabou"
 
 
 def ler(log):
@@ -140,8 +144,11 @@ def main(argv=None):
     ap.add_argument("--itens", type=int, default=300)
     ap.add_argument("--tipos", type=lambda s: s.split(","), default=list(TIPOS))
     ap.add_argument("--so-comparar", action="store_true")
+    ap.add_argument("--invertida", action="store_true", help="o conserto abre primeiro: separa o ganho dele do cache")
     ap.add_argument("--md", type=Path)
     o = ap.parse_args(argv)
+    global INVERTIDA
+    INVERTIDA = o.invertida
     # duas bolsas por partida: a rodada tem prazo de 400 s
     grupos = {f"b{i // 2}": o.tipos[i:i + 2] for i in range(0, len(o.tipos), 2)}
     if not o.so_comparar:

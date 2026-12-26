@@ -41,6 +41,7 @@ RACAS = (("humano", "humana"), ("elfo", "elfa"), ("anão", "anã"), ("halfling",
 CLASSES = (("Clérigo", "Clériga"), ("Guerreiro", "Guerreira"), ("Mago", "Maga"), ("Ladrão", "Ladra"), ("Monge", "Monja"))
 MANTOS = {2: "manto simples", 3: "manto com capa", 4: "manto com touca"}
 ESPECIAIS = {0x6400: "Drizzt", 0x6401: "Elminster", 0x6404: "Sarevok"}  # corpo unico: a armadura vestida nao aparece
+MONGE_BG1 = 0x6402
 DONOS = dict(zip("CHM CHF CEM CEF CDM CDF ZGM ZGF ZHM ZHF ZMM ZMF".split(), "ABCDEFIJKLST"))  # letra do manto fixo de cada corpo
 # do np_spritess.tph do NostalgiaPack: numero novo -> numero do BG1
 BG1 = {0x6000: 0x5622, 0x6010: 0x5626, 0x6100: 0x5600, 0x6110: 0x5604, 0x6200: 0x5608, 0x6210: 0x5611, 0x6300: 0x5614, 0x6310: 0x5618,
@@ -75,9 +76,9 @@ def aperta(b):
 
 
 def magia(local, cor):
-    """tira a tinta anterior da mesma parte (efeito 337) e poe a nova (efeito 7), para sempre"""
+    """tira a tinta anterior da mesma parte (efeito 337) e poe a nova (efeito 7), para sempre: modo 9, porque o 1 acaba na morte e a cor sumia ao ressuscitar (visto em jogo, 25/12)"""
     def ef(op, p1, p2):
-        return struct.pack("<HBBIIBBIBB8sIIiII", op, 1, 0, p1, p2, 1, 0, 0, 100, 0, b"", 0, 0, 0, 0, 0)
+        return struct.pack("<HBBIIBBIBB8sIIiII", op, 1, 0, p1, p2, 9, 0, 0, 100, 0, b"", 0, 0, 0, 0, 0)
     efeitos = [ef(337, local, 7), ef(7, cor, local)]
     cab = bytearray(0x72)
     cab[:8] = b"SPL V1  "
@@ -108,8 +109,8 @@ def inteiro(n):
     return p
 
 
-def flechas(f):
-    """{arquivo: bytes}: os arcos com a flecha na corda ao mirar (P105, P117), dos quatro conjuntos do jogo e dos das racas"""
+def flechas(f, bams={}):  # noqa: B006
+    """{arquivo: bytes}: os arcos com a flecha na corda ao mirar (P105, P117), dos quatro conjuntos do jogo e dos das racas. bams: o que esta montagem ainda vai por no jogo (WHM24, WEM24, WDM24 so existem depois dela)"""
     import flecha_na_corda as fl
     import gerar_corpos as gc
     alvos = {**{c: (c, 1.0, 1.0) for c in fl.CORPO}, **{r[4]: (r[3], r[5], r[6]) for r in gc.RACAS.values() if f.tem(r[4] + "BWSA", BAM)}}
@@ -121,7 +122,7 @@ def flechas(f):
             novos, conta = fl.conjunto(a, *base[de], sx, sy)
             assert not conta["perdido"], f"{alt}{arma}SA: mao nao achada"
             out[f"{alt}{arma}SA.BAM"] = gc.grava_bam(novos, a[1], a[2])
-    for nome, novos, a, conta in fl.antigos(lambda n: gc.le_quadros(f.pega(n)), lambda n: f.tem(n, BAM)):  # corpos antigos do BG1
+    for nome, novos, a, conta in fl.antigos(lambda n: gc.le_quadros(le(f, bams[n]) if n in bams else f.pega(n)), lambda n: f.tem(n, BAM)):  # corpos antigos do BG1
         assert not conta["perdido"], f"{nome}: mao nao achada"
         out[f"{nome}.BAM"] = gc.grava_bam(novos, a[1], a[2])
     return out
@@ -225,6 +226,9 @@ def modelos(f):
                                     bams[wn + vira + n[1:]] = ("b", rr + n)
                         bams.update({f"{wn}{v}INV": ("d", f"{rr}{nivel + 3 if v > 1 else 1}INV") for v in range(1, 5)})
                         lista.append(dict(id=wi, nome=f"{quem} do BG1, {manto}", raca=r, sexo=s + 1, figura=("d", f"{rr}{nivel + 3}INV"), corpo=("b", f"{rr}{nivel + 3}G1")))
+    if (ini := f.ini(MONGE_BG1)) is not None:  # a unica animacao de personagem que faltava na janela (P98); nao muda com a armadura, como o monge novo
+        rr = valor(ini, "resref")
+        lista.append(dict(id=MONGE_BG1, nome="Monge humano, clássico do BG1", raca=0, sexo=1, figura=("k", f"{rr}1INV"), corpo=("k", rr + "1G1")))
     for num, nome in ESPECIAIS.items():
         rr = valor(f.ini(num), "resref")
         lista.append(dict(tinge=valor(f.ini(num), "false_color") == "1", id=num, nome=f"{nome}, sem armadura à vista", raca=-1, sexo=1, figura=None, corpo=("k", rr + "1G1") if f.tem(rr + "1G1", BAM) else None))
@@ -457,7 +461,7 @@ def montar(jogo):
     (solto / "UVAMARC.BAM").write_bytes(iwd2_ui.gravar_bam([moldura()]))
     for n in INTEIROS:
         shutil.copyfile(inteiro(n), solto / f"{n}.BAM")
-    for n, b in flechas(f).items():
+    for n, b in flechas(f, bams).items():
         (solto / n).write_bytes(b)
     quadros = [rle(p) for fig in bonecos(f, lista, inis, bams) for p in fig]
     with ProcessPoolExecutor(6) as fila:

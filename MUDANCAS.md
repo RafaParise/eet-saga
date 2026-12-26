@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P135: as falas inteiras guardadas palavra por palavra, copiadas em dois discos e cobradas pela conferência
+- Pedidos: todas as classes dos livros, origens de feiticeiro, feitiços do mago selvagem e nenhuma classe original removida
+- P195: todo item do jogo com decisão por programa, e o componente 1270 que conserta os mal feitos; aparência: corpo que a própria montagem instala, cor que não some na morte e o monge clássico do BG1; janela de retrato
 - P166, P168, P169 e P180: a prova lê variável do jogo de verdade (GetGlobal não devolve nada ao Lua), aperta Pronto na tela de capítulo e espera a pessoa entrar na equipe; desfile dos componentes sem prova
 - P122: arma comum aparece inteira na figura das raças grandes (414 desenhos saíam cortados; sobram 20, com até 4 pontos)
 - P196: detector de item preso, invisível ou inexistente, e o componente 1260 que conserta; a montagem da interface tira os 975 em diante antes da aparência

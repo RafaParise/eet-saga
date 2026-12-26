@@ -5,13 +5,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 106 |
-| Provado em cópia | 12 |
+| Provado em cópia | 13 |
 | Em andamento | 37 |
-| Na fila | 16 |
+| Na fila | 18 |
 | Aguarda decisão | 2 |
-| Guardado para a versão 2 | 24 |
+| Guardado para a versão 2 | 29 |
 | Encerrado | 1 |
-| **Total** | **198** |
+| **Total** | **206** |
 
 ## ✅ Concluído (106)
 
@@ -124,7 +124,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P167 | Teste de estresse: milhares de poções e itens ao mesmo tempo | Na versão final: prova com milhares de itens e poções usados, guardados e largados; ficha, peso, pilhas e save certos no fim; saída 0 |
 | P170 | Icewind Dale: o gatilho do caminho certo para pegar a espada longa de paladino não dispara | Na versão final: o caminho percorrido em jogo dispara e a espada é pega, com foto; causa do defeito em docs |
 
-## 🧪 Provado em cópia (12)
+## 🧪 Provado em cópia (13)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -140,6 +140,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P154 | Revisar TODOS os feitiços: descrição errada, ou feitiço que não faz o que a descrição diz | Na versão final: 100% dos feitiços que se aprendem ou se ganham, numa tabela com o que o texto diz (nível, alcance, duração, área, salvamento, dano, bônus) contra o que o arquivo faz, por programa em 0 fora dos motivos escritos; os que só se vê em jogo lançados com prova; corrige-se o lado errado conforme o jogo original |
 | P172 | Pergaminho de Encontrar Familiar (Encontrar Demônio Serviçal, scrl6d) à venda em todos os lugares | Na versão final: toda loja que vende e já tem pergaminho, mais a do Black Pits 1 e a do 2, tem o scrl6d no estoque; programa conta 0 sem, em todos os jogos; compra feita numa loja de cada jogo e a magia aprendida; entra na versão final por fala dele de 25/12 (não na versão 2) |
 | P173 | Começo do Black Pits com todos os tipos de arma de arremesso no chão (ou armas conforme as perícias da equipe criada), para dar para vencer sem levar dano | Na versão final: Black Pits 1 e 2: no primeiro lugar em que a equipe anda, monte com adaga, machado, martelo, lança e dardo de arremesso, funda com balas e o resto do arsenal do P7; foto do monte aberto nos dois; conferir_arsenal.py em 0 nos dois; toda perícia que a criação oferece com pelo menos uma arma no monte |
+| P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
 
 ## 🔨 Em andamento (37)
 
@@ -183,7 +184,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P196 | Item que, posto no inventário, não pode mais ser removido por estar mal feito | Na versão final: programa em 0 para item alcançável que não se largue, mova ou tire sem ser maldito de propósito (os malditos de verdade listados com o motivo); prova em jogo de vestir, tirar e largar um exemplar de cada caso consertado |
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
 
-## 📋 Na fila (16)
+## 📋 Na fila (18)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -201,8 +202,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P169 | Gatilhos de chefes e da saga conhecidos por falhar | Na versão final: lista de todo gatilho de chefe e de fim de capítulo dos jogos da saga, tirada dos arquivos, com os defeitos conhecidos e cada um disparado em jogo ou com motivo; saída 0 |
 | P179 | Revisar todos os feitiços e contrafeitiços, uns contra os outros: cada remoção (Dissipar, Brecha, Remover Magia, Ruptura e as demais) contra cada proteção | Na versão final: programa que lança em jogo cada contrafeitiço contra cada proteção e cada estado que ele devia tirar ou não tirar, e compara com a regra (texto do jogo, arquivo original e livro); docs com a tabela inteira, cada casa certa ou com o motivo; saída 0 |
 | P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feiticos em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
-| P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
+| P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
+| P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
+| P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
 
 ## 💬 Aguarda decisão (2)
 
@@ -211,7 +214,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P42 | A mesma versão no celular | EET abre no A12 |
 
-## 💡 Guardado para a versão 2 (24)
+## 💡 Guardado para a versão 2 (29)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -239,6 +242,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P192 | Luz e escuridão valendo para as raças: drow e outras enxergam mais longe à noite e no escuro, quem não tem infravisão sofre penalidade no escuro, e as raças sensíveis ao sol sofrem no sol | Docs com a regra do livro para cada raça e o que o motor permite; em jogo, alcance de visão e acerto medidos de dia, de noite, na masmorra e no sol, com drow, duergar, humano, elfo e as demais; inimigos seguem a mesma regra ou há o motivo escrito; saída 0 |
 | P193 | Traços da raça à vista no modelo: asas do elfo avariel, chifres do tiefling, olhos brilhantes de magia do aasimar, e o mesmo para todas as raças e sub-raças | Lista de 100% das raças e sub-raças com os traços do livro e o desenho de cada um, ou o motivo; em jogo, foto de cada uma, homem e mulher, no mapa e no inventário, com e sem elmo e armadura, em todos os movimentos |
 | P194 | Traços da classe à vista no modelo: aura de magia do dançarino das sombras; discípulo de dragão que ganha mais escamas conforme a defesa melhora e asas no nível máximo, até virar meio-dragão; e o mesmo revisto para todas as classes e kits | Lista de 100% das classes e kits: o que aparece no corpo, em que nível e a fonte, ou o motivo de nada aparecer; em jogo, foto do discípulo em cada etapa das escamas e com as asas, e da aura do dançarino; volta igual ao gravar e carregar; nenhuma regra original mudada |
+| P200 | Discípulo de dragão pelas regras da última edição: ao completar a metamorfose ganha as vantagens de meio-dragão (voo, dano e sopro conforme a espécie do dragão, imunidades), para não ser sempre pior que o feiticeiro | Na versão final: tabela por nível com livro e página; espécie do dragão escolhida e sopro, resistência e garras do elemento dela; o que o livro dá pelo voo traduzido em efeito do motor, com o motivo escrito; em jogo, níveis 1 a 20 medidos ao lado do feiticeiro, gravar e carregar sem dobrar, saída 0. O desenho de escamas e asas é o P194 |
+| P201 | Monge equilibrado seguindo os livros à risca | Na versão final: tabela por nível do monge e dos kits com livro e página, o que o jogo tem e o que falta; diferenças que cabem no motor aplicadas e medidas em jogo, saída 0; nenhum número nosso sem fonte |
+| P202 | Ladrões equilibrados seguindo os livros à risca | Na versão final: tabela por nível do ladrão e de todos os kits com livro e página, o que o jogo tem e o que falta; diferenças que cabem no motor aplicadas e medidas em jogo, saída 0; nenhum número nosso sem fonte |
+| P203 | Mais classes e kits para escolher: todas as que existem nos últimos livros de D&D, como as do Baldur's Gate 3, em todas as classes, sem deixar nenhuma de fora; nada que não exista em livro ou nos jogos originais | Docs com 100% das classes e subclasses dos livros da última edição e do Baldur's Gate 3: livro e página, a classe do jogo em que entra e a decisão (entra, já existe com outro nome, ou não cabe no motor e por quê); na versão final, programa em 0 para a que entra e falta na criação; cada uma criada, subida ao nível máximo, gravada e carregada em jogo, saída 0; nenhuma sem fonte |
+| P204 | Mais tipos de feiticeiro, como o do caos (magia selvagem) que ele viu num mod: só entram os que existem em livro ou nos jogos originais | Docs com todas as origens de feiticeiro dos livros, com página; as que cabem no motor escolhíveis na criação; a de magia selvagem com a tabela de surto do livro, medida em jogo; nada copiado do mod que não esteja no livro; saída 0 |
 
 ## ➖ Encerrado (1)
 

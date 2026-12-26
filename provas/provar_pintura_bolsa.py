@@ -19,6 +19,8 @@ import prova_rapida as p  # noqa: E402
 import provar_equipe as q  # noqa: E402
 from provar_reforma import eval_  # noqa: E402
 
+ESCALA = 720 / 768
+MUDOU = 12  # níveis de cor; com 24, tinta escura em parte escura (o engate do estojo) passava por não pintada
 CORES = (149, 47, 122)  # verde, vermelho e azul da pintura do item: longe das cores de fábrica
 SAVE = "000000001-(Abdel)-Gravação-Rápida"  # a primeira gravação da partida; a segunda ganha "-2" (25/12: pedir a "-2" não carregava nada e não dava erro)
 ONDE = "if e:GetActiveEngine() ~= inventoryScreen then uvLog('%s fora do inventario') return end local t = {} for k, v in pairs(characters[id].equipment) do if v.item and v.item.res and v.item.res ~= '' then t[#t + 1] = k .. '=' .. v.item.res end end uvLog('tem %s ' .. table.concat(t, ' '))"
@@ -93,12 +95,14 @@ def vagas(copia):
     t = (copia / "override/ui.menu").read_text(encoding="utf-8")
     t = t[t.index("name 'INVENTORY'"):]
     achou = re.findall(r'slot\s*\{[^{}]*?area\s+(\d+) (\d+) \d+ \d+[^{}]*?slotinfo\s+"characters\[id\]\.equipment\.(\w+)"', t)
-    return {v: (int(x) + 128, int(y)) for x, y, v in reversed(achou)}  # 1280 de largura, janela de 1024 no centro e em cima
+    # a janela é de 1024x768 e a tela tem 720 de altura: tudo encolhe para 93,75%, com o meio em 640 (25/12: sem a escala, o recorte pegava meio saco)
+    return {v: (640 + (int(x) - 512) * ESCALA, int(y) * ESCALA) for x, y, v in reversed(achou)}
 
 
 def recorte(foto, onde):
     x, y = onde
-    return np.asarray(Image.open(foto).convert("RGB").crop((x, y, x + g.pi.LADO, y + g.pi.LADO)), int)
+    lado = g.pi.LADO * ESCALA
+    return np.asarray(Image.open(foto).convert("RGB").resize((g.pi.LADO, g.pi.LADO), Image.BILINEAR, box=(x, y, x + lado, y + lado)), int)
 
 
 def mascaras(d):
@@ -140,7 +144,7 @@ def julga(b, copia, destino, linhas):
             if any(tem[n].get(vaga) != item for n in r):
                 sem.append(f"{nome}: mudou de lugar")
                 continue
-            mexeu = {n: np.abs(x - r["fabrica"]).max(2) > 24 for n, x in r.items()}
+            mexeu = {n: np.abs(x - r["fabrica"]).max(2) > MUDOU for n, x in r.items()}
             for i in range(rodadas(b)):
                 m = mexeu[f"parte{i}"]
                 if i >= len(ps):
@@ -154,7 +158,7 @@ def julga(b, copia, destino, linhas):
                     ruim.append(f"{nome}: pintar {g.NOMES[ps[i]]} mudou {fora} pontos de outra parte")
             if mexeu["limpa"].sum() > 6:
                 ruim.append(f"{nome}: a cor original não voltou")
-            if (n := int((np.abs(r["carregada"] - r["tudo"]).max(2) > 24).sum())) > 6:
+            if (n := int((np.abs(r["carregada"] - r["tudo"]).max(2) > MUDOU).sum())) > 6:
                 ruim.append(f"{nome}: depois de carregar, {n} pontos diferentes")
     if len(tiras) != len(b.nomes):
         sem.append(f"{len(tiras)} de {len(b.nomes)} desenhos fotografados")

@@ -96,3 +96,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1230 | O pergaminho de Encontrar Familiar à venda em toda loja que tem pergaminhos |
 | 1240 | Black Pits 1 e 2: o monte de equipamento do começo, com arma para toda perícia |
 | 1260 | Nada mais fica preso, invisível ou inexistente na mochila |
+| 1270 | Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa |

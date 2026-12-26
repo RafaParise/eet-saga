@@ -8,7 +8,7 @@ menu
 	"
 			Infinity_PlaySound('GAM_03')
 			portraitTable = {}
-			selPortrait = 1
+			selPortrait = 0
 			local primeiro = createCharScreen:GetCurrentPortrait():upper()
 			local sexo, atual = gender == 1 and 'M#' or 'F#', primeiro
 			if CurrentlyInGame() then
@@ -25,6 +25,8 @@ menu
 				createCharScreen:IncCurrentPortrait()
 				p = createCharScreen:GetCurrentPortrait():upper()
 			until p == primeiro
+			ui2SemRosto = selPortrait == 0 and CurrentlyInGame()
+			if selPortrait == 0 then selPortrait = 1 end
 			scrollPortrait = selPortrait - 1
 		"
 	onClose
@@ -48,7 +50,7 @@ menu
 	label
 	{
 		area 223 28 578 37
-		text "LEVEL_UP_TITLE"
+		text "CUSTOMIZE_TITLE"
 		text style "title"
 		text align center center
 		enabled "ui2SemPagina()"
@@ -84,6 +86,7 @@ menu
 		sequence 0
 		action
 		"
+			ui2SemRosto = false
 			selPortrait = selPortrait - 1
 			if selPortrait < 1 then
 				selPortrait = #portraitTable
@@ -98,6 +101,7 @@ menu
 		sequence 1
 		action
 		"
+			ui2SemRosto = false
 			selPortrait = selPortrait + 1
 			if selPortrait > #portraitTable then
 				selPortrait = 1
@@ -125,6 +129,10 @@ menu
 		hidehighlight
 		table "portraitTable"
 		var selPortrait
+		action
+		"
+			ui2SemRosto = false
+		"
 		scrollbar 'UI2ROLA'
 		scrollbar func "portraitScroll"
 	}
@@ -133,6 +141,7 @@ menu
 		on 'left'
 		action
 		"
+			ui2SemRosto = false
 			selPortrait = selPortrait - 1
 			if selPortrait < 1 then
 				selPortrait = #portraitTable
@@ -145,6 +154,7 @@ menu
 		on 'right'
 		action
 		"
+			ui2SemRosto = false
 			selPortrait = selPortrait + 1
 			if selPortrait > #portraitTable then
 				selPortrait = 1
@@ -189,9 +199,14 @@ menu
 		on return
 		action
 		"
-			setCurrentPortrait(selPortrait)
-			Infinity_PopMenu()
-			createCharScreen:OnDoneButtonClick()
+			if ui2SemRosto then
+				Infinity_PopMenu()
+				createCharScreen:OnCancelButtonClick()
+			else
+				setCurrentPortrait(selPortrait)
+				Infinity_PopMenu()
+				createCharScreen:OnDoneButtonClick()
+			end
 		"
 	}
 	button
@@ -227,9 +242,14 @@ menu
 		text point 10
 		action
 		"
-			setCurrentPortrait(selPortrait)
-			Infinity_PopMenu()
-			createCharScreen:OnDoneButtonClick()
+			if ui2SemRosto then
+				Infinity_PopMenu()
+				createCharScreen:OnCancelButtonClick()
+			else
+				setCurrentPortrait(selPortrait)
+				Infinity_PopMenu()
+				createCharScreen:OnDoneButtonClick()
+			end
 		"
 	}
 }

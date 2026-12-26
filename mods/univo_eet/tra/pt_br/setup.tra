@@ -622,3 +622,28 @@ Peso: 0~
 @951 = ~Black Pits 1 e 2: o monte de equipamento do começo, com arma para toda perícia~
 @952 = ~Itens gigantes com tamanho de gigante no boneco e no inventário~
 @953 = ~Nada mais fica preso, invisível ou inexistente na mochila~
+@954 = ~Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa~
+@955 = ~Esta seta delgada está coberta por um veneno especial, desenvolvido por alquimistas kuo-toa. Um alvo atingido por esta seta precisa ter sucesso numa jogada de Salvamento contra Feitiço senão ficará atordoado por 4 rodadas.
+
+ESTATÍSTICAS:
+
+Habilidade de Combate:
+- O alvo precisa Salvar contra Feitiço senão ficará atordoado por 4 rodadas
+- Conta como munição +2 contra quem só armas mágicas ferem
+
+Dano: 2d6 (projétil)
+Lançador: Besta
+
+Peso: 0~
+@956 = ~Esta seta delgada está coberta por um veneno especial, desenvolvido por alquimistas kuo-toa. Um alvo atingido por esta seta precisa ter sucesso numa jogada de Salvamento contra Morte senão ficará preso numa teia por 2 rodadas.
+
+ESTATÍSTICAS:
+
+Habilidade de Combate:
+- O alvo precisa Salvar contra Morte senão ficará preso numa teia por 2 rodadas
+- Conta como munição +3 contra quem só armas mágicas ferem
+
+Dano: 2d6 (projétil)
+Lançador: Besta
+
+Peso: 0~

@@ -86,26 +86,28 @@ function uvPreso(vaga)  -- true = ainda nao: a fase volta para a vez dela
   uvPresas = 0
   return false
 end
-function uvDentro(nome, retratos)  -- a tabela do motor tem so quem esta na equipe; o nome interno ela nao da, o retrato sim
-  for _, c in pairs(characters or {}) do
-    local r = string.lower(string.sub(tostring(c.portrait), 1, 8))
-    for _, x in ipairs(retratos) do if x == r then return true end end
+-- quem esta na equipe AGORA, pelo nome na dica do retrato. A tabela `characters` atrasa: em 25/12 (IWD2) ela negou 14 pessoas que ja tinham entrado
+function uvNaVaga(i) return (string.gsub(string.match(Infinity_GetPortraitTooltip(i) or '', '^[^\n]*') or '', '%^0x%x%x%x%x%x%x%x%x', ''):gsub('%^%-', '')) end
+function uvDentro(nome, nomes)
+  for i = 0, Infinity_GetNumCharacters() - 1 do
+    local r = uvNaVaga(i)
+    for _, x in ipairs(nomes) do if x == r then return true end end
   end
   return false
 end
 uvEsperas = 0
 function uvEspera(quem)  -- a ordem de entrar so conta quando a pessoa entrou ou a janela abriu: quem ainda estava se despedindo obedece segundos depois. Quem nao obedece perde a ordem
   local falta = {}
-  for nome, retratos in pairs(quem) do if not uvDentro(nome, retratos) then falta[#falta + 1] = nome end end
+  for nome, nomes in pairs(quem) do if not uvDentro(nome, nomes) then falta[#falta + 1] = nome end end
   if #falta > game:GetCharacterOverflowCount() then
     uvEsperas = uvEsperas + 1
     if uvEsperas <= (Infinity_IsMenuOnStack('WORLD_PICKPARTY') and 5 or 40) then uvN, uvQ = uvN - 1, Infinity_GetClockTicks() + 300 return end
-    if game:GetCharacterOverflowCount() == 0 then for _, nome in ipairs(falta) do uvLog('nao atendeu ' .. nome) uvA('ActionOverride("' .. nome .. '",ClearActions(Myself))') end end
+    if game:GetCharacterOverflowCount() == 0 then for _, nome in ipairs(falta) do uvLog('nao atendeu ' .. nome .. ' (equipe: ' .. uvNaVaga(1) .. ', ' .. uvNaVaga(2) .. ', ' .. uvNaVaga(3) .. ', ' .. uvNaVaga(4) .. ', ' .. uvNaVaga(5) .. ')') uvA('ActionOverride("' .. nome .. '",ClearActions(Myself))') end end
   end
   uvEsperas = 0
 end
-function uvOrdem(quer, nome, retratos, f)
-  if uvDentro(nome, retratos) == quer then uvLog('dispensada ' .. (quer and 'entra ' or 'sai ') .. nome) else f() end
+function uvOrdem(quer, nome, nomes, f)
+  if uvDentro(nome, nomes) == quer then uvLog('dispensada ' .. (quer and 'entra ' or 'sai ') .. nome) else f() end
 end
 """
 
@@ -163,19 +165,19 @@ def lugares(l, area, quantos):
     return pl.escolher(busca, a, quantos, perto)[0]
 
 
-def retratos_de(cre):
-    """os dois retratos da ficha, como o motor os mostra (8 letras)"""
-    return sorted({res(cre[a:a + 8]).lower() for a in (0x34, 0x3C)} - {"", "none"})
+def nomes_de(cre, tlk):
+    """os dois nomes da ficha (inteiro e curto), como a dica do retrato os mostra"""
+    return sorted({tlk[n].strip() for n in struct.unpack_from("<II", cre, 8) if 0 <= n < len(tlk) and tlk[n].strip()})
 
 
-def fases(area, postos, gente, blocos, no_save, pedra, retratos, calma=1):
+def fases(area, postos, gente, blocos, no_save, pedra, nomes, calma=1):
     """calma: quantas vezes mais devagar entre chegar e tirar (1 = no limite do motor; 3 = ritmo de gente). gente = {nome: ficha a criar}; no_save = nomes que o save ja traz; pedra = os que nascem petrificados"""
     um = lambda q, a: E(f'ActionOverride("{q}",{a})')  # noqa: E731
     salva = E("SaveGame(1)")
     x0, y0 = postos[0]
     onde = {q: postos[1 + i] for i, q in enumerate(gente)}
     chama = lambda q: E(f'MoveGlobal("{area}","{q}",[{onde[q][0]}.{onde[q][1]}])')  # noqa: E731
-    lista = lambda q: "{" + ",".join(f"'{x}'" for x in retratos[q]) + "}"  # noqa: E731
+    lista = lambda q: "{" + ",".join(f"[[{x}]]" for x in nomes[q]) + "}"  # noqa: E731
     so_se = lambda q, quer, x: f"uvOrdem({quer}, '{q}', {lista(q)}, function() {x} end)"  # noqa: E731
     calmo = lambda vaga, x: f"if uvPreso({vaga}) then return end " + x  # noqa: E731
     out = [(12000, f"uvA('SetGlobal(\"UVP166\",\"GLOBAL\",1)') uvC:MoveToArea('{area}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x0}.{y0}]))"))]
@@ -345,7 +347,7 @@ def main(argv=None):
     if not a.so_comparar:
         casos = {}
         for j in a.jogos:
-            casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), {q: fichas[q] for q in grupos[j]}, planos[j][:a.ate], no_save, pedra, {q: retratos_de(l.ler(fichas[q], "cre")) for q in grupos[j]}, a.calma)
+            casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), {q: fichas[q] for q in grupos[j]}, planos[j][:a.ate], no_save, pedra, {q: nomes_de(l.ler(fichas[q], "cre"), l.tlk) for q in grupos[j]}, a.calma)
         r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=a.base, ganchos=GANCHOS, juntos=a.juntos, extra=AJUDA, prazo=700)
         for j, z in r.items():
             print(*(f"{j}: {x}" for x in z if x.startswith("ERRO")), sep="\n", end="\n" if any(x.startswith("ERRO") for x in z) else "")

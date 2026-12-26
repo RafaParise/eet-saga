@@ -1,0 +1,32 @@
+[
+ {
+  "classe": "SEM TEXTO",
+  "item": "book09",
+  "motivo": "o livro do Lium, da missão do BG1: também sem texto no BG1:EE e no BG2:EE comprados"
+ },
+ {
+  "classe": "SEM PERICIA",
+  "item": "fireseed",
+  "motivo": "semente criada pela magia Sementes de Fogo: sem perícia nos três jogos comprados"
+ },
+ {
+  "classe": "SEM PERICIA",
+  "item": "godbow",
+  "motivo": "arma de teste dos programadores: só o console do Dragonspear a entrega (bddebug)"
+ },
+ {
+  "classe": "REPETIDO",
+  "item": "godbow",
+  "motivo": "arma de teste dos programadores: só o console do Dragonspear a entrega (bddebug)"
+ },
+ {
+  "classe": "REPETIDO",
+  "item": "cattibow",
+  "motivo": "o arco da Cattie-Brie, do grupo do Drizzt: igual ao BG2:EE comprado"
+ },
+ {
+  "classe": "REPETIDO",
+  "item": "staf04",
+  "motivo": "cajado de um baú só (AR1901), sem o bônus de força: igual ao BG1:EE e ao BG2:EE comprados"
+ }
+]

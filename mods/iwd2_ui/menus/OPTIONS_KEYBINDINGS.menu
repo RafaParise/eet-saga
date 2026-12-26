@@ -34,6 +34,7 @@ menu
 		var keyCategory
 		action
 		"
+			if keybindings[keyCategory] == nil then keyCategory = 1 end
 			keyString = ''
 			Infinity_StopKeybind()
 			key = 0

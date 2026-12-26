@@ -31,9 +31,11 @@ CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo", *SAREVOK]
 MORTO, INATIVA = 0x800 | 0x400 | 0x200 | 0x100 | 0x80 | 0x40, 0x100
 # o heroi do save tem 12 de vida: em 25/12 o bando do Vaarglan o matou antes de a cena ser gravada
 IMORTAL = [(700, E('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0))')), (700, E('ActionOverride(Player1,XEquipItem("MINHP1",Myself,SLOT_RING_LEFT,EQUIP))'))]
-# o Vaarglan so ataca se a conversa for pela ultima resposta
+# o Vaarglan so ataca se a conversa for pela ultima resposta; nos outros casos a resposta roda (sempre a ultima prendeu a partida na conversa da Imoen, 25/12)
 ULTIMA = r"""
+uvRoda = uvFala
 function uvFala()
+  if not uvSempreUltima then return uvRoda() end
   local t = Infinity_GetClockTicks()
   if t - uvDito < 700 then return '' end
   uvDito = t
@@ -127,7 +129,7 @@ def fases(caso, l):
     elif caso == "purvis":
         out = vai("ID9106", 440, 640) + [(300, g(BODY_COUNT=4))] + vai("ID9107", 640, 470, 9000) + [(30000, "uvLog('cena')"), (4000, salva(1))] + um + vai("ID9106", 440, 640) + [(5000, "")]
     elif caso == "vaarglan":
-        out = [(300, g(HOSTTOWER_ENCOUNTER=1))] + vai("ID9100", 2350, 1330, 8000)[:1] + IMORTAL + vai("ID9100", 2350, 1330)[1:] + [(45000, "uvLog('cena')"), (3000, salva(1))] + um + [(15000, "")]
+        out = [(300, "uvSempreUltima = true " + g(HOSTTOWER_ENCOUNTER=1))] + vai("ID9100", 2350, 1330, 8000)[:1] + IMORTAL + vai("ID9100", 2350, 1330)[1:] + [(15000, "uvLog('cena')"), (3000, salva(1))] + um + [(15000, "")]
     elif caso == "malavon":
         out = vai("ID8010", 1500, 700) + [(6000, g(Golem_Commands=2, SPRITE_IS_DEADMUMBER_HULK=4, SPRITE_IS_DEADMSIMULACRUM=1) + " " + E('SetGlobal("MAP_GROUP_HOSTILE1","ID8010",1)')),
                                           (3000, salva(1))] + um + [(500, E('Kill("Malavon")')), (500, E('Kill("Malavon")')), (7000, E('Kill("Malavon")'))]
@@ -140,7 +142,8 @@ def fases(caso, l):
 
 
 def passos(caso):
-    return "log:UVREF.um " * 5 + "saves:s1,1 foto:um " + "log:UVREF.dois " * 5 + "saves:s2,1 foto:dois log:UVREF.fim"
+    # a cena para o relogio das fases: quem tem cena antes do 1o save ganha prazo proprio para ela (Vaarglan, 25/12: a luta estava certa na foto e o prazo acabou)
+    return "log:UVREF.cena " * (4 if caso in ("vaarglan", "purvis") else 0) + "log:UVREF.um " * 5 + "saves:s1,1 foto:um " + "log:UVREF.dois " * 5 + "saves:s2,1 foto:dois log:UVREF.fim"
 
 
 def ler(save, area):

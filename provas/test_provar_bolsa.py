@@ -45,6 +45,12 @@ def test_escolhe_repetindo_quando_falta():
 
 
 def test_fecha_pelo_pronto_e_rola_dentro_da_lista():
-    assert "OnMainDoneButtonClick()" in b.EXTRA and "storeScreen:OnCloseBagButtonClick()" not in b.EXTRA
+    assert "ButtonClick()" not in b.EXTRA and b.passos(["geral"]).count("clique:1024,475") == 4  # fechar pelo relogio derruba o jogo
     x, y = map(int, b.re.search(r"desce:(\d+),(\d+)", b.passos(["geral"])).groups())
     assert 320 < x < 580 and 135 < y < 450  # a lista do compartimento, medida na foto de 1280x720
+
+
+def test_invertida_abre_primeiro_com_o_conserto(monkeypatch):
+    assert [n for n, *_ in b.casos(["geral"])] == ["geral-vazia-antes", "geral-vazia-depois", "geral-cheia-antes", "geral-cheia-depois"]
+    monkeypatch.setattr(b, "INVERTIDA", True)
+    assert [n for n, *_ in b.casos(["geral"])] == ["geral-vazia-depois", "geral-vazia-antes", "geral-cheia-depois", "geral-cheia-antes"]

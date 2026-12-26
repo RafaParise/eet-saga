@@ -99,19 +99,21 @@ def test_a_proxima_ordem_espera_a_pessoa_entrar_e_quem_nao_obedece_perde_a_ordem
     if not luajit:
         pytest.skip("sem luajit")
     (tmp_path / "t.lua").write_text("""
-characters, sobra, janela, log, mandou, uvN, uvQ, uvDito = {}, 0, false, {}, {}, 10, 0, 0
+equipe, sobra, janela, log, mandou, uvN, uvQ, uvDito = {}, 0, false, {}, {}, 10, 0, 0
 game = {GetCharacterOverflowCount = function() return sobra end}
 function Infinity_GetClockTicks() return 1000 end
 function Infinity_IsMenuOnStack() return janela end
 function uvLog(t) log[#log + 1] = t end
 function uvA(t) mandou[#mandou + 1] = t end
+function Infinity_GetNumCharacters() return 1 + #equipe end
+function Infinity_GetPortraitTooltip(i) return i == 0 and 'Abdel\\n12/12' or equipe[i] end
 """ + pe.AJUDA + """
-local quem = {anomen = {'nanomen'}}
+local quem = {anomen = {'Anomen'}}
 uvEspera(quem) assert(uvN == 9)                                             -- nem entrou nem ha janela: a fase volta
-characters = {{portrait = 'NANOMEN'}} uvN = 10 uvEspera(quem) assert(uvN == 10 and #log == 0)
-characters, sobra, janela = {}, 1, true uvEspera(quem) assert(uvN == 10)     -- a janela abriu por causa dele: segue
+equipe = {'^0xffd0aeb7Anomen^-\\n8/8'} uvN = 10 uvEspera(quem) assert(uvN == 10 and #log == 0)
+equipe, sobra, janela = {}, 1, true uvEspera(quem) assert(uvN == 10)     -- a janela abriu por causa dele: segue
 sobra, janela = 0, false for _ = 1, 40 do uvN = 10 uvEspera(quem) assert(uvN == 9) end
-uvN = 10 uvEspera(quem) assert(uvN == 10 and log[1] == 'nao atendeu anomen' and mandou[1]:find('ClearActions'))
+uvN = 10 uvEspera(quem) assert(uvN == 10 and log[1]:find('^nao atendeu anomen %(equipe: ') and mandou[1]:find('ClearActions'))
 """)
     subprocess.run([luajit, tmp_path / "t.lua"], check=True)
-    assert pe.ler_puladas(["bloco0", "nao atendeu Anomen"]) == {1: {"anomen"}}
+    assert pe.ler_puladas(["bloco0", "nao atendeu Anomen (equipe: Aerie, , , , )"]) == {1: {"anomen"}}

@@ -57,7 +57,7 @@ def test_pintar_na_hora_cobra_so_o_marcado_e_na_tela_do_jogo():
     assert s[0] == "true\ttrue\ttrue\tfalse"
     assert s[1] == "Ana: 2 partes, 40 de ouro. A equipe tem 100."
     assert s[2:4] == ["0\t100", "mundo"]
-    assert s[4] == 'ActionOverride(Player1,TakePartyGold(40)) ActionOverride(Player1,ApplySpellRES("UVKHFA",Myself)) ActionOverride(Player1,ApplySpellRES("UVKP07",Myself))'
+    assert s[4] == 'ActionOverride(PartySlot1,TakePartyGold(40)) ActionOverride(PartySlot1,ApplySpellRES("UVKHFA",Myself)) ActionOverride(PartySlot1,ApplySpellRES("UVKP07",Myself))'
     assert s[5] == "nil\t0\t250\tnil\tnil"
 
 
@@ -68,7 +68,7 @@ def test_levar_a_tinta_da_o_frasco_certo_e_desconta_o_que_esta_na_fila():
     assert s[0] == "Beto\ttrue"
     assert s[1] == "Tinta na mochila de Beto. 20 de ouro por parte. A equipe tem 40."
     assert s[2:4] == ["false\tSair", "false\tBeto: 3 partes, 60 de ouro. Faltam 20."]
-    assert re.findall(r'"(\w+#?\w+)"', s[4]) == ["JL#PF100", "UVTS05", "UVTPB4"] and s[4].count("Player2") == 4 and "TakePartyGold(60)" in s[4]
+    assert re.findall(r'"(\w+#?\w+)"', s[4]) == ["JL#PF100", "UVTS05", "UVTPB4"] and s[4].count("PartySlot2") == 4 and "TakePartyGold(60)" in s[4]
 
 
 def test_usar_a_tinta_so_muda_a_parte_dela_e_cancelar_nao_gasta():
@@ -79,14 +79,14 @@ def test_usar_a_tinta_so_muda_a_parte_dela_e_cancelar_nao_gasta():
     assert s[0] == "true"
     assert s[1] == "Esta tinta muda: Couro. Cancelar guarda a tinta.\ttrue\ttrue"
     assert s[3] == "0\tnil"
-    assert s[4] == 'mundo\tActionOverride(Player1,DestroyItem("JL#PC040")) ActionOverride(Player1,ApplySpellRES("UVKL28",Myself))'
+    assert s[4] == 'mundo\tActionOverride(PartySlot1,DestroyItem("JL#PC040")) ActionOverride(PartySlot1,ApplySpellRES("UVKL28",Myself))'
     assert s[5:] == ["false", "false"]
 
 
 def test_inventario_sabe_a_raca_e_so_entrega_o_que_mudou():
     s = lua("""tela = 'inv' Infinity_PushMenu('CHARACTER_COLOR') print(uvModo, uvTodas, #uvVistos, uvEsc.N == cor(200))
       uvAparParte(4) uvAparPinta(cor(1)) print(uvAparPronto()) tela = 'mundo' uvAparTick() print(table.concat(feito, ' '))""")
-    assert s == ["nil\tfalse\t1\ttrue", "", 'ActionOverride(Player1,ApplySpellRES("UVKN01",Myself))']
+    assert s == ["nil\tfalse\t1\ttrue", "", 'ActionOverride(PartySlot1,ApplySpellRES("UVKN01",Myself))']
 
 
 def test_lua_e_gerador_dao_o_mesmo_nome_a_cada_tinta():

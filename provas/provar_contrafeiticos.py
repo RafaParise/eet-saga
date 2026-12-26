@@ -10,6 +10,8 @@ A regra do motor (lida no executavel em 25/12):
   220, 221  tiram todos os da escola ou do tipo com nivel ate o parametro 1, menos os de duracao permanente (modo 9)
   229, 230  escolhem o de MAIOR nivel (nivel 0 nunca) ate o parametro 1 e tiram tudo o que veio da mesma magia
   337       tira todos daquele numero de efeito
+  200, 201, 259   seguram o contrafeitico do nivel que citam e perdem esse tanto de niveis (Desvio 12 vira 7 com um Fender, nivel 5); em 0 a magia inteira cai. Nivel 10 (Golpe de Feitico) passa
+  226       segura um e cai (Escudo de Feitico). 204 (Imunidade: Abjuracao) NAO segura contrafeitico: o Golpe de Feitico a tirou (visto em jogo)
 Uso: python3 provar_contrafeiticos.py COPIA DESTINO --casos censo
      python3 provar_contrafeiticos.py COPIA DESTINO --casos niveis      (o Remover Magia de seis niveis contra magia de nivel 20)
      python3 provar_contrafeiticos.py COPIA DESTINO [--casos nada,SPWI513] [--so-comparar] [--listar]
@@ -39,6 +41,10 @@ SEM_TIPO = {6, 8}  # invocacao e sequenciador
 # quem tem um destes vai sozinho no bicho: ou muda o que entra depois, ou tira a pessoa de acao
 SOZINHO = {100, 101, 102, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 212, 223, 226, 227, 228, 259, 292, 318, 321, 324, 326, 5, 24, 39, 45, 74, 76, 109, 128, 135, 154, 157, 158, 175, 185, 241, 20, 166, 53, 335,
            17, 18, 12, 25, 78, 216, *TIRA}
+GASTA = {200, 201, 259}
+AZAR = 7  # o Dissipar falha 1 vez em 100 mesmo com 39 niveis de vantagem: ate 7 de 260 criaturas e acaso (3 desvios)
+# uma protecao por cima de outra: a de dentro cai?
+DENTRO, CAMADAS = ["SPWI408", "SPWI406"], ["SPWI590", "SPWI519", "SPWI522", "SPWI701", "SPWI318", "SPWI618", "SPWI902", "SPWI406", "SPWI602", "SPWI630", "SPPR701", "SPWI606"]
 POR_JOGO, NO_GRUPO, VIDA = 160, 6, 5000
 QUEM, NIVEL = "uvquem", 40  # quem lanca os contrafeiticos
 NIVEIS, DELE, VEZES, ALVO = (15, 16, 18, 20, 24, 30), 20, 26, "SPWI102"  # caso `niveis`: quem dissipa, quem lancou, criaturas por nivel, o que se dissipa
@@ -144,7 +150,19 @@ def barra(e, tira, contra):
     op, _, p1, p2, *_ = e
     _, escola, tipo = contra
     alvo_op, _, _, pw = tira
-    return op == 101 and p2 == alvo_op or op == 102 and p1 == pw or op == 204 and p2 == escola or op in (205, 226) and p2 == tipo or op == 223 and p2 == escola
+    return op == 101 and p2 == alvo_op or op == 102 and p1 == pw or op in GASTA and p2 == pw or op in (205, 226) and p2 == tipo or op == 223 and p2 == escola
+
+
+def gastar(efs, tira, contra):
+    """a ficha depois de uma protecao segurar o contrafeitico: o que ela perdeu"""
+    pw = max((z[3] for z in tira), default=0)
+    out = list(efs)
+    for op, quanto in ((200, pw), (201, pw), (259, pw), (226, 1), (223, 1)):
+        fontes = {e[10] for e in efs if e[0] == op and e[3] == (pw if op in GASTA else contra[2] if op == 226 else contra[1])}
+        for f in fontes:
+            sobra_ = max(e[2] for e in efs if e[0] == op and e[10] == f) - quanto
+            out = [e for e in out if e[10] != f] if sobra_ <= 0 else [(*e[:2], e[2] - quanto, *e[3:]) if e[0] == op and e[10] == f else e for e in out]
+    return out
 
 
 def grupos(censo):
@@ -152,7 +170,8 @@ def grupos(censo):
     ha = {n: z for n, z in censo.items() if z}
     so = [[n] for n, z in ha.items() if any(e[0] in SOZINHO for e in z)]
     resto = [n for n, z in ha.items() if not any(e[0] in SOZINHO for e in z)]
-    return so + [resto[i::-(-len(resto) // NO_GRUPO)] for i in range(-(-len(resto) // NO_GRUPO))]
+    pares = [[d, c] for d in DENTRO for c in CAMADAS if c != d and d in ha and c in ha]
+    return so + pares + [resto[i::-(-len(resto) // NO_GRUPO)] for i in range(-(-len(resto) // NO_GRUPO))]
 
 
 def fases(gente, contra):
@@ -166,7 +185,8 @@ def fases(gente, contra):
     out += [(2500, "uvLog('postos')"), (3000, E("SaveGame(1)"))]
     if contra:
         de = {g: (quem[i // VEZES], "SPWI302") if contra == "niveis" else (QUEM, contra) for i, (g, _) in enumerate(gente)}
-        out += junto([E(f'ActionOverride("{de[g][0]}",ApplySpellRES("{de[g][1]}","{g}"))') for g, _ in gente] if contra != "nada" else [], 12, 200) + [(3000, "uvLog('lancado')"), (3000, E("SaveGame(1)"))]
+        lanca = junto([E(f'ActionOverride("{de[g][0]}",ApplySpellRES("{de[g][1]}","{g}"))') for g, _ in gente], 12, 200)
+        out += [(ms, "uvLog('nada')") for ms, _ in lanca] if contra == "nada" else lanca  # o controle espera o mesmo tempo: sem isto o efeito curto so vencia na prova + [(3000, "uvLog('lancado')"), (3000, E("SaveGame(1)"))]
     return out + [(800, "uvLog('salvo.')"), (400, "uvLog('fim')")]
 
 
@@ -240,12 +260,15 @@ def julgar(x, contra, gente, ss, solto=()):
         fd = efeitos(depois[g])
         chave = lambda e: (e[0], e[2], e[3], e[10])  # noqa: E731
         passa = [z for z in tira if not any(barra(e, z, eu) for e in fa)]
-        quer = sobra(fa, passa, NIVEL)
+        quer = sobra(gastar(fa, tira, eu) if eu else fa, passa, NIVEL)
         cf, cd, cq = (collections.Counter(map(chave, z)) for z in (fa, fd, quer))
         for s in sp:
             quadro[s] = [sum(n for k, n in z.items() if k[3] == s) for z in (cf, cd)]
         ficou = [k for k in cf if min(cf[k], cd[k]) > cq[k]]
         sumiu = [k for k in cf if cd[k] < cq[k] and (k[3], k[0]) not in solto]
+        if any(z[0] == 58 for z in tira) and ficou and all(cd[k] >= cf[k] for k in ficou) and len(ficou) == len([k for k in cf if cq[k] < cf[k]]):
+            out.append((True, g, sp, "AZAR: nada saiu (1 em 100)"))
+            continue
         diz = "; ".join([f"FICOU {k[3]} op {k[0]}" for k in ficou[:6]] + [f"SUMIU {k[3]} op {k[0]}" for k in sumiu[:None if contra == "nada" else 6]])
         out.append((not diz, g, sp, diz or f"{sum(cf.values())} efeitos, {sum((cf - cq).values())} tirados"))
     return out, quadro
@@ -306,7 +329,7 @@ def main(argv=None):
         return 2 if any(ok is None for ok, _ in js) else int(not all(ok for ok, _ in js))
     if not o.so_comparar:
         jogar(o, {c: (z, k) for k in casos for c, z in partes(k, gente).items()})
-    solto, conta, tabela = set(), collections.Counter(), {}
+    solto, conta, tabela, azar = set(), collections.Counter(), {}, collections.Counter()
     for k in ["nada"] * ("nada" not in casos) + sorted(casos, key=lambda z: z != "nada"):
         for c, z in partes(k, gente).items():
             js, quadro = julgar(x, k, z, saves(o.destino / c), solto)
@@ -318,9 +341,14 @@ def main(argv=None):
             tabela.setdefault(k, {}).update(quadro)
             for ok, g, sp, diz in js:
                 conta[ok] += 1
+                azar[k] += diz.startswith("AZAR")
                 if not ok:
                     print(f"{'SEM PROVA' if ok is None else 'ERRO'} {k} {g} [{' '.join(sp)}] {diz}")
     (o.destino / "quadro.json").write_text(json.dumps(tabela, ensure_ascii=False))
+    for k, n in azar.items():
+        if n:
+            print(f"{k}: {n} criatura(s) no azar de 1%, {'dentro' if n <= AZAR else 'ACIMA'} do acaso")
+            conta[False] += n > AZAR
     print(f"{conta[True]} como a regra, {conta[False]} diferentes, {conta[None]} sem prova")
     return 2 if conta[None] else int(bool(conta[False]))
 

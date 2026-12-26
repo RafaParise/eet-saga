@@ -42,12 +42,29 @@ def test_um_so_nunca_escolhe_nivel_zero():
 def test_quem_barra():
     eu = ("X", 1, 4)
     assert pr.barra(ef(op=205, p2=4), (230, 8, 1, 5), eu) and not pr.barra(ef(op=205, p2=1), (230, 8, 1, 5), eu)
-    assert pr.barra(ef(op=204, p2=1), (221, 9, 2, 5), eu) and pr.barra(ef(op=101, p2=230), (230, 8, 1, 5), eu)
+    assert not pr.barra(ef(op=204, p2=1), (221, 9, 2, 5), eu) and pr.barra(ef(op=101, p2=230), (230, 8, 1, 5), eu)
 
 
 def test_escudo_de_feitico_barra_o_fender_pelo_tipo_15():
     fender = ("SPWI513", 1, 15)
     assert pr.barra(ef(op=226, p2=15), (221, 9, 2, 5), fender) and not pr.barra(ef(op=226, p2=4), (221, 9, 2, 5), fender)
+
+
+def protecao(op, quanto, nivel, fonte):
+    return (op, 7, quanto, nivel, 0, 9999, 1, 0, 10, 1, fonte)
+
+
+def test_quem_segura_perde_o_nivel_do_contrafeitico_e_em_zero_cai_inteiro():
+    fender, tira = ("SPWI513", 1, 15), [(221, 9, 2, 5)]
+    desvio, menor, icone = protecao(200, 12, 5, "D"), protecao(201, 4, 5, "M"), ef(op=142, fonte="M")
+    assert pr.gastar([desvio, menor, icone], tira, fender) == [protecao(200, 7, 5, "D")]
+    assert pr.gastar([protecao(226, 1, 15, "E")], tira, fender) == []
+    assert pr.gastar([desvio], [(221, 9, 1, 10)], ("SPWI903", 1, 4)) == [desvio]  # nivel 10 passa
+
+
+def test_o_controle_espera_o_mesmo_tempo():
+    g = [(f"uvk{i:04}", ["SPWI102"]) for i in range(40)]
+    assert sum(z[0] for z in pr.fases(g, "nada")) == sum(z[0] for z in pr.fases(g, "SPWI513"))
 
 
 def test_grupos_poem_todos_uma_vez_e_isolam_quem_protege():

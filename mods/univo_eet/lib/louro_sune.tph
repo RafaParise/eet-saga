@@ -1,0 +1,10 @@
+// louro_sune.tph - P126: o Louro da Graça de Sune volta a aparecer na cabeça. No IWD1 comprado o item tem o desenho JB; o que o iwd1_eet instala veio sem as letras.
+// O JB já existe em todas as alturas de corpo, inclusive nas raças novas. Só mexe se as letras estiverem vazias.
+ACTION_IF FILE_EXISTS_IN_GAME ~HELMSUN.itm~ THEN BEGIN
+  COPY_EXISTING ~HELMSUN.itm~ ~override~
+    READ_SHORT 0x22 letras
+    PATCH_IF letras = 0 OR letras = 0x2020 BEGIN
+      WRITE_ASCII 0x22 ~JB~
+    END
+  BUT_ONLY
+END

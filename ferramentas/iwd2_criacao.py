@@ -47,9 +47,10 @@ def pagina(titulo, sub="", *extra):
     return s + (rotulo(sub, 173, 65, 453, 20, "text point 11", *extra) if sub else "")
 
 
-def janela(arte, titulo):
+def janela(arte, titulo, placa="LEVEL_UP_TITLE"):
+    """placa: o titulo da pagina que ela mesma desenha quando nao ha criacao por baixo"""
     so = 'enabled "ui2SemPagina()"'
-    s = CANTOS + pagina('"LEVEL_UP_TITLE"', "", so)
+    s = CANTOS + pagina(f'"{placa}"', "", so)
     s += item("label", area(23, 151, 210, 330), so, 'bitmap lua "ui2RetratoCg()"')
     s += item("label", f"area {EM[0]} {EM[1]} 678 659", f"mosaic {arte}")
     return s + rotulo(titulo, 8, 3, 360, 22, "text point 12", em=EM)
@@ -98,10 +99,11 @@ def genero():
 
 def retrato():
     """GUICG/11: o retrato com as setas; a lista de todos fica na caixa da direita."""
-    aceita = "setCurrentPortrait(selPortrait)\n" + SAI + PRONTO
-    ant = "selPortrait = selPortrait - 1\nif selPortrait < 1 then\n\tselPortrait = #portraitTable\nend\nscrollPortrait = nil"
-    seg = "selPortrait = selPortrait + 1\nif selPortrait > #portraitTable then\n\tselPortrait = 1\nend\nscrollPortrait = nil"
-    s = janela("UI2CGRET", '"APPEARANCE_TITLE"')
+    # quem usa um rosto fora da lista (companheiros) abre com o primeiro dela marcado: sem escolher nada, o Pronto nao troca (P83)
+    aceita = "if ui2SemRosto then\n\t" + (SAI + VOLTA).replace("\n", "\n\t") + "\nelse\n\tsetCurrentPortrait(selPortrait)\n\t" + (SAI + PRONTO).replace("\n", "\n\t") + "\nend"
+    ant = "ui2SemRosto = false\nselPortrait = selPortrait - 1\nif selPortrait < 1 then\n\tselPortrait = #portraitTable\nend\nscrollPortrait = nil"
+    seg = "ui2SemRosto = false\nselPortrait = selPortrait + 1\nif selPortrait > #portraitTable then\n\tselPortrait = 1\nend\nscrollPortrait = nil"
+    s = janela("UI2CGRET", '"APPEARANCE_TITLE"', "CUSTOMIZE_TITLE")
     s += item("label", area(43, 54, 210, 330, *EM), 'bitmap lua "portraitTable[selPortrait]"')
     s += item("button", area(8, 197, 27, 46, *EM), "bam UI2PORTA", "sequence 0", "action", lua(ant))
     s += item("button", area(260, 197, 27, 46, *EM), "bam UI2PORTA", "sequence 1", "action", lua(seg))
@@ -109,13 +111,13 @@ def retrato():
     s += item("list", "column { width 100", "\tlabel { area 2 2 57 90 bitmap lua \"portraitTable[rowNumber]\" }",
               *(f"\tlabel {{ enabled \"selPortrait {c} rowNumber\" area 66 0 176 94 text lua \"getPortrait(rowNumber)\" text style 'normal' text color {k} text align left center }}"
                 for c, k in (("==", "S"), ("~=", "D"))), "}", area(317, 92, 208, 326, *EM), "rowheight 94", "hidehighlight",
-              'table "portraitTable"', "var selPortrait", "scrollbar 'UI2ROLA'", 'scrollbar func "portraitScroll"')
+              'table "portraitTable"', "var selPortrait", "action", lua("ui2SemRosto = false"), "scrollbar 'UI2ROLA'", 'scrollbar func "portraitScroll"')
     s += tecla("'left'", ant) + tecla("'right'", seg)
     for t, n in (("up", -1), ("down", 1), ("pageup", -4), ("pagedown", 4)):
         s += tecla(t, f"scrollPortrait = {n}")
     s += fecho(aceita, SAI + VOLTA, "")
     abre = """portraitTable = {}
-selPortrait = 1
+selPortrait = 0
 local primeiro = createCharScreen:GetCurrentPortrait():upper()
 local sexo, atual = gender == 1 and 'M#' or 'F#', primeiro
 if CurrentlyInGame() then
@@ -132,6 +134,8 @@ repeat
 	createCharScreen:IncCurrentPortrait()
 	p = createCharScreen:GetCurrentPortrait():upper()
 until p == primeiro
+ui2SemRosto = selPortrait == 0 and CurrentlyInGame()
+if selPortrait == 0 then selPortrait = 1 end
 scrollPortrait = selPortrait - 1"""
     return monta("CHARACTER_PORTRAIT", s, abre)
 
