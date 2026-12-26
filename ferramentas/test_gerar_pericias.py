@@ -42,7 +42,7 @@ def test_toda_pericia_do_original_tem_destino():
 def test_espelho_um_bloco_por_bit_que_liga_e_um_que_desliga():
     t = p.espelho()
     assert t.count("IF\n") == 6 * len(p.PERICIAS) * p.BITS * 2
-    assert '!BitCheck("UVPE615","GLOBAL",BIT5)\n  NextTriggerObject(PartySlot6)\n  BitCheck("UVP15","LOCALS",BIT5)' in t and 'IncrementGlobal("UVPE615","GLOBAL",-32)' in t
+    assert '!BitCheck("UVPE615","GLOBAL",32)\n  NextTriggerObject(PartySlot6)\n  BitCheck("UVP15","LOCALS",32)' in t and 'IncrementGlobal("UVPE615","GLOBAL",-32)' in t and "BIT0" not in t
 
 
 def test_custo_e_pontos_sao_os_do_jogo_comprado():
@@ -63,3 +63,7 @@ def test_custo_e_pontos_sao_os_do_jogo_comprado():
         linha = dict(zip(cab, map(int, custo[por_numero[n]]), strict=False))
         assert {c for c, x in linha.items() if x == 1} == set(de), por_numero[n]
         assert not so or not {c for c, x in linha.items() if x == 0} & set(so)
+
+
+def test_documento_em_dia():
+    assert p.DOC.read_text(encoding="utf-8") == p.documento()

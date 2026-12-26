@@ -5,8 +5,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 106 |
-| Provado em cópia | 14 |
-| Em andamento | 41 |
+| Provado em cópia | 16 |
+| Em andamento | 39 |
 | Na fila | 15 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 44 |
@@ -124,7 +124,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P167 | Teste de estresse: milhares de poções e itens ao mesmo tempo | Na versão final: prova com milhares de itens e poções usados, guardados e largados; ficha, peso, pilhas e save certos no fim; saída 0 |
 | P170 | Icewind Dale: o gatilho do caminho certo para pegar a espada longa de paladino não dispara | Na versão final: o caminho percorrido em jogo dispara e a espada é pega, com foto; causa do defeito em docs |
 
-## 🧪 Provado em cópia (14)
+## 🧪 Provado em cópia (16)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -142,8 +142,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P172 | Pergaminho de Encontrar Familiar (Encontrar Demônio Serviçal, scrl6d) à venda em todos os lugares | Na versão final: toda loja que vende e já tem pergaminho, mais a do Black Pits 1 e a do 2, tem o scrl6d no estoque; programa conta 0 sem, em todos os jogos; compra feita numa loja de cada jogo e a magia aprendida; entra na versão final por fala dele de 25/12 (não na versão 2) |
 | P173 | Começo do Black Pits com todos os tipos de arma de arremesso no chão (ou armas conforme as perícias da equipe criada), para dar para vencer sem levar dano | Na versão final: Black Pits 1 e 2: no primeiro lugar em que a equipe anda, monte com adaga, machado, martelo, lança e dardo de arremesso, funda com balas e o resto do arsenal do P7; foto do monte aberto nos dois; conferir_arsenal.py em 0 nos dois; toda perícia que a criação oferece com pelo menos uma arma no monte |
 | P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
+| P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
+| P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
-## 🔨 Em andamento (41)
+## 🔨 Em andamento (39)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -186,8 +188,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
 | P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
 | P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
-| P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
-| P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
 ## 📋 Na fila (15)
 

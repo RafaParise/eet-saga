@@ -90,3 +90,10 @@ def test_concordancia_so_na_palavra_inteira():
     novas, feitas = c.corrigir_concordancia(e, pares)
     assert [x[1].decode() for x in novas] == ["Uma arma no um armazém.", "Nesta área.", "Uma arma."]
     assert len(feitas) == 2
+
+
+def test_crase_proibida():
+    antes = ["À esta altura, junte-se à uma caravana.", "Volte à uma hora.", "Vou à taverna, à mulher e àquela casa.", "pour nous aider à jalonner", "Imunidade à dominar; dei à todas."]
+    novas, feitas = X.corrigir_crase([(b"", t.encode()) for t in antes])
+    assert [x[1].decode() for x in novas] == ["A esta altura, junte-se a uma caravana.", antes[1], antes[2], antes[3], "Imunidade a dominar; dei a todas."]
+    assert len(feitas) == 4 and X.corrigir_crase(novas) == (novas, [])

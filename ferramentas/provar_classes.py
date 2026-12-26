@@ -51,6 +51,7 @@ def vida_monge(nivel):
 
 PARTIDAS = ((0, 1, 2), (3, 4), (5, 6, 7), (8, 9), (10, 11, 12))
 PARADAS = ("baixo", "meio", "fim", "recarga")
+CERTO = "o reforco vale em jogo, so para quem deve, e nao dobra ao recarregar"
 GANCHOS = {**d.GANCHOS, "name 'CHARGEN_CHOOSE_SPELLS'": "uvTick()"}
 AJUDA = r"""
 uvVez = uvVez or 0
@@ -230,7 +231,7 @@ def main(argv=None):
                 ruim += erros
                 print(quando, CASOS[i][0], "niveis", tuple(f[0x234:0x234 + len(CASOS[i][5][0][0])]), "thac0", m["thac0"], "dano", m["dano"], "ataques", m["ataques"],
                       "vida", m["vida"], "bonus", bonus(m["det"]), dict(reforcos(f)), *([vagas(f)] if CASOS[i][1] == FEITICEIRO else []), "" if erros else "certo")
-    print(*ruim or ["o reforco vale em jogo, so para quem deve, e nao dobra ao recarregar"], sep="\n")
+    print(*ruim or [CERTO], sep="\n")
     return int(bool(ruim))
 
 

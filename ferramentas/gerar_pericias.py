@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gerar_pericias.py - P90: as pericias do Icewind Dale 2 numa pessoa da saga (univo-core, 26/12/2026).
 
-gerar_pericias.py listar | roteiro
+gerar_pericias.py listar | roteiro | documento (escreve docs/PERICIAS-IWD2.md)
 Uma magia por pericia e valor, UVPnnkk (nn = numero na SKILLS.2DA, kk = pontos). Ela tira a do valor de antes, poe o efeito inteiro do valor novo e grava UVPnn = kk na PESSOA, como os talentos (gerar_talentos.py).
 Regras das tabelas do Icewind Dale 2 comprado (SKILLS, SKILCOST e SKILLPTS), conferidas pelo teste; pontos, custo e teto sao contados na tela (m_uvpere.lua).
 Conversao da casa: 1 ponto de pericia = 5%, a mesma do bonus de Oghma. Sem botao na saga para a classe (o bardo nao se esconde), a pericia nao se oferece: seria ponto jogado fora.
@@ -71,12 +71,13 @@ BITS = 6  # 33 cabe em 6
 
 
 def espelho():
-    """o valor de cada pericia da pessoa da vez vai, bit a bit, para a global UVPE<vaga><nn> que a tela le. Sem mudanca, nenhuma acao"""
+    """o valor de cada pericia da pessoa da vez vai, bit a bit, para a global UVPE<vaga><nn> que a tela le. Sem mudanca, nenhuma acao.
+    O bit vai em numero: na BITS.IDS eles comecam em BIT1, e o WeiDU troca nome que nao conhece por zero sem avisar (26/12, visto em jogo)"""
     out = ""
     for i in range(1, 7):
         for n in sorted(PERICIAS):
             for b in range(BITS):
-                dela, tela = f'NextTriggerObject(PartySlot{i})\n  {{}}BitCheck("UVP{n:02d}","LOCALS",BIT{b})', f'{{}}BitCheck("UVPE{i}{n:02d}","GLOBAL",BIT{b})'
+                dela, tela = f'NextTriggerObject(PartySlot{i})\n  {{}}BitCheck("UVP{n:02d}","LOCALS",{1 << b})', f'{{}}BitCheck("UVPE{i}{n:02d}","GLOBAL",{1 << b})'
                 for ha, falta, muda in (("", "!", 1 << b), ("!", "", -(1 << b))):
                     out += g.bloco([f'Global("UVQVEZ","GLOBAL",{i})', tela.format(falta), dela.format(ha)], [f'IncrementGlobal("UVPE{i}{n:02d}","GLOBAL",{muda})'])
     return out
@@ -88,10 +89,46 @@ def dados_lua():
     return "uvPer = {\n" + "\n".join(linhas) + f"\n}}\nuvPerColuna = {g.lua_texto(COLUNAS)}\nuvPerPontos = {g.lua_texto(PONTOS)}\n"
 
 
+NOME_COLUNA = {"BBN": "bárbaro", "BRD": "bardo", "CLR": "clérigo", "DRD": "druida e xamã", "FTR": "guerreiro", "MNK": "monge", "PAL": "paladino", "RGR": "patrulheiro", "ROG": "ladrão", "SOR": "feiticeiro", "WIZ": "mago"}
+DOC = g.RAIZ / "docs/PERICIAS-IWD2.md"
+
+
+def documento():
+    quem = lambda cs: ", ".join(NOME_COLUNA[c] for c in cs) if cs else "todas"  # noqa: E731
+    linhas = [f"| {a} | {t} | {quem(de)} | {quem(so)} |" for _, (a, de, so, t, _) in sorted(PERICIAS.items(), key=lambda x: x[1][0])]
+    pontos = ", ".join(f"{NOME_COLUNA[c]} {n}" for c, n in sorted(PONTOS.items(), key=lambda x: (-x[1], x[0])))
+    return f"""# Perícias do Icewind Dale 2 na saga (P90)
+
+Gerado por `ferramentas/gerar_pericias.py documento`. Custo, pontos e classes: tabelas `SKILLS`, `SKILCOST` e `SKILLPTS` do Icewind Dale 2 comprado.
+Onde se escolhe: na ficha, botão **Talentos e perícias**, segunda aba.
+
+## As contas
+- Pontos por nível: {pontos}; mais o ajuste de Inteligência (a cada 2 acima ou abaixo de 10), no mínimo 1. O primeiro nível vale por quatro. Humano: 2 no primeiro e 1 em cada um dos outros.
+- Custo: 1 ponto na perícia da classe, 2 na de fora. Teto: nível + 3; na de fora, a metade.
+- Mais de uma classe: vale a que dá mais pontos, e a perícia é da classe se uma delas a tiver. O nível é o maior, até 30.
+- Efeito: 1 ponto = 5%, a conversão da casa.
+
+## As {len(PERICIAS)} que entram
+| Perícia | O que faz | Da classe (custo 1) | Quem pode |
+|---|---|---|---|
+{chr(10).join(linhas)}
+
+"Quem pode" é menor que no Icewind Dale 2 onde a saga não dá o botão à classe: o ponto não serviria para nada.
+As respostas de conversa são as que a conversão tinha trocado por atributo ou classe (`ferramentas/conversas_pericia.py`): a perícia vale como alternativa, e quem passava continua passando.
+
+## As {len(FORA)} que ficam fora
+{chr(10).join('- ' + z + '.' for z in FORA.values())}
+"""
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("acao", choices=("listar", "roteiro"))
+    p.add_argument("acao", choices=("listar", "roteiro", "documento"))
     a = p.parse_args(argv)
+    if a.acao == "documento":
+        DOC.write_text(documento(), encoding="utf-8")
+        print(DOC)
+        return 0
     if a.acao == "roteiro":
         print(espelho(), end="")
         return 0

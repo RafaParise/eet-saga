@@ -534,9 +534,15 @@ def mod(jogo):
     shutil.rmtree(pasta, ignore_errors=True)
     import gerar_pericias as gp  # noqa: PLC0415  ela usa as pecas daqui
     n = montar(pasta / "arquivos", jogo)
-    for x, b in gp.arquivos().items():
-        (pasta / "arquivos" / x).write_bytes(b)
-        n += 1
+    import conversas_pericia  # noqa: PLC0415
+    conversas, _, sobra = conversas_pericia.tudo(jogo)
+    if sobra:
+        raise SystemExit(f"conversa do Icewind Dale 2 sem par, ver conversas_pericia.py: {sobra[:3]}")
+    (pasta / "pericias").mkdir()
+    for onde, quais in (("pericias", gp.arquivos()), ("arquivos", conversas)):  # as pericias vao num .bif: soltas, a instalacao levava 100 s em vez de 33
+        for x, b in quais.items():
+            (pasta / onde / x).write_bytes(b)
+            n += 1
     saga = abrir(jogo)[0]
     nomes = "".join(f"COPY_EXISTING ~{m}.spl~ ~override~ SAY 0x08 {fala(a)} SAY 0x50 {fala(b)}\n" for m, (a, b) in textos().items())
     cancao = {q: efs[0][20:28].split(b"\0")[0].decode() for q, efs in das_cancoes(saga)[1].items()}
@@ -556,7 +562,17 @@ def conferir(jogo, com_formas=True):
     tem = {f.name.lower(): f for f in (jogo / "override").iterdir()}
     falhas, com_nome = [], textos()
     import gerar_pericias as gp  # noqa: PLC0415
-    todos = {**arquivos(*(abrir(jogo) if com_formas else ())), **(gp.arquivos() if com_formas else {})}
+    if com_formas:
+        k = abrir(jogo)[0]
+        for n, b in gp.arquivos().items():
+            nome_, ext = n.split(".")
+            try:
+                x = tem[n.lower()].read_bytes() if n.lower() in tem else k.ler(nome_, {"spl": SPL, "eff": EFF}[ext])
+            except KeyError:
+                x = None
+            if x != b:
+                falhas.append(f"{n}: {'falta' if x is None else 'difere do gerador'}")
+    todos = arquivos(*(abrir(jogo) if com_formas else ()))
     for n, b in todos.items():
         if n.lower() not in tem:
             falhas.append(f"{n}: falta")

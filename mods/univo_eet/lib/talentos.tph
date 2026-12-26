@@ -1,6 +1,7 @@
-// talentos.tph - P89: os 45 talentos do Icewind Dale 2 que a saga ainda nao tinha, com a janela de escolha na ficha.
+// talentos.tph - P89 e P90: os 45 talentos do Icewind Dale 2 que a saga ainda nao tinha e as 14 pericias dele, com a janela de escolha na ficha e a pericia de volta as conversas.
 // univo_eet/talentos NAO faz parte do projeto (sai dos jogos comprados): ferramentas/gerar_talentos.py mod JOGO a gera. A escolha mora na pessoa e viaja na exportacao.
 COPY ~univo_eet/talentos/arquivos~ ~override~
+MAKE_BIFF ~uvperic~ BEGIN ~univo_eet/talentos/pericias~ ~^.+\.\(spl\|eff\)$~ END
 INCLUDE ~univo_eet/talentos/nomes.tpa~
 
 // as magias que escolhem cancao tambem dizem ao roteiro QUAL foi (Cancao Prolongada)

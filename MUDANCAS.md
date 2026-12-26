@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P205: mago desvairado certo em jogo; a parte 2 fica com o parise-linux
+- Perícias: o espelho usa o número do bit, não o nome (P90)
+- P199: dez kits do Icewind Dale 2 provados em jogo; P19: crase proibida vira regra; P223 e P224 provados na cópia
+- Perícias do IWD2: documento das 16 e pacote único na instalação (P90)
 - Perícias do IWD2: gerador, contas e a segunda aba da janela (P90)
 
 ## 25/12/2026

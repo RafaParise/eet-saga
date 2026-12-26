@@ -204,6 +204,21 @@ def corrigir_concordancia(entradas, pares):
     return out, feitas
 
 
+# crase onde a gramatica nao deixa: antes de "uma", demonstrativo, pronome e verbo. As 116 da candidata lidas uma a uma em 26/12; "a uma hora" (relogio) fica, e frase em frances nao casa
+CRASE = re.compile(r"(?<![\w-])([àÀ])(?= (?:est[ea]s?|ess[ea]s?|isto|isso|eles?|elas?|mim|ti|vocês?|nós|um|uma(?! hora\b)|alguém|ninguém|cada|qualquer|toda|todas|todo|todos|ajudar|dominar|ascender)(?![\w-]))")
+
+
+def corrigir_crase(entradas):
+    out, feitas = [], []
+    for i, (cab, bruto) in enumerate(entradas):
+        texto = bruto.decode("utf-8", "surrogateescape")
+        novo = CRASE.sub(lambda m: "A" if m[1] == "À" else "a", texto)
+        if novo != texto:
+            feitas += [(i, texto[m.start():m.end() + 12], "sem crase") for m in CRASE.finditer(texto)]
+        out.append((cab, novo.encode("utf-8", "surrogateescape") if novo != texto else bruto))
+    return out, feitas
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pasta", type=Path)
@@ -239,6 +254,8 @@ def main(argv=None):
             novas, mais = corrigir_nomes(novas, nomes())
             feitas += mais
             novas, mais = corrigir_concordancia(novas, json.loads(CONCORDANCIA.read_text(encoding="utf-8"))["pares"])
+            feitas += mais
+            novas, mais = corrigir_crase(novas)
             feitas += mais
         print(f"{nome}: {len(feitas)} trechos a trocar")
         for i, ta, tb in feitas if nome == "dialog.tlk" else ():

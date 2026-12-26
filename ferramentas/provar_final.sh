@@ -38,7 +38,7 @@ jogo)
   EQ=$(find "$HOME/Jogos/_saves-do-windows" -type d -path '*Morte De Gorion*/000000007-(Rafael Parise)-Pr*' | sort | head -1)
   TODAS="mapa racas paladino importado kits-jogo dominios subraca hla objetos classes unidas pericias tela cancelar arma reforma lote dispensados passagem semkit familiar convite compra soltos guia avisos viagem viagem2 vale2 fossos fimdovale trono arca volta falas espera magia_iwd edicao som quadros surtos formas progressao duplas corpos racas-jogo corpo-fica estalagem depois porta cancoes aprender recrutaveis-nivel rupert mira golpes-jogo arco criaturas-jogo magias-novas ocultos-jogo cria-cores cria-grupo cria-manto6 cria-manto7 cria-manto8 justica opcoes estresse-itens"
   tem 1180 && TODAS="$TODAS inacabados-jogo"
-  tem 1320 && TODAS="$TODAS bhaal-jogo"; tem 1330 && TODAS="$TODAS sarevok"; tem 1340 && TODAS="$TODAS alma"
+  tem 1320 && TODAS="$TODAS bhaal-jogo"; tem 1330 && TODAS="$TODAS sarevok"; tem 1340 && TODAS="$TODAS alma"; tem 1370 && TODAS="$TODAS kits-livro"
   if [ "${1:-}" = lista ]; then # so diz os nomes das que ainda nao valem
     agora=$(digital "$JOGO"); l=""
     for n in $TODAS; do [ "$(cat "$Q/$n.saida" 2>/dev/null)" = 0 ] && [ "$(cat "$Q/$n.digital" 2>/dev/null)" = "$agora" ] || l="$l $n"; done
@@ -55,6 +55,7 @@ jogo)
     bhaal-jogo) rj bhaal-jogo python3 $F/provar_bhaal.py "$COPIA" "$Q/bhaal-jogo" --base "$BASE" ;;
     alma) rj alma python3 $F/provar_alma.py "$COPIA" "$Q/alma" --base "$BASE" ;;
     sarevok) rj sarevok python3 $F/provar_gatilhos_iwd.py "$COPIA" "$Q/sarevok" --casos sarevok,sarevok-imoen,sarevok-morta ;;
+    kits-livro) rj kits-livro python3 $F/provar_kits_livro.py "$COPIA" "$Q/kits-livro" --base "$BASE" --equipe "$EQ" --sem-depuracao ;;
     subraca) rj subraca python3 $F/provar_subraca.py "$COPIA" "$Q/subraca" ;;
     mapa) rj mapa python3 $F/provar_mapa.py "$COPIA" "$Q/mapa" --base "$BASE" ;;
     hla) rj hla python3 $F/provar_hla.py "$COPIA" "$Q/hla" --base "$BASE" --equipe "$EQ" ;;

@@ -22,7 +22,7 @@ class K:
                 loc,of,sz,ty=struct.unpack_from('<IIIH',T,16*i)
                 if loc&0x3fff==l&0x3fff: f.seek(of);return f.read(sz)
 
-    EXT={1:'bmp',1000:'bam',0x3ed:'itm',0x3ee:'spl',0x3f0:'ids',0x3f1:'cre',0x3f4:'2da',0x802:'ini'}
+    EXT={1:'bmp',1000:'bam',0x3ed:'itm',0x3ee:'spl',0x3f0:'ids',0x3f1:'cre',0x3f3:'dlg',0x3f4:'2da',0x802:'ini'}
     def pega(s,n,t):
         if not hasattr(s,'ov'): s.ov={p.name.upper():p for p in (s.j/'override').iterdir()}
         p=s.ov.get(f'{n}.{s.EXT[t]}'.upper())
