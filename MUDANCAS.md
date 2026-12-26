@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Univo P240: prova do descanso com criaturas neutras e hora anotada (noite sem sono e sem prova); 61 de 61 bandos na conta
+- Convidado sobe para a vaga: nome repetido no menu apagava a funcao da biblioteca; teste contra repetição
 - ENCONTROS-FORMULA: grupos vistos em jogo, 49 de 49 na conta
 - Univo P180: controle de duas noites sem feitiço (duas-sem)
 - Convidado: sobe para a vaga e não fica mais em dobro no save; provas da captura e do resgate; P251 a P257 (familiar ja evocado)

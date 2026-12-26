@@ -1,5 +1,6 @@
 """a biblioteca dos convidados e a prova das telas, sem abrir o jogo"""
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -38,6 +39,15 @@ class Convidados(unittest.TestCase):
             so = c.compilar(Path(d, "c.so"))
             x = subprocess.run(["/bin/echo", "oi"], env={**os.environ, "LD_PRELOAD": str(so)}, capture_output=True, text=True)
             self.assertEqual((x.returncode, x.stdout, x.stderr), (0, "oi\n", ""))
+
+    def test_nome_da_biblioteca_nao_se_repete_no_menu(self):
+        """26/12: o menu tinha uma uvConvSobe (o brilho do nivel) que apagava a da biblioteca, e o convidado nunca subia para a vaga"""
+        raiz = Path(__file__).resolve().parent
+        dela = set(re.findall(r'\{"(uvConv\w*)", l_', (raiz / "convidados" / "convidados.c").read_text(encoding="utf-8")))
+        lib = raiz.parent / "mods" / "univo_eet" / "lib"
+        do_menu = set(re.findall(r"function (uvConv\w*)", "".join(x.read_text(encoding="utf-8") for x in lib.glob("convidados*.menu"))))
+        self.assertGreater(len(dela), 10)
+        self.assertEqual(dela & do_menu, set())
 
     def test_comparar(self):
         antes, depois = save(["ESPADA", "MACA"], []), save(["MACA"], ["ESPADA"])

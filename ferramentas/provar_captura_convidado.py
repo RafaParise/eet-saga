@@ -9,6 +9,7 @@ Saida 0 = tudo isso; 1 = algo diferente; 2 = a partida nao acabou.
 import argparse
 import os
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -60,9 +61,9 @@ def comparar(lidas, log, bruto):
     if not m or int(m[1]):
         ruim.append(f"convidados depois da captura: {m and m[0]}")
     # a regua e quem estava numa vaga: o K#TELBGT o deixa no save com a area vazia, fora do mundo. O convidado tem de acabar igual
-    x, y = z["fora"].get("CORAN"), z["fora"].get("UVT0")
-    if not x or not y or (x["area"], x["ea"]) != (y["area"], y["ea"]):
-        ruim.append(f"o Coran devia acabar como quem estava numa vaga: {x and (x['area'], x['ea'])}, UVT0 {y and (y['area'], y['ea'])}")
+    x, y = lidas["dele"], z["fora"].get("UVT0")
+    if not x or not y or x != [(y["area"], y["ea"])]:
+        ruim.append(f"o Coran devia acabar como quem estava numa vaga: {x}, UVT0 {y and (y['area'], y['ea'])}")
     if lidas["dobrados"]:
         ruim.append(f"em dobro no save: {lidas['dobrados']}")
     if ITEM.encode() not in bruto:
@@ -102,6 +103,13 @@ def main(argv=None):
         print(nome, {q: d["area"] for q, d in lidas[nome]["equipe"].items()})
     lidas["dobrados"] = s.dobrados(x)
     g = v.gam_de(x)
+    b = g.read_bytes()
+    o, n = struct.unpack_from("<II", b, 0x30)
+    lidas["dele"] = []  # o Coran da prova, pelo item: o save tem tambem o original, na area dele
+    for q in range(o, o + 352 * n, 352):
+        co, ct = struct.unpack_from("<II", b, q + 4)
+        if ITEM.encode() in b[co:co + ct]:
+            lidas["dele"].append((p.c.txt(b[q + 0x18:q + 0x20]).upper(), b[co + 0x270]))
     import provar_passagem as pas
     bruto = g.read_bytes() + b"".join(pas.ler_sav(pas.arquivo(g.parent, "baldur.sav").read_bytes()).values())
     ruim = comparar(lidas, log, bruto)

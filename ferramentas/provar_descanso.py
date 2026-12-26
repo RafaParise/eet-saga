@@ -24,7 +24,8 @@ import provar_encontros as e  # noqa: E402
 import provar_estresse_itens as pe  # noqa: E402
 import provar_passagem as pas  # noqa: E402
 
-BANDO, MISTURA = 0x80, 0x40
+BANDO, MISTURA, NEUTRO = 0x80, 0x40, 128
+HORA = "worldScreen:GetCurrentTimeString()"
 
 
 def descanso(d):
@@ -50,6 +51,7 @@ def clone(d, m, gs, letra):
         for n, x in zip(nomes, fila):
             f = bytearray(m.ler(x, "cre"))
             f[0x280:0x2A0] = n.upper().encode().ljust(32, b"\0")
+            f[0x248:0x270], f[0x270] = bytes(40), NEUTRO  # hostil, segurava alguem na noite anterior, e equipe dividida nao dorme (26/12: 10 de 16 noites perdidas)
             fichas[n + ".cre"] = bytes(f)
         novo = nomes[0]
         if c in gs:
@@ -63,8 +65,14 @@ def clone(d, m, gs, letra):
 def fases(noites):
     fs = [(3000, "uvA('ClearActions(Player1)')")]
     for a in noites:
-        fs += [(9000, f"game:SelectAll() uvC:MoveToArea('{a}')"), (1000, f"uvLog('deita {a}')"), (15000, "worldScreen:OnRestButtonClick()"), (500, f"uvLog('visto {a}')")]
+        fs += [(9000, f"game:SelectAll() uvC:MoveToArea('{a}')"), (1000, f"uvLog('deita {a} ' .. {HORA})"), (15000, "worldScreen:OnRestButtonClick()"), (500, f"uvLog('visto {a} ' .. {HORA})")]
     return [(ms, pe.SOLTA + x) for ms, x in [*fs, (5000, e.E("SaveGame(1)")), (500, "uvLog('fim')")]]
+
+
+def sem_sono(log):
+    """[noite] em que a hora do jogo nao andou: a equipe nao dormiu, e a noite nao prova nada"""
+    h = {(q, a): x.strip() for q, a, x in re.findall(r"UVREF (deita|visto) (UVD\d\d) (.*)", log)}
+    return [a for q, a in h if q == "deita" and h[q, a] == h.get(("visto", a))]
 
 
 def ler(save):
@@ -154,7 +162,7 @@ def main(argv=None):
         try:
             for x, c in onde.items():
                 x.write_bytes(c)
-            r = p.rodar(o.copia, o.destino, {n: fases(todas) for n in casos}, {n: "".join(f"log:UVREF.visto.{x} " * 3 for x in todas) + "log:UVREF.fim saves:s,1 foto:fim" for n in casos},
+            r = p.rodar(o.copia, o.destino, {n: fases(todas) for n in casos}, {n: "".join(f"log:UVREF.visto.{x} " * 3 + f"foto:{x} " for x in todas) + "log:UVREF.fim saves:s,1 foto:fim" for n in casos},
                         base=bases, ganchos=p.CAPITULO, juntos=1, prazo=900)
         finally:
             for x in onde:
@@ -162,6 +170,8 @@ def main(argv=None):
         for n in casos:
             print(n, *(x for x in r[n] if re.match("ERRO|fim|nao veio", x)), "| ultima noite:", next((x for x in reversed(r[n]) if re.match("deita|visto", x)), "nenhuma"))
     for n, (q, _, nv, _) in casos.items():
+        arq = o.destino / n / "jogo.log"
+        acordados = sem_sono(arq.read_text(errors="replace")) if arq.is_file() else []
         s = pe.novo_em(o.destino / n / "s", None) if (o.destino / n / "s").is_dir() else None
         lido = ler(s) if s else {}
         for x in areas:
@@ -171,10 +181,14 @@ def main(argv=None):
                 print(f"SEM PROVA: o save tem {sorted(meu)} de {noites[x]}")
                 saida = 2
                 continue
+            if nao := [a for a in noites[x] if a in acordados]:
+                print(f"SEM PROVA: a equipe nao dormiu em {nao}: ver as fotos")
+                saida = 2
+                meu = {a: g for a, g in meu.items() if a not in nao}
             linhas, ruim = julgar(meu, blocos[x], gs, lambda c: b.poder(m.ler(c, "cre")), q * nv)
             print(*linhas, sep="\n")
             print(*(["ERRADO:", *ruim] if ruim else ["certo"]), sep="\n  ")
-            saida = max(saida, int(bool(ruim)))
+            saida = max(saida, int(bool(ruim)))  # 2 = sem prova, ate com defeito achado
     return saida
 
 

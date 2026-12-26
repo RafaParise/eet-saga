@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 105 |
 | Provado em cópia | 19 |
 | Em andamento | 42 |
-| Na fila | 31 |
+| Na fila | 33 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 55 |
 | Encerrado | 2 |
-| **Total** | **257** |
+| **Total** | **259** |
 
 ## ✅ Concluído (105)
 
@@ -194,7 +194,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P228 | O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias | Na versão final: foto com os 8 retratos; clicar no retrato do convidado o seleciona, e dá para trocar item, vestir arma, ver a ficha e lançar magia dele; prova em jogo em 0. O que o motor não deixar fica escrito e dito a ele |
 | P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
 
-## 📋 Na fila (31)
+## 📋 Na fila (33)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -229,6 +229,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P255 | O familiar dos recrutáveis age sozinho: segue o dono, ataca inimigos e o resto, por roteiro automático | Na versão final: com cada familiar de recrutável: segue o dono em área nova, escada e viagem, entra na luta quando o dono luta, foge ou para com pouca vida, e obedece ao botão do P230; dono fora da equipe, ele fica com o dono; saída 0, com foto |
 | P256 | Recrutável que só alcança a magia lendo pergaminho não começa com familiar: só ganha um se o Rafael fizer isso jogando | Na versão final: a lista do recrutável marca quem só lê pergaminho; nenhum deles começa com familiar (programa em 0); com o pergaminho lido ou lançado em jogo, passa a ter o dele; saída 0 |
 | P257 | O familiar de cada recrutável é escolhido pela história, personalidade e características dele, entre todos os familiares (originais e acrescentados) | Na versão final: docs com cada recrutável que tem familiar: o escolhido, dois outros pensados, e a razão com a fala, a biografia ou o livro de onde saiu; Rafael vê a lista antes de instalar; o que aparece em jogo é o da lista (programa em 0) |
+| P258 | Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms | Entregue ao Rafael: cada recrutável que evoca criatura específica (lista de programa sobre todas as fichas), o que os livros e o texto do jogo dizem, o que dá e o que não dá para fazer; ele leu e respondeu o que quer |
+| P259 | Criatura evocada específica vira companheira do recrutável, personalizada como os familiares, só no que o Rafael aprovar da revisão | Na versão final: só os casos que ele aprovar: a criatura certa ao lado do dono, com nome e aparência escolhidos, roteiro próprio, regra de duração e de morte aprovada por ele, viagem, salvar e carregar; a habilidade original intacta; saída 0, com foto |
 
 ## 💬 Aguarda decisão (3)
 

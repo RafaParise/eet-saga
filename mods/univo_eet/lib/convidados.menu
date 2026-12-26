@@ -5,12 +5,12 @@ uvConvL = {}
 -- alguem da equipe saiu e ha convidado: 3 segundos depois, no jogo normal, ele entra na vaga de verdade. O tempo e para o roteiro que tira uma pessoa e
 -- logo poe outra; o nome so se pergunta no fim, porque o mesmo roteiro pode ter tirado o convidado tambem (fim do Dragonspear)
 function uvConvVagou()
-	if not uvConvSobe or not uvConvSobe() then uvConvQuando = nil return end
+	if not uvConvEntra or not uvConvEntra() then uvConvQuando = nil return end
 	uvConvQuando = uvConvQuando or Infinity_GetClockTicks() + 3000
 	if Infinity_GetClockTicks() < uvConvQuando then return end
 	uvConvQuando = nil
 	local k = C or CLUAConsole:new()
-	k:Eval('ActionOverride("' .. uvConvSobe(true) .. '",JoinParty())')
+	k:Eval('ActionOverride("' .. uvConvEntra(true) .. '",JoinParty())')
 end
 function uvConvLe()
 	-- um convidado saiu: quem esperava lugar entra no dele, depois do "Pronto". Com gente a espera o motor reabre a tela na hora: vale a reabertura

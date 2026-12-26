@@ -68,9 +68,11 @@ def test_ressuscita():
     n = {v: pm.NUMERO + i for v, i in r.PESSOAS.items()}
     vivo = [(1, 0x6100, False)] + [(1, n.get(v, 0x6100), False) for v in range(2, 7)]
     morto = [(a, b, v in n) for v, (a, b, _) in enumerate(vivo, 1)]
-    volta = [(a, 0x6100 if v == r.SEM_MARCA else b, False) for v, (a, b, _) in enumerate(vivo, 1)]
-    assert r.julgar({"inicio": vivo, "morreu": morto, "voltou": volta})[0] == 0
-    assert r.julgar({"inicio": vivo, "morreu": morto, "voltou": vivo})[0] == 1  # o sem marca tambem voltou: a marca nao faz falta
-    assert r.julgar({"inicio": vivo, "morreu": vivo, "voltou": volta})[0] == 2 == r.julgar({"inicio": vivo})[0]
+    perde = [(a, 0x6100 if v in r.SEM_MARCA else b, False) for v, (a, b, _) in enumerate(vivo, 1)]
+    todos = [(1, 0x6100, False)] * 6
+    st = {"inicio": vivo, "morreu": morto, "voltou": vivo, "passagem": perde}
+    assert r.julgar(st)[0] == 0 and "passagem" in r.julgar(st)[1][-1]
+    assert r.julgar({**st, "passagem": todos})[0] == 1  # uma marcada perdeu o corpo
+    assert r.julgar({**st, "passagem": vivo})[0] == 2 == r.julgar({**st, "morreu": vivo})[0] == r.julgar({"inicio": vivo})[0]
     m = r.marcas()
     assert max(m.values()) < 256 and len(set(m.values())) == len(m)

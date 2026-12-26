@@ -99,6 +99,19 @@ def dobrados(save):
     return sorted({nome for (nome, _), x in vistos.items() if len(x) > 1})
 
 
+def daqui(save, lida):
+    """so quem esta na area da equipe: o save tem tambem o recrutavel original, com o mesmo nome, no mapa dele"""
+    g, area = v.gam_de(save).read_bytes(), lida["equipe"]["Player1"]["area"]
+    o, n = struct.unpack_from("<II", g, 0x30)
+    perto = {}
+    for q in range(o, o + 352 * n, 352):
+        co, = struct.unpack_from("<I", g, q + 4)
+        if p.c.txt(g[q + 0x18:q + 0x20]).upper() == area:
+            b = g[co:]
+            perto[p.c.txt(b[0x280:0x2A0]).upper()] = {"ea": b[0x270], "fala": p.c.txt(b[0x2CC:0x2D4]).upper(), "roteiros": [p.c.txt(b[k:k + 8]).upper() for k in range(0x248, 0x270, 8)]}
+    return perto
+
+
 def despedidas(jogo):
     """{nome: conversa de despedida} da PDIALOG.2DA"""
     arq = next(x for x in (jogo / "override").iterdir() if x.name.lower() == "pdialog.2da")
@@ -122,7 +135,7 @@ def comparar(s, log, conversa):
         cobra(achado is not None and len(achado or []) == len(deve.split()) and all(x.startswith(q) for x, q in zip(achado, deve.split())), f"{rotulo}: deviam ser {deve}, sao {achado}")
     cobra(re.search(r"UVREF botao 0", log), "com 7o e 8o, a tela ofereceu um terceiro lugar")
     # o roteiro do proprio Minsc troca a MINSCP pela MINSCP_ quando ele sai
-    fora = {n.upper(): x for n, x in z["fora"].items()}
+    fora = z["daqui"]
     for q in QUEM:
         x = fora.get(q)
         cobra(x and x["ea"] == NEUTRO, f"{q} devia estar fora e neutro: {x and x['ea']}")
@@ -155,7 +168,7 @@ def main(argv=None):
             print(f"SEM PROVA: a partida nao chegou a {nome}")
             return 2
         lidas[nome] = p.ler(s)
-        lidas[nome]["dobrados"] = dobrados(s)
+        lidas[nome].update(dobrados=dobrados(s), daqui=daqui(s, lidas[nome]))
     ruim = comparar(lidas, log, despedidas(a.copia)) + [f"{n}: em dobro no save: {x['dobrados']}" for n, x in lidas.items() if x["dobrados"]]
     print(*ruim or ["o convidado sai pela tela e por roteiro com a conversa de despedida dele, e quem chega entra no lugar"], sep="\n")
     return int(bool(ruim))

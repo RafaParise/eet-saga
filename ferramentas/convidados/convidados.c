@@ -15,8 +15,8 @@
  * uvConvEscolha() -> poe os convidados na lista da tela "quem sai?", para poderem ser dispensados por ela;
  * uvConvChega() -> true uma vez, quando um convidado saiu e quem esperava lugar deve entrar no dele. Perguntar so depois do "Pronto": com gente a
  * espera o motor reabre a tela no mesmo quadro, e o Lua nunca a ve fechada (partida de 26/12, 15h22).
- * uvConvSobe() -> o nome do convidado que deve entrar na vaga que um da equipe deixou, ou nil; nil tambem em cena, conversa ou tela de escolha (volta
- * depois). uvConvSobe(true): o mesmo, e da a vaga por preenchida.
+ * uvConvEntra() -> o nome do convidado que deve entrar na vaga que um da equipe deixou, ou nil; nil tambem em cena, conversa ou tela de escolha (volta
+ * depois). uvConvEntra(true): o mesmo, e da a vaga por preenchida.
  * Sair (LeaveParty: a tela, a conversa ou o roteiro) faz com o convidado tudo o que faz com um da equipe: conversa de despedida, roteiros, itens da historia.
  * E, sem o Lua: para as condicoes InParty, IsValidForPartyDialogue e InPartyAllowDead, convidado conta como da equipe. */
 #define _GNU_SOURCE
@@ -320,7 +320,7 @@ static int l_acao(lua_State *L) {
 
 static void registra(void) {
     static const struct { const char *nome; int (*f)(lua_State *); } T[] = {
-        {"uvConvidados", l_lista}, {"uvConvSeleciona", l_seleciona}, {"uvConvTela", l_tela}, {"uvConvEstado", l_estado}, {"uvConvAcao", l_acao}, {"uvConvVaga", l_vaga}, {"uvConvLugar", l_lugar}, {"uvConvAceita", l_aceita}, {"uvConvEscolha", l_escolha}, {"uvConvChega", l_chega}, {"uvConvSobe", l_sobe}, {"uvConvDevolve", l_devolve}, {"uvConvDiag", l_diag}};
+        {"uvConvidados", l_lista}, {"uvConvSeleciona", l_seleciona}, {"uvConvTela", l_tela}, {"uvConvEstado", l_estado}, {"uvConvAcao", l_acao}, {"uvConvVaga", l_vaga}, {"uvConvLugar", l_lugar}, {"uvConvAceita", l_aceita}, {"uvConvEscolha", l_escolha}, {"uvConvChega", l_chega}, {"uvConvEntra", l_sobe}, {"uvConvDevolve", l_devolve}, {"uvConvDiag", l_diag}};
     lua_State *L = LUA;
     if (!L) return;
     getglobal(L, "uvConvEstado"); /* a interface recarregada comeca sem elas */

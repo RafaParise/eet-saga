@@ -21,12 +21,15 @@ def fases():
     ev, salva = pp.r.eval_, pp.r.eval_("SaveGame(1)")
     chama = [(5000, ev(f'ActionOverride(Player{p},ReallyForceSpellRES("SPWI123",Player{p}))')) for p in (1, 2, 3)]
     return [(1000, ev('SetGlobal("TUTFAM01","GLOBAL",1)')), *chama, (7000, salva), (30000, "game:SelectAll() uvC:MoveToArea('BD6100')"),
-            (70000, ev('SetGlobal("bd_finale","bd6100",5)')), (7000, salva), (2000, "uvLog('fim')")]
+            (70000, ev('SetGlobal("bd_finale","bd6100",5)')),
+            # a Imoen solta a equipe e, com 7, o jogo abre a tela "quem sai?", que congela o mundo: a troca do familiar só roda depois dela
+            (25000, ev('SetGlobal("UVIMO","GLOBAL",1)')), (2500, "uvSemImoen()"), (15000, "worldScreen:OnPickPartyDoneButtonClick()"),
+            (7000, salva), (2000, "uvLog('fim')")]
 
 
 def passos():
     return (pp.v.ABRE + "log:UVREF.faz.5[.] saves:dragonspear,1 log:UVREF.faz.6[.] espera:3 " + "pula:UVREF.faz.7[.] " * 2 + "espera:3 "
-            + "pula:UVREF.faz.8[.] " * 3 + "saves:masmorra,2 foto:masmorra").split()
+            + "pula:UVREF.faz.8[.] " * 3 + "espera:2 " + "log:UVREF.faz.11[.] " * 3 + "saves:masmorra,2 foto:masmorra").split()
 
 
 def comparar(lidas, gente, consertado):
@@ -49,7 +52,7 @@ def main(argv=None):
     ap.add_argument("--consertado", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
-    if not a.so_comparar and t.jogar(a, t.moldura(fases()), passos()):
+    if not a.so_comparar and t.jogar(a, pp.SEM_IMOEN + t.moldura(fases()), passos()):
         return 2
     lidas, gente = [], []
     for nome in ("dragonspear", "masmorra"):

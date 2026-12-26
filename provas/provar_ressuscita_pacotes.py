@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """provar_ressuscita_pacotes.py - P104, numa COPIA: o corpo novo volta depois de morrer e ressuscitar? (pc-linux, 26/12/2026)
 
-Quatro pessoas com corpo dos pacotes morrem e voltam, duas pela magia de 5o circulo (SPPR504) e duas pela de 7o (SPPR712). Tres levam a marca do gerar_corpo_fica.py da EET; a quarta NAO,
-de proposito: ela tem de perder o corpo, senao a prova nao mostra que e a marca que o devolve.
+Quatro pessoas com corpo dos pacotes morrem e voltam, duas pela SPPR504 e duas pela SPPR712; depois levam, vivas, a BDRESURR da passagem para Dragonspear. Em cada par, uma tem a marca do
+gerar_corpo_fica.py da EET e a outra NAO. As marcadas tem de ficar com o corpo em tudo; as outras mostram onde a marca faz falta (1a rodada, 26/12: na SPPR712 nao fez).
 As marcas saem das contas da EET, em memoria: o docs/modelos-marca.json dela nao e escrito. Tudo entra no override da copia so durante a partida.
 Uso: ~/.cache/eet-vaga.sh python3 provar_ressuscita_pacotes.py COPIA DESTINO [--so-comparar]      1 partida de ~3 min; a base e a do provar_pacotes.py (DESTINO/base-mo2)
-Saida 0 = os tres marcados voltam com o corpo e o sem marca nao; 1 = nao; 2 = falta prova. OLHAR ressuscita/voltou.png.
+Saida 0 = as marcadas ficam com o corpo em tudo, e a marca faz falta em algum passo; 1 = alguma marcada perdeu; 2 = falta prova. OLHAR ressuscita/passagem.png.
 """
 import sys
 from pathlib import Path
@@ -18,8 +18,8 @@ import provar_corpo_fica as pf
 
 p, E = q.p, q.E
 PESSOAS = {2: 13, 3: 14, 4: 15, 5: 13}  # vaga na equipe -> corpo (posicao em CORPOS), como em provar_pacotes.CASOS["mo2"]
-SEM_MARCA, VOLTA = 5, {2: "sppr504", 3: "sppr712", 4: "sppr504", 5: "sppr712"}
-PARADAS = ("inicio", "morreu", "voltou")
+SEM_MARCA, VOLTA = (3, 5), {2: "sppr504", 3: "sppr504", 4: "sppr712", 5: "sppr712"}
+PARADAS = ("inicio", "morreu", "voltou", "passagem")
 
 
 def marcas():
@@ -36,34 +36,38 @@ def magias(jogo):
     return {f"{n}.SPL": b for n, b in todas.items() if n in novos or n == "UVCORPO"}
 
 
+VE = "game:SelectAll() game:CenterOnGroupLeader() "
+
+
 def fases():
     m = marcas()
-    out = [(1500, "uvLog('comeca')"), (4000, " ".join(E(f'ActionOverride(Player{v},ApplySpellRES("UVB{m[pm.NUMERO + i]:03d}",Myself))') for v, i in PESSOAS.items() if v != SEM_MARCA))]
-    out += [(4000, E("SaveGame(1)")), (500, "uvLog('inicio.')")]
+    out = [(1500, "uvLog('comeca')"), (4000, " ".join(E(f'ActionOverride(Player{v},ApplySpellRES("UVB{m[pm.NUMERO + i]:03d}",Myself))') for v, i in PESSOAS.items() if v not in SEM_MARCA))]
+    out += [(4000, E("SaveGame(1)")), (500, VE + "uvLog('inicio.')")]
     out += [(6000, " ".join(E(f"ActionOverride(Player{v},Kill(Myself))") for v in PESSOAS)), (4000, E("SaveGame(1)")), (500, "uvLog('morreu.')")]
     for v, magia in VOLTA.items():
         out += [(14000, E(f'ActionOverride(Player1,ReallyForceSpellRES("{magia}",Player{v}))')), (300, f"uvLog('volta{v}.')")]
-    return out + [(4000, E("SaveGame(1)")), (500, "uvLog('voltou.')"), (6000, "uvLog('fim')")]
+    out += [(4000, E("SaveGame(1)")), (500, VE + "uvLog('voltou.')"), (6000, " ".join(E(f'ActionOverride(Player{v},ApplySpellRES("bdresurr",Myself))') for v in PESSOAS))]
+    return out + [(4000, E("SaveGame(1)")), (500, VE + "uvLog('passagem.')"), (6000, "uvLog('fim')")]
 
 
 PASSOS = ("log:UVREF.comeca log:UVREF.inicio[.] foto:inicio saves:inicio,0 log:UVREF.morreu[.] foto:morreu saves:morreu,0 " + " ".join(f"log:UVREF.volta{v}[.]" for v in VOLTA)
-          + " log:UVREF.voltou[.] foto:voltou saves:voltou,0 log:UVREF.fim")
+          + " log:UVREF.voltou[.] foto:voltou saves:voltou,0 log:UVREF.passagem[.] foto:passagem saves:passagem,0 log:UVREF.fim")
 
 
 def julgar(st):
     """(saida, linhas); st = {parada: [(raca, corpo, morto?)] da equipe}"""
     if any(not st.get(x) for x in PARADAS):
         return 2, ["falta save: " + ", ".join(x for x in PARADAS if not st.get(x))]
-    linhas, ruim = [], False
+    linhas, ruim, falta = [], False, []
     for v, i in PESSOAS.items():
-        a, m, d = (st[x][v - 1] for x in PARADAS)
-        if a[1] != pm.NUMERO + i or not m[2] or d[2]:
-            return 2, [f"pessoa {v}: corpo 0x{a[1]:04X} no inicio, morreu {m[2]}, voltou {not d[2]}: a partida nao mostra o que devia"]
-        ficou = d[1] == a[1]
-        certo = ficou != (v == SEM_MARCA)
-        ruim |= not certo
-        linhas.append(f"{'ok    ' if certo else 'ERRADO'} {pm.CORPOS[i][1]}{' (sem a marca)' if v == SEM_MARCA else ''}, {VOLTA[v]}: 0x{a[1]:04X} -> 0x{d[1]:04X}")
-    return int(ruim), linhas
+        a, m, *depois = (st[x][v - 1] for x in PARADAS)
+        if a[1] != pm.NUMERO + i or not m[2] or any(d[2] for d in depois):
+            return 2, [f"pessoa {v}: corpo 0x{a[1]:04X} no inicio, morreu {m[2]}, viva depois {[not d[2] for d in depois]}: a partida nao mostra o que devia"]
+        perdeu = [x for x, d in zip(PARADAS[2:], depois) if d[1] != a[1]]
+        ruim |= bool(perdeu) and v not in SEM_MARCA
+        falta += perdeu if v in SEM_MARCA else []
+        linhas.append(f"{pm.CORPOS[i][1]}, {VOLTA[v]}, {'SEM marca' if v in SEM_MARCA else 'marcada'}: " + " > ".join(f"0x{d[1]:04X}" for d in (a, *depois)))
+    return 1 if ruim else 0 if falta else 2, [*linhas, "a marca faz falta em: " + (", ".join(sorted(set(falta))) or "nenhum passo visto")]
 
 
 def main():

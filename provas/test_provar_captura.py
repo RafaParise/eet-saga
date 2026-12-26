@@ -15,4 +15,4 @@ def test_a_captura_acusa_o_familiar_que_some(monkeypatch):
 
 def test_a_cena_e_a_da_emboscada():
     f = [x for _, x in c.fases()]
-    assert "SPWI123" in f[1] and "SaveGame" in f[4] and "BD6100" in f[5] and "bd_finale" in f[6] and "SaveGame" in f[7]
+    assert "SPWI123" in f[1] and "SaveGame" in f[4] and "BD6100" in f[5] and "bd_finale" in f[6] and "uvSemImoen" in f[8] and "SaveGame" in f[10] and "log:UVREF.faz.11[.]" in c.passos()
