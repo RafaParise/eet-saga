@@ -47,7 +47,7 @@ def em(quem, *acoes):
     return " ".join(r.eval_(f'ActionOverride("{quem}",{a})') for a in acoes)
 
 
-def extras(convidados=True, familiares=True, deixados=False, capitulo="", desarmados=False):
+def extras(convidados=True, familiares=True, deixados=False, capitulo=""):
     """o que se faz antes da viagem, no lugar em que o save começa: [(ms, Lua)]"""
     ev = r.eval_
     cria = " ".join(f"C:CreateCreature('{f}') " + em(q, "SetNumTimesTalkedTo(1)", "ClearActions(Myself)") for q, f in dois.DOIS.items())
@@ -59,8 +59,6 @@ def extras(convidados=True, familiares=True, deixados=False, capitulo="", desarm
     chama = [(5000, ev(f'ActionOverride({q},ReallyForceSpellRES("SPWI123",{q}))')) for q in DONOS]  # uma de cada vez: juntas, só um nasce
     if not convidados:
         cria = vira = ""
-    if desarmados:
-        cria += f" C:CreateCreature('{PARADO}4') " + em(PARADO, "MakeGlobalOverride()", "SetNumTimesTalkedTo(1)", "ClearActions(Myself)", *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")))
     if not familiares:
         chama = [(1000, "")] * 3  # as fases contam igual com e sem eles
     return [(3000, ev('SetGlobal("TUTFAM01","GLOBAL",1)') + " " + cria), (4000, vira), (3000, capitulo), *chama, (2000, "uvLog('nomes')")]
@@ -87,7 +85,9 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False,
     assert "FCIWDELM" in base[3][1]
     # ao lado do lugar em que ele surge: de longe ele não vê o herói e não fala (esc-volta-c1 e c2, 26/12)
     base[3] = (base[3][0], r.eval_(f'ActionOverride(Player1,JumpToPoint({"[345.480]" if rota["tempo"] == 1 else "[1015.1375]"}))') + " " + cap)
-    return [base[0], *extras(convidados, familiares, deixados, antes, desarmados), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
+    if desarmados:  # nasce já na praça: criado antes, ficaria na área em que o save começa (p23 v1, 26/12)
+        marca += f" C:CreateCreature('{PARADO}4') " + em(PARADO, "MakeGlobalOverride()", "SetNumTimesTalkedTo(1)", "ClearActions(Myself)", *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")))
+    return [base[0], *extras(convidados, familiares, deixados, antes), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
 
 
 # esconde a interface logo depois de o conserto da EET rodar: o mesmo estado da partida que travou. Com ela escondida, o relógio da prova também para
@@ -252,6 +252,7 @@ def main(argv=None):
     ap.add_argument("--tranca", action="store_true")
     ap.add_argument("--consertado", action="store_true")
     ap.add_argument("--desarmados", action="store_true")
+    ap.add_argument("--conserto", type=Path, default=Path(__file__).with_name("convidados_desarmados.tph"), help="outro .tph no lugar do convidados_desarmados.tph, com --desarmados")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.equipe = a.equipe or equipe()
@@ -263,8 +264,7 @@ def main(argv=None):
     if not a.so_comparar:
         troca = {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("volta_do_vale.tph"), ("bg1001", "ar0406")).items()} if a.consertado else {}
         if a.desarmados:
-            assert not a.consertado, "um conserto por partida: os dois mexem no mesmo roteiro de área"
-            troca = {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("convidados_desarmados.tph"), ("idshcut1", "iwshcut1", "bg1001", "ar0406"), juntos=("pdialog.2da",)).items()}
+            troca |= {n if "." in n else f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, a.conserto, ("idshcut1", "iwshcut1"), outros=("fciwdelm.dlg",), juntos=("pdialog.2da",)).items()}
         onde = {n: next(x for x in (a.copia / "override").iterdir() if x.name.lower() == n) for n in troca}
         velhos = {n: x.read_bytes() for n, x in onde.items()}
         try:

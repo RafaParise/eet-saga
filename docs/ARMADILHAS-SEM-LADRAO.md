@@ -1,5 +1,5 @@
 # Armadilhas sem ladrão na equipe (P275)
-26/12/2026. **Decisão do Rafael (26/12): A, dentro dos livros.** Nada foi mudado no jogo ainda.
+26/12/2026. **Decisão do Rafael (26/12): A, dentro dos livros.** Nada foi mudado no jogo ainda. Motor provado e listas prontas em 26/12, à noite (fim deste arquivo): falta ele aprovar a tabela de fontes.
 
 ## O que os livros dizem
 | Fonte | O que diz | Serve para |
@@ -34,3 +34,43 @@ O ladrão continua o melhor: acha sem gastar magia, abre fechadura, rouba e arma
 - Baú e porta têm armadilha própria: tratar os três casos.
 - Experiência ao desarmar: a mesma do ladrão, uma vez só.
 - Listar todas as fontes de achar (magias, itens, kits, raças), uma por linha com sim ou não, e mostrar a ele.
+
+## Provado no motor (univo-core, 26/12, em partida: `provar_desarme.py`, saída 0)
+- O motor não confere classe: um clérigo desarma chão, baú e porta se a perícia Achar Armadilhas dele der. Só o botão da barra é do ladrão.
+- Conta: perícia + 1d10 contra a dificuldade da armadilha; 100 = nunca. Falhou, ela dispara. A experiência vem uma vez só (17 pontos nas da prova, divididos pela equipe).
+- O motor NÃO exige que ela já esteja revelada: essa parte da regra tem de ser do componente. Alvo fora da área derruba o jogo.
+- A própria armadilha se desliga por roteiro, sem dado e sem experiência: é o caminho do Dissipar Magia.
+
+## As armadilhas, por programa (`ferramentas/armadilhas.py JOGO`)
+Mágica = lança feitiço com nome. Mecânica = dardo, flecha, lâmina, veneno ou ácido. Duvidosa = cenário e cena, vistas uma a uma: ninguém desarma por aqui. Nenhuma = não lança nada (alarme de roubo, conversa, porta).
+Dificuldade 100 = o jogo quis que ninguém desarme, nem o ladrão: fica assim.
+
+| Jogo | magica | mecanica | duvidosa | nenhuma |
+|---|---|---|---|---|
+| BG1 | 185 (+44 de dificuldade 100) | 54 | 0 (+11 de dificuldade 100) | 62 (+289 de dificuldade 100) |
+| BG2 | 229 (+12 de dificuldade 100) | 75 (+7 de dificuldade 100) | 12 | 182 (+108 de dificuldade 100) |
+| BP | 12 | 7 | 2 | 2 (+1 de dificuldade 100) |
+| IWD1 | 140 (+7 de dificuldade 100) | 85 (+6 de dificuldade 100) | 3 | 112 (+8 de dificuldade 100) |
+| IWD2 | 96 (+107 de dificuldade 100) | 43 (+34 de dificuldade 100) | 12 (+1 de dificuldade 100) | 166 (+83 de dificuldade 100) |
+| SoD | 66 (+1 de dificuldade 100) | 36 | 1 (+4 de dificuldade 100) | 37 (+31 de dificuldade 100) |
+| ToB | 47 (+1 de dificuldade 100) | 12 | 14 | 58 (+9 de dificuldade 100) |
+| fora | 0 | 1 | 0 | 1 |
+
+## Quem acha, e quem passa a poder tentar (`ferramentas/fontes_armadilha.py JOGO`): APROVAR
+| Fonte | O que faz hoje | Tenta desarmar? | Motivo |
+|---|---|---|---|
+| Achar Armadilhas (clérigo; também pelo domínio e na escolha de poderes) | revela em volta | **sim** | regra A, item 2: revelou, conhece o lugar e o tipo |
+| Pergaminho Achar Armadilhas | revela | **sim** | é a mesma magia |
+| Achar Armadilhas da ordem de clérigo (`ohoord2`) | revela | **sim** | dom próprio, mesmo efeito |
+| Vara de Detecção de Armadilha | revela | **sim** | a mesma magia, por carga |
+| Símbolo de Sehanine Lunarco | revela | **sim** | a mesma magia, no item |
+| Cinismo +4 (espada) | revela | **sim** | a mesma magia, no item |
+| Penumbra (`cdgloom`) | revela | **sim** | a mesma; hoje não há onde consegui-la no jogo |
+| Visão do Cão da Lua | revela | **não** | é criatura evocada, sem mãos |
+| Ladrão e kits, multiclasses de ladrão, monge | perícia do motor | já desarmam | nada muda |
+| Poção de Percepção, Poção de Poder, Óleo das Segundas Chances, magia e pergaminho Sorte, Emoção: Esperança | somam na perícia | **não** | melhoram quem já tem o ofício; não o ensinam |
+| Trevo, Pé de Coelho, Cimitarra da Sorte, Amuleto do Harpista Mestre, Anel de Senso de Perigo, Espectroscópios Jansen, Cinturão de Gond, Cinto do Ladino Astuto, Arco de Corinth, Ferramenta Múltipla de Belib | somam na perícia | **não** | o mesmo |
+| Drow, duergar, svirfneblin, goblin, halfling (bônus de raça) | somam na perícia | **não** | o mesmo; o livro dá ao anão perceber, não desarmar |
+| Dissipar Magia (as versões de mago e de clérigo) | nada em armadilha | **só a mágica**, já revelada | Player's Handbook, p. 267 e 268 |
+
+Sacerdotes com perícia de ladrão (Demihuman Deities): falta conferir quais têm kit no jogo.

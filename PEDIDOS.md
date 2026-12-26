@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 107 |
-| Provado em cópia | 19 |
-| Em andamento | 47 |
+| Concluído | 105 |
+| Provado em cópia | 21 |
+| Em andamento | 49 |
 | Na fila | 19 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 83 |
 | Encerrado | 2 |
-| **Total** | **280** |
+| **Total** | **282** |
 
-## ✅ Concluído (107)
+## ✅ Concluído (105)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -60,8 +60,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P46 | Fichas completas: todo personagem com os campos que o EEKeeper mostra (scripts, marcas, resistências, atributos, biografia) preenchidos conforme a história, e biografias revisadas (traducao e digitacao) | Na versão final, auditoria de TODAS as fichas sem campo vazio indevido, com a lista do que mudou e a fonte de cada mudança |
 | P47 | EEKeeper como extensao do EET: editar personagem no meio do jogo sem quebrar atributos, magias e estados, depois de analisar os defeitos dele | Na versão final: editar um personagem num save, jogar, salvar e recarregar, e o comparar_personagem.py so mostra o que foi editado |
 | P48 | Icewind Dale (1 e 2): todos os mods de correções, pontas soltas, itens errados ou ocultos do original; nunca mod que inventa item; missão a mais só se fechar ponta solta | Docs com cada mod achado, sim ou não e motivo; os sim no WeiDU.log da versão final e o jogo passando no testar_jogo.py |
-| P50 | Continuidade total da equipe entre todos os jogos (Black Pits, BG1, SoD, IWD1, IWD2, BG2, ToB) no MESMO save, sem exportar personagem: status, XP, abates, inimigo mais poderoso e itens | Na versão final, comparar_personagem.py antes e depois de CADA passagem entre jogos sem nenhuma diferença fora do que a história tira |
-| P51 | Nenhum item se perde entre jogos se não for parte da história, inclusive os inuteis e livros, e os itens do Icewind Dale 1 e 2 voltam com a equipe | Na versão final, inventário contado (bolsas inclusive) antes e depois de cada passagem, IWD incluido; o que sumir tem o trecho da história que explica |
 | P52 | Colecao no fim da saga: juntar todos os itens acumulados em todos os jogos, livros e itens inuteis também | Na versão final, um lugar que guarda tudo sem limite que perca item, alcancavel em todos os jogos e no fim do Trono de Bhaal, com foto e contagem |
 | P53 | Mesmos mods de correção de bugs, melhorias, pontas soltas e itens sem uso valendo em TODOS os jogos da saga (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2); onde o mod não existir, um similar | Matriz mod x jogo em docs, sem célula vazia: cada uma com 'vale' (medido na versão final), 'similar: qual' ou 'impossível: motivo' |
 | P54 | Universo único: tudo que existe num jogo da saga (magias, itens e o resto) existe em todos os jogos, sem mudar a história original | Na versão final, contagem de itens e magias por jogo: todo item comum e toda magia de cada jogo alcançável nos outros, e a lista das exceções com motivo (item de enredo, único) |
@@ -125,7 +123,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P258 | Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms | Entregue ao Rafael: cada recrutável que evoca criatura específica (lista de programa sobre todas as fichas), o que os livros e o texto do jogo dizem, o que dá e o que não dá para fazer; ele leu e respondeu o que quer |
 | P274 | Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu | Entregue a ele o plano (docs/COMPANHEIROS-PLANO.md) com fases, regras, riscos e decisões em aberto; ele leu e respondeu |
 
-## 🧪 Provado em cópia (19)
+## 🧪 Provado em cópia (21)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -147,13 +145,17 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
 | P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
+| P232 | Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga | Na versão final: programa conta as anotações e as notas do jogador antes e depois de cada passagem (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2, ida e volta): 0 perdida sem motivo escrito; visto na tela do diário, com foto |
+| P233 | Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam | Na versão final: um livro por jogo na mochila ou na coleção (P52), com ícone próprio visto em foto, abre e mostra as anotações daquele jogo; não some em nenhuma passagem; saída 0 |
 | P235 | Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido | Na versão final: começo do SoD jogado com 6 na equipe, com foto: cada um em lugar que faz sentido (cama, quarto próprio ou de pé), sem mudar o que a história conta; ninguém preso ou perdido depois da cena; saída 0 |
 
-## 🔨 Em andamento (47)
+## 🔨 Em andamento (49)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P19 | Tudo em português do Brasil, inclusive interjeições e mods | 0 texto em inglês na versão final, fora o que estiver escrito aqui |
+| P50 | Continuidade total da equipe entre todos os jogos (Black Pits, BG1, SoD, IWD1, IWD2, BG2, ToB) no MESMO save, sem exportar personagem: status, XP, abates, inimigo mais poderoso e itens | Na versão final, comparar_personagem.py antes e depois de CADA passagem entre jogos sem nenhuma diferença fora do que a história tira |
+| P51 | Nenhum item se perde entre jogos se não for parte da história, inclusive os inuteis e livros, e os itens do Icewind Dale 1 e 2 voltam com a equipe | Na versão final, inventário contado (bolsas inclusive) antes e depois de cada passagem, IWD incluido; o que sumir tem o trecho da história que explica |
 | P83 | HUD completo do Icewind Dale 2 em toda a saga (BG1, SoD, BG2, ToB, IWD1, IWD2) | Na versão final: fotos do HUD, inventário, ficha, diário, mapa e magias com a cara do IWD2 em cada jogo, provas da interface em 0; lista do que o motor não permite |
 | P84 | Sub-raças do IWD2 num mod próprio, integrado ao jogo, no lugar do mod Subrace (que parece um remendo) | Na versão final: Subrace fora do WeiDU.log, o nosso no lugar, escolha dentro da tela de raça com a mesma cara do resto, foto e provas racas e subraca em 0 |
 | P86 | As mesmas regras em todos os jogos da saga | Ele escolhe A ou B em docs/COMO-FUNCIONA-O-IWD2.md e a conferência de regras sai 0 na versão final |
@@ -219,11 +221,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feiticos em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
-| P232 | Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga | Na versão final: programa conta as anotações e as notas do jogador antes e depois de cada passagem (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2, ida e volta): 0 perdida sem motivo escrito; visto na tela do diário, com foto |
-| P233 | Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam | Na versão final: um livro por jogo na mochila ou na coleção (P52), com ícone próprio visto em foto, abre e mostra as anotações daquele jogo; não some em nenhuma passagem; saída 0 |
 | P234 | Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod | Na versão final: lista das casas possíveis em cada jogo (mods públicos e lugares do próprio jogo), com a escolha dita a ele; em cada uma a equipe entra, descansa de graça, guarda itens em baú que não perde nada e volta depois; o mod da casa do SoD achado com fonte, ou dito que não foi achado; foto de cada uma |
 | P239 | Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost | Na versão final: programa lista 100% das áreas da saga com encontro de estrada, ponto de surgimento ou emboscada, e cada uma tem tabela sorteada com vários grupos que combinam com o lugar e o nível, com mago e clérigo entre eles, ou motivo escrito; inimigos de missão e da história intactos (programa em 0); mesma área visitada várias vezes em jogo dá grupos diferentes, com foto; saída 0 |
 | P240 | Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens | Na versão final: em todo encontro aleatório da saga o número de inimigos acompanha quantos são na equipe, contando os 2 convidados, com o mínimo por tamanho de equipe escrito em docs; medido em jogo com 1, 3, 6 e 8 pessoas; equipe pequena de nível 1 continua com chance de vencer; ganho de experiência medido antes e depois e dito a ele; o jogo não engasga com o grupo maior; saída 0 |
+| P281 | Icewind Dale 1 comeca sem nada; tudo o que se ganha nele (itens, livros, ouro, derrotas, inimigo mais forte, diário, notas) entra junto no Icewind Dale 2, da equipe e dos convidados | Na versão final, em partida: equipe e convidados chegam ao IWD1 sem nada; na ida ao IWD2 o que e da saga fica no baú e 100% do que veio do IWD1 chega com eles (item, carga, conteúdo de bolsa, ouro), contado no save; ficha (derrotas, inimigo mais forte, XP) e diário iguais antes e depois |
+| P282 | Voltar dos dois Icewind Dale para o lugar onde a saga parou com tudo o que se ganhou nos dois, sem perder nada fora do que a história tira, e poder usar e colecionar até o fim do Trono de Bhaal | Na versão final, em partida: do lugar de partida ao IWD1, ao IWD2 e de volta ao MESMO lugar, com 100% dos itens dos dois jogos, os da saga de volta do baú, convidados inclusive; e uma amostra desses itens segue na mochila, na bolsa e na Arca da Colecao até o fim do Trono |
 
 ## 💬 Aguarda decisão (3)
 

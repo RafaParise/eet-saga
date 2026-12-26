@@ -230,7 +230,7 @@ def test_a_ordem_de_andar_troca_de_ponto_e_acaba_quando_ela_chega(tmp_path):
 uvN, uvQ, vezes, chega = 5, 0, {}, false
 function Infinity_GetClockTicks() return 0 end
 function uvLe(n) return n == 'UVANDOU' and (chega and 1 or 0) or #vezes end
-function uvA(x) local q = x:match('Interrupt%(%[(.-)%]') if q then vezes[#vezes + 1] = q end end
+function uvA(x) local q = x:match('MoveToPoint%(%[(.-)%]') if q then vezes[#vezes + 1] = q end end
 function uvLog(x) print(x) end
 """ + e.extra([], 45, [(8, 6), (24, 18)]) + "uvLog = print while uvAnda() do end print(table.concat(vezes, ' ')) uvAndando, chega = 3, true assert(not uvAnda())")
     r = subprocess.run(["luajit", str(roda)], capture_output=True, text=True)

@@ -1,0 +1,68 @@
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import provar_cena_chegada as c  # noqa: E402
+
+JOGO = Path.home() / "Jogos/_prova-p167b"
+S = f"INFO: x={c.SABE}\n"
+VIVO = "UVREF vivo 1\nUVREF vivo 2\n"
+
+
+def test_sumiu_so_quando_a_conversa_acabou_e_a_vez_nao_foi_anotada():
+    boa = S + VIVO + "UVREF volta 1\n"
+    assert c.julgar(boa + S + VIVO + "UVREF volta 2\n", 2) == (False, 2, 0)
+    assert c.julgar(boa + S, 2) == (False, 1, 0)        # sabia do Hrothgar e a barra nao voltou
+    assert c.julgar(boa, 2) == (True, 1, 0)             # a segunda conversa nem terminou
+    assert c.julgar("", 2)[0]
+
+
+def test_conta_as_vezes_que_so_o_conserto_salvou():
+    rep = "UVCHEGA1,m_nValue=2\n"
+    assert c.julgar(S + rep + VIVO + "UVREF volta 1\n", 1) == (False, 1, 1)
+    assert c.julgar(S + VIVO + rep + VIVO + "UVREF volta 1\n", 1) == (False, 1, 0)
+    assert c.julgar(S + rep, 1) == (False, 0, 0)
+
+
+def test_cada_vez_recarrega_e_so_escape_aperta_tecla():
+    fs = c.fases(3, "000000001-x")
+    assert sum("LoadGame('000000001-x')" in x for _, x in fs) == 2
+    assert "Escape" in c.passos(2, True) and "Escape" not in c.passos(2, False)
+
+
+def test_a_vez_so_conta_com_a_conversa_desta_vez(tmp_path):
+    """logo depois do LoadGame a variavel ainda vale 1, da vez passada"""
+    roda = tmp_path / "x.lua"
+    corpo = "".join(f"function() {x} end," for _, x in c.fases(2, "s"))
+    roda.write_text(f"""
+uvN, uvQ, sabe, saiu = 1, 0, 1, {{}}
+function Infinity_GetClockTicks() return 0 end
+function uvLe() return sabe end
+function uvLog(x) saiu[#saiu + 1] = x end
+function uvFala() end function uvTick() end
+loadScreen = {{LoadGame = function() end}}
+{c.LUA}
+local fs = {{{corpo}}}
+local function anda(n) for _ = 1, n do local f = fs[uvN] uvN = uvN + 1 if f then f() end end end
+uvFala() anda(4) assert(table.concat(saiu, ',') == 'fala 1,comeca,volta 1')
+anda(5) assert(#saiu == 3) uvFala() anda(3) assert(table.concat(saiu, ',', 4) == 'fala 2,volta 2,fim')
+local agora, foi = 0, nil
+function Infinity_GetClockTicks() return agora end
+worldScreen, e = 'mundo', {{GetActiveEngine = function() return foi or 'opcoes' end, SelectEngine = function(_, m) foi = m end}}
+for _, t in ipairs({{5000, 6000, 8000}}) do agora = t uvTick() end assert(foi == 'mundo')
+""")
+    q = subprocess.run(["luajit", str(roda)], capture_output=True, text=True)
+    assert q.returncode == 0, q.stderr
+
+
+@pytest.mark.skipif(not (JOGO / "override").is_dir(), reason="sem a copia")
+def test_o_conserto_entra_uma_vez_so_e_guarda_o_resto():
+    rc = pytest.importorskip("roteiro_consertado")
+    uma, duas = (rc.consertar(JOGO, c.TPH, ["id1006"], vezes=n)["id1006"] for n in (1, 2))
+    assert uma[0] == duas[0]
+    t = uma[1]
+    assert t.count("UnhideGUI()") == 1 and t.count("HideGUI()") == 1
+    assert t.index("UVCHEGAT") < t.index("CHAPTER_BREAK_0") and 'StartCutSceneEx("EHHROTHT"' in t

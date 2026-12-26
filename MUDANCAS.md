@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P51 reaberto: na versão final o saque do Icewind Dale ainda some na volta
+- Bloco 90: desenho novo do 1780, a cena decide (parise-linux)
+- Bloco 90: como o 1780 marca os convidados e a hipótese do descanso (parise-linux)
+- P281 e P282: o que se ganha no Icewind Dale 1 vai ao 2, dentro da história
+- P275: armadilhas da saga por tipo e quem as acha, por programa; P50 reaberto; bloco 90
 - 1750 (volta com itens), 1760 (livros da saga) e 1770 (diário do Icewind Dale fica) no mod; montagem desfaz a grafia antes
 - Univo P50: a volta do Icewind Dale destruia tudo o que a equipe trazia
 - Bloco 89: queda fechada, resgate da Dynaheir em 0, remendo da morte do convidado a espera da última prova

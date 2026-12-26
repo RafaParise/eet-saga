@@ -1,0 +1,43 @@
+// chegada_do_vale.tph - a chegada ao Icewind Dale 1 nao trava mais sem interface (P50; telemetria, 26/12/2026)
+// Na ida o ID1006 esconde a interface, e quem a devolve e a cena EHHROTHC, depois do "Ate logo" ao Hrothgar: uma vez so. Escape apertado nessa hora: a cena roda ate o fim
+// (o Hrothgar some), e a interface continua escondida; sem ela nao se salva nem se abre nada. Aqui a devolucao se repete tres vezes, depois que a cena acabou: a primeira 8 s
+// depois da conversa, as outras de 3 em 3. Interface a vista: repetir nao faz nada. E o mesmo remedio do volta_do_vale.tph (pc-linux, P82), que cuida da volta.
+// Pelo CONTEUDO; rodar duas vezes da no mesmo. Nenhuma fala muda. Medida: test_provar_cena_chegada.py; partida: provar_cena_chegada.py
+ACTION_IF FILE_EXISTS_IN_GAME ~id1006.bcs~ BEGIN
+  COPY_EXISTING ~id1006.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~HideGUI()~ uv_esconde
+      COUNT_REGEXP_INSTANCES ~UVCHEGA1~ uv_ja
+      PATCH_IF uv_esconde = 0 BEGIN PATCH_WARN ~ID1006: nao esconde mais a interface; nada a fazer~ END
+      PATCH_IF uv_esconde > 0 AND uv_ja = 0 BEGIN
+        SPRINT uv_novo ~IF
+  Global("Know_Hrothgar","GLOBAL",1)
+  Global("UVCHEGA1","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("UVCHEGA1","GLOBAL",1)
+    SetGlobalTimer("UVCHEGAT","GLOBAL",8)
+    Continue()
+END
+
+IF
+  GlobalGT("UVCHEGA1","GLOBAL",0)
+  GlobalLT("UVCHEGA1","GLOBAL",4)
+  !GlobalTimerNotExpired("UVCHEGAT","GLOBAL")
+THEN
+  RESPONSE #100
+    IncrementGlobal("UVCHEGA1","GLOBAL",1)
+    SetGlobalTimer("UVCHEGAT","GLOBAL",3)
+    SetCutSceneLite(FALSE)
+    EndCutSceneMode()
+    UnhideGUI()
+    Continue()
+END
+
+~
+        INSERT_BYTES 0 STRING_LENGTH ~%uv_novo%~
+        WRITE_ASCIIE 0 ~%uv_novo%~
+      END
+    END
+  BUT_ONLY
+END

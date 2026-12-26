@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 107 de 280 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 105 de 282 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -37,10 +37,10 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
 | **Sete campanhas numa instalação** | Jogos separados | Black Pits 1 e 2, Baldur's Gate 1, Dragonspear, Baldur's Gate 2 com o Trono de Bhaal, Icewind Dale 1 e 2, em ordem cronológica e escolhíveis no menu | EET e extensões | P1 ✅ P2 ✅ |
-| **A mesma equipe do começo ao fim** | Cada jogo recomeça a equipe ou pede exportação | Níveis, experiência, itens, bolsas com o conteúdo, ouro, abates e inimigo mais forte seguem no mesmo save | 880 | P50 ✅ P6 ✅ P56 ✅ |
+| **A mesma equipe do começo ao fim** | Cada jogo recomeça a equipe ou pede exportação | Níveis, experiência, itens, bolsas com o conteúdo, ouro, abates e inimigo mais forte seguem no mesmo save | 880 | P50 🔨 P6 ✅ P56 ✅ |
 | **Black Pits como prólogo** | Campanha isolada | Vem antes do BG1, no nível 1, e a equipe continua dele | 880 | P5 ✅ |
 | **Ida e volta ao Vale do Vento Gelado** | Não existe | No meio da saga, por um feitiço acidental do próprio personagem; Maladernoth, o lugar e o baú continuam | 810 | P3 ✅ P4 ✅ |
-| **Nada se perde nas passagens** | De Dragonspear para o BG2, o ouro e quase todos os itens somem | O que não é parte da história volta, inclusive livros e itens sem uso aparente | 880 | P51 ✅ |
+| **Nada se perde nas passagens** | De Dragonspear para o BG2, o ouro e quase todos os itens somem | O que não é parte da história volta, inclusive livros e itens sem uso aparente | 880 | P51 🔨 |
 | **Arca da Coleção** | Não há onde guardar uma saga inteira | Uma arca à venda em todos os jogos; todas abrem o mesmo conteúdo | 910 | P52 ✅ |
 | **Mapa-múndi com todos os jogos** | Um mapa por jogo | Um mapa só, com o Icewind Dale 2 | Worldmap | P8 ✅ |
 | **Universo único** | Magias, poções e munições existem só no jogo delas | O que é comum num jogo está à venda nos outros, inclusive as armas do Icewind Dale 2 e as balas atordoantes | 790 940 960 | P54 ✅ |
@@ -294,8 +294,8 @@ Ainda sem lugar nas seções acima.
 - P229 🔨 Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair
 - P230 💡 Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe
 - P231 🔨 Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia
-- P232 📋 Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
-- P233 📋 Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
+- P232 🧪 Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
+- P233 🧪 Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
 - P234 📋 Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod
 - P235 🧪 Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
 - P236 🔨 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
@@ -343,6 +343,8 @@ Ainda sem lugar nas seções acima.
 - P278 💡 Familiar guardado aparece no dono, como o texto dele diz (o pseudodragão com a cabeça para fora da bolsa é o exemplo): vale para todos os familiares em que couber
 - P279 💡 Bolsa carregada por companheiro animal ou familiar aparece no corpo dele, como no personagem; arma e item equipados aparecem no corpo, e o que está só no inventário não aparece
 - P280 💡 Modelos novos feitos para as duas formas de gráfico do jogo (a lisa e a de pixel, que ele mais usa), sem contorno preto desenhado
+- P281 📋 Icewind Dale 1 comeca sem nada; tudo o que se ganha nele (itens, livros, ouro, derrotas, inimigo mais forte, diário, notas) entra junto no Icewind Dale 2, da equipe e dos convidados
+- P282 📋 Voltar dos dois Icewind Dale para o lugar onde a saga parou com tudo o que se ganhou nos dois, sem perder nada fora do que a história tira, e poder usar e colecionar até o fim do Trono de Bhaal
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
@@ -387,10 +389,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 280 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 282 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 129 componentes, um a um |
 
-Em números: 487 programas em Python e 1531 testes automáticos.
+Em números: 491 programas em Python e 1542 testes automáticos.
 
 ## Como o trabalho é conferido
 

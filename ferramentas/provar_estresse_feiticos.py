@@ -191,14 +191,14 @@ function uvFecha()
   end
 end
 -- a equipe tem de andar DEPOIS da luta, mas pelo relogio do mundo: um Parar o Tempo atrasado (36 s) congela todos, e a ordem dada nele se perde (26/12)
--- cada tentativa vai para outro ponto, todos no centro de uma casa do mapa de busca: em outro lugar qualquer o jogo para a pessoa no centro mais perto e a ordem nunca termina
+-- cada tentativa vai para outro ponto, todos no centro de uma casa do mapa de busca: MoveToPoint, e nao o NoInterrupt: esse nao aceita cancelar, e quem travou num gargalo ouviu 1 ordem de 7 (26/12)
 uvAndando = 0
 function uvAnda()  -- true = ainda nao chegou: a fase volta para a vez dela
   if uvLe('UVANDOU') > 0 then uvLog('andou em ' .. uvAndando) return false end
   if uvAndando >= 50 then uvLog('nao andou, ouviu ' .. uvLe('UVOUVIU')) return false end
   if uvAndando % 8 == 0 then
     uvA('ActionOverride("UVT1",ClearActions(Myself))') uvA('ActionOverride("UVT1",IncrementGlobal("UVOUVIU","GLOBAL",1))')
-    uvA('ActionOverride("UVT1",MoveToPointNoInterrupt([' .. uvPontos[uvAndando / 8 % #uvPontos + 1] .. ']))') uvA('ActionOverride("UVT1",SetGlobal("UVANDOU","GLOBAL",1))')
+    uvA('ActionOverride("UVT1",MoveToPoint([' .. uvPontos[uvAndando / 8 % #uvPontos + 1] .. ']))') uvA('ActionOverride("UVT1",SetGlobal("UVANDOU","GLOBAL",1))')
   end
   uvAndando = uvAndando + 1
   uvN, uvQ = uvN - 1, Infinity_GetClockTicks() + 3000

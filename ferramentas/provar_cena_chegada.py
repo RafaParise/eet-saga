@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""provar_cena_chegada.py - P50, numa COPIA: na chegada ao Icewind Dale 1 a interface volta sempre depois da conversa com o Hrothgar?
+
+  python3 provar_cena_chegada.py COPIA DESTINO --base SAVE_NA_ID1006 [--escape] [--conserto] [--vezes 8] [--so-comparar]     ~1 min por vez
+
+Uma partida recarrega o save da chegada e repete a cena e a conversa (a viagem inteira leva 5 min por amostra). O relogio da prova mora na barra do jogo: se a interface nao volta
+(EHHROTHC), ele para e a vez nao e anotada. --escape aperta Escape de 3 em 3 s desde que a conversa abre, como o jogador impaciente; --conserto joga com o chegada_do_vale.tph, posto e tirado do override.
+O save: a pasta `chegada` que o provar_viagem.py guarda, a gravacao mais nova.
+Saida 0 = a interface voltou todas as vezes; 1 = sumiu e nao voltou; 2 = sem prova: a conversa nao terminou.
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path.home() / "Projetos/univo-core/entregas-eet"))
+import prova_rapida as p  # noqa: E402
+
+TPH = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/chegada_do_vale.tph"
+GANCHOS = {"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}
+SABE = "KNOW_HROTHGAR,m_nValue=1"
+# uvFalou: a conversa desta vez abriu (logo depois do LoadGame a variavel ainda vale 1, da vez passada). vivo: a barra do jogo esta na tela
+LUA = """
+local fala, tique, pulso, fora, vez = uvFala, uvTick, 0, 0, 0
+function uvFala() if not uvFalou then uvFalou = true vez = vez + 1 uvLog('fala ' .. vez) end return fala() end
+function uvTick()
+  local t = Infinity_GetClockTicks()
+  if uvFalou and uvLe('KNOW_HROTHGAR') == 1 and t - pulso > 1000 then pulso = t uvLog('vivo ' .. t) end
+  -- fora da cena o Escape abre as Opcoes, e o mundo para: fecha, como o jogador faria
+  if e:GetActiveEngine() == worldScreen then fora = 0 elseif fora == 0 then fora = t elseif t - fora > 2000 then fora = 0 uvLog('fecha o menu') e:SelectEngine(worldScreen) end
+  return tique()
+end
+"""
+
+
+def fases(vezes, save):
+    fs = [(500, "uvLog('comeca')")]
+    for k in range(1, vezes + 1):
+        if k > 1:
+            fs.append((6000, f"uvFalou = false loadScreen:LoadGame('{save}')"))
+        fs += [(14000, "if not uvFalou or uvLe('KNOW_HROTHGAR') ~= 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 500 return end"), (500, f"uvLog('volta {k}')")]
+    return [*fs, (500, "uvLog('fim')")]
+
+
+def passos(vezes, escape):
+    aperta = "tecla:Escape espera:3 " * 15 if escape else ""
+    return "".join(f"log:UVREF.fala.{k}[^0-9]* " * 3 + aperta + f"log:UVREF.volta.{k}[^0-9]* " * 4 for k in range(1, vezes + 1)) + "foto:fim"
+
+
+def julgar(log, vezes):
+    """(sem prova?, vezes com a interface, vezes em que ela so voltou pela repeticao do conserto)"""
+    partes = log.split(SABE)[1:]
+    n = sum(f"UVREF volta {k}\n" in log for k in range(1, vezes + 1))
+    salvas = sum("UVCHEGA1,m_nValue=2" in x and len(re.findall("UVREF vivo", x.split("UVCHEGA1,m_nValue=2")[0])) < 2 and "UVREF vivo" in x.split("UVCHEGA1,m_nValue=2")[1] for x in partes)
+    return n < vezes and len(partes) <= n, n, salvas
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--base", type=Path, required=True)
+    ap.add_argument("--escape", action="store_true")
+    ap.add_argument("--conserto", action="store_true")
+    ap.add_argument("--vezes", type=int, default=8)
+    ap.add_argument("--so-comparar", action="store_true")
+    o = ap.parse_args(argv)
+    nome = ("com" if o.conserto else "sem") + ("-escape" if o.escape else "")
+    if not o.so_comparar:
+        over, antes, b = o.copia / "override", None, None
+        if o.conserto:
+            import roteiro_consertado as rc
+            b = rc.consertar(o.copia, TPH, ["id1006"])["id1006"][0]
+        arq = next(x for x in over.iterdir() if x.name.lower() == "id1006.bcs")
+        antes = arq.read_bytes()
+        try:
+            if b:
+                p.troca(arq, b)
+            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name)}, {nome: passos(o.vezes, o.escape)}, base=o.base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=150 + 80 * o.vezes)
+        finally:
+            p.troca(arq, antes)
+    sem, n, salvas = julgar((o.destino / nome / "jogo.log").read_text(encoding="utf-8", errors="replace"), o.vezes)
+    print(f"{nome}:", f"SEM PROVA, parou na {n + 1}a vez antes do fim da conversa" if sem else f"a interface voltou {n} de {o.vezes}" + ("" if n == o.vezes else f"; sumiu na {n + 1}a") + (f"; {salvas} pela repeticao do conserto" if o.conserto else ""))
+    return 2 if sem else int(n < o.vezes)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
