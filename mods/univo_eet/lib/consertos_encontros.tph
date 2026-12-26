@@ -1,0 +1,6 @@
+// consertos_encontros.tph (1660) - inimigos sorteados em bandos, em número à altura da equipe (P239 e P240; univo-core, 26/12/2026)
+// univo_eet/bandos/ e gerado NA HORA: python3 encontros_montar.py montar JOGO JOGO/univo_eet/bandos (pasta vazia). DEPOIS de tudo que mexe em area, spawngrp.2da
+// ou nas fichas de encontros_montar.FICHAS; ANTES do 1610 (salvaguarda), que le as fichas novas. Confere: encontros_montar.py conferir JOGO sai 0
+COPY ~univo_eet/bandos~ ~override~
+COPY_EXISTING ~uvencbc.cre~ ~override~ SAY NAME1 ~Clériga dos bandidos~ SAY NAME2 ~Clériga dos bandidos~
+COPY_EXISTING ~uvencbm.cre~ ~override~ SAY NAME1 ~Maga dos bandidos~ SAY NAME2 ~Maga dos bandidos~

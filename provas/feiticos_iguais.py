@@ -41,9 +41,14 @@ def raio(l, ids, proj):
 IMUNE = {15: "elfo é imune", 19: "meio-elfo é imune", 36: "só bons", 183: "só maus", 1: "morto-vivo é imune"}  # linhas da SPLPROT.2DA
 
 
-def imunes(efeitos, nome):
-    """quem o proprio feitico deixa de fora (efeitos 318 e 324 contra ele mesmo); a linha 63 e so a marca de esquiva"""
-    v = {(e["p1"], e["p2"]) for e in efeitos if e["op"] in (318, 324) and e["res"] == nome and not e["fundo"] and e["p2"] != 63}
+def marcas(l):
+    """linhas da SPLPROT que nao sao imunidade: a 63 (esquiva) e as UV_INCHADA do componente 1250, que so trocam o feitico pela sombra; pelo nome, porque o numero muda a cada montagem"""
+    return {63} | {int(x.split("_")[0]) for x in l.ler("splprot", "2da").decode("latin-1").split() if re.fullmatch(r"\d+_UV_(NAO_)?INCHADA\w*", x)}
+
+
+def imunes(efeitos, nome, fora=frozenset({63})):
+    """quem o proprio feitico deixa de fora (efeitos 318 e 324 contra ele mesmo), sem as linhas de 'fora' (marcas)"""
+    v = {(e["p1"], e["p2"]) for e in efeitos if e["op"] in (318, 324) and e["res"] == nome and not e["fundo"] and e["p2"] not in fora}
     return tuple(sorted({IMUNE.get(y, "tem outros imunes") if not x else "tem outros imunes" for x, y in v})), tuple(sorted(v))
 
 
@@ -56,7 +61,7 @@ def projeteis(l):
     return out
 
 
-def digital(l, ids, nome, cedo):
+def digital(l, ids, nome, cedo, fora=frozenset({63})):
     """{nivel: (efeitos, uso)}: uso = (alvo, alcance, raio, quem a area poupa, imunes)"""
     d, out = l.ler(nome, "spl"), {}
     for nv in (n for n in NIVEIS if n >= cedo):
@@ -66,7 +71,7 @@ def digital(l, ids, nome, cedo):
         tudo = g.colher(l.ler, "saga", nome, nv)
         ef = tuple(sorted(limpo(e) for e in tudo if e["op"] not in ENFEITE and not (e["op"] in g.SEGUE["saga"] and e["op"] not in (111, 122))
                           and not (e["op"] == 146 and e["res"].startswith("dw#"))))
-        out[nv] = (ef, (d[b + 0xC], struct.unpack_from("<H", d, b + 0xE)[0], *raio(l, ids, struct.unpack_from("<H", d, b + 0x26)[0]), imunes(tudo, nome)))
+        out[nv] = (ef, (d[b + 0xC], struct.unpack_from("<H", d, b + 0xE)[0], *raio(l, ids, struct.unpack_from("<H", d, b + 0x26)[0]), imunes(tudo, nome, fora)))
     return out
 
 
@@ -209,8 +214,8 @@ def escondidos(l, m, tem, esconde):
 
 def pares(l, m, usa):
     """[(tipo da igualdade, a, b, medidas de a, medidas de b)]"""
-    ids = projeteis(l)
-    d = {n: digital(l, ids, n, 2 * m[n][1] - 1) for n in usa}
+    ids, fora = projeteis(l), marcas(l)
+    d = {n: digital(l, ids, n, 2 * m[n][1] - 1, fora) for n in usa}
     out = []
     for a, b in itertools.combinations(sorted(usa), 2):
         c = compara(d[a], d[b])

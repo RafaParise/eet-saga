@@ -36,4 +36,4 @@ Vida extra do dono e perda de Constituição: só no familiar.
 - Morte em pedaços ("Restos Mortais", BDBONE01): só Resurrection traz de volta. Desintegrado: sem corpo.
 - RISCO: corpo de companheiro deixado para trás ao descansar ou viajar = perdido para sempre. Hoje o morto guarda o retrato e o templo o levanta sem corpo. Proposta: antes de descansar ou viajar, aviso "o corpo de X ficou", com a opção de recolher.
 - Recrutável morto só vira item depois de provar que romance, missão e roteiro que perguntam por ele (Dead, InParty) seguem iguais.
-- Limite: SUMMLIMT.2DA = 5 comuns e 1 celestial (não 6). O motor conta pelo gênero SUMMONED (6); os 222 familiares da candidata têm gênero 4 ou 1: já ficam fora da conta. Companheiro novo: nunca gênero 6. Livros: limite por magia, sem teto geral [CONFERIR no PHB].
+- Limite: SUMMLIMT.2DA = 5 comuns e 1 celestial (não 6). O motor conta pelo gênero SUMMONED (6); os 222 familiares da candidata têm gênero 4 ou 1: já ficam fora da conta. Companheiro novo: nunca gênero 6 nem 9. Decisão do Rafael (26/12): manter. Texto completo: `docs/LIMITE-EVOCADOS.md`.

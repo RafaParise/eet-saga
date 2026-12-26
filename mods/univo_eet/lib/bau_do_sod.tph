@@ -1,0 +1,26 @@
+// bau_do_sod.tph - o que a equipe deixou no bau do acampamento do Siege of Dragonspear nao some na ida para o BG2 (P234; parise-linux, 26/12/2026)
+// O bau viaja sozinho: palacio (BD0103) > BD1000 > BD7100 > acampamento da coalizao (BD3000). Depois disso nenhum roteiro o le, e a area fica inalcancavel no BG2.
+// O univo_continuidade ja devolve a MOCHILA da equipe nos escombros da saida da masmorra (AR0700, UVESCOMB). Aqui os baus da viagem vao junto, na mesma hora.
+// So acrescenta quatro linhas depois da que ja existe; nenhuma fala. Instalar DEPOIS do univo_continuidade. Rodar duas vezes da no mesmo.
+// Medida: test_bau_do_sod.py; partida: provar_bau_sod.py
+ACTION_IF FILE_EXISTS_IN_GAME ~ar0700.bcs~ AND FILE_EXISTS_IN_GAME ~bd3000.bcs~ BEGIN
+  COPY_EXISTING ~ar0700.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~MoveContainerContents("BD3000\*PlayerChest00","AR0700\*UVESCOMB")~ bau_ja
+      COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~MoveContainerContents("AR0602\*K#ImportContainer","AR0700\*UVESCOMB")~ bau_linha
+      PATCH_IF bau_ja = 0 BEGIN
+        PATCH_IF bau_linha = 1 BEGIN
+          REPLACE_TEXTUALLY CASE_INSENSITIVE EVALUATE_REGEXP ~MoveContainerContents("AR0602\*K#ImportContainer","AR0700\*UVESCOMB")~ ~MoveContainerContents("AR0602*K#ImportContainer","AR0700*UVESCOMB")
+    MoveContainerContents("BD3000*PlayerChest00","AR0700*UVESCOMB")
+    MoveContainerContents("BD7100*PlayerChest00","AR0700*UVESCOMB")
+    MoveContainerContents("BD1000*PlayerChest00","AR0700*UVESCOMB")
+    MoveContainerContents("BD0103*PlayerChest00","AR0700*UVESCOMB")~
+        END ELSE BEGIN
+          PATCH_WARN ~bau do SoD: falta em ar0700.bcs a devolucao do univo_continuidade (%bau_linha%); instalar depois dele, nada trocado~
+        END
+      END
+    END
+  BUT_ONLY
+END ELSE BEGIN
+  WARN ~bau do SoD: falta ar0700.bcs ou bd3000.bcs, nada trocado~
+END

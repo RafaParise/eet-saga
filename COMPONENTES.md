@@ -134,5 +134,8 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1630 | Diário: uma missão que ganha tarefa nova volta para as missões em curso. E também: a conversa do comerciante da Sete Sóis, a página das magias de Xan e Quayle e a força no arremesso de três adagas |
 | 1640 | Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados |
 | 1650 | Retratos do sétimo e do oitavo da equipe, com mochila, ficha e magias |
+| 1660 | Encontros sorteados em bandos coerentes, em número à altura da equipe |
 | 1680 | Abertura de Siege of Dragonspear: a equipe não dorme mais no chão; entra de pé pela porta quando a Imoen sai |
 | 1690 | Inimigo aprisionado por magia também conta como caído: ondas, portas e missões que esperavam por ele não travam mais |
+| 1700 | O familiar atravessa de um jogo ao outro e acompanha o dono que sai da equipe |
+| 1710 | O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn |

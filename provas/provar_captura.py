@@ -50,6 +50,7 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--base", type=Path, default=BASE)
     ap.add_argument("--consertado", action="store_true")
+    ap.add_argument("--instalado", action="store_true", help="a cópia já tem o conserto: nada é posto, e a vida extra tem de subir")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.so_comparar and t.jogar(a, pp.SEM_IMOEN + t.moldura(fases()), passos()):
@@ -63,7 +64,7 @@ def main(argv=None):
         lidas.append(pp.ler(s))
         gente.append(t.fam.ler(s))
         print(f"{nome}: {lidas[-1]['area']}, {len(lidas[-1]['fichas'])} na equipe, familiares {t.bichos(gente[-1])}")
-    ruim = comparar(lidas, gente, a.consertado)
+    ruim = comparar(lidas, gente, a.consertado or a.instalado)
     print(*ruim or ["os três familiares chegaram ao BG2 na idade nova, com os mesmos donos"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 

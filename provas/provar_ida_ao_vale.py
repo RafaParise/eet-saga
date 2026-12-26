@@ -4,11 +4,12 @@
 É a provar_viagem.py da EET (a conversa com o Maladernoth, a cena de ida e a de volta do próprio jogo) com mais cinco ao lado: Minsc e Dynaheir como
 7º e 8º, e o familiar do protagonista e de dois criados. Um dos familiares leva um item de marca. Confere em cada parada quem está com a equipe,
 e na volta: vida, itens e dono de cada um, e a equipe pelas mesmas contas da prova da EET.
-Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--so-comparar]     ~4 min
+Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--tranca] [--consertado] [--so-comparar]     ~4 min
      --segunda: Athkatla e Icewind Dale 2 (IW1000); sem ela, Barba de Ulgoth e Icewind Dale 1 (ID1006)
      --mochila: o familiar do 2º viaja guardado na mochila do dono
      --sem-convidados, --sem-familiares: controle, para saber de quem é o defeito
-     --deixados: os convidados ficam em outra área, ainda convidados, e a equipe viaja sem eles (foi assim que a volta do 1 travou em 26/12)
+     --deixados: os convidados ficam em outra área, ainda convidados, e a equipe viaja sem eles (a volta do 1 travou assim em 26/12, mas repetir não a trava)
+     --tranca: esconde a interface logo depois do conserto da EET, como na partida que travou; --consertado: joga com o volta_do_vale.tph posto só durante a prova
 Saída 0 = os cinco foram e voltaram iguais; 1 = sumiu ou mudou algo; 2 = a partida não chegou lá
 """
 import argparse
@@ -21,6 +22,7 @@ sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/fe
 
 import provar_dois_convidados as dois  # noqa: E402
 import provar_viagem as vi  # noqa: E402
+import roteiro_consertado as rc  # noqa: E402
 
 p, r, v, c = vi.p, vi.r, vi.v, vi.c
 BASE = Path.home() / ".cache/eet-prova-volta/base"
@@ -70,10 +72,24 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False)
     return [base[0], *extras(convidados, familiares, deixados, cap), base[1], (9000, marca), *base[2:]]
 
 
-def lua(rota, mochila=False, **quem):
+# esconde a interface logo depois de o conserto da EET rodar: o mesmo estado da partida que travou. Com ela escondida, o relógio da prova também para
+TRANCA = """
+uvTickSemTranca = uvTick
+function uvTick()
+  if not uvTrancou and Infinity_GetScriptVarInt('UVVOLTOU%d') == 1 then
+    uvTrancou = true
+    uvLog('tranca')
+    uvA('StartCutSceneMode()') uvA('SetCutSceneLite(TRUE)') uvA('HideGUI()')
+  end
+  return uvTickSemTranca()
+end
+"""
+
+
+def lua(rota, mochila=False, tranca=False, **quem):
     acha = ", ".join(f"'{x}'" for x in vi.ACHA + rota["falas"] + (["mochila"] if mochila else []))
     fala = re.sub(r"uvAcha = \{.*?\}", lambda _: f"uvAcha = {{{acha}}}", vi.conv.FALA, count=1)
-    return r.MOTOR + fala + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases(rota, mochila, **quem)) + "}\n"
+    return r.MOTOR + fala + (TRANCA % rota["tempo"] if tranca else "") + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases(rota, mochila, **quem)) + "}\n"
 
 
 def passos(rota, mochila=False):
@@ -173,6 +189,8 @@ def main(argv=None):
     ap.add_argument("--sem-convidados", action="store_true")
     ap.add_argument("--sem-familiares", action="store_true")
     ap.add_argument("--deixados", action="store_true")
+    ap.add_argument("--tranca", action="store_true")
+    ap.add_argument("--consertado", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.equipe = a.equipe or equipe()
@@ -180,7 +198,16 @@ def main(argv=None):
     if a.deixados:
         com = {**com, "deixados": True}
     if not a.so_comparar:
-        p.jogar(a, lua(rota, a.mochila, **com), passos(rota, a.mochila), 4)
+        troca = {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("volta_do_vale.tph"), ("bg1001", "ar0406")).items()} if a.consertado else {}
+        onde = {n: next(x for x in (a.copia / "override").iterdir() if x.name.lower() == n) for n in troca}
+        velhos = {n: x.read_bytes() for n, x in onde.items()}
+        try:
+            for n, b in troca.items():
+                onde[n].write_bytes(b)
+            p.jogar(a, lua(rota, a.mochila, a.tranca, **com), passos(rota, a.mochila), 4)
+        finally:
+            for n, b in velhos.items():
+                onde[n].write_bytes(b)
     lidas, gente, quem, baus = {}, {}, {}, {}
     for nome in vi.PARADAS:
         s = v.ultimo(a.destino / "partida" / nome)

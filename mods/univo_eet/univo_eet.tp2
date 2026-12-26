@@ -1117,12 +1117,38 @@ REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/encapuzados~ @3
 COPY ~univo_eet/encapuzados~ ~override~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P239 e P240 (univo-core): bandos sorteados, coerentes e a altura da equipe. Os arquivos saem do encontros_montar.py na montagem, na pasta bandos (a encontros e do 1540). Depois de tudo que mexe em area, antes do 1610. Confere: encontros_montar.py conferir JOGO e sorteio_sem_fim.py JOGO saem 0
+BEGIN @1509 DESIGNATED 1660 LABEL ~univo_eet-bandos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/bandos/spawngrp.2da~ @3
+
+INCLUDE ~univo_eet/lib/consertos_encontros.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P174 (EE_Fixpack 270; univo-core): no Legado, salvaguarda de 0 a 4 virava 20. As fichas saem do salvaguarda_bhaal.py na montagem: o ULTIMO que mexe em ficha
 BEGIN @1504 DESIGNATED 1610 LABEL ~univo_eet-salvaguarda-legado~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/salvaguarda~ @3
 
 COPY ~univo_eet/salvaguarda~ ~override~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P229 e P236 (univo-core): o familiar atravessa de um jogo ao outro e fica com o dono que sai da equipe. Nesta ordem, depois do 770. Provas: provar_trono.py, provar_captura.py e provar_dono_fora.py (univo-core). Confere: conferir_passagens.py JOGO
+BEGIN @1510 DESIGNATED 1700 LABEL ~univo_eet-familiar-passagens~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvf011.cre~ AND FILE_EXISTS_IN_GAME ~k#famrem.bcs~ @3
+
+INCLUDE ~univo_eet/lib/familiar_qual.tph~
+INCLUDE ~univo_eet/lib/consertos_familiar_idade.tph~
+INCLUDE ~univo_eet/lib/consertos_familiar_fora.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P234 (parise-linux): o bau que viaja com a equipe no Dragonspear tambem chega ao BG2, com a mochila. Depois do univo_continuidade. Prova: provar_bau_sod.py (univo-core). Confere: conferir_passagens.py JOGO
+BEGIN @1511 DESIGNATED 1710 LABEL ~univo_eet-bau-do-sod~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ar0700.bcs~ AND FILE_EXISTS_IN_GAME ~bd3000.bcs~ @3
+
+INCLUDE ~univo_eet/lib/bau_do_sod.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista

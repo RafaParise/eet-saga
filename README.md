@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 106 de 274 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 107 de 275 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -291,16 +291,16 @@ Ainda sem lugar nas seções acima.
 - P226 💡 Versão 2: levar a inteligência de luta do Stratagems aos dois Icewind Dale (inimigos usarem magias, poções, alvos e pedidos de ajuda como no Baldur's Gate)
 - P227 🔨 Equipe com 8 (6 mais 2 convidados) nas missões que só fazem sentido assim, em toda a saga; exemplo a seguir à risca: resgate da Dynaheir, com o Minsc de 7º e ela de 8ª, sem mandar ninguém embora
 - P228 🔨 O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias
-- P229 📋 Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair
-- P230 📋 Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe
+- P229 🔨 Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair
+- P230 💡 Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe
 - P231 🔨 Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia
 - P232 📋 Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
 - P233 📋 Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
 - P234 📋 Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod
 - P235 🧪 Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
-- P236 📋 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
-- P237 📋 Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum
-- P238 📋 Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores
+- P236 🔨 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
+- P237 💡 Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum
+- P238 💡 Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores
 - P239 📋 Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost
 - P240 📋 Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens
 - P241 💡 Corpo na criação de personagem: masculino, feminino, de dupla natureza ou sem sexo, adaptado aos livros e jogos oficiais
@@ -313,30 +313,31 @@ Ainda sem lugar nas seções acima.
 - P248 💡 A viagem relata quantas vezes a equipe descansou, e os descansos aumentam o tempo de viagem
 - P249 💡 Em cada descanso da viagem rolam os dados: aparecem inimigos ou não
 - P250 💡 Se um personagem precisa descansar, todos descansam junto
-- P251 📋 Exportar o personagem leva o familiar junto, já evocado, de um jogo para o outro
-- P252 📋 Na criação do personagem, quem escolhe Encontrar Familiar pode começar o jogo com ele já evocado ou não: a pergunta vem logo depois de escolher a magia
-- P253 📋 Personagem já criado antes ou exportado que tenha Encontrar Familiar no repertório vê a mesma pergunta depois de pôr o nome
-- P254 📋 Todo recrutável que lança Encontrar Familiar ou a tem por habilidade especial já começa o jogo com o familiar evocado ao lado, onde as regras, os livros e a história permitirem
-- P255 📋 O familiar dos recrutáveis age sozinho: segue o dono, ataca inimigos e o resto, por roteiro automático
-- P256 📋 Recrutável que só alcança a magia lendo pergaminho não começa com familiar: só ganha um se o Rafael fizer isso jogando
-- P257 📋 O familiar de cada recrutável é escolhido pela história, personalidade e características dele, entre todos os familiares (originais e acrescentados)
+- P251 💡 Exportar o personagem leva o familiar junto, já evocado, de um jogo para o outro
+- P252 💡 Na criação do personagem, quem escolhe Encontrar Familiar pode começar o jogo com ele já evocado ou não: a pergunta vem logo depois de escolher a magia
+- P253 💡 Personagem já criado antes ou exportado que tenha Encontrar Familiar no repertório vê a mesma pergunta depois de pôr o nome
+- P254 💡 Todo recrutável que lança Encontrar Familiar ou a tem por habilidade especial já começa o jogo com o familiar evocado ao lado, onde as regras, os livros e a história permitirem
+- P255 💡 O familiar dos recrutáveis age sozinho: segue o dono, ataca inimigos e o resto, por roteiro automático
+- P256 💡 Recrutável que só alcança a magia lendo pergaminho não começa com familiar: só ganha um se o Rafael fizer isso jogando
+- P257 💡 O familiar de cada recrutável é escolhido pela história, personalidade e características dele, entre todos os familiares (originais e acrescentados)
 - P258 ✅ Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms
-- P259 📋 Criatura evocada específica vira companheira do recrutável, personalizada como os familiares, só no que o Rafael aprovar da revisão
-- P260 📋 Analisar TODOS os companheiros da saga que evocam criatura específica que só eles podem, e aplicar a decisão A a cada um (os exemplos Tiax, Faldorn e Hexxat são regra geral)
-- P261 📋 Companheiro animal ou criatura pode ser guardado no inventário; animal grande e morto-vivo num compartimento mágico ou artefato que caiba na história do jogo
-- P262 📋 Companheiro animal e familiar podem ser ressuscitados por poder ou pergaminho, e tudo volta como se nunca tivessem morrido
-- P263 📋 Patrulheiro pode escolher ter ou não um animal como companheiro
-- P264 📋 Todo recrutável em que caiba já começa com familiar ou animal companheiro, escolhido pela personalidade, história e contexto dele
-- P265 📋 Toda criatura morta deixa cadáver que fica no lugar até a equipe descansar ou viajar, inclusive recrutáveis e personagens criados
-- P266 📋 O cadáver de companheiro, familiar ou animal pode ser coletado e carregado no inventário, ocupando espaço e peso, como os corpos das missões; ao ressuscitar, o ícone some e ele surge do feitiço, como o familiar
-- P267 📋 Ícone de cadáver próprio para cada recrutável e para cada personagem da equipe que o Rafael trouxe
-- P268 📋 Para personagem criado depois, ícone de cadáver genérico por raça, sexo e tipo de personagem
-- P269 📋 Familiares e companheiros não ocupam o limite de criaturas evocadas
+- P259 💡 Criatura evocada específica vira companheira do recrutável, personalizada como os familiares, só no que o Rafael aprovar da revisão
+- P260 💡 Analisar TODOS os companheiros da saga que evocam criatura específica que só eles podem, e aplicar a decisão A a cada um (os exemplos Tiax, Faldorn e Hexxat são regra geral)
+- P261 💡 Companheiro animal ou criatura pode ser guardado no inventário; animal grande e morto-vivo num compartimento mágico ou artefato que caiba na história do jogo
+- P262 💡 Companheiro animal e familiar podem ser ressuscitados por poder ou pergaminho, e tudo volta como se nunca tivessem morrido
+- P263 💡 Patrulheiro pode escolher ter ou não um animal como companheiro
+- P264 💡 Todo recrutável em que caiba já começa com familiar ou animal companheiro, escolhido pela personalidade, história e contexto dele
+- P265 💡 Toda criatura morta deixa cadáver que fica no lugar até a equipe descansar ou viajar, inclusive recrutáveis e personagens criados
+- P266 💡 O cadáver de companheiro, familiar ou animal pode ser coletado e carregado no inventário, ocupando espaço e peso, como os corpos das missões; ao ressuscitar, o ícone some e ele surge do feitiço, como o familiar
+- P267 💡 Ícone de cadáver próprio para cada recrutável e para cada personagem da equipe que o Rafael trouxe
+- P268 💡 Para personagem criado depois, ícone de cadáver genérico por raça, sexo e tipo de personagem
+- P269 💡 Familiares e companheiros não ocupam o limite de criaturas evocadas
 - P270 🔨 Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover
-- P271 📋 Aviso antes de descansar ou viajar quando fica um corpo para trás, com a opção de recolher; vale também para familiares e companheiros animais
-- P272 📋 Companheiros e familiares carregam itens no próprio inventário, com o peso que as regras permitem, e podem levar bolsas
-- P273 📋 Companheiros e familiares equipam e usam itens conforme o corpo (dedos para anel, por exemplo), a inteligência e as regras dos livros e jogos
-- P274 📋 Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu
+- P271 💡 Aviso antes de descansar ou viajar quando fica um corpo para trás, com a opção de recolher; vale também para familiares e companheiros animais
+- P272 💡 Companheiros e familiares carregam itens no próprio inventário, com o peso que as regras permitem, e podem levar bolsas
+- P273 💡 Companheiros e familiares equipam e usam itens conforme o corpo (dedos para anel, por exemplo), a inteligência e as regras dos livros e jogos
+- P274 ✅ Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu
+- P275 💬 Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
@@ -357,8 +358,11 @@ Ainda sem lugar nas seções acima.
 - Componente 1630: Diário: uma missão que ganha tarefa nova volta para as missões em curso. E também: a conversa do comerciante da Sete Sóis, a página das magias de Xan e Quayle e a força no arremesso de três adagas
 - Componente 1640: Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados
 - Componente 1650: Retratos do sétimo e do oitavo da equipe, com mochila, ficha e magias
+- Componente 1660: Encontros sorteados em bandos coerentes, em número à altura da equipe
 - Componente 1680: Abertura de Siege of Dragonspear: a equipe não dorme mais no chão; entra de pé pela porta quando a Imoen sai
 - Componente 1690: Inimigo aprisionado por magia também conta como caído: ondas, portas e missões que esperavam por ele não travam mais
+- Componente 1700: O familiar atravessa de um jogo ao outro e acompanha o dono que sai da equipe
+- Componente 1710: O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn
 
 # Por dentro do projeto
 
@@ -372,10 +376,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 274 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 120 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 275 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 123 componentes, um a um |
 
-Em números: 469 programas em Python e 1437 testes automáticos.
+Em números: 473 programas em Python e 1452 testes automáticos.
 
 ## Como o trabalho é conferido
 

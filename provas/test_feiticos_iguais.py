@@ -33,6 +33,16 @@ def test_nome_sem_enfeite():
     assert f.sem_enfeite("Bênção de Lathander (lançado anteriormente)") == f.sem_enfeite("Benção de Lathander") == "bencaodelathander"
 
 
+def test_marca_da_dificuldade_nao_e_imunidade():
+    class L:
+        def ler(self, *_):
+            return b"V1.0\n0\n STAT VALUE RELATION\n15_ELFO 1 2 3\n300_UV_INCHADA01 0x103 1 2\n301_UV_INCHADA_CONTRARIA 0x104 1 2\n302_UV_NAO_INCHADA 0x104 1 2\n"
+    fora = f.marcas(L())
+    assert fora == {63, 300, 301, 302}
+    e = lambda y: {"op": 324, "p1": 0, "p2": y, "res": "x", "fundo": 0}  # noqa: E731
+    assert f.imunes([e(15), e(300)], "x", fora) == f.imunes([e(15)], "x", fora) == (("elfo é imune",), ((0, 15),))
+
+
 @pytest.fixture(scope="module")
 def jogo():
     return f.carregar(JOGO)
@@ -44,7 +54,7 @@ def test_pares_do_jogo(jogo):
     v = {(a, b): c for c, a, b, _, _ in f.pares(l, m, {"sppr506", "spwi408", "spwi302", "spwi326", "sppr710", "sppr715", "sppr405", "spwi506", "spwi304", "spwi308", "spwi516", "spwi520"})}
     assert v[("sppr506", "spwi408")] == "igual"       # Peles de Ferro e Pele de Pedra
     assert v[("spwi302", "spwi326")] == "uso"         # Remover Magia poupa o grupo; Dissipar Magia, nao
-    assert v[("sppr405", "spwi506")] == "uso"         # a Dominacao do mago nao pega elfo nem meio-elfo
+    assert v[("sppr405", "spwi506")] == "igual"       # desde o passivas_racas.tph as duas poupam elfo e meio-elfo; um e do sacerdote e o outro do mago: ficam os dois
     fora = {n: d["fora"] for _, a, b, x, y in f.pares(l, m, {"sppr710", "sppr715"}) for n, d in ((a, x), (b, y))}
     assert fora == {"sppr710": ("só maus",), "sppr715": ("só bons",)}
     assert ("spwi304", "spwi308") not in v and ("spwi516", "spwi520") not in v  # fogo e raio; elemental do fogo e do ar

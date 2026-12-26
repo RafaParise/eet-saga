@@ -1,0 +1,17 @@
+// familiar_qual.tph - guarda em quem lancou QUAL familiar veio (UVFAMK, 1 a 8, na ordem da uv_fam do 770), para a passagem entre os jogos nao escolher outro pela tendencia (P229, P236).
+// Aqui, e nao no 770: mexer nele repoe a pilha inteira que vem depois. Entra antes de cada criatura das vagas (24 formas x 8 vagas = 192). Rodar duas vezes da no mesmo.
+COPY_EXISTING ~K#FAMSUM.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~"UVFAMK"~ uv_ja
+    PATCH_IF uv_ja = 0 BEGIN
+      COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~CreateCreatureObject("uvf[0-2][0-9][1-8]",Myself~ uv_soma
+      PATCH_IF uv_soma != 192 BEGIN PATCH_FAIL ~familiar_qual: K#FAMSUM com %uv_soma% criaturas das vagas, e nao 192~ END
+      FOR (uv_num = 1; uv_num <= 24; ++uv_num) BEGIN
+        PATCH_IF uv_num < 10 BEGIN SPRINT uv_f ~0%uv_num%~ END ELSE BEGIN SPRINT uv_f ~%uv_num%~ END
+        SET uv_q = (uv_num - 1) - 8 * ((uv_num - 1) / 8) + 1
+        REPLACE_TEXTUALLY CASE_INSENSITIVE EVALUATE_REGEXP ~CreateCreatureObject("uvf%uv_f%\([1-8]\)",Myself~ ~ActionOverride(LastSummonerOf(Myself),SetGlobal("UVFAMK","LOCALS",%uv_q%))
+    CreateCreatureObject("uvf%uv_f%\1",Myself~
+      END
+    END
+  END
+BUT_ONLY

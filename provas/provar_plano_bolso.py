@@ -2,7 +2,7 @@
 """provar_plano_bolso.py - a habilidade do Plano de Bolso continua depois de salvar e carregar? numa CÓPIA (P82; univo-core, 26/12/2026)
 
 Relato de fórum (2023, sem conserto): no Trono, a habilidade SPIN649 some ao recarregar e, refeita pelo console, só toca a animação. Duas partidas:
-  1  a equipe chega ao Plano (AR4500), sai para Saradush (AR5000) já com o direito (GavePocketPlane) e salva
+  1  a equipe chega ao Plano (AR4500), sai para Athkatla (AR0700; Saradush em guerra segura a gravação) já com o direito (GavePocketPlane) e salva
   2  carrega ESSE save, espera, salva de novo e usa a habilidade: a equipe tem de aparecer na AR4500
 Uso: python3 provar_plano_bolso.py COPIA DESTINO [--base SAVE_DO_BG2] [--so-comparar]     ~4 min
 Saída 0 = a habilidade fica e leva ao Plano; 1 = some ou não leva; 2 = sem prova
@@ -16,7 +16,7 @@ import provar_trono as t
 
 pp = t.pp
 ev = pp.r.eval_
-PLANO, FORA, HABILIDADE = "AR4500", "AR5000", b"SPIN649"
+PLANO, FORA, HABILIDADE = "AR4500", "AR0700", b"SPIN649"
 
 
 def primeira():
@@ -32,7 +32,7 @@ def passos(paradas):
     """paradas = [(fase seguinte ao SaveGame, nome)]"""
     r = pp.v.ABRE
     for n, nome in paradas:
-        r += f"log:UVREF.faz.{n}[.] foto:{nome} saves:{nome},1 "
+        r += f"log:UVREF.faz.{n}[.] " * 3 + f"foto:{nome} saves:{nome},1 "  # cada log espera 40 s; em seguida, somam
     return r.split()
 
 

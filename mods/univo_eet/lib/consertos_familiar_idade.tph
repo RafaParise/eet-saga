@@ -1,0 +1,113 @@
+// consertos_familiar_idade.tph - o familiar atravessa de um jogo ao outro: muda de idade em vez de ser destruido (P229, P236; univo-core, 26/12/2026). DEPOIS do 770.
+// O EET lanca K#FAMREM em cada um na AR0602 (chegada ao BG2) e na AR4000 (Trono), e a criatura invisivel destroi o familiar para ele ser chamado de novo na idade certa.
+// Os blocos daqui vem antes dos dela: mesmo dono, mesma vaga, o que ele carregava vai para a equipe, vida extra = a da idade nova. Quem viaja na mochila chega solto ao
+// lado do dono: a ordem de guardar o novo nao pega durante a cena, e ele ficava no chao E na mochila (26/12, visto em partida). A idade sai da AREA: o Chapter so muda depois. Fora delas (dono que voltou a equipe em outro jogo, consertos_familiar_fora.tph) ela sai do Chapter.
+// UVFAMK (LOCALS do dono, 1 a 8) = qual familiar. Quem chamou antes disto nao tem: sai uma vez da tendencia, como o 770 escolheu. Prova: provar_trono.py --familiares --consertado
+ACTION_DEFINE_ARRAY uv_fam BEGIN FAMPSD_ FAMFAIR_ FAMFER_ FAMRAB_ FAMCAT_ FAMIMP_ FAMDUST_ FAMQUAS_ FAMPSD FAMFAIR FAMFER FAMRAB FAMCAT FAMIMP FAMDUST FAMQUAS FAMPSD25 FAMFAI25 FAMFER25 FAMRAB25 FAMCAT25 FAMIMP25 FAMDUS25 FAMQUA25 END
+ACTION_DEFINE_ARRAY uv_nome BEGIN fampsd famfair famfer famrab famcat famimp famdust famquas END
+ACTION_DEFINE_ARRAY uv_tend BEGIN ~~ CHAOTIC_GOOD LAWFUL_NEUTRAL NEUTRAL CHAOTIC_NEUTRAL LAWFUL_EVIL NEUTRAL_EVIL CHAOTIC_EVIL END
+
+OUTER_SPRINT uv_troca ~~
+DEFINE_ACTION_FUNCTION uv_bloco INT_VAR dif = 0 pv = 0 STR_VAR dono = ~~ area = ~~ velho_itm = ~~ novo_cre = ~~ nome = ~~ marca = ~~ RET texto BEGIN
+  OUTER_SPRINT texto ~
+IF
+  %area%
+%dono%THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    %marca%
+    ChangeStat(LastSummonerOf(Myself),MAXHITPOINTS,%dif%,ADD)
+    ActionOverride(LastSummonerOf(Myself),ApplySpellRES("K#CURE%pv%",Myself))
+    ActionOverride(LastSummonerOf(Myself),DestroyItem("%velho_itm%"))
+    ActionOverride("%nome%",GivePartyAllEquipment())
+    ActionOverride("%nome%",RemoveFamiliar())
+    ActionOverride("%nome%",DestroySelf())
+    SmallWait(3)
+    SetGlobal("SPRITE_IS_DEAD%nome%","GLOBAL",0)
+    CreateCreatureObject("%novo_cre%",Myself,0,0,0)
+    ActionOverride("%nome%",SetNumTimesTalkedTo(0))
+    ActionOverride("%nome%",MakeGlobalOverride())
+    ActionOverride("%nome%",ChangeEnemyAlly(Myself,FAMILIAR))
+    ActionOverride("%nome%",AddFamiliar())
+    CreateVisualEffectObject("spanisum","%nome%")
+    SetInterrupt(TRUE)
+    DestroySelf()
+END
+~
+END
+
+OUTER_FOR (uv_k = 0; uv_k < 8; ++uv_k) BEGIN
+  OUTER_SET uv_q = uv_k + 1
+  ACTION_IF uv_k = 0 BEGIN
+    OUTER_SPRINT uv_quem ~OR(2)
+    Alignment(LastSummonerOf(Myself),LAWFUL_GOOD)
+    Alignment(LastSummonerOf(Myself),NEUTRAL_GOOD)~
+  END ELSE BEGIN
+    OUTER_SPRINT uv_t $uv_tend(~%uv_k%~)
+    OUTER_SPRINT uv_quem ~Alignment(LastSummonerOf(Myself),%uv_t%)~
+  END
+  OUTER_SPRINT uv_troca ~%uv_troca%
+IF
+  NextTriggerObject(LastSummonerOf(Myself))
+  GlobalGT("UVFAM","LOCALS",0)
+  NextTriggerObject(LastSummonerOf(Myself))
+  Global("UVFAMK","LOCALS",0)
+  %uv_quem%
+THEN
+  RESPONSE #100
+    ActionOverride(LastSummonerOf(Myself),SetGlobal("UVFAMK","LOCALS",%uv_q%))
+END
+~
+END
+OUTER_FOR (uv_nova = 1; uv_nova < 3; ++uv_nova) BEGIN
+  ACTION_IF uv_nova = 2 BEGIN OUTER_SPRINT uv_area ~OR(2)
+    AreaCheck("AR4000")
+    GlobalGT("Chapter","GLOBAL",19)~ END ELSE BEGIN OUTER_SPRINT uv_area ~!AreaCheck("AR4000")
+  GlobalLT("Chapter","GLOBAL",20)~ END
+  OUTER_FOR (uv_velha = 0; uv_velha < uv_nova; ++uv_velha) BEGIN
+    OUTER_FOR (uv_k = 0; uv_k < 8; ++uv_k) BEGIN
+      OUTER_SET uv_q = uv_k + 1
+      OUTER_SET uv_pvv = uv_velha = 0 ? (uv_k = 5 ? 4 : 6) : (uv_k = 5 ? 9 : 12)
+      OUTER_SET uv_pvn = uv_nova = 2 ? 24 : (uv_k = 5 ? 9 : 12)
+      OUTER_SET uv_dif = uv_pvn - uv_pvv
+      OUTER_SET uv_i = 8 * uv_velha + uv_k
+      OUTER_SPRINT uv_bv $uv_fam(~%uv_i%~)
+      OUTER_SET uv_i = 8 * uv_nova + uv_k
+      OUTER_SPRINT uv_bn $uv_fam(~%uv_i%~)
+      OUTER_SPRINT uv_no $uv_nome(~%uv_k%~)
+      OUTER_SET uv_idv = 10 * uv_velha + uv_q
+      OUTER_SET uv_idn = 10 * uv_nova + uv_q
+      OUTER_SET uv_fv = 8 * uv_velha + uv_q
+      OUTER_SET uv_fn = 8 * uv_nova + uv_q
+      ACTION_IF uv_fv < 10 BEGIN OUTER_SPRINT uv_fv ~0%uv_fv%~ END
+      ACTION_IF uv_fn < 10 BEGIN OUTER_SPRINT uv_fn ~0%uv_fn%~ END
+        // o do protagonista, no caminho do EET
+        OUTER_SPRINT uv_d ~  NextTriggerObject(LastSummonerOf(Myself))
+  Global("K#FAMID","LOCALS",%uv_idv%)
+~
+        OUTER_SPRINT uv_x ~ActionOverride(LastSummonerOf(Myself),SetGlobal("K#FAMID","LOCALS",%uv_idn%))~
+        LAF uv_bloco INT_VAR dif = uv_dif pv = uv_pvn STR_VAR dono = EVAL ~%uv_d%~ area = EVAL ~%uv_area%~ velho_itm = EVAL ~%uv_bv%~ novo_cre = EVAL ~%uv_bn%~ nome = EVAL ~%uv_no%~ marca = EVAL ~%uv_x%~ RET texto END
+        OUTER_SPRINT uv_troca ~%uv_troca%%texto%~
+        // os das vagas do 770
+        OUTER_FOR (uv_n = 1; uv_n <= 8; ++uv_n) BEGIN
+          OUTER_SPRINT uv_d ~  NextTriggerObject(LastSummonerOf(Myself))
+  Global("UVFAM","LOCALS",%uv_n%)
+  NextTriggerObject(LastSummonerOf(Myself))
+  Global("UVFAMK","LOCALS",%uv_q%)
+  NextTriggerObject(LastSummonerOf(Myself))
+  Global("UVFAMPV","LOCALS",%uv_pvv%)
+~
+          OUTER_SPRINT uv_x ~ActionOverride(LastSummonerOf(Myself),SetGlobal("UVFAMPV","LOCALS",%uv_pvn%))~
+          LAF uv_bloco INT_VAR dif = uv_dif pv = uv_pvn STR_VAR dono = EVAL ~%uv_d%~ area = EVAL ~%uv_area%~ velho_itm = EVAL ~uvf%uv_fv%%uv_n%~ novo_cre = EVAL ~uvf%uv_fn%%uv_n%~ nome = EVAL ~uvfam%uv_n%~ marca = EVAL ~%uv_x%~ RET texto END
+          OUTER_SPRINT uv_troca ~%uv_troca%%texto%~
+        END
+    END
+  END
+END
+<<<<<<<< .../uvidade.baf
+// gerado pelo consertos_familiar_idade.tph
+>>>>>>>>
+COPY ~.../uvidade.baf~ ~override/uvfidade.baf~
+  INSERT_BYTES SOURCE_SIZE (STRING_LENGTH ~%uv_troca%~)
+  WRITE_ASCIIE SOURCE_SIZE ~%uv_troca%~
+EXTEND_TOP ~K#FAMREM.bcs~ ~override/uvfidade.baf~

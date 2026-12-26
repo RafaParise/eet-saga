@@ -1,0 +1,103 @@
+// consertos_familiar_fora.tph - o familiar fica com o dono que sai da equipe e volta com ele (P229, P236; univo-core, 26/12/2026). DEPOIS do 770 e do consertos_familiar_idade.tph.
+// Antes: dispensado o dono, o familiar seguia a equipe e o deixava para tras. A vida extra ja ficava com o dono (esta na ficha).
+// UVFORA<vaga> (GLOBAL) = 1 enquanto o dono esta fora. Tudo no roteiro de mundo, e so para vaga ocupada (UVFOC<vaga>):
+//   saiu: ninguem da equipe tem a vaga -> o familiar sai da lista do motor (RemoveFamiliar), vira neutro e fica onde estava, ao lado do dono;
+//   voltou: vai ate o dono, volta a ser familiar; se morreu nesse meio tempo, so apaga a marca e a cobranca do 770 segue;
+//   mudou o jogo com o dono fora: a vida extra e de outra idade -> K#FAMREM no dono, que troca a forma. Um por vez (UVFTROCA, 12 s): a segunda chamada destruiria o familiar.
+// Um bloco por tamanho de equipe, para nunca perguntar por um Player que nao existe. Prova: provar_dono_fora.py --consertado
+OUTER_SET uv_vagas = 8
+OUTER_SPRINT uv_fora ~~
+OUTER_FOR (uv_n = 1; uv_n <= uv_vagas; ++uv_n) BEGIN
+  OUTER_SPRINT uv_ninguem ~~
+  OUTER_FOR (uv_p = 1; uv_p <= 6; ++uv_p) BEGIN
+    OUTER_SPRINT uv_ninguem ~%uv_ninguem%  NextTriggerObject(Player%uv_p%)
+  !Global("UVFAM","LOCALS",%uv_n%)
+~
+    OUTER_SPRINT uv_fora ~%uv_fora%
+IF
+  Global("UVFOC%uv_n%","GLOBAL",1)
+  Global("UVFORA%uv_n%","GLOBAL",0)
+  NumInParty(%uv_p%)
+%uv_ninguem%THEN
+  RESPONSE #100
+    SetGlobal("UVFORA%uv_n%","GLOBAL",1)
+    ActionOverride("uvfam%uv_n%",RemoveFamiliar())
+    ActionOverride("uvfam%uv_n%",ChangeEnemyAlly(Myself,NEUTRAL))
+    Continue()
+END
+
+IF
+  Global("UVFORA%uv_n%","GLOBAL",1)
+  Dead("uvfam%uv_n%")
+  NextTriggerObject(Player%uv_p%)
+  Global("UVFAM","LOCALS",%uv_n%)
+THEN
+  RESPONSE #100
+    SetGlobal("UVFORA%uv_n%","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("UVFORA%uv_n%","GLOBAL",1)
+  !Dead("uvfam%uv_n%")
+  NextTriggerObject(Player%uv_p%)
+  Global("UVFAM","LOCALS",%uv_n%)
+THEN
+  RESPONSE #100
+    SetGlobal("UVFORA%uv_n%","GLOBAL",0)
+    MoveGlobalObject("uvfam%uv_n%",Player%uv_p%)
+    ActionOverride("uvfam%uv_n%",ChangeEnemyAlly(Myself,FAMILIAR))
+    ActionOverride("uvfam%uv_n%",AddFamiliar())
+    Continue()
+END
+~
+  END
+END
+ACTION_DEFINE_ARRAY uv_idade1 BEGIN 4 6 END
+ACTION_DEFINE_ARRAY uv_idade2 BEGIN 4 6 9 12 END
+OUTER_FOR (uv_p = 1; uv_p <= 6; ++uv_p) BEGIN
+  OUTER_FOR (uv_i = 1; uv_i <= 2; ++uv_i) BEGIN
+    ACTION_IF uv_i = 1 BEGIN OUTER_SPRINT uv_cap ~GlobalGT("Chapter","GLOBAL",12)
+  GlobalLT("Chapter","GLOBAL",20)~ END ELSE BEGIN OUTER_SPRINT uv_cap ~GlobalGT("Chapter","GLOBAL",19)~ END
+    ACTION_PHP_EACH ~uv_idade%uv_i%~ AS uv_x => uv_pv BEGIN
+      OUTER_SPRINT uv_fora ~%uv_fora%
+IF
+  %uv_cap%
+  NextTriggerObject(Player%uv_p%)
+  Global("UVFAMPV","LOCALS",%uv_pv%)
+  !GlobalTimerNotExpired("UVFTROCA","GLOBAL")
+  !AreaCheck("AR0602")
+  !AreaCheck("AR4000")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("UVFTROCA","GLOBAL",12)
+    ActionOverride(Player%uv_p%,ReallyForceSpellRES("K#FAMREM",Player%uv_p%))
+    Continue()
+END
+~
+    END
+  END
+END
+<<<<<<<< .../uvfora.baf
+// gerado pelo consertos_familiar_fora.tph
+>>>>>>>>
+COPY ~.../uvfora.baf~ ~override/uvffora.baf~
+  INSERT_BYTES SOURCE_SIZE (STRING_LENGTH ~%uv_fora%~)
+  WRITE_ASCIIE SOURCE_SIZE ~%uv_fora%~
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_mundo BEGIN ~baldur~ => 1 ~baldur25~ => 1 ~bdbaldur~ => 1 END
+ACTION_IF FILE_EXISTS_IN_GAME ~campaign.2da~ BEGIN
+  COPY_EXISTING - ~campaign.2da~ ~override~
+    COUNT_2DA_COLS colunas
+    COUNT_2DA_ROWS colunas linhas
+    FOR (l = 1; l < linhas; ++l) BEGIN // a linha 0 e o cabecalho
+      READ_2DA_ENTRY l 1 colunas mundo
+      TO_LOWER mundo
+      SET $uv_mundo(~%mundo%~) = 1
+    END
+END
+ACTION_PHP_EACH uv_mundo AS mundo => x BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%mundo%.bcs~ BEGIN
+    EXTEND_TOP ~%mundo%.bcs~ ~override/uvffora.baf~
+  END
+END

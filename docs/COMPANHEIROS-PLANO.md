@@ -1,4 +1,4 @@
-# Plano dos companheiros (26/12/2026; P229 a P238, P251 a P274). Nada instalado; espera o sim do Rafael.
+# Plano dos companheiros (26/12/2026; P229 a P238, P251 a P274). Aprovado por ele; é da VERSÃO 2.
 Regras por tipo, guardar, ressuscitar e cadáver: `docs/COMPANHEIROS.md`. Aqui: ordem, itens e decisões.
 
 ## Decidido por ele
@@ -33,14 +33,13 @@ Fontes: imp "may acquire treasure" e "pilfer valuables" (MM); esqueleto "always 
 5. Itens: tela, peso, corpo, bolsas (P272, P273).
 6. Recrutáveis: lista final a ele antes; depois instalar (P254, P256, P257, P264).
 
-## Falta ele decidir
-1. Mago recrutável começa com a magia no livro e o familiar ao lado?  Recomendado: sim.
-2. Item que estava com o companheiro que morreu: fica com o corpo dele (rec.) ou cai no chão?
-3. Prazo de Levantar os Mortos (1 dia por nível): valer (livro) ou não ter prazo como no jogo de hoje (rec.: não ter)?
-4. Força e Inteligência: familiar original com o número do jogo, novos com o do livro (rec.)?
-5. Dynaheir: no livro (2a edição) e no BG1 original a invocadora perde Conjuração, a escola de Encontrar Familiar; no motor da saga ela pode. Rec.: ela fica SEM familiar, pela regra dele de seguir livro e história.
-6. Entrega: versão final antes, companheiros como atualização (rec.), ou final só com tudo?
-De antes: P9 (ouvir uma voz de cada jogo), P220 (ouvir os sons duvidosos), P225 (Planescape, no fim).
+## Decidido por ele em 26/12/2026 (fala ae8d59bb): tudo isto é VERSÃO 2
+1. Mago recrutável começa com a magia no livro e o familiar ao lado.
+2. Item do companheiro que morreu fica com o corpo dele.
+3. Levantar os Mortos com o prazo do livro: 1 dia por nível de quem lança; Ressurreição, 10 anos por nível (PHB p. 284 e 298). Mostrar no corpo os dias que faltam. A conferir: nível do sacerdote de cada templo.
+4. TODOS os familiares, originais também, com os números do LIVRO. Vale acima do "originais intactos" do P237. No PHB o familiar comum tem 2 a 4 de vida + 1 por nível do dono e CA 7: o gato fica bem mais frágil do que hoje. Diabrete, quasit e pseudodragão: ficha do Livro dos Monstros.
+5. Dynaheir sem familiar. As quatro magias de Conjuração dela já vinham na ficha que o EET importa, antes de qualquer mod nosso (provável: Dragonspear; não conferido no arquivo dele): ficam.
+6. Final antes, companheiros como versão 2. Na final entram só os consertos de defeito já provados: P229 e P236.
 
 ## Do Duet (DUET-COMPANHEIROS-REGRAS, 26/12), a usar
 - Livros sem teto geral de evocados, só por magia; o teto veio com o motor do BG2. Confirma a P270 (fica, por decisão dele).

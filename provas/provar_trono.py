@@ -168,6 +168,7 @@ def main(argv=None):
     ap.add_argument("--familiares", action="store_true")
     ap.add_argument("--mochila", action="store_true")
     ap.add_argument("--consertado", action="store_true")
+    ap.add_argument("--instalado", action="store_true", help="a cópia já tem o conserto: nada é posto, e a vida extra tem de subir")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.so_comparar and jogar(a, moldura(fases(a.convidados, a.familiares, a.mochila)), passos(a.familiares, a.mochila)):
@@ -186,7 +187,7 @@ def main(argv=None):
         if a.convidados:
             print(nome, {n: (y["area"], y["ea"], len(y["itens"])) for n, y in gente[-1]["fora"].items() if n.upper() in DOIS})
         print(f"{nome}: {x['area']}, ouro {x['ouro']}, {len(x['fichas'])} na equipe, {sum(x['itens'].values())} itens com ela, bolsa {dict(x['bolsa'] or {})}")
-    ruim = vida_certa(comparar(*lidas), 3 * a.consertado) + (comparar_convidados(*gente) if a.convidados else []) + (comparar_familiares(*gente) if a.familiares else []) + (comparar_mochila(lidas, gente) if a.mochila else [])
+    ruim = vida_certa(comparar(*lidas), 3 * (a.consertado or a.instalado)) + (comparar_convidados(*gente) if a.convidados else []) + (comparar_familiares(*gente) if a.familiares else []) + (comparar_mochila(lidas, gente) if a.mochila else [])
     print(*ruim or ["mesma equipe, mesmas fichas, nada perdido do BG2 ao Trono de Bhaal"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 
