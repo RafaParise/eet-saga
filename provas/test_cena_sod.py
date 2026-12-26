@@ -7,8 +7,16 @@ import pytest
 import provar_cena_sod as c
 import roteiro_consertado as r
 
-JOGO = Path.home() / "Jogos/_prova-p35"
-precisa = pytest.mark.skipif(not (JOGO / "chitin.key").exists() or not shutil.which("weidu"), reason="precisa do jogo e do WeiDU")
+
+
+def original(pasta):
+    """a copia tem o roteiro sem o conserto? (com partida no ar, a _prova-p35 fica com ele dentro)"""
+    f = c.q.achar(pasta / "override", "bd0103.bcs") if (pasta / "chitin.key").exists() else None
+    return bool(f) and f.exists() and b"UVEquipeNoQuarto" not in f.read_bytes()
+
+
+JOGO = next((x for n in ("p35", "boo", "helm") if original(x := Path.home() / f"Jogos/_prova-{n}")), None)
+precisa = pytest.mark.skipif(not JOGO or not shutil.which("weidu"), reason="precisa de uma copia sem o conserto e do WeiDU")
 
 
 @precisa
@@ -23,6 +31,8 @@ def test_ninguem_deita_e_todo_escondido_aparece(tmp_path):
     assert a.count("SetSequence(SEQ_SLEEP)") - b.count("SetSequence(SEQ_SLEEP)") == 5 and cena.count("SEQ_SLEEP") == 1  # so o heroi dorme
     for n in range(2, 7):
         assert cena.count(f'ApplySpellRES("bdhide",Player{n})') == 1 and uma["bdcut01"][1].count(f'ApplySpellRES("bdunhide",Player{n})') == 1
+        assert uma["bdcut01"][1].count(f"ActionOverride(Player{n},JumpToPoint(") == 1  # do canto escuro para a porta do quarto
+    assert not re.search(r"MoveGlobal\(\"bd0103\",Player\d,\[(78|102|129|160|195)\.", b) and b.count('MoveGlobal("bd0103",Player') == a.count('MoveGlobal("bd0103",Player') == 10  # a noite da Skie, heroi e heroina
     assert re.findall(r"DisplayString\w*\([^)]*\)", a) == re.findall(r"DisplayString\w*\([^)]*\)", b)  # nenhuma fala
 
 

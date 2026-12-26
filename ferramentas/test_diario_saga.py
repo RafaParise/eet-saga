@@ -8,7 +8,7 @@ def save(p, entradas, notas, textos):
     g = bytearray(0xB4)
     g[:8] = b"GAMEV2.0"
     struct.pack_into("<II", g, 0x4C, len(entradas), len(g))
-    struct.pack_into("<I", g, 0x68, len(g) + 12 * len(entradas))
+    struct.pack_into("<IIIII", g, 0x68, len(g) + 12 * len(entradas), len(g) + 12 * len(entradas), 999999, 5, 0xFFFFFFFF)
     g += b"".join(struct.pack("<IIBBBB", r, 9, 0, 255, s, 255) for r, s in entradas) + b"FIM!"
     a = bytearray(0x11C)
     struct.pack_into("<II", a, 0xC4, len(a), len(notas))
@@ -60,9 +60,23 @@ def test_marcar_so_acrescenta_e_poe_um_de_cada(tmp_path):
     assert d.comparar(a, m) == [] and {s for s, *_ in m["diario"].values()} == {0, 1, 2, 4}
     assert d.total(m) == {"diario": 7, "notas de mapa": 3, "textos do jogador": 5}
     g = (tmp_path / "m/BALDUR.gam").read_bytes()
-    assert g[struct.unpack_from("<I", g, 0x68)[0]:] == b"FIM!"
+    assert g[struct.unpack_from("<I", g, 0x68)[0]:] == b"FIM!" and struct.unpack_from("<IIII", g, 0x6C) == (struct.unpack_from("<I", g, 0x68)[0], 999999, 5, 0xFFFFFFFF)
 
 
 def test_antes_vazio_nao_prova_nada(tmp_path):
     a, b = save(tmp_path / "a", [], [], {}), save(tmp_path / "b", *BASE)
     assert d.main(["comparar", str(a), str(b)]) == 2 and d.main(["comparar", str(b), str(b)]) == 0 and d.main(["comparar", str(b), str(a)]) == 1
+
+
+def test_marcar_leva_junto_a_posicao_das_fichas(tmp_path):
+    p = save(tmp_path / "a", *BASE)
+    g = bytearray((p / "BALDUR.gam").read_bytes())
+    o = len(g)
+    struct.pack_into("<II", g, 0x20, o, 1)
+    pessoa = bytearray(352)
+    struct.pack_into("<I", pessoa, 4, o + 352)
+    (p / "BALDUR.gam").write_bytes(g + pessoa + b"CRE V1.0")
+    d.marcar(p, tmp_path / "m")
+    m = (tmp_path / "m/BALDUR.gam").read_bytes()
+    r = struct.unpack_from("<I", m, 0x20)[0]
+    assert m[struct.unpack_from("<I", m, r + 4)[0]:] == b"CRE V1.0"

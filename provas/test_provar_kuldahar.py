@@ -4,7 +4,7 @@ import struct
 
 import provar_kuldahar as k
 
-CHEIO = {"6001_Fight": 2, **k.CONTAS}
+CHEIO = {"6001_Fight": 2, **k.CONTAS, "de pe": 0}
 
 
 def test_julgar():
@@ -27,3 +27,37 @@ def test_nenhuma_espera_passa_de_40_s():
         if (m := re.search(r"uvLog\('(\w+)", x)) and m[1] in espera:
             assert trecho < 40000, (m[1], trecho)
             trecho = 0
+
+
+def test_gente_de_pe_e_falta_de_prova_e_nao_defeito():
+    assert k.julgar({**CHEIO, "6001_Fight": 1, "de pe": 49})[0] is None
+    assert k.julgar({**CHEIO, "6001_Fight": 1, "de pe": 0})[0] is False
+
+
+def area(*gente):
+    """uma area com esta gente: (lado, estado, efeito ou None)"""
+    are, fim = bytearray(0x100), b""
+    for lado, estado, op in gente:
+        c = bytearray(0x2D4)
+        c[:4], c[0x270], c[0x33] = b"CRE ", lado, 1
+        struct.pack_into("<I", c, 0x20, estado)
+        struct.pack_into("<II", c, 0x2C4, 0x2D4, int(op is not None))
+        if op is not None:
+            c += struct.pack("<8xI", op).ljust(264, b"\0")
+        fim += bytes(c).ljust(0x400, b"\0")
+    struct.pack_into("<IH", are, 0x54, 0x100, len(gente))
+    for i in range(len(gente)):
+        a = bytearray(272)
+        struct.pack_into("<II", a, 0x88, 0x100 + 272 * len(gente) + 0x400 * i, 0x400)
+        are += a
+    return bytes(are) + fim
+
+
+def test_de_pe():
+    assert k.de_pe(b"") is None
+    assert k.de_pe(area((255, 0, None), (255, 0x800, None), (255, 0x80, None), (128, 0, None), (255, 0, 211), (255, 0, 68), (255, 0, 12))) == 2
+
+
+def test_neutro():
+    c = k.neutro(bytes(0x2D4))
+    assert c[0x270] == 128 and c[0x280:0x289] == b"uvneutro\0" and any("uvneutro" in x for _, x in k.fases("neutro")) and not any("uvneutro" in x for _, x in k.fases("banido"))

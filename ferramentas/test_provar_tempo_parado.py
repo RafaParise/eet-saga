@@ -44,3 +44,10 @@ def test_o_feitico_da_ordem_so_poe_a_variavel():
     assert struct.unpack_from("<HH", b, oh + 0x1E) == (1, 0) and struct.unpack_from("<H", b, oh + 0x12)[0] == 0
     ef = b[oh + 40:]
     assert struct.unpack_from("<H", ef)[0] == 265 and ef[4:8] == b"\1\0\0\0" and ef[20:28].rstrip(b"\0") == b"UVAGIU"
+
+
+def test_os_casos_de_dois_descansos_mudam_uma_coisa_so():
+    base, mais, alheio, pressa = (t.fases(c) for c in ("dorme-duas", "duas-5min", "duas-alheio", "duas-pressa"))
+    assert len(mais) - len(base) == 11
+    assert [i for i, (a, b) in enumerate(zip(base, alheio)) if a != b] == [next(i for i, x in enumerate(alheio) if "UVA000" in x[1])]
+    assert [x for x in pressa if "SPWI305" in x[1]] and not [x for x in pressa if "SPWI524" in x[1]]

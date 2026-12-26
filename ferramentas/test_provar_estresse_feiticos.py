@@ -151,6 +151,6 @@ def test_quem_andou_se_ve_pela_posicao_no_save():
 
 
 def test_o_relogio_salta_uma_vez_so():
-    """dois saltos seguidos prendem efeito vencido sem defeito nenhum do jogo"""
+    """dois saltos seguidos prendem efeito vencido mesmo sem luta; quem prova isso e o provar_tempo_parado.py"""
     texto = "\n".join(x for _, x in e.fases(3, 2))
     assert texto.count("AdvanceTime(") == 1 and "AdvanceTime(9000)" in texto

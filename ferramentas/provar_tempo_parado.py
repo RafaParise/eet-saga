@@ -39,13 +39,19 @@ CASOS = {
     "dois-saltos": (False, [PULA, PULA]),
     "dorme": (False, [DORME]),
     "dorme-duas": (False, [DORME, DORME]),
+    "duas-5min": (False, [DORME, DORME]),    # sai sozinho com o jogo andando?
+    "duas-alheio": (False, [DORME, DORME]),  # quem ficou com o efeito vencido ainda obedece?
+    "duas-pressa": (False, [DORME, DORME]),  # e da Mortalha de Fogo, que se relanca em quem esta perto, ou de todo feitico?
 }
+FEITICO = {"duas-pressa": "SPWI305"}  # os outros: SPWI524, a Mortalha de Fogo
+ESPERA = {"duas-5min": 15}            # voltas de 20 s ate a ordem; os outros: 4
+QUEM = {"duas-alheio": "UVA000"}      # quem recebe a ordem do fim; os outros: UVT1, da equipe
 # SetGlobal e ReallyForceSpell estao no INSTANT.IDS: valem ate com o tempo parado, e a 3a rodada (26/12, 13h) deu "agiu" com a tela cinza. ForceSpell nao esta: so se cumpre
 # quando a pessoa age. Andar tambem serviria, mas depende do caminho livre (1a rodada).
 ORDEM = "UVAGIU"
-AGE = f"""uvA('ActionOverride("UVT1",ClearActions(Myself))') uvA('ActionOverride("UVT1",ForceSpellRES("{ORDEM}",Myself))')"""
+AGE = f"""uvA('ActionOverride("' .. uvQuem .. '",ClearActions(Myself))') uvA('ActionOverride("' .. uvQuem .. '",ForceSpellRES("{ORDEM}",Myself))')"""
 LUA = f"""
-uvVez = 0
+uvVez, uvQuem = 0, 'UVT1'
 function uvPoe(nome, x) uvA('SetGlobal("' .. nome .. '","GLOBAL",' .. x .. ')') end
 function uvAge()  -- true = ainda nao cumpriu: a fase volta para a vez dela, por ate 150 s
   if uvLe('UVAGIU') > 0 then uvLog('agiu em ' .. uvVez) return false end
@@ -74,12 +80,13 @@ def feitico_da_ordem(modelo):
 
 def fases(caso):
     lanca, meio = CASOS[caso]
+    feitico = FEITICO.get(caso, "SPWI524")
     salva = E("SaveGame(1)")
-    fs = [(3000, "uvA('ClearActions(Player1)')"), (4000, LANCA("UVA001", "SPWI524") + " " + LANCA("UVT2", "SPWI524")), (1500, LANCA("UVA002", "SPPR950"))]
+    fs = [(3000, "uvA('ClearActions(Player1)')"), (4000, LANCA("UVA001", feitico) + " " + LANCA("UVT2", feitico)), (1500, LANCA("UVA002", "SPPR950"))]
     fs += [(4000, LANCA("UVB000", PARA) if lanca else "")]
     fs += [(12000, AGE), (500, "uvLog('cedo ' .. uvLe('UVAGIU'))"), *meio]
     # 80 s: dois Parar o Tempo de 36 s, um depois do outro, ja teriam acabado; ai a ordem nova, e a uvAge insiste por 150 s
-    fs += [(20000, "")] * 4 + [(500, "uvPoe('UVAGIU', 0)"), (3000, "if uvAge() then return end"), (5000, salva), (500, "uvLog('fim')")]
+    fs += [(20000, "")] * ESPERA.get(caso, 4) + [(500, f"uvPoe('UVAGIU', 0) uvQuem = '{QUEM.get(caso, 'UVT1')}'"), (3000, "if uvAge() then return end"), (5000, salva), (500, "uvLog('fim')")]
     return [(ms, pe.SOLTA + x) for ms, x in fs]
 
 

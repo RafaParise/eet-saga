@@ -8,8 +8,12 @@ Uma linha por pessoa e missao. Missao = a do diario do jogo (createQuest do bgee
   comenta  ela so da palpite: a missao anda igual sem ela. Decidido por regra: nao pede vaga
   sai      no mesmo pedaco de conversa ela deixa a equipe (LeaveParty) ou foge
 Quem entra sem missao nenhuma tambem tem linha (missao 0): e onde falta vaga ao recrutar.
-Decisao em missoes-convidado-motivos.json: {"pessoa|missao": {"convite": true|false, "motivo": "..."}}; "pessoa|*" vale para todas as dela sem linha propria.
-Uso: python3 missoes_com_recrutavel.py JOGO [--md ARQ] [--json ARQ] [--faltam]      saida 1 = linha sem decisao, ou decisao que sobrou
+Decisao em missoes-convidado-motivos.json, {"pessoa|missao": {"decisao": ..., "motivo": ...}}; missao 0 = o recrutamento em si:
+  convidar   com a equipe cheia, tem de poder vir como convidada (7a ou 8a)
+  acompanha  ja esta no grupo: nao traz ninguem novo, mas a missao tem de andar tambem com ela convidada
+  nao        nao faz sentido, com o motivo
+Quem so comenta (laco "comenta", ou "comenta" e "leva" sem entrar, pedir nem sair) nao precisa de linha: sai no relatorio a parte.
+Uso: python3 missoes_com_recrutavel.py JOGO [--md ARQ] [--json ARQ]      saida 1 = linha sem decisao, ou decisao que sobrou
 """
 import argparse
 import collections
@@ -180,19 +184,62 @@ def jogos(f):
     return sorted(out) or ["equipe"]
 
 
+DECISOES = ("convidar", "acompanha", "nao")
+
+
+def so_comenta(f):
+    return set(f["laco"]) <= {"comenta", "leva"} and "comenta" in f["laco"]
+
+
+def julgar(fatos, motivos):
+    """([chave sem decisao], [decisao que sobrou], [decisao mal escrita])"""
+    pede = {f"{q}|{m}" for (q, m), f in fatos.items() if not so_comenta(f)}
+    return sorted(pede - set(motivos)), sorted(set(motivos) - pede), sorted(k for k, v in motivos.items() if v.get("decisao") not in DECISOES or len(v.get("motivo", "")) < 15)
+
+
+def relatorio(l, fatos, motivos):
+    quantos = collections.Counter(v["decisao"] for v in motivos.values())
+    out = ["# Missões da saga em que um recrutável acompanha, é resgatado, espera ou vai embora (P227)", "",
+           "Gerado por `missoes_com_recrutavel.py`; não editar à mão. Decisões em `missoes-convidado-motivos.json`.", "",
+           f"**{len(motivos)} linhas com decisão:** {quantos['convidar']} para convidar, {quantos['acompanha']} em que ela já está no grupo e a missão tem de andar com ela convidada, {quantos['nao']} em que não faz sentido. "
+           f"Outras {sum(so_comenta(f) for f in fatos.values())} são só palpite de quem está no grupo.", "",
+           "`Vaga` é a condição que o jogo já escreve (`NumInParty...`); em branco, ele chama `JoinParty` sem conferir a vaga. `Área` é onde a ficha da pessoa ou de quem conversa aparece no jogo, não só o ponto do encontro.",
+           "Icewind Dale I e II não têm recrutável próprio: lá os da saga acompanham o grupo e só dão palpite, salvo as linhas abaixo.", ""]
+    for d, titulo in zip(DECISOES, ("Convidar quando a equipe estiver cheia", "Já está no grupo: a missão tem de andar com ela convidada", "Não faz sentido convidar")):
+        out += [f"## {titulo}", "", "| Quem | Missão | Jogo | Área | Conversa e estado | Vaga | Motivo |", "|---|---|---|---|---|---|---|"]
+        for (q, m), f in sorted(fatos.items()):
+            v = motivos.get(f"{q}|{m}")
+            if v and v["decisao"] == d:
+                areas, onde = sorted(f["areas"]), sorted(f["onde"])
+                out.append(f"| {q} | {' '.join(l.txt(m).split()) if m else 'recrutamento'} ({m}) | {', '.join(jogos(f))} | {', '.join(areas[:4]) or 'com o grupo'}{' e mais ' + str(len(areas) - 4) if len(areas) > 4 else ''} | {', '.join(onde[:4])}{' e mais ' + str(len(onde) - 4) if len(onde) > 4 else ''} | {' '.join(sorted(f['vaga']))} | {v['motivo']} |")
+        out.append("")
+    out += ["## Só dá palpite (decidido por regra)", "", "A missão anda sem a pessoa: outra resposta grava a mesma entrada, ou só o texto muda.", "", "| Quem | Missões |", "|---|---|"]
+    for q in sorted({q for q, _m in fatos}):
+        ms = [f"{' '.join(l.txt(m).split())} ({m})" for (p, m), f in sorted(fatos.items()) if p == q and so_comenta(f)]
+        if ms:
+            out.append(f"| {q} | {'; '.join(ms)} |")
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("jogo", type=Path)
     ap.add_argument("--json", type=Path)
-    ap.add_argument("--faltam", action="store_true")
+    ap.add_argument("--md", type=Path)
     o = ap.parse_args(argv)
     l = Leitor(o.jogo)
     fatos, gente, entrou = levantar(l)
-    print(len(fatos), "linhas;", len(gente), "recrutaveis;", "sem entrada achada:", sorted(gente - entrou))
-    print("de verdade:", sum(f["laco"] != {"comenta"} for f in fatos.values()))
-    print(collections.Counter("+".join(sorted(f["laco"])) for f in fatos.values()))
+    motivos = json.loads(MOTIVOS.read_text(encoding="utf-8"))
+    falta, sobra, ruim = julgar(fatos, motivos)
+    print(f"{len(fatos)} pares de pessoa e missao, {len(gente)} recrutaveis; {sum(so_comenta(f) for f in fatos.values())} so comentam; decisoes: {dict(collections.Counter(v['decisao'] for v in motivos.values()))}")
+    for titulo, xs in (("SEM DECISAO", falta), ("SOBROU", sobra), ("MAL ESCRITA", ruim), ("SEM ENTRADA ACHADA", sorted(gente - entrou))):
+        for x in xs:
+            print(f"  {titulo}: {x}")
+    if o.md:
+        o.md.write_text(relatorio(l, fatos, motivos), encoding="utf-8")
     if o.json:
         o.json.write_text(json.dumps([{"pessoa": q, "missao": m, "nome": l.txt(m) if m else "", "jogo": jogos(f), **{k: sorted(v) for k, v in f.items()}} for (q, m), f in sorted(fatos.items())], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return int(bool(falta or sobra or ruim or gente - entrou))
 
 
 if __name__ == "__main__":

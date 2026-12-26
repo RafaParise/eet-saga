@@ -20,7 +20,7 @@ DOIS = {"MINSC": "MINSC4", "DYNAHEIR": "DYNAHE4"}
 PARADAS = ("antes", "juntos", "ordens", "longe")
 FAMILIAR = 3
 RUA = {"MINSC": (1010, 730), "DYNAHEIR": (1230, 560)}  # rua aberta da BG2600, ao lado da equipe do save-base
-CORPO = "640,345"  # a camera centrada nele: o corpo fica logo acima do meio da tela
+PES = "640,359"  # a camera centrada nele. O motor so acerta quem e clicado na elipse dos PES (CGameSprite::IsOver): no corpo o clique vira chao
 RETRATO1 = "795,550"  # so o protagonista selecionado: sem isso um clique errado leva a equipe toda
 BARRA = """
 function uvBarra(nome)
@@ -48,7 +48,7 @@ def fases():
     poe = " ".join(em(q, f"JumpToPoint([{x}.{y}])") for q, (x, y) in RUA.items())
     return [(6000, salva), (3000, cria), (4000, vira + " " + poe), (6000, p.OLHA + salva),
             olha("MINSC"), (1000, "uvBarra('MINSC')"), olha("DYNAHEIR"), (6000, "uvBarra('DYNAHEIR') buttonArray:OnLButtonPressed(uvMagia or 0)"), (1000, "uvBarra('lista')"),
-            (6000, salva), (12000, "game:SelectAll() uvC:MoveToArea('BG2300')"), (6000, p.OLHA + salva), (1000, "uvLog('fim')")]
+            (6000, salva), (20000, "game:SelectAll() uvC:MoveToArea('BG2300')"), (6000, p.OLHA + salva), (1000, "uvLog('fim')")]
 
 
 def lua():
@@ -59,8 +59,8 @@ def passos():
     def fase(i):
         return f"log:UVREF.fase.{i}[.] "
     return (v.ABRE + fase(1) + "saves:antes,1 " + fase(4) + "espera:2 foto:juntos saves:juntos,2 "
-            + fase(5) + f"espera:2 foto:mira clique:{RETRATO1} espera:1 clique:{CORPO} espera:1 foto:minsc clique:720,300 espera:4 foto:minsc-andou "
-            + fase(7) + f"espera:2 clique:{RETRATO1} espera:1 clique:{CORPO} espera:1 foto:dynaheir "
+            + fase(5) + f"espera:2 foto:mira clique:{RETRATO1} espera:1 clique:{PES} espera:1 foto:minsc clique:720,300 espera:4 foto:minsc-andou "
+            + fase(7) + f"espera:2 clique:{RETRATO1} espera:1 clique:{PES} espera:1 foto:dynaheir "
             + fase(8) + "espera:2 foto:lista " + fase(10) + "espera:3 saves:ordens,3 " + fase(12) + "espera:3 foto:longe saves:longe,0").split()
 
 

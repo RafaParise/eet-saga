@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P232: prova das quatro passagens da saga com o diário cheio (289 anotacoes)
+- P240: medida em jogo dos pontos de surgimento (ainda sem resultado); P232: a prova fecha a tela do Prologo
+- P228/P231: mochila, ficha e magias dos dois convidados em partida (biblioteca convidados.so); clique e barra próprios
 - P232: o fim do Icewind Dale 1, do Heart of Winter e do 2 conclui as anotacoes do diário em vez de apagar 84, 31 e 174 delas (diario_iwd.tph, fora do tp2
 - Falas em dia
 - P239 e P240 registrados: inimigos sorteados e quantidade a altura da equipe

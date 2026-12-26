@@ -273,7 +273,7 @@ def fases(gente, ondas):
     fs += [(500, "uvOnda(99) uvOrdem = {}"), (500, "uvConta()"), (6000, salva), (500, "uvLog('lutou')"),
            (3000, f"for n = 0, {gente - 1} do for _, q in ipairs({{'A','B'}}) do uvA('ActionOverride(\"UV'..q..string.format('%03d', n)..'\",ClearActions(Myself))') end end"),
            (5000, f"for n = 0, {gente - 1} do uvA('ActionOverride(\"UVB'..string.format('%03d', n)..'\",Kill(Myself))') end"),
-           # UM salto so: dois seguidos deixam o efeito vencido na ficha mesmo sem luta; um salto ou o descanso, nao (provar_tempo_parado.py, 26/12)
+           # UM salto so: dois seguidos (ou dois descansos) deixam efeito vencido em gente da area mesmo sem luta; um, nao. Esse caso se prova a parte, em provar_tempo_parado.py (26/12)
            (5000, ""), (ASSENTA, E("AdvanceTime(9000)")), (ASSENTA, ""), (9000, "if uvAnda() then return end"), (5000, salva), (500, "uvLog('venceu')"),
            (1000, E('SetGlobal("UVSUJO","GLOBAL",1)')), (12000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-3')"), (5000, salva), (500, "uvLog('fim')")]
     return [(ms, "uvFecha() " + pe.SOLTA + x) for ms, x in fs]

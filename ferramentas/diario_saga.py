@@ -11,6 +11,7 @@ Onde o motor guarda (lido no executavel e em saves, 26/12/2026): diario no .gam,
 notas de mapa em cada .ARE do .SAV, 52 bytes (x, y, texto, origem, cor), inicio em 0xC4 e quantidade em 0xC8; texto do jogador no DEFAULT.TOH do .SAV, com numero a partir de 3000000.
 """
 import argparse
+import itertools
 import shutil
 import struct
 import sys
@@ -116,7 +117,7 @@ def marcar(pasta, destino, refs=(48392, 214157, 270641)):
     n, o = struct.unpack_from("<II", g, 0x4C)
     hora, cap, lida = struct.unpack_from("<IBB", g, o + 12 * (n - 1) + 4) if n else (0, 0, 255)
     ja = {struct.unpack_from("<I", g, o + 12 * i)[0] for i in range(n)}
-    novas = [(r, sec) for r, sec in zip(refs, (1, 2, 4)) if r not in ja]
+    novas = [(r, sec) for r, sec in zip(refs, itertools.cycle((1, 2, 4))) if r not in ja]
     novas.append((livre, 0))
     textos[livre] = "UVPROVA nota do jogador no diario"
     if novas[0][0] in refs:
@@ -125,9 +126,16 @@ def marcar(pasta, destino, refs=(48392, 214157, 270641)):
     fim = o + 12 * n
     g[fim:fim] = bloco
     struct.pack_into("<I", g, 0x4C, n + len(novas))
-    for z in range(0x20, 0x90, 4):  # inicio de secao que ficava depois do diario
-        if z in (0x20, 0x28, 0x30, 0x38, 0x48, 0x68, 0x70, 0x78, 0x7C) and struct.unpack_from("<I", g, z)[0] >= fim:
-            struct.pack_into("<I", g, z, struct.unpack_from("<I", g, z)[0] + len(bloco))
+    for z in (0x20, 0x28, 0x30, 0x38, 0x48, 0x68, 0x6C, 0x78):  # as posicoes do cabecalho; 0xFFFFFFFF = nao ha
+        v = struct.unpack_from("<I", g, z)[0]
+        if fim <= v <= len(g):
+            struct.pack_into("<I", g, z, v + len(bloco))
+    for z in (0x20, 0x30):  # cada pessoa guarda a posicao absoluta da ficha dela
+        onde, quantas = struct.unpack_from("<II", g, z)
+        for k in range(quantas):
+            v = struct.unpack_from("<I", g, onde + 352 * k + 4)[0]
+            if fim <= v < len(g):
+                struct.pack_into("<I", g, onde + 352 * k + 4, v + len(bloco))
     for k, nome in enumerate([x for x in s if x.endswith(".ARE")], 1):
         a = bytearray(s[nome])
         o, n = struct.unpack_from("<II", a, 0xC4)

@@ -105,7 +105,7 @@ def main(argv=None):
                 for x, b in novos.items():
                     if caso == "com" or x.suffix.lower() == ".are":
                         x.write_bytes(b)
-                r = p.rodar(o.copia, o.destino, {caso: fases(refs)}, {caso: passos}, base=base, extra=LUA, juntos=1, prazo=420)
+                r = p.rodar(o.copia, o.destino, {caso: fases(refs)}, {caso: passos}, base=base, ganchos=p.CAPITULO, extra=LUA, juntos=1, prazo=420)  # a chegada ao ID1105 abre a tela do Prologo
                 print(caso, *(x for x in r[caso] if re.match("ERRO|fim|nao veio", x)))
         finally:
             for x in novos:
