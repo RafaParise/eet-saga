@@ -52,3 +52,11 @@ def test_plano_de_bolso_so_passa_se_volta():
 
 def test_so_a_cena_do_spellhold_e_historia():
     assert b.julgar(ROUBO, [("cut41i", bloco(acao(181, 3838)))])[0][2] == "HISTORIA"
+
+
+def test_a_conta_de_brynnlaw_so_passa_com_o_descanso():
+    conta = ("cut41c", bloco(acao(147, 0, "SPIN101") + acao(30, 0, "UVBHCON")))
+    descanso = ("uvbhcon", bloco(acao(96)))
+    assert [x[2] for x in b.julgar({}, [conta])] == [""]
+    assert [x[2] for x in b.julgar({}, [conta, descanso])] == ["CONTA"]
+    assert [x[2] for x in b.julgar({}, [("outro", bloco(acao(147, 0, "SPIN101"))), descanso])] == [""]

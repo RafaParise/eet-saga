@@ -6,9 +6,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 106 |
 | Provado em cópia | 14 |
-| Em andamento | 39 |
-| Na fila | 18 |
-| Aguarda decisão | 2 |
+| Em andamento | 41 |
+| Na fila | 15 |
+| Aguarda decisão | 3 |
 | Guardado para a versão 2 | 44 |
 | Encerrado | 1 |
 | **Total** | **224** |
@@ -143,7 +143,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P173 | Começo do Black Pits com todos os tipos de arma de arremesso no chão (ou armas conforme as perícias da equipe criada), para dar para vencer sem levar dano | Na versão final: Black Pits 1 e 2: no primeiro lugar em que a equipe anda, monte com adaga, machado, martelo, lança e dardo de arremesso, funda com balas e o resto do arsenal do P7; foto do monte aberto nos dois; conferir_arsenal.py em 0 nos dois; toda perícia que a criação oferece com pelo menos uma arma no monte |
 | P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
 
-## 🔨 Em andamento (39)
+## 🔨 Em andamento (41)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -173,6 +173,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P152 | Citar para ele as magias iguais do Icewind Dale 2 | Docs com a lista das magias do IWD2 que já existem na saga (mesmo nome e nome trocado), com a diferença de números de cada uma, entregue a ele |
 | P160 | Dividir o trabalho do EET entre as sessões abertas no PC, sem uma atrapalhar a outra, para acelerar | Cada sessão com a sua cópia de prova e a sua lista, resultados devolvidos e lidos aqui, defeitos achados consertados ou anotados |
 | P165 | Teste de estresse: milhares de cliques, telas e comportamento errado | Na versão final: programa que dá milhares de cliques sorteados (semente gravada) em todas as telas, sem queda nem trava, com o save abrindo no fim; saída 0 |
+| P169 | Gatilhos de chefes e da saga conhecidos por falhar | Na versão final: lista de todo gatilho de chefe e de fim de capítulo dos jogos da saga, tirada dos arquivos, com os defeitos conhecidos e cada um disparado em jogo ou com motivo; saída 0 |
 | P174 | Levantar todos os bugs conhecidos dos jogos originais (BG1, SoD, BG2, ToB, Black Pits, IWD1, IWD2 e o motor), na internet e nos fóruns, e pôr na auditoria | Docs/BUGS-CONHECIDOS.md com cada achado com link, data, o que causa, se existe na nossa versão (medido no arquivo ou em jogo, não por suposição), conserto ou motivo de não consertar; programa bugs_conhecidos.py na auditoria única, saída 0 na versão final; lista das fontes lidas e das que não abriram |
 | P175 | Levantar todos os bugs conhecidos de CADA mod instalado, na internet, nos fóruns e nos repositórios, e pôr na auditoria | Tabela com 100% dos mods do WeiDU.log da versão final: fonte lida, relatos abertos e fechados depois da nossa versão, e cada achado com link, data, o que causa, se existe na nossa versão (medido no arquivo ou em jogo, não por suposição), conserto ou motivo de não consertar; bugs_conhecidos.py em 0 |
 | P176 | Levantar bugs de combinações de mods (ordem de instalação, incompatibilidades, quedas com código e passos de solução) e pôr na auditoria | Tabela dos pares e ordens citados nas fontes que valem para os nossos mods, com cada achado com link, data, o que causa, se existe na nossa versão (medido no arquivo ou em jogo, não por suposição), conserto ou motivo de não consertar; bugs_conhecidos.py em 0 |
@@ -184,10 +185,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P196 | Item que, posto no inventário, não pode mais ser removido por estar mal feito | Na versão final: programa em 0 para item alcançável que não se largue, mova ou tire sem ser maldito de propósito (os malditos de verdade listados com o motivo); prova em jogo de vestir, tirar e largar um exemplar de cada caso consertado |
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
 | P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
-| P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
+| P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
 | P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
+| P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
-## 📋 Na fila (18)
+## 📋 Na fila (15)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -202,20 +204,18 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P163 | Auditoria: efeitos sobre outros efeitos, como magia sobre resistência natural | Na versão final: programa que lança em jogo cada tipo de dano e de estado contra resistência natural, de item e de magia, somadas, e compara com a regra; saída 0 e docs com a tabela |
 | P166 | Teste de estresse: as diversas possibilidades de recrutamento | Na versão final: programa que recruta, dispensa e troca os recrutáveis em ordens sorteadas, com a equipe cheia e em cada jogo, sem sumir nem duplicar ninguém; saída 0 |
 | P168 | Estressar todos os componentes: tentar quebrar o jogo de todas as formas | Na versão final: docs com cada componente instalado, a prova de estresse que passou por ele e o resultado; nenhum sem prova ou motivo |
-| P169 | Gatilhos de chefes e da saga conhecidos por falhar | Na versão final: lista de todo gatilho de chefe e de fim de capítulo dos jogos da saga, tirada dos arquivos, com os defeitos conhecidos e cada um disparado em jogo ou com motivo; saída 0 |
 | P179 | Revisar todos os feitiços e contrafeitiços, uns contra os outros: cada remoção (Dissipar, Brecha, Remover Magia, Ruptura e as demais) contra cada proteção | Na versão final: programa que lança em jogo cada contrafeitiço contra cada proteção e cada estado que ele devia tirar ou não tirar, e compara com a regra (texto do jogo, arquivo original e livro); docs com a tabela inteira, cada casa certa ou com o motivo; saída 0 |
 | P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feiticos em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
-| P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
-| P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
-## 💬 Aguarda decisão (2)
+## 💬 Aguarda decisão (3)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P42 | A mesma versão no celular | EET abre no A12 |
+| P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 
 ## 💡 Guardado para a versão 2 (44)
 

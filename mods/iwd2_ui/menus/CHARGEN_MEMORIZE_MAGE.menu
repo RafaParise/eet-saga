@@ -80,32 +80,32 @@ menu
 	list
 	{
 		column { width 17
-			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 1)] and chargen.choose_spell[ui2NaGrade(rowNumber, 1)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMemoriza(ui2NaGrade(rowNumber, 1))" }
 			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 1)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 1)].key].groundicon" align center center }
 			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 1)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 1)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 1)].count" text style 'normal' text align right bottom }
 		}
 		column { width 17
-			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 2)] and chargen.choose_spell[ui2NaGrade(rowNumber, 2)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMemoriza(ui2NaGrade(rowNumber, 2))" }
 			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 2)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 2)].key].groundicon" align center center }
 			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 2)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 2)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 2)].count" text style 'normal' text align right bottom }
 		}
 		column { width 17
-			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 3)] and chargen.choose_spell[ui2NaGrade(rowNumber, 3)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMemoriza(ui2NaGrade(rowNumber, 3))" }
 			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 3)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 3)].key].groundicon" align center center }
 			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 3)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 3)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 3)].count" text style 'normal' text align right bottom }
 		}
 		column { width 17
-			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 4)] and chargen.choose_spell[ui2NaGrade(rowNumber, 4)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMemoriza(ui2NaGrade(rowNumber, 4))" }
 			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 4)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 4)].key].groundicon" align center center }
 			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 4)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 4)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 4)].count" text style 'normal' text align right bottom }
 		}
 		column { width 17
-			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 5)] and chargen.choose_spell[ui2NaGrade(rowNumber, 5)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMemoriza(ui2NaGrade(rowNumber, 5))" }
 			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 5)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 5)].key].groundicon" align center center }
 			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 5)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 5)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 5)].count" text style 'normal' text align right bottom }
 		}
 		column { width 15
-			label { area 0 0 51 50 bam UI2MAGQ frame lua "chargen.choose_spell[ui2NaGrade(rowNumber, 6)] and chargen.choose_spell[ui2NaGrade(rowNumber, 6)].count > 0 and 2 or 0" }
+			label { area 0 0 51 50 bam UI2MAGQ frame lua "ui2QuadroMemoriza(ui2NaGrade(rowNumber, 6))" }
 			label { area 0 0 51 50 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 6)] ~= nil" bam lua "mageSpells[chargen.currentSpellLevelChoice][chargen.choose_spell[ui2NaGrade(rowNumber, 6)].key].groundicon" align center center }
 			label { area 26 30 24 18 enabled "chargen.choose_spell[ui2NaGrade(rowNumber, 6)] ~= nil and chargen.choose_spell[ui2NaGrade(rowNumber, 6)].count > 0" text lua "chargen.choose_spell[ui2NaGrade(rowNumber, 6)].count" text style 'normal' text align right bottom }
 		}

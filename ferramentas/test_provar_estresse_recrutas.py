@@ -147,7 +147,9 @@ def test_a_ordem_vai_para_quem_ela_serve(tmp_path):
     (tmp_path / "t.lua").write_text("""
 equipe, log, mandou, uvN, uvQ, uvDito = {'Yoshimo'}, {}, {}, 10, 0, 0
 game = {GetCharacterOverflowCount = function() return 0 end}
-function Infinity_GetClockTicks() return 1000 end
+agora, lido = 1000, {}
+function Infinity_GetClockTicks() return agora end
+function uvLe(n) return lido[n] or 0 end
 function Infinity_IsMenuOnStack() return false end
 function uvLog(t) log[#log + 1] = t end
 function uvA(t) mandou[#mandou + 1] = t end
@@ -158,6 +160,15 @@ local function g(n, x) return {nome = n, nomes = {x}, vem = function() uvLog('ve
 uvGente = {g('yoshimo', 'Yoshimo'), g('neera', 'Neera'), g('coran', 'Coran')}
 uvChama('dois', {'yoshimo', 'neera'})  -- o Yoshimo ja entrou pela conversa: vai a Neera, e a segunda ordem nao a repete
 assert(table.concat(log, '|') == 'ordem dois neera|veio neera|ordem dois coran|veio coran')
+assert(#mandou == 2 and mandou[1]:find('neera",SetGlobal%("UVLneera","GLOBAL",1') and mandou[2]:find('coran",SetGlobal%("UVLcoran","GLOBAL",2'))
+lido = {UVLneera = 1}  -- a Coran ainda anda para casa: nada de entrar (Haer'Dalis e Anomen, 25/12)
+assert(uvAnda(true) and uvN == 9) uvN = 10
+lido.UVLcoran = 2
+assert(not uvAnda(true) and uvN == 10 and #mandou == 4)  -- responderam: traz de novo e pergunta outra vez
+assert(uvAnda(false)) uvN = 10
+lido = {UVLneera = 3, UVLcoran = 4} assert(not uvAnda(false))
+uvPede(uvGente[2]) lido = {UVLcoran = 4} agora = 30000 assert(not uvAnda(false) and log[#log] == 'nao parou neera')
+log = {1, 2, 3, 4} agora, uvN, mandou = 1000, 10, {}
 equipe = {'Yoshimo', 'Neera'} uvJunta(false)  -- a Neera entrou sozinha entre uma fase e outra
 assert(log[5] == 'dispensada entra neera' and #mandou == 1 and mandou[1]:find('coran",JoinParty'))
 uvManda('coran') assert(log[6] == 'ordem sai yoshimo' and mandou[2]:find('yoshimo",LeaveParty'))
@@ -165,6 +176,11 @@ uvEsperaSair() assert(uvN == 9 and #log == 6)
 equipe = {'Neera'} uvN = 10 uvEsperaSair() assert(uvN == 10 and log[7] == 'saiu yoshimo')
 uvEsperaSair() assert(#log == 7)
 equipe = {} uvManda('coran') assert(log[8] == 'dispensada sai coran') uvEsperaSair() assert(#log == 8)
+-- saiu, e a conversa o trouxe de volta antes de a fase seguinte rodar: visto fora DURANTE a conversa vale; conversa com ele ainda dentro nao
+worldNPCDialogText, worldPlayerDialogChoices, worldScreen = 'Rasaad: de volta?', {}, {StepDialog = function() end}
+equipe = {'Yoshimo'} uvManda('yoshimo') agora = 5000 uvFala() uvEsperaSair() assert(uvN == 9 and log[#log] ~= 'saiu yoshimo') uvN = 10
+equipe = {} agora = 6000 uvFala() equipe = {'Yoshimo'} uvEsperaSair() assert(uvN == 10 and log[#log] == 'saiu yoshimo')
+uvManda('yoshimo') uvEsperaSair() assert(uvN == 9)  -- o visto de uma ordem nao serve para a seguinte
 """)
     subprocess.run([luajit, tmp_path / "t.lua"], check=True)
 
@@ -179,3 +195,29 @@ def test_item_critico_pode_ir_para_o_protagonista_mas_nao_sumir():
     s[1]["todos"]["none"][0][1]["itens"].append("bag02_")
     assert pe.conferir(s, PLANO, GENTE, {}, criticos={"bag02_"}) == []
     assert any("faltam ['bag02_']" in x for x in pe.conferir(s, PLANO, GENTE, {}))
+
+
+def test_o_que_a_hexxat_larga_ao_virar_nevoa_so_vale_se_estiver_no_chao():
+    """SoD de 25/12: sem a capa, de dia, ela queima, vira nevoa e o hexxat.bcs do jogo original manda largar tudo"""
+    s = partida()
+    s[1]["todos"]["p2"][0][1]["itens"][:] = []
+    s[1]["chao"] = pe.collections.Counter(["sw1h01"])
+    falta = "p2 itens: faltam ['sw1h01']"
+    assert any(falta in x for x in pe.conferir(s, PLANO, GENTE, {}))  # no chao, mas ela nao virou nevoa
+    for x in s:
+        x["todos"]["p2"][0][1]["itens"].append("ohhexam4")
+    assert pe.conferir(s, PLANO, GENTE, {}) == []
+    s[0]["chao"] = pe.collections.Counter(["sw1h01"])  # ja estava no chao: nao e o dela
+    assert any(falta in x for x in pe.conferir(s, PLANO, GENTE, {}))
+
+
+def test_quem_morreu_larga_os_itens_no_chao_e_so_no_chao():
+    """SoD de 25/12: o Valygar recusado vira inimigo (conversa original) e matou o Rasaad e o Xzar"""
+    s = partida()
+    morto = s[1]["todos"]["p2"][0][1]
+    morto["itens"][:], morto["estado"] = [], 0x800
+    assert any("p2 itens: faltam ['sw1h01']" in x for x in pe.conferir(s, PLANO, GENTE, {}))  # morto, mas o item sumiu de vez
+    s[1]["chao"] = pe.collections.Counter(["sw1h01"])
+    assert pe.conferir(s, PLANO, GENTE, {}) == []
+    morto["estado"] = 0x80  # pedra nao larga nada
+    assert any("p2 itens" in x for x in pe.conferir(s, PLANO, GENTE, {}))

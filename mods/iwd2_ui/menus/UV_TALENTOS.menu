@@ -1,0 +1,162 @@
+menu
+{
+	name 'UV_TALENTOS'
+	align center center
+	modal
+	ignoreesc
+	label
+	{
+		area 0 0 1 1
+	}
+	label
+	{
+		area 1023 767 1 1
+	}
+	label
+	{
+		area 0 0 1024 768
+		mosaic UI2CG
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 223 28 578 37
+		text lua "characters[currentID].name"
+		text style "title"
+		text align center center
+		enabled "ui2SemPagina()"
+	}
+	label
+	{
+		area 29 193 269 423
+		enabled "ui2SemPagina()"
+		bitmap lua "ui2RetratoCg()"
+	}
+	label
+	{
+		area 323 78 678 659
+		mosaic UI2CGLIS
+	}
+	label
+	{
+		area 333 82 461 28
+		text lua "'Talentos'"
+		text style "label"
+		text align center center
+		text point 12
+	}
+	label
+	{
+		area 349 142 329 50
+		bam UI2CABEC
+	}
+	label
+	{
+		area 358 151 262 36
+		text lua "uvTalCerto() and 'Talentos a escolher' or 'Lendo a equipe...'"
+		text style "label"
+		text align center center
+		text point 10
+	}
+	label
+	{
+		area 634 151 38 36
+		text lua "uvTalRestam()"
+		text style "label"
+		text align center center
+		text point 11
+	}
+	list
+	{
+		column { width 85
+			label { area 0 0 274 46 bam UI2CGLIA }
+			label { area 8 2 186 42 enabled "not uvTalApagado(rowNumber)" text lua "uvTalNome(rowNumber)" text style 'normal' text align left center }
+			label { area 8 2 186 42 enabled "uvTalApagado(rowNumber)" text lua "uvTalNome(rowNumber)" text style 'normal' text align left center text color 'E' }
+			label { area 196 16 14 14 enabled "uvTalGrau(rowNumber) > 0" bam UI2PONTO frame 0 }
+			label { area 211 16 14 14 enabled "uvTalGrau(rowNumber) > 1" bam UI2PONTO frame 0 }
+			label { area 226 16 14 14 enabled "uvTalGrau(rowNumber) > 2" bam UI2PONTO frame 0 }
+			label { area 241 16 14 14 enabled "uvTalGrau(rowNumber) > 3" bam UI2PONTO frame 0 }
+			label { area 256 16 14 14 enabled "uvTalGrau(rowNumber) > 4" bam UI2PONTO frame 0 }
+		}
+		column { width 8 label { area 0 0 23 45  bam UI2MAIS frame lua "uvTalPodeMais(rowNumber) and 0 or 3" } }
+		column { width 8 label { area 0 0 23 45  bam UI2MENOS frame lua "uvTalPodeMenos(rowNumber) and 0 or 3" } }
+		area 354 194 343 433
+		rowheight 46
+		hidehighlight
+		table "uvTalVistos"
+		var uvTalLinha
+		scrollbar 'UI2ROLA'
+		action
+		"
+			uvTalClica(uvTalLinha, cellNumber)
+			cellNumber = nil
+		"
+	}
+	button
+	{
+		area 351 637 324 41
+		bam UI2GRA
+		sequence 0
+		text lua "uvTalSoPode and 'Todos os talentos' or 'Só os que pode escolher'"
+		text style "button"
+		text point 10
+		action
+		"
+			uvTalSoPode = not uvTalSoPode
+			uvTalFiltra()
+		"
+	}
+	text
+	{
+		area 730 196 266 417
+		text lua "uvTalTexto()"
+		text style "normal"
+		text align left top
+		pad 0 0 16 0
+		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		on return
+		action
+		"
+			uvTalPronto()
+			Infinity_PopMenu('UV_TALENTOS')
+		"
+	}
+	button
+	{
+		on escape
+		action
+		"
+			Infinity_PopMenu('UV_TALENTOS')
+		"
+	}
+	button
+	{
+		area 438 704 150 32
+		bam UI2BTN
+		sequence 0
+		text "CANCEL_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			Infinity_PopMenu('UV_TALENTOS')
+		"
+	}
+	button
+	{
+		area 612 704 150 32
+		bam UI2BTN
+		sequence 1
+		text "DONE_BUTTON"
+		text style "button"
+		text point 10
+		action
+		"
+			uvTalPronto()
+			Infinity_PopMenu('UV_TALENTOS')
+		"
+	}
+}

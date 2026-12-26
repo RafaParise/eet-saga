@@ -1,0 +1,265 @@
+-- P89: a janela dos talentos do Icewind Dale 2. Os talentos, os requisitos e os textos vem do M_UVTALD.lua (gerar_talentos.py).
+-- A escolha mora na PESSOA: a magia UVQ<talento><grau> a grava. O roteiro da campanha leva cada uma para a global UVQE<vaga><talento>, uma vaga por segundo; aqui so se le.
+uvTalMarcado = {}   -- a escolha aberta: talento -> graus pedidos agora
+uvTalPedido = {}    -- ja entregue e ainda nao lido no espelho: "vaga nome" -> { talento = grau }
+uvTalLinha = nil
+uvTalSoPode = false -- mostrar so os que a pessoa pode pegar
+uvTalVistos = {}
+
+local function semSexo(t) return (string.gsub(string.gsub(string.lower(t or ''), '%([ao]%)', ''), '[ao]$', '')) end
+local nomes
+local function idPorNome(tabela, texto)
+  if not nomes then
+    nomes = { r = {}, c = {} }
+    for t, r in pairs(uvRacas or {}) do nomes.r[semSexo(Infinity_FetchString(t))] = r end
+    for t, k in pairs(uvClasses or {}) do nomes.c[semSexo(Infinity_FetchString(t))] = k end
+  end
+  return nomes[tabela][semSexo(texto)]
+end
+
+local function pessoa() return characters and characters[currentID] end
+-- a vaga do retrato (1 a 6). Dois de mesmo nome: vale o que tem no balao a vida que a ficha mostra
+function uvTalAchaVaga(nome)
+  local achada, c = nil, pessoa()
+  local vida = c and c.HP and tostring(c.HP.current) .. '/' .. tostring(c.HP.max)
+  for i = 0, Infinity_GetNumCharacters() - 1 do
+    local balao = Infinity_GetPortraitTooltip(i) or ''
+    if string.match(balao, '^[^\n]*') == nome then
+      if vida and string.find(string.gsub(balao, '%s', ''), vida, 1, true) then return i + 1 end
+      achada = achada or i + 1
+    end
+  end
+  return achada
+end
+
+-- { {id = numero da classe, nivel, nome} }: uma linha por classe da pessoa
+function uvTalClasses(c)
+  local out = {}
+  for _, k in ipairs({ 'first', 'second', 'third' }) do
+    local l = c.classlevel and c.classlevel[k]
+    local texto = type(l) == 'table' and l.details
+    if texto and texto ~= '' then
+      local nome, nivel = string.match(texto, '^%s*([^:\n]-)%s*:[^%d\n]*(%d+)')
+      if nivel then out[#out + 1] = { id = idPorNome('c', nome), nivel = tonumber(nivel), nome = nome } end
+    end
+  end
+  return out
+end
+local function barbaro(x) return string.find(string.lower(x.nome or ''), 'b.-rbar') ~= nil end
+local function nivelDe(classes, quais)
+  local n = 0
+  for _, x in ipairs(classes) do
+    for _, q in ipairs(quais) do
+      if (q == 'BARBARIAN' and barbaro(x) or x.id and uvTalClasse[q] == x.id) and x.nivel > n then n = x.nivel end
+    end
+  end
+  return n
+end
+local function lista(v) return type(v) == 'table' and v or { v } end
+
+-- quantos talentos a pessoa ja mereceu: 1, 3, 6, 9... ate 30 pelo nivel da MAIOR classe, mais os que cada classe da
+function uvTalDevidos(c)
+  local classes, maior, n = uvTalClasses(c), 0, 0
+  for _, x in ipairs(classes) do
+    if x.nivel > maior then maior = x.nivel end
+    if not barbaro(x) then
+      for _, l in ipairs(uvTalExtra[x.id] or {}) do if x.nivel >= l then n = n + 1 end end
+    end
+  end
+  return maior > 0 and n + 1 + math.floor(math.min(maior, 30) / 3) or 0
+end
+
+-- quem estava em cada vaga quando o espelho a leu: depois de trocar a ordem dos retratos, so vale na volta seguinte
+uvTalLidoDe = {}
+local function naVaga(v) return v <= Infinity_GetNumCharacters() and string.match(Infinity_GetPortraitTooltip(v - 1) or '', '^[^\n]*') or nil end
+function uvTalTick()
+  if e:GetActiveEngine() ~= worldScreen then return end
+  local v = tonumber(Infinity_GetScriptVarInt('UVQVEZ')) or 0
+  if v == uvTalVez or v < 1 or v > 6 then return end
+  -- a vez passou adiante: a vaga anterior foi lida inteira, se a pessoa nela foi a mesma do comeco ao fim
+  if uvTalVez then uvTalLidoDe[uvTalVez] = naVaga(uvTalVez) == uvTalQuem and uvTalQuem or nil end
+  uvTalVez, uvTalQuem = v, naVaga(v)
+end
+if uvAparTick and not uvTalAntes then
+  uvTalAntes = uvAparTick
+  uvAparTick = function() uvTalTick() return uvTalAntes() end
+end
+function uvTalCerto() local c = pessoa() local v = c and uvTalAchaVaga(c.name) return v ~= nil and uvTalLidoDe[v] == c.name end
+-- um pedido vale enquanto estiver na fila ou enquanto o roteiro nao der a volta depois dele (UVQP<vaga>). Num jogo carregado a global e zero: o pedido velho cai sozinho
+local function aCaminho(vaga, nome)
+  for _, d in ipairs(uvFila or {}) do if d.nome == nome then return true end end
+  return (tonumber(Infinity_GetScriptVarInt('UVQP' .. vaga)) or 0) > 0
+end
+
+local function chave() local c = pessoa() return c and tostring(uvTalAchaVaga(c.name)) .. ' ' .. c.name end
+function uvTalTem(n) -- o grau que a pessoa ja tem, contando o que esta a caminho
+  local c = pessoa()
+  local vaga = c and uvTalAchaVaga(c.name)
+  if not vaga then return 0 end
+  local lido = tonumber(Infinity_GetScriptVarInt(string.format('UVQE%d%02d', vaga, n))) or 0
+  local p = uvTalPedido[chave()]
+  if p and p[n] then
+    if lido < p[n] and aCaminho(vaga, c.name) then return p[n] end
+    p[n] = nil
+  end
+  return lido
+end
+function uvTalUsados()
+  local n = 0
+  for _, t in ipairs(uvTal) do n = n + uvTalTem(t.n) + (uvTalMarcado[t.n] or 0) end
+  return n
+end
+function uvTalRestam() local c = pessoa() return c and uvTalCerto() and math.max(0, uvTalDevidos(c) - uvTalUsados()) or 0 end
+
+local ATRIBUTO = { STR = { 'str', 'Força' }, DEX = { 'dex', 'Destreza' }, INT = { 'int', 'Inteligência' }, WIS = { 'wis', 'Sabedoria' } }
+local CLASSE = { FIGHTER = 'guerreiro', MAGE = 'mago', CLERIC = 'clérigo', THIEF = 'ladrão', BARD = 'bardo', PALADIN = 'paladino', DRUID = 'druida', BARBARIAN = 'bárbaro' }
+local RACA = { HUMAN = 'humano', DWARF = 'anão', HALFORC = 'meio-orc' }
+local function numero(v) return tonumber(string.match(tostring(type(v) == 'table' and v.current or v or ''), '%-?%d+')) end
+local function nomeia(quais, dic)
+  local r = {}
+  for _, q in ipairs(quais) do r[#r + 1] = dic[q] or q end
+  return table.concat(r, ' ou ')
+end
+local function armas(c) -- { ['adaga'] = 2 }: estrelas por arma
+  local r, t = {}, c.proficiencies and c.proficiencies.weapons
+  for linha in string.gmatch(tostring(type(t) == 'table' and t.current or ''), '[^\n]+') do
+    local nome, e = string.match(linha, '^%s*(.-)%s*(%++)')
+    if nome then r[string.lower(nome)] = #e end
+  end
+  return r
+end
+
+-- o que falta para pegar o talento, em texto; {} = pode
+function uvTalFalta(t, c)
+  local r, f, classes = t.req, {}, uvTalClasses(c)
+  local maior = 0
+  for _, x in ipairs(classes) do maior = math.max(maior, x.nivel) end
+  for k, v in pairs(r.atributo or {}) do
+    local a = c.attr and c.attr[ATRIBUTO[k][1]]
+    if (a and tonumber(a.base) or 0) < v then f[#f + 1] = ATRIBUTO[k][2] .. ' ' .. v end
+  end
+  if r.raca then
+    local ok, tem = false, idPorNome('r', Infinity_FetchString(c.race))
+    for _, q in ipairs(r.raca) do ok = ok or uvTalRaca[q] == tem end
+    if not ok then f[#f + 1] = nomeia(r.raca, RACA) end
+  end
+  if r.classe then
+    local ok, quais = false, lista(r.classe)
+    for _, q in ipairs(quais) do
+      local pede = type(r.nivel) == 'table' and (r.nivel[q] or 1) or r.nivel or 1
+      ok = ok or nivelDe(classes, { q }) >= pede
+    end
+    if not ok then f[#f + 1] = nomeia(quais, CLASSE) .. (type(r.nivel) == 'number' and ' de nível ' .. r.nivel or '') end
+  end
+  if r.tac0 and (numero(c.proficiencies and c.proficiencies.baseTHAC0) or 20) > r.tac0 then f[#f + 1] = 'TAC0 ' .. r.tac0 .. ' ou melhor' end
+  if r.magia or r.magia_divina then
+    local ok, pede = false, r.magia or 1
+    for _, x in ipairs(classes) do
+      local n = uvTalCirculo[x.id] and uvTalCirculo[x.id][pede]
+      ok = ok or n and x.nivel >= n and (r.magia or uvTalDivina[x.id]) and true or ok
+    end
+    if not ok then f[#f + 1] = r.magia and (pede == 1 and 'lançar magias' or 'lançar magias de ' .. pede .. 'º círculo') or 'lançar magias divinas' end
+  end
+  if r.so_nivel_1 and maior > 1 then f[#f + 1] = 'só no primeiro nível' end
+  if r.especialista then
+    local n = 0
+    for _, e in pairs(armas(c)) do if e >= 2 then n = n + 1 end end
+    if n < r.especialista then f[#f + 1] = 'duas estrelas em ' .. r.especialista .. ' armas' end
+  end
+  if r.proficiencia then
+    local a = armas(c)
+    if not (a['adaga'] or a['espada curta']) then f[#f + 1] = 'uma estrela em adaga ou espada curta' end
+  end
+  return f
+end
+
+-- 'tem' (no maximo), 'pode', 'falta' (requisito) ou 'sem' (acabaram os pontos)
+function uvTalEstado(t)
+  local c = pessoa()
+  if not c then return 'falta' end
+  if uvTalTem(t.n) + (uvTalMarcado[t.n] or 0) >= t.graus then return 'tem' end
+  if #uvTalFalta(t, c) > 0 then return 'falta' end
+  return uvTalRestam() > 0 and 'pode' or 'sem'
+end
+
+function uvTalFiltra()
+  uvTalVistos = {}
+  for i, t in ipairs(uvTal) do
+    local e = uvTalEstado(t)
+    if not uvTalSoPode or e == 'pode' or uvTalMarcado[t.n] then uvTalVistos[#uvTalVistos + 1] = i end
+  end
+  if uvTalLinha and not uvTalVistos[uvTalLinha] then uvTalLinha = nil end
+end
+function uvTalAbre()
+  uvTalMarcado, uvTalLinha = {}, nil
+  uvTalFiltra()
+end
+local function daLinha(l) return uvTal[uvTalVistos[l or uvTalLinha or 0] or 0] end
+function uvTalNome(l) local t = daLinha(l) return t and t.nome or '' end
+function uvTalApagado(l) return uvTalGrau(l) == 0 and not uvTalPodeMais(l) end
+-- os que a pessoa ja tem, para a aba de pericias da ficha
+function uvTalDela()
+  local out = {}
+  if uvTalCerto() then
+    for _, t in ipairs(uvTal) do
+      local g = uvTalTem(t.n)
+      if g > 0 then out[#out + 1] = t.nome .. (t.graus > 1 and ' ' .. string.rep('+', g) or '') end
+    end
+  end
+  return out
+end
+function uvTalTexto()
+  local t, c = daLinha(), pessoa()
+  if not t or not c then return 'Escolha um talento da lista para ver o que ele faz.' end
+  if not uvTalCerto() then return t.nome .. '\n\n' .. t.texto .. '\n\nAinda lendo os talentos da equipe: volte ao jogo por alguns segundos.' end
+  local e, f = uvTalEstado(t), uvTalFalta(t, c)
+  local fim = ''
+  if #f > 0 then fim = '\n\nFalta: ' .. table.concat(f, '; ') .. '.'
+  elseif e == 'tem' then fim = '\n\n' .. (uvTalMarcado[t.n] and 'Marcado agora.' or 'A pessoa já tem.')
+  elseif e == 'sem' then fim = '\n\nNão há talento a escolher agora: o próximo vem com o nível.' end
+  return t.nome .. '\n\n' .. t.texto .. fim
+end
+function uvTalTitulo()
+  if not uvTalCerto() then return 'Lendo os talentos da equipe...' end
+  local n = uvTalRestam()
+  return n == 0 and 'Nenhum talento a escolher' or n == 1 and '1 talento a escolher' or n .. ' talentos a escolher'
+end
+-- os botoes + e - da linha, como no Icewind Dale 2. O quadro 3 e o botao apagado
+function uvTalPodeMais(l) local t = daLinha(l) return t ~= nil and uvTalEstado(t) == 'pode' end
+function uvTalPodeMenos(l) local t = daLinha(l) return t ~= nil and uvTalMarcado[t.n] ~= nil end
+function uvTalMais(l) if uvTalPodeMais(l) then local n = daLinha(l).n uvTalMarcado[n] = (uvTalMarcado[n] or 0) + 1 end end
+function uvTalMenos(l)
+  if not uvTalPodeMenos(l) then return end
+  local n = daLinha(l).n
+  uvTalMarcado[n] = uvTalMarcado[n] > 1 and uvTalMarcado[n] - 1 or nil
+end
+function uvTalClica(l, coluna)
+  uvTalLinha = l
+  if coluna == 2 then uvTalMais(l) elseif coluna == 3 then uvTalMenos(l) end
+end
+function uvTalGrau(l) local t = daLinha(l) return t and uvTalTem(t.n) + (uvTalMarcado[t.n] or 0) or 0 end
+function uvTalGraus(l) local t = daLinha(l) return t and t.graus or 0 end
+function uvTalMudou() return next(uvTalMarcado) ~= nil end
+
+function uvTalAcoes()
+  local a = {}
+  for _, t in ipairs(uvTal) do
+    local g = uvTalTem(t.n)
+    for k = g + 1, g + (uvTalMarcado[t.n] or 0) do a[#a + 1] = string.format('ApplySpellRES("UVQ%02d%d",Myself)', t.n, k) end
+  end
+  return a
+end
+-- Pronto: entrega pela mesma fila da janela de aparencia, que espera a pessoa estar no jogo
+function uvTalPronto()
+  local c = pessoa()
+  local vaga = c and uvTalAchaVaga(c.name)
+  if not vaga or not uvTalMudou() then return end
+  local a, k = uvTalAcoes(), chave()
+  uvTalPedido[k] = uvTalPedido[k] or {}
+  for n, m in pairs(uvTalMarcado) do uvTalPedido[k][n] = uvTalTem(n) + m end
+  a[#a + 1] = 'SetGlobal("UVQP' .. vaga .. '","GLOBAL",1)'
+  uvAparEntrega(c.name, a, vaga - 1)
+  uvTalMarcado = {}
+end
+-- o botao da ficha acende quando ha o que escolher
+function uvTalBotao() local n = uvTalRestam() return n > 0 and 'Talentos (' .. n .. ')' or 'Talentos' end

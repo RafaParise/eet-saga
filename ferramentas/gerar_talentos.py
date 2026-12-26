@@ -12,6 +12,7 @@ Saida 0 = certo; 1 = falta ou difere.
 """
 import argparse
 import json
+import shutil
 import struct
 import sys
 from pathlib import Path
@@ -403,6 +404,9 @@ def espelho():
             for grau in range(TALENTOS[n][1] + 1):
                 la = f'"UVQE{i}{n:02d}","GLOBAL",{grau}'
                 out += bloco([f'Global("UVQVEZ","GLOBAL",{i})', f"!Global({la})", f'NextTriggerObject(PartySlot{i})\n  Global("UVQ{n:02d}","LOCALS",{grau})'], [f"SetGlobal({la})"])
+        # pedido novo: espera a vez de outra vaga e so entao, lida esta, da o pedido por entregue
+        p = f'"UVQP{i}","GLOBAL"'
+        out += bloco([f'Global("UVQVEZ","GLOBAL",{i % 6 + 1})', f"Global({p},1)"], [f"SetGlobal({p},2)"]) + bloco([f'Global("UVQVEZ","GLOBAL",{i})', f"Global({p},2)"], [f"SetGlobal({p},0)"])
     return out
 
 
@@ -469,6 +473,19 @@ def textos():
 EXTRA = {"FIGHTER": [1, *range(2, 31, 2)], "MAGE": [1, *range(5, 31, 5)], "THIEF": [*range(10, 29, 3)]}
 
 
+# o que a tela precisa para julgar requisito, das tabelas da saga: numero da classe -> niveis por ponto de TAC0 (THAC0.2DA) e o nivel em que ela lanca o 1o e o 4o circulo (MXSPL*.2DA)
+CLASSES = {"MAGE": 1, "FIGHTER": 2, "CLERIC": 3, "THIEF": 4, "BARD": 5, "PALADIN": 6, "DRUID": 11, "RANGER": 12, "SORCERER": 19, "MONK": 20, "SHAMAN": 21}
+CIRCULOS = {1: {1: 1, 4: 7}, 3: {1: 1, 4: 7}, 11: {1: 1, 4: 7}, 5: {1: 2, 4: 10}, 19: {1: 1, 4: 8}, 6: {1: 9, 4: 15}, 12: {1: 8, 4: 17}, 21: {1: 1, 4: 8}}
+DIVINAS = [3, 6, 11, 12, 21]
+RACAS = {"HUMAN": 1, "ELF": 2, "HALF_ELF": 3, "DWARF": 4, "HALFLING": 5, "GNOME": 6, "HALFORC": 7}
+TAC0 = {1: 3, 19: 3, 4: 2, 5: 2, 3: 1.5, 11: 1.5, 21: 1.5, 2: 1, 6: 1, 12: 1, 20: 1}  # niveis para melhorar 1 ponto
+TETO_TAC0 = {1: 13, 19: 13, 4: 10, 5: 10, 3: 6, 11: 6, 21: 6, 2: 0, 6: 0, 12: 0, 20: 0}
+
+
+def tac0(classe, nivel):
+    return max(TETO_TAC0[classe], 20 - int((nivel - 1) / TAC0[classe]))
+
+
 def lua_texto(v):
     if isinstance(v, dict):
         return "{ " + ", ".join(f"{k} = {lua_texto(x)}" if isinstance(k, str) else f"[{k}] = {lua_texto(x)}" for k, x in v.items()) + " }"
@@ -482,7 +499,8 @@ def dados_lua():
     import unicodedata  # noqa: PLC0415
     ordem = sorted(TALENTOS, key=lambda n: unicodedata.normalize("NFD", TALENTOS[n][0]).encode("ascii", "ignore").lower())
     linhas = [f"  {{ n = {n}, nome = {lua_texto(TALENTOS[n][0])}, graus = {TALENTOS[n][1]}, req = {lua_texto(TALENTOS[n][2])}, texto = {lua_texto(TALENTOS[n][3])} }}," for n in ordem]
-    return "-- gerado por ferramentas/gerar_talentos.py\nuvTal = {\n" + "\n".join(linhas) + f"\n}}\nuvTalExtra = {lua_texto(EXTRA)}\n"
+    return "-- gerado por ferramentas/gerar_talentos.py\nuvTal = {\n" + "\n".join(linhas) + f"\n}}\nuvTalExtra = {lua_texto({CLASSES[c]: n for c, n in EXTRA.items()})}\nuvTalClasse = {lua_texto(CLASSES)}\nuvTalRaca = {lua_texto(RACAS)}\n" \
+        + f"uvTalCirculo = {lua_texto(CIRCULOS)}\nuvTalDivina = {lua_texto({c: True for c in DIVINAS})}\nuvTalTac0 = {lua_texto({c: [tac0(c, n) for n in range(1, 41)] for c in TAC0})}\n"
 
 
 def sem_destino():
@@ -505,14 +523,51 @@ def montar(destino, jogo=None):
     return len(todos)
 
 
+def fala(t):
+    assert "~" not in t and "%" not in t
+    return f"~{t}~"
+
+
+def mod(jogo):
+    """o que o componente 1360 le: univo_eet/talentos na pasta do jogo (arquivos, nomes e cancoes, roteiro e a tabela da tela)"""
+    pasta = jogo / "univo_eet" / "talentos"
+    shutil.rmtree(pasta, ignore_errors=True)
+    n = montar(pasta / "arquivos", jogo)
+    saga = abrir(jogo)[0]
+    nomes = "".join(f"COPY_EXISTING ~{m}.spl~ ~override~ SAY 0x08 {fala(a)} SAY 0x50 {fala(b)}\n" for m, (a, b) in textos().items())
+    cancao = {q: efs[0][20:28].split(b"\0")[0].decode() for q, efs in das_cancoes(saga)[1].items()}
+    nomes += "ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_cancao BEGIN " + " ".join(f"~{q}~ => ~{e}~" for q, e in cancao.items()) + " END\n"
+    (pasta / "nomes.tpa").write_text(nomes, encoding="utf-8")
+    (pasta / "roteiro.baf").write_text(espelho() + roteiro() + roteiro_cancoes(saga), encoding="utf-8")
+    (pasta / "m_uvtald.lua").write_text(dados_lua(), encoding="utf-8")
+    return n
+
+
+def sem_nome(b):
+    """a magia sem os numeros do nome e do texto, que o instalador da"""
+    return b[:8] + b[0x10:0x50] + b[0x58:]
+
+
 def conferir(jogo, com_formas=True):
     tem = {f.name.lower(): f for f in (jogo / "override").iterdir()}
-    return [f"{n}: {'falta' if n.lower() not in tem else 'difere do gerador'}" for n, b in arquivos(*(abrir(jogo) if com_formas else ())).items() if n.lower() not in tem or tem[n.lower()].read_bytes() != b]
+    falhas, com_nome = [], textos()
+    for n, b in arquivos(*(abrir(jogo) if com_formas else ())).items():
+        if n.lower() not in tem:
+            falhas.append(f"{n}: falta")
+            continue
+        x, m = tem[n.lower()].read_bytes(), n.split(".")[0]
+        if n.endswith(".spl") and m in com_nome:
+            if min(struct.unpack_from("<i", x, o)[0] for o in (0x08, 0x50)) <= 0:
+                falhas.append(f"{n}: sem nome ou sem texto")
+            x, b = sem_nome(x), sem_nome(b)
+        if x != b:
+            falhas.append(f"{n}: difere do gerador")
+    return falhas
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("acao", choices=("listar", "roteiro", "montar", "conferir"))
+    p.add_argument("acao", choices=("listar", "roteiro", "montar", "mod", "conferir"))
     p.add_argument("onde", type=Path, nargs="?")
     p.add_argument("--jogo", type=Path)
     a = p.parse_args(argv)
@@ -528,6 +583,9 @@ def main(argv=None):
         p.error("falta a pasta")
     if a.acao == "montar":
         print(f"{montar(a.onde, a.jogo)} arquivos em {a.onde}" + ("" if a.jogo else "; SEM a pantera e o monte trepidante: falta --jogo"))
+        return 0
+    if a.acao == "mod":
+        print(f"{mod(a.onde)} arquivos em {a.onde}/univo_eet/talentos")
         return 0
     falhas = conferir(a.onde)
     print("\n".join(falhas) or f"{len(TALENTOS)} talentos iguais ao gerador")

@@ -14,7 +14,7 @@ Pedido: recuperar os poderes que o Irenicus leva no Spellhold, se a história, o
 | 6426 | No Inferno: os testes "me aproximaram da recuperação de minha alma" |
 | 68362 | Imoen, no Trono de Bhaal: "desde que você recuperou tua alma de Irenicus" |
 
-No roteiro o instante é um só: `HELLSLAY.BCS` põe `DefeatedJon` = 1 quando ele cai, e `AR2906.BCS` (ou `AR2900.BCS`) segue dali para a cena final.
+No roteiro o instante é um só: `HELLSLAY.BCS` põe `DefeatedJon` = 1 quando ele cai, e `AR2900.BCS` segue dali para a cena final. (`AR2906.BCS` tem o mesmo bloco, mas nenhuma área o usa.)
 
 ## O que é original e o que é dedução nossa
 - **Original:** a alma volta ali. [Certo: falas acima]
@@ -23,7 +23,7 @@ No roteiro o instante é um só: `HELLSLAY.BCS` põe `DefeatedJon` = 1 quando el
 
 ## Como foi feito (componente 1340, `mods/univo_eet/lib/alma_volta.tph`)
 1. **A conta, na chegada a Brynnlaw** (`CUT41C` e `CUT41D`): a história já descansa a equipe ali. Gasta-se um uso de cada poder; se ainda sobra um cheio, eram dois; e descansa de novo. O jogador não vê nada.
-2. **A devolução, no instante da derrota**: `AR2900` e `AR2906` dão de volta exatamente o que foi contado e zeram a conta no mesmo passo.
+2. **A devolução, no instante da derrota**: `AR2900` dá de volta exatamente o que foi contado e zera a conta no mesmo passo.
 3. Nenhuma cena e nenhuma fala mudam.
 
 Medido no motor em 25/12/2026, e é o que obriga a esse desenho:

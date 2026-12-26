@@ -157,9 +157,9 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | Situação | O que acontece | Como está | Pedido |
 |---|---|---|---|
 | **Justiça Pálida, no Abismo de Dorn** | Pisar no lugar certo não abre a parede. A passagem só funciona depois da missão da Voz, e o jogo não avisa | Causa encontrada e [explicada passo a passo](docs/JUSTICA-PALIDA.md); é regra do original, não defeito | P170 ✅ |
-| **Trolls e revenants que não morrem** | Relato no Icewind Dale 1 convertido: caem e nunca morrem | Causa provável localizada num anel sem o efeito certo; em prova | P169 📋 |
-| **Torre de Vigia sem monstros** | No primeiro andar nada nasce, por uma combinação de mods | Bloco do roteiro localizado; conserto por fazer | P169 📋 P176 🔨 |
-| **Chefes que somem ou não atacam** | Purvis, Vaarglan, a saída da casa do Malavon, o Templo de Tempus | Purvis e Malavon certos em jogo; os outros em prova | P169 📋 |
+| **Trolls e revenants que não morrem** | Relato no Icewind Dale 1 convertido: caem e nunca morrem | Causa provável localizada num anel sem o efeito certo; em prova | P169 🔨 |
+| **Torre de Vigia sem monstros** | No primeiro andar nada nasce, por uma combinação de mods | Bloco do roteiro localizado; conserto por fazer | P169 🔨 P176 🔨 |
+| **Chefes que somem ou não atacam** | Purvis, Vaarglan, a saída da casa do Malavon, o Templo de Tempus | Purvis e Malavon certos em jogo; os outros em prova | P169 🔨 |
 | **Save do começo da campanha** | O jogo gravava antes da abertura; carregar esse save começava tudo errado | A gravação espera a abertura acabar | P171 🧪, componente 1210 |
 | **Passagens entre os jogos** | Uma falha aqui custa a saga inteira | Provadas com a mesma equipe; revisão geral em curso | P82 📋 |
 
@@ -274,7 +274,7 @@ Ainda sem lugar nas seções acima.
 - P202 💡 Ladrões equilibrados seguindo os livros à risca
 - P203 💡 Mais classes e kits para escolher: todas as que existem nos últimos livros de D&D, como as do Baldur's Gate 3, em todas as classes, sem deixar nenhuma de fora; nada que não exista em livro ou nos jogos originais
 - P204 💡 Mais tipos de feiticeiro, como o do caos (magia selvagem) que ele viu num mod: só entram os que existem em livro ou nos jogos originais
-- P205 📋 Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem
+- P205 🔨 Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem
 - P206 📋 Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam
 - P207 💡 Modelos novos para as classes e subclasses novas (e as antigas) que têm característica distinta no corpo; o discípulo de dragão com armadura de escamas e asas é só o exemplo
 - P208 💡 Discípulo de dragão VOANDO na metamorfose completa: o boneco se vê no ar, batendo as asas; o mesmo para toda classe ou forma que voa no livro
@@ -289,11 +289,11 @@ Ainda sem lugar nas seções acima.
 - P217 💡 Dois pacotes de palavras de feitiço ao mesmo tempo: o original (as palavras que ele pediu de volta no P16) fica em todos os recrutáveis e em todo personagem criado pelo jogador, desde o começo do jogo; inimigos e os outros personagens usam o outro pacote
 - P218 💡 Todas as variações dos dois pacotes de palavras de feitiço incluídas: cada escola de magia, homem e mulher, e cada voz que o pacote tiver
 - P219 💡 As palavras de feitiço aparecem na legenda quando o personagem conjura, nos dois pacotes de palavras (o original dele e o do jogo)
-- P220 🔨 Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas
+- P220 💬 Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas
 - P221 💡 Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2)
 - P222 💡 Corpo ÚNICO de cada um dos 6 da equipe dele (a do jogo modificado que serviu de base): o boneco do mapa e o boneco de papel do inventário exatamente iguais às fotografias que ele mesmo criou
 - P223 🔨 Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2)
-- P224 📋 Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma
+- P224 🔨 Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma
 - Componente 1250: Dormir, Palavras de Poder, Dissipar e os outros feitiços com limite voltam a funcionar em Legado de Bhaal
 - Componente 1270: Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa
 - Componente 1280: Classes reforçadas só com o que os livros dão: monge, ladrão de classe única e discípulo do dragão
@@ -321,7 +321,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 224 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 91 componentes, um a um |
 
-Em números: 352 programas em Python e 932 testes automáticos.
+Em números: 357 programas em Python e 962 testes automáticos.
 
 ## Como o trabalho é conferido
 

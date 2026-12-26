@@ -182,6 +182,28 @@ def corrigir_nomes(entradas, lista):
     return out, feitas
 
 
+CONCORDANCIA = LISTA.with_name("concordancia.json")
+
+
+def corrigir_concordancia(entradas, pares):
+    """artigo errado + palavra -> artigo certo, com fronteira de palavra ("um arma" nao toca em "um armazem"); a maiuscula do comeco fica"""
+    certo = {(a, p): b for a, p, b in pares}
+    acha = re.compile(r"(?<![\w-])(" + "|".join(sorted({a for a, _, _ in pares}, key=len, reverse=True)) + r") (" + "|".join(sorted({p for _, p, _ in pares}, key=len, reverse=True)) + r")(?![\w-])", re.I)
+    out, feitas = [], []
+    for i, (cab, bruto) in enumerate(entradas):
+        def troca(m, i=i):
+            b = certo.get((m[1].lower(), m[2].lower()))
+            if not b:
+                return m[0]
+            novo = f"{b.capitalize() if m[1][0].isupper() else b} {m[2]}"
+            feitas.append((i, m[0], novo))
+            return novo
+        texto = bruto.decode("utf-8", "surrogateescape")
+        novo = acha.sub(troca, texto)
+        out.append((cab, novo.encode("utf-8", "surrogateescape") if novo != texto else bruto))
+    return out, feitas
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pasta", type=Path)
@@ -215,6 +237,8 @@ def main(argv=None):
             novas, mais = traduzir_restos(novas, restos())
             feitas += mais
             novas, mais = corrigir_nomes(novas, nomes())
+            feitas += mais
+            novas, mais = corrigir_concordancia(novas, json.loads(CONCORDANCIA.read_text(encoding="utf-8"))["pares"])
             feitas += mais
         print(f"{nome}: {len(feitas)} trechos a trocar")
         for i, ta, tb in feitas if nome == "dialog.tlk" else ():

@@ -2,7 +2,7 @@
 """provar_alma.py - P224, numa COPIA com o componente 1340: os poderes de filho de Bhaal voltam com a alma, exatamente os que ele tinha?
 
 Uma partida so, pelas cenas do proprio jogo: ganha SPIN101 duas vezes, SPIN104 e SPIN106 uma, e gasta um 101 e o 106 > chega a Brynnlaw (CUT41C, onde a conta e feita) > Spellhold (CUT41I, o roubo:
-os seis saem) > Inferno (AR2906) com a derrota do Irenicus (DefeatedJon = 1, o que o HELLSLAY faz quando ele cai): voltam 101 duas vezes, 104 e 106 uma. Le as fichas dos saves; nada alem disso pode aparecer.
+os seis saem) > Inferno (AR2900) com a derrota do Irenicus (DefeatedJon = 1, o que o HELLSLAY faz quando ele cai): voltam 101 duas vezes, 104 e 106 uma. Le as fichas dos saves; nada alem disso pode aparecer.
 Uso: python3 ferramentas/provar_alma.py COPIA DESTINO --base SAVE_DO_EET [--so-comparar]   (~3 min)   Saida 0 = voltou o que era dele; 1 = voltou outra coisa ou o roubo nao tirou; 2 = sem prova
 """
 import argparse
@@ -31,7 +31,8 @@ def fases():
     roubo = ev('StartCutScene("CUT41I")')  # sem o modo de cena: quem o encerra e a conversa com o Irenicus, que aqui nao esta, e a barra do jogo, onde mora o relogio, sumia (25/12)
     fim = ev("EndCutSceneMode()") + " " + ev("FadeFromColor([20.0],0)")
     sai = fim + " game:SelectAll() uvC:MoveToArea('BG2600')"  # no mesmo passo: os atores da cena puxam conversa
-    inferno = ev('SetGlobal("FinalBattle","AR2906",2)') + " game:SelectAll() uvC:MoveToArea('AR2906')"  # 2: sem a luta, que mataria um heroi de nivel 1
+    # a area sem o filme e sem a conversa de chegada; a luta so comeca com as cinco lagrimas, e mataria um heroi de nivel 1
+    inferno = ev('SetGlobal("EnteredArea","AR2900",1)') + " " + ev('SetGlobal("PlayerIntro","AR2900",1)') + " game:SelectAll() uvC:MoveToArea('AR2900')"
     return [(5000, da), gasta("SPIN101"), gasta("SPIN106"), salva, (16000, cena("CUT41C")), (6000, fim), (12000, sai), salva,
             (15000, roubo), (15000, sai), salva, (12000, inferno), (3000, "C:CreateCreature('HELLJON2')"), (20000, ev('SetGlobal("DefeatedJon","GLOBAL",1)')), (15000, sai), salva, (1000, "uvLog('fim')")]
 
@@ -70,6 +71,8 @@ def main(argv=None):
         roteiro, k = v.ABRE, 0
         for i, (_ms, x) in enumerate(fs, 1):
             roteiro += f"log:UVREF.fase.{i}[.] " * 2
+            if "DefeatedJon" in fs[i - 2][1]:  # a cena da derrota acaba o Shadows of Amn: o filme do Trono de Bhaal tapa a barra do jogo (25/12)
+                roteiro += "espera:8 tecla:Escape " * 3
             if "SaveGame" in x:
                 k += 1
                 roteiro += f"saves:{PARADAS[k - 1]},{k} foto:{PARADAS[k - 1]} "

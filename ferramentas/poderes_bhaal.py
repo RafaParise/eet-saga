@@ -7,6 +7,7 @@ Le 100% de quem os tira: efeito 172 de magia e item, e RemoveSpell de roteiro e 
   COPIA      a magia age na copia do mago (Simulacro, Projetar Imagem, Despistar), nao nele
   AVULSA     so em campanha comecada do zero (ENDOFBG1 = 0) ou no primeiro minuto do BG1, quando ainda nao ha poder; quem atravessa a saga nao passa por ali
   HISTORIA   a cena do Irenicus roubando a alma no Spellhold (CUT41I): fica como no original (decisao do Rafael, 25/12/2026)
+  CONTA      a conta do 1340 em Brynnlaw: RemoveSpellRES gasta UM uso, nao apaga (visto em jogo, 25/12/2026), e a cena UVBHCON descansa em seguida; sem essa cena no jogo, nao vale
   DEVOLVIDO  o Plano de Bolso, que o BALDUR25 poe de volta sozinho
 Conserto: mods/univo_eet/lib/poderes_bhaal.tph (1320).
 Uso: python3 ferramentas/poderes_bhaal.py JOGO [--md docs/PODERES-DE-BHAAL.md]   (~20 s)   saida 0 = nada tira poder sem motivo; 1 = lista o que tira
@@ -62,6 +63,7 @@ def comeco_do_zero(bloco):
 
 def julgar(magias, blocos):
     """[(quem, poderes, motivo ou '')]; magias = {nome: (da, tira)}, blocos = [(roteiro, bloco)]"""
+    descansa = any(r == "uvbhcon" and re.search(r"AC\n96OB", b) for r, b in blocos)
     out, volta = [], any(a in LANCAR and "spin649" in magias.get(m, ((), ()))[0] for r, b in blocos if r == "baldur25" for a, m in acoes(b))
     for m, (da, tira) in sorted(magias.items()):
         falta = tira - da
@@ -78,7 +80,7 @@ def julgar(magias, blocos):
     for r, b in blocos:
         for a, x in acoes(b):
             if a in TIRAR and x in PODERES:
-                out.append((f"{r} tira", {x}, "DEVOLVIDO" if x == "spin649" and volta else ""))
+                out.append((f"{r} tira", {x}, "DEVOLVIDO" if x == "spin649" and volta else "CONTA" if descansa and x in SONHOS and "UVBHCON" in b else ""))
     return out
 
 
@@ -89,7 +91,7 @@ def medir(l):
             d = dados_e_tirados(l.ler(n, ext) or b"")
             if d[0] or d[1]:
                 magias[n] = d
-    blocos = [(n, b) for n in sorted(l.nomes("bcs")) for b in BLOCO.findall(l.ler(n, "bcs").decode("latin-1")) if re.search(r"AC\n(147|31|113|160|181|191|279|313|318|319|337)OB", b)]
+    blocos = [(n, b) for n in sorted(l.nomes("bcs")) for b in BLOCO.findall(l.ler(n, "bcs").decode("latin-1")) if re.search(r"AC\n(147|96|31|113|160|181|191|279|313|318|319|337)OB", b)]
     achados = julgar(magias, blocos)
     ids = {b.upper(): numero(a) for a, b in re.findall(r"^\s*(\d+)\s+(\S+)", l.ler("spell", "ids").decode("latin-1"), re.M)}
     for n in sorted(l.nomes("dlg")):

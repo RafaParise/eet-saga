@@ -29,4 +29,4 @@ BUT_ONLY
 COMPILE ~univo_eet/lib/uvbhcon.baf~
 EXTEND_TOP ~ar1600.bcs~ ~univo_eet/lib/alma_conta.baf~
 EXTEND_TOP ~ar2900.bcs~ ~univo_eet/lib/alma_volta.baf~
-EXTEND_TOP ~ar2906.bcs~ ~univo_eet/lib/alma_volta.baf~
+// o AR2906.BCS tem o mesmo bloco da derrota, mas nenhuma area o usa: a luta e em AR2900

@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""A janela dos talentos do Icewind Dale 2 (P89). A mesma nas duas interfaces; a logica e o m_uvtale.lua do univo_eet, componente 1360.
+
+  gravar    escreve mods/univo_eet/lib/talentos.menu e talentosbotao.menu (a interface escura, que o componente 1360 poe no ui.menu)
+Na interface do Icewind Dale 2, o iwd2_menus.py chama talentos() para o menu UV_TALENTOS e BOTAO dentro da ficha.
+"""
+import sys
+from pathlib import Path
+
+from iwd2_menus import area, botao, item, lua, menu, rotulo
+
+LIB = Path(__file__).resolve().parent.parent / "mods" / "univo_eet" / "lib"
+NOME = "UV_TALENTOS"
+ABRE = f"uvTalAbre()\nInfinity_PushMenu('{NOME}')"
+PRONTO = f"uvTalPronto()\nInfinity_PopMenu('{NOME}')"
+SAI = f"Infinity_PopMenu('{NOME}')"
+CLICA = "uvTalClica(uvTalLinha, cellNumber)\ncellNumber = nil"
+FILTRO = 'lua "uvTalSoPode and \'Todos os talentos\' or \'Só os que pode escolher\'"'
+TEXTO = "text style 'normal' text align left center"
+
+
+def nome_na_linha(x, y, w, h):
+    """dois rotulos: o apagado (cor E, a do botao morto) para o que falta requisito ou ponto"""
+    return [f"\tlabel {{ area {x} {y} {w} {h} enabled \"{'' if morto else 'not '}uvTalApagado(rowNumber)\" text lua \"uvTalNome(rowNumber)\" {TEXTO}{chr(32) + 'text color ' + chr(39) + 'E' + chr(39) if morto else ''} }}"
+            for morto in (False, True)]
+
+
+def talentos():
+    """a janela GUICG/55 do Icewind Dale 2: a linha com cinco bolinhas, + e -, e o texto a direita"""
+    from iwd2_criacao import EM, explica, fecho, janela, mais_menos  # noqa: PLC0415
+    s = janela("UI2CGLIS", "lua \"'Talentos'\"") + item("label", area(20, 50, 257, 39, *EM), "bam UI2CABEC")
+    s += rotulo('lua "uvTalCerto() and \'Talentos a escolher\' or \'Lendo a equipe...\'"', 27, 57, 205, 28, "text point 10", em=EM) + rotulo('lua "uvTalRestam()"', 243, 57, 30, 28, "text point 11", em=EM)
+    s += item("list", "column { width 85", "\tlabel { area 0 0 274 46 bam UI2CGLIA }", *nome_na_linha(8, 2, 186, 42),
+              *(f"\tlabel {{ area {196 + 15 * i} 16 14 14 enabled \"uvTalGrau(rowNumber) > {i}\" bam UI2PONTO frame 0 }}" for i in range(5)), "}",
+              *mais_menos("uvTalPodeMais(rowNumber) and 0 or 3", "uvTalPodeMenos(rowNumber) and 0 or 3"),
+              area(24, 91, 268, 338, *EM), "rowheight 46", "hidehighlight", 'table "uvTalVistos"', "var uvTalLinha", "scrollbar 'UI2ROLA'", "action", lua(CLICA))
+    s += botao(FILTRO, 22, 437, "uvTalSoPode = not uvTalSoPode\nuvTalFiltra()", em=EM, arte="UI2GRA")
+    s = s.replace('"LEVEL_UP_TITLE"', 'lua "characters[currentID].name"')
+    s += explica('lua "uvTalTexto()"') + fecho(PRONTO, SAI, "", voltar='"CANCEL_BUTTON"')
+    return menu(NOME, s, "align center center", "modal", "ignoreesc")
+
+
+# na ficha do Icewind Dale 2: no canto do painel de texto, sempre a vista; so existe com o componente 1360
+TEM = 'enabled "uvTalBotao ~= nil and CurrentlyInGame()"'
+BOTAO = botao('lua "uvTalBotao()"', 640, 332, ABRE, TEM, 'glow lua "uvTalRestam() > 0"')
+
+
+def escura():
+    """a mesma janela no pergaminho da interface escura, com as artes do diario (como o guia)"""
+    b = lambda x, w, t, acao, *extra: item("button", f"area {x} 606 {w} 44", "bam GUIOSTUM", f"text {t}", 'text style "button"', *extra, "action", lua(acao))  # noqa: E731
+    s = item("label", "area 0 0 864 710", "mosaic GUIJRNL") + item("label", "area 82 12 700 40", "text lua \"'Talentos'\"", "text style title")
+    s += item("label", "area 140 152 584 28", 'text lua "uvTalTitulo()"', 'text style "parchment"', "text point 16", "text align center center")
+    linha = "uvTalNome(rowNumber) .. (uvTalGrau(rowNumber) > 0 and ' ' .. string.rep('+', uvTalGrau(rowNumber)) or '')"
+    s += item("list", "column { width 84",
+              f"\tlabel {{ area 0 0 230 30 enabled \"not uvTalApagado(rowNumber)\" text lua \"{linha}\" text style 'parchment' text align left center }}",
+              f"\tlabel {{ area 0 0 230 30 enabled \"uvTalApagado(rowNumber)\" text lua \"{linha}\" text style 'parchment' text align left center text color 'E' }}", "}",
+              *(f"column {{ width 8 label {{ area 0 0 22 30 enabled \"{q}(rowNumber)\" text lua \"'{t}'\" text style 'parchment' text point 16 text align center center }} }}" for q, t in (("uvTalPodeMais", "+"), ("uvTalPodeMenos", "-"))),
+              "area 130 190 296 390", "rowheight 30", 'table "uvTalVistos"', "var uvTalLinha", "scrollbar 'GUISBR'", "action", lua(CLICA))
+    s += item("text", "area 446 190 290 390", 'text lua "uvTalTexto()"', 'text style "parchment"', "text align left top", "pad 4 4 16 4", "scrollbar 'GUISBR'")
+    s += b(100, 260, FILTRO, "uvTalSoPode = not uvTalSoPode\nuvTalFiltra()") + b(370, 190, '"CANCEL_BUTTON"', SAI, "on escape") + b(570, 190, '"DONE_BUTTON"', PRONTO)
+    return "\n" + menu(NOME, s, "align center center", "modal")
+
+
+ARQUIVOS = {"talentos.menu": escura, "talentosbotao.menu": lambda: item("button", "area 700 36 190 40", "bam GUIOSTUM", 'text lua "uvTalBotao()"', 'text style "button"', 'enabled "CurrentlyInGame()"', "action", lua(ABRE))}
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["gravar"]:
+        sys.exit(__doc__)
+    for n, f in ARQUIVOS.items():
+        (LIB / n).write_text(f(), encoding="utf-8")
+    print("gravados:", *ARQUIVOS)

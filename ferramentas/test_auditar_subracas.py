@@ -23,3 +23,10 @@ def test_efeito_calado():
 
 def test_opcode_desconhecido_acusa():
     assert "SEM REGRA opcode 999" in a.comparar([*CERTO, (999, 1, 1, "", 0)], TEXTO)[0]
+
+
+def test_cada_raca_inimiga_tem_de_estar_no_texto():
+    efeitos = [(178, 143, 4, "", 1), (178, 112, 4, "", 1), (219, 5, 3, "", 2)]
+    texto = "Vantagens:\n +1 nas jogadas de ataque contra orcs e kobolds\n +2 na Classe de Armadura contra gigantes\n\nDesvantagens:\n nenhuma\n"
+    assert a.comparar(efeitos, texto) == []
+    assert "orcs" in a.comparar(efeitos, texto.replace("orcs e ", ""))[0]

@@ -15,6 +15,7 @@ MOD = AQUI / "univo_subracas"
 # numero da sub-raca: (magia, raca do jogo)
 SUB = {1: ("sr_aasim", 1), 2: ("sr_tiefl", 1), 3: ("sr_drow", 2), 4: ("sr_ewild", 2), 11: ("sr_emoon", 2), 5: ("sr_dwgld", 4), 6: ("sr_duerg", 4), 7: ("sr_hlstr", 5), 8: ("sr_hlgho", 5), 9: ("sr_svirf", 6)}
 RACA = {1: 9550, 2: 9552, 3: 9555, 4: 9551, 5: 9554, 6: 9553, 7: 53191}  # descricao da raca pura no BG2 e no EET
+GIGANTE = ("+4 na Classe de Armadura contra gigantes", "+2 na Classe de Armadura contra gigantes")  # o efeito 219 do motor vale sempre 2, diga o arquivo o que disser (provar_inimigos_raca.py, 25/12/2026)
 CLASSICO = 100000  # texto do proprio BG2: o numero nao muda
 DROWS = """bddrowf2 bddrowfm chevil06 cuguard drofod01 drofod03 drow01 drow03 drow06 loveone3 ohbdro01 sendro01 sendro03 sendro05 senfod01 sengua05 suraam uddrow27 uddrow28 udlesa udrunner udsola01
   udsola02 bdkaelet bdshapur chevil07 cuardul cuphaer drofod02 drofod04 drow02 drow04 drow05 drow07 gortan3 gorwom04 ohbdro04 sendro02 senfod02 udardul uddrow29 uddrow31 udimrae udphae01 udphae02 vicpri01
@@ -34,7 +35,7 @@ class Final:
 
     def texto(self, r):
         a, n = struct.unpack_from("<II", self.d, 18 + 26 * r + 18)
-        return self.d[self.b + a:self.b + a + n].decode("utf-8").replace("\r\n", "\n")
+        return self.d[self.b + a:self.b + a + n].decode("utf-8").replace("\r\n", "\n").replace(*GIGANTE)
 
     def ref(self, r, prefixo="uv_s"):
         """nome da variavel de um texto; guarda a fala no base.tra"""
@@ -60,7 +61,7 @@ def tabela(b, trocas):
         dados = struct.unpack_from("<iiIiI", b, z + 0x1C)
         if (alvo, resiste, pa, pb) != (2, 0, 100, 0) or any(dados[:4]):
             raise ValueError(f"efeito com campo que a tabela nao leva: {op} {alvo} {resiste} {pa} {pb} {dados}")
-        out.append(f"{op} {poder} {p1} {trocas(op, p1, p2)} {modo} {prazo} {rec} {dados[4]}")
+        out.append(f"{op} {poder} {p1} {trocas(op, p1, p2)} {modo} {prazo} {rec} {2 if op == 219 else dados[4]}")
     return out
 
 

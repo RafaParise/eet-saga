@@ -1,8 +1,17 @@
 `
--- 0 solta, 2 escolhida, 3 ja conhecida
+-- 0 solta, 2 escolhida, 3 ja conhecida, 4 da escola do especialista (P206: sem uma dessas o motor nao deixa seguir)
 function ui2QuadroMagia(i)
 	local m = chargen.choose_spell[i]
-	return m and (m.known and 3 or m.enabled and 2) or 0
+	return m and (m.known and 3 or m.enabled and 2 or ui2DaEscola(m) and 4) or 0
+end
+-- na de memorizar a borda verde fica mesmo com a magia ja memorizada, como no jogo original
+function ui2QuadroMemoriza(i)
+	local m = chargen.choose_spell[i]
+	return m and (ui2DaEscola(m) and 4 or m.count > 0 and 2) or 0
+end
+function ui2DaEscola(m)
+	local nivel = spellBook[chargen.currentSpellLevelChoice]
+	return nivel and nivel[m.key] and nivel[m.key].specialist
 end
 `
 menu

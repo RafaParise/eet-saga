@@ -176,7 +176,16 @@ def test_sangramento_uma_vez_por_rodada_e_poupa_quem_nao_sangra():
 
 
 def test_montar_e_conferir(tmp_path):
-    assert g.montar(tmp_path / "override") == len(ARQ) and g.conferir(tmp_path, False) == []
+    assert g.montar(tmp_path / "override") == len(ARQ)
+    com_nome = [m for m in g.textos() if f"{m}.spl" in ARQ]
+    assert com_nome and g.conferir(tmp_path, False) == [f"{n}: sem nome ou sem texto" for n in ARQ if n[:-4] in com_nome and n.endswith(".spl")]
+    for m in com_nome:  # o que o instalador faz
+        f = tmp_path / f"override/{m}.spl"
+        b = bytearray(f.read_bytes())
+        struct.pack_into("<i", b, 0x08, 7)
+        struct.pack_into("<i", b, 0x50, 8)
+        f.write_bytes(b)
+    assert g.conferir(tmp_path, False) == []
     (tmp_path / "override/UVQ121.spl").write_bytes(b"x")
     (tmp_path / "override/UVQ131.spl").unlink()
     assert g.conferir(tmp_path, False) == ["UVQ121.spl: difere do gerador", "UVQ131.spl: falta"]
@@ -184,7 +193,7 @@ def test_montar_e_conferir(tmp_path):
 
 def test_espelho_cobre_todo_grau_de_todo_talento_nas_seis_vagas():
     t = g.espelho()
-    assert t.count("IF\n") == 2 + 6 * sum(z[1] + 1 for z in g.TALENTOS.values()) and 'SetGlobal("UVQE669","GLOBAL",5)' in t and "PartySlot6" in t
+    assert t.count("IF\n") == 2 + 6 * (2 + sum(z[1] + 1 for z in g.TALENTOS.values())) and 'SetGlobal("UVQE669","GLOBAL",5)' in t and "PartySlot6" in t
 
 
 def test_dados_da_tela_sao_lua_de_verdade():
@@ -193,5 +202,14 @@ def test_dados_da_tela_sao_lua_de_verdade():
     lua = shutil.which("luajit") or shutil.which("lua")
     if not lua:
         pytest.skip("sem Lua")
-    x = subprocess.run([lua, "-"], input=g.dados_lua() + "print(#uvTal, uvTal[1].nome, #uvTalExtra.FIGHTER) for _, t in ipairs(uvTal) do if t.n == 13 then print(t.req.atributo.DEX, t.texto) end end", capture_output=True, text=True)
+    x = subprocess.run([lua, "-"], input=g.dados_lua() + "print(#uvTal, uvTal[1].nome, #uvTalExtra[2]) for _, t in ipairs(uvTal) do if t.n == 13 then print(t.req.atributo.DEX, t.texto) end end", capture_output=True, text=True)
     assert x.stdout.splitlines() == [f"{len(g.TALENTOS)}\tAcuidade com Arma\t16", "13\t+1 na classe de armadura contra projéteis."], x.stderr
+
+
+def test_tac0_igual_ao_da_tabela_do_jogo():
+    """THAC0.2DA lida em 25/12, niveis 1, 4, 7, 10, 13, 16, 19, 22, 25, 28"""
+    niveis = range(1, 29, 3)
+    assert [g.tac0(1, n) for n in niveis] == [20, 19, 18, 17, 16, 15, 14, 13, 13, 13]
+    assert [g.tac0(2, n) for n in niveis] == [20, 17, 14, 11, 8, 5, 2, 0, 0, 0]
+    assert [g.tac0(3, n) for n in niveis] == [20, 18, 16, 14, 12, 10, 8, 6, 6, 6]
+    assert [g.tac0(4, n) for n in niveis] == [20, 19, 17, 16, 14, 13, 11, 10, 10, 10]

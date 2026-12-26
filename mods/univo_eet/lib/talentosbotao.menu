@@ -1,0 +1,13 @@
+	button
+	{
+		area 700 36 190 40
+		bam GUIOSTUM
+		text lua "uvTalBotao()"
+		text style "button"
+		enabled "CurrentlyInGame()"
+		action
+		"
+			uvTalAbre()
+			Infinity_PushMenu('UV_TALENTOS')
+		"
+	}

@@ -4,6 +4,17 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P224: a prova pula o filme e grava no Trono de Bhaal
+- Talentos: o conferidor cobra nome e texto dos poderes depois de instalados (P89)
+- P19: concordancia do artigo medida em todas as falas (209 achados, lidos um a um) e corrigida na etapa de textos
+- P223: o conferidor reconhece a conta de Brynnlaw, so com o descanso que devolve
+- Talentos: a janela nas duas interfaces, o botão na ficha e o instalador (P89)
+- P191: anão do escudo e gnomo das rochas no 1350, com o texto; o conferidor cobra o nome de cada raça inimiga
+- Candidata: refazer com interface nova e componentes 1330 a 1370 num script so
+- P199: 1370 instalado na copia, 0 poder de kit do IWD2 sem fonte; P224: a derrota do Irenicus e em AR2900; Bane e Mask com o nome certo
+- Talentos: lógica da janela de escolha, com 35 provas em Lua (P89)
+- P220: tabela das palavras de conjuração, 153 sons; 36 duvidosos para o Rafael ouvir
+- P166: quedas da troca com a equipe cheia explicadas pelo despejo
 - P205: os três feiticos do mago desvairado conferidos nos arquivos
 - P224: poderes de Bhaal voltam com a alma (1340, em prova); P199: kits do IWD2 so com o que tem fonte (1370, por instalar)
 - P89: espelho da escolha por vaga e dados da janela de talentos

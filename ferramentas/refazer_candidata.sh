@@ -1,0 +1,22 @@
+#!/bin/bash
+# Candidata pronta que precisa de interface nova: tira os mods de cima, refaz a interface com os componentes novos do univo_eet e monta de novo ate as conferencias.
+# refazer_candidata.sh COPIA [COMPONENTE...]     (~1 h 30; em systemd-run). ESPERA=UNIDADE: aguarda essa unidade do systemd acabar. EXIGE="ARQ|TEXTO": so parte se ARQ tiver uma linha que seja TEXTO.
+# Os de cima (sub-racas, pintura de item e de bolsa) saem antes: com eles postos o WeiDU os repunha a cada passo. O montar_candidata.sh os poe de volta. Saida: a dele.
+set -u
+tudo() { # numa funcao o bash le o arquivo inteiro antes: editar com ele rodando nao estraga
+F=$(cd "$(dirname "$0")" && pwd); C=$(realpath "$1"); shift
+[[ $C == */Jogos/_prova-* ]] || { echo "so numa copia _prova-*"; exit 2; }
+while [ -n "${ESPERA:-}" ] && systemctl --user is-active -q "$ESPERA"; do sleep 10; done
+if [ -n "${EXIGE:-}" ] && ! grep -qxF "${EXIGE#*|}" "${EXIGE%%|*}"; then echo "PAROU: falta '${EXIGE#*|}' em ${EXIGE%%|*}"; exit 1; fi
+for m in univo_bolsa univo_item univo_subracas; do
+  grep -qi "^~$m/$m.tp2~ #0 #0 " "$C/WeiDU.log" || continue
+  echo "$(date +%T) tirar $m"
+  (cd "$C" && ./weidu "$m/$m.tp2" --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --language 0 --force-uninstall 0 </dev/null) > "$HOME/.cache/eet-audit/weidu-$(basename "$C")-tirar-$m.log" 2>&1
+  ! grep -qi "^~$m/$m.tp2~ #0 #0 " "$C/WeiDU.log" || { echo "PAROU: o $m nao saiu"; exit 1; }
+done
+L=$HOME/.cache/eet-refazer-$(basename "$C").out
+bash "$F/refazer_interface.sh" "$C" "$@" 2>&1 | tee "$L"
+tail -n 1 "$L" | grep -q 'TUDO saida 0' || { echo "PAROU: a interface nao acabou certa"; exit 1; }
+exec bash "$F/montar_candidata.sh" "$C"
+}
+tudo "$@"

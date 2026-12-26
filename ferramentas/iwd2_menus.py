@@ -344,6 +344,12 @@ function ui2Ficha()
 				if l[1] == 2 then table.insert(r, {3, l[2]}) else table.insert(r, {4, l[2]}) end
 			end
 		end
+		local dela = ui2Aba == 3 and uvTalDela and uvTalDela() or {}
+		if #dela > 0 then
+			table.insert(r, {4, ""})
+			table.insert(r, {1, "Talentos"})
+			for _, l in ipairs(dela) do table.insert(r, {4, l}) end
+		end
 	elseif ui2Aba == 2 then
 		local p = onde(recordStats, "COMBAT_STATS_LABEL")
 		for i, l in ipairs(recordStats) do
@@ -364,6 +370,7 @@ end
 
 
 def ficha():
+    import iwd2_talentos  # ela usa as pecas daqui
     s = item("label", "area 0 0 1024 554", "mosaic UI2FICHA")
     s += rotulo('lua "characters[currentID].class"', 22, 23, 206, 28, "text point 11") + rotulo('lua "characters[currentID].name"', 258, 23, 115, 28, "text point 11")
     s += item("label", area(21, 80, 208, 328), 'bitmap lua "characters[currentID].portrait"')
@@ -384,8 +391,8 @@ def ficha():
               f"\tlabel {{ area 0 2 22 -1 enabled \"{v}[1] == 3\" bam lua \"{v}[2].bam\" sequence lua \"{v}[2].current\" }}",
               f"\tlabel {{ area 26 0 404 -1 enabled \"{v}[1] == 3\" text lua \"getStatusString({v}[2].strRef)\" text style 'normal' text align left center }}",
               f"\tlabel {{ area 0 0 430 -1 enabled \"{v}[1] == 4\" text lua \"{v}[2]\" text style 'normal' text align left center }}", "}",
-              'enabled "characterViewable"', area(408, 66, 372, 284), "rowheight dynamic", "hidehighlight", 'table "ui2Tabela()"', "scrollbar 'UI2ROLA'")
-    s += rotulo('lua "characters[currentID].AC.current"', 455, 381, 48, 30)
+              'enabled "characterViewable"', area(408, 66, 372, 262), "rowheight dynamic", "hidehighlight", 'table "ui2Tabela()"', "scrollbar 'UI2ROLA'")
+    s += iwd2_talentos.BOTAO + rotulo('lua "characters[currentID].AC.current"', 455, 381, 48, 30)
     s += item("button", area(403, 362, 106, 56), "tooltip lua \"getUiString('ARMOR_CLASS_LABEL')\"")
     s += rotulo("lua \"characters[currentID].HP.current .. '\\n' .. characters[currentID].HP.max\"", 585, 376, 54, 40)
     s += item("button", area(535, 362, 106, 56), "tooltip lua \"getUiString('HIT_POINTS_LABEL')\"")
@@ -1503,13 +1510,14 @@ def vazio(nome):
 
 
 def menus():
-    import iwd2_criacao  # ela usa as pecas daqui
+    import iwd2_criacao  # elas usam as pecas daqui
+    import iwd2_talentos
     r = {n: vazio(n) for n in ("LEFT_SIDEBAR_BOTTOM", "LEFT_SIDEBAR_HIDDEN", "RIGHT_SIDEBAR_BOTTOM", "RIGHT_SIDEBAR_HIDDEN")}
     r.update(LEFT_SIDEBAR=esquerda(), RIGHT_SIDEBAR=direita(), WORLD_LEVEL_UP_BUTTONS=subir_nivel(), WORLD_ACTIONBAR=acoes(), WORLD_MESSAGES=mensagens(), INVENTORY=inventario(), ITEM_DESCRIPTION=descricao(),
              ITEM_ABILITIES=habilidades(), CHARACTER_COLOR=cores(), CHARACTER=ficha(), CHARACTER_INFORMATION=informacao(),
              MAGE=mago(), PRIEST=sacerdote(), SPELL_DESCRIPTION=magia(), MAGE_CHOOSE_CONTINGENCY=sequencia(), MAGE_CONTINGENCY=preparadas(),
              WORLD_CONTAINER=recipiente(), WORLD_QUICKLOOT=saque(), WORLD_DEATH=morte(), WORLD_DIALOG=dialogo(), WORLD_DIALOG_CONFIRM=continuar(),
-             JOURNAL=diario(), EDIT_JOURNAL=anotar(), UV_GUIA=guia(), AREA_MAP=mapa(), AREA_MAP_TITLE=mapa_painel(), NOTE_ADD=nota(), WORLD_MAP=mundi(),
+             JOURNAL=diario(), EDIT_JOURNAL=anotar(), UV_GUIA=guia(), UV_TALENTOS=iwd2_talentos.talentos(), AREA_MAP=mapa(), AREA_MAP_TITLE=mapa_painel(), NOTE_ADD=nota(), WORLD_MAP=mundi(),
              ESC_MENU=opcoes(), OPTIONS_GAMEPLAY=opcao_jogo(), OPTIONS_AUTOPAUSE=opcao_pausa(), OPTIONS_GRAPHICS=opcao_imagem(),
              OPTIONS_SOUND=opcao_som(), OPTIONS_CHARACTER_SOUND=opcao_vozes(), OPTIONS_FEEDBACK=opcao_mensagens(), OPTIONS_KEYBINDINGS=opcao_teclas(),
              OPTIONS_LANGUAGE=opcao_lingua(), OPTIONS_UVTODAS=opcao_todas(), START_OPTIONS=opcoes_do_inicio(),

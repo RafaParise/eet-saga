@@ -1,0 +1,90 @@
+
+menu
+{
+	name 'UV_TALENTOS'
+	align center center
+	modal
+	label
+	{
+		area 0 0 864 710
+		mosaic GUIJRNL
+	}
+	label
+	{
+		area 82 12 700 40
+		text lua "'Talentos'"
+		text style title
+	}
+	label
+	{
+		area 140 152 584 28
+		text lua "uvTalTitulo()"
+		text style "parchment"
+		text point 16
+		text align center center
+	}
+	list
+	{
+		column { width 84
+			label { area 0 0 230 30 enabled "not uvTalApagado(rowNumber)" text lua "uvTalNome(rowNumber) .. (uvTalGrau(rowNumber) > 0 and ' ' .. string.rep('+', uvTalGrau(rowNumber)) or '')" text style 'parchment' text align left center }
+			label { area 0 0 230 30 enabled "uvTalApagado(rowNumber)" text lua "uvTalNome(rowNumber) .. (uvTalGrau(rowNumber) > 0 and ' ' .. string.rep('+', uvTalGrau(rowNumber)) or '')" text style 'parchment' text align left center text color 'E' }
+		}
+		column { width 8 label { area 0 0 22 30 enabled "uvTalPodeMais(rowNumber)" text lua "'+'" text style 'parchment' text point 16 text align center center } }
+		column { width 8 label { area 0 0 22 30 enabled "uvTalPodeMenos(rowNumber)" text lua "'-'" text style 'parchment' text point 16 text align center center } }
+		area 130 190 296 390
+		rowheight 30
+		table "uvTalVistos"
+		var uvTalLinha
+		scrollbar 'GUISBR'
+		action
+		"
+			uvTalClica(uvTalLinha, cellNumber)
+			cellNumber = nil
+		"
+	}
+	text
+	{
+		area 446 190 290 390
+		text lua "uvTalTexto()"
+		text style "parchment"
+		text align left top
+		pad 4 4 16 4
+		scrollbar 'GUISBR'
+	}
+	button
+	{
+		area 100 606 260 44
+		bam GUIOSTUM
+		text lua "uvTalSoPode and 'Todos os talentos' or 'Só os que pode escolher'"
+		text style "button"
+		action
+		"
+			uvTalSoPode = not uvTalSoPode
+			uvTalFiltra()
+		"
+	}
+	button
+	{
+		area 370 606 190 44
+		bam GUIOSTUM
+		text "CANCEL_BUTTON"
+		text style "button"
+		on escape
+		action
+		"
+			Infinity_PopMenu('UV_TALENTOS')
+		"
+	}
+	button
+	{
+		area 570 606 190 44
+		bam GUIOSTUM
+		text "DONE_BUTTON"
+		text style "button"
+		action
+		"
+			uvTalPronto()
+			Infinity_PopMenu('UV_TALENTOS')
+		"
+	}
+}

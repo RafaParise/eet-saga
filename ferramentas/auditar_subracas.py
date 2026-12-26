@@ -25,6 +25,7 @@ def efeitos(d):
         yield op, p1, p2, d[i + 0x14:i + 0x1C].split(b"\0")[0].decode("latin1").upper(), struct.unpack_from("<i", d, i + 0x2C)[0]
 
 
+INIMIGO = {143: "orcs", 161: "goblins", 111: "hobgoblins", 165: "bugbears", 112: "kobolds"}  # RACE.IDS; as outras sao as aberracoes do anao dourado
 PARALISIA = {109, 175, 185}  # os tres efeitos que paralisam; bloquear um so (101) nao e imunidade
 
 
@@ -47,7 +48,7 @@ def esperado(lista):
         elif op == 233:
             saida.append(r"\+1 Habilidade com Machado")
         elif op == 178:
-            saida.append(rf"\+{esp} .*ataque contra (?:aberrações|kobolds)")
+            saida.append(rf"\+{esp} .*ataque contra .*\b{INIMIGO.get(p1, 'aberrações')}\b")
         elif op == 219:
             saida.append(rf"\+{esp} na Classe de Armadura contra gigantes")
         elif op not in CALADO:

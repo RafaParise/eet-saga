@@ -19,6 +19,7 @@ ACTION_BASH_FOR ~iwd2_ui/menus~ ~^.+\.menu$~ BEGIN
     SET uv_n = INDEX_BUFFER(~^[ %TAB%]*name[ %TAB%]+['"]%uv_nome%['"]~)
     PATCH_IF uv_n < 0 AND ~%uv_nome%~ STR_EQ ~OPTIONS_UVTODAS~ BEGIN  // pagina nossa, que a LeUI nao tem: entra no fim
       APPEND_FILE TEXT ~%uv_arquivo%~
+    END ELSE PATCH_IF uv_n < 0 AND ~%uv_nome%~ STR_EQ ~UV_TALENTOS~ BEGIN  // so existe com o componente 1360 do univo_eet
     END ELSE BEGIN
       PATCH_IF uv_n < 0 BEGIN PATCH_FAIL ~ui.menu sem o menu %uv_nome%~ END
       SET uv_a = RINDEX_BUFFER(~^menu~ uv_n)

@@ -19,6 +19,12 @@ function ui2Ficha()
 				if l[1] == 2 then table.insert(r, {3, l[2]}) else table.insert(r, {4, l[2]}) end
 			end
 		end
+		local dela = ui2Aba == 3 and uvTalDela and uvTalDela() or {}
+		if #dela > 0 then
+			table.insert(r, {4, ""})
+			table.insert(r, {1, "Talentos"})
+			for _, l in ipairs(dela) do table.insert(r, {4, l}) end
+		end
 	elseif ui2Aba == 2 then
 		local p = onde(recordStats, "COMBAT_STATS_LABEL")
 		for i, l in ipairs(recordStats) do
@@ -252,11 +258,27 @@ menu
 			label { area 0 0 430 -1 enabled "ui2Linhas[rowNumber][1] == 4" text lua "ui2Linhas[rowNumber][2]" text style 'normal' text align left center }
 		}
 		enabled "characterViewable"
-		area 522 84 476 364
+		area 522 84 476 336
 		rowheight dynamic
 		hidehighlight
 		table "ui2Tabela()"
 		scrollbar 'UI2ROLA'
+	}
+	button
+	{
+		area 819 425 150 32
+		bam UI2BTN
+		sequence 0
+		text lua "uvTalBotao()"
+		text style "button"
+		text point 10
+		enabled "uvTalBotao ~= nil and CurrentlyInGame()"
+		glow lua "uvTalRestam() > 0"
+		action
+		"
+			uvTalAbre()
+			Infinity_PushMenu('UV_TALENTOS')
+		"
 	}
 	label
 	{

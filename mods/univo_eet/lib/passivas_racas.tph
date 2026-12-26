@@ -1,4 +1,4 @@
-// passivas_racas.tph - P191 e P206 (do parise-linux, entregas-eet; a parte 4, escudo e rochas, so entra depois de provada em jogo): o que passivas_racas.py acha faltando e cabe em arquivo. Os textos (falas 9551, 9552, 9554 e as do BG1) ficam com o componente de textos.
+// passivas_racas.tph - P191 e P206 (do parise-linux, entregas-eet; a parte 5 fica no univo_subracas, que cria aquelas magias depois daqui): o que passivas_racas.py acha faltando e cabe em arquivo. Os textos (falas 9551, 9552, 9554 e as do BG1) ficam com o componente de textos.
 
 // 1. P206: a lista de escolas do gnomo veio do humano (componente 680) com a linha 0, "mago sem escola". O motor faz ilusionista de todo gnomo mago sem escola, e a tela
 // mostra "Ilusionista" duas vezes. O ilusionista sobe para a primeira linha, a que ja vem marcada, e a repetida sai. A linha 0 da conta do WeiDU e a assinatura do arquivo
@@ -46,4 +46,23 @@ ACTION_FOR_EACH m IN spwi936 uvw936 iwin169 idin169 sppr405 ohbane3 BEGIN
       END
     BUT_ONLY
   END
+END
+
+// 4. anao do escudo e gnomo das rochas: +1 no acerto contra os inimigos da raca (manual do IWD2, p. 46 e 47) e +2 na CA contra gigantes. O manual da +4, mas o efeito 219 do
+// motor vale sempre 2, seja qual for o numero escrito, e dois nao somam (visto em jogo: provar_inimigos_raca.py). O numero escrito e o que vale
+ACTION_DEFINE_ARRAY uv_escudo BEGIN 143 161 111 165 END
+ACTION_DEFINE_ARRAY uv_rochas BEGIN 112 161 111 165 END
+ACTION_FOR_EACH q IN escudo rochas BEGIN
+  OUTER_SPRINT m ~uvs_escu~
+  ACTION_IF ~%q%~ STRING_EQUAL ~rochas~ BEGIN OUTER_SPRINT m ~uvs_roch~ END
+  COPY_EXISTING ~%m%.spl~ ~override~
+    READ_LONG 0x64 ab
+    READ_SHORT (ab + 0x1e) quantos
+    PATCH_IF quantos = 1 BEGIN // so o icone: ainda sem os bonus
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 219 target = 2 power = 1 parameter1 = 5 parameter2 = 3 special = 2 timing = 9 insert_point = 1 END
+      PHP_EACH EVAL ~uv_%q%~ AS i => raca BEGIN
+        LPF ADD_SPELL_EFFECT INT_VAR opcode = 178 target = 2 power = 1 parameter1 = raca parameter2 = 4 special = 1 timing = 9 insert_point = 1 END
+      END
+    END
+  BUT_ONLY
 END

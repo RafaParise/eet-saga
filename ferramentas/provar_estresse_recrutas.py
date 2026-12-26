@@ -44,6 +44,7 @@ function uvFala()  -- a resposta muda a cada passo: sempre a ultima prendeu a pa
   local t = Infinity_GetClockTicks()
   if t - uvDito < 700 then return '' end
   uvDito, uvPasso = t, uvPasso + 1
+  if uvSaindo and not uvDentro(uvSaindo.nome, uvSaindo.nomes) then uvFora = uvSaindo.nome end  -- as fases param durante a conversa: "Claro" trouxe o Rasaad de volta antes de alguem o ver fora (SoD, 25/12)
   local n = #worldPlayerDialogChoices
   uvLog('fala ' .. string.sub((string.gsub(tostring(worldNPCDialogText), '%s+', ' ')), 1, 70) .. (n > 0 and ' => ' .. string.sub(tostring(worldPlayerDialogChoices[n - uvPasso % n].text), 1, 50) or ''))
   if n > 0 then worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[n - uvPasso % n].marker) else worldScreen:StepDialog() end
@@ -118,6 +119,38 @@ function uvAcha(dentro, nome, usados)
     if not usados[g.nome] and uvDentro(g.nome, g.nomes) == dentro then return g end
   end
 end
+-- quem foi dispensado sai andando para a casa dele (EscapeAreaMove, uma acao da fila DELE), e a ordem de entrar ia para tras dela: a pessoa acabava de ir embora, ja sem mapa, e so entao
+-- "entrava" na fila da equipe cheia; o motor caia ao lhe dar a vaga (Haer'Dalis 22h29 e Anomen 22h45, IWD2, 25/12: no despejo os dois estao na casa deles e sem area). ClearActions("x") nao
+-- segurou. Agora cada um grava um numero quando a fila dele esvazia, duas vezes: a 2a, depois de trazido de novo, prova que ele esta aqui e parado
+uvSinal = 0
+function uvPede(g)
+  uvSinal = uvSinal + 1
+  g.sinal, g.pediu = uvSinal, Infinity_GetClockTicks()
+  g.desde = g.desde or g.pediu
+  g.vem()
+  uvA('ActionOverride("' .. g.nome .. '",SetGlobal("UVL' .. g.nome .. '","GLOBAL",' .. uvSinal .. '))')
+end
+function uvAnda(volta)  -- true = ainda ha quem nao respondeu: a fase volta para a vez dela
+  local espera = false
+  for _, g in ipairs(uvVez) do
+    if g.sinal and not uvDentro(g.nome, g.nomes) and uvLe('UVL' .. g.nome) < g.sinal then
+      g.desde = g.desde or Infinity_GetClockTicks()
+      if Infinity_GetClockTicks() - g.desde > 20000 then uvLog('nao parou ' .. g.nome) g.sinal = nil
+      else
+        espera = true
+        if Infinity_GetClockTicks() - g.pediu > 2500 then uvPede(g) end
+      end
+    end
+  end
+  if espera then uvN, uvQ = uvN - 1, Infinity_GetClockTicks() + 200 return true end
+  for _, g in ipairs(uvVez) do
+    local ms = Infinity_GetClockTicks() - (g.desde or Infinity_GetClockTicks())
+    if g.sinal and ms > 1500 then uvLog('esperou ' .. g.nome .. ' ' .. ms .. ' ms') end
+    g.desde = nil
+    if volta and g.sinal and not uvDentro(g.nome, g.nomes) then uvPede(g) end
+  end
+  return false
+end
 function uvChama(o, plano)
   local usados = {}
   uvVez = {}
@@ -127,7 +160,7 @@ function uvChama(o, plano)
       usados[g.nome] = true
       uvVez[#uvVez + 1] = g
       uvLog('ordem ' .. o .. ' ' .. g.nome)
-      g.vem()
+      uvPede(g)
     else uvLog('dispensada entra ' .. nome) end
   end
 end
@@ -143,13 +176,14 @@ function uvDaVez() local q = {} for _, g in ipairs(uvVez) do q[g.nome] = g.nomes
 function uvManda(nome)
   uvSaindo = uvAcha(true, nome, {})
   if not uvSaindo then uvLog('dispensada sai ' .. nome) return end
+  uvFora = nil
   uvLog('ordem sai ' .. uvSaindo.nome)
   uvA('ActionOverride("' .. uvSaindo.nome .. '",LeaveParty())')
 end
 function uvEsperaSair()  -- ve a pessoa FORA: depois disso ela pode voltar, se a conversa de despedida responder "venha comigo" (Ajantis, 25/12)
   local g = uvSaindo
   if not g then return end
-  if uvDentro(g.nome, g.nomes) then
+  if uvDentro(g.nome, g.nomes) and uvFora ~= g.nome then
     uvEsperas = uvEsperas + 1
     if uvEsperas <= 40 then uvN, uvQ = uvN - 1, Infinity_GetClockTicks() + 300 return end
     uvLog('nao saiu ' .. g.nome)
@@ -242,6 +276,7 @@ def fases(area, postos, gente, blocos, no_save, pedra, nomes, calma=1):
                 out += [(1200, calmo(vaga, f"uvManda('{quem[0]}')")), (300, "uvEsperaSair()")]
                 continue
             out.append((400, calmo(vaga, f"uvChama('{o}', {da_lua(quem)})")))  # quem foi dispensado pode ter ido para a estalagem dele
+            out += [(500, "if uvAnda(true) then return end"), (300, "if uvAnda(false) then return end")]
             out.append((1200 * calma, calmo(vaga, f"uvJunta({'true' if o == 'vaivem' else 'false'})")))
             if o != "vaivem":
                 out.append((300, "uvEspera(uvDaVez())"))
@@ -259,6 +294,9 @@ def passos(blocos=BLOCOS, calma=1):
     return t + "log:UVREF.fim"
 
 
+MORTO = 0xF40  # estados de morte do campo 0x20; 0x80 e pedra, que nao larga nada
+
+
 def ficha(f):
     o, n = struct.unpack_from("<II", f, 0x2BC)
     return {"fixo": {k: f[a:a + t] for k, (a, t) in FIXOS.items()}, "itens": sorted(res(f[o + 20 * i:o + 20 * i + 8]).lower() for i in range(n)),
@@ -268,7 +306,7 @@ def ficha(f):
 def ler(save):
     """{"equipe": [nome], "todos": {nome: [(onde, ficha)]}, "sujo": a recarga nao aconteceu}"""
     g = v.gam_de(save).read_bytes()
-    equipe, todos = [], collections.defaultdict(list)
+    equipe, todos, chao = [], collections.defaultdict(list), collections.Counter()
     for off in (0x20, 0x30):
         o, n = struct.unpack_from("<II", g, off)
         for i in range(n):
@@ -283,12 +321,17 @@ def ler(save):
             todos[nome].append(("equipe" if off == 0x20 else res(r[0x18:0x20]).upper(), ficha(f)))
     for n, a in pas.ler_sav(pas.arquivo(save, "baldur.sav").read_bytes()).items():
         if n.upper().endswith(".ARE"):
+            onde, quantos, _, itens = struct.unpack_from("<IHHI", a, 0x70)
+            for k in range(quantos):
+                if struct.unpack_from("<H", a, onde + 0xC0 * k + 0x24)[0] == 4:  # 4 = monte no chao
+                    i0, ni = struct.unpack_from("<II", a, onde + 0xC0 * k + 0x40)
+                    chao.update(res(a[itens + 20 * (i0 + i):][:8]).lower() for i in range(ni))
             o, q = struct.unpack_from("<IH", a, 0x54)
             for i in range(q):
                 co, ct = struct.unpack_from("<II", a, o + 272 * i + 0x88)
                 if ct:
                     todos[res(a[co + 0x280:co + 0x2A0]).lower()].append((n.upper(), ficha(a[co:co + ct])))
-    return {"equipe": equipe, "todos": dict(todos), "sujo": b"UVSUJO" in g.upper(), "hora": struct.unpack_from("<I", g, 8)[0]}
+    return {"equipe": equipe, "todos": dict(todos), "chao": chao, "sujo": b"UVSUJO" in g.upper(), "hora": struct.unpack_from("<I", g, 8)[0]}
 
 
 def ultimas(bloco):
@@ -363,6 +406,7 @@ def conferir(saves, blocos, gente, tirados, puladas={}, sairam={}, proprios={}, 
     chefe = lambda s: collections.Counter(i for _, x in s["todos"].get(CHEFE, []) for i in x["itens"])  # noqa: E731
     for b, s in enumerate(saves[1:]):
         nome, ganhou = f"bloco{b}", chefe(s) - chefe(saves[0])
+        caido = s.get("chao", collections.Counter()) - saves[0].get("chao", collections.Counter())
         if len(s["equipe"]) > 6:
             ruim.append(f"{nome}: {len(s['equipe'])} pessoas na equipe")
         ruim += [f"{nome}: {q} tem {n} lugares na equipe" for q, n in collections.Counter(s["equipe"]).items() if n > 1]
@@ -384,6 +428,11 @@ def conferir(saves, blocos, gente, tirados, puladas={}, sairam={}, proprios={}, 
                 passou = min(a[i] - d[i], ganhou[i]) if i in criticos else 0
                 a[i] -= passou
                 ganhou[i] -= passou
+            # a Hexxat sem a capa queima no sol, vira nevoa (ohhexam4) e o jogo original larga no chao o que ela carrega (hexxat.bcs): so vale se estiver mesmo la
+            # e quem morre larga tudo, como no original: recusado, o Valygar vira inimigo (valygarp, Enemy()) e matou o Rasaad e o Xzar (SoD, 25/12)
+            if any("ohhexam4" in x["itens"] or x.get("estado", 0) & MORTO for y in saves[:b + 2] for _, x in y["todos"].get(q, [])):
+                largou = (a - d) & caido
+                a, caido = a - largou, caido - largou
             if +a != +d:
                 ruim.append(f"{nome}: {q} itens: faltam {sorted((a - d).elements())}, a mais {sorted((d - a).elements())}")
         for q, o in ultimas(blocos[b]).items():
@@ -446,7 +495,7 @@ def main(argv=None):
         casos = {}
         for j in a.jogos:
             casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), {q: fichas[q] for q in grupos[j]}, planos[j][:a.ate], no_save, pedra, {q: nomes_de(l.ler(fichas[q], "cre"), l.tlk) for q in grupos[j]}, a.calma)
-        r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=a.base, ganchos=GANCHOS, juntos=a.juntos, extra=AJUDA, prazo=700)
+        r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=a.base, ganchos={**GANCHOS, **p.CAPITULO}, juntos=a.juntos, extra=AJUDA, prazo=1100)
         for j, z in r.items():
             print(*(f"{j}: {x}" for x in z if x.startswith("ERRO")), sep="\n", end="\n" if any(x.startswith("ERRO") for x in z) else "")
     ruim = falta = 0

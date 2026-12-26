@@ -54,7 +54,7 @@ ACTION_PHP_EACH uv_kit_ref AS ref => fala BEGIN
   OUTER_SPRINT resto ~~
   OUTER_SET corte = 0 - 1
   OUTER_PATCH ~%antes%~ BEGIN
-    SET corte = INDEX_BUFFER (~Vantagens:~)
+    SET corte = INDEX_BUFFER (~Vantagens:\|Advantages:~) // a da Velha Ordem so se traduz no fim da montagem
     PATCH_IF corte >= 0 BEGIN
       SET fim = INDEX_BUFFER (~MAGIAS DE DOM~ corte)
       PATCH_IF fim < 0 BEGIN SET fim = INDEX_BUFFER (~Reforço da saga (Univo)~ corte) END

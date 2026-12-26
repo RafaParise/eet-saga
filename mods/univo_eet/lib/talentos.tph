@@ -1,0 +1,37 @@
+// talentos.tph - P89: os 45 talentos do Icewind Dale 2 que a saga ainda nao tinha, com a janela de escolha na ficha.
+// univo_eet/talentos NAO faz parte do projeto (sai dos jogos comprados): ferramentas/gerar_talentos.py mod JOGO a gera. A escolha mora na pessoa e viaja na exportacao.
+COPY ~univo_eet/talentos/arquivos~ ~override~
+INCLUDE ~univo_eet/talentos/nomes.tpa~
+
+// as magias que escolhem cancao tambem dizem ao roteiro QUAL foi (Cancao Prolongada)
+ACTION_PHP_EACH uv_cancao AS uv_magia => uv_eff BEGIN
+  COPY_EXISTING ~%uv_magia%.spl~ ~override~
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 177 target = 2 parameter2 = 2 timing = 1 STR_VAR resource = EVAL ~%uv_eff%~ END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 177 target = 2 parameter2 = 2 timing = 1 STR_VAR resource = ~UVQCX0~ END
+  BUT_ONLY
+END
+
+// o Escudo Antimagia desfaz as formas novas como desfaz as da saga
+COPY_EXISTING ~spwi630.spl~ ~override~
+  LPF CLONE_EFFECT INT_VAR match_opcode = 112 STR_VAR match_resource = ~UVFBB~ resource = ~UVQ73I~ END
+  LPF CLONE_EFFECT INT_VAR match_opcode = 112 STR_VAR match_resource = ~UVFBB~ resource = ~UVQ74I~ END
+BUT_ONLY
+
+// o roteiro de cada campanha: le a escolha de cada pessoa para a janela e da o que depende da hora
+ACTION_FOR_EACH uv_roteiro IN ~baldur~ ~baldur25~ ~bdbaldur~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_roteiro%.bcs~ BEGIN EXTEND_TOP ~%uv_roteiro%.bcs~ ~univo_eet/talentos/roteiro.baf~ END
+END
+
+// a janela. O m_uvtale.lua usa a fila de entrega do m_uvapar.lua (univo_aparencia)
+COPY ~univo_eet/talentos/m_uvtald.lua~ ~override/m_uvtald.lua~
+COPY ~univo_eet/lib/m_uvtale.lua~ ~override/m_uvtale.lua~
+COPY - ~univo_eet/lib/talentosbotao.menu~ ~univo_eet/lib/talentosbotao.menu~
+  READ_ASCII 0 uv_botao (SOURCE_SIZE)
+COPY_EXISTING ~ui.menu~ ~override~
+  uv_p = INDEX_BUFFER (~name 'CHARACTER'~)
+  uv_b = INDEX_BUFFER (~^[^a-zA-Z{}]*button~ uv_p)
+  PATCH_IF uv_p < 0 OR uv_b < uv_p BEGIN PATCH_FAIL ~ui.menu sem a ficha conhecida~ END
+  INSERT_BYTES uv_b STRING_LENGTH ~%uv_botao%~
+  WRITE_ASCIIE uv_b ~%uv_botao%~
+  APPEND_FILE TEXT ~univo_eet/lib/talentos.menu~
+BUT_ONLY

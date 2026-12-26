@@ -81,3 +81,12 @@ def test_lista_de_nomes_nao_repete_nem_volta():
 def test_item_tem_o_mesmo_nome_na_lista_dos_itens():
     itens = __import__("json").loads(X.LISTA.with_name("nomes_iwd2.json").read_text(encoding="utf-8"))["nomes"]
     assert [(a, b, itens[a]) for a, b, _ in X.nomes() if a in itens and itens[a].lower() != b.lower()] == []
+
+
+def test_concordancia_so_na_palavra_inteira():
+    import corrigir_textos as c
+    pares = [["um", "arma", "uma"], ["neste", "área", "nesta"]]
+    e = [(b"", "Um arma no um armazém.".encode()), (b"", "Neste área.".encode()), (b"", "Uma arma.".encode())]
+    novas, feitas = c.corrigir_concordancia(e, pares)
+    assert [x[1].decode() for x in novas] == ["Uma arma no um armazém.", "Nesta área.", "Uma arma."]
+    assert len(feitas) == 2
