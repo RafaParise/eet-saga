@@ -68,6 +68,8 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False)
     marca = r.eval_(f'ActionOverride("uvfam2",GiveItemCreate("{MARCA}",Myself,1,0,0))')
     if not familiares:
         marca = ""
+    if rota["tempo"] == 2:  # a Nalia mora no AR0406 e puxa conversa no meio do feitiço; com a equipe cheia, o jogo para na tela de quem sai (esc2-volta-c, 26/12)
+        marca += " " + r.eval_('ActionOverride("nalia",DestroySelf())')
     if mochila and rota["tempo"] == 1:  # pela conversa dele
         marca += " " + r.eval_('ActionOverride("uvfam1",JumpToObject("UVT0"))') + " " + r.eval_('ActionOverride("uvfam1",Dialogue("UVT0"))')
     elif mochila:  # no AR0406 a conversa não abriu em duas partidas (26/12): as mesmas ações dela, com o item da forma do coelho no BG2 (uvfd12)
@@ -76,7 +78,8 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False)
     # Ele só aparece a partir do capítulo da rota: a equipe chega um capítulo antes, salva, e só então o capítulo muda, ele surge e fala
     antes = r.eval_(f'SetGlobal("Chapter","GLOBAL",{rota["capitulo"] - 1})')
     assert "FCIWDELM" in base[3][1]
-    base[3] = (base[3][0], cap)
+    # ao lado do lugar em que ele surge: de longe ele não vê o herói e não fala (esc-volta-c1 e c2, 26/12)
+    base[3] = (base[3][0], r.eval_(f'ActionOverride(Player1,JumpToPoint({"[345.480]" if rota["tempo"] == 1 else "[1015.1375]"}))') + " " + cap)
     return [base[0], *extras(convidados, familiares, deixados, antes), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
 
 
