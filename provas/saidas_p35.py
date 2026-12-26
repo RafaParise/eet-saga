@@ -73,6 +73,11 @@ def de_espera(l):
     return out
 
 
+def de_encontro(dlgs, espera):
+    """os dialogos em que alguem pode entrar na equipe sem nunca ter saido: a resposta errada tambem manda a pessoa embora (26/12/2026, pela M'Khiin)"""
+    return {n for n, es in dlgs.items() if n not in espera and any(re.search(r"(?<!,)JoinParty\(\)", a, re.I) for _g, ts, _r in es for _c, a, _p, _s in ts)}
+
+
 def entradas(dlgs):
     """{(dlg, fala): {(dlg, fala) de onde se chega}}"""
     out = defaultdict(set)
@@ -114,11 +119,14 @@ def levantar(pasta):
         if j != "IWD2":
             o = Leitor(g.EET / p)
             o.over = {}  # so os .bif: o override da pasta do BG1 tem 138 mods
-            orig[j] = Counter(limpo(x["acoes"]) for n, es in carregar(o).items() for x in saidas(n, es, classe, n in espera))
+            od = carregar(o)
+            conta_o = de_encontro(od, espera)
+            orig[j] = Counter(limpo(x["acoes"]) for n, es in od.items() for x in saidas(n, es, classe, n in espera or n in conta_o))
     chega = entradas(dlgs)
+    conta = espera | de_encontro(dlgs, espera)
     out = []
     for n in sorted(dlgs):
-        for x in saidas(n, dlgs[n], classe, n in espera):
+        for x in saidas(n, dlgs[n], classe, n in conta):
             x["de"] = [j for j in orig if orig[j][limpo(x["acoes"])]]
             x["raiz"] = raizes(dlgs, chega, (n, x["fala"]))
             x["texto"] = " ".join(l.txt(dlgs[n][x["fala"]][2]).split())

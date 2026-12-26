@@ -23,6 +23,7 @@ Em cada save ela confere, pelo nome interno: ninguém sumiu nem se repetiu, no m
 | Throne of Bhaal (AR5500) | 166 | 41 | 10 | 47 | 1, 6, 6, 6, 6, 6 | certo |
 | Icewind Dale (ID1000) | 166 | 38 | 10 | 45 | 1, 6, 6, 6, 6, 6 | certo |
 | Icewind Dale 2 (IW1100) | 166 | 42 | 10 | 40 | 1, 6, 6, 6, 6, 6 | certo |
+| Baldur's Gate (BG2700) | 167 | 40 | 10 | 43 | 1, 6, 6, 6, 6, 6 | certo |
 | Shadows of Amn (AR0300) | 167 | 39 | 10 | 41 | 1, 6, 6, 6, 6, 6 | certo |
 | Throne of Bhaal (AR5500) | 167 | 42 | 10 | 44 | 1, 6, 6, 6, 6, 6 | certo |
 | Icewind Dale (ID1000) | 167 | 39 | 10 | 36 | 1, 6, 5, 6, 6, 6 | certo |

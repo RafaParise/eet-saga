@@ -10,9 +10,10 @@ Depois o grupo vai ao lugar onde ela deveria estar e chama. "antes" = as acoes d
            quem roda e o dialogo inteiro da copia com so aquela acao trocada (e devolvido no fim); fala postica por cima dele trava as duas (visto em 26/12)
   prazo    BANOMEN 542 (Anomen vai atras de Saerk): vencidos os quatro dias, ar0505.bcs o apaga; o "depois" roda com o consertos_p35.tph
   mkhiin   BDMKHIIN 25: recusada na arena do Baeloth, sem nunca ter entrado na equipe; "depois" espera no acampamento
+  minscd, skie, naliae, hexxe, tiax   PRIMEIRO encontro: recusados sem nunca ter entrado na equipe (o Minsc leva a Dynaheir; a Hexxat e a de Throne of Bhaal; o Tiax vem do consertos_encontro.tph)
   enterro  Nalia 89: CONTROLE, tem de voltar sozinha sem conserto nenhum. Se nao voltar, a leitura dos arquivos inteira precisa ser revista.
 As falas "antes" saem de --original, um jogo SEM o conserto (so leitura); as "depois" sao elas com o conserto, e tem de ser iguais as instaladas se a COPIA tiver o 1450.
-Uso: ~/.cache/eet-vaga.sh python3 provar_saidas.py COPIA DESTINO [--casos A,B] [--so-comparar]      21 partidas de ~2 min. OLHAR AS FOTOS.
+Uso: ~/.cache/eet-vaga.sh python3 provar_saidas.py COPIA DESTINO [--casos A,B] [--so-comparar]      31 partidas de ~2 min. OLHAR AS FOTOS.
 Saida 0 = o antes some, o depois volta e o controle volta; 1 = diferente disso; 2 = falta prova.
 """
 import argparse
@@ -65,12 +66,21 @@ PASSA = {"prazo": "AR0505"}  # onde o roteiro da area decide, antes de o grupo i
 ROTEIRO = {"prazo": ("consertos_p35.tph", "ar0505")}
 SEM_EQUIPE = {"mkhiin": ('SetGlobal("BD_Baeloth_Intro","GLOBAL",6)', 'SetGlobal("bd_npc_camp_chapter","GLOBAL",2)', 'SetGlobal("bd_plot","GLOBAL",199)')}  # antes de entrar na area: a luta com o Baeloth ja passou
 ESCOLHE = {"mkhiin": "teu nome não significa nada"}  # a resposta que abre a fala
+ENCONTRO = {"minscd", "skie", "naliae", "hexxe", "tiax"}  # criados ao lado do grupo, sem entrar nele; ficha com "+" = mais de uma pessoa
+CASOS["minscd"] = ("Minsc", "MINSC+DYNAHE", "BG1", 2, "BG2300", [("minsc", 12, 0, "BG2301")], ["minscp_"])
+CASOS["skie"] = ("Skie", "SKIE", "BG1", 2, "BG2300", [("skie", 4, 0, "BG2301")], ["skiep"])
+CASOS["naliae"] = ("Nalia", "NALIA8", "SOA", 14, "AR0500", [("nalia", 31, 0, "AR0406")], ["naliap"])
+CASOS["hexxe"] = ("Hexxat", "OHHEX25", "TOB", 20, "AR4500", [("hexxa25a", 15, 0, "AR4500")], ["hexxa25p"])
+CASOS["tiax"] = ("Tiax", "TIAX", "BG1", 2, "BG2300", [("tiax", 4, 0, "BG2300")], ["tiaxp"])
+DIALOGO = {"tiax": ("consertos_encontro.tph", "tiax", "bg1600", ("tiax", "tiaxp"))}  # o conserto e um .tph: roda o dialogo inteiro
+ESCOLHE["tiax"] = "homenzinho retardado"
 CONTROLE = "enterro"
 CASOS["familia"] = ("Keldorn", "KELDOR8", "SOA", 14, "AR0500", [("keldorp", 20, 9000, "AR1003")], ["keldorp"])
 FORA = {"anomen": ('SetGlobal("SaerkPlot","GLOBAL",1)', 'SetGlobal("TalkedCor","GLOBAL",0)'),  # o gatilho da despedida, aceso antes de a pessoa sair
         "familia": ('SetGlobal("KeldornLeave","GLOBAL",4)',)}  # a primeira resposta da 19 leva a 20
 RODAR = ("enterro-antes", "jaheira-antes", "jaheira-depois", "nalia-antes", "nalia-depois", "hexxat-antes", "hexxat-depois", "aerie-antes", "aerie-depois", "edwin-antes", "edwin-depois", "keldorn-antes", "keldorn-depois", "anomen-antes", "anomen-depois", "familia-antes", "familia-depois",
-         "prazo-antes", "prazo-depois", "mkhiin-antes", "mkhiin-depois")
+         "prazo-antes", "prazo-depois", "mkhiin-antes", "mkhiin-depois",
+         *(f"{x}-{y}" for x in ("minscd", "skie", "naliae", "hexxe", "tiax") for y in ("antes", "depois")))
 VISITA = {"aerie": "AR4500"}  # em Throne of Bhaal o Plano de Bolso vem antes de Saradush
 
 
@@ -132,6 +142,11 @@ def montar(l, casos, respostas, copia=None, feito=None):
     out = {}
     for caso in casos:
         nome, quando = caso.split("-")
+        if nome in DIALOGO:
+            import roteiro_consertado
+            tph, dlg, bcs, junto = DIALOGO[nome]
+            out[f"{dlg}.dlg"] = l.ler(dlg, "dlg") if quando == "antes" else roteiro_consertado.consertar(next(iter(l.over.values())).parent.parent, Path(__file__).with_name(tph), [bcs], 1, junto)[dlg][0]
+            continue
         for i, (dlg, fala, _t, _a) in enumerate(CASOS[nome][5]):
             texto, acoes = saida_de(l, dlg, fala)
             r_ = respostas.get(f"{dlg}:{fala}", {})
@@ -197,7 +212,7 @@ def bases(destino, casos):
 
 def sozinho(caso):
     """caso que troca um arquivo do proprio jogo: um por vez"""
-    return caso.split("-")[0] in {*FORA, *SEM_EQUIPE, *ROTEIRO}
+    return caso.split("-")[0] in {*FORA, *SEM_EQUIPE, *ROTEIRO, *DIALOGO}
 
 
 def fases(caso):
@@ -206,14 +221,14 @@ def fases(caso):
     nome = caso.split("-")[0]
     visita, solta = VISITA.get(nome), SEM_EQUIPE.get(nome)
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (9000, " ".join(E(x) for x in (f'SetGlobal("Chapter","GLOBAL",{cap})', *(solta or ()))) + f" uvC:MoveToArea('{visita or area}')")]
-    out += [(3000, eu(quem, "JumpToObject(Player1)"))] if solta else [(3000, f"uvC:CreateCreature('{cre}') " + eu(quem, "SetNumTimesTalkedTo(1)", "JoinParty()"))]
+    out += [(3000, eu(quem, "JumpToObject(Player1)"))] if solta else [(3000, " ".join(f"uvC:CreateCreature('{x}')" for x in cre.split("+")) + ("" if nome in ENCONTRO else " " + eu(quem, "SetNumTimesTalkedTo(1)", "JoinParty()")))]
     if visita:  # quem chega a Saradush passou antes pelo Plano de Bolso NA EQUIPE: e la que o jogo troca o roteiro dela pelo de Throne of Bhaal; sem isso o roteiro antigo a apaga (K#PartyToB)
         out += [(9000, f"game:SelectAll() uvC:MoveToArea('{area}')"), (6000, "uvLog('chegou')")]
     out += [(5000, grava), (500, "uvLog('dentro.')")]
     aceso = FORA.get(nome)
     for i, (_d, _f, tempo, onde) in enumerate(saidas):
-        abre = " ".join(E(x) for x in aceso) + " " + eu(quem, "LeaveParty()", "SetLeavePartyDialogFile()") if aceso else eu(quem, "StartDialogNoSet(Player1)") if solta else eu(quem, f'StartDialogOverride("UVS{RODAR.index(caso)}{i}",Player1)')
-        out += [(9000, abre), (3500, f"uvVe({i})"), (300, f"uvLog('tela{i}.')")] + [(2500, f"uvEscolhe({json.dumps(ESCOLHE[nome], ensure_ascii=False)})" if nome in ESCOLHE else "uvSegue(true)")] * (3 if aceso or solta else 1)
+        abre = " ".join(E(x) for x in aceso) + " " + eu(quem, "LeaveParty()", "SetLeavePartyDialogFile()") if aceso else eu(quem, "StartDialogNoSet(Player1)") if solta or nome in DIALOGO else eu(quem, f'StartDialogOverride("UVS{RODAR.index(caso)}{i}",Player1)')
+        out += [(9000, abre), (3500, f"uvVe({i})"), (300, f"uvLog('tela{i}.')")] + [(2500, f"uvEscolhe({json.dumps(ESCOLHE[nome], ensure_ascii=False)})" if nome in ESCOLHE else "uvSegue(true)")] * (3 if aceso or solta or nome in DIALOGO else 1)
         out += [(12000, E(f"AdvanceTime({tempo})"))] if tempo else [(9000, "uvLog('espera')")]
         out += [(12000, f"game:SelectAll() uvC:MoveToArea('{PASSA[nome]}')"), (500, "uvLog('passou')")] if nome in PASSA else []
         out += [(3000, f"game:SelectAll() uvC:MoveToArea('{onde}')"), (12000, grava), (500, f"uvLog('la{i}.')"), (9000, eu(quem, "StartDialogNoSet(Player1)")), (3500, f"uvVe('volta{i}')"), (300, f"uvLog('chama{i}.')")]
@@ -234,7 +249,12 @@ def onde_esta(destino, caso, parada, quem):
     g = next(iter(sorted((x for x in (destino / caso / parada).rglob("*") if x.name.lower() == "baldur.gam"), key=lambda x: -x.stat().st_mtime)), None)
     if not g:
         return None
-    return next(((d, a) for d, a, _i, _c in pb.pessoas(g.read_bytes(), quem)), ())
+    achou = next(((d, a) for d, a, _i, _c in pb.pessoas(g.read_bytes(), quem)), ())
+    if achou:
+        return achou
+    import provar_liia  # quem nunca entrou na equipe mora na area, dentro do .sav
+    s_ = next(x for x in g.parent.iterdir() if x.name.lower() == "baldur.sav")
+    return next(((False, n[:-4].upper()) for n, b in provar_liia.areas(s_.read_bytes()).items() if n.endswith(".are") for x, _l, morto in provar_liia.gente(b) if x == quem.lower() and not morto), ())
 
 
 def julgar(casos, estado):
@@ -246,7 +266,7 @@ def julgar(casos, estado):
         u = len(saidas) - 1
         paradas = ["dentro"] + [f"{x}{i}" for i in range(u + 1) for x in ("la", "volta")]
         st = {q: estado(caso, q) for q in paradas}
-        if any(x is None for x in st.values()) or (nome not in SEM_EQUIPE and not (st["dentro"] and st["dentro"][0])):
+        if any(x is None for x in st.values()) or (nome not in {*SEM_EQUIPE, *ENCONTRO} and not (st["dentro"] and st["dentro"][0])):
             out.append((None, f"{caso}: falta save, ou {quem} nem entrou na equipe {st}"))
             continue
         la, volta, area = st[f"la{u}"], st[f"volta{u}"], saidas[u][3]
@@ -255,7 +275,7 @@ def julgar(casos, estado):
             out.append((None, f"{caso}: nem a primeira volta aconteceu {st['la0']}"))
             continue
         some = quando == "antes" and nome != CONTROLE
-        out.append(((not espera and not voltou) if some else (espera and voltou), f"{caso}: {'tem de sumir' if some else 'tem de esperar em ' + area + ' e voltar'}; no save esta {la or 'em lugar nenhum'}, depois de chamado {volta or 'em lugar nenhum'}"))
+        out.append((((nome in DIALOGO or not espera) and not voltou) if some else (espera and voltou), f"{caso}: {('fica, mas não pode entrar' if nome in DIALOGO else 'tem de sumir') if some else 'tem de esperar em ' + area + ' e voltar'}; no save esta {la or 'em lugar nenhum'}, depois de chamado {volta or 'em lugar nenhum'}"))
     return out
 
 
@@ -282,7 +302,7 @@ def main(argv=None):
         l = Leitor(o.copia)
         bons = "uvBom = {" + ", ".join(json.dumps(x, ensure_ascii=False) for x in sorted({x for c in casos for x in respostas_boas(l, CASOS[c.split("-")[0]][6])})) + "}\n"
         o_jogo, resp = Leitor(o.original), json.loads(s.RESPOSTAS.read_text(encoding="utf-8"))
-        faltam = [c for c in {CASOS[c.split("-")[0]][1] for c in casos} - {""} if not l.ler(c.lower(), "cre")]
+        faltam = [c for c in {x for c in casos for x in CASOS[c.split("-")[0]][1].split("+")} - {""} if not l.ler(c.lower(), "cre")]
         if faltam:
             sys.exit(f"ficha que nao existe: {faltam}")
         for grupo in [[c for c in casos if not sozinho(c)]] + [[c] for c in casos if sozinho(c)]:  # o dialogo inteiro e um so na copia: um caso por vez

@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""sem_versao.py - P178: os defeitos que os autores dos mods ja consertaram no repositorio e ainda nao publicaram, medidos nos arquivos do jogo (univo-core, 26/12/2026)
+
+Uso: python3 sem_versao.py JOGO [--leva 1|2] [--itens]     --leva: so o que aquela leva conserta (sem ela, as duas). --itens: so os itens que chamariam os Magos Encapuzados (sem prova em jogo). saida 0 = nenhum; 1 = ha defeito, agrupado; ~15 s. So le.
+Fontes: EE Fixpack depois da Beta 2, EET depois da 15.0, Tweaks 18, iwdification 11 (commits de 05/2026 a 12/2026).
+"""
+import re
+import struct
+import sys
+from pathlib import Path
+
+import fixpack_vale as f
+
+EET = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"
+sys.path.insert(0, str(EET))
+OURO = "GiveGoldForce(500)"
+ITENS = """blun02 blun04 blun06 blun08 blun26 blun27 blun29 ax1h01 cattac1 chan20 dagg01 dagg06 dagg07 halb01 hamm01 ohdmask ohdsw03 ohnwand1 ohrbelt2 ohrboot1 ohrclck4 ring27 ring28 ring29 rods06 shld08p
+sper01 staf13 staf17 sw1h01 sw1h04 sw1h07 sw1h12 sw1h17 sw1h20 sw1h21 sw1h51 sw2h01b sw2h01 sw2h07 wand16""".split()
+SEGUE = """4001lk 4001lmtr bateam1m bateam2m bateam3m bateam4m bavex3 bcescort bchstcmp bcteam1 d3preapp d4eldg d4infmov d4yumage d5yxun eebelhi1 eecycl3 effolpty ehdamien ilentgol kebehfol lddrowcm ldilair ldilmad
+ldkramge lwemmrh lwwarew udlich1 udspneff vslysan vsyeti gntrpb1 gntrpb2 gntrpm1 gntrpm1v gntrpm2""".split() + [f"ducelm{i:02}" for i in range(1, 13)] + [f"gnt{i}move" for i in range(1, 10)] + [f"gnteam{i}m" for i in range(1, 10)]
+CORRE = re.compile(r"!See\(\[PC\]\)\s*THEN\s*RESPONSE #100\s*MoveToObject\(Player1\)")
+ROTEIROS = {  # nome: (o que e, o trecho que tem o defeito, o que so existe com o conserto)
+    "ohngncap": ("BG2, Floresta Selvagem: matar ou dissipar o ettin de ilusao antes da cena prende o jogo", r'!Dead\("OHNETTIN"\)', None),
+    "ohnmeret": ("BG2, Distrito da Ponte: matar os magos de longe quebra a cena da Neera", "OHN_MER_INTRO", "OHN_TRIGGER_MER_INTRO|UV_NEERA_CENA"),
+    "edwin": ("BG2: Edwin virado mulher segue com a voz de homem ao lancar magia", "TurnedFemale", r"ChangeStat\(Myself,SEX,2,SET\)"),
+    # os dragoes e celestiais da lista do autor (gorsal, ohdddolr, ohddixth, ohdpplan, draggre2) ja nao tem o bloco: o SCS reescreveu a inteligencia deles
+    "mage10d": ("inimigo nao percebe a Forca Sagrada do filho de Bhaal", r"SpellCastPriest\(\[PC\],CLERIC_BLESS\)", "INNATE_DRAW_UPON_HOLY_MIGHT"),
+    **{n: ("inteligencia nao percebe o Horror do filho de Bhaal", r"WIZARD_HORROR", "INNATE_HORROR") for n in ("mazzyx", "minscx", "minvsed", "ohhmaz", "ohhval", "valvsed", "valygx", "gpmage1", "magehigh", "ohrmage1")},
+}
+
+
+def efeitos(d, tipo):
+    """[(cabeca, opcode, parametro2, magia)]; cabeca 0 = global. Item e magia tem o mesmo desenho; a cabeca do item tem 0x38 bytes, a da magia 0x28"""
+    base, n = struct.unpack_from("<I", d, 0x64)[0], struct.unpack_from("<H", d, 0x68)[0]
+    fx, = struct.unpack_from("<I", d, 0x6A)
+    i, q = struct.unpack_from("<HH", d, 0x6E)
+    faixas = [(0, i, q)]
+    tam = 0x38 if tipo == "itm" else 0x28
+    for h in range(n):
+        q, i = struct.unpack_from("<HH", d, base + h * tam + 0x1E)
+        faixas.append((h + 1, i, q))
+    return [(c, struct.unpack_from("<H", d, z)[0], struct.unpack_from("<I", d, z + 8)[0], d[z + 0x14:z + 0x1C].split(b"\0")[0].decode("latin1").lower()) for c, i, q in faixas for z in range(fx + 48 * i, fx + 48 * (i + q), 48)]
+
+
+def acoes(d):
+    """[bytes] das acoes de um .dlg"""
+    o, n = struct.unpack_from("<II", d, 0x28)
+    return [d[a:a + t] for a, t in (struct.unpack_from("<II", d, o + 8 * i) for i in range(n))]
+
+
+def ferreiro(texto):
+    """as falas do TAEROM que pagam 500 pela casca: [numero da fala]. Tem de ser a mesma em todas"""
+    out = []
+    for m in re.finditer(r"SAY #(\d+)(.*?)(?=^END|\Z)", texto, re.S | re.M):
+        if OURO in m[2]:
+            out.append(int(m[1]))
+    return out
+
+
+def medir(ler, textos, ferro):
+    """gera (nome, defeito). ler(nome, tipo) -> bytes ou None; textos = {roteiro: texto}; ferro = o TAEROM desmontado"""
+    if len(set(ferreiro(ferro))) > 1:
+        yield "taerom.dlg", "BG1, Beregost: ao vender outra casca de ankheg, Taerom responde com o bom-dia de um mercador"
+    for n, (o_que, mau, bom) in ROTEIROS.items():
+        t = textos.get(n)
+        if t and re.search(mau, t) and not (bom and re.search(bom, t)):
+            yield n + ".bcs", o_que
+    for n in SEGUE:
+        z = f.da_saga(n, "iwdee")
+        if CORRE.search(textos.get(z.lower(), "")):
+            yield z + ".bcs", "IWD1: o inimigo acha o 1o da equipe no mapa inteiro, mesmo invisivel"
+    for n in ("negob01", "negob02", "negob03", "neguard01", "neguard02", "rsgob"):
+        d = ler(n, "cre")
+        if d and d[0x272] != 161:
+            yield n + ".cre", f"goblin com a raca {d[0x272]}: arma e inimigo de raca contra goblins nao pegam"
+    d = ler("archstun", "eff")
+    if d and struct.unpack_from("<I", d, 0x18)[0]:
+        yield "archstun.eff", "o dano a mais do Tiro Certeiro do arqueiro e barrado pelo Globo de Invulnerabilidade"
+
+
+def medir2(ler):
+    """a 2a leva (consertos_sem_versao_2.tph). Fora dela: o Golpe Contra o Mal ja e do 1400 da EET, e o paladino da saga E imune a doenca, pelo livro"""
+    for n in [f"cdax2h{i}" for i in range(1, 7)]:
+        d = ler(n, "itm")
+        if d and not d[0x1F] & 0x10:
+            yield n + ".itm", "o guerreiro/druida usa o machado de duas maos"
+    d = ler("ad3sklm", "cre")
+    if d and d[0x234] == 1:
+        yield "ad3sklm.cre", "o esqueleto do Devorador de Almas nasce com 1 dado de vida em vez de 3"
+    d = ler("bajant", "dlg")
+    if d and any(re.fullmatch(rb"\s*Attack\(\[0\.0\.0\.0\.0\.0\.MASK_EVIL\]\)\s*", x) for x in acoes(d)):
+        yield "bajant.dlg", "BG1: Ajantis ataca o companheiro mau, mesmo com 'companheiros nao brigam' instalado"
+
+
+def magos(ler):
+    """os itens da lista do autor cujo golpe lanca uma magia de mago: ele diz que isso chama os Magos Encapuzados em Athkatla. NAO provado em jogo por nos"""
+    for n in ITENS:
+        d = ler(n, "itm")
+        for c, op, _, m in efeitos(d, "itm") if d else ():
+            s = ler(m, "spl") if op in (146, 148, 232) and m else None
+            if s and struct.unpack_from("<H", s, 0x1C)[0] == 1:
+                yield n + ".itm", "em Athkatla o golpe do item chama os Magos Encapuzados, segundo o autor"
+                break
+
+
+def main(argv=None):
+    jogo = Path((argv or sys.argv[1:])[0])
+    import chave_jogo
+    k = chave_jogo.K(jogo)
+
+    k.EXT[0x3F8] = "eff"
+    tipos = {e: n for n, e in k.EXT.items()}
+
+    def ler(n, t):
+        try:
+            return k.pega(n, tipos[t])  # tipo desconhecido estoura: calar seria medir nada e dizer que esta certo
+        except KeyError:
+            if t not in tipos:
+                raise
+            return None
+    quer = [*ROTEIROS, *(f.da_saga(n, "iwdee") for n in SEGUE)]
+    argv = argv or sys.argv[1:]
+    leva = argv[argv.index("--leva") + 1] if "--leva" in argv else ""
+    if leva not in ("", "1", "2"):
+        sys.exit("--leva 1 ou 2")
+    achados = []
+    if "--itens" in argv:
+        achados += magos(ler)
+    else:
+        if leva != "2":
+            achados += medir(ler, f.desmontar(jogo, quer), next(iter(f.desmontar(jogo, ["taerom"], ext="dlg").values()), ""))
+        if leva != "1":
+            achados += medir2(ler)
+    juntos = {}
+    for n, o in achados:
+        juntos.setdefault(o, []).append(n)
+    for o, ns in juntos.items():
+        print(f"{o} ({len(ns)}): {' '.join(ns)}")
+    print(f"{len(achados)} defeito(s)")
+    return int(bool(achados))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

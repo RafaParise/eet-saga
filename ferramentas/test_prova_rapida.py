@@ -1,6 +1,7 @@
 import re
 import shutil
 import subprocess
+import sys
 import threading
 from pathlib import Path
 
@@ -67,3 +68,16 @@ agora = 63500 uvCapitulo() assert(cliques == 2)
 def test_limpo_tira_tambem_o_gancho_da_tela_de_capitulo():
     menu = "menu\n{\n\tname 'CHAPTER'\n\tlabel\n\t{\n\t}\n}\nmenu\n{\n\tname 'EPILOGUE'\n\tlabel\n\t{\n\t}\n}\n"
     assert p.limpo(p.r.gancho(menu, p.CAPITULO)) == menu
+
+
+def test_prazo_estourado_nao_deixa_jogo_orfao(tmp_path):
+    """26/12: o prazo matava o foto_jogo.py com SIGKILL, o finally dele nao rodava e o jogo ficou 20 min aberto, segurando memoria e vaga"""
+    filho = tmp_path / "filho.py"
+    filho.write_text("import os, signal, subprocess, sys, time\n"
+                     "signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))\n"
+                     "n = subprocess.Popen(['sleep', '60'], start_new_session=True)\n"
+                     f"open({str(tmp_path / 'neto')!r}, 'w').write(str(n.pid))\n"
+                     "try:\n    time.sleep(60)\nfinally:\n    os.killpg(n.pid, signal.SIGKILL)\n    n.wait()\n")
+    assert p.com_prazo([sys.executable, str(filho)], 1.5) is False
+    assert not Path("/proc", (tmp_path / "neto").read_text()).exists()
+    assert p.com_prazo([sys.executable, "-c", "pass"], 20) is True

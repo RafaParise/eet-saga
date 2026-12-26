@@ -21,6 +21,13 @@ Fonte 2, SÓ COMEÇADA: fóruns (Beamdog, Gibberlings3, SHS, Pocket Plane, Reddi
 
 - EE Fixpack, achado aqui em 26/12/2026 (sem relato público conhecido): o `splprot_workaround.tph` cria as linhas de fogo e frio mágicos, corte, impacto, perfuração e projétil com IMUNE e VULNERÁVEL trocados (`0x103` = OU, `0x104` = nenhum dos dois). Medido na candidata: nenhuma magia, item, efeito ou ficha usa essas linhas. **Se um mod novo usar, conferir.**
 
+## Recompensas (P82; `DUET-RECOMPENSAS.md`, lido em 26/12/2026)
+Quase tudo ali é escolha do jogador, e escolha é história: não se mexe. Os quatro casos com cara de defeito, lidos nos arquivos da `_prova-e` (nenhum jogado):
+- **Caravana do Kagain (BG1): funciona.** O guia diz que está quebrada. Ao entrar na BG2800 começa um relógio de um dia; se ele chega ao corpo do rapaz a tempo, fala e paga 15 de ouro por integrante (`KagainPaid`). Só desiste com o relógio vencido. Ele anda por conta própria: ordem dada no meio do caminho atrasa.
+- **Menires da Prin (SoD): os dois finais do Crommus pagam 6.000 de XP** e fecham o diário. O enigma aceito errado do relato não foi conferido.
+- **Joril (IWD1):** a conversa pacífica entrega a insígnia, paga e fecha o diário. O roteiro da área paga a mesma quantia outra vez, porque a conversa não marca `JORIL_BADGE`; o IWD comprado faz igual, então fica. Soltar os escravos depende do Davin, não dele. A rendição citada no readme do Fixpack não existe como fala nesta conversa.
+- **História para o Forthel August (BG1):** paga 4 em vez dos 200 prometidos, segundo o guia. Conversa não lida aqui; pelo relato é a piada do original.
+
 ## Falta medir ou jogar (travam a história: primeiro)
 - IWD1_EET 35: Purvis não embosca depois da casa do Baldemar; Vaarglan some na luta e a missão se fecha; saída do Malavon; Templo de Tempus no fim.
 - [IWD1_EET 36](https://github.com/The-Gate-Project/IWD1_EET/issues/36): textos trocados nos serviços de templo; besouros que se ferem sozinhos; aranhas que não saltam.

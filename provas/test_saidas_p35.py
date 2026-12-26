@@ -109,3 +109,9 @@ def test_roteiro_posto_antes_do_leaveparty_ainda_e_o_conserto():
     def c(a):
         return s.consertada("x:0", r, {"x": [("", [("", a, "", 0)], 0)]})
     assert c(feita) == "" == c(cedo) and c(cedo.replace("GLOBAL", "LOCALS")) is None and c(antes) is None
+
+
+def test_primeiro_encontro_e_quem_pode_entrar_sem_ter_saido():
+    e = lambda *a: [("", [("", x, "", 0) for x in a], 0)]  # noqa: E731
+    d = {"tiax": e("JoinParty()"), "tiaxp": e("JoinParty()"), "koch": e('ActionOverride("Skie",JoinParty())'), "loja": e("EscapeArea()")}
+    assert s.de_encontro(d, {"tiaxp"}) == {"tiax"}

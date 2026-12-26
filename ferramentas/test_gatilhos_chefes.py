@@ -24,3 +24,10 @@ def test_jogo_da_cena_vem_de_quem_chama():
     gat = [{"roteiro": "ar1515", "faz": [("startcutscene", "cena")]}, {"roteiro": "cena", "faz": []}, {"roteiro": "solto", "faz": []}]
     g.dar_jogo(gat, {}, {}, {}, {"IWD": {"solto"}})
     assert [x["jogo"] for x in gat] == ["BG2", "BG2", "IWD"]
+
+
+def test_guarda_quantas_mortes_o_roteiro_pede():
+    """26/12: NumDead("udumb02",3) virava so "udumb02 morreu", a prova punha 1 e dois gatilhos de ar2400 ficavam como se nao disparassem"""
+    b = g.bloco(['5 3 0 0 0 "Udumb02" ""', '6 5 1 0 0 "Udumb02" ""', '1 0 0 0 0 "Sarevok" ""', '4 2 0 0 0 "GLOBALSPRITE_IS_DEADvivo" ""'], [], {1: "dead", 4: "globalgt", 5: "numdead", 6: "numdeadgt"}, {})
+    assert b["mortes"] == ["udumb02", "!udumb02", "sarevok", "vivo"]
+    assert b["quantas"] == [("global", 3), ("globalgt", 5), None, ("globalgt", 2)]

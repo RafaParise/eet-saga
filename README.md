@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 105 de 225 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 105 de 226 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -288,6 +288,7 @@ Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 
 
 Ainda sem lugar nas seções acima.
 
+- P226 💡 Versão 2: levar a inteligência de luta do Stratagems aos dois Icewind Dale (inimigos usarem magias, poções, alvos e pedidos de ajuda como no Baldur's Gate)
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
@@ -295,6 +296,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1480: Conversas do Icewind Dale com as respostas que faltavam: Baldemar, Edion, Tarnelm, Denaini, Valesti e outros
 - Componente 1490: O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara
 - Componente 1510: Anomen não some quando vence o prazo de Saerk: espera por você na Ordem do Coração Radiante
+- Componente 1530: Oito defeitos que os autores já consertaram e ainda não publicaram: Taerom, o ettin da Floresta Selvagem, a cena da Neera na Ponte, a voz do Edwin e outros
 
 # Por dentro do projeto
 
@@ -308,10 +310,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 225 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 105 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 226 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 106 componentes, um a um |
 
-Em números: 411 programas em Python e 1195 testes automáticos.
+Em números: 417 programas em Python e 1217 testes automáticos.
 
 ## Como o trabalho é conferido
 

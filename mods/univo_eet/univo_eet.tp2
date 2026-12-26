@@ -1010,3 +1010,11 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ar0505.bcs~ AND FILE_EXISTS_IN_GAME ~ar0903.are~ @3
 
 INCLUDE ~univo_eet/lib/consertos_p35.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P178: defeitos que os autores consertaram no repositorio e nao publicaram (do univo-core; nenhum visto em partida). Mexe em edwin, mazzyx, minscx, valygx: depois do 1440 e do 1450. Confere: univo-core/entregas-eet/sem_versao.py JOGO sai 0
+BEGIN @993 DESIGNATED 1530 LABEL ~univo_eet-consertos-sem-versao~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~taerom.dlg~ AND FILE_EXISTS_IN_GAME ~ohnmeret.bcs~ @3
+
+INCLUDE ~univo_eet/lib/consertos_sem_versao.tph~

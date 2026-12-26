@@ -1,0 +1,190 @@
+// consertos_sem_versao.tph - defeitos que os autores ja consertaram no repositorio e ainda nao publicaram, medidos no nosso jogo (P178; univo-core, 26/12/2026)
+// Escrito por nos, pelo CONTEUDO; rodar duas vezes da no mesmo. Medida: sem_versao.py JOGO sai 0. Prova da instalacao: test_consertos_sem_versao.py
+// Origem de cada um: EE_Fixpack 6bae5d9 e945f3f e6e61ca 0481108 3608884 fdd9f00 780b2ca 397ed29; EET a7a1508
+
+// 1. BG1, Beregost: quem vendia outra casca de ankheg depois da primeira ouvia de Taerom o bom-dia de um mercador. As duas falas que pagam 500 pela casca passam a ser a mesma, a primeira
+COPY_EXISTING ~taerom.dlg~ ~override~
+  READ_LONG 0x08 estados
+  READ_LONG 0x0c oe
+  READ_LONG 0x14 ot
+  READ_LONG 0x28 oa
+  SET certa = "-1"
+  FOR (i = 0; i < estados; ++i) BEGIN
+    READ_LONG (oe + i * 16) fala
+    READ_LONG (oe + i * 16 + 4) primeira
+    READ_LONG (oe + i * 16 + 8) quantas
+    SET paga = 0
+    FOR (j = primeira; j < primeira + quantas; ++j) BEGIN
+      READ_LONG (ot + j * 32) marcas
+      PATCH_IF (marcas BAND 4) BEGIN
+        READ_LONG (ot + j * 32 + 0x10) acao
+        READ_LONG (oa + acao * 8) onde
+        READ_LONG (oa + acao * 8 + 4) tam
+        READ_ASCII onde texto (tam)
+        PATCH_IF (~%texto%~ STRING_CONTAINS_REGEXP ~GiveGoldForce(500)~) = 0 BEGIN
+          SET paga = 1
+        END
+      END
+    END
+    PATCH_IF paga BEGIN
+      PATCH_IF certa < 0 BEGIN
+        SET certa = fala
+      END ELSE BEGIN
+        WRITE_LONG (oe + i * 16) certa
+      END
+    END
+  END
+BUT_ONLY IF_EXISTS
+
+DEFINE_ACTION_FUNCTION SEMV_TROCA
+  STR_VAR roteiro = "" velho = "" novo = "" pronto = ""
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%roteiro%.bcs~ BEGIN
+    COPY_EXISTING ~%roteiro%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        COUNT_REGEXP_INSTANCES ~%pronto%~ ja
+        COUNT_REGEXP_INSTANCES ~%velho%~ ha
+        PATCH_IF ja = 0 BEGIN
+          PATCH_IF ha = 0 BEGIN
+            PATCH_WARN ~SEMV: %roteiro%.bcs mudou de redacao, nada trocado~
+          END ELSE BEGIN
+            REPLACE_TEXTUALLY ~%velho%~ ~%novo%~
+          END
+        END
+      END
+    BUT_ONLY
+  END ELSE BEGIN
+    WARN ~SEMV: %roteiro%.bcs nao existe neste jogo~
+  END
+END
+
+// 2. BG2, Floresta Selvagem: o ettin e ilusao; dissipado ou morto antes da cena, ela esperava por ele para sempre com a tela presa. Agora ela so comeca com ele a vista, e sem ele a briga comeca sem cena
+ACTION_IF FILE_EXISTS_IN_GAME ~ohngncap.bcs~ BEGIN
+  LAF SEMV_TROCA STR_VAR roteiro = ~ohngncap~ pronto = ~Detect("OHNETTIN")~ velho = ~!Dead("OHNETTIN")~ novo = ~Detect("OHNETTIN")~ END
+  ACTION_IF NOT FILE_CONTAINS_EVALUATED (~ohngncap.bcs~ ~UV_SEM_CENA~) BEGIN
+    <<<<<<<< .../uv_ettin.baf
+IF
+  Global("OHN_GNOLL_SCENE","LOCALS",0)
+  !StateCheck(Myself,STATE_REALLY_DEAD)
+  OR(3)
+    !Detect("OHNETTIN")
+    Dead("OHNGNEL1")
+    Dead("OHNGNEL2")
+  See([PC])
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    SetGlobal("OHN_GNOLL_SCENE","LOCALS",1)
+    SetGlobal("UV_SEM_CENA","LOCALS",1)
+    ActionOverride("OHNETTIN",Enemy())
+    ActionOverride("OHNGNEL1",Enemy())
+    ActionOverride("OHNGNEL2",Enemy())
+    Enemy()
+    SetInterrupt(TRUE)
+END
+>>>>>>>>
+    EXTEND_BOTTOM ~ohngncap.bcs~ ~.../uv_ettin.baf~
+  END
+END
+
+// 3. BG2, Distrito da Ponte: a cena da Neera so comecava com alguem perto de Mereth; matando os outros de longe ela quebrava. Agora qualquer um deles que veja a equipe a comeca
+ACTION_IF FILE_EXISTS_IN_GAME ~ohnmeret.bcs~ BEGIN
+  LAF SEMV_TROCA STR_VAR roteiro = ~ohnmeret~ pronto = ~UV_NEERA_CENA~
+    velho = ~\(Global("OHN_MER_INTRO","LOCALS",0)\)[^A-Za-z]+Detect(\[PC\])~
+    novo = ~\1 OR(2) Detect([PC]) Global("UV_NEERA_CENA","AR0500",1)~ END
+  <<<<<<<< .../uvneerac.baf
+IF
+  AreaCheck("AR0500")
+  Global("UV_NEERA_CENA","AR0500",0)
+  Detect([PC])
+THEN
+  RESPONSE #100
+    SetGlobal("UV_NEERA_CENA","AR0500",1)
+    Continue()
+END
+>>>>>>>>
+  COMPILE ~.../uvneerac.baf~
+  ACTION_FOR_EACH quem IN ohnlanne ohnwarwi ohnellis BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%quem%.cre~ BEGIN
+      OUTER_SPRINT dele ~~
+      COPY_EXISTING ~%quem%.cre~ ~override~
+        READ_ASCII 0x248 dele (8) NULL
+        PATCH_IF ~%dele%~ STR_EQ ~~ OR ~%dele%~ STR_EQ ~None~ OR NOT FILE_EXISTS_IN_GAME ~%dele%.bcs~ BEGIN
+          SPRINT dele ~~
+          WRITE_ASCII 0x248 ~uvneerac~ #8
+        END
+      BUT_ONLY
+      ACTION_IF NOT ~%dele%~ STR_EQ ~~ AND NOT ~%dele%~ STR_EQ ~uvneerac~ BEGIN
+        ACTION_IF NOT FILE_CONTAINS_EVALUATED (~%dele%.bcs~ ~UV_NEERA_CENA~) BEGIN
+          EXTEND_TOP ~%dele%.bcs~ ~.../uvneerac.baf~
+        END
+      END
+    END
+  END
+END
+
+// 4. BG2: Edwin virado mulher seguia com a voz de homem ao lancar magia (a voz vem da ficha SEX, que a troca nao mudava)
+LAF SEMV_TROCA STR_VAR roteiro = ~edwin~ pronto = ~ChangeStat(Myself,SEX,2,SET)~ velho = ~SetGlobal("TurnedFemale","LOCALS",1)~ novo = ~ChangeStat(Myself,SEX,2,SET) SetGlobal("TurnedFemale","LOCALS",1)~ END
+LAF SEMV_TROCA STR_VAR roteiro = ~edwin~ pronto = ~ChangeStat(Myself,SEX,1,SET)~ velho = ~SetGlobal("TurnedFemale","LOCALS",0)~ novo = ~ChangeStat(Myself,SEX,1,SET) SetGlobal("TurnedFemale","LOCALS",0)~ END
+
+// 5. A inteligencia reagia a Forca Sagrada e ao Horror comuns, nunca aos poderes do filho de Bhaal com o mesmo efeito
+LAF SEMV_TROCA STR_VAR roteiro = ~mage10d~ pronto = ~INNATE_DRAW_UPON_HOLY_MIGHT~ velho = ~OR(31)\([^A-Za-z]+\)SpellCastPriest(\[PC\],CLERIC_BLESS)~
+  novo = ~OR(32)\1SpellCastInnate([PC],INNATE_DRAW_UPON_HOLY_MIGHT)\1SpellCastPriest([PC],CLERIC_BLESS)~ END
+ACTION_FOR_EACH quem IN mazzyx minscx minvsed ohhmaz ohhval valvsed valygx BEGIN
+  LAF SEMV_TROCA STR_VAR roteiro = EVAL ~%quem%~ pronto = ~INNATE_HORROR~ velho = ~OR(4)\([^A-Za-z]+\)StateCheck(Myself,STATE_PANIC)~
+    novo = ~OR(5)\1SpellCastInnate([ANYONE],INNATE_HORROR)\1StateCheck(Myself,STATE_PANIC)~ END
+END
+ACTION_FOR_EACH quem IN gpmage1 magehigh ohrmage1 BEGIN
+  LAF SEMV_TROCA STR_VAR roteiro = EVAL ~%quem%~ pronto = ~INNATE_HORROR~ velho = ~OR(4)\([^A-Za-z]+\)SpellCast(\[GOODCUTOFF\],WIZARD_HORROR)~
+    novo = ~OR(5)\1SpellCastInnate([GOODCUTOFF],INNATE_HORROR)\1SpellCast([GOODCUTOFF],WIZARD_HORROR)~ END
+END
+
+// 6. Icewind Dale 1: sem ninguem a vista, o inimigo andava ate o 1o da equipe em qualquer ponto do mapa, mesmo invisivel ou em Santuario. No jogo original ele achava qualquer um da equipe que pudesse
+//    perceber: um bloco por pessoa, cada um so se ela puder ser percebida
+ACTION_DEFINE_ARRAY uv_lista BEGIN
+  4001lmtr bateam1m bateam2m bateam3m bateam4m bcescort bchstcmp bcteam1 d3preapp d4eldg d4infmov d4yumage d5yxun eebelhi1 eecycl3 effolpty ehdamien ilentgol kebehfol lddrowcm ldilair ldilmad ldkramge lwemmrh lwwarew
+  udlich1 udspneff vslysan vsyeti gntrpb1 gntrpb2 gntrpm1 gntrpm1v gntrpm2 ducelm01 ducelm02 ducelm03 ducelm04 ducelm05 ducelm06 ducelm07 ducelm08 ducelm09 ducelm10 ducelm11 ducelm12
+  gnt1move gnt2move gnt3move gnt4move gnt5move gnt6move gnt7move gnt8move gnt9move gnteam1m gnteam2m gnteam3m gnteam4m gnteam5m gnteam6m gnteam7m gnteam8m gnteam9m
+END
+ACTION_PHP_EACH uv_lista AS i => quem BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%quem%.bcs~ BEGIN
+    COPY_EXISTING ~%quem%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        SET meio = INDEX_BUFFER (~!See(\[PC\])[^A-Za-z]+THEN[^A-Za-z]+RESPONSE #100[^A-Za-z]+MoveToObject(Player1)~)
+        WHILE meio >= 0 BEGIN  // ha roteiro com dois blocos iguais
+          SET de = RINDEX_BUFFER (CASE_SENSITIVE ~^IF~ meio)
+          SET ate = INDEX_BUFFER (CASE_SENSITIVE ~^END~ meio) + 3
+          READ_ASCII de bloco (ate - de)
+          DELETE_BYTES de (ate - de)
+          FOR (n = 6; n > 0; --n) BEGIN
+            INNER_PATCH_SAVE um ~%bloco%~ BEGIN
+              REPLACE_TEXTUALLY CASE_SENSITIVE ~^THEN~
+~  OR(2)
+    !StateCheck(Player%n%,STATE_INVISIBLE)
+    !CheckStat(Myself,0,SEEINVISIBLE)
+  OR(2)
+    CheckStat(Player%n%,0,SANCTUARY)
+    !CheckStat(Myself,0,SEEINVISIBLE)
+THEN~
+              REPLACE_TEXTUALLY ~MoveToObject(Player1)~ ~MoveToObject(Player%n%)~
+            END
+            SPRINT um ~%um%%WNL%%WNL%~
+            INSERT_BYTES de (STRING_LENGTH ~%um%~)
+            WRITE_ASCIIE de ~%um%~ (STRING_LENGTH ~%um%~)
+          END
+          SET meio = INDEX_BUFFER (~!See(\[PC\])[^A-Za-z]+THEN[^A-Za-z]+RESPONSE #100[^A-Za-z]+MoveToObject(Player1)~)
+        END
+      END
+    BUT_ONLY
+  END
+END
+
+// 7. Goblins gravados como hobgoblins ou outra raca: arma e inimigo de raca contra goblins nao pegavam neles
+COPY_EXISTING ~negob01.cre~ ~override~ ~negob02.cre~ ~override~ ~negob03.cre~ ~override~ ~neguard01.cre~ ~override~ ~neguard02.cre~ ~override~ ~rsgob.cre~ ~override~
+  WRITE_BYTE 0x272 161
+BUT_ONLY IF_EXISTS
+
+// 8. O dano a mais do Tiro Certeiro do arqueiro era tratado como magia de circulo alto e barrado pelo Globo de Invulnerabilidade
+COPY_EXISTING ~archstun.eff~ ~override~
+  WRITE_LONG 0x18 0
+BUT_ONLY IF_EXISTS

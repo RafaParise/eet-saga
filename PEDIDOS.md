@@ -9,9 +9,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Em andamento | 39 |
 | Na fila | 14 |
 | Aguarda decisão | 3 |
-| Guardado para a versão 2 | 44 |
+| Guardado para a versão 2 | 45 |
 | Encerrado | 2 |
-| **Total** | **225** |
+| **Total** | **226** |
 
 ## ✅ Concluído (105)
 
@@ -217,7 +217,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
 
-## 💡 Guardado para a versão 2 (44)
+## 💡 Guardado para a versão 2 (45)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -265,6 +265,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P219 | As palavras de feitiço aparecem na legenda quando o personagem conjura, nos dois pacotes de palavras (o original dele e o do jogo) | Na versão final: programa lista 100% dos sons de conjuração em uso (cada escola, homem, mulher e cada voz dos dois pacotes) e cada um tem a legenda das palavras ditas; em jogo, com a legenda ligada, conjurar com um mago, um clérigo, uma mulher, um recrutável e um inimigo mostra as palavras certas daquele som, sem repetir nem atrasar o jogo; com a legenda desligada não mostra; saída 0 |
 | P221 | Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2) | Na versão final: programa lista 100% das falas de cada pacote de voz do jogador e cada uma tem legenda em português que bate com o que se ouve; 0 sem legenda, 0 em inglês, 0 de outra fala; revisão feita e registrada por fala (texto oficial, ou transcrita e revisada); saída 0 |
 | P222 | Corpo ÚNICO de cada um dos 6 da equipe dele (a do jogo modificado que serviu de base): o boneco do mapa e o boneco de papel do inventário exatamente iguais às fotografias que ele mesmo criou | Na versão final: lista dos 6 com o que a foto dele mostra (rosto, cabelo, barba, pele, roupa, armadura, capacete, arma, escudo, jóias, cores); cada um com modelo próprio, que ninguém mais no jogo usa, no mapa (parado, andando, golpe, conjuração, queda, em todas as direções) e no inventário; folha com a foto, o boneco do mapa e o do inventário lado a lado, aprovada por ELE um por um; a equipe dele escolhida na tela de seleção já vem com esses corpos e continua com eles ao gravar, carregar, trocar de armadura, morrer e ressuscitar e passar de um jogo da saga ao outro; as fotos dele ficam byte a byte como ele fez; saída 0 |
+| P226 | Versão 2: levar a inteligência de luta do Stratagems aos dois Icewind Dale (inimigos usarem magias, poções, alvos e pedidos de ajuda como no Baldur's Gate) | Na versão 2: programa conta as fichas do Icewind Dale 1 e do 2 que recebem a inteligência do Stratagems, e cada uma que ficar de fora tem o motivo escrito (bicho simples, cena da história); hoje são 6 de 597 e 0 de 982; uma luta de cada tipo (mago, sacerdote, guerreiro, chefe) vista em jogo na dificuldade dele, antes e depois; nenhuma cena, fala ou chefe com defeito; missões e passagens dos dois jogos provadas de novo |
 
 ## ➖ Encerrado (2)
 

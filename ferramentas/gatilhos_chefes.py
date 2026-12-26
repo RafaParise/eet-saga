@@ -26,6 +26,7 @@ from unicos_repetidos import atores_are  # noqa: E402
 
 MOTIVOS = Path(__file__).resolve().parent.parent / "docs/gatilhos-motivos.json"
 MORTE = {"dead", "died", "numdead", "numdeadgt"}
+CONTA = {"numdead": "global", "numdeadgt": "globalgt"}  # a mesma conta sobre a variavel SPRITE_IS_DEAD
 PROPRIO = "(ele mesmo)"  # Die(): o roteiro e do proprio morto
 CENA = {"startcutscene", "startcutsceneex"}
 HISTORIA = CENA | {"incrementchapter", "textscreen", "endcredits", "movetocampaign"}
@@ -43,8 +44,8 @@ def ids(l, nome):
 
 
 def bloco(trs, acoes, trig, act):
-    """{"mortes", "vars", "outras", "faz", "cria", "poe"} de um bloco; nomes ja em minusculas"""
-    mortes, var, outras, faz, cria, poe = [], [], [], [], [], []
+    """{"mortes", "quantas", "vars", "outras", "faz", "cria", "poe"} de um bloco; nomes ja em minusculas. quantas: ao lado de cada morte, (conta, numero) ou None = uma basta"""
+    mortes, quantas, var, outras, faz, cria, poe = [], [], [], [], [], [], []
     for x in trs:
         m = re.match(r'(\d+) (-?\d+) (\d+) .*?"([^"]*)" "([^"]*)"', x)
         if not m:
@@ -53,10 +54,13 @@ def bloco(trs, acoes, trig, act):
         morto = re.match(r"GLOBAL(?:SPRITE_IS_DEAD)(.+)", m[4], re.I)
         if nome == "die" and not nao:
             mortes.append(PROPRIO)
+            quantas.append(None)
         elif morto and nome.startswith("global"):  # Global("SPRITE_IS_DEADx","GLOBAL",0) = x ainda vive
             mortes.append(("!" if nao != (nome == "global" and m[2] == "0") else "") + morto[1].lower())
+            quantas.append((nome, int(m[2])) if m[2] != "0" else None)
         elif nome in MORTE and m[4]:
             mortes.append(("!" if nao else "") + m[4].lower())
+            quantas.append((CONTA[nome], int(m[2])) if nome in CONTA else None)
         elif nome.startswith("global") and m[4]:
             var.append(f"{'!' if nao else ''}{nome}({m[4][6:]},{m[4][:6]},{m[2]})")
         else:
@@ -73,7 +77,7 @@ def bloco(trs, acoes, trig, act):
             poe.append(alvo)
         if CRIA.search(nome):
             cria += [t.lower() for t in textos if t]
-    return {"mortes": mortes, "vars": var, "outras": outras, "faz": faz, "cria": cria, "poe": poe}
+    return {"mortes": mortes, "quantas": quantas, "vars": var, "outras": outras, "faz": faz, "cria": cria, "poe": poe}
 
 
 def ler_bcs(args):

@@ -21,3 +21,14 @@ def test_exporta_cobra_a_escolha_e_a_vida(monkeypatch, tmp_path):
     assert nota(certas, uma)
     assert not nota({"UVQ69": 1, "UVP04": 4}, [])  # antes do conserto: a escolha viajava e a vida nao
     assert not nota(certas, uma * 2) and not nota({"UVQ69": 1, "UVQ69V": 1}, uma)
+
+
+def test_subir_de_nivel_cobra_area_nivel_escolha_e_vida(monkeypatch, tmp_path):
+    def nota(area="AR0700", nivel=3, variaveis=None, vida=((3, "UVQ69V1"),)):
+        monkeypatch.setattr(p, "novo", lambda _: [("Abdel", {"UVQ69": 1, "UVQ69V": 1} if variaveis is None else variaveis, 10)])
+        monkeypatch.setattr(p, "onde_e_nivel", lambda _: (area, nivel))
+        monkeypatch.setattr(p, "retrato", lambda *_: {})
+        monkeypatch.setattr(p, "vida_posta", lambda _: list(vida))
+        return next(p.julgar(tmp_path, ["bg2"]))[0]
+    assert nota()
+    assert not nota(area="BG2600") and not nota(nivel=1) and not nota(variaveis={}) and not nota(vida=())

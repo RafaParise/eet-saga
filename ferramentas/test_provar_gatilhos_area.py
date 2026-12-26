@@ -94,3 +94,42 @@ def test_quem_a_cena_de_outro_calou_volta_em_lote_e_nao_sozinho():
 def test_marca_de_quem_nao_e_do_lote_nao_conta(tmp_path):
     """26/12: o roteiro leva a marca de todos os gatilhos dele, tambem dos que estao em outro lote ("12 de 9 dispararam"); contar os de fora faria o lote parecer lido e voltar para sempre"""
     assert g.do_lote({1: True, 7: True, 9: False}, [{"n": 1}, {"n": 2}, {"n": 9}]) == {1: True, 9: False}
+
+
+def test_preparo_poe_quantas_mortes_o_roteiro_pede():
+    k = ("SPRITE_IS_DEADUDUMB02", "GLOBAL")
+    assert p_(["udumb02"], [("global", 3)])[0][k] == 3
+    assert p_(["udumb02"], [("globalgt", 5)])[0][k] == 6
+    assert p_(["udumb02", "!udumb02"], [("globalgt", 1), ("globalgt", 3)])[0][k] in (2, 3)
+    assert p_(["udumb02"], [None])[0][k] >= 1  # Dead("x"): uma basta
+    assert p_(["udumb02", "!udumb02"], [("global", 3), ("globalgt", 2)])[1].startswith("IMPOSSIVEL")
+
+
+def p_(mortes, quantas):
+    return g.preparo({**gat(mortes=mortes), "quantas": quantas}, "ar2400")
+
+
+def test_bloco_anterior_que_tambem_serve_e_calado_pela_condicao_que_so_ele_tem():
+    """26/12: id1105#9 (Everard vivo) tomava a vez do #10 (Everard morto), e o 10 constava como quem nao dispara"""
+    vivo = {"bloco": 9, "outras": [], **gat(["global(FIM,MYAREA,0)", "global(PORTAL,GLOBAL,0)"], ["!everard"])}
+    morto = {"bloco": 10, "outras": [], **gat(["global(FIM,MYAREA,0)", "global(PORTAL,GLOBAL,0)"])}
+    prep = g.preparo(morto, "id1105")[0]
+    k = ("SPRITE_IS_DEADEVERARD", "GLOBAL")
+    assert g.calar([vivo, morto], morto, prep, "id1105")[k] > 0
+    assert g.calar([vivo, morto], vivo, g.preparo(vivo, "id1105")[0], "id1105") == {}  # quem vem depois nao toma a vez
+    outro = {**vivo, "vars": ["global(FIM,MYAREA,0)", "global(PORTAL,GLOBAL,2)"]}
+    assert g.calar([outro, morto], morto, prep, "id1105") == {}  # nao se satisfaz: nada a calar
+    assert g.calar([{**vivo, "outras": ["range"]}, morto], morto, prep, "id1105") == {}
+
+
+def test_o_que_cala_vai_antes_de_entrar_na_area():
+    lua = [x for _, x in g.fases([{"n": 7, "area": "id1105", "prep": {("A", "GLOBAL"): 1}, "antes": {("M", "GLOBAL"): 1}}])]
+    onde = lambda t: next(i for i, x in enumerate(lua) if t in x)  # noqa: E731
+    assert onde('"M"') < onde("MoveToArea") < onde('"A"')
+
+
+def test_nunca_mexe_no_capitulo_para_calar():
+    y = {"bloco": 1, "outras": [], **gat(["globallt(CHAPTER,GLOBAL,20)", "global(B,GLOBAL,0)"])}
+    x = {"bloco": 2, "outras": [], **gat(["global(A,GLOBAL,1)"])}
+    assert g.calar([y, x], x, {("A", "GLOBAL"): 1}, "id1105") == {("B", "GLOBAL"): 1}
+    assert g.calar([{**y, "vars": y["vars"][:1]}, x], x, {("A", "GLOBAL"): 1}, "id1105") == {}

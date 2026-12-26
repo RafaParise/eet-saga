@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Bateria: prova de jogo que passa sem escrever nada vira 'sem prova'; saidas-jogo pedia casos que não existem (aprovacao falsa de 3 s)
+- Motivo do Disparo Anunciado (1530) nos poderes; P226 na lista da versão 2
+- P226: inteligência do Stratagems no Icewind Dale fica para a versão 2 (decisão do Rafael); 1560 corrigido, conferidor por leva
+- Bateria de jogo não para pela leva que ainda não entrou
+- P205: paladino, patrulheiro e kits no conferidor do manual, 80 promessas em 0; P176 na bateria
+- Prova_rapida: prazo estourado encerra o jogo em vez de deixar a partida órfã na memória e na vaga; o que já saiu no log vale e a prova segue reprovada
 - 1500 (Cernd) cancelado: a queda era da prova, 6 de 6 voltas sem queda
 - P35: Anomen espera na Ordem (1510) e M'Khiin recusada tem volta (62 falas); P224: a prova da alma pula o filme e passa na candidata; P177: projetos parecidos medidos aqui; P175: trolls do IWD fechados por arquivo; cinco provas novas na bateria
 - Bateria de jogo rodando
@@ -153,9 +159,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 1110 a 1140 na copia: ícones, cursores, elmos e bordao, surto de cor (P121, P106, P129, P146); formas do druida em foto (P94)
 - Prova_criacao_iwd2: CAMPANHA=bp1|bp2 cria nos Fossos Negros, e reprova quando a partida não entra no jogo
 - Foto_jogo: quando a prova para num log que não vem, guarda a tela em que parou (parou.png)
-- Prova em jogo das cancoes do Icewind Dale nos bardos recrutados (P94)
+- Prova em jogo das canções do Icewind Dale nos bardos recrutados (P94)
 - Herói importado mantem corpo, raça e cores na janela de aparencia (P97, P38), provado em jogo na copia
-- 1100: as seis cancoes do Icewind Dale nos três kits de bardo (P94), falta ver em jogo
+- 1100: as seis canções do Icewind Dale nos três kits de bardo (P94), falta ver em jogo
 - Fotos do chapéu de mago (P126) e dos quatro itens de cor duvidosa (P129), na prova dos corpos
 - 1090: Lâmina de Aihonen +5 sempre, também na descrição (P161, decisão do Rafael)
 - 1080 (chapéu em todas as racas)

@@ -8,8 +8,8 @@ import tempfile
 from pathlib import Path
 
 
-def consertar(jogo, tph, nomes, vezes=1):
-    """{roteiro: (bytes do .bcs, texto)}; vezes=2 instala de novo por cima, que tem de dar no mesmo"""
+def consertar(jogo, tph, nomes, vezes=1, dialogos=()):
+    """{roteiro: (bytes do .bcs, texto)} e {dialogo: (bytes do .dlg, "")}; vezes=2 instala de novo por cima, que tem de dar no mesmo"""
     jogo, tph = Path(jogo), Path(tph)
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
@@ -18,7 +18,7 @@ def consertar(jogo, tph, nomes, vezes=1):
         shutil.copy(jogo / "chitin.key", t)
         shutil.copy(jogo / "lang/en_US/dialog.tlk", t / "lang/en_US")
         (t / "data").symlink_to((jogo / "data").resolve())
-        quer = {f"{n}.bcs".lower() for n in nomes}
+        quer = {f"{n}.bcs".lower() for n in nomes} | {f"{n}.dlg".lower() for n in dialogos}
         for p in (jogo / "override").iterdir():
             if p.suffix.lower() == ".ids" or p.name.lower() in quer:
                 shutil.copy(p, t / "override" / p.name.lower())
@@ -33,8 +33,9 @@ def consertar(jogo, tph, nomes, vezes=1):
             r = weidu(f"m{i}/m{i}.tp2", "--force-install", "0")
             if "SUCCESSFULLY INSTALLED" not in r or "WARNINGS" in r:
                 raise RuntimeError(r[-1500:])
+        dlgs = {n: ((t / "override" / f"{n}.dlg").read_bytes(), "") for n in dialogos}
         weidu("--out", "out", *[f"{n}.bcs" for n in nomes])
-        return {n: ((t / "override" / f"{n}.bcs").read_bytes(), next(p for p in (t / "out").iterdir() if p.name.lower() == f"{n}.baf").read_text()) for n in nomes}
+        return {n: ((t / "override" / f"{n}.bcs").read_bytes(), next(p for p in (t / "out").iterdir() if p.name.lower() == f"{n}.baf").read_text()) for n in nomes} | dlgs
 
 
 if __name__ == "__main__":

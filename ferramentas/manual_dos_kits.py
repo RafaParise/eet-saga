@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """manual_dos_kits.py - P205 da EET: o que o manual oficial promete por nivel a cada kit, a tabela do jogo cumpre? (so le; 26/12/2026)
 
-Promessas: manual_dos_kits.json, colhido do manual do BG2EE (Mastering Melee and Magic, paginas anotadas) nas DUET-MAGIAS-DE-KIT-3 a 8; kits do IWD1 sem pagina.
+Promessas: manual_dos_kits.json, colhido do manual do BG2EE (Mastering Melee and Magic, paginas anotadas) nas DUET-MAGIAS-DE-KIT-1 a 8; kits do IWD1 sem pagina.
 Regra de cada linha: "cada N desde D" (1 uso no nivel D e mais um a cada N), "D e cada N" (no D e nos multiplos de N) ou a lista de niveis. Vale ate o nivel 20;
 acima disso o original e que manda (habilidades_originais.py). Os NUMEROS de cada poder sao do poderes_de_classe.py; aqui so quando e quantas vezes ele vem.
 Uso: python3 manual_dos_kits.py [--jogo PASTA] [--md ARQ]       saida 1 = promessa que a tabela nao cumpre, ou poder que nao existe
@@ -17,10 +17,13 @@ DADOS = Path(__file__).with_name("manual_dos_kits.json")
 TETO = 20
 NOTAS = """
 ## O que a leitura do manual deixou (26/12/2026)
-- Livro contra jogo não muda kit: a fonte de cada kit é o jogo original (P199, P206). As diferenças do livro ficam nas DUET-MAGIAS-DE-KIT-3 a 8, quase todas sem página conferida.
+- Livro contra jogo não muda kit: a fonte de cada kit é o jogo original (P199, P206). As diferenças do livro ficam nas DUET-MAGIAS-DE-KIT-1 a 8, quase todas sem página conferida.
 - Matador de Magos: o manual diz 10% de falha de magia por golpe; o BG2 comprado e a saga têm 25% (efeito 60 da `SPCL133`), e o texto do kit na tela diz 25%. O manual é que está velho.
 - Números também iguais ao manual e ao BG2: Fúria do Berserker e do Bárbaro, Postura Defensiva, Kai, Giro Ofensivo e Defensivo, Bênção de Lathander.
 - Druida: a imunidade a veneno vem no 9 (Icewind Dale) e não no 15, e as formas do Icewind Dale se somam às do Baldur's Gate (componente 1380).
+- Paladino e patrulheiro (DUET-MAGIAS-DE-KIT-1 e 2): níveis e usos iguais aos do BG2 comprado. Única diferença, a favor do livro: Detectar o Mal é à vontade (a magia se devolve ao ser usada), do componente 100 do IWDification.
+- Inimigo racial: o manual se contradiz (+4 no dano na p. 30, no ataque na p. 60). É do motor, não de arquivo nosso: fica.
+- A tabela do Algoz é a `CLABPA06`; a `CLABPA05` não é dele.
 - NÃO conferido aqui: canções, armadilhas por faixa de nível, dança do xamã e os poderes da Lua Negra e da Alma Solar contra um manual (o arquivo não traz os níveis).
 """
 

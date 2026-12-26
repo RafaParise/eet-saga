@@ -89,3 +89,12 @@ def test_quem_nunca_entrou_na_equipe_e_quem_some_por_roteiro():
     assert z.index("AdvanceTime(30000)") < z.index("MoveToArea('AR0505')") < z.index("MoveToArea('AR0903')")
     assert julga("mkhiin-depois", dentro=(), la0=(False, "BD1000"), volta0=(True, "BD1000")) and julga("mkhiin-antes", dentro=())
     assert julga("jaheira-antes", dentro=()) is None and q.sozinho("prazo-antes") and not q.sozinho("jaheira-antes")
+
+
+def test_primeiro_encontro_nao_entra_na_equipe():
+    tudo = lambda c: " ".join(y for _t, y in q.fases(c))  # noqa: E731
+    m, x = tudo("minscd-antes"), tudo("tiax-depois")
+    assert "CreateCreature('MINSC') uvC:CreateCreature('DYNAHE')" in m and "SetNumTimesTalkedTo(1)" not in m and "StartDialogOverride" in m
+    assert "homenzinho" in x and "StartDialogOverride" not in x and q.sozinho("tiax-antes") and not q.sozinho("skie-antes")
+    assert julga("skie-depois", dentro=(), la0=(False, "BG2301"), volta0=(True, "BG2301")) and julga("skie-antes", dentro=())
+    assert julga("tiax-antes", dentro=(), la0=(False, "BG2300"), volta0=(False, "BG2300")) and not julga("tiax-antes", dentro=(), la0=(False, "BG2300"), volta0=(True, "BG2300"))

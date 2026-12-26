@@ -44,8 +44,8 @@ def valor(conds):
     return next((v for v in tenta if all(SERVE[g](v, n) != nao for nao, g, n in conds)), None)
 
 
-def preparo(g, area):
-    """({(variavel, escopo): valor}, motivo de nao dar)"""
+def condicoes(g, area):
+    """({(variavel, escopo): [(negada, conta, numero)]}, motivo de nao dar)"""
     conds = collections.defaultdict(list)
     for x in g["vars"]:
         m = re.fullmatch(r"(!?)(\w+)\((.*),([^,]*),(-?\d+)\)", x)
@@ -55,13 +55,39 @@ def preparo(g, area):
         if escopo not in ("GLOBAL", area.upper()):
             return {}, f"a variavel {m[3]} mora em {m[4]}, fora do alcance do console"
         conds[m[3].upper(), escopo].append((m[1] == "!", m[2], int(m[5])))
-    for q in g["mortes"]:
+    for q, conta in zip(g["mortes"], g.get("quantas") or [None] * len(g["mortes"])):
         if q == gc.PROPRIO:
             return {}, "roteiro de criatura"
-        conds[f"SPRITE_IS_DEAD{q.lstrip('!')}".upper(), "GLOBAL"].append((q.startswith("!"), "globalgt", 0))
+        conds[f"SPRITE_IS_DEAD{q.lstrip('!')}".upper(), "GLOBAL"].append((q.startswith("!"), *(conta if conta and conta[0] in SERVE else ("globalgt", 0))))
+    return conds, ""
+
+
+def preparo(g, area):
+    """({(variavel, escopo): valor}, motivo de nao dar)"""
+    conds, motivo = condicoes(g, area)
+    if motivo:
+        return {}, motivo
     out = {k: valor(c) for k, c in conds.items()}
     ruim = [k[0] for k, v in out.items() if v is None]
     return (out, f"IMPOSSIVEL: as condicoes sobre {', '.join(ruim)} se contradizem") if ruim else (out, "")
+
+
+def calar(irmaos, g, prep, area):
+    """{(variavel, escopo): valor} que tira a vez dos blocos ANTERIORES do mesmo roteiro que o preparo deste tambem satisfaz (variavel que ninguem pos vale 0)"""
+    out = {}
+    for y in irmaos:
+        if y["bloco"] >= g["bloco"] or set(y["outras"]) - {"true"}:
+            continue
+        conds, motivo = condicoes(y, area)
+        vale = lambda k, cs: all(SERVE[c]({**prep, **out}.get(k, 0), n) != nao for nao, c, n in cs)  # noqa: E731
+        if motivo or not all(vale(k, cs) for k, cs in conds.items()):
+            continue
+        for k, cs in conds.items():
+            livre = [v for v in (1, 0, 2, -1) if not all(SERVE[c](v, n) != nao for nao, c, n in cs)]
+            if livre and k not in prep and k not in out and "CHAPTER" not in k[0]:  # o capitulo muda o jogo inteiro: nunca serve para calar
+                out[k] = livre[0]
+                break
+    return out
 
 
 def sinal(resp, prep, area):
@@ -78,7 +104,9 @@ def sinal(resp, prep, area):
 
 def planejar(l, gat, dono):
     """[{id, area, prep, sinal, motivo}] de cada gatilho de roteiro de area"""
-    out, blocos = [], {}
+    out, blocos, irmaos = [], {}, collections.defaultdict(list)
+    for g in gat:
+        irmaos[g["roteiro"]].append(g)
     for g in gat:
         if g["roteiro"] not in dono:
             continue
@@ -89,7 +117,7 @@ def planejar(l, gat, dono):
             motivo = "depende de " + ", ".join(sorted(outras))
         if g["roteiro"] not in blocos:
             blocos[g["roteiro"]] = h.bcs(l.ler(g["roteiro"], "bcs"))
-        out.append({"id": f"{g['roteiro']}#{g['bloco']}", "area": area, "jogo": g["jogo"], "faz": g["faz"], "prep": prep, "motivo": motivo,
+        out.append({"id": f"{g['roteiro']}#{g['bloco']}", "area": area, "jogo": g["jogo"], "faz": g["faz"], "prep": prep, "motivo": motivo, "antes": {} if motivo else calar(irmaos[g["roteiro"]], g, prep, area),
                     "sinal": sinal(blocos[g["roteiro"]][g["bloco"]][1], prep, area), "cena": any(n in gc.CENA for n, _ in g["faz"])})
     return out
 
@@ -117,7 +145,9 @@ def fases(lote):
     out = []
     for x in lote:
         a = x["area"].upper()
-        poe = " ".join(E(f'SetGlobal("{k}","{onde}",{val})') for (k, onde), val in x["prep"].items())
+        poe, antes = (" ".join(E(f'SetGlobal("{k}","{onde}",{val})') for (k, onde), val in x.get(q, {}).items()) for q in ("prep", "antes"))
+        if antes:
+            out += [(500, antes)]
         out += [(9000, f"{E('EndCutSceneMode()')} uvC:MoveToArea('{a}')"), (6000, poe), (300, f"uvLog('gat {x['n']} ' .. uvLe('UVG{x['n']}'))")]
     return [(ms, "uvSolta() " + y) for ms, y in out] + [(1500, E("EndCutSceneMode()")), (5000, E(f'SetGlobal("{pe.MARCA}","GLOBAL",1)') + " " + E("SaveGame(1)")), (300, "uvLog('fim')")]
 
