@@ -6,9 +6,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 107 |
 | Provado em cópia | 19 |
-| Em andamento | 46 |
+| Em andamento | 47 |
 | Na fila | 19 |
-| Aguarda decisão | 4 |
+| Aguarda decisão | 3 |
 | Guardado para a versão 2 | 83 |
 | Encerrado | 2 |
 | **Total** | **280** |
@@ -149,7 +149,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 | P235 | Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido | Na versão final: começo do SoD jogado com 6 na equipe, com foto: cada um em lugar que faz sentido (cama, quarto próprio ou de pé), sem mudar o que a história conta; ninguém preso ou perdido depois da cena; saída 0 |
 
-## 🔨 Em andamento (46)
+## 🔨 Em andamento (47)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -199,6 +199,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P236 | Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono | Na versão final: vida máxima do dono medida com o familiar, depois de sair da equipe, depois de voltar, de viajar e de carregar: igual em todas; perdida só se o familiar morrer, pela regra do jogo; saída 0 |
 | P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
 | P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
+| P276 | Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o que for acrescentado depois (a apoteose do discípulo de dragão e o voo são só exemplos) | Docs com um livro de regras da saga em português: 100% das regras (combate, salvamento, classes, kits, raças, magias, itens, descanso, morte, perícias), cada uma com livro e página, o que o jogo faz hoje medido no arquivo ou em jogo, e a decisão (igual ao livro, corrigida, ou o motor não permite e por quê); edição de base escolhida por ele; na versão final, programa em 0 para diferença sem motivo escrito; enredo original sem mudança |
 
 ## 📋 Na fila (19)
 
@@ -215,7 +216,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P166 | Teste de estresse: as diversas possibilidades de recrutamento | Na versão final: programa que recruta, dispensa e troca os recrutáveis em ordens sorteadas, com a equipe cheia e em cada jogo, sem sumir nem duplicar ninguém; saída 0 |
 | P168 | Estressar todos os componentes: tentar quebrar o jogo de todas as formas | Na versão final: docs com cada componente instalado, a prova de estresse que passou por ele e o resultado; nenhum sem prova ou motivo |
 | P179 | Revisar todos os feitiços e contrafeitiços, uns contra os outros: cada remoção (Dissipar, Brecha, Remover Magia, Ruptura e as demais) contra cada proteção | Na versão final: programa que lança em jogo cada contrafeitiço contra cada proteção e cada estado que ele devia tirar ou não tirar, e compara com a regra (texto do jogo, arquivo original e livro); docs com a tabela inteira, cada casa certa ou com o motivo; saída 0 |
-| P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feitiços em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
+| P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feiticos em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
 | P232 | Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga | Na versão final: programa conta as anotações e as notas do jogador antes e depois de cada passagem (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2, ida e volta): 0 perdida sem motivo escrito; visto na tela do diário, com foto |
@@ -224,14 +225,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P239 | Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost | Na versão final: programa lista 100% das áreas da saga com encontro de estrada, ponto de surgimento ou emboscada, e cada uma tem tabela sorteada com vários grupos que combinam com o lugar e o nível, com mago e clérigo entre eles, ou motivo escrito; inimigos de missão e da história intactos (programa em 0); mesma área visitada várias vezes em jogo dá grupos diferentes, com foto; saída 0 |
 | P240 | Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens | Na versão final: em todo encontro aleatório da saga o número de inimigos acompanha quantos são na equipe, contando os 2 convidados, com o mínimo por tamanho de equipe escrito em docs; medido em jogo com 1, 3, 6 e 8 pessoas; equipe pequena de nível 1 continua com chance de vencer; ganho de experiência medido antes e depois e dito a ele; o jogo não engasga com o grupo maior; saída 0 |
 
-## 💬 Aguarda decisão (4)
+## 💬 Aguarda decisão (3)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
-| P276 | Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o que for acrescentado depois (a apoteose do discípulo de dragão e o voo são só exemplos) | Docs com um livro de regras da saga em português: 100% das regras (combate, salvamento, classes, kits, raças, magias, itens, descanso, morte, perícias), cada uma com livro e página, o que o jogo faz hoje medido no arquivo ou em jogo, e a decisão (igual ao livro, corrigida, ou o motor não permite e por quê); edição de base escolhida por ele; na versão final, programa em 0 para diferença sem motivo escrito; enredo original sem mudança |
 
 ## 💡 Guardado para a versão 2 (83)
 

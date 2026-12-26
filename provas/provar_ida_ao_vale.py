@@ -4,11 +4,12 @@
 É a provar_viagem.py da EET (a conversa com o Maladernoth, a cena de ida e a de volta do próprio jogo) com mais cinco ao lado: Minsc e Dynaheir como
 7º e 8º, e o familiar do protagonista e de dois criados. Um dos familiares leva um item de marca. Confere em cada parada quem está com a equipe,
 e na volta: vida, itens e dono de cada um, e a equipe pelas mesmas contas da prova da EET.
-Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--tranca] [--consertado] [--so-comparar]     ~4 min
+Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--escape ida|volta] [--tranca] [--consertado] [--so-comparar]     ~4 min
      --segunda: Athkatla e Icewind Dale 2 (IW1000); sem ela, Barba de Ulgoth e Icewind Dale 1 (ID1006)
      --mochila: o familiar do 2º viaja guardado na mochila do dono
      --sem-convidados, --sem-familiares: controle, para saber de quem é o defeito
-     --deixados: os convidados ficam em outra área, ainda convidados, e a equipe viaja sem eles (a volta do 1 travou assim em 2 de 3 partidas de 26/12; sem isso, em nenhuma de 5)
+     --deixados: os convidados ficam em outra área, ainda convidados, e a equipe viaja sem eles (em 26/12 travou em 2 de 3 enquanto a prova apertava Escape até a cena; sem o Escape, em nenhuma de 4)
+     --escape ida|volta: aperta Escape de segundo em segundo na tela preta da ida ou na cena da volta, como um jogador impaciente
      --tranca: esconde a interface logo depois do conserto da EET, como na partida que travou; --consertado: joga com o volta_do_vale.tph posto só durante a prova
 Saída 0 = os cinco foram e voltaram iguais; 1 = sumiu ou mudou algo; 2 = a partida não chegou lá
 """
@@ -97,12 +98,13 @@ def lua(rota, mochila=False, tranca=False, **quem):
     return r.MOTOR + fala + (TRANCA % rota["tempo"] if tranca else "") + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases(rota, mochila, **quem)) + "}\n"
 
 
-def passos(rota, mochila=False):
+def passos(rota, mochila=False, escape=""):
     """Escape só para passar o vídeo e o texto da chegada. Até 26/12 ele era apertado de 3 em 3 s até a cena de volta começar, e uma tecla dessas pode cair dentro dela"""
     k = len(extras()) + 1  # a última fase antes da viagem
+    aperta = "tecla:Escape espera:1 "  # o jogador impaciente: Escape de segundo em segundo
     fase = lambda n, vezes=4: f"log:UVREF.fase.{n}[.] " * vezes  # noqa: E731
-    return (v.ABRE + fase(1) + fase(k + 1) + fase(k + 3) + "espera:3 foto:antes saves:antes,0 " + fase(k + 4) + "espera:6 foto:conversa4 espera:20 "
-            + f"pula:UVREF.fase.{k + 5}[.] espera:3 foto:chegada saves:chegada,0 pula:UVREF.fase.{k + 6}[.] " + fase(k + 7) + "espera:45 foto:voltando espera:25 foto:voltou "
+    return (v.ABRE + fase(1) + fase(k + 1) + fase(k + 3) + "espera:3 foto:antes saves:antes,0 " + fase(k + 4) + "espera:6 foto:conversa4 " + (aperta * 20 if escape == "ida" else "espera:20 ")
+            + f"pula:UVREF.fase.{k + 5}[.] espera:3 foto:chegada saves:chegada,0 pula:UVREF.fase.{k + 6}[.] " + (fase(k + 7, 1) + aperta * 25 + "espera:15 " if escape == "volta" else fase(k + 7) + "espera:45 ") + "foto:voltando espera:25 foto:voltou "
             + fase(k + 8) + "espera:3 foto:volta saves:volta,0 " + fase(k + 9)).split()
 
 
@@ -191,6 +193,7 @@ def main(argv=None):
     ap.add_argument("--sem-convidados", action="store_true")
     ap.add_argument("--sem-familiares", action="store_true")
     ap.add_argument("--deixados", action="store_true")
+    ap.add_argument("--escape", choices=("ida", "volta"), default="")
     ap.add_argument("--tranca", action="store_true")
     ap.add_argument("--consertado", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
@@ -206,7 +209,7 @@ def main(argv=None):
         try:
             for n, b in troca.items():
                 onde[n].write_bytes(b)
-            p.jogar(a, lua(rota, a.mochila, a.tranca, **com), passos(rota, a.mochila), 4)
+            p.jogar(a, lua(rota, a.mochila, a.tranca, **com), passos(rota, a.mochila, a.escape), 4)
         finally:
             for n, b in velhos.items():
                 onde[n].write_bytes(b)

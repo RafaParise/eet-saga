@@ -1160,6 +1160,22 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ar0700.bcs~ AND FILE_EXISTS_IN_GAME ~bd30
 INCLUDE ~univo_eet/lib/bau_do_sod.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P276, 26/12: base das regras = AD&D 2a edicao (escolha do Rafael). So tabelas; cobra regras_livro.py
+BEGIN @1513 DESIGNATED 1730 LABEL ~univo_eet-tabelas-do-livro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~dexmod.2da~ AND FILE_EXISTS_IN_GAME ~skillrng.2da~ AND FILE_EXISTS_IN_GAME ~mxsplwis.2da~ @3
+
+INCLUDE ~univo_eet/lib/tabelas_do_livro.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P195, 26/12: o machado de duas maos comum vinha de tres mods, com o mesmo nome, texto e dano e efeitos diferentes. Fica o do Icewind Dale nos tres nomes de arquivo
+BEGIN @1514 DESIGNATED 1740 LABEL ~univo_eet-machado-unico~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~cdax2h1.itm~ AND FILE_EXISTS_IN_GAME ~z0ax2h01.itm~ AND FILE_EXISTS_IN_GAME ~z2haxe.itm~ @3
+
+COPY_EXISTING ~cdax2h1.itm~ ~override/z0ax2h01.itm~ ~cdax2h1.itm~ ~override/z2haxe.itm~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

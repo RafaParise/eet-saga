@@ -103,7 +103,7 @@ def julgar(caso, log, vencidos):
         return True, ["o tempo nao parou: a equipe agiu com o feitico no ar"]
     if not lancou and not agiu_cedo:
         return True, ["a equipe nao agiu nem sem o feitico"]
-    ruim = [] if "UVREF agiu em" in log else ["a equipe nao cumpriu mais ordem nenhuma, repetida por 150 s"]
+    ruim = [] if "UVREF agiu em" in log else [f"{QUEM.get(caso, 'UVT1, da equipe,')} nao cumpriu mais ordem nenhuma, repetida por 150 s"]
     return False, ruim + [f"{r or '(sem nome)'} efeito {op} vencido na ficha de {n}" for (r, op), n in sorted(vencidos.items())]
 
 

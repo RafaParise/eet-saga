@@ -1,0 +1,225 @@
+# Livro de regras da saga (P276)
+
+Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados: `docs/regras-mesa.json`.
+
+Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). O enredo original não muda.
+As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.
+
+115 páginas de regra no índice do livro, 147 regras: 2 igual ao livro, 29 comparada casa por casa, 8 o motor não permite, 11 fica como no jogo original, 33 não se aplica ao jogo, 2 o Rafael decide, 33 coberta por outro pedido, 29 por medir.
+
+## 1. Atributos
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [seis atributos](https://adnd2e.fandom.com/wiki/Player_Character_Ability_Scores_%28PHB%29) | Força, Destreza, Constituição, Inteligência, Sabedoria e Carisma | os mesmos seis | igual ao livro | ficha do personagem; colunas de ABCLASRQ |
+| [sorteio dos atributos](https://adnd2e.fandom.com/wiki/Rolling_Ability_Scores_%28PHB%29) | 3d6 por atributo; outros métodos opcionais, como 4d6 ficando com os 3 melhores | sorteio na criação, com pontos para redistribuir | **por medir** | qual sorteio o motor usa |
+| [o que cada atributo faz](https://adnd2e.fandom.com/wiki/The_Ability_Scores_%28PHB%29) | um capítulo por atributo | ver as linhas de cada um | comparada casa por casa | regras_livro.py |
+| [acerto, dano, carga e arrombar](https://adnd2e.fandom.com/wiki/Strength_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [acerto à distância e classe de armadura](https://adnd2e.fandom.com/wiki/Dexterity_%28PHB%29) | tabela da página | igual com o componente 1730 | comparada casa por casa | regras_livro.py |
+| [reação somada à surpresa e à iniciativa](https://adnd2e.fandom.com/wiki/Dexterity_%28PHB%29) | tabela 2 | o jogo não rola surpresa | o motor não permite | coluna REACTION existe em DEXMOD; efeito a olhar com a surpresa |
+| [pontos de vida por nível](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [choque sistêmico e sobrevivência à ressurreição](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | rolagem em porcentagem; falhou, morreu de vez | ressuscitar não falha | fica como no jogo original | o jogo não traz tabela para isso; morte definitiva mudaria a história de quem é recrutável (P87) |
+| [salvamento contra veneno pela Constituição, 19 ou mais](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | +1 a +4 | sem coluna na tabela do jogo | **por medir** | ver se cabe como efeito permanente |
+| [regeneração com 20 ou mais](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | 1 ponto a cada 6 turnos, até 1 por turno com 25 | coluna REGENERATION_RATE da HPCONBON | **por medir** | comparar a unidade da coluna em jogo |
+| [círculo máximo, chance de aprender e magias por círculo](https://adnd2e.fandom.com/wiki/Intelligence_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [imunidade a ilusões, 19 ou mais](https://adnd2e.fandom.com/wiki/Intelligence_%28PHB%29) | imune às ilusões do 1º ao 7º círculo | sem coluna na tabela do jogo | **por medir** | ver quais ilusões atingem o personagem |
+| [magias a mais do sacerdote](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | tabela da página | igual com o componente 1730 | comparada casa por casa | regras_livro.py |
+| [salvamento contra magia mental pela Sabedoria](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | -6 a +4 | sem coluna na tabela do jogo | **por medir** | ver se cabe como efeito permanente só contra magia mental |
+| [chance de falha do sacerdote com Sabedoria de 9 a 12](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | 20% a 5% | não medido | **por medir** | lançar com clérigo de Sabedoria 9 |
+| [reação](https://adnd2e.fandom.com/wiki/Charisma_%28PHB%29) | tabela da página | diferente, mantida por causa da história (P87) | comparada casa por casa | regras_livro.py |
+| [número de seguidores e lealdade](https://adnd2e.fandom.com/wiki/Charisma_%28PHB%29) | regra de mesa | a equipe do jogo é de seis e quem sai ou fica é a história de cada um | não se aplica ao jogo | não há o que medir |
+| [como interpretar os números](https://adnd2e.fandom.com/wiki/What_the_Numbers_Mean_%28PHB%29) | regra de mesa | conselho, não regra | não se aplica ao jogo | não há o que medir |
+
+## 2. Raças
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [mínimos, máximos e ajustes por raça](https://adnd2e.fandom.com/wiki/Player_Character_Races_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [limite de nível e classe por raça](https://adnd2e.fandom.com/wiki/Player_Character_Races_%28PHB%29) | não humano para num nível máximo | sem limite | fica como no jogo original | o cdtweaks 2360, da lista do Rafael, abre as classes; o limite de nível não existe no jogo original |
+| [características da raça](https://adnd2e.fandom.com/wiki/Dwarf_%28PHB%29) | descrição da raça | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P191: docs/RACAS-E-SUBRACAS.md e auditar_subracas.py |
+| [características da raça](https://adnd2e.fandom.com/wiki/Elf_%28PHB%29) | descrição da raça | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P191: docs/RACAS-E-SUBRACAS.md e auditar_subracas.py |
+| [características da raça](https://adnd2e.fandom.com/wiki/Gnome_%28PHB%29) | descrição da raça | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P191: docs/RACAS-E-SUBRACAS.md e auditar_subracas.py |
+| [características da raça](https://adnd2e.fandom.com/wiki/Half-Elf_%28PHB%29) | descrição da raça | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P191: docs/RACAS-E-SUBRACAS.md e auditar_subracas.py |
+| [características da raça](https://adnd2e.fandom.com/wiki/Halfling_%28PHB%29) | descrição da raça | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P191: docs/RACAS-E-SUBRACAS.md e auditar_subracas.py |
+| [características da raça](https://adnd2e.fandom.com/wiki/Human_%28PHB%29) | descrição da raça | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P191: docs/RACAS-E-SUBRACAS.md e auditar_subracas.py |
+| [altura, peso e idade](https://adnd2e.fandom.com/wiki/Other_Characteristics_%28PHB%29) | regra de mesa | idade só pesaria em anos de campanha; a saga dura meses | não se aplica ao jogo | não há o que medir |
+| [tabelas 7, 8, 9 e 13](https://adnd2e.fandom.com/wiki/Character_Race_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+
+## 3. Classes
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [atributo mínimo por classe](https://adnd2e.fandom.com/wiki/Player_Character_Classes_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Warrior_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Fighter_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Paladin_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Ranger_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [experiência, vida, magias por dia e perícias](https://adnd2e.fandom.com/wiki/Warrior_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Wizard_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Mage_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Specialist_Wizard_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [oito escolas, com a oposta de cada uma](https://adnd2e.fandom.com/wiki/The_Schools_of_Magic_%28PHB%29) | o especialista não aprende a escola oposta | oito escolas; cada especialista perde uma só, sempre uma das que o livro lista | fica como no jogo original | marcas de exclusão das 206 magias de mago (26/12), iguais no original; pôr as duas ou três do livro tiraria magias de personagens da história (P96) |
+| [experiência, vida, magias por dia e perícias](https://adnd2e.fandom.com/wiki/Wizard_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Priest_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Cleric_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Druid_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [sacerdote de um deus com poderes próprios](https://adnd2e.fandom.com/wiki/Priests_of_Specific_Mythoi_%28PHB%29) | poderes, armas e esferas por divindade | kits de sacerdote e ordens do Icewind Dale 2 | coberta por outro pedido | P199 e P86: docs/MANUAL-DOS-KITS.md |
+| [experiência, vida, magias por dia e perícias](https://adnd2e.fandom.com/wiki/Priest_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Rogue_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Thief_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [características da classe](https://adnd2e.fandom.com/wiki/Bard_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
+| [perícias de ladrão](https://adnd2e.fandom.com/wiki/Thief_Skill_Explanations_%28PHB%29) | teste em porcentagem contra 1d100 | arrombar e desarmar: perícia mais um dado contra a dificuldade | o motor não permite | baldursgateee.th.gl, regra Opening Locks; o motor não rola 1d100 aqui |
+| [multiplicador do ataque pelas costas](https://adnd2e.fandom.com/wiki/Thief_Skill_Explanations_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [ladrão lê pergaminho de mago a partir do 10º nível](https://adnd2e.fandom.com/wiki/Thief_Skill_Explanations_%28PHB%29) | 25% de falha | não medido | **por medir** | ladrão de 9º, 10º e 24º nível com pergaminho |
+| [experiência, vida, magias por dia e perícias](https://adnd2e.fandom.com/wiki/Rogue_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [multiclasse divide a experiência e tira a média da vida](https://adnd2e.fandom.com/wiki/Multi-Class_and_Dual-Class_Characters_%28PHB%29) | experiência em partes iguais, vida dividida pelo número de classes | não medido por este programa | **por medir** | subir um guerreiro/mago do 1 ao 5 |
+| [troca de classe do humano](https://adnd2e.fandom.com/wiki/Multi-Class_and_Dual-Class_Characters_%28PHB%29) | 15 ou mais no atributo da classe velha e 17 ou mais no da nova; poderes velhos dormem até o nível passar | provado em jogo para todas as duplas | coberta por outro pedido | os 15 e 17 no regras_livro.py; o resto no provar_duplas_todas.py (P199) |
+
+## 4. Tendência
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [nove tendências; classe limita a tendência](https://adnd2e.fandom.com/wiki/Alignment_%28PHB%29) | paladino leal e bom, patrulheiro bom, druida neutro, bardo ao menos em parte neutro | ALIGNMNT | coberta por outro pedido | docs/ALINHAMENTO-POR-ESCOLHA.md |
+| [mudar de tendência custa um nível de experiência](https://adnd2e.fandom.com/wiki/Alignment_%28PHB%29) | paga em dobro a experiência do nível seguinte | não há essa cobrança no jogo original | fica como no jogo original | a tendência só muda em cena da história |
+
+## 5. Perícias
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [quantas perícias com arma](https://adnd2e.fandom.com/wiki/Proficiencies_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [penalidade de quem não sabe usar a arma](https://adnd2e.fandom.com/wiki/Weapon_Proficiencies_%28PHB%29) | guerreiro -2, ladrão e sacerdote -3, mago -5 | não medido | **por medir** | acerto na ficha com arma sem perícia, uma por classe |
+| [ataques do especialista](https://adnd2e.fandom.com/wiki/Weapon_Specialization_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [+1 no acerto e +2 no dano, só do guerreiro de classe única](https://adnd2e.fandom.com/wiki/Weapon_Specialization_%28PHB%29) | dois pontos na arma | WSPECIAL linha 2 dá +1 e +2 | igual ao livro | tabela WSPECIAL do jogo; quem alcança cada ponto é da WEAPPROF |
+| [perícias que não são de arma](https://adnd2e.fandom.com/wiki/Nonweapon_Proficiencies_I_%28PHB%29) | cavalgar, nadar, cozinhar e outras | as que cabem entram como as perícias do Icewind Dale 2 | coberta por outro pedido | P90: docs/PERICIAS-IWD2.md |
+| [perícias que não são de arma](https://adnd2e.fandom.com/wiki/Nonweapon_Proficiencies_II_%28PHB%29) | cavalgar, nadar, cozinhar e outras | as que cabem entram como as perícias do Icewind Dale 2 | coberta por outro pedido | P90: docs/PERICIAS-IWD2.md |
+| [perícias que não são de arma](https://adnd2e.fandom.com/wiki/Nonweapon_Proficiencies_Tables_%28PHB%29) | cavalgar, nadar, cozinhar e outras | as que cabem entram como as perícias do Icewind Dale 2 | coberta por outro pedido | P90: docs/PERICIAS-IWD2.md |
+
+## 6. Dinheiro e equipamento
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [câmbio de moedas](https://adnd2e.fandom.com/wiki/Money_and_Equipment_%28PHB%29) | regra de mesa | o jogo só tem ouro | não se aplica ao jogo | não há o que medir |
+| [ouro inicial por classe](https://adnd2e.fandom.com/wiki/Starting_Money_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Equipment_Lists_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
+| [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Clothing_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
+| [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Daily_Food_and_Lodging_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
+| [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Household_Provisioning_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
+| [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Transport_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
+| [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Animals_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
+| [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Services_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
+| [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Tack_and_Harness_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
+| [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Miscellaneous_Equipment_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
+| [dano, velocidade e peso das armas comuns](https://adnd2e.fandom.com/wiki/Weapons_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [dano, velocidade e peso das armas comuns](https://adnd2e.fandom.com/wiki/Weapon_List_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [dano contra criatura grande](https://adnd2e.fandom.com/wiki/Weapon_List_%28PHB%29) | dado próprio contra alvo grande | um dado só por arma | o motor não permite | o arquivo de item tem um campo de dano por habilidade, sem tamanho do alvo |
+| [classe de armadura e peso das armaduras comuns](https://adnd2e.fandom.com/wiki/Armor_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [tempo de vestir e tirar a armadura](https://adnd2e.fandom.com/wiki/Armor_%28PHB%29) | regra de mesa | trocar de armadura em combate já é proibido pelo motor | não se aplica ao jogo | não há o que medir |
+| [classe de armadura e peso das armaduras comuns](https://adnd2e.fandom.com/wiki/Armor_List_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [quanto se carrega](https://adnd2e.fandom.com/wiki/Encumbrance_%28PHB%29) | tabela da página | escala própria do jogo, casada com o peso dos itens | comparada casa por casa | regras_livro.py |
+| [carregado anda mais devagar](https://adnd2e.fandom.com/wiki/Encumbrance_%28PHB%29) | um terço do deslocamento por faixa | duas faixas: lento e parado | **por medir** | velocidade com carga acima do limite |
+| [carga por Força](https://adnd2e.fandom.com/wiki/Encumbrance_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+
+## 7. Magia
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [apresentação do capítulo](https://adnd2e.fandom.com/wiki/Magic_%28PHB%29) | regra de mesa | sem regra própria | não se aplica ao jogo | não há o que medir |
+| [mago aprende copiando, com chance de falha](https://adnd2e.fandom.com/wiki/Wizard_Spells_%28PHB%29) | tabela 4 | falha tirada pelo cdtweaks 3030 | **o Rafael decide** | volta ao livro se ele tirar o 3030 |
+| [sacerdote recebe todas as magias das esferas dele](https://adnd2e.fandom.com/wiki/Priest_Spells_%28PHB%29) | maiores e menores | listas de clérigo e druida | coberta por outro pedido | docs/MAGIAS-POR-CLASSE.md |
+| [silenciado ou atingido perde a magia](https://adnd2e.fandom.com/wiki/Casting_Spells_%28PHB%29) | precisa falar e ter os braços livres; ferido enquanto lança, perde | a tabela CONCENTR decide se o golpe interrompe | **por medir** | CONCENTR do jogo tem CHECK_MODE 0: ferir quem lança e contar |
+| [uma magia por rodada](https://adnd2e.fandom.com/wiki/Casting_Spells_%28PHB%29) | uma ação por rodada | a aura limita a uma por rodada | coberta por outro pedido | provar_aura.py |
+| [componentes materiais](https://adnd2e.fandom.com/wiki/Casting_Spells_%28PHB%29) | regra de mesa | regra opcional do próprio livro; o jogo só cobra as gemas que os textos dizem | não se aplica ao jogo | não há o que medir |
+| [criar magia nova](https://adnd2e.fandom.com/wiki/Magical_Research_%28PHB%29) | pesquisa com tempo e ouro | não existe | não se aplica ao jogo | não há o que medir |
+| [número, duração e efeito de cada magia](https://adnd2e.fandom.com/wiki/Spell_Descriptions_%28PHB%29) | uma página por magia | as próprias de classe conferidas; as comuns em andamento | coberta por outro pedido | P205, P179 e P93: docs/FEITICOS-IGUAIS.md, docs/MAGIAS-IGUAIS.md |
+| [número, duração e efeito de cada magia](https://adnd2e.fandom.com/wiki/Wizard_Spell_List_%28PHB%29) | uma página por magia | as próprias de classe conferidas; as comuns em andamento | coberta por outro pedido | P205, P179 e P93: docs/FEITICOS-IGUAIS.md, docs/MAGIAS-IGUAIS.md |
+| [número, duração e efeito de cada magia](https://adnd2e.fandom.com/wiki/Priest_Spell_List_%28PHB%29) | uma página por magia | as próprias de classe conferidas; as comuns em andamento | coberta por outro pedido | P205, P179 e P93: docs/FEITICOS-IGUAIS.md, docs/MAGIAS-IGUAIS.md |
+
+## 8. Experiência
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [experiência da equipe dividida entre os vivos](https://adnd2e.fandom.com/wiki/Experience_%28PHB%29) | valor da criatura dividido em partes iguais | não medido por este programa | **por medir** | matar com 6, com 1 e com um morto na equipe |
+| [no máximo um nível por vez](https://adnd2e.fandom.com/wiki/Experience_%28PHB%29) | sobra para um ponto antes do nível seguinte | não medido | **por medir** | dar experiência para três níveis de uma vez |
+| [10% a mais com atributo principal de 16 ou mais](https://adnd2e.fandom.com/wiki/Experience_%28PHB%29) | guerreiro, mago, sacerdote e ladrão | o jogo original não dá | **por medir** | somar experiência com Força 18 e com Força 12 |
+
+## 9. Combate
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [modificadores: invisível -4, atordoado +4, dormindo acerta sempre, por trás +2, terreno alto +1](https://adnd2e.fandom.com/wiki/Combat_%28PHB%29) | tabela 51 | não medido | **por medir** | acerto no registro de combate em cada situação |
+| [THAC0](https://adnd2e.fandom.com/wiki/Definitions_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [20 acerta sempre e 1 erra sempre](https://adnd2e.fandom.com/wiki/The_Attack_Roll_%28PHB%29) | 1d20 contra THAC0 menos a armadura | não medido por este programa | **por medir** | contar 1 e 20 no registro de combate |
+| [acerto crítico](https://adnd2e.fandom.com/wiki/The_Attack_Roll_%28PHB%29) | o livro do jogador não tem dano dobrado no 20 | 20 dobra o dano; elmo impede | fica como no jogo original | regra opcional do Guia do Mestre que o jogo original adota, e todo elmo do jogo depende dela |
+| [armadura vale diferente contra corte, perfuração e impacto](https://adnd2e.fandom.com/wiki/Weapon_Types_vs._Armor_Modifiers_%28PHB%29) | tabela 52, regra opcional | igual em todas as armaduras comuns | comparada casa por casa | regras_livro.py |
+| [THAC0 por nível](https://adnd2e.fandom.com/wiki/Calculating_THAC0_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [apresentação](https://adnd2e.fandom.com/wiki/Combat_and_Encounters_%28PHB%29) | regra de mesa | sem regra própria | não se aplica ao jogo | não há o que medir |
+| [rodada de um minuto, turno de dez rodadas](https://adnd2e.fandom.com/wiki/The_Combat_Round_%28PHB%29) | 60 segundos | 6 segundos; turno de 60 | fica como no jogo original | todas as durações de magia do jogo já estão nessa escala, dez rodadas por turno como no livro |
+| [todos declaram e depois agem](https://adnd2e.fandom.com/wiki/The_Combat_Sequence_%28PHB%29) | ordem por lado | tempo real com pausa | o motor não permite | o motor não tem turnos por lado |
+| [1d10 mais velocidade da arma ou tempo da magia](https://adnd2e.fandom.com/wiki/Initiative_%28PHB%29) | o menor age antes | a velocidade e o tempo da magia atrasam o golpe dentro da rodada | **por medir** | instante do golpe com velocidade 2 e com 10 |
+| [penalidade de duas armas](https://adnd2e.fandom.com/wiki/Attacking_with_Two_Weapons_%28PHB%29) | -2 e -4, só guerreiros e ladrões; patrulheiro sem penalidade | -4 e -8 sem estilo, caindo com os pontos no estilo | fica como no jogo original | STYLBONU TWOWEAPON-0; o estilo com pontos vem do Complete Fighter's Handbook, por conferir |
+| [um ataque a mais, e só um](https://adnd2e.fandom.com/wiki/Attacking_with_Two_Weapons_%28PHB%29) | mesmo com vários ataques | não medido | **por medir** | contar ataques com uma e com duas armas |
+| [investida, retirada e golpe de oportunidade](https://adnd2e.fandom.com/wiki/Movement_in_Combat_%28PHB%29) | +2 no acerto e dano dobrado de lança na investida | não existem no motor | o motor não permite | não há ação nem estado para isso; velocidade fora de combate igual à de dentro |
+| [socos que desacordam](https://adnd2e.fandom.com/wiki/Attacking_Without_Killing_%28PHB%29) | tabela 58 | punho causa dano que desacorda | **por medir** | derrubar alguém só com punho |
+| [magia de toque pede acerto](https://adnd2e.fandom.com/wiki/Touch_Spells_and_Combat_%28PHB%29) | jogada de ataque contra a armadura | vira arma de toque na mão | **por medir** | errar e acertar com Toque Chocante |
+| [distância média -2, longa -5](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | tabela 45 | um alcance só, sem faixa | o motor não permite | o item tem um campo de alcance e nenhum de faixa |
+| [força não ajuda besta; ajuda arma de arremesso](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | arco só com arco próprio | besta e arco sem Força; azagaia com Força no acerto e no dano; machado e adaga de arremesso e funda, só no dano | fica como no jogo original | marcas de cada habilidade no arquivo do item (26/12); no original é igual |
+| [ataques por rodada de cada arma de tiro](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | tabela 45: arco 2, dardo 3, besta pesada 1 a cada 2 | igual, menos a besta pesada | comparada casa por casa | regras_livro.py |
+| [aparar](https://adnd2e.fandom.com/wiki/Special_Defenses_%28PHB%29) | regra de mesa | regra opcional; abrir mão da ação para defender não existe no motor | não se aplica ao jogo | não há o que medir |
+| [salvamentos por nível](https://adnd2e.fandom.com/wiki/The_Saving_Throw_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
+| [20 passa sempre](https://adnd2e.fandom.com/wiki/The_Saving_Throw_%28PHB%29) | 1d20 igual ou maior | 1 falha e 20 passa | **por medir** | salvamento bom contra magia repetida |
+| [porcentagem contra a magia que atinge a criatura](https://adnd2e.fandom.com/wiki/Magic_Resistance_%28PHB%29) | 1d100, antes do salvamento | a mesma ordem | **por medir** | criatura de 50% com magia repetida, 200 vezes |
+| [expulsar mortos-vivos](https://adnd2e.fandom.com/wiki/Turning_Undead_%28PHB%29) | tabela 61, 2d6 criaturas; paladino conta 2 níveis a menos | conta dentro do motor, sem tabela em arquivo | **por medir** | níveis 1, 5, 9 e 14 contra esqueleto, carniçal e vampiro |
+| [acerto causa ao menos 1 de dano; multiplicador só na arma](https://adnd2e.fandom.com/wiki/Injury_and_Death_%28PHB%29) | sem os bônus | não medido | **por medir** | Força 3 com adaga; pelas costas com Força 18 |
+| [dreno de nível tira vida, acerto e magias](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | volta com Restauração | níveis negativos até restaurar | coberta por outro pedido | docs/BUGS-CONHECIDOS.md; medir junto com o P179 |
+| [queda](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | 1d6 a cada 3 metros | ninguém cai no jogo | não se aplica ao jogo | não há o que medir |
+| [veneno](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | dano ou morte conforme o tipo, com salvamento | dano por tempo, por criatura | fica como no jogo original | cada veneno está na ficha da criatura original |
+| [descanso devolve 1 ponto por dia](https://adnd2e.fandom.com/wiki/Healing_%28PHB%29) | 3 com repouso completo | descanso de 8 horas; opção de descansar até curar | **por medir** | pontos ganhos em um descanso sem magia |
+| [cura não passa do máximo](https://adnd2e.fandom.com/wiki/Healing_%28PHB%29) | nunca | o mesmo | **por medir** | curar quem está cheio |
+| [morre com 0 pontos de vida](https://adnd2e.fandom.com/wiki/Character_Death_%28PHB%29) | 0 ou menos | o mesmo | **por medir** | dano exato até 0 |
+| [50 de dano num golpe pede salvamento contra morte](https://adnd2e.fandom.com/wiki/Character_Death_%28PHB%29) | 1 golpe só | não existe no jogo original | o motor não permite | o motor não avisa o tamanho do golpe; posto à mão mataria personagem da história |
+| [ressuscitar tira 1 de Constituição](https://adnd2e.fandom.com/wiki/Character_Death_%28PHB%29) | para sempre | não tira | **o Rafael decide** | dá para fazer por efeito na magia; muda toda morte da campanha, decisão do Rafael |
+
+## 10. Tesouro
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [tesouro e divisão](https://adnd2e.fandom.com/wiki/Treasure_%28PHB%29) | regra de mesa | tesouro é o que a história pôs em cada lugar; a equipe divide como quiser | não se aplica ao jogo | não há o que medir |
+| [tesouro e divisão](https://adnd2e.fandom.com/wiki/Treasure_Types_%28PHB%29) | regra de mesa | tesouro é o que a história pôs em cada lugar; a equipe divide como quiser | não se aplica ao jogo | não há o que medir |
+| [item mágico precisa ser identificado](https://adnd2e.fandom.com/wiki/Magical_Items_%28PHB%29) | por uso, sábio ou magia | saber por nível e classe, magia Identificar ou loja | fica como no jogo original | tabela LORE: bardo 10 por nível, mago e ladrão 3, os outros 1 |
+| [tesouro e divisão](https://adnd2e.fandom.com/wiki/Dividing_and_Storing_Treasure_%28PHB%29) | regra de mesa | tesouro é o que a história pôs em cada lugar; a equipe divide como quiser | não se aplica ao jogo | não há o que medir |
+
+## 11. Encontros
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [encontro ao acaso à altura do lugar](https://adnd2e.fandom.com/wiki/Encounters_%28PHB%29) | tabela do mestre | bandos sorteados e em número à altura da equipe | coberta por outro pedido | P239 e P240: componentes 1660 e 1720 |
+| [surpresa](https://adnd2e.fandom.com/wiki/The_Surprise_Roll_%28PHB%29) | 1 a 3 em 1d10; perde uma rodada | não existe no motor | o motor não permite | sem estado de surpresa; o mais perto é o ataque escondido |
+| [a que distância se percebe o inimigo](https://adnd2e.fandom.com/wiki/Encounter_Distance_%28PHB%29) | regra de mesa | o mapa mostra | não se aplica ao jogo | não há o que medir |
+| [fugir, conversar ou lutar](https://adnd2e.fandom.com/wiki/Encounter_Options_%28PHB%29) | regra de mesa | é a própria jogada | não se aplica ao jogo | não há o que medir |
+
+## 12. Personagens do mestre
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [seguidores, mercenários e deveres](https://adnd2e.fandom.com/wiki/NPCs_%28PHB%29) | regra de mesa | os companheiros da saga têm história própria; castelo de classe é do BG2 | não se aplica ao jogo | não há o que medir |
+| [seguidores, mercenários e deveres](https://adnd2e.fandom.com/wiki/Hirelings_%28PHB%29) | regra de mesa | os companheiros da saga têm história própria; castelo de classe é do BG2 | não se aplica ao jogo | não há o que medir |
+| [seguidores, mercenários e deveres](https://adnd2e.fandom.com/wiki/Followers_%28PHB%29) | regra de mesa | os companheiros da saga têm história própria; castelo de classe é do BG2 | não se aplica ao jogo | não há o que medir |
+| [seguidores, mercenários e deveres](https://adnd2e.fandom.com/wiki/Henchmen_%28PHB%29) | regra de mesa | os companheiros da saga têm história própria; castelo de classe é do BG2 | não se aplica ao jogo | não há o que medir |
+| [seguidores, mercenários e deveres](https://adnd2e.fandom.com/wiki/Player_Character_Obligations_%28PHB%29) | regra de mesa | os companheiros da saga têm história própria; castelo de classe é do BG2 | não se aplica ao jogo | não há o que medir |
+
+## 13. Visão e luz
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [visão no escuro](https://adnd2e.fandom.com/wiki/Vision_and_Light_%28PHB%29) | até 18 metros | visão infravermelha da raça | coberta por outro pedido | P191 |
+| [não vê o alvo, erra mais](https://adnd2e.fandom.com/wiki/Vision_and_Light_%28PHB%29) | -4 | cegueira tira 4 do acerto | **por medir** | acerto na ficha com cegueira |
+
+## 14. Tempo e movimento
+
+| Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
+|---|---|---|---|---|
+| [unidades de tempo](https://adnd2e.fandom.com/wiki/Time_and_Movement_%28PHB%29) | rodada, turno, hora | rodada de 6 segundos | fica como no jogo original | mesma linha da rodada de combate |
+| [deslocamento base por raça](https://adnd2e.fandom.com/wiki/Movement_%28PHB%29) | humano, elfo e meio-elfo 12; anão, gnomo e halfling 6 | velocidade pelo corpo | **por medir** | MOVE de cada animação; anão mais lento mudaria toda a equipe |
+| [nadar e prender a respiração](https://adnd2e.fandom.com/wiki/Swimming_%28PHB%29) | regra de mesa | não há água funda por onde andar | não se aplica ao jogo | não há o que medir |
+| [escalar](https://adnd2e.fandom.com/wiki/Climbing_%28PHB%29) | regra de mesa | o mapa só tem caminho a pé | não se aplica ao jogo | não há o que medir |
+| [escalar](https://adnd2e.fandom.com/wiki/Climbing_Tables_%28PHB%29) | regra de mesa | o mapa só tem caminho a pé | não se aplica ao jogo | não há o que medir |

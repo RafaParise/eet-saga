@@ -140,3 +140,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1700 | O familiar atravessa de um jogo ao outro e acompanha o dono que sai da equipe |
 | 1710 | O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn |
 | 1720 | Emboscadas de viagem de Baldur's Gate sorteadas, em número à altura da equipe |
+| 1730 | Tabelas do Livro do Jogador: classe de armadura, furtividade do patrulheiro e magias da Sabedoria |
+| 1740 | O machado de duas mãos comum passa a ser um só |

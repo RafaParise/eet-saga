@@ -61,3 +61,12 @@ def test_ficha_montada_volta_igual_na_leitura():
     o, n = struct.unpack_from("<IH", cheia, 0x54)
     co, ct = struct.unpack_from("<II", cheia, o + 272 + 0x88)
     assert n == 2 and cheia[co + 0x280:co + 0x286] == b"UVM001" and co + ct <= o and struct.unpack_from("<HH", cheia, o + 272 + 0x20) == (5, 6)
+
+
+def test_a_gente_da_prova_fica_na_area_dia_e_noite():
+    """o molde so aparece das 5h as 17h: depois de duas noites (23h55) ela estava fora da area, congelada, e o efeito vencido parecia preso na ficha (P180, 26/12)"""
+    a = bytearray(0x54) + struct.pack("<IH", 0x5A, 1) + bytearray(272)
+    struct.pack_into("<I", a, 0x5A + 0x40, 0x1FFE0)
+    cheia = pe.povoar(a, [(bytes(0x2D4), 5, 6)])
+    o, n = struct.unpack_from("<IH", cheia, 0x54)
+    assert [struct.unpack_from("<I", cheia, o + 272 * i + 0x40)[0] for i in range(n)] == [0x1FFE0, 0xFFFFFF]

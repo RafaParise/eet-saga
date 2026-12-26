@@ -1,0 +1,60 @@
+// P276, 26/12/2026: tres tabelas de regra voltam ao Player's Handbook, AD&D 2a edicao (docs/REGRAS-TABELAS.md). Cobra: ferramentas/regras_livro.py JOGO
+// Tabela 2 (Destreza): a classe de armadura de quem tem de 2 a 6 estava uma casa fora do livro
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ca BEGIN ~2~ => 5 ~3~ => 4 ~4~ => 3 ~5~ => 2 ~6~ => 1 END
+COPY_EXISTING ~dexmod.2da~ ~override~
+  COUNT_2DA_ROWS 4 uv_n
+  SET uv_feitas = 0
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 0 4 uv_l
+    PATCH_PHP_EACH uv_ca AS uv_k => uv_v BEGIN
+      PATCH_IF ~%uv_l%~ STRING_EQUAL ~%uv_k_0%~ BEGIN SET_2DA_ENTRY uv_i 3 4 uv_v SET uv_feitas += 1 END
+    END
+  END
+  PATCH_IF uv_feitas != 5 BEGIN PATCH_FAIL ~dexmod.2da: %uv_feitas% linhas de 5~ END
+
+// Tabela 18 (patrulheiro): o cdtweaks 2090 trocou a coluna toda por 10 + 7 x nivel ao abrir a tabela ate o 50; 99 e o teto do livro e do jogo original
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_mover BEGIN
+  ~1~ => 15 ~2~ => 21 ~3~ => 27 ~4~ => 33 ~5~ => 40 ~6~ => 47 ~7~ => 55 ~8~ => 62 ~9~ => 70 ~10~ => 78 ~11~ => 86 ~12~ => 94
+END
+COPY_EXISTING ~skillrng.2da~ ~override~
+  COUNT_2DA_ROWS 2 uv_n
+  SET uv_feitas = 0
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 0 2 uv_l
+    PATCH_IF IS_AN_INT uv_l BEGIN
+      SET uv_novo = 99
+      PATCH_PHP_EACH uv_mover AS uv_k => uv_v BEGIN PATCH_IF ~%uv_l%~ STRING_EQUAL ~%uv_k_0%~ BEGIN SET uv_novo = uv_v END END
+      SET_2DA_ENTRY uv_i 1 2 uv_novo
+      SET uv_feitas += 1
+    END
+  END
+  PATCH_IF uv_feitas < 40 BEGIN PATCH_FAIL ~skillrng.2da: so %uv_feitas% niveis~ END
+
+// Tabela 5 (Sabedoria): magias a mais do sacerdote de 19 a 25, somadas; a mesma conta da tabela PnP do cdtweaks 2580
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_sab BEGIN
+  ~19~ => ~3 2 2 1 0 0 0~
+  ~20~ => ~3 3 2 2 0 0 0~
+  ~21~ => ~3 3 3 2 1 0 0~
+  ~22~ => ~3 3 3 3 2 0 0~
+  ~23~ => ~4 3 3 3 2 1 0~
+  ~24~ => ~4 3 3 3 3 2 0~
+  ~25~ => ~4 3 3 3 3 3 1~
+END
+COPY_EXISTING ~mxsplwis.2da~ ~override~
+  COUNT_2DA_ROWS 8 uv_n
+  SET uv_feitas = 0
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 0 8 uv_l
+    PATCH_PHP_EACH uv_sab AS uv_k => uv_v BEGIN
+      PATCH_IF ~%uv_l%~ STRING_EQUAL ~%uv_k_0%~ BEGIN
+        SET uv_c = 0
+        PATCH_FOR_EACH uv_x IN 1 2 3 4 5 6 7 BEGIN
+          SET uv_c += 1
+          INNER_PATCH ~%uv_v% ~ BEGIN READ_ASCII ((uv_c - 1) * 2) uv_num (1) END
+          SET_2DA_ENTRY uv_i uv_c 8 ~%uv_num%~
+        END
+        SET uv_feitas += 1
+      END
+    END
+  END
+  PATCH_IF uv_feitas != 7 BEGIN PATCH_FAIL ~mxsplwis.2da: %uv_feitas% linhas de 7~ END

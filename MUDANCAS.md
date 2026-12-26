@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Bloco 89: queda fechada, resgate da Dynaheir em 0, remendo da morte do convidado a espera da última prova
+- P276: tiro, armadura por golpe e escolas medidos; bloco 89
+- P276: livro de regras da saga, 115 páginas do indice com decisão; 34 regras por medir em jogo
+- P276: 2.940 casas do Livro do Jogador contra o jogo; 1730 (três tabelas voltam ao livro) e 1740 (machado de duas mãos único)
+- P227: resgate da Dynaheir com 8 passa em 0 (Minsc de 7o, ela de 8a)
+- Univo P180: a gente da prova fica na area as 24 horas
 - Copia de ficha dos bandos não conta como fonte de item; remendo das bandidas agora no gerador
 - Maga e cleriga dos bandidos certas; conferencias conhecem o 1650; bloco 88
 - Bandos em 0 na candidata: o defeito era do conferidor
@@ -17,8 +23,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Fala do P275 no historico
 - Bloco 86: candidata do 1700 montando, P275 (armadilhas sem ladrão) com proposta pelos livros
 - 1660 (bandos), 1700 (familiar entre os jogos) e 1710 (baú do Dragonspear) no mod, com portões e testes
-- Univo P153: programa e documento dos feitiços iguais em dia, saida 0 na candidata
-- Univo P153: feitiços iguais por efeito, lista sobre a candidata de 26/12, saida 0
+- Univo P153: programa e documento dos feiticos iguais em dia, saida 0 na candidata
+- Univo P153: feiticos iguais por efeito, lista sobre a candidata de 26/12, saida 0
 - Univo P270: limite de evocados medido em jogo, 5 comuns e 1 celestial, saida 0
 - Plano: origem das magias da Dynaheir so com o que esta provado
 - Companheiros vão para a versão 2, com as seis respostas do Rafael; P229 e P236 ficam na final
@@ -163,7 +169,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Talentos: lógica da janela de escolha, com 35 provas em Lua (P89)
 - P220: tabela das palavras de conjuração, 153 sons; 36 duvidosos para o Rafael ouvir
 - P166: quedas da troca com a equipe cheia explicadas pelo despejo
-- P205: os três feitiços do mago desvairado conferidos nos arquivos
+- P205: os três feiticos do mago desvairado conferidos nos arquivos
 - P224: poderes de Bhaal voltam com a alma (1340, em prova); P199: kits do IWD2 so com o que tem fonte (1370, por instalar)
 - P89: espelho da escolha por vaga e dados da janela de talentos
 - P191: textos das racas como a tabela do jogo original (Carisma do anão, trancas do elfo, armadilhas do halfling, dardos)
@@ -213,7 +219,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P191 a P194 registrados: passivas das racas, luz e escuridão, tracos no modelo
 - P166: provas da fila de equipe cheia e do sorteio com ritmo ajustavel
 - P172 e P173: componentes 1230 e 1240 com conferidor e teste; P171: prova volta ao mundo pela Lua; aval dos talentos; P182 a P190 registrados
-- P179 a P181 registrados; causa dos feitiços inuteis na dificuldade máxima; prova do save do começo; roteiro da montagem
+- P179 a P181 registrados; causa dos feiticos inuteis na dificuldade máxima; prova do save do começo; roteiro da montagem
 - P122: bonecos gigantes, prova em jogo e motivos da cobertura; P169: leitor dos gatilhos de chefe
 - P174 a P178: primeira colheita de bugs conhecidos, medida na versão final; guarda sem equipe tirada
 - P171: causa do save do começo e componente 1210; guarda sem equipe no roteiro; P81 e P164 prontos; P172 e P173 registrados
@@ -259,9 +265,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Ferir do IWD1 (977), alto nível (990), provas de todos os pergaminhos novos
 - P155 e P93 na copia: Porta Dimensional contra grade e porta maciça, 1298 áreas auditadas; clérigo ganha as três do uvmmon7; P159 rodando
 - P155 e P156 provados na copia: vaca acerta so o alvo, provas em jogo, docs/FEITICOS-OCULTOS.md
-- P155 e P156 na copia: componente 977 (feitiços ocultos viram escolha, com pergaminho nos 6 jogos); instalar_na_prova.sh refaz os componentes seguintes na ordem
+- P155 e P156 na copia: componente 977 (feiticos ocultos viram escolha, com pergaminho nos 6 jogos); instalar_na_prova.sh refaz os componentes seguintes na ordem
 - Próximo e o P155
-- P154 na copia: componente 985 (textos dos feitiços e das sub-racas dizem o que o arquivo faz) e auditar_subracas.py
+- P154 na copia: componente 985 (textos dos feiticos e das sub-racas dizem o que o arquivo faz) e auditar_subracas.py
 - P158 na copia: círculo da area visto e medido em jogo, igual ao raio do projétil
 - P157 e P159 vistos em jogo na copia; conferir da interface acusa a ficha das racas apagada; foto_jogo aponta o mouse e guarda o Baldur.lua
 - P93: 126 de 126 casos certos em jogo na copia; imunidade da própria magia não barra mais o resto (Casco, IWPR222, IWWI601) e a auditoria confere isso; 975 e 980 em chamadas separadas
@@ -298,7 +304,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Corpos das nove racas novas provados em jogo na copia, nos dois sexos; focinho do kobold, gnoll e bugbear; 0 par repetido nos modelos novos
 - Bloco 12: corpos das racas provados em jogo; seis racas no meio
 - P145: 31 transformacoes ida e volta em 0; P144: lobisomem femea a partir do original
-- Corpos das racas: montagem, prova em jogo e ligacao com a janela; P145: a forma volta por poder ou Dissipar Magia; P138: relatorio dos feitiços
+- Corpos das racas: montagem, prova em jogo e ligacao com a janela; P145: a forma volta por poder ou Dissipar Magia; P138: relatorio dos feiticos
 - P141: régua dos kits (urso, mago desvairado, discípulo do dragão); gerador de corpos por raça e sexo
 - P140: 49 duplas em 0; P119/P134/P143/P144: cabecas próprias por raça e sexo
 - P146: tabela do surto linha a linha e petrificação
@@ -308,7 +314,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Itens: lista do que o texto diz e o arquivo não faz; surtos sem resistência
 - P140: classe dupla para patrulheiro não fecha mais a tela (componente 640); prova de 15 duplas; P146: prova dos surtos
 - P138: raio, tempo e alcance dos textos de feitiço; P140: prova de todas as classes duplas
-- P139, P141: progressao de todas as classes por tabela e em jogo; P138: auditor dos feitiços e dos números nos textos
+- P139, P141: progressao de todas as classes por tabela e em jogo; P138: auditor dos feiticos e dos números nos textos
 - Janela do Rupert na copia (P128, P131, P132); pedidos P138 a P148 da revisão geral
 - Medidas de 24/12 que estavam so em rascunho: itens vestidos, Rupert e corpos de monstro
 - P137 provado

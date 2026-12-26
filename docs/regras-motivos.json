@@ -1,0 +1,18 @@
+{
+ "_leia": "P276: por que uma casa do Player's Handbook fica diferente no jogo. Chave = expressao regular sobre 'regra|onde|livro|jogo|origem'. Motivo que nao casa com nada reprova. Decisao que e gosto do Rafael diz isso",
+ "^forca\\|.*BEND_BARS": "o motor não rola a porcentagem do livro: soma este número a um dado de 0 a 9 e compara com a dificuldade da fechadura, que foi posta em cada porta e baú contra esta escala. Pôr os 16% do livro tornaria trancado o que hoje abre",
+ "^forca\\|.*WEIGHT_ALLOWANCE": "a escala de peso é a do manual do Baldur's Gate, feita junto com o peso de cada item do jogo; os dois só mudam juntos",
+ "^inteligencia\\|\\d+ MAX_SPELLS_PER_LEVEL\\|999\\|99\\|": "o livro diz todas as magias; 99 é mais do que existe em qualquer círculo",
+ "^inteligencia\\|\\d+ LEARN_SPELL\\|\\d+\\|150\\|": "gosto do Rafael: o cdtweaks 3030 (aprender magia sem falhar) está na lista de mods que ele montou. Pelo livro há chance de falha, de 35% de acerto com Inteligência 9 a 85% com 18. Voltar ao livro = tirar o 3030",
+ "^experiencia\\|DRUID nível (1[6-9]|20)\\|": "do 16 em diante o druida do livro vira hierofante e recomeça a contar a experiência do zero; o jogo tem uma conta só, contínua, e já saiu assim. Anda junto com as magias do 15 em diante",
+ "^magias\\|DRU nível (1[5-9]|20) círculo [5-7]\\|": "já no jogo original: do 15 em diante o druida recebe de uma vez as magias altas, em troca dos 3 milhões de experiência que esse nível custa. Fica pelo P96 (classes com os dados do jogo, sem reequilibrar)",
+ "^carisma\\|": "a reação decide que resposta cada personagem do jogo dá: preços, recompensas e missões foram escritos contra esta escala. Mudar mexeria em acontecimentos da história (P87)",
+ "^raca_limites\\|DWARF DEX máximo\\|17\\|18\\|": "mesmo teto do livro por outro caminho: o jogo põe máximo 18 e ajuste -1, e a criação para em 17",
+ "^raca_ajustes\\|DWARF DEX\\|0\\|-1\\|": "o outro lado da mesma conta: 18 - 1 = 17, o máximo do livro",
+ "^raca_limites\\|HALFLING WIS máximo\\|17\\|18\\|": "mesmo teto do livro por outro caminho: o jogo põe máximo 18 e ajuste -1, e a criação para em 17",
+ "^raca_ajustes\\|HALFLING WIS\\|0\\|-1\\|": "o outro lado da mesma conta: 18 - 1 = 17, o máximo do livro",
+ "^raca_limites\\|DWARF CHA máximo\\|17\\|18\\|": "com o 17 do livro e o ajuste -1, o anão pararia em 16 e não poderia ser paladino, que pede 17; o cdtweaks 2360, da lista do Rafael, abre as classes a todas as raças",
+ "^armas\\|": "número do Baldur's Gate original, escrito na descrição do item e repetido em toda a família mágica dele (arcos, bestas, machados de arremesso, azagaias). Mudar só o comum o deixaria fora da própria linha. Fica pelo P96; trocar pelos do livro é gosto do Rafael",
+ "^armaduras\\|": "peso do Baldur's Gate original, escrito na descrição, na mesma escala da tabela de carga da Força do jogo; a classe de armadura é a do livro em todas",
+ "^tiro\\|XBOW01 ": "o jogo original dá 1 tiro por rodada à besta pesada e põe +2 no dano dela; no livro é 1 a cada 2 rodadas. Fica pelo P96, junto com os outros números das armas de tiro"
+}

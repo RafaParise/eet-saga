@@ -338,7 +338,7 @@ Ainda sem lugar nas seções acima.
 - P273 💡 Companheiros e familiares equipam e usam itens conforme o corpo (dedos para anel, por exemplo), a inteligência e as regras dos livros e jogos
 - P274 ✅ Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu
 - P275 🔨 Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga
-- P276 💬 Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o que for acrescentado depois (a apoteose do discípulo de dragão e o voo são só exemplos)
+- P276 🔨 Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o que for acrescentado depois (a apoteose do discípulo de dragão e o voo são só exemplos)
 - P277 💡 Boo como companheiro animal: anda ao lado do Minsc no mapa e, quando vai para o inventário, aparece no ombro dele
 - P278 💡 Familiar guardado aparece no dono, como o texto dele diz (o pseudodragão com a cabeça para fora da bolsa é o exemplo): vale para todos os familiares em que couber
 - P279 💡 Bolsa carregada por companheiro animal ou familiar aparece no corpo dele, como no personagem; arma e item equipados aparecem no corpo, e o que está só no inventário não aparece
@@ -369,6 +369,8 @@ Ainda sem lugar nas seções acima.
 - Componente 1700: O familiar atravessa de um jogo ao outro e acompanha o dono que sai da equipe
 - Componente 1710: O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn
 - Componente 1720: Emboscadas de viagem de Baldur's Gate sorteadas, em número à altura da equipe
+- Componente 1730: Tabelas do Livro do Jogador: classe de armadura, furtividade do patrulheiro e magias da Sabedoria
+- Componente 1740: O machado de duas mãos comum passa a ser um só
 
 # Por dentro do projeto
 
@@ -383,9 +385,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 280 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 124 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 126 componentes, um a um |
 
-Em números: 479 programas em Python e 1483 testes automáticos.
+Em números: 484 programas em Python e 1502 testes automáticos.
 
 ## Como o trabalho é conferido
 

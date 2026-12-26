@@ -87,3 +87,11 @@ def test_o_mago_so_fala_quando_a_prova_chama():
     fs = [x for _ms, x in t.fases(t.vi.ROTAS[False])]
     cala, chama, salva = next(i for i, x in enumerate(fs) if "SetNumTimesTalkedTo(1)" in x and "FCIWDELM" in x), next(i for i, x in enumerate(fs) if "StartDialog" in x), next(i for i, x in enumerate(fs) if "SaveGame" in x)
     assert cala < salva < chama and fs[chama].index("SetNumTimesTalkedTo(0)") < fs[chama].index("StartDialog")
+
+
+def test_escape_so_onde_foi_pedido():
+    rota = t.vi.ROTAS[False]
+    normal, ida, volta = (" ".join(t.passos(rota, escape=x)) for x in ("", "ida", "volta"))
+    abre, e = t.v.ABRE.count("tecla:Escape"), "tecla:Escape"  # o menu de abertura já usa Escape
+    assert normal.count(e) == abre and ida.count(e) == abre + 20 and volta.count(e) == abre + 25
+    assert ida.index("saves:antes") < ida.rindex(e) < ida.index("foto:chegada") and "saves:chegada" in volta[:volta.rindex(e)]

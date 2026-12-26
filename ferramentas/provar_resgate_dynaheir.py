@@ -29,7 +29,7 @@ FALA = """
 function uvFala()
   local t = Infinity_GetClockTicks()
   if t - uvD < 700 then return '' end
-  uvD = t
+  uvD, uvAbriu = t, true
   local n = #worldPlayerDialogChoices
   if n == 0 then worldScreen:StepDialog() return '' end
   for i = 1, n do
@@ -52,15 +52,17 @@ def fases():
         return " ".join(ev(f"ActionOverride(Player{i},JumpToPoint([{x + 40 * (i % 3)}.{y + 40 * (i // 3)}]))") for i in range(1, 7)) + " " + ev(f"MoveViewPoint([{x}.{y}],INSTANT)")
 
     def fala(q):
-        return ev(f'ActionOverride(Player1,Dialogue("{q}"))')
+        """pelo lado de quem entra: a ordem dada ao heroi nao abre nada (26/12). Dialogue conta a fala, como o clique; se nao abrir, a outra forma, e o log diz qual foi"""
+        outra = "if not uvAbriu then uvLog('segunda forma') " + ev(f'ActionOverride("{q}",StartDialogNoSet(Player1))') + " end"
+        return (2000, True, "uvAbriu = false " + ev(f'ActionOverride("{q}",JumpToObject(Player1))')), (6000, True, ev(f'ActionOverride("{q}",Dialogue(Player1))')), (15000, False, outra)
     mata = " ".join([ev("Kill(NearestEnemyOf(Player1))")] * 10)
     leva = (1000, False, "uvLog('botao ' .. uvConvPode())"), (3000, False, "uvConvConvida()")
     return [(4000, True, ev("SaveGame(1)")), (12000, True, "game:SelectAll() uvC:MoveToArea('BG4800')"),  # 1 2
-            (3000, True, perto(3340, 1990)), (15000, True, fala("MINSC")), *leva, (500, True, "uvQuem('setimo')"),  # 3 a 7
-            (12000, True, "game:SelectAll() uvC:MoveToArea('BG5100')"), (3000, True, perto(2480, 1480)), (3000, True, mata), (3000, True, mata),  # 8 a 11
-            (15000, True, fala("DYNAHEIR")), *leva, (500, True, "uvQuem('oitavo')"), (5000, True, p.OLHA + ev("SaveGame(1)")),  # 12 a 16
-            (12000, True, "game:SelectAll() uvC:MoveToArea('BG4800')"), (5000, True, p.OLHA + ev("SaveGame(1)")), (12000, True, "loadScreen:LoadGame(uvNovo())"),  # 17 a 19
-            (3000, True, "uvQuem('carregou')"), (1000, False, "uvLog('fim')")]  # 20 21
+            (3000, True, perto(3340, 1990)), *fala("MINSC"), *leva, (500, True, "uvQuem('setimo')"),  # 3 a 9
+            (12000, True, "game:SelectAll() uvC:MoveToArea('BG5100')"), (3000, True, perto(2480, 1480)), (3000, True, mata), (3000, True, mata),  # 10 a 13
+            *fala("DYNAHEIR"), *leva, (500, True, "uvQuem('oitavo')"), (5000, True, p.OLHA + ev("SaveGame(1)")),  # 14 a 20
+            (12000, True, "game:SelectAll() uvC:MoveToArea('BG4800')"), (5000, True, p.OLHA + ev("SaveGame(1)")), (12000, True, "loadScreen:LoadGame(uvNovo())"),  # 21 a 23
+            (3000, True, "uvQuem('carregou')"), (1000, False, "uvLog('fim')")]  # 24 25
 
 
 def lua():
@@ -73,8 +75,8 @@ def passos():
 
     def carrega(i):
         return fase(i).replace("log:", "pula:")
-    return (v.ABRE + fase(1) + "saves:antes,1 " + carrega(3) + fase(5) + "foto:setimo " + carrega(9) + fase(13) + "foto:oitavo " + fase(16) + "espera:3 foto:resgate saves:resgate,2 "
-            + carrega(18) + "espera:3 foto:viagem saves:viagem,3 " + carrega(20) + "espera:1 foto:carregou").split()
+    return (v.ABRE + fase(1) + "saves:antes,1 " + carrega(3) + fase(7) + "foto:setimo " + fase(9) + carrega(11) + fase(17) + "foto:oitavo " + fase(20) + "espera:3 foto:resgate saves:resgate,2 "
+            + carrega(22) + "espera:3 foto:viagem saves:viagem,3 " + carrega(24) + "espera:1 foto:carregou").split()
 
 
 def comparar(lidas, log):

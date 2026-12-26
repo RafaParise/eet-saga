@@ -64,6 +64,7 @@ def povoar(are, gente):
         r = bytearray(molde)
         r[0:32] = ficha[0x280:0x2A0]
         struct.pack_into("<4H", r, 0x20, x, y, x, y)
+        struct.pack_into("<I", r, 0x40, 0xFFFFFF)  # presente as 24 horas: fora do horario a pessoa some da area e congela, sem cumprir ordem nem vencer efeito (26/12)
         struct.pack_into("<II", r, 0x88, len(a), len(ficha))
         a += ficha
         novos += r
