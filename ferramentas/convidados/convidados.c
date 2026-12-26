@@ -94,6 +94,16 @@ static const int ALIANCAS[3] = {0x38, 0x4b40, 0x4b58};
 static struct { int dentro, antigo; unsigned char alianca[3]; } emp[2]; /* emprestimos: quem entrou e quem estava (-1 = a vaga era livre) */
 static int nemp, pedido = -1;
 
+/* o nome nos roteiros. O do tipo vivo (0x30) fica vazio, com a classe em 0, desde que a pessoa vira convidada ate o proximo save, e sem ele ninguem subia
+ * para a vaga (partida de 26/12, 16h26). As outras duas copias do tipo comecam 8 bytes antes da alianca delas */
+static char *nome_de(char *s) {
+    for (int i = 0; s && i < 3; i++) {
+        char *n = EM(char *, s + ALIANCAS[i] - 8);
+        if (n && n[0]) return n;
+    }
+    return 0;
+}
+
 static char *sprite(int id) {
     char *s = 0;
     return id != -1 && !getshare(id, &s, 0) ? s : 0;
@@ -276,7 +286,7 @@ static int l_sobe(lua_State *L) {
     if (!saiu || !j || nemp || MODO(j) != -1 || QUANTOS(j) > 5 || ESPERA_N(j) > 0) return 0;
     for (struct no *p = FAMILIARES(j); p; p = p->prox) {
         char *s = convidado((int)p->dado);
-        if (s && NOME(s) && NOME(s)[0] && !n++) quem = NOME(s);
+        if (s && nome_de(s) && !n++) quem = nome_de(s);
     }
     if (!quem) return 0;
     if (tipo(L, 1) > 0) saiu = n > 1 && QUANTOS(j) < 5; /* sairam dois: o outro convidado sobe na vez seguinte */
@@ -306,7 +316,7 @@ static int l_diag(lua_State *L) {
     int n = j ? snprintf(t, 100, "modo %x saiu %d emprestimos %d equipe %d espera %d ", MODO(j), saiu, nemp, QUANTOS(j), ESPERA_N(j)) : 0;
     for (struct no *p = j ? FAMILIARES(j) : 0; p && n < 440; p = p->prox) {
         char *s = sprite((int)p->dado);
-        n += snprintf(t + n, sizeof t - n, "[%d classe %d retrato %.8s] ", (int)p->dado, s ? CLASSE(s) : -1, s ? RETRATO(s) : "?");
+        n += snprintf(t + n, sizeof t - n, "[%d classe %d retrato %.8s nome %.12s] ", (int)p->dado, s ? CLASSE(s) : -1, s ? RETRATO(s) : "?", nome_de(s) ? nome_de(s) : "-");
     }
     pushstr(L, t);
     return 1;

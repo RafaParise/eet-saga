@@ -51,8 +51,8 @@ def test_sem_prova_quando_os_cinco_nao_sairam():
 def test_passos_esperam_as_fases_certas():
     rota = t.vi.ROTAS[False]
     fs, ps = t.fases(rota), " ".join(t.passos(rota))
-    assert "MoveToArea('BG1001')" in fs[7][1] and "SaveGame" in fs[9][1] and "StartDialog" in fs[10][1] and "IDTOEET" in fs[12][1]
-    assert ps.index("fase.10[") < ps.index("saves:antes") < ps.index("fase.12[") < ps.index("saves:chegada") < ps.index("fase.14[") < ps.index("saves:volta")
+    assert "MoveToArea('BG1001')" in fs[8][1] and "SaveGame" in fs[10][1] and "StartDialog" in fs[11][1] and "IDTOEET" in fs[13][1]
+    assert ps.index("fase.11[") < ps.index("saves:antes") < ps.index("fase.13[") < ps.index("saves:chegada") < ps.index("fase.15[") < ps.index("saves:volta")
 
 
 def test_locais_le_o_efeito_da_ficha():
@@ -62,3 +62,18 @@ def test_locais_le_o_efeito_da_ficha():
     struct.pack_into("<i", b, 0x2D4 + 0x14, 6)
     b[0x2D4 + 0xA0:0x2D4 + 0xA7] = b"UVFAMPV"
     assert t.locais(bytes(b)) == {"UVFAMPV": 6}
+
+
+def test_capitulo_so_muda_depois_de_virarem_convidados():
+    fs = [x for _ms, x in t.fases(t.vi.ROTAS[True])]
+    vira = next(i for i, x in enumerate(fs) if "AddFamiliar" in x)
+    assert [i for i, x in enumerate(fs) if '"Chapter"' in x] == [vira + 1]
+
+
+def test_deixados_nao_podem_estar_com_a_equipe():
+    g, q, b = caso()
+    assert t.comparar(g, LUG, q, b, deixados=True)[0].startswith("SEM PROVA")
+    for k in LUG:
+        for n in ("MINSC", "Dynaheir"):
+            g[k]["fora"][n]["area"] = "BG2600"
+    assert t.comparar(g, LUG, q, b, deixados=True) == []

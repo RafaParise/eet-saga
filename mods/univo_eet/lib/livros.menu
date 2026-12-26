@@ -17,7 +17,7 @@ menu
 	}
 	label
 	{
-		area 140 152 584 28
+		area 140 164 584 26
 		text lua "uvLivroNomes[uvLivroAtual] or ''"
 		text style "parchment"
 		text point 16
@@ -25,7 +25,7 @@ menu
 	}
 	label
 	{
-		area 140 180 584 26
+		area 140 190 584 24
 		text lua "uvLivroResumo()"
 		text style "parchment"
 		text align center center
@@ -53,7 +53,7 @@ menu
 				text style "parchment"
 			}
 		}
-		area 140 212 600 362
+		area 140 218 600 356
 		rowheight dynamic
 		table "uvLivroLinhas"
 		var uvLivroSel

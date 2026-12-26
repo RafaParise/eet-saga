@@ -169,12 +169,13 @@ def documento(verd, fs, esc, onde, r):
          f"1. **Fichas com a magia ou a habilidade hoje: {com}.** A lista lê o pedido assim: quem tem classe que lança a magia começa com o familiar; quem não lança e só leria o pergaminho, não. "
          "Pela leitura mais dura (mago sem a magia no livro também dependeria do pergaminho), ninguém teria familiar.",
          "2. **Pôr a magia no livro dos escolhidos.** Proposta: sim. Sem ela, o familiar existiria fora da regra e, se morresse, o dono não teria como chamar outro.",
-         "3. **A lista abaixo.** Trocar é mudar uma linha.", "",
+         "3. **A lista abaixo.** Trocar é mudar uma linha.",
+         *(f"{i}. **{ap(q)}.** {esc[q]['aberto']}" for i, q in enumerate((q for q in todos if "aberto" in esc[q]), 4)), "",
          "## Escolhas", "", "| Quem | Familiar | Outros pensados | Por quê | Onde aparece | Áreas em que a ficha já está |", "|---|---|---|---|---|---|"]
     for q in tem:
         e = esc[q]
         novo = "" if FAMILIARES[e["familiar"]][1] else " (novo)"
-        s.append(f"| {ap(q)} | **{e['familiar']}**{novo} | {', '.join(e['outros'])} | {e['razao']} | {e['aparece']} | {', '.join(sorted({a for f in fs[q] for a in onde.get(f[0], ())}))} |")
+        s.append(f"| {ap(q)} | **{e['familiar']}**{novo}{' (em aberto)' if 'aberto' in e else ''} | {', '.join(e['outros'])} | {e['razao']} | {e['aparece']} | {', '.join(sorted({a for f in fs[q] for a in onde.get(f[0], ())}))} |")
     s += ["", "## Animais companheiros (P264)", "", "| Quem | Animal | Outros pensados | Por quê | Onde aparece | Áreas em que a ficha já está |", "|---|---|---|---|---|---|"]
     for q in animais:
         e = esc[q]

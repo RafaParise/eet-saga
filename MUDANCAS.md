@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- 1660 liberado para a candidata
+- Plano dos companheiros (P271 a P274); convidado sobe mesmo antes do primeiro save
+- Univo P233: caixa do titulo sem encostar no resumo; o teste do commit anterior reprovava
+- Univo P233: titulo do livro sai de baixo da moldura, com teste
 - Univo P240: descanso, 11 de 11 noites na conta; a prova insiste no botão e so acusa noite em que a hora andou
 - Donos de P260 a P270
 - Cadáver, corpo carregado e limite de evocados: pedidos P265 a P270 e desenho; prova da saida despausa

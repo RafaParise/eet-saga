@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 106 |
 | Provado em cópia | 19 |
-| Em andamento | 42 |
-| Na fila | 43 |
+| Em andamento | 43 |
+| Na fila | 46 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 55 |
 | Encerrado | 2 |
-| **Total** | **270** |
+| **Total** | **274** |
 
 ## ✅ Concluído (106)
 
@@ -148,7 +148,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 | P235 | Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido | Na versão final: começo do SoD jogado com 6 na equipe, com foto: cada um em lugar que faz sentido (cama, quarto próprio ou de pé), sem mudar o que a história conta; ninguém preso ou perdido depois da cena; saída 0 |
 
-## 🔨 Em andamento (42)
+## 🔨 Em andamento (43)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -194,8 +194,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P227 | Equipe com 8 (6 mais 2 convidados) nas missões que só fazem sentido assim, em toda a saga; exemplo a seguir à risca: resgate da Dynaheir, com o Minsc de 7º e ela de 8ª, sem mandar ninguém embora | Na versão final: programa lista 100% das missões da saga em que um recrutável acompanha, é resgatado ou espera, e cada uma tem convidado ou motivo escrito; partida com 6 na equipe: Minsc convidado, Dynaheir resgatada, os 8 andam, viajam, salvam e carregam, e ninguém precisa sair; saída 0, com foto |
 | P228 | O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias | Na versão final: foto com os 8 retratos; clicar no retrato do convidado o seleciona, e dá para trocar item, vestir arma, ver a ficha e lançar magia dele; prova em jogo em 0. O que o motor não deixar fica escrito e dito a ele |
 | P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
+| P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
 
-## 📋 Na fila (43)
+## 📋 Na fila (46)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -241,7 +242,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P267 | Ícone de cadáver próprio para cada recrutável e para cada personagem da equipe que o Rafael trouxe | Na versão final: programa em 0: cada recrutável da saga e cada um da equipe dele tem ícone próprio de corpo, reconhecível pelo retrato; os que o jogo já tem ficam; folha com todos olhada por ele |
 | P268 | Para personagem criado depois, ícone de cadáver genérico por raça, sexo e tipo de personagem | Na versão final: cada raça e sub-raça jogável, nos dois sexos (e por classe onde a roupa muda), mais cada familiar e animal, tem ícone; programa em 0 sobre a lista de raças; saída 0, com foto |
 | P269 | Familiares e companheiros não ocupam o limite de criaturas evocadas | Na versão final: com familiar, animal e companheiro permanente ao lado, a equipe ainda evoca o limite inteiro; ficha de todos eles fora da conta do motor (programa em 0); saída 0 |
-| P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
+| P271 | Aviso antes de descansar ou viajar quando fica um corpo para trás, com a opção de recolher; vale também para familiares e companheiros animais | Na versão final: com corpo de recrutável, criado, familiar ou animal no chão, descansar e viajar mostram o aviso com o nome; recolher o põe no inventário; seguir sem ele o perde; sem corpo, nenhum aviso; saída 0, com foto |
+| P272 | Companheiros e familiares carregam itens no próprio inventário, com o peso que as regras permitem, e podem levar bolsas | Na versão final, depois do plano aprovado por ele: cada familiar, animal e morto-vivo permanente abre a mochila dele; limite de peso pelo livro; bolsa só em quem pode levá-la; item sobrevive a viajar, salvar, carregar, guardar o companheiro, exportar e morrer; item que a história procura não some para as missões; saída 0, com foto |
+| P273 | Companheiros e familiares equipam e usam itens conforme o corpo (dedos para anel, por exemplo), a inteligência e as regras dos livros e jogos | Na versão final, depois do plano aprovado por ele: docs com cada espécie, o que pode vestir e usar e a fonte; em jogo só o permitido entra, o efeito vale no companheiro e o proibido diz por quê; programa em 0 sobre todas as espécies e tipos de item; saída 0, com foto |
+| P274 | Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu | Entregue a ele o plano (docs/COMPANHEIROS-PLANO.md) com fases, regras, riscos e decisões em aberto; ele leu e respondeu |
 
 ## 💬 Aguarda decisão (3)
 

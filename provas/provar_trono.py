@@ -28,6 +28,7 @@ GUARDADO = ("uvf121", "uvf201")  # o do 2º neste save (coelho): item da forma d
 DOIS = ("KELDORN", "MAZZY")  # criar gente nova não serve: o save já tem todos os recrutáveis, e a ordem vai para o que está longe
 GLOBAL_DE_NOVO = ("MAZZY",)  # 26/12: dada PRIMEIRO a quem já é global, esta ordem engole as seguintes (Keldorn sem ela virou convidado, Mazzy com ela não); aqui vai por último
 BASE = Path.home() / ".cache/eet-final/passagem/partida/saida"
+IDADE = (("k#famrem.bcs",), "consertos_familiar_idade.tph")
 
 
 def fases(convidados=False, familiares=False, mochila=False):
@@ -138,7 +139,9 @@ def jogar(a, texto, roteiro):
     shutil.rmtree(a.destino, ignore_errors=True)
     shutil.copytree(origem, base)
     original = menu.read_bytes()
-    troca = cp.consertados(a.copia, ("k#famrem.bcs",), "consertos_familiar_idade.tph") if a.consertado else {}
+    troca = {}
+    for quais, tph in getattr(a, "consertos", (IDADE,)) if a.consertado else ():
+        troca |= cp.consertados(a.copia, quais, tph)
     onde = {n: next(p for p in (a.copia / "override").iterdir() if p.name.lower() == n) for n in troca}
     velhos = {n: p.read_bytes() for n, p in onde.items()}
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))

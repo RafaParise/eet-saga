@@ -4,10 +4,11 @@
 É a provar_viagem.py da EET (a conversa com o Maladernoth, a cena de ida e a de volta do próprio jogo) com mais cinco ao lado: Minsc e Dynaheir como
 7º e 8º, e o familiar do protagonista e de dois criados. Um dos familiares leva um item de marca. Confere em cada parada quem está com a equipe,
 e na volta: vida, itens e dono de cada um, e a equipe pelas mesmas contas da prova da EET.
-Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--so-comparar]     ~4 min
+Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--so-comparar]     ~4 min
      --segunda: Athkatla e Icewind Dale 2 (IW1000); sem ela, Barba de Ulgoth e Icewind Dale 1 (ID1006)
      --mochila: o familiar do 2º viaja guardado na mochila do dono
      --sem-convidados, --sem-familiares: controle, para saber de quem é o defeito
+     --deixados: os convidados ficam em outra área, ainda convidados, e a equipe viaja sem eles (foi assim que a volta do 1 travou em 26/12)
 Saída 0 = os cinco foram e voltaram iguais; 1 = sumiu ou mudou algo; 2 = a partida não chegou lá
 """
 import argparse
@@ -39,29 +40,34 @@ def em(quem, *acoes):
     return " ".join(r.eval_(f'ActionOverride("{quem}",{a})') for a in acoes)
 
 
-def extras(convidados=True, familiares=True):
+def extras(convidados=True, familiares=True, deixados=False, capitulo=""):
     """o que se faz antes da viagem, no lugar em que o save começa: [(ms, Lua)]"""
     ev = r.eval_
     cria = " ".join(f"C:CreateCreature('{f}') " + em(q, "SetNumTimesTalkedTo(1)", "ClearActions(Myself)") for q, f in dois.DOIS.items())
     # a ordem é a da conversa de convite: global primeiro. Com ele por último, quem acabou de ser criado fica para trás na primeira viagem (visto em 26/12)
-    vira = " ".join(em(q, "MakeGlobalOverride()", "ChangeEnemyAlly(Myself,FAMILIAR)", "AddFamiliar()", *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")),
-                       "JumpToObject(Player1)") for q in dois.DOIS)
+    # capitulo: só depois de virarem convidados. O roteiro do Minsc e da Dynaheir do primeiro jogo os apaga fora da equipe com o capítulo acima de 7
+    ultimo, primeiro = (["MakeGlobalOverride()"], []) if deixados else ([], ["MakeGlobalOverride()"])
+    vira = " ".join(em(q, *primeiro, "ChangeEnemyAlly(Myself,FAMILIAR)", "AddFamiliar()", *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")),
+                       "JumpToObject(Player1)", *ultimo) for q in dois.DOIS)
     chama = [(5000, ev(f'ActionOverride({q},ReallyForceSpellRES("SPWI123",{q}))')) for q in DONOS]  # uma de cada vez: juntas, só um nasce
     if not convidados:
         cria = vira = ""
     if not familiares:
         chama = [(1000, "")] * 3  # as fases contam igual com e sem eles
-    return [(3000, ev('SetGlobal("TUTFAM01","GLOBAL",1)') + " " + cria), (4000, vira), *chama, (2000, "uvLog('nomes')")]
+    return [(3000, ev('SetGlobal("TUTFAM01","GLOBAL",1)') + " " + cria), (4000, vira), (3000, capitulo), *chama, (2000, "uvLog('nomes')")]
 
 
-def fases(rota, mochila=False, convidados=True, familiares=True):
+def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False):
     base = vi.fases(rota)
+    cap = r.eval_(f'SetGlobal("Chapter","GLOBAL",{rota["capitulo"]})')
+    assert cap in base[0][1]
+    base[0] = (base[0][0], base[0][1].replace(cap, ""))
     marca = r.eval_(f'ActionOverride("uvfam2",GiveItemCreate("{MARCA}",Myself,1,0,0))')
     if not familiares:
         marca = ""
     if mochila:  # as mesmas ações da conversa "entre na mochila": a conversa dele escolhe o item certo da forma
-        marca += " " + r.eval_('ActionOverride("uvfam1",Dialogue("UVT0"))')
-    return [base[0], *extras(convidados, familiares), base[1], (9000, marca), *base[2:]]
+        marca += " " + r.eval_('ActionOverride("uvfam1",JumpToObject("UVT0"))') + " " + r.eval_('ActionOverride("uvfam1",Dialogue("UVT0"))')
+    return [base[0], *extras(convidados, familiares, deixados, cap), base[1], (9000, marca), *base[2:]]
 
 
 def lua(rota, mochila=False, **quem):
@@ -118,13 +124,15 @@ def os_cinco(s):
     return {n.upper(): x for n, x in s["fora"].items() if n.upper() in dois.DOIS or (x["ea"] == FAMILIAR and "fam" in n.lower()) or n.lower() in BICHOS}
 
 
-def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, familiares=True):
+def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, familiares=True, deixados=False):
     """o que mudou com os cinco; gente e quem = {parada: ...}, lugares = {parada: área esperada}"""
     ruim, a = [], os_cinco(gente["antes"])
     nela = {n for n, x in a.items() if x["area"] == lugares["antes"] and x["ea"] == FAMILIAR}
-    esperados, bichos = set(dois.DOIS) if convidados else set(), (3 - mochila) * familiares
+    esperados, bichos = set(dois.DOIS) if convidados and not deixados else set(), (3 - mochila) * familiares
     if falta := esperados - nela:
         return [f"SEM PROVA: antes da viagem {sorted(falta)} não estava com a equipe"]
+    if deixados and nela & set(dois.DOIS):
+        return [f"SEM PROVA: {sorted(nela & set(dois.DOIS))} deveria ter ficado em outra área"]
     if len(nela - set(dois.DOIS)) != bichos:
         return [f"SEM PROVA: esperava {bichos} familiares soltos antes da viagem, vieram {sorted(nela - set(dois.DOIS))}"]
     for parada in ("chegada", "volta"):
@@ -164,10 +172,13 @@ def main(argv=None):
     ap.add_argument("--mochila", action="store_true")
     ap.add_argument("--sem-convidados", action="store_true")
     ap.add_argument("--sem-familiares", action="store_true")
+    ap.add_argument("--deixados", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.equipe = a.equipe or equipe()
     rota, com = vi.ROTAS[a.segunda], {"convidados": not a.sem_convidados, "familiares": not a.sem_familiares}
+    if a.deixados:
+        com = {**com, "deixados": True}
     if not a.so_comparar:
         p.jogar(a, lua(rota, a.mochila, **com), passos(rota, a.mochila), 4)
     lidas, gente, quem, baus = {}, {}, {}, {}

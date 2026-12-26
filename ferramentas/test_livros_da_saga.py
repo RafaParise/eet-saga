@@ -1,4 +1,5 @@
 import collections
+import re
 import subprocess
 from pathlib import Path
 
@@ -82,3 +83,12 @@ def test_so_os_nossos_livros_tem_o_botao(res, espera):
 
 def test_sem_item_aberto_nao_quebra():
     assert lua("\nitemDesc = nil print(uvLivroNaMao()) itemDesc = {} print(uvLivroNaMao())") == ["nil", "nil"]
+
+
+def test_nada_do_livro_fica_debaixo_da_moldura():
+    """26/12: o titulo saiu cortado nas sete fotos; a moldura do pergaminho (GUIJRNL) desce ate o ponto 162 do menu"""
+    menu = (LIB / "livros.menu").read_text(encoding="utf-8")
+    areas = [tuple(map(int, x)) for x in re.findall(r"area (\d+) (\d+) (\d+) (\d+)", menu)]
+    papel = [a for a in areas if a[0] == 140]
+    assert len(papel) == 3 and papel[0][1] >= 162
+    assert all(a[1] + a[3] <= b[1] for a, b in zip(papel, papel[1:])) and papel[-1][1] + papel[-1][3] <= 574

@@ -100,6 +100,7 @@ class Fonte:
         self.novas = {n: ficha(leitor.ler(m, "cre"), c and leitor.ler(c, "cre"), *r) for n, (m, c, *r) in FICHAS.items() if {m, c or m} <= self.cre}
         self.velhos = e.grupos(leitor)
         self.memo, self.copias, self._falas = {}, {}, None
+        self.prefixo = "uvx"  # emboscadas_montar.py usa uvz: as duas pastas vão ao mesmo jogo
         self.inteiros = {b: x for b, t in BANDOS.items() if (x := [c for c in t.split() if c in self.cre or c in self.novas])}
         self.bandos = {}  # os que vão ao spawngrp.2da: um por bando e preço em uso (RDUKOBO3)
 
@@ -128,7 +129,7 @@ class Fonte:
             d = bytearray(self.novas.get(c) or self.l.ler(c, "cre"))
             xp, = struct.unpack_from("<I", d, 0x14)
             struct.pack_into("<I", d, 0x14, round(xp * preco) or min(xp, 1))
-            nome = self.copias[c, preco] = f"uvx{len(self.copias):03d}"
+            nome = self.copias[c, preco] = f"{self.prefixo}{len(self.copias):03d}"
             self.novas[nome] = bytes(d)
         return self.copias[c, preco]
 
