@@ -30,7 +30,7 @@ SALVA = {"FIGHTER": "SAVEWAR", "PALADIN": "SAVEWAR", "RANGER": "SAVEWAR", "CLERI
          "MAGE": "SAVEWIZ", "SORCERER": "SAVEWIZ", "MONK": "SAVEMONK"}
 MAGIAS = {"MAGE": ("MXSPLWIZ", 1), "SORCERER": ("MXSPLSRC", 1), "BARD": ("MXSPLBRD", 1), "CLERIC": ("MXSPLPRS", 0), "DRUID": ("MXSPLDRU", 0), "PALADIN": ("MXSPLPAL", 0),
           "RANGER": ("MXSPLRAN", 0), "SHAMAN": ("MXSPLSHM", 0)}
-SAI = {"UVMOIN": 12}  # reforco do 670 que o monge perde no nivel 12, de proposito (docs/CLASSES.md)
+SAI = {"UVMOIN": 12}  # versao sem o 1280: reforco do 670 que o monge perde no nivel 12
 TENDENCIA = {"PALADIN": 0x11, "BLACKGUARD": 0x33, "DRUID": 0x22, "RANGER": 0x11, "MONK": 0x21}
 PADRAO = {"MAGE": "MA", "FIGHTER": "FI", "CLERIC": "PR", "THIEF": "TH", "BARD": "BA", "PALADIN": "PA", "DRUID": "DR", "RANGER": "RN", "MONK": "MO", "SHAMAN": "SH"}
 GANCHOS = {**d.GANCHOS, "name 'CHARGEN_CHOOSE_SPELLS'": "uvTick()"}
@@ -211,7 +211,7 @@ def conferir(x, caso, parada, f):
         origem[rec] += q
     for s, q in e["ap"].items():
         por = efeitos_que_ficam(x, s, max(tem))
-        if s in SAI and max(tem) >= SAI[s] or s in ("UVLAGO", "UVLAAT") and len(caso[3]) > 1:  # o reforco do ladrao e so do ladrao puro (670)
+        if s in SAI and max(tem) >= SAI[s] or s in ("UVLAGO", "UVLAAT", "UVLBAC", "UVLBAT") and len(caso[3]) > 1:  # o reforco do ladrao e so do ladrao puro (670 e 1280)
             por = q = 0
         if caso[0] == "CAVALIER" and s == "CDIPLIF":
             por -= 1  # uma das imunidades ele ja tem pelo kit

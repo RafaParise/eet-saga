@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 106 |
 | Provado em cópia | 13 |
-| Em andamento | 37 |
-| Na fila | 18 |
+| Em andamento | 38 |
+| Na fila | 17 |
 | Aguarda decisão | 2 |
-| Guardado para a versão 2 | 29 |
+| Guardado para a versão 2 | 34 |
 | Encerrado | 1 |
-| **Total** | **206** |
+| **Total** | **211** |
 
 ## ✅ Concluído (106)
 
@@ -142,7 +142,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P173 | Começo do Black Pits com todos os tipos de arma de arremesso no chão (ou armas conforme as perícias da equipe criada), para dar para vencer sem levar dano | Na versão final: Black Pits 1 e 2: no primeiro lugar em que a equipe anda, monte com adaga, machado, martelo, lança e dardo de arremesso, funda com balas e o resto do arsenal do P7; foto do monte aberto nos dois; conferir_arsenal.py em 0 nos dois; toda perícia que a criação oferece com pelo menos uma arma no monte |
 | P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
 
-## 🔨 Em andamento (37)
+## 🔨 Em andamento (38)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -183,8 +183,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P191 | Revisar as habilidades passivas, vantagens e fraquezas de TODAS as raças e sub-raças (o duergar e a cegueira são só exemplo), pelo contexto, pela história e pelas regras reais | Na versão final: docs com cada raça e sub-raça jogável e cada característica do livro (visão, resistências, imunidades, bônus, fraquezas, poderes): fonte com livro e página ou arquivo do jogo original, o que o jogo tem hoje e a decisão; programa em 0 para característica sem fonte, ou que cabe no motor e falta; efeito de cada uma medido em jogo, saída 0 |
 | P196 | Item que, posto no inventário, não pode mais ser removido por estar mal feito | Na versão final: programa em 0 para item alcançável que não se largue, mova ou tire sem ser maldito de propósito (os malditos de verdade listados com o motivo); prova em jogo de vestir, tirar e largar um exemplar de cada caso consertado |
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
+| P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
 
-## 📋 Na fila (18)
+## 📋 Na fila (17)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -203,7 +204,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P179 | Revisar todos os feitiços e contrafeitiços, uns contra os outros: cada remoção (Dissipar, Brecha, Remover Magia, Ruptura e as demais) contra cada proteção | Na versão final: programa que lança em jogo cada contrafeitiço contra cada proteção e cada estado que ele devia tirar ou não tirar, e compara com a regra (texto do jogo, arquivo original e livro); docs com a tabela inteira, cada casa certa ou com o motivo; saída 0 |
 | P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feiticos em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
-| P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
 | P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
 
@@ -214,7 +214,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P42 | A mesma versão no celular | EET abre no A12 |
 
-## 💡 Guardado para a versão 2 (29)
+## 💡 Guardado para a versão 2 (34)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -247,6 +247,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P202 | Ladrões equilibrados seguindo os livros à risca | Na versão final: tabela por nível do ladrão e de todos os kits com livro e página, o que o jogo tem e o que falta; diferenças que cabem no motor aplicadas e medidas em jogo, saída 0; nenhum número nosso sem fonte |
 | P203 | Mais classes e kits para escolher: todas as que existem nos últimos livros de D&D, como as do Baldur's Gate 3, em todas as classes, sem deixar nenhuma de fora; nada que não exista em livro ou nos jogos originais | Docs com 100% das classes e subclasses dos livros da última edição e do Baldur's Gate 3: livro e página, a classe do jogo em que entra e a decisão (entra, já existe com outro nome, ou não cabe no motor e por quê); na versão final, programa em 0 para a que entra e falta na criação; cada uma criada, subida ao nível máximo, gravada e carregada em jogo, saída 0; nenhuma sem fonte |
 | P204 | Mais tipos de feiticeiro, como o do caos (magia selvagem) que ele viu num mod: só entram os que existem em livro ou nos jogos originais | Docs com todas as origens de feiticeiro dos livros, com página; as que cabem no motor escolhíveis na criação; a de magia selvagem com a tabela de surto do livro, medida em jogo; nada copiado do mod que não esteja no livro; saída 0 |
+| P207 | Modelos novos para as classes e subclasses novas (e as antigas) que têm característica distinta no corpo; o discípulo de dragão com armadura de escamas e asas é só o exemplo | Lista de 100% das classes, kits e subclasses, novas e antigas: o que aparece no corpo, em que nível, a fonte, ou o motivo de nada aparecer; toda classe nova só entra com esta linha preenchida; em jogo, foto de cada modelo, homem e mulher, nas raças que podem ser a classe, em todos os movimentos, com e sem armadura; volta igual ao gravar e carregar; programa em 0 para classe com traço e sem modelo |
+| P208 | Discípulo de dragão VOANDO na metamorfose completa: o boneco se vê no ar, batendo as asas; o mesmo para toda classe ou forma que voa no livro | Lista de quem voa e em que nível, com livro e página; em jogo, foto e vídeo do boneco parado, andando, lutando e lançando magia no ar, com sombra no chão, sem atravessar parede nem ficar preso; volta igual ao gravar e carregar; saída 0 |
+| P209 | O elemento da classe aparece nas animações: sopro, garras e golpes com o desenho do fogo, gelo, ácido, raio ou gás conforme a espécie do dragão; o mesmo para todas as classes que causam dano de elemento | Lista de 100% dos poderes de classe com dano de elemento e o desenho de cada um; programa em 0 para poder cujo desenho não é o do elemento do dano; em jogo, foto de cada elemento no sopro e no golpe; saída 0 |
+| P210 | Um modelo só para o mesmo personagem: o Sarevok tem um corpo como chefe e outro, humano comum, depois; passa a ter um único modelo personalizado, baseado no original e melhorado no remaster, com as características originais. Vale para todo personagem com o mesmo caso | Programa lista 100% dos personagens com nome que aparecem com mais de um corpo nos jogos da saga, com a decisão de cada um (unificado, ou o motivo de história para mudar); em jogo, foto do Sarevok chefe e do recrutável com o mesmo corpo, em todos os movimentos; 0 na lista sem decisão |
+| P211 | Os itens do Sarevok (e de todo personagem marcante) como itens de fato: regras do jogo original, história, modelo e ícone próprios | Programa lista 100% dos equipamentos que personagens com nome usam e o jogador não recebe como item inteiro (sem nome, texto, ícone ou modelo); cada um com fonte no jogo original e decisão; os do Sarevok vistos em jogo no chão, na mochila e vestidos; 0 sem decisão |
 
 ## ➖ Encerrado (1)
 

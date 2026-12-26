@@ -71,3 +71,14 @@ def test_grupos_poem_todos_uma_vez_e_isolam_quem_protege():
     censo = {"P": [ef(op=102)], **{f"N{i}": [ef(op=54)] for i in range(13)}, "VAZIO": []}
     g = pr.grupos(censo)
     assert ["P"] in g and sorted(sum(g, [])) == sorted(["P", *(f"N{i}" for i in range(13))]) and max(map(len, g)) <= pr.NO_GRUPO
+
+
+def test_toda_partida_com_contrafeitico_marca_o_lance_e_grava_de_novo():
+    # 25/12: um comentario no meio da linha engoliu o segundo save e a fila inteira saiu "sem prova"
+    gente = [("uva0", ["SPWI408"]), ("uva1", ["SPWI310"])]
+    for contra, vezes in ((None, 1), ("nada", 2), ("niveis", 2), ("SPWI321", 2)):
+        texto = [c for _, c in pr.fases(gente, contra)]
+        assert sum("SaveGame(1)" in x for x in texto) == vezes, contra
+        assert sum("'lancado'" in x for x in texto) == vezes - 1, contra
+    espera = lambda q: sum(ms for ms, _ in pr.fases(gente, q))  # noqa: E731
+    assert espera("nada") == espera("SPWI321")

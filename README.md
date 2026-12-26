@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 106 de 206 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 106 de 211 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -268,7 +268,7 @@ Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 
 
 Ainda sem lugar nas seções acima.
 
-- P199 📋 Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos)
+- P199 🔨 Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos)
 - P200 💡 Discípulo de dragão pelas regras da última edição: ao completar a metamorfose ganha as vantagens de meio-dragão (voo, dano e sopro conforme a espécie do dragão, imunidades), para não ser sempre pior que o feiticeiro
 - P201 💡 Monge equilibrado seguindo os livros à risca
 - P202 💡 Ladrões equilibrados seguindo os livros à risca
@@ -276,7 +276,13 @@ Ainda sem lugar nas seções acima.
 - P204 💡 Mais tipos de feiticeiro, como o do caos (magia selvagem) que ele viu num mod: só entram os que existem em livro ou nos jogos originais
 - P205 📋 Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem
 - P206 📋 Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam
+- P207 💡 Modelos novos para as classes e subclasses novas (e as antigas) que têm característica distinta no corpo; o discípulo de dragão com armadura de escamas e asas é só o exemplo
+- P208 💡 Discípulo de dragão VOANDO na metamorfose completa: o boneco se vê no ar, batendo as asas; o mesmo para toda classe ou forma que voa no livro
+- P209 💡 O elemento da classe aparece nas animações: sopro, garras e golpes com o desenho do fogo, gelo, ácido, raio ou gás conforme a espécie do dragão; o mesmo para todas as classes que causam dano de elemento
+- P210 💡 Um modelo só para o mesmo personagem: o Sarevok tem um corpo como chefe e outro, humano comum, depois; passa a ter um único modelo personalizado, baseado no original e melhorado no remaster, com as características originais. Vale para todo personagem com o mesmo caso
+- P211 💡 Os itens do Sarevok (e de todo personagem marcante) como itens de fato: regras do jogo original, história, modelo e ícone próprios
 - Componente 1270: Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa
+- Componente 1280: Classes reforçadas só com o que os livros dão: monge, ladrão de classe única e discípulo do dragão
 
 # Por dentro do projeto
 
@@ -290,10 +296,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 206 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 81 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 211 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 82 componentes, um a um |
 
-Em números: 322 programas em Python e 813 testes automáticos.
+Em números: 323 programas em Python e 816 testes automáticos.
 
 ## Como o trabalho é conferido
 

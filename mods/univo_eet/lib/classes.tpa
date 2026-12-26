@@ -3,40 +3,6 @@
 // A mxspldd.2da tem 2 a menos que a do feiticeiro, mas o motor soma 1 a quem tem kit (GetMaxMemorizedSpellsMage): na ficha falta 1, como diz a descricao. Nao mexer.
 INCLUDE ~univo_eet/lib/feitico.tpa~
 
-// efeito que so vale para quem e SO daquela classe (o guerreiro/ladrao tambem le a tabela do ladrao, e nao precisa de ajuda)
-DEFINE_ACTION_FUNCTION uv_so_classe
-  INT_VAR classe = 0 op = 0 p1 = 0 p2 = 0 n = 0
-  STR_VAR spl = ~~ eff = ~~
-BEGIN
-  CREATE EFF VERSION ~V2.0~ ~%eff%~
-    WRITE_LONG 0x10 op
-    WRITE_LONG 0x14 1
-    WRITE_LONG 0x1c p1
-    WRITE_LONG 0x20 p2
-    WRITE_LONG 0x24 9
-    WRITE_SHORT 0x2c 100
-  COPY_EXISTING ~%spl%.spl~ ~override~
-    LPF uv_efeito INT_VAR n op = 177 p1 = classe p2 = 5 STR_VAR recurso = EVAL ~%eff%~ END
-END
-
-// poe AP_<spl> nos niveis dados (lista separada por espaco) numa linha nova da tabela de habilidades
-DEFINE_ACTION_FUNCTION uv_na_tabela
-  STR_VAR tabela = ~~ spl = ~~ niveis = ~~
-BEGIN
-  COPY_EXISTING ~%tabela%.2da~ ~override~
-    COUNT_2DA_COLS colunas
-    COUNT_2DA_ROWS colunas linhas
-    TEXT_SPRINT linha ~%spl%~
-    FOR (nivel = 1; nivel < colunas; ++nivel) BEGIN
-      PATCH_IF (~ %niveis% ~ STRING_CONTAINS_REGEXP ~ %nivel% ~) = 0 BEGIN
-        TEXT_SPRINT linha ~%linha% AP_%spl%~
-      END ELSE BEGIN
-        TEXT_SPRINT linha ~%linha% ****~
-      END
-    END
-    INSERT_2DA_ROW linhas colunas ~%linha%~
-END
-
 // monge
 LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = ~uvmoin~ END
 COPY_EXISTING ~uvmoin.spl~ ~override~

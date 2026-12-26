@@ -93,7 +93,8 @@ def fases(lote, nomes):
 
 
 def passos(lote):
-    t = "".join(f"log:UVREF.vai.{i}[^0-9] " * 2 for i, _ in sorted(lote, key=lambda y: ORDEM.index(y[1][0])))
+    # a linha acaba no numero: com [^0-9] depois dele a marca nunca vinha e o jogo era morto aos 80 s, como se tivesse caido (25/12)
+    t = "".join(f"log:UVREF.vai.{i}$ " * 2 for i, _ in sorted(lote, key=lambda y: ORDEM.index(y[1][0])))
     return t + "log:UVREF.acabou log:UVREF.gravou saves:s,1 log:UVREF.voltou log:UVREF.fim"
 
 

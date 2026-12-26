@@ -26,7 +26,7 @@ from lojas_itens import Leitor  # noqa: E402
 
 MORTO, PEDRA = 0xF40, 0x80  # estados de morte; petrificada (Branwen) se cura no jogo e sobe
 SUBRACA = dict.fromkeys(("SR_VCBA", "SR_HAER"), "regra do mod Subrace, que da bonus em troca; sai com o P84")  # efeito 104
-LADRAO_PURO = ("UVLAGO", "UVLAAT")  # reforco do componente 670: a multiclasse e a dupla nao recebem, de proposito (docs/CLASSES.md)
+LADRAO_PURO = ("UVLAGO", "UVLAAT", "UVLBAC", "UVLBAT")  # reforco dos componentes 670 e 1280: a multiclasse e a dupla nao recebem, de proposito (docs/CLASSES.md)
 HAER, LONGA = "BDHAERPR", 90  # o roteiro do Haer'Dalis, igual no BG2 comprado, da a ele a 2a estrela em espada longa ao passar de 1.200.000 de XP
 BG2 = 89000  # XP com que se chega ao BG2
 PARADAS = (0, 10, 20, 40)  # 0 = o proximo nivel de cada um

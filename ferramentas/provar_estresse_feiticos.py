@@ -34,7 +34,8 @@ GUARDA = "uv180-antes"  # dentro da copia: os feiticos como eram
 QUADRO = 15             # quadros por segundo do relogio do jogo
 # a equipe nao pode morrer de vez, porque sem o protagonista o jogo nao grava: imune a morte direta, pedra, prisao, desintegrar, labirinto e palavra de matar. Os 190 da multidao nao tem nada disso.
 IMUNE = (13, 55, 134, 209, 211, 213, 238)
-FORA = {"SPCL342": "familiar: provar_familiar.py", "SPWI123": "familiar: provar_familiar.py", "SPWI722": "abre conversa com quem lanca: so a equipe", "IDWI517": "abre conversa com quem lanca: so a equipe"}
+FORA = {"SPCL342": "familiar: provar_familiar.py", "SPWI123": "familiar: provar_familiar.py", "SPWI722": "abre conversa com quem lanca: so a equipe", "IDWI517": "abre conversa com quem lanca: so a equipe",
+        "SPWI424": "abre o mapa (efeito 239) e para o mundo", "SPPR415": "abre o mapa (efeito 239) e para o mundo"}  # as duas ultimas: aviso do nucleo, censo do P179
 SNAPS = ("comeco", "lutou", "venceu", "recarregou")
 ESTADO = 0x20           # estados gravados na ficha (morto, pedra, congelado...)
 

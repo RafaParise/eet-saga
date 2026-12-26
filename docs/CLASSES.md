@@ -110,3 +110,14 @@ Dano médio por rodada (antes > com o componente 670):
 - Conferir: `python3 ferramentas/conferir_racas.py JOGO` (só lê; saída 0 = nada proibido). Em jogo: `python3 ferramentas/provar_racas.py COPIA DESTINO`.
 - Fora do pedido e mantido: atributo mínimo por classe, tendência exigida (paladino leal e bom) e itens de raça.
 - PROVADO EM JOGO numa cópia (23/12 ~17h40, saída 0, com foto): elfo bardo, halfling feiticeira, gnomo transmutador, anão paladino e meio-orc monge criados na tela até a etapa da aparência. FALTA: a versão final.
+
+## P199: só o que os livros dão (25/12/2026), componente 1280 do `univo_eet`, por cima do 670
+Fonte única das vantagens a mais: `docs/classes-fontes.json`. Conferir: `python3 ferramentas/fontes_classes.py JOGO` (saída 0 = nenhuma sem fonte).
+| Classe | Sai (sem livro) | Entra (SRD 3.5) |
+|---|---|---|
+| Monge e kits | +2/+2 do 1 ao 11; +3 de vida em 1, 3, 5 e 7 | rajada de golpes no punho: +1 ataque nos níveis 1 e 2, +1/2 nos 3 a 5, com -2 para acertar (-1 no 5). Do 6 em diante os ataques da classe já cobrem |
+| Ladrão de classe única e kits | todo o dano; o acerto do 24; meio ataque nos 10 e 20 | +1 para acertar em 4, 8, 12, 16 e 20 (o livro dá até +15 no 20, o jogo 9: não passa); meio ataque nos 8 e 15. O Espadachim só ganha os ataques |
+| Discípulo de dragão | encanto no 13; paralisia no 7 | sono e paralisia no 16, a apoteose, junto dos 100% de fogo |
+- Quem já jogava com o reforço antigo: `UVLIMPA` em todo nível tira da ficha o que ficou gravado, ao subir o próximo nível.
+- Os kits do Icewind Dale 2 não usam tabela `clab*`: a lista sai da `kitlist.2da` (a primeira versão do 1280 pulou `oholdord` e `ohbrkone`).
+- O ataque furtivo e o resto dos livros (sopro por espécie, garras, asas) são da versão 2: P200 a P203.

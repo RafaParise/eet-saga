@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P199: reforço de classe só com o que os livros dão (componente 1280) e conferidor de fontes; pedidos P207 a P211
+- P168: o desfile esperava uma marca que nunca casava e matava o jogo aos 80 s como se tivesse caído
 - P135: as falas inteiras guardadas palavra por palavra, copiadas em dois discos e cobradas pela conferência
 - Pedidos: todas as classes dos livros, origens de feiticeiro, feitiços do mago selvagem e nenhuma classe original removida
 - P195: todo item do jogo com decisão por programa, e o componente 1270 que conserta os mal feitos; aparência: corpo que a própria montagem instala, cor que não some na morte e o monge clássico do BG1; janela de retrato
@@ -68,7 +70,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P155 e P93 na copia: Porta Dimensional contra grade e porta maciça, 1298 áreas auditadas; clérigo ganha as três do uvmmon7; P159 rodando
 - P155 e P156 provados na copia: vaca acerta so o alvo, provas em jogo, docs/FEITICOS-OCULTOS.md
 - P155 e P156 na copia: componente 977 (feiticos ocultos viram escolha, com pergaminho nos 6 jogos); instalar_na_prova.sh refaz os componentes seguintes na ordem
-- Proximo e o P155
+- Próximo e o P155
 - P154 na copia: componente 985 (textos dos feiticos e das sub-racas dizem o que o arquivo faz) e auditar_subracas.py
 - P158 na copia: círculo da area visto e medido em jogo, igual ao raio do projétil
 - P157 e P159 vistos em jogo na copia; conferir da interface acusa a ficha das racas apagada; foto_jogo aponta o mouse e guarda o Baldur.lua
@@ -99,7 +101,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Racas novas com corpo de armadura completa; flecha na corda; tinta e ícones do original; lobos do BG1; guia de missões le a ação certa; portões novos da final
 - Ressuscitar não troca mais o corpo escolhido (componente 3 do univo_aparencia); mira das provas pelo ui.menu; armas de monstro do IWD seguras; P99 na copia
 - Itens do IWD com os números do original (181), 14 textos, som que faltava; criacao das racas 13 de 13; roteiro e troca da final
-- P148: auditoria unica por pedido; P95: kits da saga em 0; provas de corpos e racas reprovam com erro de Lua; equipe de racas novas para a passagem
+- P148: auditoria única por pedido; P95: kits da saga em 0; provas de corpos e racas reprovam com erro de Lua; equipe de racas novas para a passagem
 - Criacao das racas novas em qualquer classe e sexo com conferência do save; P93: tabela das 309 magias do IWD2; sim dele para a final registrado
 - Bloco 13: racas novas provadas na criacao e em jogo; rodada.json nas provas
 - Nove racas do Complete Book of Humanoids na criacao de personagem (componente 2 do univo_aparencia), números do livro, testes e provas
@@ -175,7 +177,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P63: conteúdo cortado com fonte, livro dos nomes proibidos (930); P57: prova do Trono para os 42 recrutáveis
 - P64: companheiros e personagens importantes conferidos com a wiki, com link e motivo
 - P46: fichas sem campo quebrado (componente 920) e biografias dos companheiros revisadas, com teste
-- P55: auditoria unica com relatorio; P31, P21 e P48 fechados
+- P55: auditoria única com relatorio; P31, P21 e P48 fechados
 - P47: editor de personagem que não quebra a ficha, com prova; P17
 - Lote 2 na versão final; conferencias ajustadas; P53, P18 e P22 provados
 - Prova de quem se despede e espera (P35)
@@ -342,11 +344,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Testar_jogo: fallback quando versão não lida mas jogo chegou ao menu (motor Linux não imprime versão)
 - Corrijo testar_jogo.py: adiciono modo --headless para ambientes sem display
 - ORDENS: revisão do coordenador de 21/12 11h55 (testar_jogo saiu 2
-- Eet: relato da instalação dos mods pt_BR concluida (classic-movies, subrace, cdtweaks) e proximo passo atualizado
+- Eet: relato da instalação dos mods pt_BR concluida (classic-movies, subrace, cdtweaks) e próximo passo atualizado
 - Eet: ptbr_tudo encadeia refazer pt_BR, acrescentar e instalar mods (simulação por default) com testes (92 verdes)
 - EET: commit pre-reinstalação pt_BR
 - Eet: traduzir_mods acha o mod em inglês na foto mais nova quando a pasta ativa ainda não tem (refazer pt_BR); erro claro com --pasta; 2 testes (87)
 - Eet: adicionar seção Feito pelo Univo e finalizar rodada 15
-- Eet: acrescentar medição de mods (cdtweaks, classic-movies, subrace) e atualizar proximo passo
+- Eet: acrescentar medição de mods (cdtweaks, classic-movies, subrace) e atualizar próximo passo
 - Eet: restaurar seção 02:05 e acrescentar novas versões depois dela
 - EET: primeiro commit local (memória, ferramentas, tradução recuperada, docs); jogos fora

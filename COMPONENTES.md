@@ -97,3 +97,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1240 | Black Pits 1 e 2: o monte de equipamento do começo, com arma para toda perícia |
 | 1260 | Nada mais fica preso, invisível ou inexistente na mochila |
 | 1270 | Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa |
+| 1280 | Classes reforçadas só com o que os livros dão: monge, ladrão de classe única e discípulo do dragão |

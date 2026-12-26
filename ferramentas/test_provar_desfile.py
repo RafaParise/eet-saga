@@ -23,3 +23,11 @@ def test_culpa_e_da_ultima_anunciada():
     assert d.julgar(["vai 0", "vai 1", "vai 2", "acabou", "gravou", "voltou 0 1", "fim"], lote) == ({0, 1, 2}, None, "")
     assert d.julgar(["vai 0", "acabou", "gravou", "voltou 1 1", "fim"], lote)[2] == "gravar e recarregar nao fechou"  # a recarga nao aconteceu: a variavel de sujeira ficou
     assert d.julgar([], lote)[2] == "a partida nem comecou"
+
+
+def test_a_marca_que_a_prova_espera_casa_com_a_linha_que_o_jogo_escreve():
+    import re
+    lote = [(8, ("sto", "loja", "")), (80, ("sto", "loja", ""))]
+    esperas = [x[4:] for x in d.passos(lote).split() if x.startswith("log:UVREF.vai")]
+    linha = "INFO: LUA: UVREF vai 8"  # o numero e a ultima coisa da linha
+    assert re.search(esperas[0], linha) and not re.search(esperas[0], linha + "0")

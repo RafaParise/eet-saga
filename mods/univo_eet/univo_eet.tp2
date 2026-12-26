@@ -809,6 +809,14 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/itens_mal_feitos.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P199: o reforco do 670 so com o que os livros dao. Confere: ferramentas/fontes_classes.py JOGO sai 0
+BEGIN @961 DESIGNATED 1280 LABEL ~univo_eet-classes-pelos-livros~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~670~ @3
+
+INCLUDE ~univo_eet/lib/classes_livro.tpa~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P122: os 12 itens gigantes de docs/ITENS-GIGANTES.md com boneco maior na mao, no mapa e no inventario; penalidades intactas. Depois do 1130 (muda o elmo) e antes do 1160.
 // univo_eet/gigantes/ e lib/gigantes.tph sao gerados NA HORA por ferramentas/bonecos_gigantes.py; o mesmo programa, com conferir, tem de sair 0.
 BEGIN @952 DESIGNATED 1200 LABEL ~univo_eet-itens-gigantes~

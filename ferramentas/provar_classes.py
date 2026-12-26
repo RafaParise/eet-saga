@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""provar_classes.py - P66, numa COPIA com o componente 670 do univo_eet: o reforco das classes fracas vale em jogo, so para quem deve e sem dobrar?
+"""provar_classes.py - P66 e P199, numa COPIA com os componentes 670 e 1280 do univo_eet: o reforco das classes, so o dos livros, vale em jogo, so para quem deve e sem dobrar?
 
 Treze fichas nuas (cada classe e kit que o 670 toca) (sem itens nem efeitos) comecam no nivel 1 (o monge no 0, para a tabela do nivel 1 tambem passar por ele), ganham XP e sobem pela tela do jogo
 em tres paradas, a ultima no maximo da tabela. Em cada uma a propria ficha do jogo diz THAC0, dano, ataques e vida; no fim salva, recarrega e mede de novo.
 Sem teclado: motor uvTick() do provar_reforma.py. Cinco partidas, duas ao mesmo tempo.
-Uso: python3 ferramentas/provar_classes.py COPIA_DO_JOGO DESTINO --base SAVE_DO_EET --equipe SAVE [--so-comparar] [--sem-depuracao]   (~5 min) [--partidas 2,3,4: so estas]
+Uso: python3 ferramentas/provar_classes.py COPIA_DO_JOGO DESTINO --base SAVE_DO_EET --equipe SAVE [--so-comparar] [--sem-depuracao]   (~5 min) [--partidas 2,3,4: so estas] [--juntas 1]
 Saida 0 = tudo como na tabela; 1 = diferenca; 2 = a partida nao acabou.
 """
 import argparse
@@ -25,28 +25,28 @@ import provar_volta as v  # noqa: E402
 
 LADRAO, GUERREIRO_LADRAO, FEITICEIRO, MONGE = 4, 9, 19, 20
 ESPADACHIM, DISCIPULO = 0x400C0000, 0x40230000
-# (nome, classe, kit, niveis de saida, XP total por parada, e o esperado por parada: niveis, bonus de acerto e dano dos poderes, ataques, efeitos do 670)
-# o Espadachim tem o bonus original dele, 1 a cada 5 niveis; o monge perde o reforco no 12
+# (nome, classe, kit, niveis de saida, XP total por parada, e o esperado por parada: niveis, bonus de acerto e de dano dos poderes, ataques, efeitos do univo_eet)
+# o Espadachim tem o bonus original dele, 1 a cada 5 niveis; a rajada do monge esta no punho (1a5): ataques 2, 2 e 2 nos niveis 1, 3 e 6, com -2 no acerto ate o 4 e -1 no 5
 CASOS = (("ladrao", LADRAO, 0, (1, 1), (5001, 2200001, 8800001),
-          (((4,), 1, "1", {"UVLAGO": 2}), ((20,), 5, "2", {"UVLAGO": 10, "UVLAAT": 2}), ((50,), 6, "2", {"UVLAGO": 12, "UVLAAT": 2}))),
+          (((4,), 1, 0, "1", {"UVLBAC": 1}), ((20,), 5, 0, "2", {"UVLBAC": 5, "UVLBAT": 2}), ((50,), 5, 0, "2", {"UVLBAC": 5, "UVLBAT": 2}))),
          ("espadachim", LADRAO, ESPADACHIM, (1, 1), (160001, 2200001, 8800001),
-          (((10,), 2, "3/2", {"UVLAAT": 1}), ((20,), 4, "2", {"UVLAAT": 2}), ((50,), 10, "2", {"UVLAAT": 2}))),
+          (((10,), 2, 2, "3/2", {"UVLBAT": 1}), ((20,), 4, 4, "2", {"UVLBAT": 2}), ((50,), 10, 10, "2", {"UVLBAT": 2}))),
          ("guerreiro/ladrao", GUERREIRO_LADRAO, 0, (1, 1), (16002, 6000002, 21000002),
-          (((4, 4), 0, "1", {}), ((20, 23), 0, "2", {}), ((50, 50), 0, "2", {}))),
-         ("monge", MONGE, 0, (0, 1), (1, 675001, 900001),
-          (((1,), 2, "1", {"UVMOIN": 2}), ((11,), 2, "5/2", {"UVMOIN": 2}), ((12,), 0, "3", {}))),
+          (((4, 4), 0, 0, "1", {}), ((20, 23), 0, 0, "2", {}), ((50, 50), 0, 0, "2", {}))),
+         ("monge", MONGE, 0, (0, 1), (1, 4001, 20001),
+          (((1,), -2, 0, "2", {}), ((3,), -2, 0, "2", {}), ((5,), -1, 0, "2", {}))),
          ("discipulo", FEITICEIRO, DISCIPULO, (1, 1), (60001, 3750001, 15000001),
-          (((7,), 0, "1", {"UVDDPA": 3}), ((20,), 0, "1", {"UVDDPA": 3, "UVDDEN": 2}), ((50,), 0, "1", {"UVDDPA": 3, "UVDDEN": 2}))),
-         *((nome, MONGE, kit, (0, 1), (1, 2700001, 9450001), (((1,), 2, "1", {"UVMOIN": 2}), ((20,), 0, "4", {}), ((50,), 0, "4", {})))
+          (((7,), 0, 0, "1", {}), ((20,), 0, 0, "1", {"UVDDAP": 4}), ((50,), 0, 0, "1", {"UVDDAP": 4}))),
+         *((nome, MONGE, kit, (0, 1), (1, 2700001, 9450001), (((1,), -2, 0, "2", {}), ((20,), 0, 0, "4", {}), ((50,), 0, 0, "4", {})))
            for nome, kit in (("monge ate o 50", 0), ("lua sombria", 0x40240000), ("alma do sol", 0x40250000), ("velha ordem", 0x40320000), ("partidos", 0x40330000))),
          *((nome, LADRAO, kit, (0, 1), (160001, 2200001, 8800001),
-            (((10,), 2 + dele, "3/2", {"UVLAGO": 4, "UVLAAT": 1}), ((20,), 5 + dele, "2", {"UVLAGO": 10, "UVLAAT": 2}), ((50,), 6 + dele, "2", {"UVLAGO": 12, "UVLAAT": 2})))
+            (((10,), 2 + dele, dele, "3/2", {"UVLBAC": 2, "UVLBAT": 1}), ((20,), 5 + dele, dele, "2", {"UVLBAC": 5, "UVLBAT": 2}), ((50,), 5 + dele, dele, "2", {"UVLBAC": 5, "UVLBAT": 2})))
            for nome, kit, dele in (("assassino", 0x400A0000, 1), ("cacador de recompensas", 0x400B0000, 0), ("dancarino das sombras", 0x40210000, 0))))
 
 
 def vida_monge(nivel):
-    """8 da ficha, dado cheio (8) ate o 9, 2 por nivel depois, e 3 do reforco em 1, 3, 5 e 7"""
-    return 8 + 8 * min(nivel, 9) + 2 * max(0, nivel - 9) + 3 * sum(nivel >= n for n in (1, 3, 5, 7))
+    """8 da ficha, dado cheio (8) ate o 9, 2 por nivel depois"""
+    return 8 + 8 * min(nivel, 9) + 2 * max(0, nivel - 9)
 
 
 PARTIDAS = ((0, 1, 2), (3, 4), (5, 6, 7), (8, 9), (10, 11, 12))
@@ -154,9 +154,9 @@ def bonus(det):
 
 def conferir(i, p, med, ficha):
     """[o que saiu diferente do esperado]; p = parada (a recarga espera o mesmo da ultima)"""
-    niveis, mais, ataques, efeitos = CASOS[i][5][min(p, 2)]
+    niveis, acerto, dano, ataques, efeitos = CASOS[i][5][min(p, 2)]
     tem = {"niveis": tuple(ficha[0x234:0x234 + len(niveis)]), "bonus": bonus(med["det"]), "ataques": med["ataques"], "efeitos": dict(reforcos(ficha))}
-    deve = {"niveis": niveis, "bonus": (mais, mais), "ataques": ataques, "efeitos": efeitos}
+    deve = {"niveis": niveis, "bonus": (acerto, dano), "ataques": ataques, "efeitos": efeitos}
     if CASOS[i][1] == MONGE:
         tem["vida"], deve["vida"] = struct.unpack_from("<H", ficha, 0x26)[0], vida_monge(niveis[0])
     if CASOS[i][1] == FEITICEIRO:
@@ -181,6 +181,7 @@ def main(argv=None):
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--sem-depuracao", action="store_true")
+    ap.add_argument("--juntas", type=int, default=2, help="partidas ao mesmo tempo; 1 com outras sessoes provando")
     ap.add_argument("--partidas", type=lambda x: [int(n) for n in x.split(",")], default=list(range(len(PARTIDAS))))
     a = ap.parse_args(argv)
     if not a.so_comparar:
@@ -203,7 +204,7 @@ def main(argv=None):
             # as duas partidas leem o mesmo arquivo: a chave do perfil diz qual lista e a dela (sem depuracao nao ha console)
             alvo.write_text("".join(lua(q) + f"uvP{n} = uvP\n" for n, q in enumerate(PARTIDAS)) + "uvP = _G['uvP' .. Infinity_GetINIValue('Program Options', 'UVPARTE', 0)]\n", encoding="utf-8")
             menu.write_bytes(r.gancho(original.decode("utf-8"), GANCHOS).encode("utf-8"))
-            with concurrent.futures.ThreadPoolExecutor(2) as x:
+            with concurrent.futures.ThreadPoolExecutor(a.juntas) as x:
                 list(x.map(joga, a.partidas))
         finally:
             menu.write_bytes(original)

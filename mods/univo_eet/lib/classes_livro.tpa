@@ -1,0 +1,106 @@
+// P199: do reforco do 670 so fica o que tem livro (docs/CLASSES-FONTES.md; conferir: ferramentas/fontes_classes.py JOGO sai 0).
+// Sai: +2/+2 e +3 de vida do monge, dano do ladrao, acerto dele no 24, encanto do discipulo de dragao: nenhum livro da.
+// Entra o que o livro da no lugar: rajada de golpes (SRD 3.5, monge), ataque base do ladrao (SRD 3.5), sono e paralisia na apoteose do dragao (SRD 3.5).
+INCLUDE ~univo_eet/lib/feitico.tpa~
+
+// 321 tira de quem ja jogava com o reforco antigo os efeitos que ficaram gravados na ficha: a tabela nova chama isto em todo nivel
+LAF uv_spl INT_VAR efeitos = 6 STR_VAR nome = ~uvlimpa~ END
+COPY_EXISTING ~uvlimpa.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 321 STR_VAR recurso = ~uvmoin~ END
+  LPF uv_efeito INT_VAR n = 1 op = 321 STR_VAR recurso = ~uvmovi~ END
+  LPF uv_efeito INT_VAR n = 2 op = 321 STR_VAR recurso = ~uvlago~ END
+  LPF uv_efeito INT_VAR n = 3 op = 321 STR_VAR recurso = ~uvlaat~ END
+  LPF uv_efeito INT_VAR n = 4 op = 321 STR_VAR recurso = ~uvddpa~ END
+  LPF uv_efeito INT_VAR n = 5 op = 321 STR_VAR recurso = ~uvdden~ END
+
+// ladrao de classe unica: +1 para acertar (278); meio ataque (6 no opcode 1)
+LAF uv_spl INT_VAR efeitos = 1 STR_VAR nome = ~uvlbac~ END
+LAF uv_so_classe INT_VAR classe = 4 op = 278 p1 = 1 n = 0 STR_VAR spl = ~uvlbac~ eff = ~uvlbaca~ END
+LAF uv_spl INT_VAR efeitos = 1 STR_VAR nome = ~uvlbat~ END
+LAF uv_so_classe INT_VAR classe = 4 op = 1 p1 = 6 n = 0 STR_VAR spl = ~uvlbat~ eff = ~uvlbata~ END
+
+// discipulo de dragao, apoteose: 109 e 175 paralisia, 185 segurar, 39 sono
+LAF uv_spl INT_VAR efeitos = 4 STR_VAR nome = ~uvddap~ END
+COPY_EXISTING ~uvddap.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 101 p2 = 109 END
+  LPF uv_efeito INT_VAR n = 1 op = 101 p2 = 175 END
+  LPF uv_efeito INT_VAR n = 2 op = 101 p2 = 185 END
+  LPF uv_efeito INT_VAR n = 3 op = 101 p2 = 39 END
+
+// rajada do monge no proprio punho: com arma na mao ela nao vale, como no livro. O punho ja troca nos niveis 3 e 6; o do 5 e novo (a pena cai de -2 para -1)
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~uvmfis5.itm~ BEGIN
+  COPY_EXISTING ~mfist2.itm~ ~override/uvmfis5.itm~
+  COPY_EXISTING ~mfist1.itm~ ~override~ LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 1 target = 1 timing = 2 parameter1 = 1 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 278 target = 1 timing = 2 parameter1 = 0 - 2 END
+  COPY_EXISTING ~mfist2.itm~ ~override~ LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 1 target = 1 timing = 2 parameter1 = 6 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 278 target = 1 timing = 2 parameter1 = 0 - 2 END
+  COPY_EXISTING ~uvmfis5.itm~ ~override~ LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 1 target = 1 timing = 2 parameter1 = 6 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 278 target = 1 timing = 2 parameter1 = 0 - 1 END
+END
+COPY_EXISTING ~monkfist.2da~ ~override~
+  REPLACE_TEXTUALLY ~^\(5[ %TAB%]+\)MFIST2~ ~\1UVMFIS5~
+
+// as linhas velhas saem de toda tabela de classe e kit, com o nome que a kitlist der (os kits do IWD2 nao comecam com clab); quem tinha uma ganha a nova
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tabelas BEGIN ~clabmo01~ => 1 ~clabth01~ => 1 ~clabso01~ => 1 END
+COPY_EXISTING - ~kitlist.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 1; l < linhas; ++l) BEGIN
+    READ_2DA_ENTRY l 5 colunas tabela
+    READ_2DA_ENTRY l 8 colunas classe
+    TO_LOWER tabela
+    PATCH_IF classe = 4 OR classe = 19 OR classe = 20 BEGIN DEFINE_ASSOCIATIVE_ARRAY uv_tabelas BEGIN ~%tabela%~ => 1 END END
+  END
+ACTION_PHP_EACH uv_tabelas AS tab => x BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%tab%.2da~ BEGIN
+    COPY_EXISTING ~%tab%.2da~ ~override~
+      SET era = 0
+      PATCH_IF INDEX_BUFFER (~^UVMOIN~) >= 0 BEGIN SET era = 1 END
+      PATCH_IF INDEX_BUFFER (~^UVLAAT~) >= 0 BEGIN SET era = 2 END
+      PATCH_IF INDEX_BUFFER (~^UVLAGO~) >= 0 BEGIN SET era = 3 END
+      PATCH_IF INDEX_BUFFER (~^UVDDPA~) >= 0 BEGIN SET era = 4 END
+      PATCH_IF era > 0 BEGIN
+        DEFINE_ASSOCIATIVE_ARRAY uv_era BEGIN ~%tab%~ => ~%era%~ END
+        REPLACE_TEXTUALLY ~^UV\(MOIN\|MOFI\|MOVI\|LAGO\|LAAT\|DDPA\|DDEN\)[^%WNL%]*[%WNL%]+~ ~~
+      END
+    BUT_ONLY
+  END
+END
+OUTER_SPRINT uv_todos ~~
+OUTER_FOR (i = 1; i <= 50; ++i) BEGIN OUTER_SPRINT uv_todos ~%uv_todos% %i%~ END
+ACTION_PHP_EACH uv_era AS tab => era BEGIN
+  LAF uv_na_tabela STR_VAR tabela = EVAL ~%tab%~ spl = ~UVLIMPA~ niveis = EVAL ~%uv_todos%~ END
+  ACTION_IF era = 3 BEGIN LAF uv_na_tabela STR_VAR tabela = EVAL ~%tab%~ spl = ~UVLBAC~ niveis = ~4 8 12 16 20~ END END
+  ACTION_IF era = 2 OR era = 3 BEGIN LAF uv_na_tabela STR_VAR tabela = EVAL ~%tab%~ spl = ~UVLBAT~ niveis = ~8 15~ END END
+  ACTION_IF era = 4 BEGIN LAF uv_na_tabela STR_VAR tabela = EVAL ~%tab%~ spl = ~UVDDAP~ niveis = ~16~ END END
+END
+
+// a descricao: o trecho antigo do 670 sai, o novo entra com a fonte
+COPY_EXISTING - ~clastext.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  FOR (l = 0; l < linhas; ++l) BEGIN
+    READ_2DA_ENTRY l 0 colunas nome
+    READ_2DA_ENTRY l 1 colunas classe
+    READ_2DA_ENTRY l 4 colunas descricao
+    SET fala = 0
+    PATCH_IF classe = 20 BEGIN SET fala = 957 END
+    PATCH_IF classe = 4 BEGIN SET fala = 958 END
+    PATCH_IF classe = 4 AND ~%nome%~ STRING_EQUAL_CASE ~SWASHBUCKLER~ BEGIN SET fala = 959 END
+    PATCH_IF ~%nome%~ STRING_EQUAL_CASE ~DRAGON_DISCIPLE~ BEGIN SET fala = 960 END
+    PATCH_IF fala > 0 AND descricao > 0 BEGIN DEFINE_ASSOCIATIVE_ARRAY uv_fala_livro BEGIN ~%descricao%~ => ~%fala%~ END END
+  END
+ACTION_PHP_EACH uv_fala_livro AS ref => fala BEGIN
+  ACTION_GET_STRREF ref antes
+  OUTER_SPRINT mais (AT ~%fala%~)
+  OUTER_PATCH_SAVE antes ~%antes%~ BEGIN
+    SET corte = INDEX_BUFFER (~Reforço da saga (Univo)~)
+    PATCH_IF corte > 0 BEGIN
+      FOR (volta = corte; volta > 0 AND (BYTE_AT (volta - 1) = 10 OR BYTE_AT (volta - 1) = 13 OR BYTE_AT (volta - 1) = 32); --volta) BEGIN END
+      DELETE_BYTES volta (BUFFER_LENGTH - volta)
+    END
+  END
+  STRING_SET_EVALUATE ref ~%antes%
+
+%mais%~
+END

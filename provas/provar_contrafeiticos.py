@@ -186,7 +186,9 @@ def fases(gente, contra):
     if contra:
         de = {g: (quem[i // VEZES], "SPWI302") if contra == "niveis" else (QUEM, contra) for i, (g, _) in enumerate(gente)}
         lanca = junto([E(f'ActionOverride("{de[g][0]}",ApplySpellRES("{de[g][1]}","{g}"))') for g, _ in gente], 12, 200)
-        out += [(ms, "uvLog('nada')") for ms, _ in lanca] if contra == "nada" else lanca  # o controle espera o mesmo tempo: sem isto o efeito curto so vencia na prova + [(3000, "uvLog('lancado')"), (3000, E("SaveGame(1)"))]
+        # o controle espera o mesmo tempo: sem isto o efeito curto so vencia na prova
+        out += [(ms, "uvLog('nada')") for ms, _ in lanca] if contra == "nada" else lanca
+        out += [(3000, "uvLog('lancado')"), (3000, E("SaveGame(1)"))]
     return out + [(800, "uvLog('salvo.')"), (400, "uvLog('fim')")]
 
 
