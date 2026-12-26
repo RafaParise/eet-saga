@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P35: toda saída tem volta: Sequestro do Boo (1440) e 49 despedidas achadas pelo conteúdo (1450); prova em jogo em andamento
 - Pedidos: Planescape só depois do EET pronto (P225); EET de celular fora, a pedido do Rafael (P42)
 - P205: marca dos poderes não depende da linha da SPLPROT
 - P35 reaberto: o Sequestro do Boo perde o Minsc

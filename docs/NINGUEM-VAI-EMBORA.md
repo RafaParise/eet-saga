@@ -36,3 +36,10 @@ Não é laço: a Nalia (192) só diz aquilo na sala do trono da fortaleza.
 ## Decidido pelo Rafael (22/12): as hostis (325 saídas) ficam como no original
 Quase todas são resposta a uma escolha má do jogador (massacrar inocentes, envenenar o bosque, roubar os ovos da dragoa). A pessoa diz "vou te impedir" e
 ataca. Não mexer.
+
+## 26/12/2026: o que faltava (componentes 1440 e 1450)
+- O 620 ia pelo NÚMERO da fala e 15 números não pegavam nada, nem na candidata nem na final, sem aviso. O 1450 acha cada saída pela ação e pelo texto; não achou uma, a instalação para.
+- 1440: Sequestro do Boo. 17 despedidas do Minsc e da Aerie; ele espera na Coroa de Cobre com o Boo, ela no circo.
+- 1450: 49 falas (BG1, BG2 e Throne of Bhaal), lista em `mods/univo_eet/saidas.json`. No Trono de Bhaal o lugar é o Plano de Bolso, com a ação da dispensa do próprio jogo.
+- Motivos daqui que estavam ERRADOS: Edwin "dez dias" (os roteiros começam com `False()`), Jaheira 527 (ninguém lê `JaheiraHunt`), Hexxat 361, Haer'Dalis da joia e a cena `Cut61a` (só cuida do Valygar). Todas entraram no 1450.
+- Conferem: `boo_volta.py JOGO`, `gerar_saidas.py conferir JOGO` (na bateria `leitura`) e, em jogo, `provar_boo.py`.

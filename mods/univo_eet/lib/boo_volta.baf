@@ -1,0 +1,54 @@
+// P35: o Boo de volta de verdade (boo_volta.tph). Fila vazia: nunca corta a fala ou a magia que devolve o Boo.
+IF
+  HasItem("wweboo",Myself)
+  OR(2)
+    Global("WWBooGone","GLOBAL",2)
+    Global("WWBooGone","GLOBAL",3)
+  OR(2)
+    HasItem("misc84",Myself)
+    HasItem("wwnboo",Myself)
+  ActionListEmpty()
+THEN
+  RESPONSE #100
+    DestroyItem("wweboo")
+END
+
+// aceito de volta no meio da busca: a proxima dispensa pergunta de novo (e a gravacao antiga recupera a missao)
+IF
+  InParty(Myself)
+  Global("WWMinscLeavesForevar","LOCALS",1)
+  ActionListEmpty()
+THEN
+  RESPONSE #100
+    SetGlobal("WWMinscLeavesForevar","LOCALS",0)
+END
+
+IF
+  InParty(Myself)
+  Global("WWBooGone","GLOBAL",4)
+  HasItem("wweboo",Myself)
+  ActionListEmpty()
+THEN
+  RESPONSE #100
+    SetGlobal("WWBooGone","GLOBAL",1)
+END
+
+// na Coroa de Cobre ele ja achou o Boo, como disse que faria; 9 = a festa da volta ja passou
+IF
+  !InParty(Myself)
+  AreaCheck("AR0406")
+  Global("KickedOut","LOCALS",1)
+  OR(2)
+    Global("WWBooGone","GLOBAL",4)
+    Global("WWBooGone","GLOBAL",5)
+THEN
+  RESPONSE #100
+    SetGlobal("WWBooVictory","LOCALS",9)
+    SetGlobal("WWMinscLeavesDying","LOCALS",2)
+    SetGlobal("WWFakeBoo","GLOBAL",2)
+    DestroyItem("wweboo")
+    DestroyItem("wwnboo")
+    ApplySpellRES("wwboo",Myself)
+    SetGlobal("WWBooGone","GLOBAL",2)
+    ChangeAIScript("wwbant",OVERRIDE)
+END

@@ -1,0 +1,799 @@
+[
+ {
+  "fala": "aeriej:191",
+  "texto": "Eu... Eu não vou ficar aqui para assistir isso. Adeus, <CHARNAME>. Você... Você obviamente não é a pessoa que eu achava que era...",
+  "marcas": [
+   "1a55a673"
+  ],
+  "por": "BG2: entregar o Valygar a Tolgerias. A cena Cut61a só cuida do Valygar; esta pessoa vai embora e nenhum roteiro a traz (o documento da EET dizia que era enredo).  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas (Coroa de Cobre)",
+  "conserta": [
+   {
+    "pessoa": "Aerie",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1480,1914,S)"
+   }
+  ]
+ },
+ {
+  "fala": "aeriej:290",
+  "texto": "<CHARNAME>! Você não é quem eu achava que era! Eu... Eu não posso ficar com alguém que deseja ver o massacre destes refugiados indefesos.",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Escolha cruel em Saradush. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Aerie",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1700.1175],S)"
+   }
+  ]
+ },
+ {
+  "fala": "anomenj:305",
+  "texto": "Não ficarei aqui para testemunhar isso. Que você pague pelo seu destino, homem cruel.",
+  "marcas": [
+   "1a55a673"
+  ],
+  "por": "BG2: entregar o Valygar a Tolgerias. A cena Cut61a só cuida do Valygar; esta pessoa vai embora e nenhum roteiro a traz (o documento da EET dizia que era enredo).  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas (Coroa de Cobre)",
+  "conserta": [
+   {
+    "pessoa": "Anomen",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1416,1914,S)"
+   }
+  ]
+ },
+ {
+  "fala": "anomenj:397",
+  "texto": "Eu me envergonho por ficar na sua presença, <CHARNAME>. Eu achava que você era uma pessoa virtuosa, mas vejo que fui um tolo cego. Precisamos nos separar aqui.",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Escolha cruel em Saradush. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Anomen",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1470.1400],S)"
+   }
+  ]
+ },
+ {
+  "fala": "baerie25:106",
+  "texto": "Talvez nós nos encontraremos novamente, <CHARNAME>. Eu... isto dói demais. Eu tenho que ir.",
+  "marcas": [
+   "6aa43659"
+  ],
+  "por": "Fim do romance. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Aerie",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1700.1175],S)"
+   }
+  ]
+ },
+ {
+  "fala": "baerie25:133",
+  "texto": "Você... você é um monstro! Um monstro cruel e sem coração! Não posso ficar aqui... não deixarei que meu filho seja envenenado pelo teu mal! Espero que você queime no Abismo, <CHARNAME>!",
+  "marcas": [
+   "6aa43659"
+  ],
+  "por": "Fim do romance. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Aerie",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1700.1175],S)"
+   }
+  ]
+ },
+ {
+  "fala": "banome25:83",
+  "texto": "Você... Você tem razão, <CHARNAME>. Eu não consigo me desvencilhar de meu passado. Eu te amo, minha dama... mas até resolver esses problemas sou mais uma preocupação do que uma ajuda. Não posso permitir que meus demônios pessoais continuem a te colocar em perigo. Adeus, meu amor... talvez eu te encontre novamente um dia.",
+  "marcas": [
+   "32e1c32c"
+  ],
+  "por": "Fim do romance. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Anomen",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1470.1400],S)"
+   }
+  ]
+ },
+ {
+  "fala": "bvicon25:49",
+  "texto": "Então não há mais nada a dizer, meu ssinssrigg. Eu te desejo boa sorte no teu destino. Se formos afortunados... talvez eu te encontre novamente.",
+  "marcas": [
+   "179dc736"
+  ],
+  "por": "Fim do romance. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Viconia",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2458.1473],S)"
+   }
+  ]
+ },
+ {
+  "fala": "bvicon25:50",
+  "texto": "Eu mereci o que carrego e levarei tudo comigo. Eu te desejo sorte no futuro, meu ssinssrigg. Talvez eu te encontre novamente, quem sabe?",
+  "marcas": [
+   "179dc736"
+  ],
+  "por": "Fim do romance. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Viconia",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2458.1473],S)"
+   }
+  ]
+ },
+ {
+  "fala": "bvicon25:63",
+  "texto": "Então adeus, meu ssrinssrigg. Eu te desejo sucesso na tua missão.",
+  "marcas": [
+   "179dc736"
+  ],
+  "por": "Fim do romance. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Viconia",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2458.1473],S)"
+   }
+  ]
+ },
+ {
+  "fala": "coranj:3",
+  "texto": "Certo, farei isso por minha... hmmmm... filha. Então amigos, estão comigo ou não? Se não estiverem terei de fazer isso sozinho.",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Some pelo resto do BG1. Recusar a missão da Brielbara. Reaparece só no BG2 (ar0406). Pôr na estalagem, como o 620 já faz com as outras falas (Braço Amigo)",
+  "conserta": [
+   {
+    "pessoa": "Coran",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1272,666,S)"
+   }
+  ]
+ },
+ {
+  "fala": "dornj:319",
+  "texto": "Nosso trabalho sangrento está feito. Vamos depressa para não arriscarmos ser descobertos. Os guardas da cidade logo serão alertados.",
+  "marcas": [
+   "b7bcbbe0"
+  ],
+  "por": "BG2: depois do casamento, se a pessoa o manda embora. Marca KickedOut=1, mas EscapeArea o tira do mapa e nenhum roteiro o traz.  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Dorn",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1416,1866,S)"
+   }
+  ]
+ },
+ {
+  "fala": "dornj:935",
+  "texto": "Entendi... De qualquer forma, eu sempre trabalhei melhor sozinho. Hmm. Não vou fingir que estou aborrecido de me separar de você, <CHARNAME>. Duvido que nos encontremos novamente.",
+  "marcas": [
+   "51d9daeb"
+  ],
+  "por": "Portal aberto cedo no abismo (OH5500). Sai com EscapeAreaDestroy. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Dorn",
+    "area": "AR4500",
+    "antes": "EscapeAreaDestroy(5)",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2056.1302],S)"
+   }
+  ]
+ },
+ {
+  "fala": "dynahj:5",
+  "texto": "Se tu não mais deseja minha companhia, que assim seja. Não insistirei onde não me querem. Venha Minsc, continuaremos sozinhos.",
+  "marcas": [
+   "063226b0"
+  ],
+  "por": "Some pelo resto do BG1. Pela reputação ninguém chega; chega-se pela conversa do Minsc com a Dynaheir já na equipe. Reaparece só em Dragonspear (bd0101); no BG2 a história a tem como morta. Pôr na estalagem, como o 620 já faz com as outras falas (Braço Amigo)",
+  "conserta": [
+   {
+    "pessoa": "Dynaheir",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1080,642,S)"
+   },
+   {
+    "pessoa": "Minsc (BG1)",
+    "area": "BG2301",
+    "antes": "ActionOverride(\"Minsc\",EscapeArea())",
+    "depois": "ActionOverride(\"Minsc\",SetGlobal(\"KickedOut\",\"LOCALS\",1)) ActionOverride(\"Minsc\",SetLeavePartyDialogueFile()) ActionOverride(\"Minsc\",ChangeAIScript(\"\",DEFAULT)) ActionOverride(\"Minsc\",EscapeAreaMove(\"BG2301\",1080,522,S))"
+   }
+  ]
+ },
+ {
+  "fala": "edwinj:265",
+  "texto": "(Os desejos deles pecam em visão e originalidade) Se simples moeda é tudo o que querem, talvez eu preferiria viajar com aventureiros mais \"aventurosos\". Pegue o que tenho, e lembre-se de tua escolha quando lhe faltar apoio.",
+  "marcas": [
+   "81c95f83"
+  ],
+  "por": "Some pelo resto do BG1. Os roteiros do 'volta em dez dias' (9 áreas, bg5600 em diante) começam com False(), também no jogo comprado: nunca rodam (o documento da EET dizia que tinha volta própria). Reaparece só em Dragonspear (bd1000). Pôr na estalagem, como o 620 já faz com as outras falas (Braço Amigo)",
+  "conserta": [
+   {
+    "pessoa": "Edwin (BG1)",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1288,618,S)"
+   }
+  ]
+ },
+ {
+  "fala": "edwinj:269",
+  "texto": "(Se eles não querem realizar o combinado, então nosso acordo está encerrado!) Vocês demoraram demais e desperdiçaram meu tempo. Eu encontrarei lacaios mais ativos para cumprir minhas ordens. Passar bem!",
+  "marcas": [
+   "e0959221"
+  ],
+  "por": "Some pelo resto do BG1. Os roteiros do 'volta em dez dias' (9 áreas, bg5600 em diante) começam com False(), também no jogo comprado: nunca rodam (o documento da EET dizia que tinha volta própria). Reaparece só em Dragonspear (bd1000). Pôr na estalagem, como o 620 já faz com as outras falas (Braço Amigo)",
+  "conserta": [
+   {
+    "pessoa": "Edwin (BG1)",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1288,618,S)"
+   }
+  ]
+ },
+ {
+  "fala": "edwinj:276",
+  "texto": "(Se não forem cumprir o combinado, então nosso acordo está encerrado!) Vocês morrerão junto com a bruxa por ficarem do lado dela! Aguardem meu retorno!",
+  "marcas": [
+   "4585a995"
+  ],
+  "por": "Some pelo resto do BG1. Os roteiros do 'volta em dez dias' (9 áreas, bg5600 em diante) começam com False(), também no jogo comprado: nunca rodam (o documento da EET dizia que tinha volta própria). Reaparece só em Dragonspear (bd1000). Pôr na estalagem, como o 620 já faz com as outras falas (Braço Amigo)",
+  "conserta": [
+   {
+    "pessoa": "Edwin (BG1)",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1288,618,S)"
+   }
+  ]
+ },
+ {
+  "fala": "edwinj:282",
+  "texto": "Ótimo! Veja até onde ela leva você! Tua lamentação sobre a minha ausência será ouvida pelos Reinos!",
+  "marcas": [
+   "5e82f2ef"
+  ],
+  "por": "Some pelo resto do BG1. Troca do Edwin pela Neera, com os Magos Vermelhos. Reaparece só em Dragonspear (bd1000). Pôr na estalagem, como o 620 já faz com as outras falas (Braço Amigo)",
+  "conserta": [
+   {
+    "pessoa": "Edwin (BG1)",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1288,618,S)"
+   }
+  ]
+ },
+ {
+  "fala": "haerdaj:25",
+  "texto": "Sua loucura excede minha paciência e seu tédio, meu intelecto. Adeus, e até nunca mais, ratos. Entregarei a joia sozinho.",
+  "marcas": [
+   "ca86679a"
+  ],
+  "por": "BG2: ele leva a joia e sai. A variável vira 20, e o que lê 20 só faz os atores do teatro sumirem; ele não volta (o documento da EET dizia que tinha volta própria).  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Haer'Dalis",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1480,1866,S)"
+   }
+  ]
+ },
+ {
+  "fala": "haerdap:11",
+  "texto": "Bom, então será como se você nunca tivesse me conhecido. Aquela pedra preciosa ainda precisa ser entregue, por isso parece que eu a entregarei sozinho.",
+  "marcas": [
+   "0abdf3b6"
+  ],
+  "por": "BG2: ele leva a joia e sai. A variável vira 20, e o que lê 20 só faz os atores do teatro sumirem; ele não volta (o documento da EET dizia que tinha volta própria).  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Haer'Dalis",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1480,1866,S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:350",
+  "texto": "Recebi uma missão que não cumpri, mas isso vai mudar agora.",
+  "marcas": [
+   "08c6f0e2"
+  ],
+  "por": "BG2: ela sai com a Cabrina para cumprir a missão sozinha e nenhum roteiro a traz (o documento da EET dizia que a 361 tinha volta própria).  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1950,S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:361",
+  "texto": "Eu gostaria que você me acompanhasse nessa expedição, <CHARNAME>, mas saiba que vou fazê-la com ou sem você.",
+  "marcas": [
+   "08c6f0e2"
+  ],
+  "por": "BG2: ela sai com a Cabrina para cumprir a missão sozinha e nenhum roteiro a traz (o documento da EET dizia que a 361 tinha volta própria).  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1950,S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:750",
+  "texto": "Talvez nos encontremos de novo, <CHARNAME>.",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Missão da Cabrina. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:766",
+  "texto": "Você nem imagina o que isso me custou, <CHARNAME>. Isso lhe custará uma amiga e aliada.",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Mesma fala da 776 e 777, com gatilho pela morte da Cabrina de nome antigo; [Provável] que nada a abra. Consertar junto. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:767",
+  "texto": "Isso lhe custou mais do que você imagina.",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Mesma fala da 776 e 777, com gatilho pela morte da Cabrina de nome antigo; [Provável] que nada a abra. Consertar junto. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:776",
+  "texto": "Você nem imagina o que isso me custou, <CHARNAME>. Isso lhe custará uma amiga e aliada.",
+  "marcas": [
+   "171fc08a"
+  ],
+  "por": "Missão da Cabrina. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:777",
+  "texto": "Isso lhe custou mais do que você imagina.",
+  "marcas": [
+   "171fc08a"
+  ],
+  "por": "Missão da Cabrina. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:785",
+  "texto": "Não me importo de continuar a falar sobre isso... depois de acabarmos com o lich. Podemos ir agora?",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Missão da Cabrina. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:886",
+  "texto": "Até logo, <CHARNAME>.",
+  "marcas": [
+   "21ccab22"
+  ],
+  "por": "Missão da Cabrina. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeAreaDestroy(4)",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:889",
+  "texto": "Vou embora quando eu tiver recebido minha recompensa. Vá, <CHARNAME>. Te encontro depois.",
+  "marcas": [
+   "21ccab22"
+  ],
+  "por": "Missão da Cabrina. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeAreaDestroy(4)",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+   }
+  ]
+ },
+ {
+  "fala": "hexxatj:896",
+  "texto": "Vá, <CHARNAME>! Vou até o fim.",
+  "marcas": [
+   "21ccab22"
+  ],
+  "por": "Missão da Cabrina. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Hexxat",
+    "area": "AR4500",
+    "antes": "EscapeAreaDestroy(4)",
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+   }
+  ]
+ },
+ {
+  "fala": "jagalvar:44",
+  "texto": "Belo efeito que você tem nas mulheres, <CHARNAME>. Isso se encaixa em sua natureza. Defenda-se se quiser, mas eu pretendo impedir que sua loucura se espalhe!",
+  "marcas": [
+   "8487efb3"
+  ],
+  "por": "BG2, missão dos Harpistas: ela vai embora. JaheiraAbandoned só é lida pelo Bernard, que comenta a falta dela; nenhum roteiro a traz.  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR0406",
+    "antes": "ActionOverride(\"Jaheira\",EscapeArea())",
+    "depois": "ActionOverride(\"Jaheira\",SetGlobal(\"KickedOut\",\"LOCALS\",1)) ActionOverride(\"Jaheira\",SetLeavePartyDialogueFile()) ActionOverride(\"Jaheira\",ChangeAIScript(\"\",DEFAULT)) ActionOverride(\"Jaheira\",EscapeAreaMove(\"AR0406\",1544,1866,S))"
+   }
+  ]
+ },
+ {
+  "fala": "jagalvar:46",
+  "texto": "O fervor que você inspira é perigoso, <CHARNAME>. Seu aprisionamento ajudará a impedir que esse caos se espalhe. Quando eu for Arauto, as coisas mudarão.",
+  "marcas": [
+   "8487efb3"
+  ],
+  "por": "BG2, missão dos Harpistas: ela vai embora. JaheiraAbandoned só é lida pelo Bernard, que comenta a falta dela; nenhum roteiro a traz.  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR0406",
+    "antes": "ActionOverride(\"Jaheira\",EscapeArea())",
+    "depois": "ActionOverride(\"Jaheira\",SetGlobal(\"KickedOut\",\"LOCALS\",1)) ActionOverride(\"Jaheira\",SetLeavePartyDialogueFile()) ActionOverride(\"Jaheira\",ChangeAIScript(\"\",DEFAULT)) ActionOverride(\"Jaheira\",EscapeAreaMove(\"AR0406\",1544,1866,S))"
+   }
+  ]
+ },
+ {
+  "fala": "jaheiraj:176",
+  "texto": "É verdade. <CHARNAME>, eu sei que você não perturbará o equilíbrio, mas se você mudar, nós nos encontraremos novamente. Eu não ficarei feliz se você desvalorizar minha escolha de hoje.",
+  "marcas": [
+   "9ebb1268"
+  ],
+  "por": "BG2, missão dos Harpistas: ela vai embora. JaheiraAbandoned só é lida pelo Bernard, que comenta a falta dela; nenhum roteiro a traz.  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1866,S)"
+   }
+  ]
+ },
+ {
+  "fala": "jaheiraj:181",
+  "texto": "<CHARNAME>, encontre teu próprio caminho. Continue no curso que começamos. Não faça de mim uma mentirosa, ou nos encontraremos novamente em circunstâncias violentas.",
+  "marcas": [
+   "9ebb1268"
+  ],
+  "por": "BG2, missão dos Harpistas: ela vai embora. JaheiraAbandoned só é lida pelo Bernard, que comenta a falta dela; nenhum roteiro a traz.  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1866,S)"
+   }
+  ]
+ },
+ {
+  "fala": "jaheiraj:527",
+  "texto": "Talvez nós nos encontraremos novamente, mas eu não gostaria disso!",
+  "marcas": [
+   "8cff0745"
+  ],
+  "por": "BG2, corpo do Khalid: marca JaheiraHunt e NINGUÉM lê essa variável, nem no BG2 comprado (o documento da EET dizia que tinha volta própria).  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1866,S)"
+   }
+  ]
+ },
+ {
+  "fala": "jaheiraj:594",
+  "texto": "<CHARNAME>! Como Harpista, não posso tolerar estes atos horríveis! Eu... eu não posso mais ficar ao teu lado!",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Escolha cruel em Saradush. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1844.1211],S)"
+   }
+  ]
+ },
+ {
+  "fala": "jaheiraj:600",
+  "texto": "Você... Você não é a pessoa que eu achava que era, <CHARNAME>. Não posso mais ficar ao seu lado.",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Escolha cruel em Saradush. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1844.1211],S)"
+   }
+  ]
+ },
+ {
+  "fala": "janj:447",
+  "texto": "Oh céus. Acho que é hora de verificar o... ah... ahhhh!",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "BG2: é resposta de brincadeira às flechas dele e o tira do jogo; nenhum roteiro o traz.  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas ou trocar por ficar na equipe",
+  "conserta": [
+   {
+    "pessoa": "Jan",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1336,1830,S)"
+   }
+  ]
+ },
+ {
+  "fala": "janj:7",
+  "texto": "Tudo bem. Vocês são um bando de idiotas mal-educados, de qualquer forma. Tenho coisas mais importantes para fazer! Com licença.",
+  "marcas": [
+   "d3129324"
+  ],
+  "por": "BG2, missão da Lissa: a trama vai a 10 e o prazo JanDidPlot, que o traria (ar0402), não é marcado nesta resposta. [Provável] que não volte. Marcar o prazo, como na fala 9",
+  "conserta": [
+   {
+    "pessoa": "Jan",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1336,1830,S)"
+   }
+  ]
+ },
+ {
+  "fala": "kagaij:1",
+  "texto": "Você perdeu, cabeça oca.",
+  "marcas": [
+   "418ac33e",
+   "6f963b38"
+  ],
+  "por": "Some pelo resto do BG1. Fim da caravana, se a pessoa não o quer mais. Reaparece só no BG2 (ar0406). Pôr na estalagem, como o 620 já faz com as outras falas (Braço Amigo)",
+  "conserta": [
+   {
+    "pessoa": "Kagain",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1240,582,S)"
+   }
+  ]
+ },
+ {
+  "fala": "keldorj:24",
+  "texto": "Não, não. Esta é uma tarefa que preciso enfrentar sozinho. Oh, já estou tão fatigado, mas sei que não conseguirei descansar até fazer o que tenho que fazer... encontre-me em minha Ordem em três horas e, se os deuses quiserem, este pesadelo já estará terminado.",
+  "marcas": [
+   "f39c8399"
+  ],
+  "por": "BG2: a volta existe (ar0903), mas os dois blocos são de uma vez só (KeldornSpawnGuild e KeldornMove), e esta fala não zera nenhum, ao contrário da 38. Se ele já saiu antes para ver a família, [Provável] que não volte. Zerar KeldornSpawnGuild nas duas",
+  "conserta": [
+   {
+    "pessoa": "Keldorn",
+    "area": "AR0903",
+    "antes": "SetGlobalTimer(\"KeldornGuild\"",
+    "depois": "SetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0) SetGlobalTimer(\"KeldornGuild\""
+   }
+  ]
+ },
+ {
+  "fala": "keldorj:30",
+  "texto": "Se eu não estiver lá em dois dias, então fui morto pela mão de Sir William. Rezo para que os deuses te abençoem tanto quanto me amaldiçoaram... adeus, amigo.",
+  "marcas": [
+   "bb831a32"
+  ],
+  "por": "BG2, Dama Maria: marca o prazo KeldornGuildWilliam e NINGUÉM o lê, nem no BG2 comprado. Trocar pelo KeldornGuild com KeldornSpawnGuild=0, como na fala 38",
+  "conserta": [
+   {
+    "pessoa": "Keldorn",
+    "area": "AR0903",
+    "antes": "SetGlobalTimer(\"KeldornGuildWilliam\",\"GLOBAL\",ONE_DAY)",
+    "depois": "SetGlobal(\"KeldornLeave\",\"GLOBAL\",2) SetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0) SetGlobalTimer(\"KeldornGuild\",\"GLOBAL\",ONE_DAY)"
+   }
+  ]
+ },
+ {
+  "fala": "keldorj:310",
+  "texto": "Você é simplesmente desprezível! <CHARNAME>, o senhor de tudo que é podre e vil! Minha honra exige que eu abandone seu grupo imediatamente!",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Escolha cruel em Saradush. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Keldorn",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1561.1475],S)"
+   }
+  ]
+ },
+ {
+  "fala": "keldorj:42",
+  "texto": "Quando eu tiver resolvido as coisas com minha a Dama Maria, eu te esperarei na ordem.",
+  "marcas": [
+   "1fff131d"
+  ],
+  "por": "BG2: a volta existe (ar0903), mas os dois blocos são de uma vez só (KeldornSpawnGuild e KeldornMove), e esta fala não zera nenhum, ao contrário da 38. Se ele já saiu antes para ver a família, [Provável] que não volte. Zerar KeldornSpawnGuild nas duas",
+  "conserta": [
+   {
+    "pessoa": "Keldorn",
+    "area": "AR0903",
+    "antes": "SetGlobalTimer(\"KeldornGuild\"",
+    "depois": "SetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0) SetGlobalTimer(\"KeldornGuild\""
+   }
+  ]
+ },
+ {
+  "fala": "mazzyj:228",
+  "texto": "Tua língua cruel se encaixa bem com teu caráter vil, <CHARNAME>. Não ficarei mais com você!",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "Escolha cruel em Saradush. Throne of Bhaal: vai embora e não volta. O Espírito do Destino só chama quem tem Summoned=0, e quem já andou na equipe fica com 2 (ar4500 e ar4000). Lugar pronto: o Plano de Bolso, com a mesma ação do diálogo de dispensa (AERIE25P): KickedOut=1 e MoveBetweenAreas para AR4500",
+  "conserta": [
+   {
+    "pessoa": "Mazzy",
+    "area": "AR4500",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2308.1264],S)"
+   }
+  ]
+ },
+ {
+  "fala": "minscj:517",
+  "texto": "Temo que aonde quer que Dynaheir vá, também deverei ir! Tem que ser nós dois, ou ninguém.",
+  "marcas": [
+   "6bff3102"
+  ],
+  "por": "Some pelo resto do BG1. Recusar a Dynaheir com o Minsc na equipe. É da EET (diálogo do Minsc), mas NÃO é do Sequestro do Boo: o 1440 não cobre. É a fala que o 620 queria pegar como 287: o número mudou",
+  "conserta": [
+   {
+    "pessoa": "Minsc (BG1)",
+    "area": "BG2301",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1080,522,S)"
+   },
+   {
+    "pessoa": "Dynaheir",
+    "area": "BG2301",
+    "antes": "ActionOverride(\"Dynaheir\",EscapeArea())",
+    "depois": "ActionOverride(\"Dynaheir\",SetGlobal(\"KickedOut\",\"LOCALS\",1)) ActionOverride(\"Dynaheir\",SetLeavePartyDialogueFile()) ActionOverride(\"Dynaheir\",ChangeAIScript(\"\",DEFAULT)) ActionOverride(\"Dynaheir\",EscapeAreaMove(\"BG2301\",1080,642,S))"
+   }
+  ]
+ },
+ {
+  "fala": "naliaj:5",
+  "texto": "Mas... mas você... não, não discutirei isso. Você pensa de forma muito parecida com a dos nobres daqui. Eu achava que você era melhor do que isso. Vá. Eu cuidarei disso sozinha.",
+  "marcas": [
+   "8c7f071d"
+  ],
+  "por": "BG2, entrada da fortaleza: NaliaMove=4 e ela é dada como morta (SPRITE_IS_DEADNalia); nenhum roteiro a traz, e por isso nem o Espírito do Destino a chama: esta é para sempre. Pôr na estalagem, como o 620 já faz com as outras falas e tirar a marca de morta",
+  "conserta": [
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0) SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1528,1818,S)"
+   }
+  ]
+ },
+ {
+  "fala": "viconij:499",
+  "texto": "Que tolice da tua parte. Eu gostaria de pensar que você viverá para se arrepender dessa decisão, mas eu duvido que alguém de vocês... viverá.",
+  "marcas": [
+   "523b75fb"
+  ],
+  "por": "BG2, emboscada da Lua Negra: escolher o Rasaad. É a fala que o 620 queria pegar como 495: o número mudou e ele não acha.  Em Throne of Bhaal o Espírito do Destino ainda pode chamar esta pessoa. Pôr na estalagem, como o 620 já faz com as outras falas",
+  "conserta": [
+   {
+    "pessoa": "Viconia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1480,1962,S)"
+   }
+  ]
+ }
+]

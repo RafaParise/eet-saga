@@ -1,0 +1,77 @@
+// boo_volta.tph - P35: o Sequestro do Boo (Unfinished Business, componente 0) nao perde mais o Minsc. Nenhuma fala muda.
+// 1. A recompensa devolvia o Boo e nao tirava dele o "Restos de Boo" (a acao destroi o item na bolsa da Eleanya): dispensado depois, nenhuma fala dele servia e ele ficava mudo.
+// 2. Dispensado no meio da busca e aceito de volta na mesma conversa, a missao ja tinha sido dada por perdida (WWBooGone 4) e o Billy sumia ao ver a equipe.
+// 3. As despedidas sem volta: agora ele espera na Coroa de Cobre, onde acha o Boo sozinho, como prometeu ao sair; a Aerie que sai com ele volta ao circo. Virar inimigo continua como era.
+// Troca pelo CONTEUDO da acao, nunca pelo numero do estado: os numeros mudam com a lista de mods (foi o furo do 620, 26/12/2026).
+// Confere: ferramentas/boo_volta.py JOGO; em jogo, provar_boo.py
+
+DEFINE_PATCH_FUNCTION ~uv_boo_sai~ INT_VAR so_missao = 1 STR_VAR eu = ~~ RET mudou BEGIN
+  SET mudou = 0
+  READ_LONG 0x28 uv_o READ_LONG 0x2c uv_n
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    READ_LONG uv_o + 8 * uv_i uv_a READ_LONG uv_o + 8 * uv_i + 4 uv_l
+    READ_ASCII uv_a uv_velha (uv_l)
+    SET uv_troca = 0
+    INNER_PATCH_SAVE uv_nova ~%uv_velha%~ BEGIN
+      SET uv_e1 = INDEX_BUFFER(~GivePartyAllEquipment()~)
+      SET uv_e2 = INDEX_BUFFER(~EscapeArea\(Destroy([0-9]+)\|()\)~)
+      SET uv_e3 = INDEX_BUFFER(~"WWBooGone",\("GLOBAL",\)?[45])~)
+      PATCH_IF uv_e1 >= 0 AND uv_e2 >= 0 AND (uv_e3 >= 0 OR so_missao = 0) BEGIN
+        SET uv_troca = 1
+        PATCH_FOR_EACH uv_quem IN ~Minsc~ ~Aerie~ BEGIN
+          SET uv_x = 1178 SET uv_y = 1386 SPRINT uv_area ~AR0406~
+          PATCH_IF ~%uv_quem%~ STR_EQ ~Aerie~ BEGIN SET uv_x = 469 SET uv_y = 437 SPRINT uv_area ~AR0607~ END
+          SET uv_outro = INDEX_BUFFER(~ActionOverride("%uv_quem%",EscapeArea())~)
+          PATCH_IF uv_outro >= 0 BEGIN
+            REPLACE_TEXTUALLY ~ActionOverride("%uv_quem%",EscapeArea())~ ~ActionOverride("%uv_quem%",SetLeavePartyDialogueFile())%WNL%ActionOverride("%uv_quem%",ChangeAIScript("",DEFAULT))%WNL%ActionOverride("%uv_quem%",SetGlobal("KickedOut","LOCALS",1))%WNL%ActionOverride("%uv_quem%",EscapeAreaMove("%uv_area%",%uv_x%,%uv_y%,S))~
+            PATCH_IF ~%uv_quem%~ STR_EQ ~Minsc~ BEGIN
+              INSERT_BYTES 0 STRING_LENGTH ~ActionOverride("Minsc",SetGlobal("WWMinscLeavesForevar","LOCALS",1))%WNL%ActionOverride("Minsc",DestroyItem("wweboo"))%WNL%ActionOverride("Minsc",DestroyItem("wwnboo"))%WNL%~
+              WRITE_ASCIIE 0 ~ActionOverride("Minsc",SetGlobal("WWMinscLeavesForevar","LOCALS",1))%WNL%ActionOverride("Minsc",DestroyItem("wweboo"))%WNL%ActionOverride("Minsc",DestroyItem("wwnboo"))%WNL%~
+            END
+          END
+          SET uv_eu = INDEX_BUFFER(~[^,]EscapeArea\(Destroy([0-9]+)\|()\)~)  // depois de virgula e a saida de outro
+          PATCH_IF ~%uv_quem%~ STR_EQ ~%eu%~ AND uv_eu >= 0 BEGIN
+            REPLACE_TEXTUALLY ~\([^,]\)EscapeArea()~ ~\1SetInterrupt(TRUE)%WNL%SetLeavePartyDialogueFile()%WNL%ChangeAIScript("",DEFAULT)%WNL%SetGlobal("KickedOut","LOCALS",1)%WNL%EscapeAreaMove("%uv_area%",%uv_x%,%uv_y%,S)~
+            // a loja de animais nao tem saida: o original o apagava ali mesmo
+            REPLACE_TEXTUALLY ~\([^,]\)EscapeAreaDestroy([0-9]+)~ ~\1SetInterrupt(TRUE)%WNL%SetLeavePartyDialogueFile()%WNL%ChangeAIScript("",DEFAULT)%WNL%SetGlobal("KickedOut","LOCALS",1)%WNL%MoveBetweenAreas("%uv_area%",[%uv_x%.%uv_y%],S)~
+            PATCH_IF ~%uv_quem%~ STR_EQ ~Minsc~ BEGIN
+              INSERT_BYTES 0 STRING_LENGTH ~SetGlobal("WWMinscLeavesForevar","LOCALS",1)%WNL%DestroyItem("wweboo")%WNL%DestroyItem("wwnboo")%WNL%~
+              WRITE_ASCIIE 0 ~SetGlobal("WWMinscLeavesForevar","LOCALS",1)%WNL%DestroyItem("wweboo")%WNL%DestroyItem("wwnboo")%WNL%~
+            END
+          END
+        END
+      END
+    END
+    PATCH_IF uv_troca BEGIN
+      SET uv_t = STRING_LENGTH ~%uv_nova%~
+      SET uv_fim = BUFFER_LENGTH
+      INSERT_BYTES uv_fim uv_t
+      WRITE_ASCIIE uv_fim ~%uv_nova%~
+      WRITE_LONG uv_o + 8 * uv_i uv_fim
+      WRITE_LONG uv_o + 8 * uv_i + 4 uv_t
+      SET mudou = mudou + 1
+    END
+  END
+END
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_boo_falas BEGIN minscj => Minsc minscp => Minsc aeriej => Aerie korganj => Korgan mazzyj => Mazzy END
+ACTION_PHP_EACH uv_boo_falas AS uv_dlg => uv_dono BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_dlg%.dlg~ BEGIN
+    // nas conversas do proprio Minsc, entregar tudo e sumir so existe nesta missao; nas dos outros, so a acao que mexe nela
+    ACTION_IF ~%uv_dono%~ STR_EQ ~Minsc~ BEGIN OUTER_SET uv_so = 0 END ELSE BEGIN OUTER_SET uv_so = 1 END
+    COPY_EXISTING ~%uv_dlg%.dlg~ ~override~
+      LPF ~uv_boo_sai~ INT_VAR so_missao = uv_so STR_VAR eu = EVAL ~%uv_dono%~ RET uv_mudou = mudou END
+      PATCH_PRINT ~univo_eet, Boo: %uv_dlg%, %uv_mudou% despedidas com volta~
+    BUT_ONLY
+  END
+END
+
+COPY_EXISTING ~minsc.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    // so quem sai de vez encerra a busca: a conversa de despedida ja grava isso
+    REPLACE_TEXTUALLY ~\(SetGlobal("WWMinscLeavesForevar","LOCALS",1)[%TAB%%WNL% ]*\)SG("WWBooGone",4)~ ~\1~
+    // o ferido que foge: tudo gravado antes de largar a equipe
+    REPLACE_TEXTUALLY ~SG("WWBooGone",4)\([%TAB%%WNL% ]*ClearActions(Myself)\)~ ~SetGlobal("WWMinscLeavesForevar","LOCALS",1) DestroyItem("wweboo") SG("WWBooGone",4)\1~
+  END
+BUT_ONLY
+EXTEND_TOP ~minsc.bcs~ ~univo_eet/lib/boo_volta.baf~

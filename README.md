@@ -284,6 +284,13 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 
 Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 ✅, testes sem ninguém por perto P75 ✅, toda queda investigada P24 ✅, nenhum pedido esquecido P135 ✅, organização, espaço e custo P45 ✅ P73 ✅ P74 ✅ P136 ✅ P137 ✅ P160 🔨.
 
+## Chegaram agora
+
+Ainda sem lugar nas seções acima.
+
+- Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
+- Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
+
 # Por dentro do projeto
 
 ## O que há aqui
@@ -297,9 +304,9 @@ Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 225 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 98 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 100 componentes, um a um |
 
-Em números: 391 programas em Python e 1087 testes automáticos.
+Em números: 394 programas em Python e 1095 testes automáticos.
 
 ## Como o trabalho é conferido
 

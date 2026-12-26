@@ -1,0 +1,53 @@
+import struct
+
+import gerar_saidas as g
+
+VOLTA = 'SetGlobal("KickedOut","LOCALS",1) EscapeAreaMove("AR0406",1,2,S)'
+
+
+def dlg(falas):
+    """falas = [(strref, acao)], uma resposta por fala"""
+    n = len(falas)
+    os_, ot = 0x34, 0x34 + 16 * n
+    oa = ot + 32 * n
+    txt, tab, e, t = b"", b"", b"", b""
+    for i, (ref, a) in enumerate(falas):
+        a = a.encode()
+        e += struct.pack("<4I", ref, i, 1, 0xFFFFFFFF)
+        t += struct.pack("<5I8sI", 4 | 8, 0, 0, 0, i, b"", 0)
+        tab += struct.pack("<II", oa + 8 * n + len(txt), len(a))
+        txt += a
+    return b"DLG V1.0" + struct.pack("<11I", n, os_, n, ot, oa, 0, oa, 0, oa, n, 0) + e + t + tab + txt
+
+
+def item(acao, texto="Adeus.", **k):
+    return {"fala": "x:0", "texto": texto, "marcas": [g.marca(acao)], "conserta": [{"antes": "EscapeArea()", "depois": VOLTA, **k}]}
+
+
+FALA = {1: "Ola.", 2: "Adeus.", 3: "Adeus mesmo."}.get
+
+
+def test_conserta_pelo_texto_mesmo_com_a_fala_noutro_numero():
+    a = "LeaveParty()\nEscapeArea()"
+    for falas in ([(2, a), (1, "NoAction()")], [(1, "NoAction()"), (3, a), (2, a)]):
+        d = g.Dlg(dlg(falas))
+        assert g.consertar(d, [item(a)], FALA) == []
+        n = g.Dlg(d.bytes())
+        acoes = {ref: n.acao(ts[0])[1] for _e, ref, ts in n.estados()}
+        assert VOLTA in acoes[2] and acoes[1] == "NoAction()"
+        assert 3 not in acoes or acoes[3] == a  # a outra fala com a mesma acao fica como era
+        assert g.sem_volta(n, [item(a)], FALA) == []
+
+
+def test_fala_que_nao_existe_ou_acao_mudada_acusa():
+    assert g.consertar(g.Dlg(dlg([(1, "EscapeArea()")])), [item("EscapeArea()")], FALA)
+    assert g.consertar(g.Dlg(dlg([(2, "Enemy()\nEscapeArea()")])), [item("EscapeArea()")], FALA)
+
+
+def test_antes_do_conserto_a_conferencia_reprova():
+    assert g.sem_volta(g.Dlg(dlg([(2, "EscapeArea()")])), [item("EscapeArea()")], FALA)
+
+
+def test_saida_de_quem_fala_nao_mexe_na_do_outro():
+    novo, n = g.troca('ActionOverride("Minsc",EscapeArea())\nEscapeArea()', [{"antes": "EscapeArea()", "depois": "X()"}])
+    assert (novo, n) == ('ActionOverride("Minsc",EscapeArea())\nX()', 1)
