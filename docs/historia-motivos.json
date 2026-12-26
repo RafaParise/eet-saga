@@ -1,0 +1,174 @@
+{
+ "_leia": "P87: por que cada mudança GRAVE do historia_intacta.py pode ficar. Chave = 'mod #componente' ou 'mod' (família). tipos = só estes tipos de mudança; sem tipos = todos do componente. GRAVE sem motivo reprova. Lidas em 26/12/2026: as dos nossos e dos restauradores por amostra de até 9 ou 3 de cada tipo; as do SCS, um exemplo de cada tipo de fala; roteiro de luta do SCS, só pelo nome do componente.",
+ "stratagems": {
+  "tipos": [
+   "ficha: roteiros",
+   "bloco original sumiu",
+   "condição do bloco trocada",
+   "ação do bloco trocada",
+   "gatilho original mudou",
+   "gatilho original sumiu",
+   "ator original mudou",
+   "ator original sumiu",
+   "nascedouro original mudou",
+   "ficha: inimigo ou aliado",
+   "ficha: nome",
+   "ficha: variável de morte",
+   "item do baú Chest 4 original sumiu"
+  ],
+  "motivo": "Stratagems (SCS), sim dele: troca a inteligência e a escalação dos inimigos na luta; nenhuma fala nem missão entra aqui (mudança de fala exige motivo do componente)"
+ },
+ "stratagems #5900": {
+  "motivo": "Stratagems (SCS), sim dele: base da inteligência; o diário do mercador de Nashkel diz o mesmo com outras palavras (o mod regrava o texto do BG1)"
+ },
+ "stratagems #6030": {
+  "motivo": "Stratagems (SCS), sim dele: o mago mantém o roteiro de luta novo depois da conversa; as variáveis da missão são as mesmas"
+ },
+ "stratagems #6510": {
+  "motivo": "Stratagems (SCS), sim dele: o demônio de Ust Natha usa a magia nova do mod no lugar da Coluna de Chamas; prazos e variáveis da missão iguais"
+ },
+ "stratagems #6580": {
+  "motivo": "Stratagems (SCS), sim dele: na conversa da Sime só muda a ordem de gravar e andar"
+ },
+ "stratagems #7040": {
+  "motivo": "Stratagems (SCS), sim dele: o ogro caçador de recompensa fala uma vez só; a conversa é a mesma"
+ },
+ "stratagems #7060": {
+  "motivo": "Stratagems (SCS), sim dele: Ilha de Balduran: a mesma conversa regravada, e a luta com os lobisomens refeita; a missão acaba igual"
+ },
+ "stratagems #7100": {
+  "motivo": "Stratagems (SCS), sim dele: Bassilus chama os mortos-vivos por roteiro novo; as respostas levam ao mesmo combate"
+ },
+ "stratagems #7150": {
+  "motivo": "Stratagems (SCS), sim dele: Carsa fica para a luta com o Kahrk em vez de fugir; é a única que mexe num acontecimento, e ele escolheu o SCS inteiro"
+ },
+ "stratagems #7200": {
+  "motivo": "Stratagems (SCS), sim dele: Mulahey: os kobolds de reforço vêm do roteiro novo, não da fala"
+ },
+ "stratagems #7230": {
+  "motivo": "Stratagems (SCS), sim dele: a mesma fala regravada, com outra pontuação, na luta final do capítulo 5"
+ },
+ "stratagems #8140": {
+  "motivo": "Stratagems (SCS), sim dele: a dragoa avisa que ainda há drow no caminho, porque o componente os põe lá"
+ },
+ "eet_end": {
+  "motivo": "o próprio EET: junta num só os diálogos que cada jogo tinha (DORNJ_ vira DORNJ), por isso o destino troca de arquivo e os 55 repetidos esvaziam; a fala de chegada é a mesma"
+ },
+ "iwd1_eet": {
+  "motivo": "uma ficha com o mesmo nome de arquivo nos dois jogos; o mod do Icewind Dale a renomeia"
+ },
+ "iwdification": {
+  "motivo": "feitiços do Icewind Dale para os inimigos: roteiro de luta, sem fala"
+ },
+ "bggo": {
+  "motivo": "redesenho das áreas do BG1: porta, ator e animação seguem o desenho novo; sem fala"
+ },
+ "c#endlessbg1": {
+  "motivo": "pedido dele (P63 e saga única): o BG1 continua depois do Sarevok, e Korlasz passa ao fim dele"
+ },
+ "cdtweaks #1075": {
+  "motivo": "dispensado vai para a estalagem, com a resposta nova na lista; pedido dele de ninguém sumir"
+ },
+ "cdtweaks #3123": {
+  "motivo": "companheiros não brigam até a morte nem vão embora; pedido dele de manter todos"
+ },
+ "cdtweaks #3230": {
+  "motivo": "Taerom faz mais de uma armadura de ankheg: leva uma carapaça, não todas; a conversa é a mesma"
+ },
+ "cdtweaks #4000": {
+  "motivo": "o recrutável mau reage pela mesma nota nos dois jogos; só o limite de reação muda, para ninguém ficar de fora"
+ },
+ "cdtweaks #4020": {
+  "motivo": "o recrutável sobe de nível como no Trono de Bhaal; uma ficha trocou de lado para isso, sem fala"
+ },
+ "cdtweaks #4140": {
+  "motivo": "a equipe não recebe roteiro automático de luta; sem fala"
+ },
+ "dw_lanthorn #10": {
+  "motivo": "a missão da lente do Rhynn Lanthorn, cortada do BG2 (P63): o Elhan passa a dar a missão, e o diário entra por ela"
+ },
+ "ub #0": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. sequestro do Boo: 48 condições de companheiro com o mesmo comando escrito de outro jeito"
+ },
+ "ub #1": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Suna Seni e Valygar: Hervo aponta para ela em vez das Colinas de Umar; Llarsh ainda conta das terras, então o caminho antigo continua"
+ },
+ "ub #3": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Gato e Rato: Bodhi caça a equipe no labirinto do Spellhold no lugar do encontro único; o que vem depois é igual"
+ },
+ "ub #4": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Gorje: a conversa inteira dele (40 falas) é a versão mais longa que tinha sido cortada; é a maior troca de texto da saga"
+ },
+ "ub #5": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Pai'Na e a Perdição das Aranhas: falas que existiam com a condição sempre falsa; a espada passa aos esgotos"
+ },
+ "ub #6": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Garça Tortuosa: a conversa se guia pela missão, não pelo número de conversas"
+ },
+ "ub #7": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. encontros: duas criaturas de uma sala da Esfera e falas que estavam desligadas"
+ },
+ "ub #9": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. as criações do Xzar voltam a ser as do texto (carniçal e golem, não goblin)"
+ },
+ "ub #12": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. dois baús com o item que a BioWare tinha previsto"
+ },
+ "ub #17": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. 18 nomes genéricos ganham o nome próprio do arquivo"
+ },
+ "ub #18": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. diálogos menores: falas prontas que nunca abriam (condição sempre falsa)"
+ },
+ "ub #21": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. Sarevok sem um roteiro repetido"
+ },
+ "ub #24": {
+  "motivo": "Unfinished Business, pedido dele (P63 e P184): conteúdo que a BioWare gravou e desligou volta. o sacerdote de Ilmater responde sobre o Yoshimo pela versão cortada"
+ },
+ "arestorationp #0": {
+  "motivo": "Almateria's Restoration, pedido dele (P63): lugares; uma área sem roteiro próprio passa ao da área vizinha"
+ },
+ "arestorationp #1": {
+  "motivo": "Almateria's Restoration, pedido dele (P63): personagens e falas prontas que nunca abriam (condição sempre falsa); o pedido da gema do Haer'Dalis ganha o passo que faltava"
+ },
+ "arestorationp #3": {
+  "motivo": "Almateria's Restoration, pedido dele (P63): uma porta passa a pedir a chave que já existia"
+ },
+ "arestorationp #5": {
+  "motivo": "Almateria's Restoration, pedido dele (P63): só a experiência de uma missão"
+ },
+ "arestorationp #6": {
+  "motivo": "Almateria's Restoration, pedido dele (P63): o lich Deril, que estava desligado"
+ },
+ "arestorationp #7": {
+  "motivo": "Almateria's Restoration, pedido dele (P63): encontros de estrada; só roteiro de luta"
+ },
+ "arestorationp #8": {
+  "motivo": "Almateria's Restoration, pedido dele (P63): o urso que se chamava Troll volta a se chamar Urso Preto"
+ },
+ "arestorationp #13": {
+  "motivo": "Almateria's Restoration, pedido dele (P63): a cena da Alameda de Waukeen com os passos cortados"
+ },
+ "univo_eet #620": {
+  "motivo": "pedido dele (ninguém vai embora): quem se despedia para sempre espera na estalagem; a fala é a mesma, muda só para onde a pessoa anda"
+ },
+ "univo_eet #1010": {
+  "motivo": "P151: quem é recusado espera na estalagem em vez de sumir do jogo; a fala é a mesma"
+ },
+ "univo_eet #950": {
+  "motivo": "conserto: o Stratagems tinha estragado o nome de quatro lobos, e o encontro saía vazio"
+ },
+ "univo_eet #780": {
+  "motivo": "Neera acompanha como convidada com a equipe cheia; a missão dela é a mesma"
+ },
+ "univo_eet #860": {
+  "motivo": "conserto do original: o caixote de Dragonspear saía vazio, porque o sorteio citado não existe"
+ },
+ "univo_continuidade #3": {
+  "motivo": "quem espera no BG2 não perde o que vestia; a chegada é a mesma"
+ },
+ "univo_continuidade #4": {
+  "motivo": "o Quayle do BG2 ganha outro nome interno (UVQUAY) para o do BG1 poder chegar; as condições citam o nome novo e a história é a mesma"
+ }
+}

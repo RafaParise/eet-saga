@@ -38,17 +38,36 @@ def conferir(classes, poderes, textos):
     return out
 
 
+def niveis(classes, poderes, originais, fontes):
+    """({(classe, caracteristica): nivel no jogo}, [faltas]): nivel diferente do livro so passa se o jogo original da o mesmo, ou se classes-fontes.json explica o poder"""
+    tem, ruim = {}, []
+    for c, d in classes.items():
+        for l in d["linhas"]:
+            p = l["valor"].upper()
+            onde = poderes.get(d["tabela"], {}).get(p) if l["como"] == "tabela" else None
+            if not onde:
+                continue
+            tem[c, l["o_que"]] = n = min(onde)
+            if n != l["nivel"] and p not in fontes and not any(n == min(o.get(d["tabela"], {}).get(p) or [0]) for o in originais.values()):
+                ruim.append((c, l["o_que"], f"nivel {n} no jogo, {l['nivel']} no livro, e o jogo original nao explica"))
+    return tem, ruim
+
+
 def origem_kits(kits, originais):
     """{kit: [jogos que o trazem]}; originais = {jogo: nomes}"""
     return {k: [j for j, ns in originais.items() if k in ns] for k in kits if k not in ks.FORA}
 
 
-def tabela_md(classes, kits, extras):
+def tabela_md(classes, kits, extras, tem=None):
+    def nivel(c, l):
+        n = (tem or {}).get((c, l["o_que"]), l["nivel"])
+        return str(n) if n == l["nivel"] else f"{l['nivel']}; no jogo, {n} (como no original)"
+
     out = ["# Classes e kits: o que os livros dão e o que o jogo tem (P199)", "", "Gerado por `python3 ferramentas/livros_classes.py JOGO --md ARQ`; não editar à mão. Fonte dos dados: `docs/classes-livros.json` e `docs/classes-fontes.json`.",
            "Regra: classe que existe no AD&D 2 confere com o Player's Handbook, que é a regra do jogo; monge, feiticeiro e bárbaro, com o SRD 3.5. Classe fraca (medida em `CLASSES.md`) pode receber do SRD 3.5 o que o livro dá.", ""]
     for c, d in classes.items():
         out += [f"## {c}", f"Livro: {d['livro']}. {d['url']}", "", "| Característica do livro | Nível | No jogo | Onde ou por quê |", "|---|---|---|---|"]
-        out += [f"| {l['o_que']}{' (' + l['livro'] + ')' if 'livro' in l else ''} | {l['nivel']} | {COMO[l['como']]} | {l['valor'] if l['como'] != 'texto' else 'dito na descrição da classe'} |" for l in d["linhas"]] + [""]
+        out += [f"| {l['o_que']}{' (' + l['livro'] + ')' if 'livro' in l else ''} | {nivel(c, l)} | {COMO[l['como']]} | {l['valor'] if l['como'] != 'texto' else 'dito na descrição da classe'} |" for l in d["linhas"]] + [""]
     out += ["## Kits", "A fonte de cada kit é o jogo comprado que o traz. Poder a mais do que o original tem a fonte ao lado.", "", "| Kit | Jogos que o trazem | Poderes a mais e a fonte |", "|---|---|---|"]
     out += [f"| {k} | {', '.join(js)} | {extras.get(k) or 'nenhum'} |" for k, js in kits.items()]
     return "\n".join(out) + "\n"
@@ -88,13 +107,14 @@ def main(argv=None):
     for k in kits:
         novos = [p for p in pod[tabs[k]] if not any(p in d.get(tabs[k], {}) for d in dados.values()) and not p[3:].startswith(fc.DO_IWD2) and p in fontes and "interno" not in fontes[p]]
         extras[k] = "; ".join(f"{fontes[p]['o_que']} ({fontes[p].get('livro') or fontes[p].get('original') or 'igual ao ' + fontes[p]['igual'][0]})" for p in novos)
-    ruim = conferir(classes, pod, descricoes(a.jogo, l)) + [(k, "", "kit que nenhum jogo comprado traz") for k, js in kits.items() if not js]
+    tem, fora_do_nivel = niveis(classes, pod, dados, fontes)
+    ruim = conferir(classes, pod, descricoes(a.jogo, l)) + fora_do_nivel + [(k, "", "kit que nenhum jogo comprado traz") for k, js in kits.items() if not js]
     n = [x["como"] for d in classes.values() for x in d["linhas"]]
     print(f"{len(classes)} classes, {len(kits)} kits, {len(n)} caracteristicas de livro: " + ", ".join(f"{n.count(c)} {c}" for c in COMO) + f"; {len(ruim)} falta(s)")
     for x in ruim:
         print("  ", *x, sep=" | ")
     if a.md:
-        a.md.write_text(tabela_md(classes, kits, extras), encoding="utf8")
+        a.md.write_text(tabela_md(classes, kits, extras, tem), encoding="utf8")
     return int(bool(ruim))
 
 

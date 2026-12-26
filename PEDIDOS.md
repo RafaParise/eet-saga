@@ -6,8 +6,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 106 |
 | Provado em cópia | 17 |
-| Em andamento | 38 |
-| Na fila | 15 |
+| Em andamento | 39 |
+| Na fila | 14 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 44 |
 | Encerrado | 1 |
@@ -146,7 +146,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
-## 🔨 Em andamento (38)
+## 🔨 Em andamento (39)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -154,6 +154,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P83 | HUD completo do Icewind Dale 2 em toda a saga (BG1, SoD, BG2, ToB, IWD1, IWD2) | Na versão final: fotos do HUD, inventário, ficha, diário, mapa e magias com a cara do IWD2 em cada jogo, provas da interface em 0; lista do que o motor não permite |
 | P84 | Sub-raças do IWD2 num mod próprio, integrado ao jogo, no lugar do mod Subrace (que parece um remendo) | Na versão final: Subrace fora do WeiDU.log, o nosso no lugar, escolha dentro da tela de raça com a mesma cara do resto, foto e provas racas e subraca em 0 |
 | P86 | As mesmas regras em todos os jogos da saga | Ele escolhe A ou B em docs/COMO-FUNCIONA-O-IWD2.md e a conferência de regras sai 0 na versão final |
+| P87 | Mod de personagem não muda história nem acontecimentos; só pode mudar o que corrige bug, fim de capítulo ou ponta solta | Cada mod instalado passou por comparação: diálogos, roteiros e áreas do original só com acréscimo; exceção com motivo em docs |
 | P89 | Talentos do IWD2 em toda a saga, para todos (equipe criada e recrutáveis) | Na versão final: talento escolhido ao subir de nível em BG1, BG2 e IWD com foto; docs com os 75, cada um sim ou não e o motivo |
 | P96 | Kits, canções e habilidades com os dados originais de cada jogo, sem reequilibrar, conferíveis na wiki (Fandom): ele joga solo, na dificuldade máxima, com SCS | Na versão final: tabela por habilidade com o número do arquivo original, o número no jogo e a página da wiki; 0 diferença por programa, fora as conversões da 3ª para a 2ª edição, cada uma escrita com o motivo |
 | P97 | A equipe do Rafael como escolha principal e fixa na tela de selecionar personagens, com as cores, as roupas e a aparência exatamente como ele fez | Na versão final: foto da tela de seleção com os 6 dele no topo e sempre lá, e foto de cada um em jogo; programa compara as 7 cores, a animação e o equipamento de cada ficha com o original dele: 0 diferença |
@@ -189,12 +190,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
 | P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
 
-## 📋 Na fila (15)
+## 📋 Na fila (14)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P82 | Garantir que as missões e as passagens entre os jogos (com Black Pits > BG1) funcionem sem travar nem dar bug, do original e dos mods: ele grava gameplays e não pode recomeçar a saga | Na versão final nova: toda referência de missão, diálogo, roteiro e área conferida por programa sem falta; as passagens e campanhas do testar_tudo.sh em 0; lista do que NÃO foi possível testar entregue a ele; a versão atual guardada inteira para voltar |
-| P87 | Mod de personagem não muda história nem acontecimentos; só pode mudar o que corrige bug, fim de capítulo ou ponta solta | Cada mod instalado passou por comparação: diálogos, roteiros e áreas do original só com acréscimo; exceção com motivo em docs |
 | P90 | Perícias do IWD2 em toda a saga | Na versão final: perícias vistas na ficha e com efeito medido em jogo; docs com as 16, o efeito de cada uma ou por que não dá |
 | P91 | Recrutáveis e equipe criada na saga toda, sem exceção | Na versão final: um recrutável e um criado levados por todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2), provas de passagem e viagem em 0 |
 | P104 | Os melhores e mais modernos pacotes de modelos de personagens e NPC, instalados | Docs com cada pacote achado, versão, sim ou não e motivo; os sim no WeiDU.log da versão final, com foto antes e depois |

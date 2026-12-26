@@ -221,3 +221,20 @@ def test_quem_morreu_larga_os_itens_no_chao_e_so_no_chao():
     assert pe.conferir(s, PLANO, GENTE, {}) == []
     morto["estado"] = 0x80  # pedra nao larga nada
     assert any("p2 itens" in x for x in pe.conferir(s, PLANO, GENTE, {}))
+
+
+def test_a_passagem_troca_o_roteiro_antes_da_viagem():
+    class L:
+        def ler(self, nome, _):
+            return b"SC" if nome in ("mazz25", "hexxa25") else b""
+    rot = {q: pe.roteiro_novo(L(), q) for q in ("mazzy", "corwin")}
+    assert pe.roteiro_novo(L(), "hexxat") == {"OVERRIDE": "hexxa25"}
+    assert rot["mazzy"] == {"OVERRIDE": "mazz25"} and set(rot["corwin"].values()) == {""} and len(rot["corwin"]) == 5
+    gente = {"mazzy": "mazzy8", "corwin": "corwin7"}
+    antes = pe.passagem(gente, {"mazzy"}, [(1, 2), (3, 4)], rot)
+    fs = [x for _, x in pe.fases("AR5500", [(0, 0), (1, 1), (2, 2)], gente, [], {"mazzy"}, set(), {q: [q] for q in gente}, antes=antes)]
+    acha = lambda z: next(i for i, x in enumerate(fs) if z in x.split("uvGente = ")[0] + x.split("} uvC:")[-1])  # noqa: E731
+    assert acha("MakeGlobal()") < acha('ChangeAIScript("",CLASS)') < acha("uvLog('passagem')") < acha("MoveToArea('AR5500')") < acha('MoveGlobal("AR5500","corwin"')
+    assert sum("CreateCreature" in x for x in fs) == 1  # quem nasceu na passagem nao nasce de novo na chegada
+    sem = [x for _, x in pe.fases("AR5500", [(0, 0), (1, 1), (2, 2)], gente, [], {"mazzy"}, set(), {q: [q] for q in gente})]
+    assert not any("ChangeAIScript" in x for x in sem) and any("CreateCreature('corwin7')" in x for x in sem)

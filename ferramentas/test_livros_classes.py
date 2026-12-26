@@ -25,6 +25,13 @@ class Livros(unittest.TestCase):
         self.assertEqual(len(lc.conferir(com("fora", ""), {}, {})), 1)
         self.assertEqual(len(lc.conferir({}, {}, {})), len(lc.CLASSES))
 
+    def test_nivel(self):
+        cl = com("tabela", "AP_X")
+        self.assertEqual(lc.niveis(cl, {"t": {"AP_X": [1, 5]}}, {}, {}), ({("PALADIN", "aura"): 1}, []))
+        self.assertEqual(len(lc.niveis(cl, {"t": {"AP_X": [7]}}, {"BG2": {"t": {"AP_X": [3]}}}, {})[1]), 1)
+        self.assertEqual(lc.niveis(cl, {"t": {"AP_X": [7]}}, {"BG2": {"t": {"AP_X": [7]}}}, {})[1], [])
+        self.assertEqual(lc.niveis(cl, {"t": {"AP_X": [7]}}, {}, {"AP_X": {}})[1], [])
+
     def test_kit_sem_origem(self):
         self.assertEqual(lc.origem_kits({"A": 1, "B": 2, "RESERVE": 3}, {"BG2": {"A"}}), {"A": ["BG2"], "B": []})
 

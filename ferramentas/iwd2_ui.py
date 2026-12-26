@@ -472,8 +472,11 @@ def conferir(jogo):
     gerados = iwd2_menus.menus()
     falhas = fora + [f"menus/{n}.menu velho: rode ferramentas/iwd2_menus.py" for n, x in gerados.items()
               if not (FONTE / "menus" / f"{n}.menu").is_file() or (FONTE / "menus" / f"{n}.menu").read_text(encoding="utf-8").strip() != x.strip()]
+    com_1360 = re.search(r"^~UNIVO_EET/\S+ #0 #1360 ", (jogo / "WeiDU.log").read_text(errors="replace"), re.M | re.I)
     for f in sorted((FONTE / "menus").glob("*.menu")):
         texto = f.read_text(encoding="utf-8").strip()
+        if f.stem == "UV_TALENTOS" and not com_1360 and not bloco(menu, f.stem):
+            continue  # a janela dos talentos so existe com o 1360 do univo_eet, que entra depois da interface (26/12: parou a montagem por ela)
         if texto not in menu and sem_pintura(texto) != sem_pintura(bloco(menu, f.stem) or ""):
             falhas.append(f"menu {f.stem} nao e o do projeto")
         for tipo, nome in re.findall(r"\b(bam|mosaic|scrollbar)\s+['\"]?(UI2\w+)", texto):

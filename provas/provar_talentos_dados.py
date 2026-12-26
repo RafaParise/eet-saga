@@ -11,6 +11,7 @@ Uso: python3 provar_talentos_dados.py COPIA DESTINO [--casos ficha,golpes,podere
 Saida 0 = como o texto; 1 = o motor deu outro numero; 2 = falta prova.
 """
 import argparse
+import os
 import struct
 import subprocess
 import sys
@@ -22,7 +23,7 @@ import provar_talentos as pt
 import provar_escolha as pe
 
 p, v, mm, r, E, pr = pt.p, pt.v, pt.mm, pt.r, pt.E, pt.pr
-sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
+sys.path.insert(0, os.environ.get("EET_FERRAMENTAS") or str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))  # EET_FERRAMENTAS: a copia de trabalho, enquanto a EET monta
 import gerar_talentos as g  # noqa: E402
 
 FICHA = {0x46: 5, 0x47: 0, 0x48: 5, 0x49: 0, **dict.fromkeys(range(0x4A, 0x52), 0), 0x52: 10, 0x53: 1, **dict.fromkeys(range(0x54, 0x59), 10), **dict.fromkeys(range(0x59, 0x64), 0)}

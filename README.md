@@ -170,7 +170,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | Quatro lobos dos encontros de estrada do BG1 sumiram por um nome estragado | Voltaram | 950 | P61 ✅ |
 | Criaturas do Icewind Dale 1 rebalanceadas pela conversão | Números do jogo original: 663 criaturas e 38 armas | ferramenta | P149 ✅ |
 | Kits do Icewind Dale 2 sem os poderes de origem | Com os poderes, as tendências e a classe pura | 970 | P139 🔨 |
-| Mods que mexem na história | Conferidos arquivo a arquivo contra o original | [documento](docs/HISTORIA-INTACTA.md) | P87 📋 |
+| Mods que mexem na história | Conferidos arquivo a arquivo contra o original | [documento](docs/HISTORIA-INTACTA.md) | P87 🔨 |
 | Defeitos conhecidos de cada mod e das combinações entre eles | Em levantamento, com projetos parecidos e atualizações | [documento](docs/BUGS-CONHECIDOS.md) | P175 🔨 P176 🔨 P177 🔨 P178 🔨 |
 
 ## Aparência e cores
@@ -324,7 +324,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 224 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 94 componentes, um a um |
 
-Em números: 371 programas em Python e 1007 testes automáticos.
+Em números: 373 programas em Python e 1017 testes automáticos.
 
 ## Como o trabalho é conferido
 

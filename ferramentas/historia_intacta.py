@@ -517,6 +517,17 @@ def documento(r):
     return "\n".join(out) + "\n"
 
 
+def sem_motivo(achados, motivos):
+    """{componente: {tipo: quantos}} das GRAVE sem motivo escrito; o do componente vale antes do da família, e 'tipos' limita o que ele cobre"""
+    out = {}
+    for c, l in achados.items():
+        ms = [motivos[k] for k in (c, c.rpartition(" #")[0]) if k in motivos]
+        falta = Counter(x[1] for x in l if x[0] == "GRAVE" and not any(m["motivo"] and x[1] in m.get("tipos", [x[1]]) for m in ms))
+        if falta:
+            out[c] = dict(falta)
+    return out
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("antes", type=Path)
@@ -524,15 +535,25 @@ def main(argv=None):
     p.add_argument("--json", type=Path)
     p.add_argument("--md", type=Path)
     p.add_argument("--mod", help="só os mods com este pedaço no nome")
+    p.add_argument("--motivos", type=Path, help="docs/historia-motivos.json: saída 1 se houver GRAVE sem motivo")
+    p.add_argument("--ler", type=Path, help="não compara de novo: usa este JSON já gravado (com --motivos)")
     a = p.parse_args(argv)
-    r = comparar(a.antes.resolve(), a.depois.resolve(), a.mod, lambda x: print(x, file=sys.stderr))
+    r = json.loads(a.ler.read_text()) if a.ler else comparar(a.antes.resolve(), a.depois.resolve(), a.mod, lambda x: print(x, file=sys.stderr))
     if a.json:
         a.json.write_text(json.dumps(r, ensure_ascii=False, indent=1))
+    if a.motivos:
+        falta = sem_motivo(r["achados"], json.loads(a.motivos.read_text(encoding="utf8")))
+        graves = sum(x[0] == "GRAVE" for l in r["achados"].values() for x in l)
+        print(f"{graves} mudanças graves; componentes com alguma sem motivo: {len(falta)}")
+        for c, f in falta.items():
+            print("  ", c, f)
+        if a.ler:
+            return int(bool(falta))
     t = documento(r)
     if a.md:
         a.md.write_text(t)
     print(t)
-    return 0
+    return int(bool(a.motivos and falta))
 
 
 if __name__ == "__main__":

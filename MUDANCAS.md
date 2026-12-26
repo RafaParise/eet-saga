@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P87: motivo escrito e cobrado por programa para cada mudança grave
+- P199: SRD 3.5 conferido linha por linha na fonte (90 características); o programa compara o nível do jogo com o do livro
+- Defeito da Dureza na exportação anotado
+- P166: os seis jogos certos na semente 166
+- Interface: a conferência aceita faltar a janela dos talentos antes do 1360 (P89)
 - Montagem: o 1360 (talentos) entra por último, depois do 990 e do 1100, gerado na hora
 - Talentos: o 1360 serve antes ou depois da interface, e a janela escura funciona (P89)
 - P199: Aura de Proteção do paladino, do Player's Handbook (1390), provada em jogo; livros_classes.py confere o que o livro dá a cada classe

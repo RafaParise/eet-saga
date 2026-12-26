@@ -251,7 +251,24 @@ def nomes_de(cre, tlk):
     return sorted({tlk[n].strip() for n in struct.unpack_from("<II", cre, 8) if 0 <= n < len(tlk) and tlk[n].strip()})
 
 
-def fases(area, postos, gente, blocos, no_save, pedra, nomes, calma=1):
+def roteiro_novo(l, nome):
+    """{nivel de roteiro: arquivo} que o jogo da a pessoa antes do Trono de Bhaal: quem e do BG2 troca o dele pelo XXXX25 (ar4000 e ar4500); quem veio do BG1 e de Dragonspear perde todos (univo_continuidade, ar0406)"""
+    novo = next((x for x in (nome[:4] + "25", nome[:5] + "25") if l.ler(x, "bcs")), None)  # a Hexxat e hexxa25
+    return {"OVERRIDE": novo} if novo else {n: "" for n in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")}
+
+
+def passagem(gente, no_save, postos, roteiros, base="BG2600"):
+    """[fase] que faz pela pessoa o que a historia faz antes do capitulo 21 (Amkethran). Sem isso o roteiro do BG1 manda DestroySelf em quem esta fora da equipe a partir do capitulo 14 (no do BG2, do 20):
+    em 26/12 so o tob falhava, com Corwin e Glint sumidos e os outros sem area no save. Era a prova levando gente do prologo ao capitulo 21."""
+    out = []
+    for (q, arq), (x, y) in zip(gente.items(), postos):
+        um = lambda a: E(f'ActionOverride("{q}",{a})')  # noqa: E731, B023
+        out.append((400, (E(f'MoveGlobal("{base}","{q}",[{x}.{y}])') if q in no_save else f"C:CreateCreature('{arq}') " + um("MakeGlobal()")) + " " + um("SetNumTimesTalkedTo(1)")))
+        out.append((400, " ".join(um(f'ChangeAIScript("{s}",{n})') for n, s in roteiros[q].items()) + " " + um("SetNumTimesTalkedTo(1)")))
+    return [*out, (2500, "uvLog('passagem')")]
+
+
+def fases(area, postos, gente, blocos, no_save, pedra, nomes, calma=1, antes=()):
     """calma: quantas vezes mais devagar entre chegar e tirar (1 = no limite do motor; 3 = ritmo de gente). gente = {nome: ficha a criar}; no_save = nomes que o save ja traz; pedra = os que nascem petrificados"""
     um = lambda q, a: E(f'ActionOverride("{q}",{a})')  # noqa: E731
     salva = E("SaveGame(1)")
@@ -262,9 +279,9 @@ def fases(area, postos, gente, blocos, no_save, pedra, nomes, calma=1):
     da_lua = lambda z: "{" + ",".join(f"'{q}'" for q in z) + "}"  # noqa: E731
     calmo = lambda vaga, x: f"if uvPreso({vaga}) then return end " + x  # noqa: E731
     quem_e = "uvGente = {" + ",".join(f"{{nome='{q}', nomes={lista(q)}, vem=function() {chama(q)} end}}" for q in gente) + "} "
-    out = [(12000, quem_e + f"uvA('SetGlobal(\"UVP166\",\"GLOBAL\",1)') uvC:MoveToArea('{area}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x0}.{y0}]))"))]
+    out = [(500, "uvA('SetGlobal(\"UVP166\",\"GLOBAL\",1)')"), *antes, (12000, quem_e + f"uvC:MoveToArea('{area}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x0}.{y0}]))"))]
     for q, arq in gente.items():
-        out.append((400, chama(q) if q in no_save else f"C:CreateCreature('{arq}') " + um(q, f"JumpToPoint([{onde[q][0]}.{onde[q][1]}])")))
+        out.append((400, chama(q) if q in no_save or antes else f"C:CreateCreature('{arq}') " + um(q, f"JumpToPoint([{onde[q][0]}.{onde[q][1]}])")))
     out += [(2500, E(f'ActionOverride(Player1,ReallyForceSpell("{q}",WIZARD_STONE_TO_FLESH))')) for q in gente if q in pedra]
     out += [(1500, " ".join(um(q, "SetNumTimesTalkedTo(1)") for q in gente)), (5000, salva), (300, "uvLog('chegada')")]
     for b, bloco in enumerate(blocos):
@@ -494,7 +511,9 @@ def main(argv=None):
     if not a.so_comparar:
         casos = {}
         for j in a.jogos:
-            casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), {q: fichas[q] for q in grupos[j]}, planos[j][:a.ate], no_save, pedra, {q: nomes_de(l.ler(fichas[q], "cre"), l.tlk) for q in grupos[j]}, a.calma)
+            gente = {q: fichas[q] for q in grupos[j]}
+            antes = passagem(gente, no_save, lugares(l, "bg2600", POR_PARTIDA), {q: roteiro_novo(l, q) for q in gente}) if j == "tob" else ()
+            casos[j] = fases(AREAS[j], lugares(l, AREAS[j].lower(), 1 + POR_PARTIDA), gente, planos[j][:a.ate], no_save, pedra, {q: nomes_de(l.ler(fichas[q], "cre"), l.tlk) for q in grupos[j]}, a.calma, antes)
         r = p.rodar(a.copia, a.destino, casos, {j: passos(a.ate, a.calma) for j in casos}, base=a.base, ganchos={**GANCHOS, **p.CAPITULO}, juntos=a.juntos, extra=AJUDA, prazo=1100)
         for j, z in r.items():
             print(*(f"{j}: {x}" for x in z if x.startswith("ERRO")), sep="\n", end="\n" if any(x.startswith("ERRO") for x in z) else "")

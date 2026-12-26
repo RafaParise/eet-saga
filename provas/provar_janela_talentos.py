@@ -3,6 +3,9 @@
 
   escura   a mesma janela na interface de antes do Icewind Dale 2 (o ui.menu guardado pelo iwd2_ui, com o botao e a janela do talentos.tph). Marca Dureza na janela e le o save
   exporta  da Dureza e Diplomacia, exporta, comeca outro jogo com o personagem exportado e le o save novo
+  tudo     TODOS os talentos e pericias num personagem so: antes de exportar, depois de importar e depois de carregar tem de haver os mesmos efeitos, poderes e variaveis, e a vida da Dureza uma vez so
+  velho    quem exportou com a Dureza de antes do conserto (a escolha na ficha e a vida sem ela) recebe os pontos uma vez
+  morre    equipe de seis: o 2o ganha Dureza, morre e volta por Ressuscitar; tres saves: com a vida, morto sem ela, vivo com ela outra vez
   ordem    equipe de seis (--seis SAVE): marca Dureza no 1o e troca o 1o com o 4o retrato ENQUANTO a escolha ainda esta na fila; no save so ele pode te-la, no lugar novo
 Uso: python3 provar_janela_talentos.py COPIA DESTINO [--casos escura,exporta,ordem] [--seis SAVE] [--so-comparar]    ~1,5 min por caso
 Saida 0 = certo; 1 = errado; 2 = falta prova. As fotos ficam no DESTINO, para olhar.
@@ -27,9 +30,19 @@ ACHA = ("function ui2EquipePrimeiro() local n for i, c in ipairs(character_selec
 SALVA = [(3000, E("SaveGame(1)")), (1500, "uvLog('salvo.')"), (400, "uvLog('fim')")]
 # marca Dureza pelo Lua da propria janela: o alvo da prova e a entrega; o clique ja esta provado na outra interface
 MARCA = "for l, i in ipairs(uvTalVistos) do if uvTal[i].n == 69 then uvTalClica(l, 2) end end"
+TODOS = [g.nome(n, k) for n in g.TALENTOS for k in ((1, 2) if n == 69 else (1,))] + [gp.nome(n, k) for n in gp.PERICIAS for k in ((1, 2, 3, 4) if n == 1 else (4,))]
+DA_TUDO = [(400, " ".join(E(f'ActionOverride(Player1,ApplySpellRES("{m}",Myself))') for m in TODOS[i:i + 8])) for i in range(0, len(TODOS), 8)]
+CARREGA = [(9000, "uvLog('esperou')"), *SALVA]
 FASES = {
+    "tudo": [*DA_TUDO, (9000, "uvLog('dados')"), (3000, E("SaveGame(1)")), (1500, "uvLog('salvo.')"), (300, CALA + " " + ACHA)],
+    "volta": CARREGA,
+    # a Dureza de antes: so a variavel, sem vida nem estado, como chegava num jogo novo
+    "velho": [(1500, E('ActionOverride(Player1,SetGlobal("UVQ69","LOCALS",1))')), *CARREGA],
     "escura": [(9000, "uvLog('pronto')"), (400, "local a = uvTalAbre function uvTalAbre() a() " + MARCA + " uvLog('aberta') end"), (9000, "uvLog('armado')"), *SALVA],
     "exporta": [(1500, E(f'ActionOverride(Player1,ApplySpellRES("{g.nome(69, 1)}",Myself))')), (1500, E(f'ActionOverride(Player1,ApplySpellRES("{gp.nome(4, 4)}",Myself))')), (3000, "uvLog('postos')"), (300, CALA + " " + ACHA)],
+    "morre": [(1500, E(f'ActionOverride(PartySlot2,ApplySpellRES("{g.nome(69, 1)}",Myself))')), (9000, "uvLog('dados')"), (3000, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), (4000, "uvLog('copia1')"),
+              (4000, E("Kill(PartySlot2)")), (3000, E("SaveGame(1)")), (1500, "uvLog('salvo2.')"), (4000, "uvLog('copia2')"),
+              (12000, E('ActionOverride(PartySlot1,ReallyForceSpellRES("SPPR712",PartySlot2))')), (3000, E("SaveGame(1)")), (1500, "uvLog('salvo3.')"), (400, "uvLog('fim')")],
     "ordem": [(9000, "uvLog('lidos')"),
               # a troca acontece no instante em que a escolha entra na fila, antes de qualquer entrega
               (400, "local a = uvAparEntrega function uvAparEntrega(...) a(...) uvLog('naFila ' .. #uvFila) worldScreen:SwapPortraits(3, 0) uvLog('trocou') end"),
@@ -38,12 +51,21 @@ FASES = {
 }
 
 
+IMPORTA = (f"{f.FICHA} clique:CHARACTER/EXPORT_BUTTON espera:2 foto:exportar clique:CHARACTER_EXPORT/DONE_BUTTON espera:2 tecla:Escape espera:1.5 "
+           f"{f.OPCOES} espera:2 clique:ESC_MENU/QUIT_GAME_BUTTON espera:2 clique:642,393 espera:5 {f.campanha('bg1')} {f.CRIAR} foto:lista clique:640,156 espera:0.8 foto:escolhido clique:CHARACTER_SELECT/IMPORT_BUTTON "
+           f"{f.APARENCIA} {f.JOGAR} espera:20 {f.FICHA} foto:ficha tecla:Escape espera:3 clique:1198,554 espera:5 foto:gravou saves:s1,1")
+
+
 def passos():
     return {
+        "tudo": f"log:UVREF.dados log:UVREF.salvo[.] saves:s0,1 {IMPORTA}",
+        "volta": "log:UVREF.salvo[.] saves:s0,1 log:UVREF.fim",
+        "velho": "log:UVREF.salvo[.] saves:s0,1 log:UVREF.fim",
         "escura": f"log:UVREF.armado {f.FICHA} foto:ficha clique:CHARACTER/uvTalBotao espera:1.5 foto:janela clique:UV_TALENTOS/DONE_BUTTON espera:1 tecla:Escape espera:1 log:UVREF.salvo[.] saves:s0,0 {f.FICHA} foto:depois",
         "exporta": f"log:UVREF.postos espera:3 {f.FICHA} clique:CHARACTER/EXPORT_BUTTON espera:2 foto:exportar clique:CHARACTER_EXPORT/DONE_BUTTON espera:2 foto:exportou tecla:Escape espera:1.5 "
                    f"{f.OPCOES} espera:2 clique:ESC_MENU/QUIT_GAME_BUTTON espera:2 clique:642,393 espera:5 {f.campanha('bg1')} {f.CRIAR} foto:lista clique:640,156 espera:0.8 foto:escolhido clique:CHARACTER_SELECT/IMPORT_BUTTON {f.APARENCIA} {f.JOGAR} espera:14 {f.FICHA} foto:ficha "
                    "tecla:Escape espera:3 clique:1198,554 espera:5 foto:gravou saves:s1,1",
+        "morre": "log:UVREF.salvo1[.] saves:s1,1 log:UVREF.salvo2[.] espera:2 saves:s2,1 log:UVREF.salvo3[.] espera:2 saves:s3,1 log:UVREF.fim foto:fim",
         "ordem": "log:UVREF.lidos log:UVREF.salvo[.] saves:s0,0 tecla:r espera:2 foto:primeiro clique:969,551 espera:1 foto:quarto",
     }
 
@@ -71,17 +93,73 @@ def equipe(gam):
     return [x[1:] for x in sorted(out)]
 
 
+def retrato(pasta, qual=0):
+    """o que os talentos deixaram no 1o da equipe: efeitos {(operacao, valor, tipo, magia)}, poderes {magia: usos}, variaveis e a vida maxima de base"""
+    x = ultima(pasta)
+    if not x:
+        return None
+    gam = (x / "BALDUR.gam").read_bytes()
+    o, = struct.unpack_from("<I", gam, 0x20)
+    n, = struct.unpack_from("<I", gam, 0x24)
+    o = next(o + 0x160 * i for i in range(n) if struct.unpack_from("<H", gam, o + 0x160 * i + 2)[0] == qual)
+    c, t = struct.unpack_from("<II", gam, o + 4)
+    cre = gam[c:c + t]
+    eo, en = struct.unpack_from("<II", cre, 0x2C4)
+    efs = sorted((struct.unpack_from("<I", cre, z + 8)[0], *struct.unpack_from("<ii", cre, z + 0x14), m) for z in range(eo, eo + 264 * en, 264)
+                 for m in [cre[z + 0x8C:z + 0x94].split(b"\0")[0].decode("latin1").upper()] if m.startswith(("UVQ", "UVP")))
+    return {"efeitos": efs, "poderes": d.poderes_de(cre), "variaveis": equipe(gam)[qual][1], "morto": bool(struct.unpack_from("<I", cre, 0x20)[0] & 0xFC0), "vida de base": struct.unpack_from("<H", cre, 0x26)[0]}
+
+
+def vida_posta(r):
+    return [(v, m) for op, v, _, m in r["efeitos"] if op == 18]
+
+
+def julgar_tudo(destino):
+    antes, depois, volta = (retrato(destino / x) for x in ("tudo/s0", "tudo/s1", "volta/s0"))
+    if not antes or not depois:
+        yield None, f"tudo: faltou save (antes {bool(antes)}, importado {bool(depois)})"
+        return
+    yield len(antes["variaveis"]) >= len(g.TALENTOS) + len(gp.PERICIAS), f"tudo: {len(antes['variaveis'])} escolhas na ficha antes de exportar"
+    yield vida_posta(antes) == [(6, "UVQ69V2")], f"tudo: vida da Dureza 2 antes de exportar: {vida_posta(antes)}"
+    for rotulo, outro in (("importar", depois), ("gravar e carregar", volta)):
+        if outro is None:
+            yield None, f"tudo: sem o save de {rotulo}"
+            continue
+        for k in ("efeitos", "poderes", "variaveis"):
+            a, b = antes[k], outro[k]
+            falta = [x for x in a if x not in b] if k == "efeitos" else {x: (n, b.get(x)) for x, n in a.items() if b.get(x) != n}
+            sobra = [x for x in b if x not in a] if k == "efeitos" else {x: n for x, n in b.items() if x not in a}
+            yield not falta and not sobra and len(a) == len(b), f"tudo, {rotulo}: {k} {len(a)} e {len(b)}" + (f"; faltou {str(falta)[:300]}; a mais {str(sobra)[:300]}" if falta or sobra else "")
+
+
 def saves(pasta):
     return [x for x in Path(pasta).glob("0*") if (x / "BALDUR.gam").is_file()]
 
 
+def ultima(pasta):
+    """a gravacao mais nova da prova: a 2a rapida ganha "-2" no nome, e a pasta guarda todas"""
+    return max((x for x in saves(pasta) if x.name.startswith("000000001")), key=lambda x: (len(x.name), x.name), default=None)
+
+
 def novo(pasta):
-    xs = [x for x in saves(pasta) if x.name.startswith("000000001")]
-    return equipe((xs[0] / "BALDUR.gam").read_bytes()) if xs else None
+    x = ultima(pasta)
+    return equipe((x / "BALDUR.gam").read_bytes()) if x else None
 
 
 def julgar(destino, casos):
     for caso in casos:
+        if caso == "tudo":
+            yield from julgar_tudo(destino)
+            continue
+        if caso == "morre":
+            rs = [retrato(destino / f"morre/s{i}", 1) for i in (1, 2, 3)]
+            v = [r and (r["morto"], vida_posta(r)) for r in rs]
+            yield (None if None in v else v[0] == v[2] == (False, [(3, "UVQ69V1")]) and v[1][0]), f"morre: (morto?, vida da Dureza) antes, morto e de volta: {v}"
+            continue
+        if caso == "velho":
+            r = retrato(destino / "velho/s0")
+            yield (None if r is None else vida_posta(r) == [(3, "UVQ69V1")]), f"velho: {r and vida_posta(r)}, esperado 3 pontos uma vez"
+            continue
         eq = novo(destino / caso / ("s1" if caso == "exporta" else "s0"))
         if not eq:
             yield None, f"{caso}: sem save novo"
@@ -108,11 +186,15 @@ def main(argv=None):
     if not a.so_comparar:
         menu = next(x for x in (copia / "override").iterdir() if x.name.lower() == "ui.menu")
         original, ps = menu.read_bytes(), passos()
-        for caso in casos:
+        for caso in [y for x in casos for y in ((x, "volta") if x == "tudo" else (x,))]:
+            base = a.seis if caso in ("ordem", "morre") else ultima(destino / "tudo/s1") if caso == "volta" else p.BASE
+            if base is None:
+                print("  volta: nao ha o save do importado", flush=True)
+                continue
             try:
                 if caso == "escura":
                     menu.write_text(menu_escuro(copia), encoding="utf-8", errors="surrogateescape")
-                for y in p.rodar(copia, destino, {caso: FASES[caso]}, {caso: ps[caso]}, base=a.seis if caso == "ordem" else p.BASE, juntos=1)[caso]:
+                for y in p.rodar(copia, destino, {caso: FASES[caso]}, {caso: ps[caso]}, base=base, juntos=1)[caso]:
                     print(f"  {caso}: {y}", flush=True)
             finally:
                 menu.write_bytes(original)

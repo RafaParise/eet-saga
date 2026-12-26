@@ -153,3 +153,11 @@ def test_culpa_do_mod_certo(tmp_path, monkeypatch):
     comps, sem = H.componentes(a, d)
     assert [(H.curto(t), n) for t, n, _ in comps] == [("um", 0), ("dois", 3)] and [H.curto(t) for t, _ in sem] == ["tres"]
     assert comps[0][2]["X.DLG"] is None and comps[1][2]["X.DLG"].read_text() == "guarda"
+
+
+def test_sem_motivo():
+    a = {"scs #1": [["GRAVE", "roteiro", "X"], ["GRAVE", "fala trocada", "Y"], ["LEVE", "outra", "Z"]], "nosso #2": [["GRAVE", "fala trocada", "Y"]]}
+    m = {"scs": {"tipos": ["roteiro"], "motivo": "luta"}, "nosso #2": {"motivo": "pedido"}}
+    assert H.sem_motivo(a, m) == {"scs #1": {"fala trocada": 1}}
+    assert H.sem_motivo(a, {**m, "scs #1": {"motivo": "lida"}}) == {}
+    assert H.sem_motivo({"nosso #2": a["nosso #2"]}, {"nosso #2": {"motivo": ""}}) == {"nosso #2": {"fala trocada": 1}}
