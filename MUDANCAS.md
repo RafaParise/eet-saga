@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P175: a cena de derrota recomeçava sozinha e a tela de fim nunca abria (1460), provado em jogo; P35: 12 despedidas a mais (1450, do parise-linux); P87: ação da Brandi mal escrita no 1430, e a instalação agora recusa PARSE ERROR
 - P35: Sequestro do Boo provado em jogo nos 6 casos (1440); roteiro sai antes do LeaveParty nas 49 despedidas (1450); 1470, 1480 e 1490 no tp2, na ordem e na bateria
 - P180: a equipe da prova não morre por dreno nem por dano
 - P166: o protagonista da prova de recrutas aguenta as brigas entre eles

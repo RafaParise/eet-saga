@@ -963,7 +963,7 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~wweboo.itm~ AND FILE_EXISTS_IN_GAME ~ar04
 INCLUDE ~univo_eet/lib/boo_volta.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// P35: as 49 falas de despedida que ainda perdiam alguem para sempre (BG1, BG2 e Throne of Bhaal). Depois de quem mexe nas conversas. Os .dlg saem de ferramentas/gerar_saidas.py montar, na hora
+// P35: as 61 falas de despedida (12 delas de quem ja estava fora da equipe) que ainda perdiam alguem para sempre (BG1, BG2 e Throne of Bhaal). Depois de quem mexe nas conversas. Os .dlg saem de ferramentas/gerar_saidas.py montar, na hora
 // (instalar_na_prova.sh): cada saida e achada pela acao e pelo texto da fala. Confere: ferramentas/gerar_saidas.py conferir JOGO sai 0
 BEGIN @987 DESIGNATED 1450 LABEL ~univo_eet-toda-saida-tem-volta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

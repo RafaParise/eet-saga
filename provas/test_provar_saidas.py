@@ -55,3 +55,18 @@ def test_rumo_segue_ate_a_volta():
 def test_visita_so_onde_a_prova_a_pede():
     vai = lambda c: "MoveToArea('AR4500')" in q.fases(c)[1][1] and "MoveToArea('AR5000')" in q.fases(c)[3][1]  # noqa: E731
     assert vai("aerie-depois") and vai("aerie-antes") and not vai("jaheira-depois")
+
+
+def test_remendo_troca_so_a_acao_de_saida():
+    d = q.conversa(77, 'SetGlobal("A","LOCALS",1)\nEscapeArea()')
+    novo = 'SetGlobal("A","LOCALS",1)\nEscapeAreaMove("AR0406",1,2,S)'
+    (gat, ts, texto), = s.ler_dlg(q.remendar(d, 0, novo))
+    assert (gat, texto, ts[0][1], len(ts)) == ("True()", 77, novo, 1)
+    for ruim, acoes in ((d, "A() B()"), (q.conversa(77, "JoinParty()"), novo)):
+        with pytest.raises(ValueError):
+            q.remendar(ruim, 0, acoes)
+
+
+def test_quem_ja_saiu_fala_sozinho():
+    tem = lambda c, x: any(x in y for _t, y in q.fases(c))  # noqa: E731
+    assert tem("familia-depois", "KeldornLeave") and not tem("familia-depois", "StartDialogOverride") and tem("jaheira-depois", "StartDialogOverride")

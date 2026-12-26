@@ -6,9 +6,11 @@ Depois o grupo vai ao lugar onde ela deveria estar e chama. "antes" = as acoes d
   jaheira 527, corpo do Khalid   nalia 5, entrada da fortaleza   hexxat 350, Cabrina   aerie 290, Saradush (Throne of Bhaal)   edwin 282, troca pela Neera (BG1)
   keldorn  sai pela 7, volta, e sai de novo pela 42 (suspeita: a volta so roda uma vez)
            (a Aerie entra na equipe no Plano de Bolso, antes de Saradush, como no jogo: MoveBetweenAreas so leva a area ja visitada, e aerie.bcs apaga quem nao veio com o grupo)
+  anomen   ANOMENP 5 e  familia  KELDORP 20 (Keldorn): fala de quem JA saiu da equipe. O jogo abre o dialogo de espera sozinho quando a pessoa sai, entao aqui
+           quem roda e o dialogo inteiro da copia com so aquela acao trocada (e devolvido no fim); fala postica por cima dele trava as duas (visto em 26/12)
   enterro  Nalia 89: CONTROLE, tem de voltar sozinha sem conserto nenhum. Se nao voltar, a leitura dos arquivos inteira precisa ser revista.
 As falas "antes" saem de --original, um jogo SEM o conserto (so leitura); as "depois" sao elas com o conserto, e tem de ser iguais as instaladas se a COPIA tiver o 1450.
-Uso: ~/.cache/eet-vaga.sh python3 provar_saidas.py COPIA DESTINO [--casos A,B] [--so-comparar]      13 partidas de ~2 min. OLHAR AS FOTOS.
+Uso: ~/.cache/eet-vaga.sh python3 provar_saidas.py COPIA DESTINO [--casos A,B] [--so-comparar]      17 partidas de ~2 min. OLHAR AS FOTOS.
 Saida 0 = o antes some, o depois volta e o controle volta; 1 = diferente disso; 2 = falta prova.
 """
 import argparse
@@ -50,8 +52,12 @@ CASOS = {
     "edwin": ("Edwin", "EDWIN", "BG1", 2, "BG2300", [("edwinj", 282, 0, "BG2301")], ["edwinp_"]),
     "keldorn": ("Keldorn", "KELDOR8", "SOA", 14, "AR0500", [("keldorj", 7, 9000, "AR0903"), ("keldorj", 42, 24000, "AR0903")], ["keldorp"]),
 }
+CASOS["anomen"] = ("Anomen", "ANOMEN8", "SOA", 14, "AR0500", [("anomenp", 5, 0, "AR0406")], ["anomenp"])
 CONTROLE = "enterro"
-RODAR = ("enterro-antes", "jaheira-antes", "jaheira-depois", "nalia-antes", "nalia-depois", "hexxat-antes", "hexxat-depois", "aerie-antes", "aerie-depois", "edwin-antes", "edwin-depois", "keldorn-antes", "keldorn-depois")
+CASOS["familia"] = ("Keldorn", "KELDOR8", "SOA", 14, "AR0500", [("keldorp", 20, 9000, "AR1003")], ["keldorp"])
+FORA = {"anomen": ('SetGlobal("SaerkPlot","GLOBAL",1)', 'SetGlobal("TalkedCor","GLOBAL",0)'),  # o gatilho da despedida, aceso antes de a pessoa sair
+        "familia": ('SetGlobal("KeldornLeave","GLOBAL",4)',)}  # a primeira resposta da 19 leva a 20
+RODAR = ("enterro-antes", "jaheira-antes", "jaheira-depois", "nalia-antes", "nalia-depois", "hexxat-antes", "hexxat-depois", "aerie-antes", "aerie-depois", "edwin-antes", "edwin-depois", "keldorn-antes", "keldorn-depois", "anomen-antes", "anomen-depois", "familia-antes", "familia-depois")
 VISITA = {"aerie": "AR4500"}  # em Throne of Bhaal o Plano de Bolso vem antes de Saradush
 
 
@@ -65,9 +71,12 @@ def consertar(acoes, conserta):
     return acoes
 
 
+DUAS_NA_LINHA = s.DUAS
+
+
 def conversa(texto, acoes):
     """um .dlg de uma fala so, com o texto e as acoes dadas. O motor le UMA acao por linha: na mesma linha, so a primeira roda (visto em 26/12, e nenhuma das 2324 saidas do jogo tem duas)"""
-    if re.search(r"\)[ \t]+\w+\(", acoes):
+    if DUAS_NA_LINHA.search(acoes):
         raise ValueError("duas acoes na mesma linha: o jogo so faria a primeira")
     g, a = b"True()", acoes.encode("latin-1")
     fim = 0x34 + 16 + 32
@@ -79,19 +88,41 @@ def conversa(texto, acoes):
 def saida_de(l, dlg, fala):
     """(texto, acoes) da saida desta fala, lidos da copia"""
     _g, ts, texto = s.ler_dlg(l.ler(dlg, "dlg"))[fala]
-    return texto, next(a.strip() for c, a, _p, _n in ts if "leaveparty" in a.lower() and not s.DESLIGADA.search(c))
+    return texto, next(a.strip() for c, a, _p, _n in ts if ("leaveparty" in a.lower() or s.FORA.search(a) or s.LIMBO.search(a)) and not s.DESLIGADA.search(c))
 
 
-def montar(l, casos, respostas):
-    """{arquivo: conteudo}"""
+def remendar(d, fala, acoes):
+    """o mesmo .dlg com a acao de saida desta fala trocada: o texto novo vai para o fim do arquivo, e so o endereco dele muda"""
+    if DUAS_NA_LINHA.search(acoes):
+        raise ValueError("duas acoes na mesma linha: o jogo so faria a primeira")
+    os_, _nt, ot = struct.unpack_from("<3I", d, 12)
+    oa = struct.unpack_from("<I", d, 0x28)[0]
+    pt, nt = struct.unpack_from("<II", d, os_ + 16 * fala + 4)
+    for k in range(pt, pt + nt):
+        f, ia = struct.unpack_from("<I", d, ot + 32 * k)[0], struct.unpack_from("<I", d, ot + 32 * k + 16)[0]
+        if f & 4:
+            o, n = struct.unpack_from("<II", d, oa + 8 * ia)
+            velha = d[o:o + n].decode("latin-1")
+            if "leaveparty" in velha.lower() or s.FORA.search(velha) or s.LIMBO.search(velha):
+                a, b = acoes.encode("latin-1"), bytearray(d)
+                struct.pack_into("<II", b, oa + 8 * ia, len(d), len(a))
+                return bytes(b) + a
+    raise ValueError(f"a fala {fala} nao tem saida")
+
+
+def montar(l, casos, respostas, copia=None):
+    """{arquivo: conteudo}; l = o jogo sem o conserto, copia = onde se joga (so os casos de FORA usam)"""
     out = {}
     for caso in casos:
         nome, quando = caso.split("-")
         for i, (dlg, fala, _t, _a) in enumerate(CASOS[nome][5]):
             texto, acoes = saida_de(l, dlg, fala)
+            r_ = respostas[f"{dlg}:{fala}"]
+            if r_.get("conserta") and s.marca(acoes) not in r_["marcas"]:
+                raise ValueError(f"{dlg} {fala}: o jogo de --original ja tem o conserto, ou outra acao; usar um sem o 1450")
             if quando != "antes":
                 acoes = consertar(acoes, respostas[f"{dlg}:{fala}"].get("conserta", []))
-            out[f"UVS{RODAR.index(caso)}{i}.dlg"] = conversa(texto, acoes)
+            out.update({f"{dlg}.dlg": remendar(copia.ler(dlg, "dlg"), fala, acoes)} if nome in FORA else {f"UVS{RODAR.index(caso)}{i}.dlg": conversa(texto, acoes)})
     return out
 
 
@@ -149,8 +180,10 @@ def fases(caso):
     if visita:  # quem chega a Saradush passou antes pelo Plano de Bolso NA EQUIPE: e la que o jogo troca o roteiro dela pelo de Throne of Bhaal; sem isso o roteiro antigo a apaga (K#PartyToB)
         out += [(9000, f"game:SelectAll() uvC:MoveToArea('{area}')"), (6000, "uvLog('chegou')")]
     out += [(5000, grava), (500, "uvLog('dentro.')")]
+    sozinho = FORA.get(caso.split("-")[0])
     for i, (_d, _f, tempo, onde) in enumerate(saidas):
-        out += [(9000, eu(quem, f'StartDialogOverride("UVS{RODAR.index(caso)}{i}",Player1)')), (3500, f"uvVe({i})"), (300, f"uvLog('tela{i}.')"), (2500, "uvSegue(true)")]
+        abre = " ".join(E(x) for x in sozinho) + " " + eu(quem, "LeaveParty()", "SetLeavePartyDialogFile()") if sozinho else eu(quem, f'StartDialogOverride("UVS{RODAR.index(caso)}{i}",Player1)')
+        out += [(9000, abre), (3500, f"uvVe({i})"), (300, f"uvLog('tela{i}.')")] + [(2500, "uvSegue(true)")] * (3 if sozinho else 1)
         out += [(12000, E(f"AdvanceTime({tempo})"))] if tempo else [(9000, "uvLog('espera')")]
         out += [(3000, f"game:SelectAll() uvC:MoveToArea('{onde}')"), (12000, grava), (500, f"uvLog('la{i}.')"), (9000, eu(quem, "StartDialogNoSet(Player1)")), (3500, f"uvVe('volta{i}')"), (300, f"uvLog('chama{i}.')")]
         out += [(1800, "uvSegue()")] * 8 + [(5000, grava), (500, f"uvLog('volta{i}.')")]
@@ -195,11 +228,16 @@ def julgar(casos, estado):
     return out
 
 
+def achar(pasta, nome):
+    """o arquivo com este nome, em maiuscula ou minuscula; se nao existe, o caminho novo"""
+    return next((f for f in pasta.iterdir() if f.name.lower() == nome.lower()), pasta / nome)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("--original", type=Path, default=Path.home() / "Jogos/_prova-iwd2ui")
+    ap.add_argument("--original", type=Path, default=Path.home() / "Jogos/_prova-helm")
     ap.add_argument("--casos", default=",".join(RODAR))
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--juntos", type=int, default=1)
@@ -211,18 +249,22 @@ def main(argv=None):
         from lojas_itens import Leitor
         l = Leitor(o.copia)
         bons = "uvBom = {" + ", ".join(json.dumps(x, ensure_ascii=False) for x in sorted({x for c in casos for x in respostas_boas(l, CASOS[c.split("-")[0]][6])})) + "}\n"
-        arq = montar(Leitor(o.original), casos, json.loads(s.RESPOSTAS.read_text(encoding="utf-8")))
+        o_jogo, resp = Leitor(o.original), json.loads(s.RESPOSTAS.read_text(encoding="utf-8"))
         faltam = [c for c in {CASOS[c.split("-")[0]][1] for c in casos} if not l.ler(c.lower(), "cre")]
         if faltam:
             sys.exit(f"ficha que nao existe: {faltam}")
-        try:
-            for n, b in arq.items():
-                (o.copia / "override" / n).write_bytes(b)
-            for n, z in p.rodar(o.copia, o.destino, {c: fases(c) for c in casos}, {c: passos(c) for c in casos}, base=bases(o.destino, casos), juntos=o.juntos, extra=TELA.replace("uvBom = {}\n", bons)).items():
-                print(f"== {n}", *(y[:200] for y in z if y.startswith(("FALA", "escolhe", "ERRO", "nao"))), sep="\n   ")
-        finally:
-            for n in arq:
-                (o.copia / "override" / n).unlink(missing_ok=True)
+        for grupo in [[c for c in casos if c.split("-")[0] not in FORA]] + [[c] for c in casos if c.split("-")[0] in FORA]:  # o dialogo inteiro e um so na copia: um caso por vez
+            arq = montar(o_jogo, grupo, resp, l)
+            antes = {n: f.read_bytes() if (f := achar(o.copia / "override", n)).exists() else None for n in arq}
+            try:
+                for n, b in arq.items():
+                    achar(o.copia / "override", n).write_bytes(b)
+                for n, z in (p.rodar(o.copia, o.destino, {c: fases(c) for c in grupo}, {c: passos(c) for c in grupo}, base=bases(o.destino, grupo), juntos=o.juntos, extra=TELA.replace("uvBom = {}\n", bons)) if grupo else {}).items():
+                    print(f"== {n}", *(y[:200] for y in z if y.startswith(("FALA", "escolhe", "ERRO", "nao"))), sep="\n   ")
+            finally:
+                for n, b in antes.items():
+                    f = achar(o.copia / "override", n)
+                    f.write_bytes(b) if b is not None else f.unlink(missing_ok=True)
     js = julgar(casos, lambda c, q: onde_esta(o.destino, c, q, CASOS[c.split("-")[0]][0]))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'DIFERENTE':9} {z}" for ok, z in js), sep="\n")
     return 2 if any(ok is None for ok, _ in js) else int(not all(ok for ok, _ in js))

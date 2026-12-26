@@ -69,6 +69,11 @@ def cena_presa(ids, texto):
     return INICIO in ids and MATAR in ids and FIM not in ids and any(mata(x, 21) for x in texto.split("AC\n"))
 
 
+def recomeca(ids, texto):
+    """cena que mata o protagonista e pode recomecar com ele morto: nada nela pergunta se ele morreu (StateCheck, 16439), nem grava variavel (30), nem leva o item que a abre (TakePartyItem, 116)"""
+    return INICIO in ids and any(mata(x, 21) for x in texto.split("AC\n")) and not re.search(r"TR\n16439 ", texto) and not ids & {30, 116}
+
+
 def fecha_licenca(texto):
     """a acao SetGlobal("BribedCowled","GLOBAL",2)"""
     return re.search(r'\b2 0 0 0 0 ?"GLOBALBribedCowled" "" AC', texto) is not None
@@ -111,13 +116,15 @@ def conferir(j):
     diz(len(set(bolsa)) == len(bolsa), f"bolsas de Spellhold sem repetir {[k for k, n in collections.Counter(bolsa).items() if n > 1]}")
     trol = sorted(n for n, b in j.todos("cre") if b"idmonhp1" in b.lower())
     diz(not trol or None, f"criaturas com IDMONHP1 (podem nao morrer com a regeneracao do Stratagems): {len(trol)} {trol[:8]}")
-    esquecidos, presas = [], []
+    esquecidos, presas, voltam = [], [], []
     for n, b in j.todos("bcs"):
         if n in ("uddrow1.bcs", "uddrwswd.bcs") and any(mata(a, 24) for _, x in blocos(b) for a in x.split("AC\n")):
             esquecidos.append(n)
         presas += [n for ids, x in blocos(b) if cena_presa(ids, x)]
+        voltam += [n for ids, x in blocos(b) if recomeca(ids, x)]
     diz(not esquecidos, f"nenhum teste esquecido mata o 4o da equipe {esquecidos}")
     diz(not presas, f"toda cena que mata a equipe termina (com a camera da morte do Tweaks, a tela ficaria presa) {presas}")
+    diz(not voltam, f"nenhuma cena que mata a equipe recomeca sozinha (o fim de jogo nunca teria vez) {voltam}")
     solto = [x for _, x in blocos(j.ler("baldur.bcs")) if fecha_licenca(x) and "ENDOFBG1" not in x]
     diz(not solto, "a licenca de magia de Athkatla nao se perde no BG1")
     gorje = [f"{n}: {' '.join(a.split())[:120]}" for n, b in j.todos("dlg") if b"ubgorjecc" in b.lower() for a in acoes(b) if fora_de_ordem(a, "UBGorjeCC")]

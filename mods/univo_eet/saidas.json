@@ -64,6 +64,54 @@
   ]
  },
  {
+  "fala": "anomenp:24",
+  "texto": "Você não tem...? Entendo. Então devo ser rejeitado tanto pela minha dama quanto pela ordem pela qual trabalhei como escravo por anos demais. Que assim seja. Para os Nove Infernos com todos vocês!",
+  "marcas": [
+   "54e2b538"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. Reprovado na Ordem e rejeitado no romance. O gatilho só vale na Ordem (AR0903): não repete na Coroa",
+  "conserta": [
+   {
+    "pessoa": "Anomen",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nEscapeAreaMove(\"AR0406\",1416,1914,S)"
+   }
+  ]
+ },
+ {
+  "fala": "anomenp:5",
+  "texto": "Falso amigo! Irei até meu pai sem você! Detesto pensar que emprestei minha mão a tua causa... reze para que nossos caminhos não se cruzem novamente!",
+  "marcas": [
+   "678c6982"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. O gatilho (AnomenComplain abaixo de 3) continuaria aceso, e ele se despediria de novo a cada conversa: o conserto o fecha",
+  "conserta": [
+   {
+    "pessoa": "Anomen",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"AnomenComplain\",\"LOCALS\",3)\nSetGlobal(\"KickedOut\",\"LOCALS\",1)\nEscapeAreaMove(\"AR0406\",1416,1914,S)"
+   }
+  ]
+ },
+ {
+  "fala": "anomenp:6",
+  "texto": "Nosso período junto foi vil! Da próxima vez que nos encontrarmos, não será sob a aparência de amizade!",
+  "marcas": [
+   "678c6982"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. O gatilho (Pissed) continuaria aceso: o conserto o fecha",
+  "conserta": [
+   {
+    "pessoa": "Anomen",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"Pissed\",\"LOCALS\",0)\nSetGlobal(\"KickedOut\",\"LOCALS\",1)\nEscapeAreaMove(\"AR0406\",1416,1914,S)"
+   }
+  ]
+ },
+ {
   "fala": "baerie25:106",
   "texto": "Talvez nós nos encontraremos novamente, <CHARNAME>. Eu... isto dói demais. Eu tenho que ir.",
   "marcas": [
@@ -614,6 +662,54 @@
   ]
  },
  {
+  "fala": "jaheirap:41",
+  "texto": "Não sei direito para onde irei. Adeus, <CHARNAME>. Eu não acho que nos encontraremos novamente.",
+  "marcas": [
+   "381ac554"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. Fim do romance",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nEscapeAreaMove(\"AR0406\",1544,1866,S)"
+   }
+  ]
+ },
+ {
+  "fala": "jaheirap:44",
+  "texto": "Entendo. Bom, não perderei tempo discutindo. Eu irei... eu não posso ir para os Harpistas aqui. Eu irei... para onde? Adeus, <CHARNAME>, eu duvido que nos encontraremos novamente.",
+  "marcas": [
+   "381ac554"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. Dispensada durante a missão dos Harpistas",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nEscapeAreaMove(\"AR0406\",1544,1866,S)"
+   }
+  ]
+ },
+ {
+  "fala": "jaheirap:62",
+  "texto": "Então... Então isso é um adeus. Apesar de todas as suas palavras, eles estavam certos. Adeus, <CHARNAME>, não te verei novamente.",
+  "marcas": [
+   "946c5bf5"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. Depois do Terminsel, se a pessoa a rejeita",
+  "conserta": [
+   {
+    "pessoa": "Jaheira",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nEscapeAreaMove(\"AR0406\",1544,1866,S)"
+   }
+  ]
+ },
+ {
   "fala": "janj:447",
   "texto": "Oh céus. Acho que é hora de verificar o... ah... ahhhh!",
   "marcas": [
@@ -668,7 +764,7 @@
   "marcas": [
    "f39c8399"
   ],
-  "por": "BG2: a volta existe (ar0903), mas os dois blocos são de uma vez só (KeldornSpawnGuild e KeldornMove), e esta fala não zera nenhum, ao contrário da 38. Se ele já saiu antes para ver a família, [Provável] que não volte. Zerar KeldornSpawnGuild nas duas",
+  "por": "BG2: a volta existe (ar0903), mas os dois blocos são de uma vez só (KeldornSpawnGuild e KeldornMove), e esta fala não zera nenhum, ao contrário da 38. Quem já saiu uma vez para ver a família não volta da segunda (a mesma causa foi vista em jogo na fala 42). Zerar KeldornSpawnGuild",
   "conserta": [
    {
     "pessoa": "Keldorn",
@@ -716,13 +812,45 @@
   "marcas": [
    "1fff131d"
   ],
-  "por": "BG2: a volta existe (ar0903), mas os dois blocos são de uma vez só (KeldornSpawnGuild e KeldornMove), e esta fala não zera nenhum, ao contrário da 38. Se ele já saiu antes para ver a família, [Provável] que não volte. Zerar KeldornSpawnGuild nas duas",
+  "por": "BG2: a volta existe (ar0903), mas os dois blocos são de uma vez só (KeldornSpawnGuild e KeldornMove), e esta fala não zera nenhum, ao contrário da 38. Quem já saiu uma vez para ver a família não volta da segunda. Zerar KeldornSpawnGuild",
   "conserta": [
    {
     "pessoa": "Keldorn",
     "area": "AR0903",
     "antes": "SetGlobalTimer(\"KeldornGuild\"",
     "depois": "SetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0)\nSetGlobalTimer(\"KeldornGuild\""
+   }
+  ]
+ },
+ {
+  "fala": "keldorp:14",
+  "texto": "Argh! Eu não posso aguentar toda essa vergonha, rejeitado tanto pelo amor quanto pelo amigo. Eu te amaldiçoo, assim como fui amaldiçoado!",
+  "marcas": [
+   "59ecba6e"
+  ],
+  "por": "Já está fora da equipe e vai para AR0602 (a masmorra do Irenicus) na posição -1, de onde nenhum roteiro o busca. Recusar ajudá-lo com a esposa. Com o conserto ele fica na Ordem e o pedido (KeldornLeave 1) continua aberto",
+  "conserta": [
+   {
+    "pessoa": "Keldorn",
+    "area": "AR0903",
+    "antes": "EscapeAreaMove(\"AR0602\",-1,-1,N)",
+    "depois": "EscapeAreaMove(\"AR0903\",644,501,S)"
+   }
+  ]
+ },
+ {
+  "fala": "keldorp:20",
+  "texto": "Eu prometi a minhas filhas que as levaria ao circo. Mas não sabia que a oportunidade chegaria tão cedo... Passe bem, <CHARNAME>. Tua bondade não será esquecida.",
+  "marcas": [
+   "31b378ed"
+  ],
+  "por": "Fica com a família e nunca mais aparece: a fala grava KeldornLeave em LOCALS, que ninguém lê, e não arma a volta para casa. O conserto usa as mesmas ações da irmã, a 21: um dia depois ele está em casa (AR1003) e aceita voltar",
+  "conserta": [
+   {
+    "pessoa": "Keldorn",
+    "area": "AR1003",
+    "antes": "SetGlobal(\"KeldornLeave\",\"LOCALS\",6)",
+    "depois": "SetGlobal(\"LadyMaria\",\"GLOBAL\",5)\nSetGlobal(\"KeldornLeave\",\"GLOBAL\",5)\nSetGlobal(\"KeldornSpawnEstate\",\"GLOBAL\",1)\nSetGlobalTimer(\"KeldornSpawnEstateTimer\",\"GLOBAL\",ONE_DAY)"
    }
   ]
  },
@@ -781,6 +909,66 @@
   ]
  },
  {
+  "fala": "naliap:2",
+  "texto": "O quê?! É isso que eu consigo por ajudar as pessoas? Se você passar por uma torre em chamas em tuas viagens lembre-se do que fez hoje! Adeus!",
+  "marcas": [
+   "ef90de28"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. Recusar ajudar a fortaleza. NaliaMove=3 ainda põe o CORPO dela na fortaleza (ar1303) e a dá como morta: o conserto usa o 4, como a NALIAJ 5, e tira a marca",
+  "conserta": [
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"NaliaMove\",\"GLOBAL\",3)",
+    "depois": "SetGlobal(\"NaliaMove\",\"GLOBAL\",4)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",1)",
+    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0)"
+   },
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nEscapeAreaMove(\"AR0406\",1528,1818,S)"
+   }
+  ]
+ },
+ {
+  "fala": "naliap:24",
+  "texto": "Bom, eu não vou ficar aqui esperando para ver o que os Roenalls reservaram para mim. Como você quiser, então... se eu tiver sorte, não nos encontraremos novamente!",
+  "marcas": [
+   "54e2b538"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. Voltou do enterro e foi recusada",
+  "conserta": [
+   {
+    "pessoa": "Nalia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nEscapeAreaMove(\"AR0406\",1528,1818,S)"
+   }
+  ]
+ },
+ {
+  "fala": "valygarp:11",
+  "texto": "Hm.  Um lado teu que eu não havia notado. Muito bem... encontrarei meu próprio caminho, e provavelmente será melhor assim. Eu te desejo boa sorte, <CHARNAME>.",
+  "marcas": [
+   "6dd5c8d9"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. Depois da Esfera Planar, se a pessoa o rejeita. O criado dele (Hervo) segue saindo de cena",
+  "conserta": [
+   {
+    "pessoa": "Valygar",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nEscapeAreaMove(\"AR0406\",1336,1986,S)"
+   }
+  ]
+ },
+ {
   "fala": "viconij:499",
   "texto": "Que tolice da tua parte. Eu gostaria de pensar que você viverá para se arrepender dessa decisão, mas eu duvido que alguém de vocês... viverá.",
   "marcas": [
@@ -793,6 +981,22 @@
     "area": "AR0406",
     "antes": "EscapeArea()",
     "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1480,1962,S)"
+   }
+  ]
+ },
+ {
+  "fala": "viconip:1",
+  "texto": "Bah! Não aguento mais sua presença inútil e covarde! Oloth plynn dos, abbil medíocre. Se nos encontrarmos novamente, será como inimigos!",
+  "marcas": [
+   "61eea69b"
+  ],
+  "por": "Já está fora da equipe e vai embora do jogo; nenhum roteiro ligado a traz. Ofendida ao ser chamada de volta, ou dispensada depois da briga do romance (Left)",
+  "conserta": [
+   {
+    "pessoa": "Viconia",
+    "area": "AR0406",
+    "antes": "EscapeArea()",
+    "depois": "EscapeAreaMove(\"AR0406\",1480,1962,S)"
    }
   ]
  }

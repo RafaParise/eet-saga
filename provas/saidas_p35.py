@@ -47,14 +47,30 @@ def marca(acoes):
     return hashlib.sha1(limpo(acoes).encode()).hexdigest()[:8]
 
 
-def saidas(nome, estados, classe):
-    """uma por LeaveParty que e vai-embora ou some, na ordem do saidas_da_equipe.py da EET"""
+FORA = re.compile(r"(?<![,\w])(EscapeArea(Destroy)?|DestroySelf)\(", re.I)
+LIMBO = re.compile(r'EscapeAreaMove\("\w+",\s*-1,\s*-1', re.I)  # Keldorn: a masmorra do Irenicus sem posicao; so volta se algum roteiro o buscar
+
+
+def saidas(nome, estados, classe, espera=False):
+    """uma por LeaveParty que e vai-embora ou some, na ordem do saidas_da_equipe.py da EET; num dialogo de espera, tambem a de quem ja saiu da equipe e vai embora do jogo"""
     for e, (gat, ts, _r) in enumerate(estados):
         for n, (cond, ac, _p, _s) in enumerate(ts):
             ac = re.sub(r"//[^\n]*", "", ac)
             if "leaveparty" in ac.lower() and (k := classe(re.sub(r"\s*\n\s*", " ", ac))) in ("vai-embora", "some"):
                 for s in SAI.finditer(ac):
                     yield dict(dlg=nome, fala=e, resp=n, quem=(s[1] or "").lower(), classe=k, gatilho=gat, cond=cond, acoes=ac)
+            elif LIMBO.search(ac) or espera and "leaveparty" not in ac.lower() and FORA.search(ac):
+                yield dict(dlg=nome, fala=e, resp=n, quem="", classe="fora", gatilho=gat, cond=cond, acoes=ac)
+
+
+def de_espera(l):
+    """os dialogos que o jogo da a quem saiu da equipe, nas quatro tabelas"""
+    out = set()
+    for t in ("pdialog", "bgdialog", "25dialog"):
+        for x in (l.ler(t, "2da") or b"").decode("latin-1").splitlines()[3:]:
+            if len(x.split()) > 2 and "*" not in x.split()[1]:
+                out.add(x.split()[1].lower())
+    return out
 
 
 def entradas(dlgs):
@@ -93,16 +109,16 @@ def levantar(pasta):
     from lojas_itens import Leitor
     from saidas_da_equipe import classe
     l = Leitor(pasta)
-    dlgs, orig = carregar(l), {}
+    dlgs, orig, espera = carregar(l), {}, de_espera(l)
     for j, p in ORIGINAIS.items():
         if j != "IWD2":
             o = Leitor(g.EET / p)
             o.over = {}  # so os .bif: o override da pasta do BG1 tem 138 mods
-            orig[j] = Counter(limpo(x["acoes"]) for n, es in carregar(o).items() for x in saidas(n, es, classe))
+            orig[j] = Counter(limpo(x["acoes"]) for n, es in carregar(o).items() for x in saidas(n, es, classe, n in espera))
     chega = entradas(dlgs)
     out = []
     for n in sorted(dlgs):
-        for x in saidas(n, dlgs[n], classe):
+        for x in saidas(n, dlgs[n], classe, n in espera):
             x["de"] = [j for j in orig if orig[j][limpo(x["acoes"])]]
             x["raiz"] = raizes(dlgs, chega, (n, x["fala"]))
             x["texto"] = " ".join(l.txt(dlgs[n][x["fala"]][2]).split())
@@ -116,7 +132,7 @@ INFELIZ = re.compile(r"(?<!!)HappinessLT\(Myself,\s*(-?\d+|\w+)\)", re.I)
 RESPOSTAS_CERTAS = {"volta": "volta sozinha", "aceita": "fica como está", "fora": "não é recrutável", "eet": "com a EET (1440)"}
 DUAS = re.compile(r"\)[ \t]+\w+\(")
 LINHA_DUPLA = "duas ações na mesma linha: o motor só faz a primeira"
-FALTA = {"conserto": "falta conserto", "suspeita": "suspeita, ver em jogo"}
+FALTA = {"conserto": "falta conserto", "suspeita": "suspeita, ver em jogo", "decidir": "a EET decide"}
 
 
 def felicidade(l):
@@ -128,14 +144,16 @@ def felicidade(l):
 
 def fechada(x, menor, limites):
     """por que ninguem chega a esta saida, ou vazio"""
-    if DESLIGADA.search(x["cond"]):
-        return "resposta desligada no jogo (condição False())"
-    vivas = [p for p in x["porta"] if not DESLIGADA.search(p)]
-    if not vivas:
-        return "nenhuma conversa ligada chega a esta fala"
     def infeliz(p):
         m = INFELIZ.search(p)
         return m and menor >= (limites[m[1].upper()] if m[1].upper() in limites else int(m[1]))
+    if DESLIGADA.search(x["cond"]):
+        return "resposta desligada no jogo (condição False())"
+    if infeliz(x["cond"]):
+        return f"a resposta só aparece com infelicidade abaixo do que a tabela dá (mínimo {menor})"
+    vivas = [p for p in x["porta"] if not DESLIGADA.search(p)]
+    if not vivas:
+        return "nenhuma conversa ligada chega a esta fala"
     if all(infeliz(p) for p in vivas):
         return f"só com infelicidade abaixo do que a tabela dá (mínimo {menor}, componente 3121 do CDTweaks)"
     return ""
@@ -159,12 +177,27 @@ def provada(prova, ler):
     return any(any(limpo(prova[1]) in limpo(a) for a in ac) and "False()" not in c for c, ac in ler(prova[0]))
 
 
+CEDO = re.compile(r'changeaiscript\("",default\)(?=leaveparty\(\))|actionoverride\("(\w+)",changeaiscript\("",default\)\)(?=actionoverride\("\1",leaveparty\(\)\))')
+
+
+def sem_roteiro_cedo(volta):
+    """a acao como esta, e sem cada ChangeAIScript que o 1450 poe logo antes do LeaveParty() (gerar_saidas.py, cedo): so ele se acrescenta"""
+    onde = [m.span() for m in CEDO.finditer(volta)]
+    for n in range(2 ** min(len(onde), 6)):
+        v = volta
+        for i, (a, b) in reversed(list(enumerate(onde[:6]))):
+            if n >> i & 1:
+                v = v[:a] + v[b:]
+        yield v
+
+
 def consertada(k, r, dlgs):
     """None = a fala nao foi mexida; "" = consertada e certa; texto = consertada e quebrada. Prova: desfeita a troca, a acao volta a ter a marca de antes"""
     dlg, fala = k.split(":")
     if r["resposta"] == "eet":  # 1440: a mesma fala ainda tira a pessoa, mas para um lugar
         ts = dlgs.get(dlg, [])[int(fala):int(fala) + 1]
         ac = [a for _g, xs, _r in ts for _c, a, _p, _s in xs if "leaveparty" in a.lower()]
+        ac = ac or [a for _g, xs, _r in ts for _c, a, _p, _s in xs if re.search(r"EscapeAreaMove|MoveBetweenAreas", a, re.I)]
         certa = bool(ac) and all(re.search(r"EscapeAreaMove|MoveBetweenAreas", a, re.I) for a in ac)
         return (LINHA_DUPLA if any(DUAS.search(a) for a in ac) else "") if certa else None
     achou = []
@@ -176,7 +209,7 @@ def consertada(k, r, dlgs):
                     break
                 volta = volta.replace(limpo(c["depois"]), limpo(c["antes"]))
             else:
-                if r.get("conserta") and marca(volta) in r["marcas"]:
+                if r.get("conserta") and any(marca(v) in r["marcas"] for v in sem_roteiro_cedo(volta)):
                     achou.append(a)
     if not achou:
         return None
@@ -210,7 +243,7 @@ def julgar(xs, respostas, menor, limites, ler, dlgs=None):
             erro = "a saída mudou: rever a resposta"
         elif r["resposta"] == "volta" and not provada(r["prova"], ler):
             erro = "o roteiro que trazia a pessoa de volta não existe ou está desligado"
-        elif r["resposta"] in FALTA and not all(limpo(c["antes"]) in limpo(x["acoes"]) for c in r.get("conserta", [{"antes": "sem conserto escrito"}])):
+        elif r["resposta"] in FALTA and r["resposta"] != "decidir" and not all(limpo(c["antes"]) in limpo(x["acoes"]) for c in r.get("conserta", [{"antes": "sem conserto escrito"}])):
             erro = "o conserto procura uma ação que a fala não tem"
         out.append((x, r["resposta"], r["por"], erro))
     return out, sorted(set(respostas) - usadas - set(feitas))
@@ -220,7 +253,7 @@ def relatorio(js, sobra, jogo):
     nomes = {"fechada": "ninguém chega lá", "consertada": "consertada", **RESPOSTAS_CERTAS, **FALTA}
     t = Counter(r for _x, r, _p, _e in js)
     linhas = ["# As saídas da equipe, uma a uma (P35)", "", f"Gerado por `saidas_p35.py` em cima de `{jogo}`; respostas em `saidas_p35.json`. Não editar à mão. Só leitura.", "",
-              f"{len(js)} saídas em que alguém vai embora ou some: " + ", ".join(f"{n} {nomes.get(k, k)}" for k, n in t.most_common()) + ".",
+              f"{len(js)} despedidas em que alguém vai embora ou some (199 de quem está na equipe e as de quem já saiu dela): " + ", ".join(f"{n} {nomes.get(k, k)}" for k, n in t.most_common()) + ".",
               "Prova de volta = o roteiro que traz a pessoa existe e está ligado. Tudo aqui é lido dos arquivos, menos as falas do quadro abaixo, vistas em jogo com `provar_saidas.py`.", "",
               "## Visto em jogo", "", "| Fala | Resultado |", "|---|---|"]
     linhas += [f"| {k.upper()} | {v['visto']} |" for k, v in json.loads(RESPOSTAS.read_text(encoding="utf-8")).items() if "visto" in v] + [""]
@@ -244,7 +277,7 @@ def relatorio(js, sobra, jogo):
     linhas += ["## O conserto de cada fala", "", "Troca pelo CONTEÚDO da ação (o número da fala muda de montagem para montagem). `antes` e `depois` completos em `saidas_p35.json`, campo `conserta`.", "",
                "| Fala | Pessoa | Onde espera |", "|---|---|---|"]
     linhas += [f"| {k.upper()} | {c['pessoa']} | {c['area']} {c['x']}.{c['y']} |" for k, v in onde.items() for c in v.get("conserta", [])] + [""]
-    linhas += ["## Suspeita: pode não voltar", ""] + tabela({"suspeita"})
+    linhas += ["## A decidir", ""] + tabela({"suspeita", "decidir"})
     linhas += ["## Resposta com problema", ""] + tabela(set()) if any(e for *_r, e in js) else []
     if any(r == "consertada" for _x, r, *_z in js):
         linhas += ["## Consertada nesta cópia", ""] + tabela({"consertada"})

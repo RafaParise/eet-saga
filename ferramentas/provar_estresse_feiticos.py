@@ -6,7 +6,7 @@ UVF<n> em quem lanca e UVH<n> em quem recebe. Assim o jogo mesmo diz quais saira
 A cada onda, o lado A (aliado) e o lado B (inimigo) recebem feiticos DIFERENTES que ainda nao sairam do lado deles, ate acabar a lista. Depois o lado B morre, passa mais de um dia,
 a equipe anda, grava, RECARREGA e grava de novo.
 Uso: python3 provar_estresse_feiticos.py armar|desarmar|listar COPIA
-     python3 provar_estresse_feiticos.py provar COPIA DESTINO --parte K/N [--gente 45] [--ondas 14] [--semente 180] [--pesadelo] [--so-comparar]     uma partida com 1/N da lista, ~4 min; --pesadelo = Legado de Bhaal
+     python3 provar_estresse_feiticos.py provar COPIA DESTINO --parte K/N [--gente 45] [--ondas 20] [--semente 180] [--pesadelo] [--so-comparar]     uma partida com 1/N da lista, ~4 min; --pesadelo = Legado de Bhaal
 Limite do MOTOR (26/12, lido no executavel e em duas quedas): so cabem 2000 efeitos visuais vivos ao mesmo tempo (CGameObjectArray::Add, numeros 0 a 1999, valendo depois de 15.000 objetos criados na sessao).
 Cheio, ele da a um novo o numero de um vivo, e o jogo cai no CGameArea::AIUpdate ou em endereco solto. 190 conjuradores juntos passam disso; partida de verdade nao chega perto. Por isso 45 de cada lado e a lista em partes.
 Saida 0 = tudo certo; 1 = feitico que nao saiu, efeito vencido que ficou, gente presa, save que muda ao recarregar; 2 = a partida nao acabou (queda ou trava: ver jogo.log).
@@ -32,6 +32,7 @@ from lojas_itens import Leitor, res  # noqa: E402
 
 E, AREA, SPL = p.r.eval_, pe.AREA, af.a.SPL
 NIVEL, VIDA, ONDA = 20, 3000, 6500
+ASSENTA = 25000  # depois do salto de relogio o mundo ainda se atualiza: com 11 s ate gravar, 38 pessoas tinham efeito vencido na ficha e ninguem andava; recarregando, sumia tudo (26/12)
 GUARDA = "uv180-antes"  # dentro da copia: os feiticos como eram
 QUADRO = 15             # quadros por segundo do relogio do jogo
 # a equipe nao pode morrer de vez, porque sem o protagonista o jogo nao grava: imune a morte direta, pedra, prisao, desintegrar, labirinto e palavra de matar. Os 190 da multidao nao tem nada disso.
@@ -256,7 +257,7 @@ def fases(gente, ondas):
     fs += [(500, "uvOnda(99) uvOrdem = {}"), (500, "uvConta()"), (6000, salva), (500, "uvLog('lutou')"),
            (3000, f"for n = 0, {gente - 1} do for _, q in ipairs({{'A','B'}}) do uvA('ActionOverride(\"UV'..q..string.format('%03d', n)..'\",ClearActions(Myself))') end end"),
            (5000, f"for n = 0, {gente - 1} do uvA('ActionOverride(\"UVB'..string.format('%03d', n)..'\",Kill(Myself))') end"),
-           (5000, E("AdvanceTime(9000)")), (5000, E("AdvanceTime(9000)")), (6000, anda), (5000, salva), (500, "uvLog('venceu')"),
+           (5000, E("AdvanceTime(9000)")), (ASSENTA, E("AdvanceTime(9000)")), (6000, anda), (5000, salva), (500, "uvLog('venceu')"),
            (1000, E('SetGlobal("UVSUJO","GLOBAL",1)')), (12000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-3')"), (5000, salva), (500, "uvLog('fim')")]
     return [(ms, "uvFecha() " + pe.SOLTA + x) for ms, x in fs]
 
@@ -342,7 +343,7 @@ def main(argv=None):
     ap.add_argument("destino", type=Path, nargs="?")
     ap.add_argument("--base", type=Path, default=can.BASE)
     ap.add_argument("--gente", type=int, default=45, help="de cada lado")
-    ap.add_argument("--ondas", type=int, default=14)
+    ap.add_argument("--ondas", type=int, default=20)
     ap.add_argument("--parte", default="1/1", metavar="K/N", help="so 1/N da lista de feiticos")
     ap.add_argument("--semente", type=int, default=180)
     ap.add_argument("--pesadelo", action="store_true")

@@ -81,3 +81,31 @@ def test_com_a_eet_so_vale_se_leva_a_um_lugar():
     def f(a):
         return s.consertada("x:0", r["x:0"], {"x": [("", [("", a, "", 0)], 0)]})
     assert f('LeaveParty()\nEscapeAreaMove("AR1",1,2,S)') == "" and f("LeaveParty()\nEscapeArea()") is None and f("X()") is None
+
+
+def test_despedida_de_quem_ja_saiu_da_equipe():
+    def f(acoes, espera=True):
+        return [x["classe"] for x in s.saidas("x", [("", [("", acoes, "", 0)], 0)], lambda a: "espera", espera)]
+    assert f('SetGlobal("A","GLOBAL",1)\nEscapeArea()') == ["fora"] and f("EscapeAreaDestroy(5)") == ["fora"]
+    assert not f("EscapeArea()", False) and not f('EscapeAreaMove("AR1",1,2,S)') and not f('ActionOverride("Zé",EscapeArea())')
+
+
+def test_resposta_que_so_aparece_infeliz_esta_fechada():
+    assert s.fechada(saida(cond="HappinessLT(Myself,-299)"), -160, LIM) and not s.fechada(saida(cond="HappinessLT(Myself,0)"), -160, LIM)
+
+
+def test_lugar_sem_posicao_e_sumico():
+    def f(acoes):
+        return [x["classe"] for x in s.saidas("k", [("", [("", acoes, "", 0)], 0)], lambda a: "lugar", True)]
+    assert f('EscapeAreaMove("AR0602",-1,-1,N)') == ["fora"] == f('LeaveParty() EscapeAreaMove("AR0602",-1,-1,N)')
+    assert f('EscapeAreaMove("AR0903",644,501,S)') == []
+
+
+def test_roteiro_posto_antes_do_leaveparty_ainda_e_o_conserto():
+    antes = 'SetGlobal("A","GLOBAL",1)\nLeaveParty()\nEscapeArea()\nActionOverride("Edwin",LeaveParty())'
+    r = dict(resposta="conserto", por="", marcas=[s.marca(antes)], conserta=[dict(antes="EscapeArea()", depois='EscapeAreaMove("AR0406",1,2,S)')])
+    feita = antes.replace("EscapeArea()", 'EscapeAreaMove("AR0406",1,2,S)')
+    cedo = feita.replace("\nLeaveParty", '\nChangeAIScript("",DEFAULT)\nLeaveParty').replace("ActionOverride", 'ActionOverride("Edwin",ChangeAIScript("",DEFAULT))\nActionOverride')
+    def c(a):
+        return s.consertada("x:0", r, {"x": [("", [("", a, "", 0)], 0)]})
+    assert c(feita) == "" == c(cedo) and c(cedo.replace("GLOBAL", "LOCALS")) is None and c(antes) is None

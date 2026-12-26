@@ -8,6 +8,23 @@ ACTION_FOR_EACH uv_cena IN bdboarb2 bd3000 bdcook BEGIN
     END
   BUT_ONLY
 END
+// So encerrar nao bastava: a condicao da cena continua verdadeira (o item segue na panela, os barris seguem destruidos), ela recomecava na hora e a tela de fim de jogo nunca tinha vez
+// (visto em jogo, 26/12/2026: 56 vezes seguidas em 2 minutos). Com o protagonista morto a cena nao comeca de novo.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_repete BEGIN
+  bdcook => ~HasItem("bdbwoosh",Myself)~
+  bd3000 => ~Dead("bdkeg2")~
+  bdboarb2 => ~Global("bd_barrels_destroyed","bd2000",1)~
+  oh4230 => ~GlobalTimerExpired("OHR_TIMER_PORTAL","OH4230")~  // BG2, a mesma forma: o prazo vencido continua vencido
+END
+ACTION_PHP_EACH uv_repete AS uv_cena => uv_quando BEGIN
+  COPY_EXISTING ~%uv_cena%.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      REPLACE_TEXTUALLY CASE_INSENSITIVE ~\(%uv_quando%\)\([%TAB%%WNL% ]*THEN\)~ ~\1 !StateCheck(Player1,STATE_REALLY_DEAD)\2~
+      SET uv_n = INDEX_BUFFER(~!StateCheck(Player1,STATE_REALLY_DEAD)~)
+      PATCH_IF uv_n < 0 BEGIN PATCH_FAIL ~foruns.tph: a cena de derrota do %uv_cena% mudou~ END
+    END
+  BUT_ONLY
+END
 
 // 2. O bloco do BG2 que fecha a venda da licenca de magia (reputacao baixa) corria tambem no BG1 e em Dragonspear: quem fosse mau ali chegava a Athkatla sem poder comprar.
 COPY_EXISTING ~baldur.bcs~ ~override~

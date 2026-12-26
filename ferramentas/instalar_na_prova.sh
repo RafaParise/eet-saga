@@ -29,7 +29,10 @@ instala() {
   local L r args=(); L=~/.cache/eet-audit/weidu-$(basename "$C")-$1.log
   for n in "$@"; do args+=(--force-install "$n"); done
   W "${args[@]}" > "$L" 2>&1; r=$?
-  grep -nE "ERROR|Fatal|WARN|SUCCESS|PARSE|near line" "$L" | cut -c1-250 | head -20; echo "weidu $r ($L)"; return $r
+  grep -nE "ERROR|Fatal|WARN|SUCCESS|PARSE|near line" "$L" | cut -c1-250 | head -20; echo "weidu $r ($L)"
+  # o WeiDU adivinha uma acao mal escrita e diz SUCCESSFULLY INSTALLED assim mesmo: o 1430 mexia no Zorl em vez da Brandi (26/12)
+  grep -q "PARSE ERROR" "$L" && { echo "roteiro ou conversa mal escrita: ver $L"; return 1; }
+  return $r
 }
 [ ${#resto[@]} -eq 0 ] || instala "${resto[@]}" || exit 1
 [ ${#tirar[@]} -eq 0 ] || W "${tirar[@]}" > ~/.cache/eet-audit/weidu-$(basename "$C")-tirar.log 2>&1 || { echo "nao tirou: ${tirar[*]}"; exit 1; }
