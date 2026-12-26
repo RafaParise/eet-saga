@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- Partes 1 a 3 do 1350 prontas para entrar
+- Prova fecha a tela de capítulo
+- P89: talentos que dependem da hora vão por roteiro (Inspiração, tiros, duas armas, Acuidade)
+- Faixas_certas: a conferência segue o desvio do componente 1250 e julga também a nuvem do Legado de Bhaal (níveis + 12)
+- P19: conferência de inglês deixa de ser cega; 155 falas e 870 trocas de nome em inglês dentro do português
 - P169: cena do Sarevok ao Dragonspear conserta a tela presa (3 casos em jogo; número 1330, falta por no tp2); leitor de despejo
 - P223: o Irenicus leva os poderes no Spellhold, como na história; o 1320 só impede a perda no Black Pits 2. P224: recuperar depois, com base
 - Conferência de inglês cega a título curto

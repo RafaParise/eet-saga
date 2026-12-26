@@ -34,5 +34,8 @@
  "sppr250": "conserto do EE Fixpack: chance de 0 a 20 (21%) virou 0 a 19 (20%)",
  "sppr450": "conserto do EE Fixpack: trava do teste de resistência; mesmo dano",
  "sppr550": "conserto do EE Fixpack: acrescenta só um marcador (efeito 309)",
- "spra303": "conserto do EE Fixpack: imunidade a mais projéteis da mesma família"
+ "spra303": "conserto do EE Fixpack: imunidade a mais projéteis da mesma família",
+ "spdr501": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais",
+ "spcl103": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais",
+ "spcl231": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais"
 }

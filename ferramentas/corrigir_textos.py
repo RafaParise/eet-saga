@@ -9,8 +9,10 @@ sobrou em ingles), achados pela impressao digital do ingles. Rodar de novo nao m
 Saidas: 0 certo; 1 (--conferir) sobrou erro ou a correcao nao esta no jogo; 2 nao deu para rodar.
 """
 import argparse
+import bisect
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -104,6 +106,82 @@ def corrigir_numeradas(entradas, regras):
     return out, feitas
 
 
+NOMES = LISTA.with_name("nomes_no_texto.json")
+ARTIGO = {"m": "o", "f": "a", "mp": "os", "fp": "as"}
+CONTRAI = {"de": "d", "em": "n", "a": "", "por": "pel"}
+PREP = {f + x: base for base, f in (("de", "d"), ("em", "n"), ("por", "pel")) for x in ("o", "a", "os", "as")} | {"ao": "a", "à": "a", "aos": "a", "às": "a"} | {x: x for x in ("de", "em", "por")}
+FIRME = re.compile(r"\b(?:que|não|você|vocês|um|uma|os|com|para|seu|sua|por|do|da|dos|das|de|se|eu|ele|ela|em|na|nos|ao|aos|à|às|pelo|pela|é|está|são|foi|o|sobre|posso|onde|como|mais|isso|meu|minha|mas|até)\b|[ãõçáéíóúâêô]", re.I)
+
+
+INGLES = re.compile(r"\b(?:the|and|you|your|is|are|was|to|with|for|this|that|now|by|from)\b", re.I)
+
+
+def nomes(arq=NOMES):
+    return [tuple(x) for x in json.loads(Path(arq).read_text(encoding="utf-8"))["nomes"]]
+
+
+def _antes(palavra, genero):
+    """a preposicao ou o artigo de antes do nome, no genero do nome em portugues"""
+    p = palavra.lower()
+    if genero == "0":  # nome sem artigo: "do Umbreterna" vira "de Umbreterna"
+        novo = {"do": "de ", "no": "em ", "ao": "a ", "pelo": "por ", "o": ""}.get(p, palavra + " ")
+    elif p in PREP:
+        base, art = PREP[p], ARTIGO[genero]
+        novo = (CONTRAI[base] + art if base != "a" else "à" + art[1:] if art[0] == "a" else "a" + art) + " "
+    elif p in ("para", "até"):
+        novo = f"{p} {ARTIGO[genero]} "
+    else:
+        novo = ARTIGO[genero] + " " if p in ("o", "os", "a", "as") else palavra + " "
+    return novo[:1].upper() + novo[1:] if palavra[0].isupper() else novo
+
+
+def corrigir_nomes(entradas, lista):
+    """troca o nome em ingles que sobrou dentro de texto em portugues; texto sem portugues nenhum so muda se for o proprio nome (titulo)"""
+    regras = []
+    for en, pt, g in lista:
+        antes = "" if g == "=" else r"(?:\b((?i:d[eoa]s?|em|n[oa]s?|a[os]?|aos|à|às|os|o|por|pel[oa]s?|para|até))( [\"“*']{0,2}| ))?" if g != "0" else r"(?:\b(do|no|ao|pelo|o)( ))"
+        borda = r"\b" if en[0].isalnum() else ""
+        regras.append((en.encode(), re.compile(antes + borda + re.escape(en) + (r"(?!\w)" if en[-1].isalnum() and not en.endswith("Fangs") else ""),
+                                               re.I if g == "0" else 0), en, pt, g))
+    out, feitas = list(entradas), []
+    comeco, tudo = [0], b"\0".join(b for _, b in entradas)  # uma busca por nome no texto todo: 15 s viram 3
+    for _, b in entradas:
+        comeco.append(comeco[-1] + len(b) + 1)
+    alvo = set()
+    for chave in {r[0] for r in regras}:
+        k = tudo.find(chave)
+        while k >= 0:
+            alvo.add(bisect.bisect_right(comeco, k) - 1)
+            k = tudo.find(chave, comeco[bisect.bisect_right(comeco, k)])
+    titulos = {r[2] for r in regras}
+    for i in sorted(alvo):
+        cab, bruto = entradas[i]
+        texto = None
+        for chave, rx, en, pt, g in regras:
+            if chave not in bruto:
+                continue
+            if texto is None:
+                texto = bruto.decode("utf-8", "surrogateescape")
+                if not FIRME.search(texto) and INGLES.search(texto) and texto.strip().strip('"') not in titulos:
+                    break  # texto inteiro em ingles: e do restos_ingles.json, nao daqui
+
+            def troca(m, pt=pt, g=g):
+                if g == "=" or not m[1]:
+                    return pt
+                fim = m[2][1:]
+                novo = _antes(m[1], g)
+                if g == "0" and not novo and m[1][0].isupper():
+                    return pt[0].upper() + pt[1:]
+                return novo + fim + pt
+            novo = rx.sub(troca, texto)
+            if novo != texto:
+                feitas.append((i, en, pt))
+                texto = novo
+        if texto is not None:
+            out[i] = (cab, texto.encode("utf-8", "surrogateescape"))
+    return out, feitas
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pasta", type=Path)
@@ -135,6 +213,8 @@ def main(argv=None):
         feitas += mais
         if not a.desfazer:
             novas, mais = traduzir_restos(novas, restos())
+            feitas += mais
+            novas, mais = corrigir_nomes(novas, nomes())
             feitas += mais
         print(f"{nome}: {len(feitas)} trechos a trocar")
         for i, ta, tb in feitas if nome == "dialog.tlk" else ():

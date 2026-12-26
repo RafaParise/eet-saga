@@ -81,8 +81,8 @@ def tranca(copia, avisa=print):
 
 
 def limpo(menu):
-    """o ui.menu sem nenhum gancho de prova, mesmo posto duas vezes"""
-    return re.sub(r"""\tlabel\n\t\{\n\t\tarea 0 0 1 1\n\t\ttext lua "uv(?:Entra\('\w+'\)|Tick\(\)|Capitulo\(\))"\n\t\ttext style "label"\n\t\}\n""", "", menu)
+    """o ui.menu sem nenhum gancho de prova, mesmo posto duas vezes. Lista fechada: o mod tambem poe rotulos uvAlgo() no menu"""
+    return re.sub(r"""\tlabel\n\t\{\n\t\tarea 0 0 1 1\n\t\ttext lua "uv(?:Entra\('\w+'\)|(?:Tick|Capitulo|Fala)\(\))"\n\t\ttext style "label"\n\t\}\n""", "", menu)
 
 
 def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400):

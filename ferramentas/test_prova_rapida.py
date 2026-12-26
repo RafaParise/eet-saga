@@ -16,6 +16,12 @@ def test_limpo_tira_so_o_gancho_mesmo_posto_duas_vezes():
     assert uma != MENU and p.limpo(uma) == MENU == p.limpo(r.gancho(uma, p.GANCHOS)) == p.limpo(MENU)
 
 
+def test_limpo_tira_a_conversa_da_prova_e_deixa_o_rotulo_do_mod():
+    """25/12: uma prova morta deixou o uvFala() na copia; a prova seguinte daria erro de Lua em toda conversa"""
+    menu = r.gancho(MENU + "menu\n{\n\tname 'WORLD_DIALOG_CONFIRM'\n\tlabel\n\t{\n\t}\n}\n", {"name 'WORLD_DIALOG_CONFIRM'": "uvAparTick()"})
+    assert p.limpo(r.gancho(menu, {"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"})) == menu
+
+
 def test_segunda_prova_espera_a_primeira(tmp_path, monkeypatch):
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     ordem, avisos = [], []

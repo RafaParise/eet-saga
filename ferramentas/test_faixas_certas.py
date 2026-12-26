@@ -32,3 +32,16 @@ def test_o_brilho_da_lanca_nao_pede_salvamento():
 def test_a_nuvem_do_golem():
     assert ve("iwin991", (318, 0, 0, 0), (13, 4, 0, 0), (13, 6, 5, 4), (12, 1, 10, 0)) == []
     assert len(ve("iwin991", (318, 5, 0, 0), (13, 9, 6, 0), (13, 2, 6, 4), (12, 1, 8, 0))) == 2
+
+
+def test_o_desvio_do_legado_de_bhaal_e_aceito_e_a_sombra_tambem_e_julgada():
+    nuvem = [(318, 0, 0, 0), (13, 4, 0, 0), (13, 6, 5, 4), (12, 1, 10, 0)]
+    sombra = [(318, 0, 0, 0), (13, 16, 0, 0), (13, 18, 17, 4), (12, 1, 10, 0)]
+    b = bytearray(feitico((326, 0, 0, 0), (324, 0, 0, 0), *nuvem))
+    assert fc.desvio(bytes(b)) == ""  # sem os nomes no lugar nao e o desvio do 1250
+    b[0x9A + 0x14:0x9A + 0x1A], b[0x9A + 48 + 0x14:0x9A + 48 + 0x1B] = b"UVD021", b"IWIN991"
+    assert fc.desvio(bytes(b)) == "uvd021" and fc.desvio(feitico(*nuvem)) == ""
+    efs = fc.efeitos(bytes(b), "spl")
+    assert fc.julgar("iwin991", "spl", efs, sombra) == []
+    assert len(fc.julgar("iwin991", "spl", efs, nuvem)) == 1 and len(fc.julgar("iwin991", "spl", efs, [])) == 1  # sombra sem os 12 niveis, ou que nao existe
+    assert len(fc.julgar("iwin991", "spl", efs)) == 1  # dois efeitos a mais que nao sao o desvio

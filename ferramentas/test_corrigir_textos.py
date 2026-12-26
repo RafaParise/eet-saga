@@ -53,3 +53,31 @@ def test_linha_numerada_so_troca_a_linha_inteira():
     novas, feitas = X.corrigir_numeradas(e, [(1, "Peso: 1", "Peso: 2")])
     assert novas[1][1] == "Faca\n  Peso: 15\r\n  Peso: 2\n".encode() and len(feitas) == 1
     assert X.corrigir_numeradas(novas, [(1, "Peso: 1", "Peso: 2")]) == (novas, [])
+
+
+def nome(t, lista):
+    return X.corrigir_nomes([(b"", t.encode())], lista)[0][0][1].decode()
+
+
+def test_nome_em_ingles_acerta_a_preposicao():
+    olho = [("Dragon's Eye", "Olho do Dragão", "m"), ("Viper's Fangs", "Presas da Víbora", "fp"), ("Coiled Cabal", "Cabala Enrodilhada", "f"), ("Umbreterna", "Umbreterna", "0")]
+    for a, b in (("Fui de Dragon's Eye para Dragon's Eye.", "Fui do Olho do Dragão para o Olho do Dragão."), ("Está em Dragon's Eye.", "Está no Olho do Dragão."),
+                 ("Vim me juntar aos Viper's Fangs.", "Vim me juntar às Presas da Víbora."), ("As aulas do Coiled Cabal não param.", "As aulas da Cabala Enrodilhada não param."),
+                 ("O Umbreterna é longe; volte ao Umbreterna, saia do Umbreterna.", "Umbreterna é longe; volte a Umbreterna, saia de Umbreterna."),
+                 ("O desolado Umbreterna não perdoa.", "O desolado Umbreterna não perdoa."), ("Dragon's Eye", "Olho do Dragão"), ("Go to Dragon's Eye now", "Go to Dragon's Eye now")):
+        assert nome(a, olho) == b
+        assert nome(b, olho) == b
+
+
+def test_lista_de_nomes_nao_repete_nem_volta():
+    lista = X.nomes()
+    assert len({a for a, _, _ in lista}) == len(lista)
+    for a, b, g in lista:
+        assert g in ("m", "f", "mp", "fp", "=", "0"), a
+        assert not lista[0][0] or len(a) <= len(lista[0][0])
+        assert g == "0" or any(b == x for x, _, _ in lista) or b[0] == " " or nome("Eu não vi " + b + ".", lista) == "Eu não vi " + b + ".", (a, b)
+
+
+def test_item_tem_o_mesmo_nome_na_lista_dos_itens():
+    itens = __import__("json").loads(X.LISTA.with_name("nomes_iwd2.json").read_text(encoding="utf-8"))["nomes"]
+    assert [(a, b, itens[a]) for a, b, _ in X.nomes() if a in itens and itens[a].lower() != b.lower()] == []

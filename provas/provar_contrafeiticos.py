@@ -38,8 +38,10 @@ CONTRA = ["SPPR303", "SPWI302", "SPWI326", "SPCL231", "SPWI321", "SPWI322", "SPW
 # o ApplySpellRES usa sempre a 1a forma do feitico. A do Dissipar do clerigo (SCS) so o relanca em area a partir do alvo: 160 areas juntas derrubaram o jogo 3 vezes, e nada saiu.
 # Lancado de verdade ele funciona em todo nivel (provar_dissipar_clerigo.py). Contrafeitico de varias formas entra por uma copia so com a ultima
 SEM_FORMA_1 = {n: "UV" + n[2:] for n in ("SPPR303", "SPCL231", "SPWI608", "SPWI805", "SPWI630", "SPPR403", "ILMENDU")}
+EM_SI = {"SPWI630"}  # o Escudo Antimagia so age em quem o lanca: cada criatura o lanca nela mesma
 TIRA = {58, 220, 221, 229, 230, 337}
-CURA = {161: 24, 77: 76, 242: 128}  # tirar medo, loucura e confusao: saem todos daquele efeito
+# efeito que cura: os que ele tira, todos. Sono, veneno, atordoamento, cegueira, loucura, doenca, surdez, invisibilidade, medo, paralisia (lida no executavel) e confusao
+CURA = {2: (39,), 11: (25,), 46: (45,), 75: (74,), 77: (76,), 79: (78,), 81: (80,), 116: (20,), 161: (24,), 162: (109, 175), 242: (128,)}
 PELO_NOME = 321  # tira tudo o que veio daquele feitico
 ICONE = 240  # tira o icone (efeito 142) daquele numero; fora de TIRA para nao mudar os grupos da prova
 # abrem janela, criam gente, mudam de area ou param o tempo: nao cabem num bicho parado
@@ -126,7 +128,7 @@ def remocoes(x, n, fundo=0, nivel=pr.NIVEL_ALVO):
         if op in TIRA or op == ICONE:
             out.append((op, p1, p2, poder))
         elif op in CURA:
-            out.append((337, -1, CURA[op], poder))
+            out += [(337, -1, z, poder) for z in CURA[op]]
         elif op == PELO_NOME and rec and rec != n:  # o proprio feitico sai e volta: nada muda
             out.append((op, rec, 0, poder))
         elif op in (146, 326) and fundo < 3 and rec and x.tem(rec, a.SPL):
@@ -214,7 +216,7 @@ def fases(gente, contra):
     out += [(2500, "uvLog('postos')"), (3000, E("SaveGame(1)"))]
     if contra:
         de = {g: (quem[i // VEZES], "SPWI302") if contra == "niveis" else (QUEM, SEM_FORMA_1.get(contra, contra)) for i, (g, _) in enumerate(gente)}
-        lanca = junto([E(f'ActionOverride("{de[g][0]}",ApplySpellRES("{de[g][1]}","{g}"))') for g, _ in gente], 12, 200)
+        lanca = junto([E(f'ActionOverride("{g if contra in EM_SI else de[g][0]}",ApplySpellRES("{de[g][1]}",{"Myself" if contra in EM_SI else f'"{g}"'}))') for g, _ in gente], 12, 200)
         # o controle espera o mesmo tempo: sem isto o efeito curto so vencia na prova
         out += [(ms, "uvLog('nada')") for ms, _ in lanca] if contra == "nada" else lanca
         out += [(3000, "uvLog('lancado')"), (3000, E("SaveGame(1)"))]
@@ -306,16 +308,19 @@ def julgar(x, contra, gente, ss, solto=()):
         fa = [e for e in efeitos(antes[g]) if dura_ate(e, t)]
         fd = efeitos(depois[g])
         chave = lambda e: (e[0], e[2], e[3], e[10])  # noqa: E731
-        passa = [z for z in tira if not any(barra(e, z, eu) for e in fa)]
-        fg = gastar(fa, tira, eu) if eu else fa
-        for pw in forcas(b) - {z[3] for z in tira} if b else ():
+        si = contra in EM_SI  # lancado em si mesmo nao acha protecao pela frente, nem gasta nenhuma (visto em jogo)
+        if si and not any(e[10] == SEM_FORMA_1.get(contra, contra) for e in fd):
+            continue  # com medo, encantada ou confusa, nao lancou: nao prova nada
+        passa = tira if si else [z for z in tira if not any(barra(e, z, eu) for e in fa)]
+        fg = gastar(fa, tira, eu) if eu and not si else fa
+        for pw in forcas(b) - {z[3] for z in tira} if b and not si else ():
             # o Favor de Ilmater tem forca 9 e 1: a 1 gasta um nivel do Desvio Menor, que nao cobre a 9. Quem ja se gastou com a 9 nao se gasta de novo (os dois vistos em jogo)
             ja = {e[10] for e in fa if e[0] in GASTA and any(e[3] == z[3] for z in tira)}
             fg = [e for e in fg if e[10] in ja] + gastar([e for e in fg if e[10] not in ja], [(0, 0, 0, pw)], eu)
         quer = sobra(fg, passa, NIVEL)
         cf, cd, cq = (collections.Counter(map(chave, z)) for z in (fa, fd, quer))
         for s in sp:
-            quadro[s] = [sum(n for k, n in z.items() if k[3] == s) for z in (cf, cd)]
+            quadro.setdefault(s, [sum(n for k, n in z.items() if k[3] == s) for z in (cf, cd)])  # vale a linha em que ele esta sozinho; nos pares, a outra protecao cai no lugar dele
         ficou = [k for k in cf if min(cf[k], cd[k]) > cq[k]]
         sumiu = [k for k in cf if cd[k] < cq[k] and (k[3], k[0]) not in solto]
         if any(z[0] == 58 for z in tira) and ficou and all(cd[k] >= cf[k] for k in ficou) and len(ficou) == len([k for k in cf if cq[k] < cf[k]]):
@@ -390,7 +395,7 @@ def main(argv=None):
                     solto |= {(m[1], int(m[2])) for m in map(re.compile(r"SUMIU (\S*) op (\d+)").match, diz.split("; ")) if m}
                 if "nada" not in casos:
                     continue
-            tabela.setdefault(k, {}).update(quadro)
+            tabela[k] = {**quadro, **tabela.get(k, {})}
             for ok, g, sp, diz in js:
                 conta[ok] += 1
                 azar[k] += diz.startswith("AZAR")
@@ -401,7 +406,7 @@ def main(argv=None):
         if n:
             print(f"{k}: {n} criatura(s) no azar de 1%, {'dentro' if n <= AZAR else 'ACIMA'} do acaso")
             conta[False] += n > AZAR
-    print(f"{conta[True]} como a regra, {conta[False]} diferentes, {conta[None]} sem prova")
+    print(f"{conta[True]} como a regra, {conta[False]} diferentes, {conta[None]} sem prova" + (f"; {fora_} sem lancar" if (fora_ := len(casos) * len(gente) - sum(conta.values())) > 0 and casos == ["SPWI630"] else ""))
     return 2 if conta[None] else int(bool(conta[False]))
 
 

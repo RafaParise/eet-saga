@@ -66,9 +66,15 @@ def test_efeito_321_tira_pelo_nome_do_feitico():
     assert pr.sobra([ef(op=24, fonte="SPWI205"), ef(op=24, fonte="SPWI811")], [(321, "SPWI811", 0, 3)], 40) == [ef(op=24, fonte="SPWI205")]
 
 
+def test_escudo_antimagia_e_lancado_por_cada_um_em_si():
+    tudo = " ".join(z for _, z in pr.fases([("uvk0", ["SPWI102"])], "SPWI630"))
+    assert 'ActionOverride("uvk0",ApplySpellRES("UVWI630",Myself))' in tudo.replace("\\", "")
+    assert 'ActionOverride("uvquem",ApplySpellRES("SPWI513","uvk0"))' in " ".join(z for _, z in pr.fases([("uvk0", ["SPWI102"])], "SPWI513")).replace("\\", "")
+
+
 def test_cura_tira_o_efeito_que_ela_cura():
-    assert pr.CURA == {161: 24, 77: 76, 242: 128}
-    assert pr.sobra([ef(op=24), ef(op=76)], [(337, -1, pr.CURA[161], 0)], 40) == [ef(op=76)]
+    assert pr.CURA[161] == (24,) and pr.CURA[162] == (109, 175)
+    assert pr.sobra([ef(op=24), ef(op=76)], [(337, -1, z, 0) for z in pr.CURA[161]], 40) == [ef(op=76)]
 
 
 def test_forca_menor_do_mesmo_feitico_gasta_o_seu_tanto():

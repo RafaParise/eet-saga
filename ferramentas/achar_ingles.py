@@ -5,8 +5,14 @@ O corrigir_textos.py so conhece os textos da lista dele. Em 25/12/2026 oito magi
 de missao e notas de mapa do Icewind Dale estavam inteiros em ingles, com o P19 dado como pronto. Aqui um texto reprova quando ALGUM arquivo do
 jogo o cita num campo de texto (ou, em roteiro, tabela e Lua, pelo numero) e
   frase    tem frase com 2 ou mais palavras so do ingles e nenhuma do portugues;
-  palavra  nao tem palavra do portugues e tem alguma do dicionario ingles (hunspell) que os textos em portugues do jogo nao usam ("Ilmater Temple").
-Fica de fora o que esta em traducao/ingles_que_fica.json ({"impressao digital do texto ou comeco da frase": "motivo"};
+  palavra  nao tem palavra do portugues e tem alguma do dicionario ingles (hunspell) que os textos em portugues do jogo nao usam ("Ilmater Temple");
+  titulo   titulo de missao, lugar ou nota de mapa so com palavras do ingles, mesmo que o nome se repita noutros textos ("Hellhole");
+  trecho   tem uma frase com 2 ou mais palavras so do ingles e nenhuma do portugues, por curta que seja, no meio de um texto em portugues;
+  nome     texto em portugues com 2 ou mais palavras seguidas so do ingles ("foi a Dragon's Eye", "do Broken Tusk"); a troca vai em nomes_no_texto.json;
+  nota     traz a resposta do tradutor em vez da traducao ("O Umbreterna e traduzido como Umbreterna.").
+Palavra que existe nas DUAS linguas ("no", "do", "as", "me", "come") nao prova portugues: ate 25/12/2026 ela absolvia a frase, e "Girl with no tongue"
+e mais de cem falas do Icewind Dale 2 ("No deal.  Die, scum!") passavam com a conta em 0. Dicionario do portugues: traducao/dic (VERO, LGPL/MPL).
+Fica de fora o que esta em traducao/ingles_que_fica.json ({"impressao digital do texto, comeco da frase ou nome:NOME": "motivo"};
 nunca o numero, que muda a cada montagem). So le o jogo.
 
 Uso: python3 ferramentas/achar_ingles.py PASTA_DO_JOGO [--json ARQ]             saida 0 = nada; 1 = ha ingles; 2 = nao deu para ler   (~20 s)
@@ -14,6 +20,7 @@ Uso: python3 ferramentas/achar_ingles.py PASTA_DO_JOGO [--json ARQ]             
 import argparse
 import json
 import multiprocessing
+import os
 import re
 import struct
 import subprocess
@@ -33,6 +40,11 @@ EN = set("the of and to with you your is are was were this that these those from
          "an but or while against target caster spell damage level".split())
 PT = set("o os as um uma de da do das dos e em no na nos nas que com para por pelo pela se ao aos à às seu sua seus suas é não mais foi ser são está você ele ela eu meu minha isto isso "
          "este esta esse essa quando como mas ou nível magia dano alvo sem até".split())
+DIC = TRAD / "dic"
+AMBAS = set("a as do no me e em come for are data real animal total".split())
+NOTA = re.compile(r"\b(\w[\w ]{2,40})[\"”]? (?:é traduzid[oa] (?:como|por)|se traduz (?:em|como|por)) [\"“]?\1\b|nota d[eo] tradutor|"
+                  r"\b(?:a|em) tradução (?:para o português|em português|correta|literal)\b", re.I)  # o tradutor repete o proprio nome
+COLCHETE = re.compile(r"\[[^\]\n]*\]")
 FRASE = re.compile(r"(?<=[.!?:;])\s+|\n+")
 PALAVRA = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 MARCA = re.compile(r"<[^>]*>|^\s*\[[^\]]*\]")  # <CHARNAME> e a etiqueta de estudio do comeco, que o motor nao mostra
@@ -45,13 +57,31 @@ def palavras(t):
     return [x.lower().replace("’", "'") for x in PALAVRA.findall(MARCA.sub(" ", t))]
 
 
-def inglesa(frase):
+def _conhece(pals, dic):
+    """as palavras que o dicionario tem; falha alto se ele nao abre (calado, tudo parecia portugues)"""
+    r = subprocess.run(["hunspell", "-i", "utf-8", "-d", dic, "-l"], input="\n".join(pals), capture_output=True, text=True, check=True,
+                       env={**os.environ, "DICPATH": f"{DIC}:/usr/share/hunspell"})
+    return set(pals) - set(r.stdout.split("\n"))
+
+
+def linguas(textos):
+    """(palavras so do ingles, palavras so do portugues) dos textos"""
+    firme = PT - AMBAS
+    pals = {x for t in textos for x in palavras(t)}
+    base = {x: x.split("'")[0] for x in pals if re.search(r"[a-z](?:'s|'ll|'ve|'re|'d|n't)$", x)}  # o hunspell parte "dragon's" em dois: vale a palavra de antes
+    pals = sorted(x for x in (pals | set(base.values())) if len(x) > 1 and "'" not in x)
+    en, pt = _conhece(pals, "en_US"), _conhece(pals, "pt_BR")
+    so_en = en - pt
+    return so_en | {x for x, b in base.items() if b in so_en or not x.endswith("'s")}, (pt - en) | firme
+
+
+def inglesa(frase, so_pt=PT - AMBAS):
     p = palavras(frase)
-    return len(p) >= 3 and len({x for x in p if x in EN}) >= 2 and not any(x in PT for x in p)
+    return len(p) >= 3 and len({x for x in p if x in EN}) >= 2 and not any(x in so_pt for x in p)
 
 
-def frases(t):
-    return [f.strip() for f in FRASE.split(t) if inglesa(f)]
+def frases(t, so_pt=PT - AMBAS):
+    return [f.strip() for f in FRASE.split(t) if inglesa(f, so_pt)]
 
 
 def campos(d, ext):
@@ -136,19 +166,53 @@ def so_do_ingles(textos):
     return set(cand) - ruins
 
 
-def achar(textos, fica):
-    """{numero: (motivo, trecho)}"""
-    comecos = tuple(k for k in fica if " " in k)
+def nome_ingles(texto, so_en):
+    """[trechos] com 2 ou mais palavras seguidas so do ingles ('s, of, the e and ligam); o que esta entre colchetes o motor nao mostra"""
+    achados, texto = [], COLCHETE.sub(" | ", MARCA.sub(" ", texto))
+    p = [(m[0].lower().replace("’", "'"), m.start(), m.end()) for m in PALAVRA.finditer(texto)]
+    k = 0
+    while k < len(p):
+        j, n = k, 0
+        while j < len(p) and (p[j][0] in so_en and len(p[j][0]) > 2 or j > k and p[j][0] in ("of", "the", "and")) and (j == k or texto[p[j - 1][2]:p[j][1]] in (" ", "-")):
+            n += p[j][0] not in ("of", "the", "and")
+            j += 1
+        if n >= 2 or n == 1 and j - k > 1 or n == 1 and re.search(r"[a-z]'s$", p[k][0]):
+            achados.append(texto[p[k][1]:p[j - 1][2]])
+        k = max(j, k + 1)
+    return achados
+
+
+def achar(textos, fica, quem=()):
+    """{numero: (motivo, trecho)}; quem = {numero: arquivo que o cita}, para saber o que e titulo"""
+    quem = dict(quem)
+    comecos = tuple(k for k in fica if " " in k and not k.startswith("nome:"))
+    nomes = tuple(k[5:] for k in fica if k.startswith("nome:"))
     so = so_do_ingles(textos)
+    so_en, so_pt = linguas(textos.values())
+    so |= so_en & ({"no", "farewell"} | EN)
     out = {}
     for i, t in textos.items():
         if digital(t.encode()) in fica:
             continue
-        limpo, p, f = MARCA.sub("", t).strip(), palavras(t), [x for x in frases(t) if not x.startswith(comecos)]
+        limpo, p, f = MARCA.sub("", t).strip(), palavras(t), [x for x in frases(t, so_pt) if not x.startswith(comecos)]
         if f:
             out[i] = ("frase", f[0])
-        elif len(p) < 25 and not limpo.startswith(comecos) and any(x in so for x in p) and not any(x in PT for x in p):
+        elif len(p) < 25 and not limpo.startswith(comecos) and any(x in so for x in p) and not any(x in so_pt for x in p):
             out[i] = ("palavra", limpo)
+        elif NOTA.search(limpo):
+            out[i] = ("nota", limpo)
+        elif len(p) < 12 and quem.get(i, "").lower().endswith((".lua", ".menu", ".wmp", ".are")) and any(x in so_en for x in p) and not any(x in so_pt for x in p):
+            out[i] = ("titulo", limpo)
+        else:
+            for x in FRASE.split(limpo):
+                q = palavras(x)
+                if len({w for w in q if w in so and w in so_en}) >= 2 and not any(w in so_pt for w in q) and not x.strip().startswith(comecos):
+                    out[i] = ("trecho", x.strip())
+                    break
+            else:
+                n = [x for x in nome_ingles(limpo, so_en) if not x.startswith(nomes)] if any(x in PT - AMBAS for x in p) else ()
+                if n:
+                    out[i] = ("nome", n[0])
     return out
 
 
@@ -167,7 +231,7 @@ def main(argv=None):
     for nome in ("dialog.tlk", "dialogf.tlk"):
         if (jogo / "lang/pt_BR" / nome).is_file():
             e = C.ler(jogo / "lang/pt_BR" / nome)[1]
-            ruim = achar({i: e[i][1].decode("utf-8", "replace") for i in quem if 0 <= i < len(e)}, fica) | ruim
+            ruim = achar({i: e[i][1].decode("utf-8", "replace") for i in quem if 0 <= i < len(e)}, fica, quem) | ruim
     for i, (m, t) in sorted(ruim.items()):
         print(f"{i} {m} {quem[i]}: {t[:160]!r}")
     if a.json:

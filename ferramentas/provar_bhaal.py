@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """provar_bhaal.py - P223, numa COPIA com o componente 1320: o protagonista so perde os poderes de filho de Bhaal onde a historia tira?
 
-Uma partida: ganha os seis dos sonhos do BG1 e a forma do Matador > Icewind Dale 1 (ID1006) > Icewind Dale 2 (IW1000) > Black Pits 2 (a cena OHBCUT00): segue com todos. Depois o Spellhold
-(a cena CUT41I, o roubo da alma): os seis TEM de sair, como na historia; e o controle, que mostra que a prova enxerga a perda. Salva em cada parada e le os poderes na ficha do save.
+Uma partida: ganha os seis dos sonhos do BG1 e a forma do Matador > Icewind Dale 1 (ID1013) > Icewind Dale 2 (IW1006) > Black Pits 2 (a cena OHBCUT00): segue com todos. Depois o Spellhold
+(a cena CUT41I, o roubo da alma): os seis TEM de sair, como na historia; e o controle, que mostra que a prova enxerga a perda. As duas areas do Icewind Dale nao tem ninguem que puxe conversa; a tela de capitulo da chegada se fecha sozinha. Salva em cada parada e le os poderes na ficha do save.
 Uso: python3 ferramentas/provar_bhaal.py COPIA DESTINO --base SAVE_DO_EET [--so-comparar]   (~4 min)   Saida 0 = so o Spellhold tirou; 1 = perdeu antes, ou o Spellhold nao tirou; 2 = sem prova
 """
 import argparse
@@ -19,6 +19,14 @@ import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
 
 PODERES = [*(f"SPIN10{n}" for n in range(1, 7)), "SPIN822"]
+CAPITULO = """
+function uvCapitulo()
+  local t = Infinity_GetClockTicks()
+  if not uvCapT or t - uvCapT > 20000 then uvCapT, uvCapFoi = t, false uvLog('tela de capitulo') end
+  if t - uvCapT > 3000 and not uvCapFoi and chapterScreen:IsDoneButtonClickable() then uvCapFoi = true chapterScreen:OnDoneButtonClick() end
+  return ''
+end
+"""  # o relogio das fases para enquanto a tela de capitulo esta aberta (25/12: a 1a rodada morreu no Prologo do Icewind Dale)
 PARADAS = ("antes", "iwd1", "iwd2", "blackpits2", "spellhold")
 
 
@@ -42,8 +50,9 @@ def fases():
     da = ev('SetGlobal("UVPROVA","GLOBAL",1)') + " " + " ".join(ev(f'ActionOverride(Player1,AddSpecialAbility("{x}"))') for x in PODERES)
     cena = lambda x: ev("StartCutSceneMode()") + " " + ev(f'StartCutScene("{x}")')  # noqa: E731
     fim = ev("EndCutSceneMode()") + " " + ev("FadeFromColor([20.0],0)")
-    return [(5000, da), salva, (12000, "game:SelectAll() uvC:MoveToArea('ID1006')"), salva, (12000, "game:SelectAll() uvC:MoveToArea('IW1000')"), salva,
-            (15000, cena("OHBCUT00")), (4000, fim), (12000, cand), salva, (15000, cena("CUT41I")), (4000, fim), (12000, cand), salva, (1000, "uvLog('fim')")]
+    sai = fim + " " + cand  # no mesmo passo: em 4 s os atores da cena puxam conversa e a barra do jogo, onde mora o relogio, some (25/12)
+    return [(5000, da), salva, (12000, "game:SelectAll() uvC:MoveToArea('ID1013')"), salva, (12000, "game:SelectAll() uvC:MoveToArea('IW1006')"), salva,
+            (15000, cena("OHBCUT00")), (15000, sai), salva, (15000, cena("CUT41I")), (15000, sai), salva, (1000, "uvLog('fim')")]
 
 
 def comparar(lidas):
@@ -82,8 +91,8 @@ def main(argv=None):
                 roteiro += f"saves:{PARADAS[k - 1]},{k} foto:{PARADAS[k - 1]} "
         corpo = "".join(f"  {{{ms}, function() {'' if 'EndCutSceneMode' in x else p.PRONTO}{x} end}},\n" for ms, x in fs)
         try:
-            alvo.write_text(r.MOTOR + "uvP = {\n" + corpo + "}\n", encoding="utf-8")
-            menu.write_bytes(r.gancho(original.decode("utf-8")).encode("utf-8"))
+            alvo.write_text(r.MOTOR + CAPITULO + "uvP = {\n" + corpo + "}\n", encoding="utf-8")
+            menu.write_bytes(r.gancho(original.decode("utf-8"), {**r.GANCHOS, "name 'CHAPTER'": "uvCapitulo()"}).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", a.base, "uvN=1", roteiro.split())
         finally:
             menu.write_bytes(original)

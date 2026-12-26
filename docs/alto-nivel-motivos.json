@@ -25,5 +25,6 @@
  "spwi923": "conserto do EE Fixpack: as formas pulavam do nível 9 ao 14; agora há uma por nível (4 rodadas + 1 por nível, como diz o texto); do 14 ao 20, os mesmos números",
  "spwi924": "conserto do EE Fixpack: as formas pulavam do nível 9 ao 14; agora há uma por nível (4 rodadas + 1 por nível, como diz o texto); do 14 ao 20, os mesmos números",
  "spwi925": "conserto do EE Fixpack: o empurrão passou para um arquivo de efeito, para respeitar a resistência à magia; mesmos 30 e 2 s",
- "sppr729": "univo_aparencia: quem volta à vida recupera o corpo da raça nova (efeito 53, só a aparência, pela magia que a 729A dispara); cura e quantidade iguais"
+ "sppr729": "univo_aparencia: quem volta à vida recupera o corpo da raça nova (efeito 53, só a aparência, pela magia que a 729A dispara); cura e quantidade iguais",
+ "sppr722": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais"
 }
