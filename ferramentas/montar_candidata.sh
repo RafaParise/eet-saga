@@ -17,8 +17,13 @@ p() { echo "$(date +%T) $1"; shift; "$@" || { echo "PAROU saida $?"; exit 1; }; 
 mod() { (cd "$C" && ./weidu "$1/$1.tp2" --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --language 0 --force-install 0 </dev/null) > "$HOME/.cache/eet-audit/weidu-$(basename "$C")-$1.log" 2>&1; }
 if [ "${DESDE:-}" != textos ]; then
 [ $# = 0 ] || p "univo_eet $*" bash "$F/instalar_na_prova.sh" "$C" "$@"
-p "sub-racas, arquivos" cp -r "$E/univo_subracas" "$C/"
-p "sub-racas" mod univo_subracas
+# ja postas e com os mesmos arquivos: nao reinstala. Reinstalar no meio da pilha repoe tudo o que veio depois (so o 1250 sao 11 mil arquivos), ~23 min por rodada (25/12)
+if grep -qi '^~univo_subracas/univo_subracas.tp2~ #0 #0 ' "$C/WeiDU.log" && diff -rq -x backup "$E/univo_subracas" "$C/univo_subracas" > /dev/null; then
+  echo "$(date +%T) sub-racas: iguais, ficam como estao"
+else
+  p "sub-racas, arquivos" cp -r "$E/univo_subracas" "$C/"
+  p "sub-racas" mod univo_subracas
+fi
 p "pintura de item, gerar" python3 "$E/gerar_pintura_item.py" montar "$C"
 p "pintura de item" mod univo_item
 p "pintura de bolsa, gerar" python3 "$E/gerar_pintura_bolsa.py" montar "$C"

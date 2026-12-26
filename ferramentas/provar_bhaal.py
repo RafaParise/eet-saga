@@ -50,7 +50,8 @@ def fases():
     da = ev('SetGlobal("UVPROVA","GLOBAL",1)') + " " + " ".join(ev(f'ActionOverride(Player1,AddSpecialAbility("{x}"))') for x in PODERES)
     cena = lambda x: ev("StartCutSceneMode()") + " " + ev(f'StartCutScene("{x}")')  # noqa: E731
     fim = ev("EndCutSceneMode()") + " " + ev("FadeFromColor([20.0],0)")
-    sai = fim + " " + cand  # no mesmo passo: em 4 s os atores da cena puxam conversa e a barra do jogo, onde mora o relogio, some (25/12)
+    # no mesmo passo: em 4 s os atores da cena puxam conversa e a barra do jogo, onde mora o relogio, some (25/12). Sem limpar as acoes, a cena do Black Pits 2 segue viva e leva a barra ~20 s depois da saida
+    sai = ev("ClearAllActions()") + " " + fim + " " + cand
     return [(5000, da), salva, (12000, "game:SelectAll() uvC:MoveToArea('ID1013')"), salva, (12000, "game:SelectAll() uvC:MoveToArea('IW1006')"), salva,
             (15000, cena("OHBCUT00")), (15000, sai), salva, (15000, ev('StartCutScene("CUT41I")')), (15000, sai), salva, (1000, "uvLog('fim')")]
 

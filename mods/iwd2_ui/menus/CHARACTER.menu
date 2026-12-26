@@ -273,7 +273,7 @@ menu
 		text style "button"
 		text point 10
 		enabled "uvTalBotao ~= nil and CurrentlyInGame()"
-		glow lua "uvTalRestam() > 0"
+		glow lua "uvTalAcende()"
 		action
 		"
 			uvTalAbre()

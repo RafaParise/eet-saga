@@ -900,3 +900,11 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~970~ @3
 
 INCLUDE ~univo_eet/lib/kits_livro.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P89: talentos do Icewind Dale 2. univo_eet/talentos sai dos jogos comprados: ferramentas/gerar_talentos.py mod JOGO a gera. ANTES da interface (refazer_interface.sh COPIA 1360). Confere: gerar_talentos.py conferir JOGO sai 0
+BEGIN @945 DESIGNATED 1360 LABEL ~univo_eet-talentos-iwd2~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/talentos~ @3
+
+INCLUDE ~univo_eet/lib/talentos.tph~

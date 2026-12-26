@@ -532,14 +532,18 @@ def mod(jogo):
     """o que o componente 1360 le: univo_eet/talentos na pasta do jogo (arquivos, nomes e cancoes, roteiro e a tabela da tela)"""
     pasta = jogo / "univo_eet" / "talentos"
     shutil.rmtree(pasta, ignore_errors=True)
+    import gerar_pericias as gp  # noqa: PLC0415  ela usa as pecas daqui
     n = montar(pasta / "arquivos", jogo)
+    for x, b in gp.arquivos().items():
+        (pasta / "arquivos" / x).write_bytes(b)
+        n += 1
     saga = abrir(jogo)[0]
     nomes = "".join(f"COPY_EXISTING ~{m}.spl~ ~override~ SAY 0x08 {fala(a)} SAY 0x50 {fala(b)}\n" for m, (a, b) in textos().items())
     cancao = {q: efs[0][20:28].split(b"\0")[0].decode() for q, efs in das_cancoes(saga)[1].items()}
     nomes += "ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_cancao BEGIN " + " ".join(f"~{q}~ => ~{e}~" for q, e in cancao.items()) + " END\n"
     (pasta / "nomes.tpa").write_text(nomes, encoding="utf-8")
-    (pasta / "roteiro.baf").write_text(espelho() + roteiro() + roteiro_cancoes(saga), encoding="utf-8")
-    (pasta / "m_uvtald.lua").write_text(dados_lua(), encoding="utf-8")
+    (pasta / "roteiro.baf").write_text(espelho() + gp.espelho() + roteiro() + roteiro_cancoes(saga), encoding="utf-8")
+    (pasta / "m_uvtald.lua").write_text(dados_lua() + gp.dados_lua(), encoding="utf-8")
     return n
 
 
@@ -551,7 +555,9 @@ def sem_nome(b):
 def conferir(jogo, com_formas=True):
     tem = {f.name.lower(): f for f in (jogo / "override").iterdir()}
     falhas, com_nome = [], textos()
-    for n, b in arquivos(*(abrir(jogo) if com_formas else ())).items():
+    import gerar_pericias as gp  # noqa: PLC0415
+    todos = {**arquivos(*(abrir(jogo) if com_formas else ())), **(gp.arquivos() if com_formas else {})}
+    for n, b in todos.items():
         if n.lower() not in tem:
             falhas.append(f"{n}: falta")
             continue

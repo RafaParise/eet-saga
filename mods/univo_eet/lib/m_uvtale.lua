@@ -92,18 +92,20 @@ local function aCaminho(vaga, nome)
 end
 
 local function chave() local c = pessoa() return c and tostring(uvTalAchaVaga(c.name)) .. ' ' .. c.name end
-function uvTalTem(n) -- o grau que a pessoa ja tem, contando o que esta a caminho
+local function lidoOuPedido(global, k)
   local c = pessoa()
   local vaga = c and uvTalAchaVaga(c.name)
   if not vaga then return 0 end
-  local lido = tonumber(Infinity_GetScriptVarInt(string.format('UVQE%d%02d', vaga, n))) or 0
+  local lido = tonumber(Infinity_GetScriptVarInt(string.format(global, vaga))) or 0
   local p = uvTalPedido[chave()]
-  if p and p[n] then
-    if lido < p[n] and aCaminho(vaga, c.name) then return p[n] end
-    p[n] = nil
+  if p and p[k] then
+    if lido < p[k] and aCaminho(vaga, c.name) then return p[k] end
+    p[k] = nil
   end
   return lido
 end
+function uvTalTem(n) return lidoOuPedido(string.format('UVQE%%d%02d', n), n) end -- o grau que a pessoa ja tem, contando o que esta a caminho
+function uvPerTem(n) return lidoOuPedido(string.format('UVPE%%d%02d', n), 'p' .. n) end
 function uvTalUsados()
   local n = 0
   for _, t in ipairs(uvTal) do n = n + uvTalTem(t.n) + (uvTalMarcado[t.n] or 0) end
@@ -186,12 +188,14 @@ function uvTalFiltra()
   uvTalVistos = {}
   for i, t in ipairs(uvTal) do
     local e = uvTalEstado(t)
-    if not uvTalSoPode or e == 'pode' or uvTalMarcado[t.n] then uvTalVistos[#uvTalVistos + 1] = i end
+    if not uvTalSoPode or e == 'pode' or uvTalMarcado[t.n] or uvTalTem(t.n) > 0 then uvTalVistos[#uvTalVistos + 1] = i end
   end
   if uvTalLinha and not uvTalVistos[uvTalLinha] then uvTalLinha = nil end
 end
 function uvTalAbre()
   uvTalMarcado, uvTalLinha = {}, nil
+  if uvPerAbre then uvPerAbre() end
+  if uvTalRestam() == 0 then uvTalSoPode = false end -- sem ponto a lista filtrada abria vazia
   uvTalFiltra()
 end
 local function daLinha(l) return uvTal[uvTalVistos[l or uvTalLinha or 0] or 0] end
@@ -239,7 +243,7 @@ function uvTalClica(l, coluna)
 end
 function uvTalGrau(l) local t = daLinha(l) return t and uvTalTem(t.n) + (uvTalMarcado[t.n] or 0) or 0 end
 function uvTalGraus(l) local t = daLinha(l) return t and t.graus or 0 end
-function uvTalMudou() return next(uvTalMarcado) ~= nil end
+function uvTalMudou() return next(uvTalMarcado) ~= nil or next(uvPerMarcado) ~= nil end
 
 function uvTalAcoes()
   local a = {}
@@ -256,10 +260,100 @@ function uvTalPronto()
   if not vaga or not uvTalMudou() then return end
   local a, k = uvTalAcoes(), chave()
   uvTalPedido[k] = uvTalPedido[k] or {}
+  for _, x in ipairs(uvPerAcoes()) do a[#a + 1] = x end
+  for n, m in pairs(uvPerMarcado) do uvTalPedido[k]['p' .. n] = uvPerTem(n) + m end
   for n, m in pairs(uvTalMarcado) do uvTalPedido[k][n] = uvTalTem(n) + m end
   a[#a + 1] = 'SetGlobal("UVQP' .. vaga .. '","GLOBAL",1)'
   uvAparEntrega(c.name, a, vaga - 1)
-  uvTalMarcado = {}
+  uvTalMarcado, uvPerMarcado = {}, {}
 end
+
+-- P90, as pericias (a segunda aba da janela). Regras do Icewind Dale 2; as tabelas vem do gerar_pericias.py
+uvPerMarcado, uvPerLinha, uvPerAba = {}, nil, false
+local function coluna(x) return barbaro(x) and 'BBN' or uvPerColuna[x.id] end
+-- { {coluna, nivel} } da pessoa, o maior nivel (ate 30) e a Inteligencia
+local function deQuem(c)
+  local r, maior = {}, 0
+  for _, x in ipairs(uvTalClasses(c)) do
+    local col = coluna(x)
+    if col then r[#r + 1] = { col, math.min(x.nivel, 30) } maior = math.max(maior, math.min(x.nivel, 30)) end
+  end
+  return r, maior, c.attr and tonumber(c.attr.int and c.attr.int.base) or 10
+end
+-- pontos: os da classe (a que da mais) mais o ajuste de Inteligencia, ao menos 1 por nivel; quatro vezes no primeiro; humano, 2 no primeiro e 1 em cada um dos outros
+function uvPerDevidos(c)
+  local quem, maior, int = deQuem(c)
+  if maior == 0 then return 0 end
+  local por = 0
+  for _, x in ipairs(quem) do por = math.max(por, uvPerPontos[x[1]]) end
+  por = math.max(1, por + math.floor((int - 10) / 2))
+  local humano = idPorNome('r', Infinity_FetchString(c.race)) == uvTalRaca.HUMAN
+  return por * (3 + maior) + (humano and 1 + maior or 0)
+end
+-- quanto custa cada ponto (1 na pericia da classe, 2 na de fora; nil = a classe nao usa) e ate onde vai: nivel + 3, a metade na de fora
+function uvPerRegra(p, c)
+  local quem, maior = deQuem(c)
+  local custo, nivel
+  for _, x in ipairs(quem) do
+    if not p.so or p.so[x[1]] then
+      custo = math.min(custo or 2, p.custo[x[1]] or 2)
+      nivel = math.max(nivel or 0, x[2])
+    end
+  end
+  if not custo then return nil, 0 end
+  if not p.so then nivel = maior end
+  return custo, custo == 1 and nivel + 3 or math.floor((nivel + 3) / 2)
+end
+function uvPerRestam()
+  local c = pessoa()
+  if not c or not uvPer or not uvTalCerto() then return 0 end
+  local n = uvPerDevidos(c)
+  for _, p in ipairs(uvPer) do n = n - (uvPerTem(p.n) + (uvPerMarcado[p.n] or 0)) * (uvPerRegra(p, c) or 1) end
+  return math.max(0, n)
+end
+function uvPerAbre()
+  uvPerMarcado, uvPerLinha = {}, nil
+  uvPerAba = uvPer ~= nil and uvTalRestam() == 0 and uvPerRestam() > 0
+end
+function uvPerNome(l) return uvPer[l] and uvPer[l].nome or '' end
+function uvPerValor(l) local p = uvPer[l] return p and uvPerTem(p.n) + (uvPerMarcado[p.n] or 0) or 0 end
+function uvPerPodeMais(l)
+  local p, c = uvPer[l], pessoa()
+  if not p or not c then return false end
+  local custo, teto = uvPerRegra(p, c)
+  return custo ~= nil and uvPerValor(l) < teto and uvPerRestam() >= custo
+end
+function uvPerPodeMenos(l) local p = uvPer[l] return p ~= nil and uvPerMarcado[p.n] ~= nil end
+function uvPerApagado(l) local c = pessoa() return uvPerValor(l) == 0 and (not c or not uvPer[l] or not uvPerPodeMais(l)) end
+function uvPerClica(l, coluna_)
+  uvPerLinha = l
+  local p = uvPer[l]
+  if not p then return end
+  if coluna_ == 2 and uvPerPodeMais(l) then uvPerMarcado[p.n] = (uvPerMarcado[p.n] or 0) + 1
+  elseif coluna_ == 3 and uvPerPodeMenos(l) then uvPerMarcado[p.n] = uvPerMarcado[p.n] > 1 and uvPerMarcado[p.n] - 1 or nil end
+end
+function uvPerTexto()
+  local p, c = uvPer[uvPerLinha or 0], pessoa()
+  if not p or not c then return 'Escolha uma perícia da lista para ver o que ela faz. Segure o botão para somar mais depressa.' end
+  local custo, teto = uvPerRegra(p, c)
+  return p.nome .. '\n\n' .. p.texto .. '\n\n' .. (custo and 'Cada ponto custa ' .. custo .. '. Neste nível vai até ' .. teto .. '.' or 'A classe desta pessoa não usa esta perícia.')
+end
+function uvPerAcoes()
+  local a = {}
+  for _, p in ipairs(uvPer or {}) do
+    local m = uvPerMarcado[p.n]
+    if m then
+      local g_ = uvPerTem(p.n)
+      -- cada magia traz o valor inteiro; so a que da usos por dia precisa passar por todos os pontos
+      for k = p.passo and g_ + 1 or g_ + m, g_ + m do a[#a + 1] = string.format('ApplySpellRES("UVP%02d%02d",Myself)', p.n, k) end
+    end
+  end
+  return a
+end
+
 -- o botao da ficha acende quando ha o que escolher
-function uvTalBotao() local n = uvTalRestam() return n > 0 and 'Talentos (' .. n .. ')' or 'Talentos' end
+function uvTalBotao()
+  local n, m = uvTalRestam(), uvPerRestam()
+  return n > 0 and 'Talentos (' .. n .. ')' or m > 0 and 'Perícias (' .. m .. ')' or uvPer and 'Talentos e perícias' or 'Talentos'
+end
+function uvTalAcende() return uvTalRestam() > 0 or uvPerRestam() > 0 end

@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gerar_pericias as gp  # noqa: E402
 import gerar_talentos as g  # noqa: E402
 
 LUA = (Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/m_uvtale.lua").read_text(encoding="utf-8")
@@ -19,7 +20,7 @@ function Infinity_GetNumCharacters() return #retratos end
 function Infinity_GetPortraitTooltip(i) return retratos[i + 1] and retratos[i + 1] .. '\nVida: 10' end
 function Infinity_FetchString(t) return t end
 uvRacas = { ['Humano(a)'] = 1, ['Anão'] = 4, Elfo = 2 }
-uvClasses = { Guerreiro = 2, Lutador = 2, ['Bárbaro'] = 2, Mago = 1, ['Ladrão'] = 4, Druida = 11, Paladino = 6, Bardo = 5 }
+uvClasses = { Guerreiro = 2, Lutador = 2, ['Bárbaro'] = 2, Mago = 1, ['Ladrão'] = 4, Druida = 11, Paladino = 6, Bardo = 5, ['Clérigo'] = 3 }
 uvFila = {}
 function uvAparTick() return 'velho' end
 function uvAparEntrega(nome, acoes, vaga) uvFila[#uvFila + 1] = { nome = nome, acoes = acoes, vaga = vaga } end
@@ -41,7 +42,7 @@ def roda(caso):
     lua = shutil.which("luajit") or shutil.which("lua")
     if not lua:
         pytest.skip("sem Lua")
-    p = subprocess.run([lua, "-"], input=MOTOR + g.dados_lua() + LUA + "\n" + caso, capture_output=True, text=True)
+    p = subprocess.run([lua, "-"], input=MOTOR + g.dados_lua() + gp.dados_lua() + LUA + "\n" + caso, capture_output=True, text=True)
     assert p.returncode == 0, p.stderr
     return p.stdout.split("\n")[:-1]
 
@@ -74,7 +75,7 @@ def test_marca_entrega_e_espera_o_espelho():
     assert roda(ABRE + """print(uvTalTitulo()) clica(16) clica(69) print(uvTalTitulo(), uvTalBotao()) clica(12) print(uvTalMarcado[12]) uvTalPronto()
 print(table.concat(uvFila[1].acoes, ' '), uvFila[1].vaga) uvTalAbre() print(uvTalTem(16), uvTalTem(69), uvTalRestam())
 uvFila, glob.UVQP1 = {}, 1 print(uvTalTem(16)) glob.UVQE116, glob.UVQE169, glob.UVQP1 = 1, 1, 0 print(uvTalTem(16), uvTalRestam())""") == [
-        "2 talentos a escolher", "Nenhum talento a escolher\tTalentos", "nil",
+        "2 talentos a escolher", "Nenhum talento a escolher\tPerícias (6)", "nil",
         'ApplySpellRES("UVQ691",Myself) ApplySpellRES("UVQ161",Myself) SetGlobal("UVQP1","GLOBAL",1)\t0', "1\t1\t0", "1", "1\t0"]
 
 
@@ -110,6 +111,10 @@ def test_so_os_que_pode_e_o_texto_diz_o_que_falta():
     assert x[0] == "true" and x[1].endswith("||Falta: bárbaro.")
 
 
+def test_sem_ponto_o_filtro_desliga_e_mostra_os_que_ela_tem():
+    assert roda(ABRE + "uvTalSoPode = true glob.UVQE169 = 2 uvTalFiltra() print(uvTalRestam(), #uvTalVistos, uvTal[uvTalVistos[1]].n) uvTalAbre() print(uvTalSoPode, #uvTalVistos == #uvTal)") == ["0\t1\t69", "false\ttrue"]
+
+
 def test_a_fila_da_aparencia_continua_igual():
     assert roda("print(uvAparTick())") == ["velho"]
 
@@ -120,8 +125,8 @@ def test_os_menus_chamam_so_funcao_que_existe():
     import iwd2_talentos  # noqa: PLC0415
     dois = iwd2_menus.menus()
     for texto in (dois["UV_TALENTOS"], dois["CHARACTER"], iwd2_talentos.escura(), iwd2_talentos.ARQUIVOS["talentosbotao.menu"]()):
-        chama = set(re.findall(r"(uvTal\w+)\(", texto))
-        assert chama and chama <= set(re.findall(r"function (uvTal\w+)", LUA))
+        chama = set(re.findall(r"(uv(?:Tal|Per)[A-Z]\w+)\(", texto))
+        assert chama and chama <= set(re.findall(r"function (uv(?:Tal|Per)\w+)", LUA))
         assert texto.count("{") == texto.count("}")
     for n, f in iwd2_talentos.ARQUIVOS.items():
         assert (iwd2_talentos.LIB / n).read_text(encoding="utf-8") == f()
@@ -129,3 +134,32 @@ def test_os_menus_chamam_so_funcao_que_existe():
 
 def test_nome_de_poder_cabe_no_instalador():
     assert g.textos() and all(g.fala(a) and g.fala(b) for a, b in g.textos().values())
+
+
+@pytest.mark.parametrize("quem, pontos", [
+    ("{'Ladrão', 1}", 4 * 4 + 2), ("{'Ladrão', 5}", 4 * 8 + 6), ("{'Lutador', 1}", 4 + 2), ("{'Lutador', 1}}, {int = 6", 4 + 2), ("{'Mago', 3}}, {int = 18, race = 'Elfo'", 5 * 6),
+    ("{'Bárbaro', 2}}, {race = 'Elfo'", 2 * 5), ("{'Guerreiro', 6}, {'Ladrão', 7}}, {race = 'Elfo'", 4 * 10), ("{'Ladrão', 40}}, {race = 'Elfo'", 4 * 33)])
+def test_pontos_de_pericia(quem, pontos):
+    assert roda(f"characters = {{ [7] = ficha('Abdel', {{ {quem} }}) }} volta() print(uvPerDevidos(characters[7]), uvPerRestam())") == [f"{pontos}\t{pontos}"]
+
+
+@pytest.mark.parametrize("n, quem, regra", [
+    (10, "{'Ladrão', 5}", "1\t8"), (10, "{'Mago', 5}", "nil\t0"), (7, "{'Mago', 5}", "2\t4"), (7, "{'Lutador', 5}", "1\t8"), (15, "{'Bárbaro', 5}", "1\t8"), (15, "{'Lutador', 5}", "2\t4"),
+    (10, "{'Guerreiro', 9}, {'Ladrão', 5}", "1\t8"), (4, "{'Guerreiro', 9}, {'Clérigo', 5}", "1\t12"), (6, "{'Bardo', 5}", "nil\t0"), (2, "{'Ladrão', 40}", "1\t33")])
+def test_custo_e_teto_da_pericia(n, quem, regra):
+    assert roda(f"characters = {{ [7] = ficha('Abdel', {{ {quem} }}) }} for _, p in ipairs(uvPer) do if p.n == {n} then print(uvPerRegra(p, characters[7])) end end") == [regra]
+
+
+def test_marca_pericia_ate_o_teto_e_entrega_junto_com_o_talento():
+    assert roda("""characters = { [7] = ficha('Abdel', { {'Ladrão', 1} }, {race = 'Elfo'}) } volta() uvTalAbre() print(uvPerAba, uvPerRestam())
+local function linha(n) for i, p in ipairs(uvPer) do if p.n == n then return i end end end
+for _ = 1, 9 do uvPerClica(linha(10), 2) end print(uvPerValor(linha(10)), uvPerRestam(), uvPerPodeMais(linha(10)), uvPerPodeMenos(linha(10)))
+uvPerClica(linha(8), 2) uvPerClica(linha(8), 2) uvPerClica(linha(8), 2) print(uvPerValor(linha(8)), uvPerRestam()) uvPerClica(linha(8), 3) print(uvPerValor(linha(8)), uvPerRestam())
+clica(69) uvTalPronto() print(table.concat(uvFila[1].acoes, ' ')) print(uvPerTem(10), uvPerRestam(), uvPerValor(linha(10))) uvFila = {} print(uvPerTem(10))
+glob.UVPE110, glob.UVPE108 = 4, 1 print(uvPerTem(10), uvPerRestam())""") == [
+        "false\t16", "4\t12\tfalse\ttrue", "2\t8", "1\t10", 'ApplySpellRES("UVQ691",Myself) ApplySpellRES("UVP1004",Myself) ApplySpellRES("UVP0801",Myself) SetGlobal("UVQP1","GLOBAL",1)', "4\t10\t4", "0", "4\t10"]
+
+
+def test_empatia_passa_por_todos_os_pontos_que_dao_uso():
+    assert roda("characters = { [7] = ficha('Abdel', { {'Druida', 1} }) } volta() uvTalAbre() for i, p in ipairs(uvPer) do if p.n == 1 then uvPerClica(i, 2) uvPerClica(i, 2) end end print(table.concat(uvPerAcoes(), ' '))") == [
+        'ApplySpellRES("UVP0101",Myself) ApplySpellRES("UVP0102",Myself)']

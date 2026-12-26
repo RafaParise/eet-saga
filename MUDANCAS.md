@@ -2,8 +2,14 @@
 
 Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` seguido de número é o pedido em [PEDIDOS.md](PEDIDOS.md).
 
+## 26/12/2026
+
+- Perícias do IWD2: gerador, contas e a segunda aba da janela (P90)
+
 ## 25/12/2026
 
+- Montagem: sub-raças iguais não reinstalam, componentes saem antes da interface e o 1360 (talentos) fica declarado; prova dos poderes limpa a cena do Black Pits 2
+- Talentos: sem ponto a escolher, a lista abre completa e não vazia (P89)
 - P224: a prova pula o filme e grava no Trono de Bhaal
 - Talentos: o conferidor cobra nome e texto dos poderes depois de instalados (P89)
 - P19: concordancia do artigo medida em todas as falas (209 achados, lidos um a um) e corrigida na etapa de textos

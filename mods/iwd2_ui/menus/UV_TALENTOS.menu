@@ -40,7 +40,7 @@ menu
 	label
 	{
 		area 333 82 461 28
-		text lua "'Talentos'"
+		text lua "uvPerAba and 'Perícias' or 'Talentos'"
 		text style "label"
 		text align center center
 		text point 12
@@ -53,7 +53,7 @@ menu
 	label
 	{
 		area 358 151 262 36
-		text lua "uvTalCerto() and 'Talentos a escolher' or 'Lendo a equipe...'"
+		text lua "not uvTalCerto() and 'Lendo a equipe...' or uvPerAba and 'Pontos de perícia' or 'Talentos a escolher'"
 		text style "label"
 		text align center center
 		text point 10
@@ -61,7 +61,7 @@ menu
 	label
 	{
 		area 634 151 38 36
-		text lua "uvTalRestam()"
+		text lua "uvPerAba and uvPerRestam() or uvTalRestam()"
 		text style "label"
 		text align center center
 		text point 11
@@ -81,6 +81,7 @@ menu
 		column { width 8 label { area 0 0 23 45  bam UI2MAIS frame lua "uvTalPodeMais(rowNumber) and 0 or 3" } }
 		column { width 8 label { area 0 0 23 45  bam UI2MENOS frame lua "uvTalPodeMenos(rowNumber) and 0 or 3" } }
 		area 354 194 343 433
+		enabled "not uvPerAba"
 		rowheight 46
 		hidehighlight
 		table "uvTalVistos"
@@ -92,6 +93,35 @@ menu
 			cellNumber = nil
 		"
 	}
+	list
+	{
+		column { width 85
+			label { area 0 0 274 46 bam UI2CGLIN }
+			label { area 8 2 206 42 enabled "not uvPerApagado(rowNumber)" text lua "uvPerNome(rowNumber)" text style 'normal' text align left center }
+			label { area 8 2 206 42 enabled "uvPerApagado(rowNumber)" text lua "uvPerNome(rowNumber)" text style 'normal' text align left center text color 'E' }
+			label { area 216 2 52 42 text lua "uvPerValor(rowNumber)" text style 'normal' text align center center }
+		}
+		column { width 8 label { area 0 0 23 45  bam UI2MAIS frame lua "uvPerPodeMais(rowNumber) and 0 or 3" } }
+		column { width 8 label { area 0 0 23 45  bam UI2MENOS frame lua "uvPerPodeMenos(rowNumber) and 0 or 3" } }
+		area 354 194 343 433
+		enabled "uvPerAba"
+		rowheight 46
+		hidehighlight
+		table "uvPer"
+		var uvPerLinha
+		scrollbar 'UI2ROLA'
+		action
+		"
+			uvPerClica(uvPerLinha, cellNumber)
+			cellNumber = nil
+			uvPerSegura = 0
+		"
+		actionUpdate
+		"
+			uvPerSegura = (uvPerSegura or 0) + 1
+			if uvPerSegura > 10 then uvPerClica(uvPerLinha, cellNumber) end
+		"
+	}
 	button
 	{
 		area 351 637 324 41
@@ -100,16 +130,31 @@ menu
 		text lua "uvTalSoPode and 'Todos os talentos' or 'Só os que pode escolher'"
 		text style "button"
 		text point 10
+		enabled "not uvPerAba"
 		action
 		"
 			uvTalSoPode = not uvTalSoPode
 			uvTalFiltra()
 		"
 	}
+	button
+	{
+		area 786 626 150 32
+		bam UI2BTN
+		sequence 0
+		text lua "uvPerAba and 'Talentos (' .. uvTalRestam() .. ')' or 'Perícias (' .. uvPerRestam() .. ')'"
+		text style "button"
+		text point 10
+		glow lua "uvPerAba and uvTalRestam() > 0 or not uvPerAba and uvPerRestam() > 0"
+		action
+		"
+			uvPerAba = not uvPerAba
+		"
+	}
 	text
 	{
 		area 730 196 266 417
-		text lua "uvTalTexto()"
+		text lua "uvPerAba and uvPerTexto() or uvTalTexto()"
 		text style "normal"
 		text align left top
 		pad 0 0 16 0
