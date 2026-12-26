@@ -3,8 +3,8 @@ import provar_gatilhos_iwd as g
 import pytest
 
 
-def save(ficha, vida, vivo=True):
-    return {"atores": [{"ficha": ficha, "vida": vida, "vivo": vivo, "estado": 0}]}
+def save(ficha, vida, vivo=True, estado=1):
+    return {"atores": [{"ficha": ficha, "vida": vida, "vivo": vivo, "estado": estado}]}
 
 
 def test_troll_certo_cai_e_so_morre_no_fogo():
@@ -21,6 +21,11 @@ def test_vida_cheia_e_falta_de_prova_e_nao_defeito():
 
 def test_fogo_que_nao_mata_e_defeito():
     assert "o fogo nao matou" in g.julgar("trolls", save("roll", 1), save("roll", 1), ["troll"])[0]
+
+
+def test_troll_de_pe_depois_do_golpe_e_defeito_mesmo_que_o_fogo_mate():
+    assert "nao o derrubou" in g.julgar("trolls", save("roll", 1, estado=0), save("roll", 0, False), ["troll"])[0]
+    assert "o fogo nao matou" in g.julgar("trolls", save("roll", 1, estado=0), save("roll", 1), ["troll"])[0]
 
 
 def test_ficha_parecida_nao_conta():

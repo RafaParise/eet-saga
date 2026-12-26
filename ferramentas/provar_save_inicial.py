@@ -27,7 +27,11 @@ import foto_jogo as f  # noqa: E402
 GRAVA = "C:Eval('SaveGame(1)')"
 ABERTURA = "tecla:Escape espera:5 tecla:Escape espera:5 tecla:Escape espera:14"
 # ^ quantos Escapes sobram muda em cada save, e o que sobra abre as Opcoes, onde o console nao existe (25/12): por isso o grava:6, que tenta ate o save nascer
-FIM = "grava:6 foto:fim saves:{},1"
+FALA = "tecla:1 espera:0.4 tecla:Return espera:0.4 " * 10
+# ^ SoA, os dois Icewind Dale e o Black Pits 2 abrem numa conversa, e com ela aberta o jogo recusa gravar (25/12): responde sempre a primeira, ate ela acabar
+FIM = f"grava:1 {FALA}grava:2 {FALA}grava:4 foto:fim saves:{{}},1"
+# Black Pits 1: o bpplot.bcs SORTEIA a arma do comeco entre respostas de mesmo peso (lido em 25/12/2026); a municao vem com o arco e a funda
+SORTEADAS, MUNICAO = {"BLUN01", "DAGG01", "SW1H07", "SPER01", "STAF01", "BOW05", "SLNG01"}, {"AROW01", "BULL01"}
 # relogios e contadores de tempo: mudam de uma partida para outra sem defeito nenhum
 TEMPO = re.compile(r"TIME|^A7-INTERVALSAVE|^UV_INTERVALO$|^RND|RANDOM|^UVPERT$", re.I)  # UVPERT: temporizador de tempo real
 
@@ -51,7 +55,10 @@ def estado(g):
         cre = g[co:co + ct]
         io, n = struct.unpack_from("<II", cre, 0x2BC) if ct else (0, 0)
         gente[txt(g[b + 0xC0:b + 0xE0]) or txt(cre[0x280:0x2A0])] = sorted(txt(cre[io + 20 * k:io + 20 * k + 8]).upper() for k in range(n))
-    return {"area": txt(g[po + 0x18:po + 0x20]).upper() if pn else "", "capitulo": var.get("CHAPTER"), "ouro": struct.unpack_from("<I", g, 0x18)[0],
+    area = txt(g[po + 0x18:po + 0x20]).upper() if pn else ""
+    if area == "OH9310":
+        gente = {k: sorted("ARMA SORTEADA" if x in SORTEADAS else x for x in v if x not in MUNICAO) for k, v in gente.items()}
+    return {"area": area, "capitulo": var.get("CHAPTER"), "ouro": struct.unpack_from("<I", g, 0x18)[0],
             "gente": gente, "variaveis": {k: v for k, v in var.items() if v and k != "CHAPTER" and not TEMPO.search(k) and not agora <= v <= agora + PRAZO}}
 
 

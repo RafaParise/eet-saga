@@ -83,7 +83,7 @@ def arquivos(jogo, tipos, n):
         item, loja = le(TIPOS[tipo], lb.ITM, "ITM"), le(TIPOS[tipo], lb.STO, "STO")
         guarda = [c for c in lb.ler_loja(loja)["guarda"] if c != lb.BOLSA]
         for letra, dentro in (("V", []), ("C", escolher(cat, guarda, n))):
-            out[f"UVXB{i}{letra}.ITM"], out[f"UVXB{i}{letra}.STO"] = item, loja_com(loja, dentro)
+            out[f"UVXB{i}{letra}.itm"], out[f"UVXB{i}{letra}.sto"] = item, loja_com(loja, dentro)
     return out
 
 

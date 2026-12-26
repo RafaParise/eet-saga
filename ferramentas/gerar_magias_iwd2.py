@@ -323,7 +323,7 @@ class Gerador:
     # ---- magias
     def magias(self):
         ids, usados = self.l.ler("spell", "ids").decode("latin-1"), set(self.l.nomes("spl"))
-        if "UVM_" in ids or (self.jogo / "override/uvmdog.cre").exists():
+        if "UVM_" in ids or "uvmdog.cre" in self.l.over:
             raise ValueError("o componente 975 ja esta instalado: tirar antes de gerar")
         self.estados, prox, recebe = {}, {}, []
         anim = collections.defaultdict(collections.Counter)

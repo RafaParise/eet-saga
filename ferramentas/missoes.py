@@ -53,9 +53,16 @@ def entradas_bcs(t):
     return {int(j): a == "235" for a, j in RE_ACAO_DIARIO.findall(t) if int(j) > 0}
 
 
+def conversas_are(d):
+    """{(conversa, criatura)} que a area poe no proprio ator (0x48 do ator): vale no lugar da conversa da ficha"""
+    o, n = struct.unpack_from("<I", d, 0x54)[0], struct.unpack_from("<H", d, 0x58)[0]
+    pares = {(res(d[p + 0x48:p + 0x50]), res(d[p + 0x80:p + 0x88])) for p in range(o, o + 0x110 * n, 0x110)}
+    return {(c, q) for c, q in pares if c and c != "none" and q}
+
+
 def lugares(l):
-    """{criatura: {areas}}, pelos atores da area e pelo que o roteiro dela cria; e {roteiro: {areas}}"""
-    onde, fixo, rot = (collections.defaultdict(set) for _ in range(3))
+    """{criatura: {areas}}, pelos atores da area e pelo que o roteiro dela cria; {roteiro: {areas}}; e {conversa: {(area, criatura)}} do ator"""
+    onde, fixo, rot, ator = (collections.defaultdict(set) for _ in range(4))
     cres = set(l.nomes("cre"))
     for g in l.nomes("gam"):  # recrutavel nao esta na area: a partida ja nasce com ele fora da equipe, no lugar dele
         d = l.ler(g, "gam")
@@ -69,18 +76,20 @@ def lugares(l):
             continue
         for c in atores_are(d):
             fixo[c].add(a)
+        for conversa, c in conversas_are(d):
+            ator[conversa].add((a, c))
         s = res(d[0x94:0x9C])
         rot[s].add(a)
         for c in {x.lower() for x in RE_CRIA.findall(l.ler(s, "bcs").decode("latin-1"))} & cres:
             onde[c].add(a)
-    return {**onde, **fixo}, rot  # quem ja mora numa area: so ela; recrutavel citado em dez roteiros nao "comeca" em dez lugares
+    return {**onde, **fixo}, rot, ator  # quem ja mora numa area: so ela; recrutavel citado em dez roteiros nao "comeca" em dez lugares
 
 
 def levantar(l):
     """[{missao, nome, area, quem, jogo, conversa}] e os numeros das missoes sem lugar provado"""
     texto = l.over["bgee.lua"].read_text(encoding="utf-8", errors="replace")
     m, de = diario(texto)
-    onde, rot = lugares(l)
+    onde, rot, ator = lugares(l)
     fala = collections.defaultdict(set)
     nomes = {}
     for c in l.nomes("cre"):
@@ -90,7 +99,7 @@ def levantar(l):
             nomes[c] = struct.unpack_from("<i", d, 0xC)[0] if struct.unpack_from("<i", d, 0xC)[0] > 0 else struct.unpack_from("<i", d, 8)[0]
     fontes = collections.defaultdict(list)  # entrada -> [(area, criatura|None)]
     for n in l.nomes("dlg"):
-        lug = [(a, c) for c in fala.get(n, ()) for a in onde[c]]
+        lug = [(a, c) for c in fala.get(n, ()) for a in onde[c]] + list(ator.get(n, ()))
         for j, _fim in entradas_dlg(l.ler(n, "dlg")).items():
             if j in de:
                 fontes[j] += lug

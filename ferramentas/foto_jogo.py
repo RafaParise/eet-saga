@@ -160,7 +160,7 @@ def roteiro(passos, destino, sobe=0):
                           f'sleep 0.5; done; sleep 1; rm -rf {s}; mkdir -p {s}; for d in save bpsave; do [ ! -d "$HOME/{PERFIL}/$d" ] || cp -r "$HOME/{PERFIL}/$d/." {s}; done')
         elif tipo == "grava":  # nas Opcoes e no mapa o console nao abre: quem diz que o jogo esta no mundo e o save que nasceu
             ha = f'ls "$HOME/{PERFIL}"/{{save,bpsave}}/000000001-*/BALDUR.SAV 2>/dev/null | grep -q .'
-            linhas.append(f"for t in $(seq {int(v)}); do\n{roteiro(['chama:1'], destino, sobe)}\nfor i in $(seq 12); do {ha} && break 2; sleep 0.5; done; xdotool key Escape; sleep 4; done")
+            linhas.append(f"for t in $(seq {int(v)}); do\n{ha} && break\n{roteiro(['chama:1'], destino, sobe)}\nfor i in $(seq 12); do {ha} && break 2; sleep 0.5; done; xdotool key Escape; sleep 4; done")
         elif tipo == "log":
             g = f"grep -aqE {q(v)} {q(str(destino / 'jogo.log'))}"
             ruim = f"grep -aq 'Invalid token in menu' {q(str(destino / 'jogo.log'))} && {{ kill -9 $J 2>/dev/null; exit 4; }}"  # ui.menu recusado: nao ha o que esperar

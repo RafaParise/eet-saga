@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P212: falas com requisito visíveis e bloqueadas, medido e desenhado (versão 2, com P182 e P183)
+- P199 de 61 para 40 sem fonte; P184: missoes_sem_lugar.py
+- P169: a prova dos trolls põe todos em cena, bate, espera a queda e só então queima, com três trolls do BG2 de controle
+- P197: leitores com qualquer grafia; montar_candidata.sh
+- Quedas: sete da nossa prova fechadas com o motivo lido no despejo
 - P199: reforço de classe só com o que os livros dão (componente 1280) e conferidor de fontes; pedidos P207 a P211
 - P168: o desfile esperava uma marca que nunca casava e matava o jogo aos 80 s como se tivesse caído
 - P135: as falas inteiras guardadas palavra por palavra, copiadas em dois discos e cobradas pela conferência

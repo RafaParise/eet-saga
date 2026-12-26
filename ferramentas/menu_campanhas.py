@@ -105,9 +105,14 @@ def titulo_iwd2(bam):
             + quadros + struct.pack("<HH", nf + 1, 0) + bam[ob:ob + 28 * nb] + blocos)
 
 
+def achar_titulo(jogo):
+    """o TITLE.BAM no override, com a grafia que tiver: o passo do P197 troca a dos nomes"""
+    return next((p for p in (jogo / "override").iterdir() if p.name.lower() == "title.bam"), jogo / "override/TITLE.BAM")
+
+
 def titulo(jogo, aplicar):
     """True se ha o que mudar (e muda, se aplicar)."""
-    alvo = jogo / "override/TITLE.BAM"
+    alvo = achar_titulo(jogo)
     novo = titulo_iwd2(alvo.read_bytes()) if alvo.is_file() else None
     if novo is None:
         return False
@@ -132,7 +137,7 @@ def main(argv=None):
     if a.desfazer:
         velho = a.jogo / GUARDA / "TITLE.BAM"
         if velho.is_file():
-            gravar(a.jogo / "override/TITLE.BAM", velho.read_bytes())
+            gravar(achar_titulo(a.jogo), velho.read_bytes())
             velho.unlink()
         if not guarda.is_file():
             print("nada a desfazer")

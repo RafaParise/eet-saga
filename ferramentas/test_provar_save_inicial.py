@@ -59,6 +59,16 @@ class SaveInicial(unittest.TestCase):
         for g in (gam(CHAPTER=0), gam(CHAPTER=1, CENA=1), gam(b"BG2601", CHAPTER=0, CENA=1), gam(ouro=1, CHAPTER=0, CENA=1), gam(itens=(), CHAPTER=0, CENA=1)):
             self.assertEqual(self.rodada(gam(CHAPTER=0), g)[0], 1)
 
+    def test_arma_sorteada_do_black_pits_1(self):
+        def g(*itens, area=b"OH9310"):
+            return gam(area, itens=itens, CHAPTER=-1)
+        novo = g(b"BPRNG1", b"SW1H07")
+        self.assertEqual(self.rodada(novo, g(b"BPRNG1", b"DAGG01"), novo)[0], 0)
+        self.assertEqual(self.rodada(novo, g(b"BPRNG1", b"BOW05", b"AROW01"), novo)[0], 0)
+        self.assertEqual(self.rodada(novo, g(b"BPRNG1"), novo)[0], 1)  # sem arma nenhuma continua reprovado
+        fora = g(b"SW1H07", area=b"BG2600")
+        self.assertEqual(self.rodada(fora, g(b"DAGG01", area=b"BG2600"), fora)[0], 1)
+
     def test_prazo_correndo_nao_conta_mas_numero_grande_conta(self):
         novo = gam(CHAPTER=0, UVUNICOS=2000 * 15 + 290)
         self.assertEqual(self.rodada(gam(CHAPTER=0), gam(CHAPTER=0, UVUNICOS=2000 * 15 + 10), novo)[0], 0)

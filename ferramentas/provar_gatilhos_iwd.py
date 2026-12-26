@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """provar_gatilhos_iwd.py - P169, numa COPIA: dispara em jogo os gatilhos com relato publico de defeito (Icewind Dale 1: IWD1_EET, issues 29 e 35; Baldur 1) e le o resultado no save
 
-  trolls    os 10 trolls e mortos-vivos do IWD com o anel IDTRLREG (e o do BG2, de controle): 300 de corte nao mata, derruba; 200 de fogo no chao mata        (issue 29)
+  trolls    os 10 trolls e mortos-vivos do IWD com o anel IDTRLREG (e tres do BG2, de controle): 300 de corte nao mata, derruba; 200 de fogo no chao mata      (issue 29)
   purvis    achar o corpo na casa do Baldemar, ouvir o Purvis e sair: ele tem de esperar la fora, ativo e hostil                                             (35, 1)
   vaarglan  recusar ajuda ao Vaarglan: os seis tem de ficar para a luta                                                                                       (35, 2)
   malavon   Malavon entra na luta e tranca a saida; morto, a saida tem de voltar                                                                              (35, 3)
@@ -28,7 +28,7 @@ E = p.r.eval_
 TROLLS = ["dlsnotr", "invistrl", "revnant", "rndrevn", "rndstrol", "troll", "trollsno", "trollt", "trolly", "wtsnotro"]
 SAREVOK = ["sarevok", "sarevok-imoen", "sarevok-morta"]
 CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo", *SAREVOK]
-MORTO, INATIVA = 0x800 | 0x400 | 0x200 | 0x100 | 0x80 | 0x40, 0x100
+MORTO, INATIVA, CAIDO = 0x800 | 0x400 | 0x200 | 0x100 | 0x80 | 0x40, 0x100, 0x1
 # o heroi do save tem 12 de vida: em 25/12 o bando do Vaarglan o matou antes de a cena ser gravada
 IMORTAL = [(700, E('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0))')), (700, E('ActionOverride(Player1,XEquipItem("MINHP1",Myself,SLOT_RING_LEFT,EQUIP))'))]
 # o Vaarglan so ataca se a conversa for pela ultima resposta; nos outros casos a resposta roda (sempre a ultima prendeu a partida na conversa da Imoen, 25/12)
@@ -46,12 +46,10 @@ end
 """
 
 
-def controle(l):
-    """um troll do BG2 com o anel de fabrica, para a prova saber que o metodo mata troll que funciona"""
-    for n in l.nomes("cre"):
-        if n.startswith("troll") and n not in TROLLS and b"trollreg" in l.ler(n, "cre").lower():
-            return n
-    sys.exit("nenhum troll de controle")
+def controles(l, quantos=3):
+    """trolls do BG2 com o anel de fabrica, para a prova saber que o metodo derruba e mata troll que funciona"""
+    achados = [n for n in sorted(l.nomes("cre"), key=lambda n: (not n.startswith("troll"), n)) if "troll" in n and n not in TROLLS and b"trollreg" in l.ler(n, "cre").lower()]
+    return achados[:quantos] or sys.exit("nenhum troll de controle")
 
 
 def nome_de(n):
@@ -103,19 +101,19 @@ def fases(caso, l):
     vai = lambda a, x, y, ms=12000: [(ms, f"uvA('SetGlobal(\"UVP169\",\"GLOBAL\",1)') uvC:MoveToArea('{a}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x}.{y}]))"))]  # noqa: E731
     um = [(300, "uvLog('um')")]
     if caso == "trolls":
-        bichos = [*TROLLS, controle(l)]
+        bichos = [*TROLLS, *controles(l)]
         postos = espacados(l, "bg2700", len(bichos))
         out = [(12000, f"uvA('SetGlobal(\"UVP169\",\"GLOBAL\",1)') uvC:MoveToArea('BG2700')")]
         alvo = {n: f'"{nome_de(n)}"' for n in bichos}  # pelo nome: "o mais perto desta raca" errava o invisivel e o vizinho igual (25/12)
         out += IMORTAL
+        pula = lambda x, y: (250, E(f"ActionOverride(Player1,JumpToPoint([{x}.{y}]))"))  # noqa: E731
+        for n, (x, y) in zip(bichos, postos):  # todos em cena antes do 1o golpe: do golpe ao fogo sao ~15 s iguais para todos, e o troll levanta em 20
+            out += [pula(x, y), (500, E(f'CreateCreature("{n}",[{x + 20}.{y}],0)')),  # pelo Lua ele nascia no canto do mapa e o golpe nao o alcancava (25/12)
+                    (400, E(f"ActionOverride({alvo[n]},ChangeEnemyAlly(Myself,NEUTRAL))"))]
         for tipo, quanto in (("SLASHING", 300), ("FIRE", 200)):
             for n, (x, y) in zip(bichos, postos):
-                out.append((250, E(f"ActionOverride(Player1,JumpToPoint([{x}.{y}]))")))
-                if quanto == 300:
-                    out.append((500, E(f'CreateCreature("{n}",[{x + 20}.{y}],0)')))  # pelo Lua ele nascia no canto do mapa e o golpe nao o alcancava (25/12)
-                    out.append((400, E(f"ActionOverride({alvo[n]},ChangeEnemyAlly(Myself,NEUTRAL))")))  # parado no posto: o alvo e o mais perto do heroi
-                out.append((350, E(f"ActionOverride(Player1,ApplyDamage({alvo[n]},{quanto},{tipo}))")))
-            out += [(2500, salva(1 if quanto == 300 else 2)), (300, "uvLog('um')" if quanto == 300 else "uvLog('dois')")]
+                out += [pula(x, y), (350, E(f"ActionOverride(Player1,ApplyDamage({alvo[n]},{quanto},{tipo}))"))]
+            out += [(4000, salva(1 if quanto == 300 else 2)), (300, "uvLog('um')" if quanto == 300 else "uvLog('dois')")]
         return [(ms, "uvSolta() " + x) for ms, x in out] + [(500, "uvLog('fim')")]
     if caso in SAREVOK:
         out = [(300, g(CHAPTER=7, SPRITE_IS_DEADSAREVOK=1, ENDOFBG1=0))]
@@ -182,6 +180,8 @@ def julgar(caso, s1, s2, trolls=()):
                 ruim.append(f"{n}: SEM PROVA, o golpe nao o alcancou (vida {um[0]['vida']})")
             elif not um or not um[0]["vivo"]:
                 ruim.append(f"{n}: o corte matou (ou ele nao veio): a regeneracao nao segurou")
+            elif not um[0]["estado"] & CAIDO:
+                ruim.append(f"{n}: o golpe de 300 nao o derrubou: segue de pe com {um[0]['vida']} de vida" + ("" if not dois or not dois[0]["vivo"] else ", e o fogo nao matou"))
             elif dois and dois[0]["vivo"]:
                 ruim.append(f"{n}: o fogo nao matou, vida {dois[0]['vida']}, estado {dois[0]['estado']:#x}")
         return ruim
@@ -223,7 +223,7 @@ def main(argv=None):
     a = a.parse_args(argv)
     l = Leitor(a.copia)
     if not a.so_comparar:
-        with nomeados(a.copia, l, [*TROLLS, controle(l)] if "trolls" in a.casos else []):
+        with nomeados(a.copia, l, [*TROLLS, *controles(l)] if "trolls" in a.casos else []):
             r = p.rodar(a.copia, a.destino, {c: fases(c, l) for c in a.casos}, {c: passos(c) for c in a.casos}, base=a.base, ganchos={**pe.GANCHOS, **p.CAPITULO}, juntos=a.juntos, extra=pe.AJUDA + ULTIMA)
         for c, z in r.items():
             print(*(f"{c}: {x}" for x in z if x.startswith("ERRO")), sep="\n")
@@ -234,7 +234,7 @@ def main(argv=None):
             print(f"{c}: SEM PROVA, falta o save {saves.index(None) + 1}")
             falta += 1
             continue
-        z = julgar(c, *(ler(s, q) for s, q in zip(saves, ONDE[c])), [*TROLLS, controle(l)])
+        z = julgar(c, *(ler(s, q) for s, q in zip(saves, ONDE[c])), [*TROLLS, *controles(l)])
         print(f"{c}: {'certo' if not z else ''}", *z, sep="\n  " if z else "")
         ruim += len(z)
         mudos += sum("SEM PROVA" in x for x in z)

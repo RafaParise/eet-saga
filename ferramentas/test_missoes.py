@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""P184: a conversa que a area poe no ator (0x48) tambem diz onde a missao comeca. Uso: python3 ferramentas/test_missoes.py"""
+import struct
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import missoes  # noqa: E402
+
+
+def area(*atores):
+    d = bytearray(0x11C + 0x110 * len(atores))
+    d[:8] = b"AREAV1.0"
+    struct.pack_into("<IH", d, 0x54, 0x11C, len(atores))
+    for i, (conversa, criatura) in enumerate(atores):
+        p = 0x11C + 0x110 * i
+        d[p + 0x48:p + 0x50] = conversa.encode().ljust(8, b"\0")
+        d[p + 0x80:p + 0x88] = criatura.encode().ljust(8, b"\0")
+    return bytes(d)
+
+
+def ficha(conversa):
+    d = bytearray(0x2D4)
+    d[:8] = b"CRE V1.0"
+    struct.pack_into("<ii", d, 8, 77, 77)
+    d[0x2CC:0x2D4] = conversa.encode().ljust(8, b"\0")
+    return bytes(d)
+
+
+def conversa(entrada):
+    d = bytearray(0x34 + 32)
+    d[:8] = b"DLG V1.0"
+    struct.pack_into("<II", d, 0x10, 1, 0x34)
+    struct.pack_into("<Iii", d, 0x34, 0x10, 0, entrada)
+    return bytes(d)
+
+
+class Jogo:
+    def __init__(self, pasta, arquivos):
+        self.arq = arquivos
+        lua = Path(pasta) / "bgee.lua"
+        lua.write_text("createQuest ( 500 )\ncreateEntry ( 500, -1, 501, {}, nil )\ncreateQuest ( 600 )\ncreateEntry ( 600, -1, 601, {}, nil )\n", encoding="utf-8")
+        self.over = {"bgee.lua": lua}
+
+    def nomes(self, tipo):
+        return [n for n, t in self.arq if t == tipo]
+
+    def ler(self, nome, tipo):
+        return self.arq.get((nome, tipo), b"")
+
+    def txt(self, n):
+        return f"texto {n}"
+
+
+class Teste(unittest.TestCase):
+    def levantar(self, **atores):
+        arq = {("ar0300", "are"): area(*atores["atores"]), ("guarda", "cre"): ficha("dficha"),
+               ("dator", "dlg"): conversa(501), ("dficha", "dlg"): conversa(601)}
+        with tempfile.TemporaryDirectory() as t:
+            linhas, sem, _ = missoes.levantar(Jogo(t, arq))
+        return {(x["missao"], x["area"], x["quem"]) for x in linhas}, sem
+
+    def test_conversa_do_ator_da_o_lugar(self):
+        linhas, sem = self.levantar(atores=[("DATOR", "GUARDA")])
+        self.assertIn((500, "ar0300", 77), linhas)
+        self.assertNotIn(500, sem)
+
+    def test_sem_conversa_no_ator_so_vale_a_da_ficha(self):
+        for vazio in ("", "None"):
+            linhas, sem = self.levantar(atores=[(vazio, "GUARDA")])
+            self.assertEqual(({(600, "ar0300", 77)}, [500]), (linhas, sem))
+
+
+if __name__ == "__main__":
+    unittest.main()

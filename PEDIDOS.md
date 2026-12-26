@@ -9,9 +9,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Em andamento | 38 |
 | Na fila | 17 |
 | Aguarda decisão | 2 |
-| Guardado para a versão 2 | 34 |
+| Guardado para a versão 2 | 35 |
 | Encerrado | 1 |
-| **Total** | **211** |
+| **Total** | **212** |
 
 ## ✅ Concluído (106)
 
@@ -214,7 +214,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P42 | A mesma versão no celular | EET abre no A12 |
 
-## 💡 Guardado para a versão 2 (34)
+## 💡 Guardado para a versão 2 (35)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -252,6 +252,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P209 | O elemento da classe aparece nas animações: sopro, garras e golpes com o desenho do fogo, gelo, ácido, raio ou gás conforme a espécie do dragão; o mesmo para todas as classes que causam dano de elemento | Lista de 100% dos poderes de classe com dano de elemento e o desenho de cada um; programa em 0 para poder cujo desenho não é o do elemento do dano; em jogo, foto de cada elemento no sopro e no golpe; saída 0 |
 | P210 | Um modelo só para o mesmo personagem: o Sarevok tem um corpo como chefe e outro, humano comum, depois; passa a ter um único modelo personalizado, baseado no original e melhorado no remaster, com as características originais. Vale para todo personagem com o mesmo caso | Programa lista 100% dos personagens com nome que aparecem com mais de um corpo nos jogos da saga, com a decisão de cada um (unificado, ou o motivo de história para mudar); em jogo, foto do Sarevok chefe e do recrutável com o mesmo corpo, em todos os movimentos; 0 na lista sem decisão |
 | P211 | Os itens do Sarevok (e de todo personagem marcante) como itens de fato: regras do jogo original, história, modelo e ícone próprios | Programa lista 100% dos equipamentos que personagens com nome usam e o jogador não recebe como item inteiro (sem nome, texto, ícone ou modelo); cada um com fonte no jogo original e decisão; os do Sarevok vistos em jogo no chão, na mochila e vestidos; 0 sem decisão |
+| P212 | Mostrar nas conversas TODA opção de fala que depende de carisma, classe, raça, kit ou outro requisito do personagem, mesmo quando ele não cumpre: aparece bloqueada, com o requisito dito de forma bem breve e intuitiva. Une ao P182 (escolhas mudam o alinhamento) e ao P183 (cores). Exemplo dele: a conversa com a dragoa Icasaracht no Icewind Dale 1 | Em todos os jogos da saga: programa lista 100% das respostas com requisito do personagem (atributo, classe, kit, raça, sexo, alinhamento, reputação, nível) e dá 0 para a que some sem aviso, fora as com motivo escrito (par de frases gêmeas; segredo do enredo); em jogo, foto da mesma conversa com quem cumpre e com quem não cumpre: a bloqueada apagada com o requisito curto (ex.: [Carisma 18], [Só Discípulo de Dragão]), que não se escolhe por clique nem por tecla; quem cumpre escolhe como hoje; nenhuma fala nem rumo original mudado; junto das cores do P183; saída 0 |
 
 ## ➖ Encerrado (1)
 
