@@ -273,7 +273,8 @@ def fases(gente, ondas):
     fs += [(500, "uvOnda(99) uvOrdem = {}"), (500, "uvConta()"), (6000, salva), (500, "uvLog('lutou')"),
            (3000, f"for n = 0, {gente - 1} do for _, q in ipairs({{'A','B'}}) do uvA('ActionOverride(\"UV'..q..string.format('%03d', n)..'\",ClearActions(Myself))') end end"),
            (5000, f"for n = 0, {gente - 1} do uvA('ActionOverride(\"UVB'..string.format('%03d', n)..'\",Kill(Myself))') end"),
-           (5000, E("AdvanceTime(9000)")), (ASSENTA, E("AdvanceTime(9000)")), (9000, "if uvAnda() then return end"), (5000, salva), (500, "uvLog('venceu')"),
+           # UM salto so: dois seguidos deixam o efeito vencido na ficha mesmo sem luta; um salto ou o descanso, nao (provar_tempo_parado.py, 26/12)
+           (5000, ""), (ASSENTA, E("AdvanceTime(9000)")), (ASSENTA, ""), (9000, "if uvAnda() then return end"), (5000, salva), (500, "uvLog('venceu')"),
            (1000, E('SetGlobal("UVSUJO","GLOBAL",1)')), (12000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-3')"), (5000, salva), (500, "uvLog('fim')")]
     return [(ms, "uvFecha() " + pe.SOLTA + x) for ms, x in fs]
 
@@ -418,7 +419,7 @@ def main(argv=None):
         x, y = struct.unpack_from("<HH", g, struct.unpack_from("<I", g, 0x20)[0] + 352 + 0x20)
         ajuda, fs = extra(ls, o.gente).replace("{x}", str(x + 60)).replace("{y}", str(y + 40)), fases(o.gente, o.ondas)
         espera = lambda n, k: f"log:UVREF.{n} " * max(4, 2 + o.ondas * ONDA // 40000) + f"saves:{n},{k} "  # noqa: E731
-        passos = espera("comeco", 1) + "log:UVREF.onda.3 foto:luta1 log:UVREF.onda.6 foto:luta2 " + espera("lutou", 2) + "log:UVREF.venceu " * 5 + espera("venceu", 3) + "foto:venceu " + espera("fim", 4)
+        passos = espera("comeco", 1) + "log:UVREF.onda.3 foto:luta1 log:UVREF.onda.6 foto:luta2 " + "log:UVREF.lutou " * 7 + espera("lutou", 2) + "log:UVREF.venceu " * 5 + espera("venceu", 3) + "foto:venceu " + espera("fim", 4)
         r = p.rodar(o.copia, o.destino, {caso: fs}, {caso: passos}, base=partida, extra=ajuda, ganchos=CONVERSA, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(o.pesadelo)}",), prazo=1100)
         print(*(z for z in r[caso] if z.startswith(("ERRO", "onda"))), sep="\n")
     log = (o.destino / caso / "jogo.log").read_text(errors="replace")

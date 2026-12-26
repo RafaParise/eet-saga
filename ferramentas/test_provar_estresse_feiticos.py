@@ -148,3 +148,9 @@ def test_quem_andou_se_ve_pela_posicao_no_save():
     parada = {k: retrato(h, outro=pessoa(pos=(1, 1))) for k, h in (("venceu", 20000), ("recarregou", 20010))}
     for andou in (True, False):
         assert any("UVT1 nao andou" in x for x in e.conferir(partida(**parada), {"A": [], "B": []}, andou=andou))
+
+
+def test_o_relogio_salta_uma_vez_so():
+    """dois saltos seguidos prendem efeito vencido sem defeito nenhum do jogo"""
+    texto = "\n".join(x for _, x in e.fases(3, 2))
+    assert texto.count("AdvanceTime(") == 1 and "AdvanceTime(9000)" in texto

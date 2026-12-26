@@ -8,8 +8,8 @@ import tempfile
 from pathlib import Path
 
 
-def consertar(jogo, tph, nomes, vezes=1, dialogos=()):
-    """{roteiro: (bytes do .bcs, texto)} e {dialogo: (bytes do .dlg, "")}; vezes=2 instala de novo por cima, que tem de dar no mesmo"""
+def consertar(jogo, tph, nomes, vezes=1, dialogos=(), juntos=()):
+    """{roteiro: (bytes do .bcs, texto)} e {dialogo: (bytes do .dlg, "")}; vezes=2 instala de novo por cima, que tem de dar no mesmo; juntos = outros arquivos do override que o .tph confere (nome inteiro)"""
     jogo, tph = Path(jogo), Path(tph)
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
@@ -18,7 +18,7 @@ def consertar(jogo, tph, nomes, vezes=1, dialogos=()):
         shutil.copy(jogo / "chitin.key", t)
         shutil.copy(jogo / "lang/en_US/dialog.tlk", t / "lang/en_US")
         (t / "data").symlink_to((jogo / "data").resolve())
-        quer = {f"{n}.bcs".lower() for n in nomes} | {f"{n}.dlg".lower() for n in dialogos}
+        quer = {f"{n}.bcs".lower() for n in nomes} | {f"{n}.dlg".lower() for n in dialogos} | {x.lower() for x in juntos}
         for p in (jogo / "override").iterdir():
             if p.suffix.lower() == ".ids" or p.name.lower() in quer:
                 shutil.copy(p, t / "override" / p.name.lower())

@@ -1,0 +1,13 @@
+// diario_iwd.tph - P232: ao vencer o Icewind Dale 1 (ID1105), o Heart of Winter (ID9603) e o Icewind Dale 2 (IW6300), o roteiro da área apagava do diário tudo o que
+// se anotou naquele jogo (84, 31 e 174 anotações) e deixava só a do final. O pedido do Rafael: tudo o que se anota vai junto por toda a saga.
+// SetQuestDone só mexe no que ESTÁ no diário como missão aberta (lido em CGameJournal::SetQuestDone): a missão passa a concluída, como o apagar queria, e a página fica.
+// Vai pelo conteúdo: pode instalar duas vezes. Só entra onde o mod do Icewind Dale está. Confere: ferramentas/diario_saga.py comparar ANTES DEPOIS.
+ACTION_FOR_EACH uv_r IN id1105 id9603 iw6300 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_r%.bcs~ BEGIN
+    COPY_EXISTING ~%uv_r%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        REPLACE_TEXTUALLY ~EraseJournalEntry(~ ~SetQuestDone(~
+      END
+      BUT_ONLY
+  END
+END

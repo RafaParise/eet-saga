@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P232: o fim do Icewind Dale 1, do Heart of Winter e do 2 conclui as anotacoes do diário em vez de apagar 84, 31 e 174 delas (diario_iwd.tph, fora do tp2
 - Falas em dia
 - P239 e P240 registrados: inimigos sorteados e quantidade a altura da equipe
 - P227/P228/P231: prova dos dois convidados juntos e o que o motor permite; nome do 1570 corrigido
