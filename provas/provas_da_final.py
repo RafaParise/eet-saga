@@ -17,6 +17,10 @@ AQUI, SAIDA = Path(__file__).resolve().parent, Path.home() / ".cache/provas-da-f
 EET = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"
 VAGA = Path.home() / ".cache/eet-vaga.sh"
 VOLTA = str(Path.home() / ".cache/eet-prova-volta/base")
+# a equipe criada: o save de Prólogo do BG1 que veio do Windows
+CRIADOS = next(iter(sorted((Path.home() / "Jogos/_saves-do-windows/Baldur's Gate - Enhanced Edition/save").glob("000000007-*"))), Path("sem-save"))
+OITO = ["--base", VOLTA, "--equipe", str(CRIADOS)]
+SORTEIO = {"mapa": 3, "mapa-controle": 3}  # quantas vezes tentar quando sai "sem prova": o jogo sorteia emboscada na estrada
 PROVAS = {  # nome: (pedido, programa, argumentos depois de COPIA e DESTINO; None = programa que só lê e não tem DESTINO)
     "encontros": ("P239 P240", "encontros_montar.py", None),
     "conversas": ("P34", "conversas_do_familiar.py", None),
@@ -31,6 +35,9 @@ PROVAS = {  # nome: (pedido, programa, argumentos depois de COPIA e DESTINO; Non
     "plano": ("P82", "provar_plano_bolso.py", []),
     "mapa": ("P82", "provar_religa_mapa.py", ["--base", VOLTA]),
     "mapa-controle": ("P82", "provar_religa_mapa.py", ["--base", VOLTA, "--sem-vizinho"]),
+    "morte-convidado": ("P227", "provar_morte_convidado.py", [*OITO, "--veu"]),
+    "sem-corpo": ("P227", "provar_morte_convidado.py", [*OITO, "--sem-corpo", "16"]),
+    "resgate-dynaheir": ("P227", EET / "provar_resgate_dynaheir.py", OITO),
     "evocados": ("P270", EET / "provar_evocados.py", []),
 }
 
@@ -76,8 +83,11 @@ def main(argv=None):
     if a[0] == "rodar":
         feitas = estado(saida, marca)
         for nome in a[2:] or [n for n in PROVAS if feitas.get(n) != 0]:
-            with (saida / f"{nome}.log").open("w") as log:
-                codigo = subprocess.run(comando(nome, copia, saida), cwd=AQUI, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL).returncode
+            for _ in range(SORTEIO.get(nome, 1)):
+                with (saida / f"{nome}.log").open("w") as log:
+                    codigo = subprocess.run(comando(nome, copia, saida), cwd=AQUI, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL).returncode
+                if codigo != 2:
+                    break
             anotar(saida, nome, codigo, marca)
             print(nome, codigo, flush=True)
     r = estado(saida, marca)

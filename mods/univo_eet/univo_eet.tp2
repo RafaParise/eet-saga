@@ -1176,6 +1176,30 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~cdax2h1.itm~ AND FILE_EXISTS_IN_GAME ~z0a
 COPY_EXISTING ~cdax2h1.itm~ ~override/z0ax2h01.itm~ ~cdax2h1.itm~ ~override/z2haxe.itm~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P50, 26/12 (telemetria): na volta dos dois Icewind Dale o roteiro destruia a mochila inteira. Prova: provar_viagem.py (e --segunda). Confere: conferir_passagens.py JOGO
+BEGIN @1515 DESIGNATED 1750 LABEL ~univo_eet-volta-com-itens~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~id0000.bcs~ AND FILE_EXISTS_IN_GAME ~iw0000.bcs~ @3
+
+INCLUDE ~univo_eet/lib/volta_com_itens.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P233 (telemetria): um diario de cada jogo para colecionar. A tabela e a arte saem do livros_da_saga.py na montagem. Depois do 1710 (sem ele, o livro do bau do palacio se perde). Confere: livros_da_saga.py JOGO --conferir
+BEGIN @1516 DESIGNATED 1760 LABEL ~univo_eet-livros-da-saga~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/livros/m_uvlivd.lua~ @3
+
+INCLUDE ~univo_eet/lib/livros_saga.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P232 (telemetria): vencer um Icewind Dale apagava do diario o que se anotou nele. Prova: provar_diario_iwd.py. Confere: conferir_passagens.py JOGO
+BEGIN @1517 DESIGNATED 1770 LABEL ~univo_eet-diario-do-iwd-fica~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~id1105.bcs~ AND FILE_EXISTS_IN_GAME ~id9603.bcs~ AND FILE_EXISTS_IN_GAME ~iw6300.bcs~ @3
+
+INCLUDE ~univo_eet/lib/diario_iwd.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

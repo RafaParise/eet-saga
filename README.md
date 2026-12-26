@@ -371,6 +371,9 @@ Ainda sem lugar nas seções acima.
 - Componente 1720: Emboscadas de viagem de Baldur's Gate sorteadas, em número à altura da equipe
 - Componente 1730: Tabelas do Livro do Jogador: classe de armadura, furtividade do patrulheiro e magias da Sabedoria
 - Componente 1740: O machado de duas mãos comum passa a ser um só
+- Componente 1750: O que a equipe ganha em Icewind Dale volta com ela
+- Componente 1760: Um diário de cada jogo da saga para colecionar
+- Componente 1770: As anotações de Icewind Dale ficam no diário depois da vitória
 
 # Por dentro do projeto
 
@@ -385,9 +388,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 280 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 126 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 129 componentes, um a um |
 
-Em números: 486 programas em Python e 1518 testes automáticos.
+Em números: 487 programas em Python e 1531 testes automáticos.
 
 ## Como o trabalho é conferido
 

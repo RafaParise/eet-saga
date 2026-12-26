@@ -48,6 +48,8 @@ FORA |= dict.fromkeys(("OHPMYS6", "SPWI420", "SPWI710", "SPWI809", "SPWI617", "S
 # o efreeti que um dos feiticos chama abre conversa e o mundo para ate a resposta (26/12, parte 4 presa na onda 4): responde a ultima, "volte para onde veio"
 CONVERSA = {"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}
 ENCARCERADO = 211       # quem esta encarcerado fica fora do tempo: os efeitos dele nao vencem, e e assim que o feitico funciona
+LABIRINTO = 213         # o mesmo, mas acaba sozinho: enquanto dura o motor soma um 213 e um 312 por rodada, e nada vence (26/12)
+MORTO = 0x800
 SNAPS = ("comeco", "lutou", "venceu", "recarregou")
 ESTADO = 0x20           # estados gravados na ficha (morto, pedra, congelado...)
 
@@ -189,12 +191,14 @@ function uvFecha()
   end
 end
 -- a equipe tem de andar DEPOIS da luta, mas pelo relogio do mundo: um Parar o Tempo atrasado (36 s) congela todos, e a ordem dada nele se perde (26/12)
+-- cada tentativa vai para outro ponto, todos no centro de uma casa do mapa de busca: em outro lugar qualquer o jogo para a pessoa no centro mais perto e a ordem nunca termina
 uvAndando = 0
 function uvAnda()  -- true = ainda nao chegou: a fase volta para a vez dela
   if uvLe('UVANDOU') > 0 then uvLog('andou em ' .. uvAndando) return false end
-  if uvAndando >= 50 then uvLog('nao andou') return false end
+  if uvAndando >= 50 then uvLog('nao andou, ouviu ' .. uvLe('UVOUVIU')) return false end
   if uvAndando % 8 == 0 then
-    uvA('ActionOverride("UVT1",ClearActions(Myself))') uvA('ActionOverride("UVT1",MoveToPointNoInterrupt([{x}.{y}]))') uvA('ActionOverride("UVT1",SetGlobal("UVANDOU","GLOBAL",1))')
+    uvA('ActionOverride("UVT1",ClearActions(Myself))') uvA('ActionOverride("UVT1",IncrementGlobal("UVOUVIU","GLOBAL",1))')
+    uvA('ActionOverride("UVT1",MoveToPointNoInterrupt([' .. uvPontos[uvAndando / 8 % #uvPontos + 1] .. ']))') uvA('ActionOverride("UVT1",SetGlobal("UVANDOU","GLOBAL",1))')
   end
   uvAndando = uvAndando + 1
   uvN, uvQ = uvN - 1, Infinity_GetClockTicks() + 3000
@@ -260,10 +264,22 @@ def passou_do_limite(log):
     return len(re.findall(r"we had to search 2000 entries", log))
 
 
-def extra(ls, gente):
+def destinos(casas, multidao, eu, quantos=4):
+    """pontos para a equipe andar depois da luta: centro de casa, a 60 ou mais da multidao e do comeco, separados entre si, do mais perto ao mais longe"""
+    out = []
+    for q in sorted((pl.centro(c) for c in casas), key=lambda q: (pl.dist(q, eu), q)):
+        if pl.dist(q, eu) >= 60 and all(pl.dist(q, z) >= 60 for z in multidao) and all(pl.dist(q, z) >= 100 for z in out):
+            out.append(q)
+            if len(out) == quantos:
+                break
+    return out
+
+
+def extra(ls, gente, pontos=((0, 0),)):
     """ls: a saida de da_parte"""
     s = ",".join(f"[{k}]={{'{n.lower()}',{alvo},{'true' if h else 'false'},{i}}}" for k, (i, n, alvo, h) in enumerate(ls))
-    return LUA + f"uvS, uvGente, uvOrdem, uvFeito = {{{s}}}, {gente}, {{}}, {{A={{}}, B={{}}}}\n"
+    ps = ",".join(f"'{x}.{y}'" for x, y in pontos)
+    return LUA + f"uvPontos = {{{ps}}}\nuvS, uvGente, uvOrdem, uvFeito = {{{s}}}, {gente}, {{}}, {{A={{}}, B={{}}}}\n"
 
 
 def fases(gente, ondas):
@@ -317,7 +333,7 @@ def presos(s, folga=60):
     """{(feitico, efeito): quantas pessoas} de efeito com hora de vencer que ja passou e continua na ficha"""
     c = collections.Counter()
     for f in [*s["equipe"].values(), *s["gente"].values()]:
-        if any(e[0] == ENCARCERADO for e in f["efeitos"]):
+        if any(e[0] in (ENCARCERADO, LABIRINTO) for e in f["efeitos"]):
             continue
         c.update({(r, op) for op, _, _, modo, vence, r in f["efeitos"] if modo in (0, 0x1000) and 0 < vence < (s["hora"] - folga) * QUADRO})
     return c
@@ -334,12 +350,16 @@ def para_sempre(s, antes):
     return out
 
 
-def outra_ficha(a, b):
-    """a ficha `b`, de segundos depois da recarga, contradiz a `a` gravada? Sumir o que tem fim (hora marcada, ou as batidas contadas do 333) e o mundo andando; surgir efeito, sumir permanente ou mudar de estado nao"""
+def no_labirinto(s):
+    return {q for q, f in [*s["equipe"].items(), *s["gente"].items()] if any(e[0] == LABIRINTO for e in f["efeitos"])}
+
+
+def outra_ficha(a, b, luta=False):
+    """a ficha `b`, de segundos depois da recarga, contradiz a `a` gravada? Sumir o que tem fim (hora marcada, ou as batidas contadas do 333) e o mundo andando; surgir efeito, sumir permanente ou mudar de estado nao. luta: ha inimigo de pe, entao a vida pode cair, e so cair"""
     tem = lambda f: collections.Counter(e[:4] + e[5:] for e in f["efeitos"])  # noqa: E731
     sumiu = [e for e in tem(a) - tem(b) if e[3] not in (0, 0x1000) and e[0] != 333]
     fogo = any(e[0] == 333 or e[3] in (0, 0x1000) for e in tem(a))
-    return bool(sumiu or tem(b) - tem(a) or a["estado"] != b["estado"] or a["vida"] != b["vida"] and not fogo)
+    return bool(sumiu or tem(b) - tem(a) or a["estado"] != b["estado"] or a["vida"] != b["vida"] and not (fogo or luta and b["vida"] < a["vida"]))
 
 
 def jogadas(destino, dif, ls):
@@ -400,7 +420,10 @@ def conferir(snaps, faltou, andou=True):
     # quem julga e a posicao no save: com alguem parado no ponto exato a ordem de andar nunca termina, e a pessoa que chegou a 6 pontos dele levava culpa (pesadelo 4/4, 26/12)
     if "UVT1" in vc["equipe"] and vc["equipe"]["UVT1"]["pos"] == snaps["lutou"]["equipe"].get("UVT1", {}).get("pos"):
         ruim.append("UVT1 nao andou depois da luta" + ("" if andou else ", nem com a ordem repetida por 150 s"))
-    if mudou := [q for q, f in vc["equipe"].items() if q in re_["equipe"] and outra_ficha(f, re_["equipe"][q])]:
+    if ficou := no_labirinto(snaps["lutou"]) & no_labirinto(vc):
+        ruim.append(f"entrou no Labirinto na luta e nao voltou: {sorted(ficou)}")
+    luta = any(f["ea"] >= 200 and not f["estado"] & MORTO for f in vc["gente"].values())
+    if mudou := [q for q, f in vc["equipe"].items() if q in re_["equipe"] and outra_ficha(f, re_["equipe"][q], luta)]:
         ruim.append("recarregou: a equipe nao e a mesma que se gravou: " + ", ".join(mudou))
     return ruim
 
@@ -457,8 +480,14 @@ def main(argv=None):
         for x in o.base.iterdir():
             (partida / x.name).write_bytes(arquivos.get(x.name) or x.read_bytes())
         g = arquivos["BALDUR.gam"]
-        x, y = struct.unpack_from("<HH", g, struct.unpack_from("<I", g, 0x20)[0] + 352 + 0x20)
-        ajuda, fs = extra(ls, o.gente).replace("{x}", str(x + 60)).replace("{y}", str(y + 40)), fases(o.gente, o.ondas)
+        eu = struct.unpack_from("<HH", g, struct.unpack_from("<I", g, 0x20)[0] + 352 + 0x20)
+        are = pl.ler_area(pas.ler_sav(arquivos["BALDUR.SAV"])[f"{AREA}.ARE"])
+        livres, alcanca = pl.candidatas(pl.ler_busca(l.ler(f"{AREA}sr".lower(), "bmp")), are)[:2]
+        pontos = destinos(set(livres) & set(alcanca), are["gente"], eu)
+        if not pontos:
+            sys.exit(f"sem lugar livre em {AREA} para a equipe andar depois da luta")
+        print("destinos:", *pontos)
+        ajuda, fs = extra(ls, o.gente, pontos), fases(o.gente, o.ondas)
         espera = lambda n, k: f"log:UVREF.{n} " * max(4, 2 + o.ondas * ONDA // 40000) + f"saves:{n},{k} "  # noqa: E731
         passos = espera("comeco", 1) + "log:UVREF.onda.3 foto:luta1 log:UVREF.onda.6 foto:luta2 " + "log:UVREF.lutou " * 7 + espera("lutou", 2) + "log:UVREF.venceu " * 5 + espera("venceu", 3) + "foto:venceu " + espera("fim", 4)
         r = p.rodar(o.copia, o.destino, {caso: fs}, {caso: passos}, base=partida, extra=ajuda, ganchos=CONVERSA, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(o.pesadelo)}",), prazo=1100)
@@ -492,6 +521,7 @@ def main(argv=None):
     print("fica para sempre:", *(f"{r or '-'}:{'/'.join(map(str, sorted(z)))}" for r, z in sorted(fica.items())))
     a_mais = snaps["venceu"]["outros"] - snaps["comeco"]["outros"]
     print("gente que a luta deixou na area:", dict(a_mais))
+    print("ordem de andar:", *re.findall(r"UVREF (andou em \d+|nao andou.*)", log))
     ruim = conferir(snaps, faltou, "UVREF nao andou" not in log)
     print(*ruim or ["tudo certo"], sep="\n")
     return int(bool(ruim))

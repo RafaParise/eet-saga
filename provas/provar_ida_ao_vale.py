@@ -4,19 +4,21 @@
 É a provar_viagem.py da EET (a conversa com o Maladernoth, a cena de ida e a de volta do próprio jogo) com mais cinco ao lado: Minsc e Dynaheir como
 7º e 8º, e o familiar do protagonista e de dois criados. Um dos familiares leva um item de marca. Confere em cada parada quem está com a equipe,
 e na volta: vida, itens e dono de cada um, e a equipe pelas mesmas contas da prova da EET.
-Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--escape ida|volta] [--tranca] [--consertado] [--so-comparar]     ~4 min
+Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--escape ida|volta] [--tranca] [--consertado] [--desarmados] [--so-comparar]     ~4 min
      --segunda: Athkatla e Icewind Dale 2 (IW1000); sem ela, Barba de Ulgoth e Icewind Dale 1 (ID1006)
      --mochila: o familiar do 2º viaja guardado na mochila do dono
      --sem-convidados, --sem-familiares: controle, para saber de quem é o defeito
      --deixados: os convidados ficam em outra área, ainda convidados, e a equipe viaja sem eles (em 26/12 travou em 2 de 3 enquanto a prova apertava Escape até a cena; sem o Escape, em nenhuma de 4)
      --escape ida|volta: aperta Escape de segundo em segundo na tela preta da ida ou na cena da volta, como um jogador impaciente
      --tranca: esconde a interface logo depois do conserto da EET, como na partida que travou; --consertado: joga com o volta_do_vale.tph posto só durante a prova
+     --desarmados: joga com o convidados_desarmados.tph (P23): os dois convidados chegam sem nada, o que levavam está no baú da equipe, e o Khalid parado na praça, que não é convidado, fica com o dele
 Saída 0 = os cinco foram e voltaram iguais; 1 = sumiu ou mudou algo; 2 = a partida não chegou lá
 """
 import argparse
 import re
 import struct
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
@@ -31,6 +33,8 @@ SAVES = Path.home() / "Jogos/_saves-do-windows"
 DONOS = ("Player1", '"UVT0"', '"UVT1"')
 BICHOS = ("uvfam0", "uvfam1", "uvfam2")
 MARCA = "MISC07"  # colar comum: vai com o 3º familiar
+BAU = "IWD_CONTAINER"
+PARADO = "KHALID"  # recrutável que só está na praça (KHALID4)
 FAMILIAR = dois.FAMILIAR
 
 
@@ -43,7 +47,7 @@ def em(quem, *acoes):
     return " ".join(r.eval_(f'ActionOverride("{quem}",{a})') for a in acoes)
 
 
-def extras(convidados=True, familiares=True, deixados=False, capitulo=""):
+def extras(convidados=True, familiares=True, deixados=False, capitulo="", desarmados=False):
     """o que se faz antes da viagem, no lugar em que o save começa: [(ms, Lua)]"""
     ev = r.eval_
     cria = " ".join(f"C:CreateCreature('{f}') " + em(q, "SetNumTimesTalkedTo(1)", "ClearActions(Myself)") for q, f in dois.DOIS.items())
@@ -55,13 +59,16 @@ def extras(convidados=True, familiares=True, deixados=False, capitulo=""):
     chama = [(5000, ev(f'ActionOverride({q},ReallyForceSpellRES("SPWI123",{q}))')) for q in DONOS]  # uma de cada vez: juntas, só um nasce
     if not convidados:
         cria = vira = ""
+    if desarmados:
+        cria += f" C:CreateCreature('{PARADO}4') " + em(PARADO, "MakeGlobalOverride()", "SetNumTimesTalkedTo(1)", "ClearActions(Myself)", *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")))
     if not familiares:
         chama = [(1000, "")] * 3  # as fases contam igual com e sem eles
     return [(3000, ev('SetGlobal("TUTFAM01","GLOBAL",1)') + " " + cria), (4000, vira), (3000, capitulo), *chama, (2000, "uvLog('nomes')")]
 
 
-def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False):
-    base = vi.fases(rota)
+def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False, desarmados=False):
+    base = [x for x in vi.fases(rota) if x[1]]  # a da EET ganhou uma fase vazia em 26/12, 19h13, e as minhas mudaram de número sem aviso
+    assert len(base) == 8 and rota["cena"] in base[5][1], "a prova da EET mudou de fases: acertar esta"
     cap = r.eval_(f'SetGlobal("Chapter","GLOBAL",{rota["capitulo"]})')
     assert cap in base[0][1]
     base[0] = (base[0][0], base[0][1].replace(cap, ""))
@@ -80,7 +87,7 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False)
     assert "FCIWDELM" in base[3][1]
     # ao lado do lugar em que ele surge: de longe ele não vê o herói e não fala (esc-volta-c1 e c2, 26/12)
     base[3] = (base[3][0], r.eval_(f'ActionOverride(Player1,JumpToPoint({"[345.480]" if rota["tempo"] == 1 else "[1015.1375]"}))') + " " + cap)
-    return [base[0], *extras(convidados, familiares, deixados, antes), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
+    return [base[0], *extras(convidados, familiares, deixados, antes, desarmados), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
 
 
 # esconde a interface logo depois de o conserto da EET rodar: o mesmo estado da partida que travou. Com ela escondida, o relógio da prova também para
@@ -97,10 +104,36 @@ end
 """
 
 
+# a interface só chama uvTick quando está à vista: "vivo" uma vez por segundo depois do conserto da EET mostra se ela sumiu e se voltou.
+# E o Escape do jogador impaciente pode abrir o menu Opções: ele o fecharia (esc-volta5 ficou presa ali, 26/12)
+PULSO = """
+uvTickSemPulso, uvPulso, uvForaDoMundo = uvTick, 0, 0
+function uvTick()
+  local t = Infinity_GetClockTicks()
+  if Infinity_GetScriptVarInt('UVVOLTOU%d') == 1 and t - uvPulso > 1000 then uvPulso = t uvLog('vivo') end
+  if e:GetActiveEngine() == worldScreen then uvForaDoMundo = 0
+  elseif uvForaDoMundo == 0 then uvForaDoMundo = t
+  elseif uvN > %d and t - uvForaDoMundo > 10000 then uvForaDoMundo = 0 uvLog('fecha o menu') e:SelectEngine(worldScreen) end
+  return uvTickSemPulso()
+end
+"""
+
+
+def pulsos(log, n):
+    """o que a interface fez depois do conserto da EET: 'sumiu e voltou', 'sumiu' ou 'ficou'; None = a volta não chegou lá"""
+    if f"UVVOLTOU{n},m_nValue=1" not in log:
+        return None
+    linhas = [m[0] for m in re.finditer(rf"UVREF vivo|UVVOLTAS{n},m_nValue=\d|UVLUGAR,m_nValue=\d+", log[log.index(f"UVVOLTOU{n},m_nValue=1"):])]
+    primeiro = next((i for i, x in enumerate(linhas) if "vivo" in x), None)
+    if primeiro is None:
+        return "sumiu"
+    return "sumiu e voltou" if any("UVVOLTAS" in x for x in linhas[:primeiro]) else "ficou"
+
+
 def lua(rota, mochila=False, tranca=False, **quem):
     acha = ", ".join(f"'{x}'" for x in vi.ACHA + rota["falas"] + (["mochila"] if mochila else []))
     fala = re.sub(r"uvAcha = \{.*?\}", lambda _: f"uvAcha = {{{acha}}}", vi.conv.FALA, count=1)
-    return r.MOTOR + fala + (TRANCA % rota["tempo"] if tranca else "") + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases(rota, mochila, **quem)) + "}\n"
+    return r.MOTOR + fala + (TRANCA % rota["tempo"] if tranca else "") + PULSO % (rota["tempo"], len(extras()) + 8) + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases(rota, mochila, **quem)) + "}\n"
 
 
 def passos(rota, mochila=False, escape=""):
@@ -149,7 +182,7 @@ def os_cinco(s):
     return {n.upper(): x for n, x in s["fora"].items() if n.upper() in dois.DOIS or (x["ea"] == FAMILIAR and "fam" in n.lower()) or n.lower() in BICHOS}
 
 
-def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, familiares=True, deixados=False):
+def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, familiares=True, deixados=False, desarmados=False):
     """o que mudou com os cinco; gente e quem = {parada: ...}, lugares = {parada: área esperada}"""
     ruim, a = [], os_cinco(gente["antes"])
     nela = {n for n, x in a.items() if x["area"] == lugares["antes"] and x["ea"] == FAMILIAR}
@@ -169,7 +202,7 @@ def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, fami
                 continue
             if x["vida"] != a[n]["vida"]:
                 ruim.append(f"{parada}: {n} tinha {a[n]['vida']} de vida máxima e tem {x['vida']}")
-            if sorted(x["itens"]) != sorted(a[n]["itens"]):
+            if sorted(x["itens"]) != ([] if desarmados and n in dois.DOIS else sorted(a[n]["itens"])):
                 ruim.append(f"{parada}: {n} itens {sorted(a[n]['itens'])} -> {sorted(x['itens'])}")
         if quem[parada] != quem["antes"]:
             ruim.append(f"{parada}: o que os donos guardam mudou: {quem['antes']} -> {quem[parada]}")
@@ -187,6 +220,23 @@ def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, fami
     return ruim
 
 
+def no_bau(gente, baus, de):
+    """P23: o que os convidados levavam tem de estar no baú da equipe, na chegada e na volta; quem não é convidado fica com o dele"""
+    ruim, levavam = [], Counter(i for n in dois.DOIS for i in os_cinco(gente["antes"])[n]["itens"])
+    if not levavam:
+        return ["SEM PROVA: os convidados já estavam sem nada antes da viagem"]
+    parado = {k: next((x["itens"] for n, x in s["fora"].items() if n.upper() == PARADO and x["area"] == de), None) for k, s in gente.items()}
+    if not parado["antes"]:
+        return [f"SEM PROVA: {PARADO} não estava na área com itens"]
+    for parada in ("chegada", "volta"):
+        bau = Counter(i for (area, nome), its in baus[parada].items() if area == f"{de}.ARE" and nome.upper() == BAU for i in its)
+        if falta := levavam - bau:
+            ruim.append(f"{parada}: dos {levavam.total()} itens dos convidados faltam no baú {dict(falta)}")
+        if parado[parada] is not None and sorted(parado[parada]) != sorted(parado["antes"]):
+            ruim.append(f"{parada}: {PARADO} não é convidado e mudou de itens: {parado['antes']} -> {parado[parada]}")
+    return ruim
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("copia", type=Path)
@@ -201,14 +251,20 @@ def main(argv=None):
     ap.add_argument("--escape", choices=("ida", "volta"), default="")
     ap.add_argument("--tranca", action="store_true")
     ap.add_argument("--consertado", action="store_true")
+    ap.add_argument("--desarmados", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.equipe = a.equipe or equipe()
     rota, com = vi.ROTAS[a.segunda], {"convidados": not a.sem_convidados, "familiares": not a.sem_familiares}
     if a.deixados:
         com = {**com, "deixados": True}
+    if a.desarmados:
+        com["desarmados"] = True
     if not a.so_comparar:
         troca = {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("volta_do_vale.tph"), ("bg1001", "ar0406")).items()} if a.consertado else {}
+        if a.desarmados:
+            assert not a.consertado, "um conserto por partida: os dois mexem no mesmo roteiro de área"
+            troca = {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("convidados_desarmados.tph"), ("idshcut1", "iwshcut1", "bg1001", "ar0406"), juntos=("pdialog.2da",)).items()}
         onde = {n: next(x for x in (a.copia / "override").iterdir() if x.name.lower() == n) for n in troca}
         velhos = {n: x.read_bytes() for n, x in onde.items()}
         try:
@@ -218,6 +274,8 @@ def main(argv=None):
         finally:
             for n, b in velhos.items():
                 onde[n].write_bytes(b)
+    log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
+    print("interface na volta:", pulsos(log, rota["tempo"]))
     lidas, gente, quem, baus = {}, {}, {}, {}
     for nome in vi.PARADAS:
         s = v.ultimo(a.destino / "partida" / nome)
@@ -230,11 +288,12 @@ def main(argv=None):
         print(f"   Minsc e Dynaheir no save de {nome}: {dobro}") if len(dobro) != len(dois.DOIS) else None
         baus[nome] = [f"{k} {i}" for k, its in x["baus"].items() for i in its if i.startswith("UVF")]
         print(f"{nome}: {x['area']}, {len(x['fichas'])} na equipe, {sum(x['itens'].values())} itens com ela |", {n: (y["area"], y["ea"], y["vida"], len(y["itens"])) for n, y in os_cinco(gente[nome]).items()})
-    log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
     if gente["antes"]["globais"].get("fc_global_iwd_variable", 0) >= rota["tempo"] * 6 - 2 - 2 * (rota["tempo"] == 2):
         print("SEM PROVA: a viagem começou antes de a prova salvar")
         return 2
     ruim = vi.comparar(lidas, log, rota) + comparar(gente, dict(zip(vi.PARADAS, (rota["de"], rota["chega"], rota["de"]))), quem, baus, a.mochila, **com)
+    if a.desarmados:
+        ruim += no_bau(gente, {k: x["baus"] for k, x in lidas.items()}, rota["de"])
     ruim += ["Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]
     print(*ruim or ["todos os que saíram com a equipe foram e voltaram, com a vida e os itens"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))

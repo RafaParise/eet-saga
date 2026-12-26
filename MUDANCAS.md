@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- 1750 (volta com itens), 1760 (livros da saga) e 1770 (diário do Icewind Dale fica) no mod; montagem desfaz a grafia antes
 - Univo P50: a volta do Icewind Dale destruia tudo o que a equipe trazia
 - Bloco 89: queda fechada, resgate da Dynaheir em 0, remendo da morte do convidado a espera da última prova
 - P276: tiro, armadura por golpe e escolas medidos; bloco 89

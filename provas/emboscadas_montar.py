@@ -12,12 +12,11 @@ Uso: python3 emboscadas_montar.py medir JOGO            experiência e quantidad
 import argparse
 import collections
 import re
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import encontros_montar as m
+import weidu_leitura
 
 AREAS = "bg5600 bg5601 bg5700 bg5701 bg5801 bg5900 bg5901 bg6000 bg6001 bg6100 oh1000".split()
 FORCAS = (2, 6, 12, 18, 30, 42, 60, 90)  # soma dos níveis que cada UVFORCA (1 a 8) representa
@@ -127,12 +126,10 @@ def preco_da(contas, somas=(6, 18, 30)):
 
 
 def ler_baf(jogo, nomes):
-    """{área: roteiro em texto}, tirado do jogo pelo WeiDU"""
-    with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as t:
-        (Path(t) / "lang").symlink_to((jogo / "lang").resolve())
-        subprocess.run(["weidu", "--game", str(jogo), "--use-lang", "en_US", "--no-exit-pause", "--noautoupdate", "--out", t, *[f"{n}.bcs" for n in nomes]],
-                       cwd=t, capture_output=True, stdin=subprocess.DEVNULL, timeout=110)
-        return {n: p.read_text(encoding="latin1") for n in nomes if (p := Path(t) / f"{n}.baf").exists()}
+    """{área: roteiro em texto}, tirado do jogo pelo WeiDU, pela pasta de atalhos: direto na candidata cada roteiro passava de 110 s (weidu_leitura.py)"""
+    with weidu_leitura.jogo(jogo) as j:
+        r = weidu_leitura.ler(j, [f"{n}.bcs" for n in nomes])
+    return {n: r[f"{n}.BAF".upper()].decode("latin1") for n in nomes if f"{n}.BAF".upper() in r}
 
 
 def main(argv=None):

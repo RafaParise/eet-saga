@@ -97,3 +97,21 @@ def test_escape_so_onde_foi_pedido():
     abre, e = t.v.ABRE.count("tecla:Escape"), "tecla:Escape"  # o menu de abertura já usa Escape
     assert normal.count(e) == abre and ida.count(e) == abre + 20 and volta.count(e) == abre + 25
     assert ida.index("saves:antes") < ida.rindex(e) < ida.index("foto:chegada") and "saves:chegada" in volta[:volta.rindex(e)]
+
+
+def test_pulsos_diz_se_a_interface_sumiu_e_voltou():
+    v, a, b = "UVREF vivo\n", "sGlobalName=UVVOLTOU1,m_nValue=1\n", "sGlobalName=UVVOLTAS1,m_nValue=1\n"
+    assert [t.pulsos(x, 1) for x in (v, a + v + b, a + b + v, a + b, a)] == [None, "ficou", "sumiu e voltou", "sumiu", "sumiu"]
+
+
+def test_desarmados_os_itens_vao_para_o_bau_e_o_parado_nao_perde_nada():
+    def g(convidado, parado=("BOW03",)):
+        return {"fora": {n: {"area": "BG1001", "ea": t.FAMILIAR, "vida": 9, "itens": list(convidado)} for n in t.dois.DOIS} | {"Khalid": {"area": "BG1001", "ea": 128, "vida": 9, "itens": list(parado)}}}
+
+    cheio = {("BG1001.ARE", "IWD_Container"): ["SW2H11", "SW2H11", "PLAT01"]}
+    gente = {"antes": g(["SW2H11"]), "chegada": g([]), "volta": g([])}
+    baus = {"antes": {}, "chegada": cheio, "volta": cheio}
+    assert t.no_bau(gente, baus, "BG1001") == []
+    assert "faltam no baú" in t.no_bau(gente, {**baus, "volta": {}}, "BG1001")[0]
+    assert "não é convidado" in t.no_bau({**gente, "chegada": g([], [])}, baus, "BG1001")[0]
+    assert t.no_bau({**gente, "antes": g([])}, baus, "BG1001")[0].startswith("SEM PROVA")

@@ -15,6 +15,8 @@ if [ -n "${ESPERA:-}" ]; then
 fi
 p() { echo "$(date +%T) $1"; shift; "$@" || { echo "PAROU saida $?"; exit 1; }; }
 mod() { (cd "$C" && ./weidu "$1/$1.tp2" --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --language 0 --force-install 0 </dev/null) > "$HOME/.cache/eet-audit/weidu-$(basename "$C")-$1.log" 2>&1; }
+# com a grafia do motor o WeiDU nao acha TRIGGER.IDS e rele a pasta de 55 mil nomes a cada consulta: 1 roteiro levava 25 a 45 s, contra 1,2 s (univo-core, 26/12). Volta aqui, refaz no fim
+p "grafia: de volta a do WeiDU enquanto monta" python3 "$E/grafia_override.py" "$C" --desfazer
 if [ "${DESDE:-}" != textos ]; then
 [ $# = 0 ] || p "univo_eet $*" bash "$F/instalar_na_prova.sh" "$C" "$@"
 # ja postas e com os mesmos arquivos: nao reinstala. Reinstalar no meio da pilha repoe tudo o que veio depois (so o 1250 sao 11 mil arquivos), ~23 min por rodada (25/12)

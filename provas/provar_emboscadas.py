@@ -9,9 +9,7 @@ Saída 0 = toda área com um bando previsto; 1 = bando errado ou área vazia; 2 
 import argparse
 import collections
 import struct
-import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
@@ -23,15 +21,13 @@ import provar_cancoes as can  # noqa: E402
 import provar_encontros as e  # noqa: E402
 import provar_estresse_itens as pe  # noqa: E402
 import provar_passagem as pas  # noqa: E402
+import weidu_leitura  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 
 def compilados(copia, pasta, areas):
-    with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as t:
-        (Path(t) / "lang").symlink_to((copia / "lang").resolve())
-        subprocess.run(["weidu", "--game", str(copia.resolve()), "--use-lang", "en_US", "--no-exit-pause", "--noautoupdate", "--out", t, *[str(pasta / f"{a}.baf") for a in areas]],
-                       cwd=t, capture_output=True, stdin=subprocess.DEVNULL, timeout=110)
-        r = {x.name.lower(): x.read_bytes() for x in Path(t).iterdir() if x.suffix.lower() == ".bcs"}
+    with weidu_leitura.jogo(copia) as j:
+        r = {n.lower(): b for n, b in weidu_leitura.ler(j, [str((pasta / f"{a}.baf").resolve()) for a in areas]).items() if n.endswith(".BCS")}
     if set(r) != {f"{a}.bcs" for a in areas}:
         raise SystemExit(f"não compilaram: {sorted({f'{a}.bcs' for a in areas} - set(r))}")
     return r

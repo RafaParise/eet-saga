@@ -119,6 +119,13 @@ menu
 		tooltip lua "uvConvL[1] and uvConvL[1].dica or ''"
 		clickable lua "sidebarsGreyed ~= 1"
 	}
+	label
+	{
+		enabled "uvConvL[1] and uvConvL[1].vida <= 0"
+		area 1222 6 59 59
+		fill 0 0 0 150
+		clickable lua "false"
+	}
 	button
 	{
 		enabled "uvConvSobe(1)"
@@ -163,6 +170,13 @@ menu
 		actionDrag "uvConvFaz(2, Infinity_SwapWithPortrait)"
 		tooltip lua "uvConvL[2] and uvConvL[2].dica or ''"
 		clickable lua "sidebarsGreyed ~= 1"
+	}
+	label
+	{
+		enabled "uvConvL[2] and uvConvL[2].vida <= 0"
+		area 1288 6 59 59
+		fill 0 0 0 150
+		clickable lua "false"
 	}
 	button
 	{

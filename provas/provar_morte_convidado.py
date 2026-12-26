@@ -50,6 +50,8 @@ NA_FOTO = {"MINSC": (1146, 458, 1198, 508), "XZAR": (1208, 458, 1260, 508)}  # o
 
 def escurece(menu):
     """um véu preto sobre o retrato do convidado morto. O greyscale do jogo não serve: vale para o menu inteiro, e dentro de uma peça é ignorado sem aviso (partida de 26/12, 18h15)"""
+    if 'uvConvL[1].vida <= 0"' in menu:
+        return menu  # já instalado
     return RETRATO.sub(lambda m: m[0] + f'\tlabel\n\t{{\n\t\tenabled "uvConvL[{m[2]}] and uvConvL[{m[2]}].vida <= 0"\n\t\tarea {m[1]}\n\t\tfill 0 0 0 150\n\t\tclickable lua "false"\n\t}}\n', menu)
 
 
@@ -168,7 +170,7 @@ def main(argv=None):
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--so", type=Path)
     ap.add_argument("--sem-corpo", type=int, default=0, metavar="TIPO")
-    ap.add_argument("--veu", action="store_true", help="com o véu no retrato do morto (o menu volta ao fim), e cobra o brilho nas fotos")
+    ap.add_argument("--veu", action="store_true", help="com o véu no retrato do morto (posto só se a cópia não o tiver; o menu volta ao fim), e cobra o brilho nas fotos")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.so_comparar:

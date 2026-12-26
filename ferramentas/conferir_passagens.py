@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""conferir_passagens.py - o que atravessa de um jogo ao outro: o familiar de cada um (P229, P236; componente 1700) e o bau da viagem do Dragonspear (P234; 1710). So le.
+"""conferir_passagens.py - o que atravessa de um jogo ao outro: o familiar de cada um (P229, P236; componente 1700) e o bau da viagem do Dragonspear (P234; 1710), o que se ganha
+nos Icewind Dale (P50; 1750) e as anotacoes deles (P232; 1770). So le.
 
 Uso: python3 ferramentas/conferir_passagens.py JOGO     saida 0 = tudo posto; 1 = falta algum; 2 = a pasta nao e um jogo
 Confere o texto dentro dos roteiros prontos: quem invoca guarda QUAL familiar (192 blocos), a passagem usa isso, o roteiro de mundo de cada campanha cuida do dono
 que saiu da equipe, e a AR0700 traz os quatro baus. Que funciona em partida: provar_trono.py, provar_captura.py, provar_dono_fora.py e provar_bau_sod.py (univo-core).
 """
+import re
 import sys
 from pathlib import Path
 
@@ -31,6 +33,9 @@ def faltas(ler, tem, campanhas):
             f.append(f"{m}: nao cuida do familiar de quem saiu da equipe")
     d = ler("ar0700").upper()
     f += [f"AR0700: o bau da {b} nao vem" for b in BAUS if f"{b}*PLAYERCHEST00".encode() not in d]
+    # 280 = DestroyAllFragileEquipment, que no motor da EE leva a mochila inteira; 263 = EraseJournalEntry
+    for cod, o_que, onde in ((280, "destroi a mochila da equipe", ("id0000", "iw0000")), (263, "apaga anotacoes do diario", ("id1105", "id9603", "iw6300"))):
+        f += [f"{a}: {o_que}, {n} vez(es)" for a in onde if (n := len(re.findall(rb"(?m)^%dOB" % cod, ler(a))))]
     return f
 
 

@@ -59,6 +59,7 @@ def test_o_veu_vem_logo_depois_de_cada_retrato_e_so_deles():
     outro = peca % (9, "outro")
     novo = m.escurece(outro + a + b)
     assert novo.count("fill 0 0 0 150") == 2 and novo.startswith(outro + a + "\tlabel\n") and "area 2 6 59 59\n\t\tfill" in novo
+    assert m.escurece(novo) == novo  # instalado, não dobra
 
 
 def test_retrato_que_nao_escurece_reprova(tmp_path):

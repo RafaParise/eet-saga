@@ -120,6 +120,33 @@ def test_recarga_so_e_defeito_quando_a_ficha_se_contradiz():
     assert e.outra_ficha(ficha(), ficha(tempo))              # efeito que nao estava no save
     assert e.outra_ficha(ficha(), ficha(vida=92))            # vida que mudou sem nada queimando
     assert e.outra_ficha(ficha(), ficha(estado=8))
+    # pesadelo 4/4, 26/12: 15 inimigos de pe batiam na equipe nos segundos depois da recarga
+    assert not e.outra_ficha(ficha(), ficha(vida=92), luta=True)
+    assert e.outra_ficha(ficha(), ficha(vida=108), luta=True)                    # pancada nao cura
+    assert e.outra_ficha(ficha(sempre), ficha(vida=92), luta=True)               # nem tira efeito permanente
+
+
+def test_so_inimigo_de_pe_desculpa_a_vida_que_caiu():
+    eu = lambda v: {**pessoa(), "vida": v}  # noqa: E731
+    s = partida(venceu=retrato(20000, eu=eu(100), outro=pessoa(pos=(9, 9))), recarregou=retrato(20010, eu=eu(92), outro=pessoa(pos=(9, 9))))
+    acusa = lambda: any("nao e a mesma" in x for x in e.conferir(s, {"A": [], "B": []}))  # noqa: E731
+    assert acusa()
+    s["venceu"]["gente"]["UVB000"] = {**pessoa(estado=e.MORTO), "ea": 255}
+    assert acusa()
+    s["venceu"]["gente"]["UVB000"] = {**pessoa(), "ea": 255}
+    assert not acusa()
+
+
+def test_quem_esta_no_labirinto_nao_conta_vencido_mas_tem_de_voltar():
+    """pesadelo 4/4, 26/12: a UVA009 entrou depois da luta e somava um 312 por rodada; 5 de 5 que estavam la no fim da luta voltaram"""
+    preso = pessoa([(e.LABIRINTO, 0, 1, 1, 0, "SPPR750"), (312, 0, 1, 0x1000, 15, "")])
+    s = partida()
+    s["venceu"]["gente"]["UVA009"] = preso
+    assert e.conferir(s, {"A": [], "B": []}) == []
+    s["lutou"]["gente"]["UVA009"] = preso
+    assert any("UVA009" in x and "Labirinto" in x for x in e.conferir(s, {"A": [], "B": []}))
+    s["venceu"]["gente"]["UVA009"] = pessoa()
+    assert e.conferir(s, {"A": [], "B": []}) == []
 
 
 def test_encarcerado_fica_fora_do_tempo():
@@ -177,3 +204,35 @@ def test_o_relogio_salta_uma_vez_so():
     """dois saltos seguidos prendem efeito vencido mesmo sem luta; quem prova isso e o provar_tempo_parado.py"""
     texto = "\n".join(x for _, x in e.fases(3, 2))
     assert texto.count("AdvanceTime(") == 1 and "AdvanceTime(9000)" in texto
+
+
+def test_o_destino_de_quem_anda_e_o_centro_de_uma_casa_livre_da_multidao():
+    """26/12: o destino (1140, 670) nao era o centro da casa; o jogo parava a pessoa em (1144, 666) e a ordem nunca terminou, em 14 de 14 partidas"""
+    casas = [(x, y) for x in range(40, 120) for y in range(30, 90)]
+    eu, multidao = (1112, 630), [e.pl.centro((x, y)) for x in range(60, 80) for y in range(56, 66)]
+    ps = e.destinos(casas, multidao, eu)
+    assert len(ps) == 4 and len(set(ps)) == 4
+    for q in ps:
+        assert q[0] % 16 == 8 and q[1] % 12 == 6
+        assert min(e.pl.dist(q, z) for z in multidao) >= 60 and e.pl.dist(q, eu) >= 60
+    assert min(e.pl.dist(a, b) for a in ps for b in ps if a != b) >= 100
+
+
+def test_cada_tentativa_usa_outro_destino_e_diz_se_a_pessoa_ouviu():
+    txt = e.extra([(0, "AA", 1, True)], 45, [(1144, 666), (1000, 600)])
+    assert "uvPontos = {'1144.666','1000.600'}" in txt and "{x}" not in txt
+    assert "UVOUVIU" in e.LUA and "#uvPontos" in e.LUA
+
+
+def test_a_ordem_de_andar_troca_de_ponto_e_acaba_quando_ela_chega(tmp_path):
+    roda = tmp_path / "x.lua"
+    roda.write_text("""
+uvN, uvQ, vezes, chega = 5, 0, {}, false
+function Infinity_GetClockTicks() return 0 end
+function uvLe(n) return n == 'UVANDOU' and (chega and 1 or 0) or #vezes end
+function uvA(x) local q = x:match('Interrupt%(%[(.-)%]') if q then vezes[#vezes + 1] = q end end
+function uvLog(x) print(x) end
+""" + e.extra([], 45, [(8, 6), (24, 18)]) + "uvLog = print while uvAnda() do end print(table.concat(vezes, ' ')) uvAndando, chega = 3, true assert(not uvAnda())")
+    r = subprocess.run(["luajit", str(roda)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.split("\n")[:3] == ["nao andou, ouviu 7", "8.6 24.18 8.6 24.18 8.6 24.18 8.6", "andou em 3"]

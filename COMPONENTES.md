@@ -142,3 +142,6 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1720 | Emboscadas de viagem de Baldur's Gate sorteadas, em número à altura da equipe |
 | 1730 | Tabelas do Livro do Jogador: classe de armadura, furtividade do patrulheiro e magias da Sabedoria |
 | 1740 | O machado de duas mãos comum passa a ser um só |
+| 1750 | O que a equipe ganha em Icewind Dale volta com ela |
+| 1760 | Um diário de cada jogo da saga para colecionar |
+| 1770 | As anotações de Icewind Dale ficam no diário depois da vitória |

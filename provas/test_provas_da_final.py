@@ -27,3 +27,25 @@ def test_so_na_copia_e_a_saida_conta_o_que_falta(tmp_path, monkeypatch):
     assert p.main(["estado", str(j)]) == 0
     p.anotar(tmp_path / "s/_prova-x", "fora", 1, p.impressao(j))
     assert p.main(["estado", str(j)]) == 1
+
+
+def test_so_o_sorteio_repete_e_para_no_primeiro_resultado(tmp_path, monkeypatch):
+    j = tmp_path / "_prova-x"
+    j.mkdir()
+    (j / "WeiDU.log").write_text("a")
+    monkeypatch.setattr(p, "SAIDA", tmp_path / "s")
+    vezes = []
+
+    class R:
+        returncode = 2
+
+    def roda(cmd, **k):
+        vezes.append(cmd)
+        r = R()
+        r.returncode = 0 if len(vezes) == 2 else 2
+        return r
+    monkeypatch.setattr(p.subprocess, "run", roda)
+    p.main(["rodar", str(j), "mapa"])
+    assert len(vezes) == 2 and p.estado(tmp_path / "s/_prova-x", p.impressao(j)) == {"mapa": 0}
+    p.main(["rodar", str(j), "fora"])
+    assert len(vezes) == 3

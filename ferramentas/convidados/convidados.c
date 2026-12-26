@@ -59,6 +59,7 @@ static uintptr_t base;
 #define SELECT 0x58f0f0
 #define SAVE 0x311820
 #define SAI 0x457ba0 /* CGameSprite::LeaveParty */
+#define MORRE 0x463400 /* CGameSprite::OnDeath */
 #define COND 0x161ca0 /* CGameAIBase::EvaluateStatusTrigger; a negacao (!InParty) e feita por quem a chama */
 
 /* CInfGame */
@@ -430,6 +431,13 @@ static short sai_nova(char *s) {
     return r;
 }
 
+/* CGameSprite::OnDeath tira da lista de familiares quem morre e o poe neutro: o convidado deixava de ser da equipe, e ressuscitado ficava parado. Com o
+ * segundo argumento em 1 (o que a prisao magica ja usa) ela faz o resto e nao mexe na lista: morto, ele continua convidado, como um dos seis (univo-core, 26/12) */
+static void (*morre_velha)(char *, int);
+static void morre_nova(char *s, int fica) {
+    morre_velha(s, fica || convidado(EM(int, s + 0x48)) ? 1 : 0);
+}
+
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
     uintptr_t a = (uintptr_t)alvo;
     p[0] = 0x49, p[1] = 0xbb;
@@ -472,6 +480,8 @@ __attribute__((constructor)) static void entra(void) {
     if (memcmp((void *)(base + SELECT), S, 13) || memcmp((void *)(base + SAVE), G, 13)) return;
     static const unsigned char L[14] = {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0xbe, 0xff, 0xff, 0xff, 0xff}; /* ate mov r14d,-1 */
     if (memcmp((void *)(base + SAI), L, 14)) return;
+    static const unsigned char M[15] = {0xf3, 0x0f, 0x1e, 0xfa, 0x53, 0x80, 0xbf, 0x18, 0x49, 0x00, 0x00, 0x00, 0x48, 0x89, 0xfb}; /* ate mov rbx,rdi; o je seguinte usa a flag do cmpb, e o salto nao mexe nela */
+    if (memcmp((void *)(base + MORRE), M, 15)) return;
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;
     uintptr_t r15 = base + 0xa7f7a1;
@@ -483,7 +493,9 @@ __attribute__((constructor)) static void entra(void) {
     salto(t + 80, (void *)(base + COND + 16));
     memcpy(t + 128, L, 14);
     salto(t + 142, (void *)(base + SAI + 14));
+    memcpy(t + 192, M, 15);
+    salto(t + 207, (void *)(base + MORRE + 15));
     mprotect(t, 4096, PROT_READ | PROT_EXEC);
-    save_velho = (void *)t, cond_velha = (void *)(t + 64), sai_velha = (void *)(t + 128);
-    if (troca(base + SAI, (void *)sai_nova) && troca(base + COND, (void *)cond_nova) && troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
+    save_velho = (void *)t, cond_velha = (void *)(t + 64), sai_velha = (void *)(t + 128), morre_velha = (void *)(t + 192);
+    if (troca(base + MORRE, (void *)morre_nova) && troca(base + SAI, (void *)sai_nova) && troca(base + COND, (void *)cond_nova) && troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
 }

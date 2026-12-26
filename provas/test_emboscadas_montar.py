@@ -76,3 +76,9 @@ def test_acusa_a_ficha_que_o_jogo_nao_tem():
 def test_a_conta_e_por_especie():
     assert b.contagem(["BANDIT"] * 5 + ["bandita"] * 5) == [("RDUBANDI", 5), ("bandita", 5)]
     assert b.contagem(["hobgob", "hobgob_a"]) == [("RDUHOBGO", 2)]
+
+
+def test_ler_baf_pela_pasta_de_atalhos_e_a_que_falta_fica_fora(tmp_path, monkeypatch):
+    (tmp_path / "override").mkdir()
+    monkeypatch.setattr(b.weidu_leitura, "ler", lambda j, recursos: {"BG1.BAF": b"um", "BG3.BAF": b"tr\xeas"} if j != tmp_path else {})
+    assert b.ler_baf(tmp_path, ["bg1", "bg2", "bg3"]) == {"bg1": "um", "bg3": "três"}

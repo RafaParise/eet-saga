@@ -34,6 +34,9 @@ def test_faltas():
     fora = b" ".join(f"GLOBALUVFORA{v}".encode() for v in range(1, 9))
     bom = {"k#famsum": b"LOCALSUVFAMK " * 192, "k#famrem": b"LOCALSUVFAMK", "ar0700": baus, "baldur": fora, "outro": fora}
     assert c.faltas(lambda n: bom.get(n, b""), bom.__contains__, campanhas) == []
+    apaga = b"AC\n280OB\nOB\n0 0 0\"\"\"\" OB\nAC\nAC\n263OB\n"
+    for n, d in (("id0000", apaga), ("iw0000", apaga), ("id1105", apaga), ("iw6300", apaga)):
+        assert len(c.faltas(lambda x, n=n, d=d: d if x == n else bom.get(x, b""), bom.__contains__, campanhas)) == 1, n
     for n in bom:
         assert len(c.faltas(lambda x, n=n: b"" if x == n else bom.get(x, b""), bom.__contains__, campanhas)) == (4 if n == "ar0700" else 1), n
 
@@ -53,4 +56,4 @@ def test_ordem_tem_todo_componente():
     assert len(ordem) == len(set(ordem))
     tp2 = re.findall(r"^BEGIN @\d+ DESIGNATED (\d+)", (AQUI.parent / "mods/univo_eet/univo_eet.tp2").read_text(), re.M)
     assert {n for n in tp2 if int(n) >= 975} == set(ordem)
-    assert ordem.index("1360") < ordem.index("1650") < ordem.index("1640") < ordem.index("1660") < ordem.index("1720") < ordem.index("1610") < ordem.index("1700") < ordem.index("1690") == len(ordem) - 1
+    assert ordem.index("1360") < ordem.index("1650") < ordem.index("1640") < ordem.index("1660") < ordem.index("1720") < ordem.index("1610") < ordem.index("1700") < ordem.index("1710") < ordem.index("1760") < ordem.index("1690") == len(ordem) - 1
