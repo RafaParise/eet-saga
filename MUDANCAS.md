@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P184: entradas esquecidas ligadas dentro de buildQuestsTable (a candidata nem abria); a montagem abre o jogo antes de dizer que acabou
 - P205: mago desvairado certo em jogo; a parte 2 fica com o parise-linux
 - Perícias: o espelho usa o número do bit, não o nome (P90)
 - P199: dez kits do Icewind Dale 2 provados em jogo; P19: crase proibida vira regra; P223 e P224 provados na cópia

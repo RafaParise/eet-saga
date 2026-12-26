@@ -337,9 +337,17 @@ def num_instalado(l):
     return out
 
 
+def sem_marca(texto):
+    """o bgee.lua do jogo, sem o nosso bloco (tambem o de 25/12, que ficava no fim do arquivo)"""
+    return re.sub(r"[ \t]*" + re.escape(MARCA) + r"\n(?:[ \t]*createEntry[ \t]*\([^\n]*(?:\n|$))*", "", texto)
+
+
 def texto_bgee(texto, ligar):
-    """bgee.lua com as entradas esquecidas ligadas, no fim; repetir nao duplica"""
-    return texto.split(MARCA)[0].rstrip("\n") + "\n" + MARCA + "\n" + "".join(f"createEntry\t( {q}, -1, {j}, {{}}, nil )\n" for j, q in ligar)
+    """bgee.lua com as entradas esquecidas ligadas DENTRO de buildQuestsTable(), que e quem cria a tabela quests; no fim do arquivo o jogo nem abria (26/12). Repetir nao duplica"""
+    texto = sem_marca(texto)
+    ini = texto.index("function buildQuestsTable()")
+    fim = texto.index("\nend", ini) + 1
+    return texto[:fim] + "\t" + MARCA + "\n" + "".join(f"\tcreateEntry\t( {q}, -1, {j}, {{}}, nil )\n" for j, q in ligar) + texto[fim:]
 
 
 def gerar_tpa(l, num):
@@ -358,7 +366,7 @@ def gerar_tpa(l, num):
 def guia(l, aplicar):
     """--aplicar e --conferir"""
     bg = l.over["bgee.lua"].read_text(encoding="utf-8", errors="replace")
-    crua, de = diario(bg.split(MARCA)[0])
+    crua, de = diario(sem_marca(bg))
     ligar, sem_dono = orfas(l, crua, de)
     if aplicar:
         l.over["bgee.lua"].write_text(texto_bgee(bg, ligar), encoding="utf-8")
@@ -373,7 +381,7 @@ def guia(l, aplicar):
     ruins = [f"fora do guia, sem motivo: {q} {l.txt(q)}" for q in m if q not in no_guia and q not in motivo]
     ruins += [f"entrada de missao sem dono: {j} {l.txt(j)[:80]!r}" for j in sem_dono]
     ruins += [] if posto == inteiro else ["o guia instalado nao e o deste jogo: rode --aplicar"]
-    ruins += [] if bg.split(MARCA)[1:] or aplicar or not ligar else [f"{len(ligar)} entradas por ligar no bgee.lua: rode --aplicar"]
+    ruins += [] if aplicar or not ligar or texto_bgee(bg, ligar) == bg else [f"{len(ligar)} entradas por ligar no bgee.lua, ou ligadas fora do lugar: rode --aplicar"]
     print(f"{len(m)} missoes: {len(no_guia)} no guia ({len(mais and {x['missao'] for x in mais})} pela cadeia, {len(equipe)} de companheiros, {len(soltas)} em muitos lugares), "
           f"{len(motivo)} com motivo; {len(ligar)} entradas ligadas")
     print(*(f"  motivo: {q} {l.txt(q)[:60]}: {t}" for q, t in motivo.items()), *(f"FALTA {x}" for x in ruins), sep="\n")

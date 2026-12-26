@@ -9,6 +9,8 @@ F=$(cd "$(dirname "$0")" && pwd); C=$(realpath "$1"); shift
 while [ -n "${ESPERA:-}" ] && systemctl --user is-active -q "$ESPERA"; do sleep 10; done
 if [ -n "${EXIGE:-}" ] && ! grep -qxF "${EXIGE#*|}" "${EXIGE%%|*}"; then echo "PAROU: falta '${EXIGE#*|}' em ${EXIGE%%|*}"; exit 1; fi
 for m in univo_bolsa univo_item univo_subracas; do
+  # os do univo_eet saem ANTES das sub-racas: com o 1250 por cima, tira-las repunha 11 mil arquivos, ~20 min (26/12). A lista fica em postos.txt, e o refazer_interface.sh os repoe
+  [ $m != univo_subracas ] || bash "$F/instalar_na_prova.sh" "$C" --tirar || { echo "PAROU: o univo_eet nao saiu"; exit 1; }
   grep -qi "^~$m/$m.tp2~ #0 #0 " "$C/WeiDU.log" || continue
   echo "$(date +%T) tirar $m"
   (cd "$C" && ./weidu "$m/$m.tp2" --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --language 0 --force-uninstall 0 </dev/null) > "$HOME/.cache/eet-audit/weidu-$(basename "$C")-tirar-$m.log" 2>&1

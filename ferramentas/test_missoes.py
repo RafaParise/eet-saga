@@ -75,9 +75,14 @@ class Teste(unittest.TestCase):
 
 class Guia(unittest.TestCase):
     def test_bgee_repetido_nao_duplica(self):
-        um = missoes.texto_bgee("createQuest ( 5 )\n", [(7, 5)])
+        jogo = "function buildQuestsTable()\n\tquests = {}\n\tcreateQuest ( 5 )\nend\n\nfontcolors = 1\n"
+        um = missoes.texto_bgee(jogo, [(7, 5)])
         self.assertEqual(um, missoes.texto_bgee(um, [(7, 5)]))
         self.assertEqual({5: [7]}, missoes.diario(um)[0])
+        self.assertLess(um.index("createEntry"), um.index("\nend"))  # fora da funcao a tabela quests ainda nao existe e o jogo nao abre (26/12)
+        self.assertEqual(jogo, missoes.sem_marca(um))
+        velho = jogo + missoes.MARCA + "\ncreateEntry\t( 5, -1, 7, {}, nil )\n"  # o bloco de 25/12, no fim
+        self.assertEqual(um, missoes.texto_bgee(velho, [(7, 5)]))
 
     def test_cadeia_segue_quem_cria_e_companheiro_so_sem_area(self):
         cita = conversa(1)
