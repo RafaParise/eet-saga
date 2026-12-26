@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Ginafae, mão e andora sem prova (erro da prova)
+- P174: conferidor de contagem de mortes na saga toda; achado o Guello (pede 15, ha 3)
 - P177: casos marketh, ginafae e andora na prova de gatilhos do Icewind Dale
 - 1560 (2a leva sem versão) pronto para a próxima montagem; guia com mais 52 missões sem diário (P178, P184)
 - P169: a prova do Irenicus batia no lugar errado (o uvC so nasce no 1o uvA)

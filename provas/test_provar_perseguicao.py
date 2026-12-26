@@ -3,15 +3,17 @@ import provar_perseguicao as p
 
 
 def test_conta_quem_saiu_do_lugar():
-    antes = ((0, 0), [(500, 0), (0, 500), (300, 0)])
-    assert p.vieram(antes, ((0, 0), [(0, 480), (300, 0), (100, 0)])) == (1, 3)
-    assert p.vieram(antes, ((0, 0), [(300, 0), (500, 0), (0, 500)])) == (0, 3)
+    antes = ((0, 0), [(500, 0), (0, 500), (300, 0)], 400, 100)
+    assert p.vieram(antes, ((0, 0), [(0, 480), (300, 0), (100, 0)], 380, 123)) == (1, 3)
+    assert p.vieram(antes, ((0, 0), [(300, 0), (500, 0), (0, 500)], 380, 123)) == (0, 3)
+    assert p.vieram(antes, ((0, 0), [(300, 0)], -2, 123)) is None  # heroi morto
+    assert p.vieram(antes, ((0, 0), [(300, 0)], 400, 112)) is None  # o relogio parou
 
 
 def test_julga():
-    certo = {"invisivel-velho": (9, 12), "invisivel-novo": (0, 12), "visivel-novo": (8, 12)}
+    certo = {"invisivel-velho": (9, 12), "invisivel-novo": (0, 12), "visivel-velho": (8, 12), "visivel-novo": (8, 12)}
     assert all(ok for ok, _ in p.julgar(certo))
-    assert [ok for ok, _ in p.julgar({**certo, "invisivel-novo": (4, 12)})] == [True, False, True]
+    assert [ok for ok, _ in p.julgar({**certo, "invisivel-novo": (4, 12)})] == [True, False, True, True]
     assert next(p.julgar({}))[0] is None
 
 
@@ -22,3 +24,20 @@ def test_cenas():
     n = {("neera", "velho"): [], ("neera", "novo"): [], ("ponte", "velho"): [], ("ponte", "novo"): []}
     assert [ok for ok, _ in c.julgar(n, {k: k != ("neera", "velho") for k in n})] == [True] * 4
     assert [ok for ok, _ in c.julgar(n, {k: False for k in n})] == [True, False, False, False]
+
+
+def test_le_a_gravacao_mais_nova_e_nao_a_primeira(monkeypatch, tmp_path):
+    import os
+    import struct
+    for i, n in enumerate(("000000001-(Abdel)-R-2", "000000001-(Abdel)-R")):  # a primeira gravacao com a data MAIS nova
+        (tmp_path / n).mkdir()
+        g = bytearray(0x200)
+        struct.pack_into("<I", g, 0x104, 0x180)
+        struct.pack_into("<H", g, 0x1A4, 9)
+        struct.pack_into("<I", g, 0x20, 0x100)
+        struct.pack_into("<HH", g, 0x120, 7 if n.endswith("-2") else 1, 0)
+        (tmp_path / n / "BALDUR.gam").write_bytes(g)
+        (tmp_path / n / "BALDUR.sav").write_bytes(b"")
+        os.utime(tmp_path / n / "BALDUR.gam", (1000 + i, 1000 + i))
+    monkeypatch.setattr(p.risco.pi, "area", lambda _: {p.AREA + ".ARE": bytes(0x100)})
+    assert p.lugares(tmp_path) == ((7, 0), [], 9, 0)

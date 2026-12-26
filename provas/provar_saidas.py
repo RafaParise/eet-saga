@@ -221,7 +221,7 @@ def fases(caso):
     nome = caso.split("-")[0]
     visita, solta = VISITA.get(nome), SEM_EQUIPE.get(nome)
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (9000, " ".join(E(x) for x in (f'SetGlobal("Chapter","GLOBAL",{cap})', *(solta or ()))) + f" uvC:MoveToArea('{visita or area}')")]
-    out += [(3000, eu(quem, "JumpToObject(Player1)"))] if solta else [(3000, " ".join(f"uvC:CreateCreature('{x}')" for x in cre.split("+")) + ("" if nome in ENCONTRO else " " + eu(quem, "SetNumTimesTalkedTo(1)", "JoinParty()")))]
+    out += [(3000, eu(quem, "JumpToObject(Player1)"))] if solta else [(3000, " ".join(f"uvC:CreateCreature('{x}')" for x in cre.split("+")) + (" " + eu(quem, *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT"))) if nome in ENCONTRO else " " + eu(quem, "SetNumTimesTalkedTo(1)", "JoinParty()")))]
     if visita:  # quem chega a Saradush passou antes pelo Plano de Bolso NA EQUIPE: e la que o jogo troca o roteiro dela pelo de Throne of Bhaal; sem isso o roteiro antigo a apaga (K#PartyToB)
         out += [(9000, f"game:SelectAll() uvC:MoveToArea('{area}')"), (6000, "uvLog('chegou')")]
     out += [(5000, grava), (500, "uvLog('dentro.')")]
@@ -232,7 +232,7 @@ def fases(caso):
         out += [(12000, E(f"AdvanceTime({tempo})"))] if tempo else [(9000, "uvLog('espera')")]
         out += [(12000, f"game:SelectAll() uvC:MoveToArea('{PASSA[nome]}')"), (500, "uvLog('passou')")] if nome in PASSA else []
         out += [(3000, f"game:SelectAll() uvC:MoveToArea('{onde}')"), (12000, grava), (500, f"uvLog('la{i}.')"), (9000, eu(quem, "StartDialogNoSet(Player1)")), (3500, f"uvVe('volta{i}')"), (300, f"uvLog('chama{i}.')")]
-        out += [(1800, "uvSegue()")] * 8 + [(5000, grava), (500, f"uvLog('volta{i}.')")]
+        out += [(1800, "uvSegue()")] * (16 if nome == "hexxe" else 8) + [(5000, grava), (500, f"uvLog('volta{i}.')")]
         if i + 1 < len(saidas):  # volta a equipe de qualquer jeito, e sai de la: a proxima saida nao pode ser no lugar da espera
             out += [(9000, eu(quem, "JoinParty()")), (3000, f"game:SelectAll() uvC:MoveToArea('{area}')")]
     return out + [(8000, "uvLog('fim')")]
@@ -249,12 +249,28 @@ def onde_esta(destino, caso, parada, quem):
     g = next(iter(sorted((x for x in (destino / caso / parada).rglob("*") if x.name.lower() == "baldur.gam"), key=lambda x: -x.stat().st_mtime)), None)
     if not g:
         return None
-    achou = next(((d, a) for d, a, _i, _c in pb.pessoas(g.read_bytes(), quem)), ())
-    if achou:
-        return achou
+    todos = [(d, a, c) for d, a, _i, c in pb.pessoas(g.read_bytes(), quem)]
+    if caso.split("-")[0] not in ENCONTRO:
+        return next(((d, a) for d, a, _c in todos), ())
     import provar_liia  # quem nunca entrou na equipe mora na area, dentro do .sav
     s_ = next(x for x in g.parent.iterdir() if x.name.lower() == "baldur.sav")
-    return next(((False, n[:-4].upper()) for n, b in provar_liia.areas(s_.read_bytes()).items() if n.endswith(".are") for x, _l, morto in provar_liia.gente(b) if x == quem.lower() and not morto), ())
+    todos += [(False, n[:-4].upper(), c) for n, b in provar_liia.areas(s_.read_bytes()).items() if n.endswith(".are") for x, morto, c in fichas(b) if x == quem.lower() and not morto]
+    return escolher(todos, quem)
+
+
+def fichas(are):
+    """[(nome de roteiro, morto?, cre)] da area salva"""
+    o, n = struct.unpack_from("<I", are, 0x54)[0], struct.unpack_from("<H", are, 0x58)[0]
+    for i in range(n):
+        a, k = struct.unpack_from("<II", are, o + 272 * i + 0x88)
+        c = are[a:a + k]
+        if c[:4] == b"CRE ":
+            yield c[0x280:0x2A0].split(b"\0")[0].decode("latin-1").lower(), bool(struct.unpack_from("<I", c, 0x20)[0] & 0x800), c
+
+
+def escolher(todos, quem):
+    """a partida-base ja tem a mesma pessoa no lugar de origem: vale quem esta na equipe, ou quem tem a marca de dispensado (a Hexxat usa 0, e em Throne of Bhaal so ha uma)"""
+    return next(((True, a) for d, a, _c in todos if d), None) or next(((False, a) for _d, a, c in todos if quem == "Hexxat" or pb.local(c, "KickedOut") == 1), ())
 
 
 def julgar(casos, estado):

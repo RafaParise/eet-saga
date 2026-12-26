@@ -105,3 +105,9 @@ def test_caso_que_nao_existe_nao_passa(casos, tmp_path, capsys):
     with pytest.raises(SystemExit) as e:
         q.main([str(tmp_path / "_prova-x"), str(tmp_path), "--casos", casos, "--so-comparar"])
     assert e.value.code == 2 and "mkhiin-depois" in capsys.readouterr().err
+
+
+def test_a_pessoa_de_origem_nao_conta(monkeypatch):
+    monkeypatch.setattr(q.pb, "local", lambda c, _n: c)
+    assert q.escolher([(False, "BG0102", 0), (False, "BG2301", 1)], "Skie") == (False, "BG2301") and q.escolher([(False, "BG0102", 0)], "Skie") == ()
+    assert q.escolher([(False, "BG0102", 0), (True, "BG2301", 1)], "Skie") == (True, "BG2301") and q.escolher([(False, "AR4500", 0)], "Hexxat") == (False, "AR4500")

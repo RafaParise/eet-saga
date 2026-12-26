@@ -30,11 +30,11 @@ Medido na candidata `_prova-iwd2ui` em 26/12/2026. "Arquivo" = lido por programa
 | `iwd1_pdialog` quebra a conversa de recrutar | o arquivo ainda vem no `iwd_eet_end` 1.0; as falas dele só valem com `PARTY_IN_ICEWIND_DALE` em 1, e a volta grava 2 | falta ver o 2 no save da prova `viagem` |
 | Poções bebidas com o jogo parado | `conferir_foruns.py` | não acontece |
 | Itens que não saem do personagem | P196 | medido lá |
-| Battle Square: monstros somem | arquivo: as 109 criaturas da arena existem; o próprio roteiro (`41parena`) tira o adversário aos 60 segundos e dá a derrota | em parte é regra do jogo; **caso `arena` do `provar_gatilhos_iwd.py`, a ler** |
+| Battle Square: monstros somem | arquivo: as 109 criaturas da arena existem; o próprio roteiro (`41parena`) tira o adversário aos 60 segundos e dá a derrota | em parte é regra do jogo; em jogo: o adversário fica na luta e a rodada fecha, certo na `_prova-boo` (26/12); falta na candidata |
 | Fell Woods sem a perícia do caminho | arquivo: nenhum roteiro nem saída do bosque (`IW5001` a `IW5030`) pede perícia; a saída `IW5015` > `IW5004` abre com as árvores negras mortas (`AR5003_DARK_TREE_CLEAR`) | não acontece por esse caminho; falta andar em jogo |
-| Ponte de Shaengarne | arquivo: limpa com cinco capitães, dois ogros e 25 goblins mortos | **caso `ponte`, a ler** |
+| Ponte de Shaengarne | arquivo: limpa com cinco capitães, dois ogros e 25 goblins mortos | em jogo: certo na `_prova-boo` (26/12); falta na candidata |
 | Ice Wall: aldeões de Andora parados | arquivo: 28 aldeões do `IW4000` têm o roteiro da cidade (`40andora`), que os torna inimigos quando um é atacado | **caso `andora` do `provar_gatilhos_iwd.py`, a ler** |
-| Marketh some e a Ginafae repete a conversa (Lower Dorn's Deep) | arquivo: ele foge na 1ª conversa e só volta um dia depois de a Ginafae receber a cópia do anel (`Marketh_Ring` 5, depois 6); até lá ela repete "volte mais tarde", como no original | **casos `marketh` e `ginafae`, a ler** |
+| Marketh some e a Ginafae repete a conversa (Lower Dorn's Deep) | arquivo: ele foge na 1ª conversa e só volta um dia depois de a Ginafae receber a cópia do anel (`Marketh_Ring` 5, depois 6); até lá ela repete "volte mais tarde", como no original | em jogo: Marketh volta, certo na `_prova-boo` (26/12); a Ginafae ficou sem prova |
 
 ## O que vale trazer
 Nenhum mod ou ordem nova: as listas deles têm os mesmos mods de base, e o que têm a mais acrescenta enredo ou depende do EEex. Vale trazer os casos em negrito para a lista de partidas.

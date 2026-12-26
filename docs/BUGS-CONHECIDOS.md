@@ -21,6 +21,20 @@ Fonte 2, SÓ COMEÇADA: fóruns (Beamdog, Gibberlings3, SHS, Pocket Plane, Reddi
 
 - EE Fixpack, achado aqui em 26/12/2026 (sem relato público conhecido): o `splprot_workaround.tph` cria as linhas de fogo e frio mágicos, corte, impacto, perfuração e projétil com IMUNE e VULNERÁVEL trocados (`0x103` = OU, `0x104` = nenhum dos dois). Medido na candidata: nenhuma magia, item, efeito ou ficha usa essas linhas. **Se um mod novo usar, conferir.**
 
+## Defeitos dos jogos originais (P174; `DUET-BUGS-DOS-ORIGINAIS` 1 a 8, 26/12/2026)
+O EE Fixpack Beta 2 está nos dois lados, antes do EET (`~/Jogos/EET/bgee/WeiDU.log` e a linha 4 do nosso). A medida dos arquivos 1, 2, 3, 4, 6 e 8 é do univo-core: `~/Projetos/univo-core/entregas-eet/P174-DEFEITOS-DOS-ORIGINAIS.md` (consertos 1470 e 1480, já na candidata).
+
+Contagem de mortes, na saga toda: `ferramentas/contagens_de_mortes.py`. São 121 contagens; 74 pedem exatamente todas as criaturas que há (lista: `--justos`) e 3 pedem mais do que há:
+| Contagem | O que medi (só arquivo, nada jogado) | Situação |
+|---|---|---|
+| Monstros sombrios do Beorn e do Guello (IWD1, `ID8004` e `LDGUELLO`) | pede 15 mortos; só há 3 (`cduh8004`, na `ID8003`). O IWD comprado é igual | defeito do original: a última conversa do Guello (`Beorn_Quest` 5) nunca abre. **Conserto a escrever** |
+| Firamb01 (`FIRAMB02` e `03`) | pede 2 mortes; há 1 no mapa | **a ler**: a transformação pode somar a outra |
+| `playersvisible` (`61ARCHON`) | não é morte | motivo escrito |
+
+- **Defesa de Kuldahar (IWD2, `IW6001`):** o relato procede como risco. A luta só fecha com Cedra e os sete grupos mortos, e cada grupo pede exatamente todos: 8 + 5 + 9 + 10 + 6 + 12 + 35. Um que suma sem morrer deixa `6001_Fight` em 1. **A provar em jogo.**
+- **Essência de Oria (IWD2):** no arquivo, ela é ativada quando o cajado se quebra (`41HPORIA`). Falta ver em jogo.
+- **Falta medir:** o resto do arquivo 7 (mandrágora, refeitório, Templo do Gelo, Shawford) e o 5 inteiro (Black Pits).
+
 ## Recompensas (P82; `DUET-RECOMPENSAS.md`, lido em 26/12/2026)
 Quase tudo ali é escolha do jogador, e escolha é história: não se mexe. Os quatro casos com cara de defeito, lidos nos arquivos da `_prova-e` (nenhum jogado):
 - **Caravana do Kagain (BG1): funciona.** O guia diz que está quebrada. Ao entrar na BG2800 começa um relógio de um dia; se ele chega ao corpo do rapaz a tempo, fala e paga 15 de ouro por integrante (`KagainPaid`). Só desiste com o relógio vencido. Ele anda por conta própria: ordem dada no meio do caminho atrasa.

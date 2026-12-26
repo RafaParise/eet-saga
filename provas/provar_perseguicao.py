@@ -3,21 +3,24 @@
 
 A equipe entra no Vale de Kuldahar (ID2000), o grupo de goblins e posto em alerta e a prova grava duas vezes, com 20 s no meio. Conta quantos goblins do roteiro GNTEAM1M sairam do lugar.
   invisivel-velho / invisivel-novo   o 1o da equipe invisivel: com o roteiro velho vem; com o consertado ficam
-  visivel-novo                       sem invisibilidade: o consertado ainda persegue
-Uso: python3 provar_perseguicao.py COPIA DESTINO [--so-comparar]     3 partidas, ~1,5 min cada
+  visivel-velho / visivel-novo       sem invisibilidade: os dois perseguem
+So vale a partida com o heroi vivo no fim e o tempo de jogo inteiro: em 26/12 ele morreu aos 12 s, o relogio parou e saiu "ninguem veio" (por isso os 400 de vida).
+Uso: python3 provar_perseguicao.py COPIA DESTINO [--casos A,B] [--so-comparar]     4 partidas, ~1 min cada
 Saida 0 = certo; 1 = errado; 2 = falta prova.
 """
 import argparse
 import math
+import shutil
 import struct
 import sys
 from pathlib import Path
 
 import provar_cenas_presas as c
 import provar_risco as risco
+from provar_magias_novas import forte  # noqa: E402
 
-AREA, ROTEIRO, MAIOR = "ID2000", "gnteam1m", 60
-CASOS = {"invisivel-velho": True, "invisivel-novo": False, "visivel-novo": True}  # caso: os goblins tem de vir?
+AREA, ROTEIRO, MAIOR, TEMPO = "ID2000", "gnteam1m", 60, 20
+CASOS = {"invisivel-velho": True, "invisivel-novo": False, "visivel-velho": True, "visivel-novo": True}  # caso: os goblins tem de vir?
 
 
 def fases(caso):
@@ -30,13 +33,15 @@ PASSOS = "log:UVREF.chegou foto:chegou log:UVREF.salvo1[.] saves:s1,1 log:UVREF.
 
 
 def lugares(pasta):
-    """(onde esta o 1o da equipe, [posicao] dos goblins do roteiro)"""
-    s = max((x for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), key=lambda x: (x / "BALDUR.gam").stat().st_mtime, default=None)
+    """(onde esta o 1o da equipe, [posicao] dos goblins do roteiro, vida dele, tempo de jogo)"""
+    # a mais nova pelo NOME ("-2" no fim): as duas chegam copiadas na mesma hora, e pela data saia a primeira (26/12/2026: dei "ninguem veio" com o heroi morto por eles)
+    s = max((x for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), key=lambda x: (len(x.name), x.name), default=None)
     if not s:
         return None
     g = (s / "BALDUR.gam").read_bytes()
     o, = struct.unpack_from("<I", g, 0x20)
     eu = struct.unpack_from("<HH", g, o + 0x20)
+    vida, tempo = struct.unpack_from("<h", g, struct.unpack_from("<I", g, o + 4)[0] + 0x24)[0], struct.unpack_from("<I", g, 8)[0]
     sav = next(z for z in s.iterdir() if z.name.lower() == "baldur.sav").read_bytes()
     are = next((a for n, a in risco.pi.area(sav).items() if n.upper() == AREA + ".ARE"), None)
     if are is None:
@@ -48,11 +53,13 @@ def lugares(pasta):
         ks = [are[q:q + 8].split(b"\0")[0].decode("latin1").lower() for q in (*(z + k for k in (0x50, 0x58, 0x60, 0x68, 0x70, 0x78)), *((cre + k for k in (0x248, 0x250, 0x258, 0x260, 0x268)) if cre else ()))]
         if ROTEIRO in ks:
             out.append(struct.unpack_from("<HH", are, z + 0x20))
-    return eu, out
+    return eu, out, vida, tempo
 
 
 def vieram(antes, depois):
-    """(quantos sairam do lugar, quantos sao). O save muda a ordem das criaturas: quem saiu e a posicao que nao esta perto de nenhuma de antes"""
+    """(quantos sairam do lugar, quantos sao), ou None se o heroi morreu ou o relogio nao andou o bastante. O save muda a ordem das criaturas: quem saiu e a posicao que nao esta perto de nenhuma de antes"""
+    if depois[2] <= 0 or depois[3] - antes[3] < TEMPO:
+        return None
     return sum(all(math.dist(a, b) >= MAIOR for a in antes[1]) for b in depois[1]), len(depois[1])
 
 
@@ -60,7 +67,7 @@ def julgar(m):
     for caso, vem in CASOS.items():
         v = m.get(caso)
         if not v or v[1] < 4:
-            yield None, f"{caso}: {v}, goblins de menos ou sem save"
+            yield None, f"{caso}: {v}, heroi morto, tempo curto, goblins de menos ou sem save"
         else:
             yield (v[0] >= 3 if vem else v[0] == 0), f"{caso}: {v[0]} de {v[1]} goblins sairam do lugar"
 
@@ -69,6 +76,7 @@ def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("copia", type=Path)
     a.add_argument("destino", type=Path)
+    a.add_argument("--casos", default=",".join(CASOS))
     a.add_argument("--so-comparar", action="store_true")
     a = a.parse_args(argv)
     copia = a.copia.resolve()
@@ -79,18 +87,27 @@ def main(argv=None):
         novo = c.consertados(copia, (arq,))[arq]
         alvo = next((x for x in (copia / "override").iterdir() if x.name.lower() == arq), copia / "override" / arq)
         velho = alvo.read_bytes() if alvo.exists() else None
+        base = a.destino / "_base/000000007-Prova"
+        shutil.rmtree(base, ignore_errors=True)
+        shutil.copytree(c.p.BASE, base)
+        gam = c.provar_boo.v.gam_de(base)
+        gam.write_bytes(forte(gam.read_bytes()))
         try:
-            for caso in CASOS:
+            for caso in a.casos.split(","):
                 if caso.endswith("novo"):
                     alvo.write_bytes(novo)
-                print(f"{caso}:", *c.p.rodar(copia, a.destino, {caso: fases(caso)}, {caso: PASSOS}, juntos=1)[caso], sep="\n   ", flush=True)
+                elif velho is not None:
+                    alvo.write_bytes(velho)
+                else:
+                    alvo.unlink(missing_ok=True)
+                print(f"{caso}:", *c.p.rodar(copia, a.destino, {caso: fases(caso)}, {caso: PASSOS}, base=base, juntos=1)[caso], sep="\n   ", flush=True)
         finally:
             alvo.write_bytes(velho) if velho is not None else alvo.unlink(missing_ok=True)
     m = {}
     for caso in CASOS:
         x, y = lugares(a.destino / caso / "s1"), lugares(a.destino / caso / "s2")
         if x and y:
-            print(f"   {caso}: equipe em {x[0]}; antes {sorted(x[1])[:5]}; depois {sorted(y[1])[:5]}")
+            print(f"   {caso}: equipe em {x[0]}, vida {y[2]}, {y[3] - x[3]} s de jogo; antes {sorted(x[1])[:5]}; depois {sorted(y[1])[:5]}")
             m[caso] = vieram(x, y)
     js = list(julgar(m))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRADO'} {z}" for ok, z in js), sep="\n")

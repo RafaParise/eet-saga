@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """sem_versao.py - P178: os defeitos que os autores dos mods ja consertaram no repositorio e ainda nao publicaram, medidos nos arquivos do jogo (univo-core, 26/12/2026)
 
-Uso: python3 sem_versao.py JOGO [--leva 1|2] [--itens]     --leva: so o que aquela leva conserta (sem ela, as duas). --itens: so os itens que chamariam os Magos Encapuzados (sem prova em jogo). saida 0 = nenhum; 1 = ha defeito, agrupado; ~15 s. So le.
+Uso: python3 sem_versao.py JOGO [--leva 1|2|3] [--itens]     --leva: so o que aquela leva conserta (sem ela, todas). --itens: so os itens que chamariam os Magos Encapuzados (sem prova em jogo). saida 0 = nenhum; 1 = ha defeito, agrupado; ~15 s. So le.
 Fontes: EE Fixpack depois da Beta 2, EET depois da 15.0, Tweaks 18, iwdification 11 (commits de 05/2026 a 12/2026).
 """
 import re
@@ -18,6 +18,9 @@ ITENS = """blun02 blun04 blun06 blun08 blun26 blun27 blun29 ax1h01 cattac1 chan2
 sper01 staf13 staf17 sw1h01 sw1h04 sw1h07 sw1h12 sw1h17 sw1h20 sw1h21 sw1h51 sw2h01b sw2h01 sw2h07 wand16""".split()
 SEGUE = """4001lk 4001lmtr bateam1m bateam2m bateam3m bateam4m bavex3 bcescort bchstcmp bcteam1 d3preapp d4eldg d4infmov d4yumage d5yxun eebelhi1 eecycl3 effolpty ehdamien ilentgol kebehfol lddrowcm ldilair ldilmad
 ldkramge lwemmrh lwwarew udlich1 udspneff vslysan vsyeti gntrpb1 gntrpb2 gntrpm1 gntrpm1v gntrpm2""".split() + [f"ducelm{i:02}" for i in range(1, 13)] + [f"gnt{i}move" for i in range(1, 10)] + [f"gnteam{i}m" for i in range(1, 10)]
+SEGUE2 = """00aatm05 00atb01m 00atb03m 00t00m 00t01m 00t02m 00t03m 00t04m 00t05m 00t06m 00t06mcb 00t07m 00t07mcb 00t07mtr 00t08m 00t09m 00t10m 00t11m 00t12m 00t13m
+00t14m 00t15m 00t16m 00t17m 00t18m 00t19m 00t20m 10reig0 31abra2m 31abra3m 31abra4m 31abra9m 40bdawn1 41hporia 41lysars 41t07mpt 51darga0 51t01m 51t02m 51t03m
+51t06m 51t07m 51t08m 51t09m 51t10m 51t11m 51t13m 51t14m 61raksha""".split()  # Icewind Dale 2, achados por nos
 CORRE = re.compile(r"!See\(\[PC\]\)\s*THEN\s*RESPONSE #100\s*MoveToObject\(Player1\)")
 ROTEIROS = {  # nome: (o que e, o trecho que tem o defeito, o que so existe com o conserto)
     "ohngncap": ("BG2, Floresta Selvagem: matar ou dissipar o ettin de ilusao antes da cena prende o jogo", r'!Dead\("OHNETTIN"\)', None),
@@ -92,6 +95,13 @@ def medir2(ler):
         yield "bajant.dlg", "BG1: Ajantis ataca o companheiro mau, mesmo com 'companheiros nao brigam' instalado"
 
 
+def medir3(textos):
+    """o mesmo da perseguicao, nos roteiros do Icewind Dale 2 (consertos_perseguicao_iwd2.tph)"""
+    for n in SEGUE2:
+        if CORRE.search(textos.get(n, "")):
+            yield n + ".bcs", "IWD2: o inimigo acha o 1o da equipe no mapa inteiro, mesmo invisivel"
+
+
 def magos(ler):
     """os itens da lista do autor cujo golpe lanca uma magia de mago: ele diz que isso chama os Magos Encapuzados em Athkatla. NAO provado em jogo por nos"""
     for n in ITENS:
@@ -121,16 +131,18 @@ def main(argv=None):
     quer = [*ROTEIROS, *(f.da_saga(n, "iwdee") for n in SEGUE)]
     argv = argv or sys.argv[1:]
     leva = argv[argv.index("--leva") + 1] if "--leva" in argv else ""
-    if leva not in ("", "1", "2"):
-        sys.exit("--leva 1 ou 2")
+    if leva not in ("", "1", "2", "3"):
+        sys.exit("--leva 1, 2 ou 3")
     achados = []
     if "--itens" in argv:
         achados += magos(ler)
     else:
-        if leva != "2":
+        if leva in ("", "1"):
             achados += medir(ler, f.desmontar(jogo, quer), next(iter(f.desmontar(jogo, ["taerom"], ext="dlg").values()), ""))
-        if leva != "1":
+        if leva in ("", "2"):
             achados += medir2(ler)
+        if leva in ("", "3"):
+            achados += medir3(f.desmontar(jogo, SEGUE2))
     juntos = {}
     for n, o in achados:
         juntos.setdefault(o, []).append(n)
