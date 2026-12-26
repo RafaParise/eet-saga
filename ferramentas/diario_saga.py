@@ -77,7 +77,7 @@ def total(s):
 
 
 def comparar(a, b):
-    """[o que se perdeu de `a` para `b`]. Missao que passa a concluida nao e perda; voltar de concluida para aberta e"""
+    """[o que se perdeu de `a` para `b`]. Missao que passa a concluida nao e perda, nem a historia que o jogo reescreve como missao (o capitao Hedron, 284474, 26/12); voltar de concluida para aberta e"""
     ruim = []
     for ref, (secao, cap, t) in a["diario"].items():
         quem = f"diario {ref} ({SECOES.get(secao, secao)}, capitulo {cap})"
@@ -89,7 +89,7 @@ def comparar(a, b):
         nova, _, u = b["diario"][ref]
         if t is not None and u != t:
             ruim.append(f"{quem} perdeu o texto do jogador: {t[:60]!r}")
-        if nova != secao and (secao, nova) != (1, 2):
+        if nova != secao and (secao, nova) not in ((1, 2), (4, 1)):
             ruim.append(f"{quem} mudou para {SECOES.get(nova, nova)}")
     for (area, x, y), (ref, cor, t) in a["mapa"].items():
         quem = f"mapa {area} ({x}, {y})"

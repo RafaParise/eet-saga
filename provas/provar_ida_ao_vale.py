@@ -71,7 +71,7 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False)
         marca += " " + r.eval_('ActionOverride("uvfam1",JumpToObject("UVT0"))') + " " + r.eval_('ActionOverride("uvfam1",Dialogue("UVT0"))')
     elif mochila:  # no AR0406 a conversa não abriu em duas partidas (26/12): as mesmas ações dela, com o item da forma do coelho no BG2 (uvfd12)
         marca += " " + " ".join(r.eval_(x) for x in ('ActionOverride("uvfam1",GivePartyAllEquipment())', 'ActionOverride("UVT0",GiveItemCreate("uvf121",Myself,0,0,0))', 'ActionOverride("uvfam1",DestroySelf())'))
-    return [base[0], *extras(convidados, familiares, deixados, cap), base[1], (9000, marca), *base[2:]]
+    return [base[0], *extras(convidados, familiares, deixados, cap), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
 
 
 # esconde a interface logo depois de o conserto da EET rodar: o mesmo estado da partida que travou. Com ela escondida, o relógio da prova também para
@@ -95,15 +95,12 @@ def lua(rota, mochila=False, tranca=False, **quem):
 
 
 def passos(rota, mochila=False):
-    """os da prova da EET, com as fases dela empurradas pelas minhas"""
-    k = len(extras()) + 1
-    t, novo = vi.passos(rota), []
-    for x in t:
-        if m := re.search(r"UVREF\.fase\.(\d+)", x):
-            n = int(m[1])
-            x = x.replace(f"fase.{n}[", f"fase.{n if n == 1 else n + k - 1 if n == 2 else n + k}[")
-        novo.append(x)
-    return novo
+    """Escape só para passar o vídeo e o texto da chegada. Até 26/12 ele era apertado de 3 em 3 s até a cena de volta começar, e uma tecla dessas pode cair dentro dela"""
+    k = len(extras()) + 1  # a última fase antes da viagem
+    fase = lambda n, vezes=4: f"log:UVREF.fase.{n}[.] " * vezes  # noqa: E731
+    return (v.ABRE + fase(1) + fase(k + 1) + fase(k + 3) + "espera:3 foto:antes saves:antes,0 " + fase(k + 4) + "espera:6 foto:conversa4 espera:20 "
+            + f"pula:UVREF.fase.{k + 5}[.] espera:3 foto:chegada saves:chegada,0 pula:UVREF.fase.{k + 6}[.] " + fase(k + 7) + "espera:45 foto:voltando espera:25 foto:voltou "
+            + fase(k + 8) + "espera:3 foto:volta saves:volta,0 " + fase(k + 9)).split()
 
 
 def locais(b):

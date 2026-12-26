@@ -19,6 +19,7 @@ Uso: python3 encontros_montar.py medir JOGO [--lista]      experiência esperada
 import argparse
 import collections
 import math
+import re
 import struct
 import sys
 from pathlib import Path
@@ -171,9 +172,14 @@ class Fonte:
         return n, n * x
 
 
+def ja_mudada(c):
+    """é cópia nossa: o encontro já foi mudado. Sem isto o conferir refazia a conta sobre a experiência já baixada e pedia 5 onde o certo é 4 (ID8001 e ID8006, candidata, 26/12)"""
+    return re.fullmatch(r"uv[xz]\d{3}", c) is not None
+
+
 def mudar(fonte, criaturas, base, mx, tipo, da_area):
     """(nomes, pesos, base, máximo, bandos?) novos do ponto, ou None para deixar como está. da_area = Counter dos bandos da área."""
-    if not criaturas or any(c in fonte.velhos for c in criaturas):
+    if not criaturas or any(c in fonte.velhos or ja_mudada(c) for c in criaturas):
         return None
     meus = collections.Counter(BANDO_DE.get(c) for c in criaturas)
     if None in meus or not set(meus) <= set(fonte.inteiros):
@@ -196,7 +202,7 @@ def mudar(fonte, criaturas, base, mx, tipo, da_area):
 def mudar_descanso(fonte, r, tipo, da_area):
     """(nomes, pesos, dificuldade, máximo, bits do modo) novos do descanso, ou None para deixar como está."""
     cr, dif, mx = r[:3]
-    if any(c in fonte.velhos for c in cr) or not all(fonte.pe(c)[0] for c in cr):
+    if any(c in fonte.velhos or ja_mudada(c) for c in cr) or not all(fonte.pe(c)[0] for c in cr):
         return None
     if all(c in BANDO_DE for c in cr) and (novo := mudar(fonte, cr, 0, 0, tipo, da_area)):
         return novo[0], novo[1], DESC_BASE, novo[3], LIGA

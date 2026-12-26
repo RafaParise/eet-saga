@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Bandos em 0 na candidata: o defeito era do conferidor
+- Univo P232: foto_diario abre o último save da passagem, e não o do começo
+- Univo P232: história que o jogo reescreve como missão não conta como perda; as quatro passagens com o diário cheio em 0
 - Univo P232: na prova do fim do Icewind Dale a equipe ja conhece Hrothgar, que reabria uma missão depois da vitoria
 - Historico das falas em dia
 - P275 = A; pedidos P276 a P280; 1690 aceita as duas redacoes da morte; bloco 87

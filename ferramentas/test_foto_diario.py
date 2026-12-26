@@ -24,3 +24,10 @@ def test_acusa_texto_do_jogador_trocado():
 
 def test_sem_abrir_a_tela_nao_e_prova():
     assert f.julgar(["abra"], SAVE)[0] and f.julgar(CERTO, {})[0]
+
+
+def test_da_parada_vale_o_ultimo_save(tmp_path):
+    for n in ("000000001-(A)-Gravação-Rápida-2", "000000007-Prova"):
+        (tmp_path / n).mkdir()
+        (tmp_path / n / "BALDUR.gam").write_bytes(bytes(16))
+    assert f.qual(tmp_path).name.startswith("000000001") and f.qual(tmp_path / "000000007-Prova").name == "000000007-Prova"

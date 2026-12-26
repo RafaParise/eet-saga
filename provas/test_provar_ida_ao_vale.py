@@ -50,9 +50,13 @@ def test_sem_prova_quando_os_cinco_nao_sairam():
 
 def test_passos_esperam_as_fases_certas():
     rota = t.vi.ROTAS[False]
-    fs, ps = t.fases(rota), " ".join(t.passos(rota))
-    assert "MoveToArea('BG1001')" in fs[8][1] and "SaveGame" in fs[10][1] and "StartDialog" in fs[11][1] and "IDTOEET" in fs[13][1]
-    assert ps.index("fase.11[") < ps.index("saves:antes") < ps.index("fase.13[") < ps.index("saves:chegada") < ps.index("fase.15[") < ps.index("saves:volta")
+    fs, ps = [x for _ms, x in t.fases(rota)], " ".join(t.passos(rota))
+    onde = {n: next(i for i, x in enumerate(fs, 1) if q in x) for n, q in (("viaja", "MoveToArea('BG1001')"), ("fala", "StartDialog"), ("sossega", "sossega"), ("cena", "IDTOEET"))}
+    salva = [i for i, x in enumerate(fs, 1) if "SaveGame" in x]
+    assert salva == [onde["fala"] - 1, onde["fala"] + 1, onde["cena"] + 1] and onde["cena"] == onde["sossega"] + 1
+    marcos = [f"fase.{salva[0]}[", "saves:antes", f"pula:UVREF.fase.{salva[1]}[", "saves:chegada", f"pula:UVREF.fase.{onde['sossega']}[", f"log:UVREF.fase.{onde['cena']}[", f"log:UVREF.fase.{salva[2]}[", "saves:volta"]
+    assert [ps.index(x) for x in marcos] == sorted(ps.index(x) for x in marcos)
+    assert "pula:" not in ps[ps.index(marcos[5]):]  # nenhum Escape da cena de volta em diante
 
 
 def test_locais_le_o_efeito_da_ficha():

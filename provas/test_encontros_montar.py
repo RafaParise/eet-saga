@@ -177,3 +177,17 @@ def test_o_preco_e_de_cada_area(arq):
     for n, (_, x) in areas.items():
         a, d = (sum(m.esperado(f, x[0][k], s)[1] for s in (6, 18, 30)) for k in (1, 2))
         assert 0.5 < d / a < 2, (n, a, d)
+
+
+def test_descanso_ja_mudado_nao_refaz_a_conta(monkeypatch):
+    """ID8001 e ID8006 na candidata: 2000 de experiência dá máximo 4; barateada para 1080, a conta refeita pedia 5"""
+    import encontros_montar as em
+
+    class F:
+        velhos = {}
+
+        def pe(self, c):
+            return {"ograo": (12, 2000), "uvx426": (12, 1080)}[c]
+    assert em.mudar_descanso(F(), (["ograo"], 6, 1), 1, {})[3] == 4
+    assert em.mudar_descanso(F(), (["uvx426"], 6, 4), 1, {}) is None
+    assert em.ja_mudada("uvz001") and not em.ja_mudada("uvencbc")

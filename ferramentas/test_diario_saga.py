@@ -80,3 +80,10 @@ def test_marcar_leva_junto_a_posicao_das_fichas(tmp_path):
     m = (tmp_path / "m/BALDUR.gam").read_bytes()
     r = struct.unpack_from("<I", m, 0x20)[0]
     assert m[struct.unpack_from("<I", m, r + 4)[0]:] == b"CRE V1.0"
+
+
+def test_historia_que_o_jogo_reescreve_como_missao_nao_e_perda():
+    s = lambda secao: {"diario": {284474: (secao, 0, None)}, "mapa": {}}  # noqa: E731
+    assert d.comparar(s(4), s(1)) == []
+    for de, para in ((2, 1), (1, 4), (2, 4), (1, 0)):
+        assert len(d.comparar(s(de), s(para))) == 1, (de, para)

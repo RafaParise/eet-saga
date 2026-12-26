@@ -71,3 +71,8 @@ def test_acusa_a_ficha_que_o_jogo_nao_tem():
         cre = {"uvencbm"}
     t = 'CreateCreature("uvencbc",[1.2],S)\nCreateCreature("uvencbm",[1.2],S)\nCreateCreature("uvz001",[1.2],S)\n'
     assert b.sem_ficha([t], F()) == {"uvencbc"}
+
+
+def test_a_conta_e_por_especie():
+    assert b.contagem(["BANDIT"] * 5 + ["bandita"] * 5) == [("RDUBANDI", 5), ("bandita", 5)]
+    assert b.contagem(["hobgob", "hobgob_a"]) == [("RDUHOBGO", 2)]

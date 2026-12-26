@@ -10,6 +10,7 @@ Uso: python3 emboscadas_montar.py medir JOGO            experiência e quantidad
      python3 emboscadas_montar.py montar JOGO PASTA     escreve em PASTA (vazia) os .baf e as fichas UVZ*; quem instala é consertos_emboscadas.tph
 """
 import argparse
+import collections
 import re
 import subprocess
 import sys
@@ -37,9 +38,9 @@ def sorteado(b):
     return RELOGIO in cond and all(x == RELOGIO or x.startswith(solto) for x in cond) and bool(CRIA.search(b))
 
 
-def especies(criaturas):
-    """o que o encontro cita: os bandos das criaturas, ou a própria criatura se nenhum bando a tem"""
-    return list(dict.fromkeys(m.BANDO_DE.get(c, c) for c in (x.lower() for x in criaturas)))
+def contagem(criaturas):
+    """[(o que o encontro cita, quantos)]: os bandos das criaturas, ou a própria criatura se nenhum bando a tem. A conta é por espécie: 5 bandidos + 5 arqueiros não autorizam 10 arqueiros"""
+    return list(collections.Counter(m.BANDO_DE.get(c, c) for c in (x.lower() for x in criaturas)).items())
 
 
 def quem(fonte, nome, soma, antes):
@@ -74,10 +75,10 @@ def area(fonte, baf, preco=None):
     onde = [i for i, b in enumerate(bs) if sorteado(b)]
     if not onde:
         return None, []
-    opcoes = []  # por bloco: [(espécies, quantos o original punha)] de cada resposta
+    opcoes = []  # por bloco: [[(espécie, quantos dela o original punha)]] de cada resposta
     pontos = list(dict.fromkeys((int(x), int(y)) for i in onde for _, x, y, _ in CRIA.findall(bs[i])))
     for i in onde:
-        opcoes.append([(especies(c for c, *_ in cr), len(cr)) for r in bs[i].split("RESPONSE")[1:] if (cr := CRIA.findall(r))])
+        opcoes.append([contagem(c for c, *_ in cr) for r in bs[i].split("RESPONSE")[1:] if (cr := CRIA.findall(r))])
     novos, contas = [], []
     for z, i in enumerate(onde):
         cond = "\n".join(x.split("//")[0].rstrip() for x in bs[i].split("THEN")[0].strip("\n").splitlines()[1:])
@@ -89,9 +90,9 @@ def area(fonte, baf, preco=None):
         inteiros = [sum(fonte.pe(c.lower())[1] for c, *_ in cr) for cr in meus]
         por = {}
         for k, soma in enumerate(FORCAS, 1):
-            resp = [(50 // len(opcoes[z]), n, q) for ns, q in opcoes[z] for n in ns[:2]]
+            resp = [(50 // len(opcoes[z]), n, q) for ns in opcoes[z] for n, q in ns[:2]]
             for v in (z - 1, (z + 1) % len(onde)):
-                n, q = opcoes[v][0][0][0], opcoes[v][0][1]
+                n, q = opcoes[v][0][0]
                 if n not in [r[1] for r in resp] and fonte.pe(fonte.inteiros[n][0] if n in fonte.inteiros else n)[0] <= max(8, m.BASE * soma // 100):
                     resp.append((25, n, q))
             texto, xp, qt, total = [], 0, 0, sum(r[0] for r in resp)
