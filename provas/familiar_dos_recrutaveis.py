@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""familiar_dos_recrutaveis.py - P254, P256, P257: quem dos recrutaveis pode ter familiar, pela ficha e pelas regras do jogo, e qual (so le o jogo; pc-linux, 26/12/2026)
+"""familiar_dos_recrutaveis.py - P254, P256, P257, P264: quem dos recrutaveis pode ter familiar ou animal companheiro, pela ficha e pelas regras, e qual (so le o jogo; pc-linux, 26/12/2026)
 
 Alcance de cada um, tirado do jogo e nunca digitado:
   lanca       a classe lanca magia de mago e a escola dele nao proibe Encontrar Familiar (SPWI123)
   habilidade  a classe ou o kit da a habilidade SPCL342 (Mestre das Feras)
   pergaminho  nao lanca magia de mago; so chegaria la por Usar Qualquer Item (efeito 302): nao comeca com familiar (P256)
+  animal      druida ou patrulheiro: animal companheiro (P264), pela regra do docs/COMPANHEIROS.md da EET (Amizade Animal, empatia do patrulheiro)
   nao         nem isso
 A escolha (P257) mora em familiar-dos-recrutaveis.json: escolhido, dois outros, razao, onde aparece e as falas ou biografias que a sustentam.
 Cada fala citada e conferida no dialog.tlk: numero e trecho. So vale texto original (numero abaixo de ORIGINAL).
@@ -32,6 +33,10 @@ FAMILIARES = {"Pseudodragão": (None, True), "Dragão Fada": (None, True), "Fur�
               "Diabrete": ("0x7F03", True), "Mephit do Pó": (None, True), "Quasit": (None, True),
               "Pardal": ("0xD400", False), "Pássaro canoro": ("0xD400", False), "Corvo": ("0xD300", False), "Falcão": ("0xD000", False), "Esquilo": ("0xC400", False),
               "Hamster": ("0xC300", False), "Rato": ("0xC300", False), "Morcego": ("0xC000", False), "Cobra": ("0x7F13", False), "Aranha pequena": ("0x7F2F", False)}
+# animal companheiro: modelo no motor. Regra do livro: animal comum, inteligencia 1 a 4, ate 2 dados de vida por nivel
+ANIMAIS = {"Lobo": "0x7B00", "Cão de caça": "0x7400", "Cão de guerra": "0x7401", "Urso-negro": "0x7200", "Urso-pardo": "0x7201", "Pantera": "0x7F0A", "Leopardo": "0x7F0B", "Javali": "0xE27F",
+           "Águia": "0xD000", "Falcão": "0xD000", "Corvo": "0xD300"}
+VOAM = {"Águia", "Falcão", "Corvo"}  # modelo de ave: ninguem viu andar ao lado do dono
 # conversas que chamam JoinParty e nao sao de recrutavel da saga
 SEM_DONO = {"multig": "personagem criado no grupo", "multij": "personagem criado no grupo", "obe": "tutorial", "obetb": "tutorial", "xxxxxxx": "fala antiga de Mazzy, que já está na lista"}
 CORPO = {"e31", "e32", "e33", "e34", "e35", "e36", "cebear01"}  # sosias e forma de urso: tem o nome de roteiro, nao entram na equipe
@@ -75,6 +80,10 @@ def alcance(classe, kit, r):
         if kit < 0x4000 and kit & r["proibe"]:
             return "nao", f"a escola {nome} proíbe a magia"
         return "lanca", "a classe lança magia de mago de 1º nível e a escola não a proíbe"
+    if partes & {"DRUID", "RANGER"}:
+        return "animal", "druida ou patrulheiro: animal companheiro pelas regras"
+    if classe == "SHAMAN":
+        return "nao", "xamã lida com espíritos, que não controla; Amizade Animal é de druida e patrulheiro"
     if r["abrev"].get(classe) in r["livres"]:
         return "pergaminho", "não lança magia de mago; só leria o pergaminho com Usar Qualquer Item"
     return "nao", "não lança magia de mago nem chega a Usar Qualquer Item"
@@ -101,7 +110,7 @@ def fichas(l, gente, r):
 
 def veredito(fs):
     """o melhor alcance entre as fichas da pessoa (Imoen comeca ladra e vira maga)"""
-    ordem = ["habilidade", "lanca", "pergaminho", "nao"]
+    ordem = ["habilidade", "lanca", "animal", "pergaminho", "nao"]
     return min((f[3] for f in fs), key=ordem.index) if fs else ""
 
 
@@ -122,31 +131,39 @@ def sem_dono(l, dlg, gente):
 def julgar(verd, esc, texto):
     """lista do que esta errado; texto(numero) -> fala"""
     ruim = [f"{q}: sem veredito" for q, v in verd.items() if not v]
-    tem = {q for q, v in verd.items() if v in ("lanca", "habilidade")}
-    ruim += [f"{q}: pode ter familiar e falta a escolha" for q in sorted(tem - set(esc))]
-    ruim += [f"{q}: tem escolha e não pode começar com familiar" for q in sorted(set(esc) - tem)]
+    tem = {q for q, v in verd.items() if v in ("lanca", "habilidade", "animal")}
+    ruim += [f"{q}: pode ter companheiro e falta a escolha" for q in sorted(tem - set(esc))]
+    ruim += [f"{q}: tem escolha e não pode começar com companheiro" for q in sorted(set(esc) - tem)]
     for q, e in esc.items():
-        tres = [e.get("familiar"), *e.get("outros", [])]
-        if len(tres) != 3 or len(set(tres)) != 3 or not set(tres) <= set(FAMILIARES):
-            ruim.append(f"{q}: precisa de um escolhido e dois outros, da lista de familiares")
+        for n, trecho in e.get("fontes", []):
+            if n >= ORIGINAL or trecho.lower() not in " ".join((texto(n) or "").split()).lower():
+                ruim.append(f"{q}: a fala {n} não é original ou não diz \"{trecho}\"")
+        if "sem" in e:  # pode, mas fica sem: só com motivo e fonte
+            if len(e["sem"]) < 40 or not e.get("fontes"):
+                ruim.append(f"{q}: fica sem companheiro e falta o motivo ou a fonte")
+            continue
+        tres, lista = [e.get("familiar"), *e.get("outros", [])], ANIMAIS if verd.get(q) == "animal" else FAMILIARES
+        if len(tres) != 3 or len(set(tres)) != 3 or not set(tres) <= set(lista):
+            ruim.append(f"{q}: precisa de um escolhido e dois outros, da lista dele")
+        elif lista is ANIMAIS:
+            if tres[0] in VOAM and tres[1] in VOAM:
+                ruim.append(f"{q}: ave escolhida pede um animal de chão como primeira reserva")
         elif not FAMILIARES[tres[0]][1] and not FAMILIARES[tres[1]][1]:
             ruim.append(f"{q}: escolhido novo pede um dos oito do jogo como primeira reserva")
         if len(e.get("razao", "")) < 40 or not e.get("aparece") or not e.get("fontes"):
             ruim.append(f"{q}: falta razão, lugar ou fonte")
-        for n, trecho in e.get("fontes", []):
-            if n >= ORIGINAL or trecho.lower() not in " ".join((texto(n) or "").split()).lower():
-                ruim.append(f"{q}: a fala {n} não é original ou não diz \"{trecho}\"")
     return ruim
 
 
 def documento(verd, fs, esc, onde, r):
-    nome = {"lanca": "lança", "habilidade": "habilidade", "pergaminho": "só pergaminho", "nao": "não alcança"}
-    tem = [q for q in sorted(verd) if q in esc]
+    nome = {"lanca": "lança", "animal": "animal companheiro", "habilidade": "habilidade", "pergaminho": "só pergaminho", "nao": "não alcança"}
+    todos = [q for q in sorted(verd) if q in esc]
+    tem, animais, sem = [q for q in todos if verd[q] != "animal"], [q for q in todos if verd[q] == "animal" and "sem" not in esc[q]], [q for q in todos if "sem" in esc[q]]
     ap = lambda q: esc[q].get("nome", q.capitalize())  # noqa: E731
     com = sum(f[5] for x in fs.values() for f in x)
-    s = ["# O familiar de cada recrutável (P254, P256, P257): lista para o Rafael aprovar antes de instalar", "",
+    s = ["# O familiar ou o animal de cada recrutável (P254, P256, P257, P264): lista para o Rafael aprovar antes de instalar", "",
          "Gerado por `familiar_dos_recrutaveis.py`; não editar à mão. As escolhas moram em `familiar-dos-recrutaveis.json`.", "",
-         f"**{len(verd)} recrutáveis na saga: {len(tem)} podem começar com familiar, {sum(v == 'pergaminho' for v in verd.values())} só chegariam lá por pergaminho e {sum(v == 'nao' for v in verd.values())} não alcançam a magia.** "
+         f"**{len(verd)} recrutáveis na saga: {len(tem)} podem começar com familiar, {len(animais)} com animal companheiro, {len(sem)} ficam sem por escolha, {sum(v == 'pergaminho' for v in verd.values())} só chegariam lá por pergaminho e {sum(v == 'nao' for v in verd.values())} não alcançam a magia.** "
          "Nada foi instalado.", "",
          "## O que falta decidir", "",
          f"1. **Fichas com a magia ou a habilidade hoje: {com}.** A lista lê o pedido assim: quem tem classe que lança a magia começa com o familiar; quem não lança e só leria o pergaminho, não. "
@@ -158,13 +175,19 @@ def documento(verd, fs, esc, onde, r):
         e = esc[q]
         novo = "" if FAMILIARES[e["familiar"]][1] else " (novo)"
         s.append(f"| {ap(q)} | **{e['familiar']}**{novo} | {', '.join(e['outros'])} | {e['razao']} | {e['aparece']} | {', '.join(sorted({a for f in fs[q] for a in onde.get(f[0], ())}))} |")
-    s += ["", "`(novo)` = não é um dos oito do jogo: depende do P237 e de o modelo servir em jogo, o que ainda não foi visto. Se não servir, vale o primeiro dos outros, que é sempre um dos oito.", "",
+    s += ["", "## Animais companheiros (P264)", "", "| Quem | Animal | Outros pensados | Por quê | Onde aparece | Áreas em que a ficha já está |", "|---|---|---|---|---|---|"]
+    for q in animais:
+        e = esc[q]
+        s.append(f"| {ap(q)} | **{e['familiar']}** | {', '.join(e['outros'])} | {e['razao']} | {e['aparece']} | {', '.join(sorted({a for f in fs[q] for a in onde.get(f[0], ())}))} |")
+    s += ["", "Ave (corvo, falcão, águia): o modelo existe, mas ninguém o viu andar ao lado do dono; se não servir, vale o primeiro dos outros, que é sempre de chão.", "",
+          "Podem ter e ficam sem, pela história:", ""] + [f"- **{ap(q)}:** {esc[q]['sem']}" for q in sem]
+    s += ["", "## Notas", "", "`(novo)` = não é um dos oito do jogo: depende do P237 e de o modelo servir em jogo, o que ainda não foi visto. Se não servir, vale o primeiro dos outros, que é sempre um dos oito.", "",
           "## Falas e biografias que sustentam a escolha", "", "Número do texto no `dialog.tlk`, só textos originais; o programa confere cada trecho.", ""]
-    for q in tem:
+    for q in todos:
         s.append(f"- **{ap(q)}:** " + "; ".join(f"“{t}” ({n})" for n, t in esc[q]["fontes"]))
     s += ["", "## Todos os recrutáveis e a regra", "",
           f"Fonte da regra, em arquivo do jogo: `{MAGIA.upper()}.SPL` (magia de mago, 1º nível; escolas proibidas no campo 0x1E = {r['proibe']:#x}, só o adivinho), `KITLIST.2DA` com "
-          f"`{', '.join(x.upper() for x in sorted(r['habilidade']))}.2DA` (Mestre das Feras ganha `{HABIL.upper()}`), `LUABBR.2DA` e as `LU*.2DA` (quem chega a Usar Qualquer Item, efeito 302). "
+          f"`{', '.join(x.upper() for x in sorted(r['habilidade']))}.2DA` (Mestre das Feras ganha `{HABIL.upper()}`), druida e patrulheiro pela tabela do `docs/COMPANHEIROS.md` da EET, `LUABBR.2DA` e as `LU*.2DA` (quem chega a Usar Qualquer Item, efeito 302). "
           "A página do Livro do Jogador da 2ª edição não foi conferida.", "",
           "| Quem | Classe e kit nas fichas | Alcance | Motivo |", "|---|---|---|---|"]
     for q in sorted(verd):
@@ -191,8 +214,8 @@ def main():
     esc = json.loads(ESCOLHAS.read_text(encoding="utf-8"))
     ruim = julgar(verd, esc, l.txt) + [f"{n}: conversa que põe alguém na equipe e não está na lista" for n in sem_dono(l, dlg, gente)]
     modelos = ids(l, "animate")
-    ruim += [f"{n}: o motor não tem o modelo {m}" for n, (m, _o) in FAMILIARES.items() if m and int(m, 16) not in modelos]
-    for v in ("lanca", "habilidade", "pergaminho", "nao"):
+    ruim += [f"{n}: o motor não tem o modelo {m}" for n, (m, _o) in [*FAMILIARES.items(), *((n, (m, 0)) for n, m in ANIMAIS.items())] if m and int(m, 16) not in modelos]
+    for v in ("lanca", "habilidade", "animal", "pergaminho", "nao"):
         q = sorted(x for x in verd if verd[x] == v)
         print(f"{v}: {len(q)}  {' '.join(q)}")
     print("fichas que já têm a magia ou a habilidade:", sum(f[5] for x in fs.values() for f in x), "| com o pergaminho na mochila:", sum(f[6] for x in fs.values() for f in x))

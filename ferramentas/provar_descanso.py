@@ -24,7 +24,8 @@ import provar_encontros as e  # noqa: E402
 import provar_estresse_itens as pe  # noqa: E402
 import provar_passagem as pas  # noqa: E402
 
-BANDO, MISTURA, NEUTRO = 0x80, 0x40, 128
+BANDO, MISTURA, UMA_VEZ, NEUTRO = 0x80, 0x40, 2, 128
+TENTA = 4  # "Voce nao pode descansar agora" passa sozinho (26/12: 5 de 16 noites recusadas no 1o clique, com a equipe junta)
 HORA = "worldScreen:GetCurrentTimeString()"
 
 
@@ -44,7 +45,7 @@ def clone(d, m, gs, letra):
     struct.pack_into("<H", a, 0x58, 0)  # sem moradores: inimigo a vista nao deixa dormir
     struct.pack_into("<I", a, 0x64, 0)  # sem pontos de surgimento
     a[0x94:0x9C] = bytes(8)
-    struct.pack_into("<HHH", a, t["z"] + 0xA6, 1, 100, 100)
+    struct.pack_into("<HHHH", a, t["z"] + 0xA6, 1, 100, 100, t["modo"] | UMA_VEZ)  # uma vez: os cliques a mais nao trazem outro encontro
     for j, c in enumerate(t["quem"]):
         fila = gs[c][1] if c in gs else [c]
         nomes = [f"ud{letra}{j}{i}" for i in range(len(fila))]
@@ -65,13 +66,13 @@ def clone(d, m, gs, letra):
 def fases(noites):
     fs = [(3000, "uvA('ClearActions(Player1)')")]
     for a in noites:
-        fs += [(9000, f"game:SelectAll() uvC:MoveToArea('{a}')"), (1000, f"uvLog('deita {a} ' .. {HORA})"), (15000, "worldScreen:OnRestButtonClick()"), (500, f"uvLog('visto {a} ' .. {HORA})")]
+        fs += [(9000, f"game:SelectAll() uvC:MoveToArea('{a}')"), (1000, f"uvLog('deita {a} ' .. {HORA})"), *[(8000, "worldScreen:OnRestButtonClick()")] * TENTA, (500, f"uvLog('visto {a} ' .. {HORA})")]
     return [(ms, pe.SOLTA + x) for ms, x in [*fs, (5000, e.E("SaveGame(1)")), (500, "uvLog('fim')")]]
 
 
 def sem_sono(log):
-    """[noite] em que a hora do jogo nao andou: a equipe nao dormiu, e a noite nao prova nada"""
-    h = {(q, a): x.strip() for q, a, x in re.findall(r"UVREF (deita|visto) (UVD\d\d) (.*)", log)}
+    """[noite] em que o relogio nao andou. O encontro pode sair no primeiro sorteio, na mesma hora: so a noite VAZIA sem hora andada e que nao prova nada"""
+    h = {(q, a): x.split() for q, a, x in re.findall(r"UVREF (deita|visto) (UVD\d\d) ([^\n]*\n[^\n]*)", log)}  # "Dia 0" e "Hora 7" vem em duas linhas
     return [a for q, a in h if q == "deita" and h[q, a] == h.get(("visto", a))]
 
 
@@ -94,7 +95,7 @@ def julgar(lido, t, gs, poder, soma):
     linhas, ruim, verba, maior = [], [], t["base"] * soma, 0
     for a, gente in sorted(lido.items()):
         if not gente:
-            ruim.append(f"{a}: ninguem veio, com chance 100")
+            ruim.append(f"{a}: a noite passou e ninguem veio, com chance 100")
             continue
         conta = collections.Counter(t["quem"][x[0]] for x in gente)
         maior = max(maior, len(conta))
@@ -181,13 +182,13 @@ def main(argv=None):
                 print(f"SEM PROVA: o save tem {sorted(meu)} de {noites[x]}")
                 saida = 2
                 continue
-            if nao := [a for a in noites[x] if a in acordados]:
-                print(f"SEM PROVA: a equipe nao dormiu em {nao}: ver as fotos")
+            if nao := [a for a in noites[x] if a in acordados and not meu[a]]:
+                print(f"SEM PROVA: o jogo nao deixou dormir em {nao}: ver as fotos")
                 saida = 2
                 meu = {a: g for a, g in meu.items() if a not in nao}
             linhas, ruim = julgar(meu, blocos[x], gs, lambda c: b.poder(m.ler(c, "cre")), q * nv)
             print(*linhas, sep="\n")
-            print(*(["ERRADO:", *ruim] if ruim else ["certo"]), sep="\n  ")
+            print(*(["ERRADO:", *ruim] if ruim else ["certo" if meu else "nenhuma noite valeu"]), sep="\n  ")
             saida = max(saida, int(bool(ruim)))  # 2 = sem prova, ate com defeito achado
     return saida
 

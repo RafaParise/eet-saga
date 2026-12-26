@@ -64,7 +64,7 @@ def fases():
             entra("XZAR"), leva, (500, True, "uvQuem('comXzar')"),  # 13 a 15
             entra("KIVAN"), (1500, False, "uvLog('botao ' .. uvConvPode()) uvSai('CORAN')"), pronto, (500, True, "uvQuem('comKivan')"),  # 16 a 19
             (6000, True, ev('ActionOverride("XZAR",LeaveParty())')), (500, True, "uvQuem('semXzar')"),  # 20 21
-            (3000, True, ev('ActionOverride("UVT0",LeaveParty())')), (8000, True, ""),  # o segundo so tira a pausa: pausado, ninguem sai nem sobe  # 22 23
+            (3000, True, ev('ActionOverride("UVT0",LeaveParty())')), (1000, True, "uvT = (uvT or 0) + 1 if #uvConvidados() > 0 and uvT < 20 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 2000 return end uvLog('esperou ' .. uvT)"),  # quem sai se despede numa conversa, e nela ninguem sobe  # 22 23
             (4000, True, "uvQuem('subiu') " + p.OLHA + ev("SaveGame(1)")),  # 24
             entra("CORAN"), leva, (500, True, "uvQuem('volta')"),  # 25 a 27
             # a cena esconde os menus, e a prova anda por um deles: quem a fecha, 7 s depois, e o Minsc, que ja saiu

@@ -35,7 +35,7 @@ Os 3 fora dela deram MENOS (6 de 15, 5 de 20, 6 de 20), e os mesmos pontos deram
 Sem explicação ainda: na 1ª entrada só os pontos 3, 7 e 8 dispararam, os mesmos nas quatro partidas; na 2ª, depois do salto do relógio, dispararam todos.
 
 ## Descanso (os encontros ao dormir)
-Lido no executável em 26/12/2026 (`CGameArea::CheckRestEncounter`, chamado por `CInfGame::RestPartyPrivate`), ainda não visto em partida. Campos contados do começo do bloco que o 0xC0 da área aponta.
+Lido no executável em 26/12/2026 (`CGameArea::CheckRestEncounter`, chamado por `CInfGame::RestPartyPrivate`), visto em jogo no mesmo dia, 16h13 (`provar_descanso.py`, BG2900 e ID9700): 11 de 11 noites com encontro na conta, bando um por vez, lista 0x60 misturada e dentro do máximo, sem congelar. Logo depois de chegar à área o jogo pode recusar o sono ("Você não pode descansar agora"). O encontro pode sair no primeiro sorteio, sem a hora andar. Campos contados do começo do bloco que o 0xC0 da área aponta.
 
 **Se vem alguém**
 - **Só quando quem manda descansar é o jogador, pelo botão.** A ação de roteiro `RestParty()` pula o sorteio sempre: prova feita com ela não prova encontro nenhum.

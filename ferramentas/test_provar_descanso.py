@@ -50,9 +50,13 @@ def test_clone_sem_ninguem_e_com_grupo_que_o_motor_aceita():
     novo, fichas, colunas = t.clone(bytes(a), M(), GS, 0)
     assert t.descanso(novo)["quem"] == ["rdv00", "ud010"] and colunas == {"rdv00": (1, [f"ud00{i}" for i in range(8)])} and len(fichas) == 9
     assert {f[0x270] for f in fichas.values()} == {t.NEUTRO}
-    assert struct.unpack_from("<H", novo, 0x58)[0] == 0 and struct.unpack_from("<I", novo, 0x64)[0] == 0 and struct.unpack_from("<HHH", novo, z + 0xA6) == (1, 100, 100)
+    assert struct.unpack_from("<H", novo, 0x58)[0] == 0 and struct.unpack_from("<I", novo, 0x64)[0] == 0 and struct.unpack_from("<HHH", novo, z + 0xA6) == (1, 100, 100) and struct.unpack_from("<H", novo, z + 0xAC)[0] & t.UMA_VEZ
 
 
 def test_quem_nao_dormiu_nao_prova_nada():
-    log = "UVREF deita UVD01 Dia 1, 8h\nUVREF visto UVD01 Dia 1, 8h\nUVREF deita UVD02 Dia 1, 8h\nUVREF visto UVD02 Dia 1, 11h\n"
+    log = "UVREF deita UVD01 Dia 0\nHora 7\nUVREF visto UVD01 Dia 0\nHora 7\nUVREF deita UVD02 Dia 0\nHora 7\nUVREF visto UVD02 Dia 0\nHora 15\n"
     assert t.sem_sono(log) == ["UVD01"]
+
+
+def test_insiste_no_botao_e_so_um_encontro_por_area():
+    assert sum("OnRestButtonClick" in x for _, x in t.fases(["UVD01"])) == t.TENTA > 1

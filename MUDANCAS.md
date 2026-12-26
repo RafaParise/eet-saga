@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Univo P240: descanso, 11 de 11 noites na conta; a prova insiste no botão e so acusa noite em que a hora andou
+- Donos de P260 a P270
 - Cadáver, corpo carregado e limite de evocados: pedidos P265 a P270 e desenho; prova da saida despausa
 - Companheiros: desenho com a decisão A (P260 a P264); espera maior na prova da saida
 - Univo P240: prova do descanso com criaturas neutras e hora anotada (noite sem sono e sem prova); 61 de 61 bandos na conta

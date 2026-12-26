@@ -101,6 +101,18 @@ def donos(save):
     return out
 
 
+def globais(save):
+    """[(nome, área, aliança)] de quem está fora da equipe, sem juntar homônimos: o save pode ter o Minsc do jogo e o convidado"""
+    g = v.gam_de(save).read_bytes()
+    o, n = struct.unpack_from("<II", g, 0x30)
+    out = []
+    for i in range(o, o + 352 * n, 352):
+        a, t = struct.unpack_from("<II", g, i + 4)
+        b = g[a:a + t]
+        out.append((c.txt(b[0x280:0x2A0]), c.txt(g[i + 0x18:i + 0x20]).upper(), b[0x270]))
+    return out
+
+
 def os_cinco(s):
     """{nome: dados} dos convidados e familiares, os do jogo e os da nossa vaga"""
     return {n.upper(): x for n, x in s["fora"].items() if n.upper() in dois.DOIS or (x["ea"] == FAMILIAR and "fam" in n.lower()) or n.lower() in BICHOS}
@@ -166,6 +178,8 @@ def main(argv=None):
             return 2
         x = lidas[nome] = vi.pas.ler(s)
         gente[nome], quem[nome] = p.ler(s), donos(s)
+        dobro = [x for x in globais(s) if x[0].upper() in dois.DOIS]
+        print(f"   Minsc e Dynaheir no save de {nome}: {dobro}") if len(dobro) != len(dois.DOIS) else None
         baus[nome] = [f"{k} {i}" for k, its in x["baus"].items() for i in its if i.startswith("UVF")]
         print(f"{nome}: {x['area']}, {len(x['fichas'])} na equipe, {sum(x['itens'].values())} itens com ela |", {n: (y["area"], y["ea"], y["vida"], len(y["itens"])) for n, y in os_cinco(gente[nome]).items()})
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
