@@ -31,3 +31,9 @@ def test_fim_que_sai_cedo_demais_nao_passa():
 def test_cada_golpe_cai_num_instante_diferente():
     f = i.fases(4, [(1, 2), (3, 4)])
     assert len({ms for ms, x in f if "ChangeEnemyAlly" in x}) == 4 + i.CEDO and sum(",5000,SLASHING" in x for _, x in f) == 4 and sum(",205,SLASHING" in x for _, x in f) == i.CEDO
+
+
+def test_a_equipe_sai_do_lugar():
+    """26/12: o uvC so existe depois do primeiro uvA; a prova comecava por ele, falhava na troca de area e batia no lugar errado"""
+    x = i.fases(1, [(1, 2), (3, 4)])[0][1]
+    assert 0 <= x.index("uvA(") < x.index("uvC:MoveToArea('BG2700')")

@@ -22,16 +22,19 @@ Medido na candidata `_prova-iwd2ui` em 26/12/2026. "Arquivo" = lido por programa
 |---|---|---|
 | Fim do IWD1 ou do HoW sem saída (5 pessoas) | em jogo: `viagem`, `fimdovale` e `chefes-iwd` (porta do templo) | passou em cópias anteriores; na candidata, na fila de 26/12 |
 | `PARTY_IN_ICEWIND_DALE` preso em 1: a Neera anda dois passos e para | arquivo: a volta grava 2 e o `idtoeet1` a trata | a olhar no save da prova `viagem` |
-| Severed Hand sem porta no capítulo 6 (2 pessoas) | arquivo: a saída "To5001" existe, vai ao `ID5001`, sem chave, e nenhum roteiro ou conversa a fecha | não acontece por esse caminho; falta entrar nela em jogo |
+| Severed Hand sem porta no capítulo 6 (2 pessoas) | arquivo: a saída "To5001" existe, vai ao `ID5001`, sem chave, e nenhum roteiro ou conversa a fecha | não acontece por esse caminho; **caso `mao`, a ler** |
 | Fundos do IWD2 por cima dos do BG2 (2 pessoas) | arquivo: 9 dos 216 `.pvrz` soltos têm nome igual a um do jogo; 6 são o `OH5000` do EE Fixpack e 3 da interface | não acontece |
 | Números repetidos em `projectl.ids` (Shield Bash) | `conferir_foruns.py` | não acontece |
 | Trolls e revenants que não morrem | `conferir_foruns.py` e `chefes-iwd`; o componente 8130 do Stratagems não está instalado | não acontece; o 1310 cuida do anel |
 | Passagem SoD > BG2 falhou | em jogo: `sarevok` em 0 na candidata; `passagem` | `passagem` na fila de 26/12 |
-| `iwd1_pdialog` quebra a conversa de recrutar | o arquivo ainda vem no `iwd_eet_end` 1.0 | a provar: recrutar alguém do BG depois da volta (`volta`) |
+| `iwd1_pdialog` quebra a conversa de recrutar | o arquivo ainda vem no `iwd_eet_end` 1.0; as falas dele só valem com `PARTY_IN_ICEWIND_DALE` em 1, e a volta grava 2 | falta ver o 2 no save da prova `viagem` |
 | Poções bebidas com o jogo parado | `conferir_foruns.py` | não acontece |
 | Itens que não saem do personagem | P196 | medido lá |
-| Battle Square: monstros somem; Ice Wall: aldeões de Andora parados; Fell Woods sem a perícia do caminho; ponte de Shaengarne | nada medido | **a provar em jogo (IWD2)** |
-| Marketh some e a Ginafae repete a conversa (Lower Dorn's Deep) | nada medido | **a provar em jogo (IWD1)** |
+| Battle Square: monstros somem | arquivo: as 109 criaturas da arena existem; o próprio roteiro (`41parena`) tira o adversário aos 60 segundos e dá a derrota | em parte é regra do jogo; **caso `arena` do `provar_gatilhos_iwd.py`, a ler** |
+| Fell Woods sem a perícia do caminho | arquivo: nenhum roteiro nem saída do bosque (`IW5001` a `IW5030`) pede perícia; a saída `IW5015` > `IW5004` abre com as árvores negras mortas (`AR5003_DARK_TREE_CLEAR`) | não acontece por esse caminho; falta andar em jogo |
+| Ponte de Shaengarne | arquivo: limpa com cinco capitães, dois ogros e 25 goblins mortos | **caso `ponte`, a ler** |
+| Ice Wall: aldeões de Andora parados | arquivo: 28 aldeões do `IW4000` têm o roteiro da cidade (`40andora`), que os torna inimigos quando um é atacado | **caso `andora` do `provar_gatilhos_iwd.py`, a ler** |
+| Marketh some e a Ginafae repete a conversa (Lower Dorn's Deep) | arquivo: ele foge na 1ª conversa e só volta um dia depois de a Ginafae receber a cópia do anel (`Marketh_Ring` 5, depois 6); até lá ela repete "volte mais tarde", como no original | **casos `marketh` e `ginafae`, a ler** |
 
 ## O que vale trazer
 Nenhum mod ou ordem nova: as listas deles têm os mesmos mods de base, e o que têm a mais acrescenta enredo ou depende do EEex. Vale trazer os casos em negrito para a lista de partidas.

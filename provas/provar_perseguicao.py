@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """provar_perseguicao.py - P178, numa COPIA: no Icewind Dale 1 o inimigo alertado ia ate o 1o da equipe no mapa inteiro, mesmo invisivel (univo-core, 26/12/2026)
 
-A equipe entra no Vale de Kuldahar (ID2000), o grupo de goblins e posto em alerta e a prova grava duas vezes, com 20 s no meio. Conta quantos goblins do roteiro GNTEAM1M chegaram mais perto.
+A equipe entra no Vale de Kuldahar (ID2000), o grupo de goblins e posto em alerta e a prova grava duas vezes, com 20 s no meio. Conta quantos goblins do roteiro GNTEAM1M sairam do lugar.
   invisivel-velho / invisivel-novo   o 1o da equipe invisivel: com o roteiro velho vem; com o consertado ficam
   visivel-novo                       sem invisibilidade: o consertado ainda persegue
 Uso: python3 provar_perseguicao.py COPIA DESTINO [--so-comparar]     3 partidas, ~1,5 min cada
@@ -30,7 +30,7 @@ PASSOS = "log:UVREF.chegou foto:chegou log:UVREF.salvo1[.] saves:s1,1 log:UVREF.
 
 
 def lugares(pasta):
-    """(onde esta o 1o da equipe, {posicao de nascimento: posicao agora} dos goblins do roteiro)"""
+    """(onde esta o 1o da equipe, [posicao] dos goblins do roteiro)"""
     s = max((x for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), key=lambda x: (x / "BALDUR.gam").stat().st_mtime, default=None)
     if not s:
         return None
@@ -42,19 +42,18 @@ def lugares(pasta):
     if are is None:
         return None
     o, n = struct.unpack_from("<IH", are, 0x54)
-    out = {}
+    out = []
     for z in range(o, o + 0x110 * n, 0x110):
-        ks = [are[z + k:z + k + 8].split(b"\0")[0].decode("latin1").lower() for k in (0x50, 0x58, 0x60, 0x68, 0x70, 0x78)]
+        cre, = struct.unpack_from("<I", are, z + 0x88)
+        ks = [are[q:q + 8].split(b"\0")[0].decode("latin1").lower() for q in (*(z + k for k in (0x50, 0x58, 0x60, 0x68, 0x70, 0x78)), *((cre + k for k in (0x248, 0x250, 0x258, 0x260, 0x268)) if cre else ()))]
         if ROTEIRO in ks:
-            out[z] = struct.unpack_from("<HH", are, z + 0x20)
+            out.append(struct.unpack_from("<HH", are, z + 0x20))
     return eu, out
 
 
 def vieram(antes, depois):
-    """(quantos chegaram MAIOR ou mais pontos perto, quantos eram)"""
-    d = lambda a, b: math.dist(a, b)
-    juntos = [z for z in antes[1] if z in depois[1]]
-    return sum(d(antes[1][z], antes[0]) - d(depois[1][z], depois[0]) >= MAIOR for z in juntos), len(juntos)
+    """(quantos sairam do lugar, quantos sao). O save muda a ordem das criaturas: quem saiu e a posicao que nao esta perto de nenhuma de antes"""
+    return sum(all(math.dist(a, b) >= MAIOR for a in antes[1]) for b in depois[1]), len(depois[1])
 
 
 def julgar(m):
@@ -63,7 +62,7 @@ def julgar(m):
         if not v or v[1] < 4:
             yield None, f"{caso}: {v}, goblins de menos ou sem save"
         else:
-            yield (v[0] >= 3 if vem else v[0] == 0), f"{caso}: {v[0]} de {v[1]} goblins vieram"
+            yield (v[0] >= 3 if vem else v[0] == 0), f"{caso}: {v[0]} de {v[1]} goblins sairam do lugar"
 
 
 def main(argv=None):
@@ -91,7 +90,7 @@ def main(argv=None):
     for caso in CASOS:
         x, y = lugares(a.destino / caso / "s1"), lugares(a.destino / caso / "s2")
         if x and y:
-            print(f"   {caso}: equipe em {x[0]}; antes {sorted(x[1].values())[:5]}; depois {sorted(y[1].values())[:5]}")
+            print(f"   {caso}: equipe em {x[0]}; antes {sorted(x[1])[:5]}; depois {sorted(y[1])[:5]}")
             m[caso] = vieram(x, y)
     js = list(julgar(m))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRADO'} {z}" for ok, z in js), sep="\n")

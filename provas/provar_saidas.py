@@ -294,7 +294,12 @@ def main(argv=None):
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--juntos", type=int, default=1)
     o = ap.parse_args(argv)
-    o.copia, casos = o.copia.resolve(), [c for c in RODAR if c in o.casos.split(",")]
+    pedidos = [c.strip() for c in o.casos.split(",") if c.strip()]
+    if errados := [c for c in pedidos if c not in RODAR]:
+        ap.error(f"caso que nao existe: {', '.join(errados)}. Existem: {', '.join(RODAR)}")
+    if not pedidos:
+        ap.error(f"nenhum caso pedido. Existem: {', '.join(RODAR)}")
+    o.copia, casos = o.copia.resolve(), [c for c in RODAR if c in pedidos]
     if not o.copia.name.startswith("_prova"):
         ap.error("so em copia _prova-*")
     if not o.so_comparar:

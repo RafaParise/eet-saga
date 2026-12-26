@@ -934,5 +934,317 @@
   "area": "iw6702",
   "criatura": "",
   "guia": "Nota de Stubnok"
+ },
+ {
+  "nome": "Jasper e Bassano",
+  "area": "oh3020",
+  "criatura": "rsjasper",
+  "guia": "Jasper e Bassano"
+ },
+ {
+  "nome": "Os mercenários da máquina de Korlasz",
+  "area": "bd0130",
+  "criatura": "bdkorme1",
+  "guia": "Mercenários da sala do aparelho"
+ },
+ {
+  "nome": "Os ladrões na porta da estalagem",
+  "area": "bd0040",
+  "criatura": "bdasery",
+  "guia": "Ladrões na porta (Asery, Dirla, Gott, Lluis)"
+ },
+ {
+  "nome": "O poço das visões",
+  "area": "bd1200",
+  "criatura": "",
+  "guia": "Raised Pool (poço de visões)"
+ },
+ {
+  "nome": "A dragoa Morentherene",
+  "area": "bd7210",
+  "criatura": "bdmorent",
+  "guia": "Dragon Morentherene"
+ },
+ {
+  "nome": "Os refugiados da estrada",
+  "area": "bd7100",
+  "criatura": "bdure7a",
+  "guia": "Refugiados (esmola)"
+ },
+ {
+  "nome": "O porão do vampiro e o martelo Sundermaul",
+  "area": "bd7410",
+  "criatura": "",
+  "guia": "Porão e esconderijo do vampiro"
+ },
+ {
+  "nome": "A chave do curral dos trolls",
+  "area": "bd4300",
+  "criatura": "",
+  "guia": "Troll Pen Key"
+ },
+ {
+  "nome": "O curral dos trolls",
+  "area": "bd4000",
+  "criatura": "",
+  "guia": "Curral dos trolls"
+ },
+ {
+  "nome": "O cambion preso",
+  "area": "ar0602",
+  "criatura": "idemon01",
+  "guia": "Free the cambion (libertar o cambion)"
+ },
+ {
+  "nome": "As armadilhas da sala do trono",
+  "area": "ar0603",
+  "criatura": "",
+  "guia": "Throne room wand traps (armadilhas do trono)"
+ },
+ {
+  "nome": "Os enigmas do gênio do circo",
+  "area": "ar0600",
+  "criatura": "kgenie1",
+  "guia": "Genie's riddles at the circus (enigmas do gênio)"
+ },
+ {
+  "nome": "O corredor proibido da Coroa de Cobre",
+  "area": "ar0406",
+  "criatura": "guard2",
+  "guia": "Restricted hallway guards (corredor restrito)"
+ },
+ {
+  "nome": "As três cabeças do Mangual das Eras",
+  "area": "ar1302",
+  "criatura": "",
+  "guia": "Flail of Ages (Mangual das Eras)"
+ },
+ {
+  "nome": "Os enigmas da estátua",
+  "area": "ar1512",
+  "criatura": "ppstat01",
+  "guia": "Stone face and statue riddles (rostos e estátuas)"
+ },
+ {
+  "nome": "A máquina das fichas de mitral",
+  "area": "ar1514",
+  "criatura": "",
+  "guia": "Token contraption (máquina de fichas)"
+ },
+ {
+  "nome": "O enigma dos diabretes",
+  "area": "ar2300",
+  "criatura": "sahimp01",
+  "guia": "Riddle of the Imps (enigma dos diabretes)"
+ },
+ {
+  "nome": "O Dente de Sekolah",
+  "area": "ar2300",
+  "criatura": "",
+  "guia": "Sekolah's Tooth (dente de Sekolah)"
+ },
+ {
+  "nome": "O cinto das Lâminas Errantes",
+  "area": "oh4000",
+  "criatura": "ohrcless",
+  "guia": "Vagrant Blades belt (cinto dos Vagrant Blades)"
+ },
+ {
+  "nome": "A briga entre anões e humanos",
+  "area": "ar5000",
+  "criatura": "sardw01",
+  "guia": "Dwarves vs. humans (briga)"
+ },
+ {
+  "nome": "A vingança da jovem",
+  "area": "ar5000",
+  "criatura": "sarpro01",
+  "guia": "Young harlot's revenge (a falsa cortesã)"
+ },
+ {
+  "nome": "O minério caído do céu",
+  "area": "ar5014",
+  "criatura": "",
+  "guia": "Starfall Ore (minério para Cespenar)"
+ },
+ {
+  "nome": "O espírito da prisão",
+  "area": "ar5006",
+  "criatura": "",
+  "guia": "Prison Spirit (enigma do fantasma)"
+ },
+ {
+  "nome": "Os presos de Saradush",
+  "area": "ar5007",
+  "criatura": "sarpris1",
+  "guia": "Free the prisoners"
+ },
+ {
+  "nome": "A bainha de Fflar",
+  "area": "ar5007",
+  "criatura": "",
+  "guia": "Fflar's Scabbard"
+ },
+ {
+  "nome": "A Lágrima de Ninfa",
+  "area": "ar5202",
+  "criatura": "",
+  "guia": "Nymph's Tear"
+ },
+ {
+  "nome": "A escrava de Yaga-Shura",
+  "area": "ar5204",
+  "criatura": "hgslv01",
+  "guia": "Free Ehlastra (escrava)"
+ },
+ {
+  "nome": "A página do golem de pedra",
+  "area": "ar5204",
+  "criatura": "",
+  "guia": "Stone Golem Page"
+ },
+ {
+  "nome": "Ekim Cyre e a poção do fôlego",
+  "area": "ar6001",
+  "criatura": "werewyv2",
+  "guia": "Ekim Cyre and the Breath Potion"
+ },
+ {
+  "nome": "O monge preso",
+  "area": "ar6002",
+  "criatura": "bazmonk",
+  "guia": "Imprisoned monk (corda)"
+ },
+ {
+  "nome": "Os aventureiros de pedra",
+  "area": "ar6003",
+  "criatura": "bazpat01",
+  "guia": "Bondari's adventurers (Bronze Pantalettes)"
+ },
+ {
+  "nome": "A runa de Clangeddin",
+  "area": "ar6111",
+  "criatura": "",
+  "guia": "Rune of Clangeddin"
+ },
+ {
+  "nome": "A casa de Hjollder",
+  "area": "id2109",
+  "criatura": "",
+  "guia": "Hjollder's house (saque)"
+ },
+ {
+  "nome": "As duas chaves do Templo do Lobo Negro",
+  "area": "id3501",
+  "criatura": "",
+  "guia": "Gate Key and Sanctum Key"
+ },
+ {
+  "nome": "O duelo com Presio",
+  "area": "id4003",
+  "criatura": "presio",
+  "guia": "Presio's Duel (EE)"
+ },
+ {
+  "nome": "Os aldeões sumidos",
+  "area": "id4002",
+  "criatura": "cfcapvil",
+  "guia": "Lost villagers (aldeões sumidos)"
+ },
+ {
+  "nome": "O barril de água pura",
+  "area": "id7004",
+  "criatura": "",
+  "guia": "Barrel of pure water"
+ },
+ {
+  "nome": "Os golens de Malavon",
+  "area": "id8010",
+  "criatura": "",
+  "guia": "Malavon's Golems (EE)"
+ },
+ {
+  "nome": "A emboscada da Justiça Pálida",
+  "area": "id8009",
+  "criatura": "",
+  "guia": "Pale Justice ambush (EE)"
+ },
+ {
+  "nome": "Pensamentos Importunos",
+  "area": "id9400",
+  "criatura": "vexing",
+  "guia": "Vexing Thoughts"
+ },
+ {
+  "nome": "O escudo partido de Tiernon",
+  "area": "id9501",
+  "criatura": "tiernon",
+  "guia": "Tiernon's Sundered Shield"
+ },
+ {
+  "nome": "Convencer a Visionária",
+  "area": "id9502",
+  "criatura": "seer",
+  "guia": "Convince the Seer"
+ },
+ {
+  "nome": "O Sangue de Kossuth",
+  "area": "id9502",
+  "criatura": "",
+  "guia": "Kossuth's Blood"
+ },
+ {
+  "nome": "O portão das Terras Altas",
+  "area": "iw2001",
+  "criatura": "",
+  "guia": "Highland Gate"
+ },
+ {
+  "nome": "A jaula dos besouros",
+  "area": "iw3002",
+  "criatura": "",
+  "guia": "Bug Zoo"
+ },
+ {
+  "nome": "Os presos do espelho",
+  "area": "iw4102",
+  "criatura": "41bishop",
+  "guia": "The Talisman (espelho)"
+ },
+ {
+  "nome": "O mestre de escravos",
+  "area": "iw5101",
+  "criatura": "51dargab",
+  "guia": "Mestre de escravos duergar"
+ },
+ {
+  "nome": "O caixão da Tumba do Corvo",
+  "area": "iw5203",
+  "criatura": "",
+  "guia": "Caixão da Raven Tomb"
+ },
+ {
+  "nome": "O ovo de dragão branco",
+  "area": "iw5200",
+  "criatura": "",
+  "guia": "Ovo de wyrm branco"
+ },
+ {
+  "nome": "O tesouro do templo da serpente",
+  "area": "iw6051",
+  "criatura": "60ytcook",
+  "guia": "Tesouro do templo"
+ },
+ {
+  "nome": "Os prisioneiros dos yuan-ti",
+  "area": "iw6101",
+  "criatura": "61prisi1",
+  "guia": "Prisioneiros dos yuan-ti"
+ },
+ {
+  "nome": "Blahg'mah e Kratuuk",
+  "area": "iw6200",
+  "criatura": "62puuk",
+  "guia": "Blahgmah e Kratuuk"
  }
 ]

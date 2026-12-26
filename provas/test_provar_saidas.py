@@ -98,3 +98,10 @@ def test_primeiro_encontro_nao_entra_na_equipe():
     assert "homenzinho" in x and "StartDialogOverride" not in x and q.sozinho("tiax-antes") and not q.sozinho("skie-antes")
     assert julga("skie-depois", dentro=(), la0=(False, "BG2301"), volta0=(True, "BG2301")) and julga("skie-antes", dentro=())
     assert julga("tiax-antes", dentro=(), la0=(False, "BG2300"), volta0=(False, "BG2300")) and not julga("tiax-antes", dentro=(), la0=(False, "BG2300"), volta0=(True, "BG2300"))
+
+
+@pytest.mark.parametrize("casos", ["mkhiin,prazo", "mkhiin-depois,prazo", "", ","])
+def test_caso_que_nao_existe_nao_passa(casos, tmp_path, capsys):
+    with pytest.raises(SystemExit) as e:
+        q.main([str(tmp_path / "_prova-x"), str(tmp_path), "--casos", casos, "--so-comparar"])
+    assert e.value.code == 2 and "mkhiin-depois" in capsys.readouterr().err

@@ -35,11 +35,12 @@ def alargar(bcs, vida=JANELA):
 def fases(golpes, postos):
     (x, y), (x1, y1) = postos[:2]
     ele = lambda a: E(f'ActionOverride("{QUEM}",{a})')  # noqa: E731
-    out = [(12000, f"uvC:MoveToArea('{AREA}')"), (1500, E(f"ActionOverride(Player1,JumpToPoint([{x}.{y}]))")), *iw.IMORTAL]
+    out = [(12000, f"uvA('SetGlobal(\"UVP169\",\"GLOBAL\",1)') uvC:MoveToArea('{AREA}')"),  # o uvC so nasce na 1a chamada do uvA: sem ela a equipe nem saia do lugar (26/12)
+           (1500, E(f"ActionOverride(Player1,JumpToPoint([{x}.{y}]))")), *iw.IMORTAL]
     for k in range(golpes + CEDO):
         bate, nome = (E(f'ActionOverride(Player1,ApplyDamage("{QUEM}",5000,SLASHING))'), "golpe") if k < golpes else (E(f'ActionOverride(Player1,ApplyDamage("{QUEM}",{VIDA - FERIDO},SLASHING))'), "cedo")
         out += [(700, E(f'SetGlobal("{VAR}","GLOBAL",0)')), (900, E(f'CreateCreature("{QUEM}",[{x1}.{y1}],0)')), (1500 + 61 * k, ele("ChangeEnemyAlly(Myself,NEUTRAL)")),
-                (3000, bate), (300, f"uvLog('{nome} {k if k < golpes else k - golpes} ' .. uvLe('{VAR}'))"), (900, ele("DestroySelf()"))]
+                (3000, bate), (300, f"uvLog('{nome} {k if k < golpes else k - golpes} ' .. uvLe('{VAR}'))"), (900, ele("DestroySelf()") + " " + E('ActionOverride("helljon2",DestroySelf())'))]  # o golpe certo o troca pelo corpo helljon2
     return [(ms, "uvSolta() " + a) for ms, a in out] + [(500, "uvLog('fim')")]
 
 

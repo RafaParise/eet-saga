@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P177: casos marketh, ginafae e andora na prova de gatilhos do Icewind Dale
+- 1560 (2a leva sem versão) pronto para a próxima montagem; guia com mais 52 missões sem diário (P178, P184)
+- P169: a prova do Irenicus batia no lugar errado (o uvC so nasce no 1o uvA)
 - Bateria: prova de jogo que passa sem escrever nada vira 'sem prova'; saidas-jogo pedia casos que não existem (aprovacao falsa de 3 s)
 - Motivo do Disparo Anunciado (1530) nos poderes; P226 na lista da versão 2
 - P226: inteligência do Stratagems no Icewind Dale fica para a versão 2 (decisão do Rafael); 1560 corrigido, conferidor por leva

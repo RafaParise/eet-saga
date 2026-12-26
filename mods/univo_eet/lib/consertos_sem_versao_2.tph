@@ -1,0 +1,34 @@
+// consertos_sem_versao_2.tph - 2a leva dos defeitos que os autores ja consertaram no repositorio e ainda nao publicaram (P178; univo-core, 26/12/2026)
+// Origem: iwdification 813414a 85e88bf; Tweaks (comp_3123, ajantis_evil.d). Rodar duas vezes da no mesmo. Medida: sem_versao.py; prova da instalacao: test_consertos_sem_versao.py
+
+// De fora: o Golpe Contra o Mal ja e do componente 1400, e a Nuvem de Pestilencia poupa o paladino com razao, porque na saga ele e imune a doenca pelo livro
+
+// 1. Machados de duas maos: o guerreiro/druida os usava, e nenhum outro machado ele pode usar
+COPY_EXISTING ~cdax2h1.itm~ ~override~ ~cdax2h2.itm~ ~override~ ~cdax2h3.itm~ ~override~ ~cdax2h4.itm~ ~override~ ~cdax2h5.itm~ ~override~ ~cdax2h6.itm~ ~override~
+  WRITE_BYTE 0x1f (THIS BOR 0x10)
+BUT_ONLY IF_EXISTS
+
+// 2. O esqueleto do Devorador de Almas nascia com 1 dado de vida em vez de 3
+COPY_EXISTING ~ad3sklm.cre~ ~override~
+  READ_BYTE 0x234 nivel
+  PATCH_IF nivel = 1 BEGIN
+    WRITE_BYTE 0x52 17
+    WRITE_BYTE 0x234 3
+    WRITE_BYTE 0x235 3
+    WRITE_BYTE 0x236 3
+  END
+BUT_ONLY IF_EXISTS
+
+// 3. BG1: com "companheiros nao brigam" instalado, Ajantis ainda atacava o companheiro mau numa conversa entre eles. A fala fica; o ataque sai
+COPY_EXISTING ~bajant.dlg~ ~override~
+  READ_LONG 0x28 oa
+  READ_LONG 0x2c na
+  FOR (i = 0; i < na; ++i) BEGIN
+    READ_LONG (oa + i * 8) onde
+    READ_LONG (oa + i * 8 + 4) tam
+    READ_ASCII onde texto (tam)
+    PATCH_IF (~%texto%~ STRING_MATCHES_REGEXP ~^[%WNL% ]*Attack(\[0\.0\.0\.0\.0\.0\.MASK_EVIL\])[%WNL% ]*$~) = 0 BEGIN
+      WRITE_LONG (oa + i * 8 + 4) 0
+    END
+  END
+BUT_ONLY IF_EXISTS

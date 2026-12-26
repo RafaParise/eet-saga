@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""provar_cenas_presas.py - P178, numa COPIA: as duas cenas do BG2 que prendiam o jogo, com o roteiro velho e com o consertado (univo-core, 26/12/2026)
+"""provar_cenas_presas.py - P178, numa COPIA: as duas cenas do BG2 que se quebravam, com o roteiro velho e com o consertado (univo-core, 26/12/2026)
 
   ettin   Floresta Selvagem (OH6000) sem o ettin de ilusao, como quando ele e dissipado antes da cena
   vivo    a mesma cena com o ettin: tem de seguir igual, e acabar
-  neera   Distrito da Ponte (AR0500): a equipe a vista so de Lanneth, que morre de longe; depois anda ate Mereth
+  neera   Distrito da Ponte (AR0500): a equipe a vista so de Lanneth, que morre de longe; depois anda ate Mereth. O velho nao prende: a conversa para no meio e a Neera nunca entra na historia
+  ponte   o mesmo caminho sem ninguem morrer: a cena tem de ir ao fim com os dois
 Na cena a barra do jogo some e o relogio da prova para com ela: se a cena nunca acaba, o "fim" nunca sai no registro.
-Uso: python3 provar_cenas_presas.py COPIA DESTINO [--casos ettin,vivo,neera] [--lados velho,novo] [--so-comparar]     ~2 min por partida (4 min na que prende)
-Saida 0 = o velho prende e o consertado nao; 1 = diferente disso; 2 = falta prova. As fotos ficam no DESTINO.
+Uso: python3 provar_cenas_presas.py COPIA DESTINO [--casos ettin,vivo,neera,ponte] [--lados velho,novo] [--so-comparar]     ~2 min por partida (4 min na que prende)
+Saida 0 = o velho quebra e o consertado nao; 1 = diferente disso; 2 = falta prova. As fotos ficam no DESTINO.
 """
 import argparse
 import shutil
@@ -68,18 +69,28 @@ def fases(caso):
     grava = [(3000, "uvLog('livre')"), (3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
     if caso in ("ettin", "vivo"):
         return ini + [(9000, "uvC:MoveToArea('OH6000')"), (2500, E("ActionOverride(Player1,JumpToPoint([640.700]))") + " uvLog('chegou')"), (15000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('ali')"), *grava]
-    gente = [("OHNMERET", "[3810.378]"), ("OHNLANNE", "[3921.340]"), ("OHNREDW", "[3769.437]"), ("OHNWARWI", "[3721.410]"), ("OHNELLIS", "[3848.448]")]
+    gente = [("NEERA8", "[3927.485]"), ("OHNMERET", "[3810.378]"), ("OHNLANNE", "[3921.340]"), ("OHNREDW", "[3769.437]"), ("OHNWARWI", "[3721.410]"), ("OHNELLIS", "[3848.448]")]
     return ini + [(9000, "uvC:MoveToArea('AR0500')"), (1500, E(f"ActionOverride(Player1,JumpToPoint({LONGE}))") + " " + " ".join(E(f'CreateCreature("{q}",{o},S)') for q, o in gente) + " uvLog('chegou')"),
-                  (9000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('de longe')"), (4000, E('Kill("OHNLANNE")') + " uvLog('golpe')"), (15000, E("ActionOverride(Player1,MoveToPointNoInterrupt([3850.390]))") + " uvLog('anda')"), *grava]
+                  (9000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('de longe')"), (4000, (E('Kill("OHNLANNE")') if caso == "neera" else "") + " uvLog('golpe')"), (15000, E("ActionOverride(Player1,MoveToPointNoInterrupt([3850.390]))") + " uvLog('anda')"), *grava]
 
 
 def passos(caso):
     return "log:UVREF.chegou espera:3 foto:chegou espera:20 foto:cena " + "log:UVREF.livre " * 2 + "foto:livre log:UVREF.fim saves:s0,1 foto:fim"
 
 
-def julgar(linhas):
-    """linhas = {(caso, lado): [registro]}"""
+def neera_na_historia(pasta):
+    """a cena da Ponte foi ate o fim? (OHN_NEERA_RENC, que a ultima parte dela escreve); None sem save"""
+    g = next((x / "BALDUR.gam" for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), None)
+    return None if not g else {k.lower(): v for k, v in provar_boo.variaveis(g.read_bytes()).items()}.get("ohn_neera_renc", 0) == 1
+
+
+def julgar(linhas, ponte):
+    """linhas = {(caso, lado): [registro]}; ponte = {(caso, lado): a cena da Neera foi ate o fim?}"""
     for (caso, lado), z in linhas.items():
+        if caso in ("neera", "ponte"):
+            foi = ponte.get((caso, lado))
+            yield (None if foi is None else foi == (lado == "novo" or caso == "ponte")), f"{caso}, roteiro {lado}: {'a cena vai ate o fim' if foi else 'a cena para no meio e a Neera se perde' if foi is False else 'sem save'}"
+            continue
         chegou, fim = "chegou" in z, "fim" in z
         quer = lado == "novo" or caso == "vivo"
         yield (None if not chegou else fim == quer), f"{caso}, roteiro {lado}: {'a cena acaba e o jogo segue' if fim else 'o jogo fica preso na cena' if chegou else 'a partida nao chegou la'}"
@@ -89,7 +100,7 @@ def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("copia", type=Path)
     a.add_argument("destino", type=Path)
-    a.add_argument("--casos", default="ettin,vivo,neera")
+    a.add_argument("--casos", default="ettin,vivo,neera,ponte")
     a.add_argument("--lados", default="velho,novo")
     a.add_argument("--so-comparar", action="store_true")
     a = a.parse_args(argv)
@@ -116,7 +127,7 @@ def main(argv=None):
             finally:
                 for x, b in guarda.values():
                     x.write_bytes(b) if b is not None else x.unlink(missing_ok=True)
-    js = list(julgar({(c, l): (a.destino / f"{c}-{l}.txt").read_text().splitlines() if (a.destino / f"{c}-{l}.txt").exists() else [] for c, l in casos}))
+    js = list(julgar({(c, l): (a.destino / f"{c}-{l}.txt").read_text().splitlines() if (a.destino / f"{c}-{l}.txt").exists() else [] for c, l in casos}, {(c, l): neera_na_historia(a.destino / f"{c}-{l}/s0") for c, l in casos}))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRADO'} {z}" for ok, z in js), sep="\n")
     return 2 if any(ok is None for ok, _ in js) else int(not all(ok for ok, _ in js))
 

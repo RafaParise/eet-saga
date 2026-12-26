@@ -122,3 +122,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1490 | O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara |
 | 1510 | Anomen não some quando vence o prazo de Saerk: espera por você na Ordem do Coração Radiante |
 | 1530 | Oito defeitos que os autores já consertaram e ainda não publicaram: Taerom, o ettin da Floresta Selvagem, a cena da Neera na Ponte, a voz do Edwin e outros |
+| 1560 | Machados de duas mãos, o esqueleto do Devorador de Almas e Ajantis, que atacava o companheiro mau: mais três consertos ainda não publicados |

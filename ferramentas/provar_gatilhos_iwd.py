@@ -6,6 +6,12 @@
   vaarglan  recusar ajuda ao Vaarglan: os seis tem de ficar para a luta                                                                                       (35, 2)
   malavon   Malavon entra na luta e tranca a saida; morto, a saida tem de voltar                                                                              (35, 3)
   templo    Everard solto: a porta do templo de Tempus (fim do IWD1) abre e leva para dentro                                                                  (35, 4)
+  arena     Battle Square do IWD2: o adversario tem de ficar na luta (o relato: some) e, morto, a rodada tem de fechar                                       (P177)
+  ponte     Shaengarne: os cinco capitaes e os dois ogros mortos, a ponte tem de ficar limpa, com a experiencia, e a saida aberta                             (P177)
+  mao       Severed Hand no capitulo 6 do IWD1: andar ate a porta tem de levar para dentro                                                                    (P177)
+  marketh   Lower Dorn's Deep: Marketh foge pela magia; trocado o anel dele, tem de voltar, falar e ir embora ou lutar (o relato: some para sempre)             (P177)
+  ginafae   a Ginafae avisa da troca do anel uma vez so e, sem o Marketh, toma a pocao e parte (o relato: repete a conversa)                                   (P177)
+  andora    Ice Wall do IWD2: atacada a cidade, os 28 aldeoes com o roteiro da cidade tem de virar inimigos e sair do lugar (o relato: parados)                (P177)
   sarevok, sarevok-imoen, sarevok-morta    Sarevok morto: a cena que as conversas do palacio chamam leva ao Dragonspear, capitulo 7, com a Imoen fora, na equipe ou morta (gibberlings3 29207 e 29449)
 Uso: python3 provar_gatilhos_iwd.py COPIA DESTINO [--casos trolls,templo] [--juntos 1] [--so-comparar]   (~2 min por caso). Saida 0 = certo; 1 = defeito; 2 = sem prova
 """
@@ -27,7 +33,9 @@ from lojas_itens import Leitor, res  # noqa: E402
 E = p.r.eval_
 TROLLS = ["dlsnotr", "invistrl", "revnant", "rndrevn", "rndstrol", "troll", "trollsno", "trollt", "trolly", "wtsnotro"]
 SAREVOK = ["sarevok", "sarevok-imoen", "sarevok-morta"]
-CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo", *SAREVOK]
+PARECIDOS = ["arena", "ponte", "mao", "marketh", "ginafae", "andora"]
+CAPITAES = [*(f"Bugbear_Captain_{i}" for i in range(1, 6)), "Ogre_North", "Ogre_South"]
+CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo", *PARECIDOS, *SAREVOK]
 MORTO, INATIVA, CAIDO = 0x800 | 0x400 | 0x200 | 0x100 | 0x80 | 0x40, 0x100, 0x1
 # o heroi do save tem 12 de vida: em 25/12 o bando do Vaarglan o matou antes de a cena ser gravada
 IMORTAL = [(700, E('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0))')), (700, E('ActionOverride(Player1,XEquipItem("MINHP1",Myself,SLOT_RING_LEFT,EQUIP))'))]
@@ -35,6 +43,16 @@ IMORTAL = [(700, E('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0)
 ULTIMA = r"""
 uvRoda = uvFala
 function uvFala()
+  if uvQuer and Infinity_GetClockTicks() - uvDito >= 700 then  -- a resposta certa pelo texto, quando a rotacao podia nunca cair nela
+    for _, r in ipairs(worldPlayerDialogChoices) do
+      if string.find(tostring(r.text), uvQuer, 1, true) then
+        uvDito = Infinity_GetClockTicks()
+        uvLog('escolheu ' .. uvQuer)
+        worldScreen:OnDialogReplyClick(r.marker)
+        return ''
+      end
+    end
+  end
   if not uvSempreUltima then return uvRoda() end
   local t = Infinity_GetClockTicks()
   if t - uvDito < 700 then return '' end
@@ -132,6 +150,23 @@ def fases(caso, l):
     elif caso == "malavon":
         out = vai("ID8010", 1500, 700) + [(6000, g(Golem_Commands=2, SPRITE_IS_DEADMUMBER_HULK=4, SPRITE_IS_DEADMSIMULACRUM=1) + " " + E('SetGlobal("MAP_GROUP_HOSTILE1","ID8010",1)')),
                                           (3000, salva(1))] + um + [(500, E('Kill("Malavon")')), (500, E('Kill("Malavon")')), (7000, E('Kill("Malavon")'))]
+    elif caso == "arena":  # do adversario criado ao save sao ~30 s; aos 60 s o proprio jogo o tira e da a derrota
+        out = vai("IW4102", 1950, 2460) + IMORTAL + [(3000, " ".join(E(f'SetGlobal("{a}","IW4102",{b})') for a, b in (("BattleSquareLevel", 1), ("BattleSquareSelected", 0), ("BattleSquareActive", 1), ("BattleSquareState", 3))) + " uvLog('cena')"),
+                                                     (28000, salva(1))] + um + [(500, E('Kill("B_S_C")')), (6000, "")]
+    elif caso == "ponte":
+        out = vai("IW2102", 1547, 1560) + IMORTAL + [(300, "uvLog('cena')"), (30000, salva(1))] + um + [(300, E(f'Kill("{q}")')) for q in CAPITAES] + [(1000, g(SPRITE_IS_DEAD2102_GTH=30)), (8000, "")]
+    elif caso == "mao":
+        out = [(300, g(IWD_CHAPTER=6))] + vai("ID5000", 420, 400) + [(300, "uvLog('cena')"), (3000, salva(1))] + um + [(1000, E("ActionOverride(Player1,MoveToPoint([264.173]))")), (15000, "")]
+    elif caso == "marketh":  # o prazo de um dia do anel vira um segundo: o que se mede e a volta dele
+        out = vai("ID8007", 1400, 340) + IMORTAL + [(25000, "uvLog('cena')"), (3000, salva(1))] + um + [
+            (500, g(Marketh_Ring=5) + " " + E('SetGlobalTimer("CDGinaRingTimer","GLOBAL",1)')), (30000, "")]
+    elif caso == "ginafae":
+        fala = E('ActionOverride(Player1,StartDialogNoSet("Ginafae"))')
+        out = [(300, g(Marketh_Ring=5, Malavon_Curse=1, Ginafae_Eye=1, Ginafae_Promise=1) + " " + E('SetGlobalTimer("CDGinaRingTimer","GLOBAL",1)'))] + vai("ID8006", 740, 1200) + IMORTAL + [
+            (2000, fala), (15000, "uvLog('cena')"), (3000, salva(1))] + um + [
+            (500, g(Marketh_Ring=7, Marketh_Gone=1) + " " + E('ActionOverride(Player1,GiveItemCreate("PNull",Myself,1,0,0))') + " uvQuer = 'encontrei esta po'"), (1500, fala), (20000, "")]
+    elif caso == "andora":
+        out = vai("IW4000", 2850, 1200) + IMORTAL + [(300, "uvLog('cena')"), (4000, salva(1))] + um + [(500, E('SetGlobal("TEAM_2","IW4000",1)')), (20000, "")]
     else:
         out = vai("ID1100", 760, 700) + [(3000, salva(1))] + um + [(6000, g(FREED_EVERARD=1))]
     out += [(4000, salva(2)), (300, "uvLog('dois')")]
@@ -142,7 +177,7 @@ def fases(caso, l):
 
 def passos(caso):
     # a cena para o relogio das fases: quem tem cena antes do 1o save ganha prazo proprio para ela (Vaarglan, 25/12: a luta estava certa na foto e o prazo acabou)
-    return "log:UVREF.cena " * (4 if caso in ("vaarglan", "purvis") else 0) + "log:UVREF.um " * 5 + "saves:s1,1 foto:um " + "log:UVREF.dois " * 5 + "saves:s2,1 foto:dois log:UVREF.fim"
+    return "log:UVREF.cena " * (4 if caso in ("vaarglan", "purvis", *PARECIDOS) else 0) + "log:UVREF.um " * 5 + "saves:s1,1 foto:um " + "log:UVREF.dois " * 5 + "saves:s2,1 foto:dois log:UVREF.fim"
 
 
 def ler(save, area):
@@ -151,10 +186,12 @@ def ler(save, area):
     o, n = struct.unpack_from("<II", g, 0x38)
     glob = {g[o + 84 * i:o + 84 * i + 32].split(b"\0")[0].decode("latin-1").upper(): struct.unpack_from("<i", g, o + 84 * i + 0x28)[0] for i in range(n)}
     a = next((d for q, d in pas.ler_sav(pas.arquivo(save, "baldur.sav").read_bytes()).items() if q.upper() == f"{area.upper()}.ARE"), None)
-    out = {"glob": glob, "atores": [], "saidas": {}, "portas": {}, "onde": res(g[struct.unpack_from("<I", g, 0x20)[0] + 0x18:][:8]).upper()}
+    out = {"glob": glob, "local": {}, "atores": [], "saidas": {}, "portas": {}, "onde": res(g[struct.unpack_from("<I", g, 0x20)[0] + 0x18:][:8]).upper()}
     if a is None:
         return out
     nome = lambda z: z[:32].split(b"\0")[0].decode("latin-1")  # noqa: E731
+    o, n = struct.unpack_from("<II", a, 0x88)
+    out["local"] = {nome(a[o + 84 * i:]).upper(): struct.unpack_from("<i", a, o + 84 * i + 0x28)[0] for i in range(n)}
     o, n = struct.unpack_from("<IH", a, 0x54)
     for i in range(n):
         r = a[o + 272 * i:o + 272 * (i + 1)]
@@ -214,11 +251,48 @@ def julgar(caso, s1, s2, trolls=()):
         ruim = [] if s1["saidas"].get("To8009") is False else ["a saida nem chegou a trancar: a prova nao mediu a cena"]
         ruim += [] if s2["glob"].get("SPRITE_IS_DEADMALAVON") else ["Malavon nao morreu"]
         return ruim + ([] if s2["saidas"].get("To8009") else ["Malavon morto e a saida continua trancada"])
+    if caso == "arena":
+        em, tem = [s["local"].get("BATTLESQUARESTATE", 0) for s in (s1, s2)], [[x for x in s["atores"] if x["interno"].upper() == "B_S_C" and x["vivo"]] for s in (s1, s2)]
+        if not tem[0] and em[0] in (0, 1, 2, 3, 11):
+            return [f"SEM PROVA, a luta nem comecou: BattleSquareState={em[0]}"]
+        ruim = [] if tem[0] else [f"o adversario sumiu no meio da luta: BattleSquareState={em[0]}"]
+        return ruim + ([] if em[1] not in (3, 4, 10) and not tem[1] else [f"adversario morto e a rodada nao fechou: BattleSquareState={em[1]}"])
+    if caso == "ponte":
+        if s1["onde"] != "IW2102" or s1["glob"].get("SHAENGARNE_BRIDGE_CLEARED"):
+            return [f"SEM PROVA: em {s1['onde']}, ponte ja limpa={s1['glob'].get('SHAENGARNE_BRIDGE_CLEARED')}"]
+        vivos = [x["nome"] for x in s2["atores"] if x["nome"] in CAPITAES and x["vivo"]]
+        ruim = [f"SEM PROVA, seguem vivos: {vivos}"] if vivos else []
+        ruim += [f"{q}={s2['glob'].get(q)}, era 1" for q in ("SHAENGARNE_BRIDGE_CLEARED", "SHAENGARNE_AWARD_XPVAR") if s2["glob"].get(q) != 1]
+        return ruim + ([] if s2["saidas"].get("To2101") else ["ponte limpa e a saida To2101 continua desligada"])
+    if caso == "marketh":
+        fugiu = s1["glob"].get("CDMARKETHTELEPORTING", 0)
+        if s1["onde"] != "ID8007" or not fugiu:
+            return [f"SEM PROVA: em {s1['onde']}, ele nao fugiu (CDMarkethTeleporting={fugiu})"]
+        anel, eles = s2["glob"].get("MARKETH_RING"), [x for x in s2["atores"] if x["nome"].lower() == "marketh" and x["vivo"]]
+        if anel != 7:
+            return [f"anel trocado e ele {'nao voltou' if anel == 5 else 'voltou e nao fala'}: Marketh_Ring={anel}, era 7"]
+        foi = s2["glob"].get("MARKETH_GONE") == 1
+        return [] if (foi and not eles) or (not foi and all(x["hostil"] for x in eles)) else [f"a conversa acabou e ele ficou sem lutar nem partir: Marketh_Gone={s2['glob'].get('MARKETH_GONE')}"]
+    if caso == "ginafae":
+        la = [any(x["nome"].lower() == "ginafae" and x["vivo"] for x in s["atores"]) for s in (s1, s2)]
+        if s1["onde"] != "ID8006" or not la[0]:
+            return [f"SEM PROVA: em {s1['onde']}, Ginafae presente={la[0]}"]
+        ruim = [] if s1["local"].get("CDRINGDONE") == 1 else [f"o aviso da troca do anel nao fechou e se repete: CDRingDone={s1['local'].get('CDRINGDONE')}, era 1"]
+        return ruim + (["sem o Marketh e com a pocao, ela nao parte"] if la[1] else [])
+    if caso == "andora":
+        z = [{x["nome"]: x for x in s["atores"] if x["vivo"] and (x["nome"].startswith("02_") or x["nome"] == "Odea")} for s in (s1, s2)]
+        if s1["onde"] != "IW4000" or len(z[0]) < 28 or any(x["hostil"] for x in z[0].values()):
+            return [f"SEM PROVA: em {s1['onde']}, {len(z[0])} aldeoes, ja inimigos {sum(x['hostil'] for x in z[0].values())}"]
+        mansos = sorted(n for n, x in z[1].items() if not x["hostil"])
+        andou = [n for n, x in z[1].items() if n in z[0] and x["xy"] != z[0][n]["xy"]]
+        return ([f"atacada a cidade, {len(mansos)} seguem mansos: {mansos}"] if mansos else []) + ([] if andou else ["inimigos, mas nenhum saiu do lugar"])
+    if caso == "mao":
+        return [f"SEM PROVA, a equipe nem estava la fora: {s1['onde']}"] if s1["onde"] != "ID5000" else [] if s2["onde"] == "ID5001" else [f"andou ate a porta e ficou em {s2['onde']}"]
     ruim = [] if s1["saidas"].get("To1101") is False else ["o templo ja nasce aberto: a prova nao mediu a cena"]
     return ruim + ([] if s2["saidas"].get("To1101") else ["Everard solto e a entrada do templo continua desligada"]) + ([] if s2["portas"].get("AR1100TowerDoor") else ["Everard solto e a porta continua fechada"])
 
 
-ONDE = {"trolls": ("BG2700",) * 2, "purvis": ("ID9107", "ID9106"), "vaarglan": ("ID9100",) * 2, "malavon": ("ID8010",) * 2, "templo": ("ID1100",) * 2, **{c: ("BG0108",) * 2 for c in SAREVOK}}
+ONDE = {"trolls": ("BG2700",) * 2, "purvis": ("ID9107", "ID9106"), "vaarglan": ("ID9100",) * 2, "malavon": ("ID8010",) * 2, "templo": ("ID1100",) * 2, "arena": ("IW4102",) * 2, "ponte": ("IW2102",) * 2, "mao": ("ID5000", "ID5001"), "marketh": ("ID8007",) * 2, "ginafae": ("ID8006",) * 2, "andora": ("IW4000",) * 2, **{c: ("BG0108",) * 2 for c in SAREVOK}}
 
 
 def main(argv=None):

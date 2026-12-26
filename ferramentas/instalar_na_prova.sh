@@ -11,7 +11,7 @@ W() { (cd "$C" && ./weidu univo_eet/univo_eet.tp2 --game . --noautoupdate --no-e
 posto() { grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$1 " "$C/WeiDU.log"; }
 # Cada um destes le o que o anterior JA instalou: um por chamada, nesta ordem (25/12: 975 e 980 na mesma chamada davam 21 magias a menos).
 # Pedir um refaz tambem os que vem depois dele: o --force-install deixa no lugar velho o que ja estava posto, e o 985 ficava ANTES do 977 (25/12).
-ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1370 1290 1300 1350 1250 1200 1160 1310 1320 1330 1340 1380 1390 1400 1410 1420 1430 1440 1450 1460 1470 1480 1490 1510 1530 1360"  # 1360 por ultimo: le o UVFBB do 990, as cancoes do 1100 e as conversas ja mexidas (26/12: antes de todos, parou a montagem)
+ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1370 1290 1300 1350 1250 1200 1160 1310 1320 1330 1340 1380 1390 1400 1410 1420 1430 1440 1450 1460 1470 1480 1490 1510 1530 1560 1360"  # 1360 por ultimo: le o UVFBB do 990, as cancoes do 1100 e as conversas ja mexidas (26/12: antes de todos, parou a montagem)
 if [ "${1:-}" = --tirar ]; then
   fora=(); lista=$(cat "$C/univo_eet/postos.txt" 2>/dev/null)
   for n in $ORDEM; do posto $n && { fora+=(--force-uninstall "$n"); lista+=" $n"; }; done
