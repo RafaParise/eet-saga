@@ -113,3 +113,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1400 | Poderes de classe como nos jogos originais: Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra |
 | 1410 | Baús da masmorra de Irenicus com o que era deles: os dois arcos curtos e o pergaminho, ao lado do que outro mod pôs |
 | 1420 | O diário fecha a missão junto com a conversa: a Ilha Misteriosa e a caçada de Bodhi no Sanatório |
+| 1430 | A missão da Liga dos Mercadores fecha como no original com os doppelgangers do Stratagems |

@@ -1,0 +1,12 @@
+IF
+  Global("ZorlDopple","GLOBAL",1)
+  Allegiance(Myself,NEUTRAL)
+  Global("ZorlIrelentHostile","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("HelpBrandilar","GLOBAL",2)
+    SetGlobal("HelpAldeth","GLOBAL",1)
+    SetGlobal("ZorlIrelentHostile","GLOBAL",1)
+    SetNumTimesTalkedTo("Brandi",1)
+    Continue()
+END

@@ -21,6 +21,9 @@ from provar_desfile import areas_do_sav, onde_parou  # noqa: E402
 E = p.r.eval_
 ALAMEDA, ATORES = "ar0700", {"csiren", "csimoen", "csgayl", "csthief1", "csthief2", "csthief3", "csthief4", *(f"cscowl{n}" for n in range(1, 10))}
 
+# na cena o relogio da prova PARA: 'acabou' sai antes dela e o 'fim' so depois. Cada espera vale 40 s e as repetidas somam (26/12: com uma so, a prova desistiu com os magos ainda falando)
+PASSOS = "log:UVREF.comecou " + (p.FIM + " ") * 12 + "saves:s,1"
+
 
 def fases():
     return [(9000, E('SetGlobal("UVP168C","GLOBAL",1)')), (1500, "uvSolta() uvLog('comecou') " + E("StartCutSceneMode()") + " " + E('StartCutSceneEx("cut01",FALSE)')),
@@ -54,7 +57,7 @@ def main(argv=None):
     a.add_argument("--so-comparar", action="store_true")
     a = a.parse_args(argv)
     if not a.so_comparar:
-        linhas = p.rodar(a.copia, a.destino, {"alameda": fases()}, {"alameda": "log:UVREF.comecou " + "log:UVREF.acabou " * 8 + "saves:s,1 " + p.FIM}, base=a.base, ganchos={**pe.GANCHOS, **p.CAPITULO}, juntos=1, extra=pe.AJUDA, prazo=700)["alameda"]
+        linhas = p.rodar(a.copia, a.destino, {"alameda": fases()}, {"alameda": PASSOS}, base=a.base, ganchos={**pe.GANCHOS, **p.CAPITULO}, juntos=1, extra=pe.AJUDA, prazo=700)["alameda"]
         print(*(x for x in linhas if x.startswith(("nao veio", "ERRO"))), sep="\n")
     s = next((a.destino / "alameda/s").glob("000000001*"), None)
     if not s:

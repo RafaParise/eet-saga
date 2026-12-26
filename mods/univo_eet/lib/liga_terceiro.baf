@@ -1,0 +1,21 @@
+IF
+  GlobalGT("SPRITE_IS_DEADdopzorl","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetInterrupt(FALSE)
+    IncrementGlobal("SPRITE_IS_DEADdopzorl","GLOBAL",-1)
+    IncrementGlobal("AldethDopple","GLOBAL",1)
+    SetInterrupt(TRUE)
+    Continue()
+END
+
+IF
+  CombatCounter(0)
+  GlobalGT("AldethDopple","GLOBAL",10)
+  !GlobalGT("AldethDopple","GLOBAL",15)
+  !AreaCheckAllegiance(ENEMY)
+THEN
+  RESPONSE #100
+    CreateCreatureOffScreen("DOPZORL",0)
+    Continue()
+END

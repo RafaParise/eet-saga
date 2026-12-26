@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""provar_devolvidos.py - P87, numa COPIA: o que os componentes 1410 e 1420 devolvem, visto EM JOGO e lido no save (26/12/2026).
+"""provar_devolvidos.py - P87, numa COPIA: o que os componentes 1410, 1420 e 1430 devolvem, visto EM JOGO e lido no save (26/12/2026).
 
   baus     entra na masmorra de Irenicus e grava: os tres baus tem o item do mod E o original
   Kaishas  com tres anotacoes da Ilha Misteriosa abertas, a conversa vai pelas primeiras respostas ate a luta: nenhuma das tres fica
+  liga     na Liga dos Mercadores, o protagonista ataca o Zorl (2o andar) sem ter falado com o Brandilar; no 3o, um doppelganger cai: as variaveis do original ficam gravadas e a morte conta (1430)
   Bodhi    com AsylumPlot em 40, a conversa vai ate o comeco da cacada: a 96655 vira feita e a 96656 abre
-Uso: python3 provar_devolvidos.py COPIA DESTINO [--casos A,B] [--so-comparar]      3 partidas, ~3 min. Num jogo SEM os dois componentes tem de sair 1.
+Uso: python3 provar_devolvidos.py COPIA DESTINO [--casos A,B] [--so-comparar]      4 partidas, ~4 min. Num jogo SEM os componentes tem de sair 1.
 Saida 0 = como tem de ser; 1 = diferente; 2 = falta prova.
 """
 import argparse
@@ -17,11 +18,13 @@ import prova_rapida as p
 import provar_convite as cv
 import provar_reforma as r
 from baus_originais import baus
+from provar_familiar import variaveis
 
 E = r.eval_
 VOLTAM = {"Table 1": ["BOW03", "BOW05"], "Crate 3": ["BOW03", "BOW05"], "Chest 4": ["BOW05", "SCRL3G"]}
 ABERTA, FEITA = 1, 2  # secao da anotacao no .gam
 NOTAS = (226940, 227196, 227438)
+LIGA = {"HELPBRANDILAR": 2, "HELPALDETH": 1, "ZORLIRELENTHOSTILE": 1}
 
 
 def do_sav(b, nome):
@@ -53,7 +56,12 @@ def fases():
         return [comeca, (2500, " ".join(E(x) for x in antes)), (4000, olha + E("SaveGame(1)")), (500, "uvLog('antes')"),
                 (2500, E(f'CreateCreatureObjectOffset("{quem}",Player1,[60.40])')), (espera, E(f'ActionOverride("{quem}",StartDialogNoSet(Player1))')),
                 (1500, "uvLog('falou') " + E(f'ActionOverride("{quem}",DestroySelf())')), (4000, olha + E("SaveGame(1)")), (500, "uvLog('fim')")]
-    return {"baus": baus_, "kaishas": fala("KAISH2", [f"AddJournalEntry({n},QUEST)" for n in NOTAS], 14000),
+    liga = [comeca, (9000, E('SetGlobal("Chapter","GLOBAL",5)') + " uvC:MoveToArea('BG0128')"),
+            (2500, E('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0))') + " " + E('ActionOverride(Player1,XEquipItem("MINHP1",Myself,SLOT_RING_LEFT,EQUIP))')),
+            (4000, olha + E("SaveGame(1)")), (500, "uvLog('antes')"),
+            (12000, E('ActionOverride(Player1,JumpToObject("Zorl"))') + " " + E('ActionOverride(Player1,Attack("Zorl"))')),
+            (9000, "uvLog('falou') uvC:MoveToArea('BG0129')"), (5000, E('ActionOverride(Player1,Kill("dopzorl"))')), (4000, olha + E("SaveGame(1)")), (500, "uvLog('fim')")]
+    return {"liga": liga, "baus": baus_, "kaishas": fala("KAISH2", [f"AddJournalEntry({n},QUEST)" for n in NOTAS], 14000),
             "bodhi": fala("ppbodhi4", ['SetGlobal("AsylumPlot","GLOBAL",40)', "AddJournalEntry(96655,QUEST)"], 26000)}
 
 
@@ -68,6 +76,15 @@ def julgar(destino):
     for nome, itens in VOLTAM.items() if area else ():
         ha = next((x[2] for x in baus(area) if x[0] == nome), [])
         js.append((all(i in ha for i in itens), f"{nome}: {ha}"))
+    a, d = ultimo("liga", "baldur.gam", "antes"), ultimo("liga", "baldur.gam", "depois")
+    if a and d:
+        a, d = ({k.upper(): v for k, v in variaveis(x.read_bytes()).items()} for x in (a, d))
+        js.append((None if d.get("ZORLDOPPLE") != 1 or any(a.get(k) == v for k, v in LIGA.items()) else all(d.get(k) == v for k, v in LIGA.items()),
+                   f"Liga, Zorl atacado (ZorlDopple {d.get('ZORLDOPPLE')}): {({k: (a.get(k, 0), d.get(k, 0)) for k in LIGA})}"))
+        js.append((None if d.get("ZORLDOPPLE") != 1 else d.get("ALDETHDOPPLE", 0) > a.get("ALDETHDOPPLE", 0) and not d.get("SPRITE_IS_DEADDOPZORL"),
+                   f"Liga, morte no 3o andar: AldethDopple {a.get('ALDETHDOPPLE', 0)} -> {d.get('ALDETHDOPPLE', 0)}, por somar {d.get('SPRITE_IS_DEADDOPZORL', 0)}"))
+    else:
+        js.append((None, "liga: falta save"))
     for caso in ("kaishas", "bodhi"):
         a, d = ultimo(caso, "baldur.gam", "antes"), ultimo(caso, "baldur.gam", "depois")
         if not a or not d:
@@ -89,11 +106,11 @@ def main(argv=None):
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--so-comparar", action="store_true")
-    ap.add_argument("--casos", help="so estas partidas (baus,kaishas,bodhi); as outras valem do DESTINO")
+    ap.add_argument("--casos", help="so estas partidas (baus,kaishas,bodhi,liga); as outras valem do DESTINO")
     o = ap.parse_args(argv)
     if not o.so_comparar:
         conversa = "log:UVREF.antes saves:antes,0 log:UVREF.falou foto:falou log:UVREF.fim saves:depois,0"
-        for linhas in p.rodar(o.copia.resolve(), o.destino, {k: x for k, x in fases().items() if not o.casos or k in o.casos.split(',')}, {"baus": "log:UVREF.fase.2[.] espera:14 " + "tecla:Escape espera:4 " * 4 + "log:UVREF.fim " * 3 + "foto:masmorra saves:s0,0", "kaishas": conversa, "bodhi": conversa},
+        for linhas in p.rodar(o.copia.resolve(), o.destino, {k: x for k, x in fases().items() if not o.casos or k in o.casos.split(',')}, {"baus": "log:UVREF.fase.2[.] espera:14 " + "tecla:Escape espera:4 " * 4 + "log:UVREF.fim " * 3 + "foto:masmorra saves:s0,0", "kaishas": conversa, "bodhi": conversa, "liga": conversa},
                               ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, extra="local uvDito = 0 uvAcha = {}\n" + cv.FALA.replace("uvAcha = {'como convidada', 'bito d'}", "").replace("uvD", "uvDito"), juntos=1).values():
             print(*(x for x in linhas if x.startswith(("responde", "ERRO", "nao"))), sep="\n")
     js = julgar(o.destino)

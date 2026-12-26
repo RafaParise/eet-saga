@@ -63,3 +63,9 @@ def test_documento_separa_o_que_disparou_do_que_so_tem_motivo():
     t = g.documento(gat, plano, {"ar0100#1": "disparou"}, [])
     assert "| ar0100#1 | nada | startcutscene cena1 | disparou |" in t and "quem a comeca: ar0100#1 (disparou em jogo)" in t
     assert "| ar0200#0 | nada | startcutscene y | sem prova |" in t and "pisar, clicar ou abrir" in t
+
+
+def test_gatilho_que_abre_cena_conta_pela_linha_do_motor(tmp_path):
+    """26/12: a cena que ele abre para o relogio da prova, a leitura nunca vem, mas o motor ja escreveu que a marca ligou"""
+    (tmp_path / "jogo.log").write_text("INFO: LUA: UVREF gat 12 1\nINFO: sAchieveID=NONE,m_sGlobalName=UVG13,m_nValue=1\nINFO: sAchieveID=NONE,m_sGlobalName=UVG14,m_nValue=0\nnao veio no log: UVREF.gat.13[^0-9]\n")
+    assert g.ler_marcas(tmp_path) == {12: True, 13: True}

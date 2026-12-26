@@ -4,7 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Pedidos: Planescape só depois do EET pronto (P225); EET de celular fora, a pedido do Rafael (P42)
+- P205: marca dos poderes não depende da linha da SPLPROT
+- P35 reaberto: o Sequestro do Boo perde o Minsc
+- P205/P181: motivos dos 4 poderes valem com o 1250 junto; dificuldade máxima entra na bateria de leitura; CLASSES-LIVROS.md gerado da candidata
+- Merge branch 'liga-mercadores'
 - Liga dos Mercadores consertada no ramo
+- P87: a missão da Liga dos Mercadores fecha como no original (1430); blocos de roteiro perdidos lidos por programa
 - P168: conferir_componentes.py cobra em arquivo o efeito dos 30 componentes que não entram em cena
 - Quedas CItem: a prova do desfile criou uma marca do SCS como item; o jogo não tem culpa
 - Componentes novos entrando

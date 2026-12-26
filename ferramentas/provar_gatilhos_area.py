@@ -132,6 +132,8 @@ def ler_marcas(pasta):
     for x in pe.linhas_de(pasta):
         if m := re.match(r"gat (\d+) (\S+)", x):
             out[int(m[1])] = out.get(int(m[1]), False) or m[2] in ("1", "1.0")
+    log = pasta / "jogo.log"  # o motor escreve cada variavel que liga: vale tambem quando a cena que o gatilho abriu para o relogio da prova e a leitura nao vem
+    out |= {int(n): True for n in re.findall(r"m_sGlobalName=UVG(\d+),m_nValue=1\b", log.read_text(errors="replace") if log.exists() else "")}
     s = pe.do_bloco(pasta / "s", 1)
     if s:
         g = v.gam_de(s).read_bytes()

@@ -39,6 +39,25 @@ def poder(veredito, dif=None):
     return {"nome": "x", "tabelas": [], "parte": "classe", "arquivo": True, "veredito": veredito, "jogo": "BG2 x", "dif": dif or {}}
 
 
+def test_condicao_funda_nao_depende_do_lugar_da_linha():
+    """o 1250 aninha 4 niveis de OU; com teto de 2 sobrava o numero da linha, e um mod que pusesse linhas antes mudava a marca"""
+    class Falso:
+        def nome_de(self, ids, n):
+            return f"{ids}{n}"
+        filtro = p.Jogo.filtro
+
+    def tabela(antes):
+        n = antes
+        j = Falso()
+        j.linhas = [["x", "1", "2", "3"]] * n + [["a", "34", "12", "2"], ["b", "0x103", str(n), str(n)], ["c", "0x104", str(n + 1), str(n + 1)],
+                                                 ["d", "0x103", str(n + 2), str(n + 2)], ["e", "0x104", str(n + 3), str(n + 3)]]
+        return j.filtro(n + 4, 0)
+    assert tabela(0) == tabela(7) and "'34', '12', '2'" in repr(tabela(0))
+    laco = Falso()
+    laco.linhas = [["a", "0x103", "0", "0"]]
+    assert laco.filtro(0, 0)  # tabela torta que se cita nao trava
+
+
 def test_motivo_so_vale_para_a_mesma_diferenca():
     dif, outra = {"sobra": [1], "falta": [], "niveis": [1]}, {"sobra": [2], "falta": [], "niveis": [1]}
     m = {"ga_a": {"marcas": [p.marca(dif)], "por": "motivo"}}

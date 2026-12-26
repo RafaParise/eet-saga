@@ -1,4 +1,5 @@
 import struct
+import subprocess
 
 import provar_estresse_feiticos as e
 
@@ -59,3 +60,24 @@ def test_acusa_feitico_que_nao_saiu_efeito_preso_estado_e_relogio():
 def test_efeito_que_ainda_vale_ou_e_permanente_nao_e_preso():
     s = retrato(100, eu=pessoa([(39, 0, 0, 0x1000, 9999 * 15, "A"), (78, 0, 0, 1, 0, "B"), (101, 0, 0, 9, 0, "")]))
     assert not e.presos(s) and e.para_sempre(s, retrato(1)) == {"B": {78}, "": {101}}
+
+
+def test_janela_de_sequenciador_se_fecha_a_cada_meio_segundo_e_nao_come_as_ondas(tmp_path):
+    """26/12: um da multidao lancou o Sequenciador, o jogo abriu a janela dele e o mundo ficou parado da onda 6 ate o fim"""
+    fs = e.fases(3, 4)
+    ondas = [i for i, (_, x) in enumerate(fs) if "uvOnda(" in x]
+    assert all("uvFecha()" in x for _, x in fs)
+    assert all(ms <= 500 for ms, _ in fs[ondas[0]:ondas[-1]])
+    for a, b in zip(ondas, ondas[1:4]):
+        assert sum(ms for ms, _ in fs[a:b]) == e.ONDA
+    roda = tmp_path / "x.lua"
+    roda.write_text("""
+aberta, fechou, motor = true, 0, 'mago'
+worldScreen, mageScreen = 'mundo', {CancelSequencingSpells = function() fechou = fechou + 1 end}
+e = {SelectEngine = function(_, m) motor = m end}
+function Infinity_IsMenuOnStack(n) return n == 'MAGE_CHOOSE_CONTINGENCY' and aberta end
+function Infinity_PopMenu() aberta = false end
+function uvLog(x) print(x) end
+""" + e.LUA + "uvFecha() uvFecha() assert(fechou == 1 and motor == 'mundo' and not aberta)")
+    r = subprocess.run(["luajit", str(roda)], capture_output=True, text=True)
+    assert (r.returncode, r.stdout.strip()) == (0, "janela 1"), r.stderr

@@ -1,0 +1,22 @@
+// liga_mercadores.tph - P87: a missao da Liga dos Mercadores (Baldur's Gate 1, capitulo 5) fecha como no original com os doppelgangers do Stratagems 7000. So acrescenta blocos.
+// O 7000 trocou os roteiros do Zorl e da Irlentree sem as variaveis que o original grava quando um deles se revela: quem os atacava antes de falar com o Brandilar ouvia
+// "encontraram algo?" para sempre e, sem ter ajudado o Aldeth na floresta, ficava sem a recompensa. E apagou do 3o andar todo bloco que cita "dopzorl", nao so o da luta:
+// foram junto a soma das mortes dali e o que completa a conta de 16. A luta do Stratagems continua a dele.
+// Confere: ferramentas/blocos_perdidos.py; em jogo, provar_devolvidos.py --casos liga
+ACTION_FOR_EACH uv_quem IN ~zorl~ ~irlentre~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_quem%.bcs~ BEGIN
+    COPY_EXISTING - ~%uv_quem%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        SET uv_tem = INDEX_BUFFER(CASE_INSENSITIVE ~SetGlobal("ZorlIrelentHostile","GLOBAL",1)~)
+      END
+    ACTION_IF uv_tem < 0 BEGIN EXTEND_TOP ~%uv_quem%.bcs~ ~univo_eet/lib/liga_chefe.baf~ END
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~bg0129.bcs~ BEGIN
+  COPY_EXISTING - ~bg0129.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      SET uv_tem = INDEX_BUFFER(CASE_INSENSITIVE ~SPRITE_IS_DEADdopzorl~)
+    END
+  ACTION_IF uv_tem < 0 BEGIN EXTEND_TOP ~bg0129.bcs~ ~univo_eet/lib/liga_terceiro.baf~ END
+END

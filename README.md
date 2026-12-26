@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 106 de 224 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 105 de 225 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -61,7 +61,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
-| **Ninguém vai embora para sempre** | Brigas, prazos e tratos desfeitos tiram o companheiro do jogo | A fala não muda; muda o destino. Quem se despedia espera na estalagem e pode voltar. São 110 falas de 42 pessoas | 620 | P35 ✅ |
+| **Ninguém vai embora para sempre** | Brigas, prazos e tratos desfeitos tiram o companheiro do jogo | A fala não muda; muda o destino. Quem se despedia espera na estalagem e pode voltar. São 110 falas de 42 pessoas | 620 | P35 🔨 |
 | **Ponto de encontro no Braço Amigo** | Companheiros espalhados e fáceis de perder | Quem não tem missão presa ao lugar espera na estalagem, em grupos por afinidade, Kivan, Coran, Faldorn e Eldoth inclusive | 400 1000 | P25 ✅ |
 | **A missão do lugar vem primeiro** | Quem não é levado some | Fica enquanto a missão durar e depois vai para a estalagem | 1010 | P151 ✅ |
 | **Neera como convidada** | Com a equipe cheia, a missão dela obriga a dispensar alguém | Ela acompanha a missão como sétima pessoa | 780 | P33 ✅ |
@@ -258,7 +258,7 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 - **Raça e classe no corpo:** asas, chifres, olhos, escamas e auras P193 💡 P194 💡
 - **Luz e escuridão** valendo para cada raça P192 💡
 - **Escolhas que mudam o alinhamento**, com marca nas respostas P182 💡 P183 💡
-- **A mesma saga no celular** P42 💬
+- **A mesma saga no celular** P42 ➖
 
 ## Bastidores
 
@@ -294,6 +294,7 @@ Ainda sem lugar nas seções acima.
 - P222 💡 Corpo ÚNICO de cada um dos 6 da equipe dele (a do jogo modificado que serviu de base): o boneco do mapa e o boneco de papel do inventário exatamente iguais às fotografias que ele mesmo criou
 - P223 🧪 Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2)
 - P224 🧪 Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma
+- P225 💬 Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações
 - Componente 1250: Dormir, Palavras de Poder, Dissipar e os outros feitiços com limite voltam a funcionar em Legado de Bhaal
 - Componente 1270: Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa
 - Componente 1280: Classes reforçadas só com o que os livros dão: monge, ladrão de classe única e discípulo do dragão
@@ -311,6 +312,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1400: Poderes de classe como nos jogos originais: Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra
 - Componente 1410: Baús da masmorra de Irenicus com o que era deles: os dois arcos curtos e o pergaminho, ao lado do que outro mod pôs
 - Componente 1420: O diário fecha a missão junto com a conversa: a Ilha Misteriosa e a caçada de Bodhi no Sanatório
+- Componente 1430: A missão da Liga dos Mercadores fecha como no original com os doppelgangers do Stratagems
 
 # Por dentro do projeto
 
@@ -324,10 +326,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 224 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 97 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 225 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 98 componentes, um a um |
 
-Em números: 386 programas em Python e 1058 testes automáticos.
+Em números: 391 programas em Python e 1087 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -146,6 +146,11 @@ def novo(pasta):
     return equipe((x / "BALDUR.gam").read_bytes()) if x else None
 
 
+def so_escolhas(variaveis):
+    """sem a UVQ69V, que nao e escolha: e a marca de que o roteiro ja pos a vida da Dureza"""
+    return {k: v for k, v in variaveis.items() if k != "UVQ69V"}
+
+
 def julgar(destino, casos):
     for caso in casos:
         if caso == "tudo":
@@ -165,9 +170,10 @@ def julgar(destino, casos):
             yield None, f"{caso}: sem save novo"
             continue
         if caso == "escura":
-            yield eq[0][1] == {"UVQ69": 1}, f"escura: {eq[0]}, esperado Dureza 1"
+            yield so_escolhas(eq[0][1]) == {"UVQ69": 1}, f"escura: {eq[0]}, esperado Dureza 1"
         elif caso == "exporta":
-            yield eq[0][1] == {"UVQ69": 1, "UVP04": 4}, f"exporta: no jogo novo {eq[0]}, esperado Dureza 1 e Diplomacia 4"
+            vida = vida_posta(retrato(destino / "exporta/s1"))
+            yield so_escolhas(eq[0][1]) == {"UVQ69": 1, "UVP04": 4} and vida == [(3, "UVQ69V1")], f"exporta: no jogo novo {eq[0]}, vida da Dureza {vida}, esperado Dureza 1, Diplomacia 4 e 3 pontos uma vez"
         else:
             yield [bool(x[1]) for x in eq] == [False, False, False, True, False, False] and eq[3][0] == "Abdel", f"ordem: {[x[:2] for x in eq]}, esperado so o Abdel, no 4o lugar"
 

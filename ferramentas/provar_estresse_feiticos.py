@@ -162,6 +162,15 @@ def montar(base, l, gente, sorte):
 
 
 LUA = r"""
+uvJanelas = 0
+-- sequenciador e contingencia abrem a janela deles seja quem for que lance, e com ela aberta o mundo para: cancelar, como o jogador faria
+function uvFecha()
+  if Infinity_IsMenuOnStack('MAGE_CHOOSE_CONTINGENCY') then
+    Infinity_PopMenu() mageScreen:CancelSequencingSpells() e:SelectEngine(worldScreen)
+    uvJanelas = uvJanelas + 1
+    uvLog('janela ' .. uvJanelas)
+  end
+end
 function uvPoe(nome, x) uvA('SetGlobal("' .. nome .. '","GLOBAL",' .. x .. ')') end
 -- le o que saiu na onda passada e manda a proxima: nunca o mesmo feitico nos dois lados da mesma onda, senao a variavel nao diria de quem foi
 function uvOnda(k)
@@ -217,13 +226,14 @@ def extra(ls, gente):
 def fases(gente, ondas):
     salva, anda = E("SaveGame(1)"), E('ActionOverride("UVT1",MoveToPointNoInterrupt([{x}.{y}]))')
     fs = [(1500, "uvA('ClearActions(Player1)')"), (4500, salva), (500, "uvLog('comeco')")]
-    fs += [(ONDA, f"uvOnda({k})") for k in range(1, ondas + 1)]
+    for k in range(1, ondas + 1):
+        fs += [(500, f"uvOnda({k})")] + [(500, "")] * (ONDA // 500 - 1)  # olha a janela do sequenciador a cada meio segundo
     fs += [(500, "uvOnda(99) uvOrdem = {}"), (500, "uvConta()"), (6000, salva), (500, "uvLog('lutou')"),
            (3000, f"for n = 0, {gente - 1} do for _, q in ipairs({{'A','B'}}) do uvA('ActionOverride(\"UV'..q..string.format('%03d', n)..'\",ClearActions(Myself))') end end"),
            (5000, f"for n = 0, {gente - 1} do uvA('ActionOverride(\"UVB'..string.format('%03d', n)..'\",Kill(Myself))') end"),
            (5000, E("AdvanceTime(9000)")), (5000, E("AdvanceTime(9000)")), (6000, anda), (5000, salva), (500, "uvLog('venceu')"),
            (1000, E('SetGlobal("UVSUJO","GLOBAL",1)')), (12000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-3')"), (5000, salva), (500, "uvLog('fim')")]
-    return [(ms, pe.SOLTA + x) for ms, x in fs]
+    return [(ms, "uvFecha() " + pe.SOLTA + x) for ms, x in fs]
 
 
 def ler_ficha(f, pos=None):

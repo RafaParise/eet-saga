@@ -946,3 +946,10 @@ BEGIN @984 DESIGNATED 1420 LABEL ~univo_eet-diario-fechado~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 
 INCLUDE ~univo_eet/lib/diario_fechado.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P87: a missao da Liga dos Mercadores fecha como no original. Depois do Stratagems. Confere: ferramentas/blocos_perdidos.py JOGO --ler P87.json
+BEGIN @985 DESIGNATED 1430 LABEL ~univo_eet-liga-mercadores~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/liga_mercadores.tph~

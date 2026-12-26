@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 106 |
+| Concluído | 105 |
 | Provado em cópia | 17 |
-| Em andamento | 39 |
+| Em andamento | 40 |
 | Na fila | 14 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 44 |
-| Encerrado | 1 |
-| **Total** | **224** |
+| Encerrado | 2 |
+| **Total** | **225** |
 
-## ✅ Concluído (106)
+## ✅ Concluído (105)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -49,7 +49,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P32 | Personagem criado não pode quebrar ao sair e voltar à equipe | Salvar, tirar, recarregar e recolocar: ficha igual pelo comparar_personagem.py, na versão final |
 | P33 | Sétimo membro para missões de recrutável (Neera e outros) | Neera acompanha como convidada numa missão, com 6 na equipe |
 | P34 | Familiar próprio para cada personagem que pode ter | Dois personagens com familiar ao mesmo tempo, com foto |
-| P35 | Recrutável não briga nem vai embora para sempre | Testes do componente 620 na versão final e um caso visto em jogo |
 | P36 | Raças e sub-raças para todos, com habilidades, resistências e poderes (drow com Escuridão, Luzes, Fogo das Fadas), como no IWD2 | Na versão final, fichas conferidas e a tela de criação com as sub-raças |
 | P37 | Magias e poderes de todas as classes de todos os jogos; cura e aceleração como no IWD ou BG2 | Lista de magias por classe da versão final conferida |
 | P38 | Equipe dele pronta para escolher, nível 1, idêntica: cores do Rupert, perícias, magias da raça e biografia | Na versão final, foto da lista, das cores e da biografia dos 6 |
@@ -146,11 +145,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
-## 🔨 Em andamento (39)
+## 🔨 Em andamento (40)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P19 | Tudo em português do Brasil, inclusive interjeições e mods | 0 texto em inglês na versão final, fora o que estiver escrito aqui |
+| P35 | Recrutável não briga nem vai embora para sempre | Testes do componente 620 na versão final e um caso visto em jogo |
 | P83 | HUD completo do Icewind Dale 2 em toda a saga (BG1, SoD, BG2, ToB, IWD1, IWD2) | Na versão final: fotos do HUD, inventário, ficha, diário, mapa e magias com a cara do IWD2 em cada jogo, provas da interface em 0; lista do que o motor não permite |
 | P84 | Sub-raças do IWD2 num mod próprio, integrado ao jogo, no lugar do mod Subrace (que parece um remendo) | Na versão final: Subrace fora do WeiDU.log, o nosso no lugar, escolha dentro da tela de raça com a mesma cara do resto, foto e provas racas e subraca em 0 |
 | P86 | As mesmas regras em todos os jogos da saga | Ele escolhe A ou B em docs/COMO-FUNCIONA-O-IWD2.md e a conferência de regras sai 0 na versão final |
@@ -214,8 +214,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
-| P42 | A mesma versão no celular | EET abre no A12 |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
+| P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
 
 ## 💡 Guardado para a versão 2 (44)
 
@@ -266,8 +266,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P221 | Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2) | Na versão final: programa lista 100% das falas de cada pacote de voz do jogador e cada uma tem legenda em português que bate com o que se ouve; 0 sem legenda, 0 em inglês, 0 de outra fala; revisão feita e registrada por fala (texto oficial, ou transcrita e revisada); saída 0 |
 | P222 | Corpo ÚNICO de cada um dos 6 da equipe dele (a do jogo modificado que serviu de base): o boneco do mapa e o boneco de papel do inventário exatamente iguais às fotografias que ele mesmo criou | Na versão final: lista dos 6 com o que a foto dele mostra (rosto, cabelo, barba, pele, roupa, armadura, capacete, arma, escudo, jóias, cores); cada um com modelo próprio, que ninguém mais no jogo usa, no mapa (parado, andando, golpe, conjuração, queda, em todas as direções) e no inventário; folha com a foto, o boneco do mapa e o do inventário lado a lado, aprovada por ELE um por um; a equipe dele escolhida na tela de seleção já vem com esses corpos e continua com eles ao gravar, carregar, trocar de armadura, morrer e ressuscitar e passar de um jogo da saga ao outro; as fotos dele ficam byte a byte como ele fez; saída 0 |
 
-## ➖ Encerrado (1)
+## ➖ Encerrado (2)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
+| P42 | A mesma versão no celular | EET abre no A12 |
 | P44 | Travou numa cena: aparece /reta e não dá para fechar | Causa achada e a cena passa |

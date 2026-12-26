@@ -1,0 +1,59 @@
+"""saidas_p35.py sem jogo: cada regra com um caso que passa e um que tem de reprovar"""
+import json
+
+import saidas_p35 as s
+
+LIM = {"UNHAPPY_ANGRY_BOUNDARY": -160}
+
+
+def saida(porta=("Global(\"A\",\"GLOBAL\",1)",), cond="", acoes="LeaveParty() EscapeArea()"):
+    return dict(dlg="x", fala=1, resp=0, quem="", classe="vai-embora", gatilho="", cond=cond, acoes=acoes, porta=list(porta), raiz=[], de=[], texto="")
+
+
+def julga(x, r, blocos=()):
+    return s.julgar([x], r, -160, LIM, lambda n: list(blocos))
+
+
+def test_reputacao_so_fecha_quando_a_tabela_nao_chega_la():
+    x = saida(["HappinessLT(Myself,-290)"])
+    assert s.fechada(x, -160, LIM) and not s.fechada(x, -300, LIM)
+    assert s.fechada(saida(["HappinessLT(Myself,UNHAPPY_ANGRY_BOUNDARY)"]), -160, LIM)
+    assert not s.fechada(saida(["!HappinessLT(Myself,-290)"]), -160, LIM)
+    assert not s.fechada(saida(["HappinessLT(Myself,-290)", 'InParty("Minsc")']), -160, LIM)  # outra porta aberta
+
+
+def test_porta_e_resposta_desligadas():
+    assert s.fechada(saida(["False()"]), -160, LIM) and s.fechada(saida([]), -160, LIM) and s.fechada(saida(cond="False() XPLT(Player1,1)"), -160, LIM)
+    assert not s.fechada(saida(["!False()"]), -160, LIM)
+
+
+def test_caminho_nao_passa_por_resposta_desligada():
+    d = {"a": [("True()", [("False()", "", "a", 1), ("", "", "a", 2)], 0), ("", [], 0), ("", [], 0)]}
+    c = s.entradas(d)
+    assert s.raizes(d, c, ("a", 1)) == [] and s.raizes(d, c, ("a", 2)) == [("a", 0)]
+
+
+def test_volta_so_vale_com_roteiro_ligado_e_a_mesma_saida():
+    x = saida()
+    r = {"x:1": dict(resposta="volta", por="", marcas=[s.marca(x["acoes"])], prova=["ar", "MoveGlobal(Zé,AR1"])}
+    bom, morto = (["Global(1)"], ["MoveGlobal(Zé,AR1)"]), (["False()", "Global(1)"], ["MoveGlobal(Zé,AR1)"])
+    assert not julga(x, r, [bom])[0][0][3]
+    assert julga(x, r, [morto])[0][0][3] and julga(x, r)[0][0][3]
+    assert "mudou" in julga(saida(acoes="LeaveParty() EscapeArea() X()"), r, [bom])[0][0][3]
+    assert julga(x, {})[0][0][3] == "sem resposta" and julga(saida([]), r)[1] == ["x:1"]
+
+
+def test_conserto_tem_de_achar_a_acao():
+    x = saida()
+    r = {"x:1": dict(resposta="conserto", por="", onde="", marcas=[s.marca(x["acoes"])], conserta=[dict(antes="EscapeArea()")])}
+    assert not julga(x, r)[0][0][3]
+    r["x:1"]["conserta"] = [dict(antes="EscapeAreaDestroy(5)")]
+    assert julga(x, r)[0][0][3]
+    del r["x:1"]["conserta"]
+    assert julga(x, r)[0][0][3]
+
+
+def test_respostas_gravadas():
+    r = json.loads(s.RESPOSTAS.read_text(encoding="utf-8"))
+    assert all(x["por"] and x["marcas"] and x["resposta"] in {**s.RESPOSTAS_CERTAS, **s.FALTA} for x in r.values())
+    assert all("prova" in x for x in r.values() if x["resposta"] == "volta") and all("onde" in x for x in r.values() if x["resposta"] in s.FALTA)

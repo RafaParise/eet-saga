@@ -65,7 +65,7 @@ class Jogo:
 
     def filtro(self, i, p1, fundo=0):
         """a linha da SPLPROT e o numero do estado mudam entre os jogos: vale o que ela pergunta, pelo nome"""
-        if not 0 <= i < len(self.linhas) or fundo > 2:
+        if not 0 <= i < len(self.linhas) or fundo > 8:  # so para laco: com teto baixo sobrava o NUMERO da linha, e a marca mudava com qualquer mod que pusesse linha antes (1250, 26/12)
             return (str(i),)
         q, v, r = (*self.linhas[i][1:4], "*", "*", "*")[:3]
         if q in ("0x103", "0x104"):  # junta duas linhas; as duas ordens valem o mesmo

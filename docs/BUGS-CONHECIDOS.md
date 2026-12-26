@@ -19,6 +19,8 @@ Fonte 2, SÓ COMEÇADA: fóruns (Beamdog, Gibberlings3, SHS, Pocket Plane, Reddi
 - [BP-BGT-Worldmap 20](https://github.com/Spellhold-Studios/BP-BGT-Worldmap/issues/20): o Bosque (AR2700) some do mapa na 14.0.0. No nosso, com a 13.1.1, ele está. **É motivo para NÃO atualizar esse mod agora.**
 - [IWD1_EET 35](https://github.com/The-Gate-Project/IWD1_EET/issues/35), itens 3 e 4 (preso na casa do Malavon; Templo de Tempus que não abre): nenhuma das saídas sumiu dos arquivos, fora a do nº 6. **NÃO está descartado: a trava pode estar no roteiro ou no estado da porta.**
 
+- EE Fixpack, achado aqui em 26/12/2026 (sem relato público conhecido): o `splprot_workaround.tph` cria as linhas de fogo e frio mágicos, corte, impacto, perfuração e projétil com IMUNE e VULNERÁVEL trocados (`0x103` = OU, `0x104` = nenhum dos dois). Medido na candidata: nenhuma magia, item, efeito ou ficha usa essas linhas. **Se um mod novo usar, conferir.**
+
 ## Falta medir ou jogar (travam a história: primeiro)
 - IWD1_EET 35: Purvis não embosca depois da casa do Baldemar; Vaarglan some na luta e a missão se fecha; saída do Malavon; Templo de Tempus no fim.
 - [IWD1_EET 36](https://github.com/The-Gate-Project/IWD1_EET/issues/36): textos trocados nos serviços de templo; besouros que se ferem sozinhos; aranhas que não saltam.
