@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Univo P50: a volta do Icewind Dale destruia tudo o que a equipe trazia
 - Bloco 89: queda fechada, resgate da Dynaheir em 0, remendo da morte do convidado a espera da última prova
 - P276: tiro, armadura por golpe e escolas medidos; bloco 89
 - P276: livro de regras da saga, 115 páginas do indice com decisão; 34 regras por medir em jogo

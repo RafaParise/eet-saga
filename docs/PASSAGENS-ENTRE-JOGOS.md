@@ -9,7 +9,7 @@ Levantado em 23/12/2026 nos roteiros da foto `eet-ANTES-iwdification` e no fonte
 | SoD > BG2, itens (`k#telbgt`, `ar0602`) | TUDO de todos, e a mochila de Imoen, Jaheira e Minsc, vai ao `K#ImportContainer` da AR0602 | ser roubado é história; nunca reaver é PERDA | ver "Conserto do SoD > BG2"; o baú está em (88,76), a 69 células do chão alcançável, e nenhum outro roteiro o lê |
 | SoD > BG2, o que volta | `IMPORT01` a `03` (20 itens) em três pontos da masmorra; 11 itens do SoD (`bdsodimp`) | do jogo original | a lista é por item: o resto se perde |
 | SoD > BG2, ouro | vai a `K#ImportGold` (só `ar0602` cita a variável) | PERDA, provada em jogo | CONSERTADO numa cópia (4451 de 4451) |
-| Ida ao IWD1 e IWD2 (`id0000`, `iw0000`) | `DestroyAllFragileEquipment(0)` | nada | provado: com 0 não destrói nada |
+| Ida ao IWD1 e IWD2 e VOLTA (`id0000`, `iw0000`) | `DestroyAllFragileEquipment(0)` | na ida, nada (a mochila já está no baú); na volta, TUDO o que veio do Icewind Dale | PERDA, provada em jogo em 26/12 (`provar_lista_vazia.py`: 6 itens, sobram 0; o "não destrói nada" daqui estava errado). Conserto `lib/volta_com_itens.tph`, em prova |
 | Ida ao IWD, equipamento de início (`IDP1EQP` a `IDP6EQP`) | cria e veste armadura comum em cada um | RISCO: mochila cheia joga item no chão de uma área de passagem | só lido; testar com a mochila cheia |
 | Volta do IWD, itens (`iwdcrti1` e `2`) | 194 linhas: bolsas (BAGH01 a 03, HOLDING), chaves, livros, a Lâmina de Aihonen, a Cimitarra das Almas | PERDA, e a bolsa deve ir com o conteúdo | CONSERTADO numa cópia, com controle |
 | Volta do IWD, ouro (`idplres3`) | devolve o ouro da saga e só 10% do que se trouxe do IWD | PERDA | consertado; provado só no teste do script |

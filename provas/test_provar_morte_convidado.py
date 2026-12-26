@@ -41,12 +41,19 @@ def test_sem_os_dois_e_sem_prova():
     assert m.comparar(lidas, log(dito))[0].startswith("SEM PROVA")
 
 
-def test_sem_corpo_quem_continua_na_lista_reprova():
+def test_sem_corpo_o_destino_e_o_do_controle():
     lidas, _ = caso()
+    lidas["sumiu"] = lidas["morto8"]
+    fica = {"dois": m.DEVE["dois"]} | dict.fromkeys(("sumiu", "carregou", "viajou"), "MINS=vivo XZAR=morto")
+    assert m.comparar_sem_corpo(lidas, log(fica)) == []
+    for n in ("sumiu", "fim"):
+        lidas[n]["equipe"].pop(m.CONTROLE)
+    assert len(m.comparar_sem_corpo(lidas, log(fica))) == 4
     lidas["fim"]["daqui"].pop("XZAR")
-    dito = dict(m.DEVE_SEM)
-    assert m.comparar(lidas, log(dito), True) == []
-    dito["sumiu"] = "MINS=vivo XZAR=morto"
-    assert len(m.comparar(lidas, log(dito), True)) == 1
-    lidas["fim"]["daqui"]["XZAR"] = {"ea": 128}
-    assert any("pedaços" in x for x in m.comparar(lidas, log(dict(m.DEVE_SEM)), True))
+    assert m.comparar_sem_corpo(lidas, log(fica | dict.fromkeys(("sumiu", "carregou", "viajou"), "MINS=vivo"))) == []
+
+
+def test_cinza_entra_nos_dois_retratos_e_so_neles():
+    menu = "".join(f"""\tbitmap lua "uvConvL[{n}] and uvConvL[{n}].retrato or ''"\n\tscaleToClip\n""" for n in (1, 2)) + '\tbitmap lua "outro"\n'
+    novo = m.cinza(menu)
+    assert novo.count("greyscale lua") == 2 and 'greyscale lua "uvConvL[2] and uvConvL[2].vida <= 0"' in novo and novo.replace("greyscale", "") != menu

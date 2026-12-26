@@ -3,9 +3,10 @@
 
 O Minsc entra de 7o e o Xzar de 8o. (1) o Xzar morre: continua na lista, morto; grava, carrega e segue na lista; ressuscita com a magia e é convidado de novo. (2) o Minsc morre, a equipe
 muda de área com ele morto, grava, carrega e o ressuscita lá. No fim os dois são convidados, vivos, na área da equipe, uma vez só no save; os seis são os mesmos do começo.
-Com --sem-corpo, outra partida: o Xzar morre em pedaços (não há corpo a ressuscitar). Como qualquer um dos seis, sai da equipe de vez, e o save grava e carrega sem ele.
+Com --sem-corpo TIPO (16 = explode, 1024 = desintegra), outra partida: a mesma magia mata o Xzar e, como controle, um dos seis. O destino tem de ser o mesmo: se ele sai da equipe, o
+convidado sai; se fica morto nela, o convidado fica. Depois grava, carrega e viaja.
 No jogo original (CGameSprite::OnDeath) quem é da lista de familiares sai dela ao morrer e vira neutro.
-Uso: python3 provar_morte_convidado.py COPIA DESTINO --base SAVE_DO_EET --equipe SAVE [--so BIBLIOTECA.so] [--sem-corpo] [--so-comparar]     ~3 min
+Uso: python3 provar_morte_convidado.py COPIA DESTINO --base SAVE_DO_EET --equipe SAVE [--so BIBLIOTECA.so] [--sem-corpo TIPO] [--so-comparar]     ~3 min
 --so: a biblioteca dos convidados a provar (sem isto, a da EET).
 Saída 0 = tudo isso; 1 = algo diferente; 2 = sem prova. Fotos: morto8, vivo8, morto7, vivo7.
 """
@@ -41,17 +42,20 @@ DEVE = {"dois": "MINS=vivo XZAR=vivo", "morto8": "MINS=vivo XZAR=morto", "carreg
         "morto7": "MINS=morto XZAR=vivo", "viajou7": "MINS=morto XZAR=vivo", "carregou7": "MINS=morto XZAR=vivo", "vivo7": "MINS=vivo XZAR=vivo"}
 
 
-DEVE_SEM = {"dois": "MINS=vivo XZAR=vivo", "sumiu": "MINS=vivo", "carregou": "MINS=vivo", "viajou": "MINS=vivo"}
+CONTROLE = "UVT4"
 PEDACOS = "UVPEDACO"
+RETRATO = re.compile(r"""^(\s*)bitmap lua "uvConvL\[(\d)\] and uvConvL\[\2\]\.retrato or ''"\n""", re.M)
 
 
-def magia():
-    """a magia de prova do desarme com outro efeito: morte (13) em pedaços (tipo 8), sem resistência"""
-    import struct
+def cinza(menu):
+    """o retrato do convidado morto em cinza, como o dos seis: o atributo greyscale que o próprio jogo usa nos livros de magia"""
+    return RETRATO.sub(lambda m: m[0] + f'{m[1]}greyscale lua "uvConvL[{m[2]}] and uvConvL[{m[2]}].vida <= 0"\n', menu)
 
+
+def magia(tipo):
+    """a magia de prova do desarme com outro efeito: morte (13), do tipo pedido"""
     import provar_desarme as d
-    m = bytearray(d.magia())
-    struct.pack_into("<HBBii", m, 0x9A, 13, 1, 0, 0, 8)
+    m = bytearray(d.magia(13, 0, tipo))
     m[0x9A + 0xC] = 1
     return bytes(m)
 
@@ -80,7 +84,7 @@ def fases(sem_corpo=False):
     salva = (6000, True, p.OLHA + ev("SaveGame(1)"))
     if sem_corpo:
         return [(3000, True, " ".join(cria(q, i) for i, q in enumerate(QUEM))), *entra("MINSC"), *entra("XZAR"), ve("dois"), salva,  # 1 a 7
-                (8000, True, ev(f'ActionOverride("XZAR",ApplySpellRES("{PEDACOS}",Myself))')), ve("sumiu"), salva, carrega(2), ve("carregou"),  # 8 a 12
+                (8000, True, " ".join(ev(f'ActionOverride("{q}",ApplySpellRES("{PEDACOS}",Myself))') for q in ("XZAR", CONTROLE))), ve("sumiu"), salva, carrega(2), ve("carregou"),  # 8 a 12
                 (12000, True, f"game:SelectAll() uvC:MoveToArea('{OUTRA}')"), ve("viajou"), salva, (1000, False, "uvLog('fim')")]  # 13 a 16
     # o primeiro save vem depois de eles entrarem: até lá o convidado está sem nome vivo e o Kill não o acharia
     return [(3000, True, " ".join(cria(q, i) for i, q in enumerate(QUEM))), *entra("MINSC"), *entra("XZAR"), ve("dois"), salva,  # 1 a 7
@@ -102,8 +106,8 @@ def passos(sem_corpo=False):
             + fase(18, "pula") + "foto:viajou7 " + fase(19) + "saves:morto7,3 " + fase(21) + "foto:carregou7 " + fase(23) + "foto:vivo7 " + fase(24) + "saves:fim,4").split()
 
 
-def comparar(lidas, log, sem_corpo=False):
-    ruim, deve_ser = [], DEVE_SEM if sem_corpo else DEVE
+def comparar(lidas, log):
+    ruim = []
 
     def cobra(certo, texto):
         if not certo:
@@ -111,7 +115,7 @@ def comparar(lidas, log, sem_corpo=False):
     dito = {m[0]: m[1].strip() for m in re.findall(r"UVREF (\w+) :(.*)", log)}
     if dito.get("dois") != DEVE["dois"]:
         return [f"SEM PROVA: os dois não entraram: {dito.get('dois')}"]
-    for rotulo, deve in deve_ser.items():
+    for rotulo, deve in DEVE.items():
         cobra(dito.get(rotulo) == deve, f"{rotulo}: devia ser {deve}, é {dito.get(rotulo)}")
     seis, fim = set(lidas["antes"]["equipe"]), lidas["fim"]
     cobra(len(seis) == 6 and all(set(x["equipe"]) == seis for x in lidas.values()), "os seis mudaram")
@@ -119,10 +123,23 @@ def comparar(lidas, log, sem_corpo=False):
     cobra(area == OUTRA, f"a partida devia acabar em {OUTRA}, acabou em {area}")
     for q in QUEM:
         x = fim["daqui"].get(q)
-        if sem_corpo and q == "XZAR":
-            cobra(not x, f"fim: o {q}, em pedaços, continua no save: {x}")
-            continue
         cobra(x and x["ea"] == CONVIDADO, f"fim: {q} devia estar em {area} como convidado: {x and x['ea']}")
+    return ruim + [f"{n}: em dobro no save: {x['dobrados']}" for n, x in lidas.items() if x["dobrados"]] + re.findall(r"UVREF ERRO (.*)", log)
+
+
+def comparar_sem_corpo(lidas, log):
+    dito = {m[0]: m[1].strip() for m in re.findall(r"UVREF (\w+) :(.*)", log)}
+    if dito.get("dois") != DEVE["dois"]:
+        return [f"SEM PROVA: os dois não entraram: {dito.get('dois')}"]
+    ruim = []
+    for nome, rotulo in (("sumiu", "sumiu"), ("sumiu", "carregou"), ("fim", "viajou")):
+        fica = CONTROLE in lidas[nome]["equipe"]
+        deve = "MINS=vivo XZAR=morto" if fica else "MINS=vivo"
+        if dito.get(rotulo) != deve:
+            ruim.append(f"{rotulo}: um dos seis {'fica morto na equipe' if fica else 'sai da equipe'}; devia ser {deve}, é {dito.get(rotulo)}")
+    x = lidas["fim"]["daqui"].get("XZAR")
+    if bool(x and x["ea"] == CONVIDADO) != (CONTROLE in lidas["fim"]["equipe"]):
+        ruim.append(f"fim: o XZAR não teve o destino do {CONTROLE}: {x}")
     return ruim + [f"{n}: em dobro no save: {x['dobrados']}" for n, x in lidas.items() if x["dobrados"]] + re.findall(r"UVREF ERRO (.*)", log)
 
 
@@ -133,7 +150,8 @@ def main(argv=None):
     ap.add_argument("--base", type=Path)
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--so", type=Path)
-    ap.add_argument("--sem-corpo", action="store_true")
+    ap.add_argument("--sem-corpo", type=int, default=0, metavar="TIPO")
+    ap.add_argument("--cinza", action="store_true", help="com o retrato do morto em cinza no menu (só durante a prova)")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.so_comparar:
@@ -142,11 +160,16 @@ def main(argv=None):
             return 2
         os.environ["UVABRIU_SO"] = str(a.so.resolve() if a.so else convidados.compilar())
         spl = a.copia / "override" / f"{PEDACOS}.SPL"
+        menu = a.copia / "override" / "ui.menu"
+        original = menu.read_bytes()
         try:
+            if a.cinza:
+                menu.write_bytes(cinza(original.decode("utf-8")).encode("utf-8"))
             if a.sem_corpo:
-                spl.write_bytes(magia())
+                spl.write_bytes(magia(a.sem_corpo))
             p.jogar(a, lua(a.sem_corpo), passos(a.sem_corpo), 5)
         finally:
+            menu.write_bytes(original)
             if a.sem_corpo:
                 spl.unlink(missing_ok=True)
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
@@ -159,8 +182,10 @@ def main(argv=None):
             return 2
         lidas[nome] = p.ler(x)
         lidas[nome].update(dobrados=s.dobrados(x), daqui=s.daqui(x, lidas[nome]))
-    ruim = comparar(lidas, log, a.sem_corpo)
-    print(*ruim or ["sem corpo, o convidado sai da equipe de vez, e o save segue sem ele"] if a.sem_corpo else ruim or ["o convidado morto continua na equipe, viaja, grava, carrega e ressuscita como os seis"], sep="\n")
+    if a.sem_corpo:
+        print({n: (f"{CONTROLE} na equipe" if CONTROLE in x["equipe"] else f"{CONTROLE} fora", x["daqui"].get("XZAR", {}).get("ea")) for n, x in lidas.items()})
+    ruim = comparar_sem_corpo(lidas, log) if a.sem_corpo else comparar(lidas, log)
+    print(*ruim or ["sem corpo, o convidado tem o destino de um dos seis, no save, na carga e na viagem"] if a.sem_corpo else ruim or ["o convidado morto continua na equipe, viaja, grava, carrega e ressuscita como os seis"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 
 

@@ -3,7 +3,7 @@
 
 A equipe chega a Barba de Ulgoth (BG1001) no capitulo 7 e conversa com o mago pela tela: o feitico acidental, a cena, a chegada a Abrigo-leste (ID1006).
 La a prova dispara a mesma cena com que o fim do Icewind Dale manda a equipe de volta (IDTOEET), e o mago conta das cronicas. Com --segunda, o mesmo
-em Athkatla (AR0406 > IW1000 > AR0406). Confere: cada item da equipe esta com ela ou no bau da partida, ouro, XP, niveis e abates, e o diario.
+em Athkatla (AR0406 > IW1000 > AR0406). Confere: cada item que a equipe levava ou ganhou la esta com ela ou no bau da partida, ouro, XP, niveis e abates, e o diario.
 NAO prova jogar o Icewind Dale inteiro: o chefe final nao e lutado aqui.
 Uso: python3 ferramentas/provar_viagem.py COPIA DESTINO --base SAVE_DO_EET --equipe SAVE [--segunda] [--so-comparar]   (~3 min)
 Saida 0 = tudo certo; 1 = perdeu ou mudou algo; 2 = a partida nao acabou.
@@ -77,7 +77,8 @@ def comparar(lidas, log, rota):
         if y := d["fichas"].get(q):
             ruim += [f"{q}: {t}" for t in c.diferencas(x, y)] + ([f"{q}: feitos {x['feitos']} -> {y['feitos']}"] if x["feitos"] != y["feitos"] else [])
             ruim += [f"{q}: xp {x['xp']} -> {y['xp']}"] if y["xp"] < x["xp"] else []
-    if falta := pas.perdidos(a, d, {rota["de"]}):
+    # o que ela levava ao partir MAIS o que tinha la: ate 26/12 so o primeiro era cobrado, e a volta destruia tudo o que vinha do Icewind Dale com a prova em 0
+    if falta := pas.perdidos({"itens": a["itens"] + lidas["chegada"]["itens"]}, d, {rota["de"]}):
         ruim.append(f"sumiu {dict(falta)}")
     if d["ouro"] < a["ouro"]:
         ruim.append(f"ouro {a['ouro']} -> {d['ouro']}")

@@ -1,0 +1,13 @@
+// volta_com_itens.tph - P50: na volta do Icewind Dale 1 (ID0000) e do 2 (IW0000) o roteiro manda cada um da equipe fazer DestroyAllFragileEquipment(0) (no fonte do mod,
+// DestroyAllDestructableEquipment). No motor da EE isso destroi a mochila e o que se veste, INTEIROS (provar_lista_vazia.py, 26/12): todo o saque do Icewind Dale sumia.
+// O que a equipe deixou ao partir esta no bau do lugar de partida e nao depende disto. O comando sai tambem da ida, onde a mochila ja foi para o bau.
+// Pelo conteudo: pode instalar duas vezes. Confere: ferramentas/provar_viagem.py (e --segunda).
+ACTION_FOR_EACH uv_r IN id0000 iw0000 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_r%.bcs~ BEGIN
+    COPY_EXISTING ~%uv_r%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        REPLACE_TEXTUALLY ~ActionOverride(Player[1-6],DestroyAll\(Fragile\|Destructable\)Equipment([0-9]*))~ ~~
+      END
+      BUT_ONLY
+  END
+END
