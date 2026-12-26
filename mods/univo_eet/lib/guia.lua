@@ -27,6 +27,7 @@ end
 
 function uvGuiaMonta()
 	uvGuiaLinhas = {}
+	for n, d in ipairs(uvGuiaDados) do d.num = n end
 	local aqui = uvGuiaDados[uvGuiaLugar()]
 	local lugares = {}
 	if uvGuiaPag == 1 then
@@ -39,8 +40,11 @@ function uvGuiaMonta()
 			if aqui and d.jogo == aqui.jogo then table.insert(lugares, d) end
 		end
 	end
-	local grupos, vista = {{}, {}, {}}, {}
+	local grupos, vista, fora = {{}, {}, {}}, {}, {}
 	for _, d in ipairs(lugares) do
+		for _, m in ipairs(uvGuiaFora and d.num and uvGuiaFora[d.num] or {}) do -- o jogo nao registra: sem estado
+			table.insert(fora, {missao = m[1], quem = m[2], estado = 3, lugar = d.nome})
+		end
 		for _, m in ipairs(d) do
 			if not vista[m[1]] then
 				vista[m[1]] = true
@@ -50,7 +54,8 @@ function uvGuiaMonta()
 		end
 	end
 	for _, g in ipairs(grupos) do for _, x in ipairs(g) do table.insert(uvGuiaLinhas, x) end end
-	uvGuiaConta = {#grupos[1], #grupos[2], #grupos[3]}
+	for _, x in ipairs(fora) do table.insert(uvGuiaLinhas, x) end
+	uvGuiaConta = {#grupos[1], #grupos[2], #grupos[3], #fora}
 end
 
 function uvGuiaTitulo()
@@ -62,9 +67,9 @@ function uvGuiaTitulo()
 end
 
 function uvGuiaResumo()
-	local c = uvGuiaConta or {0, 0, 0}
-	if c[1] + c[2] + c[3] == 0 then return 'Nenhuma missão começa aqui.' end
-	return c[1] .. ' em curso, ' .. c[2] .. ' por descobrir, ' .. c[3] .. ' feitas'
+	local c = uvGuiaConta or {0, 0, 0, 0}
+	if c[1] + c[2] + c[3] + c[4] == 0 then return 'Nenhuma missão começa aqui.' end
+	return c[1] .. ' em curso, ' .. c[2] .. ' por descobrir, ' .. c[3] .. ' feitas' .. (c[4] > 0 and ', ' .. c[4] .. ' fora do diário' or '')
 end
 
 function uvGuiaLinha(i)
@@ -72,6 +77,11 @@ function uvGuiaLinha(i)
 	if not x then return '' end
 	local lugar = uvGuiaPag == 2 and uvGuiaTexto(x.lugar) or ''
 	if lugar ~= '' then lugar = ' (' .. lugar .. ')' end
+	if x.estado == 3 then -- o jogo nao guarda se foi feita: o guia nao finge que sabe
+		if not uvGuiaAberta[x.missao] then return 'Fora do diário' .. lugar .. '. Clique para ver a pista.' end
+		local quem = uvGuiaTexto(x.quem)
+		return x.missao .. (quem ~= '' and ': procure ' .. quem or ': procure pelo lugar') .. lugar .. ' (o jogo não marca quando é feita)'
+	end
 	if x.estado == 2 then return 'Feita: ' .. uvGuiaTexto(x.missao) .. lugar end
 	if x.estado == 1 then return 'Em curso: ' .. uvGuiaTexto(x.missao) .. lugar end
 	if uvGuiaAberta[x.missao] then
@@ -83,7 +93,7 @@ end
 
 function uvGuiaClique()
 	local x = uvGuiaLinhas[uvGuiaSel]
-	if x and x.estado == 0 then uvGuiaAberta[x.missao] = not uvGuiaAberta[x.missao] end
+	if x and (x.estado == 0 or x.estado == 3) then uvGuiaAberta[x.missao] = not uvGuiaAberta[x.missao] end
 end
 
 function uvGuiaAbre(pagina)

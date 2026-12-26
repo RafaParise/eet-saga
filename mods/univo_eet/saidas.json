@@ -11,7 +11,7 @@
     "pessoa": "Aerie",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1480,1914,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1480,1914,S)"
    }
   ]
  },
@@ -27,7 +27,7 @@
     "pessoa": "Aerie",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1700.1175],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1700.1175],S)"
    }
   ]
  },
@@ -43,7 +43,7 @@
     "pessoa": "Anomen",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1416,1914,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1416,1914,S)"
    }
   ]
  },
@@ -59,7 +59,7 @@
     "pessoa": "Anomen",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1470.1400],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1470.1400],S)"
    }
   ]
  },
@@ -75,7 +75,7 @@
     "pessoa": "Aerie",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1700.1175],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1700.1175],S)"
    }
   ]
  },
@@ -91,7 +91,7 @@
     "pessoa": "Aerie",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1700.1175],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1700.1175],S)"
    }
   ]
  },
@@ -107,7 +107,7 @@
     "pessoa": "Anomen",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1470.1400],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1470.1400],S)"
    }
   ]
  },
@@ -123,7 +123,7 @@
     "pessoa": "Viconia",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2458.1473],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[2458.1473],S)"
    }
   ]
  },
@@ -139,7 +139,7 @@
     "pessoa": "Viconia",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2458.1473],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[2458.1473],S)"
    }
   ]
  },
@@ -155,7 +155,7 @@
     "pessoa": "Viconia",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2458.1473],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[2458.1473],S)"
    }
   ]
  },
@@ -171,7 +171,7 @@
     "pessoa": "Coran",
     "area": "BG2301",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1272,666,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"BG2301\",1272,666,S)"
    }
   ]
  },
@@ -187,7 +187,7 @@
     "pessoa": "Dorn",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1416,1866,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1416,1866,S)"
    }
   ]
  },
@@ -203,7 +203,7 @@
     "pessoa": "Dorn",
     "area": "AR4500",
     "antes": "EscapeAreaDestroy(5)",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2056.1302],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[2056.1302],S)"
    }
   ]
  },
@@ -219,13 +219,13 @@
     "pessoa": "Dynaheir",
     "area": "BG2301",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1080,642,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"BG2301\",1080,642,S)"
    },
    {
     "pessoa": "Minsc (BG1)",
     "area": "BG2301",
     "antes": "ActionOverride(\"Minsc\",EscapeArea())",
-    "depois": "ActionOverride(\"Minsc\",SetGlobal(\"KickedOut\",\"LOCALS\",1)) ActionOverride(\"Minsc\",SetLeavePartyDialogueFile()) ActionOverride(\"Minsc\",ChangeAIScript(\"\",DEFAULT)) ActionOverride(\"Minsc\",EscapeAreaMove(\"BG2301\",1080,522,S))"
+    "depois": "ActionOverride(\"Minsc\",SetGlobal(\"KickedOut\",\"LOCALS\",1))\nActionOverride(\"Minsc\",SetLeavePartyDialogueFile())\nActionOverride(\"Minsc\",ChangeAIScript(\"\",DEFAULT))\nActionOverride(\"Minsc\",EscapeAreaMove(\"BG2301\",1080,522,S))"
    }
   ]
  },
@@ -241,7 +241,7 @@
     "pessoa": "Edwin (BG1)",
     "area": "BG2301",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1288,618,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"BG2301\",1288,618,S)"
    }
   ]
  },
@@ -257,7 +257,7 @@
     "pessoa": "Edwin (BG1)",
     "area": "BG2301",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1288,618,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"BG2301\",1288,618,S)"
    }
   ]
  },
@@ -273,7 +273,7 @@
     "pessoa": "Edwin (BG1)",
     "area": "BG2301",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1288,618,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"BG2301\",1288,618,S)"
    }
   ]
  },
@@ -289,7 +289,7 @@
     "pessoa": "Edwin (BG1)",
     "area": "BG2301",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1288,618,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"BG2301\",1288,618,S)"
    }
   ]
  },
@@ -305,7 +305,7 @@
     "pessoa": "Haer'Dalis",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1480,1866,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1480,1866,S)"
    }
   ]
  },
@@ -321,7 +321,7 @@
     "pessoa": "Haer'Dalis",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1480,1866,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1480,1866,S)"
    }
   ]
  },
@@ -337,7 +337,7 @@
     "pessoa": "Hexxat",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1950,S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1544,1950,S)"
    }
   ]
  },
@@ -353,7 +353,7 @@
     "pessoa": "Hexxat",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1950,S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1544,1950,S)"
    }
   ]
  },
@@ -369,7 +369,7 @@
     "pessoa": "Hexxat",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1788.1148],S)"
    }
   ]
  },
@@ -385,7 +385,7 @@
     "pessoa": "Hexxat",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1788.1148],S)"
    }
   ]
  },
@@ -401,7 +401,7 @@
     "pessoa": "Hexxat",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1788.1148],S)"
    }
   ]
  },
@@ -417,7 +417,7 @@
     "pessoa": "Hexxat",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1788.1148],S)"
    }
   ]
  },
@@ -433,7 +433,7 @@
     "pessoa": "Hexxat",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1788.1148],S)"
    }
   ]
  },
@@ -449,7 +449,7 @@
     "pessoa": "Hexxat",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1788.1148],S)"
    }
   ]
  },
@@ -465,7 +465,7 @@
     "pessoa": "Hexxat",
     "area": "AR4500",
     "antes": "EscapeAreaDestroy(4)",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1788.1148],S)"
    }
   ]
  },
@@ -481,7 +481,7 @@
     "pessoa": "Hexxat",
     "area": "AR4500",
     "antes": "EscapeAreaDestroy(4)",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1788.1148],S)"
    }
   ]
  },
@@ -497,7 +497,7 @@
     "pessoa": "Hexxat",
     "area": "AR4500",
     "antes": "EscapeAreaDestroy(4)",
-    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1788.1148],S)"
+    "depois": "SetGlobal(\"OHH_hexxatjoined\",\"LOCALS\",0)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1788.1148],S)"
    }
   ]
  },
@@ -513,7 +513,7 @@
     "pessoa": "Jaheira",
     "area": "AR0406",
     "antes": "ActionOverride(\"Jaheira\",EscapeArea())",
-    "depois": "ActionOverride(\"Jaheira\",SetGlobal(\"KickedOut\",\"LOCALS\",1)) ActionOverride(\"Jaheira\",SetLeavePartyDialogueFile()) ActionOverride(\"Jaheira\",ChangeAIScript(\"\",DEFAULT)) ActionOverride(\"Jaheira\",EscapeAreaMove(\"AR0406\",1544,1866,S))"
+    "depois": "ActionOverride(\"Jaheira\",SetGlobal(\"KickedOut\",\"LOCALS\",1))\nActionOverride(\"Jaheira\",SetLeavePartyDialogueFile())\nActionOverride(\"Jaheira\",ChangeAIScript(\"\",DEFAULT))\nActionOverride(\"Jaheira\",EscapeAreaMove(\"AR0406\",1544,1866,S))"
    }
   ]
  },
@@ -529,7 +529,7 @@
     "pessoa": "Jaheira",
     "area": "AR0406",
     "antes": "ActionOverride(\"Jaheira\",EscapeArea())",
-    "depois": "ActionOverride(\"Jaheira\",SetGlobal(\"KickedOut\",\"LOCALS\",1)) ActionOverride(\"Jaheira\",SetLeavePartyDialogueFile()) ActionOverride(\"Jaheira\",ChangeAIScript(\"\",DEFAULT)) ActionOverride(\"Jaheira\",EscapeAreaMove(\"AR0406\",1544,1866,S))"
+    "depois": "ActionOverride(\"Jaheira\",SetGlobal(\"KickedOut\",\"LOCALS\",1))\nActionOverride(\"Jaheira\",SetLeavePartyDialogueFile())\nActionOverride(\"Jaheira\",ChangeAIScript(\"\",DEFAULT))\nActionOverride(\"Jaheira\",EscapeAreaMove(\"AR0406\",1544,1866,S))"
    }
   ]
  },
@@ -545,7 +545,7 @@
     "pessoa": "Jaheira",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1866,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1544,1866,S)"
    }
   ]
  },
@@ -561,7 +561,7 @@
     "pessoa": "Jaheira",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1866,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1544,1866,S)"
    }
   ]
  },
@@ -577,7 +577,7 @@
     "pessoa": "Jaheira",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1544,1866,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1544,1866,S)"
    }
   ]
  },
@@ -593,7 +593,7 @@
     "pessoa": "Jaheira",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1844.1211],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1844.1211],S)"
    }
   ]
  },
@@ -609,7 +609,7 @@
     "pessoa": "Jaheira",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1844.1211],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1844.1211],S)"
    }
   ]
  },
@@ -625,7 +625,7 @@
     "pessoa": "Jan",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1336,1830,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1336,1830,S)"
    }
   ]
  },
@@ -641,7 +641,7 @@
     "pessoa": "Jan",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1336,1830,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1336,1830,S)"
    }
   ]
  },
@@ -658,7 +658,7 @@
     "pessoa": "Kagain",
     "area": "BG2301",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1240,582,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"BG2301\",1240,582,S)"
    }
   ]
  },
@@ -674,7 +674,7 @@
     "pessoa": "Keldorn",
     "area": "AR0903",
     "antes": "SetGlobalTimer(\"KeldornGuild\"",
-    "depois": "SetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0) SetGlobalTimer(\"KeldornGuild\""
+    "depois": "SetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0)\nSetGlobalTimer(\"KeldornGuild\""
    }
   ]
  },
@@ -690,7 +690,7 @@
     "pessoa": "Keldorn",
     "area": "AR0903",
     "antes": "SetGlobalTimer(\"KeldornGuildWilliam\",\"GLOBAL\",ONE_DAY)",
-    "depois": "SetGlobal(\"KeldornLeave\",\"GLOBAL\",2) SetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0) SetGlobalTimer(\"KeldornGuild\",\"GLOBAL\",ONE_DAY)"
+    "depois": "SetGlobal(\"KeldornLeave\",\"GLOBAL\",2)\nSetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0)\nSetGlobalTimer(\"KeldornGuild\",\"GLOBAL\",ONE_DAY)"
    }
   ]
  },
@@ -706,7 +706,7 @@
     "pessoa": "Keldorn",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[1561.1475],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[1561.1475],S)"
    }
   ]
  },
@@ -722,7 +722,7 @@
     "pessoa": "Keldorn",
     "area": "AR0903",
     "antes": "SetGlobalTimer(\"KeldornGuild\"",
-    "depois": "SetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0) SetGlobalTimer(\"KeldornGuild\""
+    "depois": "SetGlobal(\"KeldornSpawnGuild\",\"GLOBAL\",0)\nSetGlobalTimer(\"KeldornGuild\""
    }
   ]
  },
@@ -738,7 +738,7 @@
     "pessoa": "Mazzy",
     "area": "AR4500",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) CreateVisualEffectObject(\"SPDIMNDR\",Myself) Wait(2) MoveBetweenAreas(\"AR4500\",[2308.1264],S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nCreateVisualEffectObject(\"SPDIMNDR\",Myself)\nWait(2)\nMoveBetweenAreas(\"AR4500\",[2308.1264],S)"
    }
   ]
  },
@@ -754,13 +754,13 @@
     "pessoa": "Minsc (BG1)",
     "area": "BG2301",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"BG2301\",1080,522,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"BG2301\",1080,522,S)"
    },
    {
     "pessoa": "Dynaheir",
     "area": "BG2301",
     "antes": "ActionOverride(\"Dynaheir\",EscapeArea())",
-    "depois": "ActionOverride(\"Dynaheir\",SetGlobal(\"KickedOut\",\"LOCALS\",1)) ActionOverride(\"Dynaheir\",SetLeavePartyDialogueFile()) ActionOverride(\"Dynaheir\",ChangeAIScript(\"\",DEFAULT)) ActionOverride(\"Dynaheir\",EscapeAreaMove(\"BG2301\",1080,642,S))"
+    "depois": "ActionOverride(\"Dynaheir\",SetGlobal(\"KickedOut\",\"LOCALS\",1))\nActionOverride(\"Dynaheir\",SetLeavePartyDialogueFile())\nActionOverride(\"Dynaheir\",ChangeAIScript(\"\",DEFAULT))\nActionOverride(\"Dynaheir\",EscapeAreaMove(\"BG2301\",1080,642,S))"
    }
   ]
  },
@@ -776,7 +776,7 @@
     "pessoa": "Nalia",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0) SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1528,1818,S)"
+    "depois": "SetGlobal(\"SPRITE_IS_DEADNalia\",\"GLOBAL\",0)\nSetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1528,1818,S)"
    }
   ]
  },
@@ -792,7 +792,7 @@
     "pessoa": "Viconia",
     "area": "AR0406",
     "antes": "EscapeArea()",
-    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1) SetLeavePartyDialogueFile() ChangeAIScript(\"\",DEFAULT) EscapeAreaMove(\"AR0406\",1480,1962,S)"
+    "depois": "SetGlobal(\"KickedOut\",\"LOCALS\",1)\nSetLeavePartyDialogueFile()\nChangeAIScript(\"\",DEFAULT)\nEscapeAreaMove(\"AR0406\",1480,1962,S)"
    }
   ]
  }

@@ -4,7 +4,7 @@
 Entram os gatilhos que `gatilhos_chefes.py` acha em roteiro de area e que so dependem de variavel e de morte (a morte entra pela variavel que o motor liga quando alguem morre, SPRITE_IS_DEAD).
 Na copia, cada um desses blocos ganha UMA acao a mais no comeco da resposta: ligar a variavel UVG<numero>, so dele. Condicao, ordem dos blocos e o resto da resposta ficam como no jogo.
 Disparou = a variavel dele ligou (lida em jogo e no save do fim). Os roteiros voltam ao que eram no fim, mesmo com erro.
-Quem nao dispara na partida de varios e repetido SOZINHO: outro gatilho da mesma area pode ter levado a equipe embora.
+Quem nao dispara na partida de varios e repetido SOZINHO: outro gatilho da mesma area pode ter levado a equipe embora. Quem nem foi lido (a cena de outro parou a prova) volta em lote.
 Uso: python3 provar_gatilhos_area.py COPIA DESTINO [--so AR2300,ID1100] [--por-partida 9]    (~4 min por partida; quem ja tem resultado em DESTINO/resultado.json nao repete)
      python3 provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS.md    so escreve o documento, com o resultado que ja ha em DESTINO
      python3 provar_gatilhos_area.py COPIA --plano    so le: diz o que da para disparar e o que nao da, com o motivo
@@ -157,6 +157,25 @@ def dividir(da, quantos):
     return lotes + [[x] for x in solto]
 
 
+def rodadas(falta, quantos, joga):
+    """joga(lote, nome) -> {n: disparou}. Quem nao foi lido (a cena de outro parou o relogio da prova) volta em lote;
+    sozinho joga so quem foi lido e nao disparou, ou quem abre um lote em que ninguem foi lido"""
+    so, k = [], 0
+    while falta:
+        volta = []
+        for lote in dividir(falta, quantos):
+            m = joga(lote, f"lote{k}")
+            k += 1
+            so += [x for x in lote if m.get(x["n"]) is False]
+            resto = [x for x in lote if x["n"] not in m]
+            if resto and not m:
+                so.append(resto.pop(0))
+            volta += resto
+        falta = volta
+    for x in so:
+        joga([x], f"so-{x['id'].replace('#', '-')}")
+
+
 def disparar(l, copia, destino, da, base, por_partida):
     """{id: "disparou" | "nao disparou" | "sem prova"}; grava a cada partida em destino/resultado.json, para a rodada interrompida continuar"""
     guarda = destino / "resultado.json"
@@ -194,15 +213,16 @@ def disparar(l, copia, destino, da, base, por_partida):
         return m
 
     falta = [x for x in da if feito.get(x["id"]) not in ("disparou", "nao disparou")]
-    lotes = dividir(falta, por_partida)
-    for i, lote in enumerate(lotes):
-        m = joga(lote, f"lote{i}")
-        feito |= {x["id"]: "disparou" for x in lote if m.get(x["n"])}
+
+    def anota(lote, nome):
+        m = joga(lote, nome)
+        if nome.startswith("so-"):
+            x = lote[0]
+            feito[x["id"]] = "sem prova" if x["n"] not in m else "disparou" if m[x["n"]] else "nao disparou"
+        feito.update({x["id"]: "disparou" for x in lote if m.get(x["n"])})
         guarda.write_text(json.dumps(feito, indent=1), encoding="utf-8")
-    for x in [x for x in falta if feito.get(x["id"]) != "disparou"]:
-        m = joga([x], f"so-{x['id'].replace('#', '-')}")
-        feito[x["id"]] = "sem prova" if x["n"] not in m else "disparou" if m[x["n"]] else "nao disparou"
-        guarda.write_text(json.dumps(feito, indent=1), encoding="utf-8")
+        return m
+    rodadas(falta, por_partida, anota)
     return feito
 
 

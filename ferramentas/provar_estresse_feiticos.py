@@ -36,6 +36,8 @@ QUADRO = 15             # quadros por segundo do relogio do jogo
 IMUNE = (13, 55, 134, 209, 211, 213, 238)
 FORA = {"SPCL342": "familiar: provar_familiar.py", "SPWI123": "familiar: provar_familiar.py", "SPWI722": "abre conversa com quem lanca: so a equipe", "IDWI517": "abre conversa com quem lanca: so a equipe",
         "SPWI424": "abre o mapa (efeito 239) e para o mundo", "SPPR415": "abre o mapa (efeito 239) e para o mundo"}  # as duas ultimas: aviso do nucleo, censo do P179
+# sequenciador (257) e contingencia (234) abrem a tela de magias de quem lanca; quem nao e da equipe nao tem ficha nela, e em 26/12 (03h23) o menu derrubou o jogo
+FORA |= dict.fromkeys(("OHPMYS6", "SPWI420", "SPWI710", "SPWI809", "SPWI617", "SPWI908"), "abre a tela de magias de quem lanca: so a equipe")
 SNAPS = ("comeco", "lutou", "venceu", "recarregou")
 ESTADO = 0x20           # estados gravados na ficha (morto, pedra, congelado...)
 

@@ -57,3 +57,27 @@ def test_respostas_gravadas():
     r = json.loads(s.RESPOSTAS.read_text(encoding="utf-8"))
     assert all(x["por"] and x["marcas"] and x["resposta"] in {**s.RESPOSTAS_CERTAS, **s.FALTA} for x in r.values())
     assert all("prova" in x for x in r.values() if x["resposta"] == "volta") and all("onde" in x for x in r.values() if x["resposta"] in s.FALTA)
+
+
+def test_saida_consertada_conta_como_certa():
+    x = saida()
+    c = dict(antes="EscapeArea()", depois='SetGlobal("KickedOut","LOCALS",1)\nEscapeAreaMove("AR1",1,2,S)')
+    r = {"x:1": dict(resposta="conserto", por="", onde="", marcas=[s.marca(x["acoes"])], conserta=[c])}
+
+    def julga_com(acoes, xs=()):
+        d = {"x": [("", [], 0), ("", [("", acoes, "", 0)], 0)]}
+        return s.julgar(list(xs), r, -160, LIM, lambda n: [], d)
+    js, sobra = julga_com("LeaveParty()\r\n" + c["depois"])
+    assert [(j[1], j[3]) for j in js] == [("consertada", "")] and not sobra
+    assert julga_com("LeaveParty()\r\n" + c["depois"].replace("\n", " "))[0][0][3] == s.LINHA_DUPLA
+    assert julga_com(x["acoes"], [x])[0][0][1] == "conserto"  # pendente continua pendente
+    d = {"x": [("", [("", "LeaveParty()\r\n" + c["depois"], "", 0)], 0), ("", [("", x["acoes"], "", 0)], 0)]}  # outra fala ja leva ao lugar; esta nao
+    assert s.julgar([x], r, -160, LIM, lambda n: [], d)[0][0][1] == "conserto"
+    assert julga_com("LeaveParty()")[1] == ["x:1"]  # sumiu a acao toda: nao e conserto
+
+
+def test_com_a_eet_so_vale_se_leva_a_um_lugar():
+    r = {"x:0": dict(resposta="eet", por="", marcas=["0"])}
+    def f(a):
+        return s.consertada("x:0", r["x:0"], {"x": [("", [("", a, "", 0)], 0)]})
+    assert f('LeaveParty()\nEscapeAreaMove("AR1",1,2,S)') == "" and f("LeaveParty()\nEscapeArea()") is None and f("X()") is None

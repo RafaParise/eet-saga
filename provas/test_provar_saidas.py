@@ -1,0 +1,52 @@
+"""provar_saidas.py sem jogo: cada regra com um caso que passa e um que tem de reprovar"""
+import pytest
+
+import provar_saidas as q
+import saidas_p35 as s
+
+FORA = 'LeaveParty() EscapeArea() ActionOverride("Minsc",EscapeArea())'
+
+
+def test_conserto_troca_so_a_saida_de_quem_fala():
+    assert q.consertar(FORA, [dict(antes="EscapeArea()", depois="FICA()")]) == 'LeaveParty() FICA() ActionOverride("Minsc",EscapeArea())'
+    assert q.consertar(FORA, [dict(antes='ActionOverride("Minsc",EscapeArea())', depois="X()")]) == "LeaveParty() EscapeArea() X()"
+    with pytest.raises(ValueError):
+        q.consertar(FORA, [dict(antes="EscapeAreaDestroy(5)", depois="")])
+
+
+def test_conversa_de_prova_guarda_texto_e_acoes():
+    linhas = FORA.replace(") ", ")\r\n")
+    (gat, ts, texto), = s.ler_dlg(q.conversa(77, linhas))
+    assert (gat, texto, ts[0][1]) == ("True()", 77, linhas)
+    with pytest.raises(ValueError):
+        q.conversa(77, FORA)
+
+
+def test_conserto_gravado_tem_uma_acao_por_linha():
+    import json
+    import re
+    r = json.loads(s.RESPOSTAS.read_text(encoding="utf-8"))
+    assert not [k for k, v in r.items() for c in v.get("conserta", []) if re.search(r"\)[ \t]+\w+\(", c["depois"])]
+
+
+def julga(caso, dentro=(True, "AR0500"), la0=(), volta0=(), la1=None, volta1=None):
+    e = dict(dentro=dentro, la0=la0, volta0=volta0, la1=la1, volta1=volta1)
+    return q.julgar([caso], lambda _c, parada: e[parada])[0][0]
+
+
+def test_antes_tem_de_sumir_e_depois_tem_de_voltar():
+    la, volta = (False, "AR0406"), (True, "AR0406")
+    assert julga("jaheira-antes") and not julga("jaheira-antes", la0=la, volta0=volta)
+    assert julga("jaheira-depois", la0=la, volta0=volta) and not julga("jaheira-depois") and not julga("jaheira-depois", la0=la, volta0=la)
+    assert julga("enterro-antes", la0=la, volta0=volta) and not julga("enterro-antes")  # o controle volta sem conserto
+
+
+def test_sem_prova():
+    assert julga("jaheira-antes", la0=None) is None and julga("jaheira-antes", dentro=(False, "AR0500")) is None and julga("jaheira-antes", dentro=()) is None
+    ja = (False, "AR0903")
+    assert julga("keldorn-antes", la0=(), la1=(), volta1=()) is None and julga("keldorn-antes", la0=ja, volta0=(True, "AR0903"), la1=(), volta1=()) is True
+
+
+def test_rumo_segue_ate_a_volta():
+    d = {"a": [("", [("", "", "a", 1), ("", "", "a", 2)], 0), ("", [("", "JoinParty()", "", 0)], 0), ("", [("", "", "", 0)], 0)]}
+    assert q.rumo(d) == {("a", 0), ("a", 1)}

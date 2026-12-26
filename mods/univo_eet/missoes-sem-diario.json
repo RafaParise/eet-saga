@@ -1,0 +1,938 @@
+[
+ {
+  "nome": "Noober",
+  "area": "bg4800",
+  "criatura": "noober",
+  "guia": "Noober"
+ },
+ {
+  "nome": "Hafiz",
+  "area": "bg5500",
+  "criatura": "hafiz",
+  "guia": "Hafiz"
+ },
+ {
+  "nome": "O conto de Poe",
+  "area": "bg4500",
+  "criatura": "poe",
+  "guia": "Poe's Tale"
+ },
+ {
+  "nome": "Ídolo e armadura para Ulcaster",
+  "area": "bg3900",
+  "criatura": "ulcast",
+  "guia": "Ídolo e armadura para Ulcaster"
+ },
+ {
+  "nome": "Larry, Darryl e Darryl",
+  "area": "bg5300",
+  "criatura": "darryl",
+  "guia": "Larry, Darryl e Darryl"
+ },
+ {
+  "nome": "Peter do Norte",
+  "area": "bg1600",
+  "criatura": "izefia",
+  "guia": "Peter of the North"
+ },
+ {
+  "nome": "A aposta de Lusselyn",
+  "area": "bg0103",
+  "criatura": "lussel",
+  "guia": "Aposta de Lusselyn"
+ },
+ {
+  "nome": "Forthel August",
+  "area": "bg0131",
+  "criatura": "forthe",
+  "guia": "Forthel August"
+ },
+ {
+  "nome": "Entillis Fulsom",
+  "area": "bg1200",
+  "criatura": "entill",
+  "guia": "Entillis Fulsom"
+ },
+ {
+  "nome": "Os assassinos de Candlekeep",
+  "area": "bg1307",
+  "criatura": "sanadal",
+  "guia": "Sanadal Gwist"
+ },
+ {
+  "nome": "Delthyr e Rashad",
+  "area": "bg0119",
+  "criatura": "delthy",
+  "guia": "Delthyr e Rashad"
+ },
+ {
+  "nome": "O enigma de Neb",
+  "area": "bg0607",
+  "criatura": "neb_",
+  "guia": "Enigma de Neb"
+ },
+ {
+  "nome": "A pedra de proteção de Galkin",
+  "area": "bg1001",
+  "criatura": "galken",
+  "guia": "Wardstone de Galkin"
+ },
+ {
+  "nome": "História de Dushai",
+  "area": "bg1000",
+  "criatura": "dushai",
+  "guia": "História de Dushai"
+ },
+ {
+  "nome": "Clair De'lain",
+  "area": "bg0514",
+  "criatura": "claird",
+  "guia": "Clair De'lain"
+ },
+ {
+  "nome": "Bayard",
+  "area": "bg0501",
+  "criatura": "bayard",
+  "guia": "Bayard"
+ },
+ {
+  "nome": "Jorin",
+  "area": "bg2000",
+  "criatura": "jorin",
+  "guia": "Jorin"
+ },
+ {
+  "nome": "A esposa de Magreb",
+  "area": "oh2000",
+  "criatura": "nemagreb",
+  "guia": "Magreb e Rilsa"
+ },
+ {
+  "nome": "Porios e seus mercenários",
+  "area": "bd0120",
+  "criatura": "bdporios",
+  "guia": "Porios e seus mercenários"
+ },
+ {
+  "nome": "Zelma, a ladra do caminho",
+  "area": "bd0020",
+  "criatura": "bdzelma",
+  "guia": "Zelma (ladra no caminho)"
+ },
+ {
+  "nome": "Delenda e o guarda-costas Bartleby",
+  "area": "bd0108",
+  "criatura": "bddelend",
+  "guia": "What? Get Out! (Delenda e Bartleby)"
+ },
+ {
+  "nome": "Garrick e Lady Alyth",
+  "area": "bd0109",
+  "criatura": "bdgarric",
+  "guia": "Garrick e Lady Alyth"
+ },
+ {
+  "nome": "Conversa com Rasaad",
+  "area": "bd0111",
+  "criatura": "rasaad",
+  "guia": "Rasaad (conversa)"
+ },
+ {
+  "nome": "Tiax na cela",
+  "area": "bd0104",
+  "criatura": "bdtiax",
+  "guia": "Tiax (cela)"
+ },
+ {
+  "nome": "Semahl, o gigante",
+  "area": "bd1100",
+  "criatura": "bdsemahl",
+  "guia": "Semahl, o gigante"
+ },
+ {
+  "nome": "O mensageiro de Tsolak",
+  "area": "bd7000",
+  "criatura": "",
+  "guia": "Mensageiro de Tsolak (Trollblood Ioun Stone)"
+ },
+ {
+  "nome": "O caixão de Tsolak",
+  "area": "bd7000",
+  "criatura": "",
+  "guia": "Caixão de Tsolak (Boot and a Half of Speed)"
+ },
+ {
+  "nome": "As botas de Hoach Randymonk",
+  "area": "bd2100",
+  "criatura": "bdhoach",
+  "guia": "Botas de Hoach Randymonk"
+ },
+ {
+  "nome": "Armas e armaduras sob encomenda de Jegg",
+  "area": "bd2100",
+  "criatura": "bdjegg",
+  "guia": "Jegg: armas e armaduras sob encomenda"
+ },
+ {
+  "nome": "Delgar Munsch e a galinha empoeirada",
+  "area": "bd2000",
+  "criatura": "",
+  "guia": "Delgar Munsch e a galinha empoeirada"
+ },
+ {
+  "nome": "O poço velho",
+  "area": "bd2000",
+  "criatura": "",
+  "guia": "Poço velho (doações e espírito)"
+ },
+ {
+  "nome": "O suco milagroso de nabo de Wilhelmina",
+  "area": "bd3000",
+  "criatura": "bdcoa03d",
+  "guia": "Wilhelmina's Miracle Turnip Juice"
+ },
+ {
+  "nome": "O selo de Caelar no bolso de Malden Col",
+  "area": "bd3000",
+  "criatura": "",
+  "guia": "Malden Col: Seal of Caelar por furto"
+ },
+ {
+  "nome": "Lord Dushwick e Chalmers",
+  "area": "bd7400",
+  "criatura": "bdlorddu",
+  "guia": "Lord Dushwick e Chalmers"
+ },
+ {
+  "nome": "Ephrik, mercenário",
+  "area": "bd7300",
+  "criatura": "bdephrik",
+  "guia": "Ephrik, mercenário"
+ },
+ {
+  "nome": "Bjarn, o troll",
+  "area": "bd4300",
+  "criatura": "bdbjarn",
+  "guia": "Bjarn Littleclub (troll)"
+ },
+ {
+  "nome": "As curas de Dosia",
+  "area": "bd3000",
+  "criatura": "bddosia",
+  "guia": "Cura de Dosia entre ondas"
+ },
+ {
+  "nome": "A espada de Ophyllis",
+  "area": "bd0116",
+  "criatura": "bdophyll",
+  "guia": "Ophyllis: Short Sword +2"
+ },
+ {
+  "nome": "A pedra com fechadura do esgoto",
+  "area": "bd1000",
+  "criatura": "",
+  "guia": "Pedra com fechadura (Rusty Key) no esgoto"
+ },
+ {
+  "nome": "Soltar Jaheira e Minsc",
+  "area": "ar0602",
+  "criatura": "jaheir7",
+  "guia": "Free Jaheira and Minsc (soltar Jaheira e Minsc)"
+ },
+ {
+  "nome": "A libertação de Rielev",
+  "area": "ar0602",
+  "criatura": "rielev",
+  "guia": "Release Rielev (libertar Rielev)"
+ },
+ {
+  "nome": "A pergunta de Aataqah",
+  "area": "ar0602",
+  "criatura": "aataqah",
+  "guia": "Aataqah's question / tank creatures (pergunta de Aataqah e criaturas dos tanques)"
+ },
+ {
+  "nome": "O golem de esgoto",
+  "area": "ar0602",
+  "criatura": "igolem01",
+  "guia": "Activate the Sewage Golem (ativar o golem de esgoto)"
+ },
+ {
+  "nome": "Frennedan na cela",
+  "area": "ar0603",
+  "criatura": "shape",
+  "guia": "Free or fight Frennedan (Frennedan)"
+ },
+ {
+  "nome": "Hannah e o filho Giran",
+  "area": "ar0700",
+  "criatura": "boy1",
+  "guia": "Hannah and Giran (mãe de Giran)"
+ },
+ {
+  "nome": "O desafio de Mencar",
+  "area": "ar0712",
+  "criatura": "sevpat01",
+  "guia": "Mencar Pebblecrusher's challenge (desafio de Mencar)"
+ },
+ {
+  "nome": "As poções de Lorde Ophal",
+  "area": "ar0700",
+  "criatura": "noblem3",
+  "guia": "Lord Ophal's potions (poções de Lord Ophal)"
+ },
+ {
+  "nome": "O estoque secreto de Ribald",
+  "area": "ar0702",
+  "criatura": "ribald",
+  "guia": "Ribald's secret stash (estoque secreto de Ribald)"
+ },
+ {
+  "nome": "Radeel e Minsc",
+  "area": "ar0700",
+  "criatura": "radeel",
+  "guia": "Radeel and Minsc (Radeel)"
+ },
+ {
+  "nome": "A hostilidade de Belmin Gergas",
+  "area": "ar0700",
+  "criatura": "belmin",
+  "guia": "Belmin Gergas (Belmin)"
+ },
+ {
+  "nome": "A oferta de trabalho de Brus",
+  "area": "ar0400",
+  "criatura": "brus2",
+  "guia": "Brus and the stronghold work (Brus)"
+ },
+ {
+  "nome": "Cohrvale e Bregg",
+  "area": "ar0400",
+  "criatura": "bregg",
+  "guia": "Cohrvale and Bregg (Cohrvale e Bregg)"
+ },
+ {
+  "nome": "O desafio de Amalas",
+  "area": "ar0406",
+  "criatura": "ruffian",
+  "guia": "Amalas' challenge (desafio de Amalas)"
+ },
+ {
+  "nome": "Tiana e Rumar",
+  "area": "ar0406",
+  "criatura": "tiana",
+  "guia": "Tiana and Rumar (Tiana e Rumar)"
+ },
+ {
+  "nome": "O último pedido de Lavok",
+  "area": "ar0400",
+  "criatura": "lavok02",
+  "guia": "Lavok's request (levar Lavok para fora)"
+ },
+ {
+  "nome": "A bruxa do Distrito da Ponte",
+  "area": "ar0500",
+  "criatura": "cragmoon",
+  "guia": "Mrs. Cragmoon (a bruxa)"
+ },
+ {
+  "nome": "O refúgio de Shangalar",
+  "area": "ar1008",
+  "criatura": "hlshang",
+  "guia": "Shangalar's safe house (Shangalar)"
+ },
+ {
+  "nome": "Qadeel e os ogros",
+  "area": "ar0500",
+  "criatura": "bmerch1",
+  "guia": "Qadeel and the ogres (Qadeel)"
+ },
+ {
+  "nome": "A forja de Cromwell",
+  "area": "ar0334",
+  "criatura": "wsmith01",
+  "guia": "Cromwell's forge (forja de Cromwell)"
+ },
+ {
+  "nome": "Celvan, o louco",
+  "area": "ar0300",
+  "criatura": "celvan",
+  "guia": "Crazy Celvan (Celvan)"
+ },
+ {
+  "nome": "O medalhão de Jaheira",
+  "area": "ar0300",
+  "criatura": "dshop02",
+  "guia": "Keepsake Locket (medalhão de Jaheira)"
+ },
+ {
+  "nome": "O clérigo louco de Cyric",
+  "area": "ar0300",
+  "criatura": "dcleric",
+  "guia": "Mad Cleric of Cyric (clérigo louco)"
+ },
+ {
+  "nome": "A licença de magia",
+  "area": "ar1002",
+  "criatura": "corneil",
+  "guia": "Arcane spell license (licença de magia)"
+ },
+ {
+  "nome": "A cabeça de Neb",
+  "area": "ar1002",
+  "criatura": "habrega",
+  "guia": "Neb's Head bounty (cabeça de Neb)"
+ },
+ {
+  "nome": "O chamado de Delon",
+  "area": "ar1000",
+  "criatura": "delon",
+  "guia": "Delon and Imnesvale (Delon)"
+ },
+ {
+  "nome": "Oriana, Valygar e Viconia",
+  "area": "ar1000",
+  "criatura": "oriana",
+  "guia": "Valygar vs Viconia rivalry (Oriana)"
+ },
+ {
+  "nome": "Nevin e o tio Lester",
+  "area": "ar0800",
+  "criatura": "mourner1",
+  "guia": "Protect Nevin (Nevin e tio Lester)"
+ },
+ {
+  "nome": "O pedido de Keno",
+  "area": "oh7100",
+  "criatura": "ohhkeno",
+  "guia": "Hexxat: Keno's request (pedido de Keno)"
+ },
+ {
+  "nome": "O Avatar e o dispositivo da fenda",
+  "area": "ar0203",
+  "criatura": "riftg03",
+  "guia": "Avatar's quest (Avatar e o Rift Device)"
+ },
+ {
+  "nome": "A cena de Garrick",
+  "area": "ar0900",
+  "criatura": "",
+  "guia": "Garrick and Lady Irlana (cena de Garrick)"
+ },
+ {
+  "nome": "O troll do mar",
+  "area": "ar0701",
+  "criatura": "roger",
+  "guia": "Roger the Fence's sea troll (troll do mar)"
+ },
+ {
+  "nome": "O espelho de Mekrath",
+  "area": "ar0705",
+  "criatura": "mekrat",
+  "guia": "Mekrath's Mirror (espelho de Mekrath)"
+ },
+ {
+  "nome": "Aulava e Tiiro",
+  "area": "ar0021",
+  "criatura": "crthf03",
+  "guia": "Aulava and Tiiro (Aulava e Tiiro)"
+ },
+ {
+  "nome": "Glaicus enfeitiçado",
+  "area": "ar1303",
+  "criatura": "kpglai01",
+  "guia": "Free Glaicus (Glaicus)"
+ },
+ {
+  "nome": "As perguntas de Neeber",
+  "area": "ar2000",
+  "criatura": "neeber",
+  "guia": "Neeber's questions (perguntas de Neeber)"
+ },
+ {
+  "nome": "As mentiras de Wilfred",
+  "area": "ar2017",
+  "criatura": "trple01",
+  "guia": "Wilfred the Red (Wilfred)"
+ },
+ {
+  "nome": "Hayes, o traidor",
+  "area": "oh6100",
+  "criatura": "",
+  "guia": "Hayes (traidor Hayes)"
+ },
+ {
+  "nome": "O beljuril de Erlin",
+  "area": "ar1100",
+  "criatura": "gemfar01",
+  "guia": "Erlin's Beljuril (Beljurílio de Erlin)"
+ },
+ {
+  "nome": "O patrulheiro Derrick",
+  "area": "ar1100",
+  "criatura": "valran01",
+  "guia": "Derrick's ranger check (patrulheiro Derrick)"
+ },
+ {
+  "nome": "Os ossos de Amuana",
+  "area": "ar1401",
+  "criatura": "shagho01",
+  "guia": "Return Amuana's Bones (ossos de Amuana)"
+ },
+ {
+  "nome": "A estátua de Amaunator",
+  "area": "ar1401",
+  "criatura": "shaava01",
+  "guia": "Statue of Amaunator quiz (estátua de Amaunator)"
+ },
+ {
+  "nome": "Garren e a Ordem",
+  "area": "ar1204",
+  "criatura": "garren",
+  "guia": "Garren and the Radiant Heart (disputa com a Ordem)"
+ },
+ {
+  "nome": "Os monges amarrados",
+  "area": "oh4100",
+  "criatura": "",
+  "guia": "Lemzenn and the bound monks (monges amarrados)"
+ },
+ {
+  "nome": "Dace, o vampiro",
+  "area": "ar1513",
+  "criatura": "ppjoye",
+  "guia": "Dace Sontan (vampiro Dace)"
+ },
+ {
+  "nome": "A arena do ettin",
+  "area": "ar2300",
+  "criatura": "sahkng01",
+  "guia": "Ettin arena (arena do ettin)"
+ },
+ {
+  "nome": "Simyaz e a lâmina de prata",
+  "area": "ar2400",
+  "criatura": "udsimyaz",
+  "guia": "Simyaz and the Silver Blade (githyanki)"
+ },
+ {
+  "nome": "A arena de duelos",
+  "area": "ar2202",
+  "criatura": "uddrow16",
+  "guia": "Dueling arena (arena de duelos)"
+ },
+ {
+  "nome": "O fosso de Szordrin",
+  "area": "ar2202",
+  "criatura": "uddrow04",
+  "guia": "Fighting pit (fosso de Szordrin)"
+ },
+ {
+  "nome": "A forja de Cespenar",
+  "area": "ar4500",
+  "criatura": "botsmith",
+  "guia": "Cespenar's Forge (forja do Cespenar)"
+ },
+ {
+  "nome": "Os soldados e a garçonete",
+  "area": "ar5003",
+  "criatura": "sarbul06",
+  "guia": "Il-Khan soldiers and the waitress"
+ },
+ {
+  "nome": "Viekang",
+  "area": "ar5003",
+  "criatura": "sarvie01",
+  "guia": "Viekang"
+ },
+ {
+  "nome": "Peltje e as cortesãs",
+  "area": "ar5003",
+  "criatura": "sarpel01",
+  "guia": "Peltje and the courtesans (vampiras)"
+ },
+ {
+  "nome": "O segredo de Pyrgam Aleson",
+  "area": "ar5003",
+  "criatura": "sarbar01",
+  "guia": "Pyrgam Aleson (informação da prisão)"
+ },
+ {
+  "nome": "A chave da prisão velha",
+  "area": "ar5004",
+  "criatura": "sartem01",
+  "guia": "Sister Farielle's prison key"
+ },
+ {
+  "nome": "A caravana atacada",
+  "area": "ar6400",
+  "criatura": "hgkar01",
+  "guia": "Attacked caravan: Karthis al-Hezzar"
+ },
+ {
+  "nome": "O sacerdote e o monge",
+  "area": "ar5500",
+  "criatura": "amcler01",
+  "guia": "Priest vs. monk (Oaken Ring)"
+ },
+ {
+  "nome": "A execução de Asana",
+  "area": "ar5500",
+  "criatura": "amasana",
+  "guia": "Asana's execution"
+ },
+ {
+  "nome": "A batida na caverna dos contrabandistas",
+  "area": "ar5504",
+  "criatura": "amcarras",
+  "guia": "Smugglers' Cave raid"
+ },
+ {
+  "nome": "As calças de Kerrick",
+  "area": "ar5502",
+  "criatura": "amsmith",
+  "guia": "Power Pantaloons (Kerrick)"
+ },
+ {
+  "nome": "O pássaro mecânico e o colecionador",
+  "area": "ar5501",
+  "criatura": "ohnscoll",
+  "guia": "Strange Collector (Mechanical Bird)"
+ },
+ {
+  "nome": "O olho para Iycanth",
+  "area": "ar6003",
+  "criatura": "bazeye01",
+  "guia": "Iycanth the Mad's eyestalk"
+ },
+ {
+  "nome": "A dragoa presa pelo encanto",
+  "area": "ar6004",
+  "criatura": "bazdra03",
+  "guia": "Fll'Yissetat under geas"
+ },
+ {
+  "nome": "O duelo do capitão Egeissag",
+  "area": "ar6106",
+  "criatura": "senbeh01",
+  "guia": "Captain Egeissag's duel"
+ },
+ {
+  "nome": "A redenção de Sarevok",
+  "area": "ar4500",
+  "criatura": "chevil10",
+  "guia": "Sarevok's redemption (mudança de alinhamento)"
+ },
+ {
+  "nome": "A mudança de Viconia",
+  "area": "ar4500",
+  "criatura": "viconi16",
+  "guia": "Viconia's alignment (romance)"
+ },
+ {
+  "nome": "O resgate do acampamento de lenhadores",
+  "area": "oh4200",
+  "criatura": "ohrcuddy",
+  "guia": "Lumber camp rescue"
+ },
+ {
+  "nome": "Os dois anões explorados",
+  "area": "oh4220",
+  "criatura": "ohrdws01",
+  "guia": "Bentaxe Foekiller and Halnur Farcutter"
+ },
+ {
+  "nome": "As maçãs de prata",
+  "area": "oh5500",
+  "criatura": "ohdrikko",
+  "guia": "Silver Apples (macieira)"
+ },
+ {
+  "nome": "A prova de Elisia",
+  "area": "id1000",
+  "criatura": "elisia",
+  "guia": "Elisia's proof (prova de intenções)"
+ },
+ {
+  "nome": "Jermsy no moinho",
+  "area": "id2005",
+  "criatura": "jermsy",
+  "guia": "Jermsy in the mill (Jermsy no moinho)"
+ },
+ {
+  "nome": "A chave de Sheemish",
+  "area": "id2103",
+  "criatura": "sheemish",
+  "guia": "Sheemish's key (chave de Sheemish)"
+ },
+ {
+  "nome": "O iéti que persegue Mirek",
+  "area": "id2100",
+  "criatura": "kumirek",
+  "guia": "Tundra yeti chasing Mirek"
+ },
+ {
+  "nome": "Mytos, o dançarino dos ossos",
+  "area": "id3501",
+  "criatura": "mytos",
+  "guia": "Mytos the Bone Dancer"
+ },
+ {
+  "nome": "Os falsos sacerdotes de Eldath",
+  "area": "id4004",
+  "criatura": "albion",
+  "guia": "Expose the Eldathyn priests (Albion)"
+ },
+ {
+  "nome": "A equipe de Marchon",
+  "area": "id4004",
+  "criatura": "mwater",
+  "guia": "Free Marchon's party"
+ },
+ {
+  "nome": "Sehriya",
+  "area": "id5004",
+  "criatura": "serrhya",
+  "guia": "Sehriya"
+ },
+ {
+  "nome": "A história de Telanis",
+  "area": "id5004",
+  "criatura": "telanis",
+  "guia": "Telanis Songbender's tale"
+ },
+ {
+  "nome": "A chave de Dugmaren",
+  "area": "id7001",
+  "criatura": "kerish",
+  "guia": "Dugmaren's Key"
+ },
+ {
+  "nome": "As três perguntas de Seth",
+  "area": "id8001",
+  "criatura": "seth",
+  "guia": "Seth's three questions"
+ },
+ {
+  "nome": "Norl, o lapidador",
+  "area": "id8015",
+  "criatura": "norl",
+  "guia": "Norl the Gem-cutter"
+ },
+ {
+  "nome": "O retrato de Marketh",
+  "area": "id8005",
+  "criatura": "callard",
+  "guia": "Portrait of Marketh (Callard)"
+ },
+ {
+  "nome": "Flozem e a arte",
+  "area": "id8006",
+  "criatura": "flozem",
+  "guia": "Flozem turns to art"
+ },
+ {
+  "nome": "O gigante de fogo na porta da forja",
+  "area": "id8011",
+  "criatura": "giantfi2",
+  "guia": "Fire giant at the forge door"
+ },
+ {
+  "nome": "Rawleigh Gallaway",
+  "area": "id9100",
+  "criatura": "rawleigh",
+  "guia": "Rawleigh Gallaway"
+ },
+ {
+  "nome": "O segredo de Kieran",
+  "area": "id9101",
+  "criatura": "kieran",
+  "guia": "Kieran's secret"
+ },
+ {
+  "nome": "Beornen Walson",
+  "area": "id9200",
+  "criatura": "beornen",
+  "guia": "Beornen Walson"
+ },
+ {
+  "nome": "Edion Caradoc",
+  "area": "id9301",
+  "criatura": "edion",
+  "guia": "Edion Caradoc"
+ },
+ {
+  "nome": "O clã Hearthstone",
+  "area": "id9501",
+  "criatura": "tiernon",
+  "guia": "Clan Hearthstone"
+ },
+ {
+  "nome": "A Lâmina Cantante de Aihonen",
+  "area": "id9501",
+  "criatura": "tiernon",
+  "guia": "Singing Blade of Aihonen"
+ },
+ {
+  "nome": "A forja de gelo",
+  "area": "id9501",
+  "criatura": "tiernon",
+  "guia": "Ice forging (forja de gelo)"
+ },
+ {
+  "nome": "Xactile",
+  "area": "id9602",
+  "criatura": "xactile",
+  "guia": "Xactile"
+ },
+ {
+  "nome": "A misericórdia de Harald",
+  "area": "id9704",
+  "criatura": "harald",
+  "guia": "Harald's mercy"
+ },
+ {
+  "nome": "A chave de Hobart",
+  "area": "id9711",
+  "criatura": "hobartf",
+  "guia": "Hobart's key (rakshasa)"
+ },
+ {
+  "nome": "A história de Rikasha",
+  "area": "id9800",
+  "criatura": "rikasha",
+  "guia": "Rikasha"
+ },
+ {
+  "nome": "Equipamento de Reig",
+  "area": "iw1000",
+  "criatura": "10reig",
+  "guia": "Equipamento de Reig"
+ },
+ {
+  "nome": "Permissão de Magdar para o armazém",
+  "area": "iw1001",
+  "criatura": "10magdr",
+  "guia": "Permissão de Magdar para o armazém"
+ },
+ {
+  "nome": "Baú armadilhado de Jorun",
+  "area": "iw1000",
+  "criatura": "10jorun",
+  "guia": "Baú armadilhado de Jorun"
+ },
+ {
+  "nome": "As pistas de Black Geoffrey",
+  "area": "iw1003",
+  "criatura": "10black",
+  "guia": "Pistas do Iron Collar (Black Geoffrey)"
+ },
+ {
+  "nome": "Visões de Firtha",
+  "area": "iw1000",
+  "criatura": "10firthh",
+  "guia": "Visões de Firtha"
+ },
+ {
+  "nome": "Tesouros de Koluhm",
+  "area": "iw1107",
+  "criatura": "11koluhm",
+  "guia": "Tesouros de Koluhm"
+ },
+ {
+  "nome": "Aposta de Gable e Kapence",
+  "area": "iw1200",
+  "criatura": "12gable",
+  "guia": "Aposta de Gable e Kapence"
+ },
+ {
+  "nome": "Tambores de guerra",
+  "area": "iw3000",
+  "criatura": "30enneli",
+  "guia": "Tambores de guerra"
+ },
+ {
+  "nome": "Trugnuk e a chave do portão",
+  "area": "iw3000",
+  "criatura": "30ogrga2",
+  "guia": "Trugnuk e a chave do portão sudeste"
+ },
+ {
+  "nome": "Necromantes do Culto do Dragão",
+  "area": "iw4100",
+  "criatura": "",
+  "guia": "Necromantes do Culto do Dragão"
+ },
+ {
+  "nome": "Ondabo, o marid",
+  "area": "iw4101",
+  "criatura": "41ondabo",
+  "guia": "Ondabo, o marid"
+ },
+ {
+  "nome": "O domo antimagia",
+  "area": "iw4101",
+  "criatura": "41nate",
+  "guia": "Domo antimagia (dais de Lysara)"
+ },
+ {
+  "nome": "O jogo das casas de batalha",
+  "area": "iw4102",
+  "criatura": "41nick",
+  "guia": "Battle Squares"
+ },
+ {
+  "nome": "Espectro louco do calabouço",
+  "area": "iw5101",
+  "criatura": "",
+  "guia": "Espectro louco do calabouço"
+ },
+ {
+  "nome": "Ven, o ladrão",
+  "area": "iw5201",
+  "criatura": "52ven",
+  "guia": "Ven, o ladrão"
+ },
+ {
+  "nome": "Mercadores Myrvek, Wode e Heggr",
+  "area": "iw5300",
+  "criatura": "",
+  "guia": "Mercadores Myrvek, Wode e Heggr"
+ },
+ {
+  "nome": "Os três esconderijos",
+  "area": "iw5300",
+  "criatura": "53kadres",
+  "guia": "Três esconderijos (Kadresh)"
+ },
+ {
+  "nome": "Golem de carne aprimorado",
+  "area": "iw5301",
+  "criatura": "",
+  "guia": "Golem de carne aprimorado"
+ },
+ {
+  "nome": "O disfarce de iniciado",
+  "area": "iw6050",
+  "criatura": "60sashka",
+  "guia": "Disfarce de iniciado (Sashkta)"
+ },
+ {
+  "nome": "A pesquisa dos Feyr",
+  "area": "iw6101",
+  "criatura": "61nheero",
+  "guia": "Pesquisa dos Feyr"
+ },
+ {
+  "nome": "O falso Nathaniel",
+  "area": "iw6102",
+  "criatura": "",
+  "guia": "Nathaniel impostor (rakshasa)"
+ },
+ {
+  "nome": "A nota de Stubnok",
+  "area": "iw6702",
+  "criatura": "",
+  "guia": "Nota de Stubnok"
+ }
+]

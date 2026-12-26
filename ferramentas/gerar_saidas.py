@@ -36,6 +36,11 @@ def troca(acoes, consertos):
     return acoes, n
 
 
+def juntas(acoes):
+    """[linha] com mais de uma acao: o motor so executa a primeira de cada linha de um .dlg (visto em jogo pelo parise-linux, 26/12/2026)"""
+    return [x.strip() for x in re.sub(r"//[^\n]*", "", acoes).splitlines() if re.search(r"\)\s*[A-Za-z]\w*\(", re.sub(r'"[^"]*"', '""', x))]
+
+
 class Dlg:
     def __init__(self, b):
         self.b = bytearray(b)
@@ -83,7 +88,7 @@ def consertar(d, lista, fala_de):
                 a = d.acao(t)
                 if a and marca(a[1]) in x["marcas"]:
                     novo, n = troca(a[1], x["conserta"])
-                    if n == len(x["conserta"]):
+                    if n == len(x["conserta"]) and not juntas(novo):
                         d.nova(t, novo)
                         achou += 1
         if not achou:
@@ -96,7 +101,7 @@ def sem_volta(d, lista, fala_de):
     ruim = []
     for x in lista:
         acoes = [d.acao(t) for _e, ref, ts in d.estados() if limpo(fala_de(ref)) == limpo(x["texto"]) for t in ts]
-        if not any(a and all(limpo(c["depois"]) in limpo(a[1]) for c in x["conserta"]) for a in acoes) or any(a and marca(a[1]) in x["marcas"] for a in acoes):
+        if not any(a and all(limpo(c["depois"]) in limpo(a[1]) for c in x["conserta"]) and not juntas(a[1]) for a in acoes) or any(a and marca(a[1]) in x["marcas"] for a in acoes):
             ruim.append(f"{x['fala']}: {x['texto'][:70]}")
     return ruim
 

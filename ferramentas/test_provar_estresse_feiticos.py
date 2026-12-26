@@ -81,3 +81,8 @@ function uvLog(x) print(x) end
 """ + e.LUA + "uvFecha() uvFecha() assert(fechou == 1 and motor == 'mundo' and not aberta)")
     r = subprocess.run(["luajit", str(roda)], capture_output=True, text=True)
     assert (r.returncode, r.stdout.strip()) == (0, "janela 1"), r.stderr
+
+
+def test_sequenciador_e_contingencia_nao_vao_para_a_multidao():
+    """26/12 03h23: lancado por quem nao e da equipe, CGameEffectSequencerStart abre a tela de magias sem ficha e o jogo aborta"""
+    assert {"SPWI420", "SPWI710", "SPWI809", "SPWI617", "SPWI908", "OHPMYS6"} <= set(e.FORA)

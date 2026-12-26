@@ -98,3 +98,33 @@ class Guia(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _Jogo:
+    def nomes(self, _t):
+        return ["noober"]
+
+    def ler(self, _n, _t):
+        import struct
+        return b"CRE V1.0" + struct.pack("<ii", 7, 9)
+
+    def txt(self, n):
+        return {9: "Noober"}.get(n, "")
+
+
+def test_sem_diario_poe_nome_e_pessoa_e_acusa_o_que_falta():
+    import missoes as mi
+    item = {"nome": "Noober", "area": "bg4800", "criatura": "noober"}
+    lua, ruim = mi.sem_diario(_Jogo(), {"bg48": 5}, [item, {**item, "nome": "Poço", "criatura": ""}])
+    assert "[5] = {{[[Noober]], 9}, {[[Poço]], 0}}" in lua and ruim == []
+    _lua, ruim = mi.sem_diario(_Jogo(), {"bg48": 5}, [{**item, "criatura": "ninguem"}, {**item, "area": "zz0000"}])
+    assert len(ruim) == 2
+
+
+def test_lista_sem_diario_nao_repete_nome_no_mesmo_lugar():
+    import json
+
+    import missoes as mi
+    itens = json.loads(mi.SEM_DIARIO.read_text(encoding="utf-8"))
+    chaves = [(x["nome"], mi.grupo(x["area"])) for x in itens]
+    assert len(set(chaves)) == len(chaves) and len({x["nome"] for x in itens}) == len(itens)

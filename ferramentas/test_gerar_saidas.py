@@ -2,7 +2,7 @@ import struct
 
 import gerar_saidas as g
 
-VOLTA = 'SetGlobal("KickedOut","LOCALS",1) EscapeAreaMove("AR0406",1,2,S)'
+VOLTA = 'SetGlobal("KickedOut","LOCALS",1)\nEscapeAreaMove("AR0406",1,2,S)'
 
 
 def dlg(falas):
@@ -51,3 +51,10 @@ def test_antes_do_conserto_a_conferencia_reprova():
 def test_saida_de_quem_fala_nao_mexe_na_do_outro():
     novo, n = g.troca('ActionOverride("Minsc",EscapeArea())\nEscapeArea()', [{"antes": "EscapeArea()", "depois": "X()"}])
     assert (novo, n) == ('ActionOverride("Minsc",EscapeArea())\nX()', 1)
+
+
+def test_duas_acoes_na_mesma_linha_reprovam():  # o motor so roda a primeira
+    a, junto = "LeaveParty()\nEscapeArea()", VOLTA.replace("\n", " ")
+    assert g.juntas('ActionOverride("Minsc",EscapeAreaMove("AR0406",1,2,S))') == []
+    assert g.consertar(g.Dlg(dlg([(2, a)])), [item(a, depois=junto)], FALA)
+    assert g.sem_volta(g.Dlg(dlg([(2, "LeaveParty()\n" + junto)])), [item(a, depois=junto)], FALA)

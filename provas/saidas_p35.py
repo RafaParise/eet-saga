@@ -114,6 +114,8 @@ def levantar(pasta):
 DESLIGADA = re.compile(r"(?<![\w!])False\(\)", re.I)
 INFELIZ = re.compile(r"(?<!!)HappinessLT\(Myself,\s*(-?\d+|\w+)\)", re.I)
 RESPOSTAS_CERTAS = {"volta": "volta sozinha", "aceita": "fica como está", "fora": "não é recrutável", "eet": "com a EET (1440)"}
+DUAS = re.compile(r"\)[ \t]+\w+\(")
+LINHA_DUPLA = "duas ações na mesma linha: o motor só faz a primeira"
 FALTA = {"conserto": "falta conserto", "suspeita": "suspeita, ver em jogo"}
 
 
@@ -157,9 +159,39 @@ def provada(prova, ler):
     return any(any(limpo(prova[1]) in limpo(a) for a in ac) and "False()" not in c for c, ac in ler(prova[0]))
 
 
-def julgar(xs, respostas, menor, limites, ler):
+def consertada(k, r, dlgs):
+    """None = a fala nao foi mexida; "" = consertada e certa; texto = consertada e quebrada. Prova: desfeita a troca, a acao volta a ter a marca de antes"""
+    dlg, fala = k.split(":")
+    if r["resposta"] == "eet":  # 1440: a mesma fala ainda tira a pessoa, mas para um lugar
+        ts = dlgs.get(dlg, [])[int(fala):int(fala) + 1]
+        ac = [a for _g, xs, _r in ts for _c, a, _p, _s in xs if "leaveparty" in a.lower()]
+        certa = bool(ac) and all(re.search(r"EscapeAreaMove|MoveBetweenAreas", a, re.I) for a in ac)
+        return (LINHA_DUPLA if any(DUAS.search(a) for a in ac) else "") if certa else None
+    achou = []
+    for _g, ts, _r in dlgs.get(dlg, []):
+        for _c, a, _p, _s in ts:
+            volta = limpo(re.sub(r"//[^\n]*", "", a))
+            for c in sorted(r.get("conserta", []), key=lambda c: -len(c["depois"])):
+                if limpo(c["depois"]) not in volta:
+                    break
+                volta = volta.replace(limpo(c["depois"]), limpo(c["antes"]))
+            else:
+                if r.get("conserta") and marca(volta) in r["marcas"]:
+                    achou.append(a)
+    if not achou:
+        return None
+    return LINHA_DUPLA if any(DUAS.search(a) for a in achou) else ""
+
+
+def julgar(xs, respostas, menor, limites, ler, dlgs=None):
     """[(saida, resposta, por que, erro)] e as respostas que sobraram"""
     out, usadas, marcas = [], set(), defaultdict(set)
+    pendentes = {f"{x['dlg']}:{x['fala']}" for x in xs if marca(x["acoes"]) in respostas.get(f"{x['dlg']}:{x['fala']}", {}).get("marcas", [])}  # a fala irma, com o mesmo texto, pode ja ter lugar
+    feitas = {k: f for k, r in respostas.items() if k not in pendentes and r["resposta"] in (*FALTA, "eet") and (f := consertada(k, r, dlgs or {})) is not None}
+    for k, f in feitas.items():
+        d, n = k.split(":")
+        out.append((dict(dlg=d, fala=int(n), quem="", texto="", porta=[], de=[]), "consertada", respostas[k]["por"], f))
+    xs = [x for x in xs if f"{x['dlg']}:{x['fala']}" not in feitas]
     for x in xs:
         if not fechada(x, menor, limites):
             marcas[f"{x['dlg']}:{x['fala']}"].add(marca(x["acoes"]))
@@ -181,11 +213,11 @@ def julgar(xs, respostas, menor, limites, ler):
         elif r["resposta"] in FALTA and not all(limpo(c["antes"]) in limpo(x["acoes"]) for c in r.get("conserta", [{"antes": "sem conserto escrito"}])):
             erro = "o conserto procura uma ação que a fala não tem"
         out.append((x, r["resposta"], r["por"], erro))
-    return out, sorted(set(respostas) - usadas)
+    return out, sorted(set(respostas) - usadas - set(feitas))
 
 
 def relatorio(js, sobra, jogo):
-    nomes = {"fechada": "ninguém chega lá", **RESPOSTAS_CERTAS, **FALTA}
+    nomes = {"fechada": "ninguém chega lá", "consertada": "consertada", **RESPOSTAS_CERTAS, **FALTA}
     t = Counter(r for _x, r, _p, _e in js)
     linhas = ["# As saídas da equipe, uma a uma (P35)", "", f"Gerado por `saidas_p35.py` em cima de `{jogo}`; respostas em `saidas_p35.json`. Não editar à mão. Só leitura.", "",
               f"{len(js)} saídas em que alguém vai embora ou some: " + ", ".join(f"{n} {nomes.get(k, k)}" for k, n in t.most_common()) + ".",
@@ -212,6 +244,8 @@ def relatorio(js, sobra, jogo):
     linhas += [f"| {k.upper()} | {c['pessoa']} | {c['area']} {c['x']}.{c['y']} |" for k, v in onde.items() for c in v.get("conserta", [])] + [""]
     linhas += ["## Suspeita: pode não voltar", ""] + tabela({"suspeita"})
     linhas += ["## Resposta com problema", ""] + tabela(set()) if any(e for *_r, e in js) else []
+    if any(r == "consertada" for _x, r, *_z in js):
+        linhas += ["## Consertada nesta cópia", ""] + tabela({"consertada"})
     linhas += ["## Com a EET", ""] + tabela({"eet"}) + ["## Volta sozinha, ou fica como está", ""] + tabela({"volta", "aceita", "fora"}) + ["## Ninguém chega lá", ""] + tabela({"fechada"})
     return "\n".join(linhas) + "\n"
 
@@ -229,7 +263,7 @@ def main(argv=None):
             if not fechada(x, menor, limites):
                 print(f"{x['dlg']}:{x['fala']}", marca(x["acoes"]), x["quem"] or "-", x["texto"][:80])
         return 0
-    js, sobra = julgar(xs, json.loads(RESPOSTAS.read_text(encoding="utf-8")), menor, limites, roteiros(l))
+    js, sobra = julgar(xs, json.loads(RESPOSTAS.read_text(encoding="utf-8")), menor, limites, roteiros(l), _d)
     if a.md:
         Path(a.md).write_text(relatorio(js, sobra, Path(a.jogo).name), encoding="utf-8")
     print(len(js), "saidas:", dict(Counter(r or "sem resposta" for _x, r, _p, _e in js)), "| com problema:", sum(bool(e) for *_r, e in js), "| respostas que sobraram:", sobra)

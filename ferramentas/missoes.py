@@ -23,6 +23,7 @@ from matriz_mods import JOGOS, RE_NOME, jogo_da_area, so_recursos  # noqa: E402
 from unicos_repetidos import atores_are, textos_dlg  # noqa: E402
 
 LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib"
+SEM_DIARIO = LIB.parent / "missoes-sem-diario.json"  # o que o jogo nao registra: pista dos guias publicos, pessoa e area conferidas no jogo (univo-core)
 LIGADAS = Path(__file__).resolve().parent.parent / "docs/missoes-ligadas.json"
 MARCA = "-- UNIVO P184: entradas que o jogo esqueceu de ligar"
 
@@ -363,6 +364,25 @@ def gerar_tpa(l, num):
             + "\n".join("  " + "  ".join(pares[k:k + 6]) for k in range(0, len(pares), 6)) + "\nEND\n"), len(bons)
 
 
+def sem_diario(l, num, itens):
+    """(lua do uvGuiaFora, [defeito]): as missoes que o jogo nao poe no diario. A pessoa entra pelo numero do nome dela, que ja vem em portugues"""
+    por, ruim, tem = collections.defaultdict(list), [], set(l.nomes("cre"))
+    for x in itens:
+        n, quem = num.get(grupo(x["area"])), 0
+        if x["criatura"]:
+            if x["criatura"] not in tem:
+                ruim.append(f"sem registro no diario: {x['nome']}: nao ha a criatura {x['criatura']}")
+                continue
+            d = l.ler(x["criatura"], "cre")
+            quem = next((r for r in struct.unpack_from("<ii", d, 8)[::-1] if r > 0 and l.txt(r).strip() not in ("", "<NO TEXT>")), 0)
+        if not n:
+            ruim.append(f"sem registro no diario: {x['nome']}: o lugar {x['area']} nao esta no guia")
+            continue
+        por[n].append((x["nome"], quem))
+    linhas = [f"  [{n}] = {{" + ", ".join(f"{{[[{a}]], {q}}}" for a, q in v) + "}," for n, v in sorted(por.items())]
+    return "-- missoes sem registro no diario do jogo: {nome, pessoa}; o jogo nao diz se foram feitas\nuvGuiaFora = {\n" + "\n".join(linhas) + "\n}\n", ruim
+
+
 def guia(l, aplicar):
     """--aplicar e --conferir"""
     bg = l.over["bgee.lua"].read_text(encoding="utf-8", errors="replace")
@@ -372,18 +392,21 @@ def guia(l, aplicar):
         l.over["bgee.lua"].write_text(texto_bgee(bg, ligar), encoding="utf-8")
     linhas, sem, m = levantar(l)
     mais, equipe, motivo = pela_equipe(l, linhas, sem, m)
-    lua, _num, soltas = gerar_lua(l, linhas + mais, m, equipe=equipe, num=num_instalado(l))
-    inteiro = (LIB / "guia.lua").read_text(encoding="utf-8") + lua
+    lua, num, soltas = gerar_lua(l, linhas + mais, m, equipe=equipe, num=num_instalado(l))
+    itens = json.loads(SEM_DIARIO.read_text(encoding="utf-8"))
+    fora, ruim_fora = sem_diario(l, num, itens)
+    inteiro = (LIB / "guia.lua").read_text(encoding="utf-8") + lua + fora
     if aplicar:
         l.over["m_uvguia.lua"].write_text(inteiro, encoding="utf-8")
     posto = l.over["m_uvguia.lua"].read_text(encoding="utf-8")
     no_guia = {int(q) for q in re.findall(r"\{(\d+), \d+\}", posto)}
     ruins = [f"fora do guia, sem motivo: {q} {l.txt(q)}" for q in m if q not in no_guia and q not in motivo]
     ruins += [f"entrada de missao sem dono: {j} {l.txt(j)[:80]!r}" for j in sem_dono]
+    ruins += ruim_fora
     ruins += [] if posto == inteiro else ["o guia instalado nao e o deste jogo: rode --aplicar"]
     ruins += [] if aplicar or not ligar or texto_bgee(bg, ligar) == bg else [f"{len(ligar)} entradas por ligar no bgee.lua, ou ligadas fora do lugar: rode --aplicar"]
     print(f"{len(m)} missoes: {len(no_guia)} no guia ({len(mais and {x['missao'] for x in mais})} pela cadeia, {len(equipe)} de companheiros, {len(soltas)} em muitos lugares), "
-          f"{len(motivo)} com motivo; {len(ligar)} entradas ligadas")
+          f"{len(motivo)} com motivo; {len(ligar)} entradas ligadas; mais {len(itens) - len(ruim_fora)} sem registro no diario")
     print(*(f"  motivo: {q} {l.txt(q)[:60]}: {t}" for q, t in motivo.items()), *(f"FALTA {x}" for x in ruins), sep="\n")
     return int(bool(ruins))
 

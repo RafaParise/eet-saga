@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- 1450 com uma ação por linha e régua que reprova ações emendadas (parise-linux)
+- P184: guia do lugar mostra também 156 missões que o jogo não registra no diário
 - P35: toda saída tem volta: Sequestro do Boo (1440) e 49 despedidas achadas pelo conteúdo (1450); prova em jogo em andamento
 - Pedidos: Planescape só depois do EET pronto (P225); EET de celular fora, a pedido do Rafael (P42)
 - P205: marca dos poderes não depende da linha da SPLPROT

@@ -69,3 +69,23 @@ def test_gatilho_que_abre_cena_conta_pela_linha_do_motor(tmp_path):
     """26/12: a cena que ele abre para o relogio da prova, a leitura nunca vem, mas o motor ja escreveu que a marca ligou"""
     (tmp_path / "jogo.log").write_text("INFO: LUA: UVREF gat 12 1\nINFO: sAchieveID=NONE,m_sGlobalName=UVG13,m_nValue=1\nINFO: sAchieveID=NONE,m_sGlobalName=UVG14,m_nValue=0\nnao veio no log: UVREF.gat.13[^0-9]\n")
     assert g.ler_marcas(tmp_path) == {12: True, 13: True}
+
+
+def test_quem_a_cena_de_outro_calou_volta_em_lote_e_nao_sozinho():
+    """26/12: a cena do 1o gatilho para o relogio, 8 de 9 ficavam sem leitura e cada um virava uma partida de 3 min"""
+    da = [{"id": f"ar{i}#1", "n": i, "faz": []} for i in range(9)]
+    jogadas = []
+
+    def joga(lote, nome):
+        ns = [x["n"] for x in lote]
+        jogadas.append((nome, ns))
+        m = {}
+        for n in ns:
+            if n == 7:
+                break  # prende antes de qualquer marca
+            m[n] = n != 5  # o 5 e lido e nao dispara
+            if n in (0, 3):
+                break  # dispara e abre cena: ninguem depois dele e lido
+        return m
+    g.rodadas(da, 9, joga)
+    assert jogadas == [("lote0", list(range(9))), ("lote1", list(range(1, 9))), ("lote2", [4, 5, 6, 7, 8]), ("lote3", [7, 8]), ("lote4", [8]), ("so-ar5-1", [5]), ("so-ar7-1", [7])]
