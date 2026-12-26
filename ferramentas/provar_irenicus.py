@@ -6,7 +6,7 @@ devolve 6 de vida por segundo, e o fim depende de UM bloco, hellslay.bcs#0: HPLT
 A prova cria um por vez, neutro (hostil ele paralisa o protagonista antes do golpe: 1 acerto em 8), e o protagonista bate nele com uma arma de prova (na copia) cujo dano vai como EFEITO: em 26/12 o dano comum e o ApplyDamage do console muitas vezes nem baixavam a vida
 (provavel: a Pele de Pedra que o Stratagems lhe da), e a prova culpava o jogo. O dano por efeito do tipo comum tambem nao: 16 combates com acerto, 0 fim, com e sem o conserto. Agora e veneno, e um roteiro de medida
 num observador a parte diz se a vida baixou mesmo de BAIXO: combate em que ela nao baixou nao conta. Cada combate comeca num instante diferente do relogio.
-Dois casos: `como-esta` e `conserto` (HPLT 8: um segundo inteiro de janela). Nos dois, no fim, um golpe menor o deixa com 12 de vida algumas vezes: ali o fim NAO pode sair (nem cedo demais com o conserto).
+Dois casos: `como-esta` e `conserto` (HPLT 8: um segundo inteiro de janela). Nos dois, no fim, ele nasce algumas vezes ja com 12 de vida, sem golpe nenhum (o golpe menor quase nunca entrava, e o controle ficava vazio): ali o fim NAO pode sair (nem cedo demais com o conserto).
 Uso: python3 provar_irenicus.py COPIA DESTINO [--golpes 16] [--casos como-esta,conserto] [--so-comparar]
 Os dois casos podem rodar ao mesmo tempo, um por copia (--casos), e depois --so-comparar le os dois.
 Saida 0 = no jogo como esta todo combate com acerto chamou o fim; 1 = algum nao chamou; 2 = sem prova (o conserto e o controle: la todos tem de chamar)
@@ -57,6 +57,15 @@ def observador(cre):
     return bytes(b)
 
 
+def ferido(cre):
+    """o mesmo Irenicus, que nasce com FERIDO de vida; a vida cheia e o resto da ficha nao mudam"""
+    b = bytearray(cre)
+    if struct.unpack_from("<H", b, 0x26)[0] != VIDA:
+        raise ValueError("a vida cheia dele nao e a que a prova conhece")
+    struct.pack_into("<H", b, 0x24, FERIDO)
+    return bytes(b)
+
+
 def arma(espada, dano, ataques=5):
     """uma espada que qualquer um usa, com tantos ataques por rodada: cada acerto soma 1 em UVHIT e tira `dano` por efeito"""
     b = bytearray(espada)
@@ -81,11 +90,11 @@ def fases(golpes, postos):
     (x, y), (x1, y1), (x2, y2) = postos[0], postos[1], postos[-1]
     eu = lambda a: E(f"ActionOverride(Player1,{a})")  # noqa: E731
     out = [(12000, f"uvA('SetGlobal(\"UVP169\",\"GLOBAL\",1)') uvC:MoveToArea('{AREA}')"),  # o uvC so nasce na 1a chamada do uvA: sem ela a equipe nem saia do lugar (26/12)
-           (1500, eu(f"JumpToPoint([{x}.{y}])")), *iw.IMORTAL, (500, E(f'CreateCreature("uvolho",[{x2}.{y2}],0)')), (700, eu('GiveItemCreate("UVFERE",Myself,1,0,0)') + " " + eu('GiveItemCreate("UVMATA",Myself,1,0,0)'))]
+           (1500, eu(f"JumpToPoint([{x}.{y}])")), *iw.IMORTAL, (500, E(f'CreateCreature("uvolho",[{x2}.{y2}],0)')), (700, eu('GiveItemCreate("UVMATA",Myself,1,0,0)'))]
     for k in range(golpes + CEDO):
-        nome, n, item = ("golpe", k, "UVMATA") if k < golpes else ("cedo", k - golpes, "UVFERE")
-        out += [(700, " ".join(E(f'SetGlobal("{v}","GLOBAL",0)') for v in (VAR, ACERTOS, MEDIDO)) + " " + eu(f'XEquipItem("{item}",Myself,SLOT_WEAPON,EQUIP)')),
-                (900, E(f'CreateCreature("{QUEM}",[{x1}.{y1}],0)')), (900 + 61 * k, E(f'ActionOverride("{QUEM}",ChangeEnemyAlly(Myself,NEUTRAL))')), (100, eu(f'AttackReevaluate("{QUEM}",200)'))]
+        nome, n, cre = ("golpe", k, QUEM) if k < golpes else ("cedo", k - golpes, "uvferi")
+        out += [(700, " ".join(E(f'SetGlobal("{v}","GLOBAL",0)') for v in (VAR, ACERTOS, MEDIDO)) + " " + eu(f'XEquipItem("UVMATA",Myself,SLOT_WEAPON,EQUIP)')),
+                (900, E(f'CreateCreature("{cre}",[{x1}.{y1}],0)')), (900 + 61 * k, E(f'ActionOverride("{QUEM}",ChangeEnemyAlly(Myself,NEUTRAL))')), (100, eu(f'AttackReevaluate("{QUEM}",200)') if cre == QUEM else "uvSolta()")]
         out += [(300, f"uvLog('{nome} {n} ' .. uvLe('{ACERTOS}') .. ' ' .. uvLe('{VAR}') .. ' ' .. uvLe('{MEDIDO}'))")] * LEITURAS
         out += [(900, eu("ClearActions(Myself)") + " " + " ".join(E(f'ActionOverride("{q}",DestroySelf())') for q in (QUEM, "helljon2")))]  # o golpe certo o troca pelo corpo helljon2
     return [(ms, "uvSolta() " + a) for ms, a in out] + [(500, "uvLog('fim')")]
@@ -133,8 +142,8 @@ def main(argv=None):
     l, tudo, cedo = Leitor(a.copia), {}, {}
     arq = l.over.get(f"{QUEM}.bcs") or a.copia / "override" / f"{QUEM}.bcs"
     antes, original = arq.read_bytes() if arq.exists() else None, l.ler(QUEM, "bcs")
-    itens = {a.copia / f"override/{n}.itm": arma(l.ler("sw1h01", "itm"), dano, vezes) for n, dano, vezes in (("uvmata", 5000, 5), ("uvfere", VIDA - FERIDO, 1))}  # o do controle e lento: dois golpes na mesma leitura o levariam a 1 de vida
-    itens |= {a.copia / "override/uvmede.bcs": medidor(original), a.copia / "override/uvolho.cre": observador(l.ler("noblem1", "cre"))}
+    itens = {a.copia / "override/uvmata.itm": arma(l.ler("sw1h01", "itm"), 5000), a.copia / "override/uvferi.cre": ferido(l.ler(QUEM, "cre")),
+             a.copia / "override/uvmede.bcs": medidor(original), a.copia / "override/uvolho.cre": observador(l.ler("noblem1", "cre"))}
     for caso in a.casos:
         if not a.so_comparar:
             try:

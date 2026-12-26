@@ -1043,3 +1043,11 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~cdax2h1.itm~ AND FILE_EXISTS_IN_GAME ~bajant.dlg~ @3
 
 INCLUDE ~univo_eet/lib/consertos_sem_versao_2.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P174: relatos publicos que a saga tinha: Torre de Vigia sem monstros, Defensor Anao e o calendario do Icewind Dale 2. Depois do Stratagems. Confere: ferramentas/bugs_conhecidos.py conferir JOGO sai 0
+BEGIN @997 DESIGNATED 1590 LABEL ~univo_eet-relatos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ar3001.bcs~ AND FILE_EXISTS_IN_GAME ~bddefai.bcs~ @3
+
+INCLUDE ~univo_eet/lib/consertos_relatos.tph~

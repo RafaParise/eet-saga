@@ -12,6 +12,7 @@
   marketh   Lower Dorn's Deep: Marketh foge pela magia; trocado o anel dele, tem de voltar, falar e ir embora ou lutar (o relato: some para sempre)             (P177)
   ginafae   a Ginafae avisa da troca do anel uma vez so e, sem o Marketh, toma a pocao e parte (o relato: repete a conversa)                                   (P177)
   andora    Ice Wall do IWD2: atacada a cidade, os 28 aldeoes com o roteiro da cidade tem de virar inimigos e sair do lugar (o relato: parados)                (P177)
+  vigia     Torre de Vigia, 1o andar: os quatro pontos de monstro tem de criar gente nova (o relato: nenhum nasce)                                            (EE_Fixpack 299)
   sarevok, sarevok-imoen, sarevok-morta    Sarevok morto: a cena que as conversas do palacio chamam leva ao Dragonspear, capitulo 7, com a Imoen fora, na equipe ou morta (gibberlings3 29207 e 29449)
 Uso: python3 provar_gatilhos_iwd.py COPIA DESTINO [--casos trolls,templo] [--juntos 1] [--so-comparar]   (~2 min por caso). Saida 0 = certo; 1 = defeito; 2 = sem prova
 """
@@ -29,13 +30,15 @@ import provar_estresse_recrutas as pe  # noqa: E402
 import provar_passagem as pas  # noqa: E402
 import provar_volta as v  # noqa: E402
 from lojas_itens import Leitor, res  # noqa: E402
+from unicos_repetidos import atores_are  # noqa: E402
 
 E = p.r.eval_
 TROLLS = ["dlsnotr", "invistrl", "revnant", "rndrevn", "rndstrol", "troll", "trollsno", "trollt", "trolly", "wtsnotro"]
 SAREVOK = ["sarevok", "sarevok-imoen", "sarevok-morta"]
 PARECIDOS = ["arena", "ponte", "mao", "marketh", "ginafae", "andora"]
 CAPITAES = [*(f"Bugbear_Captain_{i}" for i in range(1, 6)), "Ogre_North", "Ogre_South"]
-CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo", *PARECIDOS, *SAREVOK]
+CASOS = ["trolls", "purvis", "vaarglan", "malavon", "templo", "vigia", *PARECIDOS, *SAREVOK]
+VIGIA = [(542, 1039), (2217, 1070), (1800, 1427), (1228, 1766)]  # os Spawn Point 1 a 4 da AR3001: nasce quando alguem da equipe chega
 PORTA_DA_MAO = "clique:262,196 espera:12 clique:262,196 "  # o meio da saida To5001 (280,210 no mapa), com a vista no canto de cima. A ponte levadica da foto, em (760,534), NAO e a saida (26/12)
 ALDEAO = "40ANDORA"  # o roteiro da cidade: no save os aldeoes perdem o nome do mapa
 MORTO, INATIVA, CAIDO = 0x800 | 0x400 | 0x200 | 0x100 | 0x80 | 0x40, 0x100, 0x1
@@ -158,7 +161,7 @@ def fases(caso, l):
     elif caso == "ponte":
         out = vai("IW2102", 1547, 1560) + IMORTAL + [(300, "uvLog('cena')"), (30000, salva(1))] + um + [(300, E(f'Kill("{q}")')) for q in CAPITAES] + [(1000, g(SPRITE_IS_DEAD2102_GTH=30)), (8000, "")]
     elif caso == "mao":
-        out = [(300, g(IWD_CHAPTER=6))] + vai("ID5000", 420, 400) + [(25000, "uvLog('cena')"), (500, E('MoveViewPoint([0.0],INSTANT)')), (3000, salva(1))] + um + [(45000, "")]  # os 25 s: a cena do Enviado de Larrel. Quem anda e o clique do `passos`: ordem de andar leva ate a porta e nao a atravessa (26/12)
+        out = [(300, g(IWD_CHAPTER=6))] + vai("ID5000", 420, 400) + [(25000, "uvLog('cena')"), (500, E('MoveViewPoint([640.360],INSTANT)')), (3000, salva(1))] + um + [(45000, "")]  # os 25 s: a cena do Enviado de Larrel. Quem anda e o clique do `passos`: ordem de andar leva ate a porta e nao a atravessa (26/12)
     elif caso == "marketh":  # o prazo de um dia do anel vira um segundo: o que se mede e a volta dele
         out = vai("ID8007", 1400, 340) + IMORTAL + [(25000, "uvLog('cena')"), (3000, salva(1))] + um + [
             (500, g(Marketh_Ring=5) + " " + E('SetGlobalTimer("CDGinaRingTimer","GLOBAL",1)')), (30000, "")]
@@ -169,6 +172,9 @@ def fases(caso, l):
             (500, g(Marketh_Ring=7, Marketh_Gone=1) + " " + E('ActionOverride(Player1,GiveItemCreate("PNull",Myself,1,0,0))') + " uvQuer = 'encontrei esta po'"), (1500, fala), (20000, "")]
     elif caso == "andora":
         out = vai("IW4000", 2850, 1200) + IMORTAL + [(300, "uvLog('cena')"), (4000, salva(1))] + um + [(500, E('SetGlobal("TEAM_2","IW4000",1)')), (30000, ""), (500, E('ActionOverride(Player1,JumpToPoint([3000.600]))')), (25000, "")]  # quem esta longe demora: 5 dos 29 mansos aos 20 s, 3 aos 60 s, todos ao norte. Entao o heroi vai ate la
+    elif caso == "vigia":
+        pula = [(4000, E(f"ActionOverride(Player1,JumpToPoint([{x}.{y}]))")) for x, y in VIGIA]
+        out = vai("AR3001", 1550, 900) + IMORTAL + [(4000, salva(1))] + um + pula + pula + [(4000, "")]
     else:
         out = vai("ID1100", 760, 700) + [(3000, salva(1))] + um + [(6000, g(FREED_EVERARD=1))]
     out += [(4000, salva(2)), (300, "uvLog('dois')")]
@@ -291,13 +297,18 @@ def julgar(caso, s1, s2, trolls=()):
         mansos = sorted((x["ficha"], x["xy"]) for x in z[1] if not x["hostil"])
         andou = {x["xy"] for x in z[1]} - {x["xy"] for x in z[0]}
         return ([f"atacada a cidade, {len(mansos)} seguem mansos: {mansos}"] if mansos else []) + ([] if andou else ["inimigos, mas nenhum saiu do lugar"])
+    if caso == "vigia":  # trolls = as fichas que ja vem no mapa
+        if s2["onde"] != "AR3001" or not s2["atores"]:
+            return [f"SEM PROVA: em {s2['onde']}, {len(s2['atores'])} criaturas"]
+        novos = sorted(x["ficha"] for x in s2["atores"] if x["ficha"] not in trolls)
+        return [] if novos else [f"nenhum monstro nasceu: so ha as {len(s2['atores'])} criaturas do mapa, cdActivateSpawns={s2['local'].get('CDACTIVATESPAWNS')}"]
     if caso == "mao":
         return [f"SEM PROVA, a equipe nem estava la fora: {s1['onde']}"] if s1["onde"] != "ID5000" else [] if s2["onde"] == "ID5001" else ["SEM PROVA: o clique nao tirou o heroi do lugar"] if s1.get("heroi") == s2.get("heroi") else [f"andou ate a porta e ficou em {s2['onde']}"]
     ruim = [] if s1["saidas"].get("To1101") is False else ["o templo ja nasce aberto: a prova nao mediu a cena"]
     return ruim + ([] if s2["saidas"].get("To1101") else ["Everard solto e a entrada do templo continua desligada"]) + ([] if s2["portas"].get("AR1100TowerDoor") else ["Everard solto e a porta continua fechada"])
 
 
-ONDE = {"trolls": ("BG2700",) * 2, "purvis": ("ID9107", "ID9106"), "vaarglan": ("ID9100",) * 2, "malavon": ("ID8010",) * 2, "templo": ("ID1100",) * 2, "arena": ("IW4102",) * 2, "ponte": ("IW2102",) * 2, "mao": ("ID5000", "ID5001"), "marketh": ("ID8007",) * 2, "ginafae": ("ID8006",) * 2, "andora": ("IW4000",) * 2, **{c: ("BG0108",) * 2 for c in SAREVOK}}
+ONDE = {"trolls": ("BG2700",) * 2, "purvis": ("ID9107", "ID9106"), "vaarglan": ("ID9100",) * 2, "malavon": ("ID8010",) * 2, "templo": ("ID1100",) * 2, "vigia": ("AR3001",) * 2, "arena": ("IW4102",) * 2, "ponte": ("IW2102",) * 2, "mao": ("ID5000", "ID5001"), "marketh": ("ID8007",) * 2, "ginafae": ("ID8006",) * 2, "andora": ("IW4000",) * 2, **{c: ("BG0108",) * 2 for c in SAREVOK}}
 
 
 def main(argv=None):
@@ -322,7 +333,7 @@ def main(argv=None):
             print(f"{c}: SEM PROVA, falta o save {saves.index(None) + 1}")
             falta += 1
             continue
-        z = julgar(c, *(ler(s, q) for s, q in zip(saves, ONDE[c])), [*TROLLS, *controles(l)])
+        z = julgar(c, *(ler(s, q) for s, q in zip(saves, ONDE[c])), atores_are(l.ler("ar3001", "are")) if c == "vigia" else [*TROLLS, *controles(l)])
         print(f"{c}: {'certo' if not z else ''}", *z, sep="\n  " if z else "")
         ruim += len(z)
         mudos += sum("SEM PROVA" in x for x in z)

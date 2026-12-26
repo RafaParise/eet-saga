@@ -32,7 +32,7 @@ def test_fim_que_sai_cedo_demais_nao_passa():
 
 def test_cada_golpe_cai_num_instante_diferente():
     f = i.fases(4, [(1, 2), (3, 4)])
-    assert len({ms for ms, x in f if "ChangeEnemyAlly" in x}) == 4 + i.CEDO and sum('XEquipItem("UVMATA"' in x for _, x in f) == 4 and sum('XEquipItem("UVFERE"' in x for _, x in f) == i.CEDO
+    assert len({ms for ms, x in f if "ChangeEnemyAlly" in x}) == 4 + i.CEDO and sum('CreateCreature("hellslay"' in x for _, x in f) == 4 and sum('CreateCreature("uvferi"' in x for _, x in f) == i.CEDO and sum("AttackReevaluate" in x for _, x in f) == 4
 
 
 def test_a_equipe_sai_do_lugar():
@@ -62,3 +62,12 @@ def test_o_medidor_fica_fora_de_quem_se_prova():
 
 def test_no_controle_so_conta_ate_o_golpe_seguinte():
     assert i.ler(["cedo 0 2 0 0", "cedo 0 2 0 1", "cedo 0 3 1 1", "cedo 1 1 0 1", "cedo 1 1 1 1"], "cedo") == {0: False, 1: True}
+
+
+def test_o_do_controle_so_muda_a_vida_de_agora():
+    cre = bytearray(0x300)
+    struct.pack_into("<HH", cre, 0x24, i.VIDA, i.VIDA)
+    b = i.ferido(bytes(cre))
+    assert struct.unpack_from("<HH", b, 0x24) == (i.FERIDO, i.VIDA) and [k for k in range(len(b)) if b[k] != cre[k]] == [0x24]
+    with pytest.raises(ValueError):
+        i.ferido(bytes(0x300))

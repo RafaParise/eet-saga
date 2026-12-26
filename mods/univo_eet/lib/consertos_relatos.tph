@@ -1,0 +1,26 @@
+// consertos_relatos.tph - defeitos relatados nos repositorios dos mods e achados na saga (P174, 26/12/2026). Tudo pelo CONTEUDO; rodar duas vezes da no mesmo.
+// Teste: ferramentas/test_consertos_relatos.py. Confere: ferramentas/bugs_conhecidos.py conferir JOGO
+
+// EE_Fixpack 299: Torre de Vigia, 1o andar (AR3001). O Fixpack desliga os quatro pontos de monstro no mapa e os liga por este bloco; o Stratagems troca por False()
+// toda condicao SetDifficulty da area (para tirar a versao facil, o que fica) e levou este junto: nenhum monstro nascia
+COPY_EXISTING ~ar3001.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~False()[^A-Za-z]+\(Global("cdActivateSpawns","AR3001",0)\)~ ~\1~
+  END
+BUT_ONLY
+
+// EET 210: no Baldur's Gate 1, o Defensor Anao usava a Postura Defensiva mesmo com as habilidades desligadas na inteligencia; o bloco do BG2, logo abaixo, ja confere
+COPY_EXISTING ~bddefai.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    COUNT_REGEXP_INSTANCES ~"BDAI_DISABLE_SPECIAL","LOCALS",0)[^A-Za-z]+Global("ENDOFBG1","GLOBAL",0)[^A-Za-z]+HaveSpellRES("SPDWD02")~ ja
+    PATCH_IF ja = 0 BEGIN
+      REPLACE_TEXTUALLY ~\(Global("ENDOFBG1","GLOBAL",0)[^A-Za-z]+HaveSpellRES("SPDWD02")\)~ ~Global("BDAI_DISABLE_SPECIAL","LOCALS",0) \1~
+    END
+  END
+BUT_ONLY
+
+// IWD_EET_Integration 8: a campanha do Icewind Dale 2 pede o calendario D5IWYRS, que o instalador esquece de copiar. Igual ao do Icewind Dale 1, com o ano do 2 (1310, do proprio mod)
+ACTION_IF FILE_EXISTS_IN_GAME ~d5idyrs.2da~ AND NOT FILE_EXISTS_IN_GAME ~d5iwyrs.2da~ BEGIN
+  COPY_EXISTING ~d5idyrs.2da~ ~override/d5iwyrs.2da~
+    REPLACE_TEXTUALLY ~\(STARTYEAR[ %TAB%]+\)1281~ ~\11310~
+END

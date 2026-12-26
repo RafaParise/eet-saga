@@ -3,8 +3,9 @@
 
 O caso-modelo e o ettin de ilusao da Floresta Selvagem (provado em partida). A cena liga o modo de cena, e quem o desliga e a conversa que UMA pessoa abre no fim. Sem ela, a barra nunca volta.
 Fragil = a cena acaba em ActionOverride("X",StartDialog...) sem EndCutSceneMode() nela, X nao esta na equipe, nem a cena nem quem a chama cria X, e o bloco que a chama nao pergunta por X (morto, a vista, na area).
-Uso: python3 cenas_frageis.py JOGO [--todas]     ~1 min. Saida 0 = nenhuma; 1 = ha, uma por linha. E lista de SUSPEITAS: quem vai para o conserto e o que cair em partida.
+Uso: python3 cenas_frageis.py JOGO     ~1 min. Saida 0 = nenhuma; 1 = ha, uma por linha; 2 = nao mediu. E lista de SUSPEITAS: quem vai para o conserto e o que cair em partida.
 """
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -55,8 +56,12 @@ def frageis(cenas, chamadas):
 
 
 def main(argv=None):
-    argv = argv or sys.argv[1:]
-    jogo = Path(argv[0])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("jogo", type=Path)
+    jogo = ap.parse_args(argv).jogo
+    if not (jogo / "chitin.key").is_file():
+        print(f"nao e um jogo: {jogo}")
+        return 2
     sys.path.insert(0, str(EET))
     from lojas_itens import Leitor
     ler = Leitor(jogo)

@@ -27,11 +27,13 @@ CASOS = {"invisivel-velho": True, "invisivel-novo": False, "visivel-velho": True
 
 def fases(caso):
     some = c.E('ActionOverride(Player1,ReallyForceSpellRES("SPWI206",Myself))') if caso.startswith("invisivel") else "uvLog('a vista')"
-    return [(1500, "if not uvC then uvC = C or CLUAConsole:new() end uvLog('comeca')"), (500, some), (9000, f"uvC:MoveToArea('{AREA}')"), (300, some + " uvLog('chegou')"),
+    # IW2000: o orc Torak abre conversa na chegada e o relogio para (26/12/2026: 4 casos SEM PROVA, 0 s de jogo). O gancho responde, e ele sai antes de os outros serem alertados
+    tira = [(3000, c.E('ActionOverride("Torak1",DestroySelf())'))] if AREA == "IW2000" else []
+    return [(1500, "if not uvC then uvC = C or CLUAConsole:new() end uvLog('comeca')"), (500, some), (9000, f"uvC:MoveToArea('{AREA}')"), *tira, (300, some + " uvLog('chegou')"),
             (2500, "game:SelectAll() game:CenterOnGroupLeader() " + c.E("SaveGame(1)")), (500, "uvLog('salvo1.')"), (20000, c.E(f'SetGlobal("{ALERTA}","{AREA}",1)')), (2500, c.E("SaveGame(1)")), (500, "uvLog('salvo2.')"), (500, "uvLog('fim')")]
 
 
-PASSOS = "log:UVREF.chegou " * 2 + "foto:chegou log:UVREF.salvo1[.] saves:s1,1 log:UVREF.salvo2[.] saves:s2,1 foto:fim log:UVREF.fim"
+PASSOS = "log:UVREF.chegou " * 3 + "foto:chegou log:UVREF.salvo1[.] saves:s1,1 log:UVREF.salvo2[.] saves:s2,1 foto:fim log:UVREF.fim"
 
 
 def lugares(pasta):
@@ -105,7 +107,7 @@ def main(argv=None):
                     alvo.write_bytes(velho)
                 else:
                     alvo.unlink(missing_ok=True)
-                print(f"{caso}:", *c.p.rodar(copia, a.destino, {caso: fases(caso)}, {caso: PASSOS}, base=base, juntos=1, ganchos=c.p.CAPITULO)[caso], sep="\n   ", flush=True)
+                print(f"{caso}:", *c.p.rodar(copia, a.destino, {caso: fases(caso)}, {caso: PASSOS}, base=base, juntos=1, ganchos={**c.p.CAPITULO, "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"})[caso], sep="\n   ", flush=True)
         finally:
             alvo.write_bytes(velho) if velho is not None else alvo.unlink(missing_ok=True)
     m = {}

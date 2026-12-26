@@ -300,6 +300,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1540: Quem você recusa no primeiro encontro espera por você em vez de sumir: Minsc e Dynaheir, Montaron e Xzar, Skie, Eldoth, Tiax, Shar-Teel, Viconia, Nalia e Hexxat
 - Componente 1560: Machados de duas mãos, o esqueleto do Devorador de Almas e Ajantis, que atacava o companheiro mau: mais três consertos ainda não publicados
 - Componente 1570: Guello agradece por Beorn: a missão de Kuldahar pedia quinze mortes onde só há três inimigos
+- Componente 1590: Três defeitos conhecidos dos mods: os monstros do primeiro andar da Torre de Vigia voltam a nascer, o Defensor Anão respeita a inteligência com habilidades desligadas, e o calendário do Icewind Dale II
 
 # Por dentro do projeto
 
@@ -314,9 +315,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 226 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 109 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 110 componentes, um a um |
 
-Em números: 424 programas em Python e 1255 testes automáticos.
+Em números: 425 programas em Python e 1264 testes automáticos.
 
 ## Como o trabalho é conferido
 

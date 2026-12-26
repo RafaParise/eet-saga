@@ -41,3 +41,12 @@ def test_le_a_gravacao_mais_nova_e_nao_a_primeira(monkeypatch, tmp_path):
         os.utime(tmp_path / n / "BALDUR.gam", (1000 + i, 1000 + i))
     monkeypatch.setattr(p.risco.pi, "area", lambda _: {p.AREA + ".ARE": bytes(0x100)})
     assert p.lugares(tmp_path) == ((7, 0), [], 9, 0)
+
+
+def test_no_iwd2_o_torak_sai_antes_do_alerta(monkeypatch):
+    junto = lambda: " ".join(x for _, x in p.fases("visivel-velho"))
+    assert "Torak1" not in junto()
+    monkeypatch.setattr(p, "AREA", "IW2000")
+    monkeypatch.setattr(p, "ALERTA", "TEAM_4")
+    j = junto()
+    assert j.index("MoveToArea") < j.index("Torak1") < j.index("chegou") < j.index("TEAM_4")

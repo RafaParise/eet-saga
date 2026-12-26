@@ -4,6 +4,8 @@ Fonte 1, FEITA: os repositórios dos mods no GitHub (26 repositórios, todos os 
 Fonte 2, SÓ COMEÇADA: fóruns (Beamdog, Gibberlings3, SHS, Pocket Plane, Reddit, GOG). Três buscas gerais deram pouco; falta ler os fóruns por mod.
 "Medido" = visto no arquivo da versão final (d6402bc2). Nada aqui foi jogado ainda, e nenhum conserto foi feito.
 
+**Lista que o programa confere (desde 26/12/2026): `docs/bugs-conhecidos.json`, por `python3 ferramentas/bugs_conhecidos.py conferir JOGO`** (na auditoria, com o nome `conhecidos`). Relato novo entra lá; "aberto" reprova.
+
 ## Atinge a nossa versão (medido)
 | # | Relato | O que causa | O que medi aqui | Conserto |
 |---|---|---|---|---|
@@ -13,6 +15,10 @@ Fonte 2, SÓ COMEÇADA: fóruns (Beamdog, Gibberlings3, SHS, Pocket Plane, Reddi
 | 4 | [IWD_EET_Integration 8](https://github.com/subtledoctor/IWD_EET_Integration/issues/8) | a campanha do IWD2 cita `D5IWYRS.2DA`, que não existe | falta o arquivo | copiar o do repositório |
 | 5 | [EE_Fixpack 280](https://github.com/Gibberlings3/EE_Fixpack/issues/280) | `YOCHLO01` com a animação de outra criatura | 0x1100 | decidir: o próprio relato duvida |
 | 6 | comparação das 173 áreas com o IWD comprado | a AR7002 perdeu a saída `Tp7003W` para a AR7003 | falta na ID7002 | ver se é do mod ou de propósito |
+
+**Situação em 26/12/2026:** o 1 é o componente 1310 (visto em jogo); 2, 3 e 4 são o 1590 (no 2, o Stratagems trocava por `False()` também o bloco do Fixpack que liga os pontos de monstro; das quatro áreas em que ele faz essa troca, só a AR3001 perdia algo). O 5 fica: o relato duvida. **O 6 era alarme falso:** a saída existe, com o nome `To7003w`.
+
+**Achado ao medir o IWD1_EET 36:** os serviços de templo estão certos, menos um (`53malavo`, a `IWWI223`). Mas cerca de 45 magias do Icewind Dale 2 (`iw*`, mais `effsc`, `effv1`, `idwi511x/y`, `iwin967`, `iwin969`) têm no lugar da descrição o número de uma fala qualquer. **Sem conserto ainda.**
 
 ## Não atinge (medido)
 - [EET 220](https://github.com/Gibberlings3/EET/issues/220): no Linux, a EET 15.0 falha calada em mais de mil roteiros do BG1. O nosso instalador tem o fim de linha certo, e nenhum dos 481 roteiros BG cita área não convertida (só a BG2600 cita AR0020, a ver). A 15.1 foi prometida.

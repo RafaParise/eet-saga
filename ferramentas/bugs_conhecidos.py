@@ -4,6 +4,7 @@
   python3 ferramentas/bugs_conhecidos.py colher            le no GitHub (gh, so leitura) versao, mudancas e relatos de cada mod; guarda em ~/.cache/eet-bugs (~1 min)
   python3 ferramentas/bugs_conhecidos.py versoes JOGO      tabela: versao instalada x publicada (Markdown)
   python3 ferramentas/bugs_conhecidos.py relatos [MOD] [--desde AAAA-MM-DD]     relatos ainda por triar
+  python3 ferramentas/bugs_conhecidos.py conferir JOGO     cada relato de docs/bugs-conhecidos.json, medido no jogo: 0 = todos com conserto posto ou motivo; 1 = defeito presente ou relato aberto (~10 s)
 Nada do Rafael vai nas consultas: so o nome do repositorio.
 """
 import argparse
@@ -15,6 +16,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 CACHE = Path.home() / ".cache/eet-bugs"
+ENTREGAS = Path.home() / "Projetos/univo-core/entregas-eet"
+LISTA = Path(__file__).resolve().parent.parent / "docs/bugs-conhecidos.json"
 # pasta do mod no WeiDU.log: repositorio publico (None = nao tem ou e nosso)
 REPOS = {
     "eefixpack": "Gibberlings3/EE_Fixpack", "eet": "Gibberlings3/EET", "eet_end": "Gibberlings3/EET", "bgeeclassicmovies": "Sampsca/BGEE-Classic-Movies",
@@ -94,12 +97,46 @@ def versoes(jogo):
     return falta
 
 
+def julgar(b, textos, tem, bateria, comando):
+    """"" = resolvido; senao, o que falta. bateria = nomes que o provar_final.sh roda"""
+    if b["estado"] == "aberto":
+        return "ABERTO, ainda nao medido ou sem conserto"
+    if b["estado"] == "motivo":
+        return "" if b.get("nota") else "sem motivo escrito"
+    p = b["prova"]
+    if "bcs" in p:
+        t = textos.get(p["bcs"])
+        return "roteiro nao achado" if t is None else "" if all(re.search(x, t) for x in p["tem"]) else "o conserto nao esta no roteiro"
+    if "arquivo" in p:
+        return "" if p["arquivo"] in tem else f"falta {p['arquivo']}"
+    if "bateria" in p:  # medido por outra conferencia da mesma auditoria: aqui so se garante que ela existe
+        return "" if p["bateria"] in bateria else f"a prova {p['bateria']} nao esta na auditoria"
+    return "" if comando(p["comando"]) == 0 else f"{p['comando']} acusou"
+
+
+def conferir(jogo):
+    sys.path.insert(0, str(ENTREGAS))
+    import fixpack_vale
+    lista = json.loads(LISTA.read_text())
+    textos = fixpack_vale.desmontar(jogo, [b["prova"]["bcs"] for b in lista if "bcs" in b.get("prova", {})])
+    tem = {p.name.lower() for p in (Path(jogo) / "override").iterdir()}
+    bateria = set(re.findall(r"\br ([\w-]+) python3|\brj ([\w-]+) ", (Path(__file__).parent / "provar_final.sh").read_text()))
+    comando = lambda c: subprocess.run([sys.executable, str(ENTREGAS / c), str(jogo)], cwd=ENTREGAS, capture_output=True, timeout=120).returncode  # noqa: E731
+    ruim = [(b, x) for b in lista if (x := julgar(b, textos, tem, {n for q in bateria for n in q if n}, comando))]
+    for b, x in ruim:
+        print(f"{b['id']}: {x}: {b['o_que']} ({b['fonte']})")
+    print(f"{len(lista)} relatos: {len(lista) - len(ruim)} resolvidos, {len(ruim)} por resolver")
+    return int(bool(ruim))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("acao", choices=("colher", "versoes", "relatos"))
+    p.add_argument("acao", choices=("colher", "versoes", "relatos", "conferir"))
     p.add_argument("alvo", nargs="?")
     p.add_argument("--desde", default="2000-01-01")
     a = p.parse_args(argv)
+    if a.acao == "conferir":
+        return conferir(a.alvo)
     if a.acao == "colher":
         colher()
     elif a.acao == "versoes":

@@ -138,6 +138,10 @@ def pedacos():
             yield c, o + i * struct.calcsize(f), f
 
 
+# numero que um conserto nosso mudou de proposito e que por acaso e igual ao que o Stratagems poria: nao volta ao original
+DE_PROPOSITO = {("AD3SKLM", "TAC0"): "componente 1560: o esqueleto do Devorador de Almas nasce com 3 dados de vida, e nao 1 (conserto do proprio Fixpack)"}
+
+
 def numeros(original, mod, hoje, tab, nome=""):
     """(CRE novo, trocas [[campo, endereco, de, para]], outra mao [[campo, endereco, esperado, hoje, original]])"""
     misto = bytearray(mod)
@@ -149,7 +153,7 @@ def numeros(original, mod, hoje, tab, nome=""):
         e, a, h = (struct.unpack_from(f, x, o)[0] for x in (esperado, alvo, hoje))
         if e == a or h == a:
             continue
-        if h != e:
+        if h != e or (nome.upper(), c) in DE_PROPOSITO:
             outra.append([c, o, e, h, a])
             continue
         struct.pack_into(f, novo, o, a)
