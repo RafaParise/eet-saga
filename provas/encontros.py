@@ -72,16 +72,26 @@ def ids(txt, nomes):
     return {int(m[1], 0) for m in re.finditer(r"^\s*(0x[0-9a-fA-F]+|\d+)\s+(\w+)\(", txt, re.M) if m[2].lower().startswith(nomes)}
 
 
+def grupos(leitor):
+    """{grupo: (poder, [criaturas])} do spawngrp.2da: no BG2 o ponto cita um grupo (RDKOBOLD), não uma ficha."""
+    if "spawngrp" not in {n.lower() for n in leitor.nomes("2da")}:
+        return {}
+    nomes, *ls = [x.split() for x in leitor.ler("spawngrp", "2da").decode("latin1").splitlines()[2:] if x.strip()]
+    forca = next(x[1:] for x in ls if x[0].lower() == "difficulty")
+    return {n.lower(): (int(forca[i]), [x[i + 1].lower() for x in ls if x[0].isdigit() and len(x) > i + 1 and x[i + 1] != "*"]) for i, n in enumerate(nomes)}
+
+
 def medir(leitor):
     tr = ids(leitor.ler("trigger", "ids").decode("latin1"), ("randomnum",))
     ac = ids(leitor.ler("action", "ids").decode("latin1"), ("createcreature",))
+    gr = grupos(leitor)
     areas, linhas, dono = sorted(leitor.nomes("are")), [], collections.defaultdict(set)
     for n in areas:
         d = leitor.ler(n, "are")
         if len(d) < 0x11C:
             continue
         dono[s8(d[0x94:])].add(n.lower())
-        linhas += [("ponto", n.lower(), nome, cr, mx if liga else 0) for nome, cr, _, mx, liga in pontos(d)]
+        linhas += [("ponto", n.lower(), nome, [x for c in cr for x in gr.get(c, (0, [c]))[1]], mx if liga else 0) for nome, cr, _, mx, liga in pontos(d)]
         if (r := descanso(d)) and r[3] and (r[4] or r[5]):
             linhas.append(("descanso", n.lower(), f"{r[4]}% dia, {r[5]}% noite", r[0], r[2]))
     for n in leitor.nomes("bcs"):
@@ -100,14 +110,19 @@ def poder(d):
     return struct.unpack_from("<I", d, 0x18)[0] if d[:4] == b"CRE " else 0
 
 
-def nascem(base, nivel, forca, mx):
-    """A conta relatada do motor, HIPÓTESE até a medida em jogo: (base x nível médio) / poder, para baixo, até o máximo."""
-    return min(mx, base * nivel // forca) if forca else mx
+def nascem(base, soma, forca, mx):
+    """A conta do motor (docs/ENCONTROS-FORMULA.md da EET, lida no executável): base x soma dos níveis da equipe / 100 / poder, de 1 até o máximo."""
+    return min(mx, max(1, base * soma // 100 // forca)) if forca else mx
 
 
-def vazios(leitor, nivel):
-    """(pontos ligados, os que pela conta não criam ninguém com nenhuma criatura da lista) para uma equipe desse nível médio."""
-    forca, todos, zero = {}, 0, []
+def base_para(n, soma, forca):
+    """A base que dá n criaturas desse poder a uma equipe com essa soma de níveis."""
+    return -(-100 * n * forca // soma)
+
+
+def curtos(leitor, soma, minimo):
+    """(pontos ligados, os que com NENHUMA criatura da lista chegam a `minimo`) para uma equipe com essa soma de níveis."""
+    fichas, forca, todos, faltam = {n.lower() for n in leitor.nomes("cre")}, {g: p for g, (p, _) in grupos(leitor).items()}, 0, []
     for n in sorted(leitor.nomes("are")):
         d = leitor.ler(n, "are")
         for nome, cr, base, mx, liga in pontos(d) if len(d) >= 0x11C else ():
@@ -116,10 +131,10 @@ def vazios(leitor, nivel):
             todos += 1
             for c in cr:
                 if c not in forca:
-                    forca[c] = poder(leitor.ler(c, "cre") if c in leitor.nomes("cre") or c.upper() in leitor.nomes("cre") else b"")
-            if not any(nascem(base, nivel, forca[c], mx) for c in cr):
-                zero.append((n.lower(), nome, base, mx, {c: forca[c] for c in cr}))
-    return todos, zero
+                    forca[c] = poder(leitor.ler(c, "cre")) if c in fichas else 0
+            if (q := max(nascem(base, soma, forca[c], mx) for c in cr)) < minimo:
+                faltam.append((n.lower(), nome, base, mx, {c: forca[c] for c in cr}, q))
+    return todos, faltam
 
 
 def pobre(linha, n=POUCO):
@@ -131,7 +146,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("jogo", type=Path)
     ap.add_argument("--lista", action="store_true")
-    ap.add_argument("--nivel", type=int, metavar="N", help="pela conta relatada do motor (hipótese), que pontos não criam ninguém com equipe de nível médio N")
+    ap.add_argument("--soma", type=int, metavar="S", help="soma dos níveis da equipe (6 de nível 1 = 6): que pontos criam menos que --minimo")
+    ap.add_argument("--minimo", type=int, default=6, metavar="N")
     ap.add_argument("--pobres", type=int, metavar="N")
     a = ap.parse_args(argv)
     if not (a.jogo / "chitin.key").is_file():
@@ -139,12 +155,14 @@ def main(argv=None):
         return 2
     import lojas_itens
     leitor = lojas_itens.Leitor(a.jogo)
-    if a.nivel:
-        todos, zero = vazios(leitor, a.nivel)
-        for ar, nome, base, mx, f in zero if a.lista else ():
-            print(f"{ar} [{nome}] base {base} máx {mx} poder {f}")
-        print(f"nível {a.nivel}: {len(zero)} de {todos} pontos não criariam ninguém (hipótese)")
-        return 1 if zero else 0
+    if a.soma:
+        todos, faltam = curtos(leitor, a.soma, a.minimo)
+        for ar, nome, base, mx, f, q in faltam if a.lista else ():
+            print(f"{ar} [{nome}] cria até {q}: base {base} máx {mx} poder {f}")
+        onde = collections.Counter(x[0][:2] for x in faltam)
+        teto = sum(x[3] < a.minimo for x in faltam)
+        print(f"soma {a.soma}: {len(faltam)} de {todos} pontos criam menos de {a.minimo} ({dict(sorted(onde.items()))}); em {teto} deles o próprio máximo impede")
+        return 1 if faltam else 0
     areas, linhas = medir(leitor)
     if not areas:
         print("nenhuma área lida")

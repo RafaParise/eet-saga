@@ -3,11 +3,14 @@
 
   python3 provar_encontros.py COPIA DESTINO [--area BG2800] [--entradas 5] [--casos 6n1,6+2n1] [--so-comparar]     ~7 min por caso
 
-A area vira clones na copia (UVE1, UVE2...: cada um e uma primeira entrada, com o sorteio, a hora e o ponto como sao no jogo) e um clone de conta (UVF1: todo ponto com um
+A formula saiu do proprio motor (CGameSpawning::DoAIUpdate e ::Spawn, 26/12) e a prova confere cada ponto com ela (`previsto`):
+  verba = base x soma dos niveis da EQUIPE / 100; criaturas = verba / poder da criatura (campo 0x18 da ficha), pelo menos 1, no maximo o maximo do ponto. Os convidados nao entram na soma.
+  O ponto so dispara FORA DA VISTA, com alguem (convidado serve) a menos de 800 passos, na hora dele, e sorteia a chance uma vez a cada `cadencia` segundos (6 nos do jogo).
+A area vira clones na copia (UVE1, UVE2...: cada um e uma primeira entrada, com o sorteio e a hora como sao no jogo; so a cadencia vira 1 s) e um clone de conta (UVF1: todo ponto com um
 gibberling so, chance 100, hora toda, maximo 20 e base crescente). Cada criatura de ponto ganha um nome que diz de que ponto saiu; o resto da ficha fica igual.
-A equipe nao briga e nao morre: chega a 450 passos do ponto, depois vai em cima dele. A contagem sai do save do fim. As entradas 1 a 3 sao de dia, as outras de noite.
+A equipe nao briga e nao morre: para a 650 passos do ponto, onde ele a sente e ela nao o ve. A contagem sai do save do fim. A 1a metade das entradas e de dia, a outra de noite.
 Caso = PESSOAS[+CONVIDADOS]nNIVEL[cNIVEL dos convidados]: 6+2n1c20 = seis de nivel 1 e dois convidados de nivel 20.
-Saida 0 = medido; 2 = sem prova.
+Saida 0 = medido e igual a formula; 1 = algum ponto fora dela; 2 = sem prova.
 """
 import argparse
 import collections
@@ -29,7 +32,8 @@ from lojas_itens import Leitor  # noqa: E402
 
 E = p.r.eval_
 TAM = 200
-BASES = (1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 28, 40)
+BASES = (50, 100, 150, 200, 300, 400, 600, 800, 1000, 1200, 1600, 2000)
+LONGE = 650  # passos: a equipe ve ate uns 450 e o ponto sente ate 800
 XP = {1: 0, 5: 16000, 10: 500000, 20: 3000000}  # guerreiro
 BICHO = "gibber"
 
@@ -60,11 +64,20 @@ def clone(d, l, conta):
             f = bytearray(l.ler(c, "cre"))
             f[0x280:0x2A0] = f"UV{'F' if conta else 'E'}{k:02d}{j}".encode().ljust(32, b"\0")
             fichas[nome + ".cre"] = bytes(f)
+            struct.pack_into("<H", a, z + 0x78, 1)
             a[z + 0x24 + 8 * j:z + 0x2C + 8 * j] = nome.upper().encode().ljust(8, b"\0")
         if conta:
             struct.pack_into("<HH", a, z + 0x74, 1, BASES[k % len(BASES)])
             struct.pack_into("<HHIHH", a, z + 0x84, 20, 1, 0xFFFFFFFF, 100, 100)
     return bytes(a), fichas
+
+
+def previsto(t, poder, soma):
+    """os numeros de criaturas que o motor pode por no ponto, um por criatura sorteada; a que nao cabe na verba vira UMA da primeira da lista"""
+    if not t["max"]:
+        return {0}
+    verba = t["base"] * soma // 100
+    return {min(t["max"], max(1, verba // max(1, poder[c]))) for c in t["quem"]}
 
 
 def ler_caso(nome):
@@ -107,13 +120,13 @@ def fases(pts, tam, convidados, nivel_c, areas):
         quem = f'ActionOverride("UVC{i}",'
         fs += [(1500, f"C:CreateCreature('UVC{nivel_c}{i}')"), (2000, " ".join(E(quem + a + ")") for a in ("MakeGlobalOverride()", "ChangeEnemyAlly(Myself,FAMILIAR)", "AddFamiliar()")))]
     for a in areas:
-        if a == "UVE4":
+        if a == f"UVE{len(areas) // 2 + 1}":  # areas = a de conta e as entradas
             fs += [(4000, E("AdvanceTime(4200)"))]  # das 8h para as 22h
         fs += [(9000, f"game:SelectAll() uvC:MoveToArea('{a}')")]
         for t in pts:
             dx, dy = tam[0] / 2 - t["x"], tam[1] / 2 - t["y"]
-            r = 450 / max(1, (dx * dx + dy * dy) ** .5)
-            fs += [(2000, pula(round(t["x"] + dx * r), round(t["y"] + dy * r))), (2500, pula(t["x"], t["y"]))]
+            r = LONGE / max(1, (dx * dx + dy * dy * 16 / 9) ** .5)  # a distancia do motor: o eixo y vale 4/3
+            fs += [(4000, pula(round(t["x"] + dx * r), round(t["y"] + dy * r)))]
         fs += [(500, f"uvLog('visto {a}')")]
     fs += [(5000, E("SaveGame(1)")), (500, "uvLog('fim')")]
     return [(ms, pe.SOLTA + x) for ms, x in fs]
@@ -137,6 +150,19 @@ def ler(save):
     o, n = struct.unpack_from("<II", g, 0x30)
     fora = {res(g[co + 0x280:co + 0x2A0]).upper(): (res(g[z + 0x18:z + 0x20]).upper(), g[co + 0x270], g[co + 0x234]) for z in range(o, o + 352 * n, 352) for co in struct.unpack_from("<I", g, z + 4)}
     return out, {q: x for q, x in fora.items() if q.startswith("UVC")}, xp
+
+
+def fora_da_formula(pts, poder, lido, soma):
+    """[defeito]: na area de conta todo ponto tem de disparar e dar a conta certa; nas entradas, o que disparou"""
+    ruim = []
+    for a, cs in sorted(lido.items()):
+        for k, t in enumerate(pts):
+            n = sum(cs[k].values())
+            conta = a == "UVF1"
+            quer = previsto({"quem": [BICHO], "base": BASES[k % len(BASES)], "max": 20} if conta else t, poder, soma)
+            if n not in quer and (conta or n):
+                ruim.append(f"{a} ponto {k + 1}: {n} criaturas, a formula da {sorted(quer)}")
+    return ruim
 
 
 def mostrar(caso, pts, poder, lido, xp):
@@ -163,7 +189,7 @@ def main(argv=None):
     casos = {n: ler_caso(n) for n in o.casos.split(",")}
     d = l.ler(area, "are")
     pts = pontos(d)
-    poder = {c: struct.unpack_from("<I", l.ler(c, "cre"), 0x18)[0] for t in pts for c in t["quem"]}
+    poder = {c: struct.unpack_from("<I", l.ler(c, "cre"), 0x18)[0] for t in pts for c in [*t["quem"], BICHO]}
     areas = ["UVF1", *(f"UVE{k}" for k in range(1, o.entradas + 1))]
     if not o.so_comparar:
         wed = l.ler(res(d[8:16]).lower(), "wed")
@@ -192,7 +218,7 @@ def main(argv=None):
         for n in casos:
             print(n, *(x for x in r[n] if re.match("ERRO|fim|nao veio", x)))
     saida, tudo = 0, {}
-    for n, (_, c, _, nc) in casos.items():
+    for n, (q, c, nv, nc) in casos.items():
         s = pe.novo_em(o.destino / n / "s", None) if (o.destino / n / "s").is_dir() else None
         if not s:
             print(f"== {n}\nSEM PROVA: a partida nao gravou")
@@ -204,6 +230,11 @@ def main(argv=None):
         if juntos != c or set(lido) != set(areas):
             print(f"SEM PROVA: convidados junto no fim {juntos} de {c} {fora}; areas {sorted(lido)}")
             saida = 2
+        if ruim := fora_da_formula(pts, poder, lido, q * nv):
+            print(f"FORA DA FORMULA (soma dos niveis {q * nv}):", *ruim, sep="\n  ")
+            saida = max(saida, 1)
+        else:
+            print(f"igual a formula (soma dos niveis {q * nv}, convidados fora dela)")
         tudo[n] = {"convidados": fora, "xp": xp, "areas": {a: {k + 1: {t["quem"][j] if a != "UVF1" else BICHO: q for j, q in lido[a][k].items()} for k, t in enumerate(pts)} for a in lido}}
     (o.destino / f"{area}.json").write_text(json.dumps({"area": area, "pontos": pts, "poder": poder, "bases": BASES, "casos": tudo}, indent=1))
     return saida

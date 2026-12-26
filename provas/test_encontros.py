@@ -78,9 +78,25 @@ def test_pasta_que_nao_e_jogo_sai_2(tmp_path):
     assert e.main([str(tmp_path)]) == 2
 
 
-def test_conta_do_motor_e_ponto_vazio():
-    assert [e.nascem(*x) for x in ((4, 1, 4, 6), (1, 1, 4, 6), (10, 5, 4, 6), (1, 1, 0, 3))] == [1, 0, 6, 3]
+def test_conta_do_motor():
+    """26/12: a conta dos fóruns dava zero criatura com base 1; o executável garante uma."""
+    assert [e.nascem(*x) for x in ((200, 6, 4, 6), (200, 6, 7, 6), (1, 6, 4, 6), (200, 60, 4, 6), (1, 6, 0, 3))] == [3, 1, 1, 6, 3]
+    assert e.base_para(6, 6, 4) == 400 and e.nascem(400, 6, 4, 6) == 6 and e.nascem(399, 6, 4, 6) == 5
+
+
+def test_ponto_curto():
     cre = lambda f: b"CRE V1.0" + bytes(16) + struct.pack("<I", f)  # noqa: E731
-    arq = {("bg0001", "are"): area([((b"GIBBER", b"WOLF"), 4, 6, 1), ((b"WOLF",), 1, 6, 1), ((b"WOLF",), 1, 6, 0)]), ("gibber", "cre"): cre(4), ("wolf", "cre"): cre(7)}
-    todos, zero = e.vazios(Leitor(arq=arq), 1)
-    assert todos == 2 and [(z[2], z[4]) for z in zero] == [(1, {"wolf": 7})]
+    arq = {("bg0001", "are"): area([((b"GIBBER", b"WOLF"), 400, 6, 1), ((b"WOLF",), 400, 6, 1), ((b"WOLF",), 1, 6, 0)]), ("gibber", "cre"): cre(4), ("wolf", "cre"): cre(7)}
+    todos, faltam = e.curtos(Leitor(arq=arq), 6, 6)
+    assert todos == 2 and [(x[2], x[5]) for x in faltam] == [(400, 3)]
+
+
+def test_grupo_do_bg2_nao_e_uma_criatura_so():
+    """26/12: o ponto com RDKOBOLD contava como "sempre a mesma criatura"; é um grupo do spawngrp.2da, com xamã dentro."""
+    tab = b"2DA V1.0\n0\n RDGnoll RDKobold\nDifficulty 20 15\n1 gnlwar01 Kobarc01\n2 * Kobsha01\n"
+    arq = {("ar0001", "are"): area([((b"RDKOBOLD",), 200, 6, 1)]), ("spawngrp", "2da"): tab}
+    le = Leitor(arq=arq)
+    assert e.grupos(le) == {"rdgnoll": (20, ["gnlwar01"]), "rdkobold": (15, ["kobarc01", "kobsha01"])}
+    linhas = e.medir(le)[1]
+    assert linhas[0][3] == ["kobarc01", "kobsha01"] and not e.pobre(linhas[0])
+    assert e.curtos(le, 30, 6)[1][0][5] == 4  # verba 60, poder do grupo 15

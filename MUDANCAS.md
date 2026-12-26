@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P233: prova em jogo dos sete diarios, entrega, botão e anotação certa em cada um
 - P233: um diário de cada jogo para colecionar (livro de couro com o emblema, botão Abrir o diário)
 - P232: prova das quatro passagens da saga com o diário cheio (289 anotacoes)
 - P240: medida em jogo dos pontos de surgimento (ainda sem resultado); P232: a prova fecha a tela do Prologo
