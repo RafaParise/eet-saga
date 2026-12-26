@@ -27,3 +27,14 @@ def test_kit_que_falta_kit_que_sobra_e_nome_repetido(over):
 def test_classe_que_falta_e_classe_que_sobra(over):
     r = t.julgar(t.ler("UVREF classes 1 - <2#10#Guerreiro|20#12#Monge>"), over)
     assert r == ["HUMAN classes: falta MAGE", "HUMAN classes: sobra MONK"]
+
+
+def test_a_foto_dos_kits_espera_o_jogo_anotar_a_classe_certa():
+    p = t.passos([1], [2]).split()
+    assert p.index("log:UVREF.kits.1.12.") < p.index("foto:r1-c2")
+    assert "foto:r3-classes-fim" in t.passos([3], []) and "kits" not in t.passos([3], [])
+
+
+def test_o_xama_nao_tem_pagina_de_kits():
+    p = t.passos([1], [10, 11])
+    assert "kits.1.20" in p and "kits.1.21" not in p and p.endswith("foto:r1-c11-depois")

@@ -95,6 +95,8 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1210 | A gravação por intervalo espera a abertura da campanha acabar |
 | 1230 | O pergaminho de Encontrar Familiar à venda em toda loja que tem pergaminhos |
 | 1240 | Black Pits 1 e 2: o monte de equipamento do começo, com arma para toda perícia |
+| 1250 | Dormir, Palavras de Poder, Dissipar e os outros feitiços com limite voltam a funcionar em Legado de Bhaal |
 | 1260 | Nada mais fica preso, invisível ou inexistente na mochila |
 | 1270 | Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa |
 | 1280 | Classes reforçadas só com o que os livros dão: monge, ladrão de classe única e discípulo do dragão |
+| 1290 | Feitiços e itens com efeito que nunca agia, consertados: Lança de Alicórnio, Invulnerabilidade, nuvem do golem de ferro e golpe da sombra |

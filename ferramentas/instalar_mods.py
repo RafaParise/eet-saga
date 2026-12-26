@@ -151,7 +151,9 @@ PASSOS = [
     ("univo-golpes", None, "univo_eet", "univo_eet/univo_eet.tp2", [995]),
     ("univo-estalagem", None, "univo_eet", "univo_eet/univo_eet.tp2", [1000, 1010, 1020, 1030, 1040, 1050, 1060, 1070, 1080, 1090, 1100]),  # P94 (1100), P138 (1090, Aihonen), P126 (1080), P105 (1070), P118 (1060), P126 (1050), P94 (1040), P127 (1030), P138 (1020), P151 (1010) e P25: Kivan, Coran, Faldorn e Eldoth
     # P121 (1110), P106 (1120) e P129 (1130): passo proprio porque o 1130 le os bonecos que o 1050 e o 1060 ja mudaram
-    ("univo-figuras", None, "univo_eet", "univo_eet/univo_eet.tp2", [1110, 1120, 1130, 1140, 1150, 1170, 1175, 1180, 1190, 1210, 1230, 1240, 1260, 1270, 1280]),  # P146 (1140), P93 (1170), P163 (1175), P109 (1180, 1190)
+    ("univo-figuras", None, "univo_eet", "univo_eet/univo_eet.tp2", [1110, 1120, 1130, 1140, 1150, 1170, 1175, 1180, 1190, 1210, 1230, 1240, 1260, 1270, 1280, 1290]),  # P146 (1140), P93 (1170), P163 (1175), P109 (1180, 1190)
+    # P181: escreve feiticos, itens e fichas inteiros, lidos do jogo ja com todos os de cima: por isso e um passo so dele
+    ("univo-dificuldade", None, "univo_eet", "univo_eet/univo_eet.tp2", [1250]),
     # P122: o desenho sai dos bonecos que o 1130 deixou
     ("univo-gigantes", None, "univo_eet", "univo_eet/univo_eet.tp2", [1200]),
     # P127: a cor de partida sai do icone e das tintas que o 1110 deixou. Sempre o ultimo
@@ -166,7 +168,7 @@ PASTAS = {"rupert": _DELE / "rupert", "msfm": _DELE / "msfm", "hammers": _DELE /
           "univo-eet": NOSSOS, "univo-espera": NOSSOS,
           "univo-fichas": NOSSOS,
           "univo-pericias": NOSSOS, "univo-classes": NOSSOS,
-          "univo-classe-dupla": NOSSOS, "univo-magias-iwd2": NOSSOS, "univo-ocultos": NOSSOS, "univo-dominios": NOSSOS, "univo-textos": NOSSOS, "univo-alto-nivel": NOSSOS, "univo-golpes": NOSSOS, "univo-estalagem": NOSSOS, "univo-figuras": NOSSOS, "univo-gigantes": NOSSOS, "univo-tintas": NOSSOS}
+          "univo-classe-dupla": NOSSOS, "univo-magias-iwd2": NOSSOS, "univo-ocultos": NOSSOS, "univo-dominios": NOSSOS, "univo-textos": NOSSOS, "univo-alto-nivel": NOSSOS, "univo-golpes": NOSSOS, "univo-estalagem": NOSSOS, "univo-figuras": NOSSOS, "univo-dificuldade": NOSSOS, "univo-gigantes": NOSSOS, "univo-tintas": NOSSOS}
 NOMES = [p[0] for p in PASSOS]
 
 
@@ -528,6 +530,13 @@ def gerar_figuras(eet):
         raise SystemExit("univo-figuras: nao gerou os elmos")
 
 
+def gerar_feiticos_dificuldade(eet):
+    """Os feiticos com teto que valem tambem em Legado de Bhaal (P181, 1250), desta instalacao ja com os itens e as fichas prontos."""
+    import gerar_dificuldade
+    if gerar_dificuldade.montar(eet):
+        raise SystemExit("univo-dificuldade: nao gerou os feiticos")
+
+
 def gerar_gigantes(eet):
     """O boneco maior dos itens gigantes (P122, 1200), do boneco comum desta instalacao."""
     import bonecos_gigantes
@@ -604,6 +613,8 @@ def aplicar(base, downloads, reg, ate, executar=rodar, teste=testar, idioma="en_
             gerar_estocada(eet)
         if nome == "univo-figuras":
             gerar_figuras(eet)
+        if nome == "univo-dificuldade":
+            gerar_feiticos_dificuldade(eet)
         if nome == "univo-gigantes":
             gerar_gigantes(eet)
         if nome == "univo-tintas":

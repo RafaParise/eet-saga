@@ -11,14 +11,13 @@ Saida 0 = todo save do comeco abre igual ao jogo novo; 1 = algum nao abre; 2 = a
 """
 import argparse
 import concurrent.futures
-import fcntl
+import os
 import re
 import shutil
 import struct
 import subprocess
 import sys
 import tempfile
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -82,18 +81,9 @@ def sozinhos(pasta):
 
 
 def abrir(jogo, destino, passos, perfil=None):
-    """uma partida, quando houver vaga: no maximo 3 no PC"""
-    tranca = Path.home() / ".cache/eet-trancas/vaga"
-    tranca.parent.mkdir(parents=True, exist_ok=True)
+    """uma partida, quando houver vaga (vaga.sh: no maximo 3 no PC, com reserva)"""
     cmd = [sys.executable, f.__file__, str(jogo), str(destino), "--console", GRAVA, *(["--perfil", str(perfil)] if perfil else []), *passos.split()]
-    with open(tranca, "w") as t:  # um de cada vez olha e entra; solta quando o jogo ja aparece na conta
-        fcntl.flock(t, fcntl.LOCK_EX)
-        while int(subprocess.run(["pgrep", "-xc", "BaldursGateII"], capture_output=True, text=True).stdout or 0) >= 3:
-            time.sleep(4)
-        p = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(6)
-    p.wait(timeout=600)
-    time.sleep(15)  # deixa a vaga para a fila das outras sessoes (combinado em 25/12)
+    subprocess.run([str(Path(__file__).resolve().parent / "vaga.sh"), *cmd], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3700)
 
 
 def campanha(jogo, destino, nome):
@@ -141,7 +131,7 @@ def main(argv=None):
     if set(nomes) - set(f.ALTURA):
         ap.error("campanhas: " + " ".join(f.ALTURA))
     if not a.so_comparar:
-        with concurrent.futures.ThreadPoolExecutor(a.juntos) as fila:
+        with concurrent.futures.ThreadPoolExecutor(1 if os.environ.get("EET_VAGA_DENTRO") else a.juntos) as fila:
             list(fila.map(lambda n: campanha(a.jogo, a.destino, n), nomes))
     pior = 0
     for n in nomes:

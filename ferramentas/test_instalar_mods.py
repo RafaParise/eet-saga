@@ -88,7 +88,7 @@ class Testes(unittest.TestCase):
         falsas = mock.patch.object(M, "PASTAS", {n: self.raiz / "pastas" / n for n in M.PASTAS})
         falsas.start()
         self.addCleanup(falsas.stop)
-        sem_jogo = mock.patch.multiple(M, gerar_dominios=mock.DEFAULT, gerar_magias=mock.DEFAULT, gerar_feiticos_ocultos=mock.DEFAULT, gerar_estocada=mock.DEFAULT, gerar_figuras=mock.DEFAULT, gerar_gigantes=mock.DEFAULT, gerar_tinta_inicial=mock.DEFAULT)
+        sem_jogo = mock.patch.multiple(M, gerar_dominios=mock.DEFAULT, gerar_magias=mock.DEFAULT, gerar_feiticos_ocultos=mock.DEFAULT, gerar_estocada=mock.DEFAULT, gerar_figuras=mock.DEFAULT, gerar_feiticos_dificuldade=mock.DEFAULT, gerar_gigantes=mock.DEFAULT, gerar_tinta_inicial=mock.DEFAULT)
         sem_jogo.start()
         self.addCleanup(sem_jogo.stop)
 
@@ -125,7 +125,7 @@ class Testes(unittest.TestCase):
         self.assertFalse({110, 171, 190} & set(M.CDTWEAKS))  # icones: valem os classicos do Nostalgia 50
         self.assertEqual(next(p[4] for p in M.PASSOS if p[0] == "iwd-menu"), [100])  # nada de XP e criatura de campanha avulsa
         n = M.NOMES.index
-        self.assertEqual(M.NOMES[-22:], ["eet-end", "univo-espera", "itens-iwd", "continuidade", "univo-fichas", "univo-pericias", "univo-classes", "univo-classe-dupla", "party-banter", "banterpack", "a7-banter", "vozes-iwd2", "univo-magias-iwd2", "univo-ocultos", "univo-dominios", "univo-textos", "univo-alto-nivel", "univo-golpes", "univo-estalagem", "univo-figuras", "univo-gigantes", "univo-tintas"])
+        self.assertEqual(M.NOMES[-23:], ["eet-end", "univo-espera", "itens-iwd", "continuidade", "univo-fichas", "univo-pericias", "univo-classes", "univo-classe-dupla", "party-banter", "banterpack", "a7-banter", "vozes-iwd2", "univo-magias-iwd2", "univo-ocultos", "univo-dominios", "univo-textos", "univo-alto-nivel", "univo-golpes", "univo-estalagem", "univo-figuras", "univo-dificuldade", "univo-gigantes", "univo-tintas"])
         self.assertGreater(n("continuidade"), n("iwd-fim"))  # esvazia as listas que o iwd_eet_end cria
         for antes, depois in (("ub", "almateria"), ("almateria", "bggo"), ("hammers", "cdtweaks"), ("iwdification", "scs"),
                               ("cdtweaks", "scs"), ("subrace", "univo-eet"), ("msfm", "univo-eet"),

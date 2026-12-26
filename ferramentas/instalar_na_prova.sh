@@ -11,7 +11,7 @@ W() { (cd "$C" && ./weidu univo_eet/univo_eet.tp2 --game . --noautoupdate --no-e
 posto() { grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$1 " "$C/WeiDU.log"; }
 # Cada um destes le o que o anterior JA instalou: um por chamada, nesta ordem (25/12: 975 e 980 na mesma chamada davam 21 magias a menos).
 # Pedir um refaz tambem os que vem depois dele: o --force-install deixa no lugar velho o que ja estava posto, e o 985 ficava ANTES do 977 (25/12).
-ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1200 1160"
+ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1290 1250 1200 1160"
 if [ "${1:-}" = --tirar ]; then
   fora=(); lista=$(cat "$C/univo_eet/postos.txt" 2>/dev/null)
   for n in $ORDEM; do posto $n && { fora+=(--force-uninstall "$n"); lista+=" $n"; }; done
@@ -43,6 +43,7 @@ for n in ${em_ordem[@]+"${em_ordem[@]}"}; do
     1110) rm -rf -- "$C/univo_eet/icones"; python3 "$AQUI/ferramentas/icones_certos.py" "$C" "$C/univo_eet/icones" --originais "$AQUI/Baldur's Gate Enhanced Edition" "$AQUI/Baldur's Gate II Enhanced Edition" "$AQUI/Icewind Dale Enhanced Edition" || exit 2;;
     1120) python3 "$AQUI/ferramentas/cursor_iwd2.py" "$C/univo_eet/cursor" || exit 2;;
     1130) rm -rf -- "$C/univo_eet/elmos"; python3 "$AQUI/ferramentas/elmos_iguais.py" "$C" "$C/univo_eet/elmos" || exit 2;;
+    1250) python3 "$AQUI/ferramentas/gerar_dificuldade.py" montar "$C" || exit 2;;
     1200) rm -rf -- "$C/univo_eet/gigantes" "$C/univo_eet/gigantes-letras.json"; python3 "$AQUI/ferramentas/bonecos_gigantes.py" montar "$C" "$C/univo_eet/gigantes" --tph "$C/univo_eet/lib/gigantes.tph" || exit 2;;
     1160) python3 "$AQUI/ferramentas/aceita_tinta.py" "$C" --itens "$C/univo_eet/aceita-tinta.json" > /dev/null
       python3 "$AQUI/ferramentas/tinta_inicial.py" "$C" --fichas "$C/univo_eet/aceita-tinta.json" --saida "$C/univo_eet/lib/tinta_inicial.tph" || exit 2;;

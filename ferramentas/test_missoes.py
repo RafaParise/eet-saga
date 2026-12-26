@@ -73,5 +73,23 @@ class Teste(unittest.TestCase):
             self.assertEqual(({(600, "ar0300", 77)}, [500]), (linhas, sem))
 
 
+class Guia(unittest.TestCase):
+    def test_bgee_repetido_nao_duplica(self):
+        um = missoes.texto_bgee("createQuest ( 5 )\n", [(7, 5)])
+        self.assertEqual(um, missoes.texto_bgee(um, [(7, 5)]))
+        self.assertEqual({5: [7]}, missoes.diario(um)[0])
+
+    def test_cadeia_segue_quem_cria_e_companheiro_so_sem_area(self):
+        cita = conversa(1)
+        acao = b'CreateCreature("monstro",[1.2],S)'
+        d = bytearray(cita) + struct.pack("<II", len(cita) + 8, len(acao)) + acao
+        struct.pack_into("<II", d, 0x28, len(cita), 1)
+        arq = {("dguarda", "dlg"): bytes(d), ("dmonstro", "dlg"): conversa(501), ("monstro", "cre"): ficha("dmonstro"), ("guarda", "cre"): ficha("dguarda")}
+        with tempfile.TemporaryDirectory() as t:
+            jogo = Jogo(t, arq)
+            self.assertEqual({"dmonstro": ({"ar0300"}, None)}, missoes.cadeia(jogo, ["dmonstro"], {"guarda": {"ar0300"}}, {}, {}))
+            self.assertEqual({"dmonstro": (set(), 9)}, missoes.cadeia(jogo, ["dmonstro"], {"guarda": {"ar0300"}}, {}, {"dguarda": 9}))
+
+
 if __name__ == "__main__":
     unittest.main()

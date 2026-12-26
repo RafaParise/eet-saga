@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- Falta o número do componente
+- P181: componente 1250, feitiços com teto valem também em Legado de Bhaal (gerador, 98 decisões, conferência em 0 numa cópia
+- P184: o guia segue a cadeia até a área, ganha o grupo dos companheiros, liga 24 entradas que o jogo esqueceu e se refaz com os números da montagem
+- P213 a P216 registrados (versão 2); vaga.sh reserva o lugar da partida; P197 vira o último passo da candidata; P199 provado em jogo na cópia
 - P212: falas com requisito visíveis e bloqueadas, medido e desenhado (versão 2, com P182 e P183)
 - P199 de 61 para 40 sem fonte; P184: missoes_sem_lugar.py
 - P169: a prova dos trolls põe todos em cena, bate, espera a queda e só então queima, com três trolls do BG2 de controle

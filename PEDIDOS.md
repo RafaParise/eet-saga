@@ -9,9 +9,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Em andamento | 38 |
 | Na fila | 17 |
 | Aguarda decisão | 2 |
-| Guardado para a versão 2 | 35 |
+| Guardado para a versão 2 | 39 |
 | Encerrado | 1 |
-| **Total** | **212** |
+| **Total** | **216** |
 
 ## ✅ Concluído (106)
 
@@ -214,7 +214,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P42 | A mesma versão no celular | EET abre no A12 |
 
-## 💡 Guardado para a versão 2 (35)
+## 💡 Guardado para a versão 2 (39)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -253,6 +253,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P210 | Um modelo só para o mesmo personagem: o Sarevok tem um corpo como chefe e outro, humano comum, depois; passa a ter um único modelo personalizado, baseado no original e melhorado no remaster, com as características originais. Vale para todo personagem com o mesmo caso | Programa lista 100% dos personagens com nome que aparecem com mais de um corpo nos jogos da saga, com a decisão de cada um (unificado, ou o motivo de história para mudar); em jogo, foto do Sarevok chefe e do recrutável com o mesmo corpo, em todos os movimentos; 0 na lista sem decisão |
 | P211 | Os itens do Sarevok (e de todo personagem marcante) como itens de fato: regras do jogo original, história, modelo e ícone próprios | Programa lista 100% dos equipamentos que personagens com nome usam e o jogador não recebe como item inteiro (sem nome, texto, ícone ou modelo); cada um com fonte no jogo original e decisão; os do Sarevok vistos em jogo no chão, na mochila e vestidos; 0 sem decisão |
 | P212 | Mostrar nas conversas TODA opção de fala que depende de carisma, classe, raça, kit ou outro requisito do personagem, mesmo quando ele não cumpre: aparece bloqueada, com o requisito dito de forma bem breve e intuitiva. Une ao P182 (escolhas mudam o alinhamento) e ao P183 (cores). Exemplo dele: a conversa com a dragoa Icasaracht no Icewind Dale 1 | Em todos os jogos da saga: programa lista 100% das respostas com requisito do personagem (atributo, classe, kit, raça, sexo, alinhamento, reputação, nível) e dá 0 para a que some sem aviso, fora as com motivo escrito (par de frases gêmeas; segredo do enredo); em jogo, foto da mesma conversa com quem cumpre e com quem não cumpre: a bloqueada apagada com o requisito curto (ex.: [Carisma 18], [Só Discípulo de Dragão]), que não se escolhe por clique nem por tecla; quem cumpre escolhe como hoje; nenhuma fala nem rumo original mudado; junto das cores do P183; saída 0 |
+| P213 | Corpo de cada personagem recrutável igual à foto dele: mesmo modelo de armadura, vestimenta, capacete e arma, no jogo e no inventário; vale para todos | Na versão final: lista por programa com 100% dos recrutáveis dos cinco jogos e dos mods: o que a foto mostra (roupa, armadura, capacete, cabelo, arma, escudo, cores) e o que o corpo mostra; 0 diferença sem motivo escrito; folha com a foto, o boneco do jogo e o do inventário lado a lado, olhada um por um; em jogo, saída 0 |
+| P214 | Todo item que aparece na foto de um personagem existe de verdade, com ícone e modelo próprios iguais à foto: o que já existe é redesenhado, o que não existe é criado | Na versão final: lista por programa com 100% dos itens vistos nas fotos dos recrutáveis e o arquivo do item de cada um; 0 item da foto sem item no jogo; ícone, descrição e modelo na mão conferidos com a foto em folha olhada; em jogo, cada dono começa com o dele; saída 0 |
+| P215 | Machado do Kagain +2: criar o item com o modelo e o ícone do machado da foto dele, e ele já vem com o machado | Na versão final: Kagain recrutado com o Machado do Kagain +2 equipado; foto em jogo do ícone, da figura do inventário e do machado na mão ao lado do retrato, iguais; saída 0 |
+| P216 | Espada do Dorn: ícone, modelo na mão e boneco do Dorn iguais à foto dele (a espada já existe, mas nada bate com a foto) | Na versão final: Dorn recrutado; foto em jogo do ícone da espada, da figura do inventário e do boneco no mapa ao lado do retrato, iguais em forma e cor; saída 0 |
 
 ## ➖ Encerrado (1)
 

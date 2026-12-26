@@ -24,7 +24,20 @@ O livro conta DADOS DE VIDA da criatura. O kobold continua sendo um kobold: a di
 - Expulsar mortos-vivos usa o nível somado e é do motor.
 - [EE_Fixpack 270](https://github.com/Gibberlings3/EE_Fixpack/issues/270): salvaguarda abaixo de 4 vira 20 em vez de negativa.
 
-## Como montar (desenho fechado em 25/12, nada escrito no mod ainda): componente 1250
+## Como ficou montado: componente 1250 (univo-core, 25/12/2026)
+Gerador, decisões e conferência: `ferramentas/gerar_dificuldade.py` (`listar`, `montar`, `conferir`) e `docs/feiticos-dificuldade.json` (98 arquivos com teto, cada um com decisão e motivo). O que mudou do desenho acima:
+- **Quatro marcas, não uma** (nível original 0 a 11, 12 a 23, 24 a 35, 36 ou mais). "Inchada" = marca da faixa n E nível igual ou maior que 12 × (n + 1). Vale para qualquer nível: entram os tetos 14, 18 e 20 e as Palavras de Poder contra quem passa do 12.
+- **O motor só soma 12 a nível que não seja zero** [Certo: `NightmareUpgrade`]. Recrutável fica sem marca (o motor desfaz o inchaço e a pessoa sobe de verdade), e por isso não é preciso perguntar se é da equipe.
+- **Teto** [Certo: `CheckAdd`]: máximo diferente de zero recusa quem está acima; depois o mínimo recusa quem está abaixo. Mínimo maior que o máximo nunca age.
+- **Palavras de Poder** [Certo]: vida atual menor que 60 (Matar), 30, 60 e 90 (Atordoar: 4d4, 2d4 e 1d4 rodadas) e 20 (Dormir: 30 s). Na sombra viram morte, atordoamento e sono comuns. Quem é imune só ao efeito 209 ganha imunidade à sombra.
+- **Dissipar**: na sombra, o nível de quem lança vai escrito com 12 a mais, só contra quem é do outro lado. Inimigo contra inimigo já compara 12 com 12.
+- Quem remove um feitiço pelo nome (321) remove a sombra também.
+- **Ordem**: depois de tudo o que mexe em item, feitiço ou ficha (1280) e antes do 1200, porque escreve arquivos inteiros. Leva uns 8 minutos: são 10.596 fichas, uma a uma, pelo WeiDU.
+- Fora, com motivo no JSON: 12 arquivos (troll caído, proteção de quem lança, faixa impossível que é sobra dos dados do dano).
+- Vida zero-nível: 117 fichas têm nível 0; o nível delas não sobe, mas a vida sim. As Palavras de Poder continuam errando nelas.
+FALTA: a prova em jogo (`ia/nucleo/entregas-eet/provar_dificuldade.py`) e os `.eff` com teto (die, death, stun): se o motor honra o teto deles, a mesma conta vale para a Lâmina Vorpal e outros.
+
+## O desenho de partida (guardado como estava)
 - **Condição "inchada"** = tem a marca E nível da 1ª classe (STATS 34) >= 13 E não é da equipe (EA diferente de 2). No SPLPROT só há OU (0x103) e a negação dele (0x104): fazer o E pela negação, com linha que cita linha (a 47 do jogo já faz isso).
 - **Marca** = estado de feitiço livre (210 a 241 estão livres no SPLSTATE), efeito 328 em cada ficha sem a bandeira 22 com maior nível até 12: 8.410 das 10.870 fichas têm nível até 12, isentas são 253. Depois de todo componente que cria ficha.
 - **Gêmeo S'** = cópia inteira de S (mesmas habilidades por nível, sem os efeitos de quem lança, projétil 1), com a faixa de nível + 12 em cada efeito que tenha faixa. Em S, no começo: 326 -> S' se inchada; depois 324 contra o próprio S se inchada. Quem não é inchado não percebe nada.

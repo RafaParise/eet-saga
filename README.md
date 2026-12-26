@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 106 de 212 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 106 de 216 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -282,8 +282,14 @@ Ainda sem lugar nas seções acima.
 - P210 💡 Um modelo só para o mesmo personagem: o Sarevok tem um corpo como chefe e outro, humano comum, depois; passa a ter um único modelo personalizado, baseado no original e melhorado no remaster, com as características originais. Vale para todo personagem com o mesmo caso
 - P211 💡 Os itens do Sarevok (e de todo personagem marcante) como itens de fato: regras do jogo original, história, modelo e ícone próprios
 - P212 💡 Mostrar nas conversas TODA opção de fala que depende de carisma, classe, raça, kit ou outro requisito do personagem, mesmo quando ele não cumpre: aparece bloqueada, com o requisito dito de forma bem breve e intuitiva. Une ao P182 (escolhas mudam o alinhamento) e ao P183 (cores). Exemplo dele: a conversa com a dragoa Icasaracht no Icewind Dale 1
+- P213 💡 Corpo de cada personagem recrutável igual à foto dele: mesmo modelo de armadura, vestimenta, capacete e arma, no jogo e no inventário; vale para todos
+- P214 💡 Todo item que aparece na foto de um personagem existe de verdade, com ícone e modelo próprios iguais à foto: o que já existe é redesenhado, o que não existe é criado
+- P215 💡 Machado do Kagain +2: criar o item com o modelo e o ícone do machado da foto dele, e ele já vem com o machado
+- P216 💡 Espada do Dorn: ícone, modelo na mão e boneco do Dorn iguais à foto dele (a espada já existe, mas nada bate com a foto)
+- Componente 1250: Dormir, Palavras de Poder, Dissipar e os outros feitiços com limite voltam a funcionar em Legado de Bhaal
 - Componente 1270: Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa
 - Componente 1280: Classes reforçadas só com o que os livros dão: monge, ladrão de classe única e discípulo do dragão
+- Componente 1290: Feitiços e itens com efeito que nunca agia, consertados: Lança de Alicórnio, Invulnerabilidade, nuvem do golem de ferro e golpe da sombra
 
 # Por dentro do projeto
 
@@ -297,10 +303,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 212 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 82 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 216 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 84 componentes, um a um |
 
-Em números: 328 programas em Python e 829 testes automáticos.
+Em números: 331 programas em Python e 847 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -1,0 +1,45 @@
+// faixas_certas.tph - efeitos que nunca agiam. No efeito que nao rola dado, os campos 0x1C e 0x20 sao o nivel maximo e o minimo do alvo; alguem copiou neles os dados do dano
+// ("3d6" virou "ate o nivel 3, a partir do 6": ninguem). Confere: ferramentas/faixas_certas.py JOGO sai 0. ANTES do 1250, que le as faixas.
+
+// Lanca de Alicornio e a varinha dela (-2 de armadura), a Invulnerabilidade do IWD (encantamento e dreno de nivel) e o golpe de frio da sombra do Dragonspear (morto-vivo e elemental imunes)
+ACTION_FOR_EACH uv_arq IN ~iwpr216.spl~ ~z0wand41.itm~ ~idinvul.spl~ ~idinvuls.spl~ ~bdunslgu.itm~ BEGIN
+  COPY_EXISTING ~%uv_arq%~ ~override~
+    READ_LONG 0x6a uv_oe
+    FOR (uv_o = uv_oe; uv_o + 48 <= SOURCE_SIZE; uv_o += 48) BEGIN
+      READ_SHORT uv_o uv_op
+      PATCH_IF NOT (uv_op = 12 OR uv_op = 17 OR uv_op = 18 OR uv_op = 67 OR uv_op = 127 OR uv_op = 146 OR uv_op = 148 OR uv_op = 151 OR uv_op = 331 OR uv_op = 333) BEGIN
+        WRITE_LONG (uv_o + 0x1c) 0
+        WRITE_LONG (uv_o + 0x20) 0
+      END
+    END
+  BUT_ONLY IF_EXISTS
+END
+
+// O texto da lanca: metade do dano com salvamento, mas o brilho (cor e armadura) SEMPRE fica no alvo
+ACTION_FOR_EACH uv_arq IN ~iwpr216.spl~ ~z0wand41.itm~ BEGIN
+  COPY_EXISTING ~%uv_arq%~ ~override~
+    READ_LONG 0x6a uv_oe
+    FOR (uv_o = uv_oe; uv_o + 48 <= SOURCE_SIZE; uv_o += 48) BEGIN
+      READ_SHORT uv_o uv_op
+      PATCH_IF uv_op = 0 OR uv_op = 8 BEGIN WRITE_LONG (uv_o + 0x24) 0 END
+    END
+  BUT_ONLY IF_EXISTS
+END
+
+// A nuvem do golem de ferro do IWD2 e a do IWD1 com numeros maiores (iwd2_eet/lib/_spells.tph), mas eles foram escritos um efeito antes do certo: quem tinha nivel 6 a 9 morria sem
+// salvamento, e golem acima do 5 se feria. Certo: golem imune; ate o 5 morre; do 6 ao 9 salva contra morte a -4; o dano e 2d6 (no IWD1: 3, 4 a 5 e 1d8). So mexe se achar o erro inteiro.
+COPY_EXISTING ~iwin991.spl~ ~override~
+  READ_LONG 0x6a uv_o
+  PATCH_IF SOURCE_SIZE >= uv_o + 192 BEGIN
+    PATCH_IF SHORT_AT uv_o = 318 AND SHORT_AT (uv_o + 48) = 13 AND SHORT_AT (uv_o + 96) = 13 AND SHORT_AT (uv_o + 144) = 12
+         AND LONG_AT (uv_o + 0x1c) = 5 AND LONG_AT (uv_o + 0x4c) = 9 AND LONG_AT (uv_o + 0x50) = 6 AND LONG_AT (uv_o + 0x7c) = 2 AND LONG_AT (uv_o + 0x80) = 6 BEGIN
+      WRITE_LONG (uv_o + 0x1c) 0
+      WRITE_LONG (uv_o + 0x4c) 5
+      WRITE_LONG (uv_o + 0x50) 0
+      WRITE_LONG (uv_o + 0x7c) 9
+      WRITE_LONG (uv_o + 0x80) 6
+      WRITE_LONG (uv_o + 0xac) 2
+      WRITE_LONG (uv_o + 0xb0) 6
+    END
+  END
+BUT_ONLY IF_EXISTS

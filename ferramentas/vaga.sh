@@ -1,0 +1,28 @@
+#!/bin/bash
+# vaga.sh COMANDO...: roda uma prova que abre o jogo, com no maximo 3 partidas na maquina (todas as sessoes; ~/.cache/eet-vaga.sh aponta para ca).
+# Reserva de verdade (25/12: a versao que so contava deixou 5 entrarem juntas): 3 lugares por flock e uma porta unica, que so abre para o
+# proximo quando a partida de quem entrou ja aparece. Quem abre o jogo sem passar por aqui continua contado pelo pgrep. Sem vaga em 50 min: saida 3.
+# Prova que ja esta dentro de uma vaga (EET_VAGA_DENTRO) nao pede outra: roda direto.
+[ -z "${EET_VAGA_DENTRO:-}" ] || exec "$@"
+export EET_VAGA_DENTRO=1
+L=${EET_VAGA_DIR:-$HOME/.cache/eet-vaga}; J=${EET_VAGA_JOGO:-BaldursGateII}; P=${EET_VAGA_PAUSA:-5}; mkdir -p "$L"; fim=$((SECONDS+3000))
+partidas() { pgrep -xc "$J"; }
+memoria() { awk '/^MemAvailable/{exit !($2>2300000)}' /proc/meminfo; }
+sleep $((P*2)) # solta a vaga para as outras sessoes entre uma prova e outra
+exec 8>"$L/porta"
+flock -w 3000 8 || { echo "sem vaga em 50 min"; exit 3; }
+lugar=
+while [ $SECONDS -lt $fim ]; do
+  if [ "$(partidas)" -lt 3 ] && memoria; then
+    for i in 1 2 3; do exec 9>"$L/lugar$i"; flock -n 9 && { lugar=$i; break; }; done
+    [ -n "$lugar" ] && break
+  fi
+  sleep "$P"
+done
+[ -n "$lugar" ] || { echo "sem vaga em 50 min"; exit 3; }
+antes=$(partidas); echo "vaga as $(date +%T)"
+"$@" 8>&- 9>&- & f=$!
+trap 'kill $f 2>/dev/null' TERM INT
+for _ in $(seq 12); do [ "$(partidas)" -gt "$antes" ] && break; kill -0 $f 2>/dev/null || break; sleep "$P"; done
+flock -u 8; exec 8>&-
+wait $f; s=$?; echo "saida $s as $(date +%T)"; exit $s

@@ -2,6 +2,7 @@
 # Depois do refazer_interface.sh ("TUDO saida 0"): leva a COPIA ate a candidata inteira e confere, sem mao no meio.
 # montar_candidata.sh COPIA [COMPONENTE...]     componentes novos do univo_eet (ex.: 1270 1280); depois sub-racas (P84), pintura de item (P127) e de bolsa (P198), textos (P19) e as conferencias de leitura.
 # Pode repetir: cada passo reinstala por cima. ESPERA=ARQ: aguarda a ultima linha desse arquivo dizer "TUDO saida 0" (ate 2 h; "PAROU" desiste).
+# DESDE=textos: os mods ja estao postos; refaz so textos, guia, grafia e conferencias.
 # Saida 0 = tudo instalado; as conferencias que falharem saem listadas no fim (resultado em Q, padrao ~/.cache/eet-candidata) e a saida e 1.
 set -u
 tudo() {
@@ -14,6 +15,7 @@ if [ -n "${ESPERA:-}" ]; then
 fi
 p() { echo "$(date +%T) $1"; shift; "$@" || { echo "PAROU saida $?"; exit 1; }; }
 mod() { (cd "$C" && ./weidu "$1/$1.tp2" --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --language 0 --force-install 0 </dev/null) > "$HOME/.cache/eet-audit/weidu-$(basename "$C")-$1.log" 2>&1; }
+if [ "${DESDE:-}" != textos ]; then
 [ $# = 0 ] || p "univo_eet $*" bash "$F/instalar_na_prova.sh" "$C" "$@"
 p "sub-racas, arquivos" cp -r "$E/univo_subracas" "$C/"
 p "sub-racas" mod univo_subracas
@@ -21,7 +23,11 @@ p "pintura de item, gerar" python3 "$E/gerar_pintura_item.py" montar "$C"
 p "pintura de item" mod univo_item
 p "pintura de bolsa, gerar" python3 "$E/gerar_pintura_bolsa.py" montar "$C"
 p "pintura de bolsa" mod univo_bolsa
+fi
+for _ in $(seq 180); do pgrep -x weidu > /dev/null || break; sleep 5; done # o corrigir_textos.py recusa com WeiDU de outra sessao aberto (parou a de 25/12, 21h53)
 p "textos" python3 "$F/corrigir_textos.py" "$C" --aplicar
+p "guia de missoes (P184), com os numeros de texto desta montagem" python3 "$F/missoes.py" "$C" --aplicar
+p "grafia do override (P197), sempre o ultimo: o WeiDU regrava na grafia do mod" python3 "$E/grafia_override.py" "$C" --aplicar
 echo "$(date +%T) INSTALADO"
 JOGO=$C bash "$F/provar_final.sh" leitura; r=$?
 python3 "$E/gerar_pintura_bolsa.py" conferir "$C" || r=1

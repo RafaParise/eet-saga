@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """provar_tela_criacao.py COPIA DESTINO --base SAVE [--racas 1,2] [--classes 11] [--so-comparar] - P206, numa COPIA: as classes e os kits que a tela de criacao MOSTRA, com foto, clicando.
-Para cada raca (numero da linha na tela): foto da lista de classes; entra em cada classe e fotografa a lista de kits. O proprio jogo anota o que pos na lista
+Para cada raca (numero da linha na tela, 1 a 7: as racas novas vem depois e tem regra propria, a do livro): foto da lista de classes; entra em cada classe e fotografa a lista de kits. O proprio jogo anota o que pos na lista
 (numero, texto e raca/classe da hora), e isso e conferido com a CLSRCREQ.2DA (classes) e as K_CLASSE_RACA.2DA (kits).
 Saida 0 = tudo o que a tabela oferece apareceu, uma vez so; 1 = falta, sobra ou nome repetido; 2 = raca ou classe pedida que a partida nao chegou a mostrar.
 """
@@ -50,13 +50,20 @@ PRONTO, VOLTA = w(284, 501, 1.5), w(148, 501, 1.5)
 NOVO = f"{f.MENU} clique:390,315 espera:4 clique:390,315 espera:7"
 
 
+LINHAS = (2, 12, 6, 3, 11, 1, 4, 5, 19, 20, 21)  # numero da classe em cada linha da lista; as multiclasses vem depois e nao tem kit
+OUTRA = "clique:640,674 espera:1.5"  # o Voltar da pagina: a raca escolhida so se troca voltando a etapa
+
+
 def passos(racas, classes):
     out = [passo(1), w(148, 128), PRONTO, PRONTO]
     for r in racas:
-        out += [passo(2), linha(r), f"foto:raca{r}", PRONTO, passo(3), f"foto:r{r}-classes"]
-        for i in classes:
-            out += [linha(i), PRONTO, f"foto:r{r}-c{i}", VOLTA, f"foto:r{r}-c{i}-volta", passo(3)]
-        out += [w(148, 200, 1, "desce"), f"foto:r{r}-classes-fim", VOLTA, f"foto:r{r}-sai"]  # a lista das multiclasses passa da janela
+        out += [passo(2), linha(r), f"foto:raca{r}", PRONTO, passo(3), f"log:UVREF.classes.{r}.", "espera:1", f"foto:r{r}-classes"]
+        for i in classes:  # a foto espera o jogo anotar a lista: com a maquina cheia a espera fixa fotografava a tela anterior
+            if LINHAS[i - 1] == 21:  # xama: a tabela so tem a propria classe, e o jogo pula a pagina de kits. Fica por ultimo: a classe ja sai escolhida
+                out += [linha(i), f"foto:r{r}-c{i}", PRONTO, f"foto:r{r}-c{i}-depois"]
+                return " ".join(out)
+            out += [linha(i), PRONTO, f"log:UVREF.kits.{r}.{LINHAS[i - 1]}.", "espera:1", f"foto:r{r}-c{i}", VOLTA]
+        out += [w(148, 200, 1, "desce"), f"foto:r{r}-classes-fim", VOLTA, OUTRA]  # a lista das multiclasses passa da janela
     return " ".join(out)
 
 
@@ -119,7 +126,7 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--base", type=Path)
     ap.add_argument("--racas", type=lambda s: [int(x) for x in s.split(",")], default=[1])
-    ap.add_argument("--classes", type=lambda s: [int(x) for x in s.split(",")], default=[1])
+    ap.add_argument("--classes", type=lambda s: [int(x) for x in s.split(",") if x], default=[1], help="'' = so a lista de classes")
     ap.add_argument("--so-comparar", action="store_true")
     o = ap.parse_args(argv)
     if not o.so_comparar:
@@ -131,8 +138,9 @@ def main(argv=None):
         print(q, RACAS[r][0], CLASSES[k][0] if k else "", len(itens), ", ".join(t for _, _, t in itens))
     ruim = julgar(visto, o.copia / "override")
     racas, kits = {r for q, r, _, _ in visto if q == "classes"}, {(r, k) for q, r, k, _ in visto if q == "kits"}
-    falta = len(racas) < len(o.racas) or len(kits) < len(o.racas) * len(o.classes)
-    print(*(f"DEFEITO: {x}" for x in ruim), f"{len(racas)} de {len(o.racas)} raca(s) e {len(kits)} de {len(o.racas) * len(o.classes)} lista(s) de kits vistas, {len(ruim)} defeito(s)", sep="\n")
+    pede = len(o.racas) * sum(1 for i in o.classes if LINHAS[i - 1] != 21)
+    falta = len(racas) < len(o.racas) or len(kits) < pede
+    print(*(f"DEFEITO: {x}" for x in ruim), f"{len(racas)} de {len(o.racas)} raca(s) e {len(kits)} de {pede} lista(s) de kits vistas, {len(ruim)} defeito(s)", sep="\n")
     return 1 if ruim else 2 if falta else 0
 
 

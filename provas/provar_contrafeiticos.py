@@ -11,7 +11,8 @@ A regra do motor (lida no executavel em 25/12):
   229, 230  escolhem o de MAIOR nivel (nivel 0 nunca) ate o parametro 1 e tiram tudo o que veio da mesma magia
   337       tira todos daquele numero de efeito
   200, 201, 259   seguram o contrafeitico do nivel que citam e perdem esse tanto de niveis (Desvio 12 vira 7 com um Fender, nivel 5); em 0 a magia inteira cai. Nivel 10 (Golpe de Feitico) passa
-  226       segura um e cai (Escudo de Feitico). 204 (Imunidade: Abjuracao) NAO segura contrafeitico: o Golpe de Feitico a tirou (visto em jogo)
+  226       segura um e cai (Escudo de Feitico)
+  204       (Imunidade: Abjuracao) segura o contrafeitico da escola dela e nao se gasta; o Golpe de Feitico, de poder 10, passa (os dois vistos em jogo)
 Uso: python3 provar_contrafeiticos.py COPIA DESTINO --casos censo
      python3 provar_contrafeiticos.py COPIA DESTINO --casos niveis      (o Remover Magia de seis niveis contra magia de nivel 20)
      python3 provar_contrafeiticos.py COPIA DESTINO [--casos nada,SPWI513] [--so-comparar] [--listar]
@@ -150,7 +151,7 @@ def barra(e, tira, contra):
     op, _, p1, p2, *_ = e
     _, escola, tipo = contra
     alvo_op, _, _, pw = tira
-    return op == 101 and p2 == alvo_op or op == 102 and p1 == pw or op in GASTA and p2 == pw or op in (205, 226) and p2 == tipo or op == 223 and p2 == escola
+    return op == 101 and p2 == alvo_op or op == 102 and p1 == pw or op in GASTA and p2 == pw or op in (205, 226) and p2 == tipo or op == 223 and p2 == escola or op == 204 and p2 == escola and pw < 10
 
 
 def gastar(efs, tira, contra):
@@ -220,7 +221,7 @@ def jogar(o, casos):
                 time.sleep(15)  # solta a vaga: o limite de partidas e das sessoes somadas
             for y in p.rodar(o.copia, o.destino, {c: fases(*z)}, passos, base=base, juntos=1)[c]:
                 if y.startswith(("ERRO", "nao")):
-                    print(f"{c}: {y}")
+                    print(f"{c}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)  # queda nao e "sem prova": e defeito a investigar
     finally:
         for n in arq:
             (o.copia / "override" / n).unlink(missing_ok=True)
@@ -244,6 +245,11 @@ def ler_censo(o, gente):
     return censo, falta
 
 
+def dura_ate(e, relogio):
+    """o efeito ainda vale no 2o save? O relogio do save conta segundos e a hora de vencer, quadros (15 por segundo); 2 s de folga"""
+    return e[4] in (1, 2, 9) or e[5] > (relogio + 2) * 15
+
+
 def julgar(x, contra, gente, ss, solto=()):
     """[(certo?, bicho, feiticos, texto)] e o quadro {feitico: (efeitos antes, efeitos depois)}. solto: {(feitico, op)} que some sozinho no controle"""
     out, quadro = [], {}
@@ -258,7 +264,7 @@ def julgar(x, contra, gente, ss, solto=()):
             out.append((None, g, sp, "nao estava no save"))
             continue
         # efeito com prazo vencido no 2o save nao prova nada
-        fa = [e for e in efeitos(antes[g]) if e[4] in (1, 2, 9) or e[5] > t + 15]
+        fa = [e for e in efeitos(antes[g]) if dura_ate(e, t)]
         fd = efeitos(depois[g])
         chave = lambda e: (e[0], e[2], e[3], e[10])  # noqa: E731
         passa = [z for z in tira if not any(barra(e, z, eu) for e in fa)]

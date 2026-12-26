@@ -42,7 +42,9 @@ def test_um_so_nunca_escolhe_nivel_zero():
 def test_quem_barra():
     eu = ("X", 1, 4)
     assert pr.barra(ef(op=205, p2=4), (230, 8, 1, 5), eu) and not pr.barra(ef(op=205, p2=1), (230, 8, 1, 5), eu)
-    assert not pr.barra(ef(op=204, p2=1), (221, 9, 2, 5), eu) and pr.barra(ef(op=101, p2=230), (230, 8, 1, 5), eu)
+    # Imunidade: Abjuracao segura o Fender (poder 5) e nao o Golpe de Feitico (poder 10): os dois vistos em jogo em 25/12
+    assert pr.barra(ef(op=204, p2=1), (221, 9, 2, 5), eu) and not pr.barra(ef(op=204, p2=1), (221, 9, 1, 10), eu) and not pr.barra(ef(op=204, p2=5), (221, 9, 2, 5), eu)
+    assert pr.barra(ef(op=101, p2=230), (230, 8, 1, 5), eu)
 
 
 def test_escudo_de_feitico_barra_o_fender_pelo_tipo_15():
@@ -82,3 +84,9 @@ def test_toda_partida_com_contrafeitico_marca_o_lance_e_grava_de_novo():
         assert sum("'lancado'" in x for x in texto) == vezes - 1, contra
     espera = lambda q: sum(ms for ms, _ in pr.fases(gente, q))  # noqa: E731
     assert espera("nada") == espera("SPWI321")
+
+
+def test_efeito_que_vence_antes_do_segundo_save_nao_conta():
+    e = lambda modo, fim: (248, 3, 0, 0, modo, fim, 1, 1, 20, 1, "SPCL906")  # noqa: E731
+    assert not pr.dura_ate(e(4096, 31823), 2123)  # visto em jogo: vencia em 2121 s
+    assert pr.dura_ate(e(4096, 36179), 2123) and pr.dura_ate(e(9, 0), 2123)

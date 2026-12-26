@@ -35,6 +35,9 @@ function uvGuiaMonta()
 		for _, d in ipairs(uvGuiaDados) do
 			if aqui and d.jogo == aqui.jogo then table.insert(lugares, d) end
 		end
+		for _, d in ipairs(uvGuiaEquipe or {}) do -- as dos companheiros e as que acontecem em muitos lugares
+			if aqui and d.jogo == aqui.jogo then table.insert(lugares, d) end
+		end
 	end
 	local grupos, vista = {{}, {}, {}}, {}
 	for _, d in ipairs(lugares) do
@@ -42,7 +45,7 @@ function uvGuiaMonta()
 			if not vista[m[1]] then
 				vista[m[1]] = true
 				local e = uvGuiaEstado(m[1])
-				table.insert(grupos[e == 1 and 1 or e == 0 and 2 or 3], {missao = m[1], quem = m[2], estado = e, lugar = d.nome})
+				table.insert(grupos[e == 1 and 1 or e == 0 and 2 or 3], {missao = m[1], quem = m[2], estado = e, lugar = d.nome, anda = d.andam})
 			end
 		end
 	end
@@ -73,7 +76,7 @@ function uvGuiaLinha(i)
 	if x.estado == 1 then return 'Em curso: ' .. uvGuiaTexto(x.missao) .. lugar end
 	if uvGuiaAberta[x.missao] then
 		local quem = uvGuiaTexto(x.quem)
-		return uvGuiaTexto(x.missao) .. (quem ~= '' and (': procure ' .. quem) or ': procure pelo lugar') .. lugar
+		return uvGuiaTexto(x.missao) .. (quem ~= '' and ((x.anda and ': missão de ' or ': procure ') .. quem) or x.anda and ': pode começar em vários lugares' or ': procure pelo lugar') .. lugar
 	end
 	return 'Por descobrir' .. lugar .. '. Clique para ver a pista.'
 end
