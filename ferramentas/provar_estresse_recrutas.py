@@ -33,6 +33,7 @@ E = p.r.eval_
 # sem inimigo por perto: em 25/12 a AR5200 matou a Alora, o Tiax e o Quayle (equipamento de morto cai no chao) e a IW1000 tem 37 goblins
 AREAS = {"bg1": "BG2700", "sod": "BD1000", "bg2": "AR0300", "tob": "AR5500", "iwd1": "ID1000", "iwd2": "IW1100"}
 POR_PARTIDA, BLOCOS, ORDENS, MINIMO = 10, 5, 8, 8  # MINIMO = trocas com a equipe cheia, por partida
+CHEFE = "none"  # o nome interno do protagonista no save
 MARCA = "UVBLOCO"  # vai em cada save: a janela de troca para o relogio do jogo, e tres saves seguidos tinham a mesma hora (25/12)
 GANCHOS = {"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}
 # classe e raca, kit, niveis, atributos: o que entrar e sair da equipe nao pode mudar
@@ -106,8 +107,54 @@ function uvEspera(quem)  -- a ordem de entrar so conta quando a pessoa entrou ou
   end
   uvEsperas = 0
 end
-function uvOrdem(quer, nome, nomes, f)
-  if uvDentro(nome, nomes) == quer then uvLog('dispensada ' .. (quer and 'entra ' or 'sai ') .. nome) else f() end
+-- a ordem sorteada serve de ponto de partida: se ela nao serve a quem o sorteio disse, vai para o seguinte da lista a quem serve. O sorteio nao sabe quem entrou ou saiu
+-- pela conversa: no BG2 de 25/12 o Yoshimo e a Viconia entraram sozinhos e 24 linhas de ordem se perderam
+uvGente, uvVez, uvSaindo = {}, {}, nil
+function uvAcha(dentro, nome, usados)
+  local ini = 1
+  for i, g in ipairs(uvGente) do if g.nome == nome then ini = i end end
+  for k = 0, #uvGente - 1 do
+    local g = uvGente[(ini - 1 + k) % #uvGente + 1]
+    if not usados[g.nome] and uvDentro(g.nome, g.nomes) == dentro then return g end
+  end
+end
+function uvChama(o, plano)
+  local usados = {}
+  uvVez = {}
+  for _, nome in ipairs(plano) do
+    local g = uvAcha(false, nome, usados)
+    if g then
+      usados[g.nome] = true
+      uvVez[#uvVez + 1] = g
+      uvLog('ordem ' .. o .. ' ' .. g.nome)
+      g.vem()
+    else uvLog('dispensada entra ' .. nome) end
+  end
+end
+function uvJunta(vaivem)
+  for _, g in ipairs(uvVez) do
+    if uvDentro(g.nome, g.nomes) then uvLog('dispensada entra ' .. g.nome) else
+      uvA('ActionOverride("' .. g.nome .. '",JoinParty())')
+      if vaivem then uvA('ActionOverride("' .. g.nome .. '",LeaveParty())') end
+    end
+  end
+end
+function uvDaVez() local q = {} for _, g in ipairs(uvVez) do q[g.nome] = g.nomes end return q end
+function uvManda(nome)
+  uvSaindo = uvAcha(true, nome, {})
+  if not uvSaindo then uvLog('dispensada sai ' .. nome) return end
+  uvLog('ordem sai ' .. uvSaindo.nome)
+  uvA('ActionOverride("' .. uvSaindo.nome .. '",LeaveParty())')
+end
+function uvEsperaSair()  -- ve a pessoa FORA: depois disso ela pode voltar, se a conversa de despedida responder "venha comigo" (Ajantis, 25/12)
+  local g = uvSaindo
+  if not g then return end
+  if uvDentro(g.nome, g.nomes) then
+    uvEsperas = uvEsperas + 1
+    if uvEsperas <= 40 then uvN, uvQ = uvN - 1, Infinity_GetClockTicks() + 300 return end
+    uvLog('nao saiu ' .. g.nome)
+  else uvLog('saiu ' .. g.nome) end
+  uvEsperas, uvSaindo = 0, nil
 end
 """
 
@@ -178,9 +225,10 @@ def fases(area, postos, gente, blocos, no_save, pedra, nomes, calma=1):
     onde = {q: postos[1 + i] for i, q in enumerate(gente)}
     chama = lambda q: E(f'MoveGlobal("{area}","{q}",[{onde[q][0]}.{onde[q][1]}])')  # noqa: E731
     lista = lambda q: "{" + ",".join(f"[[{x}]]" for x in nomes[q]) + "}"  # noqa: E731
-    so_se = lambda q, quer, x: f"uvOrdem({quer}, '{q}', {lista(q)}, function() {x} end)"  # noqa: E731
+    da_lua = lambda z: "{" + ",".join(f"'{q}'" for q in z) + "}"  # noqa: E731
     calmo = lambda vaga, x: f"if uvPreso({vaga}) then return end " + x  # noqa: E731
-    out = [(12000, f"uvA('SetGlobal(\"UVP166\",\"GLOBAL\",1)') uvC:MoveToArea('{area}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x0}.{y0}]))"))]
+    quem_e = "uvGente = {" + ",".join(f"{{nome='{q}', nomes={lista(q)}, vem=function() {chama(q)} end}}" for q in gente) + "} "
+    out = [(12000, quem_e + f"uvA('SetGlobal(\"UVP166\",\"GLOBAL\",1)') uvC:MoveToArea('{area}')"), (2500, E(f"ActionOverride(Player1,JumpToPoint([{x0}.{y0}]))"))]
     for q, arq in gente.items():
         out.append((400, chama(q) if q in no_save else f"C:CreateCreature('{arq}') " + um(q, f"JumpToPoint([{onde[q][0]}.{onde[q][1]}])")))
     out += [(2500, E(f'ActionOverride(Player1,ReallyForceSpell("{q}",WIZARD_STONE_TO_FLESH))')) for q in gente if q in pedra]
@@ -191,16 +239,16 @@ def fases(area, postos, gente, blocos, no_save, pedra, nomes, calma=1):
                 out.append((600, calmo(vaga, f"if characters then worldScreen:SwapPortraits({1 + vaga % 5}, {1 + vaga // 5 % 5}) end")))
                 continue
             if o == "sai":
-                out.append((1200, calmo(vaga, so_se(quem[0], "false", um(quem[0], "LeaveParty()")))))
+                out += [(1200, calmo(vaga, f"uvManda('{quem[0]}')")), (300, "uvEsperaSair()")]
                 continue
-            out.append((400, calmo(vaga, " ".join(so_se(q, "true", chama(q)) for q in quem))))  # quem foi dispensado pode ter ido para a estalagem dele
-            out.append((1200 * calma, calmo(vaga, " ".join(so_se(q, "true", um(q, "JoinParty()") + (" " + um(q, "LeaveParty()") if o == "vaivem" else "")) for q in quem))))
+            out.append((400, calmo(vaga, f"uvChama('{o}', {da_lua(quem)})")))  # quem foi dispensado pode ter ido para a estalagem dele
+            out.append((1200 * calma, calmo(vaga, f"uvJunta({'true' if o == 'vaivem' else 'false'})")))
             if o != "vaivem":
-                out.append((300, "uvEspera({" + ",".join(f"['{q}']={lista(q)}" for q in quem) + "})"))
+                out.append((300, "uvEspera(uvDaVez())"))
             out.append((1300 * calma, f"uvPega({vaga})"))
         out += [(1500, "uvPega(1)"), (4500, calmo(1, E(f'SetGlobal("{MARCA}","GLOBAL",{b + 1})') + " " + salva)), (300, f"uvLog('bloco{b}')")]
-        if b == 1:  # o 3o save rapido da partida
-            out += [(1000, E('SetGlobal("UVSUJO","GLOBAL",1)')), (14000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-3')"), (300, "uvLog('recarregou')")]
+        if b == 1:  # o 3o save rapido da partida. Recarrega so com a janela fechada: quem saiu e voltou pela conversa abre a janela aqui, e recarregar por cima dela a deixava presa (Sarevok, IWD2, 25/12)
+            out += [(1000, E('SetGlobal("UVSUJO","GLOBAL",1)')), (14000, calmo(1, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida-3')")), (300, "uvLog('recarregou')")]
     return [(ms, "uvSolta() " + x) for ms, x in out] + [(500, "uvLog('fim')")]
 
 
@@ -263,15 +311,58 @@ def ler_puladas(linhas):
     return dict(out)
 
 
-def conferir(saves, blocos, gente, tirados, puladas={}):  # noqa: B006 (so leitura)
-    """[problema]. saves = [chegada, bloco 0, ...]; tirados = {bloco: [retrato de quem saiu pela tela]}"""
+def ler_ordens(linhas, blocos):
+    """([bloco], {bloco: {nome}}): as ordens que a prova DEU, pelo jogo.log (o sorteio so diz por quem comecar), e quem ela viu fora da equipe depois de mandar sair"""
+    ordens, sairam, b = [[] for _ in range(blocos)], collections.defaultdict(set), 0
+    for x in linhas:
+        if b < blocos and (m := re.match(r"ordem (entra|dois|vaivem|sai) (\S+)", x)):
+            ordens[b].append((m[1], [m[2]], 0))
+            if m[1] == "sai":
+                sairam[b].discard(m[2].lower())
+        elif m := re.match(r"saiu (\S+)", x):
+            sairam[b].add(m[1].lower())
+        elif m := re.match(r"bloco(\d+)$", x):
+            b = int(m[1]) + 1
+    return ordens, dict(sairam)
+
+
+def tira_sozinho(l, arq):
+    """{item} que o script da propria pessoa destroi (DestroyItem, 169): a Shar-Teel larga o monhp1 do duelo assim que entra na equipe, como no original"""
+    cre, out = l.ler(arq, "cre"), set()
+    for a in range(0x248, 0x270, 8):
+        try:
+            bcs = l.ler(res(cre[a:a + 8]), "bcs") if cre[a] else b""
+        except (KeyError, FileNotFoundError):
+            continue
+        for x in (bcs or b"").split(b"AC\n"):
+            if m := re.match(rb'\s*169OB.*?"([^"]+)" ""\s*$', x, re.S):
+                out.add(m[1].decode("latin1").lower())
+    return out
+
+
+def criticos_de(l, save):
+    """{item} critico entre os que as pessoas do save levam"""
+    out = set()
+    for i in {i for z in save["todos"].values() for _, x in z for i in x["itens"]}:
+        try:
+            if struct.unpack_from("<I", l.ler(i, "itm"), 0x18)[0] & 1:
+                out.add(i)
+        except (KeyError, FileNotFoundError, TypeError, struct.error):
+            continue
+    return out
+
+
+def conferir(saves, blocos, gente, tirados, puladas={}, sairam={}, proprios={}, criticos=()):  # noqa: B006 (so leitura)
+    """[problema]. saves = [chegada, bloco 0, ...]; tirados = {bloco: [retrato de quem saiu pela tela]}; sairam = {bloco: {nome}} vistos fora; proprios = {nome: {item que o script dele tira}};
+    criticos = {item} que o motor passa ao protagonista quando o dono sai da equipe (marca 1 da ficha): so vale se estiver mesmo com ele"""
     ruim, gente = [], [q.lower() for q in gente]
     base = {q: len(saves[0]["todos"].get(q, [])) for q in gente}
     ruim += [f"chegada: {q} nao veio" for q, n in base.items() if not n]
     if ruim:
         return ruim
+    chefe = lambda s: collections.Counter(i for _, x in s["todos"].get(CHEFE, []) for i in x["itens"])  # noqa: E731
     for b, s in enumerate(saves[1:]):
-        nome = f"bloco{b}"
+        nome, ganhou = f"bloco{b}", chefe(s) - chefe(saves[0])
         if len(s["equipe"]) > 6:
             ruim.append(f"{nome}: {len(s['equipe'])} pessoas na equipe")
         ruim += [f"{nome}: {q} tem {n} lugares na equipe" for q, n in collections.Counter(s["equipe"]).items() if n > 1]
@@ -286,7 +377,14 @@ def conferir(saves, blocos, gente, tirados, puladas={}):  # noqa: B006 (so leitu
             ruim += [f"{nome}: {q} mudou {k}: {antes['fixo'][k].hex()} -> {agora['fixo'][k].hex()}" for k in antes["fixo"] if antes["fixo"][k] != agora["fixo"][k]]
             # o amuleto da Hexxat troca de arquivo sozinho com o tempo (ohhexam1 a 4)
             a, d = (collections.Counter(re.sub(r"^ohhexam\d$", "ohhexam", i) for i in x["itens"]) for x in (antes, agora))
-            if a != d:
+            for i in proprios.get(q, ()):
+                if a[i] > d[i]:
+                    a[i] = d[i]
+            for i in a - d:
+                passou = min(a[i] - d[i], ganhou[i]) if i in criticos else 0
+                a[i] -= passou
+                ganhou[i] -= passou
+            if +a != +d:
                 ruim.append(f"{nome}: {q} itens: faltam {sorted((a - d).elements())}, a mais {sorted((d - a).elements())}")
         for q, o in ultimas(blocos[b]).items():
             q = q.lower()
@@ -294,7 +392,7 @@ def conferir(saves, blocos, gente, tirados, puladas={}):  # noqa: B006 (so leitu
                 continue
             if o == "entra" and q not in s["equipe"] and s["todos"].get(q) and not s["todos"][q][0][1]["retratos"] & set(tirados.get(b, [])):
                 ruim.append(f"{nome}: {q} foi chamado e nao esta na equipe")
-            if o == "sai" and q in s["equipe"]:
+            if o == "sai" and q in s["equipe"] and q not in sairam.get(b, ()):
                 ruim.append(f"{nome}: {q} foi dispensado e continua na equipe")
     return ruim
 
@@ -362,8 +460,10 @@ def main(argv=None):
         tirados = ler_tirados(linhas)
         trocas = sum(map(len, tirados.values()))
         puladas = sum(x.startswith(("dispensada ", "nao atendeu ")) for x in linhas)
-        z = conferir(saves, planos[j], grupos[j], tirados, ler_puladas(linhas))
-        print(f"{j} ({AREAS[j]}): {sum(map(len, planos[j][:a.ate]))} ordens em {len(grupos[j])} pessoas, {trocas} trocas com a equipe cheia, equipe nos saves {[len(s['equipe']) for s in saves]}: "
+        ordens, sairam = ler_ordens(linhas, a.ate)
+        dadas = sum(map(len, ordens))
+        z = conferir(saves, ordens, grupos[j], tirados, ler_puladas(linhas), sairam, {q.lower(): tira_sozinho(l, fichas[q]) for q in grupos[j]}, criticos_de(l, saves[0]))
+        print(f"{j} ({AREAS[j]}): {dadas} ordens em {len(grupos[j])} pessoas, {trocas} trocas com a equipe cheia, equipe nos saves {[len(s['equipe']) for s in saves]}: "
               + (f"{len(z)} problema(s)" if z else "certo"))
         print(*(f"  {x}" for x in z), sep="\n", end="\n" if z else "")
         ruim += len(z)
@@ -371,8 +471,8 @@ def main(argv=None):
         if any(s["sujo"] for s in saves[3:]) or "recarregou" not in linhas:
             print(f"{j}: SEM PROVA, a recarga nao aconteceu")
             falta += 1
-        elif puladas > sum(map(len, planos[j][:a.ate])) // 4:
-            print(f"{j}: SEM PROVA, a prova pulou {puladas} ordens")
+        elif puladas > dadas // 4:  # sem nenhuma ordem no log, `trocas` reprova
+            print(f"{j}: SEM PROVA, a prova pulou {puladas} de {dadas} ordens")
             falta += 1
         elif trocas < MINIMO:
             print(f"{j}: SEM PROVA, {trocas} trocas com a equipe cheia, o minimo e {MINIMO}")

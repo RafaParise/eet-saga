@@ -90,3 +90,19 @@ def test_efeito_que_vence_antes_do_segundo_save_nao_conta():
     e = lambda modo, fim: (248, 3, 0, 0, modo, fim, 1, 1, 20, 1, "SPCL906")  # noqa: E731
     assert not pr.dura_ate(e(4096, 31823), 2123)  # visto em jogo: vencia em 2121 s
     assert pr.dura_ate(e(4096, 36179), 2123) and pr.dura_ate(e(9, 0), 2123)
+
+
+def test_sem_forma_1_fica_so_a_ultima_do_nivel_1_em_diante():
+    import struct
+    formas = [bytes([1]) + bytes(15) + struct.pack("<H", n) + bytes(12) + struct.pack("<HH", 1, i) + bytes(6) for i, n in enumerate((1, 2))]
+    b = bytes(0x64) + struct.pack("<IHIHH", 0x72, 2, 0x72 + 80, 0, 0) + b"".join(formas) + b"A" * 48 + b"B" * 48
+    assert len(formas[0]) == 40
+    c = pr.sem_forma_1(b)
+    h, n, o = struct.unpack_from("<IHI", c, 0x64)
+    nivel, quantos, primeiro = struct.unpack_from("<H", c, h + 0x10)[0], *struct.unpack_from("<HH", c, h + 0x1E)
+    assert (n, nivel, quantos, c[o + 48 * primeiro:o + 48 * primeiro + 1]) == (1, 1, 1, b"B")
+
+
+def test_o_clerigo_entra_na_prova_pela_copia_sem_a_forma_1():
+    acoes = " ".join(x for _, x in pr.fases([("uva0", ["SPWI408"])], "SPPR303"))
+    assert "UVPR303" in acoes and '"SPPR303"' not in acoes

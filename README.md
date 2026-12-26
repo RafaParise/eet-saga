@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 106 de 221 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 106 de 222 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -160,7 +160,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Trolls e revenants que não morrem** | Relato no Icewind Dale 1 convertido: caem e nunca morrem | Causa provável localizada num anel sem o efeito certo; em prova | P169 📋 |
 | **Torre de Vigia sem monstros** | No primeiro andar nada nasce, por uma combinação de mods | Bloco do roteiro localizado; conserto por fazer | P169 📋 P176 🔨 |
 | **Chefes que somem ou não atacam** | Purvis, Vaarglan, a saída da casa do Malavon, o Templo de Tempus | Purvis e Malavon certos em jogo; os outros em prova | P169 📋 |
-| **Save do começo da campanha** | O jogo gravava antes da abertura; carregar esse save começava tudo errado | A gravação espera a abertura acabar | P171 🔨, componente 1210 |
+| **Save do começo da campanha** | O jogo gravava antes da abertura; carregar esse save começava tudo errado | A gravação espera a abertura acabar | P171 🧪, componente 1210 |
 | **Passagens entre os jogos** | Uma falha aqui custa a saga inteira | Provadas com a mesma equipe; revisão geral em curso | P82 📋 |
 
 ## Defeitos de mods corrigidos
@@ -288,13 +288,15 @@ Ainda sem lugar nas seções acima.
 - P216 💡 Espada do Dorn: ícone, modelo na mão e boneco do Dorn iguais à foto dele (a espada já existe, mas nada bate com a foto)
 - P217 💡 Dois pacotes de palavras de feitiço ao mesmo tempo: o original (as palavras que ele pediu de volta no P16) fica em todos os recrutáveis e em todo personagem criado pelo jogador, desde o começo do jogo; inimigos e os outros personagens usam o outro pacote
 - P218 💡 Todas as variações dos dois pacotes de palavras de feitiço incluídas: cada escola de magia, homem e mulher, e cada voz que o pacote tiver
-- P219 📋 As palavras de feitiço aparecem na legenda quando o personagem conjura, nos dois pacotes de palavras (o original dele e o do jogo)
-- P220 📋 Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas
-- P221 📋 Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2)
+- P219 💡 As palavras de feitiço aparecem na legenda quando o personagem conjura, nos dois pacotes de palavras (o original dele e o do jogo)
+- P220 🔨 Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas
+- P221 💡 Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2)
+- P222 💡 Corpo ÚNICO de cada um dos 6 da equipe dele (a do jogo modificado que serviu de base): o boneco do mapa e o boneco de papel do inventário exatamente iguais às fotografias que ele mesmo criou
 - Componente 1250: Dormir, Palavras de Poder, Dissipar e os outros feitiços com limite voltam a funcionar em Legado de Bhaal
 - Componente 1270: Itens mal feitos consertados: armas que não contavam a perícia, textos que prometiam outra coisa
 - Componente 1280: Classes reforçadas só com o que os livros dão: monge, ladrão de classe única e discípulo do dragão
 - Componente 1290: Feitiços e itens com efeito que nunca agia, consertados: Lança de Alicórnio, Invulnerabilidade, nuvem do golem de ferro e golpe da sombra
+- Componente 1300: A janela de cada bolsa mostra o nome da bolsa
 
 # Por dentro do projeto
 
@@ -308,10 +310,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 221 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 84 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 222 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 85 componentes, um a um |
 
-Em números: 334 programas em Python e 852 testes automáticos.
+Em números: 336 programas em Python e 858 testes automáticos.
 
 ## Como o trabalho é conferido
 

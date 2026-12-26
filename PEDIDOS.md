@@ -5,13 +5,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 106 |
-| Provado em cópia | 13 |
+| Provado em cópia | 14 |
 | Em andamento | 38 |
-| Na fila | 20 |
+| Na fila | 17 |
 | Aguarda decisão | 2 |
-| Guardado para a versão 2 | 41 |
+| Guardado para a versão 2 | 44 |
 | Encerrado | 1 |
-| **Total** | **221** |
+| **Total** | **222** |
 
 ## ✅ Concluído (106)
 
@@ -124,7 +124,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P167 | Teste de estresse: milhares de poções e itens ao mesmo tempo | Na versão final: prova com milhares de itens e poções usados, guardados e largados; ficha, peso, pilhas e save certos no fim; saída 0 |
 | P170 | Icewind Dale: o gatilho do caminho certo para pegar a espada longa de paladino não dispara | Na versão final: o caminho percorrido em jogo dispara e a espada é pega, com foto; causa do defeito em docs |
 
-## 🧪 Provado em cópia (13)
+## 🧪 Provado em cópia (14)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -138,6 +138,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P142 | Revisar todos os personagens (recrutáveis, prontos, NPC), novos e originais, depois das mudanças de classe, raça e magia | Na versão final: auditar_fichas.py e auditar_tudo.py em 0 refeitos após as mudanças; cada recrutável subido de nível em jogo sem perder nem ganhar nada indevido |
 | P145 | Revisar todos os modelos de transformação (formas do druida, metamorfose, licantropia, avatar, Assassino e as demais) | Na versão final: lista por programa de toda magia, item e poder que troca o corpo: modelo existe e tem todos os movimentos, equipamento, ataques e ficha certos durante, e tudo volta igual ao terminar, gravar, carregar e morrer; cada forma em foto |
 | P154 | Revisar TODOS os feitiços: descrição errada, ou feitiço que não faz o que a descrição diz | Na versão final: 100% dos feitiços que se aprendem ou se ganham, numa tabela com o que o texto diz (nível, alcance, duração, área, salvamento, dano, bônus) contra o que o arquivo faz, por programa em 0 fora dos motivos escritos; os que só se vê em jogo lançados com prova; corrige-se o lado errado conforme o jogo original |
+| P171 | Save que o jogo grava sozinho ao começar uma campanha (ex.: Black Pits): carregar esse save tem de começar do jeito certo, com a cena de abertura e tudo no lugar, em vez de vir todo bugado | Na versão final: para CADA campanha do menu (BG1, SoD, BG2, ToB, Black Pits 1 e 2, IWD1, IWD2), programa começa um jogo novo, sai, carrega cada save que o jogo gravou sozinho no começo e compara com o jogo novo: cena de abertura vista, mesma área, mesma equipe, mesmos itens, ouro e variáveis, jogo respondendo a clique; saída 0 |
 | P172 | Pergaminho de Encontrar Familiar (Encontrar Demônio Serviçal, scrl6d) à venda em todos os lugares | Na versão final: toda loja que vende e já tem pergaminho, mais a do Black Pits 1 e a do 2, tem o scrl6d no estoque; programa conta 0 sem, em todos os jogos; compra feita numa loja de cada jogo e a magia aprendida; entra na versão final por fala dele de 25/12 (não na versão 2) |
 | P173 | Começo do Black Pits com todos os tipos de arma de arremesso no chão (ou armas conforme as perícias da equipe criada), para dar para vencer sem levar dano | Na versão final: Black Pits 1 e 2: no primeiro lugar em que a equipe anda, monte com adaga, machado, martelo, lança e dardo de arremesso, funda com balas e o resto do arsenal do P7; foto do monte aberto nos dois; conferir_arsenal.py em 0 nos dois; toda perícia que a criação oferece com pelo menos uma arma no monte |
 | P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
@@ -172,7 +173,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P152 | Citar para ele as magias iguais do Icewind Dale 2 | Docs com a lista das magias do IWD2 que já existem na saga (mesmo nome e nome trocado), com a diferença de números de cada uma, entregue a ele |
 | P160 | Dividir o trabalho do EET entre as sessões abertas no PC, sem uma atrapalhar a outra, para acelerar | Cada sessão com a sua cópia de prova e a sua lista, resultados devolvidos e lidos aqui, defeitos achados consertados ou anotados |
 | P165 | Teste de estresse: milhares de cliques, telas e comportamento errado | Na versão final: programa que dá milhares de cliques sorteados (semente gravada) em todas as telas, sem queda nem trava, com o save abrindo no fim; saída 0 |
-| P171 | Save que o jogo grava sozinho ao começar uma campanha (ex.: Black Pits): carregar esse save tem de começar do jeito certo, com a cena de abertura e tudo no lugar, em vez de vir todo bugado | Na versão final: para CADA campanha do menu (BG1, SoD, BG2, ToB, Black Pits 1 e 2, IWD1, IWD2), programa começa um jogo novo, sai, carrega cada save que o jogo gravou sozinho no começo e compara com o jogo novo: cena de abertura vista, mesma área, mesma equipe, mesmos itens, ouro e variáveis, jogo respondendo a clique; saída 0 |
 | P174 | Levantar todos os bugs conhecidos dos jogos originais (BG1, SoD, BG2, ToB, Black Pits, IWD1, IWD2 e o motor), na internet e nos fóruns, e pôr na auditoria | Docs/BUGS-CONHECIDOS.md com cada achado com link, data, o que causa, se existe na nossa versão (medido no arquivo ou em jogo, não por suposição), conserto ou motivo de não consertar; programa bugs_conhecidos.py na auditoria única, saída 0 na versão final; lista das fontes lidas e das que não abriram |
 | P175 | Levantar todos os bugs conhecidos de CADA mod instalado, na internet, nos fóruns e nos repositórios, e pôr na auditoria | Tabela com 100% dos mods do WeiDU.log da versão final: fonte lida, relatos abertos e fechados depois da nossa versão, e cada achado com link, data, o que causa, se existe na nossa versão (medido no arquivo ou em jogo, não por suposição), conserto ou motivo de não consertar; bugs_conhecidos.py em 0 |
 | P176 | Levantar bugs de combinações de mods (ordem de instalação, incompatibilidades, quedas com código e passos de solução) e pôr na auditoria | Tabela dos pares e ordens citados nas fontes que valem para os nossos mods, com cada achado com link, data, o que causa, se existe na nossa versão (medido no arquivo ou em jogo, não por suposição), conserto ou motivo de não consertar; bugs_conhecidos.py em 0 |
@@ -184,8 +184,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P196 | Item que, posto no inventário, não pode mais ser removido por estar mal feito | Na versão final: programa em 0 para item alcançável que não se largue, mova ou tire sem ser maldito de propósito (os malditos de verdade listados com o motivo); prova em jogo de vestir, tirar e largar um exemplar de cada caso consertado |
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
 | P199 | Classes fracas equilibradas só com o que os livros dão, sem inventar vantagem: revisar TODAS as classes e kits (discípulo de dragão, monge e ladrões são exemplos) | Na versão final: docs com 100% das classes e kits: cada característica do livro (edição, página), o que o jogo tem hoje e a decisão; programa em 0 para vantagem nossa sem fonte e para característica do livro que cabe no motor e falta; as do componente 670 e do Talents of Faerûn sem livro saem ou ganham fonte |
+| P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 
-## 📋 Na fila (20)
+## 📋 Na fila (17)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -206,9 +207,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 | P205 | Feitiços das classes novas e antigas corrigidos pela regra, como já feito nos outros; exemplo dele: o Escudo do Caos do mago selvagem | Na versão final: cada feitiço próprio de classe ou kit (os do mago selvagem primeiro) comparado com o livro: número, duração e efeito, com a página; programa em 0 para diferença sem motivo; Escudo do Caos e Escudo do Caos Melhorado medidos em jogo com surtos, antes e depois |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
-| P219 | As palavras de feitiço aparecem na legenda quando o personagem conjura, nos dois pacotes de palavras (o original dele e o do jogo) | Na versão final: programa lista 100% dos sons de conjuração em uso (cada escola, homem, mulher e cada voz dos dois pacotes) e cada um tem a legenda das palavras ditas; em jogo, com a legenda ligada, conjurar com um mago, um clérigo, uma mulher, um recrutável e um inimigo mostra as palavras certas daquele som, sem repetir nem atrasar o jogo; com a legenda desligada não mostra; saída 0 |
-| P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
-| P221 | Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2) | Na versão final: programa lista 100% das falas de cada pacote de voz do jogador e cada uma tem legenda em português que bate com o que se ouve; 0 sem legenda, 0 em inglês, 0 de outra fala; revisão feita e registrada por fala (texto oficial, ou transcrita e revisada); saída 0 |
 
 ## 💬 Aguarda decisão (2)
 
@@ -217,7 +215,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P42 | A mesma versão no celular | EET abre no A12 |
 
-## 💡 Guardado para a versão 2 (41)
+## 💡 Guardado para a versão 2 (44)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -262,6 +260,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P216 | Espada do Dorn: ícone, modelo na mão e boneco do Dorn iguais à foto dele (a espada já existe, mas nada bate com a foto) | Na versão final: Dorn recrutado; foto em jogo do ícone da espada, da figura do inventário e do boneco no mapa ao lado do retrato, iguais em forma e cor; saída 0 |
 | P217 | Dois pacotes de palavras de feitiço ao mesmo tempo: o original (as palavras que ele pediu de volta no P16) fica em todos os recrutáveis e em todo personagem criado pelo jogador, desde o começo do jogo; inimigos e os outros personagens usam o outro pacote | Na versão final: programa lista 100% dos conjuradores: recrutáveis (dos cinco jogos e dos mods) e personagens criados ou importados com o pacote original, desde o primeiro feitiço, todos os outros com o segundo, 0 trocado; quem é recrutado passa ao original e continua depois de gravar e carregar; ouvido em jogo, homem e mulher, um recrutável, um criado e um inimigo de cada; saída 0 |
 | P218 | Todas as variações dos dois pacotes de palavras de feitiço incluídas: cada escola de magia, homem e mulher, e cada voz que o pacote tiver | Na versão final: programa lista todos os sons de cada um dos dois pacotes e quem os usa; 0 som do pacote fora do jogo ou sem uso, sem motivo escrito; 0 conjuração muda; saída 0 |
+| P219 | As palavras de feitiço aparecem na legenda quando o personagem conjura, nos dois pacotes de palavras (o original dele e o do jogo) | Na versão final: programa lista 100% dos sons de conjuração em uso (cada escola, homem, mulher e cada voz dos dois pacotes) e cada um tem a legenda das palavras ditas; em jogo, com a legenda ligada, conjurar com um mago, um clérigo, uma mulher, um recrutável e um inimigo mostra as palavras certas daquele som, sem repetir nem atrasar o jogo; com a legenda desligada não mostra; saída 0 |
+| P221 | Legendas em português revisado para todas as falas dos pacotes de voz de todos os jogos adicionados (BG1, BG2, IWD1 e IWD2) | Na versão final: programa lista 100% das falas de cada pacote de voz do jogador e cada uma tem legenda em português que bate com o que se ouve; 0 sem legenda, 0 em inglês, 0 de outra fala; revisão feita e registrada por fala (texto oficial, ou transcrita e revisada); saída 0 |
+| P222 | Corpo ÚNICO de cada um dos 6 da equipe dele (a do jogo modificado que serviu de base): o boneco do mapa e o boneco de papel do inventário exatamente iguais às fotografias que ele mesmo criou | Na versão final: lista dos 6 com o que a foto dele mostra (rosto, cabelo, barba, pele, roupa, armadura, capacete, arma, escudo, jóias, cores); cada um com modelo próprio, que ninguém mais no jogo usa, no mapa (parado, andando, golpe, conjuração, queda, em todas as direções) e no inventário; folha com a foto, o boneco do mapa e o do inventário lado a lado, aprovada por ELE um por um; a equipe dele escolhida na tela de seleção já vem com esses corpos e continua com eles ao gravar, carregar, trocar de armadura, morrer e ressuscitar e passar de um jogo da saga ao outro; as fotos dele ficam byte a byte como ele fez; saída 0 |
 
 ## ➖ Encerrado (1)
 

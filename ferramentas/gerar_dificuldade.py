@@ -109,14 +109,14 @@ def precisa(a, nome):
     return out
 
 
-def dado(n, lados):
-    """[(soma, de, ate)] de n dados, em centesimos: divide uma duracao sorteada em faixas de chance"""
+def dado(n, faces):
+    """[(soma, de, ate)] de n dados com estas faces, em centesimos: divide uma duracao sorteada em faixas de chance"""
     p = {0: 1.0}
     for _ in range(n):
         q = {}
         for s, x in p.items():
-            for f in range(1, lados + 1):
-                q[s + f] = q.get(s + f, 0) + x / lados
+            for f in faces:
+                q[s + f] = q.get(s + f, 0) + x / len(faces)
         p = q
     ate, out, antes = 0.0, [], 0
     for s, q in sorted(p.items()):
@@ -135,11 +135,12 @@ def palavra(e, sombra):
     if e.op == 217:
         return [Efeito.novo(324, vida(20), VIDA_MAIOR, sombra), Efeito.novo(39, 0, e.p2, dura=30, **igual)], {}
     aux, chama = {}, [Efeito.novo(324, vida(90), VIDA_MAIOR, sombra)]
-    for i, (de, ate, dados) in enumerate(((0, 30, 4), (30, 60, 2), (60, 90, 1))):  # 4d4, 2d4 e 1d4 rodadas
+    # O texto promete 4d4, 2d4 e 1d4 rodadas, mas CUtil::UtilRandInt soma 1, 2 ou 3 ao dado e corta em 4: saem 8 a 16, 6 a 8, e sempre 4 (visto em jogo em 25/12)
+    for i, (de, ate, dados, faces) in enumerate(((0, 30, 4, (2, 3, 4, 4)), (30, 60, 2, (3, 4, 4, 4)), (60, 90, 1, (4,)))):
         nome = f"{sombra}{'ABC'[i]}"
         # a faixa de chance do motor vai de 0 a 99, com as duas pontas dentro
         aux[nome] = ([Efeito.novo(324, vida(de), VIDA_MENOR, nome)] if de else []) + [
-            Efeito.novo(45, dura=6 * soma, poder=e.poder, resiste=e.resiste, de=a, ate=b - 1 if b < 100 else 100) for soma, a, b in dado(dados, 4)]
+            Efeito.novo(45, dura=6 * soma, poder=e.poder, resiste=e.resiste, de=a, ate=b - 1 if b < 100 else 100) for soma, a, b in dado(dados, faces)]
         chama.append(Efeito.novo(326, vida(ate), VIDA_MENOR, nome, tempo=1, salva=e.salva, bonus=e.bonus, ate=e.ate, de=e.de))
     return chama, aux
 

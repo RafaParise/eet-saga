@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P166: prova de recrutas manda a ordem a quem ela serve, recarrega so com a janela fechada e segue o item crítico até o protagonista
+- P169: trolls e revenants do Icewind Dale 1 caem no golpe que os mataria (issue 29)
+- P222: as seis fotos da equipe dele como gabarito; componente 1300 (nome da bolsa); transcritor das palavras de feitiço; guia na prova final
 - P169: prova dos trolls le o inconsciente nos efeitos da ficha e a Imoen entra ja saudada
 - Conferencias: boneco ampliado, pintura por cima do menu e texto do P19 não são defeito; pedidos P219 a P221 (legenda das palavras de feitiço)
 - P217 e P218: dois pacotes de palavras de feitiço (versão 2)

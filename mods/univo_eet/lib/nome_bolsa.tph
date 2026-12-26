@@ -1,0 +1,28 @@
+// nome_bolsa.tph - P197: a placa da janela da bolsa mostra o nome da LOJA dela. Em 7 bolsas (RGWANDC1 e copias) ele aponta para a descricao, e um paragrafo sai espremido na placa; em outras 36 nao aponta para nada.
+// Toda bolsa (loja do tipo 5) com o nome vazio, ausente ou com mais de 60 letras passa a ter o nome do item dela. As outras nao mudam.
+COPY_EXISTING_REGEXP GLOB ~^.+\.sto$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x9b BEGIN
+    READ_LONG 0x08 tipo
+    PATCH_IF tipo = 5 BEGIN
+      READ_SLONG 0x0c nome
+      SET letras = 0
+      PATCH_IF nome >= 0 BEGIN
+        READ_STRREF 0x0c texto
+        SET letras = STRING_LENGTH ~%texto%~
+      END
+      PATCH_IF (letras = 0 OR letras > 60) AND FILE_EXISTS_IN_GAME ~%SOURCE_RES%.itm~ BEGIN
+        SET novo = 0 - 1
+        INNER_PATCH_FILE ~%SOURCE_RES%.itm~ BEGIN
+          PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+            READ_SHORT 0x1c categoria
+            PATCH_IF categoria = 36 BEGIN
+              READ_SLONG 0x0c novo
+              PATCH_IF novo < 0 BEGIN READ_SLONG 0x08 novo END
+            END
+          END
+        END
+        PATCH_IF novo >= 0 BEGIN WRITE_LONG 0x0c novo END
+      END
+    END
+  END
+BUT_ONLY

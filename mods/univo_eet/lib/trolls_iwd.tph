@@ -1,0 +1,21 @@
+// trolls_iwd.tph - P169 (IWD1_EET, issue 29): trolls, trolls da neve e revenants do Icewind Dale 1 caem no golpe que os mataria, como os do BG2.
+// O anel IDTRLREG so olhava a vida de tempos em tempos (efeito 232, condicao 19); o TROLLREG do BG2 tambem reage ao dano (condicao 11, feitico #TROLLRE).
+// Depois do IWD1_EET. Confere: provar_gatilhos_iwd.py COPIA DESTINO --casos trolls sai 0.
+ACTION_IF FILE_EXISTS_IN_GAME ~idtrlreg.itm~ AND FILE_EXISTS_IN_GAME ~idtrlreg.spl~ AND FILE_EXISTS_IN_GAME ~#trollre.spl~ BEGIN
+  COPY_EXISTING ~#trollre.spl~ ~override/idtrlre.spl~
+    READ_LONG 0x6a uv_fx
+    FOR (uv_p = uv_fx; uv_p + 0x30 <= SOURCE_SIZE; uv_p += 0x30) BEGIN
+      READ_ASCII uv_p + 0x14 uv_r
+      PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~trollreg~ BEGIN WRITE_ASCII uv_p + 0x14 ~idtrlreg~ #8 END
+    END
+  COPY_EXISTING ~idtrlreg.itm~ ~override~
+    SET uv_tem = 0
+    READ_LONG 0x6a uv_fx
+    FOR (uv_p = uv_fx; uv_p + 0x30 <= SOURCE_SIZE; uv_p += 0x30) BEGIN
+      PATCH_IF SHORT_AT uv_p = 232 AND LONG_AT (uv_p + 8) = 11 BEGIN SET uv_tem = 1 END
+    END
+    PATCH_IF !uv_tem BEGIN
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 232 target = 1 timing = 2 parameter2 = 11 special = 4 STR_VAR resource = ~idtrlre~ END
+    END
+  BUT_ONLY
+END

@@ -117,3 +117,65 @@ uvN = 10 uvEspera(quem) assert(uvN == 10 and log[1]:find('^nao atendeu anomen %(
 """)
     subprocess.run([luajit, tmp_path / "t.lua"], check=True)
     assert pe.ler_puladas(["bloco0", "nao atendeu Anomen (equipe: Aerie, , , , )"]) == {1: {"anomen"}}
+
+
+def test_quem_voltou_pela_conversa_nao_e_defeito_e_quem_nao_saiu_e():
+    linhas = ["ordem sai P7", "saiu P7", "bloco0", "ordem entra P1", "ordem sai P7", "nao saiu P7", "bloco1"]
+    ordens, sairam = pe.ler_ordens(linhas, 2)
+    assert ordens == [[("sai", ["P7"], 0)], [("entra", ["P1"], 0), ("sai", ["P7"], 0)]] and sairam == {0: {"p7"}, 1: set()}
+    s = [save([]), save(["p7"]), save(["p1", "p7"])]
+    assert pe.conferir(s, ordens, GENTE, {}, {}, sairam) == ["bloco1: p7 foi dispensado e continua na equipe"]
+
+
+def test_so_o_item_que_o_script_da_pessoa_tira_pode_faltar():
+    cre, bcs = bytearray(0x2D4), b'RE\n100AC\n169OB\n0 0 0 ""OB\nOB\n0 0 0 ""OB\nOB\n0 0 0 ""OB\n0 0 0 0 0"monhp1" "" AC\nAC\n30OB\n0 ""OB\n0 0 0 0 0"GLOBALoutro" "" AC\n'
+    cre[0x248:0x250] = b"sharteel"
+    l = type("L", (), {"ler": lambda self, n, tipo: bytes(cre) if tipo == "cre" else bcs})()
+    assert pe.tira_sozinho(l, "sharte") == {"monhp1"}
+    s = partida()
+    s[0]["todos"]["p2"] = [("BG2700", {**pessoa("p2"), "itens": ["monhp1", "sw1h01"]})]
+    assert pe.conferir(s, PLANO, GENTE, {}, proprios={"p2": {"monhp1"}}) == []
+    assert any("p2 itens: faltam ['monhp1']" in x for x in pe.conferir(s, PLANO, GENTE, {}))
+    s[1]["todos"]["p2"] = [("BG2700", {**pessoa("p2"), "itens": []})]
+    assert any("p2 itens: faltam ['sw1h01']" in x for x in pe.conferir(s, PLANO, GENTE, {}, proprios={"p2": {"monhp1"}}))
+
+
+def test_a_ordem_vai_para_quem_ela_serve(tmp_path):
+    luajit = shutil.which("luajit")
+    if not luajit:
+        pytest.skip("sem luajit")
+    (tmp_path / "t.lua").write_text("""
+equipe, log, mandou, uvN, uvQ, uvDito = {'Yoshimo'}, {}, {}, 10, 0, 0
+game = {GetCharacterOverflowCount = function() return 0 end}
+function Infinity_GetClockTicks() return 1000 end
+function Infinity_IsMenuOnStack() return false end
+function uvLog(t) log[#log + 1] = t end
+function uvA(t) mandou[#mandou + 1] = t end
+function Infinity_GetNumCharacters() return 1 + #equipe end
+function Infinity_GetPortraitTooltip(i) return i == 0 and 'Abdel' or equipe[i] end
+""" + pe.AJUDA + """
+local function g(n, x) return {nome = n, nomes = {x}, vem = function() uvLog('veio ' .. n) end} end
+uvGente = {g('yoshimo', 'Yoshimo'), g('neera', 'Neera'), g('coran', 'Coran')}
+uvChama('dois', {'yoshimo', 'neera'})  -- o Yoshimo ja entrou pela conversa: vai a Neera, e a segunda ordem nao a repete
+assert(table.concat(log, '|') == 'ordem dois neera|veio neera|ordem dois coran|veio coran')
+equipe = {'Yoshimo', 'Neera'} uvJunta(false)  -- a Neera entrou sozinha entre uma fase e outra
+assert(log[5] == 'dispensada entra neera' and #mandou == 1 and mandou[1]:find('coran",JoinParty'))
+uvManda('coran') assert(log[6] == 'ordem sai yoshimo' and mandou[2]:find('yoshimo",LeaveParty'))
+uvEsperaSair() assert(uvN == 9 and #log == 6)
+equipe = {'Neera'} uvN = 10 uvEsperaSair() assert(uvN == 10 and log[7] == 'saiu yoshimo')
+uvEsperaSair() assert(#log == 7)
+equipe = {} uvManda('coran') assert(log[8] == 'dispensada sai coran') uvEsperaSair() assert(#log == 8)
+""")
+    subprocess.run([luajit, tmp_path / "t.lua"], check=True)
+
+
+def test_item_critico_pode_ir_para_o_protagonista_mas_nao_sumir():
+    """a bag02_ da Neera, no BG2 de 25/12: o motor entrega ao protagonista o item critico de quem sai da equipe"""
+    s = partida()
+    for x in s:
+        x["todos"]["none"] = [("equipe", pessoa("none"))]
+    s[0]["todos"]["p2"][0][1]["itens"].append("bag02_")
+    assert any("faltam ['bag02_']" in x for x in pe.conferir(s, PLANO, GENTE, {}, criticos={"bag02_"}))
+    s[1]["todos"]["none"][0][1]["itens"].append("bag02_")
+    assert pe.conferir(s, PLANO, GENTE, {}, criticos={"bag02_"}) == []
+    assert any("faltam ['bag02_']" in x for x in pe.conferir(s, PLANO, GENTE, {}))

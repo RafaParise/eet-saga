@@ -5,7 +5,10 @@ Cada feitico adaptado cai em criaturas nos dois lados de cada limite dele (nivel
   com marca   como o 1250 deixa a ficha: o resultado tem de ser igual nas duas partidas
   sem marca   como era antes: em Legado de Bhaal TEM de sair diferente, senao a prova nao mede nada
 O Dissipar vai a parte, com VEZES criaturas por diferenca de nivel: a parcela que perde a magia tem de ser a mesma. Os .eff com teto (die, stun...) sao medidos so no normal: o motor honra o teto deles?
-Uso: python3 provar_dificuldade.py COPIA DESTINO [--casos normal,bhaal] [--so-comparar] [--so SPWI116,SPWI220]
+  --salva     o salvamento sempre PASSA: mostra a faixa de quem so muda pelo salvamento (Ordem, Caos, Jato de Cores, Controlar Mortos-vivos)
+  --de-verdade  em vez disso, feiticos LANCADOS (ReallyForceSpellRES) por quem tem nivel 20, longe uns dos outros, e a experiencia do protagonista por uma morte pela sombra
+Feitico com cor ou parte sorteada (Jato Prismatico) so compara os efeitos com teto; se o sorteio matou, nao conta.
+Uso: python3 provar_dificuldade.py COPIA DESTINO [--casos normal,bhaal] [--so-comparar] [--so SPWI116,SPWI220] [--salva | --de-verdade]
 Saida 0 = iguais; 1 = algo diferente; 2 = falta prova.
 """
 import argparse
@@ -40,17 +43,23 @@ def limites(a):
     return sorted(n for n in ns if 0 < n < 30), sorted(vs)
 
 
-def ficha(molde, nome, nivel, vida=NEUTRA, marca=None, geral=None):
+def ficha(molde, nome, nivel, vida=NEUTRA, marca=None, geral=None, salva=50, bondade=None, lado=None, xp=None):
     b = bytearray(pr.bicho(molde, nome))
     struct.pack_into("<HH", b, 0x24, vida, vida)
     b[0x234:0x237] = bytes([nivel, 1, 1])
-    b[0x54:0x59] = b"\x32" * 5  # 50: falha sempre, tambem com os 5 a menos da dificuldade
+    b[0x54:0x59] = struct.pack("b", salva) * 5  # 50 falha sempre, -20 passa sempre, tambem com os 5 a menos da dificuldade
+    if bondade:
+        b[0x27B] = bondade
+    if lado:
+        b[0x270] = lado
+    if xp:
+        struct.pack_into("<I", b, 0x14, xp)
     if geral:
         b[0x271] = geral
     return g.marcar(bytes(b), marca) if marca else bytes(b)
 
 
-def plano(k, d, estados, so=None):
+def plano(k, d, so=None, completo=True):
     """[(nome, feitico, nivel, vida, marcada, grupo)]"""
     out = []
     for n, t, a, _ in g.candidatos(k):
@@ -63,7 +72,7 @@ def plano(k, d, estados, so=None):
         for marcada in (True, False):
             for nivel, vida in [(x, NEUTRA) for x in ns if not vs] + [(x, y) for y in vs for x in ((3, 15) if marcada else (3,))]:
                 out.append((n, nivel, vida, marcada))
-    if not so:
+    if not so and completo:
         out += [(f, n, NEUTRA, m) for n, f in DISSIPA for m in (True, False) for _ in range(VEZES)]
         out += [(f"UVX{e}", n, NEUTRA, False) for e in "DS" for n in (3, 6, 14, 15)]
     return [(f"uvd{i:04}", *z) for i, z in enumerate(out)]
@@ -101,6 +110,15 @@ def feiticos_de_eff(k):
     return out
 
 
+def sorteado(a):
+    """ha efeito que so acontece em parte das vezes, fora a resistencia dos elfos?"""
+    return any((e.ate, e.de) != (100, 0) and e.op not in (318, 324) for _, es in a.habs for e in es)
+
+
+def com_teto(a):
+    return {e.op for _, es in a.habs for e in es if e.teto or e.piso}
+
+
 def jogar(o, k, gente, casos):
     molde, estados = mm.alvo(mm.gm.Leitor(o.copia), "a"), [g.ids(k.ler("splstate", "ids").decode("latin1"))[m] for m in g.MARCA]
     quem = bytearray(ficha(molde, QUEM, NIVEL))
@@ -108,7 +126,7 @@ def jogar(o, k, gente, casos):
     quem[0x273], quem[0x270] = 14, 4
     struct.pack_into("<I", quem, 0x10, struct.unpack_from("<I", quem, 0x10)[0] | SOZINHA)  # quem lanca tem o mesmo nivel nas duas partidas
     arq = {QUEM + ".cre": bytes(quem), **feiticos_de_eff(k)}
-    arq |= {n + ".cre": ficha(molde, n, nivel, vida, estados[min(nivel // g.SOBE, 3)] if m else None, 4 if f == "SPWI720" else None) for n, f, nivel, vida, m in gente}
+    arq |= {n + ".cre": ficha(molde, n, nivel, vida, estados[min(nivel // g.SOBE, 3)] if m else None, 4 if f == "SPWI720" else None, -20 if o.salva else 50, 0x11 if f == "SPPR715" else None) for n, f, nivel, vida, m in gente}
     passos = "log:UVREF.postos log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
     try:
         for n, b in arq.items():
@@ -158,6 +176,9 @@ def ler(o, gente, modo):
 
 def comparar(o, k, gente):
     a, b = ler(o, gente, "normal"), ler(o, gente, "bhaal")
+    arquivo = {n: x for n, t, x, _ in g.candidatos(k) if t == "spl"}
+    sorte = {f: com_teto(arquivo[f]) for f in {z[1] for z in gente} if f in arquivo and sorteado(arquivo[f])}
+    azar, vazio = 0, {}
     certo, ruim, falta, mudou, conta = 0, [], [], {}, {}
     for n, f, nivel, vida, m in gente:
         if n not in a or n not in b:
@@ -172,6 +193,12 @@ def comparar(o, k, gente):
             for modo, z in (("normal", ra), ("bhaal", rb)):
                 conta.setdefault((f, nivel, "com" if m else "sem", modo), []).append(z == "saiu")
         elif m:
+            if f in sorte:
+                if "morta" in (ra, rb):
+                    azar += 1
+                    continue
+                ra, rb = (sorted(set(z) & sorte[f]) for z in (ra, rb))
+            vazio.setdefault(f, set()).add(str(ra))
             certo += ra == rb
             if ra != rb:
                 ruim.append(f"{f} nivel {nivel} vida {vida}: normal {ra}, Legado de Bhaal {rb}")
@@ -186,9 +213,81 @@ def comparar(o, k, gente):
                 ruim.append(f"{z[0]} contra nivel {z[1]}: {sum(n)} no normal, {sum(xs)} em Legado de Bhaal")
     nada = sorted(f for f, xs in mudou.items() if not any(xs))
     print(*ruim, sep="\n")
+    print(f"{azar} fora da conta, porque o sorteio matou; a faixa nao aparece nesta rodada em: {' '.join(sorted(f for f, z in vazio.items() if len(z) == 1))}")
     print(f"{certo} iguais, {len(ruim)} diferentes, {len(falta)} sem prova; sem a marca, {len(mudou) - len(nada)} de {len(mudou)} feiticos mudavam com a dificuldade; nao mudavam: {' '.join(nada)}")
     (o.destino / "quadro.json").write_text(json.dumps({"normal": a, "bhaal": b, "gente": gente}, ensure_ascii=False))
     return 2 if falta else int(bool(ruim))
+
+
+REAIS = [("SPWI116", 4), ("SPWI116", 5), ("SPCL103", 18), ("SPCL103", 19), ("SPWI605", 8), ("SPWI605", 9)]
+XP = 7000
+
+
+def fases_reais():
+    lugar = lambda i: (700 + 700 * (i % 3), 420 + 500 * (i // 3))  # noqa: E731
+    cria = [E(f'ActionOverride(Player1,CreateCreature("uvd{l}{i}",[{lugar(i)[0] + dx}.{lugar(i)[1]}],0))') for i in range(len(REAIS)) for l, dx in (("q", 0), ("a", 60))]
+    cria += [E(f'ActionOverride(Player1,CreateCreature("uvdx{j}",[{900 + 60 * j}.300],0))') for j in (0, 1)]
+    xp = lambda n: [(300, E("SaveGame(1)")), (3000, f"uvLog('xp{n}')")]  # noqa: E731
+    return [(800, "uvLog('comeca')"), (500, " ".join(cria)), (2500, "uvLog('criados')"), (300, E("SaveGame(1)")), (2500, "uvLog('postos')"),
+            (400, " ".join(E(f'ActionOverride("uvdq{i}",ReallyForceSpellRES("{f}","uvda{i}"))') for i, (f, _) in enumerate(REAIS))), (9000, "uvLog('lancado')"), *xp(1),
+            (300, E('ActionOverride(Player1,ApplySpellRES("SPWI605","uvdx0"))')), (3000, "uvLog('matou')"), *xp(2),
+            (300, E('ActionOverride(Player1,ApplySpellRES("SPWI605","uvdx1"))')), (3000, "uvLog('matou')"), *xp(3), (300, "uvLog('fim')")]
+
+
+def de_verdade(o, k):
+    """uvdx0 morre pela SOMBRA em Legado de Bhaal (marcada, inchada); uvdx1 tem a bandeira 22 (nao incha) e morre pelo original: a experiencia tem de ser a mesma"""
+    molde, estados = mm.alvo(mm.gm.Leitor(o.copia), "a"), [g.ids(k.ler("splstate", "ids").decode("latin1"))[m] for m in g.MARCA]
+    arq = {}
+    for i, (f, nivel) in enumerate(REAIS):
+        q = bytearray(ficha(molde, f"uvdq{i}", NIVEL, lado=4))
+        q[0x234:0x237], q[0x273] = bytes([NIVEL, NIVEL, 1]), 14
+        struct.pack_into("<I", q, 0x10, struct.unpack_from("<I", q, 0x10)[0] | SOZINHA)
+        arq |= {f"uvdq{i}.cre": bytes(q), f"uvda{i}.cre": ficha(molde, f"uvda{i}", nivel, NEUTRA, estados[min(nivel // g.SOBE, 3)])}
+    arq["uvdx0.cre"] = ficha(molde, "uvdx0", 4, NEUTRA, estados[0], lado=255, xp=XP)
+    x1 = bytearray(ficha(molde, "uvdx1", 4, NEUTRA, lado=255, xp=XP))
+    struct.pack_into("<I", x1, 0x10, struct.unpack_from("<I", x1, 0x10)[0] | SOZINHA)
+    arq["uvdx1.cre"] = bytes(x1)
+    if not o.so_comparar:
+        try:
+            for n, b in arq.items():
+                (o.copia / "override" / n).write_bytes(b)
+            for caso in o.casos.split(","):
+                base = o.destino / f"base-{caso}"
+                r.shutil.rmtree(base, ignore_errors=True)
+                r.shutil.copytree(p.BASE, base)
+                gam = v.gam_de(base)
+                gam.write_bytes(dificuldade(mm.forte(gam.read_bytes()), caso == "bhaal"))
+                passos = "log:UVREF.postos saves:s0,0 log:UVREF.xp1 foto:depois saves:s1,0 log:UVREF.xp2 saves:s2,0 log:UVREF.xp3 saves:s3,0 log:UVREF.fim"
+                for y in p.rodar(o.copia, o.destino, {caso: fases_reais()}, {caso: passos}, base=base, juntos=1, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(caso == 'bhaal')}",))[caso]:
+                    if y.startswith(("ERRO", "nao")):
+                        print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)
+        finally:
+            for n in arq:
+                (o.copia / "override" / n).unlink(missing_ok=True)
+    ruim, visto = 0, {}
+    for caso in o.casos.split(","):
+        gs = [max((x.read_bytes() for x in (o.destino / caso / f"s{j}").glob("*/*") if x.name.lower() == "baldur.gam"), key=lambda z: struct.unpack_from("<I", z, 8)[0], default=None) for j in range(4)]
+        if None in gs:
+            print(f"{caso}: falta save")
+            return 2
+        xp = []
+        for z in gs:
+            po, = struct.unpack_from("<I", z, 0x20)
+            xp.append(struct.unpack_from("<I", z, struct.unpack_from("<I", z, po + 4)[0] + 0x18)[0])
+        ultimo = max((o.destino / caso / "s1").glob("0*"), key=lambda s: struct.unpack_from("<I", v.gam_de(s).read_bytes(), 8)[0])
+        nomes = pr.por_nome(ultimo)
+        for i, (f, nivel) in enumerate(REAIS):
+            x = nomes.get(f"uvda{i}")
+            vivo = x is not None and struct.unpack_from("<H", x, 0x24)[0] > 0 and not struct.unpack_from("<I", x, 0x20)[0] & 0xFC0
+            efs = [e for e in c.efeitos(x) if e[0] not in COSMETICO and (e[10] == f or e[10].startswith("UVD"))] if vivo else []
+            relogio = struct.unpack_from("<I", v.gam_de(ultimo).read_bytes(), 8)[0] * 15
+            visto.setdefault((f, nivel), []).append("morta" if not vivo else sorted({(e[0], e[2], round((e[5] - relogio) / 900) if e[4] == 4096 else 0) for e in efs}))
+        print(f"{caso}: experiencia por quem morreu pela sombra {xp[2] - xp[1]}, pelo original {xp[3] - xp[2]}")
+        ruim |= xp[2] - xp[1] != xp[3] - xp[2] or xp[3] == xp[2]
+    for z, xs in visto.items():
+        print("ok" if len(xs) < 2 or xs[0] == xs[1] else "ERRO", *z, "(operacao, valor, minutos que faltam):", *xs)
+        ruim |= len(xs) > 1 and xs[0] != xs[1]
+    return int(ruim)
 
 
 def main(argv=None):
@@ -199,13 +298,17 @@ def main(argv=None):
     ap.add_argument("--so", default="")
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--listar", action="store_true")
+    ap.add_argument("--salva", action="store_true")
+    ap.add_argument("--de-verdade", action="store_true")
     o = ap.parse_args(argv)
     o.copia, o.destino = o.copia.resolve(), o.destino.resolve()
     if not o.copia.name.startswith("_prova"):
         ap.error("so em copia _prova-*")
     o.destino.mkdir(parents=True, exist_ok=True)
     k = g.Leitor(o.copia)
-    gente = plano(k, g.decisoes(), None, set(filter(None, o.so.upper().split(","))))
+    if o.de_verdade:
+        return de_verdade(o, k)
+    gente = plano(k, g.decisoes(), set(filter(None, o.so.upper().split(","))), not o.salva)
     if o.listar:
         print(len(gente), "criaturas,", len(partes(gente)), "partidas por dificuldade,", len({z[1] for z in gente}), "feiticos")
         return 0

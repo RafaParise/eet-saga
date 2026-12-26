@@ -33,6 +33,9 @@ r = pr.r
 a, af, p, v, mm, E = r.a, r.af, r.p, r.v, r.mm, r.E
 CONTRA = ["SPPR303", "SPWI302", "SPWI326", "SPCL231", "SPWI321", "SPWI322", "SPWI419", "SPWI513", "SPWI515", "SPWI608", "SPWI609", "SPPR505", "SPWI704", "SPWI705", "SPWI805", "SPWI903",
           "SPPR309", "SPWI203", "SPWI630", "SPPR403", "SPPR350", "ILMENDU"]
+# o ApplySpellRES usa sempre a 1a forma do feitico. A do Dissipar do clerigo (SCS) so o relanca em area a partir do alvo: 160 areas juntas derrubaram o jogo 3 vezes, e nada saiu.
+# Lancado de verdade ele funciona em todo nivel (provar_dissipar_clerigo.py). Aqui entra uma copia sem a forma 1
+SEM_FORMA_1 = {"SPPR303": "UVPR303"}
 TIRA = {58, 220, 221, 229, 230, 337}
 # abrem janela, criam gente, mudam de area ou param o tempo: nao cabem num bicho parado
 NAO_CABE = {67: "invoca", 127: "invoca", 151: "invoca", 331: "invoca", 236: "imagem projetada", 260: "sequenciador", 257: "sequenciador", 258: "sequenciador", 214: "abre a escolha", 310: "para o tempo",
@@ -185,7 +188,7 @@ def fases(gente, contra):
     out += [(2500, "uvLog('criados')")] + junto([E(f'ActionOverride("{g}",ApplySpellRES("{s}",Myself))') for g, ss in gente for s in ss], 12, 200)
     out += [(2500, "uvLog('postos')"), (3000, E("SaveGame(1)"))]
     if contra:
-        de = {g: (quem[i // VEZES], "SPWI302") if contra == "niveis" else (QUEM, contra) for i, (g, _) in enumerate(gente)}
+        de = {g: (quem[i // VEZES], "SPWI302") if contra == "niveis" else (QUEM, SEM_FORMA_1.get(contra, contra)) for i, (g, _) in enumerate(gente)}
         lanca = junto([E(f'ActionOverride("{de[g][0]}",ApplySpellRES("{de[g][1]}","{g}"))') for g, _ in gente], 12, 200)
         # o controle espera o mesmo tempo: sem isto o efeito curto so vencia na prova
         out += [(ms, "uvLog('nada')") for ms, _ in lanca] if contra == "nada" else lanca
@@ -195,6 +198,16 @@ def fases(gente, contra):
 
 def hora(save):
     return struct.unpack_from("<I", v.gam_de(save).read_bytes(), 8)[0]
+
+
+def sem_forma_1(b):
+    """o feitico so com a ultima forma dele, valendo do nivel 1 em diante"""
+    b = bytearray(b)
+    h, n, _, jg, ng = struct.unpack_from("<IHIHH", b, 0x64)
+    b[h:h + 40] = b[h + 40 * (n - 1):h + 40 * n]
+    struct.pack_into("<H", b, h + 0x10, 1)
+    struct.pack_into("<H", b, 0x68, 1)
+    return bytes(b)
 
 
 def partes(caso, gente):
@@ -207,6 +220,7 @@ def jogar(o, casos):
     molde = mm.alvo(mm.gm.Leitor(o.copia), "a")
     arq = {g + ".cre": bicho(molde, g, DELE * (contra == "niveis")) for gente, contra in casos.values() for g, _ in gente}
     arq |= {QUEM + ".cre": bicho(molde, QUEM, NIVEL), **{f"uvn{z}.cre": bicho(molde, f"uvn{z}", z) for z in NIVEIS}}
+    arq |= {SEM_FORMA_1[c] + ".spl": sem_forma_1(mm.gm.Leitor(o.copia).ler(c.lower(), "spl")) for _, c in casos.values() if c in SEM_FORMA_1}
     base = o.destino / "base"
     r.shutil.rmtree(base, ignore_errors=True)
     r.shutil.copytree(p.BASE, base)

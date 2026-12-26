@@ -74,9 +74,9 @@ def test_atordoar_divide_a_vida_em_tres_e_as_chances_somam_cem():
     s = g.fazer_sombra(spl((1, [E(324, 90, 144, "P"), E(210)])), "P", "UVD001")
     assert set(s) == {"UVD001", "UVD001A", "UVD001B", "UVD001C"}
     assert [(e.op, e.p1, e.p2) for e in s["UVD001"].habs[0][1]] == [(324, 350, 144), (324, 350, 144), (326, 170, 145), (326, 260, 145), (326, 350, 145)]
-    for n, rodadas in (("A", (4, 16)), ("B", (2, 8)), ("C", (1, 4))):
+    for n, rodadas in (("A", (9, 16)), ("B", (6, 8)), ("C", (4, 4))):  # o dado do motor e viciado para cima; 8 rodadas tem menos de 1 em 200
         es = [e for e in s["UVD001" + n].habs[0][1] if e.op == 45]
-        assert (min(e.dura for e in es), max(e.dura for e in es)) == (6 * rodadas[0] if n != "A" else min(e.dura for e in es), 6 * rodadas[1] if n != "A" else max(e.dura for e in es))
+        assert (min(e.dura for e in es), max(e.dura for e in es)) == (6 * rodadas[0], 6 * rodadas[1])
         cobre = [sum(e.de <= r <= e.ate for e in es) for r in range(100)]
         assert cobre == [1] * 100  # toda rolagem cai em uma duracao, e so em uma
 

@@ -79,14 +79,16 @@ MAGIAS = {"uvescs1.spl": magia(var("UVE1", 1, 1)), "uvescs0.spl": magia(var("UVE
           "uvescp5.spl": magia((321, 0, 0, 1, "UVESCP3", 0), var("UVEP", 5, 0), var("UVEP", 5, 1))}
 PASSOS = {"grava": f"log:UVREF.postos espera:4 {f.FICHA} clique:CHARACTER/EXPORT_BUTTON espera:2 foto:exportar clique:CHARACTER_EXPORT/DONE_BUTTON espera:2 foto:exportou tecla:Escape espera:1.5 "
                    f"log:UVREF.salvo[.] saves:s0,0 {f.OPCOES} espera:2 clique:ESC_MENU/QUIT_GAME_BUTTON espera:2 clique:642,393 espera:5 {f.campanha('bg1')} {f.CRIAR} foto:lista heroi:1 {f.APARENCIA} "
-                   f"{f.JOGAR} espera:12 foto:importado {f.FICHA} foto:ficha tecla:Escape espera:2 saves:s1,0",
+                   f"{f.JOGAR} espera:12 foto:importado {f.FICHA} foto:ficha tecla:Escape espera:4 tecla:q espera:6 foto:gravou saves:s1,0",
           "carrega": "log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"}
 
 
 def fases(caso):
     cala = "uvEntra = function() return '' end"  # de volta ao menu, o gancho da prova apertaria Carregar sozinho
     if caso == "grava":
-        poe = [(900, E(f'ActionOverride(Player1,ApplySpellRES("{n}",Myself))')) for n in ("UVESCS1", "UVESCS0", "UVESCP3", "UVESCP5")]
+        # um ajudante aplica: na abertura o protagonista esta na cena e nao executa acao nenhuma (25/12: nada pegou)
+        poe = [(600, E('ActionOverride(Player1,CreateCreature("uvescaj",[-1.-1],0))')), (2500, "uvLog('ajudante')")]
+        poe += [(1200, E(f'ActionOverride("uvescaj",ApplySpellRES("{n}",Player1))')) for n in ("UVESCS1", "UVESCS0", "UVESCP3", "UVESCP5")]
         return [(1500, "uvLog('comeca')"), *poe, (3000, "uvLog('postos')"), (26000, E("SaveGame(1)")), (1500, "uvLog('salvo.')"), (300, cala)]
     zera = " ".join(E(f'SetGlobal("{m}","GLOBAL",0)') for m in VARS.values())
     return [(1500, zera), (6000, "uvLog('esperou')"), (300, E("SaveGame(1)")), (1500, "uvLog('salvo.')"), (400, "uvLog('fim')")]
@@ -108,18 +110,19 @@ def do_heroi(gam):
     return v.c.txt(gam[o + 0xC0:o + 0xE0]), es
 
 
-def ultimo(pasta):
+def ultimo(pasta, menos=()):
     gs = [x.read_bytes() for x in Path(pasta).glob("*/*") if x.name.lower() == "baldur.gam"]
+    gs = [g for g in gs if g not in menos]
     return max(gs, key=lambda g: struct.unpack_from("<I", g, 8)[0]) if gs else None
 
 
 def julgar(destino, casos):
-    antes = ultimo(destino / "grava/s0")
     for caso, pasta in (("grava", "grava/s0"), ("importa", "grava/s1"), ("carrega", "carrega/s0")):
         if caso.replace("importa", "grava") not in casos:
             continue
-        g = ultimo(destino / pasta)
-        if g is None or caso == "importa" and antes is not None and g == antes:
+        velhos = [x.read_bytes() for x in (destino / "grava/s0").glob("*/*") if x.name.lower() == "baldur.gam"] if caso == "importa" else []
+        g = ultimo(destino / pasta, velhos)
+        if g is None:
             yield None, f"{caso}: sem save"
             continue
         nome, es = do_heroi(g)
@@ -153,7 +156,8 @@ def main(argv=None):
         nosso = compilar(o.copia)
         try:
             bcs.write_bytes(na_frente(original, nosso))
-            for n, b in MAGIAS.items():
+            arq = {**MAGIAS, "uvescaj.cre": pr.bicho(mm.alvo(mm.gm.Leitor(o.copia), "a"), "uvescaj")}
+            for n, b in arq.items():
                 (over / n).write_bytes(b)
             for caso in casos:
                 base = p.BASE if caso == "grava" else next(iter(sorted((o.destino / "grava/s0").glob("0*"), reverse=True)), None)
@@ -165,7 +169,7 @@ def main(argv=None):
                         print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)
         finally:
             bcs.write_bytes(original)
-            for n in MAGIAS:
+            for n in (*MAGIAS, "uvescaj.cre"):
                 (over / n).unlink(missing_ok=True)
     js = list(julgar(o.destino, casos))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRO'} {z}" for ok, z in js), sep="\n")
