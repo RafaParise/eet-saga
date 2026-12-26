@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 25/12/2026
 
+- P169: cena do Sarevok ao Dragonspear conserta a tela presa (3 casos em jogo; número 1330, falta por no tp2); leitor de despejo
 - P223: o Irenicus leva os poderes no Spellhold, como na história; o 1320 só impede a perda no Black Pits 2. P224: recuperar depois, com base
 - Conferência de inglês cega a título curto
 - P223: os poderes de filho de Bhaal ficam até o fim da saga (componente 1320, conferência e prova); trolls do Icewind Dale viram o 1310

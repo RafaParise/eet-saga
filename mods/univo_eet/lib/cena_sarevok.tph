@@ -1,0 +1,12 @@
+// cena_sarevok.tph - P169: com Sarevok morto a cena que leva ao Dragonspear (c#st2so2, chamada pelo Belt e pelos companheiros; c#st2sod, a irma) prendia a tela para sempre.
+// Os blocos punham SetInterrupt(FALSE) ANTES do CutSceneId, e o motor so aceita resposta de cena que comeca por ele: a resposta era descartada e nada vinha depois.
+// Depois do EET (e do EET_Tweaks, se vier). Confere: provar_gatilhos_iwd.py COPIA DESTINO --casos sarevok,sarevok-imoen,sarevok-morta sai 0.
+ACTION_FOR_EACH uv_c IN ~c#st2so2~ ~c#st2sod~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.bcs~ BEGIN
+    COPY_EXISTING ~%uv_c%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        REPLACE_TEXTUALLY ~SetInterrupt(FALSE)\([ %TAB%%WNL%%LNL%%MNL%]+\)CutSceneId(Player1)~ ~CutSceneId(Player1)\1SetInterrupt(FALSE)~
+      END
+    BUT_ONLY
+  END
+END

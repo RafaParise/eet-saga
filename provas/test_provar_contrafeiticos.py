@@ -43,8 +43,39 @@ def test_quem_barra():
     eu = ("X", 1, 4)
     assert pr.barra(ef(op=205, p2=4), (230, 8, 1, 5), eu) and not pr.barra(ef(op=205, p2=1), (230, 8, 1, 5), eu)
     # Imunidade: Abjuracao segura o Fender (poder 5) e nao o Golpe de Feitico (poder 10): os dois vistos em jogo em 25/12
-    assert pr.barra(ef(op=204, p2=1), (221, 9, 2, 5), eu) and not pr.barra(ef(op=204, p2=1), (221, 9, 1, 10), eu) and not pr.barra(ef(op=204, p2=5), (221, 9, 2, 5), eu)
+    fender = ("SPWI513", 1, 15)
+    assert pr.barra(ef(op=204, p2=1), (221, 9, 2, 5), fender) and not pr.barra(ef(op=204, p2=1), (221, 9, 1, 10), fender) and not pr.barra(ef(op=204, p2=5), (221, 9, 2, 5), fender)
     assert pr.barra(ef(op=101, p2=230), (230, 8, 1, 5), eu)
+
+
+def test_ataque_magico_tipo_4_fura_desvio_armadilha_e_imunidade_sem_gastar():
+    """SPWI321 e SPWI419 em jogo, 25/12: 34 criaturas so batem com esta regra"""
+    ataque, tira = ("SPWI419", 1, 4), [(230, 8, 1, 5)]
+    assert not any(pr.barra(ef(op=op, p2=p2), tira[0], ataque) for op, p2 in ((200, 5), (201, 5), (259, 5), (204, 1)))
+    assert pr.barra(ef(op=226, p2=4), tira[0], ataque)
+    d = protecao(200, 12, 5, "D")
+    assert pr.gastar([d], tira, ataque) == [d]
+
+
+def test_efeito_240_tira_so_o_icone_daquele_numero():
+    icone, outro, sono = ef(op=142, p2=36), ef(op=142, p2=7), ef(op=39, p2=36)
+    assert pr.sobra([icone, outro, sono], [(240, 2, 36, 9)], 40) == [outro, sono]
+
+
+def test_efeito_321_tira_pelo_nome_do_feitico():
+    assert pr.sobra([ef(op=24, fonte="SPWI205"), ef(op=24, fonte="SPWI811")], [(321, "SPWI811", 0, 3)], 40) == [ef(op=24, fonte="SPWI205")]
+
+
+def test_cura_tira_o_efeito_que_ela_cura():
+    assert pr.CURA == {161: 24, 77: 76, 242: 128}
+    assert pr.sobra([ef(op=24), ef(op=76)], [(337, -1, pr.CURA[161], 0)], 40) == [ef(op=76)]
+
+
+def test_forca_menor_do_mesmo_feitico_gasta_o_seu_tanto():
+    """Favor de Ilmater (forcas 9 e 1) contra o Desvio Menor, em jogo: 4 vira 3"""
+    d = protecao(200, 4, 1, "D")
+    assert pr.gastar([d], [(0, 0, 0, 1)], ("ILMENDU", 2, 13)) == [protecao(200, 3, 1, "D")]
+    assert pr.gastar([d], [(337, -1, 24, 9)], ("ILMENDU", 2, 13)) == [d]
 
 
 def test_escudo_de_feitico_barra_o_fender_pelo_tipo_15():

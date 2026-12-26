@@ -2,8 +2,8 @@
 """provar_escolha.py - P89 e P90, numa COPIA: o talento e a pericia gravados na PESSOA sobrevivem a gravar, carregar, exportar e importar? (univo-core, 25/12/2026)
 
 O protagonista recebe quatro marcas, por magia:
-  UVE1  talento: efeito 187 permanente com o campo especial em 1 (o desenho escolhido)
-  UVE0  controle: o mesmo com o especial em 0 (grava a variavel e some da lista: nao deveria viajar)
+  UVE1  talento: efeito 187 permanente com o campo especial em 1 (o desenho escolhido), por um .eff chamado pela magia (177)
+  UVE0  controle: o mesmo com o especial em 0 (grava a variavel e some da lista). Visto em 25/12: TAMBEM viaja na exportacao
   UVEP  pericia que muda: vale 3 e depois 5; a magia do 5 tira a do 3 (321) e leva um 187 comum, para agora, e um permanente, para a viagem
   UVEN  controle: nunca gravada
 Um bloco posto no BALDUR.BCS da copia le as variaveis do Player1 (NextTriggerObject) e escreve o espelho em globais, como a janela vai ler.
@@ -24,7 +24,7 @@ import provar_talentos as pt
 p, v, mm, r, E, pr = pt.p, pt.v, pt.mm, pt.r, pt.E, pt.pr
 f = p.f
 VARS = {"UVE1": "UVMA", "UVE0": "UVMB", "UVEP": "UVMC", "UVEN": "UVMD"}  # variavel da pessoa: espelho
-QUER = {"grava": {"UVMA": 1, "UVMB": 1, "UVMC": 5, "UVMD": 0}, "importa": {"UVMA": 1, "UVMB": 0, "UVMC": 5, "UVMD": 0}, "carrega": {"UVMA": 1, "UVMB": 1, "UVMC": 5, "UVMD": 0}}
+QUER = {"grava": {"UVMA": 1, "UVMB": 1, "UVMC": 5, "UVMD": 0}, "importa": {"UVMA": 1, "UVMB": 1, "UVMC": 5, "UVMD": 0}, "carrega": {"UVMA": 1, "UVMB": 1, "UVMC": 5, "UVMD": 0}}
 
 
 def bloco(var, espelho, valor):
@@ -71,12 +71,22 @@ def magia(*efs):
     return bytes(b[:o]) + corpo
 
 
-def var(nome, valor, especial):
-    return 187, valor, 0, 9 if especial else 1, nome, especial
+def eff_var(nome, valor, especial):
+    """um .eff com o 187. O nome da variavel mora num campo de 32 letras que so o .eff tem: no efeito curto, dentro da magia, ela sai SEM nome e nada fica (visto em jogo e lido no executavel)"""
+    b = bytearray(pt.eff(187, valor, 0, 9 if especial else 1, 0, 2))
+    struct.pack_into("<i", b, 0x48, especial)
+    b[0xA8:0xC8] = nome.encode().ljust(32, b"\0")
+    return bytes(b)
 
 
-MAGIAS = {"uvescs1.spl": magia(var("UVE1", 1, 1)), "uvescs0.spl": magia(var("UVE0", 1, 0)), "uvescp3.spl": magia(var("UVEP", 3, 0), var("UVEP", 3, 1)),
-          "uvescp5.spl": magia((321, 0, 0, 1, "UVESCP3", 0), var("UVEP", 5, 0), var("UVEP", 5, 1))}
+def chama(eff, fica):
+    return 177, 0, 2, 9 if fica else 1, eff, 0
+
+
+EFFS = {"uve1f.eff": eff_var("UVE1", 1, 1), "uve0a.eff": eff_var("UVE0", 1, 0), "uvep3a.eff": eff_var("UVEP", 3, 0), "uvep3f.eff": eff_var("UVEP", 3, 1),
+        "uvep5a.eff": eff_var("UVEP", 5, 0), "uvep5f.eff": eff_var("UVEP", 5, 1)}
+MAGIAS = {"uvescs1.spl": magia(chama("UVE1F", 1)), "uvescs0.spl": magia(chama("UVE0A", 0)), "uvescp3.spl": magia(chama("UVEP3A", 0), chama("UVEP3F", 1)),
+          "uvescp5.spl": magia((321, 0, 0, 1, "UVESCP3", 0), chama("UVEP5A", 0), chama("UVEP5F", 1)), **EFFS}
 PASSOS = {"grava": f"log:UVREF.postos espera:4 {f.FICHA} clique:CHARACTER/EXPORT_BUTTON espera:2 foto:exportar clique:CHARACTER_EXPORT/DONE_BUTTON espera:2 foto:exportou tecla:Escape espera:1.5 "
                    f"log:UVREF.salvo[.] saves:s0,0 {f.OPCOES} espera:2 clique:ESC_MENU/QUIT_GAME_BUTTON espera:2 clique:642,393 espera:5 {f.campanha('bg1')} {f.CRIAR} foto:lista heroi:1 {f.APARENCIA} "
                    f"{f.JOGAR} espera:12 foto:importado {f.FICHA} foto:ficha tecla:Escape espera:4 tecla:q espera:6 foto:gravou saves:s1,0",
@@ -114,6 +124,11 @@ def ultimo(pasta, menos=()):
     gs = [x.read_bytes() for x in Path(pasta).glob("*/*") if x.name.lower() == "baldur.gam"]
     gs = [g for g in gs if g not in menos]
     return max(gs, key=lambda g: struct.unpack_from("<I", g, 8)[0]) if gs else None
+
+
+def com_marca(pasta):
+    """a pasta do save em que o heroi ja tem a escolha: a mais nova pode ser o "Prologue Start", de antes das marcas"""
+    return next((x for x in sorted(Path(pasta).glob("0*")) for g in x.iterdir() if g.name.lower() == "baldur.gam" and any(e[3].upper() == "UVE1" for e in do_heroi(g.read_bytes())[1])), None)
 
 
 def julgar(destino, casos):
@@ -160,7 +175,7 @@ def main(argv=None):
             for n, b in arq.items():
                 (over / n).write_bytes(b)
             for caso in casos:
-                base = p.BASE if caso == "grava" else next(iter(sorted((o.destino / "grava/s0").glob("0*"), reverse=True)), None)
+                base = p.BASE if caso == "grava" else com_marca(o.destino / "grava/s0")
                 if base is None:
                     print("carrega: falta o save do caso grava")
                     continue

@@ -13,6 +13,7 @@ Saida 0 = iguais; 1 = algo diferente; 2 = falta prova.
 """
 import argparse
 import json
+import os
 import re
 import struct
 import sys
@@ -43,11 +44,11 @@ def limites(a):
     return sorted(n for n in ns if 0 < n < 30), sorted(vs)
 
 
-def ficha(molde, nome, nivel, vida=NEUTRA, marca=None, geral=None, salva=50, bondade=None, lado=None, xp=None):
+def ficha(molde, nome, nivel, vida=NEUTRA, marca=None, geral=None, passa=False, bondade=None, lado=None, xp=None):
     b = bytearray(pr.bicho(molde, nome))
     struct.pack_into("<HH", b, 0x24, vida, vida)
     b[0x234:0x237] = bytes([nivel, 1, 1])
-    b[0x54:0x59] = struct.pack("b", salva) * 5  # 50 falha sempre, -20 passa sempre, tambem com os 5 a menos da dificuldade
+    b[0x54:0x59] = b"\x32" * 5  # 50 falha sempre, tambem com os 5 a menos da dificuldade
     if bondade:
         b[0x27B] = bondade
     if lado:
@@ -56,7 +57,12 @@ def ficha(molde, nome, nivel, vida=NEUTRA, marca=None, geral=None, salva=50, bon
         struct.pack_into("<I", b, 0x14, xp)
     if geral:
         b[0x271] = geral
-    return g.marcar(bytes(b), marca) if marca else bytes(b)
+    b = bytearray(g.marcar(bytes(b), marca) if marca else b)
+    if passa:  # 60 de bonus em todo salvamento (325): passa sempre. Numero negativo na ficha o motor le como 236 (visto em jogo)
+        b = bytearray(g.marcar(bytes(b), 0, 325))
+        o, q = struct.unpack_from("<II", b, 0x2C4)
+        struct.pack_into("<i", b, o + 264 * (q - 1) + 0x14, 60)
+    return bytes(b)
 
 
 def plano(k, d, so=None, completo=True):
@@ -126,7 +132,7 @@ def jogar(o, k, gente, casos):
     quem[0x273], quem[0x270] = 14, 4
     struct.pack_into("<I", quem, 0x10, struct.unpack_from("<I", quem, 0x10)[0] | SOZINHA)  # quem lanca tem o mesmo nivel nas duas partidas
     arq = {QUEM + ".cre": bytes(quem), **feiticos_de_eff(k)}
-    arq |= {n + ".cre": ficha(molde, n, nivel, vida, estados[min(nivel // g.SOBE, 3)] if m else None, 4 if f == "SPWI720" else None, -20 if o.salva else 50, 0x11 if f == "SPPR715" else None) for n, f, nivel, vida, m in gente}
+    arq |= {n + ".cre": ficha(molde, n, nivel, vida, estados[min(nivel // g.SOBE, 3)] if m else None, 4 if f == "SPWI720" else None, bool(o.salva), 0x11 if f == "SPPR715" else None) for n, f, nivel, vida, m in gente}
     passos = "log:UVREF.postos log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
     try:
         for n, b in arq.items():
@@ -139,7 +145,7 @@ def jogar(o, k, gente, casos):
             gam = v.gam_de(base)
             gam.write_bytes(dificuldade(mm.forte(gam.read_bytes()), modo))
             if i:
-                time.sleep(15)
+                time.sleep(0 if os.environ.get("EET_VAGA_DENTRO") else 15)
             for y in p.rodar(o.copia, o.destino, {caso: fases(partes(gente)[int(caso.split("-")[1])])}, {caso: passos}, base=base, juntos=1, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(modo)}",))[caso]:
                 if y.startswith(("ERRO", "nao")):
                     print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)

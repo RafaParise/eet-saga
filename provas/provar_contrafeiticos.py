@@ -13,6 +13,7 @@ A regra do motor (lida no executavel em 25/12):
   200, 201, 259   seguram o contrafeitico do nivel que citam e perdem esse tanto de niveis (Desvio 12 vira 7 com um Fender, nivel 5); em 0 a magia inteira cai. Nivel 10 (Golpe de Feitico) passa
   226       segura um e cai (Escudo de Feitico)
   204       (Imunidade: Abjuracao) segura o contrafeitico da escola dela e nao se gasta; o Golpe de Feitico, de poder 10, passa (os dois vistos em jogo)
+  tipo 4    (ataque magico: SPWI321, SPWI419) nem gasta 200, 201 e 259 nem para no 204: ele existe para tirar essas protecoes. So o Escudo de Feitico (226) o segura
 Uso: python3 provar_contrafeiticos.py COPIA DESTINO --casos censo
      python3 provar_contrafeiticos.py COPIA DESTINO --casos niveis      (o Remover Magia de seis niveis contra magia de nivel 20)
      python3 provar_contrafeiticos.py COPIA DESTINO [--casos nada,SPWI513] [--so-comparar] [--listar]
@@ -21,6 +22,7 @@ Saida 0 = tudo como a regra; 1 = algo diferente; 2 = falta prova.
 import argparse
 import collections
 import json
+import os
 import re
 import struct
 import sys
@@ -37,6 +39,9 @@ CONTRA = ["SPPR303", "SPWI302", "SPWI326", "SPCL231", "SPWI321", "SPWI322", "SPW
 # Lancado de verdade ele funciona em todo nivel (provar_dissipar_clerigo.py). Contrafeitico de varias formas entra por uma copia so com a ultima
 SEM_FORMA_1 = {n: "UV" + n[2:] for n in ("SPPR303", "SPCL231", "SPWI608", "SPWI805", "SPWI630", "SPPR403", "ILMENDU")}
 TIRA = {58, 220, 221, 229, 230, 337}
+CURA = {161: 24, 77: 76, 242: 128}  # tirar medo, loucura e confusao: saem todos daquele efeito
+PELO_NOME = 321  # tira tudo o que veio daquele feitico
+ICONE = 240  # tira o icone (efeito 142) daquele numero; fora de TIRA para nao mudar os grupos da prova
 # abrem janela, criam gente, mudam de area ou param o tempo: nao cabem num bicho parado
 NAO_CABE = {67: "invoca", 127: "invoca", 151: "invoca", 331: "invoca", 236: "imagem projetada", 260: "sequenciador", 257: "sequenciador", 258: "sequenciador", 214: "abre a escolha", 310: "para o tempo",
             186: "leva embora", 211: "aprisiona", 213: "labirinto", 124: "teleporta", 13: "mata", 238: "desintegra", 134: "petrifica", 209: "mata", 122: "cria item",
@@ -46,6 +51,7 @@ SEM_TIPO = {6, 8}  # invocacao e sequenciador
 SOZINHO = {100, 101, 102, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 212, 223, 226, 227, 228, 259, 292, 318, 321, 324, 326, 5, 24, 39, 45, 74, 76, 109, 128, 135, 154, 157, 158, 175, 185, 241, 20, 166, 53, 335,
            17, 18, 12, 25, 78, 216, *TIRA}
 GASTA = {200, 201, 259}
+ATAQUE = 4  # tipo secundario "ataque magico"
 AZAR = 7  # o Dissipar falha 1 vez em 100 mesmo com 39 niveis de vantagem: ate 7 de 260 criaturas e acaso (3 desvios)
 # uma protecao por cima de outra: a de dentro cai?
 DENTRO, CAMADAS = ["SPWI408", "SPWI406"], ["SPWI590", "SPWI519", "SPWI522", "SPWI701", "SPWI318", "SPWI618", "SPWI902", "SPWI406", "SPWI602", "SPWI630", "SPPR701", "SPWI606"]
@@ -117,12 +123,24 @@ def remocoes(x, n, fundo=0, nivel=pr.NIVEL_ALVO):
         rec = r.TEXTO(b[z + 0x14:z + 0x1C]).upper()
         if alvo == 1 and b[h + 0xC] != 5 or modo not in (0, 1):
             continue
-        if op in TIRA:
+        if op in TIRA or op == ICONE:
             out.append((op, p1, p2, poder))
+        elif op in CURA:
+            out.append((337, -1, CURA[op], poder))
+        elif op == PELO_NOME and rec and rec != n:  # o proprio feitico sai e volta: nada muda
+            out.append((op, rec, 0, poder))
         elif op in (146, 326) and fundo < 3 and rec and x.tem(rec, a.SPL):
             # 146 com nivel escrito: o clerigo de nivel 1 relanca o Dissipar como se fosse de nivel 20
             out += [(58, p1, 2, z[3]) if op == 146 and p1 > 0 and z[0] == 58 and z[2] & 0xFFFF == 1 else z for z in remocoes(x, rec, fundo + 1, p1 if op == 146 and p1 > 0 else nivel)]
     return out
+
+
+def forcas(b):
+    """as forcas (niveis de poder, sem o 0) dos efeitos que o feitico manda ao alvo"""
+    h, *_ = r.forma(b, NIVEL)
+    o, = struct.unpack_from("<I", b, 0x6A)
+    q, j = struct.unpack_from("<HH", b, h + 0x1E)
+    return {b[z + 3] for z in range(o + 48 * j, o + 48 * (j + q), 48) if b[z + 2] == 2} - {0}
 
 
 def sobra(efs, tira, nivel, sorteio=99):
@@ -146,6 +164,10 @@ def sobra(efs, tira, nivel, sorteio=99):
                 efs = [e for e in efs if not (e[6 if op == 229 else 9] == p2 and e[1] <= p1 and e[10] == fonte)]
         elif op == 337:
             efs = [e for e in efs if not (e[0] == p2 and p1 in (-1, e[3]))]
+        elif op == PELO_NOME:
+            efs = [e for e in efs if e[10] != p1]
+        elif op == ICONE:
+            efs = [e for e in efs if not (e[0] == 142 and e[3] == p2)]
     return efs
 
 
@@ -154,7 +176,8 @@ def barra(e, tira, contra):
     op, _, p1, p2, *_ = e
     _, escola, tipo = contra
     alvo_op, _, _, pw = tira
-    return op == 101 and p2 == alvo_op or op == 102 and p1 == pw or op in GASTA and p2 == pw or op in (205, 226) and p2 == tipo or op == 223 and p2 == escola or op == 204 and p2 == escola and pw < 10
+    fura = tipo == ATAQUE
+    return op == 101 and p2 == alvo_op or op == 102 and p1 == pw or op in GASTA and p2 == pw and not fura or op in (205, 226) and p2 == tipo or op == 223 and p2 == escola or op == 204 and p2 == escola and pw < 10 and not fura
 
 
 def gastar(efs, tira, contra):
@@ -162,6 +185,8 @@ def gastar(efs, tira, contra):
     pw = max((z[3] for z in tira), default=0)
     out = list(efs)
     for op, quanto in ((200, pw), (201, pw), (259, pw), (226, 1), (223, 1)):
+        if op in GASTA and contra[2] == ATAQUE:
+            continue
         fontes = {e[10] for e in efs if e[0] == op and e[3] == (pw if op in GASTA else contra[2] if op == 226 else contra[1])}
         for f in fontes:
             sobra_ = max(e[2] for e in efs if e[0] == op and e[10] == f) - quanto
@@ -232,7 +257,7 @@ def jogar(o, casos):
         passos = {c: "log:UVREF.postos foto:antes" + (" log:UVREF.lancado foto:depois" if contra else "") + " log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim" for c, (_, contra) in casos.items()}
         for i, (c, z) in enumerate(casos.items()):
             if i:
-                time.sleep(15)  # solta a vaga: o limite de partidas e das sessoes somadas
+                time.sleep(0 if os.environ.get("EET_VAGA_DENTRO") else 15)  # solta a vaga: o limite de partidas e das sessoes somadas
             for y in p.rodar(o.copia, o.destino, {c: fases(*z)}, passos, base=base, juntos=1)[c]:
                 if y.startswith(("ERRO", "nao")):
                     print(f"{c}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)  # queda nao e "sem prova": e defeito a investigar
@@ -282,7 +307,12 @@ def julgar(x, contra, gente, ss, solto=()):
         fd = efeitos(depois[g])
         chave = lambda e: (e[0], e[2], e[3], e[10])  # noqa: E731
         passa = [z for z in tira if not any(barra(e, z, eu) for e in fa)]
-        quer = sobra(gastar(fa, tira, eu) if eu else fa, passa, NIVEL)
+        fg = gastar(fa, tira, eu) if eu else fa
+        for pw in forcas(b) - {z[3] for z in tira} if b else ():
+            # o Favor de Ilmater tem forca 9 e 1: a 1 gasta um nivel do Desvio Menor, que nao cobre a 9. Quem ja se gastou com a 9 nao se gasta de novo (os dois vistos em jogo)
+            ja = {e[10] for e in fa if e[0] in GASTA and any(e[3] == z[3] for z in tira)}
+            fg = [e for e in fg if e[10] in ja] + gastar([e for e in fg if e[10] not in ja], [(0, 0, 0, pw)], eu)
+        quer = sobra(fg, passa, NIVEL)
         cf, cd, cq = (collections.Counter(map(chave, z)) for z in (fa, fd, quer))
         for s in sp:
             quadro[s] = [sum(n for k, n in z.items() if k[3] == s) for z in (cf, cd)]
