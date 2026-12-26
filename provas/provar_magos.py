@@ -44,7 +44,7 @@ def fases(caso):
     return ini + [(500, "uvLog('chegou')")] + faz[caso] + [(9000, "uvLog('fez')"), (500, "uvLog('foto')"), (3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
 
-PASSOS = "log:UVREF.foto foto:depois log:UVREF.fim saves:s0,1"
+PASSOS = "log:UVREF.fez " * 3 + "log:UVREF.foto foto:depois log:UVREF.fim saves:s0,1"
 
 
 def inato(ler):
@@ -106,13 +106,15 @@ def ler(pasta):
     return {"relogio": v.get("spellsbad", 0), "anel invisivel": queimados == len(PERTO) or bool(fontes & {"SPWI405", "UVPROVA"} or any(x.startswith("UVMENC") for x in fontes)), "mago conjurou": "SPWI201" in fontes}
 
 
-def julgar(m):
+def julgar(m, pedidos=()):
     """[(ok, texto)] dos controles e do que se queria saber"""
     if not m.get("nada") or not m.get("mago"):
         return [(None, "falta o save de um controle")]
     out = [(m["nada"]["relogio"] == 0, f"nada: relogio {m['nada']['relogio']}"), (m["mago"]["relogio"] > 0, f"mago: relogio {m['mago']['relogio']}{'' if m['mago'].get('mago conjurou', True) else ', e o Nublar NAO pegou: a prova falhou'}")]
     for k, tem in ESPERA.items():
-        if m.get(k):
+        if not m.get(k) and k in pedidos:
+            out.append((None, f"{k}: falta o save"))
+        elif m.get(k):
             out.append((None if not m[k]["anel invisivel"] else bool(m[k]["relogio"]) == tem, f"{k}: {'CHAMA' if m[k]['relogio'] else 'nao chama'} os Magos Encapuzados; o poder {'pegou' if m[k]['anel invisivel'] else 'NAO pegou'}"))
     return out
 
@@ -152,7 +154,7 @@ def main(argv=None):
             finally:
                 for x, b in guarda.values():
                     x.write_bytes(b) if b is not None else x.unlink(missing_ok=True)
-    js = julgar({k: ler(a.destino / k / "s0") for k in CASOS})
+    js = julgar({k: ler(a.destino / k / "s0") for k in CASOS}, a.casos.split(","))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRADO'} {z}" for ok, z in js), sep="\n")
     return 0 if all(ok for ok, _ in js) else 2
 

@@ -31,3 +31,10 @@ def test_as_acoes_da_prova_existem_no_jogo():
     ha = {m.lower() for m in re.findall(r"^\S+\s+(\w+)\(", ids.read_text(encoding="latin1"), re.M)}
     usadas = {a.lower() for caso in m.CASOS for _, x in m.fases(caso) for a in re.findall(r"ActionOverride\([^,]+,(\w+)\(", x)}
     assert usadas and usadas <= ha, usadas - ha
+
+
+def test_caso_pedido_sem_save_nao_passa_calado():
+    """em 26/12/2026 o golpe nao deixou save e a prova saiu 0"""
+    certo = {"nada": {"relogio": 0, "anel invisivel": False}, "mago": {"relogio": 900, "anel invisivel": False}}
+    assert all(ok for ok, _ in m.julgar(certo))
+    assert [ok for ok, _ in m.julgar(certo, ["golpe"])] == [True, True, None]

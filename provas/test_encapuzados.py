@@ -68,3 +68,17 @@ def test_montar_troca_so_o_nome_da_magia_e_reusa_a_copia():
     assert max(dif) - min(dif) < 8
     MAGIAS["uvmenc00"] = out["uvmenc00.spl"]
     assert e.montar(["a"], ler({"a": out["a.itm"]}), lambda n: False) == {}  # duas vezes da no mesmo
+
+
+def test_a_copia_guarda_o_nome_e_a_descricao_da_magia():
+    b = bytearray(MAGIAS["spwi304"])
+    struct.pack_into("<I", b, 0x08, 12093)
+    struct.pack_into("<I", b, 0x50, 9797)
+    z = e.copia(bytes(b), "spwi304", "uvmenc00", 10)
+    assert struct.unpack_from("<I", z, 0x08)[0] == 12093 and struct.unpack_from("<I", z, 0x50)[0] == 9797
+    dif = [i for i in range(0x64) if z[i] != b[i]]
+    assert dif == [0x1C]  # no cabecalho, so o tipo
+
+
+def test_item_que_nao_existe_ou_vazio_e_ignorado():
+    assert e.montar(["sumiu", "a"], ler({"a": item(golpe=[ef(146, "NAOHA")])}), lambda n: False) == {}

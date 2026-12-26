@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 105 de 238 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 105 de 240 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -301,6 +301,8 @@ Ainda sem lugar nas seções acima.
 - P236 📋 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
 - P237 📋 Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum
 - P238 📋 Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores
+- P239 📋 Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost
+- P240 📋 Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
@@ -312,7 +314,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1540: Quem você recusa no primeiro encontro espera por você em vez de sumir: Minsc e Dynaheir, Montaron e Xzar, Skie, Eldoth, Tiax, Shar-Teel, Viconia, Nalia e Hexxat
 - Componente 1550: Irenicus no Inferno: o golpe final sempre chama o fim de Shadows of Amn
 - Componente 1560: Machados de duas mãos, o esqueleto do Devorador de Almas e Ajantis, que atacava o companheiro mau: mais três consertos ainda não publicados
-- Componente 1570: Guello agradece por Beorn: a missão de Kuldahar pedia quinze mortes onde só há três inimigos
+- Componente 1570: Guello agradece pelo resgate: a missão do Abismo de Dorn pedia quinze mortes onde só há três inimigos
 - Componente 1580: Icewind Dale II: o inimigo em alerta procura quem ele consegue perceber, e não mais o primeiro da equipe, invisível ou do outro lado do mapa
 - Componente 1590: Três defeitos conhecidos dos mods: os monstros do primeiro andar da Torre de Vigia voltam a nascer, o Defensor Anão respeita a inteligência com habilidades desligadas, e o calendário do Icewind Dale II
 - Componente 1600: Os templos do Icewind Dale I e II voltam a vender o que vendiam: Curar Ferimentos Moderados, Curar Doença, Restauração Maior e o desconto do Zack, com o texto certo na tela
@@ -332,10 +334,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 238 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 240 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 116 componentes, um a um |
 
-Em números: 432 programas em Python e 1293 testes automáticos.
+Em números: 434 programas em Python e 1302 testes automáticos.
 
 ## Como o trabalho é conferido
 

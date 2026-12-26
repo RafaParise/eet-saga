@@ -125,7 +125,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1540 | Quem você recusa no primeiro encontro espera por você em vez de sumir: Minsc e Dynaheir, Montaron e Xzar, Skie, Eldoth, Tiax, Shar-Teel, Viconia, Nalia e Hexxat |
 | 1550 | Irenicus no Inferno: o golpe final sempre chama o fim de Shadows of Amn |
 | 1560 | Machados de duas mãos, o esqueleto do Devorador de Almas e Ajantis, que atacava o companheiro mau: mais três consertos ainda não publicados |
-| 1570 | Guello agradece por Beorn: a missão de Kuldahar pedia quinze mortes onde só há três inimigos |
+| 1570 | Guello agradece pelo resgate: a missão do Abismo de Dorn pedia quinze mortes onde só há três inimigos |
 | 1580 | Icewind Dale II: o inimigo em alerta procura quem ele consegue perceber, e não mais o primeiro da equipe, invisível ou do outro lado do mapa |
 | 1590 | Três defeitos conhecidos dos mods: os monstros do primeiro andar da Torre de Vigia voltam a nascer, o Defensor Anão respeita a inteligência com habilidades desligadas, e o calendário do Icewind Dale II |
 | 1600 | Os templos do Icewind Dale I e II voltam a vender o que vendiam: Curar Ferimentos Moderados, Curar Doença, Restauração Maior e o desconto do Zack, com o texto certo na tela |
