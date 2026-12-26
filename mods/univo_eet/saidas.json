@@ -160,6 +160,22 @@
   ]
  },
  {
+  "fala": "bdmkhiin:25",
+  "texto": "Com prazer.",
+  "marcas": [
+   "8cb35f06"
+  ],
+  "por": "Recusada no primeiro encontro (arena do Baeloth), vai embora do jogo; a EET decidiu em 26/12 que ela espera. O conserto usa as ações da irmã, a 21, que já a manda para o acampamento do Punho Flamejante; lá a 31 oferece chamá-la de volta",
+  "conserta": [
+   {
+    "pessoa": "Mkhiin",
+    "area": "BD1000",
+    "antes": "EscapeArea()",
+    "depois": "SetGlobal(\"bd_mkhiin_join\",\"global\",1)\nSetGlobal(\"bd_mkhiin_camp\",\"bd1000\",1)\nChangeAIScript(\"bdparty\",DEFAULT)\nSetGlobal(\"bd_npc_camp\",\"locals\",1)"
+   }
+  ]
+ },
+ {
   "fala": "bvicon25:49",
   "texto": "Então não há mais nada a dizer, meu ssinssrigg. Eu te desejo boa sorte no teu destino. Se formos afortunados... talvez eu te encontre novamente.",
   "marcas": [

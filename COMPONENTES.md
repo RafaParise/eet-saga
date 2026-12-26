@@ -120,3 +120,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1470 | Consertos do EE Fixpack que a junção dos jogos perdeu: o sósia de Candlekeep, os observadores do esgoto e a fala de Halatathlaer |
 | 1480 | Conversas do Icewind Dale com as respostas que faltavam: Baldemar, Edion, Tarnelm, Denaini, Valesti e outros |
 | 1490 | O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara |
+| 1510 | Anomen não some quando vence o prazo de Saerk: espera por você na Ordem do Coração Radiante |

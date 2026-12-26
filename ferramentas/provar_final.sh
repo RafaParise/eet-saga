@@ -8,6 +8,7 @@
 # Antes de cada partida espera a maquina ter folga (2 GB de memoria e carga abaixo do numero de nucleos, ate 10 min); saida 2 (a partida nao acabou = sem prova) repete ate 3 vezes.
 # Resultado de cada prova em ~/.cache/eet-final/NOME.txt e NOME.saida (0 = passou). Saida 0 = tudo o que foi pedido passou.
 set -u
+{  # o bash le o bloco inteiro antes de rodar: em 26/12 uma edicao com ele rodando deu erro de sintaxe no fim da bateria
 cd "$(dirname "$0")/.." || exit 2
 JOGO=${JOGO:-$HOME/Jogos/EET-iwd/eet}; COPIA=${COPIA:-$HOME/Jogos/_prova-final}; Q=${Q:-$HOME/.cache/eet-final}; BASE=$HOME/.cache/eet-prova-volta/base
 mkdir -p "$Q"; ruim=0
@@ -39,6 +40,8 @@ jogo)
   TODAS="mapa racas paladino importado kits-jogo dominios subraca hla objetos classes unidas pericias tela cancelar arma reforma lote dispensados passagem semkit familiar convite compra soltos guia avisos viagem viagem2 vale2 fossos fimdovale trono arca volta falas espera magia_iwd edicao som quadros surtos formas progressao duplas corpos racas-jogo corpo-fica estalagem depois porta cancoes aprender recrutaveis-nivel rupert mira golpes-jogo arco criaturas-jogo magias-novas ocultos-jogo cria-cores cria-grupo cria-manto6 cria-manto7 cria-manto8 justica opcoes estresse-itens"
   tem 1180 && TODAS="$TODAS inacabados-jogo"
   tem 1320 && TODAS="$TODAS bhaal-jogo"; tem 1330 && TODAS="$TODAS sarevok"; tem 1340 && TODAS="$TODAS alma"; tem 1370 && TODAS="$TODAS kits-livro"; tem 1380 && TODAS="$TODAS druida"; tem 1390 && TODAS="$TODAS aura"; tem 1420 && TODAS="$TODAS devolvidos"
+  # 26/12: P35, P169, P175 e P180, que so tinham sido vistos em jogo na copia de quem escreveu
+  tem 1310 && TODAS="$TODAS chefes-iwd"; tem 1440 && TODAS="$TODAS boo-jogo"; tem 1460 && TODAS="$TODAS foruns-jogo"; tem 1490 && TODAS="$TODAS sequenciadores"; tem 1510 && TODAS="$TODAS saidas-jogo"
   if [ "${1:-}" = lista ]; then # so diz os nomes das que ainda nao valem
     agora=$(digital "$JOGO"); l=""
     for n in $TODAS; do [ "$(cat "$Q/$n.saida" 2>/dev/null)" = 0 ] && [ "$(cat "$Q/$n.digital" 2>/dev/null)" = "$agora" ] || l="$l $n"; done
@@ -55,6 +58,11 @@ jogo)
     bhaal-jogo) rj bhaal-jogo python3 $F/provar_bhaal.py "$COPIA" "$Q/bhaal-jogo" --base "$BASE" ;;
     alma) rj alma python3 $F/provar_alma.py "$COPIA" "$Q/alma" --base "$BASE" ;;
     sarevok) rj sarevok python3 $F/provar_gatilhos_iwd.py "$COPIA" "$Q/sarevok" --casos sarevok,sarevok-imoen,sarevok-morta ;;
+    chefes-iwd) rj chefes-iwd python3 $F/provar_gatilhos_iwd.py "$COPIA" "$Q/chefes-iwd" --casos trolls,purvis,vaarglan,malavon,templo ;;
+    boo-jogo) rj boo-jogo python3 $F/provar_boo.py "$COPIA" "$Q/boo-jogo" --juntos 2 ;;
+    foruns-jogo) rj foruns-jogo python3 $F/provar_foruns.py "$COPIA" "$Q/foruns-jogo" --juntos 2 ;;
+    sequenciadores) rj sequenciadores python3 $F/provar_sequenciadores.py "$COPIA" "$Q/sequenciadores" --equipe "$EQ" ;;
+    saidas-jogo) rj saidas-jogo python3 $HOME/Projetos/univo-core/entregas-eet/provar_saidas.py "$COPIA" "$Q/saidas-jogo" --casos mkhiin,prazo ;;  # 6 a 10 min: r() corta em 15
     aura) rj aura python3 $F/provar_aura.py "$COPIA" "$Q/aura" --base "$BASE" --equipe "$EQ" ;;
     devolvidos) rj devolvidos python3 $F/provar_devolvidos.py "$COPIA" "$Q/devolvidos" ;;
     druida) rj druida python3 $F/provar_druida.py "$COPIA" "$Q/druida" --base "$BASE" --equipe "$EQ" ;;
@@ -128,3 +136,5 @@ resumo) for f in "$Q"/*.saida; do echo "$(basename "$f" .saida): $(cat "$f")"; d
 *) sed -n 2,8p "$0"; exit 2 ;;
 esac
 exit $ruim
+exit
+}

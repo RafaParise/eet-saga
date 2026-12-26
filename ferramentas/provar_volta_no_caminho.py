@@ -4,7 +4,7 @@
 Em 25/12 (22h29) o motor caiu na prova de recrutas: quem ainda andava para casa (EscapeAreaMove) entrou na fila da equipe cheia, saiu do mapa, e a vaga foi dada a quem nao tinha area.
 La a ordem vinha pelo console. Aqui e o caminho do jogador: a janela "Remover membros", a despedida, o protagonista vai falar com ele (PlayerDialogue, a acao do clique; UM clique so, --cliques repete a cada 3 s) e escolhe a resposta que o traz de volta.
 Em 26/12 (00h06) caiu assim com o Cernd, no 2o clique: a conversa abriu no instante em que ele saia do mapa (CGameDialogEntry::Display com o mapa nulo). O jogador so clica em quem ainda ve, e a prova
-pede pelo nome: por isso o clique unico e o padrao, e cada pessoa tem a sua partida, para uma queda nao esconder as outras.
+pedia pelo nome. Agora quem clica e o roteiro da area, e so se InMyArea disser que a pessoa ainda esta la (--pelo-nome repete o jeito antigo). O clique unico e o padrao, e cada pessoa tem a sua partida, para uma queda nao esconder as outras.
 Quem anda para casa NAO atende o clique (26/12, 5 de 5 com um clique): isso e certo, desde que a pessoa siga existindo. A folga 0 e o controle: a pessoa fica parada onde foi
 dispensada (KickedOut ja ligado, como na 2a dispensa), e ai o clique tem de abrir a conversa e traze-la de volta. As outras folgas forcam a 1a dispensa, a que anda.
 Um por vez: chega o novato, a janela tira a pessoa, ela se despede e anda; `folga` ms depois o protagonista fala com ela, ela volta, e a janela tira o novato.
@@ -12,9 +12,14 @@ Uso: python3 ferramentas/provar_volta_no_caminho.py COPIA DESTINO [--quem yoshim
 Saida 0 = quem ficou parado voltou, quem andava voltou ou seguiu para casa, e o jogo seguiu; 1 = o jogo caiu; 2 = sem prova.
 """
 import argparse
+import contextlib
+import os
 import re
+import signal
 import struct
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -81,8 +86,52 @@ function uvParado(nome, traz)  -- o PREPARO nao pode provocar a queda que se pro
   uvN, uvQ = uvN - 1, t + 200
   return true
 end
-function uvClica(nome) uvA('ActionOverride(Player1,PlayerDialogue("' .. nome .. '"))') end
+-- o jogador so clica em quem ve. Quem responde se a pessoa ainda esta no mapa e o motor, no roteiro da area (bloco CLIQUE); pelo nome, o console alcanca ate quem ja saiu, e o jogo cai por culpa da prova (26/12)
+function uvClica(nome) if uvPeloNome then uvA('ActionOverride(Player1,PlayerDialogue("' .. nome .. '"))') else uvPoeClique = nome uvA('SetGlobal("UVCLICA' .. nome .. '","GLOBAL",1)') end end
+function uvOlha(passo)  -- true = ainda sem resposta do roteiro da area
+  if uvPeloNome then return false end
+  local x = uvLe('UVCLICA' .. uvPoeClique)
+  if uvAte(x > 1, 30, 'olhar ' .. passo) then return true end
+  uvLog((x == 2 and 'clicou ' or x == 3 and 'fora do mapa ' or 'sem resposta ') .. passo)
+  return false
+end
 """
+CLIQUE = """IF Global("UVCLICA{q}","GLOBAL",1) InMyArea("{q}") THEN RESPONSE #100 SetGlobal("UVCLICA{q}","GLOBAL",2) ActionOverride(Player1,PlayerDialogue("{q}")) END
+IF Global("UVCLICA{q}","GLOBAL",1) !InMyArea("{q}") THEN RESPONSE #100 SetGlobal("UVCLICA{q}","GLOBAL",3) END
+"""
+
+
+def com_clique(copia, roteiro, quem):
+    """o roteiro da area com os dois blocos do CLIQUE de cada pessoa na frente; o resto igual byte a byte"""
+    with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as t:
+        (Path(t) / "uvclique.baf").write_text("".join(CLIQUE.format(q=q) for q in quem))
+        s = subprocess.run(["weidu", "--no-exit-pause", "--log", f"{t}/w.log", "--out", t, f"{t}/uvclique.baf"], cwd=copia, capture_output=True, text=True, timeout=120)
+        feito = Path(t) / "uvclique.bcs"
+        if not feito.exists():
+            sys.exit("o bloco do clique nao compilou: " + (s.stdout + s.stderr)[-400:])
+        novo = feito.read_bytes()
+    a, b = novo.index(b"CR"), novo.rindex(b"SC")
+    i = roteiro.index(b"SC") + len(b"SC")
+    i += len(re.match(rb"\r?\n", roteiro[i:])[0])
+    return roteiro[:i] + novo[a:b] + roteiro[i:]
+
+
+@contextlib.contextmanager
+def roteiro_da_prova(l, copia, area, quem):
+    """poe o clique no roteiro da area da COPIA e devolve o arquivo no fim, mesmo com erro"""
+    arq = l.over.get(f"{area}.bcs") or copia / "override" / f"{area}.bcs"
+    antes = arq.read_bytes() if arq.exists() else None
+
+    def por(dados):
+        tmp = arq.with_name(arq.name + ".uv")
+        tmp.write_bytes(dados)
+        os.replace(tmp, arq)
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    try:
+        por(com_clique(copia, antes or l.ler(area, "bcs"), quem))
+        yield
+    finally:
+        por(antes) if antes is not None else arq.unlink(missing_ok=True)
 
 
 def pedaco(t):
@@ -151,6 +200,7 @@ def fases(area, postos, quem, folgas, rosto, nomes, falas, cliques=1):
                 (200, f"if uvAte(uvUltima > uvSaiu, 60, 'despedida {passo}') then return end"),
                 (folga, f"if uvAte(not Infinity_IsMenuOnStack('WORLD_DIALOG') and Infinity_GetClockTicks() - uvUltima > 300, 60, 'fim da despedida {passo}') then return end uvLog('andando {passo}')"),
                 (300, f"uvModo = 'vem' uvLog('foi falar {passo}') uvClica('{q}')"),
+                (100, f"if uvOlha('{passo}') then return end"),
                 (300, f"if uvEsp % 15 == 14 and uvEsp < {15 * (cliques - 1)} then uvClica('{q}') end if uvAte(Infinity_IsMenuOnStack('WORLD_PICKPARTY') or {dentro(q)}, 90, 'volta {passo}') then return end"),
                 (300, f"uvModo = 'vai' if Infinity_IsMenuOnStack('WORLD_PICKPARTY') then uvTira('{rosto[NOVATO]}', '{NOVATO}') end"),
                 (2500, f"if uvFecha('{NOVATO}') then return end"),
@@ -163,6 +213,7 @@ def fases(area, postos, quem, folgas, rosto, nomes, falas, cliques=1):
 
 
 ANDOU = "certo: seguiu para casa sem atender"
+SUMIU = "certo: ja tinha saido do mapa, nao da para clicar"
 
 
 def julgar(linhas, quem, folgas, morreu=False):
@@ -174,6 +225,8 @@ def julgar(linhas, quem, folgas, morreu=False):
             x = f"{q} {folga}"
             if ultima == f"foi falar {x}":
                 out.append((x, "caiu"))
+            elif f"fora do mapa {x}" in z and f"achada {x}" in z:
+                out.append((x, SUMIU))
             elif f"voltou {x}" in z:
                 i = linhas.index(f"foi falar {x}") if f"foi falar {x}" in z else -1
                 falou = i >= 0 and any(y.startswith("fala vem ") for y in linhas[i:linhas.index(f"voltou {x}")])
@@ -209,6 +262,7 @@ def main(argv=None):
     a.add_argument("--folgas", type=lambda s: [int(x) for x in s.split(",")], default=[0, 300, 1500, 3000])
     a.add_argument("--cliques", type=int, default=1)
     a.add_argument("--area", type=str.upper, default="AR0300")
+    a.add_argument("--pelo-nome", action="store_true", help="o clique como ate 26/12: pelo console, mesmo em quem ja saiu do mapa (derruba o motor)")
     a.add_argument("--so-comparar", action="store_true")
     a = a.parse_args(argv)
     if not a.so_comparar:
@@ -227,7 +281,8 @@ def main(argv=None):
         postos = er.lugares(l, a.area.lower(), 1 + len(todos))
         casos = {q: fases(a.area, postos, [q], a.folgas, rosto, nomes, falas, a.cliques) for q in a.quem}
         espera = {q: "log:UVREF.chegada " * 4 + "".join(f"log:UVREF.achada.{q}.{x} " * 4 for x in a.folgas) + p.FIM for q in a.quem}
-        r = p.rodar(a.copia, a.destino, casos, espera, base=a.base, ganchos=er.GANCHOS, juntos=1, extra=AJUDA, prazo=700)
+        with contextlib.nullcontext() if a.pelo_nome else roteiro_da_prova(l, a.copia.resolve(), a.area.lower(), a.quem):
+            r = p.rodar(a.copia, a.destino, casos, espera, base=a.base, ganchos=er.GANCHOS, juntos=1, extra=AJUDA + f"uvPeloNome = {str(a.pelo_nome).lower()}\n", prazo=700)
         print(*(f"  {q}: {x}" for q in a.quem for x in r[q] if x.startswith("ERRO")), sep="\n")
     z = julgar_todos(a.destino, a.quem, a.folgas)
     print(*(f"{x}: {v}" for x, v in z), sep="\n")

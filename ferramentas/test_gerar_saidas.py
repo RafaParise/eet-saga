@@ -68,3 +68,11 @@ def test_roteiro_sai_antes_de_largar_a_equipe():  # sem isto o DPLAYER2 abre a c
     outro = [{"depois": 'ActionOverride("Dynaheir",ChangeAIScript("",DEFAULT))'}]
     n = g.cedo('ActionOverride("Dynaheir",LeaveParty())\nLeaveParty()', outro)
     assert n.startswith('ActionOverride("Dynaheir",ChangeAIScript("",DEFAULT))\n') and "\nChangeAIScript" not in n
+
+
+def test_anomen_apagado_em_ar0505_reprova_e_na_ordem_passa():
+    apaga = 'AC\n111OB\n0 0 ""OB\n0 0 0 0 0"" "" AC\n111OB\n0 0 "Anomen"OB\n0 0 ""OB\n0 0 0 0 0"" "" AC\n'
+    vai = 'AC\n111OB\n0 0 ""OB\n0 0 0 0 0"" "" AC\n225OB\n0 0 "Anomen"OB\n0 0 ""OB\n0 0 0 0 0"AR0903" "" AC\n'
+    assert len(g.anomen_some(apaga)) == 2
+    assert g.anomen_some(vai) == []
+    assert len(g.anomen_some(vai + apaga[3:])) == 1

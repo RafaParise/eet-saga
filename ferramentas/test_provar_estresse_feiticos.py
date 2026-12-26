@@ -107,3 +107,36 @@ def test_a_equipe_nao_morre_por_dreno_nem_por_dano():
     b = e.permanente(e.VIDA_MINIMA, 1, 0)
     assert len(b) == 264 and struct.unpack_from("<IIIiII", b, 8) == (208, 1, 0, 1, 0, 9)
     assert struct.unpack_from("<IIIiII", e.imune(216), 8) == (101, 1, 0, 0, 216, 9)
+
+
+def ficha(*efeitos, vida=100, estado=0):
+    return {"efeitos": list(efeitos), "estado": estado, "vida": vida, "ea": 2, "pos": (0, 0)}
+
+
+def test_recarga_so_e_defeito_quando_a_ficha_se_contradiz():
+    tempo, conta, sempre = (142, 0, 1, 0x1000, 900, "SPWI1"), (333, 5, 1, 7, 0, "SPWI524B"), (174, 0, 0, 7, 0, "SPWI2")
+    assert not e.outra_ficha(ficha(tempo, conta, sempre), ficha(sempre, vida=92))  # queimou e o fogo acabou
+    assert e.outra_ficha(ficha(sempre), ficha())             # permanente que sumiu
+    assert e.outra_ficha(ficha(), ficha(tempo))              # efeito que nao estava no save
+    assert e.outra_ficha(ficha(), ficha(vida=92))            # vida que mudou sem nada queimando
+    assert e.outra_ficha(ficha(), ficha(estado=8))
+
+
+def test_encarcerado_fica_fora_do_tempo():
+    vencido = (142, 0, 1, 0x1000, 15, "SPWI1")
+    s = {"hora": 9000, "equipe": {}, "gente": {"UVA000": ficha(vencido, (e.ENCARCERADO, 0, 0, 1, 0, "SPWI910"))}}
+    assert not e.presos(s)
+    s["gente"]["UVA000"] = ficha(vencido)
+    assert e.presos(s)
+
+
+def test_resto_e_o_que_faltou_em_todas_as_partidas_de_algum_lado():
+    ls = [("AA", 1, True), ("BB", 1, True), ("CC", 1, True), ("DD", 1, True)]
+    um, dois = "UVREF faltou A aa cc\nUVREF faltou B aa\nUVREF contado", "UVREF faltou B aa\nUVREF contado"
+    assert e.resto(ls, {"1/2": [um, dois], "2/2": ["UVREF contado"]}) == [(0, *ls[0])]     # a CC saiu na segunda
+    assert [z[1] for z in e.resto(ls, {"1/2": [um], "2/2": ["partida que nao contou"]})] == ["AA", "BB", "CC", "DD"]
+
+
+def test_a_ordem_de_andar_espera_o_mundo_e_a_conversa_tem_resposta():
+    assert any("uvAnda()" in x and "return end" in x for _, x in e.fases(3, 4))
+    assert "UVANDOU" in e.LUA and list(e.CONVERSA.values()) == ["uvFala()"]

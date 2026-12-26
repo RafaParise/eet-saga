@@ -114,3 +114,19 @@ assert(giros == 30 and trazido >= 3 and string.find(pedido, 'UVLcoran', 1, true)
 assert(cliques == 2 and voltas > 1 and uvEsp == 0 and #log > 0 and not string.find(log[#log], 'desistiu'))
 """, encoding="utf-8")
     subprocess.run([luajit, tmp_path / "t.lua"], check=True)
+
+
+def test_quem_ja_saiu_do_mapa_nao_leva_clique():
+    # 26/12: pelo nome o console abria a conversa de quem ja nao tinha mapa, e o motor caia. O jogador nao clica em quem nao ve
+    base = ["foi falar a 300", "fora do mapa a 300", "desistiu volta a 300", "nao voltou a 300"]
+    assert pv.julgar([*base, "achada a 300"], ["a"], [300]) == [("a 300", pv.SUMIU)]
+    assert pv.julgar(base, ["a"], [300])[0][1].startswith("sem prova")
+    assert pv.julgar(["foi falar a 300", "clicou a 300"], ["a"], [300], morreu=True) == [("a 300", "caiu")]
+
+
+@pytest.mark.skipif(not (shutil.which("weidu") and (Path.home() / "Jogos/_prova-e/chitin.key").exists()), reason="precisa do weidu e da copia")
+def test_o_bloco_do_clique_entra_na_frente_e_o_resto_fica_igual():
+    velho = b"SC\nCR\nCO\nVELHO\nCR\nSC\n"
+    novo = pv.com_clique(Path.home() / "Jogos/_prova-e", velho, ["cernd"])
+    assert novo.startswith(b"SC\nCR\n") and novo.endswith(velho[3:]) and novo.count(b"SC\n") == 2
+    assert novo.count(b"16587 ") == 2 and b"GLOBALUVCLICAcernd" in novo and novo.count(b'"cernd"') == 3

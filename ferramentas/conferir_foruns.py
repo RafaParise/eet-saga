@@ -114,8 +114,8 @@ def conferir(j):
     bolsa = (j.ler("dw#bags.2da") or b"").decode("latin1").lower().splitlines()[3:]
     bolsa = [x.split()[-1] for x in bolsa if x.split()]
     diz(len(set(bolsa)) == len(bolsa), f"bolsas de Spellhold sem repetir {[k for k, n in collections.Counter(bolsa).items() if n > 1]}")
-    trol = sorted(n for n, b in j.todos("cre") if b"idmonhp1" in b.lower())
-    diz(not trol or None, f"criaturas com IDMONHP1 (podem nao morrer com a regeneracao do Stratagems): {len(trol)} {trol[:8]}")
+    trol = sorted(n for n, b in j.todos("cre") if b"idmonhp1" in b.lower() and b"idtrlreg" not in b.lower())
+    diz("#8130 " not in log.split("stratagems.tp2", 1)[-1] and not trol, f"trolls do Icewind Dale: sem a regeneracao do Stratagems (8130), que tira so o anel dela e os deixa com 1 de vida; sem o anel que os derruba {trol[:8]}")
     esquecidos, presas, voltam = [], [], []
     for n, b in j.todos("bcs"):
         if n in ("uddrow1.bcs", "uddrwswd.bcs") and any(mata(a, 24) for _, x in blocos(b) for a in x.split("AC\n")):

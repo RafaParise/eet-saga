@@ -5,7 +5,7 @@ A lista e mods/univo_eet/saidas.json, tirada da leitura do parise-linux (univo-c
 o numero muda com a lista de mods, e o 620, que ia por numero, deixou 15 falas para tras sem avisar (26/12/2026). Falha em achar uma so = saida 2, e a instalacao para.
 Uso: python3 gerar_saidas.py lista JOGO            refaz o saidas.json (grava o texto de cada fala do JOGO onde a leitura foi feita)
      python3 gerar_saidas.py montar JOGO PASTA     escreve em PASTA os .dlg consertados
-     python3 gerar_saidas.py conferir JOGO         0 = todas as saidas da lista tem volta; 1 = diz quais nao
+     python3 gerar_saidas.py conferir JOGO         0 = todas as saidas da lista tem volta, e o Anomen na Ordem (1510); 1 = diz quais nao
 """
 import hashlib
 import json
@@ -131,6 +131,13 @@ def sem_volta(d, lista, fala_de):
     return ruim
 
 
+def anomen_some(roteiro):
+    """[defeito] do ar0505.bcs compilado (componente 1510): vencido o prazo do Saerk, o Anomen era apagado (111 = DestroySelf); tem de ir para a Ordem (AR0903)"""
+    dele = [a for a in roteiro.split("AC\n") if '"Anomen"' in a.split("TR\n")[0]]
+    apaga = [a for a in dele if a.startswith("111OB")]
+    return ["ar0505.bcs: o Anomen some quando vence o prazo do Saerk"] * bool(apaga) + ["ar0505.bcs: o Anomen nao vai para a Ordem (AR0903)"] * (not any('"AR0903"' in a for a in dele))
+
+
 def textos(jogo):
     b = (Path(jogo) / "lang/pt_BR/dialog.tlk").read_bytes()
     n, base = struct.unpack_from("<II", b, 10)
@@ -173,6 +180,9 @@ def main(argv):
             (pasta / (nome + ".dlg")).write_bytes(d.bytes())
         else:
             ruim += sem_volta(d, xs, fala)
+    if not pasta:
+        from conferir_foruns import Jogo  # so aqui: montar roda no meio da instalacao, e nao precisa dele
+        ruim += anomen_some(Jogo(jogo).ler("ar0505.bcs").decode("latin1"))
     total = sum(map(len, por.values()))
     print(*ruim or [f"{total} falas de despedida " + ("consertadas" if pasta else "com volta")], sep="\n")
     return (2 if pasta else 1) if ruim else 0

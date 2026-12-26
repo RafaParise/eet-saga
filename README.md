@@ -294,6 +294,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1470: Consertos do EE Fixpack que a junção dos jogos perdeu: o sósia de Candlekeep, os observadores do esgoto e a fala de Halatathlaer
 - Componente 1480: Conversas do Icewind Dale com as respostas que faltavam: Baldemar, Edion, Tarnelm, Denaini, Valesti e outros
 - Componente 1490: O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara
+- Componente 1510: Anomen não some quando vence o prazo de Saerk: espera por você na Ordem do Coração Radiante
 
 # Por dentro do projeto
 
@@ -308,9 +309,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 225 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 104 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 105 componentes, um a um |
 
-Em números: 409 programas em Python e 1182 testes automáticos.
+Em números: 409 programas em Python e 1189 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P35: Anomen espera na Ordem (1510) e M'Khiin recusada tem volta (62 falas); P224: a prova da alma pula o filme e passa na candidata; P177: projetos parecidos medidos aqui; P175: trolls do IWD fechados por arquivo; cinco provas novas na bateria
 - Bateria de jogo rodando
 - Boo e fóruns provados em jogo
 - P175: a cena de derrota recomeçava sozinha e a tela de fim nunca abria (1460), provado em jogo; P35: 12 despedidas a mais (1450, do parise-linux); P87: ação da Brandi mal escrita no 1430, e a instalação agora recusa PARSE ERROR
@@ -115,7 +116,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P196: detector de item preso, invisível ou inexistente, e o componente 1260 que conserta; a montagem da interface tira os 975 em diante antes da aparência
 - P166: IWD1 inteiro certo (40 ordens, 29 trocas com a equipe cheia)
 - P122: componente 1200, itens gigantes com boneco maior, na montagem e no portão; P165: tela de atalhos sem categoria vazia; o portão final passa a contar o detector de inglês
-- P169: relatos publicos lidos (Skie, Guthma, M'darfein); prova do Sarevok ao Dragonspear
+- P169: relatos públicos lidos (Skie, Guthma, M'darfein); prova do Sarevok ao Dragonspear
 - P169: disparo dos gatilhos de area por marca na copia
 - P171: a prova aponta so o defeito real (save gravado antes da abertura do BG1); prazos fora da comparação
 - P19 reaberto: detector de ingles frase a frase, 210 textos traduzidos (falta instalar); P171: a prova insiste até o save nascer; P195 a P198 registrados

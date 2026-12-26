@@ -963,7 +963,7 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~wweboo.itm~ AND FILE_EXISTS_IN_GAME ~ar04
 INCLUDE ~univo_eet/lib/boo_volta.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// P35: as 61 falas de despedida (12 delas de quem ja estava fora da equipe) que ainda perdiam alguem para sempre (BG1, BG2 e Throne of Bhaal). Depois de quem mexe nas conversas. Os .dlg saem de ferramentas/gerar_saidas.py montar, na hora
+// P35: as 62 falas de despedida (13 delas de quem ja estava fora da equipe) que ainda perdiam alguem para sempre (BG1, BG2 e Throne of Bhaal). Depois de quem mexe nas conversas. Os .dlg saem de ferramentas/gerar_saidas.py montar, na hora
 // (instalar_na_prova.sh): cada saida e achada pela acao e pelo texto da fala. Confere: ferramentas/gerar_saidas.py conferir JOGO sai 0
 BEGIN @987 DESIGNATED 1450 LABEL ~univo_eet-toda-saida-tem-volta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
@@ -1002,3 +1002,11 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ohpmys6d.spl~ @3
 
 INCLUDE ~univo_eet/lib/sequenciador_mystra.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P35: o Anomen com o prazo do Saerk vencido era apagado; agora espera na Ordem (do parise-linux, provado em jogo). Depois do Stratagems. Confere: ferramentas/gerar_saidas.py conferir JOGO sai 0
+BEGIN @992 DESIGNATED 1510 LABEL ~univo_eet-anomen-na-ordem~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ar0505.bcs~ AND FILE_EXISTS_IN_GAME ~ar0903.are~ @3
+
+INCLUDE ~univo_eet/lib/consertos_p35.tph~

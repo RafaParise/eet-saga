@@ -70,9 +70,9 @@ def main(argv=None):
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
         roteiro, k = v.ABRE, 0
         for i, (_ms, x) in enumerate(fs, 1):
-            roteiro += f"log:UVREF.fase.{i}[.] " * 2
-            if "DefeatedJon" in fs[i - 2][1]:  # a cena da derrota acaba o Shadows of Amn: o filme do Trono de Bhaal tapa a barra do jogo (25/12)
-                roteiro += "espera:8 tecla:Escape " * 3
+            # a cena da derrota acaba o Shadows of Amn e os filmes do Trono de Bhaal tapam a barra do jogo, onde mora o relogio: tres Escapes contados nao bastaram (26/12)
+            filme = i > 2 and "DefeatedJon" in fs[i - 3][1]
+            roteiro += f"pula:UVREF.fase.{i}[.] " if filme else f"log:UVREF.fase.{i}[.] " * 2
             if "SaveGame" in x:
                 k += 1
                 roteiro += f"saves:{PARADAS[k - 1]},{k} foto:{PARADAS[k - 1]} "

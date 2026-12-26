@@ -1,0 +1,22 @@
+// consertos_p35.tph - Anomen nao some quando vence o prazo de Saerk (P35, componente 1510; parise-linux, 26/12/2026)
+// BANOMEN 542 da quatro dias ao grupo; vencidos, a casa de Saerk (AR0505) o apagava, e o Ahammed diz que ele esta escondido numa propriedade da Ordem. Agora esta: no lugar da ANOMENP 21.
+// MoveGlobal nao serve: com ele aberto na area, ficou em AR0505 (visto em jogo).
+// Pelo CONTEUDO, e so o primeiro caso muda; rodar duas vezes da no mesmo. Medida: test_consertos_p35.py; em jogo: provar_saidas.py, caso "prazo"
+ACTION_IF FILE_EXISTS_IN_GAME ~ar0505.bcs~ BEGIN
+  COPY_EXISTING ~ar0505.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~DestroySelf("Anomen")\|ActionOverride("Anomen",DestroySelf())~ ha
+      COUNT_REGEXP_INSTANCES ~EscapeAreaMove("AR0903"~ ja
+      PATCH_IF ja = 0 BEGIN
+        PATCH_IF ha = 1 BEGIN
+          REPLACE_TEXTUALLY ~DestroySelf("Anomen")\|ActionOverride("Anomen",DestroySelf())~
+            ~ActionOverride("Anomen",SetGlobal("KickedOut","LOCALS",1)) ActionOverride("Anomen",EscapeAreaMove("AR0903",1516,1235,NNE))~
+        END ELSE BEGIN
+          PATCH_WARN ~P35: ar0505.bcs mudou de redacao (%ha%), nada trocado~
+        END
+      END
+    END
+  BUT_ONLY
+END ELSE BEGIN
+  WARN ~P35: ar0505.bcs nao existe neste jogo~
+END
