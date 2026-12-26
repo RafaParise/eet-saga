@@ -1,0 +1,157 @@
+// templos_iwd.tph (1600) - os templos do Icewind Dale 1 e 2 vendem o que vendiam nos jogos comprados, com o texto certo; e as magias iw* sem fala solta na descricao
+// (P174, 26/12/2026). Tudo pelo CONTEUDO; rodar duas vezes da no mesmo. Teste e conferidor: ferramentas/templos_iwd.py JOGO e ferramentas/test_templos_iwd.py
+// Causa: os pacotes das lojas usam o numero que a magia tinha no jogo de 2000. SPPR214 era Curar Ferimentos Moderados e na saga e Utilizar Poder Sagrado (o certo e o
+// SPPR215); SPPR315 era Curar Doenca e aqui e Curar Ferimentos Medios (o certo e o SPPR317); SPPR725 era Restauracao Maior e aqui e Globo de Laminas (o certo e o SPPR713)
+
+// servico que se perdeu na conversao de cada loja: entra no lugar do SPPR214 repetido, pelo preco original
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_perdido BEGIN ~00bashs1~ => ~sppr417~  ~41nate~ => ~sppr210~  ~60iselor~ => ~sppr210~  ~60nathan~ => ~sppr210~ END
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.sto$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x9b BEGIN
+    READ_LONG 0x70 uv_o
+    READ_LONG 0x74 uv_n
+    SET uv_214 = 0 - 1
+    SET uv_215 = 0 - 1
+    FOR (i = 0; i < uv_n; ++i) BEGIN
+      READ_ASCII uv_o + 12 * i uv_s (8) NULL
+      PATCH_IF ~%uv_s%~ STRING_COMPARE_CASE ~sppr214~ = 0 BEGIN SET uv_214 = i END
+      PATCH_IF ~%uv_s%~ STRING_COMPARE_CASE ~sppr215~ = 0 BEGIN SET uv_215 = i END
+      PATCH_IF ~%uv_s%~ STRING_COMPARE_CASE ~sppr725~ = 0 BEGIN WRITE_ASCIIE uv_o + 12 * i ~SPPR713~ #8 END
+    END
+    PATCH_IF uv_214 >= 0 AND uv_215 < 0 BEGIN
+      WRITE_ASCIIE uv_o + 12 * uv_214 ~SPPR215~ #8
+    END ELSE PATCH_IF uv_214 >= 0 BEGIN // o iwdification ja pos o SPPR215, com outro preco: fica ele, pelo preco do jogo
+      READ_LONG uv_o + 12 * uv_214 + 8 uv_p
+      WRITE_LONG uv_o + 12 * uv_215 + 8 uv_p
+      SPRINT uv_novo ~~
+      PHP_EACH uv_perdido AS uv_loja => uv_magia BEGIN
+        PATCH_IF ~%SOURCE_RES%~ STRING_COMPARE_CASE ~%uv_loja%~ = 0 BEGIN SPRINT uv_novo ~%uv_magia%~ END
+      END
+      PATCH_IF NOT ~%uv_novo%~ STR_EQ ~~ BEGIN
+        WRITE_ASCIIE uv_o + 12 * uv_214 ~%uv_novo%~ #8
+        WRITE_LONG uv_o + 12 * uv_214 + 8 60
+      END ELSE BEGIN // os de baixo sobem um lugar; o tamanho do arquivo nao muda
+        FOR (i = uv_214; i < uv_n - 1; ++i) BEGIN
+          FOR (k = 0; k < 12; k += 4) BEGIN
+            READ_LONG uv_o + 12 * (i + 1) + k uv_v
+            WRITE_LONG uv_o + 12 * i + k uv_v
+          END
+        END
+        WRITE_LONG 0x74 uv_n - 1
+      END
+    END
+  END
+BUT_ONLY
+
+// Curar Doenca, nos doze templos do IWD1 que a vendiam (a detempe nao vendia: la o SPPR315 e do iwdification)
+ACTION_FOR_EACH uv_loja IN ~detemple~ ~djorn~ ~edtemple~ ~ehtemple~ ~kutemple~ ~ldd_beor~ ~ldd_guel~ ~ldd_per~ ~norlinor~ ~rikasha~ ~waukeen~ ~xactile~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_loja%.sto~ BEGIN
+    COPY_EXISTING ~%uv_loja%.sto~ ~override~
+      READ_LONG 0x70 uv_o
+      READ_LONG 0x74 uv_n
+      SET uv_315 = 0 - 1
+      SET uv_317 = 0 - 1
+      FOR (i = 0; i < uv_n; ++i) BEGIN
+        READ_ASCII uv_o + 12 * i uv_s (8) NULL
+        PATCH_IF ~%uv_s%~ STRING_COMPARE_CASE ~sppr315~ = 0 BEGIN SET uv_315 = i END
+        PATCH_IF ~%uv_s%~ STRING_COMPARE_CASE ~sppr317~ = 0 BEGIN SET uv_317 = i END
+      END
+      PATCH_IF uv_315 >= 0 AND uv_317 < 0 BEGIN WRITE_ASCIIE uv_o + 12 * uv_315 ~SPPR317~ #8 END
+    BUT_ONLY
+  END
+END
+
+// Zack, em Kuldahar (IWD2): o desconto das curas depois da missao dele (metade, depois um quarto) se perdeu; o preco cheio e o da primeira loja
+ACTION_IF FILE_EXISTS_IN_GAME ~41zack1.sto~ BEGIN
+  COPY_EXISTING - ~41zack1.sto~ ~override~
+    READ_LONG 0x70 uv_o
+    READ_LONG 0x74 uv_n
+    FOR (i = 0; i < uv_n; ++i) BEGIN
+      READ_ASCII uv_o + 12 * i uv_s (8) NULL
+      TO_LOWER uv_s
+      READ_LONG uv_o + 12 * i + 8 uv_p
+      SET $uv_cheio(~%uv_s%~) = uv_p
+    END
+  ACTION_FOR_EACH uv_par IN ~2~ ~3~ BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~41zack%uv_par%.sto~ BEGIN
+      OUTER_SET uv_div = uv_par = 2 ? 2 : 4
+      COPY_EXISTING ~41zack%uv_par%.sto~ ~override~
+        READ_LONG 0x70 uv_o
+        READ_LONG 0x74 uv_n
+        FOR (i = 0; i < uv_n; ++i) BEGIN
+          READ_ASCII uv_o + 12 * i uv_s (8) NULL
+          TO_LOWER uv_s
+          PATCH_IF VARIABLE_IS_SET $uv_cheio(~%uv_s%~) BEGIN
+            SET uv_p = $uv_cheio(~%uv_s%~) / uv_div
+            WRITE_LONG uv_o + 12 * i + 8 uv_p
+          END
+        END
+      BUT_ONLY
+    END
+  END
+END
+
+// O texto do servico na tela do templo (SPELDESC.2DA): cinco linhas traziam o numero do Icewind Dale, que aqui e fala de outra pessoa
+OUTER_SET uv_t101 = RESOLVE_STR_REF(@1001)
+OUTER_SET uv_t108 = RESOLVE_STR_REF(@1002)
+OUTER_SET uv_t201 = RESOLVE_STR_REF(@1003)
+OUTER_SET uv_t308 = RESOLVE_STR_REF(@1004)
+ACTION_FOR_EACH uv_m IN ~sppr210~ ~sppr214~ ~spwi108~ BEGIN // a descricao da propria magia, como as outras linhas do Icewind Dale 2
+  OUTER_SET EVAL ~uv_d_%uv_m%~ = 0 - 1
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_m%.spl~ BEGIN
+    COPY_EXISTING - ~%uv_m%.spl~ ~override~
+      READ_SLONG 0x50 EVAL ~uv_d_%uv_m%~
+  END
+END
+COPY_EXISTING ~speldesc.2da~ ~override~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~^\(SPPR101[ %TAB%]+\)[0-9]+~ ~\1%uv_t101%~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~^\(SPPR108[ %TAB%]+\)[0-9]+~ ~\1%uv_t108%~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~^\(SPPR201[ %TAB%]+\)[0-9]+~ ~\1%uv_t201%~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~^\(SPPR308[ %TAB%]+\)[0-9]+~ ~\1%uv_t308%~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~^\(SPPR214[ %TAB%]+\)[0-9]+~ ~\1%uv_d_sppr214%~
+BUT_ONLY
+ACTION_FOR_EACH uv_m IN ~SPPR210~ ~SPWI108~ BEGIN
+  OUTER_TEXT_SPRINT uv_k ~%uv_m%~
+  ACTION_TO_LOWER uv_k
+  OUTER_SET uv_v = EVAL ~%uv_d_%uv_k%%~
+  ACTION_IF uv_v > 0 AND NOT FILE_CONTAINS_EVALUATED(~speldesc.2da~ ~%uv_m%[ %TAB%]~) BEGIN
+    APPEND ~speldesc.2da~ ~%uv_m% %uv_v%~
+  END
+END
+
+// Magias do Icewind Dale 2 (iw*, idwi511x/y, effsc, effv1) com o numero da descricao do jogo original, que aqui e uma fala qualquer. Vale a descricao da magia irma, de mesmo
+// nome, que a saga ja tem; ~~ = nao ha irma: fica sem descricao. Quem as usa sao monstros, itens e um templo; nenhuma se aprende
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_irma BEGIN
+  ~effsc~ => ~sppr419~     ~effv1~ => ~spwi730~     ~idwi511x~ => ~spwi524~  ~idwi511y~ => ~spwi524~  ~iwin195~ => ~~          ~iwin220~ => ~~
+  ~iwin967~ => ~spwi122~   ~iwin969~ => ~~          ~iwin998~ => ~~          ~iwin999~ => ~~          ~iwpr111~ => ~sppr113~   ~iwpr117~ => ~~
+  ~iwpr216~ => ~sppr216~   ~iwpr217~ => ~sppr217~   ~iwpr222~ => ~sppr334~   ~iwpr315~ => ~spwi409~   ~iwpr316~ => ~sppr321~   ~iwpr318~ => ~sppr322~
+  ~iwpr323~ => ~sppr327~   ~iwpr428~ => ~sppr332~   ~iwpr514~ => ~sppr520~   ~iwpr516~ => ~sppr521~   ~iwpr523~ => ~sppr419~   ~iwpr524~ => ~sppr333~
+  ~iwpr609~ => ~~          ~iwpr716~ => ~sppr734~   ~iwpr717~ => ~sppr735~   ~iwpr723~ => ~~          ~iwpr729~ => ~sppr743~   ~iwpr801~ => ~~
+  ~iwwi087~ => ~~          ~iwwi122~ => ~spwi122~   ~iwwi223~ => ~spwi225~   ~iwwi227~ => ~spwi229~   ~iwwi319~ => ~spwi327~   ~iwwi420~ => ~spwi428~
+  ~iwwi421~ => ~spwi427~   ~iwwi422~ => ~spwi429~   ~iwwi422b~ => ~~         ~iwwi424~ => ~spwi431~   ~iwwi424y~ => ~~         ~iwwi511x~ => ~spwi524~
+  ~iwwi511y~ => ~spwi524~  ~iwwi524~ => ~~          ~iwwi525~ => ~~          ~iwwi526~ => ~~          ~iwwi601~ => ~~          ~iwwi610~ => ~spwi631~
+  ~iwwi618~ => ~spwi627~   ~iwwi620~ => ~spwi629~   ~iwwi711~ => ~spwi709~   ~iwwi719~ => ~spwi730~   ~iwwi804~ => ~spwi801~   ~iwwi810~ => ~~
+  ~iwwi909~ => ~spwi906~   ~iwwi910~ => ~spwi935~
+END
+ACTION_PHP_EACH uv_irma AS uv_m => uv_i BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_m%.spl~ BEGIN
+    OUTER_SET uv_d = 0 - 1
+    OUTER_SET uv_ni = 0 - 1
+    ACTION_IF NOT ~%uv_i%~ STR_EQ ~~ BEGIN
+      ACTION_IF FILE_EXISTS_IN_GAME ~%uv_i%.spl~ BEGIN
+        COPY_EXISTING - ~%uv_i%.spl~ ~override~
+          READ_SLONG 0x08 uv_ni
+          READ_SLONG 0x50 uv_d
+      END
+    END
+    COPY_EXISTING ~%uv_m%.spl~ ~override~
+      READ_SLONG 0x08 uv_nm
+      PATCH_IF uv_ni > 0 AND uv_nm > 0 BEGIN // a irma tem de ter o mesmo nome: outra montagem pode por outra magia naquele numero
+        GET_STRREF uv_ni uv_a
+        GET_STRREF uv_nm uv_b
+        PATCH_IF ~%uv_a%~ STRING_COMPARE_CASE ~%uv_b%~ != 0 BEGIN SET uv_d = 0 - 1 END
+      END
+      WRITE_LONG 0x50 uv_d
+    BUT_ONLY
+  END
+END

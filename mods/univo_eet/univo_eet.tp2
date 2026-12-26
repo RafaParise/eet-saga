@@ -1051,3 +1051,11 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ar3001.bcs~ AND FILE_EXISTS_IN_GAME ~bddefai.bcs~ @3
 
 INCLUDE ~univo_eet/lib/consertos_relatos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P174 (relato IWD1_EET 36): servicos e textos dos templos do Icewind Dale 1 e 2, e a descricao das magias iw*. Depois do iwdification e do 975. Confere: ferramentas/templos_iwd.py JOGO sai 0
+BEGIN @998 DESIGNATED 1600 LABEL ~univo_eet-templos-iwd~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~edtemple.sto~ AND FILE_EXISTS_IN_GAME ~41zack1.sto~ AND FILE_EXISTS_IN_GAME ~speldesc.2da~ @3
+
+INCLUDE ~univo_eet/lib/templos_iwd.tph~

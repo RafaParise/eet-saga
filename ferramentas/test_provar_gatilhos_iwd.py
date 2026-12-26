@@ -124,3 +124,10 @@ def test_andora_acusa_manso_e_parado():
     assert "mansos" in g.julgar("andora", povo(False, 1), povo(False, 2))[0]
     assert "saiu do lugar" in g.julgar("andora", povo(False, 1), povo(True, 1))[0]
     assert "SEM PROVA" in g.julgar("andora", povo(True, 1), povo(True, 2))[0]
+
+
+def test_vigia_nao_conta_a_ficha_cortada_pelo_save():
+    import provar_gatilhos_iwd as v
+    s = lambda *f: {"onde": "AR3001", "atores": [{"ficha": x} for x in f], "local": {}}  # noqa: E731
+    assert v.julgar("vigia", s(), s("orsta01", "orarc"), {"gorsta01", "gorarc"})  # so as do mapa, sem a 1a letra: nada nasceu
+    assert not v.julgar("vigia", s(), s("orsta01", "rdslim2"), {"gorsta01", "gorarc"})

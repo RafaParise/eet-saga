@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P174: prova em jogo dos templos do Icewind Dale (1600) e as duas filas
+- P174: templos do Icewind Dale 1 e 2 vendiam a magia errada (1600); descrição das magias iw*; a prova da Torre de Vigia contava estatua do mapa como monstro novo
 - Conferir dos defeitos conhecidos na auditoria; candidata do 1540 lida em 0
 - P169: Irenicus sem o fim em 5 de 32 combates com a vida baixa (0 de 32 com HPLT 8)
 - P174: Black Pits inteiro medido, nada a consertar; IWD2 em parte. P184: guia com mais 16 missões (224). P177: a prova da Mão clicava na porta errada

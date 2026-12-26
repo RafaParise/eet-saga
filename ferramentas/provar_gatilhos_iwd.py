@@ -300,7 +300,9 @@ def julgar(caso, s1, s2, trolls=()):
     if caso == "vigia":  # trolls = as fichas que ja vem no mapa
         if s2["onde"] != "AR3001" or not s2["atores"]:
             return [f"SEM PROVA: em {s2['onde']}, {len(s2['atores'])} criaturas"]
-        novos = sorted(x["ficha"] for x in s2["atores"] if x["ficha"] not in trolls)
+        # o save troca a 1a letra da ficha por * (gorsta01 volta orsta01): sem isto, toda estatua do mapa contava como nova e a prova passava sem o conserto (26/12)
+        mapa = {f[1:] for f in trolls}
+        novos = sorted(x["ficha"] for x in s2["atores"] if x["ficha"] not in trolls and x["ficha"] not in mapa)
         return [] if novos else [f"nenhum monstro nasceu: so ha as {len(s2['atores'])} criaturas do mapa, cdActivateSpawns={s2['local'].get('CDACTIVATESPAWNS')}"]
     if caso == "mao":
         return [f"SEM PROVA, a equipe nem estava la fora: {s1['onde']}"] if s1["onde"] != "ID5000" else [] if s2["onde"] == "ID5001" else ["SEM PROVA: o clique nao tirou o heroi do lugar"] if s1.get("heroi") == s2.get("heroi") else [f"andou ate a porta e ficou em {s2['onde']}"]

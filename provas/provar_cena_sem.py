@@ -5,7 +5,8 @@
             Risco BAIXO: so a conversa dele leva KeepPlot a 11; no jogo, ele teria de morrer entre essa conversa e a morte de Roenall. Aqui a variavel e posta a mao
   clerigo   Trono de Bhaal, Amkethran (AMPRMK2): a briga do monge com o clerigo (AMCLER01), morto de longe antes de a equipe chegar
 Na cena a barra some e o relogio da prova para com ela: se ela nunca acaba, o "fim" nunca sai no registro.
-Uso: python3 provar_cena_sem.py COPIA DESTINO [--casos mordomo,clerigo] [--so-comparar]     duas partidas por caso, 1 a 4 min cada
+Uso: python3 provar_cena_sem.py COPIA DESTINO [--casos mordomo,clerigo] [--consertado] [--so-comparar]     duas partidas por caso, 1 a 4 min cada
+--consertado: joga com o consertos_cenas_sem.tph posto so durante a prova; o roteiro da copia volta no fim.
 Saida 0 = o jogo segue nas duas; 1 = prende com a pessoa morta (e o defeito); 2 = falta prova, ou prende ate com ela viva.
 """
 import argparse
@@ -17,7 +18,7 @@ import provar_cenas_presas as c
 from provar_magias_novas import forte  # noqa: E402
 
 E = c.E
-CASOS = ("mordomo", "clerigo")
+CASOS = {"mordomo": "ar1304.bcs", "clerigo": "ammonk01.bcs"}  # caso: roteiro que o conserto troca
 
 
 def fases(caso, morre):
@@ -52,6 +53,7 @@ def main(argv=None):
     a.add_argument("destino", type=Path)
     a.add_argument("--casos", default=",".join(CASOS))
     a.add_argument("--so-comparar", action="store_true")
+    a.add_argument("--consertado", action="store_true")
     a = a.parse_args(argv)
     copia, casos = a.copia.resolve(), a.casos.split(",")
     if not copia.name.startswith("_prova"):
@@ -62,12 +64,22 @@ def main(argv=None):
         base = c.provar_boo.base_bg2(a.destino / "_base-bg2/000000007-Prova")
         gam = c.provar_boo.v.gam_de(base)
         gam.write_bytes(forte(gam.read_bytes()))  # 400 de vida: na briga da fortaleza o heroi de nivel 1 morreria antes da cena
-        for k, m in todos:
-            n = nome(k, m)
-            shutil.rmtree(a.destino / n, ignore_errors=True)
-            z = c.p.rodar(copia, a.destino, {n: fases(k, m)}, {n: PASSOS}, base=base, juntos=1, ganchos={**c.p.CAPITULO, "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"})[n]
-            (a.destino / f"{n}.txt").write_text("\n".join(z))
-            print(f"{n}:", *z, sep="\n   ", flush=True)
+        quais = tuple(CASOS[k] for k in casos)
+        troca = c.consertados(copia, quais, "consertos_cenas_sem.tph") if a.consertado else {}
+        onde = {q: next((x for x in (copia / "override").iterdir() if x.name.lower() == q), copia / "override" / q) for q in troca}
+        antes = {q: x.read_bytes() if x.exists() else None for q, x in onde.items()}
+        try:
+            for q, x in onde.items():
+                x.write_bytes(troca[q])
+            for k, m in todos:
+                n = nome(k, m)
+                shutil.rmtree(a.destino / n, ignore_errors=True)
+                z = c.p.rodar(copia, a.destino, {n: fases(k, m)}, {n: PASSOS}, base=base, juntos=1, ganchos={**c.p.CAPITULO, "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"})[n]
+                (a.destino / f"{n}.txt").write_text("\n".join(z))
+                print(f"{n}:", *z, sep="\n   ", flush=True)
+        finally:
+            for q, x in onde.items():
+                x.write_bytes(antes[q]) if antes[q] is not None else x.unlink(missing_ok=True)
     ler = lambda k, m: (a.destino / f"{nome(k, m)}.txt").read_text().splitlines() if (a.destino / f"{nome(k, m)}.txt").exists() else []
     js = list(julgar({(k, m): ler(k, m) for k, m in todos}))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'DEFEITO'} {z}" for ok, z in js), sep="\n")

@@ -301,6 +301,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1560: Machados de duas mãos, o esqueleto do Devorador de Almas e Ajantis, que atacava o companheiro mau: mais três consertos ainda não publicados
 - Componente 1570: Guello agradece por Beorn: a missão de Kuldahar pedia quinze mortes onde só há três inimigos
 - Componente 1590: Três defeitos conhecidos dos mods: os monstros do primeiro andar da Torre de Vigia voltam a nascer, o Defensor Anão respeita a inteligência com habilidades desligadas, e o calendário do Icewind Dale II
+- Componente 1600: Os templos do Icewind Dale I e II voltam a vender o que vendiam: Curar Ferimentos Moderados, Curar Doença, Restauração Maior e o desconto do Zack, com o texto certo na tela
 
 # Por dentro do projeto
 
@@ -315,9 +316,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 226 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 110 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 111 componentes, um a um |
 
-Em números: 425 programas em Python e 1264 testes automáticos.
+Em números: 429 programas em Python e 1276 testes automáticos.
 
 ## Como o trabalho é conferido
 
