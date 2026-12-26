@@ -156,8 +156,8 @@ local function linha(n) for i, p in ipairs(uvPer) do if p.n == n then return i e
 for _ = 1, 9 do uvPerClica(linha(10), 2) end print(uvPerValor(linha(10)), uvPerRestam(), uvPerPodeMais(linha(10)), uvPerPodeMenos(linha(10)))
 uvPerClica(linha(8), 2) uvPerClica(linha(8), 2) uvPerClica(linha(8), 2) print(uvPerValor(linha(8)), uvPerRestam()) uvPerClica(linha(8), 3) print(uvPerValor(linha(8)), uvPerRestam())
 clica(69) uvTalPronto() print(table.concat(uvFila[1].acoes, ' ')) print(uvPerTem(10), uvPerRestam(), uvPerValor(linha(10))) uvFila = {} print(uvPerTem(10))
-glob.UVPE110, glob.UVPE108 = 4, 1 print(uvPerTem(10), uvPerRestam())""") == [
-        "false\t16", "4\t12\tfalse\ttrue", "2\t8", "1\t10", 'ApplySpellRES("UVQ691",Myself) ApplySpellRES("UVP1004",Myself) ApplySpellRES("UVP0801",Myself) SetGlobal("UVQP1","GLOBAL",1)', "4\t10\t4", "0", "4\t10"]
+glob.UVPE110, glob.UVPE108 = 4, 1 print(uvPerTem(10), uvPerRestam()) print(table.concat(uvPerDela(), '; '))""") == [
+        "false\t16", "4\t12\tfalse\ttrue", "2\t8", "1\t10", 'ApplySpellRES("UVQ691",Myself) ApplySpellRES("UVP1004",Myself) ApplySpellRES("UVP0801",Myself) SetGlobal("UVQP1","GLOBAL",1)', "4\t10\t4", "0", "4\t10", "Abrir Trancas: 4; Conhecimento Arcano: 1"]
 
 
 def test_empatia_passa_por_todos_os_pontos_que_dao_uso():

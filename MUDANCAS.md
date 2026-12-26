@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P94: a prova do druida ordena os saves pelo relógio do jogo (com o PC cheio a cópia do passo trazia o save seguinte); druida saída 0
+- Perícias do IWD2 à vista na ficha, na aba das proficiências (P90)
+- P94, P199: o druida soma as formas, resistências e velocidade do Baldur's Gate às do Icewind Dale (1380); o motivo que escondia a perda saiu
 - P184: entradas esquecidas ligadas dentro de buildQuestsTable (a candidata nem abria); a montagem abre o jogo antes de dizer que acabou
 - P205: mago desvairado certo em jogo; a parte 2 fica com o parise-linux
 - Perícias: o espelho usa o número do bit, não o nome (P90)

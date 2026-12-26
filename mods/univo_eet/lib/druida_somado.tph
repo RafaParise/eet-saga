@@ -1,0 +1,48 @@
+// druida_somado.tph - P94 e P199: o druida SOMA as formas do Baldur's Gate as do Icewind Dale (o Rafael, 24/12/2026: "todas as sub habilidades de todas as classes de todos os jogos, para ter sempre mais").
+// O IWDification 70 trocou: tirou Urso Marrom, Lobo e Urso Negro (nivel 7; o Vingador tem outra vez no 19) e os +10% de fogo, frio, eletricidade e acido dos niveis 18, 21 e 24 (os quatro tipos de druida).
+// Tudo volta nos niveis do Baldur's Gate 2 original. A imunidade a veneno do 15 (SPCL924) nao: a saga ja da a mesma no 9 (CDIDRPS). Nada do Icewind Dale sai.
+// Num save antigo, quem ja passou do nivel nao recebe. Confere: ferramentas/fontes_classes.py JOGO sai 0
+DEFINE_ACTION_FUNCTION uvd_linha INT_VAR n1 = 0 n2 = 0 STR_VAR tab = ~~ poder = ~~ BEGIN
+  COPY_EXISTING ~%tab%.2da~ ~override~
+    PATCH_IF INDEX_BUFFER (CASE_INSENSITIVE ~\b%poder%\b~) < 0 BEGIN
+      COUNT_2DA_COLS uv_c
+      COUNT_2DA_ROWS uv_c uv_l
+      TEXT_SPRINT uv_linha ~UVD%poder%~
+      FOR (uv_k = 1; uv_k < uv_c; ++uv_k) BEGIN
+        PATCH_IF uv_k = n1 OR uv_k = n2 BEGIN TEXT_SPRINT uv_linha ~%uv_linha% %poder%~ END ELSE BEGIN TEXT_SPRINT uv_linha ~%uv_linha% ****~ END
+      END
+      INSERT_2DA_ROW uv_l uv_c ~%uv_linha%~
+    END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_p IN GA_SPCL611 GA_SPCL612 GA_SPCL613 BEGIN
+  LAF uvd_linha INT_VAR n1 = 7 STR_VAR tab = ~clabdr01~ poder = EVAL ~%uv_p%~ END
+  LAF uvd_linha INT_VAR n1 = 7 n2 = 19 STR_VAR tab = ~clabdr04~ poder = EVAL ~%uv_p%~ END
+END
+ACTION_FOR_EACH uv_t IN clabdr01 clabdr02 clabdr03 clabdr04 BEGIN
+  LAF uvd_linha INT_VAR n1 = 18 STR_VAR tab = EVAL ~%uv_t%~ poder = ~AP_SPCL925~ END
+  LAF uvd_linha INT_VAR n1 = 21 STR_VAR tab = EVAL ~%uv_t%~ poder = ~AP_SPCL926~ END
+  LAF uvd_linha INT_VAR n1 = 24 STR_VAR tab = EVAL ~%uv_t%~ poder = ~AP_SPCL927~ END
+END
+
+// quem ja nasce passado do nivel 7: os cinco druidas do original e as fichas adiantadas da Jaheira. O Cernd e Metamorfo: o original nao lhe da estas formas
+ACTION_FOR_EACH uv_q IN bdccsol5 bdcru08d bdnymp01 bdnymp02 ohbliz03 jahei12b jahei14 jaheir7 jaheir8 jaheir11 jaheir12 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_q%.cre~ BEGIN
+    COPY_EXISTING ~%uv_q%.cre~ ~override~
+      PATCH_FOR_EACH uv_f IN SPCL611 SPCL612 SPCL613 BEGIN
+        REMOVE_KNOWN_SPELL ~%uv_f%~
+        ADD_MEMORIZED_SPELL ~%uv_f%~ #0 ~INNATE~
+      END
+    BUT_ONLY
+  END
+END
+
+// o urso do Baldur's Gate anda 30% mais rapido (o efeito 126 da garra plybear2). O SCS refez a troca de forma com garras novas e deixou isso para tras; o resto (ataques, dano, armadura, atributos, resistencias) e igual ao original
+ACTION_FOR_EACH uv_g IN brbrp brblp BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_g%.itm~ BEGIN
+    COPY_EXISTING ~%uv_g%.itm~ ~override~
+      LPF DELETE_ITEM_EQEFFECT INT_VAR opcode_to_delete = 126 END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 126 target = 1 timing = 2 parameter1 = 130 parameter2 = 5 END
+    BUT_ONLY
+  END
+END

@@ -5,8 +5,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 106 |
-| Provado em cópia | 16 |
-| Em andamento | 39 |
+| Provado em cópia | 17 |
+| Em andamento | 38 |
 | Na fila | 15 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 44 |
@@ -124,7 +124,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P167 | Teste de estresse: milhares de poções e itens ao mesmo tempo | Na versão final: prova com milhares de itens e poções usados, guardados e largados; ficha, peso, pilhas e save certos no fim; saída 0 |
 | P170 | Icewind Dale: o gatilho do caminho certo para pegar a espada longa de paladino não dispara | Na versão final: o caminho percorrido em jogo dispara e a espada é pega, com foto; causa do defeito em docs |
 
-## 🧪 Provado em cópia (16)
+## 🧪 Provado em cópia (17)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -141,11 +141,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P171 | Save que o jogo grava sozinho ao começar uma campanha (ex.: Black Pits): carregar esse save tem de começar do jeito certo, com a cena de abertura e tudo no lugar, em vez de vir todo bugado | Na versão final: para CADA campanha do menu (BG1, SoD, BG2, ToB, Black Pits 1 e 2, IWD1, IWD2), programa começa um jogo novo, sai, carrega cada save que o jogo gravou sozinho no começo e compara com o jogo novo: cena de abertura vista, mesma área, mesma equipe, mesmos itens, ouro e variáveis, jogo respondendo a clique; saída 0 |
 | P172 | Pergaminho de Encontrar Familiar (Encontrar Demônio Serviçal, scrl6d) à venda em todos os lugares | Na versão final: toda loja que vende e já tem pergaminho, mais a do Black Pits 1 e a do 2, tem o scrl6d no estoque; programa conta 0 sem, em todos os jogos; compra feita numa loja de cada jogo e a magia aprendida; entra na versão final por fala dele de 25/12 (não na versão 2) |
 | P173 | Começo do Black Pits com todos os tipos de arma de arremesso no chão (ou armas conforme as perícias da equipe criada), para dar para vencer sem levar dano | Na versão final: Black Pits 1 e 2: no primeiro lugar em que a equipe anda, monte com adaga, machado, martelo, lança e dardo de arremesso, funda com balas e o resto do arsenal do P7; foto do monte aberto nos dois; conferir_arsenal.py em 0 nos dois; toda perícia que a criação oferece com pelo menos uma arma no monte |
+| P184 | Guia do lugar COMPLETO: todas as missões daquele local, feitas e por fazer, sem deixar nenhuma para trás, com as missões novas dos mods e do Unfinished Business, tudo em português | Na versão final: programa lista 100% das missões de todos os jogos e mods (títulos do diário e variáveis de missão) e diz em que lugar do guia cada uma aparece; 0 fora do guia sem motivo escrito; 0 texto em inglês no guia; em jogo, uma missão do Unfinished Business e uma de outro mod vistas por fazer e depois feitas, com foto; saída 0 |
 | P195 | Auditoria final: remover itens quebrados, repetidos, mal feitos e modelos inúteis que só confundem; o que for aproveitável e fizer sentido se conserta e fica (exemplo dele: a espada de Durlag e a mini missão dela) | Na versão final: lista por programa de 100% dos itens do jogo, cada um com decisão (fica, consertado ou removido) e motivo; removido = em nenhuma loja, baú, criatura, roteiro ou save novo; nenhum item de história nem único original some; programa em 0 para item quebrado ou repetido alcançável; Durlag e a missão dela vistas em jogo |
 | P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 
-## 🔨 Em andamento (39)
+## 🔨 Em andamento (38)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -182,7 +183,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P177 | Revisar projetos iguais ou parecidos com o dele (EET com Icewind Dale também): o que fazem, relatos de defeito e soluções | Docs com cada projeto achado, versão, data, lista de mods e ordem comparada com a nossa, os defeitos relatados lá medidos aqui, e o que vale trazer |
 | P178 | Ver novidades e atualizações de cada mod instalado | Tabela com 100% dos mods: versão instalada, última publicada com data e link, o que mudou, e a decisão (atualizar agora, na versão 2 ou não, com motivo) |
 | P181 | Feitiços que ficam inúteis na dificuldade máxima (ex.: Dormir) adaptados para funcionar, se couber dentro das regras | Na versão final, na dificuldade em que ele joga: docs com 100% dos feitiços que têm limite de nível ou dado de vida ou que a dificuldade anula, o que a dificuldade muda (medido em jogo), a regra do livro e a decisão de cada um; Dormir e os outros adaptados pegam as mesmas criaturas que pegariam na dificuldade normal, e nenhuma a mais, provado em jogo antes e depois; saída 0 |
-| P184 | Guia do lugar COMPLETO: todas as missões daquele local, feitas e por fazer, sem deixar nenhuma para trás, com as missões novas dos mods e do Unfinished Business, tudo em português | Na versão final: programa lista 100% das missões de todos os jogos e mods (títulos do diário e variáveis de missão) e diz em que lugar do guia cada uma aparece; 0 fora do guia sem motivo escrito; 0 texto em inglês no guia; em jogo, uma missão do Unfinished Business e uma de outro mod vistas por fazer e depois feitas, com foto; saída 0 |
 | P191 | Revisar as habilidades passivas, vantagens e fraquezas de TODAS as raças e sub-raças (o duergar e a cegueira são só exemplo), pelo contexto, pela história e pelas regras reais | Na versão final: docs com cada raça e sub-raça jogável e cada característica do livro (visão, resistências, imunidades, bônus, fraquezas, poderes): fonte com livro e página ou arquivo do jogo original, o que o jogo tem hoje e a decisão; programa em 0 para característica sem fonte, ou que cabe no motor e falta; efeito de cada uma medido em jogo, saída 0 |
 | P196 | Item que, posto no inventário, não pode mais ser removido por estar mal feito | Na versão final: programa em 0 para item alcançável que não se largue, mova ou tire sem ser maldito de propósito (os malditos de verdade listados com o motivo); prova em jogo de vestir, tirar e largar um exemplar de cada caso consertado |
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |

@@ -108,3 +108,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1350 | Raças pelos livros: a escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto |
 | 1360 | Talentos do Icewind Dale 2, com janela de escolha na ficha |
 | 1370 | Kits do Icewind Dale II só com o que o jogo original ou os livros dão |
+| 1380 | O druida soma as formas e as resistências do Baldur's Gate às do Icewind Dale |

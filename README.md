@@ -53,7 +53,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
-| **Guia no diário** | O diário mostra só o que já foi descoberto | Missões de cada lugar: em curso, feitas e por descobrir, e o que falta em cada parte da saga | 820 | P29 ✅ P184 🔨 |
+| **Guia no diário** | O diário mostra só o que já foi descoberto | Missões de cada lugar: em curso, feitas e por descobrir, e o que falta em cada parte da saga | 820 | P29 ✅ P184 🧪 |
 | **Aviso antes de cada ponto sem volta** | O navio para Brynnlaw, Suldanessellar e o fim do Trono de Bhaal fecham missões sem dizer | O jogo lista o que se perde e deixa escolher ficar | 840 | P30 ✅ |
 | **Aviso no fim dos Icewind Dale** | A equipe é levada embora sem pergunta | Aviso antes do fim do IWD1, do Heart of Winter e do IWD2 | 890 | P30 ✅ |
 
@@ -306,6 +306,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1350: Raças pelos livros: a escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto
 - Componente 1360: Talentos do Icewind Dale 2, com janela de escolha na ficha
 - Componente 1370: Kits do Icewind Dale II só com o que o jogo original ou os livros dão
+- Componente 1380: O druida soma as formas e as resistências do Baldur's Gate às do Icewind Dale
 
 # Por dentro do projeto
 
@@ -320,9 +321,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 224 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 92 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 93 componentes, um a um |
 
-Em números: 364 programas em Python e 989 testes automáticos.
+Em números: 366 programas em Python e 989 testes automáticos.
 
 ## Como o trabalho é conferido
 

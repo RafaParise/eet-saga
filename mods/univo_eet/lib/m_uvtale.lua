@@ -338,6 +338,16 @@ function uvPerTexto()
   local custo, teto = uvPerRegra(p, c)
   return p.nome .. '\n\n' .. p.texto .. '\n\n' .. (custo and 'Cada ponto custa ' .. custo .. '. Neste nível vai até ' .. teto .. '.' or 'A classe desta pessoa não usa esta perícia.')
 end
+function uvPerDela() -- as que a pessoa ja tem, para a aba de pericias da ficha
+  local out = {}
+  if uvPer and uvTalCerto() then
+    for _, p in ipairs(uvPer) do
+      local g_ = uvPerTem(p.n)
+      if g_ > 0 then out[#out + 1] = p.nome .. ': ' .. g_ end
+    end
+  end
+  return out
+end
 function uvPerAcoes()
   local a = {}
   for _, p in ipairs(uvPer or {}) do

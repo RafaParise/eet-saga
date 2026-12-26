@@ -344,11 +344,12 @@ function ui2Ficha()
 				if l[1] == 2 then table.insert(r, {3, l[2]}) else table.insert(r, {4, l[2]}) end
 			end
 		end
-		local dela = ui2Aba == 3 and uvTalDela and uvTalDela() or {}
-		if #dela > 0 then
-			table.insert(r, {4, ""})
-			table.insert(r, {1, "Talentos"})
-			for _, l in ipairs(dela) do table.insert(r, {4, l}) end
+		for _, d in ipairs(ui2Aba == 3 and uvTalDela and {{"Talentos", uvTalDela()}, {"Perícias", uvPerDela()}} or {}) do
+			if #d[2] > 0 then
+				table.insert(r, {4, ""})
+				table.insert(r, {1, d[1]})
+				for _, l in ipairs(d[2]) do table.insert(r, {4, l}) end
+			end
 		end
 	elseif ui2Aba == 2 then
 		local p = onde(recordStats, "COMBAT_STATS_LABEL")

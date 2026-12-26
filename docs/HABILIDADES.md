@@ -11,7 +11,7 @@ Lido em `~/Jogos/_leitura-24dez`, sem abrir jogo e sem escrever lá. Tabela comp
 - Proposta (corrigida depois da pergunta do eet; a 1ª versão dizia 1440): voltar `spcl213.spl` a 60 s e alvo toque (1 no cabeçalho; hoje 5). O texto na tela já está certo. Não apliquei nada.
 
 ## DECISÃO do Rafael
-- Druida de BG perdeu lobo, urso-negro e urso-pardo e ganhou as seis formas do IWD1 (IWDification 70); as resistências dos níveis 18, 21 e 24 também saíram.
+- Druida: o IWDification 70 tirava lobo, urso-negro e urso-pardo e as resistências dos níveis 18, 21 e 24 ao dar as seis formas do IWD1. Isso NÃO era decisão do Rafael (ele pediu "sempre mais"): o componente 1380 (26/12) devolve tudo, somado.
   É regra original do IWD1, não do BG. Fica assim ou volta?
 
 ## Wyvern e salamandra: foi o EE Fixpack, não o iwd1_eet
