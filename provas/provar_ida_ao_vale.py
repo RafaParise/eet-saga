@@ -8,7 +8,7 @@ Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-
      --segunda: Athkatla e Icewind Dale 2 (IW1000); sem ela, Barba de Ulgoth e Icewind Dale 1 (ID1006)
      --mochila: o familiar do 2º viaja guardado na mochila do dono
      --sem-convidados, --sem-familiares: controle, para saber de quem é o defeito
-     --deixados: os convidados ficam em outra área, ainda convidados, e a equipe viaja sem eles (a volta do 1 travou assim em 26/12, mas repetir não a trava)
+     --deixados: os convidados ficam em outra área, ainda convidados, e a equipe viaja sem eles (a volta do 1 travou assim em 2 de 3 partidas de 26/12; sem isso, em nenhuma de 5)
      --tranca: esconde a interface logo depois do conserto da EET, como na partida que travou; --consertado: joga com o volta_do_vale.tph posto só durante a prova
 Saída 0 = os cinco foram e voltaram iguais; 1 = sumiu ou mudou algo; 2 = a partida não chegou lá
 """
@@ -67,8 +67,10 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False)
     marca = r.eval_(f'ActionOverride("uvfam2",GiveItemCreate("{MARCA}",Myself,1,0,0))')
     if not familiares:
         marca = ""
-    if mochila:  # as mesmas ações da conversa "entre na mochila": a conversa dele escolhe o item certo da forma
+    if mochila and rota["tempo"] == 1:  # pela conversa dele
         marca += " " + r.eval_('ActionOverride("uvfam1",JumpToObject("UVT0"))') + " " + r.eval_('ActionOverride("uvfam1",Dialogue("UVT0"))')
+    elif mochila:  # no AR0406 a conversa não abriu em duas partidas (26/12): as mesmas ações dela, com o item da forma do coelho no BG2 (uvfd12)
+        marca += " " + " ".join(r.eval_(x) for x in ('ActionOverride("uvfam1",GivePartyAllEquipment())', 'ActionOverride("UVT0",GiveItemCreate("uvf121",Myself,0,0,0))', 'ActionOverride("uvfam1",DestroySelf())'))
     return [base[0], *extras(convidados, familiares, deixados, cap), base[1], (9000, marca), *base[2:]]
 
 

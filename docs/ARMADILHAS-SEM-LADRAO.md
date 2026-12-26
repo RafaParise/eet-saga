@@ -1,5 +1,5 @@
 # Armadilhas sem ladrão na equipe (P275)
-26/12/2026. Só lido e pesquisado: nada foi mudado no jogo. Espera a escolha do Rafael.
+26/12/2026. **Decisão do Rafael (26/12): A, dentro dos livros.** Nada foi mudado no jogo ainda.
 
 ## O que os livros dizem
 | Fonte | O que diz | Serve para |

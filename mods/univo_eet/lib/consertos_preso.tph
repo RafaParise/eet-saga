@@ -30,15 +30,17 @@ BEGIN
       PATCH_IF INDEX_BUFFER(~UVPRESO~) < 0 BEGIN
         DECOMPILE_AND_PATCH BEGIN
           TEXT_SPRINT preso_novo ~~
+          COUNT_REGEXP_INSTANCES ~\bDie()~ preso_die  // sem nenhum Die(), outro mod trocou por StateCheck(Myself,STATE_DEAD): zombiew (26/12, visto na candidata). O preso tambem nao o alcanca
           SET preso_k = 0
           SET preso_de = INDEX_BUFFER(~^IF~)
           WHILE preso_de >= 0 BEGIN
             SET preso_ate = INDEX_BUFFER(~^END~ preso_de)
             READ_ASCII preso_de preso_bloco (preso_ate + 3 - preso_de)
             INNER_PATCH_SAVE preso_copia ~%preso_bloco%~ BEGIN
-              COUNT_REGEXP_INSTANCES ~\bDie()~ preso_tem
+              PATCH_IF preso_die > 0 BEGIN COUNT_REGEXP_INSTANCES ~\bDie()~ preso_tem END ELSE BEGIN COUNT_REGEXP_INSTANCES ~StateCheck(Myself,STATE_DEAD)~ preso_tem END
               PATCH_IF preso_tem > 0 BEGIN
                 REPLACE_TEXTUALLY EVALUATE_REGEXP ~\bDie()~ ~Global("UVPRESO","LOCALS",1)~
+                PATCH_IF preso_die = 0 BEGIN REPLACE_TEXTUALLY EXACT_MATCH ~StateCheck(Myself,STATE_DEAD)~ ~Global("UVPRESO","LOCALS",1)~ END
                 REPLACE_TEXTUALLY EVALUATE_REGEXP ~^IF~ ~IF
   !Global("UVPRESO%preso_k%","LOCALS",1)
   Global("UVPRESO","LOCALS",1)

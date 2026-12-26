@@ -15,22 +15,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import provar_passagem as pas  # noqa: E402
 import provar_volta as v  # noqa: E402
 
+ESCOMBROS = "AR0700.ARE"  # no BG2 nao se volta ao palacio nem ao acampamento: livro num bau de la esta perdido (26/12: a prova o aceitava)
 NO_FIM = {2: "BG1", 3: "Dragonspear", 4: "BG2"}  # numero do livro, como no livros.baf
 
 
-def livros(save):
-    """({livro: quantos com a equipe}, {livro: quantos em baus}) de um save ja lido"""
+def livros(save, so=None):
+    """({livro: quantos com a equipe}, {livro: quantos em baus}) de um save ja lido; so = conta apenas os baus dessa area"""
     num = lambda x: int(m[1]) if (m := re.fullmatch(r"UVLIVR([1-7])", x)) else None  # noqa: E731
     com = collections.Counter({num(x): n for x, n in save["itens"].items() if num(x)})
-    baus = collections.Counter(num(x) for b in save["baus"].values() for x in b if num(x))
+    baus = collections.Counter(num(x) for (a, _), b in save["baus"].items() if so in (None, a.upper()) for x in b if num(x))
     return com, baus
 
 
-def julgar(paradas):
-    """[defeito]; paradas = {nome: (com a equipe, nos baus)}, na ordem do jogo"""
+def julgar(paradas, escombros):
+    """[defeito]; paradas = {nome: (com a equipe, nos baus)}, na ordem do jogo; escombros = os livros no bau da saida da masmorra, o unico que ainda se alcanca"""
     ruim = [f"{nome}: {n} livros {k}" for nome, (com, baus) in paradas.items() for k, n in (com + baus).items() if n > 1]
     com, baus = paradas["saida"]
-    return ruim + [f"saida: sem o livro {j}" for k, j in NO_FIM.items() if not (com + baus)[k]]
+    return ruim + [f"saida: livro {j} " + ("ficou num bau onde nao se volta" if baus[k] else "sumiu") for k, j in NO_FIM.items() if not (com + escombros)[k]]
 
 
 def main(argv):
@@ -44,9 +45,9 @@ def main(argv):
             print(f"SEM PROVA: falta o save de {nome}")
             return 2
         x = pas.ler(s)
-        lidas[nome] = livros(x)
+        lidas[nome], escombros = livros(x), livros(x, ESCOMBROS)[1]
         print(f"{nome} ({x['area']}): com a equipe {sorted(lidas[nome][0].elements())}, em baus {sorted(lidas[nome][1].elements())}")
-    ruim = julgar(lidas)
+    ruim = julgar(lidas, escombros)
     print(*ruim or ["nenhum livro sumiu nem se repetiu"], sep="\n")
     return int(bool(ruim))
 

@@ -108,6 +108,12 @@ def area(fonte, baf, preco=None):
     return "\n".join([b.strip("\n") + "\n" for b in fica[:corte] + forca() + novos + fica[corte:]]), contas
 
 
+def sem_ficha(roteiros, fonte):
+    """conjuradores do 1660 citados nos roteiros e que o jogo ainda não tem (o CreateCreature de ficha que falta não cria ninguém, sem aviso)"""
+    citadas = {c.lower() for t in roteiros for c, *_ in CRIA.findall(t)}
+    return {c for c in citadas if c in m.FICHAS and c not in fonte.cre}
+
+
 def media(contas, soma):
     """(experiência antes, depois, quantos antes, depois) da área"""
     n = len(contas)
@@ -156,9 +162,12 @@ def main(argv=None):
     a.pasta.mkdir(parents=True, exist_ok=True)
     for n, t in prontas.items():
         (a.pasta / f"{n}.baf").write_text(t, encoding="latin1")
+    orfas = sem_ficha(prontas.values(), fonte)
     for n, d in fonte.novas.items():
-        if n.startswith("uvz"):
+        if n.startswith("uvz") or n in orfas:
             (a.pasta / f"{n}.cre").write_bytes(d)
+    if orfas:
+        print("AVISO: o jogo não tem o 1660; foram junto, sem nome próprio:", *sorted(orfas))
     print(f"{len(prontas)} roteiros e {sum(n.startswith('uvz') for n in fonte.novas)} fichas em {a.pasta}")
     return 0
 

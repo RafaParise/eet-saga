@@ -1,13 +1,14 @@
 import provar_plano_bolso as p
 
-BOM = {"salvou": ("AR0700", 2), "carregou": ("AR0700", 2), "usou": ("AR4500", 2)}
+BOM = {"salvou": ("AR0700", 1, False), "carregou": ("AR0700", 1, False), "usou": ("AR4500", 1, True)}
 
 
 def test_a_habilidade_fica_e_leva():
     assert p.comparar(BOM) == []
-    assert len(p.comparar(BOM | {"carregou": ("AR0700", 0)})) == 1
-    assert len(p.comparar(BOM | {"usou": ("AR0700", 2)})) == 1  # só a animação
-    assert p.comparar(BOM | {"salvou": ("AR0700", 0)})[0].startswith("SEM PROVA")
+    assert len(p.comparar(BOM | {"carregou": ("AR0700", 0, False)})) == 1
+    assert len(p.comparar(BOM | {"usou": ("AR0700", 1, False)})) == 1  # só a animação
+    assert "imune" in p.comparar(BOM | {"carregou": ("AR0700", 1, True)})[0]
+    assert p.comparar(BOM | {"salvou": ("AR0700", 0, False)})[0].startswith("SEM PROVA")
 
 
 def test_cada_parada_vem_depois_do_save():

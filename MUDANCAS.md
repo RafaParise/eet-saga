@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Univo P232: na prova do fim do Icewind Dale a equipe ja conhece Hrothgar, que reabria uma missão depois da vitoria
+- Historico das falas em dia
+- P275 = A; pedidos P276 a P280; 1690 aceita as duas redacoes da morte; bloco 87
+- Univo P232: foto_diario.py compara a tela do diário com o save e fotografa as abas (ainda sem partida)
+- Univo P233: livro deixado no baú do palácio conta como perdido; a prova aceitava baú onde não se volta
 - Fala do P275 no historico
 - Bloco 86: candidata do 1700 montando, P275 (armadilhas sem ladrão) com proposta pelos livros
 - 1660 (bandos), 1700 (familiar entre os jogos) e 1710 (baú do Dragonspear) no mod, com portões e testes

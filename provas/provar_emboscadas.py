@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """provar_emboscadas.py - as emboscadas do BG1 com bando sorteado e do tamanho da equipe, numa CÓPIA (P239 e P240; univo-core, 26/12/2026)
 
-Os roteiros de emboscadas_montar.py são compilados e postos só durante a prova. Uma equipe de seis guerreiros (sem item, que não morre) entra uma vez em cada área, com o relógio andando
-entre elas. O jogo não guarda no save uma área de emboscada: cada uma entra como clone (UVE0, UVE1...), com o mesmo roteiro e sem a marca de "não salvar". No save, quem nasceu em cada uma tem de ser exatamente um dos bandos que o gerador previu para aquela soma de níveis.
+Os roteiros de emboscadas_montar.py são compilados e postos só durante a prova. Uma equipe de seis guerreiros (sem item, que não morre) entra uma vez em cada área, com o relógio andando 3h40
+entre elas (com 4 h na mesma área vem outro bando, como no original). O jogo não guarda no save uma área de emboscada: cada uma entra como clone (UVE0, UVE1...), com o mesmo roteiro e sem a marca de "não salvar". No save, quem nasceu em cada uma tem de ser exatamente um dos bandos que o gerador previu para aquela soma de níveis.
 Uso: python3 provar_emboscadas.py COPIA DESTINO [--montado PASTA] [--casos 6n1,6n3] [--areas bg5600,bg5700] [--so-comparar]     ~2 min por caso
 Saída 0 = toda área com um bando previsto; 1 = bando errado ou área vazia; 2 = sem prova
 """
@@ -56,7 +56,7 @@ def clonar(l, areas):
 def fases(areas):
     fs = [(3000, "uvA('ClearActions(Player1)')")]
     for a in areas:
-        fs += [(3000, e.E("AdvanceTime(1500)")), (11000, f"game:SelectAll() uvC:MoveToArea('{a.upper()}')"), (500, f"uvLog('visto {a.upper()}')")]
+        fs += [(3000, e.E("AdvanceTime(1100)")), (11000, f"game:SelectAll() uvC:MoveToArea('{a.upper()}')"), (500, f"uvLog('visto {a.upper()}')")]
     return [(ms, pe.SOLTA + x) for ms, x in [*fs, (5000, e.E("SaveGame(1)")), (500, "uvLog('fim')")]]
 
 
@@ -79,17 +79,44 @@ def previstos(baf, ler_cre, soma):
     for b in em.blocos(baf):
         if f'Global("UVFORCA","MYAREA",{k})\nTHEN' in b:
             r += [tuple(c for c, *_ in em.CRIA.findall(x)) for x in b.split("RESPONSE")[1:]]
+    if faltam := {c for t in r for c in t if not ler_cre(c)}:
+        raise SystemExit(f"fichas citadas que não existem: {sorted(faltam)}")
     return {t: collections.Counter((struct.unpack_from("<I", d, 0x14)[0], struct.unpack_from("<H", d, 0x26)[0]) for c in t if (d := ler_cre(c))) for t in r}
 
 
-def julgar(lido, espera):
+def ficou(save, areas):
+    """áreas em que alguém da equipe ficou para trás (paralisado): elas seguem vivas e mandam outro bando a cada 4 h, como no original"""
+    g, de = pas.arquivo(save, "baldur.gam").read_bytes(), {c: a for a, c in clones(areas).items()}
+    o, n = struct.unpack_from("<II", g, 0x20)
+    onde = [g[z + 0x18:z + 0x20].split(b"\0")[0].decode("latin1").lower() for z in range(o, o + 352 * n, 352)]
+    return {de[x] for x in onde if x in de and x != onde[0]}
+
+
+def soma_de(tem, op):
+    """quantos bandos previstos somam exatamente quem está na área (0 = nenhuma soma fecha)"""
+    falta = collections.Counter(x for x, _ in tem.elements())
+    bandos = [collections.Counter(x for x, _ in c.elements()) for c in op.values()]
+
+    def tenta(resto, desde, n):
+        if not resto:
+            return n
+        for i in range(desde, len(bandos)):
+            if bandos[i] and not bandos[i] - resto and (k := tenta(resto - bandos[i], i, n + 1)):
+                return k
+        return 0
+    return tenta(falta, 0, 0)
+
+
+def julgar(lido, espera, presos=()):
     """([linhas], [erros])"""
     linhas, ruim = [], []
     for a, op in espera.items():
         tem = lido.get(a, collections.Counter())
         bom = next((t for t, c in op.items() if sum(c.values()) == sum(tem.values()) and {x for x, _ in c.elements()} == {x for x, _ in tem.elements()}), None)
         linhas.append(f"{a}: {sum(tem.values())} inimigos, {sum(x * n for (x, _), n in tem.items())} xp" + (f" = {' '.join(f'{n}{c}' for c, n in collections.Counter(bom).items())}" if bom else ""))
-        if not bom:
+        if not bom and a in presos and (k := soma_de(tem, op)):
+            linhas[-1] += f" = {k} bandos: alguém ficou preso ali, e a área seguiu viva"
+        elif not bom:
             ruim.append(f"{a}: {dict(tem) or 'ninguém'} não é nenhum dos {len(op)} bandos previstos")
     return linhas, ruim
 
@@ -145,7 +172,7 @@ def main(argv=None):
             print("SEM PROVA: não estão no save:", *fora)
             saida = max(saida, 2)
             espera = {a: x for a, x in espera.items() if a in lido}
-        linhas, ruim = julgar(lido, espera)
+        linhas, ruim = julgar(lido, espera, ficou(s, areas))
         print(*linhas, *(["ERRADO:", *ruim] if ruim else ["certo"]), sep="\n  ")
         saida = max(saida, int(bool(ruim)))
     return saida

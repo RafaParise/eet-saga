@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 107 |
 | Provado em cópia | 19 |
-| Em andamento | 45 |
+| Em andamento | 46 |
 | Na fila | 19 |
 | Aguarda decisão | 4 |
-| Guardado para a versão 2 | 79 |
+| Guardado para a versão 2 | 83 |
 | Encerrado | 2 |
-| **Total** | **275** |
+| **Total** | **280** |
 
 ## ✅ Concluído (107)
 
@@ -149,7 +149,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P224 | Recuperar os poderes de filho de Bhaal que o Irenicus leva no Spellhold, se a história, os livros e as regras derem uma forma | Docs com a base: o que o jogo original, os livros e as regras dizem do roubo e da volta da alma, com fonte; havendo base, na versão final o protagonista recebe de volta exatamente os poderes que tinha (com as repetições) no momento da história que a base aponta, sem mudar cena nem fala, provado em jogo com foto; sem base, estado fora com o motivo dito a ele |
 | P235 | Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido | Na versão final: começo do SoD jogado com 6 na equipe, com foto: cada um em lugar que faz sentido (cama, quarto próprio ou de pé), sem mudar o que a história conta; ninguém preso ou perdido depois da cena; saída 0 |
 
-## 🔨 Em andamento (45)
+## 🔨 Em andamento (46)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -198,6 +198,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
 | P236 | Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono | Na versão final: vida máxima do dono medida com o familiar, depois de sair da equipe, depois de voltar, de viajar e de carregar: igual em todas; perdida só se o familiar morrer, pela regra do jogo; saída 0 |
 | P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
+| P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
 
 ## 📋 Na fila (19)
 
@@ -230,9 +231,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
-| P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
+| P276 | Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o que for acrescentado depois (a apoteose do discípulo de dragão e o voo são só exemplos) | Docs com um livro de regras da saga em português: 100% das regras (combate, salvamento, classes, kits, raças, magias, itens, descanso, morte, perícias), cada uma com livro e página, o que o jogo faz hoje medido no arquivo ou em jogo, e a decisão (igual ao livro, corrigida, ou o motor não permite e por quê); edição de base escolhida por ele; na versão final, programa em 0 para diferença sem motivo escrito; enredo original sem mudança |
 
-## 💡 Guardado para a versão 2 (79)
+## 💡 Guardado para a versão 2 (83)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -315,6 +316,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P271 | Aviso antes de descansar ou viajar quando fica um corpo para trás, com a opção de recolher; vale também para familiares e companheiros animais | Na versão final: com corpo de recrutável, criado, familiar ou animal no chão, descansar e viajar mostram o aviso com o nome; recolher o põe no inventário; seguir sem ele o perde; sem corpo, nenhum aviso; saída 0, com foto |
 | P272 | Companheiros e familiares carregam itens no próprio inventário, com o peso que as regras permitem, e podem levar bolsas | Na versão final, depois do plano aprovado por ele: cada familiar, animal e morto-vivo permanente abre a mochila dele; limite de peso pelo livro; bolsa só em quem pode levá-la; item sobrevive a viajar, salvar, carregar, guardar o companheiro, exportar e morrer; item que a história procura não some para as missões; saída 0, com foto |
 | P273 | Companheiros e familiares equipam e usam itens conforme o corpo (dedos para anel, por exemplo), a inteligência e as regras dos livros e jogos | Na versão final, depois do plano aprovado por ele: docs com cada espécie, o que pode vestir e usar e a fonte; em jogo só o permitido entra, o efeito vale no companheiro e o proibido diz por quê; programa em 0 sobre todas as espécies e tipos de item; saída 0, com foto |
+| P277 | Boo como companheiro animal: anda ao lado do Minsc no mapa e, quando vai para o inventário, aparece no ombro dele | Em jogo, foto do Boo andando ao lado do Minsc, guardado com ele no ombro (P190) e solto de novo; mantido ao gravar, carregar e trocar de jogo; as missões e falas do Boo (Sequestro do Boo inclusive) seguem iguais |
+| P278 | Familiar guardado aparece no dono, como o texto dele diz (o pseudodragão com a cabeça para fora da bolsa é o exemplo): vale para todos os familiares em que couber | Docs com 100% dos familiares: o texto do item, onde aparece (ombro, bolsa, outro) ou o motivo de não aparecer; em jogo, foto de cada um guardado e solto, em corpo alto e baixo; some do corpo ao soltar |
+| P279 | Bolsa carregada por companheiro animal ou familiar aparece no corpo dele, como no personagem; arma e item equipados aparecem no corpo, e o que está só no inventário não aparece | Em jogo, foto de cada companheiro que pode carregar bolsa com e sem ela; programa em 0 para item equipado sem desenho no corpo e para item só guardado que apareça (fora bolsa, Boo e familiar, que são exceção pedida por ele) |
+| P280 | Modelos novos feitos para as duas formas de gráfico do jogo (a lisa e a de pixel, que ele mais usa), sem contorno preto desenhado | Programa em 0 para modelo novo com linha preta de contorno na arte; na versão final, foto de cada modelo novo nos dois modos, com o contorno do jogo desligado; o jogo já vem com o contorno desligado |
 
 ## ➖ Encerrado (2)
 

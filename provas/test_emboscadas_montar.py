@@ -64,3 +64,10 @@ def test_equipe_fraca_nao_recebe_o_bicho_grande_do_vizinho():
 def test_a_forca_vai_do_maior_ao_menor():
     ks = [(int(re.search(r"LevelPartyGT\((-?\d+)", x)[1]), int(re.search(r"NumInPartyGT\((\d+)", x)[1]), int(re.search(r'"MYAREA",(\d)\)\nEND', x)[1])) for x in b.forca()]
     assert ks[0] == (13, 4, 7) and ks[-1] == (-1, 0, 1) and next(k for n, g, k in ks if n == 0 and g == 4) == 2
+
+
+def test_acusa_a_ficha_que_o_jogo_nao_tem():
+    class F:
+        cre = {"uvencbm"}
+    t = 'CreateCreature("uvencbc",[1.2],S)\nCreateCreature("uvencbm",[1.2],S)\nCreateCreature("uvz001",[1.2],S)\n'
+    assert b.sem_ficha([t], F()) == {"uvencbc"}
