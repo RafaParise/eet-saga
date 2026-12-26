@@ -24,7 +24,7 @@ TEXTOS = {"classic-movies": ["classic-movies"], "ub": ["ub"], "rupert": ["rupert
           "iwdification": ["iwdification", "iwdification-magias"], "subrace": ["subrace"], "cdtweaks": ["cdtweaks"],
           "scs": ["scs", "scs-som"]}
 TELBGT = "override/K#TELBGT.bcs"
-UMA_PASSADA = 23604     # bytes que UMA passada do EET_end soma (medido em 22/12/2026)
+ITEM, UMA_PASSADA = b"\n16432 ", 35     # UMA passada do EET_end soma 35 PartyHasItem (a foto de antes nao tem nenhum; os bytes nao servem: o 1650 tambem escreve ali, 26/12/2026)
 RE_AVISO = re.compile(r"\b(WARNING|ERROR|NOT INSTALLED|INSTALLED WITH WARNINGS)\b")
 
 
@@ -43,11 +43,11 @@ def avisos(base, passo):
 
 
 def passadas_do_fim(base, eet):
-    """(bytes somados desde a foto de antes do EET_end, passadas arredondadas) ou None sem foto ou sem arquivo."""
+    """(blocos de item somados desde a foto de antes do EET_end, passadas arredondadas) ou None sem foto ou sem arquivo."""
     fotos = sorted((base / "_fotos").glob("eet-ANTES-eet-end-*"))
     if not fotos or not (fotos[-1] / TELBGT).is_file() or not (eet / TELBGT).is_file():
         return None
-    soma = (eet / TELBGT).stat().st_size - (fotos[-1] / TELBGT).stat().st_size
+    soma = (eet / TELBGT).read_bytes().count(ITEM) - (fotos[-1] / TELBGT).read_bytes().count(ITEM)
     return soma, round(soma / UMA_PASSADA)
 
 
@@ -96,7 +96,7 @@ def main(argv=None, texto=conferir_texto):
     if "eet-end" in prontos:
         p = passadas_do_fim(base, eet)
         diz(p is not None and p[1] == 1, "EET_end: " + ("sem foto ou sem K#TELBGT.bcs para comparar" if p is None
-                                                     else f"somou {p[0]} bytes, {p[1]} passada(s)"))
+                                                     else f"somou {p[0]} itens guardados, {p[1]} passada(s)"))
     if a.minutos:
         r = subprocess.run([sys.executable, str(AQUI / "testar_estabilidade.py"), str(eet), "--minutos", str(a.minutos),
                             "--log", str(base / "estabilidade.log")])

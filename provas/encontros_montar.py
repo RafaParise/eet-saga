@@ -2,13 +2,15 @@
 """encontros_montar.py - bandos sorteados, coerentes e à altura da equipe nos pontos de surgimento (P239 e P240; univo-core, 26/12/2026)
 
 O motor já sabe sortear: um ponto pode citar GRUPOS do spawngrp.2da, e cada vez sai um deles (docs/ENCONTROS-FORMULA.md da EET). Aqui:
-  bandos   colunas novas UV... no spawngrp.2da: kobolds com xamã, bandidos com clériga e maga, matilha... 8 criaturas, soldado primeiro,
+  bandos   colunas novas RDU... no spawngrp.2da (o motor só reconhece grupo cujo nome começa com RD; outro nome ele procura como ficha e não sai ninguém): kobolds com xamã, bandidos com clériga e maga, matilha... 8 criaturas, soldado primeiro,
            conjurador mais atrás: com o bit 0x80 o bando para onde a verba acaba, e equipe fraca não encontra a maga
   pontos   a lista vira os bandos das espécies que já moram ali, mais os das vizinhas da mesma área ao ar livre, com peso menor (bit 0x20)
   base     534 = 400 x 8/6, mais o que falta para seis de nível 1 terem verba 32: os 2 convidados não entram na conta do motor
   Difficulty 1 nos bandos: a conta do 0x80 começa nele e ainda soma cada membro (com a soma dos membros ali, o nível 1 recebia UM inimigo)
   descanso quem interrompe o sono: os mesmos bandos nas estradas; nas outras listas (Icewind Dale), o máximo sobe conforme a experiência do bicho e o
            bit 0x40 mistura as criaturas da própria lista. A mais barata vai na frente e todas têm peso: sem isso o motor sorteia para sempre
+  preço    mais inimigos, experiência perto da original (Rafael, 26/12): quem nasce nos encontros mudados é CÓPIA (UVX*) com a experiência menor; a ficha
+           original, que a história também usa, não muda
 Ficam intactos: pontos e descansos com grupo do próprio BG2, com criatura única, de missão ou sem poder na ficha. Bicho grande sem bando só ganha base e máximo.
 Uso: python3 encontros_montar.py medir JOGO [--lista]      experiência esperada por ponto, antes e depois, e pontos que mudam
      python3 encontros_montar.py montar JOGO PASTA         escreve em PASTA (vazia) as áreas, as fichas UVENC* e o spawngrp.2da
@@ -24,41 +26,42 @@ import encontros as e
 
 BASE, LIGA = 534, 0x20 | 0x80  # 0x20 = pesos valem; 0x80 = o bando para quando a verba acaba
 BANDOS = {
-    "UVKOBOLD": "kobold_c kobold_d uvencks kobold_e kobola_c kobold kobwit01 kobola_d",
-    "UVKOBCOM": "kobold_d kobcomm kobsha01 kobold_e kobola_c kobcomm kobwit01 kobcomm",
-    "UVGIBBER": "gibber gibber gibber gibber2 gibber gibber gibber gibber2",
-    "UVXVART": "xvart xvart_a xvart_b xvart xvart_c bearbl xvart_a xvart_b",
-    "UVTASLOI": "tasloi tasloi tasloi tasloi spidhu tasloi tasloi tasloi",
-    "UVHOBGOB": "hobgob_a hobgob_b hobgob_c hobsha01 hobgob_d hobgob_e hobwiz01 hobgob_a",
-    "UVGNOLL": "gnoll gnoll_b gnoll_a gnoll_d gnoll flind gnoll_e gnoll_a",
-    "UVBANDID": "bandit bandit bandit uvencbc bandit bandit uvencbm bandit",
-    "UVGARRA": "bandit ironelit bandit uvencbc bandit ironelit uvencbm bandit",
-    "UVOGRO": "ogregr ogregr ogre ogregr ogreberz ogregr ogre ogreberz",
-    "UVLOBO": "wolf wolf wolfdi wolf worg wolf wolfdi worg",
-    "UVLOBOIN": "wolf wolf wolf wolfwi wolf wolfwi wolfdi wolfwi",
-    "UVCAO": "dogwi dogwi dogwi dogwa dogwi dogwa dogwi dogwi",
-    "UVURSO": "bearbl bearbl bearbr bearbl bearca",
-    "UVARANHA": "spidhu spidhu spidhu spidgi spidhu spidhu spidgi spidph",
-    "UVESQUEL": "skelet_a skelet_b skelet_c skelet_a skelet_b uvencem skelet_c skelet_a",
-    "UVCARNIC": "ghoul ghoul ghoul ghast ghoul ghoul ghast ghast",
-    "UVZUMBI": "zombie_a zombie_b zombie_c zombie_d zombie_a zombie_b zombie_c zombie_d",
+    "RDUKOBOL": "kobold_c kobold_d uvencks kobold_e kobola_c kobold kobwit01 kobola_d",
+    "RDUKOBCO": "kobold_d kobcomm kobsha01 kobold_e kobola_c kobcomm kobwit01 kobcomm",
+    "RDUGIBBE": "gibber gibber gibber gibber2 gibber gibber gibber gibber2",
+    "RDUXVART": "xvart xvart_a xvart_b xvart xvart_c bearbl xvart_a xvart_b",
+    "RDUTASLO": "tasloi tasloi tasloi tasloi spidhu tasloi tasloi tasloi",
+    "RDUHOBGO": "hobgob_a hobgob_b hobgob_c hobsha01 hobgob_d hobgob_e hobwiz01 hobgob_a",
+    "RDUGNOLL": "gnoll gnoll_b gnoll_a gnoll_d gnoll flind gnoll_e gnoll_a",
+    "RDUBANDI": "bandit bandit bandit uvencbc bandit bandit uvencbm bandit",
+    "RDUGARRA": "bandit ironelit bandit uvencbc bandit ironelit uvencbm bandit",
+    "RDUOGRO": "ogregr ogregr ogre ogregr ogreberz ogregr ogre ogreberz",
+    "RDULOBO": "wolf wolf wolfdi wolf worg wolf wolfdi worg",
+    "RDULOBOI": "wolf wolf wolf wolfwi wolf wolfwi wolfdi wolfwi",
+    "RDUCAO": "dogwi dogwi dogwi dogwa dogwi dogwa dogwi dogwi",
+    "RDUURSO": "bearbl bearbl bearbr bearbl bearca",
+    "RDUARANH": "spidhu spidhu spidhu spidgi spidhu spidhu spidgi spidph",
+    "RDUESQUE": "skelet_a skelet_b skelet_c skelet_a skelet_b uvencem skelet_c skelet_a",
+    "RDUCARNI": "ghoul ghoul ghoul ghast ghoul ghoul ghast ghast",
+    "RDUZUMBI": "zombie_a zombie_b zombie_c zombie_d zombie_a zombie_b zombie_c zombie_d",
 }
 DE = {  # espécie do ponto -> bando
-    "UVKOBOLD": "kobold kobold_a kobold_b kobold_c kobold_d kobold_e kobola_a kobola_b kobola_c kobola_d kobola_e koboldax kobolda",
-    "UVKOBCOM": "kobcomm", "UVGIBBER": "gibber gibber2", "UVXVART": "xvart xvart_a xvart_b xvart_c", "UVTASLOI": "tasloi",
-    "UVHOBGOB": "hobgob hobgob_a hobgob_b hobgob_c hobgob_d hobgob_e hobgoa_a hobgoa_b hobgoa_c hobgoa_d hobgoa_e hobelite",
-    "UVGNOLL": "gnoll gnoll_a gnoll_b gnoll_c gnoll_d gnoll_e flind", "UVBANDID": "bandit", "UVGARRA": "ironelit", "UVOGRO": "ogre ogregr ogreberz",
-    "UVLOBO": "wolf wolfdi worg", "UVLOBOIN": "wolfwi", "UVCAO": "dogwi dogwa dogwil01", "UVURSO": "bearbl bearbr bearca", "UVARANHA": "spidhu spidgi",
-    "UVESQUEL": "skelet_a skelet_b skelet_c skelets", "UVCARNIC": "ghoul ghast", "UVZUMBI": "zombie zombie_a zombie_b zombie_c zombie_d zombie_e",
+    "RDUKOBOL": "kobold kobold_a kobold_b kobold_c kobold_d kobold_e kobola_a kobola_b kobola_c kobola_d kobola_e koboldax kobolda",
+    "RDUKOBCO": "kobcomm", "RDUGIBBE": "gibber gibber2", "RDUXVART": "xvart xvart_a xvart_b xvart_c", "RDUTASLO": "tasloi",
+    "RDUHOBGO": "hobgob hobgob_a hobgob_b hobgob_c hobgob_d hobgob_e hobgoa_a hobgoa_b hobgoa_c hobgoa_d hobgoa_e hobelite",
+    "RDUGNOLL": "gnoll gnoll_a gnoll_b gnoll_c gnoll_d gnoll_e flind", "RDUBANDI": "bandit", "RDUGARRA": "ironelit", "RDUOGRO": "ogre ogregr ogreberz",
+    "RDULOBO": "wolf wolfdi worg", "RDULOBOI": "wolfwi", "RDUCAO": "dogwi dogwa dogwil01", "RDUURSO": "bearbl bearbr bearca", "RDUARANH": "spidhu spidgi",
+    "RDUESQUE": "skelet_a skelet_b skelet_c skelets", "RDUCARNI": "ghoul ghast", "RDUZUMBI": "zombie zombie_a zombie_b zombie_c zombie_d zombie_e",
 }
 BANDO_DE = {c: b for b, cs in DE.items() for c in cs.split()}
-ESTRADA = ("UVBANDID", "UVGIBBER", "UVHOBGOB", "UVKOBOLD", "UVXVART")  # quem anda em qualquer estrada; só onde já há um destes
+ESTRADA = ("RDUBANDI", "RDUGIBBE", "RDUHOBGO", "RDUKOBOL", "RDUXVART")  # quem anda em qualquer estrada; só onde já há um destes
 DESC_BASE, MISTURA = 5, 0x20 | 0x40  # no descanso a verba é dificuldade x soma dos níveis, sem dividir por 100
 DESC_MAX = ((1500, 5), (4000, 4))  # experiência do bicho até -> máximo
+PRECO = {"bando": 0.45, "solto": 0.32, "lista": 0.8}  # parte da experiência que fica; medido por `medir`
 SOLTO = ((14, 6), (28, 4), (60, 3))  # bicho sem bando: poder até -> máximo
 FICHAS = {  # nome: (quem luta: magias e roteiro; de quem é o corpo e a voz; nível, vida, experiência, poder)
-    "uvencbc": ("hobsha01", "acolyte", 3, 16, 120, 6), "uvencbm": ("hobwiz01", "presapp", 3, 11, 120, 6), "uvencem": ("bdskgr07", None, 3, 14, 120, 6),
-    "uvencks": ("kobsha01", None, 3, 16, 65, 16),  # o xamã custa 16 para o feiticeiro, que tem Dormir, não caber na verba do nível 1
+    "uvencbc": ("hobsha01", "acolyte", 3, 16, 54, 6), "uvencbm": ("hobwiz01", "presapp", 3, 11, 54, 6), "uvencem": ("bdskgr07", None, 3, 14, 54, 6),
+    "uvencks": ("kobsha01", None, 3, 16, 30, 16),  # o xamã custa 16 para o feiticeiro, que tem Dormir, não caber na verba do nível 1
 }
 CORPO = ((0x28, 0x44), (0xA4, 0x234), (0x271, 0x273), (0x275, 0x276))  # figura, cores e retratos; vozes; tipo e raça; sexo
 ROTEIROS = (0x248, 0x250, 0x258, 0x260, 0x268)
@@ -93,9 +96,38 @@ class Fonte:
     def __init__(self, leitor):
         self.l, self.cre = leitor, {n.lower() for n in leitor.nomes("cre")}
         self.novas = {n: ficha(leitor.ler(m, "cre"), c and leitor.ler(c, "cre"), *r) for n, (m, c, *r) in FICHAS.items() if {m, c or m} <= self.cre}
-        self.bandos = {b: x for b, t in BANDOS.items() if (x := [c for c in t.split() if c in self.cre or c in self.novas])}
         self.velhos = e.grupos(leitor)
-        self.memo = {}
+        self.memo, self.copias, self._falas = {}, {}, None
+        self.bandos = {b: x for b, t in BANDOS.items() if (x := [self.barata(c, "bando") for c in t.split() if c in self.cre or c in self.novas])}
+
+    def falas(self):
+        """{bando: frase do descanso}, colhida das listas do próprio jogo ("o rosnar de kobolds..."); bando sem frase sua usa a comum a vários."""
+        if self._falas is None:
+            q, geral = collections.defaultdict(collections.Counter), collections.defaultdict(set)
+            for n in sorted(self.l.nomes("are")):
+                d = self.l.ler(n, "are")
+                z = struct.unpack_from("<I", d, 0xC0)[0] if len(d) >= 0x11C else 0
+                for i in range(min(10, struct.unpack_from("<H", d, z + 0x98)[0]) if z and z + 0xB8 <= len(d) else 0):
+                    s, = struct.unpack_from("<i", d, z + 0x20 + 4 * i)
+                    if s > 0 and (b := BANDO_DE.get(e.s8(d[z + 0x48 + 8 * i:]))):
+                        q[b][s] += 1
+                        geral[s].add(b)
+            comum = max(geral, key=lambda s: (len(geral[s]), -s), default=-1)
+            q["RDUGARRA"] = q["RDUGARRA"] or q["RDUBANDI"]
+            self._falas = {b: min(q[b], key=lambda s: (len(geral[s]), -q[b][s], s), default=comum) for b in BANDOS}
+        return self._falas
+
+    def barata(self, c, tipo):
+        """O nome da cópia de c com a experiência deste tipo de encontro (a mesma cópia para o mesmo par)."""
+        if c in FICHAS:  # já nasce com o preço certo, e é a ela que a .tph dá o nome
+            return c
+        if (c, tipo) not in self.copias:
+            d = bytearray(self.novas.get(c) or self.l.ler(c, "cre"))
+            xp, = struct.unpack_from("<I", d, 0x14)
+            struct.pack_into("<I", d, 0x14, round(xp * PRECO[tipo]) or min(xp, 1))
+            nome = self.copias[c, tipo] = f"uvx{len(self.copias):03d}"
+            self.novas[nome] = bytes(d)
+        return self.copias[c, tipo]
 
     def pe(self, c):
         """(poder, experiência) de uma ficha."""
@@ -135,7 +167,7 @@ def mudar(fonte, criaturas, base, mx, tipo, da_area):
         if None in meus and len(meus) > 1 or not all(ps):
             return None
         teto = next((m for p, m in SOLTO if max(ps) <= p), 0)
-        return (criaturas, None, max(base, BASE), teto, False) if teto > mx else None
+        return ([fonte.barata(c, "solto") for c in criaturas], None, max(base, BASE), teto, False) if teto > mx else None
     pesos = {b: 30 * q for b, q in meus.items()}
     if tipo & AR_LIVRE and not tipo & (CIDADE | MASMORRA):
         vizinhos = [b for b, _ in da_area.most_common() if b not in pesos]
@@ -159,7 +191,7 @@ def mudar_descanso(fonte, r, tipo, da_area):
     if teto <= mx and not varios:
         return None
     cr = sorted(cr, key=lambda c: fonte.pe(c)[0])
-    return cr, [10] * len(cr), dif, max(mx, teto), MISTURA if varios else 0
+    return [fonte.barata(c, "lista") for c in cr], [10] * len(cr), dif, max(mx, teto), MISTURA if varios else 0
 
 
 def area(fonte, d):
@@ -176,9 +208,9 @@ def area(fonte, d):
             continue
         nomes, pesos, nb, nm, bando = novo
         z = o + 200 * i
+        for j in range(10):
+            b[z + 0x24 + 8 * j:z + 0x2C + 8 * j] = (nomes[j].upper().encode() if j < len(nomes) else b"").ljust(8, b"\0")
         if bando:
-            for j in range(10):
-                b[z + 0x24 + 8 * j:z + 0x2C + 8 * j] = (nomes[j].upper().encode() if j < len(nomes) else b"").ljust(8, b"\0")
             b[z + 0x98:z + 0xA2] = bytes(pesos).ljust(10, b"\0")
             struct.pack_into("<H", b, z + 0x74, len(nomes))
             struct.pack_into("<H", b, z + 0x7A, struct.unpack_from("<H", b, z + 0x7A)[0] | LIGA)
@@ -191,6 +223,10 @@ def area(fonte, d):
         modo, = struct.unpack_from("<H", d, z + 0xAC)
         if not modo & (LIGA | MISTURA):  # já mexido, ou o Siege of Dragonspear com o sorteio próprio dele
             nomes, pesos, dif, nm, liga = novo
+            de = {v: k[0] for k, v in fonte.copias.items()}
+            velhas = {c: struct.unpack_from("<i", d, z + 0x20 + 4 * j)[0] for j, c in reversed(list(enumerate(r[0])))}
+            for j, n in enumerate(nomes):  # a frase é por posição: anda junto com quem a criatura é
+                struct.pack_into("<i", b, z + 0x20 + 4 * j, fonte.falas()[n.upper()] if n.upper() in fonte.bandos else velhas[de.get(n, n)])
             for j in range(10):
                 b[z + 0x48 + 8 * j:z + 0x50 + 8 * j] = (nomes[j].upper().encode() if j < len(nomes) else b"").ljust(8, b"\0")
             struct.pack_into("<HH", b, z + 0x98, len(nomes), dif)

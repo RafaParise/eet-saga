@@ -38,7 +38,7 @@ CORPOS = [
     ("Y10W", "Maga humana de Moinesse", 0, 1, 0x6210, "hf_mage/0a0s", 0),
     ("Y11B", "Guerreira humana de cabelo longo", 0, 1, 0x6110, "hf_fighter/0a0r", 0),
     ("Y12B", "Clériga ou druida humana de saia aberta", 0, 1, 0x6010, "hf_cleric_druid4/0a0q", 0),
-    ("Y13B", "Ladra humana de capuz", 0, 1, 0x6310, "hf_thief/0a0t", 0),
+    ("Y13B", "Ladra humana de cabelo solto", 0, 1, 0x6310, "hf_thief/0a0t", 0),
     ("Y14B", "Bárbaro humano de Moinesse", 0, 0, 0x6100, "hm_barbarian/0a0a", 0),
     ("Y15B", "Ninja humano", 0, 0, 0x6300, "hm_ninja/0a0b", 0),
     ("Y16B", "Vampiro humano", 0, 0, 0x6100, "hm_vampire/0a0c", 0),
@@ -57,11 +57,13 @@ def plt_para_bam(b, molde):
     for col, faixa in FAIXA.items():
         aqui = (a[..., 1] == col) & (a[..., 0] < 255)
         m[aqui] = 4 + 12 * faixa + (255 - a[..., 0][aqui].astype(int)) * 12 // 256
-    ys, xs = np.nonzero(m)
-    x0, y0 = xs.min(), ys.min()
-    m = m[y0:ys.max() + 1, x0:xs.max() + 1]
-    _, _, pal, rle = gc.le_quadros(molde)
-    return gc.grava_bam([(m, int(w // 2 - x0), int(h // 2 - y0))], [[0]], pal)
+    quadros = []
+    for y in (0, h // 2):  # como as do jogo: metade de cima e metade de baixo, cada uma com o canto dela contado do canto da metade (centro no meio saia deslocado: visto em 26/12)
+        meia = m[y:y + h // 2]
+        ys, xs = np.nonzero(meia)
+        x0, y0 = xs.min(), ys.min()
+        quadros.append((meia[y0:ys.max() + 1, x0:xs.max() + 1], -int(x0), -int(y0)))
+    return gc.grava_bam(quadros, [[0, 0, 1, 1]], gc.le_quadros(molde)[2])
 
 
 def pintada(b):
@@ -98,6 +100,8 @@ def acrescentar(f, lista, inis, bams):
             f.corpos[novo + resto] = p
             deles[resto] = ("k", novo + resto)
         bams.update({novo + r: o for r, o in deles.items()})
+        for n in "1234" if nivel else ():  # a letra do nome da figura segue a da armadura: sem copia com o nome novo ela some do inventario (visto em 26/12)
+            bams[f"{novo}{n}INV"] = ("k", f"{figura}{n}INV")
         for n in "1234" if not nivel else ():
             pasta, curto = chave.split("/")
             bam, plt = (PASTA / "moinesse" / pasta / f"{curto}{n}inv.{x}" for x in ("bam", "plt"))
@@ -106,9 +110,9 @@ def acrescentar(f, lista, inis, bams):
                 bam = FIGURAS / f"{novo}{n}INV.BAM"
                 bam.write_bytes(plt_para_bam(plt.read_bytes(), f.pega(f"{figura}1INV")))
             f.corpos[f"{novo}{n}INV"], bams[f"{novo}{n}INV"] = bam, ("k", f"{novo}{n}INV")
-        inis[num] = g.troca(ini, resref=novo, resref_paperdoll=figura if nivel else novo, resref_armor_base=novo[3], resref_armor_specific=novo[3], split_bams=int(bool(nivel)))
+        inis[num] = g.troca(ini, resref=novo, resref_paperdoll=novo, resref_armor_base=novo[3], resref_armor_specific=novo[3], split_bams=int(bool(nivel)))
         mostra = nivel or 1
-        lista.append(dict(id=num, nome=nome, raca=raca, sexo=sexo + 1, figura=("k", f"{figura if nivel else novo}{mostra}INV"), corpo=("k", f"{novo}{mostra}G1")))
+        lista.append(dict(id=num, nome=nome, raca=raca, sexo=sexo + 1, figura=bams[f"{novo}{mostra}INV"], corpo=("k", f"{novo}{mostra}G1")))
     return len(CORPOS)
 
 
@@ -123,7 +127,7 @@ def main():
     for novo, nome, *_ in CORPOS:
         por = {n: sum(b.startswith(novo + n) for b in bams) for n in "1234"}
         print(novo, nome, por)
-        falhas += [f"{novo}: nivel {n} sem corpo" for n in "1234" if f"{novo}{n}G1" not in bams or por[n] < 15]
+        falhas += [f"{novo}: nivel {n} sem corpo" for n in "1234" if f"{novo}{n}G1" not in bams or f"{novo}{n}INV" not in bams or por[n] < 15]
     print(*falhas or ["16 corpos, tudo livre"], sep="\n")
     return int(bool(falhas))
 

@@ -3,11 +3,14 @@
 
 Parte de um save do BG2 (o que a prova da passagem BG1 > Dragonspear > BG2 deixou), dá itens de marca e ouro a cada pessoa, salva, chama a CUT100A,
 que é a cena que a Ellesime dispara em Suldanessellar, e salva de novo no Trono (AR4000).
-Uso: python3 provar_trono.py COPIA DESTINO [--base SAVE_DO_BG2] [--convidados] [--so-comparar]     ~2 min
+Uso: python3 provar_trono.py COPIA DESTINO [--base SAVE_DO_BG2] [--convidados] [--familiares [--consertado]] [--so-comparar]     ~2 min
+     --familiares: três da equipe chamam o familiar antes; ele e a vida extra do dono têm de chegar (P229, P236)
+     --consertado: joga com o consertos_familiar_idade.tph posto só durante a prova; a vida extra passa de 12 a 24 (BG2 para o Trono)
      --convidados: o Keldorn e a Mazzy (que já moram no save) vão junto como 7º e 8º (aliança de familiar) e têm de chegar também
 Saída 0 = mesma equipe, ficha, experiência, ouro, itens e bolsas; 1 = mudou ou perdeu algo; 2 = a partida não chegou lá
 """
 import argparse
+import re
 import shutil
 import signal
 import sys
@@ -15,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
 
+import provar_cenas_presas as cp  # noqa: E402
 import provar_dois_convidados as dois  # noqa: E402
 import provar_familiar as fam  # noqa: E402
 import provar_passagem as pp  # noqa: E402
@@ -24,7 +28,7 @@ GLOBAL_DE_NOVO = ("MAZZY",)  # 26/12: dada PRIMEIRO a quem já é global, esta o
 BASE = Path.home() / ".cache/eet-final/passagem/partida/saida"
 
 
-def fases(convidados=False):
+def fases(convidados=False, familiares=False):
     ev, salva = pp.r.eval_, pp.r.eval_("SaveGame(1)")
     da = " ".join(ev(f'GiveItemCreate("{i}",Player{p},1,0,0)') for p, x in pp.DADOS.items() for i in x) + f" uvC:AddGold({pp.OURO})"
     if convidados:
@@ -36,18 +40,22 @@ def fases(convidados=False):
         antes = [(6000, da + " " + traz), (2000, "uvLog('chegaram')"), (6000, vira)]
     else:
         antes = [(1000, da), (1000, "uvLog('sem')"), (2000, "uvLog('convidados')")]
+    if familiares:  # TUTFAM01 vem do efeito de conjuração, que lançar por ação pula
+        chama = [(5000, ev(f'ActionOverride(Player{p},ReallyForceSpellRES("SPWI123",Player{p}))')) for p in (1, 2, 3)]  # uma de cada vez: juntas, só um nasce
+        antes = [(1000, ev('SetGlobal("TUTFAM01","GLOBAL",1)')), *chama] + antes
     return antes + [(7000, salva), (45000, ev("StartCutSceneMode()") + " " + ev('StartCutScene("CUT100A")')), (7000, salva), (2000, "uvLog('fim')")]
 
 
-def lua(convidados=False):
+def lua(convidados=False, familiares=False):
     return (pp.r.MOTOR + "function uvMundo()\n"
             "  if e:GetActiveEngine() ~= worldScreen then e:SelectEngine(worldScreen) uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return true end\n"
             "  if worldScreen:CheckIfPaused() then uvLog('estava pausado') worldScreen:TogglePauseGame(true) end\nend\nuvP = {\n"
-            + "".join(f"  {{{ms}, function() if uvMundo() then return end uvLog('faz {i}.') {x} end}},\n" for i, (ms, x) in enumerate(fases(convidados), 1)) + "}\n")
+            + "".join(f"  {{{ms}, function() if uvMundo() then return end uvLog('faz {i}.') {x} end}},\n" for i, (ms, x) in enumerate(fases(convidados, familiares), 1)) + "}\n")
 
 
-def passos():
-    return (pp.v.ABRE + "log:UVREF.faz.4[.] saves:bg2,1 log:UVREF.faz.5[.] espera:3 " + "pula:UVREF.faz.6[.] " * 3 + "saves:trono,2 foto:trono").split()
+def passos(familiares=False):
+    a, b, c = (4 + 4 * familiares + k for k in range(3))
+    return (pp.v.ABRE + f"log:UVREF.faz.{a}[.] saves:bg2,1 log:UVREF.faz.{b}[.] espera:3 " + f"pula:UVREF.faz.{c}[.] " * 3 + "saves:trono,2 foto:trono").split()
 
 
 def comparar(antes, depois):
@@ -80,12 +88,34 @@ def comparar_convidados(antes, depois):
     return ruim
 
 
+def vida_certa(ruim, donos):
+    """com o conserto, a vida extra de cada um dos `donos` sobe exatamente 12 (idade do BG2 para a do Trono); isso não é defeito, e a falta disso é"""
+    if not donos:
+        return ruim
+    subiu = [x for x in ruim if (m := re.search(r"vida max (\d+) -> (\d+)$", x)) and int(m[2]) - int(m[1]) == 12]
+    return [x for x in ruim if x not in subiu] + ([] if len(subiu) == donos else [f"a vida extra subiu em {len(subiu)} dono(s), esperava {donos}"])
+
+
+def bichos(s):
+    """{nome: (área, itens)} dos familiares que não são os convidados"""
+    return {n: (x["area"], sorted(x["itens"])) for n, x in s["fora"].items() if x["ea"] == dois.FAMILIAR and n.upper() not in DOIS}
+
+
+def comparar_familiares(antes, depois):
+    a, d = bichos(antes), bichos(depois)
+    if len(a) < 3:
+        return [f"SEM PROVA: só {len(a)} familiar(es) antes da cena: {sorted(a)}"]
+    return [f"familiar {n} não chegou ao Trono: {d.get(n)}" for n in sorted(a) if d.get(n, ("",))[0] != "AR4000"]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--base", type=Path, default=BASE)
     ap.add_argument("--convidados", action="store_true")
+    ap.add_argument("--familiares", action="store_true")
+    ap.add_argument("--consertado", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if not a.so_comparar:
@@ -100,13 +130,20 @@ def main(argv=None):
         shutil.rmtree(a.destino, ignore_errors=True)
         shutil.copytree(origem, base)
         original = menu.read_bytes()
+        troca = cp.consertados(a.copia, ("k#famrem.bcs",), "consertos_familiar_idade.tph") if a.consertado else {}
+        onde = {n: next(p for p in (a.copia / "override").iterdir() if p.name.lower() == n) for n in troca}
+        velhos = {n: p.read_bytes() for n, p in onde.items()}
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
         try:
-            alvo.write_text(lua(a.convidados), encoding="utf-8")
+            for n, d in troca.items():
+                onde[n].write_bytes(d)
+            alvo.write_text(lua(a.convidados, a.familiares), encoding="utf-8")
             menu.write_bytes(pp.r.gancho(original.decode("utf-8")).encode("utf-8"))
-            pp.v.partida(a.copia, a.destino / "partida", base, "uvN=1", passos(), ["--sem-depuracao"])
+            pp.v.partida(a.copia, a.destino / "partida", base, "uvN=1", passos(a.familiares), ["--sem-depuracao"])
         finally:
             menu.write_bytes(original)
+            for n, d in velhos.items():
+                onde[n].write_bytes(d)
             alvo.unlink(missing_ok=True)
     lidas, gente = [], []
     for nome in ("bg2", "trono"):
@@ -117,10 +154,12 @@ def main(argv=None):
         x = pp.ler(s)
         lidas.append(x)
         gente.append(fam.ler(s))
+        if a.familiares:
+            print(nome, "familiares", bichos(gente[-1]))
         if a.convidados:
             print(nome, {n: (y["area"], y["ea"], len(y["itens"])) for n, y in gente[-1]["fora"].items() if n.upper() in DOIS})
         print(f"{nome}: {x['area']}, ouro {x['ouro']}, {len(x['fichas'])} na equipe, {sum(x['itens'].values())} itens com ela, bolsa {dict(x['bolsa'] or {})}")
-    ruim = comparar(*lidas) + (comparar_convidados(*gente) if a.convidados else [])
+    ruim = vida_certa(comparar(*lidas), 3 * a.consertado) + (comparar_convidados(*gente) if a.convidados else []) + (comparar_familiares(*gente) if a.familiares else [])
     print(*ruim or ["mesma equipe, mesmas fichas, nada perdido do BG2 ao Trono de Bhaal"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 

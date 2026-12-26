@@ -16,6 +16,7 @@ Exemplo: seis de nível 1, base 200 = verba 12 = 3 gibberlings (poder 4) ou 1 lo
 
 ## Grupos do BG2 (RDKOBOLD, RDUNDEAD...)
 Lido no executável, ainda não visto em partida.
+- **O nome TEM de começar com RD** (maiúscula ou não). O motor só consulta a tabela nesse caso; qualquer outro nome é procurado como ficha .cre, e se ela não existe não nasce ninguém. Vale nos pontos e no descanso.
 - O nome é uma coluna do `spawngrp.2da`. O grupo nasce INTEIRO: uma criatura por linha, até o primeiro `*`. A linha Difficulty é o poder do grupo todo.
 - O primeiro grupo sai sempre, mesmo sem verba. Depois repete enquanto a soma dos Difficulty couber na verba.
 - O máximo conta criaturas, mas só é conferido entre um grupo e outro: máximo 2 com RDKOBOLD (6 linhas) dá 6.
@@ -37,6 +38,7 @@ Sem explicação ainda: na 1ª entrada só os pontos 3, 7 e 8 dispararam, os mes
 Lido no executável em 26/12/2026 (`CGameArea::CheckRestEncounter`, chamado por `CInfGame::RestPartyPrivate`), ainda não visto em partida. Campos contados do começo do bloco que o 0xC0 da área aponta.
 
 **Se vem alguém**
+- **Só quando quem manda descansar é o jogador, pelo botão.** A ação de roteiro `RestParty()` pula o sorteio sempre: prova feita com ela não prova encontro nenhum.
 - Um sorteio por HORA, 8 horas: a chance é 0xa8 (de dia) ou 0xaa (de noite), conforme a hora do jogo naquele momento. No primeiro que sai, o descanso é interrompido ali; nunca há dois encontros no mesmo sorteio.
 - Chance total numa noite = 1 − (1 − chance)^8: 4% vira 28%, 8% vira 49%, 10% vira 57%, 16% vira 75%, 20% vira 83%.
 - Chance acima de 100 é garantida, e o motor desconta 100 dela depois de usar.
@@ -50,6 +52,7 @@ Lido no executável em 26/12/2026 (`CGameArea::CheckRestEncounter`, chamado por 
 - Modo (0xac): 0x02 = uma vez só na área; 0x08 = verba e máximo mudam com a dificuldade; 0x20 = pesos (0xae, 1 byte por criatura); 0x40 = sorteia de novo a cada criatura; 0x200 = a chance muda com a dificuldade.
 - No modo Pesadelo o máximo ganha 1, menos com o bit 0x400.
 - Nascem à vista, perto do primeiro da equipe.
+- A frase do encontro é por POSIÇÃO: strref em 0x20 + 4×i, criatura em 0x48 + 8×i. Trocou a ordem da lista, a frase vai junto.
 
 **Grupos RD: aceita, mas a conta não é a dos pontos**
 - O primeiro grupo sorteado vale sempre; não há troca pelo primeiro da lista.

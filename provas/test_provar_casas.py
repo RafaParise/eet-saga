@@ -27,4 +27,8 @@ def test_todo_passo_e_escrito_e_na_ordem():
     for k in c.CASAS:
         espera = re.findall(r"log:UVREF\.(\w+)", c.passos(k))
         assert espera == re.findall(r"uvLog\('(\w+)", " ".join(x for _, x in c.fases(k)))
-        assert sum(t for t, _ in c.fases(k)) < 260000
+        trecho = 0
+        for t, x in c.fases(k)[2:]:  # entre duas marcas, menos que os 40 s que o foto_jogo.py espera
+            trecho = t if "uvLog('" in x else trecho + t
+            assert trecho < 40000, (k, x)
+        assert sum(t for t, _ in c.fases(k)) < 300000

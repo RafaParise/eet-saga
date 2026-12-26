@@ -92,7 +92,7 @@ def clone(d, m, gs):
                 fichas[n + ".cre"] = bytes(f)
             novo = nomes[0]
             if c in gs:
-                novo = f"ub{k:02d}{j}"
+                novo = f"rdu{k:02d}{j}"  # o motor so reconhece grupo pelo RD no comeco do nome
                 colunas[novo] = (gs[c][0], nomes)
             z = t["z"] + 0x24 + 8 * j
             a[z:z + 8] = novo.upper().encode().ljust(8, b"\0")
@@ -115,13 +115,18 @@ def fases(pts, tam, areas):
     return [(ms, pe.SOLTA + x) for ms, x in [*fs, (5000, e.E("SaveGame(1)")), (500, "uvLog('fim')")]]
 
 
+def sem_rd(gs, listas):
+    """[grupo] citado numa lista que o motor procuraria como ficha: so nome comecado por RD vai ao spawngrp.2da (lido no executavel, 26/12)"""
+    return sorted({c for quem in listas for c in quem if c in gs and not c.startswith("rd")})
+
+
 def gastou(cre):
     o, n = struct.unpack_from("<II", cre, 0x2B0)
     return any(cre[z] and not struct.unpack_from("<H", cre, z + 8)[0] & 1 for z in range(o, o + 12 * n, 12))
 
 
 def ler(save):
-    """{area: [(ponto, bando, lugar na fila, gastou magia?)]}"""
+    """{area: [(ponto, bando, lugar na fila, gastou magia?, experiencia)]}"""
     out = {}
     for nome, a in pas.ler_sav(pas.arquivo(save, "baldur.sav").read_bytes()).items():
         if re.fullmatch(r"UVB\d\.ARE", nome):
@@ -130,7 +135,7 @@ def ler(save):
             for z in range(o, o + 272 * n, 272):
                 co, ct = struct.unpack_from("<II", a, z + 0x88)
                 if ct and (m := re.fullmatch(r"UB(\d\d)(\d)(\d)", e.res(a[co + 0x280:co + 0x2A0]).upper())):
-                    out[nome[:4]].append((int(m[1]), int(m[2]), int(m[3]), gastou(a[co:co + ct])))
+                    out[nome[:4]].append((int(m[1]), int(m[2]), int(m[3]), gastou(a[co:co + ct]), struct.unpack_from("<I", a, co + 0x14)[0]))
     return out
 
 
@@ -181,6 +186,10 @@ def main(argv=None):
     for area in o.areas.lower().split(","):
         d, destino = m.ler(area, "are"), o.destino / area
         pts = e.pontos(d)
+        if ruim := sem_rd(gs, [t["quem"] for t in pts]):
+            print(f"{area}: ERRADO, grupo sem RD no comeco do nome: {ruim}")
+            saida = max(saida, 1)
+            continue
         if not o.so_comparar:
             wed = m.ler(e.res(d[8:16]).lower(), "wed")
             zo, = struct.unpack_from("<I", wed, 0x10)
@@ -217,6 +226,7 @@ def main(argv=None):
                 continue
             linhas, ruim, magia = julgar(lido, pts, gs, m, q * nv)
             print(*linhas, sep="\n")
+            print("experiencia por entrada:", *(f"{a} {len(g)} criaturas {sum(x[4] for x in g)};" for a, g in sorted(lido.items())))
             print("magia (nasceram, lancaram):", {CONJURA[c]: tuple(v) for c, v in magia.items()})
             print(*(["ERRADO:", *ruim] if ruim else ["certo"]), sep="\n  ")
             saida = max(saida, int(bool(ruim)))

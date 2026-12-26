@@ -334,6 +334,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1640: Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados
 - Componente 1650: Retratos do sétimo e do oitavo da equipe, com mochila, ficha e magias
 - Componente 1680: Abertura de Siege of Dragonspear: a equipe não dorme mais no chão; entra de pé pela porta quando a Imoen sai
+- Componente 1690: Inimigo aprisionado por magia também conta como caído: ondas, portas e missões que esperavam por ele não travam mais
 
 # Por dentro do projeto
 
@@ -348,9 +349,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 250 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 119 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 120 componentes, um a um |
 
-Em números: 457 programas em Python e 1391 testes automáticos.
+Em números: 460 programas em Python e 1404 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -16,8 +16,8 @@ def test_plt_para_bam():
     a[0, 60], a[159, 70] = (0, 0), (250, 6)  # a 1a linha do arquivo e a de BAIXO: pele no tom mais escuro, couro no mais claro
     molde = pm.gc.grava_bam([(np.ones((2, 2), np.uint8), 0, 0)], [[0]], bytes(1024))
     qs, ciclos, _, _ = pm.gc.le_quadros(pm.plt_para_bam(b"PLT V1  " + struct.pack("<IIII", 10, 0, 128, 160) + a.tobytes(), molde))
-    m, cx, cy = qs[0]
-    assert m.shape == (160, 11) and m[159, 0] == 4 + 12 * 3 + 11 and m[0, 10] == 4 + 12 * 4 and (cx, cy) == (4, 80) and ciclos == [[0]]
+    (cima, x1, y1), (baixo, x2, y2) = qs  # as duas metades, cada uma com o canto dela
+    assert cima.tolist() == [[4 + 12 * 4]] and (x1, y1) == (-70, 0) and baixo.tolist() == [[4 + 12 * 3 + 11]] and (x2, y2) == (-60, -79) and ciclos == [[0, 0, 1, 1]]
     with pytest.raises(ValueError):
         pm.plt_para_bam(b"BAMCV1  " + bytes(40), molde)
 
@@ -41,6 +41,14 @@ def test_contra_o_jogo():
     assert not set(bams) & antes  # nenhum corpo do jogo e trocado
     for m in lista:
         rr = pm.g.valor(inis[m["id"]], "resref")
-        assert all(f"{rr}{n}G1" in bams for n in "1234") and m["figura"][1] in f.nomes() and m["corpo"][1] in f.nomes()
+        assert pm.g.valor(inis[m["id"]], "resref_paperdoll") == rr and all(f"{rr}{n}{x}" in bams for n in "1234" for x in ("G1", "INV")) and m["figura"][1] in f.nomes() and m["corpo"][1] in f.nomes()
     for nome in ("Y07W4G1", "Y07W4G15", "Y08W4G14", "Y02B2G14"):
         assert "consertados" in str(f.corpos[nome])  # os quatro do Sentrizeal que citam quadro inexistente
+
+
+def test_janela():
+    import provar_janela_pacotes as j
+    lua = "".join(f"  {{ id = {pm.NUMERO + i}, raca = 0, sexo = 1, tipo = 0, figs = {{ 1, 2, 3, 4 }}, nome = 'n{i}' }},\n" for i in range(16))
+    certo = pm.NUMERO + j.QUAL
+    assert j.julgar(lua, certo)[0] == 0 and j.julgar(lua, 0x6100)[0] == 1 and j.julgar(lua, None)[0] == 2
+    assert j.julgar(lua.replace("1, 2, 3, 4", "1, 0, 3, 4", 1), certo)[0] == 1 and j.julgar(lua.split("\n", 1)[1], certo)[0] == 1

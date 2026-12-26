@@ -121,8 +121,9 @@ def julgar(u, caso="comum"):
         return None, ["falta o save do fim"]
     if u["6001_Fight"] != 2 and u["de pe"] != 0:
         return None, [f"{u['de pe']} inimigos ainda de pe: o golpe nao pegou todos"]
-    if caso.startswith("misto") and u["presos"] != 2:
-        return None, [f"{u['presos']} presos em vez de 2: a partida nao mostra o que devia"]
+    quer = {"misto": 1, "misto" + C: 2}.get(caso, 0)  # sem o conserto a 2a onda nem chega, e o alvo dela nao aparece para ser preso
+    if u["presos"] < quer:
+        return None, [f"{u['presos']} presos em vez de {quer}: a partida nao mostra o que devia"]
     if any(u[k] > n for k, n in CONTAS.items()):
         return False, [f"{k} {u[k]}: contou mais do que os {n} que existem" for k, n in CONTAS.items() if u[k] > n]
     return u["6001_Fight"] == 2, [f"6001_Fight {u['6001_Fight']}", *([f"{k} {u[k]} de {n}" for k, n in CONTAS.items() if u[k] < n] or ["todos os grupos completos"])]

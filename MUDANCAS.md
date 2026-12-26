@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Convidado: o 9o entra no lugar de quem sai; subida so no jogo normal; captura trata os convidados; 1690 (preso conta como caído)
+- Univo P240: grupo so vale com RD no começo do nome; prova do descanso pelo botão (a ação de roteiro nunca sorteia)
+- Saida do convidado provada em parte; cenario com o Coran, botões no lugar
 - P245 a P250 na versão 2
 - A : suprimentos, cansaco e viagem com descanso, para a versão 2
 - Convidado sai pela saida completa do motor e sobe para a vaga que abre (prova na fila); 1680 abertura do Dragonspear

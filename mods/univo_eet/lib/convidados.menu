@@ -2,20 +2,20 @@
 `
 -- P228: retratos do 7o e do 8o da equipe. As funcoes uvConv* vem da biblioteca convidados.so; sem ela a lista fica vazia e nada aparece nem recebe clique
 uvConvL = {}
--- alguem da equipe saiu e ha convidado: 3 segundos depois, de volta ao mundo, ele entra na vaga de verdade. O tempo e para o roteiro que tira uma pessoa e logo poe outra
+-- alguem da equipe saiu e ha convidado: 3 segundos depois, no jogo normal, ele entra na vaga de verdade. O tempo e para o roteiro que tira uma pessoa e
+-- logo poe outra; o nome so se pergunta no fim, porque o mesmo roteiro pode ter tirado o convidado tambem (fim do Dragonspear)
 function uvConvVagou()
-	local t = Infinity_GetClockTicks()
-	if not uvConvSobe or t < (uvConvQuando or 0) then return end
-	local nome = uvConvSobe()
-	if nome then uvConvNome, uvConvQuando = nome, t + 3000 return end
-	if uvConvNome then
-		local k = C or CLUAConsole:new()
-		k:Eval('ActionOverride("' .. uvConvNome .. '",JoinParty())')
-		uvConvNome = nil
-	end
+	if not uvConvSobe or not uvConvSobe() then uvConvQuando = nil return end
+	uvConvQuando = uvConvQuando or Infinity_GetClockTicks() + 3000
+	if Infinity_GetClockTicks() < uvConvQuando then return end
+	uvConvQuando = nil
+	local k = C or CLUAConsole:new()
+	k:Eval('ActionOverride("' .. uvConvSobe(true) .. '",JoinParty())')
 end
 function uvConvLe()
-	if uvConvChega and uvConvChega() then uvConvConvida() end -- um convidado saiu: quem esperava lugar entra no dele
+	-- um convidado saiu: quem esperava lugar entra no dele, depois do "Pronto". Com gente a espera o motor reabre a tela na hora: vale a reabertura
+	if uvConvChega and (uvConvReabriu or not Infinity_IsMenuOnStack('WORLD_PICKPARTY')) and uvConvChega() then uvConvConvida() end
+	uvConvReabriu = false
 	uvConvVagou()
 	uvConvL = uvConvidados and uvConvidados() or {}
 	table.sort(uvConvL, function(a, b) return a.retrato < b.retrato end) -- a lista do motor muda de ordem; o lugar de cada um na tela, nao
@@ -54,6 +54,7 @@ function uvConvPode()
 end
 function uvConvAbreEscolha()
 	if uvConvEscolha then uvConvEscolha() end
+	uvConvReabriu = true
 end
 function uvConvConvida()
 	local nome = uvConvAceita and uvConvAceita()

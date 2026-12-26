@@ -1,0 +1,106 @@
+// consertos_preso.tph - quem e APRISIONADO tambem conta como caido, na saga inteira (parise-linux, 26/12/2026)
+// 128 contas da saga so andam pelo roteiro da propria criatura, com Die(). Aprisionamento (SPWI910 e as outras magias com o efeito 211) tira a criatura do mapa sem rodar o roteiro:
+// a conta para e a onda, a porta ou a missao que espera por ela nao vem mais. Visto em partida na defesa de Kuldahar (Orogs6001T10_Dead em 0 de 8, 6001_Fight preso em 1).
+// 1) As magias que aprisionam ganham um efeito que grava UVPRESO na criatura no instante em que a pega; ela so some 2 segundos depois. Nada do que a magia ja faz muda.
+// 2) Em cada roteiro da lista, o bloco com Die() ganha uma COPIA no topo que vale para "acabou de ser presa" (marcada e viva), uma vez so; e o original passa a pular quem ja foi
+//    contado preso. Sem o "viva" e sem o pulo a conta saia em DOBRO (16 de 8, visto em partida em 26/12): bloco com OR(2) Die() / STATE_REALLY_DEAD disparava nos dois.
+// 3) Em Kuldahar as harpias esperam ver os orogues mortos PELO NOME, e preso nao e morto: grupo completo passa a valer tambem como "metade caida".
+// Lista: contas_pelo_roteiro.py --lista (recrutavel e imune ficam fora). Rodar duas vezes da no mesmo. Medida: test_consertos_preso.py; partida: provar_kuldahar.py
+ACTION_FOR_EACH preso_spl IN ~spwi910~ ~spin580~ ~spin626~ ~spin788~ ~dw#adban~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%preso_spl%.spl~ BEGIN
+    COPY_EXISTING ~%preso_spl%.spl~ ~override~
+      PATCH_IF INDEX_BUFFER(~UVPRESO~) < 0 BEGIN
+        LPF CLONE_EFFECT INT_VAR match_opcode = 211 opcode = 309 parameter1 = 1 parameter2 = 0 timing = 1 duration = 0 STR_VAR resource = ~UVPRESO~ insert = ~above~ END
+      END
+    BUT_ONLY
+  END
+END
+ACTION_FOR_EACH preso_bcs IN
+  ~12atkuh3~ ~40betldd~ ~40fomdd~ ~41fiekil~ ~41troice~ ~50witba~ ~50witbx~ ~50wlfdf~ ~50wlfdi~ ~50wlfwg~ ~50wlfwi~ ~50zom0~ ~51beefi~ ~51och~ ~52mnksh~ ~52mnkst~ ~52spipw~
+  ~52yettg~ ~52yettu~ ~53despgu~ ~53dridfi~ ~53dridpr~ ~53dridwi~ ~53golimh~ ~53pcglm1~ ~53sorapp~ ~61efreet~ ~61feyr~ ~61jaguar~ ~61mepla1~ ~61ryhsor~ ~61yasen2~
+  ~61yhhide~ ~61ythide~ ~62kratu~ ~62kratuu~ ~63cook~ ~63glabs1~ ~63grdrtn~ ~63jerre~ ~63jerre1~ amasana ankhegg bd2000en bd4300ex bd5200en bdads1 bdasc bdasc2 bdbarghe
+  bdbarrac bdbwave bdcrubb bddsc bdfist bdhormor bdikros bdisabel bdolonei bdrefg bdsindre bdteleki c6valen daslave delquest digger doppss druid3 ~dw#dwcty~ ~dw#hrpme~
+  dwplot eesquir1 enm6703 flam6 fshorde gorbat gortan harper hb400522 id5104cw id_igdd idbelhdd idddyuan ididolcp idlwalr2 idlwalrm idsidemm idslddki idtalona idwyvrdd
+  ithmeera iw12t1dd iw12t2dd iw12t4dd iw12t5dd iw12t6dd iw12t7dd iw12t8dd iw53spdd iwsprei1 iwtwndd iwtwndd2 kpchick2 kuyeti mersil naddie neva nod26001 nodd6001 ogrebjor
+  ohnlanne ohnregi ohrtmpl1 pbear1 pircapt pirhost ppjoye prophet seniyad shthass1 silke stdeath ubmalkal vampaer vampano vampjah vampvic vvhareis worgar xvarth zombie
+  zombieb zombiew
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%preso_bcs%.bcs~ BEGIN
+    COPY_EXISTING ~%preso_bcs%.bcs~ ~override~
+      PATCH_IF INDEX_BUFFER(~UVPRESO~) < 0 BEGIN
+        DECOMPILE_AND_PATCH BEGIN
+          TEXT_SPRINT preso_novo ~~
+          SET preso_k = 0
+          SET preso_de = INDEX_BUFFER(~^IF~)
+          WHILE preso_de >= 0 BEGIN
+            SET preso_ate = INDEX_BUFFER(~^END~ preso_de)
+            READ_ASCII preso_de preso_bloco (preso_ate + 3 - preso_de)
+            INNER_PATCH_SAVE preso_copia ~%preso_bloco%~ BEGIN
+              COUNT_REGEXP_INSTANCES ~\bDie()~ preso_tem
+              PATCH_IF preso_tem > 0 BEGIN
+                REPLACE_TEXTUALLY EVALUATE_REGEXP ~\bDie()~ ~Global("UVPRESO","LOCALS",1)~
+                REPLACE_TEXTUALLY EVALUATE_REGEXP ~^IF~ ~IF
+  !Global("UVPRESO%preso_k%","LOCALS",1)
+  Global("UVPRESO","LOCALS",1)
+  !StateCheck(Myself,STATE_REALLY_DEAD)~
+                REPLACE_TEXTUALLY EVALUATE_REGEXP ~RESPONSE #\([0-9]+\)~ ~RESPONSE #\1
+    SetGlobal("UVPRESO%preso_k%","LOCALS",1)~
+              END
+            END
+            PATCH_IF preso_tem > 0 BEGIN
+              TEXT_SPRINT preso_novo ~%preso_novo%%preso_copia%
+
+~
+              TEXT_SPRINT preso_pula ~
+  !Global("UVPRESO%preso_k%","LOCALS",1)~
+              SET preso_tam = STRING_LENGTH ~%preso_pula%~
+              INSERT_BYTES (preso_de + 2) preso_tam
+              WRITE_ASCIIE (preso_de + 2) ~%preso_pula%~
+              SET preso_ate += preso_tam
+              SET preso_k += 1
+            END
+            SET preso_de = INDEX_BUFFER(~^IF~ preso_ate)
+          END
+          PATCH_IF preso_k = 0 BEGIN
+            PATCH_WARN ~preso: %preso_bcs%.bcs nao tem mais o bloco com Die()~
+          END ELSE BEGIN
+            SET preso_tam = STRING_LENGTH ~%preso_novo%~
+            INSERT_BYTES 0 preso_tam
+            WRITE_ASCIIE 0 ~%preso_novo%~
+          END
+        END
+      END
+    BUT_ONLY
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iw6001.bcs~ BEGIN
+  COPY_EXISTING ~iw6001.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~UVMETADE~ preso_ja
+      COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~SetGlobal("6001_Dead_BattleGroup2?_HalfDead","MYAREA",1)~ preso_tem
+      PATCH_IF preso_ja = 0 BEGIN
+        PATCH_IF preso_tem = 2 BEGIN
+          TEXT_SPRINT preso_novo ~~
+          PATCH_FOR_EACH preso_g IN ~BattleGroup~ ~BattleGroup2~ BEGIN
+            TEXT_SPRINT preso_novo ~%preso_novo%IF
+  Global("6001_Dead_%preso_g%","MYAREA",1)
+  Global("6001_Dead_%preso_g%_HalfDead","MYAREA",0)
+THEN
+  RESPONSE #100
+    SetGlobal("6001_Dead_%preso_g%_HalfDead","MYAREA",1)
+    SetGlobal("UVMETADE","MYAREA",1)
+    Continue()
+END
+
+~
+          END
+          SET preso_tam = STRING_LENGTH ~%preso_novo%~
+          INSERT_BYTES 0 preso_tam
+          WRITE_ASCIIE 0 ~%preso_novo%~
+        END ELSE BEGIN
+          PATCH_WARN ~preso: iw6001.bcs mudou de redacao (%preso_tem% de 2), nada trocado~
+        END
+      END
+    END
+  BUT_ONLY
+END

@@ -135,3 +135,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1640 | Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados |
 | 1650 | Retratos do sétimo e do oitavo da equipe, com mochila, ficha e magias |
 | 1680 | Abertura de Siege of Dragonspear: a equipe não dorme mais no chão; entra de pé pela porta quando a Imoen sai |
+| 1690 | Inimigo aprisionado por magia também conta como caído: ondas, portas e missões que esperavam por ele não travam mais |

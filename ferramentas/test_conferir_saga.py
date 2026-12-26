@@ -33,7 +33,7 @@ class ConferirSaga(unittest.TestCase):
 
     def telbgt(self, passadas):
         (self.foto / "K#TELBGT.bcs").write_bytes(b"x" * 12175)
-        (self.eet / cs.TELBGT).write_bytes(b"x" * (12175 + passadas * cs.UMA_PASSADA + 9))
+        (self.eet / cs.TELBGT).write_bytes(b"x" * 12175 + cs.ITEM * cs.UMA_PASSADA * passadas + b"o 1650 tambem escreve aqui" * 1500)
 
     def rodar(self, falta, *args, texto=lambda m, e: (True, "[PASS]")):
         with patch.object(cs, "componentes", return_value=falta):

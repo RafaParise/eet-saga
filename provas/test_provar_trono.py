@@ -30,3 +30,19 @@ def test_convidado_que_fica_para_tras():
     assert all("não chegou" in x for x in t.comparar_convidados(s("AR0700"), s("AR0700")))
     assert all(x.startswith("SEM PROVA") for x in t.comparar_convidados(s("AR0700", ea=128), s("AR4000")))
     assert len(t.comparar_convidados(s("AR0700"), s("AR4000", itens=[]))) == 2
+
+
+def test_familiar_que_some_na_passagem():
+    def s(area, n=3):
+        return {"fora": {f"uvfam{i}": {"area": area, "ea": 3, "itens": []} for i in range(n)} | {"Keldorn": {"area": area, "ea": 3, "itens": []}}}
+    assert t.comparar_familiares(s("AR0700"), s("AR4000")) == []
+    assert len(t.comparar_familiares(s("AR0700"), s("AR4000", 0))) == 3 and t.comparar_familiares(s("AR0700", 1), s("AR4000"))[0].startswith("SEM PROVA")
+    f = [x for _, x in t.fases(True, True)]
+    assert ["SPWI123" in x for x in f[:5]] == [False, True, True, True, False] and "CUT100A" in f[8]
+    assert "log:UVREF.faz.8[.]" in t.passos(True) and "SaveGame" in f[7] and "log:UVREF.faz.4[.]" in t.passos()
+
+
+def test_vida_extra_da_idade_nova():
+    sobe, cai = "a: vida max 22 -> 34", "b: vida max 22 -> 10"
+    assert t.vida_certa([sobe], 1) == [] and t.vida_certa([cai], 0) == [cai]
+    assert t.vida_certa([sobe, cai], 2) == [cai, "a vida extra subiu em 1 dono(s), esperava 2"]

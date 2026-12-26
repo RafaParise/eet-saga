@@ -65,6 +65,6 @@ def test_neutro():
 
 
 def test_misto_sem_preso_nao_prova_e_conta_em_dobro_e_erro():
-    assert k.julgar(CHEIO, "misto")[0] is None and k.julgar({**CHEIO, "presos": 2}, "misto-consertado")[0] is True
+    assert k.julgar(CHEIO, "misto")[0] is None and k.julgar({**CHEIO, "presos": 1}, "misto-consertado")[0] is None and k.julgar({**CHEIO, "6001_Fight": 1, "presos": 1, "Orogs6001T10_Dead": 7}, "misto")[0] is False and k.julgar({**CHEIO, "presos": 2}, "misto-consertado")[0] is True
     assert k.julgar({**CHEIO, "Orogs6001T10_Dead": 16})[0] is False
     assert k.presos(area((255, 0, None), (255, 0x800, None))) == 0 == k.presos(b"")

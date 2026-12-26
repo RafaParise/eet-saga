@@ -15,8 +15,8 @@ COPY_EXISTING ~ui.menu~ ~override~
     uv_a = INDEX_BUFFER (~area 480 34 201 44~ uv_p)
     uv_f = INDEX_BUFFER (~area 480 78 201 44~ uv_p)
     PATCH_IF uv_p < 0 OR uv_a < uv_p OR uv_f < uv_a BEGIN PATCH_FAIL ~ui.menu sem a tela de equipe cheia conhecida~ END
-    WRITE_ASCII uv_f ~area 520 98 201 44~
-    WRITE_ASCII uv_a ~area 520 54 201 44~
+    WRITE_ASCII uv_f ~area 512 98 201 44~
+    WRITE_ASCII uv_a ~area 512 54 201 44~
     uv_b = INDEX_BUFFER (~^[^a-zA-Z{}]*button~ uv_p)
     INSERT_FILE uv_b ~univo_eet/lib/convidadosbotao.menu~
     // os convidados entram na lista ao abrir, para poderem ser dispensados por ela
@@ -27,3 +27,49 @@ COPY_EXISTING ~ui.menu~ ~override~
     APPEND_FILE TEXT ~univo_eet/lib/convidados.menu~
   END
 BUT_ONLY
+// P227: na captura (Dragonspear > BG2) o roteiro guarda os itens e tira da equipe quem esta nas vagas 2 a 6, e o convidado nao tem vaga. Cada recrutavel da saga (PDIALOG.2DA)
+// ganha as mesmas duas ordens pelo nome; quem nao esta na equipe nao e tocado. O BDCUT61, o outro que tira pela vaga, ja trata pelo nome todos os do Dragonspear
+ACTION_IF FILE_EXISTS_IN_GAME ~k#telbgt.bcs~ BEGIN
+  OUTER_TEXT_SPRINT uv_itens ~~
+  OUTER_TEXT_SPRINT uv_saem ~~
+  COPY_EXISTING - ~pdialog.2da~ ~override~
+    READ_2DA_ENTRIES_NOW uv_pd 1
+    FOR (uv_i = 0; uv_i < uv_pd; ++uv_i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_pd uv_i 0 uv_n
+      PATCH_IF NOT ~%uv_n%~ STRING_EQUAL_CASE ~POST_DIALOG_FILE~ AND NOT ~%uv_n%~ STRING_EQUAL_CASE ~2DA~ BEGIN
+        TEXT_SPRINT uv_itens ~%uv_itens%IF
+  Global("K#FrameDelay","LOCALS",1)
+  InPartyAllowDead("%uv_n%")
+THEN
+  RESPONSE #100
+    ActionOverride("K#ImportContainer",TakeCreatureItems("%uv_n%",ALL))
+    Continue()
+END
+
+~
+        TEXT_SPRINT uv_saem ~%uv_saem%IF
+  InPartyAllowDead("%uv_n%")
+THEN
+  RESPONSE #100
+    ActionOverride("%uv_n%",LeaveParty())
+    ActionOverride("%uv_n%",DestroySelf())
+    Continue()
+END
+
+~
+      END
+    END
+  COPY_EXISTING ~k#telbgt.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      PATCH_IF INDEX_BUFFER (~InPartyAllowDead("KIVAN")~) < 0 BEGIN
+        uv_a = INDEX_BUFFER (~^IF[^a-zA-Z]+Global("K#FrameDelay","LOCALS",1)[^a-zA-Z]+THEN~)
+        uv_b = RINDEX_BUFFER (~^IF[^a-zA-Z]+True()~)
+        PATCH_IF uv_a < 0 OR uv_b < uv_a BEGIN PATCH_FAIL ~k#telbgt.bcs mudou: sem o bloco dos itens ou o ultimo~ END
+        INSERT_BYTES uv_b STRING_LENGTH ~%uv_saem%~
+        WRITE_ASCIIE uv_b ~%uv_saem%~
+        INSERT_BYTES uv_a STRING_LENGTH ~%uv_itens%~
+        WRITE_ASCIIE uv_a ~%uv_itens%~
+      END
+    END
+  BUT_ONLY
+END

@@ -52,3 +52,7 @@ def test_magia_gasta():
     assert not t.gastou(bytes(cre))
     cre[0x2D4 + 8] = 0
     assert t.gastou(bytes(cre))
+
+
+def test_grupo_sem_rd_e_ficha_para_o_motor():
+    assert t.sem_rd(GS, [["uva", "wolf"]]) == ["uva"] and t.sem_rd({"rduva": (1, [])}, [["rduva", "wolf"]]) == []

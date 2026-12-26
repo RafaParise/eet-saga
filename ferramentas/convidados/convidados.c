@@ -13,8 +13,10 @@
  * P227: uvConvLugar() -> 7 ou 8, o lugar livre para um convidado, ou 0 (ja ha dois, ou ninguem espera na tela "quem sai?");
  * uvConvAceita() -> tira dessa espera quem ia entrar numa equipe cheia e devolve o nome dele nos roteiros (o Lua faz o resto), ou nil.
  * uvConvEscolha() -> poe os convidados na lista da tela "quem sai?", para poderem ser dispensados por ela;
- * uvConvChega() -> true uma vez, quando um convidado saiu e quem esperava lugar deve entrar no dele.
- * uvConvSobe() -> o nome do convidado que deve entrar na vaga que um da equipe deixou (uma vez por saida), ou nil.
+ * uvConvChega() -> true uma vez, quando um convidado saiu e quem esperava lugar deve entrar no dele. Perguntar so depois do "Pronto": com gente a
+ * espera o motor reabre a tela no mesmo quadro, e o Lua nunca a ve fechada (partida de 26/12, 15h22).
+ * uvConvSobe() -> o nome do convidado que deve entrar na vaga que um da equipe deixou, ou nil; nil tambem em cena, conversa ou tela de escolha (volta
+ * depois). uvConvSobe(true): o mesmo, e da a vaga por preenchida.
  * Sair (LeaveParty: a tela, a conversa ou o roteiro) faz com o convidado tudo o que faz com um da equipe: conversa de despedida, roteiros, itens da historia.
  * E, sem o Lua: para as condicoes InParty, IsValidForPartyDialogue e InPartyAllowDead, convidado conta como da equipe. */
 #define _GNU_SOURCE
@@ -70,7 +72,8 @@ static uintptr_t base;
 /* a tela "quem sai?" na CScreenWorld: ate 10 pessoas, quantas (-1 = fechada) e se esta aberta */
 #define ESCOLHA(m) ((int *)((m) + 0xa18))
 #define ESCOLHA_N(m) EM(int, (m) + 0xa40)
-#define ESCOLHENDO(m) EM(int, (m) + 0xba4)
+/* CGameSave: o que a pessoa pode clicar. -1 = jogo normal; cena, cena leve, conversa, morte e a tela "quem sai?" tem valor proprio (SetInputMode) */
+#define MODO(j) EM(int, (j) + 0x7978)
 struct no { struct no *prox, *ant; intptr_t dado; };
 #define MARCADOS(j) EM(struct no *, (j) + 0x66c0)
 #define FAMILIARES(j) EM(struct no *, (j) + 0x6730)
@@ -266,25 +269,25 @@ static int l_escolha(lua_State *L) {
 
 static int saiu; /* um da equipe deixou a vaga dele */
 static int l_sobe(lua_State *L) {
-    char *j = JOGO, *m = CHITIN ? MUNDO : 0;
-    if (!saiu || !j || !m || nemp || ESCOLHENDO(m)) return 0;
-    saiu = 0;
-    if (QUANTOS(j) > 5 || ESPERA_N(j) > 0) return 0;
-    for (struct no *p = FAMILIARES(j); p; p = p->prox) {
+    char *j = JOGO, *quem = 0;
+    int n = 0;
+    if (!saiu || !j || nemp || MODO(j) != -1) return 0;
+    for (struct no *p = QUANTOS(j) < 6 && ESPERA_N(j) < 1 ? FAMILIARES(j) : 0; p; p = p->prox) {
         char *s = convidado((int)p->dado);
-        if (!s || !NOME(s) || !NOME(s)[0]) continue;
-        pushstr(L, NOME(s));
-        return 1;
+        if (s && NOME(s) && NOME(s)[0] && !n++) quem = NOME(s);
     }
-    return 0;
+    if (!quem) saiu = 0;
+    if (!quem) return 0;
+    if (tipo(L, 1) > 0) saiu = n > 1 && QUANTOS(j) < 5; /* sairam dois: o outro convidado sobe na vez seguinte */
+    pushstr(L, quem);
+    return 1;
 }
 
 static int abriu; /* um convidado saiu com gente a espera de lugar */
 static int l_chega(lua_State *L) {
-    char *j = JOGO, *m = CHITIN ? MUNDO : 0;
-    int sim = abriu && j && m && !ESCOLHENDO(m);
-    if (sim) abriu = 0, sim = ESPERA_N(j) > 0;
-    pushbool(L, sim);
+    char *j = JOGO;
+    pushbool(L, abriu && j && ESPERA_N(j) > 0);
+    abriu = 0;
     return 1;
 }
 
