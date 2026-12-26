@@ -6,7 +6,8 @@ UVF<n> em quem lanca e UVH<n> em quem recebe. Assim o jogo mesmo diz quais saira
 A cada onda, o lado A (aliado) e o lado B (inimigo) recebem feiticos DIFERENTES que ainda nao sairam do lado deles, ate acabar a lista. Depois o lado B morre, passa mais de um dia,
 a equipe anda, grava, RECARREGA e grava de novo.
 Uso: python3 provar_estresse_feiticos.py armar|desarmar|listar COPIA
-     python3 provar_estresse_feiticos.py provar COPIA DESTINO --resto     mais uma partida, so com os feiticos que em nenhuma das partes ja jogadas sairam dos dois lados
+     python3 provar_estresse_feiticos.py provar COPIA DESTINO --resto [--pesadelo]     mais uma partida, so com os feiticos que nessa dificuldade ainda nao sairam dos dois lados
+     python3 provar_estresse_feiticos.py cobertura COPIA DESTINO     quantos sairam dos dois lados em cada dificuldade, e quais faltam (0 = nenhum)
      python3 provar_estresse_feiticos.py provar COPIA DESTINO --parte K/N [--gente 45] [--ondas 20] [--semente 180] [--pesadelo] [--so-comparar]     uma partida com 1/N da lista, ~4 min; --pesadelo = Legado de Bhaal
 Limite do MOTOR (26/12, lido no executavel e em duas quedas): so cabem 2000 efeitos visuais vivos ao mesmo tempo (CGameObjectArray::Add, numeros 0 a 1999, valendo depois de 15.000 objetos criados na sessao).
 Cheio, ele da a um novo o numero de um vivo, e o jogo cai no CGameArea::AIUpdate ou em endereco solto. 190 conjuradores juntos passam disso; partida de verdade nao chega perto. Por isso 45 de cada lado e a lista em partes.
@@ -341,15 +342,45 @@ def outra_ficha(a, b):
     return bool(sumiu or tem(b) - tem(a) or a["estado"] != b["estado"] or a["vida"] != b["vida"] and not fogo)
 
 
-def resto(ls, logs):
-    """[(numero, feitico, alvo, hostil)] do que, em alguma das duas contas (lado A, lado B), nao saiu em partida nenhuma. logs: {parte: [texto do jogo.log]}"""
-    falta = set()
-    for parte, textos in logs.items():
-        nomes = {n for _, n, *_ in da_parte(ls, parte)}
-        for lado in "AB":
-            nao = [{n.upper() for m in re.findall(rf"UVREF faltou {lado} (.*)", x) for n in m.split()} for x in textos if "UVREF contado" in x]
-            falta |= nomes & set.intersection(*nao) if nao else nomes
-    return [(i, *z) for i, z in enumerate(ls) if z[0] in falta]
+def jogadas(destino, dif, ls):
+    """[(nomes da lista daquela partida, texto do log)] de uma dificuldade so: K de N e os restos"""
+    out = []
+    for f in sorted(destino.glob(f"{dif}-*/jogo.log")):
+        if m := re.fullmatch(dif + r"-(\d+)de(\d+)", f.parent.name):
+            nomes = {n for _, n, *_ in da_parte(ls, f"{m[1]}/{m[2]}")}
+        elif re.fullmatch(dif + r"-resto\d*", f.parent.name) and (q := f.parent / "lista.txt").exists():
+            nomes = set(q.read_text().split())
+        else:
+            continue
+        out.append((nomes, f.read_text(errors="replace")))
+    return out
+
+
+def inteiras(js):
+    """so as que foram ate a ultima gravacao, sem passar do limite do motor"""
+    return [(ns, x) for ns, x in js if "UVREF contado" in x and "UVREF fim" in x and not passou_do_limite(x)]
+
+
+def do_log(log, q):
+    return {n.upper() for m in re.findall(rf"UVREF {q} (.*)", log) for n in m.split()}
+
+
+def resto(ls, js):
+    """[(numero, feitico, alvo, hostil)] do que nao saiu do lado A ou nao saiu do lado B em partida inteira nenhuma. js: a saida de jogadas"""
+    saiu = {q: set().union(*(ns - do_log(x, f"faltou {q}") for ns, x in inteiras(js))) for q in "AB"}
+    return [(i, *z) for i, z in enumerate(ls) if z[0] not in saiu["A"] & saiu["B"]]
+
+
+def sem_alvo_nunca(ls, js):
+    acertou = set().union(*(ns - do_log(x, "sem alvo") for ns, x in inteiras(js)))
+    return [z[0] for z in ls if z[0] not in acertou]
+
+
+def proximo_resto(destino, dif):
+    k = 1
+    while (destino / (nome := f"{dif}-resto{k if k > 1 else ''}")).exists() or any((destino / f"{dif}-resto{n}").exists() for n in range(k + 1, k + 9)):
+        k += 1
+    return nome
 
 
 def conferir(snaps, faltou, andou=True):
@@ -376,7 +407,7 @@ def conferir(snaps, faltou, andou=True):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("acao", choices=("armar", "desarmar", "listar", "provar"))
+    ap.add_argument("acao", choices=("armar", "desarmar", "listar", "provar", "cobertura"))
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path, nargs="?")
     ap.add_argument("--base", type=Path, default=can.BASE)
@@ -399,13 +430,23 @@ def main(argv=None):
     if not (o.copia / GUARDA / "lista.json").exists():
         sys.exit("copia sem os contadores: rode `armar` antes")
     todos = json.loads((o.copia / GUARDA / "lista.json").read_text())
+    if o.acao == "cobertura":
+        falta = 0
+        for dif in ("normal", "pesadelo"):
+            js = jogadas(o.destino, dif, todos)
+            r = resto(todos, js)
+            falta += len(r)
+            print(f"{dif}: {len(todos) - len(r)} de {len(todos)} feiticos sairam dos dois lados, em {len(inteiras(js))} partidas inteiras (de {len(js)})")
+            print("  faltam:", *(z[1] for z in r[:60]))
+            print("  lancados sem acertar ninguem, sempre:", *sem_alvo_nunca(todos, js))
+        return int(bool(falta))
     if o.resto:
-        logs = collections.defaultdict(list)
-        for f in o.destino.glob("*-*de*/jogo.log"):
-            if m := re.fullmatch(r"(?:normal|pesadelo)-(\d+)de(\d+)", f.parent.name):
-                logs[f"{m[1]}/{m[2]}"].append(f.read_text(errors="replace"))
-        caso, ls = ("pesadelo" if o.pesadelo else "normal") + "-resto", resto(todos, logs)
-        print(f"{len(ls)} feiticos ainda por sair de algum lado, de {len(logs)} partes jogadas")
+        dif = "pesadelo" if o.pesadelo else "normal"
+        ls = resto(todos, js := jogadas(o.destino, dif, todos))
+        caso = proximo_resto(o.destino, dif)
+        print(f"{caso}: {len(ls)} feiticos ainda por sair de algum lado, de {len(inteiras(js))} partidas inteiras (de {len(js)})")
+        if not ls:
+            return 0
     else:
         ls = da_parte(todos, o.parte)
     partida = o.destino / f"partida-{caso}"
@@ -421,6 +462,7 @@ def main(argv=None):
         espera = lambda n, k: f"log:UVREF.{n} " * max(4, 2 + o.ondas * ONDA // 40000) + f"saves:{n},{k} "  # noqa: E731
         passos = espera("comeco", 1) + "log:UVREF.onda.3 foto:luta1 log:UVREF.onda.6 foto:luta2 " + "log:UVREF.lutou " * 7 + espera("lutou", 2) + "log:UVREF.venceu " * 5 + espera("venceu", 3) + "foto:venceu " + espera("fim", 4)
         r = p.rodar(o.copia, o.destino, {caso: fs}, {caso: passos}, base=partida, extra=ajuda, ganchos=CONVERSA, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(o.pesadelo)}",), prazo=1100)
+        (o.destino / caso / "lista.txt").write_text(" ".join(z[1] for z in ls))
         print(*(z for z in r[caso] if z.startswith(("ERRO", "onda"))), sep="\n")
     log = (o.destino / caso / "jogo.log").read_text(errors="replace")
     linhas = lambda q: sorted({n.upper() for m in re.findall(rf"UVREF {q} (.*)", log) for n in m.split()})  # noqa: E731

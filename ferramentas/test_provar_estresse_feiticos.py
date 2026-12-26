@@ -130,11 +130,34 @@ def test_encarcerado_fica_fora_do_tempo():
     assert e.presos(s)
 
 
-def test_resto_e_o_que_faltou_em_todas_as_partidas_de_algum_lado():
+INTEIRA = "UVREF contado\nUVREF fim\n"
+
+
+def test_resto_e_o_que_nao_saiu_de_algum_lado_em_partida_inteira():
     ls = [("AA", 1, True), ("BB", 1, True), ("CC", 1, True), ("DD", 1, True)]
-    um, dois = "UVREF faltou A aa cc\nUVREF faltou B aa\nUVREF contado", "UVREF faltou B aa\nUVREF contado"
-    assert e.resto(ls, {"1/2": [um, dois], "2/2": ["UVREF contado"]}) == [(0, *ls[0])]     # a CC saiu na segunda
-    assert [z[1] for z in e.resto(ls, {"1/2": [um], "2/2": ["partida que nao contou"]})] == ["AA", "BB", "CC", "DD"]
+    um, dois = "UVREF faltou A aa cc\nUVREF faltou B aa\n" + INTEIRA, "UVREF faltou B aa\n" + INTEIRA
+    impar, par = {"AA", "CC"}, {"BB", "DD"}
+    assert e.resto(ls, [(impar, um), (impar, dois), (par, INTEIRA)]) == [(0, *ls[0])]     # a CC saiu na segunda
+    # quem caiu, congelou ou passou do limite do motor contou os feiticos mas nao prova que o jogo aguenta
+    for ruim in ("UVREF contado\n", "we had to search 2000 entries\n" + INTEIRA):
+        assert [z[1] for z in e.resto(ls, [(impar, INTEIRA), (par, ruim)])] == ["BB", "DD"]
+
+
+def test_nunca_acertou_e_quem_ficou_sem_alvo_em_todas():
+    ls = [("AA", 1, True), ("BB", 1, True)]
+    assert e.sem_alvo_nunca(ls, [({"AA", "BB"}, "UVREF sem alvo aa bb\n" + INTEIRA), ({"BB"}, INTEIRA)]) == ["AA"]
+
+
+def test_cada_dificuldade_so_ve_as_suas_partidas(tmp_path):
+    """ate 26/12 o que saiu no Pesadelo valia para o normal, e 16 feiticos do lado B passaram por jogados"""
+    ls = [("AA", 1, True), ("BB", 1, True)]
+    for nome, txt in (("normal-1de2", INTEIRA), ("pesadelo-2de2", INTEIRA), ("normal-resto2", INTEIRA), ("normal-1de2-velha", INTEIRA)):
+        (tmp_path / nome).mkdir()
+        (tmp_path / nome / "jogo.log").write_text(txt)
+    (tmp_path / "normal-resto2/lista.txt").write_text("BB")
+    assert sorted(sorted(n) for n, _ in e.jogadas(tmp_path, "normal", ls)) == [["AA"], ["BB"]]
+    assert [n for n, _ in e.jogadas(tmp_path, "pesadelo", ls)] == [{"BB"}]
+    assert e.proximo_resto(tmp_path, "normal") == "normal-resto3" and e.proximo_resto(tmp_path, "pesadelo") == "pesadelo-resto"
 
 
 def test_a_ordem_de_andar_espera_o_mundo_e_a_conversa_tem_resposta():

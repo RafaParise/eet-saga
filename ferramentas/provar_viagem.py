@@ -40,7 +40,9 @@ def fases(rota):
     return [(5000, antes), (12000, f"game:SelectAll() uvC:MoveToArea('{rota['de']}')"), (6000, salva),
             (30000, fala),
             (6000, f"if Infinity_GetScriptVarInt('IWD_CHAPTER') ~= 0 or Infinity_GetScriptVarInt('PARTY_IN_ICEWIND_DALE') ~= 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return end " + salva),
-            (45000, " ".join(ev(f'SetGlobal("{g}","GLOBAL",1)') for g in rota["fim"]) + " " + ev("StartCutSceneMode()") + " " + ev(f'StartCutScene("{rota["cena"]}")')),
+            # vazia: o Escape que passa o texto da chegada para aqui. Na cena da volta ele deixa o jogo sem interface (P82 do pc-linux; travou 2 das viagens desta prova)
+            (45000, ""),
+            (8000, " ".join(ev(f'SetGlobal("{g}","GLOBAL",1)') for g in rota["fim"]) + " " + ev("StartCutSceneMode()") + " " + ev(f'StartCutScene("{rota["cena"]}")')),
             # na volta o proprio mago puxa a conversa; so salva depois que ele fecha a historia (6 ou 12)
             (6000, f"if Infinity_GetScriptVarInt('FC_GLOBAL_IWD_VARIABLE') ~= {rota['tempo'] * 6} then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return end " + salva), (1000, "uvLog('fim')")]
 
@@ -54,7 +56,7 @@ def lua(rota):
 def passos(rota):
     t, nomes = v.ABRE, iter(PARADAS)
     for i, (ms, x) in enumerate(fases(rota), 1):
-        t += "espera:45 foto:voltando espera:25 foto:voltou " if i == 7 else ""
+        t += "espera:45 foto:voltando espera:25 foto:voltou " if i == 8 else ""
         t += f"pula:UVREF.fase.6[.] " if i == 6 else f"log:UVREF.fase.{i}[.] " * 4  # na chegada: texto do capitulo e a cena com o Hrothgar
         if "SaveGame" in x:
             nome = next(nomes)
