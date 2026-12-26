@@ -77,6 +77,7 @@ static uintptr_t base;
 struct no { struct no *prox, *ant; intptr_t dado; };
 #define MARCADOS(j) EM(struct no *, (j) + 0x66c0)
 #define FAMILIARES(j) EM(struct no *, (j) + 0x6730)
+#define GLOBAIS(j) EM(struct no *, (j) + 0x6640) /* a lista comeca em 0x6638 (MakeGlobal) */
 /* CGameSprite: a CRE comeca em 0x558 */
 #define CLASSE(s) EM(unsigned char, (s) + 0x3b) /* do tipo vivo (CAIObjectType em 0x30); o byte 0x273 da copia da CRE o motor nao usa */
 #define RETRATO(s) ((s) + 0x558 + 0x34)
@@ -271,12 +272,12 @@ static int saiu; /* um da equipe deixou a vaga dele */
 static int l_sobe(lua_State *L) {
     char *j = JOGO, *quem = 0;
     int n = 0;
-    if (!saiu || !j || nemp || MODO(j) != -1) return 0;
-    for (struct no *p = QUANTOS(j) < 6 && ESPERA_N(j) < 1 ? FAMILIARES(j) : 0; p; p = p->prox) {
+    /* com 6 ainda, `saiu` fica: o motor so esvazia a vaga um instante depois do LeaveParty (partida de 26/12, 15h36) */
+    if (!saiu || !j || nemp || MODO(j) != -1 || QUANTOS(j) > 5 || ESPERA_N(j) > 0) return 0;
+    for (struct no *p = FAMILIARES(j); p; p = p->prox) {
         char *s = convidado((int)p->dado);
         if (s && NOME(s) && NOME(s)[0] && !n++) quem = NOME(s);
     }
-    if (!quem) saiu = 0;
     if (!quem) return 0;
     if (tipo(L, 1) > 0) saiu = n > 1 && QUANTOS(j) < 5; /* sairam dois: o outro convidado sobe na vez seguinte */
     pushstr(L, quem);
@@ -302,7 +303,7 @@ static int l_estado(lua_State *L) {
 /* quem esta na lista de familiares e por que conta ou nao como convidado: so para a prova */
 static int l_diag(lua_State *L) {
     char *j = JOGO, t[512] = "";
-    int n = 0;
+    int n = j ? snprintf(t, 100, "modo %x saiu %d emprestimos %d equipe %d espera %d ", MODO(j), saiu, nemp, QUANTOS(j), ESPERA_N(j)) : 0;
     for (struct no *p = j ? FAMILIARES(j) : 0; p && n < 440; p = p->prox) {
         char *s = sprite((int)p->dado);
         n += snprintf(t + n, sizeof t - n, "[%d classe %d retrato %.8s] ", (int)p->dado, s ? CLASSE(s) : -1, s ? RETRATO(s) : "?");
@@ -397,6 +398,12 @@ static short sai_nova(char *s) {
     int antigo = emp[0].antigo, espera = ESPERA_N(j);
     nemp = 0;
     F(int, 0x2ef760, char *, int)(j, id); /* RemoveCharacterFromFamiliars */
+    /* MakeGlobal ja o pos na lista de quem anda fora da equipe, e a saida poe de novo: sem isto o save o grava em DOBRO (visto nos saves de 26/12) */
+    for (struct no *q = GLOBAIS(j); q; q = q->prox)
+        if ((int)q->dado == id) {
+            F(void, 0x5c5630, char *, struct no *)(j + 0x6638, q); /* CPtrList::RemoveAt */
+            break;
+        }
     if (antigo != -1) ESPERA_N(j) = 0;
     unsigned char n = area ? DA_EQUIPE(area) : 0;
     short r = sai_velha(s);

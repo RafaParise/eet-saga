@@ -40,10 +40,10 @@ def arq():
     return a | {(x[0], "cre"): cre(6, 2000, 6, 1, b"LUTA") for x in m.FICHAS.values()} | {(x[1], "cre"): cre(6, raca=1) for x in m.FICHAS.values() if x[1]} | {("unico", "cre"): cre(4), ("ankheg", "cre"): cre(25)}
 
 
-def nomes(fonte, copias):
-    """de quem são as cópias"""
-    de = {v: k[0] for k, v in fonte.copias.items()}
-    return [de.get(c, c) for c in copias]
+def nomes(fonte, lista):
+    """os nomes sem o preço: o bicho de quem é a cópia, ou o bando"""
+    de = {v: k[0] for k, v in fonte.copias.items()} | {b.lower()[:7] + str(i): b.lower() for b in m.BANDOS for i in range(10)}
+    return [de.get(c, c) for c in lista]
 
 
 def livre(*pontos):
@@ -58,7 +58,7 @@ def test_ponto_vira_bandos_e_o_resto_fica(arq):
     novo, feitos = m.area(fonte, d)
     assert [nomes(fonte, f[2][0][:2]) for f in feitos] == [["rdugibbe", "rdulobo"], ["ankheg"]] and feitos[1][2][2:] == (534, 4)
     ps = list(e.pontos(novo))
-    assert ps[0][1][:2] == ["rdugibbe", "rdulobo"] and set(ps[0][1][2:]) == {"rdubandi", "rduhobgo", "rdukobol", "rduxvart"}
+    assert nomes(fonte, ps[0][1][:2]) == ["rdugibbe", "rdulobo"] and set(nomes(fonte, ps[0][1][2:])) == {"rdubandi", "rduhobgo", "rdukobol", "rduxvart"}
     assert ps[1:3] == list(e.pontos(d))[1:3] and ps[4] == list(e.pontos(d))[4]
     z = 0x11C
     assert novo[z + 0x98:z + 0xA2] == bytes([30, 30, 10, 10, 10, 10, 0, 0, 0, 0]) and struct.unpack_from("<H", novo, z + 0x7A)[0] == 0xA0
@@ -67,7 +67,8 @@ def test_ponto_vira_bandos_e_o_resto_fica(arq):
 
 def test_masmorra_nao_ganha_vizinho(arq):
     d = area([((b"KOBOLD",), 1, 2, 1), ((b"SKELETS",), 1, 2, 1)])
-    assert [f[2][0] for f in m.area(m.Fonte(Leitor(arq)), d)[1]] == [["rdukobol"], ["rduesque"]]
+    fonte = m.Fonte(Leitor(arq))
+    assert [nomes(fonte, f[2][0]) for f in m.area(fonte, d)[1]] == [["rdukobol"], ["rduesque"]]
 
 
 def test_um_bando_por_vez_mesmo_com_ursos(arq):
@@ -79,13 +80,13 @@ def test_verba_para_o_bando_no_meio(arq):
     """A conta começa no Difficulty (1) e quem a faz chegar à verba ainda nasce: seis bandidos no nível 1, a maga fica para depois."""
     arq |= {("bandit", "cre"): cre(6)}
     f = m.Fonte(Leitor(arq))
-    assert [f.sai("rdubandi", 534, 8, s)[0] for s in (1, 6, 18)] == [1, 6, 8] and m.BANDOS["RDUBANDI"].split().index("uvencbm") == 6
+    assert [f.sai(f.vende("rdubandi", 1.0), 534, 8, s)[0] for s in (1, 6, 18)] == [1, 6, 8] and m.BANDOS["RDUBANDI"].split().index("uvencbm") == 6
 
 
 def test_ficha_luta_e_tem_corpo_de_gente(arq):
     """26/12: as primeiras fichas eram cópias de quem não tem roteiro: a maga ficaria parada."""
     d = m.Fonte(Leitor(arq)).novas["uvencbm"]
-    assert (d[0x234], struct.unpack_from("<II", d, 0x14), d[0x280], d[0x272], e.s8(d[0x268:])) == (3, (54, 6), 0, 1, "luta")
+    assert (d[0x234], struct.unpack_from("<II", d, 0x14), d[0x280], d[0x272], e.s8(d[0x268:])) == (3, (20, 6), 0, 1, "luta")
     assert [struct.unpack_from("<I", d, 0x2D4 + 16 * i + 12)[0] for i in range(3)] == [1, 1, 0]
     with pytest.raises(SystemExit):
         m.ficha(cre(6), None, 3, 11, 120, 6)
@@ -93,10 +94,11 @@ def test_ficha_luta_e_tem_corpo_de_gente(arq):
 
 def test_tabela_guarda_as_colunas_antigas(arq):
     f = m.Fonte(Leitor(arq))
+    band, urso = f.vende("rdubandi", 0.3), f.vende("rduurso", 1.0)
     novo = Leitor(arq | {("spawngrp", "2da"): m.tabela(f)} | {(n, "cre"): d for n, d in f.novas.items()})
     g = e.grupos(novo)
     assert {k: g[k] for k in ("rdgnoll", "rdkobold")} == e.grupos(Leitor(arq))
-    assert (g["rdubandi"][0], nomes(f, g["rdubandi"][1])) == (1, m.BANDOS["RDUBANDI"].split()) and len(g["rduurso"][1]) == 5
+    assert (g[band][0], nomes(f, g[band][1])) == (1, m.BANDOS["RDUBANDI"].split()) and len(g[urso][1]) == 5 and len(band) == 8
     with pytest.raises(SystemExit):
         m.tabela(m.Fonte(novo))
 
@@ -114,7 +116,7 @@ def test_descanso_de_estrada_usa_os_bandos_e_o_do_icewind_mistura_a_lista(arq):
     arq |= {("rorog", "cre"): cre(6, 400), ("rxama", "cre"): cre(5, 700), ("rgig", "cre"): cre(9, 9000)}
     f = m.Fonte(Leitor(arq))
     novo, feitos = m.area(f, desc((b"GIBBER",), 2, 10))
-    assert feitos[0][0] == m.DESCANSO and e.descanso(novo)[:3] == (["rdugibbe", "rdubandi", "rduhobgo", "rdukobol", "rduxvart"], 5, 8)
+    assert feitos[0][0] == m.DESCANSO and (nomes(f, e.descanso(novo)[0]), *e.descanso(novo)[1:3]) == (["rdugibbe", "rdubandi", "rduhobgo", "rdukobol", "rduxvart"], 5, 8)
     novo, _ = m.area(f, desc((b"ROROG", b"RXAMA"), 21, 3, tipo=0))
     z = 0x11C
     r = e.descanso(novo)
@@ -124,13 +126,13 @@ def test_descanso_de_estrada_usa_os_bandos_e_o_do_icewind_mistura_a_lista(arq):
 
 def test_verba_do_descanso_nao_divide_por_cem(arq):
     f = m.Fonte(Leitor(arq | {("bandit", "cre"): cre(6)}))
-    assert (f.sai("gibber", 2, 10, 6, True)[0], f.sai("rdubandi", 5, 8, 6, True)[0], f.sai("rdubandi", 5, 8, 18, True)[0]) == (3, 5, 8)
+    assert (f.sai("gibber", 2, 10, 6, True)[0], f.sai(f.vende("rdubandi", 1.0), 5, 8, 6, True)[0], f.sai(f.vende("rdubandi", 1.0), 5, 8, 18, True)[0]) == (3, 5, 8)
 
 
 def test_a_copia_vale_menos_e_a_original_nao_muda(arq):
     f = m.Fonte(Leitor(arq))
-    n = f.barata("ankheg", "solto")
-    assert f.pe(n) == (25, round(35 * m.PRECO["solto"])) and f.pe("ankheg") == (25, 35) and f.barata("ankheg", "solto") == n and "ankheg" not in f.novas
+    n = f.barata("ankheg", 0.3)
+    assert f.pe(n) == (25, round(35 * 0.3)) and f.pe("ankheg") == (25, 35) and f.barata("ankheg", 0.3) == n and "ankheg" not in f.novas
 
 
 def test_montar_de_novo_nao_muda_mais_nada(arq):
@@ -143,12 +145,12 @@ def test_montar_de_novo_nao_muda_mais_nada(arq):
 
 def test_a_ficha_que_a_tph_batiza_e_a_que_nasce(arq):
     f = m.Fonte(Leitor(arq))
-    assert {"uvencbc", "uvencbm"} <= set(f.bandos["RDUBANDI"])
+    assert {"uvencbc", "uvencbm"} <= set(f.inteiros["RDUBANDI"]) & set(f.bandos[f.vende("rdubandi", 0.3).upper()])
 
 
 def test_nome_de_grupo_que_o_motor_reconhece():
     """26/12: o motor só abre o spawngrp.2da para nome que começa com RD; com UV os pontos ficariam vazios."""
-    assert all(b.startswith("RD") and len(b) <= 8 for b in m.BANDOS) and len({b[:8] for b in m.BANDOS}) == 18 and set(m.ESTRADA) | set(m.DE) <= set(m.BANDOS)
+    assert all(b.startswith("RD") and len(b) <= 8 for b in m.BANDOS) and len({b[:7] for b in m.BANDOS}) == 18 and set(m.ESTRADA) | set(m.DE) <= set(m.BANDOS)
 
 
 def test_a_frase_do_descanso_anda_com_a_criatura(arq):
@@ -162,4 +164,16 @@ def test_a_frase_do_descanso_anda_com_a_criatura(arq):
     z = 0x11C + 0x20
     assert struct.unpack_from("<2i", areas["id0001"][0], z) == (22, 11)
     d = areas["bg0001"][0]
-    assert dict(zip(e.descanso(d)[0], struct.unpack_from("<6i", d, z))) == {"rdugibbe": 143, "rdulobo": 134, "rdubandi": 159, "rduhobgo": 134, "rdukobol": 134, "rduxvart": 134}
+    assert dict(zip(nomes(f, e.descanso(d)[0]), struct.unpack_from("<6i", d, z))) == {"rdugibbe": 143, "rdulobo": 134, "rdubandi": 159, "rduhobgo": 134, "rdukobol": 134, "rduxvart": 134}
+
+
+def test_o_preco_e_de_cada_area(arq):
+    """26/12: com um preço só, a média ficava igual e a bg2800 dava +75% de experiência."""
+    arq |= {(n, "cre"): cre(6, 35, 6, 1, b"LUTA") for n in ("hobsha01", "hobwiz01")}  # no jogo valem 35, não os 2000 do molde
+    arq |= {("bg0001", "are"): livre(((b"GIBBER",), 1, 1, 1)), ("bg0002", "are"): livre(((b"GIBBER",), 500, 8, 1))}
+    f, areas = m.calcular(Leitor(arq))
+    preco = {n: int(x[0][2][0][0][-1]) for n, (_, x) in areas.items()}
+    assert preco["bg0001"] < preco["bg0002"]  # onde saía um só, quem nasce agora vale menos
+    for n, (_, x) in areas.items():
+        a, d = (sum(m.esperado(f, x[0][k], s)[1] for s in (6, 18, 30)) for k in (1, 2))
+        assert 0.5 < d / a < 2, (n, a, d)

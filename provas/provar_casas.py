@@ -95,7 +95,7 @@ def main(argv=None):
         ap.error(f"so em copia _prova-*, e os casos sao {list(CASAS)}")
     if not o.so_comparar:
         for c in casos:
-            for z in p.rodar(copia, o.destino, {c: fases(c)}, {c: passos(c)}, base={c: p.BASE}, juntos=1, extra=q.TELA).values():
+            for z in p.rodar(copia, o.destino, {c: fases(c)}, {c: passos(c)}, base={c: p.BASE}, juntos=1, extra=q.TELA, ganchos=p.CAPITULO).values():
                 print(f"== {c}", *(y[:200] for y in z if y.startswith(("ERRO", "nao"))), sep="\n   ")
     r = []
     for c in casos:

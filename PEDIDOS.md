@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 105 |
 | Provado em cópia | 19 |
 | Em andamento | 42 |
-| Na fila | 24 |
+| Na fila | 31 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 55 |
 | Encerrado | 2 |
-| **Total** | **250** |
+| **Total** | **257** |
 
 ## ✅ Concluído (105)
 
@@ -194,7 +194,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P228 | O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias | Na versão final: foto com os 8 retratos; clicar no retrato do convidado o seleciona, e dá para trocar item, vestir arma, ver a ficha e lançar magia dele; prova em jogo em 0. O que o motor não deixar fica escrito e dito a ele |
 | P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
 
-## 📋 Na fila (24)
+## 📋 Na fila (31)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -222,6 +222,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P238 | Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores | Na versão final: a tela abre ao lançar, em qualquer personagem que lance; mostra foto, modelo, habilidades de agora e as futuras por nível, deixa dar nome e cor; evoca o escolhido com esse nome e cor, que sobrevivem a salvar, carregar e viajar; saída 0, com foto |
 | P239 | Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost | Na versão final: programa lista 100% das áreas da saga com encontro de estrada, ponto de surgimento ou emboscada, e cada uma tem tabela sorteada com vários grupos que combinam com o lugar e o nível, com mago e clérigo entre eles, ou motivo escrito; inimigos de missão e da história intactos (programa em 0); mesma área visitada várias vezes em jogo dá grupos diferentes, com foto; saída 0 |
 | P240 | Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens | Na versão final: em todo encontro aleatório da saga o número de inimigos acompanha quantos são na equipe, contando os 2 convidados, com o mínimo por tamanho de equipe escrito em docs; medido em jogo com 1, 3, 6 e 8 pessoas; equipe pequena de nível 1 continua com chance de vencer; ganho de experiência medido antes e depois e dito a ele; o jogo não engasga com o grupo maior; saída 0 |
+| P251 | Exportar o personagem leva o familiar junto, já evocado, de um jogo para o outro | Na versão final: personagem exportado com o familiar evocado e importado em cada jogo da saga (BG1, Dragonspear, BG2, Trono, IWD1, IWD2, Black Pits 1 e 2): o mesmo familiar (tipo, nome, cor, vida, nível) aparece ao lado dele no começo, uma vez só, com a vida extra do dono certa; sem familiar, nada muda; saída 0, com foto |
+| P252 | Na criação do personagem, quem escolhe Encontrar Familiar pode começar o jogo com ele já evocado ou não: a pergunta vem logo depois de escolher a magia | Na versão final: escolhida a magia, a pergunta aparece; sim = começa com o familiar escolhido (tela do P238) ao lado; não = começa sem ele e com a magia; quem não escolheu a magia não vê a pergunta; em cada classe que a aprende na criação; saída 0, com foto |
+| P253 | Personagem já criado antes ou exportado que tenha Encontrar Familiar no repertório vê a mesma pergunta depois de pôr o nome | Na versão final: importado com a magia (livro, feitiço conhecido ou habilidade) vê a pergunta depois do nome; quem já traz o familiar evocado não ganha um segundo; sem a magia, sem pergunta; saída 0, com foto |
+| P254 | Todo recrutável que lança Encontrar Familiar ou a tem por habilidade especial já começa o jogo com o familiar evocado ao lado, onde as regras, os livros e a história permitirem | Na versão final: programa lista 100% dos recrutáveis da saga com a classe, a fonte da regra (livro e página ou arquivo do jogo) e o veredito: tem, ou motivo de não ter; os que têm aparecem com ele no lugar onde esperam, antes de entrar na equipe, com a vida extra certa; nenhuma fala original muda; saída 0, com foto de cada um |
+| P255 | O familiar dos recrutáveis age sozinho: segue o dono, ataca inimigos e o resto, por roteiro automático | Na versão final: com cada familiar de recrutável: segue o dono em área nova, escada e viagem, entra na luta quando o dono luta, foge ou para com pouca vida, e obedece ao botão do P230; dono fora da equipe, ele fica com o dono; saída 0, com foto |
+| P256 | Recrutável que só alcança a magia lendo pergaminho não começa com familiar: só ganha um se o Rafael fizer isso jogando | Na versão final: a lista do recrutável marca quem só lê pergaminho; nenhum deles começa com familiar (programa em 0); com o pergaminho lido ou lançado em jogo, passa a ter o dele; saída 0 |
+| P257 | O familiar de cada recrutável é escolhido pela história, personalidade e características dele, entre todos os familiares (originais e acrescentados) | Na versão final: docs com cada recrutável que tem familiar: o escolhido, dois outros pensados, e a razão com a fala, a biografia ou o livro de onde saiu; Rafael vê a lista antes de instalar; o que aparece em jogo é o da lista (programa em 0) |
 
 ## 💬 Aguarda decisão (3)
 

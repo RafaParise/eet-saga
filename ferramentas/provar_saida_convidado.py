@@ -13,6 +13,7 @@ Saida 0 = tudo isso; 1 = algo diferente; 2 = a partida nao acabou. As fotos (esc
 import argparse
 import os
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -41,7 +42,7 @@ function uvSai(nome)
   end
   uvLog('ERRO ' .. nome .. ' nao esta na tela')
 end
-function uvQuem(rotulo) local t = {} for _, x in ipairs(uvConvidados()) do t[#t + 1] = string.upper(x.retrato) end table.sort(t) uvLog(rotulo .. ' ' .. #t .. ' ' .. table.concat(t, ' ')) end
+function uvQuem(rotulo) local t = {} for _, x in ipairs(uvConvidados()) do t[#t + 1] = string.upper(x.retrato) end table.sort(t) uvLog(rotulo .. ' ' .. #t .. ' ' .. table.concat(t, ' ')) uvLog('estado ' .. rotulo .. ' ' .. uvConvDiag()) end
 """
 
 
@@ -66,8 +67,9 @@ def fases():
             (7000, True, ev('ActionOverride("UVT0",LeaveParty())')), (500, True, "uvQuem('subiu')"),  # 22 23
             (4000, True, p.OLHA + ev("SaveGame(1)")),  # 24
             entra("CORAN"), leva, (500, True, "uvQuem('volta')"),  # 25 a 27
-            (7000, False, ev("StartCutSceneMode()") + " " + ev('ActionOverride("KIVAN",LeaveParty())')), (500, False, "uvQuem('emCena')"),  # 28 29
-            (8000, False, ev("EndCutSceneMode()")), (500, True, "uvQuem('depoisCena')"),  # 30 31
+            # a cena esconde os menus, e a prova anda por um deles: quem a fecha, 7 s depois, e o Minsc, que ja saiu
+            (1000, True, ev('ActionOverride("MINSC",Wait(7))') + " " + ev('ActionOverride("MINSC",EndCutSceneMode())') + " " + ev("StartCutSceneMode()") + " " + ev('ActionOverride("KIVAN",LeaveParty())')),  # 28
+            (500, False, "uvQuem('emCena')"), (8000, False, "uvLog('cena acabou')"), (500, True, "uvQuem('depoisCena')"),  # 29 a 31
             entra("XZAR"), leva, (500, True, "uvQuem('dupla')"),  # 32 a 34
             (1000, True, ev('ActionOverride("CORAN",LeaveParty())')), (7000, False, ev('ActionOverride("XZAR",LeaveParty())')), (500, False, "uvQuem('ninguem')"),  # 35 a 37
             (4000, True, p.OLHA + ev("SaveGame(1)")), (1000, False, "uvLog('fim')")]  # 38 39
@@ -82,6 +84,19 @@ def passos():
         return f"log:UVREF.fase.{i}[.] "
     return (v.ABRE + fase(1) + "saves:antes,1 " + fase(9) + "espera:1 foto:escolha " + fase(11) + "espera:2 foto:despedida " + fase(16) + "espera:1 foto:escolha8 " + fase(20)
             + "espera:2 foto:roteiro " + fase(24) + "espera:3 saves:subiu,2 foto:subiu " + fase(28) + "espera:4 foto:cena " + fase(38) + "espera:3 saves:fim,3 foto:fim").split()
+
+
+def dobrados(save):
+    """[nome] gravado mais de uma vez no mesmo lugar, fora da equipe: ao carregar nasceria um clone"""
+    g = v.gam_de(save).read_bytes()
+    o, n = struct.unpack_from("<II", g, 0x30)
+    vistos = {}
+    for q in range(o, o + 352 * n, 352):
+        co, = struct.unpack_from("<I", g, q + 4)
+        nome = p.c.txt(g[co + 0x280:co + 0x2A0]).upper()
+        if nome not in ("", "NONE"):
+            vistos.setdefault((nome, g[q + 0x18:q + 0x24]), []).append(q)
+    return sorted({nome for (nome, _), x in vistos.items() if len(x) > 1})
 
 
 def despedidas(jogo):
@@ -132,7 +147,7 @@ def main(argv=None):
         os.environ["UVABRIU_SO"] = str(convidados.compilar())
         p.jogar(a, lua(), passos(), 5)
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
-    print(*re.findall(r"(?:UVREF (?:dois|sem|com|subiu|volta|emCena|depois|dupla|ninguem|escolha|tirou|botao|ERRO)|UVCONV).*", log), sep="\n")
+    print(*re.findall(r"(?:UVREF (?:dois|sem|com|subiu|volta|emCena|depois|dupla|ninguem|estado|escolha|tirou|botao|ERRO)|UVCONV).*", log), sep="\n")
     lidas = {}
     for nome in PARADAS:
         s = v.ultimo(a.destino / "partida" / nome)
@@ -140,7 +155,8 @@ def main(argv=None):
             print(f"SEM PROVA: a partida nao chegou a {nome}")
             return 2
         lidas[nome] = p.ler(s)
-    ruim = comparar(lidas, log, despedidas(a.copia))
+        lidas[nome]["dobrados"] = dobrados(s)
+    ruim = comparar(lidas, log, despedidas(a.copia)) + [f"{n}: em dobro no save: {x['dobrados']}" for n, x in lidas.items() if x["dobrados"]]
     print(*ruim or ["o convidado sai pela tela e por roteiro com a conversa de despedida dele, e quem chega entra no lugar"], sep="\n")
     return int(bool(ruim))
 

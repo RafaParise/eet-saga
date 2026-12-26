@@ -44,6 +44,7 @@ CORPOS = [
     ("Y16B", "Vampiro humano", 0, 0, 0x6100, "hm_vampire/0a0c", 0),
 ]
 # coluna da PLT -> faixa de cor do motor (0 metal, 1 menor, 2 maior, 3 pele, 4 couro, 5 armadura, 6 cabelo)
+ESCURA = 128
 FAIXA = {0: 3, 1: 6, 2: 0, 3: 5, 4: 2, 5: 1, 6: 4}
 
 
@@ -53,10 +54,14 @@ def plt_para_bam(b, molde):
         raise ValueError("nao e PLT")
     w, h = struct.unpack_from("<II", b, 16)
     a = np.frombuffer(b, np.uint8, count=2 * w * h, offset=24).reshape(h, w, 2)[::-1]
-    m = np.zeros((h, w), np.uint8)
+    m, tom = np.zeros((h, w), np.uint8), a[..., 0].astype(int)
+    vale = (a[..., 1] < 7) & (tom < 255)
+    lo, hi = np.percentile(tom[vale], [5, 95])
+    if hi < ESCURA:  # tudo no escuro (o ninja: 24 a 99 de 255): em 12 degraus o relevo sumia, e a figura virava silhueta (26/12)
+        tom = np.clip(40 + (tom - lo) * 150 / max(1, hi - lo), 0, 254).astype(int)
     for col, faixa in FAIXA.items():
-        aqui = (a[..., 1] == col) & (a[..., 0] < 255)
-        m[aqui] = 4 + 12 * faixa + (255 - a[..., 0][aqui].astype(int)) * 12 // 256
+        aqui = (a[..., 1] == col) & vale
+        m[aqui] = 4 + 12 * faixa + (255 - tom[aqui]) * 12 // 256
     quadros = []
     for y in (0, h // 2):  # como as do jogo: metade de cima e metade de baixo, cada uma com o canto dela contado do canto da metade (centro no meio saia deslocado: visto em 26/12)
         meia = m[y:y + h // 2]

@@ -42,11 +42,13 @@ CASOS = {
     "duas-5min": (False, [DORME, DORME]),    # sai sozinho com o jogo andando?
     "duas-alheio": (False, [DORME, DORME]),  # quem ficou com o efeito vencido ainda obedece?
     "uma-alheio": (False, [DORME]),          # o controle dele: com um descanso so, sem efeito vencido, essa pessoa obedece?
+    "duas-sem": (False, [DORME, DORME]),     # o controle do duas-alheio: duas noites SEM feitico nenhum, essa pessoa obedece?
     "duas-pressa": (False, [DORME, DORME]),  # e da Mortalha de Fogo, que se relanca em quem esta perto, ou de todo feitico?
 }
 FEITICO = {"duas-pressa": "SPWI305"}  # os outros: SPWI524, a Mortalha de Fogo
 ESPERA = {"duas-5min": 15}            # voltas de 20 s ate a ordem; os outros: 4
-QUEM = {"duas-alheio": "UVA000", "uma-alheio": "UVA000"}      # quem recebe a ordem do fim; os outros: UVT1, da equipe
+SEM_FEITICO = {"duas-sem"}
+QUEM = {"duas-alheio": "UVA000", "duas-sem": "UVA000", "uma-alheio": "UVA000"}      # quem recebe a ordem do fim; os outros: UVT1, da equipe
 # SetGlobal e ReallyForceSpell estao no INSTANT.IDS: valem ate com o tempo parado, e a 3a rodada (26/12, 13h) deu "agiu" com a tela cinza. ForceSpell nao esta: so se cumpre
 # quando a pessoa age. Andar tambem serviria, mas depende do caminho livre (1a rodada).
 ORDEM = "UVAGIU"
@@ -83,7 +85,7 @@ def fases(caso):
     lanca, meio = CASOS[caso]
     feitico = FEITICO.get(caso, "SPWI524")
     salva = E("SaveGame(1)")
-    fs = [(3000, "uvA('ClearActions(Player1)')"), (4000, LANCA("UVA001", feitico) + " " + LANCA("UVT2", feitico)), (1500, LANCA("UVA002", "SPPR950"))]
+    fs = [(3000, "uvA('ClearActions(Player1)')"), (4000, "" if caso in SEM_FEITICO else LANCA("UVA001", feitico) + " " + LANCA("UVT2", feitico)), (1500, "" if caso in SEM_FEITICO else LANCA("UVA002", "SPPR950"))]
     fs += [(4000, LANCA("UVB000", PARA) if lanca else "")]
     fs += [(12000, AGE), (500, "uvLog('cedo ' .. uvLe('UVAGIU'))"), *meio]
     # 80 s: dois Parar o Tempo de 36 s, um depois do outro, ja teriam acabado; ai a ordem nova, e a uvAge insiste por 150 s

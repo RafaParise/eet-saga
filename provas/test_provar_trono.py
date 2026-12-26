@@ -46,3 +46,17 @@ def test_vida_extra_da_idade_nova():
     sobe, cai = "a: vida max 22 -> 34", "b: vida max 22 -> 10"
     assert t.vida_certa([sobe], 1) == [] and t.vida_certa([cai], 0) == [cai]
     assert t.vida_certa([sobe, cai], 2) == [cai, "a vida extra subiu em 1 dono(s), esperava 2"]
+
+
+def test_familiar_que_viaja_na_mochila():
+    """26/12: a primeira versão deixou o familiar no chão E na mochila, e a prova só acusou o item velho."""
+    C = collections.Counter
+
+    def g(area, vida):
+        return {"fora": {"uvfam1": {"area": area, "vida": vida}}}
+    certo = [{"itens": C(UVF121=1)}, {"itens": C()}]
+    assert t.comparar_mochila(certo, [g("", 24), g("AR4000", 48)]) == []
+    assert len(t.comparar_mochila([certo[0], {"itens": C(UVF201=1)}], [g("", 24), g("AR4000", 48)])) == 1
+    assert len(t.comparar_mochila(certo, [g("AR0700", 24), g("AR4000", 24)])) == 2
+    f = [x for _, x in t.fases(True, True, True)]
+    assert "uvf121" in f[7] and "SaveGame" in f[8] and "CUT100A" in f[9] and "SaveGame" in f[10] and "log:UVREF.faz.9[.]" in t.passos(True, True)

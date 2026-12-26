@@ -22,6 +22,15 @@ def test_plt_para_bam():
         pm.plt_para_bam(b"BAMCV1  " + bytes(40), molde)
 
 
+def test_figura_escura_ganha_relevo():
+    a = np.full((160, 128, 2), 255, np.uint8)
+    a[..., 1] = 7
+    a[10:150, 40:80] = np.stack([np.tile(np.linspace(24, 99, 40).astype(np.uint8), (140, 1)), np.full((140, 40), 4, np.uint8)], -1)
+    molde = pm.gc.grava_bam([(np.ones((2, 2), np.uint8), 0, 0)], [[0]], bytes(1024))
+    qs = pm.gc.le_quadros(pm.plt_para_bam(b"PLT V1  " + struct.pack("<IIII", 10, 0, 128, 160) + a.tobytes(), molde))[0]
+    assert all(len(np.unique(m)) >= 6 and set(np.unique((m - 4) // 12)) == {2} for m, _, _ in qs)  # so a cor principal, em varios tons
+
+
 def test_sem_a_pasta_nada_entra(monkeypatch, capsys):
     monkeypatch.setattr(pm, "PASTA", Path("/nao/existe"))
     lista, inis, bams = [1], {2: 3}, {4: 5}
@@ -52,3 +61,16 @@ def test_janela():
     certo = pm.NUMERO + j.QUAL
     assert j.julgar(lua, certo)[0] == 0 and j.julgar(lua, 0x6100)[0] == 1 and j.julgar(lua, None)[0] == 2
     assert j.julgar(lua.replace("1, 2, 3, 4", "1, 0, 3, 4", 1), certo)[0] == 1 and j.julgar(lua.split("\n", 1)[1], certo)[0] == 1
+
+
+def test_ressuscita():
+    import provar_ressuscita_pacotes as r
+    n = {v: pm.NUMERO + i for v, i in r.PESSOAS.items()}
+    vivo = [(1, 0x6100, False)] + [(1, n.get(v, 0x6100), False) for v in range(2, 7)]
+    morto = [(a, b, v in n) for v, (a, b, _) in enumerate(vivo, 1)]
+    volta = [(a, 0x6100 if v == r.SEM_MARCA else b, False) for v, (a, b, _) in enumerate(vivo, 1)]
+    assert r.julgar({"inicio": vivo, "morreu": morto, "voltou": volta})[0] == 0
+    assert r.julgar({"inicio": vivo, "morreu": morto, "voltou": vivo})[0] == 1  # o sem marca tambem voltou: a marca nao faz falta
+    assert r.julgar({"inicio": vivo, "morreu": vivo, "voltou": volta})[0] == 2 == r.julgar({"inicio": vivo})[0]
+    m = r.marcas()
+    assert max(m.values()) < 256 and len(set(m.values())) == len(m)

@@ -52,16 +52,19 @@ def comparar(lidas, log, bruto):
     a, z = lidas["antes"], lidas["bg2"]
     if len(a["equipe"]) != 6 or ITEM not in a["fora"].get("CORAN", a["fora"].get("Coran", {"itens": []}))["itens"]:
         ruim.append("a partida nao comecou com 6 na equipe e o item com o Coran")
-    if set(z["equipe"]) != {"Player1"}:
-        ruim.append(f"depois da captura a equipe devia ser so o protagonista: {sorted(z['equipe'])}")
+    if not set(z["equipe"]) <= {"Player1", "Imoen2"}:  # a Imoen do calabouco entra pela conversa, que a prova responde sozinha
+        ruim.append(f"depois da captura a equipe devia ser so o protagonista (e a Imoen do calabouco): {sorted(z['equipe'])}")
     if not z["equipe"]["Player1"]["area"].startswith("AR"):
         ruim.append(f"o protagonista nao chegou ao BG2: {z['equipe']['Player1']['area']}")
     m = re.search(r"UVREF bg2 (\d+)", log)
     if not m or int(m[1]):
         ruim.append(f"convidados depois da captura: {m and m[0]}")
-    for n, x in z["fora"].items():
-        if n.upper() == "CORAN" and ITEM in x["itens"]:
-            ruim.append("o Coran do Dragonspear continua no mundo, com as coisas dele")
+    # a regua e quem estava numa vaga: o K#TELBGT o deixa no save com a area vazia, fora do mundo. O convidado tem de acabar igual
+    x, y = z["fora"].get("CORAN"), z["fora"].get("UVT0")
+    if not x or not y or (x["area"], x["ea"]) != (y["area"], y["ea"]):
+        ruim.append(f"o Coran devia acabar como quem estava numa vaga: {x and (x['area'], x['ea'])}, UVT0 {y and (y['area'], y['ea'])}")
+    if lidas["dobrados"]:
+        ruim.append(f"em dobro no save: {lidas['dobrados']}")
     if ITEM.encode() not in bruto:
         ruim.append("o item do Coran se perdeu")
     return ruim
@@ -97,6 +100,7 @@ def main(argv=None):
             return 2
         lidas[nome] = p.ler(x)
         print(nome, {q: d["area"] for q, d in lidas[nome]["equipe"].items()})
+    lidas["dobrados"] = s.dobrados(x)
     g = v.gam_de(x)
     import provar_passagem as pas
     bruto = g.read_bytes() + b"".join(pas.ler_sav(pas.arquivo(g.parent, "baldur.sav").read_bytes()).values())

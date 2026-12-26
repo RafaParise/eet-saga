@@ -51,3 +51,10 @@ def test_os_casos_de_dois_descansos_mudam_uma_coisa_so():
     assert len(mais) - len(base) == 11
     assert [i for i, (a, b) in enumerate(zip(base, alheio)) if a != b] == [next(i for i, x in enumerate(alheio) if "UVA000" in x[1])]
     assert [x for x in pressa if "SPWI305" in x[1]] and not [x for x in pressa if "SPWI524" in x[1]]
+
+
+def test_o_controle_das_duas_noites_so_tira_o_feitico():
+    a, b = t.fases("duas-alheio"), t.fases("duas-sem")
+    assert [x for x, _ in a] == [x for x, _ in b]
+    assert "SPWI524" in str(a) and "SPWI524" not in str(b) and "SPPR950" not in str(b)
+    assert [i for i, (x, y) in enumerate(zip(a, b)) if x != y] == [1, 2]

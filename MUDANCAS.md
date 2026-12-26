@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- ENCONTROS-FORMULA: grupos vistos em jogo, 49 de 49 na conta
+- Univo P180: controle de duas noites sem feitiço (duas-sem)
+- Convidado: sobe para a vaga e não fica mais em dobro no save; provas da captura e do resgate; P251 a P257 (familiar ja evocado)
 - Convidado: o 9o entra no lugar de quem sai; subida so no jogo normal; captura trata os convidados; 1690 (preso conta como caído)
 - Univo P240: grupo so vale com RD no começo do nome; prova do descanso pelo botão (a ação de roteiro nunca sorteia)
 - Saida do convidado provada em parte; cenario com o Coran, botões no lugar

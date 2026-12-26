@@ -15,7 +15,7 @@ Lido no próprio executável em 26/12/2026 (`CGameSpawning::DoAIUpdate`, `::Spaw
 Exemplo: seis de nível 1, base 200 = verba 12 = 3 gibberlings (poder 4) ou 1 lobo (poder 7). Com base 1, sai sempre UMA criatura até a soma dos níveis passar de 200 × o poder dela.
 
 ## Grupos do BG2 (RDKOBOLD, RDUNDEAD...)
-Lido no executável, ainda não visto em partida.
+Lido no executável. Visto em jogo em 26/12, 15h42 (BG2800, `provar_bandos.py`, grupos novos RDU* com Difficulty 1 e bit 0x80): 49 de 49 pontos com um bando só e no tamanho exato da conta, com seis de nível 1 e seis de nível 3.
 - **O nome TEM de começar com RD** (maiúscula ou não). O motor só consulta a tabela nesse caso; qualquer outro nome é procurado como ficha .cre, e se ela não existe não nasce ninguém. Vale nos pontos e no descanso.
 - O nome é uma coluna do `spawngrp.2da`. O grupo nasce INTEIRO: uma criatura por linha, até o primeiro `*`. A linha Difficulty é o poder do grupo todo.
 - O primeiro grupo sai sempre, mesmo sem verba. Depois repete enquanto a soma dos Difficulty couber na verba.
