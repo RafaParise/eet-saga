@@ -20,7 +20,8 @@ from instalar import na_copia  # noqa: E402
 
 E, ROTA = t.r.eval_, t.vi.ROTAS[False]
 DADOS = [(n, q) for n, q in b.DADOS if not n.startswith("BAG")] + [("AMUL14", 0)]
-OURO = 777
+OURO, PREMIO = 777, 10000
+NA_MAO, BOLSA = "SW1H05", "BAG02"  # ganhos depois de fechar o bau: a espada o conduto toma, a bolsa Luth guarda (fatia 2)
 FALA = E('ActionOverride("uvluth1",StartDialogNoSet(Player1))')
 # cada etapa: o que responder. A resposta mais especifica fica por ultimo no menu e ganha (uvFala olha de baixo para cima)
 DEIXA = "'Para casa', 'Longe', 'Temos coisas', 'Para quem vier', 'Vai demorar'"
@@ -36,7 +37,7 @@ def etapas():
     return [(6000, " ".join(E(f'SetGlobal("{g}","GLOBAL",1)') for g in ROTA["fim"]) + " " + E('SetGlobal("UVTEMPO","GLOBAL",1)') + " " + da),
             (4000, "uvLog('luth ' .. tostring(Infinity_GetScriptVarInt('UVLUTH1')))"),
             (2000, f"uvAcha = {{{DEIXA}}} " + FALA), (12000, "uvPoe()"), (3000, "uvLog('deposita') storeScreen:OnSellItemButtonClick()"), (3000, f"uvAcha = {{{PEDE_OURO}}} uvLog('fecha.')"),
-            (14000, f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), (12000, "uvLog('ficou')"), salva("ficou"),
+            (14000, f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), (12000, "uvLog('ficou') " + E(f'GiveItemCreate("{NA_MAO}",Player2,1,0,0)') + " " + E(f'GiveItemCreate("{BOLSA}",Player2,1,0,0)') + " " + E("GiveGoldForce(55)")), salva("ficou"),
             (4000, f"uvAcha = {{{VAI}, 'lá antes de partir'}} uvLog('pede') " + FALA)]
 
 
@@ -53,16 +54,16 @@ def lua(**quem):
 
 def passos():
     ida = " ".join(t.passos(ROTA)).split("foto:chegada saves:chegada,0")[0]
-    return (ida + "foto:chegada saves:chegada,0 pula:UVREF.comeca log:UVREF.luth espera:2 foto:luth log:UVREF.deposita espera:1 foto:bau "
-            f"log:UVREF.fecha[.] clique:{b.co.PRONTO} log:UVREF.ouro espera:2 foto:ouro log:UVREF.ficou[.] espera:4 foto:ficou saves:ficou,0 log:UVREF.pede espera:40 foto:voltando espera:20 foto:voltou "
-            "log:UVREF.fim espera:3 foto:volta saves:volta,0").split()
+    return (ida + "foto:chegada saves:chegada,0 log:UVREF.comeca log:UVREF.luth espera:2 foto:luth log:UVREF.deposita espera:1 foto:bau "
+            f"log:UVREF.fecha[.] clique:{b.co.PRONTO} log:UVREF.ouro espera:2 foto:ouro log:UVREF.ficou[.] espera:4 foto:ficou saves:ficou,0 log:UVREF.pede espera:40 foto:voltando espera:20 foto:voltou " + f"clique:{b.co.PRONTO} "
+            + "log:UVREF.fim espera:3 foto:volta saves:volta,0").split()
 
 
 def ler(save):
     s = b.pas.ler_sav(b.pas.arquivo(save, "baldur.sav").read_bytes())
     x, g = b.pas.ler(save), t.p.ler(save)
     return {"area": x["area"].upper(), "equipe": len(x["fichas"]), "ouro": x["ouro"], "globais": {k.lower(): v for k, v in g["globais"].items()}, "cinco": {k: y["area"].upper() for k, y in t.os_cinco(g).items()},
-            "bau": b.da_loja(s["UVBAU1.STO"]) if "UVBAU1.STO" in s else {}}
+            "itens": {i.upper() for i in x["itens"]}, "bau": b.da_loja(s["UVBAU1.STO"]) if "UVBAU1.STO" in s else {}}
 
 
 def julgar(x, log, cinco=5):
@@ -79,10 +80,21 @@ def julgar(x, log, cinco=5):
     for n in ("ficou", "volta"):
         ruim += [f"{n}: nao esta no bau: {i}" for i, _q in DADOS if i not in {z[0] for z in x[n]["bau"]}]
     g = x["volta"]["globais"]
-    if g.get("uvouro1", 0) < OURO:
-        ruim.append(f"o ouro com Luth e {g.get('uvouro1', 0)}, esperava {OURO} ou mais")
-    if x["ficou"]["ouro"]:
-        ruim.append(f"sobrou ouro com a equipe: {x['ficou']['ouro']}")
+    guardou = x["ficou"]["globais"].get("uvouro1", 0)
+    if guardou < OURO:
+        ruim.append(f"o ouro com Luth e {guardou}, esperava {OURO} ou mais")
+    if g.get("uvouro1", 0) or x["volta"]["ouro"] != guardou + PREMIO:
+        ruim.append(f"a equipe voltou com {x['volta']['ouro']} de ouro, esperava {guardou} guardados e {PREMIO} de recompensa; ainda com ele {g.get('uvouro1', 0)}")
+    if x["ficou"]["ouro"] != 55:
+        ruim.append(f"depois de contar o ouro sobrou com a equipe {x['ficou']['ouro'] - 55}")
+    if falta := {NA_MAO, BOLSA} - x["ficou"]["itens"]:
+        return [f"SEM PROVA: a equipe nao recebeu {sorted(falta)}"]
+    if NA_MAO in x["volta"]["itens"]:
+        ruim.append(f"o conduto nao tomou {NA_MAO}")
+    if BOLSA not in x["volta"]["itens"] or g.get(f"uvb1{BOLSA.lower()}") != 0:
+        ruim.append(f"o velho nao devolveu a bolsa; marca {g.get(f'uvb1{BOLSA.lower()}')}")
+    if "UVLIVR6" not in x["volta"]["itens"]:
+        ruim.append("o livro do Vale nao voltou com a equipe")
     if x["volta"]["bau"] != x["ficou"]["bau"]:
         ruim.append("o bau mudou durante a volta")
     return ruim

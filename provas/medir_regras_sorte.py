@@ -50,7 +50,7 @@ def fases():
     def poe(*spl):
         return em("UVT0", *(f'ApplySpellRES("{s}","{ALVO}")' for s in spl))
 
-    gotas = (VEZES * PASSO + 15000, f"uvGota = {VEZES}")
+    gotas = (3000, f"uvGota = {VEZES}")
     salva = (12000, ev("SaveGame(1)"))
     x, y = mc.ONDE
     parado = [f'ChangeAIScript("",{n})' for n in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")]
@@ -77,8 +77,12 @@ end
 """ % (PASSO, ALVO)
 
 
+# com o PC cheio 200 magias nao cabem em 59 s (27/12): a etapa seguinte espera a leva acabar, em vez de contar o relogio
+ESPERA = "if (uvGota or 0) > 0 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return end "
+
+
 def lua():
-    return r.MOTOR + mc.OUVE + GOTA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases()) + "}\n"
+    return r.MOTOR + mc.OUVE + GOTA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{ESPERA}{x} end}},\n" for ms, x in fases()) + "}\n"
 
 
 def passos():

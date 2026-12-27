@@ -14,17 +14,21 @@ OUTER_SPRINT uv_bau_nome ~Baú de Luth~
 LOAD_TRA ~univo_vidente/tra/luth1281.tra~
 INCLUDE ~univo_vidente/lib/bau.tph~
 INCLUDE ~univo_vidente/lib/luth1281.tph~
+INCLUDE ~univo_vidente/lib/conduto.tph~
+LOAD_TRA ~univo_vidente/tra/luth.tra~
+INCLUDE ~univo_vidente/lib/velho.tph~
 INCLUDE ~univo_vidente/lib/vitoria_no_hjollder.tph~
 INCLUDE ~univo_vidente/lib/saida_de_easthaven.tph~
 LOAD_TRA ~univo_vidente/tra/hjollder.tra~
 INCLUDE ~univo_vidente/lib/hjollder.tph~
+INCLUDE ~univo_vidente/lib/paginas.tph~
 """
 FORA = ("vitoria_no_hjollder.tph", "saida_de_easthaven.tph")  # moram na pasta de cima, com teste e prova proprios
-ROTEIROS = ("idtoeet", "idlu2109", "id1105", "id9603", "id2109", "id1100", *(f"id10{n:02d}" for n in range(17)))
+ROTEIROS = ("id2000", "fciwdelm", "idtoeet", "idlu2109", "id1105", "id9603", "id2109", "id1100", *(f"id10{n:02d}" for n in range(17)))
 
 
 @contextmanager
-def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg"), vezes=1):
+def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg", "id1006.are", "pdialog.2da", "fciwdelm.cre", "m_uvlivp.lua"), vezes=1):
     """da a pasta do jogo minimo com o mod instalado; as mudancas estao em override/ e lang/pt_BR/dialog.tlk"""
     jogo, t = Path(jogo), Path(tmp)
     for d in ("override", "lang/pt_BR", "lang/en_US"):  # sem a en_US o WeiDU nao reconhece o jogo
@@ -35,7 +39,9 @@ def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dl
     (t / "data").symlink_to((jogo / "data").resolve())
     quer = {f"{n}.bcs" for n in roteiros} | {"thalan.cre", "bag04.sto", *outros}
     for p in (jogo / "override").iterdir():
-        if p.suffix.lower() == ".ids" or p.name.lower() in quer:
+        if p.suffix.lower() in (".itm", ".sto") and p.name.lower() not in quer:
+            (t / "override" / p.name.lower()).symlink_to(p.resolve())  # so lidos: as bolsas se acham pelo tipo
+        elif p.suffix.lower() == ".ids" or p.name.lower() in quer:
             shutil.copy(p, t / "override" / p.name.lower())
     shutil.copytree(AQUI, t / "univo_vidente", ignore=shutil.ignore_patterns("*.py", "__pycache__", ".*"))
     for n in FORA:
@@ -44,7 +50,7 @@ def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dl
         (t / f"v{n}.tp2").write_text(TP2.format(n=n), encoding="utf-8")
         r = weidu(t, f"v{n}.tp2", "--force-install", "0")
         if "SUCCESSFULLY INSTALLED" not in r or "INSTALLED WITH WARNINGS" in r:
-            raise RuntimeError(r[-3000:])
+            raise RuntimeError("\n".join(x for x in r.splitlines() if "WARN" in x or "ERROR" in x)[:1500] + "\n...\n" + r[-1500:])
     yield t
 
 
@@ -57,7 +63,7 @@ def na_copia(copia, tmp, **k):
     ov = copia / "override"
     ha = {p.name.lower(): p for p in ov.iterdir()}
     with instalado(copia, tmp, **k) as t:
-        novos = {ha.get(p.name.lower(), ov / p.name.lower()): p.read_bytes() for p in (t / "override").iterdir() if p.suffix.lower() != ".ids" and (p.name.lower() not in ha or ha[p.name.lower()].read_bytes() != p.read_bytes())}
+        novos = {ha.get(p.name.lower(), ov / p.name.lower()): p.read_bytes() for p in (t / "override").iterdir() if p.suffix.lower() != ".ids" and not p.is_symlink() and (p.name.lower() not in ha or ha[p.name.lower()].read_bytes() != p.read_bytes())}
         novos[copia / "lang/pt_BR/dialog.tlk"] = (t / "lang/pt_BR/dialog.tlk").read_bytes()
         antes = {p: p.read_bytes() if p.exists() else None for p in novos}
         try:

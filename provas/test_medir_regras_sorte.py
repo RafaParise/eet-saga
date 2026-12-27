@@ -36,4 +36,4 @@ def test_dano_do_golpe_fraco():
 def test_as_paradas_tem_save_e_as_magias_saem_uma_por_vez():
     assert sum("SaveGame" in x for _, x in m.fases()) == len(m.PARADAS) == sum(x.startswith("saves:") for x in m.passos())
     assert sum("uvGota" in x for _, x in m.fases()) == len(m.PARADAS) - 1 and "ApplySpellRES(\"UVRSALVA\"" in m.lua()
-    assert all(ms > m.VEZES * m.PASSO for ms, x in m.fases() if "uvGota" in x)
+    assert m.lua().count(m.ESPERA) == len(m.fases())

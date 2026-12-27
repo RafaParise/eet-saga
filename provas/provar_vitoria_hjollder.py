@@ -25,7 +25,7 @@ import roteiro_consertado as rc
 E = t.r.eval_
 TPH = Path(__file__).with_name("vitoria_no_hjollder.tph")
 CIDADE = [f"id10{n:02d}" for n in range(17)] + ["id1100"]
-COMUM = {"PARTY_IN_ICEWIND_DALE": 1, "BELHIFET_DEAD": 1, "END_PORTAL": 1, "IWDEET_IWD1_COMPLETE": 1, "Join_Posse": 1, "CHAPTER_BREAK_0": 1}  # o ultimo: quem venceu ja passou pelo prologo, e sem ele a taverna abre a tela do Prologo
+COMUM = {"PARTY_IN_ICEWIND_DALE": 1, "BELHIFET_DEAD": 1, "END_PORTAL": 1, "IWDEET_IWD1_COMPLETE": 1, "Join_Posse": 1, "IWD_CHAPTER": 6, "CHAPTER_BREAK_0": 1}  # os dois ultimos: quem venceu ja passou pelo prologo, e sem ele a taverna abre a tela do Prologo
 CASOS = {"novo": ({}, "ID9100"),
          "conhecido": ({"Hjollder_Quest": 2, "Hjollder_Delay": 1, "Know_Hjollder": 1, "SPRITE_IS_DEADEVERARD": 1}, "ID9100"),
          "meio": ({"Hjollder_Quest": 5, "Exp_Pause": 1, "Know_Hjollder": 1}, "ID9300"),

@@ -21,6 +21,9 @@ E, t = ce.E, ce.t
 AREA, CELA, PONTO = "BG2626", "BG2631", (4060, 1340)
 
 
+LIVRE = "BG2613"  # da cela, o Tethtoril manda a equipe para ca por porta dimensional: e a historia seguindo (4a rodada, 27/12)
+
+
 def fases():
     junta = " ".join(E(f"ActionOverride(Player{i},JumpToPoint([{PONTO[0] + 25 * i}.{PONTO[1]}]))") for i in range(1, 7))
     vai = " ".join(E(f'ActionOverride(Player{i},LeaveAreaLUA("{AREA}","",[{PONTO[0] + 25 * i}.{PONTO[1]}],0))') for i in range(1, 7))
@@ -54,8 +57,10 @@ def julgar(log, area):
     if contas := [int(x) for x in re.findall(r"UVREF divida (-?\d+) ", d)]:
         if contas[-1]:
             return 1, f"sobrou conta da interface: {contas[-1]}"
+    if (area or "").upper() == LIVRE:
+        return 0, "a equipe se rendeu, foi para a cela, o Tethtoril a libertou e a interface ficou a vista"
     if (area or "").upper() != CELA:
-        return 1, f"a equipe esta em {area}, e nao na cela ({CELA})"
+        return 1, f"a equipe esta em {area}, e nao na cela ({CELA}) nem libertada ({LIVRE})"
     return 0, "a equipe se rendeu, foi para a cela e a interface ficou a vista"
 
 

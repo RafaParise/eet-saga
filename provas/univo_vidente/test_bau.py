@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import roteiro_consertado as rc  # noqa: E402
 
-JOGO = Path.home() / "Jogos/_prova-pccand"
+JOGO = Path.home() / "Jogos/_prova-dezA"
 LIB = Path(__file__).with_name("lib")
 
 

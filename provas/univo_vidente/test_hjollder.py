@@ -4,10 +4,10 @@ import struct
 from pathlib import Path
 
 import pytest
-from instalar import AQUI, instalado
+from instalar import AQUI
 from test_luth1281 import arq
 
-JOGO = Path.home() / "Jogos/_prova-pccand"
+JOGO = Path.home() / "Jogos/_prova-dezA"
 VITORIA = 'Global("IWDEET_IWD1_COMPLETE","GLOBAL",1)'
 
 
@@ -34,11 +34,10 @@ def ler(d):
 
 
 @pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
-def test_a_conversa_original_fica(tmp_path):
+def test_a_conversa_original_fica(uma_vez):
     a = ler(next(p for p in (JOGO / "override").iterdir() if p.name.lower() == "dhjollde.dlg").read_bytes())
-    with instalado(JOGO, tmp_path / "a") as t:
-        d = ler(arq(t, "dhjollde.dlg"))
-        assert arq(t, "uvlu1006.bcs")
+    d = ler(arq(uma_vez, "dhjollde.dlg"))
+    assert arq(uma_vez, "uvlu1006.bcs")
     assert len(d) == len(a) + 2
     for q, (x, y) in enumerate(zip(a, d)):
         assert x[:2] == y[:2], q

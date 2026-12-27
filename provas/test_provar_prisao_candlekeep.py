@@ -48,3 +48,8 @@ def test_cada_um_viaja_pelo_nome_e_antes_do_capitulo_6():
 def test_a_equipe_espera_onde_nasce_quem_prende():
     """27/12: a area cria os WATCH6 em pontos fixos; o WATCH de ronda nao prende ninguem"""
     assert abs(m.PONTO[0] - 4031) < 60 and abs(m.PONTO[1] - 1308) < 60
+
+
+def test_libertada_pelo_tethtoril_tambem_passa():
+    s, diz = m.julgar(BOM, "BG2613")
+    assert s == 0 and "libertou" in diz

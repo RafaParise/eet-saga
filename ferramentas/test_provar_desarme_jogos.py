@@ -27,3 +27,11 @@ def test_escudo_tem_um_efeito_por_protecao():
     contra = [struct.unpack_from("<i", s, 0x9A + 0x30 * i + 8)[0] for i in range(2, 2 + len(j.PRENDE))]
     assert s[0x9A + 0x30 + 0x14:0x9A + 0x30 + 0x1C] == b"SPPR205\0"
     assert efeitos == [208, 321] + [101] * len(j.PRENDE) and contra == list(j.PRENDE)
+
+
+def test_corte_com_armadilha_revelada_de_fabrica():
+    vale = ["acerta Container 1 34 10", "fim Container 1 -1 34", "nada - 2190 1071", "nada Container 12 507 1052", "desfez Container 12 6 8"]
+    assert j.cortar(["ar2207", "id6006"], BOM + vale) == [BOM, vale]
+    assert j.cortar(["id6006", "ar2207"], vale + BOM) == [vale, BOM]
+    assert j.comparar("id6006", {"Container 1": 0, "Container 12": 0}, vale) == []
+    assert j.cortar(["ar2207", "id6006"], BOM)[1] == []

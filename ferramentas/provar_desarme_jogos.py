@@ -84,6 +84,17 @@ def passos(areas):
     return out
 
 
+def cortar(areas, log):
+    """as linhas de cada area: comeca na tentativa sem revelar ("nada - ") ou, se a armadilha vem revelada de fabrica (id6006), direto no "acerta" da mecanica dela"""
+    cortes, i = [], 0
+    for a in areas:
+        i = next((k for k in range(i, len(log)) if re.match(rf"nada - |acerta {re.escape(AREAS[a][0])} ", log[k])), len(log))
+        cortes.append(i)
+        i = next((k for k in range(i, len(log)) if log[k].startswith(f"fim {AREAS[a][0]} ")), i) + 1
+        i += i < len(log) and log[i].startswith("nada - ") and log[cortes[-1]].startswith("acerta")  # a 2a tentativa, na mecanica ja desfeita
+    return [log[x:y] for x, y in zip(cortes, cortes[1:] + [len(log)])]
+
+
 def comparar(area, armada, log):
     """[defeito] de uma area; armada = {nome: 0 ou 1} do save, log = anotacoes da biblioteca"""
     mec, mag = AREAS[area]
@@ -131,15 +142,13 @@ def main(argv=None):
     log = anot.read_text(encoding="utf-8", errors="replace").splitlines() if anot.is_file() else []
     print("biblioteca:", *log, sep="\n  ")
     ruim = {}
-    # cada area abre com a tentativa sem revelar, "nada - ": e ali que a anotacao se divide
-    cortes = [i for i, x in enumerate(log) if x.startswith("nada - ")]
-    for k, x in enumerate(areas):
+    for x, linhas in zip(areas, cortar(areas, log)):
         s = d.v.ultimo(a.destino / "partida" / x)
         if not s:
             ruim[x] = ["SEM PROVA: a partida nao chegou ate aqui"]
         else:
             d.AREA = x.upper()
-            ruim[x] = comparar(x, d.ler(s)["armada"], log[cortes[k]:(cortes + [len(log)])[k + 1]] if k < len(cortes) else [])
+            ruim[x] = comparar(x, d.ler(s)["armada"], linhas)
         print(f"{JOGO[x[:2]]} ({x}):", "; ".join(ruim[x]) or "certo")
     return 0 if not any(ruim.values()) else 2 if any(t.startswith("SEM PROVA") for r in ruim.values() for t in r) else 1
 
