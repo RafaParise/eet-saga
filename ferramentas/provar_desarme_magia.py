@@ -22,7 +22,7 @@ import convidados  # noqa: E402
 import desarme  # noqa: E402
 import provar_desarme as d  # noqa: E402
 
-QUEM, VAGA, FORTE = d.QUEM, d.VAGA, "UVDESN20"
+QUEM, VAGA = d.QUEM, d.VAGA
 BAU, TEIA, ESMAGA = ("Chest02", (3016, 719)), ("webtrap1", (2008, 1251)), ("crushtrap2", None)
 PARADAS = ("antes", "revelou", "falhou", "dissipou", "desarmou")
 
@@ -44,15 +44,16 @@ def fases(esmaga, perto):
             vai(*b), lanca("UVDESAR", *b), salva,  # 7: antes
             acha, salva,  # 9: revelou
             lanca("UVDESAR", *b), salva,  # 11: falhou
-            vai(*t), acha, lanca("UVDESAR", *t), *[lanca("SPPR303", *t, 5000)] * 5, salva,  # 20: dissipou
-            vai(*perto), acha, lanca("SPPR303", *esmaga, 5000), *[lanca(FORTE, *esmaga)] * 3, salva, (1000, False, "uvLog('fim')")]  # 27: desarmou
+            (vai(*t)[0], True, vai(*t)[2] + " " + mata), acha, lanca("UVDESAR", *t), *[lanca("SPPR303", *t, 5000)] * 5, salva,  # 20: dissipou
+            vai(*perto), acha, lanca("SPPR303", *esmaga, 5000), *[lanca("UVDESAR", *esmaga)] * 3, salva, (1000, False, "uvLog('fim')")]  # 27: desarmou
 
 
 def passos():
     out, n = d.v.ABRE + "log:UVREF.fase.2[.] ", 0
+    fotos = {15: "recusou", 16: "dissipar1", 17: "dissipar2"}  # a fala aparece no texto do jogo
     for quantos, (fase, nome) in enumerate(zip((7, 9, 11, 20, 27), PARADAS), 1):
-        for f in range(n + 5 if n else 5, fase, 4):
-            out += f"log:UVREF.fase.{f}[.] "
+        for f in sorted({*range(n + 5 if n else 5, fase, 4), *(k for k in fotos if n < k < fase)}):
+            out += f"log:UVREF.fase.{f}[.] " + (f"foto:{fotos[f]} " if f in fotos else "")
         out += f"log:UVREF.fase.{fase}[.] saves:{nome},{quantos} foto:{nome} "
         n = fase
     return out.split()
@@ -87,7 +88,7 @@ def comparar(s, log):
                          (tem(rf"nada {teia} "), "a teia, magica, devia recusar a tentativa"),
                          (tem(rf"desfez {teia} ") and not s["dissipou"]["armada"][teia], "Dissipar Magia nao desfez a teia"),
                          (s["dissipou"]["armada"][esm] == 1 and not tem(rf"(desfez|resistiu) {esm} "), "Dissipar Magia mexeu na mecanica"),
-                         (tem(rf"acerta {esm} 60 10") and not s["desarmou"]["armada"][esm], "a tentativa de nivel 20 nao desarmou a esmagadora"),
+                         (tem(rf"acerta {esm} 34 10") and not s["desarmou"]["armada"][esm], "a tentativa com 10 no dado nao desarmou a esmagadora"),
                          (xp["desarmou"] > xp["dissipou"], f"desarmar nao deu experiencia ({xp['dissipou']} -> {xp['desarmou']})")):
         if not certo:
             ruim.append(texto)
@@ -112,8 +113,7 @@ def main(argv=None):
         meio = ((caixa[0] + caixa[2]) // 2, (caixa[1] + caixa[3]) // 2)
         perto = (meio[0], caixa[3] + 40)
         print("esmagadora", caixa, "meio", meio, "parado em", perto, "lanca de", lanca)
-        forte = bytearray(desarme.magia([(148, 20, 1, 1, 0, "UVDESAR")], alvo=4, alcance=30))
-        spls = {a.copia / "override" / f"{FORTE}.SPL": bytes(forte), a.copia / "override" / f"{d.MINIMA}.SPL": d.magia(208, 1)}
+        spls = {a.copia / "override" / f"{d.MINIMA}.SPL": d.magia(208, 1)}
         if any(x.exists() for x in spls) or not a.copia.resolve().name.startswith("_prova"):
             print("SEM PROVA: so numa copia _prova-*, e sem outra prova destas em curso")
             return 2

@@ -3,10 +3,12 @@
 
 Cura acima do maximo; morrer com 0; experiencia repartida com seis vivos e com um morto; 10% a mais por atributo principal; o que o descanso devolve;
 regeneracao com Constituicao 20 e 25 (contra o relogio do proprio save). A dificuldade fica na normal, para o dano sair como escrito.
-Uso: python3 medir_regras_vida.py COPIA_DO_JOGO DESTINO [--so-comparar]   (~6 min)
+Uso: python3 medir_regras_vida.py COPIA_DO_JOGO DESTINO [--tph ARQUIVO.tph] [--so-comparar]   (~6 min)
+     --tph: poe o que o conserto muda so durante a partida (regeneracao_constituicao.tph)
 Mostra uma linha por regra: igual ao livro, ou diferente e quanto. Saida 0 = todas medidas (igual ou nao); 2 = alguma ficou sem medida.
 """
 import argparse
+import contextlib
 import os
 import re
 import struct
@@ -57,7 +59,8 @@ def lua():
 def passos():
     onde = [i for i, (_, x) in enumerate(fases(), 1) if "SaveGame" in x]
     antes = {"passou": f"log:UVREF.fase.{onde[3] - 1}[.] espera:{ESPERA - 25} ", "dormiu": "espera:1 "}
-    partes = [antes.get(nome, "") + f"log:UVREF.fase.{i}[.] saves:{nome},{k}" for k, (nome, i) in enumerate(zip(PARADAS, onde), 1)]
+    # so existem 4 saves em rodizio: pedir o 5o esperava 30 s a toa e copiava a parada seguinte (26/12)
+    partes = [antes.get(nome, "") + f"log:UVREF.fase.{i}[.] espera:3 saves:{nome},1" for nome, i in zip(PARADAS, onde)]
     return (v.ABRE + " ".join(partes) + " foto:fim").split()
 
 
@@ -124,16 +127,40 @@ def jogar(a, spl, texto, roteiro):
     return True
 
 
+MUDA = {"regeneracao_constituicao.tph": ("hpconbon.2da",), "duas_armas.tph": ("stylbonu.2da",), "forca_arremesso.tph": ("dagg05.itm",)}  # o que cada conserto muda do que se mede
+
+
+@contextlib.contextmanager
+def com_consertos(copia, tphs):
+    """a copia com o que os .tph mudam, feito num jogo de rascunho; na saida tudo volta ao que era"""
+    import roteiro_consertado as rc
+    velho, ov = {}, copia / "override"
+    try:
+        for f in tphs:
+            novo = rc.consertar(copia, f, ("bd0103",), outros=MUDA[f.name])
+            for nome in MUDA[f.name]:
+                alvo = next((z for z in ov.iterdir() if z.name.lower() == nome), ov / nome)
+                velho.setdefault(alvo, alvo.read_bytes() if alvo.exists() else None)
+                alvo.write_bytes(novo[nome][0])
+        yield
+    finally:
+        for alvo, b in velho.items():
+            alvo.write_bytes(b) if b is not None else alvo.unlink(missing_ok=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
+    ap.add_argument("--tph", type=Path, nargs="*", default=[])
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     from chave_jogo import K
     valor = struct.unpack_from("<I", K(a.copia).pega(OGRO, 0x3F1), XP_OGRO)[0]
-    if not a.so_comparar and not jogar(a, magias(), lua(), passos()):
-        return 2
+    if not a.so_comparar:
+        with com_consertos(a.copia, a.tph):
+            if not jogar(a, magias(), lua(), passos()):
+                return 2
     print(*re.findall(r"UVREF ERRO.*", (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")), sep="\n")
     s = {}
     for nome in PARADAS:

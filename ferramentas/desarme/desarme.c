@@ -98,6 +98,12 @@ static unsigned short *marca(char *o) {
     return 0;
 }
 
+/* SetDrawPoly(0): sem isto a armadilha desfeita continuava pintada de vermelho no chao (foto de 26/12) */
+static void apaga(char *o) {
+    int t = EM(unsigned char, o + 8);
+    F(void, t == 0x41 ? 0x22d1b0 : t == 0x11 ? 0x19c090 : 0x1a2b50, char *, short)(o, 0);
+}
+
 static int fora(int v, int a, int b) { return v < a ? a - v : v > b ? v - b : 0; }
 
 static long distancia(char *o, int x, int y) {
@@ -187,7 +193,7 @@ static void dissipa(char *s, int x, int y, int nivel) {
     if (!o) return; /* a magia fez o de sempre */
     int d = dado(20), certo = d == 20 || (d != 1 && d + nivel - ficha(o)->nivel >= 11);
     anota(certo ? "desfez" : "resistiu", NOME(o), d, nivel);
-    if (certo) marca(o)[0] = 0;
+    if (certo) marca(o)[0] = 0, apaga(o);
     fala(s, certo ? 2 : 3);
 }
 

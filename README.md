@@ -337,7 +337,7 @@ Ainda sem lugar nas seções acima.
 - P272 💡 Companheiros e familiares carregam itens no próprio inventário, com o peso que as regras permitem, e podem levar bolsas
 - P273 💡 Companheiros e familiares equipam e usam itens conforme o corpo (dedos para anel, por exemplo), a inteligência e as regras dos livros e jogos
 - P274 ✅ Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu
-- P275 🔨 Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga
+- P275 🧪 Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga
 - P276 🔨 Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o que for acrescentado depois (a apoteose do discípulo de dragão e o voo são só exemplos)
 - P277 💡 Boo como companheiro animal: anda ao lado do Minsc no mapa e, quando vai para o inventário, aparece no ombro dele
 - P278 💡 Familiar guardado aparece no dono, como o texto dele diz (o pseudodragão com a cabeça para fora da bolsa é o exemplo): vale para todos os familiares em que couber
@@ -408,7 +408,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 292 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 135 componentes, um a um |
 
-Em números: 516 programas em Python e 1683 testes automáticos.
+Em números: 518 programas em Python e 1693 testes automáticos.
 
 ## Como o trabalho é conferido
 

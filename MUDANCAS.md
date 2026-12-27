@@ -2,8 +2,13 @@
 
 Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` seguido de número é o pedido em [PEDIDOS.md](PEDIDOS.md).
 
+## 27/12/2026
+
+- Fala 32e261af inteira no historico
+
 ## 26/12/2026
 
+- Bloco 93: desarme sem ladrão provado em partida (P275); 1820, 1830 e 1800 na fila
 - P275: componente 1800, chance do livro (1d100) e prova em partida escrita
 - P275: biblioteca do desarme, tabela das armadilhas e testes (falta o componente 1800 e a partida)
 - Magias contra o livro: escola não se cobra de página da outra classe; Causar Doença é a inversa de Curar Doença

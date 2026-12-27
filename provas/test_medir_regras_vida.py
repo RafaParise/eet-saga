@@ -62,3 +62,18 @@ def test_quem_vivia_com_1_e_morreu_reprova():
 def test_cada_parada_tem_um_salvamento():
     assert sum("SaveGame" in x for _, x in m.fases()) == len(m.PARADAS)
     assert all(len(n) <= 8 for n in m.magias())
+
+
+def test_nenhuma_parada_pede_save_alem_do_rodizio():
+    assert {x.rsplit(",", 1)[1] for x in m.passos() if x.startswith("saves:")} == {"1"}
+
+
+def test_o_conserto_sai_da_copia_quando_a_partida_acaba(tmp_path, monkeypatch):
+    import roteiro_consertado as rc
+    ov = tmp_path / "override"
+    ov.mkdir()
+    (ov / "HPCONBON.2DA").write_bytes(b"velho")
+    monkeypatch.setattr(rc, "consertar", lambda *a, outros, **k: {n: (b"novo", "") for n in outros})
+    with m.com_consertos(tmp_path, [m.Path("regeneracao_constituicao.tph"), m.Path("duas_armas.tph")]):
+        assert (ov / "HPCONBON.2DA").read_bytes() == b"novo" and (ov / "stylbonu.2da").exists()
+    assert [x.name for x in ov.iterdir()] == ["HPCONBON.2DA"] and (ov / "HPCONBON.2DA").read_bytes() == b"velho"

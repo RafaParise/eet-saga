@@ -75,14 +75,12 @@ Dificuldade 100 = o jogo quis que ninguém desarme, nem o ladrão: fica assim.
 
 Sacerdotes com perícia de ladrão (Demihuman Deities): falta conferir quais têm kit no jogo.
 
-## Desenho para montar (26/12/2026, 22h50; lido no executável, NADA escrito nem provado em partida)
-Biblioteca própria `ferramentas/desarme/desarme.c` (LD_PRELOAD, no molde do `convidados.c`, sem tocar nele) mais o componente 1800.
-1. **Quem revela ganha a tentativa.** Cada fonte com "sim" na tabela dá a quem a usa, enquanto durar, a habilidade "Desarmar armadilha revelada" (efeito 171, tirada pelo 172) e a perícia do momento (efeito 91). O dado, o disparo na falha e a experiência única continuam do motor (`CGameSprite::RemoveTraps`, 0x4464a0).
-2. **O alvo.** A habilidade leva o efeito 265 (gravar variável) com nome reservado. A biblioteca desvia `CGameEffectSetGlobal::ApplyEffect` (0x1b9870): ali chegam quem lançou, o ponto e o nível. Nome reservado: procura a armadilha mais perto do ponto, armada, revelada, de dificuldade abaixo de 100 e mecânica; põe a ação numa fila que o Lua lê e manda. Outro nome: segue o original.
-3. **Dissipar Magia.** O mesmo efeito 265, com outro nome, em cada versão da magia: a armadilha MÁGICA revelada mais perto do ponto se desliga sozinha (`ActionOverride` nela mesma, já provado), sem experiência. Chance do livro: 11 em 1d20, mais ou menos a diferença de nível. Falhou, nada acontece.
-4. **Mágica ou mecânica** sai do `armadilhas.py` para um arquivo de texto por área e nome, que a biblioteca lê. Sem a linha: não mexe.
-5. **Campos conferidos no baú:** dificuldade de desarmar 0x962, armada 0x964, revelada 0x966. Os do chão e da porta estão no mesmo `RemoveTraps` (0x446b7e e 0x446bc0): ler antes.
-6. **Números nossos, a dizer como nossos:** perícia do não ladrão = 10 + 3 por nível, no máximo 60 (menos que o ladrão que cuida dela); nível da armadilha mágica = o menor nível que lança aquele feitiço.
-7. Alvo fora da área derruba o jogo: a biblioteca só devolve alvo da área de quem lançou, e confere de novo na hora de mandar.
-Correção: o roteiro PODE saber que uma armadilha foi achada (gatilho `Detected()`, 0x54), ao contrário do que o bloco 90 dizia; não foi usado porque obrigaria a mexer em perto de 1.800 roteiros.
-Prova: `provar_desarme.py` (univo-core) como molde: clérigo com a magia desarma mecânica revelada; não desarma sem revelar, nem mágica; Dissipar desfaz a mágica e não a mecânica; ladrão igual a antes; sem a biblioteca, o jogo abre e nada muda.
+## Como ficou montado (26/12/2026, 23h55; troca o desenho das 22h50)
+Componente **1800** (`mods/univo_eet/lib/desarme.tph`) e biblioteca `ferramentas/desarme/desarme.c`, que o lançador põe no jogo ao lado da dos convidados. Sem Lua e sem mexer em roteiro.
+1. **Quem revela ganha cinco tentativas**, por 210 segundos: Achar Armadilhas (`sppr205`), a da ordem de clérigo (`ohoord2`) e a Vara. Pergaminho, Símbolo de Sehanine, Cinismo e Penumbra lançam a própria `sppr205`. O Cão da Lua não.
+2. **Desarmar Armadilha Revelada:** escolhe um ponto; vale a armadilha MECÂNICA revelada mais perto, até 120 pontos dela. O personagem recebe a ordem de desarmar do próprio motor, contra o objeto certo.
+3. **A chance é 1d100 contra a perícia, como no livro:** 10% mais 3% por nível, no máximo 60% (número nosso). A conta do motor (perícia + 1d10 contra a dificuldade) daria chance zero na maioria: 12% de alcance no Icewind Dale 2. Quem já tem perícia maior segue na conta do motor.
+4. **Dissipar Magia** (`sppr303`, `spwi326`): a armadilha MÁGICA revelada mais perto se desliga, sem experiência: 1d20, 11 ou mais, somada a diferença de nível; 20 sempre passa e 1 sempre falha. Remover Magia não vale.
+5. **Tabela** `override/uvarmad.txt`, feita por `desarme.py montar JOGO`: 1.038 armadilhas (293 mecânicas, 745 mágicas). Dificuldade 100, duvidosa ou sem linha: ninguém mexe. Uma fica fora por nome repetido (`id9714`, `trap`).
+6. **Conferir:** `python3 ferramentas/desarme.py conferir JOGO`. **Partida:** `ferramentas/provar_desarme_magia.py`.
+Campos no motor (armada; a dificuldade 2 bytes antes, a revelada 2 depois): chão 0x5c0, baú 0x964, porta 0x648. No efeito: ponto do alvo 0x88 e 0x8c, nível de quem lança 0xc8. Listas de objetos da área: 0xc30, 0xc68, 0xca0; nome da área 0x204.
