@@ -4,14 +4,15 @@
 É a provar_viagem.py da EET (a conversa com o Maladernoth, a cena de ida e a de volta do próprio jogo) com mais cinco ao lado: Minsc e Dynaheir como
 7º e 8º, e o familiar do protagonista e de dois criados. Um dos familiares leva um item de marca. Confere em cada parada quem está com a equipe,
 e na volta: vida, itens e dono de cada um, e a equipe pelas mesmas contas da prova da EET.
-Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--escape ida|volta] [--tranca] [--consertado] [--desarmados] [--recruta] [--so-comparar]     ~4 min
+Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--escape ida|volta] [--tranca] [--consertado] [--desarmados] [--recruta volta|antes] [--so-comparar]     ~4 min
      --segunda: Athkatla e Icewind Dale 2 (IW1000); sem ela, Barba de Ulgoth e Icewind Dale 1 (ID1006)
      --mochila: o familiar do 2º viaja guardado na mochila do dono
      --sem-convidados, --sem-familiares: controle, para saber de quem é o defeito
      --deixados: os convidados ficam em outra área, ainda convidados, e a equipe viaja sem eles (em 26/12 travou em 2 de 3 enquanto a prova apertava Escape até a cena; sem o Escape, em nenhuma de 4)
      --escape ida|volta: aperta Escape de segundo em segundo na tela preta da ida ou na cena da volta, como um jogador impaciente
      --tranca: esconde a interface logo depois do conserto da EET, como na partida que travou; --consertado: joga com o volta_do_vale.tph posto só durante a prova
-     --recruta: depois da volta o Kivan sai da equipe e é chamado de novo pela conversa dele (P177: relato de conversa de recrutar quebrada depois do Icewind Dale)
+     --recruta volta: depois da volta o Kivan sai da equipe e é chamado de novo pela conversa dele (P177: relato de conversa de recrutar quebrada depois do Icewind Dale)
+     --recruta antes: o controle, sem viagem nenhuma (~2 min)
      --desarmados: joga com o convidados_desarmados.tph (P23): os dois convidados chegam sem nada, o que levavam está no baú da equipe, e o Khalid parado na praça, que não é convidado, fica com o dele
 Saída 0 = os cinco foram e voltaram iguais; 1 = sumiu ou mudou algo; 2 = a partida não chegou lá
 """
@@ -71,9 +72,11 @@ RECRUTA = [(12000, r.eval_('ActionOverride("KIVAN",LeaveParty())')), (6000, p.OL
            (14000, "uvAcha = {'devêssemos nos reunir'} " + r.eval_('ActionOverride("KIVAN",StartDialogNoSet(Player1))')), (6000, p.OLHA + r.eval_("SaveGame(1)"))]
 
 
-def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False, desarmados=False, recruta=False):
+def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False, desarmados=False, recruta=""):
     base = [x for x in vi.fases(rota) if x[1]]  # a da EET ganhou uma fase vazia em 26/12, 19h13, e as minhas mudaram de número sem aviso
     assert len(base) == 8 and rota["cena"] in base[5][1], "a prova da EET mudou de fases: acertar esta"
+    if recruta == "antes":
+        return [base[0], base[1], *RECRUTA, base[-1]]
     cap = r.eval_(f'SetGlobal("Chapter","GLOBAL",{rota["capitulo"]})')
     assert cap in base[0][1]
     base[0] = (base[0][0], base[0][1].replace(cap, ""))
@@ -144,8 +147,11 @@ def lua(rota, mochila=False, tranca=False, **quem):
     return r.MOTOR + fala + (TRANCA % rota["tempo"] if tranca else "") + PULSO % (rota["tempo"], len(extras()) + 8) + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases(rota, mochila, **quem)) + "}\n"
 
 
-def passos(rota, mochila=False, escape="", recruta=False):
+def passos(rota, mochila=False, escape="", recruta=""):
     """Escape só para passar o vídeo e o texto da chegada. Até 26/12 ele era apertado de 3 em 3 s até a cena de volta começar, e uma tecla dessas pode cair dentro dela"""
+    if recruta == "antes":
+        f = lambda n: f"log:UVREF.fase.{n}[.] " * 4  # noqa: E731
+        return (v.ABRE + f(3) + "espera:4 foto:despede " + f(4) + "espera:3 saves:saiu,0 " + f(5) + "espera:2 foto:chama " + f(6) + "espera:3 foto:recrutado saves:recrutado,0 " + f(7)).split()
     k = len(extras()) + 1  # a última fase antes da viagem
     aperta = "tecla:Escape espera:1 "  # o jogador impaciente: Escape de segundo em segundo
     fase = lambda n, vezes=4: f"log:UVREF.fase.{n}[.] " * vezes  # noqa: E731
@@ -271,7 +277,7 @@ def main(argv=None):
     ap.add_argument("--tranca", action="store_true")
     ap.add_argument("--consertado", action="store_true")
     ap.add_argument("--desarmados", action="store_true")
-    ap.add_argument("--recruta", action="store_true")
+    ap.add_argument("--recruta", choices=("volta", "antes"), default="")
     ap.add_argument("--conserto", type=Path, default=Path(__file__).with_name("convidados_desarmados.tph"), help="outro .tph no lugar do convidados_desarmados.tph, com --desarmados")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
@@ -295,6 +301,10 @@ def main(argv=None):
             for n, b in velhos.items():
                 onde[n].write_bytes(b)
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
+    if a.recruta == "antes":
+        ruim = recrutou(*(p.ler(s) if (s := v.ultimo(a.destino / "partida" / x)) else None for x in ("saiu", "recrutado")))
+        print(*ruim or ["o Kivan saiu e voltou pela conversa"], sep="\n")
+        return 0 if not ruim else 2 if ruim[0].startswith("SEM PROVA") else 1
     print("interface na volta:", pulsos(log, rota["tempo"]))
     lidas, gente, quem, baus = {}, {}, {}, {}
     for nome in vi.PARADAS:

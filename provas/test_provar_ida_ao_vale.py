@@ -124,5 +124,7 @@ def test_recruta_a_despedida_e_o_retorno():
     assert "não entra mais" in t.recrutou(s("Player1"), s("Player1"))[0]
     assert t.recrutou(s("KIVAN"), s("KIVAN"))[0].startswith("SEM PROVA") and t.recrutou(None, s())[0].startswith("SEM PROVA")
     rota = t.vi.ROTAS[False]
-    a, b = t.fases(rota), t.fases(rota, recruta=True)
-    assert len(b) == len(a) + 4 and b[-1] == a[-1] and f"log:UVREF.fase.{len(b)}[.]" in t.passos(rota, recruta=True) and f"log:UVREF.fase.{len(a)}[.]" == t.passos(rota)[-1]
+    a, b = t.fases(rota), t.fases(rota, recruta="volta")
+    assert len(b) == len(a) + 4 and b[-1] == a[-1] and f"log:UVREF.fase.{len(b)}[.]" in t.passos(rota, recruta="volta") and f"log:UVREF.fase.{len(a)}[.]" == t.passos(rota)[-1]
+    c = t.fases(rota, recruta="antes")
+    assert len(c) == 7 and rota["cena"] not in str(c) and c[2:6] == t.RECRUTA and "log:UVREF.fase.7[.]" == t.passos(rota, recruta="antes")[-1]
