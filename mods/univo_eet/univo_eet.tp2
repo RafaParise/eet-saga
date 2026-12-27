@@ -1307,6 +1307,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~sppr521.spl~ @3
 INCLUDE ~univo_eet/lib/mortos_do_livro.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P178 (telemetria, 27/12): 4a leva dos defeitos que os autores consertaram e ainda nao publicaram. So aparencia e som. Depois de todo mod de animacao e item. Confere: sem_versao.py JOGO --leva 4
+BEGIN @1540 DESIGNATED 1910 LABEL ~univo_eet-sem-versao-4~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~itemanim.2da~ @3
+
+INCLUDE ~univo_eet/lib/consertos_sem_versao_4.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

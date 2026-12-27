@@ -5,7 +5,7 @@ Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados
 Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). O enredo original não muda.
 As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.
 
-115 páginas de regra no índice do livro, 147 regras: 2 igual ao livro, 29 comparada casa por casa, 8 o motor não permite, 11 fica como no jogo original, 33 não se aplica ao jogo, 2 o Rafael decide, 33 coberta por outro pedido, 29 por medir.
+115 páginas de regra no índice do livro, 147 regras: 11 igual ao livro, 29 comparada casa por casa, 8 o motor não permite, 9 fica como no jogo original, 33 não se aplica ao jogo, 3 o Rafael decide, 33 coberta por outro pedido, 21 por medir.
 
 ## 1. Atributos
 
@@ -20,7 +20,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [pontos de vida por nível](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [choque sistêmico e sobrevivência à ressurreição](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | rolagem em porcentagem; falhou, morreu de vez | ressuscitar não falha | fica como no jogo original | o jogo não traz tabela para isso; morte definitiva mudaria a história de quem é recrutável (P87) |
 | [salvamento contra veneno pela Constituição, 19 ou mais](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | +1 a +4 | sem coluna na tabela do jogo | **por medir** | ver se cabe como efeito permanente |
-| [regeneração com 20 ou mais](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | 1 ponto a cada 6 turnos, até 1 por turno com 25 | coluna REGENERATION_RATE da HPCONBON | **por medir** | comparar a unidade da coluna em jogo |
+| [regeneração com 20 ou mais](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | 1 ponto a cada 6 turnos, até 1 por turno com 25 | com o componente 1890, igual; o jogo original curava seis vezes mais rápido (15 pontos em vez de 2, com 25) | igual ao livro | medir_regras_vida.py, em partida: 152 s com 25, 20 e 18: 2, 0 e 0 pontos |
 | [círculo máximo, chance de aprender e magias por círculo](https://adnd2e.fandom.com/wiki/Intelligence_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [imunidade a ilusões, 19 ou mais](https://adnd2e.fandom.com/wiki/Intelligence_%28PHB%29) | imune às ilusões do 1º ao 7º círculo | sem coluna na tabela do jogo | **por medir** | ver quais ilusões atingem o personagem |
 | [magias a mais do sacerdote](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | tabela da página | igual com o componente 1730 | comparada casa por casa | regras_livro.py |
@@ -87,7 +87,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
 |---|---|---|---|---|
 | [quantas perícias com arma](https://adnd2e.fandom.com/wiki/Proficiencies_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
-| [penalidade de quem não sabe usar a arma](https://adnd2e.fandom.com/wiki/Weapon_Proficiencies_%28PHB%29) | guerreiro -2, ladrão e sacerdote -3, mago -5 | não medido | **por medir** | acerto na ficha com arma sem perícia, uma por classe |
+| [penalidade de quem não sabe usar a arma](https://adnd2e.fandom.com/wiki/Weapon_Proficiencies_%28PHB%29) | guerreiro -2, ladrão e sacerdote -3, mago -5 | guerreiro -2, ladrão, clérigo e druida -3, mago -5 | igual ao livro | medir_regras_combate.py, em partida, uma por classe |
 | [ataques do especialista](https://adnd2e.fandom.com/wiki/Weapon_Specialization_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [+1 no acerto e +2 no dano, só do guerreiro de classe única](https://adnd2e.fandom.com/wiki/Weapon_Specialization_%28PHB%29) | dois pontos na arma | WSPECIAL linha 2 dá +1 e +2 | igual ao livro | tabela WSPECIAL do jogo; quem alcança cada ponto é da WEAPPROF |
 | [perícias que não são de arma](https://adnd2e.fandom.com/wiki/Nonweapon_Proficiencies_I_%28PHB%29) | cavalgar, nadar, cozinhar e outras | as que cabem entram como as perícias do Icewind Dale 2 | coberta por outro pedido | P90: docs/PERICIAS-IWD2.md |
@@ -138,9 +138,9 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 
 | Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
 |---|---|---|---|---|
-| [experiência da equipe dividida entre os vivos](https://adnd2e.fandom.com/wiki/Experience_%28PHB%29) | valor da criatura dividido em partes iguais | não medido por este programa | **por medir** | matar com 6, com 1 e com um morto na equipe |
+| [experiência da equipe dividida entre os vivos](https://adnd2e.fandom.com/wiki/Experience_%28PHB%29) | valor da criatura dividido em partes iguais | criatura de 270: 45 para cada um de seis; com um morto, 54 para cada um dos cinco e 0 para o morto | igual ao livro | medir_regras_vida.py, em partida |
 | [no máximo um nível por vez](https://adnd2e.fandom.com/wiki/Experience_%28PHB%29) | sobra para um ponto antes do nível seguinte | não medido | **por medir** | dar experiência para três níveis de uma vez |
-| [10% a mais com atributo principal de 16 ou mais](https://adnd2e.fandom.com/wiki/Experience_%28PHB%29) | guerreiro, mago, sacerdote e ladrão | o jogo original não dá | **por medir** | somar experiência com Força 18 e com Força 12 |
+| [10% a mais com atributo principal de 16 ou mais](https://adnd2e.fandom.com/wiki/Experience_%28PHB%29) | guerreiro, mago, sacerdote e ladrão | o jogo original não dá: 45 para cada um dos seis, com Força 18 ou não | **o Rafael decide** | medir_regras_vida.py, em partida; REGRAS-A-REVER.md recomenda não pôr na final, porque deixa a saga mais fácil |
 
 ## 9. Combate
 
@@ -148,7 +148,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 |---|---|---|---|---|
 | [modificadores: invisível -4, atordoado +4, dormindo acerta sempre, por trás +2, terreno alto +1](https://adnd2e.fandom.com/wiki/Combat_%28PHB%29) | tabela 51 | não medido | **por medir** | acerto no registro de combate em cada situação |
 | [THAC0](https://adnd2e.fandom.com/wiki/Definitions_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
-| [20 acerta sempre e 1 erra sempre](https://adnd2e.fandom.com/wiki/The_Attack_Roll_%28PHB%29) | 1d20 contra THAC0 menos a armadura | não medido por este programa | **por medir** | contar 1 e 20 no registro de combate |
+| [20 acerta sempre e 1 erra sempre](https://adnd2e.fandom.com/wiki/The_Attack_Roll_%28PHB%29) | 1d20 contra THAC0 menos a armadura | o mesmo | igual ao livro | medir_regras_combate.py, quatro partidas: nenhum 1 acertou, todo 20 acertou |
 | [acerto crítico](https://adnd2e.fandom.com/wiki/The_Attack_Roll_%28PHB%29) | o livro do jogador não tem dano dobrado no 20 | 20 dobra o dano; elmo impede | fica como no jogo original | regra opcional do Guia do Mestre que o jogo original adota, e todo elmo do jogo depende dela |
 | [armadura vale diferente contra corte, perfuração e impacto](https://adnd2e.fandom.com/wiki/Weapon_Types_vs._Armor_Modifiers_%28PHB%29) | tabela 52, regra opcional | igual em todas as armaduras comuns | comparada casa por casa | regras_livro.py |
 | [THAC0 por nível](https://adnd2e.fandom.com/wiki/Calculating_THAC0_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
@@ -156,13 +156,13 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [rodada de um minuto, turno de dez rodadas](https://adnd2e.fandom.com/wiki/The_Combat_Round_%28PHB%29) | 60 segundos | 6 segundos; turno de 60 | fica como no jogo original | todas as durações de magia do jogo já estão nessa escala, dez rodadas por turno como no livro |
 | [todos declaram e depois agem](https://adnd2e.fandom.com/wiki/The_Combat_Sequence_%28PHB%29) | ordem por lado | tempo real com pausa | o motor não permite | o motor não tem turnos por lado |
 | [1d10 mais velocidade da arma ou tempo da magia](https://adnd2e.fandom.com/wiki/Initiative_%28PHB%29) | o menor age antes | a velocidade e o tempo da magia atrasam o golpe dentro da rodada | **por medir** | instante do golpe com velocidade 2 e com 10 |
-| [penalidade de duas armas](https://adnd2e.fandom.com/wiki/Attacking_with_Two_Weapons_%28PHB%29) | -2 e -4, só guerreiros e ladrões; patrulheiro sem penalidade | -4 e -8 sem estilo, caindo com os pontos no estilo | fica como no jogo original | STYLBONU TWOWEAPON-0; o estilo com pontos vem do Complete Fighter's Handbook, por conferir |
+| [penalidade de duas armas](https://adnd2e.fandom.com/wiki/Attacking_with_Two_Weapons_%28PHB%29) | -2 e -4, só guerreiros e ladrões; patrulheiro sem penalidade | com o componente 1880, -2 na principal e -4 na segunda sem ponto no estilo; o jogo original dá -4 e -8 | igual ao livro | medir_regras_combate.py, em partida (27/12, saída 0), três classes |
 | [um ataque a mais, e só um](https://adnd2e.fandom.com/wiki/Attacking_with_Two_Weapons_%28PHB%29) | mesmo com vários ataques | não medido | **por medir** | contar ataques com uma e com duas armas |
 | [investida, retirada e golpe de oportunidade](https://adnd2e.fandom.com/wiki/Movement_in_Combat_%28PHB%29) | +2 no acerto e dano dobrado de lança na investida | não existem no motor | o motor não permite | não há ação nem estado para isso; velocidade fora de combate igual à de dentro |
 | [socos que desacordam](https://adnd2e.fandom.com/wiki/Attacking_Without_Killing_%28PHB%29) | tabela 58 | punho causa dano que desacorda | **por medir** | derrubar alguém só com punho |
 | [magia de toque pede acerto](https://adnd2e.fandom.com/wiki/Touch_Spells_and_Combat_%28PHB%29) | jogada de ataque contra a armadura | vira arma de toque na mão | **por medir** | errar e acertar com Toque Chocante |
 | [distância média -2, longa -5](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | tabela 45 | um alcance só, sem faixa | o motor não permite | o item tem um campo de alcance e nenhum de faixa |
-| [força não ajuda besta; ajuda arma de arremesso](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | arco só com arco próprio | besta e arco sem Força; azagaia com Força no acerto e no dano; machado e adaga de arremesso e funda, só no dano | fica como no jogo original | marcas de cada habilidade no arquivo do item (26/12); no original é igual |
+| [força não ajuda besta; ajuda arma de arremesso](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | arco só com arco próprio | com o componente 1880, a Força entra no acerto e no dano da arma arremessada; besta e arco sem Força | igual ao livro | medir_regras_combate.py, em partida (27/12, saída 0): adaga, seis personagens; o dardo só foi lido no arquivo |
 | [ataques por rodada de cada arma de tiro](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | tabela 45: arco 2, dardo 3, besta pesada 1 a cada 2 | igual, menos a besta pesada | comparada casa por casa | regras_livro.py |
 | [aparar](https://adnd2e.fandom.com/wiki/Special_Defenses_%28PHB%29) | regra de mesa | regra opcional; abrir mão da ação para defender não existe no motor | não se aplica ao jogo | não há o que medir |
 | [salvamentos por nível](https://adnd2e.fandom.com/wiki/The_Saving_Throw_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
@@ -173,9 +173,9 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [dreno de nível tira vida, acerto e magias](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | volta com Restauração | níveis negativos até restaurar | coberta por outro pedido | docs/BUGS-CONHECIDOS.md; medir junto com o P179 |
 | [queda](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | 1d6 a cada 3 metros | ninguém cai no jogo | não se aplica ao jogo | não há o que medir |
 | [veneno](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | dano ou morte conforme o tipo, com salvamento | dano por tempo, por criatura | fica como no jogo original | cada veneno está na ficha da criatura original |
-| [descanso devolve 1 ponto por dia](https://adnd2e.fandom.com/wiki/Healing_%28PHB%29) | 3 com repouso completo | descanso de 8 horas; opção de descansar até curar | **por medir** | pontos ganhos em um descanso sem magia |
-| [cura não passa do máximo](https://adnd2e.fandom.com/wiki/Healing_%28PHB%29) | nunca | o mesmo | **por medir** | curar quem está cheio |
-| [morre com 0 pontos de vida](https://adnd2e.fandom.com/wiki/Character_Death_%28PHB%29) | 0 ou menos | o mesmo | **por medir** | dano exato até 0 |
+| [descanso devolve 1 ponto por dia](https://adnd2e.fandom.com/wiki/Healing_%28PHB%29) | 3 com repouso completo | 1 ponto em 8 horas | igual ao livro | medir_regras_vida.py, em partida, em duas vagas da equipe |
+| [cura não passa do máximo](https://adnd2e.fandom.com/wiki/Healing_%28PHB%29) | nunca | o mesmo | igual ao livro | medir_regras_vida.py, em partida: 0 acima do máximo |
+| [morre com 0 pontos de vida](https://adnd2e.fandom.com/wiki/Character_Death_%28PHB%29) | 0 ou menos | com 0 morre, com 1 vive | igual ao livro | medir_regras_vida.py, em partida |
 | [50 de dano num golpe pede salvamento contra morte](https://adnd2e.fandom.com/wiki/Character_Death_%28PHB%29) | 1 golpe só | não existe no jogo original | o motor não permite | o motor não avisa o tamanho do golpe; posto à mão mataria personagem da história |
 | [ressuscitar tira 1 de Constituição](https://adnd2e.fandom.com/wiki/Character_Death_%28PHB%29) | para sempre | não tira | **o Rafael decide** | dá para fazer por efeito na magia; muda toda morte da campanha, decisão do Rafael |
 

@@ -142,7 +142,7 @@ A anotação do que veio do Vale deixou de ser precisa: nada mais é tirado da m
 | O que se deixa no passado envelhece e pode ser entregue no presente | leitura nossa: o texto do feitiço só trata do que o viajante leva | Nosso |
 Diferença assumida: pelo livro a ausência é de trinta dias e o viajante envelhece um ano; o jogo não faz isso e as falas não dizem número.
 
-## 11. As páginas do diário (P290 e P291, pedidos por ele em 26/12/2026; ESPERAM O SIM DELE)
+## 11. As páginas do diário (P290 e P291, pedidos por ele em 26/12/2026; APROVADAS por ele em 27/12/2026, fala 372bc04f)
 O livro de cada Icewind Dale abre com a página da viagem, traz a do encontro no Vale e fecha com a da volta. Quem escreve é o protagonista; a primeira linha é o título. Uma página por caso, nunca duas para o mesmo momento.
 **[fala nova]** marca o que não estava no texto aprovado: o homem do cais, se a equipe for até ele.
 
@@ -274,7 +274,7 @@ O Luth de 1281 morto encerra a partida (2.16): não há página.
 3. Uma vez por caso: 1a OU 1c, nunca as duas; 3a, 3b e 3c se excluem; 2c OU 2d (deixou depois de conversar: só a 2d entra, na hora em que o baú fecha com algo dentro).
 4. As páginas de hoje (Maladernoth, @850 a @854) saem quando o Luth entrar.
 
-## 12. Matar Luth, em qualquer época (pedido dele de 26/12/2026, 23h39; PROPOSTA, ESPERA O SIM DELE)
+## 12. Matar Luth, em qualquer época (pedido dele de 26/12/2026, 23h39; APROVADO por ele em 27/12/2026, fala 372bc04f)
 Ele quer consequência bem pesada no 1, no 2 e fora deles, também depois de completar: sem Luth, os mercenários nunca chegam ao passado. Muda a seção 8 e troca as narrações 11 e 12 da seção 6.
 **O que faltava:** o Luth de 1310, no cais de Targos, não tinha consequência nenhuma. É o mesmo homem, mais novo: morto ali, nunca chega a lançar o conduto.
 **A base:** o texto do feitiço dá dois castigos para quem muda o passado, ficar preso para sempre ou a deusa apagar a viagem (seção 10). O primeiro vale dentro do Vale; o segundo, fora. Aplicar o segundo à morte do velho é leitura NOSSA.
@@ -306,7 +306,7 @@ Ele quer consequência bem pesada no 1, no 2 e fora deles, também depois de com
 3. Item da viagem se marca ao ser entregue pelo baú; o que já foi vendido ou gasto não se cobra.
 4. As cartas B e C ficam no corpo: ele as escreveu antes de morrer.
 
-## 13. A volta é a equipe que pede (decisão dele de 26/12/2026, 23h55, fala d6d04739; as FALAS NOVAS abaixo ESPERAM O SIM DELE)
+## 13. A volta é a equipe que pede (decisão dele de 26/12/2026, 23h55, fala d6d04739; as FALAS NOVAS abaixo foram APROVADAS por ele em 27/12/2026, fala 372bc04f)
 **Decidido por ele:** o baú do Luth fica; vencer NÃO tira a equipe do Vale; a volta começa quando ela vai ao Luth mais novo e pede que ele guarde as coisas. Desenho, saídas do mapa e prova: `univo-core/entregas-eet/VOLTA-PELO-LUTH.md` e `SAIDAS-DEPOIS-DA-VITORIA.md`.
 **A base:** o conduto chama de volta na última noite do ano visitado, e vencer não encerra a viagem (Cormanthyr, TSR 1165, p. 4 e 5, conferido pelo univo-core). A equipe escolhe quando esperar por essa noite.
 **Muda o item 1 de "O baú, para quem monta":** em 1281 é a equipe que vai ao Luth, na taverna; ele não vai mais até ela. No 2 continua o baú sem conversa: fechou o baú, vem a narração 13.

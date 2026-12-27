@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 105 de 293 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 105 de 294 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -291,14 +291,14 @@ Ainda sem lugar nas seções acima.
 - P226 💡 Versão 2: levar a inteligência de luta do Stratagems aos dois Icewind Dale (inimigos usarem magias, poções, alvos e pedidos de ajuda como no Baldur's Gate)
 - P227 🔨 Equipe com 8 (6 mais 2 convidados) nas missões que só fazem sentido assim, em toda a saga; exemplo a seguir à risca: resgate da Dynaheir, com o Minsc de 7º e ela de 8ª, sem mandar ninguém embora
 - P228 🔨 O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias
-- P229 🔨 Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair
+- P229 🧪 Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair
 - P230 💡 Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe
 - P231 🔨 Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia
 - P232 🧪 Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
 - P233 🧪 Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
 - P234 📋 Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod
 - P235 🧪 Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
-- P236 🔨 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
+- P236 🧪 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
 - P237 💡 Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum
 - P238 💡 Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores
 - P239 📋 Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost
@@ -350,12 +350,13 @@ Ainda sem lugar nas seções acima.
 - P285 📋 Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta)
 - P286 🔨 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
 - P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrificio de Jerrod no 1, e ao equivalente no 2; so com base oficial
-- P288 💬 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequência sem volta
+- P288 🔨 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequência sem volta
 - P289 💬 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
-- P290 💬 Páginas do mago no diário de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende)
-- P291 💬 O diário de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta
-- P292 💬 Consequência BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer
-- P293 💬 A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas até ela voltar; vencer não expulsa ninguém do Vale; com explicação pela história, regras e livros
+- P290 🔨 Páginas do mago no diário de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende)
+- P291 🔨 O diário de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta
+- P292 🔨 Consequência BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer
+- P293 🔨 A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas até ela voltar; vencer não expulsa ninguém do Vale; com explicação pela história, regras e livros
+- P294 🔨 A vitória do Icewind Dale 1 leva a equipe a casa do xama Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um texto a mais em que ele leva de volta ao Heart of Winter (Lonelywood); dali ela anda a vontade e, quando quiser ir embora, fala com o Luth na taverna para guardar os itens
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
@@ -400,6 +401,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1880: Lutar com duas armas e arremessar com Força seguem o livro
 - Componente 1890: A regeneração de quem tem Constituição 20 ou mais segue o livro
 - Componente 1900: Proteção Contra Mortos dura 1 turno por nível, como no livro
+- Componente 1910: Bichos que atiram ganham a animação de tiro, e a Semente de Fogo e o som do corpo feminino ficam certos
 
 # Por dentro do projeto
 
@@ -413,10 +415,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 293 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 142 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 294 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 143 componentes, um a um |
 
-Em números: 526 programas em Python e 1733 testes automáticos.
+Em números: 531 programas em Python e 1758 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -729,3 +729,27 @@ ACTION_IF FILE_EXISTS_IN_GAME ~zzh6dh.itm~ BEGIN
     ELSE BEGIN PATCH_WARN ~itens_certos: ZZH6DH sem a linha esperada; ficou como estava~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~j#janbol.itm~ BEGIN
+  COPY_EXISTING ~j#janbol.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^PACA0: bônus de \+1\($\)~ ~PACA0: bônus de +0\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: J#JANBOL sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~shakti1.itm~ BEGIN
+  COPY_EXISTING ~shakti1.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^PACA0: \+2\($\)~ ~PACA0: +4\1~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 1d6\+2 (perfuração)\($\)~ ~Dano: 1d6+4 (perfuração)\1~
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Fator de Velocidade: 1\($\)~ ~Fator de Velocidade: 0\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: SHAKTI1 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END

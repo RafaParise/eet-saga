@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """sem_versao.py - P178: os defeitos que os autores dos mods ja consertaram no repositorio e ainda nao publicaram, medidos nos arquivos do jogo (univo-core, 26/12/2026)
 
-Uso: python3 sem_versao.py JOGO [--leva 1|2|3] [--itens]     --leva: so o que aquela leva conserta (sem ela, todas). --itens: so os itens que chamariam os Magos Encapuzados (sem prova em jogo). saida 0 = nenhum; 1 = ha defeito, agrupado; ~15 s. So le.
+Uso: python3 sem_versao.py JOGO [--leva 1|2|3|4] [--itens | --familiares]     --leva: so o que aquela leva conserta (sem ela, todas). --itens: so os itens que chamariam os Magos Encapuzados (sem prova em jogo). saida 0 = nenhum; 1 = ha defeito, agrupado; ~15 s. So le.
 Fontes: EE Fixpack depois da Beta 2, EET depois da 15.0, Tweaks 18, iwdification 11 (commits de 05/2026 a 12/2026).
 """
 import re
 import struct
 import sys
+import zlib
 from pathlib import Path
 
 import fixpack_vale as f
@@ -102,6 +103,32 @@ def medir3(textos):
             yield n + ".bcs", "IWD2: o inimigo acha o 1o da equipe no mapa inteiro, mesmo invisivel"
 
 
+ATIRA = "mber mdog mett mghl mgib mogh mogn mspi mtas mxvt mzom".split()
+VIDA_FAMILIAR = dict(famcat_=12, famdus25=48, famdust_=12, famfai25=48, famfair=24, famfair_=12, famfer_=12, famimp=18, famimp25=48, famimp_=9, fampsd25=48, fampsd_=12, famqua25=48, famquas_=12, famrab_=12)
+
+
+def medir4(ler):
+    """a 4a leva (consertos_sem_versao_4.tph): aparencia e som"""
+    linhas = lambda n: [x.split() for x in (ler(n, "2da") or b"").decode("latin1").splitlines()]  # noqa: E731
+    if any(x[:1] == ["45"] and x[1].upper().startswith("ABELA") for x in linhas("itemtype")):
+        yield "itemtype.2da", "mexer num corpo feminino na mochila toca uma fala solta da Abela"
+    if any(len(x) == 2 and re.fullmatch(r"-?\d+", x[1]) for x in linhas("itemanim")[3:]):
+        yield "itemanim.2da", "o motor le o numero pelo caractere: a Semente de Fogo pede uma animacao que nao existe"
+    for n in ATIRA:
+        for x in ("g2", "g2e"):
+            d = ler(n + x, "bam")
+            if d and (zlib.decompress(d[12:]) if d[:4] == b"BAMC" else d)[0x0A] == 16:
+                yield f"{n}{x}.bam", "o bicho nao tem a animacao de ataque a distancia"
+
+
+def familiares(ler):
+    """vida_do_familiar.tph, que espera o sim do Rafael: por isso so com --familiares"""
+    for n, v in VIDA_FAMILIAR.items():
+        d = ler(n, "cre")
+        if d and struct.unpack_from("<H", d, 0x26)[0] > v:
+            yield n + ".cre", "o 'vida maxima' do Tweaks inflou o familiar"
+
+
 def magos(ler):
     """os itens da lista do autor cujo golpe lanca uma magia de mago: ele diz que isso chama os Magos Encapuzados em Athkatla. NAO provado em jogo por nos"""
     for n in ITENS:
@@ -131,11 +158,13 @@ def main(argv=None):
     quer = [*ROTEIROS, *(f.da_saga(n, "iwdee") for n in SEGUE)]
     argv = argv or sys.argv[1:]
     leva = argv[argv.index("--leva") + 1] if "--leva" in argv else ""
-    if leva not in ("", "1", "2", "3"):
-        sys.exit("--leva 1, 2 ou 3")
+    if leva not in ("", "1", "2", "3", "4"):
+        sys.exit("--leva 1, 2, 3 ou 4")
     achados = []
     if "--itens" in argv:
         achados += magos(ler)
+    elif "--familiares" in argv:
+        achados += familiares(ler)
     else:
         if leva in ("", "1"):
             achados += medir(ler, f.desmontar(jogo, quer), next(iter(f.desmontar(jogo, ["taerom"], ext="dlg").values()), ""))
@@ -143,6 +172,8 @@ def main(argv=None):
             achados += medir2(ler)
         if leva in ("", "3"):
             achados += medir3(f.desmontar(jogo, SEGUE2))
+        if leva in ("", "4"):
+            achados += medir4(ler)
     juntos = {}
     for n, o in achados:
         juntos.setdefault(o, []).append(n)

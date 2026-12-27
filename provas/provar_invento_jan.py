@@ -7,9 +7,11 @@ Uso: ~/.cache/eet-vaga.sh python3 provar_invento_jan.py COPIA DESTINO [--so-comp
 Saida 0 = as duas conversas, a interface a vista ate o fim e a habilidade no Jan; 1 = prendeu ou faltou algo; 2 = sem prova (a 1a conversa nao abriu)
 """
 import argparse
+import math
 import os
 import re
 import shutil
+import struct
 import sys
 import tempfile
 from pathlib import Path
@@ -24,8 +26,11 @@ def fases():
     # a inteligencia da equipe fica LIGADA: quem abre a conversa e o roteiro do Jan (a 1a rodada, 27/12, a desligava e ele nao abriu a boca)
     pausa = "worldScreen:TogglePauseGame(true)"
     return [(5000, E('SetGlobal("UVCENA","GLOBAL",1)')), (3000, "uvAcha = {} uvUltima = true if not game:GetPartyAI() then game:ToggleAI() end uvLog('ia ' .. tostring(game:GetPartyAI()))"),
-            (2000, E(f'CreateCreature("{FICHA}",[-1.-1],0)')), (3000, E('ActionOverride("Jan",JoinParty())')), (3000, E('AddXPObject("Jan",900000)')),
-            (2000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('jan na equipe')"), (70000, "uvLog('depois da cena')"),
+            (2000, E(f'CreateCreature("{FICHA}",[-1.-1],0)')), (3000, E('ActionOverride("Jan",JoinParty())')), 
+            # CreateCreature o poe no canto da area, e a cena pede o Player1 a 25 passos: em 27/12 ele ficou longe e mudo nas duas primeiras rodadas
+            (3000, E('ActionOverride("Jan",JumpToObject(Player1))')), (3000, E('AddXPObject("Jan",900000)')),
+            # o tempo e o que se espera DEPOIS da linha
+            (70000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('jan na equipe')"), (2000, "uvLog('depois da cena')"),
             *[(4000, f"uvLog('{x}') {pausa}") for x in ("pausa", "despausa", "pausa", "despausa")], (6000, E("SaveGame(1)")), (12000, "uvLog('fim')")]
 
 
@@ -36,7 +41,8 @@ def lua():
 
 def julgar(log, jan):
     """(saida, o que dizer); jan = a ficha dele no save, ou None"""
-    d = log[max(log.find("UVREF jan na equipe"), 0):]
+    # conta desde antes de ele entrar: perto do protagonista, o Jan fala assim que ganha a experiencia, antes da marca "jan na equipe" (3a rodada, 27/12)
+    d = log[max(log.find("UVREF ia "), 0):]
     if "UVREF ERRO" in log:
         return 2, "SEM PROVA: " + log[log.index("UVREF ERRO"):].splitlines()[0]
     falas = len(re.findall(r"menu Push WORLD_DIALOG", d))
@@ -57,14 +63,28 @@ def julgar(log, jan):
     return int(bool(ruim)), "; ".join(ruim) or f"{falas} conversas, interface a vista ate o fim e a habilidade no Jan"
 
 
+def equipe(gam):
+    """[(vaga, nome de roteiro em maiusculas, (x, y), ficha)] de quem esta na equipe"""
+    o, n = struct.unpack_from("<II", gam, 0x20)
+    r = []
+    for i in range(n):
+        b = gam[o + 0x160 * i:o + 0x160 * (i + 1)]
+        onde, tam = struct.unpack_from("<II", b, 4)
+        cre = gam[onde:onde + tam]
+        r.append((struct.unpack_from("<H", b, 2)[0], cre[0x280:0x2A0].split(b"\0")[0].upper(), struct.unpack_from("<HH", b, 0x20), cre))
+    return r
+
+
+def distancia(gam):
+    """pontos entre o Jan e o Player1 no save, ou None: diz por que a conversa nao abriu"""
+    onde = {"JAN" if nome == b"JAN" else vaga: p for vaga, nome, p, _ in equipe(gam)}
+    return round(math.dist(onde["JAN"], onde[0])) if "JAN" in onde and 0 in onde else None
+
+
 def do_save(pasta):
+    """a ficha do Jan no save, ou None"""
     save = t.v.ultimo(pasta / "partida/fim")
-    if not save:
-        return None
-    for b, cre in t.v.criados(t.v.gam_de(save).read_bytes()):
-        if b"J#JANBOL" in cre.upper() or cre[0x280:0x2A0].split(b"\0")[0].upper() == b"JAN":
-            return cre
-    return None
+    return next((c for _, nome, _, c in equipe(t.v.gam_de(save).read_bytes()) if nome == b"JAN"), None) if save else None
 
 
 def main(argv=None):
@@ -87,6 +107,8 @@ def main(argv=None):
             passos = t.v.ABRE + "log:UVREF.jan.na.equipe foto:jan espera:15 foto:cena1 espera:15 foto:cena2 espera:15 foto:cena3 log:UVREF.depois.da.cena log:UVREF.depois.da.cena foto:depois log:UVREF.fim log:UVREF.fim saves:fim,1 foto:fim"
             t.p.jogar(a, lua(), passos.split(), 4)
     s, diz = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"), do_save(a.destino))
+    if s == 2 and (save := t.v.ultimo(a.destino / "partida/fim")):
+        diz += f"; o Jan estava a {distancia(t.v.gam_de(save).read_bytes())} pontos do protagonista (25 passos sao perto de 400)"
     print(f"invento do Jan: {diz}")
     return s
 

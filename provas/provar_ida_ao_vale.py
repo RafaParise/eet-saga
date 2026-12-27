@@ -395,6 +395,8 @@ def main(argv=None):
     if gente["antes"]["globais"].get("fc_global_iwd_variable", 0) >= rota["tempo"] * 6 - 2 - 2 * (rota["tempo"] == 2):
         print("SEM PROVA: a viagem começou antes de a prova salvar")
         return 2
+    if "#1780 " in (a.copia / "WeiDU.log").read_text(errors="replace"):  # nesta copia os convidados ja chegam desarmados
+        com["desarmados"] = True
     valem = cobradas(a.copia, rota["falas"])
     ruim = vi.comparar(lidas, log, {**rota, "falas": valem}) + comparar(gente, dict(zip(vi.PARADAS, (rota["de"], rota["chega"], rota["de"]))), quem, baus, a.mochila, **com)
     if sem:

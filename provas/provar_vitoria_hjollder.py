@@ -12,7 +12,9 @@ Saida 0 = como descrito; 1 = diferente; 2 = sem prova
 """
 import argparse
 import re
+import struct
 import sys
+import zlib
 from pathlib import Path
 
 import provar_ida_ao_vale as t
@@ -21,7 +23,7 @@ import roteiro_consertado as rc
 E = t.r.eval_
 TPH = Path(__file__).with_name("vitoria_no_hjollder.tph")
 CIDADE = [f"id10{n:02d}" for n in range(17)] + ["id1100"]
-COMUM = {"PARTY_IN_ICEWIND_DALE": 1, "BELHIFET_DEAD": 1, "END_PORTAL": 1, "IWDEET_IWD1_COMPLETE": 1, "Join_Posse": 1}
+COMUM = {"PARTY_IN_ICEWIND_DALE": 1, "BELHIFET_DEAD": 1, "END_PORTAL": 1, "IWDEET_IWD1_COMPLETE": 1, "Join_Posse": 1, "CHAPTER_BREAK_0": 1}  # o ultimo: quem venceu ja passou pelo prologo, e sem ele a taverna abre a tela do Prologo
 CASOS = {"novo": ({}, "ID9100"),
          "conhecido": ({"Hjollder_Quest": 2, "Hjollder_Delay": 1, "Know_Hjollder": 1, "SPRITE_IS_DEADEVERARD": 1}, "ID9100"),
          "meio": ({"Hjollder_Quest": 5, "Exp_Pause": 1, "Know_Hjollder": 1}, "ID9300"),
@@ -40,7 +42,7 @@ def fases(caso):
     return [*t.extras(), (3000, E("ActionOverride(Player1,AddXPObject(Player1,60000))") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {**COMUM, **poe}.items())),
             (4000, f"uvAcha = {{{AINDA_NAO}}} uvLog('parte') " + vai("ID1105")), (30000, "uvLog('esperou a casa')"), *salva("casa"),
             (2000, f"uvAcha = {{{VAMOS}}} uvLog('chama') " + fala), (45000 if fala else 2000, "uvLog('esperou o norte')"), *salva("norte"),
-            (2000, vai("ID1006")), (14000, "uvLog('esperou a taverna')"), *salva("taverna"), (1000, "uvLog('fim')")]
+            (2000, E('SetGlobal("CDOpeningCut","ID1006",1)') + " " + vai("ID1006")), (14000, "uvLog('esperou a taverna')"), *salva("taverna"), (1000, "uvLog('fim')")]
 
 
 def lua(caso):
@@ -77,6 +79,21 @@ def julgar(caso, lido, log=""):
     return ruim
 
 
+def na_casa(save):
+    """o Hjollder esta entre os atores da id2109 guardada no save?"""
+    b = next(x for x in Path(save).iterdir() if x.suffix.lower() == ".sav").read_bytes()
+    o = 8
+    while o < len(b):
+        n, = struct.unpack_from("<I", b, o)
+        tam, = struct.unpack_from("<I", b, o + 8 + n)
+        if b[o + 4:o + 4 + n].split(b"\0")[0].lower() == b"id2109.are":
+            d = zlib.decompress(b[o + 12 + n:o + 12 + n + tam])
+            at, = struct.unpack_from("<I", d, 0x54)
+            return any(d[at + 272 * i:at + 272 * i + 32].split(b"\0")[0].lower() == b"hjollder" for i in range(struct.unpack_from("<H", d, 0x58)[0]))
+        o += 12 + n + tam
+    return False
+
+
 def ler(destino):
     out = {}
     for n in PARADAS:
@@ -84,7 +101,7 @@ def ler(destino):
             g = t.p.ler(s)
             x = t.vi.pas.ler(s)
             out[n] = {"area": x["area"].upper(), "equipe": len(x["fichas"]), "cinco": {k: y["area"].upper() for k, y in t.os_cinco(g).items()}, "globais": {k.lower(): z for k, z in g["globais"].items()},
-                      "hjollder": next((y["area"].upper() for k, y in g["fora"].items() if k.lower() == "hjollder"), None)}
+                      "hjollder": "ID2109" if na_casa(s) else None}
     return out
 
 
