@@ -60,11 +60,18 @@ def passos(vezes, escape, varre=None, inicio=0.0):
     return "".join(f"log:UVREF.fala.{k}[^0-9]* " * 3 + aperta + f"log:UVREF.volta.{k}[^0-9]* " * 4 for k in range(1, vezes + 1)) + "foto:fim"
 
 
+def devolvida(parte, buraco=5000):
+    """a barra calou, o conserto repetiu a devolucao (UVCHEGA1 = 2) e ela voltou? Menu aberto e fechado cala no maximo 2 s; a interface sumida, ate a repeticao (26/12: 9,6 s)"""
+    antes, marca, depois = parte.partition("UVCHEGA1,m_nValue=2")
+    a, d = (re.findall(r"UVREF vivo (\d+)", x) for x in (antes, depois))
+    return bool(marca and d) and (not a or int(d[0]) - int(a[-1]) > buraco)
+
+
 def julgar(log, vezes):
     """(sem prova?, vezes com a interface, vezes em que ela so voltou pela repeticao do conserto)"""
     partes = log.split(SABE)[1:]
     n = sum(f"UVREF volta {k}\n" in log for k in range(1, vezes + 1))
-    salvas = sum("UVCHEGA1,m_nValue=2" in x and len(re.findall("UVREF vivo", x.split("UVCHEGA1,m_nValue=2")[0])) < 2 and "UVREF vivo" in x.split("UVCHEGA1,m_nValue=2")[1] for x in partes)
+    salvas = sum(devolvida(x) for x in partes)
     return n < vezes and len(partes) <= n, n, salvas
 
 

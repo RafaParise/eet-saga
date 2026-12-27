@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """provar_morto_na_viagem.py - o convidado que morre antes da viagem ao Icewind Dale vai e volta com a equipe? numa CÓPIA com o 1650 (P283; univo-core, 26/12/2026)
 
-É a provar_ida_ao_vale.py do pc-linux (dois convidados, sem familiares) com a Dynaheir, 8ª da equipe, morta antes da conversa com o mago; o UVT4, um dos seis, morre junto, como controle.
+É a provar_ida_ao_vale.py do pc-linux (dois convidados, sem familiares) com a Dynaheir, 8ª da equipe, morta antes da conversa com o mago; o UVT3, um dos seis, morre junto, como controle (a cena da ida o ressuscita).
 Decisão do Rafael (26/12): o convidado NÃO ressuscita na ida; o corpo segue com a equipe e tem de dar para ressuscitar.
-Uso: python3 provar_morto_na_viagem.py COPIA DESTINO [--segunda] [--so-comparar]     ~4 min
+Uso: python3 provar_morto_na_viagem.py COPIA DESTINO [--segunda] [--ressuscita] [--so-comparar]     ~4 min
+     --ressuscita: outra partida, ~2 min: carrega o save da CHEGADA que já está em DESTINO e lança Ressurreição nela, lá no Vale; grava, carrega e confere
 Saída 0 = na chegada e na volta ela está com a equipe, convidada e morta, uma vez só no save; 1 = não; 2 = sem prova
 """
 import argparse
@@ -18,7 +19,7 @@ import provar_ida_ao_vale as ida
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
 import convidados  # noqa: E402
 
-MORTA, CONTROLE, VIVO = "DYNAHEIR", "UVT4", "MINSC"
+MORTA, CONTROLE, VIVO = "DYNAHEIR", "UVT3", "MINSC"  # a equipe da prova tem quatro criados, UVT0 a UVT3
 extras_dele = ida.extras
 
 
@@ -42,6 +43,26 @@ def ler(save):
     return r
 
 
+def lua_viva():
+    ev = ida.r.eval_
+    fs = [(4000, ev("SaveGame(1)")), (12000, ev(f'ActionOverride(Player1,ReallyForceSpellDeadRES("SPPR712","{MORTA}"))')), (5000, "game:SelectAll() game:CenterOnGroupLeader() " + ev("SaveGame(1)")), (1000, "uvLog('fim')")]
+    return ida.r.MOTOR + "uvP = {\n" + "".join(f"  {{{ms}, function() {ida.p.PRONTO}{x} end}},\n" for ms, x in fs) + "}\n"
+
+
+def passos_viva():
+    return (ida.v.ABRE + "log:UVREF.fase.1[.] saves:morta,1 log:UVREF.fase.3[.] foto:viva saves:viva,2").split()
+
+
+def comparar_viva(antes, depois, area):
+    """antes e depois = ler() dos dois saves"""
+    a, d = ([x for x in s.get(MORTA, []) if x[2] == ida.FAMILIAR] for s in (antes, depois))
+    if len(a) != 1 or not a[0][3]:
+        return [f"SEM PROVA: ela não começa como convidada morta: {antes.get(MORTA)}"]
+    if len(d) != 1 or d[0][3] or d[0][1] != area:
+        return [f"depois da Ressurreição devia estar viva, convidada e em {area}: {depois.get(MORTA)}"]
+    return []
+
+
 def comparar(lidas, areas):
     """areas = {parada: área em que a equipe está}"""
     def dela(parada):
@@ -60,15 +81,39 @@ def comparar(lidas, areas):
     return ruim
 
 
+def ressuscita(a, area):
+    pasta = a.destino.with_name(a.destino.name + "-viva")
+    if not a.so_comparar:
+        chegada = ida.v.ultimo(a.destino / "partida" / "chegada")
+        if not chegada or not convidados.serve(a.copia):
+            print("SEM PROVA: falta o save da chegada em DESTINO, ou a cópia não serve")
+            return 2
+        os.environ["UVABRIU_SO"] = str(convidados.compilar())
+        b = argparse.Namespace(copia=a.copia, destino=pasta, base=chegada, equipe=a.equipe)
+        ida.p.jogar(b, lua_viva(), passos_viva(), 4)
+    s = [ida.v.ultimo(pasta / "partida" / n) for n in ("morta", "viva")]
+    if not all(s):
+        print("SEM PROVA: a partida não gravou os dois saves")
+        return 2
+    lidas = [ler(x) for x in s]
+    print("morta", lidas[0].get(MORTA), "\nviva", lidas[1].get(MORTA))
+    ruim = comparar_viva(*lidas, area)
+    print(*ruim or [f"a convidada morta ressuscita em {area} e continua convidada"], sep="\n")
+    return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--segunda", action="store_true")
+    ap.add_argument("--ressuscita", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.base, a.equipe = ida.BASE, ida.equipe()
     rota = ida.vi.ROTAS[a.segunda]
+    if a.ressuscita:
+        return ressuscita(a, rota["chega"])
     if not a.so_comparar:
         if not convidados.serve(a.copia):
             print("SEM PROVA: a biblioteca dos convidados não conhece o executável da cópia")

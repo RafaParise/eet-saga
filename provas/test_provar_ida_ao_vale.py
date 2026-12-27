@@ -116,3 +116,13 @@ def test_desarmados_os_itens_vao_para_o_bau_e_o_parado_nao_perde_nada():
     assert "faltam no baú" in t.no_bau(gente, {**baus, "volta": {}}, "BG1001")[0]
     assert "não é convidado" in t.no_bau({**gente, "chegada": g([], [])}, baus, "BG1001")[0]
     assert t.no_bau({**gente, "antes": g([])}, baus, "BG1001")[0].startswith("SEM PROVA")
+
+
+def test_recruta_a_despedida_e_o_retorno():
+    s = lambda *n: {"equipe": dict.fromkeys(n)}  # noqa: E731
+    assert t.recrutou(s("Player1"), s("Player1", "KIVAN")) == []
+    assert "não entra mais" in t.recrutou(s("Player1"), s("Player1"))[0]
+    assert t.recrutou(s("KIVAN"), s("KIVAN"))[0].startswith("SEM PROVA") and t.recrutou(None, s())[0].startswith("SEM PROVA")
+    rota = t.vi.ROTAS[False]
+    a, b = t.fases(rota), t.fases(rota, recruta=True)
+    assert len(b) == len(a) + 4 and b[-1] == a[-1] and f"log:UVREF.fase.{len(b)}[.]" in t.passos(rota, recruta=True) and f"log:UVREF.fase.{len(a)}[.]" == t.passos(rota)[-1]

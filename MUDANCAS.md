@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P50: chegada_do_vale.tph provado, a interface sumida volta em 2 de 2 (sem ele, some em 2 de 2); o contador da prova mede o buraco
 - 1780 (convidados sem nada nos Vales) no mod; bloco 91 curto, no lugar da corrente 17 a 90
 - P287: conceito do adivinho novo, com regra e fonte de cada ponto; espera aprovacao
 - Provar_volta_mapa: a saida de Athkatla e o arco do portão (celulas 14 do mapa de busca)

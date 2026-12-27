@@ -92,3 +92,10 @@ def test_o_conserto_entra_uma_vez_so_e_guarda_o_resto():
 def test_varre_a_partir_de_um_instante():
     t = c.passos(3, False, 0.04, 2.6)
     assert re.findall(r"espera:([\d.]+) tecla:Escape", t) == ["2.61", "2.65", "2.69"]
+
+
+def test_devolvida_conta_o_buraco_e_nao_o_menu_que_fechou():
+    rep = "UVCHEGA1,m_nValue=2\n"
+    assert c.devolvida("UVREF vivo 252153\nUVREF fecha o menu\n" + rep + "UVREF vivo 261745\n")
+    assert not c.devolvida("UVREF vivo 252153\nUVREF fecha o menu\nUVREF vivo 254100\n" + rep + "UVREF vivo 255100\n")
+    assert not c.devolvida("UVREF vivo 252153\n" + rep)

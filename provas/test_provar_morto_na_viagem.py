@@ -19,3 +19,10 @@ def test_certo_e_cada_defeito():
 
 def test_a_morte_nao_muda_a_conta_das_fases():
     assert len(m.extras()) == len(m.extras_dele()) and m.extras()[-1][1].count("Kill(") == 2
+
+
+def test_ressuscitar():
+    morta, viva = {m.MORTA: [(False, "ID1006", 3, True, 0)]}, {m.MORTA: [(False, "ID1006", 3, False, 0)]}
+    assert m.comparar_viva(morta, viva, "ID1006") == []
+    assert m.comparar_viva(morta, morta, "ID1006") and m.comparar_viva(morta, {m.MORTA: [(False, "ID1006", 128, False, 0)]}, "ID1006")
+    assert m.comparar_viva(viva, viva, "ID1006")[0].startswith("SEM PROVA")
