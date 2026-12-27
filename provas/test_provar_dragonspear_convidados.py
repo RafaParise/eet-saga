@@ -31,3 +31,10 @@ def test_a_cena_e_a_do_jogo_e_vem_depois_da_morte():
     fs = [x[2] for x in m.fases()]
     onde = lambda q: next(i for i, x in enumerate(fs) if q in x)  # noqa: E731
     assert onde("Kill(") < onde("SaveGame") < onde("BDSODTRN") and not any("K#TELBGT" in x for x in fs)
+
+
+def test_o_que_nao_se_larga_vai_com_o_dono():
+    a = copy.deepcopy(A)
+    a["MINSC"][0][1]["MISC84"] = 1
+    assert "MISC84" in m.comparar(a, D)[0] and m.comparar(a, D, {"MISC84"}) == []
+    assert m.comparar(a, {**D, "chao": Counter(SW2H11=1)}, {"MISC84"})

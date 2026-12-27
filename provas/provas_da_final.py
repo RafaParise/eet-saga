@@ -39,6 +39,12 @@ PROVAS = {  # nome: (pedido, programa, argumentos depois de COPIA e DESTINO; Non
     "sem-corpo": ("P227", "provar_morte_convidado.py", [*OITO, "--sem-corpo", "16"]),
     "resgate-dynaheir": ("P227", EET / "provar_resgate_dynaheir.py", OITO),
     "evocados": ("P270", EET / "provar_evocados.py", []),
+    "interface": ("P82 P50", "provar_divida_interface.py", []),
+    "interface-2": ("P82 P50", "provar_divida_interface.py", ["--segunda"]),
+    "luta": ("P231", "provar_convidado_luta.py", []),
+    "loja": ("P228", "provar_loja_convidado.py", []),
+    "dragonspear": ("P227", "provar_dragonspear_convidados.py", []),
+    "captura-morto": ("P283", "provar_captura_morto.py", []),
 }
 
 

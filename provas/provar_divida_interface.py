@@ -3,8 +3,8 @@
 
 O motor conta em CScreenWorld+0xb08 as vezes em que uma conversa ou uma pausa mostrou a interface escondida; UnhideGUI nao zera a conta, e a conversa seguinte, ou a despausa,
 esconde tudo de novo. Aqui roda a provar_ida_ao_vale.py do parise-linux (--recruta volta: dispensa o Kivan pela conversa depois da volta) e o log anota cada mudanca da conta.
-Uso: python3 provar_divida_interface.py COPIA DESTINO --so BIBLIOTECA.so [--segunda] [--so-comparar]      ~4 min
-     a biblioteca precisa da funcao uvConvDivida (convidados_mostra.patch)
+Uso: python3 provar_divida_interface.py COPIA DESTINO [--so BIBLIOTECA.so] [--segunda] [--so-comparar]      ~4 min
+     sem --so vale a biblioteca da fonte da EET; ela precisa da funcao uvConvDivida (convidados_mostra.patch)
 Saida 0 = depois da conversa a interface esta a vista e a conta em 0; 1 = sumiu ou sobrou divida; 2 = sem prova
 """
 import os
@@ -12,7 +12,8 @@ import re
 import sys
 from pathlib import Path
 
-import provar_ida_ao_vale as ida
+import provar_ida_ao_vale as ida  # poe as ferramentas da EET no caminho
+import convidados  # noqa: E402,I001
 
 MEDE = """
 uvTickSemDivida = uvTick
@@ -51,11 +52,12 @@ def comparar(log, n):
 
 
 def main(argv):
-    if "--so" not in argv or len(argv) < 4:
+    if len([x for x in argv if not x.startswith("-")]) < 2:
         print(__doc__)
         return 2
-    i = argv.index("--so")
-    so, resto = Path(argv[i + 1]), argv[:i] + argv[i + 2:]
+    i = argv.index("--so") if "--so" in argv else len(argv)
+    resto = argv[:i] + argv[i + 2:]
+    so = Path(argv[i + 1] if i < len(argv) else convidados.compilar())
     if not so.is_file():
         print("SEM PROVA: a biblioteca nao existe:", so)
         return 2

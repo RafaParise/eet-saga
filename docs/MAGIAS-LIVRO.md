@@ -2,7 +2,7 @@
 
 Gerado por `ferramentas/magias_livro.py`; não editar à mão.
 
-453 magias que se aprendem; 314 com pagina no livro, 5 com o nome de outra magia, 134 sem; 159 diferencas em 132 magias, 159 sem motivo: círculo mod 1, círculo original 7, duração magia de mod 1, duração mod 2, duração original 97, escola original 9, salvamento magia de mod 2, salvamento original 14, tempo magia de mod 1, tempo mod 1, tempo original 24
+453 magias que se aprendem; 314 com pagina no livro, 5 com o nome de outra magia, 134 sem; 158 diferencas em 132 magias, 158 sem motivo: círculo mod 1, círculo original 7, duração magia de mod 1, duração mod 2, duração original 97, escola original 7, salvamento magia de mod 2, salvamento original 15, tempo magia de mod 1, tempo mod 1, tempo original 24
 
 Livro: AD&D 2ª edição, pela transcrição adnd2e.fandom.com. Origem `original` = o jogo comprado já era assim.
 
@@ -18,9 +18,7 @@ Livro: AD&D 2ª edição, pela transcrição adnd2e.fandom.com. Origem `original
 | [Simulacro](https://adnd2e.fandom.com/wiki/Simulacrum_%28Wizard_Spell%29) | spwi804 | círculo | 7 | 8 | original | Player's Handbook page 236 |  |
 | [Dissipar Invisibilidade](https://adnd2e.fandom.com/wiki/Invisibility_Purge_%28Priest_Spell%29) | sppr309 | escola | abjuration | divination | original | Tome of Magic page 67 Priest's Spell Compendium Vol 2 |  |
 | [Errar Magia](https://adnd2e.fandom.com/wiki/Miscast_Magic_%28Priest_Spell%29) | sppr310 | escola | evocation | enchantment | original | Tome of Magic page 69 Priest's Spell Compendium Vol 2 |  |
-| [Causar Doença](https://adnd2e.fandom.com/wiki/Cause_Disease_%28Wizard_Spell%29) | sppr320 | escola | necromancy | abjuration | original | Wizard's Spell Compendium Vol 1 |  |
 | [Ira Sanguinária](https://adnd2e.fandom.com/wiki/Blood_Rage_%28Priest_Spell%29) | sppr421 | escola | enchantment | alteration | original | Powers & Pantheons (9563) Priest's Spell Compendium Vol 1 |  |
-| [Resistência à Magia](https://adnd2e.fandom.com/wiki/Magic_Resistance_%28Wizard_Spell%29) | sppr509 | escola | abjuration | alteration | original | Wizard's Spell Compendium Vol 2 |  |
 | [Pó de Duende](https://adnd2e.fandom.com/wiki/Pixie_Dust_%28Priest_Spell%29) | sppr516 | escola | alteration | illusion | original | Priest's Spell Compendium Vol 2 |  |
 | [Infravisão](https://adnd2e.fandom.com/wiki/Infravision_%28Wizard_Spell%29) | spwi111 | escola | alteration | divination | original | Player's Handbook page 193 |  |
 | [Lança de Gelo](https://adnd2e.fandom.com/wiki/Icelance_%28Wizard_Spell%29) | spwi323 | escola | alteration | evocation | original | Pages From the Mages (9491) Wizard's Spell Compendium Vol 2 |  |
@@ -65,7 +63,7 @@ Livro: AD&D 2ª edição, pela transcrição adnd2e.fandom.com. Origem `original
 | [Pensamento Rígido](https://adnd2e.fandom.com/wiki/Rigid_Thinking_%28Priest_Spell%29) | sppr311 | duração | 1 por nível | 10 rodadas | original | Tome of Magic page 70 Priest's Spell Compendium Vol 2 |  |
 | [Zona de Ar Puro](https://adnd2e.fandom.com/wiki/Zone_of_Sweet_Air_%28Priest_Spell%29) | sppr318 | duração | 10 por nível | instante | original | Tome of Magic page 73 Priest's Spell Compendium Vol 3 |  |
 | [Invocar Insetos](https://adnd2e.fandom.com/wiki/Summon_Insects_%28Priest_Spell%29) | sppr319 | duração | 1 por nível | 7 rodadas | original | Player's Handbook page 272 Priest's Spell Compendium Vol 3 |  |
-| [Causar Doença](https://adnd2e.fandom.com/wiki/Cause_Disease_%28Wizard_Spell%29) | sppr320 | duração | instante | 480 rodadas | original | Wizard's Spell Compendium Vol 1 |  |
+| [Causar Doença](https://adnd2e.fandom.com/wiki/Cure_Disease_%28Priest_Spell%29) | sppr320 | duração | permanente | 480 rodadas | original | Player's Handbook page 267 Priest's Spell Compendium Vol 1 |  |
 | [Exaltação](https://adnd2e.fandom.com/wiki/Exaltation_%28Priest_Spell%29) | sppr321 | duração | 1 por nível | 10 rodadas | original | Dragon Magazine #164 Faiths & Avatars (9516) Priest's Spell Compendium Vol 1 |  |
 | [Lâmina da Lua](https://adnd2e.fandom.com/wiki/Moon_Blade_%28Priest_Spell%29) | sppr322 | duração | 1 por nível | 20 rodadas | original | Faiths & Avatars (9516) Priest's Spell Compendium Vol 2 |  |
 | [Rebento de Nuvens](https://adnd2e.fandom.com/wiki/Cloudburst_%28Priest_Spell%29) | sppr325 | duração | 1 rodadas | 2 rodadas | original | Dragon Magazine #205 Faiths & Avatars (9516) Priest's Spell Compendium Vol 1 |  |
@@ -155,6 +153,7 @@ Livro: AD&D 2ª edição, pela transcrição adnd2e.fandom.com. Origem `original
 | [Silêncio, Raio 5 m](https://adnd2e.fandom.com/wiki/Silence%2C_15%27_Radius_%28Priest_Spell%29) | sppr211 | salvamento | nenhum | anula | original | Player's Handbook page 263 |  |
 | [Causar Ferimentos Moderados](https://adnd2e.fandom.com/wiki/Cure_Moderate_Wounds_%28Priest_Spell%29) | sppr218 | salvamento | nenhum | metade | original | Spells and Magic page 164 |  |
 | [Invocar Insetos](https://adnd2e.fandom.com/wiki/Summon_Insects_%28Priest_Spell%29) | sppr319 | salvamento | nenhum | anula | original | Player's Handbook page 272 Priest's Spell Compendium Vol 3 |  |
+| [Causar Doença](https://adnd2e.fandom.com/wiki/Cure_Disease_%28Priest_Spell%29) | sppr320 | salvamento | nenhum | anula | original | Player's Handbook page 267 Priest's Spell Compendium Vol 1 |  |
 | [Proteção contra Morte](https://adnd2e.fandom.com/wiki/Death_Ward_%28Wizard_Spell%29) | sppr409 | salvamento | anula | nenhum | original | The Complete Book of Necromancers |  |
 | [Convocar Seres do Bosque](https://adnd2e.fandom.com/wiki/Call_Woodland_Beings_%28Priest_Spell%29) | sppr410 | salvamento | anula | nenhum | original | Player's Handbook page 274 Priest's Spell Compendium Vol 1 |  |
 | [Ira Sanguinária](https://adnd2e.fandom.com/wiki/Blood_Rage_%28Priest_Spell%29) | sppr421 | salvamento | anula | nenhum | original | Powers & Pantheons (9563) Priest's Spell Compendium Vol 1 |  |

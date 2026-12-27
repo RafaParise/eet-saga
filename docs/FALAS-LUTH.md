@@ -273,3 +273,35 @@ O Luth de 1281 morto encerra a partida (2.16): não há página.
 2. A conversa do velho entra em `MAGOS` de `ferramentas/livros_da_saga.py`: `--conferir` sai 1 se uma página dele ficar sem papel.
 3. Uma vez por caso: 1a OU 1c, nunca as duas; 3a, 3b e 3c se excluem; 2c OU 2d (deixou depois de conversar: só a 2d entra, na hora em que o baú fecha com algo dentro).
 4. As páginas de hoje (Maladernoth, @850 a @854) saem quando o Luth entrar.
+
+## 12. Matar Luth, em qualquer época (pedido dele de 26/12/2026, 23h39; PROPOSTA, ESPERA O SIM DELE)
+Ele quer consequência bem pesada no 1, no 2 e fora deles, também depois de completar: sem Luth, os mercenários nunca chegam ao passado. Muda a seção 8 e troca as narrações 11 e 12 da seção 6.
+**O que faltava:** o Luth de 1310, no cais de Targos, não tinha consequência nenhuma. É o mesmo homem, mais novo: morto ali, nunca chega a lançar o conduto.
+**A base:** o texto do feitiço dá dois castigos para quem muda o passado, ficar preso para sempre ou a deusa apagar a viagem (seção 10). O primeiro vale dentro do Vale; o segundo, fora. Aplicar o segundo à morte do velho é leitura NOSSA.
+
+| Quem morre | Quando | O que acontece |
+|---|---|---|
+| Luth de 1281 | qualquer hora | presos para sempre: a partida acaba (já aprovado) |
+| Luth de 1310 | qualquer hora | o mesmo: a partida acaba (NOVO) |
+| Luth velho | antes da 1ª viagem | as duas viagens se perdem; castigo comum |
+| Luth velho | depois da 1ª | **Mystra apaga a viagem de 1281**; a de 1310 se perde; castigo comum |
+| Luth velho | depois das duas | **Mystra apaga as duas**; castigo comum |
+
+**Apagar a viagem:** somem os itens e o ouro que vieram dela, mesmo os já entregues; a experiência ganha lá é descontada de cada um; o livro daquele Icewind Dale fica em branco, só com a página da morte de Luth.
+**Castigo comum (já aprovado):** protagonista Bom ou Neutro vira Mau, o próximo nível custa o dobro, reputação no mínimo e os companheiros reagem.
+**O que não muda:** a história do Baldur's Gate segue como a original. Parar o ataque a tempo continua sem castigo.
+
+### Narrações novas
+- **(1310, morto; a partida acaba)** *O povo do cais se cala. O homem que vocês mataram ainda ia envelhecer, ainda ia aprender um feitiço, ainda ia mandar vocês até aqui. Ninguém mandou. Vocês não têm mais como ter vindo, nem para onde voltar. Mystra desvia o olhar, e o ano se fecha sobre vocês.*
+- **(troca a 11: velho, antes da 1ª)** *Por um instante o tempo para, e você vê o Ano da Alma Fria. Hrothgar olha para a porta da taverna, à espera de gente do sul. A porta não se abre. A neve cobre a janela, depois o telhado, depois o nome da cidade.*
+- **(troca a 12: velho, depois de uma ou das duas)** *A neve começa a cair dentro da sala. Uma a uma, as lembranças do Vale se soltam de você: uma estrada, um rosto, uma vitória. Mystra guarda a lei do tempo, e quem os levou até lá morreu pela mão de vocês. O que ele abriu, ela fecha. Vocês nunca estiveram lá.*
+
+### Páginas do diário que mudam com isto
+- **7a** *O que não vai acontecer.* Matei Luth Hornraven. Ele pediu que eu parasse até o fim, e no fim me perdoou. Sem ele não há conduto, e em 1281 ninguém vai atravessar aquela porta. Vi a neve cobrir Abrigo-leste. Fica uma carta com o meu nome.
+- **7b e 7c** *As páginas em branco.* Matei Luth Hornraven. As páginas deste livro se apagaram enquanto eu olhava. Sei que estivemos no Vale porque está escrito aqui que não estivemos. Ele foi o único que se lembrou de nós a vida inteira, e fui eu quem fez isso. Fica uma carta com o meu nome.
+
+### Antes de montar (pc-linux e univo-core)
+1. Medir a experiência na ida e na volta de cada viagem, por pessoa, e guardar no save: é o que se desconta.
+2. Provar no motor o que acontece com o NÍVEL quando a experiência baixa (nada testado). Se ele não descer sozinho, o nível fica e a experiência descontada tem de ser ganha outra vez; não inventar dreno.
+3. Item da viagem se marca ao ser entregue pelo baú; o que já foi vendido ou gasto não se cobra.
+4. As cartas B e C ficam no corpo: ele as escreveu antes de morrer.

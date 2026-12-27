@@ -1,0 +1,37 @@
+// P227, P1 (univo-core, 26/12/2026): na abertura do Dragonspear o palacio (BD0103) guarda no bau do quarto a mochila de quem esta nas seis vagas e logo dispensa, pelo nome, todo
+// recrutavel do BG1. O convidado nao tem vaga: era dispensado com tudo o que levava (partida de 26/12, 22h09: 14 itens do Minsc fora do mundo). Cada recrutavel da saga
+// (PDIALOG.2DA) ganha a ordem pelo nome, logo depois da ordem das vagas e antes da dispensa; vale o que ele veste tambem, porque ele nao volta com aquilo.
+// "multig" e o valor padrao da tabela, nao gente. A Imoen fica de fora: ela continua na historia e tem o bau dela. InPartyAllowDead conta o convidado (convidados.so). Rodar duas vezes da no mesmo.
+ACTION_IF FILE_EXISTS_IN_GAME ~bd0103.bcs~ BEGIN
+  OUTER_TEXT_SPRINT uv_itens ~~
+  COPY_EXISTING - ~pdialog.2da~ ~override~
+    READ_2DA_ENTRIES_NOW uv_pd 1
+    FOR (uv_i = 0; uv_i < uv_pd; ++uv_i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_pd uv_i 0 uv_n
+      PATCH_IF NOT ~%uv_n%~ STRING_EQUAL_CASE ~multig~ AND NOT ~%uv_n%~ STRING_EQUAL_CASE ~POST_DIALOG_FILE~ AND NOT ~%uv_n%~ STRING_EQUAL_CASE ~2DA~ AND NOT ~%uv_n%~ STRING_MATCHES_REGEXP ~^imoen.*$~ = 0 BEGIN
+        TEXT_SPRINT uv_itens ~%uv_itens%IF
+  GlobalLT("BD_PLOT","GLOBAL",51)
+  InPartyAllowDead("%uv_n%")
+THEN
+  RESPONSE #100
+    ActionOverride("PlayerChest00",TakeCreatureItems("%uv_n%",ALL))
+    Continue()
+END
+
+~
+      END
+    END
+  COPY_EXISTING ~bd0103.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      PATCH_IF INDEX_BUFFER (~TakeCreatureItems("MINSC",ALL)~) < 0 BEGIN
+        uv_a = INDEX_BUFFER (~TakeCreatureItems(Player6,BACKPACK)~)
+        PATCH_IF uv_a < 0 BEGIN PATCH_FAIL ~bd0103.bcs mudou: sem a ordem que guarda as mochilas no bau~ END
+        uv_b = INDEX_BUFFER (~^IF~ uv_a)
+        uv_s = INDEX_BUFFER (~,LeaveParty()~)
+        PATCH_IF uv_b < 0 OR (uv_s >= 0 AND uv_s < uv_b) BEGIN PATCH_FAIL ~bd0103.bcs mudou: a dispensa vem antes do bau~ END
+        INSERT_BYTES uv_b STRING_LENGTH ~%uv_itens%~
+        WRITE_ASCIIE uv_b ~%uv_itens%~
+      END
+    END
+  BUT_ONLY
+END

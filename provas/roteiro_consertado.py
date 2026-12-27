@@ -32,7 +32,7 @@ def consertar(jogo, tph, nomes, vezes=1, dialogos=(), juntos=(), outros=(), avis
             (m / f"m{i}.tp2").write_text(f"BACKUP ~m{i}/backup~\nAUTHOR ~univo~\nBEGIN ~m{i}~\nINCLUDE ~m{i}/x.tph~\n")
             r = weidu(f"m{i}/m{i}.tp2", "--force-install", "0")
             if "SUCCESSFULLY INSTALLED" not in r and not (avisos and "INSTALLED WITH WARNINGS" in r) or "WARNINGS" in r and not avisos:
-                raise RuntimeError(r[-1500:])
+                raise RuntimeError("\n".join(x for x in r.splitlines() if "WARN" in x or "ERROR" in x)[:1200] + "\n...\n" + r[-600:])
         dlgs = {n: ((t / "override" / f"{n}.dlg").read_bytes(), "") for n in dialogos} | {n: ((t / "override" / n).read_bytes(), "") for n in outros}
         weidu("--out", "out", *[f"{n}.bcs" for n in nomes])
         bcs = {n: t / "override" / f"{n}.bcs" for n in nomes}  # o que mora no pacote do jogo e o .tph nao tocou volta com bytes vazios

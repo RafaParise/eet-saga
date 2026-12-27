@@ -652,3 +652,80 @@ ACTION_IF FILE_EXISTS_IN_GAME ~zzl6gh.itm~ BEGIN
     ELSE BEGIN PATCH_WARN ~itens_certos: ZZL6GH sem a linha esperada; ficou como estava~ END
   BUT_ONLY
 END
+ACTION_IF FILE_EXISTS_IN_GAME ~clbhand.itm~ BEGIN
+  COPY_EXISTING ~clbhand.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 1d6\+2 (projétil)\($\)~ ~Dano: +2 (projétil)\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: CLBHAND sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0ax2h96.itm~ BEGIN
+  COPY_EXISTING ~z0ax2h96.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 10\($\)~ ~Peso: 20\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0AX2H96 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0mstr86.itm~ BEGIN
+  COPY_EXISTING ~z0mstr86.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 0\($\)~ ~Peso: 8\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0MSTR86 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0shld93.itm~ BEGIN
+  COPY_EXISTING ~z0shld93.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 6\($\)~ ~Peso: 3\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0SHLD93 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0swdb93.itm~ BEGIN
+  COPY_EXISTING ~z0swdb93.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 1d10 \+3\($\)~ ~Dano: 2d4 +3\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: Z0SWDB93 sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~zshld19z.itm~ BEGIN
+  COPY_EXISTING ~zshld19z.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Peso: 4\($\)~ ~Peso: 10\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: ZSHLD19Z sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~zzh6dh.itm~ BEGIN
+  COPY_EXISTING ~zzh6dh.itm~ ~override~
+    READ_STRREF 0x54 uv_txt
+    SPRINT uv_antes ~%uv_txt%~
+    INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~^Dano: 2d4 \+6\($\)~ ~Dano: 1d8 +5\1~
+    END
+    PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x54 ~%uv_txt%~ END
+    ELSE BEGIN PATCH_WARN ~itens_certos: ZZH6DH sem a linha esperada; ficou como estava~ END
+  BUT_ONLY
+END

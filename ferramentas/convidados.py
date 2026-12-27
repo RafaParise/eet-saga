@@ -28,17 +28,17 @@ def serve(pasta):
         return b"GNU\0" + build_id() in f.read(1 << 16)
 
 
-def compilar(destino=SO):
+def compilar(destino=SO, fonte=FONTE):
     """o caminho da biblioteca pronta, ou None sem compilador"""
     destino = Path(destino)
-    if destino.is_file() and destino.stat().st_mtime >= FONTE.stat().st_mtime:
+    if destino.is_file() and destino.stat().st_mtime >= fonte.stat().st_mtime:
         return destino
     gcc = shutil.which("gcc", path="/usr/bin") or shutil.which("gcc")
     if not gcc:
         return destino if destino.is_file() else None
     destino.parent.mkdir(parents=True, exist_ok=True)
     novo = destino.with_suffix(".novo")
-    subprocess.run([gcc, "-O2", "-fPIC", "-shared", "-Wall", "-Wextra", "-Werror", "-o", str(novo), str(FONTE)], check=True)
+    subprocess.run([gcc, "-O2", "-fPIC", "-shared", "-Wall", "-Wextra", "-Werror", "-o", str(novo), str(fonte)], check=True)
     novo.replace(destino)  # de uma vez: jogo aberto continua com a antiga
     return destino
 

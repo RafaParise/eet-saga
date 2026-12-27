@@ -9,7 +9,7 @@
  * Lua: uvConvidados() -> { {id=, retrato=, dica=, vida=, vidaMax=, sel=}, ... };  uvConvSeleciona(id, junta);  uvConvTela(id): a proxima
  * tela das quatro abre nele;  uvConvEstado() -> vaga trocada ou -1, e as seis vagas;  uvConvAcao(id) -> numero da acao em curso.
  * uvConvVaga(id) -> a vaga (0 a 5) em que ele esta agora, para as funcoes de retrato do jogo (clique, item largado, magia no retrato), ou -1;
- * uvConvDevolve(): logo depois delas; no mundo devolve tudo, numa das quatro telas fica so quem ela mostra. Quem usa: mods/univo_eet/lib/convidados.menu.
+ * uvConvDevolve(): logo depois delas; no mundo devolve tudo, numa das quatro telas, e na loja, fica so quem ela mostra. Quem usa: mods/univo_eet/lib/convidados.menu.
  * P227: uvConvLugar() -> 7 ou 8, o lugar livre para um convidado, ou 0 (ja ha dois, ou ninguem espera na tela "quem sai?");
  * uvConvAceita() -> tira dessa espera quem ia entrar numa equipe cheia e devolve o nome dele nos roteiros (o Lua faz o resto), ou nil.
  * uvConvEscolha() -> poe os convidados na lista da tela "quem sai?", para poderem ser dispensados por ela;
@@ -60,6 +60,9 @@ static uintptr_t base;
 #define SAVE 0x311820
 #define SAI 0x457ba0 /* CGameSprite::LeaveParty */
 #define MORRE 0x463400 /* CGameSprite::OnDeath */
+#define MOSTRA 0x171c77 /* CGameAIBase::ExecuteAction, a ordem UnhideGUI: carrega a tela do mundo e chama UnhideInterface (0x3990b0) */
+#define DORME 0x385300 /* CScreenStore::RestParty, o quarto da estalagem */
+#define ROTEIRO 0x160b78 /* CGameAIBase::ProcessPendingTriggers, so com o roteiro automatico desligado: "ele esta numa vaga?" */
 #define COND 0x161ca0 /* CGameAIBase::EvaluateStatusTrigger; a negacao (!InParty) e feita por quem a chama */
 
 /* CInfGame */
@@ -88,6 +91,8 @@ struct no { struct no *prox, *ant; intptr_t dado; };
 #define ACAO(s) EM(short, (s) + 0x3f8)
 #define AREA(s) EM(char *, (s) + 0x18)
 #define DA_EQUIPE(area) EM(unsigned char, (area) + 0x201) /* quantos da equipe ha nela; o convidado nao entra na conta */
+/* CScreenWorld: quantas vezes a interface estava escondida quando uma conversa ou uma pausa a mostrou. Quem fecha conversa, bau ou tela, e quem despausa, tira 1 e esconde */
+#define DIVIDA(m) EM(unsigned char, (m) + 0xb08)
 #define SELECIONADO(tela) EM(int, (tela) + 0x48)
 
 /* CGameSprite::ProcessAI escreve "membro da equipe" nestas tres copias da alianca de quem estiver numa vaga; devolver a vaga devolve as tres */
@@ -222,10 +227,12 @@ static int l_tela(lua_State *L) {
 }
 
 static uintptr_t das_quatro(char *tela);
+static int l_divida(lua_State *L);
+static int loja(char *tela);
 static int l_vaga(lua_State *L) {
     char *t = ATIVA;
     int v = -1;
-    if (t && das_quatro(t)) v = poe(id_de(L), -1, SELECIONADO(t));
+    if (t && (das_quatro(t) || loja(t))) v = poe(id_de(L), -1, SELECIONADO(t));
     else if (t && t == MUNDO) v = poe(id_de(L), -1, -1);
     pushnum(L, v);
     return 1;
@@ -234,7 +241,7 @@ static int l_vaga(lua_State *L) {
 static int l_devolve(lua_State *L) {
     (void)L;
     char *t = ATIVA;
-    if (t && das_quatro(t)) { /* fica so quem a tela mostra; o resto sai com ela */
+    if (t && (das_quatro(t) || loja(t))) { /* fica so quem a tela mostra; o resto sai com ela */
         for (int k = nemp; k--;)
             if (vaga_de(emp[k].dentro) != SELECIONADO(t)) solta(k, t);
     } else devolve();
@@ -331,7 +338,7 @@ static int l_acao(lua_State *L) {
 
 static void registra(void) {
     static const struct { const char *nome; int (*f)(lua_State *); } T[] = {
-        {"uvConvidados", l_lista}, {"uvConvSeleciona", l_seleciona}, {"uvConvTela", l_tela}, {"uvConvEstado", l_estado}, {"uvConvAcao", l_acao}, {"uvConvVaga", l_vaga}, {"uvConvLugar", l_lugar}, {"uvConvAceita", l_aceita}, {"uvConvEscolha", l_escolha}, {"uvConvChega", l_chega}, {"uvConvEntra", l_sobe}, {"uvConvDevolve", l_devolve}, {"uvConvDiag", l_diag}};
+        {"uvConvidados", l_lista}, {"uvConvSeleciona", l_seleciona}, {"uvConvTela", l_tela}, {"uvConvEstado", l_estado}, {"uvConvAcao", l_acao}, {"uvConvDivida", l_divida}, {"uvConvVaga", l_vaga}, {"uvConvLugar", l_lugar}, {"uvConvAceita", l_aceita}, {"uvConvEscolha", l_escolha}, {"uvConvChega", l_chega}, {"uvConvEntra", l_sobe}, {"uvConvDevolve", l_devolve}, {"uvConvDiag", l_diag}};
     lua_State *L = LUA;
     if (!L) return;
     getglobal(L, "uvConvEstado"); /* a interface recarregada comeca sem elas */
@@ -347,6 +354,12 @@ static uintptr_t das_quatro(char *tela) {
     for (int i = 0; i < 4; i++)
         if (t == T[i][0]) return T[i][1];
     return 0;
+}
+
+/* CScreenStore: compra, venda, identificacao e templo servem a pessoa do retrato, como as quatro; mas ela nunca ABRE num convidado, so passa a ele pelo clique */
+#define CLIQUE_LOJA 0x38a800 /* CScreenStore::OnPortraitLClick */
+static int loja(char *tela) {
+    return EM(uintptr_t, tela) - 0x10 - base == 0xcf8648;
 }
 
 static void select_novo(char *chitin, char *tela) {
@@ -438,6 +451,40 @@ static void morre_nova(char *s, int fica) {
     morre_velha(s, fica || convidado(EM(int, s + 0x48)) ? 1 : 0);
 }
 
+/* o quarto da estalagem faz dormir as seis vagas e a lista de familiares: quem cedeu a vaga ao convidado da tela nao esta em nenhuma das duas e passava a
+ * noite em claro. Devolve antes, e a tela volta a quem e da vaga */
+static void (*dorme_velha)(char *);
+static void dorme_nova(char *tela) {
+    char *j = JOGO;
+    if (nemp && j) {
+        devolve();
+        if (SELECIONADO(tela) >= QUANTOS(j)) SELECIONADO(tela) = 0;
+        F(void, CLIQUE_LOJA, char *, unsigned)(tela, SELECIONADO(tela));
+    }
+    dorme_velha(tela);
+}
+
+/* UnhideGUI mostrava a interface e deixava a DIVIDA: a conversa seguinte, ou a despausa, escondia tudo de novo, e sem ela nao se salva nem se abre nada (volta do
+ * Icewind Dale, partidas de 26/12). A ordem do roteiro e "mostre": a divida acaba nela */
+static void mostra_nova(void) {
+    char *m = MUNDO;
+    if (!m) return;
+    DIVIDA(m) = 0;
+    F(void, 0x3990b0, char *)(m);
+}
+
+static int l_divida(lua_State *L) {
+    char *m = MUNDO;
+    pushnum(L, m ? DIVIDA(m) : -1), pushbool(L, F(unsigned char, 0x4df9a0, void)());
+    return 2;
+}
+
+/* o botao do roteiro automatico (CInfGame + 0x9524) so parava quem esta numa vaga: com ele desligado o convidado seguia lutando sozinho (partida de 26/12,
+ * 21h58). Convidado conta como da equipe */
+static int obedece(char *j, int id) {
+    return F(short, 0x2e4d70, char *, int)(j, id) != -1 || convidado(id); /* GetCharacterPortraitNum */
+}
+
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
     uintptr_t a = (uintptr_t)alvo;
     p[0] = 0x49, p[1] = 0xbb;
@@ -482,6 +529,12 @@ __attribute__((constructor)) static void entra(void) {
     if (memcmp((void *)(base + SAI), L, 14)) return;
     static const unsigned char M[15] = {0xf3, 0x0f, 0x1e, 0xfa, 0x53, 0x80, 0xbf, 0x18, 0x49, 0x00, 0x00, 0x00, 0x48, 0x89, 0xfb}; /* ate mov rbx,rdi; o je seguinte usa a flag do cmpb, e o salto nao mexe nela */
     if (memcmp((void *)(base + MORRE), M, 15)) return;
+    static const unsigned char R[18] = {0x8b, 0x73, 0x48, 0xe8, 0xf0, 0x41, 0x18, 0x00, 0x66, 0x83, 0xf8, 0xff, 0x0f, 0x84, 0x62, 0xfe, 0xff, 0xff}; /* mov esi,[rbx+0x48]; call; cmp ax,-1; je */
+    if (memcmp((void *)(base + ROTEIRO), R, 18)) return;
+    static const unsigned char Q[13] = {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x49, 0x89, 0xfe, 0x41, 0x55}; /* ate push r13 */
+    if (memcmp((void *)(base + DORME), Q, 13)) return;
+    static const unsigned char U[24] = {0x48, 0x8b, 0x05, 0x22, 0x19, 0xbb, 0x00, 0x48, 0x8b, 0xb8, 0x60, 0x11, 0x00, 0x00, 0xe8, 0x26, 0x74, 0x22, 0x00, 0xe9, 0xa1, 0xc5, 0xff, 0xff}; /* mov rax,[chitin]; mov rdi,[rax+0x1160]; call; jmp 0x16e230 */
+    if (memcmp((void *)(base + MOSTRA), U, 24)) return;
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;
     uintptr_t r15 = base + 0xa7f7a1;
@@ -495,7 +548,22 @@ __attribute__((constructor)) static void entra(void) {
     salto(t + 142, (void *)(base + SAI + 14));
     memcpy(t + 192, M, 15);
     salto(t + 207, (void *)(base + MORRE + 15));
+    memcpy(t + 320, Q, 13);
+    salto(t + 333, (void *)(base + DORME + 13));
+    dorme_velha = (void *)(t + 320);
+    uintptr_t u = (uintptr_t)mostra_nova;
+    t[384] = 0x48, t[385] = 0xb8; /* movabs rax; call rax */
+    memcpy(t + 386, &u, 8);
+    t[394] = 0xff, t[395] = 0xd0;
+    salto(t + 396, (void *)(base + 0x16e230));
+    uintptr_t o = (uintptr_t)obedece;
+    memcpy(t + 256, R, 3);
+    t[259] = 0x48, t[260] = 0xb8; /* movabs rax; call rax; test eax,eax; je + 13 */
+    memcpy(t + 261, &o, 8);
+    memcpy(t + 269, (const unsigned char[6]){0xff, 0xd0, 0x85, 0xc0, 0x74, 13}, 6);
+    salto(t + 275, (void *)(base + ROTEIRO + 18)); /* parado, como um dos seis */
+    salto(t + 288, (void *)(base + 0x1609ec)); /* o roteiro segue */
     mprotect(t, 4096, PROT_READ | PROT_EXEC);
     save_velho = (void *)t, cond_velha = (void *)(t + 64), sai_velha = (void *)(t + 128), morre_velha = (void *)(t + 192);
-    if (troca(base + MORRE, (void *)morre_nova) && troca(base + SAI, (void *)sai_nova) && troca(base + COND, (void *)cond_nova) && troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
+    if (troca(base + MOSTRA, t + 384) && troca(base + DORME, (void *)dorme_nova) && troca(base + ROTEIRO, t + 256) && troca(base + MORRE, (void *)morre_nova) && troca(base + SAI, (void *)sai_nova) && troca(base + COND, (void *)cond_nova) && troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
 }

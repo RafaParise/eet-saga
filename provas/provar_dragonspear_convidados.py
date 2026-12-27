@@ -19,6 +19,7 @@ from pathlib import Path
 import provar_captura_morto as cm
 import provar_cenas_presas as cp
 import provar_ida_ao_vale as ida
+from chave_jogo import K
 
 cap = cm.cap
 ev, FAMILIAR, CHEGA, CONSERTO = cap.r.eval_, 3, "BD0103", ("bd0103.bcs", "pdialog.2da")
@@ -61,7 +62,13 @@ def ler(save):
     return s
 
 
-def comparar(antes, depois):
+def presos(copia, quais):
+    """os itens que o jogo nao deixa ninguem largar (marca 0x4 apagada), como o Boo: vao embora com o dono, de vaga ou convidado, e nunca caem no bau"""
+    k = K(copia)
+    return {i for i in quais if not struct.unpack_from("<I", k.pega(i, 0x3ED), 0x18)[0] & 4}
+
+
+def comparar(antes, depois, preso=()):
     if len(antes["equipe"]) != 6 or [x[0] for x in antes["MINSC"]] != [False] or [x[0] for x in antes["CORAN"]] != [True] or not antes["MINSC"][0][1]:
         return [f"SEM PROVA: antes deviam ser 6, o Minsc vivo com itens e o Coran morto, convidados: {antes}"]
     if depois["equipe"].get(0) != CHEGA:
@@ -72,7 +79,7 @@ def comparar(antes, depois):
     for q in ("MINSC", "CORAN"):
         if depois[q]:
             ruim.append(f"{q}: o jogo dispensa os recrutaveis do BG1 no palacio, e ele continua convidado")
-    falta = antes["MINSC"][0][1] - depois["chao"]
+    falta = Counter({i: n for i, n in (antes["MINSC"][0][1] - depois["chao"]).items() if i not in preso})
     if falta:
         ruim.append(f"coisas que o Minsc levava e nao estao no bau: {dict(falta)}")
     return ruim
@@ -111,7 +118,9 @@ def main(argv=None):
         print("SEM PROVA: a partida nao gravou os dois saves")
         return 2
     antes, depois = map(ler, s)
-    ruim = comparar(antes, depois)
+    preso = presos(a.copia, antes["MINSC"][0][1]) if antes["MINSC"] else set()
+    print("vao com o dono, por nao se poderem largar:", *sorted(preso) or ["nenhum"])
+    ruim = comparar(antes, depois, preso)
     print(*ruim or ["a equipe chega inteira, o jogo dispensa os dois recrutaveis e tudo o que o Minsc levava esta no bau do palacio"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 

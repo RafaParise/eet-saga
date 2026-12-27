@@ -147,4 +147,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1770 | As anotações de Icewind Dale ficam no diário depois da vitória |
 | 1780 | Os convidados também chegam sem nada a Icewind Dale, e o que levavam espera no baú da equipe |
 | 1790 | A interface volta sempre depois das cenas de chegada e de volta de Icewind Dale |
+| 1800 | Quem acha armadilhas por magia, item ou dom também tenta desarmar, e Dissipar Magia desfaz as mágicas |
 | 1810 | O diário de cada Icewind Dale abre e fecha com as páginas sobre o mago das viagens |
+| 1820 | A interface não some mais nas conversas depois da volta de Icewind Dale 1 |
+| 1830 | No começo do Cerco de Dragonspear, o que os convidados levavam também fica guardado no baú do palácio |

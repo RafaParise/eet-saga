@@ -25,3 +25,18 @@ def test_sem_volta_ou_sem_conta_nao_prova():
 def test_a_medida_entra_antes_da_lista_de_fases():
     t = m.lua(m.ida.vi.ROTAS[False], recruta="volta", convidados=False, familiares=False)
     assert t.index("uvConvDivida") < t.rindex("uvP = {") and t.count("uvTickSemDivida = uvTick") == 1
+
+
+def test_sem_so_vale_a_biblioteca_da_fonte_e_com_so_a_dada(tmp_path, monkeypatch):
+    so, pedidos = tmp_path / "a.so", []
+    so.write_bytes(b"x")
+    (tmp_path / "partida").mkdir()
+    (tmp_path / "partida/jogo.log").write_text("")
+    monkeypatch.setattr(m.convidados, "compilar", lambda: so)
+    monkeypatch.setattr(m.ida, "main", pedidos.append)
+    monkeypatch.setattr(m.ida, "lua", m.ida.lua)
+    monkeypatch.setenv("UVABRIU_SO", "")
+    for a in (["copia", str(tmp_path), "--segunda"], ["copia", str(tmp_path), "--so", str(so), "--segunda"]):
+        assert m.main(a) == 2 and m.os.environ["UVABRIU_SO"] == str(so)
+    assert pedidos[0] == pedidos[1] and pedidos[0][:3] == ["copia", str(tmp_path), "--segunda"]
+    assert m.main([]) == 2

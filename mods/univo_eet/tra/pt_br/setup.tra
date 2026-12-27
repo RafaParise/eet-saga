@@ -762,3 +762,21 @@ Desvantagens:
 @1518 = ~Os convidados também chegam sem nada a Icewind Dale, e o que levavam espera no baú da equipe~
 @1519 = ~A interface volta sempre depois das cenas de chegada e de volta de Icewind Dale~
 @1520 = ~O diário de cada Icewind Dale abre e fecha com as páginas sobre o mago das viagens~
+@1521 = ~A interface não some mais nas conversas depois da volta de Icewind Dale 1~
+@1522 = ~No começo do Cerco de Dragonspear, o que os convidados levavam também fica guardado no baú do palácio~
+@1523 = ~Quem acha armadilhas por magia, item ou dom também tenta desarmar, e Dissipar Magia desfaz as mágicas~
+@1530 = ~Desarmar Armadilha Revelada~
+@1531 = ~Desarmar Armadilha Revelada
+
+Quem revelou a armadilha por magia conhece o lugar e o tipo dela, e pode tentar desarmá-la. Escolha um ponto junto de uma armadilha mecânica já revelada: o personagem vai até ela e tenta.
+
+A chance é de 10% mais 3% por nível, no máximo 60%. Vale a Achar Armadilhas do personagem, se for maior. Se falhar, a armadilha pode disparar. Armadilha mágica não se desarma assim: ela pede Dissipar Magia.
+
+Cada Achar Armadilhas dá cinco tentativas, enquanto a revelação durar.~
+@1532 = ~Não há armadilha revelada perto desse ponto.~
+@1533 = ~Essa armadilha é mágica. Só Dissipar Magia a desfaz.~
+@1534 = ~A magia da armadilha se desfez.~
+@1535 = ~A magia da armadilha resistiu.~
+@1536 = ~Essa armadilha não pode ser desarmada assim.~
+@1537 = ~Enquanto dura, quem a lança também recebe cinco tentativas de Desarmar Armadilha Revelada, para as armadilhas mecânicas. A chance de cada tentativa é de 10% mais 3% por nível, no máximo 60%.~
+@1538 = ~Lançada junto de uma armadilha mágica já revelada, também pode desfazê-la: 11 ou mais em um dado de vinte lados, somada a diferença entre o nível de quem lança e o da armadilha.~

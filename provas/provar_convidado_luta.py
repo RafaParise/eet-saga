@@ -78,7 +78,7 @@ def fases():
                 (nome + "-salva", 5000, True, "uvOnde = nil " + salva)]
     cria, vira = d.fases()[1:3]
     return [("cria", cria[0], True, cria[1]), ("vira", vira[0], True, vira[1]), ("cansados", 5000, True, p.OLHA + salva), ("descansa", 9000, True, ev("RestParty()")),
-            ("surge", 5000, True, surge + " " + em("UVT0", f'ApplySpellRES("{ABERTO}","{ALVO[1]}")')), ("antes", 5000, True, olha(ALVO[2]) + " " + salva),
+            ("surge", 5000, True, "if game:GetPartyAI() then game:ToggleAI() end " + surge + " " + em("UVT0", f'ApplySpellRES("{ABERTO}","{ALVO[1]}")')), ("antes", 5000, True, olha(ALVO[2]) + " " + salva),
             *ordem("minsc", "MINSC"), *ordem("dynaheir", "DYNAHEIR"),
             ("bebe", 9000, True, para + " uvDono = 'DYNAHEIR' uvOnde = 'pocao'"), ("bebeu", 5000, True, salva),
             ("lista", 12000, True, f"{para} {olha(ALVO[2])} uvDono = 'DYNAHEIR' uvOnde = 'magia'"), ("lancou", 7000, True, "uvLog('esperou')"), ("magia-salva", 5000, True, "uvOnde = nil " + salva),
@@ -194,7 +194,9 @@ def comparar(s, log):
     cobra(pocoes(dyn["pocao"]) == pocoes(dyn["dynaheir"]) - 1, f"a pocao da barra nao foi bebida: {pocoes(dyn['dynaheir'])} -> {pocoes(dyn['pocao'])}")
     cobra(dyn["magia"]["magias"].get(MAGIA, 0) == dyn["pocao"]["magias"].get(MAGIA, 0) - 1, f"a magia escolhida nao saiu: {dyn['pocao']['magias']} -> {dyn['magia']['magias']}; acoes {acoes.get('magia')}")
     cobra(vida("magia") < vida("pocao"), f"a magia nao feriu o alvo clicado ({vida('pocao')} -> {vida('magia')})")
-    cobra("UVREF pausado true" in log and acoes.get("pausa") == {"0"}, f"em pausa a ordem devia esperar: acoes {acoes.get('pausa')}")
+    # a ordem dada em pausa ja aparece como a acao dele (23); quem anda chega e volta a 0. Entao: em pausa nunca chega, e so chega depois de solta
+    pausa = re.findall(r"UVREF acao pausa (\S+)", log.partition("UVREF pausado")[0])
+    cobra("UVREF pausado true" in log and pausa and "0" not in pausa[pausa.index("23") if "23" in pausa else len(pausa):], f"em pausa a ordem devia esperar: acoes {pausa}")
     cobra("23" in acoes.get("andou", ()) and minsc["andou"]["lugar"] != minsc["magia"]["lugar"], f"solta a pausa, ele devia andar: {minsc['magia']['lugar']} -> {minsc['andou']['lugar']}, acoes {acoes.get('andou')}")
     cobra(re.findall(r"UVREF ia (\w+)", log) == ["false", "true"], "o botao do roteiro automatico nao desligou e ligou")
     cobra(not acoes.get("sozinho", {"?"}) & {"3", "134"}, f"com o roteiro desligado ele lutou sozinho: {acoes.get('sozinho')}")

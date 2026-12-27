@@ -26,7 +26,7 @@ ORIGINAIS = ("Baldur's Gate II Enhanced Edition", "Icewind Dale Enhanced Edition
 CLASSE = {1: "Wizard", 2: "Priest"}
 ESCOLA = {1: "abjuration", 2: "conjuration", 3: "divination", 4: "enchantment", 5: "illusion", 6: "evocation", 7: "necromancy", 8: "alteration"}
 # nome no jogo -> nome no livro: titulo trocado, ou a forma inversa que o livro descreve na mesma pagina. Conferidos um a um no titulo do livro (26/12)
-OUTRO_NOME = {"Curse": "Bless", "Resist Fire and Cold": "Resist Fire/Resist Cold", "Cause Moderate Wounds": "Cure Moderate Wounds", "Cause Serious Wounds Iwd": "Cure Serious Wounds",
+OUTRO_NOME = {"Curse": "Bless", "Cause Disease": "Cure Disease", "Resist Fire and Cold": "Resist Fire/Resist Cold", "Cause Moderate Wounds": "Cure Moderate Wounds", "Cause Serious Wounds Iwd": "Cure Serious Wounds",
               "Cause Critical Wounds Iwd": "Cure Critical Wounds", "Unholy Word": "Holy Word", "True Sight": "True Seeing", "Flesh to Stone": "Stone to Flesh", "Slay Living": "Raise Dead",
               "Monster Summoning 1": "Monster Summoning I", "Monster Summoning 2": "Monster Summoning II", "Monster Summoning 3": "Monster Summoning III",
               "Mordenkainens Sword Iwd": "Mordenkainen's Sword", "Cloak of Fear": "Cloak of Bravery", "Emotion: Hopelessness": "Emotion", "Emotion Courage": "Emotion", "Emotion Hope": "Emotion",
@@ -241,8 +241,8 @@ def levantar(jogo, pasta, baixa=False):
         if q and c["mesma"] and homonima(c["livro"], c["jogo"], c["fonte"]):
             c["homonima"], c["livro"], q = c["livro"], None, {}
         c["dif"] = comparar(c["jogo"], c["livro"]) if q else []
-        if not c["mesma"]:  # a pagina e da outra classe: circulo e tempo mudam de proposito entre mago e sacerdote
-            c["dif"] = [x for x in c["dif"] if x not in ("círculo", "tempo")]
+        if not c["mesma"]:  # a pagina e da outra classe: circulo, escola e tempo mudam de proposito entre mago e sacerdote
+            c["dif"] = [x for x in c["dif"] if x not in ("círculo", "escola", "tempo")]
         ant = comprados.get((norm(c["ingles"]), m[c["arq"]][0]), [])
         c["origem"] = {x: "original" if any(a[x] == c["jogo"][x] for a in ant) else "mod" if ant else "magia de mod" for x in c["dif"]}
         del c["b"]

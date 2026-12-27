@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P275: componente 1800, chance do livro (1d100) e prova em partida escrita
+- P275: biblioteca do desarme, tabela das armadilhas e testes (falta o componente 1800 e a partida)
+- Magias contra o livro: escola não se cobra de página da outra classe; Causar Doença é a inversa de Curar Doença
+- 1830 palácio; proposta da consequência de matar o Luth (P292)
 - Contagem das páginas do Luth: 22
 - Bloco 92: livros do Vale provados em partida; guia com 615 missões; Ano da Alma Fria com um nome so
 - Magias contra o livro do AD&D 2a edição, por programa: círculo, escola, tempo, duração e salvamento (P138, P276)

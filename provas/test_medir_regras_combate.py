@@ -1,0 +1,43 @@
+"""medir_regras_combate: a leitura da conta que o motor escreve de cada golpe, sem abrir o jogo"""
+import medir_regras_combate as m
+
+QUEM = {"Fulana": "ladrao", "Beltrano": "guerreiro"}
+CAB = "INFO: LUA: UVREF "
+
+
+def golpe(nome, dado, mao="Right", pericia=0, forca=0, acerta=False, onde="Range:0"):
+    x = f"^0xff000000{nome}^-: ^0xffbed7d7Roll:{dado} +Luck:0 +SpecialAC:0  +{mao}:{pericia} (+Weapon Bonus 0+Proficiency {pericia}+STR {forca}+STREX 0) +Invisible:0  +Invisible Target:0  +{onde}^-"
+    return x + (f" // {nome}: Roll:3  +DamageMod:0  +Hand bonus:0 (+Proficiency 2) +Strength:{forca} // Ogro: {nome} causou 5 de dano em Ogro" if acerta else "")
+
+
+def log(etapa, *gs):
+    return f"{CAB}ETAPA {etapa}\n" + "\n".join(f"{CAB}REG {g}" for g in gs) + "\n"
+
+
+def test_le_a_conta_e_quem_acertou():
+    g = m.registro(log("nu", golpe("Fulana", 6, pericia=-3), golpe("Beltrano", 1), golpe("Beltrano", 20, acerta=True)) , QUEM)
+    assert [(x[1], x[2]["Roll"], x[3]) for x in g] == [("ladrao", 6, False), ("guerreiro", 1, False), ("guerreiro", 20, True)]
+    assert g[0][2]["Proficiency"] == -3 and g[0][2]["Invisible Target"] == 0 and g[2][4]["DamageMod"] == 0
+
+
+def test_o_golpe_de_quem_nao_e_da_prova_nao_conta():
+    assert m.registro(log("nu", golpe("Vigilante", 6)), QUEM) == []
+
+
+def test_o_1_que_acerta_e_o_20_que_erra_aparecem():
+    linhas = {x[0]: x for x in m.comparar(m.registro(log("nu", golpe("Fulana", 1, acerta=True), golpe("Fulana", 20)), QUEM))}
+    assert linhas["o 1 erra sempre"][3] is False and linhas["o 20 acerta sempre"][3] is False
+
+
+def test_sem_golpe_nao_ha_medida():
+    assert all(x[2] is None for x in m.comparar([]))
+
+
+def test_forca_no_arremesso():
+    com = {x[0]: x for x in m.comparar(m.registro(log("arremesso", golpe("Beltrano", 9, forca=1, acerta=True)), QUEM))}
+    sem = {x[0]: x for x in m.comparar(m.registro(log("arremesso", golpe("Beltrano", 9, acerta=True)), QUEM))}
+    assert com["adaga arremessada, STR no acerto"][3] and not sem["adaga arremessada, STR no acerto"][3]
+
+
+def test_a_camera_e_a_foto_seguem_cada_etapa():
+    assert all(f"foto:{x}" in " ".join(m.passos()) for x in m.ETAPAS)

@@ -179,8 +179,14 @@ def com_convidados(pasta):
     except Exception as e:  # noqa: BLE001
         print(f"sem os retratos do setimo e do oitavo: {e}")
         so = None
-    if so:
-        amb["LD_PRELOAD"] = " ".join(x for x in (amb.get("LD_PRELOAD"), str(so)) if x)
+    try:  # P275: o desarme sem ladrao, so com o componente 1800
+        import desarme
+        so2 = desarme.compilar() if (Path(pasta) / "override" / desarme.NOME).is_file() and desarme.convidados.serve(pasta) else None
+    except Exception as e:  # noqa: BLE001
+        print(f"sem o desarme por magia: {e}")
+        so2 = None
+    if so or so2:
+        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2) if x)
     return amb
 
 

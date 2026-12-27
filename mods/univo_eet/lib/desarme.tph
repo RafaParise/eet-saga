@@ -1,0 +1,44 @@
+// desarme.tph - P275 (tabela aprovada pelo Rafael em 26/12): quem revela armadilha por magia, item ou dom tenta desarmar a MECANICA; Dissipar Magia desfaz a MAGICA.
+// Quem age e a biblioteca desarme.so (ferramentas/desarme/desarme.c), que o lancador poe no jogo; sem ela o efeito so grava uma variavel que ninguem le.
+// Antes: python3 ferramentas/desarme.py montar JOGO univo_eet/desarme. Depois: conferir JOGO sai 0. Prova: provar_desarme_magia.py
+// Todo item que revela (Vara a parte) lanca a propria SPPR205: basta ela, a da ordem de clerigo e a vara. O Cao da Lua (SPIN696) fica de fora: e bicho.
+COPY ~univo_eet/desarme/uvdesdar.spl~ ~override/uvdesdar.spl~
+COPY ~univo_eet/desarme/uvdesar.spl~ ~override/uvdesar.spl~
+  SAY NAME1 @1530
+  SAY UNIDENTIFIED_DESC @1531
+OUTER_SET uv_f0 = RESOLVE_STR_REF (@1532)
+OUTER_SET uv_f1 = RESOLVE_STR_REF (@1533)
+OUTER_SET uv_f2 = RESOLVE_STR_REF (@1534)
+OUTER_SET uv_f3 = RESOLVE_STR_REF (@1535)
+OUTER_SET uv_f4 = RESOLVE_STR_REF (@1536)
+COPY ~univo_eet/desarme/uvarmad.txt~ ~override/uvarmad.txt~
+  INSERT_BYTES 0 1
+  WRITE_BYTE 0 10
+  SPRINT uv_l ~falas%TAB%%uv_f0%%TAB%%uv_f1%%TAB%%uv_f2%%TAB%%uv_f3%%TAB%%uv_f4%~
+  INNER_ACTION BEGIN OUTER_SET uv_k = STRING_LENGTH ~%uv_l%~ END
+  INSERT_BYTES 0 uv_k
+  WRITE_ASCIIE 0 ~%uv_l%~
+
+ACTION_FOR_EACH uv_r IN sppr205 ohoord2 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_r%.spl~ BEGIN
+    COPY_EXISTING ~%uv_r%.spl~ ~override~
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 1 parameter2 = 1 timing = 1 probability1 = 100 STR_VAR resource = ~UVDESDAR~ END
+      READ_STRREF 0x50 uv_d
+      PATCH_IF STRING_LENGTH ~%uv_d%~ > 1 BEGIN SPRINT uv_m @1537 SAY_EVALUATED 0x50 ~%uv_d%%WNL%%WNL%%uv_m%~ END
+    BUT_ONLY
+  END
+END
+COPY_EXISTING ~wandtrp.itm~ ~override~
+  LPF ADD_ITEM_EFFECT INT_VAR opcode = 146 target = 1 parameter2 = 1 timing = 1 probability1 = 100 STR_VAR resource = ~UVDESDAR~ END
+  READ_STRREF 0x54 uv_d
+  PATCH_IF STRING_LENGTH ~%uv_d%~ > 1 BEGIN SPRINT uv_m @1537 SAY_EVALUATED 0x54 ~%uv_d%%WNL%%WNL%%uv_m%~ END
+BUT_ONLY
+ACTION_FOR_EACH uv_r IN sppr303 spwi326 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_r%.spl~ BEGIN
+    COPY_EXISTING ~%uv_r%.spl~ ~override~
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 265 target = 1 timing = 1 probability1 = 100 STR_VAR resource = ~UVDISSIP~ END
+      READ_STRREF 0x50 uv_d
+      PATCH_IF STRING_LENGTH ~%uv_d%~ > 1 BEGIN SPRINT uv_m @1538 SAY_EVALUATED 0x50 ~%uv_d%%WNL%%WNL%%uv_m%~ END
+    BUT_ONLY
+  END
+END

@@ -39,7 +39,7 @@ def feito(request, tmp_path_factory):
     shutil.copy(JOGO / "chitin.key", t)
     (t / "data").symlink_to((JOGO / "data").resolve())
     for p in (JOGO / "override").iterdir():
-        if p.name.lower().startswith(("spwi", "idwi")):
+        if p.name.lower().startswith(("spwi", "idwi")) or p.suffix.lower() == ".itm":
             shutil.copy(p, t / "override" / p.name.lower())
     k, tlk = K(JOGO), t / "lang" / lingua / "dialog.tlk"
     antes = {p.name: p.read_bytes() for p in (t / "override").iterdir()}
@@ -50,10 +50,10 @@ def feito(request, tmp_path_factory):
         (t / i / f"{i}.tp2").write_text(f"BACKUP ~{i}/backup~\nAUTHOR ~univo~\nBEGIN ~{i}~\nINCLUDE ~{i}/x.tph~\n")
         s = subprocess.run(["weidu", "--game", ".", "--use-lang", lingua, "--no-exit-pause", "--noautoupdate", "--skip-at-view", f"{i}/{i}.tp2", "--force-install", "0"], cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=110).stdout
         assert "SUCCESSFULLY INSTALLED" in s and "WITH WARNINGS" not in s, s[-1500:]
-        voltas.append({p.name.lower(): p.read_bytes() for p in (t / "override").iterdir() if p.suffix.lower() == ".spl"})
+        voltas.append({p.name.lower(): p.read_bytes() for p in (t / "override").iterdir() if p.suffix.lower() in (".spl", ".itm")})
         falas.append(textos(tlk))
     for n in voltas[0]:
-        antes.setdefault(n, k.pega(n[:-4].upper(), 0x3EE))
+        antes.setdefault(n, k.pega(n[:-4].upper(), 0x3EE if n.endswith("spl") else 0x3ED))
     return lingua, antes, voltas, falas
 
 
@@ -75,12 +75,36 @@ def test_cada_especialista_com_as_escolas_do_livro(feito):
 
 def test_so_a_proibicao_muda_e_so_das_magias_de_mago(feito):
     _, a, (z, _), _ = feito
-    mudou = [n for n in z if z[n] != a[n]]
+    mudou = [n for n in z if n.endswith(".spl") and z[n] != a[n]]
     assert len(mudou) > 100
     for n in mudou:
         assert APRENDE.fullmatch(n) and z[n][:0x1E] == a[n][:0x1E] and z[n][0x22:] == a[n][0x22:]
         d = struct.unpack_from("<I", z[n], 0x1E)[0] ^ struct.unpack_from("<I", a[n], 0x1E)[0]
         assert not d & ~0x3FC0, n
+
+
+def ensina(b):
+    """a magia que o pergaminho ensina, ou None"""
+    h, hn, f = struct.unpack_from("<IHI", b, 0x64)
+    for i in range(h, h + 0x38 * hn, 0x38):
+        n, um = struct.unpack_from("<HH", b, i + 0x1E)
+        for e in range(f + 0x30 * um, f + 0x30 * (um + n), 0x30):
+            if struct.unpack_from("<H", b, e)[0] == 147:
+                return b[e + 0x14:e + 0x1C].split(b"\0")[0].decode().lower() + ".spl"
+
+
+def test_o_pergaminho_proibe_os_mesmos_que_a_magia(feito):
+    _, a, (z, _), _ = feito
+    itens = {n: b for n, b in z.items() if n.endswith(".itm") and struct.unpack_from("<H", b, 0x1C)[0] == 11}
+    vistos = 0
+    for n, b in itens.items():
+        m = ensina(b)
+        if m and APRENDE.fullmatch(m) and m in z:
+            vistos += 1
+            assert (b[0x2F] & 0xC0) | (b[0x2D] & 0x3F) << 8 == struct.unpack_from("<I", z[m], 0x1E)[0] & 0x3FC0, (n, m)
+    assert vistos > 150
+    for n in (n for n in z if n.endswith(".itm") and z[n] != a[n]):
+        assert n in itens and [i for i in range(len(a[n])) if a[n][i] != z[n][i]] in ([0x2D], [0x2F], [0x2D, 0x2F]), n
 
 
 def test_a_descricao_diz_as_escolas_do_livro(feito):

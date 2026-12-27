@@ -1225,6 +1225,30 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~m_uvlivr.lua~ AND FILE_EXISTS_IN_GAME ~fc
 INCLUDE ~univo_eet/lib/livros_paginas.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P50 e P82 (parise-linux): a cena do Hrothgar devolve a interface ANTES da conversa; sem isso a barra sumia para sempre na primeira conversa depois da volta (8 de 8; com ele, 0 de 3). Prova: provar_ida_ao_vale.py --recruta volta --sem-divida
+BEGIN @1521 DESIGNATED 1820 LABEL ~univo_eet-chegada-sem-divida~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ehhrotht.bcs~ @3
+
+INCLUDE ~univo_eet/lib/chegada_sem_divida.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P227 (univo-core): na abertura do Dragonspear o que o 7o e o 8o levam vai ao bau do quarto, como o dos outros; antes se perdia. Prova: provar_dragonspear_convidados.py --consertado
+BEGIN @1522 DESIGNATED 1830 LABEL ~univo_eet-palacio-guarda-convidados~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~bd0103.bcs~ @3
+
+INCLUDE ~univo_eet/lib/convidados_palacio.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P275 (Rafael, 26/12): o ladrao deixa de ser obrigatorio. So com a biblioteca desarme.so do lancador. Confere: desarme.py conferir JOGO
+BEGIN @1523 DESIGNATED 1800 LABEL ~univo_eet-desarme-sem-ladrao~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/desarme/uvarmad.txt~ @3
+
+INCLUDE ~univo_eet/lib/desarme.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
