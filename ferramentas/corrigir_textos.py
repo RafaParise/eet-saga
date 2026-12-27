@@ -67,6 +67,11 @@ def corrigir(entradas, pares):
     return out, feitas
 
 
+def so_se_houver(arq=LISTA):
+    """[(errado, certo)] de texto que so existe com os nossos componentes: troca igual, mas a falta dele numa versao mais velha nao e erro"""
+    return [tuple(x[:2]) for x in json.loads(Path(arq).read_text(encoding="utf-8")).get("so_se_houver", [])]
+
+
 def presas(arq=LISTA):
     """[(titulo, errado, certo)]: trocas que so valem no texto cuja 1a linha e o titulo (numeros de magia, comuns demais para trocar no jogo todo)"""
     return [tuple(x[:3]) for x in json.loads(Path(arq).read_text(encoding="utf-8")).get("no_texto", [])]
@@ -135,6 +140,9 @@ def _antes(palavra, genero):
     return novo[:1].upper() + novo[1:] if palavra[0].isupper() else novo
 
 
+PROTEGE = ("Diário de Icewind Dale", "emblema de Icewind Dale")  # aqui e o titulo do jogo, como nos outros cinco diarios, nao o lugar
+
+
 def corrigir_nomes(entradas, lista):
     """troca o nome em ingles que sobrou dentro de texto em portugues; texto sem portugues nenhum so muda se for o proprio nome (titulo)"""
     regras = []
@@ -162,6 +170,8 @@ def corrigir_nomes(entradas, lista):
                 continue
             if texto is None:
                 texto = bruto.decode("utf-8", "surrogateescape")
+                for n, t in enumerate(PROTEGE):
+                    texto = texto.replace(t, f"\x01{n}\x01")
                 if not FIRME.search(texto) and INGLES.search(texto) and texto.strip().strip('"') not in titulos:
                     break  # texto inteiro em ingles: e do restos_ingles.json, nao daqui
 
@@ -178,6 +188,8 @@ def corrigir_nomes(entradas, lista):
                 feitas.append((i, en, pt))
                 texto = novo
         if texto is not None:
+            for n, t in enumerate(PROTEGE):
+                texto = texto.replace(f"\x01{n}\x01", t)
             out[i] = (cab, texto.encode("utf-8", "surrogateescape"))
     return out, feitas
 
@@ -233,17 +245,17 @@ def main(argv=None):
     if (a.aplicar or a.desfazer) and I.weidu_na_base(a.pasta.resolve().parent):
         print("NAO da: ha WeiDU aberto nesta base")
         return 2
-    pares, regras, nums = trocas(), presas(), numeradas()
+    pares, regras, nums, mods = trocas(), presas(), numeradas(), so_se_houver()
     if a.desfazer:
         regras = [(t, b, x) for t, x, b in regras]
         nums = [(i, b, x) for i, x, b in nums]
-        pares = [(b, x) for x, b in pares]
+        pares, mods = [(b, x) for x, b in pares], [(b, x) for x, b in mods]
     ruim = 0
     for nome in ("dialog.tlk", "dialogf.tlk"):
         if not (lang / nome).is_file():
             continue
         lingua, entradas = C.ler(lang / nome)
-        novas, feitas = corrigir(entradas, pares)
+        novas, feitas = corrigir(entradas, pares + mods)
         novas, mais = corrigir_presas(novas, regras)
         feitas += mais
         novas, mais = corrigir_numeradas(novas, nums)

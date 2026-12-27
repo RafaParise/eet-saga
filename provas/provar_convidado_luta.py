@@ -37,8 +37,7 @@ INCHADO = 80  # o Legado da 80 de vida a mais a quem nasce
 ATACAR, LANCAR, POCAO = 1, 6, 9  # botoes da barra
 RETRATO = {"DYNAHEIR": "1173,484", "MINSC": "1235,484"}  # menu UV_CONVIDADOS em 1280x720, em ordem de retrato
 SOBRE, CHAO = "640,359", "760,360"  # o centro da camera (os pes do ALVO) e um pedaco de rua
-GRAVA = "1216,555"  # o botao Gravacao Rapida: em pausa a ordem SaveGame do console espera, e ele nao
-PARADAS = ("cansados", "antes", "minsc", "dynaheir", "pocao", "magia", "pausa", "andou", "sozinho", "ligado")
+PARADAS = ("cansados", "antes", "minsc", "dynaheir", "pocao", "magia", "andou", "sozinho", "ligado")
 AJUDA = """
 function uvQuem(q) for i, x in ipairs(uvConvidados()) do if x.dica:upper():find(q, 1, true) then return x end end end
 uvTickBase = uvTick
@@ -78,7 +77,7 @@ def fases():
                 (nome + "-salva", 5000, True, "uvOnde = nil " + salva)]
     cria, vira = d.fases()[1:3]
     return [("cria", cria[0], True, cria[1]), ("vira", vira[0], True, vira[1]), ("cansados", 5000, True, p.OLHA + salva), ("descansa", 9000, True, ev("RestParty()")),
-            ("surge", 5000, True, surge + " " + em(ALVO[1], f'ApplySpellRES("{ABERTO}",Myself)')), ("antes", 5000, True, olha(ALVO[2]) + " " + salva),
+            ("surge", 5000, True, surge + " " + em("UVT0", f'ApplySpellRES("{ABERTO}","{ALVO[1]}")')), ("antes", 5000, True, olha(ALVO[2]) + " " + salva),
             *ordem("minsc", "MINSC"), *ordem("dynaheir", "DYNAHEIR"),
             ("bebe", 9000, True, para + " uvDono = 'DYNAHEIR' uvOnde = 'pocao'"), ("bebeu", 5000, True, salva),
             ("lista", 12000, True, f"{para} {olha(ALVO[2])} uvDono = 'DYNAHEIR' uvOnde = 'magia'"), ("lancou", 7000, True, "uvLog('esperou')"), ("magia-salva", 5000, True, "uvOnde = nil " + salva),
@@ -101,12 +100,12 @@ def passos():
     def escolhe(quem, n):
         return f"espera:1.5 clique:{RETRATO[quem]} espera:1 clique:{botao(n)} espera:0.7 "
     mira = f"aponta:{SOBRE} espera:0.3 foto:mira-%s clique:{SOBRE} "
-    ataques = "".join(fase(q) + escolhe(q.upper(), ATACAR) + mira % q + fase(q + "-fim") + f"foto:{q} " + fase(q + "-salva") + f"saves:{q},{i} " for i, q in enumerate(("minsc", "dynaheir"), 3))
-    return (v.ABRE + fase("cansados") + "saves:cansados,1 " + fase("antes") + "espera:2 foto:antes saves:antes,2 " + ataques
-            + fase("bebe") + escolhe("DYNAHEIR", POCAO) + "foto:pocao " + fase("bebeu") + "saves:pocao,5 "
-            + fase("lista") + escolhe("DYNAHEIR", LANCAR) + f"foto:lista clique:{botao(NA_LISTA)} espera:0.7 " + mira % "magia" + "espera:1.5 foto:magia " + fase("magia-salva") + "saves:magia,6 "
-            + fase("pausa") + f"espera:3 tecla:space espera:1 clique:{RETRATO['MINSC']} espera:1 clique:{CHAO} espera:3 foto:pausa clique:{GRAVA} saves:pausa,7 " + fase("pausado") + fase("andou") + "foto:andou saves:andou,8 "
-            + fase("sozinho") + "foto:sozinho saves:sozinho,9 " + fase("ligado") + "foto:ligado saves:ligado,10 " + fase("fim")).split()
+    ataques = "".join(fase(q) + escolhe(q.upper(), ATACAR) + mira % q + fase(q + "-fim") + f"foto:{q} " + fase(q + "-salva") + f"espera:3 saves:{q},1 " for q in ("minsc", "dynaheir"))
+    return (v.ABRE + fase("cansados") + "espera:3 saves:cansados,1 " + fase("antes") + "espera:2 foto:antes espera:3 saves:antes,1 " + ataques
+            + fase("bebe") + escolhe("DYNAHEIR", POCAO) + "foto:pocao " + fase("bebeu") + "espera:3 saves:pocao,1 "
+            + fase("lista") + escolhe("DYNAHEIR", LANCAR) + f"foto:lista clique:{botao(NA_LISTA)} espera:0.7 " + mira % "magia" + "espera:1.5 foto:magia " + fase("magia-salva") + "espera:3 saves:magia,1 "
+            + fase("pausa") + f"espera:3 tecla:space espera:1 clique:{RETRATO['MINSC']} espera:1 clique:{CHAO} espera:3 foto:pausa " + fase("pausado") + fase("andou") + "foto:andou espera:3 saves:andou,1 "
+            + fase("sozinho") + "foto:sozinho espera:3 saves:sozinho,1 " + fase("ligado") + "foto:ligado espera:3 saves:ligado,1 " + fase("fim")).split()
 
 
 def cre(b):
@@ -194,12 +193,19 @@ def comparar(s, log):
     cobra(pocoes(dyn["pocao"]) == pocoes(dyn["dynaheir"]) - 1, f"a pocao da barra nao foi bebida: {pocoes(dyn['dynaheir'])} -> {pocoes(dyn['pocao'])}")
     cobra(dyn["magia"]["magias"].get(MAGIA, 0) == dyn["pocao"]["magias"].get(MAGIA, 0) - 1, f"a magia escolhida nao saiu: {dyn['pocao']['magias']} -> {dyn['magia']['magias']}; acoes {acoes.get('magia')}")
     cobra(vida("magia") < vida("pocao"), f"a magia nao feriu o alvo clicado ({vida('pocao')} -> {vida('magia')})")
-    cobra("UVREF pausado true" in log and minsc["pausa"]["lugar"] == minsc["magia"]["lugar"], f"em pausa ele nao podia andar: {minsc['magia']['lugar']} -> {minsc['pausa']['lugar']}")
-    cobra(minsc["andou"]["lugar"] != minsc["pausa"]["lugar"], f"solta a pausa, a ordem dada nela nao foi cumprida: {minsc['pausa']['lugar']}")
+    cobra("UVREF pausado true" in log and acoes.get("pausa") == {"0"}, f"em pausa a ordem devia esperar: acoes {acoes.get('pausa')}")
+    cobra("23" in acoes.get("andou", ()) and minsc["andou"]["lugar"] != minsc["magia"]["lugar"], f"solta a pausa, ele devia andar: {minsc['magia']['lugar']} -> {minsc['andou']['lugar']}, acoes {acoes.get('andou')}")
     cobra(re.findall(r"UVREF ia (\w+)", log) == ["false", "true"], "o botao do roteiro automatico nao desligou e ligou")
     cobra(not acoes.get("sozinho", {"?"}) & {"3", "134"}, f"com o roteiro desligado ele lutou sozinho: {acoes.get('sozinho')}")
     cobra(acoes.get("ligado", set()) & {"3", "134", "94"}, f"com o roteiro ligado ele nao lutou: {acoes.get('ligado')}")
     return ruim + ["Lua: " + e for e in re.findall(r"UVREF ERRO (.*)", log)]
+
+
+def no_alvo(spl):
+    """a mesma magia, lancada numa criatura dada em vez de em si: pedida pelo proprio inimigo ela nao pegava"""
+    s = bytearray(spl)
+    s[0x72 + 0xC], s[0x9A + 2] = 1, 2
+    return bytes(s)
 
 
 def legado(g):
@@ -228,7 +234,7 @@ def jogar(a):
     v.partida = partida
     abre = a.copia / "override" / f"{ABERTO}.SPL"
     try:
-        abre.write_bytes(des.magia(0, -30, 0))  # -30 de armadura; o modo 16 (base) so aceita base MELHOR que a atual
+        abre.write_bytes(no_alvo(des.magia(0, -30, 0)))  # -30 de armadura; o modo 16 (base) so aceita base MELHOR que a atual
         p.jogar(a, lua(), passos(), 5)
     finally:
         v.partida = normal

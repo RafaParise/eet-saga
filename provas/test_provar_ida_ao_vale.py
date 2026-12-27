@@ -135,3 +135,9 @@ def test_sumiu_depois_da_volta():
         return "UVVOLTOU1,m_nValue=1\n" + "".join(f"Name=UVQGIRO,m_nValue={1015 + 15 * s}\n" + ("UVREF vivo\n" if s < vivos else "") for s in range(ate))
     assert t.sumiu_depois(log(40, 40), 1) == 0 and t.sumiu_depois(log(36, 40), 1) == 0
     assert t.sumiu_depois(log(7, 60), 1) == 53 and t.sumiu_depois("nada", 1) == 0
+
+
+def test_pausa_depois_da_volta():
+    rota = t.vi.ROTAS[False]
+    f, p = t.fases(rota, recruta="pausa"), t.passos(rota, recruta="pausa")
+    assert "KIVAN\",LeaveParty" not in str(f) and sum("TogglePauseGame" in x for _, x in f) == 4 and p[-1] == f"log:UVREF.fase.{len(f)}[.]"

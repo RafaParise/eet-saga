@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Provar_cena_chegada --so: anota a conta da interface que valia em cada chegada (P50)
+- Bloco 91: 1780 e 1790 na fila; desenho do desarme sem ladrão (P275)
+- 1790 no mod (interface nos Vales); fim da comedia nas viagens; fala da Marali; titulos dos diarios (P19, P50, P82, P286)
 - Baú do Luth aprovado: falas, consequência e requisitos (P282, P287)
 - Historico das falas em dia
 - Livro a risca na volta dos Vales; P289 (itens do Norte nas lojas); proposta do baú do Luth

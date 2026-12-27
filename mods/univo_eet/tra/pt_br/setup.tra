@@ -367,45 +367,45 @@ Bremen: a cidade deve cair logo. Targos não consegue mover navios pela baía, g
 Bryn Shander: com as nossas forças em campo e o Vau de Shaengarne em nossas mãos, a capital não consegue abastecer as cidades ao redor. Os ataques rápidos dos bugbears às caravanas tornaram quase impossível que as Dez Cidades se ajudem. Bosque Desolado mandou quase todos os homens aptos para Bryn Shander, em vez de mandá-los a Targos, e Abrigo-leste fez o mesmo. As duas estão prontas para cair, se quisermos ampliar o nosso domínio na região. Uns trezentos ou quatrocentos homens esperam em Bryn Shander, com um punhado de voluntários do Clã Battlehammer. A maioria é milícia, com poucos mercenários experientes. Não precisamos nos preocupar com Silverymoon nem com as outras comunidades do leste: só dois voluntários chegaram, e já estão fora de ação.~
 @830 = ~Sim, estou pronto.~
 @829 = ~A viagem ao Vale do Vento Gelado acontece por um feitiço acidental do seu personagem (Maladernoth, o lugar e o baú continuam)~
-@831 = ~Então fiquem juntos, perto do fogo, e não digam nada. É um feitiço de distância: uma palavra a mais e ele vira outra coisa. Muito bem... *Ele começa a recitar, para no meio do verso e arregala os olhos.* <CHARNAME>, por que as suas mãos estão brilhando?~
-@832 = ~Não sou eu! As palavras estão saindo sozinhas!~
-@833 = ~Achei que faltava um verso. Só completei.~
-@834 = ~Esse verso não é meu! Isso não dobra a distância, dobra os anos! Há alguma coisa no seu sangue, uma coisa muito velha, e ela está puxando a correnteza para trás!~
-@835 = ~Escute, depressa. Não consigo mais parar, só segurar a porta. Se vocês caírem no passado, nem uma palavra sobre o que ainda vai acontecer. São mercenários do sul e pronto. Quando terminarem o que precisa ser feito lá, o feitiço se desfaz e traz vocês para cá.~
-@836 = ~Para que ano estamos indo?~
-@837 = ~Maladernoth, segure isso!~
-@838 = ~Se eu soubesse, não estaria gritando!~
-@839 = ~Desta vez fiz tudo diferente. Nada de versos, só gestos, e você fica de boca fechada. Assim. Agora é só... Ah, não. O ar está com cheiro de neve outra vez. <CHARNAME>, o que você fez?~
-@840 = ~Nada! Nem abri a boca!~
-@841 = ~Talvez eu tenha espirrado.~
-@842 = ~É o eco da primeira viagem. Ele ficou guardado no seu sangue, e o meu feitiço o acordou. Está puxando para trás de novo, só que menos: umas seis décadas, talvez. Vocês já conhecem a regra. Silêncio sobre o que ainda vai acontecer!~
-@843 = ~E eu passei quatro dias olhando para esta lareira. Quatro dias, <CHARNAME>. Vocês voltam com meses de barba e cicatriz, e o meu chá ainda nem acabou.~
-@844 = ~Para não enlouquecer, fui reler as crônicas de Abrigo-leste. As de quase noventa anos atrás. Lá estava: forasteiros do sul, que ninguém sabia de onde vinham, salvaram o vale e sumiram no meio de um clarão. Meu avô me contava essa história na hora de dormir. Eu mandava ele inventar uma melhor.~
-@845 = ~Então sempre fomos nós.~
-@846 = ~E as feras que atacavam o seu povo agora?~
-@847 = ~O mal que voltou a se mexer agora tinha raiz lá atrás, e vocês o arrancaram pela raiz. Na noite em que partiram, as feras debandaram e os mortos sossegaram. Não me peça para explicar. Sou um mago mediano, e este assunto é para deuses ou para bêbados.~
-@848 = ~E desta vez não passou nem uma hora. O eco se gastou inteiro na volta: eu senti o laço se romper. Pode espirrar à vontade, <CHARNAME>. Acabou.~
-@849 = ~Se a sua magia nos puxar de novo, Maladernoth, quem paga a conta é você.~
-@850 = ~O feitiço que saiu errado
+@831 = ~Fiquem junto ao fogo. *Ele ergue as mãos e começa a recitar. No meio do verso a voz dele falha, mas as palavras continuam.* <CHARNAME>... não sou eu quem está falando.~
+@832 = ~Nunca ouvi essas palavras. E, ainda assim, eu as sei.~
+@833 = ~O que está acontecendo com o meu sangue?~
+@834 = ~É ele que chama. Aquilo de que o seu sangue veio está morto neste tempo. Naquele, ainda vive.~
+@835 = ~Por isso a porta se abre para você e nunca se abriu para mim. Não resista. Escute o frio. Digam que são do sul e, sobre o que virá, calem-se. Quando a parte de vocês terminar, o inverno os devolverá a este fogo.~
+@836 = ~Quem nos espera?~
+@837 = ~Segure a porta, Maladernoth.~
+@838 = ~Quem sonhou com vocês. E quem teve medo de que viessem. Vão.~
+@839 = ~*Ele não chega a começar o verso. O ar já cheira a neve.* Não fui eu, <CHARNAME>. A porta se lembra de você.~
+@840 = ~O sangue ainda chama.~
+@841 = ~Então não vamos fazê-la esperar.~
+@842 = ~Quase sessenta anos, desta vez. Aquilo de que o seu sangue veio ainda vive lá, e não deve ouvir o seu nome. Vão.~
+@843 = ~A mesma lenha ainda queima. Para mim, foi o tempo de a chama se curvar. Nos seus olhos passou um inverno inteiro.~
+@844 = ~Conheço as crônicas de cor, e não há nelas uma letra a mudar. Forasteiros do sul, sem nome, que venceram o Ano da Alma Fria e desapareceram. Eram vocês. Sempre foram vocês.~
+@845 = ~Então já tínhamos estado lá antes de partir.~
+@846 = ~A mulher sob o gelo sabia. Sempre soube.~
+@847 = ~O xamã sonhou com vocês, e por isso os procurou. Ela os viu chegar, e por isso se escondeu. Viu a própria morte caminhar na sua sombra e, no fim, foi ao encontro dela. Nenhum dos dois mudou o que viu. Só escolheram como estar lá.~
+@848 = ~As crônicas dizem que os estrangeiros partiram sem esperar gratidão. Falta nelas um nome, e eu poderia escrevê-lo. Não vou. O Vale os sonhou sem nome, e é assim que vai se lembrar de vocês.~
+@849 = ~Que fique assim.~
+@850 = ~A porta no fogo
 
-Maladernoth ia nos mandar ao Vale do Vento Gelado, mas eu disse um verso que não conhecia, e o feitiço de distância virou feitiço de tempo. Ele diz que foi alguma coisa no meu sangue. Estamos caindo no passado, sem saber em que ano. A regra é uma só: não contar a ninguém o que ainda vai acontecer. Quando terminarmos o que precisa ser feito, o feitiço nos traz de volta.~
+Maladernoth ia nos mandar ao Vale do Vento Gelado, mas no meio do verso as palavras deixaram de ser dele. Ele diz que foi o meu sangue que abriu a porta, e que ela dá para o passado. A regra é uma só: não contar a ninguém o que ainda vai acontecer. Quando a nossa parte terminar, voltaremos a este fogo.~
 @851 = ~Perdidos no passado
 
 Chegamos a Abrigo-leste, no Vale do Vento Gelado, e o ano aqui é 1281. Faltam quase noventa anos para o dia em que saímos da Barba de Ulgoth: ninguém que eu conheço nasceu ainda, fora os elfos. Somos mercenários do sul e pronto. É preciso atravessar este inverno sem mudar o que está por vir.~
-@852 = ~O eco
+@852 = ~A porta se lembra
 
-O feitiço de Maladernoth acordou o que restava da primeira viagem no meu sangue. Voltamos a cair no passado, desta vez umas seis décadas. A regra continua: silêncio sobre a nossa época.~
+Maladernoth nem começou o feitiço. A porta se abriu sozinha, e voltamos a cair no passado, quase sessenta anos desta vez. A regra continua: silêncio sobre a nossa época.~
 @853 = ~De volta à Barba de Ulgoth
 
-Para nós foram meses. Para Maladernoth, quatro dias. Ele achou a nossa história nas crônicas de Abrigo-leste, escrita quase noventa anos atrás: forasteiros do sul que salvaram o vale e sumiram num clarão. Sempre fomos nós.~
-@854 = ~O laço se rompeu
+Para nós foi um inverno inteiro. A lenha de Maladernoth ainda queimava. Ele conhece de cor as crônicas de Abrigo-leste, e nelas já estavam os forasteiros do sul que venceram o Ano da Alma Fria e desapareceram. Sempre fomos nós.~
+@854 = ~A porta está quieta
 
-Voltamos a Athkatla quase no mesmo instante em que saímos. Maladernoth sentiu o eco se gastar por inteiro. Não haverá outra viagem.~
+Voltamos a Athkatla. As cidades do Vale ficaram de pé, e a porta não chama mais. As crônicas dizem que os estrangeiros partiram sem deixar nome. Que fique assim.~
 @855 = ~Que frio é este? E que ano é este?~
 @856 = ~Targos, sessenta anos atrás
 
 O feitiço nos deixou no porto de Targos, no ano de 1310, com uma horda de goblins às portas da cidade. Faltam quase sessenta anos para o dia em que saímos de Athkatla.~
-@857 = ~Neve outra vez. Ninguém comenta o futuro, combinado?~
+@857 = ~Neve outra vez. Nem uma palavra sobre o que ainda vai acontecer.~
 @819 = ~Guia no diário: as missões de cada lugar, em curso, feitas e por descobrir, e o que falta em cada parte da saga~
 @828 = ~Único que a equipe já tem sai das lojas, agora em todos os jogos da saga~
 @827 = ~Aviso antes de cada ponto sem volta (navio para Brynnlaw, Suldanessellar e o fim do Trono de Bhaal), com a escolha de ficar~
@@ -760,3 +760,4 @@ Desvantagens:
 @1516 = ~Um diário de cada jogo da saga para colecionar~
 @1517 = ~As anotações de Icewind Dale ficam no diário depois da vitória~
 @1518 = ~Os convidados também chegam sem nada a Icewind Dale, e o que levavam espera no baú da equipe~
+@1519 = ~A interface volta sempre depois das cenas de chegada e de volta de Icewind Dale~

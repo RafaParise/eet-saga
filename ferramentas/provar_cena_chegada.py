@@ -9,6 +9,7 @@ O save: a pasta `chegada` que o provar_viagem.py guarda, a gravacao mais nova.
 Saida 0 = a interface voltou todas as vezes; 1 = sumiu e nao voltou; 2 = sem prova: a conversa nao terminou.
 """
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -43,6 +44,31 @@ function uvTick()
   return tique()
 end
 """
+
+
+# a conta que o motor guarda de quantas vezes mostrou a interface escondida (univo-core, provar_divida_interface.py): anota cada mudanca e a que havia ao armar cada chegada
+MEDE = """
+local semDivida, vista = uvTick, nil
+function uvTick()
+  if uvConvDivida then
+    local n, h = uvConvDivida()
+    local s = n .. ' ' .. tostring(h)
+    if s ~= vista then vista = s uvLog('divida ' .. s) end
+  elseif not vista then vista = '' uvLog('ERRO sem uvConvDivida') end
+  return semDivida()
+end
+"""
+
+
+def dividas(log):
+    """[a conta (vezes, escondida?) que valia quando cada chegada foi armada]"""
+    out, atual = [], None
+    for m in re.finditer(r"UVREF (?:divida (-?\d+ \w+)|(armou))", log):
+        if m[2]:
+            out.append(atual)
+        else:
+            atual = m[1]
+    return out
 
 
 def fases(vezes, save):
@@ -87,7 +113,12 @@ def main(argv=None):
     ap.add_argument("--conserto", action="store_true")
     ap.add_argument("--vezes", type=int, default=8)
     ap.add_argument("--so-comparar", action="store_true")
+    ap.add_argument("--so", type=Path, help="biblioteca dos convidados com uvConvDivida: joga com ela e anota a conta da interface")
     o = ap.parse_args(argv)
+    if o.so:
+        if not o.so.is_file():
+            sys.exit(f"SEM PROVA: a biblioteca nao existe: {o.so}")
+        os.environ["UVABRIU_SO"] = str(o.so.resolve())
     nome = ("com" if o.conserto else "sem") + ("-varre" if o.varre is not None else "-escape" if o.escape else "")
     if not o.so_comparar:
         over, antes, b = o.copia / "override", None, None
@@ -99,10 +130,13 @@ def main(argv=None):
         try:
             if b:
                 p.troca(arq, b)
-            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name)}, {nome: passos(o.vezes, o.escape, o.varre, o.inicio)}, base=o.base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=150 + 110 * o.vezes)
+            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name)}, {nome: passos(o.vezes, o.escape, o.varre, o.inicio)}, base=o.base, ganchos=GANCHOS, extra=LUA + (MEDE if o.so else ""), juntos=1, prazo=150 + 110 * o.vezes)
         finally:
             p.troca(arq, antes)
-    sem, n, salvas = julgar((o.destino / nome / "jogo.log").read_text(encoding="utf-8", errors="replace"), o.vezes)
+    log = (o.destino / nome / "jogo.log").read_text(encoding="utf-8", errors="replace")
+    sem, n, salvas = julgar(log, o.vezes)
+    if o.so:
+        print("conta da interface ao armar cada chegada:", dividas(log))
     print(f"{nome}:", f"SEM PROVA, parou na {n + 1}a vez antes do fim da conversa" if sem else f"a interface voltou {n} de {o.vezes}" + ("" if n == o.vezes else f"; sumiu na {n + 1}a") + (f"; {salvas} pela repeticao do conserto" if o.conserto else ""))
     return 2 if sem else int(n < o.vezes)
 

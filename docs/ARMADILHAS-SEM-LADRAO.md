@@ -74,3 +74,15 @@ Dificuldade 100 = o jogo quis que ninguém desarme, nem o ladrão: fica assim.
 | Dissipar Magia (as versões de mago e de clérigo) | nada em armadilha | **só a mágica**, já revelada | Player's Handbook, p. 267 e 268 |
 
 Sacerdotes com perícia de ladrão (Demihuman Deities): falta conferir quais têm kit no jogo.
+
+## Desenho para montar (26/12/2026, 22h50; lido no executável, NADA escrito nem provado em partida)
+Biblioteca própria `ferramentas/desarme/desarme.c` (LD_PRELOAD, no molde do `convidados.c`, sem tocar nele) mais o componente 1800.
+1. **Quem revela ganha a tentativa.** Cada fonte com "sim" na tabela dá a quem a usa, enquanto durar, a habilidade "Desarmar armadilha revelada" (efeito 171, tirada pelo 172) e a perícia do momento (efeito 91). O dado, o disparo na falha e a experiência única continuam do motor (`CGameSprite::RemoveTraps`, 0x4464a0).
+2. **O alvo.** A habilidade leva o efeito 265 (gravar variável) com nome reservado. A biblioteca desvia `CGameEffectSetGlobal::ApplyEffect` (0x1b9870): ali chegam quem lançou, o ponto e o nível. Nome reservado: procura a armadilha mais perto do ponto, armada, revelada, de dificuldade abaixo de 100 e mecânica; põe a ação numa fila que o Lua lê e manda. Outro nome: segue o original.
+3. **Dissipar Magia.** O mesmo efeito 265, com outro nome, em cada versão da magia: a armadilha MÁGICA revelada mais perto do ponto se desliga sozinha (`ActionOverride` nela mesma, já provado), sem experiência. Chance do livro: 11 em 1d20, mais ou menos a diferença de nível. Falhou, nada acontece.
+4. **Mágica ou mecânica** sai do `armadilhas.py` para um arquivo de texto por área e nome, que a biblioteca lê. Sem a linha: não mexe.
+5. **Campos conferidos no baú:** dificuldade de desarmar 0x962, armada 0x964, revelada 0x966. Os do chão e da porta estão no mesmo `RemoveTraps` (0x446b7e e 0x446bc0): ler antes.
+6. **Números nossos, a dizer como nossos:** perícia do não ladrão = 10 + 3 por nível, no máximo 60 (menos que o ladrão que cuida dela); nível da armadilha mágica = o menor nível que lança aquele feitiço.
+7. Alvo fora da área derruba o jogo: a biblioteca só devolve alvo da área de quem lançou, e confere de novo na hora de mandar.
+Correção: o roteiro PODE saber que uma armadilha foi achada (gatilho `Detected()`, 0x54), ao contrário do que o bloco 90 dizia; não foi usado porque obrigaria a mexer em perto de 1.800 roteiros.
+Prova: `provar_desarme.py` (univo-core) como molde: clérigo com a magia desarma mecânica revelada; não desarma sem revelar, nem mágica; Dissipar desfaz a mágica e não a mecânica; ladrão igual a antes; sem a biblioteca, o jogo abre e nada muda.

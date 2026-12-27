@@ -1,0 +1,37 @@
+// volta_do_vale.tph - a volta dos dois Icewind Dale não trava mais sem interface (P82; parise-linux, 26/12/2026)
+// O conserto da EET (volta1.baf e volta2.baf, marca UVVOLTOU) devolve a interface uma vez só, no instante em que a conversa do Maladernoth fecha. Em 2 partidas de 26/12, com Escape apertado até a cena começar, ele rodou e a interface ficou escondida (sem o Escape, em nenhuma de 4):
+// sem ela não se salva, não se abre nada, só carregando outro save. Aqui a devolução se repete três vezes, de 3 em 3 segundos. Interface à vista: repetir não faz nada.
+// Depois do componente que põe o UVVOLTOU. Sem ele, avisa e não mexe. Pelo CONTEÚDO; rodar duas vezes dá no mesmo. Nenhuma fala muda.
+// Medida: test_volta_do_vale.py; partida: provar_ida_ao_vale.py --tranca [--consertado]
+ACTION_FOR_EACH uv_par IN ~1 bg1001~ ~2 ar0406~ BEGIN
+  OUTER_PATCH_SAVE uv_n ~%uv_par%~ BEGIN REPLACE_TEXTUALLY EVALUATE_REGEXP ~ .*~ ~~ END
+  OUTER_PATCH_SAVE uv_area ~%uv_par%~ BEGIN REPLACE_TEXTUALLY EVALUATE_REGEXP ~^[12] ~ ~~ END
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_area%.bcs~ BEGIN
+    COPY_EXISTING ~%uv_area%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        COUNT_REGEXP_INSTANCES ~UVVOLTOU%uv_n%~ uv_tem
+        COUNT_REGEXP_INSTANCES ~UVVOLTAS%uv_n%~ uv_ja
+        PATCH_IF uv_tem = 0 BEGIN PATCH_WARN ~%uv_area%: sem o conserto da volta (UVVOLTOU%uv_n%); nada a repetir~ END
+        PATCH_IF uv_tem > 0 AND uv_ja = 0 BEGIN
+          SPRINT uv_novo EVAL ~IF
+  Global("UVVOLTOU%uv_n%","GLOBAL",1)
+  GlobalLT("UVVOLTAS%uv_n%","GLOBAL",3)
+  !GlobalTimerNotExpired("UVVOLTAT%uv_n%","GLOBAL")
+THEN
+  RESPONSE #100
+    IncrementGlobal("UVVOLTAS%uv_n%","GLOBAL",1)
+    SetGlobalTimer("UVVOLTAT%uv_n%","GLOBAL",3)
+    SetCutSceneLite(FALSE)
+    EndCutSceneMode()
+    UnhideGUI()
+    Continue()
+END
+
+~
+          INSERT_BYTES 0 STRING_LENGTH ~%uv_novo%~
+          WRITE_ASCIIE 0 ~%uv_novo%~
+        END
+      END
+    BUT_ONLY
+  END
+END

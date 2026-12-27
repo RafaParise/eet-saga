@@ -348,7 +348,7 @@ Ainda sem lugar nas seções acima.
 - P283 📋 Convidado que morre: não ressuscita sozinho na ida ao Vale; da para levar o corpo (no inventário) até ter feitiço, pergaminho ou templo, e ressuscita sem problema em qualquer jogo
 - P284 📋 Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada
 - P285 📋 Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta)
-- P286 📋 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
+- P286 🔨 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
 - P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrificio de Jerrod no 1, e ao equivalente no 2; so com base oficial
 - P288 📋 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequência sem volta
 - P289 📋 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
@@ -384,6 +384,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1760: Um diário de cada jogo da saga para colecionar
 - Componente 1770: As anotações de Icewind Dale ficam no diário depois da vitória
 - Componente 1780: Os convidados também chegam sem nada a Icewind Dale, e o que levavam espera no baú da equipe
+- Componente 1790: A interface volta sempre depois das cenas de chegada e de volta de Icewind Dale
 
 # Por dentro do projeto
 
@@ -398,9 +399,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 289 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 130 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 131 componentes, um a um |
 
-Em números: 505 programas em Python e 1601 testes automáticos.
+Em números: 507 programas em Python e 1622 testes automáticos.
 
 ## Como o trabalho é conferido
 

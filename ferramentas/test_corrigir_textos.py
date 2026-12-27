@@ -97,3 +97,25 @@ def test_crase_proibida():
     novas, feitas = X.corrigir_crase([(b"", t.encode()) for t in antes])
     assert [x[1].decode() for x in novas] == ["A esta altura, junte-se a uma caravana.", antes[1], antes[2], antes[3], "Imunidade a dominar; dei a todas."]
     assert len(feitas) == 4 and X.corrigir_crase(novas) == (novas, [])
+
+
+def test_titulo_do_jogo_fica_e_o_lugar_se_traduz():
+    lista = [("Icewind Dale", "Vale do Vento Gelado", "m")]
+    novas, feitas = X.corrigir_nomes([("c", "Diário de Icewind Dale II".encode()), ("c", "Voltou de Icewind Dale com o Diário de Icewind Dale.".encode())], lista)
+    assert [b.decode() for _, b in novas] == ["Diário de Icewind Dale II", "Voltou do Vale do Vento Gelado com o Diário de Icewind Dale."] and len(feitas) == 1
+
+
+def test_so_se_houver_repete_sem_efeito():
+    pares = X.so_se_houver()
+    assert len({a for a, _ in pares}) == len(pares) >= 27 and all(a not in b for a, b in pares)
+    novas, feitas = X.corrigir([("c", a.encode()) for a, _ in pares], pares)
+    assert [b.decode() for _, b in novas] == [b for _, b in pares] and X.corrigir(novas, pares)[1] == []
+
+
+def test_mod_e_correcao_dizem_o_mesmo():
+    """a fala nova do setup.tra e a da troca sao a mesma: instalar de novo nao traz a comedia de volta"""
+    import re
+    t = (Path(__file__).resolve().parent.parent / "mods/univo_eet/tra/pt_br/setup.tra").read_text()
+    falas = dict(re.findall(r"(?ms)^(@8[3-5]\d) = ~(.*?)~$", t))
+    velhas = [a for a, _ in X.so_se_houver()]
+    assert not [n for n, f in falas.items() if f in velhas] and not re.search(r"(?i)espirr|meu chá|bêbados", " ".join(falas.values()))

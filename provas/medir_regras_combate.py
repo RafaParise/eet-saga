@@ -38,7 +38,8 @@ end
 
 
 def magias():
-    return {"UVRVIVE": des.magia(208, 1, 0), "UVRABRE": des.magia(0, -30, 0), "UVRBLIND": des.magia(0, -60, 16), "UVRATORD": des.magia(45, 0, 0), "UVRCEGO": des.magia(74, 0, 0)}
+    return {"UVRCEGO": des.magia(74, 0, 0),
+            **{n: luta.no_alvo(b) for n, b in {"UVRVIVE": des.magia(208, 1, 0), "UVRABRE": des.magia(0, -30, 0), "UVRBLIND": des.magia(0, 80, 0), "UVRATORD": des.magia(45, 0, 0)}.items()}}
 
 
 def fases():
@@ -48,15 +49,15 @@ def fases():
         return " ".join(ev(f'ActionOverride("{quem}",{a})') for a in acoes)
     cria, vira = d.fases()[1:3]
     parado = [f'ChangeAIScript("",{n})' for n in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")]
-    alvo = "C:CreateCreature('OGRE01') " + em(ALVO, *parado, "JumpToPoint([1190.650])", 'ApplySpellRES("UVRVIVE",Myself)', 'ApplySpellRES("UVRABRE",Myself)')
+    alvo = "C:CreateCreature('OGRE01') " + em(ALVO, *parado, "JumpToPoint([1190.650])") + " " + em("UVT0", *(f'ApplySpellRES("{s}","{ALVO}")' for s in ("UVRVIVE", "UVRABRE")))
     arma = " ".join(em(q, f'CreateItem("{a}",1,0,0)') for q, _, a, _ in GENTE)
     veste = " ".join(em(q, f'XEquipItem("{a}",Myself,SLOT_WEAPON0,EQUIP)', "SelectWeaponAbility(SLOT_WEAPON0,0)") for q, _, a, _ in GENTE)
     ataca = " ".join(em(q, "ClearActions(Myself)", f'Attack("{ALVO}")') for q, *_ in GENTE)
 
     def etapa(nome, antes=""):
         return [(2000, f"uvLog('ETAPA {nome}') " + antes), (MINUTO, ataca)]
-    return [(cria[0], cria[1]), (vira[0], vira[1]), (4000, alvo), (3000, arma), (4000, veste), *etapa("nu"), *etapa("blindado", em(ALVO, 'ApplySpellRES("UVRBLIND",Myself)')),
-            *etapa("atordoado", em(ALVO, 'ApplySpellRES("UVRATORD",Myself)')), *etapa("cegos", " ".join(em(q, 'ApplySpellRES("UVRCEGO",Myself)') for q, *_ in GENTE)), (1000, "uvLog('ETAPA fim') uvLog('fim')")]
+    return [(cria[0], cria[1]), (vira[0], vira[1]), (4000, alvo), (3000, arma), (4000, veste), *etapa("nu"), *etapa("blindado", em("UVT0", f'ApplySpellRES("UVRBLIND","{ALVO}")')),
+            *etapa("atordoado", em("UVT0", f'ApplySpellRES("UVRATORD","{ALVO}")')), *etapa("cegos", " ".join(em(q, 'ApplySpellRES("UVRCEGO",Myself)') for q, *_ in GENTE)), (1000, "uvLog('ETAPA fim') uvLog('fim')")]
 
 
 def lua():

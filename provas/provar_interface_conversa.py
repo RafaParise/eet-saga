@@ -18,6 +18,8 @@ DESFAZ = ("SetCutSceneLite(FALSE)", "EndCutSceneMode()", "UnhideGUI()")  # o que
 INGREDIENTES = {
     "nada": (),
     "esconde-fala": (),  # a chegada ao Vale 1 (ID1006 e EHHROTHC): esconde, conversa com ela escondida, e só depois devolve
+    "pausa": (),  # pausar e despausar, sem nada antes
+    "esconde-pausa": (),  # como o esconde-fala, mas em vez da 2ª conversa só pausa e despausa: previsão do univo-core, lida no motor (dívida em CScreenWorld+0xb08)
     "desfaz": DESFAZ,  # só o desfazer, sem nada antes
     "leve": ("SetCutSceneLite(TRUE)", "Wait(2)", *DESFAZ),
     "esconde": ("HideGUI()", "Wait(2)", *DESFAZ),
@@ -29,6 +31,7 @@ INGREDIENTES = {
 }
 SAI, CHAMA = t.RECRUTA[0], t.RECRUTA[2]
 E = t.r.eval_
+PAUSA = [(3000, "uvLog('pausa') worldScreen:TogglePauseGame(true)"), (6000, "uvLog('despausa') worldScreen:TogglePauseGame(true)"), (3000, "uvLog('pausou e ficou')")]
 # a despedida do Kivan acontece com a interface escondida; quem devolve é outro da equipe, porque a conversa limpa a fila do herói
 ESCONDE_FALA = " ".join(E(x) for x in ("ActionOverride(Player1,HideGUI())", 'ActionOverride("KIVAN",Wait(2))', 'ActionOverride("KIVAN",LeaveParty())', 'ActionOverride("UVT0",Wait(12))', 'ActionOverride("UVT0",UnhideGUI())'))
 
@@ -38,8 +41,11 @@ def fases(casos):
     cap = t.r.eval_('SetGlobal("Chapter","GLOBAL",7)')  # sem o capítulo da rota o mago não aparece
     out = [(base[0][0], base[0][1].replace(cap, "")), base[1]]
     for c in casos:
-        if c == "esconde-fala":
-            out += [(20000, f"uvLog('caso {c}.') " + ESCONDE_FALA), (8000, "uvLog('devolvida')"), CHAMA]
+        if c in ("esconde-fala", "esconde-pausa"):
+            out += [(20000, f"uvLog('caso {c}.') " + ESCONDE_FALA), (8000, "uvLog('devolvida')")] + (PAUSA if c == "esconde-pausa" else []) + [CHAMA]
+            continue
+        if c == "pausa":
+            out += [(3000, f"uvLog('caso {c}.')"), *PAUSA]
             continue
         out += [(6000, f"uvLog('caso {c}.') " + A(*INGREDIENTES[c])), SAI, (CHAMA[0], CHAMA[1])]
     return out + [(3000, "uvLog('fim')")]

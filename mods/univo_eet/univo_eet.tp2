@@ -1208,6 +1208,15 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~idshcut1.bcs~ AND FILE_EXISTS_IN_GAME ~iw
 INCLUDE ~univo_eet/lib/convidados_desarmados.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P50 e P82 (telemetria e parise-linux): na chegada ao Icewind Dale 1 e na volta dos dois, a interface e devolvida tres vezes, e nao uma so. Depois do 1750 e do 1780. Provas: provar_cena_chegada.py (telemetria) e provar_ida_ao_vale.py --tranca (univo-core)
+BEGIN @1519 DESIGNATED 1790 LABEL ~univo_eet-interface-nos-vales~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~id1006.bcs~ AND FILE_EXISTS_IN_GAME ~bg1001.bcs~ AND FILE_EXISTS_IN_GAME ~ar0406.bcs~ @3
+
+INCLUDE ~univo_eet/lib/chegada_do_vale.tph~
+INCLUDE ~univo_eet/lib/volta_do_vale.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

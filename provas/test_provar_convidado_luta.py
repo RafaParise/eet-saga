@@ -4,7 +4,7 @@ import struct
 
 import provar_convidado_luta as m
 
-LOG = "UVREF pausado true\nUVREF ia false\nUVREF ia true\nUVREF acao minsc 3 vida 12\nUVREF acao dynaheir 3 vida 5\nUVREF acao sozinho 0 vida 12\nUVREF acao ligado 134 vida 12\n"
+LOG = "UVREF pausado true\nUVREF acao pausa 0 vida 12\nUVREF acao andou 23 vida 12\nUVREF ia false\nUVREF ia true\nUVREF acao minsc 3 vida 12\nUVREF acao dynaheir 3 vida 5\nUVREF acao sozinho 0 vida 12\nUVREF acao ligado 134 vida 12\n"
 
 
 def boa():
@@ -37,11 +37,15 @@ def test_cada_ordem_desobedecida_aparece():
                           ("minsc", "quem nao foi clicado", lambda s: s["minsc"]["inimigos"].update(TROLL01=200)),
                           ("pocao", "pocao", lambda s: s["pocao"]["quem"]["DYNAHEIR"]["itens"].update(POTN37=6)),
                           ("magia", "magia escolhida", lambda s: s["magia"]["quem"]["DYNAHEIR"]["magias"].update(SPWI112=3)),
-                          ("pausa", "em pausa", lambda s: s["pausa"]["quem"]["MINSC"].update(lugar=(7, 7))),
                           ("andou", "solta a pausa", lambda s: s["andou"]["quem"]["MINSC"].update(lugar=(5, 5)))):
         s = boa()
         muda(s)
         assert any(onde in x for x in m.comparar(s, LOG)), (q, onde)
+
+
+def test_andar_em_pausa_reprova():
+    assert any("em pausa" in x for x in m.comparar(boa(), LOG.replace("pausa 0", "pausa 23")))
+    assert any("em pausa" in x for x in m.comparar(boa(), LOG.replace("pausado true", "pausado false")))
 
 
 def test_roteiro_que_nao_desliga_reprova():

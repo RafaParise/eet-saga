@@ -103,3 +103,8 @@ def test_devolvida_conta_o_buraco_e_nao_o_menu_que_fechou():
 
 def test_olha_a_barra_por_mais_de_15_segundos():
     assert [ms for ms, f in c.fases(2, "x") if "KNOW_HROTHGAR') ~= 1" in f] == [20000, 20000]
+
+
+def test_a_conta_da_interface_que_valia_em_cada_chegada():
+    assert c.dividas("UVREF divida 0 false\nUVREF armou\nUVREF divida 1 false\nUVREF armou\nUVREF armou\n") == ["0 false", "1 false", "1 false"]
+    assert c.dividas("UVREF armou\n") == [None]

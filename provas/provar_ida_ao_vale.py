@@ -4,7 +4,7 @@
 É a provar_viagem.py da EET (a conversa com o Maladernoth, a cena de ida e a de volta do próprio jogo) com mais cinco ao lado: Minsc e Dynaheir como
 7º e 8º, e o familiar do protagonista e de dois criados. Um dos familiares leva um item de marca. Confere em cada parada quem está com a equipe,
 e na volta: vida, itens e dono de cada um, e a equipe pelas mesmas contas da prova da EET.
-Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--escape ida|volta] [--tranca] [--consertado] [--desarmados] [--recruta volta|antes] [--espera S] [--so-comparar]     ~4 min
+Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-convidados] [--sem-familiares] [--deixados] [--escape ida|volta] [--tranca] [--consertado] [--desarmados] [--recruta volta|antes|pausa] [--espera S] [--sem-divida] [--so-comparar]     ~4 min
      --segunda: Athkatla e Icewind Dale 2 (IW1000); sem ela, Barba de Ulgoth e Icewind Dale 1 (ID1006)
      --mochila: o familiar do 2º viaja guardado na mochila do dono
      --sem-convidados, --sem-familiares: controle, para saber de quem é o defeito
@@ -12,6 +12,8 @@ Uso: python3 provar_ida_ao_vale.py COPIA DESTINO [--segunda] [--mochila] [--sem-
      --escape ida|volta: aperta Escape de segundo em segundo na tela preta da ida ou na cena da volta, como um jogador impaciente
      --tranca: esconde a interface logo depois do conserto da EET, como na partida que travou; --consertado: joga com o volta_do_vale.tph posto só durante a prova
      --recruta volta: depois da volta o Kivan sai da equipe e é chamado de novo pela conversa dele (P177: relato de conversa de recrutar quebrada depois do Icewind Dale)
+     --recruta pausa: depois da volta, em vez da conversa, só pausa e despausa duas vezes (previsão do univo-core, lida no motor: a despausa também cobra a dívida)
+     --sem-divida: joga com o chegada_sem_divida.tph posto só durante a prova
      --recruta antes: o controle, sem viagem nenhuma (~2 min); --espera S: segundos entre a volta e a despedida (26/12: logo depois, a conversa levou a interface embora em 2 de 2)
      --desarmados: joga com o convidados_desarmados.tph (P23): os dois convidados chegam sem nada, o que levavam está no baú da equipe, e o Khalid parado na praça, que não é convidado, fica com o dele
 Saída 0 = os cinco foram e voltaram iguais; 1 = sumiu ou mudou algo; 2 = a partida não chegou lá
@@ -71,6 +73,9 @@ def extras(convidados=True, familiares=True, deixados=False, capitulo=""):
 RECRUTA = [(12000, r.eval_('ActionOverride("KIVAN",LeaveParty())')), (6000, p.OLHA + r.eval_("SaveGame(1)")),
            (14000, "uvAcha = {'devêssemos nos reunir'} " + r.eval_('ActionOverride("KIVAN",StartDialogNoSet(Player1))')), (6000, p.OLHA + r.eval_("SaveGame(1)"))]
 
+PAUSA = [(3000, "uvLog('pausa') worldScreen:TogglePauseGame(true)"), (6000, "uvLog('despausa') worldScreen:TogglePauseGame(true)"),
+         (3000, "uvLog('pausa') worldScreen:TogglePauseGame(true)"), (12000, "uvLog('despausa') worldScreen:TogglePauseGame(true)")]
+
 
 def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False, desarmados=False, recruta="", espera=0):
     base = [x for x in vi.fases(rota) if x[1]]  # a da EET ganhou uma fase vazia em 26/12, 19h13, e as minhas mudaram de número sem aviso
@@ -98,7 +103,7 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False,
     if desarmados:  # nasce já na praça: criado antes, ficaria na área em que o save começa (p23 v1, 26/12)
         marca += f" C:CreateCreature('{PARADO}4') " + em(PARADO, "MakeGlobalOverride()", "SetNumTimesTalkedTo(1)", "ClearActions(Myself)", *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")))
     tudo = [base[0], *extras(convidados, familiares, deixados, antes), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
-    return tudo[:-1] + [(1000 * espera + 500, "uvLog('respira')")] + RECRUTA + tudo[-1:] if recruta else tudo
+    return tudo[:-1] + [(1000 * espera + 500, "uvLog('respira')")] + (PAUSA if recruta == "pausa" else RECRUTA) + tudo[-1:] if recruta else tudo
 
 
 # esconde a interface logo depois de o conserto da EET rodar: o mesmo estado da partida que travou. Com ela escondida, o relógio da prova também para
@@ -175,12 +180,13 @@ def passos(rota, mochila=False, escape="", recruta=""):
         f = lambda n: f"log:UVREF.fase.{n}[.] " * 4  # noqa: E731
         return (v.ABRE + f(3) + "espera:4 foto:despede " + f(4) + "espera:3 saves:saiu,0 " + f(5) + "espera:2 foto:chama " + f(6) + "espera:3 foto:recrutado saves:recrutado,0 " + f(7)).split()
     k = len(extras()) + 1  # a última fase antes da viagem
+    pausa = "".join(f"log:UVREF.fase.{k + n}[.] " * 2 for n in range(9, 14)) + "espera:3 foto:pausou " + f"log:UVREF.fase.{k + 14}[.] " * 2
     aperta = "tecla:Escape espera:1 "  # o jogador impaciente: Escape de segundo em segundo
     fase = lambda n, vezes=4: f"log:UVREF.fase.{n}[.] " * vezes  # noqa: E731
     return (v.ABRE + fase(1) + fase(k + 1) + fase(k + 3) + "espera:3 foto:antes saves:antes,0 " + fase(k + 4) + "espera:6 foto:conversa4 " + (aperta * 20 if escape == "ida" else "espera:20 ")
             + f"pula:UVREF.fase.{k + 5}[.] espera:3 foto:chegada saves:chegada,0 pula:UVREF.fase.{k + 6}[.] " + (fase(k + 7, 1) + aperta * 25 + "espera:15 " if escape == "volta" else fase(k + 7) + "espera:45 ") + "foto:voltando espera:25 foto:voltou "
             + fase(k + 8) + "espera:3 foto:volta saves:volta,0 "
-            + (fase(k + 9) + fase(k + 10) + "espera:4 foto:despede " + fase(k + 11) + "espera:3 saves:saiu,0 " + fase(k + 12) + "espera:2 foto:chama " + fase(k + 13) + "espera:3 foto:recrutado saves:recrutado,0 " + fase(k + 14) if recruta else fase(k + 9))).split()
+            + (fase(k + 9) + fase(k + 10) + "espera:4 foto:despede " + fase(k + 11) + "espera:3 saves:saiu,0 " + fase(k + 12) + "espera:2 foto:chama " + fase(k + 13) + "espera:3 foto:recrutado saves:recrutado,0 " + fase(k + 14) if recruta == "volta" else pausa if recruta else fase(k + 9))).split()
 
 
 def locais(b):
@@ -299,8 +305,9 @@ def main(argv=None):
     ap.add_argument("--tranca", action="store_true")
     ap.add_argument("--consertado", action="store_true")
     ap.add_argument("--desarmados", action="store_true")
+    ap.add_argument("--sem-divida", action="store_true")
     ap.add_argument("--espera", type=int, default=0)
-    ap.add_argument("--recruta", choices=("volta", "antes"), default="")
+    ap.add_argument("--recruta", choices=("volta", "antes", "pausa"), default="")
     ap.add_argument("--conserto", type=Path, default=Path(__file__).with_name("convidados_desarmados.tph"), help="outro .tph no lugar do convidados_desarmados.tph, com --desarmados")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
@@ -314,6 +321,8 @@ def main(argv=None):
         troca = {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("volta_do_vale.tph"), ("bg1001", "ar0406")).items()} if a.consertado else {}
         if a.desarmados:
             troca |= {n if "." in n else f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, a.conserto, ("idshcut1", "iwshcut1"), outros=("fciwdelm.dlg",), juntos=("pdialog.2da",)).items()}
+        if a.sem_divida:
+            troca["ehhrotht.bcs"] = rc.consertar(a.copia, Path(__file__).with_name("chegada_sem_divida.tph"), ("ehhrotht",))["ehhrotht"][0]
         onde = {n: next(x for x in (a.copia / "override").iterdir() if x.name.lower() == n) for n in troca}
         velhos = {n: x.read_bytes() for n, x in onde.items()}
         try:
@@ -350,7 +359,7 @@ def main(argv=None):
         ruim.append(f"a interface sumiu depois da volta e não voltou em {sem} s de jogo")
     if a.desarmados:
         ruim += no_bau(gente, {k: x["baus"] for k, x in lidas.items()}, rota["de"])
-    if a.recruta:
+    if a.recruta == "volta":
         idas = [v.ultimo(a.destino / "partida" / x) for x in ("saiu", "recrutado")]
         ruim += recrutou(*(p.ler(s) if s else None for s in idas))
     ruim += ["Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]
