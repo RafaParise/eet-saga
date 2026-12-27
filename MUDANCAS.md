@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Bateria em jogo na montagem final: 81 provas em duas cópias, na fila de vagas e com as bibliotecas
 - O 1940 fica
 - Onde ler as viagens e as 23 provas
 - Leva 1930, 1940 e 1950 por cima; o que fazer depois do FIM

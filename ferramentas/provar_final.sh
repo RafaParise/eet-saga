@@ -17,14 +17,14 @@ ABRIU=$HOME/.cache/eet-p168
 # as leituras entram uma por nucleo: soltas todas juntas com o PC cheio, 26 de 60 estouraram os 15 min sem terem rodado (26/12, carga 160). O prazo so conta depois de entrar, e quem estoura tenta mais uma vez
 MODO=${1:-}; LUGARES=$(mktemp -u); mkfifo "$LUGARES" && exec 7<>"$LUGARES" && rm -f "$LUGARES"; for _ in $(seq "$(nproc)"); do echo >&7; done
 r() { local n=$1 s k _l; shift; mkdir -p "$ABRIU/abertos/$n"; echo 125 > "$Q/$n.saida"; read -r _l <&7
-  for k in 1 2; do UVABRIU_SO="$ABRIU/abriu.so${BIBLIOTECAS:+ $BIBLIOTECAS}" UVABRIU=$ABRIU/abertos/$n timeout 900 "$@" > "$Q/$n.txt" 2>&1 </dev/null 7>&-; s=$?; [ $s = 124 ] && [ "$MODO" = leitura ] || break; done
+  for k in 1 2; do UVABRIU_SO="$ABRIU/abriu.so${BIBLIOTECAS:+ $BIBLIOTECAS}" UVABRIU=$ABRIU/abertos/$n ${VAGA:-} timeout 900 "$@" > "$Q/$n.txt" 2>&1 </dev/null 7>&-; s=$?; [ $s = 124 ] && [ "$MODO" = leitura ] || break; done
   # partida que passa sem escrever nada nao jogou: em 26/12 a saidas-jogo recebeu um caso que nao existe e "passou" em 3 s
-  [ "$MODO" = jogo ] && [ $s = 0 ] && ! grep -q "[^[:space:]]" "$Q/$n.txt" && { echo "sem prova: saiu 0 sem escrever nada" > "$Q/$n.txt"; s=2; }
+  [ "$MODO" = jogo ] && [ $s = 0 ] && ! grep -vE "^(vaga as|saida [0-9]+ as) " "$Q/$n.txt" | grep -q "[^[:space:]]" && { echo "sem prova: saiu 0 sem escrever nada" > "$Q/$n.txt"; s=2; }
   echo >&7; echo $s > "$Q/$n.saida"; echo "$n: saida $s"; [ $s = 0 ] || ruim=1; }
 # maquina cheia faz a partida perder os cliques (23/12: 3 provas "falharam" com carga 39 e a troca cheia)
 folga() { for _ in $(seq 60); do
     awk -v n="$(nproc)" -v l="$(cut -d' ' -f1 /proc/loadavg)" '/^MemAvailable/ {exit !($2 > 2000000 && l < n)}' /proc/meminfo && return; sleep 10; done; echo "sem folga em 10 min: vai assim mesmo"; }
-rj() { local antes=$ruim k; for k in 1 2 3; do ruim=$antes; folga; r "$@"; case $(cat "$Q/$1.saida") in 2|124) ;; *) return 0 ;; esac; done; }
+rj() { local antes=$ruim k; for k in 1 2 3; do ruim=$antes; folga; r "$@"; case $(cat "$Q/$1.saida") in 2|3|124) ;; *) return 0 ;; esac; done; }
 F=ferramentas; E=$HOME/Projetos/univo-core/entregas-eet
 # ui.menu entra pelo conteudo, sem data: as provas o trocam e devolvem byte a byte
 digital() { (cd "$1" && { find . -type f ! -iname '*.log' ! -path ./override/ui.menu -printf '%P %s %T@\n' | LC_ALL=C sort; sha256sum override/ui.menu; } | sha256sum | cut -d' ' -f1); }
@@ -44,6 +44,7 @@ jogo)
   [[ $(basename "$COPIA") == _prova* && -d $COPIA ]] || { echo "falta a copia $COPIA"; exit 2; }
   EQ=$(find "$HOME/Jogos/_saves-do-windows" -type d -path '*Morte De Gorion*/000000007-(Rafael Parise)-Pr*' | sort | head -1)
   # as bibliotecas do jogo de verdade (convidados e desarme): sem elas o P23 deu 0 na prova e falhou no jogo (27/12)
+  VAGA=$HOME/.cache/eet-vaga.sh  # a fila de 3 partidas da maquina, por fora do prazo de 15 min; 3 = sem vaga, tenta de novo
   BIBLIOTECAS=$(env -u LD_PRELOAD python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import crash_eet; print(crash_eet.com_convidados(sys.argv[2]).get("LD_PRELOAD", ""))' "$F" "$COPIA" | tail -1); echo "bibliotecas: ${BIBLIOTECAS:-nenhuma}"
   TODAS="mapa racas paladino importado kits-jogo dominios subraca hla objetos classes unidas pericias tela cancelar arma reforma lote dispensados passagem semkit familiar convite compra soltos guia avisos viagem viagem2 vale2 fossos fimdovale trono arca volta falas espera magia_iwd edicao som quadros surtos formas progressao duplas corpos racas-jogo corpo-fica estalagem depois porta cancoes aprender recrutaveis-nivel rupert mira golpes-jogo arco criaturas-jogo magias-novas ocultos-jogo cria-cores cria-grupo cria-manto6 cria-manto7 cria-manto8 justica opcoes estresse-itens"
   tem 1180 && TODAS="$TODAS inacabados-jogo"
