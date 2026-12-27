@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P289: compra contada por criatura, que enxerga convidado (a area não enxerga); sondar_gatilhos.py; P19 conferido no ingles
 - P19: dez falas do Icewind Dale 2 para a próxima montagem ("No." virou Nº ou Número; mongez)
 - P289: prefixo uvj (uvn era de 114 magias nossas) e compra por convidado contada
 - P289: partida da volta; aceita_tinta le todos os movimentos

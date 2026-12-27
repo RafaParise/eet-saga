@@ -29,6 +29,9 @@ CASOS = {
     "mo2": [gente(13, "SW2H01"), gente(14, "SW1H07"), gente(15, ESPADA), gente(13, *pc.ARCO), ("humano do jogo, para comparar", 0x6100, 1, ("SW2H01",), PELE)],
     # a funda usa um desenho so dela (SS): o do vampiro veio com os numeros das cores trocados (27/12)
     "funda": [gente(15, *FUNDA), gente(15, ESPADA), gente(14, *FUNDA), gente(10, *FUNDA), ("humano do jogo, para comparar", 0x6100, 1, FUNDA, PELE)],
+    "balas": [(f"funda, {n}", 0x6100, 1, ("SLNG01", n), PELE) for n in ("BULL09", "FORCE", "Z0BULL86", "BULL08", "XBULL03")],  # bala_na_cor.tph instalado
+    "flechas": [(f"arco, {n}", 0x6100, 1, ("BOW01", n), PELE) for n in ("AROW01", "AROW04", "AROW08", "AROW15", "AROW10")],  # flecha_na_cor.py instalado
+    "flechas2": [(f"arco, {n}", 0x6100, 1, ("BOW01", n), PELE) for n in ("AROW08", "AROW15", "AROW01", "AROW03", "AROW09")],
     # P295 e P296: a cor que a municao traz (efeito 7, lugar 16 a 22) pinta a arma na mao? A mesma arma com municao de cor e sem
     "municao": [("funda, bala comum", 0x6100, 1, ("SLNG01", "BULL01"), PELE), ("funda, bala 05", 0x6100, 1, ("SLNG01", "BULL05"), PELE),
                 ("besta, virote comum", 0x6100, 1, ("XBOW01", "BOLT01"), PELE), ("besta, virote 03", 0x6100, 1, ("XBOW01", "BOLT03"), PELE), ("funda, bala 05", 0x6101, 1, ("SLNG01", "BULL05"), PELE)],
@@ -58,7 +61,7 @@ def main(argv=None):
     if not copia.name.startswith("_prova"):
         ap.error("so em copia _prova-*")
     pc.CASOS, pc.JUNTOS = CASOS, 1
-    pc.LUGAR = {**pc.LUGAR, "UVVC": "SLOT_ARMOR", "UVVM": "SLOT_ARMOR", "BULL": "SLOT_AMMO", "BOLT": "SLOT_AMMO"}
+    pc.LUGAR = {**pc.LUGAR, "UVVC": "SLOT_ARMOR", "UVVM": "SLOT_ARMOR", "BULL": "SLOT_AMMO", "BOLT": "SLOT_AMMO", "FORC": "SLOT_AMMO", "Z0BU": "SLOT_AMMO", "XBUL": "SLOT_AMMO"}
     pc.LIVRES = {**pc.LIVRES, COURO: "LEAT01", MALHA: "CHAN01", MANTO: "CLCK15"}
     pede = [str(copia), str(o.destino), "--casos", o.casos]
     if o.so_folha:

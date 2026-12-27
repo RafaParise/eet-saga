@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """provar_itens_do_norte.py - P289, em partida, numa COPIA com o componente 1970: na volta de cada Icewind Dale, o que nao veio aparece a venda, uma vez so, e o que veio nao (univo-core, 27/12/2026)
-A equipe recebe um item do Norte de cada viagem (o que VEIO), a volta e avisada pela variavel de verdade (UVVOLTOU1, UVVOLTOU2) e a conta e a do jogo. Depois ela passa por uma loja de cada jogo:
+A equipe recebe um item do Norte de cada viagem (o que VEIO), a volta e avisada pela variavel de verdade (UVVOLTOU1, UVVOLTOU2) e a conta e a do jogo (uma criatura, a cada 6 s: por isso as esperas). Depois ela passa por uma loja de cada jogo:
 Ferraria (BG1, onde COMPRA um item pela tela), Waizahb (SoD), Ribald (BG2) e a taverna de Saradush (ToB). As lojas sao lidas DENTRO do save (BALDUR.SAV), por codigo:
 cada copia esperada uma vez, nem a mais nem repetida; o que veio e o comprado em nenhuma; encomenda em nenhuma.
 Com --controle a copia do jogo NAO tem o componente: nada do Norte pode aparecer.
@@ -46,11 +46,11 @@ def escolher(tph, l):
 def fases(veio1, veio2, nome):
     vai = lambda a: f"uvC:MoveToArea('{a.upper()}')"  # noqa: E731
     x = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (3000, E("GiveGoldForce(400000)") + f" uvC:CreateItem('{veio1}')"), (30000, E('SetGlobal("UVVOLTOU1","GLOBAL",1)') + " " + vai(VOLTA[1])),
-         (14000, vai(VISITA[0][1])), (5000, "game:SelectAll() uvC:CreateCreature('ribald')"), (4000, E('ActionOverride("ribald",StartStore("taerum",Player1))')), (1500, f"uvMarca([[{nome}]])"),
-         (1500, "if store and store.storeItems then storeScreen:OnBuyItemButtonClick() end"), (9000, "uvLog('comprou.')"), (8000, E("SaveGame(1)") + " uvLog('salvou1.')"),
+         (30000, vai(VISITA[0][1])), (5000, "game:SelectAll() uvC:CreateCreature('ribald')"), (4000, E('ActionOverride("ribald",StartStore("taerum",Player1))')), (1500, f"uvMarca([[{nome}]])"),
+         (1500, "if store and store.storeItems then storeScreen:OnBuyItemButtonClick() end"), (9000, "uvLog('comprou.')"), (20000, "uvLog('espera.')"), (8000, E("SaveGame(1)") + " uvLog('salvou1.')"),
          (2000, f"uvC:CreateItem('{veio2}')"), (45000, E('SetGlobal("UVVOLTOU2","GLOBAL",1)') + " " + vai(VOLTA[2]))]
     for k, (_, area, _loja) in enumerate(VISITA[1:], 2):
-        x += [(20000, vai(area)), (8000, E("SaveGame(1)") + f" uvLog('salvou{k}.')")]
+        x += [(40000, vai(area)), (8000, E("SaveGame(1)") + f" uvLog('salvou{k}.')")]
     return x + [(1000, "uvLog('fim.')")]
 
 

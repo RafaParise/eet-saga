@@ -78,7 +78,7 @@ def comparar(s, itens, onde, copias):
         ruim.append(f"a conta nao fechou: UVNORTE1 = {d['var'].get('uvnorte1')}")
     veio = {i for i in itens if d["var"].get(copias[i]) == 99}
     ruim += [f"{q}: {i} veio e nao foi contado" for q, i in VEIO.items() if i not in veio]
-    ruim += [f"{i} contado como vindo, e nao veio" for i in sorted(veio - set(VEIO.values()))]
+    ruim += [f"{i} contado como vindo, e nao veio" for i in sorted(veio - set(VEIO.values()) - {GEMEO[1]})]  # o gemeo conta como vindo: e a regra
     fora = veio | {GEMEO[1]}
     fim = s[PARADAS[-1]]
     for x, area in enumerate(VISITAS):

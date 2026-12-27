@@ -99,5 +99,15 @@ def test_roteiros_chegam(jogo):
     antes, fim, itens, _, _ = jogo
     todos = b"".join(fim[0][f"{a}.bcs"] for a in {*AREA.values()})
     assert b"uvnorte" in fim[0]["bg1001.bcs"] and b"uvnorte" in fim[0]["ar0406.bcs"] and fim[0]["uvnorte.cre"][0x248:0x250] == b"uvnorte\0"
-    assert [c for c, _, _ in itens if todos.count(f'"{c}"'.encode()) < 2] == []
+    assert [c for c, _, _ in itens if f'"{c}"'.encode() not in todos or f'"{c}"'.encode() not in fim[0]["uvnortc.bcs"]] == []
+    assert fim[0]["uvnortc.cre"][0x248:0x250] == b"uvnortc\0" and all(b"uvnortc" in fim[0][f"{a}.bcs"] for a in AREA.values())
     assert all(fim[0][f"{a}.bcs"].endswith(antes[f"{a}.bcs"].split(b"\n", 1)[1]) for a in {*AREA.values(), "ar0406"})
+
+
+def test_convidado_so_se_ve_de_uma_criatura():
+    """medido em partida: o roteiro de area nao enxerga [FAMILIAR], e Nearest([FAMILIAR]) nunca acha ninguem"""
+    t = TPH.read_text(encoding="utf-8")
+    assert not re.search(r"(?<![A-Za-z])Nearest\(", t)
+    blocos = dict(re.findall(r"<<<<<<<< \.\.\./uvn-(\w+)\.baf\n(.*?)>>>>>>>>", t, re.S))
+    assert sorted(n for n, b in blocos.items() if "[FAMILIAR]" in b) == ["uvnortc", "uvnorte"]
+    assert all('Global("UVNORC","GLOBAL",' in q for n, b in blocos.items() if n not in ("uvnorte", "uvnortc") for q in b.split("\nEND") if "AddStoreItem" in q)

@@ -43,7 +43,9 @@ def jogo(copia, recursos):
     with tempfile.TemporaryDirectory(prefix="weidu-", dir=RAM if RAM.is_dir() else None) as t:
         t = Path(t)
         for x in copia.iterdir():
-            if x.name.lower() not in ("override", "weidu.log"):
+            if x.name.lower() == "weidu.conf":  # o WeiDU regrava este com o --use-lang: por atalho, mudava o do jogo (27/12)
+                (t / x.name).write_bytes(x.read_bytes())
+            elif x.name.lower() not in ("override", "weidu.log"):
                 (t / x.name).symlink_to(x)
         (t / "override").mkdir()
         for x in os.scandir(copia / "override"):
@@ -64,18 +66,32 @@ def ler(pasta, recursos, limite=100):
         return {x.name.upper(): x.read_bytes() for x in Path(s).iterdir() if x.is_file() and x.suffix.lower() != ".debug"}
 
 
+def pode_direto(pasta):
+    """o pedido direto regrava o weidu.conf da pasta: so numa copia de prova, e nunca na congelada"""
+    n = Path(pasta).resolve().name
+    return n.startswith("_prova-") and not n.startswith("_prova-congelada")
+
+
 def main(a):
     if len(a) < 3 or a[0] != "conferir":
         print(__doc__)
         return 2
+    if not pode_direto(a[1]):
+        print("recusado: conferir chama o WeiDU na propria pasta; use uma copia _prova-*, nunca a congelada nem o jogo dele")
+        return 2
     recursos = [x if "." in x else f"{x}.bcs" for x in a[2:]]
     with jogo(a[1], recursos) as j:
         rapido = ler(j, recursos)
+    conf = next((x for x in Path(a[1]).iterdir() if x.name.lower() == "weidu.conf"), None)
+    antes = conf.read_bytes() if conf else None
     try:
         direto = ler(Path(a[1]).resolve(), recursos, 300)
     except subprocess.TimeoutExpired:
         print("SEM PROVA: o WeiDU direto no jogo não acabou em 5 min")
         return 2
+    finally:
+        if conf:
+            conf.write_bytes(antes)
     rapido, direto = ({n: CABECA.sub(b"", b) for n, b in x.items()} for x in (rapido, direto))
     ruim = sorted(n for n in {*rapido, *direto} if rapido.get(n) != direto.get(n))
     print(f"{len(direto)} textos; diferentes: {ruim or 'nenhum'}")

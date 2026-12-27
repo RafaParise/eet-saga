@@ -5,7 +5,9 @@ O que se vende e uma COPIA (uvj001...), e so ela leva a frase: no original, a eq
 O motor nao tem gatilho "a loja ainda tem o item". Por isso, uma variavel por item, UVJ001...:
   0 nao veio | 11 a 14 a venda no BG1, SoD, BG2, ToB | 99 veio na volta, ou ja foi comprado
 Na volta, uma criatura invisivel (uvnorte) anota o que veio, da equipe e dos convidados, e so entao fecha a conta: UVNORTE1 = 1 (1a viagem), UVNORTE2 = 1 (2a). 5 = contando.
-Na area de cada loja: item comprado vira 99; item que falta por nesta loja entra (AddStoreItem). O nao comprado passa assim ao jogo seguinte.
+Na area de cada loja, a cada 6 s, outra criatura (uvnortc) nasce ao lado do Player1, marca 99 no que a equipe ou um convidado comprou, poe em UVNORC o numero da area e some;
+so depois disso o que falta por nesta loja entra (AddStoreItem). O nao comprado passa assim ao jogo seguinte.
+Medido em partida (sondar_gatilhos.py, 27/12/2026): o roteiro de AREA nao enxerga [FAMILIAR], so quem tem corpo na area; e Nearest([FAMILIAR]) nunca acha ninguem: o mais proximo e [FAMILIAR].
 Uso: python3 ferramentas/gerar_itens_do_norte.py JOGO|LISTA.json [--conferir]     LISTA: a saida de itens_do_norte.py --json (o JOGO leva 20 s); --conferir: nao grava; saida 1 se o componente nao e o que a lista manda
 """
 import argparse
@@ -26,7 +28,7 @@ AREA = {"taerum": "bg3301", "ulgoth": "bg1001", "highhedg": "bg3202", "bdwaizah"
 VOLTA = {1: ("bg1001", "IWD1"), 2: ("ar0406", "IWD2")}
 PREFIXO = "uvj"  # uvn102 a uvn620 ja sao 114 magias nossas (achado do univo-core); o save guarda este nome: nao trocar depois de entrar na versao do Rafael
 FRASE1 = 1547  # a 1a frase no setup.tra
-PERTO = ["Nearest", "SecondNearest", "ThirdNearest", "FourthNearest", "FifthNearest", "SixthNearest"]  # dois convidados e os familiares da equipe
+PERTO = ["[FAMILIAR]", *(f"{q}Nearest([FAMILIAR])" for q in ("Second", "Third", "Fourth", "Fifth", "Sixth"))]  # dois convidados e os familiares da equipe
 
 
 def grupo(tipo):
@@ -85,9 +87,9 @@ def roteiros(out):
     iguais = {x["arquivo"]: [y["arquivo"] for y in out if y["igual_a"] == x["arquivo"] and not y["encomenda"]] for x in venda}
     gem = gemeos(set(iguais))
     def com_eles(ks):  # a equipe (e a bolsa, se o motor olhar) ou um convidado, que tem alianca de familiar
-        tem = [f'PartyHasItem("{i}")' for i in ks] + [f'HasItem("{i}",{q}([FAMILIAR]))' for i in ks for q in PERTO]
+        tem = [f'PartyHasItem("{i}")' for i in ks] + [f'HasItem("{i}",{q})' for i in ks for q in PERTO]
         return [f"OR({len(tem)})", *("  " + t for t in tem)]
-    conta, areas = "", {}
+    conta, compra, areas = "", "", {}
     for v, (area, jogo) in VOLTA.items():
         areas[area] = bloco([g(f"UVVOLTOU{v}", 1), g(f"UVNORTE{v}", 0)], [g(f"UVNORTE{v}", 5, "SetGlobal"), 'CreateCreatureObject("uvnorte",Player1,0,0,0)'])
         for x in venda:
@@ -104,16 +106,24 @@ def roteiros(out):
             e = ESTADO[j]
             outros, tira = gem.get(x["arquivo"], ((), ()))
             venda_aberta = [g(c.upper(), 10, "GlobalGT"), g(c.upper(), 99, "GlobalLT")]
-            t = bloco([*venda_aberta, *com_eles([c])], [g(c.upper(), 99, "SetGlobal"), *(f'RemoveStoreItem("{q}","{i}",1)' for q, i in tira)])
+            if j == x["vende"]:  # uma vez por item, seja qual for a loja em que ele esta
+                compra += bloco([*venda_aberta, *com_eles([c])], [g(c.upper(), 99, "SetGlobal"), *(f'RemoveStoreItem("{q}","{i}",1)' for q, i in tira)], False)
+            t = ""
             for i in outros:  # a equipe ja tem o mesmo unico com outro codigo
                 t += bloco([*venda_aberta, g(f"uv_ja_{i}", 1)], [g(c.upper(), 99, "SetGlobal"), f'RemoveStoreItem("{s}","{c}",1)'])
-            t += bloco([g(c.upper(), e, "GlobalLT"), *([f"OR({len(abre)})"] if len(abre) > 1 else []), *abre, *(g(f"uv_ja_{i}", 0) for i in outros)],
+            t += bloco([g("UVNORC", list(AREA.values()).index(AREA[s]) + 1), g(c.upper(), e, "GlobalLT"), *([f"OR({len(abre)})"] if len(abre) > 1 else []), *abre, *(g(f"uv_ja_{i}", 0) for i in outros)],
                        [g(c.upper(), e, "SetGlobal"), f'AddStoreItem("{s}","{c}",{QUANTOS.get(x["arquivo"], 1)},1)'])
             areas[AREA[s]] = areas.get(AREA[s], "") + t
-    return {"uvnorte": conta, **areas}, n
+    for a in dict.fromkeys(AREA.values()):
+        k = list(AREA.values()).index(a) + 1
+        compra += bloco([f'AreaCheck("{a.upper()}")'], [g("UVNORC", k, "SetGlobal"), "DestroySelf()"], False)
+        areas[a] = areas.get(a, "") + bloco(["OR(2)", *("  " + g(f"UVNORTE{v}", 1) for v in VOLTA), '!GlobalTimerNotExpired("UVNORT","GLOBAL")'],
+                                            ['SetGlobalTimer("UVNORT","GLOBAL",6)', 'CreateCreatureObject("uvnortc",Player1,0,0,0)'])
+    return {"uvnorte": conta, "uvnortc": compra + bloco(["True()"], ["DestroySelf()"], False), **areas}, n
 
 
 QUANTOS = {}
+CONTAM = ("uvnorte", "uvnortc")  # as criaturas sem corpo: a da volta e a da compra
 
 
 def componente(out):
@@ -161,17 +171,13 @@ ACTION_FOR_EACH uv_tab IN itemexcl tooltip itemdial BEGIN
     END
   BUT_ONLY
 END
-COPY_EXISTING ~cutspy.cre~ ~override/uvnorte.cre~
-  WRITE_ASCII 0x248 ~uvnorte~ #8
-  WRITE_ASCII 0x280 ~uvnorte~ #32
-COMPILE EVALUATE_BUFFER ~.../uvn-uvnorte.baf~ DESTINATION ~override~
 """
+    for q in CONTAM:
+        t += f"COPY_EXISTING ~cutspy.cre~ ~override/{q}.cre~\n  WRITE_ASCII 0x248 ~{q}~ #8\n  WRITE_ASCII 0x280 ~{q}~ #32\nACTION_IF NOT FILE_EXISTS_IN_GAME ~{q}.bcs~ BEGIN EXTEND_TOP ~{q}.bcs~ ~.../uvn-{q}.baf~ END\n"
     t = t.replace("@@ITENS@@", " ".join(f"~{n[x['arquivo']]} {x['arquivo']}~" for x in venda))
-    t = t.replace("COMPILE EVALUATE_BUFFER ~.../uvn-uvnorte.baf~ DESTINATION ~override~\n", "EXTEND_TOP ~uvnorte.bcs~ ~.../uvn-uvnorte.baf~\n")
     for nome in baf:
-        if nome != "uvnorte":
+        if nome not in CONTAM:
             t += f"ACTION_IF NOT FILE_EXISTS_IN_GAME ~{nome}.bcs~ BEGIN FAIL ~falta o roteiro {nome}~ END\nACTION_IF NOT FILE_CONTAINS_EVALUATED (~{nome}.bcs~ ~UV\\(NORTE\\|J[0-9]\\)~) BEGIN EXTEND_TOP ~{nome}.bcs~ ~.../uvn-{nome}.baf~ END\n"
-    t = t.replace("EXTEND_TOP ~uvnorte.bcs~", "ACTION_IF NOT FILE_EXISTS_IN_GAME ~uvnorte.bcs~ BEGIN EXTEND_TOP ~uvnorte.bcs~").replace("~.../uvn-uvnorte.baf~\n", "~.../uvn-uvnorte.baf~ END\n")
     return t, "".join(f"@{FRASE1 + i} = ~{f}~\n" for i, f in enumerate(frases))
 
 
