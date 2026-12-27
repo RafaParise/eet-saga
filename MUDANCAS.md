@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P126 e P134 fechados na versão final com foto
 - P289: compra na tela provada em quatro lojas, em cópia
 - Versão com a cor certa em prova
 - P97 conferido na versão final; martelos do Norte ferem aliados, medido em jogo

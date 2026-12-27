@@ -186,6 +186,29 @@ def barram(j, tiros):
     return {t: sorted(x) for t, x in out.items()}
 
 
+def efeitos(j, tiros):
+    """{tiro: {arquivo: [83, 197]}}: so os efeitos que o arquivo tem mesmo contra aquele tiro"""
+    out = {t: {} for t in tiros}
+    for t, quem in barram(j, tiros).items():
+        for x in quem:
+            nome, e = x.upper().split(".")
+            p = j.k.ov.get(f"{nome}.{e}")
+            b = p.read_bytes() if p else j.k.ler(nome, cb.ITM if e == "ITM" else 0x3EE)
+            ops = {struct.unpack_from("<H", b, o)[0] for o in range(struct.unpack_from("<I", b, 0x6A)[0], len(b) - 47, 48) if struct.unpack_from("<i", b, o + 8)[0] + 1 == t}
+            out[t][x] = sorted(ops & {83, 197})
+    return out
+
+
+def herda(barra, novos):
+    """o trecho do .tph em que quem barra (83) ou devolve (197) o tiro antigo faz o mesmo com o novo. Cada arquivo se abre uma vez so: abrir a cada tiro custava minutos. novos = {nome: tiro antigo}"""
+    L = ["ACTION_IF NOT uv_ja BEGIN"]
+    for x in sorted({x for l in barra.values() for x in l}):
+        L += [f"  ACTION_IF FILE_EXISTS_IN_GAME ~{x}~ BEGIN", f"    COPY_EXISTING ~{x}~ ~override~"]
+        L += [f"      LPF CLONE_EFFECT INT_VAR silent = 1 match_opcode = {op} match_parameter2 = {t - 1} parameter2 = uv_t_{nome} - 1 END" for nome, t in novos.items() if x in barra[t] for op in barra[t][x]]
+        L += ["    BUT_ONLY", "  END"]
+    return L + ["END"]
+
+
 def componente(j):
     """(texto do .tph, {item: cores})"""
     cs = cores(j) | cores(j, VIROTE)
@@ -193,15 +216,12 @@ def componente(j):
     for c in cs.values():
         if c and c[3]:
             novos.setdefault(c[:3], f"uvt{len(novos):02d}")
-    barra = barram(j, {c[0] for c in novos})
-    L = ["// gerado por entregas-eet/flecha_na_cor.py: a cor de cada flecha e virote na arma (efeito 7, lugares 17 = haste e 18 = pena) e no ar", "MKDIR ~univo_tiro~"]
+    barra = efeitos(j, {c[0] for c in novos})
+    L = ["// gerado por entregas-eet/flecha_na_cor.py: a cor de cada flecha e virote na arma (efeito 7, lugares 17 = haste e 18 = pena) e no ar", "MKDIR ~univo_tiro~", "OUTER_SET uv_ja = FILE_EXISTS_IN_GAME ~uvt00.pro~"]
     for (t, h, p), nome in novos.items():
-        L += [f"ACTION_IF NOT FILE_EXISTS_IN_GAME ~{nome}.pro~ BEGIN", f"  COPY_EXISTING ~{ids[t].lower()}.pro~ ~univo_tiro/{nome}.pro~", f"    WRITE_BYTE 0x126 {p}", f"    WRITE_BYTE 0x128 {h}",
-              f"  ADD_PROJECTILE ~univo_tiro/{nome}.pro~", f"  OUTER_SET uv_n = IDS_OF_SYMBOL(~projectl~ ~{nome}~)"]
-        if barra[t]:
-            L += [f"  ACTION_FOR_EACH uv_quem IN {' '.join(f'~{x}~' for x in barra[t])} BEGIN", "    COPY_EXISTING ~%uv_quem%~ ~override~",
-                  *(f"      LPF CLONE_EFFECT INT_VAR silent = 1 match_opcode = {op} match_parameter2 = {t - 1} parameter2 = uv_n END" for op in (83, 197)), "    BUT_ONLY", "  END"]
-        L += ["END", f"OUTER_SET uv_t_{nome} = IDS_OF_SYMBOL(~projectl~ ~{nome}~) + 1"]
+        L += ["ACTION_IF NOT uv_ja BEGIN", f"  COPY_EXISTING ~{ids[t].lower()}.pro~ ~univo_tiro/{nome}.pro~", f"    WRITE_BYTE 0x126 {p}", f"    WRITE_BYTE 0x128 {h}",
+              f"  ADD_PROJECTILE ~univo_tiro/{nome}.pro~", "END", f"OUTER_SET uv_t_{nome} = IDS_OF_SYMBOL(~projectl~ ~{nome}~) + 1"]
+    L += herda(barra, {nome: c[0] for c, nome in novos.items()})
     for n, c in cs.items():
         if not c:
             continue

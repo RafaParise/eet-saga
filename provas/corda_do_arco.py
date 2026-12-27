@@ -18,7 +18,7 @@ sys.path.append(str(f.EET))
 import flecha_na_corda as fl  # noqa: E402
 
 NOZ = .55  # quanto da coronha, da frente para tras, a corda anda ao carregar (o virote ocupa .65)
-CORDA, CURTA = 7, 9  # tom claro do metal; menos que isso entre as pontas = arco de frente ou escondido
+CORDA, CURTA = 4, 9  # o tom mais claro do metal: no 7 a corda do arco longo comum saia da cor da madeira e sumia no chao (visto em jogo, 27/12); menos que CURTA entre as pontas = arco de frente ou escondido
 ANDAR = ("G1", *(f"G1{i}" for i in range(1, 10)))
 
 

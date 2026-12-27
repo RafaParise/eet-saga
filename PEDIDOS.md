@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 116 |
+| Concluído | 118 |
 | Provado em cópia | 23 |
-| Em andamento | 47 |
+| Em andamento | 45 |
 | Na fila | 26 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 83 |
 | Encerrado | 2 |
 | **Total** | **300** |
 
-## ✅ Concluído (116)
+## ✅ Concluído (118)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -109,6 +109,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P117 | Corrigir erros de movimento: arma que não acompanha a mão, e flecha que não aparece no arco ao mirar (junto do P105) | Na versão final: programa que mede a distância entre mão e arma em cada quadro, lista dos desalinhados em 0 ou com motivo; foto do arqueiro com a flecha na corda |
 | P118 | Mais golpes e movimentos variados para todos, com formas diferentes de lutar por arma (martelo, clava e outras), sem tirar nenhum antigo | Na versão final: docs com o que o motor permite por tipo de arma; golpes novos somados aos antigos e sorteados na luta, em foto ou vídeo; 0 golpe antigo removido |
 | P119 | Gnomo com modelo próprio, diferente do anão (junto do remaster dos modelos, P116), e diferenças distintas entre todas as raças | Na versão final: docs com a tabela raça x classe x gênero dizendo qual corpo cada uma usa; programa em 0 para duas raças jogáveis com o mesmo corpo (arquivos de animação e figura do inventário comparados por conteúdo); gnomo e anão da mesma classe lado a lado em foto, e uma foto com todas as raças |
+| P126 | Todos os personagens e modelos preparados para mostrar todos os tipos de item, com variantes por raça (anões e assim por diante) | Na versão final: programa em 0 para combinação corpo x tipo de item sem arquivo de boneco (mapa e inventário), em todas as raças, sexos e classes, novos e do BG1; folha com cada raça usando cada tipo; as proibições de classe originais não mudam |
+| P134 | Modelos de ogro, orc, goblin e das outras raças novas refeitos com a mesma qualidade dos personagens (hoje são feios e mal feitos): corpo, rosto e movimentos bem desenvolvidos | Na versão final: cada raça nova com todos os movimentos dos personagens (andar, parar, golpes, arco, magia, dano, morte), as sete tintas e o equipamento à vista, nos dois sexos; folha antes e depois olhada; foto em luta de cada uma; os modelos originais continuam no jogo e à escolha |
 | P135 | Garantir que nenhum pedido, feito ou por fazer, se perca | Guardar_pedidos.py --conferir sai 0: toda fala registrada, lista sem buraco e com critério, cópia da lista e do histórico em outro disco, automática a cada commit |
 | P136 | Passar o projeto e todos os arquivos do EET para o NVMe e trabalhar direto nele, com folga de espaço | Projeto no NVMe idêntico ao do Kodak (conferência byte a byte sem diferença), atalhos, lançadores e serviços no lugar novo, um jogo abrindo de lá com foto, guardar_pedidos.py --conferir em 0 com cópia em outro disco |
 | P137 | Abrir o projeto no endereço novo automaticamente, conferindo antes se já não está aberto no PC ou no notebook, sem perder nada | Conversa aberta na pasta do NVMe e lendo o ESTADO; um clique no menu abre de novo; nunca duas conversas na pasta nova; guardar_pedidos.py --conferir em 0 |
@@ -162,7 +164,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
 | P289 | Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original | Ele aprova a lista (item, força, jogo, loja, frase); na versão final: programa em 0 para item sem loja ou motivo, forte demais para o jogo, forma excluida a venda, ou a venda tendo sido pego pela equipe; texto original igual, so com a frase a mais; compra em partida em cada jogo, com foto |
 
-## 🔨 Em andamento (47)
+## 🔨 Em andamento (45)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -178,9 +180,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P99 | Retrato sem repetição: quem aparece no jogo (Jaheira, Khalid e os outros) não pode ser opção de rosto nem personagem pronto na criação, e cada personagem do jogo tem uma foto só, também nos diálogos | Na versão final: comparação por IMAGEM (não por nome de arquivo) com 0 rosto de personagem do jogo na lista da criação e 0 retrato repetido entre personagens diferentes; personagens prontos da lista de importar conferidos do mesmo jeito; folha de contato olhada; foto da lista |
 | P121 | Ícone e boneco de cada item fiéis à história, às características e ao contexto dele (há itens cuja descrição diz uma coisa e o ícone e o boneco mostram outra); na dúvida, revisar a fonte original | Na versão final: docs com cada item que tem descrição própria: o que o texto original diz da aparência (material, cor, forma, tamanho), se o ícone e o boneco mostram isso, e o que foi refeito; 0 divergência sem motivo escrito; folha texto x ícone x boneco olhada; nenhum texto original mudado para caber no desenho |
 | P122 | Itens gigantes, que dão penalidade a quem usa, com tamanho de gigante no boneco e no ícone, conforme a história e as características originais | Na versão final: docs com cada item grande demais (pela descrição ou pela penalidade nos dados), a fonte e a escala usada; foto em jogo de cada um ao lado de uma arma comum, com a mão no cabo; penalidades iguais às originais |
-| P126 | Todos os personagens e modelos preparados para mostrar todos os tipos de item, com variantes por raça (anões e assim por diante) | Na versão final: programa em 0 para combinação corpo x tipo de item sem arquivo de boneco (mapa e inventário), em todas as raças, sexos e classes, novos e do BG1; folha com cada raça usando cada tipo; as proibições de classe originais não mudam |
 | P127 | Todo item pode ser pintado de qualquer cor, inclusive os que têm cor e característica próprias: começa sempre na cor original do item e muda no Rupert | Na versão final: programa em 0 para item visível que não aceite tinta nas partes dele; item novo com a cor original; três itens de cor própria (arma, elmo, armadura) pintados no Rupert, com foto antes e depois, iguais após gravar, carregar, tirar e vestir; volta à cor original possível |
-| P134 | Modelos de ogro, orc, goblin e das outras raças novas refeitos com a mesma qualidade dos personagens (hoje são feios e mal feitos): corpo, rosto e movimentos bem desenvolvidos | Na versão final: cada raça nova com todos os movimentos dos personagens (andar, parar, golpes, arco, magia, dano, morte), as sete tintas e o equipamento à vista, nos dois sexos; folha antes e depois olhada; foto em luta de cada uma; os modelos originais continuam no jogo e à escolha |
 | P138 | Revisar TODOS os feitiços, novos e originais: efeito, dano, duração, alcance, resistência, nível de conjurador e texto | Na versão final: programa em 0 para magia com efeito quebrado, recurso que falta, número diferente do original ou texto que não bate com o efeito; docs com cada magia e o resultado; as de risco (invocar, transformar, parar o tempo, sequência, contingência) lançadas em jogo com o save conferido |
 | P139 | Revisar cada classe e cada kit minuciosamente, em todos os aspectos, novos e originais, começando por onde há mais problema | Na versão final: docs com uma ficha por classe e kit (vida, TAC0, salvaguardas, perícias, magias, poderes, restrições, HLA, texto) conferida contra as tabelas originais; programa em 0 para divergência sem motivo escrito; a ordem de trabalho sai do número de defeitos medidos |
 | P148 | Auditoria final única, já pedida antes, incluindo magias, classes, duplas, progressão, personagens, transformações, magia desvairada e itens | Na versão final: um comando só roda todas as conferências dos pedidos desta fala e as de antes (P55, P107) e sai 0; relatório em docs com o que não deu para testar e o motivo |

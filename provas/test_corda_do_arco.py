@@ -64,13 +64,15 @@ def test_so_ponto_vazio_vira_corda(j, feitos):
 def test_na_mira_a_corda_dobra_na_mao_e_volta_reta(j, feitos, nome, lado, mira):
     """arqueiro de lado: fora da mira os pontos caem numa reta; na mira ha um ponto longe dela"""
     q = f.gc.le_quadros(feitos[nome + ".BAM"])
-    limpo = c.Desenhista(j).le(nome)
+    limpo, hoje = c.Desenhista(j).le(nome), f.gc.le_quadros(j.pega(nome, f.cb.BAM))
 
     def desvio(k):
         i = q[1][lado][k]
         m, cx, cy = q[0][i]
         (ax, ay), (bx, by) = c.pontas(limpo[0][limpo[1][lado][k]])
-        y, x = np.nonzero(m == c.CORDA)
+        velho, ox, oy = hoje[0][i]
+        antes = {(X - ox, Y - oy) for Y, X in zip(*np.nonzero(velho > 1))}
+        y, x = zip(*((Y, X) for Y, X in zip(*np.nonzero(m == c.CORDA)) if (X - cx, Y - cy) not in antes))
         return max(abs((bx - ax) * (Y - cy - ay) - (by - ay) * (X - cx - ax)) for X, Y in zip(x, y)) / ((bx - ax) ** 2 + (by - ay) ** 2) ** .5
     assert min(desvio(k) for k in mira) > 4
     assert desvio(len(q[1][lado]) - 1) < 1.5

@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 116 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 118 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -84,7 +84,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Bônus raciais que funcionam** | Os bônus contra goblins, gigantes e aberrações não valiam nas sub-raças | Valem | 750 | P36 ✅ P191 🔨 |
 | **Toda raça, qualquer classe** | Combinações proibidas | Liberadas, também o gnomo em todas as escolas de magia | 680 | P70 ✅ |
 | **Novas raças jogáveis** | Orc, goblin, hobgoblin, kobold, gnoll, ogro e parecidas são só inimigos | Escolhíveis, com ajustes, limites e poderes do *Complete Book of Humanoids* (AD&D 2ª edição) | 2 | P111 ✅ P112 ✅ P143 ✅ |
-| **Corpos próprios** | O gnomo usa o corpo do anão; as raças novas têm modelos pobres | Em trabalho: gnomo distinto, modelos refeitos, versões femininas e lobisomens | em trabalho | P119 ✅ P134 🔨 P144 ✅ |
+| **Corpos próprios** | O gnomo usa o corpo do anão; as raças novas têm modelos pobres | Em trabalho: gnomo distinto, modelos refeitos, versões femininas e lobisomens | em trabalho | P119 ✅ P134 ✅ P144 ✅ |
 | **Raças pelos livros** | Traços do livro que o jogo não aplicava | A escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto | 1350 | P191 🔨 |
 
 ## Classes, kits e progressão
@@ -155,7 +155,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | Falas que tratam homem por mulher e mulher por homem na tradução oficial | Corrigidas | 1190 | P19 🔨 P108 ✅ |
 | Pessoas, itens e lugares com nome trocado, vazio ou em código | Nome certo, com cada caso anotado | 920 | P108 ✅ |
 | Arma ou escudo que some da mão em certos corpos | Aparece | 1050 | P105 ✅ |
-| O Chapéu de Mago some da cabeça de algumas raças | Aparece em todas, nos dois sexos | 1080 | P126 🔨 |
+| O Chapéu de Mago some da cabeça de algumas raças | Aparece em todas, nos dois sexos | 1080 | P126 ✅ |
 | Flecha que não aparece no arco ao mirar | Aparece na corda e some no disparo | 1070 | P117 ✅ |
 | Uma cena que travou sem deixar fechar | Procurada; sem novo relato | acompanhamento | P44 ➖ |
 | Defeitos conhecidos na internet, jogo a jogo | Em levantamento: relatos de 26 repositórios da comunidade já colhidos e medidos aqui; fóruns começados | [documento](docs/BUGS-CONHECIDOS.md) | P174 🔨 |
@@ -199,7 +199,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **A cor do item vale quando vestido** | A cor da pessoa cobre a do item | O item mostra a dele | 1030 | P129 🧪 |
 | **Ícone, figura e boneco iguais** | O ícone é de um jogo e o boneco de outro: em sete desenhos eram objetos diferentes | Elmos e bordão iguais nos três lugares; ícone com a cor que o texto diz | 1110 1130 | P129 🧪 P121 🔨 |
 | **Itens de gigante com tamanho de gigante** | A Clava de Ettin parece uma clava comum | Maiores no corpo e no inventário | 1200 | P122 🔨 |
-| **Todo corpo mostra todo item** | Corpos sem desenho para certos itens | Variantes por raça | 1050 1080 | P126 🔨 |
+| **Todo corpo mostra todo item** | Corpos sem desenho para certos itens | Variantes por raça | 1050 1080 | P126 ✅ |
 | **O melhor de cada versão** | | Bonecos de papel e ícones da primeira versão, gráficos atuais | Nostalgia Pack e outros | P20 ✅ P104 📋 |
 
 ## Movimento e combate
@@ -430,7 +430,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 300 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 149 componentes, um a um |
 
-Em números: 570 programas em Python e 1937 testes automáticos.
+Em números: 571 programas em Python e 1939 testes automáticos.
 
 ## Como o trabalho é conferido
 

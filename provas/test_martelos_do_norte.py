@@ -45,6 +45,10 @@ def cores(b):
     return {struct.unpack_from("<I", b, o + 8)[0]: struct.unpack_from("<I", b, o + 4)[0] for o in es if struct.unpack_from("<H", b, o)[0] == 7}
 
 
+def tintas(b):
+    return sum(struct.unpack_from("<H", b, o)[0] == 51 for o in range(struct.unpack_from("<I", b, 0x6A)[0], len(b) - 47, 48))
+
+
 def test_voam_com_o_desenho_e_a_cor_da_mao(j):
     pros = [f"pshamm{x}.{e}" for x in "abgno" for e in ("pro", "bam")]
     novos = [n.replace("z0", "uv") for n in NOMES]
@@ -62,10 +66,14 @@ def test_voam_com_o_desenho_e_a_cor_da_mao(j):
             if tipo == 2:
                 velho = t
                 c[o + 0x2A:o + 0x2C] = struct.pack("<H", ids[v])
-        assert bytes(c) == z != a, n  # so o numero do tiro muda no item
+        if n == "z0hamt10":  # e a tinta (51) que deixava o dourado quase preto na mao
+            assert len(z) == len(a) - 48 and cores(z) == cores(a) and tintas(a) == 1 and tintas(z) == 0 and [x[2] for x in tiros(z)] == [ids[v], tiros(a)[1][2]]
+        else:
+            assert bytes(c) == z != a, n  # so o numero do tiro muda no item
         p, q = bytearray((JOGO / f"override/PSHAMM{autor[velho]}.pro").read_bytes()), um[f"{v}.pro"]
         p[0x100] &= 0xFE
         p[0x104:0x10C] = v.encode()
+        p[0x11C:0x124] = bytes(8)
         assert bytes(p) == q, n
         cor, pal = cores(a), paleta(um[f"{v}.bam"])
         cabe = lambda c: {r << 16 | gg << 8 | b for r, gg, b in tons[c]}  # noqa: E731

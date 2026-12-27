@@ -31,7 +31,8 @@ CASAS = {  # area: (bau, o lugar)
     "rua3": {"id1013": ("Container 1", "Easthaven (IWD1)")},
 }
 # por onde se entra. Direto do lugar em que o save começa, a área de lá segue carregada e o jogo recusa 1 descanso em 6 (provar_descanso.py, 26/12); pela rua, nenhum em 23
-RUA = {"rua": {"bg3353": "BG3300", "ar0525": "AR0500"}, "rua2": {"ar0409": "AR0500", "ar1107": "AR1100"}, "rua3": {"id1013": "ID1000"}}  # nas Favelas (AR0400) o Gaelan para o heroi para conversar
+RUA = {"bg1": {"bg3344": "BG3300"}, "bg2": {"ar0525": "AR0500"}, "iwd": {"id2115": "ID2100"},  # a primeira de cada partida e a que se alcanca direto do save: em 27/12 as tres foram recusadas
+       "rua": {"bg3353": "BG3300", "ar0525": "AR0500"}, "rua2": {"ar0409": "AR0500", "ar1107": "AR1100"}, "rua3": {"id1013": "ID1000"}}  # nas Favelas (AR0400) o Gaelan para o heroi para conversar
 VAR = lambda n, k, a="GLOBAL": E(f'SetGlobal("{n}","{a}",{k})')  # noqa: E731
 ANTES = {"bases": {  # o ponto da historia de cada base, para nenhuma cena de chegada abrir
     "bg0110": VAR("C#st_HeroOfBG", 1), "bd0103": VAR("Chapter", 8) + " " + VAR("bd_ddd", 9) + " " + VAR("bd_plot", 56) + " " + VAR("BD_PARTY_ITEMS", 1, "BD0103") + " " + VAR("BD_INTRO_IMOEN_CUT", 1, "BD0103"),
@@ -45,7 +46,7 @@ def fases(caso):
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end")]
     for a, (bau, _) in CASAS[caso].items():
         out += [(1500, ANTES[caso][a])] if caso in ANTES else []
-        out += [(3000, f"game:SelectAll() uvC:MoveToArea('{RUA[caso][a]}')"), (6000, f"uvLog('r{a}.')")] if caso in RUA else []
+        out += [(3000, f"game:SelectAll() uvC:MoveToArea('{RUA[caso][a]}')"), (6000, f"uvLog('r{a}.')")] if a in RUA.get(caso, {}) else []
         out += [(3000, f"game:SelectAll() uvC:MoveToArea('{a.upper()}')"), (9000, f"game:CenterOnGroupLeader() uvLog('e{a}.')")]
         out += [(1200, "uvSegue(true)")] * 5 + [(6000, f"uvLog('c{a}.')")] if caso in ANTES else []  # o criado do palacio recebe o heroi, e conversa aberta para o jogo
         out += [                (2500, E(f'ActionOverride("{bau}",CreateItem("{MARCA.get(caso, {}).get(a, ITEM)}",1,0,0))') + " " + E(f'SetGlobalTimer("UVA{a}","GLOBAL",1)')),
@@ -55,7 +56,7 @@ def fases(caso):
 
 
 def passos(caso):
-    return " ".join(f"log:UVREF.r{a}[.] foto:{a}-rua " * (caso in RUA) + f"log:UVREF.e{a}[.] foto:{a} " + f"log:UVREF.c{a}[.] log:UVREF.s{a}[.] foto:{a}-sono " * (caso in ANTES) + f"log:UVREF.d{a}[.] foto:{a}-dormiu" for a in CASAS[caso]) + " log:UVREF.fora[.] saves:fim,0 log:UVREF.fim"
+    return " ".join(f"log:UVREF.r{a}[.] foto:{a}-rua " * (a in RUA.get(caso, {})) + f"log:UVREF.e{a}[.] foto:{a} " + f"log:UVREF.c{a}[.] log:UVREF.s{a}[.] foto:{a}-sono " * (caso in ANTES) + f"log:UVREF.d{a}[.] foto:{a}-dormiu" for a in CASAS[caso]) + " log:UVREF.fora[.] saves:fim,0 log:UVREF.fim"
 
 
 def no_bau(are, bau):

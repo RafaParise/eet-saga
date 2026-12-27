@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pacote_da_municao.py - P295 a P298 numa pasta so, pronta para a EET instalar por ultimo: bala, flecha e virote na cor, corda no arco e na besta, martelos do Norte (pc-linux, 27/12/2026)
+"""pacote_da_municao.py - P295 a P298 numa pasta so, pronta para a EET instalar por ultimo: bala, flecha e virote na cor, corda no arco e na besta, martelos do Norte, arremesso na cor (pc-linux, 27/12/2026)
 
 A corda se desenha por cima dos arcos que ja tem a flecha colorida; por isso a ordem fica aqui e nao na cabeca de ninguem.
 Uso: python3 pacote_da_municao.py JOGO SAIDA      JOGO = a montagem com o 1070 e sem nada disto; so leitura. SAIDA/municao.tph instala tudo com %UV_MUN% = a pasta do pacote
@@ -9,6 +9,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import arremesso_na_cor as a
 import corda_do_arco as c
 import flecha_na_cor as f
 
@@ -19,6 +20,7 @@ COPY ~%UV_MUN%/bam~ ~override~
 INCLUDE ~%UV_MUN%/cores.tph~
 INCLUDE ~%UV_MUN%/bala_na_cor.tph~
 INCLUDE ~%UV_MUN%/martelos_do_norte.tph~
+INCLUDE ~%UV_MUN%/arremesso_na_cor.tph~
 """
 
 
@@ -36,6 +38,7 @@ def gerar(jogo, saida):
     for n, b in bams.items():
         (saida / "bam" / n).write_bytes(b)
     (saida / "cores.tph").write_text(texto)
+    (saida / "arremesso_na_cor.tph").write_text(a.componente(f.cb.Jogo(jogo, f.EET))[0])
     (saida / "municao.tph").write_text(TPH)
     for n in PRONTOS:
         shutil.copy(AQUI / n, saida)
