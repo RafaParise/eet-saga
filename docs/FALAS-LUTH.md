@@ -1,5 +1,6 @@
 # Luth Hornraven: texto FINAL (P286, P287, P288)
 Aprovado pelo Rafael em 26/12/2026 (falas, cartas e recomendações), com a revisão que ele pediu. Humano, transmutador, Neutro e Bom; uns quarenta anos em 1281, uns cento e trinta hoje. Os acentos valem: copiar daqui para o jogo.
+**Baú do Luth aprovado por ele em 26/12/2026** ("Aprovo o baú do Luth"): na volta o conduto TOMA o que vem nas mãos; o que ficou guardado naquele ano atravessa os anos e é entregue no presente. As falas marcadas [baú] vieram dessa decisão; 2.8 a 2.12 e 3.4 são o texto que ele leu e aprovou, as outras são adaptação nossa, mostradas a ele no fim do bloco.
 
 ## 1. Ida ao Icewind Dale 1 (Barba de Ulgoth)
 1. *O velho se levanta devagar e olha para você como quem confere uma lembrança.* Perdoe-me se eu encarar. Faz muitos anos que não vejo o seu rosto.
@@ -16,6 +17,7 @@ Aprovado pelo Rafael em 26/12/2026 (falas, cartas e recomendações), com a revi
 9. (recusa) Então eu espero. É o que aprendi a fazer.
 10. (aceita) O feitiço se chama conduto do tempo. Foi Mystryl quem o fez, para que só se andasse nos anos conforme a lei dela, e Mystra guarda essa lei até hoje. Levei a vida inteira para poder lançá-lo.
 11. O conduto tira de quem entra tudo o que é mágico e tudo o que ainda não foi feito naquele ano. Melhor que fique aqui, onde eu posso guardar. Deixem tudo atrás da lareira.
+    [baú] 11b. Na volta a lei é a mesma: o que vocês apanharem lá e trouxerem nas mãos, o conduto toma. O que quiserem guardar, deixem naquele ano, com alguém que fique. Eu sempre fui de ficar.
 12. Vocês podem lutar, socorrer, ajudar quem pedir. Isso o tempo suporta. O que ele não suporta é que morra quem tinha de viver. Se acontecer, nenhuma magia traz vocês de volta. Nem a minha.
 13. A lei concede um ano, e nem um dia a mais. Feito o que têm de fazer, fiquem o quanto quiserem dentro dele. Depois, voltem para junto deste fogo.
 14. Eu não posso ir. Ninguém está duas vezes no mesmo tempo, e eu já estou lá. Se me encontrarem, não vou saber quem vocês são. Não me contem.
@@ -34,16 +36,29 @@ Aprovado pelo Rafael em 26/12/2026 (falas, cartas e recomendações), com a revi
 6. E onde fica?
    - Longe.
 7. Então vou ter de procurar.
-8. (atacado) Pare. Eu não conheço você, e mesmo assim sei que isto não devia acontecer.
-9. (continuam) Não sei o que você perde se eu morrer aqui. Mas alguma coisa em mim sabe, e está com medo por você.
-10. (morto; narração; a partida acaba) *O tempo para. A neve fica suspensa no ar. Diante de vocês passam os anos que não virão: um velho que nunca envelheceu, uma lareira sem ninguém ao lado, um feitiço que ninguém lançou.* / *Vocês não têm mais como ter vindo, nem para onde voltar. Mystra desvia o olhar, e o ano se fecha sobre vocês.*
+   [baú] (outra resposta em 5, e sempre que voltarem a falar com ele depois da vitória)
+   - Temos coisas que não podemos levar. Guarde-as, por favor.
+8. Guardar para quem?
+   - Para quem vier buscar.
+9. E quando virá?
+   - Vai demorar.
+10. Está bem. Eu fico. Parece que é o que eu faço. *(abre o baú; itens, bolsas com o que têm dentro e ouro)*
+    - Guarde também o ouro. / É só isso. Obrigado.
+11. (ouro) Conto na frente de vocês, para que ninguém tenha dúvida depois.
+12. (outra vez) Ainda há lugar.
+13. (narração, antes de TODA volta, com escolha) *O fogo chama, do outro lado dos anos. O que estiver nas suas mãos e for deste tempo, o conduto vai tomar.*
+    - Voltar agora. / Ainda não. Há coisas que quero deixar.
+14. (atacado) Pare. Eu não conheço você, e mesmo assim sei que isto não devia acontecer.
+15. (continuam) Não sei o que você perde se eu morrer aqui. Mas alguma coisa em mim sabe, e está com medo por você.
+16. (morto; narração; a partida acaba) *O tempo para. A neve fica suspensa no ar. Diante de vocês passam os anos que não virão: um velho que nunca envelheceu, uma lareira sem ninguém ao lado, um feitiço que ninguém lançou.* / *Vocês não têm mais como ter vindo, nem para onde voltar. Mystra desvia o olhar, e o ano se fecha sobre vocês.*
 
 ## 3. Volta do Icewind Dale 1
 1. O fogo não se apagou. Eu não deixei.
 2. (falaram depois da vitória, em 1281) Eu me lembro da taverna. Perguntei para onde vocês iam. "Para casa", você disse. Levei a vida toda para entender que era para cá.
    (não falaram) Eu vi vocês partirem. Não sabia que era para cá que vinham.
 3. Hjollder sonhou com vocês, e por isso os procurou. A Visionária os viu chegar, e por isso se escondeu no gelo. E no fim saiu dele, sabendo o que a esperava. Penso nela quando acho que esperei demais.
-4. O que vocês trouxeram, o conduto teria tomado. É a lei dele. Eu segurei a porta até a última moeda passar. Enquanto eu viver, é de vocês.
+4. [baú] (deixaram algo) O conduto tomou o que vocês traziam nas mãos. É a lei dele. Mas o que deixaram comigo não passou por ele. Passou pelos anos, um de cada vez, como eu. Está tudo aqui.
+   [baú] (não deixaram nada) O conduto tomou o que vocês traziam nas mãos. É a lei dele. Vocês voltaram, e era só isso que eu tinha pedido.
 5. As suas coisas estão atrás da lareira. Obrigado, <CHARNAME>. Eu devia isso a vocês desde antes de vocês nascerem.
 
 ## 4. Ida ao Icewind Dale 2 (Athkatla)
@@ -53,19 +68,21 @@ Aprovado pelo Rafael em 26/12/2026 (falas, cartas e recomendações), com a revi
 4. Vocês passaram a dez passos de mim. Não falei com vocês. Foi a coisa mais difícil que já fiz. Você irá?
    - Se já aconteceu, então eu já fui. / Conte comigo. / Desta vez não, Luth.
 5. A lei é a mesma, e vale para tudo, também para o que veio de 1281. Deixem atrás daquele quadro. Eu guardo.
+   [baú] 5b. Desta vez não vou poder falar com vocês. Mas no lugar de onde partirem haverá um baú. O que deixarem nele, eu subi para buscar quando a guerra acabou.
 6. Esta terra é de Targos. *Ele fecha a mão sobre ela.* Se olharem para o cais quando chegarem, haverá um homem parado no meio do povo. Não acenem. Ele vai entender.
 
 ## 5. Volta do Icewind Dale 2
 1. *Ele se senta. Pela primeira vez, parece ter a idade que tem.* Acabou.
 2. Passei a vida com medo de morrer antes desta noite.
 3. Eu disse a Hrothgar que ficaria para guardar a cidade. Demorei. Mas guardei.
-4. O que trouxeram também é de vocês, como da outra vez. As suas coisas estão atrás do quadro. Vá em paz, <CHARNAME>. Obrigado por terem ido. As duas vezes.
+4. [baú] (deixaram algo) O baú também esperou. Eu o carreguei até aqui e nunca perguntei a ninguém de quem era. Está tudo dentro.
+   (sempre) As suas coisas estão atrás do quadro. Vá em paz, <CHARNAME>. Obrigado por terem ido. As duas vezes.
 
 ## 6. O velho Luth atacado: ele pede para parar até o fim
 Entre uma fala e outra há sempre a chance de parar. Se a equipe para, a luta acaba e nada se perde.
 1. (primeiro golpe) Não, <CHARNAME>. Eu não quero ferir você. Baixe a arma, e eu esqueço que você a ergueu.
 2. (antes da 1ª viagem) Sem mim não há conduto. Eu vi você naquele inverno. Se eu morrer hoje, não terá sido você. Entende o que está desfazendo?
-   (depois de uma viagem) O que vocês trouxeram do Vale só continua aqui porque eu seguro. Se eu morrer, o conduto toma tudo de volta.
+   [baú] (depois de uma viagem) Eu guardei por uma vida o que vocês me confiaram. O que ainda estiver comigo se vai comigo. E não é isso que me dói.
 3. Pare enquanto ainda é só um erro. Eu perdoo. Já perdoei.
 4. Passei a vida me preparando para salvar vocês. Não me obrigue a usar isso contra vocês.
 5. Não é por mim que peço. Eu já vivi mais do que me cabia. É pelo que vai pesar em você depois.
@@ -75,7 +92,7 @@ Entre uma fala e outra há sempre a chance de parar. Se a equipe para, a luta ac
 9. (morte) Não faz mal... eu perdoo... Eu esperei tanto por vocês.
 10. (narração) *A última contingência se cumpre. O cajado, as varinhas, os anéis: tudo se desfaz em pó. Fica uma carta, com o seu nome.*
 11. (narração, morto antes da 1ª viagem) *Por um instante o tempo para, e você vê o Ano da Alma Fria. Outros rostos atravessam a neve. Outras mãos seguram a porta. As crônicas não perdem uma linha, e nenhuma delas fala de você.*
-12. (narração, morto depois de uma viagem) *O que veio do Vale perde a cor, depois o peso. Onde havia ouro, não há nada. O inverno que vocês venceram continua vencido. Só o que ele lhes deu foi embora, com quem o segurava.*
+12. (narração, morto depois de uma viagem) [baú] *O baú que ele guardou por uma vida se desfaz com ele, e com tudo o que ainda havia dentro. O inverno que vocês venceram continua vencido. Só quem se lembrava dele foi embora.*
 
 ## 7. A carta
 **A. Nenhuma viagem feita**
@@ -92,10 +109,18 @@ Entre uma fala e outra há sempre a chance de parar. Se a equipe para, a luta ac
 |---|---|---|
 | Luth de 1281 | qualquer hora | presos para sempre: a partida acaba |
 | Luth velho | antes da 1ª viagem | as duas viagens se perdem neste save; narração 11; alinhamento e nível como abaixo |
-| Luth velho | depois de uma ou das duas | somem TODOS os itens trazidos do Vale (mochila, bolsas, baús, Arca) e o ouro ganho lá (se houver menos, fica em 0); a viagem que falta se perde; narração 12; alinhamento e nível como abaixo |
+| Luth velho | depois de uma ou das duas | vira pó o que AINDA estiver no baú dele, itens e ouro; o que já foi entregue fica com a equipe (não veio pelo conduto); a viagem que falta se perde; narração 12; alinhamento e nível como abaixo |
 | Luth velho | sempre | o protagonista Bom ou Neutro passa a Mau, no mesmo eixo de Lei e Caos; o próximo nível custa o DOBRO da experiência (Dungeon Master's Guide); reputação cai ao mínimo, e os companheiros reagem pela regra do jogo |
 Fica o que é da pessoa: níveis, derrotas, diário, coisas da saga. O jogo segue até o fim. A experiência alta pela luta continua.
-A FAZER no motor: a volta do Vale tem de anotar o que veio (item, quantidade, ouro), para saber o que tirar; item igual comprado em outro lugar não some além da conta.
+A anotação do que veio do Vale deixou de ser precisa: nada mais é tirado da mochila.
+
+### O baú, para quem monta (pc-linux, `univo_vidente`)
+1. **Ponto de depósito onde a equipe está quando pode voltar, em toda saída possível.** Hoje a volta dispara em `id1105` ou `id9603` (o que acabar por último, a campanha ou o Heart of Winter) e em `iw6300`. `id1105` não tem porta nenhuma, e Targos não tem ligação no mapa: baú lá seria inalcançável. No 1 é o próprio Luth de 1281, que vai até a equipe; no 2 é um baú, SEM conversa (4.4 diz que ele não falou com ninguém).
+2. Aceita tudo o que a mochila aceita, bolsa com o conteúdo, carga e quantidade iguais; seis e convidados; sem limite que perca item. Ouro: anotar o valor deixado e devolver o mesmo.
+3. A volta só acontece com a escolha da narração 2.13. Depois dela, o que é daquele ano e está na mochila some; o que é da saga volta do baú da saga, intacto.
+4. Troca o 1750 (que hoje faz o saque voltar na mochila). O 1750 só sai no MESMO passo em que isto entra e está provado.
+5. O item que a equipe pegou e não deixou guardado conta como "não veio": pode aparecer à venda pelo P289.
+6. Prova: contar no save baú + mochila antes, e baú do presente depois, nos dois Vales; mais uma partida em que nada foi deixado.
 
 ## 9. Combate (só o que o livro dá)
 - Transmutador: proibidas ABJURAÇÃO e NECROMANCIA (Player's Handbook, tabela 22), também em item.
@@ -113,5 +138,6 @@ A FAZER no motor: a volta do Vale tem de anotar o que veio (item, quantidade, ou
 | Mudança voluntária de alinhamento dobra a experiência do próximo nível | Dungeon Master's Guide, Changing Alignment | Certo |
 | Everard morre fechando o portal; Belhifet banido por cem anos | DUET-VIDENTE.md (wiki) | Provável |
 | Hrothgar, Berço do Inverno, Arakon, Jerrod, Hjollder, Visionária | textos do jogo (273907, 273923, 273982, 278564 a 278573; dhjollde; dseer) | Certo |
-| Luth existir; ele "segurar a porta" para o saque passar | NOSSO | Nosso |
+| Luth existir | NOSSO | Nosso |
+| O que se deixa no passado envelhece e pode ser entregue no presente | leitura nossa: o texto do feitiço só trata do que o viajante leva | Nosso |
 Diferença assumida: pelo livro a ausência é de trinta dias e o viajante envelhece um ano; o jogo não faz isso e as falas não dizem número.

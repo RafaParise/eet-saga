@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 105 de 288 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 105 de 289 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -344,13 +344,14 @@ Ainda sem lugar nas seções acima.
 - P279 💡 Bolsa carregada por companheiro animal ou familiar aparece no corpo dele, como no personagem; arma e item equipados aparecem no corpo, e o que está só no inventário não aparece
 - P280 💡 Modelos novos feitos para as duas formas de gráfico do jogo (a lisa e a de pixel, que ele mais usa), sem contorno preto desenhado
 - P281 🔨 Icewind Dale 1 comeca sem nada; tudo o que se ganha nele (itens, livros, ouro, derrotas, inimigo mais forte, diário, notas) entra junto no Icewind Dale 2, da equipe e dos convidados
-- P282 📋 Voltar dos dois Icewind Dale para o lugar onde a saga parou com tudo o que se ganhou nos dois, sem perder nada fora do que a história tira, e poder usar e colecionar até o fim do Trono de Bhaal
+- P282 🔨 Voltar dos dois Icewind Dale para o lugar onde a saga parou com tudo o que se ganhou nos dois, sem perder nada fora do que a história tira, e poder usar e colecionar até o fim do Trono de Bhaal
 - P283 📋 Convidado que morre: não ressuscita sozinho na ida ao Vale; da para levar o corpo (no inventário) até ter feitiço, pergaminho ou templo, e ressuscita sem problema em qualquer jogo
 - P284 📋 Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada
 - P285 📋 Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta)
 - P286 📋 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
 - P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrificio de Jerrod no 1, e ao equivalente no 2; so com base oficial
 - P288 📋 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequência sem volta
+- P289 📋 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
@@ -396,10 +397,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 288 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 289 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 130 componentes, um a um |
 
-Em números: 504 programas em Python e 1596 testes automáticos.
+Em números: 505 programas em Python e 1601 testes automáticos.
 
 ## Como o trabalho é conferido
 

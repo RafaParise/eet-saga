@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Baú do Luth aprovado: falas, consequência e requisitos (P282, P287)
+- Historico das falas em dia
+- Livro a risca na volta dos Vales; P289 (itens do Norte nas lojas); proposta do baú do Luth
 - Saque do Vale: o que e regra do livro e o que e licença nossa; pergunta com o Rafael
 - Provar_volta_mapa: a própria area não e destino; provar_cena_chegada olha a barra por 20 s (P284, P50)
 - Defeito aberto: a interface some sozinha na volta do Icewind Dale 1; não congelar
@@ -27,7 +30,6 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Bloco 90: 1780 liberado pelo parise-linux, com os passos para por no mod
 - Provar_cena_chegada: rearma o capítulo e a cena a cada carregamento (P50); o save foi gravado com a cena ja disparada
 - Bloco 90: item recolhido depois da saida da area some (parise-linux)
-- Historico das falas em dia
 - Bloco 90 fechado: sequencia dos dois Vales aprovada pelo Rafael
 - P51 reaberto: na versão final o saque do Icewind Dale ainda some na volta
 - Bloco 90: desenho novo do 1780, a cena decide (parise-linux)

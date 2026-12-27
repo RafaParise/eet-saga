@@ -18,8 +18,7 @@ import provar_desarme as des
 
 d, p, r, v, ida, convidados = l.d, l.p, l.r, l.v, l.ida, l.convidados
 TEMPLO, ESTALAGEM, FERE, VIDA = "11RAGNIB", "BINNKEEP", "UVRFIC20", 20
-PRECO = 910  # a Ressurreicao desse templo
-PARADAS = ("antes", "templo", "dormiu")
+PARADAS = ("antes", "templo", "ferido", "dormiu")
 PERTO = {"MINSC": (1170, 610), "DYNAHEIR": (1150, 570)}  # ao lado do protagonista: a loja so atende quem esta perto
 AJUDA = """
 function uvPainel(menu)
@@ -34,15 +33,16 @@ function uvCoisas(q)
   uvLog('coisas ' .. q .. ' ' .. #t .. ' [' .. table.concat(t, ';') .. ']')
 end
 function uvRessuscita()
-  local s = {}
+  local s, qual = {}, nil
   for i, x in ipairs(store.healingSpells) do
     s[#s + 1] = x.value .. '=' .. x.valid
-    if x.value == PRECO and x.valid == 1 then storeScreen:SelectSpellItem(i - 1, true) end
+    if x.valid == 1 then qual = i end -- com um morto na tela so valem Reviver e Ressurreicao; a ultima e a Ressurreicao. O preco muda com o nivel dele
   end
+  if qual then storeScreen:SelectSpellItem(qual - 1, true) end
   uvLog('curas ' .. table.concat(s, ' ') .. ' custo ' .. tostring(storeScreen:GetSpellCost()))
   if storeScreen:GetSpellCost() > 0 then storeScreen:OnBuySpellButtonClick() end
 end
-""".replace("PRECO", str(PRECO))
+"""
 
 
 def fases():
@@ -58,7 +58,7 @@ def fases():
     return [("cria", cria[0], True, cria[1]), ("vira", vira[0], True, vira[1] + " " + ev("GivePartyGold(20000)")), ("perto", 5000, True, perto), ("morre", 5000, True, ev('Kill("DYNAHEIR")')), ("antes", 5000, True, salva),
             ("templo", 5000, True, loja(TEMPLO)), ("vende", 5000, False, "uvPainel('STORE_BUYSELL')"), ("dele", 5000, False, "uvCoisas('minsc')"), ("cura", 5000, False, "uvPainel('STORE_HEALING')"),
             ("compra", 4000, False, "uvRessuscita()"), ("fecha", 6000, False, "storeScreen:OnMainDoneButtonClick()"), ("salva1", 5000, True, salva),
-            ("fere", 4000, True, fere), ("estalagem", 5000, True, loja(ESTALAGEM)), ("quartos", 5000, False, "uvPainel('STORE_ROOMS')"),
+            ("fere", 4000, True, fere), ("salva3", 9000, True, salva), ("estalagem", 5000, True, loja(ESTALAGEM)), ("quartos", 5000, False, "uvPainel('STORE_ROOMS')"),
             ("aluga", 9000, False, "storeScreen:SetRoomType(1) uvLog('quarto ' .. tostring(storeScreen:GetRoomCost())) storeScreen:OnRentRoomButtonClick()"),
             ("fecha2", 6000, False, "if e:GetActiveEngine() == storeScreen then storeScreen:OnMainDoneButtonClick() end"), ("salva2", 5000, True, salva), ("fim", 1000, False, "uvLog('fim')")]
 
@@ -76,7 +76,13 @@ def passos():
     def retrato(q):
         return f"espera:1.5 clique:{l.RETRATO[q]} espera:1 "
     return (v.ABRE + fase("antes") + "saves:antes,1 " + fase("vende") + retrato("MINSC") + "foto:vende-minsc " + fase("cura") + retrato("DYNAHEIR") + "foto:templo-dynaheir " + fase("compra") + "espera:1 foto:comprou "
-            + fase("salva1") + "foto:viva saves:templo,2 " + fase("quartos") + retrato("DYNAHEIR") + "foto:quarto " + fase("salva2") + "foto:dormiu saves:dormiu,3 " + fase("fim")).split()
+            + fase("salva1") + "foto:viva saves:templo,2 " + fase("salva3") + "saves:ferido,3 " + fase("quartos") + retrato("DYNAHEIR") + "foto:quarto " + fase("salva2") + "foto:dormiu saves:dormiu,4 " + fase("fim")).split()
+
+
+def mochila(b):
+    """quantos itens nos 16 lugares da mochila (21 a 36 da tabela; 18 a 20 sao os itens rapidos): a loja so mostra estes, o que se veste nao"""
+    o, = struct.unpack_from("<I", b, 0x2B8)
+    return sum(x != 0xFFFF for x in struct.unpack_from("<16H", b, o + 2 * 21))
 
 
 def ler(save):
@@ -87,7 +93,7 @@ def ler(save):
         for e in range(o, o + 352 * n, 352):
             co, ct = struct.unpack_from("<II", g, e + 4)
             b = g[co:co + ct]
-            x = {"vida": struct.unpack_from("<h", b, 0x24)[0], "morto": bool(struct.unpack_from("<I", b, 0x20)[0] & 0x800), "itens": struct.unpack_from("<I", b, 0x2C0)[0]}
+            x = {"vida": struct.unpack_from("<h", b, 0x24)[0], "morto": bool(struct.unpack_from("<I", b, 0x20)[0] & 0x800), "itens": struct.unpack_from("<I", b, 0x2C0)[0], "mochila": mochila(b)}
             nome = p.c.txt(b[0x280:0x2A0]).upper()
             if desloc == 0x20:
                 s["equipe"][struct.unpack_from("<H", g, e + 2)[0]] = x
@@ -97,7 +103,7 @@ def ler(save):
 
 
 def comparar(s, log):
-    a, t, z = (s[x] for x in PARADAS)
+    a, t, f, z = (s[x] for x in PARADAS)
     if sorted(len(a["convidados"].get(q, [])) for q in d.DOIS) != [1, 1] or not a["convidados"]["DYNAHEIR"][0]["morto"]:
         return [f"SEM PROVA: antes deviam ser o Minsc vivo e a Dynaheir morta, convidados: {a['convidados']}"]
     ruim = []
@@ -107,17 +113,19 @@ def comparar(s, log):
     if ruim:
         return ruim
     m = re.search(r"UVREF coisas minsc (\d+)", log)
-    if not m or int(m[1]) != a["convidados"]["MINSC"][0]["itens"]:
-        ruim.append(f"a loja devia mostrar as {a['convidados']['MINSC'][0]['itens']} coisas do Minsc: {m and m[0]}")
+    if not m or int(m[1]) != a["convidados"]["MINSC"][0]["mochila"]:
+        ruim.append(f"a loja devia mostrar os {a['convidados']['MINSC'][0]['mochila']} itens da mochila do Minsc: {m and m[0]}")
     if t["convidados"]["DYNAHEIR"][0]["morto"]:
         ruim.append(f"o templo nao ressuscitou a Dynaheir: {re.findall(r'UVREF curas .*', log)}")
-    if a["ouro"] - t["ouro"] != PRECO:
-        ruim.append(f"o templo devia cobrar {PRECO}: ouro {a['ouro']} -> {t['ouro']}")
-    if t["ouro"] <= z["ouro"]:
-        ruim.append(f"SEM PROVA: o quarto nao foi alugado: ouro {t['ouro']} -> {z['ouro']}")
-    curou = {k: x["vida"] for k, x in z["equipe"].items()}
-    if len({min(x, t["equipe"][k]["vida"]) - x for k, x in curou.items()}) != 1 and len(set(curou.values())) != 1:
-        ruim.append(f"o quarto nao curou os seis por igual: {curou}")
+    preco = re.search(r"UVREF curas .* custo (\d+)", log)
+    if not preco or not int(preco[1]) or a["ouro"] - t["ouro"] != int(preco[1]):
+        ruim.append(f"o templo devia cobrar o que mostrou: {preco and preco[1]}, ouro {a['ouro']} -> {t['ouro']}")
+    if f["ouro"] <= z["ouro"]:
+        ruim.append(f"SEM PROVA: o quarto nao foi alugado: ouro {f['ouro']} -> {z['ouro']}")
+    # o protagonista tem menos de VIDA de maximo e nao foi ferido: fica fora da conta
+    curou = {k: x["vida"] - f["equipe"][k]["vida"] for k, x in z["equipe"].items() if f["equipe"][k]["vida"] < a["equipe"][k]["vida"]}
+    if len(curou) < 5 or len(set(curou.values())) != 1 or min(curou.values()) < 1:
+        ruim.append(f"o quarto nao curou os feridos por igual: {curou}")
     return ruim + ["Lua: " + e for e in re.findall(r"UVREF ERRO (.*)", log)]
 
 
