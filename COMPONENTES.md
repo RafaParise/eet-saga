@@ -163,3 +163,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1930 | Poquelin e os gêmeos Isair e Madae não travam mais a saga se uma magia os tirar da luta de uma vez |
 | 1940 | Apertar Escape na viagem a Icewind Dale não congela mais o jogo na tela preta |
 | 1950 | O convidado morto volta a aceitar clique no retrato, e o templo pode ressuscitá-lo |
+| 1960 | A Neera convidada volta a conversar e continua convidada depois de morrer, para o templo poder trazê-la |

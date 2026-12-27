@@ -1,0 +1,38 @@
+// neera_convidada.tph - a Neera convidada volta a conversar, morta continua com a equipe, e a marca de convidada acaba na despedida (P33, P228; univo-core, 27/12/2026)
+// 1. NEERAJ: a conversa de dispensa exigia !InParty(Myself). Com a biblioteca dos convidados ligada, como no jogo de verdade, o motor responde que convidado esta na equipe, e falar com ela
+//    nao abria nada (convite, 27/12, 08h27, na montagem final). A alianca de familiar diz a mesma coisa sem perguntar a equipe. E o defeito do P23, em conversa.
+// 2. NEERA_: o bloco da morte (convidado.tpa) fazia RemoveFamiliar(). A biblioteca guarda o convidado morto na lista, para o templo o trazer; a Neera era a unica que sumia dela (sai4, 27/12, 09h00).
+//    Agora ele so vale para quem ja nao e convidada.
+// 3. NEERAP_: UVCONVNEERA so voltava a 0 pela conversa de dispensa. Saindo pela tela "quem sai?" ela ficava em 1; agora a despedida a zera junto com NEERAPARTY, como o jogo faz com quem e da equipe.
+// Entra por cima do 780, no jogo ja montado ou numa montagem nova (convidado.d e convidado.tpa ficam como estao). Idempotente. Nenhum texto novo.
+ACTION_IF FILE_EXISTS_IN_GAME ~neeraj.dlg~ AND FILE_EXISTS_IN_GAME ~neerap_.dlg~ AND FILE_EXISTS_IN_GAME ~neera_.bcs~ BEGIN
+  OUTER_SET uv_tem = 0
+  COPY_EXISTING ~neeraj.dlg~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES ~Global("UVCONVNEERA","GLOBAL",1)[^A-Za-z!]*!InParty(Myself)~ uv_n
+      COUNT_REGEXP_INSTANCES ~Global("UVCONVNEERA","GLOBAL",1)[^A-Za-z!]*Allegiance(Myself,FAMILIAR)~ uv_j
+      PATCH_IF uv_n + uv_j > 1 BEGIN PATCH_FAIL ~neera_convidada: %uv_n% e %uv_j% conversas de convidada, esperava uma~ END
+      uv_tem = uv_n + uv_j
+      REPLACE_TEXTUALLY ~\(Global("UVCONVNEERA","GLOBAL",1)[^A-Za-z!]*\)!InParty(Myself)~ ~\1Allegiance(Myself,FAMILIAR)~
+    END
+  BUT_ONLY
+  ACTION_IF uv_tem = 1 BEGIN
+    COPY_EXISTING ~neera_.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        COUNT_REGEXP_INSTANCES ~Global("UVCONVNEERA","GLOBAL",1)[^A-Za-z!]*Die()~ uv_n
+        COUNT_REGEXP_INSTANCES ~Global("UVCONVNEERA","GLOBAL",1)[^A-Za-z!]*!Allegiance(Myself,FAMILIAR)[^A-Za-z!]*Die()~ uv_j
+        PATCH_IF uv_n + uv_j != 1 BEGIN PATCH_FAIL ~neera_convidada: %uv_n% e %uv_j% blocos da morte, esperava um~ END
+        REPLACE_TEXTUALLY ~\(Global("UVCONVNEERA","GLOBAL",1)[^A-Za-z!]*\)Die()~ ~\1!Allegiance(Myself,FAMILIAR) Die()~
+      END
+    BUT_ONLY
+    COPY_EXISTING ~neerap_.dlg~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        COUNT_REGEXP_INSTANCES ~SetGlobal("NEERAPARTY","GLOBAL",0)~ uv_n
+        PATCH_IF uv_n = 0 BEGIN PATCH_FAIL ~neera_convidada: a despedida nao zera NEERAPARTY~ END
+        PATCH_IF INDEX_BUFFER (~SetGlobal("UVCONVNEERA","GLOBAL",0)~) < 0 BEGIN
+          REPLACE_TEXTUALLY ~SetGlobal("NEERAPARTY","GLOBAL",0)~ ~SetGlobal("NEERAPARTY","GLOBAL",0) SetGlobal("UVCONVNEERA","GLOBAL",0)~
+        END
+      END
+    BUT_ONLY
+  END
+END

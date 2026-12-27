@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Repete no fim
+- Instalação encadeada ao fim da bateria
 - Esperar os três códigos
 - Faltam a volta e a morte
 - Saida-convidado com o save-base e a equipe

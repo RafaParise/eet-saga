@@ -406,6 +406,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1930: Poquelin e os gêmeos Isair e Madae não travam mais a saga se uma magia os tirar da luta de uma vez
 - Componente 1940: Apertar Escape na viagem a Icewind Dale não congela mais o jogo na tela preta
 - Componente 1950: O convidado morto volta a aceitar clique no retrato, e o templo pode ressuscitá-lo
+- Componente 1960: A Neera convidada volta a conversar e continua convidada depois de morrer, para o templo poder trazê-la
 
 # Por dentro do projeto
 
@@ -420,7 +421,7 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 294 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 147 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 148 componentes, um a um |
 
 Em números: 553 programas em Python e 1849 testes automáticos.
 
