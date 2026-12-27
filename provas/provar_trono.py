@@ -3,14 +3,17 @@
 
 Parte de um save do BG2 (o que a prova da passagem BG1 > Dragonspear > BG2 deixou), dá itens de marca e ouro a cada pessoa, salva, chama a CUT100A,
 que é a cena que a Ellesime dispara em Suldanessellar, e salva de novo no Trono (AR4000).
-Uso: python3 provar_trono.py COPIA DESTINO [--base SAVE_DO_BG2] [--convidados] [--familiares [--consertado] [--mochila]] [--so-comparar]     ~2 min
+Uso: python3 provar_trono.py COPIA DESTINO [--base SAVE_DO_BG2] [--convidados [--morta]] [--familiares [--consertado] [--mochila]] [--so-comparar]     ~2 min
      --familiares: três da equipe chamam o familiar antes; ele e a vida extra do dono têm de chegar (P229, P236)
      --consertado: joga com o consertos_familiar_idade.tph posto só durante a prova; a vida extra passa de 12 a 24 (BG2 para o Trono)
      --mochila: o familiar do 2º viaja guardado (como a conversa dele faz) e tem de chegar solto, na forma nova, sem sobrar item dele
      --convidados: o Keldorn e a Mazzy (que já moram no save) vão junto como 7º e 8º (aliança de familiar) e têm de chegar também
+     --morta: a Mazzy morre antes da cena e tem de chegar morta, convidada e uma vez só no save (P283; precisa do 1650 com o remendo da morte)
 Saída 0 = mesma equipe, ficha, experiência, ouro, itens e bolsas; 1 = mudou ou perdeu algo; 2 = a partida não chegou lá
 """
 import argparse
+import struct
+import os
 import re
 import shutil
 import signal
@@ -26,12 +29,13 @@ import provar_passagem as pp  # noqa: E402
 
 GUARDADO = ("uvf121", "uvf201")  # o do 2º neste save (coelho): item da forma do BG2 e o da do Trono
 DOIS = ("KELDORN", "MAZZY")  # criar gente nova não serve: o save já tem todos os recrutáveis, e a ordem vai para o que está longe
+MORTA = "MAZZY"
 GLOBAL_DE_NOVO = ("MAZZY",)  # 26/12: dada PRIMEIRO a quem já é global, esta ordem engole as seguintes (Keldorn sem ela virou convidado, Mazzy com ela não); aqui vai por último
 BASE = Path.home() / ".cache/eet-final/passagem/partida/saida"
 IDADE = (("k#famrem.bcs",), "consertos_familiar_idade.tph")
 
 
-def fases(convidados=False, familiares=False, mochila=False):
+def fases(convidados=False, familiares=False, mochila=False, morta=False):
     ev, salva = pp.r.eval_, pp.r.eval_("SaveGame(1)")
     da = " ".join(ev(f'GiveItemCreate("{i}",Player{p},1,0,0)') for p, x in pp.DADOS.items() for i in x) + f" uvC:AddGold({pp.OURO})"
     if convidados:
@@ -48,6 +52,8 @@ def fases(convidados=False, familiares=False, mochila=False):
         antes = [(1000, ev('SetGlobal("TUTFAM01","GLOBAL",1)')), *chama] + antes
     if mochila:  # as mesmas ações da conversa "entre na mochila"
         antes += [(4000, ev(f'ActionOverride("uvfam1",GivePartyAllEquipment())') + " " + ev(f'ActionOverride(Player2,GiveItemCreate("{GUARDADO[0]}",Myself,0,0,0))') + " " + ev('ActionOverride("uvfam1",DestroySelf())'))]
+    if morta:
+        antes += [(7000, ev(f'Kill("{MORTA}")'))]
     return antes + [(7000, salva), (45000, ev("StartCutSceneMode()") + " " + ev('StartCutScene("CUT100A")')), (7000, salva), (2000, "uvLog('fim')")]
 
 
@@ -59,8 +65,8 @@ def moldura(fases):
             + "".join(f"  {{{ms}, function() if uvMundo() then return end uvLog('faz {i}.') {x} end}},\n" for i, (ms, x) in enumerate(fases, 1)) + "}\n")
 
 
-def passos(familiares=False, mochila=False):
-    a, b, c = (4 + 4 * familiares + mochila + k for k in range(3))
+def passos(familiares=False, mochila=False, morta=False):
+    a, b, c = (4 + 4 * familiares + mochila + morta + k for k in range(3))
     return (pp.v.ABRE + f"log:UVREF.faz.{a}[.] saves:bg2,1 log:UVREF.faz.{b}[.] espera:3 " + f"pula:UVREF.faz.{c}[.] " * 3 + "saves:trono,2 foto:trono").split()
 
 
@@ -94,6 +100,25 @@ def comparar_convidados(antes, depois):
         elif sorted(a["itens"]) != sorted(d["itens"]):
             ruim.append(f"{q}: itens {a['itens']} -> {d['itens']}")
     return ruim
+
+
+def mortos(save):
+    """{nome: [(área, morto?)]} dos convidados da prova no save"""
+    g = pp.v.gam_de(save).read_bytes()
+    o, n = struct.unpack_from("<II", g, 0x30)
+    r = {}
+    for q in range(o, o + 352 * n, 352):
+        k, = struct.unpack_from("<I", g, q + 4)
+        nome = pp.c.txt(g[k + 0x280:k + 0x2A0]).upper()
+        if nome in DOIS and g[k + 0x270] == dois.FAMILIAR:
+            r.setdefault(nome, []).append((pp.c.txt(g[q + 0x18:q + 0x20]).upper(), bool(struct.unpack_from("<I", g, k + 0x20)[0] & 0x800)))
+    return r
+
+
+def comparar_morta(antes, depois):
+    if [m for _, m in antes.get(MORTA, [])] != [True]:
+        return [f"SEM PROVA: a {MORTA} não estava morta e convidada antes da cena: {antes}"]
+    return [] if depois.get(MORTA) == [("AR4000", True)] else [f"a {MORTA} morta não chegou ao Trono com a equipe, morta e uma vez só: {depois}"]
 
 
 def vida_certa(ruim, donos, sobe=12):
@@ -165,15 +190,20 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--base", type=Path, default=BASE)
     ap.add_argument("--convidados", action="store_true")
+    ap.add_argument("--morta", action="store_true")
     ap.add_argument("--familiares", action="store_true")
     ap.add_argument("--mochila", action="store_true")
     ap.add_argument("--consertado", action="store_true")
     ap.add_argument("--instalado", action="store_true", help="a cópia já tem o conserto: nada é posto, e a vida extra tem de subir")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
-    if not a.so_comparar and jogar(a, moldura(fases(a.convidados, a.familiares, a.mochila)), passos(a.familiares, a.mochila)):
+    if a.morta:
+        import convidados
+        a.convidados = True
+        os.environ["UVABRIU_SO"] = str(convidados.compilar())
+    if not a.so_comparar and jogar(a, moldura(fases(a.convidados, a.familiares, a.mochila, a.morta)), passos(a.familiares, a.mochila, a.morta)):
         return 2
-    lidas, gente = [], []
+    lidas, gente, caidos = [], [], []
     for nome in ("bg2", "trono"):
         s = pp.v.ultimo(a.destino / "partida" / nome)
         if not s:
@@ -182,12 +212,16 @@ def main(argv=None):
         x = pp.ler(s)
         lidas.append(x)
         gente.append(fam.ler(s))
+        caidos.append(mortos(s) if a.morta else {})
         if a.familiares:
             print(nome, "familiares", bichos(gente[-1]))
         if a.convidados:
             print(nome, {n: (y["area"], y["ea"], len(y["itens"])) for n, y in gente[-1]["fora"].items() if n.upper() in DOIS})
         print(f"{nome}: {x['area']}, ouro {x['ouro']}, {len(x['fichas'])} na equipe, {sum(x['itens'].values())} itens com ela, bolsa {dict(x['bolsa'] or {})}")
     ruim = vida_certa(comparar(*lidas), 3 * (a.consertado or a.instalado)) + (comparar_convidados(*gente) if a.convidados else []) + (comparar_familiares(*gente) if a.familiares else []) + (comparar_mochila(lidas, gente) if a.mochila else [])
+    if a.morta:
+        print("convidados (área, morto?):", *caidos)
+        ruim += comparar_morta(*caidos)
     print(*ruim or ["mesma equipe, mesmas fichas, nada perdido do BG2 ao Trono de Bhaal"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 

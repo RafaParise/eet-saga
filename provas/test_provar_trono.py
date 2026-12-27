@@ -60,3 +60,13 @@ def test_familiar_que_viaja_na_mochila():
     assert len(t.comparar_mochila(certo, [g("AR0700", 24), g("AR4000", 24)])) == 2
     f = [x for _, x in t.fases(True, True, True)]
     assert "uvf121" in f[7] and "SaveGame" in f[8] and "CUT100A" in f[9] and "SaveGame" in f[10] and "log:UVREF.faz.9[.]" in t.passos(True, True)
+
+
+def test_morta_entra_na_conta_das_fases_e_tem_de_chegar_morta():
+    import provar_trono as m
+    assert len(m.fases(True, morta=True)) == len(m.fases(True)) + 1 and "faz.5[.]" in " ".join(m.passos(morta=True))
+    antes = {m.MORTA: [("AR0700", True)]}
+    assert m.comparar_morta(antes, {m.MORTA: [("AR4000", True)]}) == []
+    for ruim in ({}, {m.MORTA: [("AR0700", True)]}, {m.MORTA: [("AR4000", False)]}, {m.MORTA: [("AR4000", True)] * 2}):
+        assert m.comparar_morta(antes, ruim)
+    assert m.comparar_morta({}, {})[0].startswith("SEM PROVA")

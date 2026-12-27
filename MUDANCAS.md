@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- P287: transmutador, nome e encontro em 1281 aprovados; fala no historico
+- P286 a P288: falas, cartas e regras de Luth Hornraven, com fontes; espera aprovacao
 - P50: chegada_do_vale.tph provado, a interface sumida volta em 2 de 2 (sem ele, some em 2 de 2); o contador da prova mede o buraco
 - 1780 (convidados sem nada nos Vales) no mod; bloco 91 curto, no lugar da corrente 17 a 90
 - P287: conceito do adivinho novo, com regra e fonte de cada ponto; espera aprovacao
@@ -52,7 +54,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Univo P153: feiticos iguais por efeito, lista sobre a candidata de 26/12, saida 0
 - Univo P270: limite de evocados medido em jogo, 5 comuns e 1 celestial, saida 0
 - Plano: origem das magias da Dynaheir so com o que esta provado
-- Companheiros vão para a versão 2, com as seis respostas do Rafael; P229 e P236 ficam na final
+- Companheiros vao para a versão 2, com as seis respostas do Rafael; P229 e P236 ficam na final
 - Univo P233: conferidor dos livros nas passagens (BG1, Dragonspear, BG2)
 - Univo P270: limite de evocados lido no executável, documento e prova em jogo (ainda na fila)
 - Convidados provados em copia (saida10, FIM 0); consertos do familiar liberados; Dynaheir conferida nos originais
@@ -75,7 +77,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P245 a P250 na versão 2
 - A : suprimentos, cansaco e viagem com descanso, para a versão 2
 - Convidado sai pela saida completa do motor e sobe para a vaga que abre (prova na fila); 1680 abertura do Dragonspear
-- P241 a P244 vão para a versão 2, por decisão do Rafael
+- P241 a P244 vao para a versão 2, por decisão do Rafael
 - Fala da aprovacao ligada a P241 a P244
 - P241 a P244: plano de corpo, identidade e afinidade aprovado pelo Rafael; ordem do trabalho
 - Pedido novo: corpo, identidade e afinidade na criacao; plano so com leitura, esperando o Rafael
