@@ -1,0 +1,13 @@
+// veu_clique.tph - o convidado morto volta a aceitar clique no retrato (P227, P228; univo-core, 27/12/2026)
+// Defeito: o veu escuro posto sobre o retrato do convidado morto (convidados_veu.patch) engolia o clique. Ninguem o escolhia em tela nenhuma, e o templo nao tinha a quem ressuscitar
+// (provar_loja_convidado.py: 4 de 4 na candidata). Conserto: ignoreEvents, o que os icones sobre os lugares da mochila ja usam. A fonte muda junto (convidados_veu_clique.patch); isto
+// arruma o jogo ja montado, sem reinstalar o componente dos convidados. Idempotente.
+ACTION_IF FILE_EXISTS_IN_GAME ~ui.menu~ BEGIN
+  COPY_EXISTING ~ui.menu~ ~override~
+    PATCH_IF INDEX_BUFFER (~uvConvL\[1\]\.vida <= 0"~) >= 0 BEGIN
+      REPLACE_TEXTUALLY ~\(uvConvL\[[12]\]\.vida <= 0"[^}]*fill 0 0 0 150[^}a-z]*\)clickable lua "false"~ ~\1ignoreEvents~
+      COUNT_REGEXP_INSTANCES ~uvConvL\[[12]\]\.vida <= 0"[^}]*fill 0 0 0 150[^}a-z]*ignoreEvents~ uv_n
+      PATCH_IF uv_n != 2 BEGIN PATCH_FAIL ~veu_clique: %uv_n% veus soltos, esperava 2~ END
+    END
+  BUT_ONLY
+END

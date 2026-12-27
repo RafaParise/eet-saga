@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import roteiro_consertado as rc
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 TPH = Path(__file__).with_name("vitoria_no_hjollder.tph")
 pytestmark = pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
 CIDADE = [f"id10{n:02d}" for n in range(17)] + ["id1100"]

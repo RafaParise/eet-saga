@@ -7,7 +7,7 @@ import pytest
 from instalar import weidu
 from test_luth1281 import arq
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 
 
 @pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")

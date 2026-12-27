@@ -61,7 +61,7 @@ def diario(d):
 
 def main(argv=None):
     a = argv if argv is not None else sys.argv[1:]
-    pasta = Path(a[0]) if a else Path.home() / "Jogos/_prova-dezA"
+    pasta = Path(a[0]) if a else Path.home() / "Jogos/_teste-limpo"
     jogo = Leitor(pasta)
     nomes = {e: {n.lower() for n in jogo.nomes(e)} for e in SEGUE}
     um, dois = ({n for n in nomes["are"] if re.fullmatch(p, n)} for p in (r"id\d{4}", r"iw\d{4}"))

@@ -8,7 +8,7 @@ import provar_mapa_no_save as m
 import pytest
 import roteiro_consertado as rc
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 AQUI = Path(__file__).parent
 pytestmark = pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
 

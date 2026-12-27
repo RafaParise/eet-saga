@@ -1,0 +1,29 @@
+// cenas_sem_brecha.tph - Escape durante a viagem aos dois Icewind Dale nao congela mais o jogo na tela preta (P34, P50; pc-linux, 27/12/2026)
+// Defeito: a viagem e uma fila de cenas, e entre uma e outra EndCutSceneMode devolve o teclado por um instante. Escape ali (quem esta pulando o filme ou o texto) deixa o jogo em PAUSA, e a cena
+// seguinte comeca pausada: dentro de cena nenhuma tecla tira a pausa. Tela preta ate matar o jogo. Visto na memoria da partida (idac/e03: modo -1 com pausa 1, depois modo 0x1016e com pausa 1 e a fila
+// do ID1006 parada por 35 s); mesmo retrato em p82/tranca1c e luth/v3, 2 em ~100 idas com um Escape a cada 3 s.
+// Conserto: nas cenas do meio, SetCutSceneLite(TRUE) ANTES do EndCutSceneMode(). No motor (CMessageCutSceneModeStatus::Run) o encerramento so devolve o teclado se o modo ainda for o de cena (0x1016e), mas sempre
+// zera o campo que prende os roteiros (+0x7cc4, lido em ProcessPendingTriggers): com o modo leve ja ligado, o roteiro do lugar seguinte anda e a tecla nao vale. Quem devolve o teclado e a ultima cena
+// (EHHROTHC e 10cHedr*, na chegada; IDTOEET1 e IWTOEET1, na volta). Escape continua pulando filme e texto. Nada mais muda. Idempotente.
+// NAO serve: tirar o EndCutSceneMode, nem trocar por SetCutSceneLite: o campo fica preso, o roteiro nao roda e a viagem para (idac/c03, d03, d0, 27/12).
+// Prova: provar_ida_curta.py --cada 0.3, sem e com --tph
+ACTION_FOR_EACH uv_r IN ~idshcut1~ ~iwshcut1~ ~idto1006~ ~iwto1000~ ~idtoeet~ ~iwtoeet~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_r%.bcs~ BEGIN
+    COPY_EXISTING ~%uv_r%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~^ *EndCutSceneMode()~ uv_n
+        PATCH_IF uv_n > 1 BEGIN PATCH_FAIL ~cenas_sem_brecha: %uv_r% devolve o teclado %uv_n% vezes, esperava 1~ END
+        REPLACE_TEXTUALLY CASE_INSENSITIVE ~^ *SetCutSceneLite(TRUE)[^%WNL%%MNL%%LNL%]*[%WNL%%MNL%%LNL%]+~ ~~ // a volta o ligava depois
+        REPLACE_TEXTUALLY CASE_INSENSITIVE ~EndCutSceneMode()~ ~SetCutSceneLite(TRUE) EndCutSceneMode()~
+      END
+    BUT_ONLY
+  END
+END
+// a chegada ao segundo Vale largava o modo de cena antes do texto de abertura
+ACTION_IF FILE_EXISTS_IN_GAME ~iw1000.bcs~ BEGIN
+  COPY_EXISTING ~iw1000.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      REPLACE_TEXTUALLY CASE_INSENSITIVE ~SetCutSceneLite(FALSE)\([%WNL%%MNL%%LNL% ]+MultiPlayerSync()[%WNL%%MNL%%LNL% ]+IncrementGlobal("IWD_CHAPTER","GLOBAL",1)\)~ ~NoAction()\1~
+    END
+  BUT_ONLY
+END

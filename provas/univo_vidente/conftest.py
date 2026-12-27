@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from instalar import instalado
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 
 
 @pytest.fixture(scope="session")

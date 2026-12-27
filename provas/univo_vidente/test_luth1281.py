@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from instalar import AQUI, weidu
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 FALAS = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/docs/FALAS-LUTH.md"
 
 

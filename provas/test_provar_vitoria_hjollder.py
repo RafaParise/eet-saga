@@ -32,3 +32,10 @@ def test_a_foto_acusa_a_barra_que_sumiu(tmp_path):
     for n, cor in (("carregou", 90), ("casa", 90), ("norte", 0)):
         Image.new("RGB", (1280, 720), (cor,) * 3).save(tmp_path / f"{n}.png")
     assert h.sem_barra(tmp_path) == ["norte"] and "presa" in h.julgar("novo", boa("novo"), "UVREF fim", ["norte"])[0]
+
+
+def test_com_o_mod_a_conversa_leva_a_taverna():
+    x = {n: {"area": a, "equipe": 6, "cinco": dict.fromkeys("abcde", a), "globais": {}, "hjollder": "ID2109"} for n, a in zip(h.PARADAS, ("ID2109", "ID1006", "ID1006"))}
+    assert h.julgar("fim", x, "UVREF responde taverna de Luth UVREF fim", mod=True) == []
+    assert any("resposta nova" in w for w in h.julgar("fim", x, "UVREF fim", mod=True))
+    assert "taverna de Luth" in h.lua("fim", True) and "taverna de Luth" not in h.lua("novo")

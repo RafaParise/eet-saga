@@ -1,4 +1,4 @@
-"""P169: o 1930 no WeiDU de verdade, num rascunho: um bloco novo no topo de cada um dos dois roteiros, e a imunidade que faltava nos dois itens, o resto igual, e instalar de novo nao repete"""
+"""P169: o 1930 no WeiDU de verdade, num rascunho: um bloco novo no topo de cada um dos dois roteiros, e a imunidade que faltava no anel dos gemeos, o resto igual, e instalar de novo nao repete"""
 import os
 import shutil
 
@@ -7,7 +7,7 @@ from chefes_presos import efeitos_itm
 from lojas_itens import Leitor
 from test_mina_inundada import COPIA, MOD, blocos, weidu
 
-ROTEIROS, ITENS = ("ldpoque1", "id8013"), ("jonhp1", "z0cirng2")
+ROTEIROS, ITENS = ("ldpoque1", "id8013"), ("z0cirng2",)
 
 
 @pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
@@ -36,4 +36,4 @@ def test_so_acrescenta_um_bloco(tmp_path):
             assert depois[1:] == antes[n] and any("UVSUBITA" in x for x in depois[0]), (comp, n)
         for i in ITENS:
             velho, novo = (efeitos_itm(x) for x in (jogo.ler(i, "itm"), (tmp_path / f"override/{i}.itm").read_bytes()))
-            assert sorted(novo) == sorted(velho + [(101, 0, op) for op in (211, 238) if not any(x[0] == 101 and x[2] == op for x in velho)]), (comp, i)
+            assert sorted(novo) == sorted(velho + [(101, 0, op) for op in (211,) if not any(x[0] == 101 and x[2] == op for x in velho)]), (comp, i)

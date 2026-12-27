@@ -33,13 +33,25 @@ VAI = "'só isso. Obrigado', 'Esperar a última noite'"
 NO_BAU = ("uvPoe()", "OnSellItemButtonClick", "uvLog('fecha.')")  # com o bau aberto a tela nao e a do mundo, e o relogio das outras fases para (luth/v6, 27/12)
 
 
+# a tela fechada derruba o jogo neste botao (EET 0232, 27/12): so aperta com o bau aberto
+DEPOSITA = "if e:GetActiveEngine() == storeScreen then uvLog('deposita') storeScreen:OnSellItemButtonClick() else uvLog('ERRO o bau fechou antes do deposito') end"
+VIGIA = "t - uvForaDoMundo > 10000"  # o vigia das telas esquecidas (provar_ida_ao_vale.PULSO) fechava o bau antes do deposito (luth/v7, 27/12)
+FIM = "Infinity_GetScriptVarInt('FC_GLOBAL_IWD_VARIABLE') ~= %d"
+
+
+def sem_vigia(texto, n):
+    """o vigia deixa o bau em paz, e o save da volta espera o velho acabar de devolver (UVLUTHR volta a 0)"""
+    assert VIGIA in texto and FIM % (6 * n) in texto, "a prova da ida mudou: acertar esta"
+    return texto.replace(VIGIA, VIGIA + " and e:GetActiveEngine() ~= storeScreen").replace(FIM % (6 * n), FIM % (6 * n) + " or Infinity_GetScriptVarInt('UVLUTHR') ~= 0")
+
+
 def etapas():
     """[(ms, Lua)] no lugar da cena da volta"""
     salva = lambda n: (4000, f"uvLog('{n}.') " + E("SaveGame(1)"))  # noqa: E731
     da = " ".join(E(f'GiveItemCreate("{n}",Player1,{q},0,0)') for n, q in DADOS) + " " + E(f"GiveGoldForce({OURO})")
     return [(6000, " ".join(E(f'SetGlobal("{g}","GLOBAL",1)') for g in ROTA["fim"]) + " " + E('SetGlobal("UVTEMPO","GLOBAL",1)') + " " + da),
             (4000, "uvLog('luth ' .. tostring(Infinity_GetScriptVarInt('UVLUTH1')))"),
-            (2000, f"uvAcha = {{{DEIXA}}} " + FALA), (12000, "uvPoe()"), (3000, "uvLog('deposita') storeScreen:OnSellItemButtonClick()"), (3000, f"uvAcha = {{{PEDE_OURO}}} uvLog('fecha.')"),
+            (2000, f"uvAcha = {{{DEIXA}}} " + FALA), (12000, "uvPoe()"), (3000, DEPOSITA), (3000, f"uvAcha = {{{PEDE_OURO}}} uvLog('fecha.')"),
             (14000, f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), (12000, "uvLog('ficou') " + E(f'GiveItemCreate("{NA_MAO}",Player2,1,0,0)') + " " + E(f'GiveItemCreate("{BOLSA}",Player2,1,0,0)') + " " + E("GiveGoldForce(55)")), salva("ficou"),
             (4000, f"uvAcha = {{{VAI}, 'lá antes de partir'}} uvLog('pede') " + FALA)]
 
@@ -52,7 +64,7 @@ def fases(**quem):
 
 def lua(**quem):
     base = t.lua(ROTA, **quem)
-    return base[:base.index("uvP = {")] + b.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(**quem)) + "}\n"
+    return sem_vigia(base[:base.index("uvP = {")] + b.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(**quem)) + "}\n", 1)
 
 
 def passos():
@@ -70,7 +82,7 @@ def ler(save):
 
 
 def julgar(x, log, cinco=5):
-    if falta := [n for n in ("chegada", "ficou", "volta") if n not in x]:
+    if falta := [n for n in ("antes", "chegada", "ficou", "volta") if n not in x]:
         return [f"SEM PROVA: a partida nao chegou a {falta[0]}"]
     ruim = [f"o Lua errou: {z}" for z in re.findall(r"UVREF ERRO (.*)", log)[:2]]
     for n, area in (("chegada", "ID1006"), ("ficou", "ID1006"), ("volta", ROTA["de"])):
@@ -86,8 +98,8 @@ def julgar(x, log, cinco=5):
     guardou = x["ficou"]["globais"].get("uvouro1", 0)
     if guardou < OURO:
         ruim.append(f"o ouro com Luth e {guardou}, esperava {OURO} ou mais")
-    if g.get("uvouro1", 0) or x["volta"]["ouro"] != guardou + PREMIO:
-        ruim.append(f"a equipe voltou com {x['volta']['ouro']} de ouro, esperava {guardou} guardados e {PREMIO} de recompensa; ainda com ele {g.get('uvouro1', 0)}")
+    if g.get("uvouro1", 0) or x["volta"]["ouro"] != x["antes"]["ouro"] + guardou + PREMIO:
+        ruim.append(f"a equipe voltou com {x['volta']['ouro']} de ouro, esperava {x['antes']['ouro']} de antes, {guardou} guardados e {PREMIO} de recompensa; ainda com ele {g.get('uvouro1', 0)}")
     if x["ficou"]["ouro"] != 55:
         ruim.append(f"depois de contar o ouro sobrou com a equipe {x['ficou']['ouro'] - 55}")
     if falta := {NA_MAO, BOLSA} - x["ficou"]["itens"]:
@@ -117,7 +129,7 @@ def main(argv=None):
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, na_copia(a.copia, Path(tmp) / "jogo"):
             t.p.jogar(a, lua(convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(), 4)
     log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
-    x = {n: ler(s) for n in ("chegada", "ficou", "volta") if (s := b.ultimo(a.destino / "partida" / n))}
+    x = {n: ler(s) for n in ("antes", "chegada", "ficou", "volta") if (s := b.ultimo(a.destino / "partida" / n))}
     for n, z in x.items():
         print(f"{n}: {z['area']}, {z['equipe']} na equipe, {z['cinco']}, ouro {z['ouro']}, com Luth {z['globais'].get('uvouro1', 0)}, bau {sorted(z['bau'])}")
     ruim = julgar(x, log, 2 * (not a.sem_convidados) + 3 * (not a.sem_familiares))

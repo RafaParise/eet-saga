@@ -20,7 +20,9 @@ import chefes_presos as cp
 
 FATAIS = {13: "morte", 55: "morte por tipo", 134: "pedra", 211: "aprisionar", 238: "desintegrar"}
 # lidas uma a uma em 27/12/2026: a cena que se perde nao segura a historia
-MOTIVOS = {"61bridge": "ponte de cordas: so cai a marretadas; desintegrada, fica de pe e passavel", "cdmark": "a aparicao do Marketh fala e some assim que ve a equipe; a historia dele anda pelo anel"}
+MOTIVOS = {"hellslay": "Irenicus do Inferno: desintegrado em partida, sem conserto, o fim do BG2 veio (27/12)", "61bridge": "ponte de cordas: so cai a marretadas; desintegrada, fica de pe e passavel", "cdmark": "a aparicao do Marketh fala e some assim que ve a equipe; a historia dele anda pelo anel"}
+# aguentaram oito Desintegrar em partida, sem conserto (27/12): so esse efeito esta aceito, os outros continuam cobrados
+ACEITOS = dict.fromkeys(("63isarn", "63isarn2", "63madan", "63madan2"), (238,))
 CENA = ("StartCutSceneMode", "StartCutScene", "StartCutSceneEx", "IncrementChapter", "LeaveAreaLUA", "LeaveAreaLUAPanic", "TextScreen")
 MORTE = ("Dead", "NumDead", "NumDeadGT", "NumDeadLT")
 
@@ -140,7 +142,7 @@ def levantar(l):
             fx += itens[i]
         if not any(x[0] == cp.MINIMO and x[1] > 0 for x in fx):
             continue
-        falta = [e for e in FATAIS if not any(x[0] == 101 and x[2] == e for x in fx)]
+        falta = [e for e in FATAIS if not any(x[0] == 101 and x[2] == e for x in fx) and e not in ACEITOS.get(n, ())]
         propria = [b for b in rot if b in bcs and any(re.search(rb"(?m)^%d 0 0 " % die, c) for c, _ in blocos(bcs[b]))] if die else []
         r.append({"cre": n, "nomes": sorted(nomes), "texto": l.txt(struct.unpack_from("<i", d, 8)[0]), "vida": struct.unpack_from("<H", d, 0x26)[0], "resistencia": d[0x5D] if len(d) > 0x5D else 0,
                   "roteiros": com + sorted({b for b, _ in fora}), "abaixo_de": [de_cena[b] for b in com] + [c for _, c in fora], "passa": [FATAIS[e] for e in falta], "le_a_morte": sorted(nomes & lidas) + propria, "acusada": bool(falta) and not (nomes & lidas) and not propria and n not in MOTIVOS})

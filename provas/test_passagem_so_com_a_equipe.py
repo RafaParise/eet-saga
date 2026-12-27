@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import roteiro_consertado as rc
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 TPH = Path(__file__).with_name("passagem_so_com_a_equipe.tph")
 
 

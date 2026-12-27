@@ -25,6 +25,10 @@ cap = cm.cap
 ev, FAMILIAR, CHEGA, CONSERTO = cap.r.eval_, 3, "BD0103", ("bd0103.bcs", "pdialog.2da")
 
 
+# o Escape que pula o filme, dado tarde, abre as Opcoes, e a etapa seguinte esperava o mundo para sempre (27/12, 2 de 2 na candidata)
+FECHA = "if optionsScreen and e:GetActiveEngine() == optionsScreen then e:SelectEngine(worldScreen) end "
+
+
 def fases():
     fs = cm.fases()
     i = next(i for i, x in enumerate(fs) if "K#TELBGT" in x[2])
@@ -108,7 +112,7 @@ def main(argv=None):
                 velho[alvo] = alvo.read_bytes()
                 alvo.write_bytes(novo)
             item.write_bytes(next(x for x in ov.iterdir() if x.suffix.lower() == ".itm" and x.stat().st_size > 114).read_bytes())
-            cap.p.jogar(a, cap.lua(), cap.passos(), 5)
+            cap.p.jogar(a, cap.lua().replace(cap.p.PRONTO, FECHA + cap.p.PRONTO), cap.passos(), 5)
         finally:
             item.unlink(missing_ok=True)
             for x, b in velho.items():

@@ -7,7 +7,7 @@ import pytest
 from instalar import AQUI
 from test_luth1281 import arq
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 VITORIA = 'Global("IWDEET_IWD1_COMPLETE","GLOBAL",1)'
 
 

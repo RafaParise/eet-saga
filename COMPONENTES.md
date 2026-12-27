@@ -160,4 +160,6 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1900 | Proteção Contra Mortos dura 1 turno por nível, como no livro |
 | 1910 | Bichos que atiram ganham a animação de tiro, e a Semente de Fogo e o som do corpo feminino ficam certos |
 | 1920 | Inundar a mina da Floresta do Manto com o Davaeorn vivo não trava mais a saga no capítulo 4 |
-| 1930 | Poquelin, o Irenicus do Inferno e os gêmeos Isair e Madae não travam mais a saga se uma magia os matar de uma vez |
+| 1930 | Poquelin e os gêmeos Isair e Madae não travam mais a saga se uma magia os tirar da luta de uma vez |
+| 1940 | Apertar Escape na viagem a Icewind Dale não congela mais o jogo na tela preta |
+| 1950 | O convidado morto volta a aceitar clique no retrato, e o templo pode ressuscitá-lo |

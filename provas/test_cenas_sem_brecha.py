@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 import roteiro_consertado as r
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 MEIO = ["idshcut1", "iwshcut1", "idto1006", "iwto1000", "idtoeet", "iwtoeet"]
 
 

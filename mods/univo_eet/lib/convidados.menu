@@ -124,7 +124,7 @@ menu
 		enabled "uvConvL[1] and uvConvL[1].vida <= 0"
 		area 1222 6 59 59
 		fill 0 0 0 150
-		clickable lua "false"
+		ignoreEvents
 	}
 	button
 	{
@@ -176,7 +176,7 @@ menu
 		enabled "uvConvL[2] and uvConvL[2].vida <= 0"
 		area 1288 6 59 59
 		fill 0 0 0 150
-		clickable lua "false"
+		ignoreEvents
 	}
 	button
 	{

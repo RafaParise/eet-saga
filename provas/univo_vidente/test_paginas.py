@@ -8,7 +8,7 @@ from test_luth1281 import arq, tra
 from test_cais import TRA as CAIS
 from test_velho import TRA
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 
 
 @pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")

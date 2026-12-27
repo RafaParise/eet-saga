@@ -1325,12 +1325,28 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~endch4.bcs~ @3
 INCLUDE ~univo_eet/lib/mina_inundada.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// P169 e P82: Poquelin, o Irenicus do Inferno e os gemeos Isair e Madae, mortos de uma vez por magia, nao chamavam a cena e a saga parava. Antes do 1690. Confere: chefes_morte_subita.py JOGO; prova: provar_morte_subita.py
+// P169 e P82: Poquelin e os gemeos Isair e Madae, tirados da luta de uma vez por magia, nao chamavam a cena e a saga parava. Antes do 1690. Confere: chefes_morte_subita.py JOGO; prova: provar_morte_subita.py
 BEGIN @1542 DESIGNATED 1930 LABEL ~univo_eet-morte-subita~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ldpoque1.bcs~ @3
 
 INCLUDE ~univo_eet/lib/morte_subita.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P34 e P50 (pc-linux): Escape entre duas cenas da viagem congelava na tela preta. Depois do 1750 e do 1780. Prova: provar_ida_curta.py (univo-core)
+BEGIN @1543 DESIGNATED 1940 LABEL ~univo_eet-cenas-sem-brecha~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~idto1006.bcs~ @3
+
+INCLUDE ~univo_eet/lib/cenas_sem_brecha.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P227 e P228 (univo-core): o veu do convidado morto engolia o clique. A fonte (convidados.menu) ja vem certa; isto arruma a montagem de antes. Prova: provar_loja_convidado.py
+BEGIN @1544 DESIGNATED 1950 LABEL ~univo_eet-veu-clique~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ui.menu~ @3
+
+INCLUDE ~univo_eet/lib/veu_clique.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista

@@ -9,7 +9,7 @@ from test_luth1281 import FALAS, arq
 D = re.sub(r"(?m)^//.*|//(?= ).*", "", (AQUI / "dlg/fciwdelm.d").read_text(encoding="utf-8"))
 TRA = {int(n): t for n, t in re.findall(r"@(\d+) = ~([^~]*)~", (AQUI / "tra/luth.tra").read_text(encoding="utf-8"))}
 ESTADOS = {m[1]: m[2] for m in re.finditer(r"BEGIN (\w+) (SAY.*?)\bEND\b", D, re.S)}
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 
 
 @pytest.mark.skipif(not FALAS.exists(), reason="precisa do texto aprovado")

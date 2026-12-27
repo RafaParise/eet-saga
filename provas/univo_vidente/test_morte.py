@@ -9,7 +9,7 @@ import pytest
 from instalar import AQUI, weidu
 from test_luth1281 import FALAS, arq
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 TPH = (AQUI / "lib/morte.tph").read_text(encoding="utf-8")
 TRA = {int(n): t for n, t in re.findall(r"@(\d+) = ~([^~]*)~", (AQUI / "tra/morte.tra").read_text(encoding="utf-8"))}
 CIRCULOS = {20: (5, 5, 5, 5, 5, 4, 3, 3, 2), 18: (5, 5, 5, 5, 5, 3, 3, 2, 1)}  # PHB, tabela 21

@@ -403,7 +403,9 @@ Ainda sem lugar nas seções acima.
 - Componente 1900: Proteção Contra Mortos dura 1 turno por nível, como no livro
 - Componente 1910: Bichos que atiram ganham a animação de tiro, e a Semente de Fogo e o som do corpo feminino ficam certos
 - Componente 1920: Inundar a mina da Floresta do Manto com o Davaeorn vivo não trava mais a saga no capítulo 4
-- Componente 1930: Poquelin, o Irenicus do Inferno e os gêmeos Isair e Madae não travam mais a saga se uma magia os matar de uma vez
+- Componente 1930: Poquelin e os gêmeos Isair e Madae não travam mais a saga se uma magia os tirar da luta de uma vez
+- Componente 1940: Apertar Escape na viagem a Icewind Dale não congela mais o jogo na tela preta
+- Componente 1950: O convidado morto volta a aceitar clique no retrato, e o templo pode ressuscitá-lo
 
 # Por dentro do projeto
 
@@ -418,9 +420,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 294 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 145 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 147 componentes, um a um |
 
-Em números: 549 programas em Python e 1839 testes automáticos.
+Em números: 551 programas em Python e 1844 testes automáticos.
 
 ## Como o trabalho é conferido
 

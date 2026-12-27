@@ -7,7 +7,7 @@ import pytest
 from instalar import AQUI, weidu
 from test_luth1281 import FALAS, arq
 
-JOGO = Path.home() / "Jogos/_prova-dezA"
+JOGO = Path.home() / "Jogos/_teste-limpo"
 D = re.sub(r"(?m)^//.*", "", (AQUI / "dlg/uvcais.d").read_text(encoding="utf-8"))
 TRA = {int(n): t for n, t in re.findall(r"@(\d+) = ~([^~]*)~", (AQUI / "tra/cais.tra").read_text(encoding="utf-8"))}
 

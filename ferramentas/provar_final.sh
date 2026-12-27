@@ -17,7 +17,7 @@ ABRIU=$HOME/.cache/eet-p168
 # as leituras entram uma por nucleo: soltas todas juntas com o PC cheio, 26 de 60 estouraram os 15 min sem terem rodado (26/12, carga 160). O prazo so conta depois de entrar, e quem estoura tenta mais uma vez
 MODO=${1:-}; LUGARES=$(mktemp -u); mkfifo "$LUGARES" && exec 7<>"$LUGARES" && rm -f "$LUGARES"; for _ in $(seq "$(nproc)"); do echo >&7; done
 r() { local n=$1 s k _l; shift; mkdir -p "$ABRIU/abertos/$n"; echo 125 > "$Q/$n.saida"; read -r _l <&7
-  for k in 1 2; do UVABRIU_SO=$ABRIU/abriu.so UVABRIU=$ABRIU/abertos/$n timeout 900 "$@" > "$Q/$n.txt" 2>&1 </dev/null 7>&-; s=$?; [ $s = 124 ] && [ "$MODO" = leitura ] || break; done
+  for k in 1 2; do UVABRIU_SO="$ABRIU/abriu.so${BIBLIOTECAS:+ $BIBLIOTECAS}" UVABRIU=$ABRIU/abertos/$n timeout 900 "$@" > "$Q/$n.txt" 2>&1 </dev/null 7>&-; s=$?; [ $s = 124 ] && [ "$MODO" = leitura ] || break; done
   # partida que passa sem escrever nada nao jogou: em 26/12 a saidas-jogo recebeu um caso que nao existe e "passou" em 3 s
   [ "$MODO" = jogo ] && [ $s = 0 ] && ! grep -q "[^[:space:]]" "$Q/$n.txt" && { echo "sem prova: saiu 0 sem escrever nada" > "$Q/$n.txt"; s=2; }
   echo >&7; echo $s > "$Q/$n.saida"; echo "$n: saida $s"; [ $s = 0 ] || ruim=1; }
@@ -43,6 +43,8 @@ jogo)
   shift; [ "${1:-}" = campanhas ] && { r campanhas python3 $F/provar_campanhas.py "$JOGO" "$Q/campanhas"; exit $ruim; }  # so abre o jogo: roda no instalado
   [[ $(basename "$COPIA") == _prova* && -d $COPIA ]] || { echo "falta a copia $COPIA"; exit 2; }
   EQ=$(find "$HOME/Jogos/_saves-do-windows" -type d -path '*Morte De Gorion*/000000007-(Rafael Parise)-Pr*' | sort | head -1)
+  # as bibliotecas do jogo de verdade (convidados e desarme): sem elas o P23 deu 0 na prova e falhou no jogo (27/12)
+  BIBLIOTECAS=$(env -u LD_PRELOAD python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import crash_eet; print(crash_eet.com_convidados(sys.argv[2]).get("LD_PRELOAD", ""))' "$F" "$COPIA" | tail -1); echo "bibliotecas: ${BIBLIOTECAS:-nenhuma}"
   TODAS="mapa racas paladino importado kits-jogo dominios subraca hla objetos classes unidas pericias tela cancelar arma reforma lote dispensados passagem semkit familiar convite compra soltos guia avisos viagem viagem2 vale2 fossos fimdovale trono arca volta falas espera magia_iwd edicao som quadros surtos formas progressao duplas corpos racas-jogo corpo-fica estalagem depois porta cancoes aprender recrutaveis-nivel rupert mira golpes-jogo arco criaturas-jogo magias-novas ocultos-jogo cria-cores cria-grupo cria-manto6 cria-manto7 cria-manto8 justica opcoes estresse-itens"
   tem 1180 && TODAS="$TODAS inacabados-jogo"
   tem 1320 && TODAS="$TODAS bhaal-jogo"; tem 1330 && TODAS="$TODAS sarevok"; tem 1340 && TODAS="$TODAS alma"; tem 1370 && TODAS="$TODAS kits-livro"; tem 1380 && TODAS="$TODAS druida"; tem 1390 && TODAS="$TODAS aura"; tem 1420 && TODAS="$TODAS devolvidos"
