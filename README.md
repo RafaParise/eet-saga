@@ -284,6 +284,65 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 
 Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 ✅, testes sem ninguém por perto P75 ✅, toda queda investigada P24 ✅, nenhum pedido esquecido P135 ✅, organização, espaço e custo P45 ✅ P73 ✅ P74 ✅ P136 ✅ P137 ✅ P160 🔨.
 
+## Componentes dos livros e das revisões de falhas
+
+Correções aplicadas arquivo a arquivo contra o jogo original e contra os livros de AD&D, com o resultado provado em jogo.
+
+| Componente | O que faz |
+|---|---|
+| 1440 | O Sequestro do Boo não perde mais o Minsc |
+| 1450 | Quem se despede para sempre espera por você na estalagem |
+| 1460 | Derrota em Dragonspear não prende mais a tela |
+| 1470 | Consertos do EE Fixpack que a junção dos jogos perdeu |
+| 1480 | Conversas do Icewind Dale com as respostas que faltavam |
+| 1490 | O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo |
+| 1510 | Anomen não some quando vence o prazo de Saerk |
+| 1530 | Oito defeitos que os autores já consertaram e ainda não publicaram |
+| 1540 | Quem você recusa no primeiro encontro espera por você |
+| 1550 | Irenicus no Inferno: o golpe final sempre chama o fim de Shadows of Amn |
+| 1560 | Machados de duas mãos, o esqueleto do Devorador de Almas e Ajantis |
+| 1570 | Guello agradece pelo resgate: a missão do Abismo de Dorn |
+| 1580 | Icewind Dale II: o inimigo em alerta procura quem consegue perceber |
+| 1590 | Três defeitos conhecidos dos mods: os monstros do primeiro andar da Torre de Vigia |
+| 1600 | Os templos do Icewind Dale I e II voltam a vender o que vendiam |
+| 1610 | Legado de Bhaal: o inimigo de salvaguarda muito boa volta a resistir |
+| 1620 | O jogo não fica mais preso em duas cenas quando quem devia falar já morreu |
+| 1630 | Diário: uma missão que ganha tarefa nova volta para as missões em curso |
+| 1640 | Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados |
+| 1650 | Retratos do sétimo e do oitavo da equipe |
+| 1660 | Encontros sorteados em bandos coerentes, em número à altura da equipe |
+| 1680 | Abertura de Siege of Dragonspear: a equipe não dorme mais no chão |
+| 1690 | Inimigo aprisionado por magia também conta como caído |
+| 1700 | O familiar atravessa de um jogo ao outro e acompanha o dono |
+| 1710 | O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn |
+| 1720 | Emboscadas de viagem de Baldur's Gate sorteadas |
+| 1730 | Tabelas do Livro do Jogador: classe de armadura, furtividade e magia |
+| 1740 | O machado de duas mãos comum passa a ser um só |
+| 1750 | O que a equipe ganha em Icewind Dale volta com ela |
+| 1760 | Um diário de cada jogo da saga para colecionar |
+| 1770 | As anotações de Icewind Dale ficam no diário depois da vitória |
+| 1780 | Os convidados também chegam sem nada a Icewind Dale |
+| 1790 | A interface volta sempre depois das cenas de chegada e de volta de Icewind Dale |
+| 1800 | Quem acha armadilhas por magia, item ou dom também tenta desarmar |
+| 1810 | O diário de cada Icewind Dale abre e fecha com as páginas sobre o mago das viagens |
+| 1820 | A interface não some mais nas conversas depois da volta de Icewind Dale 1 |
+| 1830 | No começo do Cerco de Dragonspear, o que os convidados levavam também fica guardado |
+| 1840 | O tempo de execução de 26 magias é o do livro |
+| 1850 | A escola de cada magia e as escolas proibidas do mago especialista são as do livro |
+| 1860 | Nove magias de proteção e utilidade duram o que o livro diz |
+| 1870 | Druida de 7º nível ou mais não cai no encanto de dríade, hamadríade e ninfa |
+| 1880 | Lutar com duas armas e arremessar com Força seguem o livro |
+| 1890 | A regeneração de quem tem Constituição 20 ou mais segue o livro |
+| 1900 | Proteção Contra Mortos dura 1 turno por nível, como no livro |
+| 1910 | Bichos que atiram ganham a animação de tiro |
+| 1920 | Inundar a mina da Floresta do Manto com o Davaeorn vivo não trava mais a saga |
+| 1930 | Poquelin e os gêmeos Isair e Madae não travam mais a saga se uma magia os tirar |
+| 1940 | Apertar Escape na viagem a Icewind Dale não congela mais o jogo na tela preta |
+| 1950 | O convidado morto volta a aceitar clique no retrato |
+| 1960 | A Neera convidada volta a conversar e continua convidada depois de morrer |
+| 1970 | O que ficou no Vale do Vento Gelado aparece à venda no resto da saga |
+| 1980 | Os oito martelos de arremesso do Icewind Dale 2 voam como martelos |
+
 ## Chegaram agora
 
 Ainda sem lugar nas seções acima.
@@ -363,58 +422,6 @@ Ainda sem lugar nas seções acima.
 - P298 📋 Corrigir as animações de arremesso do martelo e da lança (e das outras armas de arremesso): a arma sai da mão, voa certa e volta a aparecer
 - P299 🔨 Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga
 - P300 💬 Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma
-- Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
-- Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
-- Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
-- Componente 1470: Consertos do EE Fixpack que a junção dos jogos perdeu: o sósia de Candlekeep, os observadores do esgoto e a fala de Halatathlaer
-- Componente 1480: Conversas do Icewind Dale com as respostas que faltavam: Baldemar, Edion, Tarnelm, Denaini, Valesti e outros
-- Componente 1490: O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara
-- Componente 1510: Anomen não some quando vence o prazo de Saerk: espera por você na Ordem do Coração Radiante
-- Componente 1530: Oito defeitos que os autores já consertaram e ainda não publicaram: Taerom, o ettin da Floresta Selvagem, a cena da Neera na Ponte, a voz do Edwin e outros
-- Componente 1540: Quem você recusa no primeiro encontro espera por você em vez de sumir: Minsc e Dynaheir, Montaron e Xzar, Skie, Eldoth, Tiax, Shar-Teel, Viconia, Nalia e Hexxat
-- Componente 1550: Irenicus no Inferno: o golpe final sempre chama o fim de Shadows of Amn
-- Componente 1560: Machados de duas mãos, o esqueleto do Devorador de Almas e Ajantis, que atacava o companheiro mau: mais três consertos ainda não publicados
-- Componente 1570: Guello agradece pelo resgate: a missão do Abismo de Dorn pedia quinze mortes onde só há três inimigos
-- Componente 1580: Icewind Dale II: o inimigo em alerta procura quem ele consegue perceber, e não mais o primeiro da equipe, invisível ou do outro lado do mapa
-- Componente 1590: Três defeitos conhecidos dos mods: os monstros do primeiro andar da Torre de Vigia voltam a nascer, o Defensor Anão respeita a inteligência com habilidades desligadas, e o calendário do Icewind Dale II
-- Componente 1600: Os templos do Icewind Dale I e II voltam a vender o que vendiam: Curar Ferimentos Moderados, Curar Doença, Restauração Maior e o desconto do Zack, com o texto certo na tela
-- Componente 1610: Legado de Bhaal: o inimigo de salvaguarda muito boa volta a resistir, em vez de falhar sempre
-- Componente 1620: O jogo não fica mais preso em duas cenas quando quem devia falar já morreu: o sacerdote de Amkethran e o mordomo da Fortaleza de'Arnise
-- Componente 1630: Diário: uma missão que ganha tarefa nova volta para as missões em curso. E também: a conversa do comerciante da Sete Sóis, a página das magias de Xan e Quayle e a força no arremesso de três adagas
-- Componente 1640: Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados
-- Componente 1650: Retratos do sétimo e do oitavo da equipe, com mochila, ficha e magias
-- Componente 1660: Encontros sorteados em bandos coerentes, em número à altura da equipe
-- Componente 1680: Abertura de Siege of Dragonspear: a equipe não dorme mais no chão; entra de pé pela porta quando a Imoen sai
-- Componente 1690: Inimigo aprisionado por magia também conta como caído: ondas, portas e missões que esperavam por ele não travam mais
-- Componente 1700: O familiar atravessa de um jogo ao outro e acompanha o dono que sai da equipe
-- Componente 1710: O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn
-- Componente 1720: Emboscadas de viagem de Baldur's Gate sorteadas, em número à altura da equipe
-- Componente 1730: Tabelas do Livro do Jogador: classe de armadura, furtividade do patrulheiro e magias da Sabedoria
-- Componente 1740: O machado de duas mãos comum passa a ser um só
-- Componente 1750: O que a equipe ganha em Icewind Dale volta com ela
-- Componente 1760: Um diário de cada jogo da saga para colecionar
-- Componente 1770: As anotações de Icewind Dale ficam no diário depois da vitória
-- Componente 1780: Os convidados também chegam sem nada a Icewind Dale, e o que levavam espera no baú da equipe
-- Componente 1790: A interface volta sempre depois das cenas de chegada e de volta de Icewind Dale
-- Componente 1800: Quem acha armadilhas por magia, item ou dom também tenta desarmar, e Dissipar Magia desfaz as mágicas
-- Componente 1810: O diário de cada Icewind Dale abre e fecha com as páginas sobre o mago das viagens
-- Componente 1820: A interface não some mais nas conversas depois da volta de Icewind Dale 1
-- Componente 1830: No começo do Cerco de Dragonspear, o que os convidados levavam também fica guardado no baú do palácio
-- Componente 1840: O tempo de execução de 26 magias é o do livro
-- Componente 1850: A escola de cada magia e as escolas proibidas do mago especialista são as do livro
-- Componente 1860: Nove magias de proteção e utilidade duram o que o livro diz
-- Componente 1870: Druida de 7º nível ou mais não cai no encanto de dríade, hamadríade e ninfa
-- Componente 1880: Lutar com duas armas e arremessar com Força seguem o livro
-- Componente 1890: A regeneração de quem tem Constituição 20 ou mais segue o livro
-- Componente 1900: Proteção Contra Mortos dura 1 turno por nível, como no livro
-- Componente 1910: Bichos que atiram ganham a animação de tiro, e a Semente de Fogo e o som do corpo feminino ficam certos
-- Componente 1920: Inundar a mina da Floresta do Manto com o Davaeorn vivo não trava mais a saga no capítulo 4
-- Componente 1930: Poquelin e os gêmeos Isair e Madae não travam mais a saga se uma magia os tirar da luta de uma vez
-- Componente 1940: Apertar Escape na viagem a Icewind Dale não congela mais o jogo na tela preta
-- Componente 1950: O convidado morto volta a aceitar clique no retrato, e o templo pode ressuscitá-lo
-- Componente 1960: A Neera convidada volta a conversar e continua convidada depois de morrer, para o templo poder trazê-la
-- Componente 1970: O que ficou no Vale do Vento Gelado aparece à venda no resto da saga, em lojas certas e com a história de como saiu do Norte
-- Componente 1980: Os oito martelos de arremesso do Icewind Dale 2 voam como martelos, na cor da mão, sem ferir os companheiros nem escurecer a área
 
 # Por dentro do projeto
 
