@@ -29,6 +29,7 @@ DE_PROPOSITO = {
    "SW1H19": "a espada fere quem a usa e cura o alvo: dano 0 no golpe e o 1d8+1 no efeito 12 (Itens Restaurados do UB)",
                 **dict.fromkeys(("JHOSWD2", "JHOSWD3"), "DECIDIR: o texto promete +1, e +5 só perto do Lago Dinneshere; o arquivo dá +5 sempre, como no IWD1 original. É a frase que tem de mudar, não o número"),
                 "GODBOW": "só o diálogo de depuração de Dragonspear a entrega"}
+DE_CRIATURA = "arma ou peca de criatura"  # como a triagem escreve o motivo
 ANTES = {"Peso": r"Peso:\s*", "Velocidade": r"Fator de Velocidade:\s*", "Acerto": r"(?:PACA0|THAC0|TAC0):\s*(?:b[ôo]nus\s*(?:de\s*)?)?"}
 
 
@@ -179,12 +180,15 @@ def levantar(jogo, pasta):
     from lojas_itens import Leitor
     l, bruto = Leitor(jogo), triar(jogo, pasta)
     campos = collections.defaultdict(set)  # campo que a triagem já absolveu (dano que vem de efeito...) não volta aqui
+    presa = {x["item"].upper() for x in bruto if x["motivo"].startswith(DE_CRIATURA)}  # "ninguem le o texto" so vale se nenhum item ou poder do jogador a fabrica
+    onde = alcance(l, {x["item"].upper() for x in bruto if x["errado"] == "duvida"} | presa, pasta)
+    feita = {i for i in presa if any(o.startswith(("feito por ", "poder ")) for o in onde.get(i, ()))}
+    lida = lambda x: x["errado"] == "duvida" or x["item"].upper() in feita and x["motivo"].startswith(DE_CRIATURA)  # noqa: E731
     for x in bruto:
-        if x["errado"] == "duvida":
+        if lida(x):
             campos[x["item"].upper()].add(x["campo"])
     duvida = set(campos)
-    onde = alcance(l, duvida, pasta)
-    tlk, casos, fora = ler_tlk(jogo / "lang/pt_BR/dialog.tlk"), [], [dict(item=x["item"], campo=x["campo"], motivo=x["motivo"]) for x in bruto if x["errado"] != "duvida"]
+    tlk, casos, fora = ler_tlk(jogo / "lang/pt_BR/dialog.tlk"), [], [dict(item=x["item"], campo=x["campo"], motivo=x["motivo"]) for x in bruto if not lida(x)]
     for i in sorted(duvida):
         d = l.ler(i.lower(), "itm")
         motivo = DE_PROPOSITO.get(i) or (None if onde.get(i) else "o jogador não alcança: nenhuma loja, baú, criatura que o largue, fala ou roteiro o entrega")
@@ -215,9 +219,29 @@ def ler_tlk(p):
     return r
 
 
+def separar(l, tlk, casos):
+    """(a provar, ja certos neste jogo, fora dele): jogo com o 1020 instalado ja diz o numero certo em quase todos"""
+    r = [], [], []
+    for c in casos:
+        d = l.ler(c["item"].lower(), "itm")
+        texto = tlk[struct.unpack_from("<i", d, 0x54)[0]].replace("\r", "") if d else ""
+        # já bate = o 1020 passou, ou um mod posterior trocou o item inteiro (Z0AX2H01, 27/12)
+        bate = d and all(t.texto(texto).get(x) == t.dado(d)[x] for x, _d, _v in c["trocas"])
+        r[2 if not d else 0 if not bate and all(v in texto.split("\n") for v, _ in c["linhas"]) else 1].append(c)
+    return r
+
+
 def provar(jogo, casos):
     from lojas_itens import Leitor
     l, erros = Leitor(jogo), []
+    tlk = ler_tlk(jogo / "lang/pt_BR/dialog.tlk")
+    casos, certos, sem = separar(l, tlk, casos)
+    for c in certos:
+        d = l.ler(c["item"].lower(), "itm")
+        e, a = t.texto(tlk[struct.unpack_from("<i", d, 0x54)[0]]), t.dado(d)
+        if ruins := [x for x, _d, _v in c["trocas"] if e.get(x) != a[x]]:
+            erros.append(f"{c['item']}: nem a linha velha nem o numero certo em {ruins}")
+    print(f"neste jogo: {len(casos)} a provar, {len(certos)} ja com o texto certo, {len(sem)} que ele nao tem {[c['item'] for c in sem]}")
     with tempfile.TemporaryDirectory(prefix="itens-certos-") as tmp:
         m = Path(tmp)
         (m / "override").mkdir()

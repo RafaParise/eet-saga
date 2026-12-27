@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P270: limite de evocados por jogo (o Icewind Dale EE usa 6) e o freio de cada magia; P275: prova do desarme em áreas calmas e com a equipe protegida
+- 1900: Proteção Contra Mortos dura 1 turno por nível, como no livro (P138, P276); prova da viagem cobra as respostas do texto aprovado (P286)
+- Bloco 94: uma montagem so, regras do livro, lista do Norte e a volta pelo Luth
+- Livro das campanhas em pedra (P83, P100); 1870 com a lista feita antes (45 min viram 1)
 - Regras do livro no mod: 1840 a 1890 (tempo, escolas, duração, encanto das fadas, combate, regeneração); 1800: o pergaminho diz o mesmo que a magia
 - P175: quatro relatos públicos medidos (Graxa, diário da Hexxat, MSFM, BGGO); sobra o do Jan
 - P289: lista dos itens do Norte por programa (proposta); P275: prova do desarme nos outros quatro jogos
@@ -359,7 +363,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Corpos das nove racas novas provados em jogo na copia, nos dois sexos; focinho do kobold, gnoll e bugbear; 0 par repetido nos modelos novos
 - Bloco 12: corpos das racas provados em jogo; seis racas no meio
 - P145: 31 transformacoes ida e volta em 0; P144: lobisomem femea a partir do original
-- Corpos das racas: montagem, prova em jogo e ligacao com a janela; P145: a forma volta por poder ou Dissipar Magia; P138: relatorio dos feiticos
+- Corpos das racas: montagem, prova em jogo e ligação com a janela; P145: a forma volta por poder ou Dissipar Magia; P138: relatorio dos feiticos
 - P141: régua dos kits (urso, mago desvairado, discípulo do dragão); gerador de corpos por raça e sexo
 - P140: 49 duplas em 0; P119/P134/P143/P144: cabecas próprias por raça e sexo
 - P146: tabela do surto linha a linha e petrificação

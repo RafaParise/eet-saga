@@ -157,3 +157,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1870 | Druida de 7º nível ou mais não cai no encanto de dríade, hamadríade e ninfa |
 | 1880 | Lutar com duas armas e arremessar com Força seguem o livro |
 | 1890 | A regeneração de quem tem Constituição 20 ou mais segue o livro |
+| 1900 | Proteção Contra Mortos dura 1 turno por nível, como no livro |

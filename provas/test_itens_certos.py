@@ -77,3 +77,34 @@ def test_somar_nao_perde_o_que_ja_estava_certo():
     assert [c["item"] for c in novo["casos"]] == ["A", "B"]
     assert [f["item"] for f in novo["fora"]] == ["C"]
     assert m.somar(novo, [{"item": "B", "linhas": [], "trocas": []}]) == novo  # repetir nao duplica
+
+
+def test_separar_so_prova_o_que_ainda_nao_bate(monkeypatch):
+    """jogo com o 1020 instalado: antes, a prova parava em "nenhuma linha" no primeiro item já certo"""
+    import struct
+    peso = {"a": 2, "b": 2, "c": 1}
+    monkeypatch.setattr(m.t, "dado", lambda d: {"Peso": d[0x60]})
+    monkeypatch.setattr(m.t, "texto", lambda s: {"Peso": int(s.split(": ")[1])})
+
+    class Jogo:
+        def ler(self, n, tipo):
+            return n in peso and bytes(0x54) + struct.pack("<i", "abc".index(n)) + bytes(8) + bytes([peso[n]]) or None
+    casos = [{"item": i, "linhas": [["Peso: 1", "Peso: 2"]], "trocas": [["Peso", 1, 2]]} for i in "ABCD"]
+    provar, certos, sem = m.separar(Jogo(), ["Peso: 1", "Peso: 2", "Peso: 1"], casos)
+    # A ainda mente; B já foi acertado; C virou outro item, e o texto dele bate; D não existe aqui
+    assert [[c["item"] for c in x] for x in (provar, certos, sem)] == [["A"], ["B", "C"], ["D"]]
+
+
+def test_arma_de_criatura_que_o_jogador_fabrica_tem_o_texto_lido(monkeypatch):
+    """a espada da estatueta Shakti: a triagem dizia "ninguem le"; quem usa a estatueta lê"""
+    import lojas_itens
+    motivo = m.DE_CRIATURA + ": nao cai, ninguem le o texto"
+    bruto = [dict(item=i, campo="Peso", errado="nada", motivo=motivo) for i in ("ESPADA", "GARRA")]
+    monkeypatch.setattr(m, "triar", lambda *a: bruto)
+    monkeypatch.setattr(m, "alcance", lambda l, alvo, p=None: {"ESPADA": ["feito por ESTATUA"], "GARRA": ["bau x"]})
+    monkeypatch.setattr(m, "ler_tlk", lambda p: ["Peso: 1"])
+    monkeypatch.setattr(m.t, "dado", lambda d: {"Peso": 2})
+    monkeypatch.setattr(m.t, "texto", lambda s: {"Peso": 1})
+    monkeypatch.setattr(lojas_itens, "Leitor", lambda j: type("L", (), {"ler": lambda self, n, x: bytes(0x60)})())
+    casos, fora = m.levantar(m.Path("."), None)
+    assert [c["item"] for c in casos] == ["ESPADA"] and [f["item"] for f in fora] == ["GARRA"]

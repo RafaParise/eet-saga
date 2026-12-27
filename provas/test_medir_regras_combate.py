@@ -33,10 +33,20 @@ def test_sem_golpe_nao_ha_medida():
     assert all(x[2] is None for x in m.comparar([]))
 
 
+def arremesso(forca):
+    return ("Beltrano: Roll:12 +HitMod:0  +Right:1 (+Weapon Bonus 0+Proficiency 0+" + (f"STR {forca}+STREX 0+" if forca else "") + "Dex 1+Missile 0+Racial 0+Effects 0) +Range:-8")
+
+
 def test_forca_no_arremesso():
-    com = {x[0]: x for x in m.comparar(m.registro(log("arremesso", golpe("Beltrano", 9, forca=1, acerta=True)), QUEM))}
-    sem = {x[0]: x for x in m.comparar(m.registro(log("arremesso", golpe("Beltrano", 9, acerta=True)), QUEM))}
-    assert com["adaga arremessada, STR no acerto"][3] and not sem["adaga arremessada, STR no acerto"][3]
+    for forca, certo in ((3, True), (0, False)):
+        x = {x[0]: x for x in m.comparar(m.registro(log("arremesso", arremesso(forca)), QUEM))}["adaga arremessada, Forca no acerto"]
+        assert x[2:] == ({"guerreiro": [forca]}, certo)
+
+
+def test_a_multa_das_duas_armas_sai_da_diferenca():
+    uma = "Beltrano: Roll:9 +HitMod:2  +{}:{} (+Weapon Bonus {}+Proficiency 2+STR 3+STREX 0+Melee bonus 0+Racial 0+Effects 0Estilo de Duas Armas 4Estilo de Duas Armas 8) +Invisible:0"
+    g = m.registro(log("duas", uma.format("Right", 1, 0), uma.format("Left", -2, 1)), QUEM)
+    assert (m.multa(g, "Right"), m.multa(g, "Left")) == ({"guerreiro": [-4]}, {"guerreiro": [-8]})
 
 
 def test_a_camera_e_a_foto_seguem_cada_etapa():

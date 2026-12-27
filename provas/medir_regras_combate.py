@@ -141,6 +141,18 @@ def valores(golpes, etapa, parte, dano=False):
     return {q: sorted(x) for q, x in out.items()}
 
 
+PARTES = ("Weapon Bonus", "Proficiency", "STR", "STREX", "Dex", "Missile", "Melee bonus", "Fist bonus", "Racial", "Effects")
+
+
+def multa(golpes, mao):
+    """{classe: [valores]}: o que o estilo de duas armas tira da mao; o motor da o total da mao e as partes, e a multa e a diferenca"""
+    out = defaultdict(set)
+    for o, q, c, _, _ in golpes:
+        if o == "duas" and mao in c and "Missile" not in c and q in ("ladrao", "guerreiro", "guerreiro 2"):
+            out[q].add(c[mao] - sum(c.get(x, 0) for x in PARTES))
+    return {q: sorted(x) for q, x in out.items()}
+
+
 def comparar(golpes):
     """[(regra, livro, medido, igual?)]; medido None = sem golpe para dizer"""
     out = []
@@ -152,14 +164,14 @@ def comparar(golpes):
         out.append((nome, "acerta" if certo else "erra", f"{sum(vistos)} acertos em {len(vistos)}" if vistos else None, set(vistos) == {certo}))
     tonto = ["Roll" in c for o, _, c, _, _ in golpes if o == "atordoado"]
     out.append(("alvo atordoado", "+4 no acerto, com jogada", f"{tonto.count(False)} de {len(tonto)} golpes acertaram sem jogada" if tonto else None, bool(tonto) and all(tonto)))
-    for parte in ("STR", "STREX", "Range"):
-        x = valores(golpes, "arremesso", parte)
-        out.append((f"adaga arremessada, {parte} no acerto", "a da ficha" if parte != "Range" else "0", x or None, any(any(n) for n in x.values()) == (parte != "Range")))
+    joga = [g for g in golpes if g[0] == "arremesso" and "Missile" in g[2]]
+    forca = {q: sorted({c.get("STR", 0) + c.get("STREX", 0) for _, w, c, _, _ in joga if w == q}) for q in {g[1] for g in joga}}
+    out.append(("adaga arremessada, Forca no acerto", "a da ficha", forca or None, any(any(n) for n in forca.values())))
     x = valores(golpes, "arremesso", "Strength", True)
     out.append(("adaga arremessada, Forca no dano", "a da ficha", x or None, any(any(n) for n in x.values())))
     for mao, livro in (("Right", -2), ("Left", -4)):
-        x, um = valores(golpes, "duas", mao), valores(golpes, "nu", "Right")
-        out.append((f"duas armas, conta da mao {mao}", livro, {q: (n, "com uma:", um.get(q)) for q, n in x.items() if q in ("ladrao", "guerreiro", "guerreiro 2")} or None, None))
+        x = multa(golpes, mao)
+        out.append((f"duas armas sem ponto no estilo, mao {'principal' if mao == 'Right' else 'segunda'}", livro, x or None, bool(x) and all(n == [livro] for n in x.values())))
     for etapa, parte in (("invisivel", "Invisible"), ("cegos", "Invisible Target")):
         x = valores(golpes, etapa, parte)
         out.append((f"atacante {etapa.rstrip('s')}: {parte}", {"invisivel": 2, "cegos": -4}[etapa], x or None, None))

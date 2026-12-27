@@ -29,3 +29,9 @@ def test_pega_conta_habilidade_e_segunda_conversa():
 def test_o_jan_entra_antes_da_experiencia():
     f = " ".join(x for _, x in m.fases())
     assert f.index("CreateCreature") < f.index("JoinParty") < f.index("AddXPObject") < f.index("jan na equipe")
+
+
+def test_a_inteligencia_da_equipe_fica_ligada():
+    """27/12: desligada, o roteiro do Jan nao roda e a prova culparia o jogo pelo silencio"""
+    f = " ".join(x for _, x in m.fases())
+    assert "if not game:GetPartyAI() then game:ToggleAI()" in f and "if game:GetPartyAI()" not in f

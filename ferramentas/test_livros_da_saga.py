@@ -85,13 +85,16 @@ def test_sem_item_aberto_nao_quebra():
     assert lua("\nitemDesc = nil print(uvLivroNaMao()) itemDesc = {} print(uvLivroNaMao())") == ["nil", "nil"]
 
 
-def test_nada_do_livro_fica_debaixo_da_moldura():
-    """26/12: o titulo saiu cortado nas sete fotos; a moldura do pergaminho (GUIJRNL) desce ate o ponto 162 do menu"""
+def test_o_livro_abre_na_pedra_do_iwd2_e_nada_sai_dela():
+    """27/12: era a unica janela do jogo ainda na moldura azul (GUIJRNL; P83, P100). Agora e a mesma da descricao de item, com cada peca no lugar dela"""
     menu = (LIB / "livros.menu").read_text(encoding="utf-8")
-    areas = [tuple(map(int, x)) for x in re.findall(r"area (\d+) (\d+) (\d+) (\d+)", menu)]
-    papel = [a for a in areas if a[0] == 140]
-    assert len(papel) == 3 and papel[0][1] >= 162
-    assert all(a[1] + a[3] <= b[1] for a, b in zip(papel, papel[1:])) and papel[-1][1] + papel[-1][3] <= 574
+    assert re.findall(r"mosaic (\w+)", menu) == ["UI2ITEM"] and "parchment" not in menu  # tinta escura some na pedra escura
+    x, y, w, h = 184, 19, 657, 616
+    pecas = [tuple(map(int, a)) for a in re.findall(r"area (\d+) (\d+) (\d+) (\d+)", menu)]
+    dentro = [a for a in pecas if a[2] > 1 and a != (x, y, w, h)]
+    assert len(dentro) == 5 and all(a[0] >= x and a[1] >= y and a[0] + a[2] <= x + w and a[1] + a[3] <= y + h for a in dentro)
+    titulo, icone, texto, resumo, pronto = dentro
+    assert titulo[0] + titulo[2] <= icone[0] and titulo[1] + titulo[3] <= texto[1] and texto[1] + texto[3] <= resumo[1] and resumo[0] + resumo[2] <= pronto[0]
 
 
 MAGO = """

@@ -3,7 +3,7 @@
 
 Uma area por jogo, com o clerigo da equipe (nivel 8, sem pericia de ladrao): sem revelar, a tentativa diz que nao ha nada; revelada, a mecanica se desarma com o dado em 10;
 a magica recusa a tentativa; Dissipar Magia a desfaz. Torre de Durlag (BG1) e os numeros do dado: provar_desarme_magia.py.
-Uso: python3 provar_desarme_jogos.py COPIA DESTINO --base SAVE_DO_EET --equipe SAVE [--areas ar0317,id3401] [--so-comparar]     ~90 s por area, tudo numa partida
+Uso: python3 provar_desarme_jogos.py COPIA DESTINO --base SAVE_DO_EET --equipe SAVE [--areas ar2207,id3401] [--so-comparar]     ~90 s por area, tudo numa partida
 Saida 0 = todas; 1 = alguma nao; 2 = sem prova
 """
 import argparse
@@ -20,9 +20,20 @@ import desarme  # noqa: E402
 import provar_desarme as d  # noqa: E402
 
 QUEM = d.QUEM
-AREAS = {"ar0317": ("Table 1", "Container 2"), "bd7410": ("Trap_poison_dart", "Trap_horror"), "id3401": ("Trap 2", "Trap 1"), "iw2002": ("Trap 4", "Trap 3")}  # mecanica, magica
+# lugares calmos por areas_calmas.py: em ar0317 mora o Rayic Gethras, que matou o protagonista e parou a partida em 27/12
+AREAS = {"ar2207": ("Shelf 1", "Shelf 3"), "bd4100": ("Chest02", "Chest01"), "id3401": ("Trap 2", "Trap 1"), "iw2002": ("Trap 4", "Trap 3")}  # mecanica, magica
 JOGO = {"ar": "Baldur's Gate 2", "bd": "Dragonspear", "id": "Icewind Dale 1", "iw": "Icewind Dale 2"}
 DISSIPA, POR_AREA = 6, 18
+# nos Icewind Dale nao ha area calma com os dois tipos: vida minima 1 e nada que mate, prenda ou vire a equipe (efeito 101 contra cada um)
+PRENDE = (3, 5, 13, 24, 39, 45, 128, 134, 175, 185, 209, 210, 211, 238, 241)
+
+
+def escudo():
+    """SPL da provar_desarme com um efeito por protecao"""
+    s = d.magia(208, 1)
+    cab = bytearray(s[:0x9A])
+    struct.pack_into("<H", cab, 0x72 + 0x1E, 1 + len(PRENDE))
+    return bytes(cab) + s[0x9A:] + b"".join(d.magia(101, 0, op)[0x9A:] for op in PRENDE)
 
 
 def caixas(are):
@@ -109,7 +120,7 @@ def main(argv=None):
         os.environ.update(UVDESARME_LOG=str(anot), UVDESARME_DADO="10")
         lua = d.r.MOTOR + "uvP = {\n" + "".join(f"  {{{ms}, function() {d.p.PRONTO if mundo else ''}{x} end}},\n" for ms, mundo, x in [*fs, (1000, False, "uvLog('fim')")]) + "}\n"
         try:
-            spl.write_bytes(d.magia(208, 1))
+            spl.write_bytes(escudo())
             d.p.jogar(a, lua, passos(areas), 5)
         finally:
             spl.unlink(missing_ok=True)

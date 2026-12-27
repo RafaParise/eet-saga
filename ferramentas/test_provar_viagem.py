@@ -1,4 +1,6 @@
+import re
 from collections import Counter as C
+from pathlib import Path
 
 import provar_viagem as t
 
@@ -33,3 +35,12 @@ def test_nenhum_escape_depois_que_a_volta_comeca():
         ultimo = max(i for i, p in enumerate(ps) if p.startswith("pula:") or p == "tecla:Escape")
         assert ps[ultimo] == f"pula:UVREF.fase.{cena - 1}[.]" and fs[cena - 2] == ""
         assert t.fases(rota)[cena - 1][0] >= 6000
+
+
+def test_as_falas_cobradas_existem_na_conversa_do_mago():
+    """27/12: o texto mudou no P286 e a prova reprovava volta certa por cobrar resposta que ja nao existe"""
+    mod = Path(__file__).resolve().parents[1] / "mods/univo_eet"
+    d, tra = (mod / "lib/feiticotempo.d").read_text(), (mod / "tra/pt_br/setup.tra").read_text()
+    respostas = [re.search(rf"^@{n}\s*=\s*~([^~]*)~", tra, re.M).group(1) for n in set(re.findall(r"REPLY @(\d+)", d))]
+    for rota in t.ROTAS.values():
+        assert [f for f in rota["falas"] if not any(f in x for x in respostas)] == []

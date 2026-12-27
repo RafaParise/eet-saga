@@ -1,0 +1,133 @@
+// mortos_do_livro.tph - P138 e P276: a Protecao Contra Mortos dura 1 turno por nivel, como no livro, ate o nivel 25. GERADO por mortos_do_livro.py; nao editar a mao.
+// Depois de todo mod de magias e do tempo_do_livro.tph. Magia ou projetil diferente do esperado fica como esta, com aviso. Rodar duas vezes da no mesmo.
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr521.spl~ && FILE_EXISTS_IN_GAME ~uward.pro~ BEGIN
+  OUTER_SET uv_ward = IDS_OF_SYMBOL (~projectl~ ~uward~) + 1
+  OUTER_SET uv_estado = 0
+  OUTER_SET uv_novo = 0 - 1
+  OUTER_SET uv_velho = 0 - 1
+  // estado: 0 = desconhecida, nao toca; 1 = a do jogo; 2 = ja esta certa
+  COPY_EXISTING - ~uward.pro~ ~override~
+    PATCH_IF BUFFER_LENGTH = 0x300 && SHORT_AT 0x8 = 3 && SHORT_AT 0x210 = 100 && BYTE_AT 0x216 = 10 BEGIN SET uv_estado = 1 END
+  COPY_EXISTING - ~sppr521.spl~ ~override~
+    READ_LONG 0x64 o
+    READ_SHORT 0x68 n
+    READ_LONG 0x6a f
+    PATCH_IF uv_estado = 1 && !(n = 1 && f = o + 0x28 && SHORT_AT (o + 0x10) = 1 && SHORT_AT (o + 0x20) = 0 && SHORT_AT (o + 0x26) = uv_ward && BUFFER_LENGTH = f + 0x30 * SHORT_AT (o + 0x1e)) BEGIN
+      SET uv_estado = 0
+    END
+    PATCH_IF n = 17 && FILE_EXISTS_IN_GAME ~uvward25.pro~ BEGIN SET uv_estado = 2 END
+  ACTION_IF uv_estado = 0 BEGIN WARN ~mortos_do_livro: sppr521 ou uward diferente do esperado; ficou como estava~ END
+  ACTION_IF uv_estado = 1 BEGIN
+    MKDIR ~univo_eet/gerado~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward09.pro~
+      WRITE_BYTE 0x216 90
+    ADD_PROJECTILE ~univo_eet/gerado/uvward09.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward10.pro~
+      WRITE_BYTE 0x216 100
+    ADD_PROJECTILE ~univo_eet/gerado/uvward10.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward11.pro~
+      WRITE_BYTE 0x216 110
+    ADD_PROJECTILE ~univo_eet/gerado/uvward11.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward12.pro~
+      WRITE_BYTE 0x216 120
+    ADD_PROJECTILE ~univo_eet/gerado/uvward12.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward13.pro~
+      WRITE_BYTE 0x216 130
+    ADD_PROJECTILE ~univo_eet/gerado/uvward13.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward14.pro~
+      WRITE_BYTE 0x216 140
+    ADD_PROJECTILE ~univo_eet/gerado/uvward14.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward15.pro~
+      WRITE_BYTE 0x216 150
+    ADD_PROJECTILE ~univo_eet/gerado/uvward15.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward16.pro~
+      WRITE_BYTE 0x216 160
+    ADD_PROJECTILE ~univo_eet/gerado/uvward16.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward17.pro~
+      WRITE_BYTE 0x216 170
+    ADD_PROJECTILE ~univo_eet/gerado/uvward17.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward18.pro~
+      WRITE_BYTE 0x216 180
+    ADD_PROJECTILE ~univo_eet/gerado/uvward18.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward19.pro~
+      WRITE_BYTE 0x216 190
+    ADD_PROJECTILE ~univo_eet/gerado/uvward19.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward20.pro~
+      WRITE_BYTE 0x216 200
+    ADD_PROJECTILE ~univo_eet/gerado/uvward20.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward21.pro~
+      WRITE_BYTE 0x216 210
+    ADD_PROJECTILE ~univo_eet/gerado/uvward21.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward22.pro~
+      WRITE_BYTE 0x216 220
+    ADD_PROJECTILE ~univo_eet/gerado/uvward22.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward23.pro~
+      WRITE_BYTE 0x216 230
+    ADD_PROJECTILE ~univo_eet/gerado/uvward23.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward24.pro~
+      WRITE_BYTE 0x216 240
+    ADD_PROJECTILE ~univo_eet/gerado/uvward24.pro~
+    COPY_EXISTING ~uward.pro~ ~univo_eet/gerado/uvward25.pro~
+      WRITE_BYTE 0x216 250
+    ADD_PROJECTILE ~univo_eet/gerado/uvward25.pro~
+    COPY_EXISTING ~sppr521.spl~ ~override~
+      READ_LONG 0x64 o
+      READ_LONG 0x6a f
+      READ_SHORT (o + 0x1e) q
+      SET faltam = 16
+      INSERT_BYTES f (0x28 * faltam)
+      f += 0x28 * faltam
+      WRITE_LONG 0x6a f
+      WRITE_SHORT 0x68 (1 + faltam)
+      INSERT_BYTES (f + 0x30 * q) (0x30 * q * faltam)
+      FOR (k = 1; k <= faltam; ++k) BEGIN
+        FOR (b = 0; b < 0x28; b += 4) BEGIN
+          READ_LONG (o + b) v
+          WRITE_LONG (o + 0x28 * k + b) v
+        END
+        WRITE_SHORT (o + 0x28 * k + 0x10) (9 + k)
+        WRITE_SHORT (o + 0x28 * k + 0x20) (q * k)
+        FOR (b = 0; b < 0x30 * q; b += 4) BEGIN
+          READ_LONG (f + b) v
+          WRITE_LONG (f + 0x30 * q * k + b) v
+        END
+      END
+      WRITE_SHORT (o + 0x28 * 0 + 0x26) uvward09
+      WRITE_SHORT (o + 0x28 * 1 + 0x26) uvward10
+      WRITE_SHORT (o + 0x28 * 2 + 0x26) uvward11
+      WRITE_SHORT (o + 0x28 * 3 + 0x26) uvward12
+      WRITE_SHORT (o + 0x28 * 4 + 0x26) uvward13
+      WRITE_SHORT (o + 0x28 * 5 + 0x26) uvward14
+      WRITE_SHORT (o + 0x28 * 6 + 0x26) uvward15
+      WRITE_SHORT (o + 0x28 * 7 + 0x26) uvward16
+      WRITE_SHORT (o + 0x28 * 8 + 0x26) uvward17
+      WRITE_SHORT (o + 0x28 * 9 + 0x26) uvward18
+      WRITE_SHORT (o + 0x28 * 10 + 0x26) uvward19
+      WRITE_SHORT (o + 0x28 * 11 + 0x26) uvward20
+      WRITE_SHORT (o + 0x28 * 12 + 0x26) uvward21
+      WRITE_SHORT (o + 0x28 * 13 + 0x26) uvward22
+      WRITE_SHORT (o + 0x28 * 14 + 0x26) uvward23
+      WRITE_SHORT (o + 0x28 * 15 + 0x26) uvward24
+      WRITE_SHORT (o + 0x28 * 16 + 0x26) uvward25
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 1 turno\($\)~ ~Duração: 1 turno/nível (até o nível 25)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~mortos_do_livro: sppr521 sem a linha esperada no texto~ END
+    BUT_ONLY
+    ACTION_IF uv_novo > 0 BEGIN
+      ACTION_IF FILE_EXISTS_IN_GAME ~cdid521.itm~ BEGIN
+        COPY_EXISTING ~cdid521.itm~ ~override~
+          READ_LONG 0x54 uv_r
+          PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+        BUT_ONLY
+      END
+    END
+  END
+END

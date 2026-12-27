@@ -22,9 +22,9 @@ import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
 
 ROTAS = {False: {"de": "BG1001", "chega": "ID1006", "capitulo": 7, "cena": "IDTOEET", "tempo": 1, "fim": ("IWDEET_IWD1_COMPLETE", "IWDEET_HOW_COMPLETE"),
-                 "falas": ["Só completei", "segure isso", "sempre fomos nós"]},
+                 "falas": ["Quem nos espera", "lá antes de partir"]},
          True: {"de": "AR0406", "chega": "IW1000", "capitulo": 18, "cena": "IWTOEET", "tempo": 2, "fim": ("IWDEET_IWD2_COMPLETE",),
-                "falas": ["tenha espirrado", "quem paga a conta"]}}
+                "falas": ["O sangue ainda chama", "Que fique assim"]}}
 ACHA = ["Quem é você", "Quero ouvir a sua história", "conte comigo", "estou pronto", "Lembro-me de tudo", "O que o traz a Athkatla", "precisa ser resolvido"]
 PARADAS = ("antes", "chegada", "volta")
 RECRUTA = {"Kivan": "kivan6"}

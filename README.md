@@ -332,7 +332,7 @@ Ainda sem lugar nas seções acima.
 - P267 💡 Ícone de cadáver próprio para cada recrutável e para cada personagem da equipe que o Rafael trouxe
 - P268 💡 Para personagem criado depois, ícone de cadáver genérico por raça, sexo e tipo de personagem
 - P269 💡 Familiares e companheiros não ocupam o limite de criaturas evocadas
-- P270 🔨 Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover
+- P270 🧪 Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover
 - P271 💡 Aviso antes de descansar ou viajar quando fica um corpo para trás, com a opção de recolher; vale também para familiares e companheiros animais
 - P272 💡 Companheiros e familiares carregam itens no próprio inventário, com o peso que as regras permitem, e podem levar bolsas
 - P273 💡 Companheiros e familiares equipam e usam itens conforme o corpo (dedos para anel, por exemplo), a inteligência e as regras dos livros e jogos
@@ -399,6 +399,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1870: Druida de 7º nível ou mais não cai no encanto de dríade, hamadríade e ninfa
 - Componente 1880: Lutar com duas armas e arremessar com Força seguem o livro
 - Componente 1890: A regeneração de quem tem Constituição 20 ou mais segue o livro
+- Componente 1900: Proteção Contra Mortos dura 1 turno por nível, como no livro
 
 # Por dentro do projeto
 
@@ -413,9 +414,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 293 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 141 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 142 componentes, um a um |
 
-Em números: 524 programas em Python e 1725 testes automáticos.
+Em números: 526 programas em Python e 1733 testes automáticos.
 
 ## Como o trabalho é conferido
 

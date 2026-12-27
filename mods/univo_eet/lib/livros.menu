@@ -2,33 +2,33 @@
 menu
 {
 	name 'UV_LIVRO'
-	align center center
+	align center top
 	modal
 	label
 	{
-		area 0 0 864 710
-		mosaic GUIJRNL
+		area 0 0 1 1
 	}
 	label
 	{
-		area 82 12 700 40
-		text "JOURNAL_BUTTON"
-		text style title
+		area 1023 0 1 1
 	}
 	label
 	{
-		area 140 164 584 26
+		area 184 19 657 616
+		mosaic UI2ITEM
+	}
+	label
+	{
+		area 230 66 457 39
 		text lua "uvLivroNomes[uvLivroAtual] or ''"
-		text style "parchment"
-		text point 16
+		text style "label"
 		text align center center
 	}
 	label
 	{
-		area 140 190 584 24
-		text lua "uvLivroResumo()"
-		text style "parchment"
-		text align center center
+		area 751 63 46 46
+		bam UI2SLOT
+		icon lua "itemDesc.item.icon"
 	}
 	list
 	{
@@ -41,8 +41,8 @@ menu
 				area 0 0 -1 -1
 				pad 6 10 6 2
 				text lua "uvLivroLinha(rowNumber, true)"
-				text style "parchment"
-				text point 14
+				text style "normal"
+				text color 'D'
 			}
 			label
 			{
@@ -50,23 +50,32 @@ menu
 				area 0 0 -1 -1
 				pad 6 2 6 10
 				text lua "uvLivroLinha(rowNumber, false)"
-				text style "parchment"
+				text style "normal"
 			}
 		}
-		area 140 218 600 356
+		area 213 162 599 392
 		rowheight dynamic
 		table "uvLivroLinhas"
 		var uvLivroSel
 		hidehighlight
-		scrollbar 'GUISBR'
+		scrollbar 'UI2ROLA'
+	}
+	label
+	{
+		area 210 572 403 31
+		text lua "uvLivroResumo()"
+		text style "normal"
+		text align center center
 	}
 	button
 	{
-		area 332 606 200 44
-		bam GUIOSTUM
+		area 617 572 199 31
+		bam UI2MED
+		sequence 2
 		on escape
 		text "DONE_BUTTON"
 		text style "button"
+		text point 10
 		action
 		"
 			Infinity_PopMenu()

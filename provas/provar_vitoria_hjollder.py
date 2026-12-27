@@ -27,6 +27,9 @@ CASOS = {"novo": ({}, "ID9100"),
          "meio": ({"Hjollder_Quest": 5, "Exp_Pause": 1, "Know_Hjollder": 1}, "ID9300"),
          "fim": ({"Hjollder_Quest": 13, "Know_Hjollder": 1, "IWDEET_HOW_COMPLETE": 1, "SPRITE_IS_DEADEVERARD": 1}, None)}
 PARADAS = ("casa", "norte", "taverna")
+# ele puxa a conversa assim que a equipe chega (visto em 27/12): a prova primeiro adia, salva na casa, e so entao parte
+AINDA_NAO = "'Ainda não', 'ainda não estamos prontos', 'Não estamos prontos', 'quando estivermos prontos'"
+VAMOS = "'Vamos partir', 'voltar para o norte', 'Vamos voltar ao norte'"
 
 
 def fases(caso):
@@ -35,8 +38,8 @@ def fases(caso):
     vai = lambda a: f"game:SelectAll() uvC:MoveToArea('{a}')"  # noqa: E731
     fala = E('ActionOverride("HJOLLDER",StartDialogNoSet(Player1))') if caso != "fim" else ""
     return [*t.extras(), (3000, E("ActionOverride(Player1,AddXPObject(Player1,60000))") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {**COMUM, **poe}.items())),
-            (4000, "uvLog('parte') " + vai("ID1105")), (30000, "uvLog('esperou a casa')"), *salva("casa"),
-            (2000, "uvAcha = {'Vamos partir', 'Vamos voltar ao norte'} uvLog('chama') " + fala), (45000 if fala else 2000, "uvLog('esperou o norte')"), *salva("norte"),
+            (4000, f"uvAcha = {{{AINDA_NAO}}} uvLog('parte') " + vai("ID1105")), (30000, "uvLog('esperou a casa')"), *salva("casa"),
+            (2000, f"uvAcha = {{{VAMOS}}} uvLog('chama') " + fala), (45000 if fala else 2000, "uvLog('esperou o norte')"), *salva("norte"),
             (2000, vai("ID1006")), (14000, "uvLog('esperou a taverna')"), *salva("taverna"), (1000, "uvLog('fim')")]
 
 
@@ -46,7 +49,9 @@ def lua(caso):
 
 
 def passos():
-    return (t.v.ABRE + "".join(f"log:UVREF.{n}.salva[.] log:UVREF.{n}.salva[.] log:UVREF.{n}.salva[.] foto:{n} saves:{n},0 " for n in PARADAS) + "log:UVREF.fim").split()
+    log = lambda n, x="log": f"{x}:UVREF.{n}.salva[.] "  # noqa: E731
+    # pula: Escape ate a linha aparecer, por causa do video de abertura do Heart of Winter
+    return (t.v.ABRE + log("casa") * 3 + "foto:casa saves:casa,0 " + "log:UVREF.chama espera:8 " + log("norte", "pula") + "foto:norte saves:norte,0 " + log("taverna") * 3 + "foto:taverna saves:taverna,0 log:UVREF.fim").split()
 
 
 def julgar(caso, lido, log=""):

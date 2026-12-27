@@ -5,8 +5,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 105 |
-| Provado em cópia | 22 |
-| Em andamento | 52 |
+| Provado em cópia | 23 |
+| Em andamento | 51 |
 | Na fila | 20 |
 | Aguarda decisão | 9 |
 | Guardado para a versão 2 | 83 |
@@ -123,7 +123,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P258 | Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms | Entregue ao Rafael: cada recrutável que evoca criatura específica (lista de programa sobre todas as fichas), o que os livros e o texto do jogo dizem, o que dá e o que não dá para fazer; ele leu e respondeu o que quer |
 | P274 | Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu | Entregue a ele o plano (docs/COMPANHEIROS-PLANO.md) com fases, regras, riscos e decisões em aberto; ele leu e respondeu |
 
-## 🧪 Provado em cópia (22)
+## 🧪 Provado em cópia (23)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -148,9 +148,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P232 | Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga | Na versão final: programa conta as anotações e as notas do jogador antes e depois de cada passagem (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2, ida e volta): 0 perdida sem motivo escrito; visto na tela do diário, com foto |
 | P233 | Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam | Na versão final: um livro por jogo na mochila ou na coleção (P52), com ícone próprio visto em foto, abre e mostra as anotações daquele jogo; não some em nenhuma passagem; saída 0 |
 | P235 | Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido | Na versão final: começo do SoD jogado com 6 na equipe, com foto: cada um em lugar que faz sentido (cama, quarto próprio ou de pé), sem mudar o que a história conta; ninguém preso ou perdido depois da cena; saída 0 |
+| P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
 | P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
 
-## 🔨 Em andamento (52)
+## 🔨 Em andamento (51)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -200,7 +201,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P229 | Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair | Na versão final: convidado com familiar próprio; dispensado, o familiar continua com ele, e está lá na volta, depois de viajar, salvar e carregar; saída 0, com foto |
 | P231 | Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia | Na versão final: partida no Legado de Bhaal com 6 mais 2: cada convidado selecionado pelo clique e pelo retrato, anda, ataca o alvo escolhido, bebe poção, lança magia escolhida, e a pausa vale para ele; o roteiro automático liga e desliga; saída 0, com foto. O que o motor negar, escrito e dito a ele |
 | P236 | Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono | Na versão final: vida máxima do dono medida com o familiar, depois de sair da equipe, depois de voltar, de viajar e de carregar: igual em todas; perdida só se o familiar morrer, pela regra do jogo; saída 0 |
-| P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
 | P276 | Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o que for acrescentado depois (a apoteose do discípulo de dragão e o voo são só exemplos) | Docs com um livro de regras da saga em português: 100% das regras (combate, salvamento, classes, kits, raças, magias, itens, descanso, morte, perícias), cada uma com livro e página, o que o jogo faz hoje medido no arquivo ou em jogo, e a decisão (igual ao livro, corrigida, ou o motor não permite e por quê); edição de base escolhida por ele; na versão final, programa em 0 para diferença sem motivo escrito; enredo original sem mudança |
 | P281 | Icewind Dale 1 comeca sem nada; tudo o que se ganha nele (itens, livros, ouro, derrotas, inimigo mais forte, diário, notas) entra junto no Icewind Dale 2, da equipe e dos convidados | Na versão final, em partida: equipe e convidados chegam ao IWD1 sem nada; na ida ao IWD2 o que e da saga fica no baú e 100% do que veio do IWD1 chega com eles (item, carga, conteúdo de bolsa, ouro), contado no save; ficha (derrotas, inimigo mais forte, XP) e diário iguais antes e depois |
 | P282 | Voltar dos dois Icewind Dale para o lugar onde a saga parou com tudo o que se ganhou nos dois, sem perder nada fora do que a história tira, e poder usar e colecionar até o fim do Trono de Bhaal | Na versão final, em partida: do lugar de partida ao IWD1, ao IWD2 e de volta ao MESMO lugar, com 100% dos itens dos dois jogos, os da saga de volta do baú, convidados inclusive; e uma amostra desses itens segue na mochila, na bolsa e na Arca da Colecao até o fim do Trono |

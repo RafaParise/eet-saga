@@ -21,8 +21,9 @@ FICHA = "JAN11"
 
 
 def fases():
+    # a inteligencia da equipe fica LIGADA: quem abre a conversa e o roteiro do Jan (a 1a rodada, 27/12, a desligava e ele nao abriu a boca)
     pausa = "worldScreen:TogglePauseGame(true)"
-    return [(5000, E('SetGlobal("UVCENA","GLOBAL",1)')), (3000, "uvAcha = {} uvUltima = true if game:GetPartyAI() then game:ToggleAI() end"),
+    return [(5000, E('SetGlobal("UVCENA","GLOBAL",1)')), (3000, "uvAcha = {} uvUltima = true if not game:GetPartyAI() then game:ToggleAI() end uvLog('ia ' .. tostring(game:GetPartyAI()))"),
             (2000, E(f'CreateCreature("{FICHA}",[-1.-1],0)')), (3000, E('ActionOverride("Jan",JoinParty())')), (3000, E('AddXPObject("Jan",900000)')),
             (2000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('jan na equipe')"), (70000, "uvLog('depois da cena')"),
             *[(4000, f"uvLog('{x}') {pausa}") for x in ("pausa", "despausa", "pausa", "despausa")], (6000, E("SaveGame(1)")), (12000, "uvLog('fim')")]
@@ -82,7 +83,8 @@ def main(argv=None):
             gam = t.v.gam_de(forte)
             gam.write_bytes(ce.mm.forte(gam.read_bytes()))
             a.base = forte
-            passos = t.v.ABRE + "log:UVREF.jan.na.equipe foto:jan espera:15 foto:cena1 espera:15 foto:cena2 espera:15 foto:cena3 log:UVREF.depois.da.cena foto:depois log:UVREF.fim saves:fim,1 foto:fim"
+            # passo "log" repetido espera o dobro (40 s cada)
+            passos = t.v.ABRE + "log:UVREF.jan.na.equipe foto:jan espera:15 foto:cena1 espera:15 foto:cena2 espera:15 foto:cena3 log:UVREF.depois.da.cena log:UVREF.depois.da.cena foto:depois log:UVREF.fim log:UVREF.fim saves:fim,1 foto:fim"
             t.p.jogar(a, lua(), passos.split(), 4)
     s, diz = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"), do_save(a.destino))
     print(f"invento do Jan: {diz}")

@@ -13,10 +13,23 @@
 | EET (BG1, SoD, BG2, ToB, IWD1 e IWD2 no mesmo motor) | 5 e 1 | [Certo] lido na versão final e nas cópias |
 | BG1 de 1998 | nenhum | [Provável] fóruns; veio com o motor do BG2 |
 | BG2 e ToB de 2000/2001 | 5; o celestial veio com o ToB | [Provável] fóruns |
-| IWD1 e IWD2 originais | não verificado | não estão instalados aqui |
+| Icewind Dale EE, sozinho | **6** e 1 | [Certo] lido em 27/12 no `SUMMLIMT.2DA` da instalação daqui. Na saga o Vale roda no motor do BG2 e fica com 5: uma criatura a menos |
+| IWD1 de 2000 | as fontes brigam: sem limite, ou 6 com o Heart of Winter | [Provável] fóruns |
+| IWD2 de 2002 | um relato só diz 6 | [Palpite] não há tabela para ler |
 
-O "seis" do readme do Tweaks Anthology não é o que a tabela diz.
-Fontes: `DUET-COMPANHEIROS-REGRAS.md`, parte (a).
+O "seis" do readme do Tweaks Anthology não é o que a tabela da EET diz.
+**A decisão de 26/12 foi tomada antes de se ler o 6 do Icewind Dale EE; vale até ele dizer outra coisa.**
+Fontes: `DUET-COMPANHEIROS-REGRAS.md`, parte (a), e `DUET-EVOCADOS.md` (27/12; no kit, em `duet/entregas/eet/`), com a ligação de cada fórum.
+
+## O freio de cada magia, no livro
+O livro não tem teto porque cada magia já traz o seu: quantas criaturas vêm e por quanto tempo.
+| Magia | Quantas | Freio | Grau |
+|---|---|---|---|
+| Evocar Monstros II (2ª edição) | 1d6 de 2º nível | somem quando mortos | Provável, wiki |
+| Evocar Monstros VI (2ª edição) | 1 a 3 | demoram até 3 minutos para chegar | Provável, wiki que cita o Livro do Jogador, p. 190 |
+| Conjurar Elemental (2ª edição) | 1 | cada tipo só uma vez por dia; 1 turno por nível; risco de perder o controle | Provável, blog |
+| Conjurar Animais (2ª edição) | dados de vida somados até o dobro do nível | 2 rodadas por nível | Provável, wiki |
+| Evocar Monstros I e II (3.5) | 1, ou 1d3 mais fracas | 1 rodada por nível | Certo, d20srd |
 
 ## Como o motor conta (lido no executável em 26/12)
 `CGameEffectSummon` (efeito 67, também quando chamado pelo 177) e `CGameEffectRandomSummon` (magias que sorteiam o monstro) fazem a mesma conta:
