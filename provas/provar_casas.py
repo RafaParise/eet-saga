@@ -27,9 +27,10 @@ CASAS = {  # area: (bau, o lugar)
     "tob": {"ar4500": ("Container 1", "Plano de Bolso (ToB)")},
     "rua": {"bg3353": ("Container 2", "Beregost, casa grande vazia"), "ar0525": ("Container 3", "Athkatla, Ponte")},
     "rua2": {"ar0409": ("Drawer 1", "Athkatla, Favelas"), "ar1107": ("Weapon Cabinet", "Colinas de Umar, cabana do patrulheiro")},
+    "rua3": {"id1013": ("Container 1", "Easthaven (IWD1)")},
 }
 # por onde se entra. Direto do lugar em que o save começa, a área de lá segue carregada e o jogo recusa 1 descanso em 6 (provar_descanso.py, 26/12); pela rua, nenhum em 23
-RUA = {"rua": {"bg3353": "BG3300", "ar0525": "AR0500"}, "rua2": {"ar0409": "AR0500", "ar1107": "AR1100"}}  # nas Favelas (AR0400) o Gaelan para o heroi para conversar
+RUA = {"rua": {"bg3353": "BG3300", "ar0525": "AR0500"}, "rua2": {"ar0409": "AR0500", "ar1107": "AR1100"}, "rua3": {"id1013": "ID1000"}}  # nas Favelas (AR0400) o Gaelan para o heroi para conversar
 VAR = lambda n, k, a="GLOBAL": E(f'SetGlobal("{n}","{a}",{k})')  # noqa: E731
 ANTES = {"bases": {  # o ponto da historia de cada base, para nenhuma cena de chegada abrir
     "bg0110": VAR("C#st_HeroOfBG", 1), "bd0103": VAR("Chapter", 8) + " " + VAR("bd_ddd", 9) + " " + VAR("bd_plot", 56) + " " + VAR("BD_PARTY_ITEMS", 1, "BD0103") + " " + VAR("BD_INTRO_IMOEN_CUT", 1, "BD0103"),

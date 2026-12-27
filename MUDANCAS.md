@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Saida-convidado com o save-base e a equipe
+- Saida do convidado pela ficha entra na bateria da final
 - Importado era da prova; convite com a biblioteca em apuracao (P33)
 - Bateria em jogo na montagem final: 81 provas em duas cópias, na fila de vagas e com as bibliotecas
 - O 1940 fica

@@ -50,6 +50,7 @@ jogo)
   tem 1180 && TODAS="$TODAS inacabados-jogo"
   tem 1320 && TODAS="$TODAS bhaal-jogo"; tem 1330 && TODAS="$TODAS sarevok"; tem 1340 && TODAS="$TODAS alma"; tem 1370 && TODAS="$TODAS kits-livro"; tem 1380 && TODAS="$TODAS druida"; tem 1390 && TODAS="$TODAS aura"; tem 1420 && TODAS="$TODAS devolvidos"
   # 26/12: P35, P169, P175 e P180, que so tinham sido vistos em jogo na copia de quem escreveu
+  tem 1650 && TODAS="$TODAS saida-convidado"  # 27/12: o convidado sai pelo botao da ficha; estava fora da lista
   tem 1310 && TODAS="$TODAS chefes-iwd"; tem 1440 && TODAS="$TODAS boo-jogo"; tem 1460 && TODAS="$TODAS foruns-jogo"; tem 1490 && TODAS="$TODAS sequenciadores"; tem 1510 && TODAS="$TODAS saidas-jogo"
   if [ "${1:-}" = lista ]; then # so diz os nomes das que ainda nao valem
     agora=$(digital "$JOGO"); l=""
@@ -98,6 +99,7 @@ jogo)
     formas) rj formas python3 $F/provar_surtos.py "$COPIA" "$Q/formas" --base "$BASE" --equipe "$EQ" --formas ;;
     progressao) rj progressao python3 $F/provar_progressao.py "$COPIA" "$Q/progressao" --base "$BASE" --equipe "$EQ" ;;
     duplas) rj duplas python3 $F/provar_duplas_todas.py "$COPIA" "$Q/duplas" --base "$BASE" --equipe "$EQ" ;;
+    saida-convidado) rj saida-convidado python3 $F/provar_saida_convidado.py "$COPIA" "$Q/saida-convidado" --base "$BASE" --equipe "$EQ" ;;
     importado) rj importado python3 $F/provar_importado.py "$COPIA" "$Q/importado" ;;
     paladino) rj paladino python3 $F/provar_paladino.py "$COPIA" "$Q/paladino" --base "$BASE" --equipe "$EQ" ;;
     kits-jogo) rj kits-jogo python3 $F/provar_kits_jogo.py "$COPIA" "$Q/kits-jogo" --base "$BASE" --equipe "$EQ" ;;
