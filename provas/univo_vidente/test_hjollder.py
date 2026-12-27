@@ -15,7 +15,9 @@ def test_o_texto_e_o_aprovado():
     junto = lambda x: " ".join(re.sub(r"[>*]", " ", x).split())  # noqa: E731
     tudo = junto((AQUI.parent / "VOLTA-PELO-LUTH.md").read_text(encoding="utf-8").split("## Falas novas do Hjollder")[1].split("\n## ")[0])
     falas = re.findall(r"@(\d+) = ~([^~]*)~", (AQUI / "tra/hjollder.tra").read_text(encoding="utf-8"))
-    assert len(falas) == 7 and all(junto(t) in tudo for _, t in falas)
+    assert len(falas) == 10 and all(junto(t) in tudo for n, t in falas if int(n) < 267)
+    espera = junto((AQUI.parent / "VOLTA-PELO-LUTH.md").read_text(encoding="utf-8").split("## Falas de 27/12/2026, 00h55")[1].split("\n## ")[0])
+    assert "APROVADAS" in espera and all(junto(t) in espera for n, t in falas if int(n) >= 267)
 
 
 def ler(d):
@@ -57,3 +59,13 @@ def test_a_conversa_original_fica(uma_vez):
     assert {(r[3], r[4]) for r in guerra[2] if "XP" in r[2]} == velhas and len(velhas) == 3
     assert sum("uvlu1006" in r[3] for e in d for r in e[2]) == 5
     assert guerra[2][-1][4] == ("dhjollde", 24) and paz[2][-1][4] is None
+
+
+@pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
+def test_ele_espera_na_taverna_sem_prender_ninguem(uma_vez, duas_vezes):
+    (_, _, r), = ler(arq(uma_vez, "uvhjoll.dlg"))
+    assert [x[4] for x in r] == [None, None] and 'StartCutSceneEx("idlu2109",FALSE)' in r[0][3] and not r[1][3]
+    c = arq(uma_vez, "uvhjoll.cre")
+    assert c[0x280:0x288].rstrip(b"\0") == b"uvhjoll" and c[0x2CC:0x2D4].rstrip(b"\0").lower() == b"uvhjoll"
+    for n in ("id1006.bcs", "id2109.bcs", "uvlu1006.bcs", "uvhjoll.dlg"):
+        assert b"UVHJOLT" in arq(uma_vez, n) and arq(uma_vez, n) == arq(duas_vezes, n), n

@@ -3,7 +3,8 @@
 
   python3 ferramentas/provar_mira.py COPIA DESTINO [--magias SPWI304,SPWI628,SPWI712] [--passos "..."]
 A partida e a de um mago pronto, com a magia memorizada trocada (so na copia temporaria do save). Uma partida por magia, 3 juntas (~40 s).
-Sem --passos: abre o livro, escolhe a magia, leva o mouse a dois pontos da estrada e fotografa `mira` e `mira2`.
+Sem --passos: abre o livro, escolhe a magia, leva o mouse a dois pontos da estrada e fotografa `mira` (e `pulso1` a `pulso7`) e `mira2`.
+O desenho pulsa: ~5 unidades para fora do raio e de volta em ~1,3 s (medido em 27/12); vale o MENOR dos oito quadros.
 O motor so desenha o circulo com o cursor de "pode lancar aqui" (RenderAOE exige o estado 0x14): em parede ou mato fechado ele some.
 Saida 0 = todo circulo com o raio da explosao (folga de 3); cone e linha so se fotografam (olhar).
 """
@@ -26,7 +27,7 @@ SAVE = Path.home() / "Jogos/_fotos-provas/iwd2ui-apar-manto7/save/000000007-(pro
 PRO = 0x3FD
 MIRA_X = 760
 ZOOM = 720 / 768  # 1280x720; conferido em 25/12 pela posicao do personagem no save contra a da tela
-PASSOS = "espera:2 clique:485,556 espera:1 clique:190,556 espera:1 aponta:760,410 espera:1 foto:mira aponta:905,290 espera:1 foto:mira2"  # botao de feiticos e o 1o da lista, na interface do IWD2 em 1280x720
+PASSOS = "espera:2 clique:485,556 espera:1 clique:190,556 espera:1 aponta:760,410 espera:1 foto:mira " + "".join(f"foto:pulso{i} " for i in range(1, 8)) + "aponta:905,290 espera:1 foto:mira2"  # botao de feiticos e o 1o da lista, na interface do IWD2 em 1280x720
 
 
 def raio(jogo, magia):
@@ -51,8 +52,14 @@ def raio(jogo, magia):
 
 
 def medir(pasta):
-    """raio em unidades do jogo: do ponto mirado ate a borda esquerda da area, que esta em `mira` e nao em `mira2`; None = nada desenhado"""
-    a, b = (np.asarray(Image.open(pasta / f"{n}.png").convert("RGB")).astype(int)[:515] for n in ("mira", "mira2"))
+    """o menor raio dos quadros da mesma mira (o desenho pulsa para fora); None = nada desenhado em algum"""
+    raios = [medir_quadro(pasta, q.stem) for q in (pasta / "mira.png", *sorted(pasta.glob("pulso*.png")))]
+    return None if None in raios else min(raios)
+
+
+def medir_quadro(pasta, quadro):
+    """raio em unidades do jogo: do ponto mirado ate a borda esquerda da area, que esta no quadro e nao em `mira2`; None = nada desenhado"""
+    a, b = (np.asarray(Image.open(pasta / f"{n}.png").convert("RGB")).astype(int)[:515] for n in (quadro, "mira2"))
     d = a - b
     cor = np.zeros(d.shape[:2], bool)
     for i in range(3):

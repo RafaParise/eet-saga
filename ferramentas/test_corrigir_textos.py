@@ -29,6 +29,15 @@ def test_repetida_recusada(tmp_path):
         X.trocas(a)
 
 
+def test_biografia_dele_fica_como_ele_escreveu():
+    dele = "sobreviveu aos Black Pit's".encode()
+    for antes in (dele, "sobreviveu aos Fossos Negros".encode()):  # intacta, e ja estragada por uma montagem velha
+        ent = [("a", b"nunce"), ("b", antes)]
+        novas, feitas = X.corrigir(ent, [("nunce", "nunca"), ("Black Pit's", "Fossos Negros")])
+        novas, feitas = X.corrigir_biografias(ent, novas, feitas, {1: dele})
+        assert novas == [("a", b"nunca"), ("b", dele)] and [x[0] for x in feitas] == ([0] if antes == dele else [0, 1])
+
+
 def test_pasta_errada(tmp_path):
     assert X.main([str(tmp_path)]) == 2
 

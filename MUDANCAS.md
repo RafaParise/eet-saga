@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Vaca: o Vigilante batia no alvo da prova
+- 1960 com etiqueta própria (repetia a do 780), e teste que pega repetição
+- Limite do save em andamento
+- Respostas do Rafael
+- P97: biografias do Rafael protegidas da troca de textos; mira e estresse-itens medem certo; P275 com a tabela aprovada
 - Repete no fim
 - Instalação encadeada ao fim da bateria
 - Esperar os três códigos

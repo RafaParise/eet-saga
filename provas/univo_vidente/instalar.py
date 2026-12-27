@@ -34,7 +34,7 @@ ROTEIROS = ("bg1001", "ar0406", "id0000", "iw0000", "iw1000", "iw1100", "iw6300"
 
 
 @contextmanager
-def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg", "id1006.are", "iw1000.are", "pdialog.2da", "fciwdelm.cre", "m_uvlivp.lua", "xplevel.2da", "scrl2l.itm"), vezes=1):
+def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg", "id1006.are", "iw1000.are", "pdialog.2da", "fciwdelm.cre", "hjollder.cre", "m_uvlivp.lua", "xplevel.2da", "scrl2l.itm"), vezes=1):
     """da a pasta do jogo minimo com o mod instalado; as mudancas estao em override/ e lang/pt_BR/dialog.tlk"""
     jogo, t = Path(jogo), Path(tmp)
     for d in ("override", "lang/pt_BR", "lang/en_US"):  # sem a en_US o WeiDU nao reconhece o jogo

@@ -7,6 +7,7 @@ A equipe (heroi e quatro), Dynaheir, Minsc e tres familiares chegam ao lugar da 
   meio       parou no meio do Heart of Winter (Exp_Pause 1)          fala com ele e volta para ID9300
   fim        as duas partes vencidas; Everard MORTO                  ele continua na casa; ninguem viaja
 Com --mod (univo_vidente instalado na copia): em vez do norte, a resposta nova pede a taverna de Luth, e a equipe tem de chegar a ID1006 pela conversa (fatia 4).
+La, ele espera: "Ainda nao" deixa a equipe onde esta, Luth faz a narracao 13 (com a frase a mais so para quem nao venceu o Heart of Winter; responde-se "ainda nao"), e "De volta a Kuldahar" leva a casa.
 No fim de cada uma a equipe vai a taverna (ID1006): a cidade nao pode estar hostil. Com --sem-conserto e o controle: o jogo como esta hoje.
 Uso: ~/.cache/eet-vaga.sh python3 provar_vitoria_hjollder.py COPIA DESTINO --caso novo [--sem-conserto | --mod] [--so-comparar]      ~3 min por caso
 Saida 0 = como descrito; 1 = diferente; 2 = sem prova
@@ -38,6 +39,16 @@ CASOS = {"novo": ({}, "ID9100"),
 PARADAS = ("casa", "norte", "taverna")
 # ele puxa a conversa assim que a equipe chega (visto em 27/12): a prova primeiro adia, salva na casa, e so entao parte
 AINDA_NAO = "'Ainda não', 'Para lugar nenhum', 'ainda não estamos prontos', 'Não estamos prontos', 'quando estivermos prontos'"
+FALTA = "O povo de Hjollder ainda espera por ajuda"
+COM_LUTH = "'Para casa', 'Longe', 'Não temos nada', 'Ainda não. Há o que fazer'"
+OUVE = """
+uvFalaSemOuvir = uvFala
+function uvFala()
+  local x = tostring(worldNPCDialogText):gsub('[\\r\\n]', ' ')
+  if x ~= uvOuviu then uvOuviu = x uvLog('OUVIU ' .. x) end
+  return uvFalaSemOuvir()
+end
+"""
 TAVERNA = "'taverna de Luth'"  # as respostas @262 e @265 do univo_vidente
 VAMOS = "'Vamos partir', 'voltar para o norte', 'Vamos voltar ao norte'"
 
@@ -47,21 +58,26 @@ def fases(caso, mod=False):
     salva = lambda n: [(1000, f"game:SelectAll() game:CenterOnGroupLeader() uvLog('{n}.') " + E("SaveGame(1)")), (5000, f"uvLog('{n} salva.')")]  # noqa: E731
     vai = lambda a: f"game:SelectAll() uvC:MoveToArea('{a}')"  # noqa: E731
     fala = E('ActionOverride("HJOLLDER",StartDialogNoSet(Player1))') if caso != "fim" or mod else ""
+    conversa = lambda q: E(f'ActionOverride("{q}",StartDialogNoSet(Player1))')  # noqa: E731
+    fim = [(2000, E('SetGlobal("CDOpeningCut","ID1006",1)') + " " + vai("ID1006")), (14000, "uvLog('esperou a taverna')")]
+    if mod:
+        fim = [(2000, "uvAcha = {'Ainda não'} uvLog('ele espera') " + conversa("uvhjoll")), (9000, "uvLog('disse ainda nao ' .. tostring(Infinity_GetScriptVarInt('UVHJOLT')))"),
+               (2000, f"uvAcha = {{{COM_LUTH}}} uvLog('luth') " + conversa("uvluth1")), (20000, "uvLog('ainda aqui')"), (2000, "uvAcha = {'De volta a Kuldahar'} " + conversa("uvhjoll")), (20000, "uvLog('voltou a casa')")]
     return [*t.extras(), (3000, E("ActionOverride(Player1,AddXPObject(Player1,60000))") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {**COMUM, **poe}.items())),
             (4000, f"uvAcha = {{{AINDA_NAO}}} uvLog('parte') " + vai("ID1105")), (30000, "uvLog('esperou a casa')"), *salva("casa"),
             (2000, f"uvAcha = {{{TAVERNA if mod else VAMOS}}} uvLog('chama') " + fala), (45000 if fala else 2000, "uvLog('esperou o norte')"), *salva("norte"),
-            (2000, E('SetGlobal("CDOpeningCut","ID1006",1)') + " " + vai("ID1006")), (14000, "uvLog('esperou a taverna')"), *salva("taverna"), (1000, "uvLog('fim')")]
+            *fim, *salva("taverna"), (1000, "uvLog('fim')")]
 
 
 def lua(caso, mod=False):
     vivo = t.PULSO.replace("Infinity_GetScriptVarInt('UVVOLTOU%d') == 1 and ", "").replace("uvN > %d and ", "")
-    return t.r.MOTOR + t.vi.conv.FALA + vivo + t.MENUS + "uvP = {\n" + "".join(f"  {{{ms}, function() {t.p.PRONTO}{x} end}},\n" for ms, x in fases(caso, mod)) + "}\n"
+    return t.r.MOTOR + t.vi.conv.FALA + (OUVE if mod else "") + vivo + t.MENUS + "uvP = {\n" + "".join(f"  {{{ms}, function() {t.p.PRONTO}{x} end}},\n" for ms, x in fases(caso, mod)) + "}\n"
 
 
-def passos():
+def passos(mod=False):
     log = lambda n, x="log": f"{x}:UVREF.{n}.salva[.] "  # noqa: E731
     # pula: Escape ate a linha aparecer, por causa do video de abertura do Heart of Winter
-    return (t.v.ABRE + log("casa") * 3 + "foto:casa saves:casa,0 " + "log:UVREF.chama espera:8 " + log("norte", "pula") + "foto:norte saves:norte,0 " + log("taverna") * 3 + "foto:taverna saves:taverna,0 log:UVREF.fim").split()
+    return (t.v.ABRE + log("casa") * 3 + "foto:casa saves:casa,0 " + "log:UVREF.chama espera:8 " + log("norte", "pula") + "foto:norte saves:norte,0 " + ("log:UVREF.ele.espera espera:3 foto:espera log:UVREF.luth espera:7 foto:narra log:UVREF.ainda.aqui " if mod else "") + log("taverna") * 3 + "foto:taverna saves:taverna,0 log:UVREF.fim").split()
 
 
 def julgar(caso, lido, log="", sem=(), mod=False):
@@ -70,7 +86,7 @@ def julgar(caso, lido, log="", sem=(), mod=False):
         return [f"SEM PROVA: a partida nao chegou a {falta[0]}"]
     destino = "ID1006" if mod else CASOS[caso][1]
     ruim = [f"o Lua errou: {x}" for x in re.findall(r"UVREF ERRO (.*)", log)[:2]]
-    for n, area in zip(PARADAS, ("ID2109", destino or "ID2109", "ID1006")):
+    for n, area in zip(PARADAS, ("ID2109", destino or "ID2109", "ID2109" if mod else "ID1006")):
         x = lido[n]
         if x["area"] != area:
             ruim.append(f"{n}: a equipe esta em {x['area']}, esperava {area}")
@@ -82,8 +98,11 @@ def julgar(caso, lido, log="", sem=(), mod=False):
         ruim.append(f"o Hjollder nao esta na casa: {lido['casa']['hjollder']}")
     if lido["taverna"]["globais"].get("murder_alarm"):
         ruim.append("a cidade esta hostil: MURDER_ALARM ligado")
-    if mod and "taverna de Luth" not in log:
-        ruim.append("a resposta nova nao apareceu na conversa do Hjollder")
+    if mod:
+        ruim += [diz for x, diz in (("taverna de Luth", "a resposta nova nao apareceu na conversa do Hjollder"), ("OUVIU Eu espero aqui", "ele nao esperava na taverna"), ("disse ainda nao 2", '"Ainda nao" mudou a espera dele'),
+                                    ("A este ano não se volta", "Luth nao fez a narracao 13"), ("De volta a Kuldahar", "faltou a resposta da volta")) if x not in log]
+        if (FALTA in log) != (caso != "fim"):
+            ruim.append("a frase do Heart of Winter " + ("apareceu para quem o venceu" if caso == "fim" else "nao apareceu"))
     if sem:
         ruim.append(f"sem a barra de baixo em: {', '.join(sem)} (a equipe esta presa)")
     if not re.search(r"UVREF fim\b", log):
@@ -136,7 +155,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.mod and not a.so_comparar:
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, na_copia(a.copia, Path(tmp) / "jogo"):
-            t.p.jogar(a, lua(a.caso, True), passos(), 4)
+            t.p.jogar(a, lua(a.caso, True), passos(True), 4)
     elif not a.so_comparar:
         novos = {} if a.sem_conserto else {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, TPH, ["id1105", "id9603", "id2109", *CIDADE], juntos=("idlu2109.bcs",)).items()}
         ov = a.copia / "override"

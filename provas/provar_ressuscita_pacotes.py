@@ -4,7 +4,7 @@
 Quatro pessoas com corpo dos pacotes morrem e voltam, duas pela SPPR504 e duas pela SPPR712; depois levam, vivas, a BDRESURR da passagem para Dragonspear. Em cada par, uma tem a marca do
 gerar_corpo_fica.py da EET e a outra NAO. As marcadas tem de ficar com o corpo em tudo; as outras mostram onde a marca faz falta (1a rodada, 26/12: na SPPR712 nao fez).
 As marcas saem das contas da EET, em memoria: o docs/modelos-marca.json dela nao e escrito. Tudo entra no override da copia so durante a partida.
-Uso: ~/.cache/eet-vaga.sh python3 provar_ressuscita_pacotes.py COPIA DESTINO [--so-comparar]      1 partida de ~3 min; a base e a do provar_pacotes.py (DESTINO/base-mo2)
+Uso: ~/.cache/eet-vaga.sh python3 provar_ressuscita_pacotes.py COPIA DESTINO [--instalado] [--so-comparar]      1 partida de ~3 min; a base e a do provar_pacotes.py (DESTINO/base-mo2)
 Saida 0 = as marcadas ficam com o corpo em tudo, e a marca faz falta em algum passo; 1 = alguma marcada perdeu; 2 = falta prova. OLHAR ressuscita/passagem.png.
 """
 import sys
@@ -77,7 +77,7 @@ def main():
     if not copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
     if "--so-comparar" not in sys.argv:
-        novos = provar_pacotes.arquivos(copia) | magias(copia)
+        novos = {} if "--instalado" in sys.argv else provar_pacotes.arquivos(copia) | magias(copia)
         antes = {x.name.upper(): (x, x.read_bytes()) for x in (copia / "override").iterdir() if x.name.upper() in novos}
         if set(antes) - {"UVCORPO.SPL"}:  # essa a copia ja tem, para os modelos antigos: sai por cima e volta no fim
             sys.exit(f"ja existe no override: {sorted(antes)[:5]}")

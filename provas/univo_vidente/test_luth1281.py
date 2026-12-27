@@ -24,6 +24,11 @@ def test_o_texto_e_o_aprovado():
     junto = lambda x: " ".join(re.sub(r"[>*]", " ", x).split())  # noqa: E731
     tudo = junto(FALAS.read_text(encoding="utf-8"))
     for n, t in tra().items():
+        if n == 233:  # a narracao 13 aprovada mais a frase aprovada depois, no outro documento
+            mais = junto((AQUI.parent / "VOLTA-PELO-LUTH.md").read_text(encoding="utf-8").split("## Falas de 27/12/2026, 00h55")[1].split("\n## ")[0])
+            frase = "O povo de Hjollder ainda espera por ajuda, e ninguém mais virá."
+            assert frase in mais and junto(t) == junto(tra()[228]) + " " + frase
+            continue
         assert junto(t) in tudo, (n, t)
 
 
@@ -39,7 +44,9 @@ def test_a_conversa_nao_prende_e_nao_promete_o_que_nao_houve():
     # "Nao temos nada para deixar" so depois de "Para casa"
     assert all("UVLUTHV" in b or n == "de_novo" for n, b in estados.items() if "@225" in b)
     # o pedido da volta sai de um lugar so, sempre com uma pagina e com a saida "ainda nao"
-    assert [n for n, b in estados.items() if "UVLUTHF" in b] == ["ultima_noite"] and "@230 EXIT" in estados["ultima_noite"]
+    fim = ["ultima_noite", "ultima_noite_falta"]  # a segunda, para quem nao venceu o Heart of Winter
+    assert [n for n, b in estados.items() if "UVLUTHF" in b] == fim and all("@230 EXIT" in estados[n] for n in fim)
+    assert all(vai[n] == set(fim) for n in ("guardado", "despedida"))
     assert estados["ultima_noite"].count("JOURNAL") == 2 == estados["ultima_noite"].count("UVLUTHF")
     usados = {int(n) for n in re.findall(r"@(\d+)", d + (AQUI / "lib/luth1281.tph").read_text())}
     assert set(tra()) - usados == {241}  # a pagina 2b e do id2000, noutra fatia

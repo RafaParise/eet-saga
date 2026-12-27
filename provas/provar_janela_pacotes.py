@@ -3,7 +3,7 @@
 
 montar     gera a janela da EET com os 16 a mais, numa pasta SO MINHA (JANELA): a ~/Jogos/_mod-univo_aparencia e da EET. ~1 min, so le o jogo
 jogar      poe no override da copia, so durante a partida, o que mudou; abre a janela no jogo, fotografa cada um dos 16, aceita o ultimo e grava. O override volta como estava.
-Uso: python3 provar_janela_pacotes.py montar COPIA | ~/.cache/eet-vaga.sh python3 provar_janela_pacotes.py jogar COPIA DESTINO [--so-comparar]
+Uso: python3 provar_janela_pacotes.py montar COPIA | ~/.cache/eet-vaga.sh python3 provar_janela_pacotes.py jogar COPIA DESTINO [--instalado] [--so-comparar]
 Saida 0 = os 16 na lista, com figura, e o corpo escolhido no save; 1 = nao; 2 = falta prova. OLHAR janela.png.
 """
 import re
@@ -94,8 +94,10 @@ def main():
         sys.exit("so em copia _prova-*")
     import provar_saidas as q
     destino, lua = Path(sys.argv[3]), (JANELA / "dados/solto/M_UVAPAD.LUA").read_text(encoding="utf-8")
+    if "--instalado" in sys.argv:
+        lua = next(x for x in (copia / "override").iterdir() if x.name.upper() == "M_UVAPAD.LUA").read_text(encoding="utf-8")
     if "--so-comparar" not in sys.argv:
-        novos = muda(copia)
+        novos = {} if "--instalado" in sys.argv else muda(copia)  # ja instalados pelo modelos_por_cima.py: mede o que esta no jogo
         antes = {n: next((p for p in (copia / "override").iterdir() if p.name.upper() == n), None) for n in novos if (copia / "override" / n).exists() or n.startswith(("M_", "UVAM"))}
         velho = {p: p.read_bytes() for p in antes.values() if p}
         try:

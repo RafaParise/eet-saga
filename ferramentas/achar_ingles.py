@@ -227,11 +227,13 @@ def main(argv=None):
         return 2
     quem = citados(jogo)
     fica = json.loads(FICA.read_text(encoding="utf-8")) if FICA.is_file() else {}
+    import corrigir_textos as X
+    dele = X.biografias(jogo)  # P97: o Rafael escreveu "Black Pit's" e quer assim; so passa o texto identico ao .bio dele
     ruim = {}
     for nome in ("dialog.tlk", "dialogf.tlk"):
         if (jogo / "lang/pt_BR" / nome).is_file():
             e = C.ler(jogo / "lang/pt_BR" / nome)[1]
-            ruim = achar({i: e[i][1].decode("utf-8", "replace") for i in quem if 0 <= i < len(e)}, fica, quem) | ruim
+            ruim = achar({i: e[i][1].decode("utf-8", "replace") for i in quem if 0 <= i < len(e) and e[i][1] != dele.get(i)}, fica, quem) | ruim
     for i, (m, t) in sorted(ruim.items()):
         print(f"{i} {m} {quem[i]}: {t[:160]!r}")
     if a.json:

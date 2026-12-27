@@ -3,7 +3,7 @@
 
 As trocas ficam em traducao/correcoes_tlk.json (trecho errado, trecho certo, por que). Vale para o dialog.tlk e o dialogf.tlk;
 so muda o trecho, nunca a posicao nem o resto do texto. Troca tambem os textos inteiros de traducao/restos_ingles.json (P19: o que o jogador ve e
-sobrou em ingles), achados pela impressao digital do ingles. Rodar de novo nao muda nada. O instalar_mods.py chama no fim.
+sobrou em ingles), achados pela impressao digital do ingles. As biografias da equipe dele (P97) sao escritas por ele: voltam sempre letra por letra ao .bio. Rodar de novo nao muda nada. O instalar_mods.py chama no fim.
 
   python3 ferramentas/corrigir_textos.py PASTA_DO_JOGO [--aplicar | --desfazer | --conferir]     (--desfazer so volta os trechos)
 Saidas: 0 certo; 1 (--conferir) sobrou erro ou a correcao nao esta no jogo; 2 nao deu para rodar.
@@ -231,6 +231,27 @@ def corrigir_crase(entradas):
     return out, feitas
 
 
+def corrigir_biografias(entradas, novas, feitas, bios):
+    """(novas, feitas) com os textos dele iguais ao .bio, desfazendo o que qualquer troca fez neles agora ou antes. bios = {numero: bytes}"""
+    novas, feitas = list(novas), [x for x in feitas if x[0] not in bios]
+    for i, b in sorted(bios.items()):
+        if i >= len(novas):
+            raise ValueError(f"o registro da equipe aponta o texto {i}, que nao existe")
+        novas[i] = (novas[i][0], b)
+        if entradas[i][1] != b:
+            feitas.append((i, "(biografia mexida)", b[:50].decode("utf-8", "ignore")))
+    return novas, feitas
+
+
+def biografias(pasta):
+    """{numero do texto: biografia como o Rafael a escreveu}, do registro do equipe_padrao.py; vazio se a equipe nao esta no jogo"""
+    import equipe_padrao as E
+    if not (pasta / E.REGISTRO).is_file():
+        return {}
+    arqs = {p.name.upper(): p for p in (pasta / "characters").iterdir()}
+    return {i: E.texto_bio(arqs[f"{n.upper()}.BIO"].read_bytes()) for n, i in E.ler_registro(pasta)[1].items()}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pasta", type=Path)
@@ -250,7 +271,7 @@ def main(argv=None):
         regras = [(t, b, x) for t, x, b in regras]
         nums = [(i, b, x) for i, x, b in nums]
         pares, mods = [(b, x) for x, b in pares], [(b, x) for x, b in mods]
-    ruim = 0
+    ruim, bios = 0, biografias(a.pasta)
     for nome in ("dialog.tlk", "dialogf.tlk"):
         if not (lang / nome).is_file():
             continue
@@ -269,6 +290,7 @@ def main(argv=None):
             feitas += mais
             novas, mais = corrigir_crase(novas)
             feitas += mais
+        novas, feitas = corrigir_biografias(entradas, novas, feitas, bios)
         print(f"{nome}: {len(feitas)} trechos a trocar")
         for i, ta, tb in feitas if nome == "dialog.tlk" else ():
             print(f"  {i}: {ta!r} -> {tb!r}")

@@ -1350,7 +1350,7 @@ INCLUDE ~univo_eet/lib/veu_clique.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P33 e P228 (univo-core): com a biblioteca dos convidados o motor diz que a Neera convidada esta na equipe: a conversa de dispensa nao abria, e morta ela sumia da lista. Depois do 780. Prova: provar_convite.py e provar_neera_sai.py
-BEGIN @1545 DESIGNATED 1960 LABEL ~univo_eet-neera-convidada~
+BEGIN @1545 DESIGNATED 1960 LABEL ~univo_eet-neera-conversa~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~neeraj.dlg~ @3
 

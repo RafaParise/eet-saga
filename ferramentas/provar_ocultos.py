@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import equipe_padrao as ep  # noqa: E402
 import gerar_magias_iwd2 as gm  # noqa: E402
 import magias_novas as mn  # noqa: E402
 import prova_rapida as p  # noqa: E402
@@ -136,6 +137,13 @@ def conferir(copia, destino, caso, itens):
     return out
 
 
+def sem_pancada(cre):
+    """o alvo imune a arma: em 27/12 o Vigilante de Candlekeep bateu 6 no ogro e a Vaca (maximo 33) pareceu tirar 38. O dano do feitico (efeito 12) passa"""
+    f = ep.Ficha(cre)
+    f.efeitos += [ep.efeito(120, 0, 2), *(ep.efeito(120, n, 0) for n in range(1, 7))]  # 2 = arma nao magica; 0 = encantamento ate n, como no behamu.itm
+    return f.bytes()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
@@ -156,7 +164,7 @@ def main(argv=None):
         gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, pn.ficha(molde, 14, (20, 20))), (reg, pn.ficha(molde, 2, (20, 0)))])))
         morto = bytearray(pn.alvo(gm.Leitor(a.copia), "m"))
         morto[0x271] = 4  # GENERAL.IDS: morto-vivo
-        postos = {a.copia / "override/uvmalva.cre": pn.alvo(gm.Leitor(a.copia), "a"), a.copia / "override/uvmalvm.cre": bytes(morto),
+        postos = {a.copia / "override/uvmalva.cre": sem_pancada(pn.alvo(gm.Leitor(a.copia), "a")), a.copia / "override/uvmalvm.cre": bytes(morto),
                   a.copia / "override/uvmalvd.spl": gm.spl(1, 1, 3, "spwi302c", [(1, 1, 100, 1, 1, [gm.efeito(mn.e(58, 0, 0, resiste=0), 0, "")])])}
         try:
             for f, b in postos.items():

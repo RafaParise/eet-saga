@@ -1,5 +1,5 @@
 # Armadilhas sem ladrão na equipe (P275)
-26/12/2026. **Decisão do Rafael (26/12): A, dentro dos livros.** Nada foi mudado no jogo ainda. Motor provado e listas prontas em 26/12, à noite (fim deste arquivo): falta ele aprovar a tabela de fontes.
+26/12/2026. **Decisão do Rafael (26/12): A, dentro dos livros.** Nada foi mudado no jogo ainda. Motor provado e listas prontas em 26/12, à noite (fim deste arquivo): tabela de fontes APROVADA por ele em 27/12 (dito ao univo-core).
 
 ## O que os livros dizem
 | Fonte | O que diz | Serve para |
@@ -56,7 +56,7 @@ Dificuldade 100 = o jogo quis que ninguém desarme, nem o ladrão: fica assim.
 | ToB | 47 (+1 de dificuldade 100) | 12 | 14 | 58 (+9 de dificuldade 100) |
 | fora | 0 | 1 | 0 | 1 |
 
-## Quem acha, e quem passa a poder tentar (`ferramentas/fontes_armadilha.py JOGO`): APROVAR
+## Quem acha, e quem passa a poder tentar (`ferramentas/fontes_armadilha.py JOGO`): APROVADA em 27/12
 | Fonte | O que faz hoje | Tenta desarmar? | Motivo |
 |---|---|---|---|
 | Achar Armadilhas (clérigo; também pelo domínio e na escolha de poderes) | revela em volta | **sim** | regra A, item 2: revelou, conhece o lugar e o tipo |

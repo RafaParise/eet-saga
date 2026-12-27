@@ -31,6 +31,15 @@ def test_partida_certa_nao_acusa():
     assert pe.conferir(*partida(), PILHAS) == []
 
 
+def test_o_livro_que_o_jogo_entrega_ao_heroi_nao_e_item_preso():
+    antes, snaps = partida()
+    for n in ("largou", "dormiu", "recarregou"):
+        snaps[n]["quem"]["EU"]["itens"] = [("uvlivr2", 0)]
+    assert pe.conferir(antes, snaps, PILHAS) == []
+    snaps["largou"]["quem"]["UVM000"]["itens"] = [("uvlivr2", 0)]
+    assert any("ainda com itens" in x for x in pe.conferir(antes, snaps, PILHAS))
+
+
 @pytest.mark.parametrize("estraga, diz", [
     (lambda s: s["largou"]["chao"].pop(), "leat01: devia haver 7, ha 6"),
     (lambda s: s["recarregou"]["chao"].append(("leat01", 0)), "leat01: devia haver 7, ha 8"),

@@ -21,6 +21,12 @@ class Textos(unittest.TestCase):
         self.assertTrue(nomes)
         self.assertEqual([n for n in nomes if n not in self.numeros], [])
 
+    def test_nenhuma_etiqueta_repetida(self):
+        """27/12/2026: o 1960 levava a etiqueta do 780; o WeiDU instalou com aviso e a leva parou"""
+        etiquetas = re.findall(r"^BEGIN .*LABEL ~([^~]+)~", (MOD / "univo_eet.tp2").read_text(encoding="utf-8"), re.M)
+        self.assertTrue(etiquetas)
+        self.assertEqual([n for n, q in collections.Counter(etiquetas).items() if q > 1], [])
+
 
 if __name__ == "__main__":
     unittest.main()

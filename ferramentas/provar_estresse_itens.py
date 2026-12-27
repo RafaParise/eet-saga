@@ -34,6 +34,7 @@ FIXOS = ((0x18, 4), (0x26, 2), (0x46, 0x26), (0x234, 3), (0x238, 7))
 EQUIPE = ("EU", *(f"UVT{i}" for i in range(5)))
 # partida em pausa nao prova nada: em 25/12 o relogio andou 1 s na prova inteira e ninguem bebeu
 SOLTA = "if e:GetActiveEngine() == worldScreen and worldScreen:CheckIfPaused() then uvLog('estava em pausa') worldScreen:TogglePauseGame(true) end "
+LIVRO = "uvlivr"  # componente 1760: o proprio jogo entrega ao heroi o livro da campanha, assim que ha lugar na mochila
 SNAPS = ("bebeu", "largou", "dormiu", "recarregou")
 
 
@@ -160,7 +161,7 @@ def conferir(antes, snaps, pilhas):
     for nome in ("dormiu", "recarregou"):
         if com := [q for q, f in snaps[nome]["quem"].items() if f["goles"]]:
             ruim.append(f"{nome}: {len(com)} ainda com efeito de pocao vencida ({com[:4]})")
-    if largou := [q for q, f in snaps["largou"]["quem"].items() if f["itens"]]:
+    if largou := [q for q, f in snaps["largou"]["quem"].items() if [i for i, _ in f["itens"] if q != "EU" or not i.lower().startswith(LIVRO)]]:
         ruim.append(f"largou: {len(largou)} ainda com itens ({largou[:4]})")
     a, b = snaps["dormiu"], snaps["recarregou"]
     if sorted(a["chao"]) != sorted(b["chao"]) or any(sorted(a["quem"][q]["itens"]) != sorted(b["quem"][q]["itens"]) for q in a["quem"]):

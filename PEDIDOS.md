@@ -5,8 +5,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 105 |
-| Provado em cópia | 25 |
-| Em andamento | 55 |
+| Provado em cópia | 26 |
+| Em andamento | 54 |
 | Na fila | 20 |
 | Aguarda decisão | 4 |
 | Guardado para a versão 2 | 83 |
@@ -123,12 +123,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P258 | Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms | Entregue ao Rafael: cada recrutável que evoca criatura específica (lista de programa sobre todas as fichas), o que os livros e o texto do jogo dizem, o que dá e o que não dá para fazer; ele leu e respondeu o que quer |
 | P274 | Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu | Entregue a ele o plano (docs/COMPANHEIROS-PLANO.md) com fases, regras, riscos e decisões em aberto; ele leu e respondeu |
 
-## 🧪 Provado em cópia (25)
+## 🧪 Provado em cópia (26)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P35 | Recrutável não briga nem vai embora para sempre | Testes do componente 620 na versão final e um caso visto em jogo |
 | P93 | Todas as magias do IWD1, IWD2, BG1, BG2 e EET no jogo | Na versão final: cada uma das 309 magias do IWD2 com par no jogo ou criada, na lista da classe certa, por programa em 0, e uma nova lançada com foto; conferir_magias.py em 0 |
+| P97 | A equipe do Rafael como escolha principal e fixa na tela de selecionar personagens, com as cores, as roupas e a aparência exatamente como ele fez | Na versão final: foto da tela de seleção com os 6 dele no topo e sempre lá, e foto de cada um em jogo; programa compara as 7 cores, a animação e o equipamento de cada ficha com o original dele: 0 diferença |
 | P100 | Tela de carregar sem o roxo e nenhuma tela de outra cor: tudo na mesma cor de pedra da interface do IWD2 | Na versão final: foto de cada tela da interface (carregar, gravar, opções, loja, criação, menu inicial, capítulo) com a pedra do IWD2, 0 tela com a arte azul/roxa da interface antiga |
 | P106 | O máximo de aparência do IWD2, até as animações do inventário e dos menus | Na versão final: docs com cada animação da interface do IWD2, feita ou com o motivo de não dar, e foto de cada feita |
 | P128 | Rupert com a mesma janela de cores da criação no lugar das tinturas de beber: ver a cor ao vivo e o preço mudando, sem poção e sem barulho de beber | Na versão final: falar com o Rupert abre a janela; foto do preço mudando a cada parte escolhida; Pronto cobra o valor mostrado e Cancelar não cobra; sem ouro, avisa e não pinta; a tinta que ele vende (P132) se usa pela janela, nunca bebendo, e sem som de poção; quem já tem tintura na mochila não a perde |
@@ -153,7 +154,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
 | P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
 
-## 🔨 Em andamento (55)
+## 🔨 Em andamento (54)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -166,7 +167,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P87 | Mod de personagem não muda história nem acontecimentos; só pode mudar o que corrige bug, fim de capítulo ou ponta solta | Cada mod instalado passou por comparação: diálogos, roteiros e áreas do original só com acréscimo; exceção com motivo em docs |
 | P89 | Talentos do IWD2 em toda a saga, para todos (equipe criada e recrutáveis) | Na versão final: talento escolhido ao subir de nível em BG1, BG2 e IWD com foto; docs com os 75, cada um sim ou não e o motivo |
 | P96 | Kits, canções e habilidades com os dados originais de cada jogo, sem reequilibrar, conferíveis na wiki (Fandom): ele joga solo, na dificuldade máxima, com SCS | Na versão final: tabela por habilidade com o número do arquivo original, o número no jogo e a página da wiki; 0 diferença por programa, fora as conversões da 3ª para a 2ª edição, cada uma escrita com o motivo |
-| P97 | A equipe do Rafael como escolha principal e fixa na tela de selecionar personagens, com as cores, as roupas e a aparência exatamente como ele fez | Na versão final: foto da tela de seleção com os 6 dele no topo e sempre lá, e foto de cada um em jogo; programa compara as 7 cores, a animação e o equipamento de cada ficha com o original dele: 0 diferença |
 | P98 | Todas as aparências possíveis para escolher ao criar o personagem, cada uma com nome (ex.: halfling guerreiro homem), sem precisar do EEKeeper | Na versão final: seletor de aparência dentro da criação, com nome em português e o boneco à vista; docs com todas as animações de personagem dos jogos, cada uma escolhível ou com o motivo de não dar; 3 criadas com foto e a aparência mantida ao salvar, carregar e trocar de armadura |
 | P99 | Retrato sem repetição: quem aparece no jogo (Jaheira, Khalid e os outros) não pode ser opção de rosto nem personagem pronto na criação, e cada personagem do jogo tem uma foto só, também nos diálogos | Na versão final: comparação por IMAGEM (não por nome de arquivo) com 0 rosto de personagem do jogo na lista da criação e 0 retrato repetido entre personagens diferentes; personagens prontos da lista de importar conferidos do mesmo jeito; folha de contato olhada; foto da lista |
 | P101 | Todo modelo de roupa e classe disponível para a raça escolhida (elfo pequeno, elfo clérigo, elfo mago...), com o manto do mago com capuz, sem capuz e sem capa | Na versão final: na criação, lista por raça com nome em português e boneco à vista, incluindo as três formas do manto; docs com cada modelo dos jogos escolhível ou o motivo de não dar; foto de três |
