@@ -121,3 +121,20 @@ def test_a_descricao_diz_as_escolas_do_livro(feito):
 def test_duas_vezes_da_no_mesmo(feito):
     _, _, (z, w), (_, b, c) = feito
     assert z == w and b == c
+
+
+def test_conjurador_aprende_alteracao(feito):
+    """27/12/2026: o Olho do Mago vem de fabrica como Alteracao e proibido ao Conjurador; a instalacao nao o tocava, e os outros testes so olhavam o que ela grava"""
+    _, _, (z, _), _ = feito
+    k, vistas = K(JOGO), 0
+    for c in range(1, 10):
+        for i in range(50):
+            n = f"spwi{c}{i:02d}"
+            try:
+                b = z.get(n + ".spl") or k.pega(n.upper(), 0x3EE)
+            except KeyError:
+                continue
+            if b and struct.unpack_from("<H", b, 0x1C)[0] == 1 and b[0x25] == 8:
+                vistas += 1
+                assert not struct.unpack_from("<I", b, 0x1E)[0] & CONJ, n
+    assert vistas > 20

@@ -84,7 +84,7 @@ def foto_de_antes(jogo):
 
 def conferir(nome, args, jogo, pasta):
     """(nome, 'passou'|'FALHOU'|'NÃO RODOU', detalhe)"""
-    cmd = [sys.executable, *(x.format(jogo=jogo, antes=foto_de_antes(jogo)) for x in shlex.split(args))]
+    cmd = [sys.executable, *(x.format(jogo=jogo, antes=foto_de_antes(jogo)) for x in shlex.split(os.path.expandvars(args)))]
     cmd[1] = f"ferramentas/{cmd[1]}"
     if not (RAIZ / cmd[1]).is_file():
         return nome, "NÃO RODOU", f"não existe {cmd[1]}"

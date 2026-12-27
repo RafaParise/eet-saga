@@ -33,6 +33,8 @@ CONHECIDOS = Path(__file__).resolve().parent.parent / "docs/gatilhos-conhecidos.
 E = p.r.eval_
 NADA = '0 0 0 0 0 0 0 0 0 0 0 0 ""OB\n'
 BLOCO = re.compile(rb"CR\s+CO\s.*?CO\s+RS\s.*?RS\s+CR", re.S)  # o mesmo molde do historia_intacta.bcs: a conta dos blocos tem de bater
+# o que em jogo ja aconteceu quando a condicao vale, pela variavel que o gatilho espera. bd7100 (27/12): sem isto o bloco "capitulo < 9" subia o capitulo a cada giro e tomava a vez do ataque
+JA_FOI = {"BD_FISTS_ATTACK": {("CHAPTER", "GLOBAL"): 9, ("BD_PLOT", "GLOBAL"): 200}}
 FIM_DE_JOGO = {"endcredits", "movetocampaign"}
 # (nome do gatilho) -> valores que o fazem verdadeiro e falso, dado o numero do roteiro
 SERVE = {"global": lambda v, n: v == n, "globalgt": lambda v, n: v > n, "globallt": lambda v, n: v < n,
@@ -133,7 +135,7 @@ def planejar(l, gat, dono):
         if g["roteiro"] not in blocos:
             blocos[g["roteiro"]] = h.bcs(l.ler(g["roteiro"], "bcs"))
         visto = {k: x for k, x in filmes(l.ler(g["roteiro"], "bcs"), area, g["bloco"]).items() if k not in prep}
-        out.append({"id": f"{g['roteiro']}#{g['bloco']}", "area": area, "jogo": g["jogo"], "faz": g["faz"], "prep": prep, "motivo": motivo, "antes": {} if motivo else {**visto, **calar(irmaos[g["roteiro"]], g, prep, area)},
+        out.append({"id": f"{g['roteiro']}#{g['bloco']}", "area": area, "jogo": g["jogo"], "faz": g["faz"], "prep": prep, "motivo": motivo, "antes": {} if motivo else {**visto, **calar(irmaos[g["roteiro"]], g, prep, area), **{k: v for (nome, _) in prep for k, v in JA_FOI.get(nome, {}).items() if k not in prep}},
                     "sinal": sinal(blocos[g["roteiro"]][g["bloco"]][1], prep, area), "cena": any(n in gc.CENA for n, _ in g["faz"])})
     return out
 
@@ -172,6 +174,7 @@ def com_variaveis(are, vs):
 def fases(lote):
     """lote = [gatilho com "n"]. Cada um: por as variaveis, ir a area, por de novo, dar tempo ao roteiro e ler a marca.
     As globais vao tambem ANTES de entrar: ha area que devolve a equipe, abre conversa ou cena logo na chegada (id9707, id9712, id9713, id9100, 26/12), e a variavel chegava tarde, como nunca chega em jogo.
+    Ja dentro da area so repoe as variaveis de quem ainda nao disparou: zerar a trava de uma cena que ja corre faz a cena rodar duas vezes, e a 2a derrubou o jogo (ar3000, Odren ja tinha saido, 27/12).
     O protagonista nao morre: em id9603 e iw6400 ele morria ao chegar, e o gatilho constava como calado (26/12)"""
     out = [(500, "uvA('SetGlobal(\"UVP169\",\"GLOBAL\",1)')"), *iw.IMORTAL]
     for x in lote:
@@ -180,7 +183,7 @@ def fases(lote):
         cedo = " ".join(E(f'SetGlobal("{k}","GLOBAL",{val})') for (k, onde), val in x["prep"].items() if onde.upper() == "GLOBAL")
         if antes or cedo:
             out += [(500, f"{antes} {cedo}".strip())]
-        out += [(9000, f"{E('EndCutSceneMode()')} uvC:MoveToArea('{a}')"), (6000, poe), (300, f"uvLog('gat {x['n']} ' .. uvLe('UVG{x['n']}'))")]
+        out += [(9000, f"{E('EndCutSceneMode()')} uvC:MoveToArea('{a}')"), (6000, f"if uvLe('UVG{x['n']}') ~= 1 then {poe} end"), (300, f"uvLog('gat {x['n']} ' .. uvLe('UVG{x['n']}'))")]
     return [(ms, "uvSolta() " + y) for ms, y in out] + [(1500, E("EndCutSceneMode()")), (5000, E(f'SetGlobal("{pe.MARCA}","GLOBAL",1)') + " " + E("SaveGame(1)")), (300, "uvLog('fim')")]
 
 

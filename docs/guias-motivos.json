@@ -743,5 +743,291 @@
     "GameOver|EndGame|Kill\\(Player1"
    ]
   ]
+ ],
+ "Icewind Dale|9": [
+  "em parte",
+  "nada se perde por esperar, e os dois escudos levam 3 dias: o de Nym não são 10. Depois disso ficam prontos até a equipe voltar",
+  [
+   [
+    "ddirtyll.dlg",
+    "f9 r1 .*\"Llew_Timer\",\"GLOBAL\",THREE_DAYS"
+   ],
+   [
+    "dnym.dlg",
+    "f12 r1 .*\"Nym_Timer\",\"GLOBAL\",THREE_DAYS"
+   ],
+   [
+    "dnym.dlg",
+    "f19 IF .*GlobalTimerExpired\\(\"Nym_Timer\""
+   ]
+  ]
+ ],
+ "Icewind Dale|2": [
+  "certo",
+  "quem entrega a lâmina quebrada a Jhonen a recebe refeita quando volta à cidade gelada; é essa que Tiernon ainda melhora. Só ele a refaz",
+  [
+   [
+    "djhonen.dlg",
+    "f13 r1 .*TakePartyItem\\(\\\"JhoSwd1\\\"\\)"
+   ],
+   [
+    "djhonen.dlg",
+    "f22 IF .*aquela lâmina que você me deu"
+   ],
+   [
+    "djhonen.dlg",
+    "f22 r1 .*GiveItemCreate\\(\\\"JhoSwd2\\\""
+   ],
+   [
+    "sctieswd.bcs",
+    "JHOSWD3"
+   ]
+  ]
+ ],
+ "Icewind Dale|7": [
+  "em parte",
+  "quem mata Vera para Kerish recebe dele experiência pelo serviço e perde a despedida dela, que também dá; Gareth paga pela notícia com ela viva ou morta. O caso de Kaylessa, Marketh e Ginafae não foi lido inteiro",
+  [
+   [
+    "dkerish.dlg",
+    "f22 r1 .*\\\"Kill_Vera\\\",\\\"GLOBAL\\\",4\\) AddXP2DA"
+   ],
+   [
+    "dvera.dlg",
+    "f12 r2 .*AddXP2DA.*\\\"Vera_Leave\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "dgareth.dlg",
+    "f25 r1 .*DEADVERA\\\",\\\"GLOBAL\\\",0\\).*AddXP2DA\\(\\\"ID1EX10E"
+   ],
+   [
+    "dgareth.dlg",
+    "f25 r2 .*DEADVERA\\\",\\\"GLOBAL\\\",1\\).*AddXP2DA\\(\\\"ID1EX10E"
+   ]
+  ]
+ ],
+ "Icewind Dale|8": [
+  "em parte",
+  "não é a escada: quem leva a Abrigo-leste em ruínas é a cena que começa quando Poquelin é vencido. Nenhuma cena leva de volta ao covil",
+  [
+   [
+    "id8013.bcs",
+    "Dead\\(Poquelin.*StartCutScene\\(0 0 0 0 0\\\"LDPOQUEC\\\""
+   ],
+   [
+    "ldpoquec.bcs",
+    "LeaveAreaLUA\\([^)]*\\\"ID1100\\\""
+   ],
+   [
+    "!id*.bcs",
+    "LeaveAreaLUA\\([^)]*\\\"ID8013\\\""
+   ],
+   [
+    "!ld*.bcs",
+    "LeaveAreaLUA\\([^)]*\\\"ID8013\\\""
+   ]
+  ]
+ ],
+ "Icewind Dale|11": [
+  "em parte",
+  "antes da travessia, Hjollder ainda leva a equipe a Kuldahar e a traz de volta; a cena que atravessa para a ilha o deixa para trás, e nenhuma fala dele leva de volta de lá",
+  [
+   [
+    "dhjollde.dlg",
+    "f60 r2 .*\\\"Hjollder_Quest\\\",\\\"GLOBAL\\\",11\\).*BCtoKU"
+   ],
+   [
+    "dhjollde.dlg",
+    "f61 r2 .*Estamos prontos para voltar para o norte"
+   ],
+   [
+    "dhjollde.dlg",
+    "f80 r1 .*\\\"Hjollder_Quest\\\",\\\"GLOBAL\\\",13\\).*BCtoIL"
+   ],
+   [
+    "bctoil.bcs",
+    "Deactivate\\(HJOLLDER.*LeaveAreaLUA\\([^)]*\\\"ID9600\\\""
+   ]
+  ]
+ ],
+ "Trono de Bhaal|5": [
+  "em parte",
+  "a reputação cai 1 na hora; Jaheira e Aerie vão embora; Keldorn e Mazzy saem e atacam, e os guias esquecem que Minsc e Anomen também saem atacando",
+  [
+   [
+    "sarbul05.dlg",
+    "f0 r3 .*ReputationInc\\(-1\\)"
+   ],
+   [
+    "sarbul05.dlg",
+    "f2 r1 .*\\\"Minsc\\\",LeaveParty\\(\\)\\).*\\\"Minsc\\\",Enemy\\(\\)"
+   ],
+   [
+    "keldorj.dlg",
+    "f305 r1 .*LeaveParty\\(\\) Enemy\\(\\)"
+   ],
+   [
+    "mazzyj.dlg",
+    "f224 r1 .*LeaveParty\\(\\) Enemy\\(\\)"
+   ],
+   [
+    "anomenj.dlg",
+    "f392 r1 .*LeaveParty\\(\\) Enemy\\(\\)"
+   ],
+   [
+    "jaheiraj.dlg",
+    "f594 r1 .*LeaveParty\\(\\)"
+   ],
+   [
+    "aeriej.dlg",
+    "f290 r1 .*LeaveParty\\(\\)"
+   ]
+  ]
+ ],
+ "Trono de Bhaal|10": [
+  "certo",
+  "atacado na conversa, ele vira inimigo e o mercador da área de espera foge; o plano contra Vicross só continua com a arena em paz",
+  [
+   [
+    "ohnszass.dlg",
+    "f17 r1 .*Enemy\\(\\).*\\\"OH_Arena_Hostile\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "oh6460.bcs",
+    "OH_Arena_Hostile,1\\).*EscapeArea\\(OHNMOLZA"
+   ],
+   [
+    "ohnszass.dlg",
+    "f22 IF .*\\\"OHN_Szass_Plot\\\",\\\"GLOBAL\\\",1\\).*\\\"OH_Arena_Hostile\\\",\\\"GLOBAL\\\",0"
+   ]
+  ]
+ ],
+ "Trono de Bhaal|11": [
+  "em parte",
+  "aceitar a oferta de Korkorran: ela deixa a equipe na mesma cena, não no próximo descanso, e larga o que carrega. O caso Larloch não foi lido",
+  [
+   [
+    "ohhkork.dlg",
+    "f19 r1 .*\\\"OHH_hexxatmortal\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "ohhkork.bcs",
+    "OHH_hexxatmortal,1\\).*ohhmortl"
+   ],
+   [
+    "ohhmortl.bcs",
+    "DropInventory\\(hexxat.*LeaveParty\\(hexxat"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|29": [
+  "certo",
+  "denunciado, ou chamado por um nome errado, ele foge levando a carta e a armadura não sai; feita a encomenda, são 4 dias, ele a entrega e só então chama os magos e foge",
+  [
+   [
+    "tanally1.dlg",
+    "f8 r1 .*EscapeArea\\(\\)"
+   ],
+   [
+    "tanally1.dlg",
+    "f5 r1 .*BOOK59.*EscapeArea\\(\\)"
+   ],
+   [
+    "tanally1.dlg",
+    "f13 r1 .*\\\"Tanally1Done\\\",\\\"GLOBAL\\\",FOUR_DAYS"
+   ],
+   [
+    "tanally1.dlg",
+    "f16 r1 .*GiveItemCreate\\(\\\"Leat21\\\""
+   ],
+   [
+    "tanally1.dlg",
+    "f22 r1 .*TANWIZ02.*EscapeArea\\(\\)"
+   ]
+  ]
+ ],
+ "Icewind Dale|5": [
+  "certo",
+  "desmascarar Albion põe o templo todo contra a equipe, e Geelo e Sharra, os dois que vendem, seguem a mesma marca",
+  [
+   [
+    "dalbion.dlg",
+    "f21 r1 .*Enemy\\(\\).*\\\"Yuanti_Inferno\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "d4infmov.bcs",
+    "b1 IF .*!Global\\(GLOBALYUANTI_INFERNO,0\\) THEN Enemy"
+   ],
+   [
+    "d4yuninf.bcs",
+    "b1 IF .*!Global\\(GLOBALYUANTI_INFERNO,0\\) THEN Enemy"
+   ],
+   [
+    "delibrar.dlg",
+    "f2 r1 .*StartStore\\(\\\"DE_Lib\\\""
+   ],
+   [
+    "dehealer.dlg",
+    "f0 r1 .*StartStore\\(\\\"DETempE\\\""
+   ]
+  ]
+ ],
+ "Icewind Dale II|13": [
+  "em parte",
+  "feita a aliança, a estátua de Ilmater não aceita mais o ritual e Jerre ouve que nunca será livre; o poço radiante e o Globo da Essência não foram lidos",
+  [
+   [
+    "65iytxm.dlg",
+    "f32 r1 .*\\\"SPRITE_IS_DEADToralSorn\\\",\\\"GLOBAL\\\",2\\).*\\\"SH_No_Demons\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "65illmat.dlg",
+    "f17 IF .*\\\"SPRITE_IS_DEADToralSorn\\\",\\\"GLOBAL\\\",2"
+   ],
+   [
+    "!65illmat.dlg",
+    "f17 r\\d+ .*(SetGlobal|VAI 65illmat)"
+   ],
+   [
+    "63jerre.dlg",
+    "f18 r4 IF .*\\\"SH_No_Demons\\\",\\\"GLOBAL\\\",1"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|8": [
+  "certo",
+  "Vulova e os guardas só são postos na casa depois que Bodhi dá a segunda missão",
+  [
+   [
+    "ar1007.bcs",
+    "GLOBALBodhiJob,2\\).*\\\"VULOVA\\\".*\\\"VULFGT01\\\""
+   ]
+  ]
+ ],
+ "Baldur's Gate|14": [
+  "em parte",
+  "três pares lidos: Abela solta dá a capa e some, entregue a Ramazith rende os braçais; Gallor paga 900 pelo crânio e a reputação cai 2; Greywolf ataca Prism, ou Prism termina a obra. Tenya, Gervisse e Nib não foram lidos",
+  [
+   [
+    "abela.dlg",
+    "f7 r1 .*GiveItem\\(\\\"CLCK07\\\".*\\\"AbelaNotExists\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "ramazi.dlg",
+    "f15 r1 .*GiveItem\\(\\\"BRAC02\\\""
+   ],
+   [
+    "gallor.dlg",
+    "f9 r1 .*GiveGoldForce\\(900\\).*ReputationInc\\(-2\\)"
+   ],
+   [
+    "greywo.dlg",
+    "f4 r1 .*Attack\\(\\\"Prism\\\"\\)"
+   ],
+   [
+    "prism.dlg",
+    "f7 r1 .*\\\"prism_work_is_complete\\\",\\\"GLOBAL\\\",1"
+   ]
+  ]
  ]
 }

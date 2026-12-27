@@ -86,5 +86,19 @@
    "corpos",
    "cria-cores"
   ]
+ },
+ "projectl.ids": {
+  "motivo": "P298: o componente 1980 so acrescenta oito linhas no fim (tiros uvhamt01 a uvhamt10); as que ja existiam continuam iguais e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra a final de 27/12, rodado a cada fechamento)",
+  "refazer": [
+   "mira",
+   "arco"
+  ]
+ },
+ "missile.ids": {
+  "motivo": "P298: o componente 1980 so acrescenta oito linhas no fim (tiros uvhamt01 a uvhamt10); as que ja existiam continuam iguais e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra a final de 27/12, rodado a cada fechamento)",
+  "refazer": [
+   "mira",
+   "arco"
+  ]
  }
 }

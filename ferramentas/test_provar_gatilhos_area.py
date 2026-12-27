@@ -172,3 +172,14 @@ def test_variavel_de_area_ja_vem_ligada_no_arquivo_da_area():
     assert o + 84 * n == len(b) and [k for k in range(len(are)) if b[k] != are[k] and not 0x88 <= k < 0x90] == []
     with pytest.raises(ValueError):
         g.com_variaveis(bytes(0x200), {"A": 1})
+
+
+def test_dentro_da_area_so_repoe_a_variavel_de_quem_nao_disparou():
+    """27/12: zerar MoveOdrenKnights com a cena ja aberta rodou a cena duas vezes e derrubou o jogo"""
+    lua = [x for _, x in g.fases([{"n": 7, "area": "ar3000", "prep": {("TRAVA", "AR3000"): 0}}])]
+    poe = [x for x in lua if '"TRAVA"' in x]
+    assert len(poe) == 1 and poe[0].index("if uvLe('UVG7') ~= 1 then") < poe[0].index('"TRAVA"') and poe[0].endswith("end")
+
+
+def test_o_que_ja_aconteceu_em_jogo_vai_antes():
+    assert g.JA_FOI["BD_FISTS_ATTACK"][("CHAPTER", "GLOBAL")] == 9

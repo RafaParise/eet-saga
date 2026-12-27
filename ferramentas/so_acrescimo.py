@@ -15,7 +15,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lojas_itens import Leitor  # noqa: E402
 
-PROIBIDO = re.compile(r"\b(REPLACE_SAY|REPLACE\s+~|ALTER_TRANS|STRING_SET\s+\d|DELETE_STATE)", re.I)
+# ALTER_TRANS so passa se mexe apenas em condicao, acao ou destino, sem tocar no texto da resposta (os consertos de conversa da P174); forma que nao sei ler reprova
+SEM_TEXTO = r"\s+\S+\s+BEGIN[\d\s]*END\s+BEGIN[\d\s]*END\s+BEGIN(?:\s+(?:TRIGGER|ACTION|EPILOGUE)\s+~[^~]*~)+\s+END\b"
+PROIBIDO = re.compile(r"\b(REPLACE_SAY|REPLACE\s+~|ALTER_TRANS(?!" + SEM_TEXTO + r")|STRING_SET\s+\d|DELETE_STATE)", re.I)
 
 
 def estados(d):

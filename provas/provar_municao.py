@@ -58,6 +58,12 @@ def devagar(copia, itens, passo=2):
     return antes
 
 
+def existe(copia, item):
+    import flecha_na_cor as f  # noqa: PLC0415
+    j = f.cb.Jogo(copia, f.EET)
+    return (item.upper(), f.cb.ITM) in j.k.r or f"{item.upper()}.ITM" in j.k.ov
+
+
 def mais_lento(pro, passo):
     return pro[:0x0A] + struct.pack("<H", passo) + pro[0x0C:]
 
@@ -73,6 +79,9 @@ def main(argv):
     if len(ms) != 4:
         sys.exit("--municao pede quatro nomes")
     g.fases_lados = lambda: fases(arma, ms, None if lado is None else int(lado), longe)
+    j = [n for n in [*ms, *([arma] if arma else [])] if not existe(Path(argv[0]).resolve(), n)]
+    if j and "--so-folha" not in argv:
+        sys.exit(f"item que nao existe nesta copia: {' '.join(j)}")  # 27/12: funda com nome errado, e a prova saiu 0 com a pessoa dando socos
     antes = devagar(Path(argv[0]).resolve(), ms) if lento else {}
     try:
         return g.main([*argv, "--arco", "--lados"])

@@ -2,7 +2,7 @@
 
 Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS.md`. Nao editar a mao.
 
-921 blocos de roteiro que movem a historia (cena, capitulo, tela de texto, fim de campanha). Em jogo: 712 fora do disparo por variavel, 209 disparou.
+924 blocos de roteiro que movem a historia (cena, capitulo, tela de texto, fim de campanha). Em jogo: 713 fora do disparo por variavel, 211 disparou.
 
 "Disparou" = o jogo aberto, as variaveis da condicao postas, e o proprio bloco marcou que rodou. Nao prova que a cena inteira termina bem.
 
@@ -28,151 +28,162 @@ Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS
 | DUET-CHEFES-3 (B1): Bodhi nao vira nevoa e a estaca nao aparece | BG2 | no roteiro atual a morte dela solta o 3809 (c6bodhi#5) e o ar0809#6 so espera Dead(C6Bodhi); o c6bmist existe; falta matar em jogo com um golpe | leitura, sem partida |
 | DUET-CHEFES-4 (A2): DW#BALC2 e o sonho 3 do Trono de Bhaal | ToB | nao se aplica: DW#BALC2 nao existe nesta versao; ar6005#3 e ar6108#4 cobrem as duas ordens (Abazigal ou Sendai por ultimo) | leitura, sem partida |
 | DUET-CHEFES-4 (Y1): Yaga-Shura invulneravel se a conversa do coracao passa depressa | ToB | a protecao (invulner) sai no yaga01#0 assim que YagaShuraHeart passa de 0, e quem liga e a conversa da Nyalee (hgnya01); relato da v1.2, falta provar em jogo | leitura, sem partida |
+| Regra tirada do caso do Irenicus: chefe com vida minima cujo gatilho de vida baixa nao vale, ou vale por menos de 1 segundo | todos | 27/12: 632 criaturas com vida minima lidas; 11 acusadas, nenhuma e defeito, por leitura dos blocos (Lassal e Sarevok tambem contam por morte; golem de gelo e mestre dos escravos sao cena; Bodhi do sonho e pocao de combate; os doentes so se curam). O programa acusa o Irenicus na versao sem o 1550 e absolve com ele. 324 nao tem roteiro que leia a vida: trolls, estatuas e figuras de cena, nao lidas uma a uma | chefes_presos.py JOGO (leitura, sem partida) |
+| DUET-CHEFES-1 (D1; Beamdog 21105, 2013): Davaeorn vivo e a mina inundada: o capitulo 5 nao comeca | BG1 | DEFEITO confirmado em partida (27/12): capitulo preso no 4. Conserto: componente 1920, que vira o capitulo tambem pela mina inundada | provar_mina.py |
+| DUET-CHEFES-1 (C1 e C2): a coroacao em Baldur's Gate trava, com os duques mudos ou mortos | BG1 | depois do Sarevok morto o bg0108 desta versao (Endless BG1) recria ou reposiciona o Belt, a Liia e o Eltan; nao depende de quem sobrou vivo | leitura, sem partida |
+| DUET-CHEFES-5 (H1; Beamdog 573512, 2014): Icasaracht quase morta nao chama a cena | IWD1 | vida minima 1, gatilho em 1 (ildragon#0) e, se ela morrer de outro jeito, o id9604 chama a outra cena (ILDRGDED). Ela nao se regenera | leitura, sem partida |
+| DUET-CHEFES-5 (Y1; Beamdog 941901, beta de 2018): a menina some e a Yxunomei nao aparece | IWD1 | d5yxung cria a Yxunomei no mesmo bloco em que a menina some, e YXUN_CAST_SPECIAL so sobe ali | leitura, sem partida |
+| DUET-CHEFES-5 (P1 e P2): Poquelin fica quase morto, ou a cena trava com o heroi sozinho | IWD1 | a cena sai com menos da METADE da vida (ldpoque1#0), uma vez; ela nao usa a equipe alem de quem existe | leitura, sem partida |
+| Regra tirada do Poquelin: chefe com vida minima cuja cena so sai quando a vida dele baixa (no roteiro dele, ou no da area, pelo nome), morto de uma vez por magia (morte, pedra, desintegrar, aprisionar) | todos | 27/12, em partida: Poquelin desintegrado ou em pedra prendia o jogo e o Isair aprisionado sumia sem a cena; o componente 1930 conserta os dois (saida 1 sem, 0 com). O Irenicus do Inferno nao tem o defeito: desintegrado, o fim do BG2 veio. Isair e Madae aguentaram oito Desintegrar. A ponte de cordas (61bridge) segue de pe e o cdmark e a aparicao do Marketh | chefes_morte_subita.py; provar_morte_subita.py |
+| DUET-CHEFES-6 (F1): a luta final de Isair e Madae nao termina | IWD2 | a area (iw6305) le a vida dos dois pelo nome, em 50, 33 e 25 por cento, com vida minima 1: na luta comum basta UM dos dois baixar. Se um deles morrer de uma vez a cena pode faltar: so por leitura, sem prova | chefes_morte_subita.py; provar_morte_subita.py |
+| DUET-CHEFES-6 (R1; GOG, 2021): a porta da Rainha Remorhaz nao responde | IWD2 | a parede de gelo cai pela morte da Rainha (iw4100, SPRITE_IS_DEADRemorhaz_Queen); a porta antes dela nao foi conferida | leitura parcial, sem partida |
 
-## BG1 (26)
+## BG1 (27)
 
 | Roteiro e bloco | Espera | Faz | Em jogo | Motivo |
 |---|---|---|---|---|
-| bdsodtrn#0 | nada | movetocampaign c#stsd | - | passo de cena; quem a comeca: bg0125#7, c#st2so2#6, c#st2sod#0 |
-| bg0125#7 | false | startcutscene bdsodtrn | - | depende de false |
-| bg0507#1 | morte de airaspec; morte de kaldran; morte de phoenix; morte de jellspa; global(bd_ar0506_event,GLOBAL,0); combatcounter | startcutscene dtower | - | depende de combatcounter |
-| bg0514#1 | global(Durtomb,GLOBAL,1); global(DurTombTele,GLOBAL,0) | startcutscene dtower | disparou |  |
-| bg0514#2 | global(Viking,GLOBAL,1); global(VikingTele,GLOBAL,0) | startcutscene dtower | disparou |  |
-| bg0514#3 | global(DurStatue,GLOBAL,1); global(DurStatueTele,GLOBAL,0) | startcutscene dtower | disparou |  |
-| bg1000#1 | global(EnteredTheBeard,GLOBAL,0); oncreation | textscreen dwguiulb | - | depende de oncreation |
-| bg1008#2 | global(iceisle,GLOBAL,0); partyhasitem | startcutscene iceland1 | - | depende de partyhasitem |
-| bg1803#2 | morte de davaeorn; global(Chapter,GLOBAL,4); false | incrementchapter chptxt5 | - | depende de false |
-| bg2600#16 | global(Chapter,GLOBAL,-1); istouchgui | incrementchapter chptxt0 | - | depende de istouchgui |
-| bg2600#17 | global(Chapter,GLOBAL,-1); !istouchgui | incrementchapter chptxt0 | - | depende de !istouchgui |
-| bg2626#3 | global(Teth,GLOBAL,2) | incrementchapter chptxt7 | disparou |  |
-| bg4800#2 | global(Chapter,GLOBAL,1); !inpartyallowdead; inpartyallowdead; or | incrementchapter chptxt2 | - | depende de !inpartyallowdead, inpartyallowdead, or |
+| bdsodtrn#0 | nada | movetocampaign c#stsd | - | passo de cena; quem a comeca: bg0125#8, c#st2so2#6, c#st2sod#0 |
+| bg0125#8 | false | startcutscene bdsodtrn | - | depende de false |
+| bg0507#2 | morte de airaspec; morte de kaldran; morte de phoenix; morte de jellspa; global(bd_ar0506_event,GLOBAL,0); combatcounter | startcutscene dtower | - | depende de combatcounter |
+| bg0514#2 | global(Durtomb,GLOBAL,1); global(DurTombTele,GLOBAL,0) | startcutscene dtower | disparou |  |
+| bg0514#3 | global(Viking,GLOBAL,1); global(VikingTele,GLOBAL,0) | startcutscene dtower | disparou |  |
+| bg0514#4 | global(DurStatue,GLOBAL,1); global(DurStatueTele,GLOBAL,0) | startcutscene dtower | disparou |  |
+| bg1000#2 | global(EnteredTheBeard,GLOBAL,0); oncreation | textscreen dwguiulb | - | depende de oncreation |
+| bg1008#3 | global(iceisle,GLOBAL,0); partyhasitem | startcutscene iceland1 | - | depende de partyhasitem |
+| bg1800#0 | globalgt(FLOODED,GLOBAL,0); global(Chapter,GLOBAL,4) | incrementchapter chptxt5 | disparou |  |
+| bg1803#3 | morte de davaeorn; global(Chapter,GLOBAL,4); false | incrementchapter chptxt5 | - | depende de false |
+| bg2600#17 | global(Chapter,GLOBAL,-1); istouchgui | incrementchapter chptxt0 | - | depende de istouchgui |
+| bg2600#18 | global(Chapter,GLOBAL,-1); !istouchgui | incrementchapter chptxt0 | - | depende de !istouchgui |
+| bg2626#4 | global(Teth,GLOBAL,2) | incrementchapter chptxt7 | disparou |  |
 | bg4800#3 | global(Chapter,GLOBAL,1); !inpartyallowdead; inpartyallowdead; or | incrementchapter chptxt2 | - | depende de !inpartyallowdead, inpartyallowdead, or |
-| bg4800#4 | global(Chapter,GLOBAL,1); inpartyallowdead; or | incrementchapter chptxt2 | - | depende de inpartyallowdead, or |
-| bg4800#5 | global(Chapter,GLOBAL,1); !inpartyallowdead | incrementchapter chptxt2 | - | depende de !inpartyallowdead |
-| bg4900#2 | global(Chapter,GLOBAL,1); !inpartyallowdead; inpartyallowdead; or | incrementchapter chptxt2 | - | depende de !inpartyallowdead, inpartyallowdead, or |
+| bg4800#4 | global(Chapter,GLOBAL,1); !inpartyallowdead; inpartyallowdead; or | incrementchapter chptxt2 | - | depende de !inpartyallowdead, inpartyallowdead, or |
+| bg4800#5 | global(Chapter,GLOBAL,1); inpartyallowdead; or | incrementchapter chptxt2 | - | depende de inpartyallowdead, or |
+| bg4800#6 | global(Chapter,GLOBAL,1); !inpartyallowdead | incrementchapter chptxt2 | - | depende de !inpartyallowdead |
 | bg4900#3 | global(Chapter,GLOBAL,1); !inpartyallowdead; inpartyallowdead; or | incrementchapter chptxt2 | - | depende de !inpartyallowdead, inpartyallowdead, or |
-| bg4900#4 | global(Chapter,GLOBAL,1); inpartyallowdead; or | incrementchapter chptxt2 | - | depende de inpartyallowdead, or |
-| bg4900#5 | global(Chapter,GLOBAL,1); !inpartyallowdead | incrementchapter chptxt2 | - | depende de !inpartyallowdead |
-| bg5400#1 | global(Chapter,GLOBAL,1); !inpartyallowdead; inpartyallowdead; or | incrementchapter chptxt2 | - | depende de !inpartyallowdead, inpartyallowdead, or |
+| bg4900#4 | global(Chapter,GLOBAL,1); !inpartyallowdead; inpartyallowdead; or | incrementchapter chptxt2 | - | depende de !inpartyallowdead, inpartyallowdead, or |
+| bg4900#5 | global(Chapter,GLOBAL,1); inpartyallowdead; or | incrementchapter chptxt2 | - | depende de inpartyallowdead, or |
+| bg4900#6 | global(Chapter,GLOBAL,1); !inpartyallowdead | incrementchapter chptxt2 | - | depende de !inpartyallowdead |
 | bg5400#2 | global(Chapter,GLOBAL,1); !inpartyallowdead; inpartyallowdead; or | incrementchapter chptxt2 | - | depende de !inpartyallowdead, inpartyallowdead, or |
-| bg5400#3 | global(Chapter,GLOBAL,1); inpartyallowdead; or | incrementchapter chptxt2 | - | depende de inpartyallowdead, or |
-| bg5400#4 | global(Chapter,GLOBAL,1); !inpartyallowdead | incrementchapter chptxt2 | - | depende de !inpartyallowdead |
-| bg5404#1 | morte de mulahey; global(CHAPTER,GLOBAL,2); global(CDLetterCheckscrl2v,GLOBAL,1); or | incrementchapter chptxt3 | - | depende de or |
-| bg5405#2 | global(CHAPTER,GLOBAL,2); global(CDLetterCheckscrl2v,GLOBAL,1); !actuallyincombat | incrementchapter chptxt3 | - | depende de !actuallyincombat |
+| bg5400#3 | global(Chapter,GLOBAL,1); !inpartyallowdead; inpartyallowdead; or | incrementchapter chptxt2 | - | depende de !inpartyallowdead, inpartyallowdead, or |
+| bg5400#4 | global(Chapter,GLOBAL,1); inpartyallowdead; or | incrementchapter chptxt2 | - | depende de inpartyallowdead, or |
+| bg5400#5 | global(Chapter,GLOBAL,1); !inpartyallowdead | incrementchapter chptxt2 | - | depende de !inpartyallowdead |
+| bg5404#2 | morte de mulahey; global(CHAPTER,GLOBAL,2); global(CDLetterCheckscrl2v,GLOBAL,1); or | incrementchapter chptxt3 | - | depende de or |
+| bg5405#3 | global(CHAPTER,GLOBAL,2); global(CDLetterCheckscrl2v,GLOBAL,1); !actuallyincombat | incrementchapter chptxt3 | - | depende de !actuallyincombat |
 
-## BG2 (110)
+## BG2 (111)
 
 | Roteiro e bloco | Espera | Faz | Em jogo | Motivo |
 |---|---|---|---|---|
-| ar0015#2 | global(Deactivation0015,AR0015,0) | chapter 13; startcutscene cuttutor | disparou |  |
-| ar0043#9 | morte de ohdhamms; global(OHD_PLOT,GLOBAL,5); globalgt(OHD_AMBUSH,MYAREA,11); global(cd_one_azo,MYAREA,0); !actuallyincombat | startcutscene ohdcut05 | - | depende de !actuallyincombat |
-| ar0043#10 | global(OHD_PLOT,GLOBAL,6); global(OHD_gothspawn,GLOBAL,0); !actuallyincombat | startcutscene ohdcut06 | - | depende de !actuallyincombat |
-| ar0311#2 | global(ShadowWork,GLOBAL,1); globallt(Movie01,AR0311,2) | textscreen scene02; startcutscene movie01a | disparou |  |
-| ar0311#4 | globalgt(Linvail,GLOBAL,0); global(Movie02,GLOBAL,0); global(Movie01,AR0311,4) | textscreen scene03; startcutscene movie02a | disparou |  |
-| ar0411#16 | mgteos01 vivo; global(AllGoingToDie,GLOBAL,2); global(Graduation,AR0411,0); globaltimerexpired(pear,TeolAp,0) | startcutscene cut33b | - | a variavel pear mora em TeolAp, fora do alcance do console |
-| ar0411#20 | mgteos01 vivo; global(ApprentiOver,GLOBAL,1); global(Graduation,AR0411,0); globaltimerexpired(pear,TeolAp,0) | startcutscene cut33b | - | a variavel pear mora em TeolAp, fora do alcance do console |
-| ar0415#1 | morte de plass01; morte de plass02; morte de plass03; morte de plass04; plgirl01 vivo; global(PaladinGirlDead,GLOBAL,0); global(PaladinGirlSpawn,GLOBAL,2); !are | startcutscene cut26b | - | depende de !areacheck |
-| ar0415#5 | morte de plass01; morte de plass02; morte de plass03; morte de plass04; plgirl01 vivo; global(PaladinGirlDead,GLOBAL,0); global(PaladinGirlSpawn,GLOBAL,2); !are | startcutscene cut26b | - | depende de !areacheck |
-| ar0505#3 | !globaltimerexpired(SaerkTimer,Anomen,0); global(AnomenSaerk,GLOBAL,1) | startcutscene cut38a | - | a variavel SaerkTimer mora em Anomen, fora do alcance do console |
-| ar0505#4 | !globaltimerexpired(SaerkTimer,Anomen,0); global(AnomenSaerk,GLOBAL,2); global(ASCutDone,GLOBAL,0) | startcutscene cut38a | - | a variavel SaerkTimer mora em Anomen, fora do alcance do console |
-| ar0510#7 | global(RaelisOpenPortal,GLOBAL,1); global(PortalCreatures,AR0510,3); globaltimerexpired(Spawn,Portal,0); !global(FightingTheTroupe,GLOBAL,1) | startcutscene cut17b | - | a variavel Spawn mora em Portal, fora do alcance do console |
-| ar0510#8 | global(EvilRaelis,GLOBAL,2); global(EnteredThePortal,AR0510,1) | startcutscene cut17f | disparou |  |
-| ar0510#9 | globallt(EvilRaelis,GLOBAL,2); global(EnteredThePortal,AR0510,1) | startcutscene cut17c | disparou |  |
-| ar0600#2 | morte de kalahillusion; global(teleka,GLOBAL,0) | startcutscene cut86a | disparou |  |
+| ar0015#3 | global(Deactivation0015,AR0015,0) | chapter 13; startcutscene cuttutor | disparou |  |
+| ar0043#10 | morte de ohdhamms; global(OHD_PLOT,GLOBAL,5); globalgt(OHD_AMBUSH,MYAREA,11); global(cd_one_azo,MYAREA,0); !actuallyincombat | startcutscene ohdcut05 | - | depende de !actuallyincombat |
+| ar0043#11 | global(OHD_PLOT,GLOBAL,6); global(OHD_gothspawn,GLOBAL,0); !actuallyincombat | startcutscene ohdcut06 | - | depende de !actuallyincombat |
+| ar0311#3 | global(ShadowWork,GLOBAL,1); globallt(Movie01,AR0311,2) | textscreen scene02; startcutscene movie01a | disparou |  |
+| ar0311#5 | globalgt(Linvail,GLOBAL,0); global(Movie02,GLOBAL,0); global(Movie01,AR0311,4) | textscreen scene03; startcutscene movie02a | disparou |  |
+| ar0411#17 | mgteos01 vivo; global(AllGoingToDie,GLOBAL,2); global(Graduation,AR0411,0); globaltimerexpired(pear,TeolAp,0) | startcutscene cut33b | - | a variavel pear mora em TeolAp, fora do alcance do console |
+| ar0411#21 | mgteos01 vivo; global(ApprentiOver,GLOBAL,1); global(Graduation,AR0411,0); globaltimerexpired(pear,TeolAp,0) | startcutscene cut33b | - | a variavel pear mora em TeolAp, fora do alcance do console |
+| ar0415#2 | morte de plass01; morte de plass02; morte de plass03; morte de plass04; plgirl01 vivo; global(PaladinGirlDead,GLOBAL,0); global(PaladinGirlSpawn,GLOBAL,2); !are | startcutscene cut26b | - | depende de !areacheck |
+| ar0415#6 | morte de plass01; morte de plass02; morte de plass03; morte de plass04; plgirl01 vivo; global(PaladinGirlDead,GLOBAL,0); global(PaladinGirlSpawn,GLOBAL,2); !are | startcutscene cut26b | - | depende de !areacheck |
+| ar0505#4 | !globaltimerexpired(SaerkTimer,Anomen,0); global(AnomenSaerk,GLOBAL,1) | startcutscene cut38a | - | a variavel SaerkTimer mora em Anomen, fora do alcance do console |
+| ar0505#5 | !globaltimerexpired(SaerkTimer,Anomen,0); global(AnomenSaerk,GLOBAL,2); global(ASCutDone,GLOBAL,0) | startcutscene cut38a | - | a variavel SaerkTimer mora em Anomen, fora do alcance do console |
+| ar0510#8 | global(RaelisOpenPortal,GLOBAL,1); global(PortalCreatures,AR0510,3); globaltimerexpired(Spawn,Portal,0); !global(FightingTheTroupe,GLOBAL,1) | startcutscene cut17b | - | a variavel Spawn mora em Portal, fora do alcance do console |
+| ar0510#9 | global(EvilRaelis,GLOBAL,2); global(EnteredThePortal,AR0510,1) | startcutscene cut17f | disparou |  |
+| ar0510#10 | globallt(EvilRaelis,GLOBAL,2); global(EnteredThePortal,AR0510,1) | startcutscene cut17c | disparou |  |
+| ar0600#3 | morte de kalahillusion; global(teleka,GLOBAL,0) | startcutscene cut86a | disparou |  |
 | ar0602#59 | global(TakeImportItems,AR0602,0) | startcutscene bdsodimp; chapter 13; startcutscene newgame | disparou |  |
-| ar0604#1 | morte de kalahillusion; global(teleka,GLOBAL,0) | startcutscene cut86a | disparou |  |
-| ar0605#1 | morte de kalahillusion; global(teleka,GLOBAL,0) | startcutscene cut86a | disparou |  |
-| ar0606#2 | morte de kalahillusion; global(teleka,GLOBAL,0) | startcutscene cut86a | disparou |  |
-| ar0700#7 | global(AmaWaukeen,GLOBAL,1) | startcutscene cut24a | disparou |  |
-| ar0800#5 | globalgt(BodhiJob,GLOBAL,0); global(Movie02,GLOBAL,0) | textscreen scene04; startcutscene movie02a | disparou |  |
-| ar0901#6 | globaltimerexpired(01Return,Clglin,0); global(Clglin01Spawn,GLOBAL,0); global(JoinHelm,GLOBAL,1) | startcutscene cut80f | - | a variavel 01Return mora em Clglin, fora do alcance do console |
-| ar0901#7 | globaltimerexpired(01Return,Cltiva,0); global(Cltiva01Spawn,GLOBAL,0); global(JoinHelm,GLOBAL,1) | startcutscene cut80e | - | a variavel 01Return mora em Cltiva, fora do alcance do console |
-| ar0902#5 | globaltimerexpired(01Return,Clglin,0); global(Clglin01Spawn,GLOBAL,0); global(JoinLathander,GLOBAL,1) | startcutscene cut81f | - | a variavel 01Return mora em Clglin, fora do alcance do console |
-| ar0902#6 | globaltimerexpired(01Return,Cltiva,0); global(Cltiva01Spawn,GLOBAL,0); global(JoinLathander,GLOBAL,1) | startcutscene cut81e | - | a variavel 01Return mora em Cltiva, fora do alcance do console |
-| ar0903#4 | anomen vivo; hprelate vivo; global(AnomenGoesTrial,GLOBAL,1); !globalgt(AnomenTrialOnOwn,GLOBAL,0); global(AnomenIsKnight,GLOBAL,0); global(AnomenIsNotKnight,GL | startcutscene cut11a | - | depende de !statecheck, inpartyallowdead |
-| ar0904#7 | clglin01 vivo; globaltimerexpired(01Return,Clglin,0); global(Clglin01Spawn,GLOBAL,0); global(JoinTalos,GLOBAL,1) | startcutscene cut82f | - | a variavel 01Return mora em Clglin, fora do alcance do console |
-| ar0904#8 | cltiva01 vivo; globaltimerexpired(01Return,Cltiva,0); global(Cltiva01Spawn,GLOBAL,0); global(JoinTalos,GLOBAL,1) | startcutscene cut82e | - | a variavel 01Return mora em Cltiva, fora do alcance do console |
-| ar0904#9 | clardi01 vivo; global(Clardi01Spawn,GLOBAL,1); global(JoinTalos,GLOBAL,1) | startcutscene cut82g | disparou |  |
-| ar1001#3 | !globaltimerexpired(CorTimer,Anomen,0); global(AnomenCor,GLOBAL,1) | startcutscene cut36a | - | a variavel CorTimer mora em Anomen, fora do alcance do console |
-| ar1204#2 | morte de firban02; morte de firban03; morte de firban04; morte de firban05; global(DidThis2,AR1204,0) | startcutscene cut21e | disparou |  |
-| ar1304#3 | globaltimerexpired(Time,KPPlot,0); global(KeepPlot,GLOBAL,11); global(RoenalControl,GLOBAL,0) | startcutscene cut32l | - | a variavel Time mora em KPPlot, fora do alcance do console |
-| ar1304#4 | morte de kproen01; global(KeepPlot,GLOBAL,11); global(RoenalControl,GLOBAL,0) | startcutscene cut32m | disparou |  |
-| ar1400#3 | global(ShadowLordDead,GLOBAL,1); global(MazzyComment,AR1400,0); inparty | startcutscene cut30b | - | depende de inparty |
-| ar1404#3 | morte de shadel; morte de shalt01; morte de rngsha02; global(ShadowLordDead,GLOBAL,0); combatcounter | startcutscene cut30a | - | depende de combatcounter |
-| ar1515#7 | global(freethem,AR1515,0); global(AsylumPlot,GLOBAL,53) | startcutscene cut41m | disparou |  |
-| ar1515#8 | morte de ppworker; global(playerTalk,AR1515,1); global(speakWhenLonkDead,GLOBAL,1) | startcutscene cut41m | disparou |  |
-| ar1516#4 | globalgt(ppDeadThief,AR1516,5); global(startcut,AR1516,0) | startcutscene cut41h | disparou |  |
-| ar1607#3 | global(AsylumPlot,GLOBAL,200) | startcutscene cut41zg | disparou |  |
-| ar1607#4 | globaltimerexpired(mer1,GithTi,0); global(lastcut,AR1607,0) | startcutscene cut41r | - | a variavel mer1 mora em GithTi, fora do alcance do console |
-| ar1613#2 | global(SleepingPotionPlot,GLOBAL,5) | startcutscene cut46d | disparou |  |
-| ar2002#1 | global(Pala,GLOBAL,1); global(PalaSleeping,AR2002,0) | startcutscene cut40d | disparou |  |
-| ar2207#1 | morte de jarlich; global(PortalToJarlaxle,AR2207,0); partyhasitem | startcutscene cut52c | - | depende de partyhasitem |
-| ar2208#2 | morte de jarlaxle; morte de breg01; global(TOBJARLAXLE,GLOBAL,0) | startcutscene cut52b | disparou |  |
-| ar2300#11 | sahpr1 vivo; global(LeavingSahuagin,AR2300,1) | startcutscene cut41zd | disparou |  |
-| ar2300#12 | morte de sahpr1; global(LeavingSahuagin,AR2300,1) | startcutscene cut41ze | disparou |  |
-| ar2400#10 | morte de udumb02; global(udMind,GLOBAL,1) | startcutscene cut44f | disparou |  |
-| ar2400#12 | globaltimerexpired(Timer,udMind,0); global(udGithLeaderSpoke,AR2400,1); global(udGithDead,AR2400,0) | startcutscene cut44l | - | a variavel Timer mora em udMind, fora do alcance do console |
-| ar2400#13 | globaltimerexpired(OgreDoor,udWait,0); global(HaveOgreOpenDoor,AR2400,0); global(udGithDead,AR2400,0); !global(udMind,GLOBAL,30) | startcutscene cut44i | - | a variavel OgreDoor mora em udWait, fora do alcance do console |
-| ar2400#15 | morte de udsimyaz; morte de udgith02; morte de udgith03; morte de udgith04; global(udGithDead,AR2400,0); globalgt(udGithLeaderSpoke,AR2400,2); globallt(udMind,G | startcutscene cut44f | disparou |  |
-| ar2400#18 | globaltimerexpired(Timer,udMind,0); global(udMind,GLOBAL,30); global(inPit,AR2400,0); global(udGithDead,AR2400,1) | startcutscene cut44n | - | a variavel Timer mora em udMind, fora do alcance do console |
-| ar2400#19 | morte de udumb02; global(FreeOfArena,AR2400,0); !global(udMind,GLOBAL,18) | startcutscene cut44f | disparou |  |
-| ar2500#7 | global(RevealMap,ar2500,0); oncreation | incrementchapter; textscreen scrtxt06 | - | depende de oncreation |
-| ar2600#1 | global(ElvenCityTree,GLOBAL,1); global(DoorOpen,AR2600,0) | startcutscene cut50b | disparou |  |
-| ar2700#1 | global(EnteredAR2700,AR2700,0) | startcutscene cut71a | disparou |  |
-| ar2700#2 | morte de drslayer; global(DefeatedSlayer,AR2700,0) | startcutscene cut72c | disparou |  |
-| ar2800#1 | global(TurnOffTrigger,AR2800,0); oncreation | incrementchapter; textscreen scrtxt08 | - | depende de oncreation |
-| ar2803#1 | global(ElvenSpirits,GLOBAL,1) | startcutscene movie05a | disparou |  |
-| ar2804#1 | global(StopWaterfall,GLOBAL,2) | startcutscene cut55a | disparou |  |
-| ar2806#10 | global(ParasitesDead,AR2806,3); global(PartyMove,AR2806,0) | startcutscene cut57a | disparou |  |
-| ar2806#11 | global(KillPartySlowly,AR2806,1) | startcutscene cut57c | disparou |  |
-| ar2808#1 | global(MoonBladeFight,GLOBAL,0) | startcutscene cut56a | disparou |  |
-| ar2900#2 | global(DefeatedJon,GLOBAL,1) | startcutscene cut60a | disparou |  |
-| ar2900#9 | global(TearDoor,GLOBAL,5) | startcutscene cut85a | disparou |  |
+| ar0604#2 | morte de kalahillusion; global(teleka,GLOBAL,0) | startcutscene cut86a | disparou |  |
+| ar0605#2 | morte de kalahillusion; global(teleka,GLOBAL,0) | startcutscene cut86a | disparou |  |
+| ar0606#3 | morte de kalahillusion; global(teleka,GLOBAL,0) | startcutscene cut86a | disparou |  |
+| ar0700#8 | global(AmaWaukeen,GLOBAL,1) | startcutscene cut24a | disparou |  |
+| ar0800#6 | globalgt(BodhiJob,GLOBAL,0); global(Movie02,GLOBAL,0) | textscreen scene04; startcutscene movie02a | disparou |  |
+| ar0901#7 | globaltimerexpired(01Return,Clglin,0); global(Clglin01Spawn,GLOBAL,0); global(JoinHelm,GLOBAL,1) | startcutscene cut80f | - | a variavel 01Return mora em Clglin, fora do alcance do console |
+| ar0901#8 | globaltimerexpired(01Return,Cltiva,0); global(Cltiva01Spawn,GLOBAL,0); global(JoinHelm,GLOBAL,1) | startcutscene cut80e | - | a variavel 01Return mora em Cltiva, fora do alcance do console |
+| ar0902#6 | globaltimerexpired(01Return,Clglin,0); global(Clglin01Spawn,GLOBAL,0); global(JoinLathander,GLOBAL,1) | startcutscene cut81f | - | a variavel 01Return mora em Clglin, fora do alcance do console |
+| ar0902#7 | globaltimerexpired(01Return,Cltiva,0); global(Cltiva01Spawn,GLOBAL,0); global(JoinLathander,GLOBAL,1) | startcutscene cut81e | - | a variavel 01Return mora em Cltiva, fora do alcance do console |
+| ar0903#5 | anomen vivo; hprelate vivo; global(AnomenGoesTrial,GLOBAL,1); !globalgt(AnomenTrialOnOwn,GLOBAL,0); global(AnomenIsKnight,GLOBAL,0); global(AnomenIsNotKnight,GL | startcutscene cut11a | - | depende de !statecheck, inpartyallowdead |
+| ar0904#8 | clglin01 vivo; globaltimerexpired(01Return,Clglin,0); global(Clglin01Spawn,GLOBAL,0); global(JoinTalos,GLOBAL,1) | startcutscene cut82f | - | a variavel 01Return mora em Clglin, fora do alcance do console |
+| ar0904#9 | cltiva01 vivo; globaltimerexpired(01Return,Cltiva,0); global(Cltiva01Spawn,GLOBAL,0); global(JoinTalos,GLOBAL,1) | startcutscene cut82e | - | a variavel 01Return mora em Cltiva, fora do alcance do console |
+| ar0904#10 | clardi01 vivo; global(Clardi01Spawn,GLOBAL,1); global(JoinTalos,GLOBAL,1) | startcutscene cut82g | disparou |  |
+| ar1001#4 | !globaltimerexpired(CorTimer,Anomen,0); global(AnomenCor,GLOBAL,1) | startcutscene cut36a | - | a variavel CorTimer mora em Anomen, fora do alcance do console |
+| ar1204#3 | morte de firban02; morte de firban03; morte de firban04; morte de firban05; global(DidThis2,AR1204,0) | startcutscene cut21e | disparou |  |
+| ar1304#5 | globaltimerexpired(Time,KPPlot,0); global(KeepPlot,GLOBAL,11); global(RoenalControl,GLOBAL,0) | startcutscene cut32l | - | a variavel Time mora em KPPlot, fora do alcance do console |
+| ar1304#6 | morte de kproen01; kpdomo01 vivo; global(KeepPlot,GLOBAL,11); global(RoenalControl,GLOBAL,0) | startcutscene cut32m | disparou |  |
+| ar1400#4 | global(ShadowLordDead,GLOBAL,1); global(MazzyComment,AR1400,0); inparty | startcutscene cut30b | - | depende de inparty |
+| ar1404#4 | morte de shadel; morte de shalt01; morte de rngsha02; global(ShadowLordDead,GLOBAL,0); combatcounter | startcutscene cut30a | - | depende de combatcounter |
+| ar1515#8 | global(freethem,AR1515,0); global(AsylumPlot,GLOBAL,53) | startcutscene cut41m | disparou |  |
+| ar1515#9 | morte de ppworker; global(playerTalk,AR1515,1); global(speakWhenLonkDead,GLOBAL,1) | startcutscene cut41m | disparou |  |
+| ar1516#5 | globalgt(ppDeadThief,AR1516,5); global(startcut,AR1516,0) | startcutscene cut41h | disparou |  |
+| ar1600#1 | global(UVBHCON,GLOBAL,1) | startcutscene uvbhcon | disparou |  |
+| ar1607#4 | global(AsylumPlot,GLOBAL,200) | startcutscene cut41zg | disparou |  |
+| ar1607#5 | globaltimerexpired(mer1,GithTi,0); global(lastcut,AR1607,0) | startcutscene cut41r | - | a variavel mer1 mora em GithTi, fora do alcance do console |
+| ar1613#3 | global(SleepingPotionPlot,GLOBAL,5) | startcutscene cut46d | disparou |  |
+| ar2002#2 | global(Pala,GLOBAL,1); global(PalaSleeping,AR2002,0) | startcutscene cut40d | disparou |  |
+| ar2207#2 | morte de jarlich; global(PortalToJarlaxle,AR2207,0); partyhasitem | startcutscene cut52c | - | depende de partyhasitem |
+| ar2208#3 | morte de jarlaxle; morte de breg01; global(TOBJARLAXLE,GLOBAL,0) | startcutscene cut52b | disparou |  |
+| ar2300#12 | sahpr1 vivo; global(LeavingSahuagin,AR2300,1) | startcutscene cut41zd | disparou |  |
+| ar2300#13 | morte de sahpr1; global(LeavingSahuagin,AR2300,1) | startcutscene cut41ze | disparou |  |
+| ar2400#11 | morte de udumb02; global(udMind,GLOBAL,1) | startcutscene cut44f | disparou |  |
+| ar2400#13 | globaltimerexpired(Timer,udMind,0); global(udGithLeaderSpoke,AR2400,1); global(udGithDead,AR2400,0) | startcutscene cut44l | - | a variavel Timer mora em udMind, fora do alcance do console |
+| ar2400#14 | globaltimerexpired(OgreDoor,udWait,0); global(HaveOgreOpenDoor,AR2400,0); global(udGithDead,AR2400,0); !global(udMind,GLOBAL,30) | startcutscene cut44i | - | a variavel OgreDoor mora em udWait, fora do alcance do console |
+| ar2400#16 | morte de udsimyaz; morte de udgith02; morte de udgith03; morte de udgith04; global(udGithDead,AR2400,0); globalgt(udGithLeaderSpoke,AR2400,2); globallt(udMind,G | startcutscene cut44f | disparou |  |
+| ar2400#19 | globaltimerexpired(Timer,udMind,0); global(udMind,GLOBAL,30); global(inPit,AR2400,0); global(udGithDead,AR2400,1) | startcutscene cut44n | - | a variavel Timer mora em udMind, fora do alcance do console |
+| ar2400#20 | morte de udumb02; global(FreeOfArena,AR2400,0); !global(udMind,GLOBAL,18) | startcutscene cut44f | disparou |  |
+| ar2500#8 | global(RevealMap,ar2500,0); oncreation | incrementchapter; textscreen scrtxt06 | - | depende de oncreation |
+| ar2600#2 | global(ElvenCityTree,GLOBAL,1); global(DoorOpen,AR2600,0) | startcutscene cut50b | disparou |  |
+| ar2700#2 | global(EnteredAR2700,AR2700,0) | startcutscene cut71a | disparou |  |
+| ar2700#3 | morte de drslayer; global(DefeatedSlayer,AR2700,0) | startcutscene cut72c | disparou |  |
+| ar2800#2 | global(TurnOffTrigger,AR2800,0); oncreation | incrementchapter; textscreen scrtxt08 | - | depende de oncreation |
+| ar2803#2 | global(ElvenSpirits,GLOBAL,1) | startcutscene movie05a | disparou |  |
+| ar2804#2 | global(StopWaterfall,GLOBAL,2) | startcutscene cut55a | disparou |  |
+| ar2806#11 | global(ParasitesDead,AR2806,3); global(PartyMove,AR2806,0) | startcutscene cut57a | disparou |  |
+| ar2806#12 | global(KillPartySlowly,AR2806,1) | startcutscene cut57c | disparou |  |
+| ar2808#2 | global(MoonBladeFight,GLOBAL,0) | startcutscene cut56a | disparou |  |
+| ar2900#15 | global(DefeatedJon,GLOBAL,1) | startcutscene cut60a | disparou |  |
+| ar2900#22 | global(TearDoor,GLOBAL,5) | startcutscene cut85a | disparou |  |
 | ar2906#1 | global(DefeatedJon,GLOBAL,1) | startcutscene cut60a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| ar3000#3 | global(EnteredArea,AR3000,0) | textscreen scrodre | disparou |  |
-| ar3000#6 | global(KnightsInKeep,GLOBAL,1); global(MoveOdrenKnights,AR3000,0) | startcutscene cut208a | disparou |  |
-| ar3017#5 | global(BellJar,GLOBAL,1); global(GorCarFreed,AR3017,0) | startcutscene cut210a | disparou |  |
-| ar3023#10 | global(MoveCut,AR3023,1) | startcutscene scuttoa1 | disparou |  |
-| ar3023#11 | global(MoveCut,AR3023,2); global(EnterRoomB,AR3023,0) | startcutscene scuttob1 | disparou |  |
-| ar3023#12 | global(MoveCut,AR3023,2); global(EnterRoomB,AR3023,1) | startcutscene scuttob2 | disparou |  |
-| ar3023#13 | global(MoveCut,AR3023,3) | startcutscene scuttoc1 | disparou |  |
-| ar3023#14 | global(MoveCut,AR3023,4) | startcutscene scuttod1 | disparou |  |
-| ar3023#15 | global(MoveCut,AR3023,5) | startcutscene scuttoe1 | disparou |  |
-| ar3023#16 | global(MoveCut,AR3023,6); global(EnterRoomF,AR3023,0) | startcutscene scuttof1 | disparou |  |
-| ar3023#17 | global(MoveCut,AR3023,6); global(EnterRoomF,AR3023,1) | startcutscene scuttof2 | disparou |  |
-| ar3023#18 | global(MoveCut,AR3023,7); global(EnterRoomG,AR3023,0); global(Bracers,GLOBAL,0) | startcutscene scuttog1 | disparou |  |
-| ar3023#19 | global(MoveCut,AR3023,7); global(EnterRoomG,AR3023,0); global(Bracers,GLOBAL,1) | startcutscene scuttog3 | disparou |  |
-| ar3023#20 | global(MoveCut,AR3023,7); global(EnterRoomG,AR3023,1) | startcutscene scuttog2 | disparou |  |
-| ar3023#21 | global(MoveCut,AR3023,8) | startcutscene scuttoh1 | disparou |  |
-| ar3023#22 | global(MoveCut,AR3023,9) | startcutscene scuttoi1 | disparou |  |
-| ar3023#23 | global(MoveCut,AR3023,10); global(EnterRoomJ,AR3023,0) | startcutscene scuttoj1 | disparou |  |
-| ar3023#24 | global(MoveCut,AR3023,10); global(EnterRoomJ,AR3023,1) | startcutscene scuttoj2 | disparou |  |
-| ar3023#25 | global(MoveCut,AR3023,11) | startcutscene scuttok1 | disparou |  |
-| ar3023#26 | global(MoveCut,AR3023,12); global(Helm,GLOBAL,0) | startcutscene scuttol1 | disparou |  |
-| ar3023#27 | global(MoveCut,AR3023,12); global(Helm,GLOBAL,1); global(Bracers,GLOBAL,0) | startcutscene scuttol2 | disparou |  |
-| ar3023#28 | global(MoveCut,AR3023,12); global(Helm,GLOBAL,1); global(Bracers,GLOBAL,1) | startcutscene scuttol2 | disparou |  |
-| cut41r#0 | nada | textscreen scrtxt03 | - | passo de cena; quem a comeca: ar1607#4 |
-| cut60a#1 | nada | startcutscene cut59a | - | passo de cena; quem a comeca: ar2900#2, ar2906#1 (disparou em jogo) |
-| cut85a#0 | nada | startcutscene cut85b | - | passo de cena; quem a comeca: ar2900#9 (disparou em jogo) |
-| movie01a#0 | nada | startcutscene movie01b | - | passo de cena; quem a comeca: ar0311#2, movie01#0 (disparou em jogo) |
+| ar3000#4 | global(EnteredArea,AR3000,0) | textscreen scrodre | disparou |  |
+| ar3000#7 | global(KnightsInKeep,GLOBAL,1); global(MoveOdrenKnights,AR3000,0) | startcutscene cut208a | disparou |  |
+| ar3017#6 | global(BellJar,GLOBAL,1); global(GorCarFreed,AR3017,0) | startcutscene cut210a | disparou |  |
+| ar3023#11 | global(MoveCut,AR3023,1) | startcutscene scuttoa1 | disparou |  |
+| ar3023#12 | global(MoveCut,AR3023,2); global(EnterRoomB,AR3023,0) | startcutscene scuttob1 | disparou |  |
+| ar3023#13 | global(MoveCut,AR3023,2); global(EnterRoomB,AR3023,1) | startcutscene scuttob2 | disparou |  |
+| ar3023#14 | global(MoveCut,AR3023,3) | startcutscene scuttoc1 | disparou |  |
+| ar3023#15 | global(MoveCut,AR3023,4) | startcutscene scuttod1 | disparou |  |
+| ar3023#16 | global(MoveCut,AR3023,5) | startcutscene scuttoe1 | disparou |  |
+| ar3023#17 | global(MoveCut,AR3023,6); global(EnterRoomF,AR3023,0) | startcutscene scuttof1 | disparou |  |
+| ar3023#18 | global(MoveCut,AR3023,6); global(EnterRoomF,AR3023,1) | startcutscene scuttof2 | disparou |  |
+| ar3023#19 | global(MoveCut,AR3023,7); global(EnterRoomG,AR3023,0); global(Bracers,GLOBAL,0) | startcutscene scuttog1 | disparou |  |
+| ar3023#20 | global(MoveCut,AR3023,7); global(EnterRoomG,AR3023,0); global(Bracers,GLOBAL,1) | startcutscene scuttog3 | disparou |  |
+| ar3023#21 | global(MoveCut,AR3023,7); global(EnterRoomG,AR3023,1) | startcutscene scuttog2 | disparou |  |
+| ar3023#22 | global(MoveCut,AR3023,8) | startcutscene scuttoh1 | disparou |  |
+| ar3023#23 | global(MoveCut,AR3023,9) | startcutscene scuttoi1 | disparou |  |
+| ar3023#24 | global(MoveCut,AR3023,10); global(EnterRoomJ,AR3023,0) | startcutscene scuttoj1 | disparou |  |
+| ar3023#25 | global(MoveCut,AR3023,10); global(EnterRoomJ,AR3023,1) | startcutscene scuttoj2 | disparou |  |
+| ar3023#26 | global(MoveCut,AR3023,11) | startcutscene scuttok1 | disparou |  |
+| ar3023#27 | global(MoveCut,AR3023,12); global(Helm,GLOBAL,0) | startcutscene scuttol1 | disparou |  |
+| ar3023#28 | global(MoveCut,AR3023,12); global(Helm,GLOBAL,1); global(Bracers,GLOBAL,0) | startcutscene scuttol2 | disparou |  |
+| ar3023#29 | global(MoveCut,AR3023,12); global(Helm,GLOBAL,1); global(Bracers,GLOBAL,1) | startcutscene scuttol2 | disparou |  |
+| cut41r#0 | nada | textscreen scrtxt03 | - | passo de cena; quem a comeca: ar1607#5 |
+| cut60a#1 | nada | startcutscene cut59a | - | passo de cena; quem a comeca: ar2900#15, ar2906#1 (disparou em jogo) |
+| cut85a#0 | nada | startcutscene cut85b | - | passo de cena; quem a comeca: ar2900#22 (disparou em jogo) |
+| movie01a#0 | nada | startcutscene movie01b | - | passo de cena; quem a comeca: ar0311#3, movie01#0 (disparou em jogo) |
 | movie01b#4 | nada | startcutscene movie01c | - | passo de cena; quem a comeca: movie01a#0 |
-| movie02a#0 | nada | startcutscene movie02b | - | passo de cena; quem a comeca: ar0311#4, ar0800#5 (disparou em jogo) |
+| movie02a#0 | nada | startcutscene movie02b | - | passo de cena; quem a comeca: ar0311#5, ar0800#6 (disparou em jogo) |
 | movie02b#0 | nada | startcutscene movie02c | - | passo de cena; quem a comeca: movie02a#0 |
 | movie02c#1 | nada | incrementchapter | - | passo de cena; quem a comeca: movie02b#0 |
-| movie05a#0 | nada | startcutscene movie05b | - | passo de cena; quem a comeca: ar2803#1 (disparou em jogo) |
+| movie05a#0 | nada | startcutscene movie05b | - | passo de cena; quem a comeca: ar2803#2 (disparou em jogo) |
 | movie05b#0 | nada | startcutscene movie05c | - | passo de cena; quem a comeca: movie05a#0 |
 | movie05c#1 | nada | startcutscene movie05d | - | passo de cena; quem a comeca: movie05b#0 |
 | oh4101ex#0 | clicked; or; range; walkedtotrigger | startcutscene ohrcut4x | - | depende do jogador: pisar, clicar ou abrir |
-| oh4200#14 | global(ohr_meems_tunnel_boom,global,4) | startcutscene ohrcut25 | disparou |  |
-| oh4220#8 | global(OHR_FINALE,GLOBAL,12) | startcutscene ohrfin00 | disparou |  |
-| oh4230#1 | global(OHR_FINALE,GLOBAL,16); global(OHR_CUT,OH4230,0) | startcutscene ohrcut40 | disparou |  |
-| oh4230#25 | global(OHR_FINALE,GLOBAL,23) | startcutscene ohrfin01 | disparou |  |
-| oh5100#4 | global(OHDJUMP,GLOBAL,1) | startcutscene ohdcut11 | disparou |  |
-| oh5200#3 | global(OHDJUMP,GLOBAL,1) | startcutscene ohdcut13 | disparou |  |
-| oh5500#17 | global(OHD_dornkillstree,OH5500,1) | startcutscene ohdptree | disparou |  |
-| oh6010#1 | global(OHN_NEERA_RENC,GLOBAL,1) | startcutscene ohncut02 | disparou |  |
-| oh6400#10 | global(OHN_TOB_PLOT,GLOBAL,5); global(ohn_vicross_plot,oh6400,3); !ifvalidforpartydialog | startcutscene ohncut13 | - | depende de !ifvalidforpartydialog |
-| oh7300#5 | globaltimerexpired(aveoh7300,OHH_le,0); global(OHH_leaving,OH7300,1) | startcutscene ohhretrn | - | a variavel aveoh7300 mora em OHH_le, fora do alcance do console |
+| oh4200#15 | global(ohr_meems_tunnel_boom,global,4) | startcutscene ohrcut25 | disparou |  |
+| oh4220#9 | global(OHR_FINALE,GLOBAL,12) | startcutscene ohrfin00 | disparou |  |
+| oh4230#2 | global(OHR_FINALE,GLOBAL,16); global(OHR_CUT,OH4230,0) | startcutscene ohrcut40 | disparou |  |
+| oh4230#26 | global(OHR_FINALE,GLOBAL,23) | startcutscene ohrfin01 | disparou |  |
+| oh5100#5 | global(OHDJUMP,GLOBAL,1) | startcutscene ohdcut11 | disparou |  |
+| oh5200#4 | global(OHDJUMP,GLOBAL,1) | startcutscene ohdcut13 | disparou |  |
+| oh5500#18 | global(OHD_dornkillstree,OH5500,1) | startcutscene ohdptree | disparou |  |
+| oh6010#2 | global(OHN_NEERA_RENC,GLOBAL,1) | startcutscene ohncut02 | disparou |  |
+| oh6400#11 | global(OHN_TOB_PLOT,GLOBAL,5); global(ohn_vicross_plot,oh6400,3); !ifvalidforpartydialog | startcutscene ohncut13 | - | depende de !ifvalidforpartydialog |
+| oh7300#6 | globaltimerexpired(aveoh7300,OHH_le,0); global(OHH_leaving,OH7300,1) | startcutscene ohhretrn | - | a variavel aveoh7300 mora em OHH_le, fora do alcance do console |
 | ohrcut4x#0 | nada | startcutscene ohrcut4y | - | passo de cena; quem a comeca: oh4101ex#0 |
 
 ## BP (17)
@@ -181,10 +192,10 @@ Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS
 |---|---|---|---|---|
 | bphub#1 | global(SPAWN_ACTORS,GLOBAL,0) | startcutscene cutbp01 | disparou |  |
 | bphub#22 | global(START_BATTLE,GLOBAL,1) | startcutscene cutbp02 | disparou |  |
-| oh8000#2 | global(OHB_START_TAVERN,MYAREA,0) | startcutscene ohbcut00 | disparou |  |
-| oh8000#28 | morte de ohbnajim; morte de ohbbanno; morte de ohbdorma; morte de ohbjoker; morte de ohbpol; morte de ohbthass; global(ohb_bp2_capture,global,6); or; statecheck | startcutscene ohbcut03 | - | depende de or, statecheck |
-| oh8000#29 | global(ohb_bp2_capture,global,6) | startcutscene ohbcut03 | disparou |  |
-| oh9310#10 | global(BPINTRO,GLOBAL,1) | startcutscene cutbp00 | disparou |  |
+| oh8000#3 | global(OHB_START_TAVERN,MYAREA,0) | startcutscene ohbcut00 | disparou |  |
+| oh8000#29 | morte de ohbnajim; morte de ohbbanno; morte de ohbdorma; morte de ohbjoker; morte de ohbpol; morte de ohbthass; global(ohb_bp2_capture,global,6); or; statecheck | startcutscene ohbcut03 | - | depende de or, statecheck |
+| oh8000#30 | global(ohb_bp2_capture,global,6) | startcutscene ohbcut03 | disparou |  |
+| oh9310#11 | global(BPINTRO,GLOBAL,1) | startcutscene cutbp00 | disparou |  |
 | ohbare1#1 | global(OHB_ENDGAME,GLOBAL,1) | startcutscene ohbcut30 | disparou |  |
 | ohbare1#21 | global(ohb_bann,global,2); global(ohb_ban1,locals,1); nexttriggerobject | startcutscene ohbcut25 | - | depende de nexttriggerobject |
 | ohbare1#22 | global(ohb_bann,global,2); global(ohb_ban1,locals,1); nexttriggerobject | startcutscene ohbcut25 | - | depende de nexttriggerobject |
@@ -197,81 +208,82 @@ Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS
 | ohbhub#16 | global(OHB_START_BATTLE,GLOBAL,1); global(OHB_ARENA,GLOBAL,2); global(ohb_plot_cutscene,global,0) | startcutscene ohbaren3 | disparou |  |
 | ohbhub#17 | global(OHB_START_BATTLE,GLOBAL,1); global(OHB_ARENA,GLOBAL,3); global(ohb_plot_cutscene,global,0) | startcutscene ohbaren4 | disparou |  |
 
-## IWD1 (71)
+## IWD1 (72)
 
 | Roteiro e bloco | Espera | Faz | Em jogo | Motivo |
 |---|---|---|---|---|
-| eebeldth#0 | nada | startcutscene eebelkil | - | passo de cena; quem a comeca: id1105#12 |
-| eeevealv#0 | nada | startcutscene eepeqtlk | - | passo de cena; quem a comeca: id1105#9 (disparou em jogo) |
+| eebeldth#0 | nada | startcutscene eebelkil | - | passo de cena; quem a comeca: id1105#13 |
+| eeevealv#0 | nada | startcutscene eepeqtlk | - | passo de cena; quem a comeca: id1105#10 (disparou em jogo) |
 | id0000#2 | global(PARTY_IN_ICEWIND_DALE,GLOBAL,2) | startcutscene idtoeet1 | disparou |  |
 | id0000#5 | !global(IWDEET_BG1_COMPLETE,GLOBAL,1); global(PARTY_IN_ICEWIND_DALE,GLOBAL,0); !global(Play_Movei,MYAREA,1) | chapter -1 | disparou |  |
 | id0000#6 | global(IWDEET_BG1_COMPLETE,GLOBAL,1); global(PARTY_IN_ICEWIND_DALE,GLOBAL,0); !global(Play_Movei,MYAREA,1) | chapter -1 | disparou |  |
 | id0000#8 | global(PARTY_IN_ICEWIND_DALE,GLOBAL,0); global(PLAYER_EQUIPMENT,MYAREA,3) | startcutscene idto1006 | disparou |  |
-| id1006#2 | global(CDOpeningCut,ID1006,0); global(CHAPTER_BREAK_0,GLOBAL,1) | startcutscene ehhrotht | disparou |  |
-| id1006#3 | global(CHAPTER_BREAK_0,GLOBAL,0) | textscreen iwd1txt0; chapter 0 | disparou |  |
-| id1010#1 | ehwolf vivo; !allegiance; exists | startcutscene ehwlfext | - | depende de !allegiance, exists |
-| id1100#1 | global(ID1100_INITIALIZED,GLOBAL,0) | textscreen iwd1chp7 | disparou |  |
-| id1103#2 | pomabr vivo; global(POMAB_SPOKE,MYAREA,0) | startcutscene eepomabt | disparou |  |
-| id1105#4 | global(IWDEET_IWD1_COMPLETE,GLOBAL,1); !global(IWDEET_HOW_COMPLETE,GLOBAL,1); globallt(Hjollder_Quest,GLOBAL,3); global(Move_To_HoW,GLOBAL,0) | startcutscene idtolw | disparou |  |
-| id1105#5 | global(IWDEET_IWD1_COMPLETE,GLOBAL,1); !global(IWDEET_HOW_COMPLETE,GLOBAL,1); globalgt(Hjollder_Quest,GLOBAL,2); globallt(Hjollder_Quest,GLOBAL,11); global(Move | startcutscene idkutobi | disparou |  |
-| id1105#6 | global(IWDEET_IWD1_COMPLETE,GLOBAL,1); !global(IWDEET_HOW_COMPLETE,GLOBAL,1); globalgt(Hjollder_Quest,GLOBAL,10); global(Move_To_HoW,GLOBAL,0) | startcutscene idkutobc | disparou |  |
-| id1105#7 | global(IWDEET_IWD1_COMPLETE,GLOBAL,1); global(IWDEET_HOW_COMPLETE,GLOBAL,1) | startcutscene idtoeet | disparou |  |
-| id1105#9 | everard vivo; global(1105_END_STARTED,MYAREA,0); global(END_PORTAL,GLOBAL,0) | startcutscene eeevealv | disparou |  |
-| id1105#10 | global(1105_END_STARTED,MYAREA,0); global(END_PORTAL,GLOBAL,0) | startcutscene eepeqtlk | disparou |  |
-| id1105#11 | !global(IWDEET_IWD1_COMPLETE,GLOBAL,1); !global(BELHIFET_DEAD,GLOBAL,0) | startcutscene eebelkil | disparou |  |
-| id1105#12 | !global(IWDEET_IWD1_COMPLETE,GLOBAL,1); exists; hplt | startcutscene eebeldth | - | depende de exists, hplt |
-| id2100#5 | global(IWD_CHAPTER,GLOBAL,0) | textscreen iwd1txt1 | disparou |  |
-| id2112#1 | morte de yxunomei; arundel vivo; global(BIG_SCARY_GLOBAL,GLOBAL,0); global(ARUNDEL_OUTSIDE,GLOBAL,0); global(FORCE_TALK,MYAREA,0); exists | startcutscene kuardtlk | - | depende de exists |
-| id4000#3 | global(IWD_CHAPTER,GLOBAL,1) | textscreen iwd1txt2 | disparou |  |
-| id5000#4 | global(IWD_CHAPTER,GLOBAL,2) | textscreen iwd1txt3 | disparou |  |
-| id6000#3 | global(IWD_CHAPTER,GLOBAL,3) | textscreen iwd1txt4 | disparou |  |
-| id7005#4 | global(IWD_CHAPTER,GLOBAL,4) | textscreen iwd1txt5 | disparou |  |
-| id8001#3 | global(IWD_CHAPTER,GLOBAL,5) | textscreen iwd1txt6 | disparou |  |
-| id8005#1 | callard vivo; callards_son vivo; global(Voice_No_Spawn,GLOBAL,1); global(LDD_BELL_BROKE,GLOBAL,0) | startcutscene lddblbrk | disparou |  |
-| id8005#2 | callard vivo; morte de callards_son; global(Voice_No_Spawn,GLOBAL,1); global(LDD_BELL_BROKE,GLOBAL,0) | startcutscene lddblbr1 | disparou |  |
-| id8005#3 | morte de callard; callards_son vivo; global(Voice_No_Spawn,GLOBAL,1); global(LDD_BELL_BROKE,GLOBAL,0) | startcutscene lddblbr2 | disparou |  |
-| id8005#4 | morte de callard; morte de callards_son; global(Voice_No_Spawn,GLOBAL,1); global(LDD_BELL_BROKE,GLOBAL,0) | startcutscene lddblbr3 | disparou |  |
-| id9100#9 | kierannye vivo; global(HOSTTOWER_ENCOUNTER,GLOBAL,1); global(TOWER_CUT_STAGE,MYAREA,0); inmyarea | startcutscene lwwarhom; startcutscene lwvaarct | - | depende de inmyarea |
-| id9100#10 | !global(9100_FORCE_WEREWOLF,GLOBAL,0); global(WEREWOLF_ACTIVE,GLOBAL,1) | startcutscene lwwarres | disparou |  |
-| id9100#11 | !global(9100_FORCE_WEREWOLF,GLOBAL,0); !global(WEREWOLF_ACTIVE,GLOBAL,1) | startcutscene lwwarhom | disparou |  |
-| id9200#14 | global(BC_CUTSCENE,GLOBAL,15); global(BARBARIAN_CAMP_HOSTILE,GLOBAL,0) | startcutscene bcogatej | disparou |  |
-| id9200#15 | global(BC_CUTSCENE,GLOBAL,12); global(BARBARIAN_CAMP_HOSTILE,GLOBAL,0) | startcutscene bcangtlk | disparou |  |
-| id9200#20 | global(PLACED_DEAD,MYAREA,0); globalgt(HJOLLDER_QUEST,GLOBAL,10) | startcutscene bcplcded | disparou |  |
-| id9201#7 | !global(ID9201_INACTIVE,MYAREA,1); global(BC_CUTSCENE,GLOBAL,11); global(ANNOUNCER_SPOKE,GLOBAL,0) | startcutscene bcanntlk | disparou |  |
-| id9201#8 | !global(ID9201_INACTIVE,MYAREA,1); global(BC_CUTSCENE,GLOBAL,11); !global(ANNOUNCER_SPOKE,GLOBAL,0) | startcutscene bcwyltlk | disparou |  |
-| id9600#4 | global(AREA_INIT,MYAREA,0) | startcutscene illandct | disparou |  |
-| id9603#3 | global(GAME_OVER,MYAREA,0); global(IWDEET_HOW_COMPLETE,GLOBAL,1); !global(IWDEET_IWD1_COMPLETE,GLOBAL,1) | startcutscene idlu2109 | disparou |  |
-| id9603#4 | global(GAME_OVER,MYAREA,0); global(IWDEET_HOW_COMPLETE,GLOBAL,1); global(IWDEET_IWD1_COMPLETE,GLOBAL,1) | startcutscene idtoeet | disparou |  |
-| id9604#1 | global(ICASARACHT_SPOKE,MYAREA,0) | startcutscene ildrgtlk | disparou |  |
-| id9604#2 | morte de icasaracht; global(GEM_ACTIVE,GLOBAL,0) | startcutscene ildrgded | disparou |  |
-| id9604#3 | morte de iwd_gem; !global(IWDEET_HOW_COMPLETE,GLOBAL,1) | startcutscene ilgemded | disparou |  |
-| id9700#5 | global(HOBART_TALK,MYAREA,0) | startcutscene cyhobtlk | disparou |  |
-| id9700#9 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9701#1 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9702#4 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9703#1 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9704#4 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9705#4 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9706#6 | global(AREA_CUTSCENE,MYAREA,0) | startcutscene nehrpcut | disparou |  |
-| id9706#7 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9707#2 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9708#4 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9709#7 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9710#8 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9711#9 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9712#4 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9713#9 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9714#10 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9715#7 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9716#1 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9717#1 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9718#2 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9800#4 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| id9801#1 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
-| ildrgtlk#0 | nada | startcutscene ilptypos; startcutscene ilptyfce; startcutscene ildrgcam; startcutscene ilptytlk | - | passo de cena; quem a comeca: id9604#1 (disparou em jogo) |
+| id1006#5 | global(CDOpeningCut,ID1006,0); global(CHAPTER_BREAK_0,GLOBAL,1) | startcutscene ehhrotht | disparou |  |
+| id1006#6 | global(CHAPTER_BREAK_0,GLOBAL,0) | textscreen iwd1txt0; chapter 0 | disparou |  |
+| id1010#2 | ehwolf vivo; !allegiance; exists | startcutscene ehwlfext | - | depende de !allegiance, exists |
+| id1100#2 | global(ID1100_INITIALIZED,GLOBAL,0) | textscreen iwd1chp7 | disparou |  |
+| id1103#3 | pomabr vivo; global(POMAB_SPOKE,MYAREA,0) | startcutscene eepomabt | disparou |  |
+| id1105#5 | global(IWDEET_IWD1_COMPLETE,GLOBAL,1); !global(IWDEET_HOW_COMPLETE,GLOBAL,1); globallt(Hjollder_Quest,GLOBAL,3); global(Move_To_HoW,GLOBAL,0) | startcutscene idtolw | disparou |  |
+| id1105#6 | global(IWDEET_IWD1_COMPLETE,GLOBAL,1); !global(IWDEET_HOW_COMPLETE,GLOBAL,1); globalgt(Hjollder_Quest,GLOBAL,2); globallt(Hjollder_Quest,GLOBAL,11); global(Move | startcutscene idkutobi | disparou |  |
+| id1105#7 | global(IWDEET_IWD1_COMPLETE,GLOBAL,1); !global(IWDEET_HOW_COMPLETE,GLOBAL,1); globalgt(Hjollder_Quest,GLOBAL,10); global(Move_To_HoW,GLOBAL,0) | startcutscene idkutobc | disparou |  |
+| id1105#8 | global(IWDEET_IWD1_COMPLETE,GLOBAL,1); global(IWDEET_HOW_COMPLETE,GLOBAL,1) | startcutscene idtoeet | disparou |  |
+| id1105#10 | everard vivo; global(1105_END_STARTED,MYAREA,0); global(END_PORTAL,GLOBAL,0) | startcutscene eeevealv | disparou |  |
+| id1105#11 | global(1105_END_STARTED,MYAREA,0); global(END_PORTAL,GLOBAL,0) | startcutscene eepeqtlk | disparou |  |
+| id1105#12 | !global(IWDEET_IWD1_COMPLETE,GLOBAL,1); !global(BELHIFET_DEAD,GLOBAL,0) | startcutscene eebelkil | disparou |  |
+| id1105#13 | !global(IWDEET_IWD1_COMPLETE,GLOBAL,1); exists; hplt | startcutscene eebeldth | - | depende de exists, hplt |
+| id2100#6 | global(IWD_CHAPTER,GLOBAL,0) | textscreen iwd1txt1 | disparou |  |
+| id2112#2 | morte de yxunomei; arundel vivo; global(BIG_SCARY_GLOBAL,GLOBAL,0); global(ARUNDEL_OUTSIDE,GLOBAL,0); global(FORCE_TALK,MYAREA,0); exists | startcutscene kuardtlk | - | depende de exists |
+| id4000#4 | global(IWD_CHAPTER,GLOBAL,1) | textscreen iwd1txt2 | disparou |  |
+| id5000#5 | global(IWD_CHAPTER,GLOBAL,2) | textscreen iwd1txt3 | disparou |  |
+| id6000#4 | global(IWD_CHAPTER,GLOBAL,3) | textscreen iwd1txt4 | disparou |  |
+| id7005#5 | global(IWD_CHAPTER,GLOBAL,4) | textscreen iwd1txt5 | disparou |  |
+| id8001#4 | global(IWD_CHAPTER,GLOBAL,5) | textscreen iwd1txt6 | disparou |  |
+| id8005#2 | callard vivo; callards_son vivo; global(Voice_No_Spawn,GLOBAL,1); global(LDD_BELL_BROKE,GLOBAL,0) | startcutscene lddblbrk | disparou |  |
+| id8005#3 | callard vivo; morte de callards_son; global(Voice_No_Spawn,GLOBAL,1); global(LDD_BELL_BROKE,GLOBAL,0) | startcutscene lddblbr1 | disparou |  |
+| id8005#4 | morte de callard; callards_son vivo; global(Voice_No_Spawn,GLOBAL,1); global(LDD_BELL_BROKE,GLOBAL,0) | startcutscene lddblbr2 | disparou |  |
+| id8005#5 | morte de callard; morte de callards_son; global(Voice_No_Spawn,GLOBAL,1); global(LDD_BELL_BROKE,GLOBAL,0) | startcutscene lddblbr3 | disparou |  |
+| id8013#0 | morte de poquelin; globallt(UVSUBITA,ID8013,2); global(UVSUBITA,ID8013,1); or; statecheck | startcutscene ldpoquec | - | depende de or, statecheck |
+| id9100#10 | kierannye vivo; global(HOSTTOWER_ENCOUNTER,GLOBAL,1); global(TOWER_CUT_STAGE,MYAREA,0); inmyarea | startcutscene lwwarhom; startcutscene lwvaarct | - | depende de inmyarea |
+| id9100#11 | !global(9100_FORCE_WEREWOLF,GLOBAL,0); global(WEREWOLF_ACTIVE,GLOBAL,1) | startcutscene lwwarres | disparou |  |
+| id9100#12 | !global(9100_FORCE_WEREWOLF,GLOBAL,0); !global(WEREWOLF_ACTIVE,GLOBAL,1) | startcutscene lwwarhom | disparou |  |
+| id9200#15 | global(BC_CUTSCENE,GLOBAL,15); global(BARBARIAN_CAMP_HOSTILE,GLOBAL,0) | startcutscene bcogatej | disparou |  |
+| id9200#16 | global(BC_CUTSCENE,GLOBAL,12); global(BARBARIAN_CAMP_HOSTILE,GLOBAL,0) | startcutscene bcangtlk | disparou |  |
+| id9200#21 | global(PLACED_DEAD,MYAREA,0); globalgt(HJOLLDER_QUEST,GLOBAL,10) | startcutscene bcplcded | disparou |  |
+| id9201#8 | !global(ID9201_INACTIVE,MYAREA,1); global(BC_CUTSCENE,GLOBAL,11); global(ANNOUNCER_SPOKE,GLOBAL,0) | startcutscene bcanntlk | disparou |  |
+| id9201#9 | !global(ID9201_INACTIVE,MYAREA,1); global(BC_CUTSCENE,GLOBAL,11); !global(ANNOUNCER_SPOKE,GLOBAL,0) | startcutscene bcwyltlk | disparou |  |
+| id9600#5 | global(AREA_INIT,MYAREA,0) | startcutscene illandct | disparou |  |
+| id9603#4 | global(GAME_OVER,MYAREA,0); global(IWDEET_HOW_COMPLETE,GLOBAL,1); !global(IWDEET_IWD1_COMPLETE,GLOBAL,1) | startcutscene idlu2109 | disparou |  |
+| id9603#5 | global(GAME_OVER,MYAREA,0); global(IWDEET_HOW_COMPLETE,GLOBAL,1); global(IWDEET_IWD1_COMPLETE,GLOBAL,1) | startcutscene idtoeet | disparou |  |
+| id9604#2 | global(ICASARACHT_SPOKE,MYAREA,0) | startcutscene ildrgtlk | disparou |  |
+| id9604#3 | morte de icasaracht; global(GEM_ACTIVE,GLOBAL,0) | startcutscene ildrgded | disparou |  |
+| id9604#4 | morte de iwd_gem; !global(IWDEET_HOW_COMPLETE,GLOBAL,1) | startcutscene ilgemded | disparou |  |
+| id9700#6 | global(HOBART_TALK,MYAREA,0) | startcutscene cyhobtlk | disparou |  |
+| id9700#10 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9701#2 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9702#5 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9703#2 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9704#5 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9705#5 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9706#7 | global(AREA_CUTSCENE,MYAREA,0) | startcutscene nehrpcut | disparou |  |
+| id9706#8 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9707#3 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9708#5 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9709#8 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9710#9 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9711#10 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9712#5 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9713#10 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9714#11 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9715#8 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9716#2 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9717#2 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9718#3 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9800#5 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| id9801#2 | !global(RETURN_TO_LONELYWOOD,GLOBAL,0) | startcutscene kertrnlw | disparou |  |
+| ildrgtlk#0 | nada | startcutscene ilptypos; startcutscene ilptyfce; startcutscene ildrgcam; startcutscene ilptytlk | - | passo de cena; quem a comeca: id9604#2 (disparou em jogo) |
 | ilptytlk#0 | nada | startcutscene ildrgdlg | - | passo de cena; quem a comeca: ildrgtlk#0 |
-| kertrnlw#0 | nada | startcutscene idua9101 | - | passo de cena; quem a comeca: id9700#9, id9701#1, id9702#4 (disparou em jogo) |
-| nehrpcut#0 | nada | startcutscene nehrpmov; startcutscene cgptfcen | - | passo de cena; quem a comeca: id9706#6 (disparou em jogo) |
+| kertrnlw#0 | nada | startcutscene idua9101 | - | passo de cena; quem a comeca: id9700#10, id9701#2, id9702#5 (disparou em jogo) |
+| nehrpcut#0 | nada | startcutscene nehrpmov; startcutscene cgptfcen | - | passo de cena; quem a comeca: id9706#7 (disparou em jogo) |
 
 ## IWD2 (179)
 
@@ -309,7 +321,7 @@ Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS
 | 50ctwin0#0 | nada | startcutscene 50ctwin7; startcutscene 50ctwin3; startcutscene 50ctwin2 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | 50ctwin1#0 | nada | startcutscene 50ctwin6; startcutscene 50ctwin5 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | 50ctwin2#0 | nada | startcutscene 50ctwin4 | - | passo de cena; quem a comeca: 50ctwin0#0 |
-| 50cvenl0#0 | nada | startcutscene 50cvenl2; startcutscene 50cvenl1 | - | passo de cena; quem a comeca: iw5000#6 (disparou em jogo) |
+| 50cvenl0#0 | nada | startcutscene 50cvenl2; startcutscene 50cvenl1 | - | passo de cena; quem a comeca: iw5000#7 (disparou em jogo) |
 | 50limha0#1 | global(LIHMA_OUTSIDE,GLOBAL,0); allegiance | startcutscene 50climh0 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | 50pcola#0 | openstate | startcutscene 50ccola | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | 50pcolb#0 | openstate | startcutscene 50ccolb | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
@@ -395,7 +407,7 @@ Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS
 | 53ckulda#0 | nada | startcutscene iwa6000a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | 53pass#0 | entered | startcutscene 53cdrouh | - | depende do jogador: pisar, clicar ou abrir |
 | 53sorn2#0 | global(Sorn_Talk,MYAREA,0); see | startcutscene 53cnadal | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| 60csgrd0#0 | nada | startcutscene 60csgrd1 | - | passo de cena; quem a comeca: iw6050#3 (disparou em jogo) |
+| 60csgrd0#0 | nada | startcutscene 60csgrd1 | - | passo de cena; quem a comeca: iw6050#4 (disparou em jogo) |
 | 60csgrd1#0 | nada | startcutscene 60csgrd2 | - | passo de cena; quem a comeca: 60csgrd0#0 |
 | 60csgrd2#0 | nada | startcutscene 60csgrd3 | - | passo de cena; quem a comeca: 60csgrd1#0 |
 | 60dray#1 | global(Started_Cutscene,LOCALS,0); global(Start_Cutscene,MYAREA,1) | startcutscene 60chlyav | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
@@ -424,215 +436,215 @@ Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS
 | iw0000#5 | !global(IWDEET_SOA_COMPLETE,GLOBAL,1); global(PARTY_IN_ICEWIND_DALE,GLOBAL,0); !global(Play_Movei,MYAREA,1) | chapter -1 | disparou |  |
 | iw0000#6 | global(IWDEET_SOA_COMPLETE,GLOBAL,1); global(PARTY_IN_ICEWIND_DALE,GLOBAL,0); !global(Play_Movei,MYAREA,1) | chapter -1 | disparou |  |
 | iw0000#8 | global(PARTY_IN_ICEWIND_DALE,GLOBAL,0); global(PLAYER_EQUIPMENT,MYAREA,3) | startcutscene iwto1000 | disparou |  |
-| iw1000#5 | global(IWD_CHAPTER,GLOBAL,-1); global(START_FIRST_CUTSCENE,MYAREA,2) | textscreen iwd2txt0; startcutscene 10chedr0 | disparou |  |
-| iw2000#2 | global(IWD_CHAPTER,GLOBAL,0) | textscreen iwd2txt1 | disparou |  |
-| iw2101#4 | morte de support_beam_r; morte de support_beam_m; global(Played_Dam_Broke_Scene,MYAREA,0); openstate | startcutscene 21cdam0 | - | depende de openstate |
-| iw2102#5 | global(StartedCutscene,MYAREA,1) | startcutscene 21corccm | disparou |  |
-| iw4001#2 | global(4001Visited,MYAREA,1) | textscreen iwd2txt2 | disparou |  |
-| iw4100#1 | global(4100Visited,MYAREA,0); inmyarea | startcutscene 41cmolo0 | - | depende de inmyarea |
-| iw4103#4 | global(4103Visited,MYAREA,0) | startcutscene 41cfavor | disparou |  |
-| iw5000#2 | global(IWD_CHAPTER,GLOBAL,2); inmyarea | textscreen iwd2txt3 | - | depende de inmyarea |
-| iw5000#6 | global(ZOMBIE_ATTACK,MYAREA,1); globalgt(5000_ZOMBIE_DEAD,GLOBAL,4) | startcutscene 50cvenl0 | disparou |  |
-| iw5005#6 | morte de 02_50wyrwh_01; morte de 02_50wyrwh_02; morte de 02_50wyrwh_03; morte de 02_50wyrwh_04; !global(5005_INGRATH_VISIBLE,GLOBAL,0); globallt(50Dragon,GLOBAL | startcutscene 50cdrag2 | disparou |  |
-| iw5015#11 | morte de 02_50trede_01; morte de 02_50tredg_03; morte de 02_50tredg_04; morte de 02_50tredg_05; morte de 02_50treda_07; morte de 02_50treda_08; morte de 02_50tr | startcutscene 50cdtded | disparou |  |
-| iw5100#1 | global(5005_INGRATH_VISIBLE,GLOBAL,1); global(50Ingrath_Attack,GLOBAL,0); !global(5100_AREA_CLEAR,MYAREA,0) | startcutscene 51cingv0 | disparou |  |
-| iw5200#1 | global(IWD_CHAPTER,GLOBAL,3); inmyarea | textscreen iwd2txt4 | - | depende de inmyarea |
-| iw5200#3 | global(AR5200_CHAPTER_SAVED,MYAREA,0) | startcutscene 52cview0 | disparou |  |
-| iw5303#1 | global(Played_Cutscene,MYAREA,0) | startcutscene 53cmaj0 | disparou |  |
-| iw6000#1 | global(IWD_CHAPTER,GLOBAL,4); inmyarea | textscreen iwd2txt5 | - | depende de inmyarea |
-| iw6001#13 | global(Kuldahar_Start_Cutscene,GLOBAL,1) | startcutscene 60ccmi0 | disparou |  |
-| iw6050#3 | global(Cutscene_SummonGuardian,GLOBAL,0); global(Chult_Pedestals,GLOBAL,5) | startcutscene 60csgrd0 | disparou |  |
-| iw6300#1 | global(IWD_CHAPTER,GLOBAL,5) | textscreen iwd2txt6 | disparou |  |
-| iw6300#2 | global(SH_LeaveSeveredHand,GLOBAL,2) | startcutscene iwtoeet | disparou |  |
-| iw6301#6 | global(SH_PlaySlaveCutscene,MYAREA,0); global(SH_Free_All_Slaves,GLOBAL,1) | startcutscene 63cfslvs | disparou |  |
-| iw6305#3 | global(WarpSequenceHP25,MYAREA,0); global(Final_Battle_Part2,MYAREA,1); hppercentlt; or | startcutscene 63cfb05 | - | depende de hppercentlt, or |
-| iw6305#13 | global(StartCutscene_63cFB01,MYAREA,1) | startcutscene 63cfb01 | disparou |  |
-| iw6305#14 | morte de serak; morte de mourn; morte de zilvar; morte de tilzen; morte de phaenxiltin; morte de chimera; morte de buvai_denaly; global(StartCutscene_63cFB03,MY | startcutscene 63cfb03 | disparou |  |
-| iw6305#16 | global(StartCutscene_63cFB04,MYAREA,0); global(StartCutscene_63cFB03,MYAREA,1); openstate | startcutscene 63cfb04 | - | depende de openstate |
-| iw6400#1 | oncreation | startcutscene 64cvisr | - | depende de oncreation |
-| iw6400#3 | global(MT_PortalSequence,GLOBAL,6) | startcutscene lua6401a | disparou |  |
-| iw6500#2 | global(RitualCutscene,MYAREA,0); global(SH_Perform_Illmater_Ritual,GLOBAL,4) | startcutscene 65cstatu | disparou |  |
-| iw6501#1 | global(Started_Cutscene,MYAREA,0) | startcutscene 65cbrut0 | disparou |  |
-| iw6503#3 | global(ShowCutscene,MYAREA,0); global(65Party_Teleported,GLOBAL,1) | startcutscene 65ctelea | disparou |  |
-| iw6503#4 | global(ShowCutscene,MYAREA,1); global(65Party_Teleported,GLOBAL,1) | startcutscene 65cteleb | disparou |  |
-| iw6703#2 | global(Started_Cutscene,MYAREA,1); globaltimerexpired(utsceneTimer,StartC,0) | startcutscene 67cnalak | - | a variavel utsceneTimer mora em StartC, fora do alcance do console |
+| iw1000#6 | global(IWD_CHAPTER,GLOBAL,-1); global(START_FIRST_CUTSCENE,MYAREA,2) | textscreen iwd2txt0; startcutscene 10chedr0 | disparou |  |
+| iw2000#3 | global(IWD_CHAPTER,GLOBAL,0) | textscreen iwd2txt1 | disparou |  |
+| iw2101#5 | morte de support_beam_r; morte de support_beam_m; global(Played_Dam_Broke_Scene,MYAREA,0); openstate | startcutscene 21cdam0 | - | depende de openstate |
+| iw2102#6 | global(StartedCutscene,MYAREA,1) | startcutscene 21corccm | disparou |  |
+| iw4001#3 | global(4001Visited,MYAREA,1) | textscreen iwd2txt2 | disparou |  |
+| iw4100#2 | global(4100Visited,MYAREA,0); inmyarea | startcutscene 41cmolo0 | - | depende de inmyarea |
+| iw4103#5 | global(4103Visited,MYAREA,0) | startcutscene 41cfavor | disparou |  |
+| iw5000#3 | global(IWD_CHAPTER,GLOBAL,2); inmyarea | textscreen iwd2txt3 | - | depende de inmyarea |
+| iw5000#7 | global(ZOMBIE_ATTACK,MYAREA,1); globalgt(5000_ZOMBIE_DEAD,GLOBAL,4) | startcutscene 50cvenl0 | disparou |  |
+| iw5005#7 | morte de 02_50wyrwh_01; morte de 02_50wyrwh_02; morte de 02_50wyrwh_03; morte de 02_50wyrwh_04; !global(5005_INGRATH_VISIBLE,GLOBAL,0); globallt(50Dragon,GLOBAL | startcutscene 50cdrag2 | disparou |  |
+| iw5015#12 | morte de 02_50trede_01; morte de 02_50tredg_03; morte de 02_50tredg_04; morte de 02_50tredg_05; morte de 02_50treda_07; morte de 02_50treda_08; morte de 02_50tr | startcutscene 50cdtded | disparou |  |
+| iw5100#2 | global(5005_INGRATH_VISIBLE,GLOBAL,1); global(50Ingrath_Attack,GLOBAL,0); !global(5100_AREA_CLEAR,MYAREA,0) | startcutscene 51cingv0 | disparou |  |
+| iw5200#2 | global(IWD_CHAPTER,GLOBAL,3); inmyarea | textscreen iwd2txt4 | - | depende de inmyarea |
+| iw5200#4 | global(AR5200_CHAPTER_SAVED,MYAREA,0) | startcutscene 52cview0 | disparou |  |
+| iw5303#2 | global(Played_Cutscene,MYAREA,0) | startcutscene 53cmaj0 | disparou |  |
+| iw6000#2 | global(IWD_CHAPTER,GLOBAL,4); inmyarea | textscreen iwd2txt5 | - | depende de inmyarea |
+| iw6001#16 | global(Kuldahar_Start_Cutscene,GLOBAL,1) | startcutscene 60ccmi0 | disparou |  |
+| iw6050#4 | global(Cutscene_SummonGuardian,GLOBAL,0); global(Chult_Pedestals,GLOBAL,5) | startcutscene 60csgrd0 | disparou |  |
+| iw6300#2 | global(IWD_CHAPTER,GLOBAL,5) | textscreen iwd2txt6 | disparou |  |
+| iw6300#3 | global(SH_LeaveSeveredHand,GLOBAL,2) | startcutscene iwtoeet | disparou |  |
+| iw6301#7 | global(SH_PlaySlaveCutscene,MYAREA,0); global(SH_Free_All_Slaves,GLOBAL,1) | startcutscene 63cfslvs | disparou |  |
+| iw6305#4 | global(WarpSequenceHP25,MYAREA,0); global(Final_Battle_Part2,MYAREA,1); hppercentlt; or | startcutscene 63cfb05 | - | depende de hppercentlt, or |
+| iw6305#14 | global(StartCutscene_63cFB01,MYAREA,1) | startcutscene 63cfb01 | disparou |  |
+| iw6305#15 | morte de serak; morte de mourn; morte de zilvar; morte de tilzen; morte de phaenxiltin; morte de chimera; morte de buvai_denaly; global(StartCutscene_63cFB03,MY | startcutscene 63cfb03 | disparou |  |
+| iw6305#17 | global(StartCutscene_63cFB04,MYAREA,0); global(StartCutscene_63cFB03,MYAREA,1); openstate | startcutscene 63cfb04 | - | depende de openstate |
+| iw6400#2 | oncreation | startcutscene 64cvisr | - | depende de oncreation |
+| iw6400#4 | global(MT_PortalSequence,GLOBAL,6) | startcutscene lua6401a | disparou |  |
+| iw6500#3 | global(RitualCutscene,MYAREA,0); global(SH_Perform_Illmater_Ritual,GLOBAL,4) | startcutscene 65cstatu | disparou |  |
+| iw6501#2 | global(Started_Cutscene,MYAREA,0) | startcutscene 65cbrut0 | disparou |  |
+| iw6503#4 | global(ShowCutscene,MYAREA,0); global(65Party_Teleported,GLOBAL,1) | startcutscene 65ctelea | disparou |  |
+| iw6503#5 | global(ShowCutscene,MYAREA,1); global(65Party_Teleported,GLOBAL,1) | startcutscene 65cteleb | disparou |  |
+| iw6703#3 | global(Started_Cutscene,MYAREA,1); globaltimerexpired(utsceneTimer,StartC,0) | startcutscene 67cnalak | - | a variavel utsceneTimer mora em StartC, fora do alcance do console |
 
 ## SoD (68)
 
 | Roteiro e bloco | Espera | Faz | Em jogo | Motivo |
 |---|---|---|---|---|
-| bd0021#2 | global(bd_plot,global,61) | startcutscene bdcut10 | disparou |  |
-| bd0021#3 | global(bd_plot,global,62) | startcutscene bdcut10 | disparou |  |
-| bd0021#4 | global(bd_plot,global,63) | startcutscene bdcut10 | disparou |  |
-| bd0103#45 | globallt(BD_PLOT,GLOBAL,51) | textscreen dpalace; chapter 1 | disparou |  |
-| bd0103#46 | global(BD_INTRO_IMOEN_CUT,BD0103,0); nearlocation; or | startcutscene bdcut02 | - | depende de nearlocation, or |
-| bd0104#23 | global(chapter,global,13); globallt(bd_plot,global,615); globaltimerexpired(l_visitors_timer,bd_jai,0); global(bd_jail_visitors,bd0104,13) | startcutscene bdcut64 | - | a variavel l_visitors_timer mora em bd_jai, fora do alcance do console |
-| bd0112#1 | globallt(chapter,global,13) | chapter 13 | disparou |  |
-| bd0112#2 | globallt(bd_plot,global,600) | startcutscene bdcut61a | disparou |  |
-| bd0120#289 | globallt(bd_plot,global,2) | startcutscene bdintro | disparou |  |
-| bd0130#7 | global(BDSH_Imoen_Floor,GLOBAL,1) | startcutscene bdshcut0 | disparou |  |
-| bd1000#13 | globallt(bd_plot,global,145); global(bd_plot,global,144); detect; isoverme; nexttriggerobject; or | startcutscene bdcut14 | - | depende de detect, isoverme, nexttriggerobject, or |
-| bd1000#15 | globallt(bd_plot,global,160); !global(bd_caelar_timer,bd1000,0); globaltimerexpired(lar_timer,bd_cae,0) | startcutscene bdcut15 | - | a variavel lar_timer mora em bd_cae, fora do alcance do console |
-| bd1000#46 | global(BD_PET_MAIN,MYAREA,80); global(bd_move_brielle,MYAREA,2); global(bd_move_vessan,MYAREA,2); global(bd_set_up,MYAREA,1); nexttriggerobject; or; range | startcutscene bdpetcut | - | depende de nexttriggerobject, or, range |
-| bd2000#23 | global(bd_open_drawbridge,bd2000,2) | startcutscene bdcutdrw | disparou |  |
-| bd2000#24 | global(bd_open_drawbridge,bd2000,1); global(bd_enemy_gone_hostile,bd2000,1) | startcutscene bdcutdrw | disparou |  |
-| bd2000#28 | global(bd_bridgefort_plot,global,31) | startcutscene bdcutdrw | disparou |  |
-| bd2000#45 | globallt(bd_plot,global,270); global(BD_bridgefort_plot,global,15) | startcutscene bdcut27 | disparou |  |
-| bd2100#21 | morte de bdwynan; global(bd_205_stakeout,global,1); global(bd_205_alone,global,1); global(bd_205_stakeouts_begun,bd2100,0); statecheck | startcutscene bdc205aa | - | depende de statecheck |
-| bd2100#22 | bdwynan vivo; global(bd_205_stakeout,global,1); global(bd_205_alone,global,1); global(bd_205_stakeouts_begun,bd2100,0); statecheck | startcutscene bdc205ab | - | depende de statecheck |
-| bd2100#23 | global(bd_205_stakeout,global,1); global(bd_205_alone,global,0); global(bd_205_stakeouts_begun,bd2100,0); statecheck | startcutscene bdc205ac | - | depende de statecheck |
-| bd3000#18 | globallt(chapter,global,10) | chapter 4; incrementchapter sodtxt10 | disparou |  |
-| bd3000#19 | global(chapter,global,10); globallt(bd_plot,global,300) | startcutscene bdcut30a | disparou |  |
-| bd3000#46 | global(bd_battle_failed,bd3000,0); switch | startcutscene bdcut40b; startcutscene bdcut40c; startcutscene bdcut40d | - | depende de switch |
-| bd4000#4 | globalgt(bd_plot,global,400); globallt(chapter,global,11) | chapter 5; incrementchapter chptxt11 | disparou |  |
-| bd4000#5 | globallt(bd_plot,global,406); global(chapter,global,11) | startcutscene bdcut41 | disparou |  |
-| bd4100#5 | global(bd_plot,global,590); globallt(bd_dream_plot,bd4100,10); hppercentlt | startcutscene bdcut60a | - | depende de hppercentlt |
-| bd4100#7 | global(bd_plot,global,590); globallt(bd_dream_plot,bd4100,10); globaltimerexpired(am_plot_timer,bd_dre,0); hppercent | startcutscene bdcut60a | - | depende de hppercent |
-| bd4400#1 | globallt(chapter,global,12) | chapter 6; incrementchapter chptxt12 | disparou |  |
-| bd4601#26 | globallt(bd_plot,global,560); global(bd_hellevator,global,3); globaltimerexpired(levator_timer,bd_hel,0); global(bd_hellevator_ambush,bd4601,6); inmyarea | startcutscene bdcut56 | - | depende de inmyarea |
-| bd4601#27 | globalgt(bd_plot,global,559); global(bd_hellevator,global,3); globaltimerexpired(levator_timer,bd_hel,0); inmyarea | startcutscene bdcut55a | - | depende de inmyarea |
-| bd4601#28 | global(bd_hellevator,global,4); globaltimerexpired(levator_timer,bd_hel,0); inmyarea | startcutscene bdcut55b | - | depende de inmyarea |
-| bd4700#1 | globallt(bd_plot,global,560) | startcutscene bdcut57 | disparou |  |
-| bd5300#5 | bdzhadro vivo; bdendles vivo; global(bd_zhadro_free,BD5300,1); !isactive; hppercentlt | startcutscene bdsdd118 | - | depende de !isactive, hppercentlt |
-| bd6200#6 | global(bd_plot,global,670) | startcutscene bdcut64x | disparou |  |
-| bd7100#15 | globallt(chapter,global,9) | chapter 3; incrementchapter sodtxt9 | disparou |  |
-| bd7100#16 | global(chapter,global,9); globallt(bd_plot,global,200) | startcutscene bdcut20a | disparou |  |
-| bd7100#23 | global(bd_fists_attack,global,3); global(BD_Liam_is_on_the_List,bd7100,0) | startcutscene bdcut25x | disparou |  |
-| bd7300#2 | globalgt(bd_plot,global,384); globallt(bd_plot,global,390); inmyarea | startcutscene bdcut36 | - | depende de inmyarea |
-| bdc205aa#0 | nada | startcutscene bdc205ba | - | passo de cena; quem a comeca: bd2100#21 |
-| bdc205ab#0 | nada | startcutscene bdc205bb | - | passo de cena; quem a comeca: bd2100#22 |
+| bd0021#3 | global(bd_plot,global,61) | startcutscene bdcut10 | disparou |  |
+| bd0021#4 | global(bd_plot,global,62) | startcutscene bdcut10 | disparou |  |
+| bd0021#5 | global(bd_plot,global,63) | startcutscene bdcut10 | disparou |  |
+| bd0103#100 | globallt(BD_PLOT,GLOBAL,51) | textscreen dpalace; chapter 1 | disparou |  |
+| bd0103#101 | global(BD_INTRO_IMOEN_CUT,BD0103,0); nearlocation; or | startcutscene bdcut02 | - | depende de nearlocation, or |
+| bd0104#24 | global(chapter,global,13); globallt(bd_plot,global,615); globaltimerexpired(l_visitors_timer,bd_jai,0); global(bd_jail_visitors,bd0104,13) | startcutscene bdcut64 | - | a variavel l_visitors_timer mora em bd_jai, fora do alcance do console |
+| bd0112#2 | globallt(chapter,global,13) | chapter 13 | disparou |  |
+| bd0112#3 | globallt(bd_plot,global,600) | startcutscene bdcut61a | disparou |  |
+| bd0120#290 | globallt(bd_plot,global,2) | startcutscene bdintro | disparou |  |
+| bd0130#8 | global(BDSH_Imoen_Floor,GLOBAL,1) | startcutscene bdshcut0 | disparou |  |
+| bd1000#14 | globallt(bd_plot,global,145); global(bd_plot,global,144); detect; isoverme; nexttriggerobject; or | startcutscene bdcut14 | - | depende de detect, isoverme, nexttriggerobject, or |
+| bd1000#16 | globallt(bd_plot,global,160); !global(bd_caelar_timer,bd1000,0); globaltimerexpired(lar_timer,bd_cae,0) | startcutscene bdcut15 | - | a variavel lar_timer mora em bd_cae, fora do alcance do console |
+| bd1000#47 | global(BD_PET_MAIN,MYAREA,80); global(bd_move_brielle,MYAREA,2); global(bd_move_vessan,MYAREA,2); global(bd_set_up,MYAREA,1); nexttriggerobject; or; range | startcutscene bdpetcut | - | depende de nexttriggerobject, or, range |
+| bd2000#24 | global(bd_open_drawbridge,bd2000,2) | startcutscene bdcutdrw | disparou |  |
+| bd2000#25 | global(bd_open_drawbridge,bd2000,1); global(bd_enemy_gone_hostile,bd2000,1) | startcutscene bdcutdrw | disparou |  |
+| bd2000#29 | global(bd_bridgefort_plot,global,31) | startcutscene bdcutdrw | disparou |  |
+| bd2000#46 | globallt(bd_plot,global,270); global(BD_bridgefort_plot,global,15) | startcutscene bdcut27 | disparou |  |
+| bd2100#22 | morte de bdwynan; global(bd_205_stakeout,global,1); global(bd_205_alone,global,1); global(bd_205_stakeouts_begun,bd2100,0); statecheck | startcutscene bdc205aa | - | depende de statecheck |
+| bd2100#23 | bdwynan vivo; global(bd_205_stakeout,global,1); global(bd_205_alone,global,1); global(bd_205_stakeouts_begun,bd2100,0); statecheck | startcutscene bdc205ab | - | depende de statecheck |
+| bd2100#24 | global(bd_205_stakeout,global,1); global(bd_205_alone,global,0); global(bd_205_stakeouts_begun,bd2100,0); statecheck | startcutscene bdc205ac | - | depende de statecheck |
+| bd3000#19 | globallt(chapter,global,10) | chapter 4; incrementchapter sodtxt10 | disparou |  |
+| bd3000#20 | global(chapter,global,10); globallt(bd_plot,global,300) | startcutscene bdcut30a | disparou |  |
+| bd3000#47 | global(bd_battle_failed,bd3000,0); switch | startcutscene bdcut40b; startcutscene bdcut40c; startcutscene bdcut40d | - | depende de switch |
+| bd4000#5 | globalgt(bd_plot,global,400); globallt(chapter,global,11) | chapter 5; incrementchapter chptxt11 | disparou |  |
+| bd4000#6 | globallt(bd_plot,global,406); global(chapter,global,11) | startcutscene bdcut41 | disparou |  |
+| bd4100#6 | global(bd_plot,global,590); globallt(bd_dream_plot,bd4100,10); hppercentlt | startcutscene bdcut60a | - | depende de hppercentlt |
+| bd4100#8 | global(bd_plot,global,590); globallt(bd_dream_plot,bd4100,10); globaltimerexpired(am_plot_timer,bd_dre,0); hppercent | startcutscene bdcut60a | - | depende de hppercent |
+| bd4400#2 | globallt(chapter,global,12) | chapter 6; incrementchapter chptxt12 | disparou |  |
+| bd4601#27 | globallt(bd_plot,global,560); global(bd_hellevator,global,3); globaltimerexpired(levator_timer,bd_hel,0); global(bd_hellevator_ambush,bd4601,6); inmyarea | startcutscene bdcut56 | - | depende de inmyarea |
+| bd4601#28 | globalgt(bd_plot,global,559); global(bd_hellevator,global,3); globaltimerexpired(levator_timer,bd_hel,0); inmyarea | startcutscene bdcut55a | - | depende de inmyarea |
+| bd4601#29 | global(bd_hellevator,global,4); globaltimerexpired(levator_timer,bd_hel,0); inmyarea | startcutscene bdcut55b | - | depende de inmyarea |
+| bd4700#2 | globallt(bd_plot,global,560) | startcutscene bdcut57 | disparou |  |
+| bd5300#6 | bdzhadro vivo; bdendles vivo; global(bd_zhadro_free,BD5300,1); !isactive; hppercentlt | startcutscene bdsdd118 | - | depende de !isactive, hppercentlt |
+| bd6200#7 | global(bd_plot,global,670) | startcutscene bdcut64x | disparou |  |
+| bd7100#16 | globallt(chapter,global,9) | chapter 3; incrementchapter sodtxt9 | disparou |  |
+| bd7100#17 | global(chapter,global,9); globallt(bd_plot,global,200) | startcutscene bdcut20a | disparou |  |
+| bd7100#24 | global(bd_fists_attack,global,3); global(BD_Liam_is_on_the_List,bd7100,0) | startcutscene bdcut25x | disparou |  |
+| bd7300#3 | globalgt(bd_plot,global,384); globallt(bd_plot,global,390); inmyarea | startcutscene bdcut36 | - | depende de inmyarea |
+| bdc205aa#0 | nada | startcutscene bdc205ba | - | passo de cena; quem a comeca: bd2100#22 |
+| bdc205ab#0 | nada | startcutscene bdc205bb | - | passo de cena; quem a comeca: bd2100#23 |
 | bdc205ba#0 | nada | startcutscene bdc205ca | - | passo de cena; quem a comeca: bdc205aa#0 |
 | bdc205bb#0 | nada | startcutscene bdc205ca | - | passo de cena; quem a comeca: bdc205ab#0 |
 | bdc205ca#0 | nada | startcutscene bdc205da | - | passo de cena; quem a comeca: bdc205ba#0, bdc205bb#0 |
 | bdc205da#0 | nada | startcutscene bdc205dc | - | passo de cena; quem a comeca: bdc205ca#0 |
-| bdcut10#0 | nada | chapter 2; incrementchapter chptxt8; startcutscene bdcut11 | - | passo de cena; quem a comeca: bd0021#2, bd0021#3, bd0021#4 (disparou em jogo) |
+| bdcut10#0 | nada | chapter 2; incrementchapter chptxt8; startcutscene bdcut11 | - | passo de cena; quem a comeca: bd0021#3, bd0021#4, bd0021#5 (disparou em jogo) |
 | bdcut11#0 | global(bdcut11_restart,global,0) | startcutscene bdcut11 | - | passo de cena; quem a comeca: bdcut10#0, bdcut11#0 |
 | bdcut11#2 | global(bdcut11_restart,global,1) | startcutscene bdcut11a | - | passo de cena; quem a comeca: bdcut10#0, bdcut11#0 |
 | bdcut11a#54 | global(bd_stop_bdcut11a_loop,bd0071,0) | startcutscene bdcut11a | - | passo de cena; quem a comeca: bdcut11#2, bdcut11a#54 |
-| bdcut36#0 | nada | startcutscene bdcut37 | - | passo de cena; quem a comeca: bd7300#2 |
-| bdcut41#6 | nada | startcutscene bdcut42 | - | passo de cena; quem a comeca: bd4000#5 (disparou em jogo) |
-| bdcut56#0 | nada | startcutscene bdcut57 | - | passo de cena; quem a comeca: bd4601#26 |
-| bdcut60a#0 | globallt(bdcut60a_loop,bd4100,10); !nearlocation | startcutscene bdcut60a | - | passo de cena; quem a comeca: bd4100#5, bd4100#7, bdcut60a#0 |
-| bdcut60a#1 | global(bdcut60a_loop,bd4100,10); nearlocation; or | startcutscene bdcut60a | - | passo de cena; quem a comeca: bd4100#5, bd4100#7, bdcut60a#0 |
-| bdcut60a#2 | global(bdcut60a_loop,bd4100,20); globallt(bdcut60a_loop2,bd4100,10); !nearlocation | startcutscene bdcut60a | - | passo de cena; quem a comeca: bd4100#5, bd4100#7, bdcut60a#0 |
-| bdcut61a#2 | nada | startcutscene bdcut61t | - | passo de cena; quem a comeca: bd0112#2 (disparou em jogo) |
-| bdcut64x#0 | imoen2 vivo; global(bd_party_check,bd6200,0); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#1 | morte de imoen2; global(bd_party_check,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#2 | minsc vivo; global(bd_party_check,bd6200,1); global(bd_move_minsc,bd6200,1); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#3 | morte de minsc; global(bd_party_check,bd6200,1); global(bd_move_minsc,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#4 | dynaheir vivo; global(bd_party_check,bd6200,2); global(bd_move_dynahe,bd6200,1); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#5 | morte de dynaheir; global(bd_party_check,bd6200,2); global(bd_move_dynahe,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#6 | khalid vivo; global(bd_party_check,bd6200,3); global(bd_move_khalid,bd6200,1); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#7 | morte de khalid; global(bd_party_check,bd6200,3); global(bd_move_khalid,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#8 | jaheira vivo; global(bd_party_check,bd6200,4); global(bd_move_jaheir,bd6200,1); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#9 | morte de jaheira; global(bd_party_check,bd6200,4); global(bd_move_jaheir,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdcut64x#10 | global(bd_party_check,bd6200,5) | startcutscene bdcut65 | - | passo de cena; quem a comeca: bd6200#6, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
-| bdintro#30 | global(SoD_fromimport,global,0); global(C#EBG1_ThingsForNewGame,MYAREA,0) | chapter 0 | - | passo de cena; quem a comeca: bd0120#289 (disparou em jogo) |
-| bdintro#80 | nada | chapter 7 | - | passo de cena; quem a comeca: bd0120#289 (disparou em jogo) |
+| bdcut36#0 | nada | startcutscene bdcut37 | - | passo de cena; quem a comeca: bd7300#3 |
+| bdcut41#6 | nada | startcutscene bdcut42 | - | passo de cena; quem a comeca: bd4000#6 (disparou em jogo) |
+| bdcut56#0 | nada | startcutscene bdcut57 | - | passo de cena; quem a comeca: bd4601#27 |
+| bdcut60a#0 | globallt(bdcut60a_loop,bd4100,10); !nearlocation | startcutscene bdcut60a | - | passo de cena; quem a comeca: bd4100#6, bd4100#8, bdcut60a#0 |
+| bdcut60a#1 | global(bdcut60a_loop,bd4100,10); nearlocation; or | startcutscene bdcut60a | - | passo de cena; quem a comeca: bd4100#6, bd4100#8, bdcut60a#0 |
+| bdcut60a#2 | global(bdcut60a_loop,bd4100,20); globallt(bdcut60a_loop2,bd4100,10); !nearlocation | startcutscene bdcut60a | - | passo de cena; quem a comeca: bd4100#6, bd4100#8, bdcut60a#0 |
+| bdcut61a#2 | nada | startcutscene bdcut61t | - | passo de cena; quem a comeca: bd0112#3 (disparou em jogo) |
+| bdcut64x#0 | imoen2 vivo; global(bd_party_check,bd6200,0); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#1 | morte de imoen2; global(bd_party_check,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#2 | minsc vivo; global(bd_party_check,bd6200,1); global(bd_move_minsc,bd6200,1); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#3 | morte de minsc; global(bd_party_check,bd6200,1); global(bd_move_minsc,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#4 | dynaheir vivo; global(bd_party_check,bd6200,2); global(bd_move_dynahe,bd6200,1); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#5 | morte de dynaheir; global(bd_party_check,bd6200,2); global(bd_move_dynahe,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#6 | khalid vivo; global(bd_party_check,bd6200,3); global(bd_move_khalid,bd6200,1); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#7 | morte de khalid; global(bd_party_check,bd6200,3); global(bd_move_khalid,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#8 | jaheira vivo; global(bd_party_check,bd6200,4); global(bd_move_jaheir,bd6200,1); !inparty; numinpartylt | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#9 | morte de jaheira; global(bd_party_check,bd6200,4); global(bd_move_jaheir,bd6200,0); inparty; numinparty; or | startcutscene bdcut64x | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdcut64x#10 | global(bd_party_check,bd6200,5) | startcutscene bdcut65 | - | passo de cena; quem a comeca: bd6200#7, bdcut64x#0, bdcut64x#1 (disparou em jogo) |
+| bdintro#30 | global(SoD_fromimport,global,0); global(C#EBG1_ThingsForNewGame,MYAREA,0) | chapter 0 | - | passo de cena; quem a comeca: bd0120#290 (disparou em jogo) |
+| bdintro#80 | nada | chapter 7 | - | passo de cena; quem a comeca: bd0120#290 (disparou em jogo) |
 
 ## ToB (76)
 
 | Roteiro e bloco | Espera | Faz | Em jogo | Motivo |
 |---|---|---|---|---|
-| ar4000#8 | global(TurnDay,AR4000,0) | chapter 20 | disparou |  |
-| ar4000#12 | globaltimerexpired(raSpawnTimer,Illase,0); global(IllaseraSpawn,GLOBAL,0); levelpartylt; numinparty; or | startcutscene cut204f | - | depende de levelpartylt, numinparty, or |
-| ar4000#13 | globaltimerexpired(raSpawnTimer,Illase,0); global(IllaseraSpawn,GLOBAL,0); levelpartygt; numinpartylt | startcutscene cut204f | - | depende de levelpartygt, numinpartylt |
-| ar4000#14 | globaltimerexpired(raSpawnTimer,Illase,0); global(IllaseraSpawn,GLOBAL,0); levelpartylt; numinpartygt | startcutscene cut204f | - | depende de levelpartylt, numinpartygt |
-| ar4000#15 | globaltimerexpired(raSpawnTimer,Illase,0); global(IllaseraSpawn,GLOBAL,0); levelpartygt; numinpartygt | startcutscene cut204f | - | depende de levelpartygt, numinpartygt |
-| ar4000#19 | global(SolarDream,GLOBAL,0); globaltimerexpired(olarTimer,DreamS,0) | startcutscene cut205a | - | a variavel olarTimer mora em DreamS, fora do alcance do console |
-| ar4500#51 | global(BeginChallenge1,GLOBAL,1) | startcutscene cutch1a | disparou |  |
-| ar4500#91 | global(BeginChallenge1,GLOBAL,9) | startcutscene cutch1b | disparou |  |
-| ar4500#94 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2a | - | depende de gender, or, race |
-| ar4500#95 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2b | - | depende de gender, or, race |
-| ar4500#96 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2c | - | depende de gender, or, race |
-| ar4500#97 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2d | - | depende de gender, or, race |
-| ar4500#98 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2e | - | depende de gender, or, race |
-| ar4500#99 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2f | - | depende de gender, or, race |
-| ar4500#100 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; race | startcutscene cutch2g | - | depende de gender, race |
-| ar4500#101 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; race | startcutscene cutch2h | - | depende de gender, race |
-| ar4500#102 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2i | - | depende de gender, or, race |
-| ar4500#103 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2j | - | depende de gender, or, race |
-| ar4500#104 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2k | - | depende de gender, or, race |
-| ar4500#105 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2l | - | depende de gender, or, race |
-| ar4500#106 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2m | - | depende de gender, or, race |
-| ar4500#107 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2n | - | depende de gender, or, race |
-| ar4500#108 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; race | startcutscene cutch2o | - | depende de gender, race |
-| ar4500#109 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; race | startcutscene cutch2p | - | depende de gender, race |
-| ar4500#112 | global(BeginChallenge3,GLOBAL,1); globalgt(Bhaal25Dream2,GLOBAL,0) | startcutscene cutch3a | disparou |  |
-| ar4500#113 | global(BeginChallenge3,GLOBAL,1); globallt(Bhaal25Dream2,GLOBAL,1) | startcutscene cutch3b | disparou |  |
-| ar4500#116 | global(BeginChallenge4,GLOBAL,1) | startcutscene cutch4a | disparou |  |
-| ar4500#120 | global(BeginChallenge5,GLOBAL,1) | startcutscene cutch5a | disparou |  |
-| ar5002#3 | global(EnteredArea,AR5002,0); global(OHD_gromnir,AR5002,2); !ifvalidforpartydialog; or | startcutscene cut225a | - | depende de !ifvalidforpartydialog, or |
-| ar5203#1 | globalgt(YagaShuraHeart,GLOBAL,0); global(PlayTextScreen,AR5203,0) | textscreen scrsara | disparou |  |
-| ar5203#4 | morte de yaga01; global(HadBhaal25Dream1,GLOBAL,0) | startcutscene cut217a | disparou |  |
-| ar5500#3 | global(EnteredArea,AR5500,0) | chapter 21; textscreen chptxt21 | disparou |  |
-| ar5505#1 | morte de balth; global(HadBhaal25Dream5,GLOBAL,0) | startcutscene cut243a | disparou |  |
-| ar6005#2 | morte de abazigal; global(HadBhaal25Dream2,GLOBAL,0) | startcutscene cut234a | disparou |  |
-| ar6005#3 | morte de abazigal; morte de sendai; global(HadBhaal25Dream2,GLOBAL,1); global(HadBhaal25Dream3,GLOBAL,0) | startcutscene cut235a | disparou |  |
-| ar6100#8 | morte de sengua01; global(RevealDoor,AR6100,0); combatcounter; inactivearea | startcutscene cut231a | - | depende de combatcounter, inactivearea |
-| ar6106#1 | global(SendaiCutScene3,GLOBAL,1) | startcutscene cut238a | disparou |  |
-| ar6106#3 | morte de sengua03; global(TurnHostile,AR6106,0); global(BeholderGaesEffect,AR6106,0) | startcutscene cut232g | disparou |  |
-| ar6106#5 | morte de sengua03; global(TurnHostile,AR6106,1); global(RespawnSpectator,AR6106,0); combatcounter | startcutscene cut232i | - | depende de combatcounter |
-| ar6108#3 | morte de sendai2; morte de sendai3; morte de sendai4; morte de sendai5; morte de sendai6; morte de sendai7; morte de sendai8; morte de sendai; global(HadBhaal25 | startcutscene cut234a | disparou |  |
-| ar6108#4 | morte de sendai2; morte de sendai3; morte de sendai4; morte de sendai5; morte de sendai6; morte de sendai7; morte de sendai8; morte de sendai; morte de abazigal | startcutscene cut235a | disparou |  |
-| ar6200#0 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,1); globalgt(PPEvilChoices,GLOBAL,2); !global(SarevokOath,GLOBAL,1); global(SarevokBio,GLOBAL,0) | textscreen pgsarev1 | - | depende de g, inparty |
-| ar6200#1 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,1); globalgt(PPEvilChoices,GLOBAL,2); global(SarevokOath,GLOBAL,1); global(SarevokBio,GLOBAL,0); | textscreen pgsarev2 | - | depende de g, inparty |
-| ar6200#2 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,1); !globalgt(PPEvilChoices,GLOBAL,2); !global(SarevokOath,GLOBAL,1); g; inparty | textscreen pgsarev3 | - | depende de g, inparty |
-| ar6200#3 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,1); !globalgt(PPEvilChoices,GLOBAL,2); global(SarevokOath,GLOBAL,1); g; inparty | textscreen pgsarev4 | - | depende de g, inparty |
-| ar6200#6 | global(StartEndBios,AR6200,1); !global(AerieRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(AerieBio,GLOBAL,0); inparty; or | textscreen aeriend1 | - | depende de inparty, or |
-| ar6200#7 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,0); global(AerieRomanceActive,GLOBAL,2); global(AerieBio,GLOBAL,0); inparty | textscreen aeriend2 | - | depende de inparty |
-| ar6200#8 | global(StartEndBios,AR6200,1); global(NaliaBio,GLOBAL,0); inparty | textscreen naliand | - | depende de inparty |
-| ar6200#9 | global(StartEndBios,AR6200,1); !global(AnomenRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(AnomenBio,GLOBAL,0); inparty; or | textscreen anomend1 | - | depende de inparty, or |
-| ar6200#10 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,0); global(AnomenRomanceActive,GLOBAL,2); global(AnomenBio,GLOBAL,0); inparty | textscreen anomend2 | - | depende de inparty |
-| ar6200#11 | global(StartEndBios,AR6200,1); !global(ViconiaRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(ViconiaBio,GLOBAL,0); inparty; or | textscreen viconnd1 | - | depende de inparty, or |
-| ar6200#12 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,0); global(ViconiaRomanceActive,GLOBAL,2); global(ViconiaBio,GLOBAL,0); inparty | textscreen viconnd2 | - | depende de inparty |
-| ar6200#13 | global(StartEndBios,AR6200,1); global(ValygarBio,GLOBAL,0); inparty | textscreen valygnd | - | depende de inparty |
-| ar6200#14 | global(StartEndBios,AR6200,1); global(HaerdalisBio,GLOBAL,0); inparty | textscreen haernd | - | depende de inparty |
-| ar6200#15 | global(StartEndBios,AR6200,1); global(CerndBio,GLOBAL,0); inparty | textscreen cerndnd | - | depende de inparty |
-| ar6200#16 | global(StartEndBios,AR6200,1); global(SarevokBio,GLOBAL,0); inparty | textscreen sarevnd | - | depende de inparty |
-| ar6200#17 | global(StartEndBios,AR6200,1); global(MinscBio,GLOBAL,0); inparty | textscreen minscnd | - | depende de inparty |
-| ar6200#18 | global(StartEndBios,AR6200,1); global(EdwinBio,GLOBAL,0); inparty | textscreen edwinnd | - | depende de inparty |
-| ar6200#19 | global(StartEndBios,AR6200,1); global(ImoenBio,GLOBAL,0); inparty | textscreen imoennd | - | depende de inparty |
-| ar6200#20 | global(StartEndBios,AR6200,1); !global(JaheiraRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(JaheiraBio,GLOBAL,0); inparty; or | textscreen jaheind1 | - | depende de inparty, or |
-| ar6200#21 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,0); global(JaheiraRomanceActive,GLOBAL,2); global(JaheiraBio,GLOBAL,0); inparty | textscreen jaheind2 | - | depende de inparty |
-| ar6200#22 | global(StartEndBios,AR6200,1); global(MazzyBio,GLOBAL,0); inparty | textscreen mazzynd | - | depende de inparty |
-| ar6200#23 | global(StartEndBios,AR6200,1); global(JanBio,GLOBAL,0); inparty | textscreen jannd | - | depende de inparty |
-| ar6200#24 | global(StartEndBios,AR6200,1); global(KorganBio,GLOBAL,0); inparty | textscreen korgand | - | depende de inparty |
-| ar6200#25 | global(StartEndBios,AR6200,1); global(KeldornBio,GLOBAL,0); inparty | textscreen keldornd | - | depende de inparty |
-| ar6200#26 | global(StartEndBios,AR6200,1); !global(RasaadRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(ohr_tft_outcome,global,0); global(RasaadBio,GL | textscreen rasaadd1 | - | depende de inparty, or |
-| ar6200#27 | global(StartEndBios,AR6200,1); !global(RasaadRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); !global(ohr_tft_outcome,global,0); global(RasaadBio,G | textscreen rasaadd2 | - | depende de inparty, or |
-| ar6200#28 | global(StartEndBios,AR6200,1); global(RasaadRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,0); global(RasaadBio,GLOBAL,0); inparty | textscreen rasaadd3 | - | depende de inparty |
-| ar6200#29 | global(StartEndBios,AR6200,1); global(WilsonBio,GLOBAL,0); inparty | textscreen wilsond | - | depende de inparty |
-| ar6200#30 | global(StartEndBios,AR6200,1); !global(DornRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(OHD_bio,GLOBAL,0); inparty; or | textscreen ohddorn | - | depende de inparty, or |
-| ar6200#31 | global(StartEndBios,AR6200,1); global(DornRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,0); global(OHD_bio,GLOBAL,0); inparty | textscreen ohddorn2 | - | depende de inparty |
-| ar6200#32 | global(StartEndBios,AR6200,1); !global(HexxatRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(OHH_bio,GLOBAL,0); inparty; or | textscreen ohhhex | - | depende de inparty, or |
-| ar6200#33 | global(StartEndBios,AR6200,1); global(HexxatRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,0); global(OHH_bio,GLOBAL,0); inparty | textscreen ohhhex2 | - | depende de inparty |
-| ar6200#34 | global(StartEndBios,AR6200,1); !global(NeeraRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(NeeraBio,GLOBAL,0); inparty; or | textscreen neerad1 | - | depende de inparty, or |
-| ar6200#35 | global(StartEndBios,AR6200,1); global(NeeraRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,0); global(NeeraBio,GLOBAL,0); inparty | textscreen neerad2 | - | depende de inparty |
-| ar6200#36 | global(StartEndBios,AR6200,1) | endcredits | disparou |  |
+| ar4000#9 | global(TurnDay,AR4000,0) | chapter 20 | disparou |  |
+| ar4000#13 | globaltimerexpired(raSpawnTimer,Illase,0); global(IllaseraSpawn,GLOBAL,0); levelpartylt; numinparty; or | startcutscene cut204f | - | depende de levelpartylt, numinparty, or |
+| ar4000#14 | globaltimerexpired(raSpawnTimer,Illase,0); global(IllaseraSpawn,GLOBAL,0); levelpartygt; numinpartylt | startcutscene cut204f | - | depende de levelpartygt, numinpartylt |
+| ar4000#15 | globaltimerexpired(raSpawnTimer,Illase,0); global(IllaseraSpawn,GLOBAL,0); levelpartylt; numinpartygt | startcutscene cut204f | - | depende de levelpartylt, numinpartygt |
+| ar4000#16 | globaltimerexpired(raSpawnTimer,Illase,0); global(IllaseraSpawn,GLOBAL,0); levelpartygt; numinpartygt | startcutscene cut204f | - | depende de levelpartygt, numinpartygt |
+| ar4000#20 | global(SolarDream,GLOBAL,0); globaltimerexpired(olarTimer,DreamS,0) | startcutscene cut205a | - | a variavel olarTimer mora em DreamS, fora do alcance do console |
+| ar4500#52 | global(BeginChallenge1,GLOBAL,1) | startcutscene cutch1a | disparou |  |
+| ar4500#92 | global(BeginChallenge1,GLOBAL,9) | startcutscene cutch1b | disparou |  |
+| ar4500#95 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2a | - | depende de gender, or, race |
+| ar4500#96 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2b | - | depende de gender, or, race |
+| ar4500#97 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2c | - | depende de gender, or, race |
+| ar4500#98 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2d | - | depende de gender, or, race |
+| ar4500#99 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2e | - | depende de gender, or, race |
+| ar4500#100 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2f | - | depende de gender, or, race |
+| ar4500#101 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; race | startcutscene cutch2g | - | depende de gender, race |
+| ar4500#102 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; race | startcutscene cutch2h | - | depende de gender, race |
+| ar4500#103 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2i | - | depende de gender, or, race |
+| ar4500#104 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2j | - | depende de gender, or, race |
+| ar4500#105 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2k | - | depende de gender, or, race |
+| ar4500#106 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2l | - | depende de gender, or, race |
+| ar4500#107 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; or; race | startcutscene cutch2m | - | depende de gender, or, race |
+| ar4500#108 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; or; race | startcutscene cutch2n | - | depende de gender, or, race |
+| ar4500#109 | global(BeginChallenge2,GLOBAL,1); globalgt(Bhaal25Dream1,GLOBAL,0); gender; race | startcutscene cutch2o | - | depende de gender, race |
+| ar4500#110 | global(BeginChallenge2,GLOBAL,1); globallt(Bhaal25Dream1,GLOBAL,1); gender; race | startcutscene cutch2p | - | depende de gender, race |
+| ar4500#113 | global(BeginChallenge3,GLOBAL,1); globalgt(Bhaal25Dream2,GLOBAL,0) | startcutscene cutch3a | disparou |  |
+| ar4500#114 | global(BeginChallenge3,GLOBAL,1); globallt(Bhaal25Dream2,GLOBAL,1) | startcutscene cutch3b | disparou |  |
+| ar4500#117 | global(BeginChallenge4,GLOBAL,1) | startcutscene cutch4a | disparou |  |
+| ar4500#121 | global(BeginChallenge5,GLOBAL,1) | startcutscene cutch5a | disparou |  |
+| ar5002#4 | global(EnteredArea,AR5002,0); global(OHD_gromnir,AR5002,2); !ifvalidforpartydialog; or | startcutscene cut225a | - | depende de !ifvalidforpartydialog, or |
+| ar5203#2 | globalgt(YagaShuraHeart,GLOBAL,0); global(PlayTextScreen,AR5203,0) | textscreen scrsara | disparou |  |
+| ar5203#5 | morte de yaga01; global(HadBhaal25Dream1,GLOBAL,0) | startcutscene cut217a | disparou |  |
+| ar5500#4 | global(EnteredArea,AR5500,0) | chapter 21; textscreen chptxt21 | disparou |  |
+| ar5505#2 | morte de balth; global(HadBhaal25Dream5,GLOBAL,0) | startcutscene cut243a | disparou |  |
+| ar6005#3 | morte de abazigal; global(HadBhaal25Dream2,GLOBAL,0) | startcutscene cut234a | disparou |  |
+| ar6005#4 | morte de abazigal; morte de sendai; global(HadBhaal25Dream2,GLOBAL,1); global(HadBhaal25Dream3,GLOBAL,0) | startcutscene cut235a | disparou |  |
+| ar6100#9 | morte de sengua01; global(RevealDoor,AR6100,0); combatcounter; inactivearea | startcutscene cut231a | - | depende de combatcounter, inactivearea |
+| ar6106#2 | global(SendaiCutScene3,GLOBAL,1) | startcutscene cut238a | disparou |  |
+| ar6106#4 | morte de sengua03; global(TurnHostile,AR6106,0); global(BeholderGaesEffect,AR6106,0) | startcutscene cut232g | disparou |  |
+| ar6106#6 | morte de sengua03; global(TurnHostile,AR6106,1); global(RespawnSpectator,AR6106,0); combatcounter | startcutscene cut232i | - | depende de combatcounter |
+| ar6108#4 | morte de sendai2; morte de sendai3; morte de sendai4; morte de sendai5; morte de sendai6; morte de sendai7; morte de sendai8; morte de sendai; global(HadBhaal25 | startcutscene cut234a | disparou |  |
+| ar6108#5 | morte de sendai2; morte de sendai3; morte de sendai4; morte de sendai5; morte de sendai6; morte de sendai7; morte de sendai8; morte de sendai; morte de abazigal | startcutscene cut235a | disparou |  |
+| ar6200#1 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,1); globalgt(PPEvilChoices,GLOBAL,2); !global(SarevokOath,GLOBAL,1); global(SarevokBio,GLOBAL,0) | textscreen pgsarev1 | - | depende de g, inparty |
+| ar6200#2 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,1); globalgt(PPEvilChoices,GLOBAL,2); global(SarevokOath,GLOBAL,1); global(SarevokBio,GLOBAL,0); | textscreen pgsarev2 | - | depende de g, inparty |
+| ar6200#3 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,1); !globalgt(PPEvilChoices,GLOBAL,2); !global(SarevokOath,GLOBAL,1); g; inparty | textscreen pgsarev3 | - | depende de g, inparty |
+| ar6200#4 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,1); !globalgt(PPEvilChoices,GLOBAL,2); global(SarevokOath,GLOBAL,1); g; inparty | textscreen pgsarev4 | - | depende de g, inparty |
+| ar6200#7 | global(StartEndBios,AR6200,1); !global(AerieRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(AerieBio,GLOBAL,0); inparty; or | textscreen aeriend1 | - | depende de inparty, or |
+| ar6200#8 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,0); global(AerieRomanceActive,GLOBAL,2); global(AerieBio,GLOBAL,0); inparty | textscreen aeriend2 | - | depende de inparty |
+| ar6200#9 | global(StartEndBios,AR6200,1); global(NaliaBio,GLOBAL,0); inparty | textscreen naliand | - | depende de inparty |
+| ar6200#10 | global(StartEndBios,AR6200,1); !global(AnomenRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(AnomenBio,GLOBAL,0); inparty; or | textscreen anomend1 | - | depende de inparty, or |
+| ar6200#11 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,0); global(AnomenRomanceActive,GLOBAL,2); global(AnomenBio,GLOBAL,0); inparty | textscreen anomend2 | - | depende de inparty |
+| ar6200#12 | global(StartEndBios,AR6200,1); !global(ViconiaRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(ViconiaBio,GLOBAL,0); inparty; or | textscreen viconnd1 | - | depende de inparty, or |
+| ar6200#13 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,0); global(ViconiaRomanceActive,GLOBAL,2); global(ViconiaBio,GLOBAL,0); inparty | textscreen viconnd2 | - | depende de inparty |
+| ar6200#14 | global(StartEndBios,AR6200,1); global(ValygarBio,GLOBAL,0); inparty | textscreen valygnd | - | depende de inparty |
+| ar6200#15 | global(StartEndBios,AR6200,1); global(HaerdalisBio,GLOBAL,0); inparty | textscreen haernd | - | depende de inparty |
+| ar6200#16 | global(StartEndBios,AR6200,1); global(CerndBio,GLOBAL,0); inparty | textscreen cerndnd | - | depende de inparty |
+| ar6200#17 | global(StartEndBios,AR6200,1); global(SarevokBio,GLOBAL,0); inparty | textscreen sarevnd | - | depende de inparty |
+| ar6200#18 | global(StartEndBios,AR6200,1); global(MinscBio,GLOBAL,0); inparty | textscreen minscnd | - | depende de inparty |
+| ar6200#19 | global(StartEndBios,AR6200,1); global(EdwinBio,GLOBAL,0); inparty | textscreen edwinnd | - | depende de inparty |
+| ar6200#20 | global(StartEndBios,AR6200,1); global(ImoenBio,GLOBAL,0); inparty | textscreen imoennd | - | depende de inparty |
+| ar6200#21 | global(StartEndBios,AR6200,1); !global(JaheiraRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(JaheiraBio,GLOBAL,0); inparty; or | textscreen jaheind1 | - | depende de inparty, or |
+| ar6200#22 | global(StartEndBios,AR6200,1); global(PlayerChoseEssence,GLOBAL,0); global(JaheiraRomanceActive,GLOBAL,2); global(JaheiraBio,GLOBAL,0); inparty | textscreen jaheind2 | - | depende de inparty |
+| ar6200#23 | global(StartEndBios,AR6200,1); global(MazzyBio,GLOBAL,0); inparty | textscreen mazzynd | - | depende de inparty |
+| ar6200#24 | global(StartEndBios,AR6200,1); global(JanBio,GLOBAL,0); inparty | textscreen jannd | - | depende de inparty |
+| ar6200#25 | global(StartEndBios,AR6200,1); global(KorganBio,GLOBAL,0); inparty | textscreen korgand | - | depende de inparty |
+| ar6200#26 | global(StartEndBios,AR6200,1); global(KeldornBio,GLOBAL,0); inparty | textscreen keldornd | - | depende de inparty |
+| ar6200#27 | global(StartEndBios,AR6200,1); !global(RasaadRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(ohr_tft_outcome,global,0); global(RasaadBio,GL | textscreen rasaadd1 | - | depende de inparty, or |
+| ar6200#28 | global(StartEndBios,AR6200,1); !global(RasaadRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); !global(ohr_tft_outcome,global,0); global(RasaadBio,G | textscreen rasaadd2 | - | depende de inparty, or |
+| ar6200#29 | global(StartEndBios,AR6200,1); global(RasaadRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,0); global(RasaadBio,GLOBAL,0); inparty | textscreen rasaadd3 | - | depende de inparty |
+| ar6200#30 | global(StartEndBios,AR6200,1); global(WilsonBio,GLOBAL,0); inparty | textscreen wilsond | - | depende de inparty |
+| ar6200#31 | global(StartEndBios,AR6200,1); !global(DornRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(OHD_bio,GLOBAL,0); inparty; or | textscreen ohddorn | - | depende de inparty, or |
+| ar6200#32 | global(StartEndBios,AR6200,1); global(DornRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,0); global(OHD_bio,GLOBAL,0); inparty | textscreen ohddorn2 | - | depende de inparty |
+| ar6200#33 | global(StartEndBios,AR6200,1); !global(HexxatRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(OHH_bio,GLOBAL,0); inparty; or | textscreen ohhhex | - | depende de inparty, or |
+| ar6200#34 | global(StartEndBios,AR6200,1); global(HexxatRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,0); global(OHH_bio,GLOBAL,0); inparty | textscreen ohhhex2 | - | depende de inparty |
+| ar6200#35 | global(StartEndBios,AR6200,1); !global(NeeraRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,1); global(NeeraBio,GLOBAL,0); inparty; or | textscreen neerad1 | - | depende de inparty, or |
+| ar6200#36 | global(StartEndBios,AR6200,1); global(NeeraRomanceActive,GLOBAL,2); global(PlayerChoseEssence,GLOBAL,0); global(NeeraBio,GLOBAL,0); inparty | textscreen neerad2 | - | depende de inparty |
+| ar6200#37 | global(StartEndBios,AR6200,1) | endcredits | disparou |  |
 
 ## de mod (374)
 
 | Roteiro e bloco | Espera | Faz | Em jogo | Motivo |
 |---|---|---|---|---|
-| amasana#4 | global(MayorCutscene,AR5500,0); detect; range | startcutscene cut212a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| amasana#5 | global(MayorCutscene,AR5500,0); detect; range | startcutscene cut212a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | amcler01#1 | global(AMTemplePlotFight,AR5500,0); global(PriestMonkCutScene,AR5500,0); detect | startcutscene amprmk | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | ammayor#3 | global(MayorCutscene,AR5500,0); detect; range | startcutscene cut212a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | ammerc04#3 | global(MayorCutscene,AR5500,0); detect; range | startcutscene cut212a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| ammonk01#1 | global(AMTemplePlotFight,AR5500,0); global(PriestMonkCutScene,AR5500,0); detect | startcutscene amprmk2 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| ammonk01#1 | amcler01 vivo; global(AMTemplePlotFight,AR5500,0); global(PriestMonkCutScene,AR5500,0); detect | startcutscene amprmk2 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | bainvi#0 | global(BA_START_SCENE,MYAREA,0); !actuallyincombat; detect; range; xpgt | startcutscene cutba01 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#799 | global(PlayEndCredits,GLOBAL,1) | startcutscene cut101a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#801 | global(CutTest,GLOBAL,1) | startcutscene cuttest | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#802 | global(ScreenTest,GLOBAL,1) | textscreen scene01 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#803 | global(ScreenTest,GLOBAL,2) | textscreen scrtxt01 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#804 | global(ScreenTest,GLOBAL,3) | textscreen scrtxt02 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#805 | global(ScreenTest,GLOBAL,4) | textscreen scrtxt03 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#806 | global(ScreenTest,GLOBAL,5) | textscreen scrtxt04 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#807 | global(ScreenTest,GLOBAL,6) | textscreen scrtxt05 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#859 | globalgt(KPRevolt,GLOBAL,9); global(RoenalControl,GLOBAL,0); globallt(KeepPlot,GLOBAL,12) | startcutscene cut32n | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur#1024 | global(CDLetterCheckscrl2z,GLOBAL,1); global(CHAPTER,GLOBAL,3); !actuallyincombat | incrementchapter chptxt4 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur25#1006 | global(CDLetterCheckscrl2z,GLOBAL,1); global(CHAPTER,GLOBAL,3); !actuallyincombat | incrementchapter chptxt4 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| baldur25#1059 | globalgt(KPRevolt,GLOBAL,9); global(RoenalControl,GLOBAL,0); globallt(KeepPlot,GLOBAL,12) | startcutscene cut32n | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#2921 | global(PlayEndCredits,GLOBAL,1) | startcutscene cut101a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#2923 | global(CutTest,GLOBAL,1) | startcutscene cuttest | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#2924 | global(ScreenTest,GLOBAL,1) | textscreen scene01 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#2925 | global(ScreenTest,GLOBAL,2) | textscreen scrtxt01 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#2926 | global(ScreenTest,GLOBAL,3) | textscreen scrtxt02 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#2927 | global(ScreenTest,GLOBAL,4) | textscreen scrtxt03 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#2928 | global(ScreenTest,GLOBAL,5) | textscreen scrtxt04 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#2929 | global(ScreenTest,GLOBAL,6) | textscreen scrtxt05 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#2981 | globalgt(KPRevolt,GLOBAL,9); global(RoenalControl,GLOBAL,0); globallt(KeepPlot,GLOBAL,12) | startcutscene cut32n | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur#3146 | global(CDLetterCheckscrl2z,GLOBAL,1); global(CHAPTER,GLOBAL,3); !actuallyincombat | incrementchapter chptxt4 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur25#3127 | global(CDLetterCheckscrl2z,GLOBAL,1); global(CHAPTER,GLOBAL,3); !actuallyincombat | incrementchapter chptxt4 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| baldur25#3180 | globalgt(KPRevolt,GLOBAL,9); global(RoenalControl,GLOBAL,0); globallt(KeepPlot,GLOBAL,12) | startcutscene cut32n | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | bcentbtl#0 | nada | startcutscene bcbtlprp; startcutscene bcclgate | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | bcgatjmp#0 | nada | startcutscene bcjmpall | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | bcgotowy#0 | nada | startcutscene bcptyfol; startcutscene bcwargtj; startcutscene bcluawyl | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
@@ -648,8 +660,8 @@ Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS
 | bcscut3#0 | nada | startcutscene bctntfc3 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | bcscut4#0 | nada | startcutscene bctntfc3 | - | passo de cena; quem a comeca: bcscut2d#0 |
 | bcwylsnd#0 | nada | startcutscene bcwyllve | - | passo de cena; quem a comeca: bchjolve#2 |
-| bdbaldur#804 | switch | startcutscene d_sdd117 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| bdbaldur#848 | global(CDLetterCheckscrl2z,GLOBAL,1); global(CHAPTER,GLOBAL,3); !actuallyincombat | incrementchapter chptxt4 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| bdbaldur#2926 | switch | startcutscene d_sdd117 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| bdbaldur#2970 | global(CDLetterCheckscrl2z,GLOBAL,1); global(CHAPTER,GLOBAL,3); !actuallyincombat | incrementchapter chptxt4 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | bdbftele#2 | clicked; name; partyhasitem; range | startcutscene bdcut24 | - | depende do jogador: pisar, clicar ou abrir |
 | bdbftele#3 | clicked; name; partyhasitem; range | startcutscene bdcut24a | - | depende do jogador: pisar, clicar ou abrir |
 | bdboarb#0 | globallt(bd_plot,global,295); isoverme | startcutscene bdcut28 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
@@ -830,12 +842,12 @@ Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS
 | itpplane#0 | global(LeavingPocketPlane,AR4500,0); globalgt(GavePocketPlane,GLOBAL,0); !globaltimernotexpired(red,Trigge,0); walkedtotrigger | startcutscene cut220a | - | depende do jogador: pisar, clicar ou abrir |
 | itpplane#3 | global(LeavingPocketPlane,AR4500,1); globalgt(GavePocketPlane,GLOBAL,0); !globaltimernotexpired(red,Trigge,0); walkedtotrigger | startcutscene cut221a | - | depende do jogador: pisar, clicar ou abrir |
 | k#cutbp2#0 | nada | textscreen bpenda; chapter 0 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| k#telbgt#48 | nada | movetocampaign soa | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| k#telbgt#160 | nada | movetocampaign soa | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | kehobrak#0 | global(HOBART_TRANSFORM,MYAREA,0); allegiance | startcutscene kerakrev | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | keldorn#14 | peony vivo; maria vivo; leona vivo; vesper vivo; !global(MariaFight,LOCALS,2); global(TalkedPeony,LOCALS,0); !allegiance; !areatype; inparty; see | startcutscene cut19a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | ketrdoor#0 | global(RINGLUR_FOUND,MYAREA,0); partyhasitem | startcutscene keenddor | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | kryll#1 | allegiance; numberoftimestalkedto; range | startcutscene cutdn2a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| ldpoque1#0 | global(DONE_HERE,LOCALS,0); hppercentlt | startcutscene ldpoquec | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| ldpoque1#1 | global(DONE_HERE,LOCALS,0); hppercentlt | startcutscene ldpoquec | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | lwalpend#0 | nada | startcutscene lwfcedor | - | passo de cena; quem a comeca: lwalpkil#0 |
 | lwalpkil#0 | nada | startcutscene lwpfcrnd; startcutscene lwfcedor; startcutscene lwpfcrnd; startcutscene lwfcedor; startcutscene lwfcealp; startcutscene lwalpend; startcutscene lwfcealp; startcutscene lwfcealp; startcutscene lwfcealp | - | passo de cena; quem a comeca: lwwmovd1#6 |
 | lwkieran#32 | global(CDGloom,MYAREA,2) | startcutscene cdgloom | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
@@ -889,8 +901,8 @@ Gerado por `ferramentas/provar_gatilhos_area.py COPIA DESTINO --md docs/GATILHOS
 | ohhtmbhx#0 | global(OHH_Sleeper,OH7000,0); clicked; range | startcutscene ohhcut02 | - | depende do jogador: pisar, clicar ou abrir |
 | ohhtmbwk#0 | global(OHH_Tombwalking,AR0811,2); global(OHH_cabrina,GLOBAL,0); clicked; range | startcutscene ohhcut01 | - | depende do jogador: pisar, clicar ou abrir |
 | ohnbridg#0 | global(OHN_BRIDGE_NEERA,OH6000,0); global(OHN_BRIDGE_CLEAR,OH6000,0); inparty; range | startcutscene ohncut03 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| ohngncap#0 | ohnettin vivo; ohngnel1 vivo; ohngnel2 vivo; global(OHN_GNOLL_SCENE,LOCALS,0); !statecheck; see | startcutscene ohncut40 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
-| ohnmeret#0 | global(OHN_MER_INTRO,LOCALS,0); areacheck; detect | startcutscene ohncut01 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| ohngncap#0 | ohngnel1 vivo; ohngnel2 vivo; global(OHN_GNOLL_SCENE,LOCALS,0); !statecheck; detect; see | startcutscene ohncut40 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
+| ohnmeret#0 | global(OHN_MER_INTRO,LOCALS,0); global(UV_NEERA_CENA,AR0500,1); areacheck; detect; or | startcutscene ohncut01 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | ohrssm01#0 | rasaad vivo; global(OHRCUT01,AR2000,0); range | startcutscene ohrcut01 | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | pc_5200a#0 | nada | startcutscene iwa5200a | - | roteiro de criatura ou do jogo todo, fora do disparo por area |
 | pirmur04#2 | global(SleepingPotionPlot,GLOBAL,2); detect | startcutscene cut46c | - | roteiro de criatura ou do jogo todo, fora do disparo por area |

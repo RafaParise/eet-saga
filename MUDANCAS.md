@@ -4,6 +4,16 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P285: a casa de Vulova e três pares do primeiro jogo lidos; 57 de 110
+- Fala de 27/12 registrada: teste velho parado
+- P53: motivo escrito nas 148 células que entraram depois; Conjurador aprende o Olho do Mago (para a próxima leva)
+- P285: seis casos dos guias lidos no jogo (Saradush, Szass Tam, Korkorran, armadura de pele, Olho do Dragão, Xvim); 55 de 110
+- Queda das 14h43 resolvida (era da prova)
+- P285: quatro casos do Icewind Dale lidos no jogo (lâmina de Aihonen, Vera e Kerish, Poquelin, ilha do Grande Wyrm); 49 de 110
+- P169: 211 de 211 gatilhos de area dispararam; a prova não rearma cena que ja corre (era a queda das 14h43) e chega ao bd7100 no capítulo 9
+- P285: escudos de Llew e Nym lidos no jogo (3 dias os dois, nada se perde)
+- Caso sem ouro na prova do Rupert
+- Conferidor da história: ALTER_TRANS sem texto não é troca de fala; auditoria abre o $HOME; motivo de escopo dos martelos
 - P234 fechado: 19 casas para a equipe, com foto
 - Componente 1980: os oito martelos do Icewind Dale 2 voam certo e não ferem a equipe (P298)
 - P126 e P134 fechados na versão final com foto
@@ -204,7 +214,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P174: diário que fechava a missão para sempre, Sete Sois, página das magias e força no arremesso (1630); P227 a P230 registrados: equipe com 8 e familiares
 - P169: Irenicus no Inferno, um golpe por combate: fim em 7 de 15 no jogo como esta, 16 de 16 com HPLT 8 (1550, fora do tp2)
 - P174: prova em jogo dos templos do Icewind Dale (1600) e as duas filas
-- P174: templos do Icewind Dale 1 e 2 vendiam a magia errada (1600); descrição das magias iw*; a prova da Torre de Vigia contava estatua do mapa como monstro novo
+- P174: templos do Icewind Dale 1 e 2 vendiam a magia errada (1600); descrição das magias iw*; a prova da Torre de Vigia contava estátua do mapa como monstro novo
 - Conferir dos defeitos conhecidos na auditoria; candidata do 1540 lida em 0
 - P169: Irenicus sem o fim em 5 de 32 combates com a vida baixa (0 de 32 com HPLT 8)
 - P174: Black Pits inteiro medido, nada a consertar; IWD2 em parte. P184: guia com mais 16 missões (224). P177: a prova da Mão clicava na porta errada
@@ -373,7 +383,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Falta a celula do Rupert nos Fossos Negros
 - Nota do bp2
 - Tinta corrigida
-- 1110 a 1140 na copia: ícones, cursores, elmos e bordao, surto de cor (P121, P106, P129, P146); formas do druida em foto (P94)
+- 1110 a 1140 na copia: ícones, cursores, elmos e bordão, surto de cor (P121, P106, P129, P146); formas do druida em foto (P94)
 - Prova_criacao_iwd2: CAMPANHA=bp1|bp2 cria nos Fossos Negros, e reprova quando a partida não entra no jogo
 - Foto_jogo: quando a prova para num log que não vem, guarda a tela em que parou (parou.png)
 - Prova em jogo das canções do Icewind Dale nos bardos recrutados (P94)

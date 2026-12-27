@@ -189,5 +189,231 @@
   "BP": "impossivel: nenhum dos itens inacabados e dos Fossos Negros (lista inteira em docs/ITENS-INACABADOS.md, 25/12)",
   "IWD1": "vale: a triagem dos 442 itens sem fonte nao achou nenhum do Icewind Dale por terminar; as pocoes e a pedra vao com a equipe",
   "IWD2": "similar: os dez do Icewind Dale 2 ja foram terminados pelo UNIVO_EET 800"
+ },
+ "UNIVO_EET:1130": {
+  "BP": "vale: é desenho do elmo e do bordão no boneco, o mesmo em qualquer jogo",
+  "BG1": "vale: é desenho do elmo e do bordão no boneco, o mesmo em qualquer jogo",
+  "SoD": "vale: é desenho do elmo e do bordão no boneco, o mesmo em qualquer jogo",
+  "BG2": "vale: é desenho do elmo e do bordão no boneco, o mesmo em qualquer jogo",
+  "ToB": "vale: é desenho do elmo e do bordão no boneco, o mesmo em qualquer jogo",
+  "IWD2": "vale: é desenho do elmo e do bordão no boneco, o mesmo em qualquer jogo"
+ },
+ "UNIVO_EET:1240": {
+  "BG1": "impossivel: o componente é o monte do começo dos dois Fossos Negros; os outros jogos não começam em arena",
+  "SoD": "impossivel: o componente é o monte do começo dos dois Fossos Negros; os outros jogos não começam em arena",
+  "BG2": "impossivel: o componente é o monte do começo dos dois Fossos Negros; os outros jogos não começam em arena",
+  "ToB": "impossivel: o componente é o monte do começo dos dois Fossos Negros; os outros jogos não começam em arena",
+  "IWD1": "impossivel: o componente é o monte do começo dos dois Fossos Negros; os outros jogos não começam em arena",
+  "IWD2": "impossivel: o componente é o monte do começo dos dois Fossos Negros; os outros jogos não começam em arena"
+ },
+ "UNIVO_EET:1260": {
+  "BP": "vale: os itens consertados e as linhas do sorteio são gerais, e o item vai com a equipe",
+  "BG1": "vale: os itens consertados e as linhas do sorteio são gerais, e o item vai com a equipe",
+  "SoD": "vale: os itens consertados e as linhas do sorteio são gerais, e o item vai com a equipe",
+  "BG2": "vale: os itens consertados e as linhas do sorteio são gerais, e o item vai com a equipe",
+  "ToB": "vale: os itens consertados e as linhas do sorteio são gerais, e o item vai com a equipe"
+ },
+ "UNIVO_EET:1270": {
+  "BP": "vale: o conserto é no item, que vai com a equipe",
+  "ToB": "vale: o conserto é no item, que vai com a equipe"
+ },
+ "UNIVO_EET:1290": {
+  "BP": "vale: o conserto é no item e na magia, que vão com a equipe; o golpe da sombra é só da criatura de Dragonspear",
+  "BG1": "vale: o conserto é no item e na magia, que vão com a equipe; o golpe da sombra é só da criatura de Dragonspear",
+  "BG2": "vale: o conserto é no item e na magia, que vão com a equipe; o golpe da sombra é só da criatura de Dragonspear",
+  "ToB": "vale: o conserto é no item e na magia, que vão com a equipe; o golpe da sombra é só da criatura de Dragonspear",
+  "IWD1": "vale: o conserto é no item e na magia, que vão com a equipe; o golpe da sombra é só da criatura de Dragonspear"
+ },
+ "UNIVO_EET:1300": {
+  "BP": "vale: a bolsa vai com a equipe, e a placa é da janela dela",
+  "BG1": "vale: a bolsa vai com a equipe, e a placa é da janela dela",
+  "SoD": "vale: a bolsa vai com a equipe, e a placa é da janela dela",
+  "BG2": "vale: a bolsa vai com a equipe, e a placa é da janela dela",
+  "ToB": "vale: a bolsa vai com a equipe, e a placa é da janela dela"
+ },
+ "UNIVO_EET:1200": {
+  "ToB": "vale: o item gigante vai com a equipe, e o desenho é o mesmo"
+ },
+ "UNIVO_EET:1310": {
+  "BP": "similar: os trolls daqui já caem no golpe pelo anel do próprio jogo, o TROLLREG, que serviu de modelo",
+  "BG1": "similar: os trolls daqui já caem no golpe pelo anel do próprio jogo, o TROLLREG, que serviu de modelo",
+  "SoD": "similar: os trolls daqui já caem no golpe pelo anel do próprio jogo, o TROLLREG, que serviu de modelo",
+  "BG2": "similar: os trolls daqui já caem no golpe pelo anel do próprio jogo, o TROLLREG, que serviu de modelo",
+  "ToB": "similar: os trolls daqui já caem no golpe pelo anel do próprio jogo, o TROLLREG, que serviu de modelo",
+  "IWD2": "similar: os trolls do Icewind Dale 2 já usam o TROLLREG do BG2 (fichas 30* e 61* lidas em 27/12)"
+ },
+ "UNIVO_EET:1320": {
+  "BG1": "vale: quem tirava os poderes era só a abertura do Black Pits 2; sem essa linha eles seguem aqui",
+  "SoD": "vale: quem tirava os poderes era só a abertura do Black Pits 2; sem essa linha eles seguem aqui",
+  "ToB": "vale: quem tirava os poderes era só a abertura do Black Pits 2; sem essa linha eles seguem aqui",
+  "IWD1": "vale: quem tirava os poderes era só a abertura do Black Pits 2; sem essa linha eles seguem aqui"
+ },
+ "UNIVO_EET:1330": {
+  "BP": "impossivel: os Fossos Negros são campanha avulsa, sem a cena que leva a Dragonspear"
+ },
+ "UNIVO_EET:1380": {
+  "IWD1": "vale: as formas e as resistências são da classe e vão com o druida",
+  "IWD2": "vale: as formas e as resistências são da classe e vão com o druida"
+ },
+ "UNIVO_EET:1410": {
+  "BP": "impossivel: os baús são da masmorra do Irenicus (AR0602), só do BG2",
+  "BG1": "impossivel: os baús são da masmorra do Irenicus (AR0602), só do BG2",
+  "SoD": "impossivel: os baús são da masmorra do Irenicus (AR0602), só do BG2",
+  "ToB": "impossivel: os baús são da masmorra do Irenicus (AR0602), só do BG2",
+  "IWD1": "impossivel: os baús são da masmorra do Irenicus (AR0602), só do BG2",
+  "IWD2": "impossivel: os baús são da masmorra do Irenicus (AR0602), só do BG2"
+ },
+ "UNIVO_EET:1420": {
+  "BP": "impossivel: os Fossos Negros são campanha avulsa, sem a Ilha Misteriosa nem a Bodhi"
+ },
+ "UNIVO_EET:1430": {
+  "BP": "impossivel: a Liga dos Mercadores e os doppelgangers do Stratagems são do capítulo 5 do BG1",
+  "SoD": "impossivel: a Liga dos Mercadores e os doppelgangers do Stratagems são do capítulo 5 do BG1",
+  "BG2": "impossivel: a Liga dos Mercadores e os doppelgangers do Stratagems são do capítulo 5 do BG1",
+  "ToB": "impossivel: a Liga dos Mercadores e os doppelgangers do Stratagems são do capítulo 5 do BG1",
+  "IWD1": "impossivel: a Liga dos Mercadores e os doppelgangers do Stratagems são do capítulo 5 do BG1",
+  "IWD2": "impossivel: a Liga dos Mercadores e os doppelgangers do Stratagems são do capítulo 5 do BG1"
+ },
+ "UNIVO_EET:1460": {
+  "BP": "impossivel: os Fossos Negros são campanha avulsa, sem as derrotas de Dragonspear nem a licença de Athkatla"
+ },
+ "UNIVO_EET:1470": {
+  "BP": "impossivel: os três defeitos são de lugares do BG1, de Dragonspear e do BG2 (Candlekeep, esgoto, Halatathlaer)",
+  "ToB": "impossivel: os três defeitos são de lugares do BG1, de Dragonspear e do BG2 (Candlekeep, esgoto, Halatathlaer)",
+  "IWD1": "impossivel: os três defeitos são de lugares do BG1, de Dragonspear e do BG2 (Candlekeep, esgoto, Halatathlaer)",
+  "IWD2": "impossivel: os três defeitos são de lugares do BG1, de Dragonspear e do BG2 (Candlekeep, esgoto, Halatathlaer)"
+ },
+ "UNIVO_EET:1480": {
+  "BP": "impossivel: as conversas são do Icewind Dale 1, o único Icewind Dale com o EE Fixpack de onde vieram os consertos",
+  "BG2": "impossivel: as conversas são do Icewind Dale 1, o único Icewind Dale com o EE Fixpack de onde vieram os consertos",
+  "ToB": "impossivel: as conversas são do Icewind Dale 1, o único Icewind Dale com o EE Fixpack de onde vieram os consertos",
+  "IWD2": "impossivel: as conversas são do Icewind Dale 1, o único Icewind Dale com o EE Fixpack de onde vieram os consertos"
+ },
+ "UNIVO_EET:1570": {
+  "BP": "impossivel: o Guello e o Abismo de Dorn são do Icewind Dale 1",
+  "BG1": "impossivel: o Guello e o Abismo de Dorn são do Icewind Dale 1",
+  "SoD": "impossivel: o Guello e o Abismo de Dorn são do Icewind Dale 1",
+  "BG2": "impossivel: o Guello e o Abismo de Dorn são do Icewind Dale 1",
+  "ToB": "impossivel: o Guello e o Abismo de Dorn são do Icewind Dale 1",
+  "IWD2": "impossivel: o Guello e o Abismo de Dorn são do Icewind Dale 1"
+ },
+ "UNIVO_EET:1590": {
+  "BP": "impossivel: os defeitos são da Torre de Vigia, do Defensor Anão no BG1 e do calendário do Icewind Dale 2",
+  "IWD1": "impossivel: os defeitos são da Torre de Vigia, do Defensor Anão no BG1 e do calendário do Icewind Dale 2",
+  "IWD2": "vale: é daqui o terceiro conserto: o calendário D5IWYRS, tabela que o instalador esquecia de copiar"
+ },
+ "UNIVO_EET:1600": {
+  "BP": "impossivel: o defeito é dos pacotes de loja do Icewind Dale 1 e 2, que usavam o número da magia no jogo de 2000",
+  "BG2": "impossivel: o defeito é dos pacotes de loja do Icewind Dale 1 e 2, que usavam o número da magia no jogo de 2000",
+  "ToB": "impossivel: o defeito é dos pacotes de loja do Icewind Dale 1 e 2, que usavam o número da magia no jogo de 2000"
+ },
+ "UNIVO_EET:1550": {
+  "BP": "impossivel: o golpe final no Irenicus é o fim do BG2",
+  "ToB": "impossivel: o golpe final no Irenicus é o fim do BG2",
+  "IWD1": "impossivel: o golpe final no Irenicus é o fim do BG2",
+  "IWD2": "impossivel: o golpe final no Irenicus é o fim do BG2"
+ },
+ "UNIVO_EET:1580": {
+  "IWD1": "similar: UNIVO_EET 1530 (consertos_sem_versao.tph, item 6): o mesmo conserto para os inimigos do Icewind Dale 1",
+  "BP": "impossivel: o defeito nasce de converter o NearestPC dos roteiros do Icewind Dale",
+  "BG1": "impossivel: o defeito nasce de converter o NearestPC dos roteiros do Icewind Dale",
+  "SoD": "impossivel: o defeito nasce de converter o NearestPC dos roteiros do Icewind Dale",
+  "BG2": "impossivel: o defeito nasce de converter o NearestPC dos roteiros do Icewind Dale",
+  "ToB": "impossivel: o defeito nasce de converter o NearestPC dos roteiros do Icewind Dale"
+ },
+ "UNIVO_EET:1680": {
+  "BP": "impossivel: é a cena de abertura de Dragonspear, no palácio",
+  "ToB": "impossivel: é a cena de abertura de Dragonspear, no palácio",
+  "IWD1": "impossivel: é a cena de abertura de Dragonspear, no palácio",
+  "IWD2": "impossivel: é a cena de abertura de Dragonspear, no palácio"
+ },
+ "UNIVO_EET:1360": {
+  "BP": "vale: o talento mora na pessoa, e a janela abre na ficha em qualquer jogo",
+  "BG1": "vale: o talento mora na pessoa, e a janela abre na ficha em qualquer jogo",
+  "SoD": "vale: o talento mora na pessoa, e a janela abre na ficha em qualquer jogo",
+  "BG2": "vale: o talento mora na pessoa, e a janela abre na ficha em qualquer jogo",
+  "ToB": "vale: o talento mora na pessoa, e a janela abre na ficha em qualquer jogo",
+  "IWD1": "vale: o talento mora na pessoa, e a janela abre na ficha em qualquer jogo"
+ },
+ "UNIVO_EET:1650": {
+  "BP": "vale: a barra é da interface, a mesma em todos os jogos, e aparece onde houver convidado",
+  "ToB": "vale: a barra é da interface, a mesma em todos os jogos, e aparece onde houver convidado",
+  "IWD1": "vale: a barra é da interface, a mesma em todos os jogos, e aparece onde houver convidado",
+  "IWD2": "vale: a barra é da interface, a mesma em todos os jogos, e aparece onde houver convidado"
+ },
+ "UNIVO_EET:1660": {
+  "BP": "impossivel: nenhuma das 10 áreas dos Fossos Negros tem ponto de sorteio (lidas em 27/12): as lutas são marcadas uma a uma"
+ },
+ "UNIVO_EET:1720": {
+  "BP": "impossivel: os Fossos Negros não têm viagem, e a emboscada é de estrada"
+ },
+ "UNIVO_EET:1700": {
+  "BP": "impossivel: os Fossos Negros são campanha avulsa, sem passagem de um jogo ao outro",
+  "IWD1": "impossivel: o EET só destruía o familiar na chegada ao BG2 (AR0602) e ao Trono (AR4000): aqui não há o que consertar",
+  "IWD2": "impossivel: o EET só destruía o familiar na chegada ao BG2 (AR0602) e ao Trono (AR4000): aqui não há o que consertar"
+ },
+ "UNIVO_EET:1740": {
+  "BP": "vale: o item é geral: o machado que a equipe leva é o mesmo em qualquer jogo",
+  "BG1": "vale: o item é geral: o machado que a equipe leva é o mesmo em qualquer jogo",
+  "SoD": "vale: o item é geral: o machado que a equipe leva é o mesmo em qualquer jogo",
+  "BG2": "vale: o item é geral: o machado que a equipe leva é o mesmo em qualquer jogo",
+  "ToB": "vale: o item é geral: o machado que a equipe leva é o mesmo em qualquer jogo"
+ },
+ "UNIVO_EET:1750": {
+  "SoD": "impossivel: nenhum lugar daqui entra nas viagens de ida e volta de Icewind Dale",
+  "ToB": "impossivel: nenhum lugar daqui entra nas viagens de ida e volta de Icewind Dale",
+  "BP": "impossivel: os Fossos Negros são campanha avulsa, sem viagem a Icewind Dale"
+ },
+ "UNIVO_EET:1820": {
+  "SoD": "impossivel: nenhum lugar daqui entra nas viagens de ida e volta de Icewind Dale",
+  "ToB": "impossivel: nenhum lugar daqui entra nas viagens de ida e volta de Icewind Dale",
+  "BP": "impossivel: os Fossos Negros são campanha avulsa, sem viagem a Icewind Dale"
+ },
+ "UNIVO_EET:1940": {
+  "SoD": "impossivel: nenhum lugar daqui entra nas viagens de ida e volta de Icewind Dale",
+  "ToB": "impossivel: nenhum lugar daqui entra nas viagens de ida e volta de Icewind Dale",
+  "BP": "impossivel: os Fossos Negros são campanha avulsa, sem viagem a Icewind Dale"
+ },
+ "UNIVO_EET:1780": {
+  "BP": "impossivel: os Fossos Negros são campanha avulsa, sem viagem a Icewind Dale"
+ },
+ "UNIVO_EET:1770": {
+  "BP": "impossivel: quem apagava as anotações eram os roteiros de vitória dos dois Icewind Dale (ID1105, ID9603, IW6300)",
+  "BG1": "impossivel: quem apagava as anotações eram os roteiros de vitória dos dois Icewind Dale (ID1105, ID9603, IW6300)",
+  "SoD": "impossivel: quem apagava as anotações eram os roteiros de vitória dos dois Icewind Dale (ID1105, ID9603, IW6300)",
+  "BG2": "impossivel: quem apagava as anotações eram os roteiros de vitória dos dois Icewind Dale (ID1105, ID9603, IW6300)",
+  "ToB": "impossivel: quem apagava as anotações eram os roteiros de vitória dos dois Icewind Dale (ID1105, ID9603, IW6300)"
+ },
+ "UNIVO_EET:1830": {
+  "BP": "impossivel: o baú é o do palácio, na abertura de Dragonspear",
+  "ToB": "impossivel: o baú é o do palácio, na abertura de Dragonspear",
+  "IWD1": "similar: UNIVO_EET 1780: na ida a Icewind Dale o que o convidado leva também fica no baú da equipe",
+  "IWD2": "similar: UNIVO_EET 1780: na ida a Icewind Dale o que o convidado leva também fica no baú da equipe"
+ },
+ "UNIVO_EET:1920": {
+  "BP": "impossivel: a mina da Floresta do Manto e o Davaeorn são do capítulo 4 do BG1",
+  "SoD": "impossivel: a mina da Floresta do Manto e o Davaeorn são do capítulo 4 do BG1",
+  "BG2": "impossivel: a mina da Floresta do Manto e o Davaeorn são do capítulo 4 do BG1",
+  "ToB": "impossivel: a mina da Floresta do Manto e o Davaeorn são do capítulo 4 do BG1",
+  "IWD1": "impossivel: a mina da Floresta do Manto e o Davaeorn são do capítulo 4 do BG1",
+  "IWD2": "impossivel: a mina da Floresta do Manto e o Davaeorn são do capítulo 4 do BG1"
+ },
+ "UNIVO_EET:1690": {
+  "BP": "impossivel: nenhuma morte dos Fossos Negros soma conta que outro roteiro leia: os 15 blocos com Die() só fazem efeito visual, aranhas ou despedida (lidos em 27/12)"
+ },
+ "UNIVO_EET:1930": {
+  "BP": "impossivel: a leitura de todas as criaturas (chefes_morte_subita.py, 27/12) só acusou chefes dos dois Icewind Dale",
+  "BG1": "impossivel: a leitura de todas as criaturas (chefes_morte_subita.py, 27/12) só acusou chefes dos dois Icewind Dale",
+  "SoD": "impossivel: a leitura de todas as criaturas (chefes_morte_subita.py, 27/12) só acusou chefes dos dois Icewind Dale",
+  "BG2": "impossivel: a leitura de todas as criaturas (chefes_morte_subita.py, 27/12) só acusou chefes dos dois Icewind Dale",
+  "ToB": "impossivel: a leitura de todas as criaturas (chefes_morte_subita.py, 27/12) só acusou chefes dos dois Icewind Dale"
+ },
+ "UNIVO_EET:1980": {
+  "BP": "vale: o conserto é no martelo, que vai com a equipe",
+  "BG1": "vale: o conserto é no martelo, que vai com a equipe",
+  "SoD": "vale: o conserto é no martelo, que vai com a equipe",
+  "BG2": "vale: o conserto é no martelo, que vai com a equipe",
+  "ToB": "vale: o conserto é no martelo, que vai com a equipe",
+  "IWD1": "vale: o conserto é no martelo, que vai com a equipe"
  }
 }

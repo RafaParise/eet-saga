@@ -6,7 +6,7 @@ Uso: python3 provas_da_telemetria.py estado COPIA             o que passou, falh
      python3 provas_da_telemetria.py rodar COPIA leitura      só as que não abrem o jogo (~1 min, sem vaga)
      python3 provas_da_telemetria.py rodar COPIA [NOME ...]   as que faltam, ou as nomeadas (~1 h tudo; pôr por systemd-run)
 Saída 0 = todas em 0; 1 = alguma falhou; 2 = falta rodar
-FORA daqui, por escolha: provar_estresse_feiticos.py (P180), que ARMA a cópia e estragaria a medida das outras: roda por último, numa cópia só dela; foto_diario.py (P232), que pede olho na foto.
+FORA daqui, por escolha (as duas num comando: provas_de_fora.py): provar_estresse_feiticos.py (P180), que ARMA a cópia e estragaria a medida das outras: roda por último, numa cópia só dela; foto_diario.py (P232), que pede olho na foto.
 """
 import re
 import subprocess
@@ -28,6 +28,7 @@ TODAS = {
     "bugs": ("P175", False, E / "bugs_conhecidos.py", ["conferir", "{C}"]),
     "foruns": ("P175", False, E / "conferir_foruns.py", ["{C}"]),
     "combinacoes": ("P176", False, "combinacoes_de_mods.py", ["{C}"]),
+    "listas": ("P165", False, "listas_sem_guarda.py", ["{C}"]),  # clique fora das linhas
     "chefes": ("P169", False, "provas_da_telemetria.py", ["chefes", "{C}"]),  # so reprova nome fora de CHEFES_LIDOS
     "livros": ("P233", False, E / "livros_da_saga.py", ["{C}", "--conferir"]),
     "prisao": ("P175", True, "provar_prisao_candlekeep.py", ["{C}", "{D}"]),

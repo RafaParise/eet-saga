@@ -38,3 +38,9 @@ def test_devolve_mesmo_com_erro(tmp_path, monkeypatch):
     mudou = {n for n in vistos if vistos[n] != antes.get(n)}
     assert mudou and all(struct.unpack_from("<H", vistos[n], 0x0A)[0] == 2 for n in mudou)
     assert {x.name: x.read_bytes() for x in (tmp_path / "override").iterdir()} == antes
+
+
+@pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
+def test_nome_errado_nao_vira_prova():
+    with pytest.raises(SystemExit, match="sling01"):
+        p.main([str(JOGO), "x", "--arma", "sling01", "--municao", "bull01,bull02,bull03,bull04"])

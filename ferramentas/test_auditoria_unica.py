@@ -53,6 +53,13 @@ def test_le_as_listas_do_provar_final(eet):
     assert a.provas() == ["lote", "passagem", "surtos"]
 
 
+def test_caminho_com_home_chega_aberto(eet, monkeypatch, tmp_path):
+    (a.RAIZ / "ferramentas/le.py").write_text("import sys\nprint(open(sys.argv[1]).read())\n")
+    (tmp_path / "x.txt").write_text("0 defeitos")
+    monkeypatch.setenv("HOME", str(tmp_path))
+    assert a.conferir("le", 'le.py "$HOME/x.txt"', eet, tmp_path)[1] == "passou"
+
+
 def test_tudo_certo_sai_0_e_o_que_nao_da_aparece(eet, tmp_path):
     assert roda(eet, "--md", str(tmp_path / "r.md")) == 0
     assert "P1: som: só o ouvido dele" in (tmp_path / "r.md").read_text()

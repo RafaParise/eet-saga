@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """provar_rupert.py - P128, P131, P132 numa COPIA: a janela do Rupert, clicada de verdade, e o que ficou no save.
 
-  python3 ferramentas/provar_rupert.py COPIA [DESTINO] [--casos fala,fala2,fala3,fala4,pinta,troca,leva] [--so-comparar]
+  python3 ferramentas/provar_rupert.py COPIA [DESTINO] [--casos fala,fala2,fala3,fala4,pinta,troca,leva,pobre] [--so-comparar]
 Casos (partidas ao mesmo tempo, ~2 min; fala2 a fala4 = os vendedores do BG2 e do ToB): fala = a conversa com o Rupert abre a janela e Cancelar nao cobra; pinta = Imoen, a segunda da equipe, pintada na hora; troca = o mesmo com a Imoen posta na frente dos retratos;
-leva = compra duas tintas (uma dele e uma cor nova), Cancelar guarda, usar gasta. Ouro, mochila e cores conferidos no save. As fotos ficam em DESTINO/CASO.
+leva = compra duas tintas (uma dele e uma cor nova), Cancelar guarda, usar gasta; pobre = 130 de ouro para sete partes de 20: a janela diz quanto falta, e nem Pintar nem Levar funcionam. Ouro, mochila e cores conferidos no save. As fotos ficam em DESTINO/CASO.
 """
 import argparse
 import struct
@@ -54,6 +54,8 @@ CASOS = {
               (1500, "worldScreen:SwapPortraits(0,1)"), (500, "uvLog('retratos ' .. uvAparNaVaga(0) .. '/' .. uvAparNaVaga(1))"), (6000, LOJA),
               (200, marca((1, 200), (3, 40), (5, 96), (7, 47)) + TEXTO), (9000, "uvLog('marcou')"),
               (3000, "uvLog('fechou ' .. tostring(uvModo == nil and e:GetActiveEngine() == worldScreen) .. ' ouro ' .. game:GetPartyGold())"), (4000, 'uvLog("conversa")'), *[(1300, RESPONDE)] * 8, (4000, 'uvLog("conversou")'), (6000, SALVA), (500, "uvLog('fim')")],
+    "pobre": [(1500, "uvLog('ouro ' .. game:GetPartyGold())"), (2500, LOJA), (200, marca(*((i, 40) for i in range(1, 8))) + TEXTO), (9000, "uvLog('marcou')"),
+              (6000, TEXTO), (500, "uvLog('clicou')"), (6000, "uvLog('fechou ' .. tostring(uvModo == nil) .. ' ouro ' .. game:GetPartyGold())"), (3500, SALVA), (500, "uvLog('fim')")],
 }
 for _n in (2, 3, 4):  # os outros vendedores da saga: BG2, Saradush e Amkethran (este, a Claire Awl); mesma loja, conversa propria
     CASOS[f"fala{_n}"] = [(ms, x.replace('"JL#RUPRT",Myself', f'"JL#RUPR{_n}",Myself')) for ms, x in CASOS["fala"]]
@@ -64,6 +66,7 @@ PASSOS = {
     "troca": f"log:UVREF.marcou espera:1 foto:marcado {PINTA} {p.FIM} foto:depois saves:save,1",
     "leva": f"log:UVREF.marcou espera:1 foto:marcado {LEVA} espera:1 foto:levou {CANCELA} log:UVREF.fechou log:UVREF.descricao espera:0.5 foto:descricao {USAR} foto:usando {CANCELA} "
             f"log:UVREF.de.novo espera:0.5 {USAR} {PINTA} {p.FIM} foto:depois saves:save,2",
+    "pobre": f"log:UVREF.marcou espera:1 foto:marcado {PINTA} espera:0.5 {LEVA} log:UVREF.clicou foto:clicou {CANCELA} {p.FIM} foto:depois saves:save,1",
 }
 PASSOS |= {f"fala{n}": PASSOS["fala"] for n in (2, 3, 4)}
 
@@ -88,12 +91,12 @@ def conferir(nome, linhas, destino):
     if not any(x.startswith("fechou true") for x in linhas):
         out.append("a janela ou a loja nao fechou")
     gasto = {"pinta": 80, "troca": 80, "leva": 40}.get(nome, 0)
-    tem = 630 + (2 if nome in ('pinta', 'troca') else 0)  # RICO loga antes de o ouro chegar
+    tem = 130 if nome == "pobre" else 630 + (2 if nome in ('pinta', 'troca') else 0)  # RICO loga antes de o ouro chegar
     if nome.startswith("fala"):
         out += [] if ouro.get("fechou") == tem else [f"ouro: {ouro}, esperado {tem}"]
         return out + ([] if "fala achada" in linhas else ["a fala nova nao apareceu"])
     saves = sorted(q.lidos(destino / nome), key=lambda g: struct.unpack_from("<I", g, 8)[0])
-    n = {"pinta": 1, "troca": 1, "leva": 2}[nome]
+    n = {"pinta": 1, "troca": 1, "leva": 2, "pobre": 1}[nome]
     if len(saves) != n + 1:  # a partida de onde se partiu tambem esta na pasta
         return out + [f"{len(saves) - 1} saves"]
     saves = saves[1:]
@@ -106,6 +109,11 @@ def conferir(nome, linhas, destino):
         imoen = t.pop("IMOEN2", None)
         out += [] if imoen == {0: [96], 2: [40], 5: [47], 6: [200]} else [f"cores da Imoen {imoen}"]
         out += [f"pintou quem nao devia: {k or 'protagonista'} {v}" for k, v in t.items() if v]
+    elif nome == "pobre":
+        avisos = [x for x in linhas if x.startswith("janela ")]
+        out += [] if len(avisos) == 2 and all(x.startswith("janela true") and "7 partes, 140 de ouro. Faltam 10." in x for x in avisos) else [f"aviso de falta de ouro: {avisos}"]
+        cre = q.protagonista(saves[0])
+        out += [] if not itens(cre) and not tintas(cre) else [f"levou ou pintou sem ouro: {itens(cre)} {tintas(cre)}"]
     elif nome == "pinta":
         eq = equipe(saves[0])
         lidas = next((list(map(int, x.split()[1:])) for x in linhas if x.startswith("cores ")), [])
