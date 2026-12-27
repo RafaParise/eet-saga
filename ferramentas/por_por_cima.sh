@@ -1,6 +1,7 @@
 #!/bin/bash
 # por_por_cima.sh COPIA COMPONENTE... - poe componentes do univo_eet POR CIMA de uma montagem pronta e audita. So para quem nao precisa vir antes do 1690 nem da pintura: tirar o 1690 reporia a pintura (~36 min).
 # Guarda antes uma copia instantanea (COPIA-antes) e copia so o tp2, os textos e os lib/ do git que mudaram: os lib/ gerados na montagem ficam. ~20 min, em systemd-run. Saida 0 = instalado, sem aviso, e auditoria em 0.
+# `modelos` no lugar de um numero = os 16 corpos do parise-linux (P104, modelos_por_cima.py, componente proprio univo_modelos #0; pede os numeros 235 a 250 no docs/modelos-marca.json).
 # Desfazer: apagar a COPIA e renomear a COPIA-antes.
 set -u
 {
@@ -16,6 +17,7 @@ cp "$M/univo_eet.tp2" "$C/univo_eet/" && cp "$M/tra/pt_br/setup.tra" "$C/univo_e
 for n in "$@"; do for l in $(sed -n "/^BEGIN .*DESIGNATED $n /,/^BEGIN /p" "$M/univo_eet.tp2" | sed '1!{/^BEGIN /d}' | grep -oE '^INCLUDE ~univo_eet/lib/[^~]+' | sed 's/.*lib.//'); do cp "$M/lib/$l" "$C/univo_eet/lib/" || exit 2; done; done
 python3 "$E/grafia_override.py" "$C" --desfazer | tail -1
 for n in "$@"; do
+  if [ "$n" = modelos ]; then python3 "$E/modelos_por_cima.py" instalar "$C" --aplicar || { echo "PAROU nos modelos"; exit 1; }; continue; fi
   L=$A/weidu-$(basename "$C")-$n.log
   (cd "$C" && ./weidu univo_eet/univo_eet.tp2 --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --language 0 --force-install "$n" </dev/null) > "$L" 2>&1; r=$?
   grep -E "ERROR|Fatal|WARN|PARSE|SUCCESS" "$L" | cut -c1-200 | head -5
@@ -24,6 +26,7 @@ done
 python3 "$E/grafia_override.py" "$C" --aplicar | tail -1
 echo "COMPONENTES $antes antes, $(grep -c '^~' "$C/WeiDU.log") agora"
 ruim=0
+case " $* " in *" modelos "*) python3 "$E/modelos_por_cima.py" conferir "$C" || ruim=1 ;; esac
 "$HOME/.cache/eet-vaga.sh" python3 "$F/foto_jogo.py" "$C" "$Q/abre" $(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import foto_jogo; print(foto_jogo.MENU)' "$F") foto:menu > "$Q/abre.txt" 2>&1 || ruim=1; echo "abre: ruim $ruim"
 JOGO=$C bash "$F/provar_final.sh" leitura > "$Q/leitura.txt" 2>&1 || ruim=1
 for x in "interface python3 $F/iwd2_ui.py conferir" "bolsa python3 $E/gerar_pintura_bolsa.py conferir" "passagens-fim python3 $F/conferir_passagens.py" "salvaguarda-fim python3 $E/salvaguarda_bhaal.py medir"; do

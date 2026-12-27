@@ -4,6 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P276 com três regras lidas no executável; Legado não se perde ao recarregar
+- Univo P285: docs/O-QUE-SE-PERDE.md gerado do jogo: 32 prazos com perda e 13 escolhas que fecham missão
+- Univo P285: as 34 missões que se excluem têm todas veredito
+- P104: os 16 corpos entram por cima da congelada, encadeados depois do 1960
+- Pedidos: vida do familiar decidida
+- 1960 auditado em 0
+- Pedidos: duvida sobre a vida do familiar triada
 - Vaca: o Vigilante batia no alvo da prova
 - 1960 com etiqueta própria (repetia a do 780), e teste que pega repetição
 - Limite do save em andamento
@@ -86,7 +93,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 1780 (convidados sem nada nos Vales) no mod; bloco 91 curto, no lugar da corrente 17 a 90
 - P287: conceito do adivinho novo, com regra e fonte de cada ponto; espera aprovacao
 - Provar_volta_mapa: a saida de Athkatla e o arco do portão (celulas 14 do mapa de busca)
-- Provar_cena_chegada --inicio: a interface some com um Escape logo apos a cena (P50); provar_volta_mapa: do BG2 a Nashkel pelo mapa (P284), falta a partida
+- Provar_cena_chegada --inicio: a interface some com um Escape logo após a cena (P50); provar_volta_mapa: do BG2 a Nashkel pelo mapa (P284), falta a partida
 - Pontos_sem_volta: que passagem não tem volta e o que os roteiros fecham no mapa, lido do jogo (P284, P285)
 - Bloco 90: emboscadas ainda sem prova, prazo de leitura
 - P286: falas do Maladernoth reescritas, com fonte de cada fato; espera a aprovacao do Rafael
@@ -408,7 +415,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P145: 31 transformacoes ida e volta em 0; P144: lobisomem femea a partir do original
 - Corpos das racas: montagem, prova em jogo e ligação com a janela; P145: a forma volta por poder ou Dissipar Magia; P138: relatorio dos feiticos
 - P141: régua dos kits (urso, mago desvairado, discípulo do dragão); gerador de corpos por raça e sexo
-- P140: 49 duplas em 0; P119/P134/P143/P144: cabecas próprias por raça e sexo
+- P140: 49 duplas em 0; P119/P134/P143/P144: cabeças próprias por raça e sexo
 - P146: tabela do surto linha a linha e petrificação
 - P138: 21 números de item que so a traducao errava
 - P130: ficha de desenho de todos os itens visíveis

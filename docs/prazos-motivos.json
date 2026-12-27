@@ -1,0 +1,393 @@
+{
+ "_leia": "P285: leitura dos prazos do prazos_das_missoes.py na _prova-congelada, 27/12/2026. [perde|anda, jogo, o que o jogador tem de fazer, o que acontece quando vence]. anda = vence e nada se perde. Os dias NÃO ficam aqui: saem do jogo.",
+ "coran": [
+  "perde",
+  "Baldur's Gate",
+  "Coran no grupo sem caçar os wyverns",
+  "sai do grupo e vai embora"
+ ],
+ "edwin": [
+  "perde",
+  "Baldur's Gate",
+  "Edwin no grupo com Dynaheir viva",
+  "cobra, depois sai do grupo e vai embora"
+ ],
+ "edwinreturn": [
+  "anda",
+  "",
+  "volta como inimigo só num bloco desligado (False)",
+  ""
+ ],
+ "minsc": [
+  "perde",
+  "Baldur's Gate",
+  "Minsc no grupo sem resgatar Dynaheir",
+  "cobra, depois sai do grupo e ataca"
+ ],
+ "montaron": [
+  "perde",
+  "Baldur's Gate",
+  "Montaron no grupo sem ir a Nashkel",
+  "cobra, depois sai do grupo e vai embora"
+ ],
+ "xzar": [
+  "perde",
+  "Baldur's Gate",
+  "Xzar no grupo sem ir a Nashkel",
+  "cobra, depois sai do grupo e vai embora"
+ ],
+ "kivan": [
+  "perde",
+  "Baldur's Gate",
+  "Kivan no grupo sem ir atrás dos bandidos",
+  "cobra, depois sai do grupo e vai embora"
+ ],
+ "yeslick": [
+  "perde",
+  "Baldur's Gate",
+  "Yeslick no grupo sem cuidar da mina do Trono de Ferro",
+  "sai do grupo e vai embora"
+ ],
+ "kagain": [
+  "perde",
+  "Baldur's Gate",
+  "Kagain no grupo sem procurar a caravana",
+  "sai do grupo e vai embora"
+ ],
+ "rescueskie": [
+  "perde",
+  "Baldur's Gate",
+  "Eldoth no grupo sem buscar Skie",
+  "sai do grupo e vai embora"
+ ],
+ "safanabook": [
+  "perde",
+  "Baldur's Gate",
+  "Safana no grupo sem buscar o tesouro",
+  "sai do grupo e vai embora"
+ ],
+ "samuel": [
+  "perde",
+  "Baldur's Gate",
+  "levar Samuel ao templo de Gellana",
+  "ele morre e não há recompensa"
+ ],
+ "poisonparty2": [
+  "perde",
+  "Baldur's Gate",
+  "o veneno de Marek e Lothander",
+  "a equipe morre sem o antídoto"
+ ],
+ "varci": [
+  "perde",
+  "Baldur's Gate",
+  "Tremain: trazer o corpo do filho, desde a conversa com Varci",
+  "o filho não volta mais"
+ ],
+ "alatostendaytimer": [
+  "perde",
+  "Baldur's Gate",
+  "o roubo para Alatos, na guilda dos ladrões",
+  "a missão falha e ele manda atacar"
+ ],
+ "abelatendaysmove": [
+  "anda",
+  "",
+  "Ramazith morre depois de a missão dele já estar paga",
+  ""
+ ],
+ "areana": [
+  "anda",
+  "",
+  "troca quem está na taverna depois da chantagem já paga",
+  ""
+ ],
+ "garrick": [
+  "anda",
+  "",
+  "cena do Garrick apaixonado",
+  ""
+ ],
+ "ubedie": [
+  "anda",
+  "",
+  "a Ubedie some depois de contar como foi a prova",
+  ""
+ ],
+ "dark_moon_ambush": [
+  "anda",
+  "",
+  "emboscada da história do Rasaad",
+  ""
+ ],
+ "anomenhome": [
+  "perde",
+  "Baldur's Gate II",
+  "Anomen: voltar à casa Delryn",
+  "cobra, depois sai do grupo e vai embora"
+ ],
+ "anomentrial": [
+  "perde",
+  "Baldur's Gate II",
+  "Anomen: a prova da Ordem",
+  "cobra, depois sai do grupo e vai embora"
+ ],
+ "keldornhome": [
+  "perde",
+  "Baldur's Gate II",
+  "Keldorn: visitar a família",
+  "avisa, depois sai do grupo sozinho"
+ ],
+ "naliagraveyardtimer": [
+  "perde",
+  "Baldur's Gate II",
+  "Nalia: o funeral do pai",
+  "sai do grupo; diz que espera na Coroa de Cobre"
+ ],
+ "haerdalishavegem": [
+  "perde",
+  "Baldur's Gate II",
+  "Haer'Dalis: levar a joia ao teatro",
+  "cobra, depois sai do grupo com a joia"
+ ],
+ "mazzycomplainpalatimer": [
+  "perde",
+  "Baldur's Gate II",
+  "Mazzy: curar a irmã, Pala",
+  "cobra, depois sai do grupo e vai embora"
+ ],
+ "mazzycomplainwallacetimer": [
+  "perde",
+  "Baldur's Gate II",
+  "Mazzy: achar o mascate Wallace",
+  "sai do grupo e vai embora"
+ ],
+ "paladead": [
+  "perde",
+  "Baldur's Gate II",
+  "Mazzy: a cura de Pala",
+  "Pala morre"
+ ],
+ "cursetimer": [
+  "perde",
+  "Baldur's Gate II",
+  "Jaheira amaldiçoada por Ployer (o roteiro conta 14 etapas, cada uma do prazo ao lado; os guias falam em 9 dias)",
+  "na 14ª etapa Jaheira morre"
+ ],
+ "jaelladead": [
+  "perde",
+  "Baldur's Gate II",
+  "Jan: ajudar Lissa e Jaella (O Escondido)",
+  "Lissa e Jaella somem"
+ ],
+ "jandidplot": [
+  "perde",
+  "Baldur's Gate II",
+  "Jan: o mesmo, se ele foi sozinho",
+  "Lissa e Jaella somem"
+ ],
+ "renfelddeath": [
+  "perde",
+  "Baldur's Gate II",
+  "levar Renfeld, o homem envenenado das docas",
+  "ele morre; Rylock ainda paga, 8.000 de experiência"
+ ],
+ "meethiggin6a": [
+  "perde",
+  "Baldur's Gate II",
+  "fortaleza do bardo: os bárbaros no teatro",
+  "essa parte da peça falha e a qualidade dela muda"
+ ],
+ "knightsdeath": [
+  "perde",
+  "Baldur's Gate II",
+  "fortaleza do paladino: socorrer os cavaleiros",
+  "os cavaleiros são massacrados sem você: menos 2 de reputação"
+ ],
+ "josterreturn": [
+  "perde",
+  "Baldur's Gate II",
+  "fortaleza do ladrão: pagar a cota a Joster",
+  "ele volta para cobrar; os guias dizem que a guilda é retomada"
+ ],
+ "o#ubhaerdalisexecutetimer": [
+  "perde",
+  "Baldur's Gate II",
+  "Haer'Dalis preso: provar a inocência dele",
+  "ele é executado e a missão sai do diário"
+ ],
+ "raissatimer": [
+  "perde",
+  "Baldur's Gate II",
+  "Tris pede ajuda para Raissa",
+  "Tris vai embora"
+ ],
+ "korganbook": [
+  "anda",
+  "",
+  "Korgan cobra e ameaça, mas aceitar ir à tumba o segura sempre; só sai se você o dispensar",
+  ""
+ ],
+ "korgancontract": [
+  "anda",
+  "",
+  "Korgan conta de outro serviço",
+  ""
+ ],
+ "findshagbag": [
+  "anda",
+  "",
+  "cena da casa de Pimlico",
+  ""
+ ],
+ "aerieupset": [
+  "anda",
+  "",
+  "briga de Aerie e Korgan; quem decide é a resposta",
+  ""
+ ],
+ "anomencortimer": [
+  "anda",
+  "",
+  "consequência da vingança, já escolhida",
+  ""
+ ],
+ "anomensaerktimer": [
+  "anda",
+  "",
+  "consequência da vingança, já escolhida",
+  ""
+ ],
+ "spawnterl": [
+  "anda",
+  "",
+  "cena do romance",
+  ""
+ ],
+ "keldornmetplayer": [
+  "anda",
+  "",
+  "conversa sobre a herança de Bhaal; quem decide é a resposta",
+  ""
+ ],
+ "apprentibuildtimer": [
+  "anda",
+  "",
+  "o trabalho dos aprendizes fica pronto",
+  ""
+ ],
+ "druidquest2begin": [
+  "anda",
+  "",
+  "a próxima missão do bosque aparece",
+  ""
+ ],
+ "kpplottime": [
+  "anda",
+  "",
+  "a próxima audiência da fortaleza",
+  ""
+ ],
+ "tanally1done": [
+  "anda",
+  "",
+  "a armadura fica pronta",
+  ""
+ ],
+ "jerlialeave": [
+  "anda",
+  "",
+  "a liga de ilítio fica pronta",
+  ""
+ ],
+ "spawndannotimer": [
+  "anda",
+  "",
+  "Danno aparece; é o começo da missão da Pala",
+  ""
+ ],
+ "palawakeup": [
+  "anda",
+  "",
+  "Pala acorda curada",
+  ""
+ ],
+ "isaeaarresttimer": [
+  "anda",
+  "",
+  "Isaea sai preso",
+  ""
+ ],
+ "bystander": [
+  "anda",
+  "",
+  "passantes da cena de abertura",
+  ""
+ ],
+ "unclelester": [
+  "anda",
+  "",
+  "figurantes do funeral",
+  ""
+ ],
+ "kidsleavecave": [
+  "anda",
+  "",
+  "as crianças voltam para casa",
+  ""
+ ],
+ "kidsrunoff": [
+  "anda",
+  "",
+  "as crianças vão à caverna; é o começo da missão",
+  ""
+ ],
+ "ohd_heart_lockdown": [
+  "anda",
+  "",
+  "o templo reabre depois do cerco",
+  ""
+ ],
+ "wwfakebootimer": [
+  "anda",
+  "",
+  "brincadeira do Boo falso",
+  ""
+ ],
+ "thievesscoot": [
+  "perde",
+  "Trono de Bhaal",
+  "a loja de Carras, depois de ajudar os contrabandistas",
+  "os contrabandistas vão embora"
+ ],
+ "cdginaringtimer": [
+  "anda",
+  "",
+  "Ginafae foge com o anel; é o fim bom",
+  ""
+ ],
+ "nym_timer": [
+  "anda",
+  "",
+  "o escudo do Nym fica pronto",
+  ""
+ ],
+ "2100_attack": [
+  "anda",
+  "",
+  "figurante do ataque a Kuldahar",
+  ""
+ ],
+ "iwtimer100": [
+  "anda",
+  "",
+  "combate do Icewind Dale 2",
+  ""
+ ],
+ "iwtimer4": [
+  "anda",
+  "",
+  "combate do Icewind Dale 2",
+  ""
+ ]
+}

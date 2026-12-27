@@ -12,6 +12,7 @@ import tempfile
 from pathlib import Path
 
 import provar_luth_1281 as m
+from provar_vitoria_hjollder import OUVE
 
 b, t, E = m.b, m.t, m.E
 ROTA = t.vi.ROTAS[True]
@@ -19,6 +20,8 @@ CAIXOTE = "640,360"  # MoveViewPoint poe o caixote no meio da tela
 PRIMEIRA, SEGUNDA = "'Seguir em frente'", "'Ainda não. Há o que fazer'"
 FALA = E('ActionOverride("uvluth2",StartDialogNoSet(Player1))')
 MIRA = E("MoveViewPoint([2565.925],INSTANT)")
+NOVO = ("Eu achei que os conhecia", "Talvez não fosse você", "A lei do conduto é uma só")
+DE_QUEM_FOI = ("Ainda falta uma viagem", "o que veio de 1281")
 PARADAS = {"antes": "AR0406", "chegada": "IW1000", "guardou": "IW1000", "navio": "IW1000", "ficou": "IW1000", "volta": "AR0406"}
 
 
@@ -44,7 +47,7 @@ def fases(**quem):
 
 def lua(**quem):
     base = t.lua(ROTA, **quem)
-    return m.sem_vigia(base[:base.index("uvP = {")] + b.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in m.NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(**quem)) + "}\n", 2)
+    return m.sem_vigia(base[:base.index("uvP = {")] + b.LUA + OUVE + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in m.NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(**quem)) + "}\n", 2)
 
 
 def passos():
@@ -76,6 +79,9 @@ def julgar(x, log, cinco=5):
             ruim.append(f"{n}: {x[n]['equipe']} na equipe e {len(x[n]['cinco'])} convidados e familiares")
     for n in ("guardou", "volta"):
         ruim += [f"{n}: nao esta no caixote: {i}" for i, _q in m.DADOS if i not in {z[0] for z in x[n]["bau"]}]
+    # esta partida comeca em Athkatla sem ter ido a 1281 (UVTEMPO 0): o texto e o desse caso, e nao o de quem foi
+    ouviu = " ".join(re.findall(r"UVREF OUVIU (.*)", log))
+    ruim += [f"Luth nao disse: {z}" for z in NOVO if z not in ouviu] + [f"Luth disse a quem nunca foi: {z}" for z in DE_QUEM_FOI if z in ouviu]
     if "UVREF homem 1" not in log:
         ruim.append("o homem do cais nao apareceu")
     if "UVREF cidade 1" not in log:

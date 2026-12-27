@@ -5,7 +5,7 @@ Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados
 Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). O enredo original não muda.
 As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.
 
-115 páginas de regra no índice do livro, 147 regras: 11 igual ao livro, 29 comparada casa por casa, 8 o motor não permite, 9 fica como no jogo original, 33 não se aplica ao jogo, 3 o Rafael decide, 33 coberta por outro pedido, 21 por medir.
+115 páginas de regra no índice do livro, 147 regras: 12 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 9 fica como no jogo original, 33 não se aplica ao jogo, 3 o Rafael decide, 33 coberta por outro pedido, 18 por medir.
 
 ## 1. Atributos
 
@@ -146,7 +146,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 
 | Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
 |---|---|---|---|---|
-| [modificadores: invisível -4, atordoado +4, dormindo acerta sempre, por trás +2, terreno alto +1](https://adnd2e.fandom.com/wiki/Combat_%28PHB%29) | tabela 51 | não medido | **por medir** | acerto no registro de combate em cada situação |
+| [modificadores: invisível -4, atordoado +4, dormindo acerta sempre, por trás +2, terreno alto +1](https://adnd2e.fandom.com/wiki/Combat_%28PHB%29) | tabela 51 | quem ataca invisível ganha 4; quem é invisível é acertado com -4 (lido no executável, 27/12) | **por medir** | faltam atordoado, dormindo, por trás e terreno alto: acerto no registro de combate em cada situação |
 | [THAC0](https://adnd2e.fandom.com/wiki/Definitions_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [20 acerta sempre e 1 erra sempre](https://adnd2e.fandom.com/wiki/The_Attack_Roll_%28PHB%29) | 1d20 contra THAC0 menos a armadura | o mesmo | igual ao livro | medir_regras_combate.py, quatro partidas: nenhum 1 acertou, todo 20 acertou |
 | [acerto crítico](https://adnd2e.fandom.com/wiki/The_Attack_Roll_%28PHB%29) | o livro do jogador não tem dano dobrado no 20 | 20 dobra o dano; elmo impede | fica como no jogo original | regra opcional do Guia do Mestre que o jogo original adota, e todo elmo do jogo depende dela |
@@ -166,9 +166,9 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [ataques por rodada de cada arma de tiro](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | tabela 45: arco 2, dardo 3, besta pesada 1 a cada 2 | igual, menos a besta pesada | comparada casa por casa | regras_livro.py |
 | [aparar](https://adnd2e.fandom.com/wiki/Special_Defenses_%28PHB%29) | regra de mesa | regra opcional; abrir mão da ação para defender não existe no motor | não se aplica ao jogo | não há o que medir |
 | [salvamentos por nível](https://adnd2e.fandom.com/wiki/The_Saving_Throw_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
-| [20 passa sempre](https://adnd2e.fandom.com/wiki/The_Saving_Throw_%28PHB%29) | 1d20 igual ou maior | 1 falha e 20 passa | **por medir** | salvamento bom contra magia repetida |
-| [porcentagem contra a magia que atinge a criatura](https://adnd2e.fandom.com/wiki/Magic_Resistance_%28PHB%29) | 1d100, antes do salvamento | a mesma ordem | **por medir** | criatura de 50% com magia repetida, 200 vezes |
-| [expulsar mortos-vivos](https://adnd2e.fandom.com/wiki/Turning_Undead_%28PHB%29) | tabela 61, 2d6 criaturas; paladino conta 2 níveis a menos | conta dentro do motor, sem tabela em arquivo | **por medir** | níveis 1, 5, 9 e 14 contra esqueleto, carniçal e vampiro |
+| [20 passa sempre](https://adnd2e.fandom.com/wiki/The_Saving_Throw_%28PHB%29) | 1d20 igual ou maior | 1d20 mais os bônus, igual ou maior que a resistência; não há 1 que falhe sempre nem 20 que passe sempre. Resistência 20 nunca passa sem bônus, e 1 ou menos passa sempre | o motor não permite | lido no executável, 27/12 (CGameEffect::CheckSave e o sorteio em ProcessEffectList); não há tabela que mude isso |
+| [porcentagem contra a magia que atinge a criatura](https://adnd2e.fandom.com/wiki/Magic_Resistance_%28PHB%29) | 1d100, antes do salvamento | a mesma ordem: sorteio de 0 a 99 contra a porcentagem e, se a magia passa, o salvamento; vale por efeito, com um sorteio só para a magia | igual ao livro | lido no executável, 27/12 (CGameEffect::CheckSave) |
+| [expulsar mortos-vivos](https://adnd2e.fandom.com/wiki/Turning_Undead_%28PHB%29) | tabela 61, 2d6 criaturas; paladino conta 2 níveis a menos | nível do alvo mais 0 a 3, sorteado: até o nível de quem expulsa, foge; com mais de 4 de folga além disso, é destruído, ou controlado se quem expulsa for mau. Paladino conta 2 níveis a menos, como no livro. Não há tabela nem limite de 2d6 criaturas | o motor não permite | lido no executável, 27/12 (CGameSprite::TryToTurn e GetTurnUndeadLevel); a conta é fixa |
 | [acerto causa ao menos 1 de dano; multiplicador só na arma](https://adnd2e.fandom.com/wiki/Injury_and_Death_%28PHB%29) | sem os bônus | não medido | **por medir** | Força 3 com adaga; pelas costas com Força 18 |
 | [dreno de nível tira vida, acerto e magias](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | volta com Restauração | níveis negativos até restaurar | coberta por outro pedido | docs/BUGS-CONHECIDOS.md; medir junto com o P179 |
 | [queda](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | 1d6 a cada 3 metros | ninguém cai no jogo | não se aplica ao jogo | não há o que medir |

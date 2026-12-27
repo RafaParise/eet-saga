@@ -97,44 +97,44 @@
   "=4 é a paga do Mordida-gelada"
  ],
  "Escravos dos Gigantes do Gelo - Sacrifício|7004_slave_run": [
-  "conferir",
-  "parece perda: soltos os escravos, a paga do Mordida-gelada (fala 22) exige 0"
+  "perde",
+  "IWD1: dizer a Davin que o caminho está livre faz os escravos irem embora; quem matou o Mordida-gelada e ainda não contou perde a XP. Contar antes de libertar"
  ],
  "Marlowe em apuros|talkedtomarlowe": [
-  "conferir",
-  ""
+  "anda",
+  "=2 é aceitar a história na casa dele; a anotação do convite sai na própria conversa"
  ],
  "Tamoko|tamokomove": [
-  "conferir",
-  ""
+  "anda",
+  "só a tamoko3.dlg grava 3, e nenhuma criatura, área ou roteiro abre essa conversa (as duas Tamoko usam a tamoko.dlg)"
  ],
  "Templo de Gelo Aurilita: Abishai|41xhaanmindquest": [
-  "conferir",
-  ""
+  "perde",
+  "IWD2: a primeira entrada na IW4103 grava 4 e cinco abishai mortos, sem condição; contar a Xhaan que o espírito foi expulso antes de entrar lá"
  ],
  "Edwin está sendo caçado pelos Magos Vermelhos?|talkeddegardan": [
-  "conferir",
-  ""
+  "anda",
+  "=4 é o comentário de Edwin com Degardan já morto"
  ],
  "Caça ao Tesouro de Safana|piratetreasure": [
-  "conferir",
-  ""
+  "anda",
+  "=2 é chegar à caverna do tesouro (BG3601); a anotação é a do convite"
  ],
  "Clemência Pombranca|ohb_finale": [
-  "conferir",
-  ""
+  "perde",
+  "Black Pits 2: começada a revolta final, os aliados não aceitam mais conversa de missão; terminar os pedidos deles antes. Campanha à parte, não toca na saga"
  ],
  "Dulf Barbébano|ohb_finale": [
-  "conferir",
-  ""
+  "perde",
+  "Black Pits 2: começada a revolta final, os aliados não aceitam mais conversa de missão; terminar os pedidos deles antes. Campanha à parte, não toca na saga"
  ],
  "Stannel Eibor|ohb_finale": [
-  "conferir",
-  ""
+  "perde",
+  "Black Pits 2: começada a revolta final, os aliados não aceitam mais conversa de missão; terminar os pedidos deles antes. Campanha à parte, não toca na saga"
  ],
  "Symm Haximus|ohb_finale": [
-  "conferir",
-  ""
+  "perde",
+  "Black Pits 2: começada a revolta final, os aliados não aceitam mais conversa de missão; terminar os pedidos deles antes. Campanha à parte, não toca na saga"
  ],
  "_fora_do_programa": [
   "Anomen: vingar ou não a irmã (AnomenDecide 1, 2, 4) se exclui, mas o 4 é gravado numa fala sem condição e o programa não acusa: entra no documento à mão."

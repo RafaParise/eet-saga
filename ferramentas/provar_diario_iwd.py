@@ -62,6 +62,11 @@ def sem_cena(bcs):
     return bcs.replace(CENA, CENA.replace(b" 2 ", b" 99 ", 1))
 
 
+def sem_conserto(bcs):
+    """o roteiro como era antes do 1770 (SetQuestDone volta a EraseJournalEntry): na candidata ele ja esta instalado e o controle nao perdia nada. Os tres originais nao tem nenhum 235 (27/12)"""
+    return re.sub(rb"(?<!\d)235OB", b"263OB", bcs)
+
+
 def fases(refs, n, onde):
     salva = E("SaveGame(1)")
     poe = " ".join(f"uvPoe('{k}',{x})" for k, x in PREPARO[n].items())
@@ -110,7 +115,7 @@ def main(argv=None):
         for x in can.BASE.iterdir():
             (cheia / x.name).write_bytes(arquivos.get(x.name) or x.read_bytes())
         d.marcar(cheia, base)
-        muda = {n: {f"{n}.bcs": (sem_cena(l.ler(n, "bcs")), sem_cena(com[n]))} for n in o.fins}
+        muda = {n: {f"{n}.bcs": (sem_cena(sem_conserto(l.ler(n, "bcs"))), sem_cena(com[n]))} for n in o.fins}
         if "id9603" in muda:
             muda["id9603"]["id9603.are"] = (ga.com_variaveis(l.ler("id9603", "are"), {"GAME_OVER": 1}),) * 2
         for n in o.fins:

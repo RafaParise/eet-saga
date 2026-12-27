@@ -54,6 +54,7 @@ VAMOS = "'Vamos partir', 'voltar para o norte', 'Vamos voltar ao norte'"
 
 
 def fases(caso, mod=False):
+    # UVTEMPO 1 = veio pelo vento de Luth: e so para essa equipe que ele esta na taverna (lib/luth1281.tph)
     poe, _ = CASOS[caso]
     salva = lambda n: [(1000, f"game:SelectAll() game:CenterOnGroupLeader() uvLog('{n}.') " + E("SaveGame(1)")), (5000, f"uvLog('{n} salva.')")]  # noqa: E731
     vai = lambda a: f"game:SelectAll() uvC:MoveToArea('{a}')"  # noqa: E731
@@ -63,7 +64,7 @@ def fases(caso, mod=False):
     if mod:
         fim = [(2000, "uvAcha = {'Ainda não'} uvLog('ele espera') " + conversa("uvhjoll")), (9000, "uvLog('disse ainda nao ' .. tostring(Infinity_GetScriptVarInt('UVHJOLT')))"),
                (2000, f"uvAcha = {{{COM_LUTH}}} uvLog('luth') " + conversa("uvluth1")), (20000, "uvLog('ainda aqui')"), (2000, "uvAcha = {'De volta a Kuldahar'} " + conversa("uvhjoll")), (20000, "uvLog('voltou a casa')")]
-    return [*t.extras(), (3000, E("ActionOverride(Player1,AddXPObject(Player1,60000))") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {**COMUM, **poe}.items())),
+    return [*t.extras(), (3000, E("ActionOverride(Player1,AddXPObject(Player1,60000))") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {**COMUM, **poe, **({"UVTEMPO": 1} if mod else {})}.items())),
             (4000, f"uvAcha = {{{AINDA_NAO}}} uvLog('parte') " + vai("ID1105")), (30000, "uvLog('esperou a casa')"), *salva("casa"),
             (2000, f"uvAcha = {{{TAVERNA if mod else VAMOS}}} uvLog('chama') " + fala), (45000 if fala else 2000, "uvLog('esperou o norte')"), *salva("norte"),
             *fim, *salva("taverna"), (1000, "uvLog('fim')")]

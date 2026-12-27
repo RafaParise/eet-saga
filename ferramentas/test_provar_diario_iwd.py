@@ -49,3 +49,10 @@ def test_tira_so_a_cena_e_acha_o_lugar():
 
 def test_a_fala_aberta_nao_prende_a_equipe():
     assert t.GANCHOS["name 'WORLD_DIALOG_CONFIRM'"] == "uvFala()" and "name 'CHAPTER'" in t.GANCHOS
+
+
+def test_controle_na_candidata_volta_a_apagar():
+    """27/12: na candidata o 1770 ja esta instalado, os dois casos eram iguais e a prova dava sempre "sem prova"."""
+    b = b"AC\n235OB\n0 0 0 0 0\"\" \"\" OB\n1235OB\nAC\n263OB\n"
+    assert t.sem_conserto(b) == b.replace(b"\n235OB", b"\n263OB")
+    assert t.sem_conserto(t.sem_conserto(b)) == t.sem_conserto(b)

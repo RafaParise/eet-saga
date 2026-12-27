@@ -16,7 +16,13 @@ JOGO = Path.home() / "Jogos/_teste-limpo"
 def test_o_texto_e_o_aprovado():
     junto = lambda x: " ".join(re.sub(r"[>*]", " ", x).split())  # noqa: E731
     tudo = junto(FALAS.read_text(encoding="utf-8"))
-    assert not [n for n, t in TRA.items() if junto(t) not in tudo]
+    # quem encontra Luth em Athkatla sem ter ido a 1281: aprovado depois, em outro documento. A 4c de la e a de sempre com uma frase trocada
+    novo = junto((AQUI.parent / "VOLTA-PELO-LUTH.md").read_text(encoding="utf-8").split("## Falas de 27/12/2026, 11h (APROVADAS")[1].split("\n## ")[0])
+    troca = re.search(r'por nada: "([^"]*)"', novo)[1]
+    assert junto(TRA[414]) == junto(TRA[409]).replace("Vamos para lá, quase trinta anos depois daquele inverno, com goblins e orcs em marcha sobre a cidade.", troca) and troca in junto(TRA[414])
+    de_la = {380, 381, 382, 383, 384, 412, 413}
+    assert not [n for n in de_la if junto(TRA[n]) not in novo]
+    assert not [n for n, t in TRA.items() if n not in de_la | {414} and junto(t) not in tudo]
     assert set(TRA) == {int(n) for n in re.findall(r"@(\d+)", D)}
 
 
@@ -27,6 +33,18 @@ def test_toda_conversa_tem_saida():
     for _ in ESTADOS:
         sai |= {n for n in ESTADOS if vai[n] & sai}
     assert sai == set(ESTADOS)
+
+
+def test_quem_nao_foi_a_1281_nao_ouve_que_foi():
+    """cada resposta de Athkatla tem as duas versoes, e a de quem nao foi nunca leva as paginas nem a lei que citam 1281"""
+    foi, nao = 'GlobalGT("UVTEMPO","GLOBAL",0)', '!GlobalGT("UVTEMPO","GLOBAL",0)'
+    linhas = [x for n in ("ida2_pergunta", "ida2_guerra") for x in ESTADOS[n].splitlines() if "UVTEMPO" in x]
+    de = lambda q: [set(re.findall(r"JOURNAL @(\d+)|GOTO (\w+)", x)) for x in linhas if f"IF ~{q}~" in x]  # noqa: E731
+    paginas = lambda q: {a for x in de(q) for a, _ in x if a}  # noqa: E731
+    vai = lambda q: {b for x in de(q) for _, b in x if b}  # noqa: E731
+    assert len(linhas) == 10 and paginas(foi) == {"407", "408", "409"} and paginas(nao) == {"412", "413", "414"}
+    assert vai(foi) == {"ida2_lei"} and vai(nao) == {"ida2_lei_novo"}
+    assert set(re.findall(r"GOTO (\w+)", ESTADOS["ida2_novo"])) == {"ida2_novo_rosto"} and "ida1_aceita" not in ESTADOS["ida2_novo_rosto"]
 
 
 def poe(var, valor):

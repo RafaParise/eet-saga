@@ -67,6 +67,11 @@ Quase tudo ali é escolha do jogador, e escolha é história: não se mexe. Os q
 - **Joril (IWD1):** a conversa pacífica entrega a insígnia, paga e fecha o diário. O roteiro da área paga a mesma quantia outra vez, porque a conversa não marca `JORIL_BADGE`; o IWD comprado faz igual, então fica. Soltar os escravos depende do Davin, não dele. A rendição citada no readme do Fixpack não existe como fala nesta conversa.
 - **História para o Forthel August (BG1):** paga 4 em vez dos 200 prometidos, segundo o guia. Conversa não lida aqui; pelo relato é a piada do original.
 
+## Um personagem só e Legado de Bhaal (P82; `DUET-SOZINHO`, lido em 27/12/2026)
+- **"Recarregar tira o bônus do Legado dos monstros da área" (relato de 2016, versão 2.0): não existe nesta versão.** Lido no executável, não jogado: `CInfGame::Unmarshal` chama `InitDifficulty`, que lê `BD_NIGHTMARE_MODE` do save, antes de criar a equipe e de abrir a área; a criatura guarda no save a marca de já ter recebido o bônus (`NightmareUpgrade` a põe em 1), e `CGameSprite::Unmarshal` não soma outra vez nem tira enquanto o modo estiver ligado.
+- **Nenhuma trava só por ter um personagem** foi relatada nos jogos originais. O que muda para quem joga sozinho, e não é defeito: a Esfera Planar pede Valygar ou o corpo dele; Safana entra sozinha na abertura de Dragonspear e pode sair; em Icewind Dale, Marketh pede o pergaminho de Amizade; em Icewind Dale 2, a porta com buraco no Templo do Gelo só serve a personagem pequeno, e o caminho principal não passa por ela.
+- **Não conferido aqui:** as Oito Câmaras feitas por um personagem só; a corda de cânhamo que não entra em bolsa.
+
 ## Falta medir ou jogar (travam a história: primeiro)
 - IWD1_EET 35: Purvis não embosca depois da casa do Baldemar; Vaarglan some na luta e a missão se fecha; saída do Malavon; Templo de Tempus no fim.
 - [IWD1_EET 36](https://github.com/The-Gate-Project/IWD1_EET/issues/36): textos trocados nos serviços de templo; besouros que se ferem sozinhos; aranhas que não saltam.
