@@ -1,0 +1,90 @@
+{
+ "texto:301965": {
+  "motivo": "P97: biografia da equipe do Rafael devolvida letra por letra; texto de leitura, nenhum roteiro ou conversa o usa. Conferida pela prova `equipe` do parise-linux na montagem final",
+  "refazer": []
+ },
+ "texto:301966": {
+  "motivo": "P97: biografia da equipe do Rafael devolvida letra por letra; texto de leitura, nenhum roteiro ou conversa o usa. Conferida pela prova `equipe` do parise-linux na montagem final",
+  "refazer": []
+ },
+ "texto:301967": {
+  "motivo": "P97: biografia da equipe do Rafael devolvida letra por letra; texto de leitura, nenhum roteiro ou conversa o usa. Conferida pela prova `equipe` do parise-linux na montagem final",
+  "refazer": []
+ },
+ "texto:301968": {
+  "motivo": "P97: biografia da equipe do Rafael devolvida letra por letra; texto de leitura, nenhum roteiro ou conversa o usa. Conferida pela prova `equipe` do parise-linux na montagem final",
+  "refazer": []
+ },
+ "texto:301969": {
+  "motivo": "P97: biografia da equipe do Rafael devolvida letra por letra; texto de leitura, nenhum roteiro ou conversa o usa. Conferida pela prova `equipe` do parise-linux na montagem final",
+  "refazer": []
+ },
+ "texto:301970": {
+  "motivo": "P97: biografia da equipe do Rafael devolvida letra por letra; texto de leitura, nenhum roteiro ou conversa o usa. Conferida pela prova `equipe` do parise-linux na montagem final",
+  "refazer": []
+ },
+ "chitin.key": {
+  "motivo": "P104: os 16 corpos novos so acrescentam; o que ja existia continua igual e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra as referencias, rodado a cada fechamento). Dois biffs a mais no fim, so com animacoes de nome novo.",
+  "refazer": [
+   "corpo-fica",
+   "corpos",
+   "cria-cores"
+  ]
+ },
+ "data/uvmodel0.bif": {
+  "motivo": "P104: os 16 corpos novos so acrescentam; o que ja existia continua igual e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra as referencias, rodado a cada fechamento). Biff novo, so com animacoes de nome novo.",
+  "refazer": [
+   "corpo-fica",
+   "corpos",
+   "cria-cores"
+  ]
+ },
+ "data/uvmodel1.bif": {
+  "motivo": "P104: os 16 corpos novos so acrescentam; o que ja existia continua igual e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra as referencias, rodado a cada fechamento). Biff novo, so com animacoes de nome novo.",
+  "refazer": [
+   "corpo-fica",
+   "corpos",
+   "cria-cores"
+  ]
+ },
+ "animate.ids": {
+  "motivo": "P104: os 16 corpos novos so acrescentam; o que ja existia continua igual e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra as referencias, rodado a cada fechamento). 16 numeros a mais (0x6180 a 0x618F).",
+  "refazer": [
+   "corpo-fica",
+   "corpos",
+   "cria-cores"
+  ]
+ },
+ "uvcorpo.spl": {
+  "motivo": "P104: os 16 corpos novos so acrescentam; o que ja existia continua igual e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra as referencias, rodado a cada fechamento). 16 efeitos a mais, um por corpo novo: so agem em quem tem a marca desse corpo.",
+  "refazer": [
+   "corpo-fica",
+   "corpos",
+   "cria-cores"
+  ]
+ },
+ "m_uvapad.lua": {
+  "motivo": "P104: os 16 corpos novos so acrescentam; o que ja existia continua igual e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra as referencias, rodado a cada fechamento). 16 linhas a mais na lista da janela de aparencia.",
+  "refazer": [
+   "corpo-fica",
+   "corpos",
+   "cria-cores"
+  ]
+ },
+ "m_uvmarc.lua": {
+  "motivo": "P104: os 16 corpos novos so acrescentam; o que ja existia continua igual e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra as referencias, rodado a cada fechamento). 16 marcas a mais (235 a 250).",
+  "refazer": [
+   "corpo-fica",
+   "corpos",
+   "cria-cores"
+  ]
+ },
+ "uvf*.bam": {
+  "motivo": "P104: os 16 corpos novos so acrescentam; o que ja existia continua igual e na mesma ordem (ferramentas/so_acrescenta.py em 0 contra as referencias, rodado a cada fechamento). As 256 figuras da janela de aparencia (uma por cor): mesma paleta, quadros antigos na mesma posicao, os novos no fim.",
+  "refazer": [
+   "corpo-fica",
+   "corpos",
+   "cria-cores"
+  ]
+ }
+}

@@ -2,10 +2,13 @@
 """o_que_se_perde.py - o documento do P285: o que a equipe perde para sempre, por prazo ou por escolha, e o que so os guias dizem (so le o jogo; 27/12/2026)
 
 Junta missoes_exclusivas.py e prazos_das_missoes.py (rodados agora, no jogo dado) com os vereditos lidos a mao: docs/missoes-exclusivas-motivos.json e docs/prazos-motivos.json.
-Candidata nova sem veredito, veredito "conferir" ou prazo que sumiu do jogo REPROVA: montagem nova pede leitura nova. Os dias saem sempre do jogo.
+Os casos so dos guias que ja foram lidos no jogo ficam em docs/guias-motivos.json com a evidencia (recurso e regex), procurada de novo a cada vez.
+Candidata nova sem veredito, evidencia que sumiu, veredito "conferir" ou prazo que sumiu do jogo REPROVA: montagem nova pede leitura nova. Os dias saem sempre do jogo.
 Uso: python3 ferramentas/o_que_se_perde.py JOGO [--md docs/O-QUE-SE-PERDE.md]        ~40 s; saida 0 = tudo lido; 1 = falta veredito; 2 = nao deu para ler
 """
 import argparse
+import fnmatch
+import functools
 import json
 import re
 import subprocess
@@ -14,6 +17,10 @@ import tempfile
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+from lojas_itens import Leitor  # noqa: E402
+from texto_do_jogo import Texto  # noqa: E402
+
 RAIZ = AQUI.parent
 DUET = RAIZ / "entrada-duet/DUET-SO-UMA-VEZ.md"
 JOGOS = {"Baldur's Gate II": "Baldur's Gate II", "Throne of Bhaal": "Trono de Bhaal", "Baldur's Gate (": "Baldur's Gate", "Siege of": "Siege of Dragonspear", "Icewind Dale +": "Icewind Dale", "Icewind Dale II": "Icewind Dale II"}
@@ -31,6 +38,20 @@ def faltas(fechos, prazos, mf, mz):
     return ([f"missão sem veredito: {k}" for k in chaves if mf.get(k, ["conferir"])[0] == "conferir"]
             + [f"prazo sem veredito: {p['prazo']}" for p in prazos if p["perde"] and p["prazo"] not in mz]
             + [f"prazo que não existe no jogo: {k}" for k in mz if k not in tem])
+
+
+def evidencias(mg, ler, nomes):
+    """as leituras de guia que o jogo nao confirma mais; ler(nome, ext) -> linhas, nomes(ext) -> recursos"""
+    out = []
+    for k, (ver, _, evs) in lidos(mg).items():
+        if ver not in ("certo", "em parte", "errado") or not any(not a.startswith("!") for a, _ in evs):
+            out.append(f"leitura de guia sem prova: {k}")
+        for alvo, rx in evs:
+            nega, (n, ext) = alvo.startswith("!"), alvo.lstrip("!").rsplit(".", 1)
+            tem = any(re.search(rx, x, re.I) for r in (fnmatch.filter(nomes(ext), n) if "*" in n else [n]) for x in ler(r, ext))
+            if tem == nega:
+                out.append(f"guia {k}: {'apareceu' if nega else 'sumiu'} em {alvo.lstrip('!')}: {rx}")
+    return out
 
 
 def dias(ds):
@@ -51,7 +72,7 @@ def guias(txt):
     return out
 
 
-def texto(fechos, prazos, mf, mz, gs):
+def texto(fechos, prazos, mf, mz, gs, mg={}):
     dia = {p["prazo"]: p["dias"] for p in prazos}
     s = ["# O que se perde para sempre (P285)", "",
          "Gerado por `ferramentas/o_que_se_perde.py`; não editar à mão. As duas primeiras partes foram lidas nos roteiros e nas conversas do jogo, não vistas em partida. A última é de guia.",
@@ -62,9 +83,13 @@ def texto(fechos, prazos, mf, mz, gs):
     s += [f"| {v[1]} | {v[2]} | {dias(dia[k])} | {v[3]} |" for _, _, k, v in sorted(ps, key=lambda x: x[:3])]
     s += ["", "## Escolhas que fecham uma missão", ""]
     s += sorted({f"- **{f['nome']}**: {mf[k][1]}." for f in fechos if mf[k := f"{f['nome']}|{f['variavel']}"][0] == "perde"})
-    s += ["", "## Só nos guias, não conferido no jogo", "", "Fonte de cada linha: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. Onde contradiz as partes de cima, valem as de cima."]
+    s += ["", "## O que os guias dizem, conferido no jogo", "", "Fonte dos guias: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. A coluna \"No jogo\" foi lida nos roteiros e conversas, não vista em partida.", "",
+          "| Jogo | # | O guia diz | Que se perde | No jogo |", "|---|---|---|---|---|"]
+    lido = lambda g: mg.get(f"{g[0]}|{g[1]}")  # noqa: E731
+    s += [f"| {j} | {n} | {a} | {b} | **{x[0].capitalize()}:** {x[1]} |" for j in ORDEM for g in gs if g[0] == j and (x := lido(g)) for _, n, _, a, b, _, _ in [g]]
+    s += ["", "## Só nos guias, não conferido no jogo", "", "Mesma fonte. Onde contradiz as partes de cima, valem as de cima."]
     for j in ORDEM:
-        if da := [g for g in gs if g[0] == j and g[2] != "—"]:
+        if da := [g for g in gs if g[0] == j and g[2] != "—" and not lido(g)]:
             s += ["", f"### {j}", "", "| # | O que se faz | O que se perde | Até quando dá | Grau |", "|---|---|---|---|---|"] + [f"| {n} | {a} | {b} | {c} | {g} |" for _, n, _, a, b, c, g in da]
     return "\n".join(s) + "\n"
 
@@ -81,13 +106,14 @@ def main(argv=None):
             print("SEM PROVA: não deu para ler o jogo")
             return 2
         fechos, prazos = json.loads(js[0].read_text())["fechos"], json.loads(js[1].read_text())
-    mf, mz = (json.loads((RAIZ / "docs" / n).read_text()) for n in ("missoes-exclusivas-motivos.json", "prazos-motivos.json"))
-    f = faltas(fechos, prazos, mf, mz)
-    print(*f, f"{len(fechos)} fechos e {len(prazos)} prazos lidos; {len(f)} sem veredito", sep="\n")
+    mf, mz, mg = (json.loads((RAIZ / "docs" / n).read_text()) for n in ("missoes-exclusivas-motivos.json", "prazos-motivos.json", "guias-motivos.json"))
+    l = Leitor(o.jogo)
+    f = faltas(fechos, prazos, mf, mz) + evidencias(mg, functools.cache(Texto(l).de), l.nomes)
+    print(*f, f"{len(fechos)} fechos, {len(prazos)} prazos e {len(lidos(mg))} casos de guia lidos; {len(f)} sem veredito ou sem prova", sep="\n")
     if f:
         return 1
     if o.md:
-        o.md.write_text(texto(fechos, prazos, mf, mz, guias(DUET.read_text())))
+        o.md.write_text(texto(fechos, prazos, mf, mz, guias(DUET.read_text()), mg))
         print("escrito:", o.md)
     return 0
 

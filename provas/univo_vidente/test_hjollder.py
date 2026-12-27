@@ -69,6 +69,8 @@ def test_ele_espera_na_taverna_sem_prender_ninguem(uma_vez, duas_vezes):
     assert c[0x280:0x288].rstrip(b"\0") == b"uvhjoll" and c[0x2CC:0x2D4].rstrip(b"\0").lower() == b"uvhjoll"
     for n in ("id1006.bcs", "id2109.bcs", "uvlu1006.bcs", "uvhjoll.dlg"):
         assert b"UVHJOLT" in arq(uma_vez, n) and arq(uma_vez, n) == arq(duas_vezes, n), n
-    # a casa dele so apaga o 2: com "maior que 0" ela apagava o 1 que a cena poe antes de partir, e ele nao aparecia na taverna (partidas de 27/12)
-    casa = arq(uma_vez, "id2109.bcs").decode("latin-1")
-    assert re.findall(r'(\d+) (-?\d+) 0 0 0 "GLOBALUVHJOLT"', casa)[:1] == [("16399", "2")], re.findall(r'.*"GLOBALUVHJOLT".*', casa)
+    # a casa dele so apaga a espera fora do minuto da viagem: sem isso ela apagava o 1 (posto antes de partir) ou o 2 (posto quando os colegas chegam primeiro), e ele sumia (partidas de 27/12)
+    bloco = arq(uma_vez, "id2109.bcs").decode("latin-1").split("CR\n")[1]
+    assert bloco.count('"GLOBALUVHJOLT"') == 2 and re.search(r'\n\d+ 0 1 0 0 "GLOBALUVHJOLP"|\n\d+ 0 1 0 0 "UVHJOLP"', bloco), bloco
+    cena = arq(uma_vez, "uvlu1006.bcs")
+    assert 0 < cena.index(b"UVHJOLP") < cena.index(b"UVHJOLT")

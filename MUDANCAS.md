@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Univo P285: 19 casos dos guias lidos no jogo, com evidência reconferida a cada geração
+- P104: motivos de escopo dos 16 corpos, com prova por programa de que nada antigo mudou (figuras inclusive)
+- Fechar_montagem.sh junta o placar da montagem nova; a lista de provas não conta mais a linha das bibliotecas como prova faltando
+- Troca da versão: copia de desinstalacao do WeiDU não trava mais; so_acrescenta.py prova que componente por cima so acrescenta
+- Vale_por_escopo.py: que provas seguem valendo depois de componente por cima, medido pelo que cada uma abre
 - P276 com três regras lidas no executável; Legado não se perde ao recarregar
 - Univo P285: docs/O-QUE-SE-PERDE.md gerado do jogo: 32 prazos com perda e 13 escolhas que fecham missão
 - Univo P285: as 34 missões que se excluem têm todas veredito

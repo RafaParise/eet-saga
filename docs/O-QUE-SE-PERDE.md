@@ -58,9 +58,35 @@ Vários números = o roteiro usa mais de um: em geral o primeiro é a cobrança 
 - **Templo de Gelo Aurilita: Abishai**: IWD2: a primeira entrada na IW4103 grava 4 e cinco abishai mortos, sem condição; contar a Xhaan que o espírito foi expulso antes de entrar lá.
 - **Yoshimo precisa ver Renal Escalpo-de-sangue**: aceitar Bodhi fecha o lado dos Ladrões das Sombras.
 
+## O que os guias dizem, conferido no jogo
+
+Fonte dos guias: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. A coluna "No jogo" foi lida nos roteiros e conversas, não vista em partida.
+
+| Jogo | # | O guia diz | Que se perde | No jogo |
+|---|---|---|---|---|
+| Baldur's Gate | 3 | Emboscada de Silke: atacar os mercadores | Garrick "will refuse to become your companion" | **Certo:** quem atacou os mercadores ouve "Você não é melhor do que a Sra. Silke" e ele vai embora; os dois convites exigem não ter atacado |
+| Baldur's Gate II | 2 | Passar pela estaca de Viconia no Government District e sair do distrito sem soltá-la | Viconia: "the next time you pass by this spot, the fanatics will burn her" | **Em parte:** não é na próxima visita: a fogueira acende 5 rodadas depois da conversa com o fanático, assim que ele vir a equipe, mesmo sem sair do distrito |
+| Baldur's Gate II | 4 | Ter Valygar e Viconia juntos no grupo | Os dois saem e lutam até a morte; só o vencedor volta | **Em parte:** andar com os dois não basta: a luta até a morte só sai na conversa com Oriona, a nobre que corteja Valygar, com Viconia na equipe |
+| Baldur's Gate II | 6 | Ladrão de classe única tenta o lado de Bodhi | Bodhi recusa: "Bodhi won't work with you if you're playing a single-class thief" | **Certo:** Bodhi recebe o ladrão com outra fala e o manda embora |
+| Baldur's Gate II | 10 | Paladino demora a socorrer os cavaleiros (Knights in Trouble) | Expulsão da Ordem e perda de Reputação | **Certo:** Demson expulsa: a Ordem se perde de vez |
+| Baldur's Gate II | 11 | Patrulheiro demora a responder ao ataque orc | O posto de protetor e a fortaleza | **Certo:** 3 dias; vencido o prazo com orcs vivos, o cargo e a cabana se perdem |
+| Baldur's Gate II | 12 | Guerreiro (castelo De'Arnise) ignora ou cede a Lord Roenall | Ceder: perde a fortaleza e "won't be allowed to go back inside". Demorar: Roenall vai embora e o recado chega pelo mordomo | **Certo:** 7 dias em cada um dos dois chamados (a enchente e o ataque); vencido, os Roenall tomam o castelo |
+| Baldur's Gate II | 17 | Ameaçar Jaheira ou insultar os Harpistas na conversa com Dermin | Jaheira: "you won't see her again" | **Em parte:** em duas das saídas ela larga a equipe, mas vai para a Coroa de Cobre, não some do jogo |
+| Baldur's Gate II | 28 | Falar com Crazy Celvan (Docks) | Celvan foge e some | **Em parte:** só foge na resposta que ameaça fazê-lo em pedacinhos |
+| Baldur's Gate II | 30 | Tirdir enterrado vivo: Sethle dá a pista | Sethle foge | **Certo:** dá a pista e vai embora; a pista fica no diário |
+| Baldur's Gate II | 31 | Aulava e Tiiro (Crooked Crane) | O casal some | **Certo:** um caminho da conversa faz os dois irem embora; o outro os torna inimigos |
+| Baldur's Gate II | 32 | Entregar Edwin a Degardan | Edwin | **Certo:** Edwin sai do grupo e vira inimigo; Degardan paga 5.000 moedas depois que ele morre |
+| Baldur's Gate II | 38 | Cidade Sahuagin: matar o príncipe para o rei, ou ajudar o príncipe | Ajudando o príncipe: as Gauntlets of Crushing | **Certo:** entre os dois, só o rei dá as Manoplas de Esmagamento (elas também existem no Black Pits) e a Vara do Poder Real |
+| Baldur's Gate II | 40 | Ust Natha: demorar em uma etapa | A missão; a cidade inteira fica hostil | **Em parte:** são 3 dias na maioria das etapas de Phaere e Solaufein, mas uma dá só 400 segundos do relógio do jogo (1 h 20 min): depois de Phaere dispensar Solaufein, vá direto a ela. Vencido, Phaere aparece, denuncia a equipe e a cidade vira inimiga |
+| Trono de Bhaal | 2 | Emboscada de Illasera: pegar itens do chão | Itens no chão não vão com você; só o que está nos corpos | **Errado:** a cena copia as pilhas do chão para o Plano de Bolso: o que ficou no chão vai junto |
+| Trono de Bhaal | 3 | Chegar ao Siege Camp | Saradush: "you won't be able to go there anymore" | **Certo:** Saradush sai do mapa e entra a ruína no lugar |
+| Trono de Bhaal | 7 | Matar Abazigal e Sendai antes de ajudar Marlowe | Marlowe e Malla somem; a missão não fecha | **Certo:** vale a ordem que for: na morte do segundo dos dois, Marlowe e Malla somem |
+| Icewind Dale | 10 | Entrar em HoW com Hjollder | Só antes de "using those badges" (Mathsorcerer); outro diz nível 9 ou mais. O arquivo antigo fala em 250.000 XP; as duas coisas divergem | **Errado:** não se perde: quem termina o Icewind Dale sem ter feito o Heart of Winter é levado a ele. Antes disso, Hjollder só pede 36.000 de experiência do protagonista (nem nível 9, nem 250.000) |
+| Icewind Dale II | 2 | Demorar no Ice Temple, nível 1 | Os prisioneiros morrem com o tempo | **Certo:** morre um prisioneiro por dia; o primeiro depois de 12 ou de 24 horas de jogo, o último em 4 dias e meio ou em 5 |
+
 ## Só nos guias, não conferido no jogo
 
-Fonte de cada linha: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. Onde contradiz as partes de cima, valem as de cima.
+Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 
 ### Baldur's Gate
 
@@ -68,7 +94,6 @@ Fonte de cada linha: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo núme
 |---|---|---|---|---|
 | 1 | Sair de Candlekeep com Gorion | Candlekeep até o cap. 6; "finished all the quests and bought everything" antes | Antes de aceitar sair | [Certo] |
 | 2 | Pegar a missão da caravana de Kagain e entrar no mapa ao norte de Beregost | A missão "will simply disappear from your journal" | Antes de entrar em AR2800 (BG2800) | [Certo] |
-| 3 | Emboscada de Silke: atacar os mercadores | Garrick "will refuse to become your companion" | Na cena | [Certo] |
 | 4 | Demorar a levar Samuel a Gellana | Samuel morre, sem recompensa. Prazo em dias: não achei | "if you take too long" | [Certo] |
 | 5 | Ajudar ou matar Aldeth | A missão da Merchant League "is available only if you helped Aldeth" | Na escolha da floresta | [Certo] |
 | 6 | Falar com Duke Eltan (fim do cap. 5) | A cidade: "you are teleported directly"; terminar a cidade antes | Antes da conversa | [Certo] |
@@ -102,22 +127,15 @@ Fonte de cada linha: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo núme
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
 | 1 | Fugir da masmorra de Irenicus | A masmorra (o túnel desaba atrás de você) | Antes de sair | [Provável] |
-| 2 | Passar pela estaca de Viconia no Government District e sair do distrito sem soltá-la | Viconia: "the next time you pass by this spot, the fanatics will burn her" | Só na primeira passagem | [Certo] |
 | 3 | Valygar: matar para Tolgerias, ou poupar e trabalhar com ele | Poupar põe Tolgerias contra você e abre a Esfera Planar; matar custa Reputação. Com o corpo entregue, a Esfera pelo lado de Valygar se perde | Na conversa com Valygar | [Certo] na exclusão; [Provável] no "matar fecha a Esfera" |
-| 4 | Ter Valygar e Viconia juntos no grupo | Os dois saem e lutam até a morte; só o vencedor volta | Enquanto os dois estiverem juntos | [Certo] |
 | 5 | Pagar a Gaelan Bayle (Ladrões das Sombras) ou aceitar Bodhi | Os trabalhos do outro lado. Gaelan: 45.000 XP por personagem; Bodhi: 36.750 XP e o Rifthome Axe +3. Imoen volta dos dois jeitos | Pagar a taxa (20.000 po, depois 15.000) "will end the chapter" | [Certo] |
-| 6 | Ladrão de classe única tenta o lado de Bodhi | Bodhi recusa: "Bodhi won't work with you if you're playing a single-class thief" | — | [Certo] |
 | 7 | Ficar com Bodhi sendo ladrão com guilda | A guilda de Mae'Var: "If you side with Bodhi… you'll lose the guildhall" | Escolha do fim do cap. 2 | [Certo] |
 | 8 | Ficar com os Ladrões das Sombras | A visita ao estado de Vulova (só existe numa missão de Bodhi) | Escolha do fim do cap. 2 | [Certo] |
 | 9 | Não pagar a cota a Joster (ladrão com guilda) | Bloodscalp retoma a guilda; volta por 4.000 po (não é para sempre) | 5 dias depois de Joster aparecer | [Certo] |
-| 10 | Paladino demora a socorrer os cavaleiros (Knights in Trouble) | Expulsão da Ordem e perda de Reputação | "three days to reach Umar Hills" | [Certo] |
-| 11 | Patrulheiro demora a responder ao ataque orc | O posto de protetor e a fortaleza | "about three days" | [Certo] |
-| 12 | Guerreiro (castelo De'Arnise) ignora ou cede a Lord Roenall | Ceder: perde a fortaleza e "won't be allowed to go back inside". Demorar: Roenall vai embora e o recado chega pelo mordomo | "about a week" | [Certo] |
 | 13 | Guerreiro irrita demais o povo do castelo | Revolta: perde o acesso à fortaleza | Qualquer momento | [Certo] |
 | 14 | Bardo recusa o papel de Zaren na estreia | O teatro fecha (Samuel Thunderburp compra) | Na estreia. Demorar ao chamado de Meck só baixa a qualidade | [Certo] |
 | 15 | Outras fortalezas perdidas por conselho ruim (clérigo, Glinden) | A fortaleza | Na avaliação, 2-3 dias depois | [Provável] |
 | 16 | Jaheira amaldiçoada por Ployer | Jaheira morre; "she'll just die again the next day" se ressuscitada | 9 dias; a cura ainda leva 24 h | [Certo] |
-| 17 | Ameaçar Jaheira ou insultar os Harpistas na conversa com Dermin | Jaheira: "you won't see her again" | Na conversa | [Certo] |
 | 18 | Demorar na missão de Lissa (Jan) | Jan, Lissa e Jaella somem do jogo | 10 dias | [Certo] |
 | 19 | Adiar o chamado de Cor Delryn (Anomen) | Anomen sai do grupo | 2 dias (aviso) + 3 dias | [Certo] |
 | 20 | Adiar a cavalaria de Anomen (nível 12) | Anomen sai do grupo | 2 dias (aviso) + 3 dias | [Certo] |
@@ -127,19 +145,13 @@ Fonte de cada linha: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo núme
 | 24 | Adiar o funeral do pai de Nalia | **Nada:** "you won't really lose anything"; ela volta ao Copper Coronet. Corrige DUET-MISSOES-3 | 3 dias (aviso) | [Certo] |
 | 26 | Demorar a entregar Renfeld | Renfeld morre; a recompensa de Rylock fica menor (8.000 XP) | "he'll only survive for about 10 days" | [Certo] |
 | 27 | Matar Prebek antes da missão de Rylock | A recompensa de Rylock ("you won't earn anything") | Antes de pegar a missão | [Certo] |
-| 28 | Falar com Crazy Celvan (Docks) | Celvan foge e some | Uma conversa só | [Certo] |
 | 29 | Armadura de carne humana (Fael) | Fael foge (se denunciado ou quando os magos chegam, 4 dias depois) | 4 dias | [Provável] |
-| 30 | Tirdir enterrado vivo: Sethle dá a pista | Sethle foge | Depois da pista | [Provável] |
-| 31 | Aulava e Tiiro (Crooked Crane) | O casal some | Uma conversa | [Provável] |
-| 32 | Entregar Edwin a Degardan | Edwin | Na conversa com Degardan | [Provável] |
 | 33 | Matar TorGal antes de saquear as cabeças (Mangual das Eras) | As cabeças dos guerreiros não saqueadas | Antes de TorGal morrer | [Provável] |
 | 34 | Tirar Haer'Dalis do grupo antes da 2ª parte da Prisão Planar | A gema e a missão | Até entrar na 2ª parte | [Provável] |
 | 35 | Caps. 4-5: partir para Spellhold | Athkatla fica fechada; as missões da cidade ficam em pausa e reabrem depois do Underdark | Até o fim do cap. 5 | [Provável] |
 | 36 | Recusar Saemon em Spellhold e sair pelo portal de Irenicus | Brynnlaw ("you won't see Brynnlaw again"), o navio, a cidade Sahuagin e a missão da guerra civil | Na saída de Spellhold | [Certo] para Brynnlaw; [Provável] para a cidade Sahuagin |
 | 37 | Encontro com Ason em Brynnlaw | Ason some depois do encontro ou da missão de Ginia | Uma visita | [Certo] |
-| 38 | Cidade Sahuagin: matar o príncipe para o rei, ou ajudar o príncipe | Ajudando o príncipe: as Gauntlets of Crushing | Antes da descida | [Certo] |
 | 39 | Descer da cidade Sahuagin ao Underdark (corda mágica) | A cidade Sahuagin: "This is a one-way exit" | Antes de descer | [Certo] |
-| 40 | Ust Natha: demorar em uma etapa | A missão; a cidade inteira fica hostil | "usually more than a day" por etapa | [Certo] |
 | 41 | Dar os ovos verdadeiros ao demônio | Ovos contaminados; missão de Adalon (78.500 XP por personagem) | Na troca | [Certo] |
 | 42 | Sair do Underdark para a superfície | Ust Natha fecha; o resto do Underdark reabre pela caverna do mapa Underdark Exit. Itens vendidos aos drow se perdem; adamantina pode virar pó | Antes de subir | [Certo] para a volta ao Underdark (Almar); [Provável] para o resto (fórum) |
 | 43 | Recusar Drizzt no cap. 6 | Fim de jogo: "you'll get a Gameover" | Na conversa | [Certo] |
@@ -151,12 +163,9 @@ Fonte de cada linha: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo núme
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
 | 1 | Entrar no ToB | A fortaleza do SoA e o que ficou guardado lá: "You won't be able to return to your stronghold" | Antes do fim do SoA | [Certo] |
-| 2 | Emboscada de Illasera: pegar itens do chão | Itens no chão não vão com você; só o que está nos corpos | Antes do teleporte | [Provável] |
-| 3 | Chegar ao Siege Camp | Saradush: "you won't be able to go there anymore" | Antes de pisar no acampamento | [Certo] |
 | 4 | O mesmo | As missões de Saradush não terminadas (Mateo, Lazarus, Tazit, Farielle etc.) | Idem | [Palpite] |
 | 5 | Em Saradush, ficar do lado dos soldados contra os elfos ("here to watch the fun") | −1 Reputação; Aerie e Jaheira saem; Keldorn e Mazzy saem e atacam | Na cena | [Certo] |
 | 6 | Matar a condessa Santele | Jaheira sai para sempre. A página de Saradush aberta hoje não fala disso | — | [Provável] |
-| 7 | Matar Abazigal e Sendai antes de ajudar Marlowe | Marlowe e Malla somem; a missão não fecha | Antes do 2º desses Bhaalspawn | [Certo] |
 | 8 | Proteger os contrabandistas e sair da caverna | A loja de Carras: "you'll only have one chance to shop with them" | Antes de sair | [Certo] |
 | 9 | Ter matado Azothet e Ur-Gothoz no SoA (Dorn) | A missão de Dorn no ToB não começa | Escolha do SoA | [Certo] |
 | 10 | Atacar Szass Tam (Neera) | A missão de Neera falha. Sair da área de espera fecha as lojas dela ("You won't be able to return") | Na conversa; antes de sair | [Certo] |
@@ -175,7 +184,6 @@ Fonte de cada linha: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo núme
 | 6 | Voltar a Kuldahar com a Pedra-Coração | Arundel morre ("There's nothing you can do to save him"). O GB não cita missão perdida | — | [Certo] |
 | 7 | Kaylessa, caminho mau de Kerish no Dente do Wyrm, matar Marketh | Recompensas de Vera, Gareth e Soth; Ginafae e a XP | Ver o arquivo | [Provável] |
 | 8 | Ir ao covil de Poquelin | Leva a Easthaven em ruínas, sem retorno | Antes da escada | [Provável] |
-| 10 | Entrar em HoW com Hjollder | Só antes de "using those badges" (Mathsorcerer); outro diz nível 9 ou mais. O arquivo antigo fala em 250.000 XP; as duas coisas divergem | Antes do fim do jogo principal | [Provável] |
 | 11 | Ir à Ilha do Grande Wyrm (HoW) | A volta ao continente; ao fim de HoW o grupo vai à casa de Hjollder, que fica indisponível | Antes da ilha | [Provável] |
 | 12 | Terminar HoW | HoW e Lonelywood ("there is no going back") e o TotL, que se pega pela estalagem de Lonelywood | Antes de matar o Wyrm | [Provável] |
 
@@ -184,7 +192,6 @@ Fonte de cada linha: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo núme
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
 | 1 | Partir no dirigível de Oswald (cap. 1 → 2) | Targos: Valin avisa "to be prepared not to return to Targos". Antes: Phaen, Elytharra, saque, braehg | Antes do voo | [Certo] |
-| 2 | Demorar no Ice Temple, nível 1 | Os prisioneiros morrem com o tempo | Enquanto estiver lá | [Provável] |
 | 3 | Nickademus | Ajuda uma vez só: "He will offer you aid only once" | Na conversa | [Certo] |
 | 4 | Sair do Ice Wall para o cap. 3 | As encomendas de Oswald e Zack: "you wont get another chance" | Antes de sair | [Certo] |
 | 5 | Deixar a Wandering Village | "You don't need to return to this map"; comprar as poções de Venla antes | Antes de seguir | [Certo] |

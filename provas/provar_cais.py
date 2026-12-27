@@ -2,7 +2,7 @@
 """provar_cais.py - numa COPIA: no Icewind Dale 2, o homem do cais fala, o caixote do navio guarda, a vitoria devolve ao navio, a narracao deixa ficar ou partir, e o velho devolve tudo? (P282, P284, fatias 5 e 6 do univo_vidente; pc-linux, 27/12/2026)
 
 A ida e a vitoria sao as de verdade (feitico do velho em AR0406; SH_LeaveSeveredHand = 1 no IW6300, que passa o filme). O caixote se abre com o mouse.
-Uso: ~/.cache/eet-vaga.sh python3 provar_cais.py COPIA DESTINO [--so-comparar] [--sem-convidados] [--sem-familiares]      ~7 min
+Uso: ~/.cache/eet-vaga.sh python3 provar_cais.py COPIA DESTINO [--so-comparar] [--sem-convidados] [--sem-familiares] [--sem-1281]      ~7 min
 Saida 0 = guardou, voltou ao navio, ficou quando quis, partiu, e o velho devolveu itens, bolsa e ouro; 1 = nao; 2 = sem prova
 """
 import argparse
@@ -20,6 +20,7 @@ CAIXOTE = "640,360"  # MoveViewPoint poe o caixote no meio da tela
 PRIMEIRA, SEGUNDA = "'Seguir em frente'", "'Ainda não. Há o que fazer'"
 FALA = E('ActionOverride("uvluth2",StartDialogNoSet(Player1))')
 MIRA = E("MoveViewPoint([2565.925],INSTANT)")
+FOI = 'SetGlobal("UVTEMPO","GLOBAL",1)'
 NOVO = ("Eu achei que os conhecia", "Talvez não fosse você", "A lei do conduto é uma só")
 DE_QUEM_FOI = ("Ainda falta uma viagem", "o que veio de 1281")
 PARADAS = {"antes": "AR0406", "chegada": "IW1000", "guardou": "IW1000", "navio": "IW1000", "ficou": "IW1000", "volta": "AR0406"}
@@ -45,9 +46,10 @@ def fases(**quem):
     return f[:i] + [(8000, "uvLog('comeca')"), *etapas()] + f[i + 1:]
 
 
-def lua(**quem):
+def lua(nunca=False, **quem):
+    """nunca = a equipe nunca foi a 1281: a rota a poe em Athkatla com UVTEMPO 1"""
     base = t.lua(ROTA, **quem)
-    return m.sem_vigia(base[:base.index("uvP = {")] + b.LUA + OUVE + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in m.NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(**quem)) + "}\n", 2)
+    return m.sem_vigia(base[:base.index("uvP = {")] + b.LUA + OUVE + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in m.NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(**quem)) + "}\n", 2).replace(*((FOI, FOI.replace(',1)', ',0)')) if nunca else ("", "", 0)))
 
 
 def passos():
@@ -66,7 +68,7 @@ def ler(save):
     return x | {"bau": b.da_loja(s["UVBAU2.STO"]) if "UVBAU2.STO" in s else {}}
 
 
-def julgar(x, log, cinco=5):
+def julgar(x, log, cinco=5, nunca=False):
     if falta := [n for n in PARADAS if n not in x]:
         return [f"SEM PROVA: a partida nao chegou a {falta[0]}"]
     ruim = [f"o Lua errou: {z}" for z in re.findall(r"UVREF ERRO (.*)", log)[:2]]
@@ -79,9 +81,9 @@ def julgar(x, log, cinco=5):
             ruim.append(f"{n}: {x[n]['equipe']} na equipe e {len(x[n]['cinco'])} convidados e familiares")
     for n in ("guardou", "volta"):
         ruim += [f"{n}: nao esta no caixote: {i}" for i, _q in m.DADOS if i not in {z[0] for z in x[n]["bau"]}]
-    # esta partida comeca em Athkatla sem ter ido a 1281 (UVTEMPO 0): o texto e o desse caso, e nao o de quem foi
     ouviu = " ".join(re.findall(r"UVREF OUVIU (.*)", log))
-    ruim += [f"Luth nao disse: {z}" for z in NOVO if z not in ouviu] + [f"Luth disse a quem nunca foi: {z}" for z in DE_QUEM_FOI if z in ouviu]
+    diz, cala = (NOVO, DE_QUEM_FOI) if nunca else (DE_QUEM_FOI, NOVO)
+    ruim += [f"Luth nao disse: {z}" for z in diz if z not in ouviu] + [f"Luth disse o que era do outro caso: {z}" for z in cala if z in ouviu]
     if "UVREF homem 1" not in log:
         ruim.append("o homem do cais nao apareceu")
     if "UVREF cidade 1" not in log:
@@ -110,17 +112,17 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--base", type=Path, default=t.BASE)
     ap.add_argument("--equipe", type=Path, default=t.equipe())
-    for x in ("--sem-convidados", "--sem-familiares", "--so-comparar"):
+    for x in ("--sem-convidados", "--sem-familiares", "--so-comparar", "--sem-1281"):
         ap.add_argument(x, action="store_true")
     a = ap.parse_args(argv)
     if not a.so_comparar:
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, m.na_copia(a.copia, Path(tmp) / "jogo"):
-            t.p.jogar(a, lua(convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(), 4)
+            t.p.jogar(a, lua(a.sem_1281, convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(), 4)
     log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
     x = {n: ler(s) for n in PARADAS if (s := b.ultimo(a.destino / "partida" / n))}
     for n, z in x.items():
         print(f"{n}: {z['area']}, {z['equipe']} na equipe, {z['cinco']}, ouro {z['ouro']}, guardado {z['globais'].get('uvouro2', 0)}, caixote {sorted(z['bau'])}")
-    ruim = julgar(x, log, 2 * (not a.sem_convidados) + 3 * (not a.sem_familiares))
+    ruim = julgar(x, log, 2 * (not a.sem_convidados) + 3 * (not a.sem_familiares), a.sem_1281)
     print(*ruim or ["guardou no caixote, venceu, voltou ao navio, ficou quando quis, partiu e recebeu tudo do velho"], sep="\n")
     return 2 if any(z.startswith("SEM PROVA") for z in ruim) else int(bool(ruim))
 

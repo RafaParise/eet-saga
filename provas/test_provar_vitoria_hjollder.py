@@ -36,7 +36,7 @@ def test_a_foto_acusa_a_barra_que_sumiu(tmp_path):
 
 def test_com_o_mod_a_conversa_leva_a_taverna_e_de_volta():
     x = {n: {"area": a, "equipe": 6, "cinco": dict.fromkeys("abcde", a), "globais": {}, "hjollder": "ID2109"} for n, a in zip(h.PARADAS, ("ID2109", "ID1006", "ID2109"))}
-    log = "UVREF responde taverna de Luth UVREF OUVIU Eu espero aqui. UVREF disse ainda nao 2 UVREF OUVIU A este ano não se volta. UVREF responde De volta a Kuldahar. UVREF fim"
+    log = "UVREF responde taverna de Luth UVREF OUVIU ^0xfffcdd85Hjollder^- ^0xffbed7d7Eu espero aqui. UVREF disse ainda nao 2 UVREF OUVIU A este ano não se volta. UVREF responde De volta a Kuldahar. UVREF fim"
     assert h.julgar("fim", x, log, mod=True) == [] == h.julgar("novo", x, log + " " + h.FALTA, mod=True)
     assert any("apareceu para quem" in w for w in h.julgar("fim", x, log + " " + h.FALTA, mod=True)) and any("nao apareceu" in w for w in h.julgar("novo", x, log, mod=True))
     assert any("resposta nova" in w for w in h.julgar("fim", x, "UVREF fim", mod=True))

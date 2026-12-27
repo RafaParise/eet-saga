@@ -59,6 +59,14 @@ def test_recusa(cena, capsys, estraga, frase):
     assert frase in capsys.readouterr().out and dono(cena) == "eet"
 
 
+def test_copia_de_desinstalacao_nao_conta_mas_o_resto_do_mod_sim(cena, capsys):
+    (cena / "eet/mod/backup/1050").mkdir(parents=True)
+    (cena / "eet/mod/backup/1050/A.ITM").write_text("x")
+    assert roda(cena, str(cena / "eet-candidata")) == 0
+    (cena / "eet/mod/backup/leia.txt").write_text("x")
+    assert roda(cena, str(cena / "eet-candidata")) == 2 and "1 arquivo(s) da final" in capsys.readouterr().out
+
+
 def test_recusa_com_jogo_aberto_e_pasta_de_outro_lugar(cena, tmp_path_factory, capsys):
     p = subprocess.Popen(["sleep", "30"], cwd=cena / "eet/override")
     try:
@@ -75,3 +83,14 @@ def test_segunda_metade_falha_devolve_a_final(cena):
     with pytest.raises(OSError):
         t.trocar(cena / "eet", cena / "nao-existe", cena / "guarda")
     assert dono(cena) == "eet" and not (cena / "guarda").exists()
+
+
+def test_a_lista_do_script_verdadeiro_so_tem_nome_de_prova(tmp_path, monkeypatch):
+    j = tmp_path / "_prova-x"
+    (j / "override").mkdir(parents=True)
+    (j / "WeiDU.log").write_text("")
+    (j / "override/ui.menu").write_text("")
+    monkeypatch.setenv("COPIA", str(j))
+    monkeypatch.setenv("Q", str(tmp_path / "q"))
+    nomes = t.faltam_provas(j, Path(t.__file__).parent.parent)
+    assert "convite" in nomes and not [n for n in nomes if ":" in n or "/" in n]

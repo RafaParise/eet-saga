@@ -100,7 +100,7 @@ def julgar(caso, lido, log="", sem=(), mod=False):
     if lido["taverna"]["globais"].get("murder_alarm"):
         ruim.append("a cidade esta hostil: MURDER_ALARM ligado")
     if mod:
-        ruim += [diz for x, diz in (("taverna de Luth", "a resposta nova nao apareceu na conversa do Hjollder"), ("OUVIU Eu espero aqui", "ele nao esperava na taverna"), ("disse ainda nao 2", '"Ainda nao" mudou a espera dele'),
+        ruim += [diz for x, diz in (("taverna de Luth", "a resposta nova nao apareceu na conversa do Hjollder"), ("Eu espero aqui", "ele nao esperava na taverna"), ("disse ainda nao 2", '"Ainda nao" mudou a espera dele'),
                                     ("A este ano não se volta", "Luth nao fez a narracao 13"), ("De volta a Kuldahar", "faltou a resposta da volta")) if x not in log]
         if (FALTA in log) != (caso != "fim"):
             ruim.append("a frase do Heart of Winter " + ("apareceu para quem o venceu" if caso == "fim" else "nao apareceu"))

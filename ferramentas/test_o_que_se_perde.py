@@ -31,3 +31,18 @@ def test_le_as_tabelas_do_duet_por_jogo_e_nao_as_outras():
 def test_o_documento_separa_o_que_foi_lido_no_jogo_do_que_e_de_guia():
     md = t.texto(F, Z, MF, MZ, [("Trono de Bhaal", "1", "S", "faz", "perde", "antes", "[Certo]")])
     assert md.index("2 dias") < md.index("Só nos guias") < md.index("| 1 | faz") and "B" not in [x.split(":")[0].strip("- *") for x in md.splitlines()]
+
+
+def test_caso_de_guia_lido_sobe_para_a_tabela_conferida():
+    gs = [("Trono de Bhaal", n, "S", "faz" + n, "perde", "antes", "[Certo]") for n in "12"]
+    md = t.texto(F, Z, MF, MZ, gs, {"Trono de Bhaal|2": ["errado", "vai junto", []]})
+    assert md.index("| Trono de Bhaal | 2 | faz2 | perde | **Errado:** vai junto |") < md.index("Só nos guias") < md.index("| 1 | faz1") and md.count("faz2") == 1
+
+
+def test_evidencia_que_some_ou_aparece_reprova():
+    jogo = {("a", "dlg"): ["a.dlg f1 FAZ LeaveParty()"], ("ab", "dlg"): ["ab.dlg f0 FAZ Enemy()"]}
+    ver = lambda *e, v="certo": t.evidencias({"_leia": "", "J|1": [v, "", [list(x) for x in e]]}, lambda n, x: jogo.get((n, x), []), lambda x: ["a", "ab"])  # noqa: E731
+    assert ver(("a.dlg", r"f1 .*leaveparty")) == [] == ver(("a.dlg", "f1"), ("!a.dlg", "Enemy"))
+    assert ver(("a.dlg", "f2")) == ["guia J|1: sumiu em a.dlg: f2"] and ver(("z.dlg", "f1")) == ["guia J|1: sumiu em z.dlg: f1"]
+    assert ver(("a.dlg", "f1"), ("!a*.dlg", "Enemy")) == ["guia J|1: apareceu em a*.dlg: Enemy"]
+    assert ver(("!a.dlg", "Enemy")) == ver() == ver(("a.dlg", "f1"), v="talvez") == ["leitura de guia sem prova: J|1"]

@@ -7,10 +7,11 @@
       --final PASTA    padrao ~/Jogos/EET-iwd/eet        --projeto PASTA   onde esta ferramentas/provar_final.sh
 
 Recusa (saida 2) se: ha jogo aberto; a candidata nao e vizinha da final (a troca tem de ser so de nome); falta na candidata algum arquivo da final
-(sem contar maiusculas); ou alguma prova do provar_final.sh ainda nao vale para ela. Nunca apaga nada.
+(sem contar maiusculas nem as copias de desinstalacao do WeiDU, MOD/backup/N/); ou alguma prova do provar_final.sh ainda nao vale para ela. Nunca apaga nada.
 """
 import argparse
 import os
+import re
 import subprocess
 import sys
 import time
@@ -19,8 +20,11 @@ from pathlib import Path
 PROJETO = Path.home() / "Projetos-locais/Enhanced Edition Trilogy (EET)"
 
 
+DESINSTALAR = re.compile(r"[^/]+/backup/\d+/")   # copia de desinstalacao do WeiDU: e de cada montagem, muda com o componente que mexeu no arquivo
+
+
 def arquivos(raiz):
-    return {os.path.relpath(os.path.join(d, f), raiz).lower() for d, _, fs in os.walk(raiz) for f in fs}
+    return {x for d, _, fs in os.walk(raiz) for f in fs if not DESINSTALAR.match(x := os.path.relpath(os.path.join(d, f), raiz).lower())}
 
 
 def abertos(pastas, proc=Path("/proc")):

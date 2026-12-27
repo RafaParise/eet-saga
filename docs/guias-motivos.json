@@ -1,0 +1,333 @@
+{
+ "_leia": "P285: o que os roteiros e conversas do jogo dizem dos casos dos guias (docs/O-QUE-SE-PERDE.md, mesma numeração). 'jogo|número': [certo|em parte|errado, leitura, [[recurso, regex da linha do texto_do_jogo.py], ...]]. A evidência é procurada de novo a cada geração; recurso com ! na frente = NENHUMA linha dele pode casar (aceita *). Lido na _prova-congelada em 27/12/2026, não visto em partida.",
+ "Baldur's Gate|3": [
+  "certo",
+  "quem atacou os mercadores ouve \"Você não é melhor do que a Sra. Silke\" e ele vai embora; os dois convites exigem não ter atacado",
+  [
+   [
+    "garric.dlg",
+    "f12 IF .*\"AttackedMerchant\",\"GLOBAL\",1"
+   ],
+   [
+    "garric.dlg",
+    "f12 r1 .*EscapeAreaMove"
+   ],
+   [
+    "garric.dlg",
+    "f6 IF .*\"AttackedMerchant\",\"GLOBAL\",0"
+   ],
+   [
+    "garric.dlg",
+    "f7 IF .*\"AttackedMerchant\",\"GLOBAL\",0"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|2": [
+  "em parte",
+  "não é na próxima visita: a fogueira acende 5 rodadas depois da conversa com o fanático, assim que ele vir a equipe, mesmo sem sair do distrito",
+  [
+   [
+    "vicg1.dlg",
+    "f4 r1 .*SetGlobalTimer\\(\"ViconiaBurn\",\"AR1000\",FIVE_ROUNDS\\)"
+   ],
+   [
+    "vicg1.bcs",
+    "GlobalTimerExpired\\(ViconiaBurn.*ViconiaFree,0\\).*StartDialogue"
+   ],
+   [
+    "vicg1.dlg",
+    "f7 r1 .*\"ViconiaDeath\",\"AR1000\",1"
+   ],
+   [
+    "viconia.bcs",
+    "ViconiaDeath,0\\).*Kill\\(#1"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|4": [
+  "em parte",
+  "andar com os dois não basta: a luta até a morte só sai na conversa com Oriona, a nobre que corteja Valygar, com Viconia na equipe",
+  [
+   [
+    "oriona.dlg",
+    "f8 r1 .*VAI valygarj f67"
+   ],
+   [
+    "valygarj.dlg",
+    "f67 r2 .*IsValidForPartyDialogue\\(\"Viconia\"\\).*VAI viconij f84"
+   ],
+   [
+    "valygarj.dlg",
+    "f69 r1 .*LeaveParty\\(\\).*Attack\\(\"Viconia\"\\)"
+   ],
+   [
+    "!bvalyga.dlg",
+    "(Attack|Enemy)\\(.*Viconia"
+   ],
+   [
+    "!bviconi.dlg",
+    "(Attack|Enemy)\\(.*Valygar"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|6": [
+  "certo",
+  "Bodhi recebe o ladrão com outra fala e o manda embora",
+  [
+   [
+    "bodhi.dlg",
+    "f29 IF .*[^!]Class\\(Player1,THIEF\\)"
+   ],
+   [
+    "bodhi.dlg",
+    "f0 IF .*!Class\\(Player1,THIEF\\)"
+   ],
+   [
+    "bodhi.dlg",
+    "f30 r1 .*VAI bodhi f31"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|10": [
+  "certo",
+  "Demson expulsa: a Ordem se perde de vez",
+  [
+   [
+    "demson.dlg",
+    "f64 r1 .*\"PaladinOrder\",\"GLOBAL\",3"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|11": [
+  "certo",
+  "3 dias; vencido o prazo com orcs vivos, o cargo e a cabana se perdem",
+  [
+   [
+    "delon.dlg",
+    "SetGlobalTimer\\(\"OgronAssault\",\"GLOBAL\",THREE_DAYS\\)"
+   ],
+   [
+    "ar1100.bcs",
+    "GlobalTimerExpired\\(OgronAssault.*GLOBALRangerProtector"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|12": [
+  "certo",
+  "7 dias em cada um dos dois chamados (a enchente e o ataque); vencido, os Roenall tomam o castelo",
+  [
+   [
+    "kprunn01.dlg",
+    "\"KeepImportant2\",\"GLOBAL\",SEVEN_DAYS"
+   ],
+   [
+    "kprunn01.dlg",
+    "\"KeepImportant3\",\"GLOBAL\",SEVEN_DAYS"
+   ],
+   [
+    "ar1304.bcs",
+    "GlobalTimerExpired\\(KeepImportant2.*GLOBALRoenalControl\""
+   ],
+   [
+    "ar1304.bcs",
+    "GlobalTimerExpired\\(KeepImportant3.*GLOBALRoenalControl\""
+   ]
+  ]
+ ],
+ "Baldur's Gate II|17": [
+  "em parte",
+  "em duas das saídas ela larga a equipe, mas vai para a Coroa de Cobre, não some do jogo",
+  [
+   [
+    "jaheiraj.dlg",
+    "f176 r1 .*\"JaheiraAbandoned\".*EscapeAreaMove\\(\"AR0406\""
+   ],
+   [
+    "jaheiraj.dlg",
+    "f181 r1 .*\"JaheiraAbandoned\".*EscapeAreaMove\\(\"AR0406\""
+   ]
+  ]
+ ],
+ "Baldur's Gate II|28": [
+  "em parte",
+  "só foge na resposta que ameaça fazê-lo em pedacinhos",
+  [
+   [
+    "celvan.dlg",
+    "f10 r2 .*VAI celvan f12"
+   ],
+   [
+    "celvan.dlg",
+    "f12 r1 .*EscapeArea\\(\\)"
+   ],
+   [
+    "!celvan.dlg",
+    "f(\\d|1[013-9]|[2-9]\\d) .*Escape"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|30": [
+  "certo",
+  "dá a pista e vai embora; a pista fica no diário",
+  [
+   [
+    "sethle.dlg",
+    "\"TalkedToSethle\".*EscapeArea\\(\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|31": [
+  "certo",
+  "um caminho da conversa faz os dois irem embora; o outro os torna inimigos",
+  [
+   [
+    "crothf01.dlg",
+    "\"BonnieClyde\",\"GLOBAL\",4.*EscapeArea\\(\\)"
+   ],
+   [
+    "crothf01.dlg",
+    "\"BonnieClyde\",\"GLOBAL\",3.*Enemy\\(\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|32": [
+  "certo",
+  "Edwin sai do grupo e vira inimigo; Degardan paga 5.000 moedas depois que ele morre",
+  [
+   [
+    "edwinj.dlg",
+    "f176 r1 .*\"TurnedInEdwin\".*LeaveParty\\(\\) Enemy\\(\\)"
+   ],
+   [
+    "degard.dlg",
+    "f12 IF .*Dead\\(\"Edwin\"\\)"
+   ],
+   [
+    "degard.dlg",
+    "f12 r1 .*GiveGoldForce\\(5000\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|38": [
+  "certo",
+  "entre os dois, só o rei dá as Manoplas de Esmagamento (elas também existem no Black Pits) e a Vara do Poder Real",
+  [
+   [
+    "sahkng01.dlg",
+    "f81 r1 .*\"rods02\".*\"brac19\""
+   ],
+   [
+    "!sahpr*.dlg",
+    "brac19|rods02"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|40": [
+  "em parte",
+  "são 3 dias na maioria das etapas de Phaere e Solaufein, mas uma dá só 400 segundos do relógio do jogo (1 h 20 min): depois de Phaere dispensar Solaufein, vá direto a ela. Vencido, Phaere aparece, denuncia a equipe e a cidade vira inimiga",
+  [
+   [
+    "udphae01.dlg",
+    "\"udPhaTimer\",\"GLOBAL\",THREE_DAYS"
+   ],
+   [
+    "uddoor01.dlg",
+    "\"udSolTimer\",\"GLOBAL\",THREE_DAYS"
+   ],
+   [
+    "udphae01.dlg",
+    "f70 r1 .*\"udPhaTimer\",\"GLOBAL\",400\\)"
+   ],
+   [
+    "baldur.bcs",
+    "GlobalTimerExpired\\(udPhaTimer.*\"udphae02\""
+   ],
+   [
+    "udphae02.dlg",
+    "f2 r1 .*\"DrowCityHostile\",\"GLOBAL\",1"
+   ]
+  ]
+ ],
+ "Trono de Bhaal|2": [
+  "errado",
+  "a cena copia as pilhas do chão para o Plano de Bolso: o que ficou no chão vai junto",
+  [
+   [
+    "ar4000.bcs",
+    "StartCutScene\\([^)]*\"Cut205a\""
+   ],
+   [
+    "cut205a.bcs",
+    "CopyGroundPilesTo\\([^)]*\"AR4500\""
+   ]
+  ]
+ ],
+ "Trono de Bhaal|3": [
+  "certo",
+  "Saradush sai do mapa e entra a ruína no lugar",
+  [
+   [
+    "ar5203.bcs",
+    "HideAreaOnMap\\([^)]*\"AR5000\""
+   ]
+  ]
+ ],
+ "Trono de Bhaal|7": [
+  "certo",
+  "vale a ordem que for: na morte do segundo dos dois, Marlowe e Malla somem",
+  [
+   [
+    "abazigal.dlg",
+    "f5 r1 .*\"Enclave\",\"GLOBAL\",2"
+   ],
+   [
+    "sendai.dlg",
+    "f17 r1 .*\"Enclave\",\"GLOBAL\",2"
+   ],
+   [
+    "marlowe.bcs",
+    "Global\\(GLOBALEnclave,2\\).*GLOBALMallaGone.*DestroySelf"
+   ],
+   [
+    "ar5507.bcs",
+    "MallaGone,1\\).*DestroySelf\\(malla01"
+   ]
+  ]
+ ],
+ "Icewind Dale|10": [
+  "errado",
+  "não se perde: quem termina o Icewind Dale sem ter feito o Heart of Winter é levado a ele. Antes disso, Hjollder só pede 36.000 de experiência do protagonista (nem nível 9, nem 250.000)",
+  [
+   [
+    "dhjollde.dlg",
+    "f7 r2 .*XPGT\\(Player1,35999\\)"
+   ],
+   [
+    "dhjollde.dlg",
+    "f7 r3 .*XPLT\\(Player1,36000\\)"
+   ],
+   [
+    "id1105.bcs",
+    "IWD1_COMPLETE,1\\) !Global\\(GLOBALIWDEET_HOW_COMPLETE,1\\).*Hjollder_Quest,3\\).*\"idToLW\""
+   ]
+  ]
+ ],
+ "Icewind Dale II|2": [
+  "certo",
+  "morre um prisioneiro por dia; o primeiro depois de 12 ou de 24 horas de jogo, o último em 4 dias e meio ou em 5",
+  [
+   [
+    "iw4101.bcs",
+    "SetGlobalTimer\\((3600|7200) [^)]*SacrificeTimer1"
+   ],
+   [
+    "41lysars.bcs",
+    "GlobalTimerExpired\\(SacrificeTimer1"
+   ],
+   [
+    "41lysars.bcs",
+    "SacrificeMarked,1\\).*Kill\\(04_Prisoner_02"
+   ]
+  ]
+ ]
+}
