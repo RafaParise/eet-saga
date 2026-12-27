@@ -22,10 +22,11 @@ import tempo_do_livro as tl
 des, p, r, v = mv.des, mv.p, mv.r, mv.v
 TIQUES, MARCA = 15, 6000  # tiques por segundo; prazo do marcador, em segundos
 NIVEL_MAGO = 30  # posto no save de partida: prova tambem as habilidades novas, acima do nivel 20
-# quem lanca: (vaga no save, segundos de espera antes, o que lanca, em ordem). "n" = nova, "v" = velha. As curtas no fim, para ainda estarem no save.
+# quem lanca: (vaga no save, segundos de espera antes, o que lanca, em ordem). "n" = nova, "v" = velha. As curtas no fim, para ainda estarem no save;
+# por isso o Player1 comeca 35 s depois: a fila dele tem de ser a ultima a acabar.
 # A nova vai antes porque a velha Forca e a velha Invisibilidade tiram a de nome igual; as de forma sao ao contrario (a nova barra a de nome velho)
 FILAS = {
-    "Player1": (0, 0, ["vspwi416", "nspwi416"] + [m + a for a in ("spwi111", "spwi214", "spwi310", "spwi405", "spwi212", "spwi109") for m in "nv"]),
+    "Player1": (0, 35, ["vspwi416", "nspwi416"] + [m + a for a in ("spwi111", "spwi214", "spwi310", "spwi405", "spwi212", "spwi109") for m in "nv"]),
     "UVT0": (1, 90, [m + a for a in ("sppr107", "sppr506", "sppr403") for m in "nv"]),
     "UVT1": (2, 0, ["vspwi916", "nspwi916"]),
 }
@@ -91,14 +92,15 @@ def passos():
 
 
 def no_nivel(save, destino):
-    """copia do save da equipe com o mago (vaga 0) no nivel NIVEL_MAGO"""
+    """copia do save-base com o mago (o protagonista, vaga 0) no nivel NIVEL_MAGO"""
     shutil.rmtree(destino, ignore_errors=True)
     novo = Path(shutil.copytree(save, destino / Path(save).name))
     gam = v.gam_de(novo)
     g = bytearray(gam.read_bytes())
     o, n = struct.unpack_from("<II", g, 0x20)
     e = next(e for e in range(o, o + 352 * n, 352) if struct.unpack_from("<H", g, e + 2)[0] == 0)
-    g[struct.unpack_from("<I", g, e + 4)[0] + 0x234] = NIVEL_MAGO
+    c = struct.unpack_from("<I", g, e + 4)[0]
+    g[c + 0x234], g[c + 0x273] = NIVEL_MAGO, 1  # o do save-base e guerreiro: vira mago, para o nivel de conjurador ser o dele
     gam.write_bytes(g)
     return novo
 
@@ -147,13 +149,15 @@ def main(argv=None):
     a = ap.parse_args(argv)
     spl = magias(a.copia)
     if not a.so_comparar:
-        de_nivel, normal = no_nivel(mv.ida.equipe(), a.destino / "equipe"), mv.ida.equipe
-        mv.ida.equipe = lambda: de_nivel
+        ao_lado = a.destino.with_name(a.destino.name + "-base")  # fora do destino: a partida comeca apagando ele
+        normal = mv.ida.BASE  # o protagonista vem do save-base; o do save da equipe nao joga (27/12: a 3a partida saiu no nivel 1)
+        mv.ida.BASE = no_nivel(normal, ao_lado)
         try:
             if not mv.jogar(a, spl, lua(), passos()):
                 return 2
         finally:
-            mv.ida.equipe = normal
+            mv.ida.BASE = normal
+            shutil.rmtree(ao_lado, ignore_errors=True)
     print(*re.findall(r"UVREF ERRO.*", (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")), sep="\n")
     save = v.ultimo(a.destino / "partida/fim")
     if not save:
@@ -161,6 +165,9 @@ def main(argv=None):
         return 2
     from lojas_itens import Leitor
     l, gente, notas = Leitor(a.copia), ler(save), []
+    if gente[0][0] != NIVEL_MAGO:
+        print(f"SEM PROVA dos niveis altos: o mago saiu no nivel {gente[0][0]}, devia ser {NIVEL_MAGO}")
+        notas.append(2)
     for _, vaga, x, marca in lances():
         nivel, prazos = gente[vaga]
         tempo, dura = do_arquivo(l.ler(x[1:], "spl") if x[0] == "v" else spl[nome(x)], nivel)

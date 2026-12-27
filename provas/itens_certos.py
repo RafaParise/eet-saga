@@ -23,7 +23,10 @@ import auditar_itens_texto as t  # noqa: E402
 
 JSON, TPH = AQUI / "itens_certos.json", AQUI / "itens_certos.tph"
 # item: motivo de o texto ficar como está, conferido no arquivo
-DE_PROPOSITO = {"SW1H19": "a espada fere quem a usa e cura o alvo: dano 0 no golpe e o 1d8+1 no efeito 12 (Itens Restaurados do UB)",
+DE_PROPOSITO = {
+    "SLNG07": "o +2 do texto é o bônus da funda; o arquivo guarda o projétil próprio, 1d4+2, que o texto também diz",
+    "WASLING": "o +2 do texto é o bônus da funda; o arquivo guarda o projétil próprio, 1d4+2, que o texto também diz",
+   "SW1H19": "a espada fere quem a usa e cura o alvo: dano 0 no golpe e o 1d8+1 no efeito 12 (Itens Restaurados do UB)",
                 **dict.fromkeys(("JHOSWD2", "JHOSWD3"), "DECIDIR: o texto promete +1, e +5 só perto do Lago Dinneshere; o arquivo dá +5 sempre, como no IWD1 original. É a frase que tem de mudar, não o número"),
                 "GODBOW": "só o diálogo de depuração de Dragonspear a entrega"}
 ANTES = {"Peso": r"Peso:\s*", "Velocidade": r"Fator de Velocidade:\s*", "Acerto": r"(?:PACA0|THAC0|TAC0):\s*(?:b[ôo]nus\s*(?:de\s*)?)?"}
@@ -55,9 +58,25 @@ def somar(velho, casos):
     return {"casos": velho["casos"] + novos, "fora": [f for f in velho["fora"] if (f["item"], f["campo"]) not in trocado]}
 
 
+def fabricas(l, alvo):
+    """{(quem, tipo): {itens do alvo que essa magia ou esse item cria}}: efeitos 111 (arma mágica), 122 e 255 (cria item)"""
+    r = collections.defaultdict(set)
+    for tipo in ("spl", "itm"):
+        for s in l.nomes(tipo):
+            d = l.ler(s, tipo) or b""
+            if len(d) < 0x72:
+                continue
+            for e in range(struct.unpack_from("<I", d, 0x6A)[0], len(d) - 0x2F, 0x30):
+                if struct.unpack_from("<H", d, e)[0] in (111, 122, 255) and (i := n8(d[e + 0x14:e + 0x1C])) in alvo and (tipo == "spl" or i != s.upper()):
+                    r[s.upper(), tipo].add(i)
+    return r
+
+
 def alcance(l, alvo, pasta=None):
-    """{item: [de onde o jogador o tira]}: loja, baú, criatura que o larga, tesouro sorteado, fala ou roteiro que o entrega."""
-    onde, sorteia = collections.defaultdict(set), tesouro(l)
+    """{item: [de onde o jogador o tira]}: loja, baú, criatura que o larga, tesouro sorteado, fala ou roteiro que o entrega, item ou poder dado que o fabrica.
+    27/12: sem o último, as flechas que o Jan aprende a fazer e a arma da estatueta Shakti passaram por inalcançáveis."""
+    onde, sorteia, faz, pedidos = collections.defaultdict(set), tesouro(l), fabricas(l, alvo), alvo
+    alvo = alvo | {n for n, tipo in faz if tipo == "itm"}
     for tipo, on, oo, tam, nome in (("sto", (0x38, "<I"), (0x34, "<I"), 0x1C, "loja"), ("are", (0x76, "<H"), (0x78, "<I"), 0x14, "bau"), ("cre", (0x2C0, "<I"), (0x2BC, "<I"), 20, "criatura")):
         for s in l.nomes(tipo):
             d = l.ler(s, tipo)
@@ -73,11 +92,20 @@ def alcance(l, alvo, pasta=None):
                 for i in sorteia.get(n8(b[:8]), set()) & alvo:
                     onde[i].add(f"tesouro {n8(b[:8])} em {nome} {s}")
     pede = re.compile(r'(?:GiveItemCreate|CreateItem|GiveItem|CreateItemNumGlobal)\("([^"]+)"', re.I)
+    poder = re.compile(r'AddSpecialAbility\("([^"]+)"', re.I)
     for p in Path(pasta).rglob("*") if pasta else ():
         if p.suffix.lower() in (".d", ".baf") and p.stem.upper() != "BDDEBUG":
-            for i in {x.upper() for x in pede.findall(p.read_text(errors="replace"))} & alvo:
+            texto = p.read_text(errors="replace")
+            for i in {x.upper() for x in pede.findall(texto)} & alvo:
                 onde[i].add(f"entrega {p.stem.upper()}")
-    return {i: sorted(v) for i, v in onde.items()}
+            for x in {x.upper() for x in poder.findall(texto)}:
+                for i in faz.get((x, "spl"), ()):
+                    onde[i].add(f"poder {x} dado por {p.stem.upper()}")
+    for (n, tipo), itens in faz.items():
+        if tipo == "itm" and n in onde:
+            for i in itens:
+                onde[i].add(f"feito por {n}")
+    return {i: sorted(v) for i, v in onde.items() if i in pedidos}
 
 
 def linha_nova(linha, campo, certo):

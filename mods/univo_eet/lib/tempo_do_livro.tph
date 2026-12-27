@@ -1,0 +1,1281 @@
+// tempo_do_livro.tph - P138 e P276: o tempo de execucao da magia e o do livro. GERADO por tempo_do_livro.py; nao editar a mao.
+// Depois de todo mod de magias. So troca o numero que estiver como aqui; outro numero fica, com aviso. Rodar duas vezes da no mesmo.
+
+ACTION_IF FILE_EXISTS_IN_GAME ~dgarchon.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~dgarchon.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 9 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 1 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 1 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: dgarchon com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 9\($\)~ ~Tempo de Lançamento: 1\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: dgarchon sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dw#trpin.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~dw#trpin.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 8 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 2 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 2 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: dw#trpin com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 8\($\)~ ~Tempo de Lançamento: 2\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: dw#trpin sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~effdm1.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~effdm1.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: effdm1 com outro tempo; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~effdm2.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~effdm2.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: effdm2 com outro tempo; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi313.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~iwwi313.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 3 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 4 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 4 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: iwwi313 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 3\($\)~ ~Tempo de Lançamento: 4\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: iwwi313 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spdr501.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spdr501.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 4 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 5 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 5 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spdr501 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 4\($\)~ ~Tempo de Lançamento: 5\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spdr501 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin703.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spin703.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spin703 com outro tempo; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin866.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spin866.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spin866 com outro tempo; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin945.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spin945.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 1 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 1 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spin945 com outro tempo; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr107.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr107.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 1 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 4 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 4 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr107 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 1\($\)~ ~Tempo de Lançamento: 4\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr107 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr305.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr305.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 6 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 6 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr305 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 6\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr305 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr310.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr310.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 2 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 2 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr310 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 2\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr310 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr403.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr403.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 7 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 7 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr403 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 7\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr403 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl58.itm~ BEGIN
+      COPY_EXISTING ~scrl58.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+    ACTION_IF FILE_EXISTS_IN_GAME ~sppr403z.itm~ BEGIN
+      COPY_EXISTING ~sppr403z.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr404.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr404.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 1 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 7 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 7 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr404 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 1\($\)~ ~Tempo de Lançamento: 7\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr404 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl59.itm~ BEGIN
+      COPY_EXISTING ~scrl59.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+    ACTION_IF FILE_EXISTS_IN_GAME ~sppr404c.itm~ BEGIN
+      COPY_EXISTING ~sppr404c.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr428.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr428.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 7 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 7 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr428 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 7\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr428 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~cdid428.itm~ BEGIN
+      COPY_EXISTING ~cdid428.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr506.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr506.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 9 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 1 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 1 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr506 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 9\($\)~ ~Tempo de Lançamento: 1\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr506 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~sppr520z.itm~ BEGIN
+      COPY_EXISTING ~sppr520z.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr525.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr525.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 6 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 6 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr525 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 6\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr525 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~cdid525.itm~ BEGIN
+      COPY_EXISTING ~cdid525.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr701.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr701.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 9 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 1 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 1 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr701 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 9\($\)~ ~Tempo de Lançamento: 1\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr701 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr706.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr706.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 9 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr706 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 9\($\)~ ~Tempo de Lançamento: 3\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr706 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~sppr727z.itm~ BEGIN
+      COPY_EXISTING ~sppr727z.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr708.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr708.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr708 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 3\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr708 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr718.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr718.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 9 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr718 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 9\($\)~ ~Tempo de Lançamento: 3\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr718 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~sppr728z.itm~ BEGIN
+      COPY_EXISTING ~sppr728z.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr719.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr719.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 9 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: sppr719 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 9\($\)~ ~Tempo de Lançamento: 3\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: sppr719 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~sppr726z.itm~ BEGIN
+      COPY_EXISTING ~sppr726z.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi050.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi050.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 4 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 5 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 5 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi050 com outro tempo; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi051.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi051.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi051 com outro tempo; ficou como estava~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi212.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi212.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 1 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 2 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 2 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi212 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 1\($\)~ ~Tempo de Lançamento: 2\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi212 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl96.itm~ BEGIN
+      COPY_EXISTING ~scrl96.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi218.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi218.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 1 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 2 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 2 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi218 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 1\($\)~ ~Tempo de Lançamento: 2\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi218 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl1c.itm~ BEGIN
+      COPY_EXISTING ~scrl1c.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi307.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi307.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 9 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi307 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 9\($\)~ ~Tempo de Lançamento: 3\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi307 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl1j.itm~ BEGIN
+      COPY_EXISTING ~scrl1j.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi313.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi313.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 3 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 4 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 4 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi313 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 3\($\)~ ~Tempo de Lançamento: 4\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi313 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl1p.itm~ BEGIN
+      COPY_EXISTING ~scrl1p.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi324.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi324.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 3 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 5 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 5 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi324 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 3\($\)~ ~Tempo de Lançamento: 5\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi324 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl6l.itm~ BEGIN
+      COPY_EXISTING ~scrl6l.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi326.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi326.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi326 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 3\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi326 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl1e.itm~ BEGIN
+      COPY_EXISTING ~scrl1e.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi508.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi508.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 4 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 5 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 5 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi508 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 4\($\)~ ~Tempo de Lançamento: 5\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi508 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl5p.itm~ BEGIN
+      COPY_EXISTING ~scrl5p.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi522.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi522.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 4 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 4 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi522 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 4\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi522 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl7d.itm~ BEGIN
+      COPY_EXISTING ~scrl7d.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi703.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi703.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 1 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 6 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 6 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi703 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 1\($\)~ ~Tempo de Lançamento: 6\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi703 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl8f.itm~ BEGIN
+      COPY_EXISTING ~scrl8f.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi704.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi704.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 7 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 7 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi704 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 7\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi704 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl8g.itm~ BEGIN
+      COPY_EXISTING ~scrl8g.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi810.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi810.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 8 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 2 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 2 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi810 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 8\($\)~ ~Tempo de Lançamento: 2\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi810 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl9e.itm~ BEGIN
+      COPY_EXISTING ~scrl9e.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi903.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi903.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 5 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 1 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 1 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi903 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 5\($\)~ ~Tempo de Lançamento: 1\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi903 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl9m.itm~ BEGIN
+      COPY_EXISTING ~scrl9m.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi915.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi915.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 4 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 9 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 9 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwi915 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 4\($\)~ ~Tempo de Lançamento: 9\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwi915 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl9x.itm~ BEGIN
+      COPY_EXISTING ~scrl9x.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwm123.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwm123.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 9 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: spwm123 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 9\($\)~ ~Tempo de Lançamento: 3\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: spwm123 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvw212.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~uvw212.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 1 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 2 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 2 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: uvw212 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 1\($\)~ ~Tempo de Lançamento: 2\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: uvw212 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvw307.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~uvw307.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 9 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 3 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 3 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: uvw307 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 9\($\)~ ~Tempo de Lançamento: 3\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: uvw307 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvw915.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~uvw915.spl~ ~override~
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    uv_feitas = 0
+    uv_certas = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x12) uv_t
+      PATCH_IF uv_t = 4 BEGIN WRITE_SHORT (uv_o + 0x28 * uv_i + 0x12) 9 uv_feitas += 1 END
+      ELSE BEGIN PATCH_IF uv_t = 9 BEGIN uv_certas += 1 END END
+    END
+    PATCH_IF uv_feitas + uv_certas < uv_n BEGIN PATCH_WARN ~tempo_do_livro: uvw915 com outro tempo; ficou como estava~ END
+    PATCH_IF uv_feitas > 0 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Tempo de Lançamento: 4\($\)~ ~Tempo de Lançamento: 9\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~tempo_do_livro: uvw915 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END

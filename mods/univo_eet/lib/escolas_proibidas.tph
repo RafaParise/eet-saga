@@ -1,0 +1,89 @@
+// P276 (univo-core, 26/12/2026): as escolas proibidas do mago especialista sao as do Player's Handbook (2a edicao, tabela 22). O jogo proibia uma so.
+// Abjurador: Alteracao e Ilusao. Conjurador: Invocacao e Adivinhacao MAIOR (5o circulo em diante; a menor e de todo mago). Adivinho: Conjuracao. Encantador: Invocacao e Necromancia.
+// Ilusionista: Necromancia, Invocacao e Abjuracao. Invocador: Encantamento e Conjuracao. Necromante: Ilusao e Encantamento. Transmutador: Abjuracao e Necromancia.
+// So as magias que um mago aprende de pergaminho. Quem ja sabe a magia continua com ela. Rodar duas vezes da no mesmo.
+// A proibicao mora em dois lugares, na magia e no pergaminho que a ensina: os dois ficam iguais (achado da telemetria, 26/12). Instalar DEPOIS do escola_do_livro.tph.
+// Escola (byte 0x25): 1 Abjuracao, 2 Conjuracao, 3 Adivinhacao, 4 Encantamento, 5 Ilusao, 6 Invocacao, 7 Necromancia, 8 Alteracao
+// Proibicao (0x1e): 0x40 Abjurador, 0x80 Conjurador, 0x100 Adivinho, 0x200 Encantador, 0x400 Ilusionista, 0x800 Invocador, 0x1000 Necromante, 0x2000 Transmutador
+COPY_EXISTING_REGEXP GLOB ~^\(spwi[1-9][0-4][0-9]\|spwi299\|idwi517\)\.spl$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_tipo
+    READ_BYTE 0x25 uv_escola
+    READ_LONG 0x34 uv_circulo
+    PATCH_IF uv_tipo = 1 BEGIN
+      uv_nao = 0
+      PATCH_MATCH uv_escola WITH
+        1 BEGIN uv_nao = 0x400 | 0x2000 END
+        2 BEGIN uv_nao = 0x100 | 0x800 END
+        3 WHEN uv_circulo > 4 BEGIN uv_nao = 0x80 END
+        3 BEGIN PATCH_IF (LONG_AT 0x1e & 0x3fc0) = 0x80 BEGIN WRITE_LONG 0x1e (THIS & BNOT 0x80) END END
+        4 BEGIN uv_nao = 0x800 | 0x1000 END
+        5 BEGIN uv_nao = 0x40 | 0x1000 END
+        6 BEGIN uv_nao = 0x80 | 0x200 | 0x400 END
+        7 BEGIN uv_nao = 0x200 | 0x400 | 0x2000 END
+        8 BEGIN uv_nao = 0x40 END
+        DEFAULT
+      END
+      PATCH_IF uv_nao != 0 BEGIN WRITE_LONG 0x1e (THIS | uv_nao) END
+      SPRINT uv_magia ~%SOURCE_RES%~
+      TO_LOWER uv_magia
+      SET $uv_marca(~%uv_magia%~) = LONG_AT 0x1e & 0x3fc0
+    END
+  END
+BUT_ONLY
+
+// O pergaminho (tipo 11) que ensina uma delas (efeito 147): 0x2f guarda Abjurador e Conjurador (0xc0), 0x2d os outros seis (0x3f)
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_tipo
+    PATCH_IF uv_tipo = 11 BEGIN
+      READ_LONG 0x64 uv_h READ_SHORT 0x68 uv_hn READ_LONG 0x6a uv_f
+      FOR (uv_i = 0; uv_i < uv_hn; ++uv_i) BEGIN
+        READ_SHORT uv_h + 0x38 * uv_i + 0x1e uv_fn READ_SHORT uv_h + 0x38 * uv_i + 0x20 uv_f1
+        FOR (uv_j = uv_f1; uv_j < uv_f1 + uv_fn; ++uv_j) BEGIN
+          PATCH_IF SHORT_AT (uv_f + 0x30 * uv_j) = 147 BEGIN
+            READ_ASCII uv_f + 0x30 * uv_j + 0x14 uv_magia (8) NULL
+            TO_LOWER uv_magia
+            PATCH_IF VARIABLE_IS_SET $uv_marca(~%uv_magia%~) BEGIN
+              uv_m = $uv_marca(~%uv_magia%~)
+              WRITE_BYTE 0x2f ((THIS & 0x3f) | (uv_m & 0xc0))
+              WRITE_BYTE 0x2d ((THIS & 0xc0) | ((uv_m >> 8) & 0x3f))
+            END
+          END
+        END
+      END
+    END
+  END
+BUT_ONLY
+
+// A descricao de cada um. A do Necromante dizia, em portugues, que ele nao aprende Necromancia.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_escola_pt BEGIN
+  9564 => ~das escolas de Alteração e Ilusão~
+  9565 => ~da escola de Invocação, nem os de Adivinhação a partir do 5º nível~
+  9566 => ~da escola de Conjuração~
+  9567 => ~das escolas de Invocação e Necromancia~
+  9568 => ~das escolas de Necromancia, Invocação e Abjuração~
+  9569 => ~das escolas de Encantamento e Conjuração~
+  9570 => ~das escolas de Ilusão e Encantamento~
+  9571 => ~das escolas de Abjuração e Necromancia~
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_escola_en BEGIN
+  9564 => ~of the Alteration and Illusion schools~
+  9565 => ~of the Invocation school, or Divination spells of 5th level and above~
+  9566 => ~of the Conjuration school~
+  9567 => ~of the Invocation and Necromancy schools~
+  9568 => ~of the Necromancy, Invocation, and Abjuration schools~
+  9569 => ~of the Enchantment and Conjuration schools~
+  9570 => ~of the Illusion and Enchantment schools~
+  9571 => ~of the Abjuration and Necromancy schools~
+END
+ACTION_PHP_EACH uv_escola_pt AS ref => uv_pt BEGIN
+  OUTER_SPRINT uv_en $uv_escola_en(~%ref%~)
+  ACTION_GET_STRREF ref uv_antes
+  OUTER_SPRINT uv_depois ~%uv_antes%~
+  OUTER_PATCH_SAVE uv_depois ~%uv_antes%~ BEGIN
+    REPLACE_TEXTUALLY ~\(aprender nem lançar feitiços\) das? escolas? de [^.]*\.~ ~\1 %uv_pt%.~
+    REPLACE_TEXTUALLY ~\(learn or cast any spells\) of the [^.]*\.~ ~\1 %uv_en%.~
+  END
+  ACTION_IF NOT ~%uv_depois%~ STRING_EQUAL ~%uv_antes%~ BEGIN STRING_SET_EVALUATE ref ~%uv_depois%~ END
+END

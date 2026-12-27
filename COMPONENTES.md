@@ -151,3 +151,9 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1810 | O diário de cada Icewind Dale abre e fecha com as páginas sobre o mago das viagens |
 | 1820 | A interface não some mais nas conversas depois da volta de Icewind Dale 1 |
 | 1830 | No começo do Cerco de Dragonspear, o que os convidados levavam também fica guardado no baú do palácio |
+| 1840 | O tempo de execução de 26 magias é o do livro |
+| 1850 | A escola de cada magia e as escolas proibidas do mago especialista são as do livro |
+| 1860 | Nove magias de proteção e utilidade duram o que o livro diz |
+| 1870 | Druida de 7º nível ou mais não cai no encanto de dríade, hamadríade e ninfa |
+| 1880 | Lutar com duas armas e arremessar com Força seguem o livro |
+| 1890 | A regeneração de quem tem Constituição 20 ou mais segue o livro |

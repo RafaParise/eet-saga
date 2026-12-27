@@ -1,0 +1,16 @@
+// P276 (univo-core, 27/12/2026): a regeneracao de quem tem Constituicao 20 ou mais e a do livro.
+// Player's Handbook, tabela 3: 1 ponto a cada 6 turnos com 20, 5 com 21, 4 com 22, 3 com 23, 2 com 24, 1 com 25; turno = 10 rodadas = 60 segundos no jogo.
+// A HPCONBON.2DA trazia 60 a 10, as rodadas do livro, e o motor le em SEGUNDOS (medido em partida: 15 pontos em 152 s com 25): seis vezes mais rapido.
+// Cada valor passa a ser vezes 6. So mexe nos numeros originais: rodar duas vezes da no mesmo.
+ACTION_IF FILE_EXISTS_IN_GAME ~hpconbon.2da~ BEGIN
+  COPY_EXISTING ~hpconbon.2da~ ~override~
+    uv_achou = 0
+    FOR (uv_c = 20; uv_c <= 25; ++uv_c) BEGIN
+      uv_r = 10 * (26 - uv_c)
+      uv_s = 6 * uv_r
+      uv_achou += INDEX_BUFFER (~^%uv_c%[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+\(%uv_r%\|%uv_s%\)[ %TAB%]~) >= 0 ? 1 : 0
+      REPLACE_TEXTUALLY ~^\(%uv_c%[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+[0-9]+[ %TAB%]+\)%uv_r%\([ %TAB%]\)~ ~\1%uv_s%\2~
+    END
+    PATCH_IF uv_achou < 6 BEGIN PATCH_FAIL ~hpconbon.2da mudou: faltam as linhas 20 a 25 com a regeneracao original~ END
+  BUT_ONLY
+END

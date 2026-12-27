@@ -23,7 +23,7 @@ MEDIDOR = Path.home() / ".cache/eet-convidados/convidados-mede.so"
 # cena: (area, onde a equipe espera, o que poe a cena para andar)
 CENAS = {"50cvenl0": ("IW5000", (2150, 823), ('SetGlobal("5000_ZOMBIE_DEAD","GLOBAL",5)', 'SetGlobal("ZOMBIE_ATTACK","IW5000",1)')),
          "ildrgtlk": ("ID9604", None, ()),  # a propria area a comeca na chegada
-         "60c6000a": ("IW6000", (864, 1500), ("ActionOverride(Player1,StartCutSceneMode())", 'ActionOverride(Player1,StartCutSceneEx("60c6000a",FALSE))'))}
+         "60c6000a": ("IW6000", (864, 1500), ())}  # a conversa do Oswald a comeca sozinha; chamada tambem pelo console, ela rodou duas vezes (27/12)
 
 
 def fases(cena):
@@ -33,7 +33,7 @@ def fases(cena):
     # o console (uvC) so nasce no primeiro comando
     return [(5000, E('SetGlobal("UVCENA","GLOBAL",1)')), (3000, f"uvAcha = {{}} uvUltima = true uvLog('viaja') game:SelectAll() uvC:MoveToArea('{area}')"),
             *([(3000, todos(f"JumpToPoint([{ponto[0]}.{ponto[1]}])"))] if ponto else []), (3000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('chegou')"), (3000, "uvLog('arma') " + " ".join(map(E, arma))),
-            (40000, "uvLog('depois da cena')"), *[(4000, f"uvLog('{x}') {pausa}") for x in ("pausa", "despausa", "pausa", "despausa")], (8000, "uvLog('ainda aqui')"), (4000, "uvLog('fim')")]
+            (70000 if cena == "60c6000a" else 40000, "uvLog('depois da cena')"), *[(4000, f"uvLog('{x}') {pausa}") for x in ("pausa", "despausa", "pausa", "despausa")], (8000, "uvLog('ainda aqui')"), (4000, "uvLog('fim')")]
 
 
 def lua(cena):
@@ -54,6 +54,8 @@ def julgar(log):
     contas = [int(x) for x in re.findall(r"UVREF divida (-?\d+) ", d)]
     if not re.search(r"UVREF fim\b", d):
         ultima = (re.findall(r"UVREF (depois da cena|pausa|despausa|ainda aqui)", d) or ["a conversa"])[-1]
+        if not contas or not contas[-1]:  # a trava precisa de conta acima de 0; com o heroi morto a barra tambem some (Icasaracht, 27/12)
+            return 2, f"SEM PROVA ate o fim: parou depois de {ultima} com a conta em 0; nao e a trava, olhar a ultima foto (heroi morto? tempo acabou?)"
         return 1, f"a barra sumiu depois de: {ultima} (contas {contas})"
     if contas and contas[-1]:
         return 1, f"barra a vista, mas sobrou conta {contas[-1]} (contas {contas})"

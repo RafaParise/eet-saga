@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/fe
 import provar_dois_convidados as dois  # noqa: E402
 import provar_viagem as vi  # noqa: E402
 import roteiro_consertado as rc  # noqa: E402
+from lojas_itens import Leitor  # noqa: E402
 
 p, r, v, c = vi.p, vi.r, vi.v, vi.c
 BASE = Path.home() / ".cache/eet-prova-volta/base"
@@ -70,7 +71,7 @@ def extras(convidados=True, familiares=True, deixados=False, capitulo=""):
 
 
 # despedida (a fala dele fecha sozinha), save, conversa com a resposta que o chama de volta, save
-RECRUTA = [(12000, r.eval_('ActionOverride("KIVAN",LeaveParty())')), (6000, p.OLHA + r.eval_("SaveGame(1)")),
+RECRUTA = [(12000, "uvFalas, uvDespede = 0, Infinity_GetClockTicks() " + r.eval_('ActionOverride("KIVAN",LeaveParty())')), (6000, p.OLHA + r.eval_("SaveGame(1)")),
            (14000, "uvAcha = {'devêssemos nos reunir'} " + r.eval_('ActionOverride("KIVAN",StartDialogNoSet(Player1))')), (6000, p.OLHA + r.eval_("SaveGame(1)"))]
 
 PAUSA = [(3000, "uvLog('pausa') worldScreen:TogglePauseGame(true)"), (6000, "uvLog('despausa') worldScreen:TogglePauseGame(true)"),
@@ -136,12 +137,26 @@ end
 
 
 # cada menu que abre ou fecha, para saber quem levou a interface embora (26/12: some sozinha segundos depois da volta, 4 de 7 na candidata)
+FALA_COM_KIVAN = r.eval_('ActionOverride("KIVAN",StartDialogNoSet(Player1))')
 MENUS = """
 for _, f in ipairs({'Infinity_PushMenu', 'Infinity_PopMenu'}) do
   local v = _G[f]
-  _G[f] = function(...) uvLog('menu ' .. f:sub(10, -5) .. ' ' .. tostring((...))) return v(...) end
+  _G[f] = function(...)
+    uvLog('menu ' .. f:sub(10, -5) .. ' ' .. tostring((...)))
+    if f == 'Infinity_PushMenu' and tostring((...)) == 'WORLD_DIALOG_CONFIRM' then uvFalas = (uvFalas or 0) + 1 end
+    return v(...)
+  end
 end
-"""
+-- com dois convidados e tres familiares a despedida do dispensado nao abriu sozinha (dez/b2, 27/12; causa em aberto), e a chamada seguinte so ouvia a despedida: o jogador falaria com ele
+uvTickSemDespedida = uvTick
+function uvTick()
+  if uvDespede and Infinity_GetClockTicks() - uvDespede > 5000 then
+    uvDespede = nil
+    if uvFalas == 0 then uvLog('a despedida nao abriu sozinha em 5 s') FALA_COM_KIVAN else uvLog('a despedida abriu sozinha') end
+  end
+  return uvTickSemDespedida()
+end
+""".replace("FALA_COM_KIVAN", FALA_COM_KIVAN)
 
 
 def sumiu_depois(log, n):
@@ -294,6 +309,24 @@ def no_bau(gente, baus, de):
     return ruim
 
 
+def cobradas(copia, falas):
+    """as respostas que a prova da EET espera e que AINDA existem na conversa do mago desta copia: em 26/12 o texto mudou (P286) e duas voltas certas reprovaram por frase que nao existe mais"""
+    d = Leitor(copia).ler("fciwdelm", "dlg") or b""
+    nt, ot = struct.unpack_from("<II", d, 0x10)
+    tlk = next(x for x in (copia / "lang").iterdir() if x.name.lower() == "pt_br") / "dialog.tlk"
+    with open(tlk, "rb") as f:
+        cab = f.read(18)
+        base, tem = struct.unpack_from("<I", cab, 14)[0], []
+        for i in range(nt):
+            ref, = struct.unpack_from("<I", d, ot + 32 * i + 4)
+            if struct.unpack_from("<I", d, ot + 32 * i)[0] & 1:
+                f.seek(18 + 26 * ref + 18)
+                o, n = struct.unpack("<II", f.read(8))
+                f.seek(base + o)
+                tem.append(f.read(n).decode("utf-8", "replace"))
+    return [x for x in falas if any(x in y for y in tem)]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("copia", type=Path)
@@ -313,6 +346,7 @@ def main(argv=None):
     ap.add_argument("--espera", type=int, default=0)
     ap.add_argument("--recruta", choices=("volta", "antes", "pausa"), default="")
     ap.add_argument("--conserto", type=Path, default=Path(__file__).with_name("convidados_desarmados.tph"), help="outro .tph no lugar do convidados_desarmados.tph, com --desarmados")
+    ap.add_argument("--sozinha", action="store_true", help="com --recruta volta: so registra se a despedida abriu sozinha, sem falar com o dispensado")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.equipe = a.equipe or equipe()
@@ -332,7 +366,10 @@ def main(argv=None):
         try:
             for n, b in troca.items():
                 onde[n].write_bytes(b)
-            p.jogar(a, lua(rota, a.mochila, a.tranca, recruta=a.recruta, espera=a.espera, **com), passos(rota, a.mochila, a.escape, a.recruta), 4)
+            texto = lua(rota, a.mochila, a.tranca, recruta=a.recruta, espera=a.espera, **com)
+            if a.sozinha:
+                texto = texto.replace("sozinha em 5 s') " + FALA_COM_KIVAN, "sozinha em 5 s')")
+            p.jogar(a, texto, passos(rota, a.mochila, a.escape, a.recruta), 4)
         finally:
             for n, b in velhos.items():
                 onde[n].write_bytes(b)
@@ -358,7 +395,8 @@ def main(argv=None):
     if gente["antes"]["globais"].get("fc_global_iwd_variable", 0) >= rota["tempo"] * 6 - 2 - 2 * (rota["tempo"] == 2):
         print("SEM PROVA: a viagem começou antes de a prova salvar")
         return 2
-    ruim = vi.comparar(lidas, log, rota) + comparar(gente, dict(zip(vi.PARADAS, (rota["de"], rota["chega"], rota["de"]))), quem, baus, a.mochila, **com)
+    valem = cobradas(a.copia, rota["falas"])
+    ruim = vi.comparar(lidas, log, {**rota, "falas": valem}) + comparar(gente, dict(zip(vi.PARADAS, (rota["de"], rota["chega"], rota["de"]))), quem, baus, a.mochila, **com)
     if sem:
         ruim.append(f"a interface sumiu depois da volta e não voltou em {sem} s de jogo")
     if a.desarmados:

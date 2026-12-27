@@ -1,0 +1,422 @@
+// duracao_do_livro.tph - P138 e P276: a duracao das magias de protecao e utilidade e a do livro. GERADO por duracao_do_livro.py; nao editar a mao.
+// Depois de todo mod de magias. Magia com outra duracao fica como esta, com aviso. Rodar duas vezes da no mesmo.
+// estado: 0 = desconhecida, nao tocou; 1 = trocou; 2 = ja estava certa
+DEFINE_PATCH_FUNCTION uv_duracao INT_VAR vb = 0 vp = 0 nb = 0 np = 0 ini = 1 ate = 40 RET estado BEGIN
+  READ_LONG 0x64 o
+  READ_SHORT 0x68 n
+  READ_LONG 0x6a f
+  velhas = 0
+  novas = 0
+  total = 0
+  ultimo = 0
+  FOR (h = 0; h < n; ++h) BEGIN
+    READ_SHORT (o + 0x28 * h + 0x10) nivel
+    READ_SHORT (o + 0x28 * h + 0x1e) q
+    READ_SHORT (o + 0x28 * h + 0x20) i
+    total += q
+    conta = nivel < ini ? ini : nivel
+    maior = 0
+    FOR (e = i; e < i + q; ++e) BEGIN
+      READ_BYTE (f + 0x30 * e + 0xc) t
+      READ_LONG (f + 0x30 * e + 0xe) d
+      PATCH_IF (t = 0 || t = 3 || t = 4) && d > maior BEGIN maior = d END
+    END
+    PATCH_IF nivel = (h = 0 ? 1 : ini + h) BEGIN
+      PATCH_IF maior = vb + vp * conta BEGIN velhas += 1 END
+      PATCH_IF maior = nb + np * conta BEGIN novas += 1 END
+    END
+    ultimo = conta
+  END
+  estado = 0
+  PATCH_IF n > 0 && novas = n && ultimo >= ate BEGIN estado = 2 END
+  PATCH_IF n > 0 && velhas = n && estado = 0 && f = o + 0x28 * n && f + 0x30 * total = BUFFER_LENGTH BEGIN
+    estado = 1
+    // a habilidade de cada nivel que falta: copia da ultima, com os efeitos no fim do arquivo
+    modelo = o + 0x28 * (n - 1)
+    READ_SHORT (modelo + 0x1e) q
+    READ_SHORT (modelo + 0x20) i
+    faltam = ate > ultimo ? ate - ultimo : 0
+    PATCH_IF faltam > 0 BEGIN
+      INSERT_BYTES f (0x28 * faltam)
+      f += 0x28 * faltam
+      WRITE_LONG 0x6a f
+      INSERT_BYTES (f + 0x30 * total) (0x30 * q * faltam)
+      FOR (k = 0; k < faltam; ++k) BEGIN
+        p = o + 0x28 * (n + k)
+        FOR (b = 0; b < 0x28; b += 4) BEGIN
+          READ_LONG (modelo + b) v
+          WRITE_LONG (p + b) v
+        END
+        WRITE_SHORT (p + 0x10) (ultimo + 1 + k)
+        WRITE_SHORT (p + 0x20) (total + q * k)
+        FOR (b = 0; b < 0x30 * q; b += 4) BEGIN
+          READ_LONG (f + 0x30 * i + b) v
+          WRITE_LONG (f + 0x30 * (total + q * k) + b) v
+        END
+      END
+      WRITE_SHORT 0x68 (n + faltam)
+    END
+    // o prazo de cada efeito; as copias ainda tem o do ultimo nivel antigo
+    FOR (h = 0; h < n + faltam; ++h) BEGIN
+      READ_SHORT (o + 0x28 * h + 0x10) nivel
+      READ_SHORT (o + 0x28 * h + 0x1e) q
+      READ_SHORT (o + 0x28 * h + 0x20) i
+      conta = nivel < ini ? ini : nivel
+      nova = nb + np * conta
+      conta = conta > ultimo ? ultimo : conta
+      velha = vb + vp * conta
+      FOR (e = i; e < i + q; ++e) BEGIN
+        READ_BYTE (f + 0x30 * e + 0xc) t
+        READ_LONG (f + 0x30 * e + 0xe) d
+        PATCH_IF t = 0 || t = 3 || t = 4 BEGIN
+          PATCH_IF d = velha || d = velha - 6 BEGIN WRITE_LONG (f + 0x30 * e + 0xe) nova END
+          ELSE BEGIN PATCH_IF d = velha - 3 BEGIN WRITE_LONG (f + 0x30 * e + 0xe) (nova - 3) END END
+        END
+      END
+    END
+  END
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi214.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~iwwi214.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 0 vp = 60 nb = 0 np = 300 ini = 3 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: iwwi214 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 1 turno/nível\($\)~ ~Duração: 1 hora/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: iwwi214 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spdr401.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spdr401.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 18 vp = 6 nb = 24 np = 6 ini = 7 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: spdr401 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 3 rodadas \+ 1 rodada/nível\($\)~ ~Duração: 4 rodadas + 1 rodada/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: spdr401 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr403.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr403.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 60 vp = 6 nb = 0 np = 60 ini = 7 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: sppr403 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 1 turno \+ 1 rodada/nível\($\)~ ~Duração: 1 turno/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: sppr403 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl58.itm~ BEGIN
+      COPY_EXISTING ~scrl58.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+    ACTION_IF FILE_EXISTS_IN_GAME ~sppr403z.itm~ BEGIN
+      COPY_EXISTING ~sppr403z.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi109.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi109.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 18 vp = 0 nb = 18 np = 6 ini = 1 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: spwi109 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 3 rodadas\($\)~ ~Duração: 3 rodadas + 1 rodada/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: spwi109 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~cdia109.itm~ BEGIN
+      COPY_EXISTING ~cdia109.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi111.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi111.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 600 vp = 0 nb = 600 np = 300 ini = 1 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: spwi111 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 2 horas\($\)~ ~Duração: 2 horas + 1 hora/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: spwi111 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl76.itm~ BEGIN
+      COPY_EXISTING ~scrl76.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi212.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi212.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 18 vp = 6 nb = 0 np = 18 ini = 3 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: spwi212 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 3 rodadas \+ 1 rodada/nível\($\)~ ~Duração: 3 rodadas/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: spwi212 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl96.itm~ BEGIN
+      COPY_EXISTING ~scrl96.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi214.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi214.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 0 vp = 60 nb = 0 np = 300 ini = 3 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: spwi214 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 1 turno/nível\($\)~ ~Duração: 1 hora/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: spwi214 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl98.itm~ BEGIN
+      COPY_EXISTING ~scrl98.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi310.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi310.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 1200 vp = 0 nb = 0 np = 300 ini = 5 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: spwi310 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 4 horas \($\)~ ~Duração: 1 hora/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: spwi310 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl1m.itm~ BEGIN
+      COPY_EXISTING ~scrl1m.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi405.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi405.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 18 vp = 6 nb = 24 np = 6 ini = 7 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: spwi405 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 3 rodadas \+ 1 rodada/nível\($\)~ ~Duração: 4 rodadas + 1 rodada/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: spwi405 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl1y.itm~ BEGIN
+      COPY_EXISTING ~scrl1y.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi416.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi416.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 60 vp = 18 nb = 0 np = 120 ini = 7 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: spwi416 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 1 turno \+ 3 rodadas/nível\($\)~ ~Duração: 2 turnos/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: spwi416 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi916.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi916.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 300 vp = 0 nb = 0 np = 60 ini = 18 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: spwi916 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 1 hora\($\)~ ~Duração: 1 turno/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: spwi916 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~scrl9y.itm~ BEGIN
+      COPY_EXISTING ~scrl9y.itm~ ~override~
+        READ_LONG 0x54 uv_r
+        PATCH_IF uv_r = uv_velho BEGIN WRITE_LONG 0x54 uv_novo END
+      BUT_ONLY
+    END
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvw212.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~uvw212.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 18 vp = 6 nb = 0 np = 18 ini = 3 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: uvw212 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 3 rodadas \+ 1 rodada/nível\($\)~ ~Duração: 3 rodadas/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: uvw212 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uvw405.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~uvw405.spl~ ~override~
+    LPF uv_duracao INT_VAR vb = 18 vp = 6 nb = 24 np = 6 ini = 7 ate = 40 RET uv_estado = estado END
+    PATCH_IF uv_estado = 0 BEGIN PATCH_WARN ~duracao_do_livro: uvw405 com outra duração; ficou como estava~ END
+    PATCH_IF uv_estado = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Duração: 3 rodadas \+ 1 rodada/nível\($\)~ ~Duração: 4 rodadas + 1 rodada/nível\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN
+        SAY_EVALUATED 0x50 ~%uv_txt%~
+        READ_LONG 0x50 uv_novo
+      END
+      ELSE BEGIN PATCH_WARN ~duracao_do_livro: uvw405 sem a linha esperada no texto~ END
+    END
+  BUT_ONLY
+END

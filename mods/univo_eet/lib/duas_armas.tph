@@ -1,0 +1,24 @@
+// P276 (univo-core, 26/12/2026): a penalidade de lutar com duas armas e a do livro.
+// Player's Handbook, cap. 9: -2 na arma principal e -4 na segunda. Complete Fighter's Handbook, estilo de duas armas: 0 e -2 com um ponto.
+// O jogo cobrava 4/8 sem ponto, 2/6 com um, 0/4 com dois e 0/2 com tres. Vale para todos, inimigo tambem. Nenhuma casa piora. Rodar duas vezes da no mesmo.
+ACTION_IF FILE_EXISTS_IN_GAME ~stylbonu.2da~ BEGIN
+  COPY_EXISTING ~stylbonu.2da~ ~override~
+    COUNT_2DA_COLS uv_col
+    READ_2DA_ENTRIES_NOW uv_t uv_col
+    uv_achou = 0
+    FOR (uv_i = 0; uv_i < uv_t; ++uv_i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_t uv_i 0 uv_n
+      PATCH_IF ~%uv_n%~ STRING_MATCHES_REGEXP ~^TWOWEAPON-[0-9]+$~ = 0 BEGIN
+        uv_achou += 1
+        uv_d = 0 uv_e = 2
+        PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~TWOWEAPON-0~ BEGIN uv_d = 2 uv_e = 4 END
+        READ_2DA_ENTRY_FORMER uv_t uv_i 3 uv_da
+        READ_2DA_ENTRY_FORMER uv_t uv_i 4 uv_ea
+        PATCH_IF uv_da > uv_d BEGIN SET_2DA_ENTRY_LATER uv_novo uv_i 3 uv_d END
+        PATCH_IF uv_ea > uv_e BEGIN SET_2DA_ENTRY_LATER uv_novo uv_i 4 uv_e END
+      END
+    END
+    PATCH_IF uv_achou < 4 BEGIN PATCH_FAIL ~stylbonu.2da mudou: faltam as linhas TWOWEAPON~ END
+    SET_2DA_ENTRIES_NOW uv_novo uv_col
+  BUT_ONLY
+END

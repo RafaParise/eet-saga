@@ -44,6 +44,33 @@ def test_o_tesouro_sorteado_chega_ao_jogador():
     assert "Z0SLNG89" not in r  # linha que nenhum bau, loja ou criatura sorteia
 
 
+def fabrica(op, item):
+    import struct
+    b = bytearray(0x72 + 0x30)
+    struct.pack_into("<I", b, 0x6A, 0x72)
+    struct.pack_into("<H", b, 0x72, op)
+    b[0x72 + 0x14:0x72 + 0x14 + len(item)] = item.encode()
+    return bytes(b)
+
+
+class Oficina(Falso):
+    """O mesmo baú; dele sai a estatueta CLBHAND, que vira SHAKTI1. O poder PODER1 faz o item PODER1, de nome igual (como a flecha do Jan); o PODER2 faz NADA e ninguém o dá; o ORFAO faz SOLTO e ninguém o larga."""
+    _faz = {("clbhand", "itm"): fabrica(111, "shakti1"), ("orfao", "itm"): fabrica(122, "SOLTO"), ("poder1", "spl"): fabrica(122, "PODER1"), ("poder2", "spl"): fabrica(122, "NADA"),
+            ("egoista", "itm"): fabrica(111, "EGOISTA")}
+
+    def nomes(self, tipo):
+        return [n for n, e in self._faz if e == tipo] or super().nomes(tipo)
+
+    def ler(self, nome, tipo):
+        return self._faz.get((nome, tipo)) or super().ler(nome, tipo)
+
+
+def test_item_que_outro_item_ou_poder_fabrica_chega_ao_jogador(tmp_path):
+    (tmp_path / "cena.baf").write_text('AddSpecialAbility("Poder1")')
+    r = m.alcance(Oficina(), {"SHAKTI1", "PODER1", "NADA", "SOLTO", "EGOISTA"}, tmp_path)
+    assert r == {"SHAKTI1": ["feito por CLBHAND"], "PODER1": ["poder PODER1 dado por CENA"]}
+
+
 def test_somar_nao_perde_o_que_ja_estava_certo():
     velhos = {"casos": [{"item": "A", "linhas": []}], "fora": [{"item": "B", "campo": "Peso", "motivo": "x"}, {"item": "C", "campo": "Peso", "motivo": "y"}]}
     novo = m.somar(velhos, [{"item": "B", "linhas": [["Peso: 1", "Peso: 2"]], "trocas": [["Peso", 1, 2]]}])

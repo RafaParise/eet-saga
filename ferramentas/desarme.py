@@ -99,10 +99,13 @@ def main(a):
                 (alvo.parent / n).write_bytes(b)
             return 0
         posto = l.over.get(NOME)
+        # a frase que o 1800 poe no fim do texto: a magia e o pergaminho dela tem de dizer o mesmo (27/12/2026: o scrl1e ficou sem)
+        fim = {n: l.txt(struct.unpack_from("<i", b, o)[0]).split("\n")[-1] for n, e, o in (("sppr205", "spl", 0x50), ("sppr205c", "itm", 0x54), ("spwi326", "spl", 0x50), ("scrl1e", "itm", 0x54)) if (b := l.ler(n, e))}
         t = posto.read_text(encoding="latin-1").splitlines() if posto else [""]
         falas = t[0].split("\t")
         ruim = [x for x, r in ((f"falta override/{NOME}", not posto), ("as armadilhas instaladas nao sao as deste jogo: refazer o 1800", t[1:] != boas),
-                               ("falta uma das cinco falas", len(falas) != 6 or falas[0] != "falas" or not all(x.isdigit() and l.txt(int(x)) for x in falas[1:]))) if r]
+                               ("o pergaminho nao diz o mesmo que a magia", fim.get("sppr205") != fim.get("sppr205c", fim.get("sppr205")) or fim.get("spwi326") != fim.get("scrl1e", fim.get("spwi326"))),
+               ("falta uma das cinco falas", len(falas) != 6 or falas[0] != "falas" or not all(x.isdigit() and l.txt(int(x)) for x in falas[1:]))) if r]
         print(*(ruim or ["desarme: tabela e falas no lugar"]), sep="\n")
         return int(bool(ruim))
     print(__doc__)

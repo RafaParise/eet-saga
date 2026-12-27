@@ -305,3 +305,15 @@ Ele quer consequência bem pesada no 1, no 2 e fora deles, também depois de com
 2. Provar no motor o que acontece com o NÍVEL quando a experiência baixa (nada testado). Se ele não descer sozinho, o nível fica e a experiência descontada tem de ser ganha outra vez; não inventar dreno.
 3. Item da viagem se marca ao ser entregue pelo baú; o que já foi vendido ou gasto não se cobra.
 4. As cartas B e C ficam no corpo: ele as escreveu antes de morrer.
+
+## 13. A volta é a equipe que pede (decisão dele de 26/12/2026, 23h55, fala d6d04739; as FALAS NOVAS abaixo ESPERAM O SIM DELE)
+**Decidido por ele:** o baú do Luth fica; vencer NÃO tira a equipe do Vale; a volta começa quando ela vai ao Luth mais novo e pede que ele guarde as coisas. Desenho, saídas do mapa e prova: `univo-core/entregas-eet/VOLTA-PELO-LUTH.md` e `SAIDAS-DEPOIS-DA-VITORIA.md`.
+**A base:** o conduto chama de volta na última noite do ano visitado, e vencer não encerra a viagem (Cormanthyr, TSR 1165, p. 4 e 5, conferido pelo univo-core). A equipe escolhe quando esperar por essa noite.
+**Muda o item 1 de "O baú, para quem monta":** em 1281 é a equipe que vai ao Luth, na taverna; ele não vai mais até ela. No 2 continua o baú sem conversa: fechou o baú, vem a narração 13.
+
+- **Ida ao 1, 11c, depois de 11b (nova):** O conduto só chama vocês na última noite daquele ano. Vencida a guerra, o tempo que sobrar é de vocês.
+- **1281, resposta nova em 5:** Não temos nada para deixar. Viemos nos despedir.
+  - Luth: Então fiquem perto do fogo. O ano está acabando.
+- **1281, depois de "É só isso. Obrigado." (nova):** Está guardado. *Ele fecha o baú.* O ano está no fim. Alguma coisa me diz que vocês não passam dele.
+- **Narração 13 da seção 2 (texto que troca o de hoje):** *Na última noite do ano o conduto chama quem atravessou, e nada no mundo o impede. O que estiver nas suas mãos e for deste tempo, ele vai tomar. A este ano não se volta.*
+  - Esperar a última noite do ano. / Ainda não. Há o que fazer aqui.

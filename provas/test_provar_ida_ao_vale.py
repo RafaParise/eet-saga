@@ -1,7 +1,9 @@
 """provar_ida_ao_vale.py: o que a comparação cobra dos cinco, sem abrir o jogo"""
 import copy
 import struct
+from pathlib import Path
 
+import pytest
 import provar_ida_ao_vale as t
 
 LUG = {"antes": "BG1001", "chegada": "ID1006", "volta": "BG1001"}
@@ -140,3 +142,8 @@ def test_pausa_depois_da_volta():
     rota = t.vi.ROTAS[False]
     f, p = t.fases(rota, recruta="pausa"), t.passos(rota, recruta="pausa")
     assert "KIVAN\",LeaveParty" not in str(f) and sum("TogglePauseGame" in x for _, x in f) == 4 and p[-1] == f"log:UVREF.fase.{len(f)}[.]"
+
+
+@pytest.mark.skipif(not (Path.home() / "Jogos/_prova-pccand/chitin.key").exists(), reason="precisa do jogo")
+def test_so_cobra_a_frase_que_ainda_existe():
+    assert t.cobradas(Path.home() / "Jogos/_prova-pccand", ["Só completei", "frase que nunca existiu"]) == ["Só completei"]

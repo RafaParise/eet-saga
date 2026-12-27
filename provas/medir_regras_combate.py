@@ -2,7 +2,7 @@
 """medir_regras_combate.py - P276, numa COPIA: regras de ataque do Player's Handbook, lidas na conta que o proprio motor escreve de cada golpe.
 
 Com "Extra Feedback" ligado, o registro da tela traz o dado, a pericia, a Forca, a mao, o alcance e o alvo invisivel. Seis em volta de um alvo que nao morre, cada um com uma
-arma que NAO aprendeu, em sete etapas: sem armadura, blindado, atordoado, arremessando adaga, com uma adaga em cada mao, atacante invisivel e atacante cego.
+arma que NAO aprendeu, em sete etapas: sem armadura, blindado, arremessando adaga, com uma adaga em cada mao, atacante invisivel, atacante cego e alvo atordoado.
 Golpe que acerta e seguido da conta do dano: dai sai o que o 1 e o 20 fazem. O registro usa nomes de gente; aqui so sai a classe.
 Uso: python3 medir_regras_combate.py COPIA_DO_JOGO DESTINO [--tph ARQUIVO.tph ...] [--so-comparar]   (~7 min)
      --tph: poe os itens e a STYLBONU que o .tph muda so durante a partida (duas_armas.tph, forca_arremesso.tph)
@@ -24,7 +24,7 @@ ETAPA = 42000
 VOLTA = ((-70, 0), (70, 0), (0, -50), (0, 50), (-55, 40), (55, 40))  # em volta do alvo, na rua onde a prova da luta ja mostrou que se chega
 # quem ataca (nome nos roteiros), classe, arma que ele nao aprendeu, penalidade do livro
 GENTE = (("UVT0", "druida", "DAGG01", -3), ("UVT1", "ladrao", "DAGG01", -3), ("UVT2", "clerigo", "BLUN04", -3), ("UVT3", "guerreiro", "SW1H01", -2), ("UVT4", "guerreiro 2", "SW1H01", -2), ("DYNAHEIR", "maga", "STAF01", -5))
-ETAPAS = ("nu", "blindado", "atordoado", "arremesso", "duas", "invisivel", "cegos")
+ETAPAS = ("nu", "blindado", "arremesso", "duas", "invisivel", "cegos", "atordoado")  # atordoado por ultimo: contra ele o motor nem joga o dado
 ARREMESSO, DUAS = "DAGG05", ("UVT1", "UVT3", "UVT4")  # quem pode lutar com duas armas: ladrao e guerreiros
 OUVE = """
 uvVisto = ''
@@ -79,11 +79,12 @@ def fases():
     def etapa(nome, antes=""):
         return [(3000, f"{antes} {perto}"), (ETAPA, f"uvLog('ETAPA {nome}') " + todos(lambda q, a: (f'Attack("{ALVO}")',)))]
     return [(cria[0], cria[1]), (vira[0], vira[1]), (4000, "if game:GetPartyAI() then game:ToggleAI() end " + alvo), (3000, todos(lambda q, a: (f'CreateItem("{a}",1,0,0)',))),
-            (4000, todos(lambda q, a: pega(a))), *etapa("nu"), *etapa("blindado", no_alvo("UVRBLIND")), *etapa("atordoado", no_alvo("UVRATORD")),
+            (4000, todos(lambda q, a: pega(a))), *etapa("nu"), *etapa("blindado", no_alvo("UVRBLIND") + " " + todos(lambda q, a: pega(a))),
             (3000, todos(lambda q, a: (f'CreateItem("{ARREMESSO}",40,0,0)',))), *etapa("arremesso", todos(lambda q, a: pega(ARREMESSO))),
             (3000, " ".join(em(q, 'CreateItem("DAGG01",1,0,0)', 'CreateItem("DAGG02",1,0,0)') for q in DUAS)),
             *etapa("duas", " ".join(em(q, *pega("DAGG01"), 'XEquipItem("DAGG02",Myself,SLOT_SHIELD,EQUIP)') for q in DUAS)),
             *etapa("invisivel", todos(lambda q, a: ('ApplySpellRES("UVRSOME",Myself)',))), *etapa("cegos", todos(lambda q, a: ('ApplySpellRES("UVRCEGO",Myself)',))),
+            *etapa("atordoado", no_alvo("UVRATORD")),
             (1000, "uvLog('ETAPA fim') uvLog('fim')")]
 
 
@@ -114,8 +115,10 @@ def registro(log, quem):
                 conta = {k.strip(): int(n) for k, n in re.findall(r"([A-Z][A-Za-z ]*?) ?:?" + NUM, resto)}
                 if "DamageMod" in conta:
                     ult = next((g for g in reversed(out) if g[1] == quem[nome]), None)
-                    if ult and ult[3] is None:
+                    if ult and ult[3] is None and ult[0] == onde:
                         ult[3], ult[4] = True, conta
+                    else:  # dano sem jogada antes: acertou sem dado
+                        out.append([onde, quem[nome], {}, True, conta])
                 else:
                     out.append([onde, quem[nome], conta, None, {}])
     return [(o, q, c, bool(a), dano) for o, q, c, a, dano in out]
@@ -143,12 +146,12 @@ def comparar(golpes):
     out = []
     pen = valores(golpes, "nu", "Proficiency")
     for _, classe, _, livro in GENTE:
-        out.append((f"arma que nao aprendeu, {classe}", livro, pen.get(classe), pen.get(classe) == [livro]))
+        out.append((f"arma que nao aprendeu, {classe}", livro, pen.get(classe), livro in pen.get(classe, ())))  # outro numero ao lado: golpe com o punho ou a arma de antes
     for nome, dado, certo in (("o 1 erra sempre", 1, False), ("o 20 acerta sempre", 20, True)):
-        vistos = [a for o, _, c, a, _ in golpes if c["Roll"] == dado and o in ("nu", "blindado")]
+        vistos = [a for o, _, c, a, _ in golpes if c.get("Roll") == dado and o in ("nu", "blindado")]
         out.append((nome, "acerta" if certo else "erra", f"{sum(vistos)} acertos em {len(vistos)}" if vistos else None, set(vistos) == {certo}))
-    meio = [a for o, _, c, a, _ in golpes if o == "atordoado" and 1 < c["Roll"] < 20]
-    out.append(("alvo atordoado, blindado como antes", "+4 no acerto", f"{sum(meio)} acertos em {len(meio)}" if meio else None, bool(meio) and 0 < sum(meio) < len(meio)))
+    tonto = ["Roll" in c for o, _, c, _, _ in golpes if o == "atordoado"]
+    out.append(("alvo atordoado", "+4 no acerto, com jogada", f"{tonto.count(False)} de {len(tonto)} golpes acertaram sem jogada" if tonto else None, bool(tonto) and all(tonto)))
     for parte in ("STR", "STREX", "Range"):
         x = valores(golpes, "arremesso", parte)
         out.append((f"adaga arremessada, {parte} no acerto", "a da ficha" if parte != "Range" else "0", x or None, any(any(n) for n in x.values()) == (parte != "Range")))

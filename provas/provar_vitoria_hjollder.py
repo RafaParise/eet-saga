@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""provar_vitoria_hjollder.py - numa COPIA: com o vitoria_no_hjollder.tph, a vitoria do Icewind Dale 1 leva a equipe a casa do Hjollder, e a conversa original dele leva ao norte? (P284; pc-linux, 27/12/2026)
+
+A equipe (heroi e quatro), Dynaheir, Minsc e tres familiares chegam ao lugar da vitoria (ID1105) com as variaveis do fim. Quatro situacoes:
+  novo       nunca falou com ele; Everard vivo                       fala com ele e parte para ID9100
+  conhecido  ja aceitou a missao (Hjollder_Quest 2); Everard MORTO   fala com ele e parte para ID9100
+  meio       parou no meio do Heart of Winter (Exp_Pause 1)          fala com ele e volta para ID9300
+  fim        as duas partes vencidas; Everard MORTO                  ele continua na casa; ninguem viaja
+No fim de cada uma a equipe vai a taverna (ID1006): a cidade nao pode estar hostil. Com --sem-conserto e o controle: o jogo como esta hoje.
+Uso: ~/.cache/eet-vaga.sh python3 provar_vitoria_hjollder.py COPIA DESTINO --caso novo [--sem-conserto] [--so-comparar]      ~3 min por caso
+Saida 0 = como descrito; 1 = diferente; 2 = sem prova
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+import provar_ida_ao_vale as t
+import roteiro_consertado as rc
+
+E = t.r.eval_
+TPH = Path(__file__).with_name("vitoria_no_hjollder.tph")
+CIDADE = [f"id10{n:02d}" for n in range(17)] + ["id1100"]
+COMUM = {"PARTY_IN_ICEWIND_DALE": 1, "BELHIFET_DEAD": 1, "END_PORTAL": 1, "IWDEET_IWD1_COMPLETE": 1, "Join_Posse": 1}
+CASOS = {"novo": ({}, "ID9100"),
+         "conhecido": ({"Hjollder_Quest": 2, "Hjollder_Delay": 1, "Know_Hjollder": 1, "SPRITE_IS_DEADEVERARD": 1}, "ID9100"),
+         "meio": ({"Hjollder_Quest": 5, "Exp_Pause": 1, "Know_Hjollder": 1}, "ID9300"),
+         "fim": ({"Hjollder_Quest": 13, "Know_Hjollder": 1, "IWDEET_HOW_COMPLETE": 1, "SPRITE_IS_DEADEVERARD": 1}, None)}
+PARADAS = ("casa", "norte", "taverna")
+
+
+def fases(caso):
+    poe, _ = CASOS[caso]
+    salva = lambda n: [(1000, f"game:SelectAll() uvLog('{n}.') " + E("SaveGame(1)")), (5000, f"uvLog('{n} salva.')")]  # noqa: E731
+    vai = lambda a: f"game:SelectAll() uvC:MoveToArea('{a}')"  # noqa: E731
+    fala = E('ActionOverride("HJOLLDER",StartDialogNoSet(Player1))') if caso != "fim" else ""
+    return [*t.extras(), (3000, E("ActionOverride(Player1,AddXPObject(Player1,60000))") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {**COMUM, **poe}.items())),
+            (4000, "uvLog('parte') " + vai("ID1105")), (30000, "uvLog('esperou a casa')"), *salva("casa"),
+            (2000, "uvAcha = {'Vamos partir', 'Vamos voltar ao norte'} uvLog('chama') " + fala), (45000 if fala else 2000, "uvLog('esperou o norte')"), *salva("norte"),
+            (2000, vai("ID1006")), (14000, "uvLog('esperou a taverna')"), *salva("taverna"), (1000, "uvLog('fim')")]
+
+
+def lua(caso):
+    vivo = t.PULSO.replace("Infinity_GetScriptVarInt('UVVOLTOU%d') == 1 and ", "").replace("uvN > %d and ", "")
+    return t.r.MOTOR + t.vi.conv.FALA + vivo + t.MENUS + "uvP = {\n" + "".join(f"  {{{ms}, function() {t.p.PRONTO}{x} end}},\n" for ms, x in fases(caso)) + "}\n"
+
+
+def passos():
+    return (t.v.ABRE + "".join(f"log:UVREF.{n}.salva[.] log:UVREF.{n}.salva[.] log:UVREF.{n}.salva[.] foto:{n} saves:{n},0 " for n in PARADAS) + "log:UVREF.fim").split()
+
+
+def julgar(caso, lido, log=""):
+    """lido = {parada: {"area", "equipe", "cinco": {nome: area}, "globais", "hjollder": area ou None}}"""
+    if falta := [n for n in PARADAS if n not in lido]:
+        return [f"SEM PROVA: a partida nao chegou a {falta[0]}"]
+    destino = CASOS[caso][1]
+    ruim = [f"o Lua errou: {x}" for x in re.findall(r"UVREF ERRO (.*)", log)[:2]]
+    for n, area in zip(PARADAS, ("ID2109", destino or "ID2109", "ID1006")):
+        x = lido[n]
+        if x["area"] != area:
+            ruim.append(f"{n}: a equipe esta em {x['area']}, esperava {area}")
+        elif fora := {k: a for k, a in x["cinco"].items() if a != area}:
+            ruim.append(f"{n}: ficaram para tras {fora}")
+        if x["equipe"] != lido["casa"]["equipe"] or len(x["cinco"]) != 5:
+            ruim.append(f"{n}: {x['equipe']} na equipe e {len(x['cinco'])} convidados e familiares, esperava 5 e 5")
+    if lido["casa"]["hjollder"] != "ID2109":
+        ruim.append(f"o Hjollder nao esta na casa: {lido['casa']['hjollder']}")
+    if lido["taverna"]["globais"].get("murder_alarm"):
+        ruim.append("a cidade esta hostil: MURDER_ALARM ligado")
+    if not re.search(r"UVREF fim\b", log):
+        ruim.append("a interface nao ficou a vista ate o fim")
+    return ruim
+
+
+def ler(destino):
+    out = {}
+    for n in PARADAS:
+        if s := t.v.ultimo(destino / "partida" / n):
+            g = t.p.ler(s)
+            x = t.vi.pas.ler(s)
+            out[n] = {"area": x["area"].upper(), "equipe": len(x["fichas"]), "cinco": {k: y["area"].upper() for k, y in t.os_cinco(g).items()}, "globais": {k.lower(): z for k, z in g["globais"].items()},
+                      "hjollder": next((y["area"].upper() for k, y in g["fora"].items() if k.lower() == "hjollder"), None)}
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--caso", choices=CASOS, required=True)
+    ap.add_argument("--sem-conserto", action="store_true")
+    ap.add_argument("--base", type=Path, default=t.BASE)
+    ap.add_argument("--equipe", type=Path, default=t.equipe())
+    ap.add_argument("--so-comparar", action="store_true")
+    a = ap.parse_args(argv)
+    if not a.so_comparar:
+        novos = {} if a.sem_conserto else {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, TPH, ["id1105", "id9603", "id2109", *CIDADE], juntos=("idlu2109.bcs",)).items()}
+        ov = a.copia / "override"
+        ha = {x.name.lower(): x for x in ov.iterdir()}
+        antes = {n: ha[n].read_bytes() if n in ha else None for n in novos}
+        try:
+            for n, b in novos.items():
+                if b:
+                    ha.get(n, ov / n).write_bytes(b)
+            t.p.jogar(a, lua(a.caso), passos(), 4)
+        finally:
+            for n, b in antes.items():
+                if b is not None:
+                    ha[n].write_bytes(b)
+                else:
+                    (ov / n).unlink(missing_ok=True)
+    lido = ler(a.destino)
+    for n, x in lido.items():
+        print(f"{n}: {x['area']}, {x['equipe']} na equipe, {x['cinco']}, Hjollder em {x['hjollder']}, missao {x['globais'].get('hjollder_quest', 0)}, alarme {x['globais'].get('murder_alarm', 0)}")
+    ruim = julgar(a.caso, lido, (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"))
+    print(*ruim or [f"{a.caso}: como descrito"], sep="\n")
+    return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

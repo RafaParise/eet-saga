@@ -1249,6 +1249,56 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/desarme/uvarmad.txt~ @3
 INCLUDE ~univo_eet/lib/desarme.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P138 e P276 (telemetria): 26 magias com o tempo de execucao do livro, mais as copias do inimigo e os pergaminhos. Depois de todo mod de magia. Confere: tempo_do_livro.py --conferir --jogo JOGO
+BEGIN @1524 DESIGNATED 1840 LABEL ~univo_eet-tempo-do-livro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~spwi212.spl~ @3
+
+INCLUDE ~univo_eet/lib/tempo_do_livro.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P276 (telemetria e univo-core): a escola de 7 magias e as escolas proibidas de cada especialista sao as do livro. A escola vem antes da proibicao. Confere: escola_do_livro.py --conferir --jogo JOGO
+BEGIN @1525 DESIGNATED 1850 LABEL ~univo_eet-escolas-do-livro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~spwi111.spl~ @3
+
+INCLUDE ~univo_eet/lib/escola_do_livro.tph~
+INCLUDE ~univo_eet/lib/escolas_proibidas.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P138 e P276 (telemetria): 9 magias de protecao e utilidade duram o que o livro diz. As que prendem ou encurtam ficam como estao (decisao do Rafael, 26/12, 23h55). Confere: duracao_do_livro.py --conferir --jogo JOGO
+BEGIN @1526 DESIGNATED 1860 LABEL ~univo_eet-duracao-do-livro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~spwi214.spl~ @3
+
+INCLUDE ~univo_eet/lib/duracao_do_livro.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P139 (parise-linux): druida de 7o nivel nao cai no encanto de driade, hamadriade e ninfa. Depois de quem mexe em magia e no splprot.2da; antes do 1690. Prova: provar_encanto_fadas.py COPIA DESTINO
+BEGIN @1527 DESIGNATED 1870 LABEL ~univo_eet-encanto-das-fadas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~splprot.2da~ @3
+
+INCLUDE ~univo_eet/lib/encanto_das_fadas.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P276 (univo-core): penalidade de duas armas e Forca em arma arremessada iguais as do livro. Vale tambem para o inimigo
+BEGIN @1528 DESIGNATED 1880 LABEL ~univo_eet-combate-do-livro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~stylbonu.2da~ @3
+
+INCLUDE ~univo_eet/lib/duas_armas.tph~
+INCLUDE ~univo_eet/lib/forca_arremesso.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P276 (univo-core): a tabela trazia rodadas e o motor le segundos; com Constituicao 20 ou mais a vida voltava seis vezes mais rapido
+BEGIN @1529 DESIGNATED 1890 LABEL ~univo_eet-regeneracao-do-livro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~hpconbon.2da~ @3
+
+INCLUDE ~univo_eet/lib/regeneracao_constituicao.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

@@ -1,0 +1,20 @@
+// P276 (univo-core, 26/12/2026): Forca em arma arremessada a mao. Player's Handbook, cap. 9: "Attack roll and damage modifiers for Strength are always used when an
+// attack is made with a hurled weapon". O jogo punha so no dano (adaga, machado, martelo) ou em nada (dardo). Vale para todos, inimigo tambem, e Forca baixa atrapalha.
+// Mexe so na habilidade de alcance sem lancador, dos tipos adaga 16, martelo 21, dardo 24, machado 25 e lanca 29. Arco, besta e funda ficam como estao. Rodar duas vezes da no mesmo.
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_tipo
+    PATCH_IF uv_tipo = 16 OR uv_tipo = 21 OR uv_tipo = 24 OR uv_tipo = 25 OR uv_tipo = 29 BEGIN
+      READ_LONG 0x64 uv_o
+      READ_SHORT 0x68 uv_n
+      FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+        uv_h = uv_o + 0x38 * uv_i
+        PATCH_IF BYTE_AT uv_h = 2 AND BYTE_AT (uv_h + 0x10) = 0 BEGIN
+          READ_LONG (uv_h + 0x26) uv_f
+          uv_z = (uv_f BAND (BNOT 0xc)) BOR 1 // 1 = acerto e dano; 4 = so dano; 8 = so acerto
+          PATCH_IF uv_z != uv_f BEGIN WRITE_LONG (uv_h + 0x26) uv_z END
+        END
+      END
+    END
+  END
+BUT_ONLY

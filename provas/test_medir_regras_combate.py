@@ -41,3 +41,14 @@ def test_forca_no_arremesso():
 
 def test_a_camera_e_a_foto_seguem_cada_etapa():
     assert all(f"foto:{x}" in " ".join(m.passos()) for x in m.ETAPAS)
+
+
+def test_dano_sem_jogada_e_acerto_automatico():
+    so_dano = golpe("Beltrano", 9, acerta=True).split(" // ", 1)[1]
+    g = m.registro(log("cegos", golpe("Beltrano", 9)) + log("atordoado", so_dano, so_dano), QUEM)
+    assert [(x[0], "Roll" in x[2], x[3]) for x in g] == [("cegos", True, False), ("atordoado", False, True), ("atordoado", False, True)]
+    assert {x[0]: x for x in m.comparar(g)}["alvo atordoado"][2:] == ("2 de 2 golpes acertaram sem jogada", False)
+
+
+def test_atordoado_e_a_ultima_etapa():
+    assert m.ETAPAS[-1] == "atordoado" and [x for x in m.passos() if x.startswith("foto:") and x[5:] in m.ETAPAS] == [f"foto:{x}" for x in m.ETAPAS]

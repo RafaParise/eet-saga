@@ -42,3 +42,16 @@ ACTION_FOR_EACH uv_r IN sppr303 spwi326 BEGIN
     BUT_ONLY
   END
 END
+// o pergaminho diz o mesmo que a magia que ele lanca (27/12/2026: so a magia tinha ganho a frase)
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr205c.itm~ BEGIN
+  COPY_EXISTING ~sppr205c.itm~ ~override~
+    READ_STRREF 0x54 uv_d
+    PATCH_IF STRING_LENGTH ~%uv_d%~ > 1 BEGIN SPRINT uv_m @1537 SAY_EVALUATED 0x54 ~%uv_d%%WNL%%WNL%%uv_m%~ END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~scrl1e.itm~ BEGIN
+  COPY_EXISTING ~scrl1e.itm~ ~override~
+    READ_STRREF 0x54 uv_d
+    PATCH_IF STRING_LENGTH ~%uv_d%~ > 1 BEGIN SPRINT uv_m @1538 SAY_EVALUATED 0x54 ~%uv_d%%WNL%%WNL%%uv_m%~ END
+  BUT_ONLY
+END

@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Regras do livro no mod: 1840 a 1890 (tempo, escolas, duração, encanto das fadas, combate, regeneração); 1800: o pergaminho diz o mesmo que a magia
+- P175: quatro relatos públicos medidos (Graxa, diário da Hexxat, MSFM, BGGO); sobra o do Jan
+- P289: lista dos itens do Norte por programa (proposta); P275: prova do desarme nos outros quatro jogos
+- Decisão dele de 26/12, 23h55 (P293): a equipe pede a volta ao Luth; seção 13 das falas
 - Fala 32e261af inteira no historico
 
 ## 26/12/2026

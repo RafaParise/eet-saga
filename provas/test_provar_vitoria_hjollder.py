@@ -1,0 +1,26 @@
+import copy
+
+import provar_vitoria_hjollder as h
+
+
+def boa(caso):
+    x = lambda a, **g: {"area": a, "equipe": 5, "cinco": dict.fromkeys("abcde", a), "globais": g, "hjollder": "ID2109"}  # noqa: E731
+    return {"casa": x("ID2109"), "norte": x(h.CASOS[caso][1] or "ID2109"), "taverna": x("ID1006", murder_alarm=0)}
+
+
+def test_julgar():
+    fim = "UVREF fim"
+    for caso in h.CASOS:
+        assert h.julgar(caso, boa(caso), fim) == []
+    b = boa("novo")
+    assert h.julgar("novo", {}, fim)[0].startswith("SEM PROVA") and "interface" in h.julgar("novo", b, "")[0]
+    for muda, diz in ((lambda x: x["casa"].update(area="ID9100"), "esperava ID2109"), (lambda x: x["norte"]["cinco"].update(a="ID2109"), "para tras"), (lambda x: x["casa"].update(hjollder=None), "Hjollder"),
+                      (lambda x: x["taverna"]["globais"].update(murder_alarm=1), "hostil"), (lambda x: x["norte"]["cinco"].pop("a"), "4 convidados")):
+        y = copy.deepcopy(b)
+        muda(y)
+        assert any(diz in z for z in h.julgar("novo", y, fim)), diz
+
+
+def test_a_situacao_entra_no_roteiro_da_partida():
+    x = h.lua("conhecido")
+    assert 'SetGlobal("SPRITE_IS_DEADEVERARD","GLOBAL",1)' in x and "ID1105" in x and 'StartDialogNoSet(Player1)' in x

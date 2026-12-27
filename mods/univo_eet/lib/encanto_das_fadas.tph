@@ -1,0 +1,79 @@
+// encanto_das_fadas.tph - druida de 7o nivel ou mais e imune ao encanto das criaturas do bosque (AD&D 2a edicao, Livro do Jogador; P139, pc-linux, 26/12/2026)
+// Driade, hamadriade e ninfa passam a lancar uma copia propria do encanto (UVFADA1 a 3); a copia leva dentro dela a condicao "druida de 7o ou mais nao e afetado".
+// O druida nao e tocado: vale em save antigo, para recrutavel e para guerreiro/druida (o 2o nivel da ficha). Encanto de mago, sereia e vampiro continua pegando nele.
+// Quem ja protegia contra o original (item, magia ou criatura) protege contra a copia. Instalar DEPOIS de quem mexe em spwi316, sppr405, spin553 e splprot.2da. Idempotente.
+// Fica de fora: druida que virou guerreiro e ainda nao recuperou a classe antiga conta como druida (o motor nao da essa condicao na tabela).
+
+OUTER_SET uv_druida = 0 - 1
+COPY_EXISTING ~splprot.2da~ ~override~
+  COUNT_2DA_COLS colunas
+  COUNT_2DA_ROWS colunas linhas
+  READ_2DA_ENTRIES_NOW uv_t colunas
+  FOR (i = 0; i < uv_t; ++i) BEGIN
+    READ_2DA_ENTRY_FORMER uv_t i 0 uv_nome
+    PATCH_IF ~%uv_nome%~ STRING_MATCHES_REGEXP ~^[0-9]+_UV_DRUIDA7$~ = 0 BEGIN uv_druida = i END
+  END
+  PATCH_IF uv_druida < 0 BEGIN
+    n = linhas
+    uv_druida = n + 6
+    PATCH_IF uv_druida > 255 BEGIN PATCH_FAIL ~encanto_das_fadas: splprot.2da sem lugar~ END
+    a = n  b = n + 1  c = n + 2  d = n + 3  e = n + 4  f = n + 5
+    INSERT_2DA_ROW a colunas ~%a%_UV_CLASSE!=11 0x10d 11 5~         // nao e druida
+    INSERT_2DA_ROW b colunas ~%b%_UV_NIVEL<7 34 7 2~
+    INSERT_2DA_ROW c colunas ~%c%_UV_DRUIDA_PURO7 0x104 %a% %b%~    // nem um nem outro
+    INSERT_2DA_ROW d colunas ~%d%_UV_CLASSE!=16 0x10d 16 5~         // nao e guerreiro/druida
+    INSERT_2DA_ROW e colunas ~%e%_UV_NIVEL2<7 68 7 2~
+    INSERT_2DA_ROW f colunas ~%f%_UV_GUERREIRO_DRUIDA7 0x104 %d% %e%~
+    INSERT_2DA_ROW uv_druida colunas ~%uv_druida%_UV_DRUIDA7 0x103 %c% %f%~
+  END
+BUT_ONLY
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_fada BEGIN ~spwi316~ => ~uvfada1~ ~sppr405~ => ~uvfada2~ ~spin553~ => ~uvfada3~ END
+
+// a copia: aponta para si mesma onde o original aponta para si, e a condicao entra na frente das outras
+// (100% sempre: a linha clonada pode ser a do meio-elfo, que so vale 30% das vezes; pego em partida, 26/12)
+ACTION_PHP_EACH uv_fada AS uv_de => uv_para BEGIN
+  COPY_EXISTING ~%uv_de%.spl~ ~override/%uv_para%.spl~
+    LPF ALTER_EFFECT STR_VAR match_resource = EVAL ~%uv_de%~ resource = EVAL ~%uv_para%~ END
+    LPF CLONE_EFFECT INT_VAR multi_match = 1 match_opcode = 324 parameter1 = 0 parameter2 = uv_druida timing = 0 duration = 0 savingthrow = 0 savebonus = 0 probability1 = 100 probability2 = 0 STR_VAR insert = ~first~ resource = EVAL ~%uv_para%~ END
+END
+
+// quem barra, cura ou aprende a nao receber o original faz o mesmo com a copia: 206 e 318 (protecao), 324 (protecao com condicao), 321 (remove)
+COPY_EXISTING_REGEXP GLOB ~^.+\.\(spl\|itm\|cre\)$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 AND NOT (~%SOURCE_RES%~ STRING_MATCHES_REGEXP ~^\(spwi316\|sppr405\|spin553\|uvfada[123]\)$~ = 0) BEGIN
+    PHP_EACH uv_fada AS uv_de => uv_para BEGIN
+      PATCH_IF INDEX_BUFFER (CASE_INSENSITIVE EVALUATE_REGEXP ~%uv_de%~) >= 0 BEGIN
+        PATCH_FOR_EACH uv_op IN 206 318 321 324 BEGIN
+          LPF DELETE_EFFECT INT_VAR silent = 1 match_opcode = uv_op STR_VAR match_resource = EVAL ~%uv_para%~ END
+          LPF CLONE_EFFECT INT_VAR silent = 1 match_opcode = uv_op STR_VAR match_resource = EVAL ~%uv_de%~ resource = EVAL ~%uv_para%~ END
+        END
+      END
+    END
+  END
+BUT_ONLY
+
+// as criaturas do bosque decoram a copia no lugar do original
+COPY_EXISTING ~dryadha.cre~ ~override~ ~hamasu.cre~ ~override~ ~nymphsu.cre~ ~override~ ~ohdnymph.cre~ ~override~ ~ohdwntrb.cre~ ~override~ ~ohdyarr.cre~ ~override~
+              ~hgnymph.cre~ ~override~ ~vaelasa.cre~ ~override~
+  PATCH_FOR_EACH uv_lista IN 0x2a0 0x2b0 BEGIN
+    READ_LONG uv_lista uv_o
+    READ_LONG (uv_lista + 4) uv_n
+    FOR (i = 0; i < uv_n; ++i) BEGIN
+      READ_ASCII (uv_o + i * 12) uv_r
+      PHP_EACH uv_fada AS uv_de => uv_para BEGIN
+        PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~%uv_de%~ BEGIN WRITE_ASCIIE (uv_o + i * 12) ~%uv_para%~ #8 END
+      END
+    END
+  END
+BUT_ONLY IF_EXISTS
+
+// e os roteiros que so elas usam lancam a copia
+COPY_EXISTING ~hama.bcs~ ~override~ ~nymph.bcs~ ~override~ ~hgnymph.bcs~ ~override~ ~vaelasa.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~HaveSpell(WIZARD_DIRE_CHARM)~ ~HaveSpellRES("uvfada1")~
+    REPLACE_TEXTUALLY ~HaveSpell(CLERIC_MENTAL_DOMINATION)~ ~HaveSpellRES("uvfada2")~
+    REPLACE_TEXTUALLY ~\([ %TAB%]\)Spell(\(.*\),WIZARD_DIRE_CHARM)~ ~\1SpellRES("uvfada1",\2)~
+    REPLACE_TEXTUALLY ~\([ %TAB%]\)Spell(\(.*\),CLERIC_MENTAL_DOMINATION)~ ~\1SpellRES("uvfada2",\2)~
+    REPLACE_TEXTUALLY ~SpellNoDec(\(.*\),NALMISSRA_CHARM)~ ~SpellNoDecRES("uvfada3",\1)~
+  END
+BUT_ONLY IF_EXISTS

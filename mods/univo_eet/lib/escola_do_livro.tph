@@ -1,0 +1,357 @@
+// escola_do_livro.tph - P276: a escola da magia e a do livro. GERADO por escola_do_livro.py; nao editar a mao.
+// Instalar ANTES do escolas_proibidas.tph. So muda a magia que ainda tem a escola velha. Rodar duas vezes da no mesmo.
+
+ACTION_IF FILE_EXISTS_IN_GAME ~idpr415.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~idpr415.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 8 BEGIN
+      WRITE_BYTE 0x25 4
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 10 BEGIN WRITE_SHORT 0x22 11 END
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Alteração)\($\)~ ~(Encantamento)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 4 BEGIN PATCH_WARN ~escola_do_livro: idpr415 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idwi318.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~idwi318.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 6 BEGIN
+      WRITE_BYTE 0x25 8
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 15 BEGIN WRITE_SHORT 0x22 10 END
+      WRITE_LONG 0x1e ((THIS & BNOT 0x3fc0) | 0x40)
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Evocação)\($\)~ ~(Alteração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 8 BEGIN PATCH_WARN ~escola_do_livro: idwi318 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwpr415.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~iwpr415.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 8 BEGIN
+      WRITE_BYTE 0x25 4
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 10 BEGIN WRITE_SHORT 0x22 11 END
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Alteração)\($\)~ ~(Encantamento)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 4 BEGIN PATCH_WARN ~escola_do_livro: iwpr415 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwwi318.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~iwwi318.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 6 BEGIN
+      WRITE_BYTE 0x25 8
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 15 BEGIN WRITE_SHORT 0x22 10 END
+      WRITE_LONG 0x1e ((THIS & BNOT 0x3fc0) | 0x40)
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Evocação)\($\)~ ~(Alteração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 8 BEGIN PATCH_WARN ~escola_do_livro: iwwi318 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohdxdis.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~ohdxdis.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 3 BEGIN
+      WRITE_BYTE 0x25 1
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 16 BEGIN WRITE_SHORT 0x22 12 END
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Adivinhação)\($\)~ ~(Abjuração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 1 BEGIN PATCH_WARN ~escola_do_livro: ohdxdis com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spin945.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spin945.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 1 BEGIN
+      WRITE_BYTE 0x25 8
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 12 BEGIN WRITE_SHORT 0x22 10 END
+      WRITE_LONG 0x1e ((THIS & BNOT 0x3fc0) | 0x40)
+    END ELSE BEGIN PATCH_IF uv_e != 8 BEGIN PATCH_WARN ~escola_do_livro: spin945 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr309.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr309.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 3 BEGIN
+      WRITE_BYTE 0x25 1
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 16 BEGIN WRITE_SHORT 0x22 12 END
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Adivinhação)\($\)~ ~(Abjuração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 1 BEGIN PATCH_WARN ~escola_do_livro: sppr309 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr310.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr310.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 4 BEGIN
+      WRITE_BYTE 0x25 6
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 11 BEGIN WRITE_SHORT 0x22 15 END
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Encantamento)\($\)~ ~(Evocação)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 6 BEGIN PATCH_WARN ~escola_do_livro: sppr310 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr320.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr320.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 1 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Necromancia)\($\)~ ~(Abjuração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 1 BEGIN PATCH_WARN ~escola_do_livro: sppr320 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 AND FILE_EXISTS_IN_GAME ~cdid320.itm~ BEGIN
+    COPY_EXISTING ~cdid320.itm~ ~override~
+      READ_LONG 0x54 uv_r
+      PATCH_IF uv_r = uv_velho BEGIN
+        WRITE_LONG 0x54 uv_novo
+      END
+    BUT_ONLY
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr421.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr421.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 8 BEGIN
+      WRITE_BYTE 0x25 4
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 10 BEGIN WRITE_SHORT 0x22 11 END
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Alteração)\($\)~ ~(Encantamento)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 4 BEGIN PATCH_WARN ~escola_do_livro: sppr421 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 AND FILE_EXISTS_IN_GAME ~cdid421.itm~ BEGIN
+    COPY_EXISTING ~cdid421.itm~ ~override~
+      READ_LONG 0x54 uv_r
+      PATCH_IF uv_r = uv_velho BEGIN
+        WRITE_LONG 0x54 uv_novo
+      END
+    BUT_ONLY
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr516.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr516.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 5 BEGIN
+      WRITE_BYTE 0x25 8
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 13 BEGIN WRITE_SHORT 0x22 10 END
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^Pó de Duende (Ilusão, Fantasma)\($\)~ ~Pó de Duende (Alteração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 8 BEGIN PATCH_WARN ~escola_do_livro: sppr516 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr710.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr710.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 2 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Evocação)\($\)~ ~(Conjuração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 2 BEGIN PATCH_WARN ~escola_do_livro: sppr710 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 AND FILE_EXISTS_IN_GAME ~sppr721z.itm~ BEGIN
+    COPY_EXISTING ~sppr721z.itm~ ~override~
+      READ_LONG 0x54 uv_r
+      PATCH_IF uv_r = uv_velho BEGIN
+        WRITE_LONG 0x54 uv_novo
+      END
+    BUT_ONLY
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sppr746.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~sppr746.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 7 BEGIN
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Conjuração)\($\)~ ~(Necromancia)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 7 BEGIN PATCH_WARN ~escola_do_livro: sppr746 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi111.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi111.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 3 BEGIN
+      WRITE_BYTE 0x25 8
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 16 BEGIN WRITE_SHORT 0x22 10 END
+      WRITE_LONG 0x1e ((THIS & BNOT 0x3fc0) | 0x40)
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Adivinhação)\($\)~ ~(Alteração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 8 BEGIN PATCH_WARN ~escola_do_livro: spwi111 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 AND FILE_EXISTS_IN_GAME ~scrl76.itm~ BEGIN
+    COPY_EXISTING ~scrl76.itm~ ~override~
+      READ_LONG 0x54 uv_r
+      PATCH_IF uv_r = uv_velho BEGIN
+        WRITE_LONG 0x54 uv_novo
+        WRITE_BYTE 0x2d (THIS & BNOT 0x3f)
+        WRITE_BYTE 0x2f (THIS & BNOT 0xc0)
+        WRITE_BYTE 0x2d (THIS | 0x0)
+        WRITE_BYTE 0x2f (THIS | 0x40)
+      END
+    BUT_ONLY
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi323.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi323.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 6 BEGIN
+      WRITE_BYTE 0x25 8
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 15 BEGIN WRITE_SHORT 0x22 10 END
+      WRITE_LONG 0x1e ((THIS & BNOT 0x3fc0) | 0x40)
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Evocação)\($\)~ ~(Alteração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 8 BEGIN PATCH_WARN ~escola_do_livro: spwi323 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 AND FILE_EXISTS_IN_GAME ~cdia323.itm~ BEGIN
+    COPY_EXISTING ~cdia323.itm~ ~override~
+      READ_LONG 0x54 uv_r
+      PATCH_IF uv_r = uv_velho BEGIN
+        WRITE_LONG 0x54 uv_novo
+        WRITE_BYTE 0x2d (THIS & BNOT 0x3f)
+        WRITE_BYTE 0x2f (THIS & BNOT 0xc0)
+        WRITE_BYTE 0x2d (THIS | 0x0)
+        WRITE_BYTE 0x2f (THIS | 0x40)
+      END
+    BUT_ONLY
+  END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~spwi903.spl~ BEGIN
+  OUTER_SET uv_velho = 0 - 1
+  OUTER_SET uv_novo = 0 - 1
+  COPY_EXISTING ~spwi903.spl~ ~override~
+    READ_BYTE 0x25 uv_e
+    PATCH_IF uv_e = 1 BEGIN
+      WRITE_BYTE 0x25 8
+      READ_SHORT 0x22 uv_g
+      PATCH_IF uv_g = 12 BEGIN WRITE_SHORT 0x22 10 END
+      WRITE_LONG 0x1e ((THIS & BNOT 0x3fc0) | 0x40)
+      READ_LONG 0x50 uv_velho
+      READ_STRREF 0x50 uv_txt
+      SPRINT uv_antes ~%uv_txt%~
+      INNER_PATCH_SAVE uv_txt ~%uv_txt%~ BEGIN
+        REPLACE_TEXTUALLY CASE_SENSITIVE ~^(Abjuração)\($\)~ ~(Alteração)\1~
+      END
+      PATCH_IF ~%uv_txt%~ STRING_COMPARE ~%uv_antes%~ BEGIN SAY_EVALUATED 0x50 ~%uv_txt%~ READ_LONG 0x50 uv_novo END
+    END ELSE BEGIN PATCH_IF uv_e != 8 BEGIN PATCH_WARN ~escola_do_livro: spwi903 com outra escola; ficou como estava~ END END
+  BUT_ONLY
+  ACTION_IF uv_novo > 0 AND FILE_EXISTS_IN_GAME ~scrl9m.itm~ BEGIN
+    COPY_EXISTING ~scrl9m.itm~ ~override~
+      READ_LONG 0x54 uv_r
+      PATCH_IF uv_r = uv_velho BEGIN
+        WRITE_LONG 0x54 uv_novo
+        WRITE_BYTE 0x2d (THIS & BNOT 0x3f)
+        WRITE_BYTE 0x2f (THIS & BNOT 0xc0)
+        WRITE_BYTE 0x2d (THIS | 0x0)
+        WRITE_BYTE 0x2f (THIS | 0x40)
+      END
+    BUT_ONLY
+  END
+END
