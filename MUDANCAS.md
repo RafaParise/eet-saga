@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- O 1940 fica
 - Onde ler as viagens e as 23 provas
 - Leva 1930, 1940 e 1950 por cima; o que fazer depois do FIM
 - 1930 reduzido ao provado (Poquelin e gemeos), 1940 Escape na viagem, 1950 veu do convidado morto; por_por_cima.sh; bateria com as bibliotecas do jogo
