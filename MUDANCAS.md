@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Esperar os três códigos
+- Faltam a volta e a morte
 - Saida-convidado com o save-base e a equipe
 - Saida do convidado pela ficha entra na bateria da final
 - Importado era da prova; convite com a biblioteca em apuracao (P33)

@@ -26,12 +26,15 @@ def fases():
     fala = ev('ActionOverride("NEERA",StartDialogNoSet(Player1))')
     return [*((ms, True, x) for ms, x in ate), salva("convidada"),
             (2500, True, "e:SelectEngine(characterScreen)"), (3000, False, "characterScreen:OnReformPartyButtonClick()"), (1500, False, "uvAcha = {'encontremos novamente'} uvSai('NEERA')"),
-            (12000, False, "worldScreen:OnPickPartyDoneButtonClick()"), salva("tela"),
+            (8000, False, "uvFalas = 0 worldScreen:OnPickPartyDoneButtonClick()"),
+            # colada no grupo a despedida pode ficar na fila ate o heroi andar (provar_despedida.py, 27/12); e ela que zera NEERAPARTY, como no jogo original
+            (15000, True, "uvLog('sem andar ' .. uvFalas .. ' ') " + ev("ActionOverride(Player1,MoveToPoint([700.500]))")),
+            (10000, True, "uvLog('andando ' .. uvFalas .. ' ') if uvFalas == 0 then " + fala + " end"), salva("tela"),
             (12000, True, "uvAcha = {'como convidada'} " + fala), salva("volta"), (7000, True, ev('Kill("NEERA")')), salva("morta"), (1000, True, "uvLog('fim')")]
 
 
 def lua():
-    return r.MOTOR + cv.FALA + sc.TIRA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO if mundo else ''}{x} end}},\n" for ms, mundo, x in fases()) + "}\n"
+    return r.MOTOR + cv.FALA.replace("uvLog('responde '", "uvFalas = (uvFalas or 0) + 1 uvLog('responde '") + sc.TIRA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO if mundo else ''}{x} end}},\n" for ms, mundo, x in fases()) + "}\n"
 
 
 def passos():
@@ -78,7 +81,7 @@ def main(argv=None):
         a.base, a.equipe = ida.BASE, ida.equipe()
         p.jogar(a, lua(), passos(), 5)
     log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
-    print(*re.findall(r"UVREF ((?:lista|escolha|tirou|responde|ERRO).*)", re.sub(r"\^0x[0-9A-Fa-f]{8}|\^-", "", log)), sep="\n")
+    print(*re.findall(r"UVREF ((?:lista|sem andar|andando|escolha|tirou|responde|ERRO).*)", re.sub(r"\^0x[0-9A-Fa-f]{8}|\^-", "", log)), sep="\n")
     s = {}
     for n in PARADAS:
         if not (q := v.ultimo(a.destino / "partida" / n)):

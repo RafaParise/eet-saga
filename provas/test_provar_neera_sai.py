@@ -19,5 +19,10 @@ def test_comparar():
     assert "morta" in m.comparar(boa(), LOG.replace("morta 1 NEERAM=0", "morta 0 "))[0]
 
 
+def test_conta_as_falas_e_passa_pela_despedida():
+    x = m.lua()
+    assert x.count("uvFalas = (uvFalas or 0) + 1") == 1 and x.index("sem andar") < x.index("andando") < x.index("lista tela")
+
+
 def test_cada_parada_tem_o_seu_save():
     assert sum("SaveGame" in x for *_, x in m.fases()) == len(m.PARADAS) and sum(x.startswith("saves:") for x in m.passos()) == 5
