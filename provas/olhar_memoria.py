@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """olhar_memoria.py - numa partida aberta (so leitura de /proc/PID/mem): cada um da equipe e da lista de familiares, em que area esta, a acao de agora e a fila dele (P34, P82; pc-linux, 27/12/2026)
-Serve para partida travada: diz quem parou e em que ordem. Uso: python3 olhar_memoria.py [PID | _prova-COPIA]      so em copia _prova-*
+Serve para partida travada: diz quem parou e em que ordem. Uso: python3 olhar_memoria.py [PID | _prova-COPIA] [NOME]      so em copia _prova-*
 Desloca pela tabela do BaldursGateII 2.6 de Linux (a mesma do convidados.c)."""
 import re
 import struct
@@ -68,7 +68,7 @@ def acao(m, a, nomes):
     return f"{nomes.get(n, n)}({t}{',' if t else ''}{m.i(a + 0x50)})"
 
 
-def ver(pid):
+def ver(pid, nomeado=""):
     m = Mem(pid)
     copia = Path(f"/proc/{pid}/cwd").resolve()
     if not copia.name.startswith("_prova"):
@@ -95,10 +95,16 @@ def ver(pid):
     while no and k < 12:
         linha(f"familiar {k}", m.i(no + 0x10))
         no, k = m.p(no), k + 1
+    if nomeado:  # qualquer pessoa, pelo nome no roteiro: quem saiu da equipe nao esta em nenhuma das duas listas
+        for k in range(m.h(m.base + 0xDCB846) + 1):
+            o = m.base + 0xD4B840 + 16 * k
+            s = m.p(o + 8)
+            if s and m.s(s + 0x30).upper() == nomeado.upper():
+                linha(nomeado, k << 16 | m.h(o) & 0xFFFF)
 
 
 if __name__ == "__main__":
     alvo = sys.argv[1] if len(sys.argv) > 1 else ""
     pids = [alvo] if alvo.isdigit() else [p for p in subprocess.run(["pgrep", "-x", "BaldursGateII"], capture_output=True, text=True).stdout.split() if alvo in str(Path(f"/proc/{p}/cwd").resolve())]
     for p in pids:
-        ver(int(p))
+        ver(int(p), sys.argv[2] if len(sys.argv) > 2 else "")

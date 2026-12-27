@@ -42,7 +42,7 @@ def julgar(log, memoria=""):
         return "SEM PROVA: a cena nao comecou"
     d = log[log.index("UVREF parte."):]
     fim = memoria.split("=== ")[-3:]
-    if len(fim) == 3 and all("| em pausa 01" in x for x in fim):  # quem aperta Escape nao tira esta pausa: dentro de cena o teclado nao vale
+    if len(fim) == 3 and all("| em pausa 01" in x and "modo -0x1 " not in x for x in fim):  # em jogo livre (modo -0x1) a pausa e do proprio Escape e sai com a barra de espaco. Quem aperta Escape nao tira esta pausa: dentro de cena o teclado nao vale
         return f"PAROU: em pausa dentro da cena, {'na taverna' if 'UVLUGAR,m_nValue=130' in d else 'no lugar de passagem'}"
     if "PARTY_IN_ICEWIND_DALE,m_nValue=1" in d:
         return "chegou"

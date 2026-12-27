@@ -22,10 +22,10 @@ t, E = h.t, h.E
 AQUI = Path(__file__).parent
 PARADAS = (("casa", "ID2109"), ("easthaven", "ID1000"), ("taverna", "ID1006"), ("kuldahar", "ID2100"))
 # na volta a borda e ao sul da saida do acampamento (to1200, y 2065 a 2210), que leva a outro lugar (leste/f4)
-# em 1280x720, com a equipe no meio da tela: o fim da area cai em x 385 (Kuldahar) e 846 (Easthaven), visto em leste/f2. borda: (area, ponto da equipe, clique na borda); lugar: o destino no mapa do mundo; o ultimo, a borda de novo, ao lado da equipe (a camera andou: leste/f3), que abre o mapa. Na volta, abaixo e acima dela: em cima o clique cai na Valquiria e desfaz a selecao (leste/v1, v2), e fora da area: a 4 pontos de dentro o cursor nao vira o da viagem (v3)
+# em 1280x720, com a equipe no meio da tela: o fim da area cai em x 385 (Kuldahar) e 846 (Easthaven), visto em leste/f2. borda: (area, ponto da equipe, clique na borda); lugar: o destino no mapa do mundo; o ultimo, a borda de novo, ao lado da equipe (a camera andou: leste/f3), que abre o mapa. A faixa de viagem sao os ultimos 32 pontos da area, por dentro, e o grupo todo tem de chegar perto do ponto (CSearchBitmap::TRAVEL_WIDTH, CGameSprite::LeaveArea): os dois cliques ficam juntos e abaixo da equipe, porque em cima de alguem eles so o selecionam (leste/v1, v2)
 # quem venceu ja viu a abertura de cada capitulo; sem isso Kuldahar para na tela do Prologo (f1, 27/12)
 PASSADOS = {"IWD_CHAPTER": 6}
-IDA, VOLTA = ("ID2100", "274.2119", "394,366", "62,300", "368,300"), ("ID1000", "3790.2360", "714,475", "918,215", "714,290")
+IDA, VOLTA = ("ID2100", "274.2119", "394,366", "62,300", "368,300"), ("ID1000", "3790.2360", "690,475", "918,215", "690,440")
 
 
 def fases(so_fotos=False):

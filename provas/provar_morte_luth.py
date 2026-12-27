@@ -7,6 +7,7 @@ Uso: ~/.cache/eet-vaga.sh python3 provar_morte_luth.py COPIA DESTINO --caso para
 Saida 0 = como o documento manda; 1 = nao; 2 = sem prova
 """
 import argparse
+import shutil
 import struct
 import sys
 import tempfile
@@ -21,6 +22,8 @@ E = t.r.eval_
 CASOS = ("para", "nunca", "uma", "moco")
 DO_VALE = "AURIL"  # so existe no Icewind Dale 1 (uvapaga.baf)
 TODOS = range(2, 6)
+FIM_DE_JOGO = "UVREF fim de jogo 1"
+XP, CUSTO = 100000, 61000  # do 7o (64 mil) ao 8o nivel (125 mil) de guerreiro
 
 
 def fases(caso):
@@ -40,8 +43,22 @@ def fases(caso):
     if caso == "para":
         luta += [(9000, "uvLog('parou.') " + para), (26000, "uvLog('sossegou.')"), salva("depois")]
     else:
-        luta += [(8000, bate) for _ in range(5)] + [(6000, "uvLog('mata.') " + E(f'ActionOverride("{quem}",Kill(Myself))')), *([(9000, "uvLog('acabou?')")] if caso == "moco" else [(22000, "uvLog('castigo.')"), salva("depois")])]
+        luta += [(8000, bate) for _ in range(5)] + [(6000, "uvLog('mata.') " + E(f'ActionOverride("{quem}",Kill(Myself))')), *([(9000, "uvLog('acabou?') uvLog('fim de jogo ' .. (worldDeathStr and 1 or 0))")] if caso == "moco" else [(22000, "uvLog('castigo.')"), salva("depois")])]
     return [*x, *chega, *luta, (6000, "uvLog('fim')")]
+
+
+def heroi_de_nivel(base, onde):
+    """copia do save-base com o protagonista guerreiro de 7o nivel e 100 mil de experiencia: no 1o nivel o castigo do nivel em dobro nao se aplica (mortel/nunca, 27/12)"""
+    shutil.copytree(base, onde)
+    f = t.v.gam_de(onde)
+    g = bytearray(f.read_bytes())
+    o, = struct.unpack_from("<I", g, 0x20)
+    c, = struct.unpack_from("<I", g, o + 4)
+    struct.pack_into("<I", g, c + 0x18, XP)
+    g[c + 0x234:c + 0x237] = bytes((7, 0, 0))
+    g[c + 0x273] = 2
+    f.write_bytes(g)
+    return onde
 
 
 def lua(caso):
@@ -70,7 +87,7 @@ def julgar(caso, x, log):
     if "UVREF bate." not in log:
         return ["SEM PROVA: a luta nao comecou"]
     if caso == "moco":
-        return [] if "SPRITE_IS_DEADUVLUTH1,m_nValue=1" in log and "UVREF acabou?" not in log else ["a partida continuou depois da morte do Luth de 1281"]
+        return [] if FIM_DE_JOGO in log else ["a partida continuou depois da morte do Luth de 1281"]
     if falta := [n for n in ("antes", "depois") if n not in x]:
         return [f"SEM PROVA: falta o save {falta}"]
     a, d = x["antes"], x["depois"]
@@ -85,7 +102,7 @@ def julgar(caso, x, log):
         ruim.append(f"o castigo nao chegou ao fim: UVLUTHM {g.get('uvluthm')}")
     if a["lado"] & 15 != 3 and d["lado"] != (a["lado"] & 0xF0 | 3):
         ruim.append(f"alinhamento {a['lado']:#x} virou {d['lado']:#x}")
-    if a["lado"] & 15 != 3 and a["nivel"] > 1 and d["xp"] >= a["xp"]:
+    if a["lado"] & 15 != 3 and a["nivel"] == 7 and not a["xp"] - CUSTO <= d["xp"] <= a["xp"] - CUSTO + 20000:  # a luta tambem da experiencia
         ruim.append(f"o proximo nivel nao ficou mais caro: {a['xp']} e {d['xp']}")
     if d["reputacao"] != 1:
         ruim.append(f"reputacao {d['reputacao']}")
@@ -109,6 +126,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not a.so_comparar:
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, na_copia(a.copia, Path(tmp) / "jogo"):
+            a.base = heroi_de_nivel(a.base, Path(tmp) / "base")
             t.p.jogar(a, lua(a.caso), passos(a.caso), 4)
     log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
     x = {n: ler(s) for n in ("antes", "depois") if (s := t.v.ultimo(a.destino / "partida" / n))}

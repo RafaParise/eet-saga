@@ -3,7 +3,7 @@
 Na volta do Vale com familiares a conversa do Kivan dispensado nao abriu (b7, b8), sem eles abriu (c1). Aqui sem viagem: o Kivan entra na equipe de cinco, sai, e se espera a conversa 8 s.
 Uso: ~/.cache/eet-vaga.sh python3 provar_despedida.py COPIA DESTINO --donos 012 [--convidados] [--tela]      ~1 min e meio
   --donos: quem chama familiar (0 = protagonista); vazio = ninguem      --tela: sai pela janela de reorganizar a equipe, como o jogador faz, e nao por LeaveParty()
-Saida 0 = a conversa abriu sozinha; 1 = nao abriu; 2 = sem prova
+Saida 0 = a conversa abriu, parado ou assim que o protagonista anda; 1 = nao abriu; 2 = sem prova
 """
 import argparse
 import sys
@@ -20,7 +20,7 @@ def fases(donos, convidados, tela, longe=False):
     # a janela abre pela ficha do personagem; tudo no mesmo passo, porque o relogio da prova so anda na tela do mundo
     sai = [(2500, "e:SelectEngine(characterScreen) characterScreen:OnReformPartyButtonClick()"), (1500, "uvLog('sai.') uvFalas = 0 uvTira(5)"), (1500, "worldScreen:OnPickPartyDoneButtonClick()")] if tela else [(1500, "uvLog('sai.') uvFalas = 0 " + E('ActionOverride("KIVAN",LeaveParty())'))]
     perto = E('ActionOverride("KIVAN",JumpToObject(Player1))') + " game:SelectAll() game:CenterOnGroupLeader()"  # sem isto ele nasce do outro lado do castelo e ainda vem andando (desp/012, 27/12)
-    return [*x, *([(6000, E("ActionOverride(Player1,MoveToOffset([260.90]))"))] if longe else []), (3000, perto), (4000, "uvLog('junto.')"), *sai, (8000, "uvLog('esperou.')"), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
+    return [*x, *([(6000, E("ActionOverride(Player1,MoveToOffset([260.90]))"))] if longe else []), (3000, perto), (4000, "uvLog('junto.')"), *sai, (8000, "uvLog('esperou.')"), (9000, "uvLog('anda ' .. uvFalas .. '.') " + E("ActionOverride(Player1,MoveToOffset([-60.260]))")), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
 
 
 def lua(*a):
@@ -33,7 +33,9 @@ PASSOS = "log:UVREF.junto[.] foto:junto log:UVREF.sai[.] espera:4 foto:saiu log:
 def julgar(log):
     if "UVREF sai." not in log or "UVREF falas " not in log:
         return "SEM PROVA: a partida nao chegou ao fim"
-    return "abriu sozinha" if "UVREF falas 0." not in log else "NAO ABRIU"
+    if "UVREF falas 0." in log:
+        return "NAO ABRIU"
+    return "abriu quando o protagonista andou" if "UVREF anda 0." in log else "abriu sozinha"  # cercado por convidados e familiares ele nao chega perto; a fala fica na fila dele (memoria, 27/12)
 
 
 def main(argv=None):
@@ -50,7 +52,7 @@ def main(argv=None):
     t.p.jogar(a, lua(a.donos, a.convidados, a.tela, a.longe), (t.v.ABRE + PASSOS).split(), 4)
     r = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"))
     print(f"familiares de {a.donos or 'ninguem'}, convidados {'sim' if a.convidados else 'nao'}, {'pela tela' if a.tela else 'por comando'}{', longe do grupo' if a.longe else ''}: {r}")
-    return {"abriu sozinha": 0, "NAO ABRIU": 1}.get(r, 2)
+    return {"abriu sozinha": 0, "abriu quando o protagonista andou": 0, "NAO ABRIU": 1}.get(r, 2)
 
 
 if __name__ == "__main__":
