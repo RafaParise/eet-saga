@@ -1,0 +1,76 @@
+// martelos_do_norte.tph - P298: os oito martelos de arremesso do Icewind Dale 2 (Z0HAMT..) voam com o desenho e a cor do martelo que estava na mao (pc-linux, 27/12/2026)
+// O iwd2_eet grava nos itens os numeros 344 a 348 da instalacao do autor dele: eram os cinco tiros de martelo do mod Thrown Hammers. Aqui esses numeros sao RANGE05, RANGE07, RANGE10, BDDARK15 e CDICEDUS:
+// tiros de area. O +3 enchia tudo de escuridao e o +4 feria quem jogou e os companheiros (visto em jogo). O numero certo se le pelo nome no PROJECTL.IDS. Precisa do Thrown Hammers #0; sem ele, avisa e nao toca em nada.
+// Cada martelo ganha um tiro proprio, copia do que o autor queria, com a cabeca e o cabo nas cores 21 e 20 do efeito 7 do item. Os cinco desenhos tem os mesmos pontos; so a paleta muda, e ela se pinta aqui.
+ACTION_IF FILE_EXISTS_IN_GAME ~pshamma.pro~ && FILE_EXISTS_IN_GAME ~pshammo.pro~ BEGIN
+  // cor => os 12 tons dela no RANGES12.BMP do jogo, do claro ao escuro, em 0xRRGGBB (o teste confere com o jogo)
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 15, 0 => 0xd4e0d4 15, 1 => 0xbed9c6 15, 2 => 0xaed0bb 15, 3 => 0xa1c1ad 15, 4 => 0x94b49f 15, 5 => 0x87a08d 15, 6 => 0x778d76 15, 7 => 0x62745f 15, 8 => 0x505a45 15, 9 => 0x424731 15, 10 => 0x333825 15, 11 => 0x292c1d END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 17, 0 => 0xd1dfdb 17, 1 => 0xc4d7d9 17, 2 => 0xb3ced5 17, 3 => 0xa6c4cd 17, 4 => 0x91b4bd 17, 5 => 0x7a9dad 17, 6 => 0x648493 17, 7 => 0x536c7a 17, 8 => 0x3f555e 17, 9 => 0x283a3f 17, 10 => 0x1a282b 17, 11 => 0x0f1a1b END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 22, 0 => 0xf2e6e0 22, 1 => 0xe3d0c6 22, 2 => 0xd0b7a1 22, 3 => 0xbf9c82 22, 4 => 0xa9846a 22, 5 => 0x996e53 22, 6 => 0x815c40 22, 7 => 0x694d30 22, 8 => 0x513c25 22, 9 => 0x3a2b1e 22, 10 => 0x262118 22, 11 => 0x211b19 END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 30, 0 => 0xfcfdfd 30, 1 => 0xeaecec 30, 2 => 0xc9cbcb 30, 3 => 0xa0a2a4 30, 4 => 0x7b7f82 30, 5 => 0x656767 30, 6 => 0x575956 30, 7 => 0x494b4a 30, 8 => 0x3d3d40 30, 9 => 0x333437 30, 10 => 0x27282e 30, 11 => 0x1e2122 END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 38, 0 => 0xc8ab9c 38, 1 => 0xba9e8d 38, 2 => 0xac917e 38, 3 => 0xa18675 38, 4 => 0x9a7d6c 38, 5 => 0x8e7160 38, 6 => 0x816252 38, 7 => 0x715948 38, 8 => 0x684d3f 38, 9 => 0x5c4435 38, 10 => 0x553d31 38, 11 => 0x4f392c END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 57, 0 => 0x68b4d2 57, 1 => 0x5ca3c3 57, 2 => 0x5395b2 57, 3 => 0x4c88a4 57, 4 => 0x457d9b 57, 5 => 0x427796 57, 6 => 0x3c6e90 57, 7 => 0x366587 57, 8 => 0x2c5677 57, 9 => 0x254666 57, 10 => 0x1d3d5a 57, 11 => 0x163450 END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 80, 0 => 0xf3f3f3 80, 1 => 0xf2efbb 80, 2 => 0xf2e981 80, 3 => 0xefd333 80, 4 => 0xe9b803 80, 5 => 0xd99200 80, 6 => 0xc26700 80, 7 => 0xa04500 80, 8 => 0x793000 80, 9 => 0x541f00 80, 10 => 0x361000 80, 11 => 0x160300 END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 92, 0 => 0xf5e8e0 92, 1 => 0xedd7bb 92, 2 => 0xdcb98d 92, 3 => 0xc59b67 92, 4 => 0xb18956 92, 5 => 0xa27545 92, 6 => 0x8d6135 92, 7 => 0x774e23 92, 8 => 0x623f19 92, 9 => 0x442e15 92, 10 => 0x2e2316 92, 11 => 0x13100c END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 95, 0 => 0xe9dfd5 95, 1 => 0xe0cfc0 95, 2 => 0xd4bc9a 95, 3 => 0xc6a77b 95, 4 => 0xb79467 95, 5 => 0xa88254 95, 6 => 0x936f40 95, 7 => 0x7f5b2f 95, 8 => 0x66451f 95, 9 => 0x4e3213 95, 10 => 0x37240b 95, 11 => 0x1b1307 END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 98, 0 => 0xfffefe 98, 1 => 0xeff0ed 98, 2 => 0xd4d9cf 98, 3 => 0xbec1ac 98, 4 => 0xaba987 98, 5 => 0x9a8f68 98, 6 => 0x7a6e48 98, 7 => 0x5c4f30 98, 8 => 0x433823 98, 9 => 0x30281b 98, 10 => 0x16110b 98, 11 => 0x030202 END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tom BEGIN 99, 0 => 0xf1e7c8 99, 1 => 0xebd3a6 99, 2 => 0xd8b16d 99, 3 => 0xc38f3d 99, 4 => 0xac772b 99, 5 => 0x946525 99, 6 => 0x785422 99, 7 => 0x5e431e 99, 8 => 0x48331b 99, 9 => 0x352619 99, 10 => 0x241d12 99, 11 => 0x16140b END
+  // ponto da paleta do PSHAMMA => tom; cabeca (verde de fabrica) e cabo (cinza)
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_cabeca BEGIN 12 => 9 13 => 8 14 => 7 34 => 6 35 => 6 36 => 5 37 => 5 38 => 4 39 => 3 40 => 2 96 => 1 END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_cabo BEGIN 32 => 8 72 => 7 78 => 6 88 => 5 95 => 4 151 => 3 154 => 2 156 => 1 END
+  // martelo => tiro que o autor queria (o rastro e dele), cor da cabeca, cor do cabo
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_martelo BEGIN
+    ~z0hamt01~, ~pshamma~, 98 => 95
+    ~z0hamt02~, ~pshamma~, 30 => 22
+    ~z0hamt03~, ~pshammb~, 15 => 92
+    ~z0hamt04~, ~pshammg~, 80 => 92
+    ~z0hamt05~, ~pshammn~, 17 => 57
+    ~z0hamt06~, ~pshammo~, 99 => 92
+    ~z0hamt08~, ~pshammb~, 30 => 38
+    ~z0hamt10~, ~pshammn~, 80 => 92
+  END
+  MKDIR ~univo_martelo_tiros~
+  ACTION_PHP_EACH uv_martelo AS uv_i => uv_cb BEGIN
+    OUTER_SPRINT uv_item ~%uv_i_0%~
+    OUTER_SPRINT uv_de ~%uv_i_1%~
+    OUTER_SET uv_cc = uv_i_2
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_item%.itm~ BEGIN
+      OUTER_INNER_PATCH_SAVE uv_n ~%uv_item%~ BEGIN REPLACE_TEXTUALLY ~z0hamt~ ~uvhamt~ END
+      ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_n%.pro~ BEGIN
+        COPY_EXISTING ~pshamma.bam~ ~override/%uv_n%.bam~
+          READ_ASCII 0 uv_a (4)
+          PATCH_IF ~%uv_a%~ STRING_EQUAL ~BAMC~ BEGIN
+            READ_LONG 8 uv_s
+            DECOMPRESS_REPLACE_FILE 0xc (SOURCE_SIZE - 0xc) uv_s
+          END
+          READ_LONG 0x10 uv_p
+          PHP_EACH uv_cabeca AS uv_k => uv_t BEGIN
+            WRITE_LONG (uv_p + 4 * uv_k) $uv_tom(~%uv_cc%~ ~%uv_t%~)
+          END
+          PHP_EACH uv_cabo AS uv_k => uv_t BEGIN
+            WRITE_LONG (uv_p + 4 * uv_k) $uv_tom(~%uv_cb%~ ~%uv_t%~)
+          END
+        COPY_EXISTING ~%uv_de%.pro~ ~univo_martelo_tiros/%uv_n%.pro~
+          WRITE_LONG 0x100 (THIS BAND (BNOT 1))  // sem a marca de recolorir: ela pintava o +4 de marrom com cabo laranja
+          WRITE_ASCIIE 0x104 ~%uv_n%~ #8
+          WRITE_ASCIIE 0x11c ~~ #8  // dois tiros trazem uma paleta com nome (STTRAVL1 e 8), que passaria por cima da pintada aqui: o +1 voava azul
+        ADD_PROJECTILE ~univo_martelo_tiros/%uv_n%.pro~
+      END
+      OUTER_SET uv_novo = IDS_OF_SYMBOL(~projectl~ ~%uv_n%~) + 1
+      ACTION_IF uv_novo < 2 BEGIN FAIL ~martelos_do_norte: %uv_n% fora do PROJECTL.IDS~ END
+      COPY_EXISTING ~%uv_item%.itm~ ~override~
+        READ_LONG 0x64 uv_o
+        READ_SHORT 0x68 uv_q
+        FOR (uv_k = 0; uv_k < uv_q; ++uv_k) BEGIN
+          SET uv_h = uv_o + 0x38 * uv_k
+          READ_SHORT (uv_h + 0x2a) uv_t
+          PATCH_IF BYTE_AT uv_h = 2 && uv_t >= 344 && uv_t <= 348 BEGIN WRITE_SHORT (uv_h + 0x2a) uv_novo END
+        END
+        // o do Trovao tem uma tinta azul (efeito 51) por cima do dourado, que na mao da quase preto; o icone e dourado
+        PATCH_IF ~%uv_item%~ STRING_EQUAL_CASE ~z0hamt10~ BEGIN LPF DELETE_EFFECT INT_VAR check_headers = 0 match_opcode = 51 match_parameter2 = 21 END END
+      BUT_ONLY
+    END
+  END
+END ELSE BEGIN
+  WARN ~martelos_do_norte: faltam os tiros PSHAMM do Thrown Hammers; os martelos ficaram como estavam~
+END

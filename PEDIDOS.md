@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 118 |
+| Concluído | 119 |
 | Provado em cópia | 23 |
 | Em andamento | 45 |
-| Na fila | 26 |
+| Na fila | 25 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 83 |
 | Encerrado | 2 |
 | **Total** | **300** |
 
-## ✅ Concluído (118)
+## ✅ Concluído (119)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -132,6 +132,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P167 | Teste de estresse: milhares de poções e itens ao mesmo tempo | Na versão final: prova com milhares de itens e poções usados, guardados e largados; ficha, peso, pilhas e save certos no fim; saída 0 |
 | P170 | Icewind Dale: o gatilho do caminho certo para pegar a espada longa de paladino não dispara | Na versão final: o caminho percorrido em jogo dispara e a espada é pega, com foto; causa do defeito em docs |
 | P233 | Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam | Na versão final: um livro por jogo na mochila ou na coleção (P52), com ícone próprio visto em foto, abre e mostra as anotações daquele jogo; não some em nenhuma passagem; saída 0 |
+| P234 | Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod | Na versão final: lista das casas possíveis em cada jogo (mods públicos e lugares do próprio jogo), com a escolha dita a ele; em cada uma a equipe entra, descansa de graça, guarda itens em baú que não perde nada e volta depois; o mod da casa do SoD achado com fonte, ou dito que não foi achado; foto de cada uma |
 | P235 | Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido | Na versão final: começo do SoD jogado com 6 na equipe, com foto: cada um em lugar que faz sentido (cama, quarto próprio ou de pé), sem mudar o que a história conta; ninguém preso ou perdido depois da cena; saída 0 |
 | P258 | Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms | Entregue ao Rafael: cada recrutável que evoca criatura específica (lista de programa sobre todas as fichas), o que os livros e o texto do jogo dizem, o que dá e o que não dá para fazer; ele leu e respondeu o que quer |
 | P274 | Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu | Entregue a ele o plano (docs/COMPANHEIROS-PLANO.md) com fases, regras, riscos e decisões em aberto; ele leu e respondeu |
@@ -214,7 +215,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P293 | A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas até ela voltar; vencer não expulsa ninguém do Vale; com explicação pela história, regras e livros | Ele aprova as falas novas (docs/FALAS-LUTH.md, seção 13); na versão final, em partida, nos dois Vales: vencer, andar por três áreas, fazer uma missão que ficou, falar com Luth (no 2, fechar o baú), escolher 'ainda não', voltar depois; no save: mesmo lugar da saga, baú entregue, mochila sem o que e daquele ano, interface a vista; e uma volta sem deixar nada |
 | P294 | A vitória do Icewind Dale 1 leva a equipe a casa do xama Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um texto a mais em que ele leva de volta ao Heart of Winter (Lonelywood); dali ela anda a vontade e, quando quiser ir embora, fala com o Luth na taverna para guardar os itens | Na versão final, em partida, com foto: vencer o Icewind Dale 1 põe a equipe em id2109; toca a fala gravada do Hjollder com a conversa original e o texto a mais, aprovado por ele; ir a Lonelywood e voltar; andar pelo Vale; falar com o Luth e so então voltar a saga; interface a vista |
 
-## 📋 Na fila (26)
+## 📋 Na fila (25)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -232,7 +233,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feiticos em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
-| P234 | Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod | Na versão final: lista das casas possíveis em cada jogo (mods públicos e lugares do próprio jogo), com a escolha dita a ele; em cada uma a equipe entra, descansa de graça, guarda itens em baú que não perde nada e volta depois; o mod da casa do SoD achado com fonte, ou dito que não foi achado; foto de cada uma |
 | P239 | Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost | Na versão final: programa lista 100% das áreas da saga com encontro de estrada, ponto de surgimento ou emboscada, e cada uma tem tabela sorteada com vários grupos que combinam com o lugar e o nível, com mago e clérigo entre eles, ou motivo escrito; inimigos de missão e da história intactos (programa em 0); mesma área visitada várias vezes em jogo dá grupos diferentes, com foto; saída 0 |
 | P240 | Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens | Na versão final: em todo encontro aleatório da saga o número de inimigos acompanha quantos são na equipe, contando os 2 convidados, com o mínimo por tamanho de equipe escrito em docs; medido em jogo com 1, 3, 6 e 8 pessoas; equipe pequena de nível 1 continua com chance de vencer; ganho de experiência medido antes e depois e dito a ele; o jogo não engasga com o grupo maior; saída 0 |
 | P283 | Convidado que morre: não ressuscita sozinho na ida ao Vale; da para levar o corpo (no inventário) até ter feitiço, pergaminho ou templo, e ressuscita sem problema em qualquer jogo | Na versão final, em partida: convidado morto antes da ida a cada Vale e antes de cada passagem; o corpo vai com a equipe, sobrevive a salvar e carregar, e volta a vida por magia de sacerdote, pergaminho e templo, com ficha, itens e vaga de convidado iguais; quem morre sem corpo pelas regras tem o motivo escrito |

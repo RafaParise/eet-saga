@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P234 fechado: 19 casas para a equipe, com foto
+- Componente 1980: os oito martelos do Icewind Dale 2 voam certo e não ferem a equipe (P298)
 - P126 e P134 fechados na versão final com foto
 - P289: compra na tela provada em quatro lojas, em cópia
 - Versão com a cor certa em prova

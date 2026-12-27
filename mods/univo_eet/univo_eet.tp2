@@ -1357,6 +1357,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~neeraj.dlg~ @3
 INCLUDE ~univo_eet/lib/neera_convidada.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P298 (parise-linux, 27/12): os Z0HAMT usavam tiros de area de outro mod (344 a 348): o +4 feria a equipe e o +3 escurecia tudo. ANTES do 1970, que copia estes itens para vender. Prova: test_martelos_do_norte.py (univo-core)
+BEGIN @1577 DESIGNATED 1980 LABEL ~univo_eet-martelos-do-norte~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~z0hamt01.itm~ @3
+
+INCLUDE ~univo_eet/lib/martelos_do_norte.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P289 (Rafael, 27/12: "eu aprovo todos eles"): o que so existe nos dois Icewind Dale e nao veio na volta aparece a venda no resto da saga. Depois de tudo o que mexe em item, texto e unicos (300, 830). Prova: test_gerar_itens_do_norte.py e provar_norte.py
 BEGIN @1546 DESIGNATED 1970 LABEL ~univo_eet-itens-do-norte~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

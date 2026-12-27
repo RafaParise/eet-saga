@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 118 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 119 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -296,7 +296,7 @@ Ainda sem lugar nas seções acima.
 - P231 🔨 Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia
 - P232 🧪 Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
 - P233 ✅ Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
-- P234 📋 Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod
+- P234 ✅ Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod
 - P235 ✅ Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
 - P236 🧪 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
 - P237 💡 Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum
@@ -414,6 +414,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1950: O convidado morto volta a aceitar clique no retrato, e o templo pode ressuscitá-lo
 - Componente 1960: A Neera convidada volta a conversar e continua convidada depois de morrer, para o templo poder trazê-la
 - Componente 1970: O que ficou no Vale do Vento Gelado aparece à venda no resto da saga, em lojas certas e com a história de como saiu do Norte
+- Componente 1980: Os oito martelos de arremesso do Icewind Dale 2 voam como martelos, na cor da mão, sem ferir os companheiros nem escurecer a área
 
 # Por dentro do projeto
 
@@ -428,9 +429,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 300 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 149 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 150 componentes, um a um |
 
-Em números: 571 programas em Python e 1939 testes automáticos.
+Em números: 571 programas em Python e 1941 testes automáticos.
 
 ## Como o trabalho é conferido
 

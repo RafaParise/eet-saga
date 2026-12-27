@@ -165,3 +165,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1950 | O convidado morto volta a aceitar clique no retrato, e o templo pode ressuscitá-lo |
 | 1960 | A Neera convidada volta a conversar e continua convidada depois de morrer, para o templo poder trazê-la |
 | 1970 | O que ficou no Vale do Vento Gelado aparece à venda no resto da saga, em lojas certas e com a história de como saiu do Norte |
+| 1980 | Os oito martelos de arremesso do Icewind Dale 2 voam como martelos, na cor da mão, sem ferir os companheiros nem escurecer a área |
