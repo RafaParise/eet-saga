@@ -3,7 +3,7 @@
 
 O que decide, lido do save gravado DEPOIS de sair: o item continua no bau daquela area, e o relogio andou 8 horas entre antes e depois do descanso.
 O relogio sai do proprio jogo: SetGlobalTimer guarda a hora do momento numa variavel. Ouro contado antes e depois: descansar em casa tem de custar nada.
-Fora depois da 1a rodada (26/12): ar0409 e ar1107 respondem "Voce nao pode descansar agora"; iw1105 e a casa da Veira, que esta la.
+Fora depois da 1a rodada (26/12): ar0409 e ar1107 responderam "Voce nao pode descansar agora", que podia ser da prova (caso "rua": refeitas entrando pela porta); iw1105 e a casa da Veira, que esta la.
 As casas saem do levantamento casas_da_saga.py: porta para a rua, ninguem morando, marca de poder descansar dentro e bau sem tranca.
 "bases": o quarto no palacio, o acampamento e o Plano de Bolso. O que se guarda no quarto do BG1 e no do SoD tem de aparecer no bau do acampamento: o bau viaja com a historia.
 Uso: ~/.cache/eet-vaga.sh python3 provar_casas.py COPIA DESTINO [--casos bg1,...] [--so-comparar]      4 partidas de ~3 min. OLHAR AS FOTOS: arquivo nao mostra se a casa presta.
@@ -25,7 +25,11 @@ CASAS = {  # area: (bau, o lugar)
     "iwd": {"id1013": ("Container 1", "Easthaven (IWD1)"), "id2115": ("Locked Crate", "Kuldahar (IWD1)"), "id2106": ("Container 1", "Kuldahar (IWD1)"), "iw1006": ("Crate 1", "Targos (IWD2)"), "iw6006": ("Desk", "Kuldahar (IWD2)")},
     "bases": {"bg0110": ("Container 1", "Palacio Ducal, quarto do heroi (BG1)"), "bd0103": ("PlayerChest00", "Palacio Ducal, quarto do heroi (SoD)"), "bd3000": ("PlayerChest00", "acampamento da coalizao (SoD)")},
     "tob": {"ar4500": ("Container 1", "Plano de Bolso (ToB)")},
+    "rua": {"bg3353": ("Container 2", "Beregost, casa grande vazia"), "ar0525": ("Container 3", "Athkatla, Ponte")},
+    "rua2": {"ar0409": ("Drawer 1", "Athkatla, Favelas"), "ar1107": ("Weapon Cabinet", "Colinas de Umar, cabana do patrulheiro")},
 }
+# por onde se entra. Direto do lugar em que o save começa, a área de lá segue carregada e o jogo recusa 1 descanso em 6 (provar_descanso.py, 26/12); pela rua, nenhum em 23
+RUA = {"rua": {"bg3353": "BG3300", "ar0525": "AR0500"}, "rua2": {"ar0409": "AR0500", "ar1107": "AR1100"}}  # nas Favelas (AR0400) o Gaelan para o heroi para conversar
 VAR = lambda n, k, a="GLOBAL": E(f'SetGlobal("{n}","{a}",{k})')  # noqa: E731
 ANTES = {"bases": {  # o ponto da historia de cada base, para nenhuma cena de chegada abrir
     "bg0110": VAR("C#st_HeroOfBG", 1), "bd0103": VAR("Chapter", 8) + " " + VAR("bd_ddd", 9) + " " + VAR("bd_plot", 56) + " " + VAR("BD_PARTY_ITEMS", 1, "BD0103") + " " + VAR("BD_INTRO_IMOEN_CUT", 1, "BD0103"),
@@ -39,6 +43,7 @@ def fases(caso):
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end")]
     for a, (bau, _) in CASAS[caso].items():
         out += [(1500, ANTES[caso][a])] if caso in ANTES else []
+        out += [(3000, f"game:SelectAll() uvC:MoveToArea('{RUA[caso][a]}')"), (6000, f"uvLog('r{a}.')")] if caso in RUA else []
         out += [(3000, f"game:SelectAll() uvC:MoveToArea('{a.upper()}')"), (9000, f"game:CenterOnGroupLeader() uvLog('e{a}.')")]
         out += [(1200, "uvSegue(true)")] * 5 + [(6000, f"uvLog('c{a}.')")] if caso in ANTES else []  # o criado do palacio recebe o heroi, e conversa aberta para o jogo
         out += [                (2500, E(f'ActionOverride("{bau}",CreateItem("{MARCA.get(caso, {}).get(a, ITEM)}",1,0,0))') + " " + E(f'SetGlobalTimer("UVA{a}","GLOBAL",1)')),
@@ -48,7 +53,7 @@ def fases(caso):
 
 
 def passos(caso):
-    return " ".join(f"log:UVREF.e{a}[.] foto:{a} " + f"log:UVREF.c{a}[.] log:UVREF.s{a}[.] foto:{a}-sono " * (caso in ANTES) + f"log:UVREF.d{a}[.] foto:{a}-dormiu" for a in CASAS[caso]) + " log:UVREF.fora[.] saves:fim,0 log:UVREF.fim"
+    return " ".join(f"log:UVREF.r{a}[.] foto:{a}-rua " * (caso in RUA) + f"log:UVREF.e{a}[.] foto:{a} " + f"log:UVREF.c{a}[.] log:UVREF.s{a}[.] foto:{a}-sono " * (caso in ANTES) + f"log:UVREF.d{a}[.] foto:{a}-dormiu" for a in CASAS[caso]) + " log:UVREF.fora[.] saves:fim,0 log:UVREF.fim"
 
 
 def no_bau(are, bau):

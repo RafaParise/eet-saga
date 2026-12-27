@@ -145,3 +145,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1750 | O que a equipe ganha em Icewind Dale volta com ela |
 | 1760 | Um diário de cada jogo da saga para colecionar |
 | 1770 | As anotações de Icewind Dale ficam no diário depois da vitória |
+| 1780 | Os convidados também chegam sem nada a Icewind Dale, e o que levavam espera no baú da equipe |

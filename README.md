@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 105 de 286 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 105 de 287 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -349,6 +349,7 @@ Ainda sem lugar nas seções acima.
 - P284 📋 Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada
 - P285 📋 Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta)
 - P286 📋 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
+- P287 📋 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrificio de Jerrod no 1, e ao equivalente no 2; so com base oficial
 - Componente 1440: O Sequestro do Boo não perde mais o Minsc: dispensado ou magoado, ele espera na Coroa de Cobre, com o Boo
 - Componente 1450: Quem se despede para sempre espera por você: a estalagem no Baldur's Gate 1 e 2, o Plano de Bolso no Trono de Bhaal
 - Componente 1460: Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla
@@ -380,6 +381,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1750: O que a equipe ganha em Icewind Dale volta com ela
 - Componente 1760: Um diário de cada jogo da saga para colecionar
 - Componente 1770: As anotações de Icewind Dale ficam no diário depois da vitória
+- Componente 1780: Os convidados também chegam sem nada a Icewind Dale, e o que levavam espera no baú da equipe
 
 # Por dentro do projeto
 
@@ -393,10 +395,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 286 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 129 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 287 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 130 componentes, um a um |
 
-Em números: 492 programas em Python e 1555 testes automáticos.
+Em números: 494 programas em Python e 1561 testes automáticos.
 
 ## Como o trabalho é conferido
 

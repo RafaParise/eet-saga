@@ -87,3 +87,8 @@ def test_o_conserto_entra_uma_vez_so_e_guarda_o_resto():
     t = uma[1]
     assert t.count("UnhideGUI()") == 1 and t.count("HideGUI()") == 1
     assert t.index("UVCHEGAT") < t.index("CHAPTER_BREAK_0") and 'StartCutSceneEx("EHHROTHT"' in t
+
+
+def test_varre_a_partir_de_um_instante():
+    t = c.passos(3, False, 0.04, 2.6)
+    assert re.findall(r"espera:([\d.]+) tecla:Escape", t) == ["2.61", "2.65", "2.69"]

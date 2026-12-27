@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """provar_cena_chegada.py - P50, numa COPIA: na chegada ao Icewind Dale 1 a interface volta sempre depois da conversa com o Hrothgar?
 
-  python3 provar_cena_chegada.py COPIA DESTINO --base SAVE_NA_ID1006 [--escape | --varre 0.25] [--conserto] [--vezes 8] [--so-comparar]     ~1 min por vez
+  python3 provar_cena_chegada.py COPIA DESTINO --base SAVE_NA_ID1006 [--escape | --varre 0.25 [--inicio 2.6]] [--conserto] [--vezes 8] [--so-comparar]     ~1 min por vez
 
 Uma partida recarrega o save da chegada, rearma o texto do capitulo e a cena, e repete a conversa (a viagem inteira leva 5 min por amostra). O relogio da prova mora na barra do jogo: se a interface nao volta
 (EHHROTHC), ele para e a vez nao e anotada. --escape aperta Escape de 3 em 3 s desde que a conversa abre, como o jogador impaciente; --conserto joga com o chegada_do_vale.tph, posto e tirado do override.
@@ -53,9 +53,9 @@ def fases(vezes, save):
     return [*fs, (500, "uvLog('fim')")]
 
 
-def passos(vezes, escape, varre=None):
+def passos(vezes, escape, varre=None, inicio=0.0):
     if varre is not None:  # um Escape so por vez, cada vez mais tarde depois do "Ate logo"
-        return "".join(f"log:UVREF.fala.{k}[^0-9]* " * 3 + f"log:UVREF.adeus.{k}[^0-9]* " * 2 + f"espera:{(k - 1) * varre + 0.01:g} tecla:Escape " + f"log:UVREF.volta.{k}[^0-9]* " * 3 for k in range(1, vezes + 1)) + "foto:fim"
+        return "".join(f"log:UVREF.fala.{k}[^0-9]* " * 3 + f"log:UVREF.adeus.{k}[^0-9]* " * 2 + f"espera:{inicio + (k - 1) * varre + 0.01:g} tecla:Escape " + f"log:UVREF.volta.{k}[^0-9]* " * 3 for k in range(1, vezes + 1)) + "foto:fim"
     aperta = "tecla:Escape espera:3 " * 15 if escape else ""
     return "".join(f"log:UVREF.fala.{k}[^0-9]* " * 3 + aperta + f"log:UVREF.volta.{k}[^0-9]* " * 4 for k in range(1, vezes + 1)) + "foto:fim"
 
@@ -75,6 +75,7 @@ def main(argv=None):
     ap.add_argument("--base", type=Path, required=True)
     ap.add_argument("--escape", action="store_true")
     ap.add_argument("--varre", type=float, metavar="S", help="um Escape so por vez, S segundos mais tarde a cada vez, a contar do Ate logo")
+    ap.add_argument("--inicio", type=float, default=0.0, metavar="S", help="com --varre: o primeiro Escape S segundos depois do Ate logo (a interface some perto de 2,76: 26/12)")
     ap.add_argument("--conserto", action="store_true")
     ap.add_argument("--vezes", type=int, default=8)
     ap.add_argument("--so-comparar", action="store_true")
@@ -90,7 +91,7 @@ def main(argv=None):
         try:
             if b:
                 p.troca(arq, b)
-            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name)}, {nome: passos(o.vezes, o.escape, o.varre)}, base=o.base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=150 + 110 * o.vezes)
+            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name)}, {nome: passos(o.vezes, o.escape, o.varre, o.inicio)}, base=o.base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=150 + 110 * o.vezes)
         finally:
             p.troca(arq, antes)
     sem, n, salvas = julgar((o.destino / nome / "jogo.log").read_text(encoding="utf-8", errors="replace"), o.vezes)

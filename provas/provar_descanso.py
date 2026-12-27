@@ -5,6 +5,7 @@ Em 26/12, na candidata, duas casas vazias responderam "Você não pode descansar
 Aqui, numa casa de Beregost, a equipe clica em descansar 30 vezes em instantes variados. "ligado" = o jogo como está; "parado" = o relógio UVQGIRO adiantado, para os blocos não rodarem.
 Medido em 26/12: 5 recusas em 26 com ele e 4 em 26 sem ele: não é o giro. "semguia" = parado, e sem o bloco do guia (UVLUGAR): vindo de Candelária pelo
 console, a área de lá segue carregada e as duas gravam a variável sem parar. "rua" = como quem joga: passa por Beregost e entra na casa, com tudo ligado.
+Medido em 26/12: rua 0 recusas em 23; pelo console 14 em 76 (semguia 5 em 24, então também não é o guia). O jogador não vê isso: é da prova que chega pelo console.
 Clique que dormiu anda 8 horas; o recusado não anda. A hora sai do log do jogo (SetGlobalTimer guarda a hora do momento).
 Uso: ~/.cache/eet-vaga.sh python3 provar_descanso.py COPIA DESTINO [--casos ligado,parado,semguia,rua] [--so-comparar]      ~5 min por caso
 Saída 0 = nenhuma recusa em nenhum caso; 1 = houve recusa; 2 = faltou clique medido
@@ -19,7 +20,7 @@ import provar_saidas as q
 import roteiro_consertado as rc
 
 p, E = q.p, q.E
-CASA, VEZES, HORA = "BG3344", 24, 4500
+CASA, VEZES, HORA = "BG3344", 22, 4500
 INICIO, RUA = "bg2600", "BG3300"  # Candelária, onde o save começa; Beregost
 CASOS = ("ligado", "parado", "semguia", "rua")
 MUDO = """ACTION_FOR_EACH uv_a IN %s BEGIN

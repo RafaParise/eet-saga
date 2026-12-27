@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- 1780 (convidados sem nada nos Vales) no mod; bloco 91 curto, no lugar da corrente 17 a 90
+- P287: conceito do adivinho novo, com regra e fonte de cada ponto; espera aprovacao
+- Provar_volta_mapa: a saida de Athkatla e o arco do portão (celulas 14 do mapa de busca)
+- Provar_cena_chegada --inicio: a interface some com um Escape logo apos a cena (P50); provar_volta_mapa: do BG2 a Nashkel pelo mapa (P284), falta a partida
 - Pontos_sem_volta: que passagem não tem volta e o que os roteiros fecham no mapa, lido do jogo (P284, P285)
 - Bloco 90: emboscadas ainda sem prova, prazo de leitura
 - P286: falas do Maladernoth reescritas, com fonte de cada fato; espera a aprovacao do Rafael

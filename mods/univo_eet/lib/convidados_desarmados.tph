@@ -1,0 +1,57 @@
+// convidados_desarmados.tph - o convidado chega desarmado aos dois Icewind Dale, e o que ele levava fica no mesmo baú do da equipe (P23 do parise-linux, 26/12/2026)
+// Rafael, 26/12: "convidados chegam desarmados ao vale e os itens ficam no mesmo lugar qu os da equipe".
+// A cena da ida só recolhe os itens de Player1 a Player6, e o convidado não tem vaga. Cada recrutável ganha um bloco na própria cena, que só entra se ele for convidado naquela hora:
+// está ali, não está na equipe e tem aliança de familiar. Quem é recrutável e só mora na área fica com o que é dele. O mago passa a abrir a cena avaliando as condições, como o Dragonspear faz.
+// Não serve pôr isto no roteiro da área: ele fica parado durante a cena e só recolhia na volta (partidas p23 v1 e v2, 26/12).
+// UVDESARMA<n> = 1: a cena já recolheu os seis e os convidados. Os nomes vêm da PDIALOG.2DA, como no convidados.tph. Rodar duas vezes dá no mesmo. Nenhuma fala muda.
+// Medida: test_convidados_desarmados.py; partida: provar_ida_ao_vale.py --desarmados [--segunda]
+OUTER_TEXT_SPRINT uv_blocos ~~
+COPY_EXISTING - ~pdialog.2da~ ~override~
+  READ_2DA_ENTRIES_NOW uv_pd 1
+  FOR (uv_i = 0; uv_i < uv_pd; ++uv_i) BEGIN
+    READ_2DA_ENTRY_FORMER uv_pd uv_i 0 uv_q
+    // multig = a linha-padrão da tabela
+    PATCH_IF NOT ~%uv_q%~ STRING_EQUAL_CASE ~POST_DIALOG_FILE~ AND NOT ~%uv_q%~ STRING_EQUAL_CASE ~2DA~ AND NOT ~%uv_q%~ STRING_EQUAL_CASE ~multig~ BEGIN
+      // a cena escurece aos 4 segundos, recolhe os seis perto dos 7 e sai perto dos 8: 6 é tela preta, antes dos seis
+      TEXT_SPRINT uv_blocos ~%uv_blocos%
+IF
+  InMyArea("%uv_q%")
+  !InPartyAllowDead("%uv_q%")
+  Allegiance("%uv_q%",FAMILIAR)
+THEN
+  RESPONSE #100
+    CutSceneId("%uv_q%")
+    Wait(6)
+    ActionOverride("IWD_Container",TakeCreatureItems("%uv_q%",ALL))
+END
+~
+    END
+  END
+ACTION_FOR_EACH uv_par IN ~1 idshcut1~ ~2 iwshcut1~ BEGIN
+  OUTER_PATCH_SAVE uv_n ~%uv_par%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+  OUTER_PATCH_SAVE uv_cena ~%uv_par%~ BEGIN REPLACE_TEXTUALLY ~^[12] ~ ~~ END
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_cena%.bcs~ AND FILE_EXISTS_IN_GAME ~fciwdelm.dlg~ BEGIN
+    COPY_EXISTING ~%uv_cena%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        PATCH_IF INDEX_BUFFER (~UVDESARMA%uv_n%~) < 0 BEGIN
+          COUNT_REGEXP_INSTANCES ~^    ActionOverride("IWD_Container",TakeCreatureItems(Player6,ALL))~ uv_c
+          PATCH_IF uv_c != 1 BEGIN PATCH_FAIL ~%uv_cena%: a cena da ida mudou, não recolhe mais os seis como antes (%uv_c%)~ END
+          REPLACE_TEXTUALLY ~^    ActionOverride("IWD_Container",TakeCreatureItems(Player6,ALL))~ ~    ActionOverride("IWD_Container",TakeCreatureItems(Player6,ALL))
+    SetGlobal("UVDESARMA%uv_n%","GLOBAL",1)~
+          uv_f = BUFFER_LENGTH
+          INSERT_BYTES uv_f STRING_LENGTH ~%uv_blocos%~
+          WRITE_ASCIIE uv_f ~%uv_blocos%~
+        END
+      END
+    BUT_ONLY
+    COPY_EXISTING ~fciwdelm.dlg~ ~override~
+      uv_f = INDEX_BUFFER (CASE_INSENSITIVE ~StartCutSceneEx("%uv_cena%",FALSE)~)
+      PATCH_IF uv_f < 0 BEGIN
+        PATCH_IF INDEX_BUFFER (CASE_INSENSITIVE ~StartCutSceneEx("%uv_cena%",TRUE)~) < 0 BEGIN PATCH_FAIL ~fciwdelm: o mago não abre mais a cena %uv_cena% como antes~ END
+      END ELSE BEGIN
+        uv_f += STRING_LENGTH ~StartCutSceneEx("%uv_cena%",~
+        WRITE_ASCIIE uv_f ~TRUE) ~ // o mesmo tamanho de FALSE): nada muda de lugar na conversa
+      END
+    BUT_ONLY
+  END
+END

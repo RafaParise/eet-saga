@@ -1200,6 +1200,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~id1105.bcs~ AND FILE_EXISTS_IN_GAME ~id96
 INCLUDE ~univo_eet/lib/diario_iwd.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Rafael, 26/12 (parise-linux): o convidado tambem chega sem nada aos dois Icewind Dale, e o que levava fica no bau da equipe. A propria cena decide. Prova: provar_ida_ao_vale.py --desarmados e --segunda (univo-core)
+BEGIN @1518 DESIGNATED 1780 LABEL ~univo_eet-convidados-sem-nada-no-vale~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~idshcut1.bcs~ AND FILE_EXISTS_IN_GAME ~iwshcut1.bcs~ AND FILE_EXISTS_IN_GAME ~fciwdelm.dlg~ @3
+
+INCLUDE ~univo_eet/lib/convidados_desarmados.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
