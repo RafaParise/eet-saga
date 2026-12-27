@@ -23,3 +23,11 @@ def test_atributo_de_um_byte_nao_leva_o_campo_vizinho():
     d = t.dado(item())
     assert [d[n] for n in ("Força", "Inteligência", "Destreza", "Sabedoria", "Constituição", "Carisma")] == [19, 9, 18, 13, 16, 17]
     assert d["Peso"] == 300
+
+
+def test_dano_da_arma_de_disparo():
+    """26/12: "Dano: +2 (projétil)" não era lido, e nenhum arco, besta ou funda foi conferido."""
+    assert t.texto("Dano: +2 (projétil)")["Dano"] == (0, 0, 2)
+    assert t.texto("Dano: 1d6+2 (projétil)")["Dano"] == (1, 6, 2)
+    assert "Dano" not in t.texto("Dano: +2 contra trolls")  # condição: não é o golpe comum
+    assert "Dano" not in t.texto("Dano: +1d6 de fogo")

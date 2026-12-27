@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Magias contra o livro do AD&D 2a edição, por programa: círculo, escola, tempo, duração e salvamento (P138, P276)
+- P290 e P291: as páginas do mago abrem e fecham o livro de cada Icewind Dale (1810); leitor de roteiros lia 0 de 951 anotacoes; textos do Luth para aprovar
+- P284: do BG2 a Nashkel pelo mapa, visto em partida com os dois controles; a prova entende quem não saiu
+- Itens: a régua passa a ler o dano de arco, besta e funda (P138); 2 fundas iguais ao original, com motivo
 - Provar_cena_chegada --so: anota a conta da interface que valia em cada chegada (P50)
 - Bloco 91: 1780 e 1790 na fila; desenho do desarme sem ladrão (P275)
 - 1790 no mod (interface nos Vales); fim da comedia nas viagens; fala da Marali; titulos dos diarios (P19, P50, P82, P286)
@@ -28,7 +32,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Provar_estresse_feiticos andar: a equipe inteira anda, julgada pela posição no save (P180); falta a partida que confirma
 - Provar_cena_chegada --varre: um Escape por chegada, em instantes diferentes depois do adeus (P50)
 - P286: tom das falas do mago a decidir; direcao de ator em ingles nas falas da Visionaria (P19)
-- Candidata com 1750, 1760 e 1770 montada: 15 de 15; titulo oficial no nome dos diarios tem motivo
+- Candidata com 1750, 1760 e 1770 montada: 15 de 15; título oficial no nome dos diarios tem motivo
 - Respostas do Rafael (P275 aprovado, P276 como esta) e pedidos P283 a P285
 - Bloco 90: 1780 liberado pelo parise-linux, com os passos para por no mod
 - Provar_cena_chegada: rearma o capítulo e a cena a cada carregamento (P50); o save foi gravado com a cena ja disparada
@@ -69,8 +73,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Convidados provados em copia (saida10, FIM 0); consertos do familiar liberados; Dynaheir conferida nos originais
 - 1660 liberado para a candidata
 - Plano dos companheiros (P271 a P274); convidado sobe mesmo antes do primeiro save
-- Univo P233: caixa do titulo sem encostar no resumo; o teste do commit anterior reprovava
-- Univo P233: titulo do livro sai de baixo da moldura, com teste
+- Univo P233: caixa do título sem encostar no resumo; o teste do commit anterior reprovava
+- Univo P233: título do livro sai de baixo da moldura, com teste
 - Univo P240: descanso, 11 de 11 noites na conta; a prova insiste no botão e so acusa noite em que a hora andou
 - Donos de P260 a P270
 - Cadáver, corpo carregado e limite de evocados: pedidos P265 a P270 e desenho; prova da saida despausa

@@ -128,3 +128,15 @@ def test_lista_sem_diario_nao_repete_nome_no_mesmo_lugar():
     itens = json.loads(mi.SEM_DIARIO.read_text(encoding="utf-8"))
     chaves = [(x["nome"], mi.grupo(x["area"])) for x in itens]
     assert len(set(chaves)) == len(chaves) and len({x["nome"] for x in itens}) == len(itens)
+
+
+def acao(n, inteiros, fim='"" ""'):
+    """uma acao de BCS como o jogo grava: tres objetos e os inteiros"""
+    alvo = '0 0 0 0 0 0 0 0 0 0 0 0 ""OB\n'
+    return f"AC\n{n}OB\n{alvo}OB\n{alvo}OB\n{alvo}{inteiros}{fim} AC\n"
+
+
+def test_anotacao_de_roteiro_e_lida_pelo_numero_e_nao_pelo_alvo():
+    """26/12: o leitor pegava o primeiro 0 do alvo e lia 0 de 951 anotacoes de roteiro"""
+    t = acao(30, "1 0 0 0 0", '"GLOBALUVCHEGOU1" ""') + acao(173, "302104 0 0 4 0") + acao(269, "0 0 0 0 0") + acao(235, "77 0 0 0 0") + acao(263, "88 0 0 0 0")
+    assert missoes.entradas_bcs(t) == {302104: False, 77: True}

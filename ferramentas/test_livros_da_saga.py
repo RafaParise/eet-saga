@@ -92,3 +92,52 @@ def test_nada_do_livro_fica_debaixo_da_moldura():
     papel = [a for a in areas if a[0] == 140]
     assert len(papel) == 3 and papel[0][1] >= 162
     assert all(a[1] + a[3] <= b[1] for a, b in zip(papel, papel[1:])) and papel[-1][1] + papel[-1][3] <= 574
+
+
+MAGO = """
+textos = {[60] = 'antes de tudo', [900] = 'recusei', [901] = 'aceitei', [205] = 'no Vale 1', [902] = 'voltei do 1', [903] = 'recusei a segunda', [904] = 'aceitei a segunda',
+  [305] = 'no Vale 2', [905] = 'voltei do 2', [61] = 'depois', [3000001] = 'nota apos recusar', [3000002] = 'nota no Vale', [3000003] = 'nota ao voltar'}
+uvLivroFaixas = {{50, 2}, {200, 6}, {300, 7}, {400, 2}}
+uvLivroPaginas = {[900] = {'abre'}, [901] = {'abre'}, [903] = {'abre'}, [904] = {'abre'}, [902] = {'fecha', 6}, [905] = {'fecha', 7}}
+quests, looseEntries, userNotes = {}, {}, {}
+function anota(...) for i, r in ipairs({...}) do table.insert(r < 3000000 and looseEntries or userNotes, {text = r, recvTime = i * 10}) end end
+function livro(n) uvLivroMonta(n) local t = {} for _, x in ipairs(uvLivroLinhas) do if not x.titulo then t[#t + 1] = x.texto end end print(table.concat(t, '|')) end
+"""
+
+
+def livros(ordem, *quais):
+    return lua(MAGO + f"anota({', '.join(map(str, ordem))})\n" + "\n".join(f"livro({n})" for n in quais))
+
+
+def test_o_mago_abre_e_fecha_o_livro_de_cada_vale():
+    """Rafael, 26/12 (P290 e P291): as paginas do mago se escrevem fora do Vale, e caiam no livro do Baldur's Gate"""
+    tudo = (60, 900, 3000001, 901, 205, 3000002, 902, 3000003, 903, 904, 305, 905, 61)
+    assert livros(tudo, 2, 6, 7) == ["antes de tudo|nota apos recusar|nota ao voltar|depois", "recusei|aceitei|no Vale 1|nota no Vale|voltei do 1", "recusei a segunda|aceitei a segunda|no Vale 2|voltei do 2"]
+
+
+def test_quem_recusa_e_nunca_vai_nao_perde_a_pagina():
+    assert livros((60, 900, 61), 2, 6) == ["antes de tudo|recusei|depois", ""]  # sem viagem nao ha livro do Vale: fica no do jogo em que recusou
+    assert livros((60, 901, 205, 902, 903, 61), 6, 7) == ["aceitei|no Vale 1|voltei do 1|recusei a segunda", ""]
+
+
+def test_so_a_pagina_do_mago_e_mais_nada():
+    assert livros((900,), 5) == ["recusei"]  # sem nenhuma outra anotacao: o lugar da equipe
+    assert livros((901, 205), 6) == ["aceitei|no Vale 1"]
+
+
+def test_no_mesmo_instante_a_abertura_vem_antes_e_o_fecho_depois():
+    corpo = MAGO + "anota(904, 305, 905) for _, e in ipairs(looseEntries) do e.recvTime = 5 end livro(7)"
+    assert lua(corpo) == ["aceitei a segunda|no Vale 2|voltei do 2"]
+
+
+def test_a_tabela_de_paginas_e_conferida_com_quem_escreve():
+    assert s.paginas_lidas("uvLivroPaginas[10] = {'abre'}\nuvLivroPaginas[11] = {'fecha', 6}") == {10: ("abre", None), 11: ("fecha", "IWD1")}
+    assert s.conferir_paginas({10: ("abre", None), 11: ("fecha", "IWD1"), 12: ("fecha", "IWD2")}, {10, 11, 12}, {10, 11, 12}) == []
+    assert len(s.conferir_paginas({10: ("abre", None), 12: ("fecha", "IWD2")}, {10, 12, 13}, {10, 12, 13})) == 2  # a 13 do mago ficou fora, e falta o fecho do IWD1
+    assert len(s.conferir_paginas({10: ("abre", None), 11: ("fecha", "IWD1"), 12: ("fecha", "IWD2")}, {10, 11, 12}, {10, 11})) == 1  # ninguem escreve a 12
+
+
+def test_pagina_do_mago_dentro_do_vale_fica_na_ordem_dela():
+    corpo = MAGO + "textos[950] = 'nao falei com ele' uvLivroPaginas[950] = {'meio', 6} anota(60, 901, 950, 205, 902, 61) "
+    assert lua(corpo + "livro(6) livro(2)") == ["aceitei|nao falei com ele|no Vale 1|voltei do 1", "antes de tudo|depois"]
+    assert s.paginas_lidas("uvLivroPaginas[950] = {'meio', 6}") == {950: ("meio", "IWD1")}

@@ -1,0 +1,43 @@
+// livros_paginas.tph - P290 e P291: o livro de cada Icewind Dale abre e fecha com as paginas do mago das viagens.
+// Elas se escrevem fora do Vale (Barba de Ulgoth e Athkatla), e pelo numero caiam no livro do Baldur's Gate. Aqui cada uma diz o papel dela; quem usa e o livros.lua.
+// {'abre'} = vai para o livro do Vale que vier depois (a mesma pagina serve as duas idas). {'fecha', 6} = a ultima do Icewind Dale 1; {'fecha', 7} = a ultima do 2.
+// O numero sai da conversa instalada, nunca do texto: a correcao dos textos (corrigir_textos.py) so passa depois dos componentes.
+// Mod que escreva pagina nova do mago (univo_vidente) acrescenta a linha dela no fim de m_uvlivp.lua. Confere: livros_da_saga.py JOGO --conferir (sai 1 se faltar uma).
+OUTER_TEXT_SPRINT uv_paginas ~~
+OUTER_SET uv_abre = 0
+OUTER_SET uv_volta1 = 0
+OUTER_SET uv_volta2 = 0
+COPY_EXISTING ~fciwdelm.dlg~ ~override~
+  READ_LONG 0x28 uv_onde
+  READ_LONG 0x2c uv_n
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    READ_LONG (uv_onde + uv_i * 8) uv_o
+    READ_LONG (uv_onde + uv_i * 8 + 4) uv_t
+    READ_ASCII uv_o uv_acao (uv_t)
+    PATCH_IF ~%uv_acao%~ STRING_CONTAINS_REGEXP ~AddJournalEntry([0-9]+~ = 0 BEGIN
+      INNER_PATCH_SAVE uv_ref ~%uv_acao%~ BEGIN
+        REPLACE_EVALUATE ~\(.\|%WNL%\|%MNL%\)*AddJournalEntry(\([0-9]+\)\(.\|%WNL%\|%MNL%\)*~ BEGIN SPRINT uv_num ~%MATCH2%~ END ~%uv_num%~
+      END
+      SET uv_r = uv_num
+      PATCH_IF ~%uv_acao%~ STRING_CONTAINS_REGEXP ~"UVTEMPO"~ = 0 BEGIN // partida
+        PATCH_IF ~%uv_paginas%~ STRING_CONTAINS_REGEXP ~\[%uv_r%\]~ BEGIN
+          SPRINT uv_paginas ~%uv_paginas%uvLivroPaginas[%uv_r%] = {'abre'}%WNL%~
+          SET uv_abre += 1
+        END
+      END ELSE BEGIN // volta: a do Vale 1 nasce antes da do Vale 2 em feiticotempo.d
+        PATCH_IF uv_volta1 = 0 OR uv_r < uv_volta1 BEGIN SET uv_volta1 = uv_r END
+        PATCH_IF uv_r > uv_volta2 BEGIN SET uv_volta2 = uv_r END
+      END
+    END
+  END
+BUT_ONLY
+ACTION_IF uv_abre != 2 OR uv_volta1 = 0 OR uv_volta1 = uv_volta2 BEGIN
+  FAIL ~fciwdelm com paginas que este componente nao conhece: %uv_abre% de partida, voltas %uv_volta1% e %uv_volta2%~
+END
+<<<<<<<< .../uv_livros_paginas.lua
+-- Paginas do mago que abrem e fecham os livros dos dois Icewind Dale (univo_eet 1810). O numero muda a cada montagem.
+uvLivroPaginas = uvLivroPaginas or {}
+%uv_paginas%uvLivroPaginas[%uv_volta1%] = {'fecha', 6}
+uvLivroPaginas[%uv_volta2%] = {'fecha', 7}
+>>>>>>>>
+COPY ~.../uv_livros_paginas.lua~ ~override/m_uvlivp.lua~ EVALUATE_BUFFER

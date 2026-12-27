@@ -35,7 +35,8 @@ def consertar(jogo, tph, nomes, vezes=1, dialogos=(), juntos=(), outros=(), avis
                 raise RuntimeError(r[-1500:])
         dlgs = {n: ((t / "override" / f"{n}.dlg").read_bytes(), "") for n in dialogos} | {n: ((t / "override" / n).read_bytes(), "") for n in outros}
         weidu("--out", "out", *[f"{n}.bcs" for n in nomes])
-        return {n: ((t / "override" / f"{n}.bcs").read_bytes(), next(p for p in (t / "out").iterdir() if p.name.lower() == f"{n}.baf").read_text()) for n in nomes} | dlgs
+        bcs = {n: t / "override" / f"{n}.bcs" for n in nomes}  # o que mora no pacote do jogo e o .tph nao tocou volta com bytes vazios
+        return {n: (bcs[n].read_bytes() if bcs[n].exists() else b"", next(p for p in (t / "out").iterdir() if p.name.lower() == f"{n}.baf").read_text()) for n in nomes} | dlgs
 
 
 if __name__ == "__main__":

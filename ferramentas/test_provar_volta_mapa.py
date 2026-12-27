@@ -32,3 +32,12 @@ def test_julgar(viajou, saida):
 
 def test_resposta_muda_com_o_caso_do_meio():
     assert p.julgar({15: True, 0: False, 13: True})[1].endswith(": VOLTA") and "NAO volta" in p.julgar({15: True, 0: False, 13: False})[1]
+
+
+def test_nao_saiu_vale_sem_o_save():
+    ida = "INFO: LUA: UVREF MAPA aberto\nINFO: LUA: UVREF DESTINO 458 em 1042,4\n"
+    assert p.foi(ida, "BG4800") is True
+    assert p.foi(ida, "AR0020") is False
+    assert p.foi(ida, None) is None  # caiu no meio: nao diz nada
+    assert p.foi(ida + "INFO: LUA: UVREF NAO SAIU\n", None) is False
+    assert p.foi("", "AR0020") is None  # o mapa nem abriu

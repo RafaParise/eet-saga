@@ -31,7 +31,7 @@ RE_QUEST = re.compile(r"^\s*createQuest\s*\(\s*(\d+)", re.M)
 RE_ENTRY = re.compile(r"^\s*createEntry\s*\(\s*(\d+)\s*,\s*-?\d+\s*,\s*(\d+)\s*,", re.M)
 RE_CRIA = re.compile(r'"([^"]{1,8})"')
 # acoes de roteiro compilado que poem linha no diario: AddJournalEntry (173) e SetQuestDone (235), do action.ids; o 1o inteiro e o texto
-RE_ACAO_DIARIO = re.compile(r"AC\n(173|235)OB\n.*?\nOB\n(-?\d+) ", re.S)
+RE_ACAO_DIARIO = re.compile(r'AC\r?\n(173|235)OB\r?\n(?:(?!AC\r?\n).)*?OB\r?\n(-?\d+)(?: -?\d+){4} ?"', re.S)  # so a linha dos cinco inteiros; a do alvo tem doze (26/12: lia 0 de 951)
 
 
 def diario(texto):

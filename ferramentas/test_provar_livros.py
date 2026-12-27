@@ -41,3 +41,20 @@ def test_escolhe_missoes_diferentes_de_lugar_provado():
 
 def test_o_livro_e_lido_antes_de_o_diario_abrir():
     assert "reinitQuests" not in t.LUA and "DIARIO" not in t.passos()
+
+
+MAGO = {900: ("abre", None), 901: ("abre", None), 902: ("fecha", "IWD1"), 903: ("fecha", "IWD2")}
+
+
+def test_o_mago_abre_e_fecha_os_dois_vales():
+    certo = {n: [100 * n + 1] + ([3000001] if n == 4 else []) for n in range(1, 8)} | {6: [900, 601, 902], 7: [901, 701, 903]}
+    diario = DIARIO | dict.fromkeys(MAGO, 0)
+    assert t.julgar(linhas(certo), diario, UM, FX, MAGO) == []
+    sem = certo | {2: [201, 900], 6: [601, 902]}
+    assert [x.split(":")[0] for x in t.julgar(linhas(sem), diario, UM, FX, MAGO)] == ["IWD1", "pagina do mago fora dos livros dos Vales"]
+
+
+def test_a_ordem_da_viagem():
+    refs = {j: [n] for n, j in enumerate(JOGOS, 1)}
+    assert t.roteiro_do_mago(refs, MAGO) == [[1, 2, 3, 4, 5], [900], [6], [902], [901], [7], [903]]
+    assert t.roteiro_do_mago(refs, {}) == [[1, 2, 3, 4, 5, 6, 7]]

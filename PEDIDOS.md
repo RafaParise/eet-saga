@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 105 |
 | Provado em cópia | 21 |
 | Em andamento | 53 |
-| Na fila | 22 |
+| Na fila | 24 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 83 |
 | Encerrado | 2 |
-| **Total** | **289** |
+| **Total** | **291** |
 
 ## ✅ Concluído (105)
 
@@ -207,7 +207,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P286 | Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide | Ele aprova o texto novo por escrito; na versão final: as falas aprovadas nas duas idas e nas duas voltas, com foto; nenhuma fala original do Icewind Dale mudada; cada fato citado conferido no texto do jogo |
 | P287 | Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrificio de Jerrod no 1, e ao equivalente no 2; so com base oficial | Conceito e falas aprovados por ele por escrito; docs com a fonte de cada regra e fato; na versão final: personagem, retrato, conversa e cenas do nosso mod nas duas idas e nas duas voltas, com foto; nenhum arquivo do mod baixado de outra pessoa editado; Maladernoth não aparece junto |
 
-## 📋 Na fila (22)
+## 📋 Na fila (24)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -233,6 +233,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P285 | Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta) | Na versão final: docs e guia do jogo com 100% das missões que se excluem e dos pontos sem volta de todos os jogos, tirados dos roteiros por programa; aviso em jogo antes de cada um, com o que se perde, e a escolha de seguir ou ficar; foto de um aviso em cada jogo |
 | P288 | Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequência sem volta | Ele aprova falas, cartas e consequência por escrito; na versão final, em partida: os dois lutam com contingência, varinhas e alteracao, sem magia das escolas proibidas (programa em 0); furto falha e nada cai além da carta certa para cada caso; matar o de 1281 encerra a viagem como aprovado; experiência alta; foto de cada caso |
 | P289 | Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original | Ele aprova a lista (item, força, jogo, loja, frase); na versão final: programa em 0 para item sem loja ou motivo, forte demais para o jogo, forma excluida a venda, ou a venda tendo sido pego pela equipe; texto original igual, so com a frase a mais; compra em partida em cada jogo, com foto |
+| P290 | Páginas do mago no diário de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende) | Na versão final, em partida: aceitar, recusar e aceitar depois de recusar, falar e não falar, nos dois Vales: a página certa e uma so por caso, a primeira do livro daquele jogo e nunca do Baldur's Gate; todos os casos na tabela da seção 11 de docs/FALAS-LUTH.md com quem escreve cada um; textos aprovados por ele; foto dos dois livros abertos; livros_da_saga.py --conferir em 0 |
+| P291 | O diário de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta | Na versão final, em partida: ao voltar de cada Vale, a última página do livro e a do mago, na versão certa do que aconteceu (deixou coisas com ele ou não, conversou depois da vitória ou não, ele morreu ou não); nota escrita depois da volta não entra no livro; textos aprovados por ele; foto da última página dos dois; saida 0 |
 
 ## 💬 Aguarda decisão (3)
 

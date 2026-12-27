@@ -68,12 +68,22 @@ def escolher(jogo, como, de):
     return out
 
 
-def fases(refs):
+def roteiro_do_mago(refs, paginas):
+    """[[anotacoes]] na ordem da viagem: a saga, a partida, o Vale 1, a volta, a partida, o Vale 2, a volta (P290, P291); sem paginas registradas, so as anotacoes dos jogos"""
+    por = {papel: sorted(j for j, (x, _) in paginas.items() if x == papel) for papel in ("abre", "fecha")}
+    fora = [r for j in JOGOS if j not in ("IWD1", "IWD2") for r in refs[j]]
+    if len(por["abre"]) < 2 or len(por["fecha"]) < 2:
+        return [fora + refs["IWD1"] + refs["IWD2"]]
+    fecha = {paginas[j][1]: j for j in por["fecha"]}
+    return [fora, [por["abre"][0]], refs["IWD1"], [fecha["IWD1"]], [por["abre"][1]], refs["IWD2"], [fecha["IWD2"]]]
+
+
+def fases(blocos):
     """[(ms, Lua)]"""
     fs = [(3000, "uvA('ClearActions(Player1)')")]
     for k, a in enumerate(AREAS, 1):
         fs += [(12000, f"C:MoveToArea('{a}')"), (500, f"uvLog('lugar {k}')")]
-    fs += [(1500, " ".join(E(f"AddJournalEntry({r},QUEST)") for r in refs[k:k + 12])) for k in range(0, len(refs), 12)]
+    fs += [(1500, " ".join(E(f"AddJournalEntry({r},{'QUEST' if len(refs) > 1 else 'INFO'})") for r in refs[k:k + 12])) for refs in blocos for k in range(0, len(refs), 12)]
     fs += [(5000, E("SaveGame(1)")), (2500, "for n = 1, 7 do uvLog('ganhou ' .. n .. ' ' .. uvLe('UVLIVR' .. n)) end uvMostra('fechado')")]
     fs = [(ms, pe.SOLTA + x) for ms, x in fs]
     fs += [(9000, "uvLog('abra a mochila')"), (12000, f"uvDescreve({NO_CLIQUE})"), (500, "uvLog('aberto ' .. uvLivroAtual .. ' com ' .. uvLivroConta)")]
@@ -99,8 +109,9 @@ def na_mochila(save):
     return out
 
 
-def julgar(linhas, diario, mochila, fx):
-    """[defeito]; diario = {numero: ...} do save; fx = a tabela instalada"""
+def julgar(linhas, diario, mochila, fx, paginas=None):
+    """[defeito]; diario = {numero: ...} do save; fx = a tabela instalada; paginas = as do mago, que tem lugar proprio"""
+    paginas = paginas or {}
     log = "\n".join(linhas)
     ruim = [x for x in linhas if x.startswith("ERRO")]
     for n, j in enumerate(JOGOS, 1):
@@ -115,10 +126,18 @@ def julgar(linhas, diario, mochila, fx):
     if mostrou[0]:
         ruim.append(f"sem livro: {mostrou[0][:8]}")
     for n, j in enumerate(JOGOS, 1):
-        if errada := [r for r in mostrou[n] if r < s.DO_JOGADOR and s.pela_tabela(fx, r) != j]:
+        if errada := [r for r in mostrou[n] if r < s.DO_JOGADOR and r not in paginas and s.pela_tabela(fx, r) != j]:
             ruim.append(f"{j}: anotacao de outro jogo {errada[:8]}")
         if not (x := re.search(rf"^tela {n} com (\d+) ", log, re.M)) or int(x[1]) != len(mostrou[n]) or not mostrou[n]:
             ruim.append(f"{j}: a tela mostrou {x[1] if x else 'nada'}, esperava {len(mostrou[n])} (e mais de zero)")
+    for n, j in ((6, "IWD1"), (7, "IWD2")) if paginas else ():
+        v = mostrou[n] or [0]
+        if paginas.get(v[0], ("",))[0] != "abre":
+            ruim.append(f"{j}: o livro nao abre com a pagina do mago, abre com {v[0]}")
+        if paginas.get(v[-1]) != ("fecha", j):
+            ruim.append(f"{j}: o livro nao fecha com a pagina do mago, fecha com {v[-1]}")
+    if fora := [r for n in range(6) for r in mostrou[n] if r in paginas]:
+        ruim.append(f"pagina do mago fora dos livros dos Vales: {fora}")
     if "botao true [Abrir o diário]" not in linhas:
         ruim.append("a descricao do livro nao tem o botao Abrir o diario")
     if f"aberto {NO_CLIQUE} com {len(mostrou[NO_CLIQUE])}" not in linhas:
@@ -134,6 +153,7 @@ def main(argv=None):
     o = ap.parse_args(argv)
     l = Leitor(o.copia)
     fx = s.lida(l.over[s.TABELA].read_text(encoding="utf-8")) if s.TABELA in l.over else sys.exit("esta copia nao tem os livros instalados")
+    paginas = s.paginas_lidas(l.over[s.PAGINAS].read_text(encoding="utf-8")) if s.PAGINAS in l.over else {}
     log = o.destino / "livros.txt"
     if not o.so_comparar:
         voto, de = s.provas(l)
@@ -144,14 +164,14 @@ def main(argv=None):
         shutil.rmtree(base, ignore_errors=True)
         o.destino.mkdir(parents=True, exist_ok=True)
         d.marcar(can.BASE, base)
-        r = p.rodar(o.copia, o.destino, {"livros": fases([x for v in refs.values() for x in v])}, {"livros": passos()}, base=base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=600)
+        r = p.rodar(o.copia, o.destino, {"livros": fases(roteiro_do_mago(refs, paginas))}, {"livros": passos()}, base=base, ganchos=GANCHOS, extra=LUA, juntos=1, prazo=600)
         log.write_text("\n".join(r["livros"]), encoding="utf-8")
     linhas = log.read_text(encoding="utf-8").splitlines()
     save = pe.novo_em(o.destino / "livros/s", None) if (o.destino / "livros/s").is_dir() else None
     if not save or "fim" not in linhas:
         print("SEM PROVA: a partida nao chegou ao fim", *linhas[-6:], sep="\n  ")
         return 2
-    ruim = julgar(linhas, d.ler(save)["diario"], na_mochila(save), fx)
+    ruim = julgar(linhas, d.ler(save)["diario"], na_mochila(save), fx, paginas)
     print(*(ruim or ["livros certos: os sete entregues e cada anotacao no livro do jogo dela"]), sep="\n")
     return int(bool(ruim))
 

@@ -1,6 +1,6 @@
 # O que não tem volta (P284 e P285)
 
-Gerado por `ferramentas/pontos_sem_volta.py`; não editar à mão. Lido nos arquivos do jogo, nada visto em partida.
+Gerado por `ferramentas/pontos_sem_volta.py`; não editar à mão. Lido nos arquivos do jogo. Em partida só foi vista uma: do BG2 ao BG1 pelo mapa (`provar_volta_mapa.py`, 26/12, saída 0). Quem já visitou Nashkel sai pelo portão de Athkatla e chega em 1 dia e 8 horas; quem nunca visitou não a vê no mapa. A marca de Nashkel foi posta no save, não veio de jogar a cena da AR0602.
 
 1310 áreas, 2219 portas, 766 ligações do mapa, 548 caminhos de cena.
 

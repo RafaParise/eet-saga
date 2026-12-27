@@ -8,7 +8,18 @@ import pytest
 sys.path.insert(0, str(Path.home() / "Projetos/univo-core/entregas-eet"))
 import roteiro_consertado as r  # noqa: E402
 
-JOGO = Path.home() / "Jogos/_prova-boo"  # tem o Stratagems e ainda nao tem o 1590
+
+
+def sem_o_conserto():
+    """uma copia com o Stratagems e ainda sem o 1590; a de nome fixo ganhou o 1590 em 26/12 e o teste deixou de provar"""
+    for log in sorted((Path.home() / "Jogos").glob("_prova-*/WeiDU.log")):
+        t = log.read_text(encoding="utf-8", errors="replace").lower()
+        if "stratagems/setup-stratagems.tp2" in t and "univo_eet.tp2~ #0 #1590 " not in t and (log.parent / "chitin.key").exists():
+            return log.parent
+    return Path("/nao-ha")
+
+
+JOGO = sem_o_conserto()
 TPH = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/consertos_relatos.tph"
 precisa = pytest.mark.skipif(not (JOGO / "chitin.key").exists() or not shutil.which("weidu"), reason="precisa do jogo e do WeiDU")
 

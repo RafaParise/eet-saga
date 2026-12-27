@@ -141,3 +141,135 @@ A anotação do que veio do Vale deixou de ser precisa: nada mais é tirado da m
 | Luth existir | NOSSO | Nosso |
 | O que se deixa no passado envelhece e pode ser entregue no presente | leitura nossa: o texto do feitiço só trata do que o viajante leva | Nosso |
 Diferença assumida: pelo livro a ausência é de trinta dias e o viajante envelhece um ano; o jogo não faz isso e as falas não dizem número.
+
+## 11. As páginas do diário (P290 e P291, pedidos por ele em 26/12/2026; ESPERAM O SIM DELE)
+O livro de cada Icewind Dale abre com a página da viagem, traz a do encontro no Vale e fecha com a da volta. Quem escreve é o protagonista; a primeira linha é o título. Uma página por caso, nunca duas para o mesmo momento.
+**[fala nova]** marca o que não estava no texto aprovado: o homem do cais, se a equipe for até ele.
+
+### Abertura do Icewind Dale 1
+**1a. Aceitou**
+> **O fogo de Luth Hornraven**
+> Um velho esperava por mim junto ao fogo, na Barba de Ulgoth. Chama-se Luth Hornraven, é mago, e diz que me viu em Abrigo-leste quase noventa anos atrás, no inverno em que a cidade caiu. Passou a vida procurando o ano de onde viemos e aprendendo um feitiço, o conduto do tempo, para nos levar até lá.
+> Ele não pede que mudemos o passado. Pede que o cumpramos. Aceitei. As nossas coisas ficam atrás da lareira, e ele mantém o fogo aceso. Ninguém que tinha de viver pode morrer por nossa causa. E, se encontrarmos o Luth daquele ano, não devemos contar nada a ele.
+
+**1b. Ouviu e não aceitou** ("Vou pensar no assunto" ou "Não me interessa, velho")
+> **O velho junto ao fogo**
+> Um mago chamado Luth Hornraven diz que me viu no Vale do Vento Gelado quase noventa anos atrás, e que preciso ir até lá para que aquilo tenha acontecido. Não aceitei. Ele não insistiu. Disse que espera, porque foi o que aprendeu a fazer.
+
+**1c. Aceitou depois de não aceitar**
+> **O velho esperou**
+> Voltei à Barba de Ulgoth, e Luth Hornraven estava no mesmo lugar, com o fogo aceso. Não me perguntou por que mudei de ideia. Desta vez aceitei: o conduto do tempo nos leva a Abrigo-leste, no Ano da Alma Fria, quase noventa anos atrás.
+> As nossas coisas ficam atrás da lareira. Ninguém que tinha de viver pode morrer por nossa causa. E, se encontrarmos o Luth daquele ano, não devemos contar nada a ele.
+
+**1d. Nem quis conversa** ("Não tenho nada para conversar com você")
+> **Um rosto que me conhecia**
+> Na Barba de Ulgoth, um velho me olhou como quem reconhece alguém. Não dei conversa. Ele não me seguiu, e continuou sentado junto ao fogo.
+
+### No Vale, 1281
+**2a. Falou com Luth antes de partir para Kuldahar**
+> **O mago da taverna**
+> No Berço do Inverno há um homem de uns quarenta anos com um livro aberto na mesa. É Luth Hornraven. O mesmo. Ele se demorou um instante no meu rosto e disse que se lembraria, se já nos tivéssemos visto. Não contei nada.
+> Ele não vai com Hrothgar. Vai ficar para guardar a cidade. Eu sei como isso termina, porque foi ele mesmo quem me contou.
+
+**2b. Não falou** (escrita ao chegar à passagem de Kuldahar)
+> **O homem que não procurei**
+> Deixamos Abrigo-leste sem que eu falasse com Luth Hornraven. Ele mora na cidade neste ano, e o velho nos pediu que não contássemos nada a ele. O silêncio mais seguro era não chegar perto. Se ele nos viu na taverna, como diz que viu, eu não o vi.
+
+**2c. Falou depois da vitória, sem deixar nada com ele**
+> **Para onde vamos**
+> Luth ficou para guardar Abrigo-leste, e a cidade caiu com ele dentro. Está vivo. Perguntou para onde íamos agora, e respondi que para casa. Quis saber onde era. Longe, eu disse. Ele respondeu que então teria de procurar.
+
+**2d. Falou depois da vitória e deixou coisas com ele**
+> **O que deixei com Luth**
+> O conduto toma o que se traz do passado. Pedi a Luth que guardasse o que não podemos levar. Ele perguntou para quem, e eu disse que para quem viesse buscar. Perguntou quando, e eu disse que ia demorar. Ele aceitou sem perguntar mais. Vai esperar quase noventa anos por nós, e ainda não sabe.
+
+### Fecho do Icewind Dale 1 (sempre a última página)
+**3a. Deixou coisas com ele**
+> **Luth Hornraven cumpriu a parte dele**
+> O fogo não tinha se apagado. O conduto tomou o que trazíamos nas mãos, mas o que deixei com Luth em 1281 estava ali, inteiro. Não atravessou os anos por magia: ele o guardou, um ano de cada vez.
+> Agora sei quem ele é. É o homem que ficou para guardar uma cidade e a viu cair, que se lembrou dos nossos rostos quando ninguém mais lembrava, e que gastou a vida para que pudéssemos chegar a tempo. Ele disse que nos devia isso desde antes de nascermos. Penso que a dívida era nossa. Quando me despedi, ele ainda olhava para o fogo, como quem não disse tudo.
+
+**3b. Falou depois da vitória, sem deixar nada**
+> **A pergunta de Luth Hornraven**
+> O fogo não tinha se apagado. Luth se lembrava da taverna: perguntou para onde íamos, e eu disse que para casa. Levou a vida toda para entender que era para cá.
+> Agora sei quem ele é. É o homem que ficou para guardar uma cidade e a viu cair, que se lembrou dos nossos rostos quando ninguém mais lembrava, e que gastou a vida para que pudéssemos chegar a tempo. O conduto tomou o que trazíamos, e ele não pediu nada além da nossa volta. Quando me despedi, ele ainda olhava para o fogo, como quem não disse tudo.
+
+**3c. Não falou com ele depois da vitória**
+> **O homem que nos viu partir**
+> O fogo não tinha se apagado. Luth contou que nos viu partir de Abrigo-leste naquele inverno, sem saber que era para cá que vínhamos. Eu não me despedi dele. Não sabia que ele estava olhando.
+> Agora sei quem ele é. É o homem que ficou para guardar uma cidade e a viu cair, que se lembrou dos nossos rostos quando ninguém mais lembrava, e que gastou a vida para que pudéssemos chegar a tempo. O conduto tomou o que trazíamos, e ele não pediu nada além da nossa volta. Quando me despedi, ele ainda olhava para o fogo, como quem não disse tudo.
+
+### Abertura do Icewind Dale 2
+**4a. Aceitou**
+> **A segunda viagem de Luth**
+> Luth Hornraven me encontrou em Athkatla. Falta uma viagem, e ele já sabia disso da última vez. O destino é Targos, quase trinta anos depois daquele inverno, com goblins e orcs em marcha. Ele diz que nos viu descer do navio, e que não falou conosco.
+> Aceitei. As nossas coisas ficam atrás do quadro. Haverá um homem parado no cais, no meio do povo. Ele pediu que ninguém acene nem o chame. Ele vai entender.
+
+**4b. Não aceitou** ("Desta vez não, Luth")
+> **Desta vez não**
+> Luth Hornraven me encontrou em Athkatla e pediu mais uma viagem: Targos, quase trinta anos depois do inverno que vencemos. Eu disse que não. Ele guardou de volta um punhado de terra e não discutiu. Se já aconteceu, como ele diz, não sei o que foi que recusei.
+
+**4c. Aceitou depois de não aceitar**
+> **A terra de Targos**
+> Voltei a Luth Hornraven. Ele ainda tinha na mão a terra de Targos. Vamos para lá, quase trinta anos depois daquele inverno, com goblins e orcs em marcha sobre a cidade.
+> As nossas coisas ficam atrás do quadro. Haverá um homem parado no cais, no meio do povo. Ele pediu que ninguém acene nem o chame. Ele vai entender.
+
+### No cais de Targos, 1310
+**[fala nova] Se a equipe clicar no homem do cais**
+1. *A dez passos, o homem ergue a mão aberta, como quem pede que você pare. Tem uns setenta anos, e o rosto de Luth.*
+   - (Seguir em frente, sem uma palavra.) / Luth.
+2. (Luth) *Ele fecha os olhos ao ouvir o nome. Não responde. Quando os abre, dá um passo para trás, e o povo do cais se fecha entre vocês.*
+Os dois casos cabem no que ele contou em 4.4: vocês passaram a dez passos, e ELE não falou. Ele some do cais quando a equipe entra na cidade.
+
+**5a. Não falou com ele** (escrita na primeira entrada em Targos, ou ao seguir em frente na resposta 1)
+> **O homem no cais**
+> Havia um homem parado no cais, no meio do povo, como Luth disse que haveria. Passamos sem acenar e sem dizer nada. Ele também não disse. Era o que ele tinha pedido, e foi mais difícil do que parecia.
+
+**5b. Chamou por ele**
+> **Eu disse o nome dele**
+> Havia um homem parado no cais, no meio do povo, como Luth disse que haveria. Ele tinha pedido que não o chamássemos, e eu o chamei pelo nome. Ele fechou os olhos, não respondeu e sumiu entre as pessoas. Entendeu. Acho que entendeu mais do que eu.
+
+### Fecho do Icewind Dale 2 (sempre a última página)
+**6a. Deixou coisas no baú**
+> **Luth Hornraven guardou a cidade**
+> Acabou. O baú que deixamos em 1310 estava em Athkatla: ele subiu para buscá-lo quando a guerra terminou e o carregou até aqui, sem perguntar a ninguém de quem era.
+> Luth se sentou, e pela primeira vez pareceu ter a idade que tem. Passou a vida com medo de morrer antes desta noite. Em 1281 ele disse a Hrothgar que ficaria para guardar a cidade, e a cidade caiu. Hoje me disse que demorou, mas guardou. O conduto não será mais aberto. O que ele me pediu está feito, e o que ele nos devia, se devia alguma coisa, também.
+
+**6b. Não deixou nada**
+> **Luth Hornraven guardou a cidade**
+> Acabou. Luth se sentou, e pela primeira vez pareceu ter a idade que tem. Passou a vida com medo de morrer antes desta noite.
+> Em 1281 ele disse a Hrothgar que ficaria para guardar a cidade, e a cidade caiu. Hoje me disse que demorou, mas guardou. O conduto não será mais aberto. O que ele me pediu está feito, e o que ele nos devia, se devia alguma coisa, também.
+
+### Se o velho Luth for atacado
+**7a. Morto antes de qualquer viagem**
+> **O que não vai acontecer**
+> Matei Luth Hornraven. Ele pediu que eu parasse até o fim, e no fim me perdoou. Sem ele não há conduto. O inverno de Abrigo-leste vai ser vencido por outras pessoas, e nenhuma crônica fala de mim. Fica uma carta com o meu nome.
+
+**7b. Morto depois da primeira viagem** (fecha o livro do Icewind Dale 1)
+> **Quem se lembrava**
+> Matei Luth Hornraven, que nos esperou por quase noventa anos. O que ele ainda guardava para nós virou pó com ele. O inverno que vencemos continua vencido, mas só ele se lembrava de que fomos nós. Falta uma viagem, e agora ela não será feita. Fica uma carta com o meu nome.
+
+**7c. Morto depois das duas** (fecha o livro do Icewind Dale 2)
+> **Quem se lembrava**
+> Matei Luth Hornraven. As duas viagens estavam feitas, e ele não tinha mais nada a nos pedir. O que ele ainda guardava para nós virou pó com ele. O Vale continua salvo, mas só ele se lembrava de que fomos nós. Fica uma carta com o meu nome.
+
+**7d. Atacou e parou**
+> **Baixei a arma**
+> Ergui a arma contra Luth Hornraven, e ele pediu que eu parasse. Parei. Ele foi o primeiro a baixar as mãos, e disse que não vamos mais falar disso.
+
+O Luth de 1281 morto encerra a partida (2.16): não há página.
+
+### Para quem monta (pc-linux, `univo_vidente`)
+| Página | Quem escreve | Papel em `m_uvlivp.lua` |
+|---|---|---|
+| 1a 1b 1c 1d 4a 4b 4c 7a 7d | a resposta na conversa do velho | `{'abre'}` |
+| 2a 2c 2d | a conversa dele em 1281 | `{'meio', 6}` |
+| 2b | `id2000`, na primeira entrada, se a 2a não foi escrita | `{'meio', 6}` |
+| 5a | `iw1100`, na primeira entrada, se a 5b não foi escrita; ou a resposta "seguir em frente" | `{'meio', 7}` |
+| 5b | a resposta "Luth." | `{'meio', 7}` |
+| 3a 3b 3c 7b | a conversa da volta 1; a morte | `{'fecha', 6}` |
+| 6a 6b 7c | a conversa da volta 2; a morte | `{'fecha', 7}` |
+1. Cada página nova acrescenta a linha dela no fim de `override/m_uvlivp.lua` (componente 1810 do `univo_eet`): `uvLivroPaginas[NUMERO] = {'abre'}`. O livro põe cada uma no lugar; quem recusa e nunca vai fica com a página no livro do jogo em que recusou.
+2. A conversa do velho entra em `MAGOS` de `ferramentas/livros_da_saga.py`: `--conferir` sai 1 se uma página dele ficar sem papel.
+3. Uma vez por caso: 1a OU 1c, nunca as duas; 3a, 3b e 3c se excluem; 2c OU 2d (deixou depois de conversar: só a 2d entra, na hora em que o baú fecha com algo dentro).
+4. As páginas de hoje (Maladernoth, @850 a @854) saem quando o Luth entrar.

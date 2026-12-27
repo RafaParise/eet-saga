@@ -229,7 +229,7 @@ def entre_jogos(r):
 
 def texto_md(r):
     s, e = sem_volta(r), entre_jogos(r)
-    t = ["# O que não tem volta (P284 e P285)", "", "Gerado por `ferramentas/pontos_sem_volta.py`; não editar à mão. Lido nos arquivos do jogo, nada visto em partida.", "",
+    t = ["# O que não tem volta (P284 e P285)", "", "Gerado por `ferramentas/pontos_sem_volta.py`; não editar à mão. Lido nos arquivos do jogo. Em partida só foi vista uma: do BG2 ao BG1 pelo mapa (`provar_volta_mapa.py`, 26/12, saída 0). Quem já visitou Nashkel sai pelo portão de Athkatla e chega em 1 dia e 8 horas; quem nunca visitou não a vê no mapa. A marca de Nashkel foi posta no save, não veio de jogar a cena da AR0602.", "",
          f"{len(r['areas'])} áreas, {len(r['porta'])} portas, {len(r['mapa'])} ligações do mapa, {len(r['cena'])} caminhos de cena.", "", "Sem volta = nem porta, nem mapa, nem outra cena leva de volta. O mapa conta aqui como aberto; quem o fecha está na segunda tabela. Condição de roteiro não é julgada.", "", "## Entre os jogos", "", "| De | Para | Porta | Mapa | Cena |", "|---|---|---|---|---|"]
     for (x, y), d in sorted(e.items(), key=lambda i: tuple(map(JOGOS.index, i[0]))):
         cel = [", ".join(f"{a}>{b}" for a, b in d[k][:4]) + (f" e mais {len(d[k]) - 4}" if len(d[k]) > 4 else "") or "-" for k in ("porta", "mapa", "cena")]

@@ -263,14 +263,18 @@ def comparar(gente, lugares, quem, baus=(), mochila=False, convidados=True, fami
     return ruim
 
 
-def recrutou(saiu, voltou):
-    """P177: fora do Vale, o recrutável dispensado volta pela conversa dele"""
-    if not saiu or not voltou:
-        return ["SEM PROVA: faltou o save da despedida ou o do retorno"]
-    dentro = ["KIVAN" in {n.upper() for n in s["equipe"]} for s in (saiu, voltou)]
-    if dentro[0]:
-        return ["SEM PROVA: o Kivan não saiu da equipe"]
-    return [] if dentro[1] else ["o Kivan dispensado depois da volta não entra mais pela conversa"]
+def recrutou(dentro):
+    """P177: fora do Vale, o recrutável dispensado volta pela conversa dele. dentro = [o Kivan está na equipe?] de cada save feito no lugar de partida, na ordem do relógio do jogo"""
+    if False not in dentro:
+        return ["SEM PROVA: nenhum save com o Kivan fora da equipe"]
+    return [] if True in dentro[dentro.index(False):] else ["o Kivan dispensado depois da volta não entra mais pela conversa"]
+
+
+def linha_do_kivan(destino, area):
+    """lê todos os saves rápidos da última parada: a foto se atrasa em relação ao jogo e as paradas copiam os mesmos arquivos (nd1, 26/12)"""
+    pasta = next((x for x in (destino / "partida" / n for n in ("recrutado", "saiu")) if x.is_dir()), None)
+    ps = sorted(pasta.glob("000000001-*"), key=lambda s: struct.unpack_from("<I", v.gam_de(s).read_bytes(), 8)[0]) if pasta else []
+    return ["KIVAN" in {n.upper() for n in p.ler(s)["equipe"]} for s in ps if vi.pas.ler(s)["area"] == area]
 
 
 def no_bau(gente, baus, de):
@@ -334,7 +338,7 @@ def main(argv=None):
                 onde[n].write_bytes(b)
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
     if a.recruta == "antes":
-        ruim = recrutou(*(p.ler(s) if (s := v.ultimo(a.destino / "partida" / x)) else None for x in ("saiu", "recrutado")))
+        ruim = recrutou(linha_do_kivan(a.destino, rota["de"]))
         print(*ruim or ["o Kivan saiu e voltou pela conversa"], sep="\n")
         return 0 if not ruim else 2 if ruim[0].startswith("SEM PROVA") else 1
     sem = sumiu_depois(log, rota["tempo"])
@@ -360,8 +364,7 @@ def main(argv=None):
     if a.desarmados:
         ruim += no_bau(gente, {k: x["baus"] for k, x in lidas.items()}, rota["de"])
     if a.recruta == "volta":
-        idas = [v.ultimo(a.destino / "partida" / x) for x in ("saiu", "recrutado")]
-        ruim += recrutou(*(p.ler(s) if s else None for s in idas))
+        ruim += recrutou(linha_do_kivan(a.destino, rota["de"]))
     ruim += ["Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]
     print(*ruim or ["todos os que saíram com a equipe foram e voltaram, com a vida e os itens"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))

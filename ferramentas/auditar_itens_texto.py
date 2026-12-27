@@ -30,7 +30,7 @@ def dado(b):
         h = oh
         d["Velocidade"] = b[h + 0x12]
         d["Acerto"] = struct.unpack_from("<h", b, h + 0x14)[0]
-        d["Dano"] = (b[h + 0x18], b[h + 0x16], struct.unpack_from("<h", b, h + 0x1A)[0])
+        d["Dano"] = (b[h + 0x18], b[h + 0x16] if b[h + 0x18] else 0, struct.unpack_from("<h", b, h + 0x1A)[0])  # sem dado, o lado nao conta
     return d
 
 
@@ -47,6 +47,8 @@ def texto(t):
             d.setdefault("Acerto", abs(int(m[1])))
         elif m := re.match(r"Dano:\s*(\d+)\s*d\s*(\d+)\s*(?:([+-])\s*(\d+))?", s, re.I):
             d.setdefault("Dano", (int(m[1]), int(m[2]), int((m[3] or "+") + (m[4] or "0"))))
+        elif m := re.match(r"Dano:\s*([+-]\s*\d+)\s*(?:\(.*\)\s*)?$", s, re.I):  # arco, besta e funda: so o que somam ao projetil
+            d.setdefault("Dano", (0, 0, int(m[1].replace(" ", ""))))
         elif m := re.match(r"(\d+)\s+(?:de\s+)?(" + "|".join(ATR) + r")\s*$", s):
             d[m[2]] = int(m[1])
         elif m := re.match(r"(?:Requer:?\s*)?(" + "|".join(ATR) + r"):?\s*(\d+)\s*$", s):

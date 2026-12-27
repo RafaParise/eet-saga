@@ -33,6 +33,8 @@ from matriz_mods import JOGOS, jogo_da_area  # noqa: E402
 
 DO_JOGADOR = 3000000
 TABELA = "m_uvlivd.lua"
+PAGINAS = "m_uvlivp.lua"  # as paginas do mago que abrem e fecham os livros dos dois Vales (P290, P291); cada mod que escreve uma pagina a registra ali
+MAGOS = ("fciwdelm",)  # as conversas do mago das viagens: toda anotacao delas tem de estar em PAGINAS
 # jogo: (quadro do BIGLOGO, cor do couro)
 LIVROS = {"BP": (4, (92, 38, 26)), "BG1": (0, (104, 70, 42)), "SoD": (1, (74, 24, 28)), "BG2": (2, (44, 62, 58)), "ToB": (3, (122, 62, 20)), "IWD1": (7, (44, 72, 96)), "IWD2": (9, (66, 48, 92))}
 
@@ -224,6 +226,21 @@ def pela_tabela(fx, x):
     return fx[i][1] if i >= 0 else None
 
 
+def paginas_lidas(texto):
+    """{anotacao: (papel, livro ou None)} de uma m_uvlivp.lua"""
+    return {int(j): (p, JOGOS[int(n) - 1] if n else None) for j, p, n in re.findall(r"uvLivroPaginas\[(\d+)\] = \{'(abre|fecha|meio)'(?:, ([1-7]))?\}", texto)}
+
+
+def conferir_paginas(paginas, do_mago, escritas):
+    """[defeito]: toda pagina do mago registrada, toda registrada escrita por alguem, abertura e fecho dos dois Vales"""
+    ruim = [f"a pagina {j} do mago nao diz que livro abre ou fecha" for j in sorted(set(do_mago) - set(paginas))]
+    ruim += [f"a pagina {j} esta registrada e ninguem a escreve" for j in sorted(set(paginas) - set(escritas))]
+    ruim += [f"nenhuma pagina fecha o livro do {v}" for v in ("IWD1", "IWD2") if ("fecha", v) not in paginas.values()]
+    if ("abre", None) not in paginas.values():
+        ruim.append("nenhuma pagina abre os livros dos Vales")
+    return ruim
+
+
 def conferir(l, jogo):
     """[defeito]"""
     ruim, posto = [], l.over.get(TABELA)
@@ -238,6 +255,11 @@ def conferir(l, jogo):
     menu = l.over.get("ui.menu")
     menu = menu.read_text(encoding="utf-8", errors="replace") if menu else ""
     ruim += [f"ui.menu sem {x}" for x in ("name 'UV_LIVRO'", "uvLivroNaMao and uvLivroNaMao()") if x not in menu]
+    if PAGINAS in l.over:  # componente 1810
+        do_mago = {j for c in MAGOS for j in m.entradas_dlg(l.ler(c, "dlg"))}
+        ruim += conferir_paginas(paginas_lidas(l.over[PAGINAS].read_text(encoding="utf-8")), do_mago, jogo)
+    else:
+        ruim.append(f"falta override/{PAGINAS}: as paginas do mago caem fora dos livros dos Vales (componente 1810)")
     if "m_uvlivr.lua" not in l.over:
         ruim.append("falta override/m_uvlivr.lua (o que o botao chama)")
     roteiros = collections.Counter()

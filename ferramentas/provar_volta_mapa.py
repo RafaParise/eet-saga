@@ -103,6 +103,16 @@ def area_do(save):
     return g[o + 0x18:o + 0x20].split(b"\0")[0].decode("latin-1").upper()
 
 
+def foi(log, onde):
+    """a equipe viajou? None = a partida nao diz. "NAO SAIU" vale sem o save: o mapa seguia aberto 4 s depois da ordem de viajar (26/12, marca 0: o mapa nao fecha e o save do fim nunca vem)"""
+    achado = re.findall(r"UVREF DESTINO (.*)", log)
+    if not achado:
+        return None
+    if achado[0] == "nenhum" or "UVREF NAO SAIU" in log:
+        return False
+    return None if onde is None else onde != ORIGEM
+
+
 def julgar(viajou):
     """(saida, frase): sem os dois controles certos o caso do meio nao diz nada"""
     if any(viajou.get(m) is None for m in ESPERADO) or None in viajou.values():
@@ -147,7 +157,7 @@ def main(argv=None):
         p = a.destino / f"marca{m}/partida"
         s, log = v.ultimo(p / "save"), (p / "jogo.log").read_text(errors="replace") if (p / "jogo.log").is_file() else ""
         onde, achado = area_do(s) if s else None, re.findall(r"UVREF DESTINO (.*)", log)
-        viajou[m] = None if not s or not achado else onde != ORIGEM and achado[0] != "nenhum"
+        viajou[m] = foi(log, onde)
         print(f"marca {m}: mapa {'aberto' if 'UVREF MAPA' in log else 'NAO abriu'}, destino {achado[0] if achado else '-'}, equipe em {onde}")
     saida, frase = julgar(viajou)
     print(frase)

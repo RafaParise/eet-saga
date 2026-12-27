@@ -19,3 +19,34 @@ def test_so_a_primeira_linha_do_campo():
 
 def test_o_ponto_da_linha_nao_vira_curinga():
     assert m._regex("Dano: 1d6 +4.") == r"Dano: 1d6 \+4\."
+
+
+class Falso:
+    """Um baú que sorteia: a área guarda SH_BOW, e o RNDTRES diz o que sai de lá, linha chamando linha."""
+    import struct as _s
+    _are = bytearray(0x78 + 4 + 0x14)
+    _s.pack_into("<H", _are, 0x76, 1)
+    _s.pack_into("<I", _are, 0x78, 0x7C)
+    _are[0x7C:0x7C + 6] = b"SH_BOW"
+    _tab = b"2DA V1.0\n*\n    1 2 3\nSH_BOW  CLBHAND RT01_V *\nRT01_V  Z0SHLD93*2 * *\nNINGUEM Z0SLNG89 * *\n"
+
+    def nomes(self, tipo):
+        return {"are": ["id5301"], "2da": ["rndtres"]}.get(tipo, [])
+
+    def ler(self, nome, tipo):
+        return bytes(self._are) if tipo == "are" else self._tab if (nome, tipo) == ("rndtres", "2da") else b""
+
+
+def test_o_tesouro_sorteado_chega_ao_jogador():
+    r = m.alcance(Falso(), {"CLBHAND", "Z0SHLD93", "Z0SLNG89"})
+    assert r["CLBHAND"] == ["tesouro SH_BOW em bau id5301"]
+    assert r["Z0SHLD93"] == ["tesouro SH_BOW em bau id5301"]  # pela linha que a linha chama
+    assert "Z0SLNG89" not in r  # linha que nenhum bau, loja ou criatura sorteia
+
+
+def test_somar_nao_perde_o_que_ja_estava_certo():
+    velhos = {"casos": [{"item": "A", "linhas": []}], "fora": [{"item": "B", "campo": "Peso", "motivo": "x"}, {"item": "C", "campo": "Peso", "motivo": "y"}]}
+    novo = m.somar(velhos, [{"item": "B", "linhas": [["Peso: 1", "Peso: 2"]], "trocas": [["Peso", 1, 2]]}])
+    assert [c["item"] for c in novo["casos"]] == ["A", "B"]
+    assert [f["item"] for f in novo["fora"]] == ["C"]
+    assert m.somar(novo, [{"item": "B", "linhas": [], "trocas": []}]) == novo  # repetir nao duplica

@@ -3,6 +3,7 @@
 
 O arquivo não muda ("dados originais, sem reequilibrar"): só a descrição. Cada item ganha texto PRÓPRIO, porque vários dividem o mesmo com números diferentes.
 Uso: python3 itens_certos.py --gerar [--jogo J]     lê o jogo e escreve itens_certos.json (a triagem inteira) e itens_certos.tph
+     python3 itens_certos.py --somar --jogo J        o mesmo num jogo que JÁ tem o 1020: só acrescenta item novo aos casos
      python3 itens_certos.py --provar [--jogo J]    instala, confere item a item, repete e desinstala (só lê o jogo)
 Saída 0 = certo; 1 = algo diferente; 2 = uso errado."""
 import argparse
@@ -32,9 +33,31 @@ def n8(b):
     return b.split(b"\0")[0].decode("latin-1").upper()
 
 
+def tesouro(l):
+    """{linha do RNDTRES: {todo item que ela pode dar}}, também pela linha que a linha chama. 26/12: sem isto, sete itens que caem de baú passaram por inalcançáveis."""
+    if "rndtres" not in {x.lower() for x in l.nomes("2da")}:
+        return {}
+    linhas = {x[0]: {y.split("*")[0] for y in x[1:]} - {""} for x in map(str.split, l.ler("rndtres", "2da").decode("latin-1").upper().splitlines()[3:]) if x}
+
+    def abre(n, vistas):
+        r = set()
+        for x in linhas[n]:
+            r |= {x} if x not in linhas else abre(x, vistas | {x}) if x not in vistas else set()
+        return r
+    return {n: abre(n, {n}) for n in linhas}
+
+
+def somar(velho, casos):
+    """O que já estava acertado fica; entra só item novo, e o motivo antigo dele sai."""
+    tem = {c["item"] for c in velho["casos"]}
+    novos = [c for c in casos if c["item"] not in tem]
+    trocado = {(c["item"], t[0]) for c in novos for t in c["trocas"]}
+    return {"casos": velho["casos"] + novos, "fora": [f for f in velho["fora"] if (f["item"], f["campo"]) not in trocado]}
+
+
 def alcance(l, alvo, pasta=None):
-    """{item: [de onde o jogador o tira]}: loja, baú, criatura que o larga, fala ou roteiro que o entrega."""
-    onde = collections.defaultdict(set)
+    """{item: [de onde o jogador o tira]}: loja, baú, criatura que o larga, tesouro sorteado, fala ou roteiro que o entrega."""
+    onde, sorteia = collections.defaultdict(set), tesouro(l)
     for tipo, on, oo, tam, nome in (("sto", (0x38, "<I"), (0x34, "<I"), 0x1C, "loja"), ("are", (0x76, "<H"), (0x78, "<I"), 0x14, "bau"), ("cre", (0x2C0, "<I"), (0x2BC, "<I"), 20, "criatura")):
         for s in l.nomes(tipo):
             d = l.ler(s, tipo)
@@ -43,8 +66,12 @@ def alcance(l, alvo, pasta=None):
             n, o = struct.unpack_from(on[1], d, on[0])[0], struct.unpack_from(oo[1], d, oo[0])[0]
             for k in range(n):
                 b = d[o + tam * k:o + tam * (k + 1)]
-                if n8(b[:8]) in alvo and not (tipo == "cre" and b[16] & 8):  # bit 3: a criatura não o larga
+                if tipo == "cre" and b[16] & 8:  # bit 3: a criatura não o larga
+                    continue
+                if n8(b[:8]) in alvo:
                     onde[n8(b[:8])].add(f"{nome} {s}")
+                for i in sorteia.get(n8(b[:8]), set()) & alvo:
+                    onde[i].add(f"tesouro {n8(b[:8])} em {nome} {s}")
     pede = re.compile(r'(?:GiveItemCreate|CreateItem|GiveItem|CreateItemNumGlobal)\("([^"]+)"', re.I)
     for p in Path(pasta).rglob("*") if pasta else ():
         if p.suffix.lower() in (".d", ".baf") and p.stem.upper() != "BDDEBUG":
@@ -220,16 +247,22 @@ def provar(jogo, casos):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     ap.add_argument("--gerar", action="store_true")
+    ap.add_argument("--somar", action="store_true")
     ap.add_argument("--provar", action="store_true")
     ap.add_argument("--jogo", type=Path, default=Path.home() / "Jogos/_prova-iwd2ui")
     ap.add_argument("--descompilada", type=Path, default=Path.home() / ".cache/eet-faixa-c/desc")
     a = ap.parse_args(argv)
-    if not (a.gerar or a.provar):
-        ap.error("diga --gerar ou --provar")
-    if a.gerar:
+    if not (a.gerar or a.somar or a.provar):
+        ap.error("diga --gerar, --somar ou --provar")
+    if a.gerar or a.somar:
         if not a.descompilada.is_dir():
             ap.error(f"falta a pasta descompilada {a.descompilada}: sem ela, item entregue por fala pareceria inalcançável")
         casos, fora = levantar(a.jogo, a.descompilada)
+        if a.somar:
+            velho = json.loads(JSON.read_text(encoding="utf-8"))
+            tudo = somar(velho, casos)
+            print("novos:", [c["item"] for c in tudo["casos"][len(velho["casos"]):]])
+            casos, fora = tudo["casos"], tudo["fora"]
         JSON.write_text(json.dumps({"casos": casos, "fora": fora}, ensure_ascii=False, indent=1), encoding="utf-8")
         TPH.write_text(gerar(casos), encoding="utf-8")
         print(f"{len(casos)} itens com texto a acertar; {len(fora)} números que ficam, com motivo: {dict(collections.Counter(x['motivo'][:60] for x in fora))}")

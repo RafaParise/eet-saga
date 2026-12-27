@@ -1217,6 +1217,14 @@ INCLUDE ~univo_eet/lib/chegada_do_vale.tph~
 INCLUDE ~univo_eet/lib/volta_do_vale.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Rafael, 26/12 (P290 e P291): o livro de cada Icewind Dale abre e fecha com as paginas do mago. Depois do 1760. Confere: livros_da_saga.py JOGO --conferir
+BEGIN @1520 DESIGNATED 1810 LABEL ~univo_eet-paginas-do-mago-nos-livros~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~m_uvlivr.lua~ AND FILE_EXISTS_IN_GAME ~fciwdelm.dlg~ @3
+
+INCLUDE ~univo_eet/lib/livros_paginas.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

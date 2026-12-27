@@ -147,3 +147,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1770 | As anotações de Icewind Dale ficam no diário depois da vitória |
 | 1780 | Os convidados também chegam sem nada a Icewind Dale, e o que levavam espera no baú da equipe |
 | 1790 | A interface volta sempre depois das cenas de chegada e de volta de Icewind Dale |
+| 1810 | O diário de cada Icewind Dale abre e fecha com as páginas sobre o mago das viagens |
