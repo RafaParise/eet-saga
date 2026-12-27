@@ -32,6 +32,8 @@ ARMAS = {15: "arco", 16: "adaga", 17: "maça", 18: "funda", 19: "espada curta", 
 TIPOS = {**ARMAS, **dict.fromkeys(ELMO, "elmo"), **dict.fromkeys(ESCUDO, "escudo"), 32: "capa"}
 UMA, DUAS, DUPLA = ("A1", "A3", "A5"), ("A2", "A4", "A6"), ("A7", "A8", "A9", "OA7", "OA8", "OA9", "OG1")
 CORPO_NOVO = ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "CA", "G1", *(f"G1{i}" for i in range(1, 10)), "SA", "SS", "SX")
+# corpo dividido (split_bams=1): os 99 ciclos existem nos dez G1*, mas so um arquivo toca cada movimento; nos outros o ciclo e sobra (de fabrica, a queda 45 a 53 tem 6 de 19 quadros no G14 e inteira no G15)
+TOCA = {"G11": range(9), "G1": range(9, 18), "G12": range(18, 27), "G13": range(27, 36), "G14": range(36, 45), "G15": range(45, 54), "G16": range(54, 63), "G17": range(63, 72), "G18": range(72, 81), "G19": range(81, 99)}
 CORPO_VELHO = tuple(m + e for m in ("A1", "A2", "A3", "A4", "A5", "A6", "CA", "G1", "SA", "SX", "W2") for e in ("", "E"))
 
 
@@ -159,6 +161,11 @@ def corpos(j):
     return out, fora
 
 
+def inteiros(j):
+    """os corpos novos que juntam os 99 ciclos no G1 (split_bams=0): nao pedem G11 a G19"""
+    return {n for n in j.nomes(INI) if re.fullmatch("[0-9A-F]{4}", n) and re.search(r"^split_bams=0", j.pega(n, INI).decode("latin1").replace("\r", ""), re.M)}
+
+
 def cobertura(j):
     bams, memo = j.nomes(BAM), {}
 
@@ -186,13 +193,16 @@ def cobertura(j):
         itens[p[1]].append(n)
         for m in movimentos(p[0], p[2], False) | movimentos(p[0], p[2], True):
             quem[f"{p[1]} {m}"].append(n)
-    lista, fora = corpos(j)
+    (lista, fora), juntos = corpos(j), inteiros(j)
     achados, vistos, usados = [], set(), collections.defaultdict(set)
     # o corpo primeiro: quantos quadros tem cada ciclo, por altura e movimento, e em quantos corpos
     quadros, pele = collections.defaultdict(collections.Counter), collections.defaultdict(dict)
     for num, fam, h, he, hc, pre in lista:
         for p in pre:
             for m in CORPO_VELHO if fam == "velho" else CORPO_NOVO:
+                if fam == "novo" and num in juntos and m in TOCA and m != "G1":
+                    pele[fam, m][p] = [d for _, d in le(p + "G1")[0]]  # o mesmo movimento, no arquivo em que este corpo o tem
+                    continue
                 if p + m not in bams:
                     achados.append(("CORPO", num, p, m, ""))
                     continue
@@ -200,8 +210,10 @@ def cobertura(j):
                 pele[fam, m][p] = [d for _, d in le(p + m)[0]]
                 for alt in {h, he, hc}:
                     quadros[fam, alt, "G1" if fam == "novo" and m[:2] == "G1" else m][c] += 1
-    for (_, m), por in sorted(pele.items()):  # corpo sem desenho numa direção em que a maioria dos corpos tem: some no meio do movimento
+    for (fam, m), por in sorted(pele.items()):  # corpo sem desenho numa direção em que a maioria dos corpos tem: some no meio do movimento
         for i in range(max(map(len, por.values()))):
+            if fam == "novo" and m in TOCA and i not in TOCA[m]:
+                continue
             com = {p for p, d in por.items() if i < len(d) and d[i]}
             if len(com) * 2 > len(por):
                 achados += [("CORPO VAZIO", p, "", m, f"direção {i}") for p in sorted(set(por) - com)]

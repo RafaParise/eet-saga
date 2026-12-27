@@ -6,9 +6,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 105 |
 | Provado em cópia | 26 |
-| Em andamento | 54 |
+| Em andamento | 55 |
 | Na fila | 20 |
-| Aguarda decisão | 4 |
+| Aguarda decisão | 3 |
 | Guardado para a versão 2 | 83 |
 | Encerrado | 2 |
 | **Total** | **294** |
@@ -154,7 +154,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
 | P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
 
-## 🔨 Em andamento (54)
+## 🔨 Em andamento (55)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -207,6 +207,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P286 | Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide | Ele aprova o texto novo por escrito; na versão final: as falas aprovadas nas duas idas e nas duas voltas, com foto; nenhuma fala original do Icewind Dale mudada; cada fato citado conferido no texto do jogo |
 | P287 | Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrificio de Jerrod no 1, e ao equivalente no 2; so com base oficial | Conceito e falas aprovados por ele por escrito; docs com a fonte de cada regra e fato; na versão final: personagem, retrato, conversa e cenas do nosso mod nas duas idas e nas duas voltas, com foto; nenhum arquivo do mod baixado de outra pessoa editado; Maladernoth não aparece junto |
 | P288 | Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequência sem volta | Ele aprova falas, cartas e consequência por escrito; na versão final, em partida: os dois lutam com contingência, varinhas e alteracao, sem magia das escolas proibidas (programa em 0); furto falha e nada cai além da carta certa para cada caso; matar o de 1281 encerra a viagem como aprovado; experiência alta; foto de cada caso |
+| P289 | Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original | Ele aprova a lista (item, força, jogo, loja, frase); na versão final: programa em 0 para item sem loja ou motivo, forte demais para o jogo, forma excluida a venda, ou a venda tendo sido pego pela equipe; texto original igual, so com a frase a mais; compra em partida em cada jogo, com foto |
 | P290 | Páginas do mago no diário de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende) | Na versão final, em partida: aceitar, recusar e aceitar depois de recusar, falar e não falar, nos dois Vales: a página certa e uma so por caso, a primeira do livro daquele jogo e nunca do Baldur's Gate; todos os casos na tabela da seção 11 de docs/FALAS-LUTH.md com quem escreve cada um; textos aprovados por ele; foto dos dois livros abertos; livros_da_saga.py --conferir em 0 |
 | P291 | O diário de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta | Na versão final, em partida: ao voltar de cada Vale, a última página do livro e a do mago, na versão certa do que aconteceu (deixou coisas com ele ou não, conversou depois da vitória ou não, ele morreu ou não); nota escrita depois da volta não entra no livro; textos aprovados por ele; foto da última página dos dois; saida 0 |
 | P292 | Consequência BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer | Ele aprova por escrito a tabela e as narracoes novas (docs/FALAS-LUTH.md, seção 12); na versão final, em partida, os cinco casos (1281, 1310, velho antes da 1a, entre as duas, depois das duas): cada um com a consequência da tabela, medida no save (experiência, itens, viagens fechadas, alinhamento, reputação), página do diário e foto; parar o ataque não tira nada |
@@ -238,14 +239,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P284 | Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada | Na versão final: programa lista 100% das áreas de cada jogo e diz se da para voltar a ela depois do fim dele, com o caminho ou o motivo da história que impede; em partida, com cada jogo concluido: ida e volta a todos os outros, uma missão esquecida feita em cada um, sem travar a história e sem perder item, ficha ou diário |
 | P285 | Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta) | Na versão final: docs e guia do jogo com 100% das missões que se excluem e dos pontos sem volta de todos os jogos, tirados dos roteiros por programa; aviso em jogo antes de cada um, com o que se perde, e a escolha de seguir ou ficar; foto de um aviso em cada jogo |
 
-## 💬 Aguarda decisão (4)
+## 💬 Aguarda decisão (3)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
-| P289 | Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original | Ele aprova a lista (item, força, jogo, loja, frase); na versão final: programa em 0 para item sem loja ou motivo, forte demais para o jogo, forma excluida a venda, ou a venda tendo sido pego pela equipe; texto original igual, so com a frase a mais; compra em partida em cada jogo, com foto |
 
 ## 💡 Guardado para a versão 2 (83)
 

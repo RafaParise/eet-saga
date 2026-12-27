@@ -1,4 +1,4 @@
-# Itens do Norte à venda no resto da saga (P289): PROPOSTA, ESPERA O SIM DO RAFAEL
+# Itens do Norte à venda no resto da saga (P289): APROVADO PELO RAFAEL em 27/12/2026
 
 Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de lugares e itens do Icewind Dale 2, que ele ainda não jogou.**
 

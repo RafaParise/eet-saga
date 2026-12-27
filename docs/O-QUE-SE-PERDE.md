@@ -72,6 +72,8 @@ Fonte dos guias: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. 
 | Baldur's Gate II | 11 | Patrulheiro demora a responder ao ataque orc | O posto de protetor e a fortaleza | **Certo:** 3 dias; vencido o prazo com orcs vivos, o cargo e a cabana se perdem |
 | Baldur's Gate II | 12 | Guerreiro (castelo De'Arnise) ignora ou cede a Lord Roenall | Ceder: perde a fortaleza e "won't be allowed to go back inside". Demorar: Roenall vai embora e o recado chega pelo mordomo | **Certo:** 7 dias em cada um dos dois chamados (a enchente e o ataque); vencido, os Roenall tomam o castelo |
 | Baldur's Gate II | 17 | Ameaçar Jaheira ou insultar os Harpistas na conversa com Dermin | Jaheira: "you won't see her again" | **Em parte:** em duas das saídas ela larga a equipe, mas vai para a Coroa de Cobre, não some do jogo |
+| Baldur's Gate II | 26 | Demorar a entregar Renfeld | Renfeld morre; a recompensa de Rylock fica menor (8.000 XP) | **Certo:** vivo, Rylock paga 14.550 de experiência; morto, 8.000 |
+| Baldur's Gate II | 27 | Matar Prebek antes da missão de Rylock | A recompensa de Rylock ("you won't earn anything") | **Em parte:** com os dois aprendizes já mortos ele dispensa a tarefa e deixa entrar; o que se perde são os 14.500 de experiência dela |
 | Baldur's Gate II | 28 | Falar com Crazy Celvan (Docks) | Celvan foge e some | **Em parte:** só foge na resposta que ameaça fazê-lo em pedacinhos |
 | Baldur's Gate II | 30 | Tirdir enterrado vivo: Sethle dá a pista | Sethle foge | **Certo:** dá a pista e vai embora; a pista fica no diário |
 | Baldur's Gate II | 31 | Aulava e Tiiro (Crooked Crane) | O casal some | **Certo:** um caminho da conversa faz os dois irem embora; o outro os torna inimigos |
@@ -143,8 +145,6 @@ Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 | 22 | Adiar a visita à casa de Keldorn | Ele vai sozinho; o GB não lista outra perda | 4 dias (aviso) + 3 dias | [Certo] |
 | 23 | Liberar Keldorn "for good" na missão da família | Keldorn "until Throne of Bhaal, at least" | Na conversa | [Certo] |
 | 24 | Adiar o funeral do pai de Nalia | **Nada:** "you won't really lose anything"; ela volta ao Copper Coronet. Corrige DUET-MISSOES-3 | 3 dias (aviso) | [Certo] |
-| 26 | Demorar a entregar Renfeld | Renfeld morre; a recompensa de Rylock fica menor (8.000 XP) | "he'll only survive for about 10 days" | [Certo] |
-| 27 | Matar Prebek antes da missão de Rylock | A recompensa de Rylock ("you won't earn anything") | Antes de pegar a missão | [Certo] |
 | 29 | Armadura de carne humana (Fael) | Fael foge (se denunciado ou quando os magos chegam, 4 dias depois) | 4 dias | [Provável] |
 | 33 | Matar TorGal antes de saquear as cabeças (Mangual das Eras) | As cabeças dos guerreiros não saqueadas | Antes de TorGal morrer | [Provável] |
 | 34 | Tirar Haer'Dalis do grupo antes da 2ª parte da Prisão Planar | A gema e a missão | Até entrar na 2ª parte | [Provável] |

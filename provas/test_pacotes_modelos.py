@@ -55,6 +55,36 @@ def test_contra_o_jogo():
         assert "consertados" in str(f.corpos[nome])  # os quatro do Sentrizeal que citam quadro inexistente
 
 
+def test_cor_falsa():
+    import struct
+    import zlib
+    cab = b"BAM V1  " + bytes(8) + struct.pack("<II", 24, 0)
+    bam = lambda pal: cab + pal + b"desenho"  # noqa: E731
+    certa, torta = bytes(range(256)) * 4, bytearray(bytes(range(256)) * 4)
+    torta[83 * 4 + 1] ^= 33
+    torta[250 * 4] ^= 1  # fora das cores de tinta: fica como o autor fez
+    fechado = b"BAMCV1  " + struct.pack("<I", 1055) + zlib.compress(bam(bytes(torta)))
+    novo, _ = pm.paleta(pm.cor_falsa(fechado, bam(certa)))
+    assert novo[24 + 16:24 + 352] == certa[16:352] and novo[24 + 1000] == torta[1000] and novo.endswith(b"desenho") and novo[:24] == cab
+    igual = bam(certa)
+    assert pm.cor_falsa(igual, fechado) != igual and pm.cor_falsa(igual, bam(certa)) is igual
+
+
+@precisa
+def test_quais_paletas_mudam():
+    f = pm.g.Fonte(JOGO)
+    pm.acrescentar(f, [], {}, {})
+    assert sorted(n for n, p in f.corpos.items() if p.parent == pm.FIGURAS and not n.endswith("INV")) == ["Y09W3G1", "Y09W4G1"] + [f"Y16B{n}SS" for n in "1234"]
+    import numpy as np
+    molde, dele = f.pega("CHMB1G1"), (pm.PASTA / "moinesse/hm_vampire/0a0c1ss.bam").read_bytes()
+    (q0, c0, *_), (q1, c1, *_) = pm.gc.le_quadros(dele), pm.gc.le_quadros(f.corpos["Y16B1SS"].read_bytes())
+    p0, p1 = (np.frombuffer(a, np.uint8, 1024, o).reshape(256, 4)[:, :3].astype(int) for a, o in map(pm.paleta, (dele, f.corpos["Y16B1SS"].read_bytes())))
+    assert [list(x) for x in c0] == [list(x) for x in c1] and [(a.shape, x, y) for a, x, y in q0] == [(a.shape, x, y) for a, x, y in q1]
+    longe = np.concatenate([(((p0[a] - p1[b]) ** 2).sum(-1) ** .5)[a > 1] for (a, *_), (b, *_) in zip(q0, q1)])
+    assert (longe > 12).mean() < 0.001 and all(((a < 4) == (b < 4)).all() for (a, *_), (b, *_) in zip(q0, q1))
+    assert p1[4:88].tolist() == np.frombuffer(molde if molde[:4] != b"BAMC" else pm.paleta(molde)[0], np.uint8, 1024, pm.paleta(molde)[1]).reshape(256, 4)[4:88, :3].tolist()
+
+
 def test_janela():
     import provar_janela_pacotes as j
     lua = "".join(f"  {{ id = {pm.NUMERO + i}, raca = 0, sexo = 1, tipo = 0, figs = {{ 1, 2, 3, 4 }}, nome = 'n{i}' }},\n" for i in range(16))

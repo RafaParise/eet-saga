@@ -225,3 +225,44 @@ def test_direcao_que_nenhum_corpo_desenha_nao_acusa():
     for i in range(3):
         r[f"C{i}MB1A6", c.BAM] = bam([4] * 8 + [-4])
     assert acha(r) == []
+
+
+def longo():
+    """o jogo de mentira com a arma nos 99 ciclos, como a de verdade"""
+    r = jogo()
+    r.update({(f"{h}S1{m}", c.BAM): bam([4] * 99) for h in ("WQL", "WQM", "WQS") for m in ("G1", "OG1")})
+    return r
+
+
+def test_corpo_inteiro_no_g1_nao_pede_os_nove():
+    r = longo()
+    r["6000", c.INI] = ini("WQL", "C0MB", split_bams=0)
+    for i in range(1, 10):
+        del r[f"C0MB1G1{i}", c.BAM]
+    r["C0MB1G1", c.BAM] = bam([4] * 99)
+    assert acha(r) == []
+    r["6000", c.INI] = ini("WQL", "C0MB", split_bams=1)
+    assert {x[3] for x in acha(r)} == {f"G1{i}" for i in range(1, 10)}
+
+
+def test_ciclo_vazio_so_conta_no_arquivo_que_o_toca():
+    def com(**vazio):   # os tres corpos com os 99 ciclos em cada G1*; no primeiro, os ciclos pedidos sem desenho
+        r = longo()
+        for m in c.TOCA:
+            for i in range(3):
+                r[f"C{i}MB1{m}", c.BAM] = bam([-4 if not i and k in vazio.get(m, ()) else 4 for k in range(99)])
+        return acha(r)
+    assert com(G14=range(45, 54)) == []   # sobra: quem toca a queda e o G15
+    assert [x[:4] for x in com(G15=[50])] == [("CORPO VAZIO", "C0MB1", "", "G15")]
+
+
+def test_corpo_inteiro_no_g1_com_movimento_vazio_acusa():
+    r = longo()
+    for m in c.TOCA:
+        for i in (1, 2):
+            r[f"C{i}MB1{m}", c.BAM] = bam([4] * 99)
+        if m != "G1":
+            del r[f"C0MB1{m}", c.BAM]
+    r["6000", c.INI] = ini("WQL", "C0MB", split_bams=0)
+    r["C0MB1G1", c.BAM] = bam([-4 if k == 50 else 4 for k in range(99)])
+    assert [x[:4] for x in acha(r)] == [("CORPO VAZIO", "C0MB1", "", "G15")]

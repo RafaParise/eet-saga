@@ -329,5 +329,41 @@
     "SacrificeMarked,1\\).*Kill\\(04_Prisoner_02"
    ]
   ]
+ ],
+ "Baldur's Gate II|26": [
+  "certo",
+  "vivo, Rylock paga 14.550 de experiência; morto, 8.000",
+  [
+   [
+    "renfeld.dlg",
+    "SetGlobalTimer\\(\"RenfeldDe"
+   ],
+   [
+    "rylock.dlg",
+    "f41 r1 .*AddexperienceParty\\(14550\\)"
+   ],
+   [
+    "rylock.dlg",
+    "f46 r1 .*AddexperienceParty\\(8000\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|27": [
+  "em parte",
+  "com os dois aprendizes já mortos ele dispensa a tarefa e deixa entrar; o que se perde são os 14.500 de experiência dela",
+  [
+   [
+    "rylock.dlg",
+    "f19 r5 IF Dead\\(\"XAppren1\"\\) Dead\\(\"XAppren2\"\\).*VAI rylock f53"
+   ],
+   [
+    "rylock.dlg",
+    "f53 r1 .*VAI rylock f38"
+   ],
+   [
+    "rylock.dlg",
+    "f37 r1 .*AddexperienceParty\\(14500\\)"
+   ]
+  ]
  ]
 }

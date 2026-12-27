@@ -28,6 +28,8 @@ from pathlib import Path
 
 import numpy as np
 
+from cobertura_bonecos import TOCA
+
 # a guerreira humana de nível 1 usa luva: só 9 dos 126 quadros do A1 mostram a pele no cabo; a de nível 2 mostra 113
 REFERENCIA = {"WQL": "CHMB1", "WQN": "CHFB2", "WQM": "CEMB1", "WQS": "CDMB1"}
 # movimento: (boneco de arma, letra a mais do arquivo) que o representa; a pose da mão é do movimento, não da arma
@@ -149,7 +151,7 @@ class Medidor:
                 if not a or not onde:
                     continue
                 sem = sum(max(0, len(c) - (len(a[1][i]) if i < len(a[1]) else 0)) for i, c in enumerate(b[1]))
-                ds = [ate_o_corpo(p * (sx, sy), b[0][b[1][i][k]]) for (i, k), p in onde.items() if i < len(b[1]) and k < len(b[1][i])]
+                ds = [ate_o_corpo(p * (sx, sy), b[0][b[1][i][k]]) for (i, k), p in onde.items() if (mov not in TOCA or i in TOCA[mov]) and i < len(b[1]) and k < len(b[1][i])]
                 if r := resumo(ds, limite, sem):
                     out.append(("MÃO", prefixo, mov, letras + extra, {**r, "conjunto": alt}))
         return out

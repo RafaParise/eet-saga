@@ -2,7 +2,7 @@
 """provar_pacotes.py - P104, numa COPIA: os 16 corpos do Sentrizeal e do Moinesse em jogo, com armadura do nivel deles: parados, em luta, mortos e no inventario (pc-linux, 26/12/2026)
 
 A partida e a do provar_corpos.py da EET. Os arquivos dos pacotes entram no override da copia so durante a partida e saem no fim; nenhum nome deles existe no jogo (conferido antes).
-Uso: ~/.cache/eet-vaga.sh python3 provar_pacotes.py COPIA DESTINO --base SAVE --equipe SAVE [--casos sz1,...] [--so-folha]      4 partidas de ~1,5 min. OLHAR folha.png e inventario.png.
+Uso: ~/.cache/eet-vaga.sh python3 provar_pacotes.py COPIA DESTINO --base SAVE --equipe SAVE [--casos sz1,...] [--so-folha] [--instalado]      5 partidas de ~1,5 min. OLHAR folha.png e inventario.png.
 Saida 0 = todas as fotos, sem erro; se o desenho presta, so olhando.
 """
 import argparse
@@ -14,6 +14,7 @@ import provar_corpos as pc
 
 PELE = pc.ROSA
 COURO, MALHA, MANTO, ESPADA = "UVVCOU", "UVVMAL", "UVVMAN", "SW1H01"
+FUNDA = "SLNG01", "BULL01"
 
 
 def gente(i, *itens):
@@ -26,6 +27,8 @@ CASOS = {
     "sz2": [gente(4, MALHA, ESPADA), gente(5, MALHA, *pc.FERRO), gente(6, MANTO, "STAF01"), gente(7, MANTO, "STAF01"), ("mago elfo do jogo, para comparar", 0x6201, 1, (MANTO, "STAF01"), PELE)],
     "mo1": [gente(8, "STAF01"), gente(9, "STAF01"), gente(10, *pc.FERRO), gente(11, "STAF01"), gente(12, "SW1H07")],
     "mo2": [gente(13, "SW2H01"), gente(14, "SW1H07"), gente(15, ESPADA), gente(13, *pc.ARCO), ("humano do jogo, para comparar", 0x6100, 1, ("SW2H01",), PELE)],
+    # a funda usa um desenho so dela (SS): o do vampiro veio com os numeros das cores trocados (27/12)
+    "funda": [gente(15, *FUNDA), gente(15, ESPADA), gente(14, *FUNDA), gente(10, *FUNDA), ("humano do jogo, para comparar", 0x6100, 1, FUNDA, PELE)],
 }
 
 
@@ -46,17 +49,18 @@ def main(argv=None):
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--casos", default=",".join(CASOS))
     ap.add_argument("--so-folha", action="store_true")
+    ap.add_argument("--instalado", action="store_true", help="os 16 corpos ja estao no jogo (modelos_por_cima.py)")
     o = ap.parse_args(argv)
     copia = o.copia.resolve()
     if not copia.name.startswith("_prova"):
         ap.error("so em copia _prova-*")
     pc.CASOS, pc.JUNTOS = CASOS, 1
-    pc.LUGAR = {**pc.LUGAR, "UVVC": "SLOT_ARMOR", "UVVM": "SLOT_ARMOR"}
+    pc.LUGAR = {**pc.LUGAR, "UVVC": "SLOT_ARMOR", "UVVM": "SLOT_ARMOR", "BULL": "SLOT_AMMO"}
     pc.LIVRES = {**pc.LIVRES, COURO: "LEAT01", MALHA: "CHAN01", MANTO: "CLCK15"}
     pede = [str(copia), str(o.destino), "--casos", o.casos]
     if o.so_folha:
         return pc.main([*pede, "--so-folha"])
-    novos = arquivos(copia)
+    novos = {} if o.instalado else arquivos(copia)
     ja = {x.name.upper() for x in (copia / "override").iterdir()} & set(novos)
     if ja:
         ap.error(f"ja existe no override: {sorted(ja)[:5]}")

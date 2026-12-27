@@ -11,6 +11,7 @@ Uso: python3 pacotes_modelos.py JOGO      so confere: 16 corpos, numeros e nomes
 """
 import struct
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -40,7 +41,7 @@ CORPOS = [
     ("Y12B", "Clériga ou druida humana de saia aberta", 0, 1, 0x6010, "hf_cleric_druid4/0a0q", 0),
     ("Y13B", "Ladra humana de cabelo solto", 0, 1, 0x6310, "hf_thief/0a0t", 0),
     ("Y14B", "Bárbaro humano de Moinesse", 0, 0, 0x6100, "hm_barbarian/0a0a", 0),
-    ("Y15B", "Ninja humano", 0, 0, 0x6300, "hm_ninja/0a0b", 0),
+    ("Y15B", "Ninja humano (arma de uma mão)", 0, 0, 0x6300, "hm_ninja/0a0b", 0),
     ("Y16B", "Vampiro humano", 0, 0, 0x6100, "hm_vampire/0a0c", 0),
 ]
 # coluna da PLT -> faixa de cor do motor (0 metal, 1 menor, 2 maior, 3 pele, 4 couro, 5 armadura, 6 cabelo)
@@ -71,6 +72,31 @@ def plt_para_bam(b, molde):
     return gc.grava_bam(quadros, [[0, 0, 1, 1]], gc.le_quadros(molde)[2])
 
 
+def paleta(b):
+    """(o BAM aberto, onde comeca a paleta)"""
+    b = zlib.decompress(b[12:]) if b[:4] == b"BAMC" else b
+    return b, struct.unpack_from("<I", b, 16)[0]
+
+
+def cor_falsa(b, molde):
+    """o BAM com as cores nos numeros que o motor pinta (os do molde); sem diferenca, devolve o mesmo. Dois casos no Moinesse (27/12):
+    poucos tons tortos (o 83 no G1 da maga elfa 3 e 4): troca so a paleta;
+    paleta renumerada por inteiro (a funda do vampiro, SS): a cor esta certa e o numero nao, e o motor a pintaria embaralhada: cada ponto vai ao numero da mesma cor"""
+    (a, o), (m, q) = paleta(b), paleta(molde)
+    certa = m[q + 16:q + 352]
+    tortos = sum(a[o + 16 + k:o + 19 + k] != certa[k:k + 3] for k in range(0, 336, 4))
+    if not tortos:
+        return b
+    if tortos <= 3:
+        a = a[:o + 16] + certa + a[o + 352:]
+        return b"BAMCV1  " + struct.pack("<I", len(a)) + zlib.compress(a, 9)
+    quadros, ciclos, *_ = gc.le_quadros(b)
+    dele, do_jogo = (np.frombuffer(x, np.uint8, 1024, y).reshape(256, 4)[:, :3].astype(int) for x, y in ((a, o), (m, q)))
+    para = np.arange(256, dtype=np.uint8)  # 0 a 3 (fundo e sombra) ficam
+    para[4:] = 4 + ((dele[4:, None] - do_jogo[None, 4:]) ** 2).sum(2).argmin(1)
+    return gc.grava_bam([(para[f], cx, cy) for f, cx, cy in quadros], ciclos, m[q:q + 1024])
+
+
 def pintada(b):
     """a figura tem fundo pintado? (a cor mais comum do primeiro quadro e uma das que o motor pinta, de 4 em diante)"""
     return any(np.bincount(m.ravel()).argmax() > 3 for m, _, _ in gc.le_quadros(b)[0][:1])
@@ -96,12 +122,16 @@ def acrescentar(f, lista, inis, bams):
     for i, (novo, nome, raca, sexo, base, chave, nivel) in enumerate(CORPOS):
         num, ini = NUMERO + i, f.ini(base)
         corpo, figura = g.valor(ini, "resref"), g.valor(ini, "resref_paperdoll")
-        deles = {}
+        deles, molde = {}, f.pega(f"{corpo}1G1")
         if nivel:  # os outros niveis sao do jogo; o 4 do guerreiro e outro corpo (a placa)
             for n in "1234":
                 de = corpo[:3] + (g.valor(ini, "resref_armor_specific") if n == "4" else corpo[3]) + n
                 deles.update({n + x[5:]: ("k", x) for x in todos if x.startswith(de) and not x.endswith("INV")})
         for resto, p in do_pacote(chave, nivel).items():
+            if (certo := cor_falsa(b := p.read_bytes(), molde)) is not b:
+                FIGURAS.mkdir(parents=True, exist_ok=True)
+                p = FIGURAS / f"{novo}{resto}.BAM"
+                p.write_bytes(certo)
             f.corpos[novo + resto] = p
             deles[resto] = ("k", novo + resto)
         bams.update({novo + r: o for r, o in deles.items()})

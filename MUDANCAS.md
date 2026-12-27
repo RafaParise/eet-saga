@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P104: reguas dos corpos respeitam split_bams e o arquivo que toca cada ciclo; P289 aprovado pelo Rafael
 - Univo P285: 19 casos dos guias lidos no jogo, com evidência reconferida a cada geração
 - P104: motivos de escopo dos 16 corpos, com prova por programa de que nada antigo mudou (figuras inclusive)
 - Fechar_montagem.sh junta o placar da montagem nova; a lista de provas não conta mais a linha das bibliotecas como prova faltando

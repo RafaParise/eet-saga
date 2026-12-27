@@ -257,7 +257,7 @@ def levantar(l):
 def documento(l, out):
     nome = {n: l.txt(struct.unpack_from("<i", l.ler(n, "sto"), 12)[0]) for j in LOJAS.values() for v in j.values() for n in v}
     venda = [x for x in out if x["loja"]]
-    t = ["# Itens do Norte à venda no resto da saga (P289): PROPOSTA, ESPERA O SIM DO RAFAEL", "",
+    t = ["# Itens do Norte à venda no resto da saga (P289): APROVADO PELO RAFAEL em 27/12/2026", "",
          "Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de lugares e itens do Icewind Dale 2, que ele ainda não jogou.**", "",
          "## As regras", "",
          "1. **Quando:** só depois da volta da viagem, e só o que não veio: nem na mochila de quem partiu, nem guardado com o Luth ou no baú.",

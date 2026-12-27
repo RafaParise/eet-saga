@@ -1,4 +1,12 @@
 {
   "MÃO VC* G19 S1": "manto sobre o elfo: herda dele 2 quadros que são iguais nos 3 jogos comprados",
-  "MÃO VD* G19 S1": "manto sobre a elfa: herda dela 2 quadros que são iguais nos 3 jogos comprados"
+  "MÃO VD* G19 S1": "manto sobre a elfa: herda dela 2 quadros que são iguais nos 3 jogos comprados",
+  "MÃO Y01B[123] G19 S1": "corpo do Sentrizeal sobre a pose de fabrica: mesmos quadros acima do limite que o CEFB1 a 3 (26 de 230) dos jogos comprados (medido 27/12/2026)",
+  "MÃO Y07W[1234] G19 S1": "corpo do Sentrizeal sobre a pose de fabrica: mesmos quadros acima do limite que o CEFW1 a 4 (24 de 230) dos jogos comprados (medido 27/12/2026)",
+  "MÃO Y08W[1234] G19 S1": "corpo do Sentrizeal sobre a pose de fabrica: mesmos quadros acima do limite que o CEMW1 a 4 (24 a 26 de 230) dos jogos comprados (medido 27/12/2026)",
+  "MÃO Y15B[1234] A2 S2": "ninja do Moinesse: o autor desenhou chutes e socos nos golpes de duas maos e de duas armas, e a arma nao acompanha; com uma arma de uma mao (A1, A3, A5) esta certo. Limite da arte, dito no nome dele na janela de aparencia",
+  "MÃO Y15B[1234] A4 S2": "ninja do Moinesse: o autor desenhou chutes e socos nos golpes de duas maos e de duas armas, e a arma nao acompanha; com uma arma de uma mao (A1, A3, A5) esta certo. Limite da arte, dito no nome dele na janela de aparencia",
+  "MÃO Y15B[1234] A6 S2": "ninja do Moinesse: o autor desenhou chutes e socos nos golpes de duas maos e de duas armas, e a arma nao acompanha; com uma arma de uma mao (A1, A3, A5) esta certo. Limite da arte, dito no nome dele na janela de aparencia",
+  "MÃO Y15B[1234] A7 S1*": "ninja do Moinesse: o autor desenhou chutes e socos nos golpes de duas maos e de duas armas, e a arma nao acompanha; com uma arma de uma mao (A1, A3, A5) esta certo. Limite da arte, dito no nome dele na janela de aparencia",
+  "MÃO Y15B[1234] A9 S1*": "ninja do Moinesse: o autor desenhou chutes e socos nos golpes de duas maos e de duas armas, e a arma nao acompanha; com uma arma de uma mao (A1, A3, A5) esta certo. Limite da arte, dito no nome dele na janela de aparencia"
 }
