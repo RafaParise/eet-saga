@@ -365,5 +365,275 @@
     "f37 r1 .*AddexperienceParty\\(14500\\)"
    ]
   ]
+ ],
+ "Baldur's Gate II|9": [
+  "certo",
+  "passado o prazo sem pagar, a guilda é perdida; falando com Renal Escalpo-de-sangue ela volta por 4.000 ou 5.000 peças de ouro, conforme a conversa",
+  [
+   [
+    "baldur.bcs",
+    "Expired\\(JosterPaid.*SetGlobal\\(1 [^)]*GLOBALPGFailed"
+   ],
+   [
+    "renal.dlg",
+    "f80 r1 .*TakePartyGold\\(5000\\)"
+   ],
+   [
+    "renal.dlg",
+    "f81 r1 .*TakePartyGold\\(4000\\)"
+   ],
+   [
+    "renal.dlg",
+    "f82 r1 .*\\\"PGFailed\\\",\\\"GLOBAL\\\",0"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|16": [
+  "em parte",
+  "ela morre, mas o roteiro conta 14 etapas da maldição, não 9 dias",
+  [
+   [
+    "jaheira.bcs",
+    "Expired\\(CurseTimer.*DayOfCurse,14\\) THEN Kill\\(#1"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|18": [
+  "em parte",
+  "10 dias depois de falar com o Escondido, ou 5 se Jan foi sozinho; quem some no roteiro são Lissa e Jaella, não vi Jan sumir junto",
+  [
+   [
+    "gerhar.dlg",
+    "f17 r1 .*\\\"JaellaDead\\\",\\\"GLOBAL\\\",TEN_DAYS"
+   ],
+   [
+    "janj.dlg",
+    "f9 r1 .*\\\"JanDidPlot\\\",\\\"GLOBAL\\\",FIVE_DAYS"
+   ],
+   [
+    "lissa.bcs",
+    "Expired\\(JaellaDead.*DestroySelf"
+   ],
+   [
+    "jaella.bcs",
+    "Expired\\(JaellaDead.*DestroySelf"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|19": [
+  "certo",
+  "cobra uma vez; no segundo prazo vencido sai com raiva do grupo",
+  [
+   [
+    "anomenj.dlg",
+    "f25 r1 .*\\\"AnomenHome\\\",\\\"GLOBAL\\\",TWO_DAYS"
+   ],
+   [
+    "anomenj.dlg",
+    "f29 r1 .*\\\"AnomenHome\\\",\\\"GLOBAL\\\",THREE_DAYS"
+   ],
+   [
+    "anomenj.dlg",
+    "f33 r1 .*AnomenLeavesAngry.*LeaveParty"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|20": [
+  "certo",
+  "sai do grupo e faz a prova sozinho: vira cavaleiro se Saerk estiver vivo; com Saerk morto, é reprovado e vira caótico e neutro",
+  [
+   [
+    "anomenj.dlg",
+    "f83 r1 .*\\\"AnomenTrial\\\",\\\"GLOBAL\\\",TWO_DAYS"
+   ],
+   [
+    "anomenj.dlg",
+    "f86 r1 .*AnomenTrialOnOwn.*LeaveParty"
+   ],
+   [
+    "anomen.bcs",
+    "AnomenTrialOnOwn,1\\).*!Dead\\(Saerk"
+   ],
+   [
+    "anomen.bcs",
+    "AR0903,0\\) Dead\\(Saerk,0\\).*AnomenIsNotKnight.*ChangeAlignment\\(Anomen,50"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|21": [
+  "certo",
+  "reprovado, ele vira caótico e neutro na hora; a prova ainda paga 5.000 de experiência",
+  [
+   [
+    "anomenj.dlg",
+    "f100 r1 .*AnomenIsNotKnight.*AddexperienceParty\\(5000\\).*CHAOTIC_NEUTRAL"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|23": [
+  "certo",
+  "dispensado de vez, nenhuma conversa dele no BG2 o traz de volta; dar só um dia de folga não tem esse preço",
+  [
+   [
+    "keldorp.dlg",
+    "f26 r1 .*\\\"KeldornLeave\\\",\\\"GLOBAL\\\",99\\) SetGlobal\\(\\\"KickedOut\\\",\\\"LOCALS\\\",0\\) VAI FIM"
+   ],
+   [
+    "keldorp.dlg",
+    "f25 r1 .*\\\"KeldornLeave\\\",\\\"GLOBAL\\\",99.*JoinParty"
+   ],
+   [
+    "keldorp.dlg",
+    "f0 IF .*\\\"KickedOut\\\",\\\"LOCALS\\\",1"
+   ],
+   [
+    "!keldorp.dlg",
+    "f\\d+ IF .*\\\"KeldornLeave\\\",\\\"GLOBAL\\\",99"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|24": [
+  "certo",
+  "ela devolve o equipamento, vai sozinha e volta um dia depois na Coroa de Cobre",
+  [
+   [
+    "naliaj.dlg",
+    "f89 r1 .*GivePartyAllEquipment.*NaliaReturnsFromFuneral\\\",\\\"GLOBAL\\\",ONE_DAY"
+   ],
+   [
+    "ar0406.bcs",
+    "NaliaWentToFuneral,1\\).*Expired\\(NaliaReturnsFromFuneral"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|41": [
+  "certo",
+  "são 78.500 de experiência para cada um e uma besta mágica; entregar os ovos ao demônio marca a perda",
+  [
+   [
+    "uddemon.dlg",
+    "f8 r3 .*TakePartyItem\\(\\\"MISC9t\\\"\\).*\\\"EggsDie\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "udsilver.dlg",
+    "f40 r1 .*PartyHasItem\\(\\\"misc9t\\\"\\)"
+   ],
+   [
+    "udsilver.dlg",
+    "f46 r1 .*AddXPObject\\(Player1,78500\\)"
+   ]
+  ]
+ ],
+ "Trono de Bhaal|8": [
+  "em parte",
+  "o relógio corre desde a conversa com Carras: um dia depois eles vão embora",
+  [
+   [
+    "amcarras.dlg",
+    "f3 r2 .*\\\"ThievesScoot\\\",\\\"AR5504\\\",ONE_DAY"
+   ]
+  ]
+ ],
+ "Baldur's Gate|2": [
+  "em parte",
+  "entrar no mapa com Kagain no grupo avança a missão sozinho; a cobrança dele vence um dia depois",
+  [
+   [
+    "bg2800.bcs",
+    "InParty\\(Kagain,0\\) GlobalLT\\(GLOBALKagainCaravan,2\\) THEN SetGlobal\\(2 .*SetGlobalTimer\\(7200"
+   ]
+  ]
+ ],
+ "Baldur's Gate|4": [
+  "certo",
+  "são 3 dias desde que Lena o entrega; no prazo, 500 de experiência, 1 de reputação e uma poção",
+  [
+   [
+    "lena.dlg",
+    "f5 r1 .*\\\"Samuel\\\",\\\"GLOBAL\\\",THREE_DAYS"
+   ],
+   [
+    "gellan.dlg",
+    "f2 r1 IF !GlobalTimerExpired\\(\\\"Samuel\\\".*AddexperienceParty\\(500\\) ReputationInc\\(1\\)"
+   ],
+   [
+    "gellan.dlg",
+    "f3 r1 IF GlobalTimerExpired\\(\\\"Samuel\\\""
+   ]
+  ]
+ ],
+ "Baldur's Gate|5": [
+  "certo",
+  "o agradecimento final na Liga dos Mercadores exige ter ajudado Aldeth e estar no capítulo 5: 5.000 de experiência, 100 peças de ouro e uma espada",
+  [
+   [
+    "aldeth.dlg",
+    "f4 r1 .*\\\"HelpAldeth\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "aldeth.dlg",
+    "f27 IF Global\\(\\\"Chapter\\\",\\\"GLOBAL\\\",5\\) Global\\(\\\"HelpAldeth\\\",\\\"GLOBAL\\\",1\\)"
+   ],
+   [
+    "aldeth.dlg",
+    "f27 r1 .*SW1H03.*GivePartyGold\\(100\\).*AddexperienceParty\\(5000\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate|11": [
+  "certo",
+  "no segundo prazo vencido ele sai e ataca, sempre",
+  [
+   [
+    "minsc.dlg",
+    "f5 r1 .*\\\"Minsc\\\",\\\"GLOBAL\\\",TEN_DAYS"
+   ],
+   [
+    "minscj.dlg",
+    "f512 IF .*Expired\\(\\\"Minsc\\\",\\\"GLOBAL\\\"\\) Global\\(\\\"HelpMinsc\\\",\\\"GLOBAL\\\",1\\)"
+   ],
+   [
+    "minscj.dlg",
+    "f512 r1 .*LeaveParty\\(\\).*Enemy\\(\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate|12": [
+  "certo",
+  "cobra, e no segundo prazo vencido sai do grupo; com Dynaheir morta, não",
+  [
+   [
+    "edwinj.dlg",
+    "f269 IF .*Expired\\(\\\"Edwin\\\",\\\"GLOBAL\\\"\\) Global\\(\\\"FindDynaheir\\\",\\\"GLOBAL\\\",1\\) !Dead\\(\\\"Dynaheir\\\"\\)"
+   ],
+   [
+    "edwinj.dlg",
+    "f269 r1 .*LeaveParty\\(\\)"
+   ]
+  ]
+ ],
+ "Icewind Dale|1": [
+  "em parte",
+  "na primeira chegada ao Passo de Kuldahar, Easthaven sai do mapa e outra área entra no lugar",
+  [
+   [
+    "id2000.bcs",
+    "ID2000_INIT,0\\).*HideAreaOnMap\\([^)]*\\\"ID1000\\\".*RevealAreaOnMap\\([^)]*\\\"ID1100\\\""
+   ]
+  ]
+ ],
+ "Icewind Dale II|3": [
+  "certo",
+  "ele mesmo diz que ajuda uma vez só, e cobra um favor no futuro em troca",
+  [
+   [
+    "41nick.dlg",
+    "f9 IF .*apenas uma vez"
+   ],
+   [
+    "41nick.dlg",
+    "f9 r1 .*\\\"41NickHelp\\\",\\\"GLOBAL\\\",2"
+   ]
+  ]
  ]
 }

@@ -64,14 +64,27 @@ Fonte dos guias: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. 
 
 | Jogo | # | O guia diz | Que se perde | No jogo |
 |---|---|---|---|---|
+| Baldur's Gate | 2 | Pegar a missão da caravana de Kagain e entrar no mapa ao norte de Beregost | A missão "will simply disappear from your journal" | **Em parte:** entrar no mapa com Kagain no grupo avança a missão sozinho; a cobrança dele vence um dia depois |
 | Baldur's Gate | 3 | Emboscada de Silke: atacar os mercadores | Garrick "will refuse to become your companion" | **Certo:** quem atacou os mercadores ouve "Você não é melhor do que a Sra. Silke" e ele vai embora; os dois convites exigem não ter atacado |
+| Baldur's Gate | 4 | Demorar a levar Samuel a Gellana | Samuel morre, sem recompensa. Prazo em dias: não achei | **Certo:** são 3 dias desde que Lena o entrega; no prazo, 500 de experiência, 1 de reputação e uma poção |
+| Baldur's Gate | 5 | Ajudar ou matar Aldeth | A missão da Merchant League "is available only if you helped Aldeth" | **Certo:** o agradecimento final na Liga dos Mercadores exige ter ajudado Aldeth e estar no capítulo 5: 5.000 de experiência, 100 peças de ouro e uma espada |
+| Baldur's Gate | 11 | Minsc no grupo sem resgatar Dynaheir | Minsc lembra aos 10 dias; mais 6, sai e pode atacar | **Certo:** no segundo prazo vencido ele sai e ataca, sempre |
+| Baldur's Gate | 12 | Edwin no grupo sem matar Dynaheir | Edwin lembra aos 10 dias; mais 6, sai | **Certo:** cobra, e no segundo prazo vencido sai do grupo; com Dynaheir morta, não |
 | Baldur's Gate II | 2 | Passar pela estaca de Viconia no Government District e sair do distrito sem soltá-la | Viconia: "the next time you pass by this spot, the fanatics will burn her" | **Em parte:** não é na próxima visita: a fogueira acende 5 rodadas depois da conversa com o fanático, assim que ele vir a equipe, mesmo sem sair do distrito |
 | Baldur's Gate II | 4 | Ter Valygar e Viconia juntos no grupo | Os dois saem e lutam até a morte; só o vencedor volta | **Em parte:** andar com os dois não basta: a luta até a morte só sai na conversa com Oriona, a nobre que corteja Valygar, com Viconia na equipe |
 | Baldur's Gate II | 6 | Ladrão de classe única tenta o lado de Bodhi | Bodhi recusa: "Bodhi won't work with you if you're playing a single-class thief" | **Certo:** Bodhi recebe o ladrão com outra fala e o manda embora |
+| Baldur's Gate II | 9 | Não pagar a cota a Joster (ladrão com guilda) | Bloodscalp retoma a guilda; volta por 4.000 po (não é para sempre) | **Certo:** passado o prazo sem pagar, a guilda é perdida; falando com Renal Escalpo-de-sangue ela volta por 4.000 ou 5.000 peças de ouro, conforme a conversa |
 | Baldur's Gate II | 10 | Paladino demora a socorrer os cavaleiros (Knights in Trouble) | Expulsão da Ordem e perda de Reputação | **Certo:** Demson expulsa: a Ordem se perde de vez |
 | Baldur's Gate II | 11 | Patrulheiro demora a responder ao ataque orc | O posto de protetor e a fortaleza | **Certo:** 3 dias; vencido o prazo com orcs vivos, o cargo e a cabana se perdem |
 | Baldur's Gate II | 12 | Guerreiro (castelo De'Arnise) ignora ou cede a Lord Roenall | Ceder: perde a fortaleza e "won't be allowed to go back inside". Demorar: Roenall vai embora e o recado chega pelo mordomo | **Certo:** 7 dias em cada um dos dois chamados (a enchente e o ataque); vencido, os Roenall tomam o castelo |
+| Baldur's Gate II | 16 | Jaheira amaldiçoada por Ployer | Jaheira morre; "she'll just die again the next day" se ressuscitada | **Em parte:** ela morre, mas o roteiro conta 14 etapas da maldição, não 9 dias |
 | Baldur's Gate II | 17 | Ameaçar Jaheira ou insultar os Harpistas na conversa com Dermin | Jaheira: "you won't see her again" | **Em parte:** em duas das saídas ela larga a equipe, mas vai para a Coroa de Cobre, não some do jogo |
+| Baldur's Gate II | 18 | Demorar na missão de Lissa (Jan) | Jan, Lissa e Jaella somem do jogo | **Em parte:** 10 dias depois de falar com o Escondido, ou 5 se Jan foi sozinho; quem some no roteiro são Lissa e Jaella, não vi Jan sumir junto |
+| Baldur's Gate II | 19 | Adiar o chamado de Cor Delryn (Anomen) | Anomen sai do grupo | **Certo:** cobra uma vez; no segundo prazo vencido sai com raiva do grupo |
+| Baldur's Gate II | 20 | Adiar a cavalaria de Anomen (nível 12) | Anomen sai do grupo | **Certo:** sai do grupo e faz a prova sozinho: vira cavaleiro se Saerk estiver vivo; com Saerk morto, é reprovado e vira caótico e neutro |
+| Baldur's Gate II | 21 | Deixar Anomen se vingar de Farrahd | Reprovado na Ordem, vira Caótico Neutro | **Certo:** reprovado, ele vira caótico e neutro na hora; a prova ainda paga 5.000 de experiência |
+| Baldur's Gate II | 23 | Liberar Keldorn "for good" na missão da família | Keldorn "until Throne of Bhaal, at least" | **Certo:** dispensado de vez, nenhuma conversa dele no BG2 o traz de volta; dar só um dia de folga não tem esse preço |
+| Baldur's Gate II | 24 | Adiar o funeral do pai de Nalia | **Nada:** "you won't really lose anything"; ela volta ao Copper Coronet. Corrige DUET-MISSOES-3 | **Certo:** ela devolve o equipamento, vai sozinha e volta um dia depois na Coroa de Cobre |
 | Baldur's Gate II | 26 | Demorar a entregar Renfeld | Renfeld morre; a recompensa de Rylock fica menor (8.000 XP) | **Certo:** vivo, Rylock paga 14.550 de experiência; morto, 8.000 |
 | Baldur's Gate II | 27 | Matar Prebek antes da missão de Rylock | A recompensa de Rylock ("you won't earn anything") | **Em parte:** com os dois aprendizes já mortos ele dispensa a tarefa e deixa entrar; o que se perde são os 14.500 de experiência dela |
 | Baldur's Gate II | 28 | Falar com Crazy Celvan (Docks) | Celvan foge e some | **Em parte:** só foge na resposta que ameaça fazê-lo em pedacinhos |
@@ -80,11 +93,15 @@ Fonte dos guias: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. 
 | Baldur's Gate II | 32 | Entregar Edwin a Degardan | Edwin | **Certo:** Edwin sai do grupo e vira inimigo; Degardan paga 5.000 moedas depois que ele morre |
 | Baldur's Gate II | 38 | Cidade Sahuagin: matar o príncipe para o rei, ou ajudar o príncipe | Ajudando o príncipe: as Gauntlets of Crushing | **Certo:** entre os dois, só o rei dá as Manoplas de Esmagamento (elas também existem no Black Pits) e a Vara do Poder Real |
 | Baldur's Gate II | 40 | Ust Natha: demorar em uma etapa | A missão; a cidade inteira fica hostil | **Em parte:** são 3 dias na maioria das etapas de Phaere e Solaufein, mas uma dá só 400 segundos do relógio do jogo (1 h 20 min): depois de Phaere dispensar Solaufein, vá direto a ela. Vencido, Phaere aparece, denuncia a equipe e a cidade vira inimiga |
+| Baldur's Gate II | 41 | Dar os ovos verdadeiros ao demônio | Ovos contaminados; missão de Adalon (78.500 XP por personagem) | **Certo:** são 78.500 de experiência para cada um e uma besta mágica; entregar os ovos ao demônio marca a perda |
 | Trono de Bhaal | 2 | Emboscada de Illasera: pegar itens do chão | Itens no chão não vão com você; só o que está nos corpos | **Errado:** a cena copia as pilhas do chão para o Plano de Bolso: o que ficou no chão vai junto |
 | Trono de Bhaal | 3 | Chegar ao Siege Camp | Saradush: "you won't be able to go there anymore" | **Certo:** Saradush sai do mapa e entra a ruína no lugar |
 | Trono de Bhaal | 7 | Matar Abazigal e Sendai antes de ajudar Marlowe | Marlowe e Malla somem; a missão não fecha | **Certo:** vale a ordem que for: na morte do segundo dos dois, Marlowe e Malla somem |
+| Trono de Bhaal | 8 | Proteger os contrabandistas e sair da caverna | A loja de Carras: "you'll only have one chance to shop with them" | **Em parte:** o relógio corre desde a conversa com Carras: um dia depois eles vão embora |
+| Icewind Dale | 1 | Partir de Easthaven com Hrothgar | Easthaven inteira: "you won't be returning here for a long time"; a volta é à cidade meio destruída, no fim | **Em parte:** na primeira chegada ao Passo de Kuldahar, Easthaven sai do mapa e outra área entra no lugar |
 | Icewind Dale | 10 | Entrar em HoW com Hjollder | Só antes de "using those badges" (Mathsorcerer); outro diz nível 9 ou mais. O arquivo antigo fala em 250.000 XP; as duas coisas divergem | **Errado:** não se perde: quem termina o Icewind Dale sem ter feito o Heart of Winter é levado a ele. Antes disso, Hjollder só pede 36.000 de experiência do protagonista (nem nível 9, nem 250.000) |
 | Icewind Dale II | 2 | Demorar no Ice Temple, nível 1 | Os prisioneiros morrem com o tempo | **Certo:** morre um prisioneiro por dia; o primeiro depois de 12 ou de 24 horas de jogo, o último em 4 dias e meio ou em 5 |
+| Icewind Dale II | 3 | Nickademus | Ajuda uma vez só: "He will offer you aid only once" | **Certo:** ele mesmo diz que ajuda uma vez só, e cobra um favor no futuro em troca |
 
 ## Só nos guias, não conferido no jogo
 
@@ -95,16 +112,11 @@ Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
 | 1 | Sair de Candlekeep com Gorion | Candlekeep até o cap. 6; "finished all the quests and bought everything" antes | Antes de aceitar sair | [Certo] |
-| 2 | Pegar a missão da caravana de Kagain e entrar no mapa ao norte de Beregost | A missão "will simply disappear from your journal" | Antes de entrar em AR2800 (BG2800) | [Certo] |
-| 4 | Demorar a levar Samuel a Gellana | Samuel morre, sem recompensa. Prazo em dias: não achei | "if you take too long" | [Certo] |
-| 5 | Ajudar ou matar Aldeth | A missão da Merchant League "is available only if you helped Aldeth" | Na escolha da floresta | [Certo] |
 | 6 | Falar com Duke Eltan (fim do cap. 5) | A cidade: "you are teleported directly"; terminar a cidade antes | Antes da conversa | [Certo] |
 | 7 | Cap. 6: descer às catacumbas | Candlekeep: "you won't be able to come back in Candlekeep after this point" | Antes do quartel (ponto 6) | [Certo] |
 | 8 | Sair das catacumbas | As catacumbas | Antes de subir | [Provável] |
 | 9 | Coroação (cap. 7) | O palácio e o saque do 1º andar | Antes da coroação | [Provável] |
 | 10 | Matar Sarevok | Fim do BG1; na EET segue para o SoD. As notas da EET dizem que as áreas antigas não fecham; se as missões ainda funcionam: não achei | Antes da luta | [Provável] |
-| 11 | Minsc no grupo sem resgatar Dynaheir | Minsc lembra aos 10 dias; mais 6, sai e pode atacar | Até falar com Dynaheir | [Provável] |
-| 12 | Edwin no grupo sem matar Dynaheir | Edwin lembra aos 10 dias; mais 6, sai | Até Dynaheir morrer | [Provável] |
 | 13 | Outros prazos de companheiro: Jaheira/Khalid e Xzar/Montaron (Nashkel, 4 dias × "10 dias?"), Kivan (5 dias após o lembrete), Eldoth (24 h na cidade), Faldorn/Yeslick (~1 semana) | O companheiro sai (se volta: as fontes não dizem) | Ver o arquivo | [Provável]/[Palpite] |
 | 14 | As outras escolhas exclusivas do BG1 (Tenya × pescadores, Gervisse × Voltine, Ramazith × Abela, Nib × Gallor, Prism × Greywolf etc.) | A outra metade | Ver o arquivo | [Provável] |
 
@@ -133,18 +145,10 @@ Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 | 5 | Pagar a Gaelan Bayle (Ladrões das Sombras) ou aceitar Bodhi | Os trabalhos do outro lado. Gaelan: 45.000 XP por personagem; Bodhi: 36.750 XP e o Rifthome Axe +3. Imoen volta dos dois jeitos | Pagar a taxa (20.000 po, depois 15.000) "will end the chapter" | [Certo] |
 | 7 | Ficar com Bodhi sendo ladrão com guilda | A guilda de Mae'Var: "If you side with Bodhi… you'll lose the guildhall" | Escolha do fim do cap. 2 | [Certo] |
 | 8 | Ficar com os Ladrões das Sombras | A visita ao estado de Vulova (só existe numa missão de Bodhi) | Escolha do fim do cap. 2 | [Certo] |
-| 9 | Não pagar a cota a Joster (ladrão com guilda) | Bloodscalp retoma a guilda; volta por 4.000 po (não é para sempre) | 5 dias depois de Joster aparecer | [Certo] |
 | 13 | Guerreiro irrita demais o povo do castelo | Revolta: perde o acesso à fortaleza | Qualquer momento | [Certo] |
 | 14 | Bardo recusa o papel de Zaren na estreia | O teatro fecha (Samuel Thunderburp compra) | Na estreia. Demorar ao chamado de Meck só baixa a qualidade | [Certo] |
 | 15 | Outras fortalezas perdidas por conselho ruim (clérigo, Glinden) | A fortaleza | Na avaliação, 2-3 dias depois | [Provável] |
-| 16 | Jaheira amaldiçoada por Ployer | Jaheira morre; "she'll just die again the next day" se ressuscitada | 9 dias; a cura ainda leva 24 h | [Certo] |
-| 18 | Demorar na missão de Lissa (Jan) | Jan, Lissa e Jaella somem do jogo | 10 dias | [Certo] |
-| 19 | Adiar o chamado de Cor Delryn (Anomen) | Anomen sai do grupo | 2 dias (aviso) + 3 dias | [Certo] |
-| 20 | Adiar a cavalaria de Anomen (nível 12) | Anomen sai do grupo | 2 dias (aviso) + 3 dias | [Certo] |
-| 21 | Deixar Anomen se vingar de Farrahd | Reprovado na Ordem, vira Caótico Neutro | Na escolha da casa Delryn | [Certo] |
 | 22 | Adiar a visita à casa de Keldorn | Ele vai sozinho; o GB não lista outra perda | 4 dias (aviso) + 3 dias | [Certo] |
-| 23 | Liberar Keldorn "for good" na missão da família | Keldorn "until Throne of Bhaal, at least" | Na conversa | [Certo] |
-| 24 | Adiar o funeral do pai de Nalia | **Nada:** "you won't really lose anything"; ela volta ao Copper Coronet. Corrige DUET-MISSOES-3 | 3 dias (aviso) | [Certo] |
 | 29 | Armadura de carne humana (Fael) | Fael foge (se denunciado ou quando os magos chegam, 4 dias depois) | 4 dias | [Provável] |
 | 33 | Matar TorGal antes de saquear as cabeças (Mangual das Eras) | As cabeças dos guerreiros não saqueadas | Antes de TorGal morrer | [Provável] |
 | 34 | Tirar Haer'Dalis do grupo antes da 2ª parte da Prisão Planar | A gema e a missão | Até entrar na 2ª parte | [Provável] |
@@ -152,7 +156,6 @@ Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 | 36 | Recusar Saemon em Spellhold e sair pelo portal de Irenicus | Brynnlaw ("you won't see Brynnlaw again"), o navio, a cidade Sahuagin e a missão da guerra civil | Na saída de Spellhold | [Certo] para Brynnlaw; [Provável] para a cidade Sahuagin |
 | 37 | Encontro com Ason em Brynnlaw | Ason some depois do encontro ou da missão de Ginia | Uma visita | [Certo] |
 | 39 | Descer da cidade Sahuagin ao Underdark (corda mágica) | A cidade Sahuagin: "This is a one-way exit" | Antes de descer | [Certo] |
-| 41 | Dar os ovos verdadeiros ao demônio | Ovos contaminados; missão de Adalon (78.500 XP por personagem) | Na troca | [Certo] |
 | 42 | Sair do Underdark para a superfície | Ust Natha fecha; o resto do Underdark reabre pela caverna do mapa Underdark Exit. Itens vendidos aos drow se perdem; adamantina pode virar pó | Antes de subir | [Certo] para a volta ao Underdark (Almar); [Provável] para o resto (fórum) |
 | 43 | Recusar Drizzt no cap. 6 | Fim de jogo: "you'll get a Gameover" | Na conversa | [Certo] |
 | 44 | Entrar em Suldanessellar | "Entering Suldanessellar will end the chapter." Relato de 2020: depois de sair, não deu para voltar à cidade (o autor suspeita de defeito ligado à North Forest) | Antes de dar a Rhynn Lanthorn a Elhan | [Certo] para o fim do capítulo; [Palpite] para a volta |
@@ -166,7 +169,6 @@ Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 | 4 | O mesmo | As missões de Saradush não terminadas (Mateo, Lazarus, Tazit, Farielle etc.) | Idem | [Palpite] |
 | 5 | Em Saradush, ficar do lado dos soldados contra os elfos ("here to watch the fun") | −1 Reputação; Aerie e Jaheira saem; Keldorn e Mazzy saem e atacam | Na cena | [Certo] |
 | 6 | Matar a condessa Santele | Jaheira sai para sempre. A página de Saradush aberta hoje não fala disso | — | [Provável] |
-| 8 | Proteger os contrabandistas e sair da caverna | A loja de Carras: "you'll only have one chance to shop with them" | Antes de sair | [Certo] |
 | 9 | Ter matado Azothet e Ur-Gothoz no SoA (Dorn) | A missão de Dorn no ToB não começa | Escolha do SoA | [Certo] |
 | 10 | Atacar Szass Tam (Neera) | A missão de Neera falha. Sair da área de espera fecha as lojas dela ("You won't be able to return") | Na conversa; antes de sair | [Certo] |
 | 11 | Hexxat: aceitar Korkorran, ou forçá-la a recusar Larloch | Hexxat morre; no caso Larloch, perde o equipamento dela | No próximo descanso | [Certo] |
@@ -177,7 +179,6 @@ Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
-| 1 | Partir de Easthaven com Hrothgar | Easthaven inteira: "you won't be returning here for a long time"; a volta é à cidade meio destruída, no fim | Antes de falar com Hrothgar depois de Pomab | [Certo] |
 | 2 | Não entregar a lâmina quebrada de Aihonen a Jhonen na 1ª visita | A Restored Blade no fim | Antes de sair de Easthaven | [Certo] |
 | 3 | Entrar na caverna do iéti antes de aceitar Kresselack | O encontro com Lysan: "you will only battle some Yeti" | Antes de entrar na caverna | [Certo] |
 | 5 | Desmascarar os sacerdotes (Olho do Dragão, nível 4) | As lojas de Geelo e Sharra | Antes de desmascarar | [Certo] |
@@ -192,7 +193,6 @@ Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
 | 1 | Partir no dirigível de Oswald (cap. 1 → 2) | Targos: Valin avisa "to be prepared not to return to Targos". Antes: Phaen, Elytharra, saque, braehg | Antes do voo | [Certo] |
-| 3 | Nickademus | Ajuda uma vez só: "He will offer you aid only once" | Na conversa | [Certo] |
 | 4 | Sair do Ice Wall para o cap. 3 | As encomendas de Oswald e Zack: "you wont get another chance" | Antes de sair | [Certo] |
 | 5 | Deixar a Wandering Village | "You don't need to return to this map"; comprar as poções de Venla antes | Antes de seguir | [Certo] |
 | 6 | Descer de corda no poço das Ice Lakes | Wandering Village, Fell Wood, Cold Marshes. A página aberta hoje não fala da descida | Antes da corda | [Provável] |

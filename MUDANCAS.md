@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P19: dez falas do Icewind Dale 2 para a próxima montagem ("No." virou Nº ou Número; mongez)
+- P289: prefixo uvj (uvn era de 114 magias nossas) e compra por convidado contada
+- P289: partida da volta; aceita_tinta le todos os movimentos
+- P289: componente 1970, os itens do Norte a venda (falta a partida); P295 a P300 registrados
 - P104: reguas dos corpos respeitam split_bams e o arquivo que toca cada ciclo; P289 aprovado pelo Rafael
 - Univo P285: 19 casos dos guias lidos no jogo, com evidência reconferida a cada geração
 - P104: motivos de escopo dos 16 corpos, com prova por programa de que nada antigo mudou (figuras inclusive)

@@ -1357,6 +1357,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~neeraj.dlg~ @3
 INCLUDE ~univo_eet/lib/neera_convidada.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P289 (Rafael, 27/12: "eu aprovo todos eles"): o que so existe nos dois Icewind Dale e nao veio na volta aparece a venda no resto da saga. Depois de tudo o que mexe em item, texto e unicos (300, 830). Prova: test_gerar_itens_do_norte.py e provar_norte.py
+BEGIN @1546 DESIGNATED 1970 LABEL ~univo_eet-itens-do-norte~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~iw6001.bcs~ @3
+
+INCLUDE ~univo_eet/lib/itens_do_norte.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

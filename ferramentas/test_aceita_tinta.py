@@ -92,6 +92,8 @@ class Falso:
         faixa = {"WPLS1INV": [b"\4", bytes([64] * 50 + [4] * 5)], "WQLS1G1": [b"\4", bytes([64] * 50 + [52] * 9)], "WPLH0INV": [b"\0"], "WQLH0G1": [b"\0"]}
         for i in range(1, 5):
             faixa[f"CHMB{i}G1"] = [b"\4", bytes([40] * 30 + [76] * 30 + [64] * 30 + ([4] * 30 if i < 4 else []))]
+        faixa["CHMB1SS"] = [b"\4", bytes([16] * 90 + [28] * 30)]  # cores com o numero trocado
+        faixa["CHMB1A1"] = faixa["CHMB1G1"]
         self.b = {(n, 1000): b"BAM V1  " + n.encode() for n in faixa}
         self.q, self.torto = faixa, torto
         self.b["5000", self.INI] = ini.encode()
@@ -148,6 +150,12 @@ def test_levanta_acusa():
     assert [x[:3] for x in mede()["achados"]] == [("NÃO SEGURA", "COTA4", "4A"), ("SEM DESENHO", "ELMO", "H0")]
     assert ("CORPO", "5000", "", "cor falsa desligada no INI") in mede(ini="false_color=0")["achados"]
     assert "WPLS1INV" in [x[1] for x in mede(torto=("WPLS1INV",))["achados"] if x[0] == "FORA DO PADRÃO"]
+
+
+def test_levanta_le_os_outros_movimentos_do_corpo():
+    """a funda do vampiro (Y16B1SS) tinha as cores trocadas e o programa so lia o G1"""
+    assert [x[1] for x in mede(torto=("CHMB1SS", "CHMB1A1"))["achados"] if x[0] == "FORA DO PADRÃO"] == ["CHMB1SS"]
+    assert "FORA DO PADRÃO" not in [x[0] for x in mede()["achados"]]
 
 
 def test_separa_so_perdoa_o_mesmo_achado_no_mesmo_item():

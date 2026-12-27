@@ -21,10 +21,15 @@ DOC = """| BG1 | Ferraria (`taerum`) | 1 |
 OUT = [{"arquivo": "udagg2a", "loja": "taerum", "encomenda": False, "frase": "Saiu do Norte.", "lugar": "Vale"}, {"arquivo": "beetshld", "loja": "", "encomenda": True, "frase": "x", "lugar": "y"}]
 
 
-def itm(texto, preco=10):
-    d = bytearray(0x72)
+def itm(texto, preco=10, cita="udagg2a", op=324):
+    d = bytearray(0x72 + 48)
     struct.pack_into("<I", d, 0x34, preco)
+    struct.pack_into("<i", d, 0x50, -1)
     struct.pack_into("<i", d, c.DESC, texto)
+    struct.pack_into("<IHI", d, 0x64, 0x72, 0, 0x72)
+    struct.pack_into("<HH", d, 0x6E, 0, 1)
+    struct.pack_into("<H", d, 0x72, op)
+    d[0x72 + 20:0x72 + 28] = cita.encode().ljust(8, b"\0")
     return bytes(d)
 
 
@@ -48,11 +53,13 @@ class L:
         return [n[:-4] for n in self.a if n.endswith("_" + e)]
 
 
-SEM = L(["Era de um rei.", "Escudo."], udagg2a_itm=itm(0), beetshld_itm=itm(1), taerum_sto=sto("sw1h01"))
+EXCL, DICA = "2DA V1.0\n0\n V\nudagg2a 1\n", "2DA V1.0\n-1\n A B\nudagg2a 7 8\n"
+SEM = L(["Era de um rei.", "Escudo."], udagg2a_itm=itm(0), beetshld_itm=itm(1), taerum_sto=sto("sw1h01"), itemexcl_2da=EXCL.encode(), tooltip_2da=DICA.encode())
+DE = {"udagg2a": "uvn007"}
 
 
-def com(texto="Era de um rei.\n\nSaiu do Norte.", preco=10, escudo="Escudo.", loja=("sw1h01", "udagg2a")):
-    return L([texto, escudo], udagg2a_itm=itm(0, preco), beetshld_itm=itm(1), taerum_sto=sto(*loja))
+def com(texto="Era de um rei.\n\nSaiu do Norte.", preco=10, original=0, loja=("sw1h01",), cita="uvn007", excl="uvn007 1\n", dica="uvn007 7 8\n"):
+    return L(["Era de um rei.", "Escudo.", texto], udagg2a_itm=itm(original), uvn007_itm=itm(2, preco, cita), beetshld_itm=itm(1), taerum_sto=sto(*loja), itemexcl_2da=(EXCL + excl).encode(), tooltip_2da=(DICA + dica).encode())
 
 
 def test_documento_e_lista():
@@ -64,9 +71,20 @@ def test_documento_e_lista():
     assert "agora em ribald" in c.lista([{**certo[2], "loja": "ribald"}, *OUT], (vende, fora))[0]
 
 
-def test_itens_e_lojas():
-    assert c.itens(OUT, SEM, com()) == [] and c.lojas({"beetshld"}, SEM, com()) == []
-    for ruim, diz in ((com("Era de uma rainha. Saiu do Norte."), "original mudou"), (com("Era de um rei."), "esperava a frase"), (com("Era de um rei. Saiu do Norte. Saiu do Norte."), "esperava a frase"),
-                      (com(preco=11), "alem da descricao"), (com(escudo="Escudo. Saiu do Norte."), "fora da venda")):
-        assert any(diz in x for x in c.itens(OUT, SEM, ruim)), diz
+def test_copias_do_tph():
+    assert c.copias('  ~uvn007 udagg2a 1550~\n// ~uvn008 x 1~\n  PATCH_FOR_EACH uv_l IN ~uvn007 udagg2a~ ~uvn012 cdx~ BEGIN\n    AddStoreItem("ribald","uvn012",1,1)\n  ~uvn012 CDX 1551~') == {"udagg2a": "uvn007", "cdx": "uvn012"}
+
+
+def test_magia_com_o_mesmo_nome_fica():
+    sem, igual = (L(x.t, **x.a, **({"udagg2a_spl": b""} if m else {})) for x, m in ((SEM, True), (com(cita="udagg2a"), True)))
+    assert c.itens(OUT, sem, igual, DE) == [] and c.itens(OUT, SEM, igual, DE)
+
+
+def test_itens_tabelas_e_lojas():
+    assert c.itens(OUT, SEM, com(), DE) == [] and c.tabelas(SEM, com(), DE) == [] and c.lojas({"beetshld"}, SEM, com()) == []
+    for ruim, diz in ((com("Era de uma rainha. Saiu do Norte."), "texto original mudou"), (com("Era de um rei."), "esperava a frase"), (com("Era de um rei. Saiu do Norte. Saiu do Norte."), "esperava a frase"),
+                      (com(preco=11), "alem da descricao"), (com(original=2), "o original mudou"), (com(cita="udagg2a"), "ainda cita o original")):
+        assert any(diz in x for x in c.itens(OUT, SEM, ruim, DE)), diz
+    assert c.itens(OUT, SEM, com(), {}) == ["udagg2a: a venda e sem copia"] and "com copia" in c.itens(OUT, SEM, com(), {**DE, "beetshld": "uvn008"})[0]
+    assert len(c.tabelas(SEM, com(excl=""), DE)) == 1 and len(c.tabelas(SEM, com(dica="uvn007 7 9\n"), DE)) == 1
     assert c.lojas({"beetshld"}, SEM, com(loja=("sw1h01", "beetshld"))) == ["taerum: vende a encomenda beetshld"]

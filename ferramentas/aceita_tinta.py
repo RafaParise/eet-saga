@@ -98,6 +98,13 @@ def ficha(classe, partes, efs):
     return {p: "cor própria" if p in propria else "da pessoa" for p in sorted(partes)}, sorted(brilho & set(partes))
 
 
+def mesma_divisao(corpo, golpe, folga=0.2):
+    """o golpe divide os pontos entre as 7 partes como o corpo parado, com `folga`? (medido: irmaos diferem ate 0,07)"""
+    if not golpe or not sum(golpe) or not sum(corpo):
+        return False
+    return all(abs(x / sum(corpo) - y / sum(golpe)) <= folga for x, y in zip(corpo, golpe))
+
+
 class Desenhos:
     def __init__(self, j, cor, cob):
         self.j, self.cor, self.cob, self.nomes = j, cor, cob, j.nomes(cob.BAM)
@@ -120,6 +127,15 @@ class Desenhos:
         except (ValueError, struct.error, zlib.error, KeyError, IndexError):
             self.paletas[b"ilegivel"].add(n)
             return None
+
+    def so_paleta(self, n):
+        """guarda so a paleta, sem pesar o desenho: os outros movimentos de um corpo sao milhares (27/12/2026: so o G1 era lido, e a funda do vampiro, Y16B1SS, passou com as cores trocadas)"""
+        try:
+            b = self.cor.abre(self.j.pega(n, self.cob.BAM))
+            o = struct.unpack_from("<I", b, 16)[0]
+            self.paletas[b[o:o + 1024][FAIXAS] if b[:8] == b"BAM V1  " else b[:8]].add(n)
+        except (ValueError, struct.error, zlib.error, KeyError, IndexError):
+            self.paletas[b"ilegivel"].add(n)
 
     def fora(self):
         """os desenhos que não têm a paleta da maioria"""
@@ -146,6 +162,7 @@ def levanta(j, cor, cob):
     cs = corpos_ini(j, cob)
     corpo = {}  # nível de armadura: partes que o corpo da maioria mostra
     niveis = collections.defaultdict(list)
+    lidos, movimentos, outros = set(), {}, []
     for c, (tipo, liga, pre) in cs.items():
         if not liga:
             achados.append(("CORPO", c, "", "cor falsa desligada no INI"))
@@ -153,6 +170,11 @@ def levanta(j, cor, cob):
             v = d.le(p + "G1", 99)  # os primeiros ciclos do corpo novo são quadros vazios de 1 ponto
             if v:
                 niveis[i].append(set(aparecem(v)))
+                lidos.add(p + "G1")
+                movimentos[p] = v
+    for n in sorted(x for x in d.nomes if len(x) > 6 and any(x[:k] in movimentos for k in (4, 5, 6)) and x not in lidos):
+        d.so_paleta(n)
+        outros.append(n)
     for i, vs in niveis.items():
         corpo[i] = {p for p in range(7) if 2 * sum(p in v for v in vs) > len(vs)}
     for n in sorted(j.nomes(cob.ITM)):
@@ -189,7 +211,11 @@ def levanta(j, cor, cob):
     usados = collections.defaultdict(list)
     for n, f in itens.items():
         usados[f["letras"]].append(n)
-    for x in sorted(d.fora()):
+    fora = d.fora()
+    for n in outros:  # tabela diferente com os pontos nas faixas certas nao muda nada: com cor falsa o motor troca a tabela pelas cores da pessoa (23 assim, medidos em 27/12/2026)
+        if n in fora and mesma_divisao(movimentos[next(n[:k] for k in (6, 5, 4) if n[:k] in movimentos)], d.le(n, None)):
+            fora.discard(n)
+    for x in sorted(fora):
         achados.append(("FORA DO PADRÃO", x, "", "paleta diferente da cor falsa da maioria"))
     return {"itens": itens, "achados": achados, "partes": vistos, "corpo": corpo, "corpos": len(cs), "desenhos": sum(map(len, d.paletas.values())), "sem boneco": conta}
 

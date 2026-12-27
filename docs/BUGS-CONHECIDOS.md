@@ -96,3 +96,4 @@ Só começado: as três extensões do The-Gate-Project, a `IWD_EET_Integration` 
 - **EE_Fixpack 255, iwdification 46, Thrown Hammers 6 e 7:** consertados no mesmo componente. No executável, a força entra no dano com a marca 1 ou 4 e no acerto com a 1 ou 8.
 - **Não atingem a saga:** EE_Fixpack 305, 288 e 277, IWD_EET_End 14, Unfinished Business 66 e 37. O motivo de cada um está em `bugs-conhecidos.json`.
 - **Seguem abertos:** EE_Fixpack 270 (1610), 266 e 171, Banter Pack 2, MSFM 5 e BGGO 13.
+- **Do jogo original, sem conserto nosso (medido pelo univo-core, 27/12/2026):** ferir um duque na luta do palácio (fim do BG1) estraga a cena: na sala, morte em 1 a 3 minutos; quem escapa fica sem o fim do BG1. Remédio: carregar o save de antes da luta e não atingir os duques com magia de área.

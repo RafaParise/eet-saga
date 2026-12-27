@@ -164,3 +164,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1940 | Apertar Escape na viagem a Icewind Dale não congela mais o jogo na tela preta |
 | 1950 | O convidado morto volta a aceitar clique no retrato, e o templo pode ressuscitá-lo |
 | 1960 | A Neera convidada volta a conversar e continua convidada depois de morrer, para o templo poder trazê-la |
+| 1970 | O que ficou no Vale do Vento Gelado aparece à venda no resto da saga, em lojas certas e com a história de como saiu do Norte |
