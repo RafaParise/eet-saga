@@ -73,7 +73,7 @@ def comparar(copia, destino, caso):
     if None in gams:
         return [*ruim, "sem save"]
     tem = olha(q.protagonista(gams[0]))
-    quer = olha(q.protagonista((BASE / "BALDUR.gam").read_bytes()) if caso == "save" else q.ficha_do_chr((copia / "characters/OBBLADE.chr").read_bytes()))
+    quer = olha(q.protagonista((BASE / "BALDUR.gam").read_bytes()) if caso == "save" else q.ficha_do_chr(next(x for x in (copia / "characters").iterdir() if x.name.lower() == "obblade.chr").read_bytes()))
     if caso == "cabelo":
         t = next(x for x in (copia / "override").iterdir() if x.name.upper() == "M_UVAPAD.LUA").read_text()
         cor = [int(x) for x in re.search(r"uvPaleta = \{([^}]*)\}", t)[1].split(",")][25 * (CABELO[0] - 1) + CABELO[1] - 1]

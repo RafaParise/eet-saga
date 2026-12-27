@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Importado era da prova; convite com a biblioteca em apuracao (P33)
 - Bateria em jogo na montagem final: 81 provas em duas cópias, na fila de vagas e com as bibliotecas
 - O 1940 fica
 - Onde ler as viagens e as 23 provas
