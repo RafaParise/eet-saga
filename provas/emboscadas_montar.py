@@ -127,8 +127,9 @@ def preco_da(contas, somas=(6, 18, 30)):
 
 def ler_baf(jogo, nomes):
     """{área: roteiro em texto}, tirado do jogo pelo WeiDU, pela pasta de atalhos: direto na candidata cada roteiro passava de 110 s (weidu_leitura.py)"""
-    with weidu_leitura.jogo(jogo) as j:
-        r = weidu_leitura.ler(j, [f"{n}.bcs" for n in nomes])
+    recursos = [f"{n}.bcs" for n in nomes]
+    with weidu_leitura.jogo(jogo, recursos) as j:
+        r = weidu_leitura.ler(j, recursos)
     return {n: r[f"{n}.BAF".upper()].decode("latin1") for n in nomes if f"{n}.BAF".upper() in r}
 
 

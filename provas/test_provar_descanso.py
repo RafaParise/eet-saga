@@ -12,8 +12,18 @@ def test_recusado_e_o_que_nao_anda_o_relogio():
     assert len(d.ler("\n".join(log.splitlines()[:10]))) == 9
 
 
-def test_so_o_parado_mexe_no_giro():
-    assert "UVQGIRO" not in str(d.fases("ligado")) and str(d.fases("parado")).count("UVQGIRO") == 1
+def test_cada_caso_mexe_so_no_que_diz():
+    tem = {c: str(d.fases(c)) for c in d.CASOS}
+    assert [c for c in d.CASOS if "UVQGIRO" in tem[c]] == ["parado", "semguia"] and [c for c in d.CASOS if d.RUA in tem[c]] == ["rua"]
+
+
+def test_o_guia_fica_mudo_e_o_resto_do_roteiro_igual(tmp_path):
+    jogo = d.Path.home() / "Jogos/_prova-p35"
+    novo = d.sem_guia(jogo, [d.CASA.lower(), d.INICIO])
+    vazio = tmp_path / "v.tph"
+    vazio.write_text("")
+    for n, (_b, antes) in d.rc.consertar(jogo, vazio, [d.CASA.lower(), d.INICIO]).items():
+        assert antes.count('!Global("UVLUGAR"') == 1 and novo[f"{n}.bcs"].count(b"UVLUGAR") == 1
 
 
 def test_nenhuma_espera_passa_de_40_segundos():

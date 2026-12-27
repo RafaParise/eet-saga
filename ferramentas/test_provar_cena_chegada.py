@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -38,6 +39,13 @@ def test_a_varredura_aperta_um_escape_por_vez_cada_vez_mais_tarde():
     assert x.count("tecla:Escape") == 3 and [z for z in x.split() if z.startswith("espera")] == ["espera:0.01", "espera:0.26", "espera:0.51"]
 
 
+def test_o_relogio_da_fala_e_o_do_motor_de_verdade():
+    """26/12: o motor da prova_rapida chama de uvD a funcao que despeja tabela e de uvDito o relogio; o meu falso dizia outra coisa, e a partida parou na conversa"""
+    motor = c.p.lua({"x": []})
+    assert "uvDito = t" in motor and "function uvD(" in motor
+    assert "uvDito" in c.LUA and not re.search(r"\buvD\b", c.LUA)
+
+
 def test_a_vez_so_conta_com_a_conversa_desta_vez(tmp_path):
     """logo depois do LoadGame a variavel ainda vale 1, da vez passada"""
     roda = tmp_path / "x.lua"
@@ -49,7 +57,7 @@ function Infinity_GetClockTicks() return 0 end
 function uvLe() return sabe end
 function uvLog(x) saiu[#saiu + 1] = x end
 function uvFala() end function uvTick() end
-uvD = 0
+uvDito = 0
 loadScreen = {{LoadGame = function() end}}
 {c.LUA}
 local fs = {{{corpo}}}

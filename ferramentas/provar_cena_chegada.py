@@ -28,7 +28,7 @@ LUA = """
 local fala, tique, pulso, fora, vez, adeus = uvFala, uvTick, 0, 0, 0, 0
 function uvFala() if not uvFalou then uvFalou = true vez = vez + 1 uvLog('fala ' .. vez) end
   local q = worldPlayerDialogChoices and worldPlayerDialogChoices[#worldPlayerDialogChoices]
-  local ouviu = q and string.find(q.text, 'logo') and Infinity_GetClockTicks() - uvD >= 700  -- e neste chamado que o motor da o "Ate logo"
+  local ouviu = q and string.find(q.text, 'logo') and Infinity_GetClockTicks() - uvDito >= 700  -- e neste chamado que o motor da o "Ate logo"
   local r = fala()
   if ouviu then adeus = Infinity_GetClockTicks() uvLog('adeus ' .. vez) end
   return r

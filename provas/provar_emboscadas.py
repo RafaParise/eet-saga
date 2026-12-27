@@ -26,8 +26,9 @@ from lojas_itens import Leitor  # noqa: E402
 
 
 def compilados(copia, pasta, areas):
-    with weidu_leitura.jogo(copia) as j:
-        r = {n.lower(): b for n, b in weidu_leitura.ler(j, [str((pasta / f"{a}.baf").resolve()) for a in areas]).items() if n.endswith(".BCS")}
+    textos = [str((pasta / f"{a}.baf").resolve()) for a in areas]
+    with weidu_leitura.jogo(copia, textos) as j:
+        r = {n.lower(): b for n, b in weidu_leitura.ler(j, textos).items() if n.endswith(".BCS")}
     if set(r) != {f"{a}.bcs" for a in areas}:
         raise SystemExit(f"não compilaram: {sorted({f'{a}.bcs' for a in areas} - set(r))}")
     return r

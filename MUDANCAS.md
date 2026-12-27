@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Pontos_sem_volta: que passagem não tem volta e o que os roteiros fecham no mapa, lido do jogo (P284, P285)
+- Bloco 90: emboscadas ainda sem prova, prazo de leitura
+- P286: falas do Maladernoth reescritas, com fonte de cada fato; espera a aprovacao do Rafael
+- Provar_cena_chegada: o relógio da fala e o uvDito do motor, e o teste confere no motor de verdade
 - Provar_estresse_feiticos andar: a equipe inteira anda, julgada pela posição no save (P180); falta a partida que confirma
 - Provar_cena_chegada --varre: um Escape por chegada, em instantes diferentes depois do adeus (P50)
 - P286: tom das falas do mago a decidir; direcao de ator em ingles nas falas da Visionaria (P19)
