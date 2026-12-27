@@ -14,15 +14,23 @@ import provar_volta_curta as c
 import provar_saida_convidado as sc  # noqa: E402  (a EET ja esta no caminho)
 
 E = t.r.eval_
+INIMIGO = "GNOLL"  # aguenta alguns golpes; o nome do roteiro e o do arquivo
 # a estrada diante da estalagem de Candelaria, onde o save-base comeca; MoveToOffset nao tira o protagonista do lugar (desp/012+g+b, 27/12, 3h42)
 ANDA = " ".join(E(f"ActionOverride(Player{i},MoveToPoint([{1370 + 20 * i}.{520 + 12 * i}]))") for i in range(1, 6))
 
 
-def fases(donos, convidados, tela, longe=False, sai_quem="KIVAN"):
+def fases(donos, convidados, tela, longe=False, sai_quem="KIVAN", onde=""):
     x = [f for f in c.fases(donos, convidados, kivan=True) if "ID1006" not in f[1] and "na taverna" not in f[1] and "StartCutScene" not in f[1] and "uvLog('fim')" not in f[1]]
     # a janela abre pela ficha do personagem; tudo no mesmo passo, porque o relogio da prova so anda na tela do mundo
     sai = [(2500, "e:SelectEngine(characterScreen) characterScreen:OnReformPartyButtonClick()"), (1500, "uvLog('sai.') uvFalas = 0 uvSai('" + sai_quem + "')"), (1500, "worldScreen:OnPickPartyDoneButtonClick()")] if tela else [(1500, "uvLog('sai.') uvFalas = 0 " + E(f'ActionOverride("{sai_quem}",LeaveParty())'))]
     perto = E(f'ActionOverride("{sai_quem}",JumpToObject(Player1))') + " game:SelectAll() game:CenterOnGroupLeader()"  # sem isto ele nasce do outro lado do castelo e ainda vem andando (desp/012, 27/12)
+    # as duas condicoes da sessao da EET (27/12, 09h45): em combate a conversa espera a luta acabar; dentro do Icewind Dale ela nao vem
+    antes = {"": [], "combate": [(2500, " ".join(f"C:CreateCreature('{INIMIGO}')" for _ in range(2)) + " " + " ".join(E(f'ActionOverride("UVT{i}",Attack("{INIMIGO}"))') for i in range(3)))], "norte": [(12000, "C:MoveToArea('ID1000')"), (3000, perto)]}[onde]
+    if onde == "combate":
+        return [*x, (3000, perto), (4000, "uvLog('junto.')"), *antes, *sai, (6000, "uvLog('luta ' .. uvFalas .. '.') " + " ".join([E(f'Kill("{INIMIGO}")')] * 2)), (1000, E(f'Kill("{INIMIGO}")')), (14000, "uvLog('esperou.')"),
+                (1000, "uvLog('anda ' .. uvFalas .. '.')"), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
+    if onde == "norte":
+        return [*x, *antes, (4000, "uvLog('junto.')"), *sai, (12000, "uvLog('esperou.')"), (1000, "uvLog('anda ' .. uvFalas .. '.')"), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
     return [*x, *([(6000, E("ActionOverride(Player1,MoveToPoint([1370.520]))"))] if longe else []), (3000, perto), (4000, "uvLog('junto.')"), *sai, (8000, "uvLog('esperou.')"), (9000, "uvLog('anda ' .. uvFalas .. '.') " + ANDA), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
 
 
@@ -33,7 +41,9 @@ def lua(*a):
 PASSOS = "log:UVREF.junto[.] foto:junto log:UVREF.sai[.] espera:4 foto:saiu log:UVREF.falas foto:fim"
 
 
-def julgar(log):
+def julgar(log, onde=""):
+    if onde == "combate" and "UVREF falas " in log and "UVREF luta 0." not in log:
+        return "ABRIU NO MEIO DA LUTA"
     if "UVREF sai." not in log or "UVREF falas " not in log:
         return "SEM PROVA: a partida nao chegou ao fim"
     if "UVREF escolha " in log and "UVREF tirou " not in log or "UVREF vaga " in log:  # ate 27/12, 9h, tirava a vaga 5, vazia: "pela tela, NAO ABRIU" era o Kivan ainda na equipe
@@ -52,13 +62,16 @@ def main(argv=None):
     ap.add_argument("--tela", action="store_true")
     ap.add_argument("--longe", action="store_true", help="o protagonista se afasta dos outros antes: separa o aperto (nove corpos em volta) de defeito")
     ap.add_argument("--sai", default="KIVAN", help="quem sai; com --convidados, MINSC ou DYNAHEIR saem como CONVIDADOS")
+    ap.add_argument("--onde", default="", choices=["", "combate", "norte"])
     ap.add_argument("--base", type=Path, default=t.BASE)
     ap.add_argument("--equipe", type=Path, default=t.equipe())
     a = ap.parse_args(argv)
-    t.p.jogar(a, lua(a.donos, a.convidados, a.tela, a.longe, a.sai), (t.v.ABRE + PASSOS).split(), 4)
-    r = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"))
-    print(f"familiares de {a.donos or 'ninguem'}, convidados {'sim' if a.convidados else 'nao'}, {'pela tela' if a.tela else 'por comando'}{', longe do grupo' if a.longe else ''}, sai {a.sai}: {r}")
-    return {"abriu sozinha": 0, "abriu quando o protagonista andou": 0, "NAO ABRIU": 1}.get(r, 2)
+    t.p.jogar(a, lua(a.donos, a.convidados, a.tela, a.longe, a.sai, a.onde), (t.v.ABRE + PASSOS).split(), 4)
+    r = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"), a.onde)
+    print(f"familiares de {a.donos or 'ninguem'}, convidados {'sim' if a.convidados else 'nao'}, {'pela tela' if a.tela else 'por comando'}{', longe do grupo' if a.longe else ''}, sai {a.sai}{', ' + a.onde if a.onde else ''}: {r}")
+    if a.onde == "norte":  # la o certo e calar
+        return {"NAO ABRIU": 0, "abriu sozinha": 1, "abriu quando o protagonista andou": 1}.get(r, 2)
+    return {"ABRIU NO MEIO DA LUTA": 1, "abriu sozinha": 0, "abriu quando o protagonista andou": 0, "NAO ABRIU": 1}.get(r, 2)
 
 
 if __name__ == "__main__":
