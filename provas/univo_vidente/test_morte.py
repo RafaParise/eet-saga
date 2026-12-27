@@ -2,6 +2,7 @@
 import re
 import struct
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import pytest
@@ -14,6 +15,7 @@ TRA = {int(n): t for n, t in re.findall(r"@(\d+) = ~([^~]*)~", (AQUI / "tra/mort
 CIRCULOS = {20: (5, 5, 5, 5, 5, 4, 3, 3, 2), 18: (5, 5, 5, 5, 5, 3, 3, 2, 1)}  # PHB, tabela 21
 
 
+@lru_cache(None)
 def texto(t, n):
     weidu(t, "--out", "univo_vidente", f"{n}.bcs")
     return next(p for p in (t / "univo_vidente").iterdir() if p.name.lower() == f"{n}.baf").read_text()
@@ -59,6 +61,13 @@ def test_a_luta_e_o_castigo(uma_vez, duas_vezes):
     assert n.count("ChangeAlignment(") == 3 and n.count("ReputationSet(1)") == 1 and "%" not in re.sub(r"//.*", "", n)
     assert re.search(r"Class\(Player1,FIGHTER\)\s+Level\(Player1,8\)\s+XPGT\(Player1,125000\).*?AddXPObject\(Player1,-125000\)", n, re.S)  # 125 mil no 8o, 250 mil no 9o
     assert not re.search(r"Level\(Player1,1\)", n)
+    # o que se apaga: tres voltas de itens, as paginas uma vez, e so depois a carta e o fim
+    assert n.count("PartyHasItem(") > 1500 and n.count('GlobalLT("UVNI","LOCALS",3)') == n.count("PartyHasItem(") + 1 and 'PartyHasItem("uv' not in n
+    paginas = [n[m.start():n.index("END", m.start())].count("EraseJournalEntry(") for m in re.finditer(r'SetGlobal\("UVNP[12]","LOCALS",1\)', n)]
+    assert len(paginas) == 2 and min(paginas) > 200, paginas
+    assert n.index("EraseJournalEntry(") < n.index("uvcarta3") and n.count('SetGlobal("UVXPPEDE","GLOBAL",3)') == 1
+    for area, ida, volta in (("id1006", 1, 2), ("iw1000", 11, 12)):
+        assert all(texto(uma_vez, area).count(f'SetGlobal("UVXPPEDE","GLOBAL",{q})') == 1 for q in (ida, volta))
     for area, quem in (("id1006", "uvluth1"), ("iw1000", "uvluth2")):
         assert re.search(rf'Dead\("{quem}"\).*?GameOver\(', texto(uma_vez, area), re.S)
     for area in ("bg1001", "ar0406"):

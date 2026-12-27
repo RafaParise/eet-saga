@@ -10,8 +10,8 @@ def test_julga_pelo_que_o_roteiro_grava():
     assert c.julgar("UVREF parte. PARTY_IN_ICEWIND_DALE,m_nValue=1", mem + "=== 4\n| em pausa 00\n") == "chegou"
 
 
-def test_escape_do_comeco_ao_fim_ou_nenhum():
-    assert "tecla:Escape" not in c.passos()[c.passos().index("log:UVREF.parte[.]"):]
+def test_escape_do_comeco_ao_fim_ou_so_dois():
+    assert c.passos()[c.passos().index("log:UVREF.parte[.]"):].count("tecla:Escape") == 2
     p = c.passos(1.0)
     assert p[p.index("log:UVREF.parte[.]"):].count("tecla:Escape") == 57
     assert "IDSHCUT1" in c.lua() and "SPWI123" not in c.lua()

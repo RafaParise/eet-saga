@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""provar_morte_luth.py - numa COPIA: Luth atacado pede, para quando param, e morto cobra o preco? (P287, P292, fatias 8 e 9 do univo_vidente; pc-linux, 27/12/2026)
+
+Casos: para (atacam, param: ele se acalma, sem castigo), nunca (morto antes de qualquer viagem), uma (morto depois da primeira), moco (o de 1281, na taverna: a partida acaba).
+O golpe e de verdade (Attack); para a prova nao durar a luta inteira, depois das suplicas ele leva um Kill(). A experiencia da viagem depende da biblioteca do univo-core e nao se mede aqui.
+Uso: ~/.cache/eet-vaga.sh python3 provar_morte_luth.py COPIA DESTINO --caso para|nunca|uma|moco [--so-comparar]      ~2 min e meio
+Saida 0 = como o documento manda; 1 = nao; 2 = sem prova
+"""
+import argparse
+import struct
+import sys
+import tempfile
+from pathlib import Path
+
+import provar_ida_ao_vale as t
+
+sys.path.insert(0, str(Path(__file__).with_name("univo_vidente")))
+from instalar import na_copia  # noqa: E402
+
+E = t.r.eval_
+CASOS = ("para", "nunca", "uma", "moco")
+DO_VALE = "AURIL"  # so existe no Icewind Dale 1 (uvapaga.baf)
+TODOS = range(2, 6)
+
+
+def fases(caso):
+    x = [f for f in t.extras(False, False) if f[1]]
+    salva = lambda n: (4000, f"uvLog('{n}.') " + E("SaveGame(1)"))  # noqa: E731
+    quem, area = ("uvluth1", "ID1006") if caso == "moco" else ("FCIWDELM", "BG1001")
+    bate = " ".join(E(f'ActionOverride(Player{i},Attack("{quem}"))') for i in TODOS)
+    para = " ".join(E(f"ActionOverride(Player{i},ClearActions(Player{i}))") for i in TODOS)
+    vai = [(12000, f"game:SelectAll() uvC:MoveToArea('{area}')")]
+    if caso == "moco":
+        chega = [(2000, " ".join(E(f'SetGlobal("{n}","GLOBAL",{v})') for n, v in {"UVTEMPO": 1, "PARTY_IN_ICEWIND_DALE": 1, "FC_GLOBAL_IWD_VARIABLE": 4, "CHAPTER_BREAK_0": 1, "IWD_CHAPTER": 6, "Know_Hrothgar": 1, "UVCHEGA1": 4, "UVCHEGOU1": 1}.items()) + " " + E('SetGlobal("CDOpeningCut","ID1006",1)')), *vai]
+    else:  # com o capitulo 7 ele aparece; ja falado, nao puxa conversa
+        feito = E('SetGlobal("IWDEET_IWD1_COMPLETE","GLOBAL",1)') + " " + E('SetGlobal("FC_GLOBAL_IWD_VARIABLE","GLOBAL",6)') + " " + E('SetGlobal("UVVOLTOU1","GLOBAL",1)') + " " + E(f'GiveItemCreate("{DO_VALE}",Player2,1,0,0)') if caso == "uma" else ""
+        chega = [*vai, (3000, feito + " " + E('SetGlobal("Chapter","GLOBAL",7)')), (1500, E('ActionOverride("FCIWDELM",SetNumTimesTalkedTo(1))')), (3000, " ".join(E(f"ActionOverride(Player{i},JumpToPoint([{345 + 12 * i}.{490 + 10 * i}]))") for i in range(1, 6)))]
+    luta = [salva("antes"), (3000, "game:CenterOnGroupLeader() uvLog('bate.') " + bate)]
+    # as seis suplicas vem de 6 em 6 s; o golpe se renova porque imagem de espelho e labirinto o interrompem
+    if caso == "para":
+        luta += [(9000, "uvLog('parou.') " + para), (26000, "uvLog('sossegou.')"), salva("depois")]
+    else:
+        luta += [(8000, bate) for _ in range(5)] + [(6000, "uvLog('mata.') " + E(f'ActionOverride("{quem}",Kill(Myself))')), *([(9000, "uvLog('acabou?')")] if caso == "moco" else [(22000, "uvLog('castigo.')"), salva("depois")])]
+    return [*x, *chega, *luta, (6000, "uvLog('fim')")]
+
+
+def lua(caso):
+    return t.r.MOTOR + t.vi.conv.FALA + t.MENUS + "uvP = {\n" + "".join(f"  {{{ms}, function() {t.p.PRONTO}{x} end}},\n" for ms, x in fases(caso)) + "}\n"
+
+
+def passos(caso):
+    ini = "log:UVREF.antes[.] espera:4 saves:antes,0 log:UVREF.bate[.] espera:3 foto:bate "
+    if caso == "para":
+        return (t.v.ABRE + ini + "log:UVREF.parou[.] espera:20 foto:parou " + "log:UVREF.sossegou[.] log:UVREF.depois[.] espera:4 saves:depois,0").split()
+    fim = "espera:6 foto:acabou" if caso == "moco" else "espera:3 foto:morto espera:4 foto:narra log:UVREF.castigo[.] log:UVREF.depois[.] espera:4 foto:depois saves:depois,0"
+    return (t.v.ABRE + ini + "espera:14 foto:pede espera:14 foto:luta log:UVREF.mata[.] " + fim).split()
+
+
+def ler(save):
+    g = t.v.gam_de(save).read_bytes()
+    o, = struct.unpack_from("<I", g, 0x20)
+    co, = struct.unpack_from("<I", g, o + 4)
+    b = g[co:]
+    x = t.vi.pas.ler(save)
+    return {"xp": struct.unpack_from("<I", b, 0x18)[0], "lado": b[0x27B], "nivel": b[0x234], "reputacao": struct.unpack_from("<I", g, 0x54)[0] // 10, "paginas": struct.unpack_from("<I", g, 0x4C)[0],
+            "itens": {i.upper() for i in x["itens"]}, "globais": {k.lower(): v for k, v in t.p.ler(save)["globais"].items()}}
+
+
+def julgar(caso, x, log):
+    if "UVREF bate." not in log:
+        return ["SEM PROVA: a luta nao comecou"]
+    if caso == "moco":
+        return [] if "SPRITE_IS_DEADUVLUTH1,m_nValue=1" in log and "UVREF acabou?" not in log else ["a partida continuou depois da morte do Luth de 1281"]
+    if falta := [n for n in ("antes", "depois") if n not in x]:
+        return [f"SEM PROVA: falta o save {falta}"]
+    a, d = x["antes"], x["depois"]
+    g, ruim = d["globais"], []
+    if caso == "para":
+        if (g.get("uvluthx", 0), g.get("uvluthj", 0), g.get("uvluthm", 0)) != (0, 2, 0):
+            ruim.append(f"parou, e ele nao se acalmou: suplica {g.get('uvluthx')}, pagina {g.get('uvluthj')}, morte {g.get('uvluthm')}")
+        if (a["lado"], a["reputacao"], a["xp"]) != (d["lado"], d["reputacao"], d["xp"]):
+            ruim.append("parou e foi castigado")
+        return ruim
+    if g.get("uvluthm") != 9:
+        ruim.append(f"o castigo nao chegou ao fim: UVLUTHM {g.get('uvluthm')}")
+    if a["lado"] & 15 != 3 and d["lado"] != (a["lado"] & 0xF0 | 3):
+        ruim.append(f"alinhamento {a['lado']:#x} virou {d['lado']:#x}")
+    if a["lado"] & 15 != 3 and a["nivel"] > 1 and d["xp"] >= a["xp"]:
+        ruim.append(f"o proximo nivel nao ficou mais caro: {a['xp']} e {d['xp']}")
+    if d["reputacao"] != 1:
+        ruim.append(f"reputacao {d['reputacao']}")
+    if f"UVCARTA{2 if caso == 'uma' else 1}" not in d["itens"]:
+        ruim.append("sem a carta")
+    if caso == "uma" and DO_VALE in d["itens"]:
+        ruim.append(f"{DO_VALE} ficou com a equipe")
+    if d["nivel"] != a["nivel"]:
+        ruim.append("o nivel mudou")
+    return ruim
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--caso", choices=CASOS, required=True)
+    ap.add_argument("--base", type=Path, default=t.BASE)
+    ap.add_argument("--equipe", type=Path, default=t.equipe())
+    ap.add_argument("--so-comparar", action="store_true")
+    a = ap.parse_args(argv)
+    if not a.so_comparar:
+        with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, na_copia(a.copia, Path(tmp) / "jogo"):
+            t.p.jogar(a, lua(a.caso), passos(a.caso), 4)
+    log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
+    x = {n: ler(s) for n in ("antes", "depois") if (s := t.v.ultimo(a.destino / "partida" / n))}
+    for n, z in x.items():
+        print(f"{n}: experiencia {z['xp']}, nivel {z['nivel']}, alinhamento {z['lado']:#x}, reputacao {z['reputacao']}, {z['paginas']} paginas, UVLUTHX {z['globais'].get('uvluthx')} UVLUTHM {z['globais'].get('uvluthm')}")
+    ruim = julgar(a.caso, x, log)
+    print(*ruim or [f"{a.caso}: como o documento manda"], sep="\n")
+    return 2 if any(z.startswith("SEM PROVA") for z in ruim) else int(bool(ruim))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

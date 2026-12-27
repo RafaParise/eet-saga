@@ -15,11 +15,12 @@ import provar_volta_curta as c
 E = t.r.eval_
 
 
-def fases(donos, convidados, tela):
+def fases(donos, convidados, tela, longe=False):
     x = [f for f in c.fases(donos, convidados, kivan=True) if "ID1006" not in f[1] and "na taverna" not in f[1] and "StartCutScene" not in f[1] and "uvLog('fim')" not in f[1]]
     # a janela abre pela ficha do personagem; tudo no mesmo passo, porque o relogio da prova so anda na tela do mundo
     sai = [(2500, "e:SelectEngine(characterScreen) characterScreen:OnReformPartyButtonClick()"), (1500, "uvLog('sai.') uvFalas = 0 uvTira(5)"), (1500, "worldScreen:OnPickPartyDoneButtonClick()")] if tela else [(1500, "uvLog('sai.') uvFalas = 0 " + E('ActionOverride("KIVAN",LeaveParty())'))]
-    return [*x, (4000, "uvLog('junto.')"), *sai, (8000, "uvLog('esperou.')"), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
+    perto = E('ActionOverride("KIVAN",JumpToObject(Player1))') + " game:SelectAll() game:CenterOnGroupLeader()"  # sem isto ele nasce do outro lado do castelo e ainda vem andando (desp/012, 27/12)
+    return [*x, *([(6000, E("ActionOverride(Player1,MoveToOffset([260.90]))"))] if longe else []), (3000, perto), (4000, "uvLog('junto.')"), *sai, (8000, "uvLog('esperou.')"), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
 
 
 def lua(*a):
@@ -42,12 +43,13 @@ def main(argv=None):
     ap.add_argument("--donos", default="012")
     ap.add_argument("--convidados", action="store_true")
     ap.add_argument("--tela", action="store_true")
+    ap.add_argument("--longe", action="store_true", help="o protagonista se afasta dos outros antes: separa o aperto (nove corpos em volta) de defeito")
     ap.add_argument("--base", type=Path, default=t.BASE)
     ap.add_argument("--equipe", type=Path, default=t.equipe())
     a = ap.parse_args(argv)
-    t.p.jogar(a, lua(a.donos, a.convidados, a.tela), (t.v.ABRE + PASSOS).split(), 4)
+    t.p.jogar(a, lua(a.donos, a.convidados, a.tela, a.longe), (t.v.ABRE + PASSOS).split(), 4)
     r = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"))
-    print(f"familiares de {a.donos or 'ninguem'}, convidados {'sim' if a.convidados else 'nao'}, {'pela tela' if a.tela else 'por comando'}: {r}")
+    print(f"familiares de {a.donos or 'ninguem'}, convidados {'sim' if a.convidados else 'nao'}, {'pela tela' if a.tela else 'por comando'}{', longe do grupo' if a.longe else ''}: {r}")
     return {"abriu sozinha": 0, "NAO ABRIU": 1}.get(r, 2)
 
 

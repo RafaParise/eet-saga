@@ -1,0 +1,20 @@
+// passagem_so_com_a_equipe.tph - o lugar de passagem dos dois Icewind Dale so devolve a equipe quando ela esta nele (P34, P50, P82; pc-linux, 27/12/2026)
+// Defeito: depois da ida o id0000 continua ativo na memoria, com o roteiro rodando ao mesmo tempo que o do lugar em que a equipe esta (UVLUGAR alterna 129 e 130 no diario da partida).
+// Assim que as duas partes ficam vencidas ele comeca a devolucao A DISTANCIA. Contra a cena da volta (idtoEET) isso travou a tela na taverna vazia, 4 de 4 com familiares e sem convidados
+// (dez/c2, c2b, c2c, l1); sem a cena, arrancou a equipe da taverna sozinho (luth/v2). iw0000 tem o mesmo bloco.
+// Visto na memoria da partida travada (olhar_memoria.py, eet-nucleo-ida/s1, 27/12, 02h17, com a biblioteca dos convidados): o heroi esta no id1006 com IDINVIS6 e MakeUnselectable(1200) na fila,
+// ordens deste bloco, e as da cena idtoEET sumiram. A equipe nao saiu da taverna: ficou invisivel e parada. Quinta trava em cinco.
+// Conserto: a condicao de estar la dentro. Nada mais muda. Idempotente. Prova: provar_ida_ao_vale.py --recruta volta --sozinha --sem-convidados --passagem
+ACTION_FOR_EACH uv_r IN ~id0000~ ~iw0000~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_r%.bcs~ BEGIN
+    COPY_EXISTING ~%uv_r%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        PATCH_IF INDEX_BUFFER (CASE_INSENSITIVE ~AreaCheckObject("%uv_r%",Player1)~) < 0 BEGIN
+          COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~^ *Global("TP_PLAYERS_RESTORE","MYAREA",0)~ uv_n
+          PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~passagem_so_com_a_equipe: %uv_r% tem %uv_n% blocos de devolucao, esperava 1~ END
+          REPLACE_TEXTUALLY CASE_INSENSITIVE ~^ *Global("TP_PLAYERS_RESTORE","MYAREA",0)~ ~  Global("TP_PLAYERS_RESTORE","MYAREA",0) AreaCheckObject("%uv_r%",Player1)~
+        END
+      END
+    BUT_ONLY
+  END
+END

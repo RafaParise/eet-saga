@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- As provas usam a principal
+- Biblioteca dos convidados: familiar com retrato e classe de gente não toma mais a vaga (P228)
+- Convidados desarmados com a biblioteca (1780) e trava da volta (1820) no mod e na congelada; 1930 provado so no Poquelin, Irenicus não tem o defeito
 - 1920 provado em partida; prova da morte subita pula o filme e protege o herói; 1a rodada lida
 - Prova da mina clica em Pronto na tela do capítulo; com o 1920 o capítulo 5 abriu
 - 1930 cobre também os gemeos Isair e Madae; chefes_morte_subita le a vida pelo nome em outro roteiro (76 chefes); prova com oito casos

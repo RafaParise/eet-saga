@@ -33,7 +33,8 @@ def texto(t, n):
 @pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
 def test_instalado(uma_vez, duas_vezes):
     fim, cais, cidade = (texto(uma_vez, n) for n in ("iw6300", "iw1000", "iw1100"))
-    assert 'StartCutSceneEx("iwto1000",FALSE)' in fim and "iwtoEET" not in fim and fim.count("StartMovie") == 1
+    assert texto(uma_vez, "uvto1000").count("EndCutSceneMode()") == 1 == texto(duas_vezes, "uvto1000").count("EndCutSceneMode()") and "EndCutSceneMode()" not in texto(uma_vez, "iwto1000")
+    assert 'StartCutSceneEx("uvto1000",FALSE)' in fim and "iwtoEET" not in fim and fim.count("StartMovie") == 1
     assert cais.count('StartCutSceneEx("iwtoEET",FALSE)') == 1 and cais.count('CreateCreature("uvluth2"') == 1 and 'GiveItemCreate("uvlivr7"' in cais
     assert cais.count('IncrementGlobal("UVOURO2"') == 18 and 'ActionOverride("UVTOMADO2",TakeCreatureItems(Player6,ALL))' in cais and "@" not in cais.replace("//", "")
     assert cidade.count('SetGlobal("UVLUTHS","GLOBAL",1)') == 1

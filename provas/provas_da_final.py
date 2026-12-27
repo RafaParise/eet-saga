@@ -8,6 +8,7 @@ Saída 0 = todas em 0; 1 = alguma falhou; 2 = falta rodar
 """
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -61,6 +62,20 @@ def comando(nome, copia, saida):
     return [str(VAGA), *c, str(copia), str(saida / nome), *args]
 
 
+def ambiente(copia):
+    """o mesmo jogo que o Rafael abre: com a biblioteca dos convidados e a do desarme, as que o crash_eet.py poe (27/12: sem elas o P23 dava certo na prova e errado no jogo). Prova que escolhe a sua segue com a dela"""
+    if str(EET) not in sys.path:
+        sys.path.insert(0, str(EET))
+    import crash_eet
+    antes = os.environ.pop("LD_PRELOAD", None)
+    try:
+        so = crash_eet.com_convidados(copia).get("LD_PRELOAD", "")
+    finally:
+        if antes is not None:
+            os.environ["LD_PRELOAD"] = antes
+    return {**os.environ, "UVABRIU_SO": so} if so else dict(os.environ)
+
+
 def estado(saida, marca):
     """{prova: saída} das que rodaram com esta montagem"""
     f = saida / "resultado.json"
@@ -87,11 +102,12 @@ def main(argv=None):
     marca = impressao(copia)
     saida.mkdir(parents=True, exist_ok=True)
     if a[0] == "rodar":
-        feitas = estado(saida, marca)
+        feitas, amb = estado(saida, marca), ambiente(copia)
+        print("bibliotecas:", *[Path(x).name for x in amb.get("UVABRIU_SO", "").split()] or ["NENHUMA"], flush=True)
         for nome in a[2:] or [n for n in PROVAS if feitas.get(n) != 0]:
             for _ in range(SORTEIO.get(nome, 1)):
                 with (saida / f"{nome}.log").open("w") as log:
-                    codigo = subprocess.run(comando(nome, copia, saida), cwd=AQUI, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL).returncode
+                    codigo = subprocess.run(comando(nome, copia, saida), cwd=AQUI, env=amb, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL).returncode
                 if codigo != 2:
                     break
             anotar(saida, nome, codigo, marca)

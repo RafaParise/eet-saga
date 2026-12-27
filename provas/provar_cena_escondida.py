@@ -18,8 +18,10 @@ import provar_contrafeiticos as cf
 import provar_divida_interface as div
 import provar_ida_ao_vale as t
 
+import convidados  # noqa: E402  (o caminho da EET entra pelos de cima)
+
 E, mm = t.r.eval_, cf.mm
-MEDIDOR = Path.home() / ".cache/eet-convidados/convidados-mede.so"
+MEDIDOR = convidados.compilar()  # a mesma do jogo de verdade: a de medida, feita em 26/12, ficou velha e a funcao uvConvDivida ja esta na fonte
 # cena: (area, onde a equipe espera, o que poe a cena para andar)
 CENAS = {"50cvenl0": ("IW5000", (2150, 823), ('SetGlobal("5000_ZOMBIE_DEAD","GLOBAL",5)', 'SetGlobal("ZOMBIE_ATTACK","IW5000",1)')),
          "ildrgtlk": ("ID9604", None, ()),  # a propria area a comeca na chegada

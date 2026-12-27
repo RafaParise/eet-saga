@@ -84,6 +84,7 @@ struct no { struct no *prox, *ant; intptr_t dado; };
 #define GLOBAIS(j) EM(struct no *, (j) + 0x6640) /* a lista comeca em 0x6638 (MakeGlobal) */
 /* CGameSprite: a CRE comeca em 0x558 */
 #define CLASSE(s) EM(unsigned char, (s) + 0x3b) /* do tipo vivo (CAIObjectType em 0x30); o byte 0x273 da copia da CRE o motor nao usa */
+#define SEXO(s) EM(unsigned char, (s) + 0x46) /* tambem do tipo vivo: 1 homem, 2 mulher, 4 nenhum (os familiares) */
 #define RETRATO(s) ((s) + 0x558 + 0x34)
 #define VIDA(s) EM(short, (s) + 0x558 + 0x24)
 #define VIDAMAX(s) EM(short, (s) + 0x558 + 0x26)
@@ -115,7 +116,8 @@ static char *sprite(int id) {
     return id != -1 && !getshare(id, &s, 0) ? s : 0;
 }
 
-/* o sprite do convidado, ou 0: esta na lista de familiares, tem retrato (o gato do mago nao tem) e nao tem classe de bicho.
+/* o sprite do convidado, ou 0: esta na lista de familiares, tem retrato e nao tem classe de bicho nem sexo de familiar. O coelho, o gato e o furao do mago tem
+ * retrato e classe de ladrao ou bardo: sem o sexo, um deles tomava a vaga de quem a equipe dispensava (partidas de 27/12, 02h33 e 02h42).
  * Quem acabou de entrar pela tela "quem sai?" passa um tempo com a classe viva em 0 (visto em partida, 26/12): 0 tambem vale */
 static char *convidado(int id) {
     char *j = JOGO;
@@ -123,7 +125,7 @@ static char *convidado(int id) {
     for (struct no *n = FAMILIARES(j); n; n = n->prox)
         if ((int)n->dado == id) {
             char *s = sprite(id);
-            return s && CLASSE(s) <= 21 && RETRATO(s)[0] ? s : 0;
+            return s && CLASSE(s) <= 21 && SEXO(s) != 4 && RETRATO(s)[0] ? s : 0;
         }
     return 0;
 }

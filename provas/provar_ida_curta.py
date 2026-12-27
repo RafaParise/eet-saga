@@ -3,7 +3,7 @@
 
 A ida inteira parou na tela preta em 2 de ~100 (p82/tranca1c e luth/v3), as duas com Escape apertado para passar o filme. Aqui o Escape e martelado, para a parada aparecer sempre ou nunca.
 Uso: ~/.cache/eet-vaga.sh python3 provar_ida_curta.py COPIA DESTINO [--cada SEG] [--tph ARQUIVO]      ~1 min e meio
-  --cada: um Escape a cada tantos segundos, da cena ate a taverna (0 = nenhum)
+  --cada: um Escape a cada tantos segundos, da cena ate a taverna (0 = so dois, um para o filme e um para o texto)
 Saida 0 = chegou; 1 = parou; 2 = sem prova. A memoria da partida, de 3 em 3 s, fica em DESTINO.mem
 """
 import argparse
@@ -30,7 +30,7 @@ def lua():
 
 
 def passos(cada=0.0, dura=60):
-    meio = f"tecla:Escape espera:{cada} " * int(dura / (cada + 0.05)) if cada else f"espera:{dura} "
+    meio = f"tecla:Escape espera:{cada} " * int(dura / (cada + 0.05)) if cada else "espera:14 tecla:Escape espera:14 tecla:Escape espera:14 "  # o filme de abertura tem 4 min 56 s
     return (t.v.ABRE + "log:UVREF.parte[.] espera:4 " + meio + "espera:3 foto:depois").split()
 
 
@@ -88,7 +88,7 @@ def main(argv=None):
         for f, b in antes.items():
             f.write_bytes(b)
     r = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"), a.destino.with_name(a.destino.name + ".mem").read_text(encoding="utf-8"))
-    print(f"Escape {f'a cada {a.cada} s' if a.cada else 'nenhum'}, {a.tph.name if a.tph else 'sem conserto'}: {r}")
+    print(f"Escape {f'a cada {a.cada} s' if a.cada else 'so para o filme e o texto'}, {a.tph.name if a.tph else 'sem conserto'}: {r}")
     return 0 if r == "chegou" else 2 if r.startswith("SEM") else 1
 
 

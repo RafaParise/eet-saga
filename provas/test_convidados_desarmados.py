@@ -31,7 +31,7 @@ def test_um_bloco_por_recrutavel_e_a_cena_antiga_so_ganha_a_marca(tres, n):
     quem = recrutaveis()
     assert len(quem) > 40 and "NEERA" in quem and len(blocos) == len(quem)
     for b, q in zip(blocos, quem):
-        assert b == (f'IF InMyArea("{q}") !InPartyAllowDead("{q}") Allegiance("{q}",FAMILIAR) THEN RESPONSE #100 CutSceneId("{q}") Wait(6) '
+        assert b == (f'IF InMyArea("{q}") Allegiance("{q}",FAMILIAR) THEN RESPONSE #100 CutSceneId("{q}") Wait(6) '
                      f'ActionOverride("IWD_Container",TakeCreatureItems("{q}",ALL)) END')
 
 

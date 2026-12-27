@@ -1,7 +1,8 @@
 // convidados_desarmados.tph - o convidado chega desarmado aos dois Icewind Dale, e o que ele levava fica no mesmo baú do da equipe (P23 do parise-linux, 26/12/2026)
 // Rafael, 26/12: "convidados chegam desarmados ao vale e os itens ficam no mesmo lugar qu os da equipe".
 // A cena da ida só recolhe os itens de Player1 a Player6, e o convidado não tem vaga. Cada recrutável ganha um bloco na própria cena, que só entra se ele for convidado naquela hora:
-// está ali, não está na equipe e tem aliança de familiar. Quem é recrutável e só mora na área fica com o que é dele. O mago passa a abrir a cena avaliando as condições, como o Dragonspear faz.
+// está ali e tem aliança de familiar (quem tem vaga tem a de jogador). NÃO perguntar InParty aqui: com a biblioteca dos convidados ligada, como no jogo de verdade, o motor
+// responde que o convidado está na equipe, e ele chegava armado (partida de 27/12, 03h01; as provas do P23 rodavam sem a biblioteca). Quem é recrutável e só mora na área fica com o que é dele. O mago passa a abrir a cena avaliando as condições, como o Dragonspear faz.
 // Não serve pôr isto no roteiro da área: ele fica parado durante a cena e só recolhia na volta (partidas p23 v1 e v2, 26/12).
 // UVDESARMA<n> = 1: a cena já recolheu os seis e os convidados. Os nomes vêm da PDIALOG.2DA, como no convidados.tph. Rodar duas vezes dá no mesmo. Nenhuma fala muda.
 // Medida: test_convidados_desarmados.py; partida: provar_ida_ao_vale.py --desarmados [--segunda]
@@ -16,7 +17,6 @@ COPY_EXISTING - ~pdialog.2da~ ~override~
       TEXT_SPRINT uv_blocos ~%uv_blocos%
 IF
   InMyArea("%uv_q%")
-  !InPartyAllowDead("%uv_q%")
   Allegiance("%uv_q%",FAMILIAR)
 THEN
   RESPONSE #100

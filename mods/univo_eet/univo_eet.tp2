@@ -1231,6 +1231,8 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ehhrotht.bcs~ @3
 
 INCLUDE ~univo_eet/lib/chegada_sem_divida.tph~
+// pc-linux, 27/12: o lugar de passagem devolvia a equipe a distancia e travava a volta. Prova: provar_ida_ao_vale.py --recruta volta
+INCLUDE ~univo_eet/lib/passagem_so_com_a_equipe.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P227 (univo-core): na abertura do Dragonspear o que o 7o e o 8o levam vai ao bau do quarto, como o dos outros; antes se perdia. Prova: provar_dragonspear_convidados.py --consertado

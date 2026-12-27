@@ -49,3 +49,17 @@ def test_so_o_sorteio_repete_e_para_no_primeiro_resultado(tmp_path, monkeypatch)
     assert len(vezes) == 2 and p.estado(tmp_path / "s/_prova-x", p.impressao(j)) == {"mapa": 0}
     p.main(["rodar", str(j), "fora"])
     assert len(vezes) == 3
+
+
+def test_a_prova_roda_com_as_bibliotecas_do_jogo_de_verdade(tmp_path, monkeypatch):
+    """27/12: sem a dos convidados o P23 dava certo na prova e errado no jogo"""
+    j = tmp_path / "_prova-x"
+    j.mkdir()
+    (j / "WeiDU.log").write_text("a")
+    monkeypatch.setattr(p, "SAIDA", tmp_path / "s")
+    import crash_eet
+    monkeypatch.setattr(crash_eet, "com_convidados", lambda c: {"LD_PRELOAD": "/x/convidados.so /x/desarme.so"})
+    visto = []
+    monkeypatch.setattr(p.subprocess, "run", lambda cmd, **k: visto.append(k["env"].get("UVABRIU_SO")) or type("R", (), {"returncode": 0})())
+    p.main(["rodar", str(j), "fora"])
+    assert visto == ["/x/convidados.so /x/desarme.so"]
