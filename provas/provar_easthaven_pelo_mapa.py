@@ -100,7 +100,7 @@ def main(argv=None):
         with tempfile.TemporaryDirectory() as tmp:
             os_dois = Path(tmp) / "os_dois.tph"
             os_dois.write_text("".join((AQUI / n).read_text(encoding="utf-8") for n in ("vitoria_no_hjollder.tph", "saida_de_easthaven.tph")), encoding="utf-8")
-            r = rc.consertar(a.copia, os_dois, ["id1105", "id9603", "id2109", *h.CIDADE], juntos=("idlu2109.bcs",), outros=("worldmap.wmp",))
+            r = rc.consertar(a.copia, os_dois, ["id1105", "id9603", "id2109", *h.CIDADE], juntos=("idlu2109.bcs",), outros=("worldmap.wmp", "id1000sr.bmp"))
             novos = {(n if "." in n else f"{n}.bcs"): b for n, (b, _t) in r.items() if b}
             base = Path(tmp) / "base"
             shutil.copytree(a.base, base)

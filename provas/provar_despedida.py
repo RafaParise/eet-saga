@@ -13,6 +13,8 @@ import provar_ida_ao_vale as t
 import provar_volta_curta as c
 
 E = t.r.eval_
+# a estrada diante da estalagem de Candelaria, onde o save-base comeca; MoveToOffset nao tira o protagonista do lugar (desp/012+g+b, 27/12, 3h42)
+ANDA = " ".join(E(f"ActionOverride(Player{i},MoveToPoint([{1370 + 20 * i}.{520 + 12 * i}]))") for i in range(1, 6))
 
 
 def fases(donos, convidados, tela, longe=False):
@@ -20,7 +22,7 @@ def fases(donos, convidados, tela, longe=False):
     # a janela abre pela ficha do personagem; tudo no mesmo passo, porque o relogio da prova so anda na tela do mundo
     sai = [(2500, "e:SelectEngine(characterScreen) characterScreen:OnReformPartyButtonClick()"), (1500, "uvLog('sai.') uvFalas = 0 uvTira(5)"), (1500, "worldScreen:OnPickPartyDoneButtonClick()")] if tela else [(1500, "uvLog('sai.') uvFalas = 0 " + E('ActionOverride("KIVAN",LeaveParty())'))]
     perto = E('ActionOverride("KIVAN",JumpToObject(Player1))') + " game:SelectAll() game:CenterOnGroupLeader()"  # sem isto ele nasce do outro lado do castelo e ainda vem andando (desp/012, 27/12)
-    return [*x, *([(6000, E("ActionOverride(Player1,MoveToOffset([260.90]))"))] if longe else []), (3000, perto), (4000, "uvLog('junto.')"), *sai, (8000, "uvLog('esperou.')"), (9000, "uvLog('anda ' .. uvFalas .. '.') " + E("ActionOverride(Player1,MoveToOffset([-60.260]))")), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
+    return [*x, *([(6000, E("ActionOverride(Player1,MoveToPoint([1370.520]))"))] if longe else []), (3000, perto), (4000, "uvLog('junto.')"), *sai, (8000, "uvLog('esperou.')"), (9000, "uvLog('anda ' .. uvFalas .. '.') " + ANDA), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
 
 
 def lua(*a):

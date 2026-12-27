@@ -27,7 +27,7 @@ def test_so_duas_ligacoes_entram(tmp_path):
     (tmp_path / "os_dois.tph").write_text((AQUI / "vitoria_no_hjollder.tph").read_text() + (AQUI / "saida_de_easthaven.tph").read_text())
     quais = (["id1105", "id9603", "id2109"] + [f"id10{n:02d}" for n in range(17)] + ["id1100"],)
     with ThreadPoolExecutor(3) as p:
-        so, uma, duas = p.map(lambda a: rc.consertar(JOGO, tmp_path / a[0], *quais, vezes=a[1], juntos=("idlu2109.bcs",), outros=("worldmap.wmp",)), (("so.tph", 1), ("os_dois.tph", 1), ("os_dois.tph", 2)))
+        so, uma, duas = p.map(lambda a: rc.consertar(JOGO, tmp_path / a[0], *quais, vezes=a[1], juntos=("idlu2109.bcs",), outros=("worldmap.wmp", *["id1000sr.bmp"] * (a[0] != "so.tph"))), (("so.tph", 1), ("os_dois.tph", 1), ("os_dois.tph", 2)))
     a, d = so["worldmap.wmp"][0], uma["worldmap.wmp"][0]
     la, ld = linhas(a), linhas(d)
     muda = {k: v for k, v in ld.items() if v != la[k]}
@@ -40,6 +40,13 @@ def test_so_duas_ligacoes_entram(tmp_path):
     # desenho e marcas de cada lugar: iguais
     _m, na, oa, _ol, _nl = m.tabela(a)
     assert all(a[oa + m.AREA * i:oa + m.AREA * i + 0x50] == d[oa + m.AREA * i:oa + m.AREA * i + 0x50] for i in range(na))
+
+    # o terreno: so 21 linhas da borda leste viram saida (cor 14)
+    from lojas_itens import Leitor
+    antes, depois = Leitor(JOGO).ler("id1000sr", "bmp"), uma["id1000sr.bmp"][0]
+    muda = [(x, y) for i, (p, q) in enumerate(zip(antes, depois, strict=True)) if p != q for x, y in [((i - 118) % 120, 239 - (i - 118) // 120)] if (p, q) == (0x11, 0xEE)]
+    assert sum(p != q for p, q in zip(antes, depois)) == len(muda) == 21 and {x for x, _ in muda} == {119} and [y for _, y in sorted(muda, key=lambda z: z[1])] == list(range(186, 207))
+    assert depois == duas["id1000sr.bmp"][0]
 
     t = uma["id1105"][1]
     assert uma["id1105"][0] == duas["id1105"][0]

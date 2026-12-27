@@ -30,6 +30,9 @@ FICA = "'só isso. Obrigado', 'Ainda não. Há o que fazer'"
 VAI = "'só isso. Obrigado', 'Esperar a última noite'"
 
 
+NO_BAU = ("uvPoe()", "OnSellItemButtonClick", "uvLog('fecha.')")  # com o bau aberto a tela nao e a do mundo, e o relogio das outras fases para (luth/v6, 27/12)
+
+
 def etapas():
     """[(ms, Lua)] no lugar da cena da volta"""
     salva = lambda n: (4000, f"uvLog('{n}.') " + E("SaveGame(1)"))  # noqa: E731
@@ -49,7 +52,7 @@ def fases(**quem):
 
 def lua(**quem):
     base = t.lua(ROTA, **quem)
-    return base[:base.index("uvP = {")] + b.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {t.p.PRONTO}{x} end}},\n" for ms, x in fases(**quem)) + "}\n"
+    return base[:base.index("uvP = {")] + b.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(**quem)) + "}\n"
 
 
 def passos():
