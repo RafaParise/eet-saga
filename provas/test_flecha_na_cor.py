@@ -66,10 +66,20 @@ def test_quem_fica_de_fora_nao_e_flecha(j):
 
 
 @precisa
+def test_a_aljava_mostra_a_flecha_que_da(j):
+    cs = f.cores(j) | f.cores(j, f.VIROTE)
+    assert set(f.DADA) <= set(cs)
+    for n, flecha in f.DADA.items():
+        assert cs[n][1:3] == cs[flecha][1:3] and cs[n][3], n
+        nivel = lambda x: struct.unpack_from("<I", j.pega(x, f.cb.ITM), 0x60)[0]  # noqa: E731
+        assert nivel(n) == nivel(flecha), n  # +1 com +1, +2 com +2
+
+
+@precisa
 def test_o_virote_na_besta(j):
     b = f.bestas(j)
     assert len(b) >= 25
-    for n, d in list(b.items())[::5] + [("WQLCBSX.BAM", b["WQLCBSX.BAM"])]:
+    for n, d in [*list(b.items())[::5], *((n, b[n]) for n in ("WQLCBSX.BAM", "WPLCBSX.BAM", "WPMCBSXE.BAM"))]:
         novo, velho = f.gc.le_quadros(d), f.gc.le_quadros(j.pega(n[:-4], f.cb.BAM))
         assert novo[1] == velho[1]
         depois = {i for c in velho[1] for i in c[len(c) // 2:]}
@@ -77,5 +87,5 @@ def test_o_virote_na_besta(j):
             d = x != y
             assert cx == cy and not (d.any() and i in depois), (n, i)  # atirou, o virote saiu
             assert set(x[d]) <= {20, 31} and all(52 <= v < 64 for v in y[d]), (n, i)  # so por cima da coronha
-        mira = velho[1][4][5]  # de lado, na posicao da mira
+        mira = velho[1][6 if n[7:8] == "E" else 2][4] if n[:2] == "WP" else velho[1][4][5]  # de lado, na posicao da mira
         assert (novo[0][mira][0] == 20).sum() >= 4, n

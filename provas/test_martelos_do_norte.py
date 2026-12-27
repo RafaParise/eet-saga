@@ -1,4 +1,4 @@
-"""martelos_do_norte.tph (P298): cada martelo do Icewind Dale 2 aponta para um tiro com desenho de martelo, so esses 2 bytes mudam, e nenhum arremesso da saga fica sem desenho"""
+"""martelos_do_norte.tph (P298): cada martelo do Icewind Dale 2 tem tiro proprio com o desenho e a cor dele, so esses 2 bytes do item mudam, e nenhum arremesso da saga fica sem desenho"""
 import struct
 import sys
 from pathlib import Path
@@ -7,6 +7,8 @@ import pytest
 import roteiro_consertado as rc
 
 import flecha_na_cor as f
+import bam_foto
+import gerar_aparencias as g
 
 JOGO = Path.home() / "Jogos/_prova-cong-pc3"  # copia da montagem de 368; so leitura
 TPH = Path(__file__).with_name("martelos_do_norte.tph")
@@ -31,21 +33,57 @@ def desenho(j, t):
     return b[0x104:0x10C].split(b"\0")[0].decode("latin1").upper() if len(b) > 0x10C else None  # None = tiro do proprio motor, sem .pro
 
 
-def test_voam_com_desenho_de_martelo(j):
-    pros = [f"pshamm{x}.pro" for x in "abgno"]
-    um, dois = ({n: b[0] for n, b in rc.consertar(JOGO, TPH, (), vezes=v, juntos=pros, outros=[f"{n}.itm" for n in NOMES]).items()} for v in (1, 2))
+def paleta(b):
+    b = bam_foto.abre(b)
+    return [struct.unpack_from("<I", b, struct.unpack_from("<I", b, 0x10)[0] + 4 * i)[0] for i in range(256)]
+
+
+def cores(b):
+    """{lugar: cor} do efeito 7 que vale com a arma na mao"""
+    fx, (i, n) = struct.unpack_from("<I", b, 0x6A)[0], struct.unpack_from("<HH", b, 0x6E)
+    es = [fx + 48 * k for k in range(i, i + n)]
+    return {struct.unpack_from("<I", b, o + 8)[0]: struct.unpack_from("<I", b, o + 4)[0] for o in es if struct.unpack_from("<H", b, o)[0] == 7}
+
+
+def test_voam_com_o_desenho_e_a_cor_da_mao(j):
+    pros = [f"pshamm{x}.{e}" for x in "abgno" for e in ("pro", "bam")]
+    novos = [n.replace("z0", "uv") for n in NOMES]
+    saem = [f"{n}.itm" for n in NOMES] + [f"{n}.{e}" for n in novos for e in ("pro", "bam")] + ["projectl.ids"]
+    um, dois = ({n: b[0] for n, b in rc.consertar(JOGO, TPH, (), vezes=v, juntos=pros, outros=saem).items()} for v in (1, 2))
     assert um == dois
-    vistos = set()
-    for n in NOMES:
+    ids = {x[1].lower(): int(x[0], 0) + 1 for x in (l.split() for l in um["projectl.ids"].decode("latin1").splitlines()) if len(x) > 1 and x[0][:1].isdigit()}
+    tons = g.degrades(g.Fonte(JOGO))
+    antes = paleta((JOGO / "override/PSHAMMA.bam").read_bytes())
+    autor = dict(zip((344, 345, 346, 347, 348), "ABGNO"))
+    for n, v in zip(NOMES, novos):
         a, z = j.pega(n.upper(), f.cb.ITM), um[f"{n}.itm"]
-        c = bytearray(a)
-        for (o, tipo, t), (_, _, novo) in zip(tiros(a), tiros(z)):
+        c, velho = bytearray(a), None
+        for o, tipo, t in tiros(a):
             if tipo == 2:
-                assert 344 <= t <= 348 and desenho(j, novo).startswith("PSHAMM"), n
-                c[o + 0x2A:o + 0x2C] = struct.pack("<H", novo)
-                vistos.add(novo)
-        assert bytes(c) == z != a, n
-    assert len(vistos) == 5
+                velho = t
+                c[o + 0x2A:o + 0x2C] = struct.pack("<H", ids[v])
+        assert bytes(c) == z != a, n  # so o numero do tiro muda no item
+        p, q = bytearray((JOGO / f"override/PSHAMM{autor[velho]}.pro").read_bytes()), um[f"{v}.pro"]
+        p[0x100] &= 0xFE
+        p[0x104:0x10C] = v.encode()
+        assert bytes(p) == q, n
+        cor, pal = cores(a), paleta(um[f"{v}.bam"])
+        cabe = lambda c: {r << 16 | gg << 8 | b for r, gg, b in tons[c]}  # noqa: E731
+        assert {pal[i] for i in (12, 13, 14, 34, 35, 36, 37, 38, 39, 40, 96)} <= cabe(cor[21]), n
+        assert {pal[i] for i in (32, 72, 78, 88, 95, 151, 154, 156)} <= cabe(cor[20]), n
+        assert sum(x != y for x, y in zip(pal, antes)) <= 19
+
+
+def test_ninguem_barra_os_tiros_antigos(j):
+    """efeitos 83 e 197 guardam o numero menos 1: se alguem barrasse o PSHAMM, o tiro novo teria de herdar"""
+    velhos = {n - 1 for n, x in f.projeteis(j).items() if x.startswith("PSHAMM")}
+    assert len(velhos) == 5
+    for ext, tp in ((".ITM", f.cb.ITM), (".SPL", 0x3EE)):
+        for n in {x[:-4] for x in j.k.ov if x.endswith(ext)} | {n for n, y in j.k.r if y == tp}:
+            b = j.k.ov[n + ext].read_bytes() if n + ext in j.k.ov else j.k.ler(n, tp)
+            if len(b) > 0x72:
+                for o in range(struct.unpack_from("<I", b, 0x6A)[0], len(b) - 47, 48):
+                    assert not (struct.unpack_from("<H", b, o)[0] in (83, 197) and struct.unpack_from("<I", b, o + 8)[0] in velhos), n
 
 
 def test_so_estes_arremessos_estavam_sem_desenho(j):

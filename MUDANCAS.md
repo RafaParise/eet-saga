@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P289: compra na tela provada em quatro lojas, em cópia
+- Versão com a cor certa em prova
 - P97 conferido na versão final; martelos do Norte ferem aliados, medido em jogo
 - Dez pedidos fechados na versão final com prova; vale_na_final.py
 - Versão nova da EET no lugar da antiga, com o sim do Rafael (368 componentes)
