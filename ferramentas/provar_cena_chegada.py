@@ -22,6 +22,7 @@ GANCHOS = {"name 'WORLD_DIALOG_CONFIRM'": "uvFala()", **p.CAPITULO}
 # o save foi gravado com a cena ja disparada, e cena nao vai para o save: sem isto a conversa nunca abre (26/12, 1a rodada sem prova). A ordem importa: o capitulo primeiro
 ARMA = ("if uvLe('KNOW_HROTHGAR') == 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 500 return end "
         """uvA([[SetGlobal("CHAPTER_BREAK_0","GLOBAL",0)]]) uvA([[SetGlobal("CDOpeningCut","ID1006",0)]]) uvLog('armou')""")
+JANELA = 20000  # ms olhando a barra depois que ela volta: na candidata ela some 1 a 8 s depois (pc-linux, 26/12); com 14000 se olhava 13,3 a 14,4 s
 SABE = "KNOW_HROTHGAR,m_nValue=1"
 # uvFalou: a conversa desta vez abriu (logo depois do LoadGame a variavel ainda vale 1, da vez passada). vivo: a barra do jogo esta na tela
 LUA = """
@@ -49,7 +50,7 @@ def fases(vezes, save):
     for k in range(1, vezes + 1):
         if k > 1:
             fs.append((6000, f"uvFalou = false loadScreen:LoadGame('{save}')"))
-        fs += [(3000, ARMA), (14000, "if not uvFalou or uvLe('KNOW_HROTHGAR') ~= 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 500 return end"), (500, f"uvLog('volta {k}')")]
+        fs += [(3000, ARMA), (JANELA, "if not uvFalou or uvLe('KNOW_HROTHGAR') ~= 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 500 return end"), (500, f"uvLog('volta {k}')")]
     return [*fs, (500, "uvLog('fim')")]
 
 

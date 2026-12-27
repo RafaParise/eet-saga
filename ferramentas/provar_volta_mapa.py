@@ -78,9 +78,13 @@ def ganchos():
 MAPA = r"""
 uvAbriu = 0
 function uvMapa()
-  if uvAbriu < 0 then return '' end
+  -- 4 s depois de mandar viajar o mapa ainda esta aberto: o unico lugar que aceitou o clique era a propria area (26/12, marca 0). Fecha, e o save diz que ninguem saiu
+  if uvAbriu < 0 then
+    if uvAbriu < -1 and Infinity_GetClockTicks() + uvAbriu > 4000 then uvAbriu = -1 uvLog('NAO SAIU') worldMapScreen:OnCancelButtonClick() end
+    return ''
+  end
   if uvAbriu == 0 then uvAbriu = Infinity_GetClockTicks() uvLog('MAPA aberto') end
-  if Infinity_GetClockTicks() - uvAbriu > 3000 then uvAbriu = -1 local ok, e = pcall(uvProcura) if not ok then uvLog('ERRO ' .. tostring(e)) end end
+  if Infinity_GetClockTicks() - uvAbriu > 3000 then uvAbriu = -Infinity_GetClockTicks() local ok, e = pcall(uvProcura) if not ok then uvLog('ERRO ' .. tostring(e)) end end
   return ''
 end
 """

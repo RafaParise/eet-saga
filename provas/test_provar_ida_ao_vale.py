@@ -125,6 +125,13 @@ def test_recruta_a_despedida_e_o_retorno():
     assert t.recrutou(s("KIVAN"), s("KIVAN"))[0].startswith("SEM PROVA") and t.recrutou(None, s())[0].startswith("SEM PROVA")
     rota = t.vi.ROTAS[False]
     a, b = t.fases(rota), t.fases(rota, recruta="volta")
-    assert len(b) == len(a) + 4 and b[-1] == a[-1] and f"log:UVREF.fase.{len(b)}[.]" in t.passos(rota, recruta="volta") and f"log:UVREF.fase.{len(a)}[.]" == t.passos(rota)[-1]
+    assert len(b) == len(a) + 5 and b[-1] == a[-1] and f"log:UVREF.fase.{len(b)}[.]" in t.passos(rota, recruta="volta") and f"log:UVREF.fase.{len(a)}[.]" == t.passos(rota)[-1]
     c = t.fases(rota, recruta="antes")
     assert len(c) == 7 and rota["cena"] not in str(c) and c[2:6] == t.RECRUTA and "log:UVREF.fase.7[.]" == t.passos(rota, recruta="antes")[-1]
+
+
+def test_sumiu_depois_da_volta():
+    def log(vivos, ate):
+        return "UVVOLTOU1,m_nValue=1\n" + "".join(f"Name=UVQGIRO,m_nValue={1015 + 15 * s}\n" + ("UVREF vivo\n" if s < vivos else "") for s in range(ate))
+    assert t.sumiu_depois(log(40, 40), 1) == 0 and t.sumiu_depois(log(36, 40), 1) == 0
+    assert t.sumiu_depois(log(7, 60), 1) == 53 and t.sumiu_depois("nada", 1) == 0

@@ -1,10 +1,11 @@
 """provar_dragonspear_convidados: a comparacao e a ordem da partida, sem abrir o jogo"""
 import copy
+from collections import Counter
 
 import provar_dragonspear_convidados as m
 
-A = {"equipe": {k: "BG2600" for k in range(6)}, "MINSC": [("BG2600", 3, False, False)], "CORAN": [("BG2600", 3, True, True)]}
-D = {"equipe": {k: "BD0103" for k in range(6)}, "MINSC": [("BD0103", 3, False, False)], "CORAN": [("BD0103", 3, True, True)]}
+A = {"equipe": {k: "BG2600" for k in range(6)}, "MINSC": [(False, Counter(SW2H11=1, POTN45=2))], "CORAN": [(True, Counter())], "chao": Counter()}
+D = {"equipe": {k: "BD0103" for k in range(6)}, "MINSC": [], "CORAN": [], "chao": Counter(SW2H11=1, POTN45=2, BOOT01=5)}
 
 
 def com(**k):
@@ -13,16 +14,13 @@ def com(**k):
     return m.comparar(A, d)
 
 
-def test_todos_chegam():
+def test_tudo_no_bau():
     assert com() == []
 
 
-def test_convidado_deixado_para_tras_reprova():
-    assert com(MINSC=[("BG2600", 3, False, False)]) and com(CORAN=[])
-
-
-def test_repetido_ressuscitado_ou_sem_item_reprova():
-    assert com(MINSC=D["MINSC"] * 2) and com(CORAN=[("BD0103", 3, False, True)]) and com(CORAN=[("BD0103", 3, True, False)])
+def test_item_perdido_equipe_faltando_ou_convidado_que_ficou_reprova():
+    assert "POTN45" in com(chao=Counter(SW2H11=1, POTN45=1))[0]
+    assert com(equipe={0: "BD0103"}) and com(MINSC=A["MINSC"])
 
 
 def test_cena_que_nao_rodou_e_sem_prova():

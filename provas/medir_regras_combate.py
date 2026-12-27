@@ -38,7 +38,7 @@ end
 
 
 def magias():
-    return {"UVRVIVE": des.magia(208, 1, 0), "UVRABRE": des.magia(0, 20, 16), "UVRBLIND": des.magia(0, -60, 16), "UVRATORD": des.magia(45, 0, 0), "UVRCEGO": des.magia(74, 0, 0)}
+    return {"UVRVIVE": des.magia(208, 1, 0), "UVRABRE": des.magia(0, -30, 0), "UVRBLIND": des.magia(0, -60, 16), "UVRATORD": des.magia(45, 0, 0), "UVRCEGO": des.magia(74, 0, 0)}
 
 
 def fases():

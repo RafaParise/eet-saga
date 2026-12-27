@@ -99,3 +99,7 @@ def test_devolvida_conta_o_buraco_e_nao_o_menu_que_fechou():
     assert c.devolvida("UVREF vivo 252153\nUVREF fecha o menu\n" + rep + "UVREF vivo 261745\n")
     assert not c.devolvida("UVREF vivo 252153\nUVREF fecha o menu\nUVREF vivo 254100\n" + rep + "UVREF vivo 255100\n")
     assert not c.devolvida("UVREF vivo 252153\n" + rep)
+
+
+def test_olha_a_barra_por_mais_de_15_segundos():
+    assert [ms for ms, f in c.fases(2, "x") if "KNOW_HROTHGAR') ~= 1" in f] == [20000, 20000]

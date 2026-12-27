@@ -36,7 +36,8 @@ ROTEIRO = "BDFIGH00"
 INCHADO = 80  # o Legado da 80 de vida a mais a quem nasce
 ATACAR, LANCAR, POCAO = 1, 6, 9  # botoes da barra
 RETRATO = {"DYNAHEIR": "1173,484", "MINSC": "1235,484"}  # menu UV_CONVIDADOS em 1280x720, em ordem de retrato
-SOBRE, CHAO = "640,359", "620,440"  # o centro da camera (os pes do ALVO) e um pedaco de rua
+SOBRE, CHAO = "640,359", "760,360"  # o centro da camera (os pes do ALVO) e um pedaco de rua
+GRAVA = "1216,555"  # o botao Gravacao Rapida: em pausa a ordem SaveGame do console espera, e ele nao
 PARADAS = ("cansados", "antes", "minsc", "dynaheir", "pocao", "magia", "pausa", "andou", "sozinho", "ligado")
 AJUDA = """
 function uvQuem(q) for i, x in ipairs(uvConvidados()) do if x.dica:upper():find(q, 1, true) then return x end end end
@@ -72,7 +73,7 @@ def fases():
     surge = " ".join(f"C:CreateCreature('{f}') " + em(q, "ClearActions(Myself)", *(f'ChangeAIScript("",{n})' for n in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")), f"JumpToPoint([{x}.{y}])")
                      for f, q, (x, y) in (ALVO, OUTRO))
 
-    def ordem(nome, quem, ms=9000):
+    def ordem(nome, quem, ms=16000):
         return [(nome, 9000, True, f"{para} {olha(ALVO[2])} uvDono = '{quem}' uvOnde = '{nome}'"), (nome + "-fim", ms, True, "uvLog('esperou')"),
                 (nome + "-salva", 5000, True, "uvOnde = nil " + salva)]
     cria, vira = d.fases()[1:3]
@@ -81,8 +82,7 @@ def fases():
             *ordem("minsc", "MINSC"), *ordem("dynaheir", "DYNAHEIR"),
             ("bebe", 9000, True, para + " uvDono = 'DYNAHEIR' uvOnde = 'pocao'"), ("bebeu", 5000, True, salva),
             ("lista", 12000, True, f"{para} {olha(ALVO[2])} uvDono = 'DYNAHEIR' uvOnde = 'magia'"), ("lancou", 7000, True, "uvLog('esperou')"), ("magia-salva", 5000, True, "uvOnde = nil " + salva),
-            ("pausa", 7000, True, f"{para} {olha(ALVO[2])} uvDono = 'MINSC' uvOnde = 'pausa' worldScreen:TogglePauseGame(true)"),
-            ("pausado", 5000, False, "uvLog('pausado ' .. tostring(worldScreen:CheckIfPaused())) " + salva),
+            ("pausa", 16000, True, f"{para} {olha(ALVO[2])} uvDono = 'MINSC' uvOnde = 'pausa'"), ("pausado", 2000, False, "uvLog('pausado ' .. tostring(worldScreen:CheckIfPaused()))"),
             ("solta", 6000, True, "uvOnde = 'andou'"), ("andou", 5000, True, "uvOnde = nil " + salva),
             ("roteiro", 9000, True, f"{para} if game:GetPartyAI() then game:ToggleAI() end " + em("MINSC", f'ChangeAIScript("{ROTEIRO}",DEFAULT)') + " uvLog('ia ' .. tostring(game:GetPartyAI())) uvDono = 'MINSC' uvOnde = 'sozinho'"),
             ("sozinho", 5000, True, salva), ("liga", 9000, True, "game:ToggleAI() uvLog('ia ' .. tostring(game:GetPartyAI())) uvOnde = 'ligado'"), ("ligado", 5000, True, "uvOnde = nil " + salva),
@@ -105,7 +105,7 @@ def passos():
     return (v.ABRE + fase("cansados") + "saves:cansados,1 " + fase("antes") + "espera:2 foto:antes saves:antes,2 " + ataques
             + fase("bebe") + escolhe("DYNAHEIR", POCAO) + "foto:pocao " + fase("bebeu") + "saves:pocao,5 "
             + fase("lista") + escolhe("DYNAHEIR", LANCAR) + f"foto:lista clique:{botao(NA_LISTA)} espera:0.7 " + mira % "magia" + "espera:1.5 foto:magia " + fase("magia-salva") + "saves:magia,6 "
-            + fase("pausa") + f"espera:1.5 clique:{RETRATO['MINSC']} espera:1 clique:{CHAO} espera:1 foto:pausa " + fase("pausado") + "saves:pausa,7 " + fase("andou") + "foto:andou saves:andou,8 "
+            + fase("pausa") + f"espera:3 tecla:space espera:1 clique:{RETRATO['MINSC']} espera:1 clique:{CHAO} espera:3 foto:pausa clique:{GRAVA} saves:pausa,7 " + fase("pausado") + fase("andou") + "foto:andou saves:andou,8 "
             + fase("sozinho") + "foto:sozinho saves:sozinho,9 " + fase("ligado") + "foto:ligado saves:ligado,10 " + fase("fim")).split()
 
 
@@ -228,7 +228,7 @@ def jogar(a):
     v.partida = partida
     abre = a.copia / "override" / f"{ABERTO}.SPL"
     try:
-        abre.write_bytes(des.magia(0, 20, 16))
+        abre.write_bytes(des.magia(0, -30, 0))  # -30 de armadura; o modo 16 (base) so aceita base MELHOR que a atual
         p.jogar(a, lua(), passos(), 5)
     finally:
         v.partida = normal
