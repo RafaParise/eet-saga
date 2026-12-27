@@ -34,7 +34,9 @@ def fases(copias):
     ev, salva = r.eval_, r.eval_("SaveGame(1)")
     vai = lambda a: (12000, f"game:SelectAll() uvC:MoveToArea('{a.upper()}')")  # noqa: E731
     ganha = [f'ActionOverride(Player1,GiveItemCreate("{i}",Player1,1,0,0))' for i in (VEIO["mochila"], BOLSA, GEMEO[0])]
-    return [(5000, ev('SetGlobal("Chapter","GLOBAL",6)')), vai("bg1001"),
+    # o heroi da prova tem 12 de vida: em 27/12 o golem da Cerca Alta o matou e a partida acabou antes de Athkatla
+    imortal = [(1000, ev('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0))')), (1000, ev('ActionOverride(Player1,XEquipItem("MINHP1",Myself,SLOT_RING_LEFT,EQUIP))'))]
+    return [(5000, ev('SetGlobal("Chapter","GLOBAL",6)')), vai("bg1001"), *imortal,
             (4000, " ".join(ev(x) for x in [*ganha, f'AddStoreItem("{BOLSA}","{VEIO["bolsa"]}",1,1)', 'ActionOverride(Player1,CreateCreatureObject("kivan6",Player1,0,0,0))'])),
             (4000, " ".join(ev(x) for x in ['ActionOverride("Kivan",ChangeEnemyAlly(Myself,FAMILIAR))', f'ActionOverride("Kivan",GiveItemCreate("{VEIO["convidado"]}",Myself,1,0,0))'])),
             (6000, salva), (40000, ev('SetGlobal("UVVOLTOU1","GLOBAL",1)')), (6000, salva),

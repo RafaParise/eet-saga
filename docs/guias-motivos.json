@@ -635,5 +635,113 @@
     "f9 r1 .*\\\"41NickHelp\\\",\\\"GLOBAL\\\",2"
    ]
   ]
+ ],
+ "Baldur's Gate II|13": [
+  "certo",
+  "com mais de 9 pontos de revolta a cena tira a equipe do castelo e Nalia fica com ele",
+  [
+   [
+    "baldur.bcs",
+    "GlobalGT\\(GLOBALKPRevolt,9\\).*StartCutScene\\(0 0 0 0 0\\\"Cut32n\\\""
+   ],
+   [
+    "cut32n.bcs",
+    "SetGlobal\\(1 0 0 0 0\\\"GLOBALNaliaKeepControl\\\".*LeaveAreaLUA"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|22": [
+  "certo",
+  "4 dias depois de passar perto de casa ele cobra; adiou, mais 3, e aí sai da equipe; reencontra-se na sede da Ordem",
+  [
+   [
+    "keldorj.dlg",
+    "f0 r1 .*SetGlobalTimer\\(\\\"KeldornHome\\\",\\\"GLOBAL\\\",FOUR_DAYS\\)"
+   ],
+   [
+    "keldorj.dlg",
+    "f8 r1 .*SetGlobalTimer\\(\\\"KeldornHome\\\",\\\"GLOBAL\\\",THREE_DAYS\\)"
+   ],
+   [
+    "keldorj.dlg",
+    "f10 r1 .*LeaveParty\\(\\)"
+   ],
+   [
+    "ar0903.bcs",
+    "GlobalTimerExpired\\(KeldornGuild.*MoveGlobal\\(Keldorn"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|33": [
+  "em parte",
+  "a cabeça que está com Glaicas ainda vem depois da morte de TorGal, se ele for libertado do encanto; as outras não foram conferidas",
+  [
+   [
+    "kpglai01.dlg",
+    "f2 r2 .*IF Dead\\(\\\"TorGal\\\"\\).*GiveItem\\(\\\"blun14c\\\""
+   ],
+   [
+    "kpglai01.dlg",
+    "f6 r1 .*GiveItem\\(\\\"blun14c\\\""
+   ]
+  ]
+ ],
+ "Icewind Dale|3": [
+  "em parte",
+  "sem a missão só há iétis; aceita a missão, o roteiro de Lysan a faz aparecer na caverna mesmo que já visitada",
+  [
+   [
+    "vslysan.bcs",
+    "IF !IsActive\\(#1,0\\) Global\\(GLOBALKRESS_QUEST,3\\) THEN Activate\\(#1"
+   ],
+   [
+    "vsyetic.bcs",
+    "Global\\(GLOBALKRESS_QUEST,3\\) THEN DestroySelf"
+   ],
+   [
+    "dkressel.dlg",
+    "SetGlobal\\(\\\"Kress_Quest\\\",\\\"GLOBAL\\\",3\\)"
+   ]
+  ]
+ ],
+ "Icewind Dale II|10": [
+  "certo",
+  "o portal começa a fechar em 5 tremores; quem ficar em Chult até o fim perde o jogo",
+  [
+   [
+    "iw6050.bcs",
+    "Dead\\(The_Guardian,0\\) THEN TriggerActivation\\(To6001,1.*GLOBALTimerPortalClose"
+   ],
+   [
+    "iw6050.bcs",
+    "Global\\(GLOBALChult_PortalClosing,5\\).*TriggerActivation\\(To6001,0"
+   ],
+   [
+    "iw6050.bcs",
+    "Global\\(GLOBALChult_PortalClosing,6\\).*GameOver\\("
+   ]
+  ]
+ ],
+ "Baldur's Gate II|43": [
+  "errado",
+  "nenhuma conversa de Drizzt acaba o jogo: sem o acordo ele vai embora; só com o acordo ele aparece na luta contra Bodhi",
+  [
+   [
+    "c6drizz1.dlg",
+    "f54 r1 .*EscapeArea\\(\\)"
+   ],
+   [
+    "c6drizz1.dlg",
+    "f37 r1 .*\\\"DrizztFightBodhi\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "ar0808.bcs",
+    "Global\\(GLOBALDrizztFightBodhi,1\\).*C6DRIZZ2"
+   ],
+   [
+    "!c6drizz*.dlg",
+    "GameOver|EndGame|Kill\\(Player1"
+   ]
+  ]
  ]
 }

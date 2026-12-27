@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Troca da versão num comando so (trocar_montagem.py, 4 testes); prova do Norte: herói não morre no meio
+- P285: mais 5 casos dos guias lidos no jogo (43 de 110)
 - P289: compra contada por criatura, que enxerga convidado (a area não enxerga); sondar_gatilhos.py; P19 conferido no ingles
 - P19: dez falas do Icewind Dale 2 para a próxima montagem ("No." virou Nº ou Número; mongez)
 - P289: prefixo uvj (uvn era de 114 magias nossas) e compra por convidado contada
