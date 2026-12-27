@@ -1,0 +1,77 @@
+"""instalar.py - monta o univo_vidente num jogo minimo de rascunho; o jogo de verdade so e lido (pc-linux, 27/12/2026). Usado pelos testes e pelas provas"""
+import shutil
+import subprocess
+from contextlib import contextmanager
+from pathlib import Path
+
+AQUI = Path(__file__).parent
+TP2 = """BACKUP ~univo_vidente/backup{n}~
+AUTHOR ~univo~
+AUTO_EVAL_STRINGS
+BEGIN ~vidente {n}~
+OUTER_SPRINT uv_pasta ~univo_vidente~
+OUTER_SPRINT uv_bau_nome ~Baú de Luth~
+LOAD_TRA ~univo_vidente/tra/luth1281.tra~
+INCLUDE ~univo_vidente/lib/bau.tph~
+INCLUDE ~univo_vidente/lib/luth1281.tph~
+INCLUDE ~univo_vidente/lib/vitoria_no_hjollder.tph~
+INCLUDE ~univo_vidente/lib/saida_de_easthaven.tph~
+LOAD_TRA ~univo_vidente/tra/hjollder.tra~
+INCLUDE ~univo_vidente/lib/hjollder.tph~
+"""
+FORA = ("vitoria_no_hjollder.tph", "saida_de_easthaven.tph")  # moram na pasta de cima, com teste e prova proprios
+ROTEIROS = ("idtoeet", "idlu2109", "id1105", "id9603", "id2109", "id1100", *(f"id10{n:02d}" for n in range(17)))
+
+
+@contextmanager
+def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg"), vezes=1):
+    """da a pasta do jogo minimo com o mod instalado; as mudancas estao em override/ e lang/pt_BR/dialog.tlk"""
+    jogo, t = Path(jogo), Path(tmp)
+    for d in ("override", "lang/pt_BR", "lang/en_US"):  # sem a en_US o WeiDU nao reconhece o jogo
+        (t / d).mkdir(parents=True)
+    shutil.copy(jogo / "chitin.key", t)
+    for d in ("pt_BR", "en_US"):
+        shutil.copy(jogo / f"lang/{d}/dialog.tlk", t / f"lang/{d}")
+    (t / "data").symlink_to((jogo / "data").resolve())
+    quer = {f"{n}.bcs" for n in roteiros} | {"thalan.cre", "bag04.sto", *outros}
+    for p in (jogo / "override").iterdir():
+        if p.suffix.lower() == ".ids" or p.name.lower() in quer:
+            shutil.copy(p, t / "override" / p.name.lower())
+    shutil.copytree(AQUI, t / "univo_vidente", ignore=shutil.ignore_patterns("*.py", "__pycache__", ".*"))
+    for n in FORA:
+        shutil.copy(AQUI.parent / n, t / "univo_vidente/lib")
+    for n in range(vezes):
+        (t / f"v{n}.tp2").write_text(TP2.format(n=n), encoding="utf-8")
+        r = weidu(t, f"v{n}.tp2", "--force-install", "0")
+        if "SUCCESSFULLY INSTALLED" not in r or "INSTALLED WITH WARNINGS" in r:
+            raise RuntimeError(r[-3000:])
+    yield t
+
+
+@contextmanager
+def na_copia(copia, tmp, **k):
+    """instala no rascunho e empresta o resultado a uma copia _prova-*: tudo o que mudou no override e a tabela de textos; ao sair, a copia volta ao que era"""
+    copia = Path(copia)
+    if not copia.resolve().name.startswith("_prova"):
+        raise SystemExit("so em copia _prova-*")
+    ov = copia / "override"
+    ha = {p.name.lower(): p for p in ov.iterdir()}
+    with instalado(copia, tmp, **k) as t:
+        novos = {ha.get(p.name.lower(), ov / p.name.lower()): p.read_bytes() for p in (t / "override").iterdir() if p.suffix.lower() != ".ids" and (p.name.lower() not in ha or ha[p.name.lower()].read_bytes() != p.read_bytes())}
+        novos[copia / "lang/pt_BR/dialog.tlk"] = (t / "lang/pt_BR/dialog.tlk").read_bytes()
+        antes = {p: p.read_bytes() if p.exists() else None for p in novos}
+        try:
+            for p, b in novos.items():
+                p.write_bytes(b)
+            yield {p.name.lower() for p in novos}
+        finally:
+            for p, b in antes.items():
+                if b is None:
+                    p.unlink(missing_ok=True)
+                else:
+                    p.write_bytes(b)
+
+
+def weidu(t, *a):
+    r = subprocess.run(["weidu", "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view", *a], cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=100)
+    return r.stdout + r.stderr

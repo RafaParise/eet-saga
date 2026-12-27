@@ -1,5 +1,7 @@
 import copy
 
+from PIL import Image
+
 import provar_vitoria_hjollder as h
 
 
@@ -24,3 +26,9 @@ def test_julgar():
 def test_a_situacao_entra_no_roteiro_da_partida():
     x = h.lua("conhecido")
     assert 'SetGlobal("SPRITE_IS_DEADEVERARD","GLOBAL",1)' in x and "ID1105" in x and 'StartDialogNoSet(Player1)' in x
+
+
+def test_a_foto_acusa_a_barra_que_sumiu(tmp_path):
+    for n, cor in (("carregou", 90), ("casa", 90), ("norte", 0)):
+        Image.new("RGB", (1280, 720), (cor,) * 3).save(tmp_path / f"{n}.png")
+    assert h.sem_barra(tmp_path) == ["norte"] and "presa" in h.julgar("novo", boa("novo"), "UVREF fim", ["norte"])[0]

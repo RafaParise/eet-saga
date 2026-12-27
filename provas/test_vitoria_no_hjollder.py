@@ -28,8 +28,11 @@ def test_so_a_viagem_do_fim_muda(tmp_path):
     muda = {n: [(x, y) for x, y in zip(a[n], d[n]) if x != y] for n in TODOS}
 
     assert len(muda["id1105"]) == 4 and all(y.count('StartCutSceneEx("idlu2109",FALSE)') == 1 and 'SetMasterArea("ID2100")' in y for _, y in muda["id1105"])
-    for x, y in muda["id1105"]:  # as condicoes e a cura ficam
-        assert x.split("THEN")[0] == y.split("THEN")[0] and x.count("ApplySpell") == y.count("ApplySpell")
+    for x, y in muda["id1105"]:  # as condicoes e a cura ficam; o bloco das duas partes prontas ganha a trava de uma vez so
+        trava = "" if "Move_To_HoW" in x else 'Global("Move_To_HoW","GLOBAL",0) '
+        assert x.split("THEN")[0] + trava == y.split("THEN")[0] and x.count("ApplySpell") == y.count("ApplySpell")
+        assert y.count('SetGlobal("Move_To_HoW","GLOBAL",1)') == 1 and y.count("StartCutSceneMode()") == 1 and "FadeToColor" not in y
+    assert sum("Move_To_HoW" not in x for x, _ in muda["id1105"]) == 1
     t = " ".join(d["id1105"])
     assert not re.search(r'(?i)idtoEET|idToLW|idKUtoB|Join_Posse|SetGlobal\("Hjollder_Quest"', t)
 

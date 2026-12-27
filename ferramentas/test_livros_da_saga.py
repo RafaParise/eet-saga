@@ -59,7 +59,7 @@ userNotes = {{text = 3000002, recvTime = 50, timeStamp = 'Dia 5'}, {text = 30000
     return r.stdout.splitlines()
 
 
-VER = "\nuvLivroAbre({n}) for _, x in ipairs(uvLivroLinhas) do print(x.texto) end print(uvLivroResumo(), aberto)"
+VER = "\nuvLivroAbre({n}) for _, x in ipairs(uvLivroLinhas) do assert(x.titulo or x.texto:sub(-1) == '\\n', 'sem a linha de folga') print((x.texto:gsub('\\n$', ''))) end print(uvLivroResumo(), aberto)"
 
 
 def test_cada_livro_so_com_o_jogo_dele_em_ordem():
@@ -104,7 +104,7 @@ uvLivroFaixas = {{50, 2}, {200, 6}, {300, 7}, {400, 2}}
 uvLivroPaginas = {[900] = {'abre'}, [901] = {'abre'}, [903] = {'abre'}, [904] = {'abre'}, [902] = {'fecha', 6}, [905] = {'fecha', 7}}
 quests, looseEntries, userNotes = {}, {}, {}
 function anota(...) for i, r in ipairs({...}) do table.insert(r < 3000000 and looseEntries or userNotes, {text = r, recvTime = i * 10}) end end
-function livro(n) uvLivroMonta(n) local t = {} for _, x in ipairs(uvLivroLinhas) do if not x.titulo then t[#t + 1] = x.texto end end print(table.concat(t, '|')) end
+function livro(n) uvLivroMonta(n) local t = {} for _, x in ipairs(uvLivroLinhas) do if not x.titulo then t[#t + 1] = x.texto:gsub('\\n$', '') end end print(table.concat(t, '|')) end
 """
 
 

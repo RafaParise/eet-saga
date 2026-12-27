@@ -8,6 +8,9 @@ F=$(cd "$(dirname "$0")" && pwd); C=$(realpath "$1"); shift
 [[ $C == */Jogos/_prova-* ]] || { echo "so numa copia _prova-*"; exit 2; }
 while [ -n "${ESPERA:-}" ] && systemctl --user is-active -q "$ESPERA"; do sleep 10; done
 if [ -n "${EXIGE:-}" ] && ! grep -qxF "${EXIGE#*|}" "${EXIGE%%|*}"; then echo "PAROU: falta '${EXIGE#*|}' em ${EXIGE%%|*}"; exit 1; fi
+# com a grafia do motor cada roteiro que o WeiDU repoe leva 25 a 45 s em vez de 1,2 (27/12: 5 min e ainda na bolsa). O montar_candidata.sh a refaz no fim
+echo "$(date +%T) grafia: de volta a do WeiDU enquanto monta"
+python3 "$HOME/Projetos/univo-core/entregas-eet/grafia_override.py" "$C" --desfazer || { echo "PAROU: a grafia nao voltou"; exit 1; }
 for m in univo_bolsa univo_item univo_subracas; do
   # os do univo_eet saem ANTES das sub-racas: com o 1250 por cima, tira-las repunha 11 mil arquivos, ~20 min (26/12). A lista fica em postos.txt, e o refazer_interface.sh os repoe
   [ $m != univo_subracas ] || bash "$F/instalar_na_prova.sh" "$C" --tirar || { echo "PAROU: o univo_eet nao saiu"; exit 1; }

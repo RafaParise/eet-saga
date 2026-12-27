@@ -1,7 +1,8 @@
 """medir_regras_sorte: as contas, sem abrir o jogo"""
 import medir_regras_sorte as m
 
-LIVRO = {"antes": (1032, 223843), "resiste": (930, 223843), "dificil": (739, 249999), "facil": (730, 249999)}
+LIVRO = {"antes": (1032, 223843), "meio": (930, 223843), "dificil": (739, 249999), "facil": (730, 249999), "negativo": (719, 249999)}
+SALVA = ("salvamento 11", "salvamento 40", "salvamento 1", "salvamento 1 com +10 de bonus")
 
 
 def linhas(s=LIVRO, fraco=((1, -1, 1), (3, -1, 2)), niveis=(250000, 500000)):
@@ -9,7 +10,7 @@ def linhas(s=LIVRO, fraco=((1, -1, 1), (3, -1, 2)), niveis=(250000, 500000)):
 
 
 def test_o_que_segue_o_livro_sai_igual():
-    assert all(x[3] for x in linhas().values())
+    assert set(SALVA) < set(linhas()) and all(x[3] for x in linhas().values())
 
 
 def test_o_jogo_que_guarda_tudo_e_diferente():
@@ -17,9 +18,14 @@ def test_o_jogo_que_guarda_tudo_e_diferente():
     assert linhas(s)["um nivel por vez"][2:] == (2223843, False)
 
 
-def test_sem_salvamento_no_20_e_diferente_e_magia_que_nao_saiu_fica_sem_medida():
-    assert not linhas({**LIVRO, "dificil": (730, 249999), "facil": (730, 249999)})["salvamento impossivel"][3]
-    assert linhas({**LIVRO, "resiste": (1032, 223843)})["resistencia de 50%"][2] is None
+def test_quem_nunca_salva_abaixo_de_zero_aparece():
+    x = linhas({**LIVRO, "negativo": (530, 249999)})
+    assert x[SALVA[3]][2:] == (0, False) and x["salvamento 1"][3]
+
+
+def test_magia_que_nao_pede_salvamento_fica_sem_medida():
+    x = linhas({**LIVRO, "meio": (832, 223843), "dificil": (632, 249999), "facil": (432, 249999), "negativo": (232, 249999)})
+    assert all(x[n][2] is None for n in SALVA)
 
 
 def test_dano_do_golpe_fraco():
@@ -27,10 +33,7 @@ def test_dano_do_golpe_fraco():
     assert m.golpes(log, "Fulana") == [(1, -1, 1)] and linhas(fraco=())["acerto causa ao menos 1 (dado 1, Forca -1)"][2] is None
 
 
-def test_as_quatro_paradas_tem_save():
-    assert sum("SaveGame" in x for _, x in m.fases()) == len(m.PARADAS) and sum(x.startswith("saves:") for x in m.passos()) == 4
-
-
-def test_magia_que_nao_pede_salvamento_fica_sem_medida():
-    x = linhas({**LIVRO, "dificil": (730, 249999), "facil": (530, 249999)})
-    assert x["salvamento impossivel"][2] is None and x["salvamento facilimo"][2] is None
+def test_as_paradas_tem_save_e_as_magias_saem_uma_por_vez():
+    assert sum("SaveGame" in x for _, x in m.fases()) == len(m.PARADAS) == sum(x.startswith("saves:") for x in m.passos())
+    assert sum("uvGota" in x for _, x in m.fases()) == len(m.PARADAS) - 1 and "ApplySpellRES(\"UVRSALVA\"" in m.lua()
+    assert all(ms > m.VEZES * m.PASSO for ms, x in m.fases() if "uvGota" in x)

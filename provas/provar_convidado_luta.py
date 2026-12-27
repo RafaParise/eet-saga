@@ -89,8 +89,16 @@ def fases():
             ("fim", 1000, False, "uvLog('fim')")]
 
 
+def bateu_no_outro(log):
+    """golpe de convidado em quem nao e o Ogro. O guarda da cidade tambem bate no trol (candidata, 27/12): vida perdida so reprova se foi convidado, ou se o log nao trouxe golpe nenhum"""
+    log = re.sub(r"\^0x[0-9A-Fa-f]{8}|\^-", "", log)
+    golpes = re.findall(r"(\w+) causou \d+ de dano em (\w+)", log)
+    return not golpes or any(q in ("Minsc", "Dynaheir") and em != "Ogro" for q, em in golpes)
+
+
 def lua():
-    return r.MOTOR + AJUDA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO if mundo else ''}{x} end}},\n" for _, ms, mundo, x in fases()) + "}\n"
+    from medir_regras_combate import OUVE  # aqui dentro: ele importa este arquivo
+    return r.MOTOR + OUVE + AJUDA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO if mundo else ''}{x} end}},\n" for _, ms, mundo, x in fases()) + "}\n"
 
 
 def passos():
@@ -187,7 +195,7 @@ def comparar(s, log):
     cobra(vida("minsc") < vida("antes"), f"Minsc: o alvo clicado nao perdeu vida ({vida('antes')} -> {vida('minsc')}); acoes {acoes.get('minsc')}")
     cobra("3" in acoes.get("dynaheir", ()) or vida("dynaheir") < vida("minsc"), f"Dynaheir: nao atacou o alvo clicado ({vida('minsc')} -> {vida('dynaheir')}); acoes {acoes.get('dynaheir')}")
     for quando in ("minsc", "dynaheir"):
-        cobra(vida(quando, OUTRO) >= vida("antes", OUTRO), f"{quando}: quem nao foi clicado perdeu vida ({vida('antes', OUTRO)} -> {vida(quando, OUTRO)})")
+        cobra(vida(quando, OUTRO) >= vida("antes", OUTRO) or not bateu_no_outro(log), f"{quando}: quem nao foi clicado perdeu vida ({vida('antes', OUTRO)} -> {vida(quando, OUTRO)})")
 
     def pocoes(x):
         return sum(n for i, n in x["itens"].items() if i.startswith("POTN"))

@@ -159,3 +159,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1890 | A regeneração de quem tem Constituição 20 ou mais segue o livro |
 | 1900 | Proteção Contra Mortos dura 1 turno por nível, como no livro |
 | 1910 | Bichos que atiram ganham a animação de tiro, e a Semente de Fogo e o som do corpo feminino ficam certos |
+| 1920 | Inundar a mina da Floresta do Manto com o Davaeorn vivo não trava mais a saga no capítulo 4 |

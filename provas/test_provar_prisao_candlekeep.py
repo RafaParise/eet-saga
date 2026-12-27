@@ -28,10 +28,23 @@ def test_sem_conversa_ou_sem_rendicao_e_sem_prova():
 
 def test_a_acusacao_vem_depois_de_a_equipe_chegar():
     f = " ".join(x for _, x in m.fases())
-    assert f.index("MoveToArea") < f.index("JumpToPoint") < f.index("Criminal")
+    assert f.index("LeaveAreaLUA") < f.index("JumpToPoint") < f.index("Criminal")
 
 
 def test_viagem_cortada_e_dita():
     calado = "UVREF acusada\nUVREF fim\n"
     assert "a viagem falhou" in m.julgar(calado, "BG2600")[1] and "a viagem falhou" not in m.julgar(calado, "BG2626")[1]
-    assert next(ms for ms, x in m.fases() if "MoveToArea" in x) >= 12000
+    assert next(ms for ms, x in m.fases() if "LeaveAreaLUA" in x) >= 12000
+
+
+def test_cada_um_viaja_pelo_nome_e_antes_do_capitulo_6():
+    """27/12: o capitulo 6 dispara a emboscada do ogro onde a equipe esta; quem luta nao viaja e a prova saia 'sem prova'"""
+    viagem = next(x for _, x in m.fases() if "LeaveAreaLUA" in x)
+    assert all(f'ActionOverride(Player{i},LeaveAreaLUA("{m.AREA}"' in viagem for i in range(1, 7))
+    assert viagem.rindex("LeaveAreaLUA") < viagem.index('SetGlobal("Chapter"')
+    assert not any("MoveToArea" in x for _, x in m.fases())
+
+
+def test_a_equipe_espera_onde_nasce_quem_prende():
+    """27/12: a area cria os WATCH6 em pontos fixos; o WATCH de ronda nao prende ninguem"""
+    assert abs(m.PONTO[0] - 4031) < 60 and abs(m.PONTO[1] - 1308) < 60

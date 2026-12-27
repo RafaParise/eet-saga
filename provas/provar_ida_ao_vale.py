@@ -347,6 +347,7 @@ def main(argv=None):
     ap.add_argument("--recruta", choices=("volta", "antes", "pausa"), default="")
     ap.add_argument("--conserto", type=Path, default=Path(__file__).with_name("convidados_desarmados.tph"), help="outro .tph no lugar do convidados_desarmados.tph, com --desarmados")
     ap.add_argument("--sozinha", action="store_true", help="com --recruta volta: so registra se a despedida abriu sozinha, sem falar com o dispensado")
+    ap.add_argument("--limpa", action="store_true", help="comeca a cena da volta como o jogo: ClearAllActions antes. Sem isso, com familiares e sem convidados, a volta parou na taverna (c2 e c2b, 27/12)")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.equipe = a.equipe or equipe()
@@ -369,6 +370,10 @@ def main(argv=None):
             texto = lua(rota, a.mochila, a.tranca, recruta=a.recruta, espera=a.espera, **com)
             if a.sozinha:
                 texto = texto.replace("sozinha em 5 s') " + FALA_COM_KIVAN, "sozinha em 5 s')")
+            if a.limpa:
+                cena = r.eval_("StartCutSceneMode()") + " " + r.eval_(f'StartCutScene("{rota["cena"]}")')
+                assert texto.count(cena) == 1, "a cena da volta mudou de forma na prova da EET"
+                texto = texto.replace(cena, r.eval_("ClearAllActions()") + " " + cena)
             p.jogar(a, texto, passos(rota, a.mochila, a.escape, a.recruta), 4)
         finally:
             for n, b in velhos.items():

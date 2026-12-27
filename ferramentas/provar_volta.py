@@ -14,6 +14,7 @@ Uso: python3 ferramentas/provar_volta.py COPIA_DO_JOGO DESTINO --base SAVE_DO_EE
 """
 import argparse
 import concurrent.futures
+import re
 import shutil
 import struct
 import sys
@@ -154,9 +155,9 @@ def partida(copia, pasta, save, funcao, roteiro, extras=()):
 
 
 def ultimo(pasta):
-    """a pasta do save rapido mais avancado no relogio do jogo"""
+    """a pasta do save rapido mais avancado no relogio do jogo; no empate (jogo pausado) vence o numero maior do fim do nome (recado 0223)"""
     ps = [p for p in Path(pasta).glob("000000001-*")]
-    return max(ps, key=lambda p: (struct.unpack_from("<I", gam_de(p).read_bytes(), 8)[0], len(p.name))) if ps else None
+    return max(ps, key=lambda p: (struct.unpack_from("<I", gam_de(p).read_bytes(), 8)[0], int((re.search(r"-(\d+)$", p.name) or [0, 1])[1]))) if ps else None
 
 
 def fichas(save):

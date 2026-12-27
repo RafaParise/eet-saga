@@ -99,7 +99,7 @@ function uvLivroMonta(n)
 			local nome = x.missao and uvLivroTexto(x.missao):match('^[^\r\n]+') or x.ref >= 3000000 and 'Nota sua' or nil
 			if nome then titulo = (titulo ~= '' and titulo .. ' - ' or '') .. nome end
 			if titulo ~= '' then table.insert(uvLivroLinhas, {titulo = true, texto = titulo}) end
-			table.insert(uvLivroLinhas, {texto = uvLivroTexto(x.ref)})
+			table.insert(uvLivroLinhas, {texto = uvLivroTexto(x.ref) .. '\n'}) -- a linha de folga: sem ela o motor mede uma quebra a menos e encolhe a letra de algumas anotacoes (foto de 27/12)
 		end
 	end
 end

@@ -17,6 +17,8 @@ import sys
 import zlib
 from pathlib import Path
 
+from PIL import Image, ImageChops, ImageStat
+
 import provar_ida_ao_vale as t
 import roteiro_consertado as rc
 
@@ -36,7 +38,7 @@ VAMOS = "'Vamos partir', 'voltar para o norte', 'Vamos voltar ao norte'"
 
 def fases(caso):
     poe, _ = CASOS[caso]
-    salva = lambda n: [(1000, f"game:SelectAll() uvLog('{n}.') " + E("SaveGame(1)")), (5000, f"uvLog('{n} salva.')")]  # noqa: E731
+    salva = lambda n: [(1000, f"game:SelectAll() game:CenterOnGroupLeader() uvLog('{n}.') " + E("SaveGame(1)")), (5000, f"uvLog('{n} salva.')")]  # noqa: E731
     vai = lambda a: f"game:SelectAll() uvC:MoveToArea('{a}')"  # noqa: E731
     fala = E('ActionOverride("HJOLLDER",StartDialogNoSet(Player1))') if caso != "fim" else ""
     return [*t.extras(), (3000, E("ActionOverride(Player1,AddXPObject(Player1,60000))") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {**COMUM, **poe}.items())),
@@ -56,7 +58,7 @@ def passos():
     return (t.v.ABRE + log("casa") * 3 + "foto:casa saves:casa,0 " + "log:UVREF.chama espera:8 " + log("norte", "pula") + "foto:norte saves:norte,0 " + log("taverna") * 3 + "foto:taverna saves:taverna,0 log:UVREF.fim").split()
 
 
-def julgar(caso, lido, log=""):
+def julgar(caso, lido, log="", sem=()):
     """lido = {parada: {"area", "equipe", "cinco": {nome: area}, "globais", "hjollder": area ou None}}"""
     if falta := [n for n in PARADAS if n not in lido]:
         return [f"SEM PROVA: a partida nao chegou a {falta[0]}"]
@@ -74,9 +76,17 @@ def julgar(caso, lido, log=""):
         ruim.append(f"o Hjollder nao esta na casa: {lido['casa']['hjollder']}")
     if lido["taverna"]["globais"].get("murder_alarm"):
         ruim.append("a cidade esta hostil: MURDER_ALARM ligado")
+    if sem:
+        ruim.append(f"sem a barra de baixo em: {', '.join(sem)} (a equipe esta presa)")
     if not re.search(r"UVREF fim\b", log):
         ruim.append("a interface nao ficou a vista ate o fim")
     return ruim
+
+
+def sem_barra(partida):
+    """paradas cuja foto nao tem a barra de baixo. O modo de cena a esconde sem passar por Infinity_PopMenu, e o log nao acusa (caso fim, 27/12, 01h00). O canto esquerdo e igual ao da primeira foto quando ela esta la"""
+    canto = lambda n: Image.open(partida / f"{n}.png").convert("L").crop((0, 525, 155, 590))  # noqa: E731
+    return [n for n in PARADAS if (partida / f"{n}.png").exists() and ImageStat.Stat(ImageChops.difference(canto("carregou"), canto(n))).mean[0] > 15]
 
 
 def na_casa(save):
@@ -134,7 +144,7 @@ def main(argv=None):
     lido = ler(a.destino)
     for n, x in lido.items():
         print(f"{n}: {x['area']}, {x['equipe']} na equipe, {x['cinco']}, Hjollder em {x['hjollder']}, missao {x['globais'].get('hjollder_quest', 0)}, alarme {x['globais'].get('murder_alarm', 0)}")
-    ruim = julgar(a.caso, lido, (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"))
+    ruim = julgar(a.caso, lido, (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"), sem_barra(a.destino / "partida"))
     print(*ruim or [f"{a.caso}: como descrito"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 

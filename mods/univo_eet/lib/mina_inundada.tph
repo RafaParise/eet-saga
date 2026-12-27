@@ -1,0 +1,14 @@
+// mina_inundada.tph - P169 e P82: o capitulo 5 do Baldur's Gate 1 so virava na regiao ENDCH4, com o Davaeorn morto; quem lhe tira a chave (encanto, furto) e abre a tampa do rio com ele
+// vivo sai da mina, que nao abre mais, e a saga para no capitulo 4 (relato: Beamdog 21105, 2013; lido nos roteiros em 27/12/2026). Agora a mina inundada tambem vira o capitulo.
+// O bloco e o do proprio jogo, lido na instalacao: so as condicoes mudam. Quem mata o Davaeorn antes nao nota diferenca.
+COPY_EXISTING ~endch4.bcs~ ~univo_eet/lib/uvmina.baf~
+  DECOMPILE_BCS_TO_BAF
+  // o ENDCH4 tem um 2o bloco, so com SmallWait(1): no roteiro da area, sempre verdadeiro, ele seguraria todos os outros
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~IF[ %TAB%%WNL%]+Entered(\[PC\])[ %TAB%%WNL%]+THEN[ %TAB%%WNL%]+RESPONSE #100[ %TAB%%WNL%]+SmallWait(1)[ %TAB%%WNL%]+END~ ~~
+  COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~IncrementChapter("Chptxt5")~ uv_n
+  COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~Dead("Davaeorn")~ uv_m
+  COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~Entered(\[PC\])~ uv_e
+  PATCH_IF uv_n != 1 OR uv_m != 1 OR uv_e != 1 BEGIN PATCH_FAIL ~mina_inundada: o ENDCH4 nao e mais o esperado (%uv_n%, %uv_m%, %uv_e%)~ END
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~Dead("Davaeorn")~ ~GlobalGT("FLOODED","GLOBAL",0)~
+  REPLACE_TEXTUALLY CASE_INSENSITIVE ~Entered(\[PC\])~ ~True()~
+EXTEND_TOP ~bg1800.bcs~ ~univo_eet/lib/uvmina.baf~

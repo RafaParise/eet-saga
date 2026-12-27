@@ -83,3 +83,11 @@ def test_a_ordem_guardada_na_pausa_e_certa():
 def test_o_roteiro_automatico_fica_desligado_durante_as_ordens():
     nomes = [x[0] for x in m.fases()]
     assert "ToggleAI" in m.fases()[nomes.index("surge")][3] and nomes.index("surge") < nomes.index("minsc")
+
+
+def test_o_golpe_do_guarda_no_trol_nao_reprova():
+    s, log = boa(), LOG
+    s["dynaheir"]["inimigos"].update(TROLL01=200)
+    guarda = log + "\nREG ^0xff112233Trol^-: Vigilante causou 7 de dano em Trol // Ogro: Dynaheir causou 5 de dano em Ogro"
+    assert m.comparar(s, guarda) == []
+    assert any("nao foi clicado" in x for x in m.comparar(s, guarda + "\nTrol: Dynaheir causou 3 de dano em Trol"))

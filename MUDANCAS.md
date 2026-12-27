@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- 1920: a mina inundada com o Davaeorn vivo não trava mais o capítulo 4; letra do livro; montagem sem a grafia do motor
+- Congelamento: congelar.sh; desarme mira o baú pela caixa dele; prova do desarme sem sobra da area anterior; motivos do 1840 e do 1860
 - P275: prova do desarme no Baldur's Gate 1 e lugar mais calmo no Icewind Dale 1
 - Chefes_presos.py: todo inimigo com vida minima cujo gatilho pode não valer (P169); acusa o Irenicus sem o 1550 e absolve com ele
 - 1910: 4a leva dos consertos sem versão (P178); falas do Luth, diário e consequência aprovadas pelo Rafael (P288, P290 a P294)

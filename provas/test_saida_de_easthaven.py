@@ -1,0 +1,45 @@
+"""saida_de_easthaven.tph: duas ligacoes a mais no mapa do mundo, nada mais muda nele, e a vitoria revela Easthaven"""
+import re
+import struct
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import provar_mapa_no_save as m
+import pytest
+import roteiro_consertado as rc
+
+JOGO = Path.home() / "Jogos/_prova-pccand"
+AQUI = Path(__file__).parent
+pytestmark = pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
+
+
+def linhas(d):
+    """{(de, lado): [linha inteira da ligacao, com o nome no lugar do numero do destino]}"""
+    _m, na, oa, ol, _nl = m.tabela(d)
+    nome = [m.txt(d[oa + m.AREA * i:oa + m.AREA * i + 8]) for i in range(na)]
+    return {(nome[i], q): [(nome[struct.unpack_from("<I", d, x)[0]], d[x + 4:x + m.LIG]) for j in range(n) for x in [ol + m.LIG * (a + j)]]
+            for i in range(na) for q in range(4) for a, n in [struct.unpack_from("<II", d, oa + m.AREA * i + 0x50 + 8 * q)]}
+
+
+def test_so_duas_ligacoes_entram(tmp_path):
+    (tmp_path / "vazio.tph").write_text("")
+    (tmp_path / "so.tph").write_text((AQUI / "vitoria_no_hjollder.tph").read_text())
+    (tmp_path / "os_dois.tph").write_text((AQUI / "vitoria_no_hjollder.tph").read_text() + (AQUI / "saida_de_easthaven.tph").read_text())
+    quais = (["id1105", "id9603", "id2109"] + [f"id10{n:02d}" for n in range(17)] + ["id1100"],)
+    with ThreadPoolExecutor(3) as p:
+        so, uma, duas = p.map(lambda a: rc.consertar(JOGO, tmp_path / a[0], *quais, vezes=a[1], juntos=("idlu2109.bcs",), outros=("worldmap.wmp",)), (("so.tph", 1), ("os_dois.tph", 1), ("os_dois.tph", 2)))
+    a, d = so["worldmap.wmp"][0], uma["worldmap.wmp"][0]
+    assert d == duas["worldmap.wmp"][0] and len(d) == len(a) + 2 * m.LIG
+    la, ld = linhas(a), linhas(d)
+    novas = {k: v for k, v in ld.items() if v != la[k]}
+    assert m.ligacoes(d) - m.ligacoes(a) == {(k[0], k[1], v[0][0]) for k, v in novas.items()}
+    assert {(k[0], v[0][0], m.txt(v[0][1][:32]), struct.unpack_from("<I", v[0][1], 32)[0]) for k, v in novas.items()} == {("id1000", "id2100", "frwmapw", 10), ("id2100", "id1000", "fr1200", 10)}
+    assert all(la[k] == [] and len(v) == 1 for k, v in novas.items())
+    # desenho e marcas de cada lugar: iguais
+    _m, na, oa, _ol, _nl = m.tabela(a)
+    assert all(a[oa + m.AREA * i:oa + m.AREA * i + 0x50] == d[oa + m.AREA * i:oa + m.AREA * i + 0x50] for i in range(na))
+
+    t = uma["id1105"][1]
+    assert uma["id1105"][0] == duas["id1105"][0]
+    assert t.count('RevealAreaOnMap("ID1000")') == 4 == t.count('SetGlobal("Move_To_HoW","GLOBAL",1)')
+    assert re.sub(r'\s*RevealAreaOnMap\("ID1000"\)', "", t) == so["id1105"][1]

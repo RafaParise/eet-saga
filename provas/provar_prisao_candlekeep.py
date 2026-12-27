@@ -2,7 +2,7 @@
 """provar_prisao_candlekeep.py - P175, numa COPIA: no capitulo 6 do BG1 a equipe e presa em Candlekeep. O jogo cai ou prende na cena? (telemetria, 27/12/2026)
 
 O relato (https://www.gibberlings3.net/forums/topic/41584-game-crashes-during-the-dukes-murder-arrest-dialogue-with-scs-installed-eetbgt/): com o Stratagems, no mesmo motor, o jogo fecha
-quando o guarda (WATCH, com a inteligencia dw#urbhl por cima da dele) vem prender. Aqui a equipe para diante de dois deles com a acusacao ja feita, se rende, e a cena ch6cut02 a leva a cela.
+quando o guarda (com a inteligencia dw#urbhl por cima da dele) vem prender. Aqui a equipe para onde nasce um dos sete que prendem (WATCH6), a acusacao e feita, ela se rende, e a cena ch6cut02 a leva a cela.
 Uso: ~/.cache/eet-vaga.sh python3 provar_prisao_candlekeep.py COPIA DESTINO [--so-comparar]     ~3 min
 Saida 0 = a conversa abriu, a equipe foi para a cela e a interface ficou a vista; 1 = o jogo caiu, prendeu ou a equipe nao saiu do lugar; 2 = sem prova (a conversa nao abriu)
 """
@@ -16,15 +16,18 @@ from pathlib import Path
 import provar_cena_escondida as ce
 
 E, t = ce.E, ce.t
-AREA, CELA, PONTO = "BG2626", "BG2631", (3520, 860)  # dois WATCH em (3477,808) e (3584,817)
+# quem prende e o WATCH6 (INITDLG), que a area cria com a acusacao, aqui em (4031,1308). O WATCH de ronda NUNCA prende, nem no BG1 original: o WANDATTK dele acaba em
+# True -> RandomWalk e o roteiro da prisao, que vem depois, nao chega a rodar (3a rodada, 27/12: um minuto na frente de dois deles, calados)
+AREA, CELA, PONTO = "BG2626", "BG2631", (4060, 1340)
 
 
 def fases():
     junta = " ".join(E(f"ActionOverride(Player{i},JumpToPoint([{PONTO[0] + 25 * i}.{PONTO[1]}]))") for i in range(1, 7))
+    vai = " ".join(E(f'ActionOverride(Player{i},LeaveAreaLUA("{AREA}","",[{PONTO[0] + 25 * i}.{PONTO[1]}],0))') for i in range(1, 7))
     # o tempo e o que se espera DEPOIS da linha; a acusacao vem por ultimo, senao outro guarda fala antes de a equipe chegar
     return [(5000, E('SetGlobal("UVCENA","GLOBAL",1)')),
-            # 12 s para a viagem: com 4, a ordem seguinte a cortou e so um chegou (1a rodada, 27/12)
-            (12000, "uvAcha = {'me rendo', 'nada temos a temer'} uvUltima = true if not game:GetPartyAI() then game:ToggleAI() end " + E('SetGlobal("Chapter","GLOBAL",6)') + f" game:SelectAll() uvC:MoveToArea('{AREA}')"),
+            # cada um pelo nome, como as cenas do jogo, e ANTES do capitulo 6: ele dispara a emboscada do ogro (DMWWOGREAMBUSH) onde a equipe esta, e quem luta nao viaja (2a rodada, 27/12)
+            (12000, "uvAcha = {'me rendo', 'nada temos a temer'} uvUltima = true if not game:GetPartyAI() then game:ToggleAI() end " + vai + " " + E('SetGlobal("Chapter","GLOBAL",6)')),
             (4000, junta), (3000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('diante do guarda')"), (60000, "uvLog('acusada') " + E('SetGlobal("Criminal","GLOBAL",1)')),
             (3000, "uvLog('depois da cena')"), (12000, E("SaveGame(1)")), (2000, "uvLog('fim')")]
 

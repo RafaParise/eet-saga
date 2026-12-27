@@ -48,7 +48,7 @@ menu
 			{
 				enabled "uvLivroLinha(rowNumber, false) ~= ''"
 				area 0 0 -1 -1
-				pad 6 2 6 10
+				pad 6 2 6 0
 				text lua "uvLivroLinha(rowNumber, false)"
 				text style "normal"
 			}

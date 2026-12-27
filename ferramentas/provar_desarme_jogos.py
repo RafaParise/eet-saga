@@ -23,7 +23,7 @@ QUEM = d.QUEM
 # lugares calmos por areas_calmas.py: em ar0317 mora o Rayic Gethras, que matou o protagonista e parou a partida em 27/12
 AREAS = {"bg0504": ("Container 2", "Container 7"), "ar2207": ("Shelf 1", "Shelf 3"), "bd4100": ("Chest02", "Chest01"), "id6006": ("Container 1", "Container 12"), "iw2002": ("Trap 4", "Trap 3")}  # mecanica, magica; id3401 saiu: 19 esqueletos cercam quem desarma
 JOGO = {"bg": "Baldur's Gate 1", "ar": "Baldur's Gate 2", "bd": "Dragonspear", "id": "Icewind Dale 1", "iw": "Icewind Dale 2"}
-DISSIPA, POR_AREA = 6, 18
+DISSIPA, POR_AREA = 12, 24  # nivel 8 contra 12 pede 15 no dado: seis tentativas falharam duas vezes seguidas em 27/12
 # nos Icewind Dale nao ha area calma com os dois tipos: vida minima 1 e nada que mate, prenda ou vire a equipe (efeito 101 contra cada um)
 PRENDE = (3, 5, 13, 24, 39, 45, 128, 134, 175, 185, 209, 210, 211, 238, 241)
 
@@ -32,8 +32,11 @@ def escudo():
     """SPL da provar_desarme com um efeito por protecao"""
     s = d.magia(208, 1)
     cab = bytearray(s[:0x9A])
-    struct.pack_into("<H", cab, 0x72 + 0x1E, 1 + len(PRENDE))
-    return bytes(cab) + s[0x9A:] + b"".join(d.magia(101, 0, op)[0x9A:] for op in PRENDE)
+    struct.pack_into("<H", cab, 0x72 + 0x1E, 2 + len(PRENDE))
+    # a SPPR205 da area anterior revela por 180 s e a tentativa "sem revelar" ja achava a armadilha: o 321 tira o que sobrou dela
+    tira = bytearray(d.magia(321, 0)[0x9A:])
+    tira[0x14:0x1C] = b"SPPR205\0"
+    return bytes(cab) + s[0x9A:] + bytes(tira) + b"".join(d.magia(101, 0, op)[0x9A:] for op in PRENDE)
 
 
 def caixas(are):
@@ -63,7 +66,7 @@ def fases(area, mec, mag):
     acha = (8000, True, ev(f'ActionOverride("{QUEM}",ApplySpellRES("SPPR205",Myself))'))
     f = [(3000, True, imune), (12000, True, f"game:SelectAll() uvC:MoveToArea('{area.upper()}')"), (5000, True, mata), vai(mec),  # 1 a 4
          lanca("UVDESAR", mec, 5000), acha, lanca("UVDESAR", mec, 7000), vai(mag), acha, lanca("UVDESAR", mag, 5000),  # 5 a 10
-         *[lanca("SPPR303", mag, 4000)] * DISSIPA, (3000, True, mata), (6000, True, ev("SaveGame(1)"))]  # 11 a 18
+         *[lanca("SPPR303", mag, 4000)] * DISSIPA, (3000, True, mata), (6000, True, ev("SaveGame(1)"))]  # 11 a 24
     assert len(f) == POR_AREA
     return f
 

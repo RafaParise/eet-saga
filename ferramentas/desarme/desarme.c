@@ -108,7 +108,8 @@ static int fora(int v, int a, int b) { return v < a ? a - v : v > b ? v - b : 0;
 
 static long distancia(char *o, int x, int y) {
     int e = EM(int, o + 0xc), t = EM(int, o + 0x10), d = e, b = t;
-    if (EM(unsigned char, o + 8) == 0x41) { /* a regiao do chao tem retangulo: esquerda, topo, direita, baixo */
+    unsigned char tipo = EM(unsigned char, o + 8);
+    if (tipo == 0x41 || tipo == 0x11) { /* GetBounding do chao e do bau: esquerda, topo, direita, baixo. Pelo ponto do bau, em 4 de 286 a mira no meio dele pegava o vizinho (27/12) */
         struct { int e, t, d, b; } r = ((__typeof__(r)(*)(char *))EM(void *, EM(char *, o) + 0x180))(o);
         e = r.e, t = r.t, d = r.d, b = r.b;
     }

@@ -22,7 +22,8 @@ def test_passos_seguem_as_fases():
 
 def test_escudo_tem_um_efeito_por_protecao():
     s = j.escudo()
-    assert struct.unpack_from("<H", s, 0x72 + 0x1E)[0] == 1 + len(j.PRENDE) and len(s) == 0x9A + 0x30 * (1 + len(j.PRENDE))
-    efeitos = [struct.unpack_from("<H", s, 0x9A + 0x30 * i)[0] for i in range(1 + len(j.PRENDE))]
-    contra = [struct.unpack_from("<i", s, 0x9A + 0x30 * i + 8)[0] for i in range(1, 1 + len(j.PRENDE))]
-    assert efeitos == [208] + [101] * len(j.PRENDE) and contra == list(j.PRENDE)
+    assert struct.unpack_from("<H", s, 0x72 + 0x1E)[0] == 2 + len(j.PRENDE) and len(s) == 0x9A + 0x30 * (2 + len(j.PRENDE))
+    efeitos = [struct.unpack_from("<H", s, 0x9A + 0x30 * i)[0] for i in range(2 + len(j.PRENDE))]
+    contra = [struct.unpack_from("<i", s, 0x9A + 0x30 * i + 8)[0] for i in range(2, 2 + len(j.PRENDE))]
+    assert s[0x9A + 0x30 + 0x14:0x9A + 0x30 + 0x1C] == b"SPPR205\0"
+    assert efeitos == [208, 321] + [101] * len(j.PRENDE) and contra == list(j.PRENDE)
