@@ -51,7 +51,21 @@ def fases(veio1, veio2, nome):
          (2000, f"uvC:CreateItem('{veio2}')"), (45000, E('SetGlobal("UVVOLTOU2","GLOBAL",1)') + " " + vai(VOLTA[2]))]
     for k, (_, area, _loja) in enumerate(VISITA[1:], 2):
         x += [(40000, vai(area)), (8000, E("SaveGame(1)") + f" uvLog('salvou{k}.')")]
-    return x + [(1000, "uvLog('fim.')")]
+    # cada "log:" do roteiro espera 45 s no maximo, e conversa de passante come tempo (Hurgan, 27/12, 12h36): nenhuma etapa passa de 15 s
+    return [y for ms, f in x + [(1000, "uvLog('fim.')")] for y in [(min(ms, 15000), f)] + [(min(15000, ms - k), "uvLog('conta')") for k in range(15000, ms, 15000)]]
+
+
+def roteiro_da(fs):
+    t = v.ABRE
+    for i, (_, x) in enumerate(fs, 1):
+        t += f"log:UVREF.fase.{i}[.] "
+        if "uvMarca" in x:
+            t += "espera:1 foto:taerum "
+        elif "comprou" in x:
+            t += f"foto:comprou clique:{pc.PRONTO} "
+        elif m := re.search(r"salvou(\d)", x):
+            t += f"espera:5 saves:salvou{m[1]},0 foto:loja{m[1]} "
+    return t
 
 
 def lojas_do_save(save):
@@ -103,7 +117,7 @@ def main(argv=None):
         gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(ida.equipe()).read_bytes())[:5]))
         original = menu.read_bytes()
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
-        roteiro = v.ABRE + f"log:UVREF.fase.8[.] foto:taerum log:UVREF.comprou[.] foto:comprou clique:{pc.PRONTO} " + "".join(f"log:UVREF.salvou{k}[.] espera:5 saves:salvou{k},0 foto:loja{k} " for k in range(1, 5))
+        roteiro = roteiro_da(fs)
         mundo = lambda x: "" if "store" in x or "comprou" in x or "uvMarca" in x else ida.p.PRONTO  # noqa: E731
         try:
             alvo.write_text(r.MOTOR + pc.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {mundo(x)}{x} end}},\n" for ms, x in fs) + "}\n", encoding="utf-8")

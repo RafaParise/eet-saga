@@ -9,7 +9,7 @@ def test_quem_sai_e_como():
     conv = d.lua("", True, True, False, "MINSC")
     assert "uvSai('MINSC')" in conv and "uvSai('KIVAN')" not in conv
     luta, norte = d.lua("", True, True, False, "MINSC", "combate"), d.lua("", True, True, False, "MINSC", "norte")
-    assert luta.index("CreateCreature('GNOLL')") < luta.index("uvSai('MINSC')") < luta.index("uvLog('luta ") < luta.index("Kill(NearestEnemyOf(Player1))") and "ID1000" in norte and "GNOLL" not in norte
+    assert luta.index("CreateCreature('GNOLL')") < luta.index("uvSai('MINSC')") < luta.index("uvLog('luta ") < luta.index("Kill(NearestEnemyOf(Myself))") and "ID1000" in norte and "GNOLL" not in norte
     assert d.julgar("UVREF sai. UVREF luta 1. UVREF anda 1. UVREF falas 1.", "combate") == "ABRIU NO MEIO DA LUTA" and d.julgar("UVREF sai. UVREF luta 0. UVREF anda 1. UVREF falas 1.", "combate") == "abriu sozinha"
     assert d.julgar("").startswith("SEM") and d.julgar("UVREF sai. UVREF falas 0.") == "NAO ABRIU" and d.julgar("UVREF sai. UVREF anda 1. UVREF falas 1.") == "abriu sozinha"
     assert d.julgar("UVREF sai. UVREF escolha 1[KIVANM] UVREF falas 0.").startswith("SEM") and d.julgar("UVREF sai. UVREF vaga 5 -1 [] UVREF falas 0.").startswith("SEM")

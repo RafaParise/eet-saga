@@ -36,3 +36,7 @@ def test_ordem_da_partida():
     t = " ".join(x for _, x in m.fases("aa", "dd", "Peça"))
     assert t.index("'aa'") < t.index("UVVOLTOU1") < t.index("uvMarca") < t.index("'dd'") < t.index("UVVOLTOU2") < t.index("BD3000") < t.index("AR0702") < t.index("AR5003")
     assert len(re.findall(r"salvou\d", t)) == 4
+    fs = m.fases("aa", "dd", "Peça")
+    assert max(ms for ms, _ in fs) <= 15000 and sum(ms for ms, _ in fs) > 250000
+    q = m.roteiro_da(fs)
+    assert q.count("saves:") == 4 and q.index("foto:taerum") < q.index("foto:comprou") < q.index("saves:salvou1") and f"log:UVREF.fase.{len(fs)}[.]" in q

@@ -14,7 +14,7 @@ import provar_volta_curta as c
 import provar_saida_convidado as sc  # noqa: E402  (a EET ja esta no caminho)
 
 E = t.r.eval_
-MATA = E("Kill(NearestEnemyOf(Player1))")  # pelo nome do arquivo o gnoll nao morria, e a luta seguia ate o fim da prova (27/12, 12h17)
+MATA = " ".join(E(f'ActionOverride("{q}",Kill(NearestEnemyOf(Myself)))') for q in ("UVT0", "UVT1", "UVT2"))  # o gnoll nao tem nome de roteiro: Kill("GNOLL") nada fazia (27/12)
 INIMIGO = "GNOLL"  # aguenta alguns golpes; o nome do roteiro e o do arquivo
 # a estrada diante da estalagem de Candelaria, onde o save-base comeca; MoveToOffset nao tira o protagonista do lugar (desp/012+g+b, 27/12, 3h42)
 ANDA = " ".join(E(f"ActionOverride(Player{i},MoveToPoint([{1370 + 20 * i}.{520 + 12 * i}]))") for i in range(1, 6))
@@ -26,7 +26,7 @@ def fases(donos, convidados, tela, longe=False, sai_quem="KIVAN", onde=""):
     sai = [(2500, "e:SelectEngine(characterScreen) characterScreen:OnReformPartyButtonClick()"), (1500, "uvLog('sai.') uvFalas = 0 uvSai('" + sai_quem + "')"), (1500, "worldScreen:OnPickPartyDoneButtonClick()")] if tela else [(1500, "uvLog('sai.') uvFalas = 0 " + E(f'ActionOverride("{sai_quem}",LeaveParty())'))]
     perto = E(f'ActionOverride("{sai_quem}",JumpToObject(Player1))') + " game:SelectAll() game:CenterOnGroupLeader()"  # sem isto ele nasce do outro lado do castelo e ainda vem andando (desp/012, 27/12)
     # as duas condicoes da sessao da EET (27/12, 09h45): em combate a conversa espera a luta acabar; dentro do Icewind Dale ela nao vem
-    antes = {"": [], "combate": [(2500, " ".join(f"C:CreateCreature('{INIMIGO}')" for _ in range(2)) + " " + " ".join(E(f'ActionOverride("UVT{i}",Attack("{INIMIGO}"))') for i in range(3)))], "norte": [(12000, "C:MoveToArea('ID1000')"), (3000, perto)]}[onde]
+    antes = {"": [], "combate": [(2500, " ".join(f"C:CreateCreature('{INIMIGO}')" for _ in range(2)) + " " + " ".join(E(f'ActionOverride("UVT{i}",Attack(NearestEnemyOf(Myself)))') for i in range(3)))], "norte": [(12000, "C:MoveToArea('ID1000')"), (3000, perto)]}[onde]
     if onde == "combate":
         return [*x, (3000, perto), (4000, "uvLog('junto.')"), *antes, *sai, (6000, "uvLog('luta ' .. uvFalas .. '.') " + MATA), (1500, MATA), (1500, MATA), (18000, "uvLog('esperou.')"),
                 (1000, "uvLog('anda ' .. uvFalas .. '.')"), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
