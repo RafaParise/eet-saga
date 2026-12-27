@@ -75,7 +75,7 @@ def ver(pid):
         sys.exit("so em copia _prova-*")
     nomes = acoes(copia)
     j = m.p(m.p(m.base + 0xD235A0) + 0x10E0)
-    print(copia.name, "| protagonista", hex(m.i(j + 0x6600) & 0xFFFFFFFF), "| modo", hex(m.i(j + 0x7978)))
+    print(copia.name, "| protagonista", hex(m.i(j + 0x6600) & 0xFFFFFFFF), "| modo", hex(m.i(j + 0x7978)), "| em pausa", m.ler(m.p(m.p(m.base + 0xD235A0) + 0x1160) + 0xBC, 1)[0:1].hex(), "| cena interrompivel", m.i(j + 0x7970))
 
     def linha(quem, n):
         s = objeto(m, n)
@@ -86,6 +86,9 @@ def ver(pid):
             fila.append(acao(m, m.p(no + 0x10), nomes))
             no = m.p(no)
         print(f"{quem}: {m.s(s + 0x30) or '?'} em {area(m, s)} em {struct.unpack('<ii', m.ler(s + 0xc, 8) or bytes(8))}, vida {m.h(s + 0x57c)}, agora {acao(m, s + 0x3F8, nomes)}, fila {fila}")
+    na_tela = m.p(j + 0x6598 + 8 * (m.ler(j + 0x6590, 1) or b"\0")[0])  # a area na tela e a fila do roteiro dela
+    if na_tela:
+        linha("lugar", m.i(na_tela + 0x4FC))
     for v in range(m.h(j + 0x6630)):
         linha(f"vaga {v}", m.i(j + 0x6618 + 4 * v))
     no, k = m.p(j + 0x6730), 0

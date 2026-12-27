@@ -22,10 +22,10 @@ t, E = h.t, h.E
 AQUI = Path(__file__).parent
 PARADAS = (("casa", "ID2109"), ("easthaven", "ID1000"), ("taverna", "ID1006"), ("kuldahar", "ID2100"))
 # na volta a borda e ao sul da saida do acampamento (to1200, y 2065 a 2210), que leva a outro lugar (leste/f4)
-# em 1280x720, com a equipe no meio da tela: o fim da area cai em x 385 (Kuldahar) e 846 (Easthaven), visto em leste/f2. borda: (area, ponto da equipe, clique na borda); lugar: o destino no mapa do mundo; o ultimo, a borda de novo, ao lado da equipe (a camera andou: leste/f3), que abre o mapa
+# em 1280x720, com a equipe no meio da tela: o fim da area cai em x 385 (Kuldahar) e 846 (Easthaven), visto em leste/f2. borda: (area, ponto da equipe, clique na borda); lugar: o destino no mapa do mundo; o ultimo, a borda de novo, ao lado da equipe (a camera andou: leste/f3), que abre o mapa. Na volta, abaixo e acima dela: em cima o clique cai na Valquiria e desfaz a selecao (leste/v1, v2)
 # quem venceu ja viu a abertura de cada capitulo; sem isso Kuldahar para na tela do Prologo (f1, 27/12)
 PASSADOS = {"IWD_CHAPTER": 6}
-IDA, VOLTA = ("ID2100", "274.2119", "394,366", "62,300", "368,300"), ("ID1000", "3790.2360", "684,366", "918,215", "676,320")
+IDA, VOLTA = ("ID2100", "274.2119", "394,366", "62,300", "368,300"), ("ID1000", "3790.2360", "692,475", "918,215", "692,290")
 
 
 def fases(so_fotos=False):

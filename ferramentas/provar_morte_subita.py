@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import provar_mina as mina  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+from provar_gatilhos_iwd import IMORTAL  # noqa: E402
 
 pr, ce, t, E = mina.pr, mina.ce, mina.t, mina.E
 ALVO = "uvalvo"  # os gemeos so tem nome de roteiro na area deles: a prova usa uma copia da ficha, com nome
@@ -37,9 +38,11 @@ def fases(caso):
     cria = E(f'CreateCreature("{quem}",[{x + 90}.{y + 30}],0)') if ire else ""
     olha = E(f'SetGlobal("UVDEPE","GLOBAL",0)') + " " + E(f'ActionOverride("{quem}",SetGlobal("UVDEPE","GLOBAL",1))')
     lanca = E(f'ActionOverride(Player1,ClearActions(Myself))') + " " + E(f'ActionOverride(Player1,ReallyForceSpellRES("{magia}","{quem}"))')
-    # o tempo e o que se espera DEPOIS da linha
+    # o Irenicus matou o protagonista antes da 8a magia (27/12): heroi com vida minima 1 e alvo neutro
+    calmo = [(700, E(f'ActionOverride("{quem}",ChangeEnemyAlly(Myself,NEUTRAL))')), *IMORTAL] if ire else []
+    # o tempo e o que se espera DEPOIS da linha. No Poquelin a cena certa e um filme: os passos o pulam com Escape
     return [(5000, E('SetGlobal("UVCENA","GLOBAL",1)')), (14000, f"uvAcha = {{}} uvUltima = true uvLog('viaja') {antes} {vai}"),
-            (2500, f"game:SelectAll() game:CenterOnGroupLeader() uvLog('chegou') {cria}"), (800, olha), (300, "uvLog('antes ' .. Infinity_GetScriptVarInt('UVDEPE'))"),
+            (2500, f"game:SelectAll() game:CenterOnGroupLeader() uvLog('chegou') {cria}"), *calmo, (800, olha), (300, "uvLog('antes ' .. Infinity_GetScriptVarInt('UVDEPE'))"),
             *[(1300, f"uvLog('magia {k}') " + lanca) for k in range(VEZES)], (4000, "uvLog('lancadas')"),
             (800, olha), (300, "uvLog('depois ' .. Infinity_GetScriptVarInt('UVDEPE'))"), (22000, "uvLog('espera a cena')"), (12000, E("SaveGame(1)")), (2000, "uvLog('fim')")]
 
@@ -67,7 +70,7 @@ def julgar(caso, log, area, variaveis):
     if caso.startswith("poquelin") and (area or "").upper() == "ID1100":
         return 0, "a cena veio"
     if not re.search(r"UVREF fim\b", log):
-        return 1, "o jogo prendeu antes do fim"
+        return (1, "ele caiu e o jogo prendeu, sem interface e sem cena") if caso.startswith("poquelin") else (2, "SEM PROVA: a partida parou antes do fim")
     if (m := re.search(r"UVREF depois (-?\d+)", log)) and m[1] == "1":
         return (2, "SEM PROVA: ele aguentou as oito magias") if caso.startswith("poquelin") else (0, "de pe depois das oito magias")
     if not caso.startswith("poquelin"):
@@ -91,7 +94,7 @@ def main(argv=None):
             shutil.copytree(t.BASE, a.base)
             gam = t.v.gam_de(a.base)
             gam.write_bytes(ce.mm.forte(gam.read_bytes()))
-            passos = t.v.ABRE + "log:UVREF.chegou espera:3 foto:chegou log:UVREF.lancadas foto:lancadas log:UVREF.espera.a.cena espera:9 foto:cena log:UVREF.fim saves:fim,1 foto:fim"
+            passos = t.v.ABRE + "log:UVREF.chegou espera:3 foto:chegou espera:12 foto:magias tecla:Escape espera:4 tecla:Escape log:UVREF.lancadas foto:lancadas log:UVREF.espera.a.cena espera:9 foto:cena log:UVREF.fim saves:fim,1 foto:fim"
             ficha, novo = FICHA.get(a.caso.split("-")[0]), a.copia / f"override/{ALVO}.cre"
             if ficha:
                 novo.write_bytes(com_nome(Leitor(a.copia).ler(ficha, "cre")))
