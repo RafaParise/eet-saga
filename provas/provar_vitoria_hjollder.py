@@ -37,7 +37,7 @@ CASOS = {"novo": ({}, "ID9100"),
          "fim": ({"Hjollder_Quest": 13, "Know_Hjollder": 1, "IWDEET_HOW_COMPLETE": 1, "SPRITE_IS_DEADEVERARD": 1}, None)}
 PARADAS = ("casa", "norte", "taverna")
 # ele puxa a conversa assim que a equipe chega (visto em 27/12): a prova primeiro adia, salva na casa, e so entao parte
-AINDA_NAO = "'Ainda não', 'ainda não estamos prontos', 'Não estamos prontos', 'quando estivermos prontos'"
+AINDA_NAO = "'Ainda não', 'Para lugar nenhum', 'ainda não estamos prontos', 'Não estamos prontos', 'quando estivermos prontos'"
 TAVERNA = "'taverna de Luth'"  # as respostas @262 e @265 do univo_vidente
 VAMOS = "'Vamos partir', 'voltar para o norte', 'Vamos voltar ao norte'"
 

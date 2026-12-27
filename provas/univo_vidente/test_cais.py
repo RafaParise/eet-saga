@@ -46,3 +46,5 @@ def test_instalado(uma_vez, duas_vezes):
     r = a[o + 0xC4 * i:o + 0xC4 * (i + 1)]
     assert struct.unpack_from("<H", r, 0x20)[0] == 1 and struct.unpack_from("<4H", r, 0x22) == (2540, 905, 2590, 945) and r[0x7C:0x84].rstrip(b"\0").lower() == b"uvbau" and struct.unpack_from("<H", r, 0x2A)[0] == 4
     assert b"gcrate01" in a.lower() and arq(uma_vez, "uvbau.bcs") and arq(uma_vez, "uvnarra.dlg") and arq(uma_vez, "uvluth2.dlg")
+    sem, com = arq(uma_vez, "uvnarra.cre")[8:16], arq(uma_vez, "uvluth1.cre")[8:16]
+    assert arq(uma_vez, "uvluth2.cre")[8:16] == sem != com  # narracao sem dono: o homem do cais nao se anuncia
