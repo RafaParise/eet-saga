@@ -11,6 +11,7 @@ from pathlib import Path
 
 import provar_ida_ao_vale as t
 import provar_volta_curta as c
+import provar_saida_convidado as sc  # noqa: E402  (a EET ja esta no caminho)
 
 E = t.r.eval_
 # a estrada diante da estalagem de Candelaria, onde o save-base comeca; MoveToOffset nao tira o protagonista do lugar (desp/012+g+b, 27/12, 3h42)
@@ -20,13 +21,13 @@ ANDA = " ".join(E(f"ActionOverride(Player{i},MoveToPoint([{1370 + 20 * i}.{520 +
 def fases(donos, convidados, tela, longe=False):
     x = [f for f in c.fases(donos, convidados, kivan=True) if "ID1006" not in f[1] and "na taverna" not in f[1] and "StartCutScene" not in f[1] and "uvLog('fim')" not in f[1]]
     # a janela abre pela ficha do personagem; tudo no mesmo passo, porque o relogio da prova so anda na tela do mundo
-    sai = [(2500, "e:SelectEngine(characterScreen) characterScreen:OnReformPartyButtonClick()"), (1500, "uvLog('sai.') uvFalas = 0 uvTira(5)"), (1500, "worldScreen:OnPickPartyDoneButtonClick()")] if tela else [(1500, "uvLog('sai.') uvFalas = 0 " + E('ActionOverride("KIVAN",LeaveParty())'))]
+    sai = [(2500, "e:SelectEngine(characterScreen) characterScreen:OnReformPartyButtonClick()"), (1500, "uvLog('sai.') uvFalas = 0 uvSai('KIVAN')"), (1500, "worldScreen:OnPickPartyDoneButtonClick()")] if tela else [(1500, "uvLog('sai.') uvFalas = 0 " + E('ActionOverride("KIVAN",LeaveParty())'))]
     perto = E('ActionOverride("KIVAN",JumpToObject(Player1))') + " game:SelectAll() game:CenterOnGroupLeader()"  # sem isto ele nasce do outro lado do castelo e ainda vem andando (desp/012, 27/12)
     return [*x, *([(6000, E("ActionOverride(Player1,MoveToPoint([1370.520]))"))] if longe else []), (3000, perto), (4000, "uvLog('junto.')"), *sai, (8000, "uvLog('esperou.')"), (9000, "uvLog('anda ' .. uvFalas .. '.') " + ANDA), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
 
 
 def lua(*a):
-    return t.r.MOTOR + t.vi.conv.FALA + t.MENUS + "uvP = {\n" + "".join(f"  {{{ms}, function() {t.p.PRONTO if 'Party(' not in x and 'uvTira' not in x and 'ReformParty' not in x and 'PickParty' not in x else ''}{x} end}},\n" for ms, x in fases(*a)) + "}\n"
+    return t.r.MOTOR + t.vi.conv.FALA + t.MENUS + sc.TIRA + "uvP = {\n" + "".join(f"  {{{ms}, function() {t.p.PRONTO if 'Party(' not in x and 'uvSai' not in x and 'ReformParty' not in x and 'PickParty' not in x else ''}{x} end}},\n" for ms, x in fases(*a)) + "}\n"
 
 
 PASSOS = "log:UVREF.junto[.] foto:junto log:UVREF.sai[.] espera:4 foto:saiu log:UVREF.falas foto:fim"
@@ -35,6 +36,8 @@ PASSOS = "log:UVREF.junto[.] foto:junto log:UVREF.sai[.] espera:4 foto:saiu log:
 def julgar(log):
     if "UVREF sai." not in log or "UVREF falas " not in log:
         return "SEM PROVA: a partida nao chegou ao fim"
+    if "UVREF escolha " in log and "UVREF tirou KIVAN" not in log or "UVREF vaga " in log:  # ate 27/12, 9h, tirava a vaga 5, vazia: "pela tela, NAO ABRIU" era o Kivan ainda na equipe
+        return "SEM PROVA: o Kivan nao saiu da equipe"
     if "UVREF falas 0." in log:
         return "NAO ABRIU"
     return "abriu quando o protagonista andou" if "UVREF anda 0." in log else "abriu sozinha"  # cercado por convidados e familiares ele nao chega perto; a fala fica na fila dele (memoria, 27/12)
