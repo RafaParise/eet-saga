@@ -21,8 +21,8 @@ import provar_desarme as d  # noqa: E402
 
 QUEM = d.QUEM
 # lugares calmos por areas_calmas.py: em ar0317 mora o Rayic Gethras, que matou o protagonista e parou a partida em 27/12
-AREAS = {"ar2207": ("Shelf 1", "Shelf 3"), "bd4100": ("Chest02", "Chest01"), "id3401": ("Trap 2", "Trap 1"), "iw2002": ("Trap 4", "Trap 3")}  # mecanica, magica
-JOGO = {"ar": "Baldur's Gate 2", "bd": "Dragonspear", "id": "Icewind Dale 1", "iw": "Icewind Dale 2"}
+AREAS = {"bg0504": ("Container 2", "Container 7"), "ar2207": ("Shelf 1", "Shelf 3"), "bd4100": ("Chest02", "Chest01"), "id6006": ("Container 1", "Container 12"), "iw2002": ("Trap 4", "Trap 3")}  # mecanica, magica; id3401 saiu: 19 esqueletos cercam quem desarma
+JOGO = {"bg": "Baldur's Gate 1", "ar": "Baldur's Gate 2", "bd": "Dragonspear", "id": "Icewind Dale 1", "iw": "Icewind Dale 2"}
 DISSIPA, POR_AREA = 6, 18
 # nos Icewind Dale nao ha area calma com os dois tipos: vida minima 1 e nada que mate, prenda ou vire a equipe (efeito 101 contra cada um)
 PRENDE = (3, 5, 13, 24, 39, 45, 128, 134, 175, 185, 209, 210, 211, 238, 241)

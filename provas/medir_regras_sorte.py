@@ -27,7 +27,9 @@ BATE = "UVT1"  # o ladrao, com a adaga
 def dano(salva=0):
     """1 ponto de dano magico num alvo dado; passa pela resistencia; salva = 1 (contra feitico), que anula"""
     b = bytearray(luta.no_alvo(des.magia(12, 1, 0)))
-    b[0x9A + 0xC], b[0x9A + 0xD] = 0, 1  # instantaneo; a resistencia a magia vale
+    b[0x9A + 3], b[0x9A + 0xC], b[0x9A + 0xD] = 3, 1, 1  # 3o circulo e permanente, como as do jogo; com poder 0 o salvamento nem era pedido (27/12); a resistencia a magia vale
+    struct.pack_into("<I", b, 0x9A + 0xE, 0)
+    struct.pack_into("<I", b, 0x34, 3)
     struct.pack_into("<I", b, 0x9A + 0x24, salva)
     return bytes(b)
 
@@ -92,8 +94,9 @@ def comparar(s, fraco, niveis):
     def conta(nome, esperado, medido, folga):
         out.append((nome, f"{esperado} de {VEZES}", medido, medido is not None and abs(medido - esperado) <= folga))
     conta("resistencia de 50%: magias barradas", VEZES // 2, VEZES - (v0 - v1) if v0 > v1 else None, 25)  # 3,5 desvios
-    conta("salvamento impossivel: so o 20 passa", VEZES // 20, VEZES - (v1 - v2) if v1 > v2 else None, 9)
-    conta("salvamento facilimo: so o 1 falha", VEZES // 20, v2 - v3, 9)
+    pediu = v2 - v3 < VEZES  # com valor facilimo nenhuma passou: a magia nao pediu salvamento, e nada se mede
+    conta("salvamento impossivel: so o 20 passa", VEZES // 20, VEZES - (v1 - v2) if v1 > v2 and pediu else None, 9)
+    conta("salvamento facilimo: so o 1 falha", VEZES // 20, v2 - v3 if pediu else None, 9)
     out.append(("um nivel por vez: experiencia guardada", f"ate {niveis[1] - 1}", x2 if x2 > x0 else None, x0 < x2 < niveis[1]))
     um = [c for a, b, c in fraco if a + b < 1]
     out.append(("acerto causa ao menos 1 (dado 1, Forca -1)", "1", sorted(set(um)) or None, set(um) == {1}))

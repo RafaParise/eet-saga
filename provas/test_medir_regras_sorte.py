@@ -29,3 +29,8 @@ def test_dano_do_golpe_fraco():
 
 def test_as_quatro_paradas_tem_save():
     assert sum("SaveGame" in x for _, x in m.fases()) == len(m.PARADAS) and sum(x.startswith("saves:") for x in m.passos()) == 4
+
+
+def test_magia_que_nao_pede_salvamento_fica_sem_medida():
+    x = linhas({**LIVRO, "dificil": (730, 249999), "facil": (530, 249999)})
+    assert x["salvamento impossivel"][2] is None and x["salvamento facilimo"][2] is None

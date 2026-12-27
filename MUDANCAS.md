@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P275: prova do desarme no Baldur's Gate 1 e lugar mais calmo no Icewind Dale 1
 - Chefes_presos.py: todo inimigo com vida minima cujo gatilho pode não valer (P169); acusa o Irenicus sem o 1550 e absolve com ele
 - 1910: 4a leva dos consertos sem versão (P178); falas do Luth, diário e consequência aprovadas pelo Rafael (P288, P290 a P294)
 - P175: a cena das flechas do Jan não prende (partida, 27/12); relatos públicos 33 de 33

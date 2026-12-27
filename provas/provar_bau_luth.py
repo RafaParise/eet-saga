@@ -81,8 +81,25 @@ def do_heroi(gam):
 
 
 def da_loja(b):
+    """a loja guarda a pilha no estoque (40 flechas = 1 na quantidade e 40 no estoque): devolve como o item na mochila"""
     a, n = struct.unpack_from("<II", b, 0x34)
-    return collections.Counter({linha(b, a + 28 * k): struct.unpack_from("<I", b, a + 28 * k + 20)[0] for k in range(n)})
+    c = collections.Counter()
+    for k in range(n):
+        x, estoque = linha(b, a + 28 * k), struct.unpack_from("<I", b, a + 28 * k + 20)[0]
+        c[(x[0], estoque, *x[2:]) if estoque > 1 else x] += 1
+    return c
+
+
+def no_bau(k, bau):
+    """item sem carga entra com 0 e a loja escreve 1; o resto tem de ser igual"""
+    return any((z[0], max(z[1], 1), *z[2:]) == (k[0], max(k[1], 1), *k[2:]) for z in bau)
+
+
+def ultimo(pasta):
+    """com o jogo pausado os saves empatam no relogio: vence o de numero maior (27/12: `-2` lido no lugar do `-3`)"""
+    ps = [p for p in Path(pasta).glob("000000001-*") if p.is_dir()]
+    num = lambda p: int(m[1]) if (m := re.search(r"-(\d+)$", p.name)) else 1  # noqa: E731
+    return max(ps, key=lambda p: (struct.unpack_from("<I", v.gam_de(p).read_bytes(), 8)[0], num(p))) if ps else None
 
 
 def ler(save):
@@ -101,7 +118,7 @@ def julgar(x):
     if {k[0] for k in quem} != NOSSOS:
         return [f"SEM PROVA: o heroi nao recebeu {sorted(NOSSOS - {k[0] for k in quem})}"]
     ruim = [f"nao entrou no bau: {k[0]}" for k in sorted(quem) if k[0] in {z[0] for z in g["heroi"]}]
-    ruim += [f"mudou dentro do bau: {k} virou {[z for z in g['bau'] if z[0] == k[0]]}" for k in sorted(quem) if k[0] not in {z[0] for z in g["heroi"]} and k not in g["bau"]]
+    ruim += [f"mudou dentro do bau: {k} virou {[z for z in g['bau'] if z[0] == k[0]]}" for k in sorted(quem) if k[0] not in {z[0] for z in g["heroi"]} and not no_bau(k, g["bau"])]
     ruim += [f"saiu diferente: {k} virou {[z for z in d['heroi'] if z[0] == k[0]]}" for k in sorted(quem) if k not in d["heroi"]]
     ruim += [f"a bolsa {n} tinha {dict(b or {})} e tem {dict(x[p]['bolsas'][n] or {})} ({p})" for n, b in a["bolsas"].items() for p in ("guardou", "tirou") if x[p]["bolsas"][n] != b]
     return ruim
@@ -144,7 +161,7 @@ def main(argv=None):
                 (ov / n).unlink(missing_ok=True)
     log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
     print(*re.findall(r"UVREF ((?:grupo|bau|BAU|ERRO).*)", log), sep="\n")
-    x = {n: ler(s) for n in ("antes", "guardou", "tirou") if (s := v.ultimo(a.destino / "partida" / n))}
+    x = {n: ler(s) for n in ("antes", "guardou", "tirou") if (s := ultimo(a.destino / "partida" / n))}
     for n, z in x.items():
         print(f"{n}: heroi {sorted(k for k in z['heroi'] if k[0] in NOSSOS)} | bau {sorted(z['bau'])} | bolsas { {k: dict(b or {}) for k, b in z['bolsas'].items()} }")
     ruim = julgar(x)
