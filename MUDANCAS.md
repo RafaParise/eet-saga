@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Quatro decisões do Rafael recuperadas para a lista de falas; regra de montagem do P300
+- P299 e P300: tabela de arremesso por jogo e variante, com proposta para o Rafael aprovar
+- P180: golpe dado depois da recarga não é defeito dela
+- 67 de 110
+- P285: seis casos dos guias lidos no jogo (prazos dos companheiros, Valygar, teatro, Glinden, Santele, Arundel); 63 de 110
+- P19: 26 palavras digitadas duas vezes, lidas contra o inglês, na próxima leva
 - P285: a casa de Vulova e três pares do primeiro jogo lidos; 57 de 110
 - Fala de 27/12 registrada: teste velho parado
 - P53: motivo escrito nas 148 células que entraram depois; Conjurador aprende o Olho do Mago (para a próxima leva)

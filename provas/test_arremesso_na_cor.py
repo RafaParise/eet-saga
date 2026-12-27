@@ -18,7 +18,7 @@ def j():
 
 def test_a_conta(j):
     sim, fora = a.armas(j)
-    assert len(sim) >= 48 and {"DAGG05", "AX1H04", "SPER04", "AX1H10"} <= set(sim) and set(fora) <= {"Z0AX1HCK", "Z0DAGG81", "Z0DAGGPF"}
+    assert len(sim) >= 53 and {"DAGG05", "AX1H04", "SPER04", "AX1H10", "Z0DAGG81", "UDART3A"} <= set(sim) and set(fora) == {"Z0AX1HCK"}
 
 
 def test_instalado(j, tmp_path):
@@ -31,8 +31,8 @@ def test_instalado(j, tmp_path):
     um, dois = ({n: b[0] for n, b in rc.consertar(JOGO, tmp_path / "x.tph", (), vezes=v, outros=saem).items()} for v in (1, 2))
     assert um == dois
     ids = {int(x[0], 0) + 1: x[1].lower() for x in (l.split() for l in um["projectl.ids"].decode("latin1").splitlines()) if len(x) > 1 and x[0][:1].isdigit()}
-    velhos, novo_de = f.projeteis(j), {}
-    for n, (t, bam, lam, cl, cabo, cc) in sim.items():
+    novo_de = {}
+    for n, (t, molde, bam, tinta) in sim.items():
         antes, z = j.pega(n, f.cb.ITM), um[f"{n.lower()}.itm"]
         oa, na = struct.unpack_from("<IH", antes, 0x64)
         c = bytearray(antes)
@@ -40,12 +40,13 @@ def test_instalado(j, tmp_path):
             if antes[o] == 2:
                 novo = struct.unpack_from("<H", z, o + 0x2A)[0]
                 c[o + 0x2A:o + 0x2C] = z[o + 0x2A:o + 0x2C]
-                p, q = um[ids[novo] + ".pro"], bytearray(a.pro(j, velhos[t]))
+                p, q = um[ids[novo] + ".pro"], bytearray(a.pro(j, molde))
                 q[0x104:0x10C] = bam.encode().ljust(8, b"\0")
-                q[lam], q[cabo] = cl, cc
+                for onde, cor in tinta:
+                    q[onde] = cor
                 assert bytes(q) == p and novo != t, n
                 mao = a.cores(antes)
-                assert (p[lam], p[cabo]) == (mao[21], mao[20]), n
+                assert [cor for _, cor in tinta] == ([mao[21], mao[20]] if tinta else []) and (tinta or t in a.SEM_DESENHO), n
                 novo_de.setdefault(t, set()).add(novo)
         assert bytes(c) == z, n
     for x in quem:  # quem barrava ou devolvia o antigo faz o mesmo com cada novo, e nada alem disso
@@ -53,3 +54,16 @@ def test_instalado(j, tmp_path):
         for op in (83, 197):
             for t, ns in novo_de.items():
                 assert {n for n in ns if (op, n) in tem} == (ns if (op, t) in tem else set()), (x, op, t)
+
+
+def test_nenhum_arremesso_fica_com_tiro_sem_desenho(j):
+    """os tiros que o motor aceita e nao desenha (29 e 34) so em quem esta na lista"""
+    achados = {t: set() for t in a.SEM_DESENHO}
+    for n in j.nomes(f.cb.ITM):
+        b = j.pega(n, f.cb.ITM)
+        if len(b) > 0x72:
+            oa, na = struct.unpack_from("<IH", b, 0x64)
+            for i in range(na):
+                if (t := struct.unpack_from("<H", b, oa + 56 * i + 0x2A)[0]) in achados:
+                    achados[t].add(n)
+    assert achados == {t: set(q) for t, q in a.SEM_DESENHO.items()}

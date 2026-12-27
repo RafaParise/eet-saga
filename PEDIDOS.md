@@ -6,9 +6,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 119 |
 | Provado em cópia | 23 |
-| Em andamento | 45 |
-| Na fila | 25 |
-| Aguarda decisão | 3 |
+| Em andamento | 46 |
+| Na fila | 23 |
+| Aguarda decisão | 4 |
 | Guardado para a versão 2 | 83 |
 | Encerrado | 2 |
 | **Total** | **300** |
@@ -165,7 +165,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
 | P289 | Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original | Ele aprova a lista (item, força, jogo, loja, frase); na versão final: programa em 0 para item sem loja ou motivo, forte demais para o jogo, forma excluida a venda, ou a venda tendo sido pego pela equipe; texto original igual, so com a frase a mais; compra em partida em cada jogo, com foto |
 
-## 🔨 Em andamento (45)
+## 🔨 Em andamento (46)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -214,8 +214,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P292 | Consequência BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer | Ele aprova por escrito a tabela e as narracoes novas (docs/FALAS-LUTH.md, seção 12); na versão final, em partida, os cinco casos (1281, 1310, velho antes da 1a, entre as duas, depois das duas): cada um com a consequência da tabela, medida no save (experiência, itens, viagens fechadas, alinhamento, reputação), página do diário e foto; parar o ataque não tira nada |
 | P293 | A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas até ela voltar; vencer não expulsa ninguém do Vale; com explicação pela história, regras e livros | Ele aprova as falas novas (docs/FALAS-LUTH.md, seção 13); na versão final, em partida, nos dois Vales: vencer, andar por três áreas, fazer uma missão que ficou, falar com Luth (no 2, fechar o baú), escolher 'ainda não', voltar depois; no save: mesmo lugar da saga, baú entregue, mochila sem o que e daquele ano, interface a vista; e uma volta sem deixar nada |
 | P294 | A vitória do Icewind Dale 1 leva a equipe a casa do xama Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um texto a mais em que ele leva de volta ao Heart of Winter (Lonelywood); dali ela anda a vontade e, quando quiser ir embora, fala com o Luth na taverna para guardar os itens | Na versão final, em partida, com foto: vencer o Icewind Dale 1 põe a equipe em id2109; toca a fala gravada do Hjollder com a conversa original e o texto a mais, aprovado por ele; ir a Lonelywood e voltar; andar pelo Vale; falar com o Luth e so então voltar a saga; interface a vista |
+| P299 | Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga | Na versão final: programa em 0 para jogo ou capítulo com loja de armas aberta sem cada tipo de arremesso e de munição, comum e na melhor variante que cabe naquele ponto; estoque que não acaba; compra em partida em cada jogo, com foto |
 
-## 📋 Na fila (25)
+## 📋 Na fila (23)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -242,16 +243,15 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P296 | A flecha no arco e o virote na besta aparecem, antes do tiro, na cor da munição que vai ser atirada | Na versão final: foto em partida de cada tipo de flecha e de virote na corda, com a cor igual à do ícone e à do projétil; programa em 0 para munição sem cor em 100% da saga; trocar de munição troca a cor na hora |
 | P297 | A corda do arco e a da besta aparecem e se movem com o tiro | Na versão final: em cada arco, arco curto e besta, foto da corda parada, puxada e solta, nas oito direções, encostando nas pontas da arma e na mão; programa em 0 para corpo que atira sem corda |
 | P298 | Corrigir as animações de arremesso do martelo e da lança (e das outras armas de arremesso): a arma sai da mão, voa certa e volta a aparecer | Na versão final: 100% das armas de arremesso por programa, cada tipo (martelo, lança, machado, faca, dardo) fotografado na mão, no golpe e no ar, nas oito direções; o desenho no ar é o da arma jogada, na cor dela, com a ponta para o alvo; mao_e_arma.py em 0 |
-| P299 | Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga | Na versão final: programa em 0 para jogo ou capítulo com loja de armas aberta sem cada tipo de arremesso e de munição, comum e na melhor variante que cabe naquele ponto; estoque que não acaba; compra em partida em cada jogo, com foto |
-| P300 | Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma | Tabela tipo x jogo x variante (encantamento e elemento) aprovada por ele, com a fonte de cada uma nos livros de AD&D ou nos jogos; na versão final: programa em 0 para inimigo da saga que algum tipo de arremesso não consiga ferir com o que se compra naquele ponto (encantamento exigido, resistência e imunidade), sem variante forte demais para o jogo; nome, descrição, ícone e projétil próprios; partida com cada tipo contra inimigo imune à arma comum |
 
-## 💬 Aguarda decisão (3)
+## 💬 Aguarda decisão (4)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
+| P300 | Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma | Tabela tipo x jogo x variante (encantamento e elemento) aprovada por ele, com a fonte de cada uma nos livros de AD&D ou nos jogos; na versão final: programa em 0 para inimigo da saga que algum tipo de arremesso não consiga ferir com o que se compra naquele ponto (encantamento exigido, resistência e imunidade), sem variante forte demais para o jogo; nome, descrição, ícone e projétil próprios; partida com cada tipo contra inimigo imune à arma comum |
 
 ## 💡 Guardado para a versão 2 (83)
 

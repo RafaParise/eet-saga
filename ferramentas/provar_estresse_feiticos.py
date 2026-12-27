@@ -342,11 +342,12 @@ def no_labirinto(s):
 
 
 def outra_ficha(a, b, luta=False):
-    """a ficha `b`, de segundos depois da recarga, contradiz a `a` gravada? Sumir o que tem fim (hora marcada, ou as batidas contadas do 333) e o mundo andando; surgir efeito, sumir permanente ou mudar de estado nao. luta: ha inimigo de pe, entao a vida pode cair, e so cair"""
+    """a ficha `b`, de segundos depois da recarga, contradiz a `a` gravada? Sumir o que tem fim (hora marcada, ou as batidas contadas do 333) e o mundo andando; surgir efeito, sumir permanente ou mudar de estado nao. luta: ha inimigo de pe, entao a vida pode cair, e so cair, e golpe novo deixa efeito com hora de acabar: outra hora, porque o que estava no save volta com a mesma"""
+    golpe = [e for e in b["efeitos"] if luta and e[3] in (0, 0x1000) and e not in a["efeitos"]]
     tem = lambda f: collections.Counter(e[:4] + e[5:] for e in f["efeitos"])  # noqa: E731
     sumiu = [e for e in tem(a) - tem(b) if e[3] not in (0, 0x1000) and e[0] != 333]
     fogo = any(e[0] == 333 or e[3] in (0, 0x1000) for e in tem(a))
-    return bool(sumiu or tem(b) - tem(a) or a["estado"] != b["estado"] or a["vida"] != b["vida"] and not (fogo or luta and b["vida"] < a["vida"]))
+    return bool(sumiu or tem(b) - tem(a) - tem({"efeitos": golpe}) or a["estado"] != b["estado"] or a["vida"] != b["vida"] and not (fogo or luta and b["vida"] < a["vida"]))
 
 
 def jogadas(destino, dif, ls):

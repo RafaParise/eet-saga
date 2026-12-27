@@ -3,10 +3,11 @@
   python3 duet_continuidade.py CONTA             simulação: tamanho do pacote e a mensagem
   python3 duet_continuidade.py CONTA --aplicar   envia ao canal eet dessa conta e põe o canal na coleta do relógio
 CONTA: um dos nomes de ~/.local/share/univo-core/duet-partes.json ({conta: parte da rodada}; fora do git, porque nome de conta pode ser nome de gente). A conta tem de estar logada na janela normal do navegador; tela de outra conta = nada sai. Repetir não duplica.
-O pacote sai do repositório PÚBLICO eet-saga (HEAD), que já vem sem arquivo de jogo nem dado pessoal, mais o duet/LEIA-PRIMEIRO.md. E-mail, telefone ou CPF no pacote = não envia.
+O pacote sai do repositório PÚBLICO eet-saga (HEAD), que já vem sem arquivo de jogo nem dado pessoal, mais o duet/LEIA-PRIMEIRO.md e os documentos de ideias que passam no filtro dele. E-mail, telefone ou CPF no pacote = não envia.
 Saída 0 = enviada ou já estava; 1 = não enviada; 2 = pacote recusado.
 """
 import argparse
+import importlib.util
 import io
 import json
 import re
@@ -21,12 +22,28 @@ AQUI = Path(__file__).resolve().parent / "duet"
 SAGA = Path.home() / "Projetos/eet-saga"
 PASSAGEM = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/entrada-duet/DUET-PASSAGEM.md"  # o que a conta principal aprendeu; vai junto quando já chegou
 KIT = Path.home() / "Projetos/kit-ia-professor/scripts"
-LEVA = ("README.md", "DIFERENCAS.md", "COMPONENTES.md", "MUDANCAS.md", "PEDIDOS.md", "mods", "docs", "ferramentas")
-TEXTO = {".md", ".tph", ".tp2", ".tra", ".baf", ".d", ".lua", ".menu", ".py", ".sh", ".json", ".txt", ".c", ".2da"}
+LEVA = ("README.md", "DIFERENCAS.md", "COMPONENTES.md", "MUDANCAS.md", "PEDIDOS.md", "mods", "docs", "ferramentas", "provas")
+# ideias, propostas e revisoes do univo-core: passam pelo mesmo filtro do repositorio publico; o que ele acusar fica de fora, com aviso
+IDEIAS = ("REGRAS-A-REVER", "QUEBRAS-DE-REGRA-CRUZADO", "MAGIAS-A-REVER", "TEXTO-CONTRA-EFEITO", "PARA-A-EET", "P163-RESISTENCIAS", "P164-ACUMULO", "P165-ESTRESSE", "P176-COMBINACOES",
+          "P179-CONTRAFEITICOS", "CENAS-FRAGEIS", "CORRENTE-DOS-CAPITULOS", "CAMINHO-OBRIGATORIO", "MISSOES-COM-RECRUTAVEL", "MORRER-TRANSFORMADO", "NOVIDADES-DOS-MODS", "PODERES-DE-CLASSE", "GRANDE-SAGA")
+TEXTO = {".md", ".tph", ".tpa", ".tp2", ".tra", ".baf", ".d", ".lua", ".menu", ".py", ".sh", ".json", ".txt", ".c", ".2da"}
 PESSOAL = re.compile(r"\b[\w.+-]+@(?:gmail|hotmail|outlook|yahoo|prof|professor)\.[a-z.]+|\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\(\d{2}\) ?9?\d{4}-\d{4}", re.I)
 
 
-def montar(saga=SAGA, leia=AQUI / "LEIA-PRIMEIRO.md", passagem=PASSAGEM):
+def ideias(pasta=Path(__file__).resolve().parent):
+    """[(nome no pacote, bytes)] dos documentos que passam limpos pelo filtro do publicar-eet.py"""
+    f = Path(__file__).resolve().parents[1] / "bin/publicar-eet.py"
+    e = importlib.util.spec_from_file_location("publicar_eet", f)
+    pub = importlib.util.module_from_spec(e)
+    e.loader.exec_module(pub)
+    out, ruins = pub.varrer({f"ideias/{n}.md": (Path(pasta) / f"{n}.md").read_bytes() for n in IDEIAS if (Path(pasta) / f"{n}.md").is_file()})
+    fora = {r.split(":")[0] for r in ruins}
+    for n in sorted(fora & out.keys()):
+        print(f"fora do pacote, o filtro acusou: {n}")
+    return [(n, b) for n, b in out.items() if n not in fora]
+
+
+def montar(saga=SAGA, leia=AQUI / "LEIA-PRIMEIRO.md", passagem=PASSAGEM, extras=()):
     """(bytes do zip, nome) com so texto; ValueError se algum arquivo trouxer dado pessoal"""
     sha = subprocess.run(["git", "-C", str(saga), "rev-parse", "--short=8", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     nomes = subprocess.run(["git", "-C", str(saga), "ls-tree", "-r", "-z", "--name-only", "HEAD", "--", *LEVA], capture_output=True, text=True, check=True).stdout.split("\0")
@@ -34,7 +51,7 @@ def montar(saga=SAGA, leia=AQUI / "LEIA-PRIMEIRO.md", passagem=PASSAGEM):
     ruim, b = [], io.BytesIO()
     with zipfile.ZipFile(io.BytesIO(tar)) as de, zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         partes = [(p.name, p.read_bytes()) for p in (Path(leia), Path(passagem)) if p.name == "LEIA-PRIMEIRO.md" or p.is_file()]
-        partes += [(n, de.read(n)) for n in de.namelist() if Path(n).suffix.lower() in TEXTO]
+        partes += list(extras) + [(n, de.read(n)) for n in de.namelist() if Path(n).suffix.lower() in TEXTO]
         for n, d in partes:
             if PESSOAL.search(d.decode("utf-8", "replace")):
                 ruim.append(n)
@@ -46,23 +63,27 @@ def montar(saga=SAGA, leia=AQUI / "LEIA-PRIMEIRO.md", passagem=PASSAGEM):
 
 def mensagem(r, parte, nome):
     itens = "\n\n".join(f"{i}. {t}" for i, t in enumerate(r[parte], 1))
-    return f"Passagem da EET, parte: {parte}. " + r["comum"].replace("{zip}", nome) + f"\n\n{itens}\n\nNa revisão de código: {r['revisao']}"
+    return f"{r.get('titulo', 'Passagem da EET')}, parte: {parte}. " + r["comum"].replace("{zip}", nome) + f"\n\n{itens}\n\nNa revisão de código: {r['revisao']}"
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("conta")
     ap.add_argument("--aplicar", action="store_true")
+    ap.add_argument("--rodada", default="rodada.json", help="arquivo de duet/ com as tarefas: {titulo, comum, revisao, PARTE: [itens]}")
     a = ap.parse_args(argv)
     partes = json.loads(PARTES.read_text(encoding="utf-8")) if PARTES.is_file() else {}
     if a.conta not in partes:
         ap.error(f"conta fora de {PARTES}: {', '.join(partes) or 'arquivo vazio ou ausente'}")
     try:
-        dados, nome = montar()
+        dados, nome = montar(extras=ideias())
     except ValueError as e:
         print(e)
         return 2
-    texto = mensagem(json.loads((AQUI / "rodada.json").read_text(encoding="utf-8")), partes[a.conta], nome)
+    rodada = json.loads((AQUI / a.rodada).read_text(encoding="utf-8"))
+    if partes[a.conta] not in rodada:
+        ap.error(f"a rodada {a.rodada} nao tem a parte {partes[a.conta]}")
+    texto = mensagem(rodada, partes[a.conta], nome)
     print(f"{nome}: {len(dados) // 1024} KB; mensagem de {len(texto)} letras")
     if not a.aplicar:
         print(texto + "\n\nsimulação: use --aplicar")

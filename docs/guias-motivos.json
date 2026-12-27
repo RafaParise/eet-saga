@@ -1029,5 +1029,281 @@
     "f7 r1 .*\\\"prism_work_is_complete\\\",\\\"GLOBAL\\\",1"
    ]
   ]
+ ],
+ "Baldur's Gate|13": [
+  "em parte",
+  "o prazo vence e eles cobram; Kivan (20, 14 ou 7 dias, conforme o capítulo) e Yeslick (5 dias) ganham mais um prazo e só então saem, Eldoth sai no primeiro (1 dia), e os três vão para a mesma estalagem. Faldorn não tem prazo nenhum. Jaheira (4 dias), Khalid (12), Xzar (4 ou 7) e Montaron (6 ou 9) só cobram Nashkel no capítulo 1; a saída desses quatro não foi lida",
+  [
+   [
+    "kivan.dlg",
+    "f10 r2 .*SetGlobalTimer\\(\\\"Kivan\\\",\\\"GLOBAL\\\",TWENTY_DAYS"
+   ],
+   [
+    "kivan.dlg",
+    "f12 r2 .*SetGlobalTimer\\(\\\"Kivan\\\",\\\"GLOBAL\\\",SEVEN_DAYS"
+   ],
+   [
+    "kivanj.dlg",
+    "f5 r1 .*LeaveParty\\(\\).*EscapeAreaMove\\(\\\"BG2301\\\""
+   ],
+   [
+    "yeslic.dlg",
+    "f3 r1 .*SetGlobalTimer\\(\\\"Yeslick\\\",\\\"GLOBAL\\\",FIVE_DAYS"
+   ],
+   [
+    "yeslij.dlg",
+    "f2 r1 .*SetGlobalTimer\\(\\\"Yeslick\\\",\\\"GLOBAL\\\",FIVE_DAYS"
+   ],
+   [
+    "yeslij.dlg",
+    "f3 r1 .*LeaveParty\\(\\).*EscapeAreaMove\\(\\\"BG2301\\\""
+   ],
+   [
+    "eldotj.dlg",
+    "f0 r1 .*SetGlobalTimer\\(\\\"RescueSkie\\\",\\\"GLOBAL\\\",ONE_DAY"
+   ],
+   [
+    "eldotj.dlg",
+    "f6 r1 .*LeaveParty\\(\\).*EscapeAreaMove\\(\\\"BG2301\\\""
+   ],
+   [
+    "jaheir.dlg",
+    "f6 r1 .*\\\"Jaheira\\\",\\\"GLOBAL\\\",FOUR_DAYS.*\\\"Khalid\\\",\\\"GLOBAL\\\",TWELVE_DAYS"
+   ],
+   [
+    "montar.dlg",
+    "f7 r1 .*\\\"Montaron\\\",\\\"GLOBAL\\\",SIX_DAYS.*\\\"Xzar\\\",\\\"GLOBAL\\\",FOUR_DAYS"
+   ],
+   [
+    "!faldorn.bcs",
+    "Timer"
+   ],
+   [
+    "!faldoj.dlg",
+    "SetGlobalTimer"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|3": [
+  "em parte",
+  "matar Valygar não fecha a Esfera: com o corpo na mochila a porta abre e ele se dissolve ali. O que fecha esse caminho é entregar o corpo a Tolgerias, que o leva embora",
+  [
+   [
+    "valygar.bcs",
+    "b6 IF .*Dead\\(Valygar.*CreateItem\\(.*misc7l"
+   ],
+   [
+    "obsdoor.bcs",
+    "b1 IF .*InParty\\(Valygar,0\\).*Unlock\\(DoorSphere"
+   ],
+   [
+    "obsdoor.bcs",
+    "b3 IF !InParty\\(Valygar,0\\) Dead\\(Valygar,0\\).*Unlock\\(DoorSphere.*61341"
+   ],
+   [
+    "tolger.dlg",
+    "f47 r1 .*TakePartyItem\\(\\\"MISC7L\\\"\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|14": [
+  "certo",
+  "só na segunda recusa: Higgold implora uma vez. O teatro também fecha com a peça feita, se a qualidade dela ficar abaixo de 1; Samuel paga 5.000 pela escritura",
+  [
+   [
+    "bdhigg01.dlg",
+    "f135 r2 .*VAI bdhigg01 f137"
+   ],
+   [
+    "bdhigg01.dlg",
+    "f137 r2 .*VAI bdhigg01 f138"
+   ],
+   [
+    "bdhigg01.dlg",
+    "f138 r1 .*Cut31p"
+   ],
+   [
+    "bdact04.dlg",
+    "f40 r1 .*VAI bdhigg01 f164"
+   ],
+   [
+    "bdhigg01.dlg",
+    "f165 r1 .*VAI bdhigg01 f144"
+   ],
+   [
+    "bdhigg01.dlg",
+    "f140 IF .*GlobalLT\\(\\\"PlayQuality\\\",\\\"GLOBAL\\\",1\\)"
+   ],
+   [
+    "bdhigg01.dlg",
+    "f147 r1 .*GiveGoldForce\\(5000\\).*TakePartyItem\\(\\\"misc8f\\\"\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|15": [
+  "errado",
+  "na igreja de Helm, nenhum conselho a Glinden tira a fortaleza, nem o de matar: muda só a experiência, e a próxima tarefa vem em três dias. Quem a perde é quem manda Ti'Vael, o anão seguinte, matar as testemunhas. Lathander e Talos não foram lidos",
+  [
+   [
+    "helmbyr.dlg",
+    "f7 r4 IF Global\\(\\\"Cuckold\\\",\\\"GLOBAL\\\",9\\).*VAI helmbyr f12"
+   ],
+   [
+    "helmbyr.dlg",
+    "f12 r1 .*VAI helmbyr f9"
+   ],
+   [
+    "helmbyr.dlg",
+    "f11 r1 .*VAI helmbyr f9"
+   ],
+   [
+    "helmbyr.dlg",
+    "f13 r1 .*VAI helmbyr f14"
+   ],
+   [
+    "helmbyr.dlg",
+    "f16 r1 .*\\\"Stripped\\\",\\\"GLOBAL\\\",2"
+   ]
+  ]
+ ],
+ "Trono de Bhaal|6": [
+  "certo",
+  "basta atacá-la na conversa, e não é só Jaheira: com ela na equipe, Keldorn, Mazzy, Minsc e Valygar saem juntos e atacam",
+  [
+   [
+    "sarcnt01.dlg",
+    "f14 r6 IF IsValidForPartyDialogue\\(\\\"Jaheira\\\"\\).*Enemy\\(\\) VAI jaheiraj f597"
+   ],
+   [
+    "jaheiraj.dlg",
+    "f597 r1 .*\\\"Keldorn\\\",LeaveParty.*\\\"Mazzy\\\",LeaveParty.*\\\"Jaheira\\\",LeaveParty\\(\\)\\) ActionOverride\\(\\\"Jaheira\\\",Enemy.*\\\"Minsc\\\",LeaveParty.*\\\"Valygar\\\",Enemy"
+   ]
+  ]
+ ],
+ "Icewind Dale|6": [
+  "certo",
+  "morto Yxunomei, Arundel já está ferido de morte e só espera a equipe: acabada a conversa, ele morre sozinho, e nenhuma resposta muda isso. Outra missão perdida com ele, não procurada",
+  [
+   [
+    "darundel.dlg",
+    "f81 IF GlobalGT\\(\\\"SPRITE_IS_DEADYxunomei\\\",\\\"GLOBAL\\\",0\\).*\\\"Dying_Arundel\\\""
+   ],
+   [
+    "darundel.dlg",
+    "f85 r1 .*\\\"Severed_Hand_Reveal\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "kuarundd.bcs",
+    "b2 IF !NumberOfTimesTalkedTo\\(0\\).*SPRITE_IS_DEADARUNDEL.*Kill\\(#1"
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|5": [
+  "certo",
+  "a escolha não é com Kharm: aceitar a ordem dele não fecha nada, e dá até para lhe dizer depois que não. O que decide é Mari destrancar a ponte, ou a chave dela no mecanismo (a cruzada entra e o cerco acaba), contra dizer a Khalid que é hora de atacar",
+  [
+   [
+    "bdkharm.dlg",
+    "f16 r1 .*AddJournalEntry\\(258035"
+   ],
+   [
+    "bdkharm.dlg",
+    "f20 r1 .*VAI bdkharm f21"
+   ],
+   [
+    "bdmari.dlg",
+    "f11 r1 .*Unlock\\(\\\"drawbridge\\\"\\).*\\\"bd_open_drawbridge\\\",\\\"bd2000\\\",1"
+   ],
+   [
+    "bddrawbr.bcs",
+    "b3 IF .*HasItem\\(#17,bdkey07,0\\).*bridgefort_plot,30"
+   ],
+   [
+    "bd2000.bcs",
+    "b24 IF .*bd_open_drawbridge,1\\).*SetGlobal\\(21 .*bd_bridgefort_plot"
+   ],
+   [
+    "bdkhalid.dlg",
+    "f57 r1 .*\\\"bd_bridgefort_plot\\\",\\\"global\\\",30"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|36": [
+  "certo",
+  "recusado, por qualquer das duas respostas, Saemon some e a saída do sanatório para a ilha continua desligada: só a aliança com ele a religa. O caminho que resta é o portal, e a chave está no quarto de Irenicus",
+  [
+   [
+    "ppsaem2.dlg",
+    "f20 r1 .*VAI ppsaem2 f25"
+   ],
+   [
+    "ppsaem2.dlg",
+    "f20 r2 .*VAI ppsaem2 f26"
+   ],
+   [
+    "ppsaem2.dlg",
+    "f26 r1 .*ForceSpell\\(Myself,DRYAD_TELEPORT\\)"
+   ],
+   [
+    "ar1515.bcs",
+    "b12 IF GlobalGT\\(GLOBALAsylumPlot,54\\).*TriggerActivation\\(Tran1500,0"
+   ],
+   [
+    "ar1515.bcs",
+    "b16 IF Global\\(GLOBALSaemonOut,1\\).*TriggerActivation\\(Tran1500,1"
+   ],
+   [
+    "ppsaem2.dlg",
+    "f28 r1 .*\\\"SaemonOut\\\",\\\"GLOBAL\\\",1"
+   ]
+  ]
+ ],
+ "Icewind Dale II|1": [
+  "certo",
+  "o próprio Oswald avisa duas vezes e deixa ficar para comprar; Valin diz que a volta só vem com os assuntos do Norte resolvidos. Voltar pelo mapa depois do voo não foi testado",
+  [
+   [
+    "11valin.dlg",
+    "f12 IF .*Targos"
+   ],
+   [
+    "11oswald.dlg",
+    "f29 IF .*Targos"
+   ],
+   [
+    "11oswald.dlg",
+    "f31 r1 .*VAI 11oswald f32"
+   ],
+   [
+    "11oswald.dlg",
+    "f31 r2 .*O_4001a"
+   ]
+  ]
+ ],
+ "Icewind Dale II|7": [
+  "em parte",
+  "o que encerra não é entrar na tumba: é a conversa com o chefe do exército duergar, do lado de fora do portão de Umbreterna. Com Barud vivo, qualquer resposta traz a traição dele, e quem não cobrou antes não recebe mais",
+  [
+   [
+    "52dlead.dlg",
+    "f0 r1 IF Global\\(\\\"SPRITE_IS_DEADBarud\\\",\\\"GLOBAL\\\",0\\).*\\\"52Barud_Backstab\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "52dlead.dlg",
+    "f0 r2 .*\\\"52Barud_Backstab\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "51barud.dlg",
+    "f9 r1 .*BLACKRAVEN_MONKS_DEAD.*GiveGoldForce\\(298\\)"
+   ],
+   [
+    "51barud.dlg",
+    "f22 IF GlobalGT\\(\\\"52Barud_Backstab\\\",\\\"GLOBAL\\\",0\\)"
+   ],
+   [
+    "51barud.dlg",
+    "f22 r3 .*Enemy\\(\\)"
+   ]
+  ]
  ]
 }

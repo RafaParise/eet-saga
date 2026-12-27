@@ -46,3 +46,16 @@ def test_partes_nao_se_repetem():
     for c in contas:
         t = m.mensagem(r, c, "p.zip")
         assert "p.zip" in t and "{zip}" not in t and all(n in t for n in nomes if any(x.startswith(n) for x in r[c])) and "@" not in t
+
+
+def test_ideias_so_as_limpas(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(m, "IDEIAS", ("LIMPA", "SUJA", "AUSENTE"))
+    (tmp_path / "LIMPA.md").write_text("uma ideia", encoding="utf-8")
+    (tmp_path / "SUJA.md").write_text("canal " + "claude" + ".ai/duet/chan_01abc", encoding="utf-8")
+    assert [n for n, _ in m.ideias(tmp_path)] == ["ideias/LIMPA.md"] and "ideias/SUJA.md" in capsys.readouterr().out
+
+
+def test_segunda_rodada():
+    r = json.loads((m.AQUI / "rodada2.json").read_text(encoding="utf-8"))
+    t = m.mensagem(r, "consertos", "p.zip")
+    assert t.startswith("Segunda rodada da EET, parte: consertos.") and "{zip}" not in t and "6. DUET-PEDIDOS-ABERTOS.md" in t

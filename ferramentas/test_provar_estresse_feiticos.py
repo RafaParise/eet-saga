@@ -127,6 +127,16 @@ def test_recarga_so_e_defeito_quando_a_ficha_se_contradiz():
     assert e.outra_ficha(ficha(sempre), ficha(vida=92), luta=True)               # nem tira efeito permanente
 
 
+def test_golpe_dado_depois_da_recarga_nao_e_defeito_dela():
+    """normal 1/4, 27/12: a Deva inimiga atordoou UVT2 e UVT3 nos 10 s depois da recarga. O que ja estava na ficha volta com a MESMA hora de vencer; golpe novo tem outra"""
+    velho, golpe = (45, 0, 0, 0x1000, 900, "DEVA"), (45, 0, 0, 0x1000, 990, "DEVA")
+    assert not e.outra_ficha(ficha(), ficha(golpe, golpe, vida=92), luta=True)
+    assert not e.outra_ficha(ficha(velho), ficha(velho, golpe, vida=92), luta=True)
+    assert e.outra_ficha(ficha(), ficha(golpe))                                          # sem luta, de onde veio?
+    assert e.outra_ficha(ficha(velho), ficha(velho, velho), luta=True)                   # a recarga dobrou o efeito
+    assert e.outra_ficha(ficha(), ficha((45, 0, 0, 1, 0, "DEVA")), luta=True)            # surgiu sem hora de acabar
+
+
 def test_so_inimigo_de_pe_desculpa_a_vida_que_caiu():
     eu = lambda v: {**pessoa(), "vida": v}  # noqa: E731
     s = partida(venceu=retrato(20000, eu=eu(100), outro=pessoa(pos=(9, 9))), recarregou=retrato(20010, eu=eu(92), outro=pessoa(pos=(9, 9))))
