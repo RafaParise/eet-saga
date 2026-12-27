@@ -88,3 +88,20 @@ def test_itens_tabelas_e_lojas():
     assert c.itens(OUT, SEM, com(), {}) == ["udagg2a: a venda e sem copia"] and "com copia" in c.itens(OUT, SEM, com(), {**DE, "beetshld": "uvn008"})[0]
     assert len(c.tabelas(SEM, com(excl=""), DE)) == 1 and len(c.tabelas(SEM, com(dica="uvn007 7 9\n"), DE)) == 1
     assert c.lojas({"beetshld"}, SEM, com(loja=("sw1h01", "beetshld"))) == ["taerum: vende a encomenda beetshld"]
+
+
+def test_gemeos():
+    de = {a: f"uvj{i:03d}" for i, a in enumerate(c.GEMEOS)}
+
+    def junto(a, b):
+        return f'IF\n  OR(2)\n    PartyHasItem("{a}")\n    PartyHasItem("{b}")\nTHEN\nEND\n'
+
+    def espera(a, b):
+        return (f'IF\n  Global("uv_ja_{b}","GLOBAL",0)\nTHEN\n    AddStoreItem("ribald","{de[a]}",1,1)\nEND\n'
+                f'IF\n  Global("uv_ja_{b}","GLOBAL",1)\nTHEN\n    RemoveStoreItem("ribald","{de[a]}",1)\nEND\n')
+    for f in (junto, espera):
+        t = "".join(f(a, b) for a, b in c.GEMEOS.items())
+        assert c.gemeos(t, de) == []
+        assert len(c.gemeos(t.replace("myrloch", "outra"), de)) == 1
+    solta = f'IF\nTHEN\n    AddStoreItem("taerum","{de["cdmyr"]}",1,1)\nEND\n'  # uma venda que nao espera
+    assert len(c.gemeos(t + solta, de)) == 1

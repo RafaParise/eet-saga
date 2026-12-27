@@ -5,8 +5,9 @@ O que decide, lido do save gravado DEPOIS de sair: o item continua no bau daquel
 O relogio sai do proprio jogo: SetGlobalTimer guarda a hora do momento numa variavel. Ouro contado antes e depois: descansar em casa tem de custar nada.
 Fora depois da 1a rodada (26/12): ar0409 e ar1107 responderam "Voce nao pode descansar agora", que podia ser da prova (caso "rua": refeitas entrando pela porta); iw1105 e a casa da Veira, que esta la.
 As casas saem do levantamento casas_da_saga.py: porta para a rua, ninguem morando, marca de poder descansar dentro e bau sem tranca.
+bg3353 e id1013 so valem entrando pela rua ("rua" e "rua3"): postos la dentro de repente, o jogo nao deixa descansar.
 "bases": o quarto no palacio, o acampamento e o Plano de Bolso. O que se guarda no quarto do BG1 e no do SoD tem de aparecer no bau do acampamento: o bau viaja com a historia.
-Uso: ~/.cache/eet-vaga.sh python3 provar_casas.py COPIA DESTINO [--casos bg1,...] [--so-comparar]      4 partidas de ~3 min. OLHAR AS FOTOS: arquivo nao mostra se a casa presta.
+Uso: ~/.cache/eet-vaga.sh python3 provar_casas.py COPIA DESTINO [--casos bg1,...] [--so-comparar]      8 partidas de ~2 min. OLHAR AS FOTOS: arquivo nao mostra se a casa presta.
 Saida 0 = todas guardam e deixam descansar; 1 = alguma nao; 2 = falta prova.
 """
 import argparse
@@ -20,9 +21,9 @@ import provar_saidas as q
 
 p, E = q.p, q.E
 CASAS = {  # area: (bau, o lugar)
-    "bg1": {"bg3353": ("Container 2", "Beregost, casa grande vazia"), "bg3344": ("Container 1", "Beregost, casa pequena"), "bg3354": ("Container 1", "Beregost, outra casa pequena"), "bg0110": ("Container 1", "Palacio Ducal, 3o andar (Endless BG1)")},
+    "bg1": {"bg3344": ("Container 1", "Beregost, casa pequena"), "bg3354": ("Container 1", "Beregost, outra casa pequena"), "bg0110": ("Container 1", "Palacio Ducal, 3o andar (Endless BG1)")},
     "bg2": {"ar0525": ("Container 3", "Athkatla, Ponte"), "ar0527": ("Drawer 1", "Athkatla, Ponte"), "ar0710": ("Container 1", "Athkatla, Passeio de Waukeen")},
-    "iwd": {"id1013": ("Container 1", "Easthaven (IWD1)"), "id2115": ("Locked Crate", "Kuldahar (IWD1)"), "id2106": ("Container 1", "Kuldahar (IWD1)"), "iw1006": ("Crate 1", "Targos (IWD2)"), "iw6006": ("Desk", "Kuldahar (IWD2)")},
+    "iwd": {"id2115": ("Locked Crate", "Kuldahar (IWD1)"), "id2106": ("Container 1", "Kuldahar (IWD1)"), "iw1006": ("Crate 1", "Targos (IWD2)"), "iw6006": ("Desk", "Kuldahar (IWD2)")},
     "bases": {"bg0110": ("Container 1", "Palacio Ducal, quarto do heroi (BG1)"), "bd0103": ("PlayerChest00", "Palacio Ducal, quarto do heroi (SoD)"), "bd3000": ("PlayerChest00", "acampamento da coalizao (SoD)")},
     "tob": {"ar4500": ("Container 1", "Plano de Bolso (ToB)")},
     "rua": {"bg3353": ("Container 2", "Beregost, casa grande vazia"), "ar0525": ("Container 3", "Athkatla, Ponte")},

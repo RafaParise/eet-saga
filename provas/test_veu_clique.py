@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 import roteiro_consertado as r
 
-JOGO = Path.home() / "Jogos/_prova-congelada"
+JOGO = Path.home() / "Jogos/EET-iwd/eet"
 AQUI = Path(__file__).parent
 
 

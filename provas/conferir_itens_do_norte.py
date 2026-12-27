@@ -105,6 +105,25 @@ def tabelas(sem, com, de):
     return r
 
 
+# o mesmo unico com dois codigos (lidos no jogo em 27/12): quem ja tem um nao pode achar o outro a venda
+GEMEOS = {"beltgon": "cdgond", "cdmyr": "myrloch", "cdmyst": "mystery", "z0ring97": "ring31", "z0robe99": "urobe1a", "zamul14z": "bdamul24", "zboot01z": "bdboot05", "zring02z": "bdring12"}
+
+
+def gemeos(texto, de):
+    """o .tph segura a venda por um de dois caminhos: conta o gemeo na volta (mesmo OR), ou toda venda da copia espera uv_ja_GEMEO = 0 e ha o bloco que a tira da loja com ele em 1"""
+    blocos, r = re.findall(r"(?ms)^IF\b.*?^END", texto), []
+    for a, b in GEMEOS.items():
+        if a not in de:
+            r.append(f"{a}: gemeo de {b} e sem copia")
+            continue
+        junto = any(f'PartyHasItem("{a}")' in x and f'PartyHasItem("{b}")' in x for x in blocos)
+        ja, vende = f'"uv_ja_{b}","GLOBAL"', [x for x in blocos if re.search(rf'AddStoreItem\("\w+","{de[a]}"', x)]
+        espera = vende and all(f"Global({ja},0)" in x for x in vende) and any(f"Global({ja},1)" in x and f'"{de[a]}",1)' in x and "RemoveStoreItem" in x for x in blocos)
+        if not (junto or espera):
+            r.append(f"{de[a]} ({a}): a venda nao olha o gemeo {b}")
+    return r
+
+
 def lojas(encomendas, sem, com):
     """encomenda que uma loja passou a vender"""
     r, havia = [], set(sem.nomes("sto"))
@@ -131,9 +150,10 @@ def main(argv=None):
     ruim = lista(out, aprovado(DOC.read_text(encoding="utf-8")))
     if not a.so_lista:
         com = Leitor(a.com)
-        de = copias(a.tph.read_text(encoding="utf-8"))
+        texto = a.tph.read_text(encoding="utf-8")
+        de = copias(texto)
         ruim += [f"copia {n} repetida" for n in {*de.values()} if [*de.values()].count(n) > 1]
-        ruim += itens(out, sem, com, de) + tabelas(sem, com, de) + lojas({x["arquivo"] for x in out if x["encomenda"]}, sem, com)
+        ruim += itens(out, sem, com, de) + tabelas(sem, com, de) + gemeos(texto, de) + lojas({x["arquivo"] for x in out if x["encomenda"]}, sem, com)
     print(*ruim[:60] or [f"{sum(bool(x['loja']) for x in out)} itens a venda e {sum(x['encomenda'] for x in out)} encomendas, como o Rafael aprovou"], sep="\n")
     if len(ruim) > 60:
         print(f"... e mais {len(ruim) - 60}")

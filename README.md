@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 105 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 116 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -62,7 +62,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
-| **Ninguém vai embora para sempre** | Brigas, prazos e tratos desfeitos tiram o companheiro do jogo | A fala não muda; muda o destino. Quem se despedia espera na estalagem e pode voltar. São 110 falas de 42 pessoas | 620 | P35 🧪 |
+| **Ninguém vai embora para sempre** | Brigas, prazos e tratos desfeitos tiram o companheiro do jogo | A fala não muda; muda o destino. Quem se despedia espera na estalagem e pode voltar. São 110 falas de 42 pessoas | 620 | P35 ✅ |
 | **Ponto de encontro no Braço Amigo** | Companheiros espalhados e fáceis de perder | Quem não tem missão presa ao lugar espera na estalagem, em grupos por afinidade, Kivan, Coran, Faldorn e Eldoth inclusive | 400 1000 | P25 ✅ |
 | **A missão do lugar vem primeiro** | Quem não é levado some | Fica enquanto a missão durar e depois vai para a estalagem | 1010 | P151 ✅ |
 | **Neera como convidada** | Com a equipe cheia, a missão dela obriga a dispensar alguém | Ela acompanha a missão como sétima pessoa | 780 | P33 ✅ |
@@ -73,7 +73,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Um familiar por pessoa** | Só o protagonista tem | Cada um que lança Encontrar Familiar tem o seu, e o pergaminho está à venda | 770 1230 | P34 ✅ P172 🧪 |
 | **Mais conversa** | Companheiros calados no Vale e em trechos do BG2 | Mais falas entre eles, com mods da comunidade | Banter Pack e outros | P11 ✅ |
 | **Personagem criado não quebra** | Sair da equipe e voltar podia estragar a ficha | Sai e volta igual | continuidade | P32 ✅ |
-| **A equipe da casa pronta** | Só os personagens prontos de fábrica | Seis personagens de nível 1, com cores, perícias e biografia, na tela de escolha | equipe | P38 ✅ P71 ✅ P97 🧪 |
+| **A equipe da casa pronta** | Só os personagens prontos de fábrica | Seis personagens de nível 1, com cores, perícias e biografia, na tela de escolha | equipe | P38 ✅ P71 ✅ P97 ✅ |
 
 ## Raças e sub-raças
 
@@ -83,8 +83,8 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Poderes dos drow** | Luzes Dançantes, Escuridão e Fogo das Fadas não apareciam na escolha | Aparecem | 610 | P36 ✅ |
 | **Bônus raciais que funcionam** | Os bônus contra goblins, gigantes e aberrações não valiam nas sub-raças | Valem | 750 | P36 ✅ P191 🔨 |
 | **Toda raça, qualquer classe** | Combinações proibidas | Liberadas, também o gnomo em todas as escolas de magia | 680 | P70 ✅ |
-| **Novas raças jogáveis** | Orc, goblin, hobgoblin, kobold, gnoll, ogro e parecidas são só inimigos | Escolhíveis, com ajustes, limites e poderes do *Complete Book of Humanoids* (AD&D 2ª edição) | 2 | P111 ✅ P112 🔨 P143 🔨 |
-| **Corpos próprios** | O gnomo usa o corpo do anão; as raças novas têm modelos pobres | Em trabalho: gnomo distinto, modelos refeitos, versões femininas e lobisomens | em trabalho | P119 🔨 P134 🔨 P144 🔨 |
+| **Novas raças jogáveis** | Orc, goblin, hobgoblin, kobold, gnoll, ogro e parecidas são só inimigos | Escolhíveis, com ajustes, limites e poderes do *Complete Book of Humanoids* (AD&D 2ª edição) | 2 | P111 ✅ P112 ✅ P143 ✅ |
+| **Corpos próprios** | O gnomo usa o corpo do anão; as raças novas têm modelos pobres | Em trabalho: gnomo distinto, modelos refeitos, versões femininas e lobisomens | em trabalho | P119 ✅ P134 🔨 P144 ✅ |
 | **Raças pelos livros** | Traços do livro que o jogo não aplicava | A escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto | 1350 | P191 🔨 |
 
 ## Classes, kits e progressão
@@ -191,9 +191,9 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
-| **Escolher o corpo** | A classe e a raça decidem | Bonecos do BG1 e do BG2 convivem, à escolha na criação, com nome; mantos simples, com capa ou capuz | 0 | P98 🔨 P101 🔨 P103 ✅ P113 ✅ |
+| **Escolher o corpo** | A classe e a raça decidem | Bonecos do BG1 e do BG2 convivem, à escolha na criação, com nome; mantos simples, com capa ou capuz | 0 | P98 ✅ P101 ✅ P103 ✅ P113 ✅ |
 | **Cores completas e ao vivo** | Duas cores de roupa, pele e cabelo | Couro, metal, armadura e cada parte da roupa, em quadrados, com o boneco mudando na hora | 0 | P102 ✅ P114 ✅ |
-| **Rupert, o tintureiro** | Não existe no original; no mod, tinta era poção de beber | A mesma janela de cores, com prévia e preço, também no meio do jogo | 1 | P128 🧪 P131 🧪 P132 🧪 P110 🔨 |
+| **Rupert, o tintureiro** | Não existe no original; no mod, tinta era poção de beber | A mesma janela de cores, com prévia e preço, também no meio do jogo | 1 | P128 🧪 P131 🧪 P132 🧪 P110 ✅ |
 | **Pintar a arma, o escudo e o elmo** | Impossível | Cada parte com a sua cor; começa na original e dá para voltar a ela | 1160 | P127 🔨 |
 | **Bolsas pintáveis** | Impossível | Na fila: couro pinta couro, metal pinta metal | na fila | P198 📋 |
 | **A cor do item vale quando vestido** | A cor da pessoa cobre a do item | O item mostra a dele | 1030 | P129 🧪 |
@@ -295,9 +295,9 @@ Ainda sem lugar nas seções acima.
 - P230 💡 Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe
 - P231 🔨 Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia
 - P232 🧪 Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
-- P233 🧪 Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
+- P233 ✅ Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
 - P234 📋 Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod
-- P235 🧪 Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
+- P235 ✅ Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
 - P236 🧪 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
 - P237 💡 Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum
 - P238 💡 Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores
@@ -430,7 +430,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 300 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 149 componentes, um a um |
 
-Em números: 566 programas em Python e 1914 testes automáticos.
+Em números: 568 programas em Python e 1927 testes automáticos.
 
 ## Como o trabalho é conferido
 

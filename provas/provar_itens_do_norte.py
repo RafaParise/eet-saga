@@ -24,6 +24,8 @@ from lojas_itens import Leitor, ler_itm, ler_sto  # noqa: E402
 r, v, E = pc.r, pc.v, pc.r.eval_
 VISITA = [("BG1", "bg3301", "taerum"), ("SoD", "bd3000", "bdwaizah"), ("BG2", "ar0702", "ribald"), ("ToB", "ar5003", "sarbar01")]
 VOLTA = {1: "BG1001", 2: "AR0406"}
+# capitulo da saga em cada visita: bd3000 com menos de 10 (ou bd_plot < 300) toca a chegada a Dragonspear, e a cena esconde a barra onde o relogio das etapas roda (27/12, 15h55)
+CAPITULO = {"bd3000": {"CHAPTER": 10, "BD_PLOT": 300, "BD_NPC_CAMP_CHAPTER": 4}, "ar0702": {"CHAPTER": 14}, "ar5003": {"CHAPTER": 20}}
 
 
 def esperado(tph):
@@ -50,7 +52,7 @@ def fases(veio1, veio2, nome):
          (1500, "if store and store.storeItems then storeScreen:OnBuyItemButtonClick() end"), (9000, "uvLog('comprou.')"), (20000, "uvLog('espera.')"), (8000, E("SaveGame(1)") + " uvLog('salvou1.')"),
          (2000, f"uvC:CreateItem('{veio2}')"), (45000, E('SetGlobal("UVVOLTOU2","GLOBAL",1)') + " " + vai(VOLTA[2]))]
     for k, (_, area, _loja) in enumerate(VISITA[1:], 2):
-        x += [(40000, vai(area)), (8000, E("SaveGame(1)") + f" uvLog('salvou{k}.')")]
+        x += [(1500, " ".join(E(f'SetGlobal("{g}","GLOBAL",{n})') for g, n in CAPITULO[area].items())), (40000, vai(area)), (8000, E("SaveGame(1)") + f" uvLog('salvou{k}.')")]
     # cada "log:" do roteiro espera 45 s no maximo, e conversa de passante come tempo (Hurgan, 27/12, 12h36): nenhuma etapa passa de 15 s
     return [y for ms, f in x + [(1000, "uvLog('fim.')")] for y in [(min(ms, 15000), f)] + [(min(15000, ms - k), "uvLog('conta')") for k in range(15000, ms, 15000)]]
 
@@ -66,6 +68,27 @@ def roteiro_da(fs):
         elif m := re.search(r"salvou(\d)", x):
             t += f"espera:5 saves:salvou{m[1]},0 foto:loja{m[1]} "
     return t
+
+
+# ir a uma area de Siege of Dragonspear abre a tela "Capitulo 1", que cobre a barra onde o relogio das etapas roda: sem o clique a partida para ali (27/12, 15h46)
+CAP = """
+function uvCap()
+  local t = Infinity_GetClockTicks()
+  uvCapT = uvCapT or t
+  if t - uvCapT < 3000 or not chapterScreen:IsDoneButtonClickable() then return '' end
+  uvCapT = nil
+  uvLog('capitulo')
+  chapterScreen:OnDoneButtonClick()
+  return ''
+end
+"""
+
+
+def com_capitulo(menu):
+    """o gancho vai no FIM do menu: ele fecha a si mesmo, e o resto nao pode se desenhar depois"""
+    i = menu.index("name 'CHAPTER'")
+    i += re.search(r"^}", menu[i:], re.M).start()
+    return menu[:i] + '\tlabel\n\t{\n\t\tarea 0 0 1 1\n\t\ttext lua "uvCap()"\n\t\ttext style "label"\n\t}\n' + menu[i:]
 
 
 def lojas_do_save(save):
@@ -120,8 +143,8 @@ def main(argv=None):
         roteiro = roteiro_da(fs)
         mundo = lambda x: "" if "store" in x or "comprou" in x or "uvMarca" in x else ida.p.PRONTO  # noqa: E731
         try:
-            alvo.write_text(r.MOTOR + pc.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {mundo(x)}{x} end}},\n" for ms, x in fs) + "}\n", encoding="utf-8")
-            menu.write_bytes(r.gancho(original.decode("utf-8"), pc.GANCHOS).encode("utf-8"))
+            alvo.write_text(r.MOTOR + pc.LUA + CAP + "uvP = {\n" + "".join(f"  {{{ms}, function() {mundo(x)}{x} end}},\n" for ms, x in fs) + "}\n", encoding="utf-8")
+            menu.write_bytes(com_capitulo(r.gancho(original.decode("utf-8"), pc.GANCHOS)).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", a.destino / "base", "uvN=1", roteiro.split(), ["--sem-depuracao"])
         finally:
             menu.write_bytes(original)
