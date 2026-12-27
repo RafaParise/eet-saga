@@ -11,8 +11,10 @@ if [ -n "${EXIGE:-}" ] && ! grep -qxF "${EXIGE#*|}" "${EXIGE%%|*}"; then echo "P
 # com a grafia do motor cada roteiro que o WeiDU repoe leva 25 a 45 s em vez de 1,2 (27/12: 5 min e ainda na bolsa). O montar_candidata.sh a refaz no fim
 echo "$(date +%T) grafia: de volta a do WeiDU enquanto monta"
 python3 "$HOME/Projetos/univo-core/entregas-eet/grafia_override.py" "$C" --desfazer || { echo "PAROU: a grafia nao voltou"; exit 1; }
+# os do univo_eet que ficaram por cima da pintura e da bolsa saem primeiro; os outros, so antes das sub-racas. A lista fica em postos.txt, e o refazer_interface.sh os repoe
+bash "$F/instalar_na_prova.sh" "$C" --tirar --de-cima || { echo "PAROU: os de cima nao sairam"; exit 1; }
 for m in univo_bolsa univo_item univo_subracas; do
-  # os do univo_eet saem ANTES das sub-racas: com o 1250 por cima, tira-las repunha 11 mil arquivos, ~20 min (26/12). A lista fica em postos.txt, e o refazer_interface.sh os repoe
+  # com o 1250 por cima, tirar as sub-racas repunha 11 mil arquivos, ~20 min (26/12)
   [ $m != univo_subracas ] || bash "$F/instalar_na_prova.sh" "$C" --tirar || { echo "PAROU: o univo_eet nao saiu"; exit 1; }
   grep -qi "^~$m/$m.tp2~ #0 #0 " "$C/WeiDU.log" || continue
   echo "$(date +%T) tirar $m"

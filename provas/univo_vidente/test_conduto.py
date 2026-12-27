@@ -27,7 +27,8 @@ def test_o_que_sai_e_em_que_ordem(uma_vez):
     i = lambda s: next(k for k, b in enumerate(blocos) if s in b)  # noqa: E731
     toma = i('TakeCreatureItems(Player1,ALL)')
     assert blocos[toma].count("TakeCreatureItems(Player") == 6 and 'GiveItemCreate("uvlivr6"' in blocos[toma]
-    assert i('TakeCreatureItems("MINSC",ALL)') < i("TakePartyItemNum") < i("PartyGoldGT(499999)") < toma
+    assert i('TakeCreatureItems("MINSC",ALL)') < i("TakePartyItemNum") < i("PartyGoldGT(499999)") < toma < i('StartCutSceneEx("idtoEET",FALSE)')
+    assert "@" not in r and "%" not in r
     assert 'Global("UVLUTHF","GLOBAL",2)' in blocos[i('StartCutSceneEx("idtoEET",FALSE)')].split("THEN")[0]
     n, o = struct.unpack_from("<H", d, 0x74)[0], struct.unpack_from("<I", d, 0x70)[0]
     assert [d[o + 192 * k:o + 192 * k + 8] for k in range(n)] == [b"UVTOMADO"]

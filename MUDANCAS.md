@@ -4,6 +4,15 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- 1930 cobre também os gemeos Isair e Madae; chefes_morte_subita le a vida pelo nome em outro roteiro (76 chefes); prova com oito casos
+- P285: veredito que faltava (Mordida-gelada)
+- P285: prazos em dias lidos dos roteiros (62 com perda), missões exclusivas sem os falsos de sequência e o veredito de cada candidata
+- Montagem: tira antes so o que esta por cima da pintura e da bolsa (poupa ~26 min); queda das 02h14 era da prova do baú
+- 1930: Poquelin e Irenicus mortos de uma vez chamam a cena (falta a partida); mapas_inteiros.py na auditoria; Sunscorch e Umar Hills conferidos
+- 1920 na ordem de instalação, com teste; partida da mina inundada (controle: preso no capítulo 4); chefes mortos de uma vez sem cena: Poquelin e Irenicus
+- Docs: a UVT0 parada não é feitiço, trocada de lugar a equipe inteira anda (P180)
+- Comparar_personagem: magia pronta além das vagas do nível é sobra velha do save, não perda; a viagem passa na candidata (P233)
+- 11 testes, 51 candidatas a ler (P285)
 - Fóruns: a prisão em Candlekeep foi jogada até o fim, sem queda (P175)
 - P275: desarme sem ladrão provado em partida nos cinco jogos; armadilha revelada de fabrica no conferente
 - Livro: a linha de folga não resolveu a letra menor; desfeita antes do congelamento copiar o mod

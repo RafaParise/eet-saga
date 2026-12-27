@@ -12,23 +12,26 @@ BEGIN ~vidente {n}~
 OUTER_SPRINT uv_pasta ~univo_vidente~
 OUTER_SPRINT uv_bau_nome ~Baú de Luth~
 LOAD_TRA ~univo_vidente/tra/luth1281.tra~
+INCLUDE ~univo_vidente/lib/passagem_so_com_a_equipe.tph~
 INCLUDE ~univo_vidente/lib/bau.tph~
 INCLUDE ~univo_vidente/lib/luth1281.tph~
 INCLUDE ~univo_vidente/lib/conduto.tph~
 LOAD_TRA ~univo_vidente/tra/luth.tra~
 INCLUDE ~univo_vidente/lib/velho.tph~
+LOAD_TRA ~univo_vidente/tra/cais.tra~
+INCLUDE ~univo_vidente/lib/cais.tph~
 INCLUDE ~univo_vidente/lib/vitoria_no_hjollder.tph~
 INCLUDE ~univo_vidente/lib/saida_de_easthaven.tph~
 LOAD_TRA ~univo_vidente/tra/hjollder.tra~
 INCLUDE ~univo_vidente/lib/hjollder.tph~
 INCLUDE ~univo_vidente/lib/paginas.tph~
 """
-FORA = ("vitoria_no_hjollder.tph", "saida_de_easthaven.tph")  # moram na pasta de cima, com teste e prova proprios
-ROTEIROS = ("id2000", "fciwdelm", "idtoeet", "idlu2109", "id1105", "id9603", "id2109", "id1100", *(f"id10{n:02d}" for n in range(17)))
+FORA = ("passagem_so_com_a_equipe.tph", "vitoria_no_hjollder.tph", "saida_de_easthaven.tph")  # moram na pasta de cima, com teste e prova proprios
+ROTEIROS = ("id0000", "iw0000", "iw1000", "iw1100", "iw6300", "iwto1000", "iwtoeet", "id2000", "fciwdelm", "idtoeet", "idlu2109", "id1105", "id9603", "id2109", "id1100", *(f"id10{n:02d}" for n in range(17)))
 
 
 @contextmanager
-def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg", "id1006.are", "pdialog.2da", "fciwdelm.cre", "m_uvlivp.lua"), vezes=1):
+def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg", "id1006.are", "iw1000.are", "pdialog.2da", "fciwdelm.cre", "m_uvlivp.lua"), vezes=1):
     """da a pasta do jogo minimo com o mod instalado; as mudancas estao em override/ e lang/pt_BR/dialog.tlk"""
     jogo, t = Path(jogo), Path(tmp)
     for d in ("override", "lang/pt_BR", "lang/en_US"):  # sem a en_US o WeiDU nao reconhece o jogo

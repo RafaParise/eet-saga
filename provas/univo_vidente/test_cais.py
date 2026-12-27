@@ -1,0 +1,47 @@
+"""Icewind Dale 2: a vitoria leva ao navio, o bau e uma regiao com desenho, a narracao pede a volta, e o homem do cais tem o texto aprovado"""
+import re
+import struct
+from pathlib import Path
+
+import pytest
+from instalar import AQUI, weidu
+from test_luth1281 import FALAS, arq
+
+JOGO = Path.home() / "Jogos/_prova-dezA"
+D = re.sub(r"(?m)^//.*", "", (AQUI / "dlg/uvcais.d").read_text(encoding="utf-8"))
+TRA = {int(n): t for n, t in re.findall(r"@(\d+) = ~([^~]*)~", (AQUI / "tra/cais.tra").read_text(encoding="utf-8"))}
+
+
+@pytest.mark.skipif(not FALAS.exists(), reason="precisa do texto aprovado")
+def test_o_texto_e_o_aprovado():
+    junto = lambda x: " ".join(re.sub(r"[>*]", " ", x).split())  # noqa: E731
+    tudo = junto(FALAS.read_text(encoding="utf-8"))
+    assert len(TRA) == 6 and all(junto(t) in tudo for t in TRA.values())
+
+
+def test_uma_pagina_e_a_volta_so_pela_narracao():
+    assert D.count("JOURNAL @504") == 1 == D.count("JOURNAL @505") and D.count('SetGlobal("UVLUTHF2","GLOBAL",1)') == 1
+    narra = D[D.index("uvnarra"):]
+    assert narra.count("DestroySelf()") == 2 == narra.count("REPLY") and "@230" in narra
+
+
+def texto(t, n):
+    weidu(t, "--out", "univo_vidente", f"{n}.bcs")
+    return next(p for p in (t / "univo_vidente").iterdir() if p.name.lower() == f"{n}.baf").read_text()
+
+
+@pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
+def test_instalado(uma_vez, duas_vezes):
+    fim, cais, cidade = (texto(uma_vez, n) for n in ("iw6300", "iw1000", "iw1100"))
+    assert 'StartCutSceneEx("iwto1000",FALSE)' in fim and "iwtoEET" not in fim and fim.count("StartMovie") == 1
+    assert cais.count('StartCutSceneEx("iwtoEET",FALSE)') == 1 and cais.count('CreateCreature("uvluth2"') == 1 and 'GiveItemCreate("uvlivr7"' in cais
+    assert cais.count('IncrementGlobal("UVOURO2"') == 18 and 'ActionOverride("UVTOMADO2",TakeCreatureItems(Player6,ALL))' in cais and "@" not in cais.replace("//", "")
+    assert cidade.count('SetGlobal("UVLUTHS","GLOBAL",1)') == 1
+    a = arq(uma_vez, "iw1000.are")
+    assert a == arq(duas_vezes, "iw1000.are") and all(arq(uma_vez, f"{n}.bcs") == arq(duas_vezes, f"{n}.bcs") for n in ("iw1000", "iw1100", "iw6300"))
+    nome = lambda o, tam, n: [a[o + tam * i:o + tam * i + 32].split(b"\0")[0] for i in range(n)]  # noqa: E731
+    o, n = struct.unpack_from("<I", a, 0x5C)[0], struct.unpack_from("<H", a, 0x5A)[0]
+    i = nome(o, 0xC4, n).index(b"UVBAU")
+    r = a[o + 0xC4 * i:o + 0xC4 * (i + 1)]
+    assert struct.unpack_from("<H", r, 0x20)[0] == 1 and struct.unpack_from("<4H", r, 0x22) == (2540, 905, 2590, 945) and r[0x7C:0x84].rstrip(b"\0").lower() == b"uvbau" and struct.unpack_from("<H", r, 0x2A)[0] == 4
+    assert b"gcrate01" in a.lower() and arq(uma_vez, "uvbau.bcs") and arq(uma_vez, "uvnarra.dlg") and arq(uma_vez, "uvluth2.dlg")

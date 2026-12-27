@@ -1323,6 +1323,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~endch4.bcs~ @3
 INCLUDE ~univo_eet/lib/mina_inundada.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P169 e P82: Poquelin, o Irenicus do Inferno e os gemeos Isair e Madae, mortos de uma vez por magia, nao chamavam a cena e a saga parava. Antes do 1690. Confere: chefes_morte_subita.py JOGO; prova: provar_morte_subita.py
+BEGIN @1542 DESIGNATED 1930 LABEL ~univo_eet-morte-subita~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ldpoque1.bcs~ @3
+
+INCLUDE ~univo_eet/lib/morte_subita.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

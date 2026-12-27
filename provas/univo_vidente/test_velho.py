@@ -51,5 +51,5 @@ def test_instalado(uma_vez):
     weidu(uma_vez, "--out", "univo_vidente", "fciwdelm.bcs")
     r = next(p for p in (uma_vez / "univo_vidente").iterdir() if p.name.lower() == "fciwdelm.baf").read_text()
     da = set(re.findall(r'GlobalGT\("UVB1(\w[^"]*)","GLOBAL",0\)', r))
-    assert len(da) > 100 and r.count('GiveGoldForce(') == 18 and r.count('SetGlobal("UVLUTHR","GLOBAL",2)') == 1
+    assert len(da) > 100 and r.count('GiveGoldForce(') == 36 and r.count('SetGlobal("UVLUTHR","GLOBAL",0)') == 1 and {n for n in re.findall(r'GlobalGT\("UVB2(\w[^"]*)","GLOBAL",0\)', r)} == da
     assert all(f'GiveItemCreate("{n}",Player1,1,0,0)' in r for n in da) and "StartDialogNoSet(LastSeenBy(Myself))" in r

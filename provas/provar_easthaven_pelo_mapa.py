@@ -21,10 +21,10 @@ from provar_mapa import trocar_mapa  # noqa: E402
 t, E = h.t, h.E
 AQUI = Path(__file__).parent
 PARADAS = (("casa", "ID2109"), ("easthaven", "ID1000"), ("taverna", "ID1006"), ("kuldahar", "ID2100"))
-# em 1280x720, com a equipe no meio da tela: o fim da area cai em x 385 (Kuldahar) e 846 (Easthaven), visto em leste/f2. borda: (area, ponto da equipe, clique na borda); lugar: o destino no mapa do mundo
+# em 1280x720, com a equipe no meio da tela: o fim da area cai em x 385 (Kuldahar) e 846 (Easthaven), visto em leste/f2. borda: (area, ponto da equipe, clique na borda); lugar: o destino no mapa do mundo; o ultimo, a borda de novo, ao lado da equipe (a camera andou: leste/f3), que abre o mapa
 # quem venceu ja viu a abertura de cada capitulo; sem isso Kuldahar para na tela do Prologo (f1, 27/12)
 PASSADOS = {"IWD_CHAPTER": 6}
-IDA, VOLTA = ("ID2100", "274.2119", "394,366", "640,360"), ("ID1000", "3621.2142", "838,366", "640,360")
+IDA, VOLTA = ("ID2100", "274.2119", "394,366", "640,360", "368,300"), ("ID1000", "3621.2142", "838,366", "640,360", "808,318")
 
 
 def fases(so_fotos=False):
@@ -54,7 +54,7 @@ def passos(so_fotos=False):
     log = lambda n, x="log": f"{x}:UVREF.{n}.salva[.] "  # noqa: E731
 
     def viaja(n, lado):
-        s = f"log:UVREF.{n}[.] " * 3 + f"foto:{n} clique:{lado[2]} espera:9 foto:{n}-perto clique:{lado[2]} espera:4 foto:{n}-mapa "
+        s = f"log:UVREF.{n}[.] " * 3 + f"foto:{n} clique:{lado[2]} espera:9 foto:{n}-perto clique:{lado[4]} espera:4 foto:{n}-mapa "
         return s + ("tecla:Escape espera:1 " if so_fotos else f"clique:{lado[3]} espera:2 foto:{n}-marcado clique:WORLD_MAP/TRAVEL_BUTTON espera:12 foto:{n}-foi ")
     if so_fotos:
         return (t.v.ABRE + viaja("borda1", IDA) + "tecla:Escape " + viaja("borda2", VOLTA) + "log:UVREF.fim").split()

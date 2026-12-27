@@ -58,7 +58,7 @@ def test_o_ouro_e_contado_inteiro():
 @pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
 def test_instala_e_repete_igual(uma_vez, duas_vezes):
     t, u = uma_vez, duas_vezes
-    for n in ("id1006.bcs", "id1006.are", "worldmap.wmp", "id1105.bcs", "uvluth1.bcs", "uvluth1.cre", "uvluth1.dlg", "uvbau1.sto"):
+    for n in ("id1006.bcs", "id1006.are", "worldmap.wmp", "id1105.bcs", "fciwdelm.bcs", "uvluth1.bcs", "uvluth1.cre", "uvluth1.dlg", "uvbau1.sto"):
         a, b = arq(t, n), arq(u, n)
         assert a and (a == b or n in ("uvluth1.cre", "uvluth1.dlg", "uvbau1.sto") and len(a) == len(b)), n
     c = arq(t, "uvluth1.cre")

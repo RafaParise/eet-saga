@@ -403,6 +403,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1900: Proteção Contra Mortos dura 1 turno por nível, como no livro
 - Componente 1910: Bichos que atiram ganham a animação de tiro, e a Semente de Fogo e o som do corpo feminino ficam certos
 - Componente 1920: Inundar a mina da Floresta do Manto com o Davaeorn vivo não trava mais a saga no capítulo 4
+- Componente 1930: Poquelin, o Irenicus do Inferno e os gêmeos Isair e Madae não travam mais a saga se uma magia os matar de uma vez
 
 # Por dentro do projeto
 
@@ -417,9 +418,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 294 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 144 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 145 componentes, um a um |
 
-Em números: 539 programas em Python e 1793 testes automáticos.
+Em números: 546 programas em Python e 1826 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""provar_despedida.py - numa COPIA: quem sai da equipe se despede sozinho quando ha familiares? (P177; pc-linux, 27/12/2026)
+Na volta do Vale com familiares a conversa do Kivan dispensado nao abriu (b7, b8), sem eles abriu (c1). Aqui sem viagem: o Kivan entra na equipe de cinco, sai, e se espera a conversa 8 s.
+Uso: ~/.cache/eet-vaga.sh python3 provar_despedida.py COPIA DESTINO --donos 012 [--convidados] [--tela]      ~1 min e meio
+  --donos: quem chama familiar (0 = protagonista); vazio = ninguem      --tela: sai pela janela de reorganizar a equipe, como o jogador faz, e nao por LeaveParty()
+Saida 0 = a conversa abriu sozinha; 1 = nao abriu; 2 = sem prova
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import provar_ida_ao_vale as t
+import provar_volta_curta as c
+
+E = t.r.eval_
+
+
+def fases(donos, convidados, tela):
+    x = [f for f in c.fases(donos, convidados, kivan=True) if "ID1006" not in f[1] and "na taverna" not in f[1] and "StartCutScene" not in f[1] and "uvLog('fim')" not in f[1]]
+    # a janela abre pela ficha do personagem; tudo no mesmo passo, porque o relogio da prova so anda na tela do mundo
+    sai = [(2500, "e:SelectEngine(characterScreen) characterScreen:OnReformPartyButtonClick()"), (1500, "uvLog('sai.') uvFalas = 0 uvTira(5)"), (1500, "worldScreen:OnPickPartyDoneButtonClick()")] if tela else [(1500, "uvLog('sai.') uvFalas = 0 " + E('ActionOverride("KIVAN",LeaveParty())'))]
+    return [*x, (4000, "uvLog('junto.')"), *sai, (8000, "uvLog('esperou.')"), (1000, "uvLog('falas ' .. uvFalas .. '.')")]
+
+
+def lua(*a):
+    return t.r.MOTOR + t.vi.conv.FALA + t.MENUS + "uvP = {\n" + "".join(f"  {{{ms}, function() {t.p.PRONTO if 'Party(' not in x and 'uvTira' not in x and 'ReformParty' not in x and 'PickParty' not in x else ''}{x} end}},\n" for ms, x in fases(*a)) + "}\n"
+
+
+PASSOS = "log:UVREF.junto[.] foto:junto log:UVREF.sai[.] espera:4 foto:saiu log:UVREF.falas foto:fim"
+
+
+def julgar(log):
+    if "UVREF sai." not in log or "UVREF falas " not in log:
+        return "SEM PROVA: a partida nao chegou ao fim"
+    return "abriu sozinha" if "UVREF falas 0." not in log else "NAO ABRIU"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--donos", default="012")
+    ap.add_argument("--convidados", action="store_true")
+    ap.add_argument("--tela", action="store_true")
+    ap.add_argument("--base", type=Path, default=t.BASE)
+    ap.add_argument("--equipe", type=Path, default=t.equipe())
+    a = ap.parse_args(argv)
+    t.p.jogar(a, lua(a.donos, a.convidados, a.tela), (t.v.ABRE + PASSOS).split(), 4)
+    r = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"))
+    print(f"familiares de {a.donos or 'ninguem'}, convidados {'sim' if a.convidados else 'nao'}, {'pela tela' if a.tela else 'por comando'}: {r}")
+    return {"abriu sozinha": 0, "NAO ABRIU": 1}.get(r, 2)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

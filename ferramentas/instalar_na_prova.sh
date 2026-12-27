@@ -11,13 +11,17 @@ W() { (cd "$C" && ./weidu univo_eet/univo_eet.tp2 --game . --noautoupdate --no-e
 posto() { grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$1 " "$C/WeiDU.log"; }
 # Cada um destes le o que o anterior JA instalou: um por chamada, nesta ordem (25/12: 975 e 980 na mesma chamada davam 21 magias a menos).
 # Pedir um refaz tambem os que vem depois dele: o --force-install deixa no lugar velho o que ja estava posto, e o 985 ficava ANTES do 977 (25/12).
-ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1370 1290 1300 1350 1250 1200 1160 1310 1320 1330 1340 1380 1390 1400 1410 1420 1430 1440 1450 1460 1470 1480 1490 1510 1530 1540 1570 1560 1590 1600 1630 1550 1580 1620 1680 1360 1650 1640 1660 1720 1610 1700 1710 1730 1740 1750 1760 1770 1780 1790 1810 1820 1830 1800 1840 1850 1860 1870 1880 1890 1900 1910 1690"  # 1690 fecha os roteiros. 1610 depois de todos os que mexem em ficha: elas saem do jogo como ele esta na hora. 1360 logo antes: le o UVFBB do 990, as cancoes do 1100 e as conversas ja mexidas (26/12: antes de todos, parou a montagem)
+ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1370 1290 1300 1350 1250 1200 1160 1310 1320 1330 1340 1380 1390 1400 1410 1420 1430 1440 1450 1460 1470 1480 1490 1510 1530 1540 1570 1560 1590 1600 1630 1550 1580 1620 1680 1360 1650 1640 1660 1720 1610 1700 1710 1730 1740 1750 1760 1770 1780 1790 1810 1820 1830 1800 1840 1850 1860 1870 1880 1890 1900 1910 1920 1930 1690"  # 1690 fecha os roteiros. 1610 depois de todos os que mexem em ficha: elas saem do jogo como ele esta na hora. 1360 logo antes: le o UVFBB do 990, as cancoes do 1100 e as conversas ja mexidas (26/12: antes de todos, parou a montagem)
 if [ "${1:-}" = --tirar ]; then
   fora=(); lista=$(cat "$C/univo_eet/postos.txt" 2>/dev/null)
-  for n in $ORDEM; do posto $n && { fora+=(--force-uninstall "$n"); lista+=" $n"; }; done
+  # --tirar --de-cima: so os postos DEPOIS da pintura de item e da bolsa. Tirar a pintura com eles por cima repunha os ~20, duas vezes (13 min cada, 27/12); tirar os de baixo com a pintura posta a repunha (19 min)
+  topo=0; [ "${2:-}" = --de-cima ] && topo=$(grep -niE "^~univo_(item|bolsa)/univo_(item|bolsa).tp2~ #0 #0 " "$C/WeiDU.log" | head -1 | cut -d: -f1)
+  [ "${2:-}" != --de-cima ] || [ -n "$topo" ] || { echo "sem pintura nem bolsa: nada por cima"; exit 0; }
+  acima() { [ "$(grep -niE "^~univo_eet/univo_eet.tp2~ #0 #$1 " "$C/WeiDU.log" | tail -1 | cut -d: -f1)" -gt "$topo" ]; }
+  for n in $ORDEM; do posto $n && acima $n && { fora+=(--force-uninstall "$n"); lista+=" $n"; }; done
   echo $lista > "$C/univo_eet/postos.txt"  # antes de tirar: se cair no meio, a proxima vez ainda sabe o que repor
   [ ${#fora[@]} -eq 0 ] || W "${fora[@]}" > ~/.cache/eet-audit/weidu-$(basename "$C")-tirar.log 2>&1
-  for n in $ORDEM; do posto $n && { echo "nao tirou o $n"; exit 1; }; done
+  for n in $ORDEM; do posto $n && [[ " ${fora[*]-} " == *" $n "* ]] && { echo "nao tirou o $n"; exit 1; }; done
   echo "tirados:$lista"; exit 0
 fi
 em_ordem=(); resto=(); tirar=()

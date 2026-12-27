@@ -347,6 +347,7 @@ def main(argv=None):
     ap.add_argument("--recruta", choices=("volta", "antes", "pausa"), default="")
     ap.add_argument("--conserto", type=Path, default=Path(__file__).with_name("convidados_desarmados.tph"), help="outro .tph no lugar do convidados_desarmados.tph, com --desarmados")
     ap.add_argument("--sozinha", action="store_true", help="com --recruta volta: so registra se a despedida abriu sozinha, sem falar com o dispensado")
+    ap.add_argument("--passagem", action="store_true", help="com o passagem_so_com_a_equipe.tph")
     ap.add_argument("--limpa", action="store_true", help="comeca a cena da volta como o jogo: ClearAllActions antes. Sem isso, com familiares e sem convidados, a volta parou na taverna (c2 e c2b, 27/12)")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
@@ -360,10 +361,13 @@ def main(argv=None):
         troca = {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("volta_do_vale.tph"), ("bg1001", "ar0406")).items()} if a.consertado else {}
         if a.desarmados:
             troca |= {n if "." in n else f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, a.conserto, ("idshcut1", "iwshcut1"), outros=("fciwdelm.dlg",), juntos=("pdialog.2da",)).items()}
+        if a.passagem:
+            troca |= {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("passagem_so_com_a_equipe.tph"), ("id0000", "iw0000")).items()}
         if a.sem_divida:
             troca["ehhrotht.bcs"] = rc.consertar(a.copia, Path(__file__).with_name("chegada_sem_divida.tph"), ("ehhrotht",))["ehhrotht"][0]
-        onde = {n: next(x for x in (a.copia / "override").iterdir() if x.name.lower() == n) for n in troca}
-        velhos = {n: x.read_bytes() for n, x in onde.items()}
+        ha = {x.name.lower(): x for x in (a.copia / "override").iterdir()}
+        onde = {n: ha.get(n, a.copia / "override" / n) for n in troca}  # o que mora no pacote do jogo nao tem arquivo ainda
+        velhos = {n: x.read_bytes() if x.exists() else None for n, x in onde.items()}
         try:
             for n, b in troca.items():
                 onde[n].write_bytes(b)
@@ -377,7 +381,10 @@ def main(argv=None):
             p.jogar(a, texto, passos(rota, a.mochila, a.escape, a.recruta), 4)
         finally:
             for n, b in velhos.items():
-                onde[n].write_bytes(b)
+                if b is None:
+                    onde[n].unlink(missing_ok=True)
+                else:
+                    onde[n].write_bytes(b)
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
     if a.recruta == "antes":
         ruim = recrutou(linha_do_kivan(a.destino, rota["de"]))

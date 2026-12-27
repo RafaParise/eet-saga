@@ -48,6 +48,15 @@ class Testes(unittest.TestCase):
         self.assertEqual(C.quebrado(a, C.ler_cre(cre(["SPCL321"] * 3, nivel=9))), {})  # subiu de nivel: normal
         self.assertEqual(C.quebrado(a, C.ler_cre(cre(["SPCL321"] * 2 + ["SPWI112"]))), {})  # magia comum: normal
 
+    def test_magia_pronta_alem_das_vagas_e_sobra_e_nao_perda(self):
+        def com_vagas(memo, vagas, tipo):
+            b = bytearray(cre(memo))
+            struct.pack_into("<II", b, 0x2A8, len(b), 1)
+            return C.ler_cre(bytes(b) + struct.pack("<HHHHII", 1, vagas, vagas, tipo, 0, len(memo)))["memo"]
+        self.assertEqual(com_vagas(["SPWI201"] * 7 + ["SPWI211"] * 7, 6, 1), {"SPWI201": 6, "SPWI211": 6})  # 27/12: Kaira na volta do Vale
+        self.assertEqual(com_vagas(["SPWI201"] * 5, 6, 1), {"SPWI201": 5})  # a que falta continua faltando
+        self.assertEqual(com_vagas(["SPCL321"] * 5, 1, 2), {"SPCL321": 5})  # poder repetido e defeito, nao sobra
+
     def test_efeito_passageiro_e_variavel_nao_contam(self):
         a = com_efeitos((101, 9, "KIT"))
         self.assertEqual(C.diferencas(a, com_efeitos((101, 9, "KIT"), (142, 4096, "BENCAO"), (187, 9, ""))), [])

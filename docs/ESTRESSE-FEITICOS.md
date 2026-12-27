@@ -34,7 +34,7 @@ Transmutar Lançador (`SPWI416`), Sete Olhos (`SPWI727`), Simulacro (`SPWI804`) 
 
 - **Efeito vencido que ficava na ficha.** A gente posta na área só existia das 5h às 17h. Fora disso congelava, sem cumprir ordem nem vencer efeito. Com a gente presente 24 h, nada fica.
 - **Efeito que se empilha numa pessoa só.** Ela estava no Labirinto: enquanto dura, o motor soma um efeito por rodada e nada vence. As cinco pessoas que estavam lá no fim da luta voltaram. O mesmo vale para o Aprisionamento, que é permanente por regra.
-- **"A equipe não anda".** A ordem usada (`MoveToPointNoInterrupt`) não aceita ser cancelada: quem ficou preso num gargalo ouviu 1 ordem de 7. A prova passou a usar a ordem comum, com quatro destinos; falta a partida que confirma. Até lá, "anda" quer dizer só que a pessoa saiu do lugar.
+- **"A equipe não anda".** A ordem usada (`MoveToPointNoInterrupt`) não aceita ser cancelada: quem ficou preso num gargalo ouviu 1 ordem de 7. Com a ordem comum, em 15 de 16 lutas a equipe inteira andou. Na outra (`pesadelo-resto2`) a UVT0 ficou parada em (1528,522), 4 de 4. Não é efeito de feitiço: a ficha dela é igual à das cinco que andaram, e o mapa de busca liga o ponto a todos os destinos. Trocada de lugar com a UVT2 no mesmo save, as seis andaram (27/12, saída 0): é a combinação de posição e destino de cada uma na saída da prova. A causa exata no motor não foi procurada.
 - **"A equipe não é a mesma depois de recarregar".** Só a vida tinha caído, com 16 inimigos ainda de pé batendo.
 - **Mortalha de Fogo** conta batidas, não relógio, e passa de um para outro. É assim que ela funciona.
 

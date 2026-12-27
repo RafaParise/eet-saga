@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """provar_volta_curta.py - numa COPIA: so o trecho em que a volta do Icewind Dale 1 travou (27/12: com familiares e sem convidados, 3 de 3): da taverna id1006 pela cena idtoEET (P34, P82; pc-linux)
 
-Sem a ida nem as conversas: chama os familiares pedidos, vai a taverna, dispara a cena como o id1105 faz e ve se o roteiro do lugar de passagem (ID0000) andou ate PARTY_IN_ICEWIND_DALE = 2.
+Sem a ida nem as conversas: chama os familiares pedidos, vai a taverna, dispara a cena como o id1105 faz e ve se ela chega ao fim (FROM_IWD_PARTY_GOLD = 0).
 Uso: ~/.cache/eet-vaga.sh python3 provar_volta_curta.py COPIA DESTINO --donos 012 [--convidados] [--cena NOME]      ~1 min e meio
   --donos: quem chama familiar: 0 = protagonista, 1 e 2 = os dois criados; vazio = ninguem
 Saida 0 = passou; 1 = travou; 2 = sem prova
 """
 import argparse
-import re
 import sys
 from pathlib import Path
 
@@ -16,7 +15,7 @@ import provar_ida_ao_vale as t
 E = t.r.eval_
 
 
-def fases(donos, convidados, cena="IDTOEET"):
+def fases(donos, convidados, cena="IDTOEET", kivan=False):
     x = t.extras(convidados, bool(donos))
     k = next(i for i, (_, f) in enumerate(x) if "SPWI123" in f) if donos else None
     if donos:
@@ -24,6 +23,8 @@ def fases(donos, convidados, cena="IDTOEET"):
         x = [*x[:k], *chama, *x[k + 3:]]
     else:
         x = [f for f in x if f[1]]
+    if kivan:  # equipe de seis, como nas voltas que travaram
+        x = [(5000, "C:CreateCreature('kivan6') " + E('ActionOverride("Kivan",JoinParty())')), *x]
     marca = " ".join(E(f'SetGlobal("{n}","GLOBAL",{v})') for n, v in {"PARTY_IN_ICEWIND_DALE": 1, "UVTEMPO": 1, "FC_GLOBAL_IWD_VARIABLE": 4, "CHAPTER_BREAK_0": 1, "IWD_CHAPTER": 6, "Know_Hrothgar": 1, "UVCHEGA1": 4, "UVCHEGOU1": 1}.items())
     return [*x, (3000, marca + " " + E('SetGlobal("CDOpeningCut","ID1006",1)') + " game:SelectAll() uvC:MoveToArea('ID1006')"), (9000, "uvLog('na taverna.')"),
             (3000, " ".join(E(f'SetGlobal("{g}","GLOBAL",1)') for g in t.vi.ROTAS[False]["fim"]) + " uvLog('parte.') " + E("ClearAllActions()") + " " + E("StartCutSceneMode()") + " " + E(f'StartCutScene("{cena}")')), (4000, "uvLog('fim')")]
@@ -40,8 +41,8 @@ def julgar(log):
     if "UVREF parte." not in log:
         return "SEM PROVA: a cena nao comecou"
     d = log[log.index("UVREF parte."):]
-    passou = re.search(r"PARTY_IN_ICEWIND_DALE,m_nValue=2", d)
-    return "passou" if passou else f"TRAVOU: chegou ao lugar de passagem {'sim' if 'UVLUGAR,m_nValue=129' in d else 'nao'}, a cena acabou {'sim' if 'FROM_IWD_PARTY_GOLD,m_nValue=0' in d else 'nao'}"
+    # sem a ida o lugar de passagem nao tem o que devolver e a equipe fica parada nele: o que se mede e so se a cena acabou, porque nas voltas que travaram ela nao acaba
+    return "passou" if "FROM_IWD_PARTY_GOLD,m_nValue=0" in d else f"TRAVOU: a cena nao acabou; chegou ao lugar de passagem {'sim' if 'UVLUGAR,m_nValue=129' in d else 'nao'}"
 
 
 def main(argv=None):
@@ -50,13 +51,14 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--donos", default="012")
     ap.add_argument("--convidados", action="store_true")
+    ap.add_argument("--kivan", action="store_true", help="o sexto da equipe")
     ap.add_argument("--cena", default="IDTOEET")
     ap.add_argument("--base", type=Path, default=t.BASE)
     ap.add_argument("--equipe", type=Path, default=t.equipe())
     a = ap.parse_args(argv)
-    t.p.jogar(a, lua(a.donos, a.convidados, a.cena), (t.v.ABRE + PASSOS).split(), 4)
+    t.p.jogar(a, lua(a.donos, a.convidados, a.cena, a.kivan), (t.v.ABRE + PASSOS).split(), 4)
     r = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"))
-    print(f"familiares de {a.donos or 'ninguem'}, convidados {'sim' if a.convidados else 'nao'}, cena {a.cena}: {r}")
+    print(f"familiares de {a.donos or 'ninguem'}, convidados {'sim' if a.convidados else 'nao'}, cena {a.cena}, {'seis' if a.kivan else 'cinco'} na equipe: {r}")
     return 0 if r == "passou" else 2 if r.startswith("SEM") else 1
 
 

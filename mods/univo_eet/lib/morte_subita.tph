@@ -1,0 +1,56 @@
+// morte_subita.tph - P169 e P82 (27/12/2026): chefes cuja cena so sai com pouca vida, mortos de uma vez. A vida minima segura o dano, mas nao a morte instantanea, a pedra, a desintegracao nem o aprisionamento:
+// caidos assim, a cena nao vinha e a saga parava. chefes_morte_subita.py leu todas as criaturas do jogo e achou tres casos. Antes do 1690, que da as magias de aprisionar a marca UVPRESO. Prova: provar_morte_subita.py
+// 1) Poquelin (fim do Icewind Dale 1) nao tem imunidade nenhuma no original: a magia segue matando, como no livro, e a historia passa a perceber. Quem o vence na luta comum nao nota diferenca.
+// 2) O Irenicus do Inferno (fim do Baldur's Gate 2) e os gemeos Isair e Madae (fim do Icewind Dale 2) ja sao imunes a morte e pedra; faltava desintegrar e, nos gemeos, aprisionar (o anel deles so barra o
+//    Desintegrar pelo nome; passavam Jato Prismatico, Lamina Negra e Aprisionamento). Com um gemeo morto cedo, a area entrava em modo cena e mandava o morto conversar. So estes chefes vestem os dois itens.
+<<<<<<<< .../uvsubita-poquelin.baf
+IF
+  Global("DONE_HERE","LOCALS",0)
+  OR(2)
+    Die()
+    Global("UVPRESO","LOCALS",1)
+THEN
+  RESPONSE #100
+    SetGlobal("DONE_HERE","LOCALS",1)
+    SetGlobal("UVSUBITA","ID8013",1)
+    Continue()
+END
+>>>>>>>>
+<<<<<<<< .../uvsubita-id8013.baf
+IF
+  GlobalLT("UVSUBITA","ID8013",2)
+  OR(3)
+    Global("UVSUBITA","ID8013",1)
+    Dead("Poquelin")
+    StateCheck("Poquelin",STATE_STONE_DEATH)
+THEN
+  RESPONSE #100
+    ClearAllActions()
+    SetGlobal("UVSUBITA","ID8013",2)
+    StartCutSceneMode()
+    StartCutSceneEx("LDPOQUEC",FALSE)
+END
+>>>>>>>>
+ACTION_FOR_EACH uv_f IN ldpoque1.bcs id8013.bcs ldpoquec.bcs jonhp1.itm z0cirng2.itm BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_f%~ BEGIN FAIL ~morte_subita: %uv_f% nao existe neste jogo~ END
+END
+ACTION_IF NOT FILE_CONTAINS_EVALUATED (~ldpoque1.bcs~ ~UVSUBITA~) BEGIN EXTEND_TOP ~ldpoque1.bcs~ ~.../uvsubita-poquelin.baf~ END
+ACTION_IF NOT FILE_CONTAINS_EVALUATED (~id8013.bcs~ ~UVSUBITA~) BEGIN EXTEND_TOP ~id8013.bcs~ ~.../uvsubita-id8013.baf~ END
+ACTION_FOR_EACH uv_i IN jonhp1 z0cirng2 BEGIN
+  COPY_EXISTING ~%uv_i%.itm~ ~override~
+    READ_LONG 0x6a uv_fx
+    PATCH_FOR_EACH uv_op IN 211 238 BEGIN
+      READ_SHORT 0x6e uv_de
+      READ_SHORT 0x70 uv_n
+      SET uv_tem = 0
+      FOR (uv_k = uv_de; uv_k < uv_de + uv_n; ++uv_k) BEGIN
+        READ_SHORT (uv_fx + 0x30 * uv_k) uv_a
+        READ_LONG (uv_fx + 0x30 * uv_k + 8) uv_b
+        PATCH_IF uv_a = 101 AND uv_b = uv_op BEGIN SET uv_tem = 1 END
+      END
+      PATCH_IF uv_tem = 0 BEGIN
+        LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 101 target = 1 parameter2 = uv_op timing = 2 END
+      END
+    END
+  BUT_ONLY
+END

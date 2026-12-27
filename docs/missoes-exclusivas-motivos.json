@@ -1,0 +1,142 @@
+{
+ "_leia": "P285: leitura das candidatas do missoes_exclusivas.py na _prova-tel, 27/12/2026. perde = a escolha fecha mesmo; anda = a missao seguiu ou acabou, so a linha antiga do diario fica para tras; conferir = ainda nao lido no roteiro. Chave = nome da missao | variavel.",
+ "Retornar à senhora de Valen com 15.000 peças de ouro|workingforaran": [
+  "perde",
+  "pagar Gaelan fecha o lado de Bodhi"
+ ],
+ "Yoshimo precisa ver Renal Escalpo-de-sangue|workingforbodhi": [
+  "perde",
+  "aceitar Bodhi fecha o lado dos Ladrões das Sombras"
+ ],
+ "A Pedra de Proteção de Ponte-forte|bd_bridgefort_plot": [
+  "perde",
+  "Ponte-forte: entrar com a pedra, render o forte e baixar a ponte são caminhos que se excluem; valores 5 a 32, lidos só em parte"
+ ],
+ "Besouros no porão|know_balance": [
+  "perde",
+  "IWD1: a conversa com Arundel em Kuldahar (Know_Balance=1) fecha a paga de Grisella; terminar antes de sair de Easthaven"
+ ],
+ "O Lobo na Oficina de Apsel|know_balance": [
+  "perde",
+  "IWD1: o mesmo Arundel fecha a paga de Apsel (25 moedas, adaga e XP)"
+ ],
+ "O Menino, o Peixe e os Monstros|damien_quest": [
+  "perde",
+  "ficar com o peixe de Damien (=1): ele não fala mais, sem XP"
+ ],
+ "Descansar na Casa de Jorun|dock_goblin_quest": [
+  "perde",
+  "a oferta da casa de Jorun só existe antes de limpar as docas"
+ ],
+ "Ajudar o paladino Kamir|talkedtoarenthis": [
+  "anda",
+  "falar antes com Arenthis só pula a primeira linha; Kamir aceita Risa do mesmo jeito"
+ ],
+ "Defesa de Targos: Interrogar os mortos|dead_goblin_quest": [
+  "anda",
+  "=6 é a missão paga"
+ ],
+ "Destruir Terikan|n_done": [
+  "anda",
+  "missão entregue a Norlinor"
+ ],
+ "Insetos Gigantes?|brunquest": [
+  "anda",
+  "boato de Bereg; a missão é a do Brun"
+ ],
+ "Outro serviço oferecido para Korgan|talkedtomadeen": [
+  "anda",
+  "lembrete de Korgan, sem uso depois de falar com Madeen"
+ ],
+ "Outro serviço oferecido para Korgan|talkedtotolgerias": [
+  "anda",
+  "idem"
+ ],
+ "Raelis Shai pede ajuda.|haerdalisfree": [
+  "anda",
+  "apresentação; libertar Haer'Dalis antes segue na missão da pedra"
+ ],
+ "Vítimas de aprisionamento: Bedlen Daglefodd?|talkedtosvirfdad": [
+  "anda",
+  "apresentação do filho; o pai já deu a missão"
+ ],
+ "Yoshimo precisa ver Renal Escalpo-de-sangue|talkedtorenal": [
+  "anda",
+  "lembrete de Yoshimo"
+ ],
+ "Galinha Mais Louca|talkedtochicken": [
+  "anda",
+  "boato; a missão é a de Melicamp"
+ ],
+ "Oficial Vai|metvai": [
+  "anda",
+  "boato de quem já foi encontrado"
+ ],
+ "Mazzy Fentan resgatada do Senhor da Sombra|shadowlorddead": [
+  "anda",
+  "com o Senhor da Sombra morto ela sai pela fala 45"
+ ],
+ "Os Desafios e o Espírito do Destino|sarevokalive": [
+  "anda",
+  "Sarevok explicando os desafios"
+ ],
+ "O Gato Perdido|anson_cat": [
+  "anda",
+  "=2 e =3 vêm depois da paga de Firtha"
+ ],
+ "Água benta para o santuário|holywatergiven": [
+  "anda",
+  "água entregue"
+ ],
+ "Escravos dos Gigantes do Gelo|7004_slave_run": [
+  "anda",
+  "escravos soltos"
+ ],
+ "Escravos dos Gigantes do Gelo - Sacrifício|kill_frost": [
+  "anda",
+  "=4 é a paga do Mordida-gelada"
+ ],
+ "Escravos dos Gigantes do Gelo - Sacrifício|7004_slave_run": [
+  "conferir",
+  "parece perda: soltos os escravos, a paga do Mordida-gelada (fala 22) exige 0"
+ ],
+ "Marlowe em apuros|talkedtomarlowe": [
+  "conferir",
+  ""
+ ],
+ "Tamoko|tamokomove": [
+  "conferir",
+  ""
+ ],
+ "Templo de Gelo Aurilita: Abishai|41xhaanmindquest": [
+  "conferir",
+  ""
+ ],
+ "Edwin está sendo caçado pelos Magos Vermelhos?|talkeddegardan": [
+  "conferir",
+  ""
+ ],
+ "Caça ao Tesouro de Safana|piratetreasure": [
+  "conferir",
+  ""
+ ],
+ "Clemência Pombranca|ohb_finale": [
+  "conferir",
+  ""
+ ],
+ "Dulf Barbébano|ohb_finale": [
+  "conferir",
+  ""
+ ],
+ "Stannel Eibor|ohb_finale": [
+  "conferir",
+  ""
+ ],
+ "Symm Haximus|ohb_finale": [
+  "conferir",
+  ""
+ ],
+ "_fora_do_programa": [
+  "Anomen: vingar ou não a irmã (AnomenDecide 1, 2, 4) se exclui, mas o 4 é gravado numa fala sem condição e o programa não acusa: entra no documento à mão."
+ ]
+}

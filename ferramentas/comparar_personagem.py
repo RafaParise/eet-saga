@@ -16,6 +16,22 @@ def txt(b):
     return b.split(b"\0")[0].decode("latin-1")
 
 
+def prontas(c, mo, mn):
+    """as magias prontas; de mago e sacerdote, cada uma conta no maximo as vagas do nivel: o que passa e sobra velha do save, que o motor limpa sozinho
+    (27/12: 4 conhecidas x 6 vagas, 28 no save-base e 24 na volta do Vale, e a prova acusava perda)"""
+    todas = [txt(c[mo + 12 * i:mo + 12 * i + 8]).upper() for i in range(mn)]
+    o, n = struct.unpack_from("<II", c, 0x2A8)
+    for i in range(n):
+        _nivel, _base, vagas, tipo, ini, q = struct.unpack_from("<HHHHII", c, o + 16 * i)
+        if tipo in (0, 1) and vagas:
+            conta = collections.Counter()
+            for k in range(ini, min(ini + q, mn)):
+                conta[todas[k]] += 1
+                if conta[todas[k]] > vagas:
+                    todas[k] = None
+    return collections.Counter(x for x in todas if x)
+
+
 def ler_cre(c):
     """vida, niveis, atributos, magias/especiais que se sabem e que estao memorizadas, efeitos gravados"""
     if c[:8] != b"CRE V1.0":
@@ -25,7 +41,7 @@ def ler_cre(c):
     mo, mn = struct.unpack_from("<II", c, 0x2B0)
     eo, en = struct.unpack_from("<II", c, 0x2C4)
     sabe = collections.Counter(txt(c[ko + 12 * i:ko + 12 * i + 8]).upper() for i in range(kn))
-    memo = collections.Counter(txt(c[mo + 12 * i:mo + 12 * i + 8]).upper() for i in range(mn))
+    memo = prontas(c, mo, mn)
     efeitos, passageiros = collections.Counter(), collections.Counter()
     for i in range(en):
         p = eo + i * (264 if v2 else 48)
