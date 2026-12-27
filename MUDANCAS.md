@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Ordem das provas da final
 - As provas usam a principal
 - Biblioteca dos convidados: familiar com retrato e classe de gente não toma mais a vaga (P228)
 - Convidados desarmados com a biblioteca (1780) e trava da volta (1820) no mod e na congelada; 1930 provado so no Poquelin, Irenicus não tem o defeito

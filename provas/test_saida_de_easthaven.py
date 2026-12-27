@@ -29,12 +29,14 @@ def test_so_duas_ligacoes_entram(tmp_path):
     with ThreadPoolExecutor(3) as p:
         so, uma, duas = p.map(lambda a: rc.consertar(JOGO, tmp_path / a[0], *quais, vezes=a[1], juntos=("idlu2109.bcs",), outros=("worldmap.wmp",)), (("so.tph", 1), ("os_dois.tph", 1), ("os_dois.tph", 2)))
     a, d = so["worldmap.wmp"][0], uma["worldmap.wmp"][0]
-    assert d == duas["worldmap.wmp"][0] and len(d) == len(a) + 2 * m.LIG
     la, ld = linhas(a), linhas(d)
-    novas = {k: v for k, v in ld.items() if v != la[k]}
-    assert m.ligacoes(d) - m.ligacoes(a) == {(k[0], k[1], v[0][0]) for k, v in novas.items()}
-    assert {(k[0], v[0][0], m.txt(v[0][1][:32]), struct.unpack_from("<I", v[0][1], 32)[0]) for k, v in novas.items()} == {("id1000", "id2100", "frwmapw", 10), ("id2100", "id1000", "fr1200", 10)}
-    assert all(la[k] == [] and len(v) == 1 for k, v in novas.items())
+    muda = {k: v for k, v in ld.items() if v != la[k]}
+    # Easthaven nao tinha ligacao e ganha a mesma nas quatro bordas; Kuldahar guarda as do oeste e ganha uma no fim (a borda so abre o mapa se o lado dela tiver ligacao)
+    assert d == duas["worldmap.wmp"][0] and len(d) == len(a) + (1 + 1 + len(la[("id2100", 1)])) * m.LIG
+    assert set(muda) == {("id1000", q) for q in range(4)} | {("id2100", 1)}
+    assert all(la[k] == v[:-1] for k, v in muda.items()) and all(la[("id1000", q)] == [] for q in range(4)) and la[("id2100", 1)]
+    ponta = lambda v: (v[-1][0], m.txt(v[-1][1][:32]), struct.unpack_from("<I", v[-1][1], 32)[0])  # noqa: E731
+    assert {(k[0], *ponta(v)) for k, v in muda.items()} == {("id1000", "id2100", "frwmapw", 10), ("id2100", "id1000", "fr1200", 10)}
     # desenho e marcas de cada lugar: iguais
     _m, na, oa, _ol, _nl = m.tabela(a)
     assert all(a[oa + m.AREA * i:oa + m.AREA * i + 0x50] == d[oa + m.AREA * i:oa + m.AREA * i + 0x50] for i in range(na))
