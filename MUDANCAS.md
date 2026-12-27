@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Martelos na versão final, P142 provado, tabela do P300 aprovada; fechador de montagem consertado
 - Queda das 14h01 resolvida: era da prova P180 com os 695 feitiços de uma vez
 - O_que_se_perde: prova por área (porta, mapa, cena) e 7 casos dos guias lidos, 74 de 110 (P285)
 - Quatro decisões do Rafael recuperadas para a lista de falas; regra de montagem do P300
@@ -89,7 +90,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Congelamento: congelar.sh; desarme mira o baú pela caixa dele; prova do desarme sem sobra da area anterior; motivos do 1840 e do 1860
 - P275: prova do desarme no Baldur's Gate 1 e lugar mais calmo no Icewind Dale 1
 - Chefes_presos.py: todo inimigo com vida minima cujo gatilho pode não valer (P169); acusa o Irenicus sem o 1550 e absolve com ele
-- 1910: 4a leva dos consertos sem versão (P178); falas do Luth, diário e consequência aprovadas pelo Rafael (P288, P290 a P294)
+- 1910: 4a leva dos consertos sem versão (P178); falas do Luth, diário e consequencia aprovadas pelo Rafael (P288, P290 a P294)
 - P175: a cena das flechas do Jan não prende (partida, 27/12); relatos públicos 33 de 33
 - Desarme antigo sem prova, como previsto
 - Bloco 95: livro de regras com o que foi medido em partida; P294 (vitória leva à casa do Hjollder); 68 itens de texto certo
@@ -109,7 +110,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P275: componente 1800, chance do livro (1d100) e prova em partida escrita
 - P275: biblioteca do desarme, tabela das armadilhas e testes (falta o componente 1800 e a partida)
 - Magias contra o livro: escola não se cobra de página da outra classe; Causar Doença é a inversa de Curar Doença
-- 1830 palácio; proposta da consequência de matar o Luth (P292)
+- 1830 palácio; proposta da consequencia de matar o Luth (P292)
 - Contagem das páginas do Luth: 22
 - Bloco 92: livros do Vale provados em partida; guia com 615 missões; Ano da Alma Fria com um nome so
 - Magias contra o livro do AD&D 2a edição, por programa: círculo, escola, tempo, duração e salvamento (P138, P276)
@@ -119,7 +120,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Provar_cena_chegada --so: anota a conta da interface que valia em cada chegada (P50)
 - Bloco 91: 1780 e 1790 na fila; desenho do desarme sem ladrão (P275)
 - 1790 no mod (interface nos Vales); fim da comedia nas viagens; fala da Marali; titulos dos diarios (P19, P50, P82, P286)
-- Baú do Luth aprovado: falas, consequência e requisitos (P282, P287)
+- Baú do Luth aprovado: falas, consequencia e requisitos (P282, P287)
 - Historico das falas em dia
 - Livro a risca na volta dos Vales; P289 (itens do Norte nas lojas); proposta do baú do Luth
 - Saque do Vale: o que e regra do livro e o que e licença nossa; pergunta com o Rafael
@@ -374,7 +375,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Decisões do Rafael: itens gigantes liberados, regras B, recrutáveis e rostos repetidos na versão 2
 - Rupert pinta quem esta no retrato (PartySlot), filete da dica inteiro, P167 pronto e trabalho dividido
 - 1180 e 1190 (P109), aviso do diário em pedra (P100), P159 provado; Rupert volta a copia por defeito de vaga
-- Depois da troca feito; espada da missão da Voz, opções e criacao provadas na final
+- Depois da troca feito; espada da missão da Voz, opcoes e criacao provadas na final
 - Druida com as cinco magias do IWD1 (1170), Concha Divina (1175), provas novas no portão e 16 pedidos provados na versão final
 - Versão final trocada; Terremoto provado (P162); pedidos de estresse P163 a P170
 - Troca simulada em 0, espera o Rafael
@@ -394,9 +395,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 1110 a 1140 na copia: ícones, cursores, elmos e bordão, surto de cor (P121, P106, P129, P146); formas do druida em foto (P94)
 - Prova_criacao_iwd2: CAMPANHA=bp1|bp2 cria nos Fossos Negros, e reprova quando a partida não entra no jogo
 - Foto_jogo: quando a prova para num log que não vem, guarda a tela em que parou (parou.png)
-- Prova em jogo das canções do Icewind Dale nos bardos recrutados (P94)
+- Prova em jogo das cancoes do Icewind Dale nos bardos recrutados (P94)
 - Herói importado mantem corpo, raça e cores na janela de aparencia (P97, P38), provado em jogo na copia
-- 1100: as seis canções do Icewind Dale nos três kits de bardo (P94), falta ver em jogo
+- 1100: as seis cancoes do Icewind Dale nos três kits de bardo (P94), falta ver em jogo
 - Fotos do chapéu de mago (P126) e dos quatro itens de cor duvidosa (P129), na prova dos corpos
 - 1090: Lâmina de Aihonen +5 sempre, também na descrição (P161, decisão do Rafael)
 - 1080 (chapéu em todas as racas)
@@ -419,7 +420,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P158 na copia: círculo da area visto e medido em jogo, igual ao raio do projétil
 - P157 e P159 vistos em jogo na copia; conferir da interface acusa a ficha das racas apagada; foto_jogo aponta o mouse e guarda o Baldur.lua
 - P93: 126 de 126 casos certos em jogo na copia; imunidade da própria magia não barra mais o resto (Casco, IWPR222, IWWI601) e a auditoria confere isso; 975 e 980 em chamadas separadas
-- P157 a P159: opções do motor lidas do executável e página Todas as Opções gerada da mesma tabela; Sair da partida grava as opções
+- P157 a P159: opcoes do motor lidas do executável e página Todas as Opcoes gerada da mesma tabela; Sair da partida grava as opcoes
 - P93: raios das áreas na escala certa, Laço Elétrico e Casco de Tartaruga consertados; provas com inimigo; tranca por copia; P157 a P159 registrados
 - P93: provador das magias novas do IWD2 em jogo; 3 grupos rodados; Laço Elétrico sem ferir (aberto)
 - P93: as 48 magias do IWD2 geradas da ficha original e instaladas na copia (975); testes
@@ -451,7 +452,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Nove racas do Complete Book of Humanoids na criacao de personagem (componente 2 do univo_aparencia), números do livro, testes e provas
 - Corpos das nove racas novas provados em jogo na copia, nos dois sexos; focinho do kobold, gnoll e bugbear; 0 par repetido nos modelos novos
 - Bloco 12: corpos das racas provados em jogo; seis racas no meio
-- P145: 31 transformacoes ida e volta em 0; P144: lobisomem femea a partir do original
+- P145: 31 transformacoes ida e volta em 0; P144: lobisomem fêmea a partir do original
 - Corpos das racas: montagem, prova em jogo e ligação com a janela; P145: a forma volta por poder ou Dissipar Magia; P138: relatorio dos feiticos
 - P141: régua dos kits (urso, mago desvairado, discípulo do dragão); gerador de corpos por raça e sexo
 - P140: 49 duplas em 0; P119/P134/P143/P144: cabeças próprias por raça e sexo
@@ -485,9 +486,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P98 e P101 a P103: troca de modelo e sete cores provadas na copia; mod univo_aparencia com 175 modelos; pedidos P107 a P114
 - Pedidos P101 a P106: aparencias por raça, cores, bonecos antigos e novos, pacotes de modelos, animações
 - P83 e P97: criacao de personagem do IWD2 na copia, provada clicando; equipe do Rafael no topo dos prontos; prova rapida
-- P83: todas as opções do IWD2 na copia, provadas mudando, gravando e reabrindo
+- P83: todas as opcoes do IWD2 na copia, provadas mudando, gravando e reabrindo
 - P83: loja do IWD2 (sete telas) na copia, provada clicando; conferência de lojas pedidas que não existem
-- P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opções e capítulo com desenho próprio, na copia; console consertado
+- P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opcoes e capítulo com desenho próprio, na copia; console consertado
 - P83: diário, mapas, recipiente e saque do IWD2 na copia; pedidos de equipe fixa, aparencias e retratos
 - Regra do Rafael: dados originais, sem reequilibrar
 - Decisão do Rafael: todos os kits e as habilidades de classe de todos os jogos

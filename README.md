@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 119 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 120 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -95,7 +95,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Classe dupla explicada** | A escolha é definitiva e o jogo quase não explica | Um manual antes e um resumo do que muda antes de confirmar | 640 | P68 ✅ P69 ✅ |
 | **As duas classes voltam a crescer** | A classe antiga para para sempre | Depois do empate, as duas evoluem, com os poderes de nível de cada uma | 760 | P65 ✅ |
 | **Classes fracas reforçadas** | Monge frágil no começo, ladrão puro e discípulo do dragão para trás no fim | Reforço medido até o nível 50 | 670 | P66 ✅ |
-| **Feiticeiros com a conta certa** | Alguns com magias por dia a mais ou a menos | A tabela da classe, Baeloth inclusive | 700 1150 | P142 🧪 |
+| **Feiticeiros com a conta certa** | Alguns com magias por dia a mais ou a menos | A tabela da classe, Baeloth inclusive | 700 1150 | P142 ✅ |
 | **Todos os kits** | Cada jogo com os seus | Os do BG, do IWD1 e do IWD2 juntos; sacerdotes, paladinos e monges do IWD2 com os poderes e as tendências de lá | 970 980 | P95 ✅ P92 ✅ P96 🔨 |
 | **Bardos com mais repertório** | Espadachim, Bufão e Escaldo só com a própria canção | Também as seis canções do Icewind Dale, com volta à própria quando quiserem | 1100 | P94 ✅ |
 | **Paladino e druida completos** | Na junção dos jogos, o paladino perdeu usos da Proteção contra o Mal, cinco magias do druida ficaram só com o clérigo e duas formas ganharam aceleração indevida | Como no jogo de origem | 1040 1170 990 | P37 ✅ P94 ✅ |
@@ -251,7 +251,7 @@ Não basta consertar o que alguém notou. Estas revisões passam por **todos** o
 | Revisão | O que cobre | Pedido |
 |---|---|---|
 | Classes, kits, duplas e múltiplas | Todas as combinações, nível a nível | P139 🔨 P140 ✅ P141 ✅ |
-| Personagens | Companheiros, prontos e coadjuvantes, depois das mudanças | P142 🧪 |
+| Personagens | Companheiros, prontos e coadjuvantes, depois das mudanças | P142 ✅ |
 | Magia sobre resistência | 12 tipos de dano e 20 estados, com proteção natural, de item e de magia: 248 casos em jogo, todos certos | P163 📋 |
 | Magias acumuladas | 134 magias juntas, 96 conferências, nenhuma diferença | P164 ✅ |
 | Feitiços e contrafeitiços | Cada remoção contra cada proteção. Já medido: Dissipar contra alguém cinco níveis acima nunca funciona, embora o texto prometa 1% | P179 📋 |
@@ -409,11 +409,11 @@ Ainda sem lugar nas seções acima.
 - P285 📋 Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta)
 - P286 🔨 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
 - P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrificio de Jerrod no 1, e ao equivalente no 2; so com base oficial
-- P288 🔨 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequência sem volta
+- P288 🔨 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequencia sem volta
 - P289 🧪 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
 - P290 🔨 Páginas do mago no diário de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende)
 - P291 🔨 O diário de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta
-- P292 🔨 Consequência BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer
+- P292 🔨 Consequencia BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer
 - P293 🔨 A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas até ela voltar; vencer não expulsa ninguém do Vale; com explicação pela história, regras e livros
 - P294 🔨 A vitória do Icewind Dale 1 leva a equipe a casa do xama Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um texto a mais em que ele leva de volta ao Heart of Winter (Lonelywood); dali ela anda a vontade e, quando quiser ir embora, fala com o Luth na taverna para guardar os itens
 - P295 📋 A funda gira na mão com a bala à vista, na cor da bala que vai ser atirada
@@ -421,7 +421,7 @@ Ainda sem lugar nas seções acima.
 - P297 📋 A corda do arco e a da besta aparecem e se movem com o tiro
 - P298 📋 Corrigir as animações de arremesso do martelo e da lança (e das outras armas de arremesso): a arma sai da mão, voa certa e volta a aparecer
 - P299 🔨 Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga
-- P300 💬 Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma
+- P300 🔨 Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma
 
 # Por dentro do projeto
 
@@ -438,7 +438,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 300 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 150 componentes, um a um |
 
-Em números: 576 programas em Python e 1964 testes automáticos.
+Em números: 576 programas em Python e 1966 testes automáticos.
 
 ## Como o trabalho é conferido
 

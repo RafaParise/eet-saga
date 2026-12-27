@@ -18,9 +18,9 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 FINAL = Path(os.environ.get("JOGO") or Path.home() / "Jogos/EET-iwd/eet")
 REFERENCIA = "a875e2a8"  # _prova-cong-f, a referencia do placar de 27/12; montagem nova pede novo julgamento e apaga esta linha
-MONTAGEM = "e5a16e10"  # comeco do sha256 do WeiDU.log da montagem para a qual o escopo foi julgado
+MONTAGEM = "d40d9e41"  # comeco do sha256 do WeiDU.log da montagem para a qual o escopo foi julgado (27/12, 1980: nenhuma prova pclx: ou nuc: cita os z0hamt*, so eles e os tiros uvhamt* mudaram)
 CACHE = Path.home() / ".cache"
-PLACAR = Path(os.environ.get("Q") or Path.home() / ".cache/eet-cong-troca")
+PLACAR = Path(os.environ.get("Q") or Path.home() / ".cache/eet-placar-final-1980")
 
 
 def digital(jogo):

@@ -38,7 +38,11 @@ def gerar(jogo, saida):
     for n, b in bams.items():
         (saida / "bam" / n).write_bytes(b)
     (saida / "cores.tph").write_text(texto)
-    (saida / "arremesso_na_cor.tph").write_text(a.componente(f.cb.Jogo(jogo, f.EET))[0])
+    arremesso, *_, martelos = a.componente(f.cb.Jogo(jogo, f.EET))
+    (saida / "arremesso_na_cor.tph").write_text(arremesso)
+    bams |= martelos
+    for n, b in martelos.items():
+        (saida / "bam" / n).write_bytes(b)
     (saida / "municao.tph").write_text(TPH)
     for n in PRONTOS:
         shutil.copy(AQUI / n, saida)

@@ -24,6 +24,9 @@ cat "$T/acrescenta" "$T/escopo"
 [ -d "$T/placar" ] || { echo "PAROU: nenhuma prova valeu"; exit 1; }
 [ ! -e "$D" ] || mv "$D" "$D.$(date +%Y%m%d-%H%M%S)"
 cp -r "$T/placar" "$D" && { set +f; cp "$L"/*.saida "$L"/*.txt "$D/"; } || exit 2
-falta=$(JOGO=$N COPIA=${R[0]} Q=$D bash "$F/provar_final.sh" jogo lista) || exit 2
+falta=$(JOGO=$N COPIA=$N Q=$D bash "$F/provar_final.sh" jogo lista) || exit 2
 echo "PLACAR $D; falta: ${falta:-nada}"
-[ -z "$falta" ] && [ $rb = 0 ]
+# as leituras sao refeitas na NOVA e entram acima: "REPETIR" delas nao conta (27/12: 170 em 0 e saia 1)
+sobra=$(grep '^REPETIR' "$T/escopo" | sed 's/^REPETIR \([^:]*\):.*/\1/' | while read -r n; do [ -f "$L/$n.saida" ] || echo "$n"; done)
+[ -z "$sobra" ] || echo "a repetir, fora das leituras:" $sobra
+[ -z "$falta" ] && [ -z "$sobra" ] && [ $rb -le 1 ]
