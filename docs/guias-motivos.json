@@ -1305,5 +1305,131 @@
     "f22 r3 .*Enemy\\(\\)"
    ]
   ]
+ ],
+ "Baldur's Gate|1": [
+  "certo",
+  "a cena da partida leva para a estrada e nenhuma porta, mapa ou cena traz de volta a esta Candlekeep. A do cap. 6 é outra área, pelo mapa: o que ficou no chão ou por fazer na primeira fica lá",
+  [
+   [
+    "bg2600.area",
+    "^CENA bg2600 > bg2700 SEM VOLTA \\(ch1cut01\\.bcs"
+   ],
+   [
+    "bg2626.area",
+    "^MAPA bg2700 > bg2626"
+   ]
+  ]
+ ],
+ "Baldur's Gate|8": [
+  "certo",
+  "na última caverna ainda se volta às catacumbas; quem sai dela para a frente de Candlekeep não tem mais porta nem mapa para baixo",
+  [
+   [
+    "bg5506.area",
+    "^PORTA bg5506 > bg2619$"
+   ],
+   [
+    "bg5506.area",
+    "^PORTA bg5506 > bg2626 VOLTA SO POR CENA"
+   ],
+   [
+    "!bg5506.area",
+    "^(PORTA|MAPA) (?!bg2619)\\S+ > bg5506"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|1": [
+  "certo",
+  "a saída é uma cena, e nenhuma porta nem o mapa leva de volta para baixo",
+  [
+   [
+    "ar0603.area",
+    "^CENA ar0603 > ar0700 VOLTA SO POR CENA \\(cut01\\.bcs"
+   ],
+   [
+    "!ar0603.area",
+    "^(PORTA|MAPA) \\S+ > ar0603"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|39": [
+  "certo",
+  "a descida é uma cena para o Underdark, sem porta, mapa ou cena que traga de volta",
+  [
+   [
+    "ar2300.area",
+    "^CENA ar2300 > ar2100 SEM VOLTA"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|42": [
+  "em parte",
+  "o Underdark continua aberto: a saída tem porta nos dois sentidos, do acampamento dos elfos até o fundo. O fechamento de Ust Natha não foi lido",
+  [
+   [
+    "ar2401.area",
+    "^PORTA ar2500 > ar2401$"
+   ],
+   [
+    "ar2402.area",
+    "^PORTA ar2401 > ar2402$"
+   ],
+   [
+    "ar2402.area",
+    "^PORTA ar2402 > ar2100$"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|44": [
+  "em parte",
+  "o capítulo acaba mesmo na primeira entrada. Mas a passagem entre a floresta e a cidade é porta nos dois sentidos, a floresta está no mapa e o roteiro dela não a fecha; a volta não foi vista em partida",
+  [
+   [
+    "ar2800.bcs",
+    "b3 IF .*AR2800TurnOffTrigger,0\\).*IncrementChapter"
+   ],
+   [
+    "ar2800.area",
+    "^PORTA ar2600 > ar2800$"
+   ],
+   [
+    "ar2800.area",
+    "^PORTA ar2800 > ar2600$"
+   ],
+   [
+    "ar2600.area",
+    "^MAPA ar2700 > ar2600$"
+   ],
+   [
+    "!ar2600.bcs",
+    "TriggerActivation\\("
+   ]
+  ]
+ ],
+ "Trono de Bhaal|12": [
+  "em parte",
+  "sair não prende: morto Balthazar, a guia ainda oferece voltar para onde se estava. O que não tem volta é responder que é hora de terminar, e a nossa versão avisa e pergunta de novo antes",
+  [
+   [
+    "ppguy01.dlg",
+    "f4 IF .*Dead\\(\\\"balth\\\"\\)"
+   ],
+   [
+    "ppguy01.dlg",
+    "f4 r1 .*VAI ppguy01 f1"
+   ],
+   [
+    "ppguy01.dlg",
+    "f4 r5 .*\\\"ChallengesDone\\\",\\\"GLOBAL\\\",1.*VAI ppguy01 f7"
+   ],
+   [
+    "ppguy01.dlg",
+    "f7 r2 .*cut248a"
+   ],
+   [
+    "ar6200.area",
+    "^CENA ar4500 > ar6200 SEM VOLTA \\(cut248a\\.bcs"
+   ]
+  ]
  ]
 }

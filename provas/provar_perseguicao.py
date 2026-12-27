@@ -4,6 +4,7 @@
 A equipe entra no Vale de Kuldahar (ID2000), o grupo de goblins e posto em alerta e a prova grava duas vezes, com 20 s no meio. Conta quantos goblins do roteiro GNTEAM1M sairam do lugar.
   invisivel-velho / invisivel-novo   o 1o da equipe invisivel: com o roteiro velho vem; com o consertado ficam
   visivel-velho / visivel-novo       sem invisibilidade: os dois perseguem
+  morto-velho / morto-novo           (so com --casos) o 1o invisivel e o 2o morto: com o 1530 e o 1580 vao ate o corpo; com o perseguicao_vivos.tph ficam
 So vale a partida com o heroi vivo no fim e o tempo de jogo inteiro: em 26/12 ele morreu aos 12 s, o relogio parou e saiu "ninguem veio" (por isso os 400 de vida).
 Uso: python3 provar_perseguicao.py COPIA DESTINO [--jogo iwd1|iwd2] [--casos A,B] [--so-comparar]     4 partidas, ~1 min cada
 Saida 0 = certo; 1 = errado; 2 = falta prova.
@@ -23,17 +24,35 @@ MAIOR, TEMPO = 60, 20
 JOGOS = {"iwd1": ("ID2000", "gnteam1m", "MAP_GROUP_HOSTILE1", "consertos_sem_versao.tph"), "iwd2": ("IW2000", "00t04m", "TEAM_4", "consertos_perseguicao_iwd2.tph")}  # area, roteiro, alerta, conserto
 AREA, ROTEIRO, ALERTA, TPH = JOGOS["iwd1"]
 CASOS = {"invisivel-velho": True, "invisivel-novo": False, "visivel-velho": True, "visivel-novo": True}  # caso: os goblins tem de vir?
+# P74, 27/12/2026: o 1o invisivel e o 2o morto no lugar. Aqui "velho" e a copia como esta (com o 1530 e o 1580) e "novo" soma o perseguicao_vivos.tph. Se no velho ninguem vier, o motor nao resolve
+# PlayerN morto e o defeito nao existe
+MORTO, VIVOS = {"morto-velho": True, "morto-novo": False}, "perseguicao_vivos.tph"
 
 
 def fases(caso):
-    some = c.E('ActionOverride(Player1,ReallyForceSpellRES("SPWI206",Myself))') if caso.startswith("invisivel") else "uvLog('a vista')"
+    some = c.E('ActionOverride(Player1,ReallyForceSpellRES("SPWI206",Myself))') if caso.startswith(("invisivel", "morto")) else "uvLog('a vista')"
     # IW2000: o orc Torak abre conversa na chegada e o relogio para (26/12/2026: 4 casos SEM PROVA, 0 s de jogo). O gancho responde, e ele sai antes de os outros serem alertados
     tira = [(3000, c.E('ActionOverride("Torak1",DestroySelf())'))] if AREA == "IW2000" else []
-    return [(1500, "if not uvC then uvC = C or CLUAConsole:new() end uvLog('comeca')"), (500, some), (9000, f"uvC:MoveToArea('{AREA}')"), *tira, (300, some + " uvLog('chegou')"),
+    mata = [(3000, c.E("ActionOverride(Player2,Kill(Myself))"))] if caso.startswith("morto") else []
+    return [(1500, "if not uvC then uvC = C or CLUAConsole:new() end uvLog('comeca')"), (500, some), (9000, f"uvC:MoveToArea('{AREA}')"), *tira, (300, some + " uvLog('chegou')"), *mata,
             (2500, "game:SelectAll() game:CenterOnGroupLeader() " + c.E("SaveGame(1)")), (500, "uvLog('salvo1.')"), (20000, c.E(f'SetGlobal("{ALERTA}","{AREA}",1)')), (2500, c.E("SaveGame(1)")), (500, "uvLog('salvo2.')"), (500, "uvLog('fim')")]
 
 
 PASSOS = "log:UVREF.chegou " * 3 + "foto:chegou log:UVREF.salvo1[.] saves:s1,1 log:UVREF.salvo2[.] saves:s2,1 foto:fim log:UVREF.fim"
+
+
+def segundo_morto(g):
+    """o 2o da equipe esta no save, ainda na equipe, e morto (estado 0x800)? Morte com desmembramento tira da equipe e daria um 0 falso (aviso do parise-linux)"""
+    o, n = struct.unpack_from("<II", g, 0x20)
+    if n < 2:
+        return False
+    cre, = struct.unpack_from("<I", g, o + 0x160 + 4)
+    return bool(struct.unpack_from("<I", g, cre + 0x20)[0] & 0x800)
+
+
+def ultimo_gam(pasta):
+    s = max((x for x in Path(pasta).glob("000000001*") if (x / "BALDUR.gam").is_file()), key=lambda x: (len(x.name), x.name), default=None)
+    return (s / "BALDUR.gam").read_bytes() if s else None
 
 
 def lugares(pasta):
@@ -67,8 +86,8 @@ def vieram(antes, depois):
     return sum(all(math.dist(a, b) >= MAIOR for a in antes[1]) for b in depois[1]), len(depois[1])
 
 
-def julgar(m):
-    for caso, vem in CASOS.items():
+def julgar(m, casos=None):
+    for caso, vem in (casos or CASOS).items():
         v = m.get(caso)
         if not v or v[1] < 4:
             yield None, f"{caso}: {v}, heroi morto, tempo curto, goblins de menos ou sem save"
@@ -91,14 +110,22 @@ def main(argv=None):
         sys.exit("so em copia _prova-*")
     if not a.so_comparar:
         arq = ROTEIRO + ".bcs"
-        novo = c.consertados(copia, (arq,), TPH)[arq]
+        de_mortos = set(a.casos.split(",")) <= MORTO.keys()
+        if not de_mortos and set(a.casos.split(",")) & MORTO.keys():
+            sys.exit("os casos do morto rodam sozinhos: neles o roteiro velho e outro")
+        novo = c.consertados(copia, (arq,), VIVOS if de_mortos else TPH)[arq]
         alvo = next((x for x in (copia / "override").iterdir() if x.name.lower() == arq), copia / "override" / arq)
         velho = alvo.read_bytes() if alvo.exists() else None
         base = a.destino / "_base/000000007-Prova"
         shutil.rmtree(base, ignore_errors=True)
         shutil.copytree(c.p.BASE, base)
         gam = c.provar_boo.v.gam_de(base)
-        gam.write_bytes(forte(gam.read_bytes()))
+        b = gam.read_bytes()
+        if de_mortos:  # o 2o da equipe, que vai morrer
+            import provar_ida_ao_vale as ida
+            v = c.provar_boo.v
+            b = v.montar(b, v.criados(v.gam_de(ida.equipe()).read_bytes())[:1])
+        gam.write_bytes(forte(b))
         try:
             for caso in a.casos.split(","):
                 if caso.endswith("novo"):
@@ -110,13 +137,16 @@ def main(argv=None):
                 print(f"{caso}:", *c.p.rodar(copia, a.destino, {caso: fases(caso)}, {caso: PASSOS}, base=base, juntos=1, ganchos={**c.p.CAPITULO, "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"})[caso], sep="\n   ", flush=True)
         finally:
             alvo.write_bytes(velho) if velho is not None else alvo.unlink(missing_ok=True)
-    m = {}
-    for caso in CASOS:
+    m, casos = {}, {k: v for k, v in {**CASOS, **MORTO}.items() if k in a.casos.split(",")}
+    for caso in casos:
         x, y = lugares(a.destino / caso / "s1"), lugares(a.destino / caso / "s2")
         if x and y:
             print(f"   {caso}: equipe em {x[0]}, vida {y[2]}, {y[3] - x[3]} s de jogo; antes {sorted(x[1])[:5]}; depois {sorted(y[1])[:5]}")
             m[caso] = vieram(x, y)
-    js = list(julgar(m))
+            if caso in MORTO and not segundo_morto(ultimo_gam(a.destino / caso / "s2")):
+                print(f"   {caso}: o 2o nao esta morto na equipe")
+                m[caso] = None
+    js = list(julgar(m, casos))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRADO'} {z}" for ok, z in js), sep="\n")
     return 2 if any(ok is None for ok, _ in js) else int(not all(ok for ok, _ in js))
 

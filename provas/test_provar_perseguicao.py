@@ -50,3 +50,18 @@ def test_no_iwd2_o_torak_sai_antes_do_alerta(monkeypatch):
     monkeypatch.setattr(p, "ALERTA", "TEAM_4")
     j = junto()
     assert j.index("MoveToArea") < j.index("Torak1") < j.index("chegou") < j.index("TEAM_4")
+
+
+def test_caso_do_morto(monkeypatch):
+    import struct
+    j = " ".join(x for _, x in p.fases("morto-velho"))
+    assert j.index("chegou") < j.index("Kill(Myself)") < j.index("salvo1") < j.index(p.ALERTA) and "SPWI206" in j and "Kill" not in " ".join(x for _, x in p.fases("invisivel-novo"))
+    g = bytearray(0x800)
+    struct.pack_into("<II", g, 0x20, 0x100, 2)
+    struct.pack_into("<I", g, 0x100 + 0x160 + 4, 0x500)
+    assert not p.segundo_morto(bytes(g))
+    struct.pack_into("<I", g, 0x520, 0x800)
+    assert p.segundo_morto(bytes(g))
+    struct.pack_into("<I", g, 0x24, 1)
+    assert not p.segundo_morto(bytes(g))
+    assert [ok for ok, _ in p.julgar({"morto-velho": (0, 9), "morto-novo": (0, 9)}, p.MORTO)] == [False, True]

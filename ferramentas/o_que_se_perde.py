@@ -2,7 +2,7 @@
 """o_que_se_perde.py - o documento do P285: o que a equipe perde para sempre, por prazo ou por escolha, e o que so os guias dizem (so le o jogo; 27/12/2026)
 
 Junta missoes_exclusivas.py e prazos_das_missoes.py (rodados agora, no jogo dado) com os vereditos lidos a mao: docs/missoes-exclusivas-motivos.json e docs/prazos-motivos.json.
-Os casos so dos guias que ja foram lidos no jogo ficam em docs/guias-motivos.json com a evidencia (recurso e regex), procurada de novo a cada vez.
+Os casos so dos guias que ja foram lidos no jogo ficam em docs/guias-motivos.json com a evidencia (recurso e regex), procurada de novo a cada vez; NOME.area = caminhos daquela área.
 Candidata nova sem veredito, evidencia que sumiu, veredito "conferir" ou prazo que sumiu do jogo REPROVA: montagem nova pede leitura nova. Os dias saem sempre do jogo.
 Uso: python3 ferramentas/o_que_se_perde.py JOGO [--md docs/O-QUE-SE-PERDE.md]        ~40 s; saida 0 = tudo lido; 1 = falta veredito; 2 = nao deu para ler
 """
@@ -19,6 +19,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from lojas_itens import Leitor  # noqa: E402
+from pontos_sem_volta import levantar, linhas_area  # noqa: E402
 from texto_do_jogo import Texto  # noqa: E402
 
 RAIZ = AQUI.parent
@@ -94,6 +95,12 @@ def texto(fechos, prazos, mf, mz, gs, mg={}):
     return "\n".join(s) + "\n"
 
 
+def leitor(l):
+    """ler(nome, ext) -> linhas: conversa e roteiro pelo texto_do_jogo.py, NOME.area pelos caminhos do pontos_sem_volta.py (so levantados se alguem pedir)"""
+    t, areas = Texto(l), functools.cache(lambda: linhas_area(levantar(l)))
+    return functools.cache(lambda n, e: areas().get(n, []) if e == "area" else t.de(n, e))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("jogo", type=Path)
@@ -108,7 +115,7 @@ def main(argv=None):
         fechos, prazos = json.loads(js[0].read_text())["fechos"], json.loads(js[1].read_text())
     mf, mz, mg = (json.loads((RAIZ / "docs" / n).read_text()) for n in ("missoes-exclusivas-motivos.json", "prazos-motivos.json", "guias-motivos.json"))
     l = Leitor(o.jogo)
-    f = faltas(fechos, prazos, mf, mz) + evidencias(mg, functools.cache(Texto(l).de), l.nomes)
+    f = faltas(fechos, prazos, mf, mz) + evidencias(mg, leitor(l), l.nomes)
     print(*f, f"{len(fechos)} fechos, {len(prazos)} prazos e {len(lidos(mg))} casos de guia lidos; {len(f)} sem veredito ou sem prova", sep="\n")
     if f:
         return 1

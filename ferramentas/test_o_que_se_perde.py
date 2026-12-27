@@ -46,3 +46,12 @@ def test_evidencia_que_some_ou_aparece_reprova():
     assert ver(("a.dlg", "f2")) == ["guia J|1: sumiu em a.dlg: f2"] and ver(("z.dlg", "f1")) == ["guia J|1: sumiu em z.dlg: f1"]
     assert ver(("a.dlg", "f1"), ("!a*.dlg", "Enemy")) == ["guia J|1: apareceu em a*.dlg: Enemy"]
     assert ver(("!a.dlg", "Enemy")) == ver() == ver(("a.dlg", "f1"), v="talvez") == ["leitura de guia sem prova: J|1"]
+
+
+def test_area_so_levanta_os_caminhos_quando_alguem_pede(monkeypatch):
+    vezes = []
+    monkeypatch.setattr(t, "Texto", lambda l: type("X", (), {"de": lambda self, n, e: [f"{n}.{e}"]})())
+    monkeypatch.setattr(t, "levantar", lambda l: vezes.append(1) or {"porta": {("a", "b")}, "mapa": set(), "cena": {}})
+    ler = t.leitor(None)
+    assert ler("x", "dlg") == ["x.dlg"] and not vezes
+    assert ler("a", "area") == ["PORTA a > b SEM VOLTA"] == ler("b", "area") and ler("q", "area") == [] and len(vezes) == 1

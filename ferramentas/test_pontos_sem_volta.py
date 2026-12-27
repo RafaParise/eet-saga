@@ -65,6 +65,14 @@ def test_dono_da_cena_e_quem_chega_primeiro():
     assert d == {"mago": {"praca"}, "cena": {"praca"}, "padre": {"longe"}}
 
 
+def test_linhas_da_area_dizem_se_ha_volta():
+    r = {"porta": {("a", "b"), ("b", "a"), ("b", "c")}, "mapa": {("c", "d"), ("d", "c")}, "cena": {("c", "b"): {"y.bcs", "x.dlg"}, ("d", "z"): {"f.bcs"}, ("*", "a"): {"g.bcs"}}}
+    x = p.linhas_area(r)
+    assert x["a"] == ["PORTA a > b", "PORTA b > a", "CENA * > a (g.bcs)"]
+    assert "PORTA b > c VOLTA SO POR CENA" in x["c"] and "CENA c > b (x.dlg, y.bcs)" in x["c"]
+    assert x["z"] == ["CENA d > z SEM VOLTA (f.bcs)"] and "*" not in x
+
+
 @pytest.mark.skipif(not (JOGO / "chitin.key").is_file(), reason="sem a copia do jogo")
 def test_passagens_conhecidas_do_jogo():
     x = p.levantar(p.Leitor(JOGO))

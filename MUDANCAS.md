@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Queda das 14h01 resolvida: era da prova P180 com os 695 feitiços de uma vez
+- O_que_se_perde: prova por área (porta, mapa, cena) e 7 casos dos guias lidos, 74 de 110 (P285)
 - Quatro decisões do Rafael recuperadas para a lista de falas; regra de montagem do P300
 - P299 e P300: tabela de arremesso por jogo e variante, com proposta para o Rafael aprovar
 - P180: golpe dado depois da recarga não é defeito dela

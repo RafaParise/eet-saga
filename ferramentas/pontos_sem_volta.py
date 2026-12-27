@@ -216,6 +216,21 @@ def sem_volta(r):
     return out
 
 
+def linhas_area(r):
+    """{area: linhas} para citar como prova (recurso NOME.area do o_que_se_perde.py): 'PORTA|MAPA|CENA a > b', nas duas pontas, com o juizo da volta"""
+    livre, tudo = grafo(r["porta"], r["mapa"]), grafo(r["porta"], r["mapa"], r["cena"])
+    alc, out = {}, collections.defaultdict(list)
+    for tipo, k in (("PORTA", "porta"), ("MAPA", "mapa"), ("CENA", "cena")):
+        for a, b in sorted(r[k]):
+            if b not in alc:
+                alc[b] = alcance(b, livre), alcance(b, tudo)
+            volta = "" if a == "*" or a in alc[b][0] else " VOLTA SO POR CENA" if a in alc[b][1] else " SEM VOLTA"
+            linha = f"{tipo} {a} > {b}{volta}" + (f" ({', '.join(sorted(r[k][a, b]))})" if k == "cena" else "")
+            for x in {a, b} - {"*"}:
+                out[x].append(linha)
+    return out
+
+
 def entre_jogos(r):
     """{(jogo, jogo): {tipo: [(de, para)]}}"""
     out, fora = collections.defaultdict(lambda: collections.defaultdict(list)), soltas(r)
