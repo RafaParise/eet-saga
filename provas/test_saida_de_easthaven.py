@@ -8,7 +8,7 @@ import provar_mapa_no_save as m
 import pytest
 import roteiro_consertado as rc
 
-JOGO = Path.home() / "Jogos/_prova-pccand"
+JOGO = Path.home() / "Jogos/_prova-dezA"
 AQUI = Path(__file__).parent
 pytestmark = pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
 
@@ -42,4 +42,5 @@ def test_so_duas_ligacoes_entram(tmp_path):
     t = uma["id1105"][1]
     assert uma["id1105"][0] == duas["id1105"][0]
     assert t.count('RevealAreaOnMap("ID1000")') == 4 == t.count('SetGlobal("Move_To_HoW","GLOBAL",1)')
-    assert re.sub(r'\s*RevealAreaOnMap\("ID1000"\)', "", t) == so["id1105"][1]
+    assert t.count('AddWorldmapAreaFlag("ID1000",VISIBLE_EXPLORABLE)') == 4
+    assert re.sub(r'\s*(RevealAreaOnMap\("ID1000"\)|AddWorldmapAreaFlag\("ID1000",VISIBLE_EXPLORABLE\))', "", t) == so["id1105"][1]

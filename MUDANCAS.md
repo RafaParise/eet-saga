@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Prova da mina clica em Pronto na tela do capítulo; com o 1920 o capítulo 5 abriu
 - 1930 cobre também os gemeos Isair e Madae; chefes_morte_subita le a vida pelo nome em outro roteiro (76 chefes); prova com oito casos
 - P285: veredito que faltava (Mordida-gelada)
 - P285: prazos em dias lidos dos roteiros (62 com perda), missões exclusivas sem os falsos de sequência e o veredito de cada candidata

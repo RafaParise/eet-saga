@@ -23,7 +23,7 @@ AREA, PONTO, ANOTACAO = "BG1800", (3247, 793), 215839
 
 def fases():
     vai = " ".join(E(f'ActionOverride(Player{i},LeaveAreaLUA("{AREA}","",[{PONTO[0] + 25 * i}.{PONTO[1]}],0))') for i in range(1, 7))
-    # o tempo e o que se espera DEPOIS da linha
+    # o tempo e o que se espera DEPOIS da linha. A tela do capitulo so fecha no "Pronto": sem o clique a prova culpou o jogo (27/12)
     return [(5000, E('SetGlobal("UVCENA","GLOBAL",1)')),
             (25000, "uvAcha = {} uvUltima = true uvLog('viaja') " + E('SetGlobal("FLOODED","GLOBAL",1)') + " " + E('SetGlobal("Chapter","GLOBAL",4)') + " " + vai),
             (12000, "game:SelectAll() game:CenterOnGroupLeader() uvLog('chegou')"), (12000, E("SaveGame(1)")), (2000, "uvLog('fim')")]
@@ -77,7 +77,7 @@ def main(argv=None):
             shutil.copytree(t.BASE, a.base)
             gam = t.v.gam_de(a.base)
             gam.write_bytes(ce.mm.forte(gam.read_bytes()))
-            passos = t.v.ABRE + "log:UVREF.viaja espera:8 foto:capitulo log:UVREF.chegou espera:2 foto:chegou log:UVREF.fim saves:fim,1 foto:fim"
+            passos = t.v.ABRE + "log:UVREF.viaja espera:8 foto:capitulo clique:500,657 espera:2 clique:500,657 log:UVREF.chegou espera:2 foto:chegou log:UVREF.fim saves:fim,1 foto:fim"
             t.p.jogar(a, lua(), passos.split(), 4)
     fim = a.destino / "partida/fim"
     save = t.v.ultimo(fim) if fim.is_dir() else None

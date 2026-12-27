@@ -21,10 +21,11 @@ from provar_mapa import trocar_mapa  # noqa: E402
 t, E = h.t, h.E
 AQUI = Path(__file__).parent
 PARADAS = (("casa", "ID2109"), ("easthaven", "ID1000"), ("taverna", "ID1006"), ("kuldahar", "ID2100"))
+# na volta a borda e ao sul da saida do acampamento (to1200, y 2065 a 2210), que leva a outro lugar (leste/f4)
 # em 1280x720, com a equipe no meio da tela: o fim da area cai em x 385 (Kuldahar) e 846 (Easthaven), visto em leste/f2. borda: (area, ponto da equipe, clique na borda); lugar: o destino no mapa do mundo; o ultimo, a borda de novo, ao lado da equipe (a camera andou: leste/f3), que abre o mapa
 # quem venceu ja viu a abertura de cada capitulo; sem isso Kuldahar para na tela do Prologo (f1, 27/12)
 PASSADOS = {"IWD_CHAPTER": 6}
-IDA, VOLTA = ("ID2100", "274.2119", "394,366", "640,360", "368,300"), ("ID1000", "3621.2142", "838,366", "640,360", "808,318")
+IDA, VOLTA = ("ID2100", "274.2119", "394,366", "62,300", "368,300"), ("ID1000", "3790.2360", "684,366", "918,215", "676,320")
 
 
 def fases(so_fotos=False):
@@ -38,7 +39,7 @@ def fases(so_fotos=False):
         return [(3000, vai(area)), (9000, junta), (2500, f"game:SelectAll() game:CenterOnGroupLeader() uvLog('{n}.')"), (45000, f"uvLog('{n} passou')")]
     if so_fotos:  # so as duas bordas, ~1 min: sem convidados, sem a vitoria
         marca = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {**h.COMUM, **PASSADOS, "Move_To_HoW": 1}.items())
-        return [(2000, marca + " " + E('RevealAreaOnMap("ID1000")') + " " + E('RevealAreaOnMap("ID2100")')), *borda("borda1", IDA)[:3], (15000, "uvLog('segue')"), *borda("borda2", VOLTA)[:3], (15000, "uvLog('fim')")]
+        return [(2000, marca + " " + E('RevealAreaOnMap("ID1000")') + " " + E('AddWorldmapAreaFlag("ID1000",VISIBLE_EXPLORABLE)') + " " + E('RevealAreaOnMap("ID2100")')), *borda("borda1", IDA)[:3], (15000, "uvLog('segue')"), *borda("borda2", VOLTA)[:3], (15000, "uvLog('fim')")]
     return [*t.extras(), (3000, E("ActionOverride(Player1,AddXPObject(Player1,60000))") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {**h.COMUM, **h.CASOS["fim"][0], **PASSADOS}.items())),
             (4000, "uvLog('parte') " + vai("ID1105")), (30000, E('ActionOverride("HJOLLDER",DestroySelf())')), *salva("casa"),
             *borda("borda1", IDA), *salva("easthaven"), (2000, E('SetGlobal("CDOpeningCut","ID1006",1)') + " " + vai("ID1006")), (14000, "uvLog('na taverna')"), *salva("taverna"),
