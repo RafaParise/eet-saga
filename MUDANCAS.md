@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 26/12/2026
 
+- Contagem das páginas do Luth: 22
+- Bloco 92: livros do Vale provados em partida; guia com 615 missões; Ano da Alma Fria com um nome so
 - Magias contra o livro do AD&D 2a edição, por programa: círculo, escola, tempo, duração e salvamento (P138, P276)
 - P290 e P291: as páginas do mago abrem e fecham o livro de cada Icewind Dale (1810); leitor de roteiros lia 0 de 951 anotacoes; textos do Luth para aprovar
 - P284: do BG2 a Nashkel pelo mapa, visto em partida com os dois controles; a prova entende quem não saiu

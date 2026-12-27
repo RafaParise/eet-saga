@@ -62,3 +62,13 @@ def test_legado_cria_ou_liga_a_variavel_uma_vez():
 
 def test_a_barra_fica_dentro_da_tela():
     assert m.botao(0) == "190,557" and m.botao(9) == "632,557"
+
+
+def test_a_magia_proibida_volta_ao_que_era(tmp_path):
+    (tmp_path / "override").mkdir()
+    f, antes = tmp_path / "override/SPWI112.spl", bytes(0x72)
+    f.write_bytes(antes)
+    volta = m.proibir(tmp_path)
+    assert struct.unpack_from("<I", f.read_bytes(), 0x1E)[0] == 0x3FC0 and len(f.read_bytes()) == len(antes)
+    volta()
+    assert f.read_bytes() == antes
