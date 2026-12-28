@@ -175,3 +175,6 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2060 | Quem vem conversar com a equipe vai até o protagonista, e não até o primeiro que encontrar |
 | 2070 | Armas com os números do livro: lança de duas mãos, arremesso que corta, esmaga ou perfura, alabarda que perfura ou corta e bastarda mais rápida |
 | 2080 | Martelo de duas mãos: o malho dos livros, comum e de +1 a +4, com boneco e ícone próprios, à venda em cada jogo |
+| 2100 | Espada bastarda também com as duas mãos: uma habilidade da arma troca a empunhadura |
+| 2110 | Dano contra criaturas grandes, como na tabela do livro: longa, bastarda, montante, katana, curta, lança, alabarda, malho e mangual |
+| 2120 | Estilos de luta do livro: duas mãos mais rápida com 1 ponto, ambidestro com 2 pontos em duas armas, e o texto das perícias certo |

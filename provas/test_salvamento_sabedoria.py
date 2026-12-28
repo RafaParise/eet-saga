@@ -91,9 +91,11 @@ def test_a_ficha_fora_da_media_nasce_com_o_efeito(jogo):
 
 def certa():
     def x(sab, marcas=None):
-        return {"sab": sab, "bonus": [(LIVRO[sab], 4)] if LIVRO[sab] else [], "marcas": marcas or {}}
+        return {"sab": sab, "bonus": [(LIVRO[sab], 4)] if LIVRO[sab] else [], "marcas": marcas or {}, "amuleto": False}
     s = {k: {**{q: x(n) for q, n in (m.SAB if k in ("s1", "s2") else {**m.MUDA, "UVT4": 3} if k == "s5" else m.MUDA).items()}, **{q: x(n) for q, n in m.BICHOS.items()}} for k in m.PARADAS}
     s["s2"]["UVT0"]["marcas"], s["s2"]["UVT1"]["marcas"] = {"UVRENCA": 6, "UVREVOC": 5}, {"UVREVOC": 7}
+    s["s5"]["UVT4"]["amuleto"] = True
+    s["s1"][m.LONGE]["bonus"] = s["s2"][m.LONGE]["bonus"] = []  # longe, ainda sem disparar
     return s
 
 
@@ -102,10 +104,15 @@ def test_o_juiz():
     for muda, saida in ((lambda s: s["s1"]["UVT1"].update(bonus=[]), 1), (lambda s: s["s3"]["UVT0"].update(bonus=[(3, 4), (3, 4)]), 1), (lambda s: s["s4"]["UVT4"].update(bonus=[(2, 4)] * 2), 1),
                         (lambda s: s["s1"]["UVRSAB18"].update(bonus=[]), 1), (lambda s: s["s2"]["UVT1"]["marcas"].update(UVRENCA=1), 1), (lambda s: s["s2"]["UVT1"].update(marcas={}), 2),
                         (lambda s: s["s2"]["UVT0"]["marcas"].pop("UVRENCA"), 2), (lambda s: s["s4"]["UVT0"]["marcas"].update(UVRSUJO=1), 2),
-                        (lambda s: s["s5"]["UVT4"].update(bonus=[(2, 4)]), 1), (lambda s: s["s6"]["UVT4"].update(bonus=[(-3, 4)]), 1), (lambda s: s["s3"].pop("UVT2"), 2), (lambda s: s.update(s4={}), 2)):
+                        (lambda s: s["s5"]["UVT4"].update(bonus=[(2, 4)]), 1), (lambda s: s["s6"]["UVT4"].update(bonus=[(-3, 4)]), 1), (lambda s: s["s3"].pop("UVT2"), 2), (lambda s: s["s3"][m.LONGE].update(bonus=[]), 1),
+                        (lambda s: s["s5"]["UVT4"].update(amuleto=False), 2), (lambda s: s["s6"]["UVT4"].update(amuleto=True), 2), (lambda s: s.update(s4={}), 2)):
         s = copy.deepcopy(certa())
         muda(s)
         assert m.comparar(s)[0] == saida, m.comparar(s)
+
+
+def test_uma_magia_por_vez_em_cada_um():
+    assert not any(x.count("UVRENCA") for _, x in m.fases()) and sum(x == f"uvGota = {2 * m.VEZES}" for _, x in m.fases()) == 1 and m.lua().count("uvTickGota = uvTick") == 1
 
 
 def test_o_lua_compila_e_os_passos_batem(tmp_path):

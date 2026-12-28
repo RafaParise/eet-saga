@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from arremesso_variantes import JOGOS, jogo_da_area  # noqa: E402
+from dado_grande import e_grande, ganho, marcas  # noqa: E402
 from lojas_itens import Leitor, ler_sto, res  # noqa: E402
 
 PERICIAS = {89: "bastarda", 90: "longa", 91: "curta", 92: "machado", 93: "duas maos", 94: "katana", 95: "cimitarra/wak/ninja", 96: "adaga", 97: "martelo", 98: "lanca",
@@ -133,19 +134,20 @@ def alcance(l):
 
 def medir(pasta):
     l = Leitor(pasta)
-    alc, armas, cache = alcance(l), {}, {}
+    alc, armas, cache, ms = alcance(l), {}, {}, marcas()
     for n in l.nomes("itm"):
         d = l.ler(n, "itm")
         if (x := arma(d)) and x["larga"]:
             g, i = struct.unpack_from("<ii", d, 8)
             x["nome"] = l.txt(i) or l.txt(g)
+            x["grande"] = ganho(d)
             armas[n] = x
     inimigos = collections.defaultdict(dict)
     for j, t in alc.items():
         for n in t["cre"]:
             d = l.ler(n, "cre")
             if d[:8] == b"CRE V1.0" and d[0x270] >= 200 and struct.unpack_from("<I", d, 0x14)[0]:
-                inimigos[j][n] = {"nome": l.txt(struct.unpack_from("<i", d, 8)[0]), "raca": d[0x272], "res": resistencias(l, d, cache)}
+                inimigos[j][n] = {"nome": l.txt(struct.unpack_from("<i", d, 8)[0]), "raca": d[0x272], "grande": e_grande(d[0x272], d[0x273], ms), "res": resistencias(l, d, cache)}
     return {"armas": armas, "alcance": {j: sorted(t["itm"] & set(armas)) for j, t in alc.items()}, "inimigos": inimigos}
 
 
@@ -167,18 +169,19 @@ PISO = 0.8
 
 
 def piso(m, mais=None):
-    """[(jogo, piso, {pericia: (nota, quantas magicas)})]: nota = media do dano das 5 melhores armas magicas alcancaveis; piso = 80% da mediana das notas das pericias de corpo a corpo e arremesso.
+    """[(jogo, piso, {pericia: (nota, quantas magicas)})]: nota = media do dano das 5 melhores armas magicas alcancaveis (com o bonus contra grandes, na proporcao de inimigos grandes do jogo); piso = 80% da mediana das notas das pericias de corpo a corpo e arremesso.
     mais = {jogo: [arquivos]}: simula armas postas naquele jogo"""
     out = []
     for j in JOGOS:
         nomes = set(m["alcance"].get(j, ())) | set((mais or {}).get(j, ()))
-        notas = {}
+        notas, ini = {}, m.get("inimigos", {}).get(j, {}).values()
+        parte = sum(bool(i.get("grande")) for i in ini) / len(ini) if ini else 0  # quantos inimigos sao grandes: o bonus do livro (2110) so vale contra eles
         for p, nome in PERICIAS.items():
             v = {}  # o mesmo nome em dois arquivos conta uma vez
             for n in nomes:
                 a = m["armas"].get(n)
                 if p not in MIRA and a and a["pericia"] == p and a["enc"] and a["larga"]:
-                    v[a["nome"]] = max(v.get(a["nome"], 0), max((g["dano"] for g in a["golpes"]), default=0))
+                    v[a["nome"]] = max(v.get(a["nome"], 0), max((g["dano"] for g in a["golpes"]), default=0) + a.get("grande", 0) * parte)
             if p not in MIRA:
                 notas[nome] = (round(sum(sorted(v.values())[-5:]) / 5, 1), len(v))
         if any(q for _, q in notas.values()):

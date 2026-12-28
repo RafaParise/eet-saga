@@ -17,6 +17,7 @@ from pathlib import Path
 import provar_risco as r  # poe a pasta de ferramentas da EET no caminho
 
 import provar_boo as pb  # noqa: E402
+import provar_estresse_recrutas as er  # noqa: E402
 import provar_cenas_presas as cp  # noqa: E402
 import provar_saidas as sd  # noqa: E402
 
@@ -27,6 +28,7 @@ GENTE = {"Kivan": ("", "AR0500", "Traga-me Kivan", ["kivanp"]), "Ajantis": ("", 
          "Corwin": ("corwin7", "AR0406", "Traga-me Corwin", ["bdcorwin"]), "Keldorn": ("", "AR0406", "Traga-me Keldorn", ["keldorp"])}
 CONTROLE = "Keldorn"
 RECUSADO = "Ajantis"  # ja ouviu o nao do Espirito antes do conserto
+CENA = E("StartCutSceneMode()") + " " + E('StartCutScene("CUT100A")')
 PARADAS = ("rua", "espera", "trono", "plano", "volta")
 PEDE = r"""
 function uvPede(b)  -- a resposta com este pedaco; se nao esta na tela, diz e nao clica em nada
@@ -37,7 +39,18 @@ function uvFecha()  -- segue; havendo respostas, a ultima (a do Espirito que nao
   local n = worldPlayerDialogChoices and #worldPlayerDialogChoices or 0
   if n == 0 then worldScreen:StepDialog() else worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[n].marker) end
 end
+function uvLivre()  -- true = o relogio do jogo anda (o UVQGIRO e do baldur.bcs). Parado: volta ao mundo, encerra a conversa aberta e olha de novo; 20 vezes e desiste, dizendo
+  if e:GetActiveEngine() == optionsScreen then uvLog('fecha as Opcoes') e:SelectEngine(worldScreen) end
+  local g = uvLe('UVQGIRO')
+  if uvGiro and g ~= uvGiro then uvGiro = nil uvVez = 0 return true end
+  if uvGiro then uvFecha() end
+  uvGiro = g uvVez = (uvVez or 0) + 1
+  if uvVez > 20 then uvLog('ERRO o relogio do jogo nao anda') uvGiro = nil uvVez = 0 return true end
+  uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1500
+  return false
+end
 """
+LIVRE = (500, "if not uvLivre() then return end")
 
 
 def larga(quem):
@@ -45,33 +58,39 @@ def larga(quem):
     return eu(quem, "LeaveParty()", "SetLeavePartyDialogFile()", 'SetGlobal("KickedOut","LOCALS",1)', 'ChangeAIScript("",DEFAULT)')
 
 
-def fases(caso="antes"):
+def fases(caso="antes", postos=((0, 0),) * len(GENTE), roteiros=None):
+    """postos e roteiros: a passagem do provar_estresse_recrutas. Quem e do BG1 e esta fora da equipe se apaga sozinho do capitulo 14 em diante; a historia tira esse roteiro na Coroa de Cobre,
+    entao a prova o tira ANTES de por o capitulo (28/12: sem isso Kivan, Ajantis e Corwin sumiram antes de entrar).
+    ENDOFBG1=2 e de quem atravessou a saga; com 0 o AR4000 trata como campanha comecada no Trono (NEWGAME_TOB=1): o Espirito nao move ninguem e cria um segundo Keldorn da ficha"""
     grava = "game:SelectAll() game:CenterOnGroupLeader() " + E("SaveGame(1)")
     vai = "game:SelectAll() uvC:MoveToArea('{}')".format
     para = lambda n: [(6000, grava), (500, f"uvLog('{n}.')")]  # noqa: E731
-    traz = " ".join(f"uvC:CreateCreature('{f}')" if f else E(f'MoveGlobal("AR0500","{q}",[2700.2600])') for q, (f, *_r) in GENTE.items())
+    traz = " ".join(E(f'MoveGlobal("AR0500","{q}",[2700.2600])') for q in GENTE)
     entra = " ".join(eu(q, "SetNumTimesTalkedTo(1)", "JumpToObject(Player1)", "JoinParty()") for q in GENTE)
     na = lambda a: " ".join(larga(q) for q, x in GENTE.items() if x[1] == a)  # noqa: E731
-    out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (9000, E('SetGlobal("Chapter","GLOBAL",14)') + " " + vai("AR0500")), (3000, traz), (6000, entra), *para("dentro")]
-    out += [(8000, na("AR0500")), *para("rua"), (9000, vai("AR0406")), (8000, na("AR0406")), *para("espera"), (3000, vai("AR0500"))]
-    out += [(15000, E("StartCutSceneMode()") + " " + E('StartCutScene("CUT100A")')),
-            (8000, "if Infinity_GetScriptVarInt('Chapter') ~= 20 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return end uvLog('chegou')"), *para("trono")]
-    out += [(12000, E('SetGlobal("TalkedToFatesp","GLOBAL",1)') + " " + (E(f'SetGlobal("{RECUSADO}Summoned","GLOBAL",2)') + " " if caso == "depois" else "") + vai("AR4500")), (500, "uvLog('bolso.')")]
+    out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end")]
+    out += er.passagem({q: x[0] for q, x in GENTE.items()}, {q for q, x in GENTE.items() if not x[0]}, postos, roteiros or {q: {} for q in GENTE})
+    out += [(9000, E('SetGlobal("ENDOFBG1","GLOBAL",2)') + " " + E('SetGlobal("Chapter","GLOBAL",14)') + " " + vai("AR0500")), LIVRE, (3000, traz), (6000, entra), LIVRE, *para("dentro")]
+    out += [LIVRE, (8000, na("AR0500")), LIVRE, *para("rua"), LIVRE, (9000, vai("AR0406")), LIVRE, (8000, na("AR0406")), LIVRE, *para("espera"), LIVRE, (9000, vai("AR0500")), LIVRE]
+    out += [(15000, CENA), (8000, "if Infinity_GetScriptVarInt('Chapter') ~= 20 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return end uvLog('chegou')"), LIVRE, *para("trono"), LIVRE]
+    out += [(12000, E('SetGlobal("TalkedToFatesp","GLOBAL",1)') + " " + (E(f'SetGlobal("{RECUSADO}Summoned","GLOBAL",2)') + " " if caso == "depois" else "") + vai("AR4500")), LIVRE, (500, "uvLog('bolso.')")]
     for i, (q, (_f, _a, nome, _d)) in enumerate(GENTE.items()):  # um Espirito por pedido: ele some depois de atender
         out += [(4000, "uvC:CreateCreature('FATESP')"), (5000, eu("Fatesp", "StartDialogNoSet(Player1)")), (3000, f"uvPede({json.dumps(nome, ensure_ascii=False)})"),
-                (300, f"uvVe('{q}') uvLog('pede{i}.')"), *[(1800, "uvFecha()")] * 4, (7000, "uvLog('espera')")]
+                (300, f"uvVe('{q}') uvLog('pede{i}.')"), *[(1800, "uvFecha()")] * 4, (7000, "uvLog('espera')"), LIVRE]
     out += para("plano")
     for i, q in enumerate(GENTE):
         out += [(5000, eu(q, "StartDialogNoSet(Player1)")), (300, f"uvVe('volta {q}') uvLog('chama{i}.')"), *[(1800, "uvSegue()")] * 5]
-    return out + para("volta") + [(3000, "uvLog('fim')")]
+    return out + [LIVRE, *para("volta"), (3000, "uvLog('fim')")]
 
 
 def passos():
-    """o filme do Trono passa dos 40 s do log: (28/12: a prova desistiu no meio dele); pula: aperta Escape ate a marca chegar"""
-    grava = "log:UVREF.{0}[.] saves:{0},0".format
-    return " ".join([grava("dentro"), grava("rua"), grava("espera"), "log:UVREF.fase.15[.] espera:4 pula:UVREF.chegou espera:4", grava("trono"), "foto:trono log:UVREF.bolso[.]",
-                     *(f"log:UVREF.pede{i}[.] foto:pede{i}" for i in range(len(GENTE))), grava("plano"), "foto:plano",
-                     *(f"log:UVREF.chama{i}[.] foto:chama{i}" for i in range(len(GENTE))), grava("volta"), "log:UVREF.fim"])
+    """o filme do Trono passa dos 40 s do log: (28/12: a prova desistiu no meio dele); pula: aperta Escape ate a marca chegar, e o uvLivre fecha as Opcoes que o Escape a mais abre"""
+    marca = lambda n: f"log:UVREF.{n} " * 3  # noqa: E731  repetido, soma os prazos: a conversa que o uvLivre encerra atrasa a marca
+    grava = lambda n: marca(n + "[.]") + f"saves:{n},0"  # noqa: E731
+    cena = next(i for i, x in enumerate(fases()) if x[1] == CENA) + 1  # a marca "fase n + 1" sai depois da fase n
+    return " ".join([grava("dentro"), grava("rua"), grava("espera"), marca(f"fase.{cena}[.]") + "espera:4 pula:UVREF.chegou", grava("trono"), "foto:trono " + marca("bolso[.]"),
+                     *(marca(f"pede{i}[.]") + f"foto:pede{i}" for i in range(len(GENTE))), grava("plano"), "foto:plano",
+                     *(marca(f"chama{i}[.]") + f"foto:chama{i}" for i in range(len(GENTE))), grava("volta"), "log:UVREF.fim"])
 
 
 def onde(destino, caso, parada, quem):
@@ -95,6 +114,8 @@ def julgar(casos, estado):
                 falha = "nem entrou na equipe"
             elif any(d for d, _a in y["espera"]):
                 falha = "nem saiu da equipe"
+            elif (la := y["rua" if GENTE[q][1] == "AR0500" else "espera"]) and not any(a == GENTE[q][1] for _d, a in la):  # da rua a Coroa de Cobre leva o Kivan sozinha
+                falha = f"dispensado fora de {GENTE[q][1]}"
             elif q == CONTROLE and not voltou[q]:
                 falha = "o controle nao voltou"
             elif not voltou[CONTROLE]:
@@ -120,6 +141,8 @@ def main(argv=None):
         from lojas_itens import Leitor
         leitor = Leitor(o.copia)
         bons = "uvBom = {" + ", ".join(json.dumps(x, ensure_ascii=False) for q in GENTE for x in sd.respostas_boas(leitor, GENTE[q][3])) + "}\n"
+        postos = er.lugares(leitor, "bg2600", len(GENTE))
+        roteiros = {q: er.roteiro_novo(leitor, q) if q != CONTROLE else {} for q in GENTE}  # o do Keldorn so troca no Trono, e e o jogo que troca
         base = o.destino / "base" / "000000007-Base"
         base.parent.mkdir(parents=True, exist_ok=True)
         pb.base_bg2(base)
@@ -130,7 +153,7 @@ def main(argv=None):
             try:
                 for n, b in troca.items():
                     alvo[n].write_bytes(b)
-                z = p.rodar(o.copia, o.destino, {caso: fases(caso)}, {caso: passos()}, base=base, juntos=1, extra=sd.TELA.replace("uvBom = {}\n", bons) + PEDE, prazo=900)
+                z = p.rodar(o.copia, o.destino, {caso: fases(caso, postos, roteiros)}, {caso: passos()}, base=base, juntos=1, extra=sd.TELA.replace("uvBom = {}\n", bons) + PEDE, prazo=1100)
                 print(f"== {caso}", *(y[:200] for y in z[caso] if y.startswith(("FALA", "escolhe", "ERRO", "SEM OPCAO"))), sep="\n   ")
             finally:
                 for n, b in velho.items():

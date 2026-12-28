@@ -8,7 +8,7 @@ def estado(muda=()):
     muda = dict(muda)
 
     def f(_caso, parada, quem):
-        return muda.get((quem, parada), DENTRO if parada in ("dentro", "volta") else FORA)
+        return muda.get((quem, parada), DENTRO if parada in ("dentro", "volta") else [(False, t.GENTE[quem][1])])
     return f
 
 
@@ -45,3 +45,33 @@ def test_filme_do_trono_e_pulado_e_nao_so_esperado():
     assert q.index("saves:espera,0") < q.index("pula:UVREF.chegou") < q.index("saves:trono,0")
     n = next(i for i, x in enumerate(t.fases()) if "CUT100A" in x[1])
     assert f"log:UVREF.fase.{n + 1}[.]" in q, "so aperta Escape depois de a cena comecar (a marca n + 1 sai depois da fase n)"
+
+
+def test_dispensado_no_lugar_errado_nao_prova():
+    js = dict((x.split()[1], ok) for ok, x in t.julgar(["depois"], estado({("Corwin", "espera"): [(False, "AR0500")]}.items())))
+    assert js["Corwin"] is None and js["Kivan"] is True
+
+
+def test_roteiro_do_bg1_sai_antes_do_capitulo_14():
+    f = [x for _ms, x in t.fases(roteiros={q: ({} if q == t.CONTROLE else {"OVERRIDE": ""}) for q in t.GENTE})]
+    capitulo = next(i for i, x in enumerate(f) if '"Chapter"' in x)
+    for q in set(t.GENTE) - {t.CONTROLE}:
+        assert next(i for i, x in enumerate(f) if q in x and "ChangeAIScript" in x) < capitulo
+    assert not any("ChangeAIScript" in x and t.CONTROLE in x for x in f[:capitulo])
+
+
+def test_so_age_com_o_relogio_do_jogo_andando():
+    f = t.fases()
+    for i, x in enumerate(f):
+        if "LeaveParty" in x[1] or "MoveToArea('AR0406')" in x[1] or x[1] == t.CENA or "FATESP')" in x[1]:
+            assert t.LIVRE in f[i - 2:i], x[1][:80]
+
+
+def test_kivan_pode_ir_da_rua_a_taverna():
+    js = dict((x.split()[1], ok) for ok, x in t.julgar(["depois"], estado({("Kivan", "espera"): [(False, "AR0406")]}.items())))
+    assert js["Kivan"] is True
+
+
+def test_a_partida_e_de_quem_atravessou_a_saga():
+    f = [x for _ms, x in t.fases()]
+    assert next(i for i, x in enumerate(f) if '"ENDOFBG1","GLOBAL",2' in x) < f.index(t.CENA)

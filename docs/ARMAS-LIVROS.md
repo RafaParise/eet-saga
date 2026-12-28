@@ -14,8 +14,8 @@ Fontes lidas em 28/12/2026 (AD&D 2ª edição):
 | Lança em duas mãos | 1d8+1 / 2d6, vel 6 (CFH, A&EG); C&T diz 1d6+1 | 1d6, vel 6, duas mãos | **1d8+1**, componente 2070 |
 | Lança em uma mão | 1d6 / 1d8 (PHB) | não existe | a estudar: lança com escudo |
 | Azagaia | 1d6 / 1d6 em duas mãos, 1d4 em uma | 1d6 | fica |
-| Bastarda em uma mão | 1d8 / 1d12, vel 6 (PHB) | 2d4, vel 8 em uma mão: mistura as duas linhas | **velocidade 6** em todas (2 a menos, mínimo 1), 2070; o 2d4 fica, porque a média (5) é maior que a do 1d8 (4,5). A empunhadura de duas mãos segue a fazer |
-| Bastarda em duas mãos | 2d4 / 2d8, vel 8 (PHB); +1 no acerto contra malha e placas (C&T) | não existe | a fazer, junto |
+| Bastarda em uma mão | 1d8 / 1d12, vel 6 (PHB) | 2d4, vel 8 em uma mão: mistura as duas linhas | **velocidade 6** em todas (2 a menos, mínimo 1), 2070; o 2d4 fica, porque a média (5) é maior que a do 1d8 (4,5). Em duas mãos, a linha de baixo |
+| Bastarda em duas mãos | 2d4 / 2d8, vel 8 (PHB); +1 no acerto contra malha e placas (C&T) | não existe | **componente 2100**: a habilidade "Segurar com as duas mãos" troca a espada pela irmã de duas mãos (2d4, velocidade 8 menos o encanto) e devolve a original. Fica de fora a que tem poder contado por dia (Albruin, Purificadora +5, Legado de Amaunator, Espada de Ouropel): cada troca recarregaria o poder. O +1 contra malha e placas não entrou |
 | Longa | 1d8 / 1d12, vel 5 | igual | fica |
 | Clava | 1d6 / 1d3, vel 4 | igual | fica; o problema são os itens |
 | Maça | 1d6+1 / 1d6, vel 7 | igual | fica; o problema são os itens |
@@ -25,7 +25,27 @@ Fontes lidas em 28/12/2026 (AD&D 2ª edição):
 | Adaga, lança e dardo arremessados | perfuração (PHB) | "projétil" | **perfuração**, 2070 (a mesma regra) |
 | Martelo de duas mãos | maul: 2d4 / 1d10, vel 8, 10 lb, +1 no acerto contra malha e placas (C&T) | não existe | **componente 2080**: 2d4, velocidade 8, peso 10, comum e +1 a +4 nas lojas; falta a partida. O +1 contra malha e placas não entrou |
 
-O jogo não guarda o dado contra criaturas grandes. É ele que, no livro, faz a bastarda (2d8), a lança (2d6), a alabarda (2d6) e a espada de duas mãos (3d6) valerem a pena: é a maior fonte oficial de equilíbrio. Falta descobrir se dá para pôr (efeito por tamanho do alvo).
+## Dano contra criaturas grandes (componente 2110)
+O item guarda um dado só. A diferença entre a média do dado grande do livro e a do dado do jogo entra como bônus de dano por raça e classe do alvo (efeito 179; medido em partida em 28/12, o motor mostra em "Special Bonus").
+
+| Arma | No jogo | Livro, contra grandes | Bônus |
+|---|---|---|---|
+| Montante | 1d10 | 3d6 | +5 |
+| Bastarda em duas mãos | 2d4 | 2d8 | +4 |
+| Longa | 1d8 | 1d12 | +2 |
+| Bastarda em uma mão | 2d4 | 1d12 | +2 (1,5) |
+| Alabarda | 1d10 | 2d6 | +2 (1,5) |
+| Lança em duas mãos | 1d8+1 | 2d6 | +2 (1,5) |
+| Katana | 1d10 | 1d12 | +1 |
+| Curta | 1d6 | 1d8 | +1 |
+| Malho | 2d4 | 1d10 | +1 (0,5) |
+| Mangual | 1d6+1 | 2d4 | +1 (0,5) |
+
+- Meio ponto arredonda para cima, porque o efeito só aceita número inteiro.
+- **Desvio do livro, de propósito:** clava, maça, martelo de uma mão, estrela da manhã, adaga e dardo perdem contra grandes no livro (a clava cai de 1d6 para 1d3) e aqui ficam como estão, porque nenhuma arma original pode perder força (P309).
+- **O preço:** contra grandes, a montante e a longa sobem mais que a clava e a maça. É o que o livro manda; a conta do P309 precisa ser refeita com isto.
+- Quem é grande: `docs/TAMANHO-DOS-MONSTROS.md`. Classe que mistura tamanhos segue a maioria (gnoll e wyvern contam; observador e demônio, não). Vale para os inimigos também.
+- Com duas armas, o bônus da mão direita entra também no golpe da esquerda: é do motor.
 
 ## Resistência dos inimigos (P310)
 Média da resistência no jogo de hoje, em inimigos com experiência:
@@ -60,8 +80,8 @@ Você tinha razão na maça, na clava e na bastarda. Limites: "alcança" quer di
 |---|---|---|---|
 | Arma única | +1 na CA com 1 ponto, +2 com 2; é o limite | igual, e mais o acerto crítico com 19 | já acima do livro; para competir com escudo mágico, falta o que o livro permita. O estudo é a CA dos escudos |
 | Escudo | 1 ataque extra só para golpe de escudo e aparar; nenhum bônus contra flecha | -2 e -4 contra projétil | o bônus é invenção do jogo; decidir com medida |
-| Duas mãos | velocidade -3 com 1 ponto; +1 de dano só em arma de uma mão usada com as duas | +1 de dano, crítico com 19, velocidade -2 e -4 | 1 ponto passa a -3 |
-| Duas armas | sem ponto -2/-4; 1 ponto 0/-2; só há 1 ponto | igual (univo-core, P276) | já presta no 1º ponto; o 2º e o 3º não dão mais nada: a tela precisa dizer, ou limitar a 1 |
+| Duas mãos | velocidade -3 com 1 ponto; +1 de dano só em arma de uma mão usada com as duas | +1 de dano, crítico com 19, velocidade -2 e -4 | **1 ponto: -3**, componente 2120; o -4 do 2º ponto fica |
+| Duas armas | sem ponto -2/-4; 1 ponto 0/-2; só há 1 ponto | igual (univo-core, P276) | **2º ponto = ambidestria do livro** (custa uma perícia de arma, CFH, "Ambidexterity"): 0 e 0. O limite cai de 3 para 2, componente 2120. O texto da perícia ainda dizia -4/-8 e foi corrigido |
 
 ## Correções a esta página (28/12, 20h)
 - "4 alabardas" estava errado: medi só as sem encanto. São 34 que só perfuravam, quase todas as mágicas. O jogo original erra nelas; a alabarda comum está certa.

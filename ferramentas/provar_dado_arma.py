@@ -26,26 +26,53 @@ def dado(b):
     return b[h + 0x18], b[h + 0x16], struct.unpack_from("<h", b, h + 0x1A)[0]
 
 
+def contra(b, raca, classe):
+    """o bonus que a arma da contra esse alvo (efeito 179, componente 2110): o motor fica com o primeiro que serve"""
+    from dado_grande import CLASSE, RACA, tem  # noqa: PLC0415
+    return next((mais for i, ids, mais in tem(b) if (i, ids) in ((raca, RACA), (classe, CLASSE))), 0)
+
+
+def ate_quebrar(log):
+    """o registro sem os golpes de quem quebrou a arma, ate a etapa seguinte: o ferro podre do primeiro jogo quebra a arma comum e a pessoa saca outra (visto em partida, 28/12)"""
+    fora, sai = set(), []
+    for x in log.splitlines():
+        if "UVREF ETAPA" in x:
+            fora = set()
+        elif "UVREF REG" in x:
+            cabeca, _, resto = x.partition("UVREF REG ")
+            fica = []
+            for y in resto.split("//"):
+                nome, _, fala = re.sub(r"\^0x[0-9A-Fa-f]{8}|\^-", "", y).strip().partition(": ")
+                if nome not in fora:
+                    fica.append(y)
+                if fala.startswith("Arma Quebrada"):
+                    fora.add(nome)
+            x = cabeca + "UVREF REG " + "//".join(fica)
+        sai.append(x)
+    return "\n".join(sai)
+
+
 def grupos(armas, n=6):
     return [armas[i:i + n] for i in range(0, len(armas), n)]
 
 
-def comparar(golpes, dados):
-    """(linhas, falhas, faltas); golpes = [(arma, jogada, bonus)]"""
+def comparar(golpes, dados, grandes=None):
+    """(linhas, falhas, faltas); golpes = [(arma, jogada, bonus contra o alvo)]; grandes = {arma: bonus certo contra o ogro}. O "Roll" do motor ja vem com o bonus da arma: 1d4+1 da de 2 a 5 (visto em partida, 28/12)"""
     linhas, ruim, falta = [], [], []
     for arma, (n, f, bonus) in dados.items():
         x = [j for a, j, _ in golpes if a == arma]
         if len(x) < GOLPES:
             falta.append(f"SEM PROVA: {arma} acertou {len(x)} vez(es)")
             continue
-        media, certa = sum(x) / len(x), n * (f + 1) / 2
+        media, certa = sum(x) / len(x), n * (f + 1) / 2 + bonus
         folga = 3 * math.sqrt(n * (f * f - 1) / 12 / len(x))
-        b = sorted({z for a, _, z in golpes if a == arma})
-        linhas.append(f"{arma:8} {n}d{f}+{bonus}: {len(x)} golpes, de {min(x)} a {max(x)}, media {media:.1f} (certa {certa:.1f}, folga {folga:.1f}), bonus {b}")
-        if min(x) < n or max(x) > n * f or abs(media - certa) > folga:
-            ruim.append(f"{arma}: a jogada nao e {n}d{f}: {sorted(x)}")
-        if b != [bonus]:
-            ruim.append(f"{arma}: bonus {b}, no arquivo {bonus}")
+        linhas.append(f"{arma:8} {n}d{f}+{bonus}: {len(x)} golpes, de {min(x)} a {max(x)}, media {media:.1f} (certa {certa:.1f}, folga {folga:.1f})")
+        if min(x) < n + bonus or max(x) > n * f + bonus or abs(media - certa) > folga:
+            ruim.append(f"{arma}: a jogada nao e {n}d{f}+{bonus}: {sorted(x)}")
+        z, quer = sorted({g for a, _, g in golpes if a == arma}), (grandes or {}).get(arma, 0)
+        linhas[-1] += f", contra grandes {z}"
+        if z != [quer]:
+            ruim.append(f"{arma}: contra o ogro da {z}, o certo e +{quer}")
     return linhas, ruim, falta
 
 
@@ -112,10 +139,10 @@ def main(argv=None):
     nomes = mc.nomes(mc.v.gam_de(mc.ida.equipe()).read_bytes())  # {nome na tela: classe}
     vaga = {classe: i for i, (_, classe, *_) in enumerate(mc.GENTE)}
     golpes = []
-    for etapa, classe, _c, _a, dano in mc.registro(log, nomes):
+    for etapa, classe, _c, _a, dano in mc.registro(ate_quebrar(log), nomes):
         if dano and etapa.startswith("g") and vaga[classe] < len(gs[int(etapa[1:])]):
-            golpes.append((gs[int(etapa[1:])][vaga[classe]], dano["Roll"], dano["DamageMod"]))
-    linhas, ruim, falta = comparar(golpes, {i: dado(b) for i, b in itens.items()})
+            golpes.append((gs[int(etapa[1:])][vaga[classe]], dano["Roll"], dano["Special Bonus"]))
+    linhas, ruim, falta = comparar(golpes, {i: dado(b) for i, b in itens.items()}, {i: contra(b, *l.ler("ogre01", "cre")[0x272:0x274]) for i, b in itens.items()})
     print(*linhas, *ruim, *falta, sep="\n")
     return 1 if ruim else 2 if falta else 0
 

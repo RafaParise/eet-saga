@@ -5,7 +5,7 @@ Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados
 Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). O enredo original não muda.
 As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.
 
-115 páginas de regra no índice do livro, 150 regras: 22 igual ao livro, 29 comparada casa por casa, 11 o motor não permite, 21 fica como no jogo original, 33 não se aplica ao jogo, 33 coberta por outro pedido, 1 por medir.
+115 páginas de regra no índice do livro, 150 regras: 22 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 21 fica como no jogo original, 33 não se aplica ao jogo, 34 coberta por outro pedido, 1 por medir.
 
 ## 1. Atributos
 
@@ -111,7 +111,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [preço de bens e serviços](https://adnd2e.fandom.com/wiki/Miscellaneous_Equipment_%28PHB%29) | regra de mesa | o jogo só vende o que se usa; preço de loja é da loja | não se aplica ao jogo | não há o que medir |
 | [dano, velocidade e peso das armas comuns](https://adnd2e.fandom.com/wiki/Weapons_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [dano, velocidade e peso das armas comuns](https://adnd2e.fandom.com/wiki/Weapon_List_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
-| [dano contra criatura grande](https://adnd2e.fandom.com/wiki/Weapon_List_%28PHB%29) | dado próprio contra alvo grande | um dado só por arma | o motor não permite | o arquivo de item tem um campo de dano por habilidade, sem tamanho do alvo |
+| [dano contra criatura grande](https://adnd2e.fandom.com/wiki/Weapon_List_%28PHB%29) | dado próprio contra alvo grande | com o componente 2110, a diferença entre as médias dos dois dados entra como bônus contra raça grande; a arma que no livro perde contra grandes fica como está | coberta por outro pedido | provar_contra_raca.py, em partida (28/12, saída 0); falta a partida do componente |
 | [classe de armadura e peso das armaduras comuns](https://adnd2e.fandom.com/wiki/Armor_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [tempo de vestir e tirar a armadura](https://adnd2e.fandom.com/wiki/Armor_%28PHB%29) | regra de mesa | trocar de armadura em combate já é proibido pelo motor | não se aplica ao jogo | não há o que medir |
 | [classe de armadura e peso das armaduras comuns](https://adnd2e.fandom.com/wiki/Armor_List_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |

@@ -20,12 +20,21 @@ def test_dado():
 
 def test_comparar():
     d = {"uvmal1": (2, 4, 1)}
-    certo = [("uvmal1", j, 1) for j in CERTO]
+    certo = [("uvmal1", j + 1, 0) for j in CERTO]
     assert m.comparar(certo, d)[1:] == ([], [])
     assert m.comparar(certo[:3], d)[2]  # poucos golpes nao provam
-    assert m.comparar([*certo, ("uvmal1", 9, 1)], d)[1]  # fora do dado
-    assert m.comparar([("uvmal1", 2 + i % 4, 1) for i in range(20)], d)[1]  # 1d4+1 cabe no 2d4, mas a media acusa
+    assert m.comparar([*certo, ("uvmal1", 10, 0)], d)[1]  # fora do dado
+    assert m.comparar([("uvmal1", 3 + i % 4, 0) for i in range(20)], d)[1]  # 1d4+2 cabe no 2d4+1, mas a media acusa
     assert m.comparar([("uvmal1", j, 0) for j in CERTO], d)[1]  # sem o encanto
+    assert m.comparar([(a, j, 2) for a, j, _ in certo], d, {"uvmal1": 2})[1] == [] and m.comparar(certo, d, {"uvmal1": 2})[1]  # o dado contra grandes
+
+
+def test_ate_quebrar():
+    log = "\n".join(["UVREF ETAPA g0", "INFO: UVREF REG a //^0xffbed7d7Ana^-: Roll:5 // Bia: Roll:3 // ^0xffbed7d7Ana^-: Arma Quebrada^- // Ana: Roll:9",
+                     "UVREF REG Ana: Roll:10 // Bia: Roll:4", "UVREF ETAPA g1", "UVREF REG Ana: Roll:2"])
+    r = m.ate_quebrar(log)
+    assert "Roll:5" in r and "Roll:3" in r and "Roll:4" in r and "Roll:2" in r
+    assert "Roll:9" not in r and "Roll:10" not in r
 
 
 def test_roteiro():

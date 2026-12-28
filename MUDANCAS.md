@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- P313: estilos do livro (2120): duas mãos -3, ambidestria no 2º ponto e texto igual ao efeito; docs do P308
+- P308: bastarda com as duas mãos (2100) e dado contra criaturas grandes (2110), com as provas; falta a partida
+- P308: tamanho dos monstros pelo livro, por raça e classe, com o endereço da ficha
 - P276: iniciativa pela velocidade da arma e soco que desacorda, medidos em partida; 1 regra por medir (Sabedoria, componente 2090)
 - P309: piso por perícia e proposta de armas; P302: prova consertada; P19: 29 trocas de grafia
 - P276: Constituição contra veneno fica como no original, com o motivo; 3 regras por medir

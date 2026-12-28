@@ -2,12 +2,13 @@
 """provar_salvamento_sabedoria.py - P276, numa COPIA: o salvamento_sabedoria.tph (componente 2090) da em jogo o que o livro manda?
 
 Os arquivos saem do proprio .tph, instalado num jogo de rascunho com as tabelas da copia; entram na copia so enquanto a partida dura. Cinco criados sem itens, com Sabedoria 10, 18, 3, 15 e 16:
-  s1: cada um com o bonus do livro (tabela 5) na escola do Encantamento, um so; um bicho criado com Sabedoria 18 nasce com +4 e outro com 9, sem nada
+  s1: cada um com o bonus do livro (tabela 5) na escola do Encantamento, um so; ao lado da equipe, um bicho criado com Sabedoria 18 nasce com +4 e outro com 9, sem nada
+      um terceiro, de Sabedoria 18, nasce longe (28/12: la o efeito que se renova ficou 50 s sem disparar); so conta de s3 em diante, depois de vir para perto
   s2: salvamento posto em 5 e 30 magias de cada escola: com 18 o Encantamento nunca pega (1 + 4 = 5) e a Evocacao pega em alguma; com 10 o Encantamento pega em alguma
-      (cada controle erra por acaso 1 vez em mil: 0,8 elevado a 30)
+      (cada controle erra por acaso 1 vez em mil: 0,8 elevado a 30; uma magia por vez em cada um, porque no mesmo instante o motor reusa a rolagem; e o 1 nao falha sozinho: medir_regras_sorte.py)
   s3: a Sabedoria do 1o vai a 17 e a do 2o a 8, e o UVSABR e posto de novo em todos: o bonus acompanha e nada soma
   s4: recarregado o s3, com o efeito ativo: tudo igual (uma marca posta depois de salvar tem de sumir, senao nao recarregou)
-  s5 e s6: o 5o veste um amuleto que poe a Sabedoria em 3 (o +2 vira -3) e depois o tira (volta ao +2)
+  s5 e s6: o 5o veste um amuleto que poe a Sabedoria em 3 (o +2 vira -3) e depois o tira (volta ao +2); o save diz se vestiu e se tirou
 Uso: python3 provar_salvamento_sabedoria.py COPIA DESTINO [--so-comparar] [--instalado]   (~3 min)   Saida 0 = como o livro; 1 = defeito; 2 = sem prova
   --instalado: usa o componente que ja esta na copia; so entram as magias e os dois bichos de prova
 """
@@ -32,7 +33,10 @@ CONSERTO = Path(__file__).with_name("salvamento_sabedoria.tph")
 LIVRO = {1: -6, 2: -4, 3: -3, 4: -2, 5: -1, 6: -1, 7: -1, **{n: 0 for n in range(8, 15)}, 15: 1, 16: 2, 17: 3, **{n: 4 for n in range(18, 26)}}  # PHB, tabela 5
 SAB = {"UVT0": 10, "UVT1": 18, "UVT2": 3, "UVT3": 15, "UVT4": 16}
 MUDA = {**SAB, "UVT0": 17, "UVT1": 8}
-BICHOS = {"UVRSAB18": 18, "UVRSAB09": 9}
+LONGE = "UVRLONGE"
+BICHOS = {"UVRSAB18": 18, "UVRSAB09": 9, LONGE: 18}
+LUGAR = {"UVRSAB18": (1180, 700), "UVRSAB09": (1040, 700), LONGE: (1110, 720)}  # ao lado da equipe
+PASSO = 220  # ms entre uma magia e outra
 VEZES, PARADAS, SUJO, AMULETO = 30, ("s1", "s2", "s3", "s4", "s5", "s6"), "UVRSUJO", "UVRAMUL"
 ENCANTO, EVOCACAO = 4, 6  # MSCHOOL.IDS
 
@@ -107,17 +111,35 @@ def fases():
 
     def em(quem, *spl):
         return " ".join(ev(f'ActionOverride("{q}",ApplySpellRES("{s}",Myself))') for q in quem for s in spl)
-    cria = " ".join(f"C:CreateCreature('{n}')" for n in BICHOS)
+
+    def perto(*quem):
+        return " ".join(ev(f'ActionOverride("{q}",JumpToPoint([{LUGAR[q][0]}.{LUGAR[q][1]}]))') for q in quem)
+    cria = " ".join(f"C:CreateCreature('{n}')" for n in BICHOS) + " " + perto("UVRSAB18", "UVRSAB09")
     return [(9000, cria + " " + em(SAB, "UVSABR")), salva,  # 1 2
-            (2000, em(SAB, *(f"UVRSAL{i}" for i in range(5)))), (6000, em(SAB, *["UVRENCA", "UVREVOC"] * VEZES)), salva,  # 3 a 5
-            (9000, em(["UVT0"], "UVRSAB17") + " " + em(["UVT1"], "UVRSAB8") + " " + em(SAB, "UVSABR")), salva,  # 6 7
+            (2000, em(SAB, *(f"UVRSAL{i}" for i in range(5)))), (2 * VEZES * PASSO + 8000, f"uvGota = {2 * VEZES}"), salva,  # 3 a 5
+            (9000, em(["UVT0"], "UVRSAB17") + " " + em(["UVT1"], "UVRSAB8") + " " + em(SAB, "UVSABR") + " " + perto(LONGE)), salva,  # 6 7
             (2000, em(["UVT0"], SUJO)), (14000, "loadScreen:LoadGame(uvNovo())"), salva,  # 8 a 10
             (1500, ev(f'ActionOverride("UVT4",GiveItemCreate("{AMULETO}",Myself,1,0,0))')), (9000, ev(f'ActionOverride("UVT4",XEquipItem("{AMULETO}",Myself,SLOT_AMULET,EQUIP))')), salva,  # 11 a 13
-            (9000, ev(f'ActionOverride("UVT4",XEquipItem("{AMULETO}",Myself,-1,UNEQUIP))')), salva, (1000, "uvLog('fim')")]  # 14 a 16
+            (1500, ev(f'ActionOverride("UVT4",XEquipItem("{AMULETO}",Myself,SLOT_AMULET,UNEQUIP))')), (9000, ev(f'ActionOverride("UVT4",DestroyItem("{AMULETO}"))')), salva, (1000, "uvLog('fim')")]  # 14 a 17
+
+
+GOTA = """
+uvTickGota = uvTick
+function uvTick()
+  local t = Infinity_GetClockTicks()
+  if uvGota and uvGota > 0 and t > (uvGotaT or 0) and e:GetActiveEngine() == worldScreen then
+    uvGotaT = t + %d
+    uvGota = uvGota - 1
+    for i = 0, 4 do uvC:Eval('ActionOverride("UVT' .. i .. '",ApplySpellRES("' .. (uvGota %% 2 == 0 and 'UVRENCA' or 'UVREVOC') .. '",Myself))') end
+    if uvGota == 0 then uvLog('GOTAS todas') end
+  end
+  return uvTickGota()
+end
+""" % PASSO
 
 
 def lua():
-    return (r.MOTOR + "function uvNovo() return '000000001-(Abdel)-Gravação-Rápida-3' end\nuvP = {\n"
+    return (r.MOTOR + GOTA + "function uvNovo() return '000000001-(Abdel)-Gravação-Rápida-3' end\nuvP = {\n"
             + "".join(f"  {{{ms}, function() {p.PRONTO}{x} end}},\n" for ms, x in fases()) + "}\n")
 
 
@@ -127,11 +149,12 @@ def passos():
 
 
 def ficha(f):
-    """{sab, bonus: [(valor, escola)], marcas: {magia: quantas}} de uma ficha do save"""
+    """{sab, bonus: [(valor, escola)], marcas: {magia: quantas}, amuleto: vestido?} de uma ficha do save"""
     o, n = struct.unpack_from("<II", f, 0x2C4)
     v2 = f[0x33]
     passo, op, p1, pai = (264, 8, 0x14, 0x8C) if v2 else (48, 0, 4, 0x14)
-    x = {"sab": f[0x23B], "bonus": [], "marcas": {}}
+    vaga, (itens, quantos) = struct.unpack_from("<h", f, struct.unpack_from("<I", f, 0x2B8)[0] + 2 * 6)[0], struct.unpack_from("<II", f, 0x2BC)  # 6 = pescoco
+    x = {"sab": f[0x23B], "bonus": [], "marcas": {}, "amuleto": 0 <= vaga < quantos and f[itens + 20 * vaga:itens + 20 * vaga + 8].split(b"\0")[0] == AMULETO.encode()}
     for e in range(o, o + n * passo, passo):
         qual = struct.unpack_from("<H", f, e + op)[0]
         if qual == 346:
@@ -177,9 +200,11 @@ def comparar(s):
     for parada in PARADAS:
         if not s.get(parada):
             return 2, [f"SEM PROVA: a partida nao chegou a {parada}"]
-        bonus(parada, {**(SAB if parada in ("s1", "s2") else MUDA), **({"UVT4": 3} if parada == "s5" else {}), **BICHOS})
+        bonus(parada, {**(SAB if parada in ("s1", "s2") else MUDA), **({"UVT4": 3} if parada == "s5" else {}), **{q: n for q, n in BICHOS.items() if q != LONGE or parada not in ("s1", "s2")}})
     if sem:
         return 2, [f"SEM PROVA: {x}" for x in sem]
+    if (vestiu := [s[x]["UVT4"]["amuleto"] for x in ("s4", "s5", "s6")]) != [False, True, False]:
+        return 2, [f"SEM PROVA: o amuleto devia estar fora, vestido e fora em s4, s5 e s6: {vestiu}"]
     m = {q: s["s2"][q]["marcas"] for q in SAB}
     conta = {q: (x.get("UVRENCA", 0), x.get("UVREVOC", 0)) for q, x in m.items()}
     if not conta["UVT0"][0] or not conta["UVT1"][1]:
@@ -237,6 +262,9 @@ def main(argv=None):
                 return 2
     arq = a.destino / "partida/jogo.log"
     print(*re.findall(r"UVREF ERRO.*", arq.read_text(encoding="utf-8", errors="replace") if arq.exists() else ""), sep="\n")
+    if not re.search(r"GOTAS todas.*UVREF fase 5[.]", arq.read_text(encoding="utf-8", errors="replace") if arq.exists() else "", re.S):
+        print("SEM PROVA: as magias uma a uma nao acabaram antes do save s2")
+        return 2
     s = {}
     for nome in PARADAS:
         x = v.ultimo(a.destino / "partida" / nome)

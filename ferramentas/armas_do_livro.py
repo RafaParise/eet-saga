@@ -56,7 +56,7 @@ def julgar_corpo(d, texto, cat):
             ruins.append("o texto da alabarda diz um tipo so")
         return ruins
     v = re.findall(r"Velocidade: *(\d+)", texto)
-    if golpes and golpes[0][1] > 6:
+    if golpes and golpes[0][1] > (8 if d[0x18] & 2 else 6):  # em duas maos (componente 2100) o livro da 8
         ruins.append(f"bastarda com velocidade {golpes[0][1]}")
     if golpes and v and d[0x18] & 4 and int(v[-1]) != golpes[0][1]:
         ruins.append(f"o texto diz velocidade {v[-1]} e o golpe e {golpes[0][1]}")

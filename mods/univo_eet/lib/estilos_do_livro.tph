@@ -1,0 +1,55 @@
+// estilos_do_livro.tph - P313: estilos de luta do Complete Fighter's Handbook, e o texto da pericia igual ao efeito (28/12/2026). Fontes e contas: docs/ARMAS-LIVROS.md
+// Duas maos: 1 ponto tira 3 da velocidade (o jogo tirava 2). O +1 de dano, o critico com 19 e o -4 do 2o ponto sao do jogo original e ficam: nada perde forca.
+// Duas armas: o 2o ponto e a ambidestria do livro (custa uma pericia de arma): 0 na principal e 0 na segunda. O 3o nao tem o que dar: o limite passa a 2. Quem ja tem 3 fica com 0 e 0.
+// Depois do 1880 (penalidade sem ponto). Rodar duas vezes da no mesmo. Confere: python3 ferramentas/estilos_do_livro.py JOGO sai 0.
+COPY_EXISTING ~stylbonu.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  READ_2DA_ENTRIES_NOW uv_t uv_col
+  uv_achou = 0
+  FOR (uv_i = 0; uv_i < uv_t; ++uv_i) BEGIN
+    READ_2DA_ENTRY_FORMER uv_t uv_i 0 uv_n
+    PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~TWOHANDED-1~ BEGIN
+      uv_achou += 1
+      READ_2DA_ENTRY_FORMER uv_t uv_i 7 uv_v
+      PATCH_IF uv_v > (0 - 3) BEGIN SET_2DA_ENTRY_LATER uv_novo uv_i 7 (0 - 3) END
+    END
+    PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~TWOWEAPON-2~ OR ~%uv_n%~ STRING_EQUAL_CASE ~TWOWEAPON-3~ BEGIN
+      uv_achou += 1
+      SET_2DA_ENTRY_LATER uv_novo uv_i 3 0
+      SET_2DA_ENTRY_LATER uv_novo uv_i 4 0
+    END
+  END
+  PATCH_IF uv_achou != 3 BEGIN PATCH_FAIL ~estilos_do_livro: stylbonu.2da mudou de forma~ END
+  SET_2DA_ENTRIES_NOW uv_novo uv_col
+BUT_ONLY
+COPY_EXISTING ~weapprof.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  READ_2DA_ENTRIES_NOW uv_t uv_col
+  uv_duas_maos = 0
+  uv_duas_armas = 0
+  FOR (uv_i = 0; uv_i < uv_t; ++uv_i) BEGIN
+    READ_2DA_ENTRY_FORMER uv_t uv_i 1 uv_id
+    PATCH_IF ~%uv_id%~ STRING_EQUAL ~111~ BEGIN READ_2DA_ENTRY_FORMER uv_t uv_i 3 uv_duas_maos END
+    PATCH_IF ~%uv_id%~ STRING_EQUAL ~114~ BEGIN
+      READ_2DA_ENTRY_FORMER uv_t uv_i 3 uv_duas_armas
+      FOR (uv_c = 4; uv_c < uv_col; ++uv_c) BEGIN
+        READ_2DA_ENTRY_FORMER uv_t uv_i uv_c uv_v
+        PATCH_IF IS_AN_INT uv_v BEGIN PATCH_IF uv_v > 2 BEGIN SET_2DA_ENTRY_LATER uv_max uv_i uv_c 2 END END
+      END
+    END
+  END
+  PATCH_IF uv_duas_maos <= 0 OR uv_duas_armas <= 0 BEGIN PATCH_FAIL ~estilos_do_livro: weapprof.2da sem os estilos 111 e 114~ END
+  SET_2DA_ENTRIES_NOW uv_max uv_col
+BUT_ONLY
+STRING_SET_EVALUATE uv_duas_maos ~DUAS MÃOS: Esta classe de armas permite que o personagem receba benefícios adicionais usando uma arma de duas mãos.
+
+Proficiente (1 ponto): O usuário recebe um bônus de +1 para o dano e de -3 para o fator de velocidade da arma, e a habilidade de causar golpes críticos se tirar 19 ou 20 (em vez de apenas 20).
+
+Especialização (2 pontos): O bônus para o fator de velocidade da arma passa a ser de -4.
+
+NOTA: As armas de duas mãos mágicas são mais poderosas que suas contrapartes de uma mão só. Isto compensa o fato de que você não pode usar uma segunda arma ou um escudo com uma arma de duas mãos. A Vingadora Sagrada e a Espada Vorpal são exemplos de armas de duas mãos.~
+STRING_SET_EVALUATE uv_duas_armas ~DUAS ARMAS: Esta classe de armas permite que um personagem use duas armas ao mesmo tempo com penalidades menores. Um personagem que usa duas armas sem nenhum ponto nesta proficiência sofre uma penalidade de -2 para a arma principal e de -4 para a secundária.
+
+Proficiente (1 ponto): Reduz as penalidades para 0 com a arma principal e -2 para a secundária.
+
+Especialização (2 pontos): O personagem é ambidestro e luta sem penalidade nenhuma, com a arma principal e com a secundária.~

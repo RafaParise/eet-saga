@@ -84,3 +84,11 @@ def test_componente(tmp_path):
 def test_na_ordem_da_montagem():
     o = re.search(r'ORDEM="([^"]+)"', (MOD.parent.parent / "ferramentas/instalar_na_prova.sh").read_text(encoding="utf-8"))[1].split()
     assert o.index("2000") < o.index("2070") < o.index("1690") and o.index("1980") < o.index("2070")
+
+
+def test_bastarda_nas_duas_maos():
+    b = bytearray(item(20, 1, 4, prof=89))  # item() ja vem com a marca de duas maos
+    b[0x72 + 0x12] = 8
+    assert not a.julgar(bytes(b))
+    b[0x18] = 4
+    assert a.julgar(bytes(b))
