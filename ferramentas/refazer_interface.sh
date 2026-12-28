@@ -16,7 +16,10 @@ if [ $inteira = 1 ]; then
   [ $r = 0 ] || [ "$(grep -v '^$' <<<"$S" | tail -n 1 | grep -c '^ui.menu sem uvRacaInfo')" = 1 ] || { echo "PAROU saida $r"; exit 1; }
 fi
 [ $cima = 1 ] || p aparencia bash refazer_aparencia.sh "$C" --sem-corpos
-p univo_eet bash instalar_na_prova.sh "$C" 975 980 $(cat "$C/univo_eet/postos.txt") "$@"
+lista="975 980 $(cat "$C/univo_eet/postos.txt")"
+# retomada: so os que faltam (dar um ja posto o tiraria, com todos os de cima)
+[ $cima = 0 ] || lista=$(for n in $(echo $lista | tr ' ' '\n' | awk '!v[$0]++'); do grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$n " "$C/WeiDU.log" || echo "$n"; done)
+p univo_eet bash instalar_na_prova.sh "$C" $lista "$@"
 rm -f "$C/univo_eet/postos.txt"
 ! grep -qi "^~univo_eet/univo_eet.tp2~ #0 #1360 " "$C/WeiDU.log" || p talentos-conferidos python3 gerar_talentos.py conferir "$C"
 p interface-conferida python3 iwd2_ui.py conferir "$C"

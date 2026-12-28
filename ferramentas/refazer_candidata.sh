@@ -13,6 +13,7 @@ echo "$(date +%T) grafia: de volta a do WeiDU enquanto monta"
 python3 "$HOME/Projetos/univo-core/entregas-eet/grafia_override.py" "$C" --desfazer || { echo "PAROU: a grafia nao voltou"; exit 1; }
 # banterpack e mapa-mundi perdiam os textos ao serem repostos (28/12)
 python3 "$F/textos_convertidos.py" "$C" || { echo "PAROU: textos convertidos"; exit 1; }
+python3 "$F/acentos_dobrados.py" "$C" --aplicar || { echo "PAROU: acentos"; exit 1; }
 # os do univo_eet que ficaram por cima da pintura e da bolsa saem primeiro; os outros, so antes das sub-racas. A lista fica em postos.txt, e o refazer_interface.sh os repoe
 bash "$F/instalar_na_prova.sh" "$C" --tirar --de-cima || { echo "PAROU: os de cima nao sairam"; exit 1; }
 for m in univo_municao univo_modelos univo_bolsa univo_item univo_subracas; do # os 16 corpos ficam por cima da bolsa: saem primeiro (28/12)
