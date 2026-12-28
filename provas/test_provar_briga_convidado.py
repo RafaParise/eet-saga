@@ -7,7 +7,12 @@ import provar_briga_convidado as b
 EQUIPE = dict.fromkeys("A B C D E EDWIN".split())
 BOM = {"antes": {"equipe": EQUIPE, "daqui": {}}, "boo": {"equipe": EQUIPE, "daqui": {"MINSC": {"ea": 255}, "VICONIA": {"ea": 3}}},
        "fim": {"equipe": EQUIPE, "daqui": {"VALYGAR": {"ea": 128}, "VICONIA": {"ea": 128}}}}
-LOG = "UVREF dois 2.0 MINSCM VICONIAM\nUVREF boo 1.0 VICONIAM\nUVREF tres 2.0 VALYGARM VICONIAM\nUVREF drow 0.0 \nUVREF voltou ao mundo\n"
+LOG = """UVREF estado dois modo ffffffff [1 classe 0 retrato MINSCM nome Minsc] [2 classe 0 retrato NVICONM nome Viconia]
+UVREF estado boo modo ffffffff [2 classe 3 retrato NVICONM nome Viconia]
+UVREF estado tres modo ffffffff [2 classe 3 retrato NVICONM nome Viconia] [3 classe 0 retrato NVALYGAM nome Valygar]
+UVREF estado drow modo ffffffff saiu 1
+UVREF voltou ao mundo
+"""
 
 
 def test_tudo_certo():
@@ -18,7 +23,7 @@ def test_inimigo_que_continua_convidado_reprova():
     s = copy.deepcopy(BOM)
     s["boo"]["daqui"]["MINSC"]["ea"] = 3
     assert len(b.comparar(s, LOG)) == 1
-    assert len(b.comparar(BOM, LOG.replace("boo 1.0 VICONIAM", "boo 2.0 MINSCM VICONIAM"))) == 1
+    assert len(b.comparar(BOM, LOG.replace("estado boo modo ffffffff", "estado boo modo ffffffff [1 classe 0 retrato MINSCM nome Minsc]"))) == 1
 
 
 def test_equipe_que_perde_gente_e_tela_presa_reprovam():

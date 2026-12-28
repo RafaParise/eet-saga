@@ -20,10 +20,11 @@ PEDIDOS = {
     "P171": (["save-inicial"], []),
     "P163": (["nf:resistencias"], []),
     "P165": (["tel:telas-mundo", "tel:telas-menu"], []),
-    "P166": (["tel:recrutas"], []),
+    "P166": (["recrutas-bg1"], ["test $(grep -c \": certo$\" ~/.cache/eet-placar-final-28/registro/recrutas-telemetria.log) = 5"]),  # as outras cinco partidas sao da telemetria, na _prova-final-p; o bg1 travou nela por erro do robo e foi repetido
     "P169": (["tel:gatilhos"], []),
-    "P173": (["arsenal", "monte"], []),  # as fotos do monte tem de ter sido olhadas
+    "P173": (["arsenal", "monte"], []),  # fotos olhadas em 28/12: arena do 1 e sala em que a equipe acorda no 2; a taverna do 2 so pelo arquivo
     "P184": (["missoes", "guia"], []),
+    "P205": (["poderes", "kits-livro", "surtos", "escudo-caos", "poderes-classe"], []),  # Escudos do Caos medidos com surtos; o Dweomer (dweomer-nivel) sorteia, e a saida 2 dele e falta de sorteio
     "P224": (["alma"], ["test -s docs/VOLTA-DA-ALMA.md"]),
     "P229": (["familiar", "pdf:fora", "pdf:trono", "pdf:trono-mochila", "pdf:captura"], []),
     "P232": (["tel:diario"], []),

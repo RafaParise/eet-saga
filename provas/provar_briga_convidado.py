@@ -38,26 +38,32 @@ def fases():
         return " ".join(ev(f'ActionOverride("{q}",{a})') for a in acoes)
 
     def cria(q, i):
-        return f"C:CreateCreature('{QUEM[q]}') " + em(q, "ClearActions(Myself)", f"JumpToPoint([{1000 + 60 * i}.740])")
+        # cada um nasce CALADO e so na vez dele: o Valygar, criado com os outros, puxou conversa, tomou a vaga do Edwin e a tela "quem sai?" parou tudo (28/12)
+        return (f"cria-{q}", 2500, True, f"C:CreateCreature('{QUEM[q]}') " + em(q, "ClearActions(Myself)", "SetNumTimesTalkedTo(1)", 'ChangeAIScript("",DEFAULT)', f"JumpToPoint([{1000 + 60 * i}.740])"))
 
     def entra(q):
         return (f"entra-{q}", 4000, True, em(q, "ClearActions(Myself)", "SetNumTimesTalkedTo(1)", "JoinParty()"))
     leva, salva = (3000, False, "uvConvConvida()"), p.OLHA + ev("SaveGame(1)")
 
     def briga(nome):
-        return [(f"fala-{nome}", 3500, True, em(BRIGAS[nome][0], f'StartDialogOverride("UVBRG{list(BRIGAS).index(nome)}",Player1)')),
-                (f"responde-{nome}", 6000, False, "if worldPlayerDialogChoices and #worldPlayerDialogChoices > 0 then uvLog('disse " + nome + "') worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[1].marker) else uvLog('ERRO sem fala " + nome + "') end"),
+        return [(f"fala-{nome}", 3500, True, "uvFalou = false " + em(BRIGAS[nome][0], f'StartDialogOverride("UVBRG{list(BRIGAS).index(nome)}",Player1)')),
+                (f"responde-{nome}", 6000, False, "uvLog(uvFalou and 'disse " + nome + "' or 'ERRO sem fala " + nome + "')"),
                 (f"lista-{nome}", 1000, True, f"uvQuem('{nome}')")]
-    return [("cria", 3000, True, " ".join(cria(q, i) for i, q in enumerate(QUEM))), ("vaga", 9000, True, ev('ActionOverride("UVT0",LeaveParty())')), entra("EDWIN"),
-            entra("MINSC"), ("leva-1", *leva), entra("VICONIA"), ("leva-2", *leva), ("dois", 500, True, "uvQuem('dois')"), ("antes", 5000, True, salva),
+    # o protagonista da partida-base tem 12 de vida: o Minsc o matou, e a tela de fim de jogo parou a prova (28/12)
+    # Player1 vai SEM aspas: entre aspas e nome de roteiro, ninguem se chama assim, e o item nao chegou
+    protege = [("da", 1500, True, ev('ActionOverride(Player1,GiveItemCreate("MINHP1",Myself,1,0,0))')), ("veste", 1500, True, ev('ActionOverride(Player1,XEquipItem("MINHP1",Myself,SLOT_RING_LEFT,EQUIP))'))]
+    return [*protege, ("vaga", 9000, True, ev('ActionOverride("UVT0",LeaveParty())')), cria("EDWIN", 0), entra("EDWIN"),
+            cria("MINSC", 1), entra("MINSC"), ("leva-1", *leva), cria("VICONIA", 2), entra("VICONIA"), ("leva-2", *leva), ("dois", 500, True, "uvQuem('dois')"), ("antes", 5000, True, salva),
             *briga("boo"), ("boo-salva", 5000, True, salva), ("fim-do-minsc", 4000, True, ev('Kill("MINSC")')),
-            entra("VALYGAR"), ("leva-3", *leva), ("tres", 500, True, "uvQuem('tres')"), *briga("drow"),
+            cria("VALYGAR", 3), entra("VALYGAR"), ("leva-3", *leva), ("tres", 500, True, "uvQuem('tres')"), *briga("drow"),
             ("fim-salva", 5000, True, salva), ("abre", 2500, True, "e:SelectEngine(characterScreen)"), ("tela", 4000, False, "characterScreen:OnReformPartyButtonClick()"),
             ("fecha", 5000, False, "worldScreen:OnPickPartyDoneButtonClick()"), ("mundo", 2000, True, "uvLog('voltou ao mundo')"), ("fim", 1000, False, "uvLog('fim')")]
 
 
 def lua():
-    return r.MOTOR + sc.TIRA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO if mundo else ''}{x} end}},\n" for _n, ms, mundo, x in fases()) + "}\n"
+    # quem responde e o uvFala do MOTOR, chamado pela tela da conversa, antes de qualquer fase nossa: aqui so se anota que ela abriu
+    anota = "local uvAntes = uvFala\nfunction uvFala() uvFalou = true return uvAntes() end\n"
+    return r.MOTOR + anota + sc.TIRA + "uvP = {\n" + "".join(f"  {{{ms}, function() {p.PRONTO if mundo else ''}{x} end}},\n" for _n, ms, mundo, x in fases()) + "}\n"
 
 
 def passos():
@@ -73,9 +79,9 @@ def comparar(s, log):
     """s = {parada: {'equipe': nomes, 'daqui': {nome: {'ea'}}}}; devolve o que esta errado"""
     ruim = []
     for rotulo, deve in LISTAS:
-        m = re.search(rf"UVREF {rotulo} \d+(?:\.0)? ?(.*)", log)
-        achado = m[1].split() if m else None
-        if achado is None or len(achado) != len(deve.split()) or not all(x.startswith(q) for x, q in zip(achado, deve.split())):
+        m = re.search(rf"UVREF estado {rotulo} (.*)", log)  # pelo NOME: o retrato de quem e do BG2 comeca com N (NVICONM)
+        achado = sorted(x.upper() for x in re.findall(r" nome ([^\]]+)\]", m[1])) if m else None
+        if achado != sorted(deve.split()):
             ruim.append(f"convidados em '{rotulo}': deviam ser {deve or 'ninguem'}, sao {achado}")
     for x in PARADAS[1:]:
         if set(s[x]["equipe"]) != set(s["antes"]["equipe"]):

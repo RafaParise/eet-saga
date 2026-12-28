@@ -3,7 +3,8 @@
 
 Uma partida por lugar: a equipe vai a area, encosta no monte (posicao lida da ficha da area) e o clique no meio da tela o abre. A prova le do motor se a tela de saque
 abriu; o que ha dentro e com o conferir_arsenal.py. As fotos tem de ser olhadas.
-Uso: python3 ferramentas/provar_monte.py COPIA DESTINO [--casos oh9310,oh8000,oh8100]     (~1 min cada)
+A taverna da primeira luta do Black Pits 2 (oh8000) fica so com o conferir_arsenal.py: a cena de abertura para o relogio da prova, e a historia derruba a equipe ali (28/12).
+Uso: python3 ferramentas/provar_monte.py COPIA DESTINO [--casos oh9310,oh8100]     (~1 min cada)
 Saida 0 = a tela do monte abriu em todos; 1 = nao abriu em algum; 2 = a partida nao acabou.
 """
 import argparse
@@ -16,7 +17,7 @@ import prova_rapida as p  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 E = p.r.eval_
-LUGARES = ("oh9310", "oh8000", "oh8100")
+LUGARES = ("oh9310", "oh8100")
 ABERTO = "uvLog('saque ' .. tostring(Infinity_IsMenuOnStack('WORLD_CONTAINER')))"
 
 
@@ -29,7 +30,7 @@ def monte(l, area):
 
 def fases(area, x, y):
     cena = E("EndCutSceneMode()")
-    return [(9000, f"game:SelectAll() uvC:MoveToArea('{area.upper()}')"), (3000, cena), (1500, E(f"ActionOverride(Player1,JumpToPoint([{x - 40}.{y + 30}]))")),
+    return [(1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (9000, f"game:SelectAll() uvC:MoveToArea('{area.upper()}')"), (3000, cena), (1500, E(f"ActionOverride(Player1,JumpToPoint([{x - 40}.{y + 30}]))")),
             (1500, cena + " " + E(f"MoveViewPoint([{x}.{y}],INSTANT)")), (12000, "uvLog('pronto')"), (500, ABERTO), (500, "uvLog('fim')")]
 
 
@@ -48,7 +49,7 @@ def main(argv=None):
     for c in casos:
         s = [x for x in r.get(c, []) if "saque " in x]
         print(f"{c}: {s[-1] if s else 'SEM PROVA'}", *(x for x in r.get(c, []) if x.startswith(("ERRO", "nao"))), sep="\n   ")
-        ruim = max(ruim, 2 if not s else 0 if "true" in s[-1] else 1)
+        ruim = max(ruim, 2 if not s else 0 if s[-1].split()[-1] in ("true", "1") else 1)
     return ruim
 
 
