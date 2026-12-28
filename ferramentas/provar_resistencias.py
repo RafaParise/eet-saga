@@ -120,6 +120,7 @@ def bicho(molde, nome, ficha=None, efs=(), item=None):
     b = bytearray(molde)
     b[0x59:0x64] = bytes(11)
     struct.pack_into("<HH", b, 0x24, VIDA, CHEIA)
+    b[0x23F], b[0x240] = 20, 0  # moral cheia e sem quebra: ferido, o ogro fugia ou entrava em furia e batia no do lado (28/12: 6 linhas erradas, em alvos diferentes a cada vez)
     b[0x270] = 128
     b[0x280:0x2A0] = nome.encode().ljust(32, b"\0")
     for lugar, z in (ficha or {}).items():

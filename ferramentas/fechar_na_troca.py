@@ -27,7 +27,6 @@ PEDIDOS = {
     "P205": (["poderes", "kits-livro", "surtos", "escudo-caos", "poderes-classe"], []),  # Escudos do Caos medidos com surtos; o Dweomer (dweomer-nivel) sorteia, e a saida 2 dele e falta de sorteio
     "P224": (["alma"], ["test -s docs/VOLTA-DA-ALMA.md"]),
     "P229": (["familiar", "pdf:fora", "pdf:trono", "pdf:trono-mochila", "pdf:captura"], []),
-    "P232": (["tel:diario"], []),
     "P236": (["familiar", "pdf:fora"], []),
     "P270": (["pdf:evocados"], ["test -s docs/LIMITE-EVOCADOS.md"]),
     "P299": (["compra-arremesso1", "compra-arremesso2"], [VARIANTES]),
