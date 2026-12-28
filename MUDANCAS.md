@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Ícones das armas elementais na cor da figura (27 desenhos, P129); bateria_da_leva.sh
+- Motivos da munição nas leituras; partidas da versão nova rodando
 - P276: terreno alto fica como provável, só lido no executável
 - P276: cegueira, toque, dormindo e golpe por trás com medida
 - Comparar_copias.py acusa nome repetido em outra grafia

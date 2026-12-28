@@ -3,7 +3,7 @@
 INCLUDE ~univo_eet/lib/vender.tpa~
 
 // icone: puxa a paleta do desenho do jogo para a cor pedida; a parte colorida (o cabo, a pena) muda um terco. As cores 0 e 1 sao o fundo e a sombra
-DEFINE_ACTION_FUNCTION uv_pinta INT_VAR r = 0 g = 0 b = 0 forca = 50 STR_VAR de = ~~ para = ~~ BEGIN
+DEFINE_ACTION_FUNCTION uv_pinta INT_VAR r = 0 g = 0 b = 0 forca = 50 lamina = 0 STR_VAR de = ~~ para = ~~ BEGIN
   COPY_EXISTING ~%de%.bam~ ~override/%para%.bam~
     READ_ASCII 0 uv_ass (4)
     PATCH_IF ~%uv_ass%~ STR_EQ ~BAMC~ BEGIN READ_LONG 8 uv_tam DECOMPRESS_REPLACE_FILE 12 (SOURCE_SIZE - 12) uv_tam END
@@ -17,6 +17,7 @@ DEFINE_ACTION_FUNCTION uv_pinta INT_VAR r = 0 g = 0 b = 0 forca = 50 STR_VAR de 
       uv_max = uv_r > uv_g ? uv_r : uv_g  uv_max = uv_max > uv_b ? uv_max : uv_b
       uv_min = uv_r < uv_g ? uv_r : uv_g  uv_min = uv_min < uv_b ? uv_min : uv_b
       uv_f = uv_max - uv_min > 60 ? forca / 3 : forca
+      PATCH_IF lamina = 1 AND uv_r > uv_b + 20 BEGIN uv_f = 0 END // a madeira fica madeira
       uv_t = uv_luz * r / 150  uv_t = uv_t > 255 ? 255 : uv_t
       WRITE_BYTE (uv_o + 2) ((uv_r * (100 - uv_f) + uv_t * uv_f) / 100)
       uv_t = uv_luz * g / 150  uv_t = uv_t > 255 ? 255 : uv_t
@@ -111,7 +112,7 @@ Requer:
 
 Peso: 0~
 
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~bdidag04~ para = ~uvra1f~ END
+LAF uv_pinta INT_VAR r = 255 g = 255 b = 150 forca = 75 STR_VAR de = ~bdidag04~ para = ~uvra1f~ END
 COPY_EXISTING ~uvdagg2.itm~ ~override/uvra1f.itm~
   LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvra1f~ botao = ~uvra1f~ END
   SAY NAME2 ~Adaga de Arremesso de Fogo +1~
@@ -195,7 +196,7 @@ Requer:
 
 Peso: 0~
 
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~bdidag04~ para = ~uvra2f~ END
+LAF uv_pinta INT_VAR r = 255 g = 255 b = 150 forca = 83 STR_VAR de = ~bdidag04~ para = ~uvra2f~ END
 COPY_EXISTING ~uvdagg2.itm~ ~override/uvra2f.itm~
   LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvra2f~ botao = ~uvra2f~ END
   SAY NAME2 ~Adaga de Arremesso de Fogo +2~
@@ -279,7 +280,7 @@ Requer:
 
 Peso: 0~
 
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~bdidag04~ para = ~uvra3f~ END
+LAF uv_pinta INT_VAR r = 255 g = 255 b = 150 forca = 90 STR_VAR de = ~bdidag04~ para = ~uvra3f~ END
 COPY_EXISTING ~uvdagg2.itm~ ~override/uvra3f.itm~
   LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvra3f~ botao = ~uvra3f~ END
   SAY NAME2 ~Adaga de Arremesso de Fogo +3~
@@ -671,8 +672,8 @@ Requer:
 
 Peso: 0~
 
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~bdiham04~ para = ~uvrm1f~ END
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~bdtham04~ para = ~uvrm1ft~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 75 STR_VAR de = ~bdiham04~ para = ~uvrm1f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 75 STR_VAR de = ~bdtham04~ para = ~uvrm1ft~ END
 COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm1f.itm~
   LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 2 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrm1f~ botao = ~uvrm1ft~ END
   SAY NAME2 ~Martelo de Arremesso de Fogo +1~
@@ -693,8 +694,8 @@ Requer:
 
 Peso: 1~
 
-LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~bdiham04~ para = ~uvrm1g~ END
-LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~bdtham04~ para = ~uvrm1gt~ END
+LAF uv_pinta INT_VAR r = 101 g = 179 b = 247 forca = 75 STR_VAR de = ~bdiham04~ para = ~uvrm1g~ END
+LAF uv_pinta INT_VAR r = 101 g = 179 b = 247 forca = 75 STR_VAR de = ~bdtham04~ para = ~uvrm1gt~ END
 COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm1g.itm~
   LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 2 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrm1g~ botao = ~uvrm1gt~ END
   SAY NAME2 ~Martelo de Arremesso de Gelo +1~
@@ -759,8 +760,8 @@ Requer:
 
 Peso: 1~
 
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~bdiham04~ para = ~uvrm2f~ END
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~bdtham04~ para = ~uvrm2ft~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 83 STR_VAR de = ~bdiham04~ para = ~uvrm2f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 83 STR_VAR de = ~bdtham04~ para = ~uvrm2ft~ END
 COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm2f.itm~
   LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 3 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrm2f~ botao = ~uvrm2ft~ END
   SAY NAME2 ~Martelo de Arremesso de Fogo +2~
@@ -781,8 +782,8 @@ Requer:
 
 Peso: 1~
 
-LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~bdiham04~ para = ~uvrm2g~ END
-LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~bdtham04~ para = ~uvrm2gt~ END
+LAF uv_pinta INT_VAR r = 101 g = 179 b = 247 forca = 83 STR_VAR de = ~bdiham04~ para = ~uvrm2g~ END
+LAF uv_pinta INT_VAR r = 101 g = 179 b = 247 forca = 83 STR_VAR de = ~bdtham04~ para = ~uvrm2gt~ END
 COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm2g.itm~
   LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 3 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrm2g~ botao = ~uvrm2gt~ END
   SAY NAME2 ~Martelo de Arremesso de Gelo +2~
@@ -847,8 +848,8 @@ Requer:
 
 Peso: 1~
 
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~bdiham04~ para = ~uvrm3f~ END
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~bdtham04~ para = ~uvrm3ft~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 90 STR_VAR de = ~bdiham04~ para = ~uvrm3f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 90 STR_VAR de = ~bdtham04~ para = ~uvrm3ft~ END
 COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm3f.itm~
   LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 4 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrm3f~ botao = ~uvrm3ft~ END
   SAY NAME2 ~Martelo de Arremesso de Fogo +3~
@@ -869,8 +870,8 @@ Requer:
 
 Peso: 1~
 
-LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~bdiham04~ para = ~uvrm3g~ END
-LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~bdtham04~ para = ~uvrm3gt~ END
+LAF uv_pinta INT_VAR r = 101 g = 179 b = 247 forca = 90 STR_VAR de = ~bdiham04~ para = ~uvrm3g~ END
+LAF uv_pinta INT_VAR r = 101 g = 179 b = 247 forca = 90 STR_VAR de = ~bdtham04~ para = ~uvrm3gt~ END
 COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm3g.itm~
   LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 4 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrm3g~ botao = ~uvrm3gt~ END
   SAY NAME2 ~Martelo de Arremesso de Gelo +3~
@@ -977,7 +978,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~isper04~ para = ~uvrl1f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl1f~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl1f.itm~
   LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrl1f~ botao = ~uvrl1f~ END
   SAY NAME2 ~Azagaia de Fogo +1~
@@ -998,7 +999,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~isper04~ para = ~uvrl1g~ END
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl1g~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl1g.itm~
   LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrl1g~ botao = ~uvrl1g~ END
   SAY NAME2 ~Azagaia de Gelo +1~
@@ -1019,7 +1020,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 45 STR_VAR de = ~isper04~ para = ~uvrl1a~ END
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 45 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl1a~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl1a.itm~
   LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrl1a~ botao = ~uvrl1a~ END
   SAY NAME2 ~Azagaia de Ácido +1~
@@ -1040,7 +1041,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 45 STR_VAR de = ~isper04~ para = ~uvrl1e~ END
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 45 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl1e~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl1e.itm~
   LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrl1e~ botao = ~uvrl1e~ END
   SAY NAME2 ~Azagaia de Eletricidade +1~
@@ -1061,7 +1062,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~isper04~ para = ~uvrl2f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl2f~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl2f.itm~
   LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrl2f~ botao = ~uvrl2f~ END
   SAY NAME2 ~Azagaia de Fogo +2~
@@ -1082,7 +1083,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~isper04~ para = ~uvrl2g~ END
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl2g~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl2g.itm~
   LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrl2g~ botao = ~uvrl2g~ END
   SAY NAME2 ~Azagaia de Gelo +2~
@@ -1103,7 +1104,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~isper04~ para = ~uvrl2a~ END
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl2a~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl2a.itm~
   LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrl2a~ botao = ~uvrl2a~ END
   SAY NAME2 ~Azagaia de Ácido +2~
@@ -1124,7 +1125,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~isper04~ para = ~uvrl2e~ END
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl2e~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl2e.itm~
   LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrl2e~ botao = ~uvrl2e~ END
   SAY NAME2 ~Azagaia de Eletricidade +2~
@@ -1145,7 +1146,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl3f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl3f~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl3f.itm~
   LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrl3f~ botao = ~uvrl3f~ END
   SAY NAME2 ~Azagaia de Fogo +3~
@@ -1166,7 +1167,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl3g~ END
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl3g~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl3g.itm~
   LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrl3g~ botao = ~uvrl3g~ END
   SAY NAME2 ~Azagaia de Gelo +3~
@@ -1187,7 +1188,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl3a~ END
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl3a~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl3a.itm~
   LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrl3a~ botao = ~uvrl3a~ END
   SAY NAME2 ~Azagaia de Ácido +3~
@@ -1208,7 +1209,7 @@ Requer:
 
 Peso: 5~
 
-LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl3e~ END
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 lamina = 1 STR_VAR de = ~isper04~ para = ~uvrl3e~ END
 COPY_EXISTING ~uvsper2.itm~ ~override/uvrl3e.itm~
   LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrl3e~ botao = ~uvrl3e~ END
   SAY NAME2 ~Azagaia de Eletricidade +3~

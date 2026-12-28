@@ -22,6 +22,10 @@ print(len(n), "textos passaram para trocas")
 PY
 p textos python3 ferramentas/corrigir_textos.py "$C" --aplicar || fim 1 textos
 p textos-conferir python3 ferramentas/corrigir_textos.py "$C" --conferir || fim 1 textos-conferir
+# a tabela de que livro e cada anotacao nasce no 1760, antes de o 2010 escrever as dele (28/12: 7 avisos no livro errado)
+if ! python3 ferramentas/livros_da_saga.py "$C" --conferir > /dev/null 2>&1; then
+  p livros python3 ferramentas/livros_da_saga.py "$C" --montar "$C/univo_eet/livros" && cp "$C/univo_eet/livros/m_uvlivd.lua" "$(find "$C/override" -maxdepth 1 -iname m_uvlivd.lua)" || fim 1 livros
+fi
 if ! grep -qi '^~univo_municao/' "$C/WeiDU.log"; then
   rm -rf "$Q/pacote"; p municao-gerar python3 "$E/pacote_da_municao.py" "$C" "$Q/pacote" || fim 1 municao-gerar
   mkdir -p "$C/univo_municao" && cp -r "$Q/pacote/." mods/univo_municao/univo_municao.tp2 "$C/univo_municao/" || fim 1 "copia do pacote"
@@ -39,7 +43,8 @@ print("martelos do Norte:",v); sys.exit(v!=[30,52])' "$C" || fim 1 "preco dos ma
 for n in conf-municao conf-gemeas conf-p26 conf-teto conf-arremesso; do tail -1 "$Q/$n.txt" | cut -c1-160 | sed "s/^/  $n: /"; [ "$(cat "$Q/$n.passo")" = 0 ] || ruins="${ruins:-} $n"; done
 [ -z "${ruins:-}" ] || fim 1 "reprovou:$ruins"
 export Q=$Q/leitura; mkdir -p "$Q"; rm -f "$Q"/*.saida
-JOGO=$C bash ferramentas/provar_final.sh leitura > "$Q/../leituras.txt" 2>&1; s=$?
+# 3 nucleos: com os 8, em 28/12 a carga foi a 160 e o sistema matou processos por falta de memoria
+JOGO=$C taskset -c 0-2 bash ferramentas/provar_final.sh leitura > "$Q/../leituras.txt" 2>&1; s=$?
 echo "$(date +%T) leituras $(ls "$Q"/*.saida | wc -l); reprovadas: $(for f in "$Q"/*.saida; do [ "$(cat "$f")" = 0 ] || basename "$f" .saida; done | tr '\n' ' ')"
 fim $s
 }

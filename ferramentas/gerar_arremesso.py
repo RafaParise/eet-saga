@@ -41,6 +41,10 @@ SABER = {1: 10, 2: 20, 3: 40, 4: 50}
 # lisos novos: a cor do martelo do mesmo degrau (z0hamt05 e 06): lamina, cabo, icone
 LISO_COR = {3: (17, 57, (125, 185, 215)), 4: (99, 92, (240, 180, 80))}
 FORCA = {1: 45, 2: 65, 3: 85, 4: 85}  # quanto o icone puxa para a cor
+MAIS = {1: 75, 2: 83, 3: 90}
+# onde a conta comum deixava o icone longe da figura na mao (cor_e_figura.py, P129, 28/12): cor, forca e se pinta so a lamina, deixando a madeira
+AJUSTE = {("adaga", FOGO): ((255, 255, 150), MAIS, 0), ("martelo", FOGO): (ELEMENTO[FOGO][3], MAIS, 0), ("martelo", GELO): ((101, 179, 247), MAIS, 0),
+          **{("lanca", x): (ELEMENTO[x][3], FORCA, 1) for x in ELEMENTO}}
 # tipo: letra, base, icone, icone do botao de arremesso, dado, soma do arremesso, soma de perto (None = municao ou dardo), lote
 FORMA = {"adaga": ("a", "uvdagg2", "bdidag04", "", "1d4", 0, 0, 10), "machado": ("x", "uvaxe2", "bdiaxe04", "bdtaxe04", "1d6", 1, 0, 10),
          "martelo": ("m", "uvhamm2", "bdiham04", "bdtham04", "1d4", 1, 1, 10), "lanca": ("l", "uvsper2", "isper04", "", "1d6", 0, 0, 10),
@@ -60,6 +64,12 @@ FAZ_LISO = {3: "leva um encantamento forte, que poucos ferreiros sabem repetir."
 FICHA = {"adaga": ("1d3", "Perfuração", 1, "Adaga", 3, 0), "machado": ("1d6", "Corte", 3, "Machado", 4, 0), "martelo": ("1d3", "Esmagamento", 2, "Martelo de Guerra", 6, 1),
          "lanca": ("1d6", "Perfuração", 6, "Lança", 5, 5)}
 LANCADOR = {"bala": "Funda", "flecha": "Arco", "virote": "Besta"}
+
+
+def tinta(t, e, x):
+    """os numeros do uv_pinta deste icone"""
+    rgb, forca, lamina = AJUSTE.get((t, x)) or (ELEMENTO[x][3] if x else LISO_COR[e][2], FORCA, 0)
+    return f"INT_VAR r = {rgb[0]} g = {rgb[1]} b = {rgb[2]} forca = {forca[e]}" + " lamina = 1" * lamina
 
 
 def novos():
@@ -164,7 +174,7 @@ def prateleiras(ls):
 
 FUNCOES = r"""
 // icone: puxa a paleta do desenho do jogo para a cor pedida; a parte colorida (o cabo, a pena) muda um terco. As cores 0 e 1 sao o fundo e a sombra
-DEFINE_ACTION_FUNCTION uv_pinta INT_VAR r = 0 g = 0 b = 0 forca = 50 STR_VAR de = ~~ para = ~~ BEGIN
+DEFINE_ACTION_FUNCTION uv_pinta INT_VAR r = 0 g = 0 b = 0 forca = 50 lamina = 0 STR_VAR de = ~~ para = ~~ BEGIN
   COPY_EXISTING ~%de%.bam~ ~override/%para%.bam~
     READ_ASCII 0 uv_ass (4)
     PATCH_IF ~%uv_ass%~ STR_EQ ~BAMC~ BEGIN READ_LONG 8 uv_tam DECOMPRESS_REPLACE_FILE 12 (SOURCE_SIZE - 12) uv_tam END
@@ -178,6 +188,7 @@ DEFINE_ACTION_FUNCTION uv_pinta INT_VAR r = 0 g = 0 b = 0 forca = 50 STR_VAR de 
       uv_max = uv_r > uv_g ? uv_r : uv_g  uv_max = uv_max > uv_b ? uv_max : uv_b
       uv_min = uv_r < uv_g ? uv_r : uv_g  uv_min = uv_min < uv_b ? uv_min : uv_b
       uv_f = uv_max - uv_min > 60 ? forca / 3 : forca
+      PATCH_IF lamina = 1 AND uv_r > uv_b + 20 BEGIN uv_f = 0 END // a madeira fica madeira
       uv_t = uv_luz * r / 150  uv_t = uv_t > 255 ? 255 : uv_t
       WRITE_BYTE (uv_o + 2) ((uv_r * (100 - uv_f) + uv_t * uv_f) / 100)
       uv_t = uv_luz * g / 150  uv_t = uv_t > 255 ? 255 : uv_t
@@ -239,7 +250,7 @@ def texto(prat):
         lam, cabo, rgb = (ELEMENTO[x][2], 0, ELEMENTO[x][3]) if x else LISO_COR[e]
         if t == "dardo":
             cabo = cabo or 48  # o dardo nao tem cor na mao: ganha a madeira
-        cor = f"INT_VAR r = {rgb[0]} g = {rgb[1]} b = {rgb[2]} forca = {FORCA[e]}"
+        cor = tinta(t, e, x)
         L.append(f"LAF uv_pinta {cor} STR_VAR de = ~{ico}~ para = ~{c}~ END")
         if bot:
             L.append(f"LAF uv_pinta {cor} STR_VAR de = ~{bot}~ para = ~{c}t~ END")

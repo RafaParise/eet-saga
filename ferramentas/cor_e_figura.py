@@ -349,6 +349,9 @@ def separa(achados, fichas, originais, achados_la, base=None, motivos=None, gran
             artes[tuple(f.get("arte", ()))].add(j)
     for t, n, l, d in achados:
         mot = ""
+        if t == "SÓ NA FIGURA" and l == "CB" and d == "cor maior":
+            motivo.append((t, n, l, d, "a seta armada na besta, na cor da munição (P295): o ícone é da besta sozinha"))
+            continue
         if t == "APAGADA":
             pass  # o BG:EE também apagou a cor de uns escudos e deixou o brilho: "de fábrica" esconderia o defeito. Só motivo escrito
         elif t == "ALTURA":

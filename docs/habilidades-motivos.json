@@ -38,5 +38,6 @@
  "spra303": "conserto do EE Fixpack: imunidade a mais projéteis da mesma família",
  "spdr501": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais",
  "spcl103": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais",
- "spcl231": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais"
+ "spcl231": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais",
+ "spcl721": "a munição na cor certa (P295 a P298) trouxe projéteis novos: a magia barra também os novos, para continuar barrando o que barrava (pc-linux, conferir_municao.py em 0)"
 }
