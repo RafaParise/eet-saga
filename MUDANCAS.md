@@ -2,6 +2,10 @@
 
 Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` seguido de número é o pedido em [PEDIDOS.md](PEDIDOS.md).
 
+## 28/12/2026
+
+- Correcoes_tlk: tira de so_se_houver a troca que o Univo pôs em duas listas (18a9254)
+
 ## 27/12/2026
 
 - Tarefa 3: cria docs/LEITURA-PROVA-1980.md (saida 0, 0 falta na escada)
