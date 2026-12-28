@@ -2,7 +2,7 @@
 """regras_na_final.py - P276: as regras do livro medidas em partida continuam como foram aceitas? (univo-core, 28/12/2026)
 
 Os medir_regras_*.py saem 0 quando MEDEM, mesmo diferente do livro. Aqui a diferença reprova, menos as de ACEITAS, cada uma com o motivo.
-Uso: python3 regras_na_final.py COPIA DESTINO --medida combate|vida|sorte [--so-comparar]
+Uso: python3 regras_na_final.py COPIA DESTINO --medida combate|vida|sorte|golpe|classe [--so-comparar]
 Saída 0 = igual ao livro ou diferença aceita; 1 = diferença nova; 2 = regra sem medida, ou a medição não acabou.
 """
 import argparse
@@ -19,7 +19,7 @@ ACEITAS = {  # começo da regra: motivo
     "salvamento 1 com +10": "o motor não dá falha automática no 1",
     "um nivel por vez": "o motor guarda a experiência inteira",
 }
-MINIMO = {"combate": 12, "vida": 10, "sorte": 6}  # linhas da última medição completa: menos que isso é regra que sumiu
+MINIMO = {"combate": 12, "vida": 10, "sorte": 6, "golpe": 7, "classe": 12}  # linhas da última medição completa: menos que isso é regra que sumiu
 
 
 def julgar(texto, medida):
