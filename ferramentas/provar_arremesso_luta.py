@@ -4,7 +4,7 @@
 Um guerreiro atira em 32 alvos parados, um de cada vez, quatro por tipo; a vida de todos sai do save:
   comum:    a arma comum no alvo comum (tem de ferir: prova que ela saiu da mao)       imune:    a comum em quem exige +3 (tem de dar ZERO)
   variante: a +3 de elemento em quem exige +3 (tem de ferir)                          elemento: a mesma em quem resiste a 100% de tudo, menos ao elemento dela (tem de ferir)
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_arremesso_luta.py COPIA DESTINO --base SAVE --equipe SAVE [--so-comparar]     (~6 min) Fotos em DESTINO/folha.png: uma linha por tipo, da variante.
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_arremesso_luta.py COPIA DESTINO --base SAVE --equipe SAVE [--tipos bf] [--ms 24000] [--so-comparar]     (~7 min os oito tipos; --tipos repete so um, ~1 min) Fotos em DESTINO/folha.png: uma linha por tipo, da variante.
 Saida 0 = tudo como a regra; 1 = diferente; 2 = a partida nao acabou.
 """
 import argparse
@@ -27,9 +27,9 @@ RESISTE = {"f": (0x59, 0x5E), "g": (0x5A, 0x5F), "e": (0x5B,), "a": (0x5C,)}  # 
 CASOS = ("comum", "imune", "variante", "elemento")
 
 
-def alvos():
-    """[(arquivo do alvo, tipo, caso, item atirado)], na ordem da partida"""
-    return [(f"uvmt{i * 4 + k:02d}", t, c, TIPOS[t][1 if k < 2 else 2]) for i, t in enumerate(TIPOS) for k, c in enumerate(CASOS)]
+def alvos(tipos="".join(TIPOS)):
+    """[(arquivo do alvo, tipo, caso, item atirado)], na ordem da partida; tipos = as letras a jogar"""
+    return [(f"uvmt{i * 4 + k:02d}", t, c, TIPOS[t][1 if k < 2 else 2]) for i, t in enumerate(TIPOS) for k, c in enumerate(CASOS) if t in tipos]
 
 
 def ficha_alvo(l, nome, caso, elemento):
@@ -47,7 +47,7 @@ def ficha_alvo(l, nome, caso, elemento):
     return bytes(b)
 
 
-def fases(lista):
+def fases(lista, ms=0):  # a funda erra mais: em 9 s nao acertou nenhuma (27/12)
     x, y = CAMPO
     da = lambda i, onde, q: [(500, E(f'ActionOverride("{EU}",GiveItemCreate("{i}",Myself,{q},0,0))')), (700, E(f'ActionOverride("{EU}",XEquipItem("{i}",Myself,{onde},EQUIP))'))]  # noqa: E731
     tira = lambda i: [(400, E(f'ActionOverride("{EU}",XEquipItem("{i}",Myself,-1,UNEQUIP))')), (400, E(f'ActionOverride("{EU}",DestroyItem("{i}"))'))]  # noqa: E731
@@ -62,7 +62,7 @@ def fases(lista):
             out += (tira(na_mao) if na_mao else []) + da(item, "SLOT_AMMO" if lancador else "SLOT_WEAPON", 40)
             na_mao = item
         out += [(800, E(f'ActionOverride(Player1,CreateCreature("{alvo}",[{x + 90}.{y}],0))')), (500, E(f'ActionOverride("{EU}",AttackReevaluate("{alvo}",3000))')), (400, E(f"MoveViewPoint([{x}.{y}],INSTANT)")),
-                (9000, f"uvLog('luta {i}.')"), (300, E(f'ActionOverride("{EU}",ClearActions(Myself))')), (700, E(f'ActionOverride("{alvo}",JumpToPoint([{pn.LONGE}]))'))]
+                (ms or (24000 if t == "b" else 9000), f"uvLog('luta {i}.')"), (300, E(f'ActionOverride("{EU}",ClearActions(Myself))')), (700, E(f'ActionOverride("{alvo}",JumpToPoint([{pn.LONGE}]))'))]
     return out + [(3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
 
@@ -102,8 +102,10 @@ def main(argv=None):
     ap.add_argument("--base", type=Path, default=p.BASE)
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--so-comparar", action="store_true")
+    ap.add_argument("--tipos", default="".join(TIPOS), help="letras dos tipos a jogar (a x m l d b f v)")
+    ap.add_argument("--ms", type=int, default=0, help="tempo de tiro em cada alvo (de fabrica 9000; a funda, 24000)")
     a = ap.parse_args(argv)
-    a.copia, lista = a.copia.resolve(), alvos()
+    a.copia, lista = a.copia.resolve(), alvos(a.tipos)
     if not a.so_comparar:
         l = gm.Leitor(a.copia)
         reg, molde = next(z for z in v.criados(v.gam_de(a.equipe).read_bytes()) if z[1][0x273] == 2)
@@ -117,7 +119,7 @@ def main(argv=None):
         try:
             for f, b in postos.items():
                 f.write_bytes(b)
-            for x in p.rodar(a.copia, a.destino, {"luta": fases(lista)}, {"luta": passos(lista)}, base=base, prazo=900)["luta"]:
+            for x in p.rodar(a.copia, a.destino, {"luta": fases(lista, a.ms)}, {"luta": passos(lista)}, base=base, prazo=900)["luta"]:
                 if x.startswith(("ERRO", "nao")):
                     print(x)
         finally:

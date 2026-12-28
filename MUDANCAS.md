@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P299 e P300 provados em partida na cópia
 - P285: os seis casos das ORDENS lidos no jogo, 109 de 110; conferidor lê as três partes ao mesmo tempo (55 para 43 s)
 - P184: dez missões que o diário não registra, conferidas no jogo (234)
 - Fila da leva: 1350 exige o 600, título do 1490, conferidor da dificuldade aceita as cópias do Norte

@@ -50,7 +50,7 @@ jogo)
   tem 1180 && TODAS="$TODAS inacabados-jogo"
   tem 1320 && TODAS="$TODAS bhaal-jogo"; tem 1330 && TODAS="$TODAS sarevok"; tem 1340 && TODAS="$TODAS alma"; tem 1370 && TODAS="$TODAS kits-livro"; tem 1380 && TODAS="$TODAS druida"; tem 1390 && TODAS="$TODAS aura"; tem 1420 && TODAS="$TODAS devolvidos"
   # 26/12: P35, P169, P175 e P180, que so tinham sido vistos em jogo na copia de quem escreveu
-  tem 2000 && TODAS="$TODAS compra-arremesso1 compra-arremesso2"
+  tem 2000 && TODAS="$TODAS compra-arremesso1 compra-arremesso2 luta-arremesso"
   tem 1650 && TODAS="$TODAS saida-convidado"  # 27/12: o convidado sai pelo botao da ficha; estava fora da lista
   tem 1310 && TODAS="$TODAS chefes-iwd"; tem 1440 && TODAS="$TODAS boo-jogo"; tem 1460 && TODAS="$TODAS foruns-jogo"; tem 1490 && TODAS="$TODAS sequenciadores"; tem 1510 && TODAS="$TODAS saidas-jogo"
   if [ "${1:-}" = lista ]; then # so diz os nomes das que ainda nao valem
@@ -128,6 +128,7 @@ jogo)
     # ~25 min, acima do limite de r(). A pasta leva a impressao digital: a fila nao repete grupo que ja deu 0, e o 0 de outra copia nao serve
     recrutaveis-nivel) folga; bash $F/provar_recrutaveis_fila.sh "$COPIA" "$Q/$n/$(cut -c1-12 "$Q/$n.digital")" > "$Q/$n.txt" 2>&1; echo $? > "$Q/$n.saida"; echo "$n: saida $(cat "$Q/$n.saida")"; [ "$(cat "$Q/$n.saida")" = 0 ] || ruim=1 ;;
     corpo-fica) rj corpo-fica python3 $F/provar_corpo_fica.py "$COPIA" "$Q/corpo-fica" --base "$BASE" --equipe "$HOME/.cache/eet-racas-equipe" ;;
+    luta-arremesso) rj luta-arremesso python3 $F/provar_arremesso_luta.py "$COPIA" "$Q/luta-arremesso" --base "$BASE" --equipe "$EQ" ;;
     soltos) rj soltos python3 $F/provar_compra.py "$COPIA" "$Q/soltos" --base "$BASE" --soltos ;;
     compra-arremesso1|compra-arremesso2) rj "$n" python3 $F/provar_compra.py "$COPIA" "$Q/$n" --base "$BASE" --arremesso "${n#compra-arremesso}" ;;
     hora) folga; timeout 5400 python3 $F/provar_uma_hora.py "$COPIA" "$Q/hora" --base "$BASE" --equipe "$EQ" > "$Q/hora.txt" 2>&1; echo $? > "$Q/hora.saida"; echo "hora: saida $(cat "$Q/hora.saida")"  # ~65 min: fora do "faltam"

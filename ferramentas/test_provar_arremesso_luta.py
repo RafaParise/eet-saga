@@ -13,6 +13,7 @@ class Livro:
 def test_alvos_cobrem_tipos_e_elementos():
     x = m.alvos()
     assert len(x) == 32 and len({n for n, *_ in x}) == 32
+    assert [(t, c) for _n, t, c, _i in m.alvos("b")] == [("b", c) for c in m.CASOS]
     assert {i[5:] for _n, _t, c, i in x if c == "elemento"} == set(m.RESISTE)
 
 
