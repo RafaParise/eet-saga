@@ -1430,6 +1430,13 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/protagonista/nelurmst.bcs~ @3
 COPY ~univo_eet/protagonista~ ~override~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P308 e P311: lanca de duas maos com 1d8+1 e arremesso a mao com o tipo de dano da propria arma, como no livro. Depois do 1980 e do 2000, que criam itens. Confere: armas_do_livro.py JOGO sai 0.
+BEGIN @1585 DESIGNATED 2070 LABEL ~univo_eet-armas-do-livro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/armas_do_livro.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

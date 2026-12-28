@@ -94,3 +94,17 @@ def test_o_minsc_da_equipe_e_nao_o_da_area_dele(tmp_path):
         g += x
     (tmp_path / "BALDUR.gam").write_bytes(g)
     assert m.convidado_vivo(tmp_path) == Counter(["NOSSO"])
+
+
+def test_instalado_cobra_as_pilhas_sem_trocar_nada(tmp_path, monkeypatch):
+    (tmp_path / "partida").mkdir()
+    (tmp_path / "partida" / "jogo.log").write_text("")
+    fora = (False, "", 128, 0)
+    vazio = viagem(bau=("A", "B", "X"))  # as pilhas sumiram
+    monkeypatch.setattr(m.cap.v, "ultimo", lambda x: x.name)
+    monkeypatch.setattr(m, "ler", lambda s: ANTES if s == "antes" else dois(fora, fora))
+    monkeypatch.setattr(m, "mochilas", lambda s: vazio)
+    monkeypatch.setattr(m, "jogar", lambda *a: None)
+    monkeypatch.setattr(m, "com_conserto", lambda c: 1 / 0)
+    assert m.main([str(tmp_path), str(tmp_path)]) == 0  # sem a opcao, so aviso
+    assert m.main([str(tmp_path), str(tmp_path), "--instalado"]) == 1

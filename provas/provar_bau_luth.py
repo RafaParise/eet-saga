@@ -20,6 +20,9 @@ import roteiro_consertado as rc
 import provar_compra as co  # noqa: E402
 import provar_passagem as pas  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).with_name("univo_vidente")))
+import instalar  # noqa: E402
+
 E, v = t.r.eval_, t.v
 LIB = Path(__file__).with_name("univo_vidente") / "lib"
 DADOS = [("AROW02", 40), ("WAND02", 3), ("POTN08", 5), ("BAG02", 0), ("BAG03", 0)]
@@ -118,7 +121,8 @@ def julgar(x):
     quem = nosso(a["heroi"])
     if {k[0] for k in quem} != NOSSOS:
         return [f"SEM PROVA: o heroi nao recebeu {sorted(NOSSOS - {k[0] for k in quem})}"]
-    ruim = [f"nao entrou no bau: {k[0]}" for k in sorted(quem) if k[0] in {z[0] for z in g["heroi"]}]
+    # a tela nao oferece bolsa neste tipo de loja (medido em 27/12, DESENHO.md): ela fica com o heroi, inteira; quem a recolhe e a conversa do Luth (provar_luth_1281, provar_cais)
+    ruim = [f"nao entrou no bau: {k[0]}" for k in sorted(quem) if k[0] + ".STO" not in DENTRO and k[0] in {z[0] for z in g["heroi"]}]
     ruim += [f"mudou dentro do bau: {k} virou {[z for z in g['bau'] if z[0] == k[0]]}" for k in sorted(quem) if k[0] not in {z[0] for z in g["heroi"]} and not no_bau(k, g["bau"])]
     ruim += [f"saiu diferente: {k} virou {[z for z in d['heroi'] if z[0] == k[0]]}" for k in sorted(quem) if k not in d["heroi"]]
     ruim += [f"a bolsa {n} tinha {dict(b or {})} e tem {dict(x[p]['bolsas'][n] or {})} ({p})" for n, b in a["bolsas"].items() for p in ("guardou", "tirou") if x[p]["bolsas"][n] != b]
@@ -147,7 +151,7 @@ def main(argv=None):
             sav.write_bytes(pas.por_no_sav(sav.read_bytes(), n, pas.encher(l.ler(n[:-4].lower(), "sto"), itens)))
         tph = a.destino / "bau.tph"
         tph.write_text("OUTER_SPRINT uv_bau_nome ~Baú do Luth~\n" + (LIB / "bau.tph").read_text(encoding="utf-8"), encoding="utf-8")
-        novos = {n: b for n, (b, _t) in rc.consertar(a.copia, tph, (), outros=("uvbau1.sto", "uvbau2.sto"), juntos=("bag04.sto",)).items()}
+        novos = {} if instalar.ja_tem(a.copia) else {n: b for n, (b, _t) in rc.consertar(a.copia, tph, (), outros=("uvbau1.sto", "uvbau2.sto"), juntos=("bag04.sto",)).items()}
         original = md.le(menu)
         try:
             for n, b in novos.items():

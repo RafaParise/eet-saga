@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""balanco_armas.py - P308 a P314: por pericia e por jogo da saga, que armas se alcancam, e quanto cada tipo de dano perde nos inimigos (so le).
+
+Alcance: da area seguem-se criaturas, conversas, roteiros, lojas e recipientes (nomes entre aspas nas acoes e nos roteiros); so area nao se segue, para um jogo nao vazar no outro.
+Arma = item de pericia 89 a 115 (fora os estilos) que se larga. Encanto = 0x60. Dano = media dos dados do golpe + bonus + dano extra (efeito 12) vezes a chance.
+Resistencia = ficha + o que a criatura veste (efeitos 86 a 89). Inimigo = lealdade 200 ou mais, com experiencia.
+Uso: python3 ferramentas/balanco_armas.py JOGO [--bases | --armas [PERICIA] | --resistencias [--lista TIPO] | --json ARQ]   (~40 s)
+"""
+import argparse
+import collections
+import json
+import re
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from arremesso_variantes import JOGOS, jogo_da_area  # noqa: E402
+from lojas_itens import Leitor, ler_sto, res  # noqa: E402
+
+PERICIAS = {89: "bastarda", 90: "longa", 91: "curta", 92: "machado", 93: "duas maos", 94: "katana", 95: "cimitarra/wak/ninja", 96: "adaga", 97: "martelo", 98: "lanca",
+            99: "alabarda", 100: "mangual/estrela", 101: "maca", 102: "cajado", 103: "besta", 104: "arco longo", 105: "arco curto", 106: "dardo", 107: "funda", 115: "clava"}
+TIPO_DANO = {0: "-", 1: "perf", 2: "esm", 3: "corte", 4: "dist", 5: "punho", 6: "perf/esm", 7: "perf/corte", 8: "esm/corte", 9: "dist esm"}
+RES = {"corte": (0x60, 86), "esm": (0x61, 87), "perf": (0x62, 88), "dist": (0x63, 89)}
+# roteiros da saga inteira (rodam em todo lugar) e os de loja do Norte: seguidos, levariam as armas de um jogo aos outros
+GERAIS = {"baldur", "baldur25", "bdbaldur", "uvnorte", "uvnortc", "k#famrem", "k#famsum"}
+ASPAS = re.compile(rb'"([A-Za-z0-9_#\-!~\']{2,8})"')
+
+
+def efeitos(d, o, n):
+    for i in range(n):
+        p = o + 0x30 * i
+        if p + 0x30 <= len(d):
+            op, = struct.unpack_from("<H", d, p)
+            p1, p2 = struct.unpack_from("<iI", d, p + 4)
+            yield op, p1, p2, d[p + 0x0C], d[p + 0x12], d[p + 0x13], struct.unpack_from("<II", d, p + 0x1C)
+
+
+def arma(d):
+    """dados de um ITM que e arma, ou None"""
+    if d[:4] != b"ITM " or len(d) < 0x72 or d[0x31] not in PERICIAS:
+        return None
+    flags, cat = struct.unpack_from("<IH", d, 0x18)
+    enc, o, n, oe, ini, q = struct.unpack_from("<IIHIHH", d, 0x60)
+    golpes = []
+    for i in range(n):
+        p = o + 0x38 * i
+        if p + 0x38 > len(d) or d[p] not in (1, 2, 4):
+            continue
+        thac0, lados = struct.unpack_from("<hB", d, p + 0x14)
+        bonus, tipo, nf, k = struct.unpack_from("<hHHH", d, p + 0x1A)
+        extra = sum((p1 + a * (b + 1) / 2) * max(0, c - e + 1) / 100 for op, p1, _, _, c, e, (a, b) in efeitos(d, oe + 0x30 * k, nf) if op == 12 and p1 >= 0)
+        golpes.append({"modo": {1: "corpo", 2: "arremesso", 4: "lancador"}[d[p]], "dado": f"{d[p + 0x18]}d{lados}{bonus:+d}", "tipo": TIPO_DANO.get(tipo, str(tipo)), "vel": d[p + 0x12],
+                       "alcance": struct.unpack_from("<H", d, p + 0x0E)[0], "thac0": thac0, "dano": round(d[p + 0x18] * (lados + 1) / 2 + bonus + extra, 1), "efeitos": nf, "forca": struct.unpack_from("<I", d, p + 0x26)[0] & 1})
+    if not golpes:
+        return None
+    return {"pericia": d[0x31], "enc": enc, "duas": bool(flags & 2), "larga": bool(flags & 4), "cat": cat, "peso": struct.unpack_from("<I", d, 0x4C)[0], "vestir": q, "golpes": golpes}
+
+
+def resistencias(l, d, cache):
+    """{tipo: resistencia} da ficha mais o que veste"""
+    r = {t: struct.unpack_from("<b", d, p)[0] for t, (p, _) in RES.items()}
+    slots, itens = struct.unpack_from("<I", d, 0x2B8)[0], struct.unpack_from("<I", d, 0x2BC)[0]
+    por_op = {op: t for t, (_, op) in RES.items()}
+    for s in list(range(0, 21)):
+        if slots + 2 * s + 2 > len(d) or 9 <= s <= 12:  # armas: so a que estiver na mao, e varia
+            continue
+        k, = struct.unpack_from("<h", d, slots + 2 * s)
+        if k < 0 or itens + 20 * k + 8 > len(d):
+            continue
+        n = res(d[itens + 20 * k:itens + 20 * k + 8])
+        if n not in cache:
+            b = l.ler(n, "itm")
+            cache[n] = []
+            if b[:4] == b"ITM " and len(b) >= 0x72:
+                oe, ini, q = struct.unpack_from("<IHH", b, 0x6A)
+                cache[n] = [(por_op[op], p1, p2) for op, p1, p2, *_ in efeitos(b, oe + 0x30 * ini, q) if op in por_op]
+        for t, p1, p2 in cache[n]:
+            r[t] = p1 if p2 == 1 else r[t] + p1
+    return {t: max(-100, min(100, v)) for t, v in r.items()}
+
+
+def alcance(l):
+    """{jogo: {tipo: {nome}}} seguindo os nomes a partir das areas de cada jogo"""
+    tem = {e: set(l.nomes(e)) for e in ("itm", "cre", "sto", "dlg", "bcs")}
+    lido = {}
+
+    def filhos(n, e):
+        if (n, e) in lido:
+            return lido[n, e]
+        d, f = l.ler(n, e), set()
+        if e == "cre" and d[:8] == b"CRE V1.0":
+            o, q = struct.unpack_from("<II", d, 0x2BC)
+            f |= {(res(d[o + 20 * k:o + 20 * k + 8]), "itm") for k in range(q)} | {(res(d[0x2CC:0x2D4]), "dlg")}
+            f |= {(res(d[p:p + 8]), "bcs") for p in range(0x248, 0x270, 8)}
+        elif e == "sto" and d[:8] == b"STORV1.0":
+            f |= {(i, "itm") for i, _, _ in ler_sto(d)[2]}
+        elif e in ("dlg", "bcs"):
+            for x in ASPAS.findall(d):
+                x = x.decode("latin-1").lower()
+                f |= {(x, t) for t in ("itm", "cre", "sto") if x in tem[t]}
+        f = set() if n in GERAIS and e == "bcs" else f
+        lido[n, e] = {(n, t) for n, t in f if n in tem[t]}
+        return lido[n, e]
+
+    out = {}
+    por_jogo = collections.defaultdict(list)
+    for a in l.nomes("are"):
+        por_jogo[jogo_da_area(a)].append(a)
+    for j in JOGOS:
+        fila = set()
+        for a in por_jogo.get(j, ()):
+            d = l.ler(a, "are")
+            if d[:8] != b"AREAV1.0":
+                continue
+            o, q = struct.unpack_from("<IH", d, 0x54)
+            for k in range(q):
+                p = o + 0x110 * k
+                fila |= {(res(d[p + 0x80:p + 0x88]), "cre"), (res(d[p + 0x48:p + 0x50]), "dlg")} | {(res(d[x:x + 8]), "bcs") for x in range(p + 0x50, p + 0x80, 8)}
+            q, = struct.unpack_from("<H", d, 0x76)
+            o, = struct.unpack_from("<I", d, 0x78)
+            fila |= {(res(d[o + 20 * k:o + 20 * k + 8]), "itm") for k in range(q)} | {(res(d[0x94:0x9C]), "bcs"), (a, "bcs")}
+        fila = {(n, t) for n, t in fila if n in tem[t]}
+        visto = set(fila)
+        while fila:
+            novos = set().union(*(filhos(n, t) for n, t in fila if t != "itm")) - visto
+            visto |= novos
+            fila = novos
+        out[j] = {t: {n for n, u in visto if u == t} for t in tem}
+    return out
+
+
+def medir(pasta):
+    l = Leitor(pasta)
+    alc, armas, cache = alcance(l), {}, {}
+    for n in l.nomes("itm"):
+        d = l.ler(n, "itm")
+        if (x := arma(d)) and x["larga"]:
+            g, i = struct.unpack_from("<ii", d, 8)
+            x["nome"] = l.txt(i) or l.txt(g)
+            armas[n] = x
+    inimigos = collections.defaultdict(dict)
+    for j, t in alc.items():
+        for n in t["cre"]:
+            d = l.ler(n, "cre")
+            if d[:8] == b"CRE V1.0" and d[0x270] >= 200 and struct.unpack_from("<I", d, 0x14)[0]:
+                inimigos[j][n] = {"nome": l.txt(struct.unpack_from("<i", d, 8)[0]), "raca": d[0x272], "res": resistencias(l, d, cache)}
+    return {"armas": armas, "alcance": {j: sorted(t["itm"] & set(armas)) for j, t in alc.items()}, "inimigos": inimigos}
+
+
+def por_pericia(m):
+    """[(pericia, {jogo: (quantas magicas, maior encanto, melhor dano)})]"""
+    out = []
+    for p, nome in PERICIAS.items():
+        x = {}
+        for j in JOGOS:
+            v = [m["armas"][n] for n in m["alcance"][j] if m["armas"][n]["pericia"] == p]
+            mag = {(a["nome"]) for a in v if a["enc"]}
+            x[j] = (len(mag), max((a["enc"] for a in v), default=0), max((g["dano"] for a in v for g in a["golpes"]), default=0))
+        out.append((nome, x))
+    return out
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("jogo", help="pasta do jogo, ou o .json de --json")
+    a.add_argument("--bases", action="store_true")
+    a.add_argument("--armas", nargs="?", const="")
+    a.add_argument("--resistencias", action="store_true")
+    a.add_argument("--lista")
+    a.add_argument("--json")
+    a = a.parse_args(argv)
+    m = json.loads(Path(a.jogo).read_text()) if a.jogo.endswith(".json") else medir(a.jogo)
+    if a.json:
+        Path(a.json).write_text(json.dumps(m, ensure_ascii=False))
+    if a.bases:
+        for p, nome in PERICIAS.items():
+            v = [(n, x) for n, x in m["armas"].items() if x["pericia"] == p and not x["enc"]]
+            for n, x in v:
+                print(f"{nome:20}{n:9}{x['nome'][:30]:31}{'2 maos ' if x['duas'] else ''}" + " | ".join(f"{g['modo']} {g['dado']} {g['tipo']} vel {g['vel']} alc {g['alcance']}" for g in x["golpes"]))
+    if a.armas is not None and a.armas == "":
+        print(f"{'magicas (quantas/maior encanto/maior dano)':22}" + "".join(f"{j[:14]:>17}" for j in JOGOS))
+        for nome, x in por_pericia(m):
+            print(f"{nome:22}" + "".join("{:>17}".format("{}/+{}/{}".format(*x[j])) for j in JOGOS))
+    elif a.armas:
+        for j in JOGOS:
+            for n in m["alcance"][j]:
+                x = m["armas"][n]
+                if PERICIAS[x["pericia"]].startswith(a.armas) and x["enc"]:
+                    print(f"{j:16}{n:9}+{x['enc']} {x['nome'][:44]:45}" + " | ".join(f"{g['dado']} {g['tipo']} (medio {g['dano']}) thac0 {g['thac0']:+d} ef {g['efeitos']}" for g in x["golpes"]) + f" vestir {x['vestir']}")
+    if a.resistencias:
+        print(f"{'jogo':18}{'inimigos':>9}" + "".join(f"{t + ': media, >=50, >=90':>28}" for t in RES))
+        for j in JOGOS:
+            v = [i["res"] for i in m["inimigos"].get(j, {}).values()]
+            if v:
+                print(f"{j:18}{len(v):>9}" + "".join("{:>28}".format(f"{sum(r[t] for r in v) / len(v):.1f}%, {100 * sum(r[t] >= 50 for r in v) / len(v):.0f}%, {100 * sum(r[t] >= 90 for r in v) / len(v):.0f}%") for t in RES))
+    if a.lista:
+        c = collections.Counter()
+        for j in JOGOS:
+            for i in m["inimigos"].get(j, {}).values():
+                if i["res"][a.lista] >= 50:
+                    c[i["nome"], i["res"][a.lista]] += 1
+        for (n, r), q in c.most_common(60):
+            print(f"{q:4} {r:4}% {n}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

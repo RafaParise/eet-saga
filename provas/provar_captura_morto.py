@@ -5,9 +5,9 @@ Seis na equipe, Minsc e Coran convidados. Na BD6100, onde a captura acontece, mo
 (bd_finale = 5). Depois: masmorra (AR0602), Passeio (AR0700, com a cena da saida pulada pelo console), salva, recarrega e salva de novo.
 Tem de ser na BD6100: o bau invisivel K#ImportContainer, que recolhe as mochilas, so existe nela e na AR0602; em Candlekeep o roteiro nao acha onde guardar (28/12). E so o UVT4 leva nome de prova:
 o roteiro deixa seguir viagem quem se chama None, como os criados do Rafael, e tira do mundo quem tem outro nome.
-Com --consertado, o chao_da_captura.tph entra so durante a partida; sem ele a pilha some, e isso e so aviso.
-Uso: python3 provar_captura_morto.py COPIA DESTINO [--consertado] [--so-comparar]      ~5 min
-Saida 0 = mortos iguais, mochilas dos vivos inteiras no Passeio, nada dobra nem some ao recarregar (com --consertado, as pilhas tambem); 1 = algo diferente; 2 = sem prova
+Com --consertado, o chao_da_captura.tph entra so durante a partida; sem ele a pilha some, e isso e so aviso. Com --instalado (o componente 2035 ja na copia) nada e trocado, e a pilha que sumir reprova.
+Uso: python3 provar_captura_morto.py COPIA DESTINO [--consertado | --instalado] [--so-comparar]      ~5 min
+Saida 0 = mortos iguais, mochilas dos vivos inteiras no Passeio, nada dobra nem some ao recarregar (com --consertado ou --instalado, as pilhas tambem); 1 = algo diferente; 2 = sem prova
 """
 import argparse
 import contextlib
@@ -191,8 +191,12 @@ def main(argv=None):
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--consertado", action="store_true")
+    ap.add_argument("--instalado", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     o = ap.parse_args(argv)
+    if o.consertado and o.instalado:
+        ap.error("--consertado poe o conserto so na partida; --instalado cobra o que a copia ja tem: um ou outro")
+    cobra = o.consertado or o.instalado
     if not o.so_comparar:
         with com_conserto(o.copia.resolve()) if o.consertado else contextlib.nullcontext():
             jogar(o.copia, o.destino)
@@ -209,8 +213,8 @@ def main(argv=None):
     print("---- mortos\nantes", a, "\nbg2", z)
     m = mochilas(s)
     print("---- mochilas\nMinsc", dict(m["convidado"]), "\nPasseio", {b: sum(x.values()) for b, x in no(m["passeio"], DESTINO_CHAO).items()})
-    ruim = comparar(a, z) + (pilhas(ler(s["passeio"])) + pilhas(ler(s["recarga"])) if o.consertado else []) + comparar_mochilas(m, o.consertado)
-    if not o.consertado and not any(sum(x[q] for x in z["chao"].values()) for q in MARCA):
+    ruim = comparar(a, z) + (pilhas(ler(s["passeio"])) + pilhas(ler(s["recarga"])) if cobra else []) + comparar_mochilas(m, cobra)
+    if not cobra and not any(sum(x[q] for x in z["chao"].values()) for q in MARCA):
         print("AVISO: as pilhas dos dois sumiram do chao na passagem")
     print(*ruim or ["mortos iguais, mochilas inteiras no Passeio, e recarregar nao muda nada"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))

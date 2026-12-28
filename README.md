@@ -429,12 +429,12 @@ Ainda sem lugar nas seções acima.
 - P305 📋 O preconceito de raça nunca tira do personagem registro de diário, conversa, missão ou informação: só acrescenta o comentário maldoso, com base na história e no contexto do mundo
 - P306 📋 Ninguém repete a mesma frase: a cada conversa a pessoa diz o que ainda não disse, até uma frase final que mostra que não tem mais nada a contar nem registro a dar; hoje as falas saem por sorteio e é preciso insistir
 - P307 📋 Quem só tem registros de diário e informações que o personagem já obteve com outra pessoa vai direto para a frase genérica de que não quer conversar
-- P308 📋 Dados de base de todas as armas conforme os livros, revisando lança, bastarda, clava, maça, alabarda, lança de arremesso e as demais (as citadas são exemplo): dado, dado contra grandes, velocidade, tipo de dano, mãos e regra especial (bastarda em duas mãos, lança contra carga)
-- P309 📋 Itens mágicos equilibrados por tipo de arma: 5 pontos em qualquer perícia (clava, lança, bastarda, maça, alabarda são exemplos) tem de valer a pena na saga inteira, não só a espada longa
-- P310 📋 Resistência a dano perfurante (e a cortante e contundente) dos monstros revisada pelos livros, porque lança e outras perfurantes só levam desvantagem
-- P311 📋 Martelo de arremesso com dano de esmagamento; machado de arremesso com o tipo de dano do livro (corte, ou perfurante se a regra der)
+- P308 🔨 Dados de base de todas as armas conforme os livros, revisando lança, bastarda, clava, maça, alabarda, lança de arremesso e as demais (as citadas são exemplo): dado, dado contra grandes, velocidade, tipo de dano, mãos e regra especial (bastarda em duas mãos, lança contra carga)
+- P309 🔨 Itens mágicos equilibrados por tipo de arma: 5 pontos em qualquer perícia (clava, lança, bastarda, maça, alabarda são exemplos) tem de valer a pena na saga inteira, não só a espada longa
+- P310 🔨 Resistência a dano perfurante (e a cortante e contundente) dos monstros revisada pelos livros, porque lança e outras perfurantes só levam desvantagem
+- P311 🔨 Martelo de arremesso com dano de esmagamento; machado de arremesso com o tipo de dano do livro (corte, ou perfurante se a regra der)
 - P312 📋 Martelo de duas mãos no jogo
-- P313 📋 Estilos de luta equilibrados pelos livros: arma única que compense não usar escudo, duas armas que preste antes do nível 3, duas mãos revisado (lança e alabarda), e escudo deixando de ser obrigatório
+- P313 🔨 Estilos de luta equilibrados pelos livros: arma única que compense não usar escudo, duas armas que preste antes do nível 3, duas mãos revisado (lança e alabarda), e escudo deixando de ser obrigatório
 - P314 📋 Montar a equipe do jeito que quiser: com qualquer classe e qualquer arma dá para vencer a saga
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
@@ -443,6 +443,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2030: No Trono de Bhaal, o Espírito do Destino também traz os companheiros do Baldur's Gate 1 e de Dragonspear
 - Componente 2035: Na captura do fim de Dragonspear, o que ficou no chão vai com a equipe em vez de sumir
 - Componente 2060: Quem vem conversar com a equipe vai até o protagonista, e não até o primeiro que encontrar
+- Componente 2070: Lanças com o dado de duas mãos do livro, e arma arremessada à mão que corta, esmaga ou perfura como a própria arma
 
 # Por dentro do projeto
 
@@ -457,9 +458,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 314 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 157 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 158 componentes, um a um |
 
-Em números: 608 programas em Python e 2135 testes automáticos.
+Em números: 610 programas em Python e 2142 testes automáticos.
 
 ## Como o trabalho é conferido
 

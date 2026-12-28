@@ -1,14 +1,16 @@
 // chao_da_captura.tph - PROTOTIPO, so em copia (P51, P283; univo-core, 28/12/2026): na captura (Dragonspear > Baldur's Gate 2) o que esta no chao vai com a equipe.
-// Defeito: quem morre larga tudo no chao; a passagem (K#TELBGT) leva a mochila dos vivos para o bau do palacio e esquece as pilhas. Morto dos seis e convidado morto perdem tudo igual (provar_captura_morto.py).
-// O jogo original faz certo na outra passagem: CUT100A (Shadows of Amn > Throne of Bhaal) chama MoveToCampaign("ToB") e, na linha seguinte, CopyGroundPilesTo("ar4000",[1116.1805]).
-// Conserto: a mesma acao, no mesmo lugar do roteiro. O K#ImportContainer do AR0602 e invisivel, e o univo_eet leva o que ha nele ao bau de escombros UVESCOMB do AR0700 (2744.906): as pilhas vao para o lado dele. Nada mais muda. Idempotente. Prova: provar_captura_morto.py --consertado
+// Defeito: quem morre larga tudo no chao, e o K#TELBGT avanca o relogio um mes ANTES da passagem. O motor apaga toda pilha do chao quando passa mais de um dia (CGameContainer::CompressTime, lido no
+// executavel): morto dos seis e convidado morto perdem tudo igual (provar_captura_morto.py).
+// Conserto: antes do mes passar, as pilhas da BD6100 vao para dentro do bau invisivel K#ImportContainer, que ja leva as mochilas dos vivos: BD6100 > AR0602 > bau de escombros UVESCOMB do Passeio.
+// [96.42] e um ponto dentro dele: CopyGroundPilesTo junta ao recipiente que cobre o ponto (CGameArea::GetGroundPile). A 1a versao copiava depois do MoveToCampaign, com as pilhas ja apagadas (reprovou 28/12).
+// Nada mais muda. Idempotente. Prova: provar_captura_morto.py --consertado
 ACTION_IF FILE_EXISTS_IN_GAME ~K#TELBGT.bcs~ BEGIN
   COPY_EXISTING ~K#TELBGT.bcs~ ~override~
     DECOMPILE_AND_PATCH BEGIN
       PATCH_IF INDEX_BUFFER (CASE_INSENSITIVE ~CopyGroundPilesTo~) < 0 BEGIN
-        COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~MoveToCampaign("SoA")~ uv_n
-        PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~chao_da_captura: K#TELBGT tem %uv_n% passagens, esperava 1~ END
-        REPLACE_TEXTUALLY CASE_INSENSITIVE ~MoveToCampaign("SoA")~ ~MoveToCampaign("SoA") CopyGroundPilesTo("AR0700",[2744.906])~
+        COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~AdvanceTime(ONE_MONTH)~ uv_n
+        PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~chao_da_captura: K#TELBGT avanca o mes %uv_n% vezes, esperava 1~ END
+        REPLACE_TEXTUALLY CASE_INSENSITIVE ~AdvanceTime(ONE_MONTH)~ ~CopyGroundPilesTo("BD6100",[96.42]) AdvanceTime(ONE_MONTH)~
       END
     END
   BUT_ONLY

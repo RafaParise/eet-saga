@@ -39,5 +39,12 @@ def cena(tirou=None, bolsas_entram=True):
 
 def test_julgar():
     assert p.julgar(cena()) == []
-    assert p.julgar(cena(bolsas_entram=False)) == ["nao entrou no bau: BAG02", "nao entrou no bau: BAG03"]
+    assert p.julgar(cena(bolsas_entram=False)) == []  # a tela nao oferece bolsa: ela fica com o heroi
+    sumiu, vazou, ficou = (cena(bolsas_entram=False) for _ in range(3))
+    sumiu["guardou"]["heroi"] = collections.Counter()
+    assert any("BAG02" in r for r in p.julgar(sumiu))
+    vazou["tirou"]["bolsas"] = {n: {} for n in p.DENTRO}
+    assert any("BAG02" in r for r in p.julgar(vazou))
+    ficou["guardou"]["heroi"][("WAND02", 3, 0, 0, 0)] += 1
+    assert p.julgar(ficou) == ["nao entrou no bau: WAND02"]
     assert any("AROW02" in r for r in p.julgar(cena(tirou=[("AROW02", 1, 0, 0, 0)])))

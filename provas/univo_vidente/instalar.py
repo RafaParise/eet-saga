@@ -33,10 +33,19 @@ FORA = ("passagem_so_com_a_equipe.tph", "cenas_sem_brecha.tph", "vitoria_no_hjol
 ROTEIROS = ("bg1001", "ar0406", "id0000", "iw0000", "iw1000", "iw1100", "iw6300", "iwto1000", "iwtoeet", "idto1006", "idshcut1", "iwshcut1", "id2000", "fciwdelm", "idtoeet", "idlu2109", "id1105", "id9603", "id2109", "id1100", *(f"id10{n:02d}" for n in range(17)))
 
 
+
+def ja_tem(jogo):
+    """o univo_vidente ja esta instalado neste jogo (pelo WeiDU de verdade: luth_na_copia.py)"""
+    log = Path(jogo) / "WeiDU.log"
+    return log.is_file() and any(x.lower().startswith("~univo_vidente/") for x in log.read_text(encoding="utf-8", errors="replace").splitlines())
+
+
 @contextmanager
 def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg", "id1006.are", "iw1000.are", "pdialog.2da", "fciwdelm.cre", "hjollder.cre", "m_uvlivp.lua", "xplevel.2da", "scrl2l.itm"), vezes=1):
     """da a pasta do jogo minimo com o mod instalado; as mudancas estao em override/ e lang/pt_BR/dialog.tlk"""
     jogo, t = Path(jogo), Path(tmp)
+    if ja_tem(jogo):  # os .itm e .sto do rascunho sao atalhos: instalar de novo gravaria atraves deles, dentro do jogo (28/12)
+        raise RuntimeError(f"{jogo} ja tem o univo_vidente: instalar por cima mudaria o jogo")
     for d in ("override", "lang/pt_BR", "lang/en_US"):  # sem a en_US o WeiDU nao reconhece o jogo
         (t / d).mkdir(parents=True)
     shutil.copy(jogo / "chitin.key", t)
@@ -67,6 +76,9 @@ def na_copia(copia, tmp, **k):
     copia = Path(copia)
     if not copia.resolve().name.startswith("_prova"):
         raise SystemExit("so em copia _prova-*")
+    if ja_tem(copia):  # prova o que o WeiDU instalou, sem por nem tirar nada
+        yield set()
+        return
     ov = copia / "override"
     ha = {p.name.lower(): p for p in ov.iterdir()}
     with instalado(copia, tmp, **k) as t:
