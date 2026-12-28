@@ -1,88 +1,88 @@
-# Auditoria da versão final (27/12/2026 17h55)
+# Auditoria da versão final (28/12/2026 05h49)
 Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi feita numa cópia idêntica ao jogo de agora.
 
-## Leituras: 84 de 84
+## Leituras: 82 de 84
 | O quê | Resultado | Detalhe |
 |---|---|---|
-| telas-iwd2 | passou |  |
+| vozes-feitico | passou |  |
 | vozes | passou |  |
+| vozes-iwd2 | passou |  |
 | arsenal | passou |  |
 | racas-tabela | passou |  |
+| mapa-leitura | passou |  |
+| acertos | passou |  |
 | recrutas | passou |  |
+| lojas | passou |  |
+| defeitos | passou |  |
+| magias | passou |  |
+| kits-iwd2 | passou |  |
+| retratos | passou |  |
+| wiki | passou |  |
+| universo | passou |  |
+| fichas | passou |  |
+| iwd2 | passou |  |
+| itens-iwd | passou |  |
+| telas-iwd2 | **NÃO** |  |
+| campos | passou |  |
+| oficio | passou |  |
+| referencias | passou |  |
 | criaturas-iwd | passou |  |
-| vozes-feitico | passou |  |
+| flecha | passou |  |
 | sons | passou |  |
 | corpo-volta | passou |  |
-| magias | passou |  |
-| retratos | passou |  |
-| flecha | passou |  |
-| wiki | passou |  |
-| iwd2 | passou |  |
-| fichas | passou |  |
-| acertos | passou |  |
-| vozes-iwd2 | passou |  |
-| mapa-leitura | passou |  |
-| campos | passou |  |
-| universo | passou |  |
-| itens-iwd | passou |  |
-| referencias | passou |  |
-| defeitos | passou |  |
-| kits-iwd2 | passou |  |
 | unicos | passou |  |
-| lojas | passou |  |
-| oficio | passou |  |
 | corpos-racas | passou |  |
-| nomes | passou |  |
 | textos | passou |  |
+| nomes | passou |  |
 | ingles | passou |  |
 | mao | passou |  |
 | aihonen | passou |  |
 | cancoes-leitura | passou |  |
 | golpes | passou |  |
-| itens-texto | passou |  |
 | gigantes | passou |  |
+| itens-texto | passou |  |
+| dificuldade | passou |  |
+| ocultos | passou |  |
+| habilidades | passou |  |
+| baus | passou |  |
 | nome-bolsa | passou |  |
 | manual | passou |  |
-| sem-versao-2 | passou |  |
-| habilidades | passou |  |
-| ocultos | passou |  |
-| sequenciador-linhas | passou |  |
-| boo | passou |  |
-| faixas | passou |  |
-| poderes | passou |  |
-| conhecidos | passou |  |
 | historia | passou |  |
 | cor-figura | passou |  |
-| dificuldade | passou |  |
-| templos-iwd | passou |  |
-| mapas | passou |  |
-| alto-nivel | passou |  |
-| magos | passou |  |
+| boo | passou |  |
 | saidas | passou |  |
-| sem-versao | passou |  |
-| salvaguarda | passou |  |
-| sorteio | passou |  |
-| sem-versao-3 | passou |  |
-| combinacoes | passou |  |
-| livros | passou |  |
-| baus | passou |  |
-| blocos | passou |  |
-| sem-versao-4 | passou |  |
-| bandos | passou |  |
-| fontes | passou |  |
-| regras-livro | passou |  |
-| feiticos-iguais | passou |  |
-| restos-relatos | passou |  |
-| inacabados | passou |  |
-| diario | passou |  |
-| livros-saga | passou |  |
-| foruns | passou |  |
-| conversas-familiar | passou |  |
-| passagens | passou |  |
-| missoes | passou |  |
-| tinta-itens | passou |  |
+| alto-nivel | passou |  |
 | presos | passou |  |
 | decididos | passou |  |
+| poderes | passou |  |
+| diario | passou |  |
+| faixas | passou |  |
+| fontes | passou |  |
+| sem-versao-2 | passou |  |
+| sem-versao-3 | passou |  |
+| sequenciador-linhas | passou |  |
+| sem-versao-4 | passou |  |
+| sem-versao | passou |  |
+| templos-iwd | passou |  |
+| blocos | passou |  |
+| inacabados | passou |  |
+| foruns | passou |  |
+| magos | passou |  |
+| restos-relatos | passou |  |
+| salvaguarda | passou |  |
+| sorteio | passou |  |
+| regras-livro | passou |  |
+| conhecidos | passou |  |
+| conversas-familiar | passou |  |
+| bandos | passou |  |
+| missoes | **NÃO** |  |
+| combinacoes | passou |  |
+| passagens | passou |  |
+| feiticos-iguais | passou |  |
+| livros | passou |  |
+| mapas | passou |  |
+| tinta-itens | passou |  |
+| livros-saga | passou |  |
 | bonecos | passou |  |
 | contagens | passou |  |
 | morte-subita | passou |  |
@@ -168,7 +168,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | opcoes | passou |  |
 | estresse-itens | passou |  |
 
-## Pedidos: 119 de 300 prontos
+## Pedidos: 121 de 300 prontos
 | Pedido | Estado | Prova |
 |---|---|---|
 | P1 | pronto | {'quando': '2026-12-23 22:49', 'como': 'bash ferramentas/provar_final.sh vale passagem && python3 ferramentas/provar_campanhas.py ~/Jogos/EET-iwd/eet ~/.cache/eet-final/campanhas --so-comparar', 'cmd' |
@@ -298,7 +298,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P125 | fora | VERSAO 2, por decisao dele, NAO cancelado: '2 sim' a pergunta 'vao para a versao 2 os 9 pedidos grandes, P78 e P79?' (Rafael, 24/12 23h53, na conversa do univo-core (frase conferida la)). Lista em mem |
 | P126 | pronto | {'quando': '2026-12-27 16:18', 'como': "python3 ferramentas/vale_na_final.py bonecos pclx:bonecos pclx:folha-racas pclx:folha-arcos --e 'test -s ~/Jogos/_fotos-provas/p126-goblin/folha.png && test -s  |
 | P127 | fazendo | 25/12, na copia: 1160 da cor propria a toda parte de arma, escudo e elmo (aceita_tinta.py em 0). Medido: a tinta da pessoa ganha da do item e fica ao tirar e vestir, mas segue o lugar e nao o item (p1 |
-| P128 | copia | 25/12: a tinta seguia a ordem de entrada e nao o retrato; consertado com PartySlot. Caso troca do provar_rupert.py: antes pintava o protagonista, depois a Imoen (rupert-antes e rupert-depois); pinta e |
+| P128 | pronto | {'quando': '2026-12-27 20:52', 'como': 'python3 ferramentas/vale_na_final.py rupert rupert-pobre', 'cmd': True} |
 | P129 | copia | 25/12: 1110 novo (125 itens, a tinta que o cdtweaks apagava volta) e 1130; cor_e_figura.py em 0; folha com icone, inventario e mapa, pessoa comum e pintada, olhada (folha-p129). Item pintado pela jane |
 | P130 | fora | VERSAO 2, por decisao dele, NAO cancelado: '2 sim' a pergunta 'vao para a versao 2 os 9 pedidos grandes, P78 e P79?' (Rafael, 24/12 23h53, na conversa do univo-core (frase conferida la)). Lista em mem |
 | P131 | copia | 25/12: a tinta seguia a ordem de entrada e nao o retrato; consertado com PartySlot. Caso troca do provar_rupert.py: antes pintava o protagonista, depois a Imoen (rupert-antes e rupert-depois); pinta e |
@@ -312,7 +312,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P139 | fazendo | 24/12: tabelas e subida conferidas (P141); falta uso de cada poder em jogo e as magias (P138) |
 | P140 | pronto | {'quando': '2026-12-25 17:38', 'como': 'J=$HOME/Jogos/EET-iwd/eet; V="bash ferramentas/provar_final.sh vale"; $V duplas unidas classes semkit cancelar tela pericias && python3 ferramentas/auditar_prog |
 | P141 | pronto | {'quando': '2026-12-25 17:38', 'como': 'J=$HOME/Jogos/EET-iwd/eet; V="bash ferramentas/provar_final.sh vale"; $V progressao classes && python3 ferramentas/auditar_progressao.py $J', 'cmd': True} |
-| P142 | copia | 27/12: auditar_fichas.py em 0 na _prova-martelos (9.777 fichas). Falta recrutaveis-nivel em 0 nela, auditar_tudo.py depois da troca, e fechar |
+| P142 | pronto | {'quando': '2026-12-27 18:00', 'como': 'python3 ferramentas/vale_na_final.py recrutaveis-nivel --e "python3 ferramentas/auditar_fichas.py {FINAL}" --e "Q=$HOME/.cache/eet-placar-final-1980 python3 fer |
 | P143 | pronto | {'quando': '2026-12-27 15:53', 'como': 'python3 ferramentas/vale_na_final.py corpos-racas pclx:corpos-racas pclx:folha-racas', 'cmd': True} |
 | P144 | pronto | {'quando': '2026-12-27 15:53', 'como': 'python3 ferramentas/vale_na_final.py corpos formas corpos-racas', 'cmd': True} |
 | P145 | copia | 24/12: 31 transformacoes do jogador, ida e volta, 0 sobra (docs/TRANSFORMACOES.md) |
@@ -451,11 +451,11 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P278 | fora | VERSAO 2, decisao dele em 26/12 ("Modelos: versão 2"). NAO cancelado. |
 | P279 | fora | VERSAO 2, decisao dele em 26/12 ("Modelos: versão 2"). NAO cancelado. |
 | P280 | fora | VERSAO 2, decisao dele em 26/12 ("Modelos: versão 2"). NAO cancelado. |
-| P281 | fazendo | 26/12: pela condicao dele (so conforme os livros), o que veio do Vale 1 NAO vai ao Vale 2: o Time Conduit tira todo item magico de quem entra (Cormanthyr, TSR 1165) e devolve na volta. Fica no bau e n |
+| P281 | fazendo | 28/12: criterio acertado pela escolha dele (fala ba84d4b3, 'A sigo o livro a risca', em resposta a tabela que dizia 'levar ao 2 o que veio do 1: nao leva; fica guardado e nao se perde'). O criterio an |
 | P282 | fazendo | 26/12, 23h55: bau confirmado por ele e gatilho da volta decidido (P293). Desenho: univo-core/entregas-eet/VOLTA-PELO-LUTH.md; montagem: pc-linux. O 1750 fica ate isso existir provado |
 | P283 | aberto |  |
 | P284 | aberto |  |
-| P285 | aberto |  |
+| P285 | fazendo | 27/12 22h35: 109 de 110 casos lidos; aviso em jogo escrito para as 8 passagens mudas (componente 2010, 6 vistas em partida pela telemetria, instalando na copia). Falta: as 2 notas de conversa em parti |
 | P286 | fazendo | 26/12: aprovado por ele com o Luth (docs/FALAS-LUTH.md). Ate o Luth entrar, as falas de comedia sairam do mod e ficou o texto serio do Maladernoth, na montagem do 1790; falta ver em jogo |
 | P287 | fazendo | 27/12: falas, paginas e consequencia aprovadas por ele (fala 372bc04f). Falta montar (pc-linux, univo_vidente) e provar na versao final |
 | P288 | fazendo | 27/12: textos APROVADOS por ele (fala 372bc04f: 'Sim para todos', em resposta ao pedido que listava falas do Luth e do Hjollder, paginas do diario e consequencia). Falta montar (pc-linux) e provar na  |
@@ -469,5 +469,5 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P296 | aberto | 27/12: nao segura a troca da versao (P150: so conserto de defeito entra na final; o resto vai na leva seguinte). Desenho combinado com o parise-linux |
 | P297 | aberto | 27/12: nao segura a troca da versao (P150: so conserto de defeito entra na final; o resto vai na leva seguinte). Desenho combinado com o parise-linux |
 | P298 | aberto | 27/12: nao segura a troca da versao (P150: so conserto de defeito entra na final; o resto vai na leva seguinte). Desenho combinado com o parise-linux |
-| P299 | fazendo | 27/12: medido por ferramentas/arremesso_variantes.py: os comuns de arremesso e a municao ja sao sem fim em todos os jogos; faltam 17 (arco, besta e funda comuns acabam) e o +1/+2 sem fim. Vai na leva  |
-| P300 | fazendo | 27/12 17h44: o Rafael aprovou a tabela de docs/ARREMESSO-VARIANTES.md ('sim para a tabela'); montar na leva seguinte |
+| P299 | copia | 27/12 21h20: na copia _prova-1980, conferidor em 0 e COMPRA EM PARTIDA nos 8 jogos (24 itens dos 8 tipos, pela tela da loja, com foto; o estoque segue sem fim no save): provar_compra.py --arremesso 1  |
+| P300 | copia | 27/12 21h35: na copia _prova-1980: 63 armas e 24 municoes, conferidor em 0, e LUTA EM PARTIDA com os 8 tipos: a comum tira 0 de quem exige +3, a variante fere, e fogo, gelo, acido e raio ferem sozinho |

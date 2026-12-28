@@ -32,6 +32,7 @@ import sys
 from pathlib import Path
 
 import medir_regras_combate as mc
+from medir_regras_golpe import separa
 import medir_regras_vida as mv
 import provar_classes as pc
 import provar_dupla as du
@@ -151,6 +152,10 @@ def peso(base, quanto):
 
 
 def fases(xp=40000, magia_ilusao=None):
+    return separa(fases_juntas(xp, magia_ilusao))
+
+
+def fases_juntas(xp=40000, magia_ilusao=None):
     ev = r.eval_
 
     def salva(nome):
@@ -203,8 +208,8 @@ def lua(xp=40000, magia_ilusao=None):
 
 def passos(xp=40000, magia_ilusao=None):
     fs = fases(xp, magia_ilusao)
-    marcas = [(i, f"log:UVREF.fase.{i}[.] espera:2 foto:{'calibra' if 'cal0' in x else 'anda'}") for i, (_, x) in enumerate(fs, 1) if "uvLog('ANDA" in x]
-    marcas += [(i, f"log:UVREF.fase.{i}[.] espera:3 saves:{nome},1") for nome, i in zip(PARADAS, (i for i, (_, x) in enumerate(fs, 1) if "SaveGame" in x))]
+    marcas = [(i, f"pula:UVREF.fase.{i}[.] espera:2 foto:{'calibra' if 'cal0' in x else 'anda'}") for i, (_, x) in enumerate(fs, 1) if "uvLog('ANDA" in x]
+    marcas += [(i, f"pula:UVREF.fase.{i}[.] espera:3 saves:{nome},1") for nome, i in zip(PARADAS, (i for i, (_, x) in enumerate(fs, 1) if "SaveGame" in x))]
     return (v.ABRE + " ".join(z for _, z in sorted(marcas)) + f" pula:UVREF.fase.{len(fs)}[.]").split()
 
 

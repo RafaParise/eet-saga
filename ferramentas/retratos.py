@@ -424,7 +424,9 @@ def main(argv=None):
         print(f"falta o pacote PPE em {pacote} (use --pacote)")
         return 2
     if a.aplicar:
-        desfazer(pasta)
+        if (pasta / REGISTRO).exists():  # desfazer poe por cima as fichas guardadas na 1a vez: em 28/12 apagou o que 2.615 delas tinham ganhado depois
+            print("ja aplicado aqui. Se os retratos se perderam numa montagem, devolver pela base (comparar_copias.py); de novo, so depois de --desfazer")
+            return 2
     jogo = Jogo(pasta, pacote)
     if a.conferir:
         return conferir(jogo)

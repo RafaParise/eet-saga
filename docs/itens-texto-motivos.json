@@ -294,5 +294,6 @@
  "Z6CWPUS1:Dano": "arma ou peca de criatura: nao cai, ninguem le o texto",
  "Z6CWPUS1:Velocidade": "arma ou peca de criatura: nao cai, ninguem le o texto",
  "ZRING30Z:Carisma": "o texto fala de um efeito, nao de exigencia para usar",
- "ZZL6GH:Acerto": "bonus condicional, dado por efeito e nao pelo golpe"
+ "ZZL6GH:Acerto": "bonus condicional, dado por efeito e nao pelo golpe",
+ "UVJ123:Força": "a armadura completa do Black Pits (ohfullp) pede 14 no arquivo do jogo original, sem descricao; o texto da copia e o da armadura comum, que pede 15. A acertar numa proxima leva (28/12)"
 }

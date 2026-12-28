@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Comparar_copias.py acusa nome repetido em outra grafia
+- Textos: 51 correções da fila passam a valer; a biografia do Rafael fica como ele escreveu
+- Depois_da_leva.sh: grafia depois da munição
+- Leva de 28/12 completa: gemeas.py, comparar_copias.py, retratos.py não se aplica por cima, motivos
 - Acentos_dobrados.py: o banterpack volta com os acentos certos (746 falas); a retomada pula os componentes ja postos
 - Leva retomavel do meio (RETOMAR=1) e texto do Monge dos Alquebrados devolvido
 - Textos_da_base.py: compara todos os textos da montagem nova com os da auditada

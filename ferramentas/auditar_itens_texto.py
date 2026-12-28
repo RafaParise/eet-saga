@@ -82,7 +82,8 @@ def main(argv=None):
     x = a.Auditoria(o.jogo)
     motivos = json.loads(MOTIVOS.read_text(encoding="utf-8")) if MOTIVOS.is_file() else {}  # triagem do univo-core (25/12): cada numero que fica, com o porque
     todos = [z for z in tudo(x) if not o.campo or z[3] == o.campo]
-    r = [z for z in todos if f"{z[0].upper()}:{z[3]}" not in motivos]
+    from gemeas import original
+    r = [z for z in todos if f"{z[0].upper()}:{z[3]}" not in motivos and f"{original(z[0]).upper()}:{z[3]}" not in motivos]
     linhas = []
     for c, n in collections.Counter(z[3] for z in r).most_common():
         linhas += [f"## {c} ({n})", *(f"- {n2} ({i}) {nome}: texto {e}, arquivo {d}" for n2, i, nome, c2, e, d in r if c2 == c), ""]

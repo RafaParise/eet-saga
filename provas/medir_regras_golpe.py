@@ -85,7 +85,23 @@ def magias():
             **{n: luta.no_alvo(b) for n, b in {"UVRDORME": des.magia(39, 0, 1), "UVRACORD": tira("UVRDORME"), "UVRMORRE": tira("UVRVIVE"), "UVRVIDA6": bytes(vida)}.items()}}
 
 
+LIMPA = re.compile(r'uvA\(\[\[ActionOverride\("\w+",ClearActions\(Myself\)\)\]\]\)')
+
+
+def separa(fs):
+    """ClearActions apaga tambem as ordens dadas junto com ele (28/12: a invisibilidade do ladrao se perdia nos 8 golpes): ele vai numa fase so dele, antes"""
+    out = []
+    for ms, x in fs:
+        limpa, resto = LIMPA.findall(x), LIMPA.sub("", x)
+        out += [(700, " ".join(limpa)), (ms, resto)] if limpa and resto.strip() else [(ms, x)]
+    return out
+
+
 def fases():
+    return separa(fases_juntas())
+
+
+def fases_juntas():
     ev = r.eval_
     salva = (12000, ev("SaveGame(1)"))
 
@@ -157,9 +173,9 @@ def passos():
     for i, (_, x) in enumerate(fs, 1):
         if (m := re.search(r"uvLog\('ETAPA (\w+)'\)", x)) and m[1] in ETAPAS and m[1] not in vistas:
             vistas.add(m[1])
-            marcas.append(f"log:UVREF.fase.{i}[.] espera:20 foto:{m[1]}")
+            marcas.append(f"pula:UVREF.fase.{i}[.] espera:20 foto:{m[1]}")
     salvas = [i for i, (_, x) in enumerate(fs, 1) if "SaveGame" in x]
-    marcas += [f"log:UVREF.fase.{i}[.] espera:3 saves:{nome},1" for nome, i in zip(PARADAS, salvas)]
+    marcas += [f"pula:UVREF.fase.{i}[.] espera:3 saves:{nome},1" for nome, i in zip(PARADAS, salvas)]
     ordem = sorted(marcas, key=lambda z: int(re.search(r"fase\.(\d+)", z)[1]))
     return (v.ABRE + " ".join(ordem) + f" pula:UVREF.fase.{len(fs)}[.]").split()
 

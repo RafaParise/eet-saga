@@ -28,6 +28,7 @@ if ! grep -qi '^~univo_municao/' "$C/WeiDU.log"; then
   p municao bash -c 'cd "$1" && ./weidu univo_municao/univo_municao.tp2 --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --force-install 0' m "$C" || fim 1 municao
   grep -qi '^~univo_municao/' "$C/WeiDU.log" && ! grep -q 'WARNING\|ERROR' "$Q/municao.txt" || fim 1 "municao com aviso ou fora do log"
 fi
+p grafia python3 "$E/grafia_override.py" "$C" --aplicar || fim 1 grafia  # o WeiDU regrava na grafia do mod
 p conf-municao python3 "$E/conferir_municao.py" "$C" & p conf-gemeas python3 "$E/conferir_gemeas.py" "$C" & p conf-p26 python3 "$E/conferir_p26.py" "$C" & wait
 p conf-teto python3 "$E/conferir_teto_arremesso.py" "$C" & p conf-arremesso python3 ferramentas/arremesso_variantes.py "$C" --conferir & wait
 python3 -c 'import struct,sys

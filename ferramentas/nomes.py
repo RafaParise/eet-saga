@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gemeas  # noqa: E402
 import referencias as R  # noqa: E402
 from lojas_itens import Leitor, base, res  # noqa: E402
 from eet_ptbr import ler_tlk  # noqa: E402
@@ -176,7 +177,7 @@ def achar(l, nos, voc, originais):
     conhecidos = nomes_dos_originais(originais)
     out, por_nome = [], collections.defaultdict(list)
     for ext, n in sorted(nos):
-        if ext not in ("cre", "itm", "spl", "sto"):
+        if ext not in ("cre", "itm", "spl", "sto") or ext == "itm" and n.lower() in gemeas.DE:  # a copia do Norte e o mesmo item, com o mesmo nome
             continue
         d = l.ler(n, ext)
         x = nomes(ext, d)

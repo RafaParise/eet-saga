@@ -71,5 +71,6 @@
  "IGUAL:flecha envenenada": "o SCS e o BG chamam as duas assim; o veneno de cada uma esta na descricao (nome inventado recusado em 24/12/2026)",
  "IGUAL:wakizashi": "o mod chama assim; a ma qualidade e os numeros estao na descricao (nome inventado recusado em 24/12/2026)",
  "INGLES:uvlivr*.itm": "diário de colecionar (1760, P233): o nome leva o título oficial do jogo",
- "INGLES:uv[xz]*.cre": "cópia de ficha original feita na montagem dos bandos e emboscadas (1660, 1720): o nome é o da original"
+ "INGLES:uv[xz]*.cre": "cópia de ficha original feita na montagem dos bandos e emboscadas (1660, 1720): o nome é o da original",
+ "IGUAL:dardo de fogo +2": "o do jogo (udart3a) e o da linha de arremesso do 2000: mesmo dano, muda so a velocidade (P300)"
 }

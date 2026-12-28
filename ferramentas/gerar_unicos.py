@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gemeas  # noqa: E402
 from lojas_itens import Leitor, ler_sto  # noqa: E402
 from unicos_repetidos import agrupar, levantar  # noqa: E402
 
@@ -38,7 +39,9 @@ def repetidos(l):
             for i, _q, _f in ler_sto(d)[2]:
                 vende[i][s].append(i)
     out = []
-    for x in agrupar(*levantar(l)).values():
+    itens, fontes = levantar(l)
+    # a copia do Norte (uvj*) so vende se o original nao veio: a trava dela e a do 1970. uvr* = a linha de arremesso do 2000, a venda sempre
+    for x in agrupar({n: i for n, i in itens.items() if n.lower() not in gemeas.DE and not n.lower().startswith("uvr")}, fontes).values():
         if len(x["saga"]) < 2 or not any(f.startswith("loja:") for f in x["saga"]) or GENERICO.search(x["nome"]) or DOIS & set(x["arquivos"]):
             continue
         lojas = collections.defaultdict(list)

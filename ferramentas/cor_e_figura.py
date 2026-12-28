@@ -34,6 +34,7 @@ import zlib
 from pathlib import Path
 
 import cobertura_bonecos as cob
+import gemeas
 
 PARTES = ("metal", "cor menor", "cor maior", "pele", "couro", "armadura", "cabelo")
 OITO = (1, 2, 1, 0, 4, 4, 1)  # as faixas misturadas de 8 tons, de 0x58 a 0x8F (a mesma tabela do gerar_aparencias.py)
@@ -370,6 +371,8 @@ def separa(achados, fichas, originais, achados_la, base=None, motivos=None, gran
         mot = f"{mot}: {', '.join(sorted(de))}" if mot else ""
         if not mot:
             mot = next((m for k, m in (motivos or {}).items() if fnmatch.fnmatchcase(f"{t} {n}", k)), "")
+        if not mot and gemeas.original(n) != n:
+            mot = next((m for k, m in (motivos or {}).items() if fnmatch.fnmatchcase(f"{t} {gemeas.original(n).upper()}", k)), "")
         if not mot and t == "NEM APARECE":
             mot = "sem efeito: nenhum dos dois desenhos tem a parte"
         (motivo if mot else aberto).append((t, n, l, d, mot))
