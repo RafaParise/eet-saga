@@ -1,0 +1,20 @@
+// atributo_do_texto.tph - P121 e P138: item que chega ao jogador pede o atributo que a descricao diz (28/12/2026).
+// Lidos os 1.538 requisitos escritos nos itens: 50 nao batem com o arquivo e so estes tres saem das maos de criatura.
+//   ohfullp (Black Pits 2) usa o texto da armadura comum, que pede 15, e o arquivo dizia 14; uvj123 e a copia dela a venda (1970);
+//   t-hamm03 diz 9, como todo martelo de guerra de 1d4+1, e o arquivo dizia 4.
+// So muda o numero que o motor confere, e so se ainda for o errado. Confere: python3 ferramentas/atributo_do_texto.py JOGO sai 0.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_pede BEGIN
+  ~ohfullp~, 14 => 15
+  ~uvj123~, 14 => 15
+  ~t-hamm03~, 4 => 9
+END
+ACTION_PHP_EACH uv_pede AS uv_i => uv_certo BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_i_0%.itm~ BEGIN
+    COPY_EXISTING ~%uv_i_0%.itm~ ~override~
+      PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+        READ_BYTE 0x26 uv_tem
+        PATCH_IF uv_tem = uv_i_1 BEGIN WRITE_BYTE 0x26 uv_certo END
+      END
+    BUT_ONLY
+  END
+END

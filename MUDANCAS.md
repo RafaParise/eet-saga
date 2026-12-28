@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- 2020: três itens pedem o atributo que o texto diz (1.538 lidos), para a próxima leva
 - Provar_monte.py: o monte de armas dos Black Pits aberto em jogo (P173)
 - Fechar_na_troca.py e provar_extras.sh: pedidos que so esperavam a versão final
 - Trocar_final: a ficha de preparo do 1610 não segura a troca se a do jogo existe

@@ -425,6 +425,7 @@ Ainda sem lugar nas seções acima.
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
+- Componente 2020: Três itens pedem a Força que a descrição deles diz
 
 # Por dentro do projeto
 
@@ -439,9 +440,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 300 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 153 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 154 componentes, um a um |
 
-Em números: 603 programas em Python e 2108 testes automáticos.
+Em números: 604 programas em Python e 2111 testes automáticos.
 
 ## Como o trabalho é conferido
 
