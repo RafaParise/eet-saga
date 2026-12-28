@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Queda do Cernd (iwd1, 27/12) resolvida: era da prova
+- Leva_quando_livre.sh: a leva se religa quando a partida e as remocoes acabarem
+- Fala de 28/12 guardada
+- Trava de disco da leva mede folga de dado e de metadado do btrfs, não o df (folga_disco.sh, 4 testes); 10 cópias apagadas com o sim do Rafael
 - Leva parada por disco: montar_leva.sh mede também os metadados do btrfs
 - Montar_leva.sh: abre espaço com cópia conferida, espera memória e monta a leva; os 16 corpos saem antes e voltam no fim
 - Troca do lanaçdor só na lista certa; registro do Univo de 27/12 e queda da _prova-tel8

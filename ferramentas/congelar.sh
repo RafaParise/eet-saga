@@ -1,13 +1,13 @@
 #!/bin/bash
 # congelar.sh [COMPONENTE...] - a versao final sai daqui: copia nova da candidata, montada INTEIRA de novo (interface, todos os componentes, textos, grafia) e auditada.
-# So anda se ~/Jogos/_prova-congelada nao existir e houver 25 GB livres. ~1 h 30, em systemd-run. Saida 0 = tudo posto e nenhuma leitura reprovada.
+# So anda se ~/Jogos/_prova-congelada nao existir e o folga_disco.sh deixar. ~1 h 30, em systemd-run. Saida 0 = tudo posto e nenhuma leitura reprovada.
 # Desfazer: apagar a _prova-congelada; a candidata nao e tocada.
 set -u
 {
 cd "$(dirname "$0")/.." || exit 2
 DE=${DE:-$HOME/Jogos/_prova-iwd2ui}; C=$HOME/Jogos/_prova-congelada; export Q=${Q:-$HOME/.cache/eet-congelada}; E=$HOME/Projetos/univo-core/entregas-eet
 [ ! -e "$C" ] || { echo "PAROU: $C ja existe"; exit 2; }
-[ "$(df --output=avail -BG "$HOME" | tail -1 | tr -dc 0-9)" -ge 25 ] || { echo "PAROU: menos de 25 GB livres"; exit 2; }
+bash ferramentas/folga_disco.sh || { echo "PAROU: falta disco"; exit 2; }
 pgrep -af "provar_|foto_jogo|weidu " | grep -qF "$(basename "$DE")" && { echo "PAROU: ainda ha prova ou montagem usando $DE"; exit 1; }
 antes=$(grep -c '^~' "$DE/WeiDU.log"); mkdir -p "$Q"; rm -f "$Q"/*.saida
 echo "$(date +%T) copia"; cp -a --reflink=always "$DE" "$C" || exit 2

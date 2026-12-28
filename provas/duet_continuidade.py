@@ -30,13 +30,15 @@ TEXTO = {".md", ".tph", ".tpa", ".tp2", ".tra", ".baf", ".d", ".lua", ".menu", "
 PESSOAL = re.compile(r"\b[\w.+-]+@(?:gmail|hotmail|outlook|yahoo|prof|professor)\.[a-z.]+|\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\(\d{2}\) ?9?\d{4}-\d{4}", re.I)
 
 
-def ideias(pasta=Path(__file__).resolve().parent):
-    """[(nome no pacote, bytes)] dos documentos que passam limpos pelo filtro do publicar-eet.py"""
+def ideias(pasta=Path(__file__).resolve().parent, codigo=()):
+    """[(nome no pacote, bytes)] dos documentos que passam limpos pelo filtro do publicar-eet.py; codigo = padroes de arquivo daqui que o repositorio publico ainda nao tem"""
     f = Path(__file__).resolve().parents[1] / "bin/publicar-eet.py"
     e = importlib.util.spec_from_file_location("publicar_eet", f)
     pub = importlib.util.module_from_spec(e)
     e.loader.exec_module(pub)
-    out, ruins = pub.varrer({f"ideias/{n}.md": (Path(pasta) / f"{n}.md").read_bytes() for n in IDEIAS if (Path(pasta) / f"{n}.md").is_file()})
+    quer = {f"ideias/{n}.md": (Path(pasta) / f"{n}.md").read_bytes() for n in IDEIAS if (Path(pasta) / f"{n}.md").is_file()}
+    quer |= {f"em-obra/{a.relative_to(pasta).as_posix()}": a.read_bytes() for c in codigo for a in sorted(Path(pasta).glob(c)) if a.is_file() and a.suffix.lower() in TEXTO}
+    out, ruins = pub.varrer(quer)
     fora = {r.split(":")[0] for r in ruins}
     for n in sorted(fora & out.keys()):
         print(f"fora do pacote, o filtro acusou: {n}")
@@ -75,12 +77,14 @@ def main(argv=None):
     partes = json.loads(PARTES.read_text(encoding="utf-8")) if PARTES.is_file() else {}
     if a.conta not in partes:
         ap.error(f"conta fora de {PARTES}: {', '.join(partes) or 'arquivo vazio ou ausente'}")
+    rodada = json.loads((AQUI / a.rodada).read_text(encoding="utf-8"))
     try:
-        dados, nome = montar(extras=ideias())
+        extras = ideias(codigo=rodada.get("codigo", ()))
+        print(f"em-obra/: {sum(n.startswith('em-obra/') for n, _ in extras)} arquivo(s)")
+        dados, nome = montar(extras=extras)
     except ValueError as e:
         print(e)
         return 2
-    rodada = json.loads((AQUI / a.rodada).read_text(encoding="utf-8"))
     if partes[a.conta] not in rodada:
         ap.error(f"a rodada {a.rodada} nao tem a parte {partes[a.conta]}")
     texto = mensagem(rodada, partes[a.conta], nome)

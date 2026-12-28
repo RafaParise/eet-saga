@@ -1,0 +1,81 @@
+import re
+
+import pytest
+
+import nucleo_na_final as n
+
+
+@pytest.fixture
+def mesa(tmp_path, monkeypatch):
+    """cópia de mentira e uma "fila" que devolve a saída pedida em saida.txt"""
+    copia = tmp_path / "_prova-x"
+    (copia / "override").mkdir(parents=True)
+    (copia / "override/ui.menu").write_text("menu")
+    (copia / "override/UVBAU1.STO").write_text("bau")
+    vaga = tmp_path / "vaga.sh"
+    vaga.write_text(f'#!/bin/bash\necho "$@" >> {tmp_path}/chamadas\n[ -f {tmp_path}/suja ] && echo x > {copia}/override/novo.itm\nexit $(cat {tmp_path}/saida.txt)\n')
+    vaga.chmod(0o755)
+    (tmp_path / "saida.txt").write_text("0")
+    monkeypatch.setattr(n, "VAGA", str(vaga))
+    monkeypatch.setattr(n, "SAIDAS", tmp_path / "saidas")
+    monkeypatch.setattr(n, "PROVAS", {k: v for k, v in n.PROVAS.items() if v[4] is not None})
+    return tmp_path, copia
+
+
+def test_programas_e_opcoes_existem():
+    for nome, (pedidos, _m, _l, programa, args) in n.PROVAS.items():
+        t = (n.AQUI / programa).read_text(encoding="utf-8")
+        assert re.fullmatch(r"P\d+( P\d+)*", pedidos), nome
+        for a in args or []:
+            assert a in t, f"{nome}: {programa} não conhece {a}"
+
+
+def test_passa_e_nao_repete(mesa, capsys):
+    t, copia = mesa
+    assert n.main(["rodar", str(copia)]) == 0
+    feitas = len((t / "chamadas").read_text().splitlines())
+    assert feitas == len(n.PROVAS)
+    assert n.main(["rodar", str(copia)]) == 0
+    assert len((t / "chamadas").read_text().splitlines()) == feitas
+
+
+def test_reprovado_vence_sem_prova(mesa, capsys):
+    t, copia = mesa
+    (t / "saida.txt").write_text("1")
+    assert n.main(["rodar", str(copia), "bau"]) == 1
+    s = capsys.readouterr().out
+    assert "P60: REPROVADO" in s and "P59: SEM PROVA" in s
+
+
+def test_partida_sem_prova_nao_vira_certo(mesa):
+    t, copia = mesa
+    (t / "saida.txt").write_text("2")
+    assert n.main(["rodar", str(copia)]) == 2
+
+
+def test_sem_o_mod_do_luth_e_falta_e_nao_acerto(mesa, capsys):
+    t, copia = mesa
+    (copia / "override/UVBAU1.STO").unlink()
+    assert n.main(["rodar", str(copia)]) == 2
+    assert "P179: CERTO" in capsys.readouterr().out
+    assert len((t / "chamadas").read_text().splitlines()) == 1
+
+
+def test_copia_que_muda_para_a_fila_e_nao_vale(mesa, capsys):
+    t, copia = mesa
+    (t / "suja").touch()
+    assert n.main(["rodar", str(copia)]) == 2
+    assert len((t / "chamadas").read_text().splitlines()) == 1
+    assert "a cópia mudou" in capsys.readouterr().out
+
+
+def test_prova_velha_nao_vale_para_jogo_novo(mesa):
+    t, copia = mesa
+    assert n.main(["rodar", str(copia)]) == 0
+    (copia / "override/ui.menu").write_text("outro")
+    assert n.main(["placar", str(copia)]) == 2
+
+
+def test_nunca_no_jogo_instalado(tmp_path):
+    (tmp_path / "eet/override").mkdir(parents=True)
+    assert n.main(["rodar", str(tmp_path / "eet")]) == 2
