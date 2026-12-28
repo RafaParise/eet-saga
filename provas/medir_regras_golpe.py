@@ -34,7 +34,7 @@ ALVO, ONDE, ETAPA = mc.ALVO, mc.ONDE, 30000
 LADRAO, G1, G2, MAGA = "UVT1", "UVT3", "UVT4", "DYNAHEIR"  # as classes sao as de mc.GENTE: ladrao, guerreiro, guerreiro 2, maga
 SUL = {LADRAO: (0, 55), G1: (-55, 45), G2: (55, 45), MAGA: (0, 60)}  # todos ao sul do alvo
 FRENTE, COSTAS = 0, 8  # [Palpite] Face(): 0 = sul, 8 = norte. Olhando para o norte, quem esta ao sul fica nas costas dele
-ADAGA, LENTA = "DAGG01", "SW2H01"  # adaga e espada de duas maos: a velocidade de cada uma e lida na copia (velocidades())
+ADAGA, LENTA = "DAGG01", "AX1H01"  # adaga e machado (a espada de duas maos nao equipou, 28/12): a velocidade de cada uma e lida na copia (velocidades())
 TOQUE = "SPWI115"  # Aperto Chocante (docs/MAGIAS-IGUAIS.md)
 VIDA_SOCO = 6  # vida do ogro antes dos socos: o punho (1d2 mais a Forca) passa disso em poucos golpes
 VEZES_COSTAS, RODADAS, TOQUES = 8, 8, 6
@@ -134,8 +134,9 @@ def fases_juntas():
         return [(3000, f"{antes} {olha(lado)} {perto(*quem)}"), (ms, f"uvLog('ETAPA {nome}') " + bate(*quem))]
 
     furtivo = []
-    for _ in range(VEZES_COSTAS):  # a invisibilidade acaba no 1o golpe: cada volta e um golpe pelas costas
-        furtivo += [(2500, f"{olha(COSTAS)} {perto(LADRAO)} " + em(LADRAO, 'ApplySpellRES("UVRSOME",Myself)')), (5000, "uvLog('ETAPA furtivo') " + bate(LADRAO))]
+    norte = em(LADRAO, "ClearActions(Myself)", f"JumpToPoint([{x}.{y - 55}])")
+    for i in range(VEZES_COSTAS):  # a invisibilidade acaba no 1o golpe: cada volta e um golpe pelas costas. Metade de cada lado do alvo, para nao depender do numero da direcao
+        furtivo += [(2500, (f"{olha(FRENTE)} {norte} " if i % 2 else f"{olha(COSTAS)} {perto(LADRAO)} ") + em(LADRAO, 'ApplySpellRES("UVRSOME",Myself)')), (5000, "uvLog('ETAPA furtivo') " + bate(LADRAO))]
     inicia = []
     for _ in range(RODADAS):
         inicia += [(3000, f"{olha(FRENTE)} {perto(G1, G2)}"), (7000, "uvLog('ETAPA iniciativa') uvLog('ORDEM ' .. Infinity_GetClockTicks()) " + bate(G1, G2))]
@@ -151,11 +152,11 @@ def fases_juntas():
              + em(LADRAO, 'ApplySpellRES("UVRF18",Myself)', 'ApplySpellRES("UVRF18X",Myself)')),
             (4000, " ".join(pega(q, ADAGA) for q in (LADRAO, G1, G2))),
             *etapa("frente", (LADRAO, G1, G2)), *etapa("costas", (LADRAO, G1, G2), lado=COSTAS), *furtivo,
-            *etapa("cego", (G1, G2), " ".join(em(q, 'ApplySpellRES("UVRCEGOC",Myself)') for q in (G1, G2))),
+            *etapa("cego", (G1, G2), para(LADRAO) + " " + " ".join(em(q, 'ApplySpellRES("UVRCEGOC",Myself)') for q in (G1, G2))),
             (3000, para(G1, G2) + " " + " ".join(em(q, 'ApplySpellRES("UVRVECEG",Myself)') for q in (G1, G2)) + " " + pega(G2, LENTA)), *inicia,
             *toque("toque_aberto"), (3000, para(MAGA) + " " + no_alvo("UVRBLIND")), *etapa("blindado", (G1, G2)), *toque("toque_blindado"),
             *etapa("dormindo", (G1, G2), para(MAGA) + " " + no_alvo("UVRDORME")),
-            (4000, "uvVira = nil " + para(G1, G2) + " " + no_alvo("UVRACORD", "UVRMORRE") + " " + " ".join(em(q, *sem_arma) for q in (G1, G2))),
+            (4000, "uvVira = nil " + para(LADRAO, MAGA, G1, G2) + " " + no_alvo("UVRACORD", "UVRMORRE") + " " + " ".join(em(q, *sem_arma) for q in (G1, G2))),
             (3000, no_alvo("UVRVIDA6")), salva,
             (3000, perto(G1, G2)), (ETAPA, "uvLog('ETAPA soco') " + bate(G1, G2)), (1500, para(G1, G2)), salva,
             (3000, pega(G1, ADAGA) + " " + perto(G1)), (ETAPA, "uvLog('ETAPA adaga') " + bate(G1)), (1500, para(G1)), salva,
@@ -290,11 +291,13 @@ def comparar(log, quem, s, vel):
     acordado, dormindo = da("blindado"), da("dormindo")
     errou = sum(not g[3] for g in acordado)
     medido = f"{sum(g[3] for g in dormindo)} de {len(dormindo)} golpes acertaram ({sum('Roll' not in g[2] for g in dormindo)} sem jogada); acordado e blindado, {errou} de {len(acordado)} erraram"
-    out.append(("alvo dormindo acerta sempre", "acerta sempre", medido if dormindo and errou else None, bool(dormindo) and all(g[3] for g in dormindo)))
+    direto = [g for g in dormindo if "Roll" not in g[2]]  # com dado: o golpe ja vinha quando o sono pegou
+    out.append(("alvo dormindo acerta sempre", "acerta sempre", medido if len(direto) >= 3 and errou else None, len(direto) >= 0.8 * len(dormindo) and all(g[3] for g in direto)))
     x = diferenca(topos, "costas", "frente", ("guerreiro", "guerreiro 2", "ladrao"))
     out.append(("atacar por tras, sem furtividade", 2, x or None, bool(x) and all(n == 2 for n in x.values())))
     x = diferenca(topos, "cego", "frente", ("guerreiro", "guerreiro 2"))
-    out.append(("atacante cego, pelo total da jogada", -4, x or None, bool(x) and all(n == -4 for n in x.values())))
+    # o registro nao traz o TAC0: a cegueira soma 4 nele (lido em CGameEffectBlindness::ApplyEffect, 28/12). Aqui so se cobra que ela nao apareca TAMBEM no total
+    out.append(("atacante cego: -4 no TAC0 (executavel) e nada a mais no total da jogada", "-4 ao todo", x or None, bool(x) and all(n == 0 for n in x.values())))
     socos = [g for g in golpes if g[0] == "soco" and ("Fist bonus" in g[2] or 0 < g[4].get("Roll", 9) <= 2)]  # [Palpite] o golpe de punho traz "Fist bonus" na conta, ou dado de dano 1d2
     dano = sum(n for (e, _), ns in causa.items() if e == "soco" for n in ns)
     antes, depois, controle = (s.get(z) for z in PARADAS)

@@ -5,7 +5,7 @@ Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados
 Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). O enredo original não muda.
 As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.
 
-115 páginas de regra no índice do livro, 149 regras: 16 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 14 fica como no jogo original, 33 não se aplica ao jogo, 33 coberta por outro pedido, 14 por medir.
+115 páginas de regra no índice do livro, 150 regras: 18 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 16 fica como no jogo original, 33 não se aplica ao jogo, 33 coberta por outro pedido, 11 por medir.
 
 ## 1. Atributos
 
@@ -147,7 +147,8 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 
 | Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
 |---|---|---|---|---|
-| [modificadores: invisível -4, atordoado +4, dormindo acerta sempre, por trás +2, terreno alto +1](https://adnd2e.fandom.com/wiki/Combat_%28PHB%29) | tabela 51 | quem ataca invisível ganha 4; quem é invisível é acertado com -4 (lido no executável, 27/12); atordoado é acertado sempre, sem jogada (48 de 48 golpes) | **por medir** | atordoado: medir_regras_combate.py, em partida; faltam dormindo, por trás e terreno alto |
+| [modificadores: invisível, atordoado, dormindo](https://adnd2e.fandom.com/wiki/Combat_%28PHB%29) | tabela 51: invisível -4, atordoado +4, dormindo acerta sempre | invisível: 4 a favor de quem ataca sem ser visto, -4 contra quem ataca o que não vê; dormindo é acertado sempre (13 de 13); atordoado também, sem jogada (48 de 48) | fica como no jogo original | medir_regras_combate.py e medir_regras_golpe.py, em partida; só o atordoado difere, e a favor de quem ataca |
+| [modificadores: por trás +2, terreno alto +1](https://adnd2e.fandom.com/wiki/Combat_%28PHB%29) | tabela 51 | por trás: 0 de diferença com três atacantes; terreno alto: a função de acerto não chama nada que leia a altura do chão (provável; não medido em partida) | fica como no jogo original | medir_regras_golpe.py, em partida (28/12/2026); a função de acerto do executável não olha a direção |
 | [THAC0](https://adnd2e.fandom.com/wiki/Definitions_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [20 acerta sempre e 1 erra sempre](https://adnd2e.fandom.com/wiki/The_Attack_Roll_%28PHB%29) | 1d20 contra THAC0 menos a armadura | o mesmo | igual ao livro | medir_regras_combate.py, quatro partidas: nenhum 1 acertou, todo 20 acertou |
 | [acerto crítico](https://adnd2e.fandom.com/wiki/The_Attack_Roll_%28PHB%29) | o livro do jogador não tem dano dobrado no 20 | 20 dobra o dano; elmo impede | fica como no jogo original | regra opcional do Guia do Mestre que o jogo original adota, e todo elmo do jogo depende dela |
@@ -161,7 +162,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [um ataque a mais, e só um](https://adnd2e.fandom.com/wiki/Attacking_with_Two_Weapons_%28PHB%29) | mesmo com vários ataques | a segunda arma soma um ataque por rodada | igual ao livro | medir_regras_combate.py, em partida (27/12/2026) |
 | [investida, retirada e golpe de oportunidade](https://adnd2e.fandom.com/wiki/Movement_in_Combat_%28PHB%29) | +2 no acerto e dano dobrado de lança na investida | não existem no motor | o motor não permite | não há ação nem estado para isso; velocidade fora de combate igual à de dentro |
 | [socos que desacordam](https://adnd2e.fandom.com/wiki/Attacking_Without_Killing_%28PHB%29) | tabela 58 | punho causa dano que desacorda | **por medir** | derrubar alguém só com punho |
-| [magia de toque pede acerto](https://adnd2e.fandom.com/wiki/Touch_Spells_and_Combat_%28PHB%29) | jogada de ataque contra a armadura | vira arma de toque na mão | **por medir** | errar e acertar com Toque Chocante |
+| [magia de toque pede acerto](https://adnd2e.fandom.com/wiki/Touch_Spells_and_Combat_%28PHB%29) | jogada de ataque contra a armadura | Aperto Chocante joga o dado: 3 de 5 no alvo aberto, 0 de 4 no blindado | igual ao livro | medir_regras_golpe.py, em partida (28/12/2026) |
 | [distância média -2, longa -5](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | tabela 45 | um alcance só, sem faixa | o motor não permite | o item tem um campo de alcance e nenhum de faixa |
 | [força não ajuda besta; ajuda arma de arremesso](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | arco só com arco próprio | com o componente 1880, a Força entra no acerto e no dano da arma arremessada; besta e arco sem Força | igual ao livro | medir_regras_combate.py, em partida (27/12, saída 0): adaga, seis personagens; o dardo só foi lido no arquivo |
 | [ataques por rodada de cada arma de tiro](https://adnd2e.fandom.com/wiki/Missile_Weapons_in_Combat_%28PHB%29) | tabela 45: arco 2, dardo 3, besta pesada 1 a cada 2 | igual, menos a besta pesada | comparada casa por casa | regras_livro.py |
@@ -214,7 +215,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
 |---|---|---|---|---|
 | [visão no escuro](https://adnd2e.fandom.com/wiki/Vision_and_Light_%28PHB%29) | até 18 metros | visão infravermelha da raça | coberta por outro pedido | P191 |
-| [não vê o alvo, erra mais](https://adnd2e.fandom.com/wiki/Vision_and_Light_%28PHB%29) | -4 | cegueira tira 4 do acerto | **por medir** | acerto na ficha com cegueira |
+| [não vê o alvo, erra mais](https://adnd2e.fandom.com/wiki/Vision_and_Light_%28PHB%29) | -4 | cego perde 4 no acerto e 4 na armadura | igual ao livro | lido no executável (28/12/2026): CGameEffectBlindness::ApplyEffect |
 
 ## 14. Tempo e movimento
 

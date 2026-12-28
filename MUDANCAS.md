@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- P276: terreno alto fica como provável, só lido no executável
+- P276: cegueira, toque, dormindo e golpe por trás com medida
 - Comparar_copias.py acusa nome repetido em outra grafia
 - Textos: 51 correções da fila passam a valer; a biografia do Rafael fica como ele escreveu
 - Depois_da_leva.sh: grafia depois da munição
@@ -241,7 +243,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Cadáver, corpo carregado e limite de evocados: pedidos P265 a P270 e desenho; prova da saida despausa
 - Companheiros: desenho com a decisão A (P260 a P264); espera maior na prova da saida
 - Univo P240: prova do descanso com criaturas neutras e hora anotada (noite sem sono e sem prova); 61 de 61 bandos na conta
-- Convidado sobe para a vaga: nome repetido no menu apagava a funcao da biblioteca; teste contra repetição
+- Convidado sobe para a vaga: nome repetido no menu apagava a função da biblioteca; teste contra repetição
 - ENCONTROS-FORMULA: grupos vistos em jogo, 49 de 49 na conta
 - Univo P180: controle de duas noites sem feitiço (duas-sem)
 - Convidado: sobe para a vaga e não fica mais em dobro no save; provas da captura e do resgate; P251 a P257 (familiar ja evocado)

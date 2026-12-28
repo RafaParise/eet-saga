@@ -42,7 +42,7 @@ def partes(**troca):
         "frente": etapa("frente", golpe("Fulana", 10, (3, 2, 5)), golpe("Beltrano", 10, (4, 0, 4)), golpe("Ciclano", 11, (4, 0, 4))),
         "costas": etapa("costas", golpe("Fulana", 9, (2, 2, 4), " +Rear:2"), golpe("Beltrano", 9, cima=" +Rear:2"), golpe("Ciclano", 9, cima=" +Rear:2")),
         "furtivo": etapa("furtivo", golpe("Fulana", 15, (4, 2, 10)), golpe("Fulana", 14, (5, 2, 12))),  # 2x(4) + 2 e 2x(5) + 2
-        "cego": etapa("cego", golpe("Beltrano", 8).replace("Invisible Target:0", "Invisible Target:-4"), golpe("Ciclano", 8).replace("Invisible Target:0", "Invisible Target:-4")),
+        "cego": etapa("cego", golpe("Beltrano", 8), golpe("Ciclano", 8)),
         "iniciativa": iniciativa(),
         "toque_aberto": etapa("toque_aberto", golpe("Dynaheir", 12, (5, 0, 6)), golpe("Dynaheir", 7, (2, 0, 3))),
         "blindado": etapa("blindado", golpe("Beltrano", 5), golpe("Ciclano", 6), golpe("Beltrano", 20, (3, 0, 3))),
@@ -73,9 +73,10 @@ def test_pelas_costas():
 
 
 def test_dormindo():
-    x = linhas(partes(dormindo=etapa("dormindo", so_dano("Beltrano"), golpe("Ciclano", 4))))["alvo dormindo"]
-    assert x[3] is False and x[2].startswith("1 de 2 golpes acertaram")
-    assert linhas(partes(dormindo=""))["alvo dormindo"][2] is None
+    dorme = lambda diretos, com_dado: linhas(partes(dormindo=etapa("dormindo", *[so_dano("Beltrano")] * diretos, *[golpe("Ciclano", 4)] * com_dado)))["alvo dormindo"]  # noqa: E731
+    assert dorme(5, 1)[3]  # um golpe ja vinha quando o sono pegou
+    assert dorme(3, 3)[2] and not dorme(3, 3)[3]  # metade com dado: nao e sempre
+    assert dorme(1, 1)[2] is None and linhas(partes(dormindo=""))["alvo dormindo"][2] is None
     assert linhas(partes(blindado=etapa("blindado", golpe("Beltrano", 20, (3, 0, 3)))))["alvo dormindo"][2] is None  # o controle acordado nao errou nunca: nada se prova
 
 
@@ -86,11 +87,10 @@ def test_por_tras():
     assert linhas(partes(costas=""))["atacar por tras"][2] is None
 
 
-def test_cego_pelo_total_e_nao_pela_parte():
-    assert linhas()["atacante cego"][2] == {"guerreiro": -4, "guerreiro 2": -4}
-    meio = etapa("cego", *(golpe(q, 8, cima=" +Blind fighting:2").replace("Invisible Target:0", "Invisible Target:-4") for q in ("Beltrano", "Ciclano")))
-    x = linhas(partes(cego=meio))["atacante cego"]  # a parte diz -4, mas outra parte de cima devolve 2: o total e -2
-    assert x[2:] == ({"guerreiro": -2, "guerreiro 2": -2}, False)
+def test_cego_o_registro_nao_pode_descontar_outra_vez():
+    assert list(linhas()["atacante cego"][2:]) == [{"guerreiro": 0, "guerreiro 2": 0}, True]
+    outra = etapa("cego", *(golpe(q, 8).replace("Invisible Target:0", "Invisible Target:-4") for q in ("Beltrano", "Ciclano")))
+    assert not linhas(partes(cego=outra))["atacante cego"][3]
     assert linhas(partes(cego=""))["atacante cego"][2] is None
 
 
