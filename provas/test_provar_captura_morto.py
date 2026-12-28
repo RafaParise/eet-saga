@@ -57,7 +57,7 @@ def test_pilhas_uma_vez_e_no_lugar():
     assert len(m.pilhas(z(AR0700=(2, 1)))) == 1
 
 
-def viagem(bau=("A", "B", "X"), chao=("P",), recarga=None, sujo=False, area="BD6100"):
+def viagem(bau=("A", "B", "X", "P"), chao=(), recarga=None, sujo=False, area="BD6100"):
     def d(area, itens, baus):
         return {"area": area, "itens": Counter(itens), "baus": baus}
     la = {("AR0700.ARE", "UVESCOMB"): list(bau), ("AR0700.ARE", ""): list(chao)}
@@ -67,11 +67,11 @@ def viagem(bau=("A", "B", "X"), chao=("P",), recarga=None, sujo=False, area="BD6
 
 def test_mochilas_inteiras_e_recarga_igual():
     assert m.comparar_mochilas(viagem(), True) == []
-    assert len(m.comparar_mochilas(viagem(bau=("A", "X")), True)) == 2  # sumiu da equipe (e da conta junta)
-    assert "Minsc" in m.comparar_mochilas(viagem(bau=("A", "B")), True)[0]  # sumiu so a do convidado
-    assert "pilhas" in m.comparar_mochilas(viagem(chao=()), True)[0]
-    assert m.comparar_mochilas(viagem(chao=()), False) == []  # sem o conserto a pilha some mesmo: aviso, nao defeito novo
-    assert "recarregar" in m.comparar_mochilas(viagem(recarga={("AR0700.ARE", "UVESCOMB"): ["A", "B", "X"], ("AR0700.ARE", ""): ["P", "P"]}), True)[0]
+    assert len(m.comparar_mochilas(viagem(bau=("A", "X", "P")), True)) == 3  # sumiu da equipe (e da conta junta)
+    assert "Minsc" in m.comparar_mochilas(viagem(bau=("A", "B", "P")), True)[0]  # sumiu so a do convidado
+    assert "pilhas" in m.comparar_mochilas(viagem(bau=("A", "B", "X")), True)[0]
+    assert m.comparar_mochilas(viagem(bau=("A", "B", "X")), False) == []  # sem o conserto a pilha some mesmo: aviso, nao defeito novo
+    assert "recarregar" in m.comparar_mochilas(viagem(recarga={("AR0700.ARE", "UVESCOMB"): ["A", "B", "X", "P"], ("AR0700.ARE", ""): ["P"]}), True)[0]
 
 
 def test_sem_recarga_ou_no_lugar_errado_nao_prova():

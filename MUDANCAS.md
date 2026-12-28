@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Fala d7140a17: P308 a P314 (armas, resistências, estilos)
 - Fala bd7791fd: P301 a P304 e P200 de volta; leva_de_cima.sh
 - Leva curta (SO_DE_CIMA), 2030 (Trono) e 2035 (chão da captura) na fonte; ajustes por script refeitos antes do 975
 - P232 fechado com a foto do diário

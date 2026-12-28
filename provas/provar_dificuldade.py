@@ -12,6 +12,7 @@ Uso: python3 provar_dificuldade.py COPIA DESTINO [--casos normal,bhaal] [--so-co
 Saida 0 = iguais; 1 = algo diferente; 2 = falta prova.
 """
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -20,6 +21,7 @@ import sys
 import time
 from pathlib import Path
 
+import guarda_data as md
 import provar_contrafeiticos as c
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
@@ -123,6 +125,46 @@ def sorteado(a):
 
 def com_teto(a):
     return {e.op for _, es in a.habs for e in es if e.teto or e.piso}
+
+
+def na_forma(b, nivel):
+    """o feitico com todas as formas iguais a que `nivel` lanca, sem mexer nos niveis delas. ApplySpellRES aplica a forma de nivel 1, mas a sombra do 1250 sai pelo nivel de quem lanca: sem isto a
+    prova compara formas diferentes (SPCL103 so tem panico da forma 15 em diante; 28/12, 5 diferencas falsas)"""
+    onde, n = struct.unpack_from("<IH", b, 0x64)
+    formas = [bytes(b[onde + 40 * i:onde + 40 * i + 40]) for i in range(n)]
+    serve = [f for f in formas if struct.unpack_from("<H", f, 0x10)[0] <= nivel]
+    if not serve:
+        return bytes(b)
+    boa = max(serve, key=lambda f: struct.unpack_from("<H", f, 0x10)[0])
+    out = bytearray(b)
+    for i, f in enumerate(formas):
+        out[onde + 40 * i:onde + 40 * i + 40] = boa[:0x10] + f[0x10:0x12] + boa[0x12:]
+    return bytes(out)
+
+
+@contextlib.contextmanager
+def nas_formas(copia, k, feiticos):
+    """durante a partida, cada feitico na forma do NIVEL; na saida cada arquivo volta com os bytes e a data de antes, e o que nao existia no override some"""
+    tem = {x.name.lower(): x for x in (copia / "override").iterdir() if x.suffix.lower() == ".spl"}
+    guardado, novos = [], []
+    try:
+        for f in sorted(feiticos):
+            b = k.ler(f, "spl")
+            if not b or na_forma(b, NIVEL) == bytes(b):
+                continue
+            x = tem.get(f"{f}.spl".lower())
+            if x:
+                guardado.append((x, md.le(x)))
+            else:
+                x = copia / "override" / f"{f}.spl"
+                novos.append(x)
+            x.write_bytes(na_forma(b, NIVEL))
+        yield
+    finally:
+        for x, z in guardado:
+            md.devolve(x, z)
+        for x in novos:
+            x.unlink(missing_ok=True)
 
 
 def jogar(o, k, gente, casos):
@@ -320,7 +362,8 @@ def main(argv=None):
         print(len(gente), "criaturas,", len(partes(gente)), "partidas por dificuldade,", len({z[1] for z in gente}), "feiticos")
         return 0
     if not o.so_comparar:
-        jogar(o, k, gente, [f"{m}-{i}" for i in range(len(partes(gente))) for m in o.casos.split(",")])
+        with nas_formas(o.copia, k, {f for _, f, *_ in gente if not f.startswith("UVX")}):
+            jogar(o, k, gente, [f"{m}-{i}" for i in range(len(partes(gente))) for m in o.casos.split(",")])
     return comparar(o, k, gente)
 
 

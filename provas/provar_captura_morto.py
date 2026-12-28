@@ -118,8 +118,9 @@ def comparar_mochilas(m, consertado):
         ruim.append(f"da mochila dos vivos sumiu no Passeio: {dict(falta)}")
     if falta := a["itens"] + m["convidado"] - p["itens"] - sum(la.values(), Counter()):
         ruim.append(f"da equipe e do Minsc convidado, juntos, sumiu: {dict(falta)}")
-    if consertado and (falta := no(a, CAPTURA).get("", Counter()) - la.get("", Counter())):
-        ruim.append(f"das pilhas do chao faltam no chao do Passeio: {dict(falta)}")
+    # as pilhas entram na conta junto das mochilas: item repetido nas duas nao pode contar uma vez so
+    if consertado and (falta := no(a, CAPTURA).get("", Counter()) + a["itens"] + m["convidado"] - p["itens"] - sum(la.values(), Counter())):
+        ruim.append(f"somando as pilhas do chao, faltam no Passeio: {dict(falta)}")
     if la != no(r, DESTINO_CHAO) or p["itens"] != r["itens"]:
         ruim.append(f"recarregar mudou o Passeio: {la} e {no(r, DESTINO_CHAO)}")
     return ruim
@@ -151,9 +152,9 @@ def ler(save):
 
 
 def pilhas(z):
-    """o que ha de errado com as pilhas depois do conserto: cada item de marca uma vez so, e no lugar certo"""
+    """o que ha de errado com as pilhas no save do Passeio (na masmorra elas ainda estao no bau dela): cada item de marca uma vez so, e no lugar certo"""
     onde = {q: {n: x[q] for n, x in z["chao"].items() if x[q]} for q in MARCA}
-    return [f"a pilha de {q} devia estar uma vez no chao de {DESTINO_CHAO}: {x or 'sumiu'}" for q, x in onde.items() if x != {DESTINO_CHAO: 1}]
+    return [f"a pilha de {q} devia estar uma vez em {DESTINO_CHAO}: {x or 'sumiu'}" for q, x in onde.items() if x != {DESTINO_CHAO: 1}]
 
 
 @contextlib.contextmanager
@@ -208,7 +209,7 @@ def main(argv=None):
     print("---- mortos\nantes", a, "\nbg2", z)
     m = mochilas(s)
     print("---- mochilas\nMinsc", dict(m["convidado"]), "\nPasseio", {b: sum(x.values()) for b, x in no(m["passeio"], DESTINO_CHAO).items()})
-    ruim = comparar(a, z) + (pilhas(z) + pilhas(ler(s["recarga"])) if o.consertado else []) + comparar_mochilas(m, o.consertado)
+    ruim = comparar(a, z) + (pilhas(ler(s["passeio"])) + pilhas(ler(s["recarga"])) if o.consertado else []) + comparar_mochilas(m, o.consertado)
     if not o.consertado and not any(sum(x[q] for x in z["chao"].values()) for q in MARCA):
         print("AVISO: as pilhas dos dois sumiram do chao na passagem")
     print(*ruim or ["mortos iguais, mochilas inteiras no Passeio, e recarregar nao muda nada"], sep="\n")
