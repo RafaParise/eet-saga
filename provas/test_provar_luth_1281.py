@@ -24,3 +24,70 @@ def test_a_volta_sai_da_conversa_e_nao_da_cena():
 def test_o_vigia_poupa_o_bau_e_o_save_espera_a_devolucao():
     x = p.lua()
     assert "~= storeScreen then uvForaDoMundo = 0 uvLog('fecha o menu')" in x and "or Infinity_GetScriptVarInt('UVLUTHR') ~= 0 then" in x and x.count("OnSellItemButtonClick") == 1
+
+
+def boa_andar():
+    """o caso de sempre, com as gravacoes do --andar: tres areas, a missao aberta na primeira e fechada dali em diante"""
+    y = copy.deepcopy(_boa())
+    var, aberta, fechada = p.MISSAO
+    for i, a in enumerate(p.AREAS, 1):
+        y[f"area{i}"] = copy.deepcopy(y["chegada"]) | {"area": a, "cinco": dict.fromkeys("abcde", a), "globais": {var.lower(): aberta if i == 1 else fechada}}
+    y["andou"] = copy.deepcopy(y["chegada"]) | {"globais": {var.lower(): fechada}}
+    y["volta"]["globais"][var.lower()] = fechada
+    return y
+
+
+def _boa():
+    bau = {(n, q, 0, 0, 0): 1 for n, q in p.DADOS}
+    z = lambda a, ouro=55, **g: {"itens": {p.NA_MAO, p.BOLSA} if ouro == 55 else {"UVLIVR6", p.BOLSA}, "area": a, "equipe": 6, "ouro": ouro, "globais": g, "cinco": dict.fromkeys("abcde", a), "bau": bau}  # noqa: E731
+    return {"antes": z("BG1001", 93), "chegada": z("ID1006", 129), "ficou": z("ID1006", uvouro1=906), "volta": z(p.ROTA["de"], 10999, uvouro1=0, uvb1bag02=0)}
+
+
+def test_andar():
+    """P293 --andar: passa com as tres areas e a missao fechada; os casos falsos reprovam"""
+    boa = boa_andar()
+    assert p.julgar(boa, "", andar=p.MISSAO) == [] and p.julgar(_boa(), "", andar=p.MISSAO)[0] == "SEM PROVA: a partida nao chegou a area1"
+    var = p.MISSAO[0].lower()
+    for muda, diz in ((lambda x: x["area2"].update(area="ID1006"), "area2: a equipe esta em ID1006, esperava ID2100"), (lambda x: x["area3"]["cinco"].update(b="ID2100"), "area3: ficaram para tras"),
+                      (lambda x: x["andou"]["globais"].update({var: 3}), "andou: a missao BEORN_QUEST esta em 3"), (lambda x: x["volta"]["globais"].update({var: 0}), "volta: a missao BEORN_QUEST esta em 0"),
+                      (lambda x: x["area1"]["globais"].update({var: 6}), "nao estava aberta"), (lambda x: x["andou"].update(area="ID2109"), "andou: a equipe esta em ID2109"),
+                      (lambda x: x["area1"].update(equipe=5), "area1: 5 na equipe")):
+        y = copy.deepcopy(boa)
+        muda(y)
+        assert any(diz in w for w in p.julgar(y, "", andar=p.MISSAO)), diz
+
+
+def test_andar_no_lua_e_nos_passos():
+    x, s = p.lua(p.MISSAO), " ".join(p.passos(True))
+    assert all(f"uvC:MoveToArea('{a}')" in x for a in p.AREAS) and x.count('SetGlobal(\\"BEORN_QUEST\\",\\"GLOBAL\\",6)') + x.count('SetGlobal("BEORN_QUEST","GLOBAL",6)') == 1
+    assert x.index("MoveToArea('ID1000')") < x.index("MoveToArea('ID1006')") < x.index("uvAcha = {'Para casa'")
+    assert s.index("saves:area1,0") < s.index("saves:area3,0") < s.index("saves:andou,0") < s.index("log:UVREF.luth") and "saves:andou,0" not in " ".join(p.passos())
+    assert p.paradas(("antes", "chegada", "ficou", "volta"), p.MISSAO) == ("antes", "chegada", "area1", "area2", "area3", "andou", "ficou", "volta")
+
+
+def boa_nada():
+    z = lambda a, ouro, itens=(), **g: {"itens": set(itens), "area": a, "equipe": 6, "ouro": ouro, "globais": g, "cinco": dict.fromkeys("abcde", a), "bau": {}}  # noqa: E731
+    return {"antes": z("BG1001", 93), "chegada": z("ID1006", 129), "ficou": z("ID1006", 906, [n for n, _q in p.DADOS], uvluthv=1), "volta": z(p.ROTA["de"], 10093, ["UVLIVR6"], uvluthf=0)}
+
+
+def test_nada():
+    """P293 --nada: nada no bau, nada do Vale na mochila, o ouro de antes e a recompensa; os casos falsos reprovam"""
+    boa = boa_nada()
+    assert p.julgar(boa, "", nada=True) == [] and p.julgar(boa, "") != []
+    item = p.DADOS[0][0]
+    for muda, diz in ((lambda x: x["ficou"].update(bau={(item, 1, 0, 0, 0): 1}), "nada foi deixado, e o bau tem"), (lambda x: x["volta"]["itens"].add(item), "a mochila voltou com o que era do Vale"),
+                      (lambda x: x["volta"].update(ouro=10999), "voltou com 10999"), (lambda x: x["ficou"]["globais"].update(uvluthb=1), "o bau foi aberto"),
+                      (lambda x: x["ficou"]["globais"].update(uvluthf=1), "pediu a volta"), (lambda x: x["ficou"]["globais"].update(uvluthv=0), "Para casa"),
+                      (lambda x: x["volta"]["itens"].discard("UVLIVR6"), "livro"), (lambda x: x["volta"]["cinco"].update(a="ID1006"), "para tras")):
+        y = copy.deepcopy(boa)
+        muda(y)
+        assert any(diz in w for w in p.julgar(y, "", nada=True)), diz
+    y = copy.deepcopy(boa)
+    y["ficou"]["itens"].clear()
+    assert p.julgar(y, "", nada=True)[-1].startswith("SEM PROVA")
+
+
+def test_nada_nao_abre_o_bau():
+    x, s = p.lua(nada=True), p.passos(nada=True)
+    assert "uvPoe()" not in x.split("uvP = {")[1] and "Não temos nada" in x and x.count('ActionOverride("uvluth1",StartDialogNoSet(Player1))') == 2
+    assert "log:UVREF.deposita" not in s and "saves:ficou,0" in s and "saves:volta,0" in s
