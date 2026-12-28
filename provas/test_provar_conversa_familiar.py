@@ -3,10 +3,11 @@ import provar_conversa_familiar as p
 
 def test_so_vale_na_mochila_de_quem_falou():
     s = {"solto": (True, []), "falou": (False, [1]), "falou2": (False, [1])}
-    assert p.comparar(s) == [] and "trocar de área, guarda" in p.comparar(s | {"falou": (True, [])})[0]
-    assert p.comparar(s | {"falou": (False, [0])}) and p.comparar(s | {"falou": (False, [])})
-    assert "nem depois" in p.comparar({"solto": (True, []), "falou": (True, []), "falou2": (True, [])})[0]
-    assert p.comparar(s | {"solto": (False, [])})[0].startswith("SEM PROVA")
+    assert p.comparar(s, ['sim']) == [] and "trocar de área, guarda" in p.comparar(s | {"falou": (True, [])}, ['sim'])[0]
+    assert p.comparar(s | {"falou": (False, [0])}, ['sim']) and p.comparar(s | {"falou": (False, [])}, ['sim'])
+    assert "nem depois" in p.comparar({"solto": (True, []), "falou": (True, []), "falou2": (True, [])}, ['sim'])[0]
+    assert p.comparar(s, [])[0].startswith("SEM PROVA")  # voltou à mochila sem resposta nenhuma
+    assert p.comparar(s | {"solto": (False, [])}, ['sim'])[0].startswith("SEM PROVA")
 
 
 def test_cada_parada_vem_depois_do_save():

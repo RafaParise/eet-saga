@@ -94,8 +94,11 @@ menu
 		enabled "getSubrace == 1"
 		action
 		"
-			if currChargenSubrace ~= nil then
-				currSubrace = sbSubraceData[currChargenSubrace][3]
+			local x = sbSubraceData[currChargenSubrace or 0]
+			if x then
+				currSubrace = x[3]
+			else
+				currChargenSubrace, currSubrace = nil, 10
 			end
 		"
 	}

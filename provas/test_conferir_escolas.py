@@ -43,3 +43,11 @@ def test_no_jogo_de_verdade():
     x = Leitor(JOGO)
     esc = {n: c.escola(x.ler(n, "spl")) for n in ("spwi408", "spwi909", "spwi616", "spwi617", "spwi611", "spwi713")}
     assert esc == {"spwi408": 8, "spwi909": 8, "spwi616": 8, "spwi617": 6, "spwi611": 1, "spwi713": 7}
+
+
+def test_sem_ficha_nao_aprova(capsys):
+    import conferir_escolas as c
+    from pathlib import Path
+    jogo = next((g for g in (Path.home() / "Jogos/_teste-limpo", Path.home() / "Jogos/EET-iwd/eet") if g.is_dir()), None)
+    if jogo:
+        assert c.main([str(jogo)]) == 2 and "nada foi conferido" in capsys.readouterr().out

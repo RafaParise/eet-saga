@@ -592,7 +592,7 @@ def sequencia():
                              (f"rowNumber ~= {var} and rowNumber ~= {var}_hover", "D"), (f"rowNumber == {var} and rowNumber ~= {var}_hover", "S"),
                              (f"rowNumber == {var}_hover", "H")))
         s += item("list", "column { width 100\n" + linhas + "}", ve, area(255, y + 29, 226, alto), "rowheight dynamic", "hidehighlight", f'table "{tab}"',
-                  f"var {var}", "scrollbar 'UI2ROLA'", f'action "contingencyDescription = {tab}[{var}].desc"', f'actionEnter "{var}_hover = mouseoverRow"',
+                  f"var {var}", "scrollbar 'UI2ROLA'", f'action "if {tab}[{var}] then contingencyDescription = {tab}[{var}].desc end"', f'actionEnter "{var}_hover = mouseoverRow"',
                   f'actionExit "{var}_hover = 0"')
     for n in (1, 2, 3):
         caixa, tem = area(270 + 78 * (n - 1), 337, 36, 36), f'enabled "#bottomSpellsPlaceHolder >= {n}"'
@@ -632,7 +632,7 @@ def preparadas():
     cols += "".join(f'column {{ width 8 label {{ enabled "{v}.spells[{i}] ~= nil" area 0 0 -1 -1 bam lua "{v}.spells[{i}].icon" align center center }} }}\n' for i in (1, 2, 3))
     cols += f"column {{ width 5 label {{ area 0 0 -1 -1 text lua \"'X'\" text style 'label' align center center enabled \"{v}.dispellable\" }} }}"
     s += item("list", cols, area(23, 138, 468, 280, *em), "rowheight 60", "hidehighlight", 'table "preparedSpells"', 'var "currentContingencySpell"', "scrollbar 'UI2ROLA'",
-              "action", lua("if cellNumber == 7 and preparedSpells[currentContingencySpell].dispellable then\n\tif Infinity_GetOption(41, 9) == 1 then\n"
+              "action", lua("if cellNumber == 7 and preparedSpells[currentContingencySpell] and preparedSpells[currentContingencySpell].dispellable then\n\tif Infinity_GetOption(41, 9) == 1 then\n"
                             "\t\tpopup2Button(engine_mode == 0 and 24398 or 32665, 'YES_BUTTON', function() mageScreen:OnDispellButtonClick(currentContingencySpell) end, "
                             "'NO_BUTTON')\n\telse\n\t\tmageScreen:OnDispellButtonClick(currentContingencySpell)\n\tend\nend"))
     s += botao('"DONE_BUTTON"', 338, 432, "Infinity_PopMenu('MAGE_CONTINGENCY')", em=em, arte="UI2MED", ciclo=2)
@@ -702,9 +702,9 @@ def dialogo():
               f"\ttext {{ enabled \"rowNumber > B3DialogResponsesEnd\" {solto} text lua \"B3DialogTable[rowNumber]\" }}", "}",
               'name "worldPlayerDialogChoicesList"', caixa, "rowheight dynamic", "hideHighlight", 'table "makeDialogTable()"', 'var "worldPlayerDialogSelection"',
               "scrollbar 'UI2ROLA'", 'scrollbar func "dialogScroll"', "actionEnter",
-              lua("if(gameOptions.m_bConfirmDialog == true) then return end\nworldPlayerDialogSelection = mouseoverRow - B3DialogResponsesStart + 1"), "actionExit",
+              lua("if(gameOptions.m_bConfirmDialog == true) then return end\nworldPlayerDialogSelection = (mouseoverRow or 0) - B3DialogResponsesStart + 1"), "actionExit",
               lua("if(gameOptions.m_bConfirmDialog == true) then return end\nworldPlayerDialogSelection = 0"), "action",
-              lua("worldPlayerDialogSelection = mouseoverRow - B3DialogResponsesStart + 1\n"
+              lua("worldPlayerDialogSelection = (mouseoverRow or 0) - B3DialogResponsesStart + 1\n"
                   "if((gameOptions.m_bConfirmDialog == true) or (worldPlayerDialogSelection <= 0) or (worldPlayerDialogSelection > #worldPlayerDialogChoices)) then return end\n"
                   "worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[worldPlayerDialogSelection].marker)\nworldPlayerDialogSelection = 0"))
     lados = "if(isTouchActionbar() and not dialogViewMode) then\n"

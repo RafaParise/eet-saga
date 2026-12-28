@@ -69,17 +69,25 @@ Fonte dos guias: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. 
 | Baldur's Gate | 3 | Emboscada de Silke: atacar os mercadores | Garrick "will refuse to become your companion" | **Certo:** quem atacou os mercadores ouve "Você não é melhor do que a Sra. Silke" e ele vai embora; os dois convites exigem não ter atacado |
 | Baldur's Gate | 4 | Demorar a levar Samuel a Gellana | Samuel morre, sem recompensa. Prazo em dias: não achei | **Certo:** são 3 dias desde que Lena o entrega; no prazo, 500 de experiência, 1 de reputação e uma poção |
 | Baldur's Gate | 5 | Ajudar ou matar Aldeth | A missão da Merchant League "is available only if you helped Aldeth" | **Certo:** o agradecimento final na Liga dos Mercadores exige ter ajudado Aldeth e estar no capítulo 5: 5.000 de experiência, 100 peças de ouro e uma espada |
+| Baldur's Gate | 6 | Falar com Duke Eltan (fim do cap. 5) | A cidade: "you are teleported directly"; terminar a cidade antes | **Em parte:** a conversa leva mesmo direto para a frente de Candlekeep e abre o capítulo 6, mas a cidade não fecha: de lá o mapa sai para a estrada, e no capítulo 7 ela ainda recebe gente nova. Só se perde o que é do capítulo 5 |
+| Baldur's Gate | 7 | Cap. 6: descer às catacumbas | Candlekeep: "you won't be able to come back in Candlekeep after this point" | **Certo:** o porteiro só recebe o livro no capítulo 6, e é a cena dele que põe a equipe para dentro. A caverna sai do lado de fora, que não se liga a pé ao de dentro, e ali começa o capítulo 7 |
 | Baldur's Gate | 8 | Sair das catacumbas | As catacumbas | **Certo:** na última caverna ainda se volta às catacumbas; quem sai dela para a frente de Candlekeep não tem mais porta nem mapa para baixo |
+| Baldur's Gate | 9 | Coroação (cap. 7) | O palácio e o saque do 1º andar | **Errado:** quando Sarevok foge as portas de dentro reabrem, e morto ele o portão da rua se abre e o palácio continua em uso até a partida para Dragonspear. Não foi visto em partida |
+| Baldur's Gate | 10 | Matar Sarevok | Fim do BG1; na EET segue para o SoD. As notas da EET dizem que as áreas antigas não fecham; se as missões ainda funcionam: não achei | **Em parte:** a morte dele não fecha nada: Belt pergunta se a equipe está pronta e aceita um "não imediatamente". Quem tira a cidade do mapa é a partida com o exército, já em Dragonspear |
 | Baldur's Gate | 11 | Minsc no grupo sem resgatar Dynaheir | Minsc lembra aos 10 dias; mais 6, sai e pode atacar | **Certo:** no segundo prazo vencido ele sai e ataca, sempre |
 | Baldur's Gate | 12 | Edwin no grupo sem matar Dynaheir | Edwin lembra aos 10 dias; mais 6, sai | **Certo:** cobra, e no segundo prazo vencido sai do grupo; com Dynaheir morta, não |
 | Baldur's Gate | 13 | Outros prazos de companheiro: Jaheira/Khalid e Xzar/Montaron (Nashkel, 4 dias × "10 dias?"), Kivan (5 dias após o lembrete), Eldoth (24 h na cidade), Faldorn/Yeslick (~1 semana) | O companheiro sai (se volta: as fontes não dizem) | **Em parte:** o prazo vence e eles cobram; Kivan (20, 14 ou 7 dias, conforme o capítulo) e Yeslick (5 dias) ganham mais um prazo e só então saem, Eldoth sai no primeiro (1 dia), e os três vão para a mesma estalagem. Faldorn não tem prazo nenhum. Jaheira (4 dias), Khalid (12), Xzar (4 ou 7) e Montaron (6 ou 9) só cobram Nashkel no capítulo 1; a saída desses quatro não foi lida |
 | Baldur's Gate | 14 | As outras escolhas exclusivas do BG1 (Tenya × pescadores, Gervisse × Voltine, Ramazith × Abela, Nib × Gallor, Prism × Greywolf etc.) | A outra metade | **Em parte:** três pares lidos: Abela solta dá a capa e some, entregue a Ramazith rende os braçais; Gallor paga 900 pelo crânio e a reputação cai 2; Greywolf ataca Prism, ou Prism termina a obra. Tenya, Gervisse e Nib não foram lidos |
+| Siege of Dragonspear | 2 | Matar Fanegonorom antes de terminar Korlasz | O Shield of Egons +2 (morto, ele não solta nada) | **Certo:** a múmia não carrega o escudo: ela o entrega na conversa, e só depois que Korlasz morre ou se rende. Atacada antes, nada cai |
 | Siege of Dragonspear | 5 | Down with the Drawbridge × The Desperate Defenders (Boareskyr) | A outra missão: "mutually exclusive" | **Certo:** a escolha não é com Kharm: aceitar a ordem dele não fecha nada, e dá até para lhe dizer depois que não. O que decide é Mari destrancar a ponte, ou a chave dela no mecanismo (a cruzada entra e o cerco acaba), contra dizer a Khalid que é hora de atacar |
+| Siege of Dragonspear | 7 | Sabotar o castelo (veneno no porão ou o barril de Phossey) e voltar ao acampamento | Cruzados do Rio Subterrâneo e das Warrens hostis; o elevador ao porão bloqueado. "complete all of the quests in those areas before sabotaging" | **Em parte:** sabotado o castelo, os cruzados de lá e das cavernas viram inimigos. Mas o elevador do porão só fica travado até a equipe vencer os guardas que surgem nele |
 | Baldur's Gate II | 1 | Fugir da masmorra de Irenicus | A masmorra (o túnel desaba atrás de você) | **Certo:** a saída é uma cena, e nenhuma porta nem o mapa leva de volta para baixo |
 | Baldur's Gate II | 2 | Passar pela estaca de Viconia no Government District e sair do distrito sem soltá-la | Viconia: "the next time you pass by this spot, the fanatics will burn her" | **Em parte:** não é na próxima visita: a fogueira acende 5 rodadas depois da conversa com o fanático, assim que ele vir a equipe, mesmo sem sair do distrito |
 | Baldur's Gate II | 3 | Valygar: matar para Tolgerias, ou poupar e trabalhar com ele | Poupar põe Tolgerias contra você e abre a Esfera Planar; matar custa Reputação. Com o corpo entregue, a Esfera pelo lado de Valygar se perde | **Em parte:** matar Valygar não fecha a Esfera: com o corpo na mochila a porta abre e ele se dissolve ali. O que fecha esse caminho é entregar o corpo a Tolgerias, que o leva embora |
 | Baldur's Gate II | 4 | Ter Valygar e Viconia juntos no grupo | Os dois saem e lutam até a morte; só o vencedor volta | **Em parte:** andar com os dois não basta: a luta até a morte só sai na conversa com Oriona, a nobre que corteja Valygar, com Viconia na equipe |
+| Baldur's Gate II | 5 | Pagar a Gaelan Bayle (Ladrões das Sombras) ou aceitar Bodhi | Os trabalhos do outro lado. Gaelan: 45.000 XP por personagem; Bodhi: 36.750 XP e o Rifthome Axe +3. Imoen volta dos dois jeitos | **Certo:** aceitar Bodhi tira Gaelan de casa e põe os Ladrões contra a equipe; pagar a Gaelan fecha a conversa em que Bodhi oferece trabalho. Com 15.000 peças na mão, os dois ainda estão abertos |
 | Baldur's Gate II | 6 | Ladrão de classe única tenta o lado de Bodhi | Bodhi recusa: "Bodhi won't work with you if you're playing a single-class thief" | **Certo:** Bodhi recebe o ladrão com outra fala e o manda embora |
+| Baldur's Gate II | 7 | Ficar com Bodhi sendo ladrão com guilda | A guilda de Mae'Var: "If you side with Bodhi… you'll lose the guildhall" | **Em parte:** o ladrão puro nem escolhe: Bodhi o manda embora. Para o de duas classes, nada fecha a guilda que ele já tem; o que fecha é a casa de Renal, que dá a guilda e é o único que a devolve se o prazo do pagamento vencer |
 | Baldur's Gate II | 8 | Ficar com os Ladrões das Sombras | A visita ao estado de Vulova (só existe numa missão de Bodhi) | **Certo:** Vulova e os guardas só são postos na casa depois que Bodhi dá a segunda missão |
 | Baldur's Gate II | 9 | Não pagar a cota a Joster (ladrão com guilda) | Bloodscalp retoma a guilda; volta por 4.000 po (não é para sempre) | **Certo:** passado o prazo sem pagar, a guilda é perdida; falando com Renal Escalpo-de-sangue ela volta por 4.000 ou 5.000 peças de ouro, conforme a conversa |
 | Baldur's Gate II | 10 | Paladino demora a socorrer os cavaleiros (Knights in Trouble) | Expulsão da Ordem e perda de Reputação | **Certo:** Demson expulsa: a Ordem se perde de vez |
@@ -105,7 +113,10 @@ Fonte dos guias: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. 
 | Baldur's Gate II | 31 | Aulava e Tiiro (Crooked Crane) | O casal some | **Certo:** um caminho da conversa faz os dois irem embora; o outro os torna inimigos |
 | Baldur's Gate II | 32 | Entregar Edwin a Degardan | Edwin | **Certo:** Edwin sai do grupo e vira inimigo; Degardan paga 5.000 moedas depois que ele morre |
 | Baldur's Gate II | 33 | Matar TorGal antes de saquear as cabeças (Mangual das Eras) | As cabeças dos guerreiros não saqueadas | **Em parte:** a cabeça que está com Glaicas ainda vem depois da morte de TorGal, se ele for libertado do encanto; as outras não foram conferidas |
+| Baldur's Gate II | 34 | Tirar Haer'Dalis do grupo antes da 2ª parte da Prisão Planar | A gema e a missão | **Errado:** Raelis tem fala própria para quem volta sem ele: aceita a pedra e paga, e depois começa a segunda parte do mesmo jeito. Não foi visto em partida |
+| Baldur's Gate II | 35 | Caps. 4-5: partir para Spellhold | Athkatla fica fechada; as missões da cidade ficam em pausa e reabrem depois do Underdark | **Certo:** quem chega à ilha não tem porta nem mapa para Athkatla: o caminho é Spellhold e o Subterrâneo, e na saída dele o mapa da cidade volta |
 | Baldur's Gate II | 36 | Recusar Saemon em Spellhold e sair pelo portal de Irenicus | Brynnlaw ("you won't see Brynnlaw again"), o navio, a cidade Sahuagin e a missão da guerra civil | **Certo:** recusado, por qualquer das duas respostas, Saemon some e a saída do sanatório para a ilha continua desligada: só a aliança com ele a religa. O caminho que resta é o portal, e a chave está no quarto de Irenicus |
+| Baldur's Gate II | 37 | Encontro com Ason em Brynnlaw | Ason some depois do encontro ou da missão de Ginia | **Certo:** ele tira 10 moedas, conversa uma vez e vai embora. Terminada a missão de Ginia, os dois partem; e quem mata Chremy antes de aceitar ajudar Ginia também não os vê mais |
 | Baldur's Gate II | 38 | Cidade Sahuagin: matar o príncipe para o rei, ou ajudar o príncipe | Ajudando o príncipe: as Gauntlets of Crushing | **Certo:** entre os dois, só o rei dá as Manoplas de Esmagamento (elas também existem no Black Pits) e a Vara do Poder Real |
 | Baldur's Gate II | 39 | Descer da cidade Sahuagin ao Underdark (corda mágica) | A cidade Sahuagin: "This is a one-way exit" | **Certo:** a descida é uma cena para o Underdark, sem porta, mapa ou cena que traga de volta |
 | Baldur's Gate II | 40 | Ust Natha: demorar em uma etapa | A missão; a cidade inteira fica hostil | **Em parte:** são 3 dias na maioria das etapas de Phaere e Solaufein, mas uma dá só 400 segundos do relógio do jogo (1 h 20 min): depois de Phaere dispensar Solaufein, vá direto a ela. Vencido, Phaere aparece, denuncia a equipe e a cidade vira inimiga |
@@ -113,6 +124,7 @@ Fonte dos guias: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. 
 | Baldur's Gate II | 42 | Sair do Underdark para a superfície | Ust Natha fecha; o resto do Underdark reabre pela caverna do mapa Underdark Exit. Itens vendidos aos drow se perdem; adamantina pode virar pó | **Em parte:** o Underdark continua aberto: a saída tem porta nos dois sentidos, do acampamento dos elfos até o fundo. O fechamento de Ust Natha não foi lido |
 | Baldur's Gate II | 43 | Recusar Drizzt no cap. 6 | Fim de jogo: "you'll get a Gameover" | **Errado:** nenhuma conversa de Drizzt acaba o jogo: sem o acordo ele vai embora; só com o acordo ele aparece na luta contra Bodhi |
 | Baldur's Gate II | 44 | Entrar em Suldanessellar | "Entering Suldanessellar will end the chapter." Relato de 2020: depois de sair, não deu para voltar à cidade (o autor suspeita de defeito ligado à North Forest) | **Em parte:** o capítulo acaba mesmo na primeira entrada. Mas a passagem entre a floresta e a cidade é porta nos dois sentidos, a floresta está no mapa e o roteiro dela não a fecha; a volta não foi vista em partida |
+| Trono de Bhaal | 1 | Entrar no ToB | A fortaleza do SoA e o que ficou guardado lá: "You won't be able to return to your stronghold" | **Em parte:** enquanto dura o cerco de Saradush não há saída. Depois dele a frase do guia só vale no jogo separado: na nossa versão o mapa liga o ermo à Torre do Vigia, e dela a Athkatla e à fortaleza. Não foi visto em partida |
 | Trono de Bhaal | 2 | Emboscada de Illasera: pegar itens do chão | Itens no chão não vão com você; só o que está nos corpos | **Errado:** a cena copia as pilhas do chão para o Plano de Bolso: o que ficou no chão vai junto |
 | Trono de Bhaal | 3 | Chegar ao Siege Camp | Saradush: "you won't be able to go there anymore" | **Certo:** Saradush sai do mapa e entra a ruína no lugar |
 | Trono de Bhaal | 5 | Em Saradush, ficar do lado dos soldados contra os elfos ("here to watch the fun") | −1 Reputação; Aerie e Jaheira saem; Keldorn e Mazzy saem e atacam | **Em parte:** a reputação cai 1 na hora; Jaheira e Aerie vão embora; Keldorn e Mazzy saem e atacam, e os guias esquecem que Minsc e Anomen também saem atacando |
@@ -135,33 +147,26 @@ Fonte dos guias: `entrada-duet/DUET-SO-UMA-VEZ.md`, mesmo jogo e mesmo número. 
 | Icewind Dale II | 1 | Partir no dirigível de Oswald (cap. 1 → 2) | Targos: Valin avisa "to be prepared not to return to Targos". Antes: Phaen, Elytharra, saque, braehg | **Certo:** o próprio Oswald avisa duas vezes e deixa ficar para comprar; Valin diz que a volta só vem com os assuntos do Norte resolvidos. Voltar pelo mapa depois do voo não foi testado |
 | Icewind Dale II | 2 | Demorar no Ice Temple, nível 1 | Os prisioneiros morrem com o tempo | **Certo:** morre um prisioneiro por dia; o primeiro depois de 12 ou de 24 horas de jogo, o último em 4 dias e meio ou em 5 |
 | Icewind Dale II | 3 | Nickademus | Ajuda uma vez só: "He will offer you aid only once" | **Certo:** ele mesmo diz que ajuda uma vez só, e cobra um favor no futuro em troca |
+| Icewind Dale II | 5 | Deixar a Wandering Village | "You don't need to return to this map"; comprar as poções de Venla antes | **Em parte:** a vila continua no mapa: do Mosteiro, de Umbreterna e da saída das cavernas se volta a ela. O caminho só acaba na chegada a Kuldahar. O que Venla ainda vende nessa volta não foi lido |
+| Icewind Dale II | 6 | Descer de corda no poço das Ice Lakes | Wandering Village, Fell Wood, Cold Marshes. A página aberta hoje não fala da descida | **Errado:** a passagem do poço vale nos dois sentidos, e a outra saída das cavernas também põe de volta no mapa a Vila Errante e os Pântanos Frios |
 | Icewind Dale II | 7 | Recompensa de Barud pelos monges | Some se você entrar na Raven Tomb antes de cobrar | **Em parte:** o que encerra não é entrar na tumba: é a conversa com o chefe do exército duergar, do lado de fora do portão de Umbreterna. Com Barud vivo, qualquer resposta traz a traição dele, e quem não cobrou antes não recebe mais |
+| Icewind Dale II | 9 | Vencer o exército de Cedra (cap. 5) | "all other locations on your map will become inaccessible" (a página dos Fields of Slaughter manda voltar a Kuldahar; divergem) | **Errado:** depois da batalha o mapa dos Campos ainda liga a Kuldahar e à Mão Separada, nos dois sentidos. O que é de capítulos anteriores já tinha ficado para trás na chegada a Kuldahar |
 | Icewind Dale II | 10 | Matar o Guardião em Chult | Obriga a sair na hora | **Certo:** o portal começa a fechar em 5 tremores; quem ficar em Chult até o fim perde o jogo |
+| Icewind Dale II | 12 | Sair dos Fields of Slaughter | A purificação | **Errado:** sair não fecha nada: de Kuldahar e da Mão Separada o mapa volta aos Campos, e a cachoeira aceita a água élfica em qualquer momento, até sem ter falado antes com o espírito. Não foi visto em partida |
 | Icewind Dale II | 13 | Aliar-se a Iyachtu Xvim (cap. 6) | O ritual de Ilmater, o poço radiante, o Globo da Essência e a libertação dos escravos: "there is no way to double-cross Xvim" | **Em parte:** feita a aliança, a estátua de Ilmater não aceita mais o ritual e Jerre ouve que nunca será livre; o poço radiante e o Globo da Essência não foram lidos |
 
 ## Só nos guias, não conferido no jogo
 
 Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 
-### Baldur's Gate
-
-| # | O que se faz | O que se perde | Até quando dá | Grau |
-|---|---|---|---|---|
-| 6 | Falar com Duke Eltan (fim do cap. 5) | A cidade: "you are teleported directly"; terminar a cidade antes | Antes da conversa | [Certo] |
-| 7 | Cap. 6: descer às catacumbas | Candlekeep: "you won't be able to come back in Candlekeep after this point" | Antes do quartel (ponto 6) | [Certo] |
-| 9 | Coroação (cap. 7) | O palácio e o saque do 1º andar | Antes da coroação | [Provável] |
-| 10 | Matar Sarevok | Fim do BG1; na EET segue para o SoD. As notas da EET dizem que as áreas antigas não fecham; se as missões ainda funcionam: não achei | Antes da luta | [Provável] |
-
 ### Siege of Dragonspear
 
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
 | 1 | Subir a corda da tumba de Korlasz | A tumba: "This is a one-way exit." A mochila vai a um baú no palácio; o equipado não vai, e alguns companheiros têm o equipamento resetado | Antes de subir | [Certo] |
-| 2 | Matar Fanegonorom antes de terminar Korlasz | O Shield of Egons +2 (morto, ele não solta nada) | Antes da corda | [Certo] |
 | 3 | Dizer a Corwin que está pronto (cap. 7) | Baldur's Gate: "You won't be allowed to return" | Antes da conversa | [Certo] |
 | 4 | Isabella/Ikros × Tsolak; anões × lich Coldhearth; Edwin × Minsc e Dynaheir | A outra metade | Ver o arquivo | [Provável] |
 | 6 | Comandantes saem para a reunião com Caelar (cap. 10) | As secundárias do acampamento; Skie's Gone Missing perde a recompensa | Antes da reunião | [Provável] |
-| 7 | Sabotar o castelo (veneno no porão ou o barril de Phossey) e voltar ao acampamento | Cruzados do Rio Subterrâneo e das Warrens hostis; o elevador ao porão bloqueado. "complete all of the quests in those areas before sabotaging" | Antes da sabotagem | [Certo] |
 | 8 | Entrar no portal do cofre (cap. 11 → 12) | Bence fecha a porta, "you won't have any choice but to follow". O GB não diz "sem volta"; Avernus sem volta vem do arquivo antigo | Antes da porta do cofre | [Certo] para a porta; [Provável] para Avernus |
 | 9 | Sair de Avernus | O portal fecha | Antes de sair | [Provável] |
 | 10 | Mesa de itens na prisão (cap. 13) | Última chance de planejar o que vai para o BG2 | Antes de sair da cela | [Provável] |
@@ -171,18 +176,12 @@ Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
-| 5 | Pagar a Gaelan Bayle (Ladrões das Sombras) ou aceitar Bodhi | Os trabalhos do outro lado. Gaelan: 45.000 XP por personagem; Bodhi: 36.750 XP e o Rifthome Axe +3. Imoen volta dos dois jeitos | Pagar a taxa (20.000 po, depois 15.000) "will end the chapter" | [Certo] |
-| 7 | Ficar com Bodhi sendo ladrão com guilda | A guilda de Mae'Var: "If you side with Bodhi… you'll lose the guildhall" | Escolha do fim do cap. 2 | [Certo] |
-| 34 | Tirar Haer'Dalis do grupo antes da 2ª parte da Prisão Planar | A gema e a missão | Até entrar na 2ª parte | [Provável] |
-| 35 | Caps. 4-5: partir para Spellhold | Athkatla fica fechada; as missões da cidade ficam em pausa e reabrem depois do Underdark | Até o fim do cap. 5 | [Provável] |
-| 37 | Encontro com Ason em Brynnlaw | Ason some depois do encontro ou da missão de Ginia | Uma visita | [Certo] |
 | 45 | Vencer Irenicus na Árvore da Vida, depois no Inferno | O grupo é arrastado ao Inferno; no Inferno, o teste do egoísmo pode matar Hexxat; o fim do SoA leva ao ToB | Antes da Árvore | [Certo] para o Inferno; [Provável] para Hexxat |
 
 ### Trono de Bhaal
 
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
-| 1 | Entrar no ToB | A fortaleza do SoA e o que ficou guardado lá: "You won't be able to return to your stronghold" | Antes do fim do SoA | [Certo] |
 | 4 | O mesmo | As missões de Saradush não terminadas (Mateo, Lazarus, Tazit, Farielle etc.) | Idem | [Palpite] |
 | 9 | Ter matado Azothet e Ur-Gothoz no SoA (Dorn) | A missão de Dorn no ToB não começa | Escolha do SoA | [Certo] |
 | 13 | Trono de Bhaal | Sem descanso entre as sete lutas | — | [Provável] |
@@ -198,10 +197,6 @@ Mesma fonte. Onde contradiz as partes de cima, valem as de cima.
 | # | O que se faz | O que se perde | Até quando dá | Grau |
 |---|---|---|---|---|
 | 4 | Sair do Ice Wall para o cap. 3 | As encomendas de Oswald e Zack: "you wont get another chance" | Antes de sair | [Certo] |
-| 5 | Deixar a Wandering Village | "You don't need to return to this map"; comprar as poções de Venla antes | Antes de seguir | [Certo] |
-| 6 | Descer de corda no poço das Ice Lakes | Wandering Village, Fell Wood, Cold Marshes. A página aberta hoje não fala da descida | Antes da corda | [Provável] |
 | 8 | Lutar com Aruma | Talvez as Eight Chambers (o guia não tem certeza) | — | [Palpite] |
-| 9 | Vencer o exército de Cedra (cap. 5) | "all other locations on your map will become inaccessible" (a página dos Fields of Slaughter manda voltar a Kuldahar; divergem) | Antes da batalha | [Certo] para a frase |
 | 11 | Laço de tempo na Magma Chamber | Falhar no tempo encerra o laço sem quebrar o feitiço | Durante o laço | [Provável] |
-| 12 | Sair dos Fields of Slaughter | A purificação | Antes de sair | [Provável] |
 | 14 | Emma (espada × ouro), Iron Collar, Salisam × Aruma, pedra azul; topo da War Tower sem saída | A outra metade | Ver o arquivo | [Provável] |

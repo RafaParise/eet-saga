@@ -107,7 +107,8 @@ def test_primeiro_encontro_nao_entra_na_equipe():
     assert "CreateCreature('MINSC') uvC:CreateCreature('DYNAHE')" in m and "SetNumTimesTalkedTo(1)" not in m and "StartDialogOverride" in m
     assert "homenzinho" in x and "StartDialogOverride" not in x and q.sozinho("tiax-antes") and not q.sozinho("skie-antes")
     assert julga("skie-depois", dentro=(), la0=(False, "BG2301"), volta0=(True, "BG2301")) and julga("skie-antes", dentro=())
-    assert julga("tiax-antes", dentro=(), la0=(False, "BG2300"), volta0=(False, "BG2300")) and not julga("tiax-antes", dentro=(), la0=(False, "BG2300"), volta0=(True, "BG2300"))
+    par = lambda v: q.julgar(["tiax-antes", "tiax-depois"], lambda c, x: {"dentro": (), "la0": (False, "BG2300"), "volta0": (v, "BG2300")}.get(x))[0][0]  # noqa: E731
+    assert par(False) and not par(True) and julga("tiax-antes", dentro=(), la0=(False, "BG2300"), volta0=(False, "BG2300")) is None  # sozinho nao prova
 
 
 @pytest.mark.parametrize("casos", ["mkhiin,prazo", "mkhiin-depois,prazo", "", ","])

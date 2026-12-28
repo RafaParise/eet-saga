@@ -211,8 +211,44 @@ def test_a_equipe_inteira_recebe_a_ordem_cada_um_para_um_ponto():
 
 def test_quem_andou_se_ve_pela_posicao_no_save():
     a = {"EU": {"pos": (1040, 540)}, "UVT2": {"pos": (1040, 516)}, "UVT3": {"pos": (1080, 660)}}
-    assert e.parados(a, {"EU": {"pos": (1200, 540)}, "UVT2": {"pos": (1042, 522)}}) == ["UVT2", "UVT3"]
-    assert e.parados(a, {q: {"pos": (984, 784)} for q in a}) == []
+    assert e.parados(a, [{"EU": {"pos": (1200, 540)}, "UVT2": {"pos": (1042, 522)}}]) == ["UVT2", "UVT3"]
+    assert e.parados(a, [{q: {"pos": (984, 784)} for q in a}]) == []
+
+
+def test_quem_andou_e_voltou_andou_e_quem_se_mexeu_no_canto_nao():
+    """27/12: o protagonista de normal-2de4 estava na reta entre dois destinos, a 8 do comeco, e reprovou; em pesadelo-4de4 tres presos no canto se mexeram de 20 a 40 e passaram"""
+    assert e.parados({"EU": {"pos": (856, 942)}}, [{"EU": {"pos": (856, 1014)}}, {"EU": {"pos": (864, 941)}}]) == []
+    antes = {"EU": {"pos": (1040, 516)}, "UVT0": {"pos": (1040, 540)}, "UVT3": {"pos": (1056, 492)}}
+    assert e.parados(antes, [{"EU": {"pos": (1080, 522)}, "UVT0": {"pos": (1048, 522)}, "UVT3": {"pos": (1080, 498)}}]) == ["EU", "UVT0", "UVT3"]
+
+
+def test_cada_ordem_de_andar_e_gravada_antes_da_seguinte():
+    fs = [x for _, x in e.ordens([(8, 6), (24, 18)], ["EU"], 3)]
+    assert ["M" if "MoveToPoint" in x else "S" for x in fs if "MoveToPoint" in x or "SaveGame" in x] == list("MSMSMS")
+
+
+def test_o_parado_troca_de_lugar_com_quem_andou(tmp_path):
+    import struct
+    g = bytearray(0x40 + 352 * 3)
+    struct.pack_into("<II", g, 0x20, 0x40, 3)
+    for i, (vaga, pos) in enumerate(((0, (10, 20)), (1, (30, 40)), (2, (50, 60)))):
+        struct.pack_into("<H", g, 0x40 + 352 * i + 2, vaga)
+        struct.pack_into("<HH", g, 0x40 + 352 * i + 0x20, *pos)
+    (tmp_path / "BALDUR.gam").write_bytes(g)
+    e.trocar(tmp_path, [((10, 20), (50, 60))])
+    n = (tmp_path / "BALDUR.gam").read_bytes()
+    assert [struct.unpack_from("<HH", n, 0x40 + 352 * i + 0x20) for i in range(3)] == [(50, 60), (30, 40), (10, 20)]
+    assert len(n) == len(g) and sum(x != y for x, y in zip(n, g)) == 4
+
+
+def test_pares_da_troca_e_veredito():
+    antes = {q: {"pos": (n, n)} for n, q in enumerate(("EU", "UVT0", "UVT1", "UVT2"))}
+    assert e.pares(antes, ["UVT0"]) == [((0, 0), (1, 1))]
+    assert e.pares(antes, ["UVT0", "UVT1", "UVT2"]) is None  # nao ha com quem trocar todos
+    assert e.veredito(["UVT0"], ["EU"])[0] == 0  # o parado mudou com o lugar
+    assert e.veredito(["UVT0"], [])[0] == 0
+    assert e.veredito(["UVT0"], ["EU", "UVT0"])[0] == 1  # parado nos dois lugares: e dele
+    assert e.veredito(["UVT0"], None)[0] == 2
 
 
 def test_andar_so_usa_partida_inteira(tmp_path, monkeypatch):

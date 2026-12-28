@@ -55,7 +55,7 @@ CASOS = {
               (200, marca((1, 200), (3, 40), (5, 96), (7, 47)) + TEXTO), (9000, "uvLog('marcou')"),
               (3000, "uvLog('fechou ' .. tostring(uvModo == nil and e:GetActiveEngine() == worldScreen) .. ' ouro ' .. game:GetPartyGold())"), (4000, 'uvLog("conversa")'), *[(1300, RESPONDE)] * 8, (4000, 'uvLog("conversou")'), (6000, SALVA), (500, "uvLog('fim')")],
     "pobre": [(1500, "uvLog('ouro ' .. game:GetPartyGold())"), (2500, LOJA), (200, marca(*((i, 40) for i in range(1, 8))) + TEXTO), (9000, "uvLog('marcou')"),
-              (6000, TEXTO), (500, "uvLog('clicou')"), (6000, "uvLog('fechou ' .. tostring(uvModo == nil) .. ' ouro ' .. game:GetPartyGold())"), (3500, SALVA), (500, "uvLog('fim')")],
+              (6000, TEXTO.replace("'janela '", "'janela2 '")), (8000, "uvLog('clicou')"), (6000, "uvLog('fechou ' .. tostring(uvModo == nil) .. ' ouro ' .. game:GetPartyGold())"), (3500, SALVA), (500, "uvLog('fim')")],
 }
 for _n in (2, 3, 4):  # os outros vendedores da saga: BG2, Saradush e Amkethran (este, a Claire Awl); mesma loja, conversa propria
     CASOS[f"fala{_n}"] = [(ms, x.replace('"JL#RUPRT",Myself', f'"JL#RUPR{_n}",Myself')) for ms, x in CASOS["fala"]]
@@ -110,8 +110,8 @@ def conferir(nome, linhas, destino):
         out += [] if imoen == {0: [96], 2: [40], 5: [47], 6: [200]} else [f"cores da Imoen {imoen}"]
         out += [f"pintou quem nao devia: {k or 'protagonista'} {v}" for k, v in t.items() if v]
     elif nome == "pobre":
-        avisos = [x for x in linhas if x.startswith("janela ")]
-        out += [] if len(avisos) == 2 and all(x.startswith("janela true") and "7 partes, 140 de ouro. Faltam 10." in x for x in avisos) else [f"aviso de falta de ouro: {avisos}"]
+        avisos = [x.partition(" ")[2] for x in linhas if x.startswith(("janela ", "janela2 "))]  # nomes diferentes: rodar() junta linhas iguais
+        out += [] if len(avisos) == 2 and all(x.startswith("true") and "7 partes, 140 de ouro. Faltam 10." in x for x in avisos) else [f"aviso de falta de ouro: {avisos}"]
         cre = q.protagonista(saves[0])
         out += [] if not itens(cre) and not tintas(cre) else [f"levou ou pintou sem ouro: {itens(cre)} {tintas(cre)}"]
     elif nome == "pinta":

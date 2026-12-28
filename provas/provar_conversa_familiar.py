@@ -72,9 +72,11 @@ def ler(save):
     return solto, com
 
 
-def comparar(s):
+def comparar(s, respostas):
     if not s["solto"][0]:
         return ["SEM PROVA: o familiar não nasceu"]
+    if s["falou"] == (False, [1]) and not respostas:  # voltou à mochila por outro caminho: não prova a conversa (Duet, 27/12)
+        return ["SEM PROVA: o familiar voltou à mochila sem nenhuma resposta dada na conversa"]
     if s["falou"] == (False, [1]):
         return []
     if s["falou"][0]:
@@ -101,8 +103,9 @@ def main(argv=None):
         s[nome] = ler(save)
         print(nome, "solto" if s[nome][0] else "fora do chão", "item com", s[nome][1])
     log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
-    print("respostas dadas:", re.findall(r"UVREF responde (.{0,60})", log) or "nenhuma")
-    ruim = comparar(s)
+    respostas = re.findall(r"UVREF responde (.{0,60})", log)
+    print("respostas dadas:", respostas or "nenhuma")
+    ruim = comparar(s, respostas)
     print(*ruim or ["a conversa abre no BG2 e o guarda na mochila de quem falou"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 

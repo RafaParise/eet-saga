@@ -79,6 +79,9 @@ def main(argv=None):
                 if b and (t := txt(struct.unpack_from("<i", b, 8)[0])):
                     print(f"  spwi{c}{i:02d}", "PROIBIDA" if escola(b) in vedadas else "        ", ESCOLAS.get(escola(b), escola(b)), "|", t)
         return 0
+    if not o.fichas:
+        print("nenhuma ficha pedida: nada foi conferido")
+        return 2
     ruim = 0
     for f in o.fichas:
         cre = Path(f).read_bytes() if f.lower().endswith(".cre") else x.ler(f.lower(), "cre")

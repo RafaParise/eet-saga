@@ -147,7 +147,7 @@ def raca():
                  "\tcreateCharScreen:OnRaceSelectButtonClick(chargen.races[currentChargenRace].id)\n\tzZchgenRaceRow = currentChargenRace\nend",
                  'enabled "getSubrace == 0"', h=364)
     s += escolhe("sbSubraceData", "currChargenSubrace", "Infinity_FetchString(sbSubraceData[rowNumber][1])",
-                 "if currChargenSubrace ~= nil then\n\tcurrSubrace = sbSubraceData[currChargenSubrace][3]\nend", 'enabled "getSubrace == 1"')
+                 "local x = sbSubraceData[currChargenSubrace or 0]\nif x then\n\tcurrSubrace = x[3]\nelse\n\tcurrChargenSubrace, currSubrace = nil, 10\nend", 'enabled "getSubrace == 1"')
     s += explica('lua "SubRaceAndRaceOrGeneralHelp(currSubrace)"', 'enabled "getSubrace == 0"')
     s += explica('lua "SubRaceOrGeneralHelp(currChargenSubrace)"', 'enabled "getSubrace == 1"')
     s += botao('lua "uvSubNome()"', 22, 427, "createSubraceTable(chargen.races[currentChargenRace].id)\ngetSubrace = 1\ncurrChargenSubrace = 1",
@@ -338,7 +338,7 @@ def memorizar(quem, livro, ordena, ajuda, especial):
 def vozes():
     s = janela("UI2CGLIS", '"SOUND_TITLE"')
     s += escolhe("chargen.customSound", "currentChargenCustomSound", "getSoundStringRef(rowNumber, chargen.customSound)",
-                 "createCharScreen:OnSoundItemSelect(chargen.customSound[currentChargenCustomSound].index-1)\ncreateCharScreen:OnPlayButtonClick()", ponto=10)
+                 "local v = chargen.customSound[currentChargenCustomSound]\nif v then\n\tcreateCharScreen:OnSoundItemSelect(v.index-1)\n\tcreateCharScreen:OnPlayButtonClick()\nend", ponto=10)
     s += explica('"SOUND_DESCRIPTION"') + fecho(PRONTO, SAI + VOLTA)
     return monta("CHARGEN_CUSTOMSOUNDS", s, "currentChargenCustomSound = 1\nprepareSounds(chargen.customSound)")
 

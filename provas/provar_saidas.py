@@ -301,6 +301,9 @@ def julgar(casos, estado):
             out.append((None, f"{caso}: nem a primeira volta aconteceu {st['la0']}"))
             continue
         some = quando == "antes" and nome != CONTROLE
+        if some and nome in DIALOGO and f"{nome}-depois" not in casos:  # "nao voltou" tambem sai quando a chamada nem abriu; so o par mostra que ela funciona (Duet, 27/12)
+            out.append((None, f"{caso}: sozinho nao prova; rode junto com {nome}-depois"))
+            continue
         if some and nome not in DIALOGO and la and la[0] is None:  # continua onde estava: a saida nem aconteceu, e "sumiu" seria falso (o Montaron, 26/12)
             out.append((None, f"{caso}: {quem} nem saiu de {la[1]}"))
             continue

@@ -69,8 +69,11 @@ menu
 		scrollbar 'UI2ROLA'
 		action
 		"
-			createCharScreen:OnSoundItemSelect(chargen.customSound[currentChargenCustomSound].index-1)
-			createCharScreen:OnPlayButtonClick()
+			local v = chargen.customSound[currentChargenCustomSound]
+			if v then
+				createCharScreen:OnSoundItemSelect(v.index-1)
+				createCharScreen:OnPlayButtonClick()
+			end
 		"
 	}
 	text

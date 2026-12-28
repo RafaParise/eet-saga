@@ -1431,5 +1431,365 @@
     "^CENA ar4500 > ar6200 SEM VOLTA \\(cut248a\\.bcs"
    ]
   ]
+ ],
+ "Baldur's Gate|6": [
+  "em parte",
+  "a conversa leva mesmo direto para a frente de Candlekeep e abre o capítulo 6, mas a cidade não fecha: de lá o mapa sai para a estrada, e no capítulo 7 ela ainda recebe gente nova. Só se perde o que é do capítulo 5",
+  [
+   [
+    "deltan.dlg",
+    "f10 r1 .*StartCutSceneEx\\(\"cutckeep\""
+   ],
+   [
+    "cutckeep.bcs",
+    "b1 .*\"BG2626\".*\"CHPTXT6\""
+   ],
+   [
+    "bg2626.area",
+    "^MAPA bg2626 > bg2700$"
+   ],
+   [
+    "bg0800.bcs",
+    "b4 IF .*Global\\(GLOBALChapter,7\\).*CreateCreature"
+   ]
+  ]
+ ],
+ "Baldur's Gate|7": [
+  "certo",
+  "o porteiro só recebe o livro no capítulo 6, e é a cena dele que põe a equipe para dentro. A caverna sai do lado de fora, que não se liga a pé ao de dentro, e ali começa o capítulo 7",
+  [
+   [
+    "keeper.dlg",
+    "f1 r2 .*PartyHasItem\\(\"book68\"\\) Global\\(\"Chapter\",\"GLOBAL\",6\\)"
+   ],
+   [
+    "keeper.dlg",
+    "f4 r1 .*StartCutSceneEx\\(\"Ch6cut01\""
+   ],
+   [
+    "bg2626.area",
+    "^PORTA bg5506 > bg2626 "
+   ],
+   [
+    "bg2626.bcs",
+    "b5 IF Global\\(GLOBALTeth,2\\) .*\"Chptxt7\""
+   ]
+  ]
+ ],
+ "Baldur's Gate|9": [
+  "errado",
+  "quando Sarevok foge as portas de dentro reabrem, e morto ele o portão da rua se abre e o palácio continua em uso até a partida para Dragonspear. Não foi visto em partida",
+  [
+   [
+    "bg0108.bcs",
+    "b8 IF .*TriggerActivation\\(Door0200,1 .*TriggerActivation\\(Door0109a,1 "
+   ],
+   [
+    "bg0200.bcs",
+    "b9 IF Dead\\(Sarevok,0\\).*OpenDoor\\(Door0108,"
+   ],
+   [
+    "bg0108.area",
+    "^PORTA bg0200 > bg0108$"
+   ],
+   [
+    "bg0108.area",
+    "^PORTA bg0108 > bg0109$"
+   ]
+  ]
+ ],
+ "Baldur's Gate|10": [
+  "em parte",
+  "a morte dele não fecha nada: Belt pergunta se a equipe está pronta e aceita um \"não imediatamente\". Quem tira a cidade do mapa é a partida com o exército, já em Dragonspear",
+  [
+   [
+    "belt.dlg",
+    "f18 IF .*Dead\\(\"Sarevok\"\\)"
+   ],
+   [
+    "belt.dlg",
+    "f18 r4 .*RESP Não imediatamente"
+   ],
+   [
+    "bdschael.dlg",
+    "f247 r1 .*StartCutSceneEx\\(\"bdcut08\""
+   ],
+   [
+    "bdcut08.bcs",
+    "b5 IF .*RemoveWorldmapAreaFlag\\(12 [^)]*\"BG0100\""
+   ]
+  ]
+ ],
+ "Baldur's Gate II|5": [
+  "certo",
+  "aceitar Bodhi tira Gaelan de casa e põe os Ladrões contra a equipe; pagar a Gaelan fecha a conversa em que Bodhi oferece trabalho. Com 15.000 peças na mão, os dois ainda estão abertos",
+  [
+   [
+    "ar0311.bcs",
+    "b10 IF .*GLOBALWorkingForBodhi,1\\).*DestroySelf\\(Gaelan,"
+   ],
+   [
+    "stguard1.dlg",
+    "f1 IF Global\\(\"WorkingForBodhi\",\"GLOBAL\",1\\)"
+   ],
+   [
+    "gaelan.dlg",
+    "f51 r1 .*Player1,45000\\).*SetGlobal\\(\"WorkingForAran\",\"GLOBAL\",1\\)"
+   ],
+   [
+    "bodhi.dlg",
+    "f0 IF .*!Global\\(\"WorkingForAran\",\"GLOBAL\",1\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|7": [
+  "em parte",
+  "o ladrão puro nem escolhe: Bodhi o manda embora. Para o de duas classes, nada fecha a guilda que ele já tem; o que fecha é a casa de Renal, que dá a guilda e é o único que a devolve se o prazo do pagamento vencer",
+  [
+   [
+    "bodhi.dlg",
+    "f29 IF .*[^!]Class\\(Player1,THIEF\\)"
+   ],
+   [
+    "ar0300.bcs",
+    "b15 IF GlobalGT\\(GLOBALBodhiJob,0\\).*TriggerActivation\\(Tran0306,0 "
+   ],
+   [
+    "renal.dlg",
+    "f82 r1 .*\"PGFailed\",\"GLOBAL\",0"
+   ],
+   [
+    "!ar0300.bcs",
+    "(BodhiJob|WorkingForBodhi).*PlayerThiefGuild"
+   ],
+   [
+    "!baldur.bcs",
+    "(BodhiJob|WorkingForBodhi).*(PlayerThiefGuild|PGFailed)"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|34": [
+  "errado",
+  "Raelis tem fala própria para quem volta sem ele: aceita a pedra e paga, e depois começa a segunda parte do mesmo jeito. Não foi visto em partida",
+  [
+   [
+    "raelis.dlg",
+    "f8 IF .*!InParty\\(\"HaerDalis\"\\).*\"RaelisHasGem\",\"GLOBAL\",0"
+   ],
+   [
+    "raelis.dlg",
+    "f8 r3 .*PartyHasItem\\(\"MISC6X\"\\).*VAI raelis f3"
+   ],
+   [
+    "raelis.dlg",
+    "f9 r2 .*!InParty\\(\"HaerDalis\"\\).*VAI raelis f13"
+   ],
+   [
+    "raelis.dlg",
+    "f13 r1 .*StartCutSceneEx\\(\"Cut17a\""
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|2": [
+  "certo",
+  "a múmia não carrega o escudo: ela o entrega na conversa, e só depois que Korlasz morre ou se rende. Atacada antes, nada cai",
+  [
+   [
+    "bdmummy.dlg",
+    "f8 IF OR\\(2\\) Dead\\(\"BDKORLAS\"\\) Global\\(\"BD_KORLASZ_SURRENDER\""
+   ],
+   [
+    "bdmummy.dlg",
+    "f8 r1 .*GiveItemCreate\\(\"BDSHLD03\""
+   ],
+   [
+    "bdmummy.dlg",
+    "f35 r1 .*ActionOverride\\(\"bdmummy\",Enemy\\(\\)\\)"
+   ],
+   [
+    "bdmummy.dlg",
+    "f36 IF False\\(\\)"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|35": [
+  "certo",
+  "quem chega à ilha não tem porta nem mapa para Athkatla: o caminho é Spellhold e o Subterrâneo, e na saída dele o mapa da cidade volta",
+  [
+   [
+    "ar1600.area",
+    "^CENA \\* > ar1600 \\(cut41c\\.bcs"
+   ],
+   [
+    "ar1600.area",
+    "^PORTA ar1600 > ar1500$"
+   ],
+   [
+    "!ar1600.area",
+    "^(PORTA|MAPA|CENA) ar1600 > ar0"
+   ],
+   [
+    "ar2500.area",
+    "^MAPA ar2500 > ar0020$"
+   ]
+  ]
+ ],
+ "Trono de Bhaal|1": [
+  "em parte",
+  "enquanto dura o cerco de Saradush não há saída. Depois dele a frase do guia só vale no jogo separado: na nossa versão o mapa liga o ermo à Torre do Vigia, e dela a Athkatla e à fortaleza. Não foi visto em partida",
+  [
+   [
+    "!ar5000.area",
+    "^(PORTA|MAPA|CENA) ar5000 > ar[0-3]"
+   ],
+   [
+    "ar5200.area",
+    "^MAPA ar5200 > ar3000$"
+   ],
+   [
+    "ar3000.area",
+    "^MAPA ar3000 > ar0020$"
+   ],
+   [
+    "ar3000.area",
+    "^MAPA ar3000 > ar1304$"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|37": [
+  "certo",
+  "ele tira 10 moedas, conversa uma vez e vai embora. Terminada a missão de Ginia, os dois partem; e quem mata Chremy antes de aceitar ajudar Ginia também não os vê mais",
+  [
+   [
+    "pirkid01.dlg",
+    "f0 r1 .*TakePartyGold\\(10\\)"
+   ],
+   [
+    "pirkid01.dlg",
+    "f3 r1 .*EscapeArea\\(\\)"
+   ],
+   [
+    "pircor02.dlg",
+    "f27 r1 .*\"HelpGinia\",\"GLOBAL\",3\\).*\"pirkid01\",EscapeArea\\(\\)"
+   ],
+   [
+    "ar1600.bcs",
+    "b16 IF .*Dead\\(pirpir05,0\\).*GLOBALHelpGinia,0\\).*DestroySelf\\(pirkid01,.*DestroySelf\\(pircor02,"
+   ]
+  ]
+ ],
+ "Icewind Dale II|5": [
+  "em parte",
+  "a vila continua no mapa: do Mosteiro, de Umbreterna e da saída das cavernas se volta a ela. O caminho só acaba na chegada a Kuldahar. O que Venla ainda vende nessa volta não foi lido",
+  [
+   [
+    "iw5000.area",
+    "^MAPA iw5200 > iw5000$"
+   ],
+   [
+    "iw5000.area",
+    "^MAPA iw5300 > iw5000$"
+   ],
+   [
+    "iw5000.area",
+    "^MAPA iw5102 > iw5000$"
+   ],
+   [
+    "!iw6001.area",
+    "^(MAPA|PORTA|CENA) iw6001 > iw5"
+   ]
+  ]
+ ],
+ "Icewind Dale II|6": [
+  "errado",
+  "a passagem do poço vale nos dois sentidos, e a outra saída das cavernas também põe de volta no mapa a Vila Errante e os Pântanos Frios",
+  [
+   [
+    "iw5005.area",
+    "^PORTA iw5005 > iw5100$"
+   ],
+   [
+    "iw5005.area",
+    "^PORTA iw5100 > iw5005$"
+   ],
+   [
+    "iw5102.area",
+    "^MAPA iw5102 > iw5000$"
+   ],
+   [
+    "iw5102.area",
+    "^MAPA iw5102 > iw5004$"
+   ]
+  ]
+ ],
+ "Icewind Dale II|9": [
+  "errado",
+  "depois da batalha o mapa dos Campos ainda liga a Kuldahar e à Mão Separada, nos dois sentidos. O que é de capítulos anteriores já tinha ficado para trás na chegada a Kuldahar",
+  [
+   [
+    "iw6200.area",
+    "^MAPA iw6200 > iw6001$"
+   ],
+   [
+    "iw6201.area",
+    "^MAPA iw6201 > iw6001$"
+   ],
+   [
+    "iw6300.area",
+    "^MAPA iw6300 > iw6001$"
+   ],
+   [
+    "!iw6001.area",
+    "^(MAPA|PORTA|CENA) iw6001 > iw5"
+   ]
+  ]
+ ],
+ "Icewind Dale II|12": [
+  "errado",
+  "sair não fecha nada: de Kuldahar e da Mão Separada o mapa volta aos Campos, e a cachoeira aceita a água élfica em qualquer momento, até sem ter falado antes com o espírito. Não foi visto em partida",
+  [
+   [
+    "iw6200.area",
+    "^MAPA iw6300 > iw6200$"
+   ],
+   [
+    "iw6200.area",
+    "^MAPA iw6001 > iw6200$"
+   ],
+   [
+    "62wtrfal.dlg",
+    "f0 r1 .*\"Purify_Fields\",\"GLOBAL\",2"
+   ],
+   [
+    "62wtrfal.dlg",
+    "f4 IF !Global\\(\"Purify_Fields\",\"GLOBAL\",1\\) PartyHasItem\\(\"z6genhw\"\\)"
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|7": [
+  "em parte",
+  "sabotado o castelo, os cruzados de lá e das cavernas viram inimigos. Mas o elevador do porão só fica travado até a equipe vencer os guardas que surgem nele",
+  [
+   [
+    "bd4300.bcs",
+    "b24 IF .*GlobalGT\\(globalbd_poison_dsc_supplies,0\\) THEN SetGlobal\\(360 "
+   ],
+   [
+    "bd4300.bcs",
+    "b25 IF .*TriggerActivation\\(BD5200Entrance,0 .*\"bdcruz01\""
+   ],
+   [
+    "bd4300.bcs",
+    "b27 IF .*Dead\\(bdcruz01,0\\).*TriggerActivation\\(BD5200Entrance,1 "
+   ],
+   [
+    "bd4300en.bcs",
+    "b4 IF GlobalGT\\(globalbd_plot,360\\).*THEN Enemy\\("
+   ],
+   [
+    "bd5100.bcs",
+    "b28 IF .*GlobalGT\\(globalbd_plot,360\\).*Enemy\\(bdcru"
+   ]
+  ]
  ]
 }

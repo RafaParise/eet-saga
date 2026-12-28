@@ -57,6 +57,8 @@ def comparar(s, log):
     listas = {n: x for n, x in re.findall(r"UVREF lista (\w+) (\d+[^\r\n]*)", log)}
     if not s["convidada"][0] or s["convidada"][0]["ea"] != cv.FAMILIAR:
         return ["SEM PROVA: ela nao virou convidada"]
+    if faltam := [q for q in ("tela", "volta", "morta") if q not in listas]:
+        return [f"SEM PROVA: a lista de convidados nao foi ao log em {', '.join(faltam)}"]  # sem a linha, "ela nao esta na lista" passava sozinho (Duet, 27/12)
     for quando, dentro in (("tela", 0), ("volta", 1)):
         x, g = s[quando]
         if not x:
@@ -80,7 +82,11 @@ def main(argv=None):
     if not a.so_comparar:
         a.base, a.equipe = ida.BASE, ida.equipe()
         p.jogar(a, lua(), passos(), 5)
-    log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
+    registro = a.destino / "partida/jogo.log"
+    if not registro.is_file():  # sem partida nao ha o que julgar: saida 2, e nao o erro do Python, que sai 1 e parece defeito do jogo
+        print(f"SEM PROVA: nao ha registro da partida em {registro}")
+        return 2
+    log = registro.read_text(encoding="utf-8", errors="replace")
     print(*re.findall(r"UVREF ((?:lista|sem andar|andando|escolha|tirou|responde|ERRO).*)", re.sub(r"\^0x[0-9A-Fa-f]{8}|\^-", "", log)), sep="\n")
     s = {}
     for n in PARADAS:

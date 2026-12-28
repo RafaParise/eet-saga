@@ -64,4 +64,20 @@ def test_caso_do_morto(monkeypatch):
     assert p.segundo_morto(bytes(g))
     struct.pack_into("<I", g, 0x24, 1)
     assert not p.segundo_morto(bytes(g))
-    assert [ok for ok, _ in p.julgar({"morto-velho": (0, 9), "morto-novo": (0, 9)}, p.MORTO)] == [False, True]
+    assert "Kill" not in " ".join(x for _, x in p.fases("vivo-velho")) and "Kill" in " ".join(x for _, x in p.fases("terceiro-novo"))
+    assert [ok for ok, _ in p.julgar({"vivo-velho": (9, 9), "morto-velho": (0, 9), "terceiro-velho": (0, 9), "terceiro-novo": (0, 9)}, p.MORTO)] == [True, True, True, False]
+
+
+def test_equipe_inteira_na_area():
+    import struct
+    g = bytearray(0x800)
+    struct.pack_into("<II", g, 0x20, 0x100, 2)
+    struct.pack_into("<I", g, 0x104, 0x500)
+    struct.pack_into("<I", g, 0x264, 0x600)
+    g[0x118:0x11E] = g[0x278:0x27E] = p.AREA.encode()
+    assert p.todos_na_area(bytes(g))
+    g[0x278:0x27E] = b"BG2600"
+    assert not p.todos_na_area(bytes(g))
+    struct.pack_into("<I", g, 0x620, 0x800)  # o morto fica sem area e nao conta
+    assert p.todos_na_area(bytes(g))
+    assert "SelectAll() uvC:MoveToArea" in " ".join(x for _, x in p.fases("vivo-velho"))

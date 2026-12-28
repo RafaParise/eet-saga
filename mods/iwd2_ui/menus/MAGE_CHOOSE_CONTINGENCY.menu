@@ -55,7 +55,7 @@ menu
 		table "contingencyConditions"
 		var currentContingencyCondition
 		scrollbar 'UI2ROLA'
-		action "contingencyDescription = contingencyConditions[currentContingencyCondition].desc"
+		action "if contingencyConditions[currentContingencyCondition] then contingencyDescription = contingencyConditions[currentContingencyCondition].desc end"
 		actionEnter "currentContingencyCondition_hover = mouseoverRow"
 		actionExit "currentContingencyCondition_hover = 0"
 	}
@@ -82,7 +82,7 @@ menu
 		table "contingencyTargets"
 		var currentContingencyTarget
 		scrollbar 'UI2ROLA'
-		action "contingencyDescription = contingencyTargets[currentContingencyTarget].desc"
+		action "if contingencyTargets[currentContingencyTarget] then contingencyDescription = contingencyTargets[currentContingencyTarget].desc end"
 		actionEnter "currentContingencyTarget_hover = mouseoverRow"
 		actionExit "currentContingencyTarget_hover = 0"
 	}

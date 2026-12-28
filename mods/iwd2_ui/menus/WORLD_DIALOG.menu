@@ -74,7 +74,7 @@ menu
 		actionEnter
 		"
 			if(gameOptions.m_bConfirmDialog == true) then return end
-			worldPlayerDialogSelection = mouseoverRow - B3DialogResponsesStart + 1
+			worldPlayerDialogSelection = (mouseoverRow or 0) - B3DialogResponsesStart + 1
 		"
 		actionExit
 		"
@@ -83,7 +83,7 @@ menu
 		"
 		action
 		"
-			worldPlayerDialogSelection = mouseoverRow - B3DialogResponsesStart + 1
+			worldPlayerDialogSelection = (mouseoverRow or 0) - B3DialogResponsesStart + 1
 			if((gameOptions.m_bConfirmDialog == true) or (worldPlayerDialogSelection <= 0) or (worldPlayerDialogSelection > #worldPlayerDialogChoices)) then return end
 			worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[worldPlayerDialogSelection].marker)
 			worldPlayerDialogSelection = 0

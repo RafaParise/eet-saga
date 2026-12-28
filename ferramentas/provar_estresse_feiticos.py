@@ -414,47 +414,89 @@ def conferir(snaps, faltou):
 
 
 def ordens(pontos, nomes, rodadas=3):
-    """a equipe inteira anda junta, cada um para um ponto: com uma pessoa so, o protagonista parado na boca de um beco da muralha a prendia (26/12)"""
+    """a equipe inteira anda junta, cada um para um ponto: com uma pessoa so, o protagonista parado na boca de um beco da muralha a prendia (26/12). Grava depois de cada ordem"""
     quem = ["Player1" if q == "EU" else f'"{q}"' for q in nomes]
     fs = [(3000, "uvLog('comeca')")]
     for k in range(rodadas):
         fs.append((10000, " ".join(E(f"ActionOverride({q},{z})") for m, q in enumerate(quem)
                                    for z in ("ClearActions(Myself)", "MoveToPoint([{}.{}])".format(*pontos[(k + m) % len(pontos)])))))
-    return [*fs, (5000, E("SaveGame(1)")), (500, "uvLog('fim')")]
+        fs.append((5000, E("SaveGame(1)")))
+    return [*fs, (500, "uvLog('fim')")]
 
 
-def parados(antes, depois, perto=20):
-    """quem nao saiu do lugar. Quem julga e a posicao no save: o MoveToPoint nunca se da por encerrado, nem com gente sa parada no ponto exato (26/12)"""
-    return sorted(q for q, f in antes.items() if q not in depois or pl.dist(f["pos"], depois[q]["pos"]) < perto)
+def parados(antes, saves, perto=50):
+    """quem nao saiu do lugar em nenhuma das gravacoes. Quem julga e a posicao no save: o MoveToPoint nunca se da por encerrado, nem com gente sa parada no ponto exato (26/12).
+    Todo destino fica a 60 ou mais do comeco de todos: 50 separa quem andou (e talvez voltou) de quem so se mexeu no canto (27/12)"""
+    return sorted(q for q, f in antes.items() if not any(q in s and pl.dist(f["pos"], s[q]["pos"]) >= perto for s in saves))
+
+
+def pares(antes, presos):
+    """[(lugar de quem andou, lugar do parado)]; None = falta gente que andou para trocar com todos"""
+    livres = [q for q in antes if q not in presos]
+    return [(antes[a]["pos"], antes[b]["pos"]) for a, b in zip(livres, presos)] if len(livres) >= len(presos) else None
+
+
+def trocar(save, ps):
+    """na gravacao, quem esta num lugar do par vai para o outro; nada mais muda"""
+    f = v.gam_de(save)
+    g = bytearray(f.read_bytes())
+    vai = {x: y for a, b in ps for x, y in ((a, b), (b, a))}
+    o, n = struct.unpack_from("<II", g, 0x20)
+    for r in range(o, o + 352 * n, 352):
+        pos = struct.unpack_from("<HH", g, r + 0x20)
+        if struct.unpack_from("<H", g, r + 2)[0] < 6 and pos in vai:
+            struct.pack_into("<HH", g, r + 0x20, *vai[pos])
+    f.write_bytes(g)
+
+
+def veredito(antes, depois):
+    """(saida, frase): parados na primeira ida e na ida com os lugares trocados (None = nao houve ou nao gravou)"""
+    if depois is None:
+        return 2, f"SEM PROVA, nao sairam do lugar e a troca nao foi jogada: {' '.join(antes)}"
+    if dele := sorted(set(antes) & set(depois)):
+        return 1, f"nao sairam do lugar, nem noutro lugar: {' '.join(dele)}"
+    return 0, f"a equipe inteira andou; {' '.join(antes)} so depois de trocar de lugar: e o ponto do mapa, nao a pessoa" + (f" (la ficou {' '.join(depois)})" if depois else "")
 
 
 def andar(copia, destino, so=()):
-    """a equipe anda depois de cada luta ja jogada? Recarrega a ultima gravacao dela, sem combate, e da tres ordens a cada um. ~1 min por partida"""
-    l, d, casos, base, passos = Leitor(copia), destino / "andar", {}, {}, {}
+    """a equipe anda depois de cada luta ja jogada? Recarrega a ultima gravacao dela, sem combate, e da tres ordens a cada um. ~1 min por partida, e mais 1 se alguem ficar parado"""
+    l, d, bases, pts = Leitor(copia), destino / "andar", {}, {}
     livre = pl.ler_busca(l.ler(f"{AREA}sr".lower(), "bmp"))
     for f in sorted(destino.glob("*-*/jogo.log")):
         n = f.parent.name
         if not re.fullmatch(r"(normal|pesadelo)-(\d+de\d+|resto\d*)", n) or so and n not in so or not inteiras([((), f.read_text(errors="replace"))]):
             continue
-        base[n] = d / "base" / n
-        shutil.rmtree(base[n], ignore_errors=True)
-        shutil.copytree(pe.novo_em(f.parent / "fim", f.parent / "venceu"), base[n])
-        eq, are = ler(base[n])["equipe"], pl.ler_area(pas.ler_sav(pas.arquivo(base[n], "baldur.sav").read_bytes())[f"{AREA}.ARE"])
+        bases[n] = d / "base" / n
+        shutil.rmtree(bases[n], ignore_errors=True)
+        shutil.copytree(pe.novo_em(f.parent / "fim", f.parent / "venceu"), bases[n])
+        eq, are = ler(bases[n])["equipe"], pl.ler_area(pas.ler_sav(pas.arquivo(bases[n], "baldur.sav").read_bytes())[f"{AREA}.ARE"])
         livres, alcanca = pl.candidatas(livre, are)[:2]
-        pontos = destinos(set(livres) & set(alcanca), [*are["gente"], *(z["pos"] for z in eq.values())], eq["EU"]["pos"], 6)
-        if not pontos:
+        pts[n] = destinos(set(livres) & set(alcanca), [*are["gente"], *(z["pos"] for z in eq.values())], eq["EU"]["pos"], 6)
+        if not pts[n]:
             sys.exit(f"{n}: sem lugar livre em {AREA} para a equipe andar")
-        casos[n], passos[n] = ordens(pontos, eq), "log:UVREF.fim " * 3 + "saves:s,1 foto:fim"
-    if not casos:
+    if not bases:
         print("SEM PROVA: nenhuma partida inteira em", destino)
         return 2
-    p.rodar(copia, d, casos, passos, base=base, extra=extra([], 0), ganchos=CONVERSA, juntos=1, prazo=240)
-    pior = 0
-    for n in casos:
-        s = pe.novo_em(d / n / "s", None) if (d / n / "s").is_dir() else None
-        fica = parados(ler(base[n])["equipe"], ler(s)["equipe"]) if s else None
-        print(f"{n}:", "SEM PROVA, nao gravou" if fica is None else "a equipe inteira andou" if not fica else f"nao sairam do lugar: {' '.join(fica)}")
-        pior = max(pior, 2 if fica is None else int(bool(fica)))
+
+    def jogar(base):
+        """{partida: parados, ou None se nao gravou as tres vezes}"""
+        casos = {n: ordens(pts[n.removesuffix("-troca")], ler(b)["equipe"]) for n, b in base.items()}
+        p.rodar(copia, d, casos, dict.fromkeys(casos, "log:UVREF.fim " * 4 + "saves:s,3 foto:fim"), base=base, extra=extra([], 0), ganchos=CONVERSA, juntos=1, prazo=240)
+        saves = {n: sorted((d / n / "s").glob("000000001-*")) for n in base}
+        return {n: parados(ler(b)["equipe"], [ler(s)["equipe"] for s in saves[n]]) if len(saves[n]) >= 3 else None for n, b in base.items()}
+
+    um, trocas = jogar(bases), {}
+    for n, ruim in um.items():
+        if ruim and (ps := pares(ler(bases[n])["equipe"], ruim)):
+            trocas[f"{n}-troca"] = b = d / "base" / f"{n}-troca"
+            shutil.rmtree(b, ignore_errors=True)
+            shutil.copytree(bases[n], b)
+            trocar(b, ps)
+    dois, pior = jogar(trocas) if trocas else {}, 0
+    for n, ruim in um.items():
+        s, frase = (2, "SEM PROVA, nao gravou") if ruim is None else veredito(ruim, dois.get(f"{n}-troca")) if ruim else (0, "a equipe inteira andou")
+        print(f"{n}:", frase)
+        pior = max(pior, s)
     return pior
 
 

@@ -4,6 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- O que se perde: mais 6 casos dos guias, 90 de 110 (P285)
+- P180: quem não anda depois da luta está num ponto ruim do mapa; a prova grava cada ordem e troca os lugares antes de acusar
+- O que se perde: mais 3 casos dos guias, 84 de 110 (P285)
+- P128 provado na versão final
+- O que se perde: 7 casos dos guias lidos no jogo, 81 de 110 (P285)
+- Listas sem guarda aplicadas na interface; prova do Rupert sem ouro
+- ORDENS novas para o Univo: seis casos do P285; as de 21/12 vão para antigos
 - Martelos na versão final, P142 provado, tabela do P300 aprovada; fechador de montagem consertado
 - Queda das 14h01 resolvida: era da prova P180 com os 695 feitiços de uma vez
 - O_que_se_perde: prova por área (porta, mapa, cena) e 7 casos dos guias lidos, 74 de 110 (P285)

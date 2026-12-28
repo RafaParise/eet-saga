@@ -4,8 +4,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 120 |
-| Provado em cópia | 22 |
+| Concluído | 121 |
+| Provado em cópia | 21 |
 | Em andamento | 47 |
 | Na fila | 23 |
 | Aguarda decisão | 3 |
@@ -13,7 +13,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Encerrado | 2 |
 | **Total** | **300** |
 
-## ✅ Concluído (120)
+## ✅ Concluído (121)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -110,6 +110,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P118 | Mais golpes e movimentos variados para todos, com formas diferentes de lutar por arma (martelo, clava e outras), sem tirar nenhum antigo | Na versão final: docs com o que o motor permite por tipo de arma; golpes novos somados aos antigos e sorteados na luta, em foto ou vídeo; 0 golpe antigo removido |
 | P119 | Gnomo com modelo próprio, diferente do anão (junto do remaster dos modelos, P116), e diferenças distintas entre todas as raças | Na versão final: docs com a tabela raça x classe x gênero dizendo qual corpo cada uma usa; programa em 0 para duas raças jogáveis com o mesmo corpo (arquivos de animação e figura do inventário comparados por conteúdo); gnomo e anão da mesma classe lado a lado em foto, e uma foto com todas as raças |
 | P126 | Todos os personagens e modelos preparados para mostrar todos os tipos de item, com variantes por raça (anões e assim por diante) | Na versão final: programa em 0 para combinação corpo x tipo de item sem arquivo de boneco (mapa e inventário), em todas as raças, sexos e classes, novos e do BG1; folha com cada raça usando cada tipo; as proibições de classe originais não mudam |
+| P128 | Rupert com a mesma janela de cores da criação no lugar das tinturas de beber: ver a cor ao vivo e o preço mudando, sem poção e sem barulho de beber | Na versão final: falar com o Rupert abre a janela; foto do preço mudando a cada parte escolhida; Pronto cobra o valor mostrado e Cancelar não cobra; sem ouro, avisa e não pinta; a tinta que ele vende (P132) se usa pela janela, nunca bebendo, e sem som de poção; quem já tem tintura na mochila não a perde |
 | P134 | Modelos de ogro, orc, goblin e das outras raças novas refeitos com a mesma qualidade dos personagens (hoje são feios e mal feitos): corpo, rosto e movimentos bem desenvolvidos | Na versão final: cada raça nova com todos os movimentos dos personagens (andar, parar, golpes, arco, magia, dano, morte), as sete tintas e o equipamento à vista, nos dois sexos; folha antes e depois olhada; foto em luta de cada uma; os modelos originais continuam no jogo e à escolha |
 | P135 | Garantir que nenhum pedido, feito ou por fazer, se perca | Guardar_pedidos.py --conferir sai 0: toda fala registrada, lista sem buraco e com critério, cópia da lista e do histórico em outro disco, automática a cada commit |
 | P136 | Passar o projeto e todos os arquivos do EET para o NVMe e trabalhar direto nele, com folga de espaço | Projeto no NVMe idêntico ao do Kodak (conferência byte a byte sem diferença), atalhos, lançadores e serviços no lugar novo, um jogo abrindo de lá com foto, guardar_pedidos.py --conferir em 0 com cópia em outro disco |
@@ -138,14 +139,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P258 | Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms | Entregue ao Rafael: cada recrutável que evoca criatura específica (lista de programa sobre todas as fichas), o que os livros e o texto do jogo dizem, o que dá e o que não dá para fazer; ele leu e respondeu o que quer |
 | P274 | Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu | Entregue a ele o plano (docs/COMPANHEIROS-PLANO.md) com fases, regras, riscos e decisões em aberto; ele leu e respondeu |
 
-## 🧪 Provado em cópia (22)
+## 🧪 Provado em cópia (21)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P93 | Todas as magias do IWD1, IWD2, BG1, BG2 e EET no jogo | Na versão final: cada uma das 309 magias do IWD2 com par no jogo ou criada, na lista da classe certa, por programa em 0, e uma nova lançada com foto; conferir_magias.py em 0 |
 | P100 | Tela de carregar sem o roxo e nenhuma tela de outra cor: tudo na mesma cor de pedra da interface do IWD2 | Na versão final: foto de cada tela da interface (carregar, gravar, opções, loja, criação, menu inicial, capítulo) com a pedra do IWD2, 0 tela com a arte azul/roxa da interface antiga |
 | P106 | O máximo de aparência do IWD2, até as animações do inventário e dos menus | Na versão final: docs com cada animação da interface do IWD2, feita ou com o motivo de não dar, e foto de cada feita |
-| P128 | Rupert com a mesma janela de cores da criação no lugar das tinturas de beber: ver a cor ao vivo e o preço mudando, sem poção e sem barulho de beber | Na versão final: falar com o Rupert abre a janela; foto do preço mudando a cada parte escolhida; Pronto cobra o valor mostrado e Cancelar não cobra; sem ouro, avisa e não pinta; a tinta que ele vende (P132) se usa pela janela, nunca bebendo, e sem som de poção; quem já tem tintura na mochila não a perde |
 | P129 | Boneco do mapa, boneco do inventário e ícone do mesmo item literalmente iguais em forma e cor, também depois de pintado | Na versão final: programa compara forma e as cores das partes nos três lugares, 0 diferença sem motivo; folha com ícone, inventário e mapa lado a lado, originais e pintados, olhada |
 | P131 | Rupert, pintar na hora: menu igual ao da criação, com as cores vistas em cada modelo de roupa possível (roupa comum, couro, corrente, placas; formas do manto) e nos itens vestidos | Na versão final: foto da janela do Rupert com o boneco pintado em todas as roupas possíveis do modelo da pessoa; Pronto pinta na hora e cobra o valor mostrado; a cor em jogo igual à da prévia, comparada por programa |
 | P132 | Rupert, comprar a tinta para pintar depois: ver antes exatamente como a cor fica no jogo e levar a tinta certa; ao usar, a mesma janela com a prévia, sem beber e sem barulho de poção | Na versão final: comprar uma tinta pela janela com prévia, foto; pintar depois, longe do Rupert, com a prévia da tinta comprada, foto; cor da prévia da compra, da prévia do uso e do jogo iguais por programa; a tinta usada sai da mochila e Cancelar não gasta |

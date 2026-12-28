@@ -65,7 +65,7 @@ column { width 5 label { area 0 0 -1 -1 text lua "'X'" text style 'label' align 
 		scrollbar 'UI2ROLA'
 		action
 		"
-			if cellNumber == 7 and preparedSpells[currentContingencySpell].dispellable then
+			if cellNumber == 7 and preparedSpells[currentContingencySpell] and preparedSpells[currentContingencySpell].dispellable then
 				if Infinity_GetOption(41, 9) == 1 then
 					popup2Button(engine_mode == 0 and 24398 or 32665, 'YES_BUTTON', function() mageScreen:OnDispellButtonClick(currentContingencySpell) end, 'NO_BUTTON')
 				else

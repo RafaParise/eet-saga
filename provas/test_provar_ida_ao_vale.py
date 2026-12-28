@@ -136,6 +136,7 @@ def test_sumiu_depois_da_volta():
         return "UVVOLTOU1,m_nValue=1\n" + "".join(f"Name=UVQGIRO,m_nValue={1015 + 15 * s}\n" + ("UVREF vivo\n" if s < vivos else "") for s in range(ate))
     assert t.sumiu_depois(log(40, 40), 1) == 0 and t.sumiu_depois(log(36, 40), 1) == 0
     assert t.sumiu_depois(log(7, 60), 1) == 53 and t.sumiu_depois("nada", 1) == 0
+    assert t.sumiu_depois(log(0, 40), 1) == 39 and t.pulsos(log(0, 40), 1) == "sumiu" and t.sumiu_depois("UVVOLTOU1,m_nValue=1", 1) == 1  # nunca mais foi vista
 
 
 def test_pausa_depois_da_volta():

@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 120 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 121 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -14,7 +14,7 @@ O melhor desses jogos está nos detalhes. Em poucas linhas:
 - **O jogo avisa antes de fechar uma porta.** Um guia mostra as missões de cada lugar, e cada ponto sem volta diz o que se perde.
 - **Nenhum companheiro some para sempre.** Quem brigava ou ia embora espera na estalagem.
 - **O que os autores deixaram pronto e esquecido volta.** Armas, livros, feitiços e cenas que existiam nos arquivos e ninguém alcançava.
-- **O texto diz a verdade.** Feitiços e itens descrevem o que de fato fazem.
+- **O texto diz a verdade.** Feitiços e itens descrevem o que de fato fazem; os contrafeitiços são os últimos, ainda em revisão.
 - **Os detalhes de fã.** A flecha aparece na corda do arco, a clava do ettin tem tamanho de ettin, e o ícone é igual ao que está na mão do personagem.
 - **Nada da história muda.** O que é novo se acrescenta; o que diverge tem o motivo escrito.
 
@@ -41,7 +41,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Black Pits como prólogo** | Campanha isolada | Vem antes do BG1, no nível 1, e a equipe continua dele | 880 | P5 ✅ |
 | **Ida e volta ao Vale do Vento Gelado** | Não existe | No meio da saga, por um feitiço acidental do próprio personagem; Maladernoth, o lugar e o baú continuam | 810 | P3 ✅ P4 ✅ |
 | **Nada se perde nas passagens** | De Dragonspear para o BG2, o ouro e quase todos os itens somem | O que não é parte da história volta, inclusive livros e itens sem uso aparente | 880 | P51 🔨 |
-| **Arca da Coleção** | Não há onde guardar uma saga inteira | Uma arca à venda em todos os jogos; todas abrem o mesmo conteúdo | 910 | P52 ✅ |
+| **Arca da Coleção** | Não há onde guardar uma saga inteira | Uma arca à venda em cada jogo da saga, menos no Black Pits 2; todas abrem o mesmo conteúdo | 910 | P52 ✅ |
 | **Mapa-múndi com todos os jogos** | Um mapa por jogo | Um mapa só, com o Icewind Dale 2 | Worldmap | P8 ✅ |
 | **Universo único** | Magias, poções e munições existem só no jogo delas | O que é comum num jogo está à venda nos outros, inclusive as armas do Icewind Dale 2 e as balas atordoantes | 790 940 960 | P54 ✅ |
 | **As mesmas regras e correções em todos** | Cada jogo com as suas | Correções e melhorias valem nas sete campanhas | vários | P53 ✅ P86 🔨 |
@@ -94,7 +94,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Classe dupla que não joga fora o passado** | As estrelas de perícia da classe antiga ficam adormecidas | Valem sempre | 630 | P67 ✅ |
 | **Classe dupla explicada** | A escolha é definitiva e o jogo quase não explica | Um manual antes e um resumo do que muda antes de confirmar | 640 | P68 ✅ P69 ✅ |
 | **As duas classes voltam a crescer** | A classe antiga para para sempre | Depois do empate, as duas evoluem, com os poderes de nível de cada uma | 760 | P65 ✅ |
-| **Classes fracas reforçadas** | Monge frágil no começo, ladrão puro e discípulo do dragão para trás no fim | Reforço medido até o nível 50 | 670 | P66 ✅ |
+| **Classes fracas reforçadas** | Monge frágil no começo, ladrão puro e discípulo do dragão para trás no fim | Reforço para as três; hoje só com o que os livros dão (1280) | 670 | P66 ✅ |
 | **Feiticeiros com a conta certa** | Alguns com magias por dia a mais ou a menos | A tabela da classe, Baeloth inclusive | 700 1150 | P142 ✅ |
 | **Todos os kits** | Cada jogo com os seus | Os do BG, do IWD1 e do IWD2 juntos; sacerdotes, paladinos e monges do IWD2 com os poderes e as tendências de lá | 970 980 | P95 ✅ P92 ✅ P96 🔨 |
 | **Bardos com mais repertório** | Espadachim, Bufão e Escaldo só com a própria canção | Também as seis canções do Icewind Dale, com volta à própria quando quiserem | 1100 | P94 ✅ |
@@ -114,7 +114,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 |---|---|---|---|---|
 | **As 48 magias que faltavam** | Só no Icewind Dale 2 | Na saga, com os números de lá, criaturas e pergaminhos | 975 | P93 🧪 P17 ✅ |
 | **Feitiços que ninguém alcançava** | Prontos nos arquivos, sem forma de aprender: Transformação Drow, Porta Dimensional e outros | Escolhidos na criação e na subida de nível, com pergaminho à venda | 977 | P155 ✅ P156 ✅ |
-| **A descrição diz a verdade** | Textos que prometem um número e entregam outro | Cada feitiço e sub-raça descreve o que faz | 985 | P154 🧪 P138 🔨 |
+| **A descrição diz a verdade** | Textos que prometem um número e entregam outro | Cada feitiço e sub-raça descreve o que faz; faltam os contrafeitiços, em revisão (P179 📋) | 985 | P154 🧪 P138 🔨 |
 | **Concha Divina** | O texto promete resistência que ela não dava | 10 de resistência a eletricidade, fogo, frio e ácido | 1175 | P154 🧪 |
 | **Alcance à vista** | A área das magias é uma opção escondida | Aparece ao mirar | opções | P158 ✅ |
 | **Magia desvairada sem estrago permanente** | Um surto podia trocar as cores do personagem quase para sempre | Passa em um dia, e as cores escolhidas voltam. As 54 magias de surto foram forçadas em jogo | 1140 | P146 ✅ |
@@ -153,7 +153,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | Um caixote de Dragonspear sempre vazio | Tem conteúdo | 860 | P61 ✅ |
 | O lich Korkorran não carregava o capuz que ele mesmo fez | Carrega | 870 | P61 ✅ |
 | Falas que tratam homem por mulher e mulher por homem na tradução oficial | Corrigidas | 1190 | P19 🔨 P108 ✅ |
-| Pessoas, itens e lugares com nome trocado, vazio ou em código | Nome certo, com cada caso anotado | 920 | P108 ✅ |
+| Pessoas, itens e lugares com nome trocado, vazio ou em código | Nome certo, com cada caso anotado | | P108 ✅ |
 | Arma ou escudo que some da mão em certos corpos | Aparece | 1050 | P105 ✅ |
 | O Chapéu de Mago some da cabeça de algumas raças | Aparece em todas, nos dois sexos | 1080 | P126 ✅ |
 | Flecha que não aparece no arco ao mirar | Aparece na corda e some no disparo | 1070 | P117 ✅ |
@@ -193,8 +193,8 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 |---|---|---|---|---|
 | **Escolher o corpo** | A classe e a raça decidem | Bonecos do BG1 e do BG2 convivem, à escolha na criação, com nome; mantos simples, com capa ou capuz | 0 | P98 ✅ P101 ✅ P103 ✅ P113 ✅ |
 | **Cores completas e ao vivo** | Duas cores de roupa, pele e cabelo | Couro, metal, armadura e cada parte da roupa, em quadrados, com o boneco mudando na hora | 0 | P102 ✅ P114 ✅ |
-| **Rupert, o tintureiro** | Não existe no original; no mod, tinta era poção de beber | A mesma janela de cores, com prévia e preço, também no meio do jogo | 1 | P128 🧪 P131 🧪 P132 🧪 P110 ✅ |
-| **Pintar a arma, o escudo e o elmo** | Impossível | Cada parte com a sua cor; começa na original e dá para voltar a ela | 1160 | P127 🔨 |
+| **Rupert, o tintureiro** | Não existe no original; no mod, tinta era poção de beber | A mesma janela de cores, com prévia e preço, também no meio do jogo | 1 | P128 ✅ P131 🧪 P132 🧪 P110 ✅ |
+| **Pintar a arma, o escudo e o elmo** | Impossível | Cada parte com a sua cor; começa na original (1160) e dá para voltar a ela. Em andamento | | P127 🔨 |
 | **Bolsas pintáveis** | Impossível | Na fila: couro pinta couro, metal pinta metal | na fila | P198 📋 |
 | **A cor do item vale quando vestido** | A cor da pessoa cobre a do item | O item mostra a dele | 1030 | P129 🧪 |
 | **Ícone, figura e boneco iguais** | O ícone é de um jogo e o boneco de outro: em sete desenhos eram objetos diferentes | Elmos e bordão iguais nos três lugares; ícone com a cor que o texto diz | 1110 1130 | P129 🧪 P121 🔨 |
@@ -253,7 +253,7 @@ Não basta consertar o que alguém notou. Estas revisões passam por **todos** o
 | Classes, kits, duplas e múltiplas | Todas as combinações, nível a nível | P139 🔨 P140 ✅ P141 ✅ |
 | Personagens | Companheiros, prontos e coadjuvantes, depois das mudanças | P142 ✅ |
 | Magia sobre resistência | 12 tipos de dano e 20 estados, com proteção natural, de item e de magia: 248 casos em jogo, todos certos | P163 📋 |
-| Magias acumuladas | 134 magias juntas, 96 conferências, nenhuma diferença | P164 ✅ |
+| Magias acumuladas | 134 magias juntas, 101 conferências, nenhuma diferença | P164 ✅ |
 | Feitiços e contrafeitiços | Cada remoção contra cada proteção. Já medido: Dissipar contra alguém cinco níveis acima nunca funciona, embora o texto prometa 1% | P179 📋 |
 | Todos os feitiços ao mesmo tempo | Comportamento certo sob carga | P180 📋 |
 | Estresse da interface | Milhares de cliques sorteados, com semente gravada para repetir | P165 🔨 |
@@ -286,7 +286,7 @@ Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 
 
 ## Componentes dos livros e das revisões de falhas
 
-Correções aplicadas arquivo a arquivo contra o jogo original e contra os livros de AD&D, com o resultado provado em jogo.
+O que cada um faz, pelo número com que se instala. Cada componente traz no próprio arquivo o motivo e o nome da prova que o confere.
 
 | Componente | O que faz |
 |---|---|
@@ -295,7 +295,7 @@ Correções aplicadas arquivo a arquivo contra o jogo original e contra os livro
 | 1460 | Derrota em Dragonspear não prende mais a tela |
 | 1470 | Consertos do EE Fixpack que a junção dos jogos perdeu |
 | 1480 | Conversas do Icewind Dale com as respostas que faltavam |
-| 1490 | O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo |
+| 1490 | O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo. Só para quem já o tinha num save: personagem novo não o recebe, porque ele não está nos livros |
 | 1510 | Anomen não some quando vence o prazo de Saerk |
 | 1530 | Oito defeitos que os autores já consertaram e ainda não publicaram |
 | 1540 | Quem você recusa no primeiro encontro espera por você |
@@ -340,7 +340,7 @@ Correções aplicadas arquivo a arquivo contra o jogo original e contra os livro
 | 1940 | Apertar Escape na viagem a Icewind Dale não congela mais o jogo na tela preta |
 | 1950 | O convidado morto volta a aceitar clique no retrato |
 | 1960 | A Neera convidada volta a conversar e continua convidada depois de morrer |
-| 1970 | O que ficou no Vale do Vento Gelado aparece à venda no resto da saga |
+| 1970 | O que ficou no Vale do Vento Gelado aparece à venda no resto da saga. Entra na próxima versão |
 | 1980 | Os oito martelos de arremesso do Icewind Dale 2 voam como martelos |
 
 ## Chegaram agora
@@ -438,7 +438,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 300 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 150 componentes, um a um |
 
-Em números: 576 programas em Python e 1966 testes automáticos.
+Em números: 576 programas em Python e 1974 testes automáticos.
 
 ## Como o trabalho é conferido
 

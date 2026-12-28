@@ -163,10 +163,12 @@ def sumiu_depois(log, n):
     """segundos de jogo entre a última vez que a interface foi vista e o fim do log, se passar de 8; 0 = ficou à vista. Até 26/12 ninguém olhava isto, e a e1 passou sem interface"""
     i = log.find(f"UVVOLTOU{n},m_nValue=1")
     d = log[i:] if i >= 0 else ""
-    u = d.rfind("UVREF vivo")
-    if u < 0:
+    if not d:
         return 0
+    u = d.rfind("UVREF vivo")
     horas = [(m.start(), int(m[2]) - (300 if m[1] == "UVUNICOS" else 15)) for m in re.finditer(r"Name=(UVQGIRO|UVUNICOS),m_nValue=(\d+)", d)]
+    if u < 0:  # nunca mais foi vista: ate 27/12 isto devolvia 0, "ficou a vista" (achado do Duet; nas 73 partidas guardadas nao tinha acontecido)
+        return max(round((horas[-1][1] - horas[0][1]) / 15, 1), 1) if horas else 1
     vista = max([h for k, h in horas if k < u], default=0)
     s = (horas[-1][1] - vista) / 15 if vista else 0
     return round(s, 1) if s > 8 else 0
@@ -413,6 +415,9 @@ def main(argv=None):
     if "#1780 " in (a.copia / "WeiDU.log").read_text(errors="replace"):  # nesta copia os convidados ja chegam desarmados
         com["desarmados"] = True
     valem = cobradas(a.copia, rota["falas"])
+    if rota["falas"] and not valem:
+        print("SEM PROVA: nenhuma das respostas esperadas existe mais na conversa do mago desta copia")
+        return 2
     ruim = vi.comparar(lidas, log, {**rota, "falas": valem}) + comparar(gente, dict(zip(vi.PARADAS, (rota["de"], rota["chega"], rota["de"]))), quem, baus, a.mochila, **com)
     if sem:
         ruim.append(f"a interface sumiu depois da volta e não voltou em {sem} s de jogo")
