@@ -18,7 +18,7 @@ from pathlib import Path
 
 EET = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"
 sys.path.insert(0, str(EET))
-import mesma_data as md  # noqa: E402
+import guarda_data as md  # noqa: E402
 import convidados  # noqa: E402
 import provar_familiar as p  # noqa: E402
 import provar_reforma as r  # noqa: E402

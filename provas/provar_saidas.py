@@ -23,6 +23,7 @@ import struct
 import sys
 from pathlib import Path
 
+import guarda_data as md
 import provar_risco as r  # poe a pasta de ferramentas da EET no caminho
 import saidas_p35 as s
 
@@ -344,7 +345,7 @@ def main(argv=None):
             sys.exit(f"ficha que nao existe: {faltam}")
         for grupo in [[c for c in casos if not sozinho(c)]] + [[c] for c in casos if sozinho(c)]:  # o dialogo inteiro e um so na copia: um caso por vez
             arq = montar(o_jogo, grupo, resp, l, Leitor(o.instaladas) if o.instaladas else None)
-            antes = {n: f.read_bytes() if (f := achar(o.copia / "override", n)).exists() else None for n in arq}
+            antes = {n: md.le(f) if (f := achar(o.copia / "override", n)).exists() else None for n in arq}
             try:
                 for n, b in arq.items():
                     achar(o.copia / "override", n).write_bytes(b)
@@ -353,7 +354,7 @@ def main(argv=None):
             finally:
                 for n, b in antes.items():
                     f = achar(o.copia / "override", n)
-                    f.write_bytes(b) if b is not None else f.unlink(missing_ok=True)
+                    md.devolve(f, b) if b is not None else f.unlink(missing_ok=True)
     js = julgar(casos, lambda c, q: onde_esta(o.destino, c, q, CASOS[c.split("-")[0]][0]))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'DIFERENTE':9} {z}" for ok, z in js), sep="\n")
     return 2 if any(ok is None for ok, _ in js) else int(not all(ok for ok, _ in js))

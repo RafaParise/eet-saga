@@ -16,7 +16,7 @@ import struct
 import sys
 from pathlib import Path
 
-import mesma_data as md
+import guarda_data as md
 import provar_talentos_dados as d
 
 p, E, g = d.p, d.E, d.g

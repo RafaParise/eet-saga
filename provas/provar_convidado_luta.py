@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import mesma_data as md  # noqa: E402
+import guarda_data as md  # noqa: E402
 import convidados  # noqa: E402
 from chave_jogo import K  # noqa: E402
 import provar_desarme as des  # noqa: E402

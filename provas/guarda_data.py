@@ -1,4 +1,4 @@
-"""mesma_data.py - troca um arquivo da copia durante a prova e devolve os bytes E a data. A digital do provar_final.sh compara caminho, tamanho e data:
+"""guarda_data.py - troca um arquivo da copia durante a prova e devolve os bytes E a data. A digital do provar_final.sh compara caminho, tamanho e data:
 devolver so o conteudo vencia as provas que ja tinham passado (EET, 28/12/2026).
     original = le(arquivo)      ... a prova troca o arquivo ...      devolve(arquivo, original)
 """

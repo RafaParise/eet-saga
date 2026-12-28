@@ -1,13 +1,14 @@
-"""mesma_data: devolve conteudo e data; e os programas da versao final usam o par, sem devolver so os bytes"""
+"""guarda_data: devolve conteudo e data; e os programas da versao final usam o par, sem devolver so os bytes"""
+import importlib
 import os
 import re
 from pathlib import Path
 
-import mesma_data as md
+import guarda_data as md
 import pytest
 
 AQUI = Path(__file__).resolve().parent
-USAM = ("provar_bau_luth", "provar_convidado_luta", "provar_emboscadas", "provar_escolha", "provar_janela_talentos", "provar_morte_convidado", "provar_morte_luth", "provar_trono")
+USAM = ("provar_bau_luth", "provar_convidado_luta", "provar_emboscadas", "provar_escolha", "provar_janela_talentos", "provar_morte_convidado", "provar_morte_luth", "provar_saidas", "provar_trono")
 
 
 def test_devolve_bytes_e_data(tmp_path):
@@ -38,3 +39,4 @@ def test_ninguem_devolve_so_os_bytes(nome):
     t = (AQUI / f"{nome}.py").read_text(encoding="utf-8")
     assert "md.le(" in t and "md.devolve(" in t
     assert not re.search(r"\.write_bytes\((original|velho|antes(\[\w+\])?)\)", t.replace("guarda.write_bytes(original)", ""))
+    assert Path(importlib.import_module(nome).md.__file__).parent == AQUI  # a EET tem um mesma_data.py: nome igual carregaria o dela

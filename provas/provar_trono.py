@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
 
-import mesma_data as md  # noqa: E402
+import guarda_data as md  # noqa: E402
 import provar_cenas_presas as cp  # noqa: E402
 import provar_dois_convidados as dois  # noqa: E402
 import provar_familiar as fam  # noqa: E402
