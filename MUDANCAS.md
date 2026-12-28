@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- P232 fechado com a foto do diário
+- Versão nova no ar (28/12, 19h): 17 pedidos fechados com prova na final
 - Provar_resistencias: alvo sem quebra de moral; 248 de 248
 - P232 espera a foto do diário
 - Provar_monte em 0, fechar_na_troca com 20 pedidos

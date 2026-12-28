@@ -3,19 +3,24 @@
 
 E a partida da provar_captura_convidado.py da EET com dois mortos logo antes do roteiro da passagem (K#TELBGT): o Coran, 8o da equipe, e o UVT4, um dos seis, de regua.
 No jogo, quem morre larga tudo no chao: morto tem 0 itens na ficha, e a pilha fica na area. Conta tambem o que sobra dessas pilhas depois da passagem, dos dois.
-Uso: python3 provar_captura_morto.py COPIA DESTINO [--so-comparar]      ~2 min
-Saida 0 = os dois mortos iguais em tudo; 1 = o convidado diferente; 2 = sem prova
+Com --consertado, o chao_da_captura.tph entra so durante a partida, e as pilhas dos dois tem de aparecer inteiras no Passeio de Waukeen (AR0700), ao lado do bau de escombros.
+Uso: python3 provar_captura_morto.py COPIA DESTINO [--consertado] [--so-comparar]      ~2 min
+Saida 0 = os dois mortos iguais em tudo; 1 = o convidado diferente (ou, com --consertado, pilha perdida ou dobrada); 2 = sem prova
 """
+import contextlib
 import struct
 import sys
 import zlib
 from pathlib import Path
 
 import provar_ida_ao_vale as ida
+import guarda_data as md
+import roteiro_consertado as rc
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
 import provar_captura_convidado as cap  # noqa: E402
 
+CONSERTO, DESTINO_CHAO = Path(__file__).with_name("chao_da_captura.tph"), "AR0700"
 originais, REGUA = cap.fases, "UVT4"
 MARCA = {"CORAN": cap.ITEM, REGUA: "AMUL25"}  # um item que so o dono larga ali
 
@@ -52,6 +57,26 @@ def ler(save):
     return {"mortos": mortos, "chao": chao}
 
 
+def pilhas(z):
+    """o que ha de errado com as pilhas depois do conserto: cada item de marca uma vez so, e no lugar certo"""
+    onde = {q: {n: x[q] for n, x in z["chao"].items() if x[q]} for q in MARCA}
+    return [f"a pilha de {q} devia estar uma vez no chao de {DESTINO_CHAO}: {x or 'sumiu'}" for q, x in onde.items() if x != {DESTINO_CHAO: 1}]
+
+
+@contextlib.contextmanager
+def com_conserto(copia):
+    bcs = next(x for x in (copia / "override").iterdir() if x.name.lower() == "k#telbgt.bcs")
+    original = md.le(bcs)
+    novo = rc.consertar(copia, CONSERTO, ["k#telbgt"])["k#telbgt"][0]
+    if novo == original:
+        raise SystemExit("o conserto nao mudou o K#TELBGT")
+    try:
+        bcs.write_bytes(novo)
+        yield
+    finally:
+        md.devolve(bcs, original)
+
+
 def comparar(a, z):
     if set(a["mortos"]) != set(MARCA) or any(x[3] for x in a["mortos"].values()) or not all(sum(x[q] for x in a["chao"].values()) for q in MARCA):
         return [f"SEM PROVA: antes os dois deviam estar mortos, sem nada, com as coisas no chao: {a}"]
@@ -68,12 +93,14 @@ def comparar(a, z):
 
 
 def main(argv):
+    consertado, argv = "--consertado" in argv, [x for x in argv if x != "--consertado"]
     pastas = [x for x in argv if not x.startswith("-")]
     if len(pastas) != 2:
         print(__doc__)
         return 2
     cap.fases = fases
-    cap.main([*argv, "--base", str(ida.BASE), "--equipe", str(ida.equipe())])  # joga; a comparacao dela e de convidado vivo, a daqui e outra
+    with com_conserto(Path(pastas[0]).resolve()) if consertado and "--so-comparar" not in argv else contextlib.nullcontext():
+        cap.main([*argv, "--base", str(ida.BASE), "--equipe", str(ida.equipe())])  # joga; a comparacao dela e de convidado vivo, a daqui e outra
     registro = Path(pastas[1]) / "partida" / "jogo.log"
     if not registro.is_file():
         print(f"SEM PROVA: não há jogo.log em {registro.parent}")
@@ -84,8 +111,8 @@ def main(argv):
         return 2
     a, z = map(ler, s)
     print("---- mortos\nantes", a, "\nbg2", z)
-    ruim = comparar(a, z)
-    if not any(sum(x[q] for x in z["chao"].values()) for q in MARCA):
+    ruim = comparar(a, z) or (pilhas(z) if consertado else [])
+    if not consertado and not any(sum(x[q] for x in z["chao"].values()) for q in MARCA):
         print("AVISO: as pilhas dos dois sumiram do chao na passagem")
     print(*ruim or ["o convidado morto acaba como um dos seis mortos"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))

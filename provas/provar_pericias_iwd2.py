@@ -2,7 +2,7 @@
 """provar_pericias_iwd2.py - P90, numa COPIA com o componente 1360: a pericia do Icewind Dale 2 muda o numero da pessoa e abre a resposta certa? (univo-core, 26/12/2026)
 
   ficha     um ladrao por pericia recebe 4 e depois 10 pontos: a habilidade tem de subir 5 por ponto (50, nao 70: o valor novo tira o velho); o controle nao recebe nada
-  conversa  quatro pessoas (Carisma alto ou baixo, com e sem Diplomacia 10) diante das duas condicoes que o conversas_pericia.py escreve: a de quem passa e a de quem falha.
+  conversa  quatro pessoas (Carisma alto ou baixo, com e sem Diplomacia 10) e mais duas por Blefar, Intimidar e Sobrevivencia (Carisma baixo, com e sem 10 pontos) diante das duas condicoes que o conversas_pericia.py escreve: a de quem passa e a de quem falha.
             O motor avalia resposta de conversa e bloco de roteiro com a mesma funcao (CAICondition::Hold, chamada por CGameDialogReply::Hold)
   fala0, fala1  a conversa de verdade do batedor goblin (30GOBVUN) com o Abdel, Inteligencia 10, sem e com Diplomacia 10: a foto mostra se "A pergunta melhor e..." aparece
 Uso: python3 provar_pericias_iwd2.py COPIA DESTINO [--so-comparar]    ~1 min
@@ -25,10 +25,11 @@ DADOS = (4, 10)
 PASSO = {1: (1, 6)}  # a Empatia da um uso no 1 e outro no 6; a janela passa por todos os pontos
 SESSENTA = dict.fromkeys((0x45, 0x66, 0x67, 0x68, 0x69, 0x6A), 60)  # esconder-se, conhecimento, trancas, silencio, armadilhas, carteiras: sem base, a penalidade do bicho some no zero e a conta engana
 MUDOS = [n for n in gp.PERICIAS if n not in LE]  # so conversa ou usos por dia: vale a escolha na ficha
-QUEM = {"uvpc0": (18, True), "uvpc1": (18, False), "uvpc2": (8, True), "uvpc3": (8, False)}  # Carisma, tem Diplomacia?
-PASSA = cp.conserta("CheckStatGT(LastTalkedToBy,14,CHR)\n", [(4, "GT", 5)])
-FALHA = cp.conserta("CheckStatLT(LastTalkedToBy,15,CHR)\n", [(4, "LT", 6)])
-ESPERA = {"uvpc0": (1, 0), "uvpc1": (1, 0), "uvpc2": (1, 0), "uvpc3": (0, 1)}
+QUEM = {"uvpc0": (18, True, 4), "uvpc1": (18, False, 4), "uvpc2": (8, True, 4), "uvpc3": (8, False, 4),  # Carisma, tem a pericia?, qual (4 = Diplomacia)
+        **{f"uvpd{n:02d}{x}": (8, x == "c", n) for n in (2, 7, 15) for x in "cs"}}  # Blefar, Intimidar e Sobrevivencia: Carisma baixo, com e sem (28/12)
+PASSA = {n: cp.conserta("CheckStatGT(LastTalkedToBy,14,CHR)\n", [(n, "GT", 5)]) for n in (2, 4, 7, 15)}
+FALHA = {n: cp.conserta("CheckStatLT(LastTalkedToBy,15,CHR)\n", [(n, "LT", 6)]) for n in (2, 4, 7, 15)}
+ESPERA = {q: (1, 0) if car > 14 or tem else (0, 1) for q, (car, tem, _) in QUEM.items()}
 MAIOR = 150
 
 
@@ -39,8 +40,8 @@ def medidas():
 
 def roteiro():
     ler = "".join(g.bloco([f'Global("{gl}","GLOBAL",0)', 'GlobalGT("UVQPRON","GLOBAL",0)', f'CheckStat("{q}",{x},{s})'], [f'SetGlobal("{gl}","GLOBAL",{x + 1000})']) for gl, q, s, _ in medidas() for x in range(MAIOR))
-    for q in QUEM:
-        for lado, t in (("P", PASSA), ("F", FALHA)):
+    for q, (_, _, n) in QUEM.items():
+        for lado, t in (("P", PASSA[n]), ("F", FALHA[n])):
             ler += g.bloco(['GlobalGT("UVQPRON","GLOBAL",0)', *t.replace("LastTalkedToBy", f'"{q}"').split("\n")[:-1]], [f'SetGlobal("{q.upper()}{lado}","GLOBAL",1)'])
         ler += g.bloco(['GlobalGT("UVQPRON","GLOBAL",0)', f'Exists("{q}")'], [f'SetGlobal("{q.upper()}V","GLOBAL",1)'])
     return ler
@@ -48,7 +49,7 @@ def roteiro():
 
 def gente(molde):
     arq = {f"uvpa{n:02d}.cre": pt.bicho(molde, f"uvpa{n:02d}", ficha=d.FICHA | pt.LADRAO | SESSENTA) for n in [*gp.PERICIAS, 99]}
-    arq |= {f"{q}.cre": pt.bicho(molde, q, ficha=d.FICHA | pt.LADRAO | {0x23E: car}) for q, (car, _) in QUEM.items()}
+    arq |= {f"{q}.cre": pt.bicho(molde, q, ficha=d.FICHA | pt.LADRAO | {0x23E: car}) for q, (car, _, _) in QUEM.items()}
     arq["uvqleit.cre"] = pt.bicho(molde, "uvqleit", ficha=dict(zip(range(0x248, 0x24E), b"UVQLER")))
     b = bytearray(pt.bicho(molde, "uvpgob"))
     b[0x2CC:0x2D4] = b"30GOBVUN"
@@ -59,7 +60,7 @@ def gente(molde):
 def fases(cria):
     junto = lambda xs, ms: [(ms, " ".join(xs[i:i + 12])) for i in range(0, len(xs), 12)]  # noqa: E731
     da = lambda k: [E(f'ActionOverride("uvpa{n:02d}",ApplySpellRES("{gp.nome(n, PASSO.get(n, DADOS)[k])}",Myself))') for n in gp.PERICIAS]  # noqa: E731
-    fala = [E(f'ActionOverride("{q}",ApplySpellRES("{gp.nome(4, 10)}",Myself))') for q, (_, tem) in QUEM.items() if tem]
+    fala = [E(f'ActionOverride("{q}",ApplySpellRES("{gp.nome(n, 10)}",Myself))') for q, (_, tem, n) in QUEM.items() if tem]
     return [(800, "uvLog('comeca')"), *junto(cria, 250), (2500, "uvLog('criados')"), *junto(da(0), 300), (1500, "uvLog('quatro')"), *junto(da(1) + fala, 300), (3000, "uvLog('dez')"),
             (500, E('SetGlobal("UVQPRON","GLOBAL",1)')), (6000, "uvLog('lidos')"), (3000, E("SaveGame(1)")), (800, "uvLog('salvo.')"), (400, "uvLog('fim')")]
 
@@ -114,12 +115,12 @@ def julgar(pasta):
     if f:
         usos = d.poderes_de(f).get(gp.ENCANTAR, 0)
         yield usos == 2, f"Empatia com Animais 6: {usos} usos de Encantar Animal, esperado 2"
-    for q, (car, tem) in QUEM.items():
+    for q, (car, tem, n) in QUEM.items():
         if not gl.get(f"{q.upper()}V"):
             yield None, f"{q} nao apareceu"
             continue
         deu = tuple(gl.get(f"{q.upper()}{x}", 0) for x in "PF")
-        yield deu == ESPERA[q], f"Carisma {car} {'com' if tem else 'sem'} Diplomacia: passa {deu[0]}, falha {deu[1]}; esperado {ESPERA[q]}"
+        yield deu == ESPERA[q], f"Carisma {car} {'com' if tem else 'sem'} {gp.PERICIAS[n][0]}: passa {deu[0]}, falha {deu[1]}; esperado {ESPERA[q]}"
 
 
 def main(argv=None):

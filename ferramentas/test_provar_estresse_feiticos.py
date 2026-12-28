@@ -137,6 +137,18 @@ def test_golpe_dado_depois_da_recarga_nao_e_defeito_dela():
     assert e.outra_ficha(ficha(), ficha((45, 0, 0, 1, 0, "DEVA")), luta=True)            # surgiu sem hora de acabar
 
 
+def test_som_do_fim_do_feitico_que_tocou_nao_e_permanente_que_sumiu():
+    """normal 3/4, 28/12: gravou em 11324 s, releu em 11332; o SPPR203E venceu em 11328,8 e o som dele (174, "permanente depois da hora") tocou e saiu da ficha"""
+    som = (174, 0, 0, 7, 11328 * 15 + 12, "SPPR203E")
+    assert not e.outra_ficha(ficha(som), ficha(), janela=(11324, 11332))
+    assert e.outra_ficha(ficha(som), ficha(), janela=(11324, 11327))                           # sumiu antes da hora
+    assert e.outra_ficha(ficha(som), ficha(), janela=(11330, 11340))                           # a hora ja tinha passado quando gravou
+    assert e.outra_ficha(ficha((45, 0, 0, 7, som[4], "X")), ficha(), janela=(11324, 11332))    # outro efeito teria de ficar para sempre
+    assert e.outra_ficha(ficha(som, som), ficha(som, som, som), janela=(11324, 11332))         # a recarga dobrou
+    s = partida(venceu=retrato(20000, eu={**pessoa(), "efeitos": [(174, 0, 0, 7, 20005 * 15, "S")]}), recarregou=retrato(20010))
+    assert not any("nao e a mesma" in x for x in e.conferir(s, {"A": [], "B": []}))
+
+
 def test_so_inimigo_de_pe_desculpa_a_vida_que_caiu():
     eu = lambda v: {**pessoa(), "vida": v}  # noqa: E731
     s = partida(venceu=retrato(20000, eu=eu(100), outro=pessoa(pos=(9, 9))), recarregou=retrato(20010, eu=eu(92), outro=pessoa(pos=(9, 9))))

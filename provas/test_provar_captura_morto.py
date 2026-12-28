@@ -32,3 +32,13 @@ def test_sem_mortos_ou_sem_chegar_nao_prova():
     fora = (False, "", 128, 0)
     assert m.comparar({**ANTES, "mortos": {}}, dois(fora, fora))[0].startswith("SEM PROVA")
     assert m.comparar(ANTES, ANTES)[0].startswith("SEM PROVA")
+
+
+def test_pilhas_uma_vez_e_no_lugar():
+    def z(**onde):
+        return {"chao": {n: {"itens": 5, **{q: x[i] for i, q in enumerate(m.MARCA)}} for n, x in onde.items()}}
+    assert m.pilhas(z(AR0700=(1, 1), BG2600=(0, 0))) == []
+    assert len(m.pilhas(z(BG2600=(0, 0)))) == 2  # como hoje: sumiram
+    assert len(m.pilhas(z(AR0700=(1, 0), BG2600=(0, 1)))) == 1  # uma ficou para tras
+    assert len(m.pilhas(z(AR0700=(1, 1), BG2600=(1, 0)))) == 1  # dobrada
+    assert len(m.pilhas(z(AR0700=(2, 1)))) == 1

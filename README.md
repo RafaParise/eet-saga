@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 121 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 139 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -48,13 +48,13 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Sem teto de experiência** | Limite fixo por classe | Níveis até onde a tabela vai | ajuste | P13 ✅ |
 | **Poderes de alto nível na saga inteira** | Só no Trono de Bhaal | Também no BG1 e nos dois Icewind Dale | ajuste | P12 ✅ |
 | **Qualquer companheiro até o fim** | Kivan, Coran, Ajantis e Branwen, entre outros, não seguem ao BG2 como recrutáveis | Quem entrou na equipe pode ir até o último ato | continuidade | P57 ✅ P91 📋 |
-| **Filho de Bhaal até o fim** | Os poderes do protagonista ficam pelo caminho, e o Black Pits II os tirava | Permanecem na saga inteira; os que Irenicus leva no Spellhold voltam com a alma | 1320 1340 | P223 🧪 P224 🧪 |
+| **Filho de Bhaal até o fim** | Os poderes do protagonista ficam pelo caminho, e o Black Pits II os tirava | Permanecem na saga inteira; os que Irenicus leva no Spellhold voltam com a alma | 1320 1340 | P223 🧪 P224 ✅ |
 
 ## A história avisa antes de fechar portas
 
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
-| **Guia no diário** | O diário mostra só o que já foi descoberto | Missões de cada lugar: em curso, feitas e por descobrir, e o que falta em cada parte da saga | 820 | P29 ✅ P184 🧪 |
+| **Guia no diário** | O diário mostra só o que já foi descoberto | Missões de cada lugar: em curso, feitas e por descobrir, e o que falta em cada parte da saga | 820 | P29 ✅ P184 ✅ |
 | **Aviso antes de cada ponto sem volta** | O navio para Brynnlaw, Suldanessellar e o fim do Trono de Bhaal fecham missões sem dizer | O jogo lista o que se perde e deixa escolher ficar | 840 | P30 ✅ |
 | **Aviso no fim dos Icewind Dale** | A equipe é levada embora sem pergunta | Aviso antes do fim do IWD1, do Heart of Winter e do IWD2 | 890 | P30 ✅ |
 
@@ -104,21 +104,21 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Regras lado a lado** | | Texto que explica as diferenças de regra do IWD2 | [documento](docs/COMO-FUNCIONA-O-IWD2.md) | P88 ✅ |
 | **Só o que os livros dão** | | Monge, ladrão de classe única e discípulo do dragão reforçados com o que está nos livros, sem vantagem inventada | 1280 | P199 🔨 |
 | **Kits do Icewind Dale 2 com fonte** | | Cada poder vem do jogo original ou de livro; o que não tinha fonte saiu | 1370 | P199 🔨 |
-| **Poderes de classe como eram** | Trocados por mods | Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra; a Aura de Proteção do paladino como no livro | 1400 1390 | P205 🔨 |
-| **O druida soma os dois jogos** | Cada jogo com as suas formas | As formas e as resistências do Baldur's Gate com as do Icewind Dale | 1380 | P205 🔨 |
+| **Poderes de classe como eram** | Trocados por mods | Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra; a Aura de Proteção do paladino como no livro | 1400 1390 | P205 ✅ |
+| **O druida soma os dois jogos** | Cada jogo com as suas formas | As formas e as resistências do Baldur's Gate com as do Icewind Dale | 1380 | P205 ✅ |
 | **Nenhuma classe original de fora** | | As dos quatro jogos continuam escolhíveis, e as novas só se somam | conferência | P206 📋 |
 
 ## Magia
 
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
-| **As 48 magias que faltavam** | Só no Icewind Dale 2 | Na saga, com os números de lá, criaturas e pergaminhos | 975 | P93 🧪 P17 ✅ |
+| **As 48 magias que faltavam** | Só no Icewind Dale 2 | Na saga, com os números de lá, criaturas e pergaminhos | 975 | P93 ✅ P17 ✅ |
 | **Feitiços que ninguém alcançava** | Prontos nos arquivos, sem forma de aprender: Transformação Drow, Porta Dimensional e outros | Escolhidos na criação e na subida de nível, com pergaminho à venda | 977 | P155 ✅ P156 ✅ |
 | **A descrição diz a verdade** | Textos que prometem um número e entregam outro | Cada feitiço e sub-raça descreve o que faz; faltam os contrafeitiços, em revisão (P179 📋) | 985 | P154 🧪 P138 🔨 |
 | **Concha Divina** | O texto promete resistência que ela não dava | 10 de resistência a eletricidade, fogo, frio e ácido | 1175 | P154 🧪 |
 | **Alcance à vista** | A área das magias é uma opção escondida | Aparece ao mirar | opções | P158 ✅ |
 | **Magia desvairada sem estrago permanente** | Um surto podia trocar as cores do personagem quase para sempre | Passa em um dia, e as cores escolhidas voltam. As 54 magias de surto foram forçadas em jogo | 1140 | P146 ✅ |
-| **Transformações que voltam certas** | | Cada forma foi provada em jogo: ao voltar, corpo, itens e cores são os de antes | 3 | P145 🧪 |
+| **Transformações que voltam certas** | | Cada forma foi provada em jogo: ao voltar, corpo, itens e cores são os de antes | 3 | P145 ✅ |
 | **Feitiços úteis na dificuldade máxima** | Em Legado de Bhaal todo inimigo ganha 12 níveis, e Dormir deixa de funcionar contra qualquer um | Pegam as mesmas criaturas da dificuldade normal, e nenhuma a mais | 1250 | P181 🔨 |
 | **Terremoto** | A magia de 7º nível parecia não fazer nada | Conferida e provada em jogo | revisão | P162 ✅ |
 | **Magias repetidas** | | Lista das que são iguais entre os jogos, para escolher a melhor versão | [documento](docs/MAGIAS-IGUAIS.md) | P152 🔨 P153 📋 |
@@ -128,7 +128,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
 | **Itens prontos que ninguém entregava** | Armas, escudos, armaduras e livros feitos pelos autores e esquecidos nos arquivos: Drusus, Redshield, Corte da Víbora, Vingança de Sartessa... | À venda em lojas que combinam com eles | 870 800 | P22 ✅ P48 ✅ |
-| **Itens que os autores não terminaram** | Orgulho de Durlag incompleto; Medalhão Fantasma com descrição "(provisório)"; Anel das Tempestades só com nome e desenho; quatro Poções de Poder, a Pedra Fria, o diário da Vicross e a Carta do Traidor | Terminados, com história, efeito e preço | 870 900 1180 | P62 ✅ P109 📋 |
+| **Itens que os autores não terminaram** | Orgulho de Durlag incompleto; Medalhão Fantasma com descrição "(provisório)"; Anel das Tempestades só com nome e desenho; quatro Poções de Poder, a Pedra Fria, o diário da Vicross e a Carta do Traidor | Terminados, com história, efeito e preço | 870 900 1180 | P62 ✅ P109 ✅ |
 | **A carta de Garradun** | A versão aberta existe e nenhum caminho levava a ela | Abre ao usar | 800 | P22 ✅ |
 | **A descrição diz o número certo** | Textos que não batem com o efeito | Cada item diz o que faz | 1020 | P61 ✅ |
 | **Lâmina de Aihonen** | Só é +5 no Lago Dinneshere | +5 sempre, e o texto diz isso | 1090 | P161 ✅ |
@@ -136,7 +136,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Machados de duas mãos** | Só no Icewind Dale | Na saga inteira | 200 | P17 ✅ |
 | **Únicos de verdade** | A loja vende de novo o item único que a equipe já tem | Sai das lojas, em todos os jogos | 300 830 | P28 ✅ |
 | **O que ficou para trás no Black Pits** | Perdido | À venda no BG1 e no BG2 | 720 | P28 ✅ |
-| **Arsenal no começo do Black Pits** | Começo com quase nada | Um de cada no chão, com arma para toda perícia, nos dois Black Pits | 730 1240 | P7 ✅ P173 🧪 |
+| **Arsenal no começo do Black Pits** | Começo com quase nada | Um de cada no chão, com arma para toda perícia, nos dois Black Pits | 730 1240 | P7 ✅ P173 ✅ |
 | **Dos Nomes Proibidos** | "Tanar'ri" e "baatezu" aparecem sem explicação, herança do corte de "demônio" e "diabo" nos livros de 1989 | Um livro à venda em cinco jogos conta essa história | 930 | P63 ✅ |
 | **Item que gruda** | O Escudo Grande da Deirdre não sai mais do inventário | Nada mais fica preso, invisível ou inexistente na mochila | 1260 | P196 🔨 |
 | **Bolsas cheias** | Uma bolsa com centenas de itens demora a abrir e trava ao rolar | Em medição, para abrir na hora | em trabalho | P197 🔨 |
@@ -168,12 +168,12 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | Situação | O que acontece | Como está | Pedido |
 |---|---|---|---|
 | **Justiça Pálida, no Abismo de Dorn** | Pisar no lugar certo não abre a parede. A passagem só funciona depois da missão da Voz, e o jogo não avisa | Causa encontrada e [explicada passo a passo](docs/JUSTICA-PALIDA.md); é regra do original, não defeito | P170 ✅ |
-| **Trolls e revenants que não morrem** | Relato no Icewind Dale 1 convertido: caem e nunca morrem | Consertado: caem no golpe que os mataria | P169 🔨, componente 1310 |
-| **Torre de Vigia sem monstros** | No primeiro andar nada nasce, por uma combinação de mods | Bloco do roteiro localizado; conserto por fazer | P169 🔨 P176 🔨 |
-| **Chefes que somem ou não atacam** | Purvis, Vaarglan, a saída da casa do Malavon, o Templo de Tempus | Purvis e Malavon certos em jogo; os outros em prova | P169 🔨 |
-| **Save do começo da campanha** | O jogo gravava antes da abertura; carregar esse save começava tudo errado | A gravação espera a abertura acabar | P171 🧪, componente 1210 |
+| **Trolls e revenants que não morrem** | Relato no Icewind Dale 1 convertido: caem e nunca morrem | Consertado: caem no golpe que os mataria | P169 ✅, componente 1310 |
+| **Torre de Vigia sem monstros** | No primeiro andar nada nasce, por uma combinação de mods | Bloco do roteiro localizado; conserto por fazer | P169 ✅ P176 🔨 |
+| **Chefes que somem ou não atacam** | Purvis, Vaarglan, a saída da casa do Malavon, o Templo de Tempus | Purvis e Malavon certos em jogo; os outros em prova | P169 ✅ |
+| **Save do começo da campanha** | O jogo gravava antes da abertura; carregar esse save começava tudo errado | A gravação espera a abertura acabar | P171 ✅, componente 1210 |
 | **Passagens entre os jogos** | Uma falha aqui custa a saga inteira | Provadas com a mesma equipe; revisão geral em curso | P82 📋 |
-| **A cena que leva ao Cerco de Dragonspear** | Podia prender a tela depois da morte de Sarevok | Consertada | P169 🔨, componente 1330 |
+| **A cena que leva ao Cerco de Dragonspear** | Podia prender a tela depois da morte de Sarevok | Consertada | P169 ✅, componente 1330 |
 | **Liga dos Mercadores** | Com os doppelgangers do Stratagems, a missão podia ficar aberta para sempre | Fecha como no original | P87 🔨, componente 1430 |
 
 ## Defeitos de mods corrigidos
@@ -252,12 +252,12 @@ Não basta consertar o que alguém notou. Estas revisões passam por **todos** o
 |---|---|---|
 | Classes, kits, duplas e múltiplas | Todas as combinações, nível a nível | P139 🔨 P140 ✅ P141 ✅ |
 | Personagens | Companheiros, prontos e coadjuvantes, depois das mudanças | P142 ✅ |
-| Magia sobre resistência | 12 tipos de dano e 20 estados, com proteção natural, de item e de magia: 248 casos em jogo, todos certos | P163 📋 |
+| Magia sobre resistência | 12 tipos de dano e 20 estados, com proteção natural, de item e de magia: 248 casos em jogo, todos certos | P163 ✅ |
 | Magias acumuladas | 134 magias juntas, 101 conferências, nenhuma diferença | P164 ✅ |
 | Feitiços e contrafeitiços | Cada remoção contra cada proteção. Já medido: Dissipar contra alguém cinco níveis acima nunca funciona, embora o texto prometa 1% | P179 📋 |
 | Todos os feitiços ao mesmo tempo | Comportamento certo sob carga | P180 📋 |
-| Estresse da interface | Milhares de cliques sorteados, com semente gravada para repetir | P165 🔨 |
-| Estresse de itens, equipe e componentes | Poções e itens aos milhares; recrutar e dispensar de todas as formas | P166 📋 P167 ✅ P168 📋 |
+| Estresse da interface | Milhares de cliques sorteados, com semente gravada para repetir | P165 ✅ |
+| Estresse de itens, equipe e componentes | Poções e itens aos milhares; recrutar e dispensar de todas as formas | P166 ✅ P167 ✅ P168 📋 |
 | Auditoria final | Uma só, com tudo, antes de cada versão | P148 🔨 P55 ✅ |
 | O melhor que a comunidade tem | Mods e atualizações, um a um, com cada componente explicado | P21 ✅ P76 ✅ P77 ✅ P18 ✅ |
 
@@ -350,14 +350,14 @@ Ainda sem lugar nas seções acima.
 - P226 💡 Versão 2: levar a inteligência de luta do Stratagems aos dois Icewind Dale (inimigos usarem magias, poções, alvos e pedidos de ajuda como no Baldur's Gate)
 - P227 🔨 Equipe com 8 (6 mais 2 convidados) nas missões que só fazem sentido assim, em toda a saga; exemplo a seguir à risca: resgate da Dynaheir, com o Minsc de 7º e ela de 8ª, sem mandar ninguém embora
 - P228 🔨 O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias
-- P229 🧪 Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair
+- P229 ✅ Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair
 - P230 💡 Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe
 - P231 🔨 Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia
-- P232 🧪 Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
+- P232 ✅ Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
 - P233 ✅ Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
 - P234 ✅ Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod
 - P235 ✅ Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
-- P236 🧪 Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
+- P236 ✅ Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
 - P237 💡 Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum
 - P238 💡 Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores
 - P239 📋 Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost
@@ -391,7 +391,7 @@ Ainda sem lugar nas seções acima.
 - P267 💡 Ícone de cadáver próprio para cada recrutável e para cada personagem da equipe que o Rafael trouxe
 - P268 💡 Para personagem criado depois, ícone de cadáver genérico por raça, sexo e tipo de personagem
 - P269 💡 Familiares e companheiros não ocupam o limite de criaturas evocadas
-- P270 🧪 Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover
+- P270 ✅ Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover
 - P271 💡 Aviso antes de descansar ou viajar quando fica um corpo para trás, com a opção de recolher; vale também para familiares e companheiros animais
 - P272 💡 Companheiros e familiares carregam itens no próprio inventário, com o peso que as regras permitem, e podem levar bolsas
 - P273 💡 Companheiros e familiares equipam e usam itens conforme o corpo (dedos para anel, por exemplo), a inteligência e as regras dos livros e jogos
@@ -420,8 +420,8 @@ Ainda sem lugar nas seções acima.
 - P296 📋 A flecha no arco e o virote na besta aparecem, antes do tiro, na cor da munição que vai ser atirada
 - P297 📋 A corda do arco e a da besta aparecem e se movem com o tiro
 - P298 📋 Corrigir as animações de arremesso do martelo e da lança (e das outras armas de arremesso): a arma sai da mão, voa certa e volta a aparecer
-- P299 🧪 Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga
-- P300 🧪 Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma
+- P299 ✅ Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga
+- P300 ✅ Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -442,7 +442,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 300 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 154 componentes, um a um |
 
-Em números: 605 programas em Python e 2117 testes automáticos.
+Em números: 605 programas em Python e 2122 testes automáticos.
 
 ## Como o trabalho é conferido
 

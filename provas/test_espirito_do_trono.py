@@ -11,7 +11,7 @@ import provar_cenas_presas as cp  # noqa: E402
 import saidas_p35 as s  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
-JOGO = Path(os.environ.get("JOGO", Path.home() / "Jogos/_prova-congelada"))
+JOGO = Path(os.environ.get("JOGO", Path.home() / "Jogos/EET-iwd/eet"))
 FORA = {"Khalid", "Dynaheir", "Skie"}  # a historia os mata
 
 

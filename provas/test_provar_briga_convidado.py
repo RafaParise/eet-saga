@@ -37,7 +37,7 @@ def test_fases_com_nome_unico_e_acoes_de_verdade():
     nomes = [n for n, *_ in b.fases()]
     assert len(nomes) == len(set(nomes))
     assert all(f"saves:{x}," in " ".join(b.passos()) for x in b.PARADAS)
-    jogo = Path.home() / "Jogos/_prova-congelada"
+    jogo = Path.home() / "Jogos/EET-iwd/eet"
     if jogo.is_dir():
         from lojas_itens import Leitor
         for _q, dlg, n in b.BRIGAS.values():

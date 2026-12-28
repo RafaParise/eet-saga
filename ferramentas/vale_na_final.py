@@ -3,7 +3,7 @@
 
   vale_na_final.py PROVA [PROVA...] [--e "comando" ...]      saida 0 = todas em 0, com a impressao digital da final; 1 = alguma nao vale
 A impressao digital e a do provar_final.sh, calculada uma vez so (~10 s; o "vale" dele repete a conta). {FINAL} no comando vira a pasta da final.
-Placar: variavel Q; padrao, o da montagem que entrou em 27/12. Prova de outra sessao leva prefixo:
+Placar: variavel Q; padrao, o da montagem que entrou em 28/12. Prova de outra sessao leva prefixo:
   pclx:NOME   aparencia (parise-linux), na montagem de referencia 366: vale por ESCOPO, porque o que entrou depois (Neera e corpos novos) foi julgado pelo vale_por_escopo.py
   nuc:NOME    companheiros e regras (univo-core), idem     tel:NOME   telemetria: vale se o WeiDU.log da copia era o da final
   pdf:NOME    provas_da_final.py (univo-core), a mesma regra do WeiDU.log     nf:NOME   nucleo_na_final.py: vale com a impressao digital de la igual a da final
@@ -21,7 +21,7 @@ FINAL = Path(os.environ.get("JOGO") or Path.home() / "Jogos/EET-iwd/eet")
 REFERENCIA = "a875e2a8"  # _prova-cong-f, a referencia do placar de 27/12; montagem nova pede novo julgamento e apaga esta linha
 MONTAGEM = "d40d9e41"  # comeco do sha256 do WeiDU.log da montagem para a qual o escopo foi julgado (27/12, 1980: nenhuma prova pclx: ou nuc: cita os z0hamt*, so eles e os tiros uvhamt* mudaram)
 CACHE = Path.home() / ".cache"
-PLACAR = Path(os.environ.get("Q") or Path.home() / ".cache/eet-placar-final-1980")
+PLACAR = Path(os.environ.get("Q") or Path.home() / ".cache/eet-placar-final-28")
 
 
 def digital(jogo):
