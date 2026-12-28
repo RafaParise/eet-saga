@@ -46,6 +46,10 @@ def main(argv=None):
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     if a.so_comparar:
+        registro = a.destino / "opcoes/jogo.log"
+        if not registro.is_file():
+            print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+            return 2
         linhas = re.findall(r"UVREF (.*)", (a.destino / "opcoes/jogo.log").read_text(errors="replace"))
     else:
         linhas = p.rodar(a.copia, a.destino, {"opcoes": FASES}, {"opcoes": f"log:UVREF.foto[.] foto:pagina log:UVREF.gravou[.] {SAI}"})["opcoes"]

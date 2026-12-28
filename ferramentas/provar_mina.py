@@ -81,6 +81,10 @@ def main(argv=None):
             t.p.jogar(a, lua(), passos.split(), 4)
     fim = a.destino / "partida/fim"
     save = t.v.ultimo(fim) if fim.is_dir() else None
+    registro = a.destino / "partida/jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
     s, diz = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"), pr.area_do_save(a.destino), *(do_save(save) if save else ({}, set())))
     print(f"mina inundada: {diz}")
     return s

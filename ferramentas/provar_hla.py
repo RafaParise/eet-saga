@@ -98,6 +98,10 @@ def main(argv=None):
             menu.write_bytes(original)
             alvo.unlink(missing_ok=True)
     pasta, ruim = a.destino / "partida", 0
+    registro = pasta / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
     achou = poderes((pasta / "jogo.log").read_text(encoding="utf-8", errors="replace"))
     for i, p in enumerate(PARADAS):
         s = v.ultimo(pasta / f"parada{i}")

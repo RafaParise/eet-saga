@@ -138,6 +138,10 @@ def main(argv=None):
             d.p.jogar(a, lua, passos(areas), 5)
         finally:
             spl.unlink(missing_ok=True)
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
     print(*re.findall(r"UVREF ERRO.*", (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")), sep="\n")
     log = anot.read_text(encoding="utf-8", errors="replace").splitlines() if anot.is_file() else []
     print("biblioteca:", *log, sep="\n  ")

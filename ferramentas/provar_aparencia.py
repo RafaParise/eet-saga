@@ -120,6 +120,8 @@ def main(argv=None):
     if a.ler:
         print(*(aparencia(q.protagonista(g)) for g in q.lidos(a.destino)), sep="\n")
         return 0
+    if set(a.casos.split(",")) - set(CASOS):
+        ap.error(f"caso que nao existe: {a.casos}. Existem: {','.join(CASOS)}")
     casos = a.casos.split(",")
     if not a.so_comparar:
         if not a.copia.resolve().name.startswith("_prova"):

@@ -137,6 +137,8 @@ def main(argv=None):
     ap.add_argument("--casos", default=",".join(CASOS))
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
+    if set(a.casos.split(",")) - set(CASOS):
+        ap.error(f"caso que nao existe: {a.casos}. Existem: {','.join(CASOS)}")
     casos = {n: CASOS[n] for n in a.casos.split(",")}
     if a.so_comparar:
         linhas = {n: [x.split("UVREF ")[1] for x in (a.destino / n / "jogo.log").read_text(errors="replace").splitlines() if "UVREF " in x] for n in casos}

@@ -14,6 +14,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lojas_itens import Leitor, ler_itm, res  # noqa: E402
 
 FORA = {"idiot01", "ttxan", "ttbran", "ttimoen", "ttjaheir", "ttminsc"}  # do tutorial e de teste
+# tem o nome de roteiro de um recrutavel e nunca entra na equipe: corpo, urso do Cernd, Imoen do sonho, copia do doppelganger e o Sarevok inimigo.
+# O 850 dava funda e espada +2 a eles (achado B1 do Duet, 27/12/2026)
+NAO_ENTRA = {"aerbod01", "bdshimoe", "cebear01", "cernd13b", "imoendrm", "sarev1", "sarevo", "sarevo2"}
 
 
 EXCECOES = [(r"wilson.*", "Wilson e um urso: luta com as garras e nao segura arma"),
@@ -35,13 +38,17 @@ def armas(l, itens):
     return out
 
 
+def pessoas(l):
+    """nome de roteiro de todo recrutavel"""
+    return {x[0].lower() for x in map(str.split, l.ler("pdialog", "2da").decode("latin-1").splitlines()[3:]) if x} - FORA
+
+
 def fichas(l):
     """[(recrutavel, arquivo, itens, {pericia: estrelas})]"""
-    linhas = [x.split() for x in l.ler("pdialog", "2da").decode("latin-1").splitlines()[3:]]
-    quem = {x[0].lower() for x in linhas if x} - FORA
+    quem = pessoas(l)
     for c in l.nomes("cre"):
         d = l.ler(c, "cre")
-        if d[:8] != b"CRE V1.0" or res(d[0x280:0x2A0]) not in quem:
+        if c in NAO_ENTRA or d[:8] != b"CRE V1.0" or res(d[0x280:0x2A0]) not in quem:
             continue
         o, n = struct.unpack_from("<II", d, 0x2BC)
         itens = [res(d[o + 20 * k:o + 20 * k + 8]) for k in range(n)]

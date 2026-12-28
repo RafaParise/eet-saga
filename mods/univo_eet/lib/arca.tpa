@@ -23,7 +23,7 @@ COPY_EXISTING ~bag04.sto~ ~override/uvarca.sto~
   END
   WRITE_LONG 0x2c uv_f
   WRITE_LONG 0x30 uv_n
-ACTION_FOR_EACH uv_l IN ~bpding01~ ~highhedg~ ~taerum~ ~bdwaizah~ ~ribald~ ~sarbar01~ ~25spell~ ~kusmith~ ~50nym2~ BEGIN
+ACTION_FOR_EACH uv_l IN ~bpding01~ ~highhedg~ ~taerum~ ~bdwaizah~ ~ribald~ ~sarbar01~ ~25spell~ ~kusmith~ ~50nym2~ ~ohbimim~ BEGIN // ohbimim = Black Pits 2, que tinha ficado sem (Duet, 27/12)
   COPY_EXISTING ~%uv_l%.sto~ ~override~
     LPF uv_vender INT_VAR lote = 0 estoque = 1 infinito = 1 STR_VAR item = ~uvarca~ END
   BUT_ONLY

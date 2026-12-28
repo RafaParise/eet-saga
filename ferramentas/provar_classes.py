@@ -214,6 +214,10 @@ def main(argv=None):
     for n in a.partidas:
         casos = PARTIDAS[n]
         pasta = a.destino / f"partida{n}"
+        registro = pasta / "jogo.log"
+        if not registro.is_file():
+            print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+            return 2
         med = ler_medidas((pasta / "jogo.log").read_text(encoding="utf-8", errors="replace"))
         for p, quando in enumerate(PARADAS):
             s = v.ultimo(pasta / quando)

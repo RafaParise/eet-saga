@@ -99,6 +99,10 @@ def main(argv=None):
             p.jogar(a, lua(), passos(), 5)
         finally:
             alvo.unlink(missing_ok=True)
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
     print(*re.findall(r"(?:UVREF (?:lista|quantos|lugar|barra|classes|nono|ERRO)|UVCONV).*", log), sep="\n")
     lidas = {}

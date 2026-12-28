@@ -231,6 +231,10 @@ def main(argv=None):
             p.rodar(a.copia, a.destino, {"seis": fases()}, {"seis": PASSOS}, base=base, extra=LUA)
         finally:
             posto.unlink(missing_ok=True)
+    registro = a.destino / "seis/jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
     texto = (a.destino / "seis/jogo.log").read_text(encoding="utf-8", errors="replace")
     linhas = [x or "ERRO " + y for x, y in re.findall(r"UVREF (.*)|(nao veio no log.*|.*(?:attempt to(?! index field '\?')|syntax error|bad argument).*)", texto)]
     r = conferir(linhas)

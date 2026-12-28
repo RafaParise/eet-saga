@@ -168,3 +168,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1980 | Os oito martelos de arremesso do Icewind Dale 2 voam como martelos, na cor da mão, sem ferir os companheiros nem escurecer a área |
 | 1990 | Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu |
 | 2000 | Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga |
+| 2010 | Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar |

@@ -1,13 +1,5 @@
 // GERADO por ferramentas/gerar_recrutas.py: mudar la, nao aqui. Arma +2 comum de perto e a distancia para quem ainda nao tinha (P26).
 INCLUDE ~univo_eet/lib/vestir.tpa~
-COPY_EXISTING ~aerbod01.cre~ ~override~ // aerie
-  LPF uv_saber INT_VAR qual = 102 pontos = 1 END
-  ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
-  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
-  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
-BUT_ONLY
 COPY_EXISTING ~aerie.cre~ ~override~ // aerie
   ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
   ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
@@ -78,18 +70,6 @@ BUT_ONLY
 COPY_EXISTING ~bdmkhi7.cre~ ~override~ // mkhiin
   ADD_CRE_ITEM ~staf18~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
 BUT_ONLY
-COPY_EXISTING ~bdshimoe.cre~ ~override~ // imoen2
-  ADD_CRE_ITEM ~dagg15~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
-  ADD_CRE_ITEM ~uvdagg2~ (0) (0) (0) ~IDENTIFIED~ ~INV3~
-BUT_ONLY
-COPY_EXISTING ~cebear01.cre~ ~override~ // cernd
-  LPF uv_saber INT_VAR qual = 90 pontos = 1 END
-  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
-  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
-  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
-BUT_ONLY
 COPY_EXISTING ~cernd10.cre~ ~override~ // cernd
   ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
   ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
@@ -101,11 +81,6 @@ COPY_EXISTING ~cernd12.cre~ ~override~ // cernd
   ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
 BUT_ONLY
 COPY_EXISTING ~cernd13.cre~ ~override~ // cernd
-  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
-BUT_ONLY
-COPY_EXISTING ~cernd13b.cre~ ~override~ // cernd
   ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
   ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
   ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
@@ -262,13 +237,6 @@ COPY_EXISTING ~imoen6.cre~ ~override~ // imoen2
   ADD_CRE_ITEM ~sw1h29~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
   ADD_CRE_ITEM ~bow18~ (0) (0) (0) ~IDENTIFIED~ ~INV6~
   ADD_CRE_ITEM ~arow08~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
-BUT_ONLY
-COPY_EXISTING ~imoendrm.cre~ ~override~ // imoen2
-  LPF uv_saber INT_VAR qual = 90 pontos = 1 END
-  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
-  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
-  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV6~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER3~
 BUT_ONLY
 COPY_EXISTING ~jahei12b.cre~ ~override~ // jaheira
   ADD_CRE_ITEM ~z0club93~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON1~
@@ -573,28 +541,6 @@ COPY_EXISTING ~rasaad9.cre~ ~override~ // rasaad
   ADD_CRE_ITEM ~ohsw1h55~ (0) (0) (0) ~IDENTIFIED~ ~INV1~
   LPF uv_saber INT_VAR qual = 107 pontos = 1 END
   ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV2~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
-BUT_ONLY
-COPY_EXISTING ~sarev1.cre~ ~override~ // sarevok
-  LPF uv_saber INT_VAR qual = 90 pontos = 1 END
-  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
-  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
-  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV4~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
-BUT_ONLY
-COPY_EXISTING ~sarevo.cre~ ~override~ // sarevok
-  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
-  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
-  ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
-BUT_ONLY
-COPY_EXISTING ~sarevo2.cre~ ~override~ // sarevok
-  LPF uv_saber INT_VAR qual = 90 pontos = 1 END
-  ADD_CRE_ITEM ~sw1h41~ (0) (0) (0) ~IDENTIFIED~ ~WEAPON2~
-  LPF uv_saber INT_VAR qual = 107 pontos = 1 END
-  ADD_CRE_ITEM ~slng04~ (0) (0) (0) ~IDENTIFIED~ ~INV4~
   ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER1~
   ADD_CRE_ITEM ~bull03~ (40) (0) (0) ~IDENTIFIED~ ~QUIVER2~
 BUT_ONLY

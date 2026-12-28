@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Arca da Coleção no Black Pits 2; estrela depois de cancelar a classe dupla provada em partida
+- Provas: mapas, morte-subita e sem-versao-4 entram na conta da bateria final
+- 850 e 690: o Sarevok inimigo e o urso do Cernd sem arma de recrutável
 - P299 e P300 provados em partida na cópia
 - P285: os seis casos das ORDENS lidos no jogo, 109 de 110; conferidor lê as três partes ao mesmo tempo (55 para 43 s)
 - P184: dez missões que o diário não registra, conferidas no jogo (234)

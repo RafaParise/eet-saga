@@ -116,6 +116,10 @@ def main(argv=None):
             sys.exit("a copia nao tem o componente 1650, ou a biblioteca nao conhece o executavel dela")
         os.environ["UVABRIU_SO"] = str(convidados.compilar())
         p.jogar(a, lua(), passos(), 5)
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
     log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
     print(*re.findall(r"(?:UVREF (?:setimo|oitavo|carregou|botao|responde|ERRO)|UVCONV).*", log), sep="\n")
     lidas = {}

@@ -1391,6 +1391,14 @@ REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~1580~ @3
 INCLUDE ~univo_eet/lib/perseguicao_vivos.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P285 (univo-telemetria): aviso na tela e no diario antes de oito passagens sem volta que nao perguntavam nada. Fonte: univo-core/entregas-eet/avisos_passagens.tph; prova: test_avisos_passagens.py e, em partida, provar_avisos_passagens.py
+BEGIN @1580 DESIGNATED 2010 LABEL ~univo_eet-avisos-das-passagens~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~id1000.bcs~ AND FILE_EXISTS_IN_GAME ~sarmel01.dlg~ AND FILE_EXISTS_IN_GAME ~11oswald.dlg~ @3
+
+INCLUDE ~univo_eet/lib/avisos_passagens.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

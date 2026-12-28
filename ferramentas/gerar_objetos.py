@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auditar_fichas as af  # noqa: E402
+import medir_recrutaveis as mr  # noqa: E402
 from gerar_fichas import LIB, recrutavel  # noqa: E402
 from lojas_itens import Leitor, res  # noqa: E402
 
@@ -60,6 +61,7 @@ def montar(jogo):
     """{pessoa: ([(objeto, quantos)], precisa de roteiro?, ouro a dar)}"""
     l, le = Leitor(jogo), textos(jogo)
     itens, fichas = af.levantar(l)
+    da_equipe = mr.pessoas(l) - {"bdcaelar"}  # a Caelar luta contra a equipe e so a acompanha numa cena
     vazios = [n for n in l.nomes("itm") if not l.ler(n, "itm")]
     if len(vazios) > 50:  # copia de comparacao sem os bifs das expansoes: a conta sairia errada, calada
         sys.exit(f"{jogo}: {len(vazios)} itens do indice nao foram achados; faltam arquivos do jogo nesta pasta")
@@ -74,6 +76,8 @@ def montar(jogo):
         if not 0x5000 <= f["anim"] < 0x7000 or f["ea"] < 30 or recrutavel(n) or FORA.search(le(f["nome"])) or af.excecao(n, "*", ""):
             continue
         d = l.ler(n, "cre")
+        if n not in mr.NAO_ENTRA and res(d[0x280:0x2A0]) in da_equipe:  # RECRUTAVEIS nao tem os do BG2: o Yoshimo bebia sozinho as pocoes do jogador (27/12)
+            continue
         if d[0x271] != HUMANOIDE or morto(d) or not (f["classe"] in af.CLASSES or f["classe"] in GUARDAS or f["classe"] == CIVIL):
             continue
         tem_pocao = any(itens.get(i, {}).get("cat") == POCAO for i in f["itens"])

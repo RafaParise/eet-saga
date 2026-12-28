@@ -141,6 +141,10 @@ def main(argv=None):
         finally:
             menu.write_bytes(original)
             alvo.unlink(missing_ok=True)
+    registro = a.destino / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
     log = (a.destino / "jogo.log").read_text(encoding="utf-8", errors="replace")
     if "UVREF fim" not in log:
         print("SEM PROVA: a partida nao chegou ao fim")

@@ -1,0 +1,80 @@
+// P285 (telemetria, 27/12/2026): passagens sem volta do meio da saga que levavam a equipe sem perguntar. No molde do 890: uma frase na tela e uma nota no diario,
+// uma vez, no lugar de onde ainda se fica. Gorion, Imoen (tumba), Corwin, Aran, Bodhi, Elhan, Hjollder e Oswald ja perguntam: nao entram aqui. Enredo intacto.
+<<<<<<<< .../uvpass.baf
+IF
+  Global("%uv_v%","GLOBAL",0)
+  %uv_c%
+THEN
+  RESPONSE #100
+    SetGlobal("%uv_v%","GLOBAL",1)
+    DisplayStringHead(Player1,%uv_s%)
+    AddJournalEntry(%uv_j%,INFO)
+    Continue()
+END
+>>>>>>>>
+<<<<<<<< .../uvpass.d
+ADD_TRANS_ACTION ~%uv_d%~ BEGIN %uv_e% END BEGIN 0 END ~DisplayStringHead(Player1,%uv_s%) AddJournalEntry(%uv_j%,INFO)~
+>>>>>>>>
+
+OUTER_SET uv_s = RESOLVE_STR_REF(~Se falta alguma coisa por aqui, a hora é agora. Depois não tem volta.~)
+
+DEFINE_ACTION_FUNCTION uv_passagem
+  INT_VAR uv_j = 0 uv_s = 0
+  STR_VAR uv_a = "" uv_v = "" uv_c = "True()"
+BEGIN
+  OUTER_SET uv_ja = 0
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_a%.bcs~ BEGIN
+    COPY_EXISTING - ~%uv_a%.bcs~ ~override~
+      PATCH_IF INDEX_BUFFER (~%uv_v%~) >= 0 BEGIN SET uv_ja = 1 END
+  END
+  ACTION_IF !uv_ja BEGIN
+    EXTEND_TOP ~%uv_a%.bcs~ ~.../uvpass.baf~ EVALUATE_BUFFER
+  END
+END
+
+LAF uv_passagem INT_VAR uv_s uv_j = RESOLVE_STR_REF(~A saída das catacumbas
+
+Adiante há luz do dia. Quem sair daqui não torna a entrar nas catacumbas da Fortaleza da Vela. Se deixamos alguma coisa para trás lá embaixo, ainda dá para voltar e buscar.~)
+  STR_VAR uv_a = ~bg5506~ uv_v = ~UVPASS1~ END
+LAF uv_passagem INT_VAR uv_s uv_j = RESOLVE_STR_REF(~De volta à Fortaleza da Vela
+
+Um livro raro abre esta porta uma vez, não duas. Quando os nossos assuntos aqui terminarem, a biblioteca se fecha para nós. Quem quiser conversar, comprar ou ler alguma coisa, que seja nesta visita.~)
+  STR_VAR uv_a = ~bg2608~ uv_v = ~UVPASS2~ uv_c = ~Global("Chapter","GLOBAL",6)~ END
+LAF uv_passagem INT_VAR uv_s uv_j = RESOLVE_STR_REF(~A saída está neste andar
+
+Quem escapar desta masmorra não volta a ela. O que ficar nos baús e no chão, neste andar e no de cima, fica para sempre. Antes de sair, vale uma última olhada.~)
+  STR_VAR uv_a = ~ar0603~ uv_v = ~UVPASS3~ END
+LAF uv_passagem INT_VAR uv_s uv_j = RESOLVE_STR_REF(~A corda dos sahuagins
+
+Com esta corda se desce ao Subterrâneo, e por ela não se sobe. A cidade submersa fica para trás, com tudo o que não levarmos. Se ainda falta algum assunto aqui, é antes de descer.~)
+  STR_VAR uv_a = ~ar2300~ uv_v = ~UVPASS4~ uv_c = ~PartyHasItem("miscbi")~ END
+LAF uv_passagem INT_VAR uv_s uv_j = RESOLVE_STR_REF(~Antes de partir com Hrothgar
+
+A lista de Pomab está entregue e a expedição só espera por nós. Kuldahar fica longe, e tão cedo não veremos Easthaven. O que prometemos aos moradores daqui se resolve antes de dizer a Hrothgar que estamos prontos.~)
+  STR_VAR uv_a = ~id1000~ uv_v = ~UVPASS5~ uv_c = ~Global("Join_Posse","GLOBAL",3) Global("Supply_Quest","GLOBAL",2)~ END
+LAF uv_passagem INT_VAR uv_s uv_j = RESOLVE_STR_REF(~O fundo de Avernus
+
+Daqui em diante não haverá tempo de voltar para buscar nada, e ninguém faz esta travessia duas vezes. O que ficar no chão do Inferno é do Inferno.~)
+  STR_VAR uv_a = ~bd4600~ uv_v = ~UVPASS6~ END
+
+// aqui quem prende a equipe e a propria conversa: a nota entra na fala que vem antes da escolha
+DEFINE_ACTION_FUNCTION uv_fala
+  INT_VAR uv_j = 0 uv_s = 0 uv_e = 0
+  STR_VAR uv_d = ""
+BEGIN
+  OUTER_SET uv_ja = 0
+  COPY_EXISTING - ~%uv_d%.dlg~ ~override~
+    PATCH_IF INDEX_BUFFER (~DisplayStringHead(Player1,%uv_s%)~) >= 0 BEGIN SET uv_ja = 1 END
+  ACTION_IF !uv_ja BEGIN
+    COMPILE EVALUATE_BUFFER ~.../uvpass.d~
+  END
+END
+
+LAF uv_fala INT_VAR uv_s uv_e = 54 uv_j = RESOLVE_STR_REF(~Sair de Saradush
+
+O único jeito de atravessar o cerco é pelo meu plano de bolso, e quem sai de Saradush não torna a entrar. As compras, as promessas e o que ficou guardado na cidade se resolvem antes disso.~)
+  STR_VAR uv_d = ~sarmel01~ END
+LAF uv_fala INT_VAR uv_s uv_e = 51 uv_j = RESOLVE_STR_REF(~O próximo voo é para Kuldahar
+
+Quando o dirigível de Oswald levantar voo, a Vila Errante e todo este lado das montanhas ficam para trás, sem caminho de volta. Se ainda devemos alguma coisa por aqui, é antes de embarcar.~)
+  STR_VAR uv_d = ~11oswald~ END

@@ -174,6 +174,8 @@ def main(argv=None):
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--juntos", type=int, default=3)
     o = ap.parse_args(argv)
+    if set(o.casos.split(",")) - set(fases()):
+        ap.error(f"caso que nao existe: {o.casos}. Existem: {','.join(fases())}")
     casos = {k: x for k, x in fases().items() if k in o.casos.split(",")}
     if not o.so_comparar:
         passos = "log:UVREF.meio saves:meio,0 log:UVREF.coroa log:UVREF.coroa log:UVREF.coroa log:UVREF.coroa foto:coroa saves:coroa,0 log:UVREF.fim foto:fim saves:fim,0"

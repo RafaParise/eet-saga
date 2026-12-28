@@ -20,7 +20,7 @@ As exceções, com o motivo de cada uma, moram em `EXCECOES` no `auditar_fichas.
   (vida comum, defesa e luta) e o roteiro `uvmagia` num espaço de roteiro VAZIO: cura-se abaixo de 60% de vida e, com inimigo à vista, protege-se e ataca. Só magia de um alvo, para não acertar os vizinhos.
 - 660 (`univo_eet-capacetes-variados`): o capacete comum sem poder troca só de forma, entre 5 desenhos escolhidos para equilibrar os 8 que existem. `helm22` não tem desenho no corpo (a pessoa aparecia sem capacete); também troca.
   O NostalgiaPack, instalado depois da 1ª medição, trocou os desenhos: a 1ª lista, de 10 arquivos, viraria só 5 formas. Medir sempre DEPOIS do último mod de visual.
-- Lista gerada: `python3 ferramentas/gerar_fichas.py JOGO --aplicar`. O WeiDU só mexe em ficha que ainda está como na medição. Recrutáveis ficam fora (componente 500).
+- Lista gerada: `python3 ferramentas/gerar_fichas.py JOGO --aplicar`. O WeiDU só mexe em ficha que ainda está como na medição. Recrutáveis do BG1 e do Dragonspear ficam fora (componente 500); nos do BG2 só o DESENHO do capacete varia (P58), a proteção é a mesma.
 
 ## Prova (cópias `~/Jogos/_prova-fichas`, antes do visual clássico, e `~/Jogos/_prova-fichas-final`, foto de antes do `eet-end`)
 - `conferir_fichas.py ANTES DEPOIS`: 575 fichas mudadas na 1ª e 517 na 2ª, 0 com perda de item, magia, roteiro, efeito ou atributo.

@@ -90,6 +90,8 @@ def main(argv=None):
     ap.add_argument("--casos", default=",".join(CASOS))
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
+    if set(a.casos.split(",")) - set(CASOS):
+        ap.error(f"caso que nao existe: {a.casos}. Existem: {','.join(CASOS)}")
     casos = {n: CASOS[n] for n in a.casos.split(",")}
     if not a.so_comparar:
         reg, molde = next(z for z in v.criados(v.gam_de(a.equipe).read_bytes()) if z[1][0x273] == 2)
