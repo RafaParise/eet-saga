@@ -128,8 +128,8 @@ JOGO_DA_LOJA = {**dict.fromkeys("hendak lehtinan trmer04a wmart1 wmart2".split()
 FRACO = ["Black Pits 1", "BG1", "Dragonspear", "Icewind Dale 1", "Black Pits 2", "Icewind Dale 2", "BG2", "Trono de Bhaal"]
 
 
-def lojas(l):
-    """{loja: (jogo, melhor encantamento)} das que vendem arma de verdade: loja, taverna ou estalagem"""
+def lojas(l, fora=()):
+    """{loja: (jogo, melhor encantamento)} das que vendem arma de verdade: loja, taverna ou estalagem. fora = itens nossos, que nao contam para a regua"""
     enc = {}
     for n in l.nomes("itm"):
         d = l.ler(n, "itm")
@@ -145,7 +145,7 @@ def lojas(l):
         if d[:8] != b"STORV1.0" or struct.unpack_from("<I", d, 8)[0] > 2 or not struct.unpack_from("<I", d, 0x10)[0] & 1:
             continue
         its = ler_sto(d)[2]
-        armas = [enc[i] for i, *_ in its if i in enc and i not in nossos and not i.startswith("uvr")]
+        armas = [enc[i] for i, *_ in its if i in enc and i not in nossos and i not in fora and not i.startswith("uvr")]
         js = de.get(s) or ({JOGO_DA_LOJA[s]} if s in JOGO_DA_LOJA else set())
         if len(armas) * 20 >= len(its) and armas and js:
             out[s] = min(js, key=FRACO.index), max(armas)

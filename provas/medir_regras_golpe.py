@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """medir_regras_golpe.py - P276, numa COPIA: sete regras de golpe do Player's Handbook que ainda nao tinham medida, lidas na conta que o motor escreve de cada golpe (setima rodada, 28/12/2026).
 
-Escrito pelo Duet, lido no PC em 28/12; a PARTIDA AINDA NAO RODOU: precisa do jogo, da copia _prova-*, do save da equipe e da tela. So rodei o comparar(), o Lua e os passos gerados, pelo test_medir_regras_golpe.py,
+Escrito pelo Duet, lido no PC em 28/12; a partida rodou em 28/12 e a prova foi consertada duas vezes: precisa do jogo, da copia _prova-*, do save da equipe e da tela. So rodei o comparar(), o Lua e os passos gerados, pelo test_medir_regras_golpe.py,
 numa copia do pacote de 28/12 (com o medir_regras_combate.py de em-obra/). Tambem nao li o executavel nem as tabelas do jogo: o que depende deles vai marcado [Palpite].
 
 Uma partida so, com "Extra Feedback" ligado (o registro da tela e lido pelo medir_regras_combate.py, por import). O alvo e o ogro da medida de combate, parado e sem roteiro.
@@ -38,6 +38,7 @@ ADAGA, LENTA = "DAGG01", "AX1H01"  # adaga e machado (a espada de duas maos nao 
 TOQUE = "SPWI115"  # Aperto Chocante (docs/MAGIAS-IGUAIS.md)
 VIDA_SOCO = 6  # vida do ogro antes dos socos: o punho (1d2 mais a Forca) passa disso em poucos golpes
 VEZES_COSTAS, RODADAS, TOQUES = 8, 8, 6
+JANELA = 13000  # ms depois da ordem: o 1o golpe sai de 5 a 7 s depois dela, e com 7 s a etapa fechava antes (28/12)
 CEGO_S = 60  # segundos de cegueira; e o efeito sai antes da proxima etapa (UVRVECEG), para nao depender do relogio
 PARADAS = ("antes_soco", "soco", "adaga")
 ETAPAS = ("frente", "costas", "furtivo", "cego", "iniciativa", "toque_aberto", "blindado", "toque_blindado", "dormindo", "soco", "adaga")
@@ -82,7 +83,7 @@ def magias():
     return {**{n: m[n] for n in ("UVRSOME", "UVRVIVE", "UVRABRE", "UVRBLIND")},
             "UVRF18": des.magia(44, 18, 1), "UVRF18X": des.magia(97, 0, 1), "UVRCEGOC": bytes(cego), "UVRVECEG": tira("UVRCEGOC"),
             # [Provavel] 39 com parametro 2 = 1: o sono nao acaba com o dano (nas EE)
-            **{n: luta.no_alvo(b) for n, b in {"UVRDORME": des.magia(39, 0, 1), "UVRACORD": tira("UVRDORME"), "UVRMORRE": tira("UVRVIVE"), "UVRVIDA6": bytes(vida)}.items()}}
+            **{n: luta.no_alvo(b) for n, b in {"UVRDORME": des.magia(39, 0, 1), "UVRACORD": tira("UVRDORME"), "UVRMORRE": tira("UVRVIVE"), "UVRNU": tira("UVRBLIND"), "UVRVIDA6": bytes(vida)}.items()}}
 
 
 LIMPA = re.compile(r'uvA\(\[\[ActionOverride\("\w+",ClearActions\(Myself\)\)\]\]\)')
@@ -139,12 +140,12 @@ def fases_juntas():
         furtivo += [(2500, (f"{olha(FRENTE)} {norte} " if i % 2 else f"{olha(COSTAS)} {perto(LADRAO)} ") + em(LADRAO, 'ApplySpellRES("UVRSOME",Myself)')), (5000, "uvLog('ETAPA furtivo') " + bate(LADRAO))]
     inicia = []
     for _ in range(RODADAS):
-        inicia += [(3000, f"{olha(FRENTE)} {perto(G1, G2)}"), (7000, "uvLog('ETAPA iniciativa') uvLog('ORDEM ' .. Infinity_GetClockTicks()) " + bate(G1, G2))]
+        inicia += [(3000, f"{olha(FRENTE)} {perto(G1, G2)}"), (JANELA, "uvLog('ETAPA iniciativa') uvLog('ORDEM ' .. Infinity_GetClockTicks()) " + bate(G1, G2))]
 
     def toque(nome):
         out = []
         for _ in range(TOQUES):
-            out += [(3500, f"{perto(MAGA)} " + em(MAGA, f'ForceSpellRES("{TOQUE}",Myself)')), (4000, f"uvLog('ETAPA {nome}') " + bate(MAGA))]
+            out += [(3500, f"{perto(MAGA)} " + em(MAGA, f'ForceSpellRES("{TOQUE}",Myself)')), (JANELA, f"uvLog('ETAPA {nome}') " + bate(MAGA))]
         return out
     sem_arma = [f'XEquipItem("{i}",Myself,SLOT_WEAPON0,UNEQUIP)' for i in (ADAGA, LENTA)] + ["SelectWeaponAbility(SLOT_FIST,0)"]  # [Palpite] o golpe sai do punho
     return [(cria[0], cria[1]), (vira[0], vira[1]), (4000, "if game:GetPartyAI() then game:ToggleAI() end " + alvo),
@@ -156,10 +157,10 @@ def fases_juntas():
             (3000, para(G1, G2) + " " + " ".join(em(q, 'ApplySpellRES("UVRVECEG",Myself)') for q in (G1, G2)) + " " + pega(G2, LENTA)), *inicia,
             *toque("toque_aberto"), (3000, para(MAGA) + " " + no_alvo("UVRBLIND")), *etapa("blindado", (G1, G2)), *toque("toque_blindado"),
             *etapa("dormindo", (G1, G2), para(MAGA) + " " + no_alvo("UVRDORME")),
-            (4000, "uvVira = nil " + para(LADRAO, MAGA, G1, G2) + " " + no_alvo("UVRACORD", "UVRMORRE") + " " + " ".join(em(q, *sem_arma) for q in (G1, G2))),
+            (4000, "uvVira = nil " + para(LADRAO, MAGA, G1, G2) + " " + no_alvo("UVRACORD", "UVRMORRE", "UVRNU") + " " + " ".join(em(q, *sem_arma) for q in (G1, G2))),
             (3000, no_alvo("UVRVIDA6")), salva,
             (3000, perto(G1, G2)), (ETAPA, "uvLog('ETAPA soco') " + bate(G1, G2)), (1500, para(G1, G2)), salva,
-            (3000, pega(G1, ADAGA) + " " + perto(G1)), (ETAPA, "uvLog('ETAPA adaga') " + bate(G1)), (1500, para(G1)), salva,
+            (3000, perto(LADRAO)), (ETAPA, "uvLog('ETAPA adaga') " + bate(LADRAO)), (1500, para(LADRAO)), salva,  # a ladra, que nunca largou a adaga: o guerreiro nao a empunha de novo (28/12)
             (1000, "uvLog('ETAPA fim') uvLog('fim')")]
 
 

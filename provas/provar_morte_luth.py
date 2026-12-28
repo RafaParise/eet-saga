@@ -49,7 +49,7 @@ def fases(caso):
     if caso == "para":
         luta += [(9000, "uvLog('parou.') " + para), (26000, "uvLog('sossegou.')"), salva("depois")]
     else:
-        luta += [(8000, bate) for _ in range(5)] + [(6000, "uvLog('mata.') " + E(f'ActionOverride("{quem}",Kill(Myself))')), *([(9000, "uvLog('acabou?') uvLog('fim de jogo ' .. (worldDeathStr and 1 or 0))")] if caso == "moco" else [(22000, "uvLog('castigo.')"), salva("depois")])]
+        luta += [(8000, bate) for _ in range(5)] + [(6000, "uvLog('mata.') " + E(f'ActionOverride("{quem}",Kill(Myself))')), *([(5000, "uvLog('fim de jogo ' .. (worldDeathStr and 1 or 0))") for _ in range(6)] if caso == "moco" else [(22000, "uvLog('castigo.')"), salva("depois")])]
     return [*x, *chega, *luta, (6000, "uvLog('fim')")]
 
 
@@ -81,7 +81,8 @@ def passos(caso):
     ini = "log:UVREF.antes[.] espera:4 saves:antes,0 log:UVREF.bate[.] espera:3 foto:bate "
     if caso == "para":
         return (t.v.ABRE + ini + "log:UVREF.parou[.] espera:20 foto:parou " + "log:UVREF.sossegou[.] log:UVREF.depois[.] espera:4 saves:depois,0").split()
-    fim = "espera:6 foto:acabou" if caso == "moco" else "espera:3 foto:morto espera:4 foto:narra log:UVREF.castigo[.] log:UVREF.depois[.] espera:4 foto:depois saves:depois,0"
+    # antes da tela de fim passa o filme da mao que vira po (28/12: a prova acabava com ele no ar e dizia que a partida continuou)
+    fim = "espera:6 foto:filme pula:UVREF.fim.de.jogo.1 espera:2 foto:acabou" if caso == "moco" else "espera:3 foto:morto espera:4 foto:narra log:UVREF.castigo[.] log:UVREF.depois[.] espera:4 foto:depois saves:depois,0"
     return (t.v.ABRE + ini + "espera:14 foto:pede espera:14 foto:luta log:UVREF.mata[.] " + fim).split()
 
 

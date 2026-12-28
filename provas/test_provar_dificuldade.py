@@ -39,7 +39,8 @@ class Falso:
         self.z = z
 
     def ler(self, n, _t):
-        return self.z.get(n)
+        """como o Leitor da EET: so nome em minusculas acha o arquivo; em maiusculas vem o de fabrica"""
+        return self.z.get(n) if n == n.lower() else magia((1, 99), (15, 98))
 
 
 def test_devolve_bytes_e_data_e_apaga_o_que_criou(tmp_path):
@@ -48,7 +49,7 @@ def test_devolve_bytes_e_data_e_apaga_o_que_criou(tmp_path):
     b = magia((1, 7), (15, 9))
     (ov / "Um.SPL").write_bytes(b)
     antes = (ov / "Um.SPL").stat().st_mtime_ns
-    with pytest.raises(RuntimeError), m.nas_formas(tmp_path, Falso({"UM": b, "DOIS": b, "TRES": magia((1, 1))}), {"UM", "DOIS", "TRES", "NADA"}):
+    with pytest.raises(RuntimeError), m.nas_formas(tmp_path, Falso({"dois": b, "tres": magia((1, 1))}), {"UM", "DOIS", "TRES"}):
         assert formas((ov / "Um.SPL").read_bytes()) == formas((ov / "DOIS.spl").read_bytes()) == [(1, 9), (15, 9)]
         assert sorted(x.name for x in ov.iterdir()) == ["DOIS.spl", "Um.SPL"]  # a de uma forma so nao se toca
         raise RuntimeError("a partida caiu")

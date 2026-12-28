@@ -91,7 +91,7 @@ def tabela(texto):
 
 def nivel(limiares, xp):
     """o nivel que `xp` da numa linha da XPLEVEL (limiar do 1o, 2o... nivel)"""
-    return sum(1 for q in limiares if q <= xp)
+    return sum(1 for q in limiares if 0 <= q <= xp)  # a linha acaba em -1 (sem mais niveis), que nao e limiar
 
 
 def pergaminhos(itens):

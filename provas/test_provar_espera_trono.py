@@ -37,3 +37,11 @@ def test_o_roteiro_grava_toda_parada_que_o_julgamento_le():
     lua = " ".join(x for _ms, x in t.fases())
     for x in ("dentro", *t.PARADAS):
         assert f"uvLog('{x}.')" in lua and f"saves:{x},0" in t.passos()
+
+
+def test_filme_do_trono_e_pulado_e_nao_so_esperado():
+    q = t.passos().split()
+    assert "pula:UVREF.chegou" in q and "log:UVREF.chegou" not in q
+    assert q.index("saves:espera,0") < q.index("pula:UVREF.chegou") < q.index("saves:trono,0")
+    n = next(i for i, x in enumerate(t.fases()) if "CUT100A" in x[1])
+    assert f"log:UVREF.fase.{n + 1}[.]" in q, "so aperta Escape depois de a cena comecar (a marca n + 1 sai depois da fase n)"

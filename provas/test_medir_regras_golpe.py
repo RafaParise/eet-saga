@@ -139,3 +139,11 @@ def test_lua_e_passos():
     assert fases == sorted(fases) and fases[-1] == len(m.fases())
     assert x.count("ETAPA furtivo") == m.VEZES_COSTAS and x.count("ORDEM") == m.RODADAS and all(len(n) <= 8 for n in m.magias())
     assert x.index("UVRACORD") < x.index("ETAPA soco") and x.index("UVRMORRE") < x.index("UVRVIDA6") < x.index("ETAPA soco")
+
+
+def test_soco_sem_a_armadura_e_adaga_com_quem_a_empunha():
+    """28/12: a armadura da etapa blindado ficou no ogro e nenhum soco acertou; o guerreiro nao empunhou a adaga de novo; e a janela fechava antes do 1o golpe"""
+    x = m.lua()
+    assert x.index("UVRBLIND") < x.index("UVRNU") < x.index("ETAPA soco")
+    assert f'ActionOverride("{m.LADRAO}",Attack(' in next(y for _, y in m.fases() if "ETAPA adaga" in y)
+    assert all(ms >= 12000 for ms, y in m.fases() if "ETAPA iniciativa" in y or "ETAPA toque" in y)

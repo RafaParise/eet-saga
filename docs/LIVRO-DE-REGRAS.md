@@ -5,7 +5,7 @@ Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados
 Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). O enredo original não muda.
 As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.
 
-115 páginas de regra no índice do livro, 150 regras: 19 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 19 fica como no jogo original, 33 não se aplica ao jogo, 33 coberta por outro pedido, 7 por medir.
+115 páginas de regra no índice do livro, 150 regras: 21 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 20 fica como no jogo original, 33 não se aplica ao jogo, 33 coberta por outro pedido, 4 por medir.
 
 ## 1. Atributos
 
@@ -72,7 +72,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [multiplicador do ataque pelas costas](https://adnd2e.fandom.com/wiki/Thief_Skill_Explanations_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [ladrão lê pergaminho de mago a partir do 10º nível](https://adnd2e.fandom.com/wiki/Thief_Skill_Explanations_%28PHB%29) | 25% de falha | 202 de 203 pergaminhos de mago proíbem ladrão; ele só lê com o poder Usar Qualquer Item | fica como no jogo original | trava lida no item, 28/12; pelo roteiro, que passa por cima da trava, não apareceu falha em 23 usos dos ladrões de 10 e 24 |
 | [experiência, vida, magias por dia e perícias](https://adnd2e.fandom.com/wiki/Rogue_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
-| [multiclasse divide a experiência e tira a média da vida](https://adnd2e.fandom.com/wiki/Multi-Class_and_Dual-Class_Characters_%28PHB%29) | experiência em partes iguais, vida dividida pelo número de classes | não medido por este programa | **por medir** | subir um guerreiro/mago do 1 ao 5 |
+| [multiclasse divide a experiência e tira a média da vida](https://adnd2e.fandom.com/wiki/Multi-Class_and_Dual-Class_Characters_%28PHB%29) | experiência em partes iguais, vida dividida pelo número de classes | igual: com 40000 o guerreiro/mago foi a 5/5 (20000 em cada; sem dividir seriam 6/6) e ganhou 28 de vida, a média das duas classes (a soma seria 56) | igual ao livro | partida na _prova-cand-u, 28/12: medir_regras_classe.py (univo-core) |
 | [troca de classe do humano](https://adnd2e.fandom.com/wiki/Multi-Class_and_Dual-Class_Characters_%28PHB%29) | 15 ou mais no atributo da classe velha e 17 ou mais no da nova; poderes velhos dormem até o nível passar | provado em jogo para todas as duplas | coberta por outro pedido | os 15 e 17 no regras_livro.py; o resto no provar_duplas_todas.py (P199) |
 
 ## 4. Tendência
@@ -116,7 +116,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [tempo de vestir e tirar a armadura](https://adnd2e.fandom.com/wiki/Armor_%28PHB%29) | regra de mesa | trocar de armadura em combate já é proibido pelo motor | não se aplica ao jogo | não há o que medir |
 | [classe de armadura e peso das armaduras comuns](https://adnd2e.fandom.com/wiki/Armor_List_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [quanto se carrega](https://adnd2e.fandom.com/wiki/Encumbrance_%28PHB%29) | tabela da página | escala própria do jogo, casada com o peso dos itens | comparada casa por casa | regras_livro.py |
-| [carregado anda mais devagar](https://adnd2e.fandom.com/wiki/Encumbrance_%28PHB%29) | um terço do deslocamento por faixa | duas faixas: lento e parado | **por medir** | velocidade com carga acima do limite |
+| [carregado anda mais devagar](https://adnd2e.fandom.com/wiki/Encumbrance_%28PHB%29) | um terço do deslocamento por faixa | até o limite anda normal; 1 ponto acima cai para a metade do passo; bem acima, para | fica como no jogo original | partida na _prova-cand-u, 28/12: 0,46 contra 0,91 de quem está no limite; a faixa parada não foi medida; fica como no original |
 | [carga por Força](https://adnd2e.fandom.com/wiki/Encumbrance_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 
 ## 7. Magia
@@ -172,7 +172,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [porcentagem contra a magia que atinge a criatura](https://adnd2e.fandom.com/wiki/Magic_Resistance_%28PHB%29) | 1d100, antes do salvamento | a mesma ordem: sorteio de 0 a 99 contra a porcentagem e, se a magia passa, o salvamento; vale por efeito, com um sorteio só para a magia | igual ao livro | lido no executável, 27/12 (CGameEffect::CheckSave) |
 | [expulsar mortos-vivos](https://adnd2e.fandom.com/wiki/Turning_Undead_%28PHB%29) | tabela 61, 2d6 criaturas; paladino conta 2 níveis a menos | nível do alvo mais 0 a 3, sorteado: até o nível de quem expulsa, foge; com mais de 4 de folga além disso, é destruído, ou controlado se quem expulsa for mau. Paladino conta 2 níveis a menos, como no livro. Não há tabela nem limite de 2d6 criaturas | o motor não permite | lido no executável, 27/12 (CGameSprite::TryToTurn e GetTurnUndeadLevel); a conta é fixa |
 | [acerto causa ao menos 1 de dano](https://adnd2e.fandom.com/wiki/Injury_and_Death_%28PHB%29) | mesmo com bônus negativo | dado 1 com Força 3 (-1 no dano): 1 de dano | igual ao livro | medir_regras_sorte.py, em partida |
-| [o multiplicador das costas vale só para a arma](https://adnd2e.fandom.com/wiki/Injury_and_Death_%28PHB%29) | dado e bônus mágico da arma; a Força entra depois, sem multiplicar | não medido | **por medir** | pelas costas com Força 18 |
+| [o multiplicador das costas vale só para a arma](https://adnd2e.fandom.com/wiki/Injury_and_Death_%28PHB%29) | dado e bônus mágico da arma; a Força entra depois, sem multiplicar | a Força entra depois, sem multiplicar: dado 2, vezes 3, mais 2 da Força 18 = 8 de dano (seriam 12 se ela multiplicasse) | igual ao livro | medir_regras_golpe.py, em partida (28/12/2026): um golpe furtivo, com a conta que o motor escreve |
 | [dreno de nível tira vida, acerto e magias](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | volta com Restauração | níveis negativos até restaurar | coberta por outro pedido | docs/BUGS-CONHECIDOS.md; medir junto com o P179 |
 | [queda](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | 1d6 a cada 3 metros | ninguém cai no jogo | não se aplica ao jogo | não há o que medir |
 | [veneno](https://adnd2e.fandom.com/wiki/Special_Damage_%28PHB%29) | dano ou morte conforme o tipo, com salvamento | dano por tempo, por criatura | fica como no jogo original | cada veneno está na ficha da criatura original |

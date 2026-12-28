@@ -67,8 +67,9 @@ def fases(caso="antes"):
 
 
 def passos():
+    """o filme do Trono passa dos 40 s do log: (28/12: a prova desistiu no meio dele); pula: aperta Escape ate a marca chegar"""
     grava = "log:UVREF.{0}[.] saves:{0},0".format
-    return " ".join([grava("dentro"), grava("rua"), grava("espera"), "log:UVREF.chegou", grava("trono"), "foto:trono log:UVREF.bolso[.]",
+    return " ".join([grava("dentro"), grava("rua"), grava("espera"), "log:UVREF.fase.15[.] espera:4 pula:UVREF.chegou espera:4", grava("trono"), "foto:trono log:UVREF.bolso[.]",
                      *(f"log:UVREF.pede{i}[.] foto:pede{i}" for i in range(len(GENTE))), grava("plano"), "foto:plano",
                      *(f"log:UVREF.chama{i}[.] foto:chama{i}" for i in range(len(GENTE))), grava("volta"), "log:UVREF.fim"])
 
@@ -129,7 +130,7 @@ def main(argv=None):
             try:
                 for n, b in troca.items():
                     alvo[n].write_bytes(b)
-                z = p.rodar(o.copia, o.destino, {caso: fases(caso)}, {caso: passos()}, base=base, juntos=1, extra=sd.TELA.replace("uvBom = {}\n", bons) + PEDE, prazo=600)
+                z = p.rodar(o.copia, o.destino, {caso: fases(caso)}, {caso: passos()}, base=base, juntos=1, extra=sd.TELA.replace("uvBom = {}\n", bons) + PEDE, prazo=900)
                 print(f"== {caso}", *(y[:200] for y in z[caso] if y.startswith(("FALA", "escolhe", "ERRO", "SEM OPCAO"))), sep="\n   ")
             finally:
                 for n, b in velho.items():

@@ -6,7 +6,7 @@ import medir_regras_classe as m
 import regras_na_final as rf
 
 LOG = "INFO: LUA: UVREF PARADA s0\n"
-CTX = {"xp": 40000, "xplevel": {"FIGHTER": [0, 2000, 4000, 8000, 16000, 32000, 64000], "MAGE": [0, 2500, 5000, 10000, 20000, 40000, 60000]},
+CTX = {"xp": 40000, "xplevel": {"FIGHTER": [0, 2000, 4000, 8000, 16000, 32000, 64000, -1], "MAGE": [0, 2500, 5000, 10000, 20000, 40000, 60000, -1]},
        "vida": {"FIGHTER": [10] * 9, "MAGE": [4] * 9}, "ilusao": ("SPWI105", "cegueira"), "pergaminhos": (0, 40)}
 UM = {q: 1 for q in m.ANDAM}
 

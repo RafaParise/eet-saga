@@ -19,7 +19,11 @@ ACEITAS = {  # começo da regra: motivo
     "salvamento 1 com +10": "o motor não dá falha automática no 1",
     "um nivel por vez": "o motor guarda a experiência inteira",
     "ladrao de 10o nivel le pergaminho": "no jogo a trava é do pergaminho; o ladrão ganha isso no poder Usar Qualquer Item",
+    "atacar por tras": "o motor não olha a direção do golpe; a tabela da EET aceita (Combat/1, decisão jogo, 28/12)",
     "Inteligencia 19": "o jogo não tem imunidade a ilusão por atributo, como no original",
+    "carregado 1 acima do limite": "o jogo tem uma faixa lenta, a metade do passo, e depois para; a tabela da EET aceita (Encumbrance/1, 28/12)",
+    "anao anda": "todas as raças andam igual, como no original; a tabela da EET aceita (Movement/0, 28/12)",
+    "halfling anda": "todas as raças andam igual, como no original; a tabela da EET aceita (Movement/0, 28/12)",
 }
 MINIMO = {"combate": 12, "vida": 10, "sorte": 6, "golpe": 7, "classe": 10}  # linhas da última medição completa: menos que isso é regra que sumiu
 

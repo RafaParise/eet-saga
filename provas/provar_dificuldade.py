@@ -149,10 +149,10 @@ def nas_formas(copia, k, feiticos):
     guardado, novos = [], []
     try:
         for f in sorted(feiticos):
-            b = k.ler(f, "spl")
+            x = tem.get(f"{f}.spl".lower())
+            b = x.read_bytes() if x else k.ler(f.lower(), "spl")  # o Leitor so conhece nome em minusculas: em maiusculas ele devolve o feitico de fabrica, sem a sombra (28/12, 6 diferencas falsas)
             if not b or na_forma(b, NIVEL) == bytes(b):
                 continue
-            x = tem.get(f"{f}.spl".lower())
             if x:
                 guardado.append((x, md.le(x)))
             else:

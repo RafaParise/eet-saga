@@ -20,3 +20,10 @@ def test_julga_cada_caso():
 def test_o_roteiro_de_cada_caso_se_monta():
     for c in m.CASOS:
         assert m.lua(c).count("{") == m.lua(c).count("}") and "UVREF.bate[.]" in " ".join(m.passos(c))
+
+
+def test_moco_espera_a_tela_de_fim():
+    """o filme da morte passa antes da tela: a prova o pula, espera o sinal e so entao fotografa"""
+    p = m.passos("moco")
+    assert p.index("foto:filme") < p.index("pula:UVREF.fim.de.jogo.1") < p.index("foto:acabou")
+    assert sum("worldDeathStr" in x for _, x in m.fases("moco")) > 1 and not any("worldDeathStr" in x for _, x in m.fases("nunca"))

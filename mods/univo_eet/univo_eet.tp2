@@ -1437,6 +1437,14 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/armas_do_livro.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P312: martelo de duas maos (maul do Combat & Tactics), comum e +1 a +4, com boneco e icone proprios, a venda em cada jogo. Bonecos, itens e lojas saem na hora de ferramentas/boneco_martelo2m.py montar. Confere: o mesmo, com conferir.
+BEGIN @1586 DESIGNATED 2080 LABEL ~univo_eet-martelo-de-duas-maos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/martelo2m~ @3
+
+INCLUDE ~univo_eet/lib/martelo2m.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

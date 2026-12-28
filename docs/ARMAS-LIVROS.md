@@ -23,7 +23,7 @@ Fontes lidas em 28/12/2026 (AD&D 2ª edição):
 | Machado de arremesso | 1d6, corte (PHB) | arremesso com dano "projétil" | **corte**, 2070 |
 | Martelo de arremesso | 1d4, esmagamento (C&T, "hammer") | arremesso com dano "projétil" | **esmagamento**, 2070 |
 | Adaga, lança e dardo arremessados | perfuração (PHB) | "projétil" | **perfuração**, 2070 (a mesma regra) |
-| Martelo de duas mãos | maul: 2d4 / 1d10, vel 8, 10 lb, +1 no acerto contra malha e placas (C&T) | não existe | a fazer (P312) |
+| Martelo de duas mãos | maul: 2d4 / 1d10, vel 8, 10 lb, +1 no acerto contra malha e placas (C&T) | não existe | **componente 2080**: 2d4, velocidade 8, peso 10, comum e +1 a +4 nas lojas; falta a partida. O +1 contra malha e placas não entrou |
 
 O jogo não guarda o dado contra criaturas grandes. É ele que, no livro, faz a bastarda (2d8), a lança (2d6), a alabarda (2d6) e a espada de duas mãos (3d6) valerem a pena: é a maior fonte oficial de equilíbrio. Falta descobrir se dá para pôr (efeito por tamanho do alvo).
 
@@ -66,3 +66,5 @@ Você tinha razão na maça, na clava e na bastarda. Limites: "alcança" quer di
 ## Correções a esta página (28/12, 20h)
 - "4 alabardas" estava errado: medi só as sem encanto. São 34 que só perfuravam, quase todas as mágicas. O jogo original erra nelas; a alabarda comum está certa.
 - Arremesso com o tipo do livro muda também a defesa: a CA contra projétil (escudo, elmo, estilo de escudo) deixa de valer contra machado, martelo, adaga, dardo e azagaia, e passa a valer a do corte, esmagamento ou perfuração. É o que o livro manda; vale para os inimigos também.
+- Arremesso com o tipo do livro provado em partida (28/12, 20h13): adaga, machado, martelo, azagaia e dardo tiram 0 de quem resiste só ao tipo do livro e ferem quem resiste só a projétil.
+- Malho: a Força 13, os preços e o saber vêm da alabarda do jogo; são escolha nossa, não número do livro. O texto do livro (três a quatro pés, cabeça quadrada) está na página de descrições do C&T.

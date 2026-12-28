@@ -5,9 +5,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 139 |
-| Provado em cópia | 11 |
+| Provado em cópia | 12 |
 | Em andamento | 49 |
-| Na fila | 28 |
+| Na fila | 27 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 82 |
 | Encerrado | 2 |
@@ -157,7 +157,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P299 | Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga | Na versão final: programa em 0 para jogo ou capítulo com loja de armas aberta sem cada tipo de arremesso e de munição, comum e na melhor variante que cabe naquele ponto; estoque que não acaba; compra em partida em cada jogo, com foto |
 | P300 | Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma | Tabela tipo x jogo x variante (encantamento e elemento) aprovada por ele, com a fonte de cada uma nos livros de AD&D ou nos jogos; na versão final: programa em 0 para inimigo da saga que algum tipo de arremesso não consiga ferir com o que se compra naquele ponto (encantamento exigido, resistência e imunidade), sem variante forte demais para o jogo; nome, descrição, ícone e projétil próprios; partida com cada tipo contra inimigo imune à arma comum |
 
-## 🧪 Provado em cópia (11)
+## 🧪 Provado em cópia (12)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -172,6 +172,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P223 | Poderes e habilidades de filho de Bhaal do protagonista permanecem até o fim da saga, em todos os jogos (também no Icewind Dale 1 e 2) | Na versão final: docs com 100% dos poderes de filho de Bhaal (sonhos do BG1, Assassino, Trono de Bhaal), onde cada um é dado e onde algo o tira; programa em 0 para passagem entre jogos ou roteiro que tire poder sem ser da história; em jogo, o protagonista com os poderes atravessa BG1 > SoD > BG2 > ToB > IWD1 > IWD2 e segue com todos na ficha e usáveis, com foto; o que a história original tira (Irenicus) dito a ele |
 | P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
 | P289 | Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original | Ele aprova a lista (item, força, jogo, loja, frase); na versão final: programa em 0 para item sem loja ou motivo, forte demais para o jogo, forma excluida a venda, ou a venda tendo sido pego pela equipe; texto original igual, so com a frase a mais; compra em partida em cada jogo, com foto |
+| P311 | Martelo de arremesso com dano de esmagamento; machado de arremesso com o tipo de dano do livro (corte, ou perfurante se a regra der) | Na versão final: 100% dos martelos e machados de arremesso com o tipo de dano do livro no golpe e no arremesso, por programa em 0, com a fonte; um de cada arremessado em jogo contra alvo resistente, com o dano conferido |
 
 ## 🔨 Em andamento (49)
 
@@ -224,10 +225,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P308 | Dados de base de todas as armas conforme os livros, revisando lança, bastarda, clava, maça, alabarda, lança de arremesso e as demais (as citadas são exemplo): dado, dado contra grandes, velocidade, tipo de dano, mãos e regra especial (bastarda em duas mãos, lança contra carga) | Na versão final: docs com 100% dos tipos de arma: valor do jogo original, do livro (AD&D 2ª edição, título e página ou arquivo do jogo original) e o do jogo; programa em 0 para diferença sem motivo escrito; medido em jogo um golpe de cada tipo |
 | P309 | Itens mágicos equilibrados por tipo de arma: 5 pontos em qualquer perícia (clava, lança, bastarda, maça, alabarda são exemplos) tem de valer a pena na saga inteira, não só a espada longa | Na versão final: programa que conta, por perícia e por jogo da saga, as armas alcançáveis por encanto e por força, sem perícia abaixo do piso escrito em cada etapa; o que faltava vem de item oficial de D&D ou dos próprios jogos, com fonte e lugar certo na história; nenhum item original perde força; ele aprova a lista |
 | P310 | Resistência a dano perfurante (e a cortante e contundente) dos monstros revisada pelos livros, porque lança e outras perfurantes só levam desvantagem | Na versão final: docs com 100% dos inimigos da saga: resistência a cada tipo de dano no jogo, no arquivo original e no livro dos monstros; programa em 0 para resistência sem fonte; o número mostra quanto cada tipo de dano perde em cada jogo, antes e depois |
-| P311 | Martelo de arremesso com dano de esmagamento; machado de arremesso com o tipo de dano do livro (corte, ou perfurante se a regra der) | Na versão final: 100% dos martelos e machados de arremesso com o tipo de dano do livro no golpe e no arremesso, por programa em 0, com a fonte; um de cada arremessado em jogo contra alvo resistente, com o dano conferido |
+| P312 | Martelo de duas mãos no jogo | Na versão final: martelo de duas mãos com dado do livro oficial (título e página), perícia certa, boneco e ícone próprios, versões mágicas em lojas ou tesouros de cada jogo da saga, texto em pt-BR; usado em jogo com foto |
 | P313 | Estilos de luta equilibrados pelos livros: arma única que compense não usar escudo, duas armas que preste antes do nível 3, duas mãos revisado (lança e alabarda), e escudo deixando de ser obrigatório | Na versão final: docs com cada estilo e cada ponto: o livro (título e página), o original e o jogo; medido em jogo com a mesma ficha, dano dado e dano levado de cada estilo nos níveis 1, 10 e 20, nenhum dominado em tudo por outro; texto da perícia igual ao efeito |
 
-## 📋 Na fila (28)
+## 📋 Na fila (27)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -257,7 +258,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P305 | O preconceito de raça nunca tira do personagem registro de diário, conversa, missão ou informação: só acrescenta o comentário maldoso, com base na história e no contexto do mundo | Na versão final: programa compara cada conversa tocada pelo P301 com a original: 100% dos registros de diário, missões, lojas e respostas continuam alcançáveis por um drow, um duergar e um meio-orc; em jogo, a mesma pessoa conversada por um humano e por um drow deixa os mesmos registros no diário, com foto; cada comentário com a fonte da história; saída 0 |
 | P306 | Ninguém repete a mesma frase: a cada conversa a pessoa diz o que ainda não disse, até uma frase final que mostra que não tem mais nada a contar nem registro a dar; hoje as falas saem por sorteio e é preciso insistir | Docs com 100% das conversas que sorteiam a fala (RandomNum e parecidos): quantas falas, quais dão registro no diário e a decisão; na versão final: programa em 0 para conversa que repita fala antes de esgotar as outras, ou que não tenha frase final; nenhuma fala original tirada; loja, templo, estalagem e missão continuam abrindo depois da frase final; em jogo, falar com uma pessoa de cada campanha até o fim: cada fala uma vez, todos os registros no diário, depois só a final; igual após gravar e carregar; saída 0 |
 | P307 | Quem só tem registros de diário e informações que o personagem já obteve com outra pessoa vai direto para a frase genérica de que não quer conversar | Docs com 100% dos grupos de pessoas que dão os mesmos registros ou as mesmas falas; na versão final: programa em 0 para pessoa sem novidade que ainda repita o que outra já contou; quem tem qualquer registro ou informação diferente continua contando; missão, loja e serviço nunca se fecham por isso; em jogo, esgotar uma pessoa e falar com outra do mesmo grupo: só a frase genérica, e o diário completo; saída 0 |
-| P312 | Martelo de duas mãos no jogo | Na versão final: martelo de duas mãos com dado do livro oficial (título e página), perícia certa, boneco e ícone próprios, versões mágicas em lojas ou tesouros de cada jogo da saga, texto em pt-BR; usado em jogo com foto |
 | P314 | Montar a equipe do jeito que quiser: com qualquer classe e qualquer arma dá para vencer a saga | Na versão final: por programa, para cada classe e cada perícia de arma, em cada jogo há arma que fere todo inimigo obrigatório (encanto e tipo de dano); lutas dos chefes obrigatórios vencidas em jogo por equipes feitas com as armas hoje fracas (lança, clava, bastarda, alabarda, arma única), com o save conferido |
 
 ## 💬 Aguarda decisão (3)
