@@ -1,0 +1,65 @@
+// espirito_do_trono.tph - PROTOTIPO, so em copia (telemetria, 28/12/2026): o Espirito do Destino traz ao Plano de Bolso tambem os 22 do BG1 e do Dragonspear
+// Por que: a lista dele (fatesp) tem os 46 recrutaveis, mas a area (ar4500) so sabia chamar os do BG2. Nos outros ninguem grava NOMEPartyBG2:
+// o Espirito respondia "o fio dele nao toca mais o teu", fechava a opcao, e quem ficou esperando em Athkatla nao voltava mais.
+// Agora a pergunta e "ja andou na equipe?" (vale em partida ja comecada), e a area faz o mesmo que a Coroa de Cobre faz no BG2 (ar0406, companheiros do univo_continuidade).
+// Quem ja pediu e ouviu o nao (Summoned=2) tem a opcao reaberta ao entrar na area, se a pessoa andou na equipe e esta viva.
+// Khalid, Dynaheir e Skie ficam de fora: a historia os mata. Nenhuma fala entra. Idempotente. Prova: provar_espera_trono.py
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_espirito BEGIN
+  ~Kivan~ => ~KIVANP~  ~Coran~ => ~CORANP~  ~Safana~ => ~SAFANP~  ~Ajantis~ => ~AJANTP~  ~Branwen~ => ~BRANWP~  ~Yeslick~ => ~YESLIP~
+  ~Alora~ => ~ALORAP~  ~Xan~ => ~XANP~  ~Faldorn~ => ~FALDOP~  ~Kagain~ => ~KAGAIP~  ~SharTeel~ => ~SHARTP~  ~Eldoth~ => ~ELDOTP~
+  ~Xzar~ => ~XZARP~  ~Montaron~ => ~MONTAP~  ~Tiax~ => ~TIAXP~  ~Baeloth~ => ~BAELOTHP~  ~CORWIN~ => ~BDCORWIN~  ~Glint~ => ~BDGLINT~
+  ~MKHIIN~ => ~BDMKHIIN~  ~VOGHILN~ => ~BDVOGHIL~  ~Garrick~ => ~GARRIP~  ~Quayle~ => ~QUAYLP~
+END
+
+<<<<<<<< .../uvespirito.baf
+IF
+  Global("NEWGAME_TOB","GLOBAL",0)
+  Global("%uv_n%Summoned","GLOBAL",1)
+  Global("%uv_n%SpawnPlane","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("%uv_n%SpawnPlane","GLOBAL",1)
+    CreateVisualEffect("SPPORTAL",[1999.1218])
+    Wait(2)
+    ActionOverride("%uv_n%",ChangeAIScript("",OVERRIDE))
+    ActionOverride("%uv_n%",ChangeAIScript("",CLASS))
+    ActionOverride("%uv_n%",ChangeAIScript("",RACE))
+    ActionOverride("%uv_n%",ChangeAIScript("",GENERAL))
+    ActionOverride("%uv_n%",ChangeAIScript("",DEFAULT))
+    ActionOverride("%uv_n%",SetDialog("%uv_d%"))
+    ActionOverride("%uv_n%",SetGlobal("KickedOut","LOCALS",1))
+    ActionOverride("%uv_n%",SetGlobal("bd_joined","LOCALS",0))
+    MoveGlobal("AR4500","%uv_n%",[1999.1218])
+    ActionOverride("%uv_n%",Face(S))
+END
+
+IF
+  Global("%uv_n%Summoned","GLOBAL",2)
+  Global("%uv_n%SpawnPlane","GLOBAL",0)
+  BeenInParty("%uv_n%")
+  !InPartyAllowDead("%uv_n%")
+  !Dead("%uv_n%")
+THEN
+  RESPONSE #100
+    SetGlobal("%uv_n%Summoned","GLOBAL",0)
+END
+>>>>>>>>
+
+ACTION_PHP_EACH uv_espirito AS uv_n => uv_d BEGIN
+  COPY_EXISTING - ~ar4500.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      COUNT_REGEXP_INSTANCES CASE_INSENSITIVE ~MoveGlobal("AR4500","%uv_n%"~ uv_tem
+    END
+  ACTION_IF uv_tem = 0 BEGIN
+    EXTEND_TOP ~ar4500.bcs~ ~.../uvespirito.baf~ EVALUATE_BUFFER
+  END
+END
+
+COPY_EXISTING ~fatesp.dlg~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    PHP_EACH uv_espirito AS uv_n => uv_d BEGIN
+      REPLACE_TEXTUALLY CASE_INSENSITIVE ~Global("%uv_n%PartyBG2","GLOBAL",0)~ ~!BeenInParty("%uv_n%")~
+      REPLACE_TEXTUALLY CASE_INSENSITIVE ~Global("%uv_n%PartyBG2","GLOBAL",1)~ ~BeenInParty("%uv_n%")~
+    END
+  END
+BUT_ONLY

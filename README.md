@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 139 de 300 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 139 de 307 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -273,7 +273,7 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 - **Luz e escuridão** valendo para cada raça P192 💡
 - **Escolhas que mudam o alinhamento**, com marca nas respostas P182 💡 P183 💡
 - **A mesma saga no celular:** retirada da lista P42 ➖
-- **Mais classes e feiticeiros dos livros**, o discípulo do dragão completo, monge e ladrões revistos P200 💡 P201 💡 P202 💡 P203 💡 P204 💡
+- **Mais classes e feiticeiros dos livros**, o discípulo do dragão completo, monge e ladrões revistos P200 📋 P201 💡 P202 💡 P203 💡 P204 💡
 - **Corpos à altura:** modelos para as classes novas, voo, o elemento visível no golpe, um corpo só por personagem e a equipe igual às fotografias P207 💡 P208 💡 P209 💡 P210 💡 P213 💡 P222 💡
 - **Itens das fotografias**, com o que Sarevok, Kagain e Dorn carregam P211 💡 P214 💡 P215 💡 P216 💡
 - **Palavras de feitiço:** dois pacotes, todas as vozes, com legenda; e legenda nas falas P217 💡 P218 💡 P219 💡 P220 💬 P221 💡
@@ -422,10 +422,20 @@ Ainda sem lugar nas seções acima.
 - P298 📋 Corrigir as animações de arremesso do martelo e da lança (e das outras armas de arremesso): a arma sai da mão, voa certa e volta a aparecer
 - P299 ✅ Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga
 - P300 ✅ Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma
+- P301 📋 Mod de preconceito de raça e sub-raça em toda a saga: quem fala com um drow, um duergar ou um meio-orc reage à raça, tanto se for o protagonista quanto se for alguém da equipe que está falando (exemplos dele: o protagonista bardo drow, a Astrid duergar, a Bodil meia-orc, malvista por orcs e pela maioria dos humanos). É para o final do projeto
+- P302 🔨 Toda pessoa que vem falar com a equipe vai sempre até o protagonista, em vez de parar em qualquer um que encontrar; procurar primeiro se já existe mod que faça isso
+- P303 📋 Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas
+- P304 📋 Equilibrar todas as classes e raças sem fugir das regras: nenhuma classe melhor que as outras nem obrigatória
+- P305 📋 O preconceito de raça nunca tira do personagem registro de diário, conversa, missão ou informação: só acrescenta o comentário maldoso, com base na história e no contexto do mundo
+- P306 📋 Ninguém repete a mesma frase: a cada conversa a pessoa diz o que ainda não disse, até uma frase final que mostra que não tem mais nada a contar nem registro a dar; hoje as falas saem por sorteio e é preciso insistir
+- P307 📋 Quem só tem registros de diário e informações que o personagem já obteve com outra pessoa vai direto para a frase genérica de que não quer conversar
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
 - Componente 2020: Três itens pedem a Força que a descrição deles diz
+- Componente 2030: No Trono de Bhaal, o Espírito do Destino também traz os companheiros do Baldur's Gate 1 e de Dragonspear
+- Componente 2035: Na captura do fim de Dragonspear, o que ficou no chão vai com a equipe em vez de sumir
+- Componente 2060: Quem vem conversar com a equipe vai até o protagonista, e não até o primeiro que encontrar
 
 # Por dentro do projeto
 
@@ -439,10 +449,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 300 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 154 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 307 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 157 componentes, um a um |
 
-Em números: 605 programas em Python e 2122 testes automáticos.
+Em números: 607 programas em Python e 2129 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -22,6 +22,7 @@ import provar_ida_ao_vale as ida
 from chave_jogo import K
 
 cap = cm.cap
+originais = cap.fases  # antes de o main() trocar
 ev, FAMILIAR, CHEGA, CONSERTO = cap.r.eval_, 3, "BD0103", ("bd0103.bcs", "pdialog.2da")
 
 
@@ -30,7 +31,10 @@ FECHA = "if optionsScreen and e:GetActiveEngine() == optionsScreen then e:Select
 
 
 def fases():
-    fs = cm.fases()
+    """a partida da captura da EET, em Candlekeep (e de la que a cena sai), com as duas mortes junto da ultima ordem antes do save"""
+    fs = originais()
+    i = next(i for i, x in enumerate(fs) if "uvQuem('dois')" in x[2])
+    fs[i] = (5000, True, fs[i][2] + " " + " ".join(ev(f'Kill("{q}")') for q in cm.MARCA))
     i = next(i for i, x in enumerate(fs) if "K#TELBGT" in x[2])
     return [*fs[:i], (55000, True, ev("StartCutSceneMode()") + " " + ev('StartCutScene("BDSODTRN")')), *fs[i + 1:]]
 

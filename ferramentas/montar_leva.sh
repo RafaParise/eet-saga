@@ -18,7 +18,7 @@ for d in $VELHOS; do
   mkdir -p "$SSD" || { echo "PAROU: SSD Kodak fora"; exit 1; }
   [ ! -e "$SSD/$d.tar" ] || { echo "PAROU: $SSD/$d.tar ja existe"; exit 1; }
   tar -cf "$SSD/$d.tar" -C "$B" "$d" && sync -f "$SSD/$d.tar" && tar -df "$SSD/$d.tar" -C "$B" || { echo "PAROU: a copia de $d nao confere; nada saiu daqui"; exit 1; }
-  rm -rf -- "${B:?}/$d"; echo "$(date +%T) $d no SSD, conferida; livres: $(livre) GB"
+  chmod -R u+w -- "${B:?}/$d"; rm -rf -- "${B:?}/$d"; echo "$(date +%T) $d no SSD, conferida; livres: $(livre) GB"
 done
 [ $sim = 0 ] || { echo "montaria de ${DE:-$HOME/Jogos/_prova-1980} com: $*"; exit 0; }
 [ "${SO_ESPACO:-0}" = 0 ] || exit 0

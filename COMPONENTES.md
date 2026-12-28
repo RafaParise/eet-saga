@@ -170,3 +170,6 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2000 | Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga |
 | 2010 | Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar |
 | 2020 | Três itens pedem a Força que a descrição deles diz |
+| 2030 | No Trono de Bhaal, o Espírito do Destino também traz os companheiros do Baldur's Gate 1 e de Dragonspear |
+| 2035 | Na captura do fim de Dragonspear, o que ficou no chão vai com a equipe em vez de sumir |
+| 2060 | Quem vem conversar com a equipe vai até o protagonista, e não até o primeiro que encontrar |

@@ -11,7 +11,7 @@ W() { (cd "$C" && ./weidu univo_eet/univo_eet.tp2 --game . --noautoupdate --no-e
 posto() { grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$1 " "$C/WeiDU.log"; }
 # Cada um destes le o que o anterior JA instalou: um por chamada, nesta ordem (25/12: 975 e 980 na mesma chamada davam 21 magias a menos).
 # Pedir um refaz tambem os que vem depois dele: o --force-install deixa no lugar velho o que ja estava posto, e o 985 ficava ANTES do 977 (25/12).
-ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1370 1290 1300 1350 1250 1200 1160 1310 1320 1330 1340 1380 1390 1400 1410 1420 1430 1440 1450 1460 1470 1480 1490 1510 1530 1540 1570 1560 1590 1600 1630 1550 1580 1620 1680 1360 1650 1640 1660 1720 1610 1700 1710 1730 1740 1750 1760 1770 1780 1790 1810 1820 1830 1800 1840 1850 1860 1870 1880 1890 1900 1910 1920 1930 1940 1950 1960 1980 1970 2000 1990 2010 2020 1690"  # 1690 fecha os roteiros. 1610 depois de todos os que mexem em ficha: elas saem do jogo como ele esta na hora. 1360 logo antes: le o UVFBB do 990, as cancoes do 1100 e as conversas ja mexidas (26/12: antes de todos, parou a montagem)
+ORDEM="975 977 980 985 990 995 1000 1010 1020 1030 1040 1050 1060 1070 1080 1090 1100 1110 1120 1130 1140 1150 1170 1175 1180 1190 1210 1230 1240 1260 1270 1280 1370 1290 1300 1350 1250 1200 1160 1310 1320 1330 1340 1380 1390 1400 1410 1420 1430 1440 1450 1460 1470 1480 1490 1510 1530 1540 1570 1560 1590 1600 1630 1550 1580 1620 1680 1360 1650 1640 1660 1720 1610 1700 1710 1730 1740 1750 1760 1770 1780 1790 1810 1820 1830 1800 1840 1850 1860 1870 1880 1890 1900 1910 1920 1930 1940 1950 1960 1980 1970 2000 1990 2010 2020 2030 2035 2060 1690"  # 1690 fecha os roteiros. 1610 depois de todos os que mexem em ficha: elas saem do jogo como ele esta na hora. 1360 logo antes: le o UVFBB do 990, as cancoes do 1100 e as conversas ja mexidas (26/12: antes de todos, parou a montagem)
 if [ "${1:-}" = --tirar ]; then
   fora=(); lista=$(cat "$C/univo_eet/postos.txt" 2>/dev/null)
   # --tirar --de-cima: so os postos DEPOIS da pintura de item e da bolsa. Tirar a pintura com eles por cima repunha os ~20, duas vezes (13 min cada, 27/12); tirar os de baixo com a pintura posta a repunha (19 min)
@@ -39,7 +39,8 @@ instala() {
   python3 "$AQUI/ferramentas/textos_convertidos.py" "$C" --conferir || { echo "um mod perdeu os textos ao ser reposto"; return 1; }
   return $r
 }
-[ ${#resto[@]} -eq 0 ] || instala "${resto[@]}" || exit 1
+# repor um componente de baixo (690, 830...) tira e repoe os mods acima dele e desfaz o que os nossos scripts gravaram por cima: refaz aqui, antes do 975 em diante (28/12)
+[ ${#resto[@]} -eq 0 ] || { instala "${resto[@]}" && bash "$AQUI/ferramentas/ajustes_da_pilha.sh" "$C"; } || exit 1
 [ ${#tirar[@]} -eq 0 ] || W "${tirar[@]}" > ~/.cache/eet-audit/weidu-$(basename "$C")-tirar.log 2>&1 || { echo "nao tirou: ${tirar[*]}"; exit 1; }
 for n in ${em_ordem[@]+"${em_ordem[@]}"}; do
   case $n in  # os numeros livres e os pares valem so para esta instalacao: geram-se na hora, com ele e os de depois ja tirados
@@ -63,6 +64,7 @@ for n in ${em_ordem[@]+"${em_ordem[@]}"}; do
     1720) rm -rf -- "$C/univo_eet/emboscadas"; python3 "$HOME/Projetos/univo-core/entregas-eet/emboscadas_montar.py" montar "$C" "$C/univo_eet/emboscadas" || exit 2;;
     1760) rm -rf -- "$C/univo_eet/livros"; python3 "$AQUI/ferramentas/livros_da_saga.py" "$C" --montar "$C/univo_eet/livros" || exit 2;;
     1800) rm -rf -- "$C/univo_eet/desarme"; python3 "$AQUI/ferramentas/desarme.py" montar "$C" "$C/univo_eet/desarme" || exit 2;;
+    2060) rm -rf -- "$C/univo_eet/protagonista"; python3 "$AQUI/ferramentas/conversa_ao_protagonista.py" montar "$C" "$C/univo_eet/protagonista" || exit 2;;
     1870) python3 "$AQUI/ferramentas/guardas_das_fadas.py" "$C" "$AQUI/mods/univo_eet/lib/encanto_das_fadas.tph" "$C/univo_eet/lib/encanto_das_fadas.tph" || exit 2;;
     1610) rm -rf -- "$C/univo_eet/salvaguarda"; mkdir -p "$C/univo_eet/salvaguarda"; python3 "$HOME/Projetos/univo-core/entregas-eet/salvaguarda_bhaal.py" montar "$C" "$C/univo_eet/salvaguarda" || exit 2;;
     980) python3 "$AQUI/ferramentas/kits_iwd2.py" "$C" --dominios "$C/univo_eet/lib/dominios_dados.tpa" || exit 2;;
