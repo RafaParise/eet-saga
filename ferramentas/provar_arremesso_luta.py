@@ -62,7 +62,7 @@ def fases(lista, ms=0):  # a funda erra mais: em 9 s nao acertou nenhuma (27/12)
             out += (tira(na_mao) if na_mao else []) + da(item, "SLOT_AMMO" if lancador else "SLOT_WEAPON", 40)
             na_mao = item
         out += [(800, E(f'ActionOverride(Player1,CreateCreature("{alvo}",[{x + 90}.{y}],0))')), (500, E(f'ActionOverride("{EU}",AttackReevaluate("{alvo}",3000))')), (400, E(f"MoveViewPoint([{x}.{y}],INSTANT)")),
-                (ms or (24000 if t == "b" else 9000), f"uvLog('luta {i}.')"), (300, E(f'ActionOverride("{EU}",ClearActions(Myself))')), (700, E(f'ActionOverride("{alvo}",JumpToPoint([{pn.LONGE}]))'))]
+                (ms or (24000 if t == "b" else 18000 if _caso == "comum" else 9000), f"uvLog('luta {i}.')"), (300, E(f'ActionOverride("{EU}",ClearActions(Myself))')), (700, E(f'ActionOverride("{alvo}",JumpToPoint([{pn.LONGE}]))'))]
     return out + [(3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
 
@@ -103,7 +103,7 @@ def main(argv=None):
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--tipos", default="".join(TIPOS), help="letras dos tipos a jogar (a x m l d b f v)")
-    ap.add_argument("--ms", type=int, default=0, help="tempo de tiro em cada alvo (de fabrica 9000; a funda, 24000)")
+    ap.add_argument("--ms", type=int, default=0, help="tempo de tiro em cada alvo (de fabrica 9000; a comum, 18000: em 9 s da para dois ou tres tiros, e em 28/12 a azagaia errou todos; a funda, 24000)")
     a = ap.parse_args(argv)
     a.copia, lista = a.copia.resolve(), alvos(a.tipos)
     if not a.so_comparar:

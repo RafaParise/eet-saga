@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Luta de arremesso: 18 s para a arma comum
 - Fala de andamento triada
 - P276: silêncio, ilusão, pergaminho do ladrão e velocidade por raça com medida
 - 690: os 47 de outros mods voltam e a geracao não os perde mais
