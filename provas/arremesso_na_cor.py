@@ -5,7 +5,7 @@ De fabrica os tiros AXE, DAGGER e SPEAR tem uma cor so para todas as armas, e tr
 Na mao: lamina no lugar 21 e cabo no 20 (efeito 7). No ar: machado lamina 0x124 e cabo 0x128; adaga lamina 0x129 e cabo 0x128; lanca ponta 0x124 e haste 0x128.
 Cinco itens usam os tiros "em chamas" 29 (adaga) e 34 (dardo), sem nome no PROJECTL.IDS: em jogo nada aparece no ar. SEM_DESENHO diz o tiro com arquivo que entra no lugar. O 14 (besta), da mesma familia, aparece com fumaca e fica como esta.
 Cada par de cores ganha um tiro proprio, copia do que a arma ja usava, com as mesmas imunidades (83) e devolucoes (197). Martelo (tiros PSHAMM do Thrown Hammers): o desenho tem paleta fixa, entao cada par de cores ganha um .bam repintado, com o nome do tiro. Os oito Z0HAMT ficam no martelos_do_norte.tph.
-Dardo: nao aparece na mao; se o item tiver os lugares 21 e 20 (os do P300 nascem com eles), voa nessas cores, tambem quando o tiro copiado tem desenho de virote (1DART02). Quem nao tem fica como esta.
+Dardo: nao aparece na mao; se o item tiver os lugares 21 e 20 (os do P300 nascem com eles), voa inteiro na cor do 21 (em jogo, com o cabo marrom, fogo e acido saiam iguais), tambem quando o tiro copiado tem desenho de virote (1DART02). Quem nao tem fica como esta.
 Uso: python3 arremesso_na_cor.py JOGO SAIDA.tph      so le o jogo; os .bam dos martelos vao para a pasta bam ao lado do .tph. Saida 0 = gerou; diz o que ficou fora
 """
 import struct
@@ -25,6 +25,7 @@ CABO = {32: 8, 72: 7, 78: 6, 88: 5, 95: 4, 151: 3, 154: 2, 156: 1}
 NORTE = {f"Z0HAMT{n}" for n in ("01", "02", "03", "04", "05", "06", "08", "10")}
 # tiro do motor sem desenho -> {arma: (.pro que serve de molde, desenho)}; 1DAGG12 = rastro de fogo do Dente de Fogo de fabrica
 SEM_DESENHO = {29: {"Z0DAGG81": ("1DAGG12", "DAGGER"), "Z0DAGGPF": ("DAGGER", "DAGGER")}, 34: {n: ("1DAGG12", "DART") for n in ("UDART3A", "UDART5A", "Z0DART97")}}
+NEUTRO = {29: ("DAGGER", "DAGGER"), 34: ("DART", "DART")}  # arma fora da lista e sem irma de mesmas cores
 TROCA = {"DART"}  # desenho errado que se corrige junto; os outros (raio, acido) ficam
 
 
@@ -41,8 +42,8 @@ def cores(b):
 
 def armas(j):
     """({item: (tiro, molde, desenho novo, ((byte, cor), ...))}, {item: motivo de ficar fora})"""
-    ids, sim, fora = f.projeteis(j), {}, {}
-    for n in j.nomes(f.cb.ITM):
+    ids, sim, fora, itens = f.projeteis(j), {}, {}, set(j.nomes(f.cb.ITM))
+    for n in sorted(itens):
         b = j.pega(n, f.cb.ITM)
         if len(b) < 0x72 or n in NORTE:
             continue
@@ -53,9 +54,13 @@ def armas(j):
         ts = sorted({struct.unpack_from("<H", b, oa + 56 * i + 0x2A)[0] for i in range(na) if b[oa + 56 * i] == 2})
         if not ts:
             continue
-        if n in SEM_DESENHO.get(ts[0], {}):
+        c = cores(b)
+        if ts[0] in SEM_DESENHO:  # a EET copia itens do Norte com outro nome (UVJ...): a copia segue o original de mesmas cores
+            quem = SEM_DESENHO[ts[0]]
+            molde, bam = quem.get(n) or next((q for m, q in quem.items() if m in itens and cores(j.pega(m, f.cb.ITM)) == c), NEUTRO[ts[0]])
+            sim[n] = ts[0], molde, bam, ((VOO[mao][1], c[21]), (VOO[mao][2], c[20])) if mao == "DD" and {20, 21} <= set(c) else ()
             continue
-        c, p = cores(b), pro(j, ids.get(ts[0]))
+        p = pro(j, ids.get(ts[0]))
         ve = p[0x104:0x10C].split(b"\0")[0].decode("latin1").upper()
         if mao == "WH":
             if len(ts) > 1 or not ve.startswith("PSHAMM") or not {20, 21} <= set(c):
@@ -70,14 +75,8 @@ def armas(j):
             fora[n] = f"tiro {ts}, desenho {ve or 'do motor'}"
         elif not {20, 21} <= set(c):
             fora[n] = "sem cor na mao"
-        elif not (ve == bam and p[lam] == c[21] and p[cabo] == c[20]):
-            sim[n] = ts[0], ids[ts[0]], bam, ((lam, c[21]), (cabo, c[20]))
-    for t, quem in SEM_DESENHO.items():
-        for n, (molde, bam) in quem.items():
-            if n in j.nomes(f.cb.ITM):
-                b = j.pega(n, f.cb.ITM)
-                mao, c = b[0x22:0x24].decode("latin1").upper(), cores(b)
-                sim[n] = t, molde, bam, ((VOO[mao][1], c[21]), (VOO[mao][2], c[20])) if mao == "DD" else ()
+        elif not (ve == bam and p[lam] == c[21] and p[cabo] == c[21 if mao == "dardo" else 20]):
+            sim[n] = ts[0], ids[ts[0]], bam, ((lam, c[21]), (cabo, c[21 if mao == "dardo" else 20]))  # a ponta do dardo so usa os tons quase brancos: a cor aparece no cabo
     return sim, fora
 
 

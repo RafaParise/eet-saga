@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import provar_cena_chegada as c  # noqa: E402
 
-JOGO = Path.home() / "Jogos/_prova-p167b"
+JOGO = Path.home() / "Jogos/_prova-p169"
 S = f"INFO: x={c.SABE}\n"
 VIVO = "UVREF vivo 1\nUVREF vivo 2\n"
 

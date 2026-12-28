@@ -252,3 +252,36 @@ def test_cala_ao_chegar_e_nunca_depois():
     fs = [x for _, x in pe.fases("AR1000", postos, gente, [], {"nalia"}, set(), {q: [q] for q in gente}, antes=antes)]
     vai = next(i for i, x in enumerate(fs) if "uvC:MoveToArea('AR1000')" in x)
     assert not any("SetNumTimesTalkedTo" in x for x in fs[vai:])
+
+
+def test_quem_nao_parou_de_ir_embora_perde_a_ordem_de_entrar(tmp_path):
+    """27/12/2026, iwd1: o Cernd ia embora, a prova desistiu de esperar e mandou entrar mesmo assim; ele ganhou a vaga ja sem mapa e o jogo caiu em CGameSprite::Select"""
+    luajit = shutil.which("luajit")
+    if not luajit:
+        pytest.skip("sem luajit")
+    (tmp_path / "t.lua").write_text("""
+relogio, log, mandou, lido, uvN, uvQ, uvDito = 1000, {}, {}, {}, 10, 0, 0
+game = {GetCharacterOverflowCount = function() return 0 end}
+function Infinity_GetClockTicks() return relogio end
+function Infinity_IsMenuOnStack() return false end
+function Infinity_GetNumCharacters() return 1 end
+function Infinity_GetPortraitTooltip() return 'Abdel\\n12/12' end
+function uvLe(n) return lido[n] or 0 end
+function uvLog(t) log[#log + 1] = t end
+function uvA(t) mandou[#mandou + 1] = t end
+""" + pe.AJUDA + """
+function entrou(nome) for _, t in ipairs(mandou) do if t == 'ActionOverride("' .. nome .. '",JoinParty())' then return true end end return false end
+local function nada() end
+uvGente = {{nome = 'cernd', nomes = {'Cernd'}, vem = nada}, {nome = 'viconia', nomes = {'Viconia'}, vem = nada}}
+uvChama('dois', {'cernd', 'viconia'})
+lido.UVLviconia = 99                                        -- a Viconia respondeu; o Cernd nao
+assert(uvAnda(true)) relogio = relogio + 20001 assert(not uvAnda(true)) uvAnda(false)
+uvJunta(true)
+assert(entrou('viconia') and not entrou('cernd'))
+for _, t in ipairs(mandou) do assert(not t:find('cernd",LeaveParty')) end
+assert(table.concat(log, '|'):find('dispensada entra cernd', 1, true) and not uvDaVez().cernd and uvDaVez().viconia)
+mandou, lido.UVLcernd = {}, 99                              -- na ordem seguinte ele ja parou: volta a valer
+uvChama('entra', {'cernd'}) assert(not uvAnda(true)) uvJunta(false) assert(entrou('cernd') and uvDaVez().cernd)
+""")
+    subprocess.run([luajit, tmp_path / "t.lua"], check=True)
+    assert "cernd" in pe.ler_puladas(["bloco0", "dispensada entra cernd"])[1]

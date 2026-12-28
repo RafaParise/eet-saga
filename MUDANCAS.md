@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Leva parada por disco: montar_leva.sh mede também os metadados do btrfs
+- Montar_leva.sh: abre espaço com cópia conferida, espera memória e monta a leva; os 16 corpos saem antes e voltam no fim
+- Troca do lanaçdor só na lista certa; registro do Univo de 27/12 e queda da _prova-tel8
 - Correcoes_tlk: tira de so_se_houver a troca que o Univo pôs em duas listas (18a9254)
 
 ## 27/12/2026

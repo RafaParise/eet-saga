@@ -36,6 +36,7 @@ def test_arremesso(j, por_tipo):
     assert len(todos) >= 63 and todos <= set(sim) and not todos & set(fora)
     for n in todos:
         assert elemento(n) in (None, sim[n][3][0][1]), n
+        assert n not in por_tipo[24] or {c for _, c in sim[n][3]} == {elemento(n)}, n  # dardo: o corpo inteiro na cor
 
 
 def test_bala(por_tipo):
@@ -53,3 +54,12 @@ def test_flecha_e_seta(j, por_tipo):
         for n in por_tipo[tipo]:
             assert c[n] and (not c[n][3] or c[n][2] == elemento(n)), n  # sem tiro novo = o tiro ja tem a cor do elemento (fogo, gelo, acido)
             assert c[n][3] or c[n][0] not in f.COMUNS, n
+
+
+def test_copia_de_arma_sem_desenho_segue_o_original(j):
+    """a EET copia os itens do Norte com nome UVJ...: a adaga de tiro invisivel copiada tem de aparecer no ar igual a original"""
+    sim, itens = a.armas(j)[0], j.nomes(f.cb.ITM)
+    com = {n for n in itens if len(b := j.pega(n, f.cb.ITM)) > 0x72 and any(struct.unpack_from("<H", b, struct.unpack_from("<I", b, 0x64)[0] + 56 * i + 0x2A)[0] in a.SEM_DESENHO for i in range(struct.unpack_from("<H", b, 0x68)[0]))}
+    copias = {n for n in com if n.startswith("UVJ")}
+    assert com <= set(sim) and len(copias) >= 2
+    assert all(any(sim[c] == sim[o] for o in ("Z0DAGG81", "Z0DAGGPF")) for c in copias)

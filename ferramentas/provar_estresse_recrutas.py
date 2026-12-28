@@ -137,7 +137,7 @@ function uvAnda(volta)  -- true = ainda ha quem nao respondeu: a fase volta para
   for _, g in ipairs(uvVez) do
     if g.sinal and not uvDentro(g.nome, g.nomes) and uvLe('UVL' .. g.nome) < g.sinal then
       g.desde = g.desde or Infinity_GetClockTicks()
-      if Infinity_GetClockTicks() - g.desde > 20000 then uvLog('nao parou ' .. g.nome) g.sinal = nil
+      if Infinity_GetClockTicks() - g.desde > 20000 then uvLog('nao parou ' .. g.nome) g.sinal, g.desistiu = nil, true
       else
         espera = true
         if Infinity_GetClockTicks() - g.pediu > 2500 then uvPede(g) end
@@ -160,7 +160,7 @@ function uvChama(o, plano)
     local g = uvAcha(false, nome, usados)
     if g then
       usados[g.nome] = true
-      uvVez[#uvVez + 1] = g
+      uvVez[#uvVez + 1], g.desistiu = g, nil
       uvLog('ordem ' .. o .. ' ' .. g.nome)
       uvPede(g)
     else uvLog('dispensada entra ' .. nome) end
@@ -168,13 +168,14 @@ function uvChama(o, plano)
 end
 function uvJunta(vaivem)
   for _, g in ipairs(uvVez) do
-    if uvDentro(g.nome, g.nomes) then uvLog('dispensada entra ' .. g.nome) else
+    -- quem nao parou ainda esta indo embora: a ordem de entrar ia para tras da saida, e ele ganhava a vaga ja sem mapa (Cernd, iwd1, 27/12)
+    if g.desistiu or uvDentro(g.nome, g.nomes) then uvLog('dispensada entra ' .. g.nome) else
       uvA('ActionOverride("' .. g.nome .. '",JoinParty())')
       if vaivem then uvA('ActionOverride("' .. g.nome .. '",LeaveParty())') end
     end
   end
 end
-function uvDaVez() local q = {} for _, g in ipairs(uvVez) do q[g.nome] = g.nomes end return q end
+function uvDaVez() local q = {} for _, g in ipairs(uvVez) do if not g.desistiu then q[g.nome] = g.nomes end end return q end
 function uvManda(nome)
   uvSaindo = uvAcha(true, nome, {})
   if not uvSaindo then uvLog('dispensada sai ' .. nome) return end

@@ -30,6 +30,10 @@ p "pintura de item, gerar" python3 "$E/gerar_pintura_item.py" montar "$C"
 p "pintura de item" mod univo_item
 p "pintura de bolsa, gerar" python3 "$E/gerar_pintura_bolsa.py" montar "$C"
 p "pintura de bolsa" mod univo_bolsa
+# a pasta na copia diz que ela ja os teve; o refazer_candidata.sh os tira antes de mexer na interface (28/12)
+if [ -d "$C/univo_modelos" ] && ! grep -qi '^~univo_modelos/univo_modelos.tp2~ #0 #0 ' "$C/WeiDU.log"; then
+  p "16 corpos (P104)" python3 "$E/modelos_por_cima.py" instalar "$C" --aplicar
+fi
 fi
 for _ in $(seq 180); do pgrep -x weidu > /dev/null || break; sleep 5; done # o corrigir_textos.py recusa com WeiDU de outra sessao aberto (parou a de 25/12, 21h53)
 p "textos" python3 "$F/corrigir_textos.py" "$C" --aplicar

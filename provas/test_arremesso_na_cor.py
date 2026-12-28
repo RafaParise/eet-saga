@@ -82,7 +82,7 @@ def test_dardo_novo_com_as_duas_cores_entra(j, monkeypatch):
     b += efeito(21, 80) + efeito(20, 57)
     pega = j.pega
     monkeypatch.setattr(j, "pega", lambda nome, tipo: bytes(b) if nome == "Z0DART96" else pega(nome, tipo))
-    assert a.armas(j)[0]["Z0DART96"] == (35, "DART", "DART", ((0x124, 80), (0x128, 57)))
+    assert a.armas(j)[0]["Z0DART96"] == (35, "DART", "DART", ((0x124, 80), (0x128, 80)))
 
 
 def test_nenhum_arremesso_fica_com_tiro_sem_desenho(j):
