@@ -14,6 +14,7 @@ import struct
 import sys
 from pathlib import Path
 
+import mesma_data as md
 import provar_ida_ao_vale as t
 import roteiro_consertado as rc
 import provar_compra as co  # noqa: E402
@@ -147,7 +148,7 @@ def main(argv=None):
         tph = a.destino / "bau.tph"
         tph.write_text("OUTER_SPRINT uv_bau_nome ~Baú do Luth~\n" + (LIB / "bau.tph").read_text(encoding="utf-8"), encoding="utf-8")
         novos = {n: b for n, (b, _t) in rc.consertar(a.copia, tph, (), outros=("uvbau1.sto", "uvbau2.sto"), juntos=("bag04.sto",)).items()}
-        original = menu.read_bytes()
+        original = md.le(menu)
         try:
             for n, b in novos.items():
                 (ov / n).write_bytes(b)
@@ -155,7 +156,7 @@ def main(argv=None):
             menu.write_bytes(t.r.gancho(original.decode("utf-8"), co.GANCHOS).encode("utf-8"))
             v.partida(a.copia, a.destino / "partida", base, "uvN=1", (v.ABRE + PASSOS).split(), ["--sem-depuracao"])
         finally:
-            menu.write_bytes(original)
+            md.devolve(menu, original)
             alvo.unlink(missing_ok=True)
             for n in novos:
                 (ov / n).unlink(missing_ok=True)

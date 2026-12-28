@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mesma_data as md  # noqa: E402
 import convidados  # noqa: E402
 from chave_jogo import K  # noqa: E402
 import provar_desarme as des  # noqa: E402
@@ -239,11 +240,11 @@ def proibir(copia, nome="spwi112"):
     """P276: o Projetil Magico proibido a todo mago especialista, para ver se quem JA o sabe ainda lanca; devolve quem desfaz"""
     pasta = copia / "override"
     achado = next((x for x in pasta.iterdir() if x.name.lower() == f"{nome}.spl"), None)
-    antes = achado.read_bytes() if achado else K(copia).pega(nome.upper(), 0x3EE)
+    antes = md.le(achado) if achado else K(copia).pega(nome.upper(), 0x3EE)
     onde, b = achado or pasta / f"{nome}.spl", bytearray(antes)
     struct.pack_into("<I", b, 0x1E, struct.unpack_from("<I", b, 0x1E)[0] | 0x3FC0)
     onde.write_bytes(b)
-    return lambda: onde.write_bytes(antes) if achado else onde.unlink(missing_ok=True)
+    return lambda: md.devolve(onde, antes) if achado else onde.unlink(missing_ok=True)
 
 
 def jogar(a):

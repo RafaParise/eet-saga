@@ -18,6 +18,7 @@ from pathlib import Path
 
 EET = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"
 sys.path.insert(0, str(EET))
+import mesma_data as md  # noqa: E402
 import convidados  # noqa: E402
 import provar_familiar as p  # noqa: E402
 import provar_reforma as r  # noqa: E402
@@ -180,7 +181,7 @@ def main(argv=None):
         os.environ["UVABRIU_SO"] = str(a.so.resolve() if a.so else convidados.compilar())
         spl = a.copia / "override" / f"{PEDACOS}.SPL"
         menu = a.copia / "override" / "ui.menu"
-        original = menu.read_bytes()
+        original = md.le(menu)
         try:
             if a.veu:
                 menu.write_bytes(escurece(original.decode("utf-8")).encode("utf-8"))
@@ -188,7 +189,7 @@ def main(argv=None):
                 spl.write_bytes(magia(a.sem_corpo))
             p.jogar(a, lua(a.sem_corpo), passos(a.sem_corpo), 5)
         finally:
-            menu.write_bytes(original)
+            md.devolve(menu, original)
             if a.sem_corpo:
                 spl.unlink(missing_ok=True)
     registro = a.destino / "partida" / "jogo.log"

@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
+import mesma_data as md  # noqa: E402
 import emboscadas_montar as em  # noqa: E402
 import encontros_montar as m  # noqa: E402
 import prova_rapida as p  # noqa: E402
@@ -140,7 +141,7 @@ def main(argv=None):
             e.partida(can.BASE, bases[n], q, nv)
         ja = {x.name.lower(): x for x in over.iterdir()}
         onde = {ja.get(n, over / n): b for n, b in novos.items()}
-        antes = {x: x.read_bytes() for x in onde if x.exists()}
+        antes = {x: md.le(x) for x in onde if x.exists()}
         try:
             for x, b in onde.items():
                 x.write_bytes(b)
@@ -148,7 +149,7 @@ def main(argv=None):
                         base=bases, ganchos=p.CAPITULO, juntos=1, prazo=900)
         finally:
             for x in onde:
-                x.write_bytes(antes[x]) if x in antes else x.unlink(missing_ok=True)
+                md.devolve(x, antes[x]) if x in antes else x.unlink(missing_ok=True)
         for n in casos:
             print(n, *(x for x in r[n] if x.startswith(("ERRO", "fim", "nao veio"))))
     fonte = pb.Montado(o.montado, o.copia) if o.montado else Leitor(o.copia)

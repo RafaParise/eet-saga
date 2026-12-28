@@ -19,6 +19,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import mesma_data as md
 import provar_talentos as pt
 
 p, v, mm, r, E, pr = pt.p, pt.v, pt.mm, pt.r, pt.E, pt.pr
@@ -165,7 +166,7 @@ def main(argv=None):
         o.destino.mkdir(parents=True, exist_ok=True)
         over = o.copia / "override"
         bcs = next(x for x in over.iterdir() if x.name.lower() == "baldur.bcs")
-        original = bcs.read_bytes()
+        original = md.le(bcs)
         if b"UVMA" in original:
             sys.exit(f"{bcs} ja tem o espelho de uma prova que morreu: devolver antes")
         guarda = o.destino / "BALDUR.BCS.original"
@@ -185,7 +186,7 @@ def main(argv=None):
                     if y.startswith(("ERRO", "nao")):
                         print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)
         finally:
-            bcs.write_bytes(original)
+            md.devolve(bcs, original)
             for n in (*MAGIAS, "uvescaj.cre"):
                 (over / n).unlink(missing_ok=True)
     js = list(julgar(o.destino, casos))

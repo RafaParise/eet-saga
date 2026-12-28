@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
 
+import mesma_data as md  # noqa: E402
 import provar_cenas_presas as cp  # noqa: E402
 import provar_dois_convidados as dois  # noqa: E402
 import provar_familiar as fam  # noqa: E402
@@ -163,12 +164,12 @@ def jogar(a, texto, roteiro):
     origem = a.base if any(p.name.lower() == "baldur.sav" for p in a.base.iterdir()) else pp.v.ultimo(a.base)
     shutil.rmtree(a.destino, ignore_errors=True)
     shutil.copytree(origem, base)
-    original = menu.read_bytes()
+    original = md.le(menu)
     troca = {}
     for quais, tph in getattr(a, "consertos", (IDADE,)) if a.consertado else ():
         troca |= cp.consertados(a.copia, quais, tph)
     onde = {n: next(p for p in (a.copia / "override").iterdir() if p.name.lower() == n) for n in troca}
-    velhos = {n: p.read_bytes() for n, p in onde.items()}
+    velhos = {n: md.le(p) for n, p in onde.items()}
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     try:
         for n, d in troca.items():
@@ -177,9 +178,9 @@ def jogar(a, texto, roteiro):
         menu.write_bytes(pp.r.gancho(original.decode("utf-8")).encode("utf-8"))
         pp.v.partida(a.copia, a.destino / "partida", base, "uvN=1", roteiro, ["--sem-depuracao"])
     finally:
-        menu.write_bytes(original)
+        md.devolve(menu, original)
         for n, d in velhos.items():
-            onde[n].write_bytes(d)
+            md.devolve(onde[n], d)
         alvo.unlink(missing_ok=True)
     return 0
 

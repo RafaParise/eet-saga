@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Mesma_data.py: devolve a data dos arquivos que as provas trocam e devolvem
+- Provar_gatilhos_iwd: devolve também a data do arquivo (a impressão digital a olha)
 - Luta de arremesso: 18 s para a arma comum
 - Fala de andamento triada
 - P276: silêncio, ilusão, pergaminho do ladrão e velocidade por raça com medida

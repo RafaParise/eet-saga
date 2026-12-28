@@ -14,6 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import mesma_data as md
 import provar_ida_ao_vale as t
 
 sys.path.insert(0, str(Path(__file__).with_name("univo_vidente")))
@@ -147,13 +148,13 @@ def main(argv=None):
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, na_copia(a.copia, Path(tmp) / "jogo"):
             a.base = heroi_de_nivel(a.base, Path(tmp) / "base")
             tela = next(z for z in (a.copia / "override").iterdir() if z.name.lower() == "ui.menu")
-            velho = tela.read_bytes()
+            velho = md.le(tela)
             try:
                 if a.menu:
                     tela.write_bytes(com_menu(velho.decode("utf-8"), a.menu.read_text(encoding="utf-8")).encode("utf-8"))
                 t.p.jogar(a, lua(a.caso), passos(a.caso), 4)
             finally:
-                tela.write_bytes(velho)
+                md.devolve(tela, velho)
     log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
     x = {n: ler(s) for n in ("antes", "depois") if (s := t.v.ultimo(a.destino / "partida" / n))}
     for n, z in x.items():

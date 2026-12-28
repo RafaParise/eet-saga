@@ -89,20 +89,22 @@ def nomeados(copia, l, bichos):
     try:
         for n in bichos:
             arq = l.over.get(f"{n}.cre") or copia / "override" / f"{n}.cre"
-            antes[arq] = arq.read_bytes() if arq.exists() else None
+            antes[arq] = (arq.read_bytes(), arq.stat().st_mtime_ns) if arq.exists() else None
             b = bytearray(l.ler(n, "cre"))
             b[0x280:0x2A0] = nome_de(n).encode().ljust(32, b"\0")
             troca_arquivo(arq, bytes(b))
         yield
     finally:
         for arq, d in antes.items():
-            troca_arquivo(arq, d) if d is not None else arq.unlink(missing_ok=True)
+            troca_arquivo(arq, *d) if d is not None else arq.unlink(missing_ok=True)
 
 
-def troca_arquivo(arq, dados):
-    """arquivo novo no lugar do velho: a copia pode dividir o disco com o jogo"""
+def troca_arquivo(arq, dados, data=None):
+    """arquivo novo no lugar do velho: a copia pode dividir o disco com o jogo; data = a de antes, que a impressao digital olha (28/12)"""
     tmp = arq.with_name(arq.name + ".uv")
     tmp.write_bytes(dados)
+    if data:
+        os.utime(tmp, ns=(data, data))
     os.replace(tmp, arq)
 
 

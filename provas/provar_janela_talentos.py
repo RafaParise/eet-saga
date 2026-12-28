@@ -16,6 +16,7 @@ import struct
 import sys
 from pathlib import Path
 
+import mesma_data as md
 import provar_talentos_dados as d
 
 p, E, g = d.p, d.E, d.g
@@ -220,7 +221,7 @@ def main(argv=None):
         sys.exit("so em copia _prova-*")
     if not a.so_comparar:
         menu = next(x for x in (copia / "override").iterdir() if x.name.lower() == "ui.menu")
-        original, ps = menu.read_bytes(), passos()
+        original, ps = md.le(menu), passos()
         for caso in [y for x in casos for y in ((x, "volta") if x == "tudo" else (x,))]:
             base = a.seis if caso in ("ordem", "morre") else ultima(destino / "tudo/s1") if caso == "volta" else provar_boo.base_bg2(destino / "_base-bg2/000000007-Prova") if caso == "bg2" else p.BASE
             if base is None:
@@ -232,7 +233,7 @@ def main(argv=None):
                 for y in p.rodar(copia, destino, {caso: FASES[caso]}, {caso: ps[caso]}, base=base, juntos=1, extra=pc.AJUDA if caso in AREAS else "")[caso]:
                     print(f"  {caso}: {y}", flush=True)
             finally:
-                menu.write_bytes(original)
+                md.devolve(menu, original)
     js = list(julgar(destino, casos))
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRADO'} {z}" for ok, z in js), sep="\n")
     return 2 if any(ok is None for ok, _ in js) else int(not all(ok for ok, _ in js))
