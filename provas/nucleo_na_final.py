@@ -17,6 +17,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import provas_da_final
+
 AQUI = Path(__file__).resolve().parent
 SAIDAS = Path(os.environ.get("NUCLEO_FINAL") or Path.home() / ".cache/nucleo-final")
 VAGA = os.environ.get("NUCLEO_VAGA", str(Path.home() / ".cache/eet-vaga.sh"))
@@ -78,6 +80,8 @@ def rodar(copia, nomes):
     pasta.mkdir(parents=True, exist_ok=True)
     antes, luth = digital(copia), tem_luth(copia)
     nomes = nomes or [n for n in PROVAS if (guardado(copia, n).get("saida"), guardado(copia, n).get("digital")) != (0, antes)]
+    amb = provas_da_final.ambiente(copia)  # as bibliotecas que o jogo do Rafael carrega (convidados e desarme)
+    print("bibliotecas:", *[Path(x).name for x in amb.get("UVABRIU_SO", "").split()] or ["NENHUMA"], flush=True)
     for n in nomes:
         _pedidos, minutos, precisa, programa, args = PROVAS[n]
         if precisa and not luth:
@@ -88,7 +92,7 @@ def rodar(copia, nomes):
         with open(pasta / f"{n}.txt", "w", encoding="utf-8") as txt:
             try:
                 # 50 min é o que a fila espera por uma vaga; o resto é a partida com folga
-                s = subprocess.run(cmd, cwd=AQUI, stdin=subprocess.DEVNULL, stdout=txt, stderr=subprocess.STDOUT, timeout=(55 + 3 * minutos) * 60).returncode
+                s = subprocess.run(cmd, cwd=AQUI, stdin=subprocess.DEVNULL, stdout=txt, stderr=subprocess.STDOUT, timeout=(55 + 3 * minutos) * 60, env=amb).returncode
             except subprocess.TimeoutExpired:
                 s = 124
         depois = digital(copia)

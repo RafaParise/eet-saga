@@ -39,12 +39,39 @@ def test_quem_nao_foi_a_1281_nao_ouve_que_foi():
     """cada resposta de Athkatla tem as duas versoes, e a de quem nao foi nunca leva as paginas nem a lei que citam 1281"""
     foi, nao = 'GlobalGT("UVTEMPO","GLOBAL",0)', '!GlobalGT("UVTEMPO","GLOBAL",0)'
     linhas = [x for n in ("ida2_pergunta", "ida2_guerra") for x in ESTADOS[n].splitlines() if "UVTEMPO" in x]
-    de = lambda q: [set(re.findall(r"JOURNAL @(\d+)|GOTO (\w+)", x)) for x in linhas if f"IF ~{q}~" in x]  # noqa: E731
+    de = lambda q: [set(re.findall(r"JOURNAL @(\d+)|GOTO (\w+)", x)) for x in linhas if f"IF ~{q}" in x]  # noqa: E731
     paginas = lambda q: {a for x in de(q) for a, _ in x if a}  # noqa: E731
     vai = lambda q: {b for x in de(q) for _, b in x if b}  # noqa: E731
-    assert len(linhas) == 10 and paginas(foi) == {"407", "408", "409"} and paginas(nao) == {"412", "413", "414"}
+    assert len(linhas) == 11 and paginas(foi) == {"407", "408", "409"} and paginas(nao) == {"412", "413", "414"}
     assert vai(foi) == {"ida2_lei"} and vai(nao) == {"ida2_lei_novo"}
     assert set(re.findall(r"GOTO (\w+)", ESTADOS["ida2_novo"])) == {"ida2_novo_rosto"} and "ida1_aceita" not in ESTADOS["ida2_novo_rosto"]
+
+
+def saidas(estado, **v):
+    """as linhas do estado cujo gatilho vale com estas variaveis (as que faltam valem 0)"""
+    def vale(gatilho):
+        for nao, qual, var, n in re.findall(r'(!?)(Global|GlobalGT)\("(\w+)","GLOBAL",(\d+)\)', gatilho):
+            tem = v.get(var, 0)
+            if (tem == int(n) if qual == "Global" else tem > int(n)) == bool(nao):
+                return False
+        return True
+    return [x for x in re.findall(r"IF ~[^\n]*", ESTADOS[estado]) if vale(re.match(r"IF ~([^~]*)~", x)[1])]
+
+
+@pytest.mark.parametrize("um", (0, 1))
+@pytest.mark.parametrize("dois", (0, 1))
+def test_nenhum_bau_fica_sem_porta(um, dois):
+    """28/12/2026: fora de Barba de Ulgoth ninguem abria o de 1281, e quem deixou algo la perdia"""
+    vistos, vez = [], 0
+    for _ in range(4):  # quatro conversas seguidas depois das duas viagens
+        x, = saidas("guarda2", UVLUTHB=um, UVLUTHB2=dois, UVBAUV=vez)
+        vistos += re.findall(r'StartStore\("(\w+)"', x)
+        vez = int((re.findall(r'SetGlobal\("UVBAUV","GLOBAL",(\d)\)', x) or [vez])[0])
+    assert vistos == {(0, 0): [], (1, 0): ["uvbau1"] * 4, (0, 1): ["uvbau2"] * 4, (1, 1): ["uvbau2", "uvbau1"] * 2}[um, dois]
+    for estado in ("ida2_pergunta", "ida2_guerra"):  # em Athkatla, antes da segunda viagem: quem adia ve o bau
+        for foi in ((1,) if um else (0, 1)):
+            x, = [x for x in saidas(estado, UVLUTHB=um, UVTEMPO=foi) if "@362" in x]
+            assert re.findall(r'StartStore\("(\w+)"', x) == ["uvbau1"] * um
 
 
 def poe(var, valor):

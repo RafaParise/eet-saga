@@ -25,6 +25,12 @@ def test_uma_pagina_e_a_volta_so_pela_narracao():
     assert narra.count("DestroySelf()") == 2 == narra.count("REPLY") and "@230" in narra
 
 
+def test_dois_cliques_no_bau_nao_repetem_a_narracao():
+    baf = (AQUI / "lib/cais.tph").read_text(encoding="utf-8").split("<<<<<<<< uvbau.baf")[1].split(">>>>>>>>")[0]
+    com, sem = baf.split("\nEND")[:2]
+    assert 'CreateCreature("uvnarra"' in com and '!Exists("uvnarra")' in com.split("THEN")[0] and "uvnarra" not in sem and 'StartStore("uvbau2"' in sem
+
+
 def texto(t, n):
     weidu(t, "--out", "univo_vidente", f"{n}.bcs")
     return next(p for p in (t / "univo_vidente").iterdir() if p.name.lower() == f"{n}.baf").read_text()

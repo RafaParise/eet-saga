@@ -25,7 +25,7 @@ def texto(t, n):
 def test_o_texto_e_o_aprovado():
     junto = lambda x: " ".join(re.sub(r"[>*/.]", " ", x).split())  # noqa: E731
     tudo = junto(FALAS.read_text(encoding="utf-8"))
-    assert len(TRA) == 23 and [n for n, t in TRA.items() if junto(t) not in tudo] == []
+    assert len(TRA) == 24 and [n for n, t in TRA.items() if junto(t) not in tudo] == []
     usados = {int(n) for n in re.findall(r"@(6\d\d)", TPH + (AQUI / "dlg/morte.d").read_text())} | {int(n) for n in re.findall(r"\d => (6\d\d)", TPH)} | {630, 631, 632}
     assert usados == set(TRA)
 
