@@ -106,7 +106,11 @@ def main(argv=None):
             # passo "log" repetido espera o dobro (40 s cada)
             passos = t.v.ABRE + "log:UVREF.jan.na.equipe foto:jan espera:15 foto:cena1 espera:15 foto:cena2 espera:15 foto:cena3 log:UVREF.depois.da.cena log:UVREF.depois.da.cena foto:depois log:UVREF.fim log:UVREF.fim saves:fim,1 foto:fim"
             t.p.jogar(a, lua(), passos.split(), 4)
-    s, diz = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"), do_save(a.destino))
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
+    s, diz = julgar(registro.read_text(encoding="utf-8", errors="replace"), do_save(a.destino))
     if s == 2 and (save := t.v.ultimo(a.destino / "partida/fim")):
         diz += f"; o Jan estava a {distancia(t.v.gam_de(save).read_bytes())} pontos do protagonista (25 passos sao perto de 400)"
     print(f"invento do Jan: {diz}")

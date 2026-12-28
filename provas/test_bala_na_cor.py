@@ -14,7 +14,7 @@ JOGO = Path.home() / "Jogos/_teste-limpo"
 TPH = Path(__file__).with_name("bala_na_cor.tph")
 BALAS = {n: int(c) for n, c in re.findall(r"~(\w+)~ => (\d+)", TPH.read_text(encoding="utf-8").split("uv_bala BEGIN")[1].split("END")[0])}
 TIPO = {"itm": 0x3ED, "spl": 0x3EE, "pro": 0x3FD}
-NOVAS = (218, 70, 214, 31, 221, 116)
+NOVAS = (218, 70, 214, 31, 221, 116, 216, 68, 69, 151)
 IMUNES = tuple(re.findall(r"~(\w+\.(?:itm|spl))~", TPH.read_text(encoding="utf-8").split("uv_quem IN")[1].split("BEGIN")[0]))
 pytestmark = pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
 
@@ -100,9 +100,12 @@ def test_quem_barra_a_comum_barra_a_colorida(tres):
     assert achou >= 5
 
 
-def test_a_lista_de_quem_barra_a_bala_esta_inteira():
-    k = K(JOGO)
-    k.ov = {p.name.upper(): p for p in (JOGO / "override").iterdir()}
+@pytest.mark.parametrize("jogo", [JOGO, Path.home() / "Jogos/_prova-1980"], ids=lambda x: x.name)
+def test_a_lista_de_quem_barra_a_bala_esta_inteira(jogo):
+    if not (jogo / "chitin.key").exists():
+        pytest.skip("copia apagada")
+    k = K(jogo)
+    k.ov = {p.name.upper(): p for p in (jogo / "override").iterdir()}
     achados = set()
     for e in ("itm", "spl"):
         for n in {n for n, t in k.r if t == TIPO[e]} | {n[:-4] for n in k.ov if n.endswith("." + e.upper())}:

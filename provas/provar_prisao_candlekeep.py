@@ -86,7 +86,11 @@ def main(argv=None):
         # passo "log" repetido espera o dobro (40 s cada)
         passos = t.v.ABRE + "log:UVREF.diante.do.guarda foto:guarda log:UVREF.acusada espera:3 foto:conversa espera:12 foto:cena1 espera:20 foto:cena2 log:UVREF.depois.da.cena log:UVREF.depois.da.cena foto:depois log:UVREF.fim saves:fim,1 foto:fim"
         t.p.jogar(a, lua(), passos.split(), 4)
-    s, diz = julgar((a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace"), area_do_save(a.destino))
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
+    s, diz = julgar(registro.read_text(encoding="utf-8", errors="replace"), area_do_save(a.destino))
     print(f"prisao em Candlekeep: {diz}")
     return s
 

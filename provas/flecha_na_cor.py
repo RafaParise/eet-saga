@@ -25,6 +25,7 @@ PONTA = {4: 31, 5: 33}
 SIMPLES = {"IAROW01", "IBOLT01"}
 # aljava e estojo sem fim mostram a flecha que dao, nao a cor da bolsa do icone
 DADA = {"CDQBOW": "AROW02", "QUIVER01": "AROW02", "QUIVER03": "AROW11", "CDQXBOW": "BOLT02", "QUIVER02": "BOLT02", "QUIVER04": "BOLT06"}
+ELEMENTO = {"F": 216, "G": 68, "A": 69, "E": 151}  # fogo, gelo, acido, eletricidade: as cores dos itens uvr* da EET (P300)
 COMUNS = {2, 5, 6, 12, 16}  # os tiros que muita flecha divide: a cor deles e a da flecha comum
 
 
@@ -166,6 +167,9 @@ def cores(j, tipo=FLECHA):
             out[n] = (*achou, False)
         else:
             out[n] = (achou[0], *(de_icone.get(icone) or do_icone(j, icone, tab)), True)
+    for n, c in out.items():  # no icone eletrico a ponta sairia salmao, e no de gelo, oliva: a ponta e a cor do elemento
+        if c and c[3] and (e := re.fullmatch(r"UVR[FV]\d([FGAE])", n)):
+            out[n] = (*c[:2], ELEMENTO[e[1]], True)
     for n, flecha in DADA.items():
         if out.get(n) and out.get(flecha):
             out[n] = (out[n][0], *out[flecha][1:3], True)

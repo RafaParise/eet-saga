@@ -80,7 +80,11 @@ def main(argv=None):
     casos = a.casos.split(",")
     if not a.so_comparar:
         t.p.jogar(a, lua(casos), passos(casos), 4)
-    log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
+    log = registro.read_text(encoding="utf-8", errors="replace")
     c, feitos = culpado(log, casos)
     print("passaram:", ", ".join(feitos) or "nenhum", "| a interface sumiu em:", c or "nenhum")
     return 2 if not feitos and not c else int(bool(c))

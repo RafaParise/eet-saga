@@ -151,6 +151,10 @@ def main(argv=None):
     for parte in o.partes:
         for caso in ("velho", "novo"):
             nome = f"{parte}-{caso}"
+            registro = o.destino / f"{nome}.txt"
+            if not registro.is_file():
+                print(f"SEM PROVA: não há {registro.name} em {registro.parent}")
+                return 2
             ss = sorted((o.destino / nome).glob("s0/000000001-*"))
             m[parte, caso] = medir((o.destino / f"{nome}.txt").read_text().splitlines(), [f for _, f in r.vivos(ss[0])] if ss else [])
     js = julgar(m)

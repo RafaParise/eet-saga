@@ -92,6 +92,10 @@ def main(argv=None):
                     print(y)
         finally:
             alvo.write_bytes(antes)
+    registro = o.destino / "base"
+    if not registro.is_dir() or not any(x.suffix.lower() == ".sav" for x in registro.iterdir()):
+        print(f"SEM PROVA: não há save .sav em {registro}")
+        return 2
     velho = next(x for x in (o.destino / "base").iterdir() if x.suffix.lower() == ".sav")
     novos = [x for x in (o.destino / "mapa/s0").rglob("*") if x.suffix.lower() == ".sav" and "000000001-" in str(x)]
     pares = [set(NOVAS) & {(a, b) for a, _q, b in ligacoes(do_save(f.read_bytes()))} for f in (velho, *novos)]

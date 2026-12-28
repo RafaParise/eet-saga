@@ -93,11 +93,16 @@ def main(argv=None):
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--juntos", type=int, default=1)
     a = ap.parse_args(argv)
+    if set(a.casos.split(",")) - {"janelas", *JOGOS}:
+        ap.error(f"caso que nao existe: {a.casos}. Existem: {','.join(['janelas', *JOGOS])}")
     casos = a.casos.split(",")
     if not a.so_comparar:
         folga.rodar(p, a.copia, a.destino, {c: fases(c) for c in casos}, {c: passos(c) for c in casos}, base=a.base)
     ruim = 0
     for c in casos:
+        if not (a.destino / c).is_dir():
+            print(f"SEM PROVA: não há a pasta {a.destino / c}")
+            return 2
         erros, falta = conferir(a.destino / c, c)
         folha(a.destino / c, fotos(c), 3 if c == "janelas" else 7)
         print(f"{c}: {a.destino / c}/folha.png, {len(fotos(c)) - sum(x.startswith('foto') for x in falta)} de {len(fotos(c))} fotos", *erros, *(f"falta {x}" for x in falta), sep="\n   ")

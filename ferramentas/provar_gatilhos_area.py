@@ -97,7 +97,7 @@ def filmes(bcs, area, menos=-1):
     """{(variavel, escopo): 1} dos blocos que so tocam um filme na primeira entrada (id9100#3, HOWSEER): o filme para o relogio da prova, e em jogo quem chega ao gatilho ja o viu. menos: o bloco que se prova"""
     out = {}
     for k, b in enumerate(BLOCO.findall(bcs)):
-        pede = re.findall(rb"(?m)^(\d+) (-?\d+) (\d+) \d+ -?\d+ (?:\[[^\]]*\] )?\"([^\"]*)\" \"[^\"]*\" OB", b.split(b"RS", 1)[0])
+        pede = re.findall(rb"(?m)^(\d+) (-?\d+) (\d+) \d+ -?\d+ (?:\[[^\]]*\] )?\"([^\"]*)\" \"[^\"]*\" OB", re.split(rb"(?m)^RS\r?$", b, maxsplit=1)[0])  # RS sozinho na linha: CRUSADERS e PERSON tambem tem as letras
         if k == menos or len(pede) != 1 or not re.search(rb"(?m)^(?:\d+)?AC\r?\n167OB", b):
             continue
         num, valor_, nao, nome = pede[0]

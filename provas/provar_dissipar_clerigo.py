@@ -64,6 +64,8 @@ def main(argv=None):
     o.copia, o.destino = o.copia.resolve(), o.destino.resolve()
     if not o.copia.name.startswith("_prova"):
         ap.error("so em copia _prova-*")
+    if set(o.casos.split(",")) - set(CASOS):
+        ap.error(f"caso que nao existe: {o.casos}. Existem: {','.join(CASOS)}")
     casos, caiu = o.casos.split(","), False
     if not o.so_comparar:
         molde = mm.alvo(mm.gm.Leitor(o.copia), "a")

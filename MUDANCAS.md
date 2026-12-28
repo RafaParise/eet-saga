@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Textos de Dissipar, Fender, Escudo Antimagia e ilusões dizem o que o jogo faz (P138, P19)
+- ORDENS para o Univo: letra trocada, lista dos textos do Dissipar e leitura da cópia
 - Arca da Coleção no Black Pits 2; estrela depois de cancelar a classe dupla provada em partida
 - Provas: mapas, morte-subita e sem-versao-4 entram na conta da bateria final
 - 850 e 690: o Sarevok inimigo e o urso do Cernd sem arma de recrutável

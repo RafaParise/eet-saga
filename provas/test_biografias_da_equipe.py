@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/fe
 import equipe_padrao as q  # noqa: E402
 
 JOGO = Path.home() / "Jogos/_teste-limpo"
-FICHAS = Path.home() / "Jogos/_prova-congelada/characters"
+FICHAS = Path.home() / "Jogos/EET-iwd/eet/characters"
 SEIS = dict(zip("OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER".split(), range(301965, 301971)))
 
 

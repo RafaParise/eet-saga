@@ -85,6 +85,11 @@ def main(argv=None):
         finally:
             for n, x in onde.items():
                 x.write_bytes(velhos[n])
+    for c in casos:
+        registro = o.destino / c / "jogo.log"
+        if not registro.is_file():
+            print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+            return 2
     r = {c: ler((o.destino / c / "jogo.log").read_text(encoding="utf-8", errors="replace")) for c in casos}
     for c, x in r.items():
         print(f"{c}: {len(x)} cliques medidos, {x.count(False)} recusados | {''.join('.' if y else 'R' for y in x)}")

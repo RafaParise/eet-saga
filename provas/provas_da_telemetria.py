@@ -37,6 +37,8 @@ TODAS = {
     "viagem-2": ("P233 P232", True, E / "provar_viagem.py", ["{C}", "{D}", *SAGA, "--segunda"]),
     "livros-viagem": ("P233", False, E / "livros_nas_passagens.py", ["{S}/viagem/partida", "--de", "viagem"]),
     "livros-viagem-2": ("P233", False, E / "livros_nas_passagens.py", ["{S}/viagem-2/partida", "--de", "viagem2"]),
+    "avisos": ("P285", True, "provar_avisos_passagens.py", ["{C}", "{D}", *SAGA]),  # componente 2010
+    "avisos-conversa": ("P285", True, "provar_avisos_conversa.py", ["{C}", "{D}", *SAGA]),
     "diario": ("P232", True, E / "provar_diario_iwd.py", ["{C}", "{D}"]),
     "magias": ("P138 P276", True, "medir_magias_livro.py", ["{C}", "{D}"]),
     "recrutas": ("P166", True, E / "provar_estresse_recrutas.py", ["{C}", "{D}"]),

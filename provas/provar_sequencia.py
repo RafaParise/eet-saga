@@ -139,7 +139,10 @@ def vida(f):
 
 
 def conferir(destino, caso):
-    log = (destino / caso / "jogo.log").read_text(errors="replace")
+    registro = destino / caso / "jogo.log"
+    if not registro.is_file():
+        return "SEM PROVA", f"não há jogo.log em {registro.parent}"
+    log = registro.read_text(errors="replace")
     diz = [z for z in re.findall(r"UVREF ((?:NAO ACHOU|completa|escolheu|ERRO).*)", log)]
     ss = lidos(destino / caso)
     quer = 4 if caso in TEMPO else 2 if caso in FALA or caso == "almas" else 3

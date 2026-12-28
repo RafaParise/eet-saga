@@ -128,7 +128,11 @@ def main(argv=None):
     if not a.so_comparar:
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, na_copia(a.copia, Path(tmp) / "jogo"):
             t.p.jogar(a, lua(convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(), 4)
-    log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
+    log = registro.read_text(encoding="utf-8", errors="replace")
     x = {n: ler(s) for n in ("antes", "chegada", "ficou", "volta") if (s := b.ultimo(a.destino / "partida" / n))}
     for n, z in x.items():
         print(f"{n}: {z['area']}, {z['equipe']} na equipe, {z['cinco']}, ouro {z['ouro']}, com Luth {z['globais'].get('uvouro1', 0)}, bau {sorted(z['bau'])}")

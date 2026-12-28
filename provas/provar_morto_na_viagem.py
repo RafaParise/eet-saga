@@ -121,7 +121,11 @@ def main(argv=None):
         os.environ["UVABRIU_SO"] = str(convidados.compilar())
         ida.extras = extras
         ida.p.jogar(a, ida.lua(rota, convidados=True, familiares=False), ida.passos(rota), 4)
-    log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
+    log = registro.read_text(encoding="utf-8", errors="replace")
     lidas = {}
     for nome in ida.vi.PARADAS:
         s = ida.v.ultimo(a.destino / "partida" / nome)

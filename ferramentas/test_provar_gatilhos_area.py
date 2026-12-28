@@ -183,3 +183,8 @@ def test_dentro_da_area_so_repoe_a_variavel_de_quem_nao_disparou():
 
 def test_o_que_ja_aconteceu_em_jogo_vai_antes():
     assert g.JA_FOI["BD_FISTS_ATTACK"][("CHAPTER", "GLOBAL")] == 9
+
+
+def test_filme_de_variavel_com_rs_no_nome():
+    b = b'SC\nCR\nCO\nTR\n16399 0 0 0 0 "GLOBALCRUSADERS" "" OB\nTR\nCO\nRS\nRE\n100AC\n167OB\nOB\nAC\nRE\nRS\nCR\nSC\n'
+    assert g.filmes(b, "ar0001") == {("CRUSADERS", "GLOBAL"): 1}

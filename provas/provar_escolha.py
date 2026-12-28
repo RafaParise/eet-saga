@@ -159,6 +159,8 @@ def main(argv=None):
     if not o.copia.name.startswith("_prova"):
         ap.error("so em copia _prova-*")
     casos = o.casos.split(",")
+    if set(casos) - set(PASSOS):
+        ap.error(f"caso que nao existe: {o.casos}. Existem: {','.join(PASSOS)}")
     if not o.so_comparar:
         o.destino.mkdir(parents=True, exist_ok=True)
         over = o.copia / "override"

@@ -5,7 +5,7 @@ De fabrica os tiros AXE, DAGGER e SPEAR tem uma cor so para todas as armas, e tr
 Na mao: lamina no lugar 21 e cabo no 20 (efeito 7). No ar: machado lamina 0x124 e cabo 0x128; adaga lamina 0x129 e cabo 0x128; lanca ponta 0x124 e haste 0x128.
 Cinco itens usam os tiros "em chamas" 29 (adaga) e 34 (dardo), sem nome no PROJECTL.IDS: em jogo nada aparece no ar. SEM_DESENHO diz o tiro com arquivo que entra no lugar. O 14 (besta), da mesma familia, aparece com fumaca e fica como esta.
 Cada par de cores ganha um tiro proprio, copia do que a arma ja usava, com as mesmas imunidades (83) e devolucoes (197). Martelo (tiros PSHAMM do Thrown Hammers): o desenho tem paleta fixa, entao cada par de cores ganha um .bam repintado, com o nome do tiro. Os oito Z0HAMT ficam no martelos_do_norte.tph.
-Dardo: nao aparece na mao; se o item tiver os lugares 21 e 20 (os do P300 nascem com eles), voa nessas cores. Quem nao tem fica como esta.
+Dardo: nao aparece na mao; se o item tiver os lugares 21 e 20 (os do P300 nascem com eles), voa nessas cores, tambem quando o tiro copiado tem desenho de virote (1DART02). Quem nao tem fica como esta.
 Uso: python3 arremesso_na_cor.py JOGO SAIDA.tph      so le o jogo; os .bam dos martelos vao para a pasta bam ao lado do .tph. Saida 0 = gerou; diz o que ficou fora
 """
 import struct
@@ -66,7 +66,7 @@ def armas(j):
         if mao == "dardo" and not {20, 21} <= set(c):
             continue
         bam, lam, cabo = VOO[mao]
-        if len(ts) > 1 or ve != bam and ve not in TROCA:
+        if len(ts) > 1 or ve != bam and ve not in TROCA and (mao, ve) != ("dardo", "BOLT"):
             fora[n] = f"tiro {ts}, desenho {ve or 'do motor'}"
         elif not {20, 21} <= set(c):
             fora[n] = "sem cor na mao"
