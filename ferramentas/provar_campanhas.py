@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""provar_campanhas.py - comeca um jogo novo em CADA campanha do menu e confere, no save que o proprio jogo grava, em que area o
+"""provar_campanhas.py - VELHA (28/12): sod, soa, iwd1 e iwd2 nao gravam mais save no 1o instante (componente 1210); usar provar_save_inicial.py. comeca um jogo novo em CADA campanha do menu e confere, no save que o proprio jogo grava, em que area o
 personagem esta (P1 e P2). So abre o jogo (foto_jogo.py, perfil de mentira): nada muda na pasta dele.
 
 Uso: python3 ferramentas/provar_campanhas.py JOGO DESTINO [CAMPANHA...] [--so-comparar]     (sem CAMPANHA: todas, duas de cada vez)

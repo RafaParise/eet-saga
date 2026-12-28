@@ -32,7 +32,7 @@ FIM = f"grava:1 {FALA}grava:2 {FALA}grava:4 foto:fim saves:{{}},1"
 # Black Pits 1: o bpplot.bcs SORTEIA a arma do comeco entre respostas de mesmo peso (lido em 25/12/2026); a municao vem com o arco e a funda
 SORTEADAS, MUNICAO = {"BLUN01", "DAGG01", "SW1H07", "SPER01", "STAF01", "BOW05", "SLNG01"}, {"AROW01", "BULL01"}
 # relogios e contadores de tempo: mudam de uma partida para outra sem defeito nenhum
-TEMPO = re.compile(r"TIME|^A7-INTERVALSAVE|^UV_INTERVALO$|^RND|RANDOM|^UVPERT$", re.I)  # UVPERT: temporizador de tempo real
+TEMPO = re.compile(r"TIME|^A7-INTERVALSAVE|^UV_INTERVALO$|^RND|RANDOM|^UVPERT$|^UVQVEZ$", re.I)  # UVPERT: temporizador de tempo real; UVQVEZ: a vaga da equipe que o giro dos talentos le agora, de 1 a 6, uma por segundo
 
 PRAZO = 1500  # quadros: variavel que vale "agora" mais ate isto e prazo correndo (UVUNICOS, TETHTORIL), nao estado da historia
 

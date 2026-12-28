@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Save-inicial em 0 nas oito campanhas; toma o lugar da provar_campanhas
 - Pares: so do diálogo de despedida
 - Provar_estresse_recrutas: quem se despede leva o par, como no jogo (Jaheira e Khalid); bg1 em 0
 - Save-inicial decide
