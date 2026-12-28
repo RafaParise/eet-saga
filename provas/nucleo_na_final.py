@@ -20,11 +20,19 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 SAIDAS = Path(os.environ.get("NUCLEO_FINAL") or Path.home() / ".cache/nucleo-final")
 VAGA = os.environ.get("NUCLEO_VAGA", str(Path.home() / ".cache/eet-vaga.sh"))
+EET = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"
 LUTH = "uvbau1.sto"  # o baú: existe só com o univo_vidente instalado
-# nome: (pedidos, minutos, precisa do mod do Luth, programa, argumentos depois de COPIA [DESTINO])
+# nome: (pedidos, minutos, precisa do mod do Luth, programa, argumentos depois de COPIA [DESTINO]); 0 minuto = só lê: sem DESTINO e sem fila
 PROVAS = {
-    "porta-dimensional": ("P26", 0, False, "conferir_p26.py", None),
+    "porta-dimensional": ("P26", 0, False, "conferir_p26.py", []),
+    "kits": ("P206", 0, False, EET / "kits_saga.py", []),
+    "escolas-luth": ("P288", 0, True, "conferir_escolas.py", ["uvluth1", "uvluth2"]),
     "contrafeiticos": ("P179", 15, False, "provar_contrafeiticos.py", []),
+    "resistencias": ("P163", 4, False, EET / "provar_resistencias.py", []),
+    "pericias": ("P90", 2, False, "provar_pericias_iwd2.py", []),
+    "talentos-gravados": ("P90", 3, False, "provar_escolha.py", []),
+    "talentos-janela": ("P90", 5, False, "provar_janela_talentos.py", []),
+    **{f"regras-{m}": ("P276", 7, False, "regras_na_final.py", ["--medida", m]) for m in ("combate", "vida", "sorte")},
     "bau": ("P60", 2, True, "provar_bau_luth.py", []),
     "luth-1281": ("P59 P65", 5, True, "provar_luth_1281.py", []),
     "luth-1281-sozinhos": ("P59", 5, True, "provar_luth_1281.py", ["--sem-convidados", "--sem-familiares"]),
@@ -73,8 +81,7 @@ def rodar(copia, nomes):
             print(f"{n}: sem prova, o mod do Luth não está em {copia.name}", flush=True)
             continue
         cmd = [sys.executable, str(AQUI / programa), str(copia)]
-        if args is not None:  # as que jogam: pasta de saída e fila da máquina
-            cmd = [VAGA, *cmd, str(pasta / n), *args]
+        cmd = [VAGA, *cmd, str(pasta / n), *args] if minutos else [*cmd, *args]
         with open(pasta / f"{n}.txt", "w", encoding="utf-8") as txt:
             try:
                 # 50 min é o que a fila espera por uma vaga; o resto é a partida com folga

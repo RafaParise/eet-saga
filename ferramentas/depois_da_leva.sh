@@ -1,0 +1,44 @@
+#!/bin/bash
+# depois_da_leva.sh COPIA - o que vem depois do "FIM saida 0" da leva, numa rodada so e com uma linha por passo: textos que esperavam a montagem, municao por ultimo, conferencias, leituras de novo.
+# So numa _prova-*. Para no primeiro passo ruim. Detalhes em Q (~/.cache/eet-depois). Rodar em systemd-run (~40 min). Nunca toca no jogo instalado. Saida 0 = pronta para as partidas.
+# Textos: as linhas de proxima_montagem do correcoes_tlk.json passam para trocas (ate a troca da versao final, o jogo instalado reprova nelas: e esperado). Desfazer: git checkout traducao/correcoes_tlk.json; municao: weidu --force-uninstall 0.
+set -u
+{
+cd "$(dirname "$0")/.." || exit 2
+C=$(realpath "$1"); E=$HOME/Projetos/univo-core/entregas-eet; export Q=${Q:-$HOME/.cache/eet-depois}; mkdir -p "$Q"
+[[ $C == */Jogos/_prova-* ]] || { echo "so numa copia _prova-*"; exit 2; }
+fim() { echo "$(date +%T) FIM saida $1${2:+: $2}"; exit "$1"; }
+p() { local n=$1; shift; "$@" > "$Q/$n.txt" 2>&1 </dev/null; local s=$?; echo $s > "$Q/$n.passo"; echo "$(date +%T) $n: saida $s"; return $s; }
+for _ in $(seq 180); do pgrep -x weidu > /dev/null || break; sleep 5; done; ! pgrep -x weidu > /dev/null || fim 1 "WeiDU de outra sessao"
+python3 - <<'PY' || fim 1 "lista de textos"
+import json
+from pathlib import Path
+p = Path("traducao/correcoes_tlk.json"); d = json.loads(p.read_text(encoding="utf-8"))
+ja = {x[0] for x in d["trocas"]}; n = [x for x in d["proxima_montagem"] if x[0] not in ja]
+d["trocas"] += n; d["proxima_montagem"] = []
+if n:
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+print(len(n), "textos passaram para trocas")
+PY
+p textos python3 ferramentas/corrigir_textos.py "$C" --aplicar || fim 1 textos
+p textos-conferir python3 ferramentas/corrigir_textos.py "$C" --conferir || fim 1 textos-conferir
+if ! grep -qi '^~univo_municao/' "$C/WeiDU.log"; then
+  rm -rf "$Q/pacote"; p municao-gerar python3 "$E/pacote_da_municao.py" "$C" "$Q/pacote" || fim 1 municao-gerar
+  mkdir -p "$C/univo_municao" && cp -r "$Q/pacote/." mods/univo_municao/univo_municao.tp2 "$C/univo_municao/" || fim 1 "copia do pacote"
+  p municao bash -c 'cd "$1" && ./weidu univo_municao/univo_municao.tp2 --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --force-install 0' m "$C" || fim 1 municao
+  grep -qi '^~univo_municao/' "$C/WeiDU.log" && ! grep -q 'WARNING\|ERROR' "$Q/municao.txt" || fim 1 "municao com aviso ou fora do log"
+fi
+p conf-municao python3 "$E/conferir_municao.py" "$C" & p conf-gemeas python3 "$E/conferir_gemeas.py" "$C" & p conf-p26 python3 "$E/conferir_p26.py" "$C" & wait
+p conf-teto python3 "$E/conferir_teto_arremesso.py" "$C" & p conf-arremesso python3 ferramentas/arremesso_variantes.py "$C" --conferir & wait
+python3 -c 'import struct,sys
+from pathlib import Path
+o={x.name.lower():x for x in Path(sys.argv[1],"override").iterdir()}
+v=[struct.unpack_from("<I",o[f"uvj{n}.itm"].read_bytes(),0x34)[0] for n in (465,466)]
+print("martelos do Norte:",v); sys.exit(v!=[30,52])' "$C" || fim 1 "preco dos martelos"
+for n in conf-municao conf-gemeas conf-p26 conf-teto conf-arremesso; do tail -1 "$Q/$n.txt" | cut -c1-160 | sed "s/^/  $n: /"; [ "$(cat "$Q/$n.passo")" = 0 ] || ruins="${ruins:-} $n"; done
+[ -z "${ruins:-}" ] || fim 1 "reprovou:$ruins"
+export Q=$Q/leitura; mkdir -p "$Q"; rm -f "$Q"/*.saida
+JOGO=$C bash ferramentas/provar_final.sh leitura > "$Q/../leituras.txt" 2>&1; s=$?
+echo "$(date +%T) leituras $(ls "$Q"/*.saida | wc -l); reprovadas: $(for f in "$Q"/*.saida; do [ "$(cat "$f")" = 0 ] || basename "$f" .saida; done | tr '\n' ' ')"
+fim $s
+}

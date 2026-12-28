@@ -18,7 +18,7 @@ def mesa(tmp_path, monkeypatch):
     (tmp_path / "saida.txt").write_text("0")
     monkeypatch.setattr(n, "VAGA", str(vaga))
     monkeypatch.setattr(n, "SAIDAS", tmp_path / "saidas")
-    monkeypatch.setattr(n, "PROVAS", {k: v for k, v in n.PROVAS.items() if v[4] is not None})
+    monkeypatch.setattr(n, "PROVAS", {k: v for k, v in n.PROVAS.items() if v[1]})
     return tmp_path, copia
 
 
@@ -26,7 +26,7 @@ def test_programas_e_opcoes_existem():
     for nome, (pedidos, _m, _l, programa, args) in n.PROVAS.items():
         t = (n.AQUI / programa).read_text(encoding="utf-8")
         assert re.fullmatch(r"P\d+( P\d+)*", pedidos), nome
-        for a in args or []:
+        for a in (x for x in args if x.startswith("--")):
             assert a in t, f"{nome}: {programa} não conhece {a}"
 
 
@@ -58,7 +58,15 @@ def test_sem_o_mod_do_luth_e_falta_e_nao_acerto(mesa, capsys):
     (copia / "override/UVBAU1.STO").unlink()
     assert n.main(["rodar", str(copia)]) == 2
     assert "P179: CERTO" in capsys.readouterr().out
-    assert len((t / "chamadas").read_text().splitlines()) == 1
+    assert len((t / "chamadas").read_text().splitlines()) == sum(not v[2] for v in n.PROVAS.values())
+
+
+def test_a_que_so_le_nao_entra_na_fila(mesa, monkeypatch, capsys):
+    t, copia = mesa
+    (t / "le.py").write_text("import sys; sys.exit(len(sys.argv) != 3 or sys.argv[2] != 'ficha')")
+    monkeypatch.setattr(n, "PROVAS", {"le": ("P1", 0, False, t / "le.py", ["ficha"])})
+    assert n.main(["rodar", str(copia)]) == 0
+    assert not (t / "chamadas").exists()
 
 
 def test_copia_que_muda_para_a_fila_e_nao_vale(mesa, capsys):
