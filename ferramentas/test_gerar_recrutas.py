@@ -51,6 +51,14 @@ class Testes(unittest.TestCase):
         o = set(re.findall(r"~(\w+)~", (LIB / "objetos.tpa").read_text(encoding="utf-8")))
         self.assertFalse([n for n in o if re.fullmatch(r"(yoshi|korgan|anomen|keldor|valyg|jan|haer|aerie|nalia|cernd)\d*", n)])
 
+    def test_quem_e_de_outro_mod_nao_some(self):
+        t = (LIB / "objetos.tpa").read_text(encoding="utf-8")
+        antigo = go.ler_tpa(t)
+        self.assertEqual(go.tpa(antigo), t)  # ler e escrever de volta nao muda um byte
+        self.assertTrue({"dw#pumb3", "c#stsrg1", "u!krais", "dw#rnlr1"} <= set(antigo))
+        novo, ficam = go.guardar_ausentes({"guarda": ([], False, 5)}, {"dw#a": ([("potn08", 1)], True, 0), "yoshi7": ([], False, 9)}, lambda n: n == "yoshi7")
+        self.assertEqual((sorted(novo), ficam), (["dw#a", "guarda"], ["dw#a"]))
+
 
 if __name__ == "__main__":
     unittest.main()

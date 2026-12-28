@@ -20,21 +20,21 @@ ACTION_FOR_EACH uv_c IN ~bdcampf4~ ~bdcampf6~ ~bdcoun01~ ~bdhoach~ ~bdkorde7~ ~b
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~bdophyll~ ~bptim~ ~cordyr~ ~guamur~ ~laurel~ ~monktu11~ ~monktu3~ ~nadari~ ~priss~ ~read2~ ~rsdinitt~ ~salvanas~ ~sarthf01~ ~shank_~ BEGIN
+ACTION_FOR_EACH uv_c IN ~bdophyll~ ~bptim~ ~cordyr~ ~guamur~ ~laurel~ ~monktu11~ ~monktu3~ ~nadari~ ~priss~ ~read2~ ~rsdinitt~ ~salvanas~ ~sarthf01~ ~shank_~ ~u!krais~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 7 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~bdact04~ ~bddwarf~ ~bdfenste~ ~bdrefg1~ ~bdshis10~ ~bdthug01~ ~bdthug02~ ~bounty2~ ~c6squire~ ~cldad~ ~daduer1~ ~daduer2~ ~dadwarf~ ~dandal~ ~fatesp~ ~games2~ ~games3~ ~gatewa~ ~gaxir~ ~habib~ ~head2~ ~helmbyr~ ~kpsold09~ ~laryss~ ~loveone4~ ~mgappr03~ ~monktu6~ ~mourner6~ ~ohbshort~ ~prophet2~ ~read4~ ~rsdmnk~ ~rsdmnka~ ~sarbha01~ ~shop02~ ~voisou~ BEGIN
+ACTION_FOR_EACH uv_c IN ~bdact04~ ~bddwarf~ ~bdfenste~ ~bdrefg1~ ~bdshis10~ ~bdthug01~ ~bdthug02~ ~bounty2~ ~c#stophl~ ~c6squire~ ~cldad~ ~daduer1~ ~daduer2~ ~dadwarf~ ~dandal~ ~fatesp~ ~games2~ ~games3~ ~gatewa~ ~gaxir~ ~habib~ ~head2~ ~helmbyr~ ~kpsold09~ ~laryss~ ~loveone4~ ~mgappr03~ ~monktu6~ ~mourner6~ ~ohbshort~ ~prophet2~ ~read4~ ~rsdmnk~ ~rsdmnka~ ~sarbha01~ ~shop02~ ~voisou~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 8 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~acolyted~ ~bdclovis~ ~bdshis06~ ~bdshis08~ ~bdure10a~ ~bounty~ ~bpregina~ ~clrani01~ ~crew7~ ~daduer4~ ~ffrecep~ ~games4~ ~garjum~ ~gemfar02~ ~mersil2~ ~monktu1~ ~monktu12~ ~monktu9~ ~ohbcurel~ ~ohbmardu~ ~ohdbfath~ ~piato~ ~pirpir10~ ~rsdmnk06~ ~rsdmnkd~ ~sarelf04~ ~suelf1~ ~tanadv05~ ~toady~ ~trainer1~ ~uddrow14~ ~uhkid02~ ~voieas~ BEGIN
+ACTION_FOR_EACH uv_c IN ~acolyted~ ~bdclovis~ ~bdshis06~ ~bdshis08~ ~bdure10a~ ~bounty~ ~bpregina~ ~clrani01~ ~crew7~ ~daduer4~ ~dw#amara~ ~dw#pumb3~ ~ffrecep~ ~games4~ ~garjum~ ~gemfar02~ ~mersil2~ ~monktu1~ ~monktu12~ ~monktu9~ ~ohbcurel~ ~ohbmardu~ ~ohdbfath~ ~piato~ ~pirpir10~ ~rsdmnk06~ ~rsdmnkd~ ~sarelf04~ ~suelf1~ ~tanadv05~ ~toady~ ~trainer1~ ~uddrow14~ ~uhkid02~ ~voieas~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 9 END
@@ -48,35 +48,35 @@ ACTION_FOR_EACH uv_c IN ~amshep01~ ~attslim~ ~bdalmur~ ~bdbridge~ ~bdcampf5~ ~bd
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~acolyte3~ ~bdclovi2~ ~bdcru100~ ~bdcru48~ ~bdcrubb2~ ~bdcruc43~ ~bdcrue46~ ~bdcrur27~ ~bdcrus51~ ~bdcruz03~ ~bdcultx~ ~bddagf40~ ~bddagf49~ ~bddosia1~ ~bdff1709~ ~bdffsol2~ ~bdfist60~ ~bdfist81~ ~bdfist83~ ~bdfist94~ ~bdfistx3~ ~bdguar21~ ~bdkorde8~ ~bdkorde9~ ~bdkorme9~ ~bdmel~ ~bdmerc02~ ~bdmorli2~ ~bdrefx6~ ~bdrefx7~ ~bdshis09~ ~bdteam51~ ~bdure2d~ ~bdwtr42~ ~bdwtr48a~ ~bdwtr55~ ~bdwtr56~ ~bdwtr81~ ~bperasmu~ ~bpfargus~ ~bpkranco~ ~bpllyrk~ ~bpsamjo2~ ~bpsamjoh~ ~crew5~ ~dawnmas~ ~dreppi~ ~eldathyf~ ~ffbiff01~ ~ffcust06~ ~flam2~ ~fsspir1~ ~games~ ~head5~ ~kprang01~ ~kpsold04~ ~mersil~ ~messed~ ~monktu10~ ~nemagreb~ ~obshal04~ ~ohddoor1~ ~ohdhpr~ ~ohnquaid~ ~ohnwanme~ ~ohrbmm~ ~ohrropm1~ ~ohrropm2~ ~ohrropm3~ ~plfarm05~ ~poghma4~ ~poghma5~ ~ppinn01~ ~raemon~ ~reband04~ ~rsdinita~ ~rsdmnk07~ ~sargrd13~ ~saripg02~ ~scsain~ ~sctelwyn~ ~suelf2~ ~suelf7~ ~suelfw5~ ~trftow04~ ~trthf03~ ~ttxan~ ~uddrow15~ ~uhkid03~ ~voiwes~ BEGIN
+ACTION_FOR_EACH uv_c IN ~acolyte3~ ~bdclovi2~ ~bdcru100~ ~bdcru48~ ~bdcrubb2~ ~bdcruc43~ ~bdcrue46~ ~bdcrur27~ ~bdcrus51~ ~bdcruz03~ ~bdcultx~ ~bddagf40~ ~bddagf49~ ~bddosia1~ ~bdff1709~ ~bdffsol2~ ~bdfist60~ ~bdfist81~ ~bdfist83~ ~bdfist94~ ~bdfistx3~ ~bdguar21~ ~bdkorde8~ ~bdkorde9~ ~bdkorme9~ ~bdmel~ ~bdmerc02~ ~bdmorli2~ ~bdrefx6~ ~bdrefx7~ ~bdshis09~ ~bdteam51~ ~bdure2d~ ~bdwtr42~ ~bdwtr48a~ ~bdwtr55~ ~bdwtr56~ ~bdwtr81~ ~bperasmu~ ~bpfargus~ ~bpkranco~ ~bpllyrk~ ~bpsamjo2~ ~bpsamjoh~ ~crew5~ ~dawnmas~ ~dreppi~ ~dw#izefi~ ~eldathyf~ ~ffbiff01~ ~ffcust06~ ~flam2~ ~fsspir1~ ~games~ ~head5~ ~kprang01~ ~kpsold04~ ~mersil~ ~messed~ ~monktu10~ ~nemagreb~ ~obshal04~ ~ohddoor1~ ~ohdhpr~ ~ohnquaid~ ~ohnwanme~ ~ohrbmm~ ~ohrropm1~ ~ohrropm2~ ~ohrropm3~ ~plfarm05~ ~poghma4~ ~poghma5~ ~ppinn01~ ~raemon~ ~reband04~ ~rsdinita~ ~rsdmnk07~ ~sargrd13~ ~saripg02~ ~scsain~ ~sctelwyn~ ~suelf2~ ~suelf7~ ~suelfw5~ ~trftow04~ ~trthf03~ ~ttxan~ ~uddrow15~ ~uhkid03~ ~voiwes~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 11 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~aewimer3~ ~albion~ ~ammgrd05~ ~arval~ ~bdanji~ ~bdbfort2~ ~bdbguard~ ~bdccoff2~ ~bdccrec1~ ~bdccrec3~ ~bdcoase2~ ~bdcru42~ ~bdcru57~ ~bdcruml1~ ~bdcruml9~ ~bdcrus22~ ~bdcrus37~ ~bdcrus49~ ~bdcult02~ ~bdcult03~ ~bdcult23~ ~bdcult24~ ~bdcult41~ ~bddagf30~ ~bddagf31~ ~bddagf47~ ~bddagf52~ ~bddagf59~ ~bddagf70~ ~bddagoff~ ~bddausto~ ~bddssen2~ ~bddssen3~ ~bdfamar1~ ~bdff1271~ ~bdfist30~ ~bdfist32~ ~bdfisx35~ ~bdguar58~ ~bdhalasa~ ~bdhester~ ~bdkorde5~ ~bdkorme4~ ~bdlluis~ ~bdteam11~ ~bdteam13~ ~bdteam42~ ~bdteam52~ ~bdumar~ ~bdwave31~ ~bdwave41~ ~bdwave45~ ~bdwave46~ ~bdwave50~ ~bdwtr47~ ~bdwtr50~ ~bdwtr52~ ~bdwtr90~ ~bdwtrx37~ ~bdzare~ ~belmin~ ~bhelm~ ~bpapple~ ~bpcarlos~ ~bpwylli2~ ~bpwyllia~ ~c6extr01~ ~crew2~ ~crew3~ ~daduer3~ ~daryl~ ~flamwiz~ ~garkid02~ ~glad2~ ~habib2~ ~kpsold08~ ~lothan~ ~mirian~ ~monktu4~ ~monktu5~ ~ohnwarwi~ ~ohrgeld~ ~parda1~ ~pirprv01~ ~plfarm04~ ~poghm10~ ~rsdinitm~ ~rsdmnk02~ ~ruffian~ ~sarelf01~ ~sarelf02~ ~sarpel01~ ~suelfw1~ ~suelfw11~ ~suelfw12~ ~suelfw9~ ~surgeo~ ~tdr8a~ ~tdr8b~ ~tolmag02~ ~tralit~ ~vvamn2~ ~vvshad6~ ~wilmat~ BEGIN
+ACTION_FOR_EACH uv_c IN ~aewimer3~ ~albion~ ~ammgrd05~ ~arval~ ~bdanji~ ~bdbfort2~ ~bdbguard~ ~bdccoff2~ ~bdccrec1~ ~bdccrec3~ ~bdcoase2~ ~bdcru42~ ~bdcru57~ ~bdcruml1~ ~bdcruml9~ ~bdcrus22~ ~bdcrus37~ ~bdcrus49~ ~bdcult02~ ~bdcult03~ ~bdcult23~ ~bdcult24~ ~bdcult41~ ~bddagf30~ ~bddagf31~ ~bddagf47~ ~bddagf52~ ~bddagf59~ ~bddagf70~ ~bddagoff~ ~bddausto~ ~bddssen2~ ~bddssen3~ ~bdfamar1~ ~bdff1271~ ~bdfist30~ ~bdfist32~ ~bdfisx35~ ~bdguar58~ ~bdhalasa~ ~bdhester~ ~bdkorde5~ ~bdkorme4~ ~bdlluis~ ~bdteam11~ ~bdteam13~ ~bdteam42~ ~bdteam52~ ~bdumar~ ~bdwave31~ ~bdwave41~ ~bdwave45~ ~bdwave46~ ~bdwave50~ ~bdwtr47~ ~bdwtr50~ ~bdwtr52~ ~bdwtr90~ ~bdwtrx37~ ~bdzare~ ~belmin~ ~bhelm~ ~bpapple~ ~bpcarlos~ ~bpwylli2~ ~bpwyllia~ ~c6extr01~ ~crew2~ ~crew3~ ~daduer3~ ~daryl~ ~flamwiz~ ~garkid02~ ~glad2~ ~habib2~ ~jl#rupr4~ ~kpsold08~ ~lothan~ ~mirian~ ~monktu4~ ~monktu5~ ~ohnwarwi~ ~ohrgeld~ ~parda1~ ~pirprv01~ ~plfarm04~ ~poghm10~ ~rsdinitm~ ~rsdmnk02~ ~ruffian~ ~sarelf01~ ~sarelf02~ ~sarpel01~ ~suelfw1~ ~suelfw11~ ~suelfw12~ ~suelfw9~ ~surgeo~ ~tdr8a~ ~tdr8b~ ~tolmag02~ ~tralit~ ~vvamn2~ ~vvshad6~ ~wilmat~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 12 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~acolyte1~ ~arnwar01~ ~arnwar02~ ~bdbence~ ~bdcru106~ ~bdcruc49~ ~bdcrue32~ ~bdcrus12~ ~bdcrus47~ ~bdcrus90~ ~bdcrusf5~ ~bdcrval~ ~bdcult44~ ~bddagf21~ ~bddagf22~ ~bddagf54~ ~bddagf57~ ~bddagf61~ ~bddagfx3~ ~bddm03~ ~bddm04~ ~bddm05~ ~bddssen4~ ~bdff1248~ ~bdfinal4~ ~bdfist37~ ~bdfist63~ ~bdfscout~ ~bdgolt~ ~bdguar23~ ~bdinsa02~ ~bdkorme3~ ~bdlieutg~ ~bdmesse3~ ~bdpolvi~ ~bdpriest~ ~bdsahgd2~ ~bdsallo2~ ~bdschael~ ~bdsoral2~ ~bdteam22~ ~bdteam34~ ~bdteam43~ ~bdtherl2~ ~bdthug06~ ~bdurold~ ~bdvalis~ ~bdwave14~ ~bdwtr36~ ~bdwtr40~ ~bdwtr41~ ~bdwtr48c~ ~bdwtr49~ ~bdwtr57~ ~bdzaviak~ ~bhguard2~ ~bperwen~ ~c6drow2~ ~chante~ ~crew6~ ~dreppi2~ ~eldathh~ ~eldathyn~ ~gellan~ ~hapip~ ~head4~ ~kpsold01~ ~leaggu5~ ~loveone2~ ~mersil3~ ~monktu8~ ~nadine~ ~natash~ ~neira~ ~nethay01~ ~ohbmort~ ~ohhaunt~ ~ohhumol~ ~ohnamani~ ~ohnbarad~ ~ohnfmer1~ ~ohnking~ ~ohnknock~ ~ohnmerc2~ ~ohnredw6~ ~ohnrwbou~ ~ohnrwme2~ ~ohnzavia~ ~ohrconf~ ~ohrhdw1~ ~ohrhorva~ ~pallon~ ~parda~ ~pgond~ ~pirexe01~ ~plfarm06~ ~pries10a~ ~prophet4~ ~quinn~ ~read3~ ~remage01~ ~rielev~ ~rsdapp03~ ~sargrd12~ ~saripg01~ ~sarrein2~ ~slilmat~ ~suelfw4~ ~suelfw6~ ~trgyp04~ ~trmtow03~ ~trthf01~ ~uddoor03~ ~uddrow32~ ~uhkid01~ BEGIN
+ACTION_FOR_EACH uv_c IN ~acolyte1~ ~arnwar01~ ~arnwar02~ ~bdbence~ ~bdcru106~ ~bdcruc49~ ~bdcrue32~ ~bdcrus12~ ~bdcrus47~ ~bdcrus90~ ~bdcrusf5~ ~bdcrval~ ~bdcult44~ ~bddagf21~ ~bddagf22~ ~bddagf54~ ~bddagf57~ ~bddagf61~ ~bddagfx3~ ~bddm03~ ~bddm04~ ~bddm05~ ~bddssen4~ ~bdff1248~ ~bdfinal4~ ~bdfist37~ ~bdfist63~ ~bdfscout~ ~bdgolt~ ~bdguar23~ ~bdinsa02~ ~bdkorme3~ ~bdlieutg~ ~bdmesse3~ ~bdpolvi~ ~bdpriest~ ~bdsahgd2~ ~bdsallo2~ ~bdschael~ ~bdsoral2~ ~bdteam22~ ~bdteam34~ ~bdteam43~ ~bdtherl2~ ~bdthug06~ ~bdurold~ ~bdvalis~ ~bdwave14~ ~bdwtr36~ ~bdwtr40~ ~bdwtr41~ ~bdwtr48c~ ~bdwtr49~ ~bdwtr57~ ~bdzaviak~ ~bhguard2~ ~bperwen~ ~c#stcorw~ ~c6drow2~ ~chante~ ~crew6~ ~dreppi2~ ~dw#drct6~ ~eldathh~ ~eldathyn~ ~gellan~ ~hapip~ ~head4~ ~jl#rupr2~ ~kpsold01~ ~leaggu5~ ~loveone2~ ~mersil3~ ~monktu8~ ~nadine~ ~natash~ ~neira~ ~nethay01~ ~ohbmort~ ~ohhaunt~ ~ohhumol~ ~ohnamani~ ~ohnbarad~ ~ohnfmer1~ ~ohnking~ ~ohnknock~ ~ohnmerc2~ ~ohnredw6~ ~ohnrwbou~ ~ohnrwme2~ ~ohnzavia~ ~ohrconf~ ~ohrhdw1~ ~ohrhorva~ ~pallon~ ~parda~ ~pgond~ ~pirexe01~ ~plfarm06~ ~pries10a~ ~prophet4~ ~quinn~ ~read3~ ~remage01~ ~rielev~ ~rsdapp03~ ~sargrd12~ ~saripg01~ ~sarrein2~ ~slilmat~ ~suelfw4~ ~suelfw6~ ~trgyp04~ ~trmtow03~ ~trthf01~ ~uddoor03~ ~uddrow32~ ~uhkid01~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 13 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~12nolan~ ~41cathin~ ~41priesf~ ~arnwar04~ ~bdbartle~ ~bdbsent1~ ~bdccsol1~ ~bdccsol2~ ~bdcru114~ ~bdcru121~ ~bdcru122~ ~bdcru123~ ~bdcru40~ ~bdcru54~ ~bdcru55~ ~bdcrue42~ ~bdcrue51~ ~bdcrue53~ ~bdcrum42~ ~bdcrur41~ ~bdcrur42~ ~bdcrus23~ ~bdcrus35~ ~bdcrus36~ ~bdcrus82~ ~bdcrus94~ ~bdcrus98~ ~bdcult01~ ~bdcult26~ ~bddagf32~ ~bddagf51~ ~bddanin2~ ~bddcler3~ ~bdff1000~ ~bdff1001~ ~bdfinal2~ ~bdfist26~ ~bdfist91~ ~bdfistcl~ ~bdfistex~ ~bdgarro2~ ~bdgarrus~ ~bdguar24~ ~bdhormor~ ~bdinsa07~ ~bdkorde4~ ~bdkorme6~ ~bdkorme8~ ~bdlieutc~ ~bdmerccr~ ~bdonoro~ ~bdteam12~ ~bdtristi~ ~bdtrust2~ ~bdwave24~ ~bdwave44~ ~bdwave51~ ~bdwave52~ ~bdwtr31~ ~bdwtr44~ ~bdwtr53~ ~booter~ ~bounha~ ~bpgorch~ ~bpkranc2~ ~bpthbkgd~ ~braiwa3~ ~ccguard2~ ~cltcut01~ ~cyrando~ ~dadrow10~ ~docsol01~ ~drowspe~ ~egenia~ ~everard2~ ~flampun2~ ~flyfgt02~ ~gaal01~ ~gatewa2~ ~kpgate01~ ~kpgate02~ ~leaggu1~ ~leaggu2~ ~monk~ ~ohbimasc~ ~ohnmerc1~ ~ohnmiron~ ~ohnwmc13~ ~ohrdmh1~ ~ohrfdw1~ ~ohrphm~ ~ohrrolf~ ~ohrshr22~ ~pirsea03~ ~ppnalj~ ~prophet3~ ~pumberl~ ~pwauk1~ ~ragefa~ ~rsdinitf~ ~rsdmnk03~ ~rsdmnk04~ ~rsdmnkc~ ~sargrd02~ ~sargrd14~ ~saripg04~ ~shthlt01~ ~suelf11~ ~suelfw3~ ~suelfw8~ ~tenya~ ~tenya2~ ~ttminsc~ ~valran01~ ~voinor~ ~vvamn1~ ~walla~ ~yssold16~ ~yusef~ BEGIN
+ACTION_FOR_EACH uv_c IN ~12nolan~ ~41cathin~ ~41priesf~ ~arnwar04~ ~bdbartle~ ~bdbsent1~ ~bdccsol1~ ~bdccsol2~ ~bdcru114~ ~bdcru121~ ~bdcru122~ ~bdcru123~ ~bdcru40~ ~bdcru54~ ~bdcru55~ ~bdcrue42~ ~bdcrue51~ ~bdcrue53~ ~bdcrum42~ ~bdcrur41~ ~bdcrur42~ ~bdcrus23~ ~bdcrus35~ ~bdcrus36~ ~bdcrus82~ ~bdcrus94~ ~bdcrus98~ ~bdcult01~ ~bdcult26~ ~bddagf32~ ~bddagf51~ ~bddanin2~ ~bddcler3~ ~bdff1000~ ~bdff1001~ ~bdfinal2~ ~bdfist26~ ~bdfist91~ ~bdfistcl~ ~bdfistex~ ~bdgarro2~ ~bdgarrus~ ~bdguar24~ ~bdhormor~ ~bdinsa07~ ~bdkorde4~ ~bdkorme6~ ~bdkorme8~ ~bdlieutc~ ~bdmerccr~ ~bdonoro~ ~bdteam12~ ~bdtristi~ ~bdtrust2~ ~bdwave24~ ~bdwave44~ ~bdwave51~ ~bdwave52~ ~bdwtr31~ ~bdwtr44~ ~bdwtr53~ ~booter~ ~bounha~ ~bpgorch~ ~bpkranc2~ ~bpthbkgd~ ~braiwa3~ ~ccguard2~ ~cltcut01~ ~cyrando~ ~dadrow10~ ~docsol01~ ~drowspe~ ~dw#repr2~ ~dw#rnlr4~ ~egenia~ ~everard2~ ~flampun2~ ~flyfgt02~ ~gaal01~ ~gatewa2~ ~jl#ruprt~ ~kpgate01~ ~kpgate02~ ~leaggu1~ ~leaggu2~ ~monk~ ~ohbimasc~ ~ohnmerc1~ ~ohnmiron~ ~ohnwmc13~ ~ohrdmh1~ ~ohrfdw1~ ~ohrphm~ ~ohrrolf~ ~ohrshr22~ ~pirsea03~ ~ppnalj~ ~prophet3~ ~pumberl~ ~pwauk1~ ~ragefa~ ~rsdinitf~ ~rsdmnk03~ ~rsdmnk04~ ~rsdmnkc~ ~sargrd02~ ~sargrd14~ ~saripg04~ ~shthlt01~ ~suelf11~ ~suelfw3~ ~suelfw8~ ~tenya~ ~tenya2~ ~ttminsc~ ~valran01~ ~voinor~ ~vvamn1~ ~walla~ ~yssold16~ ~yusef~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 14 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~20kntvir~ ~51duecl~ ~52duecl~ ~acolyte~ ~amtarc01~ ~amtcle01~ ~bdasha04~ ~bdaun2~ ~bdauziel~ ~bdcccle1~ ~bdccmag2~ ~bdcru43~ ~bdcrubb1~ ~bdcrubbm~ ~bdcruc42~ ~bdcruc48~ ~bdcrue30~ ~bdcrum32~ ~bdcrus38~ ~bdcrus53~ ~bdcrus91~ ~bdcruw43~ ~bdcult04~ ~bdcult27~ ~bdcult42~ ~bdcultx2~ ~bddagfx1~ ~bddamarr~ ~bddm01~ ~bdfist40~ ~bdfist61~ ~bdfist62~ ~bdfist80~ ~bdfist82~ ~bdfistcc~ ~bdfistx1~ ~bdguar20~ ~bdguar60~ ~bdhelvda~ ~bdkjarva~ ~bdkorme2~ ~bdolvena~ ~bdpremat~ ~bdsahgd3~ ~bdshis04~ ~bdshkorl~ ~bdsorali~ ~bdspenss~ ~bdtherli~ ~bdure2e~ ~bdwave21~ ~bdwtr43~ ~bdwtr54~ ~bdwtr82~ ~bhoisig~ ~bpciril~ ~bpdevlin~ ~bpowyn~ ~bpththf~ ~bylanna~ ~c6extr02~ ~cefgt04~ ~cernd13b~ ~chante2~ ~cscleric~ ~csgaal~ ~cultd2~ ~cultt4~ ~dreampc~ ~eldathl~ ~genth02~ ~heartg4~ ~idiot01~ ~iron5~ ~jarev3~ ~kamir~ ~latlara~ ~leaggu4~ ~leaggu6~ ~leaggu7~ ~mage8a~ ~mage8b~ ~mgass02~ ~nemphr~ ~obssol02~ ~ohbrgua2~ ~ohdhsen2~ ~ohdsumm~ ~ohnredw3~ ~ohnredw4~ ~ohnscrme~ ~ohnwmc34~ ~ohrbssm2~ ~ohrdws03~ ~ohrhmkel~ ~ohrshrn3~ ~pcapt06~ ~pirmur08~ ~poghma7~ ~ppduelc~ ~rsdmnk05~ ~saripg03~ ~seniya~ ~sewdue01~ ~simage1~ ~slapri~ ~suelf6~ ~suelfw14~ ~suelfw15~ ~suelfw7~ ~uddoor02~ ~uddrow01~ ~uddrow18~ ~uddrow33~ ~ulraun~ BEGIN
+ACTION_FOR_EACH uv_c IN ~20kntvir~ ~51duecl~ ~52duecl~ ~acolyte~ ~amtarc01~ ~amtcle01~ ~bdasha04~ ~bdaun2~ ~bdauziel~ ~bdcccle1~ ~bdccmag2~ ~bdcru43~ ~bdcrubb1~ ~bdcrubbm~ ~bdcruc42~ ~bdcruc48~ ~bdcrue30~ ~bdcrum32~ ~bdcrus38~ ~bdcrus53~ ~bdcrus91~ ~bdcruw43~ ~bdcult04~ ~bdcult27~ ~bdcult42~ ~bdcultx2~ ~bddagfx1~ ~bddamarr~ ~bddm01~ ~bdfist40~ ~bdfist61~ ~bdfist62~ ~bdfist80~ ~bdfist82~ ~bdfistcc~ ~bdfistx1~ ~bdguar20~ ~bdguar60~ ~bdhelvda~ ~bdkjarva~ ~bdkorme2~ ~bdolvena~ ~bdpremat~ ~bdsahgd3~ ~bdshis04~ ~bdshkorl~ ~bdsorali~ ~bdspenss~ ~bdtherli~ ~bdure2e~ ~bdwave21~ ~bdwtr43~ ~bdwtr54~ ~bdwtr82~ ~bhoisig~ ~bpciril~ ~bpdevlin~ ~bpowyn~ ~bpththf~ ~bylanna~ ~c6extr02~ ~cefgt04~ ~cernd13b~ ~chante2~ ~cscleric~ ~csgaal~ ~cultd2~ ~cultt4~ ~dreampc~ ~dw#refg1~ ~dw#remg2~ ~dw#remg3~ ~dw#takiy~ ~eldathl~ ~genth02~ ~heartg4~ ~idiot01~ ~iron5~ ~jarev3~ ~jl#rupr3~ ~kamir~ ~latlara~ ~leaggu4~ ~leaggu6~ ~leaggu7~ ~mage8a~ ~mage8b~ ~mgass02~ ~nemphr~ ~obssol02~ ~ohbrgua2~ ~ohdhsen2~ ~ohdsumm~ ~ohnredw3~ ~ohnredw4~ ~ohnscrme~ ~ohnwmc34~ ~ohrbssm2~ ~ohrdws03~ ~ohrhmkel~ ~ohrshrn3~ ~pcapt06~ ~pirmur08~ ~poghma7~ ~ppduelc~ ~rsdmnk05~ ~saripg03~ ~seniya~ ~sewdue01~ ~simage1~ ~slapri~ ~suelf6~ ~suelfw14~ ~suelfw15~ ~suelfw7~ ~uddoor02~ ~uddrow01~ ~uddrow18~ ~uddrow33~ ~ulraun~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 15 END
@@ -90,14 +90,14 @@ ACTION_FOR_EACH uv_c IN ~00solbas~ ~40druidm~ ~41priesm~ ~51barud~ ~61alchem~ ~a
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~00rogba2~ ~00rogbas~ ~10kicksh~ ~11phaen~ ~12phaen~ ~20sabrin~ ~41nate~ ~41zack~ ~53despgu~ ~60pbsorc~ ~acolyte2~ ~akae~ ~amduel01~ ~amduel02~ ~ammonk01~ ~arenthis~ ~arnwar03~ ~bdaun~ ~bdbelben~ ~bdbridg1~ ~bdccmag1~ ~bdccsol4~ ~bdcorint~ ~bdcru107~ ~bdcru44~ ~bdcru50~ ~bdcru53~ ~bdcrue31~ ~bdcrue44~ ~bdcrue55~ ~bdcrum30~ ~bdcrum31~ ~bdcrumf7~ ~bdcruml6~ ~bdcrus11~ ~bdcrus24~ ~bdcrus29~ ~bdcrus33~ ~bdcrus46~ ~bdcrus84~ ~bdcrus85~ ~bdcrus93~ ~bdcruw49~ ~bdcruz02~ ~bdcult30~ ~bddazzo~ ~bddcler1~ ~bddelton~ ~bddm02~ ~bddm06~ ~bddm07~ ~bddosia2~ ~bddssen~ ~bddugraf~ ~bdffmage~ ~bdfist31~ ~bdfist96~ ~bdfist97~ ~bdhelvd2~ ~bdinsa04~ ~bdinsa06~ ~bdjayvis~ ~bdkherr~ ~bdlieutd~ ~bdlieute~ ~bdmadele~ ~bdmerc03~ ~bdmesse1~ ~bdmesse2~ ~bdmizhen~ ~bdmordau~ ~bdmorlis~ ~bdravoc~ ~bdtaiel2~ ~bdure2b~ ~bdwave15~ ~bdwave25~ ~bdwave28~ ~bdwave35~ ~bdwave54~ ~bdwtr35~ ~bdwtr48b~ ~bdwtr62~ ~bdwtr80~ ~bdwtrx3~ ~bdysseth~ ~bhgaal01~ ~bpthbarb~ ~breg03~ ~c6safa~ ~caehan~ ~cechalle~ ~celogan~ ~chgood06~ ~crew4~ ~cult1~ ~cushad5~ ~dgmag01~ ~drshsp01~ ~flamang~ ~gereth~ ~heartg5~ ~hlcleric~ ~jade4~ ~jael02~ ~jaga3~ ~khellor~ ~obshal01~ ~ohdhrt1~ ~ohdhsen~ ~ohhkwon~ ~ohnrwme1~ ~ohrblynn~ ~ohrbssm1~ ~ohrbssm3~ ~ohrcoren~ ~ohrdwrf2~ ~ohrfiddi~ ~ohrfilli~ ~ohrherat~ ~ohrhgua1~ ~ohrhmon1~ ~ohrslara~ ~ohrsscar~ ~ohrtwofo~ ~oisig~ ~parthf~ ~pcapt04~ ~pcapt05~ ~phoenix~ ~rawleigh~ ~reband05~ ~senorc03~ ~sewdue02~ ~spjeag~ ~suelf10~ ~tirthold~ ~tobban01~ ~tolmag01~ ~trevil02~ ~trfued05~ ~ttbran~ BEGIN
+ACTION_FOR_EACH uv_c IN ~00rogba2~ ~00rogbas~ ~10kicksh~ ~11phaen~ ~12phaen~ ~20sabrin~ ~41nate~ ~41zack~ ~53despgu~ ~60pbsorc~ ~acolyte2~ ~akae~ ~amduel01~ ~amduel02~ ~ammonk01~ ~arenthis~ ~arnwar03~ ~bdaun~ ~bdbelben~ ~bdbridg1~ ~bdccmag1~ ~bdccsol4~ ~bdcorint~ ~bdcru107~ ~bdcru44~ ~bdcru50~ ~bdcru53~ ~bdcrue31~ ~bdcrue44~ ~bdcrue55~ ~bdcrum30~ ~bdcrum31~ ~bdcrumf7~ ~bdcruml6~ ~bdcrus11~ ~bdcrus24~ ~bdcrus29~ ~bdcrus33~ ~bdcrus46~ ~bdcrus84~ ~bdcrus85~ ~bdcrus93~ ~bdcruw49~ ~bdcruz02~ ~bdcult30~ ~bddazzo~ ~bddcler1~ ~bddelton~ ~bddm02~ ~bddm06~ ~bddm07~ ~bddosia2~ ~bddssen~ ~bddugraf~ ~bdffmage~ ~bdfist31~ ~bdfist96~ ~bdfist97~ ~bdhelvd2~ ~bdinsa04~ ~bdinsa06~ ~bdjayvis~ ~bdkherr~ ~bdlieutd~ ~bdlieute~ ~bdmadele~ ~bdmerc03~ ~bdmesse1~ ~bdmesse2~ ~bdmizhen~ ~bdmordau~ ~bdmorlis~ ~bdravoc~ ~bdtaiel2~ ~bdure2b~ ~bdwave15~ ~bdwave25~ ~bdwave28~ ~bdwave35~ ~bdwave54~ ~bdwtr35~ ~bdwtr48b~ ~bdwtr62~ ~bdwtr80~ ~bdwtrx3~ ~bdysseth~ ~bhgaal01~ ~bpthbarb~ ~breg03~ ~c6safa~ ~caehan~ ~cechalle~ ~celogan~ ~chgood06~ ~crew4~ ~cult1~ ~cushad5~ ~dgmag01~ ~drshsp01~ ~dw#pumb4~ ~flamang~ ~gereth~ ~heartg5~ ~hlcleric~ ~jade4~ ~jael02~ ~jaga3~ ~khellor~ ~obshal01~ ~ohdhrt1~ ~ohdhsen~ ~ohhkwon~ ~ohnrwme1~ ~ohrblynn~ ~ohrbssm1~ ~ohrbssm3~ ~ohrcoren~ ~ohrdwrf2~ ~ohrfiddi~ ~ohrfilli~ ~ohrherat~ ~ohrhgua1~ ~ohrhmon1~ ~ohrslara~ ~ohrsscar~ ~ohrtwofo~ ~oisig~ ~parthf~ ~pcapt04~ ~pcapt05~ ~phoenix~ ~rawleigh~ ~reband05~ ~senorc03~ ~sewdue02~ ~spjeag~ ~suelf10~ ~tirthold~ ~tobban01~ ~tolmag01~ ~trevil02~ ~trfued05~ ~ttbran~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 17 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~40rangrc~ ~41clerif~ ~51hstmu~ ~52barud~ ~60initia~ ~60nate~ ~61ypblad~ ~aesold~ ~amcarras~ ~ammag01~ ~arnfgt04~ ~arnwar06~ ~bdasery~ ~bdasha03~ ~bdasha06~ ~bdbfor10~ ~bdbfor13~ ~bdccrec2~ ~bdccsol5~ ~bdchorst~ ~bdcoogan~ ~bdcruc46~ ~bdcruc47~ ~bdcrucm7~ ~bdcrue34~ ~bdcrue43~ ~bdcrue50~ ~bdcruml8~ ~bdcrus54~ ~bdcrus80~ ~bdcrus97~ ~bddagf53~ ~bddagf71~ ~bddelanc~ ~bddeneld~ ~bddsarc2~ ~bddssen1~ ~bdesteba~ ~bdfinal1~ ~bdfist41~ ~bdfist64~ ~bdfist84~ ~bdfist85~ ~bdfist86~ ~bdfist92~ ~bdfist98~ ~bdguar2x~ ~bdhalas2~ ~bdhormo2~ ~bdinsa05~ ~bdisabel~ ~bdkharm~ ~bdkharm2~ ~bdlugg~ ~bdphilo~ ~bdsindre~ ~bdwarma1~ ~bdwave34~ ~bdwtr38~ ~bdwtr39~ ~bdwtr93~ ~bhguard~ ~bpalueno~ ~c6bruen~ ~c6extr03~ ~c6extr04~ ~cefgt02~ ~cltiva01~ ~cultt3~ ~cushad2~ ~dadrow1~ ~daelf~ ~digger_a~ ~gromg11~ ~heartg1~ ~isla~ ~izefia~ ~jade1~ ~jael04~ ~kaypal02~ ~keeper~ ~kent~ ~obshal03~ ~ohbgua10~ ~ohhcab25~ ~ohhcabri~ ~ohhculak~ ~ohhweimi~ ~ohngduke~ ~ohnhayes~ ~ohnlea~ ~ohnredw~ ~ohrcloak~ ~ohrfdw2~ ~ohrropm4~ ~ohrropml~ ~ohrshsor~ ~ohrssm01~ ~pbhunt05~ ~pirmur05~ ~plmetr01~ ~ppaph2~ ~pptiax2~ ~rethug02~ ~rigen02~ ~sarjai01~ ~shthlt02~ ~shthstor~ ~suelfw10~ ~suelfw13~ ~suelfw2~ ~tdr6a~ ~trskin06~ ~vvpriest~ ~vvshad5~ ~yssold14~ BEGIN
+ACTION_FOR_EACH uv_c IN ~40rangrc~ ~41clerif~ ~51hstmu~ ~52barud~ ~60initia~ ~60nate~ ~61ypblad~ ~aesold~ ~amcarras~ ~ammag01~ ~arnfgt04~ ~arnwar06~ ~bdasery~ ~bdasha03~ ~bdasha06~ ~bdbfor10~ ~bdbfor13~ ~bdccrec2~ ~bdccsol5~ ~bdchorst~ ~bdcoogan~ ~bdcruc46~ ~bdcruc47~ ~bdcrucm7~ ~bdcrue34~ ~bdcrue43~ ~bdcrue50~ ~bdcruml8~ ~bdcrus54~ ~bdcrus80~ ~bdcrus97~ ~bddagf53~ ~bddagf71~ ~bddelanc~ ~bddeneld~ ~bddsarc2~ ~bddssen1~ ~bdesteba~ ~bdfinal1~ ~bdfist41~ ~bdfist64~ ~bdfist84~ ~bdfist85~ ~bdfist86~ ~bdfist92~ ~bdfist98~ ~bdguar2x~ ~bdhalas2~ ~bdhormo2~ ~bdinsa05~ ~bdisabel~ ~bdkharm~ ~bdkharm2~ ~bdlugg~ ~bdphilo~ ~bdsindre~ ~bdwarma1~ ~bdwave34~ ~bdwtr38~ ~bdwtr39~ ~bdwtr93~ ~bhguard~ ~bpalueno~ ~c6bruen~ ~c6extr03~ ~c6extr04~ ~cefgt02~ ~cltiva01~ ~cultt3~ ~cushad2~ ~dadrow1~ ~daelf~ ~digger_a~ ~dw#remg1~ ~dw#rnlr5~ ~gromg11~ ~heartg1~ ~isla~ ~izefia~ ~jade1~ ~jael04~ ~kaypal02~ ~keeper~ ~kent~ ~obshal03~ ~ohbgua10~ ~ohhcab25~ ~ohhcabri~ ~ohhculak~ ~ohhweimi~ ~ohngduke~ ~ohnhayes~ ~ohnlea~ ~ohnredw~ ~ohrcloak~ ~ohrfdw2~ ~ohrropm4~ ~ohrropml~ ~ohrshsor~ ~ohrssm01~ ~pbhunt05~ ~pirmur05~ ~plmetr01~ ~ppaph2~ ~pptiax2~ ~rethug02~ ~rigen02~ ~sarjai01~ ~shthlt02~ ~shthstor~ ~suelfw10~ ~suelfw13~ ~suelfw2~ ~tdr6a~ ~trskin06~ ~vvpriest~ ~vvshad5~ ~yssold14~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 18 END
@@ -111,35 +111,35 @@ ACTION_FOR_EACH uv_c IN ~21xuki~ ~50pairi~ ~61venomi~ ~amcst04~ ~ar18prie~ ~arnt
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~00arif~ ~00solba1~ ~00solba2~ ~20dereth~ ~41oria~ ~52zama~ ~65rucol4~ ~amcst02~ ~amcst03~ ~ammerc02~ ~ammgrd01~ ~amtgen01~ ~ar18dwaf~ ~bdalachi~ ~bdcru109~ ~bdcruc44~ ~bdcrzake~ ~bdcult25~ ~bdcult28~ ~bdcult43~ ~bddssen6~ ~bdesseri~ ~bdfist27~ ~bdgiddia~ ~bdkorlas~ ~bdlieuta~ ~bdlieutf~ ~bdrhayla~ ~bdschae2~ ~bdstysic~ ~bdteam31~ ~bdteam32~ ~bdteam33~ ~bdtutor~ ~bdwave26~ ~bdwave47~ ~bdwtrx35~ ~bdwtrx36~ ~bpaluena~ ~bpciri2~ ~braiwa1~ ~c6drow1~ ~c6mess~ ~cefgt03~ ~cor~ ~cultd4~ ~cultd6~ ~cultt3a~ ~dadrow14~ ~dagmag01~ ~gorgua02~ ~hajanos~ ~heartg3~ ~jahei1~ ~kendak~ ~kproen02~ ~kryll~ ~loutm01~ ~mourner8~ ~naliames~ ~ohbgua12~ ~ohhkeno~ ~ohndaxus~ ~ohnguar1~ ~ohnpotme~ ~ohnredw7~ ~ohnthfi1~ ~ohnthkni~ ~ohrhmfen~ ~ohrovidi~ ~ohrropm5~ ~ohrsbg~ ~ohrshr23~ ~ohrtheye~ ~pardru~ ~phanda~ ~pirmur11~ ~pirmur13~ ~plfarm02~ ~plfarm03~ ~ppdra2~ ~ppsanik~ ~rigen03~ ~sarmil02~ ~shth06~ ~termer03~ ~tobpar02~ ~trcut07~ ~uddrow35~ ~udtrap06~ ~vakola~ ~vara~ ~yssold15~ ~zilfgt02~ BEGIN
+ACTION_FOR_EACH uv_c IN ~00arif~ ~00solba1~ ~00solba2~ ~20dereth~ ~41oria~ ~52zama~ ~65rucol4~ ~amcst02~ ~amcst03~ ~ammerc02~ ~ammgrd01~ ~amtgen01~ ~ar18dwaf~ ~bdalachi~ ~bdcru109~ ~bdcruc44~ ~bdcrzake~ ~bdcult25~ ~bdcult28~ ~bdcult43~ ~bddssen6~ ~bdesseri~ ~bdfist27~ ~bdgiddia~ ~bdkorlas~ ~bdlieuta~ ~bdlieutf~ ~bdrhayla~ ~bdschae2~ ~bdstysic~ ~bdteam31~ ~bdteam32~ ~bdteam33~ ~bdtutor~ ~bdwave26~ ~bdwave47~ ~bdwtrx35~ ~bdwtrx36~ ~bpaluena~ ~bpciri2~ ~braiwa1~ ~c6drow1~ ~c6mess~ ~cefgt03~ ~cor~ ~cultd4~ ~cultd6~ ~cultt3a~ ~dadrow14~ ~dagmag01~ ~dw#repr1~ ~dw#talmg~ ~gorgua02~ ~hajanos~ ~heartg3~ ~jahei1~ ~kendak~ ~kproen02~ ~kryll~ ~loutm01~ ~mourner8~ ~naliames~ ~ohbgua12~ ~ohhkeno~ ~ohndaxus~ ~ohnguar1~ ~ohnpotme~ ~ohnredw7~ ~ohnthfi1~ ~ohnthkni~ ~ohrhmfen~ ~ohrovidi~ ~ohrropm5~ ~ohrsbg~ ~ohrshr23~ ~ohrtheye~ ~pardru~ ~phanda~ ~pirmur11~ ~pirmur13~ ~plfarm02~ ~plfarm03~ ~ppdra2~ ~ppsanik~ ~rigen03~ ~sarmil02~ ~shth06~ ~termer03~ ~tobpar02~ ~trcut07~ ~uddrow35~ ~udtrap06~ ~vakola~ ~vara~ ~yssold15~ ~zilfgt02~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 20 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~00rogba1~ ~20kris~ ~41shamaf~ ~53ginafd~ ~53kadres~ ~aeextort~ ~amsmug01~ ~bdakanna~ ~bdcccae~ ~bdcccor~ ~bdcoun03~ ~bdcru51~ ~bdcrue54~ ~bdcuvier~ ~bddeep~ ~bddm08~ ~bddrowfi~ ~bdfistm2~ ~bdguar57~ ~bdlieutb~ ~bdwave22~ ~bdwynan~ ~bperdiem~ ~braiwa5~ ~cltcut03~ ~corgeig~ ~danno~ ~drizzt~ ~drowpm~ ~gall~ ~garren~ ~genth01~ ~gentmg01~ ~gromg03~ ~gromg05~ ~gromg13~ ~hlarch~ ~jahei4~ ~mgkhol01~ ~mookft01~ ~ohbrgua1~ ~ohdtread~ ~ohnmerc3~ ~ohnmmer1~ ~ohnrwt4~ ~ohnthkn1~ ~ohnthkn2~ ~ohrdwrf1~ ~ohrdws01~ ~ohrghell~ ~ohrhgua2~ ~ohrjolst~ ~ohrlemp~ ~ohrovs9~ ~ohrphyll~ ~ohrsgma1~ ~ohrshdmm~ ~ohrshm9~ ~ohrshr20~ ~ohrshrn1~ ~ohrshrn2~ ~plmetg01~ ~ppshad01~ ~ppwanev~ ~proptal~ ~senorc01~ ~shupol01~ ~sppain~ ~suelf13~ ~suendel7~ ~tdr10a~ ~tdr10b~ ~termer05~ ~uddrow03~ ~uddrow30~ ~udsvir03~ BEGIN
+ACTION_FOR_EACH uv_c IN ~00rogba1~ ~20kris~ ~41shamaf~ ~53ginafd~ ~53kadres~ ~aeextort~ ~amsmug01~ ~bdakanna~ ~bdcccae~ ~bdcccor~ ~bdcoun03~ ~bdcru51~ ~bdcrue54~ ~bdcuvier~ ~bddeep~ ~bddm08~ ~bddrowfi~ ~bdfistm2~ ~bdguar57~ ~bdlieutb~ ~bdwave22~ ~bdwynan~ ~bperdiem~ ~braiwa5~ ~cltcut03~ ~corgeig~ ~danno~ ~drizzt~ ~drowpm~ ~dw#drct3~ ~dw#drctc~ ~gall~ ~garren~ ~genth01~ ~gentmg01~ ~gromg03~ ~gromg05~ ~gromg13~ ~hlarch~ ~jahei4~ ~mgkhol01~ ~mookft01~ ~ohbrgua1~ ~ohdtread~ ~ohnmerc3~ ~ohnmmer1~ ~ohnrwt4~ ~ohnthkn1~ ~ohnthkn2~ ~ohrdwrf1~ ~ohrdws01~ ~ohrghell~ ~ohrhgua2~ ~ohrjolst~ ~ohrlemp~ ~ohrovs9~ ~ohrphyll~ ~ohrsgma1~ ~ohrshdmm~ ~ohrshm9~ ~ohrshr20~ ~ohrshrn1~ ~ohrshrn2~ ~plmetg01~ ~ppshad01~ ~ppwanev~ ~proptal~ ~senorc01~ ~shupol01~ ~sppain~ ~suelf13~ ~suendel7~ ~tdr10a~ ~tdr10b~ ~termer05~ ~uddrow03~ ~uddrow30~ ~udsvir03~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 21 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~11koluhm~ ~11oswald~ ~40druidf~ ~52dueclx~ ~60nateh~ ~amarch01~ ~arnwar10~ ~bdandrus~ ~bdcruw45~ ~bdcruw47~ ~bddssen5~ ~bdferrus~ ~bdffwiz~ ~bdinsa01~ ~bdjamven~ ~bdjulan2~ ~bdtrist2~ ~bdwave36~ ~bharken~ ~booter02~ ~braiwa2~ ~c6elf1~ ~cedruid1~ ~cedruid2~ ~cefald01~ ~chgood08~ ~cltcut02~ ~daghaun1~ ~doghma~ ~heartg2~ ~kaysmg01~ ~obshal06~ ~ohb1aeri~ ~ohb2dorn~ ~ohbdro02~ ~ohbgua13~ ~ohhhafsa~ ~ohhmirri~ ~ohralor~ ~ohrmocom~ ~ohrmurun~ ~ohrovs2~ ~ohrovsm~ ~ohrsepho~ ~pcapt03~ ~pirmur12~ ~pridem~ ~ryan~ ~sartem01~ ~scjerlia~ ~sphurg~ ~suelleg1~ ~suendel3~ ~talkni01~ ~talkni02~ ~temsup~ ~tobpar03~ ~tobpar06~ ~uddrow36~ ~vulfgt01~ ~warsage~ BEGIN
+ACTION_FOR_EACH uv_c IN ~11koluhm~ ~11oswald~ ~40druidf~ ~52dueclx~ ~60nateh~ ~amarch01~ ~arnwar10~ ~bdandrus~ ~bdcruw45~ ~bdcruw47~ ~bddssen5~ ~bdferrus~ ~bdffwiz~ ~bdinsa01~ ~bdjamven~ ~bdjulan2~ ~bdtrist2~ ~bdwave36~ ~bharken~ ~booter02~ ~braiwa2~ ~c6elf1~ ~cedruid1~ ~cedruid2~ ~cefald01~ ~chgood08~ ~cltcut02~ ~daghaun1~ ~doghma~ ~dw#drctf~ ~dw#drja2~ ~heartg2~ ~kaysmg01~ ~obshal06~ ~ohb1aeri~ ~ohb2dorn~ ~ohbdro02~ ~ohbgua13~ ~ohhhafsa~ ~ohhmirri~ ~ohralor~ ~ohrmocom~ ~ohrmurun~ ~ohrovs2~ ~ohrovsm~ ~ohrsepho~ ~pcapt03~ ~pirmur12~ ~pridem~ ~ryan~ ~sartem01~ ~scjerlia~ ~sphurg~ ~suelleg1~ ~suendel3~ ~talkni01~ ~talkni02~ ~temsup~ ~tobpar03~ ~tobpar06~ ~uddrow36~ ~vulfgt01~ ~warsage~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 22 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~40ilium~ ~53oswald~ ~61ypblax~ ~61ypfigh~ ~61ypfigx~ ~63tasha~ ~amaran~ ~bdchal02~ ~bdchal03~ ~bdhalbaz~ ~bdolonei~ ~bdprst01~ ~bdturm01~ ~chalpc03~ ~chalpc08~ ~chalpc14~ ~chang01~ ~chsam01~ ~dadrow11~ ~demfig01~ ~dgdru01~ ~dgfig01~ ~durlagt~ ~entar~ ~flyfgt04~ ~fsmage01~ ~gordeck9~ ~gorwom06~ ~gpthief1~ ~hlmage~ ~jarlaxle~ ~kontik~ ~loutm02~ ~meliss01~ ~obshal02~ ~obssol03~ ~ohb1keld~ ~ohb1mnsc~ ~ohb2blth~ ~ohbbclt4~ ~ohbgla01~ ~ohbgua11~ ~ohbhort~ ~ohblea~ ~ohblngg1~ ~ohbmolza~ ~ohdterp~ ~ohhghuf~ ~ohnredw5~ ~ohnvg01~ ~ohnvrw1~ ~ohrdanys~ ~ohrdws02~ ~ohrhgua3~ ~ohrjassa~ ~ohrshr11~ ~ohrshr12~ ~ohrshr21~ ~pbhunt01~ ~ppdesh~ ~ppdradee~ ~ppduel1~ ~ppireni1~ ~raelis~ ~sargrd08~ ~sarkis02~ ~sendai2~ ~senken01~ ~tanthf01~ ~tanwiz04~ ~thalan~ ~tobpar01~ ~tobpar05~ ~uddrow50~ ~udtrap02~ ~vakfgt01~ ~zilmag01~ BEGIN
+ACTION_FOR_EACH uv_c IN ~40ilium~ ~53oswald~ ~61ypblax~ ~61ypfigh~ ~61ypfigx~ ~63tasha~ ~amaran~ ~bdchal02~ ~bdchal03~ ~bdhalbaz~ ~bdolonei~ ~bdprst01~ ~bdturm01~ ~c#stlmst~ ~chalpc03~ ~chalpc08~ ~chalpc14~ ~chang01~ ~chsam01~ ~dadrow11~ ~demfig01~ ~dgdru01~ ~dgfig01~ ~durlagt~ ~entar~ ~flyfgt04~ ~fsmage01~ ~gordeck9~ ~gorwom06~ ~gpthief1~ ~hlmage~ ~jarlaxle~ ~kontik~ ~l-breg3~ ~loutm02~ ~meliss01~ ~obshal02~ ~obssol03~ ~ohb1keld~ ~ohb1mnsc~ ~ohb2blth~ ~ohbbclt4~ ~ohbgla01~ ~ohbgua11~ ~ohbhort~ ~ohblea~ ~ohblngg1~ ~ohbmolza~ ~ohdterp~ ~ohhghuf~ ~ohnredw5~ ~ohnvg01~ ~ohnvrw1~ ~ohrdanys~ ~ohrdws02~ ~ohrhgua3~ ~ohrjassa~ ~ohrshr11~ ~ohrshr12~ ~ohrshr21~ ~pbhunt01~ ~ppdesh~ ~ppdradee~ ~ppduel1~ ~ppireni1~ ~raelis~ ~sargrd08~ ~sarkis02~ ~sendai2~ ~senken01~ ~tanthf01~ ~tanwiz04~ ~thalan~ ~tobpar01~ ~tobpar05~ ~uddrow50~ ~udtrap02~ ~vakfgt01~ ~zilmag01~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 23 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~41bishop~ ~41clerim~ ~53malavo~ ~ammerc01~ ~ar18thif~ ~bdangath~ ~bdbarghe~ ~bdstrunk~ ~bdwarma2~ ~bdwarma3~ ~bdwtr61~ ~c6drizz~ ~cefgt01~ ~chalpc05~ ~chalpc06~ ~cushad3~ ~cutammag~ ~druidad~ ~genmag01~ ~genthf01~ ~gorcamb4~ ~gordeck7~ ~gpmage1~ ~gromg08~ ~hlrevan~ ~jade3~ ~jahei3~ ~loutm03~ ~naldirt~ ~ohb1neer~ ~ohb2korg~ ~ohbbclt2~ ~ohbberyl~ ~ohbdulf~ ~ohbpol~ ~ohbstirv~ ~ohddef01~ ~ohddef02~ ~ohdtree1~ ~ohhayesh~ ~ohnredw1~ ~ohnvgk~ ~ohramphi~ ~ohrfassa~ ~ohrhaldo~ ~ohrmeems~ ~ohrrazva~ ~ohrshani~ ~ohrshdm9~ ~ohrshmer~ ~ohrshr31~ ~ohrshrn5~ ~ohrshsos~ ~ohrtorca~ ~pirmur04~ ~rengaa~ ~sargrd07~ ~sarmag01~ ~sengua01~ ~shandal2~ ~shugod01~ ~sincylia~ ~suendel1~ ~suendel8~ ~sumoon~ ~vvsansuk~ BEGIN
+ACTION_FOR_EACH uv_c IN ~41bishop~ ~41clerim~ ~53malavo~ ~ammerc01~ ~ar18thif~ ~bdangath~ ~bdbarghe~ ~bdstrunk~ ~bdwarma2~ ~bdwarma3~ ~bdwtr61~ ~c6drizz~ ~cefgt01~ ~chalpc05~ ~chalpc06~ ~cushad3~ ~cutammag~ ~druidad~ ~dw#remg4~ ~genmag01~ ~genthf01~ ~gorcamb4~ ~gordeck7~ ~gpmage1~ ~gromg08~ ~hlrevan~ ~jade3~ ~jahei3~ ~loutm03~ ~naldirt~ ~ohb1neer~ ~ohb2korg~ ~ohbbclt2~ ~ohbberyl~ ~ohbdulf~ ~ohbpol~ ~ohbstirv~ ~ohddef01~ ~ohddef02~ ~ohdtree1~ ~ohhayesh~ ~ohnredw1~ ~ohnvgk~ ~ohramphi~ ~ohrfassa~ ~ohrhaldo~ ~ohrmeems~ ~ohrrazva~ ~ohrshani~ ~ohrshdm9~ ~ohrshmer~ ~ohrshr31~ ~ohrshrn5~ ~ohrshsos~ ~ohrtorca~ ~pirmur04~ ~rengaa~ ~sargrd07~ ~sarmag01~ ~sengua01~ ~shandal2~ ~shugod01~ ~sincylia~ ~suendel1~ ~suendel8~ ~sumoon~ ~vvsansuk~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 24 END
@@ -153,14 +153,14 @@ ACTION_FOR_EACH uv_c IN ~00hadya~ ~11denham~ ~20emma~ ~41mystic~ ~41shamam~ ~50t
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~00jabir~ ~11ragnib~ ~51zama~ ~53heggr~ ~65brutai~ ~ammgrd04~ ~ar18mage~ ~bhnalla~ ~chalpc12~ ~chtaz02~ ~cutbalth~ ~cutmelis~ ~elmin5~ ~gdruid~ ~gorcar~ ~gordeck5~ ~harpass1~ ~jolus~ ~kproen03~ ~nalbarg~ ~ohb2phar~ ~ohbbann2~ ~ohbbclt3~ ~ohbtimmo~ ~ohbvoghi~ ~ohdcrcut~ ~ohdneo03~ ~ohdppet~ ~ohdtree3~ ~ohhhafiz~ ~ohhjiang~ ~ohnmolza~ ~ohnrwt1~ ~ohnrwt3~ ~ohnvgb~ ~ohrsdg2~ ~ppdesh2~ ~ppsaem~ ~ppsuna~ ~sargrd05~ ~sarkis04~ ~sengua02~ ~sengua03~ ~shugmg01~ ~suendel2~ ~uddoor08~ ~uddoor09~ ~uddrow02~ ~uddrow17~ ~ulcast~ ~z61grish~ BEGIN
+ACTION_FOR_EACH uv_c IN ~00jabir~ ~11ragnib~ ~51zama~ ~53heggr~ ~65brutai~ ~ammgrd04~ ~ar18mage~ ~bhnalla~ ~chalpc12~ ~chtaz02~ ~cutbalth~ ~cutmelis~ ~elmin5~ ~gdruid~ ~gorcar~ ~gordeck5~ ~harpass1~ ~jolus~ ~kproen03~ ~nalbarg~ ~o#hajan~ ~ohb2phar~ ~ohbbann2~ ~ohbbclt3~ ~ohbtimmo~ ~ohbvoghi~ ~ohdcrcut~ ~ohdneo03~ ~ohdppet~ ~ohdtree3~ ~ohhhafiz~ ~ohhjiang~ ~ohnmolza~ ~ohnrwt1~ ~ohnrwt3~ ~ohnvgb~ ~ohrsdg2~ ~ppdesh2~ ~ppsaem~ ~ppsuna~ ~sargrd05~ ~sarkis04~ ~sengua02~ ~sengua03~ ~shugmg01~ ~suendel2~ ~uddoor08~ ~uddoor09~ ~uddrow02~ ~uddrow17~ ~ulcast~ ~z61grish~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 26 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~50limha~ ~52dolon~ ~62redwi3~ ~63cedrin~ ~63vese~ ~65skxvm~ ~66haorc1~ ~673skxvm~ ~alex~ ~bdcaela3~ ~c6elven2~ ~chalpc15~ ~chevil10~ ~chgood07~ ~cutamfig~ ~dradee2~ ~gorcamb2~ ~hlketta2~ ~isaea~ ~jael03~ ~jklshm~ ~malavon~ ~ohb2sarv~ ~ohbdmnk1~ ~ohbdmnk2~ ~ohbgerro~ ~ohbsmnk2~ ~ohdcru01~ ~ohnvicro~ ~ohrhdeep~ ~ohrmassa~ ~ohrsgma2~ ~parfig16~ ~ppsaem2~ ~ppsaem3~ ~resuna~ ~sendai8~ ~sengua04~ ~senpri01~ ~shugar01~ ~shugfg01~ ~suelf12~ ~tolger~ ~udchal~ ~uddoor05~ ~yaga04~ BEGIN
+ACTION_FOR_EACH uv_c IN ~50limha~ ~52dolon~ ~62redwi3~ ~63cedrin~ ~63vese~ ~65skxvm~ ~66haorc1~ ~673skxvm~ ~alex~ ~bdcaela3~ ~c6elven2~ ~chalpc15~ ~chevil10~ ~chgood07~ ~cutamfig~ ~dradee2~ ~dw#drctb~ ~gorcamb2~ ~hlketta2~ ~isaea~ ~jael03~ ~jklshm~ ~malavon~ ~ohb2sarv~ ~ohbdmnk1~ ~ohbdmnk2~ ~ohbgerro~ ~ohbsmnk2~ ~ohdcru01~ ~ohnvicro~ ~ohrhdeep~ ~ohrmassa~ ~ohrsgma2~ ~parfig16~ ~ppsaem2~ ~ppsaem3~ ~resuna~ ~sendai8~ ~sengua04~ ~senpri01~ ~shugar01~ ~shugfg01~ ~suelf12~ ~tolger~ ~udchal~ ~uddoor05~ ~yaga04~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 27 END
@@ -174,14 +174,14 @@ ACTION_FOR_EACH uv_c IN ~00nur~ ~25spell~ ~53majras~ ~62saabl2~ ~63kntxvm~ ~67re
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~41lysara~ ~41necrom~ ~53dropr~ ~53imphra~ ~63buvai~ ~63fynne~ ~64orrick~ ~66haorc3~ ~67toral~ ~amsaemon~ ~bazeye01~ ~chalpc16~ ~chang02~ ~elmin1~ ~gbard~ ~halbaz~ ~hgnya01~ ~hprelate~ ~ohbhorff~ ~ohbmardi~ ~ohbsymm~ ~ohbthkni~ ~ohbvogff~ ~ohhphrey~ ~ohrcuddy~ ~ppcowled~ ~sarkis01~ ~shugpr01~ ~tolger2~ ~uddoor06~ ~vvcat~ BEGIN
+ACTION_FOR_EACH uv_c IN ~41lysara~ ~41necrom~ ~53dropr~ ~53imphra~ ~63buvai~ ~63fynne~ ~64orrick~ ~66haorc3~ ~67toral~ ~amsaemon~ ~bazeye01~ ~chalpc16~ ~chang02~ ~dw#drcta~ ~elmin1~ ~gbard~ ~halbaz~ ~hgnya01~ ~hprelate~ ~ohbhorff~ ~ohbmardi~ ~ohbsymm~ ~ohbthkni~ ~ohbvogff~ ~ohhphrey~ ~ohrcuddy~ ~ppcowled~ ~sarkis01~ ~shugpr01~ ~tolger2~ ~uddoor06~ ~vvcat~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 29 END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~62redwin~ ~63orricf~ ~63thaymm~ ~bazmonk~ ~bdentar~ ~chalpc04~ ~chalpc13~ ~daqilue~ ~fsmage04~ ~gordeck6~ ~gormad1~ ~jklsum~ ~ohbjoker~ ~ohdbald~ ~ohddef03~ ~ohdnaima~ ~ohdneo01~ ~ohdneo02~ ~ohdppal~ ~ohdppe01~ ~ohhiqbal~ ~ppwanev2~ ~ppworker~ ~sendai4~ ~sendai6~ ~sendai7~ ~vvarkan~ BEGIN
+ACTION_FOR_EACH uv_c IN ~62redwin~ ~63orricf~ ~63thaymm~ ~bazmonk~ ~bdentar~ ~c#stelta~ ~chalpc04~ ~chalpc13~ ~daqilue~ ~fsmage04~ ~gordeck6~ ~gormad1~ ~jklsum~ ~ohbjoker~ ~ohdbald~ ~ohddef03~ ~ohdnaima~ ~ohdneo01~ ~ohdneo02~ ~ohdppal~ ~ohdppe01~ ~ohhiqbal~ ~ppwanev2~ ~ppworker~ ~sendai4~ ~sendai6~ ~sendai7~ ~vvarkan~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       READ_LONG 0x1c uv_ouro PATCH_IF uv_ouro = 0 BEGIN WRITE_LONG 0x1c 30 END
@@ -202,14 +202,14 @@ ACTION_FOR_EACH uv_c IN ~63thaymf~ ~67skxvm~ ~arkanisg~ ~arnwar07~ ~c6elhan~ ~ch
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~amnis3~ ~amnis3a~ ~amnis3b~ ~amnis4~ ~arkani3~ ~bdbfort4~ ~bdephrik~ ~bdff1697~ ~bdffgirl~ ~bdffvida~ ~bdffxxii~ ~bdfistcd~ ~bdfistce~ ~bdfistcf~ ~bdfistxx~ ~bdgu1697~ ~bdguar53~ ~bdguar54~ ~bdguar56~ ~bdjenks~ ~bdlucill~ ~bdmugg1~ ~bdmugg3~ ~bdriggs~ ~bork~ ~bouncer~ ~caldo~ ~dadrow19~ ~dadrow24~ ~dadrow26~ ~dadrow7~ ~delryng1~ ~dratan~ ~druff1~ ~druff2~ ~ffcust08~ ~flam4~ ~gphil03~ ~gsarch02~ ~halfen~ ~halfen2~ ~housen~ ~housen2~ ~housen3~ ~housen4~ ~housen5~ ~housen6~ ~hunter~ ~hunter1~ ~hunter2~ ~inspect~ ~ironelit~ ~ironguar~ ~korgoo01~ ~korpimg1~ ~kpgrd01~ ~lddarchr~ ~lobar~ ~marl~ ~ohdrikko~ ~ppsail03~ ~prisong1~ ~prisong2~ ~prisonk1~ ~slaver2~ ~slaver4~ ~stguard2~ ~stguard3~ ~surly~ ~tanadv02~ ~tantug02~ ~trfued02~ ~trfued03~ ~trfued04~ ~trfued06~ ~trfued07~ ~trfued08~ ~uhman02~ ~uhmer02~ ~vicg3~ ~watch2~ ~yscara05~ BEGIN
+ACTION_FOR_EACH uv_c IN ~amnis3~ ~amnis3a~ ~amnis3b~ ~amnis4~ ~arkani3~ ~bdbfort4~ ~bdephrik~ ~bdff1697~ ~bdffgirl~ ~bdffvida~ ~bdffxxii~ ~bdfistcd~ ~bdfistce~ ~bdfistcf~ ~bdfistxx~ ~bdgu1697~ ~bdguar53~ ~bdguar54~ ~bdguar56~ ~bdjenks~ ~bdlucill~ ~bdmugg1~ ~bdmugg3~ ~bdriggs~ ~bork~ ~bouncer~ ~caldo~ ~dadrow19~ ~dadrow24~ ~dadrow26~ ~dadrow7~ ~delryng1~ ~dratan~ ~druff1~ ~druff2~ ~dw#c3bt1~ ~dw#c3bt2~ ~dw#c3bt3~ ~dw#c3cbt~ ~dw#dafla~ ~ffcust08~ ~flam4~ ~gphil03~ ~gsarch02~ ~halfen~ ~halfen2~ ~housen~ ~housen2~ ~housen3~ ~housen4~ ~housen5~ ~housen6~ ~hunter~ ~hunter1~ ~hunter2~ ~inspect~ ~ironelit~ ~ironguar~ ~korgoo01~ ~korpimg1~ ~kpgrd01~ ~lddarchr~ ~lobar~ ~marl~ ~o#hapri~ ~ohdrikko~ ~ppsail03~ ~prisong1~ ~prisong2~ ~prisonk1~ ~slaver2~ ~slaver4~ ~stguard2~ ~stguard3~ ~surly~ ~tanadv02~ ~tantug02~ ~trfued02~ ~trfued03~ ~trfued04~ ~trfued06~ ~trfued07~ ~trfued08~ ~uhman02~ ~uhmer02~ ~vicg3~ ~watch2~ ~yscara05~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~bandita~ ~banditcy~ ~caedmo~ ~elkart~ ~fergus~ ~ffhunt1~ ~flamc7~ ~iron14~ ~iron8~ ~irongu01~ ~nethgua2~ BEGIN
+ACTION_FOR_EACH uv_c IN ~bandita~ ~banditcy~ ~c#stsdp2~ ~caedmo~ ~elkart~ ~fergus~ ~ffhunt1~ ~flamc7~ ~iron14~ ~iron8~ ~irongu01~ ~nethgua2~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
@@ -225,7 +225,7 @@ ACTION_FOR_EACH uv_c IN ~bdshme02~ ~chgood01~ ~flam5~ ~guard1~ ~guard2~ ~housg3~
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~bandit~ ~ffhunt3~ ~flamal~ ~flame4~ ~housg4~ ~merchg~ ~nethgua1~ ~rsdapp02~ ~sguard1~ ~watchn~ BEGIN
+ACTION_FOR_EACH uv_c IN ~bandit~ ~c#stsdpr~ ~c#stsrg1~ ~c#stsrg2~ ~ffhunt3~ ~flamal~ ~flame4~ ~housg4~ ~merchg~ ~nethgua1~ ~rsdapp02~ ~sguard1~ ~watchn~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
@@ -281,7 +281,7 @@ ACTION_FOR_EACH uv_c IN ~amnise5~ ~anothug~ ~bandcap~ ~bdbfor14~ ~bdcrur30~ ~bds
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~amnise3~ ~bandcr~ ~bdbfor11~ ~bdbfor16~ ~bdcrus87~ ~bdkorme5~ ~bdqing~ ~bdsindr2~ ~chgood02~ ~chgood03~ ~flam13~ ~flam5a~ ~flam6~ ~gantol~ ~hmelvin~ ~iron11~ ~irongu~ ~laola~ ~sarcult~ ~udcom02~ ~udcom03~ ~uddrow08~ ~uddrow09~ ~warrid~ ~watch~ ~watch9~ BEGIN
+ACTION_FOR_EACH uv_c IN ~amnise3~ ~bandcr~ ~bdbfor11~ ~bdbfor16~ ~bdcrus87~ ~bdkorme5~ ~bdqing~ ~bdsindr2~ ~chgood02~ ~chgood03~ ~dw#daflu~ ~flam13~ ~flam5a~ ~flam6~ ~gantol~ ~hmelvin~ ~iron11~ ~irongu~ ~laola~ ~sarcult~ ~udcom02~ ~udcom03~ ~uddrow08~ ~uddrow09~ ~warrid~ ~watch~ ~watch9~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
@@ -337,7 +337,7 @@ ACTION_FOR_EACH uv_c IN ~mgket01~ BEGIN
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~aemess~ ~ceigarol~ ~conlan~ ~digby~ ~dolan~ ~doogal~ ~erevain~ ~gallor~ ~iquinva~ ~karrl~ ~mwater~ ~perdue~ ~presfig~ ~terl~ ~ubsvlast~ ~watch3~ BEGIN
+ACTION_FOR_EACH uv_c IN ~aemess~ ~ceigarol~ ~conlan~ ~digby~ ~dolan~ ~doogal~ ~dw#rnlr2~ ~erevain~ ~gallor~ ~iquinva~ ~karrl~ ~mwater~ ~perdue~ ~presfig~ ~terl~ ~ubsvlast~ ~watch3~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
@@ -381,7 +381,7 @@ ACTION_FOR_EACH uv_c IN ~10cranda~ ~10reig~ ~12caulde~ ~12traine~ BEGIN
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~12kadenc~ ~bandit4~ ~bdgass3~ ~glad1~ BEGIN
+ACTION_FOR_EACH uv_c IN ~12kadenc~ ~bandit4~ ~bdgass3~ ~dw#rnlr3~ ~glad1~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       LPF uv_dar INT_VAR quantos = 1 STR_VAR objeto = ~potn08~ END
@@ -749,7 +749,7 @@ ACTION_FOR_EACH uv_c IN ~ammerc03~ BEGIN
     BUT_ONLY
   END
 END
-ACTION_FOR_EACH uv_c IN ~10magdr~ ~11ulbrec~ ~12isher~ ~60sheemh~ ~60sheemi~ ~62elfig~ ~62elfig2~ ~fleezum~ ~fleezum2~ ~flozem~ ~flozem2~ ~harald~ ~kelly~ ~mercwar1~ ~mercwar2~ ~roald~ ~shelhai~ ~ttbelt~ BEGIN
+ACTION_FOR_EACH uv_c IN ~10magdr~ ~11ulbrec~ ~12isher~ ~60sheemh~ ~60sheemi~ ~62elfig~ ~62elfig2~ ~dw#rnlr1~ ~fleezum~ ~fleezum2~ ~flozem~ ~flozem2~ ~harald~ ~kelly~ ~mercwar1~ ~mercwar2~ ~roald~ ~shelhai~ ~ttbelt~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
     COPY_EXISTING ~%uv_c%.cre~ ~override~
       LPF uv_dar INT_VAR quantos = 2 STR_VAR objeto = ~potn08~ END

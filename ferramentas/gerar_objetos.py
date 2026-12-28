@@ -117,6 +117,22 @@ def tpa(gente):
     return "\n".join(out) + "\n"
 
 
+def ler_tpa(texto):
+    """o contrario de tpa(): {pessoa: (objetos, roteiro?, ouro)} do arquivo ja escrito"""
+    out = {}
+    for ns, corpo in re.findall(r"^ACTION_FOR_EACH uv_c IN (.+?) BEGIN\n(.*?)^END$", texto, re.M | re.S):
+        da = [(o, int(q)) for q, o in re.findall(r"uv_dar INT_VAR quantos = (\d+) STR_VAR objeto = ~(\w+)~", corpo)]
+        ouro = re.search(r"WRITE_LONG 0x1c (\d+)", corpo)
+        out.update({n: (da, "uv_roteiro" in corpo, int(ouro[1]) if ouro else 0) for n in re.findall(r"~([^~]+)~", ns)})
+    return out
+
+
+def guardar_ausentes(novo, antigo, existe):
+    """quem ja estava na lista e cuja ficha este jogo nao tem (mod que entra depois) continua nela: em 27/12 47 pessoas de outros mods sumiram assim"""
+    fica = {n: x for n, x in antigo.items() if n not in novo and not existe(n)}
+    return {**novo, **fica}, sorted(fica)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pasta")
@@ -131,6 +147,11 @@ def main(argv=None):
         print(*sorted(g)[:40])
         return int(bool(g))
     if a.aplicar:
+        l = Leitor(a.pasta)
+        arq = LIB / "objetos.tpa"
+        g, ficam = guardar_ausentes(g, ler_tpa(arq.read_text(encoding="utf-8")) if arq.exists() else {}, lambda n: bool(l.ler(n, "cre")))
+        if ficam:
+            print(f"{len(ficam)} de mod que este jogo nao tem continuam na lista: {' '.join(ficam)}")
         (LIB / "objetos.tpa").write_text(tpa(g), encoding="utf-8")
         (LIB / "uvpocao.baf").write_text(roteiro(), encoding="utf-8")
         print("escrito:", LIB / "objetos.tpa")

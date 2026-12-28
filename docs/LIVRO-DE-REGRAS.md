@@ -5,7 +5,7 @@ Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados
 Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). O enredo original não muda.
 As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.
 
-115 páginas de regra no índice do livro, 150 regras: 18 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 16 fica como no jogo original, 33 não se aplica ao jogo, 33 coberta por outro pedido, 11 por medir.
+115 páginas de regra no índice do livro, 150 regras: 19 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 19 fica como no jogo original, 33 não se aplica ao jogo, 33 coberta por outro pedido, 7 por medir.
 
 ## 1. Atributos
 
@@ -22,7 +22,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [salvamento contra veneno pela Constituição, 19 ou mais](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | +1 a +4 | sem coluna na tabela do jogo | **por medir** | ver se cabe como efeito permanente |
 | [regeneração com 20 ou mais](https://adnd2e.fandom.com/wiki/Constitution_%28PHB%29) | 1 ponto a cada 6 turnos, até 1 por turno com 25 | com o componente 1890, igual; o jogo original curava seis vezes mais rápido (15 pontos em vez de 2, com 25) | igual ao livro | medir_regras_vida.py, em partida: 152 s com 25, 20 e 18: 2, 0 e 0 pontos |
 | [círculo máximo, chance de aprender e magias por círculo](https://adnd2e.fandom.com/wiki/Intelligence_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
-| [imunidade a ilusões, 19 ou mais](https://adnd2e.fandom.com/wiki/Intelligence_%28PHB%29) | imune às ilusões do 1º ao 7º círculo | sem coluna na tabela do jogo | **por medir** | ver quais ilusões atingem o personagem |
+| [imunidade a ilusões, 19 ou mais](https://adnd2e.fandom.com/wiki/Intelligence_%28PHB%29) | imune às ilusões do 1º ao 7º círculo | não existe: a Cegueira (ilusão do 1º círculo) pegou em quem tem 19 | fica como no jogo original | medido em partida, 28/12: SPWI106 com salvamento impossível num guerreiro de Inteligência 19; fica como no original |
 | [magias a mais do sacerdote](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | tabela da página | igual com o componente 1730 | comparada casa por casa | regras_livro.py |
 | [salvamento contra magia mental pela Sabedoria](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | -6 a +4 | sem coluna na tabela do jogo | **por medir** | ver se cabe como efeito permanente só contra magia mental |
 | [chance de falha do sacerdote com Sabedoria de 9 a 12](https://adnd2e.fandom.com/wiki/Wisdom_%28PHB%29) | 20% a 5% | não há: a chance de falha de magia só vem de efeito (armadura, maldição, item) | fica como no jogo original | lido no executável (28/12/2026): CGameSprite::Spell |
@@ -70,7 +70,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [características da classe](https://adnd2e.fandom.com/wiki/Bard_%28PHB%29) | descrição da classe | cada característica com fonte, no jogo e em documento | coberta por outro pedido | P199: docs/CLASSES-LIVROS.md e livros_classes.py |
 | [perícias de ladrão](https://adnd2e.fandom.com/wiki/Thief_Skill_Explanations_%28PHB%29) | teste em porcentagem contra 1d100 | arrombar e desarmar: perícia mais um dado contra a dificuldade | o motor não permite | baldursgateee.th.gl, regra Opening Locks; o motor não rola 1d100 aqui |
 | [multiplicador do ataque pelas costas](https://adnd2e.fandom.com/wiki/Thief_Skill_Explanations_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
-| [ladrão lê pergaminho de mago a partir do 10º nível](https://adnd2e.fandom.com/wiki/Thief_Skill_Explanations_%28PHB%29) | 25% de falha | não medido | **por medir** | ladrão de 9º, 10º e 24º nível com pergaminho |
+| [ladrão lê pergaminho de mago a partir do 10º nível](https://adnd2e.fandom.com/wiki/Thief_Skill_Explanations_%28PHB%29) | 25% de falha | 202 de 203 pergaminhos de mago proíbem ladrão; ele só lê com o poder Usar Qualquer Item | fica como no jogo original | trava lida no item, 28/12; pelo roteiro, que passa por cima da trava, não apareceu falha em 23 usos dos ladrões de 10 e 24 |
 | [experiência, vida, magias por dia e perícias](https://adnd2e.fandom.com/wiki/Rogue_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 | [multiclasse divide a experiência e tira a média da vida](https://adnd2e.fandom.com/wiki/Multi-Class_and_Dual-Class_Characters_%28PHB%29) | experiência em partes iguais, vida dividida pelo número de classes | não medido por este programa | **por medir** | subir um guerreiro/mago do 1 ao 5 |
 | [troca de classe do humano](https://adnd2e.fandom.com/wiki/Multi-Class_and_Dual-Class_Characters_%28PHB%29) | 15 ou mais no atributo da classe velha e 17 ou mais no da nova; poderes velhos dormem até o nível passar | provado em jogo para todas as duplas | coberta por outro pedido | os 15 e 17 no regras_livro.py; o resto no provar_duplas_todas.py (P199) |
@@ -127,7 +127,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [mago aprende copiando, com chance de falha](https://adnd2e.fandom.com/wiki/Wizard_Spells_%28PHB%29) | tabela 4 | falha tirada pelo cdtweaks 3030 | fica como no jogo original | decidido pelo Rafael: NÃO, fica como no jogo (26/12/2026, 23h55; REGRAS-A-REVER.md) |
 | [sacerdote recebe todas as magias das esferas dele](https://adnd2e.fandom.com/wiki/Priest_Spells_%28PHB%29) | maiores e menores | listas de clérigo e druida | coberta por outro pedido | docs/MAGIAS-POR-CLASSE.md |
 | [ferido enquanto lança, perde a magia](https://adnd2e.fandom.com/wiki/Casting_Spells_%28PHB%29) | perde a magia, sem teste | perde sempre: a CONCENTR do jogo está no modo 0, que não faz teste | igual ao livro | lido no executável (28/12/2026): CGameSprite::ConcentrationFailed |
-| [silenciado não lança](https://adnd2e.fandom.com/wiki/Casting_Spells_%28PHB%29) | precisa falar e ter os braços livres | não medido | **por medir** | lançar com efeito de silêncio, com e sem componente verbal |
+| [silenciado não lança](https://adnd2e.fandom.com/wiki/Casting_Spells_%28PHB%29) | precisa falar e ter os braços livres | com componente verbal não lança; a marcada como sem voz sai | igual ao livro | medido em partida, 28/12: a magia com voz não saiu e a sem voz saiu; um lançamento de cada |
 | [uma magia por rodada](https://adnd2e.fandom.com/wiki/Casting_Spells_%28PHB%29) | uma ação por rodada | a aura limita a uma por rodada | coberta por outro pedido | provar_aura.py |
 | [componentes materiais](https://adnd2e.fandom.com/wiki/Casting_Spells_%28PHB%29) | regra de mesa | regra opcional do próprio livro; o jogo só cobra as gemas que os textos dizem | não se aplica ao jogo | não há o que medir |
 | [criar magia nova](https://adnd2e.fandom.com/wiki/Magical_Research_%28PHB%29) | pesquisa com tempo e ouro | não existe | não se aplica ao jogo | não há o que medir |
@@ -222,7 +222,7 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
 |---|---|---|---|---|
 | [unidades de tempo](https://adnd2e.fandom.com/wiki/Time_and_Movement_%28PHB%29) | rodada, turno, hora | rodada de 6 segundos | fica como no jogo original | mesma linha da rodada de combate |
-| [deslocamento base por raça](https://adnd2e.fandom.com/wiki/Movement_%28PHB%29) | humano, elfo e meio-elfo 12; anão, gnomo e halfling 6 | velocidade pelo corpo | **por medir** | MOVE de cada animação; anão mais lento mudaria toda a equipe |
+| [deslocamento base por raça](https://adnd2e.fandom.com/wiki/Movement_%28PHB%29) | humano, elfo e meio-elfo 12; anão, gnomo e halfling 6 | todas as raças andam igual | fica como no jogo original | lido na versão nova, 28/12: move_scale 9 nos 285 corpos de personagem; fica como no original |
 | [nadar e prender a respiração](https://adnd2e.fandom.com/wiki/Swimming_%28PHB%29) | regra de mesa | não há água funda por onde andar | não se aplica ao jogo | não há o que medir |
 | [escalar](https://adnd2e.fandom.com/wiki/Climbing_%28PHB%29) | regra de mesa | o mapa só tem caminho a pé | não se aplica ao jogo | não há o que medir |
 | [escalar](https://adnd2e.fandom.com/wiki/Climbing_Tables_%28PHB%29) | regra de mesa | o mapa só tem caminho a pé | não se aplica ao jogo | não há o que medir |

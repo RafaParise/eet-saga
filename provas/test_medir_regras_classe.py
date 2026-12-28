@@ -5,9 +5,9 @@ import struct
 import medir_regras_classe as m
 import regras_na_final as rf
 
-LOG = "".join(f"INFO: LUA: UVREF LEVA {q}\n" for _, q in m.LEITORES) + "INFO: LUA: UVREF PARADA s0\n"
+LOG = "INFO: LUA: UVREF PARADA s0\n"
 CTX = {"xp": 40000, "xplevel": {"FIGHTER": [0, 2000, 4000, 8000, 16000, 32000, 64000], "MAGE": [0, 2500, 5000, 10000, 20000, 40000, 60000]},
-       "vida": {"FIGHTER": [10] * 9, "MAGE": [4] * 9}, "ilusao": ("SPWI105", "cegueira"), "pergaminho": "SCRL1A"}
+       "vida": {"FIGHTER": [10] * 9, "MAGE": [4] * 9}, "ilusao": ("SPWI105", "cegueira"), "pergaminhos": (0, 40)}
 UM = {q: 1 for q in m.ANDAM}
 
 
@@ -23,8 +23,7 @@ def fila(x0, passo):
 def saves(**troca):
     """as paradas de uma partida em que tudo sai como o livro; troca muda uma parada (None apaga)"""
     ao_livro = {"UVT4": 300, "UVT0": 300, "UVT1": 200, "UVT3": 150, "UVT2": 150}
-    s = {"s0": parada(2000, niveis={"UVT2": (1, 1)}, maximo={"UVT2": 8}), "maga": parada(2000 - 24), "9": parada(1976), "10": parada(1976 - 18), "24": parada(1958 - 17),
-         "voz0": parada(1941 - 18), "voz1": parada(1923 - 11, niveis={"UVT2": (1, 1)}, maximo={"UVT2": 8}), "multi": parada(1912, niveis={"UVT2": (5, 5)}, maximo={"UVT2": 36}),
+    s = {"s0": parada(1941, niveis={"UVT2": (1, 1)}, maximo={"UVT2": 8}), "voz0": parada(1941 - 18), "voz1": parada(1923 - 11, niveis={"UVT2": (1, 1)}, maximo={"UVT2": 8}), "multi": parada(1912, niveis={"UVT2": (5, 5)}, maximo={"UVT2": 36}),
          "cal0": parada(1912, fila(1000, {})), "cal1": parada(1912, fila(1000, {q: 300 for q in m.ANDAM})), "and0": parada(1912, fila(1000, {})), "and1": parada(1912, fila(1000, ao_livro)),
          "ilus": parada(1912, efeitos={"UVT0": {"SPWI105"}, "UVT4": set()})}
     for k, x in troca.items():
@@ -46,7 +45,7 @@ def regra(texto, s=None, log=LOG, ctx=CTX):
 
 def test_tudo_como_o_livro():
     x = linhas()
-    assert len(x) == 12 and all(z[2] is not None and z[3] for z in x.values()), [z for z in x.values() if not z[3]]
+    assert len(x) == 10 and all(z[2] is not None and z[3] for z in x.values()), [z for z in x.values() if not z[3]]
 
 
 def test_silencio():
@@ -58,16 +57,26 @@ def test_silencio():
     assert [z[3] for z in regra("silenciado", nada)] == [True, False]
     assert all(z[2] is None for z in regra("silenciado", saves(voz0=parada(1941))))  # controle sem dano: o lancar nao funcionou, nada se mede
     assert all(z[2] is None for z in regra("silenciado", saves(voz1=None)))
+    tarde = saves(voz0=parada(1941 - 7), voz1=parada(1934 - 22))  # medido em 28/12: a segunda do controle saiu depois do save
+    assert [z[3] for z in regra("silenciado", tarde)] == [True, True]
+    assert all(z[2] is None for z in regra("silenciado", saves(voz0=parada(1941 - 7), voz1=parada(1934 - 11))))  # 7 e 11: nao se sabe de quem e o 11
 
 
 def test_pergaminho():
-    nove, dez, vinte = regra("pergaminho")
-    assert (nove[2], nove[3], dez[3], vinte[3]) == ("0 de 24 (a maga: 24)", True, True, True)
-    x = regra("pergaminho", saves(**{"9": parada(1976 - 18), "10": parada(1958), "24": parada(1958)}))  # o 9 le; o 10 e o 24 nunca leem
-    assert [z[3] for z in x] == [False, False, False]
-    assert all(z[2] is None for z in regra("pergaminho", log=LOG.replace("LEVA UVT1", "x")))  # uma leva nao acabou
-    assert all(z[2] is None for z in regra("pergaminho", saves(maga=parada(2000 - 3))))  # nem a maga leu: o uso falhou, nao a regra
-    assert all(z[2] is None for z in regra("pergaminho", ctx={**CTX, "pergaminho": None}))
+    assert regra("pergaminho")[0][3] is True
+    x = regra("pergaminho", ctx={**CTX, "pergaminhos": (40, 40)})[0]
+    assert x[2] == "40 de 40 pergaminhos proibem ladrao" and x[3] is False
+    assert regra("pergaminho", ctx={**CTX, "pergaminhos": (0, 0)})[0][2] is None
+
+    def scrl(quem, magia=b"SPWI104", tipo=11):
+        b = bytearray(0x72 + 48)
+        b[:4] = b"ITM "
+        struct.pack_into("<H", b, 0x1C, tipo)
+        struct.pack_into("<I", b, 0x1E, quem)
+        b[0x72 + 0x14:0x72 + 0x14 + len(magia)] = magia
+        return bytes(b)
+    itens = {"SCRL1": scrl(1 << 22), "SCRL2": scrl(0), "SCRL3": scrl(1 << 18), "SCRL4": scrl(0, b"SPPR101"), "SCRL5": scrl(0, tipo=2), "POTN1": scrl(1 << 22)}
+    assert m.pergaminhos(itens) == (1, 2) and m.pergaminhos({}) == (0, 0)
 
 
 def test_guerreiro_mago():
@@ -94,11 +103,13 @@ def test_ilusao():
     assert regra("Inteligencia 19")[0][3]
     assert regra("Inteligencia 19", saves(ilus=parada(1912, efeitos={"UVT0": {"SPWI105"}, "UVT4": {"SPWI105"}})))[0][3] is False
     assert regra("Inteligencia 19", saves(ilus=parada(1912, efeitos={"UVT0": set(), "UVT4": set()})))[0][2] is None  # nem o controle ficou iludido
+    so19 = regra("Inteligencia 19", saves(ilus=parada(1912, efeitos={"UVT0": set(), "UVT4": {"SPWI105"}})))[0]  # o controle nao pegou, mas o 19 pegou: responde
+    assert so19[3] is False and "nao se sabe com 10" in so19[2]
     assert regra("Inteligencia 19", ctx={**CTX, "ilusao": None})[0][2] is None
 
 
 def test_o_juiz_le_as_linhas(monkeypatch):
-    monkeypatch.setitem(rf.MINIMO, "classe", 12)
+    monkeypatch.setitem(rf.MINIMO, "classe", 10)
     saida = lambda s: "\n".join(m.linha(*z) for z in m.comparar(s, LOG, CTX))  # noqa: E731
     assert rf.julgar(saida(saves()), "classe")[0] == 0
     assert rf.julgar(saida(saves(voz1=parada(1923 - 18))), "classe")[0] == 1
@@ -138,9 +149,6 @@ def spl(escola, ops, tipo=1):
 
 
 def test_escolhas_na_copia():
-    itens = {"SCRL05": itm([(146, "SPWI305")]), "SCRL1A": itm([(146, "SPWI112")]), "SCRL1B": itm([(148, "SPWI110")], tipo=12), "POTN08": itm([(146, "SPWI101")])}
-    nome, res, novo = m.pergaminho(itens)
-    assert (nome, res) == ("SCRL1A", "SPWI112") and b"UVRPING" in novo and b"SPWI112" not in novo and m.pergaminho({"SCRL05": itens["SCRL05"]}) is None
     magias = {"SPWI101": spl(1, (0,)), "SPWI105": spl(5, (74, 142)), "SPWI106": spl(5, (24,)), "SPWI201": spl(5, (74,))}
     assert m.ilusao(magias) == ("SPWI105", "cegueira") and m.ilusao({"SPWI104": spl(5, (12,))}) is None
     assert struct.unpack_from("<I", m.peso(itm([]), 117), 0x4C)[0] == 117
@@ -172,7 +180,9 @@ def test_lua_e_passos():
     fases = [int(z) for z in re.findall(r"UVREF\.fase\.(\d+)", " ".join(ps))]
     assert fases == sorted(fases) and fases[-1] == len(m.fases(40000, "SPWI105"))
     tela = [z for z in x.splitlines() if "characterScreen" in z or "uvAnda()" in z]
-    assert tela and not any(m.p.PRONTO in z for z in tela) and all(m.ESPERA in z for z in x.splitlines() if "function() " in z)
-    assert x.count("uvLeva = 24") == len(m.LEITORES) and "function uvAnda" in x and "function uvGasta" in x and "AddXPObject(\"UVT2\",40000)" in x
+    assert tela and not any(m.p.PRONTO in z for z in tela)
+    ordem = [z.split(":")[0] for z in ps if z.startswith(("pula:UVREF.fase", "log:UVREF.fase"))]
+    assert ordem.count("log") == sum(z.startswith(m.TELA) for _, z in m.fases(40000, "SPWI105")) + 1  # nenhum Escape com a tela de subida aberta
+    assert "function uvAnda" in x and "function uvGasta" in x and "AddXPObject(\"UVT2\",40000)" in x
     assert "ForceSpellRES" not in m.lua(40000, None) and all(len(n) <= 8 for n in m.magias())
     assert x.index("UVRCALA") > x.index("uvLog('falou')") and x.index("UVRPESOL") > x.index("ANDA cal0")
