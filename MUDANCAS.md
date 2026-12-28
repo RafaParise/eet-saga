@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Pares: so do diálogo de despedida
+- Provar_estresse_recrutas: quem se despede leva o par, como no jogo (Jaheira e Khalid); bg1 em 0
+- Save-inicial decide
 - Provar_estresse_recrutas: pergunta de novo antes de mandar entrar quem conversou no meio (Nalia, bg1)
 - 2020: três itens pedem o atributo que o texto diz (1.538 lidos), para a próxima leva
 - Provar_monte.py: o monte de armas dos Black Pits aberto em jogo (P173)

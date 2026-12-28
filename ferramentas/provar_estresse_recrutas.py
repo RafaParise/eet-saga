@@ -427,7 +427,7 @@ def criticos_de(l, save):
     return out
 
 
-def conferir(saves, blocos, gente, tirados, puladas={}, sairam={}, proprios={}, criticos=()):  # noqa: B006 (so leitura)
+def conferir(saves, blocos, gente, tirados, puladas={}, sairam={}, proprios={}, criticos=(), levado={}):  # noqa: B006 (so leitura)
     """[problema]. saves = [chegada, bloco 0, ...]; tirados = {bloco: [retrato de quem saiu pela tela]}; sairam = {bloco: {nome}} vistos fora; proprios = {nome: {item que o script dele tira}};
     criticos = {item} que o motor passa ao protagonista quando o dono sai da equipe (marca 1 da ficha): so vale se estiver mesmo com ele"""
     ruim, gente = [], [q.lower() for q in gente]
@@ -471,11 +471,26 @@ def conferir(saves, blocos, gente, tirados, puladas={}, sairam={}, proprios={}, 
             q = q.lower()
             if q in puladas.get(b, ()):
                 continue
-            if o == "entra" and q not in s["equipe"] and s["todos"].get(q) and not s["todos"][q][0][1]["retratos"] & set(tirados.get(b, [])):
+            # a despedida de um manda o par embora tambem (Jaheira e Khalid: LeaveParty no dialogo do proprio jogo, 28/12)
+            retratos = set().union(*(s["todos"][x][0][1]["retratos"] for x in {q, *levado.get(q, ())} if s["todos"].get(x)))
+            if o == "entra" and q not in s["equipe"] and s["todos"].get(q) and not retratos & set(tirados.get(b, [])):
                 ruim.append(f"{nome}: {q} foi chamado e nao esta na equipe")
             if o == "sai" and q in s["equipe"] and q not in sairam.get(b, ()):
                 ruim.append(f"{nome}: {q} foi dispensado e continua na equipe")
     return ruim
+
+
+def pares(l, gente):
+    """{pessoa: {quem, ao se despedir, a tira da equipe}}, lido so do dialogo de despedida (XXXXXP): nos outros ha cenas em que meia equipe sai junta, e valer essas esconderia defeito"""
+    gente, out = {q.lower() for q in gente}, {}
+    for q in gente:
+        for n in l.nomes("dlg"):
+            if re.fullmatch(re.escape(q[:5]) + r"\w{0,2}p", n.lower()):
+                for x in re.findall(rb'ActionOverride\("([^"]+)",\s*LeaveParty\(\)\)', l.ler(n, "dlg") or b"", re.I):
+                    x = x.decode("latin1").lower()
+                    if x in gente and x != q:
+                        out.setdefault(x, set()).add(q)
+    return out
 
 
 def ler_tirados(linhas):
@@ -548,7 +563,7 @@ def main(argv=None):
         puladas = sum(x.startswith(("dispensada ", "nao atendeu ")) for x in linhas)
         ordens, sairam = ler_ordens(linhas, a.ate)
         dadas = sum(map(len, ordens))
-        z = conferir(saves, ordens, grupos[j], tirados, ler_puladas(linhas), sairam, {q.lower(): tira_sozinho(l, fichas[q]) for q in grupos[j]}, criticos_de(l, saves[0]))
+        z = conferir(saves, ordens, grupos[j], tirados, ler_puladas(linhas), sairam, {q.lower(): tira_sozinho(l, fichas[q]) for q in grupos[j]}, criticos_de(l, saves[0]), pares(l, grupos[j]))
         print(f"{j} ({AREAS[j]}): {dadas} ordens em {len(grupos[j])} pessoas, {trocas} trocas com a equipe cheia, equipe nos saves {[len(s['equipe']) for s in saves]}: "
               + (f"{len(z)} problema(s)" if z else "certo"))
         print(*(f"  {x}" for x in z), sep="\n", end="\n" if z else "")

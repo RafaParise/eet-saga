@@ -55,6 +55,21 @@ def test_quem_saiu_pela_tela_nao_e_cobrado():
     assert pe.conferir(s, PLANO, GENTE, {0: ["p6s"]}) == []
 
 
+def test_o_par_sai_junto_e_so_ele():
+    s = partida()
+    s[1]["equipe"].remove("p6")
+    assert pe.conferir(s, PLANO, GENTE, {0: ["p1s"]}, levado={"p6": {"p1"}}) == []  # tiraram o p1, e a despedida dele leva o p6
+    assert any("p6 foi chamado" in x for x in pe.conferir(s, PLANO, GENTE, {0: ["p1s"]}))
+    assert any("p6 foi chamado" in x for x in pe.conferir(s, PLANO, GENTE, {}, levado={"p6": {"p1"}}))  # ninguem tirou o par
+
+
+def test_le_o_par_do_dialogo():
+    class L:
+        def nomes(self, _): return ["jaheip", "jaheirj", "minscp"]
+        def ler(self, n, _): return b'ActionOverride("Khalid",LeaveParty())' if n == "jaheip" else b'ActionOverride("Minsc",LeaveParty())' if n == "jaheirj" else b'ActionOverride("Khalid",JoinParty())'
+    assert pe.pares(L(), ["jaheira", "khalid", "minsc"]) == {"khalid": {"jaheira"}}
+
+
 def test_quem_ja_era_dois_na_chegada_continua_dois():
     s = partida()
     for x in s:
