@@ -2,7 +2,7 @@
 """conferir_gemeas.py - cada copia UVJ... dos itens do Norte (componente 1970) continua igual ao original? So leitura (pc-linux, 28/12/2026)
 
 Conserto escrito por nome de item, instalado depois do 1970, arruma o original e esquece a copia (duas adagas sumiam no ar). Aqui se compara byte a byte.
-Pode diferir: preco (0x34), descricao (0x54) e nome de recurso dentro do efeito (a copia tem as magias dela). O original sai do proprio itens_do_norte.tph: o bloco cita as versoes do item, e basta a copia bater com uma.
+Pode diferir: descricao (0x54) e nome de recurso dentro do efeito (a copia tem as magias dela). Preco conta: o componente 2000 baixou o martelo +3 e o +4 por nome (30 e 52) e as copias ficaram a 1830 e 3230. O original sai do proprio itens_do_norte.tph: o bloco cita as versoes do item, e basta a copia bater com uma.
 Uso: python3 conferir_gemeas.py JOGO      saida 0 = todas iguais; 1 = diz copia, original e onde
 """
 import re
@@ -28,7 +28,7 @@ def diferente(a, b):
     if len(a) != len(b):
         return ["tamanho"]
     fx = struct.unpack_from("<I", a, 0x6A)[0]
-    livre = lambda i: 0x34 <= i < 0x38 or 0x54 <= i < 0x58 or i >= fx and 0x14 <= (i - fx) % 48 < 0x1C  # noqa: E731
+    livre = lambda i: 0x54 <= i < 0x58 or i >= fx and 0x14 <= (i - fx) % 48 < 0x1C  # noqa: E731
     return [hex(i) for i in range(len(a)) if a[i] != b[i] and not livre(i)]
 
 

@@ -1754,6 +1754,8 @@ COPY_EXISTING ~z0bull96.itm~ ~override~ WRITE_LONG 0x34 15 BUT_ONLY
 COPY_EXISTING ~z0arow99.itm~ ~override~ WRITE_LONG 0x34 15 BUT_ONLY
 COPY_EXISTING ~z0bolt05.itm~ ~override~ WRITE_LONG 0x34 15 BUT_ONLY
 COPY_EXISTING ~z0bolt96.itm~ ~override~ WRITE_LONG 0x34 15 BUT_ONLY
+COPY_EXISTING ~uvj465.itm~ ~override~ WRITE_LONG 0x34 30 BUT_ONLY IF_EXISTS
+COPY_EXISTING ~uvj466.itm~ ~override~ WRITE_LONG 0x34 52 BUT_ONLY IF_EXISTS
 
 // o nome dos dois ataques (arremessar, de perto) na tela; os cinco do componente 100 tambem estavam sem
 COPY_EXISTING ~tooltip.2da~ ~override~

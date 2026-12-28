@@ -30,6 +30,19 @@ def test_preco_sobe():
         assert liso == sorted(set(liso)) and com == sorted(set(com)) and all(c > p for c, p in zip(com, liso)), t
 
 
+def test_gemeas_no_tph():
+    """o .tph gravado traz o preco de cada copia do 1970, e so os dois martelos de hoje tem copia"""
+    assert ga.GEMEAS == {"uvj465": 30, "uvj466": 52}
+    s = ga.TPH.read_text(encoding="utf-8")
+    assert dict(re.findall(r"~(uvj\d+)\.itm~ ~override~ WRITE_LONG 0x34 (\d+)", s)) == {i: str(p) for i, p in ga.GEMEAS.items()}
+
+
+def test_gemea_custa_o_do_original(jogo):
+    _, fim, _, _ = jogo
+    for f in fim:
+        assert {i: u("I", f[f"{i}.itm"], 0x34) for i in ga.GEMEAS} == ga.GEMEAS
+
+
 @pytest.fixture(scope="module")
 def jogo(tmp_path_factory):
     if not (COPIA / "chitin.key").exists():
@@ -48,7 +61,7 @@ def jogo(tmp_path_factory):
     l = Leitor(COPIA)
     s = ga.TPH.read_text(encoding="utf-8")
     lojas = {x for g in re.findall(r"ACTION_FOR_EACH uv_s IN ([^\n]*) BEGIN", s) for x in g.split()}
-    itens = {i for x in ga.LISO.values() for i in x} | set(ga.TEM.values()) | set(ga.ARMAS_DE_TIRO) | {"arow09"}
+    itens = {i for x in ga.LISO.values() for i in x} | set(ga.TEM.values()) | set(ga.ARMAS_DE_TIRO) | {"arow09"} | set(ga.GEMEAS)
     for n, e in [(i, "itm") for i in itens] + [(i, "sto") for i in lojas] + [("tooltip", "2da")] + [(i, "bam") for f in ga.FORMA.values() for i in f[2:4] if i]:
         (t / f"override/{n}.{e}").write_bytes(l.ler(n, e))
     antes = {p.name: p.read_bytes() for p in (t / "override").iterdir()}
@@ -112,12 +125,12 @@ def test_so_o_pedido(jogo):
     antes, fim, _, lojas = jogo
     assert set(antes) - set(fim[0]) <= {"add_spell.ids"}  # temporario do proprio WeiDU
     mudou = {n for n, d in antes.items() if fim[0].get(n, d) != d}
-    assert {n for n in mudou if n.endswith(".itm")} <= {f"{i}.itm" for i in ga.REPRECO}
-    for i in ga.REPRECO:
+    assert {n for n in mudou if n.endswith(".itm")} <= {f"{i}.itm" for i in ga.REPRECO | ga.GEMEAS}
+    for i in ga.REPRECO | ga.GEMEAS:
         a, d = bytearray(antes[f"{i}.itm"]), fim[0][f"{i}.itm"]
         a[0x34:0x38] = d[0x34:0x38]
         assert bytes(a) == d
-    assert mudou <= {f"{i}.itm" for i in ga.REPRECO} | {f"{s}.sto" for s in lojas} | {"tooltip.2da"}
+    assert mudou <= {f"{i}.itm" for i in ga.REPRECO | ga.GEMEAS} | {f"{s}.sto" for s in lojas} | {"tooltip.2da"}
 
 
 def test_lojas(jogo):

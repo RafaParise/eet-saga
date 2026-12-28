@@ -9,6 +9,7 @@ Regras:
   - Icone: pintado na instalacao, pela paleta do icone do jogo (nenhum desenho do jogo entra no mod).
 Uso: python3 ferramentas/gerar_arremesso.py JOGO [--ver]     JOGO = copia ja com o 1970 e SEM o 2000 (so le); --ver mostra as lojas e nao grava
 """
+import re
 import struct
 import sys
 from pathlib import Path
@@ -33,6 +34,9 @@ TEM = {("dardo", 1, FOGO): "dart09", ("dardo", 1, GELO): "dart10", ("dardo", 1, 
 PRECO = {"arma": ((15, 22, 30, 52), (22, 30, 52)), "dardo": ((8, 12, 22, 35), (10, 25, 35)), "municao": ((10, 15, 20, 35), (15, 25, 35))}
 # os do Icewind Dale 2 vem de outro mod com o preco da pilha cobrado por unidade (1830 por um martelo): entram na escada
 REPRECO = {"uvdagg2": 22, "uvaxe2": 22, "uvhamm2": 22, "uvsper2": 22, "z0hamt05": 30, "z0hamt06": 52, "z0dart91": 35, "z0bull96": 15, "z0arow99": 15, "z0bolt05": 15, "z0bolt96": 15}
+# as copias que o 1970 poe a venda (uvj*) nascem antes do 2000, com o preco velho: seguem o original, achadas pela tabela dele (uvj465 custava 1830; univo-core, 28/12)
+NORTE = TPH.with_name("itens_do_norte.tph")
+GEMEAS = {c: REPRECO[o] for c, o in re.findall(r"~(uvj\d+) (\w+)~", NORTE.read_text(encoding="utf-8")) if o in REPRECO}
 SABER = {1: 10, 2: 20, 3: 40, 4: 50}
 # lisos novos: a cor do martelo do mesmo degrau (z0hamt05 e 06): lamina, cabo, icone
 LISO_COR = {3: (17, 57, (125, 185, 215)), 4: (99, 92, (240, 180, 80))}
@@ -253,6 +257,7 @@ def texto(prat):
               f"  SAY NAME2 ~{nome(t, e, x)}~", f"  SAY DESC ~{descricao(t, e, x)}~", ""]
     L += ["// preco dos que ja existiam, na mesma escada"]
     L += [f"COPY_EXISTING ~{i}.itm~ ~override~ WRITE_LONG 0x34 {p} BUT_ONLY" for i, p in REPRECO.items()]
+    L += [f"COPY_EXISTING ~{i}.itm~ ~override~ WRITE_LONG 0x34 {p} BUT_ONLY IF_EXISTS" for i, p in GEMEAS.items()]
     dois = [(c, FORMA[t][1]) for c, t, *_ in novos() if t in FICHA] + [(i, i) for i in ("uvdagg2", "uvaxe2", "uvhamm2", "uvsper1", "uvsper2")]
     molde = {"uvdagg2": "bddagg04", "uvaxe2": "bdax1h04", "uvhamm2": "bdhamm04", "uvsper1": "sper04", "uvsper2": "sper04"}
     L += ["", "// o nome dos dois ataques (arremessar, de perto) na tela; os cinco do componente 100 tambem estavam sem", "COPY_EXISTING ~tooltip.2da~ ~override~",
