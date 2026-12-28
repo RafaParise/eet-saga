@@ -75,6 +75,7 @@ SAGA = ["BG1", "SoD", "BG2", "ToB"]
 DESDE = {"IWD1": 0, "IWD2": 2}  # primeira posicao da SAGA em que pode estar a venda
 SOMA = {0, 1, 6, 10, 15, 19, 33, 34, 35, 36, 37, 44, 49, 54, 73, 97}  # 1o numero e o valor que soma (tipo 0) ou que fixa (outro): CA, ataques, atributo, vida, salvaguarda, acerto, dano
 VALE1 = {27, 28, 29, 30, 31, 84, 85, 86, 87, 88, 89, 166, 173, 98}  # resistencia ou regeneracao: o valor manda
+LANCA = {146, 148}  # lanca magia: alem de contar o efeito, vale o nivel dela
 SEM_FORCA = {7, 8, 9, 50, 51, 52, 61, 65, 66, 139, 141, 142, 169, 174, 206, 215, 240, 267, 287, 291, 295, 296, 315, 318, 321, 324, 327, 328, 330, 339}  # cor, som, figura, texto, icone, protecao contra o proprio
 
 
@@ -82,7 +83,19 @@ def grupo(cat):
     return "joia" if cat in (1, 3, 4, 6, 0x0A, 0x20) else "armadura" if cat in (2, 7, 0x0C, 0x43) or cat >= 0x3C and cat <= 0x44 else "arma"
 
 
-def efeitos(d):
+def nivel_da_magia(l):
+    """f(nome da magia) -> nivel dela no arquivo, 0 se nao existe"""
+    visto = {}
+
+    def f(nome):
+        if nome not in visto:
+            s = l.ler(nome, "spl") if nome else b""
+            visto[nome] = struct.unpack_from("<I", s, 0x34)[0] if s and s[:4] == b"SPL " else 0
+        return visto[nome]
+    return f
+
+
+def efeitos(d, nivel=lambda nome: 0):
     """{(opcode, modo): forca} do item inteiro: o que se veste e cada golpe. CA conta ao contrario so no valor fixo (tipo 16: menor e melhor)"""
     oh, nh, of, ini, qtos = struct.unpack_from("<IHIHH", d, 0x64)
     faixas = [(ini, qtos, "veste")]
@@ -104,6 +117,10 @@ def efeitos(d):
             op, v, t = struct.unpack_from("<H", d, p)[0], struct.unpack_from("<i", d, p + 4)[0], struct.unpack_from("<i", d, p + 8)[0]
             if op in SEM_FORCA:
                 continue
+            if op in LANCA and modo != "veste":  # sem o nivel, Luz e Murchamento Horrendo contavam o mesmo 1 (28/12); a que se lanca ao vestir e maldicao
+                n = nivel(d[p + 0x14:p + 0x1C].split(b"\0")[0].decode("latin-1").lower())
+                if n:
+                    x["nivel da magia", modo] = max(x.get(("nivel da magia", modo), 0), n)
             if op == 0:
                 chave, f = ("CA fixa", 10 - v) if t == 16 else ("CA", v)
             elif op in SOMA:
@@ -119,7 +136,7 @@ def efeitos(d):
     return x
 
 
-def medir(l, tem):
+def medir(l, tem, nivel=lambda nome: 0):
     """{jogo: {(grupo, efeito): maior}}: o que cada jogo da saga ja oferece, e o acumulado dos anteriores"""
     maior, atual = {}, {}
     for j in SAGA:
@@ -129,13 +146,13 @@ def medir(l, tem):
                 continue
             i = ler_itm(d)
             if i["cat"] in EQUIPAMENTO and i["flags"] & 4:
-                for k, v in efeitos(d).items():
+                for k, v in efeitos(d, nivel).items():
                     atual[grupo(i["cat"]), k] = max(atual.get((grupo(i["cat"]), k), 0), v)
         maior[j] = dict(atual)
     return maior
 
 
-def jogo_certo(d, cat, enc, jogos, maior):
+def jogo_certo(d, cat, enc, jogos, maior, nivel=lambda nome: 0):
     """(jogo da saga, por que nao antes)"""
     motivo, comeco = "", max(DESDE[j] for j in jogos)
     for k, j in enumerate(SAGA):
@@ -143,7 +160,7 @@ def jogo_certo(d, cat, enc, jogos, maior):
             motivo = "a 2a viagem parte do BG2"
             continue
         demais = [f"+{enc}"] if enc > TETO.get(j, 99) else []
-        demais += [f"{q if isinstance(q, str) else ' '.join(q)} {v:g} > {maior[j].get((grupo(cat), q), 0):g}" for q, v in efeitos(d).items() if v > maior[j].get((grupo(cat), q), 0)]
+        demais += [f"{q if isinstance(q, str) else ' '.join(q)} {v:g} > {maior[j].get((grupo(cat), q), 0):g}" for q, v in efeitos(d, nivel).items() if v > maior[j].get((grupo(cat), q), 0)]
         if not demais:
             return j, motivo
         motivo = f"{j}: " + ", ".join(demais[:3])
@@ -202,7 +219,8 @@ def levantar(l):
     """[{arquivo, nome, tipo, enc, preco, jogos, fontes, conversas}] dos unicos do Norte, e quantos unicos ha ao todo"""
     de = perto(l)
     tem = fontes(l, de)
-    maior = medir(l, tem)
+    nivel = nivel_da_magia(l)
+    maior = medir(l, tem, nivel)
     dados = collections.defaultdict(set)  # item: conversas e roteiros que o entregam (so quem CRIA: GiveItem passa adiante o que ja existe, e os companheiros so citam)
     itens = set(l.nomes("itm"))
     for (n, e), jogos in de.items():
@@ -235,22 +253,26 @@ def levantar(l):
         ident = ident or geral
         if not jogos or jogos - NORTE:
             continue
-        onde, motivo = jogo_certo(d, i["cat"], encantamento(d, ident), jogos, maior)
+        onde, motivo = jogo_certo(d, i["cat"], encantamento(d, ident), jogos, maior, nivel)
         o_texto = l.txt(struct.unpack_from("<i", d, 0x54)[0])
-        out.append({"arquivo": n, "nome": ident, "tipo": TIPO.get(i["cat"], "arma"), "enc": encantamento(d, ident), "preco": preco, "jogos": sorted(jogos), "vende": onde, "motivo": motivo,
+        out.append({"arquivo": n, "nome": ident, "tipo": TIPO.get(i["cat"], "arma"), "enc": encantamento(d, ident), "preco": preco, "jogos": sorted(jogos), "vende": onde, "sem_nivel": jogo_certo(d, i["cat"], encantamento(d, ident), jogos, maior)[0], "motivo": motivo,
                     "fontes": {j: f for j, f in achado.items()}, "entrega": sorted(dados.get(n, ())), "texto": o_texto})
         x = out[-1]
         x["lugar"], x["frase"] = frase(lugar([f for v in achado.values() for f in v] + x["entrega"], jogos, onde_vive))
         x["encomenda"] = not achado and (n in FEITOS or any(e.split(":")[1] in FORJAS for e in x["entrega"]))
     vistos, vez = {}, collections.Counter()
-    for x in sorted(out, key=lambda x: (x["nome"], -x["preco"], x["arquivo"])):
-        g = "joia" if x["tipo"] in ("amuleto", "anel", "botas", "cinto", "luvas", "manto") else "arma" if x["tipo"] == "arma" else "armadura"
+    ordem = sorted(out, key=lambda x: (x["nome"], -x["preco"], x["arquivo"]))
+    for x in ordem:
         x["igual_a"] = vistos.setdefault(x["nome"], x["arquivo"]) if not x["encomenda"] else x["arquivo"]
         x["loja"] = ""
-        if not x["encomenda"] and x["igual_a"] == x["arquivo"]:
-            v = LOJAS[x["vende"]][g]
-            x["loja"] = v[vez[x["vende"], g] % len(v)]
-            vez[x["vende"], g] += 1
+    # primeiro a vez de cada loja como na lista aprovada em 27/12, depois quem o nivel da magia mudou de jogo: os outros ficam onde estavam
+    for campo_, quais in (("sem_nivel", ordem), ("vende", [x for x in ordem if x["vende"] != x["sem_nivel"]])):
+        for x in quais:
+            if not x["encomenda"] and x["igual_a"] == x["arquivo"]:
+                g = "joia" if x["tipo"] in ("amuleto", "anel", "botas", "cinto", "luvas", "manto") else "arma" if x["tipo"] == "arma" else "armadura"
+                v = LOJAS[x[campo_]][g]
+                x["loja"] = v[vez[x[campo_], g] % len(v)]
+                vez[x[campo_], g] += 1
     return out, total
 
 

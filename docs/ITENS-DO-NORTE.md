@@ -15,17 +15,17 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Jogo | Loja | Itens |
 |---|---|---|
 | BG1 | Cerca Alta (`highhedg`) | 20 |
-| BG1 | Ferraria Martelo-do-Trovão (`taerum`) | 54 |
-| BG1 | Loja e Estalagem de Barba de Ulgoth (`ulgoth`) | 49 |
-| SoD | Kazzrem o Calishita (`bdkazzre`) | 9 |
-| SoD | Waizahb (`bdwaizah`) | 12 |
+| BG1 | Ferraria Martelo-do-Trovão (`taerum`) | 51 |
+| BG1 | Loja e Estalagem de Barba de Ulgoth (`ulgoth`) | 46 |
+| SoD | Kazzrem o Calishita (`bdkazzre`) | 8 |
+| SoD | Waizahb (`bdwaizah`) | 13 |
 | BG2 | Hue Folha-verde (`ohnhuegr`) | 33 |
-| BG2 | Comerciante (`ohnimim`) | 38 |
-| BG2 | Mercado do Aventureiro (`ribald`) | 147 |
-| BG2 | Rettel, o Contrabandista (`shthstor`) | 108 |
-| BG2 | Bigorna da Virtude (`trmer04`) | 142 |
+| BG2 | Comerciante (`ohnimim`) | 39 |
+| BG2 | Mercado do Aventureiro (`ribald`) | 148 |
+| BG2 | Rettel, o Contrabandista (`shthstor`) | 110 |
+| BG2 | Bigorna da Virtude (`trmer04`) | 143 |
 | ToB | Karthis al-Hezzar (`hgkar01`) | 35 |
-| ToB | Árvore das Canecas (`sarbar01`) | 107 |
+| ToB | Árvore das Canecas (`sarbar01`) | 108 |
 
 À venda: 754. Por encomenda, fora: 25. Repetidos do mesmo nome, um só à venda: 9.
 
@@ -131,14 +131,10 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Arco Longo da Ação +2 (`ulbow3c`) | arma | Mão Separada | Loja e Estalagem de Barba de Ulgoth | - |
 | Arco Longo da Pontaria (`zbow07z`) | arma | Mão Separada | Ferraria Martelo-do-Trovão | - |
 | Atordoadora (`dazer`) | arma | Vale das Sombras | Loja e Estalagem de Barba de Ulgoth | - |
-| Bastão Sitiante +2 (`stafbes`) | arma | Bosque Desolado | Ferraria Martelo-do-Trovão | - |
-| Bastão da Alegria do Homem Enforcado +1 (`stafhmg`) | arma | Castelo Maluradek | Loja e Estalagem de Barba de Ulgoth | - |
-| Bastão do Sopro de Moradin +2 (`moradin`) | arma | Vale do Vento Gelado | Ferraria Martelo-do-Trovão | - |
 | Besta Leve Melhorada (`ulxbw2a`) | arma | Vale das Sombras | Loja e Estalagem de Barba de Ulgoth | - |
 | Besta Leve da Velocidade +2 (`ulxbw3b`) | arma | Mão Separada | Ferraria Martelo-do-Trovão | - |
 | Besta Pesada da Velocidade +2 (`uhxbw3b`) | arma | Olho do Dragão | Loja e Estalagem de Barba de Ulgoth | - |
 | Besta de Bren Muller (`lxbowbm`) | arma | Olho do Dragão | Ferraria Martelo-do-Trovão | - |
-| Cajado da Fúria da Natureza +1 (`nature`) | arma | Kuldahar | Loja e Estalagem de Barba de Ulgoth | - |
 | Cutelo de Guktok +2 (`zzn6gc`) | arma | Mão Separada | Ferraria Martelo-do-Trovão | - |
 | Cutelo de Mielikki +1 (`mielikk`) | arma | Vale das Sombras | Loja e Estalagem de Barba de Ulgoth | - |
 | Cutelo de Ossos +1 (`zzz6bc`) | arma | Olho do Dragão | Ferraria Martelo-do-Trovão | - |
@@ -190,7 +186,6 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Botas Silenciosas (`bootqui`) | botas | Abrigo-leste | Cerca Alta | - |
 | Botas da Raposa (`bootfox`) | botas | Olho do Dragão | Loja e Estalagem de Barba de Ulgoth | - |
 | Botas de Moander (`bootmoa`) | botas | Templo do Deus Esquecido | Cerca Alta | - |
-| Botas do Domador (`stomper`) | botas | Acampamento Bárbaro | Loja e Estalagem de Barba de Ulgoth | - |
 | Botas dos Esquecidos (`bootfor`) | botas | Vale do Vento Gelado | Cerca Alta | - |
 | Botas dos Muitos Caminhos (`bootman`) | botas | Templo do Deus Esquecido | Loja e Estalagem de Barba de Ulgoth | - |
 | Cinto de Pedras (`beltsto`) | cinto | Olho do Dragão | Cerca Alta | - |
@@ -209,7 +204,6 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Escudo Partido de Tiernon +1 (`dntshd1`) | escudo | Escuridão Fria | Ferraria Martelo-do-Trovão | - |
 | Escudo da Mão (`shshld`) | escudo | Mão Separada | Ferraria Martelo-do-Trovão | - |
 | O Emissário da Rainha Cadela +2 (`shldbch`) | escudo | Olho do Dragão | Ferraria Martelo-do-Trovão | - |
-| O Escudo do Vingador +2 (`revenan`) | escudo | Vale do Vento Gelado | Ferraria Martelo-do-Trovão | - |
 | Manoplas da Condenação Infernal (`gauntid`) | luvas | Presa do Wyrm | Loja e Estalagem de Barba de Ulgoth | - |
 | Manoplas do Poder Élfico (`gauntem`) | luvas | Abismo de Dorn Inferior | Cerca Alta | - |
 | Capa Ensombrada (`shcloak`) | manto | Bosque Desolado | Cerca Alta | - |
@@ -242,7 +236,7 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Cinturão de Beatificação (`beltbea`) | cinto | Abrigo-leste | Kazzrem o Calishita | BG1: 130 veste 1 > 0 |
 | Pedra Ioun Azul/Escarlate (`ohioun02`) | elmo | Vale do Vento Gelado | Waizahb | BG1: 19 veste 1 > 0 |
 | O Escudo Argent +2 (`argent`) | escudo | Abismo de Dorn Inferior | Waizahb | BG1: 166 veste 25 > 10 |
-| Braçais da Pérola Gélida (`braceip`) | luvas | Vale do Vento Gelado | Kazzrem o Calishita | BG1: 148 usa 1 > 0 |
+| O Escudo do Vingador +2 (`revenan`) | escudo | Vale do Vento Gelado | Waizahb | BG1: nivel da magia usa 5 > 1 |
 | Luvas de Kaylessa (`kayglov`) | luvas | Mão Separada | Kazzrem o Calishita | BG1: 15 veste 1 > 0 |
 | Manto da Fornalha do Inferno (`mantlehf`) | manto | Vale do Vento Gelado | Kazzrem o Calishita | BG1: 148 usa 1 > 0 |
 
@@ -316,7 +310,7 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Adaga do Mago +1 (`udagg2b`) | arma | Vale das Sombras | Rettel, o Contrabandista | SoD: 42 veste 1 > 0 |
 | Adaga do Mago +2 (`udagg3b`) | arma | Olho do Dragão | Mercado do Aventureiro | SoD: 42 veste 1 > 0 |
 | Adaga do Olho da Mente +1 (`z0dagg97`) | arma | Mão Separada | Bigorna da Virtude | a 2a viagem parte do BG2 |
-| Adaga do Porto Seguro +3 (`gullwyn`) | arma | Vale do Vento Gelado | Rettel, o Contrabandista | SoD: +3 |
+| Adaga do Porto Seguro +3 (`gullwyn`) | arma | Vale do Vento Gelado | Rettel, o Contrabandista | SoD: +3, nivel da magia usa 4 > 3 |
 | Adaga do Retorno do Fogo +1 (`z0dagg81`) | arma | Vila Errante | Mercado do Aventureiro | a 2a viagem parte do BG2 |
 | Adaga do Vampirismo +1 (`z0dagg98`) | arma | Cavernas do Rio | Bigorna da Virtude | a 2a viagem parte do BG2 |
 | Adagas de Arremesso +2 (`z0dagg84`) | arma | Olho do Dragão | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
@@ -359,7 +353,10 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Atiçador do Fraco +3 (`poker`) | arma | Mão Separada | Mercado do Aventureiro | SoD: +3 |
 | Balestra de Ferro (`z0bwhxia`) | arma | Olho do Dragão | Bigorna da Virtude | a 2a viagem parte do BG2 |
 | Bastão Celeste (`z0macear`) | arma | Vila Errante | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
-| Bastão dos Elementos de Quost +4 (`quost`) | arma | Bosque Desolado | Mercado do Aventureiro | SoD: +4 |
+| Bastão Sitiante +2 (`stafbes`) | arma | Bosque Desolado | Rettel, o Contrabandista | SoD: nivel da magia usa 5 > 3 |
+| Bastão da Alegria do Homem Enforcado +1 (`stafhmg`) | arma | Castelo Maluradek | Mercado do Aventureiro | SoD: nivel da magia usa 5 > 3 |
+| Bastão do Sopro de Moradin +2 (`moradin`) | arma | Vale do Vento Gelado | Bigorna da Virtude | SoD: nivel da magia usa 7 > 3 |
+| Bastão dos Elementos de Quost +4 (`quost`) | arma | Bosque Desolado | Mercado do Aventureiro | SoD: +4, nivel da magia usa 5 > 3 |
 | Bate-Cabeças (`z0clubhk`) | arma | Mão Separada | Bigorna da Virtude | a 2a viagem parte do BG2 |
 | Beijo das Nuvens (`z0ax1hck`) | arma | Olho do Dragão | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
 | Beijo de Fogo +3 (`firekis`) | arma | Abismo de Dorn Inferior | Mercado do Aventureiro | SoD: +3 |
@@ -385,6 +382,7 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Cajado da Corrosão (`z0staf94`) | arma | Fortaleza da Horda | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
 | Cajado da Destruição de Debian +3 (`debian`) | arma | Mar do Gelo em Movimento | Mercado do Aventureiro | SoD: +3 |
 | Cajado da Dissipação (`z0staf84`) | arma | Vau de Shaengarne | Bigorna da Virtude | a 2a viagem parte do BG2 |
+| Cajado da Fúria da Natureza +1 (`nature`) | arma | Kuldahar | Rettel, o Contrabandista | SoD: nivel da magia usa 5 > 3 |
 | Cajado da Invisibilidade (`z0staf92`) | arma | Campos de matança | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
 | Cajado da Invisibilidade +1 (`z0staf81`) | arma | Mosteiro do Corvo Negro | Mercado do Aventureiro | a 2a viagem parte do BG2 |
 | Cajado da Mão +3 (`shstaff`) | arma | Mão Separada | Bigorna da Virtude | SoD: +3 |
@@ -393,7 +391,7 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Cajado de Mestre (`z0staf95`) | arma | Kuldahar | Bigorna da Virtude | a 2a viagem parte do BG2 |
 | Cajado do Defensor +1 (`z0staf83`) | arma | Templo de Gelo | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
 | Caça-Goblins (`zzl6gh`) | arma | Targos | Mercado do Aventureiro | a 2a viagem parte do BG2 |
-| Cetro da Tirania +4 (`sceptre`) | arma | Mar do Gelo em Movimento | Bigorna da Virtude | SoD: +4, 6 veste 1 > 0 |
+| Cetro da Tirania +4 (`sceptre`) | arma | Mar do Gelo em Movimento | Bigorna da Virtude | SoD: +4, 6 veste 1 > 0, nivel da magia usa 5 > 3 |
 | Chama-Espíritos (`z0ax1hsp`) | arma | Mão Separada | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
 | Chama-Tempestades (`z0hammsc`) | arma | Mão Separada | Mercado do Aventureiro | a 2a viagem parte do BG2 |
 | Cicatriz de Letto (`zz35ls`) | arma | Targos | Bigorna da Virtude | a 2a viagem parte do BG2 |
@@ -491,7 +489,7 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Lança do Atordoamento +2 (`z0sper89`) | arma | Cavernas do Rio | Mercado do Aventureiro | a 2a viagem parte do BG2 |
 | Lança do Kyosti (`z5sperks`) | arma | Vila Errante | Bigorna da Virtude | a 2a viagem parte do BG2 |
 | Lança do Relâmpago (`z0sper91`) | arma | Fortaleza da Horda | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
-| Legado de Amaunator +3 (`amaunat`) | arma | Vale do Vento Gelado | Mercado do Aventureiro | SoD: +3 |
+| Legado de Amaunator +3 (`amaunat`) | arma | Vale do Vento Gelado | Mercado do Aventureiro | SoD: +3, nivel da magia usa 7 > 3 |
 | Loucura de Hagnen (`z0bwhxhf`) | arma | Passo Ocidental | Bigorna da Virtude | a 2a viagem parte do BG2 |
 | Lágrima da Tristeza (`zzj5st`) | arma | Targos | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
 | Lágrima do Agravo (`zzj5gt`) | arma | Targos | Mercado do Aventureiro | a 2a viagem parte do BG2 |
@@ -600,7 +598,7 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Nove Passos (`z1spernp`) | arma | Targos | Bigorna da Virtude | a 2a viagem parte do BG2 |
 | O Atordoador (`ax2hcm01`) | arma | Presa do Wyrm | Rettel, o Contrabandista | SoD: +3 |
 | O Martelo de Lucerna (`z0halbhl`) | arma | Mosteiro do Corvo Negro | Mercado do Aventureiro | a 2a viagem parte do BG2 |
-| O Ícone de Poder +3 (`power`) | arma | Mar do Gelo em Movimento | Bigorna da Virtude | SoD: +3 |
+| O Ícone de Poder +3 (`power`) | arma | Mar do Gelo em Movimento | Bigorna da Virtude | SoD: +3, nivel da magia usa 7 > 3 |
 | Olho do Caçador (`z0bowseh`) | arma | Kuldahar | Rettel, o Contrabandista | a 2a viagem parte do BG2 |
 | Pardal (`z0slngss`) | arma | Kuldahar | Mercado do Aventureiro | a 2a viagem parte do BG2 |
 | Pata de Macaco da Disciplina (`z6clubmp`) | arma | Mão Separada | Bigorna da Virtude | a 2a viagem parte do BG2 |
@@ -621,7 +619,7 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Rasga-Malha (`z0bwhxmr`) | arma | Olho do Dragão | Bigorna da Virtude | a 2a viagem parte do BG2 |
 | Redenção +4 (`redemt`) | arma | Presa do Wyrm | Rettel, o Contrabandista | SoD: +4 |
 | Resposta da Mary de Ferro (`z0bwlxim`) | arma | Kuldahar | Mercado do Aventureiro | a 2a viagem parte do BG2 |
-| Sonho do Deus Morto +4, +6 contra criaturas boas (`zz36dgd`) | arma | Castelo Maluradek | Bigorna da Virtude | SoD: +6 |
+| Sonho do Deus Morto +4, +6 contra criaturas boas (`zz36dgd`) | arma | Castelo Maluradek | Bigorna da Virtude | SoD: +6, nivel da magia usa 8 > 3 |
 | Sono do Gigante +3 (`gsleep`) | arma | Presa do Wyrm | Rettel, o Contrabandista | SoD: +3 |
 | Tocha Eterna de Belib (`z5clubbt`) | arma | Vila Errante | Mercado do Aventureiro | a 2a viagem parte do BG2 |
 | Três Pombos Brancos +3 (`doves`) | arma | Vale do Vento Gelado | Bigorna da Virtude | SoD: +3 |
@@ -669,6 +667,7 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Zuvembie (`z6leatzu`) | armadura | Olho do Dragão | Bigorna da Virtude | a 2a viagem parte do BG2 |
 | Botas da Velocidade (`zboot01z`) | botas | Mão Separada | Mercado do Aventureiro | a 2a viagem parte do BG2 |
 | Botas do Caçador Errante (`z5boot14`) | botas | Vila Errante | Comerciante | a 2a viagem parte do BG2 |
+| Botas do Domador (`stomper`) | botas | Acampamento Bárbaro | Comerciante | SoD: nivel da magia usa 7 > 6 |
 | Botas do Galho Seco (`z0boot09`) | botas | Vau de Shaengarne | Mercado do Aventureiro | a 2a viagem parte do BG2 |
 | Botas do Metamorfo (`z0bootsb`) | botas | Umbreterna | Comerciante | a 2a viagem parte do BG2 |
 | Botas do Norte (`zboot03z`) | botas | Bosque Desolado | Mercado do Aventureiro | a 2a viagem parte do BG2 |
@@ -857,8 +856,9 @@ Gerado por `ferramentas/itens_do_norte.py`. Não editar à mão. **Traz nomes de
 | Escudo Partido de Tiernon +2 (`dntshd2`) | escudo | Vale do Vento Gelado | Árvore das Canecas | ToB: CA usa 2 > 0, 86 usa 15 > 0, 87 usa 15 > 0 |
 | Escudo Torre +3 (`ushld3b`) | escudo | Mão Separada | Árvore das Canecas | BG2: 87 veste 15 > 3 |
 | Grande Protetor +1 (`cdstout`) | escudo | Vale do Vento Gelado | Árvore das Canecas | ToB: 44 veste 1 > 0 |
-| Braçais Explosivos (`blast`) | luvas | Vale do Vento Gelado | Árvore das Canecas | ToB: 12 usa 22 > 21, 123 usa 1 > 0 |
+| Braçais Explosivos (`blast`) | luvas | Vale do Vento Gelado | Árvore das Canecas | ToB: nivel da magia usa 8 > 7, 12 usa 22 > 21, 123 usa 1 > 0 |
 | Braçais Prateados de Kedl (`kedl`) | luvas | Vale do Vento Gelado | Árvore das Canecas | ToB: CA fixa veste 8 > 7 |
+| Braçais da Pérola Gélida (`braceip`) | luvas | Vale do Vento Gelado | Árvore das Canecas | ToB: nivel da magia usa 8 > 7 |
 | Faixas de Foco (`z0brachf`) | luvas | Kuldahar | Árvore das Canecas | ToB: 86 veste 15 > 5, 87 veste 15 > 5, 88 veste 15 > 5 |
 | Manoplas da Coragem (`gvalor1`) | luvas | Vale do Vento Gelado | Árvore das Canecas | ToB: 111 usa 1 > 0 |
 | Quebradoras de Pedra de Sarutobi (`ohbrac02`) | luvas | Vale do Vento Gelado | Árvore das Canecas | ToB: 44 veste 1 > 0 |

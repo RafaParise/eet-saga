@@ -39,11 +39,12 @@ def lojas(venda):
     """{item: {jogo: loja}}: a aprovada no jogo dele e, nos seguintes, uma do mesmo tipo de mercadoria, em rodizio"""
     vez, r = {}, {}
     for x in venda:
-        g, r[x["arquivo"]] = grupo(x["tipo"]), {x["vende"]: x["loja"]}
-        for j in SAGA[SAGA.index(x["vende"]) + 1:]:
+        g, onde = grupo(x["tipo"]), {}
+        for j in SAGA[SAGA.index(x.get("sem_nivel", x["vende"])) + 1:]:  # a vez conta desde o jogo da lista de 27/12: quem o nivel da magia adiou nao troca a loja dos outros
             v = LOJAS[j][g]
-            r[x["arquivo"]][j] = v[vez.get((j, g), 0) % len(v)]
+            onde[j] = v[vez.get((j, g), 0) % len(v)]
             vez[j, g] = vez.get((j, g), 0) + 1
+        r[x["arquivo"]] = {x["vende"]: x["loja"], **{j: s for j, s in onde.items() if SAGA.index(j) > SAGA.index(x["vende"])}}
     return r
 
 

@@ -24018,9 +24018,6 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("UVJ717","GLOBAL",99)
-    RemoveStoreItem("bdbeleg4","bdamul24",1)
-    RemoveStoreItem("bdkazzre","bdamul24",1)
-    RemoveStoreItem("bdwaizah","bdamul24",1)
 END
 
 IF
@@ -24901,17 +24898,6 @@ END
 
 IF
   Global("UVNORC","GLOBAL",2)
-  GlobalLT("UVJ116","GLOBAL",11)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ116","GLOBAL",11)
-    AddStoreItem("ulgoth","uvj116",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",2)
   GlobalLT("UVJ117","GLOBAL",11)
   Global("UVNORTE1","GLOBAL",1)
 THEN
@@ -25006,28 +24992,6 @@ THEN
   RESPONSE #100
     SetGlobal("UVJ168","GLOBAL",11)
     AddStoreItem("ulgoth","uvj168",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",2)
-  GlobalLT("UVJ171","GLOBAL",11)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ171","GLOBAL",11)
-    AddStoreItem("ulgoth","uvj171",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",2)
-  GlobalLT("UVJ172","GLOBAL",11)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ172","GLOBAL",11)
-    AddStoreItem("ulgoth","uvj172",1,1)
     Continue()
 END
 
@@ -25410,17 +25374,6 @@ THEN
 END
 
 IF
-  Global("UVNORC","GLOBAL",6)
-  GlobalLT("UVJ031","GLOBAL",13)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ031","GLOBAL",13)
-    AddStoreItem("ribald","uvj031",1,1)
-    Continue()
-END
-
-IF
   GlobalGT("UVJ036","GLOBAL",10)
   GlobalLT("UVJ036","GLOBAL",99)
   Global("uv_ja_myrloch","GLOBAL",1)
@@ -25654,17 +25607,6 @@ END
 
 IF
   Global("UVNORC","GLOBAL",6)
-  GlobalLT("UVJ113","GLOBAL",13)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ113","GLOBAL",13)
-    AddStoreItem("ribald","uvj113",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",6)
   GlobalLT("UVJ128","GLOBAL",13)
   Global("UVNORTE1","GLOBAL",1)
 THEN
@@ -25786,12 +25728,12 @@ END
 
 IF
   Global("UVNORC","GLOBAL",6)
-  GlobalLT("UVJ172","GLOBAL",13)
+  GlobalLT("UVJ171","GLOBAL",13)
   Global("UVNORTE1","GLOBAL",1)
 THEN
   RESPONSE #100
-    SetGlobal("UVJ172","GLOBAL",13)
-    AddStoreItem("ribald","uvj172",1,1)
+    SetGlobal("UVJ171","GLOBAL",13)
+    AddStoreItem("ribald","uvj171",1,1)
     Continue()
 END
 
@@ -27274,23 +27216,11 @@ THEN
 END
 
 IF
-  GlobalGT("UVJ717","GLOBAL",10)
-  GlobalLT("UVJ717","GLOBAL",99)
-  Global("uv_ja_bdamul24","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ717","GLOBAL",99)
-    RemoveStoreItem("ribald","uvj717",1)
-    Continue()
-END
-
-IF
   Global("UVNORC","GLOBAL",6)
   GlobalLT("UVJ717","GLOBAL",13)
   OR(2)
   Global("UVNORTE1","GLOBAL",1)
   Global("UVNORTE2","GLOBAL",1)
-  Global("uv_ja_bdamul24","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("UVJ717","GLOBAL",13)
@@ -33036,23 +32966,11 @@ THEN
 END
 
 IF
-  GlobalGT("UVJ717","GLOBAL",10)
-  GlobalLT("UVJ717","GLOBAL",99)
-  Global("uv_ja_bdamul24","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ717","GLOBAL",99)
-    RemoveStoreItem("sarbar01","uvj717",1)
-    Continue()
-END
-
-IF
   Global("UVNORC","GLOBAL",11)
   GlobalLT("UVJ717","GLOBAL",14)
   OR(2)
   Global("UVNORTE1","GLOBAL",1)
   Global("UVNORTE2","GLOBAL",1)
-  Global("uv_ja_bdamul24","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("UVJ717","GLOBAL",14)
@@ -33804,17 +33722,6 @@ END
 
 IF
   Global("UVNORC","GLOBAL",5)
-  GlobalLT("UVJ031","GLOBAL",12)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ031","GLOBAL",12)
-    AddStoreItem("bdkazzre","uvj031",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",5)
   GlobalLT("UVJ032","GLOBAL",12)
   Global("UVNORTE1","GLOBAL",1)
 THEN
@@ -34085,17 +33992,6 @@ THEN
   RESPONSE #100
     SetGlobal("UVJ169","GLOBAL",12)
     AddStoreItem("bdkazzre","uvj169",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",5)
-  GlobalLT("UVJ172","GLOBAL",12)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ172","GLOBAL",12)
-    AddStoreItem("bdkazzre","uvj172",1,1)
     Continue()
 END
 
@@ -34630,6 +34526,17 @@ THEN
   RESPONSE #100
     SetGlobal("UVJ169","GLOBAL",13)
     AddStoreItem("ohnimim","uvj169",1,1)
+    Continue()
+END
+
+IF
+  Global("UVNORC","GLOBAL",9)
+  GlobalLT("UVJ172","GLOBAL",13)
+  Global("UVNORTE1","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("UVJ172","GLOBAL",13)
+    AddStoreItem("ohnimim","uvj172",1,1)
     Continue()
 END
 
@@ -35561,17 +35468,6 @@ END
 
 IF
   Global("UVNORC","GLOBAL",1)
-  GlobalLT("UVJ113","GLOBAL",11)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ113","GLOBAL",11)
-    AddStoreItem("taerum","uvj113",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",1)
   GlobalLT("UVJ115","GLOBAL",11)
   Global("UVNORTE1","GLOBAL",1)
 THEN
@@ -35660,17 +35556,6 @@ END
 
 IF
   Global("UVNORC","GLOBAL",1)
-  GlobalLT("UVJ141","GLOBAL",11)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ141","GLOBAL",11)
-    AddStoreItem("taerum","uvj141",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",1)
   GlobalLT("UVJ145","GLOBAL",11)
   Global("UVNORTE1","GLOBAL",1)
 THEN
@@ -35710,17 +35595,6 @@ THEN
   RESPONSE #100
     SetGlobal("UVJ162","GLOBAL",11)
     AddStoreItem("taerum","uvj162",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",1)
-  GlobalLT("UVJ170","GLOBAL",11)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ170","GLOBAL",11)
-    AddStoreItem("taerum","uvj170",1,1)
     Continue()
 END
 
@@ -36246,34 +36120,12 @@ END
 
 IF
   Global("UVNORC","GLOBAL",4)
-  GlobalLT("UVJ113","GLOBAL",12)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ113","GLOBAL",12)
-    AddStoreItem("bdwaizah","uvj113",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",4)
   GlobalLT("UVJ115","GLOBAL",12)
   Global("UVNORTE1","GLOBAL",1)
 THEN
   RESPONSE #100
     SetGlobal("UVJ115","GLOBAL",12)
     AddStoreItem("bdwaizah","uvj115",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",4)
-  GlobalLT("UVJ116","GLOBAL",12)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ116","GLOBAL",12)
-    AddStoreItem("bdwaizah","uvj116",1,1)
     Continue()
 END
 
@@ -36472,28 +36324,6 @@ THEN
   RESPONSE #100
     SetGlobal("UVJ168","GLOBAL",12)
     AddStoreItem("bdwaizah","uvj168",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",4)
-  GlobalLT("UVJ170","GLOBAL",12)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ170","GLOBAL",12)
-    AddStoreItem("bdwaizah","uvj170",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",4)
-  GlobalLT("UVJ171","GLOBAL",12)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ171","GLOBAL",12)
-    AddStoreItem("bdwaizah","uvj171",1,1)
     Continue()
 END
 
@@ -39919,23 +39749,23 @@ END
 
 IF
   Global("UVNORC","GLOBAL",7)
+  GlobalLT("UVJ113","GLOBAL",13)
+  Global("UVNORTE1","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("UVJ113","GLOBAL",13)
+    AddStoreItem("trmer04","uvj113",1,1)
+    Continue()
+END
+
+IF
+  Global("UVNORC","GLOBAL",7)
   GlobalLT("UVJ115","GLOBAL",13)
   Global("UVNORTE1","GLOBAL",1)
 THEN
   RESPONSE #100
     SetGlobal("UVJ115","GLOBAL",13)
     AddStoreItem("trmer04","uvj115",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",7)
-  GlobalLT("UVJ116","GLOBAL",13)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ116","GLOBAL",13)
-    AddStoreItem("trmer04","uvj116",1,1)
     Continue()
 END
 
@@ -40068,17 +39898,6 @@ THEN
   RESPONSE #100
     SetGlobal("UVJ163","GLOBAL",13)
     AddStoreItem("trmer04","uvj163",1,1)
-    Continue()
-END
-
-IF
-  Global("UVNORC","GLOBAL",7)
-  GlobalLT("UVJ170","GLOBAL",13)
-  Global("UVNORTE1","GLOBAL",1)
-THEN
-  RESPONSE #100
-    SetGlobal("UVJ170","GLOBAL",13)
-    AddStoreItem("trmer04","uvj170",1,1)
     Continue()
 END
 
@@ -41851,6 +41670,17 @@ END
 
 IF
   Global("UVNORC","GLOBAL",8)
+  GlobalLT("UVJ116","GLOBAL",13)
+  Global("UVNORTE1","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("UVJ116","GLOBAL",13)
+    AddStoreItem("shthstor","uvj116",1,1)
+    Continue()
+END
+
+IF
+  Global("UVNORC","GLOBAL",8)
   GlobalLT("UVJ117","GLOBAL",13)
   Global("UVNORTE1","GLOBAL",1)
 THEN
@@ -41917,12 +41747,12 @@ END
 
 IF
   Global("UVNORC","GLOBAL",8)
-  GlobalLT("UVJ171","GLOBAL",13)
+  GlobalLT("UVJ170","GLOBAL",13)
   Global("UVNORTE1","GLOBAL",1)
 THEN
   RESPONSE #100
-    SetGlobal("UVJ171","GLOBAL",13)
-    AddStoreItem("shthstor","uvj171",1,1)
+    SetGlobal("UVJ170","GLOBAL",13)
+    AddStoreItem("shthstor","uvj170",1,1)
     Continue()
 END
 

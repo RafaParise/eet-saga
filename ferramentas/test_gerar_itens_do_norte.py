@@ -84,7 +84,7 @@ def test_tabelas(jogo):
 def test_gemeos():
     itens = {o for _, o, _ in LINHA.findall(TPH.read_text(encoding="utf-8"))}
     assert {i: q for i, (q, _) in gemeos(itens).items()} == {"beltgon": ["cdgond"], "cdmyr": ["myrloch"], "cdmyst": ["mystery"], "z0ring97": ["ring31"], "z0robe99": ["urobe1a"],
-                                                           "zamul14z": ["bdamul24"], "zboot01z": ["bdboot05"], "zring02z": ["bdring12"]}
+                                                           "zboot01z": ["bdboot05"], "zring02z": ["bdring12"]}
 
 
 def test_duas_vezes(jogo):

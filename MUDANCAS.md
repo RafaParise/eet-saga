@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Entra na leva de 28/12
+- P281: critério de pronto segue a escolha do Rafael (livro a risca); conferidor do teto do P300 anotado para a final
 - 2000: as cópias dos martelos do Norte a venda custam o mesmo que o original (uvj465 1830 -> 30, uvj466 3230 -> 52)
 - Queda do Cernd (iwd1, 27/12) resolvida: era da prova
 - Leva_quando_livre.sh: a leva se religa quando a partida e as remocoes acabarem

@@ -42,3 +42,33 @@ def test_encomenda_a_venda_e_defeito():
 def test_quem_so_existe_no_norte_manda_na_origem():
     assert n.casa([{"IWD1"}, {"BG1", "SoD"}, set()]) == {"IWD1"}  # Tiernon e os companheiros que o interrompem
     assert n.casa([{"BG1"}, {"BG1", "IWD1"}]) == {"BG1", "IWD1"} and n.casa([]) == set()
+
+
+def test_nivel_da_magia_lancada_conta_e_a_maldicao_nao():
+    def lanca(golpe):
+        """ITM com um golpe (3 = magia) que lanca SPX, ou que a lanca ao vestir"""
+        d = bytearray(item(cat=6, efeitos=[(146, 0, 0)]))
+        d[0x72] = 3
+        d[0x72 + 56 + 0x14:0x72 + 56 + 0x17] = b"spx"
+        if golpe:
+            struct.pack_into("<HH", d, 0x6E, 0, 0)
+            struct.pack_into("<HH", d, 0x72 + 0x1E, 1, 0)
+        return bytes(d)
+    regua = {"BG1": {("joia", ("146", "usa")): 1, ("joia", ("nivel da magia", "usa")): 6, ("joia", ("146", "veste")): 1}, "SoD": {}, "BG2": {}, "ToB": {}}
+    regua["SoD"] = regua["BG1"]
+    regua["BG2"] = {**regua["BG1"], ("joia", ("nivel da magia", "usa")): 7}
+    jogo = lambda d, nivel: n.jogo_certo(d, 6, 0, {"IWD1"}, regua, lambda nome: nivel if nome == "spx" else 0)
+    assert jogo(lanca(True), 5)[0] == "BG1"
+    assert jogo(lanca(True), 7)[0] == "BG2"
+    assert jogo(lanca(True), 8)[0] == "ToB"
+    assert jogo(lanca(False), 8)[0] == "BG1"  # so fere quem veste
+
+
+def test_item_adiado_nao_troca_a_loja_dos_outros():
+    import gerar_itens_do_norte as ger
+    antes = [{"arquivo": a, "tipo": "arma", "vende": "BG1", "sem_nivel": "BG1", "loja": "taerum"} for a in "abc"]
+    depois = [dict(x) for x in antes]
+    depois[0].update(vende="BG2", loja="ribald")
+    x, y = ger.lojas(antes), ger.lojas(depois)
+    assert (x["b"], x["c"]) == (y["b"], y["c"])
+    assert y["a"] == {"BG2": "ribald", "ToB": x["a"]["ToB"]}
