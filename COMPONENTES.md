@@ -173,4 +173,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2030 | No Trono de Bhaal, o Espírito do Destino também traz os companheiros do Baldur's Gate 1 e de Dragonspear |
 | 2035 | Na captura do fim de Dragonspear, o que ficou no chão vai com a equipe em vez de sumir |
 | 2060 | Quem vem conversar com a equipe vai até o protagonista, e não até o primeiro que encontrar |
-| 2070 | Lanças com o dado de duas mãos do livro, e arma arremessada à mão que corta, esmaga ou perfura como a própria arma |
+| 2070 | Armas com os números do livro: lança de duas mãos, arremesso que corta, esmaga ou perfura, alabarda que perfura ou corta e bastarda mais rápida |

@@ -17,7 +17,7 @@ class Julgar(unittest.TestCase):
         d = Path(tempfile.mkdtemp(prefix="fora-"))
         t = {f"{q}-{n}": "saida 0 as 10:00:00\n" for n in f.PARADAS for q in ("saga", "foto")}
         t |= {f"{x}-{k}de{f.PARTES}": CERTA for x in ("normal", "pesadelo") for k in range(1, f.PARTES + 1)}
-        t |= {"cobertura": "saida 0\n", "andar": "saida 0 as 10:00:00\n"} | {k.replace("_", "-"): v for k, v in troca.items()}
+        t |= {"cobertura": "saida 0\n", "andar": "saida 0 as 10:00:00\n", "soltar": "ninguem ficou no Labirinto: nada a jogar\nsaida 0 as 10:00:00\n"} | {k.replace("_", "-"): v for k, v in troca.items()}
         for n, v in t.items():
             if v is not None:
                 (d / f"{n}.txt").write_text(v)
@@ -28,6 +28,17 @@ class Julgar(unittest.TestCase):
 
     def test_tudo_certo(self):
         self.assertEqual(self.sai(), 0)
+
+    def test_quem_so_andou_em_paz_vale_se_todos_andaram(self):
+        parou = "normal-resto: SEM PROVA, nao sairam do lugar e a troca nao foi jogada: EU\npesadelo-3de4: nao sairam do lugar, nem noutro lugar: EU\nsaida 2 as 10:00:00\n"
+        um = "normal-resto: em paz, a equipe inteira andou; 2 de 2 sairam do Labirinto\n"
+        self.assertEqual(self.sai(andar=parou, soltar=um + "pesadelo-3de4: em paz, a equipe inteira andou; 0 de 0 sairam do Labirinto\nsaida 0 as 10:00:00\n"), 0)
+        self.assertEqual(self.sai(andar=parou, soltar=um + "pesadelo-3de4: em paz, nao andou: EU\nsaida 1 as 10:00:00\n"), 1)
+        self.assertEqual(self.sai(andar=parou, soltar=um + "saida 0 as 10:00:00\n"), 2)
+
+    def test_quem_ficou_no_labirinto_reprova(self):
+        self.assertEqual(self.sai(soltar="normal-resto: a luta acabou e nao saiu do Labirinto: UVA004\nsaida 1 as 10:00:00\n"), 1)
+        self.assertEqual(self.sai(soltar="normal-resto: SEM PROVA, nao gravou as duas vezes\nsaida 2 as 10:00:00\n"), 2)
 
     def test_feitico_que_faltou_numa_parte_quem_julga_e_a_cobertura(self):
         self.assertEqual(self.sai(normal_1de4=FALTOU), 0)

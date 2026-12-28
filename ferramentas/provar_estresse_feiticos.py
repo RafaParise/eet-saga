@@ -8,6 +8,7 @@ grava, RECARREGA e grava de novo. Se a equipe anda depois da luta, quem diz e o 
 Uso: python3 provar_estresse_feiticos.py armar|desarmar|listar COPIA
      python3 provar_estresse_feiticos.py provar COPIA DESTINO --resto [--pesadelo]     mais uma partida, so com os feiticos que nessa dificuldade ainda nao sairam dos dois lados
      python3 provar_estresse_feiticos.py andar COPIA DESTINO [--parte normal-3de8,...]     recarrega a ultima gravacao de cada partida ja jogada e manda a equipe andar; ~1 min cada
+     python3 provar_estresse_feiticos.py soltar COPIA DESTINO     mata os inimigos: quem ficou no Labirinto sai, e quem ficou parado anda? So as partidas com alguem assim; ~3 min cada
      python3 provar_estresse_feiticos.py cobertura COPIA DESTINO     quantos sairam dos dois lados em cada dificuldade, e quais faltam (0 = nenhum)
      python3 provar_estresse_feiticos.py provar COPIA DESTINO --parte K/N [--gente 45] [--ondas 20] [--semente 180] [--pesadelo] [--so-comparar]     uma partida com 1/N da lista, ~4 min; --pesadelo = Legado de Bhaal
 Limite do MOTOR (26/12, lido no executavel e em duas quedas): so cabem 2000 efeitos visuais vivos ao mesmo tempo (CGameObjectArray::Add, numeros 0 a 1999, valendo depois de 15.000 objetos criados na sessao).
@@ -51,6 +52,8 @@ FORA |= dict.fromkeys(("OHPMYS6", "SPWI420", "SPWI710", "SPWI809", "SPWI617", "S
 CONVERSA = {"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}
 ENCARCERADO = 211       # quem esta encarcerado fica fora do tempo: os efeitos dele nao vencem, e e assim que o feitico funciona
 LABIRINTO = 213         # o mesmo, mas acaba sozinho: enquanto dura o motor soma um 213 e um 312 por rodada, e nada vence (26/12)
+# no Labirinto de tempo fixo (tipo 1) quem solta e o 212, e o motor le o combate da area antes: em luta e com mais de 3 criaturas ativas ele poe outro 213 de 4 s, quantas vezes for preciso (CGameEffectFreedom::ApplyEffect, 28/12)
+LIBERDADE = 212
 MORTO = 0x800
 SOM = 174
 BATIDAS = 15             # por segundo: a hora de vencer de um efeito esta em batidas, a do save em segundos
@@ -343,9 +346,35 @@ def no_labirinto(s):
     return {q for q, f in [*s["equipe"].items(), *s["gente"].items()] if any(e[0] == LABIRINTO for e in f["efeitos"])}
 
 
+def solta_marcada(f, hora):
+    """o motor ja marcou a hora de tirar esta pessoa do Labirinto?"""
+    return any(e[0] == LIBERDADE and e[4] > hora * BATIDAS for e in f["efeitos"])
+
+
+def em_paz(antes, saves):
+    """(saida, frase) do `soltar`. saves: duas gravacoes depois de matar os inimigos e duas depois de mandar andar (o jogo so guarda quatro gravacoes rapidas e gira). Equipe morta, relogio parado ou vida que cai entre as duas = nao houve paz, e a partida nao prova"""
+    if len(saves) != 4:
+        return 2, f"SEM PROVA, gravou {len(saves)} de 4 vezes"
+    um, dois = saves[:2]
+    if mortos := sorted(q for s in saves for q, f in s["equipe"].items() if f["estado"] & MORTO or not 0 < f["vida"] < 0x8000):
+        return 2, f"SEM PROVA, morreu gente da equipe: {' '.join(sorted(set(mortos)))}"
+    if dois["hora"] - um["hora"] < 10:
+        return 2, "SEM PROVA, o relogio do jogo parou"
+    if apanhou := sorted(q for q, f in um["equipe"].items() if q in dois["equipe"] and dois["equipe"][q]["vida"] < f["vida"]):
+        return 2, f"SEM PROVA, o combate nao acabou: ainda batiam em {' '.join(apanhou)}"
+    estavam, ruim = no_labirinto(antes), []
+    if ficou := estavam & no_labirinto(dois):
+        ruim.append(f"nao saiu do Labirinto: {' '.join(sorted(ficou))}")
+    if presos_ := parados(dois["equipe"], [s["equipe"] for s in saves[2:]]):
+        ruim.append(f"nao andou: {' '.join(presos_)}")
+    return (1, "em paz, " + "; ".join(ruim)) if ruim else (0, f"em paz, a equipe inteira andou; {len(estavam)} de {len(estavam)} sairam do Labirinto")
+
+
 def outra_ficha(a, b, luta=False, janela=(0, 0)):
     """a ficha `b`, de segundos depois da recarga, contradiz a `a` gravada? Sumir o que tem fim (hora marcada, ou as batidas contadas do 333) e o mundo andando; surgir efeito, sumir permanente ou mudar de estado nao. luta: ha inimigo de pe, entao a vida pode cair, e so cair, e golpe novo deixa efeito com hora de acabar: outra hora, porque o que estava no save volta com a mesma"""
     golpe = [e for e in b["efeitos"] if luta and e[3] in (0, 0x1000) and e not in a["efeitos"]]
+    horas = {e[4:] for e in golpe}  # o som do fim do golpe novo chega com ele, marcado para a mesma hora
+    golpe += [e for e in b["efeitos"] if e[0] == SOM and e[3] == 7 and e[4:] in horas and e not in a["efeitos"]]
     tem = lambda f: collections.Counter(e[:4] + e[5:] for e in f["efeitos"])  # noqa: E731
     # o som marcado para o fim do feitico (modo 7) toca e sai; janela: (hora de gravar, hora de reler). So o som: outro efeito desse modo teria de ficar
     tocou = collections.Counter(e[:4] + e[5:] for e in a["efeitos"] if e[0] == SOM and e[3] == 7 and janela[0] * BATIDAS < e[4] <= (janela[1] + 1) * BATIDAS)
@@ -409,9 +438,11 @@ def conferir(snaps, faltou):
         for q, f in s["equipe"].items():
             if q in a["equipe"] and f["estado"] & ~a["equipe"][q]["estado"]:
                 ruim.append(f"{nome}: {q} com estado {f['estado']:#x} que nao tinha no comeco")
-    if ficou := no_labirinto(snaps["lutou"]) & no_labirinto(vc):
-        ruim.append(f"entrou no Labirinto na luta e nao voltou: {sorted(ficou)}")
     luta = any(f["ea"] >= 200 and not f["estado"] & MORTO for f in vc["gente"].values())
+    # com o combate andando o motor segura no Labirinto quem ele mesmo ja marcou para soltar: esse se cobra no `soltar`, sem luta
+    ficou = {q for q in no_labirinto(snaps["lutou"]) & no_labirinto(vc) if not (luta and solta_marcada({**vc["equipe"], **vc["gente"]}[q], vc["hora"]))}
+    if ficou:
+        ruim.append(f"entrou no Labirinto na luta e nao voltou: {sorted(ficou)}")
     if mudou := [q for q, f in vc["equipe"].items() if q in re_["equipe"] and outra_ficha(f, re_["equipe"][q], luta, (vc["hora"], re_["hora"]))]:
         ruim.append("recarregou: a equipe nao e a mesma que se gravou: " + ", ".join(mudou))
     return ruim
@@ -435,8 +466,9 @@ def parados(antes, saves, perto=50):
 
 
 def pares(antes, presos):
-    """[(lugar de quem andou, lugar do parado)]; None = falta gente que andou para trocar com todos"""
-    livres = [q for q in antes if q not in presos]
+    """[(lugar de quem andou, lugar do parado)]; None = falta gente que andou para trocar com todos. Troca com quem esta MAIS LONGE dos parados:
+    em 28/12 o protagonista foi para o lugar de quem so tinha se mexido dentro do mesmo corredor sem saida, e a troca nao provou nada"""
+    livres = sorted((q for q in antes if q not in presos), key=lambda q: -min((pl.dist(antes[q]["pos"], antes[x]["pos"]) for x in presos), default=0))
     return [(antes[a]["pos"], antes[b]["pos"]) for a, b in zip(livres, presos)] if len(livres) >= len(presos) else None
 
 
@@ -462,8 +494,18 @@ def veredito(antes, depois):
     return 0, f"a equipe inteira andou; {' '.join(antes)} so depois de trocar de lugar: e o ponto do mapa, nao a pessoa" + (f" (la ficou {' '.join(depois)})" if depois else "")
 
 
+def pontos_livres(livre, save, eq, n):
+    """seis destinos para a equipe naquela gravacao"""
+    are = pl.ler_area(pas.ler_sav(pas.arquivo(save, "baldur.sav").read_bytes())[f"{AREA}.ARE"])
+    livres, alcanca = pl.candidatas(livre, are)[:2]
+    pts = destinos(set(livres) & set(alcanca), [*are["gente"], *(z["pos"] for z in eq.values())], eq["EU"]["pos"], 6)
+    if not pts:
+        sys.exit(f"{n}: sem lugar livre em {AREA} para a equipe andar")
+    return pts
+
+
 def andar(copia, destino, so=()):
-    """a equipe anda depois de cada luta ja jogada? Recarrega a ultima gravacao dela, sem combate, e da tres ordens a cada um. ~1 min por partida, e mais 1 se alguem ficar parado"""
+    """a equipe anda depois de cada luta ja jogada? Recarrega a ultima gravacao dela, com os inimigos que sobraram, e da tres ordens a cada um. ~1 min por partida, e mais 1 se alguem ficar parado"""
     l, d, bases, pts = Leitor(copia), destino / "andar", {}, {}
     livre = pl.ler_busca(l.ler(f"{AREA}sr".lower(), "bmp"))
     for f in sorted(destino.glob("*-*/jogo.log")):
@@ -473,11 +515,7 @@ def andar(copia, destino, so=()):
         bases[n] = d / "base" / n
         shutil.rmtree(bases[n], ignore_errors=True)
         shutil.copytree(pe.novo_em(f.parent / "fim", f.parent / "venceu"), bases[n])
-        eq, are = ler(bases[n])["equipe"], pl.ler_area(pas.ler_sav(pas.arquivo(bases[n], "baldur.sav").read_bytes())[f"{AREA}.ARE"])
-        livres, alcanca = pl.candidatas(livre, are)[:2]
-        pts[n] = destinos(set(livres) & set(alcanca), [*are["gente"], *(z["pos"] for z in eq.values())], eq["EU"]["pos"], 6)
-        if not pts[n]:
-            sys.exit(f"{n}: sem lugar livre em {AREA} para a equipe andar")
+        pts[n] = pontos_livres(livre, bases[n], ler(bases[n])["equipe"], n)
     if not bases:
         print("SEM PROVA: nenhuma partida inteira em", destino)
         return 2
@@ -504,9 +542,56 @@ def andar(copia, destino, so=()):
     return pior
 
 
+def encanto(f, hora):
+    """segundos ate a pessoa voltar a mandar em si: encantada (5), ela toma os amigos por inimigos"""
+    return max([0, *(-(-e[4] // BATIDAS) - hora for e in f["efeitos"] if e[0] == 5 and e[3] in (0, 0x1000))])
+
+
+def paz(antes, gente=45, vezes=8):
+    """espera o encanto da equipe passar, mata os inimigos, menos quem esta no Labirinto, e grava duas vezes: a primeira com o combate da area ja vencido (10 s sem golpe) e a outra depois de mais tres voltas de 4 s do motor"""
+    fora, hora = no_labirinto(antes), antes["hora"]
+    espera = min(120, max(encanto(f, hora) for f in antes["equipe"].values()) + 5)
+    # so mata quem ate la estiver em si: em 28/12 a equipe encantada matou os proprios colegas e o jogo acabou
+    mata = [*("Player1" if q == "EU" else f'"{q}"' for q in antes["equipe"]),
+            *(f'"{q}"' for q, f in antes["gente"].items() if q not in fora and f["ea"] < 200 and not f["estado"] & MORTO and not encanto(f, hora))]
+    golpe = " ".join(E(f"ActionOverride({q},Kill(NearestEnemyOf(Myself)))") for q in mata)
+    fs = [(3000, "uvLog('comeca')"), (espera * 1000, ""), (500, " ".join(E(f'ActionOverride("UVB{k:03d}",Kill(Myself))') for k in range(gente) if f"UVB{k:03d}" not in fora))]
+    return [*fs, *[(1500, golpe)] * vezes, (15000, ""), (5000, E("SaveGame(1)")), (12000, ""), (5000, E("SaveGame(1)"))]
+
+
+def nao_andou(texto):
+    """as partidas que o `andar` nao aprovou, pelo que ele imprimiu"""
+    return set(re.findall(r"^(\S+): (?:SEM PROVA, )?nao sairam do lugar", texto, re.M))
+
+
+def soltar(copia, destino):
+    """sem inimigos, quem ficou no Labirinto sai e quem ficou parado anda? So joga as partidas em que ficou alguem, ou que o `andar` (andar.txt) nao aprovou"""
+    l, d, antes, bases, casos = Leitor(copia), destino / "soltar", {}, {}, {}
+    livre, pior = pl.ler_busca(l.ler(f"{AREA}sr".lower(), "bmp")), 0
+    faltam = nao_andou((destino / "andar.txt").read_text(errors="replace")) if (destino / "andar.txt").exists() else set()
+    for f in sorted(destino.glob("*-*/jogo.log")):
+        n = f.parent.name
+        if re.fullmatch(r"(normal|pesadelo)-(\d+de\d+|resto\d*)", n) and inteiras([((), f.read_text(errors="replace"))]):
+            s = pe.novo_em(f.parent / "fim", f.parent / "venceu")
+            if n in faltam or no_labirinto(ler(s)):
+                bases[n], antes[n] = d / "base" / n, ler(s)
+                shutil.rmtree(bases[n], ignore_errors=True)
+                shutil.copytree(s, bases[n])
+                casos[n] = [*paz(antes[n]), *ordens(pontos_livres(livre, s, antes[n]["equipe"], n), antes[n]["equipe"], 2)]
+    if not bases:
+        print("ninguem ficou no Labirinto nem parado: nada a jogar")
+        return 0
+    p.rodar(copia, d, casos, dict.fromkeys(casos, "log:UVREF.fim " * 8 + "saves:s,4 foto:fim"), base=bases, extra=extra([], 0), ganchos=CONVERSA, juntos=1, prazo=400)
+    for n, a in antes.items():
+        s, frase = em_paz(a, [ler(x) for x in sorted((d / n / "s").glob("000000001-*"))])
+        print(f"{n}:", frase)
+        pior = max(pior, s)
+    return pior
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("acao", choices=("armar", "desarmar", "listar", "provar", "cobertura", "andar"))
+    ap.add_argument("acao", choices=("armar", "desarmar", "listar", "provar", "cobertura", "andar", "soltar"))
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path, nargs="?")
     ap.add_argument("--base", type=Path, default=can.BASE)
@@ -520,6 +605,8 @@ def main(argv=None):
     o = ap.parse_args(argv)
     if o.acao in ("armar", "desarmar"):
         return globals()[o.acao](o.copia)
+    if o.acao == "soltar":  # nao lanca feitico: serve em copia ja desarmada
+        return soltar(o.copia, o.destino)
     if o.acao == "listar":
         ls = lista(o.copia)
         print(len(ls), "feiticos;", *(n for n, *_ in ls))

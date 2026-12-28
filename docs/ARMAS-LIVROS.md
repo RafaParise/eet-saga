@@ -14,12 +14,12 @@ Fontes lidas em 28/12/2026 (AD&D 2ª edição):
 | Lança em duas mãos | 1d8+1 / 2d6, vel 6 (CFH, A&EG); C&T diz 1d6+1 | 1d6, vel 6, duas mãos | **1d8+1**, componente 2070 |
 | Lança em uma mão | 1d6 / 1d8 (PHB) | não existe | a estudar: lança com escudo |
 | Azagaia | 1d6 / 1d6 em duas mãos, 1d4 em uma | 1d6 | fica |
-| Bastarda em uma mão | 1d8 / 1d12, vel 6 (PHB) | 2d4, vel 8 em uma mão: mistura as duas linhas | a fazer: velocidade 6 e empunhadura de duas mãos |
+| Bastarda em uma mão | 1d8 / 1d12, vel 6 (PHB) | 2d4, vel 8 em uma mão: mistura as duas linhas | **velocidade 6** em todas (2 a menos, mínimo 1), 2070; o 2d4 fica, porque a média (5) é maior que a do 1d8 (4,5). A empunhadura de duas mãos segue a fazer |
 | Bastarda em duas mãos | 2d4 / 2d8, vel 8 (PHB); +1 no acerto contra malha e placas (C&T) | não existe | a fazer, junto |
 | Longa | 1d8 / 1d12, vel 5 | igual | fica |
 | Clava | 1d6 / 1d3, vel 4 | igual | fica; o problema são os itens |
 | Maça | 1d6+1 / 1d6, vel 7 | igual | fica; o problema são os itens |
-| Alabarda | 1d10 / 2d6, vel 9, perfura ou corta | igual; 4 cópias só perfuram (uhalb2b, uhalb2c, uvj231, uvj232) | acertar o tipo das 4 |
+| Alabarda | 1d10 / 2d6, vel 9, perfura ou corta | só a comum e poucas mágicas; **34 só perfuravam** e 1 só cortava | **perfura ou corta em todas**, 2070 |
 | Machado de arremesso | 1d6, corte (PHB) | arremesso com dano "projétil" | **corte**, 2070 |
 | Martelo de arremesso | 1d4, esmagamento (C&T, "hammer") | arremesso com dano "projétil" | **esmagamento**, 2070 |
 | Adaga, lança e dardo arremessados | perfuração (PHB) | "projétil" | **perfuração**, 2070 (a mesma regra) |
@@ -62,3 +62,7 @@ Você tinha razão na maça, na clava e na bastarda. Limites: "alcança" quer di
 | Escudo | 1 ataque extra só para golpe de escudo e aparar; nenhum bônus contra flecha | -2 e -4 contra projétil | o bônus é invenção do jogo; decidir com medida |
 | Duas mãos | velocidade -3 com 1 ponto; +1 de dano só em arma de uma mão usada com as duas | +1 de dano, crítico com 19, velocidade -2 e -4 | 1 ponto passa a -3 |
 | Duas armas | sem ponto -2/-4; 1 ponto 0/-2; só há 1 ponto | igual (univo-core, P276) | já presta no 1º ponto; o 2º e o 3º não dão mais nada: a tela precisa dizer, ou limitar a 1 |
+
+## Correções a esta página (28/12, 20h)
+- "4 alabardas" estava errado: medi só as sem encanto. São 34 que só perfuravam, quase todas as mágicas. O jogo original erra nelas; a alabarda comum está certa.
+- Arremesso com o tipo do livro muda também a defesa: a CA contra projétil (escudo, elmo, estilo de escudo) deixa de valer contra machado, martelo, adaga, dardo e azagaia, e passa a valer a do corte, esmagamento ou perfuração. É o que o livro manda; vale para os inimigos também.

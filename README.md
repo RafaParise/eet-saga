@@ -443,7 +443,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2030: No Trono de Bhaal, o Espírito do Destino também traz os companheiros do Baldur's Gate 1 e de Dragonspear
 - Componente 2035: Na captura do fim de Dragonspear, o que ficou no chão vai com a equipe em vez de sumir
 - Componente 2060: Quem vem conversar com a equipe vai até o protagonista, e não até o primeiro que encontrar
-- Componente 2070: Lanças com o dado de duas mãos do livro, e arma arremessada à mão que corta, esmaga ou perfura como a própria arma
+- Componente 2070: Armas com os números do livro: lança de duas mãos, arremesso que corta, esmaga ou perfura, alabarda que perfura ou corta e bastarda mais rápida
 
 # Por dentro do projeto
 
@@ -460,7 +460,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 314 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 158 componentes, um a um |
 
-Em números: 610 programas em Python e 2142 testes automáticos.
+Em números: 612 programas em Python e 2155 testes automáticos.
 
 ## Como o trabalho é conferido
 

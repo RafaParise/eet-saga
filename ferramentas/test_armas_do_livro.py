@@ -15,26 +15,27 @@ from lojas_itens import Leitor  # noqa: E402
 from test_gerar_arremesso import COPIA  # noqa: E402
 
 MOD = Path(__file__).resolve().parent.parent / "mods/univo_eet"
-TOCA = ["sper01", "sper02", "slayer", "sper04", "bdhamm03", "ax1h04", "dagg05", "dart01"]
-FICA = ["sw1h04", "bow01", "arow01", "bull01", "halb01", "bdsemahl", "z1spernp", "staf01", "hamm01"]
+TOCA = ["sper01", "sper02", "slayer", "sper04", "bdhamm03", "ax1h04", "dagg05", "dart01", "bddagg07", "lover", "z0sper95", "uvj691", "sw1h01", "ubswd3a", "amaunat", "uvj596", "tonggf", "uhalb3a", "uhalb1a", "uvj453", "uvj703", "z0halb02", "wa2halb"]
+FICA = ["sw1h04", "bow01", "arow01", "bull01", "halb01", "sw1h07", "bdsemahl", "z1spernp", "staf01", "hamm01", "spermel", "z0cwspea"]
 
 
-def item(cat, modo, lados=6, bonus=0, tipo=1, acerto=0, prof=98):
+def item(cat, modo, lados=6, bonus=0, tipo=1, encanto=0, prof=98, cai=4):
     d = bytearray(0x72 + 0x38)
-    d[:4], d[0x18], d[0x31] = b"ITM ", 6, prof
+    d[:4], d[0x18], d[0x31] = b"ITM ", 2 | cai, prof
     struct.pack_into("<H", d, 0x1C, cat)
     struct.pack_into("<IH", d, 0x64, 0x72, 1)
     d[0x72], d[0x72 + 0x16], d[0x72 + 0x18] = modo, lados, 1
-    struct.pack_into("<h", d, 0x72 + 0x14, acerto)
+    struct.pack_into("<I", d, 0x60, encanto)
     struct.pack_into("<hH", d, 0x72 + 0x1A, bonus, tipo)
     return bytes(d)
 
 
 def test_julgar():
-    assert a.julgar(item(29, 1)) and a.julgar(item(29, 1, 8, 2, acerto=2)) and a.julgar(item(21, 2, tipo=4)) and a.julgar(item(25, 2, tipo=4))
-    assert not a.julgar(item(29, 1, 8, 1)) and not a.julgar(item(29, 1, 8, 3, acerto=2)) and not a.julgar(item(25, 2, tipo=3)) and not a.julgar(item(5, 2, tipo=4))
+    assert a.julgar(item(29, 1)) and a.julgar(item(29, 1, 8, 2, encanto=2)) and a.julgar(item(21, 2, tipo=4)) and a.julgar(item(25, 2, tipo=4))
+    assert not a.julgar(item(29, 1, 8, 1)) and not a.julgar(item(29, 1, 8, 3, encanto=2)) and not a.julgar(item(25, 2, tipo=3)) and not a.julgar(item(5, 2, tipo=4))
     assert a.julgar(item(25, 2, tipo=3), "Tipo de Dano (arremessado): Projétil") and a.julgar(item(29, 1, 8, 1), "Dano: 1d6 (perfuração)")
     assert not a.julgar(item(29, 1, 8, 1), "Dano: 1d8+1 (perfuração)")
+    assert not a.julgar(item(29, 1, 8, 5, encanto=5, cai=0), "Dano: 1d6 (perfuração)") and a.julgar(item(29, 1, cai=0)) and a.julgar(item(16, 2, tipo=5))
 
 
 @pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
@@ -73,6 +74,10 @@ def test_componente(tmp_path):
             assert f == b, n
     o = struct.unpack_from("<I", vistos[0]["sper02"], 0x64)[0]
     assert (vistos[0]["sper02"][o + 0x16], vistos[0]["sper02"][o + 0x1A]) == (8, 2)
+    com = lambda n: "\n".join(novo.txt(struct.unpack_from("<i", vistos[0][n], p)[0]) for p in (0x50, 0x54))  # noqa: E731
+    vel = lambda n: vistos[0][n][struct.unpack_from("<I", vistos[0][n], 0x64)[0] + 0x12]  # noqa: E731
+    assert [vel(n) for n in ("sw1h01", "ubswd3a", "amaunat", "uvj596")] == [6, 6, 1, 4]
+    assert "1d10+1 (perfuração ou corte)" in com("uhalb3a") and "Tipo de Dano: Perfuração/Corte" in com("uvj703") and "Corte/Corte" not in com("uvj453") and "10d4+10 de dano de frio" in com("tonggf")
     assert "1d8+2 (perfuração)" in novo.txt(struct.unpack_from("<i", vistos[0]["sper02"], 0x54)[0])
 
 

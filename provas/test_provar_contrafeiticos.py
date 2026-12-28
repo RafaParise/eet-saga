@@ -112,6 +112,13 @@ def test_grupos_poem_todos_uma_vez_e_isolam_quem_protege():
     assert ["P"] in g and sorted(sum(g, [])) == sorted(["P", *(f"N{i}" for i in range(13))]) and max(map(len, g)) <= pr.NO_GRUPO
 
 
+def test_quem_tem_visao_verdadeira_nao_divide_o_bicho_com_ilusao():
+    visao = list(ef(op=328))
+    visao[3] = 72
+    censo = {"SPCL232": [tuple(visao)], "UVW120": [ef(op=159)], "SPPR101": [ef(op=54)]}
+    assert ["SPCL232"] in pr.grupos(censo)
+
+
 def test_toda_partida_com_contrafeitico_marca_o_lance_e_grava_de_novo():
     # 25/12: um comentario no meio da linha engoliu o segundo save e a fila inteira saiu "sem prova"
     gente = [("uva0", ["SPWI408"]), ("uva1", ["SPWI310"])]

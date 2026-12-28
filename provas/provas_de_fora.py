@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """provas_de_fora.py - as duas provas da telemetria que o provas_da_telemetria.py deixa de fora, num comando so: o diario cheio na tela (P232) e todos os feiticos ao mesmo tempo (P180) (27/12/2026)
 
-O diario vai primeiro, porque a prova dos feiticos ARMA a copia. Ela joga as 4 partes em cada dificuldade, repete so os feiticos que faltaram ate cobrir a lista, manda a equipe andar e desarma a copia.
+O diario vai primeiro, porque a prova dos feiticos ARMA a copia. Ela joga as 4 partes em cada dificuldade, repete so os feiticos que faltaram ate cobrir a lista, manda a equipe andar, mata os inimigos para ver quem sai do Labirinto e desarma a copia.
 Uso: python3 provas_de_fora.py estado COPIA                      o que passou, falhou e falta (so le)
      python3 provas_de_fora.py rodar COPIA [diario|feiticos]     o que falta (~1h30 com vaga livre; por systemd-run). COPIA nova = clone do jogo instalado; so nome _prova-*
      python3 provas_de_fora.py abriu COPIA REGEX                 que prova abriu um arquivo assim (ex.: '^(z0hamt|uvhamt)'): 0 = nenhuma, 1 = alguma, 2 = ha prova sem gravacao
@@ -62,9 +62,14 @@ def julgar(d):
             ruim = problemas(f.read_text(errors="replace"))
             if ruim:
                 out.append((f.stem, "FALHOU", "; ".join(ruim)))
-    for n in ("cobertura", "andar"):
+    paz = set(re.findall(r"^(\S+): em paz, a equipe inteira andou", ler("soltar") or "", re.M))
+    for n in ("cobertura", "andar", "soltar"):
         t = ler(n)
-        out.append((n, "falta" if t is None else {0: "certa", 1: "FALHOU"}.get(fim(t), "sem prova"), ""))
+        q = "falta" if t is None else {0: "certa", 1: "FALHOU"}.get(fim(t), "sem prova")
+        parou = set(re.findall(r"^(\S+): (?:SEM PROVA|nao sairam)", t or "", re.M)) if n == "andar" else set()
+        if parou and parou <= paz:  # com inimigo na boca do beco ou equipe encantada ninguem anda; sem eles andou
+            q = "certa"
+        out.append((n, q, f"em paz: {' '.join(sorted(parou))}" if parou and q == "certa" else ""))
     return out
 
 
@@ -94,7 +99,7 @@ def abriu(d, rx):
     """({prova: [arquivos que casam]}, [prova que jogou sem gravacao])"""
     achou, sem = {}, []
     for t in sorted(d.glob("*.txt")):
-        if not re.match(r"(saga|foto|normal|pesadelo|andar)", t.stem) or ": 0 feiticos ainda por sair" in t.read_text(errors="replace"):
+        if not re.match(r"(saga|foto|normal|pesadelo|andar|soltar)", t.stem) or ": 0 feiticos ainda por sair" in t.read_text(errors="replace"):
             continue
         nomes = {Path(x).name for f in (d / "abertos" / t.stem).glob("*.txt") for x in f.read_text(errors="replace").splitlines() if x}
         if not nomes:
@@ -143,6 +148,7 @@ def feiticos(c, d):
                 break
     chama([prova, "cobertura", c, d], d / "cobertura.txt", vaga=False)
     chama([prova, "andar", c, d], d / "andar.txt")
+    chama([prova, "soltar", c, d], d / "soltar.txt")
     chama([prova, "desarmar", c], d / "desarmar.txt", vaga=False)
 
 

@@ -149,6 +149,17 @@ def test_som_do_fim_do_feitico_que_tocou_nao_e_permanente_que_sumiu():
     assert not any("nao e a mesma" in x for x in e.conferir(s, {"A": [], "B": []}))
 
 
+def test_som_marcado_pelo_golpe_novo_vem_com_ele():
+    """normal-resto, 28/12: um SPIN839 confundiu UVT2 depois da recarga; o golpe era perdoado, o som marcado para o fim dele (174, modo 7) nao"""
+    golpe, som = (128, 0, 0, 0x1000, 170610, "SPIN839"), (174, 0, 0, 7, 170610, "SPIN839")
+    assert not e.outra_ficha(ficha(), ficha(golpe, som), luta=True)
+    assert e.outra_ficha(ficha(), ficha(golpe, som))                                           # sem luta, de onde veio?
+    assert e.outra_ficha(ficha(), ficha(som), luta=True)                                       # som sem golpe
+    assert e.outra_ficha(ficha(), ficha(golpe, (*som[:4], 170900, som[5])), luta=True)         # som de outra hora
+    assert e.outra_ficha(ficha(), ficha(golpe, (45, 0, 0, 7, 170610, "SPIN839")), luta=True)   # outro efeito nesse modo fica para sempre
+    assert e.outra_ficha(ficha(golpe, som), ficha(golpe, som, som), luta=True)                 # a recarga dobrou
+
+
 def test_so_inimigo_de_pe_desculpa_a_vida_que_caiu():
     eu = lambda v: {**pessoa(), "vida": v}  # noqa: E731
     s = partida(venceu=retrato(20000, eu=eu(100), outro=pessoa(pos=(9, 9))), recarregou=retrato(20010, eu=eu(92), outro=pessoa(pos=(9, 9))))
@@ -170,6 +181,60 @@ def test_quem_esta_no_labirinto_nao_conta_vencido_mas_tem_de_voltar():
     assert any("UVA009" in x and "Labirinto" in x for x in e.conferir(s, {"A": [], "B": []}))
     s["venceu"]["gente"]["UVA009"] = pessoa()
     assert e.conferir(s, {"A": [], "B": []}) == []
+
+
+def test_labirinto_que_o_combate_segura_se_cobra_depois_da_luta():
+    """normal-resto, 28/12: UVA004 e UVA024. O motor (CGameEffectFreedom::ApplyEffect) so solta do Labirinto de tempo fixo quando o combate da area para: ate la poe outro 213 e marca outro 212 para dali a 4 s"""
+    hora = partida()["venceu"]["hora"]
+    preso = lambda solta: pessoa([(e.LABIRINTO, 0, 1, 1, 15, "SPPR750B"), *([(e.LIBERDADE, 0, 1, 7, solta, "")] if solta else [])])  # noqa: E731
+    acusa = lambda s: any("UVA009" in x and "Labirinto" in x for x in e.conferir(s, {"A": [], "B": []}))  # noqa: E731
+    s = partida()
+    s["lutou"]["gente"]["UVA009"], s["venceu"]["gente"]["UVA009"] = preso(15), preso((hora + 3) * e.BATIDAS)
+    assert acusa(s)                                                          # sem inimigo de pe, tinha de ter saido
+    s["venceu"]["gente"]["UVB000"] = {**pessoa(), "ea": 255}
+    assert not acusa(s)
+    s["venceu"]["gente"]["UVA009"] = preso(None)
+    assert acusa(s)                                                          # ninguem vai soltar
+    s["venceu"]["gente"]["UVA009"] = preso((hora - 9) * e.BATIDAS)
+    assert acusa(s)                                                          # a soltura ja passou e nao soltou
+
+
+def test_em_paz_so_prova_com_a_equipe_viva_e_o_combate_parado():
+    def foto(hora, preso=False, vida=10, x=0, estado=0):
+        s = retrato(hora, eu=pessoa(pos=(x, 0)), outro={**pessoa(pos=(x, 0), estado=estado), "vida": vida})
+        s["gente"]["UVA004"] = pessoa([(e.LABIRINTO, 0, 1, 1, 15, "SPPR750B")] if preso else [])
+        return s
+    antes, anda = foto(100, True), [foto(170, x=90), foto(185, x=90)]
+    assert e.em_paz(antes, [foto(130, True), foto(147), *anda])[0] == 0
+    assert e.em_paz(antes, [foto(130), foto(147, True), *anda])[0] == 1                      # vale a segunda gravacao
+    assert "nao andou: EU UVT1" in e.em_paz(antes, [foto(130), foto(147), *[foto(170)] * 2])[1]
+    assert e.em_paz(antes, [foto(130), foto(147, vida=8), *anda])[0] == 2                    # ainda batiam na equipe
+    assert e.em_paz(antes, [foto(130), foto(147), foto(170, x=90)])[0] == 2
+    # 28/12: a equipe morreu, o jogo acabou e as duas gravacoes sairam na mesma hora
+    assert e.em_paz(antes, [foto(130, vida=65519), foto(147, vida=65519), *anda])[0] == 2
+    assert e.em_paz(antes, [foto(130), foto(147, estado=e.MORTO), *anda])[0] == 2
+    assert e.em_paz(antes, [foto(130, True), foto(130, True), *anda])[0] == 2
+
+
+def test_paz_espera_o_encanto_e_poupa_quem_esta_no_labirinto():
+    s = retrato(100, eu=pessoa([(5, 0, 1003, 0x1000, 161 * 15, "SPWI936")]))
+    s["gente"] = {"UVB003": {**pessoa([(e.LABIRINTO, 0, 1, 1, 15, "X")]), "ea": 255}, "UVA004": pessoa([(e.LABIRINTO, 0, 1, 1, 15, "X")]),
+                  "UVA005": pessoa(), "UVA006": pessoa([(5, 0, 0, 0x1000, 900 * 15, "X")]), "UVA007": pessoa(estado=e.MORTO)}
+    fs = e.paz(s)
+    lua = " ".join(x for _, x in fs)
+    assert (66000, "") in fs                                                 # 61 s de encanto e 5 de folga, antes de matar
+    assert "Player1" in lua and "UVB002" in lua and "UVA005" in lua
+    assert not any(q in lua for q in ("UVB003", "UVA004", "UVA006", "UVA007"))
+
+
+def test_troca_com_quem_esta_longe_do_beco():
+    antes = {"EU": pessoa(pos=(1056, 492)), "UVT1": pessoa(pos=(1040, 540)), "UVT2": pessoa(pos=(1112, 702)), "UVT3": pessoa(pos=(1033, 772))}
+    assert e.pares(antes, ["EU"]) == [((1033, 772), (1056, 492))]
+
+
+def test_soltar_repete_quem_o_andar_nao_aprovou():
+    assert e.nao_andou("normal-1de4: a equipe inteira andou\nnormal-resto: SEM PROVA, nao sairam do lugar e a troca nao foi jogada: EU\n"
+                       "pesadelo-3de4: nao sairam do lugar, nem noutro lugar: EU\nsaida 2 as 19:53:57\n") == {"normal-resto", "pesadelo-3de4"}
 
 
 def test_encarcerado_fica_fora_do_tempo():
@@ -255,7 +320,7 @@ def test_o_parado_troca_de_lugar_com_quem_andou(tmp_path):
 
 def test_pares_da_troca_e_veredito():
     antes = {q: {"pos": (n, n)} for n, q in enumerate(("EU", "UVT0", "UVT1", "UVT2"))}
-    assert e.pares(antes, ["UVT0"]) == [((0, 0), (1, 1))]
+    assert e.pares(antes, ["UVT0"]) == [((3, 3), (1, 1))]  # o mais distante
     assert e.pares(antes, ["UVT0", "UVT1", "UVT2"]) is None  # nao ha com quem trocar todos
     assert e.veredito(["UVT0"], ["EU"])[0] == 0  # o parado mudou com o lugar
     assert e.veredito(["UVT0"], [])[0] == 0

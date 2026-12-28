@@ -53,6 +53,7 @@ SEM_TIPO = {6, 8}  # invocacao e sequenciador
 SOZINHO = {100, 101, 102, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 212, 223, 226, 227, 228, 259, 292, 318, 321, 324, 326, 5, 24, 39, 45, 74, 76, 109, 128, 135, 154, 157, 158, 175, 185, 241, 20, 166, 53, 335,
            17, 18, 12, 25, 78, 216, *TIRA}
 GASTA = {200, 201, 259}
+VISAO = (328, 72)  # a marca da Visao Verdadeira: ela apaga as ilusoes do proprio bicho de rodada em rodada (28/12: a Imagem Refletida do mesmo grupo sumiu no controle), entao tambem vai sozinha
 ATAQUE = 4  # tipo secundario "ataque magico"
 AZAR = 7  # o Dissipar falha 1 vez em 100 mesmo com 39 niveis de vantagem: ate 7 de 260 criaturas e acaso (3 desvios)
 # uma protecao por cima de outra: a de dentro cai?
@@ -199,8 +200,9 @@ def gastar(efs, tira, contra):
 def grupos(censo):
     """[[feiticos]]: quem muda o resultado dos outros vai so; os demais, de NO_GRUPO em NO_GRUPO"""
     ha = {n: z for n, z in censo.items() if z}
-    so = [[n] for n, z in ha.items() if any(e[0] in SOZINHO for e in z)]
-    resto = [n for n, z in ha.items() if not any(e[0] in SOZINHO for e in z)]
+    isola = lambda z: any(e[0] in SOZINHO or (e[0], e[3]) == VISAO for e in z)  # noqa: E731
+    so = [[n] for n, z in ha.items() if isola(z)]
+    resto = [n for n, z in ha.items() if not isola(z)]
     pares = [[d, c] for d in DENTRO for c in CAMADAS if c != d and d in ha and c in ha]
     return so + pares + [resto[i::-(-len(resto) // NO_GRUPO)] for i in range(-(-len(resto) // NO_GRUPO))]
 

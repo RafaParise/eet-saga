@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- P180: som do golpe novo não é diferença da recarga; Labirinto se cobra em paz (`soltar`)
+- P308: 2070 também conserta 35 alabardas de um tipo so e a velocidade da bastarda
+- P308: 2070 cobre texto e soco, sem somar duas vezes; provas em partida do tipo de dano e do protagonista (P302)
 - P308/P311: componente 2070 (lança 1d8+1, arremesso com o tipo de dano do livro), medidor de armas
 - Fala d7140a17: P308 a P314 (armas, resistências, estilos)
 - Fala bd7791fd: P301 a P304 e P200 de volta; leva_de_cima.sh
