@@ -4,12 +4,13 @@
 Alcance: da area seguem-se criaturas, conversas, roteiros, lojas e recipientes (nomes entre aspas nas acoes e nos roteiros); so area nao se segue, para um jogo nao vazar no outro.
 Arma = item de pericia 89 a 115 (fora os estilos) que se larga. Encanto = 0x60. Dano = media dos dados do golpe + bonus + dano extra (efeito 12) vezes a chance.
 Resistencia = ficha + o que a criatura veste (efeitos 86 a 89). Inimigo = lealdade 200 ou mais, com experiencia.
-Uso: python3 ferramentas/balanco_armas.py JOGO [--bases | --armas [PERICIA] | --resistencias [--lista TIPO] | --json ARQ]   (~40 s)
+Uso: python3 ferramentas/balanco_armas.py JOGO [--bases | --armas [PERICIA] | --resistencias [--lista TIPO] | --piso [--mais 'JOGO=arq,arq;...'] | --json ARQ]   (~40 s)
 """
 import argparse
 import collections
 import json
 import re
+import statistics
 import struct
 import sys
 from pathlib import Path
@@ -161,6 +162,30 @@ def por_pericia(m):
     return out
 
 
+MIRA = {103, 104, 105, 107}  # besta, arcos e funda: o dano esta na municao
+PISO = 0.8
+
+
+def piso(m, mais=None):
+    """[(jogo, piso, {pericia: (nota, quantas magicas)})]: nota = media do dano das 5 melhores armas magicas alcancaveis; piso = 80% da mediana das notas das pericias de corpo a corpo e arremesso.
+    mais = {jogo: [arquivos]}: simula armas postas naquele jogo"""
+    out = []
+    for j in JOGOS:
+        nomes = set(m["alcance"].get(j, ())) | set((mais or {}).get(j, ()))
+        notas = {}
+        for p, nome in PERICIAS.items():
+            v = {}  # o mesmo nome em dois arquivos conta uma vez
+            for n in nomes:
+                a = m["armas"].get(n)
+                if p not in MIRA and a and a["pericia"] == p and a["enc"] and a["larga"]:
+                    v[a["nome"]] = max(v.get(a["nome"], 0), max((g["dano"] for g in a["golpes"]), default=0))
+            if p not in MIRA:
+                notas[nome] = (round(sum(sorted(v.values())[-5:]) / 5, 1), len(v))
+        if any(q for _, q in notas.values()):
+            out.append((j, round(PISO * statistics.median(x for x, _ in notas.values()), 1), notas))
+    return out
+
+
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("jogo", help="pasta do jogo, ou o .json de --json")
@@ -169,6 +194,8 @@ def main(argv=None):
     a.add_argument("--resistencias", action="store_true")
     a.add_argument("--lista")
     a.add_argument("--json")
+    a.add_argument("--piso", action="store_true", help="P309: a pericia que fica abaixo do piso em cada jogo; saida 1 se houver")
+    a.add_argument("--mais", default="", help="com --piso, simula: 'BG1=uvj412,uvj413;Dragonspear=uvj418'")
     a = a.parse_args(argv)
     m = json.loads(Path(a.jogo).read_text()) if a.jogo.endswith(".json") else medir(a.jogo)
     if a.json:
@@ -188,6 +215,16 @@ def main(argv=None):
                 x = m["armas"][n]
                 if PERICIAS[x["pericia"]].startswith(a.armas) and x["enc"]:
                     print(f"{j:16}{n:9}+{x['enc']} {x['nome'][:44]:45}" + " | ".join(f"{g['dado']} {g['tipo']} (medio {g['dano']}) thac0 {g['thac0']:+d} ef {g['efeitos']}" for g in x["golpes"]) + f" vestir {x['vestir']}")
+    if a.piso:
+        mais = {k: v.split(",") for k, _, v in (x.partition("=") for x in a.mais.split(";") if x)}
+        if ruins := set(mais) - set(JOGOS) | {i for v in mais.values() for i in v if i not in m["armas"]}:
+            raise SystemExit(f"nao conheco: {', '.join(sorted(ruins))}")
+        abaixo = 0
+        for j, corte, notas in piso(m, mais):
+            fracas = {n: x for n, x in notas.items() if x[0] < corte}
+            abaixo += len(fracas)
+            print(f"{j:16} piso {corte:4} | " + ("; ".join(f"{n} {x} ({q})" for n, (x, q) in sorted(fracas.items(), key=lambda z: z[1])) or "nenhuma abaixo"))
+        return int(bool(abaixo))
     if a.resistencias:
         print(f"{'jogo':18}{'inimigos':>9}" + "".join(f"{t + ': media, >=50, >=90':>28}" for t in RES))
         for j in JOGOS:

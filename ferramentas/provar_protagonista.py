@@ -91,11 +91,23 @@ def sono(magia):
     return bytes(b)
 
 
-def fases(caso, area, nome, longe, perto):
-    vai = lambda q, onde: E(f'ActionOverride({q},MoveBetweenAreas("{area}",[{onde[0]}.{onde[1]}],0))')  # noqa: E731
+def comeca_em(gam, area, onde):
+    """o save com a equipe toda ja na area, naquele ponto: viajar no meio deixa a camera na area antiga, e olhar para quem saiu dela derruba o jogo (28/12, 10 de 10)"""
+    b = bytearray(gam)
+    for z in (0x40, 0x58):
+        b[z:z + 8] = area.encode().ljust(8, b"\0")
+    o, n = struct.unpack_from("<II", b, 0x20)
+    for z in range(o, o + 352 * n, 352):
+        b[z + 0x18:z + 0x20] = area.encode().ljust(8, b"\0")
+        struct.pack_into("<HHHH", b, z + 0x20, *onde, max(0, onde[0] - 640), max(0, onde[1] - 360))
+    return bytes(b)
+
+
+def fases(caso, nome, longe, perto):
+    olha = lambda onde: E(f"MoveViewPoint([{onde[0]}.{onde[1]}],INSTANT)")  # noqa: E731
     marca = E(f'ActionOverride("{nome}",GiveItemCreate("uvmarca",LastTalkedToBy(Myself),1,0,0))')
     feito = {"invisivel": [(2500, E('ActionOverride(Player1,ReallyForceSpellRES("SPWI206",Player1))'))], "dormindo": [(2500, E('ActionOverride(Player1,ReallyForceSpellRES("uvsono",Player1))'))]}.get(caso, [])
-    return [(5000, vai("Player1", longe)), *feito, (500, E("MoveViewObject(Player1,INSTANT)") + " uvLog('chegou.')"), (1500, vai("Player2", perto)), (500, E("MoveViewObject(Player2,INSTANT)")),
+    return [(1500, olha(longe)), *feito, (500, "uvLog('chegou.')"), (500, E(f'ActionOverride(Player2,JumpToPoint([{perto[0]}.{perto[1]}]))') + " " + olha(perto)),
             (30000, "uvLog('espera.')"), (2500, marca), (4000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
 
@@ -133,7 +145,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     a.copia, casos = a.copia.resolve(), a.casos.split(",")
     if not a.so_comparar:
-        l, fs, postos = Leitor(a.copia), {}, {"uvmarca.itm": None, "uvsono.spl": None}
+        l, fs, onde_de, postos = Leitor(a.copia), {}, {}, {"uvmarca.itm": None, "uvsono.spl": None}
         postos["uvmarca.itm"], postos["uvsono.spl"] = l.ler("misc07", "itm"), sono(l.ler("spwi206", "spl"))
         for c in casos:
             area, ficha, _ = CASOS[c]
@@ -147,17 +159,19 @@ def main(argv=None):
             if not onde:
                 sys.exit(f"{c}: a area {area} nao tem lugar para a prova")
             print(f"{c}: {ficha} em {area} {pessoa_da_area(d, ficha)}, protagonista {onde[0]}, outro {onde[1]}")
-            fs[c] = fases(c, area, nome, *onde)
-        base = a.destino / "base"
-        shutil.rmtree(base, ignore_errors=True)
-        shutil.copytree(a.base, base)
-        gam = v.gam_de(base)
-        gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes())[:1])))
+            fs[c], onde_de[c] = fases(c, nome, *onde), (area, onde[0])
+        bases = {}
+        for c, lugar in onde_de.items():
+            bases[c] = a.destino / f"base-{c}"
+            shutil.rmtree(bases[c], ignore_errors=True)
+            shutil.copytree(a.base, bases[c])
+            gam = v.gam_de(bases[c])
+            gam.write_bytes(comeca_em(pn.forte(v.montar(gam.read_bytes(), v.criados(v.gam_de(a.equipe).read_bytes())[:1])), *lugar))
         antes = {n: (f.read_bytes() if (f := a.copia / "override" / n).is_file() else None) for n in postos}
         try:
             for n, b in postos.items():
                 (a.copia / "override" / n).write_bytes(b)
-            for c, linhas in p.rodar(a.copia, a.destino, fs, dict.fromkeys(fs, PASSOS), base=base, juntos=1, ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, extra=FALA).items():
+            for c, linhas in p.rodar(a.copia, a.destino, fs, dict.fromkeys(fs, PASSOS), base=bases, juntos=1, ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, extra=FALA).items():
                 print(*(f"{c}: {x[:200]}" for x in linhas if x.startswith(("ERRO", "nao"))), sep="\n", end="")
         finally:
             for n, b in antes.items():

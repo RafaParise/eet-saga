@@ -32,6 +32,14 @@ class Testes(unittest.TestCase):
         self.assertEqual({i[3] for x in (um, dois) for it in x.values() for i in it}, set(letras))
         self.assertTrue(all(len({i[3] for i in it}) == 3 for it in um.values()))
 
+    def test_malho_o_melhor_de_cada_jogo_e_a_prateleira(self):
+        prat, de = {"a": [0, 1], "b": [0, 1, 2], "t": [0, 4], "c": [0, 1, 2]}, {"a": "bg1", "b": "bg1", "t": "bg1", "c": "bg2"}
+        self.assertEqual(P.escolher_malho(prat, de, lambda s: int(s == "t")), {"b": ["uvmal2"], "c": ["uvmal2"]})
+        c = {"b": [("uvmal2", "M")], "c": [("uvmal2", "M")]}
+        from collections import Counter
+        self.assertEqual(P.comparar((10, Counter()), (5, Counter(uvmal2=2)), c, carta=False), [])
+        self.assertEqual(len(P.comparar((10, Counter()), (5, Counter(uvmal2=1)), c, carta=False)), 1)  # uma das lojas falhou
+
     def test_estoque_que_acaba_reprova(self):
         import struct
         def loja(infinito):

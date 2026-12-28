@@ -19,6 +19,15 @@ def test_lugares():
     assert m.lugares([[1] * 80 for _ in range(12)], eu, "semcaminho") is None
 
 
+def test_comeca_em():
+    g = bytearray(0x80 + 704)
+    struct.pack_into("<II", g, 0x20, 0x80, 2)
+    b = m.comeca_em(bytes(g), "BG0123", (2872, 1350))
+    assert b[0x40:0x46] == b[0x58:0x5E] == b"BG0123" and len(b) == len(g)
+    for z in (0x80, 0x80 + 352):
+        assert b[z + 0x18:z + 0x1E] == b"BG0123" and struct.unpack_from("<HH", b, z + 0x20) == (2872, 1350)
+
+
 def test_quem():
     g = bytearray(0x40 + 704)
     struct.pack_into("<II", g, 0x20, 0x40, 2)

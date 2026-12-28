@@ -3,8 +3,9 @@
 
 Da ouro ao grupo, salva, abre cada loja de COMPRAS, marca os itens na lista, aperta Comprar, fecha e salva de novo. Confere no save: os itens
 estao com a equipe e o ouro baixou. Itens escolhidos: magia que so um jogo tinha, bolsa copiada (uvb...) e os unicos do Black Pits (720).
-Uso: python3 ferramentas/provar_compra.py COPIA DESTINO --base SAVE_DO_EET [--equipe SAVE, ignorada] [--soltos | --arremesso 1|2] [--so-comparar]   (~1,5 min)
+Uso: python3 ferramentas/provar_compra.py COPIA DESTINO --base SAVE_DO_EET [--equipe SAVE, ignorada] [--soltos | --arremesso 1|2 | --malho] [--so-comparar]   (~1,5 min)
   --arremesso: P299, o componente 2000 (uvr*): uma loja de cada jogo, metade dos jogos por partida (a mochila enche); o estoque tem de seguir na loja depois da compra
+  --malho: P312, o componente 2080 (uvmal*): em cada jogo, uma loja comum e o melhor malho que ela vende; o magico (um so) tem de sair da prateleira
 Saida 0 = tudo comprado; 1 = faltou item ou o ouro nao baixou; 2 = a partida nao acabou.
 """
 import argparse
@@ -83,6 +84,31 @@ def escolher_arremesso(vende, tipo, metade):
     return dict(list(out.items())[:meio] if metade == 1 else list(out.items())[meio:])
 
 
+def escolher_malho(prat, de, tipo):
+    """{loja: [arquivo]}: por jogo, a loja comum que vende o malho mais forte, e so ele; prat = {loja: [encantos]}, de = {loja: jogo}, os dois do boneco_martelo2m.lojas_do_malho"""
+    out = {}
+    for j in dict.fromkeys(de.values()):
+        boas = [s for s in prat if de[s] == j and prat[s] and tipo(s) == 0]
+        if not boas:
+            raise SystemExit(f"{j}: nenhuma loja comum vende malho")
+        s = min(boas, key=lambda x: (-max(prat[x]), x))
+        out[s] = [f"uvmal{max(prat[s])}"]
+    return out
+
+
+def sobrou(sav, compras):
+    """linhas de falha do malho: o magico e um por loja, o comum nao acaba"""
+    ruim = []
+    for loja, itens in compras.items():
+        b = sav.get(f"{loja}.sto".upper())
+        if not b:
+            ruim.append(f"{loja}: a loja nao esta no save")
+            continue
+        tem = {i.lower() for i, *_ in ler_sto(b)[2]}
+        ruim += [f"{loja}: {i} {'acabou' if i == 'uvmal0' else 'segue a venda'} depois da compra" for i, _n in itens if (i in tem) != (i == "uvmal0")]
+    return ruim
+
+
 def acabou(sav, compras):
     """linhas de falha: item comprado que saiu da prateleira, ou deixou de ser sem fim, na loja guardada no save"""
     ruim = []
@@ -108,21 +134,23 @@ def fases(compras, carta=True):
 
 
 def bolsa_e_ouro(save):
-    """(ouro, {arquivos com a equipe})"""
+    """(ouro, {arquivo com a equipe: quantos})"""
     g = v.gam_de(save).read_bytes()
     o, n = struct.unpack_from("<II", g, 0x20)
-    tem = set()
+    tem = collections.Counter()
     for i in range(n):
         co, ct = struct.unpack_from("<II", g, o + 352 * i + 4)
         c = g[co:co + ct]
         io, q = struct.unpack_from("<II", c, 0x2BC)
-        tem |= {af.res(c[io + 20 * k:io + 20 * k + 8]).lower() for k in range(q)}
+        tem.update(af.res(c[io + 20 * k:io + 20 * k + 8]).lower() for k in range(q))
     return struct.unpack_from("<I", g, 0x18)[0], tem
 
 
 def comparar(antes, depois, compras, carta=True):
-    """linhas de falha"""
-    ruim = [f"{loja}: {i} ({n}) nao veio" for loja, itens in compras.items() for i, n in itens if i in antes[1] or i not in depois[1]]
+    """linhas de falha; o mesmo item em duas lojas tem de vir duas vezes"""
+    vezes = collections.Counter(i for itens in compras.values() for i, _n in itens)
+    ruim = [f"{i}: vieram {depois[1][i]} de {n}" for i, n in vezes.items() if n > 1 and i in depois[1] and depois[1][i] != n]
+    ruim += [f"{loja}: {i} ({n}) nao veio" for loja, itens in compras.items() for i, n in itens if i in antes[1] or i not in depois[1]]
     ruim += [f"carta de Garradun: falta {i}" for i in ("z1gengle", "z1gengol") if carta and i not in depois[1]]
     if depois[0] >= antes[0]:
         ruim.append(f"o ouro nao baixou: {antes[0]} > {depois[0]}")
@@ -138,9 +166,14 @@ def main(argv=None):
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--soltos", action="store_true", help="so os itens do componente 870")
     ap.add_argument("--arremesso", type=int, choices=(1, 2), help="so os itens do componente 2000, 1a ou 2a metade dos jogos")
+    ap.add_argument("--malho", action="store_true", help="so o martelo de duas maos do componente 2080")
     a = ap.parse_args(argv)
-    l, carta = Leitor(a.copia), not (a.soltos or a.arremesso)
-    if a.arremesso:
+    l, carta = Leitor(a.copia), not (a.soltos or a.arremesso or a.malho)
+    if a.malho:
+        import boneco_martelo2m as bm  # noqa: PLC0415
+        prat, de = bm.lojas_do_malho(a.copia)
+        compras = {loja: [(i, l.txt(ler_itm(l.ler(i, "itm"))["ident"])) for i in itens] for loja, itens in escolher_malho(prat, de, lambda s: ler_sto(l.ler(s, "sto"))[0]).items()}
+    elif a.arremesso:
         compras = {loja: [(i, l.txt(ler_itm(l.ler(i, "itm"))["ident"])) for i in itens]
                    for loja, itens in escolher_arremesso(av.levantar(l)[1], lambda s: ler_sto(l.ler(s, "sto"))[0], a.arremesso).items()}
     else:
@@ -171,8 +204,8 @@ def main(argv=None):
         return 2
     x, y = bolsa_e_ouro(antes), bolsa_e_ouro(depois)
     ruim = comparar(x, y, compras, carta)
-    if a.arremesso:
-        ruim += acabou(pas.ler_sav(pas.arquivo(v.gam_de(depois).parent, "baldur.sav").read_bytes()), compras)
+    if a.arremesso or a.malho:
+        ruim += (sobrou if a.malho else acabou)(pas.ler_sav(pas.arquivo(v.gam_de(depois).parent, "baldur.sav").read_bytes()), compras)
     print(f"ouro {x[0]} > {y[0]};", "; ".join(f"{loja}: " + ", ".join(n for _i, n in it) for loja, it in compras.items()))
     print("\n".join(ruim) or "tudo comprado pela tela da loja")
     return int(bool(ruim))

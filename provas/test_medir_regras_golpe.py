@@ -8,6 +8,10 @@ QUEM = {"Fulana": "ladrao", "Beltrano": "guerreiro", "Ciclano": "guerreiro 2", "
 CAB = "INFO: LUA: UVREF "
 VEL = {m.ADAGA: 2, m.LENTA: 10}
 SAVE = {"antes_soco": 6, "soco": 1, "adaga": 0}
+def soco(dano, fim="Inconsciente", pericia=0):  # noqa: E302
+    return f"Beltrano: Roll:2  +DamageMod:0  +Hand bonus:0 (+Proficiency {pericia}+Melee bonus 0+Fist bonus 0) +Strength:7 // ^0xff7e93beOgro^-: ^0xffbed7d7Beltrano causou {dano} de dano em Ogro^- // ^0xff7e93beOgro^-: ^0xffbed7d7{fim}^-"
+
+
 REGRAS = ("pelas costas", "alvo dormindo", "atacar por tras", "atacante cego", "punho", "magia de toque", "velocidade")
 
 
@@ -48,7 +52,7 @@ def partes(**troca):
         "blindado": etapa("blindado", golpe("Beltrano", 5), golpe("Ciclano", 6), golpe("Beltrano", 20, (3, 0, 3))),
         "toque_blindado": etapa("toque_blindado", golpe("Dynaheir", 5), golpe("Dynaheir", 9), golpe("Dynaheir", 20, (4, 0, 5))),
         "dormindo": etapa("dormindo", so_dano("Beltrano"), so_dano("Ciclano"), so_dano("Beltrano")),
-        "soco": etapa("soco", *(golpe("Beltrano", 12, (1, 0, 1), parte="Fist bonus 0") for _ in range(7))),
+        "soco": etapa("soco", soco(12), soco(9)),
         "adaga": etapa("adaga", golpe("Beltrano", 12, (4, 0, 4))),
     }
     return "".join({**base, **troca}.values())
@@ -95,9 +99,12 @@ def test_cego_o_registro_nao_pode_descontar_outra_vez():
 
 
 def test_punho():
-    assert linhas()["punho"][2].startswith("vivo com 1 de vida depois de 7")
-    x = linhas(s={**SAVE, "soco": 0})["punho"]
-    assert x[3] is False and x[2].startswith("morreu com 7")
+    assert linhas()["punho"][2].startswith("derrubou 2 vez(es) sem matar, com 21")
+    x = linhas(partes(soco=etapa("soco", soco(12), soco(9, "Morreu"))), s={**SAVE, "soco": 0})["punho"]
+    assert x[3] is False and x[2].startswith("o punho matou")
+    x = linhas(partes(soco=etapa("soco", soco(12), soco(9), soco(15, "Morreu", pericia=3))), s={**SAVE, "soco": 0})["punho"]
+    assert x[3] is True and "com 21 de dano" in x[2]  # a adaga da outra mao matou, nao o punho
+    assert linhas(partes(soco=etapa("soco", soco(3, ""))))["punho"][2] is None
     assert linhas(partes(soco=""))["punho"][2] is None and linhas(s={})["punho"][2] is None
     assert linhas(s={**SAVE, "adaga": 1})["punho"][2] is None  # a adaga nao matou: o ogro ainda nao podia morrer
 
@@ -120,7 +127,7 @@ def test_o_juiz_le_as_linhas(monkeypatch):
     monkeypatch.setitem(rf.MINIMO, "golpe", 7)
     saida = lambda log=None, s=SAVE: "\n".join(m.linha(*z) for z in m.comparar(partes() if log is None else log, QUEM, s, VEL))  # noqa: E731
     assert rf.julgar(saida(), "golpe")[0] == 0
-    assert rf.julgar(saida(s={**SAVE, "soco": 0}), "golpe")[0] == 1
+    assert rf.julgar(saida(partes(soco=etapa("soco", soco(12), soco(9, "Morreu"))), {**SAVE, "soco": 0}), "golpe")[0] == 1
     assert rf.julgar(saida(""), "golpe")[0] == 2 and rf.julgar("", "golpe")[0] == 2
 
 

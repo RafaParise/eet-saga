@@ -47,6 +47,10 @@ CASOS = {
     # P129 (1130): elmos e bordao do boneco iguais ao icone
     "k": [("mulher, HELM02 (H4)", 0x6110, 2, ("SW1H01", "HELM02"), ROSA), ("ana, HELM09 (H3)", 0x6112, 2, ("SW1H01", "HELM09"), ROSA), ("anao, HELM02 (H4)", 0x6102, 1, ("SW1H01", "HELM02"), ROSA), ("homem, bordao (QS)", 0x6100, 1, ("UVVBOR",), ROSA),
           ("orc, HELM01 (H0)", 0x61C0, 1, FERRO, VERDE)],
+    # P312 (2080): o malho em varios corpos; a alabarda, de onde ele saiu, para comparar
+    "l": [("humano, malho", 0x6100, 1, ("UVMAL0",), ROSA), ("anao, malho +1", 0x6102, 1, ("UVMAL1",), ROSA), ("meio-ogro, malho +3", 0x61CE, 1, ("UVMAL3",), OGRO), ("mulher, malho +2", 0x6110, 2, ("UVMAL2",), ROSA),
+          ("humano, alabarda", 0x6100, 1, ("HALB01",), ROSA)],
+    "m": [("elfo, malho +4", 0x6101, 1, ("UVMAL4",), ROSA), ("halfling, malho", 0x6103, 1, ("UVMAL0",), ROSA), ("gnomo, malho +2", 0x6104, 1, ("UVMAL2",), ROSA), ("ogro, malho +1", 0x61C4, 1, ("UVMAL1",), OGRO), ("gnoll, malho +3", 0x61CA, 1, ("UVMAL3",), PELO)],
 }
 # copia de prova do item, sem classe proibida nem atributo minimo: aqui se olha o desenho, nao a regra
 LIVRES = {"UVVHAT": "RGWHAT01", "UVVREA": "IDREAVER", "UVVFOR": "Z5SHLDFO", "UVVSAR": "SHLD07P", "UVVREF": "SHLD24A",

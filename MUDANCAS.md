@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- P276: iniciativa pela velocidade da arma e soco que desacorda, medidos em partida; 1 regra por medir (Sabedoria, componente 2090)
+- P309: piso por perícia e proposta de armas; P302: prova consertada; P19: 29 trocas de grafia
+- P276: Constituição contra veneno fica como no original, com o motivo; 3 regras por medir
+- P312, P308: provas do malho em partida (dado de cada arma, corpos e compra na loja)
 - P276: experiência dividida do guerreiro/mago e carga acima do limite, medidas em partida; 4 regras por medir
 - P312: componente 2080, martelo de duas mãos com boneco, ícone e lojas; P311 provado em partida
 - P276: o multiplicador das costas não multiplica a Força (medido em partida); 6 regras por medir

@@ -36,6 +36,7 @@ SUL = {LADRAO: (0, 55), G1: (-55, 45), G2: (55, 45), MAGA: (0, 60)}  # todos ao 
 FRENTE, COSTAS = 0, 8  # [Palpite] Face(): 0 = sul, 8 = norte. Olhando para o norte, quem esta ao sul fica nas costas dele
 ADAGA, LENTA = "DAGG01", "AX1H01"  # adaga e machado (a espada de duas maos nao equipou, 28/12): a velocidade de cada uma e lida na copia (velocidades())
 TOQUE = "SPWI115"  # Aperto Chocante (docs/MAGIAS-IGUAIS.md)
+OUTRA_MAO = "DAGG01Q"  # a adaga que o guerreiro traz na outra mao: sem tirar, ela mata no meio dos socos (28/12)
 VIDA_SOCO = 6  # vida do ogro antes dos socos: o punho (1d2 mais a Forca) passa disso em poucos golpes
 VEZES_COSTAS, RODADAS, TOQUES = 8, 8, 6
 JANELA = 13000  # ms depois da ordem: o 1o golpe sai de 5 a 7 s depois dela, e com 7 s a etapa fechava antes (28/12)
@@ -147,7 +148,7 @@ def fases_juntas():
         for _ in range(TOQUES):
             out += [(3500, f"{perto(MAGA)} " + em(MAGA, f'ForceSpellRES("{TOQUE}",Myself)')), (JANELA, f"uvLog('ETAPA {nome}') " + bate(MAGA))]
         return out
-    sem_arma = [f'XEquipItem("{i}",Myself,SLOT_WEAPON0,UNEQUIP)' for i in (ADAGA, LENTA)] + ["SelectWeaponAbility(SLOT_FIST,0)"]  # [Palpite] o golpe sai do punho
+    sem_arma = [f'XEquipItem("{i}",Myself,SLOT_WEAPON0,UNEQUIP)' for i in (ADAGA, LENTA)] + [f'XEquipItem("{OUTRA_MAO}",Myself,SLOT_SHIELD,UNEQUIP)', "SelectWeaponAbility(SLOT_FIST,0)"]  # [Palpite] o golpe sai do punho
     return [(cria[0], cria[1]), (vira[0], vira[1]), (4000, "if game:GetPartyAI() then game:ToggleAI() end " + alvo),
             (3000, " ".join(em(q, f'CreateItem("{ADAGA}",1,0,0)') for q in (LADRAO, G1, G2)) + " " + em(G2, f'CreateItem("{LENTA}",1,0,0)') + " "
              + em(LADRAO, 'ApplySpellRES("UVRF18",Myself)', 'ApplySpellRES("UVRF18X",Myself)')),
@@ -280,6 +281,26 @@ def diferenca(topos, etapa, controle, classes):
     return out
 
 
+def socos_do_log(log, quem):
+    """[(dano, foi do punho?, "Inconsciente" | "Morreu" | "")] de cada golpe da etapa soco que tirou vida.
+    A conta do dano traz "Fist bonus" nos golpes das DUAS maos; a pericia (Proficiency diferente de 0) so entra no da arma: em 28/12 quem matou foi a adaga da outra mao"""
+    out, dentro = [], False
+    for x in log.splitlines():
+        if m := re.search(r"UVREF ETAPA (\w+)", x):
+            dentro = m[1] == "soco"
+        elif dentro and (m := re.search(r"UVREF REG (.*)", x)):
+            conta = None
+            for y in (z.strip() for z in re.sub(r"\^0x[0-9A-Fa-f]{8}|\^-", "", m[1]).split("//")):
+                if y.partition(": ")[0] in quem and "+DamageMod" in y:
+                    conta = y
+                elif conta and (c := re.search(r" causou (\d+) de dano", y)):
+                    out.append([int(c[1]), "Fist bonus" in conta and "Proficiency 0" in conta, ""])
+                    conta = None
+                elif out and (c := re.search(r": (Inconsciente|Morreu)$", y)):
+                    out[-1][2] = out[-1][2] or c[1]
+    return [tuple(x) for x in out]
+
+
 def comparar(log, quem, s, vel):
     """[(regra, livro, medido, igual?)]; medido None = sem medida. log = registro da partida; quem = {nome na tela: classe};
     s = {parada: vida do ogro no save (0 = morto; None = nao estava)}; vel = {item: velocidade lida na copia}"""
@@ -299,18 +320,19 @@ def comparar(log, quem, s, vel):
     x = diferenca(topos, "cego", "frente", ("guerreiro", "guerreiro 2"))
     # o registro nao traz o TAC0: a cegueira soma 4 nele (lido em CGameEffectBlindness::ApplyEffect, 28/12). Aqui so se cobra que ela nao apareca TAMBEM no total
     out.append(("atacante cego: -4 no TAC0 (executavel) e nada a mais no total da jogada", "-4 ao todo", x or None, bool(x) and all(n == 0 for n in x.values())))
-    socos = [g for g in golpes if g[0] == "soco" and ("Fist bonus" in g[2] or 0 < g[4].get("Roll", 9) <= 2)]  # [Palpite] o golpe de punho traz "Fist bonus" na conta, ou dado de dano 1d2
-    dano = sum(n for (e, _), ns in causa.items() if e == "soco" for n in ns)
+    socos = socos_do_log(log, quem)
+    punhos = [x for x in socos if x[1]]
+    dano, tombos, mortes = sum(x[0] for x in punhos), sum(x[2] == "Inconsciente" for x in punhos), sum(x[2] == "Morreu" for x in punhos)
     antes, depois, controle = (s.get(z) for z in PARADAS)
-    if not socos or not antes or depois is None:
+    if not punhos or not antes or depois is None:
         medido = None
-    elif depois == 0:
-        medido = f"morreu com {dano} de dano de soco (tinha {antes})"
-    elif dano >= antes and controle == 0:
-        medido = f"vivo com {depois} de vida depois de {dano} de dano de soco (tinha {antes}); a adaga matou"
+    elif mortes:
+        medido = f"o punho matou, com {dano} de dano (tinha {antes})"
+    elif dano >= antes and tombos and 0 in (depois, controle):
+        medido = f"derrubou {tombos} vez(es) sem matar, com {dano} de dano de soco (tinha {antes}); a arma matou"
     else:
-        medido = None  # pouco dano, ou o controle nao matou: o ogro ainda nao podia morrer
-    out.append(("punho derruba sem matar", "derruba sem matar", medido, medido is not None and depois > 0))
+        medido = None  # pouco dano, ou a arma tambem nao matou: o ogro ainda nao podia morrer
+    out.append(("punho derruba sem matar", "derruba sem matar", medido, medido is not None and not mortes))
     aberto, blindado = da("toque_aberto", maga=True), da("toque_blindado", maga=True)
     toques = aberto + blindado
     sem = sum("Roll" not in g[2] for g in toques)
