@@ -45,6 +45,11 @@ def test_so_a_condicao_mudou_na_lista(novo):
     assert len(marca) == 24 and len(andou) == 22 and not marca & andou and FORA < marca
 
 
+def test_quem_ja_ouviu_o_nao_ganha_a_opcao_de_volta(novo):
+    reabre = [x for x in novo["ar4500.bcs"].decode("latin-1").split("CR\n") if re.search(r'16399 2 0 0 0 "GLOBAL\w+Summoned"', x)]
+    assert len(reabre) == 22
+
+
 def test_o_que_a_area_ja_fazia_continua(novo):
     antes = Leitor(JOGO).ler("ar4500", "bcs").decode("latin-1").split("CR\n")
     depois = novo["ar4500.bcs"].decode("latin-1").split("CR\n")

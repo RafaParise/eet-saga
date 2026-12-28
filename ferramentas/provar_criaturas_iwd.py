@@ -28,7 +28,7 @@ def fases(cre):
           (300, E(f'ActionOverride(Player1,CreateCreatureObjectOffset("{cre}",Myself,[45.35]))')), (6000, E("SaveGame(1)"))]
     luta = [(300, E("ActionOverride(Player1,AttackReevaluate(NearestEnemyOf(Myself),300))")), (7000, "uvLog('luta')")]
     if cre == MORRE:  # quem mata e a Player1, por magia: 5 misseis, para a experiencia ser da equipe
-        luta += [(2500, E("ActionOverride(Player1,ReallyForceSpell(NearestEnemyOf(Myself),WIZARD_MAGIC_MISSILE))"))] * 4
+        luta = [(300, E("ActionOverride(Player1,ReallyForceSpell(NearestEnemyOf(Myself),WIZARD_MAGIC_MISSILE))"))] * 4 + luta  # antes do bordao: em 28/12 um guarda da Fortaleza da Vela o matou na espera
     return um + luta + [(6000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
 

@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Fala de andamento triada
 - P276: silêncio, ilusão, pergaminho do ladrão e velocidade por raça com medida
 - 690: os 47 de outros mods voltam e a geracao não os perde mais
 - Ícones das armas elementais na cor da figura (27 desenhos, P129); bateria_da_leva.sh

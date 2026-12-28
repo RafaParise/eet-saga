@@ -4,6 +4,7 @@
 Item 3 do DUET-RECRUTAMENTO-SEM-PROVA. Quatro entram na equipe em Athkatla e sao dispensados: o Kivan na rua (AR0500), os outros na Coroa de Cobre (AR0406).
 Passa a cena do proprio jogo (CUT100A), o grupo vai ao Plano de Bolso (AR4500) e pede cada um ao Espirito do Destino, pela resposta de verdade; depois os chama de volta.
   antes   = o jogo como esta na copia      depois = com o espirito_do_trono.tph posto so durante a partida (se a copia ja o tem, os dois saem iguais)
+No "depois" o Ajantis chega ao Plano com o "nao" ja ouvido (AjantisSummoned=2), como numa partida comecada antes do conserto: a opcao tem de reabrir.
 O Keldorn, do BG2, e o CONTROLE: tem de voltar nos dois. Se nao voltar, a partida nao prova nada.
 Uso: ~/.cache/eet-vaga.sh python3 provar_espera_trono.py COPIA DESTINO [--casos antes,depois] [--so-comparar]     2 partidas de ~4 min. OLHAR AS FOTOS.
 Saida 0 = no "depois" os quatro voltam; 1 = alguem se perdeu; 2 = falta prova.
@@ -25,6 +26,7 @@ TPH, ARQUIVOS = "espirito_do_trono.tph", ("fatesp.dlg", "ar4500.bcs")
 GENTE = {"Kivan": ("", "AR0500", "Traga-me Kivan", ["kivanp"]), "Ajantis": ("", "AR0406", "Traga-me Ajantis", ["ajantp"]),
          "Corwin": ("corwin7", "AR0406", "Traga-me Corwin", ["bdcorwin"]), "Keldorn": ("", "AR0406", "Traga-me Keldorn", ["keldorp"])}
 CONTROLE = "Keldorn"
+RECUSADO = "Ajantis"  # ja ouviu o nao do Espirito antes do conserto
 PARADAS = ("rua", "espera", "trono", "plano", "volta")
 PEDE = r"""
 function uvPede(b)  -- a resposta com este pedaco; se nao esta na tela, diz e nao clica em nada
@@ -43,7 +45,7 @@ def larga(quem):
     return eu(quem, "LeaveParty()", "SetLeavePartyDialogFile()", 'SetGlobal("KickedOut","LOCALS",1)', 'ChangeAIScript("",DEFAULT)')
 
 
-def fases():
+def fases(caso="antes"):
     grava = "game:SelectAll() game:CenterOnGroupLeader() " + E("SaveGame(1)")
     vai = "game:SelectAll() uvC:MoveToArea('{}')".format
     para = lambda n: [(6000, grava), (500, f"uvLog('{n}.')")]  # noqa: E731
@@ -54,7 +56,7 @@ def fases():
     out += [(8000, na("AR0500")), *para("rua"), (9000, vai("AR0406")), (8000, na("AR0406")), *para("espera"), (3000, vai("AR0500"))]
     out += [(15000, E("StartCutSceneMode()") + " " + E('StartCutScene("CUT100A")')),
             (8000, "if Infinity_GetScriptVarInt('Chapter') ~= 20 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return end uvLog('chegou')"), *para("trono")]
-    out += [(12000, E('SetGlobal("TalkedToFatesp","GLOBAL",1)') + " " + vai("AR4500")), (500, "uvLog('bolso.')")]
+    out += [(12000, E('SetGlobal("TalkedToFatesp","GLOBAL",1)') + " " + (E(f'SetGlobal("{RECUSADO}Summoned","GLOBAL",2)') + " " if caso == "depois" else "") + vai("AR4500")), (500, "uvLog('bolso.')")]
     for i, (q, (_f, _a, nome, _d)) in enumerate(GENTE.items()):  # um Espirito por pedido: ele some depois de atender
         out += [(4000, "uvC:CreateCreature('FATESP')"), (5000, eu("Fatesp", "StartDialogNoSet(Player1)")), (3000, f"uvPede({json.dumps(nome, ensure_ascii=False)})"),
                 (300, f"uvVe('{q}') uvLog('pede{i}.')"), *[(1800, "uvFecha()")] * 4, (7000, "uvLog('espera')")]
@@ -127,7 +129,7 @@ def main(argv=None):
             try:
                 for n, b in troca.items():
                     alvo[n].write_bytes(b)
-                z = p.rodar(o.copia, o.destino, {caso: fases()}, {caso: passos()}, base=base, juntos=1, extra=sd.TELA.replace("uvBom = {}\n", bons) + PEDE, prazo=600)
+                z = p.rodar(o.copia, o.destino, {caso: fases(caso)}, {caso: passos()}, base=base, juntos=1, extra=sd.TELA.replace("uvBom = {}\n", bons) + PEDE, prazo=600)
                 print(f"== {caso}", *(y[:200] for y in z[caso] if y.startswith(("FALA", "escolhe", "ERRO", "SEM OPCAO"))), sep="\n   ")
             finally:
                 for n, b in velho.items():

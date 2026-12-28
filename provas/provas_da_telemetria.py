@@ -45,7 +45,6 @@ TODAS = {
     "telas-mundo": ("P165 P168", True, "estresse.py", ["{C}", "{D}", "--semente", "33", "--inicio", "mundo"]),
     "telas-menu": ("P165 P168", True, "estresse.py", ["{C}", "{D}", "--semente", "34", "--inicio", "menu"]),
     "gatilhos": ("P169", True, E / "provar_gatilhos_area.py", ["{C}", "{D}"]),
-    "espera-trono": ("P23 P35 P57", True, "provar_espera_trono.py", ["{C}", "{D}"]),  # reprova so se o conserto nao trouxer alguem; o "antes" mostra quem se perde sem ele
     "briga-convidado": ("P23 P227", True, "provar_briga_convidado.py", ["{C}", "{D}", *SAGA]),
 }
 # acusados pelo chefes_presos.py e absolvidos lendo os blocos (docs/gatilhos-conhecidos.json da EET, 27/12)

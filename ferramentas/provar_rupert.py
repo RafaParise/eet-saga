@@ -44,7 +44,7 @@ CASOS = {
              (1500, "uvLog('fechou ' .. tostring(uvModo == nil and e:GetActiveEngine() == worldScreen) .. ' ouro ' .. game:GetPartyGold())"), (500, "uvLog('fim')")],
     "pinta": [(1500, RICO), (3000, eval_('ActionOverride(Player1,CreateCreatureObjectOffset("IMOEN1",Myself,[30.30]))')), (3000, eval_('ActionOverride("IMOEN2",JoinParty())')), (2500, LOJA), (6000, TEXTO),
               (200, "uvLog('cores ' .. uvPaleta[uvEsc.H] .. ' ' .. uvPaleta[uvEsc.S] .. ' ' .. uvPaleta[uvEsc.P] .. ' ' .. uvPaleta[uvEsc.N]) " + marca((1, 200), (3, 40), (5, 96), (7, 47)) + TEXTO), (9000, "uvLog('marcou')"),
-              (3000, "uvLog('fechou ' .. tostring(uvModo == nil and e:GetActiveEngine() == worldScreen) .. ' ouro ' .. game:GetPartyGold())"), (12000, SALVA), (500, "uvLog('fim')")],
+              (3000, "uvLog('fechou ' .. tostring(uvModo == nil and e:GetActiveEngine() == worldScreen) .. ' ouro ' .. game:GetPartyGold())"), (4000, 'uvLog("conversa")'), *[(1300, RESPONDE)] * 8, (4000, 'uvLog("conversou")'), (6000, SALVA), (500, "uvLog('fim')")],  # 28/12: o save saia antes da cobranca, preso na conversa da Imoen
     "leva": [(1500, RICO), (2500, LOJA), (200, marca((1, 200), (3, 40)) + TEXTO), (9000, "uvLog('marcou')"),
              (2500, "uvLog('fechou ' .. tostring(uvModo == nil) .. ' ouro ' .. game:GetPartyGold())"), (3500, SALVA),
              (2000, "e:SelectEngine(inventoryScreen)"), (300, usa("UVTHC8")), (7500, "uvLog('descricao')"),
