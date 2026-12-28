@@ -159,7 +159,11 @@ def main(argv=None):
             alvo.unlink(missing_ok=True)
             for n in novos:
                 (ov / n).unlink(missing_ok=True)
-    log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
+    registro = a.destino / "partida/jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: nao ha registro da partida em {registro}")
+        return 2
+    log = registro.read_text(encoding="utf-8", errors="replace")
     print(*re.findall(r"UVREF ((?:grupo|bau|BAU|ERRO).*)", log), sep="\n")
     x = {n: ler(s) for n in ("antes", "guardou", "tirou") if (s := ultimo(a.destino / "partida" / n))}
     for n, z in x.items():

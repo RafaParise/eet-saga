@@ -5,8 +5,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 121 |
-| Provado em cópia | 21 |
-| Em andamento | 47 |
+| Provado em cópia | 23 |
+| Em andamento | 45 |
 | Na fila | 23 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 83 |
@@ -139,7 +139,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P258 | Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms | Entregue ao Rafael: cada recrutável que evoca criatura específica (lista de programa sobre todas as fichas), o que os livros e o texto do jogo dizem, o que dá e o que não dá para fazer; ele leu e respondeu o que quer |
 | P274 | Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu | Entregue a ele o plano (docs/COMPANHEIROS-PLANO.md) com fases, regras, riscos e decisões em aberto; ele leu e respondeu |
 
-## 🧪 Provado em cópia (21)
+## 🧪 Provado em cópia (23)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -164,8 +164,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P270 | Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover | Na versão final: docs com o que cada livro e cada jogo original dizem; ele leu e decidiu; o SUMMLIMT.2DA é o da decisão, medido em jogo; saída 0 |
 | P275 | Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga | Docs com a lista de TODAS as fontes de achar armadilha do jogo (magias, pergaminhos, itens, classes, kits, raças), cada uma: o que o livro diz, sim ou não e o motivo, aprovada por ele; na versão final, em partida: quem está na lista acha e desarma uma armadilha em BG1, Dragonspear, BG2 e Icewind Dale sem ladrão na equipe, e quem não está não desarma |
 | P289 | Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original | Ele aprova a lista (item, força, jogo, loja, frase); na versão final: programa em 0 para item sem loja ou motivo, forte demais para o jogo, forma excluida a venda, ou a venda tendo sido pego pela equipe; texto original igual, so com a frase a mais; compra em partida em cada jogo, com foto |
+| P299 | Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga | Na versão final: programa em 0 para jogo ou capítulo com loja de armas aberta sem cada tipo de arremesso e de munição, comum e na melhor variante que cabe naquele ponto; estoque que não acaba; compra em partida em cada jogo, com foto |
+| P300 | Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma | Tabela tipo x jogo x variante (encantamento e elemento) aprovada por ele, com a fonte de cada uma nos livros de AD&D ou nos jogos; na versão final: programa em 0 para inimigo da saga que algum tipo de arremesso não consiga ferir com o que se compra naquele ponto (encantamento exigido, resistência e imunidade), sem variante forte demais para o jogo; nome, descrição, ícone e projétil próprios; partida com cada tipo contra inimigo imune à arma comum |
 
-## 🔨 Em andamento (47)
+## 🔨 Em andamento (45)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -214,8 +216,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P292 | Consequencia BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer | Ele aprova por escrito a tabela e as narracoes novas (docs/FALAS-LUTH.md, seção 12); na versão final, em partida, os cinco casos (1281, 1310, velho antes da 1a, entre as duas, depois das duas): cada um com a consequencia da tabela, medida no save (experiência, itens, viagens fechadas, alinhamento, reputação), página do diário e foto; parar o ataque não tira nada |
 | P293 | A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas até ela voltar; vencer não expulsa ninguém do Vale; com explicação pela história, regras e livros | Ele aprova as falas novas (docs/FALAS-LUTH.md, seção 13); na versão final, em partida, nos dois Vales: vencer, andar por três áreas, fazer uma missão que ficou, falar com Luth (no 2, fechar o baú), escolher 'ainda não', voltar depois; no save: mesmo lugar da saga, baú entregue, mochila sem o que e daquele ano, interface a vista; e uma volta sem deixar nada |
 | P294 | A vitória do Icewind Dale 1 leva a equipe a casa do xama Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um texto a mais em que ele leva de volta ao Heart of Winter (Lonelywood); dali ela anda a vontade e, quando quiser ir embora, fala com o Luth na taverna para guardar os itens | Na versão final, em partida, com foto: vencer o Icewind Dale 1 põe a equipe em id2109; toca a fala gravada do Hjollder com a conversa original e o texto a mais, aprovado por ele; ir a Lonelywood e voltar; andar pelo Vale; falar com o Luth e so então voltar a saga; interface a vista |
-| P299 | Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga | Na versão final: programa em 0 para jogo ou capítulo com loja de armas aberta sem cada tipo de arremesso e de munição, comum e na melhor variante que cabe naquele ponto; estoque que não acaba; compra em partida em cada jogo, com foto |
-| P300 | Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma | Tabela tipo x jogo x variante (encantamento e elemento) aprovada por ele, com a fonte de cada uma nos livros de AD&D ou nos jogos; na versão final: programa em 0 para inimigo da saga que algum tipo de arremesso não consiga ferir com o que se compra naquele ponto (encantamento exigido, resistência e imunidade), sem variante forte demais para o jogo; nome, descrição, ícone e projétil próprios; partida com cada tipo contra inimigo imune à arma comum |
 
 ## 📋 Na fila (23)
 

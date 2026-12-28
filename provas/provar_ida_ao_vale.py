@@ -390,7 +390,11 @@ def main(argv=None):
                     onde[n].unlink(missing_ok=True)
                 else:
                     onde[n].write_bytes(b)
-    log = (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
+    log = registro.read_text(encoding="utf-8", errors="replace")
     if a.recruta == "antes":
         ruim = recrutou(linha_do_kivan(a.destino, rota["de"]))
         print(*ruim or ["o Kivan saiu e voltou pela conversa"], sep="\n")

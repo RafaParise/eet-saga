@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lojas_itens import Leitor  # noqa: E402
-from missoes_exclusivas import RE_AC, RE_FIM_AC, ler_dlg  # noqa: E402
+from missoes_exclusivas import RE_AC, RE_RS, RE_FIM_AC, ler_dlg  # noqa: E402
 
 DIA = 7200
 PERDAS = {"leaveparty": "SAI", "escapearea": "SOME", "escapeareamove": "SOME", "escapeareadestroy": "SOME", "escapeareaobject": "SOME", "escapeareaobjectmove": "SOME", "destroyself": "SOME",
@@ -84,9 +84,9 @@ def dos_roteiros(roteiros, acoes, gatilhos, poe, vence):
     faz, exp, nao, liga = {acoes[k]: v for k, v in PERDAS.items() if k in acoes}, gatilhos["globaltimerexpired"], gatilhos["globaltimernotexpired"], acoes["setglobaltimer"]
     for n, t in roteiros.items():
         for i, b in enumerate(re.split(r"(?:^|\n)CR\r?\n", t)):
-            if "RS" not in b:
+            if not RE_RS.search(b):
                 continue
-            antes, depois = b.split("RS", 1)
+            antes, depois = RE_RS.split(b, 1)
             fim = set()
             for a in RE_AC.finditer(depois):
                 num, f = int(a[1]), RE_FIM_AC.search(a[2].strip())

@@ -12,12 +12,12 @@ import os
 import re
 import struct
 import sys
-from multiprocessing import Pool
+from multiprocessing import get_context
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lojas_itens import Leitor, res  # noqa: E402
-from missoes_exclusivas import RE_AC  # noqa: E402
+from missoes_exclusivas import RE_AC, RE_RS  # noqa: E402
 
 RE_G = re.compile(r'TR\r?\n(\d+) (-?\d+) (\d+) (-?\d+) (-?\d+) "([^"]*)" "([^"]*)" OB(.*?)OB\r?\nTR', re.S)
 RE_OBJ = re.compile(r'([-\d ]*)\[?[-\d. ]*\]?\s*"([^"]*)"')
@@ -48,9 +48,9 @@ def linha(t):
 
 def linhas_bcs(nome, t, acoes, gatilhos):
     for i, b in enumerate(re.split(r"(?:^|\n)CR\r?\n", t)):
-        if "RS" not in b:
+        if not RE_RS.search(b):
             continue
-        antes, depois = b.split("RS", 1)
+        antes, depois = RE_RS.split(b, 1)
         gs = [("!" if int(m[3]) & 1 else "") + gatilhos.get(int(m[1]), m[1]) + "(" + ",".join(x for x in (objeto(m[8]), m[6], m[7], m[2], m[4] if m[4] != "0" else "") if x) + ")"
               for m in RE_G.finditer(antes)]
         for r in re.split(r"(?<=\n)RE\r?\n", depois)[1:]:
@@ -108,7 +108,7 @@ def main(argv=None):
         return 0 if all(achou) else 1
     os.nice(15)
     o.pasta.mkdir(parents=True, exist_ok=True)
-    with Pool(3) as p:
+    with get_context("fork").Pool(3) as p:  # o _T vai por heranca; o padrao do Python 3.14 em diante nao herda
         for ext in ("bcs", "dlg"):
             with open(o.pasta / f"{ext}.txt", "w", encoding="utf-8") as f:
                 for t in p.imap(_um, [(n, ext) for n in _T.l.nomes(ext)], 64):

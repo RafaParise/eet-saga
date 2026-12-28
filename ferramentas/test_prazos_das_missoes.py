@@ -37,5 +37,12 @@ def test_roteiro_compilado():
     assert dict(poe) == {"morte": {(72000, "x.bcs")}} and list(vence["morte"].values()) == [{"MORRE"}]
 
 
+def test_prazo_com_rs_no_nome():
+    t = f'SC\nCR\nCO\nTR\n{0x4040} 0 0 0 0 "PERSON" "GLOBAL" OB\n{OBS}TR\nCO\nRS\nRE\n100' + acao(49, '0 0 0 0 0"" ""') + "RE\nRS\nCR\nSC\n"
+    poe, vence = collections.defaultdict(set), collections.defaultdict(dict)
+    p.dos_roteiros({"x": t}, {"kill": 49, "setglobaltimer": 115}, {"globaltimerexpired": 0x4040, "globaltimernotexpired": 0x4041}, poe, vence)
+    assert list(vence["person"].values()) == [{"MORRE"}]
+
+
 def test_ids():
     assert p.ids("IDS V1.0\n0x4040 GlobalTimerExpired(S:Name*,S:Area*)\n36000 FIVE_DAYS\n") == {"globaltimerexpired": 0x4040, "five_days": 36000}

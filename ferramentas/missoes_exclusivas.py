@@ -26,6 +26,7 @@ NOMES = {"global": "=", "globalgt": ">", "globallt": "<"}
 OU = 0x4089
 RE_GAT = re.compile(r'(!?)\s*(\w+)\s*\(((?:[^()"]|"[^"]*"|\([^()]*\))*)\)')
 RE_TR = re.compile(r'TR\r?\n(\d+) (-?\d+) (\d+) -?\d+ -?\d+ "([^"]*)" "([^"]*)" OB')
+RE_RS = re.compile(r"\nRS(?=\r?\n)")  # a LINHA RS separa condicao e resposta; as letras RS tambem estao em CRUSADERS e PERSON
 RE_AC = re.compile(r'AC\r?\n(\d+)OB\r?\n(.*?)AC\r?\n', re.S)
 RE_FIM_AC = re.compile(r'(-?\d+) -?\d+ -?\d+ -?\d+ -?\d+ ?"([^"]*)" "([^"]*)" *$')
 NUM = re.compile(r"-?\d+$")
@@ -74,9 +75,9 @@ def acoes_dlg(t):
 def blocos_bcs(t):
     """[(condicoes, poe, solta, diz)]: um por resposta de cada bloco do roteiro compilado"""
     for b in re.split(r"(?:^|\n)CR\r?\n", t):
-        if "CO" not in b or "RS" not in b:
+        if "CO" not in b or not RE_RS.search(b):
             continue
-        antes, depois = b.split("RS", 1)
+        antes, depois = RE_RS.split(b, 1)
         exige, ou = set(), 0
         for m in RE_TR.finditer(antes):
             n = int(m[1])

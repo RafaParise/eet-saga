@@ -1791,5 +1791,259 @@
     "b28 IF .*GlobalGT\\(globalbd_plot,360\\).*Enemy\\(bdcru"
    ]
   ]
+ ],
+ "Siege of Dragonspear|6": [
+  "certo",
+  "quem paga pela volta de Skie é Nederlok, 800 peças de ouro. Ele e os outros comandantes saem do acampamento na primeira volta da equipe depois da sabotagem ou da luta com Belben, antes mesmo da reunião",
+  [
+   [
+    "bdnederl.dlg",
+    "f30 r1 .*GlobalGT\\(\"bd_skie_plot\",\"global\",9\\).*VAI bdnederl f38"
+   ],
+   [
+    "bdnederl.dlg",
+    "f39 r1 .*GiveGoldForce\\(800\\)"
+   ],
+   [
+    "bd3000.bcs",
+    "b29 IF GlobalGT\\(globalbd_plot,349\\).*DestroySelf\\(bdnederl,"
+   ],
+   [
+    "bdbelben.dlg",
+    "f3 r1 .*SetGlobal\\(\"bd_plot\",\"global\",350\\)"
+   ]
+  ]
+ ],
+ "Trono de Bhaal|4": [
+  "certo",
+  "quem saiu de Saradush não tem como voltar, e a cidade some do mapa. O que ficou por fazer lá dentro, como o livro roubado de Lazarus, fica por fazer",
+  [
+   [
+    "25spell.dlg",
+    "f13 IF .*AreaCheck\\(\"AR5011\"\\)"
+   ],
+   [
+    "ar5203.bcs",
+    "b12 IF .*HideAreaOnMap\\([^)]*\"AR5000\""
+   ],
+   [
+    "!ar5200.area",
+    "> ar5000"
+   ],
+   [
+    "!ar5203.area",
+    "> ar5000"
+   ]
+  ]
+ ],
+ "Baldur's Gate II|45": [
+  "em parte",
+  "vencido Irenicus na Árvore, a cena leva ao Inferno, a do Inferno leva à luta final em Suldanessellar, e a de lá ao Trono. O risco de Hexxat no teste do egoísmo não foi achado no texto do jogo",
+  [
+   [
+    "ar2900.area",
+    "^CENA ar2805 > ar2900 .*cut57c"
+   ],
+   [
+    "ar2900.area",
+    "^CENA ar2900 > ar2812 .*cut59a"
+   ],
+   [
+    "ar4000.area",
+    "^CENA ar2812 > ar4000 .*cut100a"
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|4": [
+  "em parte",
+  "os dois primeiros se excluem de fato: quem ajuda Tsolak luta contra Isabella e Ikros; quem entrega os amuletos ao lich ganha a arma dele ou os soldados dele, e quem não o faz pode levar os anões ao castelo. Com Edwin não se perde ninguém: quem sai do grupo fica esperando no acampamento",
+  [
+   [
+    "bdisabel.dlg",
+    "f40 r1 .*Enemy\\(\\).*bdikros.*Enemy.*bd_123_sided_with_tsolak"
+   ],
+   [
+    "bdcoldh.dlg",
+    "f32 r1 .*BDHAMM06.*BD_DOD_QUEST_DONE"
+   ],
+   [
+    "bdcoldh.dlg",
+    "f36 r1 .*BD_DOD_DSC_SUPPORT"
+   ],
+   [
+    "bddeep.dlg",
+    "f81 r1 .*bd_deepvein_troops"
+   ],
+   [
+    "edwinj.dlg",
+    "f308 r1 .*bd_npc_camp.*LeaveParty"
+   ],
+   [
+    "dynahj.dlg",
+    "f80 r1 .*bd_npc_camp.*LeaveParty"
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|10": [
+  "errado",
+  "na nossa versão não é a última chance: tudo o que cada um carrega é guardado, e a caixa disso, com os baús do jogador no palácio e nos três acampamentos, reaparece em Athkatla quando a equipe sai da masmorra de Irenicus. Ficam de fora os itens que a própria masmorra devolve. Lido no roteiro, não visto por esta leitura em partida",
+  [
+   [
+    "k#telbgt.bcs",
+    "TakeCreatureItems\\(K#ImportContainer"
+   ],
+   [
+    "ar0602.bcs",
+    "BD6100\\*K#ImportContainer\\\" \\\"AR0602\\*K#ImportContainer"
+   ],
+   [
+    "ar0700.bcs",
+    "AR0602\\*K#ImportContainer\\\" \\\"AR0700\\*UVESCOMB.*BD3000\\*PlayerChest00.*BD7100\\*PlayerChest00.*BD1000\\*PlayerChest00.*BD0103\\*PlayerChest00"
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|11": [
+  "certo",
+  "os prazos de um dia ou mais que existem aqui só fazem esperar: a forja de Jegg, o mensageiro de Tsolak. Nenhum dos lidos faz alguém morrer, ir embora ou a missão falhar",
+  [
+   [
+    "bdjegg.dlg",
+    "f61 r2 .*bd_205_forge_carapace_timer.*ONE_DAY"
+   ],
+   [
+    "bdtsolak.dlg",
+    "f13 r1 .*bd_123_messenger_timer.*ONE_DAY"
+   ]
+  ]
+ ],
+ "Trono de Bhaal|9": [
+  "errado",
+  "a missão não olha o patrono: basta Dorn estar no grupo. Vencido o prazo, a viagem seguinte cai na emboscada dos cruzados. Sem patrono, o que muda é a espada dele e algumas falas. Não foi visto em partida",
+  [
+   [
+    "dorn25.bcs",
+    "b30 IF !AreaType\\(512\\) InParty\\(#1,0\\) OR\\(2\\) Global\\(GLOBALOHD_CRUSADERS,0\\) Global\\(GLOBALOHD_CRUSADERS,4\\) THEN"
+   ],
+   [
+    "dorn25.bcs",
+    "b32 IF !AreaType\\(512\\) InParty\\(#1,0\\) Global\\(GLOBALOHD_CRUSADERS,1\\) GlobalTimerExpired\\(OHD_CRUSADER_TIMER,LOCALS,0\\) THEN ForceRandomEncounter\\(.*oh5400"
+   ],
+   [
+    "ohdplanj.dlg",
+    "f8 r4 IF !Global\\(\\\"OHD_azothet_sword\\\",\\\"GLOBAL\\\",1\\) !Global\\(\\\"OHD_urgothoz_sword\\\""
+   ],
+   [
+    "dorn.bcs",
+    "b52 .*OHD_azothet_patron,0\\) .*OHD_urgothoz_patron,0\\) THEN TransformItem\\(.*ohdsw2hd"
+   ]
+  ]
+ ],
+ "Trono de Bhaal|13": [
+  "em parte",
+  "a luta com Melissan para e recomeça em etapas, e quem entra não sai. Mas não há ordem nenhuma que proíba o descanso ali, nem na área nem nos roteiros dela. Se o jogo deixa descansar entre duas etapas não foi visto em partida",
+  [
+   [
+    "finmel01.bcs",
+    "b4 IF Global\\(AR6200FinalFight,1\\) HPPercentLT"
+   ],
+   [
+    "finmel01.bcs",
+    "b7 IF Global\\(AR6200FinalFight,7\\)"
+   ],
+   [
+    "!ar6200.bcs",
+    "AddAreaFlag\\((32|96) "
+   ],
+   [
+    "!cut248a.bcs",
+    "AddAreaFlag\\((32|96) "
+   ],
+   [
+    "!cut233*.bcs",
+    "AddAreaFlag\\((32|96) "
+   ]
+  ]
+ ],
+ "Icewind Dale II|8": [
+  "certo",
+  "Morohem só abre as Câmaras com a permissão de Aruma, ou a de Salisam depois que ela renuncia. Atacada, os monges juraram defendê-la e a área toda vira inimiga. Se ainda dá para passar à força até a tumba não foi lido",
+  [
+   [
+    "52morohe.dlg",
+    "f8 IF Global\\(\\\"52Salisam_Offer\\\",\\\"GLOBAL\\\",2\\)"
+   ],
+   [
+    "52aruma.dlg",
+    "f16 r2 .*52Salisam_Offer\\\",\\\"GLOBAL\\\",2"
+   ],
+   [
+    "52salisa.dlg",
+    "f18 IF GlobalGT\\(\\\"52Aruma_Gone\\\",\\\"GLOBAL\\\",0\\)"
+   ],
+   [
+    "52aruma.dlg",
+    "f25 r1 .*Enemy\\(\\).*TEAM_0_ENEMY"
+   ],
+   [
+    "52salisa.dlg",
+    "f14 IF .*devemos defendê-la"
+   ]
+  ]
+ ],
+ "Icewind Dale II|11": [
+  "errado",
+  "o ciclo não corre pelo relógio: cada saída volta um dia, e só no dia zero, morta Izbelah, se abre a saída de verdade. Aí o vulcão explode por uns 5 minutos do jogo e para sozinho; o feitiço já está quebrado. Não foi visto em partida",
+  [
+   [
+    "iw6104.bcs",
+    "b21 IF Global\\(MYAREANewDay,1\\).*IncrementGlobal\\(-1 0 0 0 0\\\"GLOBAL61CurrentDay"
+   ],
+   [
+    "iw6104.bcs",
+    "IF Global\\(GLOBAL61CurrentDay,0\\) Global\\(GLOBALSPRITE_IS_DEADIzbelah1,1\\).*TriggerActivation\\(To6200,1"
+   ],
+   [
+    "iw6104.bcs",
+    "SPRITE_IS_DEADIzbelah1,1\\).*SetGlobalTimer\\(300 0 0 0 0\\\"GLOBALEruptionTimer"
+   ],
+   [
+    "iw6104.bcs",
+    "GlobalTimerExpired\\(EruptionTimer,GLOBAL,0\\) THEN SetGlobal\\(-1 0 0 0 0\\\"GLOBAL61VolcanoStatus"
+   ]
+  ]
+ ],
+ "Icewind Dale II|14": [
+  "em parte",
+  "certo para Emma (2.000 de ouro, ou recusar e ficar com a espada, se Kaitlin, Dereth e Sabrina estão vivos e os aldeões salvos), para Salisam ou Aruma e para a pedra azul (entregar paga; negar vira luta). Errado para o topo da torre: uma cena leva de volta à Torre de Guerra. A Coleira de Ferro não foi lida até o fim",
+  [
+   [
+    "20newemm.dlg",
+    "f17 r1 .*TakePartyItem\\(\\\"z0swdl09\\\"\\) GiveGoldForce\\(2000\\)"
+   ],
+   [
+    "20newemm.dlg",
+    "f17 r4 IF .*SPRITE_IS_DEADKaitlin\\\",\\\"GLOBAL\\\",0.*VAI 20newemm f20"
+   ],
+   [
+    "52aruma.dlg",
+    "f13 r1 .*52Exile\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "52aruma.dlg",
+    "f7 r1 .*52Aruma_Gone\\\",\\\"GLOBAL\\\",1"
+   ],
+   [
+    "53oincha.dlg",
+    "f13 r1 .*TakePartyItem\\(\\\"z5amulbs\\\"\\) GiveItem\\(\\\"z1beltmk"
+   ],
+   [
+    "53oincha.dlg",
+    "f13 r2 .*Enemy\\(\\)"
+   ],
+   [
+    "iw6305.area",
+    "^CENA iw6305 > iw6300"
+   ]
+  ]
  ]
 }

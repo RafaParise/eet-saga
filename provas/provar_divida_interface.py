@@ -64,7 +64,11 @@ def main(argv):
     os.environ["UVABRIU_SO"] = str(so)
     ida.lua = lua
     ida.main([*resto, "--recruta", "volta", "--sem-convidados", "--sem-familiares"])
-    log = (Path(resto[1]) / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
+    registro = Path(resto[1]) / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
+    log = registro.read_text(encoding="utf-8", errors="replace")
     print("---- divida\n" + "contas:", " ".join(re.findall(r"UVREF divida (-?\d+ \w+)", log)))
     ruim = comparar(log, 2 if "--segunda" in resto else 1)
     print(*ruim or ["depois da volta e da conversa a interface esta a vista, sem divida"], sep="\n")

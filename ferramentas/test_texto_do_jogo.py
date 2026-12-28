@@ -16,6 +16,13 @@ def test_roteiro_com_ob_dentro_do_nome_nao_corta():
     assert ls == ['x.bcs b1 IF Global(GLOBALOBRA,2) THEN SetGlobal(1 0 0 0 0"GLOBALOBRA" "")']
 
 
+
+def test_nome_com_rs_dentro_nao_corta_a_condicao():
+    """CRUSADERS, PERSON: o corte e' a LINHA RS, nunca as letras; antes sumia dali em diante, calado"""
+    x, = t.linhas_bcs("x", "SC\n" + bloco().replace("GLOBALOBRA", "GLOBALCRUSADERS") + "SC\n", A, G)
+    assert x == 'x.bcs b1 IF Global(GLOBALCRUSADERS,2) THEN SetGlobal(1 0 0 0 0"GLOBALCRUSADERS" "")'
+
+
 def test_condicao_negada_e_acao_desconhecida_saem_no_texto():
     x, = t.linhas_bcs("x", "SC\n" + bloco(1, acao(999, '0 0 0 0 0"" ""')) + "SC\n", A, G)
     assert "IF !Global(" in x and "999(" in x

@@ -82,6 +82,11 @@ def test_bloco_de_roteiro():
     assert list(m.blocos_bcs(b)) == [(frozenset({g("a", "=", 1, True), g("d", "<", 4)}), {"a": 0}, set(), {55}), (frozenset({g("a", "=", 1, True), g("d", "<", 4)}), {}, {"z"}, set())]
 
 
+def test_nome_com_rs_dentro_nao_corta_o_bloco():
+    b = f'SC\nCR\nCO\nTR\n16399 1 0 0 0 "GLOBALPERSON" "" OB\n{OBS}TR\nCO\nRS\nRE\n100' + acao(30, '2 0 0 0 0"GLOBALPERSON" ""') + "RE\nRS\nCR\nSC\n"
+    assert list(m.blocos_bcs(b)) == [(frozenset({g("person", "=", 1)}), {"person": 2}, set(), set())]
+
+
 def conversa(estados, respostas, ce, cr, ac):
     """estados [(1a, quantas, condicao)], respostas [(bandeira, entrada, condicao, acao, conversa, estado)]"""
     corpo, tab, ini = b"", [], 0x34

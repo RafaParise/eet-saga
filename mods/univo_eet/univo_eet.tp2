@@ -1373,6 +1373,14 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~iw6001.bcs~ @3
 INCLUDE ~univo_eet/lib/itens_do_norte.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P299 e P300 (Rafael, 27/12: "sim para a tabela"): a linha inteira das armas de arremesso e da municao, +1 a +4 e os quatro elementos, sempre a venda. Depois do 1970, que tambem poe item em loja. Prova: test_gerar_arremesso.py e arremesso_variantes.py --conferir
+BEGIN @1578 DESIGNATED 2000 LABEL ~univo_eet-arremesso-da-saga~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvdagg2.itm~ AND FILE_EXISTS_IN_GAME ~z0hamt06.itm~ @3
+
+INCLUDE ~univo_eet/lib/arremesso.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

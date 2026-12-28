@@ -285,7 +285,11 @@ def main(argv=None):
         a.base, a.equipe = ida.BASE, ida.equipe()
         os.environ["UVABRIU_SO"] = str(a.so or convidados.compilar())
         jogar(a)
-    log = (a.destino / "partida/jogo.log").read_text(encoding="utf-8", errors="replace")
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
+    log = registro.read_text(encoding="utf-8", errors="replace")
     print(*re.findall(r"UVREF ((?:ia|pausado|ERRO).*)", log), sep="\n")
     s, falta = {}, []
     for nome in PARADAS:

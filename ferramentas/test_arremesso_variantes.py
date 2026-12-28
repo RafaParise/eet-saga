@@ -44,9 +44,23 @@ class T(unittest.TestCase):
         self.assertEqual(av.exige(None, bytes(d), None), 1)
 
     def test_falta(self):
-        itens = {"a": ("machado", 0, ()), "b": ("machado", 1, ())}
-        self.assertIn(("BG1", "machado"), av.falta(itens, {"BG1": {"a": {"l": False}, "b": {"l": True}}}))
-        self.assertNotIn(("BG1", "machado"), av.falta(itens, {"BG1": {"a": {"l": True}}}))
+        itens = {"a": ("machado", 0, ()), "b": ("machado", 1, ()), "c": ("machado", 1, ("fogo",))}
+        f = av.falta(itens, {"BG1": {"a": {"l": False}, "b": {"l": True}, "c": {"l": True}}})
+        self.assertIn(("BG1", "machado", "comum"), f)  # acaba
+        self.assertNotIn(("BG1", "machado", "+1"), f)
+        self.assertNotIn(("BG1", "machado", "+1 fogo"), f)
+        self.assertIn(("BG1", "machado", "+1 frio"), f)
+        self.assertNotIn(("BG1", "machado", "+2"), f)  # a tabela para no +1
+
+    def test_falta_estoque_que_acaba(self):
+        itens = {"a": ("adaga", 4, ())}
+        self.assertNotIn(("BG2", "adaga", "+4"), av.falta(itens, {"BG2": {"a": {"l": False}}}))
+        self.assertIn(("BG2", "adaga", "+4"), av.falta(itens, {}))
+
+    def test_nao_fere(self):
+        itens = {"a": ("adaga", 2, ())}
+        r = [x for x in av.nao_fere(itens, {"BG1": {"a": {"l": True}}}, {"BG1": {2: {"x"}, 3: {"y"}, 99: {"z"}}}) if x[1] == "adaga"]
+        self.assertEqual(r, [("BG1", "adaga", 3), ("BG1", "adaga", 99)])
 
 
 if __name__ == "__main__":

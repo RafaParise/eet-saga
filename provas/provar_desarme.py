@@ -162,7 +162,11 @@ def main(argv=None):
         finally:
             for x in spls:
                 x.unlink(missing_ok=True)
-    print(*re.findall(r"UVREF ERRO.*", (a.destino / "partida" / "jogo.log").read_text(encoding="utf-8", errors="replace")), sep="\n")
+    registro = a.destino / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
+    print(*re.findall(r"UVREF ERRO.*", registro.read_text(encoding="utf-8", errors="replace")), sep="\n")
     s = {}
     for nome in PARADAS:
         x = v.ultimo(a.destino / "partida" / nome)

@@ -1,0 +1,1912 @@
+// arremesso.tph - P299 e P300 (Rafael, 27/12/2026: "sim para a tabela"): a linha inteira das armas de arremesso e da municao, sempre a venda
+// GERADO por ferramentas/gerar_arremesso.py, de onde se le o porque de cada parte. Nao editar a mao. Tabela aprovada: docs/ARREMESSO-VARIANTES.md. Rodar duas vezes da no mesmo.
+INCLUDE ~univo_eet/lib/vender.tpa~
+
+// icone: puxa a paleta do desenho do jogo para a cor pedida; a parte colorida (o cabo, a pena) muda um terco. As cores 0 e 1 sao o fundo e a sombra
+DEFINE_ACTION_FUNCTION uv_pinta INT_VAR r = 0 g = 0 b = 0 forca = 50 STR_VAR de = ~~ para = ~~ BEGIN
+  COPY_EXISTING ~%de%.bam~ ~override/%para%.bam~
+    READ_ASCII 0 uv_ass (4)
+    PATCH_IF ~%uv_ass%~ STR_EQ ~BAMC~ BEGIN READ_LONG 8 uv_tam DECOMPRESS_REPLACE_FILE 12 (SOURCE_SIZE - 12) uv_tam END
+    READ_ASCII 0 uv_ass (8)
+    PATCH_IF NOT ~%uv_ass%~ STR_EQ ~BAM V1  ~ BEGIN PATCH_FAIL ~%de%.bam: nao e BAM V1~ END
+    READ_LONG 0x10 uv_p
+    FOR (uv_i = 2; uv_i < 256; ++uv_i) BEGIN
+      uv_o = uv_p + 4 * uv_i
+      uv_b = BYTE_AT uv_o  uv_g = BYTE_AT (uv_o + 1)  uv_r = BYTE_AT (uv_o + 2)
+      uv_luz = (uv_r * 30 + uv_g * 59 + uv_b * 11) / 100
+      uv_max = uv_r > uv_g ? uv_r : uv_g  uv_max = uv_max > uv_b ? uv_max : uv_b
+      uv_min = uv_r < uv_g ? uv_r : uv_g  uv_min = uv_min < uv_b ? uv_min : uv_b
+      uv_f = uv_max - uv_min > 60 ? forca / 3 : forca
+      uv_t = uv_luz * r / 150  uv_t = uv_t > 255 ? 255 : uv_t
+      WRITE_BYTE (uv_o + 2) ((uv_r * (100 - uv_f) + uv_t * uv_f) / 100)
+      uv_t = uv_luz * g / 150  uv_t = uv_t > 255 ? 255 : uv_t
+      WRITE_BYTE (uv_o + 1) ((uv_g * (100 - uv_f) + uv_t * uv_f) / 100)
+      uv_t = uv_luz * b / 150  uv_t = uv_t > 255 ? 255 : uv_t
+      WRITE_BYTE uv_o ((uv_b * (100 - uv_f) + uv_t * uv_f) / 100)
+    END
+END
+
+// item: valores finais, nunca soma. voo e perto = bonus de dano; tiro 0 = o da base; dano 0 = sem elemento
+DEFINE_PATCH_FUNCTION uv_arremesso INT_VAR enc = 0 preco = 0 saber = 0 voo = 0 perto = 0 lamina = 0 cabo = 0 dano = 0 tiro = 0 STR_VAR icone = ~~ botao = ~~ BEGIN
+  WRITE_LONG 0x18 (THIS BOR 0x40)
+  WRITE_LONG 0x34 preco
+  WRITE_ASCIIE 0x3a ~%icone%~ #8
+  WRITE_SHORT 0x42 saber
+  WRITE_LONG 0x60 enc
+  READ_LONG 0x64 uv_ho  READ_SHORT 0x68 uv_hn  READ_LONG 0x6a uv_eo  READ_SHORT 0x6e uv_eg  READ_SHORT 0x70 uv_en
+  FOR (uv_h = 0; uv_h < uv_hn; ++uv_h) BEGIN
+    uv_a = uv_ho + 0x38 * uv_h
+    WRITE_SHORT (uv_a + 0x14) enc
+    PATCH_IF BYTE_AT uv_a = 2 BEGIN
+      WRITE_SHORT (uv_a + 0x1a) voo
+      WRITE_ASCIIE (uv_a + 4) ~%botao%~ #8
+      PATCH_IF tiro > 0 BEGIN WRITE_SHORT (uv_a + 0x2a) tiro END
+    END ELSE BEGIN
+      WRITE_SHORT (uv_a + 0x1a) perto
+      WRITE_ASCIIE (uv_a + 4) ~%icone%~ #8
+    END
+  END
+  // a cor na mao: lamina no lugar 21, cabo no 20. O desenho no ar le estes dois
+  PATCH_IF lamina > 0 BEGIN
+    uv_l = 0  uv_k = 0
+    FOR (uv_i = uv_eg; uv_i < uv_eg + uv_en; ++uv_i) BEGIN
+      uv_e = uv_eo + 0x30 * uv_i
+      PATCH_IF SHORT_AT uv_e = 7 AND LONG_AT (uv_e + 8) = 21 BEGIN WRITE_LONG (uv_e + 4) lamina  uv_l = 1 END
+      PATCH_IF SHORT_AT uv_e = 7 AND LONG_AT (uv_e + 8) = 20 AND cabo > 0 BEGIN WRITE_LONG (uv_e + 4) cabo END
+      PATCH_IF SHORT_AT uv_e = 7 AND LONG_AT (uv_e + 8) = 20 BEGIN uv_k = 1 END
+    END
+    PATCH_IF NOT uv_l BEGIN LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 parameter1 = lamina parameter2 = 21 END END
+    PATCH_IF NOT uv_k BEGIN LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 parameter1 = cabo parameter2 = 20 END END
+  END
+  PATCH_IF dano > 0 BEGIN
+    LPF ADD_ITEM_EFFECT INT_VAR type = 2 opcode = 12 target = 2 timing = 1 parameter2 = dano dicenumber = 1 dicesize = 6 savingthrow = 1 probability1 = 100 END
+  END
+END
+
+// a flecha de fogo, a de gelo e a acida usam o tiro que o jogo ja da a elas; o resto usa o comum, que toma a cor do icone
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tiro BEGIN fogo => arow08 frio => arow09 acido => arow04 END
+ACTION_PHP_EACH uv_tiro AS uv_x => uv_i BEGIN
+  COPY_EXISTING ~%uv_i%.itm~ ~override~ READ_LONG 0x64 uv_o READ_SHORT (uv_o + 0x2a) $uv_flecha(~%uv_x%~) BUT_ONLY
+END
+
+LAF uv_pinta INT_VAR r = 125 g = 185 b = 215 forca = 85 STR_VAR de = ~bdidag04~ para = ~uvra3~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra3.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 30 saber = 40 voo = 3 perto = 3 lamina = 17 cabo = 57 STR_VAR icone = ~uvra3~ botao = ~uvra3~ END
+  SAY NAME2 ~Adaga de Arremesso +3~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina leva um encantamento forte, que poucos ferreiros sabem repetir.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 240 g = 180 b = 80 forca = 85 STR_VAR de = ~bdidag04~ para = ~uvra4~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra4.itm~
+  LPF uv_arremesso INT_VAR enc = 4 preco = 52 saber = 50 voo = 4 perto = 4 lamina = 99 cabo = 92 STR_VAR icone = ~uvra4~ botao = ~uvra4~ END
+  SAY NAME2 ~Adaga de Arremesso +4~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina leva um encantamento raro, que fere até criaturas que quase nenhuma arma alcança.
+
+ESTATÍSTICAS:
+
+PACA0: +4
+Dano (corpo a corpo): 1d3+4
+Dano (arremessado): 1d4+4
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~bdidag04~ para = ~uvra1f~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra1f.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvra1f~ botao = ~uvra1f~ END
+  SAY NAME2 ~Adaga de Arremesso de Fogo +1~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d3+1
+Dano (arremessado): 1d4+1, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~bdidag04~ para = ~uvra1g~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra1g.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvra1g~ botao = ~uvra1g~ END
+  SAY NAME2 ~Adaga de Arremesso de Gelo +1~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d3+1
+Dano (arremessado): 1d4+1, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 45 STR_VAR de = ~bdidag04~ para = ~uvra1a~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra1a.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvra1a~ botao = ~uvra1a~ END
+  SAY NAME2 ~Adaga de Arremesso de Ácido +1~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d3+1
+Dano (arremessado): 1d4+1, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 45 STR_VAR de = ~bdidag04~ para = ~uvra1e~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra1e.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvra1e~ botao = ~uvra1e~ END
+  SAY NAME2 ~Adaga de Arremesso de Eletricidade +1~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d3+1
+Dano (arremessado): 1d4+1, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~bdidag04~ para = ~uvra2f~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra2f.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvra2f~ botao = ~uvra2f~ END
+  SAY NAME2 ~Adaga de Arremesso de Fogo +2~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+2
+Dano (arremessado): 1d4+2, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~bdidag04~ para = ~uvra2g~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra2g.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvra2g~ botao = ~uvra2g~ END
+  SAY NAME2 ~Adaga de Arremesso de Gelo +2~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+2
+Dano (arremessado): 1d4+2, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~bdidag04~ para = ~uvra2a~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra2a.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvra2a~ botao = ~uvra2a~ END
+  SAY NAME2 ~Adaga de Arremesso de Ácido +2~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+2
+Dano (arremessado): 1d4+2, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~bdidag04~ para = ~uvra2e~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra2e.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvra2e~ botao = ~uvra2e~ END
+  SAY NAME2 ~Adaga de Arremesso de Eletricidade +2~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+2
+Dano (arremessado): 1d4+2, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~bdidag04~ para = ~uvra3f~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra3f.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvra3f~ botao = ~uvra3f~ END
+  SAY NAME2 ~Adaga de Arremesso de Fogo +3~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~bdidag04~ para = ~uvra3g~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra3g.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvra3g~ botao = ~uvra3g~ END
+  SAY NAME2 ~Adaga de Arremesso de Gelo +3~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~bdidag04~ para = ~uvra3a~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra3a.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvra3a~ botao = ~uvra3a~ END
+  SAY NAME2 ~Adaga de Arremesso de Ácido +3~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~bdidag04~ para = ~uvra3e~ END
+COPY_EXISTING ~uvdagg2.itm~ ~override/uvra3e.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvra3e~ botao = ~uvra3e~ END
+  SAY NAME2 ~Adaga de Arremesso de Eletricidade +3~
+  SAY DESC ~Uma adaga leve, de cabo curto, equilibrada para o arremesso. A lâmina estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Adaga
+Tipo: Uma mão
+Requer:
+ 3 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 125 g = 185 b = 215 forca = 85 STR_VAR de = ~bdiaxe04~ para = ~uvrx3~ END
+LAF uv_pinta INT_VAR r = 125 g = 185 b = 215 forca = 85 STR_VAR de = ~bdtaxe04~ para = ~uvrx3t~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx3.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 30 saber = 40 voo = 4 perto = 3 lamina = 17 cabo = 57 STR_VAR icone = ~uvrx3~ botao = ~uvrx3t~ END
+  SAY NAME2 ~Machado de Arremesso +3~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina leva um encantamento forte, que poucos ferreiros sabem repetir.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+4
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 240 g = 180 b = 80 forca = 85 STR_VAR de = ~bdiaxe04~ para = ~uvrx4~ END
+LAF uv_pinta INT_VAR r = 240 g = 180 b = 80 forca = 85 STR_VAR de = ~bdtaxe04~ para = ~uvrx4t~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx4.itm~
+  LPF uv_arremesso INT_VAR enc = 4 preco = 52 saber = 50 voo = 5 perto = 4 lamina = 99 cabo = 92 STR_VAR icone = ~uvrx4~ botao = ~uvrx4t~ END
+  SAY NAME2 ~Machado de Arremesso +4~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina leva um encantamento raro, que fere até criaturas que quase nenhuma arma alcança.
+
+ESTATÍSTICAS:
+
+PACA0: +4
+Dano (corpo a corpo): 1d6+4
+Dano (arremessado): 1d6+5
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~bdiaxe04~ para = ~uvrx1f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~bdtaxe04~ para = ~uvrx1ft~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx1f.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 1 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrx1f~ botao = ~uvrx1ft~ END
+  SAY NAME2 ~Machado de Arremesso de Fogo +1~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d6+1
+Dano (arremessado): 1d6+2, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~bdiaxe04~ para = ~uvrx1g~ END
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~bdtaxe04~ para = ~uvrx1gt~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx1g.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 1 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrx1g~ botao = ~uvrx1gt~ END
+  SAY NAME2 ~Machado de Arremesso de Gelo +1~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d6+1
+Dano (arremessado): 1d6+2, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 45 STR_VAR de = ~bdiaxe04~ para = ~uvrx1a~ END
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 45 STR_VAR de = ~bdtaxe04~ para = ~uvrx1at~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx1a.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 1 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrx1a~ botao = ~uvrx1at~ END
+  SAY NAME2 ~Machado de Arremesso de Ácido +1~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d6+1
+Dano (arremessado): 1d6+2, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 45 STR_VAR de = ~bdiaxe04~ para = ~uvrx1e~ END
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 45 STR_VAR de = ~bdtaxe04~ para = ~uvrx1et~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx1e.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 1 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrx1e~ botao = ~uvrx1et~ END
+  SAY NAME2 ~Machado de Arremesso de Eletricidade +1~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d6+1
+Dano (arremessado): 1d6+2, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~bdiaxe04~ para = ~uvrx2f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~bdtaxe04~ para = ~uvrx2ft~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx2f.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 2 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrx2f~ botao = ~uvrx2ft~ END
+  SAY NAME2 ~Machado de Arremesso de Fogo +2~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+3, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~bdiaxe04~ para = ~uvrx2g~ END
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~bdtaxe04~ para = ~uvrx2gt~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx2g.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 2 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrx2g~ botao = ~uvrx2gt~ END
+  SAY NAME2 ~Machado de Arremesso de Gelo +2~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+3, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~bdiaxe04~ para = ~uvrx2a~ END
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~bdtaxe04~ para = ~uvrx2at~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx2a.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 2 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrx2a~ botao = ~uvrx2at~ END
+  SAY NAME2 ~Machado de Arremesso de Ácido +2~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+3, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~bdiaxe04~ para = ~uvrx2e~ END
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~bdtaxe04~ para = ~uvrx2et~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx2e.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 2 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrx2e~ botao = ~uvrx2et~ END
+  SAY NAME2 ~Machado de Arremesso de Eletricidade +2~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+3, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~bdiaxe04~ para = ~uvrx3f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~bdtaxe04~ para = ~uvrx3ft~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx3f.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 3 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrx3f~ botao = ~uvrx3ft~ END
+  SAY NAME2 ~Machado de Arremesso de Fogo +3~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+4, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~bdiaxe04~ para = ~uvrx3g~ END
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~bdtaxe04~ para = ~uvrx3gt~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx3g.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 3 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrx3g~ botao = ~uvrx3gt~ END
+  SAY NAME2 ~Machado de Arremesso de Gelo +3~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+4, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~bdiaxe04~ para = ~uvrx3a~ END
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~bdtaxe04~ para = ~uvrx3at~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx3a.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 3 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrx3a~ botao = ~uvrx3at~ END
+  SAY NAME2 ~Machado de Arremesso de Ácido +3~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+4, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~bdiaxe04~ para = ~uvrx3e~ END
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~bdtaxe04~ para = ~uvrx3et~ END
+COPY_EXISTING ~uvaxe2.itm~ ~override/uvrx3e.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 3 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrx3e~ botao = ~uvrx3et~ END
+  SAY NAME2 ~Machado de Arremesso de Eletricidade +3~
+  SAY DESC ~Um machado de cabo curto, equilibrado para o arremesso. Não volta à mão de quem o arremessa. A lâmina estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+4, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Corte
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 3
+Tipo de Proficiência: Machado
+Tipo: Uma mão
+Requer:
+ 4 Força
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~bdiham04~ para = ~uvrm1f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~bdtham04~ para = ~uvrm1ft~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm1f.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 2 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrm1f~ botao = ~uvrm1ft~ END
+  SAY NAME2 ~Martelo de Arremesso de Fogo +1~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d3+2
+Dano (arremessado): 1d4+2, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~bdiham04~ para = ~uvrm1g~ END
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~bdtham04~ para = ~uvrm1gt~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm1g.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 2 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrm1g~ botao = ~uvrm1gt~ END
+  SAY NAME2 ~Martelo de Arremesso de Gelo +1~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d3+2
+Dano (arremessado): 1d4+2, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 45 STR_VAR de = ~bdiham04~ para = ~uvrm1a~ END
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 45 STR_VAR de = ~bdtham04~ para = ~uvrm1at~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm1a.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 2 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrm1a~ botao = ~uvrm1at~ END
+  SAY NAME2 ~Martelo de Arremesso de Ácido +1~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d3+2
+Dano (arremessado): 1d4+2, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 45 STR_VAR de = ~bdiham04~ para = ~uvrm1e~ END
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 45 STR_VAR de = ~bdtham04~ para = ~uvrm1et~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm1e.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 2 perto = 2 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrm1e~ botao = ~uvrm1et~ END
+  SAY NAME2 ~Martelo de Arremesso de Eletricidade +1~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d3+2
+Dano (arremessado): 1d4+2, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~bdiham04~ para = ~uvrm2f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~bdtham04~ para = ~uvrm2ft~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm2f.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 3 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrm2f~ botao = ~uvrm2ft~ END
+  SAY NAME2 ~Martelo de Arremesso de Fogo +2~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~bdiham04~ para = ~uvrm2g~ END
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~bdtham04~ para = ~uvrm2gt~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm2g.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 3 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrm2g~ botao = ~uvrm2gt~ END
+  SAY NAME2 ~Martelo de Arremesso de Gelo +2~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~bdiham04~ para = ~uvrm2a~ END
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~bdtham04~ para = ~uvrm2at~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm2a.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 3 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrm2a~ botao = ~uvrm2at~ END
+  SAY NAME2 ~Martelo de Arremesso de Ácido +2~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~bdiham04~ para = ~uvrm2e~ END
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~bdtham04~ para = ~uvrm2et~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm2e.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 3 perto = 3 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrm2e~ botao = ~uvrm2et~ END
+  SAY NAME2 ~Martelo de Arremesso de Eletricidade +2~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d3+3
+Dano (arremessado): 1d4+3, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~bdiham04~ para = ~uvrm3f~ END
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~bdtham04~ para = ~uvrm3ft~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm3f.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 4 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrm3f~ botao = ~uvrm3ft~ END
+  SAY NAME2 ~Martelo de Arremesso de Fogo +3~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d3+4
+Dano (arremessado): 1d4+4, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~bdiham04~ para = ~uvrm3g~ END
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~bdtham04~ para = ~uvrm3gt~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm3g.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 4 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrm3g~ botao = ~uvrm3gt~ END
+  SAY NAME2 ~Martelo de Arremesso de Gelo +3~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d3+4
+Dano (arremessado): 1d4+4, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~bdiham04~ para = ~uvrm3a~ END
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~bdtham04~ para = ~uvrm3at~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm3a.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 4 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrm3a~ botao = ~uvrm3at~ END
+  SAY NAME2 ~Martelo de Arremesso de Ácido +3~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d3+4
+Dano (arremessado): 1d4+4, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~bdiham04~ para = ~uvrm3e~ END
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~bdtham04~ para = ~uvrm3et~ END
+COPY_EXISTING ~uvhamm2.itm~ ~override/uvrm3e.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 4 perto = 4 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrm3e~ botao = ~uvrm3et~ END
+  SAY NAME2 ~Martelo de Arremesso de Eletricidade +3~
+  SAY DESC ~Um martelo de cabeça compacta, equilibrado para o arremesso. A cabeça estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d3+4
+Dano (arremessado): 1d4+4, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Esmagamento
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 2
+Tipo de Proficiência: Martelo de Guerra
+Tipo: Uma mão
+Requer:
+ 6 Força
+
+Peso: 1~
+
+LAF uv_pinta INT_VAR r = 125 g = 185 b = 215 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl3~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl3.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 30 saber = 40 voo = 3 perto = 3 lamina = 17 cabo = 57 STR_VAR icone = ~uvrl3~ botao = ~uvrl3~ END
+  SAY NAME2 ~Azagaia +3~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta leva um encantamento forte, que poucos ferreiros sabem repetir.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+3
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 240 g = 180 b = 80 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl4~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl4.itm~
+  LPF uv_arremesso INT_VAR enc = 4 preco = 52 saber = 50 voo = 4 perto = 4 lamina = 99 cabo = 92 STR_VAR icone = ~uvrl4~ botao = ~uvrl4~ END
+  SAY NAME2 ~Azagaia +4~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta leva um encantamento raro, que fere até criaturas que quase nenhuma arma alcança.
+
+ESTATÍSTICAS:
+
+PACA0: +4
+Dano (corpo a corpo): 1d6+4
+Dano (arremessado): 1d6+4
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~isper04~ para = ~uvrl1f~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl1f.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrl1f~ botao = ~uvrl1f~ END
+  SAY NAME2 ~Azagaia de Fogo +1~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d6+1
+Dano (arremessado): 1d6+1, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~isper04~ para = ~uvrl1g~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl1g.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrl1g~ botao = ~uvrl1g~ END
+  SAY NAME2 ~Azagaia de Gelo +1~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d6+1
+Dano (arremessado): 1d6+1, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 45 STR_VAR de = ~isper04~ para = ~uvrl1a~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl1a.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrl1a~ botao = ~uvrl1a~ END
+  SAY NAME2 ~Azagaia de Ácido +1~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d6+1
+Dano (arremessado): 1d6+1, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 45 STR_VAR de = ~isper04~ para = ~uvrl1e~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl1e.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 22 saber = 10 voo = 1 perto = 1 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrl1e~ botao = ~uvrl1e~ END
+  SAY NAME2 ~Azagaia de Eletricidade +1~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano (corpo a corpo): 1d6+1
+Dano (arremessado): 1d6+1, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~isper04~ para = ~uvrl2f~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl2f.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrl2f~ botao = ~uvrl2f~ END
+  SAY NAME2 ~Azagaia de Fogo +2~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+2, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~isper04~ para = ~uvrl2g~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl2g.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrl2g~ botao = ~uvrl2g~ END
+  SAY NAME2 ~Azagaia de Gelo +2~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+2, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~isper04~ para = ~uvrl2a~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl2a.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrl2a~ botao = ~uvrl2a~ END
+  SAY NAME2 ~Azagaia de Ácido +2~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+2, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~isper04~ para = ~uvrl2e~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl2e.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 30 saber = 20 voo = 2 perto = 2 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrl2e~ botao = ~uvrl2e~ END
+  SAY NAME2 ~Azagaia de Eletricidade +2~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano (corpo a corpo): 1d6+2
+Dano (arremessado): 1d6+2, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl3f~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl3f.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 216 cabo = 0 dano = 524288 STR_VAR icone = ~uvrl3f~ botao = ~uvrl3f~ END
+  SAY NAME2 ~Azagaia de Fogo +3~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+3, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl3g~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl3g.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 68 cabo = 0 dano = 131072 STR_VAR icone = ~uvrl3g~ botao = ~uvrl3g~ END
+  SAY NAME2 ~Azagaia de Gelo +3~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+3, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl3a~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl3a.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 69 cabo = 0 dano = 65536 STR_VAR icone = ~uvrl3a~ botao = ~uvrl3a~ END
+  SAY NAME2 ~Azagaia de Ácido +3~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+3, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~isper04~ para = ~uvrl3e~ END
+COPY_EXISTING ~uvsper2.itm~ ~override/uvrl3e.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 52 saber = 40 voo = 3 perto = 3 lamina = 151 cabo = 0 dano = 262144 STR_VAR icone = ~uvrl3e~ botao = ~uvrl3e~ END
+  SAY NAME2 ~Azagaia de Eletricidade +3~
+  SAY DESC ~Uma lança curta e leve, feita para ser arremessada, mas que também serve no corpo a corpo. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano (corpo a corpo): 1d6+3
+Dano (arremessado): 1d6+3, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano (corpo a corpo): Perfuração
+Tipo de Dano (arremessado): Projétil
+Fator de Velocidade: 6
+Tipo de Proficiência: Lança
+Tipo: Uma mão
+Requer:
+ 5 Força
+
+Peso: 5~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 45 STR_VAR de = ~idart02~ para = ~uvrd1e~ END
+COPY_EXISTING ~dart02.itm~ ~override/uvrd1e.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 10 saber = 10 voo = 1 perto = 1 lamina = 151 cabo = 48 dano = 262144 STR_VAR icone = ~uvrd1e~ botao = ~uvrd1e~ END
+  SAY NAME2 ~Dardo de Eletricidade +1~
+  SAY DESC ~Um dardo pequeno, com penas curtas, fácil de esconder na manga. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano: 1d3+1, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Dardo
+Tipo: Uma mão
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~idart02~ para = ~uvrd2f~ END
+COPY_EXISTING ~dart02.itm~ ~override/uvrd2f.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 lamina = 216 cabo = 48 dano = 524288 STR_VAR icone = ~uvrd2f~ botao = ~uvrd2f~ END
+  SAY NAME2 ~Dardo de Fogo +2~
+  SAY DESC ~Um dardo pequeno, com penas curtas, fácil de esconder na manga. A ponta guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d3+2, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Dardo
+Tipo: Uma mão
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~idart02~ para = ~uvrd2g~ END
+COPY_EXISTING ~dart02.itm~ ~override/uvrd2g.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 lamina = 68 cabo = 48 dano = 131072 STR_VAR icone = ~uvrd2g~ botao = ~uvrd2g~ END
+  SAY NAME2 ~Dardo de Gelo +2~
+  SAY DESC ~Um dardo pequeno, com penas curtas, fácil de esconder na manga. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d3+2, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Dardo
+Tipo: Uma mão
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~idart02~ para = ~uvrd2a~ END
+COPY_EXISTING ~dart02.itm~ ~override/uvrd2a.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 lamina = 69 cabo = 48 dano = 65536 STR_VAR icone = ~uvrd2a~ botao = ~uvrd2a~ END
+  SAY NAME2 ~Dardo de Ácido +2~
+  SAY DESC ~Um dardo pequeno, com penas curtas, fácil de esconder na manga. A ponta foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d3+2, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Dardo
+Tipo: Uma mão
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~idart02~ para = ~uvrd2e~ END
+COPY_EXISTING ~dart02.itm~ ~override/uvrd2e.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 lamina = 151 cabo = 48 dano = 262144 STR_VAR icone = ~uvrd2e~ botao = ~uvrd2e~ END
+  SAY NAME2 ~Dardo de Eletricidade +2~
+  SAY DESC ~Um dardo pequeno, com penas curtas, fácil de esconder na manga. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d3+2, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Dardo
+Tipo: Uma mão
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~idart02~ para = ~uvrd3f~ END
+COPY_EXISTING ~dart02.itm~ ~override/uvrd3f.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 lamina = 216 cabo = 48 dano = 524288 STR_VAR icone = ~uvrd3f~ botao = ~uvrd3f~ END
+  SAY NAME2 ~Dardo de Fogo +3~
+  SAY DESC ~Um dardo pequeno, com penas curtas, fácil de esconder na manga. A ponta guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d3+3, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Dardo
+Tipo: Uma mão
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~idart02~ para = ~uvrd3g~ END
+COPY_EXISTING ~dart02.itm~ ~override/uvrd3g.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 lamina = 68 cabo = 48 dano = 131072 STR_VAR icone = ~uvrd3g~ botao = ~uvrd3g~ END
+  SAY NAME2 ~Dardo de Gelo +3~
+  SAY DESC ~Um dardo pequeno, com penas curtas, fácil de esconder na manga. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d3+3, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Dardo
+Tipo: Uma mão
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~idart02~ para = ~uvrd3a~ END
+COPY_EXISTING ~dart02.itm~ ~override/uvrd3a.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 lamina = 69 cabo = 48 dano = 65536 STR_VAR icone = ~uvrd3a~ botao = ~uvrd3a~ END
+  SAY NAME2 ~Dardo de Ácido +3~
+  SAY DESC ~Um dardo pequeno, com penas curtas, fácil de esconder na manga. A ponta foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d3+3, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Dardo
+Tipo: Uma mão
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~idart02~ para = ~uvrd3e~ END
+COPY_EXISTING ~dart02.itm~ ~override/uvrd3e.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 lamina = 151 cabo = 48 dano = 262144 STR_VAR icone = ~uvrd3e~ botao = ~uvrd3e~ END
+  SAY NAME2 ~Dardo de Eletricidade +3~
+  SAY DESC ~Um dardo pequeno, com penas curtas, fácil de esconder na manga. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d3+3, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Fator de Velocidade: 1
+Tipo de Proficiência: Dardo
+Tipo: Uma mão
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~ibull02~ para = ~uvrb2g~ END
+COPY_EXISTING ~bull02.itm~ ~override/uvrb2g.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 3 perto = 2 dano = 131072 tiro = 17 STR_VAR icone = ~uvrb2g~ botao = ~uvrb2g~ END
+  SAY NAME2 ~Bala de Gelo +2~
+  SAY DESC ~Uma bala de chumbo polida, feita para a funda. A superfície está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d4+3, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Funda
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~ibull02~ para = ~uvrb2a~ END
+COPY_EXISTING ~bull02.itm~ ~override/uvrb2a.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 3 perto = 2 dano = 65536 tiro = 17 STR_VAR icone = ~uvrb2a~ botao = ~uvrb2a~ END
+  SAY NAME2 ~Bala de Ácido +2~
+  SAY DESC ~Uma bala de chumbo polida, feita para a funda. A superfície foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d4+3, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Funda
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~ibull02~ para = ~uvrb2e~ END
+COPY_EXISTING ~bull02.itm~ ~override/uvrb2e.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 3 perto = 2 dano = 262144 tiro = 17 STR_VAR icone = ~uvrb2e~ botao = ~uvrb2e~ END
+  SAY NAME2 ~Bala de Eletricidade +2~
+  SAY DESC ~Uma bala de chumbo polida, feita para a funda. A superfície estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d4+3, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Funda
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~ibull02~ para = ~uvrb3f~ END
+COPY_EXISTING ~bull02.itm~ ~override/uvrb3f.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 4 perto = 3 dano = 524288 tiro = 17 STR_VAR icone = ~uvrb3f~ botao = ~uvrb3f~ END
+  SAY NAME2 ~Bala de Fogo +3~
+  SAY DESC ~Uma bala de chumbo polida, feita para a funda. A superfície guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d4+4, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Funda
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~ibull02~ para = ~uvrb3g~ END
+COPY_EXISTING ~bull02.itm~ ~override/uvrb3g.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 4 perto = 3 dano = 131072 tiro = 17 STR_VAR icone = ~uvrb3g~ botao = ~uvrb3g~ END
+  SAY NAME2 ~Bala de Gelo +3~
+  SAY DESC ~Uma bala de chumbo polida, feita para a funda. A superfície está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d4+4, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Funda
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~ibull02~ para = ~uvrb3a~ END
+COPY_EXISTING ~bull02.itm~ ~override/uvrb3a.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 4 perto = 3 dano = 65536 tiro = 17 STR_VAR icone = ~uvrb3a~ botao = ~uvrb3a~ END
+  SAY NAME2 ~Bala de Ácido +3~
+  SAY DESC ~Uma bala de chumbo polida, feita para a funda. A superfície foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d4+4, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Funda
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~ibull02~ para = ~uvrb3e~ END
+COPY_EXISTING ~bull02.itm~ ~override/uvrb3e.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 4 perto = 3 dano = 262144 tiro = 17 STR_VAR icone = ~uvrb3e~ botao = ~uvrb3e~ END
+  SAY NAME2 ~Bala de Eletricidade +3~
+  SAY DESC ~Uma bala de chumbo polida, feita para a funda. A superfície estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d4+4, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Funda
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 45 STR_VAR de = ~iarow02~ para = ~uvrf1f~ END
+COPY_EXISTING ~arow02.itm~ ~override/uvrf1f.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 15 saber = 10 voo = 1 perto = 1 dano = 524288 tiro = $uv_flecha(~fogo~) STR_VAR icone = ~uvrf1f~ botao = ~uvrf1f~ END
+  SAY NAME2 ~Flecha de Fogo +1~
+  SAY DESC ~Uma flecha de haste reta e penas bem aparadas. A ponta guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano: 1d6+1, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Arco
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 45 STR_VAR de = ~iarow02~ para = ~uvrf1g~ END
+COPY_EXISTING ~arow02.itm~ ~override/uvrf1g.itm~
+  LPF uv_arremesso INT_VAR enc = 1 preco = 15 saber = 10 voo = 1 perto = 1 dano = 131072 tiro = $uv_flecha(~frio~) STR_VAR icone = ~uvrf1g~ botao = ~uvrf1g~ END
+  SAY NAME2 ~Flecha de Gelo +1~
+  SAY DESC ~Uma flecha de haste reta e penas bem aparadas. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +1
+Dano: 1d6+1, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Arco
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~iarow02~ para = ~uvrf2g~ END
+COPY_EXISTING ~arow02.itm~ ~override/uvrf2g.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 dano = 131072 tiro = $uv_flecha(~frio~) STR_VAR icone = ~uvrf2g~ botao = ~uvrf2g~ END
+  SAY NAME2 ~Flecha de Gelo +2~
+  SAY DESC ~Uma flecha de haste reta e penas bem aparadas. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d6+2, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Arco
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~iarow02~ para = ~uvrf2a~ END
+COPY_EXISTING ~arow02.itm~ ~override/uvrf2a.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 dano = 65536 tiro = $uv_flecha(~acido~) STR_VAR icone = ~uvrf2a~ botao = ~uvrf2a~ END
+  SAY NAME2 ~Flecha Ácida +2~
+  SAY DESC ~Uma flecha de haste reta e penas bem aparadas. A ponta foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d6+2, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Arco
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~iarow02~ para = ~uvrf2e~ END
+COPY_EXISTING ~arow02.itm~ ~override/uvrf2e.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 dano = 262144 tiro = 2 STR_VAR icone = ~uvrf2e~ botao = ~uvrf2e~ END
+  SAY NAME2 ~Flecha de Eletricidade +2~
+  SAY DESC ~Uma flecha de haste reta e penas bem aparadas. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d6+2, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Arco
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~iarow02~ para = ~uvrf3f~ END
+COPY_EXISTING ~arow02.itm~ ~override/uvrf3f.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 dano = 524288 tiro = $uv_flecha(~fogo~) STR_VAR icone = ~uvrf3f~ botao = ~uvrf3f~ END
+  SAY NAME2 ~Flecha de Fogo +3~
+  SAY DESC ~Uma flecha de haste reta e penas bem aparadas. A ponta guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d6+3, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Arco
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~iarow02~ para = ~uvrf3g~ END
+COPY_EXISTING ~arow02.itm~ ~override/uvrf3g.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 dano = 131072 tiro = $uv_flecha(~frio~) STR_VAR icone = ~uvrf3g~ botao = ~uvrf3g~ END
+  SAY NAME2 ~Flecha de Gelo +3~
+  SAY DESC ~Uma flecha de haste reta e penas bem aparadas. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d6+3, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Arco
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~iarow02~ para = ~uvrf3a~ END
+COPY_EXISTING ~arow02.itm~ ~override/uvrf3a.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 dano = 65536 tiro = $uv_flecha(~acido~) STR_VAR icone = ~uvrf3a~ botao = ~uvrf3a~ END
+  SAY NAME2 ~Flecha Ácida +3~
+  SAY DESC ~Uma flecha de haste reta e penas bem aparadas. A ponta foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d6+3, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Arco
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~iarow02~ para = ~uvrf3e~ END
+COPY_EXISTING ~arow02.itm~ ~override/uvrf3e.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 dano = 262144 tiro = 2 STR_VAR icone = ~uvrf3e~ botao = ~uvrf3e~ END
+  SAY NAME2 ~Flecha de Eletricidade +3~
+  SAY DESC ~Uma flecha de haste reta e penas bem aparadas. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d6+3, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Arco
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 65 STR_VAR de = ~ibolt02~ para = ~uvrv2f~ END
+COPY_EXISTING ~bolt02.itm~ ~override/uvrv2f.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 dano = 524288 tiro = 12 STR_VAR icone = ~uvrv2f~ botao = ~uvrv2f~ END
+  SAY NAME2 ~Seta de Fogo +2~
+  SAY DESC ~Uma seta curta e pesada, feita para a besta. A ponta guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d8+2, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Besta
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 65 STR_VAR de = ~ibolt02~ para = ~uvrv2g~ END
+COPY_EXISTING ~bolt02.itm~ ~override/uvrv2g.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 dano = 131072 tiro = 12 STR_VAR icone = ~uvrv2g~ botao = ~uvrv2g~ END
+  SAY NAME2 ~Seta de Gelo +2~
+  SAY DESC ~Uma seta curta e pesada, feita para a besta. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d8+2, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Besta
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 65 STR_VAR de = ~ibolt02~ para = ~uvrv2a~ END
+COPY_EXISTING ~bolt02.itm~ ~override/uvrv2a.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 dano = 65536 tiro = 12 STR_VAR icone = ~uvrv2a~ botao = ~uvrv2a~ END
+  SAY NAME2 ~Seta de Ácido +2~
+  SAY DESC ~Uma seta curta e pesada, feita para a besta. A ponta foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d8+2, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Besta
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 65 STR_VAR de = ~ibolt02~ para = ~uvrv2e~ END
+COPY_EXISTING ~bolt02.itm~ ~override/uvrv2e.itm~
+  LPF uv_arremesso INT_VAR enc = 2 preco = 25 saber = 20 voo = 2 perto = 2 dano = 262144 tiro = 12 STR_VAR icone = ~uvrv2e~ botao = ~uvrv2e~ END
+  SAY NAME2 ~Seta de Eletricidade +2~
+  SAY DESC ~Uma seta curta e pesada, feita para a besta. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +2
+Dano: 1d8+2, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Besta
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 255 g = 105 b = 25 forca = 85 STR_VAR de = ~ibolt02~ para = ~uvrv3f~ END
+COPY_EXISTING ~bolt02.itm~ ~override/uvrv3f.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 dano = 524288 tiro = 12 STR_VAR icone = ~uvrv3f~ botao = ~uvrv3f~ END
+  SAY NAME2 ~Seta de Fogo +3~
+  SAY DESC ~Uma seta curta e pesada, feita para a besta. A ponta guarda uma brasa que não se apaga e se abre em chamas quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d8+3, +1d6 de dano de fogo (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Besta
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 105 g = 200 b = 255 forca = 85 STR_VAR de = ~ibolt02~ para = ~uvrv3g~ END
+COPY_EXISTING ~bolt02.itm~ ~override/uvrv3g.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 dano = 131072 tiro = 12 STR_VAR icone = ~uvrv3g~ botao = ~uvrv3g~ END
+  SAY NAME2 ~Seta de Gelo +3~
+  SAY DESC ~Uma seta curta e pesada, feita para a besta. A ponta está sempre coberta de geada, e o frio se solta quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d8+3, +1d6 de dano de frio (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Besta
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 110 g = 225 b = 60 forca = 85 STR_VAR de = ~ibolt02~ para = ~uvrv3a~ END
+COPY_EXISTING ~bolt02.itm~ ~override/uvrv3a.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 dano = 65536 tiro = 12 STR_VAR icone = ~uvrv3a~ botao = ~uvrv3a~ END
+  SAY NAME2 ~Seta de Ácido +3~
+  SAY DESC ~Uma seta curta e pesada, feita para a besta. A ponta foi temperada num ácido que só corrói o alvo, e que escorre quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d8+3, +1d6 de dano de ácido (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Besta
+
+Peso: 0~
+
+LAF uv_pinta INT_VAR r = 190 g = 140 b = 255 forca = 85 STR_VAR de = ~ibolt02~ para = ~uvrv3e~ END
+COPY_EXISTING ~bolt02.itm~ ~override/uvrv3e.itm~
+  LPF uv_arremesso INT_VAR enc = 3 preco = 35 saber = 40 voo = 3 perto = 3 dano = 262144 tiro = 12 STR_VAR icone = ~uvrv3e~ botao = ~uvrv3e~ END
+  SAY NAME2 ~Seta de Eletricidade +3~
+  SAY DESC ~Uma seta curta e pesada, feita para a besta. A ponta estala de leve ao toque, e descarrega o raio que guarda quando acerta depois do voo.
+
+ESTATÍSTICAS:
+
+PACA0: +3
+Dano: 1d8+3, +1d6 de dano de eletricidade (Salvamento contra Feitiço anula o efeito)
+Tipo de Dano: Projétil
+Lançador: Besta
+
+Peso: 0~
+
+// preco dos que ja existiam, na mesma escada
+COPY_EXISTING ~uvdagg2.itm~ ~override~ WRITE_LONG 0x34 22 BUT_ONLY
+COPY_EXISTING ~uvaxe2.itm~ ~override~ WRITE_LONG 0x34 22 BUT_ONLY
+COPY_EXISTING ~uvhamm2.itm~ ~override~ WRITE_LONG 0x34 22 BUT_ONLY
+COPY_EXISTING ~uvsper2.itm~ ~override~ WRITE_LONG 0x34 22 BUT_ONLY
+COPY_EXISTING ~z0hamt05.itm~ ~override~ WRITE_LONG 0x34 30 BUT_ONLY
+COPY_EXISTING ~z0hamt06.itm~ ~override~ WRITE_LONG 0x34 52 BUT_ONLY
+COPY_EXISTING ~z0dart91.itm~ ~override~ WRITE_LONG 0x34 35 BUT_ONLY
+COPY_EXISTING ~z0bull96.itm~ ~override~ WRITE_LONG 0x34 15 BUT_ONLY
+COPY_EXISTING ~z0arow99.itm~ ~override~ WRITE_LONG 0x34 15 BUT_ONLY
+COPY_EXISTING ~z0bolt05.itm~ ~override~ WRITE_LONG 0x34 15 BUT_ONLY
+COPY_EXISTING ~z0bolt96.itm~ ~override~ WRITE_LONG 0x34 15 BUT_ONLY
+
+// o nome dos dois ataques (arremessar, de perto) na tela; os cinco do componente 100 tambem estavam sem
+COPY_EXISTING ~tooltip.2da~ ~override~
+  PATCH_FOR_EACH uv_l IN
+    ~uvra3 bddagg04~
+    ~uvra4 bddagg04~
+    ~uvra1f bddagg04~
+    ~uvra1g bddagg04~
+    ~uvra1a bddagg04~
+    ~uvra1e bddagg04~
+    ~uvra2f bddagg04~
+    ~uvra2g bddagg04~
+    ~uvra2a bddagg04~
+    ~uvra2e bddagg04~
+    ~uvra3f bddagg04~
+    ~uvra3g bddagg04~
+    ~uvra3a bddagg04~
+    ~uvra3e bddagg04~
+    ~uvrx3 bdax1h04~
+    ~uvrx4 bdax1h04~
+    ~uvrx1f bdax1h04~
+    ~uvrx1g bdax1h04~
+    ~uvrx1a bdax1h04~
+    ~uvrx1e bdax1h04~
+    ~uvrx2f bdax1h04~
+    ~uvrx2g bdax1h04~
+    ~uvrx2a bdax1h04~
+    ~uvrx2e bdax1h04~
+    ~uvrx3f bdax1h04~
+    ~uvrx3g bdax1h04~
+    ~uvrx3a bdax1h04~
+    ~uvrx3e bdax1h04~
+    ~uvrm1f bdhamm04~
+    ~uvrm1g bdhamm04~
+    ~uvrm1a bdhamm04~
+    ~uvrm1e bdhamm04~
+    ~uvrm2f bdhamm04~
+    ~uvrm2g bdhamm04~
+    ~uvrm2a bdhamm04~
+    ~uvrm2e bdhamm04~
+    ~uvrm3f bdhamm04~
+    ~uvrm3g bdhamm04~
+    ~uvrm3a bdhamm04~
+    ~uvrm3e bdhamm04~
+    ~uvrl3 sper04~
+    ~uvrl4 sper04~
+    ~uvrl1f sper04~
+    ~uvrl1g sper04~
+    ~uvrl1a sper04~
+    ~uvrl1e sper04~
+    ~uvrl2f sper04~
+    ~uvrl2g sper04~
+    ~uvrl2a sper04~
+    ~uvrl2e sper04~
+    ~uvrl3f sper04~
+    ~uvrl3g sper04~
+    ~uvrl3a sper04~
+    ~uvrl3e sper04~
+    ~uvdagg2 bddagg04~
+    ~uvaxe2 bdax1h04~
+    ~uvhamm2 bdhamm04~
+    ~uvsper1 sper04~
+    ~uvsper2 sper04~
+  BEGIN
+    INNER_PATCH_SAVE uv_c ~%uv_l%~ BEGIN REPLACE_TEXTUALLY EVALUATE_REGEXP ~ .*~ ~~ END
+    INNER_PATCH_SAVE uv_m ~%uv_l%~ BEGIN REPLACE_TEXTUALLY EVALUATE_REGEXP ~^[^ ]* ~ ~~ END
+    COUNT_REGEXP_INSTANCES ~^%uv_c%[ %TAB%]~ uv_ja
+    PATCH_IF uv_ja = 0 BEGIN
+      COUNT_REGEXP_INSTANCES ~^%uv_m%[ %TAB%]~ uv_ha
+      PATCH_IF uv_ha != 1 BEGIN PATCH_FAIL ~tooltip.2da: %uv_m% aparece %uv_ha% vezes~ END
+      REPLACE_TEXTUALLY EVALUATE_REGEXP ~^\(%uv_m%\)\([ %TAB%].*\)$~ ~\1\2%WNL%%uv_c%\2~
+    END
+  END
+BUT_ONLY
+
+ACTION_FOR_EACH uv_s IN 11deird arled bernard bernard2 bernard3 bernard4 ppstor01 ribald2 shop03 trgeni01 trmer04 trthf02 udduer02 udsvir05 uhmer01 BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 ax1h04 bdax1h04 bdhamm03 bdhamm04 sper04 uvsper1 BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 bull01 bull02 arow01 arow02 bolt01 bolt02 BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN 11elytha 41zack1 41zack2 51dragu bshop01 gorch hendak lehtinan slshop02 trcar04 udduer01 BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 uvdagg2 ax1h04 bdax1h04 uvaxe2 bdhamm03 bdhamm04 uvhamm2 sper04 uvsper1 uvsper2 uvra2f uvra2g uvra2a uvra2e uvrx2f uvrx2g uvrx2a uvrx2e uvrm2f uvrm2g uvrm2a uvrm2e uvrl2f uvrl2g uvrl2a uvrl2e BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 ohdart50 bull01 bull02 bull03 arow01 arow02 arow11 bolt01 bolt02 bolt06 uvrd2f uvrd2g uvrd2a uvrd2e ubull4a uvrb2g uvrb2a uvrb2e arow08 uvrf2g uvrf2a uvrf2e uvrv2f uvrv2g uvrv2a uvrv2e BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN 20arte 50nym2 50tahvo 53heggr 53wode 60sheemi 61raksha 63riki bernard5 bernard6 dmark1 jayes slshop01 trmer02 trmer04a uddrow23 wmart1 wmart2 BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 uvdagg2 uvra3 ax1h04 bdax1h04 uvaxe2 uvrx3 bdhamm03 bdhamm04 uvhamm2 z0hamt05 sper04 uvsper1 uvsper2 uvrl3 uvra2f uvra2g uvra2a uvra2e uvrx2f uvrx2g uvrx2a uvrx2e uvrm2f uvrm2g uvrm2a uvrm2e uvrl2f uvrl2g uvrl2a uvrl2e BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 ohdart50 ohdart51 bull01 bull02 bull03 bull05 arow01 arow02 arow11 arow15 bolt01 bolt02 bolt06 bolt09 uvrd2f uvrd2g uvrd2a uvrd2e ubull4a uvrb2g uvrb2a uvrb2e arow08 uvrf2g uvrf2a uvrf2e uvrv2f uvrv2g uvrv2a uvrv2e BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN amsmug01 hgkar01 BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 uvdagg2 uvra3 ax1h04 bdax1h04 uvaxe2 uvrx3 bdhamm03 bdhamm04 uvhamm2 z0hamt05 sper04 uvsper1 uvsper2 uvrl3 uvra3f uvra3g uvra3a uvra3e uvrx3f uvrx3g uvrx3a uvrx3e uvrm3f uvrm3g uvrm3a uvrm3e uvrl3f uvrl3g uvrl3a uvrl3e BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 ohdart50 ohdart51 bull01 bull02 bull03 bull05 arow01 arow02 arow11 arow15 bolt01 bolt02 bolt06 bolt09 uvrd3f uvrd3g uvrd3a uvrd3e uvrb3f uvrb3g uvrb3a uvrb3e uvrf3f uvrf3g uvrf3a uvrf3e uvrv3f uvrv3g uvrv3a uvrv3e BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN amsmug02 sarbar01 BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 uvdagg2 uvra3 uvra4 ax1h04 bdax1h04 uvaxe2 uvrx3 uvrx4 bdhamm03 bdhamm04 uvhamm2 z0hamt05 z0hamt06 sper04 uvsper1 uvsper2 uvrl3 uvrl4 uvra3f uvra3g uvra3a uvra3e uvrx3f uvrx3g uvrx3a uvrx3e uvrm3f uvrm3g uvrm3a uvrm3e uvrl3f uvrl3g uvrl3a uvrl3e BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 ohdart50 ohdart51 z0dart91 bull01 bull02 bull03 bull05 bull06 arow01 arow02 arow11 arow15 oharow50 bolt01 bolt02 bolt06 bolt09 ohbolt50 uvrd3f uvrd3g uvrd3a uvrd3e uvrb3f uvrb3g uvrb3a uvrb3e uvrf3f uvrf3g uvrf3a uvrf3e uvrv3f uvrv3g uvrv3a uvrv3e BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN bdbelega ehpomab emmeric kugerth BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 ax1h04 bdax1h04 bdhamm03 bdhamm04 sper04 uvsper1 uvra1f uvra1g uvra1a uvra1e uvrx1f uvrx1g uvrx1a uvrx1e uvrm1f uvrm1g uvrm1a uvrm1e uvrl1f uvrl1g uvrl1a uvrl1e BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 bull01 bull02 arow01 arow02 bolt01 bolt02 dart09 dart10 dart11 uvrd1e bull07 bull08 z0bull96 bull09 uvrf1f uvrf1g arow04 z0arow99 bdbolt01 bdbolt02 z0bolt96 z0bolt05 BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN bdherod bdjegg01 bdwaizah ohbsdwm ohngduke ohnsdwm shlehlan BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 uvdagg2 ax1h04 bdax1h04 uvaxe2 bdhamm03 bdhamm04 uvhamm2 sper04 uvsper1 uvsper2 uvra1f uvra1g uvra1a uvra1e uvra2f uvra2g uvra2a uvra2e uvrx1f uvrx1g uvrx1a uvrx1e uvrx2f uvrx2g uvrx2a uvrx2e uvrm1f uvrm1g uvrm1a uvrm1e uvrm2f uvrm2g uvrm2a uvrm2e uvrl1f uvrl1g uvrl1a uvrl1e uvrl2f uvrl2g uvrl2a uvrl2e BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 ohdart50 bull01 bull02 bull03 arow01 arow02 arow11 bolt01 bolt02 bolt06 dart09 dart10 dart11 uvrd1e uvrd2f uvrd2g uvrd2a uvrd2e bull07 bull08 z0bull96 bull09 ubull4a uvrb2g uvrb2a uvrb2e uvrf1f uvrf1g arow04 z0arow99 arow08 uvrf2g uvrf2a uvrf2e bdbolt01 bdbolt02 z0bolt96 z0bolt05 uvrv2f uvrv2g uvrv2a uvrv2e BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN 10guthe ambar01 bdjegg02 binnkeep bmthief bpdevl01 bpmagd01 bpthar01 bshop02 dmark dshop01 dshop02 inn2616 inn3304 merchant ohdsumm shop01 shop04 shop05 shop06 shop07 shthstor sto1112 sto1116 sto1302 sto1320 sto2606 sto4803 sto4908 sto4909 tav0810 trmer01 trmer03 uhmer02 wallace wallace2 BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 ax1h04 bdhamm03 sper04 BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 bull01 arow01 bolt01 BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN bpdevl02 bpdevl03 bpmagd02 bpmagd03 bpthar02 bpthar03 erdane frien2 frien3 friend inn3351 st24803 st34803 sto1117 sto3201 sto4907 stoblack stocheap stosilen taeru2 taeru3 taerum ulgoth BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 ax1h04 bdax1h04 bdhamm03 bdhamm04 sper04 uvsper1 uvra1f uvra1g uvra1a uvrx1f uvrx1g uvrx1a uvrm1f uvrm1g uvrm1a uvrl1f uvrl1g uvrl1a BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 bull01 bull02 arow01 arow02 bolt01 bolt02 dart09 dart10 dart11 bull07 bull08 z0bull96 uvrf1f uvrf1g arow04 bdbolt01 bdbolt02 z0bolt96 BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN hobart kusmith ldd_nym tiernon BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN uvra3 uvrx3 z0hamt05 uvrl3 BEGIN LPF uv_vender INT_VAR lote = 10 estoque = 2 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 uvdagg2 ax1h04 bdax1h04 uvaxe2 bdhamm03 bdhamm04 uvhamm2 sper04 uvsper1 uvsper2 uvra1f uvra1g uvra1a uvra1e uvra2f uvra2g uvra2a uvra2e uvrx1f uvrx1g uvrx1a uvrx1e uvrx2f uvrx2g uvrx2a uvrx2e uvrm1f uvrm1g uvrm1a uvrm1e uvrm2f uvrm2g uvrm2a uvrm2e uvrl1f uvrl1g uvrl1a uvrl1e uvrl2f uvrl2g uvrl2a uvrl2e BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN ohdart51 bull05 arow15 bolt09 BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 2 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 ohdart50 bull01 bull02 bull03 arow01 arow02 arow11 bolt01 bolt02 bolt06 dart09 dart10 dart11 uvrd1e uvrd2f uvrd2g uvrd2a uvrd2e bull07 bull08 z0bull96 bull09 ubull4a uvrb2g uvrb2a uvrb2e uvrf1f uvrf1g arow04 z0arow99 arow08 uvrf2g uvrf2a uvrf2e bdbolt01 bdbolt02 z0bolt96 z0bolt05 uvrv2f uvrv2g uvrv2a uvrv2e BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_s IN ribald ribald3 BEGIN
+  COPY_EXISTING ~%uv_s%.sto~ ~override~
+    PATCH_FOR_EACH item IN bow01 bow03 bow05 xbow01 xbow04 slng01 BEGIN LPF uv_vender INT_VAR lote = 1 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN uvra4 uvrx4 z0hamt06 uvrl4 BEGIN LPF uv_vender INT_VAR lote = 10 estoque = 2 STR_VAR item END END
+    PATCH_FOR_EACH item IN dagg05 bddagg04 uvdagg2 uvra3 ax1h04 bdax1h04 uvaxe2 uvrx3 bdhamm03 bdhamm04 uvhamm2 z0hamt05 sper04 uvsper1 uvsper2 uvrl3 uvra2f uvra2g uvra2a uvra2e uvrx2f uvrx2g uvrx2a uvrx2e uvrm2f uvrm2g uvrm2a uvrm2e uvrl2f uvrl2g uvrl2a uvrl2e BEGIN LPF uv_vender INT_VAR lote = 10 infinito = 1 STR_VAR item END END
+    PATCH_FOR_EACH item IN z0dart91 bull06 oharow50 ohbolt50 BEGIN LPF uv_vender INT_VAR lote = 20 estoque = 2 STR_VAR item END END
+    PATCH_FOR_EACH item IN dart01 dart02 ohdart50 ohdart51 bull01 bull02 bull03 bull05 arow01 arow02 arow11 arow15 bolt01 bolt02 bolt06 bolt09 uvrd2f uvrd2g uvrd2a uvrd2e ubull4a uvrb2g uvrb2a uvrb2e arow08 uvrf2g uvrf2a uvrf2e uvrv2f uvrv2g uvrv2a uvrv2e BEGIN LPF uv_vender INT_VAR lote = 20 infinito = 1 STR_VAR item END END
+  BUT_ONLY
+END

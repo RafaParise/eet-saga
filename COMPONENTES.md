@@ -166,3 +166,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1960 | A Neera convidada volta a conversar e continua convidada depois de morrer, para o templo poder trazê-la |
 | 1970 | O que ficou no Vale do Vento Gelado aparece à venda no resto da saga, em lojas certas e com a história de como saiu do Norte |
 | 1980 | Os oito martelos de arremesso do Icewind Dale 2 voam como martelos, na cor da mão, sem ferir os companheiros nem escurecer a área |
+| 2000 | Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga |

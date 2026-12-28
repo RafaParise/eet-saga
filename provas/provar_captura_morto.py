@@ -74,6 +74,10 @@ def main(argv):
         return 2
     cap.fases = fases
     cap.main([*argv, "--base", str(ida.BASE), "--equipe", str(ida.equipe())])  # joga; a comparacao dela e de convidado vivo, a daqui e outra
+    registro = Path(pastas[1]) / "partida" / "jogo.log"
+    if not registro.is_file():
+        print(f"SEM PROVA: não há jogo.log em {registro.parent}")
+        return 2
     s = [cap.v.ultimo(Path(pastas[1]) / "partida" / n) for n in cap.PARADAS]
     if not all(s):
         print("SEM PROVA: a partida nao gravou os dois saves")

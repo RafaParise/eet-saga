@@ -6,7 +6,7 @@ Encantamento = o do item (0x60); elemento = dano (efeito 12) que o ataque a dist
 Uso: python3 ferramentas/arremesso_variantes.py JOGO [--itens] [--conferir]     (~6 s)
   --itens     lista cada item de cada tipo, com variante e onde se vende
   --inimigos  P300: que encantamento fere os inimigos de cada jogo (efeito 120, na ficha e no que vestem)
-  --conferir  P299: saida 1 se algum jogo nao vende sem fim o comum de cada tipo
+  --conferir  P299 e P300: saida 1 se algum jogo nao vende a escada aprovada (docs/ARREMESSO-VARIANTES.md) ou se ha inimigo que um tipo de arremesso nao fira
 """
 import argparse
 import collections
@@ -24,6 +24,15 @@ TIPOS = {0x10: "adaga", 0x19: "machado", 0x15: "martelo", 0x1D: "lanca", 0x18: "
          0x12: "funda", 0x0F: "arco", 0x1B: "besta"}
 ARREMESSO = {0x10, 0x19, 0x15, 0x1D, 0x18}
 ELEMENTOS = {1: "acido", 2: "frio", 4: "eletricidade", 8: "fogo", 0x20: "veneno", 0x40: "magia"}
+# P300, tabela aprovada em 27/12/2026: {jogo: (ate que encantamento o liso se vende sem fim, {encantamento: elementos sem fim})}
+QUATRO = ("fogo", "frio", "acido", "eletricidade")
+TRES = QUATRO[:3]
+ESCADA = {"Black Pits 1": (1, {1: TRES}), "BG1": (1, {1: TRES}), "Dragonspear": (2, {1: QUATRO, 2: QUATRO}), "Black Pits 2": (2, {1: QUATRO, 2: QUATRO}),
+          "Icewind Dale 1": (2, {1: QUATRO, 2: QUATRO}), "BG2": (3, {2: QUATRO}), "Icewind Dale 2": (3, {2: QUATRO}), "Trono de Bhaal": (4, {3: QUATRO})}
+# o degrau de cima, em estoque que acaba: {jogo: (encantamento, lojas; vazio = as melhores do jogo)}
+POUCO = {"BG2": (4, ("ribald", "ribald3")), "Icewind Dale 1": (3, ())}
+ARMAS_DE_TIRO = ("bow01", "bow03", "bow05", "xbow01", "xbow04", "slng01")
+LANCADORES = {"funda", "arco", "besta"}
 NO_DLG = re.compile(rb'StartStore\(\s*"([^"]*)"', re.I)
 
 
@@ -186,9 +195,31 @@ def rotulo(enc, els):
 
 
 def falta(itens, vende):
-    """[(jogo, tipo)] sem o comum (sem encantamento nem elemento) a venda sem fim"""
-    return [(j, t) for j in JOGOS for t in TIPOS.values()
-            if not any(itens[i] == (t, 0, ()) and any(x.values()) for i, x in vende.get(j, {}).items())]
+    """[(jogo, tipo, degrau)] da tabela aprovada sem ninguem a vender: sem fim na escada, com qualquer estoque no degrau de cima"""
+    out = []
+    for j in JOGOS:
+        tem = collections.defaultdict(bool)  # variante -> sem fim
+        for i, x in vende.get(j, {}).items():
+            tem[itens[i]] |= any(x.values())
+        liso, com = ESCADA[j]
+        for t in TIPOS.values():
+            quer = [(0, ())] if t in LANCADORES else [(e, ()) for e in range(liso + 1)] + [(e, (x,)) for e, xs in com.items() for x in xs]
+            out += [(j, t, rotulo(*v)) for v in quer if not tem.get((t, *v))]
+            if j in POUCO and t not in LANCADORES and (t, POUCO[j][0], ()) not in tem:
+                out.append((j, t, rotulo(POUCO[j][0], ())))
+    return out
+
+
+def nao_fere(itens, vende, pede):
+    """[(jogo, tipo, encantamento exigido)] de inimigo que o melhor liso a venda daquele tipo nao fere. 99 = imune a tudo que e magico: ai serve o comum"""
+    out = []
+    for j in JOGOS:
+        for t in TIPOS.values():
+            if t in LANCADORES:
+                continue
+            tem = {itens[i][1] for i in vende.get(j, {}) if itens[i][0] == t}
+            out += [(j, t, e) for e in pede.get(j, {}) if (0 not in tem if e >= 99 else max(tem, default=-1) < e)]
+    return out
 
 
 def main(argv=None):
@@ -209,11 +240,13 @@ def main(argv=None):
         return 0
     itens, vende, sem = levantar(l)
     if a.conferir:
-        f = falta(itens, vende)
-        for j, t in f:
-            print(f"{j}: sem {t} comum a venda sem fim")
-        print(f"{len(f)} falta(s)")
-        return int(bool(f))
+        f, n = falta(itens, vende), nao_fere(itens, vende, inimigos(l))
+        for j, t, v in f:
+            print(f"{j}: sem {t} {v} a venda")
+        for j, t, e in n:
+            print(f"{j}: nenhum {t} a venda fere quem exige +{e}")
+        print(f"{len(f)} falta(s) na escada; {len(n)} inimigo(s) fora do alcance")
+        return int(bool(f or n))
     if a.itens:
         for t in TIPOS.values():
             print(f"## {t}")

@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P285: 101 de 110 casos dos guias lidos no jogo; os 93 anteriores reconferidos com o leitor de roteiros consertado (nenhum mudou)
+- Leitores de roteiro: o corte é a LINHA RS, não as letras (CRUSADERS, PERSON sumiam calados)
+- P299 e P300 na cópia: conferidor de 480 faltas para 0
+- P299 e P300: componente 2000, linha inteira de arremesso e munição (87 itens, 124 lojas) e conferidor da escada; ORDENS com o nome dos recursos
+- O que se perde: mais 3 casos dos guias, 93 de 110 (P285)
 - O que se perde: mais 6 casos dos guias, 90 de 110 (P285)
 - P180: quem não anda depois da luta está num ponto ruim do mapa; a prova grava cada ordem e troca os lugares antes de acusar
 - O que se perde: mais 3 casos dos guias, 84 de 110 (P285)
@@ -236,7 +241,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P174: Black Pits inteiro medido, nada a consertar; IWD2 em parte. P184: guia com mais 16 missões (224). P177: a prova da Mão clicava na porta errada
 - P166: a queda das 10h58 era a sonda da Neera repetindo a 035850
 - P166: quedas da Neera fechadas, eram da prova (sod da semente 167 certo de ponta a ponta)
-- P177: prova da mão clica na porta, Ginafae fala pelo lado dela, aldeoes achados pelo roteiro; filas da montagem e da bateria do 1540
+- P177: prova da mão clica na porta, Ginafae fala pelo lado dela, aldeões achados pelo roteiro; filas da montagem e da bateria do 1540
 - P174: contagens de mortes na bateria de leitura; Firamb01 lido, a conta esta certa
 - 1540 (recusado no primeiro encontro espera) e 1570 (Guello) no mod, com a lista por leva; ainda não montados
 - 1580 reservado
