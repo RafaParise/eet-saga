@@ -167,6 +167,17 @@ function uvChama(o, plano)
   end
 end
 function uvJunta(vaivem)
+  -- a conversa que mandou a pessoa embora pode vir DEPOIS de ela responder que estava parada: a ordem de entrar ia para tras da saida (Nalia, bg1, 28/12). Pergunta de novo
+  local espera, agora = false, Infinity_GetClockTicks()
+  for _, g in ipairs(uvVez) do
+    if g.sinal and not g.desistiu and not uvDentro(g.nome, g.nomes) then
+      if uvDito > g.pediu or uvTirou > g.pediu then uvLog('de novo ' .. g.nome) uvPede(g) espera = true
+      elseif uvLe('UVL' .. g.nome) < g.sinal then
+        if agora - (g.desde or agora) > 20000 then uvLog('nao parou ' .. g.nome) g.desistiu = true else espera = true end
+      end
+    end
+  end
+  if espera then uvN, uvQ = uvN - 1, agora + 600 return end
   for _, g in ipairs(uvVez) do
     -- quem nao parou ainda esta indo embora: a ordem de entrar ia para tras da saida, e ele ganhava a vaga ja sem mapa (Cernd, iwd1, 27/12)
     if g.desistiu or uvDentro(g.nome, g.nomes) then uvLog('dispensada entra ' .. g.nome) else

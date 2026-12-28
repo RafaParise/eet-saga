@@ -15,11 +15,20 @@ TETO = "python3 ~/Projetos/univo-core/entregas-eet/conferir_teto_arremesso.py {F
 VARIANTES = "python3 ferramentas/arremesso_variantes.py {FINAL}"
 PEDIDOS = {
     "P93": (["magias", "magias-novas"], ["python3 ferramentas/conferir_magias.py {FINAL}"]),
+    "P109": (["inacabados", "inacabados-jogo", "historia"], ["test -s docs/ITENS-INACABADOS.md"]),
     "P145": (["corpos", "corpo-volta", "formas", "formas-morrer"], []),
     "P171": (["save-inicial"], []),
+    "P163": (["nf:resistencias"], []),
+    "P165": (["tel:telas-mundo", "tel:telas-menu"], []),
+    "P166": (["tel:recrutas"], []),
+    "P169": (["tel:gatilhos"], []),
     "P173": (["arsenal", "monte"], []),  # as fotos do monte tem de ter sido olhadas
     "P184": (["missoes", "guia"], []),
     "P224": (["alma"], ["test -s docs/VOLTA-DA-ALMA.md"]),
+    "P229": (["familiar", "pdf:fora", "pdf:trono", "pdf:trono-mochila", "pdf:captura"], []),
+    "P232": (["tel:diario"], []),
+    "P236": (["familiar", "pdf:fora"], []),
+    "P270": (["pdf:evocados"], ["test -s docs/LIMITE-EVOCADOS.md"]),
     "P299": (["compra-arremesso1", "compra-arremesso2"], [VARIANTES]),
     "P300": (["itens-texto", "cor-figura", "luta-arremesso"], [VARIANTES, TETO]),
 }

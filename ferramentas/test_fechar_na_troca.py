@@ -23,6 +23,9 @@ class Teste(unittest.TestCase):
         t = (AQUI / "provar_final.sh").read_text(encoding="utf-8") + (AQUI / "provar_extras.sh").read_text(encoding="utf-8")
         for p, (provas, _) in f.PEDIDOS.items():
             for n in provas:
+                if ":" in n:  # de outra sessao: quem responde e o vale_na_final
+                    self.assertIn(n.split(":")[0], ("tel", "pdf", "nf"))
+                    continue
                 self.assertTrue(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", t), f"{p}: {n}")
 
 

@@ -6,6 +6,7 @@ A impressao digital e a do provar_final.sh, calculada uma vez so (~10 s; o "vale
 Placar: variavel Q; padrao, o da montagem que entrou em 27/12. Prova de outra sessao leva prefixo:
   pclx:NOME   aparencia (parise-linux), na montagem de referencia 366: vale por ESCOPO, porque o que entrou depois (Neera e corpos novos) foi julgado pelo vale_por_escopo.py
   nuc:NOME    companheiros e regras (univo-core), idem     tel:NOME   telemetria: vale se o WeiDU.log da copia era o da final
+  pdf:NOME    provas_da_final.py (univo-core), a mesma regra do WeiDU.log     nf:NOME   nucleo_na_final.py: vale com a impressao digital de la igual a da final
 """
 import argparse
 import hashlib
@@ -28,12 +29,30 @@ def digital(jogo):
     return subprocess.run(["bash", "-c", f + '\ndigital "$1"', "-", str(jogo)], capture_output=True, text=True, check=True).stdout.strip()
 
 
+_NF = []
+
+
+def _nf(m):
+    if not _NF:
+        _NF.append(m.digital(FINAL))
+    return _NF[0]
+
+
 def de_fora(prova, cache, log):
     """motivo de a prova de outra sessao nao valer, ou None; log = sha256 do WeiDU.log da final"""
     de, n = prova.split(":", 1)
-    if de == "tel":
+    if de == "nf":
+        import importlib.util
         import json
-        x = [json.loads(f.read_text()).get(n) for f in cache.glob("provas-da-telemetria/*/resultado.json")]
+        e = importlib.util.spec_from_file_location("nucleo_na_final", Path.home() / "Projetos/univo-core/entregas-eet/nucleo_na_final.py")
+        m = importlib.util.module_from_spec(e)
+        sys.path.insert(0, str(Path(e.origin).parent))
+        e.loader.exec_module(m)
+        x = [json.loads(f.read_text()) for f in cache.glob(f"nucleo-final/*/{n}.json")]
+        return None if any(r["saida"] == 0 and r["digital"] == _nf(m) for r in x) else f"{prova}: sem saida 0 nestes bytes"
+    if de in ("tel", "pdf"):
+        import json
+        x = [json.loads(f.read_text()).get(n) for f in cache.glob(("provas-da-telemetria" if de == "tel" else "provas-da-final") + "/*/resultado.json")]
         x = [r for r in x if r and log.startswith(r["jogo"])]
         return None if any(r["saida"] == 0 for r in x) else f"{prova}: sem saida 0 nesta montagem"
     if not log.startswith(MONTAGEM):
