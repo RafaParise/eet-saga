@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Leva retomavel do meio (RETOMAR=1) e texto do Monge dos Alquebrados devolvido
 - Textos_da_base.py: compara todos os textos da montagem nova com os da auditada
 - Textos_convertidos.py: banterpack e mapa-mundi não perdem mais as falas quando o WeiDU os tira e repoe (parada da leva, 28/12 3h53)
 - P276: sorteio, falha do sacerdote e magia interrompida lidos no executável; 14 pendências

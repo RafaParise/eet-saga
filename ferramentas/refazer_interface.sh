@@ -4,17 +4,18 @@
 # Saida 0 = a ultima linha e "TUDO saida 0".
 cd "$(dirname "$0")" || exit 2
 C=$(realpath "$1"); [[ $(basename "$C") == _prova* ]] || { echo "so numa copia _prova*"; exit 2; }
-shift; inteira=1; [ "$1" = --sem-interface ] && { inteira=0; shift; }
+shift; inteira=1; cima=0; [ "$1" = --so-de-cima ] && { cima=1; inteira=0; shift; }  # --so-de-cima: o 690 e a aparencia ja entraram; so repoe a lista do postos.txt (28/12)
+ [ "$1" = --sem-interface ] && { inteira=0; shift; }
 p() { echo "$(date +%T) $1"; shift; "$@" || { echo "PAROU saida $?"; exit 1; }; }
 # os 975 em diante saem ANTES de tudo: com eles postos o WeiDU repunha todos a cada passo (1 h) e o arco do 1070 ficava com o nome da aparencia (25/12)
-p tirar-univo_eet bash instalar_na_prova.sh "$C" --tirar
+[ $cima = 1 ] || p tirar-univo_eet bash instalar_na_prova.sh "$C" --tirar
 if [ $inteira = 1 ]; then
   echo "$(date +%T) interface"
   S=$(python3 iwd2_ui.py instalar "$C" --aplicar 2>&1); r=$?; echo "$S"
   # a interface por cima apaga a ficha das racas novas, que o passo seguinte repoe: esse aviso sozinho nao e erro (25/12: parou a montagem por ele)
   [ $r = 0 ] || [ "$(grep -v '^$' <<<"$S" | tail -n 1 | grep -c '^ui.menu sem uvRacaInfo')" = 1 ] || { echo "PAROU saida $r"; exit 1; }
 fi
-p aparencia bash refazer_aparencia.sh "$C" --sem-corpos
+[ $cima = 1 ] || p aparencia bash refazer_aparencia.sh "$C" --sem-corpos
 p univo_eet bash instalar_na_prova.sh "$C" 975 980 $(cat "$C/univo_eet/postos.txt") "$@"
 rm -f "$C/univo_eet/postos.txt"
 ! grep -qi "^~univo_eet/univo_eet.tp2~ #0 #1360 " "$C/WeiDU.log" || p talentos-conferidos python3 gerar_talentos.py conferir "$C"
