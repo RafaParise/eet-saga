@@ -1,0 +1,16 @@
+- texto 12145 Remover Magia
+- texto 12199 Dissipar Magia
+- texto 45821 Dissipar Magia
+- texto 103007 Dissipar Magia
+- texto 212145 Dissipar Magia
+- texto 212199 Dissipar Magia
+- texto 225899 Remover Magia
+- texto 225967 Dissipar Magia
+- texto 226443 Dissipar Magia
+- texto 230267 Remover Magia
+- texto 232372 Dissipar Magia
+- texto 301513 Remover Magia
+- texto 301571 Remover Magia
+- texto 306323 Dissipar Magia
+- texto 306324 Dissipar Magia
+- texto 306345 Dissipar Magia

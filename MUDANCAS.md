@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- Tarefa 3: cria docs/LEITURA-PROVA-1980.md (saida 0, 0 falta na escada)
+- Tarefa 2: cria docs/TEXTOS-DISSIPAR.md com 16 textos de Dissipar Magia
+- Tarefa 1: acrescenta troca 'lanaçdor' -> 'lançador' (spwi203 12163) em proxima_montagem
 - Textos de Dissipar, Fender, Escudo Antimagia e ilusões dizem o que o jogo faz (P138, P19)
 - ORDENS para o Univo: letra trocada, lista dos textos do Dissipar e leitura da cópia
 - Arca da Coleção no Black Pits 2; estrela depois de cancelar a classe dupla provada em partida
