@@ -875,6 +875,7 @@ INCLUDE ~univo_eet/lib/poderes_bhaal.tph~
 // Confere: univo-core/entregas-eet/provar_passivas_racas.py, provar_dardo_halfling.py
 BEGIN @968 DESIGNATED 1350 LABEL ~univo_eet-racas-pelos-livros~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~600~ @3 // uvs_escu.spl e uvs_roch.spl
 REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~680~ @3
 
 INCLUDE ~univo_eet/lib/passivas_racas.tph~
@@ -1379,6 +1380,15 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvdagg2.itm~ AND FILE_EXISTS_IN_GAME ~z0hamt06.itm~ @3
 
 INCLUDE ~univo_eet/lib/arremesso.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P74 (univo-core): inimigo em alerta dos Icewind Dale nao anda mais ate o corpo de quem morreu. DEPOIS do 1530 e do 1580, que escreveram esses blocos. Prova: test_perseguicao_vivos.py; partida: provar_perseguicao.py
+BEGIN @1579 DESIGNATED 1990 LABEL ~univo_eet-alerta-so-aos-vivos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~1530~ @3
+REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~1580~ @3
+
+INCLUDE ~univo_eet/lib/perseguicao_vivos.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista

@@ -1342,5 +1342,65 @@
   "area": "iw5302",
   "criatura": "",
   "guia": "Geradores de raio"
+ },
+ {
+  "nome": "Nüber",
+  "area": "bd7300",
+  "criatura": "bdnuber",
+  "guia": "Nuber"
+ },
+ {
+  "nome": "Gnaler e Kambaldur",
+  "area": "bd7300",
+  "criatura": "bdgnaler",
+  "guia": "Gnaler e Kambolder"
+ },
+ {
+  "nome": "A flor de beladona de Neera",
+  "area": "bd7400",
+  "criatura": "",
+  "guia": "Beladona da Neera"
+ },
+ {
+  "nome": "A figura sombria e os três mercenários",
+  "area": "bd0063",
+  "criatura": "bdure2a",
+  "guia": "Shadowy Figure"
+ },
+ {
+  "nome": "Os seis presos da esfera de cristal",
+  "area": "ar2100",
+  "criatura": "udtrap01",
+  "guia": "Imprisonment Sphere"
+ },
+ {
+  "nome": "O pai de Tazit",
+  "area": "ar5000",
+  "criatura": "orphan1",
+  "guia": "Tazit e Fezhak"
+ },
+ {
+  "nome": "Dedão Vermelho, o guarda do templo",
+  "area": "id3600",
+  "criatura": "verbeegd",
+  "guia": "Red Toe"
+ },
+ {
+  "nome": "A sala do enigma dos anões",
+  "area": "id6010",
+  "criatura": "",
+  "guia": "Dwarven Puzzle Room"
+ },
+ {
+  "nome": "Falar de Ilmater a um morador de Kuldahar",
+  "area": "id2111",
+  "criatura": "chairm1",
+  "guia": "Conversão a Ilmater"
+ },
+ {
+  "nome": "O toco com a colmeia",
+  "area": "iw5025",
+  "criatura": "",
+  "guia": "Colmeia da Fell Wood"
  }
 ]

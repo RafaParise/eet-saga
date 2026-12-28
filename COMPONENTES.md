@@ -119,7 +119,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1460 | Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla |
 | 1470 | Consertos do EE Fixpack que a junção dos jogos perdeu: o sósia de Candlekeep, os observadores do esgoto e a fala de Halatathlaer |
 | 1480 | Conversas do Icewind Dale com as respostas que faltavam: Baldemar, Edion, Tarnelm, Denaini, Valesti e outros |
-| 1490 | O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara |
+| 1490 | O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara (só para save antigo: o kit não ganha mais este poder) |
 | 1510 | Anomen não some quando vence o prazo de Saerk: espera por você na Ordem do Coração Radiante |
 | 1530 | Oito defeitos que os autores já consertaram e ainda não publicaram: Taerom, o ettin da Floresta Selvagem, a cena da Neera na Ponte, a voz do Edwin e outros |
 | 1540 | Quem você recusa no primeiro encontro espera por você em vez de sumir: Minsc e Dynaheir, Montaron e Xzar, Skie, Eldoth, Tiax, Shar-Teel, Viconia, Nalia e Hexxat |
@@ -166,4 +166,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1960 | A Neera convidada volta a conversar e continua convidada depois de morrer, para o templo poder trazê-la |
 | 1970 | O que ficou no Vale do Vento Gelado aparece à venda no resto da saga, em lojas certas e com a história de como saiu do Norte |
 | 1980 | Os oito martelos de arremesso do Icewind Dale 2 voam como martelos, na cor da mão, sem ferir os companheiros nem escurecer a área |
+| 1990 | Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu |
 | 2000 | Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga |

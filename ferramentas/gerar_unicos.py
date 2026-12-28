@@ -2,7 +2,7 @@
 """gerar_unicos.py - componente 830: unico que a equipe ja tem sai das lojas, para os que a tabela a mao do 300 nao cobre (P28, 24/12/2026)
 
 Entra na tabela o unico (unicos_repetidos.py) vendido numa loja da saga e que tambem existe em outro lugar. Ficam fora: os que o 300 ja trata e o
-generico com nome bonito (GENERICO: +N sem historia, bracais de defesa), que pode repetir. So lojas de verdade (recipiente nao).
+generico com nome bonito (GENERICO: +N sem historia, bracais de defesa, joia simples, arma que se gasta), que pode repetir. So lojas de verdade (recipiente nao).
 Os blocos so correm de 20 em 20 segundos de jogo (UVUNICOS): 100 perguntas por ciclo no roteiro do mundo pesariam.
 Uso: python3 ferramentas/gerar_unicos.py JOGO [--gerar mods/univo_eet/lib/unicos2.baf] [--conferir]
   --conferir: saida 1 se algum unico de loja repetido nao esta nem no 300 nem no 830
@@ -19,9 +19,14 @@ from lojas_itens import Leitor, ler_sto  # noqa: E402
 from unicos_repetidos import agrupar, levantar  # noqa: E402
 
 LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib"
-GENERICO = re.compile(r"Bra[çc]ais de Defesa|Cajado Marcial|Anel para Abrir|Amuleto de \d+%|Anel de Proteção \+|Capa de Proteção \+|"
+# decididos em docs/LOJAS-E-ITENS-UNICOS.md (o jogo escreve "Braçais da Defesa": o filtro com "de" deixava passar ate 27/12), joia sem historia, arma que se gasta e o que o proprio texto diz que e comum ou sao varios
+GENERICO = re.compile(r"Cajado de Golpe|Traje do Arquimago|^Anel do Druida$|^(Colar|Anel|Amuleto) de (Ouro|Prata|Pérolas|Jade|Heliotrópio)$|^Elmo$|^(Adagas?|Martelos?|Machados?) de Arremesso (Envenenada|\+\d)$|^Throwing Daggers|"
+                      r"^Amuleto de Proteção \+|^Cajado-(maça|lança) \+|^Traje de Magos de Resistência|^Anel de Proteção contra o Mal$|"
+                      r"Bra[çc]ais d[ae] Defesa|Cajado Marcial|Anel para Abrir|Amuleto de \d+%|Anel de Proteção \+|Capa de Proteção \+|"
                       r"^(Bastard Sword|Greatsword|Greataxe|Scimitar|Warhammer|Throwing Hammer|Heavy Crossbow|Light Crossbow|Longsword|Short Sword|Dagger|Spear|"
                       r"Halberd|Mace|Morningstar|Flail|Club|Quarterstaff|Longbow|Shortbow|Composite \w+|Ninja-to|Espada Longa Melhorada) ?(\+\d)?$")
+
+DOIS = {"sw1h18", "wa2s1h"}  # Espada de Balduran: dois itens diferentes com o mesmo nome, um deles critico; nao mexer
 
 
 def repetidos(l):
@@ -34,7 +39,7 @@ def repetidos(l):
                 vende[i][s].append(i)
     out = []
     for x in agrupar(*levantar(l)).values():
-        if len(x["saga"]) < 2 or not any(f.startswith("loja:") for f in x["saga"]) or GENERICO.search(x["nome"]):
+        if len(x["saga"]) < 2 or not any(f.startswith("loja:") for f in x["saga"]) or GENERICO.search(x["nome"]) or DOIS & set(x["arquivos"]):
             continue
         lojas = collections.defaultdict(list)
         for a in x["arquivos"]:

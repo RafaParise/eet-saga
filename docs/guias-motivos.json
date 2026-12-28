@@ -2045,5 +2045,185 @@
     "^CENA iw6305 > iw6300"
    ]
   ]
+ ],
+ "Baldur's Gate II|25": [
+  "certo",
+  "ele cobra 2 dias depois de aceito e, prometida a ida à cripta, de novo a cada 6 dias, sem nunca sair por isso. Só sai quem ouve que a equipe desistiu. O jogo tem uma última cobrança, em que ele iria embora, mas nada a aciona",
+  [
+   [
+    "korgana.dlg",
+    "f9 r3 .*KorganBook\\\",\\\"GLOBAL\\\",TWO_DAYS\\) JoinParty"
+   ],
+   [
+    "korganj.dlg",
+    "f0 r2 .*VAI korganj f193"
+   ],
+   [
+    "korganj.dlg",
+    "f193 r1 .*KorganBook\\\",\\\"GLOBAL\\\",SIX_DAYS"
+   ],
+   [
+    "korganj.dlg",
+    "f0 r1 .*VAI korganj f191"
+   ],
+   [
+    "korganj.dlg",
+    "f192 r1 .*LeaveParty\\(\\)"
+   ],
+   [
+    "!korgan*.dlg",
+    "(Set|Increment)Global\\(\\\"KorganComplain"
+   ],
+   [
+    "!korgan*.bcs",
+    "(Set|Increment)Global\\([^)]*KorganComplain"
+   ]
+  ]
+ ],
+ "Icewind Dale|4": [
+  "certo",
+  "Calliana agradece a volta de Egenia, mas nenhuma fala encerra a missão no diário: ela só é marcada como feita quando o Icewind Dale inteiro termina. É só o diário; nenhum prêmio se perde",
+  [
+   [
+    "dcallian.dlg",
+    "f9 IF .*SPRITE_IS_DEADEgenia\\\",\\\"GLOBAL\\\",0.*DIZ"
+   ],
+   [
+    "dcallian.dlg",
+    "AddJournalEntry\\(273951,QUEST\\)"
+   ],
+   [
+    "!dcallian.dlg",
+    "EraseJournalEntry\\(273951\\)|273951,QUEST_DONE"
+   ],
+   [
+    "!degenia.dlg",
+    "EraseJournalEntry\\(273951\\)|273951,QUEST_DONE"
+   ],
+   [
+    "id1105.bcs",
+    "b4 IF !Global\\(GLOBALIWDEET_IWD1_COMPLETE,0\\).*SetQuestDone\\(273951 "
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|1": [
+  "em parte",
+  "subir a corda tira a equipe da tumba na hora, mas não para sempre: na estrada de Dragonspear a passagem entre a tumba e a Costa volta a abrir, e só fecha no fim da história de Dragonspear. Não foi visto em partida",
+  [
+   [
+    "bd0120.bcs",
+    "GlobalGT\\(globalbd_plot,49\\).*TriggerActivation\\(C#EBG1_TranBD0050,1"
+   ],
+   [
+    "bd0120.bcs",
+    "GlobalGT\\(globalbd_plot,670\\).*TriggerActivation\\(C#EBG1_TranBD0050,0"
+   ],
+   [
+    "bd0050.area",
+    "^PORTA bd0050 > bd0120"
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|3": [
+  "certo",
+  "confirmar a Corwin que não falta nada parte a caravana, e a marca que ela põe é a de não haver recuo. Na nossa versão ela avisa antes, com todas as letras, e deixa ficar",
+  [
+   [
+    "bdschael.dlg",
+    "f282 IF .*não haverá meia-volta"
+   ],
+   [
+    "bdschael.dlg",
+    "f282 r2 .*VAI bdschael f246"
+   ],
+   [
+    "bdschael.dlg",
+    "f247 r1 .*\\\"bd_plot\\\",\\\"global\\\",60.*bd_no_retreat"
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|8": [
+  "certo",
+  "o portal só leva a equipe naquele ponto exato da história, e a chegada a Avernus já passa dele: não há segunda travessia. Quem volta é a cena do fim, com o portal fechado. O próprio jogo grava antes de entrar",
+  [
+   [
+    "bdport01.bcs",
+    "Global\\(globalbd_plot,495\\).*SaveGame.*bdcut54a"
+   ],
+   [
+    "bd4400.bcs",
+    "IncrementChapter.*SetGlobal\\(500 0 0 0 0\\\"globalbd_plot\\\""
+   ],
+   [
+    "bd4300.area",
+    "^CENA bd4300 > bd4400 VOLTA SO POR CENA"
+   ]
+  ]
+ ],
+ "Siege of Dragonspear|9": [
+  "certo",
+  "a cena que tira a equipe de Avernus a põe no porão do castelo, e o portal de lá não a leva mais. O que ficou no chão de Avernus fica lá",
+  [
+   [
+    "bdaun.dlg",
+    "f34 IF .*o fechará de novo"
+   ],
+   [
+    "bd4300.area",
+    "^CENA bd4700 > bd4300 VOLTA SO POR CENA \\(bdcut59a"
+   ],
+   [
+    "bdport01.bcs",
+    "Global\\(globalbd_plot,495\\).*bdcut54a"
+   ]
+  ]
+ ],
+ "Icewind Dale II|4": [
+  "em parte",
+  "chegar ao capítulo 3 não fecha o Muro de Gelo: do Rio Fell volta-se ao templo de gelo, a pé e pelo mapa, e dali ao dirigível de Oswald. Não foi lido em que ponto do capítulo 3 em diante esse caminho acaba",
+  [
+   [
+    "iw4100.area",
+    "^MAPA iw5000 > iw4100"
+   ],
+   [
+    "iw4100.area",
+    "^PORTA iw5000 > iw4100"
+   ],
+   [
+    "iw4000.area",
+    "^PORTA iw4100 > iw4000"
+   ],
+   [
+    "iw5000.bcs",
+    "Global\\(GLOBALIWD_CHAPTER,2\\).*IncrementGlobal\\(1 0 0 0 0\\\"GLOBALIWD_CHAPTER\\\""
+   ]
+  ]
+ ],
+ "Icewind Dale|12": [
+  "certo",
+  "quebrada a gema do dragão, a equipe sai de lá por cena, sem volta a Bosque Desolado: volta a Kuldahar se o Icewind Dale não acabou, ou à saga se já acabou. Hjollder some, e tudo o que levaria de novo ao Heart of Winter pergunta antes se ele já terminou",
+  [
+   [
+    "id9604.bcs",
+    "SPRITE_IS_DEADIWD_GEM.*IWDEET_HOW_COMPLETE"
+   ],
+   [
+    "id9603.bcs",
+    "!Global\\(GLOBALIWDEET_IWD1_COMPLETE,1\\).*idlu2109"
+   ],
+   [
+    "id9603.bcs",
+    " Global\\(GLOBALIWDEET_IWD1_COMPLETE,1\\).*idtoEET"
+   ],
+   [
+    "id2109.bcs",
+    "IWDEET_HOW_COMPLETE,1.*DestroySelf\\(HJOLLDER"
+   ],
+   [
+    "id1105.bcs",
+    "!Global\\(GLOBALIWDEET_HOW_COMPLETE,1\\).*ID9100"
+   ]
+  ]
  ]
 }

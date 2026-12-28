@@ -128,3 +128,8 @@ def test_marcar_a_ficha_nao_estraga_o_que_vem_depois(novo, ja):
     assert (at(0x2A0, 12), at(0x2BC, 20), at(0x2B8, 80)) == (b"M" * 12, b"I" * 20, b"S" * 80)
     assert len(c) == len(b) + 2 * tam and g.marcas(c) == [238]
     assert [(e.op, e.res) for e in g.efeitos_ficha(c)][-2:] == [(328, ""), (206, "UVD001")] and struct.unpack_from("<I", c, 0x2C8)[0] == ja + 2
+
+
+def test_copia_do_norte_herda_a_decisao_do_original():
+    assert g.copias_do_norte("  ~uvj058 doves 1560~\n ~uvj001 amaunat~") == {"UVJ058": "DOVES"}
+    assert g.copias_do_norte()["UVJ058"] == "DOVES" and "DOVES.itm" in g.decisoes()

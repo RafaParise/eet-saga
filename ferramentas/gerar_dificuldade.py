@@ -279,6 +279,12 @@ def decisoes():
     return json.loads(DECISOES.read_text()) if DECISOES.is_file() else {}
 
 
+def copias_do_norte(tph=None):
+    """{COPIA: ORIGINAL} do componente 1970 (itens_do_norte.tph): a copia vale pela decisao do original, porque sai dele ja adaptado"""
+    t = tph if tph is not None else (DECISOES.parent.parent / "mods/univo_eet/lib/itens_do_norte.tph").read_text(encoding="utf-8")
+    return {c.upper(): o.upper() for c, o in re.findall(r"~(uvj\d{3}) (\S+) \d+~", t)}
+
+
 def sem_decisao(k, d):
     return [f"{n}.{t}" for n, t, _, p in candidatos(k) if f"{n}.{t}" not in d]
 
@@ -414,15 +420,15 @@ def conferir(jogo):
     esperado, fim, contraria = tabela(inchada - 14, est)
     if fim != inchada or [l.split() for l in esperado] != prot[inchada - 14:inchada - 14 + len(esperado)]:
         falhas.append("as linhas do SPLPROT nao apontam umas para as outras")
-    feitos = 0
+    feitos, copias = 0, copias_do_norte()
     for n, t, a, _ in candidatos(k):
         if re.fullmatch(r"UVD\d{3}[ABC]?", n):
             continue
-        z = d.get(f"{n}.{t}")
+        z = d.get(f"{copias.get(n.upper(), n)}.{t}")
         if not z:
             falhas.append(f"{n}.{t}: teto sem decisao")
         elif z["decisao"].startswith("adaptar"):
-            feitos += 1
+            feitos += n.upper() not in copias
             for i, (_, es) in enumerate(a.habs):
                 if not precisa_hab(es) and a.item:
                     continue

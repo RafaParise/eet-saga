@@ -8,9 +8,10 @@ import gerar_unicos as G  # noqa: E402
 
 class Testes(unittest.TestCase):
     def test_generico_repete(self):
-        for n in ("Greataxe +3", "Braçais de Defesa CA 5", "Heavy Crossbow +4"):
+        for n in ("Greataxe +3", "Braçais de Defesa CA 5", "Heavy Crossbow +4", "Braçais da Defesa CA 6", "Cajado de Golpe", "Traje do Arquimago Mau", "Anel do Druida", "Colar de Pérolas", "Elmo",
+                  "Adaga de Arremesso Envenenada", "Adagas de Arremesso +2", "Cajado-maça +2", "Traje de Magos de Resistência ao Frio"):
             self.assertTrue(G.GENERICO.search(n), n)
-        for n in ("Espada de Balduran", "Throwing Hammer of Thunder +2", "Defensor de Easthaven +2"):
+        for n in ("Espada de Balduran", "Throwing Hammer of Thunder +2", "Defensor de Easthaven +2", "Martelo de Arremesso do Trovão +2", "Elmo de Proteção contra Encantamento", "Anel do Druida Louco", "Colar dos Projéteis"):
             self.assertFalse(G.GENERICO.search(n), n)
 
     def test_baf(self):

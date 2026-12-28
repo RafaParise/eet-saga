@@ -108,14 +108,19 @@ def main(argv=None):
     o = ap.parse_args(argv)
     with tempfile.TemporaryDirectory() as t:
         js = [Path(t) / n for n in ("missoes_exclusivas", "prazos_das_missoes")]
-        rs = [p.wait() for p in [subprocess.Popen([sys.executable, str(AQUI / f"{j.name}.py"), str(o.jogo), "--json", str(j)], stdout=subprocess.DEVNULL) for j in js]]
+        ps = [subprocess.Popen([sys.executable, str(AQUI / f"{j.name}.py"), str(o.jogo), "--json", str(j)], stdout=subprocess.DEVNULL) for j in js]
+        # as evidencias dos guias nao dependem das duas leituras: andam junto com elas
+        mf, mz, mg = (json.loads((RAIZ / "docs" / n).read_text()) for n in ("missoes-exclusivas-motivos.json", "prazos-motivos.json", "guias-motivos.json"))
+        try:
+            l = Leitor(o.jogo)
+            provas = evidencias(mg, leitor(l), l.nomes)
+        finally:
+            rs = [p.wait() for p in ps]
         if any(rs):
             print("SEM PROVA: não deu para ler o jogo")
             return 2
         fechos, prazos = json.loads(js[0].read_text())["fechos"], json.loads(js[1].read_text())
-    mf, mz, mg = (json.loads((RAIZ / "docs" / n).read_text()) for n in ("missoes-exclusivas-motivos.json", "prazos-motivos.json", "guias-motivos.json"))
-    l = Leitor(o.jogo)
-    f = faltas(fechos, prazos, mf, mz) + evidencias(mg, leitor(l), l.nomes)
+    f = faltas(fechos, prazos, mf, mz) + provas
     print(*f, f"{len(fechos)} fechos, {len(prazos)} prazos e {len(lidos(mg))} casos de guia lidos; {len(f)} sem veredito ou sem prova", sep="\n")
     if f:
         return 1

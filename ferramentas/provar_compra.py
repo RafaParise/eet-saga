@@ -3,10 +3,12 @@
 
 Da ouro ao grupo, salva, abre cada loja de COMPRAS, marca os itens na lista, aperta Comprar, fecha e salva de novo. Confere no save: os itens
 estao com a equipe e o ouro baixou. Itens escolhidos: magia que so um jogo tinha, bolsa copiada (uvb...) e os unicos do Black Pits (720).
-Uso: python3 ferramentas/provar_compra.py COPIA DESTINO --base SAVE_DO_EET [--equipe SAVE, ignorada] [--soltos] [--so-comparar]   (~1,5 min)
+Uso: python3 ferramentas/provar_compra.py COPIA DESTINO --base SAVE_DO_EET [--equipe SAVE, ignorada] [--soltos | --arremesso 1|2] [--so-comparar]   (~1,5 min)
+  --arremesso: P299, o componente 2000 (uvr*): uma loja de cada jogo, metade dos jogos por partida (a mochila enche); o estoque tem de seguir na loja depois da compra
 Saida 0 = tudo comprado; 1 = faltou item ou o ouro nao baixou; 2 = a partida nao acabou.
 """
 import argparse
+import collections
 import shutil
 import signal
 import struct
@@ -14,7 +16,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import arremesso_variantes as av  # noqa: E402
 import auditar_fichas as af  # noqa: E402
+import provar_passagem as pas  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
 from lojas_itens import Leitor, ler_itm, ler_sto  # noqa: E402
@@ -53,6 +57,40 @@ def escolher(l, soltos=False):
         magias = [i for i in itens if ler_itm(l.ler(i, "itm"))["cat"] == 11 and sum(nome(i) in n for n in nomes) == 1]
         out[loja] = [(i, nome(i)) for i in fixos + magias[-1:] + [i for i in itens if i.startswith("uvb")][:1]]
     return out
+
+
+def escolher_arremesso(vende, tipo, metade):
+    """{loja: [arquivo]}: por jogo, a loja comum que mais vende uvr* sem fim e tres deles, os tipos menos comprados primeiro (tipo = a letra depois de uvr); vende = {jogo: {item: {loja: sem fim}}}"""
+    vezes, out = collections.Counter(), {}
+    jogos = [j for j in av.JOGOS if j in vende]
+    for j in jogos:
+        tem = collections.defaultdict(set)
+        for i, lojas in vende[j].items():
+            for loja, infinito in lojas.items():
+                if i.startswith("uvr") and infinito and tipo(loja) == 0 and loja not in out:
+                    tem[loja].add(i)
+        if not tem:
+            raise SystemExit(f"{j}: nenhuma loja comum vende uvr* sem fim")
+        loja = min(tem, key=lambda x: (-len({i[3] for i in tem[x]}), -len(tem[x]), x))
+        out[loja] = []
+        for _ in range(3):
+            livres = [i for i in tem[loja] if i[3] not in {k[3] for k in out[loja]} and not any(i in x for x in out.values())]  # repetido noutra loja esconderia a falha de uma
+            if livres:
+                i = min(livres, key=lambda k: (vezes["tipo", k[3]], -int(k[4]), vezes["elemento", k[5:]], k))
+                out[loja].append(i)
+                vezes.update([("tipo", i[3]), ("elemento", i[5:])])
+    meio = (len(jogos) + 1) // 2
+    return dict(list(out.items())[:meio] if metade == 1 else list(out.items())[meio:])
+
+
+def acabou(sav, compras):
+    """linhas de falha: item comprado que saiu da prateleira, ou deixou de ser sem fim, na loja guardada no save"""
+    ruim = []
+    for loja, itens in compras.items():
+        b = sav.get(f"{loja}.sto".upper())
+        tem = {i: infinito for i, _q, infinito in ler_sto(b)[2]} if b else None
+        ruim += [f"{loja}: a loja nao esta no save"] if tem is None else [f"{loja}: {i} acabou depois da compra" for i, _n in itens if not tem.get(i)]
+    return ruim
 
 
 def fases(compras, carta=True):
@@ -99,8 +137,14 @@ def main(argv=None):
     ap.add_argument("--equipe")
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--soltos", action="store_true", help="so os itens do componente 870")
+    ap.add_argument("--arremesso", type=int, choices=(1, 2), help="so os itens do componente 2000, 1a ou 2a metade dos jogos")
     a = ap.parse_args(argv)
-    compras = escolher(Leitor(a.copia), a.soltos)
+    l, carta = Leitor(a.copia), not (a.soltos or a.arremesso)
+    if a.arremesso:
+        compras = {loja: [(i, l.txt(ler_itm(l.ler(i, "itm"))["ident"])) for i in itens]
+                   for loja, itens in escolher_arremesso(av.levantar(l)[1], lambda s: ler_sto(l.ler(s, "sto"))[0], a.arremesso).items()}
+    else:
+        compras = escolher(l, a.soltos)
     if not a.so_comparar:
         if not a.copia.resolve().name.startswith("_prova"):
             sys.exit("so roda numa copia chamada _prova-*: mexe no override")
@@ -108,7 +152,7 @@ def main(argv=None):
         if alvo.exists():
             sys.exit("outra prova esta usando esta copia")
         shutil.rmtree(a.destino, ignore_errors=True)
-        original, fs = menu.read_bytes(), fases(compras, not a.soltos)
+        original, fs = menu.read_bytes(), fases(compras, carta)
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
         roteiro = v.ABRE + "log:UVREF.fase.2[.] log:UVREF.fase.2[.] saves:antes,1 "
         for k, loja in enumerate(compras):
@@ -126,7 +170,9 @@ def main(argv=None):
         print("SEM PROVA: a partida nao chegou ao fim")
         return 2
     x, y = bolsa_e_ouro(antes), bolsa_e_ouro(depois)
-    ruim = comparar(x, y, compras, not a.soltos)
+    ruim = comparar(x, y, compras, carta)
+    if a.arremesso:
+        ruim += acabou(pas.ler_sav(pas.arquivo(v.gam_de(depois).parent, "baldur.sav").read_bytes()), compras)
     print(f"ouro {x[0]} > {y[0]};", "; ".join(f"{loja}: " + ", ".join(n for _i, n in it) for loja, it in compras.items()))
     print("\n".join(ruim) or "tudo comprado pela tela da loja")
     return int(bool(ruim))

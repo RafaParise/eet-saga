@@ -22,6 +22,25 @@ class Testes(unittest.TestCase):
     def test_soltos_nao_pedem_a_carta(self):
         self.assertEqual(P.comparar((10, set()), (5, {"clck30", "blun23"}), self.C, carta=False), [])
 
+    def test_arremesso_uma_loja_por_jogo_e_todos_os_tipos(self):
+        letras = "abcdefghi"
+        prateleira = {f"uvr{c}{n}{e}": 0 for c in letras for n in (1, 2) for e in "gf"}
+        vende = {j: {i: {f"loja{k}": True, "taverna": True, "fraca": False} for i in prateleira} for k, j in enumerate(P.av.JOGOS)}
+        tipo = lambda s: 1 if s == "taverna" else 0  # noqa: E731
+        um, dois = (P.escolher_arremesso(vende, tipo, m) for m in (1, 2))
+        self.assertEqual((list(um), list(dois)), ([f"loja{k}" for k in range(4)], [f"loja{k}" for k in range(4, 8)]))
+        self.assertEqual({i[3] for x in (um, dois) for it in x.values() for i in it}, set(letras))
+        self.assertTrue(all(len({i[3] for i in it}) == 3 for it in um.values()))
+
+    def test_estoque_que_acaba_reprova(self):
+        import struct
+        def loja(infinito):
+            return b"STORV1.0" + struct.pack("<Ii", 0, 0) + bytes(0x24) + struct.pack("<II", 0x9C, 1) + bytes(0x9C - 0x3C) + b"clck30\0\0" + bytes(12) + struct.pack("<II", 1, infinito)
+        c = {"highhedg": self.C["highhedg"]}
+        self.assertEqual(P.acabou({"HIGHHEDG.STO": loja(1)}, c), [])
+        self.assertEqual(len(P.acabou({"HIGHHEDG.STO": loja(0)}, c)), 1)
+        self.assertEqual(len(P.acabou({}, c)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

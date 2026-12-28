@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 27/12/2026
 
+- P285: os seis casos das ORDENS lidos no jogo, 109 de 110; conferidor lê as três partes ao mesmo tempo (55 para 43 s)
+- P184: dez missões que o diário não registra, conferidas no jogo (234)
+- Fila da leva: 1350 exige o 600, título do 1490, conferidor da dificuldade aceita as cópias do Norte
+- 830: genérico não é único (26 nomes que o filtro deixava passar; Espada de Balduran fora, são dois itens)
+- P285: Korgan e Calliana lidos no jogo, 103 de 110
+- P299 e P300: prova de compra por jogo e prova de luta (32 alvos), ligadas na bateria final; captura sem partida sai 2
 - P285: 101 de 110 casos dos guias lidos no jogo; os 93 anteriores reconferidos com o leitor de roteiros consertado (nenhum mudou)
 - Leitores de roteiro: o corte é a LINHA RS, não as letras (CRUSADERS, PERSON sumiam calados)
 - P299 e P300 na cópia: conferidor de 480 faltas para 0

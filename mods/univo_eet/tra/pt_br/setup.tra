@@ -729,7 +729,7 @@ Desvantagens:
 @988 = ~Derrota em Dragonspear não prende mais a tela, e ser mau no Baldur's Gate 1 não tira mais a licença de magia de Athkatla~
 @989 = ~Consertos do EE Fixpack que a junção dos jogos perdeu: o sósia de Candlekeep, os observadores do esgoto e a fala de Halatathlaer~
 @990 = ~Conversas do Icewind Dale com as respostas que faltavam: Baldemar, Edion, Tarnelm, Denaini, Valesti e outros~
-@991 = ~O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara~
+@991 = ~O Sequenciador Menor do Paladino de Mystra não fecha mais o jogo, e dispara (só para save antigo: o kit não ganha mais este poder)~
 @992 = ~Anomen não some quando vence o prazo de Saerk: espera por você na Ordem do Coração Radiante~
 @993 = ~Oito defeitos que os autores já consertaram e ainda não publicaram: Taerom, o ettin da Floresta Selvagem, a cena da Neera na Ponte, a voz do Edwin e outros~
 @994 = ~Machados de duas mãos, o esqueleto do Devorador de Almas e Ajantis, que atacava o companheiro mau: mais três consertos ainda não publicados~
@@ -826,3 +826,4 @@ Cada Achar Armadilhas dá cinco tentativas, enquanto a revelação durar.~
 @1576 = ~Saiu do Norte em 1342, pescado do Mar do Gelo em Movimento por uma rede que esperava trutas.~
 @1577 = ~Os oito martelos de arremesso do Icewind Dale 2 voam como martelos, na cor da mão, sem ferir os companheiros nem escurecer a área~
 @1578 = ~Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga~
+@1579 = ~Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu~
