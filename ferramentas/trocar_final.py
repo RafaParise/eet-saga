@@ -20,6 +20,7 @@ from pathlib import Path
 PROJETO = Path.home() / "Projetos-locais/Enhanced Edition Trilogy (EET)"
 
 
+PREPARO = "univo_eet/salvaguarda/"   # fichas geradas para o instalador copiar ao override (1610): o jogo nao le esta pasta, o que conta e a do override (28/12)
 DESINSTALAR = re.compile(r"[^/]+/backup/\d+/")   # copia de desinstalacao do WeiDU: e de cada montagem, muda com o componente que mexeu no arquivo
 
 
@@ -58,7 +59,8 @@ def impede(final, candidata, projeto, volta=False):
     m = [f"pasta em uso: {x}" for x in abertos([final, candidata])]
     if volta:
         return m
-    somem = sorted(arquivos(final) - arquivos(candidata))
+    tem = arquivos(candidata)
+    somem = sorted(x for x in arquivos(final) - tem if not (x.startswith(PREPARO) and "override/" + x[len(PREPARO):] in tem))
     if somem:
         m.append(f"{len(somem)} arquivo(s) da final nao existem na candidata: {somem[:5]}")
     f = faltam_provas(candidata, projeto)

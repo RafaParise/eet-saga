@@ -67,6 +67,14 @@ def test_copia_de_desinstalacao_nao_conta_mas_o_resto_do_mod_sim(cena, capsys):
     assert roda(cena, str(cena / "eet-candidata")) == 2 and "1 arquivo(s) da final" in capsys.readouterr().out
 
 
+def test_ficha_de_preparo_so_passa_se_a_do_jogo_existir(cena, capsys):
+    (cena / "eet/univo_eet/salvaguarda").mkdir(parents=True)
+    (cena / "eet/univo_eet/salvaguarda/a.itm").write_text("x")
+    assert roda(cena, str(cena / "eet-candidata")) == 0
+    (cena / "eet/univo_eet/salvaguarda/sumiu.cre").write_text("x")
+    assert roda(cena, str(cena / "eet-candidata")) == 2 and "sumiu.cre" in capsys.readouterr().out
+
+
 def test_recusa_com_jogo_aberto_e_pasta_de_outro_lugar(cena, tmp_path_factory, capsys):
     p = subprocess.Popen(["sleep", "30"], cwd=cena / "eet/override")
     try:
