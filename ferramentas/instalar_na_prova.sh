@@ -36,6 +36,7 @@ instala() {
   grep -nE "ERROR|Fatal|WARN|SUCCESS|PARSE|near line" "$L" | cut -c1-250 | head -20; echo "weidu $r ($L)"
   # o WeiDU adivinha uma acao mal escrita e diz SUCCESSFULLY INSTALLED assim mesmo: o 1430 mexia no Zorl em vez da Brandi (26/12)
   grep -q "PARSE ERROR" "$L" && { echo "roteiro ou conversa mal escrita: ver $L"; return 1; }
+  python3 "$AQUI/ferramentas/textos_convertidos.py" "$C" --conferir || { echo "um mod perdeu os textos ao ser reposto"; return 1; }
   return $r
 }
 [ ${#resto[@]} -eq 0 ] || instala "${resto[@]}" || exit 1

@@ -11,6 +11,8 @@ if [ -n "${EXIGE:-}" ] && ! grep -qxF "${EXIGE#*|}" "${EXIGE%%|*}"; then echo "P
 # com a grafia do motor cada roteiro que o WeiDU repoe leva 25 a 45 s em vez de 1,2 (27/12: 5 min e ainda na bolsa). O montar_candidata.sh a refaz no fim
 echo "$(date +%T) grafia: de volta a do WeiDU enquanto monta"
 python3 "$HOME/Projetos/univo-core/entregas-eet/grafia_override.py" "$C" --desfazer || { echo "PAROU: a grafia nao voltou"; exit 1; }
+# banterpack e mapa-mundi perdiam os textos ao serem repostos (28/12)
+python3 "$F/textos_convertidos.py" "$C" || { echo "PAROU: textos convertidos"; exit 1; }
 # os do univo_eet que ficaram por cima da pintura e da bolsa saem primeiro; os outros, so antes das sub-racas. A lista fica em postos.txt, e o refazer_interface.sh os repoe
 bash "$F/instalar_na_prova.sh" "$C" --tirar --de-cima || { echo "PAROU: os de cima nao sairam"; exit 1; }
 for m in univo_municao univo_modelos univo_bolsa univo_item univo_subracas; do # os 16 corpos ficam por cima da bolsa: saem primeiro (28/12)

@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Textos_da_base.py: compara todos os textos da montagem nova com os da auditada
+- Textos_convertidos.py: banterpack e mapa-mundi não perdem mais as falas quando o WeiDU os tira e repoe (parada da leva, 28/12 3h53)
 - P276: sorteio, falha do sacerdote e magia interrompida lidos no executável; 14 pendências
 - P276: livro de regras com o que já foi medido e as três decisões do Rafael; 16 pendências
 - Depois_da_leva.sh: textos, munição por último, conferencias e leituras numa rodada; mod univo_municao
