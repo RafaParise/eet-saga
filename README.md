@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 139 de 325 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 140 de 326 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -447,6 +447,7 @@ Ainda sem lugar nas seções acima.
 - P323 📋 Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece
 - P324 📋 Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro
 - P325 🔨 Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam
+- P326 ✅ Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -472,10 +473,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 325 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 326 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 162 componentes, um a um |
 
-Em números: 627 programas em Python e 2217 testes automáticos.
+Em números: 629 programas em Python e 2230 testes automáticos.
 
 ## Como o trabalho é conferido
 

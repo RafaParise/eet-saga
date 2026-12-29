@@ -107,5 +107,6 @@ def test_quem_nao_foi_convidado_fica_na_casa_dele():
 def test_andar_ja_passou_por_kuldahar():
     """sem isto a ID2100 abre a tela do capitulo e a partida para (28/12)"""
     x = p.lua(p.MISSAO)
+    assert "'Para lugar nenhum'" in x and "'Para lugar nenhum'" not in p.lua()
     grava = 'SetGlobal("IWD_CHAPTER"'
     assert x.index(grava) < x.index("MoveToArea('ID2109')") and grava not in p.lua()

@@ -73,6 +73,7 @@ class Leitor:
         return sorted(n | {x[:-4] for x in self.over if x.endswith("." + ext)})
 
     def ler(self, nome, ext):
+        nome = nome.lower()  # a override esta indexada em minusculas: em maiusculas vinha, calado, o arquivo velho do .bif
         p = self.over.get(f"{nome}.{ext}")
         return (p.read_bytes() if p else self.jogo.conteudo(nome, TIPOS[ext])) or b""
 

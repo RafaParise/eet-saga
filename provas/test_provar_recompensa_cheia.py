@@ -15,5 +15,5 @@ def test_julgar():
 
 def test_lua_e_passos():
     x, s = p.lua(), " ".join(p.passos())
-    assert x.count(f'GiveItemCreate("{p.ENCHE}"') == 6 * p.QUANTAS and x.index(p.ENCHE) < x.index('"FC_GLOBAL_IWD_VARIABLE","GLOBAL",5') and s.index("saves:cheio,0") < s.index("saves:pago,0")
+    assert x.count(f'GiveItemCreate("{p.ENCHE}"') == 6 * p.QUANTAS and x.index('"FC_GLOBAL_IWD_VARIABLE","GLOBAL",5') < x.index("MoveToArea('BG1001')") < x.index(p.ENCHE) and s.index("saves:cheio,0") < s.index("saves:pago,0")
     assert p.main(["/nao/existe", "/nao/existe", "--so-comparar"]) == 2

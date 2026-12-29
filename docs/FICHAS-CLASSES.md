@@ -3,7 +3,7 @@
 Gerado por `python3 ferramentas/fichas_classes.py --md`; não editar à mão. Dados: `docs/fichas-classes.json`.
 **Proposta não é jogo:** só está no jogo o que diz *sim* na última coluna. Os livros foram lidos em cópia digital, que dá a seção e não a página impressa.
 
-Com ficha: 2. Sem ficha: 58.
+Com ficha: 3. Sem ficha: 57.
 
 ## Como se converte de uma edição para a outra
 
@@ -58,6 +58,22 @@ Paga com: Uma magia a menos por círculo por dia (jogo original).
 | 15 | Apoteose | Imune a sono, a paralisia e ao elemento da cor; +2 de Força, +1 de Carisma; enxerga no escuro. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Dragon_Disciple) | no 10: modelo do meio-dragão, +4 Força, +2 Carisma, armadura natural +4, visão no escuro, imune a sono, paralisia e ao elemento | C1: 10 + 5 = 15; C5; C3. O componente de hoje dá no 16 | 101 (39, 109, 175, 185), 44, 6, 63 e a resistência a 100% | parcial |
 | 17 | Sopro duas e três vezes | 2 vezes por dia no 17 e 3 no 20. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/sorcerer/bloodlines/bloodlines-from-paizo/draconic-bloodline/) | 1 vez no 9, 2 no 17, 3 no 20 | C1 | tabela da classe: ganha o feitiço de novo | não |
 
+## Mestre das feras (`BEASTMASTER`, patrulheiro): proposta
+
+Patrulheiro que luta em dupla com um animal que cresce com ele. Sozinho tem de ficar atrás do patrulheiro comum em dano; com o animal ao lado, tem de empatar com ele nos níveis 10, 20 e 30.
+
+Paga com: Nenhuma armadura acima de couro batido (jogo original; o livro diz que ele começa só com couro). Armas: as que ele mesmo faz, machado, clava, adaga, dardo, azagaia, bordão, funda e lança (Complete Ranger's Handbook), mais os arcos que o jogo já libera. Espada, alabarda, martelo e maça-estrela seguem proibidas. A proibição de todo metal, que o jogo tem, não é do livro e sai.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Companheiro animal | Escolhe um animal que o acompanha: urso, javali, corvo atroz, lobo ou aranha-lobo. Se cair, volta depois do descanso. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CRH/DD05709.htm) | animais comuns ou gigantes como companheiros em qualquer nível, em número pelo Carisma; o que morre se repõe | um só, para não encher a tela; a lista dos cinco é a do Baldur's Gate 3, que o dá no 3 | 214 (menu de escolha) e 67 (criatura chamada), uma ficha por animal e faixa de nível | não |
+| 1 | Laço que fortalece | O animal ganha +1 ponto de vida a cada nível do mestre. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CRH/DD05709.htm) | a cada nível do mestre, todos os companheiros ganham 1 ponto de vida | nenhuma | 18 no animal, pelo nível de quem chama | não |
+| 1 | Passo de bicho | +15% para se esconder e para andar em silêncio. | [jogo original](https://regalgoblins.com/2erules/CRH/DD05709.htm) | +5% para se esconder na natureza | fica o do jogo original, maior que o do livro | 59 e 275 | sim |
+| 1 | Amizade com animais | Acalma e atrai animais comuns ou gigantes. | [jogo original](https://regalgoblins.com/2erules/CRH/DD05709.htm) | telepatia a 30 pés: o animal se acalma e não ataca; pode virar companheiro | fica o Enfeitiçar Animal que o jogo dá a cada 2 níveis | 5 (SPCL311) | sim |
+| 5 | Laço de combate | O animal ganha -3 na CA e +3 de dano; do 9 em diante, -4 e +4. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Beast_Master) | no 5, o companheiro soma o bônus de proficiência à CA e ao dano | C1 e C8; o bônus é 3 do 5 ao 8 e 4 do 9 ao 12, e para aí porque o jogo de origem acaba no 12 | 0 e 73 no animal | não |
+| 8 | Invocação de animais | Lança Invocação de Animal 1 no 8, 2 no 10 e 3 no 12. | [jogo original](https://regalgoblins.com/2erules/CRH/DD05709.htm) | no 9, horda de até 100 dados de vida por nível, reunida em uma semana | fica o do jogo original: a horda é exército de campanha e não cabe numa luta de seis | 67 (SPRA304 a SPRA306) | sim |
+| 11 | Fúria bestial | O animal ganha 1 ataque a mais por rodada. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Beast_Master) | no 11, um ataque a mais para os companheiros | C1 | 1 no animal | não |
+
 ## Sem ficha ainda
 
-`BARD`, `BLADE`, `JESTER`, `SKALD`, `CLERIC`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `BEAST_FRIEND`, `SHAPESHIFTER`, `TOTEMIC_DRUID`, `FIGHTER`, `BARBARIAN`, `BERSERKER`, `DWARVEN_DEFENDER`, `KENSAI`, `WIZARD_SLAYER`, `MAGE`, `ABJURER`, `CONJURER`, `ENCHANTER`, `ILLUSIONIST`, `INVOKER`, `NECROMANCER`, `TRANSMUTER`, `WILDMAGE`, `MONK`, `BROKEN_ONES`, `DARK_MOON`, `OLD_ORDER`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `BEASTMASTER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `THIEF`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`
+`BARD`, `BLADE`, `JESTER`, `SKALD`, `CLERIC`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `BEAST_FRIEND`, `SHAPESHIFTER`, `TOTEMIC_DRUID`, `FIGHTER`, `BARBARIAN`, `BERSERKER`, `DWARVEN_DEFENDER`, `KENSAI`, `WIZARD_SLAYER`, `MAGE`, `ABJURER`, `CONJURER`, `ENCHANTER`, `ILLUSIONIST`, `INVOKER`, `NECROMANCER`, `TRANSMUTER`, `WILDMAGE`, `MONK`, `BROKEN_ONES`, `DARK_MOON`, `OLD_ORDER`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `THIEF`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`

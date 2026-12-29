@@ -62,7 +62,8 @@ def andanca(areas, missao, casa, antes=""):
     """[(ms, Lua)] do --andar: uma gravacao em cada area (area1 a area3), a missao fechada pela variavel e a volta a casa, com outra gravacao (andou)"""
     out = []
     for i, a in enumerate(areas, 1):
-        out += [(3000, f"game:SelectAll() uvC:MoveToArea('{a}')"), (9000, f"uvLog('area{i}.') " + E("SaveGame(1)"))]
+        # na casa do Hjollder ele puxa conversa, e a 1a resposta leva de volta a taverna de Luth (28/12): recusa
+        out += [(3000, f"uvAcha = {{'Para lugar nenhum'}} game:SelectAll() uvC:MoveToArea('{a}')"), (9000, f"uvLog('area{i}.') " + E("SaveGame(1)"))]
     var, _aberta, fechada = missao
     return out + [(4000, E(f'SetGlobal("{var}","GLOBAL",{fechada})') + f" uvLog('fechou {var}') {antes} game:SelectAll() uvC:MoveToArea('{casa}')".replace("  ", " ")),
                   (9000, "uvLog('andou.') " + E("SaveGame(1)"))]

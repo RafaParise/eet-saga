@@ -60,5 +60,12 @@ Leitura disto: o livro da 2ª edição sozinho não resolve o adivinhador (chega
 | BG3 | bg3.wiki | as 8 escolas, mestre das feras, círculos da Lua, da Terra e dos Esporos |
 | Discípulo de dragão | dandwiki SRD (3.5), d20pfsrd, bg3.wiki | ver `FICHAS-CLASSES.md` |
 
+## Lido em 28/12/2026, 22h10: mestre das feras (ficha escrita) e os três druidas (falta a ficha)
+- **Fora da ficha do mestre das feras, para decidir:** choque empático do livro (-2 em tudo na rodada seguinte à ferida do animal, e por 24 h se ele morrer ligado à mente), que o motor não faz sozinho; depois do nível 12 nenhuma fonte lida faz o animal crescer além de +1 de vida por nível (a regra opcional do livro dá +1 no ataque e +3 de vida por nível próprio do animal): é o ponto a medir no 20 e no 30.
+- **Metamorfo.** Jogo: lobisomem 1 vez a cada 2 níveis, lobisomem maior no 13, sem armadura. Livro (CDH 5056): formas desde o 1, o dobro de vezes; no 7, duas garras de 1d3 mais Força sem mudar o corpo todo. [BG3, Lua](https://bg3.wiki/wiki/Circle_of_the_Moon): transforma sem gastar a ação; troca magia por cura de 1d8 por círculo; golpes mágicos no 6; vida da forma sobe a cada 2 níveis; no 10, formas elementais de 90 a 103 de vida. É a vida que cresce que conserta o lobisomem no fim.
+- **Totêmico.** Jogo: animal espiritual (parou de crescer no 10, com 10 dados), sem metamorfose. Livro (CDH 5057): vira o animal do totem nível/3 + 1 vezes por dia, ALÉM da metamorfose de druida.
+- **Vingador (`BEAST_FRIEND`).** Jogo: seis magias arcanas, três formas a mais, -2 em Força e Constituição, só couro. Livro (CDH 5047): uma perícia de arma a mais e -1 de reação; nenhuma perda de atributo.
+- **Falta para as três fichas:** os números das formas de hoje (criatura e arma de cada uma, vida, golpes, encantamento), tirados do jogo.
+
 ## Falta ler
 Pathfinder ilusão, necromancia e alteração; Skills & Powers por classe (SP 2929 a 2962); High-Level Campaigns, sacerdote e guerreiro até o fim (o começo foi lido); Complete Priest's Handbook, por deus; BG3 das outras classes. Monge e ladrão: `KITS-PESQUISA-MONGE-LADRAO.md`, do núcleo.

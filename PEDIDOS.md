@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 139 |
+| Concluído | 140 |
 | Provado em cópia | 12 |
 | Em andamento | 53 |
 | Na fila | 34 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 82 |
 | Encerrado | 2 |
-| **Total** | **325** |
+| **Total** | **326** |
 
-## ✅ Concluído (139)
+## ✅ Concluído (140)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -156,6 +156,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P274 | Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu | Entregue a ele o plano (docs/COMPANHEIROS-PLANO.md) com fases, regras, riscos e decisões em aberto; ele leu e respondeu |
 | P299 | Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga | Na versão final: programa em 0 para jogo ou capítulo com loja de armas aberta sem cada tipo de arremesso e de munição, comum e na melhor variante que cabe naquele ponto; estoque que não acaba; compra em partida em cada jogo, com foto |
 | P300 | Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma | Tabela tipo x jogo x variante (encantamento e elemento) aprovada por ele, com a fonte de cada uma nos livros de AD&D ou nos jogos; na versão final: programa em 0 para inimigo da saga que algum tipo de arremesso não consiga ferir com o que se compra naquele ponto (encantamento exigido, resistência e imunidade), sem variante forte demais para o jogo; nome, descrição, ícone e projétil próprios; partida com cada tipo contra inimigo imune à arma comum |
+| P326 | Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada | Ele recebe a recomendação com o motivo e o que se perde; a cópia só sai com o sim dele |
 
 ## 🧪 Provado em cópia (12)
 

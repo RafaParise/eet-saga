@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Leitor: nome em maiusculas lia o arquivo velho; P326 fechado; leituras de P172, P195, P196 e P223 em 0 no jogo instalado
+- P323 a P325: números de hoje das formas de druida e dos animais do totêmico (so leitura)
+- P326: copia p78/certa analisada e registros guardados; P78 e P87 completos; ficha do mestre das feras
 - P323/P324: monge e ladrão do Pathfinder, Quatro Elementos com números e a fonte de Ilmater para os Alquebrados
 - P200, P319, P322, P325: livros da 2a edição por comando; fichas-modelo do discípulo de dragão e do adivinho com conferidor; 2030 aceito
 - P323/P324: caçador de recompensas (Bloodhound, 3.5), duelista e os quatro kits de monge contra o BG3
@@ -70,7 +73,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Acentos_dobrados.py: o banterpack volta com os acentos certos (746 falas); a retomada pula os componentes ja postos
 - Leva retomavel do meio (RETOMAR=1) e texto do Monge dos Alquebrados devolvido
 - Textos_da_base.py: compara todos os textos da montagem nova com os da auditada
-- Textos_convertidos.py: banterpack e mapa-mundi não perdem mais as falas quando o WeiDU os tira e repoe (parada da leva, 28/12 3h53)
+- Textos_convertidos.py: banterpack e mapa-mundi não perdem mais as falas quando o WeiDU os tira e repõe (parada da leva, 28/12 3h53)
 - P276: sorteio, falha do sacerdote e magia interrompida lidos no executável; 14 pendências
 - P276: livro de regras com o que já foi medido e as três decisões do Rafael; 16 pendências
 - Depois_da_leva.sh: textos, munição por último, conferencias e leituras numa rodada; mod univo_municao
@@ -308,7 +311,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Univo P240: grupo so vale com RD no começo do nome; prova do descanso pelo botão (a ação de roteiro nunca sorteia)
 - Saida do convidado provada em parte; cenario com o Coran, botões no lugar
 - P245 a P250 na versão 2
-- A : suprimentos, cansaco e viagem com descanso, para a versão 2
+- A : suprimentos, cansaço e viagem com descanso, para a versão 2
 - Convidado sai pela saida completa do motor e sobe para a vaga que abre (prova na fila); 1680 abertura do Dragonspear
 - P241 a P244 vão para a versão 2, por decisão do Rafael
 - Fala da aprovacao ligada a P241 a P244

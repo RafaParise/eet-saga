@@ -88,7 +88,7 @@ def test_todos_ganham_retrato_lista_sem_repetir_e_desfazer_volta_igual(tmp_path,
     assert "LIVRE" in lista and "MINSC" not in lista and "GEMEO" not in lista
     assert lista.index("'EU'") < lista.index("LIVRE") and "EUZ" not in lista
     depois = {f.name: f.read_bytes() for f in ov.iterdir()}
-    assert rodar(p, "--aplicar") == 0
+    assert rodar(p, "--aplicar") == 2  # recusa de proposito: a segunda vez perderia a guarda do original
     assert {f.name: f.read_bytes() for f in ov.iterdir()} == depois  # rodar de novo nao muda nada
     assert rodar(p, "--desfazer") == 0
     assert {f.name: f.read_bytes() for f in ov.iterdir()} == antes

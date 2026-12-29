@@ -22,8 +22,9 @@ SALVA = "game:SelectAll() game:CenterOnGroupLeader() "
 def fases():
     enche = [(3000, " ".join(E(f'GiveItemCreate("{ENCHE}",Player{p},1,0,0)') for _ in range(QUANTAS))) for p in range(1, 7)]
     volta = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"Chapter": 7, "IWDEET_IWD1_COMPLETE": 1, "UVTEMPO": 1, "UVLUTHV": 1, "FC_GLOBAL_IWD_VARIABLE": 5}.items())
-    return [(5000, "C:CreateCreature('kivan6') " + E('ActionOverride("Kivan",JoinParty())')), (12000, "game:SelectAll() uvC:MoveToArea('BG1001')"), *enche,
-            (3000, SALVA + "uvLog('cheio.') " + E("SaveGame(1)")), (4000, "uvLog('cheio salva.')"), (20000, E("ActionOverride(Player1,JumpToPoint([345.480]))") + " " + volta), (2000, "uvLog('chama') " + E('ActionOverride("FCIWDELM",StartDialogNoSet(Player1))')),
+    # as variaveis antes de tudo: o mago puxa a conversa assim que ve a equipe, e com 0 ele oferecia a viagem (28/12)
+    return [(5000, volta + " C:CreateCreature('kivan6') " + E('ActionOverride("Kivan",JoinParty())')), (12000, "game:SelectAll() uvC:MoveToArea('BG1001')"), *enche,
+            (3000, SALVA + "uvLog('cheio.') " + E("SaveGame(1)")), (4000, "uvLog('cheio salva.')"), (20000, E("ActionOverride(Player1,JumpToPoint([345.480]))")), (2000, "uvLog('chama') " + E('ActionOverride("FCIWDELM",StartDialogNoSet(Player1))')),
             (6000, "if Infinity_GetScriptVarInt('FC_GLOBAL_IWD_VARIABLE') ~= 6 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return end uvLog('pagou')"),
             (3000, SALVA + "uvLog('pago.') " + E("SaveGame(1)")), (4000, "uvLog('pago salva.')")]
 

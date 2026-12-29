@@ -4,6 +4,40 @@ Parcial de 24/12/2026, 23h05: a prova foi PARADA por ordem do Rafael (a EET fica
 
 **Conta:** 141 passadas (127 mods; alguns voltam no fim para a fala com outro mod). **48 entraram, 6 não entraram, 87 não foram tentadas.**
 
+## Resultado completo (lido em 28/12/2026; vale acima do parcial abaixo)
+
+A prova terminou em 25/12, 01h32: 141 passadas, **117 entraram inteiras, 24 não**, 107 min de instalação somados. O parcial abaixo (48, 6 e 87) é de antes disso.
+P87 refeito na cópia completa: 142 componentes, 20 com GRAVE, 66 sem achado (`docs/HISTORIA-INTACTA.md`). O maior é a Rjali, que o parcial não tinha visto: componente 3 troca a condição de 288 respostas do original e o 4 some com 322 blocos de roteiro.
+Resultado, registros de instalação, ordem e os dois WeiDU.log: `~/.cache/eet-p78-resgate` e, no SSD Kodak, `parise-backups/eet/resultados-velhos/p78-resgate`. Pacotes: os 127 de `downloads/personagens` testados por dentro, todos bons.
+A cópia `p78/certa` foi apagada em 28/12 com o sim do Rafael (os comandos abaixo que a citam pedem uma cópia nova da `base`). Ela partia de uma montagem de 23/12, sem CDTweaks, SCS e EET_end: servia de ensaio, não de base da versão 2.
+
+| não entrou inteiro | componentes | última linha do instalador |
+|---|---|---|
+| Brage's Redemption - Brage NPC [BG1+BG2] (passada 1) | 0 de 1 | The quest "Brage's Sword" from bgqe needs to be installed. |
+| Compass Of Womanhood [BG2] (passada 1) | 0 de 1 | PASSOU DE 25 MIN |
+| Kitanya [BG2] (passada 1) | 0 de 1 | NOT INSTALLED DUE TO ERRORS Kitanya Conversation/Romance Mod for BG2 |
+| Chiara NPC [BG2] (passada 1) | 0 de 1 | /bin/sh: linha 1: chiara/chiadel.bat: Permissão negada |
+| Moddie the vixen [BG2] (passada 1) | 0 de 1 | NOT INSTALLED DUE TO ERRORS Moddie, "the fox monster in your backpack" |
+| Summon Bhaalspawn (Sandra NPC) [BG2] (passada 1) | 0 de 2 | /bin/sh: linha 1: weidu_external/sbs/languages/autotra/utf8/english/setup.tra: Arquivo ou diretório inexistente |
+| Cassia-NPC [IWD] (passada 1) | 0 de 1 | This component must be installed on IWD:EE. |
+| Dendjelion [IWD] (passada 1) | 0 de 1 | NOT INSTALLED DUE TO ERRORS Dendjelion NPC for IWD:EE |
+| Guldruk NPC [IWD] (passada 1) | 0 de 1 | This component must be installed on IWD:EE. |
+| Hommet [IWD] (passada 1) | 0 de 1 | NOT INSTALLED DUE TO ERRORS Hommet Shaw for IWD EE... because - hey, why not? I'm STARVING. What do they eat in Icewind Dale? Let's check it |
+| Ina [IWD] (passada 1) | 0 de 1 | NOT INSTALLED DUE TO ERRORS Ina NPC for IWD:EE |
+| IWD NPC Project [IWD] (passada 1) | 0 de 1 | /bin/sh: linha 1: iwdnpc/language/english/fl#utf8_setup-iwdnpc.tra: Arquivo ou diretório inexistente |
+| Karihi NPC [IWD] (passada 1) | 0 de 1 | This component must be installed on IWD:EE. |
+| Minerva NPC [IWD] (passada 1) | 0 de 1 | This component must be installed on IWD:EE. |
+| Oak-Maw [IWD] (passada 1) | 0 de 1 | NOT INSTALLED DUE TO ERRORS Oak-Maw NPC for IWD:EE |
+| Tipps [IWD] (passada 1) | 0 de 1 | This mod requires Geomantic Sorcerer - download the mod from Gibberlings Three website |
+| Vito [IWD] (passada 1) | 0 de 1 | NOT INSTALLED DUE TO ERRORS Vito, the Kenku Diviner |
+| Xikâsz's Grove of Chaos [IWD] (passada 1) | 0 de 1 | NOT INSTALLED DUE TO ERRORS Xikasz's Grove Of Chaos - a quest & companion mod for IWD:EE -> Yes, but don't patch existing save games. |
+| Athanasios NPC [IWD] (passada 1) | 0 de 1 | This component must be installed on IWD:EE. |
+| Nirik NPC [IWD] (passada 1) | 0 de 1 | This component must be installed on IWD:EE. |
+| T'viy [IWD] (passada 1) | 0 de 1 | NOT INSTALLED DUE TO ERRORS T'viy NPC for IWD:EE |
+| Love Conquers All [BG1+BG2] (passada 1) | 0 de 1 | FATAL ERROR: Sys_error("./LCA.tp2: No such file or directory") |
+| Love Conquers All Explicit [BG1+BG2] (passada 1) | 0 de 1 | FATAL ERROR: Sys_error("./lca_explicit.tp2: No such file or directory") |
+| Brage's Redemption - Brage NPC [BG1+BG2] (passada 2) | 0 de 1 | Brage's Redemption mod main component needs to be installed. |
+
 ## Retomar do ponto
 
 ```
