@@ -13,7 +13,7 @@
          com --instalado: os dardos da propria copia (componente 2280), nada de arquivo de prova; confere antes o prazo que veio no feitico (--prazo) e so passa (saida 0) se NINGUEM piscar, dentro ou fora
 Dez saves em mais de 60 s de arma na mao: em cada um, cada pessoa tem de ter o bonus certo, uma vez de cada grau (falta = piscou; sobra = acumulou). Mais a conta de cada golpe e a leitura do motor.
 No fim todos sacam a espada: o bonus some em ate PRAZO + 2 s?
-Uso: ~/.cache/eet-vaga.sh python3 provar_vigia.py COPIA DESTINO [antes|forca|funda|mesma|comeco|grupo] [--prazo N] [--instalado] [--so-comparar]      ~2 min por cena, duas por vez
+Uso: ~/.cache/eet-vaga.sh python3 provar_vigia.py COPIA DESTINO [antes|forca|funda|mesma|comeco|grupo] [--prazo N] [--instalado] [--girar N] [--so-comparar]      ~2 min por cena, duas por vez
 Saida 0 = forca e funda certas em todos os saves; 1 = diferenca; 2 = falta prova. A cena antes so informa.
 """
 import argparse
@@ -71,6 +71,18 @@ def arquivos(ler, eff, magia, dura=PRAZO):
     out |= {"uvwdar.itm": w.ao_vestir(ler("dart01", "itm"), vigia("D"), marca=8), "uvwarc.itm": w.ao_vestir(ler("bow01", "itm"), vigia("Q")), "uvwfun.itm": w.ao_vestir(ler("slng01", "itm"), vigia("F")),
             "uvwfu2.itm": w.ao_vestir(ler("slng01", "itm"), vigia("F"), vigia("Q"), marca=0)}
     return out
+
+
+def girada(casos, n):
+    """a mesma lista comecando n lugares depois: diz se uma leitura estranha e da pessoa ou do lugar dela na fila"""
+    n %= len(casos)
+    return (*casos[n:], *casos[:n])
+
+
+def ja_vigiada(b):
+    """a arma ja traz a vigia do componente 2280 (efeito 272 que chama um UVFLV*)? Entao a da prova soma com ela e tudo sai em dobro (29/12/2026)"""
+    fo, fi, n = struct.unpack_from("<IHH", b, 0x6A)
+    return any(struct.unpack_from("<H", b, z)[0] == 272 and b[z + 20:z + 28].upper().startswith(b"UVFLV") for z in range(fo + 48 * fi, fo + 48 * (fi + n), 48))
 
 
 def dano(ficha):
@@ -371,6 +383,7 @@ def main(argv=None):
     ap.add_argument("qual", nargs="?", choices=(*CENAS, "mesma", "comeco", "grupo"))
     ap.add_argument("--prazo", type=int, default=PRAZO, help="segundos que o bonus dura (a volta fica em 1 s)")
     ap.add_argument("--instalado", action="store_true", help="so na cena grupo: os dardos da copia, com o 2280 instalado")
+    ap.add_argument("--girar", type=int, default=0, metavar="N", help="cenas antes, forca e funda: as mesmas pessoas, cada uma N lugares antes na fila")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -383,7 +396,11 @@ def main(argv=None):
     l, over, falta, erro = d.mm.gm.Leitor(a.copia), a.copia / "override", 0, 0
     if a.qual in ("mesma", "comeco", "grupo"):
         return {"mesma": mesma, "comeco": comeco, "grupo": grupo}[a.qual](a, d, l)
+    CENAS.update({x: girada(c, a.girar) for x, c in CENAS.items()})
     quais = [a.qual] if a.qual else list(CENAS)
+    if not a.so_comparar and any(ja_vigiada(l.ler(x, "itm")) for x in ("dart01", "bow01", "slng01")):
+        print("SEM PROVA: a copia ja tem o 2280, e a vigia da prova somaria com a dele; para o instalado, provar_forca_instalada.py")
+        return 2
     a.destino.mkdir(parents=True, exist_ok=True)
     if not a.so_comparar:
         arq, cenas, base = arquivos(l.ler, d.pt.eff, d.pr.magia, a.prazo), {}, {}

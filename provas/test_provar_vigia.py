@@ -108,3 +108,16 @@ def test_instalado_cobra_de_todos_e_le_o_prazo_da_copia():
     assert v.prazo_instalado(lambda n, x: b) == 3 and v.prazo_instalado(lambda n, x: None) is None
     assert v.dano(ficha((286, 1, "UVFLG1"), (286, 1, "UVFLG2"))) == (2, 1)
     assert 'GiveItemCreate("DART01"' in " ".join(y for _, y in v.fases_grupo(lambda y: y, [("uvya00", (1, 1))], (1, 1), "DART01"))
+
+
+def test_girar_muda_o_lugar_e_nao_as_pessoas():
+    g = v.girada(v.FORCA, 1)
+    assert sorted(map(str, g)) == sorted(map(str, v.FORCA)) and g[5] == v.FORCA[6] and g[-1] == v.FORCA[0]
+    assert v.girada(v.FORCA, 0) == v.FORCA == v.girada(v.FORCA, len(v.FORCA))
+
+
+def test_arma_que_ja_tem_a_vigia_do_2280():
+    def item(op, res):
+        return bytes(0x6A) + struct.pack("<IHH", 0x72, 0, 1) + struct.pack("<H", op) + bytes(18) + res.ljust(8, b"\0") + bytes(20)
+    assert v.ja_vigiada(item(272, b"UVFLVd"))
+    assert not v.ja_vigiada(item(272, b"UVWED")) and not v.ja_vigiada(item(177, b"UVFLVd"))

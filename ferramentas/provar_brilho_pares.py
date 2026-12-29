@@ -53,6 +53,21 @@ def junta(nome, folhas, rotulos=()):
     W.save(nome)
 
 
+def decora(b, magia, circulo):
+    """a ficha com a magia de mago sabida e decorada: so o SpellRES, que exige isto, para quando a pessoa leva dano"""
+    b, lugares = bytearray(b), [(c, 0) for c in range(7)] + [(c, 1) for c in range(9)] + [(0, 2)]
+    sabe = len(b)
+    b += magia.encode().ljust(8, b"\0") + struct.pack("<HH", circulo - 1, 1)
+    info = len(b)
+    for c, tipo in lugares:
+        q = int((c, tipo) == (circulo - 1, 1))
+        b += struct.pack("<HHHHII", c, q, q, tipo, 0, q)
+    mem = len(b)
+    b += magia.encode().ljust(8, b"\0") + struct.pack("<I", 1)
+    struct.pack_into("<IIIIII", b, 0x2A0, sabe, 1, info, len(lugares), mem, 1)
+    return bytes(b)
+
+
 def main():
     copia, destino, modo = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     if not copia.name.startswith("_prova-"):
@@ -84,7 +99,9 @@ def main():
         novos["uvbp00.spl"] = lenta(l.ler("spwi304", "spl"))
         for i, efs in enumerate(((), [(189, 6, 0)], [(189, 10, 0)], (), ())):
             novos[f"uvbc{i}.cre"] = q.bicho(molde, f"uvbc{i}", efs=efs)
-        fases += [(2000, " ".join(E(f'ActionOverride("uvbc{i}",{"Force" if i < 3 else ""}Spell{"" if i < 3 else "NoDec"}RES("uvbp00",Myself))') for i in range(5))),
+            if i > 2:
+                novos[f"uvbc{i}.cre"] = decora(novos[f"uvbc{i}.cre"], "uvbp00", 3)
+        fases += [(2000, " ".join(E(f'ActionOverride("uvbc{i}",{"Force" if i < 3 else ""}SpellRES("uvbp00",Myself))') for i in range(5))),
                   (9000, E('ActionOverride(Player1,ApplyDamage("uvbc3",5,CRUSHING))') + " " + E('ActionOverride(Player1,Kill("uvbc4"))'))]
         passos += " log:UVREF.fase.5[.] " + " espera:0.6 ".join(f"foto:c{k:02}" for k in range(12))
     fases.append((500, ""))

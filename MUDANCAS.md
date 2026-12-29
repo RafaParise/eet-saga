@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Prova do brilho com magia decorada: o elemento nunca passa do brilho da escola
 - Brilho do elemento acompanha quem conjura depressa
 - Pedra e raizes aparecem por cima do brilho; prova de um par com dez magias
 - Escultura de Feitiço alcança o subfeitico (146 e 326), menu so com o que ela muda, trava das bestas +3, escudo do Balor (2360) e conferidor que aceita desenho; 20 de 20 em partida
