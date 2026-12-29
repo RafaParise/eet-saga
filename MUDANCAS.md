@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P322: o feitiço de resposta (232) mira em quem bateu, não em quem lança
+- Leva: a bastarda de duas mãos golpeia como a espada de duas mãos (48/32/20); conferidores conhecem a irmã
+- P322: desvairado pela tabela que o motor le; proteção contra o próprio feitiço sempre no fim; prova ignora a marca da aura
 - Prova de quem entra na equipe ja no nível (P319)
 - 2190: a conferência separa o efeito posto nas magias do jogo; os testes passam de novo
 - P319, P322: oitava fornada do 2190 (flechas encantadas, garras, dissipar o mal, curandeiro abençoado)

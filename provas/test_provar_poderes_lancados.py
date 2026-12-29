@@ -158,3 +158,32 @@ def test_vida_com_prazo_nao_mata():
     assert t.julgar_vida("b", 40, fim(None))[0] is False and t.julgar_vida("b", 40, fim(cheia(cre(-37), 40)))[1].startswith("MORREU")
     assert t.julgar_vida("b", 40, fim(cheia(cre(1), 80)))[0] is False  # o maximo ficou dobrado
     assert t.julgar_vida("b", 40, [{"b": cheia(cre(40), 40)}] * 4)[0] is None
+
+
+def test_faixa_de_nivel_atraso_leque_e_inimigo():
+    j = jogo(p_spl=spl((1, [fx(13, dur=0, dado=(3, 0)), fx(45, dado=(7, 4)), fx(40, dado=(11, 8))]), alvo=1), d_spl=spl((1, [fx(0, 1), fx(73, -2, tempo=4)])), s_spl=spl((1, [fx(12, 1, dur=0)]), alvo=4, proj=12),
+             c_spl=spl((1, [fx(17, 15, dur=60), fx(23)])))
+    j.pro[12], j.l["leque.pro"] = "leque", pro(0x800)
+    assert quem(j, "p")[0] == [("c", 45, 0, "ja")]  # nivel 5
+    assert quem(j, "d")[:2] == ([("a", 0, 1, "ja")], ["d: efeito 73 so vem depois de 60 s"])
+    assert quem(j, "s") == ([("c", 12, 1, "ja")], [], True)
+    s = [(0, {"a": cre(315), "b": cre(300), "c": cre(300)})] * 4
+    assert t.julgar(caso(j, "c"), s) == ([], ["a: efeito 23 e na hora, nao fica na ficha"], 1)
+
+
+def test_sorteio_e_dado_gravado():
+    j = jogo(uvwm02_spl=spl((1, [fx(129, 1, 0)])))
+    s = lambda *e: [(1000, {"a": cre(300, *e), "b": cre(300), "c": cre(300)})] * 4  # noqa: E731
+    assert t.julgar(caso(j, "uvwm02"), s((129, 1, 3, 4096, 1870, "UVWM02")))[0] == []
+    extra = s((129, 1, 3, 4096, 1870, "UVWM02"), (280, 1, 0, 4096, 1870, "UVWM02"))
+    assert "efeito 280" in t.julgar(caso(j, "uvwm02"), extra)[0][0]
+    assert t.julgar(caso(j, "uvwm02", duvida=["uvwm02: efeito 280 sai 50% das vezes"]), extra)[0] == []
+
+
+def test_condicoes_de_vida_estado_e_a_negacao_do_ou():
+    j = jogo()
+    j.prot = [x.split() for x in (PROT + b"5_CURRENTHP>=n 0x000 -1 4\n6_NEM_UM_NEM_OUTRO 0x104 1 2\n7_STATEBITS 0x111 16 8\n8_NAO_MAU 0x110 3 11\n").decode().splitlines()[3:]]
+    forte, fraco = t.pessoas(10)["c"], t.pessoas(10, fraco=True)["c"]
+    assert j.vale(5, 260, forte) and not j.vale(5, 260, fraco) and j.leu_vida
+    assert j.vale(6, 9, forte) and not j.vale(6, 1, forte)  # nem morto-vivo nem acima do nivel n
+    assert j.vale(7, 0, forte) is False and j.vale(8, 0, forte) is False and j.vale(8, 0, t.pessoas(10)["a"])

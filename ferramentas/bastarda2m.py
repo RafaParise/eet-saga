@@ -21,7 +21,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 NOMES = AQUI / "bastarda2m.json"
 BASTARDA, ESPADA = 89, 20
-GOLPES = (60, 40, 0)  # por cima, corte e estocada: os da espada de duas maos
+GOLPES = (48, 32, 20)  # por cima, corte e estocada: os da espada de duas maos depois do 1060
 CAMPANHAS = ("baldur", "baldur25", "bdbaldur")  # os roteiros das tres campanhas, como no componente 300
 FALA_1 = "Empunhadura: com esta espada na mão, a habilidade \"Segurar com as duas mãos\" a transforma em arma de duas mãos."
 FALA_2 = ("Empunhadura: segurada com as duas mãos, sem escudo nem segunda arma. A habilidade \"Segurar com uma mão\" desfaz a troca; "

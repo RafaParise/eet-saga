@@ -36,9 +36,14 @@ def test_junta():
 
 @PRECISA
 def test_montagem():
-    m = c.montar(Leitor(COPIA))
+    l = Leitor(COPIA)
+    m = c.montar(l)
     assert all(4 <= len(n) <= 8 and len(b) >= 0x9A for n, (b, _) in m.spl.items())
     assert all(any(li.values()) for v in m.linhas.values() for li in v)
+    for n, (b, _) in m.spl.items():
+        for efs in c.por_cabeca(b):
+            meu = [k for k, e in enumerate(efs) if e[:2] == b"\xce\0" and e[20:28].rstrip(b"\0").decode("latin1").lower() == n]
+            assert not meu or meu[0] == len(efs) - len(meu), n
     # guerreiro: +1/+1 no 5 e +4/+4 no 17, e so ele (326 com a classe 2)
     linha = next(li for li in m.linhas["FIGHTER"] if 5 in li and 4 not in li and li[5] != li[9])
     dentro = c.so_efeitos(m.spl[linha[17][3:].lower()][0])[0]
@@ -121,7 +126,7 @@ def recebe(m, l, kit, classe, niveis):
                 nato[r.upper()] += 1
             elif op == 326 and (nomes[q] in vale and vale[nomes[q]](v) or q == 0):
                 xs = c.so_efeitos(m.spl[r][0])
-                if r.startswith(c.RECRUTAS[:4]) or any(x[:2] == b"\xab\0" for x in xs) or len(xs) == 1 and nomes[struct.unpack_from("<i", xs[0], 8)[0]] == "CLASS=n":  # a porta de classe, ou a de um poder nato
+                if r.startswith(c.RECRUTAS[:4]) or any(x[:2] == b"\xab\0" for x in xs) or r in m.portas:  # a porta de classe, ou a de um poder nato
                     anda(r)
                 else:
                     sempre.append(r)

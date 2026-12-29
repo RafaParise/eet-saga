@@ -22,6 +22,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
+import gemeas  # noqa: E402
 import itens_presos as ip  # noqa: E402
 from lojas_itens import Leitor, res  # noqa: E402
 
@@ -45,7 +46,8 @@ def efeito(e):
 def de_jogo(d):
     """o que muda a conta: efeitos ao vestir, cada ataque, encantamento, pericia e peso. O bit 2 das marcas do ataque e so 'quebravel'"""
     oa, na, oe, ie, ne = struct.unpack_from("<IHIHH", d, 0x64)
-    efs = lambda i, n: tuple(sorted(x for k in range(n) if (x := efeito(d[oe + 48 * (i + k):oe + 48 * (i + k) + 48]))))  # noqa: E731
+    troca = lambda e: struct.unpack_from("<H", e)[0] in (122, 123, 265) and e[20:28].rstrip(b"\0").upper() in gemeas.EMPUNHA  # noqa: E731 - a habilidade de mudar de empunhadura leva o nome da propria arma
+    efs = lambda i, n: tuple(sorted(x for k in range(n) if not troca(d[oe + 48 * (i + k):oe + 48 * (i + k) + 48]) and (x := efeito(d[oe + 48 * (i + k):oe + 48 * (i + k) + 48]))))  # noqa: E731
     ataques = []
     for k in range(na):
         h = d[oa + 56 * k:oa + 56 * k + 56]
@@ -74,7 +76,7 @@ def acusar(itens, chega, icones):
                 out.append(("ICONE", (i,), ic))
         if not texto:
             out.append(("SEM TEXTO", (i,), ""))
-        if cat in VESTE:
+        if cat in VESTE and i.lower() not in gemeas.IRMA:
             grupos[limpo(nome), limpo(texto)].append(i)
     for (nome, _), v in sorted(grupos.items()):
         if len({de_jogo(itens[i]["d"]) for i in v}) > 1:

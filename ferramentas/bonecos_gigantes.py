@@ -276,12 +276,12 @@ def tph(letras):
 
 
 def sem_cor(b):
-    """o item sem as letras do boneco e sem os efeitos de cor (7), que o 1160 acrescenta: cabecalho, ataques e efeitos em ordem"""
+    """o item sem as letras do boneco e sem os efeitos de cor (7), que o 1160 acrescenta, nem o que os componentes das armas mudam depois (dano contra grandes, 179; tipo de dano; texto): cabecalho, ataques e efeitos em ordem"""
     ph, nh, pf, ig, ng = struct.unpack_from("<IHIHH", b, 0x64)
-    ef = lambda i, k: [bytes(b[o:o + 48]) for o in range(pf + 48 * i, pf + 48 * (i + k), 48) if struct.unpack_from("<H", b, o)[0] != 7]  # noqa: E731
-    cab = [bytes(b[o:o + 0x1E]) + bytes(b[o + 0x22:o + 0x38]) for o in range(ph, ph + 56 * nh, 56)]
+    ef = lambda i, k: [bytes(b[o:o + 48]) for o in range(pf + 48 * i, pf + 48 * (i + k), 48) if struct.unpack_from("<H", b, o)[0] not in (7, 179)]  # noqa: E731
+    cab = [bytes(b[o:o + 0x1C]) + bytes(b[o + 0x22:o + 0x38]) for o in range(ph, ph + 56 * nh, 56)]
     seus = [ef(*struct.unpack_from("<HH", b, o + 0x20)[::-1]) for o in range(ph, ph + 56 * nh, 56)]
-    return bytes(b[:0x22]) + bytes(b[0x24:0x64]), cab, seus, ef(ig, ng)
+    return bytes(b[:0x22]) + bytes(b[0x24:0x54]) + bytes(b[0x58:0x64]), cab, seus, ef(ig, ng)
 
 
 def conferir(jogo):

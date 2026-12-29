@@ -58,9 +58,7 @@ def esperado(m, kit, nivel):
         for n, cel in li.items():
             if n > nivel:
                 continue
-            nome, dono = cel[3:].lower(), kit in cl.PURAS
-            if dono:  # a porta: 326 -> o feitico de verdade
-                nome = cl.so_efeitos(m.spl[nome][0])[0][20:28].rstrip(b"\0").decode().lower()
+            nome = m.portas.get(cel[3:].lower(), cel[3:].lower())  # a porta so pergunta quem e
             efs = cl.so_efeitos(m.spl[nome][0]) if cel.startswith("AP_") else None
             if efs is None and nome not in m.spl:  # mais usos de um poder do jogo: vale a conta da tabela toda
                 nato[nome.upper()] = do_jogo(m.l, cl.tabelas(m.l)[kit][0], nome.upper(), nivel)
@@ -81,8 +79,9 @@ def pela_cor(m):
 def erros(ficha, m, kit, nivel):
     x, out = c.ler_cre(ficha), []
     por = collections.Counter()
-    for (_, _, rec), n in x["efeitos"].items():
-        por[rec.upper()] += n
+    for (op, _, rec), n in x["efeitos"].items():
+        if op != 324:  # a marca de quem esta fora de uma aura (o proprio dono) fica gravada, e nao faz nada
+            por[rec.upper()] += n
     memo = collections.Counter({k.upper(): n for k, n in x["memo"].items()})
     nossos = {n.upper() for n in m.spl} - pela_cor(m)
     if kit == CONTROLE:

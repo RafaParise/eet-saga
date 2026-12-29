@@ -28,6 +28,7 @@ CODIGO = {"DIVINER": "DV", "ABJURER": "AB", "CONJURER": "CJ", "ENCHANTER": "EN",
           "SKALD": "SK", "ASSASIN": "AS", "BOUNTY_HUNTER": "BH", "SWASHBUCKLER": "SW", "SHADOWDANCER": "SH", "MONK": "MO", "DARK_MOON": "DM", "SUN_SOUL": "SU",
           "HELM": "HE", "LATHANDER": "LA", "TALOS": "TA", "OHTYR": "TY", "OHTEMPUS": "TE", "OHMASK": "MA", "OHOGHMA": "OG", "OHSELUNE": "SE", "OHBANE": "BN", "OHILMATER": "IM",
           "DRUID": "DR", "SHAMAN": "XA", "SORCERER": "FT", "MAGE": "MG", "WILDMAGE": "WM"}
+LE_OUTRA = {"WILDMAGE": "clabma01"}  # o executavel so conhece CLABMA01 a 09: o desvairado le a do mago, e a clabma10 da kitlist nunca abre (partida de 29/12: nao recebeu nada)
 SEM_KIT = {"PALADIN": "clabpa01", "BARD": "clabba01", "MONK": "clabmo01", "SHAMAN": "clabsh01"}  # classe sem multiclasse: a tabela ja e so dela
 # projetis nossos: (de qual nasce, {campo: valor}). Raio em 0x204 e 0x206 (510 = 9 m; 448 = a vista); 0x200 = 0xC0 so aliados, 0x40 so inimigos; 0x224 = abertura do cone; 0x21a = 0 sem desenho
 AREAS = {"UVMA30": ("invis10", {0x200: 0xC0, 0x204: 510, 0x206: 510, 0x21A: 0}), "UVMI30": ("invis10", {0x200: 0x40, 0x204: 510, 0x206: 510, 0x21A: 0}), "UVMAVIS": ("invis10", {0x200: 0xC0, 0x204: 448, 0x206: 448, 0x21A: 0}),
@@ -37,6 +38,7 @@ AREAS = {"UVMA30": ("invis10", {0x200: 0xC0, 0x204: 510, 0x206: 510, 0x21A: 0}),
          "UVMIC110": ("abreath", {0x200: 0x840, 0x204: 1870, 0x206: 1870, 0x224: 90}), "UVMIVIS": ("invis10", {0x200: 0x40, 0x204: 448, 0x206: 448, 0x21A: 0}),
          "UVMICON": ("abreath", {0x200: 0x840, 0x204: 1020, 0x206: 1020, 0x224: 30})}
 ESTADOS = {n: f"UV_DRAGAO_{x}" for n, x in enumerate(("ACIDO_LINHA", "RAIO_LINHA", "ACIDO_CONE", "FOGO_CONE", "FRIO_CONE", "FOGO_LINHA"), 211)}  # splstate livres no jogo: a cor do discipulo de dragao
+KIT_DESVAIRADO = 0x80000000 - (1 << 32)  # como o motor guarda: com sinal
 ESTADOS.update({218: "UV_FRACO1", 219: "UV_FRACO2", 220: "UV_FRACO3", 221: "UV_FRACO4"})
 ESTADOS[217] = "UV_LIVRO"  # quem entrou na equipe ja no nivel e recebeu os poderes dos niveis passados
 LINHAS = {"NIVEL2>n": ("UVNIVEL2>n", "68", "-1", "3"), "NIVEL3>n": ("UVNIVEL3>n", "69", "-1", "3"), "NIVEL=n": ("UVNIVEL=n", "34", "-1", "1"), "NIVEL>n": ("UVNIVEL>n", "34", "-1", "3"), "NIVEL<=n": ("UVNIVEL<=n", "34", "-1", "0")}  # splprot: stat 34 = LEVEL
@@ -63,6 +65,7 @@ class Montagem:
     def __init__(self, l):
         self.l, self.spl, self.menus, self.nomes, self.areas, self.linhas = l, {}, {}, {}, set(), {}
         self.vivas = []
+        self.portas = {}  # {feitico que so pergunta quem e: o que ele entrega}
         self.refs = {}  # {opcao: a magia que empresta nome e descricao}
         self.cantos = []  # (cancao do jogo, feitico que ela passa a levar)
         self.dao_uso = set()  # celulas AP_ que dao um uso de poder nato: cada vez conta
@@ -109,7 +112,7 @@ class Montagem:
             return self.efeitos_de(e.op, e.dur)
         if e.res in ("**", "-"):
             return [y for r in (irmaos if e.res == "**" else antes) for y in self.efeito(e._replace(res=r), eu, irmaos, antes, base)]
-        res = eu if e.res == "*" else base if e.res == "^" else e.res if isinstance(e.res, str) else self.chamado(e.res, eu, base, e.op)
+        res = eu if e.res == "*" else base if e.res == "^" else e.res if isinstance(e.res, str) else self.chamado(e.res, eu, base, e.op, e.op == 232 and e.p1 > 0)
         p2 = self.prot[LINHAS.get(e.p2, (e.p2,))[0]] if isinstance(e.p2, str) else e.p2
         b = bytearray(48)
         tempo = 9 if e.dur is None else 4 if e.dur == pl.FICA else 0 if e.dur else 1
@@ -119,7 +122,7 @@ class Montagem:
         struct.pack_into("<IIIiI", b, 28, *e.dado, *e.salva, e.esp)
         return [bytes(b)]
 
-    def chamado(self, r, eu, base, op):
+    def chamado(self, r, eu, base, op, longe=False):
         """o nome do que um efeito chama: [efeitos] e Area direta = feitico; Golpe e Area no 272 = .eff"""
         if isinstance(r, pl.Eff):
             if r not in self.feitos:
@@ -150,7 +153,7 @@ class Montagem:
         if isinstance(r, pl.Area):
             s = self.sub(r.efs, base, r.projetil, r.hostil)
             return s if op == 146 else self.arquivo_eff(146, s, base)
-        return self.sub(r, base)
+        return self.sub(r, base, longe=longe)
 
     def escolha(self, r, base):
         """uma janela de escolha dentro de outra: a tabela e um feitico por opcao"""
@@ -232,15 +235,15 @@ class Montagem:
             self.feitos[op, nome] = n
         return self.feitos[op, nome]
 
-    def sub(self, efs, base, proj=1, hostil=False):
-        """o feitico que outro chama; o mesmo conteudo da o mesmo nome"""
+    def sub(self, efs, base, proj=1, hostil=False, longe=False):
+        """o feitico que outro chama; o mesmo conteudo da o mesmo nome. longe = o 232 o lanca em outra pessoa: alvo criatura e alcance de tela, como em todo 232 do jogo com p1 = 1"""
         vazio = b"@" * 8
         corpo = b"".join(y for e in efs for y in self.efeito(e, "@" * 8, (), (), base))
-        if (base, corpo, proj) not in self.feitos:
+        if (base, corpo, proj, longe) not in self.feitos:
             n = self.livre(base)
-            self.spl[n] = (cabeca([(1, corpo.replace(vazio, n.upper().encode().ljust(8, b"\0")))], proj=self.numero(n, proj), marcas=0x2004000 | (0x400 if hostil else 0)), base)
-            self.feitos[base, corpo, proj] = n
-        return self.feitos[base, corpo, proj]
+            self.spl[n] = (cabeca([(1, corpo.replace(vazio, n.upper().encode().ljust(8, b"\0")))], alvo=1 if longe else 5, alcance=1000 if longe else 1, proj=self.numero(n, proj), marcas=0x2004000 | (0x400 if hostil else 0)), base)
+            self.feitos[base, corpo, proj, longe] = n
+        return self.feitos[base, corpo, proj, longe]
 
     def numero(self, eu, proj):
         """o numero do projetil; o de area nossa que ainda nao existe entra na instalacao"""
@@ -290,12 +293,21 @@ class Montagem:
             self.linhas.setdefault(kit, []).append({n: c[k] for n, c in celulas.items() if len(c) > k})
 
     def porta(self, nome, kit, base):
-        """classe sem kit: o AP_ que so entrega a quem e so daquela classe"""
+        """o AP_ que so entrega a quem e so daquela classe, quando a tabela dela serve a outros"""
+        def pergunta(efs):
+            g = self.livre(base)
+            self.spl[g] = (cabeca([(1, b"".join(y for e in efs for y in self.efeito(e, g, (), (), base)))]), base)
+            self.portas[g] = nome
+            return g
+        if kit in LE_OUTRA:
+            return pergunta([pl.ef(326, KIT_DESVAIRADO, "STAT(KIT)=n", 0, nome)])
         classe = PURAS.get(kit, (0, 0))[1]
         if not classe:
             return nome
-        g = self.livre(base)
-        self.spl[g] = (cabeca([(1, b"".join(self.efeito(pl.ef(326, classe, self.prot["CLASS=n"], 0, nome), g, (), (), base)))]), base)
+        if kit == "MAGE":  # o desvairado le esta mesma tabela
+            nome = pergunta([pl.ef(326, k, "STAT(KIT)=n", 0, nome) for k in (0, 0x4000)])
+        g = pergunta([pl.ef(326, classe, "CLASS=n", 0, nome)])
+        self.portas[g] = self.portas.get(nome, nome)
         return g
 
     def poder_sempre(self, base, p):
@@ -398,7 +410,7 @@ class Montagem:
             self.spl[eu] = (bytes(b), base)
             del self.nomes[eu]
         g = "GA_" + eu.upper()
-        if p.kit in PURAS:
+        if p.kit in PURAS or p.kit in LE_OUTRA:
             da = self.livre(base)
             self.spl[da] = (cabeca([(1, b"".join(self.efeito(pl.ef(171, 0, 0, 0, eu), da, (), (), base)))]), base)
             g = "AP_" + self.porta(da, p.kit, base).upper()
@@ -448,7 +460,7 @@ def recrutas(m, l):
             dentro = [pede(classe, "CLASS=n", por_nivel(1))]
             valores = [0, 0x4000]
         else:
-            linha = [w for w in kits if len(w) > 9 and w[5].lower() == tab[kit][0] and w[8].isdigit()]
+            linha = [w for w in kits if len(w) > 9 and (w[1] == kit or kit not in LE_OUTRA and w[5].lower() == tab[kit][0]) and w[8].isdigit()]
             classe = int(linha[0][8])
             dentro = [pede(c, "CLASS=n", por_nivel(lugar)) for c, lugar in LUGAR.get(classe, {classe: 1}).items()]
             valores = sorted({0x4000 | int(w[0]) if 0x4000 < int(w[9], 0) < 0x8000 else int(w[9], 0) for w in linha})
@@ -472,8 +484,15 @@ def junta(efs):
     return out
 
 
+def protecao_no_fim(corpo):
+    """o 206 contra o proprio feitico corta os efeitos que vem depois dele no mesmo lancamento (nucleo, em partida, 29/12: Sofrimento Sagrado, Eminencia e Frenesi): vai para o fim"""
+    efs = [corpo[i:i + 48] for i in range(0, len(corpo), 48)]
+    return b"".join(sorted(efs, key=lambda e: e[:2] == b"\xce\0"))
+
+
 def cabeca(degraus, alvo=5, alcance=1, proj=1, vel=0, marcas=0x2004000, livro=b"\0" * 8, icone=b"\0" * 8):
     """um .spl nato: degraus = [(nivel minimo, efeitos em bytes)]"""
+    degraus = [(nivel, protecao_no_fim(corpo)) for nivel, corpo in degraus]
     s = bytearray(0x72)
     s[:8] = b"SPL V1  "
     struct.pack_into("<II", s, 8, 0xFFFFFFFF, 0xFFFFFFFF)
@@ -501,7 +520,7 @@ def tabelas(l):
     for x in l.ler("kitlist", "2da").decode("latin1").splitlines()[3:]:
         w = x.split()
         if len(w) > 5 and w[4].isdigit() and w[1] not in out:
-            out[w[1]] = [w[5].lower(), int(w[4])]
+            out[w[1]] = [LE_OUTRA.get(w[1], w[5].lower()), int(w[4])]
     for x in l.ler("clastext", "2da").decode("latin1").splitlines()[3:]:
         w = x.split()
         if w and (w[0] in PURAS or w[0] in SEM_KIT) and out[w[0]][1] is None:

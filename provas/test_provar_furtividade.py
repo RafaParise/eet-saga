@@ -91,3 +91,14 @@ def test_regra_do_livro_cobra_a_pericia_de_cada_hora():
     assert f.ficha_errada([j("confere", 30, 0)], 80, 30, "livro") == [(30, 30, 0)]  # andou e valeu Esconder-se: errado
     assert f.ficha_errada([j("ato", 30, 50, 80)], 80, 30, "livro") == [(80, 30, 0)]  # sem a biblioteca
     assert f.ficha_errada([j("ato", 30, 50, 80)], 80, 30, "motor") == []
+
+
+def test_quem_passou_no_dado_e_apareceu_depois_sai_a_parte():
+    passou = {"tipo": "confere", "relogio": 1000, "modo": 3, "dado": 15, "claridade": 50, "silencio": 30, "sombras": 30, "x": 1, "y": 1}
+    solto = {**passou, "tipo": "ato", "relogio": 1228, "modo": 0, "dado": 99}
+    m = f.medir([passou, solto], False, "livro")["confere"]
+    assert (m["passou"], m["revelados"], m["fora_da_conta"]) == (1, 1, 0)
+    m = f.medir([passou, {**solto, "relogio": 1016}], False, "livro")["confere"]  # apareceu na hora: o jogo nao seguiu a conta
+    assert (m["passou"], m["revelados"], m["fora_da_conta"]) == (0, 0, 1)
+    m = f.medir([{**passou, "dado": 94}, solto], False, "livro")["confere"]  # falhou no dado: nada a explicar
+    assert (m["passou"], m["revelados"], m["fora_da_conta"]) == (0, 0, 0)

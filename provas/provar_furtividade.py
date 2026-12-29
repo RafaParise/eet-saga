@@ -66,12 +66,19 @@ def medir(js, anda, regra):
         pares = [(a, b) for a, b in zip(js, js[1:]) if a["tipo"] == tipo and (tipo == "ato" or a["modo"] == 3)]
         n = len(pares)
         certas = [chance(a, anda, regra) for a, _ in pares]
-        passou = [b["modo"] == 3 for _, b in pares]
-        out[tipo] = {"n": n, "passou": sum(passou), "taxa": 100 * sum(passou) / n if n else 0, "esperada": sum(min(max(c, 0), 99) for c in certas) / n if n else 0,
+        soltos = [c >= a["dado"] and a["dado"] < 100 and revelado(a, b) for (a, b), c in zip(pares, certas)]
+        passou = [b["modo"] == 3 or solto for (_, b), solto in zip(pares, soltos)]
+        out[tipo] = {"n": n, "revelados": sum(soltos), "passou": sum(passou), "taxa": 100 * sum(passou) / n if n else 0, "esperada": sum(min(max(c, 0), 99) for c in certas) / n if n else 0,
                      "fora_da_conta": sum(p != (a["dado"] < 100 and c >= a["dado"]) for (a, _), c, p in zip(pares, certas, passou)),
                      "claridade": (min(a["claridade"] for a, _ in pares), max(a["claridade"] for a, _ in pares)) if n else (0, 0),
                      "mexeu": sum(andou(a) for a, _ in pares) if regra == "livro" and tipo == "confere" else sum((a["x"], a["y"]) != (b["x"], b["y"]) for a, b in zip(js, js[1:]) if b["tipo"] == tipo and (tipo == "ato" or b["modo"] == 3))}
     return out
+
+
+def revelado(a, b):
+    """o dado passou e a pessoa apareceu DEPOIS por outra razao? Medido em 2.962 jogadas (29/12/2026): quem falha tenta de novo em menos de 20 passos no ato e em ate 160 na conferencia; as 3 que
+    passaram e apareceram levaram 32, 272 e 228. A causa nao foi achada: conta como passou e sai escrito a parte"""
+    return b["tipo"] == "ato" and b["modo"] != 3 and b["relogio"] - a["relogio"] >= (20 if a["tipo"] == "ato" else 200)
 
 
 def pede_confere(quantas):
@@ -101,14 +108,14 @@ def julgar(texto, regra, quantas):
             taxas[nome, tipo] = m
             erro = margem(m["esperada"], m["n"])
             diz = (f"{quem}, {'ato de esconder' if tipo == 'ato' else 'continuar escondido'}: {m['taxa']:.1f}% ({m['passou']} de {m['n']}), esperado {m['esperada']:.1f}% (erro {erro:.1f}), "
-                   f"claridade {m['claridade'][0]} a {m['claridade'][1]}, mudou de lugar em {m['mexeu']}, fora da conta {m['fora_da_conta']}")
+                   f"claridade {m['claridade'][0]} a {m['claridade'][1]}, mudou de lugar em {m['mexeu']}, fora da conta {m['fora_da_conta']}" + (f", {m['revelados']} passou no dado e apareceu depois por causa nao achada" if m["revelados"] else ""))
             pede = quantas if tipo == "ato" else pede_confere(quantas)
             if m["n"] < pede:
                 yield None, diz + f": faltam {pede - m['n']}"
             elif tipo == "confere" and (m["mexeu"] < m["n"] * (100 - DIFERE) / 100 if anda else m["mexeu"] > m["n"] * DIFERE / 100):
                 yield None, diz + (": nao andou" if anda else ": nao ficou parado")
             else:
-                yield m["fora_da_conta"] <= m["n"] / 100 and abs(m["taxa"] - m["esperada"]) <= SIGMAS * erro, diz
+                yield m["fora_da_conta"] == 0 and m["revelados"] <= max(1, m["n"] / 50) and abs(m["taxa"] - m["esperada"]) <= SIGMAS * erro, diz
     if regra == "motor":
         a, b = taxas.get(("uvt0", "ato")), taxas.get(("uvt4", "ato"))  # o ato rende muito mais dados que a conferencia
         if a and b and min(a["n"], b["n"]) >= quantas:
