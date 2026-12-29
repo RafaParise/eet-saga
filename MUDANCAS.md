@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P336 a P340: magias, adivinhação, itens de uso, tudo a venda e item forte demais (fala de 29/12 13h17)
+- Furto em loja, compra, doação e seis pagas do 2220 provados em partida; o herói da prova vira ladrão, senão o botão FURTAR não existe
+- OHNWAND1 para a leva seguinte
+- 2260: provador em partida dos três poderes, com contraprova (reprova na copia sem o conserto)
 - P334 e P335: patrulheiro e Ilmater pagam o preço do livro, com compensacao (decisão do Rafael)
 - Leva 6d rodando
 - 2230: a aura da salamandra (iwin996), que o 2260 consertou, ganha nome e ícone; sem isso a leva 6c parou

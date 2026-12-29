@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 140 |
 | Provado em cópia | 18 |
 | Em andamento | 59 |
-| Na fila | 33 |
+| Na fila | 38 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 80 |
 | Encerrado | 2 |
-| **Total** | **335** |
+| **Total** | **340** |
 
 ## ✅ Concluído (140)
 
@@ -245,7 +245,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P332 | Ser mau ou ter péssima reputação não pode estragar o jogo: missões, história e companheiros continuam possíveis | Na versão final: programa lista 100% das missões, conversas, lojas, guardas e companheiros que se fecham por reputação baixa ou alinhamento mau; cada um tem outro caminho até o fim ou motivo escrito tirado do original; saga inteira terminável com reputação 1 e personagem mau, provada em partida nas passagens de cada jogo; saída 0 |
 | P333 | Atitudes, e não só conversas, mudam o alinhamento para bom, neutro ou mau (matar inocente, roubar, ajudar, trair) | Na versão final: lista por programa das atitudes que contam em todos os jogos da saga, com o peso de cada uma e a fonte (Dungeon Master's Guide, mudança de alinhamento, com página ou link, ou mod público existente); cada tipo visto em partida com a ficha antes e depois; soma com o P182 na mesma conta; saída 0 |
 
-## 📋 Na fila (33)
+## 📋 Na fila (38)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -282,6 +282,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P324 | Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro | Na versão final: cada um dos quatro (e os kits deles) medido nos níveis 1, 10, 20 e 30 sem ser dominado em tudo por outro da mesma função; em partida na dificuldade máxima, sozinho, vence uma luta obrigatória do começo, do meio e do fim de cada jogo da saga, sem trapaça, save conferido; cada poder acrescentado com livro e página |
 | P334 | Patrulheiro (e Perseguidor, Arqueiro, Mestre das Feras) com metade da chance de se esconder e de silêncio fora da natureza, como no livro, e com compensação para não ficar pior que as outras classes | Na versão final: em partida, a chance medida em floresta, cidade, masmorra e interior é a do livro; a compensação entrou na MESMA montagem, com fonte de cada número e a conversão nossa dita no texto do jogo; juiz_classes.py com 0 dominados nos níveis 1, 10, 20 e 30 e medida em partida contra as outras classes |
 | P335 | Sacerdote de Ilmater sem armadura e sem expulsar mortos-vivos, com uma habilidade inata própria de Ilmater que não seja absorver para si o dano dos companheiros (ele joga a saga sem levar dano) | Na versão final: em partida, o kit não veste armadura nem expulsa; a CA e a inata compensam na MESMA montagem, com fonte de cada número; nenhum poder dele passa dano de companheiro para ele; quem já tem o kit num save recebe; texto da classe igual ao que faz; juiz_classes.py com 0 dominados nos níveis 1, 10, 20 e 30 |
+| P336 | Todas as magias valem a pena: a maioria hoje é inútil; compensar a magia ruim ou criar efeitos novos dentro das regras e dos livros, para nenhuma ser obrigatória nem perder em tudo para outra do mesmo círculo | Na versão final: docs com 100% das magias de mago, sacerdote, druida e xamã (e os poderes que as copiam): o que faz hoje, o que o livro diz (edição, título e página ou link), a decisão e o motivo; programa em 0 para magia dominada em tudo por outra do mesmo círculo e da mesma classe, nos níveis 1, 10, 20 e 30 e na dificuldade em que ele joga; efeito novo sem fonte = 0, e a conversão nossa dita no texto; texto igual ao efeito; amostra de cada círculo vista em partida |
+| P337 | Magias de adivinhação úteis em combate, e as adivinhações revelando mais informações e outros aspectos do que estamos reformulando, quando couber no universo do jogo | Na versão final: docs com 100% das magias e poderes de adivinhação: uso em combate e informação que revelam, com a fonte de cada um; em partida, cada uma muda uma luta de modo medido (acerto, defesa, salvaguarda, iniciativa, invisível ou ilusão vencida) ou mostra na tela uma informação verdadeira que o jogo não mostrava, sem estragar surpresa da história; texto igual ao efeito |
+| P338 | Poções, varinhas, pergaminhos, itens de uso, efeitos e magias de itens e amuletos equilibrados e bem feitos, como as classes, as armas e as magias | Na versão final: programa que lista 100% dos itens que se usam ou dão efeito, com o que fazem, a fonte e a decisão; 0 item sem efeito, com texto diferente do efeito, ou dominado em tudo por outro do mesmo preço e do mesmo momento da história; amostra de cada tipo usada em partida com o save conferido |
+| P339 | Todos os itens que existem no jogo bem formulados e à venda, inclusive os que foram mal feitos ou que nunca apareceram em loja | Na versão final: programa que lista 100% dos itens do jogo e, para cada um, onde se compra; 0 item bom sem loja; fora só o que é da história, de criatura ou peça interna, cada um com o motivo escrito; único que a equipe já pegou não aparece de novo; a força cabe no jogo e no capítulo da loja; a lista do P195 (removidos) revista com esta regra; compra em partida em cada jogo, com foto |
+| P340 | Item quebrado de tão forte (exemplo dele: arco de deus) reformulado para ficar equilibrado, como tudo no jogo | Na versão final: programa que mede 100% das armas e itens e aponta quem fica muito acima dos outros do mesmo momento da história, com o limite escrito; cada um reformulado com fonte ou com a conversão dita no texto, ou com o motivo de ficar; o item que ele chama de arco de deus identificado, com antes e depois medidos em partida; 0 acima do limite sem motivo |
 
 ## 💬 Aguarda decisão (3)
 

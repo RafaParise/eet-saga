@@ -10,7 +10,7 @@ eval "$(grep -m1 '^digital() ' ferramentas/provar_final.sh)"
 BASE=$HOME/.cache/eet-prova-volta/base; eval "$(grep -m1 '^ *EQ=' ferramentas/provar_final.sh)"
 [ -d "$BASE" ] && [ -d "$EQ" ] || { echo "falta o save de base ou o da equipe"; exit 2; }
 E=$HOME/Projetos/univo-core/entregas-eet; VAGA=$HOME/.cache/eet-vaga.sh; ruim=0; mkdir -p "$Q"
-[ $# -gt 0 ] || set -- monte escudo-caos dweomer-nivel poderes-classe formas-morrer save-inicial
+[ $# -gt 0 ] || set -- monte escudo-caos dweomer-nivel poderes-classe poderes-vazios-jogo formas-morrer save-inicial
 for n in "$@"; do
   d=$(digital "$C")
   [ "$(cat "$Q/$n.saida" 2>/dev/null)" = 0 ] && [ "$(cat "$Q/$n.digital" 2>/dev/null)" = "$d" ] && { echo "$n: ja vale"; continue; }
@@ -19,6 +19,7 @@ for n in "$@"; do
     escudo-caos)    c=(python3 "$E/provar_escudo_caos.py" "$C" "$Q/$n") ;;
     dweomer-nivel)  c=(python3 "$E/provar_dweomer_nivel.py" "$C" "$Q/$n") ;;
     poderes-classe) c=(python3 ferramentas/provar_poderes_classe.py "$C" "$Q/$n") ;;
+    poderes-vazios-jogo) c=(python3 ferramentas/provar_poderes_vazios.py "$C" "$Q/$n") ;;
     formas-morrer)  c=(python3 "$E/provar_formas_morrer.py" "$C" "$Q/$n" --base "$BASE" --equipe "$EQ") ;;
     save-inicial)   c=(python3 ferramentas/provar_save_inicial.py "$C" "$Q/$n" --juntos 1) ;;
     *) echo "prova desconhecida: $n"; exit 2 ;;

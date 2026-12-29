@@ -62,6 +62,6 @@ def test_juiz():
         s = saves()
         muda(s)
         assert p.julgar(LOG, BIB, s)[0] == 1
-    for log in (LOG.replace("UVREF fim", ""), LOG + "UVREF NAO ACHOU x em 3", LOG + "UVREF ERRO x", LOG.replace("UVREF ouro templo 30490\n", "")):
+    for log in (LOG.replace("UVREF fim", ""), LOG + "UVREF NAO ACHOU x em 3", LOG + "UVREF ERRO x", LOG + "UVREF botao false", LOG.replace("UVREF ouro templo 30490\n", "")):
         assert p.julgar(log, BIB, saves())[0] == 2
     assert p.julgar(LOG, BIB, saves() | {"uvpnal": None})[0] == 2

@@ -30,6 +30,7 @@ t, ce, E, conta = pv.t, pv.ce, pv.E, pv.conta
 PAGAS = {"uvpde7": ("uddemon", 7, 9, 25000, 0, 0), "uvpde8": ("uddemon", 8, 0, 74500, 0, 0), "uvpnal": ("naliaj", 280, 0, 25000, 0, 0), "uvpcer": ("cerndj", 111, 0, 25000, 0, 0),
          "uvptre": ("trevil01", 39, 0, 37500, 0, 3000), "uvpfir": ("firkra02", 34, 0, 44500, 0, 0), "uvpins": ("inspect", 19, 0, 0, 10000, 0), "uvpwel": ("welther", 1, 0, 0, 15000, 0)}
 LOJA, COMPRA, FURTO = "sto1112", "halb01", "staf01"  # chance de falhar 10, contra os 200 do heroi
+LADRAO = 4  # CScreenStore::IsStealItemButtonClickable: o botao FURTAR so existe para ladrao, bardo e as combinacoes com ladrao; o heroi do save e guerreiro
 TEMPLO, DOA = "dawnmas", 20000  # a tabela pede no maximo 5.000
 GANCHOS = {"name 'STORE_BUYSELL'": "uvTick()", "name 'STORE_DONATE'": "uvTick()"}
 LUA = r"""
@@ -68,7 +69,7 @@ def fases(compra, furto):
                 (500, E(f'ActionOverride("{n}",DestroySelf())')), *salva(n)]
     out += [(4000, um + " C:CreateCreature('ribald') " + E("GiveGoldForce(400000)")), (4500, "uvOuro('loja') " + conta("loja") + " " + abre(LOJA))]
     loja = [(2000, f"uvAba('STORE_BUYSELL') uvMarca([[{compra}]])"), (2500, "storeScreen:OnBuyItemButtonClick()"), (1500, "uvOuro('compra') " + conta("compra")),
-            (9000, f"uvMarca([[{furto}]]) uvLog('furta')"), (9000, "uvOuro('furto') " + conta("furto") + " uvLog('fecha loja')")]
+            (9000, f"uvMarca([[{furto}]]) uvLog('botao ' .. tostring(storeScreen:IsStealEnabled())) uvLog('furta')"), (9000, "uvOuro('furto') " + conta("furto") + " uvLog('fecha loja')")]
     templo = [(2000, "uvAba('STORE_DONATE')"), (9000, f"storeDonateAmountEdit = '{DOA}' uvOuro('templo') uvLog('doa')"), (9000, "uvOuro('doou') " + conta("doou") + " uvLog('fecha templo')")]
     out = [(ms, x, False) for ms, x in out] + [(ms, x, True) for ms, x in loja] + [(4500, abre(TEMPLO), False)] + [(ms, x, True) for ms, x in templo]
     return out + [(ms, x, False) for ms, x in (*salva("fim"), (2000, "uvLog('fim')"))]
@@ -103,6 +104,8 @@ def julgar(log, biblioteca, saves):
         return 1, ["o jogo CAIU"]
     if m := re.search(r"UVREF (LOJA NAO ABRIU|NAO ACHOU).*", log):
         return 2, ["SEM PROVA: " + m[0]]
+    if "UVREF botao false" in log:
+        return 2, ["SEM PROVA: o jogo nao mostra o botao FURTAR para este heroi"]
     if not re.search(r"UVREF fim\b", log):
         return 2, ["SEM PROVA: a partida parou antes do fim"]
     if falta := [k for k in ("antes", *PAGAS, "fim") if not saves.get(k)]:
@@ -148,7 +151,8 @@ def main(argv=None):
             shutil.copytree(t.BASE, a.base)
             gam = t.v.gam_de(a.base)
             g = bytearray(ce.mm.forte(gam.read_bytes()))
-            g[struct.unpack_from("<I", g, struct.unpack_from("<I", g, 0x20)[0] + 4)[0] + 0x6A] = 200  # bater carteira do heroi, na ficha
+            ele = struct.unpack_from("<I", g, struct.unpack_from("<I", g, 0x20)[0] + 4)[0]
+            g[ele + 0x6A], g[ele + 0x273] = 200, LADRAO
             gam.write_bytes(g)
             try:
                 for n, d in novos.items():
