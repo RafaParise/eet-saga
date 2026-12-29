@@ -168,6 +168,12 @@ def vigia_das_classes(pasta, logs):
     return parar
 
 
+def tem_marca(pasta, nome):
+    """o arquivo esta no override? sem ligar para maiuscula: a instalacao grava UVVIRTUD.2da e UVSURPR0.spl, e procurar em minuscula deixou duas bibliotecas de fora, caladas (29/12)"""
+    o = Path(pasta) / "override"
+    return (o / nome).is_file() or (o.is_dir() and any(x.lower() == nome.lower() for x in os.listdir(o)))
+
+
 def com_convidados(pasta):
     """o ambiente do jogo, com a biblioteca do 7o e do 8o da equipe (P228) so em jogo com o componente 1650 e com o executavel que ela conhece; falha dela nao impede de jogar"""
     amb = dict(os.environ)
@@ -181,19 +187,19 @@ def com_convidados(pasta):
         so = None
     try:  # P275: o desarme sem ladrao, so com o componente 1800
         import desarme
-        so2 = desarme.compilar() if (Path(pasta) / "override" / desarme.NOME).is_file() and desarme.convidados.serve(pasta) else None
+        so2 = desarme.compilar() if tem_marca(pasta, desarme.NOME) and desarme.convidados.serve(pasta) else None
     except Exception as e:  # noqa: BLE001
         print(f"sem o desarme por magia: {e}")
         so2 = None
     try:  # P328: as pericias do livro, so com o componente 2150
         import pericias
-        so3 = pericias.compilar() if (Path(pasta) / "override" / pericias.MARCA).is_file() and pericias.convidados.serve(pasta) else None
+        so3 = pericias.compilar() if tem_marca(pasta, pericias.MARCA) and pericias.convidados.serve(pasta) else None
     except Exception as e:  # noqa: BLE001
         print(f"sem as pericias do livro: {e}")
         so3 = None
     try:  # P333: morte e furto na conta de virtude, so com o componente 2200
         import virtude
-        so4 = virtude.compilar() if (Path(pasta) / "override" / virtude.MARCA).is_file() and virtude.convidados.serve(pasta) else None
+        so4 = virtude.compilar() if tem_marca(pasta, virtude.MARCA) and virtude.convidados.serve(pasta) else None
     except Exception as e:  # noqa: BLE001
         print(f"sem a morte e o furto na conta de virtude: {e}")
         so4 = None

@@ -43,6 +43,7 @@ echo "$(date +%T) INSTALADO"
 # o jogo tem de chegar ao menu: em 26/12 todas as leituras deram 0 numa candidata que parava num erro de Lua antes dele
 mkdir -p "$Q"; "$HOME/.cache/eet-vaga.sh" python3 "$F/foto_jogo.py" "$C" "$Q/abre" $(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import foto_jogo; print(foto_jogo.MENU)' "$F") foto:menu > "$Q/abre.txt" 2>&1; abre=$?
 echo "abre: saida $abre"
+[ "${SEM_LEITURA:-0}" = 0 ] || { echo "sem leitura: quem fecha a leva le"; exit $abre; }
 JOGO=$C bash "$F/provar_final.sh" leitura; r=$?; [ $abre = 0 ] || r=1
 python3 "$E/gerar_pintura_bolsa.py" conferir "$C" || r=1
 echo "$(date +%T) TUDO saida $r"; exit $r

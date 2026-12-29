@@ -1,4 +1,7 @@
 import struct
+import zlib
+
+import pytest
 
 import provar_poderes_lancados as t
 
@@ -225,3 +228,26 @@ def test_teleporte_e_chamado_pelos_lugares():
         assert t.julgar(c, s) == ([], [], 1)
         t.anotar(c, 0, [onde[0], ("VZD00", "uvzd00", 60, 510), onde[3]], {"ATCH"})
     assert t.julgar(pulo, s)[0] == ["nao foi para o lugar escolhido"] and t.julgar(chama, s)[0] == ["ninguem atendeu ao chamado"]
+
+
+def test_ataque_de_fora_nao_vira_defeito_do_poder():
+    s = lambda fim: [{"uvza00": cre(40), "uvzb00": cre(80)}, {"uvza00": cre(40), "uvzb00": cre(3)}, {}, {"uvza00": cre(fim), "uvzb00": cre(0)}]  # noqa: E731
+    assert t.atacados(s(0)) == ["uvza00"] and t.atacados(s(40)) == []
+
+
+def test_mapa_sem_moradores_e_o_resto_do_save_igual():
+    are = bytearray(0x200)
+    struct.pack_into("<IH", are, 0x54, 0x100, 7)
+    struct.pack_into("<II", are, 0x60, 0x100, 3)
+
+    def item(nome, b):
+        z = zlib.compress(bytes(b))
+        return struct.pack("<I", len(nome) + 1) + nome.encode() + b"\0" + struct.pack("<II", len(b), len(z)) + z
+
+    sav = b"SAV V1.0" + item("worldmap.wmp", b"mapa") + item("BG2600.are", are) + item("BG2601.are", are)
+    novo = t.sem_moradores(sav, "BG2600.ARE")
+    quem = zlib.decompressobj().decompress(novo[novo.index(b"BG2600.are") + 11 + 8:])
+    assert struct.unpack_from("<IH", quem, 0x54) == (0x100, 0) and struct.unpack_from("<II", quem, 0x60) == (0x100, 0) and len(quem) == len(are)
+    assert novo.startswith(b"SAV V1.0" + item("worldmap.wmp", b"mapa")) and novo.endswith(item("BG2601.are", are))
+    with pytest.raises(ValueError):
+        t.sem_moradores(sav, "BG9999.ARE")

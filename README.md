@@ -405,7 +405,7 @@ Ainda sem lugar nas seções acima.
 - P281 🔨 Icewind Dale 1 comeca sem nada; tudo o que se ganha nele (itens, livros, ouro, derrotas, inimigo mais forte, diario, notas) entra junto no Icewind Dale 2, da equipe e dos convidados
 - P282 🔨 Voltar dos dois Icewind Dale para o lugar onde a saga parou com tudo o que se ganhou nos dois, sem perder nada fora do que a história tira, e poder usar e colecionar até o fim do Trono de Bhaal
 - P283 📋 Convidado que morre: não ressuscita sozinho na ida ao Vale; da para levar o corpo (no inventário) até ter feitiço, pergaminho ou templo, e ressuscita sem problema em qualquer jogo
-- P284 📋 Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada
+- P284 🔨 Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada
 - P285 🔨 Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta)
 - P286 🔨 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xamã Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
 - P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrifício de Jerrod no 1, e ao equivalente no 2; so com base oficial
@@ -437,10 +437,10 @@ Ainda sem lugar nas seções acima.
 - P313 🔨 Estilos de luta equilibrados pelos livros: arma única que compense não usar escudo, duas armas que preste antes do nível 3, duas mãos revisado (lança e alabarda), e escudo deixando de ser obrigatório
 - P314 📋 Montar a equipe do jeito que quiser: com qualquer classe e qualquer arma dá para vencer a saga
 - P315 📋 Todo poder usado por inimigo, chefe ou NPC (exemplo dele: os do Baeloth no Black Pits 1) revisado e desenvolvido como feitiço de verdade, mesmo que o jogador nunca o alcance por feiticeiro ou pergaminho: regra, livro, rodadas, duração e efeito bem estabelecidos
-- P316 📋 Nenhuma habilidade, poder nato, poder de sacerdote, poder especial ou de chefe sem um feitiço completo e bem explicado: reescrever o que está sem nome, sem texto ou mal feito
+- P316 🔨 Nenhuma habilidade, poder nato, poder de sacerdote, poder especial ou de chefe sem um feitiço completo e bem explicado: reescrever o que está sem nome, sem texto ou mal feito
 - P317 📋 Todo feitiço, poder nato e habilidade especial pode ser dado a um personagem pelo EEKeeper e funciona nele como feitiço perfeito
 - P318 📋 Poder criar um membro de equipe diferente, que não existe no jogo (exemplo dele: uma fada), com todas as habilidades próprias dele prontas para atribuir
-- P319 🔨 Revisar todos os kits de magos (principalmente os especialistas e o adivinhador), sacerdotes e druidas, o mestre das feras e todas as classes mal desenvolvidas, partindo dos relatos da internet sobre problemas, defeitos e regras não seguidas
+- P319 🧪 Revisar todos os kits de magos (principalmente os especialistas e o adivinhador), sacerdotes e druidas, o mestre das feras e todas as classes mal desenvolvidas, partindo dos relatos da internet sobre problemas, defeitos e regras não seguidas
 - P320 🔨 Nenhuma classe ou kit melhor que os outros nem obrigatório: qualquer escolha diverte a saga inteira
 - P321 📋 Nenhum item, arma ou estilo de luta melhor que todos os outros
 - P322 🔨 Unificar e reescrever todas as classes, kits e habilidades numa regra só, pelos livros, usando também as edições novas (exemplo dele: discípulo de dragão com apoteose, voo e poderes), para ninguém ficar preso a uma classe, arma ou estilo jogando sozinho ou na dificuldade máxima
@@ -493,7 +493,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 333 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 172 componentes, um a um |
 
-Em números: 674 programas em Python e 2394 testes automáticos.
+Em números: 675 programas em Python e 2399 testes automáticos.
 
 ## Como o trabalho é conferido
 

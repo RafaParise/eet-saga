@@ -105,8 +105,18 @@ def conta(n, texto):
     return re.search(rf"(?<!\d){abs(n)}(?!\d)", texto) is not None
 
 
+def por_nivel(e, ns, texto):
+    """"+1 de Conhecimento por nível, do 5 em diante": o numero tem de ser o da conta em cada nivel desta passiva"""
+    for q, nome, k in re.findall(r"\+(\d+) de ([^.+]+?) por nível, do (\d+) em diante", texto):
+        if nome.lower() == NOMES.get(e["op"], "").lower() and all(n >= int(k) and e["p1"] == int(q) * (n - int(k) + 1) for n in ns):
+            return True
+    return False
+
+
 def citado(e, ns, somas, texto):
-    """a descricao conta o bonus: pelo passo, pelo total da passiva, pelo total de todas as passivas do kit; 100% vale como "imune" """
+    """a descricao conta o bonus: pelo passo, pelo total da passiva, pelo total de todas as passivas do kit, pela conta por nivel; 100% vale como "imune" """
+    if por_nivel(e, ns, texto):
+        return True
     if e["p1"] >= 100 and re.search(r"(?i)\bimun|\binvulner", texto):
         return True
     return any(conta(n, texto) for n in {e["p1"], e["p1"] * len(ns), somas[e["op"]]})

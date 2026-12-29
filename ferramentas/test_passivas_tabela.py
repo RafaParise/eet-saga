@@ -79,3 +79,12 @@ def test_a_forma_do_nivel_mais_alto_aparece():
 def test_niveis_e_motivo():
     assert p.niveis([1, 5, 9]) == "1 a 9, a cada 4" and p.niveis([14] * 14 + [15, 16]) == "14 a 16, todo nível; 14 vezes no 14"
     assert p.motivo({"* x vazia": "a"}, "K", "x", "vazia") == "a" and p.motivo({"J x vazia": "a"}, "K", "x", "vazia") is None
+
+
+def test_texto_por_nivel_so_vale_com_a_conta_certa():
+    texto = "- Nível 5: Língua de todos. +1 de Conhecimento por nível, do 5 em diante."
+    e = {"op": 21, "p1": 12, "p2": 0}
+    assert p.por_nivel(e, [16], texto) and p.citado(e, [16], {21: 999}, texto)
+    assert not p.por_nivel({**e, "p1": 13}, [16], texto) and not p.por_nivel(e, [15], texto)
+    assert not p.por_nivel(e, [16, 17], texto)  # parou de crescer no 16 e o texto diz que segue
+    assert not p.por_nivel({**e, "op": 12}, [16], texto) and not p.por_nivel({**e, "p1": 0}, [4], texto)

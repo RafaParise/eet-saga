@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """provar_biblioteca.py - P322, em partida, numa COPIA com o 2190: os poderes que so a pericias.so sabe fazer (uvpoder.txt), dez pessoas fazendo as mesmas coisas.
 
-Todos curam o Player1, chamam um bicho, lancam Escudo e Misseis Magicos, golpeiam o mesmo gibberling, mudam de forma feridos e recebem o Horror.
+Todos curam o Player1, chamam um bicho, lancam Escudo e Misseis Magicos, golpeiam cada um o seu gibberling, mudam de forma feridos e recebem o Horror.
 O registro da biblioteca tem de mostrar cada regra em quem tem o poder e em mais ninguem:
   cura (clerigo), chama (conjurador), coragem (guerreiro), preciso (espadachim do 12), caca (patrulheiro do 20), esculpe-dado e esculpe-tempo (mago que escolheu),
   forma (druida: recebe vida ao mudar) e lunar (metamorfo: gasta uma magia decorada, e o save mostra uma a menos)
@@ -22,8 +22,8 @@ import classes_do_livro as c  # noqa: E402
 import convidados  # noqa: E402
 import pericias  # noqa: E402
 import prova_rapida as p  # noqa: E402
-import provar_desarme as d  # noqa: E402
 import provar_magias_novas as pn  # noqa: E402
+import provar_punga as pp  # noqa: E402
 import provar_volta as v  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
@@ -57,6 +57,8 @@ def pessoa(reg, molde, nome):
     b, r = bytearray(pn.ficha(molde, classe, (nivel, 0))), bytearray(reg)
     struct.pack_into("<I", b, 0x244, kit << 16)
     b[0x241] = GIBBERLING if classe == 12 else 0
+    b[0x52], b[0x53] = 256 - 10, 2  # acerta quase sempre
+    b = pp.ap_.com_itens(b, {pp.ARMA: "DAGG01"})
     r[0xC0:0xE0] = nome.encode().ljust(32, b"\0")
     return bytes(r), decoradas(b) if nome == "METAMORFO" else bytes(b)
 
@@ -74,16 +76,15 @@ def magias(l):
 def fases(nomes, feitico):
     todos = lambda acao: " ".join(E(f'ActionOverride("uvt{i}",{acao})') for i in range(len(nomes)))  # noqa: E731
     um = lambda nome, acao: E(f'ActionOverride("uvt{list(nomes).index(nome)}",{acao})') if nome in nomes else ""  # noqa: E731
-    minima = " ".join(E(f'ActionOverride({q},ApplySpellRES("{d.MINIMA}",Myself))') for q in ("Player1", *(f'"uvt{i}"' for i in range(len(nomes))), "NearestEnemyOf(Player1)"))
-    inimigo = [(3000, E('ActionOverride(Player1,CreateCreatureObjectOffset("GIBBER",Player1,[60.40]))')), (1500, minima)]
-    # os chamados por ultimo: em 29/12 eles acabaram com o gibberling antes dos golpes
-    return [(800, "uvLog('comeca')"), (1500, "if not uvC then uvC = C or CLUAConsole:new() end"), *inimigo,
+    alvos = lambda acao: " ".join(E(f'ActionOverride("uvt{i}",{acao.replace("ALVO", f"uvvit{i}")})') for i in range(len(nomes)))  # noqa: E731
+    # os chamados por ultimo: em 29/12 eles acabaram com o alvo antes dos golpes; e o alvo tem nome, porque NearestEnemyOf(Myself) dentro do ActionOverride nao achou ninguem
+    return [(800, "uvLog('comeca')"), (1500, " ".join(E(f'ActionOverride(Player1,CreateCreature("uvmp{i}",[{x}],0))') for i, x in enumerate(pp.ONDE[:len(nomes)]))),
             (1500, " ".join([um("MAGO", f'ApplySpellRES("{feitico["dado"]}",Myself)'), um("MAGO", f'ApplySpellRES("{feitico["tempo"]}",Myself)'), um("PATRULHEIRO", f'ApplySpellRES("{feitico["caca"]}",Myself)'), "uvLog('escolhas')"])),
-            (3000, todos('ForceSpellRES("SPPR103",Player1)')), (3000, todos('ForceSpellRES("SPWI114",Myself)')), (4000, todos('ForceSpellRES("SPWI112",NearestEnemyOf(Myself))')), (2500, E("SaveGame(1)")),
-            *[(4000, todos("AttackReevaluate(NearestEnemyOf(Myself),60)"))] * 5, (1500, todos("ClearActions(Myself)")),
+            (3000, todos('ForceSpellRES("SPPR103",Player1)')), (3000, todos('ForceSpellRES("SPWI114",Myself)')), (4000, alvos('ForceSpellRES("SPWI112","ALVO")')), (2500, E("SaveGame(1)")),
+            (20000, alvos('AttackReevaluate("ALVO",3000)')), (1500, todos("ClearActions(Myself)")),
             (2000, todos("ApplyDamage(Myself,60,CRUSHING)")), (3000, " ".join([um("DRUIDA", 'ForceSpellRES("SPCL612",Myself)'), um("METAMORFO", f'ForceSpellRES("{feitico["fera"]}",Myself)'), "uvLog('formas')"])),
-            (3000, um("METAMORFO", f'ApplySpellRES("{feitico["lunar"]}",Myself)') + " uvLog('lunar')"), *inimigo,
-            *[(5000, E(f'ActionOverride(NearestEnemyOf(Player1),ForceSpellRES("SPWI205","uvt{i}"))')) for i in (4, 0)],
+            (3000, um("METAMORFO", f'ApplySpellRES("{feitico["lunar"]}",Myself)') + " uvLog('lunar')"),
+            *[(5000, E(f'ActionOverride("uvvit{i}",ForceSpellRES("SPWI205","uvt{i}"))')) for i in (4, 0)],
             (4000, todos('ForceSpellRES("SPWI309",Myself)')), (3500, E("SaveGame(2)")), (2500, "uvLog('meio')"), (500, "uvLog('fim')")]
 
 
@@ -143,14 +144,20 @@ def main(argv=None):
             gam = v.gam_de(bases[g])
             gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [pessoa(reg, molde, n) for n in nomes])))
         os.environ.update(UVABRIU_SO=f"{convidados.compilar()} {pericias.compilar()}", UVPERICIAS_LOG=str(log))
-        vida = a.copia / "override" / f"{d.MINIMA}.SPL"
-        if vida.exists():
+        postos = {}
+        for i in range(5):
+            b = bytearray(pp.vitima(l, i, {}, 400, 1))
+            b[0x272] = GIBBERLING
+            postos[a.copia / f"override/uvmp{i}.cre"] = bytes(b)
+        if any(f.exists() for f in postos):
             sys.exit("outra prova esta com a copia")
-        vida.write_bytes(d.magia(208, 1))
         try:
+            for f, b in postos.items():
+                f.write_bytes(b)
             res = p.rodar(a.copia, a.destino, {g: fases(n, feitico) for g, n in GRUPOS.items()}, {g: "log:UVREF.comeca log:UVREF.meio log:UVREF.meio log:UVREF.meio foto:biblioteca log:UVREF.fim saves:s0,0" for g in GRUPOS}, base=bases, juntos=1)
         finally:
-            vida.unlink(missing_ok=True)
+            for f in postos:
+                f.unlink(missing_ok=True)
         for g, linhas in res.items():
             print(*(f"{g}: {x}" for x in linhas if x.startswith(("ERRO", "nao"))), sep="\n", end="")
     gastas = {}

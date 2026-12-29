@@ -19,6 +19,7 @@ import collections
 import re
 import struct
 import sys
+import zlib
 from pathlib import Path
 
 TIQUE = 15  # passos do jogo por segundo: a unidade do prazo no save
@@ -244,6 +245,36 @@ def quem_mora(are):
     return [are[z + 0x80:z + 0x88] for z in range(o, o + 272 * n, 272)] + [are[z + 0x24 + 8 * i:z + 0x2C + 8 * i] for z in range(q, q + 200 * k, 200) for i in range(10)]
 
 
+def sem_moradores(sav, area):
+    """o BALDUR.SAV com a area sem criatura nenhuma e sem sorteio delas. Guarda de Candlekeep (WATCH) ataca quem e hostil: em 29/12 ele tirou 10 do inimigo da prova, e o Sopro parecia passar do maximo"""
+    out, q, achou = bytearray(sav[:8]), 8, False
+    while q < len(sav):
+        n, = struct.unpack_from("<I", sav, q)
+        nome, (_, tam) = sav[q + 4:q + 4 + n], struct.unpack_from("<II", sav, q + 4 + n)
+        cab, dado = sav[q + 4 + n:q + 12 + n], sav[q + 12 + n:q + 12 + n + tam]
+        if nome.rstrip(b"\0").decode("latin1").upper() == area.upper():
+            achou, b = True, bytearray(zlib.decompress(dado))
+            struct.pack_into("<H", b, 0x58, 0)
+            struct.pack_into("<I", b, 0x64, 0)
+            dado = zlib.compress(bytes(b))
+            cab = struct.pack("<II", len(b), len(dado))
+        out += sav[q:q + 4 + n] + cab + dado
+        q += 12 + n + tam
+    if not achou:
+        raise ValueError(f"o save nao tem a {area}")
+    return bytes(out)
+
+
+def por_base(d, base):
+    """a partida de onde a prova sai: a equipe com vida de sobra e o mapa so com a gente da prova"""
+    d.r.shutil.rmtree(base, ignore_errors=True)
+    d.r.shutil.copytree(d.p.BASE, base)
+    gam = d.v.gam_de(base)
+    gam.write_bytes(d.mm.forte(gam.read_bytes()))
+    sav = next(z for z in base.iterdir() if z.name.lower() == "baldur.sav")
+    sav.write_bytes(sem_moradores(sav.read_bytes(), "BG2600.ARE"))
+
+
 def anotar(caso, i, onde, moradores):
     """poe no caso quem atendeu ao chamado e se quem se teleporta chegou, pelos lugares do primeiro save"""
     ponto = {n: (x, y) for _, n, x, y in onde if n.startswith("uvz")}
@@ -416,7 +447,7 @@ def caso_de(j, s, nivel, estados=(), morto=False, hostil=False):
         quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto, True), alvo=alvo)
         vidas["c"] = FRACO
     return {"spl": s, "nivel": nivel, "alvo": alvo, "quer": quer, "duvida": sorted(set(duvida)), "area": area,
-            "quando": {e.quando for e in quer} | {"golpe" for e in quer if e.op in GOLPES}, "costas": any(e.op == 340 for e in quer), "proj": j.forma(s, nivel)[1], "morto": morto, "nivel_c": nivel_c, "mal": {CURA[e.op][0] for e in quer if e.op in CURA and e.quem != "a"}, "devolve": next((e.p2 for e in quer if e.op == DEVOLVE), None), "longe": any(e.op == 249 for e in quer), "gasta": gasta(j, s, nivel), "vida": vidas}
+            "quando": {e.quando for e in quer} | {"golpe" for e in quer if e.op in GOLPES}, "costas": any(e.op == 340 for e in quer), "escondido": any("UVVISIVEL" in x for x in duvida), "proj": j.forma(s, nivel)[1], "morto": morto, "nivel_c": nivel_c, "mal": {CURA[e.op][0] for e in quer if e.op in CURA and e.quem != "a"}, "devolve": next((e.p2 for e in quer if e.op == DEVOLVE), None), "longe": any(e.op == 249 for e in quer), "gasta": gasta(j, s, nivel), "vida": vidas}
 
 
 def casos(cl, pl, l, j, kits=None):
@@ -508,6 +539,8 @@ def fases(E, lote):
     out = [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)'))]
     out += junto([E(f'ActionOverride(Player1,CreateCreature("{n}",[{x}.{y}],0))') for n, _, _, (x, y) in gente], 12, 200) + [(2000, "uvLog('criados')")]
     out += junto([E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("{c["pre"][0]}","uvza{i:02}"))') for i, c in enumerate(lote) if c["pre"]], 12, 200) + [(1200, "uvLog('prontos')")]
+    esconde = [E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("SPWI206","uvza{i:02}"))') for i, c in enumerate(lote) if c.get("escondido")]  # poder que so vale para quem nao esta a vista
+    out += junto(esconde, 12, 200) + [(1200, "uvLog('escondidos')")] if esconde else []
     out += junto([E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("{c["spl"]}","{alvo(i, c)}"))') for i, c in enumerate(lote)], 14, 100) + [(1500, "uvLog('lancados')")] + salva(1)
     some = [E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("SPWI206","uvza{i:02}"))') for i, c in enumerate(lote) if c["costas"]]  # punhalada: invisivel, e o inimigo nasce de costas para `a`
     out += junto(some, 12, 200) + [(1200, "uvLog('sumiram')")] if some else []
@@ -558,6 +591,13 @@ def julgar_vida(q, mais, saves):
     return not morta and not any(x[0] == 18 for x in efeitos(fim)) and cheia(fim) == INTEIRA, ("MORREU: " if morta else "") + diz
 
 
+def atacados(saves):
+    """[quem perdeu vida sem ter sido ferido pela prova]: alguem do mapa bateu no grupo, e morte nesta partida nao prova nada. saves = [{nome: ficha}] em ordem; o segundo e logo depois de ferir"""
+    if len(saves) < 4:
+        return []
+    return sorted(n for n, f in saves[1].items() if n.startswith("uvz") and vida(f) >= INTEIRA and (n not in saves[3] or vida(saves[3][n]) < INTEIRA))
+
+
 PASSOS = "log:UVREF.criados foto:antes " + " ".join(f"log:UVREF.salvo{k}[.] saves:s{k},0" for k in (1, 2, 3, 4)) + " foto:depois log:UVREF.fim"
 
 PASSOS_VIDA = PASSOS.replace(" log:UVREF.salvo3[.]", "".join(f" log:UVREF.espera{k}[.]" for k in range(ESPERAS)) + " log:UVREF.salvo3[.]")
@@ -579,11 +619,8 @@ def main_vida(a, d, lista):
         if not a.copia.name.startswith("_prova"):
             sys.exit("so em copia _prova-*")
         molde, over, base = d.mm.alvo(d.mm.gm.Leitor(a.copia), "a"), a.copia / "override", a.destino / "base-vida"
-        for x in (base, a.destino / "vida"):
-            d.r.shutil.rmtree(x, ignore_errors=True)
-        d.r.shutil.copytree(d.p.BASE, base)
-        gam = d.v.gam_de(base)
-        gam.write_bytes(d.mm.forte(gam.read_bytes()))
+        d.r.shutil.rmtree(a.destino / "vida", ignore_errors=True)
+        por_base(d, base)
         arq = {}
         for i, (c, *_) in enumerate(lista):
             for q in "ab":
@@ -601,7 +638,10 @@ def main_vida(a, d, lista):
                 (over / n).unlink(missing_ok=True)
     saves = [{d.v.c.txt(f[0x280:0x2A0]).lower(): f for _, f in vivos} for _, _, vivos in d.r.lidos(a.destino / "vida")]
     for i, (c, q, mais, dur) in enumerate(lista):
+        batidos = atacados(saves)
         ok, diz = julgar_vida(q, mais, [{q: g.get(f"uvz{q}{i:02}")} for g in saves])
+        if ok is False and batidos:
+            ok, diz = None, f"alguem do mapa atacou ({', '.join(batidos)}): {diz}"
         print({True: "ok       ", False: "ERRO     ", None: "SEM PROVA"}[ok], c["kit"], c["nome"], f"({c['spl']}, +{mais} por {dur} s):", diz)
         pior = max(pior, {True: 0, None: 1, False: 2}[ok])
     return (0, 2, 1)[pior]
@@ -652,11 +692,8 @@ def main(argv=None):
         molde, over = d.mm.alvo(d.mm.gm.Leitor(a.copia), "a"), a.copia / "override"
         for k in quais:
             base = a.destino / f"base{k}"
-            d.r.shutil.rmtree(base, ignore_errors=True)
             d.r.shutil.rmtree(a.destino / f"lote{k}", ignore_errors=True)
-            d.r.shutil.copytree(d.p.BASE, base)
-            gam = d.v.gam_de(base)
-            gam.write_bytes(d.mm.forte(gam.read_bytes()))
+            por_base(d, base)
             arq = {f"{n}.cre": ficha(d.pt, molde, n, q, c) for n, q, c, _ in elenco(ls[k])}
             try:
                 for n, b in arq.items():
@@ -676,7 +713,7 @@ def main(argv=None):
         fichas = [(t * TIQUE, {d.v.c.txt(f[0x280:0x2A0]).lower(): f for _, f in vivos}) for t, _, vivos in lidos]
         for i, c in enumerate(ls[k]):
             saves = [(t, {q: g.get(f"uvz{q}{i:02}") for q in ("abcde" if c["area"] else "abc")}) for t, g in fichas]
-            anotar(c, i, onde[any(e.op == 67 and e.quando != "ja" for e in c["quer"])], moradores)  # chamado pelo gatilho: so no fim
+            anotar(c, i, onde[any(e.op == PULA or e.op == 67 and e.quando != "ja" for e in c["quer"])], moradores)  # teleporte e chamado pelo gatilho: no ultimo save
             erros, falta, certos = julgar(c, saves)
             sai = "ERRO" if erros else "ok" if certos else "SEM PROVA"
             conta[sai] += 1

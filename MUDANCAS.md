@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Lançador: a marca das bibliotecas vale em maiúscula (virtude.so e pericias.so ficavam de fora, caladas); prova em partida do 2200, 2210 e 2220
+- Leva montada até o 2200; biblioteca, recrutas e as 60 classes provadas em partida
 - 2200, 2210 e 2220 no instalador, virtude.so no lançador, tabela do que fica preso ao alinhamento
 - P322: o Encanto do invocador vale nos três efeitos de invocar; provas acertadas (vida gravada na ficha, chamados por último)
 - P331: o lado mau pago e a conta de virtude juntos, nas duas ordens, dão no mesmo
