@@ -1,0 +1,144 @@
+import struct
+
+import provar_poderes_lancados as t
+
+
+def fx(op, p1=0, p2=0, dur=60, res="", alvo=2, tempo=None, dado=(0, 0)):
+    return struct.pack("<HBBiiBBiBB8sIIIiI", op, alvo, 0, p1, p2, (0 if dur else 1) if tempo is None else tempo, 0, dur, 100, 0, res.encode(), *dado, 0, 0, 0)
+
+
+def spl(*formas, alvo=5, proj=1):
+    cab = bytearray(0x72)
+    struct.pack_into("<IHI", cab, 0x64, 0x72, len(formas), 0x72 + 40 * len(formas))
+    n = 0
+    for nivel, efs in formas:
+        h = bytearray(40)
+        h[12] = alvo
+        struct.pack_into("<H", h, 16, nivel)
+        struct.pack_into("<HH", h, 0x1E, len(efs), n)
+        struct.pack_into("<H", h, 0x26, proj)
+        n += len(efs)
+        cab += h
+    return bytes(cab) + b"".join(e for _, efs in formas for e in efs)
+
+
+def eff(op, res, p1=0, p2=1):
+    b = bytearray(272)
+    struct.pack_into("<I", b, 0x10, op)
+    struct.pack_into("<ii", b, 0x1C, p1, p2)
+    b[0x30:0x38] = res.encode().ljust(8, b"\0")
+    return bytes(b)
+
+
+def pro(marca):
+    b = bytearray(0x300)
+    struct.pack_into("<H", b, 8, 3)
+    struct.pack_into("<I", b, 0x200, marca)
+    return bytes(b)
+
+
+class Leitor(dict):
+    def ler(self, nome, tipo):
+        return self.get(f"{nome}.{tipo}", b"")
+
+
+PROT = b"2DA V1.0\n*\n STAT VALUE RELATION\n0_EA 0x10a 0 4\n1_UNDEAD 0x10b 4 1\n2_NIVEL>n 34 -1 3\n3_NIVEL<=n 34 -1 0\n4_SPLSTATE=n 0x112 -1 1\n"
+
+
+def jogo(**arqs):
+    return t.Jogo(Leitor({"splprot.2da": PROT, "projectl.ids": b"IDS\n10 UVMA\n11 UVMI\n", "uvma.pro": pro(0xC0), "uvmi.pro": pro(0x40), **{k.replace("_", "."): v for k, v in arqs.items()}}))
+
+
+def cre(vida, *efs):
+    b = bytearray(0x400)
+    struct.pack_into("<h", b, 0x24, vida)
+    struct.pack_into("<II", b, 0x2C4, 0x400, len(efs))
+    for op, p1, p2, modo, fim, fonte in efs:
+        x = bytearray(264)
+        struct.pack_into("<I", x, 8, op)
+        struct.pack_into("<iiII", x, 0x14, p1, p2, modo, fim)
+        x[0x8C:0x94] = fonte.encode().ljust(8, b"\0")
+        b += x
+    return bytes(b)
+
+
+def quem(j, s, nivel=10, **k):
+    e, d, a = t.esperado(j, s, nivel, t.pessoas(nivel, k.pop("estados", ())), **k)
+    return sorted((x.quem, x.op, x.p1, x.quando) for x in e), d, a
+
+
+def test_forma_do_nivel_e_quem_o_projetil_pega():
+    j = jogo(x_spl=spl((1, [fx(0, 1)]), (9, [fx(0, 2)])), y_spl=spl((1, [fx(0, 1)]), proj=11), z_spl=spl((1, [fx(0, 1)]), proj=12))
+    assert quem(j, "x", 8)[0] == [("a", 0, 1, "ja")] and quem(j, "x", 9)[0] == [("a", 0, 2, "ja")]
+    assert quem(j, "y") == ([("a", 0, 1, "ja"), ("b", 0, 1, "ja")], [], True)
+    assert quem(j, "z")[0] == [("c", 0, 1, "ja")]
+
+
+def test_condicoes_324_e_326():
+    j = jogo(x_spl=spl((1, [fx(324, 3, 2, 0), fx(45)]), alvo=1), y_spl=spl((1, [fx(324, 9, 2, 0), fx(45)]), alvo=1), cor_spl=spl((1, [fx(326, 211, 4, 0, "s")])), s_spl=spl((1, [fx(27, 25)])))
+    assert quem(j, "x")[0] == [] and quem(j, "y")[0] == [("c", 45, 0, "ja")]
+    assert quem(j, "cor")[0] == [] and quem(j, "cor", estados=(211,))[0] == [("a", 27, 25, "ja")]
+
+
+def test_golpe_aura_e_gatilho():
+    j = jogo(g_spl=spl((1, [fx(248, res="ge")])), ge_eff=eff(326, "gs", 0, 0), gs_spl=spl((1, [fx(74), fx(321, dur=0, res="g", alvo=9)])),
+             a_spl=spl((1, [fx(272, 6, 3, res="ae")])), ae_eff=eff(146, "as"), as_spl=spl((1, [fx(37, 2, dur=7)]), proj=11), w_spl=spl((1, [fx(232, 0, 2, res="gs")])))
+    assert quem(j, "g")[0] == [("a", 248, 0, "ja"), ("c", 74, 0, "golpe")] and t.gasta(j, "g", 5)
+    assert quem(j, "a")[0] == [("a", 37, 2, "aura"), ("a", 272, 6, "ja"), ("b", 37, 2, "aura")]
+    assert ("a", 74, 0, "gatilho") in quem(j, "w")[0]
+
+
+def caso(j, s, **k):
+    q, d, a = t.esperado(j, s, 10, t.pessoas(10))
+    return {"spl": s, "quer": q, "vida": dict.fromkeys("abcde", 300), "gasta": t.gasta(j, s, 10), **k}
+
+
+def test_julgar_acha_o_que_falta_o_prazo_e_o_intruso():
+    j = jogo(uvba01_spl=spl((1, [fx(0, 2, dur=60)])))
+    c, nada = caso(j, "uvba01"), cre(300)
+    bom = cre(300, (0, 2, 0, 4096, 1000 + 58 * 15, "UVBA01"))
+    s = lambda f, b=nada: [(1000, {"a": f, "b": b, "c": nada})] * 4  # noqa: E731
+    assert t.julgar(c, s(bom)) == ([], [], 1)
+    assert "sem o efeito 0" in t.julgar(c, s(nada))[0][0]
+    assert "acaba em 3 s" in t.julgar(c, s(cre(300, (0, 2, 0, 4096, 1045, "UVBA01"))))[0][0]
+    assert "esperava (2, 0)" in t.julgar(c, s(cre(300, (0, 9, 0, 4096, 1870, "UVBA01"))))[0][0]
+    assert "nao era para essa pessoa" in t.julgar(c, s(bom, bom))[0][0]
+
+
+def test_julgar_dano_cura_morte_e_golpe_que_nao_se_gasta():
+    j = jogo(uvba01_spl=spl((1, [fx(12, 5, dur=0, dado=(2, 6))]), alvo=1), uvba02_spl=spl((1, [fx(17, 20, dur=0)])), uvba03_spl=spl((1, [fx(13, dur=0)]), alvo=1),
+             uvba04_spl=spl((1, [fx(248, res="ge")])), ge_eff=eff(326, "uvba04b", 0, 0), uvba04b_spl=spl((1, [fx(74), fx(321, dur=0, res="uvba04", alvo=9)])))
+    n = cre(300)
+    s = lambda a=n, c=n: [(0, {"a": a, "b": n, "c": c})] * 4  # noqa: E731
+    assert t.julgar(caso(j, "uvba01"), s(c=cre(290)))[0] == [] and t.julgar(caso(j, "uvba01"), s(c=cre(260)))[0] == ["c perdeu 40, esperava de 7 a 17"]
+    assert t.julgar(caso(j, "uvba02"), s(a=cre(320)))[0] == [] and t.julgar(caso(j, "uvba02"), s())[0] == ["a recuperou 0, esperava de 20 a 20"]
+    assert t.julgar(caso(j, "uvba03"), s(c=None))[0] == [] and "devia morrer" in t.julgar(caso(j, "uvba03"), s())[0][0]
+    marcado, cego = cre(300, (248, 0, 0, 4096, 60 * 15, "UVBA04")), cre(300, (74, 0, 0, 4096, 60 * 15, "UVBA04B"))
+    ida = [(0, {"a": marcado, "b": n, "c": n})]
+    assert t.julgar(caso(j, "uvba04"), ida + [(75, {"a": n, "b": n, "c": cego})] * 3)[0] == []
+    assert t.julgar(caso(j, "uvba04"), ida + [(75, {"a": marcado, "b": n, "c": cego})] * 3)[0] == ["o golpe marcado UVBA04 nao se gastou"]
+
+
+def test_revide_classe_acaso_e_arma():
+    prot = PROT + b"5_CLASS=n 0x10d -1 1\n"
+    j = jogo(aura_spl=spl((1, [fx(272, 6, 3, res="ae")])), ae_eff=eff(146, "as"), as_spl=spl((1, [fx(232, 1, 0, dur=7, res="raio")])), raio_spl=spl((1, [fx(12, 0, dur=0, dado=(2, 8))])),
+             g_spl=spl((1, [fx(326, 2, 5, 0, "s"), fx(326, 3, 5, 0, "s")])), s_spl=spl((1, [fx(73, 2)])), m_spl=spl((1, [fx(111, 1, dur=0, tempo=4, res="uvgarra")])))
+    j.prot = [x.split() for x in prot.decode().splitlines()[3:]]
+    assert ("c", 12, 0, "revide") in quem(j, "aura")[0]
+    assert quem(j, "g")[0] == [("a", 73, 2, "ja")]
+    meio = bytearray(fx(280, 0, 2, 6))
+    meio[18] = 50
+    j.l["w.spl"] = spl((1, [bytes(meio)]))
+    assert quem(j, "w")[:2] == ([], ["w: efeito 280 sai 50% das vezes"])
+    com = bytearray(cre(300))
+    struct.pack_into("<II", com, 0x2BC, len(com), 1)
+    com += b"*VGARRA\0" + bytes(12)
+    s = lambda f: [(0, {"a": bytes(f), "b": cre(300), "c": cre(300)})] * 4  # noqa: E731
+    assert t.julgar(caso(j, "m"), s(com)) == ([], [], 1) and t.julgar(caso(j, "m"), s(cre(300)))[0] == ["a sem a arma UVGARRA"]
+
+
+def test_sem_repetir():
+    j = jogo(uvaa01_spl=spl((1, [fx(0, 2)])), uvbb01_spl=spl((1, [fx(0, 2)])), uvcc01_spl=spl((1, [fx(0, 3)])))
+    cs = [caso(j, s, nivel=1, alvo="a", area=False, pre=(), proj=1, duvida=[]) for s in ("uvaa01", "uvbb01", "uvcc01")]
+    fica, saiu = t.sem_repetir(cs)
+    assert [c["spl"] for c in fica] == ["uvaa01", "uvcc01"] and saiu == 1

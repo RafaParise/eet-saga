@@ -69,18 +69,23 @@ def esperado(m, kit, nivel):
     return nato, sempre
 
 
+def pela_cor(m):
+    """feiticos que so valem conforme a cor do dragao: a ficha nua nao escolheu nenhuma, e a conta deles e de outra prova"""
+    return {n.upper() for i, p in enumerate((q for q in pl.PODERES if q.kit == "DRAGON_DISCIPLE"), 1) if p.nome in ("Sopro", "Resistência da cor", "Afinidade elemental") for n in m.spl if n.startswith(f"uvds{i:02d}")}
+
+
 def erros(ficha, m, kit, nivel):
     x, out = c.ler_cre(ficha), []
     por = collections.Counter()
     for (_, _, rec), n in x["efeitos"].items():
         por[rec.upper()] += n
     memo = collections.Counter({k.upper(): n for k, n in x["memo"].items()})
-    nossos = {n.upper() for n in m.spl}
+    nossos = {n.upper() for n in m.spl} - pela_cor(m)
     if kit == CONTROLE:
         return [f"o {CONTROLE} ficou com {k}" for k in sorted((set(por) | set(memo)) & nossos)]
     nato, sempre = esperado(m, kit, nivel)
     out += [f"{k}: {memo[k]} usos, esperava {nato[k]}" for k in sorted((set(memo) & nossos) | set(nato)) if memo[k] != nato[k]]
-    return out + [f"{k}: {por[k]} efeitos, esperava {sempre.get(k, 0)}" for k in sorted((set(por) & nossos) | set(sempre)) if por[k] != sempre.get(k, 0)]
+    return out + [f"{k}: {por[k]} efeitos, esperava {sempre.get(k, 0)}" for k in sorted((set(por) | set(sempre)) & nossos) if por[k] != sempre.get(k, 0)]
 
 
 def main(argv=None):

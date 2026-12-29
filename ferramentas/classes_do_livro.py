@@ -19,14 +19,21 @@ import poderes_do_livro as pl  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
-PURAS = {"CLERIC": ("clabpr01", 3), "THIEF": ("clabth01", 4), "FIGHTER": ("clabfi01", 2), "RANGER": ("clabrn01", 12)}
+PURAS = {"CLERIC": ("clabpr01", 3), "THIEF": ("clabth01", 4), "FIGHTER": ("clabfi01", 2), "RANGER": ("clabrn01", 12), "DRUID": ("clabdr01", 11), "MAGE": ("clabma01", 1),
+         "SORCERER": ("clabma01", 19)}  # o feiticeiro sem kit le a tabela do mago: esta no executavel (GetClassAbilityTable)
 CODIGO = {"DIVINER": "DV", "ABJURER": "AB", "CONJURER": "CJ", "ENCHANTER": "EN", "ILLUSIONIST": "IL", "INVOKER": "IV", "NECROMANCER": "NC", "TRANSMUTER": "TR", "TOTEMIC_DRUID": "TD",
           "BEAST_FRIEND": "BF", "RANGER": "RN", "FERALAN": "FE", "STALKER": "ST", "OLD_ORDER": "OO", "BROKEN_ONES": "BO", "CLERIC": "CL", "THIEF": "TH", "FIGHTER": "FI", "DWARVEN_DEFENDER": "DD",
           "KENSAI": "KE", "WIZARD_SLAYER": "WS", "BEASTMASTER": "BM", "SHAPESHIFTER": "SS", "DRAGON_DISCIPLE": "DS", "BARBARIAN": "BB", "BERSERKER": "BK",
           "PALADIN": "PA", "CAVALIER": "CA", "INQUISITOR": "IN", "UNDEAD_HUNTER": "UH", "BLACKGUARD": "BG", "PL_HELM": "PH", "PL_ILMATER": "PI", "PL_MYSTRA": "PM", "BARD": "BA", "BLADE": "BL", "JESTER": "JE",
-          "SKALD": "SK", "ASSASIN": "AS", "BOUNTY_HUNTER": "BH", "SWASHBUCKLER": "SW", "SHADOWDANCER": "SH", "MONK": "MO", "DARK_MOON": "DM", "SUN_SOUL": "SU"}
-SEM_KIT = {"PALADIN": "clabpa01", "BARD": "clabba01", "MONK": "clabmo01"}  # classe sem multiclasse: a tabela ja e so dela
-AREAS = {"UVMA30": (510, 0xC0), "UVMI30": (510, 0x40), "UVMAVIS": (448, 0xC0)}  # raio (510 = 9 m; 448 = a vista) e quem pega: 0xC0 = so aliados, 0x40 = so inimigos
+          "SKALD": "SK", "ASSASIN": "AS", "BOUNTY_HUNTER": "BH", "SWASHBUCKLER": "SW", "SHADOWDANCER": "SH", "MONK": "MO", "DARK_MOON": "DM", "SUN_SOUL": "SU",
+          "HELM": "HE", "LATHANDER": "LA", "TALOS": "TA", "OHTYR": "TY", "OHTEMPUS": "TE", "OHMASK": "MA", "OHOGHMA": "OG", "OHSELUNE": "SE", "OHBANE": "BN", "OHILMATER": "IM",
+          "DRUID": "DR", "SHAMAN": "XA", "SORCERER": "FT", "MAGE": "MG", "WILDMAGE": "WM"}
+SEM_KIT = {"PALADIN": "clabpa01", "BARD": "clabba01", "MONK": "clabmo01", "SHAMAN": "clabsh01"}  # classe sem multiclasse: a tabela ja e so dela
+# projetis nossos: (de qual nasce, {campo: valor}). Raio em 0x204 e 0x206 (510 = 9 m; 448 = a vista); 0x200 = 0xC0 so aliados, 0x40 so inimigos; 0x224 = abertura do cone; 0x21a = 0 sem desenho
+AREAS = {"UVMA30": ("invis10", {0x200: 0xC0, 0x204: 510, 0x206: 510, 0x21A: 0}), "UVMI30": ("invis10", {0x200: 0x40, 0x204: 510, 0x206: 510, 0x21A: 0}), "UVMAVIS": ("invis10", {0x200: 0xC0, 0x204: 448, 0x206: 448, 0x21A: 0}),
+         "UVMACID": ("abreath", {0x204: 426, 0x206: 426, 0x224: 90}),
+         "UVMICON": ("abreath", {0x200: 0x840, 0x204: 1020, 0x206: 1020, 0x224: 30})}
+ESTADOS = {n: f"UV_DRAGAO_{x}" for n, x in enumerate(("ACIDO_LINHA", "RAIO_LINHA", "ACIDO_CONE", "FOGO_CONE", "FRIO_CONE", "FOGO_LINHA"), 211)}  # splstate livres no jogo: a cor do discipulo de dragao
 LINHAS = {"NIVEL>n": ("UVNIVEL>n", "34", "-1", "3"), "NIVEL<=n": ("UVNIVEL<=n", "34", "-1", "0")}  # splprot: stat 34 = LEVEL
 TITULO = "Poderes dos livros (Univo):"
 MAXIMO = 50
@@ -36,7 +43,7 @@ DESENHO = {50, 61, 139, 141, 142, 174, 215, 321}  # figura, som e fala: nao vao 
 class Montagem:
     def __init__(self, l):
         self.l, self.spl, self.menus, self.nomes, self.areas, self.linhas = l, {}, {}, {}, set(), {}
-        self.eff, self.feitos = {}, {}
+        self.eff, self.feitos, self.outros = {}, {}, {}  # outros: {nome.itm ou nome.cre: (bytes, nome na tela)}
         prot = [x.split() for x in l.ler("splprot", "2da").decode("latin1").splitlines()[3:] if x.split()]
         self.prot = {re.sub(r"^\d+_", "", w[0]): i for i, w in enumerate(prot)}
         self.novas = []
@@ -78,10 +85,11 @@ class Montagem:
             return self.efeitos_de(e.op, e.dur)
         if e.res in ("**", "-"):
             return [y for r in (irmaos if e.res == "**" else antes) for y in self.efeito(e._replace(res=r), eu, irmaos, antes, base)]
-        res = eu if e.res == "*" else e.res if isinstance(e.res, str) else self.chamado(e.res, eu, base, e.op)
-        p2 = self.prot[LINHAS[e.p2][0]] if isinstance(e.p2, str) else e.p2
+        res = eu if e.res == "*" else base if e.res == "^" else e.res if isinstance(e.res, str) else self.chamado(e.res, eu, base, e.op)
+        p2 = self.prot[LINHAS.get(e.p2, (e.p2,))[0]] if isinstance(e.p2, str) else e.p2
         b = bytearray(48)
-        struct.pack_into("<HBBiiBBi", b, 0, e.op, e.alvo, 0, e.p1, p2, 9 if e.dur is None else 0 if e.dur else 1, e.mr, e.dur or 0)
+        tempo = 9 if e.dur is None else 4 if e.dur == pl.FICA else 0 if e.dur else 1
+        struct.pack_into("<HBBiiBBi", b, 0, e.op, e.alvo, 0, e.p1, p2, tempo, e.mr, max(0, e.dur or 0))
         b[18] = e.prob
         b[20:28] = res.upper().encode().ljust(8, b"\0")
         struct.pack_into("<IIIiI", b, 28, *e.dado, *e.salva, e.esp)
@@ -89,6 +97,10 @@ class Montagem:
 
     def chamado(self, r, eu, base, op):
         """o nome do que um efeito chama: [efeitos] e Area direta = feitico; Golpe e Area no 272 = .eff"""
+        if isinstance(r, pl.Arma):
+            return self.arma(r, base)
+        if isinstance(r, pl.Bicho):
+            return self.bicho(r, base)
         if isinstance(r, pl.Golpe):
             fim = [pl.ef(321, res=eu, dur=0, alvo=9)] if r.uma else []  # 9 = quem bateu
             return self.arquivo_eff(326, self.sub([*r.efs, *fim], base), base)
@@ -96,6 +108,59 @@ class Montagem:
             s = self.sub(r.efs, base, r.projetil, r.hostil)
             return s if op == 146 else self.arquivo_eff(146, s, base)
         return self.sub(r, base)
+
+    def guarda(self, chave, ext, b, nome, base):
+        if chave not in self.feitos:
+            self.feitos[chave] = self.livre(base)
+            self.outros[f"{self.feitos[chave]}.{ext}"] = (bytes(b), nome)
+        return self.feitos[chave]
+
+    def arma(self, r, base):
+        b = bytearray(self.l.ler(r.base.lower(), "itm"))
+        h, n, e, eq0, eqn = struct.unpack_from("<IHIHH", b, 0x64)
+        assert n == 1 and eq0 == 0, r.base
+        struct.pack_into("<I", b, 0x60, r.encanto)
+        if r.dado:
+            b[h + 0x18], b[h + 0x16] = r.dado
+        mao = [b"" if r.so else bytes(b[e:e + 48 * eqn])] + [x[:12] + b"\2" + x[13:] for f in r.mao for x in self.efeito(f, "", (), (), base)]
+        bate = bytes(b[e + 48 * struct.unpack_from("<H", b, h + 0x20)[0]:][:48 * struct.unpack_from("<H", b, h + 0x1E)[0]]) + b"".join(x for f in r.golpe for x in self.efeito(f, "", (), (), base))
+        mao = b"".join(mao)
+        struct.pack_into("<HH", b, 0x6E, 0, len(mao) // 48)
+        struct.pack_into("<HH", b, h + 0x1E, len(bate) // 48, len(mao) // 48)
+        return self.guarda((base, r.base, bytes(b[:e]), mao, bate), "itm", bytes(b[:e]) + mao + bate, r.nome, base)
+
+    def bicho(self, r, base):
+        nome = r.base.lower()
+        if nome[0] == "@":
+            nome = self.l.ler(nome[1:], "eff")[0x30:0x38].split(b"\0")[0].decode().lower()
+        b = bytearray(self.l.ler(nome, "cre"))
+        assert b[:8] == b"CRE V1.0" and b[0x33] == 1, nome
+        por_dado = max(1, struct.unpack_from("<H", b, 0x26)[0] // max(1, b[0x234]))
+        vida = struct.unpack_from("<H", b, 0x26)[0] + por_dado * r.niveis + r.vida
+        struct.pack_into("<HH", b, 0x24, vida, vida)
+        b[0x234] = min(50, b[0x234] + r.niveis)
+        for o in (0x46, 0x48):
+            struct.pack_into("<h", b, o, struct.unpack_from("<h", b, o)[0] - r.ca)
+        b[0x52] = (b[0x52] - r.acerto - r.niveis) & 0xFF
+        b[0x53] = min(5, b[0x53] + r.ataques) if r.ataques else b[0x53]
+        b[0x238], b[0x23C] = min(25, b[0x238] + r.forca), min(25, b[0x23C] + r.destreza)
+        if r.dano:  # efeito 73 na propria ficha: a lista de efeitos (V2, 264 bytes) vai para o fim, com um a mais
+            o, n = struct.unpack_from("<II", b, 0x2C4)
+            x = bytearray(264)
+            struct.pack_into("<I", x, 0x08, 73)
+            struct.pack_into("<I", x, 0x0C, 1)
+            struct.pack_into("<i", x, 0x14, r.dano)
+            struct.pack_into("<I", x, 0x1C, 9)
+            struct.pack_into("<H", x, 0x24, 100)
+            struct.pack_into("<II", b, 0x2C4, len(b), n + 1)
+            b += b[o:o + 264 * n] + x
+        if r.arma:  # bicho sem garra no jogo: a primeira arma dele
+            o, n, s = struct.unpack_from("<I", b, 0x2BC)[0], struct.unpack_from("<I", b, 0x2C0)[0], struct.unpack_from("<I", b, 0x2B8)[0]
+            itens = bytes(b[o:o + 20 * n]) + r.arma.upper().encode().ljust(8, b"\0") + bytes(12)
+            struct.pack_into("<II", b, 0x2BC, len(b), n + 1)
+            b += itens
+            struct.pack_into("<h", b, s + 2 * 9, n)
+        return self.guarda((base, bytes(b), r.nome), "cre", b, r.nome, base)
 
     def arquivo_eff(self, op, nome, base):
         """EFF V2 que aplica o feitico `nome` em quem o recebe"""
@@ -132,7 +197,7 @@ class Montagem:
 
     def livre(self, base):
         letras = "abcdefghijklmnopqrstuvwxyz0123456789"
-        return next(base + s for s in [*letras, *(x + y for x in letras for y in letras)] if base + s not in self.spl and base + s not in self.eff)
+        return next(base + s for s in [*letras, *(x + y for x in letras for y in letras)] if base + s not in self.spl and base + s not in self.eff and not any(f"{base}{s}.{x}" in self.outros for x in ("itm", "cre")))
 
     def copia(self, eu, base, nome, p):
         """a magia do jogo como poder nato"""
@@ -177,21 +242,26 @@ class Montagem:
         return g
 
     def poder_sempre(self, base, p):
-        niveis = sorted(p.niveis)
-        todos = [base + "abcdefghijklmnop"[k] for k in range(len(niveis))]
-        for t in todos:
-            self.spl[t] = (b"", base)
+        niveis, todos = sorted(p.niveis), []
+        for _ in p.niveis:
+            todos.append(self.livre(base))
+            self.spl[todos[-1]] = (b"", base)
+        # o que um degrau chama com 326 fica na ficha com o nome do chamado: o degrau seguinte tira esses tambem
+        dentro = sorted({self.chamado(e.res, "", base, 326) for efs in p.niveis.values() if not isinstance(efs, str) for e in junta(efs) if e.op == 326 and isinstance(e.res, list)}) if len(niveis) >= 1 else []
         total, celulas = [], {}
         for k, n in enumerate(niveis):
             novo = p.niveis[n]
             novo = [pl.ef(novo)] if isinstance(novo, str) else novo
             total = novo[1:] if novo[0].res == "-" else [*total, *novo]  # "-": o degrau troca o anterior, em vez de somar
-            efs = [pl.ef(321, res=t, dur=0) for t in todos] + junta(total)
+            efs = [pl.ef(321, res=t, dur=0) for t in [*todos, *dentro]] + junta(total)
             self.spl[todos[k]] = (cabeca([(1, b"".join(y for e in efs for y in self.efeito(e, todos[k], (), (), base)))]), base)
             g = self.porta(todos[k], p.kit, base)
             for m in range(n, niveis[k + 1] if k + 1 < len(niveis) else MAXIMO + 1):
                 celulas[m] = ["AP_" + g.upper()]
         self.linha(p.kit, celulas)
+
+    def titulo(self, magia):
+        return self.l.txt(struct.unpack_from("<i", self.magia(magia), 8)[0])
 
     def vazio(self, base, titulo):
         n = self.livre(base)
@@ -201,6 +271,17 @@ class Montagem:
     def poder(self, i, p):
         base = eu = f"uv{CODIGO[p.kit].lower()}{i:02d}"
         if p.jeito == "texto":
+            return
+        if p.jeito == "estado":  # um poder nato por estado: a tabela pergunta qual a pessoa tem
+            portas = []
+            for estado, (titulo, forma, mais) in p.forma.items():
+                n, da = self.vazio(base, titulo), self.livre(base)
+                self.spl[da] = (cabeca([(1, b"".join(self.efeito(pl.ef(171, 0, 0, 0, n), da, (), (), base)))]), base)
+                self.feitico(n, base, forma, p._replace(**mais))
+                portas.append(pl.ef(326, estado, "SPLSTATE=n", 0, da))
+            g = self.livre(base)
+            self.spl[g] = (cabeca([(1, b"".join(y for e in portas for y in self.efeito(e, g, (), (), base)))]), base)
+            self.linha(p.kit, {n: ["AP_" + g.upper()] for n in p.niveis})
             return
         if p.jeito == "usos":
             self.linha(p.kit, {n: ["GA_" + p.forma.upper()] for n in p.niveis})
@@ -212,7 +293,7 @@ class Montagem:
         volta = [pl.ef(171, res="*", dur=0, alvo=1)] if p.livre else []  # a vontade: usar devolve o uso
         if p.jeito == "menu":
             faixas = p.forma if isinstance(p.forma[0][0], int) else [(1, p.forma)]
-            listas = [(k, [self.vazio(base, t) for t, *_ in ops]) for k, ops in faixas]
+            listas = [(k, [self.vazio(base, t or self.titulo(f)) for t, f, *_ in ops]) for k, ops in faixas]
             todos = [s for _, nomes in listas for s in nomes]
             for (_, nomes), (_, ops) in zip(listas, faixas):
                 for s, (_, forma, *mais) in zip(nomes, ops):
@@ -223,11 +304,11 @@ class Montagem:
                          p._replace(projetil=1, hostil=False), alvo=pl.SI)
         else:
             self.feitico(eu, base, p.forma if isinstance(p.forma, str) else lambda n: [*p.forma(n), *volta], p)
-            if p.troca and p.troca[1]:  # poder do jogo que cresceu: nome e descricao sao os dele
-                velho, b = self.magia(p.troca[0]), bytearray(self.spl[eu][0])
-                b[8:12], b[0x50:0x54] = velho[8:12], velho[0x50:0x54]
-                self.spl[eu] = (bytes(b), base)
-                del self.nomes[eu]
+        if p.troca and p.troca[1]:  # poder do jogo que cresceu: nome e descricao sao os dele
+            velho, b = self.magia(p.troca[0]), bytearray(self.spl[eu][0])
+            b[8:12], b[0x50:0x54] = velho[8:12], velho[0x50:0x54]
+            self.spl[eu] = (bytes(b), base)
+            del self.nomes[eu]
         g = "GA_" + eu.upper()
         if p.kit in PURAS:
             da = self.livre(base)
@@ -239,11 +320,14 @@ class Montagem:
         self.linha(p.kit, celulas)
 
 
+NAO_SOMA = {101, 146, 171, 172, 206, 232, 248, 249, 272, 280, 318, 321, 324, 326, 328}  # neles o primeiro numero e condicao ou alvo, nao valor
+
+
 def junta(efs):
     """efeitos iguais, fora o valor, viram um so: +1 e +1 = +2"""
     out = []
     for e in efs:
-        k = next((i for i, x in enumerate(out) if e.op not in (101, 206, 232) and x._replace(p1=0) == e._replace(p1=0)), None)
+        k = next((i for i, x in enumerate(out) if e.op not in NAO_SOMA and x._replace(p1=0) == e._replace(p1=0)), None)
         if k is None:
             out.append(e)
         elif e.op == 1:  # ataques por rodada: 6 = meio, 7 = um e meio...
@@ -304,7 +388,7 @@ def regra(f, kit, nome):
 
 
 def texto(f, kit):
-    nomes = [(da_ficha(f, kit, p.nome)["nivel"], p.nome) for p in pl.PODERES if p.kit == kit]
+    nomes = dict.fromkeys((da_ficha(f, kit, p.nome)["nivel"], p.nome) for p in pl.PODERES if p.kit == kit)  # um poder pode ter mais de uma linha na lista
     linhas = [f"- Nível {n}: {nome}. {regra(f, kit, nome)}" for n, nome in sorted(nomes, key=lambda x: x[0])]
     if any(p.troca and not p.troca[1] for p in pl.PODERES if p.kit == kit) and any(d.startswith("Não tem") for d in f[kit]["desvantagens"]):  # o que saiu para o poder novo entrar
         linhas += ["Em troca:"] + ["- " + re.sub(r" \([^()]*C\d+\)", "", d) for d in f[kit]["desvantagens"] if d.startswith("Não tem")]
@@ -323,10 +407,12 @@ def tph(m, l, pasta):
     f, t = fichas(), tabelas(l)
     out = ["// gerado por ferramentas/classes_do_livro.py montar: nao editar"]
     out += [f"APPEND ~splprot.2da~ ~{m.prot[n[0]]}_{' '.join(n)}~ UNLESS ~{n[0]}~" for n in m.novas]
-    for pro, (raio, marca) in AREAS.items():
+    if any(p.jeito == "estado" for p in pl.PODERES):
+        out += [f"APPEND ~splstate.ids~ ~{n} {x}~ UNLESS ~{x}~" for n, x in ESTADOS.items()]
+    for pro, (mae, campos) in AREAS.items():
         if pro not in m.projetil:
             arq = f"{pasta}/{pro.lower()}.pro"
-            out.append(f"COPY_EXISTING ~invis10.pro~ ~{arq}~\n  WRITE_LONG 0x200 {marca}\n  WRITE_SHORT 0x204 {raio}\n  WRITE_SHORT 0x206 {raio}\n  WRITE_SHORT 0x21a 0\nADD_PROJECTILE ~{arq}~")
+            out.append(f"COPY_EXISTING ~{mae}.pro~ ~{arq}~\n" + "\n".join(f"  WRITE_{'LONG' if o == 0x200 else 'SHORT'} {o} {x}" for o, x in campos.items()) + f"\nADD_PROJECTILE ~{arq}~")
     kit_de = {c.lower(): k for k, c in CODIGO.items()}
     for n, (_, base) in m.spl.items():
         x = f"COPY ~{pasta}/{n}.spl~ ~override~"
@@ -338,6 +424,8 @@ def tph(m, l, pasta):
             if eu == n and pro not in m.projetil:
                 x += f"\n  READ_SHORT 0x68 uv_n\n  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN WRITE_SHORT (0x72 + 0x28 * uv_i + 0x26) {pro.lower()} END"
         out.append(x)
+    for n, (_, nome) in m.outros.items():
+        out.append(f"COPY ~{pasta}/{n}~ ~override~" + (f"\n  SAY NAME1 ~{nome}~" + ("\n  SAY NAME2" if n.endswith("cre") else "\n  SAY NAME2") + f" ~{nome}~" if nome else ""))
     out += [f"COPY ~{pasta}/{n}.2da~ ~override~" for n in m.menus] + [f"COPY ~{pasta}/{n}.eff~ ~override~" for n in m.eff]
     for kit, linhas in m.linhas.items():
         tab, ref = t[kit]
@@ -376,6 +464,8 @@ def gravar(jogo, destino):
         (destino / f"{n}.spl").write_bytes(b)
     for n, b in m.eff.items():
         (destino / f"{n}.eff").write_bytes(b)
+    for n, (b, _) in m.outros.items():
+        (destino / n).write_bytes(b)
     for n, irmaos in m.menus.items():
         (destino / f"{n}.2da").write_text("2DA V1.0\n****\n ResRef Type\n" + "".join(f"{i} {s.upper()} 3\n" for i, s in enumerate(irmaos)), encoding="ascii")
     (destino / "poe.tph").write_text(tph(m, l, "univo_eet/classes"), encoding="utf-8")
@@ -392,7 +482,7 @@ def conferir(l):
     for kit, linhas in m.linhas.items():
         tab = l.ler(t[kit][0], "2da").decode("latin1").upper()
         vistas = {tuple(x.split()[1:1 + MAXIMO]) for x in tab.splitlines()}
-        ruim += [f"{kit}: falta a linha de {next(iter(li.values()))} em {t[kit][0]}" for li in linhas if tuple(li.get(n, "****") for n in range(1, MAXIMO + 1)) not in vistas]
+        ruim += [f"{kit}: falta a linha de {next(iter(li.values()))} em {t[kit][0]}" for li in linhas if tuple(li.get(n, "****") for n in range(1, MAXIMO + 1))[:max(map(len, vistas))] not in vistas]
         ruim += [f"{kit}: {p.troca[0]} continua na tabela" for p in pl.PODERES if p.kit == kit and p.troca and f"_{p.troca[0]}" in tab]
         if texto(f, kit) not in l.txt(t[kit][1]):
             ruim.append(f"{kit}: a descricao nao tem os poderes dos livros")
@@ -401,6 +491,7 @@ def conferir(l):
         if len(no) < 0x72 or so_efeitos(no) != so_efeitos(b):
             ruim.append(f"{n}.spl: falta ou e outro")
     ruim += [f"{n}.eff: falta ou e outro" for n, b in m.eff.items() if l.ler(n, "eff") != b]
+    ruim += [f"{n}: falta ou e outro" for n, (b, _) in m.outros.items() if l.ler(*n.split("."))[0x20:] != b[0x20:]]
     return ruim
 
 

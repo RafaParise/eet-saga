@@ -19,14 +19,19 @@ def test_todo_poder_tem_ficha_e_o_mesmo_nivel():
     f = c.fichas()
     for p in pl.PODERES:
         x = next((q for q in f[p.kit]["poderes"] if q["nome"] == p.nome), None) or next(q for q in f["DIVINER"]["poderes"] if q["nome"] == p.nome)
-        assert x["nivel"] == min(p.niveis) or p.troca and p.troca[1], (p.kit, p.nome)
+        assert x["nivel"] == min(p.niveis) or p.troca and p.troca[1] or p.titulo.startswith("Domínio, "), (p.kit, p.nome)
         assert c.regra(f, p.kit, p.nome) and "~" not in x["regra"] and "%" not in x["regra"].replace("% ", "").replace("%;", "").replace("%.", "").replace("%,", "")
-    assert len({(p.kit, p.nome) for p in pl.PODERES}) == len(pl.PODERES)
+    assert len({(p.kit, p.nome, p.titulo, p.jeito) for p in pl.PODERES}) == len(pl.PODERES)
 
 
 def test_junta():
     a, b = pl.ef(278, 1), pl.ef(73, 1)
     assert c.junta([a, b, a, b]) == [pl.ef(278, 2), pl.ef(73, 2)] and len(c.junta(pl.imune(5, 24, 5))) == 3
+
+    portas = [pl.ef(326, 211, 1, res=(a,)), pl.ef(326, 213, 1, res=(a,))]  # 29/12: 211 + 213 virava o estado 424, que nao existe
+    assert c.junta(portas) == portas
+    cores = {e.p1 for p in pl.PODERES if p.kit == "DRAGON_DISCIPLE" and p.jeito == "sempre" for efs in p.niveis.values() if not isinstance(efs, str) for e in c.junta(efs) if e.op == 326}
+    assert cores == set(pl.ELEMENTOS)
 
 
 @PRECISA
@@ -54,12 +59,22 @@ def test_componente(tmp_path):
     l = Leitor(COPIA)
     for ext in ("2da", "ids"):
         for n in l.nomes(ext):
-            if n in ("kitlist", "clastext", "splprot", "projectl", "missile") or n.startswith(("clab", "oh")):
+            if n in ("kitlist", "clastext", "splprot", "projectl", "missile", "splstate") or n.startswith(("clab", "oh")):
                 (t / f"override/{n}.{ext}").write_bytes(l.ler(n, ext))
-    (t / "override/invis10.pro").write_bytes(l.ler("invis10", "pro"))
-    usadas = {x for p in pl.PODERES for x in (p.icone, p.projetil, p.forma) if isinstance(x, str) and not x.startswith("UV") and x} | {"SPPR403", "CDIEVAD"}
+    for n in ("invis10", "abreath"):
+        (t / f"override/{n}.pro").write_bytes(l.ler(n, "pro"))
+    usadas = {p.troca[0] for p in pl.PODERES if p.troca and p.troca[1]} | {x for p in pl.PODERES for x in (p.icone, p.projetil, p.forma) if isinstance(x, str) and not x.startswith("UV") and x} | {"SPPR403", "CDIEVAD"}
+    for p in pl.PODERES:
+        if p.jeito == "menu":  # opcao que e a copia de uma magia do jogo
+            usadas |= {o[1] for x in p.forma for o in (x[1] if isinstance(x[0], int) else [x]) if isinstance(o[1], str)}
     for n in usadas:
         (t / f"override/{n.lower()}.spl").write_bytes(l.ler(n.lower(), "spl"))
+    for n, ext in [*((x, "itm") for x in ("cdbrbrp", "cdbrbrp2")), *((b.lower(), "cre") for _, b, _ in pl.FERAS), *((f"spirsu{x}{k}", "eff") for x in "abcd" for k in range(1, 6))]:
+        b = l.ler(n, ext)
+        (t / f"override/{n}.{ext}").write_bytes(b)
+        if ext == "eff":
+            n = b[0x30:0x38].split(b"\0")[0].decode().lower()
+            (t / f"override/{n}.cre").write_bytes(l.ler(n, "cre"))
     c.gravar(COPIA, t / "univo_eet/classes")
     (t / "univo_eet/univo_eet.tp2").write_text("BACKUP ~univo_eet/backup~\nAUTHOR ~u~\nBEGIN ~a~\nINCLUDE ~univo_eet/classes/poe.tph~\n")
     (t / "WeiDU.log").touch()

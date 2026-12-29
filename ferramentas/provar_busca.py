@@ -92,7 +92,7 @@ def main(argv=None):
             sys.exit("outra prova esta com a copia")
         vida.write_bytes(d.magia(208, 1))
         try:
-            res = p.rodar(a.copia, a.destino, {q: fases() for q in QUEM}, {q: "log:UVREF.meio foto:busca log:UVREF.fim saves:s0,0" for q in QUEM}, base=bases, juntos=1)
+            res = p.rodar(a.copia, a.destino, {q: fases() for q in QUEM}, {q: "log:UVREF.meio log:UVREF.meio log:UVREF.meio foto:busca log:UVREF.fim saves:s0,0" for q in QUEM}, base=bases, juntos=1)
         finally:
             vida.unlink(missing_ok=True)
         for quem, linhas in res.items():

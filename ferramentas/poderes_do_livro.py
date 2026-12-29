@@ -16,6 +16,11 @@ Ef = namedtuple("Ef", "op p1 p2 dur res alvo prob dado salva mr esp")
 Poder = namedtuple("Poder", "kit nome jeito niveis forma alvo alcance projetil hostil icone vel troca titulo livre")
 Golpe = namedtuple("Golpe", "efs uma", defaults=(True,))
 Area = namedtuple("Area", "projetil hostil efs")
+# arma feita de outra do jogo: encanto, dado, efeitos a mais no golpe e enquanto esta na mao; so=True tira os de fabrica (a mudanca de corpo)
+Arma = namedtuple("Arma", "base encanto dado golpe mao so nome", defaults=(None, (), (), False, None))
+# bicho feito de outro do jogo ("@nome" = o que o .eff chama): vida, niveis a mais, armadura melhor, acerto, dano, ataques e atributos
+Bicho = namedtuple("Bicho", "base nome vida niveis ca acerto dano ataques forca destreza arma", defaults=(None, 0, 0, 0, 0, 0, 0, 0, 0, None))
+FICA = -1  # na hora, e so sai se outro tirar (111 e 112: tempo 4, como as formas do jogo)
 PODERES = []
 SI, ALIADO, INIMIGO, PONTO = 5, 1, 1, 4  # o "alvo" da forma do feitico: 5 = quem lanca, 1 = criatura, 4 = ponto
 AREA_ALIADOS_9M, AREA_INIMIGOS_9M, AREA_ALIADOS_3M, AREA_INIMIGOS_3M = "UVMA30", "UVMI30", 342, "UVPLAUR"
@@ -39,16 +44,30 @@ def dado(kit, nome, niveis, forma, alvo=SI, alcance=1, projetil=1, hostil=False,
     PODERES.append(Poder(kit, nome, "dado", list(niveis), forma, alvo, alcance, projetil, hostil, icone, vel, troca, titulo or nome, livre))
 
 
-def menu(kit, nome, niveis, opcoes, alvo=SI, alcance=1, projetil=1, hostil=False, icone="SPPR101", vel=1, livre=False):
-    PODERES.append(Poder(kit, nome, "menu", list(niveis), opcoes, alvo, alcance, projetil, hostil, icone, vel, None, nome, livre))
+def menu(kit, nome, niveis, opcoes, alvo=SI, alcance=1, projetil=1, hostil=False, icone="SPPR101", vel=1, livre=False, troca=None):
+    PODERES.append(Poder(kit, nome, "menu", list(niveis), opcoes, alvo, alcance, projetil, hostil, icone, vel, troca, nome, livre))
 
 
 def usos(kit, nome, niveis, magia):
     PODERES.append(Poder(kit, nome, "usos", list(niveis), magia, SI, 0, 1, False, "", 0, None, nome, False))
 
 
+def por_estado(kit, nome, niveis, opcoes, icone="SPDD03", vel=0, troca=None):
+    """poder nato que muda com um estado da ficha: {estado: (titulo, forma, {alvo, alcance, projetil})}"""
+    PODERES.append(Poder(kit, nome, "estado", list(niveis), opcoes, PONTO, 30, 1, True, icone, vel, troca, nome, False))
+
+
 def junto(kit, nome, nivel):
     PODERES.append(Poder(kit, nome, "texto", [nivel], None, SI, 0, 1, False, "", 0, None, nome, False))
+
+
+def dominio(kit, circulo, magias):
+    """uma magia de dominio por dia, escolhida entre as do circulo; so a primeira linha leva o texto da ficha"""
+    if len(magias) == 1:
+        dado(kit, "Magias de domínio", [2 * circulo - 1], magias[0], icone=magias[0], vel=0)
+    else:
+        menu(kit, "Magias de domínio", [2 * circulo - 1], [(None, m) for m in magias], icone=magias[0], vel=0)
+    PODERES[-1] = PODERES[-1]._replace(titulo=f"Domínio, {circulo}º círculo")
 
 
 def aura(projetil, hostil, efs, dur=None):
@@ -62,6 +81,14 @@ def golpe(efs, dur=TURNO, longe=False):
 
 def imune(*ops, dur=None):
     return [ef(101, 0, o, dur) for o in ops]
+
+
+SEM_ENCANTO = [ef(321, res=x, dur=0) for x in ("SPWI104", "SPPR204", "SPPR405", "SPWI316", "SPWI506", "SPWI720")]  # nao ha efeito que cure encanto: tira as magias que o poem
+
+
+def favor_de_ilmater(n):
+    """dor e atordoamento (45); tira e impede"""
+    return [ef(2, dur=0), ef(46, dur=0), ef(242, dur=0), ef(77, dur=0), *SEM_ENCANTO, *imune(5, 39, 45, 76, 128, 241, dur=TURNO)]
 
 
 def faixa(n, *degraus):
@@ -143,7 +170,7 @@ sempre("BEAST_FRIEND", "Proteção da natureza", {10: imune(25, 78)})
 sempre("RANGER", "Evasão", {9: "CDIEVAD"})
 sempre("FERALAN", "Evasão", {9: "CDIEVAD"})
 sempre("FERALAN", "Arqueiro esquivo", {13: [ef(0, 2, 2)], 17: [ef(0, 2, 2)]})
-sempre("FERALAN", "Defesa à distância", {19: [ef(89, 25)]})
+sempre("FERALAN", "Defesa à distância", {19: [ef(89, 15)]})
 dado("STALKER", "Mortalha umbral", [3] * 3, lambda n: [ef(20, 0, 0, 10 * TURNO)], icone="SPWI206")
 sempre("STALKER", "Emboscador", {3: [ef(190, 1)]})
 sempre("STALKER", "Mente de ferro", {7: [ef(37, 3)]})
@@ -156,7 +183,7 @@ sempre("OLD_ORDER", "Ação livre", {7: [ef("SPPR403")]})
 dado("OLD_ORDER", "Curar a si mesmo", [7], lambda n: [ef(17, 3 * n, 0, 0)], icone="SPCL815", troca=("SPCL815", None))
 dado("OLD_ORDER", "Tranquilidade", [11], lambda n: [ef(153, dur=DIA)], icone="SPPR109")
 dado("BROKEN_ONES", "Curar pelas mãos", [3], lambda n: [ef(17, 2 * n, 0, 0)], ALIADO, icone="SPCL815", troca=("SPCL815", None))
-dado("BROKEN_ONES", "Favor de Ilmater", [5], lambda n: [ef(46, dur=0), ef(242, dur=0), ef(77, dur=0), ef(212, dur=0), ef(321, res="SPWI104", dur=0), *imune(45, dur=TURNO * n)], ALIADO, icone="SPPR102", troca=("SPCL817", None))
+dado("BROKEN_ONES", "Favor de Ilmater", [5], lambda n: [ef(46, dur=0), ef(242, dur=0), ef(77, dur=0), ef(212, dur=0), *SEM_ENCANTO, *imune(45, dur=TURNO * n)], ALIADO, icone="SPPR102", troca=("SPCL817", None))
 sempre("BROKEN_ONES", "Sem medo", {7: imune(24)}, troca=("SPCL820", None))
 dado("BROKEN_ONES", "Resistência de Ilmater", [7], lambda n: [ef(18, 200, 2, RODADA * (1 + n)), ef(325, 2, 0, RODADA * (1 + n)), *imune(39, 235, dur=RODADA * (1 + n))], icone="SPPR108")
 sempre("BROKEN_ONES", "Sofrimento Sagrado", {10: [ef(232, 0, 2, res=[ef(206, 0, 0, 5 * RODADA, "*"), ef(278, 5, 0, 5 * RODADA), ef(325, 5, 0, 5 * RODADA)])]})
@@ -166,7 +193,7 @@ dado("CLERIC", "Curandeiro perito", [1], "SPPR103", icone="SPPR103")
 sempre("CLERIC", "Mão pronta", {1: [ef(189, 1)]})
 sempre("CLERIC", "Vigor do ofício", {n: [ef(18, 1)] for n in range(1, 10)})
 dado("CLERIC", "Preservar a Vida", [2] * 3, lambda n: [ef(17, 2 * n, 0, 0)], projetil=AREA_ALIADOS_9M, icone="SPPR103")
-dado("CLERIC", "Vontade divina", [10], lambda n: imune(3, 5, 24, 241, dur=RODADA * n), icone="SPPR108")
+dado("CLERIC", "Vontade divina", [10], lambda n: [*imune(3, 5, 24, 241, dur=RODADA * n), *[ef(206, res=x, dur=RODADA * n) for x in ("SPPR102", "SPPR512")]], icone="SPPR108")
 foco("CLERIC", "Força divina", 10, (FOR, SAB, CAR), (10, 18), (15, 19), (20, 20), (25, 21), (30, 22))
 dado("CLERIC", "Invencibilidade", [21], lambda n: imune(13, 45, 55, 74, 80, 109, 134, 175, 185, 216, dur=RODADA * faixa(n, (1, 5), (24, 10), (27, 15))), icone="SPPR701")
 sempre("THIEF", "Esquiva sobrenatural", {8: [ef(292, 0, 1)]})
@@ -263,7 +290,7 @@ sempre("BLACKGUARD", "Aura da depravação", {17: [ef(o, 15) for o in (86, 87, 8
 sempre("PL_HELM", "Vigília", {1: [ef(292, 0, 1)]})
 dado("PL_HELM", "Glifo de proteção", [3], "SPPR304", icone="SPPR304", vel=3)
 dado("PL_HELM", "Exaltação", [5], lambda n: [ef(161, dur=0), ef(2, dur=0), ef(242, dur=0), ef(46, dur=0), ef(77, dur=0), *imune(24, 39, 128, 45, 76, dur=RODADA * n)], ALIADO, icone="SPPR108")
-dado("PL_ILMATER", "Favor de Ilmater", [5], lambda n: [ef(2, dur=0), ef(242, dur=0), ef(77, dur=0), *imune(5, 39, 76, 128, 241, dur=TURNO)], ALIADO, icone="SPPR102")
+dado("PL_ILMATER", "Favor de Ilmater", [5], favor_de_ilmater, ALIADO, icone="SPPR102")
 dado("PL_ILMATER", "Resistência de Ilmater", [7], lambda n: [ef(18, 200, 2, RODADA * (1 + n)), ef(325, 2, 0, RODADA * (1 + n))], ALIADO, icone="SPPR108")
 usos("PL_ILMATER", "Curar mais vezes", [6, 12, 18], "SPCL211")
 sempre("PL_ILMATER", "A dor passa por ele", {12: imune(45)})
@@ -310,3 +337,152 @@ dado("DARK_MOON", "Golpe da sombra", [11], lambda n: [ef(321, res="*", dur=0), g
 sempre("SUN_SOUL", "Evasão", {7: "CDIEVAD"})
 usos("SUN_SOUL", "Punhos mais vezes", [9, 15, 21], "SPCL238")
 usos("SUN_SOUL", "Sol Maior mais vezes", [18], "SPCL237")
+
+# ---- discipulo de dragao (P200): a cor fica gravada num estado, e os poderes seguintes perguntam por ela em todo nivel
+ELEMENTOS = {211: ACIDO, 212: ELETRICO, 213: ACIDO, 214: FOGO, 215: FRIO, 216: FOGO}  # estado: elemento; 211, 212 e 216 sopram em linha
+RESISTE = {ACIDO: (27,), ELETRICO: (29,), FOGO: (30, 84), FRIO: (28, 85)}
+TIPO332 = {FOGO: 1, FRIO: 2, ELETRICO: 3, ACIDO: 4}
+CORES = (("Negro", 211), ("Azul", 212), ("Verde", 213), ("Vermelho", 214), ("Branco", 215), ("Latão", 216), ("Bronze", 212), ("Cobre", 211), ("Prata", 215), ("Ouro", 214))
+
+
+def pela_cor(efs):
+    """os efeitos que cada cor recebe"""
+    return [ef(326, e, "SPLSTATE=n", 0, efs(x)) for e, x in ELEMENTOS.items()]
+
+
+menu("DRAGON_DISCIPLE", "Cor do dragão", [1], [(t, lambda n, e=e: [ef(328, 0, e, esp=1), ef(172, res="^", dur=0, alvo=1)]) for t, e in CORES], icone="SPDD03", vel=0)
+sempre("DRAGON_DISCIPLE", "Escamas", {1: [ef(0, 7, 16)]})
+sempre("DRAGON_DISCIPLE", "Vigor dracônico", {n: [ef(18, 1)] for n in range(1, 41)})
+SOPRO_DADOS = (1, 3), (6, 4), (9, 5), (12, 6), (15, 7), (18, 8), (22, 10), (26, 12), (30, 14)
+por_estado("DRAGON_DISCIPLE", "Sopro", [3, 17, 20], {e: ("Sopro de " + t, lambda n, x=ELEMENTOS[e]: [ef(324, 0, 63, 0, "*"), ef(12, 0, x, 0, dado=(faixa(n, *SOPRO_DADOS), 8), salva=(SOPRO, 0), esp=METADE)], {"projetil": j}) for e, t, j in (
+    (211, "ácido", 483), (212, "eletricidade", 476), (213, "ácido", "UVMACID"), (214, "fogo", 322), (215, "frio", 250), (216, "fogo", 482))}, troca=("SPDD03", None))
+junto("DRAGON_DISCIPLE", "Sopro duas e três vezes", 17)
+sempre("DRAGON_DISCIPLE", "Resistência da cor", {n: ([ef(321, res="-", dur=0)] if n > 4 else []) + pela_cor(lambda x, v=v: [ef(321, res="*", dur=0), *[ef(o, v) for o in RESISTE[x]]]) for n, v in ((4, 25), (8, 50), (12, 75), (15, 100))}, troca=("SPDD02", None))
+sempre("DRAGON_DISCIPLE", "Afinidade elemental", {6: pela_cor(lambda x: [ef(321, res="*", dur=0), ef(332, 15, TIPO332[x])])})
+sempre("DRAGON_DISCIPLE", "Força de dragão", {7: [ef(44, 1)], 9: [ef(44, 1)]})
+sempre("DRAGON_DISCIPLE", "Sentido às cegas", {10: [ef(193, 0, 1)]})
+dado("DRAGON_DISCIPLE", "Asas", [14], lambda n: [ef("=SPWI402")], PONTO, 60, "SPWI402", icone="SPWI402", vel=0, livre=True)
+sempre("DRAGON_DISCIPLE", "Asas", {14: imune(154, 158)})
+sempre("DRAGON_DISCIPLE", "Apoteose", {15: [*imune(39, 109, 154, 158, 175, 185), ef(44, 2), ef(6, 1), ef(63)]}, troca=("UVDDAP", None))
+
+# ---- garras do discipulo de dragao: arma propria, sem mudar o corpo; recolher tira a arma
+CORTE = 0x1000000
+
+
+def garras(n, x):
+    """duas garras de 1d4 e mordida de 1d6: tres ataques de 1d5 (a mesma media); do 11 em diante, magicas e com 1d6 da cor"""
+    a = Arma("CDBRBRP", 1 if n >= 11 else 0, (1, 5), (ef(12, 0, x, 0, dado=(1, 6)),) if n >= 11 else (), (ef(1, 3, 1),), True, "Garras de dragão")
+    return [ef(111, 1, 0, FICA, a, alvo=1), ef(171, res="*", dur=0, alvo=1), ef(171, res=[ef(112, 0, 0, 0, a), ef(172, res="*", dur=0)], dur=0, alvo=1)]
+
+
+por_estado("DRAGON_DISCIPLE", "Garras e mordida", [7], {e: ("Garras de dragão", lambda n, x=ELEMENTOS[e]: garras(n, x), {"alvo": SI, "alcance": 1, "hostil": False}) for e in ELEMENTOS}, icone="SPCL643")
+junto("DRAGON_DISCIPLE", "Garras do elemento", 11)
+
+# ---- metamorfo: as armas das duas formas, uma por degrau
+LOBO = lambda base, n: Arma(base, faixa(n, (1, 2), (9, 3), (11, 4)), None, ((ef(12, 0, CORTE, 0, dado=(1, faixa(n, (1, 6), (8, 8), (12, 10)))),) if n >= 4 else ()), ((ef(18, min(60, 5 * n)),) if n >= 2 else ()))  # noqa: E731
+dado("SHAPESHIFTER", "Vida da fera", [1, 3, 5, 7, 9, 11], lambda n: [ef("=SPCL643", 111), ef(111, 1, 0, FICA, LOBO("CDBRBRP", n), alvo=1)], icone="SPCL643", vel=1, troca=("SPCL643", "novo"), titulo="Lobisomem")
+dado("SHAPESHIFTER", "Garras que crescem", [13, 15, 17, 19, 21, 23, 25], lambda n: [ef("=SPCL644", 111), ef(111, 1, 0, FICA, LOBO("CDBRBRP2", n), alvo=1)], icone="SPCL644", vel=1, troca=("SPCL644", "novo"), titulo="Lobisomem maior")
+junto("SHAPESHIFTER", "Golpe primitivo", 6)
+
+# ---- mestre das feras: o companheiro cresce com ele; volta uma vez por dia
+FERAS = (("Urso", "BEARBRSU", None), ("Javali", "BDBOAR02", None), ("Corvo atroz", "EAGLE", "P1-4"), ("Lobo", "WOLFSU", None), ("Aranha-lobo", "SPIDGISU", None))
+
+
+def fera(n, base, nome, arma):
+    d = min(6, n // 6)  # um degrau a cada 6 niveis, ate o 36
+    laco = faixa(n, (1, 0), (5, 3), (9, 4))
+    return Bicho(base, nome, min(n, 40), 2 * d, 2 * d + laco, 0, laco, 1 if n >= 11 else 0, d, d, arma)
+
+
+menu("BEASTMASTER", "Companheiro animal", [1], [(t, lambda n, b=b, t=t, a=a: [ef(67, 0, 0, DIA, fera(n, b, t, a))]) for t, b, a in FERAS], PONTO, 30, icone="SPPR402", vel=1)
+for nome, nivel in (("Laço que fortalece", 1), ("Laço de combate", 5), ("Animal que cresce", 6), ("Fúria bestial", 11)):
+    junto("BEASTMASTER", nome, nivel)
+
+# ---- druida totemico: o espirito cresce mais tres vezes, e quatro animais acodem quando a vida fica por um fio
+ESPIRITOS = (("Cobra", "A"), ("Urso", "B"), ("Leão", "C"), ("Lobo", "D"))
+menu("TOTEMIC_DRUID", "Espírito que não para de crescer", [1, *range(6, 50, 5)], [("Espírito de " + t, lambda n, x=x: [
+    ef(67, 0, 0, 6 * TURNO, Bicho(f"@SPIRSU{x}{faixa(n, (1, 1), (3, 2), (5, 3), (7, 4), (10, 5))}", None, 0, 2 * k, 2 * k, 0, 0, 0, k, k)) for k in [faixa(n, (1, 0), (12, 1), (15, 2), (18, 3))]]) for t, x in ESPIRITOS],
+     PONTO, 30, icone="SPCL621", vel=1, troca=("SPCL621", "novo"))
+dado("TOTEMIC_DRUID", "Chamado fiel", [14], lambda n: [ef(321, res="*", dur=0), ef(232, 0, 4, DIA, [ef(67, 0, 0, 10 * TURNO, "WOLFSU")] * 4, esp=1)], icone="SPPR402", vel=1)
+
+# ==== quinta fornada (29/12): os dez sacerdotes, druida, xama, feiticeiro, mago e mago desvairado
+VENENO = 0x200000
+GUERREIROS = (2, 6, 7, 8, 9, 10, 12, 16, 17, 18)  # guerreiro, paladino e patrulheiro, sozinhos ou em multiclasse
+
+
+def inspirar_medo(kit, nivel):
+    """a magia de medo do 4o circulo no livro: cone de 18 m com 9 m na ponta, 1 rodada por nivel; morto-vivo nao sofre"""
+    dado(kit, "Inspirar Medo", [nivel] * 2, lambda n: [ef(324, 0, 1, 0, "*"), ef(24, 0, 0, RODADA * n, salva=(FEITICO, 0), mr=1), ef(142, 0, 36, RODADA * n, salva=(FEITICO, 0), mr=1)], PONTO, 30, "UVMICON", True, "SPWI428", 4)
+
+
+def golpe_divino(kit, tipo):
+    sempre(kit, "Golpe divino", {8: [ef(248, res=Golpe([ef(12, 0, tipo, 0, dado=(1, 8))], False))]})
+
+
+def furia_de_batalha(kit):
+    dado(kit, "Fúria de batalha", [1] * 3, lambda n: [ef(326, c, "CLASS=n", 0, [ef(321, res="*", dur=0), ef(161, dur=0), ef(278, 2, 0, 6 * TURNO), ef(73, 2, 0, 6 * TURNO), *imune(24, dur=6 * TURNO)]) for c in GUERREIROS], ALIADO, 30, icone="SPPR108")
+
+
+def sugestao(kit):
+    dado(kit, "Sugestão", [1] * 3, lambda n: [ef(5, 0, 1003, 5 * RODADA, salva=(FEITICO, 0), mr=1), ef(142, 0, 43, 5 * RODADA, salva=(FEITICO, 0), mr=1)], INIMIGO, 40, 1, True, "SPWI506", 3)
+
+
+for k, nivel in (("TALOS", 5), ("OHTYR", 3), ("OHTEMPUS", 5), ("OHSELUNE", 5), ("OHBANE", 1)):
+    inspirar_medo(k, nivel)
+for k, tipo in (("TALOS", ELETRICO), ("OHTYR", IMPACTO), ("OHTEMPUS", IMPACTO), ("OHMASK", VENENO)):
+    golpe_divino(k, tipo)
+for k in ("OHTEMPUS", "OHBANE"):
+    furia_de_batalha(k)
+for k in ("OHMASK", "OHOGHMA", "OHSELUNE"):
+    sugestao(k)
+
+sempre("HELM", "Sempre de guarda", {1: [ef(292, 0, 1)]})
+sempre("HELM", "Clarão protetor", {1: [ef(0, 1)], 6: [aura(AREA_ALIADOS_3M, False, [ef(324, 0, "SOURCE", 0, "*"), ef(321, res="*", dur=0), ef(0, 1, 0, RODADA + 1)])]})
+sempre("HELM", "Braço da guarda", {7: [ef(1, 6)], 13: [ef(1, 6)]})
+sempre("LATHANDER", "Vida que não se drena", {1: imune(216)})
+dado("LATHANDER", "Radiância do Amanhecer", [2] * 3, lambda n: [ef(12, n, MAGICO, 0, dado=(2, 10), salva=(MORTE, 0), esp=METADE)], projetil=AREA_INIMIGOS_9M, hostil=True, icone="SPPR701")
+# uma vez por rodada: a cada rodada ele arma um troco so, que some ao ser usado
+sempre("TALOS", "Ira da tempestade", {1: [ef(272, RODADA, 3, None, Area(1, False, [ef(321, res="*", dur=0), ef(232, 1, 0, RODADA + 1, [ef(12, 0, ELETRICO, 0, dado=(2, 8), salva=(FEITICO, 0), esp=METADE)], esp=1)]))]})
+dado("TALOS", "Ira destrutiva", [2] * 3, lambda n: [ef(321, res="*", dur=0), ef(332, 70, 3, RODADA)], icone="SPPR302", vel=0)
+GUIADO = lambda n: [ef(321, res="**", dur=0), ef(278, 10, 0, RODADA)]  # noqa: E731
+menu("OHTYR", "Golpe guiado", [2] * 3, [(1, [("Em si mesmo", GUIADO)]), (6, [("Em si mesmo", GUIADO), ("Num aliado", GUIADO, {"alvo": ALIADO, "alcance": 30})])], icone="SPPR101", vel=0)
+junto("OHTYR", "Bênção do deus da guerra", 6)
+dado("OHTEMPUS", "Sacerdote da guerra", [1, 1, 1, 5, 8, 11], lambda n: [ef(321, res="*", dur=0), ef(1, 1, 0, RODADA)], icone="SPCL905", vel=0)
+dado("OHMASK", "Bênção do trapaceiro", [1], lambda n: [ef(321, res="*", dur=0), ef(275, 25, 0, 8 * HORA), ef(59, 25, 0, 8 * HORA)], ALIADO, icone="SPWI206")
+dado("OHMASK", "Manto de sombras", [6] * 3, lambda n: [ef(20, 0, 0, 10 * RODADA)], icone="SPWI206")
+dado("OHOGHMA", "Palavra que acalma", [1] * 3, lambda n: [ef(161, dur=0), ef(4, dur=0)], ALIADO, 30, icone="SPPR108")
+sempre("OHOGHMA", "Mente firme", {1: imune(76, 128)})
+sempre("OHOGHMA", "Língua de todos", {n: [ef(21, 1)] for n in range(5, 41)})
+sempre("OHSELUNE", "Olhos da lua", {1: [ef(63)]})
+dado("OHILMATER", "Tirar medo e dor", [1] * 3, lambda n: [ef(161, dur=0), ef(46, dur=0)], ALIADO, icone="SPPR108")
+sempre("OHILMATER", "Mãos limpas", {1: [ef(33, 2), *imune(78)]})
+dado("OHILMATER", "Força do mártir", [3], lambda n: [ef(321, res="*", dur=0), *[ef(o, min(6, max(1, n // 3)), 0, RODADA * n) for o in (44, 15, 10)]], icone="SPPR412")
+dado("OHILMATER", "Favor de Ilmater", [5], favor_de_ilmater, ALIADO, icone="SPPR102")
+dado("OHILMATER", "Fôlego do mártir", [7], lambda n: [ef(321, res="*", dur=0), ef(18, 200, 2, RODADA * (1 + n)), ef(325, 2, 0, RODADA * (1 + n))], ALIADO, icone="SPPR108")
+sempre("OHILMATER", "A dor passa por ele", {12: imune(45)})
+
+# ---- Tyr: uma magia de dominio por circulo, como os outros nove deuses
+for circulo, magias in enumerate((("SPPR107", "SPPR111"), ("SPPR201", "SPPR213"), ("SPPR408",), ("SPPR313", "SPPR412"), ("SPPR503", "SPWI507"), ("SPPR603",), ("SPPR710", "SPWI815"), ("SPPR745", "SPWI715"), ("SPPR762", "SPWI912")), 1):
+    dominio("OHTYR", circulo, magias)
+
+RECUPERA = lambda tipo: lambda n: [ef(261, faixa(n, (1, 1), (3, 2), (5, 3), (7, 4), (9, 5)), tipo, 0)]  # noqa: E731
+sempre("DRUID", "Filho do tempo", {1: [ef(o, 10) for o in (30, 84, 29)]})
+dado("DRUID", "Recuperação natural", [2], RECUPERA(1), icone="SPPR103", vel=9)
+TERRA = [("Pele de Casca de Árvore", "SPPR202"), ("Imobilizar Pessoa", "SPPR208")]
+menu("DRUID", "Magias da terra", [3, 5], [(1, TERRA), (5, [*TERRA, ("Convocar Raios", "SPPR302"), ("Aceleração", "SPWI305")])], icone="SPPR202", vel=0)
+sempre("DRUID", "Passo da terra", {6: imune(154, 157, 158)})
+sempre("DRUID", "Guarda da natureza", {10: imune(78)})
+foco("DRUID", "Força divina", 10, (FOR, SAB, CAR), (10, 18), (15, 19), (20, 20), (25, 21), (30, 22))
+menu("SHAMAN", "Favor do espírito menor", [1], [("Oração do antepassado", "SPPR316"), ("Animais do espírito", "SPPR402")], icone="SPPR316", vel=0)
+menu("SHAMAN", "Favor do espírito maior", [5], [("Animais do espírito", "SPPR501"), ("Correr como o bicho", lambda n: [ef(176, 200, 2, TURNO)])], icone="SPPR501", vel=0)
+menu("SHAMAN", "Favor do grande espírito", [9], [("Herói da tribo", "SPPR504"), ("Animais do Grande Bicho", "SPPR602")], icone="SPPR602", vel=0)
+dado("SORCERER", "Magia acelerada", [3, 12], lambda n: [ef(188, 0, 1, RODADA)], icone="SPWI305", vel=0)
+dado("SORCERER", "Magia reforçada", [3, 12], lambda n: [ef(321, res="*", dur=0), ef(37, -5, 0, RODADA)], INIMIGO, 40, 1, True, "SPWI420", 0)
+sempre("SORCERER", "Magia sutil", {10: imune(38)})
+dado("MAGE", "Recuperação arcana", [1], RECUPERA(0), icone="SPWI214", vel=9)
+for m in ("MAGE", "WILDMAGE"):
+    foco(m, "Foco mental", 12, (INT, SAB, DES), (12, 18), (17, 19), (21, 20), (26, 21), (30, 22))
+dado("WILDMAGE", "Marés do caos", [1] * 3, lambda n: [ef(321, res="*", dur=0), ef(278, 5, 0, RODADA), ef(325, 5, 0, RODADA), ef(280, 0, 2, RODADA, prob=50)], icone="SPWI222", vel=0)
+menu("WILDMAGE", "Dobrar a sorte", [6, 6, 6, 12, 12, 12], [("Azar de um inimigo", lambda n: [ef(321, res="**", dur=0), ef(278, -2, 0, RODADA), ef(325, -2, 0, RODADA)], {"alvo": INIMIGO, "alcance": 40, "hostil": True}),
+                                                           ("Sorte de um aliado", lambda n: [ef(321, res="**", dur=0), ef(278, 2, 0, RODADA), ef(325, 2, 0, RODADA)], {"alvo": ALIADO, "alcance": 40})], icone="SPPR108", vel=0)
+dado("WILDMAGE", "Caos controlado", [11] * 3, lambda n: [ef(280, 0, 1, DIA)], INIMIGO, 40, 1, True, "SPWI222", 0)  # o surto forcado vale para qualquer um: o executavel so olha o estado

@@ -4,6 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Inspirar Medo com o cone do livro; queda 225428 fechada
+- P319, P322: os dez sacerdotes, druida, xamã, feiticeiro, mago e desvairado no 2190; quatro números corrigidos; a prova da busca espera a conta inteira
+- Fichas: o texto de dois poderes prometia condição que o motor não tem (P322)
+- Save_vilao --ver: a area e a do protagonista, e no Vale so o alinhamento conta (P332)
+- P319, P322: companheiro animal, formas do metamorfo, espírito do totem e garras do dragão no 2190
+- Fichas: os dominios de Tyr, com o arquivo de cada magia (P322)
+- P200: discípulo de dragão por cor no 2190 (sopro, resistência, afinidade, asas, apoteose)
 - Fichas: as 15 que faltavam (druida, xamã, feiticeiro, mago, selvagem e os 10 sacerdotes); 60 de 60 (P319, P322, P323, P327)
 - Provar_busca: ninguém morre na sala; juiz da furtividade entende quem foi e voltou
 - P319, P322: 160 poderes no 2190 (golpes, auras, furias, postura, paladinos, bardos, ladrões, monges)

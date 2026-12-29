@@ -28,3 +28,13 @@ def test_so_o_protagonista_e_a_reputacao_mudam(tmp_path):
     outro = 0x100 + 2 * 0x160
     assert a[outro:outro + 0x300] == b[outro:outro + 0x300] and sum(x != y for x, y in zip(a, b)) == 3
     assert s.main(["--ver", str(para)]) == 0 and s.main(["--ver", str(de)]) == 1 and s.main(["--ver", str(tmp_path / "nada")]) == 1
+    g = bytearray(b)
+    struct.pack_into("<I", g, 0x54, 80)
+    (para / "BALDUR.gam").write_bytes(g)
+    assert s.main(["--ver", str(para)]) == 1  # reputacao 8 na saga: a prova nao provou nada
+    g[0x40:0x46] = b"IW1000"  # o cabecalho velho nao vale
+    (para / "BALDUR.gam").write_bytes(g)
+    assert s.main(["--ver", str(para)]) == 1
+    g[0x100 + 0x160 + 0x18:0x100 + 0x160 + 0x1E] = b"IW1000"
+    (para / "BALDUR.gam").write_bytes(g)
+    assert s.main(["--ver", str(para)]) == 0

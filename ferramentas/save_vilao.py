@@ -2,7 +2,8 @@
 """save_vilao.py - P332: o mesmo save com o protagonista caotico e mau e a equipe com reputacao 1, para rodar as provas de passagem como quem escolheu o mal (29/12/2026)
 
   python3 save_vilao.py SAVE SAIDA [--reputacao 1]     copia a pasta do save e muda so o BALDUR.gam da copia: reputacao da equipe, e reputacao e alinhamento na ficha do protagonista
-  python3 save_vilao.py --ver PASTA                    reputacao e alinhamento em cada save que houver embaixo de PASTA; saida 1 se algum nao for de vilao (a prova teria corrido com outro heroi)
+  python3 save_vilao.py --ver PASTA                    reputacao e alinhamento em cada save que houver embaixo de PASTA; saida 1 se algum nao for de vilao (a prova teria corrido com outro heroi).
+                                                          No Icewind Dale so o alinhamento conta: la a equipe tem outra reputacao, a de quem chega (8 para o caotico e mau), e a da saga volta na volta
 As provas (provar_viagem.py, provar_passagem.py) tiram o protagonista do --base: e ele que se troca. Os outros cinco seguem como sao.
 """
 import argparse
@@ -24,6 +25,12 @@ def ler(g):
     """(reputacao da equipe, alinhamento do protagonista)"""
     onde = next(c for ordem, c in fichas(g) if ordem == 0)
     return struct.unpack_from("<I", g, 0x54)[0] / 10, g[onde + 0x27B]
+
+
+def area(g):
+    """onde o protagonista esta. A area do cabecalho (0x40) fica velha: num save ja de volta a saga ela ainda dizia ID1006"""
+    o, n = struct.unpack_from("<II", g, 0x20)
+    return next(g[o + 0x160 * i + 0x18:o + 0x160 * i + 0x20] for i in range(n) if struct.unpack_from("<H", g, o + 0x160 * i + 2)[0] == 0)
 
 
 def vilao(g, reputacao=1):
@@ -53,9 +60,10 @@ def main(argv=None):
         ruins = 0
         for f in gams(o.ver):
             rep, al = ler(f.read_bytes())
-            bom = rep < 4 and al & 15 == 3
+            vale = area(f.read_bytes())[:2].upper() in (b"ID", b"IW")
+            bom = (vale or rep < 4) and al & 15 == 3
             ruins += not bom
-            print(f"{f.parent.relative_to(o.ver)}: reputacao {rep:g}, alinhamento {al:#x}{'' if bom else '   NAO E VILAO'}")
+            print(f"{f.parent.relative_to(o.ver)}: reputacao {rep:g}, alinhamento {al:#x}{' (no Vale)' if vale else ''}{'' if bom else '   NAO E VILAO'}")
         return int(bool(ruins) or not gams(o.ver))
     if not o.save or not o.saida:
         ap.error("diga SAVE e SAIDA, ou --ver PASTA")

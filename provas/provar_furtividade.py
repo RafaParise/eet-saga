@@ -127,8 +127,7 @@ def ladrao(ficha, silencio, sombras):
 
 
 def roteiro(bloco):
-    # quem mora em Candlekeep puxa conversa e o relogio do jogo para (Imoen aos 65 s, Tethtoril aos 80 s): todo neutro a vista sai de cena; quem le o roteiro e ALLY
-    t = bloco(['See([NEUTRAL])'], ['ActionOverride([NEUTRAL],DestroySelf())', 'Continue()'])
+    t = ""
     for n, (_, _, anda) in CASOS.items():
         n = n.upper()
         t += bloco(['Global("UVQPRON","GLOBAL",1)', f'!ModalStateObject("{n}",STEALTH)', f'ObjectActionListEmpty("{n}")'], [f'ActionOverride("{n}",Hide())'])
@@ -172,7 +171,7 @@ def jogar(copia, destino, segundos, quadros):
     if not copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
     v, p, over = d.v, d.p, copia / "override"
-    arq = {"uvqleit.cre": d.pt.bicho(d.mm.alvo(d.mm.gm.Leitor(copia), "a"), "uvqleit", ficha=dict(zip(range(0x248, 0x24E), b"UVQLER")), lado=4),
+    arq = {"uvqleit.cre": d.pt.bicho(d.mm.alvo(d.mm.gm.Leitor(copia), "a"), "uvqleit", ficha=dict(zip(range(0x248, 0x24E), b"UVQLER"))),
            "uvqler.bcs": d.compilar(copia, lambda: roteiro(d.g.bloco))}
     if [n for n in arq if (over / n).exists()]:
         sys.exit("a copia ja tem o elenco desta prova: tirar antes")
@@ -189,7 +188,8 @@ def jogar(copia, destino, segundos, quadros):
     os.environ.update(UVFURTO_LOG=str(log), UVABRIU_SO=" ".join(x for x in (amb.get("UVABRIU_SO"), str(biblioteca(convidados))) if x))
     E = d.E
     # o nome de roteiro dela e imoen2, em todas as fichas. Sem tirar a Imoen de Candlekeep, ela puxa conversa e o relogio do jogo para (29/12, 01h38: 784 passos em 90 s)
-    fases = [(800, "uvLog('comeca')"), (2500, E('ActionOverride(Player1,CreateCreature("uvqleit",[1110.700],0))')), (2500, E('ActionOverride("imoen2",DestroySelf())')), (1500, E('SetGlobal("UVQPRON","GLOBAL",1)')), (1000 * segundos, "uvLog('contando')"), (400, "uvLog('fim')")]
+    # Tethtoril fala quando vence o relogio de 60 s que a BG2600 arma no jogo novo, se TalkedToGorion for 0 (tethtorl.bcs; foto de 29/12, 03h21). Tirar toda gente neutra por roteiro travou quem lia o roteiro
+    fases = [(800, "uvLog('comeca')"), (2500, E('ActionOverride(Player1,CreateCreature("uvqleit",[1110.700],0))')), (2500, E('ActionOverride("imoen2",DestroySelf())')), (2500, E('SetGlobal("TalkedToGorion","GLOBAL",1)')), (1500, E('SetGlobal("UVQPRON","GLOBAL",1)')), (1000 * segundos, "uvLog('contando')"), (400, "uvLog('fim')")]
     fim = threading.Event()
     threading.Thread(target=vigia, args=(log, fim), daemon=True).start()
     try:
