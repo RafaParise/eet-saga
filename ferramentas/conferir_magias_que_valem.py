@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """conferir_magias_que_valem.py - P336, componente 2290: as magias consertadas estao como o texto diz (so le).
 
-Barreira Elemental e a Menor: em cada nivel, para cada efeito de fogo (30) e de frio (28) ha o do fogo magico (84) e do frio magico (85) com o mesmo numero, tipo, prazo e alvo.
+Barreira Elemental e a Menor: em cada nivel, para cada efeito de fogo (30) e de frio (28) ha o do fogo magico (84) e do frio magico (85) com o mesmo numero, tipo, prazo e alvo; e a do mago e a do sacerdote nao somam (321 da outra).
 Uso: python3 ferramentas/conferir_magias_que_valem.py JOGO     saida 1 = falta alguma coisa
 """
 import struct
@@ -12,8 +12,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lojas_itens import Leitor  # noqa: E402
 
 BARREIRAS = {"sppr223": 20, "spwi232": 20, "sppr749": 75, "spwi731": 75}
+GEMEA = {"sppr223": "spwi232", "spwi232": "sppr223", "sppr749": "spwi731", "spwi731": "sppr749"}
 MAGICO = {30: 84, 28: 85}
-FRASE = "frio, comuns ou mágicos"
+FRASE = "frio, comuns ou mágicos. Não acumula consigo mesma."
 
 
 def niveis(d):
@@ -26,10 +27,17 @@ def op(e):
     return struct.unpack_from("<H", e)[0]
 
 
-def da_barreira(d, vale):
+def tiradas(efs):
+    """as magias que o efeito 321 tira"""
+    return sorted(e[20:28].split(b"\0")[0].decode("latin-1").lower() for e in efs if op(e) == 321)
+
+
+def da_barreira(d, vale, tira=()):
     """[falta] de uma barreira"""
     ruins = []
     for h, efs in enumerate(niveis(d)):
+        if tiradas(efs) != sorted(tira):
+            ruins.append(f"habilidade {h}: o 321 tira {tiradas(efs)}, e nao {sorted(tira)}")
         for comum, magico in MAGICO.items():
             a, b = ([e for e in efs if op(e) == x] for x in (comum, magico))
             if len(a) != 1 or struct.unpack_from("<i", a[0], 4)[0] != vale:
@@ -46,7 +54,7 @@ def faltas(jogo):
         if not d:
             ruins.append(f"{n}: nao existe")
             continue
-        ruins += [f"{n}: {x}" for x in da_barreira(d, vale)]
+        ruins += [f"{n}: {x}" for x in da_barreira(d, vale, (n, GEMEA[n]))]
         if FRASE not in l.txt(struct.unpack_from("<I", d, 0x50)[0]):
             ruins.append(f"{n}: o texto nao diz que vale contra fogo e frio magicos")
     return ruins

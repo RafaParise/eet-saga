@@ -45,7 +45,7 @@ def test_instala_duas_vezes_e_so_mexe_no_que_deve(tmp_path):
     assert {n for n in antes if voltas[0][n] != antes[n]} == {f"{n}.spl" for n in c.BARREIRAS}
     for n in c.BARREIRAS:  # os efeitos de antes seguem todos, na mesma ordem
         a, d = (c.niveis(x[f"{n}.spl"]) for x in (antes, voltas[0]))
-        assert a == [[e for e in h if c.op(e) not in (84, 85)] for h in d]
+        assert a == [[e for e in h if c.op(e) not in (84, 85) and c.tiradas([e]) != [c.GEMEA[n]]] for h in d]
 
 
 def magia(efeitos):
@@ -63,4 +63,5 @@ def test_o_conferidor_reprova_cada_defeito():
     assert c.da_barreira(magia(certo + certo[1:2]), 20)
     assert c.da_barreira(magia([certo[0], (84, 75, 60), *certo[2:]]), 20)
     assert c.da_barreira(magia([*certo[:3], (85, 20, 6)]), 20)
+    assert c.da_barreira(magia(certo), 20, ("sppr223", "spwi232"))
     assert c.da_barreira(magia(certo), 75) and c.da_barreira(magia([]), 20)

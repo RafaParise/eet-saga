@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Teto com Resistir pedido
+- P336: 2290 parte 1 provada em partida (90 de 90): Barreiras contra fogo e frio mágicos, Resistir mais Barreira da 70, e a do mago e a do sacerdote não somam
 - Defeito aberto no terreno predileto (P334)
 - P336: componente 2290, parte 1: Barreira Elemental e a Menor valem contra fogo e frio mágicos; conferidor e teste com WeiDU; falta ligar ao .tp2 e ver em partida
 - P336, P337: proposta com fonte das magias que perdem e das 15 adivinhações; Dissipar Magia fica (pega a equipe); so documento, nada instalado
