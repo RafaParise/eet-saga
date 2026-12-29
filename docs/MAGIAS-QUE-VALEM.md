@@ -2,7 +2,7 @@
 
 Gerado por `ferramentas/magias_que_valem.py`; não editar à mão. Conta, não partida.
 
-453 magias que se aprendem, 314 com página no livro. Perdem em tudo para outra do mesmo círculo: 6. Perdem para uma de círculo menor: 1. Só ganham em duração que a luta não usa: 4. Com algum sinal e sem decisão: 56. As outras não têm sinal, o que não é o mesmo que serem boas: falta ler uma a uma.
+453 magias que se aprendem, 314 com página no livro. Perdem em tudo para outra do mesmo círculo: 6. Perdem para uma de círculo menor: 1. Só ganham em duração que a luta não usa: 4. Com algum sinal e sem decisão: 55. As outras não têm sinal, o que não é o mesmo que serem boas: falta ler uma a uma.
 
 Dano somado como se o alvo ficasse na área até o fim e falhasse no teste: serve para suspeitar, não para condenar.
 
@@ -111,7 +111,7 @@ Dano somado como se o alvo ficasse na área até o fim e falhasse no teste: serv
 | Clarividência | spwi301 | mostra o mapa | [Players Hand Book page 190 Wizard's Spell Compendium Vol 1](https://adnd2e.fandom.com/wiki/Clairvoyance_%28Wizard_Spell%29) | nada contra | sem sinal, não lida |
 | Detectar Ilusões | spwi322 | tira escola; tira tipo de magia | sem página na 2ª edição | nada contra | sem sinal, não lida |
 | Diminuir Velocidade | spwi312 | protege de magia ou a tira, pelo nome; lento por 1 min; CA -4 por 1 min; bônus de acerto -4 por 1 min | [Player's Handbook page 196](https://adnd2e.fandom.com/wiki/Slow_%28Wizard_Spell%29) | nada contra | sem sinal, não lida |
-| Dissipar Magia | spwi326 | cura surdez (só em alguns alvos); protege de magia ou a tira, pelo nome; dissipa (só em alguns alvos); expulsa invocado (só em alguns alvos); cura fraqueza mental (só em alguns alvos); tira item (só em alguns alvos); cura surdez; dissipa; cura fraqueza mental; tira item | [Player's Handbook page 191 Wizard's Spell Compendium Vol 1](https://adnd2e.fandom.com/wiki/Dispel_Magic_%28Wizard_Spell%29) | perde em tudo para Remover Magia (`spwi302`) | a decidir |
+| Dissipar Magia | spwi326 | cura surdez (só em alguns alvos); protege de magia ou a tira, pelo nome; dissipa (só em alguns alvos); expulsa invocado (só em alguns alvos); cura fraqueza mental (só em alguns alvos); tira item (só em alguns alvos); cura surdez; dissipa; cura fraqueza mental; tira item | [Player's Handbook page 191 Wizard's Spell Compendium Vol 1](https://adnd2e.fandom.com/wiki/Dispel_Magic_%28Wizard_Spell%29) | perde em tudo para Remover Magia (`spwi302`) | fica como esta: pega a equipe, que Remover Magia nao pega |
 | Encantamento Terrível | spwi316 | encanta por 30 s | [Pages From the Mages (9491)](https://adnd2e.fandom.com/wiki/Dire_Charm_%28Wizard_Spell%29) | nada contra | sem sinal, não lida |
 | Flecha de Fogo | spwi303 | dano 56 fogo; dano 14 perfuração | [Player's Handbook page 192](https://adnd2e.fandom.com/wiki/Flame_Arrow_%28Wizard_Spell%29) | nada contra | sem sinal, não lida |
 | Forma de Aparição | spwi315 | não lança magia por 4 min; embaçado por 4 min; resistência à magia +25 por 4 min; imune a arma por 4 min | [Player's Handbook page 198](https://adnd2e.fandom.com/wiki/Wraithform_%28Wizard_Spell%29) | nada contra | sem sinal, não lida |

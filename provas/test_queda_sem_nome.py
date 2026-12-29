@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import roteiro_consertado as rc
 
-JOGO = Path(os.environ.get("JOGO_QUEDA", Path.home() / "Jogos/_prova-luth2"))
+JOGO = Path(os.environ.get("JOGO_QUEDA", Path.home() / "Jogos/_prova-luth3"))
 TPH = Path(__file__).with_name("queda_sem_nome.tph")
 pytestmark = pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
 

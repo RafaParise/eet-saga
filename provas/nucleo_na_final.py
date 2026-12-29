@@ -13,6 +13,7 @@ Resultado em ~/.cache/nucleo-final/COPIA/NOME.txt e NOME.json. Prova feita em c�
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -21,6 +22,7 @@ import provas_da_final
 
 AQUI = Path(__file__).resolve().parent
 SAIDAS = Path(os.environ.get("NUCLEO_FINAL") or Path.home() / ".cache/nucleo-final")
+LIVRE_MINIMO = 2 * 10**9  # as 24 do Luth gastam 0,6 GB ao todo (29/12); abaixo disto o disco cheio derruba as outras sessoes
 VAGA = os.environ.get("NUCLEO_VAGA", str(Path.home() / ".cache/eet-vaga.sh"))
 EET = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"
 LUTH = "uvbau1.sto"  # o baú: existe só com o univo_vidente instalado
@@ -90,6 +92,9 @@ def rodar(copia, nomes):
         if precisa and not luth:
             print(f"{n}: sem prova, o mod do Luth não está em {copia.name}", flush=True)
             continue
+        if minutos and shutil.disk_usage(pasta).free < LIVRE_MINIMO:
+            print(f"{n}: disco abaixo de {LIVRE_MINIMO // 10**9} GB; parei antes dela, nunca no meio", flush=True)
+            break
         cmd = [sys.executable, str(AQUI / programa), str(copia)]
         cmd = [VAGA, *cmd, str(pasta / n), *args] if minutos else [*cmd, *args]
         with open(pasta / f"{n}.txt", "w", encoding="utf-8") as txt:

@@ -87,10 +87,10 @@ END
 """ for x in range(11))
 
 
-def flechas(f):
-    """quantas flechas ha na ficha do save (a primeira letra vira * quando a copia do item vai junto)"""
+def flechas(f, qual=FLECHA):
+    """quantas flechas (ou `qual`) ha na ficha do save (a primeira letra vira * quando a copia do item vai junto)"""
     o, n = struct.unpack_from("<II", f, 0x2BC)
-    return sum(struct.unpack_from("<H", f, z + 10)[0] for z in range(o, o + 20 * n, 20) if f[z + 1:z + 8].split(b"\0")[0].upper() == FLECHA[1:].encode())
+    return sum(struct.unpack_from("<H", f, z + 10)[0] for z in range(o, o + 20 * n, 20) if f[z + 1:z + 8].split(b"\0")[0].upper() == qual[1:].encode())
 
 
 def com_flechas(f):
@@ -119,10 +119,10 @@ def leituras(linhas, n):
     return [[ATAQUES.get(int(float(por[f"le{k}"][i])) - 50) if len(por.get(f"le{k}", ())) == n else None for k in (1, 2, 3)] for i in range(n)]
 
 
-def por_rodada(antes, depois, segundos):
+def por_rodada(antes, depois, segundos, qual=FLECHA):
     if antes is None or depois is None or segundos <= 0:
         return None
-    return round((flechas(antes) - flechas(depois)) * RODADA / segundos, 2)
+    return round((flechas(antes, qual) - flechas(depois, qual)) * RODADA / segundos, 2)
 
 
 def main(argv=None):

@@ -357,7 +357,7 @@ def julgar(caso, saves):
     for e in quer:
         if e.op == 13:
             morre.add((e.quem, e.quando))
-    for e in quer:
+    for lugar, e in enumerate(quer):
         olha = tem[:1] if e.quando == "ja" else tem[1:]
         if e.op in (12, 17) and e.dur == 0:
             n, lados = e.dado
@@ -413,6 +413,8 @@ def julgar(caso, saves):
             continue
         if e.op in (DA, TIRA):
             f = (saves[0] if e.quando == "ja" else saves[-1])[1].get(e.quem)
+            if e.op == TIRA and any(x.op == DA and (x.quem, x.res) == (e.quem, e.res) for x in quer[lugar + 1:]):
+                continue  # tira os velhos e da de novo em seguida (UVDESDAR): quem prova e o 171
             if f is None or e.op == TIRA and (e.quem, e.res) not in caso.get("sabia", ()):
                 falta.append(f"{e.quem}: poder {e.res} que sai da ficha: nao foi posto antes" if f else f"{e.quem} nao esta no save")
             elif e.op == TIRA and e.res in natos(f):

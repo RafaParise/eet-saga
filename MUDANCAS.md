@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P336, P337: proposta com fonte das magias que perdem e das 15 adivinhações; Dissipar Magia fica (pega a equipe); so documento, nada instalado
 - P336: a conta das magias le a chance de cada efeito (sorteio não soma todos os resultados): 56 com sinal; Invocar Vermes sai da lista
 - P342: conta com Força 18 e 22, Arqueiro, armadura e escudo; limite de Força do dardo pelo Combat & Tactics
 - P336, P337: medidor das magias (453, níveis 10, 20 e 30): quem perde em tudo, quem perde para círculo menor e o dano fora da folga; documento com todas; so leitura

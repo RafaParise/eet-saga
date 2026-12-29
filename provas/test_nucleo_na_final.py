@@ -87,3 +87,11 @@ def test_prova_velha_nao_vale_para_jogo_novo(mesa):
 def test_nunca_no_jogo_instalado(tmp_path):
     (tmp_path / "eet/override").mkdir(parents=True)
     assert n.main(["rodar", str(tmp_path / "eet")]) == 2
+
+
+def test_disco_baixo_para_antes_da_prova_e_nao_da_por_feita(mesa, monkeypatch, capsys):
+    t, copia = mesa
+    real = n.shutil.disk_usage
+    monkeypatch.setattr(n, "LIVRE_MINIMO", real(t).total * 2)
+    assert n.main(["rodar", str(copia)]) == 2
+    assert not (t / "chamadas").exists() and "parei antes dela" in capsys.readouterr().out

@@ -412,3 +412,13 @@ def test_gatilho_no_inimigo_mais_perto():
     j = jogo(w_spl=spl((1, [fx(232, 2, 1, res="medo"), fx(232, 0, 4, res="eu")])), medo_spl=spl((1, [fx(24, dur=12)])), eu_spl=spl((1, [fx(208, 1, dur=6)])))
     quer, _, _ = t.esperado(j, "w", 30, t.pessoas(30), alvo="a")
     assert {(e.quem, e.op) for e in quer if e.op != 232} == {("c", 24), ("a", 208)}
+
+
+def test_tirar_e_dar_de_novo_o_mesmo_poder_deixa_o_novo():
+    """UVDESDAR: 172 e logo depois cinco 171 do mesmo poder (29/12/2026: a prova acusava o que o feitico acabou de dar)"""
+    tira, da = (t.Efeito("a", op, 0, 0, 0, "UVDESDAR", "ja", (0, 0), "UVDESAR") for op in (172, 171))
+    caso = {"spl": "uvdv04", "vida": dict.fromkeys("abc", 300), "sabia": {("a", "UVDESAR")}}
+    j = lambda quer, f: t.julgar({**caso, "quer": quer}, [(i * 75, {"a": f}) for i in range(4)])  # noqa: E731
+    assert j([tira, da], com_natos(UVDESAR=5)) == ([], [], 1)
+    assert j([tira, da], com_natos())[0] == ["a nao recebeu UVDESAR"]
+    assert j([da, tira], com_natos(UVDESAR=5))[0] == ["a continua com UVDESAR, que UVDESDAR devia tirar"]

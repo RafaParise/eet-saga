@@ -91,7 +91,7 @@ def juntar_efeitos(x, efs, ler, fundo=0):
             x["imune"].add(ESTADOS[b])
         elif op in (42, 62):
             quem = "de mago" if op == 42 else "de clerigo"
-            x["especial"].add(f"dobra as magias {quem} do nivel {a}" if b == 0 else f"+{a * bin(b & 0x1FF).count('1')} magias {quem}")
+            x["especial"].add(f"dobra as magias {quem} ate o nivel {a}" if b == 0 else f"dobra as magias {quem} do nivel {a}" if b & 0x200 else f"+{a * bin(b & 0x1FF).count('1')} magias {quem}")
         elif op == 98 and b in (2, 3):
             v = a * 6 if b == 2 else 6 / max(1, a)
             if v >= 1:
@@ -140,7 +140,7 @@ def somar(*itens):
     return r
 
 
-def medidas(x, nivel, t, forca, alvo, inimigo, pontos=5, destreza=16):
+def medidas(x, nivel, t, forca, alvo, inimigo, pontos=5, destreza=16, vida=(7.5, 9, 3)):
     """(dano por rodada, rodadas de pancada que aguenta, % de magia de estado que pega, % de dano de elemento que passa)"""
     fo = min(25, max(0, (forca if x["forca"] is None else max(x["forca"], forca)) + x["forca_mais"]))
     de = min(25, max(0, (destreza if x["des"] is None else max(x["des"], destreza)) + x["des_mais"]))
@@ -150,7 +150,7 @@ def medidas(x, nivel, t, forca, alvo, inimigo, pontos=5, destreza=16):
     bate = atq * c * max(0, 4.5 + ENCANTO[nivel] + dam + t["forca"][fo][1] + x["dano"]) * (1 - alvo["res"]["corte"] / 100)
     ca = x["ca_base"] - x["ca"] + t["des"][de][2]
     leva = statistics.mean(chance(inimigo, ca - x["ca_tipo"][k]) * (1 - min(100, x["fis"][k]) / 100) for k in TIPOS)
-    vida = max(1, 7.5 * min(nivel, 9) + 3 * max(0, nivel - 9) + x["vida"])
+    vida = max(1, vida[0] * min(nivel, vida[1]) + vida[2] * max(0, nivel - vida[1]) + x["vida"])
     passa = 1 - min(100, max(0, x["rm"])) / 100
     pega = statistics.mean(max(0, min(1, (t["salva"][i][min(nivel, 50) - 1] - x["salva"][i] - 1) / 20)) for i in range(5))
     return bate, vida / max(leva, 0.01), 100 * passa * pega, 100 * passa * statistics.mean(1 - min(100, x["ele"][k]) / 100 for k in x["ele"])
@@ -165,6 +165,10 @@ def acerto_dos_fortes(v):
     if not v:
         raise SystemExit("SEM PROVA: nenhum inimigo lido")
     return round(statistics.median(th for _, th in sorted(v, key=lambda x: -x[0])[:max(1, len(v) // 10)]))
+
+
+def inimigo_do_momento(l, alc, jogos):
+    return acerto_dos_fortes([(xp, struct.unpack_from("<b", d, 0x52)[0]) for j in jogos for n in alc[j]["cre"] if (d := l.ler(n, "cre"))[:8] == b"CRE V1.0" and d[0x270] >= 200 and (xp := struct.unpack_from("<I", d, 0x14)[0])])
 
 
 def do_meio(itens, quantos=5):
@@ -190,7 +194,7 @@ def medir(jogo, forca=18):
     for nivel, jogos in MOMENTOS.items():
         ult = jogos[-2:] if nivel > 1 else jogos
         alvo = longe.juntar(alv, ult)
-        inimigo = acerto_dos_fortes([(xp, struct.unpack_from("<b", d, 0x52)[0]) for j in ult for n in alc[j]["cre"] if (d := l.ler(n, "cre"))[:8] == b"CRE V1.0" and d[0x270] >= 200 and (xp := struct.unpack_from("<I", d, 0x14)[0])])
+        inimigo = inimigo_do_momento(l, alc, ult)
         aqui = [itens[n] for n in sorted(set().union(*(alc[j]["itm"] for j in jogos)) & set(itens)) if itens[n]["nivel"] <= nivel]
         m = lambda *x: medidas(somar(*x), nivel, t, forca, alvo, inimigo)  # noqa: E731
         arm = do_meio([(m(x)[1], x) for x in aqui if x["lugar"] == "armadura" and "guerreiro" in x["quem"]])
