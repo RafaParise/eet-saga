@@ -465,7 +465,7 @@ Ainda sem lugar nas seções acima.
 - P341 📋 Lei nova do projeto (29/12/2026): jogo equilibrado de forma geral; nenhum item, arma, classe, raça, magia ou estilo melhor que os outros nem obrigatório para a equipe de 6 mais poderosa; pode misturar regras novas (5ª edição, Baldur's Gate 3), sempre de fonte oficial
 - P342 🔨 Especialista em besta e especialista em funda tão bons quanto o especialista em arco: hoje o arco é obrigatório numa equipe forte (exemplo dele; vale para toda arma de longe, arremesso inclusive)
 - P343 🔨 Lançamento de feitiço refeito com base no Icewind Dale: cada magia mantém a animação da escola dela (exemplo dele: os orbes roxos da Bola de Fogo), misturada com o elemento, a cor ou uma referência do poder que vai sair (na Bola de Fogo, os mesmos orbes misturados em fogo), como quem abre um portal para a dimensão de onde a magia vem
-- P344 📋 Animações das próprias magias (projétil, explosão, área, aura e efeito em quem recebe) refeitas e melhoradas com base nas do Icewind Dale, em todos os feitiços
+- P344 🔨 Animações das próprias magias (projétil, explosão, área, aura e efeito em quem recebe) refeitas e melhoradas com base nas do Icewind Dale, em todos os feitiços
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -497,6 +497,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2290: Barreira Elemental vale contra fogo e frio mágicos e não soma com Resistir ao Fogo/Frio
 - Componente 2300: Classe de Armadura dos itens igual à do texto, incluindo a deflexão do Icewind Dale 2
 - Componente 2310: Bestas da Velocidade e de Repetição à venda nos dois Icewind Dale
+- Componente 2320: Ao conjurar, o elemento da magia (fogo, frio, raio, sagrado e outros) aparece por cima do brilho da escola
 
 # Por dentro do projeto
 
@@ -511,9 +512,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 344 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 181 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 182 componentes, um a um |
 
-Em números: 714 programas em Python e 2640 testes automáticos.
+Em números: 721 programas em Python e 2652 testes automáticos.
 
 ## Como o trabalho é conferido
 

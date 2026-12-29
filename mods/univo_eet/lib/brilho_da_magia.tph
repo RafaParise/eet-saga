@@ -1,0 +1,72 @@
+// brilho_da_magia.tph - P343, componente 2320: docs/ANIMACOES-DAS-MAGIAS.md. O elemento por cima do brilho da escola, no conjurador, pelo tempo de conjurar.
+// O motor le os efeitos de conjuracao do comeco da tabela e ignora o indice em 0x6E: o nosso entra depois dos que ja estao la, e os indices das habilidades sobem 1.
+// Efeito 140: o numero e o do projectl.ids, sem somar 1. Duracao em tiques (modo 10), a mesma conta do brilho da escola: tempo x 10 + 4. Quem ja tem um nosso so troca os numeros.
+// os projeteis todos numa acao so: o que ja tem numero fica com ele; os outros vao em fila depois do maior. No missile.ids o numero e um a mais, como faz o ADD_PROJECTILE.
+DEFINE_ACTION_FUNCTION uv_registra_brilhos INT_VAR uv_qpares = 0 RET_ARRAY uv_num_do_par BEGIN
+  OUTER_SET uv_livre = 0
+  COPY_EXISTING - ~projectl.ids~ ~override~
+    REPLACE_EVALUATE CASE_INSENSITIVE ~^[ %TAB%]*\(\(0x[0-9a-f]+\)\|\([0-9]+\)\)\([ %TAB%]+[^ %TAB%%WNL%]\)~ BEGIN
+      SET uv_livre = ~%MATCH1%~ > uv_livre ? ~%MATCH1%~ : uv_livre
+    END ~%MATCH0%~
+  OUTER_SET uv_novas = 0
+  OUTER_SPRINT uv_linhas ~~
+  OUTER_SPRINT uv_misseis ~~
+  OUTER_FOR (uv_i = 0; uv_i < uv_qpares; ++uv_i) BEGIN
+    OUTER_SPRINT uv_nome $uv_pares(~%uv_i%~)
+    OUTER_SET uv_num = IDS_OF_SYMBOL(~projectl~ ~%uv_nome%~)
+    ACTION_IF uv_num < 0 BEGIN
+      OUTER_SET uv_num = uv_livre + 1 + uv_novas
+      OUTER_SET uv_novas += 1
+      OUTER_SET uv_mais = uv_num + 1
+      OUTER_SPRINT uv_linhas ~%uv_linhas%%uv_num% %uv_nome%%WNL%~
+      OUTER_SPRINT uv_misseis ~%uv_misseis%%uv_mais% %uv_nome%%WNL%~
+    END
+    OUTER_SET $uv_num_do_par(~%uv_nome%~) = uv_num
+  END
+  ACTION_IF uv_novas > 0 BEGIN
+    APPEND ~projectl.ids~ ~%uv_linhas%~
+    APPEND ~missile.ids~ ~%uv_misseis%~
+  END
+END
+
+DEFINE_PATCH_FUNCTION uv_brilho_da_magia BEGIN
+  TO_UPPER SOURCE_RES
+  SPRINT uv_nome $uv_par_da_magia(~%SOURCE_RES%~)
+  SET uv_proj = $uv_num_do_par(~%uv_nome%~)
+  PATCH_IF uv_proj <= 0 BEGIN PATCH_FAIL ~2320: %SOURCE_RES%: projetil do brilho sem numero~ END
+  READ_LONG 0x64 uv_hab
+  READ_SHORT 0x68 uv_qhab
+  READ_LONG 0x6a uv_efs
+  READ_SHORT 0x6e uv_ini
+  READ_SHORT 0x70 uv_q
+  PATCH_IF uv_ini != 0 BEGIN PATCH_FAIL ~2320: %SOURCE_RES%: efeitos de conjuracao fora do comeco da tabela~ END
+  SET uv_tempo = 0
+  FOR (uv_i = 0; uv_i < uv_qhab; ++uv_i) BEGIN
+    READ_SHORT (uv_hab + 0x28 * uv_i + 0x12) uv_t
+    PATCH_IF uv_t > uv_tempo BEGIN SET uv_tempo = uv_t END
+  END
+  SET uv_onde = 0 - 1
+  FOR (uv_i = 0; uv_i < uv_q; ++uv_i) BEGIN
+    READ_SHORT (uv_efs + 0x30 * uv_i) uv_op
+    PATCH_IF uv_op = 140 BEGIN SET uv_onde = uv_efs + 0x30 * uv_i END
+  END
+  PATCH_IF uv_onde < 0 BEGIN
+    SET uv_onde = uv_efs + 0x30 * uv_q
+    INSERT_BYTES uv_onde 0x30
+    WRITE_SHORT 0x70 (uv_q + 1)
+    PATCH_IF uv_hab >= uv_onde BEGIN  // tabela de habilidades depois da de efeitos
+      SET uv_hab += 0x30
+      WRITE_LONG 0x64 uv_hab
+    END
+    FOR (uv_i = 0; uv_i < uv_qhab; ++uv_i) BEGIN
+      WRITE_SHORT (uv_hab + 0x28 * uv_i + 0x20) (THIS + 1)
+    END
+  END
+  WRITE_SHORT uv_onde 140
+  WRITE_BYTE (uv_onde + 0x02) 1
+  WRITE_LONG (uv_onde + 0x04) uv_proj
+  WRITE_LONG (uv_onde + 0x08) 0
+  WRITE_BYTE (uv_onde + 0x0c) 10
+  WRITE_LONG (uv_onde + 0x0e) (uv_tempo * 10 + 4)
+  WRITE_BYTE (uv_onde + 0x12) 100
+END

@@ -184,3 +184,56 @@ ACTION_PHP_EACH uv_membro AS uv_mag => uv_fam BEGIN
     ACTION_IF NOT ~%uv_novo%~ STRING_EQUAL ~%uv_texto%~ BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
   END
 END
+
+// 6. Armadura em outro. Player's Handbook, p. 170: "Range: Touch; Area of Effect: 1 creature". Aqui so servia no proprio mago: o cabecalho mirava quem lanca e os efeitos tambem.
+//   O motor ja fica com a melhor entre ela e a armadura vestida. dwsw102 = a copia dos magos inimigos, que segue a original (como a da Pele de Casca de Arvore). Os aneis continuam no portador.
+ACTION_FOR_EACH uv_mag IN spwi102 dwsw102 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN
+    COPY_EXISTING ~%uv_mag%.spl~ ~override~
+      READ_LONG 0x64 uv_oh
+      READ_SHORT 0x68 uv_q
+      READ_LONG 0x6a uv_oe
+      SET uv_ca = 0
+      FOR (uv_h = uv_oh; uv_h < uv_oh + 40 * uv_q; uv_h += 40) BEGIN
+        WRITE_BYTE (uv_h + 0x0c) 1  // mira uma criatura; o alcance ja e 1, o do toque
+        FOR (uv_k = uv_oe + 48 * SHORT_AT (uv_h + 0x20); uv_k < uv_oe + 48 * (SHORT_AT (uv_h + 0x20) + SHORT_AT (uv_h + 0x1e)); uv_k += 48) BEGIN
+          PATCH_IF SHORT_AT uv_k = 0 && LONG_AT (uv_k + 4) = 6 && LONG_AT (uv_k + 8) = 16 BEGIN SET uv_ca = 1 END
+          PATCH_IF BYTE_AT (uv_k + 2) = 1 BEGIN WRITE_BYTE (uv_k + 2) 2 END
+        END
+      END
+      PATCH_IF NOT uv_ca BEGIN PATCH_FAIL ~2290: a %uv_mag% nao da mais CA 6~ END
+    BUT_ONLY
+  END ELSE ACTION_IF ~%uv_mag%~ STRING_EQUAL ~spwi102~ BEGIN FAIL ~2290: falta a magia spwi102~ END
+END
+COPY_EXISTING ~scrl67.itm~ ~override~  // o pergaminho: a habilidade que lanca mira uma criatura; a que ensina fica
+  READ_LONG 0x64 uv_oh
+  READ_SHORT 0x68 uv_q
+  READ_LONG 0x6a uv_oe
+  SET uv_ca = 0
+  FOR (uv_h = uv_oh; uv_h < uv_oh + 56 * uv_q; uv_h += 56) BEGIN
+    PATCH_IF SHORT_AT (uv_h + 0x1e) > 0 BEGIN
+      SET uv_k = uv_oe + 48 * SHORT_AT (uv_h + 0x20)
+      READ_ASCII (uv_k + 0x14) uv_res (8) NULL
+      PATCH_IF SHORT_AT uv_k = 146 && ~%uv_res%~ STRING_EQUAL_CASE ~spwi102~ BEGIN
+        WRITE_BYTE (uv_h + 0x0c) 1
+        SET uv_ca = 1
+      END
+    END
+  END
+  PATCH_IF NOT uv_ca BEGIN PATCH_FAIL ~2290: o pergaminho scrl67 nao lanca mais a Armadura~ END
+BUT_ONLY
+COPY_EXISTING ~spwi102.spl~ ~override~
+  READ_SLONG 0x50 uv_ref
+BUT_ONLY
+ACTION_GET_STRREF uv_ref uv_texto
+ACTION_IF ~%uv_texto%~ STRING_CONTAINS_REGEXP ~vale a que protege mais\.~ BEGIN
+  OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+    PATCH_FOR_EACH uv_f IN ~Alcance: 0~ ~Área de Efeito: O lançador~ ~o lançador cria um campo mágico de força que~ BEGIN
+      PATCH_IF ~%uv_texto%~ STRING_CONTAINS_REGEXP ~%uv_f%~ BEGIN PATCH_FAIL ~2290: o texto da Armadura mudou (%uv_f%)~ END
+    END
+    REPLACE_TEXTUALLY ~Alcance: 0~ ~Alcance: Toque~
+    REPLACE_TEXTUALLY ~Área de Efeito: O lançador~ ~Área de Efeito: Uma criatura~
+    REPLACE_TEXTUALLY ~o lançador cria um campo mágico de força que~ ~o lançador cria, em si mesmo ou em outra criatura que ele toque, um campo mágico de força que~
+  END
+  STRING_SET_EVALUATE uv_ref ~%uv_novo% Não acumula com uma armadura vestida: das duas, vale a que protege mais.~
+END

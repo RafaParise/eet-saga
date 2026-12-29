@@ -3,22 +3,32 @@
 
 Le o brilho da escola (cg*.bam: abre, repete, fecha) e faz o elemento nascer da forma dele, quadro a quadro: no fogo, a luz do brilho sobe em linguas com turbulencia.
 O miolo fica quase sem nada: o motor soma luz, e fogo em cima do roxo vira branco. Sai um .bam com os mesmos quadros, ciclos e centros: os dois andam juntos.
-Uso: python3 ferramentas/brilho_elemental.py JOGO SAIDA [escola] [elemento]     grava SAIDA/uvcg<escola><elemento>.bam e a folha .png (nao mexe no jogo)
+Os outros dezenove elementos moram em desenhos_elementais.py.
+Uso: python3 ferramentas/brilho_elemental.py JOGO SAIDA [escola] [elemento]     (duas letras cada) grava SAIDA/uvcg<escola><elemento>.bam e a folha .png (nao mexe no jogo)
+     python3 ferramentas/brilho_elemental.py JOGO SAIDA --todos                   os pares que a tabela docs/ELEMENTO-DAS-MAGIAS.md usa
 """
+import os
 import struct
 import sys
 import zlib
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from desenhos_elementais import desenhar  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
+from turbulencia import ruido  # noqa: E402
 
 ESCOLAS = {"ev": "cginvoca", "ne": "cgnecrom", "al": "cgaltera", "en": "cgenchan", "ab": "cgabjura", "il": "cgillusi", "in": "cgconjur", "ad": "cgdivina"}
 # elemento: (quanto sobe, em pontos; quanto balanca; a rampa de cor, do escuro ao claro)
 ELEMENTOS = {"fg": (46, 5, ((0, 0, 0), (110, 14, 0), (225, 70, 0), (255, 150, 20), (255, 225, 110)))}
+# o elemento da tabela (elemento_da_magia.py) e as duas letras dele no nome do arquivo
+LETRAS = {"fogo": "fg", "frio": "fr", "raio": "ra", "ácido": "ac", "veneno": "ve", "água": "ag", "pedra": "pe", "vento": "vt", "raiz": "rz", "sagrado": "sg", "morte": "mo", "vida": "vi", "mente": "me",
+          "portal": "po", "tempo": "te", "miragem": "mi", "visão": "vs", "escudo": "es", "força": "fo", "mudança": "mu"}
+NOMES = {v: k for k, v in LETRAS.items()}
 VOLTA = 12  # quadros do ciclo que repete: a turbulencia volta ao comeco junto
 
 
@@ -83,18 +93,6 @@ def gravar(quadros, ciclos):
     return b"BAMCV1  " + struct.pack("<I", len(d)) + zlib.compress(d, 9)
 
 
-def ruido(lado=96, semente=343):
-    """turbulencia de 0 a 1 que emenda dos quatro lados"""
-    r, out, peso = np.random.default_rng(semente), np.zeros((lado, lado)), 0
-    for n, p in ((8, 1.0), (16, 0.7), (32, 0.4)):
-        g = np.pad(r.random((n, n)), 2, mode="wrap")
-        k = lado // n
-        g = np.asarray(Image.fromarray(g.astype(np.float32), "F").resize((g.shape[1] * k, g.shape[0] * k), Image.Resampling.BICUBIC))
-        out, peso = out + p * g[2 * k:-2 * k, 2 * k:-2 * k], peso + p
-    out = out / peso
-    return ((out - out.min()) / (out.max() - out.min())).clip(0, 1)
-
-
 def misturar(brilho, elemento):
     """os quadros por cima, um por quadro do brilho"""
     (fs, ciclos), (alto, balanco, cores) = brilho, elemento
@@ -135,20 +133,50 @@ def folha(brilho, cima, destino, n=9):
     Image.fromarray(W.clip(0, 255).astype(np.uint8), "RGB").save(destino)
 
 
+def por_cima(brilho, elemento):
+    """(o .bam por cima, os quadros por cima)"""
+    cima, ciclos = misturar(brilho, ELEMENTOS[elemento]) if elemento in ELEMENTOS else desenhar(brilho, NOMES[elemento])
+    return gravar(cima, ciclos), cima
+
+
 def fazer(l, escola, elemento):
     """(o .bam por cima, o brilho da escola, os quadros por cima)"""
     brilho = abrir(l.ler(ESCOLAS[escola], "bam"))
-    cima, ciclos = misturar(brilho, ELEMENTOS[elemento])
-    return gravar(cima, ciclos), brilho, cima
+    d, cima = por_cima(brilho, elemento)
+    return d, brilho, cima
 
 
-if __name__ == "__main__":
-    jogo, saida = Path(sys.argv[1]), Path(sys.argv[2])
-    escola, elemento = (sys.argv[3:] + ["ev", "fg"][len(sys.argv) - 3:])[:2]
-    saida.mkdir(parents=True, exist_ok=True)
-    d, brilho, cima = fazer(Leitor(jogo), escola, elemento)
+def pares():
+    """(escola, elemento) em letras, os que a tabela usa"""
+    nomes = {"evocação": "ev", "necromancia": "ne", "alteração": "al", "encantamento": "en", "abjuração": "ab", "ilusão": "il", "invocação": "in", "adivinhação": "ad"}
+    tab = Path(__file__).resolve().parent.parent / "docs/ELEMENTO-DAS-MAGIAS.md"
+    cs = [x.split(" | ") for x in tab.read_text(encoding="utf-8").splitlines() if x.startswith("| ")]
+    return sorted({(nomes[c[2]], LETRAS[c[3]]) for c in cs if c[2] in nomes})
+
+
+def um(tarefa):
+    """grava um par e devolve o tamanho; sai com erro se os quadros ou ciclos nao baterem com os do brilho"""
+    saida, brilho, escola, elemento = tarefa
+    d, cima = por_cima(brilho, elemento)
     nome = f"uvcg{escola}{elemento}"
     (saida / f"{nome}.bam").write_bytes(d)
     folha(brilho, cima, saida / f"{nome}.png")
-    lido = abrir(d)
-    print(nome, len(d), "bytes,", len(lido[0]), "quadros, ciclos", [len(c) for c in lido[1]])
+    fs, ciclos = abrir(d)
+    if [len(c) for c in ciclos] != [len(c) for c in brilho[1]] or len(fs) != len(brilho[0]):
+        raise ValueError(f"{nome}: quadros ou ciclos diferentes dos do brilho da escola")
+    return len(d)
+
+
+def main():
+    jogo, saida = Path(sys.argv[1]), Path(sys.argv[2])
+    lista = pares() if "--todos" in sys.argv else [tuple((sys.argv[3:] + ["ev", "fg"][len(sys.argv) - 3:])[:2])]
+    saida.mkdir(parents=True, exist_ok=True)
+    l = Leitor(jogo)
+    brilhos = {e: abrir(l.ler(ESCOLAS[e], "bam")) for e in {e for e, _ in lista}}
+    with Pool(min(len(lista), max(1, (os.cpu_count() or 2) // 2))) as p:  # metade dos nucleos: o jogo pode estar aberto
+        tam = p.map(um, [(saida, brilhos[e], e, el) for e, el in lista], chunksize=1)
+    print(len(lista), "desenhos,", sum(tam), "bytes")
+
+
+if __name__ == "__main__":
+    main()

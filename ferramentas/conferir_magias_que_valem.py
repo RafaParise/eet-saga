@@ -3,6 +3,7 @@
 
 Le cada magia com os subfeiticos que ela lanca (326), em todos os niveis, e SIMULA os lancamentos pelo que esta nos arquivos (321 tira, 206 barra), com a regra do SRD 5.2.1, p. 17, "No Stacking":
   sozinha, cada uma da o numero do livro (VALE), com o prazo da mae; em qualquer par, nas duas ordens, vale a maior das duas (quer: as somas e trocas combinadas); em qualquer trio, nada passa de 100 nem vale menos que a ultima lancada.
+Armadura (PHB 170): toque, uma criatura; a magia, a copia dela e o pergaminho miram o alvo, e todo efeito cai nele.
 A familia vem do jogo: as oito magias e as copias delas (o 321 da copia cita a original).
 Uso: python3 ferramentas/conferir_magias_que_valem.py JOGO     ~20 s; saida 1 = falta alguma coisa
 """
@@ -147,13 +148,41 @@ def numeros(ler, base):
     return ruins
 
 
+ARMADURA = ("Alcance: Toque", "Área de Efeito: Uma criatura", "em si mesmo ou em outra criatura que ele toque", "vale a que protege mais")
+
+
+def armadura(l):
+    """[falta] da Armadura em outro: a magia, a copia dos magos inimigos e o pergaminho"""
+    ruins = []
+    for n in ("spwi102", "dwsw102"):
+        d = l.ler(n, "spl")
+        if not d:
+            ruins += [f"{n}: nao existe"] if n == "spwi102" else []
+            continue
+        o, q = struct.unpack_from("<IH", d, 0x64)
+        if any((d[h + 0xC], struct.unpack_from("<H", d, h + 0xE)[0]) != (1, 1) for h in range(o, o + 40 * q, 40)):
+            ruins.append(f"{n}: nao e de toque em uma criatura")
+        for es in niveis(d):
+            if fora := sorted({op(e) for e in es if e[2] != 2}):
+                ruins.append(f"{n}: os efeitos {fora} nao caem no alvo")
+            if not any(op(e) == 0 and struct.unpack_from("<ii", e, 4) == (6, 16) for e in es):
+                ruins.append(f"{n}: nao da CA 6")
+    d = l.ler("scrl67", "itm")
+    o, q, f = struct.unpack_from("<IHI", d, 0x64) if d else (0, 0, 0)
+    lanca = [h for h in range(o, o + 56 * q, 56) if (e := d[f + 48 * struct.unpack_from("<H", d, h + 0x20)[0]:])[:2] == b"\x92\0" and res(e) == "spwi102"]
+    if [d[h + 0xC] for h in lanca] != [1]:
+        ruins.append("scrl67: o pergaminho nao mira uma criatura")
+    texto = l.txt(struct.unpack_from("<i", l.ler("spwi102", "spl"), 0x50)[0]) if l.ler("spwi102", "spl") else ""
+    return ruins + [f"spwi102: o texto diz {texto.count(x)} vez(es) '{x}'" for x in ARMADURA if texto.count(x) != 1]
+
+
 def faltas(jogo):
     l, cache = Leitor(jogo), {}
     ler = lambda n: cache.setdefault(n, l.ler(n, "spl"))  # noqa: E731
     if fora := [n for n in VALE if not ler(n)]:
         return [f"{n}: nao existe" for n in fora]
     base = familia(l)
-    ruins = numeros(ler, base)
+    ruins = numeros(ler, base) + armadura(l)
     for m, o in base.items():
         r = struct.unpack_from("<i", ler(m), 0x50)[0]
         texto = l.txt(r) if r > 0 else None

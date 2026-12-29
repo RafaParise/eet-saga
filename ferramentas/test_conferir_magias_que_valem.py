@@ -13,6 +13,7 @@ COPIA = Path.home() / "Jogos/_prova-virtude"
 LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/magias_que_valem.tph"
 COPIAS = ("uvba05bn", "uvba05a4", "uvba05dg", "dwsp306", "dwsw319", "dwsw320")
 FICA = ("spwi304", "uvpm04fi", "uvmg05z", "uvba05az")  # nada com isso, ou so citam as oito
+TOQUE = ("spwi102", "dwsw102")  # a Armadura e a copia
 PARTES = {"uvref30", "uvref84", "uvref28", "uvref85", "uvrrfo", "uvrrfr", "uvrmfo", "uvrmfr", "uvrpfo", "uvrpfr"}
 
 
@@ -36,8 +37,10 @@ def jogo(tmp_path_factory):
     (t / "lang/en_US").symlink_to("pt_BR")
     if l.ler("uvref30", "spl"):
         pytest.skip("a copia ja tem o 2290")
-    for n in (*c.VALE, *COPIAS, *FICA):
+    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE):
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
+    for n in ("scrl67", "z0ring78"):
+        (t / f"override/{n}.itm").write_bytes(l.ler(n, "itm"))
     shutil.copy(LIB, t / "m/lib")
     inc = "INCLUDE ~m/lib/magias_que_valem.tph~\n"
     (t / "m/m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)
@@ -62,7 +65,7 @@ def test_as_copias_entram_na_familia(jogo):
 def test_instalar_de_novo_da_no_mesmo_e_so_mexe_no_que_deve(jogo):
     _, (antes, uma, duas), _ = jogo
     assert uma == duas
-    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES)} | {"tlk"}
+    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE)} | {"scrl67.itm", "tlk"}
 
 
 def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
@@ -75,6 +78,25 @@ def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
             ops = [c.op(e) for e in es]
             assert ops[:ops.count(321)] == [321] * ops.count(321)
             assert all(e[12] == 1 for e in es if c.op(e) == 326)
+
+
+def test_a_armadura_so_muda_quem_recebe(jogo):
+    """fora o alvo do cabecalho e o dos efeitos, nenhum byte muda; antes, a magia, a copia e o pergaminho reprovavam"""
+    t, (antes, uma, _), _ = jogo
+    mudou = lambda n: {i for i, (a, b) in enumerate(zip(antes[n], uma[n])) if a != b}  # noqa: E731
+    for n in TOQUE:
+        d = antes[f"{n}.spl"]
+        o, f = struct.unpack_from("<I", d, 0x64)[0], struct.unpack_from("<I", d, 0x6A)[0]
+        assert len(d) == len(uma[f"{n}.spl"]) and mudou(f"{n}.spl") == {o + 0xC} | {z + 2 for z in range(f, len(d), 48) if d[z + 2] == 1}
+    assert mudou("scrl67.itm") == {struct.unpack_from("<I", antes["scrl67.itm"], 0x64)[0] + 0xC}
+
+    class Falso:
+        def __init__(self, arq): self.arq = arq
+        def ler(self, n, ext): return self.arq.get(f"{n}.{ext}", b"")
+        def txt(self, r): return Leitor(t).txt(r)
+    assert c.armadura(Falso(uma)) == [] and len(c.armadura(Falso(antes))) >= 5
+    for n in (*(f"{x}.spl" for x in TOQUE), "scrl67.itm"):
+        assert c.armadura(Falso(uma | {n: antes[n]})), n
 
 
 def test_sem_uma_trava_o_conferidor_reprova(jogo):

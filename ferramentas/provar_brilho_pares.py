@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""provar_brilho_pares.py - P343, em partida, numa COPIA com o 2320 instalado: cada par escola x elemento em foto, e os casos que podem dar errado.
+
+pares:  dez conjuradores neutros em volta do heroi lancam, ao mesmo tempo, uma magia de cada par; duas fotos por lote.
+casos:  cinco conjuradores com a mesma magia de tempo 9 (Bola de Fogo sem efeito no alvo): normal; com o tempo de conjurar 6 menor (189); com -10 (instantanea); interrompida por dano; morta no meio. Uma foto por segundo.
+As magias da prova sao as DO JOGO, com o efeito que o componente pos; so perdem os efeitos do alvo e ganham tempo 9. Tudo sai da override no fim.
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_brilho_pares.py COPIA DESTINO pares|casos
+"""
+import re
+import struct
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brilho_das_magias as g  # noqa: E402
+import prova_rapida as p  # noqa: E402
+import provar_brilho as pb  # noqa: E402
+import provar_resistencias as q  # noqa: E402
+from lojas_itens import Leitor  # noqa: E402
+
+E, TEMPO = p.r.eval_, 9
+LUGARES = [(x, y) for y in (-130, 130) for x in (-320, -160, 0, 160, 320)]
+
+
+def lenta(d):
+    """a magia do jogo com tempo 9 e sem efeito no alvo; o brilho por cima ganha a mesma conta"""
+    d = bytearray(pb.demorada(d, TEMPO))
+    f, _, n = struct.unpack_from("<IHH", d, 0x6A)
+    for i in range(n):
+        if struct.unpack_from("<H", d, f + 48 * i)[0] == 140:
+            struct.pack_into("<I", d, f + 48 * i + 0xE, TEMPO * 10 + 4)
+    return bytes(d)
+
+
+def junta(nome, folhas, rotulos=()):
+    """as fotos uma embaixo da outra, cada uma com o rotulo"""
+    ims = [Image.open(x).convert("RGB") for x in folhas]
+    W = Image.new("RGB", (ims[0].width, sum(i.height for i in ims)))
+    y = 0
+    for i, im in enumerate(ims):
+        W.paste(im, (0, y))
+        if i < len(rotulos):
+            ImageDraw.Draw(W).text((10, y + 8), rotulos[i], fill=(255, 255, 255))
+        y += im.height
+    W.save(nome)
+
+
+def main():
+    copia, destino, modo = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+    if not copia.name.startswith("_prova-"):
+        sys.exit("so numa copia _prova-*")
+    l = Leitor(copia)
+    molde = q.mm.alvo(q.mm.gm.Leitor(copia), "a")
+    tab = g.tabela(l)
+    um_de = {}
+    for n, par in sorted(tab.items()):
+        um_de.setdefault(par, n)
+    novos = {f"uvbc{i}.cre": q.bicho(molde, f"uvbc{i}") for i in range(10)}
+    cria = " ".join(E(f'ActionOverride(Player1,CreateCreatureObjectOffset("uvbc{i}",Player1,[{x}.{y}]))') for i, (x, y) in enumerate(LUGARES))
+    fases, passos, fotos = [(1500, ""), (2500, cria)], "", []
+    if modo == "pares":
+        pares = sorted(um_de)
+        novos |= {f"uvbp{i:02}.spl": lenta(l.ler(um_de[x], "spl")) for i, x in enumerate(pares)}
+        for k in range(0, len(pares), 10):
+            fases.append((8500, " ".join(E(f'ActionOverride("uvbc{i}",ForceSpellRES("uvbp{k + i:02}",Myself))') for i in range(len(pares[k:k + 10])))))
+            passos += f" log:UVREF.fase.{len(fases)}[.] espera:1.6 foto:p{k:02}a espera:1.3 foto:p{k:02}b"
+            fotos.append((f"p{k:02}", " | ".join(x[4:] for x in pares[k:k + 10])))
+    else:
+        novos["uvbp00.spl"] = lenta(l.ler("spwi304", "spl"))
+        for i, efs in enumerate(((), [(189, 6, 0)], [(189, 10, 0)], (), ())):
+            novos[f"uvbc{i}.cre"] = q.bicho(molde, f"uvbc{i}", efs=efs)
+        novos["uvbdor.spl"] = q.magia([(12, 5, 0, 1, 0, 0)])
+        fases += [(2000, " ".join(E(f'ActionOverride("uvbc{i}",ForceSpellRES("uvbp00",Myself))') for i in range(5))),
+                  (9000, E('ActionOverride("uvbc3",ApplySpellRES("uvbdor",Myself))') + " " + E('ActionOverride("uvbc4",Kill(Myself))'))]
+        passos = " log:UVREF.fase.3[.] " + " espera:0.6 ".join(f"foto:c{k:02}" for k in range(12))
+    fases.append((500, ""))
+    sobra = [n for n in novos if (copia / "override" / n).exists()]
+    if sobra:
+        sys.exit(f"ja existem na copia: {sobra[:5]}")
+    try:
+        for n, d in novos.items():
+            (copia / "override" / n).write_bytes(d)
+        saida = p.rodar(copia, destino, {modo: fases}, {modo: passos.strip()})
+    finally:
+        for n in novos:
+            (copia / "override" / n).unlink(missing_ok=True)
+    ruim = [x for a in saida[modo] for x in a if "nao veio" in x or "rror" in x]
+    print(*ruim, sep="\n")
+    achar = lambda n: next(iter(destino.rglob(f"{n}*.png")), None)  # noqa: E731
+    if modo == "pares":
+        faltam = [n + z for n, _ in fotos for z in "ab" if not achar(n + z)]
+        for z in "ab":
+            for parte in (0, 5):
+                fs = [(achar(n + z), r) for n, r in fotos[parte:parte + 5] if achar(n + z)]
+                if fs:
+                    junta(destino / f"pares-{z}{parte // 5}.png", *zip(*fs))
+    else:
+        fs = sorted(destino.rglob("c[0-9][0-9]*.png"))
+        faltam = [] if len(fs) == 12 else [f"{len(fs)} de 12"]
+        ims = [Image.open(x).convert("RGB") for x in fs]
+        if ims:
+            w, h = ims[0].size
+            c = [i.crop((w // 2 - 420, h // 2 - 260, w // 2 + 420, h // 2 + 20)).resize((630, 210)) for i in ims]
+            W = Image.new("RGB", (1260, 210 * ((len(c) + 1) // 2)))
+            for i, x in enumerate(c):
+                W.paste(x, (630 * (i % 2), 210 * (i // 2)))
+            W.save(destino / "casos.png")
+    print("faltam fotos:", faltam)
+    return int(bool(ruim or faltam))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

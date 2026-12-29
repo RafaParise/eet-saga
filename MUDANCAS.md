@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Pedidos: P343 e P344 em andamento
+- 2290 parte 2, Armadura em outro: magia, copia dos magos, pergaminho e texto; 13 de 13 em partida
+- 2320: projéteis e magias em poucas ações do WeiDU, em vez de duas por par
+- P344: desenho de cada magia ao lado do do Icewind Dale (305 diferentes, 8 arquivos faltam); P343: prova dos pares e documento
+- 2320 (P343): o elemento por cima do brilho da escola em todas as magias, montado do jogo na hora, com conferidor e teste no WeiDU
+- P343: os dezenove desenhos que faltavam, cada elemento com movimento próprio; 100 pares escola x elemento gerados e olhados
 - P343: tabela dos elementos revista nome a nome (decisões escritas, título igual com elemento igual)
 - 2290 parte 1c: contra cada dano vale a maior (Barreiras, Resistir, Proteções), com as cópias; 253 de 253 em partida
 - Pedidos: P343 em andamento, provado numa copia

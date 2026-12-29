@@ -197,3 +197,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2290 | Barreira Elemental vale contra fogo e frio mágicos e não soma com Resistir ao Fogo/Frio |
 | 2300 | Classe de Armadura dos itens igual à do texto, incluindo a deflexão do Icewind Dale 2 |
 | 2310 | Bestas da Velocidade e de Repetição à venda nos dois Icewind Dale |
+| 2320 | Ao conjurar, o elemento da magia (fogo, frio, raio, sagrado e outros) aparece por cima do brilho da escola |

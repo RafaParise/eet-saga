@@ -1613,6 +1613,14 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/barreira/barreira.tph~ @3
 INCLUDE ~univo_eet/barreira/barreira.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P343: ao conjurar, o elemento da magia por cima do brilho da escola. brilho.tph sai do jogo como ele esta na hora (brilho_das_magias.py montar). DEPOIS de tudo que cria ou copia magia. Estudo: docs/ANIMACOES-DAS-MAGIAS.md. Teste: test_brilho_das_magias.py
+BEGIN @1621 DESIGNATED 2320 LABEL ~univo_eet-brilho-das-magias~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/brilho/brilho.tph~ @3
+
+INCLUDE ~univo_eet/brilho/brilho.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

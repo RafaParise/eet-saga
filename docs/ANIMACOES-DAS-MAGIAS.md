@@ -15,8 +15,14 @@ A fala inteira está em `memoria/FALAS.md` (P343, P344): a animação da escola 
 - Os dois brilhos aparecem juntos e no mesmo lugar; o da escola não muda. Vale para desenho nosso e do jogo, com tempo em segundos (0) ou em tiques (10).
 - Desenho: `ferramentas/brilho_elemental.py` faz o elemento nascer da forma do brilho da escola; serve às oito escolas.
 
+## Os vinte elementos (29/12/2026)
+A tabela com as 1.674 magias e poderes é `docs/ELEMENTO-DAS-MAGIAS.md` (`ferramentas/elemento_da_magia.py`): primeiro o que os efeitos fazem, depois o nome, depois a referência da escola; 410 foram lidas e decididas uma a uma (`DECIDIDO`, no programa). Mesmo título, mesmo elemento. Referência quando nada diz o elemento: necromancia = morte, alteração = mudança, encantamento = mente, abjuração = escudo, ilusão = miragem, invocação = portal, evocação = força, adivinhação = visão; na evocação e na invocação de sacerdote, sagrado, porque o poder vem da divindade.
+
+Desenhos em `ferramentas/desenhos_elementais.py` (o fogo, em `brilho_elemental.py`), todos nossos, feitos por programa a partir da forma do brilho da escola. Cada um tem movimento próprio e fecha a volta em 12 quadros: frio (agulhas que crescem, flocos e névoa que desce), raio (descargas que saltam), ácido (escorre e pinga), veneno (bolhas sobem da fumaça e estouram), água (ondas abrem no chão, gotas saltam), pedra (lascas giram em volta), vento (fitas em espiral), raiz (gavinhas crescem e enrolam), sagrado (fachos do alto), morte (véus puxados para dentro), vida (duas fitas sobem trançadas), mente (espiral que fecha), portal (boca oval que gira), tempo (mostrador e ponteiro), miragem (cópias coloridas do próprio brilho), visão (olho que varre), escudo (casca de placas), força (setas para o centro), mudança (o contorno se desprende em ondas). A saga usa 100 pares; folha em `~/Jogos/_fotos-provas/p343/cem-pares.png`.
+
+## O componente 2320
+`ferramentas/brilho_das_magias.py montar` gera tudo do jogo como ele está na hora (desenhos, projéteis e o `.tph`), e `conferir` prova depois: um só brilho por magia, o par certo, a duração da escola, os índices das habilidades inteiros. Entra depois de tudo que cria ou copia magia.
+
 ## Falta
-- A tabela com 100% das magias e poderes: escola x elemento, cor ou referência (morte, sagrado, portal, água...), com a origem de cada escolha.
-- Os outros elementos no gerador (frio, eletricidade, ácido, sagrado, morte, água, terra, ar, mente...), cada um com movimento próprio, não só cor.
 - Conjuração acelerada, interrompida, por roteiro, por item e por criatura; a opção de desligar o brilho.
 - P344: as animações das próprias magias, comparadas com as do Icewind Dale.
