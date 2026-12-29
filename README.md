@@ -490,6 +490,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2240: Cores nas conversas: a resposta boa em verde, a má em vermelho e a que não muda nada em azul (dá para desligar nas opções)
 - Componente 2250: Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo
 - Componente 2260: Poderes que não faziam nada: a aura da salamandra e a cura dos monges do Icewind Dale 2, e a flecha de fogo do Olho da Águia
+- Componente 2270: Arcos, bestas, fundas e dardos com cadência equilibrada pelos livros (nenhum obrigatório)
 
 # Por dentro do projeto
 
@@ -504,9 +505,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 342 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 176 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 177 componentes, um a um |
 
-Em números: 699 programas em Python e 2565 testes automáticos.
+Em números: 702 programas em Python e 2579 testes automáticos.
 
 ## Como o trabalho é conferido
 

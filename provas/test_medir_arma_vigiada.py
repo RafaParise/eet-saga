@@ -52,4 +52,21 @@ def test_quando_fica_no_certo():
 
 
 def test_casos_cabem_nas_vagas_e_cada_nome_e_um_so():
-    assert max(len(w.FORCA), len(w.FUNDAS)) <= min(len(w.NOMES), len(w.m.LUGARES)) and len(set(w.NOMES)) == len(w.NOMES)
+    assert max(map(len, w.CASOS.values())) <= len(w.m.LUGARES) and len(w.FORCA) <= len(w.NOMES) and len(set(w.NOMES)) == len(w.NOMES)
+
+
+def test_peso_compara_os_blocos_e_exige_a_vigia_na_ficha():
+    linhas = []
+    for k, que in enumerate(w.REVEZA):
+        gasto = 1.4 if que == "comum" else 2.1
+        linhas += [f"peso {k} {que} a {10 * k:.2f} {k * 20000} {k * 1000}.", f"peso {k} {que} z {10 * k + gasto:.2f} {k * 20000 + 7000} {k * 1000 + 210}."]
+    ps = w.pesos(linhas)
+    assert [q for q, *_ in ps] == list(w.REVEZA) and round(ps[0][1], 3) == .2 and round(ps[1][2]) == 30
+    texto, falta = w.relata_peso(ps, w.GENTE)
+    assert not falta and "+10.0 pontos" in texto[-1]
+    assert w.relata_peso(ps, w.GENTE - 1)[1] == 1 == w.relata_peso(ps[:-1], w.GENTE)[1]
+    assert w.pesos(["peso 0 comum a nil 5 5."]) == []
+
+
+def test_municao_de_cada_arma():
+    assert w.municao("UVARCT") == w.m.FLECHA and w.municao("UVFUNF") == w.municao(w.FUNDA) == w.BALA

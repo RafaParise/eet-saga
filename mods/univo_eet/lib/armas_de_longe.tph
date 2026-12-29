@@ -1,0 +1,127 @@
+// armas_de_longe.tph - P342, 29/12/2026: a parte do equilibrio das armas de longe que o motor ja aceitou em partida. Estudo e contas: docs/ARMAS-DE-LONGE.md. Confere: cadencia_de_longe.py. Teste: test_cadencia_de_longe.py
+// 1. ARCO: o treino levava o arco de 2 a 3 1/2 ataques. Os dois livros oficiais discordam (Player's Handbook, tabela 35: 2, 2 e 2; Combat & Tactics, cap. 4: 2, 3 e 4 nos niveis 1, 7 e 13); fica a media: 2, 2 1/2 e 3.
+//    O treino vem da wspatck.2da, que vale para toda arma; por isso quem desce e a base do arco, 1/2 ataque, so para as classes que leem a tabela (177 por classe). Receita provada em partida (nucleo, 29/12: medir_ataques_arco.py).
+// 2. TETO: arma de longe que se larga tem no maximo 1 ataque acima da comum do tipo (regra nossa de equilibrio): arco 3, besta e funda 2, dardo 4.
+// 3. Oito arcos do Icewind Dale 2 vieram sem a cadencia de arco (1 ataque por rodada, a de uma espada): ganham os 2 de todo arco.
+// 4. O Arqueiro chega a 5 pontos tambem na funda.
+
+// 3 = um ataque e meio (codigo 7); 5 = dois e meio (codigo 8)
+ACTION_FOR_EACH uv_eff IN uvarcp uvarct BEGIN
+  CREATE EFF VERSION ~V2.0~ ~%uv_eff%~
+    WRITE_LONG 0x10 1
+    WRITE_LONG 0x14 1
+    WRITE_LONG 0x1c (~%uv_eff%~ STRING_EQUAL ~uvarcp~ ? 7 : 8)
+    WRITE_LONG 0x20 1
+    WRITE_LONG 0x24 2
+    WRITE_SHORT 0x2c 100
+END
+
+ACTION_CLEAR_ARRAY uv_teto
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  SET uv_n = 0
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_cat
+    SET uv_max = uv_cat = 0x0f ? 3 : uv_cat = 0x18 ? 4 : uv_cat = 0x1b OR uv_cat = 0x12 ? 2 : 0
+    PATCH_IF uv_max > 0 BEGIN
+      READ_LONG 0x18 uv_marcas
+      READ_LONG 0x6a uv_e
+      READ_SHORT 0x6e uv_i
+      READ_SHORT 0x70 uv_n
+    END
+  END
+  PATCH_IF uv_n > 0 BEGIN
+    SET uv_base = 0
+    SET uv_ja = 0
+    FOR (uv_k = 0; uv_k < uv_n; ++uv_k) BEGIN
+      SET uv_o = uv_e + 48 * (uv_i + uv_k)
+      PATCH_IF SHORT_AT uv_o = 1 AND LONG_AT (uv_o + 8) = 1 BEGIN
+        SET uv_base = LONG_AT (uv_o + 4)
+        PATCH_IF uv_base > uv_max AND uv_base < 6 AND (uv_marcas BAND 4) BEGIN    // 6 em diante = codigo de meio ataque; 4 = da para largar (a arma que um feitico cria fica com o feitico)
+          WRITE_LONG (uv_o + 4) uv_max
+          READ_LONG 0x54 uv_t
+          SET $uv_teto(~%uv_t%~ ~%uv_base%~ ~%uv_max%~) = 1
+          SET uv_base = uv_max
+        END
+      END
+      PATCH_IF SHORT_AT uv_o = 177 BEGIN
+        READ_ASCII (uv_o + 0x14) uv_r (8) NULL
+        PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~uvarcp~ OR ~%uv_r%~ STRING_EQUAL_CASE ~uvarct~ BEGIN SET uv_ja = 1 END
+      END
+    END
+    PATCH_IF uv_cat = 0x0f AND uv_base = 0 AND (uv_marcas BAND 4) BEGIN    // 4 = da para largar: arma do jogador, e nao a de um bicho
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 1 target = 1 parameter1 = 2 parameter2 = 1 timing = 2 END
+      SET uv_base = 2
+    END
+    PATCH_IF uv_cat = 0x0f AND uv_ja = 0 AND (uv_base = 2 OR uv_base = 3) BEGIN
+      TEXT_SPRINT uv_r ~UVARCP~
+      PATCH_IF uv_base = 3 BEGIN TEXT_SPRINT uv_r ~UVARCT~ END
+      PATCH_FOR_EACH uv_classe IN 2 6 7 8 9 10 12 16 17 18 BEGIN
+        LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 177 target = 1 parameter1 = uv_classe parameter2 = 5 timing = 2 insert_point = (SHORT_AT 0x70) STR_VAR resource = EVAL ~%uv_r%~ END
+      END
+    END
+  END
+BUT_ONLY
+
+// o texto do item diz o numero novo
+ACTION_PHP_EACH uv_teto AS uv_a => uv_b BEGIN
+  ACTION_IF uv_a_0 > 0 BEGIN
+    ACTION_GET_STRREF uv_a_0 uv_velho
+    OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+      REPLACE_TEXTUALLY ~%uv_a_1% ataques por rodada~ ~%uv_a_2% ataques por rodada~
+      REPLACE_TEXTUALLY ~pode lançar até cinco dardos~ ~pode lançar até quatro dardos~
+      REPLACE_TEXTUALLY ~dispara três vezes mais rápido~ ~dispara duas vezes mais rápido~
+    END
+    ACTION_IF NOT ~%uv_velho%~ STRING_EQUAL ~%uv_novo%~ BEGIN
+      STRING_SET_EVALUATE uv_a_0 ~%uv_novo%~
+    END
+  END
+END
+
+ACTION_CLEAR_ARRAY uv_pericia
+COPY_EXISTING ~weapprof.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  SET uv_cab = uv_col - 1    // o cabecalho nao tem o nome da linha
+  READ_2DA_ENTRIES_NOW uv_h uv_cab
+  SET uv_kit = 0
+  FOR (uv_c = 0; uv_c < uv_cab; ++uv_c) BEGIN
+    READ_2DA_ENTRY_FORMER uv_h 0 uv_c uv_nome
+    PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~FERALAN~ BEGIN SET uv_kit = uv_c + 1 END
+  END
+  COUNT_2DA_ROWS uv_col uv_lin
+  SET uv_achou = 0
+  FOR (uv_l = 0; uv_l < uv_lin; ++uv_l) BEGIN
+    READ_2DA_ENTRY uv_l 0 uv_col uv_nome
+    PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~SLING~ AND uv_kit > 0 BEGIN
+      SET_2DA_ENTRY uv_l uv_kit uv_col 5
+      SET uv_achou = 1
+    END
+    PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~LONGBOW~ OR ~%uv_nome%~ STRING_EQUAL_CASE ~SHORTBOW~ BEGIN
+      READ_2DA_ENTRY uv_l 3 uv_col uv_t
+      SET $uv_pericia(~%uv_t%~) = 1
+    END
+  END
+  PATCH_IF uv_achou = 0 BEGIN PATCH_FAIL ~armas_de_longe: weapprof.2da sem a coluna FERALAN ou sem a linha SLING~ END
+BUT_ONLY
+
+// o que a pericia diz: o arco parte de 1 1/2 para quem e guerreiro
+ACTION_PHP_EACH uv_pericia AS uv_a => uv_b BEGIN
+  ACTION_GET_STRREF uv_a uv_velho
+  ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~<DOTS1>~) = 0 AND (~%uv_velho%~ STRING_CONTAINS_REGEXP ~um ataque e meio~) != 0 BEGIN    // 0 = achou
+    OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+      REPLACE_TEXTUALLY ~<DOTS1>~ ~Com o arco, guerreiros, paladinos e patrulheiros, também em multiclasse, partem de um ataque e meio por rodada (as outras classes, de dois) e somam os ataques do treino. Com 2 pontos ou mais são 2 ataques por rodada, 2 e meio no nível 7 e 3 no nível 13.
+
+<DOTS1>~
+    END
+    STRING_SET_EVALUATE uv_a ~%uv_novo%~
+  END
+END
+
+ACTION_GET_STRREF 25209 uv_velho    // o texto do kit Arqueiro
+OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+  REPLACE_TEXTUALLY ~arcos curtos, arcos longos e bestas\.~ ~arcos curtos, arcos longos, bestas e fundas.~
+END
+ACTION_IF (~%uv_novo%~ STRING_CONTAINS_REGEXP ~bestas e fundas~) = 0 BEGIN    // 0 = achou
+  STRING_SET_EVALUATE 25209 ~%uv_novo%~
+END ELSE BEGIN
+  FAIL ~armas_de_longe: o texto do Arqueiro mudou~
+END

@@ -1,0 +1,23 @@
+// magias_que_valem.tph - P336, componente 2290: docs/MAGIAS-PROPOSTA-P336-P337.md. Rodar duas vezes da no mesmo.
+// Barreira Elemental e a Menor: no Icewind Dale 2 valem contra todo fogo e frio; aqui faltavam o fogo e o frio MAGICOS (efeitos 84 e 85).
+ACTION_FOR_EACH uv_mag IN sppr223 spwi232 sppr749 spwi731 BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN FAIL ~2290: falta a magia %uv_mag%~ END
+  COPY_EXISTING ~%uv_mag%.spl~ ~override~
+    READ_LONG 0x50 uv_ref
+    LPF DELETE_EFFECT INT_VAR match_opcode = 84 END
+    LPF DELETE_EFFECT INT_VAR match_opcode = 85 END
+    LPF CLONE_EFFECT INT_VAR match_opcode = 30 opcode = 84 END
+    LPF CLONE_EFFECT INT_VAR match_opcode = 28 opcode = 85 END
+  BUT_ONLY
+  ACTION_GET_STRREF uv_ref uv_texto
+  OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+    PATCH_IF NOT ~%uv_texto%~ STRING_CONTAINS_REGEXP ~resistência a fogo e a frio\.~ BEGIN
+      REPLACE_TEXTUALLY ~resistência a fogo e a frio\.~ ~resistência a fogo e a frio, comuns ou mágicos.~
+    END ELSE PATCH_IF NOT ~%uv_texto%~ STRING_CONTAINS_REGEXP ~resistência a ácido, fogo, frio e eletricidade\.~ BEGIN
+      REPLACE_TEXTUALLY ~resistência a ácido, fogo, frio e eletricidade\.~ ~resistência a ácido, a eletricidade e a fogo e frio, comuns ou mágicos.~
+    END ELSE PATCH_IF ~%uv_texto%~ STRING_CONTAINS_REGEXP ~frio, comuns ou mágicos\.~ BEGIN
+      PATCH_FAIL ~2290: o texto da %uv_mag% mudou~
+    END
+  END
+  ACTION_IF NOT ~%uv_novo%~ STRING_EQUAL ~%uv_texto%~ BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
+END

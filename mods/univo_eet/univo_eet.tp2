@@ -1559,6 +1559,13 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/poderes_vazios.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P342: cadencia das armas de longe pelos livros e com teto. DEPOIS do 2190 (o texto do Arqueiro) e de tudo que cria item, ANTES do 2230. Estudo: docs/ARMAS-DE-LONGE.md. Confere: ferramentas/cadencia_de_longe.py. Teste: test_cadencia_de_longe.py
+BEGIN @1616 DESIGNATED 2270 LABEL ~univo_eet-armas-de-longe~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/armas_de_longe.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P316: nome, texto e icone de todo poder que criatura lanca. poderes.tph sai do jogo como ele esta na hora (poderes_com_texto.py montar). ANTES do 2250, que olha quem tem nome. Teste: test_poderes_com_texto.py
 BEGIN @1614 DESIGNATED 2230 LABEL ~univo_eet-poderes-com-texto~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

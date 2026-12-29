@@ -59,7 +59,7 @@ O medidor não conta as magias de quem é invocado, e aqui elas pesam: o roteiro
 - Proposta: fica só `sppr740`, com três faixas. Até o nível 14 chama a lista de hoje do VII; 15 e 16, a do VIII; 17 ou mais, a do IX. `sppr741` e `sppr742` saem da lista de aprender; as criaturas e listas ficam.
 - Preço: dois nomes a menos no livro do druida, e o pedido P93 trouxe todas as do Icewind Dale 2. Por isso não decido.
 - Se a resposta for não: ficam as três, e o medidor continua acusando VII e VIII, com o motivo escrito.
-- **Conferir à parte:** o Elemental da Terra do VII (`uvmear16`) está com nível 11 e o da Água com 16; o ancião da Terra (`uvmear24`) com nível 16 e o da Água com 24. O número do nome sugere 16 e 24 nos dois. Suspeita, não provada.
+- **Nível dos elementais, conferido:** `uvmear16` com 11 e `uvmear24` com 16 vêm assim do Icewind Dale 2 original (`00sear16` e `00sear24`). Não é defeito nosso; fica.
 
 ### Barreira Menor: por que não subir o número
 

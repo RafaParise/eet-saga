@@ -192,3 +192,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2240 | Cores nas conversas: a resposta boa em verde, a má em vermelho e a que não muda nada em azul (dá para desligar nas opções) |
 | 2250 | Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo |
 | 2260 | Poderes que não faziam nada: a aura da salamandra e a cura dos monges do Icewind Dale 2, e a flecha de fogo do Olho da Águia |
+| 2270 | Arcos, bestas, fundas e dardos com cadência equilibrada pelos livros (nenhum obrigatório) |
