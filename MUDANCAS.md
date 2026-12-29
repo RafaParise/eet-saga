@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- FALAS: a fala do P343 e do P344
+- P343 e P344: conjurar com o elemento da magia misturado ao desenho da escola, e animações das magias com base no Icewind Dale (pedidos novos)
+- Ilmater inocente
 - 2310 pronto para a leva 10; sorteio no medidor
 - P342 e P339: 2310, bestas da Velocidade e de Repetição a venda nos dois Icewind Dale (leva 10); medidor simula venda (--mais)
 - P342 e P309: o medidor de armas segue o tesouro sorteado (opção a parte) e deixa a loja de depuração de fora

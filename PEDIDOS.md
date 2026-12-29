@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 140 |
 | Provado em cópia | 18 |
 | Em andamento | 65 |
-| Na fila | 34 |
+| Na fila | 36 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 80 |
 | Encerrado | 2 |
-| **Total** | **342** |
+| **Total** | **344** |
 
 ## ✅ Concluído (140)
 
@@ -251,7 +251,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P340 | Item quebrado de tão forte (exemplo dele: arco de deus) reformulado para ficar equilibrado, como tudo no jogo | Na versão final: programa que mede 100% das armas e itens e aponta quem fica muito acima dos outros do mesmo momento da história, com o limite escrito; cada um reformulado com fonte ou com a conversão dita no texto, ou com o motivo de ficar; o item que ele chama de arco de deus identificado, com antes e depois medidos em partida; 0 acima do limite sem motivo |
 | P342 | Especialista em besta e especialista em funda tão bons quanto o especialista em arco: hoje o arco é obrigatório numa equipe forte (exemplo dele; vale para toda arma de longe, arremesso inclusive) | Na versão final: em partida, com a mesma ficha e a melhor arma e munição alcançáveis em cada momento da saga, dano por rodada e acerto de arco longo, arco curto, besta leve, besta pesada, funda, dardo, machado e faca de arremesso, com 1, 2 e 5 pontos de perícia, nos níveis 1, 10, 20 e 30: nenhum tipo dominado em tudo por outro, diferença dentro do limite escrito, e cada um com uma vantagem própria de fonte oficial; o guerreiro, o arqueiro e o patrulheiro que escolhem besta ou funda ficam iguais aos do arco; texto da perícia igual ao efeito |
 
-## 📋 Na fila (34)
+## 📋 Na fila (36)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -289,6 +289,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P338 | Poções, varinhas, pergaminhos, itens de uso, efeitos e magias de itens e amuletos equilibrados e bem feitos, como as classes, as armas e as magias | Na versão final: programa que lista 100% dos itens que se usam ou dão efeito, com o que fazem, a fonte e a decisão; 0 item sem efeito, com texto diferente do efeito, ou dominado em tudo por outro do mesmo preço e do mesmo momento da história; amostra de cada tipo usada em partida com o save conferido |
 | P339 | Todos os itens que existem no jogo bem formulados e à venda, inclusive os que foram mal feitos ou que nunca apareceram em loja | Na versão final: programa que lista 100% dos itens do jogo e, para cada um, onde se compra; 0 item bom sem loja; fora só o que é da história, de criatura ou peça interna, cada um com o motivo escrito; único que a equipe já pegou não aparece de novo; a força cabe no jogo e no capítulo da loja; a lista do P195 (removidos) revista com esta regra; compra em partida em cada jogo, com foto |
 | P341 | Lei nova do projeto (29/12/2026): jogo equilibrado de forma geral; nenhum item, arma, classe, raça, magia ou estilo melhor que os outros nem obrigatório para a equipe de 6 mais poderosa; pode misturar regras novas (5ª edição, Baldur's Gate 3), sempre de fonte oficial | Na versão final: programa que monta equipes de 6 variadas e as mede igual (dano, vida que sobra, controle, utilidade) no começo, no meio e no fim da saga, na dificuldade em que ele joga: nenhuma classe, raça, arma, estilo, item ou magia presente em TODAS as equipes do topo; docs com cada mudança: número original, número novo, fonte oficial (livro e página, ou BG3 com link) e a conta da conversão; 0 mudança sem fonte; amostra das equipes jogada em partida; P304, P309, P313, P320, P321 e P336 a P340 prontos |
+| P343 | Lançamento de feitiço refeito com base no Icewind Dale: cada magia mantém a animação da escola dela (exemplo dele: os orbes roxos da Bola de Fogo), misturada com o elemento, a cor ou uma referência do poder que vai sair (na Bola de Fogo, os mesmos orbes misturados em fogo), como quem abre um portal para a dimensão de onde a magia vem | Na versão final: programa lista 100% das magias e dos poderes que se conjuram (mago, sacerdote, druida, xamã, classes e criaturas) com a escola, o elemento ou a referência e a animação de conjurar de cada um; 0 magia só com o desenho genérico da escola; 0 magia que perdeu o desenho da escola; em partida, foto de conjurar de cada par escola e elemento, olhada; tempo de conjurar, dano e efeito iguais aos de antes; sem queda; o que o motor não permitir, dito com o motivo |
+| P344 | Animações das próprias magias (projétil, explosão, área, aura e efeito em quem recebe) refeitas e melhoradas com base nas do Icewind Dale, em todos os feitiços | Na versão final: docs com 100% das magias e poderes: o desenho de hoje, o do Icewind Dale quando existe e o que ficou, com a origem do arquivo; 0 magia com desenho que não combina com o elemento dela, sem desenho ou com o desenho pior que o do Icewind Dale que existe; em partida, foto antes e depois de cada desenho trocado, olhada; área mostrada igual à área real; efeito e duração iguais aos de antes; sem queda e sem perder quadros com muitos conjuradores ao mesmo tempo |
 
 ## 💬 Aguarda decisão (3)
 
