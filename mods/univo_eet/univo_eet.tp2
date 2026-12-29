@@ -1488,6 +1488,7 @@ INCLUDE ~univo_eet/lib/matador_no_trono.tph~
 // P328: Silencio e Esconder-se com efeito proprio. So com a biblioteca pericias.so do lancador. Confere: pericias.py conferir JOGO sai 0.
 BEGIN @1593 DESIGNATED 2150 LABEL ~univo_eet-pericias-do-livro~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/pericias/uvhistor.txt~ @3
 
 INCLUDE ~univo_eet/lib/pericias.tph~
 

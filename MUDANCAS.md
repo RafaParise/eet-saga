@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P330: prova em partida da punga em combate
+- P330: punga em combate na biblioteca e no 2150, com a lista dos itens de história; falta a partida
 - Provar_cena_chegada: janela, cena perdida e guia (P50); a hipótese da briga do guia não se confirmou
 - P329: ladrão, monge e xamã procuram armadilhas de jeitos diferentes; falta a partida
 - P328: censo de quem se esconde; seis ladrões que viviam da media ganham o Esconder-se dela

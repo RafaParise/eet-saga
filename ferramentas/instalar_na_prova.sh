@@ -68,6 +68,7 @@ for n in ${em_ordem[@]+"${em_ordem[@]}"}; do
     2080) rm -rf -- "$C/univo_eet/martelo2m"; python3 "$AQUI/ferramentas/boneco_martelo2m.py" montar "$C" "$C/univo_eet/martelo2m" --tph "$C/univo_eet/lib/martelo2m.tph" || exit 2;;
     2100) rm -rf -- "$C/univo_eet/bastarda2m"; python3 "$AQUI/ferramentas/bastarda2m.py" montar "$C" "$C/univo_eet/bastarda2m" --tph "$C/univo_eet/lib/bastarda2m.tph" || exit 2;;
     2110) rm -rf -- "$C/univo_eet/dado_grande"; python3 "$AQUI/ferramentas/dado_grande.py" montar "$C" "$C/univo_eet/dado_grande" --tph "$C/univo_eet/lib/dado_grande.tph" || exit 2;;
+    2150) rm -rf -- "$C/univo_eet/pericias"; python3 "$AQUI/ferramentas/itens_historia.py" "$C" --montar "$C/univo_eet/pericias/uvhistor.txt" || exit 2;;
     1870) python3 "$AQUI/ferramentas/guardas_das_fadas.py" "$C" "$AQUI/mods/univo_eet/lib/encanto_das_fadas.tph" "$C/univo_eet/lib/encanto_das_fadas.tph" || exit 2;;
     1610) rm -rf -- "$C/univo_eet/salvaguarda"; mkdir -p "$C/univo_eet/salvaguarda"; python3 "$HOME/Projetos/univo-core/entregas-eet/salvaguarda_bhaal.py" montar "$C" "$C/univo_eet/salvaguarda" || exit 2;;
     980) python3 "$AQUI/ferramentas/kits_iwd2.py" "$C" --dominios "$C/univo_eet/lib/dominios_dados.tpa" || exit 2;;

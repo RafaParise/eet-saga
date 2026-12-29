@@ -848,3 +848,7 @@ Cada Achar Armadilhas dá cinco tentativas, enquanto a revelação durar.~
 @1598 = ~ACHAR ARMADILHAS: É a perícia de descobrir armadilhas durante a busca. O ladrão acha as mecânicas e as mágicas. O monge acha só as mecânicas. O xamã acha só as mágicas: os espíritos do lugar o avisam, e a chance dele é a perícia Detectar Ilusões. Esta perícia também serve para desarmar.~
 @1599 = ~- Os espíritos do lugar avisam das armadilhas mágicas: durante a busca, o xamã as encontra com a perícia Detectar Ilusão. As mecânicas ele não encontra.~
 @1600 = ~- Durante a busca, a perícia Achar Armadilhas do monge encontra as armadilhas mecânicas. As mágicas ele não encontra.~
+@1601 = ~BATER CARTEIRAS: O personagem usa esta habilidade para furtar pequenos objetos de bolsos, mangas, cinturões, sacolas, etc., de outras pessoas. Com habilidade maior, um trapaceiro talentoso pode até roubar objetos maiores, incluindo armas e certos itens de vestuário.
+
+Em combate, quem tem esta perícia e uma das mãos livre tenta o furto sozinho, uma vez por rodada, quando acerta um golpe corpo a corpo. A chance é a perícia menos a da vítima. O que for tirado vai para a mochila. Não saem o que está nas mãos, a armadura, o elmo, as botas, os anéis, os itens presos e os itens importantes para a história. Se o furto falhar e a vítima perceber, ela ganha um ataque a mais por uma rodada. Quanto maior o nível dela, mais fácil perceber.~
+@1602 = ~Percebeu o furto~

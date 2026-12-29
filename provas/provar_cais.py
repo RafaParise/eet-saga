@@ -35,12 +35,18 @@ AREAS = ("IW1100", "IW5004", "IW5000")
 MISSAO = ("Garradun_Quest", 1, 3)  # a de Targos, opcional: 1 = pedida, 3 = paga (11GARRAD.DLG, estados 3 e 11; lido no jogo em 28/12)
 
 
+# os lobos de IW5000 mataram o protagonista e dois convidados no passeio (29/12, 00:57), e a prova passou a medir outra coisa: quem ataca some na chegada, em duas voltas
+LIMPA = [(3000, " ".join(E(f'ActionOverride({q}NearestEnemyOf(Player1),DestroySelf())') for q in ("", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth")))] * 2
+# pede ao robo que espere a tela do caixote, como em 1281: 9 s fixos chegavam antes dela e nada era guardado (29/12)
+POE = m.POE.replace("UVGUARDA1", "UVGUARDA2")
+
+
 def etapas(andar=None, nada=False):
     """[(ms, Lua)] no lugar da cena da volta. andar = a missao (variavel, aberta, fechada) do --andar, ou None; nada = o caixote fecha vazio"""
     salva = lambda n: (4000, f"uvLog('{n}.') " + E("SaveGame(1)"))  # noqa: E731
     da = " ".join(E(f'GiveItemCreate("{n}",Player1,{q},0,0)') for n, q in m.DADOS) + " " + E(f"GiveGoldForce({m.OURO})")
     abre = " " + E(f'SetGlobal("{andar[0]}","GLOBAL",{andar[1]})') if andar else ""
-    poe = [(8000, "uvLog('fecha.')")] if nada else [(9000, "uvPoe()"), (2000, m.DEPOSITA), (3000, "uvLog('fecha.')")]  # vazio: so o tempo de a foto ver o caixote aberto
+    poe = [(8000, "uvLog('fecha.')")] if nada else [(1000, POE), (3000, m.DEPOSITA), (3000, "uvLog('fecha.')")]  # vazio: so o tempo de a foto ver o caixote aberto
     mao = "" if nada else E(f'GiveItemCreate("{m.NA_MAO}",Player2,1,0,0)') + " " + E(f'GiveItemCreate("{m.BOLSA}",Player2,1,0,0)') + " "
     return [(4000, da + abre + f" uvAcha = {{{PRIMEIRA}}} uvLog('homem ' .. tostring(Infinity_GetScriptVarInt('UVLUTH2'))) " + FALA),
             (9000, MIRA), (3000, "uvLog('caixote.')"), *poe, salva("guardou"),
@@ -48,7 +54,7 @@ def etapas(andar=None, nada=False):
             (3000, E('SetGlobal("IWD_CHAPTER","GLOBAL",6)') + " game:SelectAll() uvC:MoveToArea('IW6300')"), (9000, "uvLog('vence.') " + E('SetGlobal("SH_LeaveSeveredHand","GLOBAL",1)')),
             (9000, "uvLog('espera o navio')"),
             (9000, "uvLog('navio ' .. tostring(Infinity_GetScriptVarInt('IWDEET_IWD2_COMPLETE')))"), salva("navio"),
-            *(m.andanca(AREAS, andar, "IW1000") if andar else []),
+            *(m.andanca(AREAS, andar, "IW1000", limpa=LIMPA) if andar else []),
             (4000, mao + f"uvAcha = {{{SEGUNDA}}} " + MIRA), (3000, "uvLog('fechado.')"),
             (20000, "uvLog('ficou')"), salva("ficou"), (4000, "uvAcha = {'Esperar a última noite'} " + MIRA), (3000, "uvLog('parte.')")]
 

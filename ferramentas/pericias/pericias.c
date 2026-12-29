@@ -14,6 +14,10 @@
  *   - monge: so as mecanicas (Search, regras abertas da 3a edicao: so o ladrao acha a de dificuldade acima de 20, e toda magica passa disso);
  *   - xama: so as magicas, porque os espiritos do lugar contam o que se fez ali (Spells & Magic, Shaman), com a pericia que ele ja tem para as ilusoes, no mesmo botao.
  *   Magica ou mecanica: override/uvarmad.txt (armadilhas.py). Sem ficha, o monge acha como antes e o xama nao acha.
+ * P330. O motor recusa a punga em quem ja e inimigo. Aqui, quem e da equipe e acerta um golpe corpo a corpo tenta sozinho, uma vez por rodada, com a outra mao livre
+ *   (Steal: Pathfinder, Advanced Player's Guide, p. 322). O dado e nosso: 1d100 contra a Punga menos a da vitima. Passou, quem tira o item e a funcao do motor, com a vitima dada
+ *   por neutra so durante a chamada. Nunca saem: arma em uso, armadura, botas, aneis e punho, item preso e item de historia (override/uvhistor.txt, itens_historia.py).
+ *   Falhou e foi notado (Player's Handbook: dado >= 100 - 3 x nivel da vitima): magia uvpunga, um ataque a mais para ela nesta rodada.
  * UtilRandInt (0x5a7b80) fica intacta: a prova do nucleo engancha ali. UVPERICIAS_LOG=arquivo anota cada decisao; UVPERICIAS_DADO="90 10": os d100 seguidos (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -59,6 +63,23 @@ static uintptr_t base;
 /* Attack, GroupAttack, AttackNoSound, AttackOneRound, AttackReevaluate, Spell, SpellPoint, ForceSpell, ForceSpellPoint, UseItem, UseItemPoint, ProtectPoint, ProtectObject */
 static const int LUTANDO[] = {0xad22b0, 0xad2208, 0xad2200, 0xad21f2, 0xad21b8, 0xad2278, 0xad2206, 0xad21e2, 0xad21e0, 0xad2274, 0xad2202, 0xad2280, 0xad2216};
 
+#define ROUBA 0x445340 /* CGameSprite::PickPockets(vitima) */
+#define ENTRE F(int, 0x5427b0, const int *, const int *) /* CAIUtil::CountSquares */
+#define ENXERGA F(int, 0x178b10, char *, const void *, const void *, const void *, int, int) /* CGameArea::CheckLOS */
+#define RETRATO F(short, 0x2e4d70, char *, int)          /* CInfGame::GetCharacterPortraitNum: -1 = nao e da equipe */
+#define EXIGE F(int, 0x29bb20, char *, int)              /* CRuleTables::GetSlotStealSkill: a linha da sltsteal.2da; 0 = nunca */
+#define NIVEL F(short, 0x15c550, char *, int)            /* CDerivedStats::GetMaximumLevel */
+#define TIPO_ITEM F(short, 0x232ba0, char *)
+#define MARCAS_ITEM F(unsigned, 0x232d90, char *) /* CItem::GetFlagsFile: 2 duas maos, 4 pode cair */
+#define HABILIDADE F(unsigned char *, 0x232970, char *, int)
+#define LANCADOR F(short, 0x4734c0, char *, int, int)
+#define JOGO EM(char *, EM(char *, base + 0xd235a0) + 0x10e0)
+#define CHANCE_OURO 0xacfc4c /* 3 = ouro em 1 de cada 3 sucessos, tirado de lugar nenhum: a cada rodada seria ouro sem fim */
+#define PUNGA(s) EM(short, ATRIB(s) + 0x3c)
+#define LUGAR(s, k) EM(char *, (s) + 0xfc0 + 8 * (k))
+#define LUGARES 39
+#define MOCHILA 18
+
 static struct furtivo { int quem, x, y, andou, gasto; unsigned visto; } furt[64]; /* gasto = ja deu o golpe desta vez */
 static int sem_claridade;
 
@@ -66,7 +87,7 @@ static void anota(const char *o, char *s, int a, int b) {
     const char *l = getenv("UVPERICIAS_LOG");
     FILE *f = l ? fopen(l, "a") : 0;
     if (!f) return;
-    fprintf(f, "%s %d %d %d\n", o, s ? ID_DE(s) : 0, a, b);
+    fprintf(f, "%s %d %d %d %.32s\n", o, s ? ID_DE(s) : 0, a, b, s && EM(char *, s + 0x3910) ? EM(char *, s + 0x3910) : "-"); /* o nome de roteiro */
     fclose(f);
 }
 
@@ -209,6 +230,12 @@ static int lutando(char *s) {
     return 0;
 }
 
+static void magia(char *de, char *em, const char *nome) {
+    char res[16] = {0};
+    novonome(res, nome);
+    lanca(de, res, em, 0, 0xffffffffu, 0, 1, 0);
+}
+
 static int perde_destreza(int d) { return d < 15 ? 0 : d < 18 ? d - 14 : d < 21 ? 4 : d < 24 ? 5 : 6; }
 
 static void surpreende(char *s, char *v) {
@@ -222,16 +249,98 @@ static void surpreende(char *s, char *v) {
     int d = d100(), p = SILENCIO(s);
     anota(d <= p ? "surpreende" : "percebeu", v, p, d);
     if (d > p) return;
-    char nome[9], res[16] = {0};
+    char nome[9];
     snprintf(nome, sizeof nome, "UVSURPR%d", perde_destreza(DESTREZA(v)));
-    novonome(res, nome);
-    lanca(s, res, v, 0, 0xffffffffu, 0, 1, 0);
+    magia(s, v, nome);
+}
+
+static struct { int quem, vitima, cheia; unsigned visto, quando; } pung[16]; /* visto = relogio do ladrao; quando = relogio da vitima */
+static struct { char nome[9]; } hist[4096];
+static int nhist = -1;
+
+static int de_historia(char *item) {
+    if (nhist < 0) {
+        char l[32];
+        FILE *f = fopen("override/uvhistor.txt", "r");
+        nhist = 0;
+        while (f && nhist < 4096 && fgets(l, sizeof l, f))
+            if (sscanf(l, "%8s", hist[nhist].nome) == 1) nhist++;
+        if (f) fclose(f);
+    }
+    char nome[9] = {0};
+    memcpy(nome, item + 0x10, 8);
+    for (int i = 0; i < nhist; i++)
+        if (!strcasecmp(hist[i].nome, nome)) return 1;
+    return !nhist; /* sem a lista, nada sai */
+}
+
+static int sai(char *s, char *v, int k, int arma, int lanca_de) {
+    char *i = LUGAR(v, k);
+    int pede;
+    if (!i || k == arma || k == lanca_de || k == 1 || k == 3 || k == 7 || k == 8 || k == 10 || EM(int, i + 0x24) & 10) return 0;
+    pede = EXIGE(JOGO, k);
+    return pede && EM(short, s + 0x1120 + 0x3c) >= pede && MARCAS_ITEM(i) & 4 && TIPO_ITEM(i) != 0x24 && !de_historia(i);
+}
+
+static void punga(char *s, char *v, char *arma, int hab) {
+    char *a = ATRIB(s), *era[LUGARES];
+    int k, n = 0, cheia = 1, livre = 0, minha = PUNGA(s), dela = PUNGA(v);
+    if (minha <= 0 || EM(short, s + 0x1120 + 0x3c) <= 0 || s == v || !AREA(s) || AREA(s) != AREA(v) || RETRATO(JOGO, ID_DE(s)) == -1 || RETRATO(JOGO, ID_DE(v)) != -1) return;
+    if (EM(int, a + 0xb1c) || EM(int, v + 0x51d8) || EM(int, ATRIB(v)) & 0x800 || EM(int, ATRIB(v) + 0x1b0) != -1) return; /* armadura que nao deixa; vitima morta ou copia ilusoria */
+    unsigned char *h = HABILIDADE(arma, hab);
+    if (!h || h[0] != 1 || MARCAS_ITEM(arma) & 2 || LUGAR(s, 9)) return; /* corpo a corpo e a outra mao livre */
+    int aqui[2] = {EM(int, s + 0xc) / 16, EM(int, s + 0x10) / 12}, la[2] = {EM(int, v + 0xc) / 16, EM(int, v + 0x10) / 12};
+    if (ENTRE(aqui, la) > 2 || !ENXERGA(AREA(s), v + 0xc, s + 0xc, s + 0x3c01, 0, (short)(EM(unsigned char, s + 0x52d8) << 5))) return; /* mais longe o motor manda andar e estraga o ataque */
+    for (k = 0; k < 16; k++) {
+        if (pung[k].quem == ID_DE(s)) livre = k;
+        if (pung[k].quem && pung[k].vitima == ID_DE(v) && RELOGIO(v) - pung[k].quando < 15) return; /* o item de outro ainda esta saindo dela */
+    }
+    if (pung[livre].quem != ID_DE(s))
+        for (livre = k = 0; k < 16; k++)
+            if (!pung[k].quem || (pung[livre].quem && RETRATO(JOGO, pung[k].quem) == -1)) livre = k;
+    if (pung[livre].quem == ID_DE(s) && RELOGIO(s) - pung[livre].visto < 100) return;
+    int naarma = EM(unsigned char, v + 0x10f8), lancador = LANCADOR(v, naarma, EM(short, v + 0x10fa));
+    for (k = 0; k < LUGARES; k++) n += sai(s, v, k, naarma, lancador);
+    if (!n) return; /* nada a tirar: nem tenta, senao o aviso do motor voltaria a cada rodada */
+    for (k = MOCHILA; k < MOCHILA + EM(short, base + 0xacc2f4); k++) cheia &= !!LUGAR(s, k);
+    int avisou = pung[livre].quem == ID_DE(s) && pung[livre].cheia;
+    pung[livre].quem = ID_DE(s), pung[livre].vitima = ID_DE(v), pung[livre].visto = RELOGIO(s), pung[livre].quando = RELOGIO(v), pung[livre].cheia = cheia;
+    if (cheia && avisou) return;
+    int d = d100(), chance = minha - dela, nivel = NIVEL(ATRIB(v), CLASSE(v));
+    if (dela == 255 || d > chance) {
+        int notou = d >= 100 - 3 * nivel;
+        anota(notou ? "punga-notada" : "punga-falhou", s, chance, d);
+        if (notou) magia(v, v, "UVPUNGA");
+        return;
+    }
+    for (k = 0; k < LUGARES; k++) {
+        era[k] = LUGAR(v, k);
+        if (era[k] && k != naarma && k != lancador && !sai(s, v, k, naarma, lancador)) LUGAR(v, k) = 0;
+    }
+    char lado = EM(char, v + 0x38), *antes[LUGARES];
+    int na_v = PUNGA(v), ouro = EM(int, base + CHANCE_OURO);
+    memcpy(antes, s + 0xfc0, sizeof antes);
+    EM(char, v + 0x38) = (char)128, PUNGA(v) = -1000, EM(int, base + CHANCE_OURO) = 1 << 20;
+    F(int, ROUBA, char *, char *)(s, v);
+    EM(char, v + 0x38) = lado, PUNGA(v) = (short)na_v, EM(int, base + CHANCE_OURO) = ouro;
+    memcpy(v + 0xfc0, era, sizeof era); /* o motor so tira por mensagem, depois: aqui dentro ninguem mexe nos lugares dela */
+    int lugar = -1;
+    for (k = 0; k < LUGARES; k++)
+        if (!antes[k] && LUGAR(s, k)) lugar = k;
+    anota(lugar >= 0 ? "punga-tirou" : cheia ? "punga-cheia" : "punga-nada", s, chance, d);
+    if (lugar >= 0 && getenv("UVPERICIAS_LOG")) {
+        char nome[24] = "item ";
+        memcpy(nome + 5, LUGAR(s, lugar) + 0x10, 8);
+        anota(nome, v, lugar, n);
+    }
 }
 
 static unsigned char (*golpe_velho)(char *, char *, void *, int, int *, int);
 static unsigned char golpe_novo(char *s, char *v, void *arma, int hab, int *r, int mao) {
     if (s && v) surpreende(s, v);
-    return golpe_velho(s, v, arma, hab, r, mao);
+    unsigned char acertou = golpe_velho(s, v, arma, hab, r, mao);
+    if (acertou && s && v && arma) punga(s, v, arma, hab);
+    return acertou;
 }
 
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
@@ -287,5 +396,6 @@ __attribute__((constructor)) static void entra(void) {
     mprotect(t, 4096, PROT_READ | PROT_EXEC);
     for (int i = 0; i < N; i++)
         if (!troca(base + G[i].onde, G[i].novo)) return;
+    if (mprotect((void *)((base + CHANCE_OURO) & ~4095ul), 4096, PROT_READ | PROT_WRITE)) nhist = 0; /* sem escrever ali, nada de punga: sem lista nada sai */
     anota("entrou", 0, N, 0);
 }

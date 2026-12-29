@@ -85,3 +85,10 @@ def test_nada():
         assert any(diz in w for w in p.julgar(y, LOG, nada=True)), diz
     x = p.lua(nada=True)
     assert "uvPoe()" not in x.split("uvP = {")[1] and m.NA_MAO not in x.split("uvP = {")[1] and "uvLog('caixote.')" in x and "uvLog('fecha.')" in x
+
+
+def test_espera_o_caixote_e_tira_quem_ataca():
+    x, a = p.lua(), p.lua(andar=p.MISSAO)
+    assert p.POE in x and "UVGUARDA2" in p.POE and "UVGUARDA1" not in p.POE and "uvK < 90" in p.POE  # com fim
+    assert "NearestEnemyOf" not in x and a.count("(NearestEnemyOf(Player1),DestroySelf())") == 2 * len(p.AREAS)
+    assert "NearestEnemyOf" not in p.m.lua(p.m.MISSAO)

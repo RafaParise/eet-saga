@@ -27,10 +27,18 @@ def test_uma_pagina_e_a_volta_so_pela_narracao():
 
 def test_dois_cliques_no_bau_nao_repetem_a_narracao():
     baf = (AQUI / "lib/cais.tph").read_text(encoding="utf-8").split("<<<<<<<< uvbau.baf")[1].split(">>>>>>>>")[0]
-    clique, com, sem = baf.split("\nEND")[:3]
+    cria, clique, com, sem = baf.split("\nEND")[:4]
     assert "Clicked(" in clique and "StartStore" not in clique and "Clicked(" not in com + sem  # o clique so pede; abre quem espera a anotacao (guardado.tph)
-    assert all('!Exists("uvnarra")' in b.split("THEN")[0] for b in (clique, com)) and 'CreateCreature("uvnarra"' in com
+    assert all('!Exists("uvnarra")' in b.split("THEN")[0] for b in (clique, com)) and 'SetGlobal("UVNARRAC","GLOBAL",1)' in com
+    assert 'Global("UVNARRAC","GLOBAL",1)' in cria.split("THEN")[0] and 'SetGlobal("UVNARRAC","GLOBAL",0)' in cria and "\n    CreateCreature(\"uvnarra\"" in cria
     assert "uvnarra" not in sem and all('StartStore("uvbau2"' in b and b.index("StartStore") < b.index("SmallWait") < b.index('"UVGUARDA2","GLOBAL",4') for b in (com, sem))
+
+
+def test_ninguem_da_equipe_cria_criatura():
+    """morto e fora de area, quem cria criatura derruba o jogo (SIGSEGV em GetNearestOpenSquare, 29/12, 00:57): cria a regiao ou a area"""
+    for f in [*(AQUI / "lib").glob("*.tph"), *(AQUI / "lib").glob("*.baf"), *(AQUI / "dlg").glob("*.d")]:
+        t = re.sub(r"(?m)//.*", "", f.read_text(encoding="utf-8"))
+        assert not re.search(r"ActionOverride\((Player\d|\"[^\"]*\"|[^,]*),\s*CreateCreature", t), f.name
 
 
 def texto(t, n):

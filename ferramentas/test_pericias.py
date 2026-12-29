@@ -50,11 +50,13 @@ def test_lancador_so_liga_com_o_2150(tmp_path):
 def test_componente_instala_e_a_conferencia_sai_0(tmp_path):
     for d in ("override", "lang/en_US", "lang/pt_BR", "univo_eet/lib"):
         (tmp_path / d).mkdir(parents=True)
+    (tmp_path / "univo_eet/pericias").mkdir()
+    (tmp_path / "univo_eet/pericias/uvhistor.txt").write_text("sw1h51\nkey09\n", encoding="ascii")
     (tmp_path / "data").symlink_to((COPIA / "data").resolve())
     shutil.copy(COPIA / "chitin.key", tmp_path)
     for i in ("en_US", "pt_BR"):
         shutil.copy(COPIA / f"lang/{i}/dialog.tlk", tmp_path / "lang" / i)
-    assert len(pericias.faltas(Leitor(tmp_path))) == 7 + len(pericias.TEXTOS)
+    assert len(pericias.faltas(Leitor(tmp_path))) == 8 + len(pericias.TEXTOS)
     l = Leitor(COPIA)
     origem = {n: l.ler(n, "cre") for n in SEIS}
     assert {n for n, so, si, *_ in pericias_censo.levantar(l)[2] if (so == 0) != (si == 0)} == SEIS
@@ -77,6 +79,8 @@ def test_componente_instala_e_a_conferencia_sai_0(tmp_path):
         assert len(novas) == 1 and [x for x in depois if x != novas[0]] == antes and depois[-1] != novas[0], (n, novas)
     fala = next(v for c, v, *_ in pericias.efeitos(b) if c == 139)
     assert tlk[fala] == "Surpreendido"
+    assert tlk[next(v for c, v, *_ in pericias.efeitos((tmp_path / "override/uvpunga.spl").read_bytes()) if c == 139)] == "Percebeu o furto"
+    assert (tmp_path / "override/uvhistor.txt").read_text(encoding="ascii").split() == ["sw1h51", "key09"]
     assert all(b[o + 2] == 2 for o in range(struct.unpack_from("<I", b, 0x6A)[0], len(b), 0x30))  # tudo na vitima
 
 
