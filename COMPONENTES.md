@@ -200,3 +200,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2320 | Ao conjurar, o elemento da magia (fogo, frio, raio, sagrado e outros) aparece por cima do brilho da escola |
 | 2330 | Arma de arremesso usada de perto golpeia como outra arma de mão: o ataque a mais só vale no arremesso |
 | 2340 | Quem recebe a magia, e o projétil dela, com o desenho do Icewind Dale |
+| 2350 | Itens de teste, sem livro que os descreva, ficam fora do jogo |

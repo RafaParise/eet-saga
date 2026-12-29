@@ -37,10 +37,10 @@ NA_HORA = {23, 150, 163}  # agem quando chegam e nao ficam na ficha, mesmo com p
 COM_DADO = {12, 17, 18, 67, 127, 331}  # nos outros os dois numeros do dado sao a faixa de nivel de quem recebe
 SORTEIA = {129}  # o jogo grava na ficha o que o dado deu
 HOSTIS = {12, 13, 24, 38, 39, 40, 45, 74, 78, 109, 128, 175, 185}  # caiu no aliado: a prova lanca no inimigo
-SEM_GOLPE = ("nenhum golpe acertou", "nao aconteceu")
+SEM_GOLPE = ("nenhum golpe acertou", "nao aconteceu", "resistiu ao golpe")
 SEM_LEITURA = {2, 9, 337, 58, 77, 79, 146, 164, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 230, 229, 177, 124}
 ANTES = {("DWARVEN_DEFENDER", "Defesa renovada"): ("Defesa sem medo", 81)}  # poder que so vale com outro ligado: (qual, o estado que ele poe)
-Efeito = collections.namedtuple("Efeito", "quem op p1 p2 dur fonte quando dado res", defaults=("",))  # quando: ja, golpe, aura, gatilho, revide; dur None = para sempre, 0 = na hora
+Efeito = collections.namedtuple("Efeito", "quem op p1 p2 dur fonte quando dado res salva", defaults=("", 0))  # quando: ja, golpe, aura, gatilho, revide; dur None = para sempre, 0 = na hora; salva = o tipo do teste de resistencia
 Pessoa = collections.namedtuple("Pessoa", "nivel geral mau aliado estados classe vida bits sexo", defaults=(2, 300, 0, 1))
 
 
@@ -204,7 +204,7 @@ def esperado(j, spl, nivel, gente, lanca="a", alvo=None, quando="ja", direto=Fal
                 duvida.append(f"{spl}: efeito {op}" + (f" sai {x[18] - x[19]}% das vezes" if op not in SEM_LEITURA else ""))
                 continue
             prazo = 0 if op in NA_HORA or op == 17 else None if tempo == 9 else 0 if tempo in (1, 4) else dur
-            out.append(Efeito(dono, op, p1, p2, prazo, spl.upper(), quando, dado, res.upper() if op == 111 else ""))
+            out.append(Efeito(dono, op, p1, p2, prazo, spl.upper(), quando, dado, res.upper() if op in (111, 206) else "", struct.unpack_from("<I", x, 36)[0]))
             if op in TARDE:
                 c = (326, (0, 0), res) if op == 232 else j.chama(res) if op != 340 else (146, (0, 0), res)
                 if c is None:
@@ -353,12 +353,21 @@ def julgar(caso, saves):
     sem_golpe = all(f is not None for f in (saves[0][1].get("c"), saves[-1][1].get("c"))) and min(vida(g["c"]) for _, g in saves if g.get("c")) >= vida(saves[0][1]["c"])
     # o golpe pelas costas que se gasta e ainda esta em quem lanca: o primeiro errou, a invisibilidade acabou e os outros foram golpes comuns (Matar, 29/12)
     errou_costas = bool(caso.get("gasta_costas") and any(x[0] == 340 and x[5].startswith(familia) for x in tem[-1].get("a", ())))
+    # quem levou um feitico que protege de outro (206) lancado logo depois nao leva o outro: Raio de Dor, 29/12
+    barra = {}
+    for lugar, e in enumerate(quer):
+        if e.op == 206 and e.quando == "ja" and e.res not in ("", e.fonte) and any(x[5] == e.fonte for x in tem[0].get(e.quem, ())):
+            barra.setdefault((e.quem, e.res), lugar)
     dano, cura, morre = collections.defaultdict(lambda: [0, 0]), collections.defaultdict(lambda: [0, 0]), set()
     for e in quer:
         if e.op == 13:
             morre.add((e.quem, e.quando))
     for lugar, e in enumerate(quer):
         olha = tem[:1] if e.quando == "ja" else tem[1:]
+        if e.quando == "ja" and barra.get((e.quem, e.fonte), lugar) < lugar:
+            if any(x[5] == e.fonte for x in tem[0].get(e.quem, ())):
+                erros.append(f"{e.quem} tem {e.fonte}, de que devia estar protegido")
+            continue
         if e.op in (12, 17) and e.dur == 0:
             n, lados = e.dado
             if e.op == 17 and e.p2:
@@ -452,8 +461,15 @@ def julgar(caso, saves):
         if not achados and e.quando == "golpe" and sem_golpe:
             falta.append(f"{e.quem}: efeito {e.op} de {e.fonte}: nenhum golpe acertou")
             continue
+        da_fonte = any(x[5] == e.fonte for g in olha for x in g.get(e.quem, ()))
+        if not achados and e.quando == "golpe" and da_fonte and e.salva:
+            falta.append(f"{e.quem}: efeito {e.op} de {e.fonte}: resistiu ao golpe")
+            continue
+        if not achados and e.quando == "golpe" and not da_fonte and any(x[0] == 340 and x[5].startswith(familia) for x in tem[-1].get("a", ())):  # a marca que nao se gasta (Golpe de mestre): o golpe que feriu foi comum
+            falta.append(f"{e.quem}: efeito {e.op} de {e.fonte}: o golpe pelas costas nao aconteceu")
+            continue
         if not achados:
-            curto = e.quando != "ja" and e.dur is not None and e.dur <= 5
+            curto = e.dur is not None and (e.dur <= 5 if e.quando != "ja" else e.dur <= 1 and da_fonte)
             (falta if curto else erros).append(f"{e.quem} sem o efeito {e.op} ({e.p1}, {e.p2}) de {e.fonte} [{e.quando}]")
             continue
         if e.quando == "aura" and (n := max(sum(x[0] == e.op and x[5] == e.fonte for x in g.get(e.quem, ())) for g in olha)) > sum((y.quem, y.op, y.fonte, y.quando) == (e.quem, e.op, e.fonte, "aura") for y in quer):
@@ -636,10 +652,10 @@ def sem_repetir(cs):
     for c in cs:
         nomes = {}
         troca = lambda n: nomes.setdefault(n, len(nomes))  # noqa: E731
-        # o 171 e o 172 contam como quando nao se liam: a numeracao dos lotes nao anda e os saves antigos continuam legiveis
+        # o 171, o 172, o que o 206 barra e o teste de resistencia contam como quando nao se liam: a numeracao dos lotes nao anda e os saves antigos continuam legiveis
         quer = [e for e in c["quer"] if e.op not in (DA, TIRA)]
         duvida = sorted({x.split(": ", 1)[-1] for x in c["duvida"] if "arma" not in x} | {f"efeito {e.op}" for e in c["quer"] if e.op in (DA, TIRA)})
-        chave = (c["nivel"], c["alvo"], c["area"], c["gasta"], c["pre"], c["proj"], tuple(e._replace(fonte=troca(e.fonte), res=e.res if e.op == 67 else bool(e.res)) for e in quer), tuple(duvida))
+        chave = (c["nivel"], c["alvo"], c["area"], c["gasta"], c["pre"], c["proj"], tuple(e._replace(fonte=troca(e.fonte), res=e.res if e.op == 67 else bool(e.res) and e.op != 206, salva=0) for e in quer), tuple(duvida))
         if not quer or chave not in vistos:
             out.append(c)
         vistos.add(chave)

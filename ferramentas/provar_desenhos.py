@@ -13,12 +13,13 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import desenhos_do_iwd as g  # noqa: E402
+import lugar_aberto as la  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_resistencias as q  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 E = p.r.eval_
-COLUNAS, LINHAS, LADO = (-450, -190, 70, 330), (-120, 120), 110
+COLUNAS, LINHAS, LADO = (-390, -180, 30, 240), (-120, 120), 100
 MOMENTOS = (0.25, 0.45, 0.6)  # espera antes de cada foto
 
 
@@ -60,6 +61,8 @@ def main():
     if not copia.name.startswith("_prova-"):
         sys.exit("so numa copia _prova-*")
     l = Leitor(copia)
+    if not la.conferir(l):
+        sys.exit("o lugar aberto da prova mudou: rode lugar_aberto.py e escolha outro")
     guarda = copia / "univo_eet/backup/2340"
     velhos = {x.stem.lower(): x.read_bytes() for x in guarda.iterdir() if x.suffix.lower() == ".spl"} if guarda.is_dir() else {}
     if not velhos:
@@ -79,7 +82,7 @@ def main():
                 cria.append(E(f'ActionOverride(Player1,CreateCreatureObjectOffset("{nome}",Player1,[{x + dx}.{y}]))'))
     for k, (n, _) in enumerate(lista):
         novos[f"uvda{k:03}.spl"], novos[f"uvdd{k:03}.spl"] = so_desenho(velhos[n]), so_desenho(l.ler(n, "spl"))
-    fases, passos = [(1500, ""), (300, " ".join(cria[:8])), (2500, " ".join(cria[8:]))], ""
+    fases, passos = la.fases(" ".join(cria[:8])) + [(2500, " ".join(cria[8:]))], la.VAZIA + " log:UVREF.fase.5[.] espera:2 foto:gente"
     for i in range(0, len(lista), 4):
         fases.append((3300, " ".join(E(f'ActionOverride("uvdc{c}{r}",ForceSpellRES("uvd{z}{i + c:03}","uvda{c}{r}"))') for c in range(len(lista[i:i + 4])) for r, z in enumerate("ad"))))
         passos += f" log:UVREF.fase.{len(fases)}[.]" + "".join(f" espera:{t} foto:d{i:03}{z}" for t, z in zip(MOMENTOS, "abc"))

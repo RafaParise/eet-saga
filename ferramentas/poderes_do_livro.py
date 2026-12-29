@@ -729,7 +729,7 @@ def esculturas(circulo):
     def opcoes(l):
         out = []
         for titulo, estado, serve in (("2 dados de dano a mais", ESCULPE_DADO, lambda x: struct.unpack_from("<H", x)[0] == 12 and x[28] > 0),
-                                      ("O dobro da duração", ESCULPE_TEMPO, lambda x: x[12] in (0, 10) and struct.unpack_from("<I", x, 14)[0] >= RODADA and struct.unpack_from("<H", x)[0] not in (50, 61, 139, 141, 142, 174, 215))):
+                                      ("O dobro da duração", ESCULPE_TEMPO, lambda x: x[12] in (0, 10) and struct.unpack_from("<I", x, 14)[0] >= RODADA and struct.unpack_from("<H", x)[0] not in (50, 61, 139, 140, 141, 142, 174, 215))):
             magias = []
             for m in do_circulo(l, "spwi", circulo):
                 b = l.ler(m.lower(), "spl")

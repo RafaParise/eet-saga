@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brilho_das_magias as g  # noqa: E402
+import lugar_aberto as la  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_brilho as pb  # noqa: E402
 import provar_resistencias as q  # noqa: E402
@@ -22,6 +23,7 @@ from lojas_itens import Leitor  # noqa: E402
 
 E, TEMPO = p.r.eval_, 9
 LUGARES = [(x, y) for y in (-130, 130) for x in (-320, -160, 0, 160, 320)]
+CASOS = [(x, 90) for x in (-320, -160, 0, 160, 320)]  # em fila, no mesmo pedaco da foto
 
 
 def lenta(d):
@@ -52,14 +54,16 @@ def main():
     if not copia.name.startswith("_prova-"):
         sys.exit("so numa copia _prova-*")
     l = Leitor(copia)
+    if not la.conferir(l):
+        sys.exit("o lugar aberto da prova mudou: rode lugar_aberto.py e escolha outro")
     molde = q.mm.alvo(q.mm.gm.Leitor(copia), "a")
     tab = g.tabela(l)
     um_de = {}
     for n, par in sorted(tab.items()):
         um_de.setdefault(par, n)
     novos = {f"uvbc{i}.cre": q.bicho(molde, f"uvbc{i}") for i in range(10)}
-    cria = " ".join(E(f'ActionOverride(Player1,CreateCreatureObjectOffset("uvbc{i}",Player1,[{x}.{y}]))') for i, (x, y) in enumerate(LUGARES))
-    fases, passos, fotos = [(1500, ""), (2500, cria)], "", []
+    cria = " ".join(E(f'ActionOverride(Player1,CreateCreatureObjectOffset("uvbc{i}",Player1,[{x}.{y}]))') for i, (x, y) in enumerate(LUGARES if modo == "pares" else CASOS))
+    fases, passos, fotos = la.fases(cria), la.VAZIA, []
     if modo == "pares":
         pares = sorted(um_de)
         novos |= {f"uvbp{i:02}.spl": lenta(l.ler(um_de[x], "spl")) for i, x in enumerate(pares)}
@@ -74,7 +78,7 @@ def main():
         novos["uvbdor.spl"] = q.magia([(12, 5, 0, 1, 0, 0)])
         fases += [(2000, " ".join(E(f'ActionOverride("uvbc{i}",ForceSpellRES("uvbp00",Myself))') for i in range(5))),
                   (9000, E('ActionOverride("uvbc3",ApplySpellRES("uvbdor",Myself))') + " " + E('ActionOverride("uvbc4",Kill(Myself))'))]
-        passos = " log:UVREF.fase.3[.] " + " espera:0.6 ".join(f"foto:c{k:02}" for k in range(12))
+        passos += " log:UVREF.fase.5[.] " + " espera:0.6 ".join(f"foto:c{k:02}" for k in range(12))
     fases.append((500, ""))
     sobra = [n for n in novos if (copia / "override" / n).exists()]
     if sobra:
@@ -89,7 +93,10 @@ def main():
     ruim = [x for a in saida[modo] for x in a if "nao veio" in x or "rror" in x]
     print(*ruim, sep="\n")
     achar = lambda n: next(iter(destino.rglob(f"{n}*.png")), None)  # noqa: E731
+    vazia, ocultos = achar("vazia"), []
     if modo == "pares":
+        ocultos = [f"{n}{z}: {r.split(' | ')[i]}" for n, r in fotos for z in "ab" if vazia and achar(n + z)
+                   for i in la.sumidos(vazia, achar(n + z), LUGARES[:len(r.split(" | "))])]
         faltam = [n + z for n, _ in fotos for z in "ab" if not achar(n + z)]
         for z in "ab":
             for parte in (0, 5):
@@ -98,17 +105,19 @@ def main():
                     junta(destino / f"pares-{z}{parte // 5}.png", *zip(*fs))
     else:
         fs = sorted(destino.rglob("c[0-9][0-9]*.png"))
+        ocultos = [f"{fs[0].name}: lugar {i}" for i in la.sumidos(vazia, fs[0], CASOS)] if vazia and fs else []
         faltam = [] if len(fs) == 12 else [f"{len(fs)} de 12"]
         ims = [Image.open(x).convert("RGB") for x in fs]
         if ims:
             w, h = ims[0].size
-            c = [i.crop((w // 2 - 420, h // 2 - 260, w // 2 + 420, h // 2 + 20)).resize((630, 210)) for i in ims]
+            c = [i.crop((w // 2 - 420, h // 2 - 120, w // 2 + 420, h // 2 + 160)).resize((630, 210)) for i in ims]
             W = Image.new("RGB", (1260, 210 * ((len(c) + 1) // 2)))
             for i, x in enumerate(c):
                 W.paste(x, (630 * (i % 2), 210 * (i // 2)))
             W.save(destino / "casos.png")
-    print("faltam fotos:", faltam)
-    return int(bool(ruim or faltam))
+    print("faltam fotos:", faltam + ([] if vazia else ["vazia"]))
+    print("conjurador que nao aparece:", ocultos)
+    return int(bool(ruim or faltam or ocultos or not vazia))
 
 
 if __name__ == "__main__":

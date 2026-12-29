@@ -500,6 +500,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2320: Ao conjurar, o elemento da magia (fogo, frio, raio, sagrado e outros) aparece por cima do brilho da escola
 - Componente 2330: Arma de arremesso usada de perto golpeia como outra arma de mão: o ataque a mais só vale no arremesso
 - Componente 2340: Quem recebe a magia, e o projétil dela, com o desenho do Icewind Dale
+- Componente 2350: Itens de teste, sem livro que os descreva, ficam fora do jogo
 
 # Por dentro do projeto
 
@@ -514,9 +515,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 344 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 184 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 185 componentes, um a um |
 
-Em números: 726 programas em Python e 2674 testes automáticos.
+Em números: 729 programas em Python e 2689 testes automáticos.
 
 ## Como o trabalho é conferido
 

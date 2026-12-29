@@ -1,0 +1,19 @@
+// so_de_depuracao.tph - P340, 29/12/2026, decisao do Rafael: item que nenhum livro descreve e que so a conversa de teste (bddebug) entrega fica fora do jogo.
+// Sao dois: godbow (arco curto de teste) e princess ("(temporario) Anel da Estoria"). A acao inteira vira NoAction(); o resto da conversa nao muda. Os .itm ficam: apagar nao muda nada e um save antigo pode ter um.
+// Conferidor: ferramentas/so_de_depuracao.py. Teste: test_so_de_depuracao.py. Rodar duas vezes da no mesmo.
+COPY_EXISTING ~bddebug.dlg~ ~override~
+  READ_LONG 0x28 uv_o
+  READ_LONG 0x2c uv_n
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    READ_LONG (uv_o + 8 * uv_i) uv_t
+    READ_LONG (uv_o + 8 * uv_i + 4) uv_c
+    PATCH_IF uv_c >= 10 BEGIN
+      READ_ASCII uv_t uv_acao (uv_c)
+      PATCH_IF (~%uv_acao%~ STRING_CONTAINS_REGEXP ~GiveItemCreate("\(godbow\|princess\)"~) = 0 BEGIN
+        FOR (uv_j = 0; uv_j < uv_c; ++uv_j) BEGIN WRITE_BYTE (uv_t + uv_j) 32 END
+        WRITE_ASCII uv_t ~NoAction()~
+        WRITE_LONG (uv_o + 8 * uv_i + 4) 10
+      END
+    END
+  END
+BUT_ONLY

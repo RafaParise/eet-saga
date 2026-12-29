@@ -422,3 +422,38 @@ def test_tirar_e_dar_de_novo_o_mesmo_poder_deixa_o_novo():
     assert j([tira, da], com_natos(UVDESAR=5)) == ([], [], 1)
     assert j([tira, da], com_natos())[0] == ["a nao recebeu UVDESAR"]
     assert j([da, tira], com_natos(UVDESAR=5))[0] == ["a continua com UVDESAR, que UVDESDAR devia tirar"]
+
+
+def test_quem_leva_o_feitico_que_protege_do_outro_nao_leva_o_outro():
+    """Raio de Dor: 9 e atordoa e protege do lado menor por 1 s; o lado menor so vem em quem resiste"""
+    E = lambda op, p1, dur, fonte, dado=(0, 0), res="": t.Efeito("c", op, p1, 0, dur, fonte, "ja", dado, res)  # noqa: E731
+    quer = [E(12, 9, 0, "UVIM08AR"), E(45, 0, 12, "UVIM08AR"), E(206, 0, 1, "UVIM08AR", res="UVIM08A"), E(12, 1, 0, "UVIM08A", (1, 4)), E(278, -2, 6, "UVIM08A")]
+    c = {"spl": "uvim08", "quer": quer, "vida": dict.fromkeys("abcde", 300)}
+    g = lambda v, *efs: [(k * 90, {"a": cre(300), "c": cre(v, *efs)}) for k in range(4)]  # noqa: E731
+    pego, menor = (45, 0, 0, 0, 12 * 15, "UVIM08AR"), (278, -2, 0, 0, 6 * 15, "UVIM08A")
+    erros, falta, _ = t.julgar(c, g(291, pego))
+    assert not erros and "sem o efeito 206" in falta[0]
+    assert t.julgar(c, g(281, pego))[0] == ["c perdeu 19, esperava de 9 a 9"]
+    assert any("devia estar protegido" in x for x in t.julgar(c, g(291, pego, menor))[0])
+    quer[:] = quer[3:] + quer[:3]  # o que veio antes da protecao vale
+    assert any("sem o efeito 278" in x for x in t.julgar(c, g(291, pego))[0])
+
+
+def test_golpe_marcado_que_nao_se_gasta_resistencia_e_golpe_comum():
+    """Golpe de mestre, 29/12: a marca fica sempre; o 206 na ficha diz que o golpe entrou"""
+    e = [t.Efeito("c", 39, 0, 0, 60, "UVTH06D", "golpe", (0, 0), "", 4), t.Efeito("c", 206, 0, 0, 7200, "UVTH06D", "golpe", (0, 0), "UVTH06D"), t.Efeito("a", 340, 0, 0, None, "UVTH06A", "ja", (0, 0), "PRAZO")]
+    c = {"spl": "uvth06a", "quer": e, "vida": dict.fromkeys("abcde", 300)}
+    marca, entrou = (340, 0, 0, 0, 99, "UVTH06A"), (206, 0, 0, 0, 7200 * 15, "UVTH06D")
+    g = lambda *efs: [(k * 90, {"a": cre(300, marca), "c": cre(v, *(efs if k else ()))}) for k, v in enumerate((300, 300, 269, 269))]  # noqa: E731
+    erros, falta, certos = t.julgar(c, g(entrou))
+    assert not erros and falta[0].endswith("resistiu ao golpe") and certos == 2 and t.veredito(erros, falta, certos) == "SEM PROVA"
+    erros, falta, _ = t.julgar(c, g())
+    assert not erros and all("costas nao aconteceu" in x for x in falta)
+    e[0] = e[0]._replace(salva=0)
+    assert any("sem o efeito 39" in x for x in t.julgar(c, g(entrou))[0])  # sem teste de resistencia nao ha desculpa
+
+
+def test_o_que_o_206_barra_e_a_resistencia_nao_mudam_a_numeracao():
+    """30 minutos de saves viram lixo se a lista de casos andar (29/12)"""
+    c = lambda s, res, salva: {"nivel": 9, "alvo": "c", "area": False, "gasta": False, "pre": (), "proj": 1, "duvida": [], "quer": [t.Efeito("c", 206, 0, 0, 1, s, "ja", (0, 0), res, salva)]}  # noqa: E731
+    assert t.sem_repetir([c("UVA", "UVB", 4), c("UVC", "", 0)])[1] == 1

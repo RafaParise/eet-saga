@@ -1636,6 +1636,13 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/brilho/brilho.tph~ @3
 INCLUDE ~univo_eet/brilho/brilho.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P340: item sem livro que so a conversa de teste entrega fica fora do jogo (decisao do Rafael, 29/12). Teste: test_so_de_depuracao.py
+BEGIN @1624 DESIGNATED 2350 LABEL ~univo_eet-so-de-depuracao~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/so_de_depuracao.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
