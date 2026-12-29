@@ -1485,6 +1485,13 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~k#rembha.spl~ @3
 INCLUDE ~univo_eet/lib/matador_no_trono.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P328: Silencio e Esconder-se com efeito proprio. So com a biblioteca pericias.so do lancador. Confere: pericias.py conferir JOGO sai 0.
+BEGIN @1593 DESIGNATED 2150 LABEL ~univo_eet-pericias-do-livro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/pericias.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 140 de 330 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 140 de 333 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -271,7 +271,7 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 - **Gestos:** varinha na mão, beber a poção, ler o pergaminho, frascos que voam iguais ao ícone P185 💡 P186 💡 P187 💡
 - **Raça e classe no corpo:** asas, chifres, olhos, escamas e auras P193 💡 P194 💡
 - **Luz e escuridão** valendo para cada raça P192 💡
-- **Escolhas que mudam o alinhamento**, com marca nas respostas P182 💡 P183 💡
+- **Escolhas que mudam o alinhamento**, com marca nas respostas P182 📋 P183 📋
 - **A mesma saga no celular:** retirada da lista P42 ➖
 - **Mais classes e feiticeiros dos livros**, o discípulo do dragão completo, monge e ladrões revistos P200 🔨 P201 💡 P202 💡 P203 💡 P204 💡
 - **Corpos à altura:** modelos para as classes novas, voo, o elemento visível no golpe, um corpo só por personagem e a equipe igual às fotografias P207 💡 P208 💡 P209 💡 P210 💡 P213 💡 P222 💡
@@ -449,9 +449,12 @@ Ainda sem lugar nas seções acima.
 - P325 🔨 Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam
 - P326 ✅ Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada
 - P327 📋 Junto das classes, reformular TODAS as habilidades passivas e perícias (skills) do jogo pelos manuais, livros e regras: os três casos que ele citou se fazem ao pé da letra e valem de modelo para tudo que é parecido
-- P328 📋 Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras
+- P328 🔨 Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras
 - P329 📋 Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais
 - P330 📋 Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo
+- P331 📋 Ser mau ou ter péssima reputação precisa ter vantagens de verdade (mais dinheiro, mais coisas, mais poder), sem sair sempre perdendo e sem depender de matar e pilhar todo mundo; tudo de fonte oficial, nada inventado
+- P332 📋 Ser mau ou ter péssima reputação não pode estragar o jogo: missões, história e companheiros continuam possíveis
+- P333 📋 Atitudes, e não só conversas, mudam o alinhamento para bom, neutro ou mau (matar inocente, roubar, ajudar, trair)
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -466,6 +469,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2120: Estilos de luta do livro: duas mãos mais rápida com 1 ponto, ambidestro com 2 pontos em duas armas, e o texto das perícias certo
 - Componente 2130: O sacerdote de Mask tem a perícia de achar e desarmar armadilhas do livro: 15% por nível, no máximo 95%
 - Componente 2140: Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save
+- Componente 2150: Perícias do livro: Mover-se em Silêncio e Esconder-se nas Sombras têm cada uma o seu efeito
 
 # Por dentro do projeto
 
@@ -479,10 +483,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 330 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 164 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 333 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 165 componentes, um a um |
 
-Em números: 640 programas em Python e 2262 testes automáticos.
+Em números: 642 programas em Python e 2269 testes automáticos.
 
 ## Como o trabalho é conferido
 

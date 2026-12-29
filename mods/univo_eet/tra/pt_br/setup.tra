@@ -840,3 +840,8 @@ Cada Achar Armadilhas dá cinco tentativas, enquanto a revelação durar.~
 @1590 = ~O sacerdote de Mask tem a perícia de achar e desarmar armadilhas do livro: 15% por nível, no máximo 95%~
 @1591 = ~- +15% por nível em Encontrar Armadilhas, até +95%, mais os ajustes de raça e Destreza: é a chance de desarmar a armadilha mecânica que ele revelou por magia, pergaminho ou item. Os outros sacerdotes têm 10% mais 3% por nível, no máximo 60%.~
 @1592 = ~Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save~
+@1593 = ~Perícias do livro: Mover-se em Silêncio e Esconder-se nas Sombras têm cada uma o seu efeito~
+@1594 = ~Surpreendido~
+@1595 = ~MOVER-SE EM SILÊNCIO: É a chance de andar escondido sem ser notado, mesmo em lugar claro. Quem se escondeu e andou é testado por esta perícia a cada três rodadas. Ela também decide o primeiro golpe de quem está escondido: se der certo, a vítima que não estava lutando é surpreendida. Perde uma rodada e o bônus de Destreza na Classe de Armadura. Quem enxerga o invisível não é surpreendido.~
+@1596 = ~ESCONDER-SE NAS SOMBRAS: É a chance de desaparecer nas sombras ou em outro esconderijo: arbustos, cortinas, fendas. Só dá certo sem inimigo à vista, e quanto mais claro o lugar, menor a chance. Quem fica parado é testado de novo por esta perícia a cada três rodadas. Quem anda depende de Mover-se em Silêncio.~
+@1597 = ~FURTIVIDADE: O mateiro usa Esconder-se nas Sombras para desaparecer e para ficar escondido enquanto está parado, e Mover-se em Silêncio para andar sem ser notado. Se o primeiro golpe de quem está escondido passar em Mover-se em Silêncio, a vítima que não estava lutando é surpreendida. Perde uma rodada e o bônus de Destreza na Classe de Armadura.~

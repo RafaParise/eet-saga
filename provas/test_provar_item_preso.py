@@ -4,7 +4,7 @@ import provar_item_preso as f
 def certo():
     e, p = "SHLD05", f.PEDRA
     dois = {21: f.ANTIGO}
-    return {"comprou": ({21: e, 22: p}, dois, set()), "vestiu": ({2: e, 22: p}, dois, set()), "tirou": ({21: e, 22: p}, dois, set()), "largou": ({}, dois, {e, p}), "controle": ({}, dois, {e, p})}
+    return {"comprou": ({21: e, 22: p}, dois, set()), "vestiu": ({2: e, 22: p}, dois, set()), "tirou": ({21: e, 22: p}, dois, set()), "largou": ({}, dois, {e, p})}
 
 
 def test_certo():
@@ -24,6 +24,6 @@ def test_defeitos():
 
 def test_controle_que_sai_nao_prova_nada():
     r = certo()
-    r["controle"] = ({}, {}, set())
+    r["largou"] = (r["largou"][0], {}, r["largou"][2])
     assert f.comparar(r, set())[0] == 2
     assert f.comparar({}, set())[0] == 2

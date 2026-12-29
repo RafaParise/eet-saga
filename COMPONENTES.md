@@ -180,3 +180,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2120 | Estilos de luta do livro: duas mãos mais rápida com 1 ponto, ambidestro com 2 pontos em duas armas, e o texto das perícias certo |
 | 2130 | O sacerdote de Mask tem a perícia de achar e desarmar armadilhas do livro: 15% por nível, no máximo 95% |
 | 2140 | Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save |
+| 2150 | Perícias do livro: Mover-se em Silêncio e Esconder-se nas Sombras têm cada uma o seu efeito |

@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P328: biblioteca das perícias e componente 2150 (falta a partida); P331 a P333 registrados, P182 e P183 de volta
+- Perícias P327 a P330: conta do motor lida no executável, regras dos livros e desenho da biblioteca; leva inteira montando
+- Fala das perícias e passivas registrada (P327 a P330)
 - Pedidos novos: reforma de todas as perícias e passivas; silêncio, busca por classe e punga em combate
 - P195: a missão da espada de Durlag não existe no jogo, falta conteúdo
 - Fichas dos seis guerreiros (23 de 60); ouro do Luth

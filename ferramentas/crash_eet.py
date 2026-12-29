@@ -185,8 +185,14 @@ def com_convidados(pasta):
     except Exception as e:  # noqa: BLE001
         print(f"sem o desarme por magia: {e}")
         so2 = None
-    if so or so2:
-        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2) if x)
+    try:  # P328: as pericias do livro, so com o componente 2150
+        import pericias
+        so3 = pericias.compilar() if (Path(pasta) / "override" / pericias.MARCA).is_file() and pericias.convidados.serve(pasta) else None
+    except Exception as e:  # noqa: BLE001
+        print(f"sem as pericias do livro: {e}")
+        so3 = None
+    if so or so2 or so3:
+        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3) if x)
     return amb
 
 

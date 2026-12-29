@@ -1,0 +1,25 @@
+// pericias.tph - P328 (Rafael, 29/12): Mover-se em Silencio e Esconder-se nas Sombras deixam de ser a mesma pericia.
+// Quem age e a biblioteca pericias.so (ferramentas/pericias/pericias.c), que o lancador poe no jogo quando acha uvsurpr0.spl. Confere: pericias.py conferir JOGO sai 0.
+// A surpresa do livro (Player's Handbook, efeitos da surpresa): uma rodada perdida e nada do bonus de Destreza na armadura. uvsurpr0 a 6 = o bonus que a vitima perde.
+OUTER_FOR (uv_k = 0; uv_k < 7; ++uv_k) BEGIN
+  CREATE SPL ~uvsurpr%uv_k%~
+    WRITE_SHORT 0x1c 4 // inata
+    WRITE_LONG 0x34 1
+    INSERT_BYTES 0x72 0x28 // a habilidade: inata, num alvo vivo, alcance 30, nivel 1, sem projetil
+    WRITE_LONG 0x64 0x72 WRITE_SHORT 0x68 1 WRITE_LONG 0x6a 0x9a
+    WRITE_BYTE 0x72 1 WRITE_SHORT 0x74 4 WRITE_BYTE 0x7e 1 WRITE_BYTE 0x7f 1 WRITE_SHORT 0x80 30 WRITE_SHORT 0x82 1 WRITE_SHORT 0x98 1
+    // ataques 0, parado e sem magia, inata nem item: a vitima nao fica indefesa, porque o livro nao a deixa indefesa
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 2 timing = 1 probability1 = 100 STR_VAR resource = EVAL ~uvsurpr%uv_k%~ END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 1 target = 2 parameter1 = 0 parameter2 = 1 duration = 6 probability1 = 100 END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 126 target = 2 parameter1 = 0 parameter2 = 1 duration = 6 probability1 = 100 END
+    PATCH_FOR_EACH uv_t IN 0 1 2 BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 145 target = 2 parameter2 = uv_t duration = 6 probability1 = 100 END
+    END
+    PATCH_IF uv_k > 0 BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 0 target = 2 parameter1 = 0 - uv_k parameter2 = 0 duration = 6 probability1 = 100 END
+    END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 139 target = 2 parameter1 = RESOLVE_STR_REF (@1594) timing = 1 probability1 = 100 END
+END
+ACTION_FOR_EACH uv_s IN 9600 224332 BEGIN STRING_SET_EVALUATE uv_s @1595 END
+ACTION_FOR_EACH uv_s IN 9601 224334 BEGIN STRING_SET_EVALUATE uv_s @1596 END
+ACTION_FOR_EACH uv_s IN 34143 224337 BEGIN STRING_SET_EVALUATE uv_s @1597 END

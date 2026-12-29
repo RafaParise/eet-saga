@@ -19,7 +19,7 @@ import provar_arma_proibida as ap_  # noqa: E402
 E, EU, v, cp, p, pn = a.E, a.EU, a.v, a.cp, a.p, a.pn
 LOJA, ANTIGO, PEDRA, ESCUDO, MOCHILA = "11deird", "SHLD18", "ZMISC16", 2, ap_.MOCHILA
 GRANDES = {"SHLD05", "SHLD15", "SHLD16"}
-PARADAS = ("comprou", "vestiu", "tirou", "largou", "controle")
+PARADAS = ("comprou", "vestiu", "tirou", "largou")  # o jogo so guarda 4 saves rapidos: o controle vai no mesmo save do largou
 
 
 def leva(de, para):
@@ -30,15 +30,15 @@ def fases(nome):
     salva = E("SaveGame(1)")
     fs = [(1500, "C:CreateCreature('ribald') " + E("GiveGoldForce(400000)")), (900, "Infinity_OnPortraitLClick(1)"), (4500, E(f'ActionOverride("ribald",StartStore("{LOJA}","{EU}"))')),
           (1500, f"uvMarcaCurta([[{nome}]])"), (1500, "uvLog('marcou.')"), (1500, "if store and store.storeItems then storeScreen:OnBuyItemButtonClick() end"), (6000, "uvLog('fechar.')"), (4000, salva)]
-    for x in PARADAS[1:]:
-        fs += [(1000, "e:SelectEngine(inventoryScreen)"), (1500, f"Infinity_OnPortraitLClick({2 if x == 'controle' else 1})"), (9000, f"uvLog('{x}.')"), (1500, "e:SelectEngine(worldScreen)"), (4000, salva)]
+    for x in (*PARADAS[1:3], "controle", "largou"):
+        fs += [(1000, "e:SelectEngine(inventoryScreen)"), (1500, f"Infinity_OnPortraitLClick({2 if x == 'controle' else 1})"), (9000, f"uvLog('{x}.')"), (1500, "e:SelectEngine(worldScreen)"), *([(4000, salva)] if x != "controle" else [])]
     return fs + [(500, "uvLog('fim.')")]
 
 
 def passos():
     faz = {"vestiu": leva("group0", "shield"), "tirou": leva("shield", "group0"), "largou": leva("group0", "ground0") + leva("group1", "ground1"), "controle": leva("group0", "ground2")}
     t = f"log:UVREF.marcou[.] foto:loja log:UVREF.fechar[.] foto:comprou clique:{cp.PRONTO} "
-    return t + "".join(f"log:UVREF.{x}[.] espera:1 {faz[x]}foto:{x} " for x in PARADAS[1:]) + "log:UVREF.fim[.] espera:2 saves:s0,5"
+    return t + "".join(f"log:UVREF.{x}[.] espera:1 {faz[x]}foto:{x} " for x in (*PARADAS[1:3], "controle", "largou")) + "log:UVREF.fim[.] espera:2 saves:s0,4"
 
 
 def comparar(lidos, na_loja):
@@ -54,7 +54,7 @@ def comparar(lidos, na_loja):
     ruim += [f"{novo} nao sai do braco"] if ESCUDO in eu["tirou"] or novo not in eu["tirou"].values() else []
     ruim += [f"{i} nao se larga" for i in (novo, PEDRA) if i in eu["largou"].values()]
     ruim += [f"{i} largado, mas nao esta no chao" for i in (novo, PEDRA) if i not in eu["largou"].values() and i not in lidos["largou"][2]]
-    if ANTIGO not in lidos["controle"][1].values():
+    if ANTIGO not in lidos["largou"][1].values():
         return 2, ruim + [f"SEM PROVA: o controle ({ANTIGO}) saiu da mochila; o mouse da prova larga ate item preso"]
     return int(bool(ruim)), ruim or [f"{novo} comprado, vestido, tirado e largado; {PEDRA} largada; o antigo {ANTIGO} ficou preso, como se esperava"]
 
