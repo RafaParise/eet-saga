@@ -9,6 +9,11 @@
  *   - na conferencia de quem andou: Silencio, e a claridade nao conta;
  *   - no primeiro golpe de quem se escondeu: 1d100 contra o Silencio. Passou, a vitima que nao estava lutando e surpreendida: magia uvsurpr0 a 6, o numero
  *     e o bonus de Destreza que ela perde na armadura (Player's Handbook, efeitos da surpresa e tabela 2). Quem ve o invisivel nao se surpreende.
+ * P329. O motor acha a armadilha quando a pericia iguala a dificuldade, sem dado, e pula a dificuldade 100. Aqui, so durante a busca, as que a classe nao acha valem 100:
+ *   - ladrao e as mistas dele: todas, como sempre;
+ *   - monge: so as mecanicas (Search, regras abertas da 3a edicao: so o ladrao acha a de dificuldade acima de 20, e toda magica passa disso);
+ *   - xama: so as magicas, porque os espiritos do lugar contam o que se fez ali (Spells & Magic, Shaman), com a pericia que ele ja tem para as ilusoes, no mesmo botao.
+ *   Magica ou mecanica: override/uvarmad.txt (armadilhas.py). Sem ficha, o monge acha como antes e o xama nao acha.
  * UtilRandInt (0x5a7b80) fica intacta: a prova do nucleo engancha ali. UVPERICIAS_LOG=arquivo anota cada decisao; UVPERICIAS_DADO="90 10": os d100 seguidos (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -38,6 +43,14 @@ static uintptr_t base;
 #define ATRIB(s) ((s) + (EM(int, (s) + 0x4e8c) ? 0x1120 : 0x1dc0)) /* a mesma escolha que o motor faz */
 #define SILENCIO(s) EM(short, ATRIB(s) + 0x38)
 #define SOMBRAS(s) EM(int, ATRIB(s) + 0x74)
+#define ACHAR(s) EM(short, ATRIB(s) + 0x3a)
+#define ILUSOES(s) EM(int, ATRIB(s) + 0x78)
+#define CLASSE(s) EM(unsigned char, (s) + 0x3b)
+#define MONGE 20
+#define XAMA 21
+#define AREA(o) EM(char *, (o) + 0x18)
+#define NOME(o) EM(char *, (o) + 0x30)
+#define getshare F(unsigned char, 0x2d9fe0, int, char **, int)
 #define DESTREZA(s) EM(short, ATRIB(s) + 0x56)
 #define INVISIVEL(s) (EM(int, ATRIB(s)) & 0x10)
 #define MODO(s) EM(unsigned char, (s) + 0x3a11) /* 2 busca, 3 furtividade */
@@ -101,8 +114,68 @@ static int esconde_novo(char *s) {
     return r;
 }
 
+struct no { struct no *prox, *ant; intptr_t dado; };
+static struct { char area[9], nome[33], tipo; } arms[2048];
+static int narm = -1;
+
+static void le_tabela(void) {
+    char l[160];
+    FILE *f = fopen("override/uvarmad.txt", "r");
+    narm = 0;
+    if (!f) return;
+    while (narm < 2048 && fgets(l, sizeof l, f)) /* a 1a linha, das falas, nao tem a letra do tipo */
+        if (sscanf(l, "%8[^\t]\t%32[^\t]\t%c", arms[narm].area, arms[narm].nome, &arms[narm].tipo) == 3 && strchr("mg", arms[narm].tipo)) narm++;
+    fclose(f);
+}
+
+static char tipo_da(char *o) { /* m, g ou 0 */
+    char area[9] = {0};
+    if (!NOME(o)) return 0;
+    memcpy(area, AREA(o) + 0x204, 8);
+    for (int i = 0; i < narm; i++)
+        if (!strcasecmp(arms[i].area, area) && !strcasecmp(arms[i].nome, NOME(o))) return arms[i].tipo;
+    return 0;
+}
+
+/* a marca de armada; 4 bytes antes vem a dificuldade de achar e 2 depois a marca de achada (chao, bau e porta, lidos no proprio CheckModal) */
+static unsigned short *marca(char *o) {
+    int t = EM(unsigned char, o + 8);
+    return (unsigned short *)(t == 0x41 ? o + 0x5c0 : t == 0x11 ? o + 0x964 : t == 0x21 ? o + 0x648 : 0);
+}
+
 static void (*confere_velho)(char *);
+static void busca(char *s) {
+    static const int LISTAS[3] = {0xc30, 0xc68, 0xca0};
+    static struct { unsigned short *onde, era; char *o; } troca[1024];
+    int n = 0, xama = CLASSE(s) == XAMA, fora = 0, vistas = 0;
+    if (narm < 0) le_tabela();
+    for (int k = 0; k < 3; k++)
+        for (struct no *e = EM(struct no *, AREA(s) + LISTAS[k] + 8); e && n < 1024; e = e->prox) {
+            char *o = 0;
+            if (getshare((int)e->dado, &o, 0) || !o || AREA(o) != AREA(s)) continue;
+            unsigned short *m = marca(o);
+            if (!m || !m[0] || m[1] || m[-2] == 100) continue;
+            char t = tipo_da(o);
+            if (xama ? t == 'g' : t != 'g') vistas++, troca[n].onde = 0; /* fica na lista so para o registro */
+            else troca[n].onde = m - 2, troca[n].era = m[-2], m[-2] = 100, fora++;
+            troca[n++].o = o;
+        }
+    short antes = ACHAR(s);
+    if (xama && ILUSOES(s) > antes) ACHAR(s) = (short)ILUSOES(s);
+    anota("busca", s, ACHAR(s), vistas * 1000 + fora);
+    confere_velho(s);
+    ACHAR(s) = antes;
+    for (int i = 0; i < n; i++) {
+        if (troca[i].onde) *troca[i].onde = troca[i].era;
+        else if (marca(troca[i].o)[1]) anota(tipo_da(troca[i].o) == 'g' ? "achou-magica" : "achou-mecanica", s, marca(troca[i].o)[-2], ID_DE(troca[i].o));
+    }
+}
+
 static void confere_novo(char *s) {
+    if (MODO(s) == 2 && (CLASSE(s) == MONGE || CLASSE(s) == XAMA) && AREA(s) && RELOGIO(s) % 100 == (unsigned)ID_DE(s) % 100) {
+        busca(s);
+        return;
+    }
     if (MODO(s) != 3) {
         confere_velho(s);
         return;

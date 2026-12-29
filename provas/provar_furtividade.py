@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""provar_furtividade.py - P328 (EET), numa COPIA: quanto valem Esconder-se e Silencio no MOTOR, contados dado a dado? (univo-core, 29/12/2026)
+
+Cinco ladroes iguais (mesma ficha, humano, Destreza 15, sem item), no mesmo lugar e na mesma hora; so as duas pericias mudam. Uma criatura neutra
+manda esconder quem nao esta escondido e manda dois deles andar enquanto escondidos. contar_furtividade.c anota cada dado, sem mudar nenhum.
+  uvt0 Silencio 80 e Esconder-se 20, parado     uvt1 o mesmo, andando
+  uvt2 Silencio 20 e Esconder-se 80, parado     uvt3 o mesmo, andando      uvt4 os dois em 20: o CONTROLE, que tem de sair diferente dos outros
+Conta a parte o ato de esconder e a conferencia de quem ja esta escondido. O desfecho e o modo na jogada SEGUINTE da pessoa, comparado com a conta de cada dado.
+  --regra motor (o de fabrica): (Silencio + Esconder-se) / 2, menos a claridade
+  --regra livro (com a biblioteca pericias.so da EET): no ato e parado, Esconder-se menos a claridade; andando, Silencio, sem claridade
+Uso: python3 provar_furtividade.py COPIA DESTINO [--regra motor|livro] [--quantas 200] [--segundos 900] [--quadros 120] [--so-comparar]
+Saida 0 = como a regra; 1 = o motor fez outra coisa; 2 = falta prova.
+"""
+import argparse
+import math
+import os
+import struct
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+CASOS = {"uvt0": (80, 20, False), "uvt1": (80, 20, True), "uvt2": (20, 80, False), "uvt3": (20, 80, True), "uvt4": (20, 20, False)}  # Silencio, Esconder-se, anda?
+RACA = (10, 5)  # o que o humano soma as duas (SKILLRAC.2DA); Destreza 15 nao soma nada
+LADOS = ("1000.600", "1200.600")
+SIGMAS = 3
+DIFERE = 5  # rodada em que o andante nao saiu do lugar, no maximo, por cento
+
+
+def ler(texto):
+    """({nome: [jogada]}, entrou?). jogada = dict com o que valia na hora do dado"""
+    out, entrou = {}, False
+    for linha in texto.splitlines():
+        c = linha.split()
+        if c == ["entrou"]:
+            entrou = True
+        elif len(c) == 11 and c[0] in ("ato", "confere"):
+            j = dict(zip(("x", "y", "claridade", "silencio", "sombras", "sorte", "modo", "dado", "relogio"), map(int, c[2:])), tipo=c[0])
+            out.setdefault(c[1].lower(), []).append(j)
+    return out, entrou
+
+
+def chance(j, anda, regra):
+    """o numero contra o qual o d100 joga"""
+    if regra == "motor":
+        return (j["silencio"] + j["sombras"]) // 2 * (100 - j["claridade"]) // 100
+    if j["tipo"] == "confere" and anda:
+        return j["silencio"]
+    return j["sombras"] * (100 - j["claridade"]) // 100
+
+
+def medir(js, anda, regra):
+    """{tipo: numeros}. A ultima jogada nao tem desfecho; conferencia fora do modo 3 nao e furtividade"""
+    out = {}
+    for tipo in ("ato", "confere"):
+        pares = [(a, b) for a, b in zip(js, js[1:]) if a["tipo"] == tipo and (tipo == "ato" or a["modo"] == 3)]
+        n = len(pares)
+        certas = [chance(a, anda, regra) for a, _ in pares]
+        passou = [b["modo"] == 3 for _, b in pares]
+        out[tipo] = {"n": n, "passou": sum(passou), "taxa": 100 * sum(passou) / n if n else 0, "esperada": sum(min(max(c, 0), 99) for c in certas) / n if n else 0,
+                     "fora_da_conta": sum(p != (a["dado"] < 100 and c >= a["dado"]) for (a, _), c, p in zip(pares, certas, passou)),
+                     "claridade": (min(a["claridade"] for a, _ in pares), max(a["claridade"] for a, _ in pares)) if n else (0, 0),
+                     "mexeu": sum((a["x"], a["y"]) != (b["x"], b["y"]) for a, b in zip(js, js[1:]) if b["tipo"] == tipo and (tipo == "ato" or b["modo"] == 3))}
+    return out
+
+
+def margem(p, n):
+    return 100 * math.sqrt(max(p, 1) / 100 * (1 - min(p, 99) / 100) / n) if n else 100
+
+
+def julgar(texto, regra, quantas):
+    """[(True certo, False errado, None falta prova; o que diz)]"""
+    gente, entrou = ler(texto)
+    if not entrou:
+        yield None, "o contador nao entrou no jogo"
+        return
+    taxas = {}
+    for nome, (silencio, sombras, anda) in CASOS.items():
+        js = gente.get(nome, [])
+        quem = f"{nome} Silencio {silencio}, Esconder-se {sombras}, {'andando' if anda else 'parado'}"
+        errado = {(j["silencio"], j["sombras"], j["sorte"]) for j in js} - {(silencio, sombras, 0)}
+        if errado or not js:
+            yield None, f"{quem}: ficha com {sorted(errado)[:3]} (Silencio, Esconder-se, sorte)" if js else f"{quem}: nenhum dado"
+            continue
+        for tipo, m in medir(js, anda, regra).items():
+            taxas[nome, tipo] = m
+            erro = margem(m["esperada"], m["n"])
+            diz = (f"{quem}, {'ato de esconder' if tipo == 'ato' else 'continuar escondido'}: {m['taxa']:.1f}% ({m['passou']} de {m['n']}), esperado {m['esperada']:.1f}% (erro {erro:.1f}), "
+                   f"claridade {m['claridade'][0]} a {m['claridade'][1]}, mudou de lugar em {m['mexeu']}, fora da conta {m['fora_da_conta']}")
+            if m["n"] < quantas:
+                yield None, diz + f": faltam {quantas - m['n']}"
+            elif tipo == "confere" and (m["mexeu"] < m["n"] * (100 - DIFERE) / 100 if anda else m["mexeu"] > m["n"] * DIFERE / 100):
+                yield None, diz + (": nao andou" if anda else ": nao ficou parado")
+            else:
+                yield m["fora_da_conta"] <= m["n"] / 100 and abs(m["taxa"] - m["esperada"]) <= SIGMAS * erro, diz
+    if regra == "motor":
+        a, b = taxas.get(("uvt0", "confere")), taxas.get(("uvt4", "confere"))
+        if a and b and min(a["n"], b["n"]) >= quantas:
+            yield (True if a["taxa"] - b["taxa"] > SIGMAS * math.hypot(margem(a["taxa"], a["n"]), margem(b["taxa"], b["n"])) else None), \
+                f"controle: {b['taxa']:.1f}% contra {a['taxa']:.1f}%: o contador enxerga pericia menor"
+
+
+def ladrao(ficha, silencio, sombras):
+    b = bytearray(ficha)
+    struct.pack_into("<I", b, 0x10, struct.unpack_from("<I", b, 0x10)[0] & ~0x1F8)  # sem marca de classe dupla
+    struct.pack_into("<I", b, 0x18, 160000)
+    struct.pack_into("<HH", b, 0x24, 400, 400)
+    struct.pack_into("<I", b, 0x244, 0x40000000)
+    b[0x234:0x237] = bytes((10, 1, 1))
+    b[0x272], b[0x273], b[0x23D] = 1, 4, 15
+    b[0x68], b[0x45] = silencio - RACA[0], sombras - RACA[1]
+    for o in range(0x248, 0x270, 8):
+        b[o:o + 8] = b"NONE".ljust(8, b"\0")
+    struct.pack_into("<I", b, 0x2C8, 0)  # nenhum efeito, nenhum item
+    struct.pack_into("<I", b, 0x2C0, 0)
+    slots, = struct.unpack_from("<I", b, 0x2B8)
+    b[slots:slots + 76] = b"\xff" * 76
+    return bytes(b)
+
+
+def roteiro(bloco):
+    t = ""
+    for n, (_, _, anda) in CASOS.items():
+        n = n.upper()
+        t += bloco(['Global("UVQPRON","GLOBAL",1)', f'!ModalStateObject("{n}",STEALTH)', f'ObjectActionListEmpty("{n}")'], [f'ActionOverride("{n}",Hide())'])
+        if anda:
+            t += bloco(['Global("UVQPRON","GLOBAL",1)', f'ModalStateObject("{n}",STEALTH)', f'ObjectActionListEmpty("{n}")'], [f'ActionOverride("{n}",MoveToPoint([{x}]))' for x in LADOS])
+    return t
+
+
+def biblioteca(convidados):
+    so = Path.home() / ".cache/nucleo-medidas/contar_furtividade.so"
+    if not convidados.compilar(so, AQUI / "contar_furtividade.c"):
+        sys.exit("sem gcc")
+    return so
+
+
+def jogar(copia, destino, segundos, quadros):
+    import provar_talentos_dados as d
+    import provas_da_final
+    import convidados
+    if not copia.name.startswith("_prova"):
+        sys.exit("so em copia _prova-*")
+    v, p, over = d.v, d.p, copia / "override"
+    arq = {"uvqleit.cre": d.pt.bicho(d.mm.alvo(d.mm.gm.Leitor(copia), "a"), "uvqleit", ficha=dict(zip(range(0x248, 0x24E), b"UVQLER"))),
+           "uvqler.bcs": d.compilar(copia, lambda: roteiro(d.g.bloco))}
+    if [n for n in arq if (over / n).exists()]:
+        sys.exit("a copia ja tem o elenco desta prova: tirar antes")
+    destino.mkdir(parents=True, exist_ok=True)
+    base = destino / "base"
+    d.r.shutil.rmtree(base, ignore_errors=True)
+    d.r.shutil.copytree(p.BASE, base)
+    reg, ficha = next(x for x in v.criados(v.gam_de(Path.home() / ".cache/eet-p89-seis/000000007-Seis").read_bytes()) if x[1][0x273] == 9)
+    gam = v.gam_de(base)
+    gam.write_bytes(v.montar(d.mm.forte(gam.read_bytes()), [(reg, ladrao(ficha, s, e)) for s, e, _ in CASOS.values()]))
+    log = destino / "dados.txt"
+    log.unlink(missing_ok=True)
+    amb = provas_da_final.ambiente(copia)
+    os.environ.update(UVFURTO_LOG=str(log), UVABRIU_SO=" ".join(x for x in (amb.get("UVABRIU_SO"), str(biblioteca(convidados))) if x))
+    E = d.E
+    fases = [(800, "uvLog('comeca')"), (2500, E('ActionOverride(Player1,CreateCreature("uvqleit",[1110.700],0))')), (1500, E('SetGlobal("UVQPRON","GLOBAL",1)')), (1000 * segundos, "uvLog('contando')"), (400, "uvLog('fim')")]
+    try:
+        for n, b in arq.items():
+            (over / n).write_bytes(b)
+        for y in p.rodar(copia, destino, {"furto": fases}, {"furto": f"log:UVREF.contando espera:20 foto:cedo espera:{max(segundos - 25, 1)} foto:tarde log:UVREF.fim"}, base=base, juntos=1,
+                         ini=(f"Maximum Frame Rate={quadros}",), prazo=segundos + 400)["furto"]:
+            if y.startswith(("ERRO", "nao")):
+                print(y)
+    finally:
+        for n in arq:
+            (over / n).unlink(missing_ok=True)
+
+
+def main(argv=None):
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("copia", type=Path)
+    a.add_argument("destino", type=Path)
+    a.add_argument("--regra", choices=("motor", "livro"), default="motor")
+    a.add_argument("--quantas", type=int, default=200)
+    a.add_argument("--segundos", type=int, default=900)
+    a.add_argument("--quadros", type=int, default=120)
+    a.add_argument("--so-comparar", action="store_true")
+    a = a.parse_args(argv)
+    if not a.so_comparar:
+        jogar(a.copia.resolve(), a.destino.resolve(), a.segundos, a.quadros)
+    log = a.destino / "dados.txt"
+    texto = log.read_text(errors="replace") if log.is_file() else ""
+    r = [j["relogio"] for js in ler(texto)[0].values() for j in js]
+    print(f"{len(r)} dados em {max(r) - min(r) if r else 0} passos do jogo")
+    pior = 0
+    for ok, diz in julgar(texto, a.regra, a.quantas):
+        print({True: "certo ", False: "ERRADO", None: "FALTA "}[ok], diz)
+        pior = max(pior, {True: 0, None: 1, False: 2}[ok])
+    return (0, 2, 1)[pior]
+
+
+if __name__ == "__main__":
+    sys.exit(main())

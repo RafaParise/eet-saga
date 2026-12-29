@@ -64,8 +64,8 @@ local fs = {{{corpo}}}
 local function anda(n) for _ = 1, n do local f = fs[uvN] uvN = uvN + 1 if f then f() end end end
 anda(4) assert(table.concat(saiu, ',') == 'comeca,armou') sabe = 1 uvFala() anda(2) assert(table.concat(saiu, ',', 3) == 'fala 1,volta 1')
 assert(armou[1]:find('CHAPTER_BREAK_0') and armou[2]:find('CDOpeningCut","ID1006",0'))
-anda(5) assert(#saiu == 4 and #armou == 2)  -- o save ainda nao entrou: nao arma
-sabe = 0 anda(1) assert(#armou == 4) sabe = 1 anda(4) assert(#saiu == 5)
+anda(5) assert(#saiu == 4 and #armou == 3)  -- o save ainda nao entrou: nao arma
+sabe = 0 anda(1) assert(#armou == 6) sabe = 1 anda(4) assert(#saiu == 5)
 uvFala() anda(3) assert(table.concat(saiu, ',', 6) == 'fala 2,volta 2,fim')
 local agora, foi = 0, nil
 function Infinity_GetClockTicks() return agora end
@@ -121,3 +121,57 @@ def test_base_que_nao_e_save_na_id1006_nem_abre_o_jogo(tmp_path):
     for base in (tmp_path, outra):
         r = subprocess.run([sys.executable, str(Path(__file__).with_name("provar_cena_chegada.py")), str(tmp_path / "copia"), str(tmp_path / "d"), "--base", str(base)], capture_output=True, text=True)
         assert r.returncode == 1 and "nao e um save na ID1006" in r.stderr, r.stderr
+
+
+def test_a_cena_perdida_e_a_que_a_area_marcou_e_nem_comecou():
+    arma, area, cena = "UVREF armou\n", "m_sGlobalName=CHAPTER_BREAK_0,m_nValue=0\nm_sGlobalName=CHAPTER_BREAK_0,m_nValue=1\n", "m_sGlobalName=6005_LICH_SPAWN,m_nValue=1\n"
+    assert c.cena_perdida(arma + area + cena + arma + area) == 2
+    assert c.cena_perdida(arma + area + cena) == 0
+    assert c.cena_perdida(arma) == 0  # o texto do capitulo nem passou: outra coisa
+    assert c.cena_perdida("") == 0
+
+
+def test_o_registro_guardado_da_trava_e_uma_cena_perdida():
+    log = Path.home() / ".cache/eet-p50/chegada-cand/sem-1a-travou-na-3a/jogo.log"
+    if not log.is_file():
+        pytest.skip("sem o registro de 26/12")
+    assert c.cena_perdida(log.read_text(errors="replace")) == 3
+
+
+@pytest.mark.skipif(not (JOGO / "override").is_dir() or "A cena que nao comeca" not in c.TPH.read_text(encoding="utf-8"), reason="sem a copia, ou a proposta (UVCHEGA_TPH) fora da fonte")
+def test_quem_marca_a_chegada_e_a_cena_e_instalar_de_novo_da_no_mesmo():
+    rc = pytest.importorskip("roteiro_consertado")
+    uma, duas = (rc.consertar(JOGO, c.TPH, list(c.ROTEIROS), vezes=n) for n in (1, 2))
+    marca = 'SetGlobal("CDOpeningCut","ID1006",1)'
+    for r in (uma, duas):
+        assert marca not in r["id1006"][1] and r["ehhrotht"][1].count(marca) == 1
+        x = r["ehhrotht"][1]
+        assert x.rindex("MultiPlayerSync()") < x.index(marca) < x.index("6005_LICH_SPAWN") < x.index("MoveToPoint")
+    assert uma["id1006"][0] == duas["id1006"][0] and uma["ehhrotht"][0] == duas["ehhrotht"][0]
+
+
+@pytest.mark.skipif(not (JOGO / "override").is_dir(), reason="sem a copia")
+def test_a_janela_e_o_guia_calado_sao_so_da_prova(tmp_path):
+    rc = pytest.importorskip("roteiro_consertado")
+    (tmp_path / "x.tph").write_text(c.remendo(False, 20, True))
+    t = rc.consertar(JOGO, tmp_path / "x.tph", list(c.ROTEIROS))["id1006"][1]
+    assert t.index("SmallWait(20)") < t.index(c.CENA) and "False()" in t
+    (tmp_path / "g.tph").write_text(c.remendo(False, 0, False, True))
+    g = rc.consertar(JOGO, tmp_path / "g.tph", list(c.ROTEIROS))
+    assert all(g[x][1].count("InMyArea(Player1)") == 1 for x in ("id1006", "id0000")) and "SmallWait(20)" not in g["id1006"][1]
+    assert c.remendo(False, 0, False) == "" and "SmallWait" not in c.remendo(True, 0, False)
+
+
+@pytest.mark.skipif(not (JOGO / "override").is_dir(), reason="sem a copia")
+def test_perder_a_cena_marca_a_chegada_so_sem_o_conserto(tmp_path):
+    rc = pytest.importorskip("roteiro_consertado")
+    for conserto in (False, True):
+        (tmp_path / "p.tph").write_text(c.remendo(conserto, 0, False, perde=True))
+        t = rc.consertar(JOGO, tmp_path / "p.tph", list(c.ROTEIROS))["id1006"][1]
+        bloco = t[:t.index("END")]
+        assert "UVPERDE" in bloco and "StartCutSceneEx" not in bloco and ('SetGlobal("CDOpeningCut"' in bloco) != conserto
+
+
+def test_conta_so_o_que_o_guia_escreveu_dentro_da_janela():
+    u = "UVLUGAR,m_nValue=129\n"
+    assert c.na_janela(u + "UVJANELA,m_nValue=1\n" + u * 2 + "UVJANELA,m_nValue=2\n" + u + "UVJANELA,m_nValue=1\nUVJANELA,m_nValue=2\n") == [2, 0]

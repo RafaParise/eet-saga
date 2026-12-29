@@ -101,6 +101,7 @@ def ler(save):
 def golpes(log, nome):
     """[(dado do dano, Forca, dano que saiu)] dos golpes de `nome` na etapa da Forca 3"""
     trecho = re.sub(r"\^0x[0-9A-Fa-f]{8}|\^-", "", log.partition("UVREF ETAPA fraca")[2])
+    trecho = re.sub(r"Golpe Crítico.*?causou \d+ de dano", "", trecho)  # o critico dobra: o minimo de 1 sai 2, e isso e o certo (29/12/2026)
     return [(int(a), int(b), int(c)) for a, b, c in re.findall(re.escape(nome) + r": Roll:(\d+) +\+DamageMod.*?\+Strength:(-?\d+).*?" + re.escape(nome) + r" causou (\d+) de dano", trecho)]
 
 

@@ -407,7 +407,7 @@ Ainda sem lugar nas seções acima.
 - P283 📋 Convidado que morre: não ressuscita sozinho na ida ao Vale; da para levar o corpo (no inventário) até ter feitiço, pergaminho ou templo, e ressuscita sem problema em qualquer jogo
 - P284 📋 Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada
 - P285 🔨 Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta)
-- P286 🔨 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
+- P286 🔨 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xamã Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
 - P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrifício de Jerrod no 1, e ao equivalente no 2; so com base oficial
 - P288 🔨 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequencia sem volta
 - P289 🧪 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
@@ -415,7 +415,7 @@ Ainda sem lugar nas seções acima.
 - P291 🔨 O diário de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta
 - P292 🔨 Consequencia BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer
 - P293 🔨 A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas até ela voltar; vencer não expulsa ninguém do Vale; com explicação pela história, regras e livros
-- P294 🔨 A vitória do Icewind Dale 1 leva a equipe a casa do xama Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um texto a mais em que ele leva de volta ao Heart of Winter (Lonelywood); dali ela anda a vontade e, quando quiser ir embora, fala com o Luth na taverna para guardar os itens
+- P294 🔨 A vitória do Icewind Dale 1 leva a equipe a casa do xamã Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um texto a mais em que ele leva de volta ao Heart of Winter (Lonelywood); dali ela anda a vontade e, quando quiser ir embora, fala com o Luth na taverna para guardar os itens
 - P295 📋 A funda gira na mão com a bala à vista, na cor da bala que vai ser atirada
 - P296 📋 A flecha no arco e o virote na besta aparecem, antes do tiro, na cor da munição que vai ser atirada
 - P297 📋 A corda do arco e a da besta aparecem e se movem com o tiro
@@ -450,8 +450,8 @@ Ainda sem lugar nas seções acima.
 - P326 ✅ Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada
 - P327 📋 Junto das classes, reformular TODAS as habilidades passivas e perícias (skills) do jogo pelos manuais, livros e regras: os três casos que ele citou se fazem ao pé da letra e valem de modelo para tudo que é parecido
 - P328 🔨 Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras
-- P329 📋 Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais
-- P330 📋 Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo
+- P329 🔨 Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais
+- P330 🔨 Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo
 - P331 📋 Ser mau ou ter péssima reputação precisa ter vantagens de verdade (mais dinheiro, mais coisas, mais poder), sem sair sempre perdendo e sem depender de matar e pilhar todo mundo; tudo de fonte oficial, nada inventado
 - P332 📋 Ser mau ou ter péssima reputação não pode estragar o jogo: missões, história e companheiros continuam possíveis
 - P333 📋 Atitudes, e não só conversas, mudam o alinhamento para bom, neutro ou mau (matar inocente, roubar, ajudar, trair)
@@ -486,7 +486,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 333 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 165 componentes, um a um |
 
-Em números: 642 programas em Python e 2269 testes automáticos.
+Em números: 644 programas em Python e 2283 testes automáticos.
 
 ## Como o trabalho é conferido
 

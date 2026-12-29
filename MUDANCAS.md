@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Provar_cena_chegada: janela, cena perdida e guia (P50); a hipótese da briga do guia não se confirmou
+- P329: ladrão, monge e xamã procuram armadilhas de jeitos diferentes; falta a partida
+- P328: censo de quem se esconde; seis ladrões que viviam da media ganham o Esconder-se dela
 - P328: biblioteca das perícias e componente 2150 (falta a partida); P331 a P333 registrados, P182 e P183 de volta
 - Perícias P327 a P330: conta do motor lida no executável, regras dos livros e desenho da biblioteca; leva inteira montando
 - Fala das perícias e passivas registrada (P327 a P330)

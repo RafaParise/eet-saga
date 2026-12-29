@@ -1,0 +1,63 @@
+"""a conta do provar_furtividade.py, com partidas inventadas: motor de fabrica, regra do livro e os casos em que a prova nao vale"""
+import random
+import shutil
+import subprocess
+from pathlib import Path
+
+import provar_furtividade as f
+
+
+def partida(regra, n=1500, claridade=10, troca=None, parado=False, sorte=0):
+    """o log de um jogo que segue `regra`"""
+    r, linhas = random.Random(7), ["entrou"]
+    for nome, (s, e, anda) in f.CASOS.items():
+        s, e = (troca or {}).get(nome, (s, e))
+        modo = 0
+        for k in range(n):
+            j = {"tipo": "confere" if modo == 3 else "ato", "silencio": s, "sombras": e, "claridade": claridade}
+            dado, x = r.randint(1, 100), 1000 + (k if anda and not parado else 0)
+            linhas.append(f"{j['tipo']} {nome.upper()} {x} 600 {claridade} {s} {e} {sorte} {modo} {dado} {k}")
+            modo = 3 if dado < 100 and f.chance(j, anda, regra) >= dado else 0
+    return "\n".join(linhas) + "\nconfere UV"  # a ultima linha cortada pelo kill
+
+
+def pior(texto, regra, quantas=200):
+    return {ok for ok, _ in f.julgar(texto, regra, quantas)}
+
+
+def test_motor_e_livro_se_reconhecem_e_nao_se_confundem():
+    assert pior(partida("motor"), "motor") == {True}
+    assert pior(partida("livro"), "livro") == {True}
+    assert False in pior(partida("livro"), "motor")
+    assert False in pior(partida("motor"), "livro")
+
+
+def test_a_chance_e_a_do_executavel():
+    j = {"tipo": "ato", "silencio": 80, "sombras": 21, "claridade": 33}
+    assert f.chance(j, False, "motor") == 33  # 50 * 67 / 100, sem arredondar para cima
+    assert f.chance(j | {"tipo": "confere"}, True, "livro") == 80 and f.chance(j, True, "livro") == 14
+
+
+def test_sem_prova_nao_e_certo():
+    assert pior("", "motor") == {None}
+    assert None in pior(partida("motor", n=100), "motor")
+    assert None in pior(partida("motor", troca={"uvt0": (85, 20)}), "motor")
+    assert None in pior(partida("motor", sorte=1), "motor")
+    assert None in pior(partida("motor", parado=True), "motor")
+
+
+def test_ficha_do_ladrao():
+    b = bytearray(0x2D4 + 80)
+    b[0x2B8:0x2BC] = (0x2D4).to_bytes(4, "little")
+    n = f.ladrao(bytes(b), 80, 20)
+    assert (n[0x68], n[0x45], n[0x273], n[0x23D]) == (70, 15, 4, 15) and n[0x2D4:0x2D4 + 76] == b"\xff" * 76
+
+
+def test_roteiro_esconde_todos_e_anda_so_dois():
+    t = f.roteiro(lambda g, a: "\n".join([*g, *a]) + "\n")
+    assert t.count("Hide()") == 5 and t.count("MoveToPoint(") == 4
+
+
+def test_a_biblioteca_compila(tmp_path):
+    if shutil.which("gcc"):
+        subprocess.run(["gcc", "-O2", "-fPIC", "-shared", "-Wall", "-Wextra", "-Werror", "-o", tmp_path / "x.so", Path(f.__file__).with_name("contar_furtividade.c")], check=True)

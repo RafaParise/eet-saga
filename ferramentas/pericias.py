@@ -2,7 +2,7 @@
 """pericias.py - P327 a P330: compila a biblioteca das pericias (pericias/pericias.c), que o lancador poe no jogo quando o componente 2150 esta instalado.
 
 Uso: python3 ferramentas/pericias.py compilar [DESTINO.so]     (padrao ~/.cache/eet-convidados/pericias.so; so recompila se o .c mudou)
-     python3 ferramentas/pericias.py conferir JOGO             saida 0 = as sete magias da surpresa e os textos no lugar; 1 = nao
+     python3 ferramentas/pericias.py conferir JOGO             saida 0 = as sete magias da surpresa e os textos no lugar, e ninguem se esconde com so uma das duas pericias; 1 = nao
 """
 import struct
 import sys
@@ -16,7 +16,9 @@ FONTE = Path(__file__).resolve().parent / "pericias" / "pericias.c"
 SO = convidados.SO.with_name("pericias.so")
 MARCA = "uvsurpr0.spl"  # com ela no override o lancador liga a biblioteca
 RODADA = 6
-TEXTOS = {9600: "surpreendid", 224332: "surpreendid", 9601: "parad", 224334: "parad", 34143: "surpreendid", 224337: "surpreendid"}
+TEXTOS = {9600: "surpreendid", 224332: "surpreendid", 9601: "parad", 224334: "parad", 34143: "surpreendid", 224337: "surpreendid",
+          9599: "espíritos", 209599: "espíritos", 224331: "espíritos", 103060: "espíritos do lugar avisam", 232341: "espíritos do lugar avisam", 234084: "espíritos do lugar avisam",
+          45867: "encontra as armadilhas mecânicas", 224234: "encontra as armadilhas mecânicas"}
 
 
 def compilar(destino=SO):
@@ -51,7 +53,9 @@ def main(a):
         print(so or "sem gcc")
         return int(so is None)
     if a[:1] == ["conferir"] and len(a) == 2:
-        ruim = faltas(Leitor(Path(a[1])))
+        import pericias_censo
+        l = Leitor(Path(a[1]))
+        ruim = faltas(l) + [f"{n} se esconde so com uma das duas pericias" for n, so, si, *_ in pericias_censo.levantar(l)[2] if (so == 0) != (si == 0)]
         print(*(ruim or ["pericias: magias da surpresa e textos no lugar"]), sep="\n")
         return int(bool(ruim))
     print(__doc__)

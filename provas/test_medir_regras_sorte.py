@@ -33,6 +33,13 @@ def test_dano_do_golpe_fraco():
     assert m.golpes(log, "Fulana") == [(1, -1, 1)] and linhas(fraco=())["acerto causa ao menos 1 (dado 1, Forca -1)"][2] is None
 
 
+def test_o_critico_dobra_e_nao_conta_no_minimo_de_1():
+    dano = "Fulana: Roll:1  +DamageMod:0  +Strength:-1  +Hated Race:0 // Ogro: Fulana causou {} de dano em Ogro\n"
+    log = "UVREF ETAPA fraca\nFulana: Roll:3 +Luck:0 // " + dano.format(1) + "Fulana: Roll:20 +Luck:0 // Fulana: Golpe Crítico // Fulana: Larz // " + dano.format(2) + "Fulana: Roll:9 +Luck:0 // " + dano.format(1)
+    assert m.golpes(log, "Fulana") == [(1, -1, 1)] * 2
+    assert m.golpes(log.replace("Golpe Crítico", "nada"), "Fulana") == [(1, -1, 1), (1, -1, 2), (1, -1, 1)]
+
+
 def test_as_paradas_tem_save_e_as_magias_saem_uma_por_vez():
     assert sum("SaveGame" in x for _, x in m.fases()) == len(m.PARADAS) == sum(x.startswith("saves:") for x in m.passos())
     assert sum("uvGota" in x for _, x in m.fases()) == len(m.PARADAS) - 1 and "ApplySpellRES(\"UVRSALVA\"" in m.lua()
