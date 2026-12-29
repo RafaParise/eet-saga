@@ -193,14 +193,17 @@ class Montagem:
         return self.guarda((base, r.base, bytes(b[:e]), mao, bate), "itm", bytes(b[:e]) + mao + bate, r.nome, base)
 
     def marca_da_faixa(self, b):
-        """a copia tem outro nivel: a marca de dificuldade do 1250 (gerar_dificuldade.py) passa a ser a da faixa nova (29/12: 76 fichas ficavam com a do nivel velho)"""
+        """a copia tem outro nivel: a marca de dificuldade do 1250 (gerar_dificuldade.py) passa a ser a da faixa nova (29/12: 76 fichas ficavam com a do nivel velho). Devolve as marcas, para quem zera os efeitos da ficha"""
         import gerar_dificuldade as gd
         ids = {w[1].upper(): int(w[0], 0) for w in map(str.split, self.l.ler("splstate", "ids").decode("latin1").splitlines()) if len(w) > 1 and w[0][0].isdigit()}
         est = [ids.get(x) for x in gd.MARCA]
         o, q = struct.unpack_from("<II", b, 0x2C4)
+        marcas = b""
         for z in range(o, o + 264 * q, 264):
             if struct.unpack_from("<I", b, z + 8)[0] == 328 and struct.unpack_from("<I", b, z + 0x18)[0] in est:
                 struct.pack_into("<I", b, z + 0x18, est[min(b[0x234] // gd.SOBE, gd.FAIXAS - 1)])
+                marcas += b[z:z + 264]
+        return marcas
 
     def bicho(self, r, base):
         nome = r.base.lower()
@@ -212,7 +215,7 @@ class Montagem:
         vida = struct.unpack_from("<H", b, 0x26)[0] + por_dado * r.niveis + r.vida
         struct.pack_into("<HH", b, 0x24, vida, vida)
         b[0x234] = min(50, b[0x234] + r.niveis)
-        self.marca_da_faixa(b)
+        marcas = self.marca_da_faixa(b)
         for o in (0x46, 0x48):
             struct.pack_into("<h", b, o, struct.unpack_from("<h", b, o)[0] - r.ca)
         b[0x52] = (b[0x52] - r.acerto - r.niveis) & 0xFF
@@ -232,7 +235,8 @@ class Montagem:
             i = struct.unpack_from("<I", b, 0x2B8)[0]
             b[i:i + 80] = b"\xff" * 76 + bytes(4)  # nada nas maos; a arma dada vai no lugar da primeira
             struct.pack_into("<I", b, 0x2C0, 0)
-            struct.pack_into("<I", b, 0x2C8, 0)
+            struct.pack_into("<II", b, 0x2C4, len(b), len(marcas) // 264)  # so a marca de dificuldade fica (29/12: a Duplicata saia sem ela)
+            b += marcas
             b[0x248:0x270] = b"".join(x.ljust(8, b"\0") for x in (b"None",) * 5)
             b[0x2CC:0x2D4] = bytes(8)
         elif r.servo:

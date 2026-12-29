@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 140 |
 | Provado em cópia | 18 |
 | Em andamento | 59 |
-| Na fila | 38 |
+| Na fila | 40 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 80 |
 | Encerrado | 2 |
-| **Total** | **340** |
+| **Total** | **342** |
 
 ## ✅ Concluído (140)
 
@@ -245,7 +245,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P332 | Ser mau ou ter péssima reputação não pode estragar o jogo: missões, história e companheiros continuam possíveis | Na versão final: programa lista 100% das missões, conversas, lojas, guardas e companheiros que se fecham por reputação baixa ou alinhamento mau; cada um tem outro caminho até o fim ou motivo escrito tirado do original; saga inteira terminável com reputação 1 e personagem mau, provada em partida nas passagens de cada jogo; saída 0 |
 | P333 | Atitudes, e não só conversas, mudam o alinhamento para bom, neutro ou mau (matar inocente, roubar, ajudar, trair) | Na versão final: lista por programa das atitudes que contam em todos os jogos da saga, com o peso de cada uma e a fonte (Dungeon Master's Guide, mudança de alinhamento, com página ou link, ou mod público existente); cada tipo visto em partida com a ficha antes e depois; soma com o P182 na mesma conta; saída 0 |
 
-## 📋 Na fila (38)
+## 📋 Na fila (40)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -287,6 +287,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P338 | Poções, varinhas, pergaminhos, itens de uso, efeitos e magias de itens e amuletos equilibrados e bem feitos, como as classes, as armas e as magias | Na versão final: programa que lista 100% dos itens que se usam ou dão efeito, com o que fazem, a fonte e a decisão; 0 item sem efeito, com texto diferente do efeito, ou dominado em tudo por outro do mesmo preço e do mesmo momento da história; amostra de cada tipo usada em partida com o save conferido |
 | P339 | Todos os itens que existem no jogo bem formulados e à venda, inclusive os que foram mal feitos ou que nunca apareceram em loja | Na versão final: programa que lista 100% dos itens do jogo e, para cada um, onde se compra; 0 item bom sem loja; fora só o que é da história, de criatura ou peça interna, cada um com o motivo escrito; único que a equipe já pegou não aparece de novo; a força cabe no jogo e no capítulo da loja; a lista do P195 (removidos) revista com esta regra; compra em partida em cada jogo, com foto |
 | P340 | Item quebrado de tão forte (exemplo dele: arco de deus) reformulado para ficar equilibrado, como tudo no jogo | Na versão final: programa que mede 100% das armas e itens e aponta quem fica muito acima dos outros do mesmo momento da história, com o limite escrito; cada um reformulado com fonte ou com a conversão dita no texto, ou com o motivo de ficar; o item que ele chama de arco de deus identificado, com antes e depois medidos em partida; 0 acima do limite sem motivo |
+| P341 | Lei nova do projeto (29/12/2026): jogo equilibrado de forma geral; nenhum item, arma, classe, raça, magia ou estilo melhor que os outros nem obrigatório para a equipe de 6 mais poderosa; pode misturar regras novas (5ª edição, Baldur's Gate 3), sempre de fonte oficial | Na versão final: programa que monta equipes de 6 variadas e as mede igual (dano, vida que sobra, controle, utilidade) no começo, no meio e no fim da saga, na dificuldade em que ele joga: nenhuma classe, raça, arma, estilo, item ou magia presente em TODAS as equipes do topo; docs com cada mudança: número original, número novo, fonte oficial (livro e página, ou BG3 com link) e a conta da conversão; 0 mudança sem fonte; amostra das equipes jogada em partida; P304, P309, P313, P320, P321 e P336 a P340 prontos |
+| P342 | Especialista em besta e especialista em funda tão bons quanto o especialista em arco: hoje o arco é obrigatório numa equipe forte (exemplo dele; vale para toda arma de longe, arremesso inclusive) | Na versão final: em partida, com a mesma ficha e a melhor arma e munição alcançáveis em cada momento da saga, dano por rodada e acerto de arco longo, arco curto, besta leve, besta pesada, funda, dardo, machado e faca de arremesso, com 1, 2 e 5 pontos de perícia, nos níveis 1, 10, 20 e 30: nenhum tipo dominado em tudo por outro, diferença dentro do limite escrito, e cada um com uma vantagem própria de fonte oficial; o guerreiro, o arqueiro e o patrulheiro que escolhem besta ou funda ficam iguais aos do arco; texto da perícia igual ao efeito |
 
 ## 💬 Aguarda decisão (3)
 

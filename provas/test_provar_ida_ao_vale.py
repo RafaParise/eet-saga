@@ -148,3 +148,14 @@ def test_pausa_depois_da_volta():
 @pytest.mark.skipif(not (Path.home() / "Jogos/_prova-pccand/chitin.key").exists(), reason="precisa do jogo")
 def test_so_cobra_a_frase_que_ainda_existe():
     assert t.cobradas(Path.home() / "Jogos/_prova-pccand", ["Só completei", "frase que nunca existiu"]) == ["Só completei"]
+
+
+def test_aceite_novo_do_luth():
+    """29/12: o mod do Luth trocou a conversa inteira; as frases velhas sumiram e duas viagens certas saiam SEM PROVA"""
+    sim = "INFO: LUA: UVREF responde ^0xff3345d91^-: ^0xff212effSe já aconteceu, então eu já fui.^-"
+    nao = "INFO: LUA: UVREF responde ^0xff3345d91^-: ^0xff212effDesta vez não, Luth.^-"
+    dito_por_outro = "INFO: Conte comigo."
+    novas = list(t.ACEITA)
+    assert t.aceitou(sim, novas)
+    assert not t.aceitou(nao + "\n" + dito_por_outro, novas)
+    assert not t.aceitou(sim, []), "frase que nao existe na copia nao vale"

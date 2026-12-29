@@ -211,7 +211,7 @@ def esperado(j, spl, nivel, gente, lanca="a", alvo=None, quando="ja", direto=Fal
                     duvida.append(f"{spl}: {res}.eff nao abre")
                     continue
                 depois = {272: "aura", 232: "gatilho" if p2 else "revide"}.get(op, "golpe")
-                ate = "c" if op not in (272, 232) or op == 232 and p1 == 1 else dono  # 232 com p1 = 1: em quem o atingiu
+                ate = "c" if op not in (272, 232) or op == 232 and p1 in (1, 2) else dono  # 232 com p1 = 1: em quem o atingiu; 2: no inimigo mais perto (o medo do Frenesi)
                 if c[0] == 326 and op != 232 and not j.vale(c[1][1], c[1][0], gente[ate]):
                     continue
                 e, d, ar = esperado(j, c[2], nivel, gente, dono, ate, depois, c[0] == 326, fundo + 1)

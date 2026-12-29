@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Nalia e Cernd pagam os 25.000 em partida, na leva 6 (provar_paga.py, 14 de 14)
+- Lei do equilíbrio anotada nos oito pedidos
+- Lei do equilíbrio (fala de 29/12 13h23): nada obrigatorio, original pode perder força, 5a edição e BG3 valem como fonte
+- 2190: a Duplicata guarda a marca de dificuldade; 2250: texto 0 conta como sem nome; bateria chama o feiticos_iguais daqui
 - P336 a P340: magias, adivinhação, itens de uso, tudo a venda e item forte demais (fala de 29/12 13h17)
 - Furto em loja, compra, doação e seis pagas do 2220 provados em partida; o herói da prova vira ladrão, senão o botão FURTAR não existe
 - OHNWAND1 para a leva seguinte

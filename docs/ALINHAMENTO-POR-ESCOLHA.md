@@ -75,7 +75,7 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 1. **Conta de virtude e os 339 atos** (juntos): ESCRITO, componente 2200. `virtude.tph` + `virtude_atos.tph` (gerado): cada `ReputationInc` soma o mesmo na conta, a conta `Good` do Icewind Dale 2 soma junto, os 339 atos entram uma vez por conversa (a chantagem de `bdmaxwel`, `bdtherto` e `bdaraya` conta como uma só), e o alto do roteiro de cada campanha avisa e troca o alinhamento. `virtude.so` (`ferramentas/virtude/virtude.c`) soma morte e furto. Testado com o WeiDU em pasta temporária; **nada visto em partida**.
 2. **O que a partida tem de mostrar:** a conta subir e descer com cada tipo de ato (conversa, morte, carteira, loja), a doação não somar, a ficha antes e depois, e o que o motor faz sozinho com kit e item preso ao alinhamento.
 3. **Moradores do Vale**: ESCRITO, componente 2210 (`moradores_do_vale.tph`): a classe INNOCENT de volta nas 108 fichas do Icewind Dale 1, com o jogo original como fonte. PROVADO em partida (abaixo). O Icewind Dale 2 fica sem fonte.
-4. **Vantagem do mau (P331)**: ESCRITO, `mau_bem_pago.tph`, componente 2220; PROVADO em partida (abaixo), menos Errard e Viekang, só por leitura, e a despedida de Nalia e Cernd, à espera da leva nova. Em sete missões do BG2 o lado mau pagava menos; os valores são os do componente 270 do aTweaks v4.53 (aVENGER e Wisp, https://github.com/FredrikLindgren/aTweaks), licença CC BY-NC-SA 3.0, que passa para o nosso arquivo. Só números: nenhuma fala nova. Testado com o WeiDU em pasta temporária.
+4. **Vantagem do mau (P331)**: ESCRITO, `mau_bem_pago.tph`, componente 2220; PROVADO em partida (abaixo), menos Errard e Viekang, só por leitura. Em sete missões do BG2 o lado mau pagava menos; os valores são os do componente 270 do aTweaks v4.53 (aVENGER e Wisp, https://github.com/FredrikLindgren/aTweaks), licença CC BY-NC-SA 3.0, que passa para o nosso arquivo. Só números: nenhuma fala nova. Testado com o WeiDU em pasta temporária.
 
 5. **Cores nas respostas (P183)**: ESCRITO, componente 2240 (`cores_da_fala.tph`), depois do 2200. Verde soma, vermelho tira, azul é a irmã da mesma fala que não muda nada; fala em que nada pesa fica como sempre foi. A cor sai da própria ação que soma na conta, sem segunda lista. Opção de desligar na página Todas as Opções. Confere: `ferramentas/cores_da_fala.py` (29/12, 95.821 respostas: 196 verdes, 312 vermelhas, 863 azuis; 0 cor diferente da ação, 0 palavra mudada).
 
@@ -87,7 +87,7 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 | Carteira batida com sucesso (`virtude.so`) | 14 para 13 | |
 | Lehtin e Bodhi pelo lado mau | não muda | 70.750 de experiência por pessoa, o que o 2220 promete |
 | Ovos do dragão, Trademeet, Garren, Cragmoon e Elgea (`provar_paga.py`) | não medida | 25.000 e 74.500; 37.500 e 3.000 de ouro; 44.500 por pessoa; 10.000 e 15.000 divididos pela equipe |
-| Nalia ou Cernd na despedida, com o 2220 de antes do 33c297b | não medida | 0 em vez de 25.000: o defeito visto em jogo; falta ver o conserto |
+| Nalia ou Cernd na despedida (leva 6, digital 5aceef8b) | não medida | 25.000 por pessoa; com o 2220 de antes do 33c297b era 0 (controle) |
 | Furto em loja, pelo botão FURTAR | 14 para 13 | o objeto vem e o ouro não muda; o botão só existe para ladrão, bardo e combinação com ladrão |
 | Compra na mesma loja (controle) | não muda | gasta 15 de ouro |
 | Doação de 20.000 ao templo | não muda | reputação de 11 para 12 |
@@ -98,7 +98,7 @@ Cores (29/12/2026, `ferramentas/provar_cores.py`, saída 0): uma conversa do BG1
 
 **As 863 azuis foram lidas (29/12/2026, 12h).** As fotos tinham mostrado azul que o olho não aceita (`charle` f21 r3 ataca, `daslave1` f5 r2 manda os escravos à morte). Resultado: 126 respostas a mais pesam, contando as gêmeas (mesmo texto em outra fala, que a busca por palavra tinha pulado). Regras da leitura: recusar ajuda não pesa, omissão só pesa quando deixa presos para a morte; mentira só pesa quando dá lucro; se a fala seguinte já desconta, a resposta fica em zero (`bddosia` f25, `welther` f1 r2). Simulado sobre a lista nova: 258 verdes, 374 vermelhas, 758 azuis, e **nenhuma azul sem leitura**. As cores e a conta novas ainda não foram vistas em partida.
 
-Falta em partida: a despedida de Nalia e Cernd com o 33c297b e as conversas de ponta a ponta (a prova abre a conversa já na fala certa).
+Falta em partida: as conversas de ponta a ponta (a prova abre a conversa já na fala certa).
 
 ### O que a pesquisa do P331 deixou para o Rafael decidir
 - **Preço de loja para quem tem má fama.** Existe pronto no Tweaks Anthology v18, que a saga já usa: "Change Effect of Reputation on Store Prices", opção "low reputation store discount". Sem desconto entre 8 e 13; cada ponto fora disso dá 5%, até 35% com 1 e com 20. Hoje a reputação 1 ou 2 paga dez vezes. Muda a dificuldade, então espera o sim dele.

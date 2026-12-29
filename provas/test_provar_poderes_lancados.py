@@ -406,3 +406,9 @@ def test_ninguem_nasce_em_cima_da_casa():
     c = {"area": False}
     lugares = {(x, y) for n, q, _, (x, y) in t.elenco([c] * t.POR_LOTE) if q == "a"}
     assert len(lugares) == t.POR_LOTE and not lugares & {(900, 520), (1070, 520), (900, 630)}
+
+
+def test_gatilho_no_inimigo_mais_perto():
+    j = jogo(w_spl=spl((1, [fx(232, 2, 1, res="medo"), fx(232, 0, 4, res="eu")])), medo_spl=spl((1, [fx(24, dur=12)])), eu_spl=spl((1, [fx(208, 1, dur=6)])))
+    quer, _, _ = t.esperado(j, "w", 30, t.pessoas(30), alvo="a")
+    assert {(e.quem, e.op) for e in quer if e.op != 232} == {("c", 24), ("a", 208)}

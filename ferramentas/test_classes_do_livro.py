@@ -259,3 +259,6 @@ def test_a_marca_de_dificuldade_acompanha_o_nivel_do_bicho():
     faixas = {n: (min(b[0x234] // gd.SOBE, gd.FAIXAS - 1), [x for x in gd.marcas(b) if x in est]) for n, b in fichas.items()}
     assert len(est) == 4 and [n for n, (f, tem) in faixas.items() if tem and tem != [est[f]]] == []
     assert sum(f == 1 and bool(tem) for f, tem in faixas.values()) > 50  # ha bicho que mudou de faixa
+    # a Duplicata perde os efeitos do molde, menos a marca: "if tem" sozinho deixava passar a ficha sem nenhuma (29/12)
+    parada = [n for n in fichas if m.outros[n][1] == "Duplicata"]
+    assert parada and all(faixas[n][1] == [est[faixas[n][0]]] for n in parada), parada

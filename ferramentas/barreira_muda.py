@@ -20,7 +20,7 @@ from lojas_itens import Leitor  # noqa: E402
 
 def mudo(nome, ler):
     """o motor nao acha nome para este feitico: nem o dele, nem o do arquivo de 7 letras. ler(nome) = bytes do .spl, ou vazio"""
-    sem = lambda b: len(b) < 0x72 or b[8:12] == b"\xff" * 4  # noqa: E731
+    sem = lambda b: len(b) < 0x72 or b[8:12] in (b"\xff" * 4, bytes(4))  # noqa: E731  (texto 0 = <NO TEXT>: OHNWAND1)
     return len(ler(nome)) >= 0x72 and sem(ler(nome)) and sem(ler(nome[:7]))
 
 

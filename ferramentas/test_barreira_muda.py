@@ -41,6 +41,9 @@ def ler(n):
 
 def test_quem_e_mudo():
     assert [n for n in JOGO if bm.mudo(n, ler)] == ["mudo", "orfao_1a"] and not bm.mudo("naoha", ler)
+    zero = bytearray(JOGO["mudo"])
+    zero[8:12] = bytes(4)  # o texto 0 e <NO TEXT> (OHNWAND1, 29/12)
+    assert bm.mudo("ohnwand1", lambda n: bytes(zero) if n == "ohnwand1" else b"")
     assert [r for _, r in bm.barrados(JOGO["comnome"])] == ["comnome", "mudo", "naoha"] and bm.barrados(b"") == []
 
 

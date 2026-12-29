@@ -348,6 +348,16 @@ def cobradas(copia, falas):
     return [x for x in falas if any(x in y for y in tem)]
 
 
+# o "sim" ao mago na conversa do mod do Luth (univo_vidente), que troca todas as respostas da EET
+ACEITA = ("Se já aconteceu, então eu já fui", "Conte comigo", "Está bem, conte comigo")
+
+
+def aceitou(log, frases):
+    """a resposta de aceite que o robo clicou; so a linha do clique vale, a mesma frase dita por outro nao"""
+    ditas = [x for x in log.splitlines() if "UVREF responde" in x]
+    return next((f for f in frases if any(f in x for x in ditas)), None)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("copia", type=Path)
@@ -450,8 +460,14 @@ def main(argv=None):
         com["desarmados"] = True
     valem = cobradas(a.copia, rota["falas"])
     if rota["falas"] and not valem:
-        print("SEM PROVA: nenhuma das respostas esperadas existe mais na conversa do mago desta copia")
-        return 2
+        novas = cobradas(a.copia, ACEITA)
+        if not novas:
+            print("SEM PROVA: nenhuma das respostas esperadas existe mais na conversa do mago desta copia")
+            return 2
+        if not (disse := aceitou(log, novas)):
+            print("SEM PROVA: a conversa e a do mod do Luth e o robo nao clicou em nenhum aceite")
+            return 2
+        print(f"conversa do mod do Luth; aceitou com: {disse}")
     ruim = vi.comparar(lidas, log, {**rota, "falas": valem}) + comparar(gente, dict(zip(vi.PARADAS, (rota["de"], rota["chega"], rota["de"]))), quem, baus, a.mochila, **com)
     if sem:
         ruim.append(f"a interface sumiu depois da volta e não voltou em {sem} s de jogo")
