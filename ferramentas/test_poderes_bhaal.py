@@ -60,3 +60,11 @@ def test_a_conta_de_brynnlaw_so_passa_com_o_descanso():
     assert [x[2] for x in b.julgar({}, [conta])] == [""]
     assert [x[2] for x in b.julgar({}, [conta, descanso])] == ["CONTA"]
     assert [x[2] for x in b.julgar({}, [("outro", bloco(acao(147, 0, "SPIN101"))), descanso])] == [""]
+
+
+def test_limpar_e_dar_no_mesmo_bloco_reprova():
+    zero = '16399 0 0 0 0 "GLOBALENDOFBG1" "" OB\n'
+    m = {"k#rembha": (set(), {"spin101", "spin822"})}
+    r = b.julgar(m, [("ar4000", bloco(acao(181, 0, "K#REMBHA") + acao(279, 0, "SPIN822"), zero))])
+    assert ("ar4000 lanca k#rembha e da em seguida, no mesmo bloco", {"spin822"}, "") in r
+    assert all(x[2] for x in b.julgar(m, [("ar4000", bloco(acao(181, 0, "K#REMBHA"), zero))]))

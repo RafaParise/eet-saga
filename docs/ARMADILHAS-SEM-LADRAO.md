@@ -84,3 +84,8 @@ Componente **1800** (`mods/univo_eet/lib/desarme.tph`) e biblioteca `ferramentas
 5. **Tabela** `override/uvarmad.txt`, feita por `desarme.py montar JOGO`: 1.038 armadilhas (293 mecânicas, 745 mágicas). Dificuldade 100, duvidosa ou sem linha: ninguém mexe. Uma fica fora por nome repetido (`id9714`, `trap`).
 6. **Conferir:** `python3 ferramentas/desarme.py conferir JOGO`. **Partida:** `ferramentas/provar_desarme_magia.py`.
 Campos no motor (armada; a dificuldade 2 bytes antes, a revelada 2 depois): chão 0x5c0, baú 0x964, porta 0x648. No efeito: ponto do alvo 0x88 e 0x8c, nível de quem lança 0xc8. Listas de objetos da área: 0xc30, 0xc68, 0xca0; nome da área 0x204.
+
+## Sacerdote de Mask (item A.3, componente 2130): provado numa cópia em 29/12/2026
+- +15% por nível em Encontrar Armadilhas, até +95%, mais os ajustes de raça e Destreza. Em partida, no nível 8, humano de Destreza 18: a biblioteca usou 105 (95 + 5 + 5), e o clérigo comum segue com 10% mais 3% por nível.
+- **Como o motor soma bônus permanente de perícia** (lido no executável, `CRuleTables::GetSkillBonusValue`): efeito 59, 90, 91, 92, 275, 276 ou 277 com tempo 9 não vai direto à perícia; é multiplicado pela coluna da classe ou do kit em `thiefscl.2da`. Coluna 0 apaga o bônus sem avisar. Com tempo 2 (item vestido), soma direto.
+- Por isso o +5% de esconder-se, silêncio e punga, prometido na descrição do kit, nunca valeu: conserta-se no mesmo componente. `pericia_de_mask.py` varre todos os kits e classes: era o único caso.

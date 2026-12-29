@@ -3,7 +3,7 @@
 Gerado por `python3 ferramentas/fichas_classes.py --md`; não editar à mão. Dados: `docs/fichas-classes.json`.
 **Proposta não é jogo:** só está no jogo o que diz *sim* na última coluna. Os livros foram lidos em cópia digital, que dá a seção e não a página impressa.
 
-Com ficha: 15. Sem ficha: 45.
+Com ficha: 23. Sem ficha: 37.
 
 ## Como se converte de uma edição para a outra
 
@@ -22,6 +22,7 @@ Com ficha: 15. Sem ficha: 45.
 - **C14.** Metade do nível somada ao dano de magia de 1 dado de 6 por nível vira +15%: 0,5 sobre a média de 3,5 por dado é 14% em qualquer nível. É o mesmo número da C7.
 - **C15.** Toque à distância. Neste motor o feitiço não rola ataque: o poder acerta sempre e uma salvaguarda contra feitiço corta o dano à metade, ou anula o que não é dano.
 - **C16.** Recarga em descanso curto (Baldur's Gate 3) vale 3 usos por dia: lá são dois descansos curtos por dia, mais o uso com que se acorda.
+- **C17.** Classe de prestígio que pede ataque-base: o nível de prestígio soma o ataque-base pedido, que no guerreiro é o nível (Defensor +7: o 1º de prestígio é o 8º nível; Duelista +6: o 7º). A C1 fica para a que pede perícia.
 
 ## Abjurador (`ABJURER`, mago): proposta
 
@@ -63,6 +64,93 @@ Paga com: Não aprende nem lança Conjuração (Player's Handbook; jogo original
 | 12 | Foco mental | Por 1 rodada por nível, Inteligência, Sabedoria ou Destreza vai a 18 (12 a 16), 19 (17 a 20), 20 (21 a 25), 21 (26 a 29) ou 22 (30); as outras duas caem 2. Vale para todo mago. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01372.htm) | Mental Focus, com teste que piora 2 a cada uso no dia | o teste (sucesso com 4 ou menos, mais o ajuste) vira 1 uso por dia que não falha | 19, 49 e 15 com valor fixo, escolhidos por 214 | não |
 | 12 | Escultura de feitiço | Uma magia escolhida ganha 2 dados de dano, dobro da duração, dobro do alcance ou metade do tempo. Círculo máximo: 1º no 12, 2º no 15, 3º no 18, 4º no 21, 5º no 24, 6º no 27, 7º no 30. Vale para todo mago. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01372.htm) | Spell Sculpting, com teste e objeto de 500 po por círculo | por decidir: o motor não multiplica alcance de magia pronta | cada magia precisaria de cópia esculpida: medir o trabalho antes de prometer | não |
 | 14 | Mente fechada | Imune a sondagem: Conhecer Tendência e detecção não funcionam nele. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03393.htm) | no 14, imune a ESP, know alignment e clairaudience | nenhuma | 206 contra Conhecer Tendência e 69. Quase não aparece no jogo: vale pela regra, não pela força | não |
+
+## Anão defensor (`DWARVEN_DEFENDER`, guerreiro): proposta
+
+A porta fechada: ninguém passa e ninguém o derruba. A 2ª edição não tem esse kit (o mais perto é a Guardiã do Lar, do Complete Book of Dwarves); a escada é a da 3.5.
+
+Paga com: Só anão (jogo original e 3.5). Mestre, quatro pontos, só em machado e martelo de guerra; nas outras, dois (jogo original). Na postura anda pela metade; no livro não sai do lugar.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Postura defensiva | Por 1 turno, 50% de resistência a dano físico e +2 nas salvaguardas, e anda pela metade. 1 vez por dia e mais 1 a cada 4 níveis. | [jogo original](https://cayzle.com/3Esrd/dwarvenDefender.html) | +2 de Força, +4 de Constituição, +2 nas salvaguardas e +4 na classe de armadura, parado, por 3 + Constituição rodadas; 1 a 5 por dia | os números são os do jogo original, que trocou Constituição e armadura por resistência | já existe | sim |
+| 1 | Vida de defensor | d12 de vida. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/dwarvenDefender.html) | d12 | nenhuma | já existe | sim |
+| 5 | Couro de pedra | 5% de resistência a dano físico a cada 5 níveis, até 20% no 20. | [jogo original](https://cayzle.com/3Esrd/dwarvenDefender.html) | redução de dano 3 no 6 de prestígio e 6 no 10 | porcentagens do jogo original | já existe | sim |
+| 8 | Escudo do ofício | Classe de armadura 1 ponto melhor; 2 no 11, 3 no 14 e 4 no 17. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/dwarvenDefender.html) | +1, +2, +3 e +4 de esquiva no 1, 4, 7 e 10 de prestígio | C17 e C8 | 0 (classe de armadura), sempre ligado | não |
+| 11 | Defesa sem medo | Na postura, imune a medo. | [Pathfinder](https://www.d20pfsrd.com/classes/prestige-classes/apg/stalwart-defender/) | poder defensivo, do 4 de prestígio: imune a abalado e amedrontado na postura | C17 | 101 para 24, dentro da postura | não |
+| 13 | Costas guardadas | Ninguém lhe dá golpe pelas costas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/dwarvenDefender.html) | no 6 de prestígio não pode ser flanqueado | C17 | 292 | não |
+| 15 | Defesa que anda | Na postura, a perda de movimento cai de metade para um quarto. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/dwarvenDefender.html) | no 8 de prestígio anda um passo de 5 pés por rodada sem perder a postura | C17; a postura do jogo já deixa andar, então o ganho vira menos perda | magia de postura própria, do 15 em diante, com 176 | não |
+| 17 | Defesa renovada | Na postura, cura 5d8 em si. 1 vez por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/prestige-classes/apg/stalwart-defender/) | poder defensivo: cura 1d8 + Constituição a cada 2 níveis de prestígio, até 5d8, uma vez por dia | C17; 5d8 no 10 de prestígio, que é o 17 | 17 em si | não |
+
+**Ficou de fora:**
+- Interceptar o golpe dado no vizinho (Pathfinder): o motor não troca o alvo de um golpe.
+- Última palavra: um ataque ao cair (Pathfinder, 10): quem cai no motor já não age.
+- Força e Constituição na postura (3.5): 50% de resistência já vale mais que os pontos de vida de +4 de Constituição.
+- Guardiã do Lar (Complete Book of Dwarves): +1 defendendo a fortaleza, que não existe na saga.
+
+## Bárbaro (`BARBARIAN`, guerreiro): proposta
+
+Aguenta mais que qualquer guerreiro e, na fúria, bate como gigante. O kit da 2ª edição não tem poder nenhum depois do nível 1: a escada dele é a da 3.5.
+
+Paga com: Sem armadura de placas (jogo original). No máximo especialização, dois pontos, em arma (jogo original). Na fúria, a classe de armadura fica 2 pontos pior.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Fúria | Por 5 rodadas, +4 de Força e Constituição, e imune a encantamento, confusão, imobilizar, imbecilidade, medo, labirinto, aprisionamento, atordoar, dreno de nível e sono. 1 vez por dia e mais 1 a cada 4 níveis. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/barbarian.html) | +4 de Força e Constituição, +2 em Vontade, -2 na classe de armadura, por 3 + Constituição rodadas; 1 por dia, e mais 1 no 4, 8, 12, 16 e 20 | os números são os do jogo original, que não cortou os atributos pela metade como manda a C5 e trocou o +2 por imunidades | já existe | sim |
+| 1 | Vida de bárbaro, passo largo e costas guardadas | d12 de vida, anda 2 pontos mais rápido e ninguém lhe dá golpe pelas costas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/barbarian.html) | d12; +10 pés de movimento; esquiva sobrenatural no 2 e no 5 | o jogo original junta tudo no nível 1 | já existe | sim |
+| 11 | Pele dura | 10% de resistência a dano físico; 15% no 15 e 20% no 19. | [jogo original](https://cayzle.com/3Esrd/barbarian.html) | redução de dano 1 no 7, até 5 no 19 | porcentagens do jogo original | já existe | sim |
+| 11 | Fúria maior | A fúria passa a dar +6 de Força e Constituição; +8 no 20. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/barbarian.html) | +6 no 11 e +8 no 20, com +3 e +4 em Vontade | C1, na mesma conta do +4 do jogo original | magia de fúria própria por faixa de nível | não |
+| 11 | Fúria que não cai | Uma vez por dia, o golpe que o mataria em fúria o deixa com 1 ponto de vida. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Barbarian) | uma vez por descanso curto, ao cair a 0 em fúria fica com 1 | C1; 1 por dia no lugar dos 3 da C16, porque o motor só segura a morte ligada antes, durante toda a fúria | 208 (vida mínima 1) por 1 rodada, posto por 232 quando a vida cai abaixo de 10% | não |
+| 14 | Vontade de ferro | Em fúria, +2 na salvaguarda contra feitiço. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/barbarian.html) | +4 em Vontade contra encantamento, em fúria | as imunidades da fúria do jogo já cobrem encantamento; sobra o resto dos feitiços, à metade | 37 dentro da fúria | não |
+| 24 | Fúria apavorante | Ao entrar em fúria, inimigos a até 9 metros fogem por 1d4 rodadas; salvaguarda contra feitiço com -5. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/epicClasses.html) | talento épico: quem ameaça ou ataca o bárbaro em fúria entra em pânico se tem menos dados de vida, ou fica abalado | C2 (24: -5); a comparação de níveis vira salvaguarda | 24 em área, junto da fúria | não |
+
+**Em aberto:**
+- Fúria maior: Força acima de 25 não existe: quem chega a 25 com item não ganha nada.
+- Fúria apavorante: ler a página própria do talento: a lista épica só dá o nome.
+
+**Ficou de fora:**
+- Bônus contra armadilha (3.5, 3 em diante): o motor não separa a salvaguarda contra armadilha.
+- Fúria sem cansaço (3.5, 17): a fúria do bárbaro no jogo já não cansa.
+- Ataque imprudente (BG3, 2): vantagem nos dois sentidos; a fúria já é essa troca.
+- Resistência depois do 19 (3.5 épico, +1 a cada 3): com 20% e os itens da saga, chega à imunidade; fica no teto do jogo.
+
+## Clérigo puro (`CLERIC`, clérigo): proposta
+
+O sacerdote que ninguém cura melhor e que segura a linha contra mortos-vivos e medo. Os sacerdotes de um deus têm as magias de domínio; ele tem o Domínio da Vida e as perícias da Eminência. Hoje perde para oito kits, que têm tudo o que ele tem e mais.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Sem magia de domínio e sem o poder próprio de um deus: é o preço de não ter kit.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Curandeiro perito | Uma Curar Ferimentos Leves por dia, além das memorizadas. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SP/DD02953.htm) | lança uma cura de ferimentos leves por dia além das magias normais | nenhuma: já é 2ª edição | 171 (inata, SPPR103) | não |
+| 1 | Discípulo da Vida | Toda magia de cura lançada por ele devolve 2 pontos a mais, mais 1 por círculo da magia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Life_Domain) | o alvo recupera 2 + o círculo da magia a mais | C1; o bônus é por magia e não por dado, por isso não encolhe com a C9 | sem caminho provado: a magia de cura não pergunta quem a lançou | não |
+| 1 | Mão pronta | As magias saem 1 ponto mais rápidas; o mínimo é 1. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SP/DD02953.htm) | o tempo de lançar cai 1, nunca abaixo de 1 | nenhuma: já é 2ª edição | 189, com -1 | não |
+| 1 | Vigor do ofício | +1 ponto de vida por nível, até o 9. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SP/DD02953.htm) | rola 1d10 de vida no lugar de 1d8 | a média sobe de 4,5 para 5,5; do 10 em diante a vida é fixa | 18, um por nível na tabela dele, porque a tabela de vida é uma só para a classe e os kits | não |
+| 2 | Preservar a Vida | Cura todos os aliados a até 9 metros em 2 pontos por nível. 3 vezes por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Life_Domain) | gasta uma carga de Canalizar Divindade e devolve 3 pontos por nível aos aliados | C1, C9 (3 viram 2) e C16; não cresce no 6, porque lá a carga também paga a expulsão, que aqui é livre | 17 em área só de aliados, uma forma por nível | não |
+| 6 | Curandeiro abençoado | Ao curar outra pessoa com uma magia, recupera 2 pontos mais 1 por círculo. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Life_Domain) | você recupera 2 + o círculo da magia ao curar outro | C1 | 17 em quem lança, com 326 que só vale para o clérigo sem kit, em cada magia de cura | não |
+| 10 | Eminência | Por 1 rodada por nível, inimigos a até 9 metros com menos de 4 dados de vida fogem; os outros resistem com uma salvaguarda contra feitiço. Vale até para mortos-vivos. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01377.htm) | aura de 1 rodada por nível; quem é hostil e está a 30 pés foge se tem menos de 4 dados, e os outros têm salvaguarda contra feitiço; atinge até quem é imune ao medo | o teste vira 1 uso por dia que não falha | 24 em área que se repete, uma vez por criatura; o morto-vivo imune a 24 precisa de outro efeito | não |
+| 10 | Vontade divina | Por 1 rodada por nível, imune a encanto, domínio, comando, missão forçada e medo. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01377.htm) | o teste anula qualquer compulsão: encanto, geas, quest, medo, recipiente mágico, comando | o teste vira 1 uso por dia que não falha, e a reação vira proteção ligada antes, porque o motor não pergunta na hora do golpe | 101 para 5, 24 e 241 | não |
+| 10 | Força divina | Por 1 rodada por nível, Força, Sabedoria ou Carisma vai a 18 (10 a 14), 19 (15 a 19), 20 (20 a 24), 21 (25 a 29) ou 22 (30); as outras duas caem 2. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01377.htm) | uma das três sobe ao valor da tabela por 1 rodada por nível e as outras duas caem 2; não dá magias a mais | o teste vira 1 uso por dia que não falha | 44, 49 e 6 com valor fixo, escolhidos por 214 | não |
+| 15 | Detectar o engano | Por 10 rodadas (20 no 18, 30 no 21), desfaz as imagens falsas dos inimigos a até 9 metros: Imagem de Espelho, Embaçar, Porta Sombria. Não revela invisível. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01377.htm) | por 1 turno do 15 ao 17, 2 do 18 ao 20 e 3 do 21 ao 23, vê através de imagem falsa com uma salvaguarda; não vale para invisibilidade nem metamorfose | o teste vira 1 uso por dia que não falha; o turno vale 10 rodadas; ver através da imagem vira desfazê-la | 221 pelo tipo de proteção ilusória, em área que se repete | não |
+| 18 | Golpe divino | Cone de fogo sem calor: 6d8 de dano só nos inimigos, metade com salvaguarda contra sopro. 9 metros no 18, 15 no 21, 21 no 24, 27 no 27 e 33 no 30. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01377.htm) | cone de 30 pés no 18 até 110 no 30, só fere inimigos; o mestre escolhe entre assombro, cegueira, queimadura de 6d8 e outros | o efeito que o mestre escolheria fica sempre na queimadura; o teste vira 1 uso por dia que não falha | 12 (dano mágico) em cone que poupa aliados | não |
+| 21 | Invencibilidade | Por 5 rodadas (10 no 24, 15 no 27), imune a morte instantânea, petrificação, atordoamento, paralisia, cegueira, surdez e dreno de nível. Dano comum entra. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01377.htm) | adia o efeito nocivo especial por 5 rodadas do 21 ao 23, 10 do 24 ao 26 e 15 do 27 ao 30; não segura dano, encanto, enredar nem aprisionar | o teste vira 1 uso por dia que não falha; adiar vira não sofrer, porque o motor não guarda o efeito para depois | 101 para 13, 55, 134, 45, 175, 74, 80 e 216 | não |
+
+**Em aberto:**
+- Discípulo da Vida: o motor não tem efeito que aumente a cura dada; medir se uma versão própria das magias de cura, trocada só para ele, funciona.
+- Preservar a Vida: no 20 são 40 pontos para cada um, três vezes: medir contra a Cura Completa em Grupo.
+- Eminência: achar o efeito que faz fugir quem é imune ao medo comum, sem fazer fugir chefe de história.
+- Força divina: a Sabedoria de 19 em diante dá imunidade a certos feitiços no livro; o motor não dá, e o texto tem de dizer.
+- Detectar o engano: o livro continua a tabela depois do 23 e a parte de conversa (saber quando alguém mente) não tem uso no motor.
+- Invencibilidade: um pouco mais forte que o livro, que cobra o efeito no fim; se o juiz reprovar, cair para a metade das rodadas.
+
+**Ficou de fora:**
+- Magias duram 1 rodada a mais a cada 2 níveis (Skills & Powers): o motor só estica a duração por cópia de cada magia.
+- +1 na salvaguarda contra dreno de energia (Skills & Powers): quase todo dreno do jogo vem sem salvaguarda, e o próprio livro diz que aí não vale.
+- Voz divina (High-Level Campaigns, 15): prende a atenção de quem ouve até alguém ser ferido, e depois sugere em massa; o motor não tem atenção que se quebra com barulho.
+- Intervenção Divina (BG3, 10): uma vez na vida; os números só foram lidos em resumo.
+- Detectar mortos-vivos e ver a tendência (Skills & Powers): Conhecer Tendência já é magia do jogo, e a detecção não muda luta nenhuma.
+- As perícias da Eminência são, no livro, de qualquer sacerdote: ficarem só no clérigo puro é escolha nossa, porque os de um deus já têm domínio e poder próprio.
 
 ## Conjurador (`CONJURER`, mago): proposta
 
@@ -153,6 +241,38 @@ Paga com: Não aprende nem lança Invocação nem Necromancia (jogo original). -
 - Devolver encantamento ao resistir (Pathfinder, 20): o motor devolve sempre ou nunca.
 - Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
 
+## Guerreiro puro (`FIGHTER`, guerreiro): proposta
+
+O melhor com qualquer arma e o único que serve de tanque, arqueiro ou duelista sem trocar de ficha. Os kits trocam essa liberdade por um poder só.
+
+Paga com: Nenhum poder de fúria, kai ou resistência: o que tem vem de treino, sempre ligado ou uma vez por descanso. Sem magia e sem perícias de ladrão (Player's Handbook).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Grande maestria | Até cinco pontos em qualquer arma, e três em Duas Armas. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01530.htm) | só o guerreiro se especializa em arma | os cinco pontos são do jogo original | tabelas do jogo | sim |
+| 1 | Retomar o fôlego | Recupera 1d10 mais 1 por nível de vida, dois terços do total. 3 vezes por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Fighter) | recupera 1d10 + o nível; volta em descanso curto | C1, C9 e C16 | 17 em si, uma forma por nível | não |
+| 2 | Coragem | +1 na salvaguarda contra medo; +2 no 6, +3 no 10, +4 no 14 e +5 no 18. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/fighter/) | +1 em Vontade contra medo no 2, e mais 1 a cada 4 níveis | C1 e C2; o motor não separa a salvaguarda por tipo de efeito: imunidade a medo no 18 no lugar da escada | 101 para 24, no 18 | não |
+| 5 | Treino com arma | +1 para acertar e no dano; +2 no 9, +3 no 13 e +4 no 17. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/fighter/) | +1 com um grupo de armas no 5; a cada 4 níveis, um grupo novo e +1 nos anteriores | C1; vale para toda arma corpo a corpo e à distância, porque escolher grupo não muda nada para quem usa uma só | 278 e 73 | não |
+| 10 | Foco interior | Por 1 rodada por nível, Força, Destreza ou Constituição vai a 18/00 (10 a 14), 19 (15 a 19), 20 (20 a 24), 21 (25 a 29) ou 22 (30); as outras duas caem 2. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01368.htm) | uma das três sobe ao valor da tabela por 1 rodada por nível; as outras duas caem 2 | o teste vira 1 uso por dia que não falha | 44, 15 e 10 com valor fixo, escolhidos por 214 | não |
+| 15 | Golpe de morte | O próximo acerto corpo a corpo mata quem falhar na salvaguarda contra morte. Imune quem tem mais nível que ele. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01368.htm) | um ataque na rodada; se acerta, salvaguarda contra morte ou morre; mais dados de vida que o guerreiro, imune | o livro não limita os usos, só cobra a rodada inteira: 1 por dia é escolha nossa, porque aqui os outros ataques da rodada continuam | 248 com 13, até acertar | não |
+| 15 | Resistência do veterano | Por 5 rodadas (10 no 20, 15 no 25, 20 no 30), imune a morte instantânea, petrificação, atordoamento, paralisia, cegueira e dreno de nível. Dano comum entra. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01368.htm) | adia o efeito nocivo especial por 5, 10, 15 ou 20 rodadas; não segura dano, encanto nem aprisionar | o teste vira 1 uso por dia que não falha; adiar vira não sofrer, como na Invencibilidade do clérigo | 101 para 13, 55, 134, 45, 175, 74 e 216 | não |
+| 19 | Mestre da armadura | De armadura ou escudo, 5 pontos a menos de cada golpe viram 15% de resistência a dano físico. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/fighter/) | redução de dano 5 com armadura ou escudo | 5 pontos sobre os 30 de um golpe forte neste nível dão 15%, a mesma régua que o jogo original usou no bárbaro (20% no 19) | 86 a 89 | não |
+| 21 | Fura-proteção | Qualquer arma na mão dele fere quem só se fere com +1; +2 no 24, +3 no 27 e +4 no 30. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01365.htm) | fere criaturas que pedem arma +1 no 21, +2 no 24, +3 no 27 e +4 no 30, até de mãos vazias; sem bônus de acerto ou dano | nenhuma: já é 2ª edição | 344 (encanto que a arma conta) | não |
+| 21 | Olhar que intimida | Inimigos a até 9 metros com 4 dados de vida ou menos fogem; os outros, salvaguarda contra morte ou -2 para acertar e nas salvaguardas por 10 rodadas. A salvaguarda piora 2 no 24, 4 no 27 e 6 no 30. 3 vezes por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01365.htm) | a 10 jardas; 4+1 dados ou menos recuam pelo resto do dia; os outros salvam contra morte ou levam -2 enquanto estiverem a 60 pés | 'enquanto a 60 pés' vira 10 rodadas, e o livro não limita usos: 3 por dia é escolha nossa | 24, 278 e 325 em área só de inimigos | não |
+
+**Em aberto:**
+- Retomar o fôlego: no 20 são 17 pontos por uso: confirmar que não toma o lugar das poções.
+- Coragem: a regra escrita na tela tem de ser a que vale: decidir entre a escada (que o motor não faz) e a imunidade no 18.
+- Treino com arma: soma com a grande maestria: medir contra o kensai, que ganha +1 a cada 3 níveis e paga com a armadura.
+- Golpe de morte: chefes de história imunes, por lista de programa.
+
+**Ficou de fora:**
+- Golpe em roda (High-Level Campaigns, 10): o Ataque Rodopiante dos talentos de alto nível do jogo já faz mais.
+- Surto de ação e ataque extra (BG3, 2, 5 e 11): o jogo já dá 2 e 2,5 ataques por nível, e o Ataque Furioso entre os talentos de alto nível.
+- Perícias que falam com gente: Cativar e desafiar (High-Level Campaigns): sem uso no motor.
+- Item e montaria de estimação (High-Level Campaigns, 10): não há montaria nem item que quebre fora do BG1.
+- Mestria no crítico (Pathfinder, 20): +1 no multiplicador de crítico não existe no motor.
+
 ## Ilusionista (`ILLUSIONIST`, mago): proposta
 
 Mago que não é achado. Perde as magias de matar e ganha sumir, cegar e desfazer a mentira dos outros.
@@ -196,6 +316,111 @@ Paga com: Não aprende nem lança Encantamento nem Conjuração (jogo original).
 - Muro de elemento (Pathfinder, 8): o jogo não tem muro que se desenhe.
 - Truque que fere mesmo quem resiste (BG3, 6): a 2ª edição não tem truque.
 - Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
+
+## Kensai (`KENSAI`, guerreiro): proposta
+
+O golpe mais certo e mais forte do grupo, sem armadura para errar. Nem a 2ª edição nem o Baldur's Gate 3 têm esse kit nas páginas lidas: as fontes são o Duelista da 3.5 e o Kensai do Pathfinder.
+
+Paga com: Sem armadura, escudo, elmo de guerra, manoplas nem braçais (jogo original e Pathfinder). Sem arma de projétil (jogo original). Não pode ser caótico (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Um com a lâmina | +1 para acertar e no dano a cada 3 níveis; arma 1 ponto mais rápida a cada 4. | [jogo original](https://www.d20pfsrd.com/classes/base-classes/magus/archetypes/paizo-magus-archetypes/kensai/) | foco na arma escolhida, de graça; conta como guerreiro para talentos | números do jogo original | já existe | sim |
+| 1 | Defesa sagaz | Classe de armadura 2 pontos melhor, sem armadura. | [jogo original](https://www.d20pfsrd.com/classes/base-classes/magus/archetypes/paizo-magus-archetypes/kensai/) | sem armadura, soma a Inteligência à classe de armadura, até o nível | o jogo original fixou em 2, porque o motor não soma Inteligência | já existe | sim |
+| 1 | Kai | Por 10 segundos, todo acerto causa o dano máximo. 1 vez por dia e mais 1 a cada 4 níveis. | [jogo original](https://www.d20pfsrd.com/classes/base-classes/magus/archetypes/paizo-magus-archetypes/kensai/) | golpe perfeito no 4: gasta 1 ponto da reserva e os dados da arma dão o máximo | números do jogo original | já existe | sim |
+| 13 | Guarda elaborada | Enquanto ligada, -4 para acertar e classe de armadura 7 pontos melhor; 8 no 14, 9 no 15 e 10 no 16. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/duelist.html) | no 7 de prestígio, lutando na defensiva, +1 na classe de armadura por nível de duelista | C17 e C8; o -4 é a penalidade de lutar na defensiva da mesma regra | 0 e 278, ligada e desligada por uma inata | não |
+| 15 | Desviar flechas | Classe de armadura 4 pontos melhor contra projéteis. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/duelist.html) | no 9 de prestígio ganha Desviar Flechas: apara 1 por rodada | C17; aparar 1 por rodada vira ser 20% mais difícil de acertar, que tira 1 flecha em 5 | 0 só contra projéteis | não |
+| 19 | Mestre do iaijutsu | A arma ataca sempre primeiro: velocidade 0. | [Pathfinder](https://www.d20pfsrd.com/classes/base-classes/magus/archetypes/paizo-magus-archetypes/kensai/) | no 19 a iniciativa conta como 20 natural | C1 | 190, com -10 | não |
+| 20 | Mestria da arma | Acerto crítico com 19 ou 20 no dado. | [Pathfinder](https://www.d20pfsrd.com/classes/base-classes/magus/archetypes/paizo-magus-archetypes/kensai/) | no 20 todo crítico confirma e multiplica 1 a mais | sem confirmação nem multiplicador no motor, o ganho vira 1 ponto a mais na faixa do crítico | 301, com +1 | não |
+
+**Em aberto:**
+- Guarda elaborada: 10 pontos podem deixá-lo intocável no 16: o juiz compara com o guerreiro de placas do mesmo momento.
+
+**Ficou de fora:**
+- Golpe preciso, +1d6 a +4d6 (3.5, 5 em diante): ele já soma +1 a cada 3 níveis; com os dois ninguém mais bateria perto.
+- Ataque de oportunidade a mais (Pathfinder, 7 e 11): não existe no motor.
+- Inteligência no dano contra desprevenido (Pathfinder, 13): o motor não soma Inteligência nem sabe quem está desprevenido.
+
+## Ladrão puro (`THIEF`, ladrão): proposta
+
+O que faz de tudo: mais pontos de perícia que qualquer kit de ladrão, golpe pelas costas inteiro e, no fim da saga, os truques do High-Level Campaigns, que é onde a 2ª edição resolve o ladrão de nível alto.
+
+Paga com: Armadura de couro ou mais leve para usar as perícias; armas da lista do ladrão (Player's Handbook e jogo original). O golpe pelas costas pede estar escondido ou atrás do alvo, e não vale contra quem é imune. Bate como ladrão: THAC0 sobe 1 a cada 2 níveis.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Perícias de ladrão | 40 pontos no nível 1 e 25 por nível, livres entre as sete perícias. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01500.htm) | 60 pontos no nível 1 e 30 por nível | os números menores são os do jogo original, que dá os pontos fixos de raça e Destreza por fora | tabela THIEFSKL do jogo | sim |
+| 1 | Golpe pelas costas | Dano da arma x2 (1 a 4), x3 (5 a 8), x4 (9 a 12) e x5 (13 em diante). | [AD&D 2ª edição](https://regalgoblins.com/2erules/PHB/DD01506.htm) | x2, x3, x4 e x5 nos mesmos níveis | nenhuma: já é a regra da 2ª edição | tabela BACKSTAB do jogo | sim |
+| 4 | Golpe que debilita | O golpe pelas costas que fere também atrapalha por 1 rodada, à escolha: classe de armadura 2 pontos pior, -2 para acertar ou metade do movimento. 3 pontos no 10 e 4 no 16. Um efeito por vez. | [Pathfinder](https://www.d20pfsrd.com/classes/unchained-classes/rogue-unchained/) | ataque furtivo debilita por 1 rodada; -2, e mais 2 contra o ladrão, que sobe no 10 e no 16 | C1; a parte que só vale contra o próprio ladrão vale para a equipe, com 1 ponto a mais no 10 e no 16 em vez de 2 | 340 (efeito do golpe pelas costas), com a escolha por 214 | não |
+| 8 | Esquiva sobrenatural | Ninguém lhe dá golpe pelas costas. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Rogue) | no 4 não perde a Destreza quando surpreso; no 8 não pode mais ser flanqueado por ladrão menos de 4 níveis acima | C1; neste motor só existe a parte do 8, e sem comparar níveis | 292 | não |
+| 11 | Foco interior | Por 1 rodada por nível, Destreza, Inteligência ou Constituição vai a 18 (11 a 15), 19 (16 a 20), 20 (21 a 25) ou 21 (26 a 30); as outras duas caem 2. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01387.htm) | uma das três sobe ao valor da tabela por 1 rodada por nível e as outras duas caem 2 | o teste vira 1 uso por dia que não falha | 15, 19 e 10 com valor fixo, escolhidos por 214 | não |
+| 16 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. Vale sozinha. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01387.htm) | automática: passou na salvaguarda contra descarga de energia, não sofre nada; não vale para o que não tem salvaguarda ou não fere | nenhuma: já é 2ª edição | por medir | não |
+| 16 | Indetectável | Magia de detectar invisível, de adivinhação e o Detectar o Engano não o revelam. Visão Verdadeira sim. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01387.htm) | protege de adivinhação como o feitiço de 3º círculo, com um teste; vale contra detectar invisibilidade | o teste some, porque o feitiço de mesmo nome no jogo não falha | 69, sempre ligado | não |
+| 16 | Golpe improvisado | O próximo acerto corpo a corpo, à escolha: cegar 2 rodadas (salvaguarda contra sopro), desarmar (petrificação), segurar 1 rodada (paralisia), atordoar 2d4 rodadas (sopro) ou matar (morte; imune quem tem mais nível que ele). 1 vez por dia no 16, 2 no 21 e 3 no 26. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01387.htm) | 1 por dia, e pode ser aprendido várias vezes, uma por uso; cinco efeitos com essas salvaguardas | o livro cobra pontos por uso extra e não fixa quantos: a escada de 5 em 5 níveis é escolha nossa, a mesma do Sentir Perigo do livro; cegar dura 2 rodadas, a média de quem precisa tirar 9 ou menos num dado de 20 a cada rodada | 248 (efeito no golpe) até acertar, escolhido por 214 | não |
+| 20 | Golpe de mestre | O golpe pelas costas que fere pode, à escolha, adormecer 1 minuto, paralisar 2d6 rodadas ou matar; salvaguarda contra morte com -3. Uma vez por alvo a cada dia. | [Pathfinder](https://www.d20pfsrd.com/classes/unchained-classes/rogue-unchained/) | todo furtivo pode adormecer, paralisar 2d6 rodadas ou matar; salvaguarda; depois o alvo fica imune por 24 horas | C1 e C2 (nível 20: -3) | 340 com 206 no alvo por 24 horas | não |
+| 21 | Voo nas sombras | Escondido, salta para outro ponto à vista. 1 vez por hora de jogo. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01387.htm) | uma vez por hora move-se até 360 jardas, como Porta Dimensional, se o destino for tão escuro quanto a partida | a sombra do destino vira estar escondido, porque o motor não mede luz por ponto; 1 hora do jogo são 300 segundos | 124, com 318 que exige estar escondido | não |
+
+**Em aberto:**
+- Golpe que debilita: ver se a 340 vale também para o golpe à distância dos kits.
+- Evasão: achar no motor quem anula o dano da metade; se não houver, vira bônus na salvaguarda, e o texto diz.
+- Golpe improvisado: o golpe que mata não pode valer contra chefe de história: a lista de imunes tem de sair de programa.
+- Golpe de mestre: mesmos imunes do Golpe improvisado.
+- Voo nas sombras: a Porta Dimensional pula portas da história: vale a mesma trava decidida para a Transposição do conjurador.
+
+**Ficou de fora:**
+- Classificar armadilhas, Queda, Pé de pluma e Adaptação (High-Level Campaigns, 11): dois testes para desarmar, cair de muro, andar sobre neve e lutar em chão ruim não existem no motor.
+- Sentir perigo (High-Level Campaigns, 16): o jogo mostra emboscada quando ela aparece; não há intenção hostil para ler.
+- Viagem nas sombras (High-Level Campaigns, 16): velocidade que muda com a luz de cada ponto; o motor não sabe a luz do ponto. O Voo nas sombras cobre a ideia.
+- Acuidade: Destreza no lugar da Força para acertar (Pathfinder, 1 e 3): o motor não troca o atributo; seria um bônus fixo, igual ao que a perícia de arma já dá.
+- Correr, sair da luta e esconder-se como ação bônus (BG3, 2) e metade do dano de um golpe por rodada (BG3, 5): sem ação bônus nem reação no motor.
+- Perícia acima de 95% (High-Level Campaigns, 11): o jogo original já deixa passar de 100.
+
+## Louco Furioso (`BERSERKER`, guerreiro): proposta
+
+A fúria que protege a mente: entra na luta contra magos quando os outros são dominados, e paga ao sair. É guerreiro inteiro, com grande maestria, menos à distância.
+
+Paga com: Ao sair da fúria, -2 para acertar, no dano e na classe de armadura, e perde os 15 pontos de vida (jogo original; o livro também cansa). Não se especializa em arma à distância (o livro nem deixa usá-la em fúria). Não pode ser ordeiro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Enfurecer | Por 1 turno, +2 para acertar, no dano e na classe de armadura, 15 pontos de vida, e imune a encantamento, confusão, imobilizar, imbecilidade, medo, labirinto, aprisionamento, atordoar, dreno de nível e sono. 1 vez por dia e mais 1 a cada 4 níveis. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CFH/DD05140.htm) | +1 para acertar, +3 no dano, 5 pontos de vida; imune a encanto, sono, medo, comando e mais uma dúzia de feitiços | os números são os do jogo original; 15 pontos de vida ficam entre os 5 do louco furioso e os 10 do anão da fúria | já existe | sim |
+| 6 | Frenesi | Em fúria, 1 meio ataque a mais por rodada; +1 no dano no 9. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Frenzy) | gasta uma fúria: +2 no dano (+3 no 9) e um ataque como ação bônus, por 10 turnos | C1, do 3 para o 6; um ataque inteiro a mais dobraria o dano do nível, por isso meio | 1 (ataques por rodada) e 73 dentro da fúria | não |
+| 10 | Presença que intimida | Na fúria, um inimigo a até 9 metros foge por 2 rodadas; salvaguarda contra feitiço. 1 vez por fúria. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Berserker) | ação: amedronta um inimigo, e pode manter o medo | C1 e C2 | 24 num alvo, dado ao entrar na fúria | não |
+| 12 | Frenesi sem morte | Em fúria, a primeira pancada que o mataria não o derruba por 1 rodada: fica com 1 ponto de vida. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/barbarian/rage-powers) | em fúria, ignora por 1 rodada as consequências de ter 0 de vida ou menos | C1 | 208 por 1 rodada, posto por 232, uma vez por fúria | não |
+| 17 | Fôlego de ferro | Ao sair da fúria, não cansa mais. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/barbarian.html) | no 17 o bárbaro não fica fatigado depois da fúria | C1 | magia de fúria própria, do 17 em diante, sem a parte do cansaço | não |
+| 20 | Fúria poderosa | A fúria passa a dar +4 para acertar e no dano. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/barbarian.html) | +8 de Força no 20, o dobro do nível 1 | C1; dobra o +2, como o livro dobra a Força | magia de fúria própria | não |
+
+**Em aberto:**
+- Frenesi: o motor limita a 5 ataques: medir com duas armas e Velocidade.
+- Fúria poderosa: medir contra o kensai no 20 e no 30.
+
+**Ficou de fora:**
+- Luta até todos caírem e teste para não ferir aliado (Complete Fighter's Handbook): tira o personagem da mão de quem joga; o jogo original já deixou de fora.
+- Virar o animal (Pathfinder, Beastkin): é outro kit, e a metamorfose fica com o druida.
+- Fúria do bárbaro com +6 de Força: aí os dois kits virariam um.
+
+## Matador de magos (`WIZARD_SLAYER`, guerreiro): proposta
+
+Contra quem lança feitiço, ninguém é pior de enfrentar; contra o resto, é um guerreiro sem anéis nem mantos. Nenhuma edição lida tem a classe pronta: as peças são poderes de fúria do Pathfinder e o talento Mage Slayer do Baldur's Gate 3.
+
+Paga com: Nenhum objeto mágico além de arma e armadura (jogo original). Fora da luta contra conjuradores não tem poder nenhum a mais.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Golpe que cala | Cada acerto num conjurador soma 25% de falha nos feitiços dele. | [jogo original](https://bg3.wiki/wiki/Mage_Slayer) | quem ele acerta tem desvantagem para manter a concentração | números do jogo original | já existe | sim |
+| 1 | Couro contra magia | 1% de resistência à magia por nível até o 19; depois, +5% e +1% alternados. | [jogo original](https://www.d20pfsrd.com/classes/core-classes/barbarian/rage-powers/paizo-rage-powers/superstition-ex) | bônus nas salvaguardas contra magia, que cresce a cada 4 níveis | números do jogo original | já existe | sim |
+| 2 | Superstição | +1 na salvaguarda contra feitiço; +2 no 10, +3 no 18 e +4 no 26. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/barbarian/rage-powers/paizo-rage-powers/superstition-ex) | +2 contra magia no 2 e mais 1 a cada 4 níveis; recusa magia de aliado | C1; metade, porque no Pathfinder a dificuldade também sobe com o nível de quem lança | 37 | não |
+| 2 | Caçador de bruxos | +1 no dano contra quem lança feitiço; +1 a cada 4 níveis, até +5 no 18. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/barbarian/rage-powers/paizo-rage-powers/witch-hunter-ex/) | em fúria, +1 no dano contra quem tem magia, e mais 1 a cada 4 níveis | C1; fora da fúria, que ele não tem | 179 para mago, feiticeiro, clérigo, druida, bardo e xamã | não |
+| 6 | Quebra-feitiço | O próximo acerto dissipa a magia do alvo, com a força do nível dele. 1 vez por dia; 2 no 12 e 3 no 18. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/barbarian/rage-powers/paizo-rage-powers/spell-sunder-su/) | 1 vez por fúria, um golpe contra a magia: por pouco suprime 1 ou 2 rodadas, por 10 ou mais dissipa | C1; a disputa vira a do Dissipar Magia (nível contra nível); 1, 2 e 3 por dia é escolha nossa, a escada das fúrias que cabem num dia | 248 com 58 até acertar | não |
+
+**Em aberto:**
+- Superstição: o livro cobra recusar magia de aliado; aqui o preço já é não usar anel, manto nem amuleto.
+- Caçador de bruxos: criatura com magia inata e classe de monstro fica de fora: medir quantas são.
+
+**Ficou de fora:**
+- Atacar de reação quem lança feitiço ao lado (BG3, Mage Slayer): sem reação no motor.
+- Golpe de morte (High-Level Campaigns, 15): é de qualquer guerreiro no livro; fica com o guerreiro puro.
+- Do 19 em diante ele só tem a resistência, que segue subindo: nenhuma fonte lida dá poder de matador de magos nesses níveis, e não se inventa.
 
 ## Mestre das feras (`BEASTMASTER`, patrulheiro): proposta
 
@@ -346,4 +571,4 @@ Paga com: Nenhuma armadura acima de couro (jogo original; é também a regra do 
 
 ## Sem ficha ainda
 
-`BARD`, `BLADE`, `JESTER`, `SKALD`, `CLERIC`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `FIGHTER`, `BARBARIAN`, `BERSERKER`, `DWARVEN_DEFENDER`, `KENSAI`, `WIZARD_SLAYER`, `MAGE`, `WILDMAGE`, `MONK`, `DARK_MOON`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `THIEF`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`
+`BARD`, `BLADE`, `JESTER`, `SKALD`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `MAGE`, `WILDMAGE`, `MONK`, `DARK_MOON`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`

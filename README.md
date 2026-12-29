@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 140 de 326 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 140 de 330 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -410,7 +410,7 @@ Ainda sem lugar nas seções acima.
 - P286 🔨 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
 - P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrifício de Jerrod no 1, e ao equivalente no 2; so com base oficial
 - P288 🔨 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequencia sem volta
-- P289 🔨 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
+- P289 🧪 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
 - P290 🔨 Páginas do mago no diário de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende)
 - P291 🔨 O diário de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta
 - P292 🔨 Consequencia BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer
@@ -448,6 +448,10 @@ Ainda sem lugar nas seções acima.
 - P324 📋 Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro
 - P325 🔨 Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam
 - P326 ✅ Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada
+- P327 📋 Junto das classes, reformular TODAS as habilidades passivas e perícias (skills) do jogo pelos manuais, livros e regras: os três casos que ele citou se fazem ao pé da letra e valem de modelo para tudo que é parecido
+- P328 📋 Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras
+- P329 📋 Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais
+- P330 📋 Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -461,6 +465,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2110: Dano contra criaturas grandes, como na tabela do livro: longa, bastarda, montante, katana, curta, lança, alabarda, malho e mangual
 - Componente 2120: Estilos de luta do livro: duas mãos mais rápida com 1 ponto, ambidestro com 2 pontos em duas armas, e o texto das perícias certo
 - Componente 2130: O sacerdote de Mask tem a perícia de achar e desarmar armadilhas do livro: 15% por nível, no máximo 95%
+- Componente 2140: Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save
 
 # Por dentro do projeto
 
@@ -474,10 +479,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 326 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 163 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 330 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 164 componentes, um a um |
 
-Em números: 636 programas em Python e 2251 testes automáticos.
+Em números: 640 programas em Python e 2262 testes automáticos.
 
 ## Como o trabalho é conferido
 

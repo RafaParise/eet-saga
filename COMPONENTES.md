@@ -179,3 +179,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2110 | Dano contra criaturas grandes, como na tabela do livro: longa, bastarda, montante, katana, curta, lança, alabarda, malho e mangual |
 | 2120 | Estilos de luta do livro: duas mãos mais rápida com 1 ponto, ambidestro com 2 pontos em duas armas, e o texto das perícias certo |
 | 2130 | O sacerdote de Mask tem a perícia de achar e desarmar armadilhas do livro: 15% por nível, no máximo 95% |
+| 2140 | Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save |

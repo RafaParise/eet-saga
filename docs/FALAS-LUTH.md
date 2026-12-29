@@ -287,7 +287,7 @@ Ele quer consequência bem pesada no 1, no 2 e fora deles, também depois de com
 | Luth velho | depois da 1ª | **Mystra apaga a viagem de 1281**; a de 1310 se perde; castigo comum |
 | Luth velho | depois das duas | **Mystra apaga as duas**; castigo comum |
 
-**Apagar a viagem:** somem os itens e o ouro que vieram dela, mesmo os já entregues; a experiência ganha lá é descontada de cada um; o livro daquele Icewind Dale fica em branco, só com a página da morte de Luth.
+**Apagar a viagem:** somem os itens que vieram dela, mesmo os já entregues; o ouro fica (decisão do Rafael, 28/12/2026, fala 1ba9d3be); a experiência ganha lá é descontada de cada um; o livro daquele Icewind Dale fica em branco, só com a página da morte de Luth.
 **Castigo comum (já aprovado):** protagonista Bom ou Neutro vira Mau, o próximo nível custa o dobro, reputação no mínimo e os companheiros reagem.
 **O que não muda:** a história do Baldur's Gate segue como a original. Parar o ataque a tempo continua sem castigo.
 

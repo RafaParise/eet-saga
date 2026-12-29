@@ -18,6 +18,25 @@ COPY_EXISTING ~ohmask.2da~ ~override~
   COUNT_2DA_ROWS uv_col uv_lin
   INSERT_2DA_ROW uv_lin uv_col ~%uv_linha%~  // no fim: linha alem da ultima reprova a instalacao
 BUT_ONLY
+// O motor multiplica o bonus permanente de pericia (e os ajustes de raca e Destreza) pela coluna do kit nesta tabela. OHMASK tinha 0 em tudo: nem o +5% do proprio kit valia (29/12/2026).
+COPY_EXISTING ~thiefscl.2da~ ~override~
+  uv_o = INDEX_BUFFER(CASE_SENSITIVE EVALUATE_REGEXP ~[ %TAB%]OHMASK[ %TAB%%WNL%]~)
+  PATCH_IF uv_o < 0 BEGIN PATCH_FAIL ~pericia_de_mask: thiefscl.2da sem a coluna OHMASK~ END
+  READ_ASCII 0 uv_cab (uv_o)
+  INNER_PATCH ~%uv_cab%~ BEGIN COUNT_REGEXP_INSTANCES ~[^ %TAB%%WNL%]+~ uv_antes_dela END
+  uv_k = uv_antes_dela - 2  // menos as 3 palavras das duas primeiras linhas (2DA, V1.0, valor padrao), mais a coluna do nome
+  COUNT_2DA_COLS uv_col
+  COUNT_2DA_ROWS uv_col uv_lin
+  uv_feitas = 0
+  FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 0 uv_col uv_nome
+    PATCH_IF ~%uv_nome%~ STR_EQ ~PICK_POCKETS~ || ~%uv_nome%~ STR_EQ ~FIND_TRAPS~ || ~%uv_nome%~ STR_EQ ~MOVE_SILENTLY~ || ~%uv_nome%~ STR_EQ ~HIDE_IN_SHADOWS~ BEGIN
+      SET_2DA_ENTRY uv_i uv_k uv_col 100
+      ++uv_feitas
+    END
+  END
+  PATCH_IF uv_feitas != 4 BEGIN PATCH_FAIL ~pericia_de_mask: %uv_feitas% pericias em thiefscl.2da, esperava 4~ END
+BUT_ONLY
 OUTER_SET uv_ref = 0 - 1
 COPY_EXISTING - ~kitlist.2da~ ~override~
   COUNT_2DA_COLS uv_col

@@ -1,0 +1,25 @@
+// matador_no_trono.tph - P223 (29/12/2026): jogo NOVO no Trono de Bhaal. O EET limpa os poderes (K#REMBHA) e da a Mudanca para Matador no mesmo bloco da AR4000.
+// A limpeza chega depois e podia levar o poder junto: ficou em 2 de 3 partidas novas, e em nenhuma carregada do save do capitulo 8, gravado antes de tudo assentar.
+// Agora uma magia tira, da e so entao marca UVMATADO; enquanto a marca nao vier, a area lanca de novo. Dar duas vezes nao soma, porque ela tira antes. Prova: provar_matador_trono.py
+COPY_EXISTING ~k#rembha.spl~ ~override/uvmatad.spl~  // da propria limpeza: a area lanca, e o alvo dos efeitos e quem recebe (2)
+  LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = "-1" END
+  LPF ADD_SPELL_EFFECT INT_VAR insert_point = 0 opcode = 172 target = 2 timing = 1 resist_dispel = 2 probability1 = 100 STR_VAR resource = ~SPIN822~ END
+  LPF ADD_SPELL_EFFECT INT_VAR insert_point = 1 opcode = 171 target = 2 timing = 1 resist_dispel = 2 probability1 = 100 STR_VAR resource = ~SPIN822~ END
+  LPF ADD_SPELL_EFFECT INT_VAR insert_point = 2 opcode = 265 target = 2 parameter1 = 1 timing = 1 resist_dispel = 2 probability1 = 100 STR_VAR resource = ~UVMATADO~ END
+COPY_EXISTING ~ar4000.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    uv_n = 0
+    REPLACE_EVALUATE CASE_INSENSITIVE ~^[^%WNL%]*AddSpecialAbility("SPIN822")[^%WNL%]*$~ BEGIN ++uv_n END ~~
+    PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~matador_no_trono: a AR4000 da a SPIN822 %uv_n% vezes, esperava 1~ END
+  END
+<<<<<<<< .../uvmatad.baf
+IF
+  Global("NEWGAME_TOB","GLOBAL",1)
+  Global("UVMATADO","GLOBAL",0)
+THEN
+  RESPONSE #100
+    ReallyForceSpellRES("UVMATAD",Player1)
+    Continue()
+END
+>>>>>>>>
+EXTEND_TOP ~ar4000.bcs~ ~.../uvmatad.baf~

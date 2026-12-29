@@ -9,7 +9,8 @@ Le 100% de quem os tira: efeito 172 de magia e item, e RemoveSpell de roteiro e 
   HISTORIA   a cena do Irenicus roubando a alma no Spellhold (CUT41I): fica como no original (decisao do Rafael, 25/12/2026)
   CONTA      a conta do 1340 em Brynnlaw: RemoveSpellRES gasta UM uso, nao apaga (visto em jogo, 25/12/2026), e a cena UVBHCON descansa em seguida; sem essa cena no jogo, nao vale
   DEVOLVIDO  o Plano de Bolso, que o BALDUR25 poe de volta sozinho
-Conserto: mods/univo_eet/lib/poderes_bhaal.tph (1320).
+CORRIDA: bloco que lanca a limpeza e da o mesmo poder logo atras reprova sempre: a limpeza chega depois e as vezes o leva (29/12/2026: Trono novo, 2 de 3 partidas).
+Conserto: mods/univo_eet/lib/poderes_bhaal.tph (1320) e matador_no_trono.tph (2140).
 Uso: python3 ferramentas/poderes_bhaal.py JOGO [--md docs/PODERES-DE-BHAAL.md]   (~20 s)   saida 0 = nada tira poder sem motivo; 1 = lista o que tira
 """
 import argparse
@@ -78,7 +79,12 @@ def julgar(magias, blocos):
                 if any(a in LANCAR and x == m for a, x in acoes(b)):
                     out.append((f"{r} lanca {m}", falta, "HISTORIA" if (r, m) == ("cut41i", "spin838") else "AVULSA" if r == "bg2600" or comeco_do_zero(b) else ""))
     for r, b in blocos:
-        for a, x in acoes(b):
+        ac = acoes(b)
+        for m in {x for a, x in ac if a in LANCAR}:
+            da, tira = magias.get(m, (set(), set()))
+            if p := (tira - da) & {x for a, x in ac if a in DAR}:
+                out.append((f"{r} lanca {m} e da em seguida, no mesmo bloco", p, ""))
+        for a, x in ac:
             if a in TIRAR and x in PODERES:
                 out.append((f"{r} tira", {x}, "DEVOLVIDO" if x == "spin649" and volta else "CONTA" if descansa and x in SONHOS and "UVBHCON" in b else ""))
     return out

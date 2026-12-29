@@ -2,7 +2,7 @@
 """provar_mask.py - P275, numa COPIA com o componente 2130: o sacerdote de Mask ganha a pericia do livro ao subir de nivel e desarma com ela (28/12/2026).
 
   niveis   dois sacerdotes nus, um de Mask e um comum, sobem do 0 ao 8 pela tela do jogo (a partida do provar_classes.py); os pontos gravados na ficha: 15 no 1, 45 no 3, 95 no 8; o comum, nada
-  desarme  o de Mask, com a ficha que saiu da outra partida, no lugar do clerigo da provar_desarme_jogos.py em Candlekeep: a biblioteca tem de usar 95, e nao os 34 de um sacerdote comum do nivel 8
+  desarme  o de Mask, com a ficha que saiu da outra partida, no lugar do clerigo da provar_desarme_jogos.py em Candlekeep: a biblioteca tem de usar 95 mais os ajustes de raca e Destreza, e nao os 34 de um sacerdote comum do nivel 8
 Uso: ~/.cache/eet-vaga.sh python3 provar_mask.py COPIA DESTINO --base SAVE --equipe SAVE [--so niveis|desarme] [--so-comparar]    (~2 min e ~2 min)
 Saida 0 = certo; 1 = diferente; 2 = sem prova.
 """
@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import provar_classes as pc  # noqa: E402
 import provar_desarme_jogos as dj  # noqa: E402
+from lojas_itens import Leitor  # noqa: E402
 
 v = pc.v
 CLERIGO, MASK = 3, 0x402E0000
@@ -26,6 +27,15 @@ CASOS = tuple((nome, CLERIGO, kit, (0, 1), XP, (VAZIO,) * 3) for nome, kit in ((
 
 def pericia(efeitos):
     return sum(PONTOS.get(r, 0) * n for r, n in efeitos.items())
+
+
+def ajuste(ficha, ler):
+    """o que a raca e a Destreza somam em Achar Armadilhas, como no ladrao"""
+    def le(nome, linha):
+        t = [x.split() for x in ler(nome, "2da").decode("latin-1").splitlines()]
+        return next(int(x[1 + t[2].index("FIND_TRAPS")]) for x in t[3:] if x and x[0] == linha)
+    raca = ("HUMAN", "ELF", "HALF_ELF", "DWARF", "HALFLING", "GNOME", "HALFORC")[ficha[0x272] - 1]
+    return le("skillrac", raca) + le("skilldex", str(ficha[0x23C]))
 
 
 def niveis(a):
@@ -56,8 +66,9 @@ def desarme(a):
     if s == 2:
         return ["SEM PROVA: a partida do desarme nao acabou"]
     log = (a.destino / "desarme-biblioteca.txt").read_text(encoding="utf-8", errors="replace")
+    deve = 95 + ajuste(mask, Leitor(a.copia).ler)
     usou = {int(x) for x in re.findall(r"(?m)^(?:acerta|erra) .+ (\d+) \d+$", log)}
-    return (["o desarme falhou"] if s else []) + ([f"a biblioteca usou a pericia {sorted(usou)}, esperava 95"] if usou != {95} else [])
+    return (["o desarme falhou"] if s else []) + ([f"a biblioteca usou a pericia {sorted(usou)}, esperava {deve}"] if usou != {deve} else [])
 
 
 def main(argv=None):
