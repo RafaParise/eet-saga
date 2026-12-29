@@ -7,7 +7,8 @@ Guerreiros com o arco longo do jogo (efeito 1 no modo 1, "fica em 2") e com um i
   tabela  niveis 1, 7, 13 e 30, com 1, 2 e 5 pontos (os seis pares que mudam a tabela).
   soma    nivel 13, 2 pontos: com pressa, pressa maior, +1 ataque, "fica em 5"; arco de 4 ataques no modo 3; e o arco do modo 1 com um -1 junto.
   meio    o arco com "fica em 1 1/2" no modo 1, niveis 1, 7 e 13, com 1, 2 e 5 pontos, e ladrao e bardo com 1 ponto.
-Uso: python3 medir_ataques_arco.py COPIA DESTINO [tabela|soma|meio] [--so-comparar]      Saida 0 = tudo medido; 2 = falta medida
+  poupa   o arco que "fica em 2" para todos e em 1 1/2 so para as classes guerreiras (177 por classe).
+Uso: python3 medir_ataques_arco.py COPIA DESTINO [tabela|soma|meio|poupa] [--so-comparar]      Saida 0 = tudo medido; 2 = falta medida
 """
 import argparse
 import struct
@@ -20,13 +21,16 @@ from provar_chamados import criaturas, fases as cena_de, salva
 ARCO, ESPADA, FLECHA = "BOW01", "SW1H01", "AROW01"
 P_ARCO, P_ESPADA, PILHA, ALJAVAS = 104, 89, 80, (13, 14, 15)
 ATAQUES = {**{n: n for n in range(6)}, 6: .5, 7: 1.5, 8: 2.5, 9: 3.5, 10: 4.5}  # como o motor escreve o numero de ataques
-ARCOS = {"modo 1": ARCO, "modo 3": "UVARC3", "modo 3, 4 ataques": "UVARC4", "modo 1 e -1": "UVARCN", "valor 1 1/2": "UVARC7"}
-MAIS = {"": (), "pressa": ((16, 0, 0),), "pressa maior": ((16, 0, 1),), "+1 ataque": ((1, 1, 0),), "fica em 5": ((1, 5, 1),), "ladrao": (), "bardo": ()}
-CLASSE = {"ladrao": 4, "bardo": 5}  # os outros sao guerreiros
+ARCOS = {"modo 1": ARCO, "modo 3": "UVARC3", "modo 3, 4 ataques": "UVARC4", "modo 1 e -1": "UVARCN", "valor 1 1/2": "UVARC7", "1 1/2 so guerreiros": "UVARCP"}
+MAIS = {"": (), "pressa": ((16, 0, 0),), "pressa maior": ((16, 0, 1),), "+1 ataque": ((1, 1, 0),), "fica em 5": ((1, 5, 1),), "ladrao": (), "bardo": (), "mago-ladrao": (), "paladino": (), "patrulheiro": (), "guerreiro-ladrao": (), "clerigo-patrulheiro": ()}
+CLASSE = {"ladrao": 4, "bardo": 5, "mago-ladrao": 13, "paladino": 6, "patrulheiro": 12, "guerreiro-ladrao": 9, "clerigo-patrulheiro": 18}  # os outros sao guerreiros
+GUERREIROS = (2, 6, 7, 8, 9, 10, 12, 16, 17, 18)  # CLASS.IDS: puros e multiplos com guerreiro, paladino ou patrulheiro
 LUGARES = [t.vaga(i) for i, v in enumerate(t.VAGAS) if v % 7 < 4]  # nas tres colunas da direita o jogo atirava a um terco do ritmo, com qualquer arco (29/12/2026)
 CASOS = {"tabela": [(n, p, a, "") for a in ("modo 1", "modo 3") for n, p in ((1, 1), (1, 2), (7, 2), (13, 2), (13, 5), (30, 2))],
          "soma": [(13, 2, a, m) for a in ("modo 1", "modo 3") for m in MAIS if m not in CLASSE] + [(13, 2, "modo 3, 4 ataques", ""), (13, 2, "modo 1 e -1", ""), (1, 2, "modo 1 e -1", "")],
-         "meio": [(n, p, "valor 1 1/2", "") for n in (1, 7, 13) for p in (1, 2, 5)] + [(n, 1, "valor 1 1/2", c) for c in CLASSE for n in (1, 13)]}
+         "meio": [(n, p, "valor 1 1/2", "") for n in (1, 7, 13) for p in (1, 2, 5)] + [(n, 1, "valor 1 1/2", c) for c in ("ladrao", "bardo") for n in (1, 13)],
+         "poupa": [(n, p, "1 1/2 so guerreiros", c) for n, p, c in ((1, 1, ""), (1, 2, ""), (7, 2, ""), (13, 2, ""), (13, 2, "+1 ataque"), (1, 1, "ladrao"), (13, 1, "ladrao"), (1, 1, "bardo"), (13, 1, "mago-ladrao"),
+                                                                    (13, 2, "paladino"), (13, 2, "patrulheiro"), (13, 2, "guerreiro-ladrao"), (13, 2, "clerigo-patrulheiro"))]}
 LUTA = 3  # vezes 16 s de tiro entre os dois saves
 RODADA = 6  # segundos
 PASSOS = "log:UVREF.salvo1[.] saves:s1,0 foto:tiro " + "".join(f"log:UVREF.espera{k}[.] " for k in range(LUTA)) + "log:UVREF.salvo2[.] saves:s2,0 log:UVREF.fim"
@@ -47,6 +51,22 @@ def arco(b, p1=2, modo=1, junto=None):
         b[z:z + 48] = b[onde[0]:onde[0] + 48]
         struct.pack_into("<ii", b, z + 4, *junto)
     return bytes(b)
+
+
+def so_guerreiros(b, p1):
+    """(o arco com um 177 por classe guerreira no fim dos efeitos de vestir, o .eff que ele chama: efeito 1, fica em p1)"""
+    b = bytearray(b)
+    fo, fi, n = struct.unpack_from("<IHH", b, 0x6A)
+    if fi or fo + 48 * n != len(b):
+        raise ValueError("os efeitos de vestir do arco nao sao os ultimos do arquivo")
+    for c in GUERREIROS:
+        b += struct.pack("<HBBiiBBIBB8s", 177, 1, 0, c, 5, 2, 0, 0, 100, 0, b"UVARCP") + bytes(20)
+    struct.pack_into("<H", b, 0x70, n + len(GUERREIROS))
+    e = bytearray(272)
+    e[:16] = b"EFF V2.0" * 2
+    struct.pack_into("<IIIiiI", e, 0x10, 1, 1, 0, p1, 1, 2)
+    struct.pack_into("<H", e, 0x2C, 100)
+    return bytes(b), bytes(e)
 
 
 def da_tabela(texto, nivel, pontos):
@@ -124,10 +144,11 @@ def main(argv=None):
         if not a.so_comparar:
             b, molde, cria = l.ler(ARCO.lower(), "itm"), d.mm.alvo(l, "a"), []
             arq = {"uvarc3.itm": arco(b, 2, 3), "uvarc4.itm": arco(b, 4, 3), "uvarcn.itm": arco(b, 2, 1, (-1, 0)), "uvarc7.itm": arco(b, 7, 1)}
+            arq["uvarcp.itm"], arq["uvarcp.eff"] = so_guerreiros(b, 7)
             bcs = d.compilar(a.copia, roteiro)
             for i, (nivel, pontos, qual, mais) in enumerate(casos):
                 x, y = LUGARES[i]
-                ficha = {**d.FICHA, 0x234: nivel, 0x235: 0, 0x236: 0, 0x238: 18, 0x271: 1, 0x272: 1, 0x273: CLASSE.get(mais, 2), 0x275: 1}
+                ficha = {**d.FICHA, 0x234: nivel, 0x235: nivel if CLASSE.get(mais) in (9, 13, 18) else 0, 0x236: 0, 0x238: 18, 0x271: 1, 0x272: 1, 0x273: CLASSE.get(mais, 2), 0x275: 1}
                 itens = [(d.pt.ARMA1, ARCOS[qual]), (d.pt.ARMA2, ESPADA), *((z, FLECHA) for z in ALJAVAS)]
                 f = bytearray(com_flechas(d.pt.bicho(molde, f"uvza{i:02}", [(233, pontos, P_ARCO), (233, pontos, P_ESPADA), *MAIS[mais]], ficha=ficha, itens=itens)))
                 f[0x248:0x250] = f"UVNA{i:02}".encode().ljust(8, b"\0")
@@ -153,8 +174,9 @@ def main(argv=None):
         for i, ((nivel, pontos, qual, mais), (com, espada, volta)) in enumerate(zip(casos, leituras(linhas, len(casos)))):
             gasta = por_rodada(*(z.get(f"uvza{i:02}") for z in fichas), tempo) if len(fichas) == 2 else None
             falta += None in (com, espada, volta, gasta)
-            soma = 0 if mais in CLASSE else da_tabela(tabela, nivel, pontos)  # a tabela so vale para guerreiro
-            base = 1.5 if qual == "valor 1 1/2" else 2
+            guerreiro = CLASSE.get(mais, 2) in GUERREIROS
+            soma = 0 if not guerreiro else da_tabela(tabela, nivel, pontos)  # a tabela so vale para guerreiro
+            base = 1.5 if qual == "valor 1 1/2" or qual == "1 1/2 so guerreiros" and guerreiro else 2
             print(f"{'SEM MEDIDA' if None in (com, espada, volta, gasta) else 'medido    '} nivel {nivel:2}, {pontos} pontos, {qual}{', ' + mais if mais else ''}: motor {com}, flechas por rodada {gasta}; espada {espada}; arco de novo {volta} (tabela: arco {base + soma}, espada {1 + soma})")
     return 2 if falta else 0
 

@@ -53,3 +53,11 @@ def test_leituras():
 
 def test_cabe_na_rua():
     assert all(len(c) <= len(m.LUGARES) for c in m.CASOS.values())
+
+
+def test_so_guerreiros():
+    b, e = m.so_guerreiros(item((7, 9, 21), (1, 2, 1)), 7)
+    assert le(b)[:2] == [(7, 9, 21), (1, 2, 1)] and le(b)[2:] == [(177, c, 5) for c in m.GUERREIROS] and struct.unpack_from("<H", b, 0x70)[0] == 12
+    assert (len(b) - 0x72) % 48 == 0 and b[0x72 + 96 + 20:].startswith(b"UVARCP") and b[0x72 + 96 + 18] == 100
+    assert len(e) == 272 and struct.unpack_from("<IIIii", e, 0x10) == (1, 1, 0, 7, 1)
+    assert 4 not in m.GUERREIROS and 5 not in m.GUERREIROS
