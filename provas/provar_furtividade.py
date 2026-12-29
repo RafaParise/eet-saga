@@ -14,8 +14,11 @@ Saida 0 = como a regra; 1 = o motor fez outra coisa; 2 = falta prova.
 import argparse
 import math
 import os
+import signal
 import struct
 import sys
+import threading
+import time
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -124,7 +127,8 @@ def ladrao(ficha, silencio, sombras):
 
 
 def roteiro(bloco):
-    t = ""
+    # quem mora em Candlekeep puxa conversa e o relogio do jogo para (Imoen aos 65 s, Tethtoril aos 80 s): todo neutro a vista sai de cena; quem le o roteiro e ALLY
+    t = bloco(['See([NEUTRAL])'], ['ActionOverride([NEUTRAL],DestroySelf())', 'Continue()'])
     for n, (_, _, anda) in CASOS.items():
         n = n.upper()
         t += bloco(['Global("UVQPRON","GLOBAL",1)', f'!ModalStateObject("{n}",STEALTH)', f'ObjectActionListEmpty("{n}")'], [f'ActionOverride("{n}",Hide())'])
@@ -140,6 +144,27 @@ def biblioteca(convidados):
     return so
 
 
+def vigia(log, fim, parado=90, passo=10):
+    """relogio do jogo parado ha `parado` segundos: conversa, pausa ou tela aberta. Encerra o jogo DESTA prova (o que tem o UVFURTO_LOG dela)"""
+    visto, desde = -1, time.monotonic()
+    while not fim.wait(passo):
+        tam = log.stat().st_size if log.is_file() else -1
+        if tam != visto or tam < 0:
+            visto, desde = tam, time.monotonic()
+        elif time.monotonic() - desde > parado:
+            print("PAROU: o relogio do jogo nao anda; ver a foto", flush=True)
+            for p in Path("/proc").glob("[0-9]*"):
+                try:
+                    if (p / "comm").read_text().strip() == "BaldursGateII" and f"UVFURTO_LOG={log}".encode() in (p / "environ").read_bytes().split(b"\0"):
+                        pai = int((p / "stat").read_text().rsplit(")", 1)[1].split()[1])
+                        os.kill(int(p.name), signal.SIGKILL)
+                        if Path(f"/proc/{pai}/comm").read_text().strip() == "sh":  # o roteiro da partida, que dormiria ate o fim do prazo e seguraria a fila
+                            os.kill(pai, signal.SIGKILL)
+                except (OSError, ValueError):
+                    pass
+            return
+
+
 def jogar(copia, destino, segundos, quadros):
     import provar_talentos_dados as d
     import provas_da_final
@@ -147,7 +172,7 @@ def jogar(copia, destino, segundos, quadros):
     if not copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
     v, p, over = d.v, d.p, copia / "override"
-    arq = {"uvqleit.cre": d.pt.bicho(d.mm.alvo(d.mm.gm.Leitor(copia), "a"), "uvqleit", ficha=dict(zip(range(0x248, 0x24E), b"UVQLER"))),
+    arq = {"uvqleit.cre": d.pt.bicho(d.mm.alvo(d.mm.gm.Leitor(copia), "a"), "uvqleit", ficha=dict(zip(range(0x248, 0x24E), b"UVQLER")), lado=4),
            "uvqler.bcs": d.compilar(copia, lambda: roteiro(d.g.bloco))}
     if [n for n in arq if (over / n).exists()]:
         sys.exit("a copia ja tem o elenco desta prova: tirar antes")
@@ -165,6 +190,8 @@ def jogar(copia, destino, segundos, quadros):
     E = d.E
     # o nome de roteiro dela e imoen2, em todas as fichas. Sem tirar a Imoen de Candlekeep, ela puxa conversa e o relogio do jogo para (29/12, 01h38: 784 passos em 90 s)
     fases = [(800, "uvLog('comeca')"), (2500, E('ActionOverride(Player1,CreateCreature("uvqleit",[1110.700],0))')), (2500, E('ActionOverride("imoen2",DestroySelf())')), (1500, E('SetGlobal("UVQPRON","GLOBAL",1)')), (1000 * segundos, "uvLog('contando')"), (400, "uvLog('fim')")]
+    fim = threading.Event()
+    threading.Thread(target=vigia, args=(log, fim), daemon=True).start()
     try:
         for n, b in arq.items():
             (over / n).write_bytes(b)
@@ -173,6 +200,7 @@ def jogar(copia, destino, segundos, quadros):
             if y.startswith(("ERRO", "nao")):
                 print(y)
     finally:
+        fim.set()
         for n in arq:
             (over / n).unlink(missing_ok=True)
 

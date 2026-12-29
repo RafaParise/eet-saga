@@ -33,8 +33,8 @@ FOI = 'SetGlobal("UVTEMPO","GLOBAL",1)'
 NOVO = ("Eu achei que os conhecia", "Talvez não fosse você", "A lei do conduto é uma só")
 DE_QUEM_FOI = ("Ainda falta uma viagem", "o que veio de 1281")
 PARADAS = {"antes": "AR0406", "chegada": "IW1000", "guardou": "IW1000", "navio": "IW1000", "ficou": "IW1000", "volta": "AR0406"}
-# P293 --andar: tres areas do Icewind Dale 2 (IW1100 deste arquivo; IW5004 de provas/provar_bosque.py:19; IW5000 de provas/provar_cena_escondida.py:26)
-AREAS = ("IW1100", "IW5004", "IW5000")
+# P293 --andar: tres areas do Icewind Dale 2 (a cidade de Targos, uma casa dela e uma de Kuldahar, calmas em provar_casas.py; em IW5000 os lobos matavam familiares e convidados e a prova media outra coisa, 29/12)
+AREAS = ("IW1100", "IW1006", "IW6006")
 MISSAO = ("Garradun_Quest", 1, 3)  # a de Targos, opcional: 1 = pedida, 3 = paga (11GARRAD.DLG, estados 3 e 11; lido no jogo em 28/12)
 
 
@@ -102,7 +102,7 @@ def passos(andar=False):
     return (ida + "foto:chegada saves:chegada,0 log:UVREF.comeca log:UVREF.homem espera:2 foto:homem " + abre("caixote", "caixote") + "log:UVREF.fecha[.] espera:1 foto:guardado " + pronto
             + "log:UVREF.guardou[.] espera:4 saves:guardou,0 log:UVREF.cidade espera:1 foto:cidade log:UVREF.vence[.] pula:UVREF.navio espera:1 foto:navio log:UVREF.navio[.] espera:4 saves:navio,0 "
             + (m.passos_andar(AREAS) if andar else "") + abre("fechado", "fechado") + pronto + "espera:3 foto:narracao log:UVREF.ficou[.] espera:4 foto:ficou saves:ficou,0 " + abre("parte", "parte") + pronto
-            + "espera:3 foto:partindo espera:35 foto:voltando espera:15 foto:voltou " + pronto + "log:UVREF.fim espera:3 foto:volta saves:volta,0").split()
+            + "espera:3 foto:partindo " + "log:UVLUTHR,m_nValue=2 " * 4 + "espera:6 foto:voltou " + pronto + "espera:4 " + pronto + "log:UVREF.fim espera:3 foto:volta saves:volta,0").split()
 
 
 def ler(save):

@@ -49,7 +49,7 @@ def test_andar():
     boa["andou"] = copy.deepcopy(boa["navio"]) | {"globais": {var.lower(): fechada}}
     boa["volta"]["globais"][var.lower()] = fechada
     assert p.julgar(boa, LOG, andar=MISSAO) == [] and p.julgar(_boa(), LOG, andar=MISSAO)[0] == "SEM PROVA: a partida nao chegou a area1"
-    for muda, diz in ((lambda x: x["area1"].update(area="IW1000"), "area1: a equipe esta em IW1000, esperava IW1100"), (lambda x: x["andou"].update(area="IW5000"), "andou: a equipe esta em IW5000"),
+    for muda, diz in ((lambda x: x["area1"].update(area="IW1000"), "area1: a equipe esta em IW1000, esperava IW1100"), (lambda x: x["andou"].update(area="IW6006"), "andou: a equipe esta em IW6006"),
                       (lambda x: x["volta"]["globais"].update({var.lower(): aberta}), "volta: a missao MISSAO_DE_TESTE esta em 1"), (lambda x: x["area2"]["cinco"].update(c="IW1100"), "area2: ficaram para tras")):
         y = copy.deepcopy(boa)
         muda(y)

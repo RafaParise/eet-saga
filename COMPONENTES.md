@@ -182,3 +182,6 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2140 | Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save |
 | 2150 | Perícias do livro: Mover-se em Silêncio e Esconder-se nas Sombras têm cada uma o seu efeito |
 | 2160 | A Evasão vale também contra Golpe Sagrado e Doença Profana, e a descrição de quatro druidas e do Dançarino das Sombras conta tudo o que eles ganham |
+| 2170 | No Icewind Dale a morte do protagonista encerra a partida, como no resto da saga, e a gravação automática por intervalo funciona |
+| 2180 | Trono de Bhaal: quem é mau ou mal-afamado também recebe o que Yoshimo deixou no templo de Ilmater |
+| 2190 | Classes e kits pelos livros: os poderes que cada um devia ter e não tinha, com a fonte de cada número em docs/FICHAS-CLASSES.md |

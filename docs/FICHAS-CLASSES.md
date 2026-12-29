@@ -3,7 +3,7 @@
 Gerado por `python3 ferramentas/fichas_classes.py --md`; não editar à mão. Dados: `docs/fichas-classes.json`.
 **Proposta não é jogo:** só está no jogo o que diz *sim* na última coluna. Os livros foram lidos em cópia digital, que dá a seção e não a página impressa.
 
-Com ficha: 38. Sem ficha: 22.
+Com ficha: 60. Sem ficha: 0.
 
 ## Como se converte de uma edição para a outra
 
@@ -26,6 +26,8 @@ Com ficha: 38. Sem ficha: 22.
 - **C18.** Redução de dano. 5 pontos a menos por golpe viram 15% de resistência a dano físico: 5 sobre os 30 de um golpe forte em nível alto, a régua que o jogo original usou no Bárbaro (20% no 19) e que a ficha do Guerreiro já segue.
 - **C19.** Uma vez por encontro vale 3 vezes por dia, a mesma conta do descanso curto (C16).
 - **C20.** Ataque Extra do Baldur's Gate 3: lá todo combatente ganha um golpe a mais por volta do 5. Aqui o guerreiro ganha o mesmo golpe em duas metades, no 7 e no 13; quem o recebe por outra classe segue essas metades.
+- **C21.** Reação do Baldur's Gate 3 sem limite de uso acontece sozinha, uma vez por rodada: é o ritmo dela lá.
+- **C22.** Pontos de feitiçaria. Lá são tantos por dia quanto o nível, até 12. Usos por dia = pontos divididos pelo custo e pelo número de poderes que os gastam, sem crescer depois do 12.
 
 ## Abjurador (`ABJURER`, mago): proposta
 
@@ -117,6 +119,32 @@ Paga com: No máximo um ponto em arma corpo a corpo (jogo original). Não usa ar
 - Tiro rápido (3.5, no 2; 2ª edição, elfo arqueiro): um ataque a mais no kit que já mais atira deixaria os outros para trás.
 - Baldur's Gate 3, Caçador: a Saraivada (11) é a mesma Chuva de flechas; o Matador de Colossos soma dano a quem já tem o maior à distância.
 - Interceptar flecha (Pathfinder, Toxófilo): o motor não desvia um projétil já lançado.
+
+## Assassino (`ASSASIN`, ladrão): proposta
+
+Um golpe, um morto. O resto do tempo ele some e envenena.
+
+Paga com: Só 15 pontos de perícia por nível (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Golpe pelas costas | Dano x2 a x5 como todo ladrão, x6 no 17 e x7 no 21. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01506.htm) | x5 do 13 em diante | números do jogo original | já existe | sim |
+| 1 | Mão treinada | +1 para acertar e no dano. | [jogo original](https://regalgoblins.com/2erules/) | Complete Thief's Handbook, Assassin: usa qualquer arma | números do jogo original | já existe | sim |
+| 1 | Envenenar Arma | 1 vez por dia, mais 1 a cada 4 níveis. | [jogo original](https://regalgoblins.com/2erules/) | Complete Thief's Handbook, Assassin: identifica venenos, 5% por nível, e sabe o antídoto | números do jogo original | já existe | sim |
+| 4 | Mão de ladrão | +1 para acertar no 4, 8, 12, 16 e 20, e meio ataque a mais no 8 e no 15. Só na classe única. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Rogue) | ataque-base que chega a 15 no 20, com o segundo golpe no 8 e o terceiro no 15 | reforço da saga já instalado | já existe | sim |
+| 7 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. | [jogo original](https://regalgoblins.com/2erules/HLC/DD01387.htm) | evasão no 16 na 2ª edição; no 2 na 3.5 e no 7 no Baldur's Gate 3 | o nível é o do Icewind Dale 1 | já existe: estado EVASION, consultado por 151 feitiços | sim |
+| 7 | Sangue frio | +1 nas salvaguardas contra morte e veneno; mais 1 a cada 2 níveis, até +5 no 15. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Assassin) | +1 contra veneno no 2 de prestígio e mais 1 a cada 2, até +5 no 10 | C1 (nível de prestígio + 5); aqui veneno e morte são a mesma salvaguarda | 33 | não |
+| 9 | Invisível | Invisibilidade 1 vez por dia; Invisibilidade Melhorada no 15. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Assassin) | magias próprias: invisibilidade no 2º círculo e invisibilidade maior no 4º | C1; o 2º círculo chega no 4 de prestígio e o 4º no 10 | 171 com as magias que já existem | não |
+| 13 | Esconder-se à vista | Esconde-se mesmo com inimigo olhando. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Assassin) | no 8 de prestígio | C1 | o que o motor já faz pelo Dançarino das Sombras | não |
+| 16 | Ataque mortal | 1 vez por dia, o próximo golpe pelas costas que ferir mata ou paralisa 1d6 rodadas, à escolha, salvo com salvaguarda contra morte com -2. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Assassin) | depois de 3 rodadas estudando, o golpe furtivo mata ou paralisa (Fortitude) | C2; no livro vem no 1 de prestígio, aqui no 16, o nível em que o High-Level Campaigns põe o golpe improvisado que mata | 248 com 55 ou 109, só no golpe pelas costas | não |
+
+**Em aberto:**
+- Esconder-se à vista: não é efeito de magia: ler no executável como o motor reconhece o kit.
+- Ataque mortal: morto de história não pode sumir antes da conversa: usar a lista de quem já é imune à morte súbita.
+
+**Ficou de fora:**
+- Baldur's Gate 3, Assassinar: crítico certo em quem está surpreso é a mesma ideia do Ataque mortal; um só basta.
+- Baldur's Gate 3, Infiltrar (9): disfarce não muda nada neste jogo.
 
 ## Bardo puro (`BARD`, bardo): proposta
 
@@ -212,6 +240,31 @@ Paga com: Não usa arma de projétil (jogo original).
 - Lança montada, Investida poderosa e Investida suprema: pedem montaria.
 - Baldur's Gate 3, Juramento da Coroa: receber o dano de um aliado e obrigar o inimigo a atacá-lo não existem no motor.
 
+## Caçador de Recompensas (`BOUNTY_HUNTER`, ladrão): proposta
+
+O dono do campo: arma o terreno antes, segura a presa e não a deixa fugir.
+
+Paga com: Só 20 pontos de perícia por nível (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Armadilhas especiais | Além das comuns, armadilhas que ferem e deixam lento; imobilizam no 11, prendem numa esfera no 16 e mandam ao Labirinto no 21. 1 vez por dia, mais 1 a cada 5 níveis. | [jogo original](https://regalgoblins.com/2erules/) | Complete Thief's Handbook, Bounty Hunter: o livro não dá poder nenhum | números do jogo original | já existe | sim |
+| 1 | Mão de armadilheiro | +15 em Armar Armadilhas. | [jogo original](https://regalgoblins.com/2erules/) | Complete Thief's Handbook, Bounty Hunter: o livro não dá poder nenhum | números do jogo original | já existe | sim |
+| 4 | Mão de ladrão | +1 para acertar no 4, 8, 12, 16 e 20, e meio ataque a mais no 8 e no 15. Só na classe única. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Rogue) | ataque-base que chega a 15 no 20, com o segundo golpe no 8 e o terceiro no 15 | reforço da saga já instalado | já existe | sim |
+| 7 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. | [jogo original](https://regalgoblins.com/2erules/HLC/DD01387.htm) | evasão no 16 na 2ª edição; no 2 na 3.5 e no 7 no Baldur's Gate 3 | o nível é o do Icewind Dale 1 | já existe: estado EVASION, consultado por 151 feitiços | sim |
+| 8 | Passo de caçador | Anda 2 pontos mais rápido; 4 no 11 e 6 no 14. | [D&D 3.5 (SRD)](https://www.dndtools.org/classes/bloodhound/) | no 3 de prestígio, +3 metros atrás do alvo; +6 no 6 e +9 no 9 | C1; 3 metros sobre os 9 de uma pessoa viram 2 pontos sobre 9; vale sempre, porque o motor não sabe quem é o alvo | 126 | não |
+| 10 | Golpe que enfraquece | Todo golpe corpo a corpo que fere tira 1 de Força por 5 rodadas, até 4 no total. | [D&D 3.5 (SRD)](https://www.dndtools.org/classes/bloodhound/) | no 5 de prestígio, cada acerto no alvo tira 2 de Força | C1 e C5; no livro só no alvo marcado e sem limite: aqui em qualquer um, com teto e prazo | 248 com 44 | não |
+| 11 | Olho que não perde | Vê o invisível. | [D&D 3.5 (SRD)](https://www.dndtools.org/classes/bloodhound/) | no 6 de prestígio vê invisível | C1 | 193 | não |
+| 13 | Movimento livre | Nada o prende nem o deixa lento. | [D&D 3.5 (SRD)](https://www.dndtools.org/classes/bloodhound/) | no 8 de prestígio, movimento livre | C1 | 163, 101 do 40, do 154 e do 157 | não |
+
+**Em aberto:**
+- Golpe que enfraquece: quatro golpes iguais podem não somar no motor: medir.
+
+**Ficou de fora:**
+- Marcar um alvo (3.5, 1): pede 10 minutos de estudo, uma vez por semana; na saga o alvo muda a cada sala.
+- Localizar criatura, faro e achar o caminho (3.5, 7, 9 e 10): o mapa do jogo já mostra.
+- Baldur's Gate 3 não tem caçador de recompensas nem subclasse parecida.
+
 ## Caçador de mortos-vivos (`UNDEAD_HUNTER`, paladino): proposta
 
 Expulsa como clérigo, não paralisa, não perde nível, e termina o lich que os outros só arranham.
@@ -249,7 +302,7 @@ Paga com: Só armas de contusão (Player's Handbook e jogo original). Sem magia 
 | 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
 | 1 | Curandeiro perito | Uma Curar Ferimentos Leves por dia, além das memorizadas. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SP/DD02953.htm) | lança uma cura de ferimentos leves por dia além das magias normais | nenhuma: já é 2ª edição | 171 (inata, SPPR103) | não |
 | 1 | Discípulo da Vida | Toda magia de cura lançada por ele devolve 2 pontos a mais, mais 1 por círculo da magia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Life_Domain) | o alvo recupera 2 + o círculo da magia a mais | C1; o bônus é por magia e não por dado, por isso não encolhe com a C9 | sem caminho provado: a magia de cura não pergunta quem a lançou | não |
-| 1 | Mão pronta | As magias saem 1 ponto mais rápidas; o mínimo é 1. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SP/DD02953.htm) | o tempo de lançar cai 1, nunca abaixo de 1 | nenhuma: já é 2ª edição | 189, com -1 | não |
+| 1 | Mão pronta | As magias saem 1 ponto mais rápidas; o mínimo é 1. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SP/DD02953.htm) | o tempo de lançar cai 1, nunca abaixo de 1 | nenhuma: já é 2ª edição | 189, com +1 (o Amuleto de Poder do jogo usa +1) | não |
 | 1 | Vigor do ofício | +1 ponto de vida por nível, até o 9. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SP/DD02953.htm) | rola 1d10 de vida no lugar de 1d8 | a média sobe de 4,5 para 5,5; do 10 em diante a vida é fixa | 18, um por nível na tabela dele, porque a tabela de vida é uma só para a classe e os kits | não |
 | 2 | Preservar a Vida | Cura todos os aliados a até 9 metros em 2 pontos por nível. 3 vezes por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Life_Domain) | gasta uma carga de Canalizar Divindade e devolve 3 pontos por nível aos aliados | C1, C9 (3 viram 2) e C16; não cresce no 6, porque lá a carga também paga a expulsão, que aqui é livre | 17 em área só de aliados, uma forma por nível | não |
 | 6 | Curandeiro abençoado | Ao curar outra pessoa com uma magia, recupera 2 pontos mais 1 por círculo. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Life_Domain) | você recupera 2 + o círculo da magia ao curar outro | C1 | 17 em quem lança, com 326 que só vale para o clérigo sem kit, em cada magia de cura | não |
@@ -300,6 +353,32 @@ Paga com: Não aprende nem lança Invocação, nem Adivinhação do 5º círculo
 - Concentração que o dano não quebra (BG3, 10): nesta regra a magia já lançada não depende de concentração.
 - Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
 
+## Dançarino das Sombras (`SHADOWDANCER`, ladrão): proposta
+
+Some na frente do inimigo, para o tempo e aparece do outro lado.
+
+Paga com: Não pode ser ordeiro (jogo original e 3.5). Golpe pelas costas menor: x2, e x3 do 9 em diante (jogo original). Só 20 pontos de perícia por nível, e não arma armadilhas (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Esconder-se à vista | Esconde-se mesmo com inimigo olhando. | [jogo original](https://www.dandwiki.com/wiki/SRD:Shadowdancer) | no 1 de prestígio | número do jogo original | já existe | sim |
+| 1 | Filho da sombra | +10 em Esconder-se e em Silêncio, e +1 em todas as salvaguardas. | [jogo original](https://www.dandwiki.com/wiki/SRD:Shadowdancer) | mente escorregadia: uma segunda salvaguarda contra encanto | números do jogo original | já existe | sim |
+| 4 | Mão de ladrão | +1 para acertar no 4, 8, 12, 16 e 20, e meio ataque a mais no 8 e no 15. Só na classe única. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Rogue) | ataque-base que chega a 15 no 20, com o segundo golpe no 8 e o terceiro no 15 | reforço da saga já instalado | já existe | sim |
+| 5 | Passo da Sombra | Por 7 segundos só ele se move; não ataca nem conjura. 1 vez por dia a cada 5 níveis. | [jogo original](https://regalgoblins.com/2erules/HLC/DD01387.htm) | voo nas sombras: de sombra em sombra | números do jogo original | já existe | sim |
+| 7 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. | [jogo original](https://regalgoblins.com/2erules/HLC/DD01387.htm) | evasão no 16 na 2ª edição; no 2 na 3.5 e no 7 no Baldur's Gate 3 | o nível é o do Icewind Dale 1 | já existe: estado EVASION, consultado por 151 feitiços | sim |
+| 7 | Esquiva sobrenatural | Ninguém lhe dá golpe pelas costas. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Shadowdancer) | no 2 de prestígio | C1 | 292 | não |
+| 8 | Sombra companheira | 1 vez por dia, chama uma sombra que luta por ele 1 turno por nível; cresce a cada 3 níveis. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Shadowdancer) | no 3 de prestígio, uma sombra que ganha 2 dados de vida a cada 3 níveis e não expulsa nem é expulsa | C1; é uma invocação, não um companheiro fixo | 67 com uma sombra por degrau | não |
+| 9 | Salto nas sombras | Salta para um ponto à vista, como a Porta Dimensional. 1 vez por dia; 2 no 11, 3 no 13 e 4 no 15. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Shadowdancer) | no 4 de prestígio, salta de sombra em sombra; mais longe no 6, 8 e 10 | C1; a distância que cresce vira usos, porque o motor não mede metros por dia | 171 com a Porta Dimensional | não |
+| 10 | Rolamento defensivo | 1 vez por dia, o golpe que o deixaria caído tira só metade. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Shadowdancer) | no 5 de prestígio, 1 vez por dia, metade do golpe que o mataria | C1 | 232 com vida baixa, que liga 50% de resistência física por 1 rodada | não |
+
+**Em aberto:**
+- Sombra companheira: a sombra do jogo tira Força: conferir se a nossa pode fazer isso ao inimigo sem travar.
+- Rolamento defensivo: o motor reage depois do golpe, não antes: medir se salva de verdade.
+
+**Ficou de fora:**
+- Ilusão silenciosa (3.5, 3 de prestígio): imagem parada não engana ninguém neste jogo.
+- Baldur's Gate 3 não tem o kit; o Passo das Sombras do monge da Sombra é o mesmo salto.
+
 ## Discípulo de dragão (`DRAGON_DISCIPLE`, feiticeiro): proposta
 
 Feiticeiro que luta de perto: troca uma magia por círculo por corpo de dragão. Tem de ficar atrás do feiticeiro em magia e à frente dele em vida, armadura, dano corpo a corpo e resistência.
@@ -323,6 +402,36 @@ Paga com: Uma magia a menos por círculo por dia (jogo original).
 | 14 | Asas | Voa até um ponto à vista e ignora efeito de chão: enredar, gordura, terremoto. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Dragon_Disciple) | no 9 da classe de prestígio, voo na velocidade de andar | C1: 9 + 5 = 14. No BG3 o voo do feiticeiro é ir até um ponto, que é o que o motor sabe fazer | 124 (salto até o ponto) com o desenho das asas; 206 contra cada magia de chão. O motor não tem altura: voo contínuo não existe | não |
 | 15 | Apoteose | Imune a sono, a paralisia e ao elemento da cor; +2 de Força, +1 de Carisma; enxerga no escuro. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Dragon_Disciple) | no 10: modelo do meio-dragão, +4 Força, +2 Carisma, armadura natural +4, visão no escuro, imune a sono, paralisia e ao elemento | C1: 10 + 5 = 15; C5; C3. O componente de hoje dá no 16 | 101 (39, 109, 175, 185), 44, 6, 63 e a resistência a 100% | parcial |
 | 17 | Sopro duas e três vezes | 2 vezes por dia no 17 e 3 no 20. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/sorcerer/bloodlines/bloodlines-from-paizo/draconic-bloodline/) | 1 vez no 9, 2 no 17, 3 no 20 | C1 | tabela da classe: ganha o feitiço de novo | não |
+
+## Druida (`DRUID`, druida): proposta
+
+O druida inteiro: muda de forma, tem as magias da terra e recupera o que gastou. Os três kits trocam parte disto por uma coisa só.
+
+Paga com: Só armadura e escudo sem metal, e as armas da lista do jogo. Só neutro (jogo original). Não expulsa mortos-vivos (Player's Handbook).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Filho do tempo | 10% de resistência a fogo e a eletricidade. | [AD&D 2ª edição](https://regalgoblins.com/2erules/PHB/DD01493.htm) | +2 nas salvaguardas contra fogo e eletricidade | o motor não separa salvaguarda por elemento: +2 em 20 são 10% | 29, 30 e 84 | não |
+| 2 | Recuperação natural | 1 vez por dia, devolve uma magia já lançada do 1º círculo; do 2º no 3, do 3º no 5, do 4º no 7 e do 5º no 9. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Natural_Recovery) | repõe magia fora de combate; o maior círculo é 1 no 2, 2 no 3, 3 no 5, 4 no 7 e 5 no 9 | C1; as cargas do dia vão todas numa magia só | 261, círculo de sacerdote | não |
+| 3 | Magias da terra | 1 vez por dia, Pele de Árvore ou Imobilizar Pessoa; no 5, Chamar Relâmpago ou Velocidade. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Land) | no 3, 5, 7 e 9 escolhe um terreno e ganha as duas magias dele, sempre prontas | C1; entram as do bosque e do campo, que o jogo já tem; ganhar as duas vira escolher uma por dia, como no domínio dos sacerdotes | 214 (escolha) sobre 171 | não |
+| 5 | Formas da natureza | Lobo da neve no 5, besouro, urso, lobo e urso negro no 7, urso polar no 9, elementais de fogo no 11, terra no 13 e água no 15. 1 vez por dia cada. | [jogo original](https://regalgoblins.com/2erules/) | no 7, réptil, ave ou mamífero, cada um 1 vez por dia | números do jogo original | já existe | sim |
+| 6 | Passo da terra | Teia, Emaranhar e outras magias de prender com planta não o seguram. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Land) | terreno difícil não o atrasa e tem vantagem contra planta mágica que prende | C1; vantagem contra um efeito que só prende vira não ser preso, como o Passo na Floresta da 3.5 | 206 para cada uma dessas magias | não |
+| 7 | Vida nova na forma | Ao mudar de forma, recupera de 10% a 60% da vida que perdeu. | [AD&D 2ª edição](https://regalgoblins.com/2erules/PHB/DD01493.htm) | ao assumir uma forma nova cura 1d6 x 10% do dano sofrido | igual ao livro | 17 em porcentagem, em cada magia de forma | não |
+| 9 | Sangue limpo | Imune a veneno. | [jogo original](https://regalgoblins.com/2erules/) | imune a veneno no 9 (3.5) | números do jogo original | já existe | sim |
+| 10 | Guarda da natureza | Imune a doença. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Land) | imune a doença e veneno, e ao encanto e ao medo de fada e elemental | C1; veneno ele já tem; o motor não pergunta se quem encanta é fada | 101 do 78 | não |
+| 10 | Força divina | Por 1 rodada por nível, Força, Sabedoria ou Carisma vai a 18 (10 a 14), 19 (15 a 19), 20 (20 a 24), 21 (25 a 29) ou 22 (30); as outras duas caem 2. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01377.htm) | perícia de sacerdote de nível alto, com teste | igual à ficha do Clérigo puro | 44, 49 e 6 com valor fixo, escolhidos por 214 | não |
+| 15 | Corpo atemporal | Não se cansa. | [jogo original](https://regalgoblins.com/2erules/) | no 15 não sofre pela idade (3.5) | números do jogo original | já existe | sim |
+| 18 | Pele dos elementos | +10% de resistência a fogo, frio, eletricidade e ácido no 18, no 21 e no 24. | [jogo original](https://regalgoblins.com/2erules/) | poder do sacerdote no jogo original | números do jogo original | já existe | sim |
+
+**Em aberto:**
+- Recuperação natural: conferir se o 261 devolve a de maior círculo ou uma qualquer.
+- Magias da terra: os terrenos do 7 e do 9 ainda não foram casados com magia do jogo.
+- Vida nova na forma: a cura em porcentagem do motor conta da vida cheia, não da perdida: conferir.
+
+**Ficou de fora:**
+- Não deixar rastro, falar com bichos e mil faces (Player's Handbook e 3.5): não mudam nada no jogo.
+- Resistir ao encanto de fada (Player's Handbook, 7): o motor não sabe quem é fada.
+- Um truque a mais (Baldur's Gate 3, 2): a 2ª edição não tem truque.
 
 ## Druida totêmico (`TOTEMIC_DRUID`, druida): proposta
 
@@ -411,6 +520,56 @@ Paga com: Metade do Conhecimento e metade de Bater Carteiras (jogo original).
 - Golpe preciso do Duelista (3.5): os giros já dão o dano dele.
 - Floreio de Lâmina (Baldur's Gate 3): empurrar e teleportar até o alvo no meio do golpe não existe no motor.
 - Arremesso de truque (2ª edição): o jogo não tem mira em parte do corpo.
+
+## Espadachim ladrão (`SWASHBUCKLER`, ladrão): proposta
+
+O ladrão que luta de frente, com graça e areia nos olhos.
+
+Paga com: O golpe pelas costas dele não multiplica o dano (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Duelo | Armadura 1 ponto melhor no 1 e a cada 5 níveis; +1 para acertar e no dano a cada 5 níveis. | [jogo original](https://regalgoblins.com/2erules/) | Complete Thief's Handbook, Swashbuckler: acerta como guerreiro na arma de escolha | números do jogo original | já existe | sim |
+| 1 | Escola de lâmina | Dois pontos em qualquer arma de mão de ladrão e três em Lutar com Duas Armas. | [jogo original](https://regalgoblins.com/2erules/) | Complete Thief's Handbook, Swashbuckler: metade das perícias de arma nas armas da escola | números do jogo original | já existe | sim |
+| 3 | Audácia | A arma dele é 1 ponto mais rápida; 2 no 10. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Rakish_Audacity) | +2 de iniciativa no 3, +3 no 5 e +4 no 10 | C4 | 190 | não |
+| 4 | Mão de ladrão | +1 para acertar no 4, 8, 12, 16 e 20, e meio ataque a mais no 8 e no 15. Só na classe única. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Rogue) | ataque-base que chega a 15 no 20, com o segundo golpe no 8 e o terceiro no 15 | reforço da saga já instalado | já existe | sim |
+| 4 | Golpe sujo | 3 vezes por dia, o próximo acerto, à escolha: cega 1 rodada, desarma 1 rodada ou deixa -2 para acertar por 5 rodadas; salvaguarda contra sopro evita. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Swashbuckler) | no 4: areia nos olhos, desarmar e zombaria | C1, C2 e C16 | 214 (menu) com 74, 144 e 278 por 248 | não |
+| 7 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. | [jogo original](https://regalgoblins.com/2erules/HLC/DD01387.htm) | evasão no 16 na 2ª edição; no 2 na 3.5 e no 7 no Baldur's Gate 3 | o nível é o do Icewind Dale 1 | já existe: estado EVASION, consultado por 151 feitiços | sim |
+| 12 | Golpe preciso | +1d6 de dano corpo a corpo, sem escudo e sem arma na outra mão; +2d6 no 17. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Duelist) | +1d6 com arma leve no 5 de prestígio e +2d6 no 10, com a outra mão vazia | C17 (ataque-base 6 no ladrão só no 8: o 5º de prestígio é o 12º); nenhuma no dado | 248 com 12 | não |
+| 16 | Aparar flechas | Armadura 4 pontos melhor contra projéteis. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Duelist) | desvia uma flecha por rodada no 9 de prestígio | C17; a mesma conta da ficha do Kensai | 0 só contra projéteis | não |
+
+**Em aberto:**
+- Golpe preciso: o motor não testa a mão vazia numa passiva: ou vira inata ligada e desligada, ou vale sempre com número menor.
+
+**Ficou de fora:**
+- Acerto de guerreiro na arma de escolha (2ª edição): o +1 a cada 5 níveis e o reforço da saga já pagam isso.
+- Panache (Baldur's Gate 3, 9): encantar com um floreio é do bardo.
+- Guarda elaborada (3.5): é do Kensai, que não tem outra defesa.
+
+## Feiticeiro (`SORCERER`, feiticeiro): proposta
+
+Poucas magias, dobradas à vontade dele: acelera, reforça e lança calado. Hoje não ganha nada depois do 1.
+
+Paga com: Aprende poucas magias e não copia de pergaminho (jogo original). Nenhuma armadura (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Magia no sangue | Lança sem decorar, qualquer magia que saiba, e mais vezes por dia que o mago. | [jogo original](https://regalgoblins.com/2erules/) | lança sem preparar (3.5) | números do jogo original | já existe | sim |
+| 3 | Magia acelerada | 1 vez por dia, por 1 rodada, lança uma segunda magia sem esperar; 2 no 12. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Metamagic) | por 3 pontos, a magia sai como ação bônus, e sobra a ação para outra | C1 e C22: 3 pontos, dois poderes | 188, por 1 rodada | não |
+| 3 | Magia reforçada | 1 vez por dia, um inimigo tem -5 na salvaguarda contra feitiço por 1 rodada; 2 no 12. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Metamagic) | por 3 pontos, o alvo tem desvantagem na primeira salvaguarda | C1, C13 e C22: 3 pontos, dois poderes | 37, com -5 | não |
+| 10 | Magia sutil | Imune a Silêncio. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Metamagic) | por 1 ponto, lança mesmo calado; terceira escolha no 10 | C1; a 1 ponto, nesse nível, dá para toda magia do dia | 101 do 38 | não |
+
+**Em aberto:**
+- Magia acelerada: o 188 deixa lançar enquanto couber na rodada, não só mais uma: medir quantas saem.
+- Magia reforçada: marcar o inimigo gasta a rodada, a não ser que saia na hora: tempo de lançamento 0.
+
+**Ficou de fora:**
+- Magia estendida, distante e gêmea (Baldur's Gate 3, 2): o motor só muda duração, alcance e número de alvos por cópia de cada magia.
+- Magia cuidadosa (Baldur's Gate 3, 2): poupar aliado pede uma cópia de cada magia de área.
+- Trocar pontos por magia (Baldur's Gate 3, 2): é o poder do mago, a Recuperação arcana.
+- Trocar magia aprendida (3.5, 4 e cada nível par): o motor não tira magia escolhida na tela de nível.
+- Linhagem (Pathfinder): é o que o Discípulo de Dragão já faz.
+- Sábio no 21 (High-Level Campaigns): responde pergunta, não muda luta.
 
 ## Guarda Negro (`BLACKGUARD`, paladino): proposta
 
@@ -572,9 +731,9 @@ Paga com: Armadura de couro ou mais leve para usar as perícias; armas da lista 
 | 1 | Perícias de ladrão | 40 pontos no nível 1 e 25 por nível, livres entre as sete perícias. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01500.htm) | 60 pontos no nível 1 e 30 por nível | os números menores são os do jogo original, que dá os pontos fixos de raça e Destreza por fora | tabela THIEFSKL do jogo | sim |
 | 1 | Golpe pelas costas | Dano da arma x2 (1 a 4), x3 (5 a 8), x4 (9 a 12) e x5 (13 em diante). | [AD&D 2ª edição](https://regalgoblins.com/2erules/PHB/DD01506.htm) | x2, x3, x4 e x5 nos mesmos níveis | nenhuma: já é a regra da 2ª edição | tabela BACKSTAB do jogo | sim |
 | 4 | Golpe que debilita | O golpe pelas costas que fere também atrapalha por 1 rodada, à escolha: classe de armadura 2 pontos pior, -2 para acertar ou metade do movimento. 3 pontos no 10 e 4 no 16. Um efeito por vez. | [Pathfinder](https://www.d20pfsrd.com/classes/unchained-classes/rogue-unchained/) | ataque furtivo debilita por 1 rodada; -2, e mais 2 contra o ladrão, que sobe no 10 e no 16 | C1; a parte que só vale contra o próprio ladrão vale para a equipe, com 1 ponto a mais no 10 e no 16 em vez de 2 | 340 (efeito do golpe pelas costas), com a escolha por 214 | não |
+| 7 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. Vale sozinha. | [jogo original](https://regalgoblins.com/2erules/HLC/DD01387.htm) | evasão no 16 na 2ª edição; no 2 na 3.5 e no 7 no Baldur's Gate 3 | o nível é o do Icewind Dale 1 | já existe: estado EVASION, consultado por 151 feitiços | sim |
 | 8 | Esquiva sobrenatural | Ninguém lhe dá golpe pelas costas. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Rogue) | no 4 não perde a Destreza quando surpreso; no 8 não pode mais ser flanqueado por ladrão menos de 4 níveis acima | C1; neste motor só existe a parte do 8, e sem comparar níveis | 292 | não |
 | 11 | Foco interior | Por 1 rodada por nível, Destreza, Inteligência ou Constituição vai a 18 (11 a 15), 19 (16 a 20), 20 (21 a 25) ou 21 (26 a 30); as outras duas caem 2. 1 vez por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01387.htm) | uma das três sobe ao valor da tabela por 1 rodada por nível e as outras duas caem 2 | o teste vira 1 uso por dia que não falha | 15, 19 e 10 com valor fixo, escolhidos por 214 | não |
-| 16 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. Vale sozinha. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01387.htm) | automática: passou na salvaguarda contra descarga de energia, não sofre nada; não vale para o que não tem salvaguarda ou não fere | nenhuma: já é 2ª edição | por medir | não |
 | 16 | Indetectável | Magia de detectar invisível, de adivinhação e o Detectar o Engano não o revelam. Visão Verdadeira sim. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01387.htm) | protege de adivinhação como o feitiço de 3º círculo, com um teste; vale contra detectar invisibilidade | o teste some, porque o feitiço de mesmo nome no jogo não falha | 69, sempre ligado | não |
 | 16 | Golpe improvisado | O próximo acerto corpo a corpo, à escolha: cegar 2 rodadas (salvaguarda contra sopro), desarmar (petrificação), segurar 1 rodada (paralisia), atordoar 2d4 rodadas (sopro) ou matar (morte; imune quem tem mais nível que ele). 1 vez por dia no 16, 2 no 21 e 3 no 26. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01387.htm) | 1 por dia, e pode ser aprendido várias vezes, uma por uso; cinco efeitos com essas salvaguardas | o livro cobra pontos por uso extra e não fixa quantos: a escada de 5 em 5 níveis é escolha nossa, a mesma do Sentir Perigo do livro; cegar dura 2 rodadas, a média de quem precisa tirar 9 ou menos num dado de 20 a cada rodada | 248 (efeito no golpe) até acertar, escolhido por 214 | não |
 | 20 | Golpe de mestre | O golpe pelas costas que fere pode, à escolha, adormecer 1 minuto, paralisar 2d6 rodadas ou matar; salvaguarda contra morte com -3. Uma vez por alvo a cada dia. | [Pathfinder](https://www.d20pfsrd.com/classes/unchained-classes/rogue-unchained/) | todo furtivo pode adormecer, paralisar 2d6 rodadas ou matar; salvaguarda; depois o alvo fica imune por 24 horas | C1 e C2 (nível 20: -3) | 340 com 206 no alvo por 24 horas | não |
@@ -618,6 +777,53 @@ Paga com: Ao sair da fúria, -2 para acertar, no dano e na classe de armadura, e
 - Luta até todos caírem e teste para não ferir aliado (Complete Fighter's Handbook): tira o personagem da mão de quem joga; o jogo original já deixou de fora.
 - Virar o animal (Pathfinder, Beastkin): é outro kit, e a metamorfose fica com o druida.
 - Fúria do bárbaro com +6 de Força: aí os dois kits virariam um.
+
+## Mago (`MAGE`, mago): proposta
+
+O único que não abre mão de escola nenhuma. Tem uma magia a menos por círculo que o especialista, e recupera parte dela.
+
+Paga com: Nenhuma armadura (jogo original). Uma magia a menos por círculo que os especialistas.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Todas as escolas | Aprende e lança magia das oito escolas. | [jogo original](https://regalgoblins.com/2erules/) | o mago escolhe de qualquer escola | números do jogo original | já existe | sim |
+| 1 | Recuperação arcana | 1 vez por dia, devolve uma magia já lançada do 1º círculo; do 2º no 3, do 3º no 5, do 4º no 7 e do 5º no 9. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Arcane_Recovery) | repõe magia fora de combate; o maior círculo é 1 no 1, 2 no 3, 3 no 5, 4 no 7 e 5 no 9 | C1; as cargas do dia vão todas numa magia só | 261, círculo de mago | não |
+| 12 | Foco mental | 1 vez por dia, Inteligência, Sabedoria ou Destreza vai a 18 (12 a 16), 19 (17 a 20), 20 (21 a 25), 21 (26 a 29) ou 22 (30), por 1 rodada por nível; as outras duas caem 2. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Skills_For_High-Level_Wizards_(HLC)) | no 12, com teste, sobe um dos três a esses valores e baixa os outros 2 | o teste vira 1 uso por dia que não falha, como na ficha do Clérigo puro | 19, 49 e 15 com valor fixo, escolhidos por 214 | não |
+| 12 | Escultor de magia | Escolhe uma magia do 1º círculo: ela causa 2 dados a mais, ou dura o dobro. Outra do 2º no 15, do 3º no 18, do 4º no 21, do 5º no 24, do 6º no 27 e do 7º no 30. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Skills_For_High-Level_Wizards_(HLC)) | no 12, por magia: 2 dados a mais, duração dobrada, alcance dobrado ou metade do tempo; um círculo a mais a cada 3 níveis | o foco de 500 peças por círculo e o teste saem: a escolha é uma só por degrau | 214 (menu, uma vez só) que troca a magia por uma cópia | não |
+
+**Em aberto:**
+- Recuperação arcana: conferir se o 261 devolve a de maior círculo ou uma qualquer.
+- Escultor de magia: a lista de cada degrau tem de ser curta e fechada: cada opção é uma cópia de magia.
+
+**Ficou de fora:**
+- Poderes avulsos do Skills & Powers (magia mais rápida, d6 de vida, perceber magia): custam pontos, e quem abre as oito escolas já gastou os 40 que tem.
+- Talento a mais no 5, 10, 15 e 20 (3.5): é metamagia, que lá custa um círculo maior; o Escultor já dá o mesmo sem essa conta.
+- Objeto de estimação (High-Level Campaigns, 12): protege varinha e anel de quebrar, e no jogo eles não quebram.
+- Familiar (3.5, 1): Achar Familiar já é magia do jogo.
+
+## Mago selvagem (`WILDMAGE`, mago): proposta
+
+A sorte é a escola dele: aposta, puxa a sorte do outro, e às vezes explode.
+
+Paga com: 5% das magias saem com surto (jogo original). O nível de cada magia varia até 5 para cima ou para baixo (Tome of Magic).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Magia a mais | Uma magia a mais em cada círculo. | [jogo original](https://regalgoblins.com/2erules/) | uma magia a mais por círculo, que tem de ser selvagem | números do jogo original | já existe | sim |
+| 1 | Dweomer Descuidado de Nahal | Lança uma magia que sabe e não decorou, com surto. | [jogo original](https://regalgoblins.com/2erules/) | magia selvagem do 1º círculo | números do jogo original | já existe | sim |
+| 1 | Marés do caos | 3 vezes por dia, por 1 rodada, +5 para acertar e nas salvaguardas; a magia lançada nessa rodada tem 50% de surto. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Tides_of_Chaos) | vantagem na próxima jogada; a magia seguinte tem 50% de surto em vez de 5%, e volta no descanso curto | C1, C13 e C16; os 5% de base são os mesmos do jogo | 278, 33 a 37 e 281 com +45, por 1 rodada | não |
+| 3 | Escudo do Caos | De graça no livro; o Melhorado no 14. Empurra o surto para o lado bom. | [jogo original](https://regalgoblins.com/2erules/) | o jogo o criou para este kit | números do jogo original | já existe | sim |
+| 6 | Dobrar a sorte | 3 vezes por dia, um inimigo tem -2 para acertar e nas salvaguardas por 1 rodada, ou um aliado tem +2; 6 vezes no 12. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Bend_Luck) | por 2 pontos, 1d4 a favor ou contra a jogada de alguém | C1 e C22: 2 pontos, um poder; 1d4 é 2,5 e fica em 2 | 278 e 33 a 37, com -2 ou +2 conforme o lado do alvo | não |
+| 11 | Caos controlado | 3 vezes por dia, a próxima magia de um inimigo sai com surto. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Controlled_Chaos) | quando um inimigo lança magia, provoca nele um surto | C1; uma por rodada, sem limite, viraria todo mago inimigo inútil: ficam 3 por dia, como as Marés | 281 no inimigo | não |
+
+**Em aberto:**
+- Marés do caos: conferir a unidade do 281.
+- Caos controlado: o motor pode só rolar surto para mago selvagem: ler no executável antes de prometer.
+
+**Ficou de fora:**
+- Mandar na varinha das maravilhas (Tome of Magic, 1): metade das vezes escolhe o efeito; é um objeto só, e o motor não pergunta a classe.
+- Aprender magia selvagem mais fácil e as outras com -5% (o mesmo livro): o jogo tem três magias selvagens, e ganha duas de graça.
+- Pathfinder: não achado o texto de um mago selvagem oficial.
 
 ## Matador de magos (`WIZARD_SLAYER`, guerreiro): proposta
 
@@ -676,6 +882,58 @@ Paga com: Nenhuma armadura (jogo original). Só o lobisomem e o lobisomem maior:
 | 7 | Garras sem mudar o corpo | Em corpo humano, 2 ataques de 1d3 mais a Força. Cada uso conta como 1 transformação. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CDH/DD05056.htm) | no 7, transforma só parte do corpo: garras de urso, 2 ataques de 1d3 mais a Força; presas com veneno; asas | só as garras; voo e veneno ficam de fora, um por não existir no motor e o outro por não ser de lobo | 111 (arma nas mãos) | não |
 | 13 | Lobisomem maior | Vira lobisomem maior 1 vez por dia, mais 1 a cada 2 níveis, até 7 no 25: CA -6, Força 21, 3 ataques de 1d8, 50% contra os elementos, 40% de resistência à magia, regenera. | [jogo original](https://regalgoblins.com/2erules/CDH/DD05056.htm) | não existe no livro: é do Baldur's Gate 2 | fica o do jogo original | 111 e 146 (SPCL644) | sim |
 
+## Monge da Alma do Sol (`SUN_SOUL`, monge): proposta
+
+O monge que queima: raio, punho e corpo de luz, e o terror dos mortos-vivos.
+
+Paga com: Não tem a Palma Vibrante nem o Golpe Atordoante (jogo original). Só leal e bom (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Punhos de monge | Bate com as mãos: de 1d6 no 1 a 1d20 no 15, meio ataque a mais a cada 3 níveis, e o punho vira mágico do 9 em diante. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | punho de 1d6 a 2d10; rajada de golpes desde o 1 | números do jogo original | já existe | sim |
+| 1 | Corpo treinado | Armadura 9 no 1 e 1 ponto melhor a cada 2 níveis; desvia projéteis; anda mais rápido; +2 contra feitiço. | [jogo original](https://regalgoblins.com/2erules/) | Spells & Magic, Monk: armadura melhora 1 a cada nível par, até 2 no 16 | números do jogo original | já existe | sim |
+| 2 | Raio Solar | 1d8 a cada 2 níveis, até 5d8, e mais 6 em morto-vivo. 1 vez por dia; mais 1 no 6, 10 e 15. | [jogo original](https://bg3.wiki/wiki/Way_of_the_Four_Elements) | magias dos elementos pagas com ki | números do jogo original | já existe | sim |
+| 5 | Pureza | Imune a doença e a lentidão no 5, a encanto no 9, a veneno no 11 e a arma não mágica no 20. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | imune a doença no 5 e a veneno no 11 | números do jogo original | já existe | sim |
+| 5 | Punhos de Fogo | +2d6 de fogo por golpe, de 1 a 5 rodadas conforme o nível. 1 vez por dia. | [jogo original](https://bg3.wiki/wiki/Fangs_of_the_Fire_Snake) | soco com +1d10 de fogo e +1d4 nos seguintes | números do jogo original | já existe | sim |
+| 7 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Monk) | evasão no 7; no 2 na 3.5 | C1; entre os dois níveis, o do Baldur's Gate 3, que é o mesmo que o ladrão já tem no jogo | 328, estado EVASION (252) | não |
+| 8 | Sol Maior | 50% de resistência a fogo, e quem o toca se queima: 1d8+2. 1 vez por dia. | [jogo original](https://bg3.wiki/wiki/Way_of_the_Four_Elements) | sem par no livro | números do jogo original | já existe | sim |
+| 9 | Punhos mais vezes | Punhos de Fogo 2 vezes por dia; 3 no 15 e 4 no 21. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Fangs_of_the_Fire_Snake) | paga 1 ponto de ki, e ele tem 1 por nível | C11, com metade da escada: 2d6 em cada golpe vale mais que os 1d4 do livro | 171, mais um uso por degrau | não |
+| 13 | Raio Solar da Alma | Todos em volta, até 9 metros, levam 9d6; mais 3 por dado em morto-vivo. 1 vez por dia. | [jogo original](https://bg3.wiki/wiki/Flames_of_the_Phoenix) | bola de fogo de 8d6 no 11 | números do jogo original | já existe | sim |
+| 14 | Alma de diamante | 3% de resistência à magia por nível: 42% no 14, até 78% no 26. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | resistência a magia de nível + 10 no 13 | números do jogo original | já existe | sim |
+| 18 | Sol Maior mais vezes | Sol Maior 2 vezes por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Way_of_the_Four_Elements) | magias mais fortes custam 3 e 4 pontos de ki | C11 | 171 | não |
+
+**Ficou de fora:**
+- Era o kit mais completo dos quatro: aqui só ganha usos no fim, onde a tabela dele parava.
+- Bola de fogo da Fênix (Baldur's Gate 3, 11): o Raio Solar da Alma é a mesma ideia e mais forte.
+
+## Monge da Lua Negra (`DARK_MOON`, monge): proposta
+
+O monge de Shar: enxerga o falso, congela, cega e bate de dentro do escuro.
+
+Paga com: Só leal e mau (jogo original). Não cura pelas mãos (jogo original). Não tem o Golpe Atordoante (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Punhos de monge | Bate com as mãos: de 1d6 no 1 a 1d20 no 15, meio ataque a mais a cada 3 níveis, e o punho vira mágico do 9 em diante. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | punho de 1d6 a 2d10; rajada de golpes desde o 1 | números do jogo original | já existe | sim |
+| 1 | Corpo treinado | Armadura 9 no 1 e 1 ponto melhor a cada 2 níveis; desvia projéteis; anda mais rápido; +2 contra feitiço. | [jogo original](https://regalgoblins.com/2erules/) | Spells & Magic, Monk: armadura melhora 1 a cada nível par, até 2 no 16 | números do jogo original | já existe | sim |
+| 1 | Punho Congelante | Por 1 turno, +2 de dano de frio por golpe. 1 vez por dia, mais 1 a cada 4 níveis. | [jogo original](https://bg3.wiki/wiki/Way_of_Shadow) | golpe sombrio, com dano a mais | números do jogo original | já existe | sim |
+| 1 | Artes de Shar | 1 vez por dia cada: Cegueira no 1, Embaçar no 3, Toque do Vampiro no 7 e Imagem de Espelho no 11. | [jogo original](https://bg3.wiki/wiki/Way_of_Shadow) | escuridão, silêncio e passos sem rastro no 3 | números do jogo original | já existe | sim |
+| 1 | Olho da noite | +10 em Detectar Ilusões, e pode pôr pontos nela. | [jogo original](https://bg3.wiki/wiki/Way_of_Shadow) | visão no escuro no 3 | números do jogo original | já existe | sim |
+| 5 | Pureza | Imune a doença e a lentidão no 5, a encanto no 9, a veneno no 11 e a arma não mágica no 20. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | imune a doença no 5 e a veneno no 11 | números do jogo original | já existe | sim |
+| 5 | Manto de sombra | Invisível até atacar. 1 vez por dia, mais 1 a cada 4 níveis. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Way_of_Shadow) | no 5, fica invisível na penumbra | C1 e C11 | 20 numa inata | não |
+| 6 | Passo da sombra | Salta para um ponto à vista; o golpe seguinte tem +5 para acertar. 1 vez por dia, mais 1 a cada 4 níveis. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Shadow_Step) | no 6, salta 18 metros entre sombras e tem vantagem no golpe seguinte | C1, C11 e C13 | 124 e 278 por 1 rodada | não |
+| 7 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Monk) | evasão no 7; no 2 na 3.5 | C1; entre os dois níveis, o do Baldur's Gate 3, que é o mesmo que o ladrão já tem no jogo | 328, estado EVASION (252) | não |
+| 11 | Golpe da sombra | 1 vez por dia, o próximo golpe tira 3d8 a mais. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Shadow_Strike) | no 11, golpe com salto e +3d8 psíquico, por 3 pontos de ki | C1; nenhuma no dado; dano psíquico não existe aqui, vira mágico; por 3 pontos fica em 1 uso | 248 com 12 | não |
+| 13 | Palma Vibrante | Um golpe que mata, salvo com salvaguarda. 1 vez por dia. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | no 15, 1 vez por semana; no Pathfinder, 1 por dia | números do jogo original | já existe | sim |
+| 14 | Alma de diamante | 3% de resistência à magia por nível: 42% no 14, até 78% no 26. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | resistência a magia de nível + 10 no 13 | números do jogo original | já existe | sim |
+
+**Em aberto:**
+- Manto de sombra: no livro só na penumbra: o motor não testa a claridade numa magia.
+
+**Ficou de fora:**
+- Silêncio (Baldur's Gate 3, 3): calar os magos inimigos com um monge de nível 3 decidiria luta demais.
+- Postura paciente: ele não tem o Golpe Atordoante para pagar por ela.
+
 ## Monge da Velha Ordem (`OLD_ORDER`, monge): proposta
 
 Monge que não se deixa atingir. A Velha Ordem é 'voltada à defesa', e diz-se que os mestres dela sobem de posto aguentando a surra de um ogro sem levantar a mão (descrição dos Mantos da Velha Ordem, Neverwinter Nights, 2002). A regra de mesa da ordem é só a licença de multiclasse; por isso os poderes vêm do monge da 2ª edição e da Mão Aberta, e juntá-los nesta ordem é escolha nossa.
@@ -725,6 +983,35 @@ Paga com: Só Leal e Bom, Neutro e Bom ou Leal e Neutro (Icewind Dale 2). Não t
 - Rastreador tenaz (6) e Localizar criatura (7), do livro da ordem: só servem contra fiéis de Loviatar e não há rastro no jogo.
 - Diehard (Campeão Martirizado, 1): o texto do talento não foi lido.
 - Punho de 1d6 a 1d10: menor ou igual ao do monge.
+
+## Monge puro (`MONK`, monge): proposta
+
+O corpo como arma. Fraco até o 11 e forte depois: o que ganha aqui vem cedo.
+
+Paga com: Não usa armadura nem escudo (jogo original e livros). Um ponto por arma, e só as de ladrão de uma mão (jogo original). Tem de ser leal (jogo original e livros).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Punhos de monge | Bate com as mãos: de 1d6 no 1 a 1d20 no 15, meio ataque a mais a cada 3 níveis, e o punho vira mágico do 9 em diante. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | punho de 1d6 a 2d10; rajada de golpes desde o 1 | números do jogo original | já existe | sim |
+| 1 | Corpo treinado | Armadura 9 no 1 e 1 ponto melhor a cada 2 níveis; desvia projéteis; anda mais rápido; +2 contra feitiço. | [jogo original](https://regalgoblins.com/2erules/) | Spells & Magic, Monk: armadura melhora 1 a cada nível par, até 2 no 16 | números do jogo original | já existe | sim |
+| 1 | Golpe Atordoante | Por 1 rodada, todo golpe atordoa, salvo com salvaguarda. 1 vez por dia, mais 1 a cada 4 níveis. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | golpe atordoante | números do jogo original | já existe | sim |
+| 2 | Postura paciente | Por 1 rodada, +5 na armadura e na salvaguarda contra sopro. Gasta um uso do Golpe Atordoante. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Patient_Defence) | por 1 turno, os ataques contra ele têm desvantagem | C11 e C13; a Velha Ordem tem usos próprios e não paga | 0 e 36, tirando um uso de spcl811 | não |
+| 3 | Rajada de golpes | Um soco a mais por rodada, com -2 para acertar; -1 no 5 e sem penalidade no 9. Liga e desliga. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Monk) | um ataque a mais com -2; -1 no 5 e 0 no 9 | C1; os kits já têm a rajada do 1 ao 5 como reforço da saga: aqui é a mesma, com o preço do livro | 1 e 278, ligada e desligada por uma inata | parcial |
+| 5 | Pureza | Imune a doença e a lentidão no 5, a encanto no 9, a veneno no 11 e a arma não mágica no 20. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | imune a doença no 5 e a veneno no 11 | números do jogo original | já existe | sim |
+| 7 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Monk) | evasão no 7; no 2 na 3.5 | C1; entre os dois níveis, o do Baldur's Gate 3, que é o mesmo que o ladrão já tem no jogo | 328, estado EVASION (252) | não |
+| 7 | Curar a si mesmo | Cura 3 pontos por nível, 1 vez por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Wholeness_of_Body) | cura 3 vezes o nível no 6 | C1; hoje cura 2 por nível, no 7 | 17, troca de spcl815 | parcial |
+| 12 | Passo abundante | Porta Dimensional 1 vez por dia. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Monk) | porta dimensional 1 vez por dia no 12 | C1 | 171 com a Porta Dimensional | não |
+| 13 | Palma Vibrante | Um golpe que mata, salvo com salvaguarda. 1 vez por dia. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | no 15, 1 vez por semana; no Pathfinder, 1 por dia | números do jogo original | já existe | sim |
+| 14 | Alma de diamante | 3% de resistência à magia por nível: 42% no 14, até 78% no 26. | [jogo original](https://www.dandwiki.com/wiki/SRD:Monk) | resistência a magia de nível + 10 no 13 | números do jogo original | já existe | sim |
+| 19 | Corpo vazio | 1 vez por dia, por 5 rodadas nada físico o fere, e ele também não ataca. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Monk) | etéreo por 1 rodada por nível ao dia no 19 | C1; 5 rodadas em vez de 19: etéreo, neste motor, vira esperar a luta passar | 120 de todo encanto e 145 | não |
+
+**Em aberto:**
+- Postura paciente: o motor gasta um uso de outro poder? Se não, dar 1 uso próprio no 2 e nenhum a mais.
+
+**Ficou de fora:**
+- Redução de dano 10 (3.5, 20): no 20 o jogo já dá imunidade a arma não mágica.
+- Defletir flecha e devolver (Baldur's Gate 3, 3): a armadura contra projéteis dele já cresce até o 50.
+- Ação livre no 7 (2ª edição): fica com a Velha Ordem, que não tem o Golpe Atordoante.
 
 ## Necromante (`NECROMANCER`, mago): proposta
 
@@ -907,6 +1194,266 @@ Paga com: Não usa armadura mais pesada que couro cravejado (jogo original). Gol
 - Interrogar (2ª edição): saber se alguém mente exigiria escrever de novo as conversas.
 - O bônus de dano do primeiro turno do Baldur's Gate 3: o golpe pelas costas já faz esse papel.
 
+## Sacerdote de Bane (`OHBANE`, clérigo): proposta
+
+O tirano: não sente medo, e faz os outros sentirem desde o primeiro nível.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Só mau, ou leal e neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
+| 1 | Sem medo | Imune a medo e a perder o moral. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Inspirar Medo | 2 vezes por dia, os inimigos à frente dele fogem, salvo com salvaguarda contra feitiço. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05548.htm) | sacerdote de Mal: como a magia de medo do 4º círculo de mago, 2 vezes por dia | igual ao livro; a salvaguarda segue a C2 | 24, com a magia de medo que já existe | não |
+| 1 | Fúria de batalha | 3 vezes por dia, um guerreiro, paladino ou patrulheiro do grupo ganha +2 para acertar e no dano, e não sente medo, por 6 turnos. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05577.htm) | sacerdote de Realeza: leva um guerreiro à fúria, +2 no ataque e no dano, 6 turnos; ele não foge enquanto houver inimigo | quantos quiser por dia, um por rodada, vira 3: é o que cabe num grupo | 278, 73 e 101 do 24 | não |
+| 1 | Senhor dos mortos | Se for mau, comanda os mortos-vivos em vez de os afastar. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05548.htm) | sacerdote do Mal: comanda mortos-vivos como o clérigo mau | nenhuma: já é a regra da 2ª edição | tabela do jogo, pela tendência | sim |
+
+**Ficou de fora:**
+- Perceber o bem 3 vezes por dia (Complete Priest's Handbook, 1): Conhecer Tendência já é magia do jogo.
+- Palavra que acalma (o mesmo livro, Rulership): Bane não acalma ninguém.
+- Baldur's Gate 3 não deixa escolher Bane, e o domínio da Morte de lá não é o dele.
+- Poder próprio deste deus em Faiths & Avatars: o livro ainda não foi lido para ele. Se der poder melhor que o do tema, troca. Este é um dos dois sacerdotes que mais precisam.
+
+## Sacerdote de Helm (`HELM`, clérigo): proposta
+
+A sentinela. Vê tudo, não é pego de surpresa e, de todos os sacerdotes, é o que mais golpeia.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Só leal e bom, leal e neutro, leal e mau ou neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
+| 1 | Vigília de Helm | 1 vez por dia, +2 na armadura de quem tocar, e mais 2 contra projéteis, por 1 rodada por nível. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Escudo de Helm | 1 vez por dia, +2 nas salvaguardas de quem tocar, por 1 rodada por nível. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Visão Verdadeira | 1 vez por dia, mais 1 a cada 5 níveis. | [jogo original](https://regalgoblins.com/2erules/) | poder do sacerdote no jogo original | números do jogo original | já existe | sim |
+| 1 | Espada Certeira | 1 vez por dia, mais 1 a cada 10 níveis: espada de força +4, 3 ataques de 2d4. | [jogo original](https://regalgoblins.com/2erules/) | o sacerdote de Helm tem espada de busca 1 vez por dia no 7 | números do jogo original | já existe | sim |
+| 1 | Sempre de guarda | Ninguém lhe dá golpe pelas costas. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Helm_(FA)) | +2 para não ser surpreendido | neste motor a surpresa só existe como golpe pelas costas | 292 | não |
+| 1 | Clarão protetor | A armadura dele melhora 1 ponto; no 6, também a dos aliados a até 3 metros. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Warding_Flare) | por reação, um atacante tem desvantagem; no 6 vale para ataque contra aliado | C1, C13 e C21: -5 num ataque por rodada, contando 5 ataques por rodada contra quem está na frente | 0, e em área só de aliados do 6 em diante | não |
+| 7 | Braço da guarda | Meio ataque a mais por rodada; outro meio no 13. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Helm_(FA)) | 3 ataques a cada 2 rodadas no 7 e 2 por rodada no 13 | igual ao livro | 1 | não |
+
+**Em aberto:**
+- Clarão protetor: os 5 ataques por rodada são conta minha: medir numa luta.
+
+**Ficou de fora:**
+- Glifo de Proteção e Exaltação 1 vez por dia (Faiths & Avatars, 1 e 5): já são a escolha do domínio de 3º círculo.
+- Vigia invisível e Chamar um observador (Faiths & Avatars, 3 e 10): guardam um lugar por horas ou anos; o jogo não tem o que guardar.
+- Cura pelas mãos (Complete Priest's Handbook, Guardianship): é o poder do sacerdote de Lathander.
+- Placas de graça e a pena de só usar placas (Faiths & Avatars): dinheiro e roupa, não poder.
+- Radiância do Amanhecer (Baldur's Gate 3, 2): fica com Lathander, que é o deus dela.
+
+## Sacerdote de Ilmater (`OHILMATER`, clérigo): proposta
+
+O que aguenta por todos: a dor não o para, e o corpo de quem ele toca aguenta o dobro.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Só bom sem ser caótico, ou leal e neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
+| 1 | Toque da Dor | 1 vez por dia, a primeira criatura que acertar perde 2 de Força e 2 de Destreza por 10 rodadas. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Resistência de Ilmater | 1 vez por dia, +6 de Constituição em quem tocar, por 1 rodada por nível. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Tirar medo e dor | 3 vezes por dia, tira medo e atordoamento de quem tocar. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Ilmater_(FA)) | remove medo por toque e anula magia de dor ou desespero, em si e em mais 2 por dia | dor, no motor, é atordoamento; ele e mais dois são 3 usos | 161 e a cura do 45 | não |
+| 1 | Mãos limpas | +2 nas salvaguardas contra veneno e morte; imune a doença. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05555.htm) | sacerdote da Cura: +2 contra todo veneno e doença | doença no jogo quase não tem salvaguarda: o +2 vira imunidade | 33 e 101 do 78 | não |
+| 3 | Força do mártir | 1 vez por dia, +1 em Força, Destreza e Constituição a cada 3 níveis, até +6, por 1 rodada por nível. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Draw_Upon_Holy_Might_(Priest_Spell)) | canaliza a força sagrada 1 vez por dia, sem o descanso que a magia cobra; +1 num atributo a cada 3 níveis, até +6 | o livro sobe um atributo só; aqui sobem os três da magia que o jogo já tem com este nome | 171 com a Utilizar Poder Sagrado do jogo | não |
+| 5 | Favor de Ilmater | 1 vez por dia, tira de um aliado dor, encanto, confusão, sono e debilidade, e impede por 1 turno. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Favor_of_Ilmater_(Priest_Spell)) | tira dor, encanto, hipnose, confusão e desmaio, por 1 turno por nível | igual à ficha do Paladino de Ilmater: 1 turno só | 101 para cada estado, mais as curas | não |
+| 7 | Fôlego do mártir | 1 vez por dia, dobra os pontos de vida de quem ele toca e dá +2 nas salvaguardas, por 1 rodada mais 1 por nível. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Endurance_of_Ilmater_(Priest_Spell)) | dobra os pontos de vida, os falsos se perdem primeiro; +2 nas salvaguardas | igual ao livro | 18 com o dobro, 33 a 37 | não |
+| 12 | A dor passa por ele | Imune a atordoamento. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Ilmater_(FA)) | no 12, um servo de Ilmater sente a dor no lugar dele | dor, no motor, é atordoamento | 101 do 45 | não |
+
+**Em aberto:**
+- Fôlego do mártir: o mesmo cuidado do paladino: o fim do prazo não pode matar.
+
+**Ficou de fora:**
+- Lutar sem armadura e não expulsar mortos-vivos (Faiths & Avatars): o jogo original não cobra; ficam escritos para o Rafael decidir se quer o preço do livro.
+- Jejum e poções (o mesmo livro, 1 e 7): o jogo não tem fome, e poção já se compra.
+- Tomar para si o dano do outro (Favor de Ilmater, segunda forma): o motor não passa ferida de uma pessoa para outra.
+
+## Sacerdote de Lathander (`LATHANDER`, clérigo): proposta
+
+O amanhecer contra o que é da noite: o melhor contra mortos-vivos, e a luz dele fere todo inimigo em volta.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Só bom ou neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
+| 1 | Mão do amanhecer | Expulsa mortos-vivos como se tivesse 2 níveis a mais. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Renovação de Lathander | 1 vez por dia, cura 2 pontos de vida por nível em quem tocar. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Imobilizar Mortos-Vivos | 1 vez por dia, mais 1 a cada 5 níveis. | [jogo original](https://regalgoblins.com/2erules/) | poder do sacerdote no jogo original | números do jogo original | já existe | sim |
+| 1 | Bênção de Lathander | 1 vez por dia, mais 1 a cada 10 níveis: +1 para acertar, no dano e nas salvaguardas, 1 ataque a mais e nenhum dreno de nível, por 1 rodada por nível. | [jogo original](https://regalgoblins.com/2erules/) | poder do sacerdote no jogo original | números do jogo original | já existe | sim |
+| 1 | Vida que não se drena | Imune a dreno de nível. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05540.htm) | sacerdote do Amanhecer: passa sempre na salvaguarda contra dreno de nível de morto-vivo | quase todo dreno do jogo vem sem salvaguarda: passar sempre vira imunidade | 101 do 216 | não |
+| 2 | Radiância do Amanhecer | 3 vezes por dia, 2d10 mais 1 por nível em todo inimigo a até 9 metros, metade com salvaguarda contra morte. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Radiance_of_the_Dawn) | 2d10 mais o nível em inimigos a até 9 metros, metade com Constituição | C1, C2 e C16 | 12 (dano mágico) em área só de inimigos, uma forma por nível | não |
+
+**Em aberto:**
+- Radiância do Amanhecer: no 1º jogo, três por dia limpam sala: medir no 2 e no 5.
+
+**Ficou de fora:**
+- Carruagem de fogo (Complete Priest's Handbook, 10): o jogo não tem montaria nem voo.
+- Arco no lugar de clava, sem armadura e com d6 de vida (o mesmo livro): o jogo original não cobra isso; cobrar só dele o deixaria atrás de todos.
+- Somar a Sabedoria aos truques (Baldur's Gate 3, 8): a 2ª edição não tem truque.
+- Poder próprio deste deus em Faiths & Avatars: o livro ainda não foi lido para ele. Se der poder melhor que o do tema, troca.
+
+## Sacerdote de Mask (`OHMASK`, clérigo): proposta
+
+O sacerdote dos ladrões: engana, some, e faz o ladrão do grupo sumir melhor.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Nunca bom, nem leal e neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
+| 1 | Dedos de Mask | +5 em Esconder-se, Silêncio e Bater Carteiras. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Bênção do trapaceiro | Um aliado tocado ganha +25 em Esconder-se e Silêncio até descansar. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Blessing_of_the_Trickster) | um aliado por vez tem vantagem em furtividade, até o descanso longo | C1 e C13: 5 em 20 são 25 em 100; um por vez | 275 e 59, por 8 horas | não |
+| 1 | Sugestão | 3 vezes por dia, um inimigo luta por ele por 5 rodadas, salvo com salvaguarda contra feitiço. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05567.htm) | sacerdote de Trapaça: sugestão, 3 vezes por dia, num alvo por vez se valer em combate | a sugestão falada vira mudar de lado, como na ficha do Bardo | 5, com prazo | não |
+| 2 | Duplicata | 3 vezes por dia, uma ilusão dele por 10 rodadas: aliados a até 3 metros dela ganham +5 para acertar, e o inimigo pode atacá-la. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Invoke_Duplicity) | ilusão por 10 turnos; a até 3 metros dela os aliados atacam com vantagem | C1, C13 e C16 | 67 com uma imagem sem ataque, e 278 em área que se repete | não |
+| 6 | Manto de sombras | 3 vezes por dia, fica invisível por 10 rodadas ou até atacar. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Trickery_Domain) | gasta uma carga e some na penumbra | C1 e C16; o motor não mede penumbra ao lançar: vale em qualquer luz | 20 | não |
+| 8 | Golpe divino | Cada golpe de arma dele causa 1d8 a mais de veneno. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Trickery_Domain) | uma vez por turno, 1d8 a mais | C1; o sacerdote tem 1 ataque por rodada, então por golpe e por turno dão no mesmo | 248 com 12 (veneno) | não |
+
+**Em aberto:**
+- Bênção do trapaceiro: sacerdote sem classe de ladrão não tem o botão de esconder-se: o poder é para o ladrão do grupo, e o +5 de hoje só serve a quem é clérigo e ladrão.
+- Sugestão: no nível 1, três por dia é muito: medir contra o Encantar Pessoa do domínio.
+- Duplicata: quem fica perto da ilusão tem de receber uma vez só, sem somar a cada rodada.
+- Golpe divino: com Velocidade são dois golpes: medir.
+
+**Ficou de fora:**
+- Mudar de forma (Complete Priest's Handbook, 8): três bichos comuns no 8 não fazem nada por um sacerdote de cota de malha.
+- Achar porta secreta (o mesmo livro, 1): Achar Armadilhas do jogo já é do ladrão que anda com ele.
+- Poder próprio deste deus em Faiths & Avatars: o livro ainda não foi lido para ele. Se der poder melhor que o do tema, troca.
+
+## Sacerdote de Oghma (`OHOGHMA`, clérigo): proposta
+
+O que sabe tudo: identifica, convence, e ninguém lhe confunde a cabeça.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Só tendência com um lado neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
+| 1 | Saber de Oghma | +5 de Conhecimento. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Identificar | 1 vez por dia, por 1 turno, abrir a descrição de um objeto o identifica. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Sugestão | 3 vezes por dia, um inimigo luta por ele por 5 rodadas, salvo com salvaguarda contra feitiço. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05561.htm) | sacerdote de Literatura: sugestão, 3 vezes por dia, num alvo por vez se valer em combate | a sugestão falada vira mudar de lado, como na ficha do Bardo | 5, com prazo | não |
+| 1 | Palavra que acalma | 3 vezes por dia, tira medo e fúria de um aliado. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05561.htm) | sacerdote de Literatura: 3 vezes por dia desfaz um medo ou uma fúria, ou acalma uma multidão | a multidão fica de fora: no jogo ela é conversa | 161 e a cura do 3 (fúria) | não |
+| 1 | Mente firme | Imune a confusão e a debilidade mental. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05589.htm) | sacerdote da Sabedoria: passa sempre na salvaguarda contra confusão e debilidade mental | passar sempre contra o que não fere é não sofrer nada | 101 do 128 e do 76 | não |
+| 5 | Língua de todos | +1 de Conhecimento por nível, do 5 em diante. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05561.htm) | uma língua nova por nível, do 1 ao 8 | língua não existe no jogo; vira o Conhecimento que lê objeto escrito em qualquer uma | 21, uma forma por nível | não |
+
+**Em aberto:**
+- Sugestão: no nível 1, três por dia é muito: medir contra o Encantar Pessoa do domínio.
+- Língua de todos: o motor já dá Conhecimento por nível a cada classe: conferir quanto dá ao clérigo antes de somar.
+
+**Ficou de fora:**
+- Ver o futuro (Complete Priest's Handbook, Wisdom, 8): é o mestre quem conta a visão; o jogo não tem mestre.
+- Inspirar Medo (o mesmo livro, 5): não é papel do deus do saber, e três sacerdotes já o têm.
+- Ler pensamentos, falar com animais e saber das eras (Baldur's Gate 3, 2 e 6): são testes de conversa.
+- Poder próprio deste deus em Faiths & Avatars: o livro ainda não foi lido para ele. Se der poder melhor que o do tema, troca.
+
+## Sacerdote de Selûne (`OHSELUNE`, clérigo): proposta
+
+A lua sobre o grupo: ninguém dele fica preso, a magia escorrega, e ele enxerga no escuro.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Só bom sem ser leal, ou caótico e neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
+| 1 | Liberdade de Selûne | 1 vez por dia, Ação Livre em quem tocar, por 1 rodada por nível. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Escudo da Lua | 1 vez por dia, +15% de resistência à magia em quem tocar, por 1 rodada por nível. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Olhos da lua | Enxerga no escuro. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05568.htm) | sacerdote da Lua: visão de calor como a do elfo | igual ao livro | 63 | não |
+| 1 | Sugestão | 3 vezes por dia, um inimigo luta por ele por 5 rodadas, salvo com salvaguarda contra feitiço. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05568.htm) | sacerdote de Lua: sugestão, 3 vezes por dia, num alvo por vez se valer em combate | a sugestão falada vira mudar de lado, como na ficha do Bardo | 5, com prazo | não |
+| 5 | Inspirar Medo | 2 vezes por dia, os inimigos à frente dele fogem, salvo com salvaguarda contra feitiço. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05568.htm) | sacerdote de Lua: como a magia de medo do 4º círculo de mago, 2 vezes por dia | igual ao livro; a salvaguarda segue a C2 | 24, com a magia de medo que já existe | não |
+
+**Em aberto:**
+- Sugestão: no nível 1, três por dia é muito: medir contra o Encantar Pessoa do domínio.
+
+**Ficou de fora:**
+- Carruagem de fogo (Complete Priest's Handbook, 10): o jogo não tem montaria nem voo.
+- Domínio do Conhecimento (Baldur's Gate 3): lá Selûne o divide com Oghma, e os poderes dele são testes de conversa.
+- Poder próprio deste deus em Faiths & Avatars: o livro ainda não foi lido para ele. Se der poder melhor que o do tema, troca. Este é um dos dois sacerdotes que mais precisam.
+
+## Sacerdote de Talos (`TALOS`, clérigo): proposta
+
+A tempestade em pé. Quem o golpeia leva o raio de volta, e os raios dele batem mais forte.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Só mau sem ser leal, ou caótico e neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
+| 1 | Pele de tempestade | 25% de resistência a eletricidade. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Golpe Destruidor | 1 vez por dia, +2 para acertar e no dano por 1 rodada por nível. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Raio | 1 vez por dia, mais 1 a cada 5 níveis. | [jogo original](https://regalgoblins.com/2erules/) | sacerdote do Relâmpago: chama o relâmpago 1 vez por dia desde o 1 | números do jogo original | já existe | sim |
+| 1 | Escudo das Tempestades | 1 vez por dia, mais 1 a cada 10 níveis: nem eletricidade, nem fogo, nem frio, nem projétil comum, por 1 rodada por nível. | [jogo original](https://regalgoblins.com/2erules/) | poder do sacerdote no jogo original | números do jogo original | já existe | sim |
+| 1 | Ira da tempestade | 1 vez por rodada, quem o golpear de perto leva 2d8 de eletricidade, metade com salvaguarda contra feitiço. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Wrath_of_the_Storm) | reação: 2d8 de raio ou trovão em quem o ataca, metade com salvaguarda | C1 e C21 | 232, na condição de ter sido ferido | não |
+| 2 | Ira destrutiva | 3 vezes por dia, por 1 rodada, o dano de eletricidade dele sobe 70%. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Destructive_Wrath) | gasta uma carga e o dano de raio ou trovão sai no máximo | C1 e C16; o máximo do d6 é 6 sobre a média de 3,5: 71% | 332 na eletricidade, por 1 rodada | não |
+| 5 | Inspirar Medo | 2 vezes por dia, os inimigos à frente dele fogem, salvo com salvaguarda contra feitiço. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05583.htm) | sacerdote de Trovão: como a magia de medo do 4º círculo de mago, 2 vezes por dia | igual ao livro; a salvaguarda segue a C2 | 24, com a magia de medo que já existe | não |
+| 8 | Golpe divino | Cada golpe de arma dele causa 1d8 a mais de eletricidade. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Tempest_Domain) | uma vez por turno, 1d8 a mais | C1; o sacerdote tem 1 ataque por rodada, então por golpe e por turno dão no mesmo | 248 com 12 (eletricidade) | não |
+
+**Em aberto:**
+- Ira da tempestade: no nível 1 mata quase tudo que o bate: medir; se passar, sobe de nível, não de dado.
+- Golpe divino: com Velocidade são dois golpes: medir.
+
+**Ficou de fora:**
+- Empurrar 3 metros com raio (Baldur's Gate 3, 6): empurrão neste motor joga gente para fora do mapa andável.
+- Fúria de guerreiro (Complete Priest's Handbook, Thunder): é o poder do sacerdote de Tempus.
+- Poder próprio deste deus em Faiths & Avatars: o livro ainda não foi lido para ele. Se der poder melhor que o do tema, troca.
+
+## Sacerdote de Tempus (`OHTEMPUS`, clérigo): proposta
+
+O sacerdote que luta na primeira fila e leva os guerreiros do grupo à fúria.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Só caótico ou neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
+| 1 | Força de Tempus | 1 vez por dia, +6 de Força em quem tocar, por 1 rodada por nível. | [jogo original](https://regalgoblins.com/2erules/) | poder que o Icewind Dale 2 dá ao clérigo deste deus | números do jogo original | já existe | sim |
+| 1 | Poder Sagrado | 1 vez por dia, mais 1 a cada 5 níveis. | [jogo original](https://regalgoblins.com/2erules/) | poder do sacerdote no jogo original | números do jogo original | já existe | sim |
+| 1 | Caos da Batalha | 1 vez por dia, mais 1 a cada 10 níveis: ajuda os aliados e atrapalha os inimigos a até 9 metros, por 1 turno; cresce a cada 6 níveis. | [jogo original](https://regalgoblins.com/2erules/) | poder do sacerdote no jogo original | números do jogo original | já existe | sim |
+| 1 | Sacerdote da guerra | 3 vezes por dia, 1 ataque a mais por 1 rodada; 4 no 5, 5 no 8 e 6 no 11. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/War_Priest) | 3 ataques a mais por dia como ação bônus; 4 no 5, 5 no 8 e 6 no 11 | C1; igual ao livro | 1, por 1 rodada | não |
+| 1 | Fúria de batalha | 3 vezes por dia, um guerreiro, paladino ou patrulheiro do grupo ganha +2 para acertar e no dano, e não sente medo, por 6 turnos. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05587.htm) | sacerdote de Guerra: leva um guerreiro à fúria, +2 no ataque e no dano, 6 turnos; ele não foge enquanto houver inimigo | quantos quiser por dia, um por rodada, vira 3: é o que cabe num grupo | 278, 73 e 101 do 24 | não |
+| 5 | Inspirar Medo | 2 vezes por dia, os inimigos à frente dele fogem, salvo com salvaguarda contra feitiço. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05587.htm) | sacerdote de Guerra: como a magia de medo do 4º círculo de mago, 2 vezes por dia | igual ao livro; a salvaguarda segue a C2 | 24, com a magia de medo que já existe | não |
+| 8 | Golpe divino | Cada golpe de arma dele causa 1d8 a mais de dano da própria arma. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/War_Domain) | uma vez por turno, 1d8 a mais | C1; o sacerdote tem 1 ataque por rodada, então por golpe e por turno dão no mesmo | 248 com 12 (esmagamento) | não |
+
+**Em aberto:**
+- Golpe divino: com Velocidade são dois golpes: medir.
+
+**Ficou de fora:**
+- Golpe guiado e a bênção em aliado (Baldur's Gate 3, 2 e 6): ficam com Tyr; os dois deuses dividem o mesmo domínio.
+- Poder próprio deste deus em Faiths & Avatars: o livro ainda não foi lido para ele. Se der poder melhor que o do tema, troca.
+
+## Sacerdote de Tyr (`OHTYR`, clérigo): proposta
+
+A mão da justiça: acerta quando não pode errar, e ninguém do lado dele perde a coragem.
+
+Paga com: Só armas de contusão (Player's Handbook e jogo original). Só leal e bom, neutro e bom ou leal e neutro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
+| 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, como já têm os outros nove sacerdotes. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas novas, no molde das UVG dos outros deuses | não |
+| 1 | Exaltação | 1 vez por dia, mais 1 a cada 5 níveis: tira e impede medo, sono, confusão e debilidade em quem tocar, por 1 turno. | [jogo original](https://regalgoblins.com/2erules/) | poder do sacerdote no jogo original | números do jogo original | já existe | sim |
+| 1 | Graça Divina | 1 vez por dia, mais 1 a cada 10 níveis: +1 para acertar e no dano a cada 3 níveis, por 2 rodadas. | [jogo original](https://regalgoblins.com/2erules/) | poder do sacerdote no jogo original | números do jogo original | já existe | sim |
+| 2 | Golpe guiado | 3 vezes por dia, +10 para acertar por 1 rodada. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Guided_Strike) | gasta uma carga e soma 10 à jogada de ataque | C1 e C16 | 278, por 1 rodada | não |
+| 3 | Inspirar Medo | 2 vezes por dia, os inimigos à frente dele fogem, salvo com salvaguarda contra feitiço. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CPrH/DD05557.htm) | sacerdote de Justiça: como a magia de medo do 4º círculo de mago, 2 vezes por dia | igual ao livro; a salvaguarda segue a C2 | 24, com a magia de medo que já existe | não |
+| 6 | Bênção do deus da guerra | O Golpe guiado também pode ir num aliado a até 9 metros. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/War_Domain) | dá os +10 ao ataque de um aliado próximo | C1; gasta os mesmos 3 usos | o alvo da magia do Golpe guiado passa a ser qualquer aliado | não |
+| 8 | Golpe divino | Cada golpe de arma dele causa 1d8 a mais de dano da própria arma. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/War_Domain) | uma vez por turno, 1d8 a mais | C1; o sacerdote tem 1 ataque por rodada, então por golpe e por turno dão no mesmo | 248 com 12 (esmagamento) | não |
+
+**Em aberto:**
+- Magias de domínio: hoje ele é o único sacerdote sem domínio. As duas de cada círculo saem das listas de Guerra (Baldur's Gate 3) e de Lei, Bem e Guerra (3.5), só com magia que o jogo já tem.
+- Golpe divino: com Velocidade são dois golpes: medir.
+
+**Ficou de fora:**
+- Perceber mentira 3 vezes por dia (Complete Priest's Handbook, 1): conversa do jogo não pergunta por isso.
+- Ataques a mais do Sacerdote da Guerra (Baldur's Gate 3, 1): ficam com Tempus; os dois deuses dividem o mesmo domínio.
+- Poder próprio deste deus em Faiths & Avatars: o livro ainda não foi lido para ele. Se der poder melhor que o do tema, troca.
+
 ## Transmutador (`TRANSMUTER`, mago): proposta
 
 Mago que muda o corpo, o seu e o dos outros. O mais versátil: cresce em atributo e troca de resistência a cada dia.
@@ -945,6 +1492,31 @@ Paga com: Nenhuma armadura acima de couro (jogo original; é também a regra do 
 | 7 | Formas do vingador | Aranha Espada, Filhote de Serpe e Salamandra de Fogo, além das formas do druida; mais 1 uso de cada no 19. | [jogo original](https://regalgoblins.com/2erules/CDH/DD05047.htm) | não existe no livro do kit: é do Baldur's Gate 2 | fica o do jogo original | 111 e 146 (SPCL632 a SPCL634) | sim |
 | 10 | Proteção da natureza | Imune a veneno e doença; seres elementais e fadas não o encantam nem amedrontam. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Land) | no 10, imune a veneno e doença, e elementais e fadas não o encantam nem amedrontam | C1; a imunidade a veneno já vem no 9, para todo druida, do Icewind Dale | 101 e 173 (CDIDRPS); encanto e medo por raça a provar | parcial |
 
+## Xamã (`SHAMAN`, xamã): proposta
+
+Quem fala com os espíritos: chama-os dançando e, uma vez por dia, cada tipo deles lhe deve um favor.
+
+Paga com: Só armadura de couro ou pele, e escudo pequeno (jogo original). Aprende poucas magias, como o feiticeiro (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Dança Xamânica | Enquanto dança, 35% mais 2% por nível, a cada rodada, de vir um espírito lutar por ele. | [jogo original](https://regalgoblins.com/2erules/) | chama espírito cantando e dançando: 10% por nível, até 90% | números do jogo original | já existe | sim |
+| 1 | Magias de espírito | Uma magia só dele a cada círculo: Espírito Guardião no 1, Névoa no 4, Clareza no 6, Fogo Espiritual no 8, Chamar Espírito no 10, Prisão no 12 e Portal do Éter no 14. | [jogo original](https://regalgoblins.com/2erules/) | cada espírito empresta magias que não são da lista do xamã | números do jogo original | já existe | sim |
+| 1 | Olho para a ilusão | Detectar Ilusão: 20% e mais 4% por nível, até 100% no 20. | [jogo original](https://regalgoblins.com/2erules/) | só o xamã enxerga os espíritos | números do jogo original | já existe | sim |
+| 1 | Favor do espírito menor | 1 vez por dia, à escolha: Oração, do antepassado, ou Invocar Animais I, do bicho. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03427.htm) | espírito menor desde o 1: o do morto lança oração, o do animal chama animais | a dança de 1 turno com chance de falhar vira 1 uso por dia que não falha; o número de espíritos vira escolha entre os dois tipos | 214 (escolha) sobre as magias que já existem | não |
+| 5 | Favor do espírito maior | 1 vez por dia, à escolha: Invocar Animais II, ou correr como o bicho, o dobro da velocidade por 1 turno. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03427.htm) | espírito maior no 5: chama animais mais fortes ou empresta o passo do animal | a mesma do favor menor; o passo do lobo é o dobro do de uma pessoa a pé | 214 sobre Invocar Animais II e 126 | não |
+| 9 | Favor do grande espírito | 1 vez por dia, à escolha: Levantar os Mortos, do herói da tribo, ou Invocar Animais III, do Grande Bicho. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03427.htm) | grande espírito no 9: o do morto levanta os mortos, o do animal chama os mais fortes | a mesma do favor menor | 214 sobre as magias que já existem | não |
+
+**Em aberto:**
+- Favor do espírito menor: Oração é de 3º círculo: no nível 1 é forte, mas é uma por dia.
+
+**Ficou de fora:**
+- Expulsar mortos-vivos (Spells & Magic, se for bom): os espíritos já são a resposta dele, e a tabela do motor é por classe.
+- Favores dos espíritos da natureza (o mesmo livro): vinte magias, metade sem par no jogo, e o favor só vale no lugar do espírito.
+- Poderes de espírito do Pathfinder (hexes, espírito errante, espírito verdadeiro): só o quadro de níveis foi lido, não o texto de cada um.
+- Reencarnar no 9 (Complete Book of Humanoids): Levantar os Mortos já faz isso sem trocar a raça.
+- Baldur's Gate 3 não tem xamã.
+
 ## Sem ficha ainda
 
-`HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `MAGE`, `WILDMAGE`, `MONK`, `DARK_MOON`, `SUN_SOUL`, `SHAMAN`, `SORCERER`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`
+nenhuma

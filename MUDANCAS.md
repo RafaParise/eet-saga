@@ -4,6 +4,14 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Fichas: as 15 que faltavam (druida, xamã, feiticeiro, mago, selvagem e os 10 sacerdotes); 60 de 60 (P319, P322, P323, P327)
+- Provar_busca: ninguém morre na sala; juiz da furtividade entende quem foi e voltou
+- P319, P322: 160 poderes no 2190 (golpes, auras, furias, postura, paladinos, bardos, ladrões, monges)
+- Provar_classes_do_livro: cada classe e kit sobe em jogo com os poderes das fichas
+- P319, P322: componente 2190, 81 poderes das fichas viram feitiço, tabela e texto (falta a partida)
+- Fichas: desvantagem do Alma do Sol pelo jogo original (P327)
+- Fichas: 4 ladrões e 3 monges (45 de 60)
+- Componentes 2170 (fim de jogo no Vale) e 2180 (Yoshimo ao mau); prova da busca e juiz da furtividade
 - P302: a copia so vale com alguém da equipe a vista (o jogo recusava gravar) e bloco de cena fica de fora (rodaria duas vezes)
 - Save_vilao.py: o save das provas com herói mau e reputação 1 (P332)
 - PORTAS-DO-MAU: preço de loja por reputação e os 38 roteiros que olham o herói (P331, P332)

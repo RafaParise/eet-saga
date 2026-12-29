@@ -58,6 +58,17 @@ def test_toda_ficha_cabe_no_byte_e_a_conferencia_pede_menos():
     assert f.pede_confere(200) == 60 and f.pede_confere(1) == 1
 
 
+def test_o_vigia_so_acusa_quando_o_registro_para(tmp_path, capsys):
+    import threading
+    log, fim = tmp_path / "dados.txt", threading.Event()
+    log.write_text("entrou\n")
+    f.vigia(log, fim, parado=0.05, passo=0.02)
+    assert "PAROU" in capsys.readouterr().out
+    fim.set()
+    f.vigia(log, fim, parado=0, passo=0.01)
+    assert capsys.readouterr().out == ""
+
+
 def test_roteiro_esconde_todos_e_anda_so_dois():
     t = f.roteiro(lambda g, a: "\n".join([*g, *a]) + "\n")
     assert t.count("Hide()") == 5 and t.count("MoveToPoint(") == 4

@@ -471,6 +471,9 @@ Ainda sem lugar nas seções acima.
 - Componente 2140: Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save
 - Componente 2150: Perícias do livro: Mover-se em Silêncio e Esconder-se nas Sombras têm cada uma o seu efeito
 - Componente 2160: A Evasão vale também contra Golpe Sagrado e Doença Profana, e a descrição de quatro druidas e do Dançarino das Sombras conta tudo o que eles ganham
+- Componente 2170: No Icewind Dale a morte do protagonista encerra a partida, como no resto da saga, e a gravação automática por intervalo funciona
+- Componente 2180: Trono de Bhaal: quem é mau ou mal-afamado também recebe o que Yoshimo deixou no templo de Ilmater
+- Componente 2190: Classes e kits pelos livros: os poderes que cada um devia ter e não tinha, com a fonte de cada número em docs/FICHAS-CLASSES.md
 
 # Por dentro do projeto
 
@@ -485,9 +488,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 333 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 166 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 169 componentes, um a um |
 
-Em números: 651 programas em Python e 2320 testes automáticos.
+Em números: 656 programas em Python e 2327 testes automáticos.
 
 ## Como o trabalho é conferido
 
