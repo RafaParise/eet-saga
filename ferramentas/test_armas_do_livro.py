@@ -15,9 +15,9 @@ from lojas_itens import Leitor  # noqa: E402
 from test_gerar_arremesso import COPIA  # noqa: E402
 
 MOD = Path(__file__).resolve().parent.parent / "mods/univo_eet"
-TOCA = ["sper01", "sper02", "slayer", "sper04", "bdhamm03", "ax1h04", "dagg05", "dart01", "bddagg07", "lover", "z0sper95", "uvj691", "sw1h01", "ubswd3a", "amaunat", "uvj596", "tonggf", "uhalb3a", "uhalb1a", "uvj453", "uvj703", "z0halb02", "wa2halb",
+TOCA = ["sper01", "sper02", "slayer", "sper04", "bdhamm03", "ax1h04", "dagg05", "dart01", "z1spernp", "bddagg07", "lover", "z0sper95", "uvj691", "sw1h01", "ubswd3a", "amaunat", "uvj596", "tonggf", "uhalb3a", "uhalb1a", "uvj453", "uvj703", "z0halb02", "wa2halb",
         "z0mace97", "z0mace91", "z0mace90", "uvj485", "z0flal99", "flailsk", "z0hammsc", "z0mace96", "uvj618", "z0swdl95", "z0swdc96"]
-FICA = ["sw1h04", "bow01", "arow01", "bull01", "halb01", "sw1h07", "bdsemahl", "z1spernp", "staf01", "hamm01", "spermel", "z0cwspea", "blun04", "blun05", "blun12", "blun25", "hamm09", "hamm10", "hamm02", "z5hammva", "zza7ch", "blun02", "kris"]
+FICA = ["sw1h04", "bow01", "arow01", "bull01", "halb01", "sw1h07", "bdsemahl", "staf01", "hamm01", "spermel", "z0cwspea", "blun04", "blun05", "blun12", "blun25", "hamm09", "hamm10", "hamm02", "z5hammva", "zza7ch", "blun02", "kris"]
 
 
 def item(cat, modo, lados=6, bonus=0, tipo=1, encanto=0, prof=98, cai=4):
@@ -79,6 +79,9 @@ def test_componente(tmp_path):
     vel = lambda n: vistos[0][n][struct.unpack_from("<I", vistos[0][n], 0x64)[0] + 0x12]  # noqa: E731
     assert [vel(n) for n in ("sw1h01", "ubswd3a", "amaunat", "uvj596")] == [6, 6, 1, 4]
     assert "1d10+1 (perfuração ou corte)" in com("uhalb3a") and "Tipo de Dano: Perfuração/Corte" in com("uvj703") and "Corte/Corte" not in com("uvj453") and "10d4+10 de dano de frio" in com("tonggf")
+    o = struct.unpack_from("<I", vistos[0]["z1spernp"], 0x64)[0]
+    assert (vistos[0]["z1spernp"][o + 0x16], vistos[0]["z1spernp"][o + 0x1A]) == (8, 1)  # Nove Passos: +1 so no acerto, sobre a base do livro
+    assert "Dano: 1d8+1\n" in novo.txt(struct.unpack_from("<i", vistos[0]["z1spernp"], 0x54)[0]).replace("\r", "")
     assert "1d8+2 (perfuração)" in novo.txt(struct.unpack_from("<i", vistos[0]["sper02"], 0x54)[0])
 
 

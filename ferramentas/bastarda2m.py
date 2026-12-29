@@ -4,6 +4,7 @@
 O motor nao tem arma de empunhadura dupla. Cada bastarda que se pode largar ganha a habilidade "Segurar com as duas maos", que a troca pela irma de duas maos; a irma tem a habilidade de volta e devolve a ORIGINAL.
 E a mesma ideia do componente "Two-Handed Bastard Swords" da Tweaks Anthology; aqui o nome da irma e fixo (bastarda2m.json, so se acrescenta: o save guarda o nome), a velocidade e a do livro e a volta devolve o item verdadeiro, que as missoes procuram.
 Fora: bastarda com poder contado por dia (Albruin, Purificadora +5, Legado de Amaunator, Espada de Ouropel): cada troca devolveria o poder gasto.
+O motor cria o item trocado SEM identificar (visto em partida, 28/12): a habilidade liga a variavel global com o nome da irma, e o roteiro da campanha (uma vez por espada) identifica a que chegou.
 O dado contra criaturas grandes (2d8) vem do dado_grande.py, que se instala depois e enxerga a irma.
 
 Uso: python3 ferramentas/bastarda2m.py montar JOGO PASTA --tph ARQ     itens novos e mexidos, e o .tph dos textos (antes de instalar o componente 2100)
@@ -21,6 +22,7 @@ sys.path.insert(0, str(AQUI))
 NOMES = AQUI / "bastarda2m.json"
 BASTARDA, ESPADA = 89, 20
 GOLPES = (60, 40, 0)  # por cima, corte e estocada: os da espada de duas maos
+CAMPANHAS = ("baldur", "baldur25", "bdbaldur")  # os roteiros das tres campanhas, como no componente 300
 FALA_1 = "Empunhadura: com esta espada na mão, a habilidade \"Segurar com as duas mãos\" a transforma em arma de duas mãos."
 FALA_2 = ("Empunhadura: segurada com as duas mãos, sem escudo nem segunda arma. A habilidade \"Segurar com uma mão\" desfaz a troca; "
           "volte a uma mão antes de mostrar ou entregar a espada a alguém.")
@@ -47,8 +49,8 @@ def serve(b):
     return ""
 
 
-def com_troca(b, tira, poe, icone):
-    """o item com mais uma habilidade: tira a si mesmo e poe o outro"""
+def com_troca(b, tira, poe, icone, sinal):
+    """o item com mais uma habilidade: poe o outro, tira a si mesmo e liga a variavel global `sinal`, que o roteiro le para identificar o que chegou"""
     b = bytearray(b)
     o, n, oe = struct.unpack_from("<IHI", b, 0x64)
     fim = o + 0x38 * n
@@ -56,13 +58,20 @@ def com_troca(b, tira, poe, icone):
     h = bytearray(0x38)
     h[0], h[1], h[2], h[0x0C] = 3, 1, 3, 5  # magica, so identificada, no botao de item, em quem usa
     h[4:12] = icone.encode().ljust(8, b"\0")
-    struct.pack_into("<HHH", h, 0x1E, 2, quantos, 0)  # 2 efeitos, a partir do fim; sem carga: quantas vezes quiser
+    struct.pack_into("<HHH", h, 0x1E, 3, quantos, 0)  # 3 efeitos, a partir do fim; sem carga: quantas vezes quiser
     struct.pack_into("<H", h, 0x0E, 1)
     struct.pack_into("<H", h, 0x2A, 1)
-    b += b"".join(struct.pack("<HBBiIBBIBB8sIIiII", op, 1, 0, 0, 0, 1, 0, 0, 100, 0, r.upper().encode(), 0, 0, 0, 0, 0) for op, r in ((122, poe), (123, tira)))
+    b += b"".join(struct.pack("<HBBiIBBIBB8sIIiII", op, 1, 0, p1, 0, 1, 0, 0, 100, 0, r.upper().encode(), 0, 0, 0, 0, 0) for op, p1, r in ((122, 0, poe), (123, 0, tira), (265, 1, sinal)))
     b[fim:fim] = h
     struct.pack_into("<HI", b, 0x68, n + 1, oe + 0x38 if oe >= fim else oe)
     return bytes(b)
+
+
+def roteiro(mapa):
+    """o .baf dos roteiros de campanha: identifica a espada que a troca acabou de por na mochila, seja de quem for; quem nao a tem ignora a ordem"""
+    return "\n".join(f'IF\n  Global("{d.upper()}","GLOBAL",1)\nTHEN\n  RESPONSE #100\n    SetGlobal("{d.upper()}","GLOBAL",0)\n'
+                     + "".join(f'    ActionOverride(Player{k},SetItemFlags("{x}",IDENTIFIED,TRUE))\n' for k in range(1, 7) for x in (n, d))
+                     + "    Continue()\nEND\n" for n, d in sorted(mapa.items()))
 
 
 def irma(b):
@@ -126,8 +135,8 @@ def montar(jogo, pasta, arq):
         dois, k = mapa[n], len(golpes(b))
         if l.ler(dois, "itm"):
             sys.exit(f"{dois}.itm ja existe: tire o componente antes de montar")
-        (pasta / f"{n}.itm").write_bytes(com_troca(b, n, dois, "ISW2H01"))
-        (pasta / f"{dois}.itm").write_bytes(com_troca(irma(b), dois, n, "ISW1H01"))
+        (pasta / f"{n}.itm").write_bytes(com_troca(b, n, dois, "ISW2H01", dois))
+        (pasta / f"{dois}.itm").write_bytes(com_troca(irma(b), dois, n, "ISW1H01", dois))
         for nome, faz, ref in ((n, texto_1, "uv_duas"), (dois, texto_2, "uv_uma")):
             falas = []
             for campo, onde in ((0x50, "UNIDENTIFIED_DESC"), (0x54, "DESC")):
@@ -141,6 +150,9 @@ def montar(jogo, pasta, arq):
             colunas = ["-1"] * 4
             colunas[k] = f"%{ref}%"
             L.append(f"ACTION_IF NOT FILE_CONTAINS_EVALUATED (~tooltip.2da~ ~^{nome}[ %TAB%]~) BEGIN APPEND ~tooltip.2da~ ~{nome.upper()} {' '.join(colunas)}~ END")
+    baf = arq.with_suffix(".baf")
+    baf.write_text(roteiro({n: mapa[n] for n in dentro}), encoding="utf-8")
+    L += [f"EXTEND_TOP ~{c}.bcs~ ~univo_eet/lib/{baf.name}~" for c in CAMPANHAS]
     arq.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"{len(dentro)} bastardas com irma de duas maos; de fora: {fora}")
     return 0
@@ -150,13 +162,13 @@ def conferir(jogo):
     from lojas_itens import Leitor
     l, mapa, ruins = Leitor(jogo), json.loads(NOMES.read_text()), []
     dica = l.ler("tooltip", "2da").decode("latin1").lower()
-    vistas = 0
+    vistas, roteiros = 0, {c: l.ler(c, "bcs").lower() for c in CAMPANHAS}
     for n in l.nomes("itm"):
         b = l.ler(n, "itm")
         if n in mapa.values() or b[:4] != b"ITM " or len(b) < 0x72 or b[0x31] != BASTARDA:
             continue
         hs = golpes(b)
-        trocas = [h for h in hs if b[h] == 3 and struct.unpack_from("<H", b, h + 0x1E)[0] == 2 and efeito(b, h)[0] == (122, mapa.get(n, "?"))]
+        trocas = [h for h in hs if b[h] == 3 and struct.unpack_from("<H", b, h + 0x1E)[0] in (2, 3) and efeito(b, h)[0] == (122, mapa.get(n, "?"))]
         limpo = b if not trocas else sem_ultima(b)
         m = serve(limpo)
         if m is None or m:
@@ -172,8 +184,9 @@ def conferir(jogo):
         if d[h2 + 0x12] != min(10, b[h1 + 0x12] + 2) or d[h2 + 0x16] != b[h1 + 0x16] or d[h2 + 0x18] != b[h1 + 0x18]:
             ruins.append(f"{n}: dado ou velocidade da irma")
         volta = efeito(d, golpes(d)[-1])
-        if volta != [(122, n), (123, mapa[n])] or efeito(b, hs[-1])[1] != (123, n):
+        if volta != [(122, n), (123, mapa[n]), (265, mapa[n])] or efeito(b, hs[-1])[1:] != [(123, n), (265, mapa[n])]:
             ruins.append(f"{n}: a troca nao fecha {volta}")
+        ruins += [f"{c}.bcs: nao identifica a {n}" for c, r in roteiros.items() if f'"{n}"'.encode() not in r or f'"{mapa[n]}"'.encode() not in r]
         ruins += [f"{x}: sem o nome da habilidade" for x in (n, mapa[n]) if not re.search(rf"(?m)^{re.escape(x)}\s", dica)]
         t = l.txt(struct.unpack_from("<i", d, 0x54)[0]) or l.txt(struct.unpack_from("<i", d, 0x50)[0])  # a comum so tem o texto de nao identificada
         if FALA_2 not in t or re.search(r"(?m)^ *Tipo: *(Uma|1)", t):

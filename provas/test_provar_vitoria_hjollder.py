@@ -47,6 +47,7 @@ def boa_iv():
     """as sete gravacoes do caso ida-e-volta, como tem de estar"""
     x = lambda a, **g: {"area": a, "equipe": 6, "cinco": dict.fromkeys("abcde", a), "globais": {"uvluthv": 0, **g}, "hjollder": "ID2109" if a == "ID2109" else None}  # noqa: E731
     lido = {n: x(a) for n, a in h.PARADAS_IV}
+    lido["volta"]["globais"].update(exp_pause=2)
     lido["taverna"]["globais"].update(murder_alarm=0, uvhjolt=2)
     lido["luth"]["globais"].update(uvluthv=1, uvluthf=0)
     return lido
@@ -59,7 +60,7 @@ def test_ida_e_volta():
     """P294: venceu, foi ao norte, voltou, andou por Kuldahar, pediu a taverna e so la falou com o Luth; os casos falsos reprovam"""
     assert h.julgar_ida_e_volta(boa_iv(), LOG_IV) == [] and h.julgar_ida_e_volta({}, LOG_IV)[0].startswith("SEM PROVA")
     assert h.julgar_ida_e_volta({k: v for k, v in boa_iv().items() if k != "kuldahar"}, LOG_IV)[0] == "SEM PROVA: a partida nao chegou a kuldahar"
-    for muda, diz in ((lambda x: x["norte"].update(area="ID2109"), "norte: a equipe esta em ID2109, esperava ID9100"), (lambda x: x["volta"].update(hjollder=None), "volta: o Hjollder nao esta na casa"),
+    for muda, diz in ((lambda x: x["norte"].update(area="ID2109"), "norte: a equipe esta em ID2109, esperava ID9100"), (lambda x: x["volta"].update(hjollder=None), "volta: o Hjollder nao esta na casa"), (lambda x: x["volta"]["globais"].update(exp_pause=0), "nao voltou pela conversa"),
                       (lambda x: x["kuldahar"]["globais"].update(uvluthv=1), "kuldahar: a equipe ja tinha falado com o Luth"), (lambda x: x["luth"]["globais"].update(uvluthv=0), "a conversa com o Luth nao aconteceu"),
                       (lambda x: x["luth"]["globais"].update(uvluthf=1), "pediu a volta"), (lambda x: x["taverna"]["globais"].update(uvhjolt=0), "nao esta esperando"),
                       (lambda x: x["taverna"]["globais"].update(murder_alarm=1), "hostil"), (lambda x: x["kuldahar"]["cinco"].update(e="ID2109"), "kuldahar: ficaram para tras"),
@@ -73,7 +74,7 @@ def test_ida_e_volta():
 
 def test_ida_e_volta_no_lua_e_nos_passos():
     x, s = h.lua(h.IDA_E_VOLTA, True), " ".join(h.passos_ida_e_volta())
-    ordem = [x.index(z) for z in ("MoveToArea('ID1105')", "'Vamos partir'", "MoveToArea('ID2109')", "MoveToArea('ID2100')", "'taverna de Luth'", 'ActionOverride("uvluth1"')]
+    ordem = [x.index(z) for z in ("MoveToArea('ID1105')", "'Vamos partir'", "MoveToArea('ID9300')", "'gostaríamos de voltar a Kuldahar'", "MoveToArea('ID2100')", "MoveToArea('ID2109')", "'taverna de Luth'", 'ActionOverride("uvluth1"')]
     assert ordem == sorted(ordem) and x.count('ActionOverride("uvluth1"') == 1 and 'SetGlobal("UVTEMPO","GLOBAL",1)' in x
     assert [s.index(f"saves:{n},0") for n, _a in h.PARADAS_IV] == sorted(s.index(f"saves:{n},0") for n, _a in h.PARADAS_IV) and "pula:UVREF.norte" in s
     assert h.main(["/nao/existe", "/nao/existe", "--caso", h.IDA_E_VOLTA, "--so-comparar"]) == 2

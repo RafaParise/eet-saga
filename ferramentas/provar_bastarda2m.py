@@ -31,7 +31,7 @@ def fases(arma, irma):
         return (3500, eu("ClearActions(Myself)", f'XEquipItem("{x}",Myself,SLOT_WEAPON0,EQUIP)', "SelectWeaponAbility(SLOT_WEAPON0,0)"))
     usa = (4500, eu("UseItemSlotAbility(Myself,SLOT_WEAPON0,1)"))
     salva = (6000, r.eval_("SaveGame(1)"))
-    return [(2500, eu(f'CreateItem("{arma}",0,0,0)')), salva, pega(arma), usa, salva, pega(irma), (5000, "uvLog('segura')"), usa, salva, pega(arma), usa, salva, (1000, "uvLog('fim')")]
+    return [(2500, eu(f'CreateItem("{arma}",0,0,0)', f'SetItemFlags("{arma}",IDENTIFIED,TRUE)')), salva, pega(arma), usa, salva, pega(irma), (5000, "uvLog('segura')"), usa, salva, pega(arma), usa, salva, (1000, "uvLog('fim')")]
 
 
 def itens(save, quais):
@@ -51,7 +51,7 @@ def julgar(vistos, arma, irma):
         x = vistos[passo]
         if [i for i, _ in x] != [certo]:
             ruim.append(f"{passo}: ha {x}, o certo e so {certo}")
-        elif passo != "recebeu" and not x[0][1]:
+        elif not x[0][1]:
             ruim.append(f"{passo}: {certo} veio sem identificar")
     return ruim
 

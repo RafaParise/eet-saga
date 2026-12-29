@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """provar_dado_arma.py - P308 e P312, em partida, numa COPIA: o dado de dano de cada arma, lido na conta que o proprio motor escreve de cada golpe ("Extra Feedback").
 
-Seis pessoas batem num ogro que nao morre, cada uma com uma arma. O esperado (quantos dados, faces, bonus) vem do proprio arquivo da arma; o livro contra o arquivo e com armas_do_livro.py.
+Seis pessoas batem num ogro que nao morre, cada uma com uma arma. So conta a mao direita: na esquerda fica a arma do save. O esperado (quantos dados, faces, bonus) vem do proprio arquivo da arma; o livro contra o arquivo e com armas_do_livro.py.
 Durante a partida a arma perde os requisitos (classe, Forca, nivel), porque a equipe do save e a que ha: aqui se mede o golpe, nao quem pode usar.
 Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_dado_arma.py COPIA DESTINO [--armas a,b,c...] [--ms 150000] [--so-comparar]     (seis armas por etapa; ~5 min com seis)
 Saida 0 = toda jogada cabe no dado, a media bate e o bonus e o do arquivo; 1 = diferente; 2 = alguma arma com menos de 8 golpes certos.
@@ -96,7 +96,8 @@ def roteiro(mc, gs, ms):
     mostra = []
     for i, g in enumerate(gs):
         par = list(zip(quem, g))
-        fs += [(3000, " ".join(em(q, "ClearActions(Myself)", f'CreateItem("{a}",1,0,0)') for q, a in par)),
+        antes = dict(zip(quem, gs[i - 1])) if i else {}  # larga a arma da etapa anterior: com as duas a pessoa fica sobrecarregada e nao chega ao ogro (visto em partida, 28/12)
+        fs += [(3000, " ".join(em(q, "ClearActions(Myself)", *([f'DestroyItem("{antes[q]}")'] if q in antes else []), f'CreateItem("{a}",1,0,0)') for q, a in par)),
                (4000, " ".join(em(q, 'XEquipItem("' + a + '",Myself,SLOT_WEAPON0,EQUIP)', "SelectWeaponAbility(SLOT_WEAPON0,0)") for q, a in par)),
                (3000, " ".join(em(q, f"JumpToPoint([{x + dx}.{y + dy}])") for q, (dx, dy) in zip(quem, mc.VOLTA))),
                (ms, f"uvLog('ETAPA g{i}') " + " ".join(em(q, f'Attack("{mc.ALVO}")') for q, _ in par))]
@@ -146,8 +147,8 @@ def main(argv=None):
     nomes = mc.nomes(mc.v.gam_de(mc.ida.equipe()).read_bytes())  # {nome na tela: classe}
     vaga = {classe: i for i, (_, classe, *_) in enumerate(mc.GENTE)}
     golpes = []
-    for etapa, classe, _c, _a, dano in mc.registro(ate_quebrar(log), nomes):
-        if dano and etapa.startswith("g") and vaga[classe] < len(gs[int(etapa[1:])]):
+    for etapa, classe, conta, _a, dano in mc.registro(ate_quebrar(log), nomes):
+        if dano and "Left" not in conta and etapa.startswith("g") and vaga[classe] < len(gs[int(etapa[1:])]):
             golpes.append((gs[int(etapa[1:])][vaga[classe]], dano["Roll"], dano["Special Bonus"]))
     linhas, ruim, falta = comparar(golpes, {i: dado(b) for i, b in itens.items()}, {i: contra(b, *l.ler("ogre01", "cre")[0x272:0x274]) for i, b in itens.items()})
     print(*linhas, *ruim, *falta, sep="\n")

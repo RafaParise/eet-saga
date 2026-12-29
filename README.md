@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 139 de 322 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 139 de 325 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -440,10 +440,13 @@ Ainda sem lugar nas seções acima.
 - P316 📋 Nenhuma habilidade, poder nato, poder de sacerdote, poder especial ou de chefe sem um feitiço completo e bem explicado: reescrever o que está sem nome, sem texto ou mal feito
 - P317 📋 Todo feitiço, poder nato e habilidade especial pode ser dado a um personagem pelo EEKeeper e funciona nele como feitiço perfeito
 - P318 📋 Poder criar um membro de equipe diferente, que não existe no jogo (exemplo dele: uma fada), com todas as habilidades próprias dele prontas para atribuir
-- P319 📋 Revisar todos os kits de magos (principalmente os especialistas e o adivinhador), sacerdotes e druidas, o mestre das feras e todas as classes mal desenvolvidas, partindo dos relatos da internet sobre problemas, defeitos e regras não seguidas
+- P319 🔨 Revisar todos os kits de magos (principalmente os especialistas e o adivinhador), sacerdotes e druidas, o mestre das feras e todas as classes mal desenvolvidas, partindo dos relatos da internet sobre problemas, defeitos e regras não seguidas
 - P320 📋 Nenhuma classe ou kit melhor que os outros nem obrigatório: qualquer escolha diverte a saga inteira
 - P321 📋 Nenhum item, arma ou estilo de luta melhor que todos os outros
-- P322 📋 Unificar e reescrever todas as classes, kits e habilidades numa regra só, pelos livros, usando também as edições novas (exemplo dele: discípulo de dragão com apoteose, voo e poderes), para ninguém ficar preso a uma classe, arma ou estilo jogando sozinho ou na dificuldade máxima
+- P322 🔨 Unificar e reescrever todas as classes, kits e habilidades numa regra só, pelos livros, usando também as edições novas (exemplo dele: discípulo de dragão com apoteose, voo e poderes), para ninguém ficar preso a uma classe, arma ou estilo jogando sozinho ou na dificuldade máxima
+- P323 📋 Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece
+- P324 📋 Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro
+- P325 📋 Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -469,10 +472,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 322 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 325 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 162 componentes, um a um |
 
-Em números: 624 programas em Python e 2208 testes automáticos.
+Em números: 625 programas em Python e 2216 testes automáticos.
 
 ## Como o trabalho é conferido
 

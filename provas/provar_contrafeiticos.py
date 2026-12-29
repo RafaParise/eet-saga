@@ -16,6 +16,7 @@ A regra do motor (lida no executavel em 25/12):
   tipo 4    (ataque magico: SPWI321, SPWI419) nem gasta 200, 201 e 259 nem para no 204: ele existe para tirar essas protecoes. So o Escudo de Feitico (226) o segura
 Uso: python3 provar_contrafeiticos.py COPIA DESTINO --casos censo
      python3 provar_contrafeiticos.py COPIA DESTINO --casos niveis      (o Remover Magia de seis niveis contra magia de nivel 20)
+     python3 provar_contrafeiticos.py COPIA DESTINO --casos nada,SPPR403 --feiticos SPPR650,SPWI116 --vezes 40      (poucos feiticos, muitas criaturas: separa o acaso da regra)
      python3 provar_contrafeiticos.py COPIA DESTINO [--casos nada,SPWI513] [--so-comparar] [--listar]
 Saida 0 = tudo como a regra; 1 = algo diferente; 2 = falta prova.
 """
@@ -104,12 +105,12 @@ def bicho(molde, nome, nivel=0):
 
 
 def efeitos(f):
-    """[(op, poder, p1, p2, modo, fim, escola, dissipa?, nivel de quem lancou, tipo, fonte)] da ficha no save"""
+    """[(op, poder, p1, p2, modo, fim, escola, dissipa?, nivel de quem lancou, tipo, fonte, recurso)] da ficha no save"""
     o, n = struct.unpack_from("<II", f, 0x2C4)
     out = []
     for z in range(o, o + 264 * n, 264):
         g = lambda t, z=z: struct.unpack_from("<I", f, z + t)[0]  # noqa: E731
-        out.append((g(8), g(0x10), struct.unpack_from("<i", f, z + 0x14)[0], g(0x18), g(0x1C), g(0x20), g(0x44), g(0x54) & 1, g(0xC0), g(0xC8), v.c.txt(f[z + 0x8C:z + 0x94]).upper()))
+        out.append((g(8), g(0x10), struct.unpack_from("<i", f, z + 0x14)[0], g(0x18), g(0x1C), g(0x20), g(0x44), g(0x54) & 1, g(0xC0), g(0xC8), v.c.txt(f[z + 0x8C:z + 0x94]).upper(), v.c.txt(f[z + 0x28:z + 0x30]).upper()))
     return out
 
 
@@ -293,6 +294,11 @@ def dura_ate(e, relogio):
     return e[4] in (1, 2, 9) or e[5] > (relogio + 2) * 15
 
 
+def apagados(efs, relogio):
+    """{feitico} que um 321 agendado (modo 7, esperando a hora) ja tera apagado no 2o save: a Mao Esmagadora de Bigby se apaga aos 12 s, com o efeito permanente dela junto (28/12)"""
+    return {e[11] for e in efs if e[0] == PELO_NOME and e[4] == 7 and e[11] and e[5] <= (relogio + 2) * 15}
+
+
 def julgar(x, contra, gente, ss, solto=()):
     """[(certo?, bicho, feiticos, texto)] e o quadro {feitico: (efeitos antes, efeitos depois)}. solto: {(feitico, op)} que some sozinho no controle"""
     out, quadro = [], {}
@@ -307,7 +313,9 @@ def julgar(x, contra, gente, ss, solto=()):
             out.append((None, g, sp, "nao estava no save"))
             continue
         # efeito com prazo vencido no 2o save nao prova nada
-        fa = [e for e in efeitos(antes[g]) if dura_ate(e, t)]
+        ea = efeitos(antes[g])
+        some = apagados(ea, t)
+        fa = [e for e in ea if dura_ate(e, t) and e[10] not in some]
         fd = efeitos(depois[g])
         chave = lambda e: (e[0], e[2], e[3], e[10])  # noqa: E731
         si = contra in EM_SI  # lancado em si mesmo nao acha protecao pela frente, nem gasta nenhuma (visto em jogo)
@@ -331,6 +339,12 @@ def julgar(x, contra, gente, ss, solto=()):
         diz = "; ".join([f"FICOU {k[3]} op {k[0]}" for k in ficou[:6]] + [f"SUMIU {k[3]} op {k[0]}" for k in sumiu[:None if contra == "nada" else 6]])
         out.append((not diz, g, sp, diz or f"{sum(cf.values())} efeitos, {sum((cf - cq).values())} tirados"))
     return out, quadro
+
+
+def da_cena(js, feitico, minimo=20):
+    """js: o julgamento da partida isolada (--feiticos). True = ali o mesmo feitico seguiu a regra em todas, em criaturas bastantes: a diferenca foi da cena cheia"""
+    dele = [ok for ok, _, sp, diz in js if sp == [feitico] and not diz.startswith(("0 efeitos", "AZAR"))]
+    return len(dele) >= minimo and all(dele)
 
 
 def julgar_niveis(ss):
@@ -357,6 +371,9 @@ def main(argv=None):
     ap.add_argument("--casos", default=",".join(["nada", *CONTRA]))
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--listar", action="store_true")
+    ap.add_argument("--feiticos", default="", help="so estes, cada um sozinho em --vezes criaturas, sem o resto da cena por perto (use outro DESTINO)")
+    ap.add_argument("--vezes", type=int, default=40)
+    ap.add_argument("--livre", type=Path, help="DESTINO de uma partida --feiticos: desempata o que so difere na cena cheia")
     o = ap.parse_args(argv)
     o.copia, o.destino = o.copia.resolve(), o.destino.resolve()
     if not o.copia.name.startswith("_prova"):
@@ -377,8 +394,11 @@ def main(argv=None):
         arquivo.write_text(json.dumps({"censo": censo, "falta": falta, "fora": fora}, ensure_ascii=False, indent=0))
         print(f"{len(censo)} lidos, {sum(map(bool, censo.values()))} deixam efeito, {len(falta)} sem prova: {' '.join(falta)[:600]}")
         return 2 if falta else 0
-    gs = grupos(json.loads(arquivo.read_text())["censo"])
+    gs = [[s] for s in o.feiticos.upper().split(",") for _ in range(o.vezes)] if o.feiticos else grupos(json.loads(arquivo.read_text())["censo"])
     gente = [(f"uvk{i:04}", g) for i, g in enumerate(gs)]
+    if o.feiticos:
+        (o.destino / "gente.json").write_text(json.dumps(gente))
+    livre = [(g, sp) for g, sp in json.loads((o.livre / "gente.json").read_text())] if o.livre else []
     casos = o.casos.split(",")
     if "niveis" in casos:
         if not o.so_comparar:
@@ -399,6 +419,9 @@ def main(argv=None):
                     continue
             tabela[k] = {**quadro, **tabela.get(k, {})}
             for ok, g, sp, diz in js:
+                if ok is False and k != "nada" and len(sp) == 1 and livre and da_cena([j for c2, z2 in partes(k, livre).items() for j in julgar(x, k, z2, saves(o.livre / c2))[0]], sp[0]):
+                    print(f"DA CENA {k} {g} [{sp[0]}] sozinho segue a regra; aqui: {diz}")
+                    ok = True
                 conta[ok] += 1
                 azar[k] += diz.startswith("AZAR")
                 if not ok:

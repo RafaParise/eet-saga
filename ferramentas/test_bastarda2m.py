@@ -28,13 +28,13 @@ def test_serve():
 
 
 def test_troca_fecha():
-    a, d = m.com_troca(item(), "sw1h02", "uv2m001", "ISW2H01"), m.com_troca(m.irma(item()), "uv2m001", "sw1h02", "ISW1H01")
+    a, d = m.com_troca(item(), "sw1h02", "uv2m001", "ISW2H01", "uv2m001"), m.com_troca(m.irma(item()), "uv2m001", "sw1h02", "ISW1H01", "uv2m001")
     for x in (a, d):
         oe, = struct.unpack_from("<I", x, 0x6A)
         assert (len(x) - oe) % 0x30 == 0 and struct.unpack_from("<H", x, oe)[0] == 7  # o efeito antigo segue no lugar
         assert struct.unpack_from("<H", x, 0x68)[0] == 2
-    assert m.efeito(a, m.golpes(a)[-1]) == [(122, "uv2m001"), (123, "sw1h02")]
-    assert m.efeito(d, m.golpes(d)[-1]) == [(122, "sw1h02"), (123, "uv2m001")]
+    assert m.efeito(a, m.golpes(a)[-1]) == [(122, "uv2m001"), (123, "sw1h02"), (265, "uv2m001")]
+    assert m.efeito(d, m.golpes(d)[-1]) == [(122, "sw1h02"), (123, "uv2m001"), (265, "uv2m001")]
     assert struct.unpack_from("<I", d, 0x18)[0] & 2 and d[m.golpes(d)[0] + 0x12] == 8
     assert m.serve(m.sem_ultima(a)) == ""
 
@@ -55,3 +55,8 @@ def test_nome_fixo():
 def test_velocidade_com_erro_de_digitacao():
     import bastarda2m  # noqa: PLC0415
     assert "Fator de Velocidade: 8" in bastarda2m.texto_2("Dano: 2d4\nFatos de Velocidade: 6\nTipo: Uma mão")
+
+
+def test_roteiro_identifica_as_duas():
+    r = m.roteiro({"sw1h02": "uv2m001"})
+    assert r.count("IDENTIFIED") == 12 and 'SetItemFlags("sw1h02"' in r and 'SetGlobal("UV2M001","GLOBAL",0)' in r and "Continue()" in r

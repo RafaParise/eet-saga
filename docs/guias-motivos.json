@@ -956,11 +956,11 @@
    ],
    [
     "d4infmov.bcs",
-    "b1 IF .*!Global\\(GLOBALYUANTI_INFERNO,0\\) THEN Enemy"
+    "b\\d+ IF .*!Global\\(GLOBALYUANTI_INFERNO,0\\) THEN Enemy"
    ],
    [
     "d4yuninf.bcs",
-    "b1 IF .*!Global\\(GLOBALYUANTI_INFERNO,0\\) THEN Enemy"
+    "b\\d+ IF .*!Global\\(GLOBALYUANTI_INFERNO,0\\) THEN Enemy"
    ],
    [
     "delibrar.dlg",
@@ -1090,7 +1090,7 @@
   [
    [
     "valygar.bcs",
-    "b6 IF .*Dead\\(Valygar.*CreateItem\\(.*misc7l"
+    "b\\d+ IF .*Dead\\(Valygar.*CreateItem\\(.*misc7l"
    ],
    [
     "obsdoor.bcs",
@@ -1098,7 +1098,7 @@
    ],
    [
     "obsdoor.bcs",
-    "b3 IF !InParty\\(Valygar,0\\) Dead\\(Valygar,0\\).*Unlock\\(DoorSphere.*61341"
+    "b\\d+ IF !InParty\\(Valygar,0\\) Dead\\(Valygar,0\\).*Unlock\\(DoorSphere.*61341"
    ],
    [
     "tolger.dlg",
@@ -1194,7 +1194,7 @@
    ],
    [
     "kuarundd.bcs",
-    "b2 IF !NumberOfTimesTalkedTo\\(0\\).*SPRITE_IS_DEADARUNDEL.*Kill\\(#1"
+    "b\\d+ IF !NumberOfTimesTalkedTo\\(0\\).*SPRITE_IS_DEADARUNDEL.*Kill\\(#1"
    ]
   ]
  ],
@@ -1216,11 +1216,11 @@
    ],
    [
     "bddrawbr.bcs",
-    "b3 IF .*HasItem\\(#17,bdkey07,0\\).*bridgefort_plot,30"
+    "b\\d+ IF .*HasItem\\(#17,bdkey07,0\\).*bridgefort_plot,30"
    ],
    [
     "bd2000.bcs",
-    "b24 IF .*bd_open_drawbridge,1\\).*SetGlobal\\(21 .*bd_bridgefort_plot"
+    "b\\d+ IF .*bd_open_drawbridge,1\\).*SetGlobal\\(21 .*bd_bridgefort_plot"
    ],
    [
     "bdkhalid.dlg",
@@ -1246,11 +1246,11 @@
    ],
    [
     "ar1515.bcs",
-    "b12 IF GlobalGT\\(GLOBALAsylumPlot,54\\).*TriggerActivation\\(Tran1500,0"
+    "b\\d+ IF GlobalGT\\(GLOBALAsylumPlot,54\\).*TriggerActivation\\(Tran1500,0"
    ],
    [
     "ar1515.bcs",
-    "b16 IF Global\\(GLOBALSaemonOut,1\\).*TriggerActivation\\(Tran1500,1"
+    "b\\d+ IF Global\\(GLOBALSaemonOut,1\\).*TriggerActivation\\(Tran1500,1"
    ],
    [
     "ppsaem2.dlg",
@@ -1386,7 +1386,7 @@
   [
    [
     "ar2800.bcs",
-    "b3 IF .*AR2800TurnOffTrigger,0\\).*IncrementChapter"
+    "b\\d+ IF .*AR2800TurnOffTrigger,0\\).*IncrementChapter"
    ],
    [
     "ar2800.area",
@@ -1442,7 +1442,7 @@
    ],
    [
     "cutckeep.bcs",
-    "b1 .*\"BG2626\".*\"CHPTXT6\""
+    "b\\d+ .*\"BG2626\".*\"CHPTXT6\""
    ],
    [
     "bg2626.area",
@@ -1472,7 +1472,7 @@
    ],
    [
     "bg2626.bcs",
-    "b5 IF Global\\(GLOBALTeth,2\\) .*\"Chptxt7\""
+    "b\\d+ IF Global\\(GLOBALTeth,2\\) .*\"Chptxt7\""
    ]
   ]
  ],
@@ -1482,11 +1482,11 @@
   [
    [
     "bg0108.bcs",
-    "b8 IF .*TriggerActivation\\(Door0200,1 .*TriggerActivation\\(Door0109a,1 "
+    "b\\d+ IF .*TriggerActivation\\(Door0200,1 .*TriggerActivation\\(Door0109a,1 "
    ],
    [
     "bg0200.bcs",
-    "b9 IF Dead\\(Sarevok,0\\).*OpenDoor\\(Door0108,"
+    "b\\d+ IF Dead\\(Sarevok,0\\).*OpenDoor\\(Door0108,"
    ],
    [
     "bg0108.area",
@@ -1516,7 +1516,7 @@
    ],
    [
     "bdcut08.bcs",
-    "b5 IF .*RemoveWorldmapAreaFlag\\(12 [^)]*\"BG0100\""
+    "b\\d+ IF .*RemoveWorldmapAreaFlag\\(12 [^)]*\"BG0100\""
    ]
   ]
  ],
@@ -1526,7 +1526,7 @@
   [
    [
     "ar0311.bcs",
-    "b10 IF .*GLOBALWorkingForBodhi,1\\).*DestroySelf\\(Gaelan,"
+    "b\\d+ IF .*GLOBALWorkingForBodhi,1\\).*DestroySelf\\(Gaelan,"
    ],
    [
     "stguard1.dlg",
@@ -1552,7 +1552,7 @@
    ],
    [
     "ar0300.bcs",
-    "b15 IF GlobalGT\\(GLOBALBodhiJob,0\\).*TriggerActivation\\(Tran0306,0 "
+    "b\\d+ IF GlobalGT\\(GLOBALBodhiJob,0\\).*TriggerActivation\\(Tran0306,0 "
    ],
    [
     "renal.dlg",
@@ -1674,7 +1674,7 @@
    ],
    [
     "ar1600.bcs",
-    "b16 IF .*Dead\\(pirpir05,0\\).*GLOBALHelpGinia,0\\).*DestroySelf\\(pirkid01,.*DestroySelf\\(pircor02,"
+    "b\\d+ IF .*Dead\\(pirpir05,0\\).*GLOBALHelpGinia,0\\).*DestroySelf\\(pirkid01,.*DestroySelf\\(pircor02,"
    ]
   ]
  ],
@@ -1772,19 +1772,19 @@
   [
    [
     "bd4300.bcs",
-    "b24 IF .*GlobalGT\\(globalbd_poison_dsc_supplies,0\\) THEN SetGlobal\\(360 "
+    "b\\d+ IF .*GlobalGT\\(globalbd_poison_dsc_supplies,0\\) THEN SetGlobal\\(360 "
    ],
    [
     "bd4300.bcs",
-    "b25 IF .*TriggerActivation\\(BD5200Entrance,0 .*\"bdcruz01\""
+    "b\\d+ IF .*TriggerActivation\\(BD5200Entrance,0 .*\"bdcruz01\""
    ],
    [
     "bd4300.bcs",
-    "b27 IF .*Dead\\(bdcruz01,0\\).*TriggerActivation\\(BD5200Entrance,1 "
+    "b\\d+ IF .*Dead\\(bdcruz01,0\\).*TriggerActivation\\(BD5200Entrance,1 "
    ],
    [
     "bd4300en.bcs",
-    "b4 IF GlobalGT\\(globalbd_plot,360\\).*THEN Enemy\\("
+    "b\\d+ IF GlobalGT\\(globalbd_plot,360\\).*THEN Enemy\\("
    ],
    [
     "bd5100.bcs",
@@ -1806,7 +1806,7 @@
    ],
    [
     "bd3000.bcs",
-    "b29 IF GlobalGT\\(globalbd_plot,349\\).*DestroySelf\\(bdnederl,"
+    "b\\d+ IF GlobalGT\\(globalbd_plot,349\\).*DestroySelf\\(bdnederl,"
    ],
    [
     "bdbelben.dlg",
@@ -1824,7 +1824,7 @@
    ],
    [
     "ar5203.bcs",
-    "b12 IF .*HideAreaOnMap\\([^)]*\"AR5000\""
+    "b\\d+ IF .*HideAreaOnMap\\([^)]*\"AR5000\""
    ],
    [
     "!ar5200.area",
@@ -1922,11 +1922,11 @@
   [
    [
     "dorn25.bcs",
-    "b30 IF !AreaType\\(512\\) InParty\\(#1,0\\) OR\\(2\\) Global\\(GLOBALOHD_CRUSADERS,0\\) Global\\(GLOBALOHD_CRUSADERS,4\\) THEN"
+    "b\\d+ IF !AreaType\\(512\\) InParty\\(#1,0\\) OR\\(2\\) Global\\(GLOBALOHD_CRUSADERS,0\\) Global\\(GLOBALOHD_CRUSADERS,4\\) THEN"
    ],
    [
     "dorn25.bcs",
-    "b32 IF !AreaType\\(512\\) InParty\\(#1,0\\) Global\\(GLOBALOHD_CRUSADERS,1\\) GlobalTimerExpired\\(OHD_CRUSADER_TIMER,LOCALS,0\\) THEN ForceRandomEncounter\\(.*oh5400"
+    "b\\d+ IF !AreaType\\(512\\) InParty\\(#1,0\\) Global\\(GLOBALOHD_CRUSADERS,1\\) GlobalTimerExpired\\(OHD_CRUSADER_TIMER,LOCALS,0\\) THEN ForceRandomEncounter\\(.*oh5400"
    ],
    [
     "ohdplanj.dlg",
@@ -1944,7 +1944,7 @@
   [
    [
     "finmel01.bcs",
-    "b4 IF Global\\(AR6200FinalFight,1\\) HPPercentLT"
+    "b\\d+ IF Global\\(AR6200FinalFight,1\\) HPPercentLT"
    ],
    [
     "finmel01.bcs",
@@ -1996,7 +1996,7 @@
   [
    [
     "iw6104.bcs",
-    "b21 IF Global\\(MYAREANewDay,1\\).*IncrementGlobal\\(-1 0 0 0 0\\\"GLOBAL61CurrentDay"
+    "b\\d+ IF Global\\(MYAREANewDay,1\\).*IncrementGlobal\\(-1 0 0 0 0\\\"GLOBAL61CurrentDay"
    ],
    [
     "iw6104.bcs",
@@ -2102,7 +2102,7 @@
    ],
    [
     "id1105.bcs",
-    "b4 IF !Global\\(GLOBALIWDEET_IWD1_COMPLETE,0\\).*SetQuestDone\\(273951 "
+    "b\\d+ IF !Global\\(GLOBALIWDEET_IWD1_COMPLETE,0\\).*SetQuestDone\\(273951 "
    ]
   ]
  ],

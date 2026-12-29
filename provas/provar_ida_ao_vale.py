@@ -360,9 +360,10 @@ def main(argv=None):
         com = {**com, "deixados": True}
     if a.desarmados:
         com["desarmados"] = True
+    ja_vem = "#1780 " in (a.copia / "WeiDU.log").read_text(errors="replace")  # nesta copia os convidados ja chegam desarmados: --desarmados so confere, sem instalar por cima (28/12)
     if not a.so_comparar:
         troca = {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("volta_do_vale.tph"), ("bg1001", "ar0406")).items()} if a.consertado else {}
-        if a.desarmados:
+        if a.desarmados and not ja_vem:
             troca |= {n if "." in n else f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, a.conserto, ("idshcut1", "iwshcut1"), outros=("fciwdelm.dlg",), juntos=("pdialog.2da",)).items()}
         if a.passagem:
             troca |= {f"{n}.bcs": b for n, (b, _t) in rc.consertar(a.copia, Path(__file__).with_name("passagem_so_com_a_equipe.tph"), ("id0000", "iw0000")).items()}
@@ -416,7 +417,7 @@ def main(argv=None):
     if gente["antes"]["globais"].get("fc_global_iwd_variable", 0) >= rota["tempo"] * 6 - 2 - 2 * (rota["tempo"] == 2):
         print("SEM PROVA: a viagem começou antes de a prova salvar")
         return 2
-    if "#1780 " in (a.copia / "WeiDU.log").read_text(errors="replace"):  # nesta copia os convidados ja chegam desarmados
+    if ja_vem:
         com["desarmados"] = True
     valem = cobradas(a.copia, rota["falas"])
     if rota["falas"] and not valem:

@@ -91,3 +91,21 @@ def test_nada_nao_abre_o_bau():
     x, s = p.lua(nada=True), p.passos(nada=True)
     assert "uvPoe()" not in x.split("uvP = {")[1] and "Não temos nada" in x and x.count('ActionOverride("uvluth1",StartDialogNoSet(Player1))') == 2
     assert "log:UVREF.deposita" not in s and "saves:ficou,0" in s and "saves:volta,0" in s
+
+
+def test_quem_nao_foi_convidado_fica_na_casa_dele():
+    """28/12: sem convidados, Dynaheir e Minsc seguem nas areas deles; so reprova se sairem de la, e com convidados a falta deles continua reprovando"""
+    casa = {"DYNAHEIR": "BG5100", "MINSC": "BG4800"}
+    boa = {n: z | {"cinco": dict(casa)} for n, z in _boa().items()}
+    assert p.julgar(boa, "", 0) == [] and any("0 convidados" in w for w in p.julgar(boa, "", 2))
+    for muda in (lambda c: c.update(MINSC="ID1006"), lambda c: c.pop("MINSC")):
+        y = copy.deepcopy(boa)
+        muda(y["volta"]["cinco"])
+        assert any("volta: MINSC nao foi convidado e saiu de BG4800" in w for w in p.julgar(y, "", 0))
+
+
+def test_andar_ja_passou_por_kuldahar():
+    """sem isto a ID2100 abre a tela do capitulo e a partida para (28/12)"""
+    x = p.lua(p.MISSAO)
+    grava = 'SetGlobal("IWD_CHAPTER"'
+    assert x.index(grava) < x.index("MoveToArea('ID2109')") and grava not in p.lua()

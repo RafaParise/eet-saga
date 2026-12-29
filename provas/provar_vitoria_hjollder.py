@@ -9,19 +9,19 @@ A equipe (heroi e quatro), Dynaheir, Minsc e tres familiares chegam ao lugar da 
 Com --mod (univo_vidente instalado na copia): em vez do norte, a resposta nova pede a taverna de Luth, e a equipe tem de chegar a ID1006 pela conversa (fatia 4).
 La, ele espera: "Ainda nao" deixa a equipe onde esta, Luth faz a narracao 13 (com a frase a mais so para quem nao venceu o Heart of Winter; responde-se "ainda nao"), e "De volta a Kuldahar" leva a casa.
 No fim de cada uma a equipe vai a taverna (ID1006): a cidade nao pode estar hostil. Com --sem-conserto e o controle: o jogo como esta hoje.
-Caso ida-e-volta (P294; sexta rodada, 28/12/2026; so com --mod): vencer, aceitar a ida a Lonelywood, voltar a casa do Hjollder, andar por uma area de Kuldahar,
-pedir a taverna e so ali falar com o Luth ("ainda nao"). Seis gravacoes, e o que se le em cada uma (ler(), julgar_ida_e_volta()):
+Caso ida-e-volta (P294; sexta rodada, 28/12/2026; so com --mod): vencer, adiar, aceitar a ida a Lonelywood, voltar a casa do Hjollder pela conversa dele, andar por uma area de
+Kuldahar, pedir a taverna e so ali falar com o Luth ("ainda nao"). Sete gravacoes, e o que se le em cada uma (ler(), julgar_ida_e_volta()):
   casa      ID2109; Hjollder na casa; ninguem para tras; UVLUTHV 0
   norte     ID9100 (Lonelywood); ninguem para tras; UVLUTHV 0. Hjollder_Quest e Exp_Pause so se mostram
-  volta     ID2109 de novo; Hjollder ainda na casa (sem ele nao ha taverna); ninguem para tras; UVLUTHV 0
+  ilha      ID9300, a ilha dos tumulos, com Hjollder_Quest 8: a prova pula o conselho e a tumba (so a variavel), porque o jogo so oferece a volta dali em diante
+  volta     ID2109 de novo, pela resposta "gostariamos de voltar a Kuldahar" e a cena BItoKU, do proprio jogo; Exp_Pause 1 ou 2; Hjollder na casa; ninguem para tras; UVLUTHV 0
   kuldahar  ID2100; ninguem para tras; UVLUTHV 0
   taverna   ID1006, pela resposta nova do Hjollder; MURDER_ALARM 0; UVHJOLT diferente de 0 (ele espera la); UVLUTHV 0 (ainda nao falou com o Luth)
   luth      ID1006; UVLUTHV 1 (falou so agora); UVLUTHF 0 ("ainda nao" nao pediu a volta); no registro, a narracao 13 com a frase de quem nao venceu o Heart of Winter
 Nomes e de onde sairam: ID9100 = Lonelywood (o destino de CASOS["novo"]; P294); ID2100 = Kuldahar (VOLTA-PELO-LUTH.md:21; provas/provar_easthaven_pelo_mapa.py:23); UVHJOLT
-(univo_vidente/lib/hjollder.tph:13), UVLUTHV e UVLUTHF (univo_vidente/dlg/uvluth1.d:2). Conferir no PC: (1) a volta de Lonelywood a casa e a ida a Kuldahar sao por MoveToArea,
-como nas outras provas, porque o caminho do proprio jogo entre Lonelywood e Kuldahar nao esta no pacote; (2) se o Hjollder continua na casa depois que a equipe vai ao norte
-(a prova le, nao supoe); (3) que valor de Hjollder_Quest e de Exp_Pause a ida e a volta deixam (so se mostram).
-NAO RODEI a partida (precisa do jogo, do eet-vaga.sh e da tela): so o julgar_ida_e_volta() e o Lua/passos gerados, pelo test_provar_vitoria_hjollder.py, numa copia do pacote de 28/12.
+(univo_vidente/lib/hjollder.tph:13), UVLUTHV e UVLUTHF (univo_vidente/dlg/uvluth1.d:2).
+Lido na conversa DHJOLLDE em 28/12: a volta a Kuldahar (estado 60) so sai dos estados 49, 53, 58, 75, 79 e 81, isto e, depois do amuleto da tumba (Hjollder_Quest 7 ou mais). Antes disso ele
+recusa (estado 43) e ID9100 so liga a ID9200 e ID9500 no mapa: quem aceita o norte nao volta de Lonelywood, no original tambem. A 1a versao voltava por MoveToArea, e ele repetia a chegada a Lonelywood.
 Uso: ~/.cache/eet-vaga.sh python3 provar_vitoria_hjollder.py COPIA DESTINO --caso novo [--sem-conserto | --mod] [--so-comparar]      ~3 min por caso (ida-e-volta: so com --mod, ~6 min)
 Saida 0 = como descrito; 1 = diferente; 2 = sem prova
 """
@@ -62,11 +62,15 @@ function uvFala()
   return uvFalaSemOuvir()
 end
 """
+ADIA = AINDA_NAO + ", 'Talvez alguma outra hora'"  # a recusa de quem ainda nao o conhece (estado 7)
+NA_ILHA = "'já fizemos o bastante'"  # se ele puxar a conversa antes da gravacao: despede-se
+DE_VOLTA = AINDA_NAO + ", 'Fale de novo sobre', 'gostaríamos de voltar a Kuldahar', 'Obrigado'"  # estados 63, 53 e 60; o adiamento e para o 61, na casa
 TAVERNA = "'taverna de Luth'"  # as respostas @262 e @265 do univo_vidente
 VAMOS = "'Vamos partir', 'voltar para o norte', 'Vamos voltar ao norte'"
 # P294: o caso ida-e-volta. Lonelywood = ID9100 (o destino de CASOS["novo"]); Kuldahar = ID2100 (VOLTA-PELO-LUTH.md:21; provas/provar_easthaven_pelo_mapa.py:23)
 IDA_E_VOLTA = "ida-e-volta"
-PARADAS_IV = (("casa", "ID2109"), ("norte", "ID9100"), ("volta", "ID2109"), ("kuldahar", "ID2100"), ("taverna", "ID1006"), ("luth", "ID1006"))
+NA_TUMBA = {"Know_Hjollder": 1, "Hjollder_Quest": 8}  # o conselho e a tumba ja feitos: dai em diante ele aceita voltar
+PARADAS_IV = (("casa", "ID2109"), ("norte", "ID9100"), ("ilha", "ID9300"), ("volta", "ID2109"), ("kuldahar", "ID2100"), ("taverna", "ID1006"), ("luth", "ID1006"))
 
 
 def fases(caso, mod=False):
@@ -87,15 +91,16 @@ def fases(caso, mod=False):
 
 
 def fases_ida_e_volta():
-    """vence como no caso novo (com o mod), aceita o norte com a conversa original, volta a casa, anda por Kuldahar, volta, pede a taverna e so entao fala com o Luth"""
+    """vence como no caso novo (com o mod), adia, aceita o norte com a conversa original, volta a casa por ele, anda por Kuldahar, volta, pede a taverna e so entao fala com o Luth"""
     salva = lambda n: [(1000, f"game:SelectAll() game:CenterOnGroupLeader() uvLog('{n}.') " + E("SaveGame(1)")), (5000, f"uvLog('{n} salva.')")]  # noqa: E731
     vai = lambda a: f"game:SelectAll() uvC:MoveToArea('{a}')"  # noqa: E731
     conversa = lambda q: E(f'ActionOverride("{q}",StartDialogNoSet(Player1))')  # noqa: E731
     poe = {**COMUM, **CASOS["novo"][0], "UVTEMPO": 1}
     return [*t.extras(), (3000, E("ActionOverride(Player1,AddXPObject(Player1,60000))") + " " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in poe.items())),
-            (4000, f"uvAcha = {{{AINDA_NAO}}} uvLog('parte') " + vai("ID1105")), (30000, "uvLog('esperou a casa')"), *salva("casa"),
+            (4000, f"uvAcha = {{{ADIA}}} uvLog('parte') " + vai("ID1105")), (60000, "uvLog('esperou a casa')"), *salva("casa"),
             (2000, f"uvAcha = {{{VAMOS}}} uvLog('chama') " + conversa("HJOLLDER")), (45000, "uvLog('esperou o norte')"), *salva("norte"),
-            (2000, f"uvAcha = {{{AINDA_NAO}}} uvLog('desce') " + vai("ID2109")), (30000, "uvLog('esperou a casa de novo')"), *salva("volta"),
+            (2000, f"uvAcha = {{{NA_ILHA}}} uvLog('avanca') " + " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in NA_TUMBA.items()) + " " + vai("ID9300")), (15000, "uvLog('esperou a ilha')"), *salva("ilha"),
+            (2000, f"uvAcha = {{{DE_VOLTA}}} uvLog('pede a volta') " + conversa("HJOLLDER")), (45000, "uvLog('esperou a casa de novo')"), *salva("volta"),
             (2000, vai("ID2100")), (12000, "uvLog('em kuldahar')"), *salva("kuldahar"),
             (2000, f"uvAcha = {{{AINDA_NAO}}} " + vai("ID2109")), (20000, "uvLog('casa outra vez')"),
             (2000, f"uvAcha = {{{TAVERNA}}} uvLog('pede a taverna') " + conversa("HJOLLDER")), (25000, "uvLog('esperou a taverna')"), *salva("taverna"),
@@ -117,12 +122,12 @@ def passos(mod=False):
 def passos_ida_e_volta():
     log = lambda n, x="log": f"{x}:UVREF.{n}.salva[.] "  # noqa: E731
     para = lambda n: log(n) * 3 + f"foto:{n} saves:{n},0 "  # noqa: E731
-    return (t.v.ABRE + para("casa") + "log:UVREF.chama espera:8 " + log("norte", "pula") + "foto:norte saves:norte,0 " + para("volta") + para("kuldahar")
+    return (t.v.ABRE + log("casa") + para("casa") + "log:UVREF.chama espera:8 " + log("norte", "pula") + "foto:norte saves:norte,0 " + para("ilha") + "log:UVREF.pede.a.volta espera:6 foto:pedido " + para("volta") + para("kuldahar")
             + "log:UVREF.pede.a.taverna espera:8 " + para("taverna") + "log:UVREF.luth espera:7 foto:narra log:UVREF.ainda.aqui " + para("luth") + "log:UVREF.fim").split()
 
 
 def julgar_ida_e_volta(lido, log="", sem=()):
-    """lido = {parada: {"area", "equipe", "cinco", "globais", "hjollder"}} das seis gravacoes de PARADAS_IV"""
+    """lido = {parada: {"area", "equipe", "cinco", "globais", "hjollder"}} das sete gravacoes de PARADAS_IV"""
     if falta := [n for n, _a in PARADAS_IV if n not in lido]:
         return [f"SEM PROVA: a partida nao chegou a {falta[0]}"]
     ruim = [f"o Lua errou: {x}" for x in re.findall(r"UVREF ERRO (.*)", log)[:2]]
@@ -139,6 +144,8 @@ def julgar_ida_e_volta(lido, log="", sem=()):
     for n in ("casa", "volta"):
         if lido[n]["hjollder"] != "ID2109":
             ruim.append(f"{n}: o Hjollder nao esta na casa: {lido[n]['hjollder']}")
+    if lido["volta"]["globais"].get("exp_pause", 0) not in (1, 2):
+        ruim.append(f"volta: a equipe nao voltou pela conversa do Hjollder (Exp_Pause {lido['volta']['globais'].get('exp_pause', 0)})")
     g = lido["taverna"]["globais"]
     if g.get("murder_alarm"):
         ruim.append("a cidade esta hostil: MURDER_ALARM ligado")
@@ -279,7 +286,7 @@ def ida_e_volta(a):
         print(f"{n}: {x['area']}, {x['equipe']} na equipe, {x['cinco']}, Hjollder em {x['hjollder']}, missao {g.get('hjollder_quest', 0)}, pausa {g.get('exp_pause', 0)}, "
               f"UVLUTHV {g.get('uvluthv', 0)}, UVLUTHF {g.get('uvluthf', 0)}, UVHJOLT {g.get('uvhjolt', 0)}, alarme {g.get('murder_alarm', 0)}")
     ruim = julgar_ida_e_volta(lido, registro.read_text(encoding="utf-8", errors="replace"), sem_barra(a.destino / "partida", nomes))
-    print(*ruim or ["ida-e-volta: venceu, foi a Lonelywood, voltou a casa, andou por Kuldahar, pediu a taverna e so la falou com o Luth"], sep="\n")
+    print(*ruim or ["ida-e-volta: venceu, foi ao norte, voltou a casa pela conversa do Hjollder, andou por Kuldahar, pediu a taverna e so la falou com o Luth"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 
 

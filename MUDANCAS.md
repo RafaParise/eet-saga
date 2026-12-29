@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- P323 a P325: todas as classes refeitas, com BG3 como fonte; pesquisa dos kits; Nove Passos com 1d8+1
+- Bastarda em duas mãos: a espada trocada chega identificada; provas: só a mão direita, arma anterior largada, equipe que não morre
 - Bastarda em duas mãos: velocidade certa no texto com erro de digitação; conferência lê o texto da comum
 - FALAS: decisão das classes
 - P322: decisão dele: classes e kits reescritos pelos livros, com edições novas

@@ -424,6 +424,12 @@ def proximo_resto(destino, dif):
     return nome
 
 
+def ultimo_resto(destino, dif):
+    """(caso, nomes dos feiticos) do ultimo resto jogado, para rejulgar os saves dele; (None, []) se nenhum foi jogado"""
+    ks = [(int(m[1] or 1), f.parent) for f in destino.glob(f"{dif}-resto*/lista.txt") if (m := re.fullmatch(dif + r"-resto(\d*)", f.parent.name))]
+    return (max(ks)[1].name, (max(ks)[1] / "lista.txt").read_text().split()) if ks else (None, [])
+
+
 def conferir(snaps, faltou):
     """[problema]"""
     ruim = [f"lado {q}: {len(ns)} feitico(s) nao sairam: {' '.join(ns[:30])}" for q, ns in faltou.items() if ns]
@@ -598,7 +604,7 @@ def main(argv=None):
     ap.add_argument("--gente", type=int, default=45, help="de cada lado")
     ap.add_argument("--ondas", type=int, default=20)
     ap.add_argument("--parte", default="1/1", metavar="K/N", help="so 1/N da lista de feiticos")
-    ap.add_argument("--resto", action="store_true", help="so os que faltaram nas partes ja jogadas em DESTINO")
+    ap.add_argument("--resto", action="store_true", help="so os que faltaram nas partes ja jogadas em DESTINO; com --so-comparar, rejulga o ultimo resto jogado")
     ap.add_argument("--semente", type=int, default=180)
     ap.add_argument("--pesadelo", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
@@ -613,9 +619,10 @@ def main(argv=None):
         print(*(f"fora: {n}: {m}" for n, m in FORA.items()), sep="\n")
         return 0
     caso = ("pesadelo" if o.pesadelo else "normal") + ("" if o.parte == "1/1" else "-" + o.parte.replace("/", "de"))
-    if not (o.copia / GUARDA / "lista.json").exists():
+    rejulgar = o.acao == "provar" and o.resto and o.so_comparar  # so le os saves: serve em copia ja desarmada
+    if not rejulgar and not (o.copia / GUARDA / "lista.json").exists():
         sys.exit("copia sem os contadores: rode `armar` antes")
-    todos = json.loads((o.copia / GUARDA / "lista.json").read_text())
+    todos = [] if rejulgar else json.loads((o.copia / GUARDA / "lista.json").read_text())
     if o.acao == "cobertura":
         falta = 0
         for dif in ("normal", "pesadelo"):
@@ -628,8 +635,14 @@ def main(argv=None):
         return int(bool(falta))
     if o.acao == "andar":
         return andar(o.copia, o.destino, () if o.parte == "1/1" else o.parte.split(","))
-    if o.resto:
-        dif = "pesadelo" if o.pesadelo else "normal"
+    dif = "pesadelo" if o.pesadelo else "normal"
+    if rejulgar:
+        caso, ls = ultimo_resto(o.destino, dif)
+        if not caso:
+            print("SEM PROVA: nenhum resto jogado para rejulgar")
+            return 2
+        print(f"{caso}: rejulgado, sem jogar")
+    elif o.resto:
         ls = resto(todos, js := jogadas(o.destino, dif, todos))
         caso = proximo_resto(o.destino, dif)
         print(f"{caso}: {len(ls)} feiticos ainda por sair de algum lado, de {len(inteiras(js))} partidas inteiras (de {len(js)})")

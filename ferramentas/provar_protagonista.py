@@ -107,7 +107,9 @@ def fases(caso, nome, longe, perto):
     olha = lambda onde: E(f"MoveViewPoint([{onde[0]}.{onde[1]}],INSTANT)")  # noqa: E731
     marca = E(f'ActionOverride("{nome}",GiveItemCreate("uvmarca",LastTalkedToBy(Myself),1,0,0))')
     feito = {"invisivel": [(2500, E('ActionOverride(Player1,ReallyForceSpellRES("SPWI206",Player1))'))], "dormindo": [(2500, E('ActionOverride(Player1,ReallyForceSpellRES("uvsono",Player1))'))]}.get(caso, [])
-    return [(1500, olha(longe)), *feito, (500, "uvLog('chegou.')"), (500, E(f'ActionOverride(Player2,JumpToPoint([{perto[0]}.{perto[1]}]))') + " " + olha(perto)),
+    # vida minima 1 nos tres: o bando do Rahvin matou a equipe antes do fim (28/12) e a partida acabou no video da derrota
+    vive = " ".join(E(f"ActionOverride(Player1,ApplySpellRES(\"UVRVIVE\",{q}))") for q in ("Player1", "Player2", f'"{nome}"'))
+    return [(1500, olha(longe) + " " + vive), *feito, (500, "uvLog('chegou.')"), (500, E(f'ActionOverride(Player2,JumpToPoint([{perto[0]}.{perto[1]}]))') + " " + olha(perto)),
             (30000, "uvLog('espera.')"), (2500, marca), (4000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
 
@@ -145,8 +147,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     a.copia, casos = a.copia.resolve(), a.casos.split(",")
     if not a.so_comparar:
-        l, fs, onde_de, postos = Leitor(a.copia), {}, {}, {"uvmarca.itm": None, "uvsono.spl": None}
+        l, fs, onde_de, postos = Leitor(a.copia), {}, {}, {"uvmarca.itm": None, "uvsono.spl": None, "uvrvive.spl": None}
         postos["uvmarca.itm"], postos["uvsono.spl"] = l.ler("misc07", "itm"), sono(l.ler("spwi206", "spl"))
+        sys.path.insert(1, str(Path.home() / "Projetos/univo-core/entregas-eet"))
+        from medir_regras_combate import magias  # noqa: PLC0415
+        postos["uvrvive.spl"] = magias()["UVRVIVE"]
         for c in casos:
             area, ficha, _ = CASOS[c]
             d, cre = l.ler(area.lower(), "are"), bytearray(l.ler(ficha.lower(), "cre"))

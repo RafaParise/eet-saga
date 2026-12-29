@@ -6,7 +6,7 @@ import provar_bastarda2m as m  # noqa: E402
 
 
 def test_julgar():
-    certo = {"recebeu": [("a", False)], "duas": [("b", True)], "uma": [("a", True)], "outra": [("b", True)]}
+    certo = {"recebeu": [("a", True)], "duas": [("b", True)], "uma": [("a", True)], "outra": [("b", True)]}
     assert m.julgar(certo, "a", "b") == []
     assert m.julgar({**certo, "duas": [("a", True), ("b", True)]}, "a", "b")  # duplicou
     assert m.julgar({**certo, "uma": [("a", False)]}, "a", "b")  # voltou sem identificar

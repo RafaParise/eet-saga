@@ -84,7 +84,8 @@ def etapas(andar=None, nada=False):
     """[(ms, Lua)] no lugar da cena da volta. andar = a missao (variavel, aberta, fechada) do --andar, ou None"""
     salva = lambda n: (4000, f"uvLog('{n}.') " + E("SaveGame(1)"))  # noqa: E731
     da = " ".join(E(f'GiveItemCreate("{n}",Player1,{q},0,0)') for n, q in DADOS) + " " + E(f"GiveGoldForce({OURO})")
-    abre = " " + E(f'SetGlobal("{andar[0]}","GLOBAL",{andar[1]})') if andar else ""
+    # quem venceu o Vale ja passou por Kuldahar: com IWD_CHAPTER 0 a ID2100 abre a tela do capitulo e a prova para nela (28/12)
+    abre = " " + E(f'SetGlobal("{andar[0]}","GLOBAL",{andar[1]})') + " " + E('SetGlobal("IWD_CHAPTER","GLOBAL",6)') if andar else ""
     vence = (6000, " ".join(E(f'SetGlobal("{g}","GLOBAL",1)') for g in ROTA["fim"]) + " " + E('SetGlobal("UVTEMPO","GLOBAL",1)') + " " + da + abre)
     luth = (4000, "uvLog('luth ' .. tostring(Infinity_GetScriptVarInt('UVLUTH1')))")
     anda = andanca(AREAS, andar, "ID1006", VOLTA_A_TAVERNA) if andar else []
@@ -144,11 +145,19 @@ def andou(x, areas, casa, missao):
     return ruim
 
 
+def so_quem_foi(x):
+    """(x so com quem estava com a equipe antes da ida, queixas): quem nao foi convidado fica no save, na casa dele, e tem de continuar la (28/12: o caso --sem-convidados o contava como deixado para tras)"""
+    casa = {k: a for k, a in x["antes"]["cinco"].items() if a != x["antes"]["area"]}
+    ruim = [f"{n}: {k} nao foi convidado e saiu de {a} para {z['cinco'].get(k, 'lugar nenhum')}" for n, z in x.items() for k, a in casa.items() if z["cinco"].get(k) != a]
+    return {n: z | {"cinco": {k: a for k, a in z["cinco"].items() if k not in casa}} for n, z in x.items()}, ruim
+
+
 def julgar(x, log, cinco=5, andar=None, nada=False):
     """andar = a missao (variavel, aberta, fechada) do --andar, ou None; nada = o caso --nada"""
     if falta := [n for n in paradas(("antes", "chegada", "ficou", "volta"), andar) if n not in x]:
         return [f"SEM PROVA: a partida nao chegou a {falta[0]}"]
-    ruim = [f"o Lua errou: {z}" for z in re.findall(r"UVREF ERRO (.*)", log)[:2]]
+    x, ruim = so_quem_foi(x)
+    ruim += [f"o Lua errou: {z}" for z in re.findall(r"UVREF ERRO (.*)", log)[:2]]
     if andar:
         ruim += andou(x, AREAS, "ID1006", andar)
     if nada:

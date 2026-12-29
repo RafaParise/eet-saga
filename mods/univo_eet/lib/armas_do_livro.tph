@@ -1,6 +1,6 @@
 // armas_do_livro.tph - P308 e P311: lanca, arremesso a mao, alabarda e bastarda com os numeros do livro (28/12/2026). Fontes e contas: docs/ARMAS-LIVROS.md
 // 1. Lanca: o jogo a faz de duas maos (e tira o escudo) com o dado de UMA mao, 1d6. Complete Fighter's Handbook (equipamento) e Arms and Equipment Guide, tabela 6: em duas maos, 1d8+1.
-//    A de arremesso (azagaia) fica em 1d6, que ja e o dado dela em duas maos. As de 1d8 com dano igual ao encanto (+2 em diante) ganham so o +1 que falta; a de 1d8 que ninguem recolhe e arma de monstro e fica.
+//    A de arremesso (azagaia) fica em 1d6, que ja e o dado dela em duas maos. As de 1d8 com dano igual ao encanto (+2 em diante) ganham so o +1 que falta, e a Nove Passos (+1 so no acerto) tambem: batia menos que a lanca comum; a de 1d8 que ninguem recolhe e arma de monstro e fica.
 // 2. Arremesso a mao: "projetil" nao e tipo de dano no livro. Player's Handbook, tabela 44: martelo esmaga, machado corta, adaga, lanca e dardo perfuram. Arco, besta e funda ficam como estao. O tipo 5 (soco) na adaga do Dragonspear e erro do original e tambem sai.
 // O texto do item acompanha. Rodar duas vezes da no mesmo: o dado novo nao casa com a condicao. Confere: python3 ferramentas/armas_do_livro.py JOGO sai 0.
 COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
@@ -32,7 +32,7 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
               WRITE_BYTE (uv_h + 0x16) 8
               WRITE_SHORT (uv_h + 0x1a) (uv_b + 1)
               uv_lanca = 1
-            END ELSE PATCH_IF BYTE_AT (uv_h + 0x16) = 8 AND uv_b > 1 AND uv_b = LONG_AT 0x60 AND (LONG_AT 0x18 BAND 4) = 4 BEGIN
+            END ELSE PATCH_IF BYTE_AT (uv_h + 0x16) = 8 AND (uv_b = 0 OR uv_b > 1 AND uv_b = LONG_AT 0x60) AND (LONG_AT 0x18 BAND 4) = 4 BEGIN
               WRITE_SHORT (uv_h + 0x1a) (uv_b + 1)
               uv_lanca = 1
             END
@@ -46,8 +46,8 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
             READ_STRREF uv_campo uv_velho
             INNER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
               PATCH_IF uv_lanca BEGIN
-                REPLACE_TEXTUALLY ~\(Dano: *\)1[dD]6\( *[^0-9 +]\)~ ~\11d0\2~ // 1d0 = marca de "sem bonus", para o passo seguinte nao somar de novo
-                REPLACE_TEXTUALLY ~\(Dano: *\)1[dD]6$~ ~\11d0~
+                REPLACE_TEXTUALLY ~\(Dano: *\)1[dD][68]\( *[^0-9 +]\)~ ~\11d0\2~ // 1d0 = marca de "sem bonus", para o passo seguinte nao somar de novo
+                REPLACE_TEXTUALLY ~\(Dano: *\)1[dD][68]$~ ~\11d0~
                 REPLACE_EVALUATE ~Dano: *1[dD][68] *\+ *\([0-9]+\)~ BEGIN uv_x = MATCH1 + 1 END ~Dano: 1d8+%uv_x%~
                 REPLACE_TEXTUALLY ~\(Dano: *\)1d0~ ~\11d8+1~
               END

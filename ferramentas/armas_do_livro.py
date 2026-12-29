@@ -12,8 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lojas_itens import Leitor  # noqa: E402
 
 LIVRO = {16: (1, "perfuração"), 21: (2, "esmagamento"), 24: (1, "perfuração"), 25: (3, "corte"), 29: (1, "perfuração")}
-EXCECAO = {"uvj664": "Nove Passos: 1d8 com +1 so no acerto, como no Icewind Dale 2", "z1spernp": "Nove Passos, a original do Icewind Dale 2",
-           "sendai": "o texto do jogo original diz 1d6+4 e o golpe sempre foi 1d6+6; esta em docs/ITENS-TEXTO.md, com os outros textos"}
+EXCECAO = {"sendai": "o texto do jogo original diz 1d6+4 e o golpe sempre foi 1d6+6; esta em docs/ITENS-TEXTO.md, com os outros textos"}
 BASE = {(17, 101): 6, (23, 100): 6, (21, 97): 4}  # dado de uma mao com +1 na base
 PROJETIL = re.compile(r"Tipo de [Dd]ano[^:\n]*: *[Pp]rojétil|Dano[^:\n]*: *\d[^(\n]*\(projétil\)")
 

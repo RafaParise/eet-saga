@@ -46,6 +46,8 @@ As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endere
 | [tabelas 7, 8, 9 e 13](https://adnd2e.fandom.com/wiki/Character_Race_Tables_%28PHB%29) | tabela da página | igual, casa por casa, ou com motivo em REGRAS-TABELAS.md | comparada casa por casa | regras_livro.py |
 
 ## 3. Classes
+Decisão do Rafael confirmada em 28/12/2026 (P322 a P325): todas as classes e kits refeitos, com BG3 também como fonte; o número original pode mudar quando a regra de livro escolhida der outro. Fontes lidas até agora: `KITS-PESQUISA.md`.
+
 
 | Regra | O que o livro diz | Como é no jogo | Decisão | Como se mede |
 |---|---|---|---|---|

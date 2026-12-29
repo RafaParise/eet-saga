@@ -89,7 +89,8 @@ def julgar(x, log, cinco=5, nunca=False, andar=None, nada=False):
     """andar = a missao (variavel, aberta, fechada) do --andar, ou None; nada = o caixote fechou vazio"""
     if falta := [n for n in paradas(andar) if n not in x]:
         return [f"SEM PROVA: a partida nao chegou a {falta[0]}"]
-    ruim = [f"o Lua errou: {z}" for z in re.findall(r"UVREF ERRO (.*)", log)[:2]]
+    x, ruim = m.so_quem_foi(x)
+    ruim += [f"o Lua errou: {z}" for z in re.findall(r"UVREF ERRO (.*)", log)[:2]]
     if andar:
         ruim += m.andou(x, AREAS, "IW1000", andar)
     for n, area in PARADAS.items():

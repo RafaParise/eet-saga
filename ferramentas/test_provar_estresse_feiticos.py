@@ -275,6 +275,20 @@ def test_cada_dificuldade_so_ve_as_suas_partidas(tmp_path):
     assert e.proximo_resto(tmp_path, "normal") == "normal-resto3" and e.proximo_resto(tmp_path, "pesadelo") == "pesadelo-resto"
 
 
+def test_rejulgar_o_resto_le_o_ultimo_jogado_e_nao_abre_outro(tmp_path, capsys):
+    """28/12: `--resto --so-comparar` abria uma rodada vazia e saia 0 sem julgar nada"""
+    copia = tmp_path / "copia"  # desarmada: sem lista.json
+    pede = ["provar", str(copia), str(tmp_path), "--resto", "--so-comparar"]
+    assert e.main(pede) == 2 and "nenhum resto" in capsys.readouterr().out
+    for n in ("normal-resto", "normal-resto2", "normal-resto10", "pesadelo-resto11"):
+        (tmp_path / n).mkdir()
+        (tmp_path / n / "lista.txt").write_text(f"X {n}")
+        (tmp_path / n / "jogo.log").write_text("")
+    assert e.ultimo_resto(tmp_path, "normal") == ("normal-resto10", ["X", "normal-resto10"])
+    assert e.main(pede) == 2 and "a partida nao chegou em 'comeco'" in capsys.readouterr().out
+    assert not (tmp_path / "normal-resto11").exists()
+
+
 def test_a_conversa_tem_resposta_e_a_luta_nao_espera_ordem_de_andar():
     assert not any("MoveToPoint" in x for _, x in e.fases(3, 4)) and list(e.CONVERSA.values()) == ["uvFala()"]
 

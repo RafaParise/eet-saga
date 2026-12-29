@@ -150,3 +150,21 @@ def test_sem_forma_1_fica_so_a_ultima_do_nivel_1_em_diante():
 def test_o_clerigo_entra_na_prova_pela_copia_sem_a_forma_1():
     acoes = " ".join(x for _, x in pr.fases([("uva0", ["SPWI408"])], "SPPR303"))
     assert "UVPR303" in acoes and '"SPPR303"' not in acoes
+
+
+def test_321_agendado_apaga_a_propria_magia_antes_do_segundo_save():
+    # visto em jogo: save em 2116 s e 2124 s, a Mao Esmagadora de Bigby se apaga no quadro 31832
+    agenda = lambda modo, fim: (321, 0, 0, 0, modo, fim, 6, 1, 1, 11, "SPWI918A", "SPWI918A")  # noqa: E731
+    assert pr.apagados([agenda(7, 31832)], 2124) == {"SPWI918A"}
+    assert pr.apagados([agenda(7, 40000)], 2124) == set()  # ainda nao chegou a hora
+    assert pr.apagados([agenda(1, 31832)], 2124) == set()  # nao e agendado
+    assert pr.apagados([(*agenda(7, 31832)[:11], "")], 2124) == set()
+
+
+def test_partida_isolada_so_desempata_com_criaturas_bastantes_e_todas_certas():
+    certo, errado, vazio = (True, "g", ["A"], "4 efeitos, 0 tirados"), (False, "g", ["A"], "SUMIU A op 39"), (True, "g", ["A"], "0 efeitos, 0 tirados")
+    assert pr.da_cena([certo] * 40, "A")
+    assert not pr.da_cena([certo] * 39 + [errado], "A")
+    assert not pr.da_cena([certo] * 19, "A")
+    assert not pr.da_cena([vazio] * 40, "A")  # a magia nem pegou: nao prova nada
+    assert not pr.da_cena([certo] * 40, "B") and not pr.da_cena([], "A")
