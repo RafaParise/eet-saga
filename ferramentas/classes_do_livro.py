@@ -121,6 +121,17 @@ class Montagem:
 
     def chamado(self, r, eu, base, op):
         """o nome do que um efeito chama: [efeitos] e Area direta = feitico; Golpe e Area no 272 = .eff"""
+        if isinstance(r, pl.Eff):
+            if r not in self.feitos:
+                b = bytearray(272)
+                b[:8] = b[8:16] = b"EFF V2.0"
+                struct.pack_into("<II", b, 0x10, r.op, 2)
+                struct.pack_into("<iiIIHH", b, 0x1C, r.p1, r.p2, 9, 0, 100, 0)
+                struct.pack_into("<I", b, 0x48, r.esp)
+                struct.pack_into("<ii", b, 0x58, r.p3, r.p4)
+                self.feitos[r] = self.livre(base)
+                self.eff[self.feitos[r]] = bytes(b)
+            return self.feitos[r]
         if isinstance(r, pl.Copia):
             if r not in self.feitos:
                 self.feitos[r] = self.livre(base)
@@ -342,7 +353,14 @@ class Montagem:
             return
         if p.jeito == "canto":
             self.feitico(eu, base, p.forma, p)
-            self.cantos.append((p.troca[0].lower(), eu))
+            self.cantos.append((p.troca[0].lower(), eu, 0))
+            return
+        if p.jeito == "cura":
+            ef, classe = pl.ef, PURAS[p.kit][1]
+            for c in range(1, 8):
+                cura = [ef(324, min(p.niveis) - 1, "NIVEL<=n", 0, "*"), ef(17, 2 + c, 0, 0), ef(206, res="*", dur=1)]  # 206: magia em massa conta uma vez
+                volta = self.sub([ef(326, classe, "CLASS=n", 0, [ef(326, k, "STAT(KIT)=n", 0, cura) for k in (0, 0x4000)], alvo=9)], base)  # 9 = quem lancou
+                self.cantos += [(n.lower(), volta, self.prot["!SOURCE"]) for n in pl.do_circulo(self.l, "sppr", c) if any(e[2] == 2 and e[:2] == b"\x11\0" and any(e[4:8] + e[28:36]) for e in so_efeitos(self.magia(n)))]
             return
         if p.jeito == "vida":
             n = self.livre(base)
@@ -554,7 +572,7 @@ def tph(m, l, pasta):
     for n, (_, nome) in m.outros.items():
         out.append(f"COPY ~{pasta}/{n}~ ~override~" + (f"\n  SAY NAME1 ~{nome}~" + ("\n  SAY NAME2" if n.endswith("cre") else "\n  SAY NAME2") + f" ~{nome}~" if nome else ""))
     out.append(f"COPY ~{pasta}/uvavista.txt~ ~override~")
-    out += [f"COPY_EXISTING ~{musica}.spl~ ~override~\n  LPF ADD_SPELL_EFFECT INT_VAR opcode = 326 target = 2 parameter1 = 0 parameter2 = 0 timing = 1 resist_dispel = 2 probability1 = 100 STR_VAR resource = EVAL ~{eu.upper()}~ END" for musica, eu in m.cantos]
+    out += [f"COPY_EXISTING ~{musica}.spl~ ~override~\n  LPF ADD_SPELL_EFFECT INT_VAR opcode = 326 target = 2 parameter1 = 0 parameter2 = {quem} timing = 1 resist_dispel = 2 probability1 = 100 STR_VAR resource = EVAL ~{eu.upper()}~ END" for musica, eu, quem in m.cantos]
     out.append(f"""ACTION_FOR_EACH uv_s IN ~baldur~ ~baldur25~ ~bdbaldur~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_s%.bcs~ BEGIN EXTEND_TOP ~%uv_s%.bcs~ ~{pasta}/recrutas.baf~ END
 END""")
@@ -626,11 +644,16 @@ def conferir(l):
         ruim += [f"{kit}: {p.troca[0]} continua na tabela" for p in pl.PODERES if p.kit == kit and p.troca and p.jeito != "canto" and f"_{p.troca[0].upper()}" in tab]
         if texto(f, kit) not in l.txt(t[kit][1]):
             ruim.append(f"{kit}: a descricao nao tem os poderes dos livros")
+    postos = {eu.encode() for _, eu, _ in m.cantos}
+
+    def limpos(b):
+        """sem o efeito que o componente poe nas magias do jogo: a copia de uma delas foi feita antes de ele entrar"""
+        return [e for e in so_efeitos(b) if e[20:28].split(b"\0")[0].lower() not in postos]
     for n, (b, _) in m.spl.items():
         no = l.ler(n, "spl")
-        if len(no) < 0x72 or so_efeitos(no) != so_efeitos(b):
+        if len(no) < 0x72 or limpos(no) != limpos(b):
             ruim.append(f"{n}.spl: falta ou e outro")
-    ruim += [f"{musica}: a cancao nao leva {eu}" for musica, eu in m.cantos if not all(any(e[20:28].rstrip(b"\0").decode().lower() == eu for e in h) for h in por_cabeca(l.ler(musica, "spl")))]
+    ruim += [f"{musica}: a magia nao leva {eu}" for musica, eu, _ in m.cantos if not all(any(e[20:28].split(b"\0")[0].lower() == eu.encode() for e in h) for h in por_cabeca(l.ler(musica, "spl")))]
     v = l.over.get("uvavista.txt")
     if not v or v.read_text(encoding="ascii") != quem_a_vista(l):
         ruim.append("uvavista.txt: falta ou e outro")

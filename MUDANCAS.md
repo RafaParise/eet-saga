@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Prova de quem entra na equipe ja no nível (P319)
+- 2190: a conferência separa o efeito posto nas magias do jogo; os testes passam de novo
+- P319, P322: oitava fornada do 2190 (flechas encantadas, garras, dissipar o mal, curandeiro abençoado)
 - P322: a vida por nível do clérigo e do discípulo de dragão entra uma vez so (a partida mostrou 374 de vida no nível 30)
 - P319, P322: segredos mágicos do bardo e os três feitiços do paladino de Mystra (escolha por círculo, lista do jogo); testes escrevem no disco, não na memória
 - Provar_yoshimo_ao_mau.py: o herói mau recebe o que Yoshimo deixou (2180); falta a partida

@@ -22,6 +22,7 @@ Arma = namedtuple("Arma", "base encanto dado golpe mao so nome soma", defaults=(
 Bicho = namedtuple("Bicho", "base nome vida niveis ca acerto dano ataques forca destreza arma servo", defaults=(None, 0, 0, 0, 0, 0, 0, 0, 0, None, False))  # servo: com o roteiro de quem e chamado, no lugar do de inimigo
 Escolha = namedtuple("Escolha", "opcoes")  # outra janela de escolha, aberta por uma opcao: ((titulo, forma), ...); fazer fora do lambda, para ser sempre a mesma
 Copia = namedtuple("Copia", "magia")  # a magia do jogo como poder nato, com o nome e a descricao dela
+Eff = namedtuple("Eff", "op p1 p2 esp p3 p4")  # efeito V2 inteiro, para o que so ele diz (o 345 por tipo de arma); entra pelo 177
 FICA = -1  # na hora, e so sai se outro tirar (111 e 112: tempo 4, como as formas do jogo)
 PODERES = []
 A_VISTA = []  # (kit, nivel)
@@ -81,6 +82,11 @@ def dominio(kit, circulo, magias):
 def canto(kit, nome, nivel, musica, forma):
     """efeito a mais em quem ouve a cancao do kit; forma(n) e pelo nivel do bardo"""
     PODERES.append(Poder(kit, nome, "canto", [nivel], forma, ALIADO, 1, 1, False, "SPPR101", 0, (musica, "canto"), nome, False))
+
+
+def curandeiro(kit, nome, nivel):
+    """toda magia de sacerdote que cura outra pessoa devolve vida a quem lancou, se for deste kit e deste nivel: 2 mais o circulo"""
+    PODERES.append(Poder(kit, nome, "cura", [nivel], None, ALIADO, 1, 1, False, "SPPR103", 0, None, nome, False))
 
 
 def a_vista(kit, nome, nivel):
@@ -606,3 +612,17 @@ for vez in ("Primeiro", "Segundo"):
 for vez in ("Primeiro", "Segundo", "Terceiro"):
     menu("PL_MYSTRA", "Imune a três feitiços", [15], por_circulo([(f"{nome}, {c}º círculo", s, c, True) for nome, s, ate in (("Mago", "spwi", 9), ("Sacerdote", "sppr", 7)) for c in range(1, ate + 1)], lambda m: [ef(206, res=m)]), icone="SPWI316", vel=0)
     PODERES[-1] = PODERES[-1]._replace(titulo=f"{vez} feitiço que não o afeta")
+
+# ==== oitava fornada (29/12)
+FLECHA = 5  # ITEMCAT.IDS
+sempre("FERALAN", "Flechas encantadas", {n: ([ef(321, res="-", dur=0)] if k > 1 else []) + [ef(177, 0, 2, res=Eff(345, k, 0, 1, 0, FLECHA))] for k, n in enumerate((6, 8, 10, 12, 14), 1)})
+
+
+def garras_de_lobo(n):
+    a = Arma("CDBRBRP", 0, (1, 3), (), (ef(1, 2, 1),), True, "Garras")
+    return [ef(111, 1, 0, FICA, a, alvo=1), ef(171, res=[ef(112, 0, 0, 0, a), ef(172, res="*", dur=0)], dur=0, alvo=1)]
+
+
+dado("SHAPESHIFTER", "Garras sem mudar o corpo", [7], garras_de_lobo, icone="SPCL643", vel=0)
+dado("UNDEAD_HUNTER", "Dissipar o Mal", [5, 10, 15, 20], lambda n: [ef(324, 0, "NOT_SUMMONED_CREATURE", 0, "*"), ef(324, 0, "ALIGNMENTBITS!=EVIL", 0, "*"), ef(68, 0, 1, 0, salva=(FEITICO, 0))], INIMIGO, 1, 1, True, "SPPR303", 3)
+curandeiro("CLERIC", "Curandeiro abençoado", 6)
