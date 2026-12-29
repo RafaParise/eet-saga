@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Conferidor do 2190: as cópias das magias de fogo e frio seguem o 2290, que as confere
+- P343 provado em partida: o fogo sai por cima dos orbes da escola (efeito 140 na conjuração, no começo da tabela)
 - P343: como o motor desenha a conjuração e o gerador do elemento por cima do brilho da escola (amostra em fogo)
 - P336 e P340: limite conhecido do motor, anel e poção com a Barreira curam 25; fixar em 100 não serve de teto (127, cura 27)
 - FALAS: a fala do P343 e do P344
@@ -412,7 +414,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Univo P50: a volta do Icewind Dale destruia tudo o que a equipe trazia
 - Bloco 89: queda fechada, resgate da Dynaheir em 0, remendo da morte do convidado a espera da última prova
 - P276: tiro, armadura por golpe e escolas medidos; bloco 89
-- P276: livro de regras da saga, 115 páginas do indice com decisão; 34 regras por medir em jogo
+- P276: livro de regras da saga, 115 páginas do índice com decisão; 34 regras por medir em jogo
 - P276: 2.940 casas do Livro do Jogador contra o jogo; 1730 (três tabelas voltam ao livro) e 1740 (machado de duas mãos único)
 - P227: resgate da Dynaheir com 8 passa em 0 (Minsc de 7o, ela de 8a)
 - Univo P180: a gente da prova fica na area as 24 horas

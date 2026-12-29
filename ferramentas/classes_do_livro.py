@@ -809,6 +809,11 @@ def por_cabeca(b):
     return [[b[e + 48 * k:e + 48 * k + 48] for k in range(i, i + q)] for q, i in (struct.unpack_from("<HH", b, h + 40 * j + 0x1E) for j in range(n))]
 
 
+# as magias so de fogo e frio e as copias delas (o 321 cita a original): o 2290, que vem depois, muda nelas estes efeitos, e quem os confere e o conferir_magias_que_valem.py
+FOGO_E_FRIO = {b"sppr210", b"sppr223", b"spwi232", b"sppr749", b"spwi731", b"sppr306", b"spwi319", b"spwi320"}
+DO_2290 = {28, 30, 84, 85, 206, 321, 326}
+
+
 def conferir(l):
     m, t, f, ruim = montar(l), tabelas(l), fichas(), []
     for kit, linhas in m.linhas.items():
@@ -822,7 +827,8 @@ def conferir(l):
 
     def limpos(b):
         """sem o efeito que o componente poe nas magias do jogo: a copia de uma delas foi feita antes de ele entrar. O 324 e o 318 contam como um: o 2250, que vem depois, cala o que a aura repete"""
-        return [b"\x3e\1" + e[2:] if e[:2] == b"\x44\1" else e for e in so_efeitos(b) if e[20:28].split(b"\0")[0].lower() not in postos]
+        efs = [b"\x3e\1" + e[2:] if e[:2] == b"\x44\1" else e for e in so_efeitos(b) if e[20:28].split(b"\0")[0].lower() not in postos]
+        return [e for e in efs if int.from_bytes(e[:2], "little") not in DO_2290] if any(e[:2] == b"\x41\1" and e[20:28].split(b"\0")[0].lower() in FOGO_E_FRIO for e in efs) else efs
     for n, (b, _) in m.spl.items():
         no = l.ler(n, "spl")
         if len(no) < 0x72 or limpos(no) != limpos(b):
