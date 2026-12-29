@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- P323/P324: monge e ladrão do Pathfinder, Quatro Elementos com números e a fonte de Ilmater para os Alquebrados
+- P200, P319, P322, P325: livros da 2a edição por comando; fichas-modelo do discípulo de dragão e do adivinho com conferidor; 2030 aceito
+- P323/P324: caçador de recompensas (Bloodhound, 3.5), duelista e os quatro kits de monge contra o BG3
+- P322/P323/P324: monge e ladrão lidos na 2a edição, 3.5 e BG3, com link por fonte
 - P323 a P325: todas as classes refeitas, com BG3 como fonte; pesquisa dos kits; Nove Passos com 1d8+1
 - Bastarda em duas mãos: a espada trocada chega identificada; provas: só a mão direita, arma anterior largada, equipe que não morre
 - Bastarda em duas mãos: velocidade certa no texto com erro de digitação; conferência lê o texto da comum
@@ -482,7 +486,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Decisões do Rafael: itens gigantes liberados, regras B, recrutáveis e rostos repetidos na versão 2
 - Rupert pinta quem esta no retrato (PartySlot), filete da dica inteiro, P167 pronto e trabalho dividido
 - 1180 e 1190 (P109), aviso do diário em pedra (P100), P159 provado; Rupert volta a copia por defeito de vaga
-- Depois da troca feito; espada da missão da Voz, opcoes e criacao provadas na final
+- Depois da troca feito; espada da missão da Voz, opções e criacao provadas na final
 - Druida com as cinco magias do IWD1 (1170), Concha Divina (1175), provas novas no portão e 16 pedidos provados na versão final
 - Versão final trocada; Terremoto provado (P162); pedidos de estresse P163 a P170
 - Troca simulada em 0, espera o Rafael
@@ -527,7 +531,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P158 na copia: círculo da area visto e medido em jogo, igual ao raio do projétil
 - P157 e P159 vistos em jogo na copia; conferir da interface acusa a ficha das racas apagada; foto_jogo aponta o mouse e guarda o Baldur.lua
 - P93: 126 de 126 casos certos em jogo na copia; imunidade da própria magia não barra mais o resto (Casco, IWPR222, IWWI601) e a auditoria confere isso; 975 e 980 em chamadas separadas
-- P157 a P159: opcoes do motor lidas do executável e página Todas as Opcoes gerada da mesma tabela; Sair da partida grava as opcoes
+- P157 a P159: opções do motor lidas do executável e página Todas as Opções gerada da mesma tabela; Sair da partida grava as opções
 - P93: raios das áreas na escala certa, Laço Elétrico e Casco de Tartaruga consertados; provas com inimigo; tranca por copia; P157 a P159 registrados
 - P93: provador das magias novas do IWD2 em jogo; 3 grupos rodados; Laço Elétrico sem ferir (aberto)
 - P93: as 48 magias do IWD2 geradas da ficha original e instaladas na copia (975); testes
@@ -592,10 +596,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Univo_aparencia: fontes do mod no repositório
 - P98 e P101 a P103: troca de modelo e sete cores provadas na copia; mod univo_aparencia com 175 modelos; pedidos P107 a P114
 - Pedidos P101 a P106: aparencias por raça, cores, bonecos antigos e novos, pacotes de modelos, animações
-- P83 e P97: criacao de personagem do IWD2 na copia, provada clicando; equipe do Rafael no topo dos prontos; prova rapida
-- P83: todas as opcoes do IWD2 na copia, provadas mudando, gravando e reabrindo
+- P83 e P97: criacao de personagem do IWD2 na copia, provada clicando; equipe do Rafael no topo dos prontos; prova rápida
+- P83: todas as opções do IWD2 na copia, provadas mudando, gravando e reabrindo
 - P83: loja do IWD2 (sete telas) na copia, provada clicando; conferência de lojas pedidas que não existem
-- P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opcoes e capítulo com desenho próprio, na copia; console consertado
+- P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opções e capítulo com desenho próprio, na copia; console consertado
 - P83: diário, mapas, recipiente e saque do IWD2 na copia; pedidos de equipe fixa, aparencias e retratos
 - Regra do Rafael: dados originais, sem reequilibrar
 - Decisão do Rafael: todos os kits e as habilidades de classe de todos os jogos

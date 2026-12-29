@@ -6,6 +6,7 @@
   - encomenda: sem copia, e loja nenhuma da saga passa a vende-la.
 A venda em si (so depois da volta, so o que nao veio) e em partida: provar_itens_do_norte.py, quando o .tph existir.
 Uso: python3 conferir_itens_do_norte.py SEM COM [--tph ARQ] [--so-lista]      SEM = copia sem o componente; COM = com ele. --so-lista confere so o primeiro ponto
+--outra-versao: SEM e de uma montagem anterior; a copia se compara com o original de COM (28/12: 19 alarmes falsos de itens que OUTRO componente mudou)
 Saida 0 = tudo certo; 1 = lista os defeitos
 """
 import argparse
@@ -106,7 +107,8 @@ def tabelas(sem, com, de):
 
 
 # o mesmo unico com dois codigos (lidos no jogo em 27/12): quem ja tem um nao pode achar o outro a venda
-GEMEOS = {"beltgon": "cdgond", "cdmyr": "myrloch", "cdmyst": "mystery", "z0ring97": "ring31", "z0robe99": "urobe1a", "zamul14z": "bdamul24", "zboot01z": "bdboot05", "zring02z": "bdring12"}
+# fora: zamul14z e bdamul24 (Amuleto de Protecao +1), generico desde o 965ce0b da EET: pode haver varios
+GEMEOS = {"beltgon": "cdgond", "cdmyr": "myrloch", "cdmyst": "mystery", "z0ring97": "ring31", "z0robe99": "urobe1a", "zboot01z": "bdboot05", "zring02z": "bdring12"}
 
 
 def gemeos(texto, de):
@@ -141,6 +143,7 @@ def main(argv=None):
     ap.add_argument("sem", type=Path)
     ap.add_argument("com", type=Path, nargs="?")
     ap.add_argument("--so-lista", action="store_true")
+    ap.add_argument("--outra-versao", action="store_true")
     ap.add_argument("--tph", type=Path, default=EET / "mods/univo_eet/lib/itens_do_norte.tph")
     a = ap.parse_args(argv)
     if not a.com and not a.so_lista:
@@ -153,7 +156,7 @@ def main(argv=None):
         texto = a.tph.read_text(encoding="utf-8")
         de = copias(texto)
         ruim += [f"copia {n} repetida" for n in {*de.values()} if [*de.values()].count(n) > 1]
-        ruim += itens(out, sem, com, de) + tabelas(sem, com, de) + gemeos(texto, de) + lojas({x["arquivo"] for x in out if x["encomenda"]}, sem, com)
+        ruim += itens(out, com if a.outra_versao else sem, com, de) + tabelas(sem, com, de) + gemeos(texto, de) + lojas({x["arquivo"] for x in out if x["encomenda"]}, sem, com)
     print(*ruim[:60] or [f"{sum(bool(x['loja']) for x in out)} itens a venda e {sum(x['encomenda'] for x in out)} encomendas, como o Rafael aprovou"], sep="\n")
     if len(ruim) > 60:
         print(f"... e mais {len(ruim) - 60}")

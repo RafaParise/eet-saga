@@ -273,7 +273,7 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 - **Luz e escuridão** valendo para cada raça P192 💡
 - **Escolhas que mudam o alinhamento**, com marca nas respostas P182 💡 P183 💡
 - **A mesma saga no celular:** retirada da lista P42 ➖
-- **Mais classes e feiticeiros dos livros**, o discípulo do dragão completo, monge e ladrões revistos P200 📋 P201 💡 P202 💡 P203 💡 P204 💡
+- **Mais classes e feiticeiros dos livros**, o discípulo do dragão completo, monge e ladrões revistos P200 🔨 P201 💡 P202 💡 P203 💡 P204 💡
 - **Corpos à altura:** modelos para as classes novas, voo, o elemento visível no golpe, um corpo só por personagem e a equipe igual às fotografias P207 💡 P208 💡 P209 💡 P210 💡 P213 💡 P222 💡
 - **Itens das fotografias**, com o que Sarevok, Kagain e Dorn carregam P211 💡 P214 💡 P215 💡 P216 💡
 - **Palavras de feitiço:** dois pacotes, todas as vozes, com legenda; e legenda nas falas P217 💡 P218 💡 P219 💡 P220 💬 P221 💡
@@ -446,7 +446,7 @@ Ainda sem lugar nas seções acima.
 - P322 🔨 Unificar e reescrever todas as classes, kits e habilidades numa regra só, pelos livros, usando também as edições novas (exemplo dele: discípulo de dragão com apoteose, voo e poderes), para ninguém ficar preso a uma classe, arma ou estilo jogando sozinho ou na dificuldade máxima
 - P323 📋 Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece
 - P324 📋 Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro
-- P325 📋 Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam
+- P325 🔨 Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -475,7 +475,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 325 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 162 componentes, um a um |
 
-Em números: 625 programas em Python e 2216 testes automáticos.
+Em números: 627 programas em Python e 2217 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -37,7 +37,28 @@ O Player's Handbook já está todo no jogo (CLASSES-LIVROS.md). A régua de `med
 | Alteração | 17 e 20: uma perícia comum a mais | falta ler |
 
 Links: CWH em discmaster.textfiles.com (AD&D Core Rules 2.0, `webhelp/cwh/dd06080` a `dd06087`); Pathfinder em [d20pfsrd, classic arcane schools](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/).
-Leitura disto: o livro da 2ª edição sozinho não resolve o adivinhador (chega no 17 e é pouco). Player's Option: Spells & Magic diz que refez esses poderes e os dá mais cedo: falta achar as páginas por escola. É a primeira a procurar, por ser da mesma edição.
+Leitura disto: o livro da 2ª edição sozinho não resolve o adivinhador (chega no 17 e é pouco). Player's Option: Spells & Magic foi lido (28/12, 22h) e dá os mesmos poderes mais cedo, mas também não basta: vale no lugar do Complete Wizard's Handbook.
+
+## Lido em 28/12/2026, 22h (abrir com `python3 ferramentas/ler_livro.py ler SIGLA NUMERO`)
+| Assunto | Onde | O que dá |
+|---|---|---|
+| Abjurador | SM 3391 | 8: +1 contra paralisia, veneno e morte; 11: CA base 1 ponto melhor; 14: imune a imobilizar |
+| Conjurador | SM 3392 | 11: sem componente material; 14: 3 por dia, dispensa até 10 dados de vida de invocados, cada um até 5 |
+| Adivinho | SM 3393 | 11: achar armadilhas 3 por dia; 14: imune a sondagem |
+| Encantador | SM 3394 | 11: ação livre 1 por dia, 1 hora, em si ou em outro; 14: imune a encanto |
+| Ilusionista | SM 3395 | 8: +2 contra ilusão; 11: dissipar ilusão 3 por dia, 50% e 5% por nível de diferença |
+| Invocador | SM 3396 | 8 e 11: +2 e +3 contra a escola; 14: imune a uma invocação até o 3º círculo |
+| Necromante | SM 3397 | 8: +2 contra a escola; 11: falar com mortos; 14: +2 contra poderes de morto-vivo e salvaguarda (-4) contra dreno de nível |
+| Transmutador | SM 3398 | 8 e 11: +2 e +3 contra alteração |
+| Poderes avulsos de mago | SM 3416 | magia 1 mais rápida, duração maior, imunidade a uma magia, nível de conjurador maior numa escola |
+| Mestre das feras | CRH 5709 | +5% furtividade; animais como companheiros desde o 1, com +1 de vida por nível dele, e nível próprio opcional (+1 ataque, +3 vida); horda no 9; armas que ele mesmo faz (machado, adaga e lança entram: a proibição de metal do jogo NÃO é do livro) |
+| Metamorfo | CDH 5056 | muda de forma desde o 1, o dobro de vezes; no 7, só parte do corpo (garras, asas, presas) |
+| Totêmico | CDH 5057 | vira o animal do totem nível/3 + 1 vezes por dia, além da metamorfose de druida, que o jogo tira dele |
+| Vingador | CDH 5047 | uma arma a mais; o livro NÃO tira Força nem Constituição |
+| Perícias de nível alto | HLC 1361, 1368, 1372, 1377 | guerreiro (golpe mortal, ataque em volta, bravura), mago (foco mental, escultura), sacerdote (eminência, vontade divina, invencível), do nível 10 ao 21 |
+| Salvaguarda por nível de quem lança | HLC 1357 | -1 no 13, e mais 1 a cada 3 níveis, até -6 no 28 |
+| BG3 | bg3.wiki | as 8 escolas, mestre das feras, círculos da Lua, da Terra e dos Esporos |
+| Discípulo de dragão | dandwiki SRD (3.5), d20pfsrd, bg3.wiki | ver `FICHAS-CLASSES.md` |
 
 ## Falta ler
-Spells & Magic por escola; Pathfinder ilusão, necromancia e alteração; 3.5 especialistas; BG3 (as 12 classes e as subclasses, a partir de bg3.wiki); mestre das feras, metamorfo, totêmico, vingador, monge e ladrão nos livros da 2ª edição (Complete Ranger's, Druid's, Thief's, Priest's Handbook) e nas edições novas.
+Pathfinder ilusão, necromancia e alteração; Skills & Powers por classe (SP 2929 a 2962); High-Level Campaigns, sacerdote e guerreiro até o fim (o começo foi lido); Complete Priest's Handbook, por deus; BG3 das outras classes. Monge e ladrão: `KITS-PESQUISA-MONGE-LADRAO.md`, do núcleo.

@@ -105,3 +105,21 @@ def test_gemeos():
         assert len(c.gemeos(t.replace("myrloch", "outra"), de)) == 1
     solta = f'IF\nTHEN\n    AddStoreItem("taerum","{de["cdmyr"]}",1,1)\nEND\n'  # uma venda que nao espera
     assert len(c.gemeos(t + solta, de)) == 1
+
+
+def test_outra_versao_compara_com_o_original_da_mesma_montagem(tmp_path, monkeypatch):
+    """28/12: SEM de uma montagem anterior acusava todo item que OUTRO componente mudou; a copia errada tem de continuar reprovando"""
+    tph = tmp_path / "n.tph"
+    tph.write_text("  ~uvn007 udagg2a 1550~\n", encoding="utf-8")
+    monkeypatch.setattr(c, "DOC", tph)
+    monkeypatch.setattr(c.norte, "levantar", lambda l: (OUT, 0))
+    monkeypatch.setattr(c, "aprovado", lambda texto: ({}, set()))
+    monkeypatch.setattr(c, "lista", lambda out, doc: [])
+    monkeypatch.setattr(c, "gemeos", lambda texto, de: [])
+
+    def roda(preco_copia, *opcoes):
+        novo = com(preco=preco_copia)
+        novo.a["udagg2a_itm"] = itm(0, 11)
+        monkeypatch.setattr(c, "Leitor", lambda p: {"sem": SEM, "com": novo}[str(p)])
+        return c.main(["sem", "com", "--tph", str(tph), *opcoes])
+    assert roda(11) == 1 and roda(11, "--outra-versao") == 0 and roda(10, "--outra-versao") == 1
