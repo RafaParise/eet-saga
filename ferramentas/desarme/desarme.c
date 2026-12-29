@@ -6,7 +6,8 @@
  * O componente 1800 da as magias o efeito 265 (gravar variavel) com um destes nomes no recurso; aqui ele vira ordem, e a variavel nunca e gravada:
  *   UVDESARM  a armadilha MECANICA revelada mais perto do ponto: quem lancou recebe a acao RemoveTraps do proprio motor, contra o objeto certo. Dado, disparo na
  *             falha e experiencia uma vez so continuam do motor. A chance e a do livro, 1d100 contra a pericia (Player's Handbook, pericias de ladrao): 10 + 3 por nivel,
- *             no maximo 60 (numero nosso). O motor soma so 1d10 e compara com a dificuldade: 34 contra 70 falharia sempre. Pericia propria maior que essa: fica a conta do motor.
+ *             no maximo 60 (numero nosso). O motor soma so 1d10 e compara com a dificuldade: 34 contra 70 falharia sempre.
+ *             Pericia propria maior que essa (sacerdote de Mask, 28/12/2026): o d100 e contra ela e, se passar dela, ainda vale a conta do motor. Ninguem fica pior que sem ela.
  *   UVDISSIP  a armadilha MAGICA revelada mais perto do ponto se desliga, sem experiencia: 1d20, 11 ou mais, somada a diferenca de nivel (Player's Handbook, p. 267).
  * O tipo e o nivel de cada armadilha vem de override/uvarmad.txt (armadilhas.py --tabela). Sem a linha dela, ou com dificuldade 100, ninguem mexe.
  * UVDESARME_LOG=arquivo: anota cada decisao, e UVDESARME_DADO="90 10": os d100 seguidos, o ultimo se repete (so para a prova). */
@@ -170,6 +171,8 @@ static int d100(void) {
     return v;
 }
 
+/* a mesma escolha que o motor faz */
+#define PERICIA(s) ((short *)((s) + (EM(int, (s) + 0x4e8c) ? 0x1120 : 0x1dc0) + 0x3a))
 static void tenta(char *s, int x, int y, int nivel) {
     char *o = procura(AREA(s), x, y, 0);
     if (!o) {
@@ -183,8 +186,10 @@ static void tenta(char *s, int x, int y, int nivel) {
     for (int i = 0; i < 8; i++)
         if (!tent[i].quem || tent[i].quem == ID_DE(s)) { k = i; break; }
     if (p > 60) p = 60;
+    int propria = *PERICIA(s), melhor = propria > p;
+    if (melhor) p = propria;
     int d = d100(), dif = marca(o)[-1], quase = dif > 11 ? dif - 11 : 0; /* quase + 1d10 nunca chega a dificuldade; perto dela falha sem disparar, longe dispara */
-    tent[k].quem = ID_DE(s), tent[k].alvo = ID_DE(o), tent[k].pericia = p, tent[k].finge = d <= p ? dif + 1 : p < quase ? p : quase;
+    tent[k].quem = ID_DE(s), tent[k].alvo = ID_DE(o), tent[k].pericia = p, tent[k].finge = d <= p ? dif + 1 : melhor || p < quase ? p : quase;
     anota(d <= p ? "acerta" : "erra", NOME(o), p, d);
     manda(s, A_DESARMA, ID_DE(o), 0);
 }
@@ -213,8 +218,8 @@ static short desarma_nova(char *s, char *o) {
     int k = 0;
     while (k < 8 && !(tent[k].quem == ID_DE(s) && tent[k].alvo == ID_DE(o))) k++;
     if (k == 8) return desarma_velha(s, o);
-    short *p = (short *)(s + (EM(int, s + 0x4e8c) ? 0x1120 : 0x1dc0) + 0x3a), antes = *p; /* a mesma escolha que o motor faz */
-    if (tent[k].pericia > antes) *p = (short)tent[k].finge;
+    short *p = PERICIA(s), antes = *p;
+    if (tent[k].pericia > antes || tent[k].finge > antes) *p = (short)tent[k].finge;
     short r = desarma_velha(s, o);
     *p = antes;
     if (r == FEITO || r == ERRO) { /* nos outros casos ainda esta andando ate ela */

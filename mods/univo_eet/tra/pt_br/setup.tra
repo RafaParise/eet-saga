@@ -837,3 +837,5 @@ Cada Achar Armadilhas dá cinco tentativas, enquanto a revelação durar.~
 @1587 = ~Espada bastarda também com as duas mãos: uma habilidade da arma troca a empunhadura~
 @1588 = ~Dano contra criaturas grandes, como na tabela do livro: longa, bastarda, montante, katana, curta, lança, alabarda, malho e mangual~
 @1589 = ~Estilos de luta do livro: duas mãos mais rápida com 1 ponto, ambidestro com 2 pontos em duas armas, e o texto das perícias certo~
+@1590 = ~O sacerdote de Mask tem a perícia de achar e desarmar armadilhas do livro: 15% por nível, no máximo 95%~
+@1591 = ~- +15% por nível em Encontrar Armadilhas, no máximo 95%: é a chance de desarmar a armadilha mecânica que ele revelou por magia, pergaminho ou item. Os outros sacerdotes têm 10% mais 3% por nível, no máximo 60%.~

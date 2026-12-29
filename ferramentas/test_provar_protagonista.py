@@ -20,12 +20,24 @@ def test_lugares():
 
 
 def test_comeca_em():
+    ficha = bytearray(0x2D4 + 264)
+    ficha[0x33] = 1
+    struct.pack_into("<II", ficha, 0x2C4, 0x2D4, 1)
+    ficha[0x2D4:] = b"velho".ljust(264, b"\0")
     g = bytearray(0x80 + 704)
     struct.pack_into("<II", g, 0x20, 0x80, 2)
-    b = m.comeca_em(bytes(g), "BG0123", (2872, 1350))
+    for i in (0, 1):
+        struct.pack_into("<HII", g, 0x80 + 352 * i + 2, i, len(g), len(ficha))
+        g += ficha
+    onde = {0: (2872, 1350), 1: (3176, 1278)}
+    b = m.comeca_em(bytes(g), "BG0123", onde)
     assert b[0x40:0x46] == b[0x58:0x5E] == b"BG0123" and len(b) == len(g)
-    for z in (0x80, 0x80 + 352):
-        assert b[z + 0x18:z + 0x1E] == b"BG0123" and struct.unpack_from("<HH", b, z + 0x20) == (2872, 1350)
+    for i, z in enumerate((0x80, 0x80 + 352)):
+        assert b[z + 0x18:z + 0x1E] == b"BG0123" and struct.unpack_from("<HH", b, z + 0x20) == onde[i]
+    com = m.equipe(m.comeca_em(bytes(g), "BG0123", onde, 39))
+    assert com[1] == bytes(ficha)
+    o, n = struct.unpack_from("<II", com[0], 0x2C4)
+    assert n == 2 and com[0][o:o + 5] == b"velho" and struct.unpack_from("<I", com[0], o + 264 + 8)[0] == 39 and len(com[0]) == o + 528
 
 
 def test_quem():
@@ -44,5 +56,3 @@ def test_no_jogo():
     for c, (area, ficha, _q) in m.CASOS.items():
         d = l.ler(area.lower(), "are")
         assert m.lugares(m.pl.ler_busca(l.ler(area.lower() + "sr", "bmp")), m.pessoa_da_area(d, ficha), c, m.pl.ler_area(d)["caixas"]), c
-    b, s = l.ler("spwi206", "spl"), m.sono(l.ler("spwi206", "spl"))
-    assert len(s) == len(b) and struct.pack("<H", 39) in s

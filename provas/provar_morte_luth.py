@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """provar_morte_luth.py - numa COPIA: Luth atacado pede, para quando param, e morto cobra o preco? (P287, P292, fatias 8 e 9 do univo_vidente; pc-linux, 27/12/2026)
 
-Casos: para (atacam, param: ele se acalma, sem castigo), nunca (morto antes de qualquer viagem), uma (morto depois da primeira), moco (o de 1281, na taverna: a partida acaba),
+Casos: presos (os quatro que atacam vao para o Labirinto dele: preso nao parou, entao nada de tregua; soltos e quietos, ela vem), para (atacam, param: ele se acalma, sem castigo), nunca (morto antes de qualquer viagem), uma (morto depois da primeira), moco (o de 1281, na taverna: a partida acaba),
 xp (como uma, com a biblioteca dos convidados: tira tambem a experiencia ganha na viagem; UVABRIU_SO e --menu).
 O golpe e de verdade (Attack); para a prova nao durar a luta inteira, depois das suplicas ele leva um Kill().
-Uso: ~/.cache/eet-vaga.sh python3 provar_morte_luth.py COPIA DESTINO --caso para|nunca|uma|moco [--so-comparar]      ~2 min e meio
+Uso: ~/.cache/eet-vaga.sh python3 provar_morte_luth.py COPIA DESTINO --caso presos|para|nunca|uma|moco [--so-comparar]      ~2 min e meio
 Saida 0 = como o documento manda; 1 = nao; 2 = sem prova
 """
 import argparse
+import re
 import shutil
 import struct
 import sys
@@ -21,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).with_name("univo_vidente")))
 from instalar import na_copia  # noqa: E402
 
 E = t.r.eval_
-CASOS = ("para", "nunca", "uma", "moco", "xp")
+CASOS = ("para", "presos", "nunca", "uma", "moco", "xp")
 DO_VALE = "AURIL"  # so existe no Icewind Dale 1 (uvapaga.baf)
 TODOS = range(2, 6)
 GANHO = 30000  # por pessoa, no caso xp
@@ -48,6 +49,11 @@ def fases(caso):
     # as seis suplicas vem de 6 em 6 s; o golpe se renova porque imagem de espelho e labirinto o interrompem
     if caso == "para":
         luta += [(9000, "uvLog('parou.') " + para), (26000, "uvLog('sossegou.')"), salva("depois")]
+    elif caso == "presos":  # o prazo do Labirinto quem marca e o roteiro dele ao lancar; aqui a magia vem da prova, entao o prazo tambem
+        prende = E('SetGlobalTimer("UVLUTHZ","GLOBAL",130)') + " " + " ".join(E(f'ActionOverride("{quem}",ReallyForceSpellRES("spwi813",Player{i}))') for i in TODOS)
+        diz = "uvLog('PRAZO ' .. Infinity_GetScriptVarInt('UVLUTHX') .. ' ' .. Infinity_GetScriptVarInt('UVLUTHJ'))"
+        luta += [(7000, "uvLog('prende.') " + prende), *[(5000, diz) for _ in range(4)], (1000, "uvLog('presos.') " + para),
+                 (5000, f"{diz} uvZ = (uvZ or 0) + 1 if Infinity_GetScriptVarInt('UVLUTHJ') ~= 2 and uvZ < 40 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 5000 return end uvLog('sossegou.')"), salva("depois")]
     else:
         luta += [(8000, bate) for _ in range(5)] + [(6000, "uvLog('mata.') " + E(f'ActionOverride("{quem}",Kill(Myself))')), *([(5000, "uvLog('fim de jogo ' .. (worldDeathStr and 1 or 0))") for _ in range(6)] if caso == "moco" else [(22000, "uvLog('castigo.')"), salva("depois")])]
     return [*x, *chega, *luta, (6000, "uvLog('fim')")]
@@ -81,6 +87,8 @@ def passos(caso):
     ini = "log:UVREF.antes[.] espera:4 saves:antes,0 log:UVREF.bate[.] espera:3 foto:bate "
     if caso == "para":
         return (t.v.ABRE + ini + "log:UVREF.parou[.] espera:20 foto:parou " + "log:UVREF.sossegou[.] log:UVREF.depois[.] espera:4 saves:depois,0").split()
+    if caso == "presos":
+        return (t.v.ABRE + ini + "log:UVREF.prende[.] espera:12 foto:presos log:UVREF.presos[.] " + "log:UVREF.sossegou[.] " * 3 + "foto:sossegou log:UVREF.depois[.] espera:4 saves:depois,0").split()
     # antes da tela de fim passa o filme da mao que vira po (28/12: a prova acabava com ele no ar e dizia que a partida continuou)
     fim = "espera:6 foto:filme pula:UVREF.fim.de.jogo.1 espera:2 foto:acabou" if caso == "moco" else "espera:3 foto:morto espera:4 foto:narra log:UVREF.castigo[.] log:UVREF.depois[.] espera:4 foto:depois saves:depois,0"
     return (t.v.ABRE + ini + "espera:14 foto:pede espera:14 foto:luta log:UVREF.mata[.] " + fim).split()
@@ -107,12 +115,20 @@ def julgar(caso, x, log):
         return [f"SEM PROVA: falta o save {falta}"]
     a, d = x["antes"], x["depois"]
     g, ruim = d["globais"], []
-    if caso == "para":
+    if caso == "presos":
+        prazo = [tuple(map(int, p)) for p in re.findall(r"UVREF PRAZO (-?\d+) (-?\d+)", log.split("UVREF presos.")[0])]
+        if len(prazo) < 4:
+            return ["SEM PROVA: a prova nao olhou o prazo com a equipe presa"]
+        if any(x == 0 or j == 2 for x, j in prazo):
+            ruim.append(f"tregua com a equipe no Labirinto: {prazo}")
+    if caso in ("para", "presos"):
         if (g.get("uvluthx", 0), g.get("uvluthj", 0), g.get("uvluthm", 0)) != (0, 2, 0):
             ruim.append(f"parou, e ele nao se acalmou: suplica {g.get('uvluthx')}, pagina {g.get('uvluthj')}, morte {g.get('uvluthm')}")
         if (a["lado"], a["reputacao"], a["xp"]) != (d["lado"], d["reputacao"], d["xp"]):
             ruim.append("parou e foi castigado")
         return ruim
+    if g.get("uvluthj") == 2:
+        ruim.append("a pagina 'Baixei a arma' entrou, e ninguem parou")
     if g.get("uvluthm") != 9:
         ruim.append(f"o castigo nao chegou ao fim: UVLUTHM {g.get('uvluthm')}")
     if a["lado"] & 15 != 3 and d["lado"] != (a["lado"] & 0xF0 | 3):

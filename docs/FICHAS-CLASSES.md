@@ -3,7 +3,7 @@
 Gerado por `python3 ferramentas/fichas_classes.py --md`; não editar à mão. Dados: `docs/fichas-classes.json`.
 **Proposta não é jogo:** só está no jogo o que diz *sim* na última coluna. Os livros foram lidos em cópia digital, que dá a seção e não a página impressa.
 
-Com ficha: 6. Sem ficha: 54.
+Com ficha: 8. Sem ficha: 52.
 
 ## Como se converte de uma edição para a outra
 
@@ -17,6 +17,8 @@ Com ficha: 6. Sem ficha: 54.
 - **C8.** Classe de armadura. A 3.5 e o BG3 sobem do 10; a 2ª desce do 10: 13 vira 7 e cada +1 natural vira -1.
 - **C9.** Vida vinda do Baldur's Gate 3 vale dois terços: um druida de nível 12 com Constituição 16 tem 99 pontos lá (8 no 1, 5 por nível, +3 em todos) e 64 de média aqui (9d8, +2 até o 9, 2 por nível depois).
 - **C10.** Animal da 3.5: cada dado de vida a mais dá os pontos que a ficha do animal já usa por dado e -1 no TAC0; armadura natural segue a C8; Força e Destreza seguem a C5, arredondadas para cima.
+- **C11.** Ponto de ki vira uso por dia, na escada do Golpe Atordoante do jogo original (SPCL811: 1, 5, 9, 13 e mais 1 a cada 4 níveis). No Baldur's Gate 3 o golpe atordoante e a postura paciente custam 1 ponto de ki cada: um uso paga o outro.
+- **C13.** Vantagem e desvantagem da 5ª edição valem 5 pontos em 20: o próprio livro usa +5 e -5 nos testes passivos. https://www.dndbeyond.com/sources/dnd/basic-rules-2014/using-ability-scores
 
 ## Adivinho (`DIVINER`, mago): proposta
 
@@ -111,6 +113,56 @@ Paga com: Nenhuma armadura (jogo original). Só o lobisomem e o lobisomem maior:
 | 7 | Garras sem mudar o corpo | Em corpo humano, 2 ataques de 1d3 mais a Força. Cada uso conta como 1 transformação. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CDH/DD05056.htm) | no 7, transforma só parte do corpo: garras de urso, 2 ataques de 1d3 mais a Força; presas com veneno; asas | só as garras; voo e veneno ficam de fora, um por não existir no motor e o outro por não ser de lobo | 111 (arma nas mãos) | não |
 | 13 | Lobisomem maior | Vira lobisomem maior 1 vez por dia, mais 1 a cada 2 níveis, até 7 no 25: CA -6, Força 21, 3 ataques de 1d8, 50% contra os elementos, 40% de resistência à magia, regenera. | [jogo original](https://regalgoblins.com/2erules/CDH/DD05056.htm) | não existe no livro: é do Baldur's Gate 2 | fica o do jogo original | 111 e 146 (SPCL644) | sim |
 
+## Monge da Velha Ordem (`OLD_ORDER`, monge): proposta
+
+Monge que não se deixa atingir. A Velha Ordem é 'voltada à defesa', e diz-se que os mestres dela sobem de posto aguentando a surra de um ogro sem levantar a mão (descrição dos Mantos da Velha Ordem, Neverwinter Nights, 2002). A regra de mesa da ordem é só a licença de multiclasse; por isso os poderes vêm do monge da 2ª edição e da Mão Aberta, e juntá-los nesta ordem é escolha nossa.
+
+Paga com: Só tendência leal (Icewind Dale 2). Não tem o Golpe Atordoante: os usos dele viram Postura paciente (C11).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 2 | Postura paciente | Por 1 rodada, +5 na classe de armadura e na salvaguarda contra sopro. 1 vez por dia no 2 e mais 1 no 5, no 9 e a cada 4 níveis. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Patient_Defence) | no 2, 1 ponto de ki e a ação bônus: por 1 turno, quem ataca tem desvantagem, e o monge tem vantagem em Destreza | C1, C2, C11 e C13 | 0 (classe de armadura) e 36 (sopro), por 6 s | não |
+| 7 | Ação livre | Nada o prende nem o deixa lento. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03426.htm) | no 7, o monge ganha o poder de ação livre, igual à magia de sacerdote do 4º círculo | nenhuma: o livro é da mesma edição; sempre ligada, porque o livro o dá como poder e não como magia por dia | os efeitos da magia Ação Livre (SPPR403), permanentes | não |
+| 7 | Curar a si mesmo | Cura 3 pontos por nível, 1 vez por dia, só em si. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Wholeness_of_Body) | no 6, cura 3 por nível, só em si, e devolve metade do ki | C1; fica no 7, onde o jogo e a 3.5 o põem; o ki devolvido cai | 17 (SPCL815, que hoje cura 2 por nível) | parcial |
+| 11 | Tranquilidade | Depois de cada descanso, santuário até o primeiro ataque. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Tranquillity) | no 11, depois do descanso longo, santuário permanente até atacar | C1; vira habilidade de 1 vez por dia, porque o motor não dispara nada ao descansar | 153, como a magia Santuário | não |
+
+**Em aberto:**
+- Postura paciente: 1 rodada é o que o livro dá; se em partida for pouco para pagar o Golpe Atordoante, a duração é a primeira coisa a mexer.
+- Ação livre: SPCL814 (nível 5) já o livra de lentidão; a SPPR403 também barra aceleração: copiar sem essa parte.
+- Tranquilidade: quanto dura sem atacar: o livro não põe limite; proposta, 8 horas.
+
+**Ficou de fora:**
+- Rajada que derruba, +1d4 por soco e explosão de ki (Mão Aberta, BG3): são de ataque, e a ordem é da defesa. Estavam na 1ª versão.
+- Redução de dano: os mantos da ordem no Neverwinter Nights tiram 5 pontos de quem ataca sem arma +1. É poder do manto, não do monge, e 5 pontos passam do que o jogo já mediu no bárbaro (1 ponto da 3ª edição = 10%, 3 pontos = 20%). Serve de ideia para um item.
+- Salvaguarda contra leitura da mente (Spells & Magic, 5): não há esse teste no jogo.
+
+## Monge dos Alquebrados (`BROKEN_ONES`, monge): proposta
+
+Monge de Ilmater que toma para si a dor dos outros: cura cedo, não cai e fica mais perigoso ferido. Três fontes: os níveis próprios da ordem (Champions of Valor, 3.5, p. 36), o sacerdote de Ilmater da 2ª edição (Faiths & Avatars) e o Campeão Martirizado (Player's Guide to Faerûn, 3.5). As três foram lidas em transcrição de fã, não no livro: números prováveis. O Baldur's Gate 3 não tem monge do sofrimento.
+
+Paga com: Só Leal e Bom, Neutro e Bom ou Leal e Neutro (Icewind Dale 2). Não tem a Mente Serena, a proteção contra encantos do nível 9 (SPCL817): o livro da ordem a troca pela cura do 3. Não tem a cura própria do nível 7 (SPCL815): o livro da ordem também a troca. A do 3 fica no lugar, não se somam. Não tem a Palma Vibrante do 13 (SPCL820): os níveis do Campeão Martirizado não contam como de monge, e quem os toma no 6 não chega a ela até o 20.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 3 | Curar pelas mãos | Cura 2 pontos por nível, 1 vez por dia, em si ou em outro. | [D&D 3.5 (SRD)](https://dndtools.org/classes/broken-one-monk/) | no 3, cura pelo toque como o paladino; com Carisma 11 ou menos, 1 ponto por nível; entra no lugar da mente serena | C1; 2 por nível é o que o jogo já dá ao monge no 7 | 17 (o SPCL815, dado no 3) | parcial |
+| 5 | Favor de Ilmater | 1 vez por dia, em si ou num aliado: tira atordoamento, confusão, debilidade mental, encanto e labirinto, e não deixa atordoar por 1 turno por nível. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Favor_of_Ilmater) | magia de sacerdote do 3º círculo; o sacerdote de Ilmater a lança no 5, 1 vez por dia; alcance de 10 jardas por nível | nenhuma: mesma edição. É também o alcance do monge da 2ª edição, que tem acesso menor à esfera necromântica | 46, 242, 77 e 212, com 101 contra 45 | não |
+| 7 | Sem medo | Imune a medo. | [D&D 3.5 (SRD)](https://realmshelps.net/charbuild/classes/prestige/realms/martyrilmater.shtml) | nível 2 da classe de prestígio: imune a medo | C1: 2 + 5 | 101 contra 24 | não |
+| 7 | Resistência de Ilmater | 1 vez por dia, por 1 rodada e mais 1 por nível: dobra os pontos de vida, +2 em todas as salvaguardas e não pode ser derrubado. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Endurance_of_Ilmater) | magia de sacerdote do 4º círculo; o sacerdote de Ilmater a lança no 7, 1 vez por dia; os pontos a mais somem primeiro; +2 nas outras salvaguardas | nenhuma: mesma edição. O poder é do sacerdote de Ilmater, não do monge: o livro só dá ao monge esferas até o 3º círculo | 18 (vida em porcentagem) e 33 a 37, com 101 contra 39 e 235 | não |
+| 10 | Sofrimento Sagrado | Com menos da metade da vida, +5 para acertar e em todas as salvaguardas por 5 rodadas. | [D&D 3.5 (SRD)](https://realmshelps.net/charbuild/classes/prestige/realms/martyrilmater.shtml) | nível 5: se leva 50 ou mais de dano numa rodada e sobrevive, +1 em ataque e salvaguardas por 10 de dano, por rodadas iguais ao nível da classe | C1: 5 + 5; o gatilho vira metade da vida, porque o motor não soma o dano da rodada; 50 de dano = +5; 5 níveis = 5 rodadas | 232 (condição de vida) chamando 54 e 33 a 37 | não |
+
+**Em aberto:**
+- Favor de Ilmater: como tirar o encanto sem dissipar o resto; a segunda forma da magia (trocar de vida com o ferido) ficou de fora.
+- Resistência de Ilmater: ao acabar, a vida que sobrou não pode matar nem ficar acima do máximo; testar o 18 no motor.
+- Sofrimento Sagrado: de quanto em quanto tempo dispara de novo; com a Resistência de Ilmater ligada, a metade é da vida dobrada? testar o 232.
+
+**Ficou de fora:**
+- Carne sofrida, redução de dano 10 e 15 (Campeão Martirizado): pela conta que o jogo fez no bárbaro (10% no primeiro ponto, 5% por ponto a mais) daria 55% e 80%. Quebra o jogo.
+- Graça do mártir, +2 fixo em salvaguardas: não tinha conta de livro; o +2 da Resistência de Ilmater tem, por tempo.
+- Sacrifício dos Alquebrados (Champions of Valor, p. 28: trocar de lugar com o aliado e levar o golpe por ele) e a segunda forma do Favor de Ilmater: o motor não desvia um golpe já dado nem troca a vida de dois personagens.
+- Rastreador tenaz (6) e Localizar criatura (7), do livro da ordem: só servem contra fiéis de Loviatar e não há rastro no jogo.
+- Diehard (Campeão Martirizado, 1): o texto do talento não foi lido.
+- Punho de 1d6 a 1d10: menor ou igual ao do monge.
+
 ## Vingador (`BEAST_FRIEND`, druida): proposta
 
 Druida que ataca com magia de mago e formas venenosas. Tem de ser o druida que mais fere com magia, e pagar em corpo.
@@ -128,4 +180,4 @@ Paga com: Nenhuma armadura acima de couro (jogo original; é também a regra do 
 
 ## Sem ficha ainda
 
-`BARD`, `BLADE`, `JESTER`, `SKALD`, `CLERIC`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `FIGHTER`, `BARBARIAN`, `BERSERKER`, `DWARVEN_DEFENDER`, `KENSAI`, `WIZARD_SLAYER`, `MAGE`, `ABJURER`, `CONJURER`, `ENCHANTER`, `ILLUSIONIST`, `INVOKER`, `NECROMANCER`, `TRANSMUTER`, `WILDMAGE`, `MONK`, `BROKEN_ONES`, `DARK_MOON`, `OLD_ORDER`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `THIEF`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`
+`BARD`, `BLADE`, `JESTER`, `SKALD`, `CLERIC`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `FIGHTER`, `BARBARIAN`, `BERSERKER`, `DWARVEN_DEFENDER`, `KENSAI`, `WIZARD_SLAYER`, `MAGE`, `ABJURER`, `CONJURER`, `ENCHANTER`, `ILLUSIONIST`, `INVOKER`, `NECROMANCER`, `TRANSMUTER`, `WILDMAGE`, `MONK`, `DARK_MOON`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `THIEF`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`

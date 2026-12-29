@@ -57,6 +57,9 @@ def md(d, faltam):
               "| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |", "|---|---|---|---|---|---|---|---|"]
         for p in sorted(c["poderes"], key=lambda x: x["nivel"]):
             s.append(f"| {p['nivel']} | {p['nome']} | {p['regra']} | [{EDICOES[p['edicao']]}]({p['fonte']}) | {p['livro']} | {p['conversao']} | {p['motor']} | {p['hoje'].replace('nao', 'não')} |")
+        for titulo, linhas in (("Em aberto", [f"{p['nome']}: {p['em_aberto']}." for p in c["poderes"] if p.get("em_aberto")]), ("Ficou de fora", c.get("fora", []))):
+            if linhas:
+                s += ["", f"**{titulo}:**", *(f"- {x}" for x in linhas)]
     s += ["", "## Sem ficha ainda", "", ", ".join(f"`{x}`" for x in faltam) or "nenhuma", ""]
     return "\n".join(s)
 

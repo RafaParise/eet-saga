@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- 2130: linha no fim da tabela certa, com teste no WeiDU de verdade; fichas da Velha Ordem e dos Alquebrados juntadas (8 de 60)
+- Prova do P302 refeita (cena montada no save, marca na hora da fala); a trava de vagas conta o WeiDU
+- P275: perícia de armadilhas do sacerdote de Mask (2130, em prova); P223 pelas passagens de verdade; 10 quedas da prova fechadas
 - Régua das classes: linha de nome repetido apagava a anterior em 13 tabelas; so o clérigo puro e dominado em todos os níveis
 - P275 e BG1 em 0
 - P319/P322: juiz de dominancia entre classes e kits; clérigo puro e monge dos Alquebrados são os dois dominados em todos os níveis

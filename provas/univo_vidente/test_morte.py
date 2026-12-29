@@ -57,6 +57,23 @@ def test_a_luta_e_o_castigo(uma_vez, duas_vezes):
     assert "DRYAD_TELEPORT" not in v and 'SetGlobal("FC_GLOBAL_IWD_VARIABLE","GLOBAL",-1)' not in v
     passos = [(int(a), int(b)) for a, b in re.findall(r'Global\("UVLUTHX","GLOBAL",(\d)\)(?:(?!END).)*?SetGlobal\("UVLUTHX","GLOBAL",(\d)\)', v, re.S)]
     assert {(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6)} <= set(passos)
+    # preso nao e quem parou: o prazo da tregua recomeca com o tempo parado, com alguem imobilizado ou no Labirinto (28/12)
+    # o WeiDU escreve o prazo pelo nome da GTIMES.IDS (15 = THREE_MINUTES): volta a numero
+    nomes = {n: int(k, 0) for k, n in re.findall(r"^\s*(\w+)\s+(\w+)", arq(uma_vez, "gtimes.ids").decode("latin1"), re.M) if k[0].isdigit()}
+    em_numero = re.sub(r'(SetGlobalTimer\("\w+","\w+",)(\w+)\)', lambda m: f"{m[1]}{nomes.get(m[2], m[2])})", v)
+    blocos = [b.split() for b in re.split(r"\bEND\b", em_numero)]
+    renova = [" ".join(b) for b in blocos if 'SetGlobalTimer("UVLUTHQ","GLOBAL",15)' in b]
+    assert sum('GlobalTimerNotExpired("UVLUTHP","GLOBAL")' in b for b in renova) == 1
+    for k in range(1, 7):
+        assert sum(f"StateCheck(Player{k},STATE_DISABLED)" in b and f"CheckStatGT(Player{k},0,HELD)" in b for b in renova) == 1
+        assert sum(f"!InMyArea(Player{k})" in b and 'GlobalTimerNotExpired("UVLUTHZ","GLOBAL")' in b for b in renova) == 1
+    tregua = v.index('!GlobalTimerNotExpired("UVLUTHQ","GLOBAL")')
+    assert max(v.index(f"!InMyArea(Player{k})") for k in range(1, 7)) < tregua
+    lances = [" ".join(b) for b in blocos if any(x.startswith("SpellRES(") for x in b)]
+    assert len(lances) == 12 and all('GlobalTimerNotExpired("UVLUTHG","GLOBAL")' in b for b in lances)
+    for magia, marca in (("spwi909", 'SetGlobalTimer("UVLUTHP","GLOBAL",45)'), ("spwi813", 'SetGlobalTimer("UVLUTHZ","GLOBAL",130)')):
+        assert [magia in b.lower() for b in lances if marca in b] == [True]
+    assert "UVLUTHP" not in texto(uma_vez, "uvluth1")
     n = texto(uma_vez, "uvnarm")
     assert n.count("ChangeAlignment(") == 3 and n.count("ReputationSet(1)") == 1 and "%" not in re.sub(r"//.*", "", n)
     assert re.search(r"Class\(Player1,FIGHTER\)\s+Level\(Player1,8\)\s+XPGT\(Player1,125000\).*?AddXPObject\(Player1,-125000\)", n, re.S)  # 125 mil no 8o, 250 mil no 9o

@@ -168,7 +168,9 @@ Magias dos Quatro Elementos (ki gasto e efeito; "9" = o que ganha no nível 9):
 | 11 | [Flames of the Phoenix](https://bg3.wiki/wiki/Flames_of_the_Phoenix) | 4 ki; bola de fogo de 8d6 em 4 m, metade se salvar |
 
 ### Ilmater: a fonte para os Alquebrados
-- **Ordem dos Alquebrados (3ª edição):** monges de Ilmater que podem ser também clérigos dele. A regra da ordem é só essa licença de multiclasse, sem poder próprio ([ordens de monges](https://realmshelps.net/faerun/organizations/monasticorders.shtml)); no Icewind Dale 2 é igual ([Monk](https://pbg.bgforge.net/iwd2/character/classes/priests/monk/index.html)).
+- **Ordem dos Alquebrados (3ª edição):** monges de Ilmater que podem ser também clérigos dele. No livro básico a regra é só essa licença de multiclasse ([ordens de monges](https://realmshelps.net/faerun/organizations/monasticorders.shtml)); no Icewind Dale 2 é igual ([Monk](https://pbg.bgforge.net/iwd2/character/classes/priests/monk/index.html)).
+- **Alquebrado, níveis próprios da ordem** (*Champions of Valor*, 3.5, p. 36, lido em [transcrição](https://dndtools.org/classes/broken-one-monk/)): cura pelas mãos no 3, no lugar da mente serena; rastreador no 6, no lugar do talento; localizar criatura no 7, no lugar da cura própria.
+- **Sacerdote de Ilmater da 2ª edição** (*Faiths & Avatars*, lido em [transcrição](https://adnd2e.fandom.com/wiki/Ilmater_(FA))): tira o medo e a dor de dois por dia; *Favor of Ilmater* no 5 e *Endurance of Ilmater* no 7, 1 por dia cada.
 - **Campeão Martirizado de Ilmater** (*Player's Guide to Faerûn*, 3.5, lido em [resumo de fã](https://realmshelps.net/charbuild/classes/prestige/realms/martyrilmater.shtml), não no livro): classe de prestígio de 10 níveis que "luta como o deus dele, desarmado". Exige Leal e Bom e ter morrido em sacrifício.
 
 | Nível da classe | Poder |
@@ -189,8 +191,8 @@ O que o kit tem foi lido na descrição dentro da `_prova-final-q`, em 28/12. A 
 |---|---|---|---|
 | Lua Negra | Punho Congelante (+2 de frio por golpe, 1 turno, 1 por dia a cada 4 níveis); Detectar Ilusão; 1 por dia cada: Cegueira no 1, Embaçar no 3, Toque do Vampiro no 7, Imagem de Espelho no 11. Perde cura e golpe atordoante | Sombra | esconder-se, silêncio e escuridão (3), invisível na penumbra (5), salto entre sombras (6), golpe com salto (11) |
 | Alma do Sol | Raio Solar no 2 (1d8 a cada 2 níveis, até 5d8; mais 6 em morto-vivo); Punhos de Fogo no 5 (+2d6 por golpe); Sol Maior no 8 (escudo de fogo, 1d8+2); Raio Solar da Alma no 13 (raio de 9 m) | nenhuma igual; a mais perto é a dos Quatro Elementos | nada claro: é o kit mais completo dos quatro |
-| Velha Ordem | **nada**: "tem os poderes de todo monge" | Mão Aberta (a escola de luta pura) | rajada que derruba ou empurra (3), +1d4 + Sabedoria por soco e cura de 3 x nível (6), explosão de ki (9) |
-| Alquebrados (Ilmater) | **nada**: "tem os poderes de todo monge" | nenhuma: o BG3 não tem monge do sofrimento | imune a medo, Sofrimento Sagrado e redução de dano, do Campeão Martirizado de Ilmater (acima) |
+| Velha Ordem | **nada**: "tem os poderes de todo monge" | nenhuma: é a ordem da defesa ([Mantos da Velha Ordem](https://gamefaqs.gamespot.com/pc/188666-neverwinter-nights/faqs/24467), Neverwinter Nights) | postura paciente (2), ação livre da 2ª edição (7), cura de 3 x nível (7), santuário (11) |
+| Alquebrados (Ilmater) | **nada**: "tem os poderes de todo monge" | nenhuma: o BG3 não tem monge do sofrimento | cura no 3, Favor e Resistência de Ilmater, imune a medo, Sofrimento Sagrado (acima) |
 
 Velha Ordem e Alquebrados hoje só mudam a tendência permitida: são o mesmo monge com outro nome. São os dois primeiros a tratar. Proposta de ficha: `docs/fichas-monge-rascunho.json`.
 
@@ -201,8 +203,9 @@ Velha Ordem e Alquebrados hoje só mudam a tendência permitida: são o mesmo mo
 - **Dançarino das Sombras:** o salto nas sombras aparece nas três fontes (High-Level Campaigns, 3.5 e o monge da Sombra do BG3). É o poder mais bem sustentado desta lista.
 - **Caçador de Recompensas:** a 2ª edição não dá poder a ele, e o BG3 não tem a classe; a fonte é o Bloodhound da 3.5. O que mais serve a este jogo é o golpe que tira 2 de Força (5), ver invisível (6) e movimento livre (8). A marca de 10 minutos e o rastro não têm uso na saga. As armadilhas são do BG2.
 - **Monge:** `CLASSES.md` mede que ele é fraco até perto do 11 e forte depois. O que ajuda cedo: ação livre no 7 (2ª edição), apara de flecha no 3 e golpe atordoante no 5 (BG3).
-- **Alquebrados:** o Campeão Martirizado é a única fonte achada que une Ilmater e punho. Os três poderes que cabem no kit são imunidade a medo, Sofrimento Sagrado e redução de dano. Os níveis dele são de classe de prestígio: em que nível do monge cada um entra é decisão de desenho. O gatilho de "50 de dano numa rodada" precisa de estudo no motor; aproximação possível, por testar: disparar por vida baixa.
+- **Alquebrados:** a ordem tem regra própria e oficial, e ela já diz o que se perde: a mente serena e a cura do 7. A redução de dano 10 do Campeão Martirizado sai: pela conta do bárbaro do jogo daria 55%.
+- **Velha Ordem:** a primeira proposta (derrubar, bater mais forte) ia contra a história da ordem; refeita como kit de defesa, pago com o Golpe Atordoante.
 - **Ladrão em luta frontal:** debilitar no furtivo (Pathfinder, 4) é o mesmo tipo de poder que o golpe debilitante da 3.5, mais cedo e sem escolher talento.
 
 ## Falta ler
-Ilmater em *Faiths & Avatars* (2ª edição, não está na cópia digital); o *Player's Guide to Faerûn* no original; monge e assassino de *The Scarlet Brotherhood* (não está na cópia digital).
+*Faiths & Avatars*, *Champions of Valor* e *Player's Guide to Faerûn* nos originais (lidos só em transcrição de fã); monge e assassino de *The Scarlet Brotherhood* (não está na cópia digital).

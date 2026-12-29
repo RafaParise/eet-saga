@@ -1468,6 +1468,15 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/estilos_do_livro.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P275, item A.3 (aprovado pelo Rafael): sacerdote que o livro diz ter pericia de ladrao a recebe, se houver kit dele. Na saga so ha o de Mask. Depois do 1800. Confere: pericia_de_mask.py JOGO sai 0.
+BEGIN @1590 DESIGNATED 2130 LABEL ~univo_eet-pericia-de-mask~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_COMPONENT ~univo_eet/univo_eet.tp2~ ~1800~ @3
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ohmask.2da~ AND FILE_EXISTS_IN_GAME ~uvkpemas.spl~ @3
+
+INCLUDE ~univo_eet/lib/pericia_de_mask.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

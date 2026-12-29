@@ -2,7 +2,8 @@
 """provar_protagonista.py - P302, em partida, numa COPIA com o componente 2060: quem puxa conversa com a equipe passa pelo outro, que esta perto, e fala com o protagonista, que esta longe.
 
 Uma pessoa REAL por campanha (roteiro, conversa e lugar do jogo) e tres situacoes de borda com a mesma pessoa do BG1: protagonista invisivel, dormindo, e num canto sem caminho.
-O protagonista chega primeiro, longe e sem ser visto; o outro chega depois, ao lado da pessoa. Quem recebeu a conversa ganha uma marca (LastTalkedToBy), lida no save.
+O save ja nasce com o protagonista longe, o outro ao lado da pessoa, e o sono ou a invisibilidade na ficha: montar a cena com a partida andando deixava a conversa sair antes dela (28/12).
+Quem recebeu a conversa ganha a marca (LastTalkedToBy) no instante em que ela abre, pela mao do outro: perguntar depois falhava com quem fala e vai embora. A marca e lida no save.
 Uso: ~/.cache/eet-vaga.sh python3 -u ferramentas/provar_protagonista.py COPIA DESTINO --base SAVE --equipe SAVE [--casos bg1,semcaminho] [--so-comparar]     (~1 min por caso)
 Saida 0 = em todos a conversa aconteceu e com quem devia; 1 = com a pessoa errada, ou ninguem falou; 2 = alguma partida nao acabou. Sem o 2060 os de campanha tem de sair ERRO.
 """
@@ -19,24 +20,37 @@ import prova_rapida as p  # noqa: E402
 import provar_magias_novas as pn  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_volta as v  # noqa: E402
+from equipe_padrao import efeito as efeito_da_ficha  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 E = r.eval_
 # caso: (area, ficha, quem tem de receber a conversa). "um dos dois" = o que importa e nao ficar presa
-CASOS = {"bg1": ("BG0123", "RAHVIN", "protagonista"), "sod": ("BD5100", "BDFERRUS", "protagonista"), "iwd1": ("IW4100", "41INGRAT", "protagonista"), "iwd2": ("ID4004", "MWATER", "protagonista"),
+CASOS = {"bg1": ("BG0123", "RAHVIN", "protagonista"), "sod": ("BD5100", "BDFERRUS", "protagonista"), "iwd1": ("IW1000", "10BROGAN", "protagonista"), "iwd2": ("ID4004", "MWATER", "protagonista"),
          "bg2": ("AR1100", "VALRAN01", "protagonista"), "tob": ("AR5006", "SARVAM01", "protagonista"), "bp2": ("OH4100", "OHRHGUA1", "protagonista"),
          "invisivel": ("BG0123", "RAHVIN", "um dos dois"), "dormindo": ("BG0123", "RAHVIN", "outro"), "semcaminho": ("BG0123", "RAHVIN", "um dos dois")}
 PERTO, LONGE = 7, 32  # casas do mapa de busca (16x12), pelo caminho
 FALA = """
-uvPrimeira = true
+uvPrimeira, uvDito, uvSalvo, uvFim = true, 0, false, false
 function uvFala()
   local t = Infinity_GetClockTicks()
-  if uvPrimeira then uvPrimeira = false uvDito = t + 3500 uvLog('falou.') return '' end
+  if uvPrimeira or t - uvDito > 2500 then
+    uvA('ActionOverride(Player2,GiveItemCreate("uvmarca",LastTalkedToBy("' .. uvNomes[Infinity_GetINIValue('Program Options', 'UVPARTE', 0) + 1] .. '"),1,0,0))')
+    uvDito = t + (uvPrimeira and 3500 or 0)
+    if uvPrimeira then uvPrimeira = false uvLog('falou.') end
+    return ''
+  end
   if t - uvDito < 700 then return '' end
   uvDito = t
   local n = #worldPlayerDialogChoices
   if n > 0 then worldScreen:OnDialogReplyClick(worldPlayerDialogChoices[n].marker) else worldScreen:StepDialog() end
   return ''
+end
+function uvGrava(ja)
+  if uvSalvo then
+    if not uvFim then uvFim = true uvLog('fim') end
+  elseif ja or (not uvPrimeira and Infinity_GetClockTicks() - uvDito > 2500) then
+    uvSalvo = true uvA('SaveGame(1)')
+  end
 end
 """
 
@@ -75,42 +89,41 @@ def pessoa_da_area(d, ficha):
     raise ValueError(f"{ficha} nao esta na area")
 
 
-def sono(magia):
-    """a Invisibilidade do jogo com o efeito trocado por sono (39), 5 minutos: um golpe certo, sem salvamento"""
-    b = bytearray(magia)
-    o, = struct.unpack_from("<I", b, 0x6A)
-    for z in range(o, len(b) - 47, 48):
-        op, = struct.unpack_from("<H", b, z)
-        if op == 20:
-            struct.pack_into("<H", b, z, 39)
-            struct.pack_into("<II", b, z + 4, 0, 0)
-            struct.pack_into("<I", b, z + 14, 300)
-        else:
-            struct.pack_into("<H", b, z, 0xFFFF & 139)
-            b[z + 18:z + 20] = bytes(2)  # nunca acontece
-    return bytes(b)
-
-
-def comeca_em(gam, area, onde):
-    """o save com a equipe toda ja na area, naquele ponto: viajar no meio deixa a camera na area antiga, e olhar para quem saiu dela derruba o jogo (28/12, 10 de 10)"""
+def comeca_em(gam, area, lugares_de, efeito=None):
+    """o save com cada um da equipe ja na area, no seu ponto ({lugar na equipe: ponto}), e o efeito (opcode) para sempre na ficha do protagonista. Viajar no meio deixa a camera na area antiga, e olhar para quem saiu dela derruba o jogo (28/12, 10 de 10)"""
     b = bytearray(gam)
     for z in (0x40, 0x58):
         b[z:z + 8] = area.encode().ljust(8, b"\0")
     o, n = struct.unpack_from("<II", b, 0x20)
     for z in range(o, o + 352 * n, 352):
+        lugar, c, t = struct.unpack_from("<HII", b, z + 2)
+        x, y = lugares_de[lugar]
         b[z + 0x18:z + 0x20] = area.encode().ljust(8, b"\0")
-        struct.pack_into("<HHHH", b, z + 0x20, *onde, max(0, onde[0] - 640), max(0, onde[1] - 360))
+        struct.pack_into("<HHHH", b, z + 0x20, x, y, max(0, x - 640), max(0, y - 360))
+        if efeito and lugar == 0:
+            f = com_efeito(bytes(b[c:c + t]), efeito)
+            struct.pack_into("<II", b, z + 4, len(b), len(f))
+            b += f
     return bytes(b)
 
 
-def fases(caso, nome, longe, perto):
-    olha = lambda onde: E(f"MoveViewPoint([{onde[0]}.{onde[1]}],INSTANT)")  # noqa: E731
-    marca = E(f'ActionOverride("{nome}",GiveItemCreate("uvmarca",LastTalkedToBy(Myself),1,0,0))')
-    feito = {"invisivel": [(2500, E('ActionOverride(Player1,ReallyForceSpellRES("SPWI206",Player1))'))], "dormindo": [(2500, E('ActionOverride(Player1,ReallyForceSpellRES("uvsono",Player1))'))]}.get(caso, [])
+def com_efeito(ficha, op):
+    """a ficha com mais um efeito, permanente. A lista inteira vai para o fim: as outras partes ficam onde estavam"""
+    if ficha[0x33] != 1:
+        raise ValueError("ficha com efeitos do formato antigo")
+    o, n = struct.unpack_from("<II", ficha, 0x2C4)
+    f = bytearray(ficha) + ficha[o:o + 264 * n] + efeito_da_ficha(op)
+    struct.pack_into("<II", f, 0x2C4, len(ficha), n + 1)
+    return bytes(f)
+
+
+EFEITO = {"dormindo": 39, "invisivel": 20}
+
+
+def fases(nome, perto):
     # vida minima 1 nos tres: o bando do Rahvin matou a equipe antes do fim (28/12) e a partida acabou no video da derrota
-    vive = " ".join(E(f"ActionOverride(Player1,ApplySpellRES(\"UVRVIVE\",{q}))") for q in ("Player1", "Player2", f'"{nome}"'))
-    return [(1500, olha(longe) + " " + vive), *feito, (500, "uvLog('chegou.')"), (500, E(f'ActionOverride(Player2,JumpToPoint([{perto[0]}.{perto[1]}]))') + " " + olha(perto)),
-            (30000, "uvLog('espera.')"), (2500, marca), (4000, E("SaveGame(1)")), (500, "uvLog('fim')")]
+    vive = " ".join(E(f"ActionOverride(Player2,ApplySpellRES(\"UVRVIVE\",{q}))") for q in ("Player1", "Player2", f'"{nome}"'))
+    return [(1500, E(f"MoveViewPoint([{perto[0]}.{perto[1]}],INSTANT)") + " " + vive), (500, "uvLog('chegou.')"), *[(3000, "uvGrava()")] * 12, (4000, "uvGrava(true)"), (500, "uvGrava(true)")]
 
 
 PASSOS = "log:UVREF.chegou[.] foto:chegou log:UVREF.falou[.] espera:0.5 foto:conversa log:UVREF.fim foto:fim saves:s0,0"
@@ -147,8 +160,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     a.copia, casos = a.copia.resolve(), a.casos.split(",")
     if not a.so_comparar:
-        l, fs, onde_de, postos = Leitor(a.copia), {}, {}, {"uvmarca.itm": None, "uvsono.spl": None, "uvrvive.spl": None}
-        postos["uvmarca.itm"], postos["uvsono.spl"] = l.ler("misc07", "itm"), sono(l.ler("spwi206", "spl"))
+        l, fs, onde_de, nomes, postos = Leitor(a.copia), {}, {}, [], {}
+        postos["uvmarca.itm"] = l.ler("misc07", "itm")
         sys.path.insert(1, str(Path.home() / "Projetos/univo-core/entregas-eet"))
         from medir_regras_combate import magias  # noqa: PLC0415
         postos["uvrvive.spl"] = magias()["UVRVIVE"]
@@ -164,7 +177,8 @@ def main(argv=None):
             if not onde:
                 sys.exit(f"{c}: a area {area} nao tem lugar para a prova")
             print(f"{c}: {ficha} em {area} {pessoa_da_area(d, ficha)}, protagonista {onde[0]}, outro {onde[1]}")
-            fs[c], onde_de[c] = fases(c, nome, *onde), (area, onde[0])
+            fs[c], onde_de[c] = fases(nome, onde[1]), (area, dict(enumerate(onde)), EFEITO.get(c))
+            nomes.append(nome)
         bases = {}
         for c, lugar in onde_de.items():
             bases[c] = a.destino / f"base-{c}"
@@ -176,7 +190,7 @@ def main(argv=None):
         try:
             for n, b in postos.items():
                 (a.copia / "override" / n).write_bytes(b)
-            for c, linhas in p.rodar(a.copia, a.destino, fs, dict.fromkeys(fs, PASSOS), base=bases, juntos=1, ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, extra=FALA).items():
+            for c, linhas in p.rodar(a.copia, a.destino, fs, dict.fromkeys(fs, PASSOS), base=bases, juntos=1, ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, extra=f"uvNomes = {{{', '.join(map(repr, nomes))}}}" + FALA).items():
                 print(*(f"{c}: {x[:200]}" for x in linhas if x.startswith(("ERRO", "nao"))), sep="\n", end="")
         finally:
             for n, b in antes.items():

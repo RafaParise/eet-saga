@@ -13,6 +13,11 @@ def test_julga_cada_caso():
     assert m.julgar("uma", {"antes": ficha(), "depois": bom | {"itens": {"UVCARTA2", m.DO_VALE}}}, log) == [f"{m.DO_VALE} ficou com a equipe"]
     assert m.julgar("para", {"antes": ficha(), "depois": ficha(globais={"uvluthj": 2})}, log) == []
     assert m.julgar("para", {"antes": ficha(), "depois": ficha(globais={"uvluthx": 3, "uvluthj": 1})}, log)
+    assert m.julgar("nunca", {"antes": ficha(), "depois": bom | {"globais": {"uvluthm": 9, "uvluthj": 2}}}, log) == ["a pagina 'Baixei a arma' entrou, e ninguem parou"]
+    calmo, olhou = {"antes": ficha(), "depois": ficha(globais={"uvluthj": 2})}, log + " UVREF PRAZO 3 1" * 4 + " UVREF presos. UVREF PRAZO 0 2"
+    assert m.julgar("presos", calmo, olhou) == []
+    assert "Labirinto" in m.julgar("presos", calmo, log + " UVREF PRAZO 3 1" * 3 + " UVREF PRAZO 0 2 UVREF presos.")[0]
+    assert m.julgar("presos", calmo, log + " UVREF presos.")[0].startswith("SEM PROVA")
     assert m.julgar("moco", {}, log + " UVREF fim de jogo 1") == [] and m.julgar("moco", {}, log + " UVREF fim de jogo 0")
     assert m.julgar("nunca", {}, "")[0].startswith("SEM PROVA")
 

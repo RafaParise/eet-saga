@@ -1,0 +1,35 @@
+// pericia_de_mask.tph - P275 (28/12/2026): o demarca de Mask tem pericias de ladrao (Faiths & Avatars, secao de Mask, lido em citacao de forum): 20 pontos por nivel, no maximo 15 numa so.
+// Aqui os 15 vao para achar e desarmar armadilhas, ate os 95% do Player's Handbook: 15 nos niveis 1 a 6 e 5 no 7. Os outros 5 nao entram: esconder, punga e fechadura nao tem botao para clerigo no motor.
+// A magia nasce da do proprio kit (uvkpemas, +5 em tres pericias), que ja tem alvo, tempo e escola certos.
+OUTER_FOR (uv_v = 5; uv_v <= 15; uv_v += 10) BEGIN
+  COPY_EXISTING ~uvkpemas.spl~ ~override/uvpmas%uv_v%.spl~
+    LPF DELETE_SPELL_EFFECT INT_VAR opcode_to_delete = "-1" END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 91 target = 1 parameter1 = uv_v parameter2 = 0 timing = 9 resist_dispel = 2 probability1 = 100 END
+END
+COPY_EXISTING ~ohmask.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  PATCH_IF uv_col != 51 BEGIN PATCH_FAIL ~pericia_de_mask: ohmask.2da com %uv_col% colunas, esperava 51~ END
+  SPRINT uv_linha ~UVPMAS~
+  FOR (uv_n = 1; uv_n < uv_col; ++uv_n) BEGIN
+    PATCH_IF uv_n < 7 BEGIN SPRINT uv_linha ~%uv_linha% AP_UVPMAS15~ END
+    ELSE PATCH_IF uv_n = 7 BEGIN SPRINT uv_linha ~%uv_linha% AP_UVPMAS5~ END
+    ELSE BEGIN SPRINT uv_linha ~%uv_linha% ****~ END
+  END
+  COUNT_2DA_ROWS uv_col uv_lin
+  INSERT_2DA_ROW uv_lin uv_col ~%uv_linha%~  // no fim: linha alem da ultima reprova a instalacao
+BUT_ONLY
+OUTER_SET uv_ref = 0 - 1
+COPY_EXISTING - ~kitlist.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  COUNT_2DA_ROWS uv_col uv_lin
+  FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 1 uv_col uv_nome
+    PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~OHMASK~ BEGIN READ_2DA_ENTRY uv_i 4 uv_col uv_ref END
+  END
+ACTION_IF uv_ref <= 0 BEGIN FAIL ~pericia_de_mask: kitlist.2da sem a descricao do OHMASK~ END
+ACTION_GET_STRREF uv_ref uv_antes
+OUTER_SPRINT uv_nova @1591
+OUTER_SPRINT uv_velha ~Mover-se em Silêncio e Punga.~
+OUTER_PATCH_SAVE uv_depois ~%uv_antes%~ BEGIN REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~%uv_velha%~ ~%uv_velha%%WNL%%uv_nova%~ END
+ACTION_IF ~%uv_depois%~ STRING_EQUAL ~%uv_antes%~ BEGIN FAIL ~pericia_de_mask: a descricao do kit mudou, sem a linha das pericias~ END
+STRING_SET_EVALUATE uv_ref ~%uv_depois%~

@@ -44,7 +44,7 @@ PROVAS = {
     "cais": ("P59 P65", 7, True, "provar_cais.py", []),
     "athkatla-sem-1281": ("P70 P65", 7, True, "provar_cais.py", ["--sem-1281"]),
     **{f"hjollder-{c}": ("P63 P67", 3, True, "provar_vitoria_hjollder.py", ["--mod", "--caso", c]) for c in ("novo", "conhecido", "meio", "fim")},
-    **{f"morte-{c}": ("P65", 3, True, "provar_morte_luth.py", ["--caso", c]) for c in ("para", "nunca", "uma", "moco")},
+    **{f"morte-{c}": ("P65", 3, True, "provar_morte_luth.py", ["--caso", c]) for c in ("para", "presos", "nunca", "uma", "moco")},
 }
 
 
