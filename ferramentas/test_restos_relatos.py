@@ -1,5 +1,6 @@
 """restos_relatos.tph (1630) instalado uma e duas vezes num jogo de rascunho com os arquivos da saga: o conferidor sai de 9 defeitos para 0, e a regra do diario roda em Lua"""
 import shutil
+import struct
 import subprocess
 from pathlib import Path
 
@@ -50,3 +51,19 @@ def test_instala_e_confere(tmp_path):
     assert saidas[0] == saidas[1]
     a, b = menu.splitlines(), saidas[0]["ui.menu"].splitlines()
     assert len(a) - len(b) == 2 and sum(x not in a for x in b) == 1  # tres linhas viram uma; o resto da tela fica igual
+
+
+def arma(marca, ao_vestir=b""):
+    h = bytearray(56)
+    h[0] = 2
+    struct.pack_into("<I", h, 0x26, marca)
+    b = bytearray(0x72)
+    struct.pack_into("<IHIHH", b, 0x64, 0x72, 1, 0x72 + 56, 0, len(ao_vestir) // 48)
+    return bytes(b + h) + ao_vestir
+
+
+def test_forca_do_arremesso_pela_marca_ou_pelo_vigia():
+    vigia = struct.pack("<H18x8s20x", 272, b"UVFLVQ")
+    outro = struct.pack("<H18x8s20x", 272, b"OUTRO")
+    assert not t.sem_forca(arma(1)) and not t.sem_forca(arma(8, vigia))
+    assert t.sem_forca(arma(8)) == [0] and t.sem_forca(arma(8, outro)) == [0]

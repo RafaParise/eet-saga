@@ -42,6 +42,7 @@ ANEL, BRACO = {1: None, 10: "RING06", 20: "RING07", 30: "RING07"}, {1: None, 10:
 NO_CORPO, NO_ESCUDO, NAS_MAOS, NO_ANEL = 1, 2, 3, 4  # ordem dos lugares na ficha: elmo, corpo, escudo, maos, anel
 FORMA = ((13, "UVSS02"), (1, "UVSS01"))
 LUTA = 26000
+MEIO_DA_CENA = "1155.700"
 LE = (("A", "NUMBEROFATTACKS", range(11), 0), ("C", "ARMORCLASS", range(-30, 21), 40), ("R", "RESISTSLASHING", range(0, 101), 1))
 
 
@@ -163,7 +164,8 @@ def fases(E, cria, letra, nivel, poderes, gente):
     forma = [f'ActionOverride("{n}",ApplySpellRES("{next(s for k, s in FORMA if nivel >= k)}",Myself))' for n, g in zip(nomes, gente) if g[2] == "SHAPESHIFTER"]
     luta = [f'ActionOverride("{n}",Attack("uv{letra}c{n[4:]}"))' for n in nomes]
     le = "".join(f"uvLog('num{g} '" + "".join(f"..Infinity_GetScriptVarInt('UVN{g}{i:02}')..' '" for i in range(len(nomes))) + "..'.') " for g, *_ in LE)
-    return [*antes, *junto(kits), (3000 + 200 * max(map(len, poderes.values()), default=0), "uvLog('kits')"), *junto(forma), *junto([f'ActionOverride("{n}",SelectWeaponAbility(SLOT_WEAPON0,0))' for n, g in zip(nomes, gente) if g[3]]), (5000, "uvLog('prontos')"),
+    heroi = (1500, E(f"ActionOverride(Player1,JumpToPoint([{MEIO_DA_CENA}]))"))  # longe do heroi o jogo atende menos quem nao e da equipe: a vaga 12 dava 1 golpe em 26 s (29/12/2026)
+    return [*antes, heroi, *junto(kits), (3000 + 200 * max(map(len, poderes.values()), default=0), "uvLog('kits')"), *junto(forma), *junto([f'ActionOverride("{n}",SelectWeaponAbility(SLOT_WEAPON0,0))' for n, g in zip(nomes, gente) if g[3]]), (5000, "uvLog('prontos')"),
             *junto(luta), (LUTA, "uvLog('lutam')"), (100, le), (1200, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), fim]
 
 

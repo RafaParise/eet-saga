@@ -464,7 +464,7 @@ Ainda sem lugar nas seções acima.
 - P340 🔨 Item quebrado de tão forte (exemplo dele: arco de deus) reformulado para ficar equilibrado, como tudo no jogo
 - P341 📋 Lei nova do projeto (29/12/2026): jogo equilibrado de forma geral; nenhum item, arma, classe, raça, magia ou estilo melhor que os outros nem obrigatório para a equipe de 6 mais poderosa; pode misturar regras novas (5ª edição, Baldur's Gate 3), sempre de fonte oficial
 - P342 🔨 Especialista em besta e especialista em funda tão bons quanto o especialista em arco: hoje o arco é obrigatório numa equipe forte (exemplo dele; vale para toda arma de longe, arremesso inclusive)
-- P343 📋 Lançamento de feitiço refeito com base no Icewind Dale: cada magia mantém a animação da escola dela (exemplo dele: os orbes roxos da Bola de Fogo), misturada com o elemento, a cor ou uma referência do poder que vai sair (na Bola de Fogo, os mesmos orbes misturados em fogo), como quem abre um portal para a dimensão de onde a magia vem
+- P343 🔨 Lançamento de feitiço refeito com base no Icewind Dale: cada magia mantém a animação da escola dela (exemplo dele: os orbes roxos da Bola de Fogo), misturada com o elemento, a cor ou uma referência do poder que vai sair (na Bola de Fogo, os mesmos orbes misturados em fogo), como quem abre um portal para a dimensão de onde a magia vem
 - P344 📋 Animações das próprias magias (projétil, explosão, área, aura e efeito em quem recebe) refeitas e melhoradas com base nas do Icewind Dale, em todos os feitiços
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
@@ -513,7 +513,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 344 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 181 componentes, um a um |
 
-Em números: 712 programas em Python e 2627 testes automáticos.
+Em números: 714 programas em Python e 2640 testes automáticos.
 
 ## Como o trabalho é conferido
 

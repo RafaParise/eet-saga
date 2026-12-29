@@ -4,6 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P343: tabela dos elementos revista nome a nome (decisões escritas, título igual com elemento igual)
+- 2290 parte 1c: contra cada dano vale a maior (Barreiras, Resistir, Proteções), com as cópias; 253 de 253 em partida
+- Pedidos: P343 em andamento, provado numa copia
+- P343 com a primeira tabela
+- Leva 9 fechada: restos_relatos conhece o vigia da Força (2280); armas de longe medidas de novo
+- P309: conta refeita com o tesouro sorteado
+- P343: o elemento das 1.674 magias e poderes com brilho de escola, tirado dos efeitos (primeira tabela)
 - Conferidor do 2190: as cópias das magias de fogo e frio seguem o 2290, que as confere
 - P343 provado em partida: o fogo sai por cima dos orbes da escola (efeito 140 na conjuração, no começo da tabela)
 - P343: como o motor desenha a conjuração e o gerador do elemento por cima do brilho da escola (amostra em fogo)
@@ -46,7 +53,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 2230: a aura da salamandra (iwin996), que o 2260 consertou, ganha nome e ícone; sem isso a leva 6c parou
 - 2260 novo; leva 6c rodando
 - O conferidor do 2190 trata o 318 e o 324 como um
-- 2260: três poderes que não faziam nada (aura da salamandra, flecha de fogo do Olho da Aguia, Integridade do Corpo dos monges do Vale), antes do 2230, que descreve o que o poder faz; leitura poderes-vazios
+- 2260: três poderes que não faziam nada (aura da salamandra, flecha de fogo do Olho da Águia, Integridade do Corpo dos monges do Vale), antes do 2230, que descreve o que o poder faz; leitura poderes-vazios
 - 2230: a aura da salamandra de fogo do Icewind Dale 2 volta a queimar (faltava IWIN996X.eff); leitura eff-repetido na bateria
 - Fontes de sacerdotes e dominios a conferir
 - 2190: bicho copiado leva a marca de dificuldade do nível novo (76 fichas); feiticos_iguais conhece os poderes do 2230

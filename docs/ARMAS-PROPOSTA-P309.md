@@ -32,3 +32,13 @@ Simulado: Dragonspear e os dois Icewind Dale ficam sem ninguém abaixo. No BG1 (
 - "Alcança" = citado por área, criatura, conversa, roteiro ou loja, sem partida.
 
 **Decisão do Rafael:** a lista serve? Se sim, vira componente.
+
+## Revisão de 29/12/2026: com o tesouro sorteado (`balanco_armas.py --piso --sorteio`, na leva 9)
+Os baús dos dois Icewind Dale sorteiam UMA arma da linha: é sorte, não garantia, mas a conta anterior a ignorava. Fora deles nada muda.
+
+| Jogo | Abaixo do piso sem o sorteio | Com o sorteio |
+|---|---|---|
+| Icewind Dale 1 | curta 6,5 e cajado 6,8 (piso 7,0) | cajado 7,0 (piso 7,2) |
+| Icewind Dale 2 | katana 4,6; maça 7,1; curta 7,1; clava 7,2 (piso 7,3) | katana 4,6 (piso 7,9) |
+
+Os itens propostos para curta (IWD1 e IWD2), maça e clava (IWD2) passam a ser opcionais: só entram se a garantia, e não a sorte, for o critério. Katana no IWD2 e cajado no IWD1 continuam faltando.

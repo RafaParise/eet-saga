@@ -88,3 +88,9 @@ def test_cada_um_recebe_o_kit_do_seu_grupo():
     for i, g in enumerate(z.ILMATER):
         assert (f'ActionOverride("uvfa{i:02}",AddKit({g[2]}))' in x) == bool(g[2])
     assert "SHAPESHIFTER" not in x and 'ActionOverride("uvfa03",ApplySpellRES("UVIM07A",Myself))' in x
+
+
+def test_o_heroi_vai_ao_meio_antes_da_luta():
+    x = [y for _, y in z.fases(lambda y: y, [("uvfa00", (1, 1)), ("uvfc00", (1, 2))], "f", 1, {}, z.ILMATER[:1])]
+    salto, luta = (next(i for i, y in enumerate(x) if q in y) for q in ("JumpToPoint", "Attack("))
+    assert z.MEIO_DA_CENA in x[salto] and salto < luta

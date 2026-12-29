@@ -9,8 +9,10 @@ SCAR = b'GlobalGT("TalkedToScar","GLOBAL",0)'
 
 
 def sem_forca(b):
-    """arremesso (tipo 2) sem nenhuma das marcas que somam a forca ao dano (CGameSprite::Damage testa 1 e 4)"""
-    o, n = struct.unpack_from("<IH", b, 0x64)
+    """arremesso (tipo 2) sem nada que some a forca ao dano: nem as marcas do motor (CGameSprite::Damage testa 1 e 4), nem o vigia do 2280 (efeito 272 UVFLVD ou UVFLVQ ao vestir), que troca a marca pela forca com limite"""
+    o, n, e, i, q = struct.unpack_from("<IHIHH", b, 0x64)
+    if any(b[p:p + 2] == b"\x10\1" and b[p + 20:p + 28].rstrip(b"\0").lower() in (b"uvflvd", b"uvflvq") for p in range(e + 48 * i, e + 48 * (i + q), 48)):
+        return []
     return [i for i in range(n) if b[o + 56 * i] == 2 and not struct.unpack_from("<I", b, o + 56 * i + 0x26)[0] & 5]
 
 

@@ -1,4 +1,4 @@
-"""2290 com WeiDU de verdade, num jogo de mentira: as quatro barreiras ganham o fogo e o frio magicos, nada mais muda e instalar de novo da no mesmo."""
+"""2290 com WeiDU de verdade, num jogo de mentira: fogo e frio, comuns e magicos, nunca passam de 100, nada mais muda e instalar de novo da no mesmo."""
 import shutil
 import struct
 import subprocess
@@ -11,12 +11,22 @@ from lojas_itens import Leitor
 
 COPIA = Path.home() / "Jogos/_prova-virtude"
 LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/magias_que_valem.tph"
-FICA = ("sppr210", "spwi304")
+COPIAS = ("uvba05bn", "uvba05a4", "uvba05dg", "dwsp306", "dwsw319", "dwsw320")
+FICA = ("spwi304", "uvpm04fi", "uvmg05z", "uvba05az")  # nada com isso, ou so citam as oito
+PARTES = {"uvref30", "uvref84", "uvref28", "uvref85", "uvrrfo", "uvrrfr", "uvrmfo", "uvrmfr", "uvrpfo", "uvrpfr"}
 
 
-@pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
-def test_instala_duas_vezes_e_so_mexe_no_que_deve(tmp_path):
-    t, l = tmp_path, Leitor(COPIA)
+def instalar(t, k):
+    r = subprocess.run(["weidu", "m/m.tp2", "--force-install", k, "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view"],
+                       cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=300)
+    assert r.returncode == 0 and "ERROR" not in r.stdout, r.stdout[-2500:]
+
+
+@pytest.fixture(scope="module")
+def jogo(tmp_path_factory):
+    if not (COPIA / "chitin.key").exists():
+        pytest.skip("precisa do jogo")
+    t, l = tmp_path_factory.mktemp("j"), Leitor(COPIA)
     for d in ("override", "lang/pt_BR", "m/lib", "data"):
         (t / d).mkdir(parents=True)
     k = bytearray((COPIA / "chitin.key").read_bytes()[:24])
@@ -24,54 +34,69 @@ def test_instala_duas_vezes_e_so_mexe_no_que_deve(tmp_path):
     (t / "chitin.key").write_bytes(k)
     shutil.copy(COPIA / "lang/pt_BR/dialog.tlk", t / "lang/pt_BR/dialog.tlk")
     (t / "lang/en_US").symlink_to("pt_BR")
-    if c.faltas(COPIA) == []:
+    if l.ler("uvref30", "spl"):
         pytest.skip("a copia ja tem o 2290")
-    for n in (*c.BARREIRAS, *FICA):
+    for n in (*c.VALE, *COPIAS, *FICA):
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
-    antes = {p.name: p.read_bytes() for p in (t / "override").iterdir()}
-    assert len(c.faltas(t)) > 200  # 4 magias, 30 niveis, 2 efeitos
     shutil.copy(LIB, t / "m/lib")
     inc = "INCLUDE ~m/lib/magias_que_valem.tph~\n"
     (t / "m/m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)
     (t / "WeiDU.log").touch()
-    voltas = []
+    foto = lambda: {p.name.lower(): p.read_bytes() for p in (t / "override").iterdir()} | {"tlk": (t / "lang/pt_BR/dialog.tlk").read_bytes()}  # noqa: E731
+    voltas, antes = [foto()], len(c.faltas(t))
     for k in ("0", "1"):
-        r = subprocess.run(["weidu", "m/m.tp2", "--force-install", k, "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view"],
-                           cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=300)
-        assert r.returncode == 0 and "ERROR" not in r.stdout, r.stdout[-1500:]
-        assert c.faltas(t) == []
-        voltas.append({p.name: p.read_bytes() for p in (t / "override").iterdir()} | {"tlk": (t / "lang/pt_BR/dialog.tlk").read_bytes()})
-    assert voltas[0] == voltas[1]
-    assert {n for n in antes if voltas[0][n] != antes[n]} == {f"{n}.spl" for n in c.BARREIRAS}
-    for n in c.BARREIRAS:  # os efeitos de antes seguem todos, na mesma ordem
-        a, d = (c.niveis(x[f"{n}.spl"]) for x in (antes, voltas[0]))
-        assert a == [[e for e in h if c.op(e) not in (84, 85) and c.op(e) != 206 and c.tiradas([e]) not in ([c.GEMEA[n]], ["sppr210"])] for h in d]
+        instalar(t, k)
+        voltas.append(foto())
+    return t, voltas, antes
 
 
-def magia(efeitos):
-    d = bytearray(0x72)
-    struct.pack_into("<IHI", d, 0x64, 0x72, 1, 0x72 + 40)
-    h = bytearray(40)
-    struct.pack_into("<HH", h, 0x1E, len(efeitos), 0)
-    return bytes(d + h) + b"".join(struct.pack("<HBBii", o, 1, 0, v, 0) + struct.pack("<I", p) + bytes(32) for o, v, p in efeitos)
+def test_conserta_tudo_e_o_conferidor_acusava_antes(jogo):
+    t, _, antes = jogo
+    assert antes > 200 and c.faltas(t) == []
 
 
-def test_o_conferidor_reprova_cada_defeito():
-    certo = [(30, 20, 60), (84, 20, 60), (28, 20, 60), (85, 20, 60)]
-    assert c.da_barreira(magia(certo), 20) == []
-    assert c.da_barreira(magia([certo[0], certo[2]]), 20)
-    assert c.da_barreira(magia(certo + certo[1:2]), 20)
-    assert c.da_barreira(magia([certo[0], (84, 75, 60), *certo[2:]]), 20)
-    assert c.da_barreira(magia([*certo[:3], (85, 20, 6)]), 20)
-    assert c.da_barreira(magia(certo), 20, ("sppr223", "spwi232"))
-    assert c.da_barreira(magia(certo), 20, (), ("sppr210",))
-    assert c.da_barreira(magia([*certo, (206, 0, 60)]), 20) and c.da_barreira(magia([*certo, (206, 0, 6)]), 20, (), ("",))
-    assert c.da_barreira(magia([*certo, (206, 0, 60)]), 20, (), ("",)) == []
-    assert c.da_barreira(magia(certo), 75) and c.da_barreira(magia([]), 20)
+def test_as_copias_entram_na_familia(jogo):
+    assert set(c.familia(Leitor(jogo[0]))) == {*c.VALE, *COPIAS}
+
+
+def test_instalar_de_novo_da_no_mesmo_e_so_mexe_no_que_deve(jogo):
+    _, (antes, uma, duas), _ = jogo
+    assert uma == duas
+    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES)} | {"tlk"}
+
+
+def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
+    _, (antes, uma, _), _ = jogo
+    limpa = lambda es: [e for e in es if c.op(e) not in (*c.KINDS, 326, 206, 321)]  # noqa: E731
+    for n in (*c.VALE, *COPIAS):
+        a, d = (c.cab(x[f"{n}.spl"]) for x in (antes, uma))
+        assert [(k, limpa(es)) for k, es in a] == [(k, limpa(es)) for k, es in d]
+        for _, es in d:  # tirar vem antes de tudo, senao a magia levaria embora o que acabou de lancar
+            ops = [c.op(e) for e in es]
+            assert ops[:ops.count(321)] == [321] * ops.count(321)
+            assert all(e[12] == 1 for e in es if c.op(e) == 326)
+
+
+def test_sem_uma_trava_o_conferidor_reprova(jogo):
+    """tira uma trava de cada vez (321, 206 ou 326): o conferidor tem de acusar todas"""
+    arq = {n[:-4]: b for n, b in jogo[1][1].items() if n.endswith(".spl")}
+    base = c.familia(Leitor(jogo[0]))
+    assert c.numeros(lambda n: arq.get(n, b""), base) == []
+    sem, vistas = [], 0
+    for n in (*c.VALE, *sorted(PARTES)):
+        d = arq[n]
+        o, q, f = struct.unpack_from("<IHI", d, 0x64)
+        qe, ie = struct.unpack_from("<HH", d, o + 40 * (q - 1) + 0x1E)
+        for z in range(f + 48 * ie, f + 48 * (ie + qe), 48):
+            e = d[z:z + 48]
+            if c.op(e) in (206, 321, 326) and c.res(e).startswith("uvr"):
+                b = d[:z + 20] + b"uvnada\0\0" + d[z + 28:]
+                vistas += 1
+                if not c.numeros(lambda x: b if x == n else arq.get(x, b""), base):
+                    sem.append((n, c.op(e), c.res(e)))
+    assert vistas > 32 and sem == []
 
 
 @pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
-def test_a_lista_do_que_a_barreira_cobre_sai_do_jogo():
-    l = Leitor(COPIA)
-    assert c.so_fogo_e_frio(l) == {"sppr210": 50, "sppr223": 20, "spwi232": 20, "sppr306": 100, "spwi319": 100, "spwi320": 100}
-    assert c.cobertas(l) == c.COBRE
+def test_a_lista_das_que_so_dao_fogo_e_frio_sai_do_jogo():
+    assert c.so_fogo_e_frio(Leitor(COPIA)) == {n: max(v) for n, v in c.VALE.items() if n not in c.FORTE}
