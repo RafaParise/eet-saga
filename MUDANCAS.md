@@ -2,6 +2,11 @@
 
 Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` seguido de número é o pedido em [PEDIDOS.md](PEDIDOS.md).
 
+## 29/12/2026
+
+- P302 certo nos dez casos (nome de roteiro pela area); P289 reaberto
+- P289: item do Norte vai a loja com a carga cheia
+
 ## 28/12/2026
 
 - 2130: linha no fim da tabela certa, com teste no WeiDU de verdade; fichas da Velha Ordem e dos Alquebrados juntadas (8 de 60)

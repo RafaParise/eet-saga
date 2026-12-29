@@ -214,6 +214,12 @@ def casa(quem):
     return {j for q in norte or quem for j in q}
 
 
+def cargas(d):
+    """as cargas cheias do 1o poder do item (1 se nao tem): com menos do que isso o motor tira o item da prateleira quando a loja abre"""
+    o, n = struct.unpack_from("<IH", d, 0x64)
+    return max(1, struct.unpack_from("<H", d, o + 0x22)[0]) if n else 1
+
+
 def levantar(l):
     onde_vive = moradas(l)
     """[{arquivo, nome, tipo, enc, preco, jogos, fontes, conversas}] dos unicos do Norte, e quantos unicos ha ao todo"""
@@ -255,7 +261,7 @@ def levantar(l):
             continue
         onde, motivo = jogo_certo(d, i["cat"], encantamento(d, ident), jogos, maior, nivel)
         o_texto = l.txt(struct.unpack_from("<i", d, 0x54)[0])
-        out.append({"arquivo": n, "nome": ident, "tipo": TIPO.get(i["cat"], "arma"), "enc": encantamento(d, ident), "preco": preco, "jogos": sorted(jogos), "vende": onde, "sem_nivel": jogo_certo(d, i["cat"], encantamento(d, ident), jogos, maior)[0], "motivo": motivo,
+        out.append({"arquivo": n, "nome": ident, "tipo": TIPO.get(i["cat"], "arma"), "enc": encantamento(d, ident), "preco": preco, "cargas": cargas(d), "jogos": sorted(jogos), "vende": onde, "sem_nivel": jogo_certo(d, i["cat"], encantamento(d, ident), jogos, maior)[0], "motivo": motivo,
                     "fontes": {j: f for j, f in achado.items()}, "entrega": sorted(dados.get(n, ())), "texto": o_texto})
         x = out[-1]
         x["lugar"], x["frase"] = frase(lugar([f for v in achado.values() for f in v] + x["entrega"], jogos, onde_vive))

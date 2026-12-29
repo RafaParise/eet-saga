@@ -410,7 +410,7 @@ Ainda sem lugar nas seções acima.
 - P286 🔨 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xama Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
 - P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrifício de Jerrod no 1, e ao equivalente no 2; so com base oficial
 - P288 🔨 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequencia sem volta
-- P289 🧪 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
+- P289 🔨 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
 - P290 🔨 Páginas do mago no diário de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende)
 - P291 🔨 O diário de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta
 - P292 🔨 Consequencia BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer
@@ -423,7 +423,7 @@ Ainda sem lugar nas seções acima.
 - P299 ✅ Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga
 - P300 ✅ Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma
 - P301 📋 Mod de preconceito de raça e sub-raça em toda a saga: quem fala com um drow, um duergar ou um meio-orc reage à raça, tanto se for o protagonista quanto se for alguém da equipe que está falando (exemplos dele: o protagonista bardo drow, a Astrid duergar, a Bodil meia-orc, malvista por orcs e pela maioria dos humanos). É para o final do projeto
-- P302 🔨 Toda pessoa que vem falar com a equipe vai sempre até o protagonista, em vez de parar em qualquer um que encontrar; procurar primeiro se já existe mod que faça isso
+- P302 🧪 Toda pessoa que vem falar com a equipe vai sempre até o protagonista, em vez de parar em qualquer um que encontrar; procurar primeiro se já existe mod que faça isso
 - P303 📋 Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas
 - P304 📋 Equilibrar todas as classes e raças sem fugir das regras: nenhuma classe melhor que as outras nem obrigatória
 - P305 📋 O preconceito de raça nunca tira do personagem registro de diário, conversa, missão ou informação: só acrescenta o comentário maldoso, com base na história e no contexto do mundo
@@ -477,7 +477,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 326 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 163 componentes, um a um |
 
-Em números: 633 programas em Python e 2242 testes automáticos.
+Em números: 634 programas em Python e 2247 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -55,4 +55,5 @@ def test_no_jogo():
     l = m.Leitor(FINAL)
     for c, (area, ficha, _q) in m.CASOS.items():
         d = l.ler(area.lower(), "are")
+        assert m.nome_de_roteiro(d, ficha, l.ler(ficha.lower(), "cre")).upper() == {"iwd1": "BROGAN", "iwd2": "MARCHONOFWDEEP"}.get(c, ficha)
         assert m.lugares(m.pl.ler_busca(l.ler(area.lower() + "sr", "bmp")), m.pessoa_da_area(d, ficha), c, m.pl.ler_area(d)["caixas"]), c

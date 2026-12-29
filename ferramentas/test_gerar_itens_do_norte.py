@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from gerar_itens_do_norte import AREA, FRASE1, MOD, TPH, TRA, gemeos
+from itens_do_norte import cargas
 from lojas_itens import Leitor, ler_tlk
 
 COPIA = Path.home() / "Jogos/_prova-congelada-antes"
@@ -79,6 +80,26 @@ def test_tabelas(jogo):
             return {r.split()[0].lower(): r.split()[1:] for r in x.decode("latin-1").splitlines()[3:] if r.split()}
         a, b = linhas(antes[f"{t}.2da"]), linhas(fim[0][f"{t}.2da"])
         assert b == {**a, **{c: a[o] for c, o, _ in itens if o in a}}, t
+
+
+def test_carga_cheia_na_loja(jogo):
+    """medido em partida (29/12/2026): item cujo 1o poder tem 2 ou mais cargas, posto a venda com menos do que isso, some da prateleira quando a loja e aberta (29 dos nossos sumiam)"""
+    antes, _, itens, _, _ = jogo
+    de = {c: o for c, o, _ in itens}
+    vistos = re.findall(r'AddStoreItem\("\w+","(uvj\d{3})",(\d+),(\d+)\)', TPH.read_text(encoding="utf-8"))
+    assert {c for c, _, _ in vistos} == set(de)
+    assert [(c, de[c], n) for c, _, n in vistos if int(n) != cargas(antes[f"{de[c]}.itm"])] == []
+
+
+def test_cargas():
+    d = bytearray(0x72 + 2 * 0x38)
+    struct.pack_into("<IH", d, 0x64, 0x72, 0)
+    assert cargas(d) == 1  # sem poder nenhum
+    struct.pack_into("<H", d, 0x68, 2)
+    struct.pack_into("<H", d, 0x72 + 0x38 + 0x22, 9)
+    assert cargas(d) == 1  # so o primeiro poder conta
+    struct.pack_into("<H", d, 0x72 + 0x22, 3)
+    assert cargas(d) == 3
 
 
 def test_gemeos():

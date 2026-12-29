@@ -50,6 +50,9 @@ NO_BAU = ("uvPoe()", "OnSellItemButtonClick", "uvLog('fecha.')")  # com o bau ab
 
 # a tela fechada derruba o jogo neste botao (EET 0232, 27/12): so aperta com o bau aberto
 DEPOSITA = "if e:GetActiveEngine() == storeScreen then uvLog('deposita') storeScreen:OnSellItemButtonClick() else uvLog('ERRO o bau fechou antes do deposito') end"
+# quem abre o bau e o roteiro do Luth, depois de anotar o que a equipe tem (guardado.tph), e nao mais a conversa: esperar 12 s fixos chegava antes dele (28/12). Diz quantos ms o jogador espera
+POE = ("uvK = (uvK or 0) + 1 local t = Infinity_GetClockTicks() if not uvPediu and Infinity_GetScriptVarInt('UVGUARDA1') > 0 then uvPediu = t end "
+       "if e:GetActiveEngine() ~= storeScreen and uvK < 90 then uvN = uvN - 1 uvQ = t + 500 return end uvLog('ESPEROU O BAU ' .. (t - (uvPediu or t))) uvPoe()")
 VIGIA = "t - uvForaDoMundo > 10000"  # o vigia das telas esquecidas (provar_ida_ao_vale.PULSO) fechava o bau antes do deposito (luth/v7, 27/12)
 FIM = "Infinity_GetScriptVarInt('FC_GLOBAL_IWD_VARIABLE') ~= %d"
 
@@ -96,7 +99,7 @@ def etapas(andar=None, nada=False, venda=False):
         return [vence, *anda, luth, (2000, f"uvAcha = {{{NADA}, 'Ainda não. Há o que fazer'}} " + FALA), (14000, "uvLog('ficou')"), salva("ficou"),
                 (4000, f"uvAcha = {{'Não temos nada', 'Esperar a última noite', 'lá antes de partir'}} uvLog('pede') " + FALA)]
     return [vence, *anda, luth,
-            (2000, f"uvAcha = {{{DEIXA}}} " + FALA), (12000, "uvPoe()"), (3000, DEPOSITA), (3000, f"uvAcha = {{{PEDE_OURO}}} uvLog('fecha.')"),
+            (2000, f"uvAcha = {{{DEIXA}}} " + FALA), (1000, POE), (3000, DEPOSITA), (3000, f"uvAcha = {{{PEDE_OURO}}} uvLog('fecha.')"),
             (14000, f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), (12000, "uvLog('ficou') " + E(f'GiveItemCreate("{NA_MAO}",Player2,1,0,0)') + " " + E(f'GiveItemCreate("{BOLSA}",Player2,1,0,0)') + " " + E("GiveGoldForce(55)") + (" " + E(f'GiveItemCreate("{TOMADO[0]}",Player2,0,0,0)') if venda else "")), salva("ficou"),
             (4000, f"uvAcha = {{{VAI}, 'lá antes de partir'}} uvLog('pede') " + FALA)]
 

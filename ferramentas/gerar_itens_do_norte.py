@@ -8,6 +8,7 @@ Na volta, uma criatura invisivel (uvnorte) anota o que veio, da equipe e dos con
 Na area de cada loja, a cada 6 s, outra criatura (uvnortc) nasce ao lado do Player1, marca 99 no que a equipe ou um convidado comprou, poe em UVNORC o numero da area e some;
 so depois disso o que falta por nesta loja entra (AddStoreItem). O nao comprado passa assim ao jogo seguinte.
 Medido em partida (sondar_gatilhos.py, 27/12/2026): o roteiro de AREA nao enxerga [FAMILIAR], so quem tem corpo na area; e Nearest([FAMILIAR]) nunca acha ninguem: o mais proximo e [FAMILIAR].
+Medido em partida (29/12/2026): o AddStoreItem leva a carga CHEIA do 1o poder; com menos, abrir a loja tira o item da prateleira (sumiam 9 no Ribald e 20 em Saradush).
 Uso: python3 ferramentas/gerar_itens_do_norte.py JOGO|LISTA.json [--conferir]     LISTA: a saida de itens_do_norte.py --json (o JOGO leva 20 s); --conferir: nao grava; saida 1 se o componente nao e o que a lista manda
 """
 import argparse
@@ -113,7 +114,7 @@ def roteiros(out):
             for i in outros:  # a equipe ja tem o mesmo unico com outro codigo
                 t += bloco([*venda_aberta, g(f"uv_ja_{i}", 1)], [g(c.upper(), 99, "SetGlobal"), f'RemoveStoreItem("{s}","{c}",1)'])
             t += bloco([g("UVNORC", list(AREA.values()).index(AREA[s]) + 1), g(c.upper(), e, "GlobalLT"), *([f"OR({len(abre)})"] if len(abre) > 1 else []), *abre, *(g(f"uv_ja_{i}", 0) for i in outros)],
-                       [g(c.upper(), e, "SetGlobal"), f'AddStoreItem("{s}","{c}",{QUANTOS.get(x["arquivo"], 1)},1)'])
+                       [g(c.upper(), e, "SetGlobal"), f'AddStoreItem("{s}","{c}",{QUANTOS.get(x["arquivo"], 1)},{x["cargas"]})'])
             areas[AREA[s]] = areas.get(AREA[s], "") + t
     for a in dict.fromkeys(AREA.values()):
         k = list(AREA.values()).index(a) + 1

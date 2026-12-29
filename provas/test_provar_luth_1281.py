@@ -18,6 +18,7 @@ def test_julgar():
 def test_a_volta_sai_da_conversa_e_nao_da_cena():
     x = p.lua()
     assert "IDTOEET" not in x and x.count('ActionOverride("uvluth1",StartDialogNoSet(Player1))') == 3 and "uvPoe()" in x
+    assert p.POE in x and "uvK < 90" in p.POE and p.POE.index("return end") < p.POE.index("uvPoe()")  # espera a tela do bau, com fim
     assert "saves:ficou,0" in p.passos() and "saves:volta,0" in p.passos()
 
 

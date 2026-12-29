@@ -89,6 +89,16 @@ def pessoa_da_area(d, ficha):
     raise ValueError(f"{ficha} nao esta na area")
 
 
+def nome_de_roteiro(d, ficha, cre):
+    """como o roteiro chama a pessoa: o nome escrito na area quando o sinalizador 8 manda, senao o da ficha (29/12: Brogan e Marchon eram chamados pelo da ficha, e a marca nunca vinha)"""
+    o, n = struct.unpack_from("<IH", d, 0x54)
+    z = next(z for z in range(o, o + 272 * n, 272) if v.c.txt(d[z + 0x80:z + 0x88]).upper() == ficha)
+    nome = v.c.txt(d[z:z + 32]) if d[z + 0x28] & 8 else v.c.txt(cre[0x280:0x2A0])
+    if nome.upper() in ("", "NONE"):
+        raise ValueError(f"{ficha} nao tem nome de roteiro: escolher outra pessoa")
+    return nome
+
+
 def comeca_em(gam, area, lugares_de, efeito=None):
     """o save com cada um da equipe ja na area, no seu ponto ({lugar na equipe: ponto}), e o efeito (opcode) para sempre na ficha do protagonista. Viajar no meio deixa a camera na area antiga, e olhar para quem saiu dela derruba o jogo (28/12, 10 de 10)"""
     b = bytearray(gam)
@@ -167,12 +177,8 @@ def main(argv=None):
         postos["uvrvive.spl"] = magias()["UVRVIVE"]
         for c in casos:
             area, ficha, _ = CASOS[c]
-            d, cre = l.ler(area.lower(), "are"), bytearray(l.ler(ficha.lower(), "cre"))
-            nome = v.c.txt(cre[0x280:0x2A0])
-            if not nome or nome.upper() == "NONE":  # sem nome de roteiro nao da para lhe pedir a marca
-                nome = f"uvp{c}"
-                cre[0x280:0x2A0] = nome.encode().ljust(32, b"\0")
-                postos[f"{ficha.lower()}.cre"] = bytes(cre)
+            d = l.ler(area.lower(), "are")
+            nome = nome_de_roteiro(d, ficha, l.ler(ficha.lower(), "cre"))
             onde = lugares(pl.ler_busca(l.ler(area.lower() + "sr", "bmp")), pessoa_da_area(d, ficha), c, pl.ler_area(d)["caixas"])
             if not onde:
                 sys.exit(f"{c}: a area {area} nao tem lugar para a prova")
