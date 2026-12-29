@@ -75,8 +75,10 @@ def test_forma_do_nivel_e_quem_o_projetil_pega():
 
 
 def test_condicoes_324_e_326():
-    j = jogo(x_spl=spl((1, [fx(324, 3, 2, 0), fx(45)]), alvo=1), y_spl=spl((1, [fx(324, 9, 2, 0), fx(45)]), alvo=1), cor_spl=spl((1, [fx(326, 211, 4, 0, "s")])), s_spl=spl((1, [fx(27, 25)])))
+    j = jogo(x_spl=spl((1, [fx(324, 3, 2, 0, "x"), fx(45)]), alvo=1), y_spl=spl((1, [fx(324, 9, 2, 0, "y"), fx(45)]), alvo=1), cor_spl=spl((1, [fx(326, 211, 4, 0, "s")])), s_spl=spl((1, [fx(27, 25)])))
     assert quem(j, "x")[0] == [] and quem(j, "y")[0] == [("c", 45, 0, "ja")]
+    j.l["copia.spl"] = spl((1, [fx(324, 3, 2, 0, "x"), fx(45)]), alvo=1)
+    assert quem(j, "copia")[0] == [("c", 45, 0, "ja")]  # a protecao cita a magia de origem: nao vale na copia
     assert quem(j, "cor")[0] == [] and quem(j, "cor", estados=(211,))[0] == [("a", 27, 25, "ja")]
 
 

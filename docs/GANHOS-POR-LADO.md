@@ -76,6 +76,21 @@ Gerado por `ferramentas/ganhos_por_lado.py`; não editar à mão. Só leitura.
 | uhmay01 | BG2 | mau (rep. 1) | ouro 567 |
 | uhmay01 | BG2 | mau (rep. 10) | ouro 567 |
 
+## Escolha má contra a melhor honesta da mesma fala: 149 respostas; 8 rendem menos em tudo
+
+Experiência por pessoa, ouro e itens. Matar conta o que o morto vale e carrega; o que o roteiro dá depois não conta.
+
+| Jogo | Resposta | Má | Honesta |
+|---|---|---|---|
+| BG2 | kpdomo01 f58 r1 | 0 / 0 / 0 | 2583 / 0 / 0 |
+| BG2 | uhmay01 f21 r4 | 0 / 0 / 0 | 0 / 300 / 0 |
+| SoD | bdhelvda f18 r4 | 1000 / 0 / 2 | 1000 / 0 / 3 |
+| SoD | bdmaxwel f5 r4 | 50 / 400 / 2 | 50 / 600 / 3 |
+| SoD | bdtherto f4 r5 | 2 / 200 / 1 | 100 / 600 / 3 |
+| SoD | bdtherto f6 r2 | 50 / 200 / 1 | 50 / 400 / 2 |
+| SoD | bdtherto f8 r7 | 2 / 200 / 1 | 50 / 600 / 3 |
+| ToB | sartem01 f15 r2 | 0 / 0 / 0 | 0 / 0 / 1 |
+
 ## Recompensa que o roteiro só dá a um lado (a marca que ela pede vem de fala fechada ao outro)
 
 | Fechada para | Roteiro | O que dá |

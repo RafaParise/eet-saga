@@ -441,7 +441,7 @@ Ainda sem lugar nas seções acima.
 - P317 📋 Todo feitiço, poder nato e habilidade especial pode ser dado a um personagem pelo EEKeeper e funciona nele como feitiço perfeito
 - P318 📋 Poder criar um membro de equipe diferente, que não existe no jogo (exemplo dele: uma fada), com todas as habilidades próprias dele prontas para atribuir
 - P319 🔨 Revisar todos os kits de magos (principalmente os especialistas e o adivinhador), sacerdotes e druidas, o mestre das feras e todas as classes mal desenvolvidas, partindo dos relatos da internet sobre problemas, defeitos e regras não seguidas
-- P320 📋 Nenhuma classe ou kit melhor que os outros nem obrigatório: qualquer escolha diverte a saga inteira
+- P320 🔨 Nenhuma classe ou kit melhor que os outros nem obrigatório: qualquer escolha diverte a saga inteira
 - P321 📋 Nenhum item, arma ou estilo de luta melhor que todos os outros
 - P322 🔨 Unificar e reescrever todas as classes, kits e habilidades numa regra só, pelos livros, usando também as edições novas (exemplo dele: discípulo de dragão com apoteose, voo e poderes), para ninguém ficar preso a uma classe, arma ou estilo jogando sozinho ou na dificuldade máxima
 - P323 🔨 Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece
@@ -474,6 +474,9 @@ Ainda sem lugar nas seções acima.
 - Componente 2170: No Icewind Dale a morte do protagonista encerra a partida, como no resto da saga, e a gravação automática por intervalo funciona
 - Componente 2180: Trono de Bhaal: quem é mau ou mal-afamado também recebe o que Yoshimo deixou no templo de Ilmater
 - Componente 2190: Classes e kits pelos livros: os poderes que cada um devia ter e não tinha, com a fonte de cada número em docs/FICHAS-CLASSES.md
+- Componente 2200: Conta de virtude: o que o herói diz e faz soma pontos, com aviso na tela (a troca de alinhamento vem desligada)
+- Componente 2210: Icewind Dale: matar morador inocente volta a pesar na reputação, como no jogo original
+- Componente 2220: BG2: sete missões pagam ao lado mau perto do que pagam ao bom (valores do aTweaks, de aVENGER e Wisp, licença CC BY-NC-SA 3.0)
 
 # Por dentro do projeto
 
@@ -488,9 +491,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 333 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 169 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 172 componentes, um a um |
 
-Em números: 669 programas em Python e 2372 testes automáticos.
+Em números: 673 programas em Python e 2388 testes automáticos.
 
 ## Como o trabalho é conferido
 

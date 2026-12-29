@@ -1,0 +1,97 @@
+// virtude.tph - P333 e P182 (29/12/2026): o que o heroi diz e faz soma numa conta de virtude (UVVIRT, 1 a 20), e a conta muda o alinhamento dele. Regua do mod Virtue v19, de SimDing0
+// (https://www.pocketplane.net/virtue/), relida e reescrita: o bom comeca em 14, o neutro em 11, o mau em 7; abaixo de 7 vira mau, de 9 a 12 neutro, acima de 14 bom. Ordem e caos nao mudam.
+// Fontes de cada peso: docs/ALINHAMENTO-POR-ESCOLHA.md. A reputacao, os companheiros, os precos e os textos originais ficam como estao. Morte e furto entram pela virtude.so (ferramentas/virtude.py).
+// A troca de alinhamento nasce DESLIGADA: so anda com UVVIRTL em 1, que nada liga. O motor recusa item e kit presos ao alinhamento (docs/ALINHAMENTO-PRESO.md), e isso e decisao do Rafael. A conta e os avisos valem.
+// Rodar duas vezes da no mesmo: cada passo procura UVVIRT antes de escrever.
+
+// 1. Resposta que ja mexe na reputacao soma o mesmo na conta; a conta Good do Icewind Dale 2, que ninguem lia, soma junto, uma vez por escolha como la.
+COPY_EXISTING_REGEXP GLOB ~^.+\.dlg$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x30 AND NOT ~%SOURCE_RES%~ STRING_EQUAL_CASE ~bddebug~ BEGIN
+    uv_a = INDEX_BUFFER(CASE_INSENSITIVE ~ReputationInc(~)
+    uv_b = INDEX_BUFFER(CASE_INSENSITIVE ~"GLOBALGood"~)
+    uv_c = INDEX_BUFFER(~UVVIRT~)
+    PATCH_IF (uv_a >= 0 OR uv_b >= 0) AND uv_c < 0 BEGIN
+      DECOMPILE_DLG_TO_D
+        REPLACE_TEXTUALLY CASE_INSENSITIVE ~ReputationInc(\(-?[0-9]+\))~ ~ReputationInc(\1) IncrementGlobal("UVVIRT","GLOBAL",\1)~
+        REPLACE_TEXTUALLY CASE_INSENSITIVE ~IncrementGlobalOnceEx("GLOBAL\([^"]+\)","GLOBALGood",\(-?[0-9]+\))~ ~IncrementGlobalOnceEx("GLOBAL\1","GLOBALGood",\2) IncrementGlobalOnceEx("GLOBALUV\1","GLOBALUVVIRT",\2)~
+      COMPILE_D_TO_DLG
+    END
+  END
+BUT_ONLY
+
+// 2. O mesmo nos roteiros. ReputationSet (entrada e saida do Vale) nao conta: nao e ato de ninguem.
+ACTION_FOR_EACH uv_r IN alarm25 ar1106 ar2008 ar2203 baldur baldur25 bd0021 bd2000 bdbaldur bg5400 cut05c cut213a cut214a cut61a dw#hrpme harper murder1 murder2 oh5000 oh5300 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_r%.bcs~ BEGIN
+    COPY_EXISTING ~%uv_r%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        uv_c = INDEX_BUFFER(~UVVIRT~)
+        PATCH_IF uv_c < 0 BEGIN REPLACE_TEXTUALLY CASE_INSENSITIVE ~ReputationInc(\(-?[0-9]+\))~ ~ReputationInc(\1) IncrementGlobal("UVVIRT","GLOBAL",\1)~ END
+      END
+    BUT_ONLY
+  END
+END
+
+// 3. Nas provas do Inferno a historia faz o heroi mau (ar2900). A conta vai junto, ou desfaria a decisao do jogo logo depois.
+ACTION_IF FILE_EXISTS_IN_GAME ~ar2900.bcs~ BEGIN
+  COPY_EXISTING ~ar2900.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      uv_c = INDEX_BUFFER(~UVVIRT~)
+      PATCH_IF uv_c < 0 BEGIN REPLACE_TEXTUALLY CASE_INSENSITIVE ~\(ChangeAlignment(Player1,[A-Z_]*EVIL)\)~ ~\1 SetGlobal("UVVIRT","GLOBAL",7) SetGlobal("UVVIRTV","GLOBAL",7)~ END
+    END
+  BUT_ONLY
+END
+
+// 4. Os atos que deviam pesar e nao pesavam (docs/ATOS-MORAIS.md, lidos um a um): uma vez por conversa. Gerado por ferramentas/virtude.py montar.
+INCLUDE ~%MOD_FOLDER%/lib/virtude_atos.tph~
+
+// 5. A conta, o aviso e a troca, no alto do roteiro de cada campanha.
+OUTER_SET uv_sobe = RESOLVE_STR_REF(~Sua virtude subiu: <UVVIRT> de 20.~)
+OUTER_SET uv_desce = RESOLVE_STR_REF(~Sua virtude caiu: <UVVIRT> de 20.~)
+OUTER_SPRINT uv_baf ~~
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_comeca BEGIN MASK_GOOD => 14 MASK_GENEUTRAL => 11 MASK_EVIL => 7 END
+ACTION_PHP_EACH uv_comeca AS uv_m => uv_n BEGIN
+  OUTER_SPRINT uv_baf ~%uv_baf%
+IF Global("UVVIRT0","GLOBAL",0) Alignment(Player1,%uv_m%) THEN RESPONSE #100
+  SetGlobal("UVVIRT0","GLOBAL",1) IncrementGlobal("UVVIRT","GLOBAL",%uv_n%) IncrementGlobal("UVVIRTV","GLOBAL",%uv_n%) Continue() END~
+END
+OUTER_SPRINT uv_baf ~%uv_baf%
+IF GlobalGT("UVVIRT","GLOBAL",20) THEN RESPONSE #100 SetGlobal("UVVIRT","GLOBAL",20) Continue() END
+IF Global("UVVIRT0","GLOBAL",1) GlobalLT("UVVIRT","GLOBAL",1) THEN RESPONSE #100 SetGlobal("UVVIRT","GLOBAL",1) Continue() END
+IF GlobalsGT("UVVIRT","UVVIRTV") THEN RESPONSE #100 IncrementGlobal("UVVIRTV","GLOBAL",1) SetGlobal("UVVIRTM","GLOBAL",1) Continue() END
+IF GlobalsLT("UVVIRT","UVVIRTV") THEN RESPONSE #100 IncrementGlobal("UVVIRTV","GLOBAL",-1) SetGlobal("UVVIRTM","GLOBAL",2) Continue() END
+IF GlobalsEqual("UVVIRT","UVVIRTV") Global("UVVIRTM","GLOBAL",1) THEN RESPONSE #100 SetGlobal("UVVIRTM","GLOBAL",0) SetTokenGlobal("UVVIRT","GLOBAL","UVVIRT") DisplayStringNoName(Player1,%uv_sobe%) Continue() END
+IF GlobalsEqual("UVVIRT","UVVIRTV") Global("UVVIRTM","GLOBAL",2) THEN RESPONSE #100 SetGlobal("UVVIRTM","GLOBAL",0) SetTokenGlobal("UVVIRT","GLOBAL","UVVIRT") DisplayStringNoName(Player1,%uv_desce%) Continue() END~
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ordem BEGIN MASK_LAWFUL => LAWFUL MASK_LCNEUTRAL => NEUTRAL MASK_CHAOTIC => CHAOTIC END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_faixa BEGIN EVIL => ~GlobalLT("UVVIRT","GLOBAL",7) !Alignment(Player1,MASK_EVIL)~ GOOD => ~GlobalGT("UVVIRT","GLOBAL",14) !Alignment(Player1,MASK_GOOD)~
+  NEUTRAL => ~GlobalGT("UVVIRT","GLOBAL",8) GlobalLT("UVVIRT","GLOBAL",13) !Alignment(Player1,MASK_GENEUTRAL)~ END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_nome BEGIN LAWFUL_EVIL => ~Leal e Mau~ NEUTRAL_EVIL => ~Neutro e Mau~ CHAOTIC_EVIL => ~Caótico e Mau~ LAWFUL_NEUTRAL => ~Leal e Neutro~ NEUTRAL => ~Neutro~
+  CHAOTIC_NEUTRAL => ~Caótico e Neutro~ LAWFUL_GOOD => ~Leal e Bom~ NEUTRAL_GOOD => ~Neutro e Bom~ CHAOTIC_GOOD => ~Caótico e Bom~ END
+ACTION_PHP_EACH uv_faixa AS uv_bem => uv_quando BEGIN
+  ACTION_PHP_EACH uv_ordem AS uv_mascara => uv_lei BEGIN
+    ACTION_IF ~%uv_lei%~ STR_EQ ~NEUTRAL~ AND ~%uv_bem%~ STR_EQ ~NEUTRAL~ BEGIN OUTER_SPRINT uv_novo ~NEUTRAL~ END ELSE BEGIN OUTER_SPRINT uv_novo ~%uv_lei%_%uv_bem%~ END
+    OUTER_SPRINT uv_dito $uv_nome(~%uv_novo%~)
+    OUTER_SET uv_s = RESOLVE_STR_REF(~Seus atos mudaram quem você é. Alinhamento agora: %uv_dito%.~)
+    OUTER_SPRINT uv_baf ~%uv_baf%
+IF Global("UVVIRTL","GLOBAL",1) Global("UVVIRT0","GLOBAL",1) %uv_quando% Alignment(Player1,%uv_mascara%) THEN RESPONSE #100 ChangeAlignment(Player1,%uv_novo%) DisplayStringNoName(Player1,%uv_s%) Continue() END~
+  END
+END
+<<<<<<<< .../uvvirt.baf
+%uv_baf%
+>>>>>>>>
+ACTION_FOR_EACH uv_r IN baldur baldur25 bdbaldur BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_r%.bcs~ BEGIN
+    OUTER_SET uv_tem = 0
+    COPY_EXISTING - ~%uv_r%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN uv_tem = INDEX_BUFFER(~UVVIRT0~) >= 0 END
+    ACTION_IF uv_tem = 0 BEGIN EXTEND_TOP ~%uv_r%.bcs~ ~.../uvvirt.baf~ EVALUATE_BUFFER END
+  END
+END
+
+// 6. A marca que liga a biblioteca.
+<<<<<<<< .../uvvirtud.2da
+2DA V1.0
+0
+  VALOR
+REGUA 1
+>>>>>>>>
+COPY ~.../uvvirtud.2da~ ~override/uvvirtud.2da~

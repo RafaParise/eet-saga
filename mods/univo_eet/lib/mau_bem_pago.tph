@@ -1,0 +1,46 @@
+// mau_bem_pago.tph - P331 (29/12/2026): em sete missoes do BG2 o lado mau pagava menos que o bom. Os valores sao os do componente 270, "Unbiased quest rewards", do aTweaks v4.53 (aVENGER e Wisp,
+// https://github.com/FredrikLindgren/aTweaks), licenca Creative Commons BY-NC-SA 3.0; este arquivo adapta aquele e fica sob a mesma licenca. Aqui entram so os numeros: nenhuma fala nova, nenhuma trocada.
+// Diferente da fonte: (1) o Escudo da Harmonia de Trademeet fica (la virava Cao de Jade e 5 setas), porque so se acrescenta; (2) o demonio menor paga 25.000 pela conversa e 74.500 na entrega dos ovos,
+// 99.500 somados como la, para nao pagar a quem desiste. O lado bom nao muda. Rodar duas vezes da no mesmo: a marca uvmaupag.2da pula tudo.
+//   missao                    mau antes      mau agora                   bom
+//   Bodhi, capitulo 3         36.750         45.000                      45.000
+//   ovos do dragao de prata   25.000         99.500                      103.500
+//   bosque de Trademeet       0 e 1.000 po   37.500 e 3.000 po           18.000 e 2.000 po
+//   titulo do Garren          40.500         44.500                      44.500
+//   matar Hendak              0              25.750                      48.750
+//   resgate da Elgea          0              15.000 (equipe)             16.750
+//   entregar a Cragmoon       0              10.000 (equipe)             -
+//   matar Errard              5.000          7.000                       7.000        e Viekang vale 9.000, em vez de 6.300
+ACTION_IF NOT FILE_EXISTS ~override/uvmaupag.2da~ BEGIN
+  OUTER_SPRINT uv_d ~~
+  OUTER_FOR (uv_p = 1; uv_p <= 6; ++uv_p) BEGIN
+    OUTER_SPRINT uv_d ~~~~~%uv_d%
+REPLACE_TRANS_ACTION bodhi BEGIN 22 END BEGIN 0 1 2 END ~AddXPObject(Player%uv_p%,36750)~ ~AddXPObject(Player%uv_p%,45000)~
+REPLACE_TRANS_ACTION firkra02 BEGIN 34 END BEGIN 0 END ~AddXPObject(Player%uv_p%,40500)~ ~AddXPObject(Player%uv_p%,44500)~
+ADD_TRANS_ACTION trevil01 BEGIN 39 END BEGIN 0 END ~AddXPObject(Player%uv_p%,37500)~
+ADD_TRANS_ACTION lehtin BEGIN 23 24 END BEGIN 0 END ~AddXPObject(Player%uv_p%,25750)~
+ADD_TRANS_ACTION uddemon BEGIN 7 END BEGIN 9 END ~AddXPObject(Player%uv_p%,25000)~
+ADD_TRANS_ACTION uddemon BEGIN 8 END BEGIN 0 2 END ~AddXPObject(Player%uv_p%,74500)~
+~~~~~
+  END
+  <<<<<<<< .../uvmau.d
+%uv_d%
+REPLACE_TRANS_ACTION trevil01 BEGIN 39 END BEGIN 0 END ~GiveGoldForce(1000)~ ~GiveGoldForce(3000)~
+ADD_TRANS_ACTION inspect BEGIN 19 END BEGIN 0 END ~AddexperienceParty(10000)~
+ADD_TRANS_ACTION welther BEGIN 1 END BEGIN 0 1 END ~AddexperienceParty(15000)~
+  >>>>>>>>
+  COMPILE EVALUATE_BUFFER ~.../uvmau.d~
+  COPY_EXISTING ~xplist.2da~ ~override~
+    REPLACE_TEXTUALLY CASE_INSENSITIVE ~\(PLOT8B[%TAB% ]+Saved_Ardic_Bad_Sarson01[%TAB% ]+\)5000~ ~\17000~
+  BUT_ONLY
+  COPY_EXISTING ~sarvie01.cre~ ~override~
+    PATCH_IF LONG_AT 0x14 = 6300 BEGIN WRITE_LONG 0x14 9000 END
+  BUT_ONLY
+  <<<<<<<< .../uvmaupag.2da
+2DA V1.0
+0
+  VALOR
+FEITO 1
+  >>>>>>>>
+  COPY ~.../uvmaupag.2da~ ~override/uvmaupag.2da~
+END

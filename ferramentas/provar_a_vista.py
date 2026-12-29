@@ -28,7 +28,7 @@ from lojas_itens import Leitor  # noqa: E402
 E = pn.E
 ASSASSINO, SEM_KIT = 0x400A0000, 0x40000000
 QUEM = {"ASSASSINO13": (4, ASSASSINO, 13, True), "ASSASSINO12": (4, ASSASSINO, 12, False), "PATRULHA17": (12, SEM_KIT, 17, True), "PATRULHA16": (12, SEM_KIT, 16, False)}
-VEZES, MINIMO = 14, 8
+VEZES, MINIMO = 14, 5
 INIMIGO = "gibber"
 
 
@@ -49,22 +49,22 @@ def fases():
 
 
 def comparar(texto):
-    """o registro da biblioteca -> (saida, linhas)"""
+    """o registro da biblioteca -> (saida, linhas). So valem as rodadas em que o inimigo olhava: ate a primeira em que alguem sem o poder consegue (29/12: ele foi embora na 8a)"""
     vezes = collections.defaultdict(list)
     for x in texto.splitlines():
         c = x.split(None, 4)
         if len(c) == 5 and c[0] == "esconde":
             vezes[c[4].strip()].append(int(c[3]))
+    sem = [vezes[n] for n, (*_, pode) in QUEM.items() if not pode]
+    janela = min((v.index(1) if 1 in v else len(v)) for v in sem)
+    if janela < MINIMO:
+        return (1 if janela == 0 and all(sem) else 2), [f"SEM PROVA: o inimigo so olhou {janela} rodadas, pede {MINIMO}: {dict(vezes)}"]
     s, linhas = 0, []
     for nome, (*_, pode) in QUEM.items():
-        n, sim = len(vezes[nome]), sum(vezes[nome])
-        if n < MINIMO:
-            linhas.append(f"SEM PROVA {nome}: {n} tentativas, pede {MINIMO}")
-            s = s or 2
-        else:
-            certo = (sim > 0) == pode
-            linhas.append(f"{'certo ' if certo else 'ERRADO'} {nome}: escondeu {sim} de {n}, {'tem de conseguir' if pode else 'nunca pode'}")
-            s = s if certo else 1
+        sim, n = sum(vezes[nome][:janela]), len(vezes[nome][:janela])
+        certo = n == janela and (sim > 0) == pode
+        linhas.append(f"{'certo ' if certo else 'ERRADO'} {nome}: com o inimigo olhando escondeu {sim} de {n}, {'tem de conseguir' if pode else 'nunca pode'}")
+        s = s if certo else 1
     return s, linhas
 
 

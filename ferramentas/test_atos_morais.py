@@ -9,8 +9,9 @@ def test_pesos_dos_dois_formatos():
     assert a.pesos('IncrementGlobal("Goodies","GLOBAL",1)') == []
 
 
-def conversa(resposta, acoes="", ea=128, alinhamento=0x11):
-    g = {("x", 0): ["", "Olá.", [("", resposta, acoes, ("x", 1))]], ("x", 1): ["", "Guardas!", [("", "", "Enemy()", None)]]}
+def conversa(resposta, acoes="", ea=128, alinhamento=0x11, ha_saida=True):
+    saida = [("", "Adeus.", "", None)] if ha_saida else []
+    g = {("x", 0): ["", "Olá.", [("", resposta, acoes, ("x", 1)), *saida]], ("x", 1): ["", "Guardas!", [("", "", "Enemy()", None)]]}
     fs = {"x": {"nome": "X", "ea": ea, "geral": 1, "classe": 1, "alinhamento": alinhamento, "peso": 0, "conversa": "x"}}
     return a.em_branco(g, {"x": ("BG2", {"x"})}, fs)
 
@@ -22,6 +23,15 @@ def test_atacar_quem_nao_e_inimigo():
     assert not conversa("Prepare-se para morrer!", alinhamento=0x13), "e mau: a coluna KILL_EVIL vale 0"
     assert not conversa("Prepare-se para morrer!", "ReputationInc(-1)"), "ja pesa"
     assert not conversa("Que belo dia."), "sem ato"
+
+
+def test_so_e_ato_quando_havia_escolha():
+    assert not a.escolheu_a_luta({("x", 1): ["", "", [("", "", "Enemy()", None)]]}, [("", "Morra!", "", ("x", 1)), ("", "Calma!", "", ("x", 1))], ("", "Morra!", "", ("x", 1))), "as duas acabam em luta: quem ataca e ele"
+    assert not conversa("Você quer morrer?"), "pergunta"
+
+
+def test_roubo_anunciado_e_nao_falado():
+    assert conversa("Vamos te roubar.")["rouba"] and not conversa("Eu não roubei nada de você, espírito."), "falar de roubo nao e roubar"
 
 
 def test_quem_perde_sem_troca():

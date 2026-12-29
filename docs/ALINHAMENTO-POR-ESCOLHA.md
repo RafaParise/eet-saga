@@ -30,7 +30,7 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 ### O que o jogo faz hoje [Certo, lido no executável e nos dados]
 - **Matar pesa pouco e só às vezes.** `CGameSprite::ApplyTriggers` só desconta reputação pela morte de cinco classes (INNOCENT, FLAMING_FIST, CANDLEKEEP_WATCHER, AMNISH_SOLDIER, TOWN_GUARD) ou de quem traz peso próprio na ficha (byte 0x7f: 17 fichas).
 - **Roubar não pesa nada.** `STEAL`, `INJURE_INNOCENT`, `MONEY_BEGGAR` e `KILL_EVIL` são colunas da `reputati.2da` que o executável nunca lê.
-- **Nos dois Icewind Dale nada pesa.** O Icewind Dale original tem 162 atores INNOCENT postos nas áreas (99 fichas); na saga, zero. O autor do iwd1_eet trocou a classe por NO_CLASS e deu ao Vale uma tabela de reputação zerada (`idreput.2da`), de propósito: lá a reputação fica fixa e na volta vale a da saga.
+- **Nos dois Icewind Dale nada pesa.** O Icewind Dale original tem 162 atores INNOCENT postos nas áreas (99 fichas); na saga, zero. O autor do iwd1_eet trocou a classe por NO_CLASS, de propósito (nota dele no `Main_Component.tph`). Ele também deixou uma tabela zerada (`idreput.2da`), mas nada a usa: a campanha `ID1` aponta para a `REPUTATI` comum. Basta a classe para o peso voltar (componente 2210, 108 fichas com as que o roteiro cria).
 - **O Icewind Dale 2 conta e joga fora:** 65 respostas mexem na conta `Good` e 63 na `Law`; nada as lê.
 - Toda mudança de reputação passa por uma função só: `CInfGame::ReputationAdjustment(short, int)`. A doação ao templo entra por `CScreenStore::OnDonateButtonClick`, então dá para saber a origem.
 
@@ -59,3 +59,25 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 ### Decisão que é do Rafael
 - Paladino: no Virtue ele cai no segundo ato mau. Hoje cai só pela reputação. Proponho manter o motor (reputação) e somar a queda quando o alinhamento sair de leal e bom, que é a regra da classe em qualquer edição.
 - Item e kit presos ao alinhamento: com a mudança, o jogo passa a recusar o item, como recusa a qualquer um. Provar em partida antes de instalar.
+
+### A lista, e o que ela vale (29/12/2026)
+- `python3 ferramentas/atos_morais.py JOGO PASTA_DO_TEXTO` (~20 s): 95.593 respostas filtradas por palavra e por efeito; 912 candidatas, todas lidas. **213 deviam pesar e hoje não pesam**, em 106 conversas: 64 de +1, 119 de -1 e 30 de -2. Candidata sem veredito reprova. Tabela: `docs/ATOS-MORAIS.md`.
+- Já pesam 438 atos de conversa e roteiro: 274 `ReputationInc`, 26 `ReputationSet`, 10 `ChangeAlignment` e 128 das contas do Icewind Dale 2.
+- Limite: a busca é por regra. Ato dito de um jeito que nenhuma regra prevê não aparece; a lista não prova que as outras respostas são neutras, e o P182 pede 100% classificadas.
+
+### Vantagem de ser mau (P331): o que a conta mostra
+- Pelo ALINHAMENTO, o mau quase não perde: 3 conversas sem troca (`jatermin`: broche da Jaheira com reputação baixa; `orduli`: 583 de experiência por pessoa e 3 itens, exige reputação 15; `slilmat`: consertada no 2180) e 9 em que ganha mais.
+- Pela ESCOLHA na mesma fala: das 149 respostas más, 8 rendem menos que a melhor honesta em experiência, ouro e itens. A maior é mandar executar por furto na torre (`kpdomo01` f58), 2.583 de experiência por pessoa a menos.
+- Fora da conta: a missão que a escolha honesta abre e que paga capítulos depois. Por isso **não está provado** que o caminho mau compensa no total.
+- A perda grande não está nas conversas: loja a 10 vezes o preço com reputação 1 ou 2, e a 70% com 20 (`repmodst.2da`, original).
+
+### Componentes
+1. **Conta de virtude e os 213 atos** (juntos): ESCRITO, componente 2200. `virtude.tph` + `virtude_atos.tph` (gerado): cada `ReputationInc` soma o mesmo na conta, a conta `Good` do Icewind Dale 2 soma junto, os 213 atos entram uma vez por conversa, e o alto do roteiro de cada campanha avisa e troca o alinhamento. `virtude.so` (`ferramentas/virtude/virtude.c`) soma morte e furto. Testado com o WeiDU em pasta temporária; **nada visto em partida**.
+2. **O que a partida tem de mostrar:** a conta subir e descer com cada tipo de ato (conversa, morte, carteira, loja), a doação não somar, a ficha antes e depois, e o que o motor faz sozinho com kit e item preso ao alinhamento.
+3. **Moradores do Vale**: ESCRITO, componente 2210 (`moradores_do_vale.tph`): a classe INNOCENT de volta nas 108 fichas do Icewind Dale 1, com o jogo original como fonte. Falta partida. O Icewind Dale 2 fica sem fonte.
+4. **Vantagem do mau (P331)**: ESCRITO, `mau_bem_pago.tph`, sem número ainda. Em sete missões do BG2 o lado mau pagava menos; os valores são os do componente 270 do aTweaks v4.53 (aVENGER e Wisp, https://github.com/FredrikLindgren/aTweaks), licença CC BY-NC-SA 3.0, que passa para o nosso arquivo. Só números: nenhuma fala nova. Testado com o WeiDU em pasta temporária, **sem partida**.
+
+### O que a pesquisa do P331 deixou para o Rafael decidir
+- **Preço de loja para quem tem má fama.** Existe pronto no Tweaks Anthology v18, que a saga já usa: "Change Effect of Reputation on Store Prices", opção "low reputation store discount". Sem desconto entre 8 e 13; cada ponto fora disso dá 5%, até 35% com 1 e com 20. Hoje a reputação 1 ou 2 paga dez vezes. Muda a dificuldade, então espera o sim dele.
+- **Furto.** O manual oficial (Adventurer's Guide, Beamdog, "Criminal Acts") dá "Theft -1" a quem rouba e é pego. O 2200 tira 1 da conta de virtude no furto que dá certo, porque a conta mede o ato, não a fama. A reputação continua sem perder nada.
+- BG1, Dragonspear, Trono e os dois Icewind Dale: nenhuma fonte achada para recompensa maior ao lado mau. O aTweaks só cobre o BG2 (e o Errard, no Trono).

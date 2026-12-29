@@ -43,7 +43,7 @@ def test_montagem():
     for n, (b, _) in m.spl.items():
         for efs in c.por_cabeca(b):
             meu = [k for k, e in enumerate(efs) if e[:2] == b"\xce\0" and e[20:28].rstrip(b"\0").decode("latin1").lower() == n]
-            assert not meu or meu[0] == len(efs) - len(meu), n
+            assert not meu or meu[0] == len(efs) - len(meu) or n in m.copias, n  # a copia segue a ordem da magia do jogo
     # guerreiro: +1/+1 no 5 e +4/+4 no 17, e so ele (326 com a classe 2)
     linha = next(li for li in m.linhas["FIGHTER"] if 5 in li and 4 not in li and li[5] != li[9])
     dentro = c.so_efeitos(m.spl[linha[17][3:].lower()][0])[0]
@@ -163,3 +163,13 @@ def test_esculturas_oferecem_o_que_tem_o_que_mudar():
     tem = {(int.from_bytes(e[8:12], "little"), e[20:28].split(b"\0")[0].decode()) for n, (b, _) in m.spl.items() if n.startswith("uvmg") for e in c.so_efeitos(b) if e[:2] == b"\x48\x01"}
     assert {(222, "SPWI112"), (222, "SPWI304"), (223, "SPWI114"), (223, "SPWI408")} <= tem
     assert (222, "SPWI114") not in tem and (223, "SPWI304") not in tem
+
+
+@PRECISA
+def test_copia_nao_cita_a_original():
+    """29/12, medido pelo nucleo: 47 poderes copiados protegiam os aliados da magia original, e nao da copia"""
+    l = Leitor(COPIA)
+    m = c.montar(l)
+    cita = lambda b: {e[20:28].split(b"\0")[0].upper().decode() for e in c.so_efeitos(b) if int.from_bytes(e[:2], "little") in (206, 318, 324)}  # noqa: E731
+    assert len(m.copias) > 100 and sum(n.upper() in cita(m.spl[n][0]) for n in m.copias) > 40
+    assert not {n: mae for n, mae in m.copias.items() if mae in cita(m.spl[n][0])}

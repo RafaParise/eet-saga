@@ -42,7 +42,7 @@ def experiencia(l):
     return {k: tuple(int(t[n][i - 1]) + 1 for i in NIVEIS) for k, n in NOME.items()}
 
 
-VIDA_DO_D8 = {9: 98, 20: 120, 30: 140}  # o que o druida, de mesmo dado de vida, teve na partida de 29/12
+VIDA_DO_D8 = {9: 80, 20: 102, 30: 122}  # o maximo gravado na ficha do druida, de mesmo dado de vida, na partida de 29/12; a tela soma os 18 da Constituicao
 NA_HORA = {9, 18, 146, 240, 337}  # agem uma vez e nao ficam na ficha, mesmo com tempo permanente (visto na Acao Livre e, a vida maxima, no clerigo, 29/12)
 
 
@@ -83,7 +83,7 @@ def erros(ficha, m, kit, nivel):
         if op != 324:  # a marca de quem esta fora de uma aura (o proprio dono) fica gravada, e nao faz nada
             por[rec.upper()] += n
     memo = collections.Counter({k.upper(): n for k, n in x["memo"].items()})
-    nossos = {n.upper() for n in m.spl} - pela_cor(m)
+    nossos = {n.upper() for n in m.spl} - pela_cor(m) - {cl.RECRUTAS.upper()}  # a marca de quem entrou na equipe ja no nivel
     if kit == CONTROLE:
         return [f"o {CONTROLE} ficou com {k}" for k in sorted((set(por) | set(memo)) & nossos)]
     nato, sempre = esperado(m, kit, nivel)

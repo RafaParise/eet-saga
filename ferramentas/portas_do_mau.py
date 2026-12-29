@@ -266,9 +266,9 @@ def texto(ps, motivos, es=()):
     for c in sorted(fecha, key=lambda c: (ordem.get(motivos.get(c, [""])[0], -1), c)):
         v = motivos.get(c, ["**FALTA LER**", ""])
         s.append(f"| {c} | {v[0]} | {v[1]} | {resumo(fecha[c])} |")
-    s += ["", f"## So o mau ou o mal-afamado: {len(abre)} conversas", "", "| Conversa | O que acontece | Fala |", "|---|---|---|"]
+    s += ["", f"## So o mau ou o mal-afamado: {len(abre)} conversas", "", "| Conversa | Fala | O que acontece |", "|---|---|---|"]
     for c in sorted(abre):
-        s.append(f"| {c} | {resumo(abre[c])} | {next(iter(abre[c].values()))['texto'][:90].replace('|', '/')} |")
+        s.append(f"| {c} | f{next(iter(abre[c].values()))['fala']} | {resumo(abre[c])} |")  # so o endereco: texto do jogo nao vai para o git
     ditos = {}
     for e in es:
         ditos.setdefault((e["conversa"], e["bem"], e["mal"]), e)

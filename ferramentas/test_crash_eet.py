@@ -84,6 +84,18 @@ class Crash(unittest.TestCase):
             exe.write_bytes(b"\x7fELF" + b"GNU\0" + bytes(20))
             self.assertEqual(c.com_convidados(self.jogo)["LD_PRELOAD"], "")
 
+    def test_biblioteca_da_virtude_so_com_o_2200(self):
+        import virtude
+        exe, marca = self.jogo / "BaldursGateII", self.jogo / "override" / virtude.MARCA
+        marca.parent.mkdir(exist_ok=True)
+        with mock.patch.dict(os.environ, {"LD_PRELOAD": ""}):
+            exe.write_bytes(b"\x7fELF" + b"GNU\0" + virtude.convidados.build_id())
+            self.assertNotIn("virtude.so", c.com_convidados(self.jogo)["LD_PRELOAD"])
+            marca.write_text("2DA V1.0")
+            self.assertIn("virtude.so", c.com_convidados(self.jogo)["LD_PRELOAD"])
+            exe.write_bytes(b"\x7fELF" + b"GNU\0" + bytes(20))
+            self.assertEqual(c.com_convidados(self.jogo)["LD_PRELOAD"], "", "executavel que ela nao conhece")
+
     def test_jogar_normal_nao_gera_nada(self):
         self.assertEqual(self.falso("exit 0"), 0)
         self.assertEqual(c.ler_indice(self.crashes), {})

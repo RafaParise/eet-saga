@@ -62,7 +62,7 @@ def julgar(m, caso, fichas):
         if kit == NENHUM:
             x = pl.c.ler_cre(f)
             tem = {rec.upper() for (_, _, rec) in x["efeitos"]} | {k.upper() for k in x["memo"]}
-            out += [f"{quando}: ficou com {k}" for k in sorted(tem & {n.upper() for n in m.spl})]
+            out += [f"{quando}: ficou com {k}" for k in sorted(tem & {n.upper() for n in m.spl} - {pl.c.RECRUTAS.upper()})]  # a marca de quem ja recebeu fica em todos
         else:
             out += [f"{quando}: {e}" for e in pl.erros(f, m, kit, nivel) if not e.startswith(cl.RECRUTAS.upper())]
     return out

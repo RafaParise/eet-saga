@@ -5,12 +5,11 @@ O que o motor faz sozinho (lido no executavel, CGameSprite::ApplyTriggers): so a
 reputati.2da, ou o peso escrito na propria ficha (byte 0x7f). As colunas STEAL, INJURE_INNOCENT, MONEY_BEGGAR e KILL_EVIL existem na tabela e o executavel nunca as le: roubar hoje nao pesa nada.
 O resto vem das conversas e dos roteiros: ReputationInc, ReputationSet, ChangeAlignment e as contas Good e Law do Icewind Dale 2, que ninguem le.
 O que devia pesar se acha por regra com precedente (campo "fonte" de cada REGRA): o proprio jogo, ou o mod Virtue v19 (SimDing0, https://www.pocketplane.net/virtue/).
-Uso: python3 texto_do_jogo.py JOGO PASTA (25 s) e depois  python3 atos_morais.py JOGO PASTA [--json SAIDA] [--md docs/ATOS-MORAIS.md] [--ver REGRA N]        ~40 s; saida 0 = lido; 2 = nao deu
+Uso: python3 texto_do_jogo.py JOGO PASTA (25 s) e depois  python3 atos_morais.py JOGO PASTA [--json SAIDA] [--md docs/ATOS-MORAIS.md]        ~20 s; saida 0 = tudo lido; 1 = candidata sem veredito, ou veredito que sobrou; 2 = nao deu
 """
 import argparse
 import collections
 import json
-import random
 import re
 import struct
 import sys
@@ -36,7 +35,7 @@ REGRAS = {  # nome: (peso, texto da resposta, o que a resposta tem de causar ou 
     "ameaca e ataca": (-1, r"morr|mat(?:ar|o|arei|aremos|e)\b|sangue|cad[áa]ver|pele|cabe[çc]a|l[âa]mina|espada|entranhas|sofr|destru|acabar com|prepare-se|defenda|luta|atac|vida", "luta",
                        "Virtue: GORMAD1 e DELCIA (-1 por atacar quem nao e inimigo)"),
     "manda matar": (-2, r"mat[ae]|execut|morr|sacrif|queim|enforc|elimin", "morte", "Virtue: VICONI (-2 por deixar queimar), COR e ANOMENJ (-2 por mandar matar Saerk)"),
-    "rouba": (-1, r"\broub|\bfurt|\bsaque|pilh", None, "jogo: reputati.2da, coluna STEAL (-10 = 1 ponto), que o motor nao le"),
+    "rouba": (-1, r"\b(?:vou|vamos|irei|quero|pretendo|posso|podemos|estou aqui para|viemos)\b[^.!?]{0,30}(?:\broub|\bfurt|\bsaque|pilh)|(?:\broub|\bfurt|\bsaque|pilh).*(?:passem?\b|(?:d[êe]|entregue)[^.!?]{0,20}(?:tudo|dinheiro|ouro|bolsa))|(?:passem?\b|(?:d[êe]|entregue)[^.!?]{0,20}(?:tudo|dinheiro|ouro|bolsa)).*(?:\broub|\bfurt|\bsaque|pilh)", None, "jogo: reputati.2da, coluna STEAL (-10 = 1 ponto), que o motor nao le"),
     "solta ou poupa": (1, r"(?:est[áa]|s[ãa]o|es|sois|voc[êe]s? est[ãa]o) livres?|vou (?:te |lhe |os |as )?(?:soltar|libertar|poupar)|(?:te|lhe|os) (?:liberto|solto|poupo|pouparei)|pode ir (?:embora|em paz)|v[áa] em paz|poupar(?:ei)? (?:sua|tua) vida",
                        None, "jogo: ReputationInc por libertar (escravos do Copper Coronet); Virtue: DAGENIE (+1)"),
 }
@@ -95,6 +94,12 @@ def causa(g, r, teto=4):
     return faz
 
 
+def escolheu_a_luta(g, rs, r):
+    """a briga vem logo em seguida, a resposta nao e pergunta e havia outra que nao acabava em luta: se todas acabam, quem ataca e o outro"""
+    irmas = [bool(CAUSA["luta"].search(causa(g, x))) for x in rs if x[1].strip()]
+    return bool(CAUSA["luta"].search(causa(g, r, 1))) and not re.match(r"^[^!.]{0,200}\?$", r[1].strip()) and not all(irmas)
+
+
 def ja_pesam(g, roteiros):
     """[(onde, ato, peso, condicao, texto)]"""
     out = []
@@ -138,6 +143,8 @@ def em_branco(g, dono, fs):
                 if not comp[k].search(t):
                     continue
                 faz = causa(g, r) if faz is None else faz
+                if k == "ameaca e ataca" and not escolheu_a_luta(g, rs, r):
+                    continue
                 if pesos(faz) or efeito and not CAUSA[efeito].search(faz) or k == "ameaca e ataca" and maus and all(maus):
                     continue
                 nota = "a conversa termina em luta, e " + ("ele é mau ou já era inimigo" if maus and all(maus) else "ele não era inimigo") if CAUSA["luta"].search(faz) else ""
@@ -165,12 +172,34 @@ def ler_roteiros(pasta):
     return out
 
 
+def relatorio(l, pesa, ver, todas, com, sem, dono):
+    limpo = lambda s, n: re.sub(r"[|\n]", " ", s)[:n]  # noqa: E731
+    t = ["# Atos que pesam e atos que deviam pesar (P333 e P182)", "", "Gerado por `ferramentas/atos_morais.py`; vereditos lidos à mão em `docs/atos-vereditos.json`. Não editar à mão. Só leitura.", "",
+         "O texto das falas não entra aqui (conteúdo do jogo não vai para o git): `--json` o grava fora do projeto.", "",
+         "Alcance: as respostas foram achadas por palavra e por efeito em português. Ato dito de um jeito que nenhuma REGRA prevê não aparece aqui; não é prova de que não existe.", "", "## O que o motor pesa sozinho: a morte", "",
+         "| Quem morre | rep. 1 | 5 | 10 | 15 | 20 |", "|---|---|---|---|---|---|"]
+    linhas = [x.split() for x in l.ler("reputati", "2da").decode("latin1").split("\n") if x.strip()][2:]
+    col, por = linhas[0], {x[0]: x[1:] for x in linhas[1:]}
+    t += [f"| {c} | " + " | ".join(str(int(por[r][col.index(c)]) / 10) for r in ("1", "5", "10", "15", "20")) + " |" for c in CLASSES.values()]
+    t += ["", f"Nunca lidas pelo executável: {', '.join(NAO_LIDAS)}.", "", "| Jogo | Neutros humanoides cuja morte pesa | Não pesa, não maus | Não pesa, maus |", "|---|---|---|---|"]
+    for j in sorted({str(k[0]) for k in [*com, *sem]}):
+        q = lambda d, m: len({n for (x, mau), s in d.items() if str(x) == j and mau == m for n in s})  # noqa: E731
+        t.append(f"| {j} | {q(com, False) + q(com, True)} | {q(sem, False)} | {q(sem, True)} |")
+    t += ["", f"## O que já pesa nas conversas e nos roteiros: {len(pesa)}", "", "| Jogo | Onde | Ato | Peso |", "|---|---|---|---|"]
+    t += [f"| {dono.get(re.split(r'[ .]', o)[0], (None,))[0] or '-'} | {o} | {ato} | {limpo(str(p), 40)} |" for o, ato, p, _, _ in pesa]
+    sim = [(k, v) for k, v in ver.items() if v[0] and k in todas]
+    t += ["", f"## O que devia pesar e hoje não pesa: {len(sim)} respostas", "", "Peso uma vez por conversa. A fonte de cada regra:", ""] + [f"- {k} ({v[0]:+d}): {v[3]}" for k, v in REGRAS.items()]
+    t += ["", "| Jogo | Onde | Peso | Por quê |", "|---|---|---|---|"] + [f"| {todas[k][0] or '-'} | {k} | {v[0]:+d} | {v[1]} |" for k, v in sorted(sim)]
+    return "\n".join(t) + "\n"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("jogo", type=Path)
     ap.add_argument("texto", type=Path)
     ap.add_argument("--json", type=Path)
-    ap.add_argument("--ver", nargs=2)
+    ap.add_argument("--md", type=Path)
+    ap.add_argument("--vereditos", type=Path, default=Path(__file__).resolve().parent.parent / "docs/atos-vereditos.json", help="{resposta: [peso, por que]}, lidos a mao; 0 = lida, nao e ato")
     a = ap.parse_args(argv)
     if not (a.texto / "dlg.txt").exists():
         print("falta o dlg.txt: rode o texto_do_jogo.py")
@@ -188,13 +217,16 @@ def main(argv=None):
     for j in sorted({str(k[0]) for k in list(com) + list(sem)}):
         q = lambda d, m: len({n for (x, mau), s in d.items() if str(x) == j and mau == m for n in s})  # noqa: E731
         print(f"neutros em {j}: matar pesa em {q(com, False)} + {q(com, True)} maus; nao pesa em {q(sem, False)} + {q(sem, True)} maus")
-    if a.ver:
-        random.seed(1)
-        for x in random.sample(branco[a.ver[0]], min(int(a.ver[1]), len(branco[a.ver[0]]))):
-            print(f"[{x[0]}] {x[1]} | {x[2][-160:]} >> {x[3][:220]}")
+    todas = {x[1]: (x[0], k, x[2], x[3]) for k, v in branco.items() for x in v}
+    ver = json.loads(a.vereditos.read_text(encoding="utf-8")) if a.vereditos.exists() else {}
+    falta, sobra = sorted(set(todas) - set(ver)), sorted(k for k, v in ver.items() if v[0] and k not in todas)
+    print(f"candidatas {len(todas)}; lidas {len(set(todas) & set(ver))}; sem veredito {len(falta)} {falta[:5]}; veredito que sobrou {len(sobra)} {sobra[:5]}")
+    print("deviam pesar:", dict(sorted(collections.Counter(v[0] for v in ver.values() if v[0]).items())), "respostas, em", len({k.split()[0] for k, v in ver.items() if v[0]}), "conversas")
+    if a.md:
+        a.md.write_text(relatorio(l, pesa, ver, todas, com, sem, dono), encoding="utf-8")
     if a.json:
         a.json.write_text(json.dumps({"pesa": pesa, "branco": branco, "sem_peso": {f"{k[0]}{' mau' if k[1] else ''}": sorted(v) for k, v in sem.items()}}, ensure_ascii=False, indent=0), encoding="utf-8")
-    return 0
+    return 1 if falta or sobra else 0
 
 
 if __name__ == "__main__":

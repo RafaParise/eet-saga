@@ -1,0 +1,749 @@
+// virtude_atos.tph - gerado por ferramentas/virtude.py montar; nao editar a mao
+OUTER_SPRINT uv_d ~~
+ACTION_IF FILE_EXISTS_IN_GAME ~10firtha.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~10firtha.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 10firtha BEGIN 3 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_10firtha","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 10firtha BEGIN 4 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_10firtha","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 10firtha BEGIN 17 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_10firtha","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~11elytha.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~11elytha.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 11elytha BEGIN 44 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_11elytha","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 11elytha BEGIN 44 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_11elytha","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 11elytha BEGIN 56 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_11elytha","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 11elytha BEGIN 56 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_11elytha","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~20newemm.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~20newemm.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 20newemm BEGIN 17 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_20newemm","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 20newemm BEGIN 17 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_B_20newemm","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 20newemm BEGIN 17 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_B_20newemm","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~20newkat.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~20newkat.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 20newkat BEGIN 8 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_20newkat","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~20newsab.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~20newsab.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 20newsab BEGIN 19 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_20newsab","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~30enneli.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~30enneli.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 30enneli BEGIN 28 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_30enneli","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 30enneli BEGIN 32 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_30enneli","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~41nate.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~41nate.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 41nate BEGIN 5 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 41nate BEGIN 5 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 41nate BEGIN 11 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 41nate BEGIN 11 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 41nate BEGIN 13 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 41nate BEGIN 13 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 41nate BEGIN 14 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 41nate BEGIN 14 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 41nate BEGIN 23 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 41nate BEGIN 23 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_41nate","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~51barud.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~51barud.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 51barud BEGIN 7 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_51barud","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 51barud BEGIN 10 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_51barud","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~52aruma.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~52aruma.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 52aruma BEGIN 0 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_52aruma","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~52salisa.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~52salisa.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 52salisa BEGIN 0 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_52salisa","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 52salisa BEGIN 35 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_52salisa","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 52salisa BEGIN 36 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_52salisa","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 52salisa BEGIN 37 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_52salisa","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 52salisa BEGIN 40 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_52salisa","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 52salisa BEGIN 41 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_52salisa","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~60gerba2.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~60gerba2.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 60gerba2 BEGIN 23 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_60gerba2","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION 60gerba2 BEGIN 23 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_60gerba2","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~60jerms2.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~60jerms2.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 60jerms2 BEGIN 26 END BEGIN 5 END ~IncrementGlobalOnceEx("GLOBALUVA_B_60jerms2","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~63newzam.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~63newzam.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 63newzam BEGIN 0 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_63newzam","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 63newzam BEGIN 5 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_63newzam","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 63newzam BEGIN 11 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_63newzam","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 63newzam BEGIN 31 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_63newzam","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~63vylu.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~63vylu.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 63vylu BEGIN 2 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_63vylu","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~66bisbe.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~66bisbe.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 66bisbe BEGIN 2 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_66bisbe","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~67ormis.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~67ormis.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION 67ormis BEGIN 1 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_67ormis","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION 67ormis BEGIN 13 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_67ormis","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~abela.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~abela.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION abela BEGIN 5 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_abela","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION abela BEGIN 8 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_abela","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~aloraj.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~aloraj.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION aloraj BEGIN 162 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_aloraj","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION aloraj BEGIN 163 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_aloraj","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~amfaheed.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~amfaheed.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION amfaheed BEGIN 8 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_amfaheed","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ammerc03.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ammerc03.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ammerc03 BEGIN 11 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_P_ammerc03","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdaileen.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdaileen.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdaileen BEGIN 9 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdaileen","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION bdaileen BEGIN 15 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdaileen","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdaraya.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdaraya.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdaraya BEGIN 1 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdaraya","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdashati.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdashati.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdashati BEGIN 5 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdashati","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION bdashati BEGIN 6 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdashati","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdberahl.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdberahl.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdberahl BEGIN 8 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdberahl","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdchorst.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdchorst.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdchorst BEGIN 0 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_B_bdchorst","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bddeep.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bddeep.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bddeep BEGIN 32 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_bddeep","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION bddeep BEGIN 32 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_bddeep","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdhelvda.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdhelvda.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdhelvda BEGIN 18 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdhelvda","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdisabel.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdisabel.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdisabel BEGIN 38 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdisabel","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdjamven.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdjamven.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdjamven BEGIN 2 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_B_bdjamven","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION bdjamven BEGIN 22 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdjamven","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdkharmy.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdkharmy.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdkharmy BEGIN 10 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_bdkharmy","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION bdkharmy BEGIN 10 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_bdkharmy","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdmari.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdmari.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdmari BEGIN 8 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdmari","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION bdmari BEGIN 22 END BEGIN 5 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdmari","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdmaxwel.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdmaxwel.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdmaxwel BEGIN 5 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdmaxwel","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION bdmaxwel BEGIN 5 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdmaxwel","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdmkhiin.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdmkhiin.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdmkhiin BEGIN 14 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_B_bdmkhiin","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdrolff.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdrolff.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdrolff BEGIN 3 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdrolff","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdsemahl.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdsemahl.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdsemahl BEGIN 4 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdsemahl","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~bdtherto.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~bdtherto.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION bdtherto BEGIN 4 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdtherto","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION bdtherto BEGIN 6 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdtherto","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION bdtherto BEGIN 6 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdtherto","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION bdtherto BEGIN 8 END BEGIN 6 END ~IncrementGlobalOnceEx("GLOBALUVA_M_bdtherto","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~brage.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~brage.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION brage BEGIN 2 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_brage","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~brilla.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~brilla.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION brilla BEGIN 0 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_brilla","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~c6coran.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~c6coran.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION c6coran BEGIN 23 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_c6coran","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~c6drizz1.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~c6drizz1.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION c6drizz1 BEGIN 40 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_c6drizz1","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION c6drizz1 BEGIN 50 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_c6drizz1","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION c6drizz1 BEGIN 53 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_c6drizz1","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~carsa.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~carsa.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION carsa BEGIN 11 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_carsa","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~damelia.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~damelia.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION damelia BEGIN 14 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_damelia","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~daslave1.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~daslave1.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION daslave1 BEGIN 5 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_B_daslave1","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION daslave1 BEGIN 5 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_B_daslave1","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dbandoth.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~dbandoth.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION dbandoth BEGIN 24 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_dbandoth","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~doswald.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~doswald.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION doswald BEGIN 37 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_doswald","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~drizzt.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~drizzt.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION drizzt BEGIN 2 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_drizzt","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~drush.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~drush.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION drush BEGIN 0 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_drush","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION drush BEGIN 6 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_drush","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION drush BEGIN 12 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_drush","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dseer.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~dseer.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION dseer BEGIN 44 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_dseer","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dvera.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~dvera.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION dvera BEGIN 10 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_dvera","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION dvera BEGIN 22 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_dvera","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION dvera BEGIN 23 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_dvera","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION dvera BEGIN 24 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_dvera","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION dvera BEGIN 25 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_dvera","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION dvera BEGIN 26 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_dvera","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION dvera BEGIN 27 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_dvera","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~dynahe.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~dynahe.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION dynahe BEGIN 9 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_P_dynahe","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~embarl.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~embarl.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION embarl BEGIN 0 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_embarl","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION embarl BEGIN 4 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_embarl","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION embarl BEGIN 5 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_embarl","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~garren.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~garren.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION garren BEGIN 59 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_garren","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~gorcamb.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~gorcamb.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION gorcamb BEGIN 10 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gorcamb","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION gorcamb BEGIN 60 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gorcamb","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~gorcar.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~gorcar.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION gorcar BEGIN 18 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gorcar","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~gormad1.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~gormad1.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION gormad1 BEGIN 10 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gormad1","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION gormad1 BEGIN 23 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gormad1","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION gormad1 BEGIN 24 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gormad1","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION gormad1 BEGIN 38 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gormad1","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~gorodr1.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~gorodr1.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION gorodr1 BEGIN 34 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gorodr1","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION gorodr1 BEGIN 42 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gorodr1","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION gorodr1 BEGIN 57 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_gorodr1","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~gorsal.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~gorsal.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION gorsal BEGIN 4 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_P_gorsal","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION gorsal BEGIN 5 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_P_gorsal","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION gorsal BEGIN 9 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_P_gorsal","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION gorsal BEGIN 11 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_P_gorsal","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~hendak.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~hendak.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION hendak BEGIN 10 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_P_hendak","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION hendak BEGIN 12 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_P_hendak","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~hgkar01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~hgkar01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION hgkar01 BEGIN 9 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_hgkar01","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~hurgan.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~hurgan.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION hurgan BEGIN 19 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_B_hurgan","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~idryad2.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~idryad2.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION idryad2 BEGIN 6 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_idryad2","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~islsir.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~islsir.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION islsir BEGIN 1 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_islsir","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~janj.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~janj.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION janj BEGIN 432 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_janj","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION janj BEGIN 433 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_janj","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION janj BEGIN 434 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_janj","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION janj BEGIN 435 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_janj","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~jugdar01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~jugdar01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION jugdar01 BEGIN 4 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_P_jugdar01","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~keldorj.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~keldorj.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION keldorj BEGIN 476 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_keldorj","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION keldorj BEGIN 477 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_keldorj","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION keldorj BEGIN 478 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_keldorj","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION keldorj BEGIN 479 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_keldorj","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION keldorj BEGIN 480 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_keldorj","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~korshag.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~korshag.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION korshag BEGIN 8 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_korshag","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~kpdomo01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~kpdomo01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION kpdomo01 BEGIN 58 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_kpdomo01","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~larria.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~larria.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION larria BEGIN 4 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_larria","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~lena.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~lena.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION lena BEGIN 3 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_lena","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~llynis.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~llynis.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION llynis BEGIN 7 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_llynis","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~maeguy01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~maeguy01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION maeguy01 BEGIN 4 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_maeguy01","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION maeguy01 BEGIN 9 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_maeguy01","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~malla01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~malla01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION malla01 BEGIN 2 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_malla01","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~marlowe.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~marlowe.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION marlowe BEGIN 5 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_marlowe","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~nalia.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~nalia.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION nalia BEGIN 15 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_nalia","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~naliaj.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~naliaj.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION naliaj BEGIN 0 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_naliaj","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION naliaj BEGIN 22 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_naliaj","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohbnoob.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ohbnoob.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ohbnoob BEGIN 66 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_ohbnoob","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohdnaima.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ohdnaima.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ohdnaima BEGIN 3 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdnaima","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdnaima BEGIN 20 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdnaima","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdnaima BEGIN 20 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdnaima","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdnaima BEGIN 21 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdnaima","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdnaima BEGIN 21 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdnaima","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohdtmfil.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ohdtmfil.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ohdtmfil BEGIN 45 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdtmfil","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdtmfil BEGIN 45 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdtmfil","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdtmfil BEGIN 85 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdtmfil","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdtmfil BEGIN 85 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdtmfil","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdtmfil BEGIN 110 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdtmfil","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdtmfil BEGIN 110 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdtmfil","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohdyarr.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ohdyarr.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ohdyarr BEGIN 4 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdyarr","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdyarr BEGIN 7 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdyarr","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdyarr BEGIN 11 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdyarr","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdyarr BEGIN 34 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdyarr","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohdyarr BEGIN 44 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohdyarr","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohnbarke.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ohnbarke.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ohnbarke BEGIN 7 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_ohnbarke","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohrbssm1.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ohrbssm1.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ohrbssm1 BEGIN 0 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_ohrbssm1","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION ohrbssm1 BEGIN 0 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_ohrbssm1","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohrgeld.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ohrgeld.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ohrgeld BEGIN 12 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohrgeld","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohrgeld BEGIN 13 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohrgeld","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohrgeld BEGIN 14 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohrgeld","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ohrjolst.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ohrjolst.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ohrjolst BEGIN 9 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohrjolst","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohrjolst BEGIN 9 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohrjolst","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohrjolst BEGIN 10 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohrjolst","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION ohrjolst BEGIN 10 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_ohrjolst","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~palern.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~palern.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION palern BEGIN 0 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_palern","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~pangwa.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~pangwa.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION pangwa BEGIN 0 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_pangwa","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~ppsail02.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~ppsail02.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION ppsail02 BEGIN 2 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_ppsail02","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~riggilo.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~riggilo.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION riggilo BEGIN 0 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_riggilo","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION riggilo BEGIN 10 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_riggilo","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~safanj.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~safanj.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION safanj BEGIN 430 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_safanj","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sarmag01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~sarmag01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION sarmag01 BEGIN 1 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_sarmag01","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sartem01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~sartem01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION sartem01 BEGIN 15 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_sartem01","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~sarthf1.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~sarthf1.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION sarthf1 BEGIN 8 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_sarthf1","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~shape.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~shape.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION shape BEGIN 15 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_shape","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~shthlt01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~shthlt01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION shthlt01 BEGIN 67 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_shthlt01","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~trax.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~trax.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION trax BEGIN 12 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_trax","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~trevil01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~trevil01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION trevil01 BEGIN 32 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_trevil01","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~udsilver.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~udsilver.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION udsilver BEGIN 20 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_udsilver","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~udsola01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~udsola01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION udsola01 BEGIN 117 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_udsola01","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~udsvir03.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~udsvir03.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION udsvir03 BEGIN 14 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_B_udsvir03","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION udsvir03 BEGIN 40 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_udsvir03","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~udsvir08.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~udsvir08.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION udsvir08 BEGIN 0 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_udsvir08","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION udsvir08 BEGIN 3 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_udsvir08","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION udsvir08 BEGIN 4 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_udsvir08","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION udsvir08 BEGIN 5 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_udsvir08","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION udsvir08 BEGIN 10 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_udsvir08","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION udsvir08 BEGIN 11 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_udsvir08","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION udsvir08 BEGIN 14 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_udsvir08","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~udtrap05.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~udtrap05.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION udtrap05 BEGIN 11 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_udtrap05","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uhmay01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~uhmay01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION uhmay01 BEGIN 21 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_uhmay01","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION uhmay01 BEGIN 21 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_M_uhmay01","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~uhogre01.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~uhogre01.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION uhogre01 BEGIN 0 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_P_uhogre01","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION uhogre01 BEGIN 2 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_P_uhogre01","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION uhogre01 BEGIN 13 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_P_uhogre01","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION uhogre01 BEGIN 16 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_P_uhogre01","GLOBALUVVIRT",-2)~
+ADD_TRANS_ACTION uhogre01 BEGIN 17 END BEGIN 3 END ~IncrementGlobalOnceEx("GLOBALUVA_P_uhogre01","GLOBALUVVIRT",-2)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~valygar.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~valygar.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION valygar BEGIN 0 END BEGIN 4 END ~IncrementGlobalOnceEx("GLOBALUVA_M_valygar","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~vulova.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~vulova.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION vulova BEGIN 5 END BEGIN 2 END ~IncrementGlobalOnceEx("GLOBALUVA_M_vulova","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~wwswoo.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~wwswoo.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION wwswoo BEGIN 19 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_M_wwswoo","GLOBALUVVIRT",-1)~
+ADD_TRANS_ACTION wwswoo BEGIN 20 END BEGIN 0 END ~IncrementGlobalOnceEx("GLOBALUVA_M_wwswoo","GLOBALUVVIRT",-1)~
+~~~~~ END
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~yeslij.dlg~ BEGIN
+  OUTER_SET uv_c = 0 COPY_EXISTING - ~yeslij.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0
+  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%
+ADD_TRANS_ACTION yeslij BEGIN 105 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_yeslij","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION yeslij BEGIN 106 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_yeslij","GLOBALUVVIRT",1)~
+ADD_TRANS_ACTION yeslij BEGIN 107 END BEGIN 1 END ~IncrementGlobalOnceEx("GLOBALUVA_B_yeslij","GLOBALUVVIRT",1)~
+~~~~~ END
+END
+<<<<<<<< .../uvatos.d
+%uv_d%
+>>>>>>>>
+COMPILE EVALUATE_BUFFER ~.../uvatos.d~

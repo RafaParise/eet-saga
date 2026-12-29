@@ -75,14 +75,16 @@ def fases(nomes, feitico):
     todos = lambda acao: " ".join(E(f'ActionOverride("uvt{i}",{acao})') for i in range(len(nomes)))  # noqa: E731
     um = lambda nome, acao: E(f'ActionOverride("uvt{list(nomes).index(nome)}",{acao})') if nome in nomes else ""  # noqa: E731
     minima = " ".join(E(f'ActionOverride({q},ApplySpellRES("{d.MINIMA}",Myself))') for q in ("Player1", *(f'"uvt{i}"' for i in range(len(nomes))), "NearestEnemyOf(Player1)"))
-    return [(800, "uvLog('comeca')"), (1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (4000, E('ActionOverride(Player1,CreateCreatureObjectOffset("GIBBER",Player1,[60.40]))')), (1500, minima),
+    inimigo = [(3000, E('ActionOverride(Player1,CreateCreatureObjectOffset("GIBBER",Player1,[60.40]))')), (1500, minima)]
+    # os chamados por ultimo: em 29/12 eles acabaram com o gibberling antes dos golpes
+    return [(800, "uvLog('comeca')"), (1500, "if not uvC then uvC = C or CLUAConsole:new() end"), *inimigo,
             (1500, " ".join([um("MAGO", f'ApplySpellRES("{feitico["dado"]}",Myself)'), um("MAGO", f'ApplySpellRES("{feitico["tempo"]}",Myself)'), um("PATRULHEIRO", f'ApplySpellRES("{feitico["caca"]}",Myself)'), "uvLog('escolhas')"])),
-            (3000, todos('ForceSpellRES("SPPR103",Player1)')), (3000, todos('ForceSpellRES("SPWI309",Myself)')), (3000, todos('ForceSpellRES("SPWI114",Myself)')), (4000, todos('ForceSpellRES("SPWI112",NearestEnemyOf(Myself))')), (2000, E("SaveGame(1)")),
+            (3000, todos('ForceSpellRES("SPPR103",Player1)')), (3000, todos('ForceSpellRES("SPWI114",Myself)')), (4000, todos('ForceSpellRES("SPWI112",NearestEnemyOf(Myself))')), (2500, E("SaveGame(1)")),
             *[(4000, todos("AttackReevaluate(NearestEnemyOf(Myself),60)"))] * 5, (1500, todos("ClearActions(Myself)")),
             (2000, todos("ApplyDamage(Myself,60,CRUSHING)")), (3000, " ".join([um("DRUIDA", 'ForceSpellRES("SPCL612",Myself)'), um("METAMORFO", f'ForceSpellRES("{feitico["fera"]}",Myself)'), "uvLog('formas')"])),
-            (3000, um("METAMORFO", f'ApplySpellRES("{feitico["lunar"]}",Myself)') + " uvLog('lunar')"),
-            (5000, " ".join(E(f'ActionOverride(NearestEnemyOf(Player1),ForceSpellRES("SPWI205",{q}))') for q in ('"uvt4"', '"uvt0"'))), (5000, E('ActionOverride(NearestEnemyOf(Player1),ForceSpellRES("SPWI205","uvt0"))')),
-            (3500, E("SaveGame(2)")), (2500, "uvLog('meio')"), (500, "uvLog('fim')")]
+            (3000, um("METAMORFO", f'ApplySpellRES("{feitico["lunar"]}",Myself)') + " uvLog('lunar')"), *inimigo,
+            *[(5000, E(f'ActionOverride(NearestEnemyOf(Player1),ForceSpellRES("SPWI205","uvt{i}"))')) for i in (4, 0)],
+            (4000, todos('ForceSpellRES("SPWI309",Myself)')), (3500, E("SaveGame(2)")), (2500, "uvLog('meio')"), (500, "uvLog('fim')")]
 
 
 def comparar(texto, gastas):
@@ -154,7 +156,7 @@ def main(argv=None):
     gastas = {}
     for k in (1, 2):
         save = next(iter((a.destino / "dois/s0").glob(f"00000000{k}-*")), None)
-        ficha = next((z[1] for z in v.criados(v.gam_de(save).read_bytes()) if z[1][0x280:0x284] == b"uvt4"), None) if save else None
+        ficha = next((z[1] for z in v.criados(v.gam_de(save).read_bytes()) if z[1][0x280:0x284].lower() == b"uvt4"), None) if save else None
         if ficha:
             gastas[k] = prontas(ficha)
     s, linhas = comparar(log.read_text(errors="replace") if log.is_file() else "", gastas)

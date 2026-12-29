@@ -1,0 +1,19 @@
+// moradores_do_vale.tph - P333 (29/12/2026): no Icewind Dale original estas 108 fichas sao da classe INNOCENT (155), e mata-las derruba a reputacao pela reputati.2da. A conversao iwd1_eet trocou a classe
+// ("INNOCENT nao havera, no lugar NO_CLASS") e matar um morador do Vale saia de graca. Volta so o byte da classe, com o do jogo comprado como fonte; vida, nivel, magias e conversa ficam.
+// Conferido: nenhuma missao nem roteiro da saga pergunta pela morte de uma delas, e nenhuma conversa obriga a luta. Confere: python3 ferramentas/moradores_do_vale.py JOGO sai 0.
+ACTION_FOR_EACH uv_c IN
+  accalia aldwin ambere ambereh amelia apsel arden ardend baldemad baldemar barkeep bedd1 beorn callard callards calliana cfcapvil chairm1 chairm2 chairm3 chairm4 churin
+  cmcapvil conlan damien davin denaini eboy1 eboy2 egenia egirl1 egirl2 emmerich emmrchd emmrchh erevain fcapvil fengla fengla2 ferg ffcapvil fmcapvil gaspar geezer
+  gelarith gerth ginafae guello gus hailee haileeh harald hildreth hobart2 innkpr jemel jermsy jhonen karrl katown1 katown2 katown3 lehland lethias mcapvil murdaugh nate
+  norl oldjed orrick oswald pomab rawleigh roald serrhya sheemish slavef1 slavef2 slavef3 slavef4 slavef5 slavem1 slavem2 slavem3 slavem5 soth stoolm1 stoolm2 stoolm3
+  tarnelm telanis thom tiernon townief1 townief2 townief3 townief4 townief5 towniem1 towniem2 towniem3 towniem4 towniem5 tybald urnst valestis whitcomb youngned
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c%.cre~ BEGIN
+    COPY_EXISTING ~%uv_c%.cre~ ~override~
+      PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+        READ_ASCII 0 uv_v (8)
+        PATCH_IF ~%uv_v%~ STR_EQ ~CRE V1.0~ BEGIN WRITE_BYTE 0x273 155 END
+      END
+    BUT_ONLY
+  END
+END

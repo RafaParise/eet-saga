@@ -233,7 +233,8 @@ static void ajusta(char *s, char *e) {
         return;
     }
     int conta = tempo == 0 || tempo == 10;
-    if (op != 12 && op != 17 && op != 24 && op != 67 && !(conta && *dura > 0)) return;
+    int chama = op == 67 || op == 127 || op == 331; /* os tres efeitos de invocar */
+    if (op != 12 && op != 17 && op != 24 && !chama && !(conta && *dura > 0)) return;
     if (op == 24 && EM(int, e + 0x40) & 0x1f && (r = poder(s, "coragem"))) {
         int n = nivel_em(s, r->lugar), mais = n >= 18 ? 5 : 1 + (n - 2) / 4;
         EM(int, e + 0x44) += mais;
@@ -244,7 +245,7 @@ static void ajusta(char *s, char *e) {
         *valor += 2 + magia[4] - '0';
         anota("cura", de, *valor, *dados);
     }
-    if (op == 67 && conta && *dura > 0 && (r = poder(de, "chama"))) {
+    if (chama && conta && *dura > 0 && (r = poder(de, "chama"))) {
         int n = nivel_em(de, r->lugar) / 2, antes = *dura;
         *dura += (n > 0 ? n : 1) * (tempo ? 90 : 6);
         anota("chama", de, antes, *dura);

@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 PURAS = {1: "MAGE", 2: "FIGHTER", 3: "CLERIC", 4: "THIEF", 5: "BARD", 6: "PALADIN", 11: "DRUID", 12: "RANGER", 19: "SORCERER", 20: "MONK", 21: "SHAMAN"}
-CLAB = {1: "clabma01", 2: "clabfi01", 3: "clabpr01", 4: "clabth01", 5: "clabba01", 6: "clabpa01", 11: "clabdr01", 12: "clabrn01", 19: None, 20: "clabmo01", 21: "clabsh01"}
+CLAB = {1: "clabma01", 2: "clabfi01", 3: "clabpr01", 4: "clabth01", 5: "clabba01", 6: "clabpa01", 11: "clabdr01", 12: "clabrn01", 19: "clabma01", 20: "clabmo01", 21: "clabsh01"}
 SAVE = {1: "savewiz", 2: "savewar", 3: "saveprs", 4: "saverog", 5: "saverog", 6: "savewar", 11: "saveprs", 12: "savewar", 19: "savewiz", 20: "savemonk", 21: "saveprs"}
 MAGIA = {1: "mxsplwiz", 3: "mxsplprs", 5: "mxsplbrd", 6: "mxsplpal", 11: "mxspldru", 12: "mxsplran", 19: "mxsplsrc", 21: "mxsplshm"}
 GUERREIROS = {2, 6, 12}
@@ -113,7 +113,7 @@ class Medidor:
         for r in self.tab("kitlist").values():
             c = int(r["CLASS"]) if r.get("CLASS", "*").isdigit() else 0
             if c in PURAS and r["ABILITIES"] != "*" and r["ROWNAME"] not in ("GRIZZLY_BEAR", "LATHANDER_X"):
-                yield r["ROWNAME"].upper(), c, r["ABILITIES"].lower()
+                yield r["ROWNAME"].upper(), c, "clabma01" if r["ROWNAME"].upper() == "WILDMAGE" else r["ABILITIES"].lower()  # o motor da a do mago ao desvairado (partida de 29/12)
 
     def linha(self, tabela, kit, classe):
         t = self.tab(tabela)
@@ -121,48 +121,67 @@ class Medidor:
         apelidos = {"FERALAN": "ARCHER", "BEASTMASTER": "BEAST_MASTER"}
         return t.get(kit) or t.get(apelidos.get(kit, "")) or t.get(PURAS[classe])
 
-    def poderes(self, clab, nivel, classe=0):
-        """(efeitos permanentes somados, usos de poderes ganhos, magias que faltaram ler)."""
-        soma, usos, imunes, faltam = {}, 0, set(), set()
+    def vale(self, linha, p1, classe, kit, nivel):
+        """a condicao de um 326 (linha da splprot) para esta classe, kit e nivel; estado que ninguem tem ainda vale por falso"""
+        r = list(self.tab("splprot").values())[linha] if linha < len(self.tab("splprot")) else None
+        if not r:
+            return True
+        stat, valor, rel = (int(x, 0) if x.lstrip("-").replace("x", "").isalnum() else 0 for x in list(r.values())[-3:])
+        valor = p1 if valor == -1 else valor
+        tem = {0x10D: classe, 152: kit, 34: nivel, 68: 0, 69: 0, 0x112: None}.get(stat, "?")
+        if tem == "?":
+            return True
+        if tem is None:
+            return rel == 5
+        return {0: tem <= valor, 1: tem == valor, 2: tem < valor, 3: tem > valor, 4: tem >= valor, 5: tem != valor}.get(rel, True)
+
+    def poderes(self, clab, nivel, classe=0, kit=""):
+        """(efeitos permanentes somados, usos de poderes ganhos, magias que faltaram ler). O 321 tira o que o feitico citado tinha posto: os nossos poderes se renovam a cada nivel (29/12: o Bobo com +10 de armadura)"""
+        ativos, usos, faltam, dados = [], 0, set(), []
+        numero = next((int(r["KITIDS"], 0) for r in self.tab("kitlist").values() if r["ROWNAME"].upper() == kit.upper()), 0x4000) if kit not in PURAS.values() else 0x4000
 
         def aplicar(nome, prof=0):
             if nome not in self.spl:
                 self.spl[nome] = self.l.ler(nome, "spl")
             if not self.spl[nome]:
                 faltam.add(nome)
+            por = lambda k, v, modo="soma": ativos.append((nome, k, v, modo))  # noqa: E731
             if nome == "uvmofi":  # univo_eet 670: tira o reforco de novico do monge
-                soma["hit"], soma["dano"] = soma.get("hit", 0) - 2, soma.get("dano", 0) - 2
+                por("hit", -2), por("dano", -2)
             for op, p1, p2, tempo, rec in efeitos_spl(self.spl[nome], nivel):
                 if op == 177 and p2 == 5 and rec:  # efeito num .eff que so vale para uma classe (as medidas aqui sao puras)
                     e = self.l.ler(rec, "eff")
                     if p1 != classe or len(e) < 0x28:
                         continue
                     op, p1, p2 = struct.unpack_from("<I", e, 0x10)[0], *struct.unpack_from("<ii", e, 0x1C)
-                if op in (146, 148, 326) and rec and prof < 3:
-                    aplicar(rec, prof + 1)
+                if op == 171:  # uso dado por um AP_ que pergunta quem e
+                    dados.append(rec)
+                elif op == 321:
+                    ativos[:] = [a for a in ativos if a[0] != rec]
+                elif op in (146, 148, 326) and rec and prof < 6:
+                    if op != 326 or self.vale(p2, p1, classe, numero, nivel):
+                        aplicar(rec, prof + 1)
                 elif op == 1 and p2 in (0, 1):
-                    k = "apr" if p2 == 0 else "apr_fixo"
                     v = ATAQUES.get(p1, 0) if p1 >= 0 else -ATAQUES.get(-p1, 0)
-                    soma[k] = soma.get(k, 0) + v if p2 == 0 else v
+                    por("apr" if p2 == 0 else "apr_fixo", v, "soma" if p2 == 0 else "fixo")
                 elif op == 0:
-                    k = "ca_base" if p2 == 16 else "ca" if p2 == 0 else "ca_parte"
-                    soma[k] = min(soma.get(k, 10), p1) if k == "ca_base" else soma.get(k, 0) + p1
+                    por(*(("ca_base", p1, "menor") if p2 == 16 else ("ca" if p2 == 0 else "ca_parte", p1)))
                 elif op in (54, 278, 284, 306):
-                    soma["hit"] = soma.get("hit", 0) + (p1 if p2 == 0 else 0)
+                    por("hit", p1 if p2 == 0 else 0)
                 elif op in (73, 285, 289):
-                    soma["dano"] = soma.get("dano", 0) + (p1 if op != 73 or p2 == 0 else 0)
+                    por("dano", p1 if op != 73 or p2 == 0 else 0)
                 elif op == 18 and p2 in (0, 3):
-                    soma["vida"] = soma.get("vida", 0) + p1
+                    por("vida", p1)
                 elif op in (33, 34, 35, 36, 37):
-                    soma["prot"] = soma.get("prot", 0) + (p1 / 5 if p2 == 0 else 0)
+                    por("prot", p1 / 5 if p2 == 0 else 0)
                 elif op == 325:
-                    soma["prot"] = soma.get("prot", 0) + p1
+                    por("prot", p1)
                 elif op == 166:
-                    soma["rm"] = p1 if p2 == 1 else soma.get("rm", 0) + p1
+                    por("rm", p1, "fixo" if p2 == 1 else "soma")
                 elif op in (86, 87, 88, 89):
-                    soma["fis"] = soma.get("fis", 0) + p1 / 4 if p2 == 0 else max(soma.get("fis", 0), p1 / 4)
+                    por("fis", p1 / 4, "soma" if p2 == 0 else "maior")
                 elif op == 101:
-                    imunes.add(p2)
+                    por("imune", p2, "imune")
 
         for hab in (self.tab(clab) if clab else {}).values():  # feiticeiro puro nao tem tabela: a clabso01 e do discipulo de dragao
             for n in range(1, nivel + 1):
@@ -171,9 +190,13 @@ class Medidor:
                     usos += 1
                 elif v[:3].upper() == "AP_":
                     aplicar(v[3:].lower())
+        soma, imunes = {}, {v for _, _, v, modo in ativos if modo == "imune"}
+        for _, k, v, modo in ativos:
+            if modo != "imune":
+                soma[k] = {"soma": soma.get(k, 0) + v, "fixo": v, "menor": min(soma.get(k, 10), v), "maior": max(soma.get(k, 0), v)}[modo]
         soma["imunes"] = len(imunes)
         soma["quais"] = frozenset(imunes)
-        return soma, usos, faltam
+        return soma, usos + len(dados), faltam
 
     def punho(self, nivel):
         d = self.l.ler(self.tab("monkfist")[str(nivel)]["RESREF"].lower(), "itm")
@@ -184,7 +207,7 @@ class Medidor:
     def medir(self, kit, classe, clab, nivel):
         g = classe in GUERREIROS
         ca_alvo, mais = referencia(nivel)
-        soma, usos, faltam = self.poderes(clab, nivel, classe)
+        soma, usos, faltam = self.poderes(clab, nivel, classe, kit)
         hp = vida(self.tab(self.linha("hpclass", kit, classe)["TABLE"]), nivel) + soma.get("vida", 0)
         thac0 = int(self.tab("thac0")[PURAS[classe]][str(nivel)])
         if classe == 20:

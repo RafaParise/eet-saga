@@ -191,8 +191,14 @@ def com_convidados(pasta):
     except Exception as e:  # noqa: BLE001
         print(f"sem as pericias do livro: {e}")
         so3 = None
-    if so or so2 or so3:
-        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3) if x)
+    try:  # P333: morte e furto na conta de virtude, so com o componente 2200
+        import virtude
+        so4 = virtude.compilar() if (Path(pasta) / "override" / virtude.MARCA).is_file() and virtude.convidados.serve(pasta) else None
+    except Exception as e:  # noqa: BLE001
+        print(f"sem a morte e o furto na conta de virtude: {e}")
+        so4 = None
+    if so or so2 or so3 or so4:
+        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3, so4) if x)
     return amb
 
 

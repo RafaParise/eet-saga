@@ -4,6 +4,14 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- 2200, 2210 e 2220 no instalador, virtude.so no lançador, tabela do que fica preso ao alinhamento
+- P322: o Encanto do invocador vale nos três efeitos de invocar; provas acertadas (vida gravada na ficha, chamados por último)
+- P331: o lado mau pago e a conta de virtude juntos, nas duas ordens, dão no mesmo
+- P331: mau_bem_pago.tph, sete missões do BG2 em que o lado mau pagava menos (valores do aTweaks 4.53, CC BY-NC-SA 3.0); testado com o WeiDU, falta partida
+- P333: componentes 2200 (conta de virtude, 213 atos, virtude.so) e 2210 (moradores do Vale), testados com o WeiDU; falta partida
+- P319: esconder-se a vista provado em partida (saida 0); a prova julga so com o inimigo olhando, e a dos recrutas desconta a marca
+- P333 e P331: 912 respostas lidas, 213 deviam pesar; ganhos por escolha; texto do jogo fora dos documentos
+- P320: a régua das classes ve o 321 e as perguntas de quem e; com o 2190, 0 classe dominada em todos os níveis
 - Ganhos por lado conta a recompensa de roteiro
 - P322: prova da biblioteca, lista da duração da Escultura; compra conta a pilha
 - P331 e P333: atos_morais.py, juizo_dos_atos.py e ganhos_por_lado.py; a régua proposta com fonte

@@ -33,7 +33,7 @@ NA_HORA = {23, 150, 163}  # agem quando chegam e nao ficam na ficha, mesmo com p
 COM_DADO = {12, 17, 18, 67, 127, 331}  # nos outros os dois numeros do dado sao a faixa de nivel de quem recebe
 SORTEIA = {129}  # o jogo grava na ficha o que o dado deu
 HOSTIS = {12, 13, 24, 38, 39, 40, 45, 74, 78, 109, 128, 175, 185}  # caiu no aliado: a prova lanca no inimigo
-SEM_LEITURA = {2, 9, 337, 58, 77, 79, 146, 164, 171, 172, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 210, 230, 229, 177, 124}
+SEM_LEITURA = {2, 9, 337, 58, 77, 79, 146, 164, 171, 172, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 230, 229, 177, 124}
 ANTES = {("DWARVEN_DEFENDER", "Defesa renovada"): ("Defesa sem medo", 81)}  # poder que so vale com outro ligado: (qual, o estado que ele poe)
 Efeito = collections.namedtuple("Efeito", "quem op p1 p2 dur fonte quando dado res", defaults=("",))  # quando: ja, golpe, aura, gatilho, revide; dur None = para sempre, 0 = na hora
 Pessoa = collections.namedtuple("Pessoa", "nivel geral mau aliado estados classe vida bits", defaults=(2, 300, 0))
@@ -144,12 +144,17 @@ def esperado(j, spl, nivel, gente, lanca="a", alvo=None, quando="ja", direto=Fal
             if tempo in (3, 4) and dur and op not in (318, 324):
                 duvida.append(f"{spl}: efeito {op} so vem depois de {dur} s")
                 continue
+            if op in (318, 324) and res.upper() != spl.upper():
+                continue  # protege contra outro feitico: neste nao vale nada (medido em 29/12/2026, Golpe Sagrado copiado cegou quem lancou)
             if op in (318, 324):
                 v = dono == origem if p2 < len(j.prot) and j.prot[p2][1].lower() == "0x100" else j.vale(p2, p1, gente[dono])  # SOURCE: menos quem lancou
                 if v is None:
                     duvida.append(f"{spl}: condicao {j.prot[p2][0] if p2 < len(j.prot) else p2}")
                 elif v:
                     break
+                continue
+            if op == 210:  # Palavra de Poder: Atordoar: na ficha fica o 45, com o prazo que a vida der
+                out.append(Efeito(dono, 45, p1, p2, None, spl.upper(), quando, dado, "PRAZO"))
                 continue
             if op == 209:  # Palavra de Poder: Matar, a de fabrica
                 if gente[dono].vida >= 60:
@@ -325,6 +330,9 @@ def julgar(caso, saves):
             curto = e.quando != "ja" and e.dur is not None and e.dur <= 5
             (falta if curto else erros).append(f"{e.quem} sem o efeito {e.op} ({e.p1}, {e.p2}) de {e.fonte} [{e.quando}]")
             continue
+        if e.res == "PRAZO":
+            certos += 1
+            continue
         if e.op in SORTEIA:
             achados = [(x[0], x[1], e.p2, *x[3:]) for x in achados]
         if not any(x[1:3] == (e.p1, e.p2) for x in achados):
@@ -386,6 +394,31 @@ def gasta(j, spl, nivel):
     return False
 
 
+def caso_de(j, s, nivel, estados=(), morto=False, hostil=False):
+    """o caso de um feitico: em quem se lanca e o que se espera, pelos bytes"""
+    alvo = "a" if j.forma(s, nivel)[0] in (5, 7) else "c" if j.l.ler(s, "spl")[0x19] & 4 or hostil else "b"  # 0x400 = hostil
+    j.leu_vida = False
+    quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto), alvo=alvo)
+    if alvo == "b" and any(e.op in HOSTIS and e.quando == "ja" for e in quer):
+        alvo = "c"
+        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto), alvo=alvo)
+    vidas, nivel_c, ops = dict.fromkeys("abcde", VIDA), NIVEL_C, {e.op for e in quer}
+    if PULA in ops:
+        alvo = "d"
+    if alvo == "a" and not quer:  # Ver o invisivel: so mexe em quem esta sumido
+        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto, sumido=True), alvo=alvo)
+    if alvo == "c" and not any(e.quem == "c" for e in quer) and not j.leu_vida:
+        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto, nivel_c=1), alvo=alvo)
+        nivel_c = 1
+    area = area or bool(ops & {67, PULA})  # lugar largo, um longe do outro
+    if j.leu_vida and alvo != "a" and not any(e.quem == alvo for e in quer):  # so pega quem tem pouca vida
+        alvo = "c"
+        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto, True), alvo=alvo)
+        vidas["c"] = FRACO
+    return {"spl": s, "nivel": nivel, "alvo": alvo, "quer": quer, "duvida": sorted(set(duvida)), "area": area,
+            "quando": {e.quando for e in quer} | {"golpe" for e in quer if e.op in GOLPES}, "costas": any(e.op == 340 for e in quer), "proj": j.forma(s, nivel)[1], "morto": morto, "nivel_c": nivel_c, "mal": {CURA[e.op][0] for e in quer if e.op in CURA and e.quem != "a"}, "devolve": next((e.p2 for e in quer if e.op == DEVOLVE), None), "longe": any(e.op == 249 for e in quer), "gasta": gasta(j, s, nivel), "vida": vidas}
+
+
 def casos(cl, pl, l, j, kits=None):
     """([caso], [o que a copia nao tem])"""
     m, out, fora, conta = cl.montar(l), [], [], collections.Counter()
@@ -397,13 +430,18 @@ def casos(cl, pl, l, j, kits=None):
             for x in f[2] if f else ():
                 if struct.unpack_from("<H", x)[0] == 328 and struct.unpack_from("<i", x, 8)[0] in cl.ESTADOS:
                     cores.setdefault(struct.unpack_from("<i", x, 8)[0], n)
+    postos = {x[1].encode() for x in getattr(m, "cantos", ())}
+
+    def limpos(b):
+        """como o conferir da EET: sem o efeito que o componente poe nas magias do jogo depois de copia-las"""
+        return [e for e in cl.so_efeitos(b) if e[20:28].split(b"\0")[0].lower() not in postos]
     for p in pl.PODERES:
         conta[p.kit] += 1
         base = f"uv{cl.CODIGO[p.kit].lower()}{conta[p.kit]:02d}"
         if kits and p.kit not in kits or p.jeito in ("texto", "usos"):
             continue
         meus = [n for n in m.spl if n.startswith(base)]
-        if any(len(l.ler(n, "spl")) < 0x72 or cl.so_efeitos(l.ler(n, "spl")) != cl.so_efeitos(m.spl[n][0]) for n in meus):
+        if any(len(l.ler(n, "spl")) < 0x72 or limpos(l.ler(n, "spl")) != limpos(m.spl[n][0]) for n in meus):
             fora.append(f"{p.kit} {p.nome}")
             continue
         opcoes = {n for k, ns in m.menus.items() if k.startswith(base) for n in ns}
@@ -430,28 +468,7 @@ def casos(cl, pl, l, j, kits=None):
                 for cor in pre:
                     if nivel == 30 and primeiro != 30 and not cor and j.forma(s, 30) == j.forma(s, primeiro) and p.jeito != "dado":
                         continue
-                    morto = p.kit == "UNDEAD_HUNTER"
-                    alvo = "a" if j.forma(s, nivel)[0] in (5, 7) else "c" if l.ler(s, "spl")[0x19] & 4 or p.hostil else "b"  # 0x400 = hostil
-                    j.leu_vida = False
-                    quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, cor[1:], morto), alvo=alvo)
-                    if alvo == "b" and any(e.op in HOSTIS and e.quando == "ja" for e in quer):
-                        alvo = "c"
-                        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, cor[1:], morto), alvo=alvo)
-                    vidas, nivel_c, ops = dict.fromkeys("abcde", VIDA), NIVEL_C, {e.op for e in quer}
-                    if PULA in ops:
-                        alvo = "d"
-                    if s.startswith("uvil") and alvo == "a" and not quer:  # Ver o invisivel: so mexe em quem esta sumido
-                        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, cor[1:], morto, sumido=True), alvo=alvo)
-                    if alvo == "c" and not any(e.quem == "c" for e in quer) and not j.leu_vida:
-                        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, cor[1:], morto, nivel_c=1), alvo=alvo)
-                        nivel_c = 1
-                    area = area or bool(ops & {67, PULA})  # lugar largo, um longe do outro
-                    if j.leu_vida and alvo != "a" and not any(e.quem == alvo for e in quer):  # so pega quem tem pouca vida
-                        alvo = "c"
-                        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, cor[1:], morto, True), alvo=alvo)
-                        vidas["c"] = FRACO
-                    out.append({"kit": p.kit, "nome": p.nome, "titulo": m.nomes.get(s, p.nome), "spl": s, "nivel": nivel, "pre": cor[:1], "alvo": alvo, "quer": quer, "duvida": sorted(set(duvida)), "area": area,
-                                "quando": {e.quando for e in quer} | {"golpe" for e in quer if e.op in GOLPES}, "costas": any(e.op == 340 for e in quer), "proj": j.forma(s, nivel)[1], "morto": morto, "nivel_c": nivel_c, "mal": {CURA[e.op][0] for e in quer if e.op in CURA and e.quem != "a"}, "devolve": next((e.p2 for e in quer if e.op == DEVOLVE), None), "longe": any(e.op == 249 for e in quer), "gasta": gasta(j, s, nivel), "vida": vidas})
+                    out.append({"kit": p.kit, "nome": p.nome, "titulo": m.nomes.get(s, p.nome), "pre": cor[:1], **caso_de(j, s, nivel, cor[1:], p.kit == "UNDEAD_HUNTER", p.hostil)})
     return out, fora
 
 
@@ -596,6 +613,7 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--kits")
     ap.add_argument("--lotes")
+    ap.add_argument("--feiticos", help="em vez dos poderes, estes feiticos do jogo: spwi524,spwi806[:nivel]")
     ap.add_argument("--vida", action="store_true")
     ap.add_argument("--listar", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
@@ -607,7 +625,16 @@ def main(argv=None):
     from lojas_itens import Leitor
     l = Leitor(a.copia)
     j = Jogo(l)
-    cs, fora = casos(cl, pl, l, j, a.kits and set(a.kits.split(",")))
+    if a.feiticos:
+        cs, fora = [], []
+        for x in a.feiticos.lower().split(","):
+            nome, _, nivel = x.partition(":")
+            if j.forma(nome, 1) is None:
+                fora.append(nome)
+            else:
+                cs.append({"kit": "JOGO", "nome": nome, "titulo": nome, "pre": (), **caso_de(j, nome, int(nivel or 20))})
+    else:
+        cs, fora = casos(cl, pl, l, j, a.kits and set(a.kits.split(",")))
     if a.vida:
         return main_vida(a, d, de_vida(cs))
     cs, iguais = sem_repetir(cs)

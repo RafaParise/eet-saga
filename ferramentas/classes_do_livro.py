@@ -68,6 +68,7 @@ class Montagem:
         self.vivas = []
         self.portas = {}  # {feitico que so pergunta quem e: o que ele entrega}
         self.refs = {}  # {opcao: a magia que empresta nome e descricao}
+        self.copias = {}  # {feitico: a magia do jogo de que ele e copia}
         self.titulos = {}  # {(kit, titulo): feitico}, para um poder usar o de outro
         self.cantos = []  # (cancao do jogo, feitico que ela passa a levar)
         self.dao_uso = set()  # celulas AP_ que dao um uso de poder nato: cada vez conta
@@ -280,7 +281,8 @@ class Montagem:
         for k in range(n):
             b[h + 40 * k + 2] = 4
             struct.pack_into("<H", b, h + 40 * k + 18, p.vel)
-        self.spl[eu] = (bytes(b), base)
+        self.spl[eu] = (com_o_proprio_nome(b, nome, eu), base)
+        self.copias[eu] = nome.upper()
 
     def feitico(self, eu, base, forma, p, irmaos=(), alvo=None):
         """o feitico de uma forma(n): um cabecalho por nivel em que algo muda"""
@@ -491,6 +493,33 @@ def recrutas(m, l):
         s = feitico(dentro)
         todos += [pede(v, "STAT(KIT)=n", s) for v in valores]
     m.spl[b] = (cabeca([(1, b"".join(y for e in todos for y in m.efeito(e, b, (), (), b)))]), b)
+
+
+def com_o_proprio_nome(b, velho, novo):
+    """a copia de uma magia protege contra ELA mesma: o 318, o 324 e o 206 que citam a original passam a citar a copia (29/12: o Golpe Sagrado copiado cegava os aliados).
+    O 321 fica com os dois nomes: a copia tambem troca a original que estava valendo"""
+    b = bytearray(b)
+    h, n, e, g0, gn = struct.unpack_from("<IHIHH", b, 0x64)
+    velho, novo = (x.upper().encode().ljust(8, b"\0") for x in (velho, novo))
+    fxs = []
+
+    def lista(i, q):
+        ini = len(fxs)
+        for k in range(i, i + q):
+            x = bytes(b[e + 48 * k:e + 48 * k + 48])
+            cita = x[20:28].split(b"\0")[0].upper().ljust(8, b"\0") == velho
+            if cita:
+                fxs.append(x[:20] + novo + x[28:])
+            if not cita or x[:2] == b"\x41\x01":
+                fxs.append(x)
+        return ini, len(fxs) - ini
+    struct.pack_into("<HH", b, 0x6E, *lista(g0, gn))
+    for k in range(n):
+        q, i = struct.unpack_from("<HH", b, h + 40 * k + 0x1E)
+        i, q = lista(i, q)
+        struct.pack_into("<HH", b, h + 40 * k + 0x1E, q, i)
+    assert e == h + 40 * n, "a tabela de efeitos nao vem logo depois das formas"
+    return bytes(b[:e]) + b"".join(fxs)
 
 
 def junta(efs):
