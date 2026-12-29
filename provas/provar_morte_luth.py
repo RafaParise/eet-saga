@@ -25,6 +25,7 @@ E = t.r.eval_
 CASOS = ("para", "presos", "nunca", "uma", "moco", "xp")
 DO_VALE = "AURIL"  # so existe no Icewind Dale 1 (uvapaga.baf)
 TODOS = range(2, 6)
+VIDA = 400
 GANHO = 30000  # por pessoa, no caso xp
 FIM_DE_JOGO = "UVREF fim de jogo 1"
 XP, CUSTO = 100000, 61000  # do 7o (64 mil) ao 8o nivel (125 mil) de guerreiro
@@ -53,7 +54,7 @@ def fases(caso):
         prende = E('SetGlobalTimer("UVLUTHZ","GLOBAL",130)') + " " + " ".join(E(f'ActionOverride("{quem}",ReallyForceSpellRES("spwi813",Player{i}))') for i in TODOS)
         diz = "uvLog('PRAZO ' .. Infinity_GetScriptVarInt('UVLUTHX') .. ' ' .. Infinity_GetScriptVarInt('UVLUTHJ'))"
         luta += [(7000, "uvLog('prende.') " + prende), *[(5000, diz) for _ in range(4)], (1000, "uvLog('presos.') " + para),
-                 (5000, f"{diz} uvZ = (uvZ or 0) + 1 if Infinity_GetScriptVarInt('UVLUTHJ') ~= 2 and uvZ < 40 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 5000 return end uvLog('sossegou.')"), salva("depois")]
+                 (5000, f"{diz} {para} uvZ = (uvZ or 0) + 1 if Infinity_GetScriptVarInt('UVLUTHJ') ~= 2 and uvZ < 40 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 5000 return end uvLog('sossegou.')"), salva("depois")]
     else:
         luta += [(8000, bate) for _ in range(5)] + [(6000, "uvLog('mata.') " + E(f'ActionOverride("{quem}",Kill(Myself))')), *([(5000, "uvLog('fim de jogo ' .. (worldDeathStr and 1 or 0))") for _ in range(6)] if caso == "moco" else [(22000, "uvLog('castigo.')"), salva("depois")])]
     return [*x, *chega, *luta, (6000, "uvLog('fim')")]
@@ -68,6 +69,7 @@ def heroi_de_nivel(base, onde):
     c, = struct.unpack_from("<I", g, o + 4)
     struct.pack_into("<I", g, c + 0x18, XP)
     g[c + 0x234:c + 0x237] = bytes((7, 0, 0))
+    struct.pack_into("<HH", g, c + 0x24, VIDA, VIDA)  # com 24 o velho o matava no meio da luta e o jogo acabava (29/12, 02:20)
     g[c + 0x273] = 2
     f.write_bytes(g)
     return onde

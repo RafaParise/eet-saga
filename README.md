@@ -402,7 +402,7 @@ Ainda sem lugar nas seções acima.
 - P278 💡 Familiar guardado aparece no dono, como o texto dele diz (o pseudodragão com a cabeça para fora da bolsa é o exemplo): vale para todos os familiares em que couber
 - P279 💡 Bolsa carregada por companheiro animal ou familiar aparece no corpo dele, como no personagem; arma e item equipados aparecem no corpo, e o que está só no inventário não aparece
 - P280 💡 Modelos novos feitos para as duas formas de gráfico do jogo (a lisa e a de pixel, que ele mais usa), sem contorno preto desenhado
-- P281 🔨 Icewind Dale 1 comeca sem nada; tudo o que se ganha nele (itens, livros, ouro, derrotas, inimigo mais forte, diário, notas) entra junto no Icewind Dale 2, da equipe e dos convidados
+- P281 🔨 Icewind Dale 1 comeca sem nada; tudo o que se ganha nele (itens, livros, ouro, derrotas, inimigo mais forte, diario, notas) entra junto no Icewind Dale 2, da equipe e dos convidados
 - P282 🔨 Voltar dos dois Icewind Dale para o lugar onde a saga parou com tudo o que se ganhou nos dois, sem perder nada fora do que a história tira, e poder usar e colecionar até o fim do Trono de Bhaal
 - P283 📋 Convidado que morre: não ressuscita sozinho na ida ao Vale; da para levar o corpo (no inventário) até ter feitiço, pergaminho ou templo, e ressuscita sem problema em qualquer jogo
 - P284 📋 Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada
@@ -411,8 +411,8 @@ Ainda sem lugar nas seções acima.
 - P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrifício de Jerrod no 1, e ao equivalente no 2; so com base oficial
 - P288 🔨 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequencia sem volta
 - P289 🧪 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
-- P290 🔨 Páginas do mago no diário de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende)
-- P291 🔨 O diário de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta
+- P290 🔨 Páginas do mago no diario de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende)
+- P291 🔨 O diario de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta
 - P292 🔨 Consequencia BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer
 - P293 🔨 A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas até ela voltar; vencer não expulsa ninguém do Vale; com explicação pela história, regras e livros
 - P294 🔨 A vitória do Icewind Dale 1 leva a equipe a casa do xamã Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um texto a mais em que ele leva de volta ao Heart of Winter (Lonelywood); dali ela anda a vontade e, quando quiser ir embora, fala com o Luth na taverna para guardar os itens
@@ -451,7 +451,7 @@ Ainda sem lugar nas seções acima.
 - P327 📋 Junto das classes, reformular TODAS as habilidades passivas e perícias (skills) do jogo pelos manuais, livros e regras: os três casos que ele citou se fazem ao pé da letra e valem de modelo para tudo que é parecido
 - P328 🔨 Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras
 - P329 🔨 Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais
-- P330 🔨 Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo
+- P330 🧪 Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo
 - P331 📋 Ser mau ou ter péssima reputação precisa ter vantagens de verdade (mais dinheiro, mais coisas, mais poder), sem sair sempre perdendo e sem depender de matar e pilhar todo mundo; tudo de fonte oficial, nada inventado
 - P332 📋 Ser mau ou ter péssima reputação não pode estragar o jogo: missões, história e companheiros continuam possíveis
 - P333 📋 Atitudes, e não só conversas, mudam o alinhamento para bom, neutro ou mau (matar inocente, roubar, ajudar, trair)
@@ -470,6 +470,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2130: O sacerdote de Mask tem a perícia de achar e desarmar armadilhas do livro: 15% por nível, no máximo 95%
 - Componente 2140: Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save
 - Componente 2150: Perícias do livro: Mover-se em Silêncio e Esconder-se nas Sombras têm cada uma o seu efeito
+- Componente 2160: A Evasão vale também contra Golpe Sagrado e Doença Profana, e a descrição de quatro druidas e do Dançarino das Sombras conta tudo o que eles ganham
 
 # Por dentro do projeto
 
@@ -484,9 +485,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 333 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 165 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 166 componentes, um a um |
 
-Em números: 646 programas em Python e 2292 testes automáticos.
+Em números: 649 programas em Python e 2308 testes automáticos.
 
 ## Como o trabalho é conferido
 

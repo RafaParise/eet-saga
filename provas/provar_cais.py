@@ -3,16 +3,19 @@
 
 A ida e a vitoria sao as de verdade (feitico do velho em AR0406; SH_LeaveSeveredHand = 1 no IW6300, que passa o filme). O caixote se abre com o mouse.
 Dois casos a mais (P293; sexta rodada, 28/12/2026):
+  --morto  o protagonista morre em outra area depois da vitoria e fica la: o caixote, a narracao e a volta andam sem ele, e ele volta de pe com a equipe (a partida do Icewind Dale segue com ele morto),
   --andar  depois da vitoria (no navio) e antes de pedir a volta, a equipe passa por tres areas (AREAS; uma gravacao em cada), fecha uma missao que ficou aberta,
            pela variavel dela (MISSAO, ou --missao VAR:ABERTA:FECHADA) e volta ao navio
   --nada   o caixote abre e fecha vazio antes da vitoria; depois, "ainda nao" e a volta, como sempre. Nada no caixote, e a mochila volta sem o que e daquele ano
 Os nomes das areas e da missao e de onde sairam: DUVIDAS-P293.md.
 NAO RODEI a partida (precisa do jogo, do eet-vaga.sh e da tela): so o julgar() e o Lua/passos gerados, pelo test_provar_cais.py, numa copia do pacote de 28/12.
-Uso: ~/.cache/eet-vaga.sh python3 provar_cais.py COPIA DESTINO [--so-comparar] [--sem-convidados] [--sem-familiares] [--sem-1281] [--andar [--missao VAR:ABERTA:FECHADA]] [--nada]      ~7 min (+1 com --andar)
+Uso: ~/.cache/eet-vaga.sh python3 provar_cais.py COPIA DESTINO [--so-comparar] [--sem-convidados] [--sem-familiares] [--sem-1281] [--andar [--missao VAR:ABERTA:FECHADA]] [--nada] [--morto]      ~7 min (+1 com --andar)
 Saida 0 = guardou (com --nada: nada no caixote), voltou ao navio, ficou quando quis, partiu, e o velho devolveu itens, bolsa e ouro (com --nada: nada do Vale na mochila); 1 = nao; 2 = sem prova
 """
 import argparse
 import re
+import shutil
+import struct
 import sys
 import tempfile
 from pathlib import Path
@@ -41,7 +44,24 @@ LIMPA = [(3000, " ".join(E(f'ActionOverride({q}NearestEnemyOf(Player1),DestroySe
 POE = m.POE.replace("UVGUARDA1", "UVGUARDA2")
 
 
-def etapas(andar=None, nada=False):
+# --morto: vencida a campanha, o protagonista cai em outra area e fica la (sem area no save); a equipe volta ao navio sem ele
+MORRE = [(9000, "game:SelectAll() uvC:MoveToArea('IW1100')"), (3000, E("ActionOverride(Player1,Kill(Myself))")), (9000, "game:SelectAll() uvC:MoveToArea('IW1000')"), (3000, "uvLog('morreu.')")]
+VIDA = 400
+
+
+def forte(base, onde):
+    """copia do save-base com vida de sobra no protagonista: com 11 os goblins do passeio o mataram (29/12, 01:55)"""
+    shutil.copytree(base, onde)
+    f = t.v.gam_de(onde)
+    g = bytearray(f.read_bytes())
+    o, = struct.unpack_from("<I", g, 0x20)
+    c, = struct.unpack_from("<I", g, o + 4)
+    struct.pack_into("<HH", g, c + 0x24, VIDA, VIDA)
+    f.write_bytes(g)
+    return onde
+
+
+def etapas(andar=None, nada=False, morto=False):
     """[(ms, Lua)] no lugar da cena da volta. andar = a missao (variavel, aberta, fechada) do --andar, ou None; nada = o caixote fecha vazio"""
     salva = lambda n: (4000, f"uvLog('{n}.') " + E("SaveGame(1)"))  # noqa: E731
     da = " ".join(E(f'GiveItemCreate("{n}",Player1,{q},0,0)') for n, q in m.DADOS) + " " + E(f"GiveGoldForce({m.OURO})")
@@ -54,21 +74,21 @@ def etapas(andar=None, nada=False):
             (3000, E('SetGlobal("IWD_CHAPTER","GLOBAL",6)') + " game:SelectAll() uvC:MoveToArea('IW6300')"), (9000, "uvLog('vence.') " + E('SetGlobal("SH_LeaveSeveredHand","GLOBAL",1)')),
             (9000, "uvLog('espera o navio')"),
             (9000, "uvLog('navio ' .. tostring(Infinity_GetScriptVarInt('IWDEET_IWD2_COMPLETE')))"), salva("navio"),
-            *(m.andanca(AREAS, andar, "IW1000", limpa=LIMPA) if andar else []),
+            *(m.andanca(AREAS, andar, "IW1000", limpa=LIMPA) if andar else []), *(MORRE if morto else []),
             (4000, mao + f"uvAcha = {{{SEGUNDA}}} " + MIRA), (3000, "uvLog('fechado.')"),
             (20000, "uvLog('ficou')"), salva("ficou"), (4000, "uvAcha = {'Esperar a última noite'} " + MIRA), (3000, "uvLog('parte.')")]
 
 
-def fases(andar=None, nada=False, **quem):
+def fases(andar=None, nada=False, morto=False, **quem):
     f = t.fases(ROTA, **quem)
     i = next(k for k, (_, x) in enumerate(f) if f'StartCutScene("{ROTA["cena"]}")' in x)
-    return f[:i] + [(8000, "uvLog('comeca')"), *etapas(andar, nada)] + f[i + 1:]
+    return f[:i] + [(8000, "uvLog('comeca')"), *etapas(andar, nada, morto)] + f[i + 1:]
 
 
-def lua(nunca=False, andar=None, nada=False, **quem):
+def lua(nunca=False, andar=None, nada=False, morto=False, **quem):
     """nunca = a equipe nunca foi a 1281: a rota a poe em Athkatla com UVTEMPO 1"""
     base = t.lua(ROTA, **quem)
-    return m.sem_vigia(base[:base.index("uvP = {")] + b.LUA + OUVE + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in m.NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(andar, nada, **quem)) + "}\n", 2).replace(*((FOI, FOI.replace(',1)', ',0)')) if nunca else ("", "", 0)))
+    return m.sem_vigia(base[:base.index("uvP = {")] + b.LUA + OUVE + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in m.NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(andar, nada, morto, **quem)) + "}\n", 2).replace(*((FOI, FOI.replace(',1)', ',0)')) if nunca else ("", "", 0)))
 
 
 def paradas(andar=None):
@@ -91,7 +111,7 @@ def ler(save):
     return x | {"bau": b.da_loja(s["UVBAU2.STO"]) if "UVBAU2.STO" in s else {}}
 
 
-def julgar(x, log, cinco=5, nunca=False, andar=None, nada=False):
+def julgar(x, log, cinco=5, nunca=False, andar=None, nada=False, morto=False):
     """andar = a missao (variavel, aberta, fechada) do --andar, ou None; nada = o caixote fechou vazio"""
     if falta := [n for n in paradas(andar) if n not in x]:
         return [f"SEM PROVA: a partida nao chegou a {falta[0]}"]
@@ -99,8 +119,10 @@ def julgar(x, log, cinco=5, nunca=False, andar=None, nada=False):
     ruim += [f"o Lua errou: {z}" for z in re.findall(r"UVREF ERRO (.*)", log)[:2]]
     if andar:
         ruim += m.andou(x, AREAS, "IW1000", andar)
+    if morto and x["ficou"]["area"] != "NO_AREA":
+        return [f"SEM PROVA: o protagonista nao ficou morto para tras, esta em {x['ficou']['area']}"]
     for n, area in PARADAS.items():
-        if x[n]["area"] != area:
+        if x[n]["area"] != area and not (morto and n == "ficou"):  # na volta ele tem de estar de pe, com a equipe
             ruim.append(f"{n}: a equipe esta em {x[n]['area']}, esperava {area}")
         if fora := {k: a for k, a in x[n]["cinco"].items() if a != area}:
             ruim.append(f"{n}: ficaram para tras {fora}")
@@ -158,14 +180,15 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--base", type=Path, default=t.BASE)
     ap.add_argument("--equipe", type=Path, default=t.equipe())
-    for x in ("--sem-convidados", "--sem-familiares", "--so-comparar", "--sem-1281", "--andar", "--nada"):
+    for x in ("--sem-convidados", "--sem-familiares", "--so-comparar", "--sem-1281", "--andar", "--nada", "--morto"):
         ap.add_argument(x, action="store_true")
     ap.add_argument("--missao", type=m.missao, default=MISSAO, help="VAR:ABERTA:FECHADA, a missao do Icewind Dale 2 que fica aberta (com --andar)")
     a = ap.parse_args(argv)
     andar = a.missao if a.andar else None
     if not a.so_comparar:
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, m.na_copia(a.copia, Path(tmp) / "jogo"):
-            t.p.jogar(a, lua(a.sem_1281, andar, a.nada, convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(a.andar), 4)
+            a.base = forte(a.base, Path(tmp) / "base")
+            t.p.jogar(a, lua(a.sem_1281, andar, a.nada, a.morto, convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(a.andar), 4)
     registro = a.destino / "partida/jogo.log"
     if not registro.is_file():
         print(f"SEM PROVA: nao ha registro da partida em {registro}")
@@ -175,7 +198,7 @@ def main(argv=None):
     for n, z in x.items():
         print(f"{n}: {z['area']}, {z['equipe']} na equipe, {z['cinco']}, ouro {z['ouro']}, guardado {z['globais'].get('uvouro2', 0)}, caixote {sorted(z['bau'])}"
               + (f", missao {andar[0]} {z['globais'].get(andar[0].lower(), 0)}" if andar else ""))
-    ruim = julgar(x, log, 2 * (not a.sem_convidados) + 3 * (not a.sem_familiares), a.sem_1281, andar, a.nada)
+    ruim = julgar(x, log, 2 * (not a.sem_convidados) + 3 * (not a.sem_familiares), a.sem_1281, andar, a.nada, a.morto)
     print(*ruim or [("fechou o caixote vazio, venceu, voltou ao navio, ficou quando quis, partiu e voltou sem o que era do Vale" if a.nada else "guardou no caixote, venceu, voltou ao navio, ficou quando quis, partiu e recebeu tudo do velho")
                     + (f"; andou por {', '.join(AREAS)} e fechou {andar[0]}" if andar else "")], sep="\n")
     return 2 if any(z.startswith("SEM PROVA") for z in ruim) else int(bool(ruim))

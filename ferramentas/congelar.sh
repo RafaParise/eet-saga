@@ -5,14 +5,14 @@
 set -u
 {
 cd "$(dirname "$0")/.." || exit 2
-DE=${DE:-$HOME/Jogos/_prova-iwd2ui}; C=$HOME/Jogos/_prova-congelada; export Q=${Q:-$HOME/.cache/eet-congelada}; E=$HOME/Projetos/univo-core/entregas-eet
+export DE=${DE:-$HOME/Jogos/_prova-iwd2ui}; C=$HOME/Jogos/_prova-congelada; export Q=${Q:-$HOME/.cache/eet-congelada}; E=$HOME/Projetos/univo-core/entregas-eet
 retomar=${RETOMAR:-0}  # RETOMAR=1: a copia parou depois dos componentes de baixo e foi acertada a mao; segue dali
 [ $retomar = 1 ] || [ ! -e "$C" ] || { echo "PAROU: $C ja existe"; exit 2; }
 bash ferramentas/folga_disco.sh || { echo "PAROU: falta disco"; exit 2; }
 pgrep -af "provar_|foto_jogo|weidu " | grep -qF "$(basename "$DE")" && { echo "PAROU: ainda ha prova ou montagem usando $DE"; exit 1; }
 antes=$(grep -c '^~' "$DE/WeiDU.log"); mkdir -p "$Q"; rm -f "$Q"/*.saida
 [ $retomar = 1 ] || { echo "$(date +%T) copia"; cp -a --reflink=always "$DE" "$C" || exit 2; }
-if [ $retomar = 1 ]; then bash ferramentas/refazer_interface.sh "$C" --so-de-cima && bash ferramentas/montar_candidata.sh "$C"; m=$?
+if [ $retomar = 1 ]; then bash ferramentas/refazer_interface.sh "$C" --so-de-cima "$@" && bash ferramentas/montar_candidata.sh "$C"; m=$?
 else bash ferramentas/refazer_candidata.sh "$C" "$@"; m=$?; fi; echo "$(date +%T) MONTAGEM saida $m"
 python3 ferramentas/conferir_passagens.py "$C" > "$Q/passagens-fim.txt" 2>&1; p=$?
 python3 "$E/salvaguarda_bhaal.py" medir "$C" > "$Q/salvaguarda-fim.txt" 2>&1; s=$?

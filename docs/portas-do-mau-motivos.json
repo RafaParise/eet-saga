@@ -1,0 +1,134 @@
+{
+ "11veira": [
+  "so a fala muda",
+  "o mau tem fala propria (domina o espirito) e ganha mais: tesouro escondido e, com a Elytharra, uma arma"
+ ],
+ "12drill": [
+  "so a fala muda",
+  "mesma experiencia e mesma marca (Recruit_Inspired); so o texto do diario difere"
+ ],
+ "baelothj": [
+  "so a fala muda",
+  "a resposta do mau grava outra entrada de diario (274072)"
+ ],
+ "damelia": [
+  "so a fala muda",
+  "idem: 274072 no lugar de 274073"
+ ],
+ "dornj": [
+  "so a fala muda",
+  "idem, dita pelo Dorn"
+ ],
+ "imoen2_": [
+  "so a fala muda",
+  "idem, dita pela Imoen"
+ ],
+ "jaheij": [
+  "so a fala muda",
+  "idem, dita pela Jaheira"
+ ],
+ "bdbelt": [
+  "so a fala muda",
+  "defesa no julgamento: reputacao abaixo de 6 tem a resposta propria (r12); entre 6 e 16 nenhuma das duas"
+ ],
+ "bdikros": [
+  "so a fala muda",
+  "despedida com nota de diario so do bom"
+ ],
+ "bdisabel": [
+  "so a fala muda",
+  "idem"
+ ],
+ "bdpritch": [
+  "so a fala muda",
+  "nota de diario de uma fala do bom"
+ ],
+ "bdvoghil": [
+  "so a fala muda",
+  "nota de diario de uma despedida"
+ ],
+ "bdwynan": [
+  "so a fala muda",
+  "nota de diario de uma fala do bom"
+ ],
+ "bdsemahl": [
+  "so a fala muda",
+  "a porta e do bom: so ele mata o Semahl por ser monstro"
+ ],
+ "bharval": [
+  "so a fala muda",
+  "culto dos Sem Olhos: o clerigo leal e bom ou neutro e mandado a Helm; o mau recebe a mesma missao de Talos (bhnalla f16)"
+ ],
+ "bhoisig": [
+  "so a fala muda",
+  "idem, de Helm para Lathander"
+ ],
+ "daldwin": [
+  "so a fala muda",
+  "conta de Lei do Icewind Dale 2; o mau move a mesma conta com outra fala"
+ ],
+ "bheren": [
+  "so a fala muda",
+  "a porta e do bom: com 8 ou mais o Bheren nao paga a capa (CLCK01) e tira 1 de reputacao; abaixo de 8 ele paga"
+ ],
+ "flamen": [
+  "so a fala muda",
+  "suborno do guarda do Punho Flamejante: a fala exige 9 ou mais; abaixo disso ele tem outra fala"
+ ],
+ "darundel": [
+  "so a fala muda",
+  "comentario do Keldorn"
+ ],
+ "minscj": [
+  "so a fala muda",
+  "elogio do Minsc; com reputacao baixa ele reclama, em duas falas"
+ ],
+ "sarev25a": [
+  "so a fala muda",
+  "outra cena para o mesmo desafio: cut206d no lugar de cut206c"
+ ],
+ "suelle2": [
+  "so a fala muda",
+  "outra cena para o mesmo fim: cut100a no lugar de cut100b"
+ ],
+ "orduli": [
+  "recompensa ou missao a menos",
+  "original do BG1: Ordulinian so pede o amuleto e o anel a quem tem 15 ou mais na primeira conversa. Perde 3.500 de experiencia, AMUL13, RING12 e CLCK06. O neutro tambem perde"
+ ],
+ "corneil": [
+  "recompensa ou missao a menos",
+  "original do BG2: abaixo de 4 nao se compra a licenca dos Magos Encapuzados (5.000), e a que havia caduca (baldur.bcs). Outro caminho: vencer os magos"
+ ],
+ "laurel": [
+  "recompensa ou missao a menos",
+  "original do BG1: abaixo de 8 a paladina ataca, em vez de chamar para os gibberlings"
+ ],
+ "jarevia": [
+  "recompensa ou missao a menos",
+  "original do BG2, missao da Jaheira: com menos de 16 os Harpistas atacam; a missao segue"
+ ],
+ "jatermin": [
+  "recompensa ou missao a menos",
+  "original do BG2: Elminster so perdoa a Jaheira e da o broche (MISC5X) a quem tem boa reputacao; o resto da missao e igual"
+ ],
+ "slilmat": [
+  "defeito, consertado",
+  "UB 24: o mau convence o sacerdote e nao recebia os itens de Yoshimo. yoshimo_ao_mau.tph os entrega, como no outro arquivo do mesmo autor"
+ ],
+ "bkeldor": [
+  "companheiro",
+  "elogio do Keldorn; com reputacao abaixo de 9 ele cobra e pode atacar"
+ ],
+ "bmazzy": [
+  "companheiro",
+  "conversas da Mazzy com o heroi; com reputacao abaixo de 5 ela vai embora ou ataca"
+ ],
+ "jaheirap": [
+  "companheiro",
+  "Jaheira nao volta depois de dispensada e ataca"
+ ],
+ "rasaadp": [
+  "companheiro",
+  "Rasaad nao volta abaixo de 8, e diz que volta quando a reputacao subir"
+ ]
+}

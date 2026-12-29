@@ -49,8 +49,13 @@ def test_sem_prova_nao_e_certo():
 def test_ficha_do_ladrao():
     b = bytearray(0x2D4 + 80)
     b[0x2B8:0x2BC] = (0x2D4).to_bytes(4, "little")
-    n = f.ladrao(bytes(b), 80, 20)
-    assert (n[0x68], n[0x45], n[0x273], n[0x23D]) == (70, 15, 4, 15) and n[0x2D4:0x2D4 + 76] == b"\xff" * 76
+    n = f.ladrao(bytes(b), 80, 30)
+    assert (n[0x68], n[0x45], n[0x273], n[0x23D]) == (55, 10, 4, 15) and n[0x2D4:0x2D4 + 76] == b"\xff" * 76
+
+
+def test_toda_ficha_cabe_no_byte_e_a_conferencia_pede_menos():
+    assert all(0 <= s - f.RACA[0] < 256 and 0 <= e - f.RACA[1] < 256 for s, e, _ in f.CASOS.values())
+    assert f.pede_confere(200) == 60 and f.pede_confere(1) == 1
 
 
 def test_roteiro_esconde_todos_e_anda_so_dois():

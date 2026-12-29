@@ -18,7 +18,8 @@ fi
 [ $cima = 1 ] || p aparencia bash refazer_aparencia.sh "$C" --sem-corpos
 lista="975 980 $(cat "$C/univo_eet/postos.txt")"
 # retomada: so os que faltam (dar um ja posto o tiraria, com todos os de cima)
-[ $cima = 0 ] || lista=$(for n in $(echo $lista | tr ' ' '\n' | awk '!v[$0]++'); do grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$n " "$C/WeiDU.log" || echo "$n"; done)
+[ $cima = 0 ] || lista=$(for n in $(echo $lista "$@" | tr ' ' '\n' | awk '!v[$0]++'); do grep -qi "^~univo_eet/univo_eet.tp2~ #0 #$n " "$C/WeiDU.log" || echo "$n"; done)
+[ $cima = 0 ] || set --  # os novos ja estao na lista; os de baixo, no lugar: da-los de novo tiraria a pilha (29/12)
 p univo_eet bash instalar_na_prova.sh "$C" $lista "$@"
 rm -f "$C/univo_eet/postos.txt"
 ! grep -qi "^~univo_eet/univo_eet.tp2~ #0 #1360 " "$C/WeiDU.log" || p talentos-conferidos python3 gerar_talentos.py conferir "$C"

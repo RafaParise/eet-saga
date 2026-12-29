@@ -87,7 +87,7 @@ static void anota(const char *o, char *s, int a, int b) {
     const char *l = getenv("UVPERICIAS_LOG");
     FILE *f = l ? fopen(l, "a") : 0;
     if (!f) return;
-    fprintf(f, "%s %d %d %d %.32s\n", o, s ? ID_DE(s) : 0, a, b, s && EM(char *, s + 0x3910) ? EM(char *, s + 0x3910) : "-"); /* o nome de roteiro */
+    fprintf(f, "%s %d %d %d %.32s\n", o, s ? ID_DE(s) : 0, a, b, s && EM(char *, s + 0x3910) ? EM(char *, s + 0x3910) : "-"); /* o nome que a pessoa mostra */
     fclose(f);
 }
 

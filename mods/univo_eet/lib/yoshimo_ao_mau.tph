@@ -1,0 +1,52 @@
+// yoshimo_ao_mau.tph - quem e mau, ou tem reputacao abaixo de 9, tambem recebe o que Yoshimo deixou no templo de Ilmater (P332; telemetria, 29/12/2026)
+// O Remorso de Sarevok (UB 24) faz o sacerdote desconfiar dessa equipe; convencido, ele diz "deixe-me pegar os pertences dele... Aqui" e nao entregava nada: o arquivo instalado (ub/sarevok/u!sare.d) esqueceu os
+// itens nos dois ramos. O outro arquivo do mesmo autor (u!sare1.d, MERIT e PERCEIVE) os entrega, com as mesmas tres condicoes: e o que se poe aqui. Nenhuma fala muda. Rodar duas vezes da no mesmo.
+// Os dois ramos se acham pela forma, nao pelo numero: fala com UMA resposta, sem texto, condicao nem acao, que leva a fala que grava U!SIlmater = 1. Medida: portas_do_mau.py deixa de listar slilmat
+ACTION_IF FILE_EXISTS_IN_GAME ~slilmat.dlg~ AND FILE_EXISTS_IN_GAME ~u!swakiz.itm~ BEGIN
+  OUTER_SET uv_a = "-1"
+  OUTER_SET uv_b = "-1"
+  OUTER_SET uv_n = 0
+  COPY_EXISTING - ~slilmat.dlg~ ~override~
+    READ_LONG 0x8 uv_falas
+    READ_LONG 0xc uv_ofala
+    READ_LONG 0x10 uv_resps
+    READ_LONG 0x14 uv_oresp
+    READ_LONG 0x28 uv_oacao
+    SET uv_fim = "-1"
+    FOR (i = 0; i < uv_falas; i += 1) BEGIN
+      READ_LONG uv_ofala + i * 16 + 4 uv_r
+      READ_LONG uv_ofala + i * 16 + 8 uv_q
+      PATCH_IF uv_q = 1 BEGIN
+        READ_LONG uv_oresp + uv_r * 32 uv_m
+        PATCH_IF (uv_m BAND 0b100) != 0 BEGIN
+          READ_LONG uv_oresp + uv_r * 32 + 16 uv_k
+          READ_LONG uv_oacao + uv_k * 8 uv_o
+          READ_LONG uv_oacao + uv_k * 8 + 4 uv_t
+          READ_ASCII uv_o uv_texto (uv_t)
+          PATCH_IF INDEX (~SetGlobal("U!SIlmater","GLOBAL",1)~ ~%uv_texto%~) >= 0 BEGIN SET uv_fim = i END
+        END
+      END
+    END
+    FOR (i = 0; i < uv_falas; i += 1) BEGIN
+      READ_LONG uv_ofala + i * 16 + 4 uv_r
+      READ_LONG uv_ofala + i * 16 + 8 uv_q
+      PATCH_IF uv_q = 1 AND uv_fim >= 0 BEGIN
+        READ_LONG uv_oresp + uv_r * 32 uv_m
+        READ_LONG uv_oresp + uv_r * 32 + 28 uv_vai
+        PATCH_IF (uv_m BAND 0b1111) = 0 AND uv_vai = uv_fim BEGIN
+          SET uv_n += 1
+          PATCH_IF uv_n = 1 BEGIN SET uv_a = i END ELSE BEGIN SET uv_b = i END
+        END
+      END
+    END
+  ACTION_IF uv_n = 2 BEGIN
+<<<<<<<< .../uvyoshi.d
+ALTER_TRANS slilmat BEGIN %uv_a% %uv_b% END BEGIN 0 END BEGIN "TRIGGER" ~Global("U!SYoshimo","GLOBAL",1)~ "ACTION" ~GiveItemCreate("U!SBOOK1",LastTalkedToBy,1,1,0) GiveItemCreate("U!SWAKIZ",LastTalkedToBy,1,1,0)~ END
+EXTEND_BOTTOM slilmat %uv_a% %uv_b%
+  IF ~OR(2) Global("U!SYoshimo","GLOBAL",0) Global("U!SYoshimo","GLOBAL",2)~ DO ~GiveItemCreate("U!SBOOK2",LastTalkedToBy,1,1,0) GiveItemCreate("U!SWAKIZ",LastTalkedToBy,1,1,0)~ EXTERN ~slilmat~ %uv_fim%
+  IF ~Global("U!SYoshimo","GLOBAL",3)~ DO ~GiveItemCreate("U!SBOOK3",LastTalkedToBy,1,1,0) GiveItemCreate("U!SWAKIZ",LastTalkedToBy,1,1,0)~ EXTERN ~slilmat~ %uv_fim%
+END
+>>>>>>>>
+    COMPILE EVALUATE_BUFFER ~.../uvyoshi.d~
+  END
+END

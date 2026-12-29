@@ -3,8 +3,8 @@
 
 Cinco ladroes iguais (mesma ficha, humano, Destreza 15, sem item), no mesmo lugar e na mesma hora; so as duas pericias mudam. Uma criatura neutra
 manda esconder quem nao esta escondido e manda dois deles andar enquanto escondidos. contar_furtividade.c anota cada dado, sem mudar nenhum.
-  uvt0 Silencio 80 e Esconder-se 20, parado     uvt1 o mesmo, andando
-  uvt2 Silencio 20 e Esconder-se 80, parado     uvt3 o mesmo, andando      uvt4 os dois em 20: o CONTROLE, que tem de sair diferente dos outros
+  uvt0 Silencio 80 e Esconder-se 30, parado     uvt1 o mesmo, andando
+  uvt2 Silencio 30 e Esconder-se 80, parado     uvt3 o mesmo, andando      uvt4 os dois em 30: o CONTROLE, que tem de sair diferente dos outros
 Conta a parte o ato de esconder e a conferencia de quem ja esta escondido. O desfecho e o modo na jogada SEGUINTE da pessoa, comparado com a conta de cada dado.
   --regra motor (o de fabrica): (Silencio + Esconder-se) / 2, menos a claridade
   --regra livro (com a biblioteca pericias.so da EET): no ato e parado, Esconder-se menos a claridade; andando, Silencio, sem claridade
@@ -19,8 +19,8 @@ import sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-CASOS = {"uvt0": (80, 20, False), "uvt1": (80, 20, True), "uvt2": (20, 80, False), "uvt3": (20, 80, True), "uvt4": (20, 20, False)}  # Silencio, Esconder-se, anda?
-RACA = (10, 5)  # o que o humano soma as duas (SKILLRAC.2DA); Destreza 15 nao soma nada
+CASOS = {"uvt0": (80, 30, False), "uvt1": (80, 30, True), "uvt2": (30, 80, False), "uvt3": (30, 80, True), "uvt4": (30, 30, False)}  # Silencio, Esconder-se, anda?
+RACA = (25, 20)  # o que o jogo soma a ficha, MEDIDO em 29/12/2026: 10 e 5 do humano (SKILLRAC.2DA) e mais 15 em cada, de origem nao achada; a conta usa o valor final, lido na hora do dado
 LADOS = ("1000.600", "1200.600")
 SIGMAS = 3
 DIFERE = 5  # rodada em que o andante nao saiu do lugar, no maximo, por cento
@@ -63,6 +63,11 @@ def medir(js, anda, regra):
     return out
 
 
+def pede_confere(quantas):
+    """a conferencia so roda 1 vez a cada 300 passos do jogo: pede 3 em 10. Quem decide e a conta de cada dado (fora_da_conta), nao a taxa"""
+    return max(1, quantas * 3 // 10)
+
+
 def margem(p, n):
     return 100 * math.sqrt(max(p, 1) / 100 * (1 - min(p, 99) / 100) / n) if n else 100
 
@@ -86,14 +91,15 @@ def julgar(texto, regra, quantas):
             erro = margem(m["esperada"], m["n"])
             diz = (f"{quem}, {'ato de esconder' if tipo == 'ato' else 'continuar escondido'}: {m['taxa']:.1f}% ({m['passou']} de {m['n']}), esperado {m['esperada']:.1f}% (erro {erro:.1f}), "
                    f"claridade {m['claridade'][0]} a {m['claridade'][1]}, mudou de lugar em {m['mexeu']}, fora da conta {m['fora_da_conta']}")
-            if m["n"] < quantas:
-                yield None, diz + f": faltam {quantas - m['n']}"
+            pede = quantas if tipo == "ato" else pede_confere(quantas)
+            if m["n"] < pede:
+                yield None, diz + f": faltam {pede - m['n']}"
             elif tipo == "confere" and (m["mexeu"] < m["n"] * (100 - DIFERE) / 100 if anda else m["mexeu"] > m["n"] * DIFERE / 100):
                 yield None, diz + (": nao andou" if anda else ": nao ficou parado")
             else:
                 yield m["fora_da_conta"] <= m["n"] / 100 and abs(m["taxa"] - m["esperada"]) <= SIGMAS * erro, diz
     if regra == "motor":
-        a, b = taxas.get(("uvt0", "confere")), taxas.get(("uvt4", "confere"))
+        a, b = taxas.get(("uvt0", "ato")), taxas.get(("uvt4", "ato"))  # o ato rende muito mais dados que a conferencia
         if a and b and min(a["n"], b["n"]) >= quantas:
             yield (True if a["taxa"] - b["taxa"] > SIGMAS * math.hypot(margem(a["taxa"], a["n"]), margem(b["taxa"], b["n"])) else None), \
                 f"controle: {b['taxa']:.1f}% contra {a['taxa']:.1f}%: o contador enxerga pericia menor"
@@ -157,7 +163,8 @@ def jogar(copia, destino, segundos, quadros):
     amb = provas_da_final.ambiente(copia)
     os.environ.update(UVFURTO_LOG=str(log), UVABRIU_SO=" ".join(x for x in (amb.get("UVABRIU_SO"), str(biblioteca(convidados))) if x))
     E = d.E
-    fases = [(800, "uvLog('comeca')"), (2500, E('ActionOverride(Player1,CreateCreature("uvqleit",[1110.700],0))')), (1500, E('SetGlobal("UVQPRON","GLOBAL",1)')), (1000 * segundos, "uvLog('contando')"), (400, "uvLog('fim')")]
+    # o nome de roteiro dela e imoen2, em todas as fichas. Sem tirar a Imoen de Candlekeep, ela puxa conversa e o relogio do jogo para (29/12, 01h38: 784 passos em 90 s)
+    fases = [(800, "uvLog('comeca')"), (2500, E('ActionOverride(Player1,CreateCreature("uvqleit",[1110.700],0))')), (2500, E('ActionOverride("imoen2",DestroySelf())')), (1500, E('SetGlobal("UVQPRON","GLOBAL",1)')), (1000 * segundos, "uvLog('contando')"), (400, "uvLog('fim')")]
     try:
         for n, b in arq.items():
             (over / n).write_bytes(b)

@@ -92,3 +92,15 @@ def test_espera_o_caixote_e_tira_quem_ataca():
     assert p.POE in x and "UVGUARDA2" in p.POE and "UVGUARDA1" not in p.POE and "uvK < 90" in p.POE  # com fim
     assert "NearestEnemyOf" not in x and a.count("(NearestEnemyOf(Player1),DestroySelf())") == 2 * len(p.AREAS)
     assert "NearestEnemyOf" not in p.m.lua(p.m.MISSAO)
+
+
+def test_morto():
+    """--morto: ele fica para tras sem area, e na volta esta de pe com a equipe"""
+    boa = _boa()
+    boa["ficou"]["area"] = "NO_AREA"
+    assert p.julgar(boa, LOG, morto=True) == [] and p.julgar(_boa(), LOG, morto=True)[0].startswith("SEM PROVA")
+    caido = copy.deepcopy(boa)
+    caido["volta"]["area"] = "NO_AREA"
+    assert any(z.startswith("volta: a equipe esta em NO_AREA") for z in p.julgar(caido, LOG, morto=True))
+    x = p.lua(morto=True)
+    assert x.count("ActionOverride(Player1,Kill(Myself))") == 1 and x.index("'navio.'") < x.index("Player1,Kill(") < x.index("uvAcha = {'Ainda não. Há o que fazer'}") and "Player1,Kill(" not in p.lua()

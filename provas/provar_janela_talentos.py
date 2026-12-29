@@ -67,9 +67,11 @@ FASES = {
 }
 
 
+# "Voce nao pode gravar neste momento": no notebook a abertura ainda corria (29/12, 01h46). Tenta 5 vezes; o jogo so grava quando pode
+GRAVA = " ".join(["clique:1198,554 espera:5"] * 5)
 IMPORTA = (f"{f.FICHA} clique:CHARACTER/EXPORT_BUTTON espera:2 foto:exportar clique:CHARACTER_EXPORT/DONE_BUTTON espera:2 tecla:Escape espera:1.5 "
            f"{f.OPCOES} espera:2 clique:ESC_MENU/QUIT_GAME_BUTTON espera:2 clique:642,393 espera:5 {f.campanha('bg1')} {f.CRIAR} foto:lista clique:640,156 espera:0.8 foto:escolhido clique:CHARACTER_SELECT/IMPORT_BUTTON "
-           f"{f.APARENCIA} {f.JOGAR} espera:20 {f.FICHA} foto:ficha tecla:Escape espera:3 clique:1198,554 espera:5 foto:gravou saves:s1,1")
+           f"{f.APARENCIA} {f.JOGAR} espera:20 {f.FICHA} foto:ficha tecla:Escape espera:3 {GRAVA} foto:gravou saves:s1,1")
 
 
 def passos():
@@ -82,7 +84,7 @@ def passos():
         **{caso: f"log:UVREF.fase.6[.] espera:2 foto:nivel clique:761,246 espera:1 foto:ponto clique:803,674 espera:2 foto:subiu log:UVREF.armado {f.FICHA} foto:ficha clique:CHARACTER/uvTalBotao espera:1.5 foto:janela clique:UV_TALENTOS/DONE_BUTTON espera:1 tecla:Escape espera:1 log:UVREF.salvo[.] saves:s0,0 {f.FICHA} foto:depois" for caso in AREAS},
         "exporta": f"log:UVREF.postos espera:3 {f.FICHA} clique:CHARACTER/EXPORT_BUTTON espera:2 foto:exportar clique:CHARACTER_EXPORT/DONE_BUTTON espera:2 foto:exportou tecla:Escape espera:1.5 "
                    f"{f.OPCOES} espera:2 clique:ESC_MENU/QUIT_GAME_BUTTON espera:2 clique:642,393 espera:5 {f.campanha('bg1')} {f.CRIAR} foto:lista clique:640,156 espera:0.8 foto:escolhido clique:CHARACTER_SELECT/IMPORT_BUTTON {f.APARENCIA} {f.JOGAR} espera:14 {f.FICHA} foto:ficha "
-                   "tecla:Escape espera:3 clique:1198,554 espera:5 foto:gravou saves:s1,1",
+                   f"tecla:Escape espera:3 {GRAVA} foto:gravou saves:s1,1",
         "morre": "log:UVREF.salvo1[.] saves:s1,1 log:UVREF.salvo2[.] espera:2 saves:s2,1 log:UVREF.salvo3[.] espera:2 saves:s3,1 log:UVREF.fim foto:fim",
         "ordem": "log:UVREF.lidos log:UVREF.salvo[.] saves:s0,0 tecla:r espera:2 foto:primeiro clique:969,551 espera:1 foto:quarto",
     }

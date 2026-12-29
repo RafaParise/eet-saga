@@ -1,0 +1,47 @@
+// passivas_no_texto.tph - P327: o que a tabela das passivas (docs/PASSIVAS-TABELA.md) achou de errado (29/12/2026)
+// 1) A Evasao vale contra Golpe Sagrado e Doenca Profana, como no Icewind Dale comprado: a mesma pergunta que a Bola de Fogo ja faz (efeito 324, linha 63 da splprot), na frente de cada habilidade
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_evasao BEGIN ~sppr313~ => 38 ~sppr314~ => 34 END
+ACTION_PHP_EACH uv_evasao AS uv_s => uv_linha BEGIN
+  COPY_EXISTING ~%uv_s%.spl~ ~override~
+    READ_LONG 0x64 uv_o READ_SHORT 0x68 uv_n READ_LONG 0x6a uv_e
+    uv_tem = 0 uv_modelo = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_o + 0x28 * uv_i + 0x1e) uv_q READ_SHORT (uv_o + 0x28 * uv_i + 0x20) uv_1
+      FOR (uv_k = uv_1; uv_k < uv_1 + uv_q; ++uv_k) BEGIN
+        READ_SHORT (uv_e + 0x30 * uv_k) uv_op READ_LONG (uv_e + 0x30 * uv_k + 8) uv_p2
+        PATCH_IF uv_op = 324 AND uv_p2 = 63 BEGIN ++uv_tem END
+        PATCH_IF uv_op = 324 AND uv_p2 = uv_linha BEGIN ++uv_modelo END
+      END
+    END
+    PATCH_IF uv_tem = 0 BEGIN
+      PATCH_IF uv_modelo != uv_n BEGIN PATCH_FAIL ~passivas_no_texto: %uv_s% mudou (%uv_modelo% de %uv_n% habilidades com a linha %uv_linha%)~ END
+      LPF CLONE_EFFECT INT_VAR check_globals = 0 match_opcode = 324 match_parameter2 = uv_linha parameter1 = 0 parameter2 = 63 STR_VAR insert = ~first~ END
+    END
+  BUT_ONLY
+END
+
+// 2) Descricoes que calavam o que a ficha da. A dos druidas vem do texto do proprio jogo (209560); a do Dancarino das Sombras, do spsd01
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_textos BEGIN 9560 => 1604 25224 => 1604 25225 => 1604 25227 => 1604 74298 => 1605 END
+OUTER_SPRINT uv_l1604 @1604
+OUTER_SPRINT uv_l1605 @1605
+ACTION_PHP_EACH uv_textos AS uv_s => uv_t BEGIN
+  ACTION_GET_STRREF uv_s uv_antes
+  OUTER_SPRINT uv_linha EVAL ~%uv_l%uv_t%%~
+  OUTER_SET uv_p = 0 - 1
+  OUTER_PATCH ~%uv_antes%~ BEGIN
+    PATCH_IF INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%uv_linha%~) < 0 BEGIN
+      // a do dancarino, no alto das vantagens; as outras, logo antes das desvantagens; a do druida puro nao as separa: antes do alinhamento
+      PATCH_IF uv_t = 1605 BEGIN uv_p = INDEX_BUFFER (~^- Esconder-se~) END ELSE BEGIN uv_p = INDEX_BUFFER (~^Desvantagens:~) END
+      PATCH_IF uv_p < 0 BEGIN uv_p = INDEX_BUFFER (~^[^ ]+ Alinhamento restrito~) END
+      PATCH_IF uv_p < 2 BEGIN PATCH_FAIL ~passivas_no_texto: a descricao %uv_s% mudou de forma~ END
+      PATCH_IF BYTE_AT (uv_p - 2) = 10 BEGIN uv_p -= 1 END // antes da linha em branco
+      READ_ASCII 0 uv_ini (uv_p)
+      READ_ASCII uv_p uv_fim (BUFFER_LENGTH - uv_p)
+    END
+  END
+  ACTION_IF uv_p > 0 BEGIN
+    OUTER_SPRINT uv_novo ~%uv_ini%%uv_linha%
+%uv_fim%~
+    STRING_SET_EVALUATE uv_s ~%uv_novo%~
+  END
+END

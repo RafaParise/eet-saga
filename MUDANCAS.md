@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P327: componente 2160, evasão contra Golpe Sagrado e Doença Profana e cinco descrições completas
+- Yoshimo_ao_mau.tph entrega os itens que o UB 24 esquecia
+- P330: punga em combate provada em partida; a leva não para mais no texto do 970 e aceita componentes novos ao retomar
 - Provar_cena_chegada: a trava de 1 em 49 era a prova que não rearmou a cena, não o jogo (P50); --sem-zerar provoca, saida 2
 - P330: prova em partida da punga em combate
 - P330: punga em combate na biblioteca e no 2150, com a lista dos itens de história; falta a partida
@@ -67,10 +70,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Fala d7140a17: P308 a P314 (armas, resistências, estilos)
 - Fala bd7791fd: P301 a P304 e P200 de volta; leva_de_cima.sh
 - Leva curta (SO_DE_CIMA), 2030 (Trono) e 2035 (chão da captura) na fonte; ajustes por script refeitos antes do 975
-- P232 fechado com a foto do diário
+- P232 fechado com a foto do diario
 - Versão nova no ar (28/12, 19h): 17 pedidos fechados com prova na final
 - Provar_resistencias: alvo sem quebra de moral; 248 de 248
-- P232 espera a foto do diário
+- P232 espera a foto do diario
 - Provar_monte em 0, fechar_na_troca com 20 pedidos
 - Save-inicial em 0 nas oito campanhas; toma o lugar da provar_campanhas
 - Pares: so do diálogo de despedida
@@ -230,7 +233,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Congelamento: congelar.sh; desarme mira o baú pela caixa dele; prova do desarme sem sobra da area anterior; motivos do 1840 e do 1860
 - P275: prova do desarme no Baldur's Gate 1 e lugar mais calmo no Icewind Dale 1
 - Chefes_presos.py: todo inimigo com vida minima cujo gatilho pode não valer (P169); acusa o Irenicus sem o 1550 e absolve com ele
-- 1910: 4a leva dos consertos sem versão (P178); falas do Luth, diário e consequencia aprovadas pelo Rafael (P288, P290 a P294)
+- 1910: 4a leva dos consertos sem versão (P178); falas do Luth, diario e consequencia aprovadas pelo Rafael (P288, P290 a P294)
 - P175: a cena das flechas do Jan não prende (partida, 27/12); relatos públicos 33 de 33
 - Desarme antigo sem prova, como previsto
 - Bloco 95: livro de regras com o que foi medido em partida; P294 (vitória leva à casa do Hjollder); 68 itens de texto certo
@@ -292,7 +295,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Bloco 90: como o 1780 marca os convidados e a hipótese do descanso (parise-linux)
 - P281 e P282: o que se ganha no Icewind Dale 1 vai ao 2, dentro da história
 - P275: armadilhas da saga por tipo e quem as acha, por programa; P50 reaberto; bloco 90
-- 1750 (volta com itens), 1760 (livros da saga) e 1770 (diário do Icewind Dale fica) no mod; montagem desfaz a grafia antes
+- 1750 (volta com itens), 1760 (livros da saga) e 1770 (diario do Icewind Dale fica) no mod; montagem desfaz a grafia antes
 - Univo P50: a volta do Icewind Dale destruia tudo o que a equipe trazia
 - Bloco 89: queda fechada, resgate da Dynaheir em 0, remendo da morte do convidado a espera da última prova
 - P276: tiro, armadura por golpe e escolas medidos; bloco 89
@@ -304,10 +307,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Maga e cleriga dos bandidos certas; conferencias conhecem o 1650; bloco 88
 - Bandos em 0 na candidata: o defeito era do conferidor
 - Univo P232: foto_diario abre o último save da passagem, e não o do começo
-- Univo P232: história que o jogo reescreve como missão não conta como perda; as quatro passagens com o diário cheio em 0
+- Univo P232: história que o jogo reescreve como missão não conta como perda; as quatro passagens com o diario cheio em 0
 - Univo P232: na prova do fim do Icewind Dale a equipe ja conhece Hrothgar, que reabria uma missão depois da vitória
 - P275 = A; pedidos P276 a P280; 1690 aceita as duas redacoes da morte; bloco 87
-- Univo P232: foto_diario.py compara a tela do diário com o save e fotografa as abas (ainda sem partida)
+- Univo P232: foto_diario.py compara a tela do diario com o save e fotografa as abas (ainda sem partida)
 - Univo P233: livro deixado no baú do palácio conta como perdido; a prova aceitava baú onde não se volta
 - Fala do P275 no historico
 - Bloco 86: candidata do 1700 montando, P275 (armadilhas sem ladrão) com proposta pelos livros
@@ -346,11 +349,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P239 e P240: prova em jogo dos bandos, um por ponto, tamanho da conta e magia lançada
 - P227/P228: 7o e 8o da equipe entram pela tela do jogo e ganham retrato com item, mochila e barra (1650, provado em copia); 1640 na candidata; reguas do 1610
 - P233: prova em jogo dos sete diarios, entrega, botão e anotação certa em cada um
-- P233: um diário de cada jogo para colecionar (livro de couro com o emblema, botão Abrir o diário)
-- P232: prova das quatro passagens da saga com o diário cheio (289 anotacoes)
+- P233: um diario de cada jogo para colecionar (livro de couro com o emblema, botão Abrir o diario)
+- P232: prova das quatro passagens da saga com o diario cheio (289 anotacoes)
 - P240: medida em jogo dos pontos de surgimento (ainda sem resultado); P232: a prova fecha a tela do Prologo
 - P228/P231: mochila, ficha e magias dos dois convidados em partida (biblioteca convidados.so); clique e barra próprios
-- P232: o fim do Icewind Dale 1, do Heart of Winter e do 2 conclui as anotacoes do diário em vez de apagar 84, 31 e 174 delas (diario_iwd.tph, fora do tp2
+- P232: o fim do Icewind Dale 1, do Heart of Winter e do 2 conclui as anotacoes do diario em vez de apagar 84, 31 e 174 delas (diario_iwd.tph, fora do tp2
 - Falas em dia
 - P239 e P240 registrados: inimigos sorteados e quantidade a altura da equipe
 - P227/P228/P231: prova dos dois convidados juntos e o que o motor permite; nome do 1570 corrigido
@@ -360,7 +363,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 1550 (fim do Irenicus) e 1580 (perseguicao no Icewind Dale 2) no mod; fila da candidata com 1630, 1550 e 1580
 - P169: Irenicus no Inferno provado com controle: fim em 16 de 31 golpes como esta, 32 de 32 com o conserto (1550)
 - P169: 209 de 209 gatilhos de area dispararam em jogo; o oh8000#29 pede a variavel de area ja ligada no .are da copia
-- P174: diário que fechava a missão para sempre, Sete Sois, página das magias e força no arremesso (1630); P227 a P230 registrados: equipe com 8 e familiares
+- P174: diario que fechava a missão para sempre, Sete Sois, página das magias e força no arremesso (1630); P227 a P230 registrados: equipe com 8 e familiares
 - P169: Irenicus no Inferno, um golpe por combate: fim em 7 de 15 no jogo como esta, 16 de 16 com HPLT 8 (1550, fora do tp2)
 - P174: prova em jogo dos templos do Icewind Dale (1600) e as duas filas
 - P174: templos do Icewind Dale 1 e 2 vendiam a magia errada (1600); descrição das magias iw*; a prova da Torre de Vigia contava estátua do mapa como monstro novo
@@ -378,7 +381,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Ginafae, mão e andora sem prova (erro da prova)
 - P174: conferidor de contagem de mortes na saga toda; achado o Guello (pede 15, ha 3)
 - P177: casos marketh, ginafae e andora na prova de gatilhos do Icewind Dale
-- 1560 (2a leva sem versão) pronto para a próxima montagem; guia com mais 52 missões sem diário (P178, P184)
+- 1560 (2a leva sem versão) pronto para a próxima montagem; guia com mais 52 missões sem diario (P178, P184)
 - P169: a prova do Irenicus batia no lugar errado (o uvC so nasce no 1o uvA)
 - Bateria: prova de jogo que passa sem escrever nada vira 'sem prova'; saidas-jogo pedia casos que não existem (aprovacao falsa de 3 s)
 - Motivo do Disparo Anunciado (1530) nos poderes; P226 na lista da versão 2
@@ -514,7 +517,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P171: causa do save do começo e componente 1210; guarda sem equipe no roteiro; P81 e P164 prontos; P172 e P173 registrados
 - Decisões do Rafael: itens gigantes liberados, regras B, recrutáveis e rostos repetidos na versão 2
 - Rupert pinta quem esta no retrato (PartySlot), filete da dica inteiro, P167 pronto e trabalho dividido
-- 1180 e 1190 (P109), aviso do diário em pedra (P100), P159 provado; Rupert volta a copia por defeito de vaga
+- 1180 e 1190 (P109), aviso do diario em pedra (P100), P159 provado; Rupert volta a copia por defeito de vaga
 - Depois da troca feito; espada da missão da Voz, opções e criacao provadas na final
 - Druida com as cinco magias do IWD1 (1170), Concha Divina (1175), provas novas no portão e 16 pedidos provados na versão final
 - Versão final trocada; Terremoto provado (P162); pedidos de estresse P163 a P170
@@ -629,7 +632,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P83: todas as opções do IWD2 na copia, provadas mudando, gravando e reabrindo
 - P83: loja do IWD2 (sete telas) na copia, provada clicando; conferência de lojas pedidas que não existem
 - P83 e P100: pedra do IWD2 em todas as telas, carregar, gravar, opções e capítulo com desenho próprio, na copia; console consertado
-- P83: diário, mapas, recipiente e saque do IWD2 na copia; pedidos de equipe fixa, aparencias e retratos
+- P83: diario, mapas, recipiente e saque do IWD2 na copia; pedidos de equipe fixa, aparencias e retratos
 - Regra do Rafael: dados originais, sem reequilibrar
 - Decisão do Rafael: todos os kits e as habilidades de classe de todos os jogos
 - P83: livros de magia do IWD2 na copia e barra de rolagem consertada; P92 e P93, kits e magias dos IWD
@@ -652,7 +655,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P10: aguardando o instalador offline do IWD2
 - Quedas de 24/12 tratadas: todas de provas e montagem
 - Auditoria final em 0: P19, P45 e P55 prontos
-- P19: nove textos do diário do IWD1 e as interjeicoes que restavam em ingles
+- P19: nove textos do diario do IWD1 e as interjeicoes que restavam em ingles
 - P19: Icewind Dale 2 em português na versão final; fichas por regra e nomes a mão; 940 vende o comum do IWD2 nos outros jogos
 - P19: nomes do IWD2 traduzidos a mão e falas curtas no tradutor local
 - P19: tradutor do IWD2 que roda no próprio PC, com conferência e retomada; P20 pronto
@@ -677,7 +680,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Ultimas falas do IWD1 em português; ingles medido por fala alcancavel
 - Defeitos do original: varredura de referencias quebradas com motivos, musicas mudas e caixote vazio (860)
 - Recrutáveis completos (850), magias por classe conferidas (P37), conferencias novas na bateria
-- Guia de missões no diário (820), unicos sem repetição na saga (830), provas de viagem e guia
+- Guia de missões no diario (820), unicos sem repetição na saga (830), provas de viagem e guia
 - Viagem ao Vale do Vento Gelado: traducao (104 textos), feitiço acidental (810), prova de ida e volta; compra provada em 5 lojas
 - Matriz mod x jogo, universo único (790) e pontas soltas do IWD2 (800); prova de compra; emboscada não e falha do mapa
 - Instalador: foto nova quando o passo ganha componente; convite na bateria; 780 na versão final

@@ -181,3 +181,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2130 | O sacerdote de Mask tem a perícia de achar e desarmar armadilhas do livro: 15% por nível, no máximo 95% |
 | 2140 | Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save |
 | 2150 | Perícias do livro: Mover-se em Silêncio e Esconder-se nas Sombras têm cada uma o seu efeito |
+| 2160 | A Evasão vale também contra Golpe Sagrado e Doença Profana, e a descrição de quatro druidas e do Dançarino das Sombras conta tudo o que eles ganham |

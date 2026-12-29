@@ -26,12 +26,14 @@ def test_uma_pagina_e_a_volta_so_pela_narracao():
 
 
 def test_dois_cliques_no_bau_nao_repetem_a_narracao():
-    baf = (AQUI / "lib/cais.tph").read_text(encoding="utf-8").split("<<<<<<<< uvbau.baf")[1].split(">>>>>>>>")[0]
-    cria, clique, com, sem = baf.split("\nEND")[:4]
+    tph = (AQUI / "lib/cais.tph").read_text(encoding="utf-8")
+    cria, clique = tph.split("<<<<<<<< .../uv_bau.baf")[1].split(">>>>>>>>")[0].split("\nEND")[:2]
+    com, sem = tph.split("OUTER_TEXT_SPRINT uv_abre ~%uv_abre%")[1].split("\nEND")[:2]
     assert "Clicked(" in clique and "StartStore" not in clique and "Clicked(" not in com + sem  # o clique so pede; abre quem espera a anotacao (guardado.tph)
     assert all('!Exists("uvnarra")' in b.split("THEN")[0] for b in (clique, com)) and 'SetGlobal("UVNARRAC","GLOBAL",1)' in com
     assert 'Global("UVNARRAC","GLOBAL",1)' in cria.split("THEN")[0] and 'SetGlobal("UVNARRAC","GLOBAL",0)' in cria and "\n    CreateCreature(\"uvnarra\"" in cria
     assert "uvnarra" not in sem and all('StartStore("uvbau2"' in b and b.index("StartStore") < b.index("SmallWait") < b.index('"UVGUARDA2","GLOBAL",4') for b in (com, sem))
+    assert '!Global("IWDEET_IWD2_COMPLETE","GLOBAL",1)' in sem
 
 
 def test_ninguem_da_equipe_cria_criatura():
@@ -44,6 +46,29 @@ def test_ninguem_da_equipe_cria_criatura():
 def texto(t, n):
     weidu(t, "--out", "univo_vidente", f"{n}.bcs")
     return next(p for p in (t / "univo_vidente").iterdir() if p.name.lower() == f"{n}.baf").read_text()
+
+
+def blocos(t):
+    return [" ".join(re.sub(r"//.*", "", b).split()) for b in re.split(r"(?m)^END\s*$", t) if b.strip()]
+
+
+@pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
+def test_com_o_protagonista_morto(uma_vez):
+    """morto, ele fica sem area: ninguem abre conversa nem bau com ele (SIGSEGV em StartDialog, 29/12, 01:55), e o conduto o levanta antes de tomar qualquer coisa"""
+    for n in ("uvnarra", "uvnarm", "uvbau"):
+        bs = [b for b in blocos(texto(uma_vez, n)) if "StartDialogNoSet(" in b or "StartStore(" in b]
+        assert len(bs) == (12 if n == "uvbau" else 6), n
+        for b in bs:
+            k = re.search(r"(?:StartDialogNoSet\(|\"uvbau2\",)Player(\d)", b)[1]
+            antes = b.split("THEN")[0]
+            assert f"InMyArea(Player{k})" in antes and f"!StateCheck(Player{k},STATE_REALLY_DEAD)" in antes, (n, b)
+    assert "Player1" not in re.sub("//.*", "", (AQUI / "lib/uvluth1.baf").read_text(encoding="utf-8"))
+    for area, pede in (("id1006", "UVLUTHF"), ("iw1000", "UVLUTHF2")):
+        bs = blocos(texto(uma_vez, area))
+        ergue = [i for i, b in enumerate(bs) if '"bdresurr",Player1' in b]
+        usa = [i for i, b in enumerate(bs) if f'Global("{pede}","GLOBAL",1)' in b and i not in ergue]
+        assert len(ergue) == 5 and max(ergue) < min(usa), area
+        assert all(f'Global("{pede}","GLOBAL",1)' in bs[i] and " StateCheck(Player1,STATE_REALLY_DEAD)" in bs[i] and "Continue()" not in bs[i] for i in ergue), area
 
 
 @pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")

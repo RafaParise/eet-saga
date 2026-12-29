@@ -5,7 +5,7 @@ Cinco da equipe atacam, cada um a sua vitima parada; todo d100 da biblioteca sai
   uvt0 ladrao, adaga e mao livre   tira tudo o que pode sair, uma coisa por vez, e nada do que nao pode (chave, armadura, botas, anel, elmo, arma em uso)
   uvt1 bardo, mochila cheia        avisa uma vez e nao tira nada
   uvt2 ladrao de cajado (2 maos)   nem tenta
-  uvt3 ladrao sem pericia contra vitima de nivel 33   falha, e notado, e a vitima ganha um ataque (efeito da uvpunga no save)
+  uvt3 ladrao contra vitima de nivel 33 com mais Punga que ele   falha, e notado, e a vitima ganha um ataque (efeito da uvpunga no save)
   uvt4 ladrao que mata no golpe do furto   o item existe uma vez so no mundo: com ele ou com o corpo, nunca nos dois
 Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_punga.py COPIA DESTINO --equipe SAVE [--emprestar PASTA] [--so-comparar]     (~2 min)
 --emprestar: pasta com uvsurpr*.spl, uvpunga.spl e uvhistor.txt, postos so durante a prova, para a copia ainda sem o 2150
@@ -30,10 +30,11 @@ E, M, ARMA = pn.E, ap_.MOCHILA, ap_.ARMA
 SAEM = {6: "AMUL14", 7: "BELT01", 17: "CLCK01", M: "POTN08"}
 FICAM = {0: "HELM01", 1: "LEAT01", 4: "RING06", 8: "BOOT03", ARMA: "SW1H01", M + 1: "KEY09"}
 UNICO = "AMUL02"
+GRAVA = (1, 2, 3, 4)  # o efeito da uvpunga dura 6 s e a falha volta a cada ~10: um save so caia no vao (29/12)
 CHEIA = {ARMA: "DAGG01", **{M + i: "MISC16" for i in range(16)}}
 # classe, Bater Carteiras, itens; e a vitima: itens, vida, nivel
 CASOS = ((4, 200, {ARMA: "DAGG01"}, {**SAEM, **FICAM}, 400, 1), (5, 200, CHEIA, {6: "AMUL14"}, 400, 1), (4, 200, {ARMA: "STAF01"}, {6: "AMUL14"}, 400, 1),
-         (4, 1, {ARMA: "DAGG01"}, {6: "AMUL14"}, 400, 33), (4, 200, {ARMA: "DAGG01"}, {6: UNICO}, 1, 1))
+         (4, 200, {ARMA: "DAGG01"}, {6: "AMUL14"}, 400, 33), (4, 200, {ARMA: "DAGG01"}, {6: UNICO}, 1, 1))
 ONDE = ("1110.630", "1230.720", "1010.700", "1330.640", "1130.790")
 
 
@@ -44,10 +45,14 @@ def gente(molde, classe, punga, itens):
     return ap_.com_itens(b, itens)
 
 
+def chamado(reg, nome):
+    return bytes(reg[:0xC0]) + nome.encode().ljust(32, b"\0") + bytes(reg[0xE0:])
+
+
 def vitima(l, i, itens, vida, nivel):
     b = bytearray(pn.alvo(l, "a"))
     struct.pack_into("<HH", b, 0x24, vida, vida)
-    b[0x234], b[0x6A] = nivel, 5
+    b[0x234], b[0x6A] = nivel, 250 if nivel > 30 else 5  # com 1 de pericia o ladrao nem tentava: o amuleto pede 80 (29/12)
     b[0x280:0x2A0] = f"uvvit{i}".encode().ljust(32, b"\0")
     n = struct.unpack_from("<I", b, 0x2C8)[0]
     if n:
@@ -58,16 +63,16 @@ def vitima(l, i, itens, vida, nivel):
 def fases(segundos):
     fs = [(800, "uvLog('comeca')")] + [(700, E(f'ActionOverride(Player1,CreateCreature("uvmp{i}",[{x}],0))')) for i, x in enumerate(ONDE)]
     fs += [(300, E(f'ActionOverride("uvt{i}",AttackReevaluate("uvvit{i}",3000))')) for i in range(len(CASOS))]
-    return fs + [(1000 * segundos, "uvLog('lutando')"), (3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
+    return fs + [(1000 * segundos, "uvLog('lutando')"), *[(3500, E(f"SaveGame({n})")) for n in GRAVA], (500, "uvLog('fim')")]
 
 
 def registro(texto):
-    """{nome de roteiro: [(o que, a, b)]}"""
+    """{nome: [(o que, a, b)]}; o nome e o que a pessoa mostra, e pode ter espaco"""
     out = {}
     for x in texto.splitlines():
-        c = x.split()
+        c = x.split(None, 4)
         if len(c) >= 5 and c[0].startswith("punga"):
-            out.setdefault(c[-1].lower(), []).append((c[0], int(c[-3]), int(c[-2])))
+            out.setdefault(c[4].lower(), []).append((c[0], int(c[2]), int(c[3])))
     return out
 
 
@@ -87,7 +92,7 @@ def comparar(reg, meus, dela, efeito, unicos):
     if fez[2]:
         ruim.append(f"de cajado, tentou: {fez[2]}")
     if not fez[3] or set(fez[3]) != {"punga-notada"}:
-        ruim.append(f"sem pericia contra nivel 33: {fez[3]}, esperado so falha notada")
+        ruim.append(f"contra nivel 33: {fez[3]}, esperado so falha notada")
     if not efeito:
         ruim.append("a vitima que notou esta sem o efeito da uvpunga no save")
     if "punga-tirou" not in fez[4]:
@@ -104,7 +109,7 @@ def jogar(a, log):
     shutil.rmtree(base, ignore_errors=True)
     shutil.copytree(p.BASE, base)
     gam = v.gam_de(base)
-    gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, gente(molde, c, x, i)) for c, x, i, *_ in CASOS])))
+    gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(chamado(reg, f"uvt{k}"), gente(molde, c, x, i)) for k, (c, x, i, *_) in enumerate(CASOS)])))
     postos = {over / f"uvmp{i}.cre": vitima(l, i, *c[3:]) for i, c in enumerate(CASOS)}
     if a.emprestar:
         postos |= {over / f.name: f.read_bytes() for f in sorted(a.emprestar.glob("uv*")) if not (over / f.name).exists()}
@@ -144,7 +149,8 @@ def main(argv=None):
     itens = lambda f: list(ap_.ler_itens(f).values())  # noqa: E731
     meus, dela = {i: itens(eles[f"uvt{i}"]) for i in range(len(CASOS)) if f"uvt{i}" in eles}, {i: itens(f) for i, f in vit.items()}
     unicos = sum(x.count(UNICO) for x in (*meus.values(), *dela.values())) + bool(ap_.no_chao(save, UNICO))
-    s, linhas = comparar(registro(log.read_text(errors="replace")), meus, dela, 3 in vit and bool(pn.efeitos(vit[3], "uvpunga")), unicos)
+    notou = any(True for k in GRAVA for g in (a.destino / "punga/s0").glob(f"00000000{k}-*") for n, f in pn.bichos(g) if pn.efeitos(f, "uvpunga") and n.startswith("uvmp3"))
+    s, linhas = comparar(registro(log.read_text(errors="replace")), meus, dela, notou, unicos)
     print(*linhas, sep="\n")
     return s
 

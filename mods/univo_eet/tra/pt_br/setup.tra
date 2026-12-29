@@ -852,3 +852,6 @@ Cada Achar Armadilhas dá cinco tentativas, enquanto a revelação durar.~
 
 Em combate, quem tem esta perícia e uma das mãos livre tenta o furto sozinho, uma vez por rodada, quando acerta um golpe corpo a corpo. A chance é a perícia menos a da vítima. O que for tirado vai para a mochila. Não saem o que está nas mãos, a armadura, o elmo, as botas, os anéis, os itens presos e os itens importantes para a história. Se o furto falhar e a vítima perceber, ela ganha um ataque a mais por uma rodada. Quanto maior o nível dela, mais fácil perceber.~
 @1602 = ~Percebeu o furto~
+@1603 = ~A Evasão vale também contra Golpe Sagrado e Doença Profana, e a descrição de quatro druidas e do Dançarino das Sombras conta tudo o que eles ganham~
+@1604 = ~- Nível 18: Ganha 10% de resistência ao fogo, frio, eletricidade e ácido; ganha 10% adicionais nos níveis 21 e 24.~
+@1605 = ~- Começa com +10 em Esconder-se nas Sombras e +10 em Mover-se em Silêncio.~

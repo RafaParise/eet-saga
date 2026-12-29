@@ -66,9 +66,9 @@ def test_a_luta_e_o_castigo(uma_vez, duas_vezes):
     assert sum('GlobalTimerNotExpired("UVLUTHP","GLOBAL")' in b for b in renova) == 1
     for k in range(1, 7):
         assert sum(f"StateCheck(Player{k},STATE_DISABLED)" in b and f"CheckStatGT(Player{k},0,HELD)" in b for b in renova) == 1
-        assert sum(f"!InMyArea(Player{k})" in b and 'GlobalTimerNotExpired("UVLUTHZ","GLOBAL")' in b for b in renova) == 1
+        assert sum(f"!IsActive(Player{k})" in b and f"!StateCheck(Player{k},STATE_REALLY_DEAD)" in b and 'GlobalTimerNotExpired("UVLUTHZ","GLOBAL")' in b for b in renova) == 1
     tregua = v.index('!GlobalTimerNotExpired("UVLUTHQ","GLOBAL")')
-    assert max(v.index(f"!InMyArea(Player{k})") for k in range(1, 7)) < tregua
+    assert max(v.index(f"!IsActive(Player{k})") for k in range(1, 7)) < tregua
     lances = [" ".join(b) for b in blocos if any(x.startswith("SpellRES(") for x in b)]
     assert len(lances) == 12 and all('GlobalTimerNotExpired("UVLUTHG","GLOBAL")' in b for b in lances)
     for magia, marca in (("spwi909", 'SetGlobalTimer("UVLUTHP","GLOBAL",45)'), ("spwi813", 'SetGlobalTimer("UVLUTHZ","GLOBAL",130)')):
