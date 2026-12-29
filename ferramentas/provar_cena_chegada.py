@@ -119,6 +119,9 @@ def main(argv=None):
         if not o.so.is_file():
             sys.exit(f"SEM PROVA: a biblioteca nao existe: {o.so}")
         os.environ["UVABRIU_SO"] = str(o.so.resolve())
+    gam = o.base / "BALDUR.gam"  # 29/12: a pasta-mae no lugar do save abriu o jogo na lista vazia, duas vezes
+    if not o.so_comparar and (not gam.is_file() or gam.read_bytes()[0x40:0x46].upper() != b"ID1006"):
+        sys.exit(f"SEM PROVA: --base nao e um save na ID1006: {o.base}")
     nome = ("com" if o.conserto else "sem") + ("-varre" if o.varre is not None else "-escape" if o.escape else "")
     if not o.so_comparar:
         over, antes, b = o.copia / "override", None, None

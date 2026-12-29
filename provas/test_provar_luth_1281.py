@@ -19,12 +19,21 @@ def test_a_volta_sai_da_conversa_e_nao_da_cena():
     x = p.lua()
     assert "IDTOEET" not in x and x.count('ActionOverride("uvluth1",StartDialogNoSet(Player1))') == 3 and "uvPoe()" in x
     assert p.POE in x and "uvK < 90" in p.POE and p.POE.index("return end") < p.POE.index("uvPoe()")  # espera a tela do bau, com fim
+    assert p.OURO_CONTADO + "uvAcha = {'só isso" in x and "uvW < 40" in p.OURO_CONTADO  # e o ouro contado, com fim
+    assert "uvAcha = {'Guarde também o ouro', 'só isso" in x  # sem a segunda, acabado o ouro ele apertaria a 1a opcao e reabriria o bau
     assert "saves:ficou,0" in p.passos() and "saves:volta,0" in p.passos()
 
 
 def test_o_vigia_poupa_o_bau_e_o_save_espera_a_devolucao():
     x = p.lua()
     assert "~= storeScreen then uvForaDoMundo = 0 uvLog('fecha o menu')" in x and "or Infinity_GetScriptVarInt('UVLUTHR') ~= 0 then" in x and x.count("OnSellItemButtonClick") == 1
+
+
+def test_a_venda_espera_a_eet_fechar_a_conta():
+    x = p.lua(venda=True)
+    assert x.count(p.CONTA_FECHADA + " then uvN = uvN - 1") == 1 and "uvE = (uvE or 0) + 1" in x and "< 60" in p.CONTA_FECHADA  # com fim
+    assert "UVNORTE1" not in p.lua() and "UVNORTE1" not in p.lua(nada=True)
+    assert p.passos(venda=True).count("log:UVREF.fim") == 4 and p.passos().count("log:UVREF.fim") == 1  # cada um espera so 40 s
 
 
 def boa_andar():

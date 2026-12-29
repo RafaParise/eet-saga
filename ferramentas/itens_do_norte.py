@@ -215,7 +215,7 @@ def casa(quem):
 
 
 def cargas(d):
-    """as cargas cheias do 1o poder do item (1 se nao tem): com menos do que isso o motor tira o item da prateleira quando a loja abre"""
+    """as cargas cheias do 1o poder do item (1 se nao tem): o AddStoreItem divide a quantidade por elas para saber o estoque"""
     o, n = struct.unpack_from("<IH", d, 0x64)
     return max(1, struct.unpack_from("<H", d, o + 0x22)[0]) if n else 1
 

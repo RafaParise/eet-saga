@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P289: a quantidade no AddStoreItem vai multiplicada pelas cargas do item (o motor divide); corrige 39b74e8, que mexia no número errado
 - P302 certo nos dez casos (nome de roteiro pela area); P289 reaberto
 - P289: item do Norte vai a loja com a carga cheia
 

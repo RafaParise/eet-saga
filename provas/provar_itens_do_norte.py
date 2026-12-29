@@ -51,7 +51,9 @@ def escolher(tph, l):
     for k, (_jogo, _area, loja) in enumerate(VISITA):
         nomes = nomes_da_loja(l, loja, lojas[loja]) if l else []
         so_um = lambda o: not l or sum(l.txt(ler_itm(l.ler(de[o], "itm"))["ident"]) in n for n in nomes) == 1  # noqa: E731, B023
-        compra[loja] = next(o for o in pode(loja, 1 if k < 2 else 2) if o not in veio and o not in compra.values() and so_um(o))
+        # primeiro os de varias cargas: eram os que entravam com estoque 0 e sumiam da loja aberta (29/12/2026)
+        cargas = lambda o: int(re.search(rf'AddStoreItem\("{loja}","{de[o]}",(\d+)', tph)[1])  # noqa: E731, B023
+        compra[loja] = next(o for o in sorted(pode(loja, 1 if k < 2 else 2), key=lambda o: cargas(o) < 2) if o not in veio and o not in compra.values() and so_um(o))
     return *veio, compra
 
 
@@ -136,6 +138,30 @@ def comparar(tph, saves, veio, compra, encomendas, controle=False):
     return ruim
 
 
+def jogar(copia, destino, fs, tavernas=()):
+    """a partida das etapas fs numa copia de prova; devolve a interface como estava"""
+    if not copia.resolve().name.startswith("_prova"):
+        sys.exit("so roda numa copia chamada _prova-*: mexe no override")
+    menu, alvo = copia / "override/ui.menu", copia / "override" / r.LUA
+    if alvo.exists():
+        sys.exit("outra prova esta usando esta copia")
+    shutil.rmtree(destino, ignore_errors=True)
+    shutil.copytree(ida.BASE, destino / "base")
+    gam = v.gam_de(destino / "base")
+    gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(ida.equipe()).read_bytes())[:5]))
+    original = menu.read_bytes()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    roteiro = roteiro_da(fs, tavernas)
+    mundo = lambda x: "" if "store" in x or "comprou" in x or "uvMarca" in x else ida.p.PRONTO  # noqa: E731
+    try:
+        alvo.write_text(r.MOTOR + pc.LUA + CAP + "uvP = {\n" + "".join(f"  {{{ms}, function() {mundo(x)}{x} end}},\n" for ms, x in fs) + "}\n", encoding="utf-8")
+        menu.write_bytes(com_capitulo(r.gancho(original.decode("utf-8"), pc.GANCHOS)).encode("utf-8"))
+        v.partida(copia, destino / "partida", destino / "base", "uvN=1", roteiro.split(), ["--sem-depuracao"])
+    finally:
+        menu.write_bytes(original)
+        alvo.unlink(missing_ok=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
@@ -150,26 +176,7 @@ def main(argv=None):
     tavernas = [s for s in compra if ler_sto(l.ler(s, "sto"))[0] == 2]
     fs = fases(veio1, veio2, nomes, tavernas)
     if not a.so_comparar:
-        if not a.copia.resolve().name.startswith("_prova"):
-            sys.exit("so roda numa copia chamada _prova-*: mexe no override")
-        menu, alvo = a.copia / "override/ui.menu", a.copia / "override" / r.LUA
-        if alvo.exists():
-            sys.exit("outra prova esta usando esta copia")
-        shutil.rmtree(a.destino, ignore_errors=True)
-        shutil.copytree(ida.BASE, a.destino / "base")
-        gam = v.gam_de(a.destino / "base")
-        gam.write_bytes(v.montar(gam.read_bytes(), v.criados(v.gam_de(ida.equipe()).read_bytes())[:5]))
-        original = menu.read_bytes()
-        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
-        roteiro = roteiro_da(fs, tavernas)
-        mundo = lambda x: "" if "store" in x or "comprou" in x or "uvMarca" in x else ida.p.PRONTO  # noqa: E731
-        try:
-            alvo.write_text(r.MOTOR + pc.LUA + CAP + "uvP = {\n" + "".join(f"  {{{ms}, function() {mundo(x)}{x} end}},\n" for ms, x in fs) + "}\n", encoding="utf-8")
-            menu.write_bytes(com_capitulo(r.gancho(original.decode("utf-8"), pc.GANCHOS)).encode("utf-8"))
-            v.partida(a.copia, a.destino / "partida", a.destino / "base", "uvN=1", roteiro.split(), ["--sem-depuracao"])
-        finally:
-            menu.write_bytes(original)
-            alvo.unlink(missing_ok=True)
+        jogar(a.copia, a.destino, fs, tavernas)
     saves = {}
     for k in range(1, 5):
         s = v.ultimo(a.destino / "partida" / f"salvou{k}")

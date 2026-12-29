@@ -53,14 +53,22 @@ DEPOSITA = "if e:GetActiveEngine() == storeScreen then uvLog('deposita') storeSc
 # quem abre o bau e o roteiro do Luth, depois de anotar o que a equipe tem (guardado.tph), e nao mais a conversa: esperar 12 s fixos chegava antes dele (28/12). Diz quantos ms o jogador espera
 POE = ("uvK = (uvK or 0) + 1 local t = Infinity_GetClockTicks() if not uvPediu and Infinity_GetScriptVarInt('UVGUARDA1') > 0 then uvPediu = t end "
        "if e:GetActiveEngine() ~= storeScreen and uvK < 90 then uvN = uvN - 1 uvQ = t + 500 return end uvLog('ESPEROU O BAU ' .. (t - (uvPediu or t))) uvPoe()")
+# fechado o bau, a tela da mochila abre por cima e o Luth so fala quando ela se fecha: 14 s fixos trocavam a resposta antes de ele perguntar do ouro (29/12). UVLUTHO 2 = ele acabou de contar; sem ouro na mao a opcao do ouro some, e vale 'so isso'
+OURO_CONTADO = "uvW = (uvW or 0) + 1 if Infinity_GetScriptVarInt('UVLUTHO') ~= 2 and uvW < 40 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return end "
 VIGIA = "t - uvForaDoMundo > 10000"  # o vigia das telas esquecidas (provar_ida_ao_vale.PULSO) fechava o bau antes do deposito (luth/v7, 27/12)
 FIM = "Infinity_GetScriptVarInt('FC_GLOBAL_IWD_VARIABLE') ~= %d"
 
 
-def sem_vigia(texto, n):
-    """o vigia deixa o bau em paz, e o save da volta espera o velho acabar de devolver (UVLUTHR volta a 0)"""
+# a criatura da EET que conta o que veio (uvnorte) leva alguns segundos, um item por vez; o save saia antes de ela fechar (UVNORTE1 5, 29/12). Com fim: se em 60 s nao fechar, grava assim mesmo e o julgamento diz
+CONTA_FECHADA = " or (Infinity_GetScriptVarInt('UVNORTE1') ~= 1 and (uvE or 0) < 60)"
+
+
+def sem_vigia(texto, n, venda=False):
+    """o vigia deixa o bau em paz, e o save da volta espera o velho acabar de devolver (UVLUTHR volta a 0); no --venda, tambem a EET fechar a conta"""
     assert VIGIA in texto and FIM % (6 * n) in texto, "a prova da ida mudou: acertar esta"
-    return texto.replace(VIGIA, VIGIA + " and e:GetActiveEngine() ~= storeScreen").replace(FIM % (6 * n), FIM % (6 * n) + " or Infinity_GetScriptVarInt('UVLUTHR') ~= 0")
+    devolveu = FIM % (6 * n) + " or Infinity_GetScriptVarInt('UVLUTHR') ~= 0"
+    texto = texto.replace(VIGIA, VIGIA + " and e:GetActiveEngine() ~= storeScreen").replace(FIM % (6 * n), devolveu)
+    return texto.replace(f"if {devolveu} then ", f"if not ({devolveu}) then uvE = (uvE or 0) + 1 end if {devolveu}{CONTA_FECHADA} then ") if venda else texto
 
 
 def andanca(areas, missao, casa, antes=""):
@@ -99,8 +107,8 @@ def etapas(andar=None, nada=False, venda=False):
         return [vence, *anda, luth, (2000, f"uvAcha = {{{NADA}, 'Ainda não. Há o que fazer'}} " + FALA), (14000, "uvLog('ficou')"), salva("ficou"),
                 (4000, f"uvAcha = {{'Não temos nada', 'Esperar a última noite', 'lá antes de partir'}} uvLog('pede') " + FALA)]
     return [vence, *anda, luth,
-            (2000, f"uvAcha = {{{DEIXA}}} " + FALA), (1000, POE), (3000, DEPOSITA), (3000, f"uvAcha = {{{PEDE_OURO}}} uvLog('fecha.')"),
-            (14000, f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), (12000, "uvLog('ficou') " + E(f'GiveItemCreate("{NA_MAO}",Player2,1,0,0)') + " " + E(f'GiveItemCreate("{BOLSA}",Player2,1,0,0)') + " " + E("GiveGoldForce(55)") + (" " + E(f'GiveItemCreate("{TOMADO[0]}",Player2,0,0,0)') if venda else "")), salva("ficou"),
+            (2000, f"uvAcha = {{{DEIXA}}} " + FALA), (1000, POE), (3000, DEPOSITA), (3000, f"uvAcha = {{{PEDE_OURO}, {FICA}}} uvLog('fecha.')"),
+            (3000, OURO_CONTADO + f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), (12000, "uvLog('ficou') " + E(f'GiveItemCreate("{NA_MAO}",Player2,1,0,0)') + " " + E(f'GiveItemCreate("{BOLSA}",Player2,1,0,0)') + " " + E("GiveGoldForce(55)") + (" " + E(f'GiveItemCreate("{TOMADO[0]}",Player2,0,0,0)') if venda else "")), salva("ficou"),
             (4000, f"uvAcha = {{{VAI}, 'lá antes de partir'}} uvLog('pede') " + FALA)]
 
 
@@ -112,17 +120,17 @@ def fases(andar=None, nada=False, venda=False, **quem):
 
 def lua(andar=None, nada=False, venda=False, **quem):
     base = t.lua(ROTA, **quem)
-    return sem_vigia(base[:base.index("uvP = {")] + b.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(andar, nada, venda, **quem)) + "}\n", 1)
+    return sem_vigia(base[:base.index("uvP = {")] + b.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(andar, nada, venda, **quem)) + "}\n", 1, venda)
 
 
-def passos(andar=False, nada=False):
+def passos(andar=False, nada=False, venda=False):
     ida = " ".join(t.passos(ROTA)).split("foto:chegada saves:chegada,0")[0] + "foto:chegada saves:chegada,0 log:UVREF.comeca " + (passos_andar(AREAS) if andar else "")
     if nada:
         return (ida + "log:UVREF.luth espera:2 foto:luth log:UVREF.ficou[.] espera:4 foto:ficou saves:ficou,0 log:UVREF.pede espera:40 foto:voltando espera:20 foto:voltou "
                 + f"clique:{b.co.PRONTO} log:UVREF.fim espera:3 foto:volta saves:volta,0").split()
     return (ida + "log:UVREF.luth espera:2 foto:luth log:UVREF.deposita espera:1 foto:bau "
             f"log:UVREF.fecha[.] clique:{b.co.PRONTO} log:UVREF.ouro espera:2 foto:ouro log:UVREF.ficou[.] espera:4 foto:ficou saves:ficou,0 log:UVREF.pede espera:40 foto:voltando espera:20 foto:voltou " + f"clique:{b.co.PRONTO} "
-            + "log:UVREF.fim espera:3 foto:volta saves:volta,0").split()
+            + "log:UVREF.fim " * (4 if venda else 1) + "espera:3 foto:volta saves:volta,0").split()
 
 
 def ler(save):
@@ -271,7 +279,7 @@ def main(argv=None):
     andar = a.missao if a.andar else None
     if not a.so_comparar:
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, na_copia(a.copia, Path(tmp) / "jogo"):
-            t.p.jogar(a, lua(andar, a.nada, a.venda, convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(a.andar, a.nada), 4)
+            t.p.jogar(a, lua(andar, a.nada, a.venda, convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(a.andar, a.nada, a.venda), 4)
     registro = a.destino / "partida" / "jogo.log"
     if not registro.is_file():
         print(f"SEM PROVA: não há jogo.log em {registro.parent}")

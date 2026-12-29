@@ -108,3 +108,16 @@ def test_olha_a_barra_por_mais_de_15_segundos():
 def test_a_conta_da_interface_que_valia_em_cada_chegada():
     assert c.dividas("UVREF divida 0 false\nUVREF armou\nUVREF divida 1 false\nUVREF armou\nUVREF armou\n") == ["0 false", "1 false", "1 false"]
     assert c.dividas("UVREF armou\n") == [None]
+
+
+def test_base_que_nao_e_save_na_id1006_nem_abre_o_jogo(tmp_path):
+    import subprocess
+    import sys
+    from pathlib import Path
+    (tmp_path / "copia/override").mkdir(parents=True)
+    outra = tmp_path / "outra"
+    outra.mkdir()
+    (outra / "BALDUR.gam").write_bytes(b"GAMEV2.0".ljust(0x40, b"\0") + b"BG2600\0\0")
+    for base in (tmp_path, outra):
+        r = subprocess.run([sys.executable, str(Path(__file__).with_name("provar_cena_chegada.py")), str(tmp_path / "copia"), str(tmp_path / "d"), "--base", str(base)], capture_output=True, text=True)
+        assert r.returncode == 1 and "nao e um save na ID1006" in r.stderr, r.stderr

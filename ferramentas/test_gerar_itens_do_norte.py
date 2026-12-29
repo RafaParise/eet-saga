@@ -82,13 +82,13 @@ def test_tabelas(jogo):
         assert b == {**a, **{c: a[o] for c, o, _ in itens if o in a}}, t
 
 
-def test_carga_cheia_na_loja(jogo):
-    """medido em partida (29/12/2026): item cujo 1o poder tem 2 ou mais cargas, posto a venda com menos do que isso, some da prateleira quando a loja e aberta (29 dos nossos sumiam)"""
+def test_um_de_cada_no_estoque(jogo):
+    """medido em partida (29/12/2026, sondar_estoque.py do univo-core): o estoque e a quantidade dividida pelas cargas do 1o poder; com 0, o item some da prateleira quando a loja abre"""
     antes, _, itens, _, _ = jogo
     de = {c: o for c, o, _ in itens}
     vistos = re.findall(r'AddStoreItem\("\w+","(uvj\d{3})",(\d+),(\d+)\)', TPH.read_text(encoding="utf-8"))
     assert {c for c, _, _ in vistos} == set(de)
-    assert [(c, de[c], n) for c, _, n in vistos if int(n) != cargas(antes[f"{de[c]}.itm"])] == []
+    assert [(c, de[c], n) for c, n, _ in vistos if int(n) != cargas(antes[f"{de[c]}.itm"])] == []
 
 
 def test_cargas():
