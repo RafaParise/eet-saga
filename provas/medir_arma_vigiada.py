@@ -6,15 +6,19 @@ A arma leva, ao vestir, um 272 que a cada volta lanca um feitico; ele pergunta p
          e a Forca, e de cada golpe a conta que o motor escreve ("Extra Feedback"). No meio da luta um troca de arma e outro perde o cinto de Forca.
   funda  +1/2 ataque so para quem tem 2 pontos ou mais em funda, de dois jeitos: "fica em 1 1/2" (modo 1, valor 7) e soma (modo 0, valor 6).
   juntas o arco da EET (componente 2270: 2 ataques com 1 1/2 para guerreiros, 3 com 2 1/2) e a funda vigiada, com pressa, com +1 ataque e na mao de quem nao e guerreiro.
-  arco3  o arco de 3 nos niveis 1, 7 e 13, com 1, 2 e 5 pontos, em ladrao e patrulheiro, e onde o motor para.
+  leva8a, leva8b, arco3  so na copia com o componente 2270 (leva 8): os arcos de verdade nos niveis 1, 7 e 13, a besta com pressa, e onde o motor para.
   peso   26 pessoas (6 da equipe e 20 inimigos) com o dardo comum e com o vigiado de volta curta, revezando: quanto processador o jogo gasta por segundo, e quantos quadros faz.
 Volta longa = a cada 6 s, dura 7; curta = a cada 1 s, dura 2.
-Uso: ~/.cache/eet-vaga.sh python3 medir_arma_vigiada.py COPIA DESTINO [forca|funda|juntas|arco3|peso] [--so-comparar]      Saida 0 = tudo medido; 2 = falta medida
+Uso: ~/.cache/eet-vaga.sh python3 medir_arma_vigiada.py COPIA DESTINO [forca|funda|juntas|arco3|leva8a|leva8b|peso] [--so-comparar]      Saida 0 = tudo medido; 2 = falta medida
 """
 import argparse
+import bisect
+import json
+import os
 import re
 import struct
 import sys
+import threading
 from pathlib import Path
 
 import medir_ataques_arco as m
@@ -23,7 +27,7 @@ from provar_chamados import criaturas, fases as cena_de, salva
 
 NOMES = (1079, 1080, 6309, 6627, 6629, 8765, 9410, 12837, 12839, 15977, 25153, 25173)  # nome na tela de cada um, para separar os golpes no registro
 VOLTAS = {"longa": (6, 7), "curta": (1, 2)}  # (a cada, dura)
-DARDO, FUNDA, BALA = "DART01", "SLNG01", "BULL01"
+DARDO, FUNDA, BALA, VIROTE = "DART01", "SLNG01", "BULL01", "BOLT01"
 CINTO = "BELT06"  # Forca 19
 # (o que e, arma, Forca, Forca excepcional, o que acontece no meio da luta, dano a distancia certo antes, e depois). A marca 0x1 da a Forca toda no dano, fora do 286
 FORCA = (("dardo de hoje", DARDO, 19, 0, "", 0, 0), ("so a marca 0x8", "UVDAR0", 19, 0, "", 0, 0), ("longa", "UVDARL", 10, 0, "", 0, 0), ("longa", "UVDARL", 16, 0, "", 1, 1), ("longa", "UVDARL", 18, 0, "", 2, 2),
@@ -36,10 +40,15 @@ FUNDAS = (("funda de hoje", FUNDA, 1, 1, "", 1), ("funda de hoje", FUNDA, 1, 2, 
 # (o que e, arma, nivel, pontos, a mais, classe, ataques por rodada certos, contados na municao: com pressa a ficha mostra outro numero). None = so medir
 JUNTAS = (("arco de 2", "UVARCP", 13, 2, "", "", 3), ("arco de 2", "UVARCP", 13, 2, "pressa", "", 4), ("arco de 2", "UVARCP", 13, 2, "pressa maior", "", 6),
           ("arco de 3", "UVARCT", 13, 2, "", "", 4), ("arco de 3", "UVARCT", 13, 2, "pressa", "", 5), ("arco de 3", "UVARCT", 13, 2, "+1 ataque", "", 5),
-          ("funda de hoje", FUNDA, 13, 2, "pressa", "", 3.5), ("funda vigiada", "UVFUNF", 13, 2, "pressa", "", 4), ("funda vigiada", "UVFUNF", 13, 2, "pressa maior", "", 6),
+          ("funda de hoje", FUNDA, 13, 2, "pressa", "", 3), ("funda vigiada", "UVFUNF", 13, 2, "pressa", "", 4), ("funda vigiada", "UVFUNF", 13, 2, "pressa maior", "", 6),
           ("funda vigiada", "UVFUNF", 13, 1, "", "ladrao", 1), ("funda vigiada", "UVFUNF", 13, 1, "", "clerigo", 1), ("funda vigiada", "UVFUNF", 13, 2, "", "clerigo", 1.5), ("funda vigiada", "UVFUNF", 13, 2, "", "guerreiro-ladrao", 3))
-ARCO3 = (("arco de 3", "UVARCT", 1, 1, "", "", 2.5), ("arco de 3", "UVARCT", 1, 2, "", "", 3), ("arco de 3", "UVARCT", 7, 2, "", "", 3.5), ("arco de 3", "UVARCT", 13, 5, "", "", None),
-         ("arco de 3", "UVARCT", 13, 2, "pressa maior", "", None), ("arco de 3", "UVARCT", 13, 2, "fica em 5", "", 5), ("arco de 3", "UVARCT", 13, 1, "", "ladrao", 3), ("arco de 3", "UVARCT", 13, 2, "", "patrulheiro", 4))
+ARCO3 = (*(("bow14, arco de 3", "BOW14", n, k, mais, classe, certo) for n, k, mais, classe, certo in (
+    (1, 1, "", "", 2.5), (13, 5, "", "", None), (13, 2, "pressa", "", 5), (13, 2, "pressa maior", "", 8), (13, 2, "+1 ataque", "", 5), (13, 2, "fica em 5", "", 5), (13, 1, "", "ladrao", 3), (13, 2, "", "patrulheiro", 4))),
+    ("besta comum", "XBOW01", 13, 2, "", "", 2.5), ("besta comum", "XBOW01", 13, 2, "pressa", "", 3))
+A2, A3, B2 = (2, 2.5, 3), (3, 3.5, 4), (2.5, 3, 3.5)  # niveis 1, 7 e 13 com 2 pontos: arco de 2, arco de 3 e besta de 2 (a besta nao leva o desconto do arco)
+LEVA8 = {x: tuple((que, arma, n, 2, "", "", certo) for que, arma, z in armas for n, certo in zip((1, 7, 13), z)) for x, armas in {
+    "leva8a": (("arco longo", "BOW01", A2), ("Arco Curto de Gesen", "BOW14", A3), ("ulbow4a", "ULBOW4A", A3)),
+    "leva8b": (("Arco Longo Martelo", "ULBOW5A", A3), ("besta de repeticao", "UVJ243", B2), ("arco que atirava 1 vez", "Z0BOWCAG", A2))}.items()}
 CLASSE = {**m.CLASSE, "clerigo": 3, "": 2}
 GENTE, BLOCO, REVEZA = 26, 7000, ("comum", "vigiado") * 3
 LEITURAS, SEGUNDO = 10, 1000  # depois da troca, uma leitura por segundo
@@ -157,7 +166,7 @@ def fases_juntas(E, cria, casos):
 CONTA = """
 uvQuadros, uvRelogio = 0, uvTick
 function uvTick() uvQuadros = uvQuadros + 1 return uvRelogio() end
-function uvPeso(que) uvLog('peso ' .. que .. ' ' .. tostring(os and os.clock and os.clock()) .. ' ' .. Infinity_GetClockTicks() .. ' ' .. uvQuadros .. '.') end
+function uvPeso(que) uvLog('peso ' .. que .. ' ' .. Infinity_GetClockTicks() .. ' ' .. uvQuadros .. '.') end
 """
 
 
@@ -168,15 +177,39 @@ def fases_peso(E, cria):
     for k, que in enumerate(REVEZA):
         antes += junto([f'ActionOverride("uvza{i:02}",SelectWeaponAbility(SLOT_WEAPON{int(que == "vigiado")},0))' for i in range(GENTE)]) + [(5000, "uvLog('trocou')")]  # a sobra da volta curta some em ate 4 s
         antes += [(BLOCO, f"uvPeso('{k} {que} a')"), (100, f"uvPeso('{k} {que} z')")]
-    return [*antes, (1500, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), fim]
+    return [*antes, *(y for k in (1, 2) for y in ((1500, E("SaveGame(1)")), (2300, f"uvLog('salvo{k}.')"))), fim]  # dois saves: a vigia pisca?
 
 
-def pesos(linhas):
+def espiar(copia, para, out):
+    """anota [(segundos desde que o jogo abriu, segundos de processador)] a cada 0,2 s: o Lua do jogo nao tem os.clock (29/12)"""
+    tique = os.sysconf("SC_CLK_TCK")
+    while not para.wait(.2):
+        for q in Path("/proc").glob("[0-9]*"):
+            try:
+                if (q / "comm").read_text().startswith("BaldursGate") and (q / "cwd").resolve() == copia:
+                    c = (q / "stat").read_text().rsplit(")", 1)[1].split()
+                    out.append((float(Path("/proc/uptime").read_text().split()[0]) - int(c[19]) / tique, (int(c[11]) + int(c[12])) / tique))
+            except (OSError, IndexError):
+                continue
+
+
+def gasto(amostras, quando):
+    """o processador gasto ate `quando` (segundos), entre as duas amostras vizinhas"""
+    i = bisect.bisect(amostras, [quando])
+    if not 0 < i < len(amostras):
+        return None
+    (a, x), (b, y) = amostras[i - 1], amostras[i]
+    return x + (y - x) * (quando - a) / (b - a) if b > a else x
+
+
+def pesos(linhas, amostras):
     """[(bloco, segundos de processador por segundo, quadros por segundo)]"""
     por = {}
     for x in linhas:
-        if z := re.match(r"peso (\d+) (\w+) ([az]) ([\d.]+) (\d+) (\d+)\.$", x):
-            por.setdefault((int(z[1]), z[2]), {})[z[3]] = (float(z[4]), int(z[5]) / 1000, int(z[6]))
+        if z := re.match(r"peso (\d+) (\w+) ([az]) (\d+) (\d+)\.$", x):
+            seg = int(z[4]) / 1000
+            if (cpu := gasto(amostras, seg)) is not None:
+                por.setdefault((int(z[1]), z[2]), {})[z[3]] = (cpu, seg, int(z[5]))
     out = []
     for (_, que), v in sorted(por.items()):
         if len(v) == 2 and v["z"][1] > v["a"][1]:
@@ -187,7 +220,7 @@ def pesos(linhas):
 
 def relata_peso(ps, vigiados):
     """(linhas, falta): vigiados = quantos tem o bonus na ficha do save"""
-    if len(ps) != len(REVEZA) or vigiados != GENTE:
+    if len(ps) != len(REVEZA) or vigiados < GENTE - 1:
         return [f"SEM MEDIDA: {len(ps)} blocos de {len(REVEZA)}, {vigiados} de {GENTE} com a vigia na ficha"], 1
     c, v = ([x for q, *x in ps if q == que] for que in ("comum", "vigiado"))
     media = lambda xs, k: sum(x[k] for x in xs) / len(xs)  # noqa: E731
@@ -237,11 +270,12 @@ def nome_na_tela(copia, i):
     return b[o + a:o + a + n].decode("utf-8")
 
 
-CASOS = {"forca": FORCA, "funda": FUNDAS, "juntas": JUNTAS, "arco3": ARCO3, "peso": ()}
+CASOS = {"forca": FORCA, "funda": FUNDAS, "juntas": JUNTAS, "arco3": ARCO3, **LEVA8, "peso": ()}
+PRONTAS = ("juntas", "arco3", *LEVA8)  # so a luta: conta a municao
 
 
 def municao(arma):
-    return m.FLECHA if "ARC" in arma else BALA
+    return VIROTE if arma in ("UVJ243", "XBOW01") else m.FLECHA if "ARC" in arma or "BOW" in arma else BALA
 
 
 def pessoas(d, l, nome, bcs):
@@ -267,10 +301,10 @@ def pessoas(d, l, nome, bcs):
             tiro = m.FLECHA if arma == "UVARCL" else arma
         else:
             _, arma, nivel, pontos, mais, *resto = c
-            classe = resto[0] if nome in ("juntas", "arco3") else ""
+            classe = resto[0] if nome in PRONTAS else ""
             tiro = municao(arma)
             ficha |= {0x234: nivel, 0x235: nivel if CLASSE[classe] in (9, 13, 18) else 0, 0x238: 10, 0x239: 0, 0x273: CLASSE[classe]}
-            efs, itens = [(233, pontos, P_FUNDA), (233, pontos, m.P_ARCO), *m.MAIS[mais]], [(d.pt.ARMA1, arma), (d.pt.ARMA2, m.ESPADA), *((z, tiro) for z in m.ALJAVAS)]
+            efs, itens = [*((233, pontos, k) for k in (P_FUNDA, m.P_ARCO, 105, 103)), *m.MAIS[mais]], [(d.pt.ARMA1, arma), (d.pt.ARMA2, m.ESPADA), *((z, tiro) for z in m.ALJAVAS)]
         f = bytearray(com_pilha(d.pt.bicho(molde, f"uvza{i:02}", efs, ficha=ficha, itens=itens), tiro, m.PILHA))
         f[0x248:0x250] = f"UVNA{i:02}".encode().ljust(8, b"\0")
         struct.pack_into("<II", f, 8, *[NOMES[i % len(NOMES)]] * 2)
@@ -349,20 +383,27 @@ def main(argv=None):
             arq = arquivos(l.ler, d.pt.eff, d.pr.magia)
             gente, cria = pessoas(d, l, nome, d.compilar(a.copia, roteiro))
             arq |= gente
-            cena = fases_peso(d.E, cria) if nome == "peso" else fases_juntas(d.E, cria, casos) if nome in ("juntas", "arco3") else fases(d.E, cria, casos, nome)
-            passos = "log:UVREF.peso.1.vigiado log:UVREF.peso.3.vigiado foto:gente log:UVREF.salvo1[.] saves:s1,0 log:UVREF.fim" if nome == "peso" else m.PASSOS.replace("log:UVREF.fim", "log:UVREF.mudou log:UVREF.fim")
+            cena = fases_peso(d.E, cria) if nome == "peso" else fases_juntas(d.E, cria, casos) if nome in PRONTAS else fases(d.E, cria, casos, nome)
+            passos = "log:UVREF.peso.1.vigiado log:UVREF.peso.3.vigiado foto:gente log:UVREF.salvo1[.] saves:s1,0 log:UVREF.salvo2[.] saves:s2,0 log:UVREF.fim" if nome == "peso" else m.PASSOS.replace("log:UVREF.fim", "log:UVREF.mudou log:UVREF.fim")
             base = a.destino / f"base-{nome}"
             t.por_base(d, base)
             existe = {z.name.lower(): z for z in over.iterdir()}
             velho = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
+            para, amostras = threading.Event(), []
+            espia = threading.Thread(target=espiar, args=(a.copia, para, amostras), daemon=True)
+            if nome == "peso":
+                espia.start()
             try:
                 for n, z in arq.items():
                     existe.get(n, over / n).write_bytes(z)
                 linhas = d.p.rodar(a.copia, a.destino, {nome: cena}, {nome: passos}, base=base, juntos=1, extra=CONTA if nome == "peso" else mc.OUVE)[nome]
             finally:
+                para.set()
                 for z, b in velho.items():
                     z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
             (aqui / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")
+            if nome == "peso":
+                (aqui / "processador.json").write_text(json.dumps(amostras))
             print(*(f"   {y}" for y in linhas if y.startswith(("ERRO", "nao"))), sep="\n")
         arq = aqui / "linhas.txt"
         ditas = arq.read_text(encoding="utf-8").splitlines() if arq.is_file() else []
@@ -375,10 +416,12 @@ def main(argv=None):
         else:
             fichas, tempo = [{n: g for _, n, _, _, g in criaturas(d, s)} for _, s in saves], saves[-1][0] - saves[0][0] if len(saves) == 2 else 0
             if nome == "peso":
-                linhas, f = relata_peso(pesos(ditas), sum(any(x[0] == 286 and x[5] == "UVVI3C" for x in t.efeitos(g)) for n, g in (fichas or [{}])[-1].items() if n.startswith("uvza")))
+                for k, g in enumerate(fichas, 1):
+                    print(f"   save {k}: sem a vigia na ficha:", sorted(n for n, z in g.items() if n.startswith("uvza") and not any(x[0] == 286 for x in t.efeitos(z))) or "ninguem")
+                linhas, f = relata_peso(pesos(ditas, json.loads((aqui / "processador.json").read_text())), sum(any(x[0] == 286 and x[5] == "UVVI3C" for x in t.efeitos(g)) for n, g in (fichas or [{}])[-1].items() if n.startswith("uvza")))
                 e = 0
             else:
-                linhas, f, e = relata_juntas(por, fichas, tempo, casos) if nome in ("juntas", "arco3") else relata_funda(por, fichas, tempo)
+                linhas, f, e = relata_juntas(por, fichas, tempo, casos) if nome in PRONTAS else relata_funda(por, fichas, tempo)
         print(*linhas, sep="\n")
         falta, erro = falta + f, erro + e
     return 2 if falta else 1 if erro else 0

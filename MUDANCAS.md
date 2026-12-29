@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Defeito aberto no terreno predileto (P334)
 - P336: componente 2290, parte 1: Barreira Elemental e a Menor valem contra fogo e frio mágicos; conferidor e teste com WeiDU; falta ligar ao .tp2 e ver em partida
 - P336, P337: proposta com fonte das magias que perdem e das 15 adivinhações; Dissipar Magia fica (pega a equipe); so documento, nada instalado
 - P336: a conta das magias le a chance de cada efeito (sorteio não soma todos os resultados): 56 com sinal; Invocar Vermes sai da lista

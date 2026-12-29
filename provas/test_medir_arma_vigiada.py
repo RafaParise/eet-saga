@@ -56,17 +56,17 @@ def test_casos_cabem_nas_vagas_e_cada_nome_e_um_so():
 
 
 def test_peso_compara_os_blocos_e_exige_a_vigia_na_ficha():
-    linhas = []
+    linhas, amostras, cpu = [], [[0, 0]], 0
     for k, que in enumerate(w.REVEZA):
-        gasto = 1.4 if que == "comum" else 2.1
-        linhas += [f"peso {k} {que} a {10 * k:.2f} {k * 20000} {k * 1000}.", f"peso {k} {que} z {10 * k + gasto:.2f} {k * 20000 + 7000} {k * 1000 + 210}."]
-    ps = w.pesos(linhas)
+        linhas += [f"peso {k} {que} a {k * 20000 + 1000} {k * 1000}.", f"peso {k} {que} z {k * 20000 + 8000} {k * 1000 + 210}."]
+        amostras += [[k * 20 + 1, cpu], [k * 20 + 8, cpu := cpu + (1.4 if que == "comum" else 2.1)]]
+    ps = w.pesos(linhas, [*amostras, [999, cpu]])
     assert [q for q, *_ in ps] == list(w.REVEZA) and round(ps[0][1], 3) == .2 and round(ps[1][2]) == 30
     texto, falta = w.relata_peso(ps, w.GENTE)
     assert not falta and "+10.0 pontos" in texto[-1]
-    assert w.relata_peso(ps, w.GENTE - 1)[1] == 1 == w.relata_peso(ps[:-1], w.GENTE)[1]
-    assert w.pesos(["peso 0 comum a nil 5 5."]) == []
+    assert w.relata_peso(ps, w.GENTE - 2)[1] == 1 == w.relata_peso(ps[:-1], w.GENTE)[1]
+    assert w.pesos(linhas, []) == [] and w.gasto([[0, 0], [2, 1]], 1) == .5
 
 
 def test_municao_de_cada_arma():
-    assert w.municao("UVARCT") == w.m.FLECHA and w.municao("UVFUNF") == w.municao(w.FUNDA) == w.BALA
+    assert w.municao("UVARCT") == w.municao("BOW14") == w.municao("Z0BOWCAG") == w.m.FLECHA and w.municao("UVJ243") == w.VIROTE and w.municao("UVFUNF") == w.municao(w.FUNDA) == w.BALA

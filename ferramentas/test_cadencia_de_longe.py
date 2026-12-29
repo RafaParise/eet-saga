@@ -76,6 +76,14 @@ def test_o_conferidor_reprova_cada_defeito():
     assert c.faltas_do_item(item(0x1B, [(1, 2, 1, b"")]), "- 3 ataques por rodada")
 
 
+def test_o_conferidor_dos_gigantes_aceita_so_o_treino_do_arco():
+    from bonecos_gigantes import sem_cor
+    antes = item(0x0F, [(1, 2, 1, b"")])
+    assert sem_cor(item(0x0F, [(1, 2, 1, b""), (177, 2, 5, b"UVARCP")])) == sem_cor(antes)
+    assert sem_cor(item(0x0F, [(1, 2, 1, b""), (177, 2, 5, b"OUTRO")])) != sem_cor(antes)
+    assert sem_cor(item(0x0F, [(1, 3, 1, b"")])) != sem_cor(antes)
+
+
 def test_a_ordem_na_montagem():
     """depois das classes (2190 escreve o texto do Arqueiro) e antes do 2230, que le os textos"""
     o = re.search(r'ORDEM="([^"]+)"', Path(__file__).with_name("instalar_na_prova.sh").read_text(encoding="utf-8"))[1].split()
