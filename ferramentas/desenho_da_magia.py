@@ -73,6 +73,7 @@ def main():
     print(len(linhas), "magias;", dict(c), "; arquivos do Icewind Dale que faltam:", len({f for x in linhas for f in x[6]}))
     if len(sys.argv) == 4 and sys.argv[2] == "--tabela":
         Path(sys.argv[3]).write_text("# Desenho de cada magia: a saga e o Icewind Dale (P344)\n\nGerado por `ferramentas/desenho_da_magia.py`; não editar à mão. Projétil; depois o que se desenha em quem recebe.\n\n"
+                                     "**Regra do componente 2340** (folhas olhadas em 29/12/2026): só se troca clarão, que dura até 6 s; o desenho que dura com a magia fica. O específico do Icewind Dale toma o lugar do nosso. O genérico dele, um por escola, toma o lugar do brilho por número; a figura própria da saga (o olho, as asas, a pedra) fica, e o genérico vai junto. Alvo, salvaguarda e chance são os de antes. Faltam os projéteis.\n\n"
                                      "| Magia | Arquivo | No IWD | Situação | Na saga | No Icewind Dale | Falta |\n|---|---|---|---|---|---|---|\n"
                                      + "".join(f"| {t} | {n} | {p} | {s} | {diz(a)} | {diz(b)} | {', '.join(f)} |\n" for t, n, p, s, a, b, f in sorted(linhas)), encoding="utf-8")
 

@@ -4,6 +4,11 @@ import struct
 import provar_vigia as v
 
 
+MAGIA = bytearray(0x72 + 40)
+struct.pack_into("<I", MAGIA, 0x64, 0x72)
+struct.pack_into("<I", MAGIA, 0x6A, 0x72 + 40)
+
+
 def ficha(*efs):
     b = bytearray(0x2D4)
     struct.pack_into("<II", b, 0x2C4, len(b), len(efs))
@@ -93,3 +98,13 @@ def test_cena_do_grupo():
     x = [y for _, y in v.fases_grupo(lambda y: y, [("uvya00", (1, 1))], (4000, 3000))]
     assert sum("JoinParty()" in y for y in x) == 5 and x.count("SaveGame(1)") == v.SAVES_GRUPO
     assert x.index("MoveViewPoint([4000.3000],INSTANT)") < x.index("SaveGame(1)")
+
+
+def test_instalado_cobra_de_todos_e_le_o_prazo_da_copia():
+    assert v.julgar_instalado({"perto": {"heroi": "sempre", "uvya25": "sempre"}, "longe": {"uvya02": "comecou no save 2"}}) == 0
+    assert v.julgar_instalado({"perto": {"heroi": "sempre", "uvya25": "PISCOU no save 3"}}) == 1  # quem esta fora tambem conta
+    assert v.julgar_instalado({"perto": {"heroi": "nunca"}}) == 1
+    b = v.feitico(lambda _: bytes(MAGIA), v.w.efeito(321, res="UVFLG1"), v.w.efeito(286, 1, 0, modo=0, dur=3))
+    assert v.prazo_instalado(lambda n, x: b) == 3 and v.prazo_instalado(lambda n, x: None) is None
+    assert v.dano(ficha((286, 1, "UVFLG1"), (286, 1, "UVFLG2"))) == (2, 1)
+    assert 'GiveItemCreate("DART01"' in " ".join(y for _, y in v.fases_grupo(lambda y: y, [("uvya00", (1, 1))], (1, 1), "DART01"))

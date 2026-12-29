@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Provar_desenhos.py: cada desenho e projétil novo em foto, antes em cima e depois embaixo
+- 2340: projéteis com a figura do Icewind Dale (57 pares), menos os citados por imunidade, os que se repetem no chão e os de outro tamanho
+- 2330: os seis da equipe numa volta so por roteiro; documentos do arremesso de perto e do 2340
+- 2340 (P344): desenho do Icewind Dale em quem recebe a magia, 529 magias e 4 armas de toque; o que dura e a figura própria ficam
+- 2330 (P341): ataque a mais do arremesso so no arremesso, com estados livres procurados na hora; 2280 com 3 s; 2320 le nome com sinal
 - Pedidos: P343 e P344 em andamento
 - 2290 parte 2, Armadura em outro: magia, copia dos magos, pergaminho e texto; 13 de 13 em partida
 - 2320: projéteis e magias em poucas ações do WeiDU, em vez de duas por par

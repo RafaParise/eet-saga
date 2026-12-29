@@ -216,4 +216,8 @@ Parte do arco longo que a besta alcança (com o 2280; `--mais` simula a venda; I
 **Continua fora do limite de 25%:** a besta leve no Icewind Dale 1 (70%) e, com pressa, no 2 (70%); com Força 22, as duas bestas em parte da saga, porque a besta não soma Força. Machado, martelo e azagaia com Força 18 seguem abaixo; o segundo número deles, com escudo, é melhor.
 
 ## Arma de arremesso usada de perto (parise-linux, em partida, 29/12/2026)
-Os 2 ataques do arremesso valem também no golpe de perto: 16 golpes contra 8 da adaga comum no mesmo tempo, e ali a Força entra inteira. **Decidido: tirar.** O motor não pergunta em que habilidade a arma está pelo `splprot.2da`; a parise-linux sonda o gatilho `IsWeaponRanged`. Se não servir, o golpe de perto perde a Força no dano.
+Os 2 ataques do arremesso valem também no golpe de perto: 16 golpes contra 8 da adaga comum no mesmo tempo, e ali a Força entra inteira. **Decidido: tirar.** Feito no componente 2330: o gatilho `IsWeaponRanged` distingue a habilidade em uso da mesma arma (parise-linux, 13 de 13 em partida).
+- **Como:** a arma ganha uma marca. O roteiro da campanha vê a marca e a habilidade em uso de cada pessoa da equipe e tira 1 ataque no golpe de perto; ao voltar ao arremesso, devolve. A troca leva de 0,5 a 1,5 s.
+- **Quais:** 47 armas, por programa: 43 que fixam 2 ataques e 4 que somam 1. `ferramentas/arremesso_de_perto.py` confere todas.
+- **Limite:** quem está fora da equipe (inimigo com arma de arremesso) fica com os 2 de perto; o roteiro não o alcança.
+- **Falta em partida:** gravar e carregar no meio, duas armas na mão, Player2 a 6, sair da equipe com a arma na mão.

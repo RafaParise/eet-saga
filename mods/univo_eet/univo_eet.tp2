@@ -1595,6 +1595,13 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/bestas_a_venda.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P341: o ataque a mais do arremesso valia tambem no golpe de mao. DEPOIS de tudo que cria arma de arremesso e do 2190 (usa estados de feitico livres), ANTES do 1690. Confere: ferramentas/arremesso_de_perto.py. Teste: test_arremesso_de_perto.py
+BEGIN @1622 DESIGNATED 2330 LABEL ~univo_eet-arremesso-de-perto~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/arremesso_de_perto.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P316: nome, texto e icone de todo poder que criatura lanca. poderes.tph sai do jogo como ele esta na hora (poderes_com_texto.py montar). ANTES do 2250, que olha quem tem nome. Teste: test_poderes_com_texto.py
 BEGIN @1614 DESIGNATED 2230 LABEL ~univo_eet-poderes-com-texto~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
@@ -1611,6 +1618,14 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/barreira/barreira.tph~ @3
 
 INCLUDE ~univo_eet/barreira/barreira.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P344: em quem recebe a magia e no projetil, o desenho que ela tem no Icewind Dale. desenhos.tph sai do jogo como ele esta na hora (desenhos_do_iwd.py montar). DEPOIS de tudo que cria ou copia magia, ANTES do 2320. Teste: test_desenhos_do_iwd.py
+BEGIN @1623 DESIGNATED 2340 LABEL ~univo_eet-desenhos-do-iwd~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/desenhos/desenhos.tph~ @3
+
+INCLUDE ~univo_eet/desenhos/desenhos.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P343: ao conjurar, o elemento da magia por cima do brilho da escola. brilho.tph sai do jogo como ele esta na hora (brilho_das_magias.py montar). DEPOIS de tudo que cria ou copia magia. Estudo: docs/ANIMACOES-DAS-MAGIAS.md. Teste: test_brilho_das_magias.py

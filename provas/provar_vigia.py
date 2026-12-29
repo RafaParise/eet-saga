@@ -10,9 +10,10 @@
          quem PISCOU (tinha o bonus, perdeu e estava com a arma na mao) de quem so COMECOU TARDE (nunca tinha tido)
   grupo  a cena do peso com o heroi e cinco das 26 na equipe dele, sem ninguem mudar de lugar; duas partidas, com a tela em cima do grupo ("perto") e no outro canto do mapa ("longe"), 12 saves cada:
          alguem da EQUIPE pisca? As outras 21 ficam de controle: se nenhuma piscar, a cena nao prova nada (saida 2)
+         com --instalado: os dardos da propria copia (componente 2280), nada de arquivo de prova; confere antes o prazo que veio no feitico (--prazo) e so passa (saida 0) se NINGUEM piscar, dentro ou fora
 Dez saves em mais de 60 s de arma na mao: em cada um, cada pessoa tem de ter o bonus certo, uma vez de cada grau (falta = piscou; sobra = acumulou). Mais a conta de cada golpe e a leitura do motor.
 No fim todos sacam a espada: o bonus some em ate PRAZO + 2 s?
-Uso: ~/.cache/eet-vaga.sh python3 provar_vigia.py COPIA DESTINO [antes|forca|funda|mesma|comeco|grupo] [--prazo N] [--so-comparar]      ~2 min por cena, duas por vez
+Uso: ~/.cache/eet-vaga.sh python3 provar_vigia.py COPIA DESTINO [antes|forca|funda|mesma|comeco|grupo] [--prazo N] [--instalado] [--so-comparar]      ~2 min por cena, duas por vez
 Saida 0 = forca e funda certas em todos os saves; 1 = diferenca; 2 = falta prova. A cena antes so informa.
 """
 import argparse
@@ -27,6 +28,7 @@ import provar_poderes_lancados as t
 from provar_chamados import criaturas, fases as cena_de
 
 DARDO, ARCO, FUNDA, DOIS, VELHO = "UVWDAR", "UVWARC", "UVWFUN", "UVWFU2", "UVDARC"
+GRAUS = ("UVW", "UVVI", "UVFLG")  # o feitico da prova, o velho e o do componente 2280
 FRACO = "enfraquecido para 15"
 # (arma, Forca, excepcional, a mais, dano certo)
 FORCA = ((DARDO, 10, 0, "", 0), (DARDO, 16, 0, "", 1), (DARDO, 18, 0, "", 2), (DARDO, 18, 75, "", 3), (DARDO, 18, 76, "", 3), (DARDO, 19, 0, "", 3),
@@ -73,7 +75,7 @@ def arquivos(ler, eff, magia, dura=PRAZO):
 
 def dano(ficha):
     """(soma do bonus da vigia, quantas vezes veio o grau que mais se repete)"""
-    c = collections.Counter(z[5] for z in t.efeitos(ficha) if z[0] == 286 and z[5].startswith(("UVW", "UVVI")))
+    c = collections.Counter(z[5] for z in t.efeitos(ficha) if z[0] == 286 and z[5].startswith(GRAUS))
     return sum(c.values()), max(c.values(), default=0)
 
 
@@ -278,15 +280,26 @@ def vistos_no_grupo(gam):
     return out, struct.unpack_from("<HH", gam, o + 0x24), struct.unpack_from("<HH", gam, o + 0x20)
 
 
-def fases_grupo(E, cria, camera):
+def fases_grupo(E, cria, camera, dardo=DARDO):
     """a cena do peso, todos no mesmo lugar; cinco entram na equipe do heroi, ele ganha o dardo, e a tela fica em `camera`"""
     junto = lambda xs, ms=100: [(ms, " ".join(E(x) for x in xs[i:i + 13])) for i in range(0, len(xs), 13)]  # noqa: E731
     *antes, fim = cena_de(E, cria, [])
     out = [*antes, *((700, " ".join(E(f'ActionOverride("{q}",{x})') for x in ("SetNumTimesTalkedTo(1)", "JoinParty()"))) for q in ENTRAM), (3000, "uvLog('entraram')"),
-           (1500, E(f'GiveItemCreate("{DARDO}",Player1,40,0,0)')), (1500, E(f'ActionOverride(Player1,XEquipItem("{DARDO}",Player1,SLOT_WEAPON0,EQUIP))')), (500, E("ActionOverride(Player1,SelectWeaponAbility(SLOT_WEAPON0,0))")),
+           (1500, E(f'GiveItemCreate("{dardo}",Player1,40,0,0)')), (1500, E(f'ActionOverride(Player1,XEquipItem("{dardo}",Player1,SLOT_WEAPON0,EQUIP))')), (500, E("ActionOverride(Player1,SelectWeaponAbility(SLOT_WEAPON0,0))")),
            *junto([f'ActionOverride("{n}",SelectWeaponAbility(SLOT_WEAPON1,0))' for n, _ in cria])]
     out += [(500, E(f"MoveViewPoint([{camera[0]}.{camera[1]}],INSTANT)")), (9000, "uvLog('camera')")]
     return [*out, *(y for k in range(1, SAVES_GRUPO + 1) for y in ((1500, E("SaveGame(1)")), (ESPERA, f"uvLog('salvo{k}.')"))), fim]
+
+
+def prazo_instalado(ler):
+    """os segundos que dura o grau 1 do componente 2280 na copia; None = sem o componente"""
+    b = ler("uvflg1", "spl")
+    return next((struct.unpack_from("<i", b, z + 14)[0] for z in range(struct.unpack_from("<I", b, 0x6A)[0], len(b), 48) if struct.unpack_from("<H", b, z)[0] == 286), None) if b else None
+
+
+def julgar_instalado(historias):
+    """com o componente de verdade: 0 = todos com o bonus em todos os saves (ou desde que comecou); 1 = alguem piscou ou nunca teve"""
+    return int(any(q == "nunca" or q.startswith("PISCOU") for h in historias.values() for q in h.values()))
 
 
 def julgar_grupo(historias):
@@ -298,10 +311,14 @@ def julgar_grupo(historias):
 
 
 def grupo(a, d, l):
+    if a.instalado and (veio := prazo_instalado(l.ler)) != a.prazo:
+        print(f"a copia traz o prazo {veio}, e a prova quer {a.prazo}: nada foi jogado")
+        return 1
+    dardo = w.DARDO if a.instalado else DARDO
     gente, cria = w.pessoas(d, l, "peso", b"")
-    arq = arquivos(l.ler, d.pt.eff, d.pr.magia, a.prazo) | {n.replace("uvza", "uvya"): b.replace(VELHO.encode(), DARDO.encode()).replace(b"uvza", b"uvya") for n, b in gente.items()}
+    arq = ({} if a.instalado else arquivos(l.ler, d.pt.eff, d.pr.magia, a.prazo)) | {n.replace("uvza", "uvya"): b.replace(VELHO.encode(), dardo.encode()).replace(b"uvza", b"uvya") for n, b in gente.items()}
     cria = [(n.replace("uvza", "uvya"), q) for n, q in cria]
-    cenas, base = {x: fases_grupo(d.E, cria, q) for x, q in CAMERA.items()}, {x: a.destino / f"base-{x}" for x in CAMERA}
+    cenas, base = {x: fases_grupo(d.E, cria, q, dardo) for x, q in CAMERA.items()}, {x: a.destino / f"base-{x}" for x in CAMERA}
     over = a.copia / "override"
     if not a.so_comparar:
         for x in base.values():
@@ -344,7 +361,7 @@ def grupo(a, d, l):
             historias[x][n] = que = historia(vistos)
             if que != "sempre" or n in equipe:
                 print(f"   {'EQUIPE' if n in equipe else 'fora  '} {n} em {lugares.get(n)}: {que}; bonus {vistos}, arma na mao {sorted(mao)}")
-    return 2 if falta else julgar_grupo(historias)
+    return 2 if falta else (julgar_instalado if a.instalado else julgar_grupo)(historias)
 
 
 def main(argv=None):
@@ -353,11 +370,14 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("qual", nargs="?", choices=(*CENAS, "mesma", "comeco", "grupo"))
     ap.add_argument("--prazo", type=int, default=PRAZO, help="segundos que o bonus dura (a volta fica em 1 s)")
+    ap.add_argument("--instalado", action="store_true", help="so na cena grupo: os dardos da copia, com o 2280 instalado")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
     if not a.copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
+    if a.instalado and a.qual != "grupo":
+        sys.exit("--instalado so vale na cena grupo")
     import medir_regras_combate as mc
     import provar_talentos_dados as d
     l, over, falta, erro = d.mm.gm.Leitor(a.copia), a.copia / "override", 0, 0

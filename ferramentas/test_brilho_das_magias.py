@@ -12,7 +12,7 @@ from lojas_itens import Leitor
 
 COPIA = Path.home() / "Jogos/_prova-classes"
 LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/brilho_da_magia.tph"
-MAGIAS = ("spwi304", "spwi112", "sppr103", "spwi502", "spin714", "bdsumfir", "spcl731", "spwi408", "sppr705", "spwi905")
+MAGIAS = ("spwi304", "spwi112", "sppr103", "spwi502", "spin714", "bdsumfir", "spcl731", "spwi408", "sppr705", "spwi905", "u!kgen")
 
 
 def sem_brilho(d):
@@ -48,6 +48,9 @@ def test_instala_e_duas_vezes_da_no_mesmo(tmp_path):
     shutil.copy(COPIA / "lang/pt_BR/dialog.tlk", t / "lang/pt_BR/dialog.tlk")
     (t / "lang/en_US").symlink_to("pt_BR")
     tudo = g.tabela(l)
+    (t / "inteiro.tpa").write_text(g.tph(tudo))  # o arquivo do jogo inteiro: nome como U!KGEN, sem aspas, parava a leitura (29/12)
+    r = subprocess.run(["weidu", "--parse-check", "tpa", "inteiro.tpa"], cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120)
+    assert r.returncode == 0 and "ERROR" not in (r.stdout + r.stderr).upper(), r.stdout[-1500:]
     tab = {n: tudo[n] for n in MAGIAS}
     assert tab["spwi304"] == "uvcgevfg" and len(set(tab.values())) >= 6
     antes = {n: sem_brilho(l.ler(n, "spl")) for n in MAGIAS}

@@ -62,9 +62,9 @@ def certos(linha):
     forca, exc, funda = (linha.get((x, "4"), -1) for x in ("36", "37", "107"))
     se = lambda n, qual, r: (326, n, qual, 1, 0, r)  # noqa: E731
     grau = lambda g, *mais: [(321, 0, 0, 1, 0, g), *mais]  # noqa: E731
-    um = (286, 1, 0, 0, 2, "")
+    um = (286, 1, 0, 0, 3, "")
     tres = [se(16, forca, "uvflg1"), se(18, forca, "uvflg2"), se(19, forca, "uvflg3")]
-    return {"uvflg1": grau("uvflg1", um), "uvflg2": grau("uvflg2", um, se(1, exc, "uvflg3")), "uvflg3": grau("uvflg3", um), "uvflg4": grau("uvflg4", um), "uvflga": grau("uvflga", (1, 7, 1, 0, 2, "")),
+    return {"uvflg1": grau("uvflg1", um), "uvflg2": grau("uvflg2", um, se(1, exc, "uvflg3")), "uvflg3": grau("uvflg3", um), "uvflg4": grau("uvflg4", um), "uvflga": grau("uvflga", (1, 7, 1, 0, 3, "")),
             "uvflvd": tres, "uvflvq": [*tres, se(18, forca, "uvflvx"), se(19, forca, "uvflg4")], "uvflvx": [se(76, exc, "uvflg4")], "uvflvf": [se(2, funda, "uvflga")]}
 
 

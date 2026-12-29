@@ -45,7 +45,7 @@ ACTION_DEFINE_ARRAY uv_pares BEGIN
 END
 LAF uv_registra_brilhos INT_VAR uv_qpares = {len(pares)} RET_ARRAY uv_num_do_par END
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_par_da_magia BEGIN
-  {lista(f"{n.upper()} => {p}" for n, p in sorted(tab.items()))}
+  {lista(f"~{n.upper()}~ => {p}" for n, p in sorted(tab.items()))}
 END
 COPY_EXISTING
   {lista(f"~{n}.spl~ ~override~" for n in sorted(tab))}

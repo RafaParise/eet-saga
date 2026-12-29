@@ -1,0 +1,113 @@
+// arremesso_de_perto.tph - P341, 29/12/2026: a arma de arremesso usada de perto golpeia como outra arma de mao. Estudo: docs/ARMAS-DE-LONGE.md. Confere: arremesso_de_perto.py. Teste: test_arremesso_de_perto.py
+// O ataque a mais do arremesso mora no "vestir" do item, que vale para as duas habilidades: a adaga de arremesso dava 2 golpes de mao por rodada contra 1 da adaga comum, com a Forca inteira.
+// Como (sonda da parise-linux, sondar_ataque_de_perto.py, 13 de 13 em partida): a arma ganha uma marca (328) e o roteiro da campanha, por pessoa da equipe, lanca UVPERTO (1 ataque a menos e o segundo estado) quando a arma
+// marcada esta no golpe de mao, e UVLONGE (tira o UVPERTO) quando volta ao arremesso ou sai da mao. So age quando o modo muda. Quem esta fora da equipe fica como antes: o roteiro nao o alcanca.
+// Os dois estados sao procurados no jogo, do maior livre para baixo: os que a sonda usou (230 e 231) ja tem dono desde o 2190.
+INCLUDE ~univo_eet/lib/feitico.tpa~
+
+OUTER_SET uv_marca = 0 - 1
+OUTER_SET uv_perto = 0 - 1
+COPY_EXISTING - ~splstate.ids~ ~override~
+  FOR (uv_i = 255; uv_i > 0; --uv_i) BEGIN
+    SET uv_n = 0
+    COUNT_REGEXP_INSTANCES EVALUATE_REGEXP ~^[ %TAB%]*%uv_i%[ %TAB%]~ uv_n
+    PATCH_IF uv_n = 0 BEGIN
+      PATCH_IF uv_marca < 0 BEGIN uv_marca = uv_i END ELSE PATCH_IF uv_perto < 0 BEGIN uv_perto = uv_i END
+    END
+  END
+  // instalado outra vez: os mesmos de antes
+  PATCH_IF INDEX_BUFFER (~UV_ARREMESSO~) >= 0 BEGIN
+    REPLACE_EVALUATE ~^\([0-9]+\) UV_ARREMESSO~ BEGIN SET uv_marca = ~%MATCH1%~ END ~%MATCH0%~
+    REPLACE_EVALUATE ~^\([0-9]+\) UV_DE_PERTO~ BEGIN SET uv_perto = ~%MATCH1%~ END ~%MATCH0%~
+  END
+ACTION_IF uv_marca < 0 OR uv_perto < 0 BEGIN FAIL ~arremesso_de_perto: splstate.ids sem dois estados livres~ END
+APPEND ~splstate.ids~ ~%uv_marca% UV_ARREMESSO~ UNLESS ~UV_ARREMESSO~
+APPEND ~splstate.ids~ ~%uv_perto% UV_DE_PERTO~ UNLESS ~UV_DE_PERTO~
+
+LAF uv_spl INT_VAR efeitos = 3 STR_VAR nome = ~uvperto~ END
+LAF uv_spl INT_VAR efeitos = 1 STR_VAR nome = ~uvlonge~ END
+COPY_EXISTING ~uvperto.spl~ ~override~
+              ~uvlonge.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 321 STR_VAR recurso = ~UVPERTO~ END
+  WRITE_BYTE (0x9a + 0xc) 1
+  PATCH_IF ~%SOURCE_RES%~ STRING_EQUAL_CASE ~uvperto~ BEGIN
+    LPF uv_efeito INT_VAR n = 1 op = 1 p1 = (0 - 1) END
+    LPF uv_efeito INT_VAR n = 2 op = 328 p2 = uv_perto END
+    WRITE_LONG (0x9a + 0x60 + 0x2c) 1
+  END
+
+// a marca: toda arma que se arremessa E golpeia, e que da ataque a mais por estar na mao
+OUTER_SET uv_quantas = 0
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  SET uv_mao = 0
+  SET uv_voa = 0
+  SET uv_mais = 0
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_n
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      PATCH_IF BYTE_AT (uv_o + 0x38 * uv_i) = 1 BEGIN SET uv_mao = 1 END
+      PATCH_IF BYTE_AT (uv_o + 0x38 * uv_i) = 2 BEGIN SET uv_voa = 1 END
+    END
+  END
+  PATCH_IF uv_mao AND uv_voa BEGIN
+    READ_LONG 0x6a uv_e
+    READ_SHORT 0x6e uv_i
+    READ_SHORT 0x70 uv_n
+    FOR (uv_k = 0; uv_k < uv_n; ++uv_k) BEGIN
+      SET uv_p = uv_e + 48 * (uv_i + uv_k)
+      PATCH_IF SHORT_AT uv_p = 1 AND SLONG_AT (uv_p + 4) > (LONG_AT (uv_p + 8) = 1 ? 1 : 0) BEGIN SET uv_mais = 1 END
+      PATCH_IF SHORT_AT uv_p = 328 AND LONG_AT (uv_p + 8) = uv_marca BEGIN
+        SET uv_voa = 0 // ja tem a marca
+        SET uv_quantas += 1
+      END
+    END
+    PATCH_IF uv_mais AND uv_voa BEGIN
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 328 target = 1 parameter2 = uv_marca timing = 2 special = 1 insert_point = uv_n END
+      SET uv_quantas += 1
+      READ_SLONG 0x54 uv_ref
+      PATCH_IF uv_ref > 0 BEGIN
+        GET_STRREF uv_ref uv_velho
+        PATCH_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~ataque adicional por rodada~) = 0 AND (~%uv_velho%~ STRING_CONTAINS_REGEXP ~por rodada ao arremessar~) != 0 BEGIN
+          INNER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN REPLACE_TEXTUALLY ~ataque adicional por rodada~ ~ataque adicional por rodada ao arremessar~ END
+          INNER_ACTION BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
+        END
+      END
+    END
+  END
+BUT_ONLY
+ACTION_IF uv_quantas = 0 BEGIN FAIL ~arremesso_de_perto: nenhuma arma de arremesso achada~ END
+
+ACTION_FOR_EACH uv_roteiro IN ~baldur~ ~baldur25~ ~bdbaldur~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_roteiro%.bcs~ BEGIN
+    OUTER_SET uv_tem = 0
+    COPY_EXISTING - ~%uv_roteiro%.bcs~ ~override~
+      PATCH_IF INDEX_BUFFER (~UVPERTO~) >= 0 BEGIN SET uv_tem = 1 END
+    ACTION_IF uv_tem = 0 BEGIN
+      EXTEND_TOP ~%uv_roteiro%.bcs~ ~univo_eet/lib/arremesso_de_perto.baf~ EVALUATE_BUFFER    // os seis de uma vez: cada volta le e grava 2 MB
+    END
+  END
+END
+
+// o que cada pericia diz
+ACTION_FOR_EACH uv_linha IN DAGGER WARHAMMER AXE BEGIN
+  OUTER_SET uv_ref = 0 - 1
+  COPY_EXISTING - ~weapprof.2da~ ~override~
+    COUNT_2DA_COLS uv_col
+    COUNT_2DA_ROWS uv_col uv_lin
+    FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 0 uv_col uv_nome
+      PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~%uv_linha%~ BEGIN READ_2DA_ENTRY uv_i 3 uv_col uv_ref END
+    END
+  ACTION_IF uv_ref <= 0 BEGIN FAIL ~arremesso_de_perto: weapprof.2da sem a linha %uv_linha%~ END
+  ACTION_GET_STRREF uv_ref uv_velho
+  ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~<DOTS1>~) != 0 BEGIN FAIL ~arremesso_de_perto: o texto da pericia %uv_linha% mudou~ END
+  ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~só valem no arremesso~) != 0 BEGIN    // 0 = achou
+    OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+      REPLACE_TEXTUALLY ~<DOTS1>~ ~Os ataques a mais de uma arma de arremesso só valem no arremesso: de perto, ela golpeia como outra arma de mão.
+
+<DOTS1>~
+    END
+    STRING_SET_EVALUATE uv_ref ~%uv_novo%~
+  END
+END

@@ -1,0 +1,114 @@
+IF
+  CheckSpellState(Player1,%uv_marca%)
+  !CheckSpellState(Player1,%uv_perto%)
+  !IsWeaponRanged(Player1)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVPERTO",Player1)
+    Continue()
+END
+IF
+  CheckSpellState(Player1,%uv_perto%)
+  OR(2)
+    IsWeaponRanged(Player1)
+    !CheckSpellState(Player1,%uv_marca%)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVLONGE",Player1)
+    Continue()
+END
+IF
+  CheckSpellState(Player2,%uv_marca%)
+  !CheckSpellState(Player2,%uv_perto%)
+  !IsWeaponRanged(Player2)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVPERTO",Player2)
+    Continue()
+END
+IF
+  CheckSpellState(Player2,%uv_perto%)
+  OR(2)
+    IsWeaponRanged(Player2)
+    !CheckSpellState(Player2,%uv_marca%)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVLONGE",Player2)
+    Continue()
+END
+IF
+  CheckSpellState(Player3,%uv_marca%)
+  !CheckSpellState(Player3,%uv_perto%)
+  !IsWeaponRanged(Player3)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVPERTO",Player3)
+    Continue()
+END
+IF
+  CheckSpellState(Player3,%uv_perto%)
+  OR(2)
+    IsWeaponRanged(Player3)
+    !CheckSpellState(Player3,%uv_marca%)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVLONGE",Player3)
+    Continue()
+END
+IF
+  CheckSpellState(Player4,%uv_marca%)
+  !CheckSpellState(Player4,%uv_perto%)
+  !IsWeaponRanged(Player4)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVPERTO",Player4)
+    Continue()
+END
+IF
+  CheckSpellState(Player4,%uv_perto%)
+  OR(2)
+    IsWeaponRanged(Player4)
+    !CheckSpellState(Player4,%uv_marca%)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVLONGE",Player4)
+    Continue()
+END
+IF
+  CheckSpellState(Player5,%uv_marca%)
+  !CheckSpellState(Player5,%uv_perto%)
+  !IsWeaponRanged(Player5)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVPERTO",Player5)
+    Continue()
+END
+IF
+  CheckSpellState(Player5,%uv_perto%)
+  OR(2)
+    IsWeaponRanged(Player5)
+    !CheckSpellState(Player5,%uv_marca%)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVLONGE",Player5)
+    Continue()
+END
+IF
+  CheckSpellState(Player6,%uv_marca%)
+  !CheckSpellState(Player6,%uv_perto%)
+  !IsWeaponRanged(Player6)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVPERTO",Player6)
+    Continue()
+END
+IF
+  CheckSpellState(Player6,%uv_perto%)
+  OR(2)
+    IsWeaponRanged(Player6)
+    !CheckSpellState(Player6,%uv_marca%)
+THEN
+  RESPONSE #100
+    ApplySpellRES("UVLONGE",Player6)
+    Continue()
+END

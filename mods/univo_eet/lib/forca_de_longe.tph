@@ -2,8 +2,8 @@
 // Combat & Tactics, "The 16th-level Dart Specialist": no arremesso miudo o dano da Forca nao passa do dado cheio da arma; e o arco pode ser feito para a Forca do dono, ate o limite daquele arco. Limites (numeros nossos):
 //   dardo +3; adaga arremessada, funda e arco +4. Antes: dardo, adaga e funda somavam a Forca toda (+14 com Forca 25), e o arco nada. No corpo a corpo a adaga segue com a Forca toda.
 // Funda: com 2 pontos ou mais, meio ataque a mais por rodada (proposta nossa: no SRD 5.1 a funda nao tem Loading, que prende a besta a um tiro).
-// Como: a arma perde a marca da Forca no dano (fica a do acerto) e, enquanto esta na mao, a cada 1 s um feitico pergunta pela ficha e da +1 por grau, por 2 s. Cada grau so tira a si mesmo: o vigia que tirava
-// todos faltou a uma pessoa em 1 de 2 saves. Provado em partida (nucleo, 29/12, provar_vigia.py: 210 fichas, nada faltou nem acumulou; a forma velha tambem nao falhou ali, entao o fim do pisca nao esta provado). Preco: ao trocar de arma o bonus sobra ate 4 s; Forca baixa deixa de tirar dano nestas armas.
+// Como: a arma perde a marca da Forca no dano (fica a do acerto) e, enquanto esta na mao, a cada 1 s um feitico pergunta pela ficha e da +1 por grau, por 3 s (com 2 s, quem estava fora da equipe ou longe da tela piscava; com 3 s, 0 em 648 leituras: nucleo, recado 0335). Cada grau so tira a si mesmo: o vigia que tirava
+// todos faltou a uma pessoa em 1 de 2 saves. Provado em partida (nucleo, 29/12, provar_vigia.py: 210 fichas, nada faltou nem acumulou; a forma velha tambem nao falhou ali, entao o fim do pisca nao esta provado). Preco: ao trocar de arma o bonus sobra de 3 a 4 s; Forca baixa deixa de tirar dano nestas armas.
 // So arma que se larga: a que um feitico cria fica com o feitico (P336), a do bicho com o bicho. A Pedra Gigante (2d10, pericia de dardo) fica como esta.
 INCLUDE ~univo_eet/lib/feitico.tpa~
 
@@ -48,7 +48,7 @@ ACTION_FOR_EACH uv_g IN 1 2 3 4 a BEGIN
       LPF uv_efeito INT_VAR n = 1 op = 286 p1 = 1 END
     END
     WRITE_BYTE (0x9a + 0x30 + 0xc) 0
-    WRITE_LONG (0x9a + 0x30 + 0xe) 2
+    WRITE_LONG (0x9a + 0x30 + 0xe) 3
     PATCH_IF ~%uv_g%~ STRING_EQUAL ~2~ BEGIN    // 18/01 ou mais: so se pergunta a quem tem Forca 18, para nao valer a sobra de 18/xx em quem foi enfraquecido
       LPF uv_efeito INT_VAR n = 2 op = 326 p1 = 1 p2 = uv_exc STR_VAR recurso = ~UVFLG3~ END
       WRITE_BYTE (0x9a + 0x60 + 0xc) 1

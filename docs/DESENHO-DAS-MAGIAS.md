@@ -2,6 +2,8 @@
 
 Gerado por `ferramentas/desenho_da_magia.py`; não editar à mão. Projétil; depois o que se desenha em quem recebe.
 
+**Regra do componente 2340** (folhas olhadas em 29/12/2026): só se troca clarão, que dura até 6 s; o desenho que dura com a magia fica. O específico do Icewind Dale toma o lugar do nosso. O genérico dele, um por escola, toma o lugar do brilho por número; a figura própria da saga (o olho, as asas, a pedra) fica, e o genérico vai junto. Alvo, salvaguarda e chance são os de antes. Faltam os projéteis.
+
 | Magia | Arquivo | No IWD | Situação | Na saga | No Icewind Dale | Falta |
 |---|---|---|---|---|---|---|
 | Abençoar | sppr101 | sppr101 | diferente | sparpupa; icblesai | idpro236; blessh |  |
@@ -143,6 +145,9 @@ Gerado por `ferramentas/desenho_da_magia.py`; não editar à mão. Projétil; de
 | Diminuir Velocidade | spwi312 | spwi312 | diferente | sparblnp; toque 6 | idpro248; alterh |  |
 | Dispensar | sppr432 |  | sem par | nenhum; abjurh |  |  |
 | Dispensar | spwi530 |  | sem par | nenhum; abjurh |  |  |
+| Dispensar Criatura | spwi966 |  | sem par | 66; nada em quem recebe |  |  |
+| Dispensar Criatura | spwi984 |  | sem par | nenhum; toque 24, toque 25, toque 26 |  |  |
+| Dispensar Criatura | spwi985 |  | sem par | 195; nada em quem recebe |  |  |
 | Dissipar Invisibilidade | sppr309 | sppr309 | diferente | bignarea; sptrusee, toque 30 | idpro240; divinh |  |
 | Dissipar Magia | sppr303 | sppr303 | diferente | spklargr; spdispma | idpro246; abjurh |  |
 | Dissipar Magia | spwi326 | sppr303 | diferente | spklargr; spdispma | idpro246; abjurh |  |
@@ -208,6 +213,7 @@ Gerado por `ferramentas/desenho_da_magia.py`; não editar à mão. Projétil; de
 | Espírito Guardião | sppr150 | sppr150 | diferente | nenhum; bdspward | nenhum; abjurh |  |
 | Etéreo | spwi927 |  | sem par | nenhum; nada em quem recebe |  |  |
 | Exaltação | sppr321 | sppr321 | igual | nenhum; exaltah | nenhum; exaltah |  |
+| Explosão Final | spwi980 |  | sem par | fireball; toque 32 |  |  |
 | Fagulhas da Lua | sppr260 |  | sem par | uvmfagu; wowispt |  |  |
 | Falso Amanhecer | sppr609 | sppr609 | igual | fdawn; nada em quem recebe | fdawn; nada em quem recebe |  |
 | Feitiço da Morte | spwi605 | spwi605 | diferente | sparicnp; toque 39 | idpro267; dspellh |  |
@@ -222,6 +228,12 @@ Gerado por `ferramentas/desenho_da_magia.py`; não editar à mão. Projétil; de
 | Fogo Solar | spwi523 | spwi523 | igual | nenhum; nada em quem recebe | nenhum; nada em quem recebe |  |
 | Fogo das Fadas | sppr116 |  | sem par | inareasm; spschgi, toque 22 |  |  |
 | Forma de Aparição | spwi315 | spwi315 | diferente | nenhum; nada em quem recebe | nenhum; illush |  |
+| Forma de Guarda Fênix | spwi983 |  | sem par | nenhum; toque 32 |  |  |
+| Forma de Homem-lobo | spwi949 |  | sem par | nenhum; toque 1 |  |  |
+| Forma de Lobisomem | spwi944 |  | sem par | nenhum; toque 1 |  |  |
+| Forma de Lobisomem | spwi948 |  | sem par | nenhum; toque 1 |  |  |
+| Forma de Loup-garou | spwi945 |  | sem par | nenhum; toque 1 |  |  |
+| Forma de Tanar'ri | spwi932 |  | sem par | nenhum; nada em quem recebe |  |  |
 | Força | spwi214 | spwi214 | diferente | sparklbl; icstreni | nenhum; strengh |  |
 | Força do Campeão | sppr507 | sppr507 | diferente | sparklbl; icchmpsi | nenhum; cstrenh |  |
 | Força do Touro | sppr222 |  | sem par | nenhum; alterh |  |  |
@@ -239,6 +251,7 @@ Gerado por `ferramentas/desenho_da_magia.py`; não editar à mão. Projétil; de
 | Globo de Invulnerabilidade | spwi602 | spwi602 | diferente | nenhum; nada em quem recebe | nenhum; #globinv | #globinv |
 | Globo de Invulnerabilidade Menor | spwi406 | spwi406 | igual | nenhum; nada em quem recebe | nenhum; nada em quem recebe |  |
 | Globo de Lâminas | sppr725 | sppr725 | igual | nenhum; spglbbld | nenhum; spglbbld |  |
+| Golpe Mortal | spwi999 |  | sem par | skybolt; nada em quem recebe |  |  |
 | Golpe Sagrado | sppr313 | sppr313 | diferente | pholyst; toque 26 | pholyst; harmh |  |
 | Golpe de Feitiço | spwi903 | spwi903 | diferente | spattck2; spattck1 | idpro227; abjurh |  |
 | Golpe de Fogo | sppr503 | sppr503 | diferente | nenhum; spflast2, spflsrin | idpro67; nada em quem recebe |  |
@@ -504,6 +517,14 @@ Gerado por `ferramentas/desenho_da_magia.py`; não editar à mão. Projétil; de
 | Restauração Maior | sppr713 | sppr713 | diferente | nenhum; spstrenh | nenhum; grestorh | grestorh |
 | Restauração Menor | sppr417 | sppr417 | diferente | nenhum; spstrenh | nenhum; lrestorh | lrestorh |
 | Retribuição Etérea | sppr751 | sppr751 | igual | bdethret; bdethreh | bdethret; bdethreh |  |
+| Revelar a Verdadeira Forma | spwi961 |  | sem par | nenhum; toque 0, toque 1, toque 2 |  |  |
+| Revelar a Verdadeira Forma | spwi962 |  | sem par | nenhum; toque 0, toque 1, toque 2 |  |  |
+| Revelar a Verdadeira Forma | spwi963 |  | sem par | nenhum; toque 0, toque 1, toque 2 |  |  |
+| Revelar a Verdadeira Forma | spwi964 |  | sem par | nenhum; toque 0, toque 1, toque 2 |  |  |
+| Revelar a Verdadeira Forma | spwi965 |  | sem par | nenhum; toque 0, toque 1, toque 2 |  |  |
+| Revelar a Verdadeira Forma | spwi990 |  | sem par | nenhum; toque 0, toque 1, toque 2 |  |  |
+| Revelar a Verdadeira Forma | spwi992 |  | sem par | nenhum; toque 0, toque 1, toque 2 |  |  |
+| Revelar a Verdadeira Forma | spwi993 |  | sem par | nenhum; toque 0, toque 1, toque 2 |  |  |
 | Rochas Pontiagudas | sppr519 | sppr519 | igual | idpro213; nada em quem recebe | idpro213; nada em quem recebe |  |
 | Sangue Ardente de Beltyn | spwi422 | spwi422 | diferente | nenhum; toque 2 | nenhum; necroh |  |
 | Santuário | sppr109 | sppr109 | diferente | nenhum; nada em quem recebe | nenhum; abjurh |  |
