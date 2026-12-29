@@ -57,7 +57,9 @@ def julgar_tabela(tab, b, porta):
     """[erros]. porta = as letras do feitico que a tabela do patrulheiro sem kit chama (so vale na classe dele)"""
     quer = {1: {f"AP_{b['aura']}{'J' if porta else 'A'}", f"AP_{b['escolha1']}E" if porta else f"GA_{b['escolha1']}"}, 8: {f"AP_{b['escolha2']}E" if porta else f"GA_{b['escolha2']}"}, 13: {f"AP_{b['tres']}{'B' if porta else 'A'}"}}
     erros = [f"tabela, nivel {n}: falta {sorted(x - tab[n])}" for n, x in quer.items() if x - tab[n]]
-    return erros + [f"tabela: {c} tambem no nivel {n}" for c in set().union(*quer.values()) for n in tab if c in tab[n] and c not in quer.get(n, ())]
+    # o que vale sempre (AP_) se renova a cada nivel dali em diante; a escolha (GA_, ou a porta E) e uma so
+    primeiro = {c: n for n, x in quer.items() for c in x}
+    return erros + [f"tabela: {c} tambem no nivel {n}" for c, z in primeiro.items() for n in sorted(tab) if c in tab[n] and (n < z or n > z and (c.startswith("GA_") or c.endswith("E")))]
 
 
 def ganha(b, porta, nivel):
@@ -156,30 +158,32 @@ def main(argv=None):
             erros = julgar_tabela(tabela(l.ler(KITS[kit][1], "2da").decode("latin1")), b, kit == "RANGER")
             print(f"== {kit}, tabela: {'ERRO' if erros else 'ok'}", *(f"\n   {x}" for x in erros))
             pior = max(pior, 2 if erros else 0)
-            for nivel in PARADAS:
-                nome, base = f"{kit.lower()}{nivel}", a.destino / f"base-{kit.lower()}{nivel}"
-                a.destino.mkdir(parents=True, exist_ok=True)
-                d.r.shutil.rmtree(a.destino / nome, ignore_errors=True)
-                t.por_base(d, base)
-                gam = d.v.gam_de(base)
+            a.destino.mkdir(parents=True, exist_ok=True)
+            nome = {n: f"{kit.lower()}{n}" for n in PARADAS}
+            base = {x: a.destino / f"base-{x}" for x in nome.values()}
+            for nivel, x in nome.items():
+                d.r.shutil.rmtree(a.destino / x, ignore_errors=True)
+                t.por_base(d, base[x])
+                gam = d.v.gam_de(base[x])
                 gam.write_bytes(patrulheiro(gam.read_bytes(), nivel))
-                passos = "log:UVREF.salvo1[.] saves:s1,0 " + " ".join(f"log:UVREF.le.{k}.{len(f.ESPERAS) - 1}" for k in range(len(PARADAS[nivel]))) + " log:UVREF.salvo2[.] saves:s2,0 log:UVREF.fim"
-                linhas = d.p.rodar(a.copia, a.destino, {nome: fases(d.E, kit, nivel, b)}, {nome: passos}, base=base, juntos=1)[nome]
-                lidos = f.ler_log(linhas)
+            passos = {x: "log:UVREF.salvo1[.] saves:s1,0 " + " ".join(f"log:UVREF.le.{k}.{len(f.ESPERAS) - 1}" for k in range(len(PARADAS[n]))) + " log:UVREF.salvo2[.] saves:s2,0 log:UVREF.fim" for n, x in nome.items()}
+            todas = d.p.rodar(a.copia, a.destino, {x: fases(d.E, kit, n, b) for n, x in nome.items()}, passos, base=base, juntos=2)  # os dois niveis ao mesmo tempo
+            for nivel, x in nome.items():
+                lidos = f.ler_log(todas[x])
                 cheio = lidos.get((0, len(f.ESPERAS) - 1)) if nivel == 8 else cheio
                 erros, falta = julgar(lidos, nivel, cheio)
-                if nivel == 8 and cheio and any(x != f.CHEIO + BONUS.get(kit, 0) for x in cheio):
+                if nivel == 8 and cheio and any(y != f.CHEIO + BONUS.get(kit, 0) for y in cheio):
                     falta.append(f"cheio {cheio}: o bonus do kit ({BONUS.get(kit, 0)}) nao entrou ou veio outro")
-                horas = {struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0]: s for s in (a.destino / nome).glob("s*/000000001-*")}
+                horas = {struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0]: s for s in (a.destino / x).glob("s*/000000001-*")}
                 fichas = [heroi(d.v.gam_de(horas[h]).read_bytes()) for h in sorted(horas)]
                 if len(fichas) == 2:
                     erros += julgar_ficha(*fichas, nivel, b)
                 else:
                     falta.append(f"{len(fichas)} saves de 2")
-                print(f"== {kit} nivel {nivel}: {'ERRO' if erros else 'SEM PROVA' if falta else 'ok'}; cheio {cheio}", *(f"\n   {x}" for x in [*erros, *falta][:12]))
+                print(f"== {kit} nivel {nivel}: {'ERRO' if erros else 'SEM PROVA' if falta else 'ok'}; cheio {cheio}", *(f"\n   {y}" for y in [*erros, *falta][:12]))
                 for k, ((area, _), qual, mais) in enumerate(PARADAS[nivel]):
                     print(f"   {area} {qual or '-':11} quer {'metade' if mais is None else f'+{mais}':6}", *(lidos.get((k, n), "-") for n in range(len(f.ESPERAS))))
-                print(*(f"   {y}" for y in linhas if y.startswith(("ERRO", "nao"))), sep="\n")
+                print(*(f"   {y}" for y in todas[x] if y.startswith(("ERRO", "nao"))), sep="\n")
                 pior = max(pior, 2 if erros else 1 if falta else 0)
     finally:
         for n, (onde, b) in antes.items():

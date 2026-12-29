@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P336: a conta das magias le a chance de cada efeito (sorteio não soma todos os resultados): 56 com sinal; Invocar Vermes sai da lista
+- P342: conta com Força 18 e 22, Arqueiro, armadura e escudo; limite de Força do dardo pelo Combat & Tactics
+- P336, P337: medidor das magias (453, níveis 10, 20 e 30): quem perde em tudo, quem perde para círculo menor e o dano fora da folga; documento com todas; so leitura
+- P342: proposta com as duas tabelas oficiais do arco e a regra da besta contra armadura
+- P342: medidor das armas de longe e estudo com o livro; godbow achado (P340)
 - Palern e a chantagem de bdmaxwel/bdtherto em partida, na 6d (provar_virtude.py, 11 de 11)
 - P334, P335: furtividade pela metade fora da mata com terreno predileto, e Ilmater com voto de pobreza e Raio de Dor, na fonte do 2190; Frenesi sem gatilho no meio; 5 quedas fechadas
 - Nalia e Cernd pagam os 25.000 em partida, na leva 6 (provar_paga.py, 14 de 14)
@@ -377,7 +382,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Bloco 90: 1780 liberado pelo parise-linux, com os passos para por no mod
 - Provar_cena_chegada: rearma o capítulo e a cena a cada carregamento (P50); o save foi gravado com a cena ja disparada
 - Bloco 90: item recolhido depois da saida da area some (parise-linux)
-- Bloco 90 fechado: sequencia dos dois Vales aprovada pelo Rafael
+- Bloco 90 fechado: sequência dos dois Vales aprovada pelo Rafael
 - P51 reaberto: na versão final o saque do Icewind Dale ainda some na volta
 - Bloco 90: desenho novo do 1780, a cena decide (parise-linux)
 - Bloco 90: como o 1780 marca os convidados e a hipótese do descanso (parise-linux)

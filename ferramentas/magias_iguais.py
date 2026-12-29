@@ -35,9 +35,14 @@ def res(b):
     return b.split(b"\0")[0].decode("latin-1").lower()
 
 
+def sorteio(ate, de):
+    """fracao das vezes em que o efeito pega: o motor sorteia um numero e o efeito vale de 'de' a 'ate'"""
+    return max(0, min(100, ate - de + 1)) / 100
+
+
 def efeito(d, p):
     op, alvo, _po, p1, p2, quando, _r, dur, pr1, pr2, r, mx, mn, sv, sb = struct.unpack_from("<HBBiiBBiBB8siiii", d, p)
-    return dict(op=op, alvo=alvo, p1=p1, p2=p2, quando=quando, dur=dur, res=res(r), dados=mx, lados=mn, sv=sv & 0xFFFFFF, sb=sb, esp=struct.unpack_from("<I", d, p + 0x2C)[0])
+    return dict(op=op, alvo=alvo, rm=_r, p1=p1, p2=p2, quando=quando, dur=dur, res=res(r), dados=mx, lados=mn, sv=sv & 0xFFFFFF, sb=sb, esp=struct.unpack_from("<I", d, p + 0x2C)[0], pct=sorteio(pr1, pr2))
 
 
 def efeito_eff(d):
@@ -46,7 +51,7 @@ def efeito_eff(d):
     quando, dur = struct.unpack_from("<Ii", d, 0x24)
     dados, lados, sv, sb = struct.unpack_from("<iiii", d, 0x38)
     return dict(op=v[0], alvo=v[1], p1=v[3], p2=v[4], quando=quando & 0xFF, dur=dur, res=res(d[0x30:0x38]), dados=dados, lados=lados, sv=sv & 0xFFFFFF, sb=sb,
-                esp=struct.unpack_from("<I", d, 0x48)[0])
+                esp=struct.unpack_from("<I", d, 0x48)[0], pct=sorteio(*struct.unpack_from("<HH", d, 0x2C)))
 
 
 def habilidade(d, nivel):
@@ -93,8 +98,11 @@ def colher(ler, jogo, nome, nivel, ext="spl", vistos=(), fundo=0):
         if segue and e["res"]:
             dentro = colher(ler, jogo, e["res"], nivel, segue, vistos, fundo + 1)
             for x in dentro:  # o teste ou o atraso de fora vale para o de dentro
+                if e["op"] in (177, 283, 326):  # so vale para quem passa no filtro de fora (raca, tamanho, morto-vivo...)
+                    x["cond"] = ((e["op"], e["p1"], e["p2"]), *x.get("cond", ()))
                 if e["op"] == 333 and x["op"] == 12 and not x["dados"]:
                     x["dados"], x["lados"] = e["dados"], e["lados"]  # Carga Estatica: os dados moram no efeito de fora
+                x["pct"] = x.get("pct", 1) * e.get("pct", 1)
                 x["atraso"] = x.get("atraso", 0) + (e["dur"] if e["quando"] in (3, 4, 5) else 0)
                 if not x["sv"] and x["op"] != "arma":
                     x["sv"], x["sb"] = e["sv"], e["sb"]

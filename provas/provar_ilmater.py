@@ -25,7 +25,7 @@ NO_ELMO, NO_CORPO, NO_BRACO, NA_MAO, MOCHILA = 0, 1, 2, 9, 21
 TELA = {NO_ELMO: "INVENTORY/helmet", NO_CORPO: "INVENTORY/armor", NO_BRACO: "INVENTORY/shield", **{MOCHILA + i: f"INVENTORY/group{i}" for i in range(16)}}
 LUGAR = {PLACAS: NO_CORPO, ESCUDO: NO_BRACO, ELMO: NO_ELMO}
 VESTE = {"controle": (False, False), "ilmater": (True, False), "vestido": (True, True)}  # (recebe o kit, ja esta de placas e escudo)
-EXPULSAR, MODO_EXPULSAR = 4, 4  # botao da barra do clerigo; numero do modo no registro da equipe (MODAL.IDS)
+EXPULSAR, MODO_EXPULSAR = 3, 4  # botao da barra do clerigo; numero do modo no registro da equipe (MODAL.IDS)
 VOTO = {1: 6, 3: 5, 6: 3, 8: 2, 9: 1, 12: -1, 15: -2, 16: -3, 18: -5}  # nivel: CA com Destreza 10 (Book of Exalted Deeds, deflexao e armadura natural somadas)
 # (quem, salvaguarda contra feitico, ficha a mais)
 VITIMAS = {"falha": (20, {}), "meio": (10, {}), "passa": (0, {}), "morto-vivo": (20, {0x271: 4}), "golem": (20, {0x272: 144}), "resiste": (20, {0x5D: 100})}
@@ -60,17 +60,17 @@ def cliques(vestido):
     return tira + leva(MOCHILA + 4, NO_CORPO) + f"clique:{TELA[MOCHILA + 4]} espera:0.7 " + leva(MOCHILA + 5, NO_BRACO) + f"clique:{TELA[MOCHILA + 5]} espera:0.7 " + leva(MOCHILA, NO_ELMO) + "foto:elmo "
 
 
-def fases_veste(E, com_kit):
+def fases_veste(E, com_kit, vestido=False):
     salva = lambda k: [(1200, E("SaveGame(1)")), (900, f"uvLog('salvo{k}.')"), (1500, f"uvLog('copia{k}')")]  # noqa: E731
     out = [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)'))]
     out += [(2500, E(f"ActionOverride(Player1,AddKit({KIT}))"))] if com_kit else []
     out += [(1500, "game:SelectAll() game:CenterOnGroupLeader()")] + salva(1)
-    out += [(500, "e:SelectEngine(inventoryScreen)"), (1500, "uvLog('aberto.')"), (24000, "e:SelectEngine(worldScreen)")] + salva(2)
+    out += [(500, "uvLog('abre.')"), (30000 if vestido else 20000, "uvLog('fechou')")] + salva(2)  # a tecla abre e fecha o inventario; os cliques levam 12 s (22 s no vestido)
     return out + [(800, "game:SelectAll()"), (900, "uvLog('barra.')"), (900, f"buttonArray:OnLButtonPressed({EXPULSAR})"), (900, "uvLog('apertou.')")] + salva(3) + [(600, "uvLog('fim')")]
 
 
 def passos_veste(vestido):
-    return f"log:UVREF.salvo1[.] saves:s1,0 log:UVREF.aberto[.] espera:1 foto:antes {cliques(vestido)}foto:depois log:UVREF.salvo2[.] saves:s2,0 log:UVREF.barra[.] foto:barra log:UVREF.apertou[.] foto:apertou log:UVREF.salvo3[.] saves:s3,0 log:UVREF.fim"
+    return f"log:UVREF.salvo1[.] saves:s1,0 log:UVREF.abre[.] tecla:i espera:2 foto:antes {cliques(vestido)}foto:depois tecla:i log:UVREF.salvo2[.] saves:s2,0 log:UVREF.barra[.] foto:barra log:UVREF.apertou[.] foto:apertou log:UVREF.salvo3[.] saves:s3,0 log:UVREF.fim"
 
 
 def julgar_veste(qual, itens, modo):
@@ -80,7 +80,7 @@ def julgar_veste(qual, itens, modo):
     veste = {x: fim.get(LUGAR[x]) == x for x in LUGAR}
     erros, falta = [], []
     todos = sorted([BASTAO, PLACAS, ESCUDO, ELMO])
-    if sorted(fim.values()) != todos:
+    if sorted(x for x in fim.values() if x in todos) != todos:  # o jogo da o diario por conta propria
         erros.append(f"itens no fim: {sorted(fim.values())}")
     if not veste[ELMO]:
         falta.append("o elmo nao entrou: o mouse nao funcionou, e a recusa dos outros nao prova nada")
@@ -204,16 +204,18 @@ def main(argv=None):
         return a.destino / f"base-{nome}"
 
     if a.qual in (None, "veste"):
-        for qual, (com_kit, vestido) in VESTE.items():
-            if a.so and a.so != qual:
-                continue
-            if com_kit and not (voto and l.ler(voto.lower() + "a", "spl")):
-                diz(f"veste, {qual}", [], ["a copia nao tem o voto de pobreza"])
-                continue
-            nome = f"veste-{qual}"
-            if not a.so_comparar:
-                base = base_nova(nome)
-                gam = d.v.gam_de(base)
+        tem = bool(voto and l.ler(voto.lower() + "a", "spl"))
+        quais = [q for q in VESTE if a.so in (None, q) and (tem or not VESTE[q][0])]
+        for q in VESTE:
+            if a.so in (None, q) and q not in quais:
+                diz(f"veste, {q}", [], ["a copia nao tem o voto de pobreza"])
+        if quais and not a.so_comparar:
+            bases, roteiros, passos = {}, {}, {}
+            for q in quais:
+                com_kit, vestido = VESTE[q]
+                nome = f"veste-{q}"
+                bases[nome], roteiros[nome], passos[nome] = base_nova(nome), fases_veste(d.E, com_kit, vestido), passos_veste(vestido)
+                gam = d.v.gam_de(bases[nome])
                 g = bytearray(gam.read_bytes())
                 p, = struct.unpack_from("<I", g, 0x20)
                 f = bytearray(heroi(bytes(g)))
@@ -223,13 +225,16 @@ def main(argv=None):
                 f = ap_.com_itens(bytes(f), itens_de(vestido))
                 struct.pack_into("<II", g, p + 4, len(g), len(f))
                 gam.write_bytes(bytes(g) + f)
-                joga(nome, fases_veste(d.E, com_kit), passos_veste(vestido), base=base)
-            saves = [d.v.gam_de(s).read_bytes() for s in horas(nome)]
+                d.r.shutil.rmtree(a.destino / nome, ignore_errors=True)
+            for nome, linhas in d.p.rodar(a.copia, a.destino, roteiros, passos, base=bases, juntos=2).items():
+                print(*(f"   {nome}: {y}" for y in linhas if y.startswith(("ERRO", "nao"))), sep="\n")
+        for q in quais:
+            saves = [d.v.gam_de(s).read_bytes() for s in horas(f"veste-{q}")]
             if len(saves) != 3:
-                diz(f"veste, {qual}", [], [f"{len(saves)} saves de 3"])
+                diz(f"veste, {q}", [], [f"{len(saves)} saves de 3"])
                 continue
             p, = struct.unpack_from("<I", saves[-1], 0x20)
-            diz(f"veste, {qual}", *julgar_veste(qual, [ap_.ler_itens(heroi(s)) for s in saves], struct.unpack_from("<H", saves[-1], p + 0x28)[0]))
+            diz(f"veste, {q}", *julgar_veste(q, [ap_.ler_itens(heroi(s)) for s in saves], struct.unpack_from("<H", saves[-1], p + 0x28)[0]))
 
     simples = lambda n: {"nivel": n, "morto": False, "costas": False, "longe": False, "vida": dict.fromkeys("abc", t.VIDA)}  # noqa: E731
     if a.qual in (None, "voto"):

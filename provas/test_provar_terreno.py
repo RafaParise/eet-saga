@@ -29,8 +29,11 @@ def test_conta_por_parada():
 def test_tabela():
     t = m.tabela("2DA V1.0\n****\n 1 2 3 4 5 6 7 8 9 10 11 12 13\nA AP_UVKK02A **** **** **** **** **** **** GA_UVKK04 **** **** **** **** AP_UVKK05A\nB GA_UVKK03\n")
     assert m.julgar_tabela(t, B, False) == []
-    t[2].add("AP_UVKK02A")
-    assert m.julgar_tabela(t, B, False) == ["tabela: AP_UVKK02A tambem no nivel 2"]
+    t[2].add("AP_UVKK02A")  # renova-se a cada nivel: certo
+    assert m.julgar_tabela(t, B, False) == []
+    t[9].add("GA_UVKK04")
+    t[3].add("AP_UVKK05A")
+    assert m.julgar_tabela(t, B, False) == ["tabela: GA_UVKK04 tambem no nivel 9", "tabela: AP_UVKK05A tambem no nivel 3"]
     assert len(m.julgar_tabela(t, B, True)) == 3  # a porta da classe pede outros nomes
 
 

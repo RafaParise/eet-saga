@@ -166,9 +166,16 @@ def juntar(alv, jogos):
     return {"ca": statistics.median(ca), "res": {k: statistics.mean(r[k] for r in rs) for k in FERE.values()}}
 
 
+def sem_luth(nomes):
+    """o mod do Luth devolve os itens guardados por quatro roteiros (uvnarm, fciwdelm, id1006, iw1000): seguidos, eles poem armas de um jogo no outro (29/12)"""
+    if "uvnarm" in nomes:
+        raise SystemExit("SEM PROVA: esta copia tem o mod do Luth, que mistura as armas dos jogos; meca numa copia sem ele")
+
+
 def medir(jogo, ficha, simula=None):
     """simula = {tipo: ataques a mais que toda arma daquele tipo ganharia}"""
     l = Leitor(jogo)
+    sem_luth(set(l.nomes("cre")))
     alc, t = alcance(l), tabelas(l)
     itens = {n: x for n in l.nomes("itm") if (x := ler_arma(l, n, l.ler(n, "itm")))}
     semfim = {j: {i for s in a["sto"] - LOJAS_DE_TESTE for i, _, inf in ler_sto(l.ler(s, "sto"))[2] if inf} for j, a in alc.items()}
@@ -265,4 +272,10 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except SystemExit as e:  # recado de falta de dado sai 2, para nao se confundir com "ha arma acima" (1)
+        if isinstance(e.code, str):
+            print(e.code, file=sys.stderr)
+            sys.exit(2)
+        raise

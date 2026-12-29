@@ -51,7 +51,7 @@ def arma(d):
             continue
         thac0, lados = struct.unpack_from("<hB", d, p + 0x14)
         bonus, tipo, nf, k = struct.unpack_from("<hHHH", d, p + 0x1A)
-        extra = sum((p1 + a * (b + 1) / 2) * max(0, c - e + 1) / 100 for op, p1, _, _, c, e, (a, b) in efeitos(d, oe + 0x30 * k, nf) if op == 12 and p1 >= 0)
+        extra = sum((p1 + a * (b + 1) / 2) * min(100, max(0, c - e + 1)) / 100 for op, p1, _, _, c, e, (a, b) in efeitos(d, oe + 0x30 * k, nf) if op == 12 and p1 >= 0)
         golpes.append({"modo": {1: "corpo", 2: "arremesso", 4: "lancador"}[d[p]], "dado": f"{d[p + 0x18]}d{lados}{bonus:+d}", "tipo": TIPO_DANO.get(tipo, str(tipo)), "vel": d[p + 0x12],
                        "alcance": struct.unpack_from("<H", d, p + 0x0E)[0], "thac0": thac0, "dano": round(d[p + 0x18] * (lados + 1) / 2 + bonus + extra, 1), "efeitos": nf, "forca": struct.unpack_from("<I", d, p + 0x26)[0] & 1})
     if not golpes:
