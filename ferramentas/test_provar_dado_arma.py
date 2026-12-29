@@ -44,3 +44,10 @@ def test_roteiro():
     assert [len(g) for g in gs] == [6, 2]
     lua, passos = m.roteiro(mc, gs, 1000)
     assert lua.count("ETAPA g") == 2 and all(f"arma{i}" in lua for i in range(8)) and "foto:g1" in passos
+
+
+def test_firme_so_muda_a_marca():
+    import provar_dado_arma  # noqa: PLC0415
+    b = bytes(range(0x72))
+    f = provar_dado_arma.firme(b)
+    assert f[0x18] == b[0x18] | 0x40 and f[:0x18] + f[0x19:] == b[:0x18] + b[0x19:]

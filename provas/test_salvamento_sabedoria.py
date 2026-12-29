@@ -15,12 +15,12 @@ precisa = pytest.mark.skipif(not (JOGO / "chitin.key").exists() or not LIB.exist
 
 
 def efeitos(p):
-    """[(op, p1, p2, tempo, duracao, recurso)] da unica habilidade da magia"""
+    """[(op, p1, p2, tempo, duracao, recurso, especial)] da unica habilidade da magia"""
     b = p.read_bytes()
     n = struct.unpack_from("<H", b, 0x72 + 0x1E)[0]
     out = []
     for o in range(0x9A, 0x9A + 0x30 * n, 0x30):
-        out.append((struct.unpack_from("<H", b, o)[0], *struct.unpack_from("<ii", b, o + 4), b[o + 12], struct.unpack_from("<I", b, o + 14)[0], b[o + 20:o + 28].split(b"\0")[0].decode().lower()))
+        out.append((struct.unpack_from("<H", b, o)[0], *struct.unpack_from("<ii", b, o + 4), b[o + 12], struct.unpack_from("<I", b, o + 14)[0], b[o + 20:o + 28].split(b"\0")[0].decode().lower(), struct.unpack_from("<I", b, o + 0x2C)[0]))
     return out
 
 
@@ -44,14 +44,14 @@ def test_cada_sabedoria_recebe_o_do_livro(jogo):
     assert [e[0] for e in aplica] == [321] * 9 + [326] * 9 and {e[5] for e in aplica[:9]} == {e[5] for e in aplica[9:]}
     for sab, livro in LIVRO.items():
         ganhos = []
-        for _, n, linha, _, _, magia in aplica[9:]:
+        for _, n, linha, _, _, magia, _ in aplica[9:]:
             if not condicao(d, linha, sab, n):
                 continue
             trava, bonus = efeitos(d / f"override/{magia}.spl")
             if trava[0] == 324 and condicao(d, trava[2], sab, trava[1]):
                 assert trava[5] == magia
                 continue
-            assert bonus[0] == 346 and bonus[2:5] == (4, 0, 7), bonus
+            assert bonus[0] == 346 and (bonus[2], bonus[6]) == (0, m.ENCANTO) and bonus[3:5] == (0, 7), bonus  # o motor le a escola no especial; o parametro 2 e o modo (0 = soma)
             ganhos.append(bonus[1])
         assert ganhos == ([livro] if livro else []), (sab, ganhos)
 
@@ -89,9 +89,23 @@ def test_a_ficha_fora_da_media_nasce_com_o_efeito(jogo):
         assert struct.unpack_from("<H", b, nossos[0] + op)[0] == 146 and struct.unpack_from("<ii", b, nossos[0] + p1) == (1, 1) and b[nossos[0] + tempo] == 1, n
 
 
+def test_a_ficha_do_save_diz_o_modo_e_a_escola():
+    """28/12/2026: com a escola no parametro 2 o efeito fica na ficha e o motor nao faz nada; o juiz tem de ver a diferenca"""
+    for v2 in (0, 1):
+        f = bytearray(0x2D4 + 80 + 264)
+        f[0x33] = v2
+        struct.pack_into("<I", f, 0x2B8, 0x2D4)
+        struct.pack_into("<IIII", f, 0x2BC, 0x2D4, 0, 0x2D4 + 80, 1)
+        e, (op, p1, esp) = 0x2D4 + 80, (8, 0x14, 0x40) if v2 else (0, 4, 0x2C)
+        struct.pack_into("<H", f, e + op, 346)
+        struct.pack_into("<ii", f, e + p1, 3, 0)
+        struct.pack_into("<I", f, e + esp, 4)
+        assert m.ficha(bytes(f))["bonus"] == [(3, 0, 4)]
+
+
 def certa():
     def x(sab, marcas=None):
-        return {"sab": sab, "bonus": [(LIVRO[sab], 4)] if LIVRO[sab] else [], "marcas": marcas or {}, "amuleto": False}
+        return {"sab": sab, "bonus": [(LIVRO[sab], 0, 4)] if LIVRO[sab] else [], "marcas": marcas or {}, "amuleto": False}
     s = {k: {**{q: x(n) for q, n in (m.SAB if k in ("s1", "s2") else {**m.MUDA, "UVT4": 3} if k == "s5" else m.MUDA).items()}, **{q: x(n) for q, n in m.BICHOS.items()}} for k in m.PARADAS}
     s["s2"]["UVT0"]["marcas"], s["s2"]["UVT1"]["marcas"] = {"UVRENCA": 6, "UVREVOC": 5}, {"UVREVOC": 7}
     s["s5"]["UVT4"]["amuleto"] = True
@@ -101,10 +115,10 @@ def certa():
 
 def test_o_juiz():
     assert m.comparar(certa())[0] == 0
-    for muda, saida in ((lambda s: s["s1"]["UVT1"].update(bonus=[]), 1), (lambda s: s["s3"]["UVT0"].update(bonus=[(3, 4), (3, 4)]), 1), (lambda s: s["s4"]["UVT4"].update(bonus=[(2, 4)] * 2), 1),
-                        (lambda s: s["s1"]["UVRSAB18"].update(bonus=[]), 1), (lambda s: s["s2"]["UVT1"]["marcas"].update(UVRENCA=1), 1), (lambda s: s["s2"]["UVT1"].update(marcas={}), 2),
+    for muda, saida in ((lambda s: s["s1"]["UVT1"].update(bonus=[]), 1), (lambda s: s["s3"]["UVT0"].update(bonus=[(3, 0, 4), (3, 0, 4)]), 1), (lambda s: s["s4"]["UVT4"].update(bonus=[(2, 0, 4)] * 2), 1),
+                        (lambda s: s["s1"]["UVRSAB18"].update(bonus=[]), 1), (lambda s: s["s1"]["UVT1"].update(bonus=[(4, 4, 0)]), 1), (lambda s: s["s2"]["UVT1"]["marcas"].update(UVRENCA=1), 1), (lambda s: s["s2"]["UVT1"].update(marcas={}), 2),
                         (lambda s: s["s2"]["UVT0"]["marcas"].pop("UVRENCA"), 2), (lambda s: s["s4"]["UVT0"]["marcas"].update(UVRSUJO=1), 2),
-                        (lambda s: s["s5"]["UVT4"].update(bonus=[(2, 4)]), 1), (lambda s: s["s6"]["UVT4"].update(bonus=[(-3, 4)]), 1), (lambda s: s["s3"].pop("UVT2"), 2), (lambda s: s["s3"][m.LONGE].update(bonus=[]), 1),
+                        (lambda s: s["s5"]["UVT4"].update(bonus=[(2, 0, 4)]), 1), (lambda s: s["s6"]["UVT4"].update(bonus=[(-3, 0, 4)]), 1), (lambda s: s["s3"].pop("UVT2"), 2), (lambda s: s["s3"][m.LONGE].update(bonus=[]), 1),
                         (lambda s: s["s5"]["UVT4"].update(amuleto=False), 2), (lambda s: s["s6"]["UVT4"].update(amuleto=True), 2), (lambda s: s.update(s4={}), 2)):
         s = copy.deepcopy(certa())
         muda(s)

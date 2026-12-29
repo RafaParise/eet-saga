@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Prova do dado de arma: 150 s por etapa e item que não quebra; malho certo em partida; 7 armas comuns repetem
+- P313: teste da conta dos estilos sem comparação exata de número quebrado
+- P313: conta dos estilos (duas mãos dominado por duas armas) e as regras do livro que servem de conserto
+- P308: maça, mangual e martelo do Icewind Dale 2 com o +1 da base; encanto da Maça +5 e da Longa da Velocidade +1; Cimitarra +4 com 1d8
 - P313: estilos do livro (2120): duas mãos -3, ambidestria no 2º ponto e texto igual ao efeito; docs do P308
 - P308: bastarda com as duas mãos (2100) e dado contra criaturas grandes (2110), com as provas; falta a partida
 - P308: tamanho dos monstros pelo livro, por raça e classe, com o endereço da ficha

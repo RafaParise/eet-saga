@@ -149,16 +149,16 @@ def passos():
 
 
 def ficha(f):
-    """{sab, bonus: [(valor, escola)], marcas: {magia: quantas}, amuleto: vestido?} de uma ficha do save"""
+    """{sab, bonus: [(valor, modo, escola)], marcas: {magia: quantas}, amuleto: vestido?} de uma ficha do save"""
     o, n = struct.unpack_from("<II", f, 0x2C4)
     v2 = f[0x33]
-    passo, op, p1, pai = (264, 8, 0x14, 0x8C) if v2 else (48, 0, 4, 0x14)
+    passo, op, p1, pai, especial = (264, 8, 0x14, 0x8C, 0x40) if v2 else (48, 0, 4, 0x14, 0x2C)
     vaga, (itens, quantos) = struct.unpack_from("<h", f, struct.unpack_from("<I", f, 0x2B8)[0] + 2 * 6)[0], struct.unpack_from("<II", f, 0x2BC)  # 6 = pescoco
     x = {"sab": f[0x23B], "bonus": [], "marcas": {}, "amuleto": 0 <= vaga < quantos and f[itens + 20 * vaga:itens + 20 * vaga + 8].split(b"\0")[0] == AMULETO.encode()}
     for e in range(o, o + n * passo, passo):
         qual = struct.unpack_from("<H", f, e + op)[0]
         if qual == 346:
-            x["bonus"].append(struct.unpack_from("<ii", f, e + p1))
+            x["bonus"].append((*struct.unpack_from("<ii", f, e + p1), *struct.unpack_from("<I", f, e + especial)))
         elif qual == 91:
             m = f[e + pai:e + pai + 8].split(b"\0")[0].decode("latin-1").upper()
             x["marcas"][m] = x["marcas"].get(m, 0) + 1
@@ -194,7 +194,7 @@ def comparar(s):
             if not x:
                 sem.append(f"{parada}: {q} nao esta no save")
                 continue
-            certo = [(LIVRO[sab], ENCANTO)] if LIVRO[sab] else []
+            certo = [(LIVRO[sab], 0, ENCANTO)] if LIVRO[sab] else []
             if x["bonus"] != certo:
                 ruim.append(f"{parada}: {q} com Sabedoria {sab}: {x['bonus']}, o livro manda {certo}")
     for parada in PARADAS:

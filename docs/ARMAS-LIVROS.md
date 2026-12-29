@@ -18,7 +18,9 @@ Fontes lidas em 28/12/2026 (AD&D 2ª edição):
 | Bastarda em duas mãos | 2d4 / 2d8, vel 8 (PHB); +1 no acerto contra malha e placas (C&T) | não existe | **componente 2100**: a habilidade "Segurar com as duas mãos" troca a espada pela irmã de duas mãos (2d4, velocidade 8 menos o encanto) e devolve a original. Fica de fora a que tem poder contado por dia (Albruin, Purificadora +5, Legado de Amaunator, Espada de Ouropel): cada troca recarregaria o poder. O +1 contra malha e placas não entrou |
 | Longa | 1d8 / 1d12, vel 5 | igual | fica |
 | Clava | 1d6 / 1d3, vel 4 | igual | fica; o problema são os itens |
-| Maça | 1d6+1 / 1d6, vel 7 | igual | fica; o problema são os itens |
+| Maça | 1d6+1 / 1d6, vel 7 | igual no BG; as do Icewind Dale 2 vinham **sem o +1** (Maça +4 com 1d6+4) | **base + encanto em todas**, no golpe e no texto, 2070 |
+| Mangual | 1d6+1 / 2d4, vel 7 | o mesmo erro, em 15 dos 16 do Icewind Dale 2 e no Mangual da Caveira | **o mesmo**, 2070 |
+| Martelo de uma mão | 1d4+1 / 1d4, vel 4 | o mesmo erro em 2 (Chama-Tempestades, Impacto Brutal) | **o mesmo**, 2070 |
 | Alabarda | 1d10 / 2d6, vel 9, perfura ou corta | só a comum e poucas mágicas; **34 só perfuravam** e 1 só cortava | **perfura ou corta em todas**, 2070 |
 | Machado de arremesso | 1d6, corte (PHB) | arremesso com dano "projétil" | **corte**, 2070 |
 | Martelo de arremesso | 1d4, esmagamento (C&T, "hammer") | arremesso com dano "projétil" | **esmagamento**, 2070 |
@@ -88,3 +90,34 @@ Você tinha razão na maça, na clava e na bastarda. Limites: "alcança" quer di
 - Arremesso com o tipo do livro muda também a defesa: a CA contra projétil (escudo, elmo, estilo de escudo) deixa de valer contra machado, martelo, adaga, dardo e azagaia, e passa a valer a do corte, esmagamento ou perfuração. É o que o livro manda; vale para os inimigos também.
 - Arremesso com o tipo do livro provado em partida (28/12, 20h13): adaga, machado, martelo, azagaia e dardo tiram 0 de quem resiste só ao tipo do livro e ferem quem resiste só a projétil.
 - Malho: a Força 13, os preços e o saber vêm da alabarda do jogo; são escolha nossa, não número do livro. O texto do livro (três a quatro pés, cabeça quadrada) está na página de descrições do C&T.
+
+## Dado de base do Icewind Dale 2 (28/12, 21h)
+- Medido por dois caminhos independentes, com o mesmo resultado: `armas_do_livro.py` (todas as 9.005 fichas de item) e `docs/ARMAS-DO-IWD2-BASE.md` (355 armas do Icewind Dale 2). São 26 armas e as 21 cópias à venda no sul, mais as 2 do Mangual da Caveira (Icewind Dale 1).
+- Encanto usado na conta: o menor entre o do arquivo e o bônus no acerto. As armas de Golpe Certo têm 5 no arquivo só para ferir quem pede arma +5, e o texto delas diz isso.
+- Encanto errado no arquivo, corrigido: Maça +5 (era 4) e Espada Longa da Velocidade +1 (era 0: não feria quem pede arma mágica). Cimitarra +4: 1d6 virou 1d8.
+- Machado de arremesso do Icewind Dale 2: 1d6, o do livro. Fica. O 1d6+1 é o do Baldur's Gate, e também fica (nenhuma arma original perde força).
+- Mangual Drow da Sendai: o texto do jogo original diz 1d6+4 e o golpe é 1d6+6. É erro de texto e está com os outros, em `docs/ITENS-TEXTO.md`.
+
+## Estilos: a conta (28/12, 21h10; `ferramentas/estilos_conta.py`, SEM partida)
+Mesma ficha (guerreiro, Força 18, mesma armadura), 2 pontos no estilo, 30% de inimigos grandes: dano dado / dano levado por rodada.
+
+| Estilo | Nível 1 | Nível 10 | Nível 20 |
+|---|---|---|---|
+| Arma única (longa) | 6,8 / 2,5 | 27,5 / 5,7 | 39,6 / 7,7 |
+| Escudo (longa) | 6,1 / 2,5 | 26,2 / 4,6 | 37,8 / 4,1 |
+| Duas mãos (montante) | 9,0 / 3,0 | 33,6 / 7,0 | 47,3 / 9,9 |
+| Duas mãos (lança, alabarda) | 8,3 / 3,0 | 31,7 / 7,0 | 44,9 / 9,9 |
+| Duas armas (longa e curta) | 9,7 / 3,0 | 38,0 / 7,0 | 51,5 / 9,9 |
+
+- **Duas mãos é dominado por duas armas** nos três níveis: leva o mesmo e bate menos. A montante só empata ou ganha quando todo inimigo é grande; a lança e a alabarda, nem assim.
+- Escudo e arma única: no nível 1, sem escudo mágico, a arma única ganha; do nível 10 em diante o encanto do escudo abre a distância.
+- O 2º ponto de duas mãos quase não vale (só velocidade).
+- Suposições da conta: as mesmas 5 estrelas nas duas armas, escudo do melhor encanto comum da época (1, 3 e 5), CA sem escudo 4, 0 e -4, inimigo na mediana do BG1, BG2 e Trono; dano, golpes e parte de projétil do inimigo são estimativa minha, não medida.
+
+### O que os livros dão (Combat & Tactics, capítulos 4, 6 e 7), ainda sem decisão
+- Arma única, +1 e +2 na CA, limite: https://regalgoblins.com/2erules/CT/DD02647.htm (já está no jogo).
+- Duas mãos, velocidade -3 com 1 ponto e +1 de dano só em arma de uma mão usada com as duas: https://regalgoblins.com/2erules/CT/DD02648.htm
+- **Duas armas:** com 1 ponto, a segunda arma tem de ser um tamanho MENOR (faca e adaga sempre podem); só o 2º ponto libera duas do mesmo tamanho; ambidestro não sofre penalidade: https://regalgoblins.com/2erules/CT/DD02649.htm . O jogo deixa duas longas sem ponto nenhum.
+- **Escudo:** com 1 ponto, uma pancada de escudo por rodada sem perder a CA; nada contra projétil: https://regalgoblins.com/2erules/CT/DD02646.htm
+- **Crítico pelo tamanho da arma:** quanto maior a arma perto do alvo, pior o crítico; duas categorias acima chega a dano triplo: https://regalgoblins.com/2erules/CT/DD02712.htm
+- **Derrubada:** a lista geral de armas tem uma coluna Knockdown: https://regalgoblins.com/2erules/CT/DD02741.htm . A regra dela deve estar no capítulo 2 (página antes da DD02540), ainda não lida.

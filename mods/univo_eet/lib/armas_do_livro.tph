@@ -135,3 +135,62 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
     END
   END
 BUT_ONLY
+// 5. Encanto menor que o do nome, no acerto, no dano e no texto certos: a Maca +5 (4 no arquivo) e a Longa da Velocidade +1 (0: nao feria quem pede arma magica), e as gemeas do Norte.
+ACTION_FOR_EACH uv_arq IN z0mace96 z0swdl95 uvj618 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_arq%.itm~ BEGIN
+    COPY_EXISTING ~%uv_arq%.itm~ ~override~
+      READ_LONG 0x64 uv_o
+      PATCH_IF LONG_AT 0x60 < SSHORT_AT (uv_o + 0x14) BEGIN WRITE_LONG 0x60 (SSHORT_AT (uv_o + 0x14)) END
+    BUT_ONLY
+  END
+END
+//    A Cimitarra +4 do Icewind Dale 2 (z0swdc96) veio com 1d6; no livro e nas outras dez e 1d8.
+ACTION_IF FILE_EXISTS_IN_GAME ~z0swdc96.itm~ BEGIN
+  COPY_EXISTING ~z0swdc96.itm~ ~override~
+    READ_LONG 0x64 uv_o
+    PATCH_IF BYTE_AT (uv_o + 0x16) = 6 BEGIN
+      WRITE_BYTE (uv_o + 0x16) 8
+      READ_STRREF 0x54 uv_velho
+      INNER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN REPLACE_TEXTUALLY ~\(Dano: *1[dD]\)6~ ~\18~ END
+      SAY_EVALUATED 0x54 ~%uv_novo%~
+    END
+  BUT_ONLY
+END
+// 6. Maca e mangual 1d6+1, martelo 1d4+1 (Player's Handbook, tabela 44): os do Icewind Dale 2 vieram sem o +1 da base (Maca +4 com 1d6+4). O golpe passa a valer base + encanto; encanto = o menor entre o do arquivo e o bonus no acerto (as de Golpe Certo contam como +5 so para ferir).
+//    So a que cai: a arma de monstro fica. Vem depois do 5, que acerta o encanto. Rodar de novo nao soma: a condicao deixa de valer.
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_tipo
+    READ_BYTE 0x31 uv_pericia
+    uv_lados = (uv_tipo = 17 AND uv_pericia = 101) OR (uv_tipo = 23 AND uv_pericia = 100) ? 6 : (uv_tipo = 21 AND uv_pericia = 97 ? 4 : 0)
+    PATCH_IF uv_lados > 0 AND (LONG_AT 0x18 BAND 4) = 4 BEGIN
+      READ_LONG 0x60 uv_encanto
+      READ_LONG 0x64 uv_o
+      READ_SHORT 0x68 uv_n
+      uv_d = 0
+      FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+        uv_h = uv_o + 0x38 * uv_i
+        PATCH_IF (BYTE_AT uv_h = 1 OR BYTE_AT uv_h = 2) AND BYTE_AT (uv_h + 0x18) = 1 AND BYTE_AT (uv_h + 0x16) = uv_lados BEGIN
+          READ_SSHORT (uv_h + 0x14) uv_acerto
+          READ_SSHORT (uv_h + 0x1a) uv_b
+          uv_certo = (uv_acerto < uv_encanto ? uv_acerto : uv_encanto) + 1
+          PATCH_IF uv_b < uv_certo BEGIN
+            WRITE_SHORT (uv_h + 0x1a) uv_certo
+            PATCH_IF uv_d = 0 BEGIN uv_d = uv_certo - uv_b END
+          END
+        END
+      END
+      READ_SLONG 0x54 uv_ref
+      PATCH_IF uv_d > 0 AND uv_ref > 0 BEGIN // so o texto da identificada: o outro descreve a arma comum
+        READ_STRREF 0x54 uv_velho
+        INNER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+          REPLACE_TEXTUALLY ~\(Dano[^:0-9]*: *\)1[dD]\([46]\)\( *[^0-9 +-]\)~ ~\11d0\2\3~ // 1d0 = marca de "sem bonus"
+          REPLACE_TEXTUALLY ~\(Dano[^:0-9]*: *\)1[dD]\([46]\)$~ ~\11d0\2~
+          REPLACE_EVALUATE ~\(Dano[^:0-9]*: *\)1[dD]\([46]\) *\+ *\([0-9]+\)~ BEGIN uv_x = MATCH3 + uv_d END ~%MATCH1%1d%MATCH2%+%uv_x%~
+          REPLACE_TEXTUALLY ~\(Dano[^:0-9]*: *\)1d0\([46]\)~ ~\11d\2+%uv_d%~
+        END
+        PATCH_IF ~%uv_novo%~ STRING_COMPARE ~%uv_velho%~ != 0 BEGIN SAY_EVALUATED 0x54 ~%uv_novo%~ END
+      END
+    END
+  END
+BUT_ONLY

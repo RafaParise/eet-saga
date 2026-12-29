@@ -15,8 +15,9 @@ from lojas_itens import Leitor  # noqa: E402
 from test_gerar_arremesso import COPIA  # noqa: E402
 
 MOD = Path(__file__).resolve().parent.parent / "mods/univo_eet"
-TOCA = ["sper01", "sper02", "slayer", "sper04", "bdhamm03", "ax1h04", "dagg05", "dart01", "bddagg07", "lover", "z0sper95", "uvj691", "sw1h01", "ubswd3a", "amaunat", "uvj596", "tonggf", "uhalb3a", "uhalb1a", "uvj453", "uvj703", "z0halb02", "wa2halb"]
-FICA = ["sw1h04", "bow01", "arow01", "bull01", "halb01", "sw1h07", "bdsemahl", "z1spernp", "staf01", "hamm01", "spermel", "z0cwspea"]
+TOCA = ["sper01", "sper02", "slayer", "sper04", "bdhamm03", "ax1h04", "dagg05", "dart01", "bddagg07", "lover", "z0sper95", "uvj691", "sw1h01", "ubswd3a", "amaunat", "uvj596", "tonggf", "uhalb3a", "uhalb1a", "uvj453", "uvj703", "z0halb02", "wa2halb",
+        "z0mace97", "z0mace91", "z0mace90", "uvj485", "z0flal99", "flailsk", "z0hammsc", "z0mace96", "uvj618", "z0swdl95", "z0swdc96"]
+FICA = ["sw1h04", "bow01", "arow01", "bull01", "halb01", "sw1h07", "bdsemahl", "z1spernp", "staf01", "hamm01", "spermel", "z0cwspea", "blun04", "blun05", "blun12", "blun25", "hamm09", "hamm10", "hamm02", "z5hammva", "zza7ch", "blun02", "kris"]
 
 
 def item(cat, modo, lados=6, bonus=0, tipo=1, encanto=0, prof=98, cai=4):
@@ -67,8 +68,8 @@ def test_componente(tmp_path):
     novo = Leitor(t)
     for n, b in antes.items():
         f = vistos[0][n]
-        texto = "\n".join(novo.txt(struct.unpack_from("<i", f, p)[0]) for p in (0x50, 0x54))
-        assert bool(texto.strip()) == bool("".join(l.txt(struct.unpack_from("<i", b, p)[0]) for p in (0x50, 0x54))), n
+        texto = "\0\n".join(novo.txt(struct.unpack_from("<i", f, p)[0]) for p in (0x50, 0x54))
+        assert bool(texto.strip("\0\n ")) == bool("".join(l.txt(struct.unpack_from("<i", b, p)[0]) for p in (0x50, 0x54))), n
         assert len(f) == len(b) and n in a.EXCECAO or not a.julgar(f, texto), (n, a.julgar(f, texto))
         if n in FICA:
             assert f == b, n
@@ -79,6 +80,20 @@ def test_componente(tmp_path):
     assert [vel(n) for n in ("sw1h01", "ubswd3a", "amaunat", "uvj596")] == [6, 6, 1, 4]
     assert "1d10+1 (perfuração ou corte)" in com("uhalb3a") and "Tipo de Dano: Perfuração/Corte" in com("uvj703") and "Corte/Corte" not in com("uvj453") and "10d4+10 de dano de frio" in com("tonggf")
     assert "1d8+2 (perfuração)" in novo.txt(struct.unpack_from("<i", vistos[0]["sper02"], 0x54)[0])
+
+
+    golpe = lambda n: (o := struct.unpack_from("<I", vistos[0][n], 0x64)[0]) and (vistos[0][n][o + 0x16], struct.unpack_from("<h", vistos[0][n], o + 0x1A)[0])  # noqa: E731
+    assert [golpe(n) for n in ("z0mace97", "z0mace91", "z0mace90", "z0flal99", "flailsk", "z0hammsc", "z0mace96", "z0swdc96")] == [(6, 5), (6, 1), (6, 1), (6, 1), (6, 5), (4, 3), (6, 6), (8, 4)]
+    assert "Dano: 1d8 +4" in com("z0swdc96") and "Dano: 1d6+6" in com("z0mace96")
+    assert "Dano: 1d6+5, +1d4 de dano" in com("flailsk") and "Dano: 1d6+1\n" in com("z0mace91").replace("\r", "") and "1d0" not in com("z0mace91")
+    assert [struct.unpack_from("<I", vistos[0][n], 0x60)[0] for n in ("z0mace96", "uvj618", "z0swdl95", "z0mace91")] == [5, 1, 1, 5]
+
+
+def test_base_e_nome():
+    maca = lambda b, acerto, enc, cai=4: (d := bytearray(item(17, 1, 6, b, 2, enc, 101, cai))) and struct.pack_into("<h", d, 0x72 + 0x14, acerto) or bytes(d)  # noqa: E731
+    assert a.julgar(maca(4, 4, 4)) and a.julgar(maca(0, 0, 5)) and not a.julgar(maca(1, 0, 5)) and not a.julgar(maca(5, 4, 4)) and not a.julgar(maca(0, 0, 0, 0))
+    assert a.julgar(maca(5, 4, 4), "Dano: 1d6 +4") and not a.julgar(maca(5, 4, 4), "Dano: 1d6+5")
+    assert a.encanto_do_nome(maca(6, 5, 4), "Maça +5") and not a.encanto_do_nome(maca(2, 1, 3), "Maça de Rompimento +1") and not a.encanto_do_nome(maca(3, 2, 2), "Adaga +3")
 
 
 def test_na_ordem_da_montagem():

@@ -3,7 +3,7 @@
 
 Seis pessoas batem num ogro que nao morre, cada uma com uma arma. O esperado (quantos dados, faces, bonus) vem do proprio arquivo da arma; o livro contra o arquivo e com armas_do_livro.py.
 Durante a partida a arma perde os requisitos (classe, Forca, nivel), porque a equipe do save e a que ha: aqui se mede o golpe, nao quem pode usar.
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_dado_arma.py COPIA DESTINO [--armas a,b,c...] [--ms 90000] [--so-comparar]     (seis armas por etapa; ~4 min com seis)
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_dado_arma.py COPIA DESTINO [--armas a,b,c...] [--ms 150000] [--so-comparar]     (seis armas por etapa; ~5 min com seis)
 Saida 0 = toda jogada cabe no dado, a media bate e o bonus e o do arquivo; 1 = diferente; 2 = alguma arma com menos de 8 golpes certos.
 """
 import argparse
@@ -50,6 +50,13 @@ def ate_quebrar(log):
             x = cabeca + "UVREF REG " + "//".join(fica)
         sai.append(x)
     return "\n".join(sai)
+
+
+def firme(b):
+    """o item da prova com a marca de magico (0x40 em 0x18), para nao quebrar no meio; o dado e o encanto (0x60) ficam. ate_quebrar continua valendo se quebrar assim mesmo"""
+    b = bytearray(b)
+    b[0x18] |= 0x40
+    return bytes(b)
 
 
 def grupos(armas, n=6):
@@ -106,7 +113,7 @@ def main(argv=None):
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--armas", default=ARMAS)
-    ap.add_argument("--ms", type=int, default=90000)
+    ap.add_argument("--ms", type=int, default=150000)
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     import gerar_magias_iwd2 as gm  # noqa: PLC0415
@@ -123,7 +130,7 @@ def main(argv=None):
         velho = {f: f.read_bytes() if f.exists() else None for f in postos}
         try:
             for f, i in postos.items():
-                f.write_bytes(livre(itens[i]))
+                f.write_bytes(firme(livre(itens[i])))
             m = mc.magias()
             if not mc.mv.jogar(a, {n: m[n] for n in ("UVRVIVE", "UVRABRE")}, *roteiro(mc, gs, a.ms)):
                 return 2
