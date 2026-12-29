@@ -78,7 +78,24 @@ PAUSA = [(3000, "uvLog('pausa') worldScreen:TogglePauseGame(true)"), (6000, "uvL
          (3000, "uvLog('pausa') worldScreen:TogglePauseGame(true)"), (12000, "uvLog('despausa') worldScreen:TogglePauseGame(true)")]
 
 
-def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False, desarmados=False, recruta="", espera=0):
+# --rico: o que nenhuma partida levava ate 29/12 (conferir_universo.py): coisas ganhas num Vale, com carga, e bolsas com conteudo, uma com a equipe e outra com um convidado
+RICO = {"Player2": [("WANDFRE", 5, 4, 3), ("GARROW", 40, 0, 0), ("MOONBOW", 3, 2, 0), ("AURIL", 0, 2, 0), ("BAG02", 0, 0, 0)], '"DYNAHEIR"': [("ULRING", 3, 2, 1), ("BAG03", 0, 0, 0)]}
+BOLSAS = {"BAG02.STO": [("MISC18", 3), ("GVALOR1", 1)], "BAG03.STO": [("AROW03", 20), ("BULL02", 7)]}
+
+
+def base_rica(base, onde, copia):
+    """copia do save-base com as bolsas ja cheias: o conteudo mora no save pelo nome delas"""
+    import shutil
+
+    import provar_saidas  # noqa: F401  poe as ferramentas da EET no caminho
+    shutil.copytree(base, onde)
+    sav, l = vi.pas.arquivo(onde, "baldur.sav"), Leitor(copia)
+    for n, itens in BOLSAS.items():
+        sav.write_bytes(vi.pas.por_no_sav(sav.read_bytes(), n, vi.pas.encher(l.ler(n[:-4].lower(), "sto"), itens)))
+    return onde
+
+
+def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False, desarmados=False, recruta="", espera=0, rico=False):
     base = [x for x in vi.fases(rota) if x[1]]  # a da EET ganhou uma fase vazia em 26/12, 19h13, e as minhas mudaram de número sem aviso
     assert len(base) == 8 and rota["cena"] in base[5][1], "a prova da EET mudou de fases: acertar esta"
     if recruta == "antes":
@@ -89,6 +106,8 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False,
     marca = r.eval_(f'ActionOverride("uvfam2",GiveItemCreate("{MARCA}",Myself,1,0,0))')
     if not familiares:
         marca = ""
+    if rico:
+        marca += " " + " ".join(r.eval_(f'GiveItemCreate("{i}",{q},{x},{y},{z})') for q, its in RICO.items() for i, x, y, z in its)
     if rota["tempo"] == 2:  # a Nalia mora no AR0406 e puxa conversa no meio do feitiço; com a equipe cheia, o jogo para na tela de quem sai (esc2-volta-c, 26/12)
         marca += " " + r.eval_('ActionOverride("nalia",DestroySelf())')
     if mochila and rota["tempo"] == 1:  # pela conversa dele
@@ -352,6 +371,7 @@ def main(argv=None):
     ap.add_argument("--passagem", action="store_true", help="com o passagem_so_com_a_equipe.tph")
     ap.add_argument("--cenas", action="store_true", help="com o cenas_sem_brecha.tph")
     ap.add_argument("--limpa", action="store_true", help="comeca a cena da volta como o jogo: ClearAllActions antes. Sem isso, com familiares e sem convidados, a volta parou na taverna (c2 e c2b, 27/12)")
+    ap.add_argument("--rico", action="store_true", help="a equipe e um convidado levam coisas dos Vales com carga e bolsas cheias; conferir com conferir_universo.py")
     ap.add_argument("--morto", action="store_true", help="o protagonista morre no Vale, logo antes da cena da volta (29/12)")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
@@ -378,7 +398,12 @@ def main(argv=None):
         try:
             for n, b in troca.items():
                 onde[n].write_bytes(b)
-            texto = lua(rota, a.mochila, a.tranca, recruta=a.recruta, espera=a.espera, **com)
+            if a.rico:
+                import shutil
+                pasta = Path.home() / ".cache" / f"uv-base-rica-{a.copia.name}"
+                shutil.rmtree(pasta, ignore_errors=True)
+                a.base = base_rica(a.base, pasta, a.copia)
+            texto = lua(rota, a.mochila, a.tranca, recruta=a.recruta, espera=a.espera, **({"rico": True} if a.rico else {}), **com)
             if a.sozinha:
                 texto = texto.replace("sozinha em 5 s') " + FALA_COM_KIVAN, "sozinha em 5 s')")
             if a.limpa:
@@ -435,6 +460,10 @@ def main(argv=None):
     if a.recruta == "volta":
         ruim += recrutou(linha_do_kivan(a.destino, rota["de"]))
     ruim += ["Lua: " + x for x in re.findall(r"UVREF ERRO (.*)", log)]
+    if a.rico:  # cargas, bolsas, diario e feitos: o que a conta por nome nao ve
+        import conferir_universo
+        if (s := conferir_universo.main([str(a.destino)])):
+            ruim.append("SEM PROVA: conferir_universo" if s == 2 else "algo mudou na viagem (linhas acima, conferir_universo)")
     print(*ruim or ["todos os que saíram com a equipe foram e voltaram, com a vida e os itens"], sep="\n")
     return 2 if any(x.startswith("SEM PROVA") for x in ruim) else int(bool(ruim))
 

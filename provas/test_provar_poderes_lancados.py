@@ -187,3 +187,39 @@ def test_condicoes_de_vida_estado_e_a_negacao_do_ou():
     assert j.vale(5, 260, forte) and not j.vale(5, 260, fraco) and j.leu_vida
     assert j.vale(6, 9, forte) and not j.vale(6, 1, forte)  # nem morto-vivo nem acima do nivel n
     assert j.vale(7, 0, forte) is False and j.vale(8, 0, forte) is False and j.vale(8, 0, t.pessoas(10)["a"])
+
+
+def test_cura_so_vale_com_o_mal_e_com_controle():
+    j = jogo(uvim01_spl=spl((1, [fx(161, dur=0)]), alvo=1))
+    q, _, _ = t.esperado(j, "uvim01", 1, t.pessoas(1), alvo="b")
+    c = {"spl": "uvim01", "quer": q, "vida": dict.fromkeys("abcde", 300), "gasta": False, "mal": {24}}
+    doente, sao = cre(300, (24, 0, 0, 9, 0, "")), cre(300)
+    s = lambda b, z: [(0, {"a": sao, "b": b, "c": z})] * 4  # noqa: E731
+    assert t.julgar(c, s(sao, doente)) == ([], [], 1)
+    assert "continua com o efeito 24" in t.julgar(c, s(doente, doente))[0][0]
+    assert t.julgar(c, s(sao, sao))[2] == 0  # ninguem tinha o mal: nao prova nada
+
+
+def test_magia_gasta_volta_so_para_quem_usou_o_poder():
+    molde = bytearray(cre(300))
+    struct.pack_into("<II", molde, 0x2A8, len(molde), 2)
+    molde += struct.pack("<4HII", 0, 0, 0, 0, 0, 0) + struct.pack("<4HII", 0, 0, 0, 1, 0, 0)
+    gasta = t.com_magia_gasta(molde, 1)
+    assert t.magias(gasta) == [0] and struct.unpack_from("<4HII", gasta, len(molde) - 16) == (0, 1, 1, 1, 0, 1)
+    pronta = gasta[:-4] + b"\x01\0\0\0"
+    c = caso(jogo(uvmg01_spl=spl((1, [fx(261, 1, dur=0)]))), "uvmg01")
+    s = lambda a, b: [(0, {"a": a, "b": b, "c": cre(300)})] * 4  # noqa: E731
+    assert t.julgar(c, s(pronta, gasta)) == ([], [], 1) and t.julgar(c, s(gasta, gasta))[0] == ["a magia gasta nao voltou"]
+    assert t.julgar(c, s(pronta, pronta))[1:] == (["a: magia gasta que volta nao medida"], 0)
+
+
+def test_teleporte_e_chamado_pelos_lugares():
+    j = jogo(uvmo03_spl=spl((1, [fx(124, dur=1, tempo=4, alvo=1)])), uvbm01_spl=spl((1, [fx(67, res="uvurso")])))
+    s = [(0, dict.fromkeys("abc", cre(300)))] * 4
+    pulo, chama = caso(j, "uvmo03", alvo="d"), caso(j, "uvbm01")
+    onde = [("VZA00", "uvza00", 700, 500), ("VZD00", "uvzd00", 720, 510), ("VURSO", "urso", 600, 500), ("ATCH", "none", 710, 500)]
+    for c in (pulo, chama):
+        t.anotar(c, 0, onde, {"ATCH"})
+        assert t.julgar(c, s) == ([], [], 1)
+        t.anotar(c, 0, [onde[0], ("VZD00", "uvzd00", 60, 510), onde[3]], {"ATCH"})
+    assert t.julgar(pulo, s)[0] == ["nao foi para o lugar escolhido"] and t.julgar(chama, s)[0] == ["ninguem atendeu ao chamado"]

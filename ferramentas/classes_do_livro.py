@@ -40,8 +40,9 @@ AREAS = {"UVMA30": ("invis10", {0x200: 0xC0, 0x204: 510, 0x206: 510, 0x21A: 0}),
 ESTADOS = {n: f"UV_DRAGAO_{x}" for n, x in enumerate(("ACIDO_LINHA", "RAIO_LINHA", "ACIDO_CONE", "FOGO_CONE", "FRIO_CONE", "FOGO_LINHA"), 211)}  # splstate livres no jogo: a cor do discipulo de dragao
 KIT_DESVAIRADO = 0x80000000 - (1 << 32)  # como o motor guarda: com sinal
 ESTADOS.update({218: "UV_FRACO1", 219: "UV_FRACO2", 220: "UV_FRACO3", 221: "UV_FRACO4"})
+ESTADOS.update({222: "UV_ESCULPE_DADO", 223: "UV_ESCULPE_TEMPO", 224: "UV_ANIMAL_FORTE", 225: "UV_TOTEM_URSO", 226: "UV_TOTEM_LOBO", 227: "UV_TOTEM_LEAO", 228: "UV_TOTEM_COBRA", 229: "UV_MESTRE_CACA", 230: "UV_FERA"})
 ESTADOS[217] = "UV_LIVRO"  # quem entrou na equipe ja no nivel e recebeu os poderes dos niveis passados
-LINHAS = {"NIVEL2>n": ("UVNIVEL2>n", "68", "-1", "3"), "NIVEL3>n": ("UVNIVEL3>n", "69", "-1", "3"), "NIVEL=n": ("UVNIVEL=n", "34", "-1", "1"), "NIVEL>n": ("UVNIVEL>n", "34", "-1", "3"), "NIVEL<=n": ("UVNIVEL<=n", "34", "-1", "0")}  # splprot: stat 34 = LEVEL
+LINHAS = {"VISIVEL": ("UVVISIVEL", "0x111", "16", "9"), "PREDILETO=n": ("UVPREDILETO=n", "49", "-1", "1"), "NIVEL2>n": ("UVNIVEL2>n", "68", "-1", "3"), "NIVEL3>n": ("UVNIVEL3>n", "69", "-1", "3"), "NIVEL=n": ("UVNIVEL=n", "34", "-1", "1"), "NIVEL>n": ("UVNIVEL>n", "34", "-1", "3"), "NIVEL<=n": ("UVNIVEL<=n", "34", "-1", "0")}  # splprot: stat 34 = LEVEL
 # em que nivel da ficha esta a classe do kit: {classe do kit: {classe da pessoa: 1, 2 ou 3}} (a ordem da ficha e a do nome em CLASS.IDS)
 LUGAR = {1: {1: 1, 7: 2, 10: 2, 13: 1, 14: 2, 17: 2}, 2: {x: 1 for x in (2, 7, 8, 9, 10, 16, 17)}, 3: {3: 1, 8: 2, 14: 1, 15: 1, 17: 3, 18: 1}, 4: {4: 1, 9: 2, 10: 3, 13: 2, 15: 2}, 11: {11: 1, 16: 2}, 12: {12: 1, 18: 2}}
 RECRUTAS = "uvlv00"
@@ -67,6 +68,7 @@ class Montagem:
         self.vivas = []
         self.portas = {}  # {feitico que so pergunta quem e: o que ele entrega}
         self.refs = {}  # {opcao: a magia que empresta nome e descricao}
+        self.titulos = {}  # {(kit, titulo): feitico}, para um poder usar o de outro
         self.cantos = []  # (cancao do jogo, feitico que ela passa a levar)
         self.dao_uso = set()  # celulas AP_ que dao um uso de poder nato: cada vez conta
         self.eff, self.feitos, self.outros = {}, {}, {}  # outros: {nome.itm ou nome.cre: (bytes, nome na tela)}
@@ -112,10 +114,12 @@ class Montagem:
             return self.efeitos_de(e.op, e.dur)
         if e.res in ("**", "-"):
             return [y for r in (irmaos if e.res == "**" else antes) for y in self.efeito(e._replace(res=r), eu, irmaos, antes, base)]
+        if isinstance(e.res, str) and e.res[:1] == "@" and len(e.res) > 8:  # "@Titulo": o feitico de outro poder do mesmo kit (o "@" * 8 e o nome por preencher)
+            e = e._replace(res=self.titulos[self.atual.kit, e.res[1:]])
         res = eu if e.res == "*" else base if e.res == "^" else e.res if isinstance(e.res, str) else self.chamado(e.res, eu, base, e.op, e.op == 232 and e.p1 > 0)
         p2 = self.prot[LINHAS.get(e.p2, (e.p2,))[0]] if isinstance(e.p2, str) else e.p2
         b = bytearray(48)
-        tempo = 9 if e.dur is None else 4 if e.dur == pl.FICA else 0 if e.dur else 1
+        tempo = 9 if e.dur is None else 4 if e.dur == pl.FICA or isinstance(e.dur, pl.Depois) else 0 if e.dur else 1
         struct.pack_into("<HBBiiBBi", b, 0, e.op, e.alvo, 0, e.p1, p2, tempo, e.mr, max(0, e.dur or 0))
         b[18:20] = e.prob if isinstance(e.prob, tuple) else (e.prob, 0)
         b[20:28] = res.upper().encode().ljust(8, b"\0")
@@ -212,7 +216,14 @@ class Montagem:
             struct.pack_into("<H", x, 0x24, 100)
             struct.pack_into("<II", b, 0x2C4, len(b), n + 1)
             b += b[o:o + 264 * n] + x
-        if r.servo:
+        if r.servo == "parado":
+            i = struct.unpack_from("<I", b, 0x2B8)[0]
+            b[i:i + 80] = b"\xff" * 76 + bytes(4)  # nada nas maos; a arma dada vai no lugar da primeira
+            struct.pack_into("<I", b, 0x2C0, 0)
+            struct.pack_into("<I", b, 0x2C8, 0)
+            b[0x248:0x270] = b"".join(x.ljust(8, b"\0") for x in (b"None",) * 5)
+            b[0x2CC:0x2D4] = bytes(8)
+        elif r.servo:
             b[0x248:0x270] = b"".join(x.ljust(8, b"\0") for x in (b"None", b"None", b"None", b"None", b"BDSUM00"))
         if r.arma:  # bicho sem garra no jogo: a primeira arma dele
             o, n, s = struct.unpack_from("<I", b, 0x2BC)[0], struct.unpack_from("<I", b, 0x2C0)[0], struct.unpack_from("<I", b, 0x2B8)[0]
@@ -349,7 +360,20 @@ class Montagem:
     def poder(self, i, p):
         base = eu = f"uv{CODIGO[p.kit].lower()}{i:02d}"
         self.atual = p
-        if p.jeito == "texto":
+        self.titulos[p.kit, p.titulo] = eu
+        if p.jeito == "texto" or p.jeito == "biblioteca" and not p.forma:
+            return
+        if p.jeito == "biblioteca":
+            self.feitico(eu, base, p.forma, p)
+            return
+        if p.jeito == "formas":
+            ef, tabela = pl.ef, self.l.ler(tabelas(self.l)[p.kit][0], "2da").decode("latin1")
+            mais = [ef(324, min(p.niveis) - 1, "NIVEL<=n", 0, "*"), *p.forma]
+            s = self.sub([ef(326, PURAS[p.kit][1], "CLASS=n", 0, [ef(326, k, "STAT(KIT)=n", 0, mais) for k in (0, 0x4000)])], base)
+            for n in sorted({x.lower() for x in re.findall(r"GA_(\w+)", tabela)}):
+                b = self.l.ler(n, "spl")
+                if len(b) > 0x99 and any(e[:2] == b"\x6f\0" or e[:2] == b"\x87\0" for e in so_efeitos(b)):  # 111 e 135: a arma da forma e a mudanca de corpo
+                    self.cantos.append((n, s, 0))
             return
         if p.jeito == "estado":  # um poder nato por estado: a tabela pergunta qual a pessoa tem
             portas = []
@@ -382,7 +406,7 @@ class Montagem:
             self.linha(p.kit, {n: [g] for n in p.niveis})
             return
         if p.jeito == "usos":
-            self.linha(p.kit, {n: ["GA_" + p.forma.upper()] for n in p.niveis})
+            self.linha(p.kit, {n: ["GA_" + (self.titulos[p.forma] if isinstance(p.forma, tuple) else p.forma).upper()] for n in p.niveis})
             return
         if p.jeito == "sempre":
             self.poder_sempre(base, p)
@@ -399,8 +423,8 @@ class Montagem:
                 for s, (_, forma, *mais) in zip(nomes, ops):
                     self.feitico(s, base, forma, p._replace(**(mais[0] if mais else {})), todos)
             for k, (_, nomes) in enumerate(listas):
-                self.menus[base + "_" + "xyz"[k]] = nomes
-            self.feitico(eu, base, lambda n: [pl.ef(214, 0, 0, 0, base + "_" + "xyz"[max(k for k, (de, _) in enumerate(listas) if n >= de or not k)], alvo=1), *volta],
+                self.menus[base + "_" + "xyz0123456"[k]] = nomes
+            self.feitico(eu, base, lambda n: [pl.ef(214, 0, 0, 0, base + "_" + "xyz0123456"[max(k for k, (de, _) in enumerate(listas) if n >= de or not k)], alvo=1), *volta],
                          p._replace(projetil=1, hostil=False), alvo=pl.SI)
         else:
             self.feitico(eu, base, p.forma if isinstance(p.forma, str) else lambda n: [*p.forma(n), *volta], p)
@@ -534,6 +558,16 @@ def quem_a_vista(l):
     return "".join("{} {} {}\n".format(*(kits[k] if k not in PURAS else (PURAS[k][1], 0)), n) for k, n in pl.A_VISTA)
 
 
+def quem_na_biblioteca(m):
+    """uvpoder.txt: regra, classe, numero do kit, nivel, em qual dos tres niveis da ficha esta a classe, e a magia que a regra lanca"""
+    kits = {w[1]: (int(w[8]), int(w[9], 0) & ~0x4000) for w in (x.split() for x in m.l.ler("kitlist", "2da").decode("latin1").splitlines()[3:]) if len(w) > 9 and w[8].isdigit()}
+    out = []
+    for regra, kit, nivel, titulo in pl.BIBLIOTECA:
+        classe, numero = (PURAS[kit][1], 0) if kit in PURAS else kits[kit]
+        out += [f"{regra} {c} {numero} {nivel} {lugar} {m.titulos[kit, titulo].upper() if titulo else '-'}\n" for c, lugar in LUGAR.get(classe, {classe: 1}).items()]
+    return "".join(out)
+
+
 def fichas():
     return json.loads((RAIZ / "docs/fichas-classes.json").read_text(encoding="utf-8"))["classes"]
 
@@ -590,7 +624,7 @@ def tph(m, l, pasta):
         out.append(x)
     for n, (_, nome) in m.outros.items():
         out.append(f"COPY ~{pasta}/{n}~ ~override~" + (f"\n  SAY NAME1 ~{nome}~" + ("\n  SAY NAME2" if n.endswith("cre") else "\n  SAY NAME2") + f" ~{nome}~" if nome else ""))
-    out.append(f"COPY ~{pasta}/uvavista.txt~ ~override~")
+    out += [f"COPY ~{pasta}/{x}.txt~ ~override~" for x in ("uvavista", "uvpoder")]
     out += [f"COPY_EXISTING ~{musica}.spl~ ~override~\n  LPF ADD_SPELL_EFFECT INT_VAR opcode = 326 target = 2 parameter1 = 0 parameter2 = {quem} timing = 1 resist_dispel = 2 probability1 = 100 STR_VAR resource = EVAL ~{eu.upper()}~ END" for musica, eu, quem in m.cantos]
     out.append(f"""ACTION_FOR_EACH uv_s IN ~baldur~ ~baldur25~ ~bdbaldur~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_s%.bcs~ BEGIN EXTEND_TOP ~%uv_s%.bcs~ ~{pasta}/recrutas.baf~ END
@@ -638,6 +672,7 @@ def gravar(jogo, destino):
     for n, irmaos in m.menus.items():
         (destino / f"{n}.2da").write_text("2DA V1.0\n****\n ResRef Type\n" + "".join(f"{i} {s.upper()} 3\n" for i, s in enumerate(irmaos)), encoding="ascii")
     (destino / "uvavista.txt").write_text(quem_a_vista(l), encoding="ascii")
+    (destino / "uvpoder.txt").write_text(quem_na_biblioteca(m), encoding="ascii")
     (destino / "recrutas.baf").write_text(ROTEIRO, encoding="ascii")
     (destino / "poe.tph").write_text(tph(m, l, "univo_eet/classes"), encoding="utf-8")
     return m
@@ -673,9 +708,10 @@ def conferir(l):
         if len(no) < 0x72 or limpos(no) != limpos(b):
             ruim.append(f"{n}.spl: falta ou e outro")
     ruim += [f"{musica}: a magia nao leva {eu}" for musica, eu, _ in m.cantos if not all(any(e[20:28].split(b"\0")[0].lower() == eu.encode() for e in h) for h in por_cabeca(l.ler(musica, "spl")))]
-    v = l.over.get("uvavista.txt")
-    if not v or v.read_text(encoding="ascii") != quem_a_vista(l):
-        ruim.append("uvavista.txt: falta ou e outro")
+    for arq, certo in (("uvavista.txt", quem_a_vista(l)), ("uvpoder.txt", quem_na_biblioteca(m))):
+        v = l.over.get(arq)
+        if not v or v.read_text(encoding="ascii") != certo:
+            ruim.append(f"{arq}: falta ou e outro")
     ruim += [f"{n}.eff: falta ou e outro" for n, b in m.eff.items() if l.ler(n, "eff") != b]
     ruim += [f"{n}: falta ou e outro" for n, (b, _) in m.outros.items() if l.ler(*n.split("."))[0x20:] != b[0x20:]]
     return ruim

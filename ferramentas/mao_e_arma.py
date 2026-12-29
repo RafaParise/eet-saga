@@ -4,6 +4,8 @@
 O cabo sai da IMAGEM, é estimativa: o meio da pele (cores 40 a 51 da paleta) que a arma toca no corpo de REFERÊNCIA do conjunto (WQL no humano,
 WQN na humana, WQM no elfo, WQS no anão). Duas contas, por quadro, em volta do ponto do pé:
   ARMA  o quadro da arma saiu do lugar: canto dele contra o canto do quadro de origem na escala da raça (só raça nova, tabela RACAS do gerar_corpos.py)
+        O malho (2080) nao e copia na escala: cada corpo tem o seu, redesenhado da alabarda (HB) dele, com cabeca nova e cabo curto; o canto muda de proposito. Nele se mede
+        a haste: cada ponto dela contra a alabarda do mesmo corpo, no mesmo quadro (29/12: 57 acusados pelo canto, 0 pontos de desvio na haste, em 19 conjuntos)
   MÃO   do cabo, na escala da raça, ao ponto mais perto do corpo medido: acusa arma solta no ar
 Uso: python3 mao_e_arma.py JOGO [--ferramentas PASTA] [--so ZOM,CDF] [--limite 3] [--parte 10] [--originais PASTA...] [--motivos JSON] [--json SAIDA] [--md SAIDA] [--processos 2]
   --limite   pontos, na escala do humano (o meio-ogro ganha mais, o kobold menos); --parte  % dos quadros medidos acima do limite que reprova o movimento
@@ -37,6 +39,7 @@ GOLPES = {**dict.fromkeys(("A1", "A3", "A5"), (("S1", ""),)), **dict.fromkeys(("
           **dict.fromkeys(("A7", "A8", "A9"), (("S1", ""), ("S1", "O"))), "SA": (("BW", ""),), "SX": (("CB", ""),), "SS": (("SL", ""),),
           **dict.fromkeys(("G1", *(f"G1{i}" for i in range(1, 10))), (("S1", ""), ("S2", "")))}
 TOQUE, LONGE = 1.5, 99.0
+MALHO, FONTE, HASTE = "UVMAL0", "HB", (52, 64)  # o item do malho, a arma de que ele foi desenhado e as cores do cabo (faixa 4)
 
 
 def pontos(q, de, ate=256):
@@ -96,6 +99,14 @@ def saiu(nova, origem, sx, sy):
     return float(max(abs(n - o * s) for n, o, s in zip(nova, origem, (sx, sy, sx, sy))))
 
 
+def haste_fora(nova, fonte):
+    """quanto a haste da arma redesenhada sai de cima da arma de que ela foi feita; None = o quadro nao mostra a haste ou a fonte"""
+    a, b = pontos(nova, *HASTE), pontos(fonte, 2)
+    if len(a) < 4 or len(b) < 4:
+        return None
+    return float(np.sqrt(((a[:, None] - b[None]) ** 2).sum(2).min(1)).max())
+
+
 def pares(*bams):
     """(ciclo, posição, quadro de cada um) dos quadros que todos têm; e quantos do primeiro ficaram sem par"""
     out, sem = [], 0
@@ -115,7 +126,8 @@ def resumo(ds, limite, sem):
 class Medidor:
     """le(nome) -> (quadros, ciclos) ou None; cantos(nome) -> (retângulos, ciclos) ou None; racas = {conjunto novo: (conjunto de origem, sx, sy)}"""
 
-    def __init__(self, le, racas, limite=3.0, cantos=None):
+    def __init__(self, le, racas, limite=3.0, cantos=None, malho=None):
+        self.malho = malho
         self.le, self.racas, self.limite, self.memo = le, racas, limite, {}
         self.cantos = cantos or (lambda n: (b := le(n)) and ([moldura(q) for q in b[0]], b[1]))
 
@@ -162,6 +174,13 @@ class Medidor:
         out = []
         for mov in sorted({m for m in GOLPES if m == "G1" or not m.startswith("G1")} | {"OA7", "OA8", "OA9"}):
             a, b = self.cantos(f"{alt}{letras}{mov}"), self.cantos(f"{de}{letras}{mov}")
+            if letras == self.malho and a:  # sem arquivo, segue a regra das outras: e falta
+                a, b = self.le(f"{alt}{letras}{mov}"), self.le(f"{alt}{FONTE}{mov}")
+                if b:
+                    ps, sem = pares(b, a)
+                    if r := resumo([d for _, _, q, n in ps if (d := haste_fora(n, q)) is not None], 2.0, sem):
+                        out.append(("ARMA", alt, mov, letras, r))
+                    continue
             if not b:
                 continue
             if not a:
@@ -236,7 +255,7 @@ def _abre(jogo, ferramentas, limite, cabos=None):
     global _M
     sys.dont_write_bytecode = True
     sys.path[:0] = [str(ferramentas)]
-    from cobertura_bonecos import BAM, Jogo  # guarda o índice dos BIF na memória
+    from cobertura_bonecos import BAM, ITM, Jogo  # guarda o índice dos BIF na memória
     from gerar_corpos import RACAS, le_quadros
     j, memo = Jogo(jogo, ferramentas), collections.OrderedDict()
 
@@ -255,7 +274,7 @@ def _abre(jogo, ferramentas, limite, cabos=None):
             return molduras(j.pega(n, BAM))
         except KeyError:
             return None
-    _M = Medidor(le, {r[4]: (r[3], r[5], r[6]) for r in RACAS.values()}, limite, cantos)
+    _M = Medidor(le, {r[4]: (r[3], r[5], r[6]) for r in RACAS.values()}, limite, cantos, j.pega(MALHO, ITM)[0x22:0x24].decode("latin1") if MALHO in j.nomes(ITM) else None)
     _M.memo.update(cabos or {})
 
 

@@ -208,7 +208,7 @@ def portas(g, pasta):
 def ganho(acoes):
     """(experiencia por pessoa, ouro, itens) de um texto de acoes. Experiencia da equipe vale um sexto por pessoa; AddXP2DA (tabela por dificuldade) nao entra"""
     xp = sum(int(x) / 6 for x in re.findall(r"AddexperienceParty\((\d+)\)", acoes, re.I)) + max([int(x) for x in re.findall(r"AddXPObject\([^,()]*,(\d+)\)", acoes, re.I)] or [0])
-    ouro = sum(int(x) for x in re.findall(r"Give(?:PartyGold|GoldForce|PartyGoldGlobal)\((\d+)\)", acoes, re.I))
+    ouro = sum(int(x) for x in re.findall(r"Give(?:PartyGold|GoldForce|PartyGoldGlobal)\((\d+)\)", acoes, re.I) if int(x) < 10**6)  # um milhao (lena, zhurlo) = tudo o que a pessoa tiver no bolso
     return round(xp), ouro, tuple(re.findall(r'GiveItem(?:Create)?\("([^"]+)"', acoes, re.I))
 
 

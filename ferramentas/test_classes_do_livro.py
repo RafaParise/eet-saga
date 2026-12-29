@@ -19,7 +19,7 @@ def test_todo_poder_tem_ficha_e_o_mesmo_nivel():
     f = c.fichas()
     for p in pl.PODERES:
         x = next((q for q in f[p.kit]["poderes"] if q["nome"] == p.nome), None) or next(q for q in f["DIVINER"]["poderes"] if q["nome"] == p.nome)
-        assert x["nivel"] == min(p.niveis) or p.troca and p.troca[1] or p.titulo.startswith(("Domínio, ", "Inimigo predileto do nível ")), (p.kit, p.nome)
+        assert x["nivel"] == min(min(q.niveis) for q in pl.PODERES if (q.kit, q.nome) == (p.kit, p.nome)) or p.troca and p.troca[1], (p.kit, p.nome)
         assert c.regra(f, p.kit, p.nome) and "~" not in x["regra"] and "%" not in x["regra"].replace("% ", "").replace("%;", "").replace("%.", "").replace("%,", "")
     assert len({(p.kit, p.nome, p.titulo, p.jeito) for p in pl.PODERES}) == len(pl.PODERES)
 
@@ -154,3 +154,12 @@ def test_quem_entra_no_nivel_recebe_o_que_a_tabela_daria():
     # guerreiro/mago nao recebe os do guerreiro puro; o clerigo/ilusionista recebe os do ilusionista pelo segundo nivel
     assert recebe(m, l, 0x4000, 7, (9, 9, 0))[:2] == ({}, [])
     assert sum(recebe(m, l, 0x400, 14, (1, 8, 0))[0].values()) > sum(recebe(m, l, 0x400, 14, (8, 1, 0))[0].values()) > 0
+
+
+@PRECISA
+def test_esculturas_oferecem_o_que_tem_o_que_mudar():
+    """29/12: a lista da duracao lia o byte da resistencia no lugar do modo de tempo, e o Escudo ficava de fora"""
+    m = c.montar(Leitor(COPIA))
+    tem = {(int.from_bytes(e[8:12], "little"), e[20:28].split(b"\0")[0].decode()) for n, (b, _) in m.spl.items() if n.startswith("uvmg") for e in c.so_efeitos(b) if e[:2] == b"\x48\x01"}
+    assert {(222, "SPWI112"), (222, "SPWI304"), (223, "SPWI114"), (223, "SPWI408")} <= tem
+    assert (222, "SPWI114") not in tem and (223, "SPWI304") not in tem

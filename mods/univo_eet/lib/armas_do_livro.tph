@@ -58,6 +58,7 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
                 PATCH_IF uv_livro = 3 BEGIN TEXT_SPRINT uv_nome ~Corte~ TEXT_SPRINT uv_min ~corte~ END
                 REPLACE_TEXTUALLY ~\(Tipo de [Dd]ano[^:]*: *\)[Pp]rojétil\( (\([Ee]smagamento\|[Cc]orte\|[Pp]erfuração\))\)?~ ~\1%uv_nome%~
                 REPLACE_TEXTUALLY ~\(Dano[^:]*: *[0-9][^(]*\)(projétil)~ ~\1(%uv_min%)~
+                REPLACE_TEXTUALLY ~pontos de dano de projétil~ ~pontos de dano de %uv_min%~ // a frase das Lâminas de Energia (eneblade, dw#eneb)
               END
             END
             PATCH_IF ~%uv_novo%~ STRING_COMPARE ~%uv_velho%~ != 0 BEGIN SAY_EVALUATED uv_campo ~%uv_novo%~ END

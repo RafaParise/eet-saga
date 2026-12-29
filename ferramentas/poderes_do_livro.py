@@ -19,12 +19,19 @@ Area = namedtuple("Area", "projetil hostil efs")
 # arma feita de outra do jogo: encanto, dado, efeitos a mais no golpe e enquanto esta na mao; so=True tira os de fabrica (a mudanca de corpo)
 Arma = namedtuple("Arma", "base encanto dado golpe mao so nome soma", defaults=(None, (), (), False, None, None))
 # bicho feito de outro do jogo ("@nome" = o que o .eff chama): vida, niveis a mais, armadura melhor, acerto, dano, ataques e atributos
-Bicho = namedtuple("Bicho", "base nome vida niveis ca acerto dano ataques forca destreza arma servo", defaults=(None, 0, 0, 0, 0, 0, 0, 0, 0, None, False))  # servo: com o roteiro de quem e chamado, no lugar do de inimigo
+Bicho = namedtuple("Bicho", "base nome vida niveis ca acerto dano ataques forca destreza arma servo", defaults=(None, 0, 0, 0, 0, 0, 0, 0, 0, None, False))  # servo: com o roteiro de quem e chamado, no lugar do de inimigo; "parado" = sem roteiro, sem fala e so com a arma dada
 Escolha = namedtuple("Escolha", "opcoes")  # outra janela de escolha, aberta por uma opcao: ((titulo, forma), ...); fazer fora do lambda, para ser sempre a mesma
 Copia = namedtuple("Copia", "magia")  # a magia do jogo como poder nato, com o nome e a descricao dela
 Eff = namedtuple("Eff", "op p1 p2 esp p3 p4")  # efeito V2 inteiro, para o que so ele diz (o 345 por tipo de arma); entra pelo 177
 FICA = -1  # na hora, e so sai se outro tirar (111 e 112: tempo 4, como as formas do jogo)
 PODERES = []
+BIBLIOTECA = []  # (regra, kit, nivel, titulo do poder que da a magia ou ""): o que so a pericias.so faz, pela uvpoder.txt
+
+
+class Depois(int):
+    """segundos ate o efeito acontecer, e ai ele fica (tempo 4)"""
+
+
 A_VISTA = []  # (kit, nivel)
 SI, ALIADO, INIMIGO, PONTO = 5, 1, 1, 4  # o "alvo" da forma do feitico: 5 = quem lanca, 1 = criatura, 4 = ponto
 AREA_ALIADOS_9M, AREA_INIMIGOS_9M, AREA_ALIADOS_3M, AREA_INIMIGOS_3M = "UVMA30", "UVMI30", 342, "UVPLAUR"
@@ -93,6 +100,19 @@ def a_vista(kit, nome, nivel):
     """esconde-se com inimigo olhando: quem age e a biblioteca pericias.so, pela tabela uvavista.txt que o componente escreve"""
     A_VISTA.append((kit, nivel))
     junto(kit, nome, nivel)
+
+
+def biblioteca(kit, nome, nivel, regra, efs=None):
+    """quem age e a pericias.so (regras no alto do pericias.c); efs = a magia que ela lanca em quem levou o golpe"""
+    PODERES.append(Poder(kit, nome, "biblioteca", [nivel], efs, INIMIGO, 1000, 1, False, "SPPR101", 0, None, nome, False))
+    if efs:
+        PODERES[-1] = PODERES[-1]._replace(titulo=f"{nome} {nivel}")
+    BIBLIOTECA.append((regra, kit, nivel, PODERES[-1].titulo if efs else ""))
+
+
+def formas(kit, nome, nivel, efs):
+    """efeitos a mais em cada mudanca de forma que o jogo da ao kit, do nivel em diante"""
+    PODERES.append(Poder(kit, nome, "formas", [nivel], efs, SI, 1, 1, False, "SPPR101", 0, None, nome, False))
 
 
 def aura(projetil, hostil, efs, dur=None):
@@ -188,7 +208,9 @@ dado("TRANSMUTER", "Mudar de forma", [8], "SPWI416", icone="SPWI416")
 sempre("TRANSMUTER", "Corpo que não muda", {11: [ef(346, 1, 0, esp=8)]})
 
 # ---- druidas e patrulheiros
-dado("TOTEMIC_DRUID", "Aura do espírito", [2], lambda n: [ef(321, res="*", dur=0), ef(18, 5 + n, 0, TURNO)], projetil=AREA_ALIADOS_9M, icone="SPPR101")
+# o animal chamado entra na conta uma vez, pelo estado; so quem foi chamado, e so animal
+SO_CHAMADO = [ef(324, 0, "NOT_SUMMONED_CREATURE", 0, "*"), ef(324, 0, "GENERAL!=ANIMAL", 0, "*")]
+dado("TOTEMIC_DRUID", "Aura do espírito", [2], lambda n: [ef(321, res="*", dur=0), ef(18, 5 + n, 0, TURNO), *([aura(AREA_ALIADOS_VISTA, False, [*SO_CHAMADO, ef(17, n // 2, 0, 0)], TURNO)._replace(alvo=1)] if n >= 10 else [])], projetil=AREA_ALIADOS_9M, icone="SPPR101")
 dado("BEAST_FRIEND", "Recuperação natural", [2], lambda n: [ef(261, faixa(n, (1, 1), (3, 2), (5, 3), (7, 4), (9, 5), (11, 6)), 1, 0)], icone="SPPR103", vel=9)
 sempre("BEAST_FRIEND", "Passo da terra", {6: imune(154, 157, 158)})
 sempre("BEAST_FRIEND", "Proteção da natureza", {10: imune(25, 78)})
@@ -412,7 +434,7 @@ por_estado("DRAGON_DISCIPLE", "Garras e mordida", [7], {e: ("Garras de dragão",
 junto("DRAGON_DISCIPLE", "Garras do elemento", 11)
 
 # ---- metamorfo: as armas das duas formas, uma por degrau
-LOBO = lambda base, n: Arma(base, faixa(n, (1, 2), (9, 3), (11, 4)), None, ((ef(12, 0, CORTE, 0, dado=(1, faixa(n, (1, 6), (8, 8), (12, 10)))),) if n >= 4 else ()), ((ef(18, min(60, 5 * n)),) if n >= 2 else ()))  # noqa: E731
+LOBO = lambda base, n: Arma(base, faixa(n, (1, 2), (9, 3), (11, 4)), None, ((ef(12, 0, CORTE, 0, dado=(1, faixa(n, (1, 6), (8, 8), (12, 10)))),) if n >= 4 else ()), ((ef(18, min(60, 5 * n)), ef(328, 0, 230, esp=1)) if n >= 2 else ()))  # noqa: E731
 dado("SHAPESHIFTER", "Vida da fera", [1, 3, 5, 7, 9, 11], lambda n: [ef("=SPCL643", 111), ef(111, 1, 0, FICA, LOBO("CDBRBRP", n), alvo=1)], icone="SPCL643", vel=1, troca=("SPCL643", "novo"), titulo="Lobisomem")
 dado("SHAPESHIFTER", "Garras que crescem", [13, 15, 17, 19, 21, 23, 25], lambda n: [ef("=SPCL644", 111), ef(111, 1, 0, FICA, LOBO("CDBRBRP2", n), alvo=1)], icone="SPCL644", vel=1, troca=("SPCL644", "novo"), titulo="Lobisomem maior")
 junto("SHAPESHIFTER", "Golpe primitivo", 6)
@@ -546,8 +568,15 @@ menu("MONK", "Rajada de golpes", [3], [("Ligar", lambda n: [ef(321, res="**", du
 dado("MONK", "Corpo vazio", [19], lambda n: [ef(120, 0, 1, 5 * RODADA), ef(120, 0, 2, 5 * RODADA), ef(1, 0, 1, 5 * RODADA)], icone="SPWI611", vel=0)
 RACAS = (("BEHOLDER", 123), ("DEMONIC", 121), ("DRAGON", 146), ("ELEMENTAL", 145), ("ETTERCAP", 107), ("FAIRY", 120), ("GENIE", 147), ("GHOUL", 108), ("GOLEM", 144), ("HOBGOBLIN", 111), ("IMP", 141), ("KOBOLD", 112), ("KUO-TOA", 135), ("LICH", 150),
          ("LYCANTHROPE", 122), ("MEPHIT", 139), ("MIND_FLAYER", 124), ("OGRE", 113), ("OTYUGH", 127), ("RAKSHASA", 128), ("SAHUAGIN", 131), ("SHADOW", 132), ("SLIME", 119), ("SPIDER", 116), ("TROLL", 129), ("UMBERHULK", 130), ("VAMPIRE", 125), ("ORC", 143))
+def odio(raca):
+    """+1 no 25 e +2 no 30, de rodada em rodada: vale tambem para a raca escolhida antes"""
+    def degrau(k, linha, classe):
+        return ef(326, k, linha, 0, [ef(324, 18, classe, 0, "*"), ef(321, res="*", dur=0), ef(178, raca, 4, RODADA + 1, esp=1), ef(179, raca, 4, RODADA + 1, esp=1)])
+    return ef(272, RODADA, 3, None, Golpe([degrau(k, linha, classe) for k in (24, 29) for linha, classe in (("NIVEL>n", "CLASS=n"), ("NIVEL2>n", "CLASS!=n"))], False))
+
+
 for nivel in (5, 10, 15, 20):
-    menu("RANGER", "Mais uma presa", [nivel], [("@" + t, lambda n, r=r: [ef(178, r, 4, esp=4), ef(179, r, 4, esp=4), ef(172, res="^", dur=0, alvo=1)]) for t, r in RACAS], icone="SPWI420", vel=0)
+    menu("RANGER", "Mais uma presa", [nivel], [("@" + t, lambda n, r=r: [ef(178, r, 4, esp=4), ef(179, r, 4, esp=4), odio(r), ef(172, res="^", dur=0, alvo=1)]) for t, r in RACAS], icone="SPWI420", vel=0)
     PODERES[-1] = PODERES[-1]._replace(titulo=f"Inimigo predileto do nível {nivel}")
 dado("FERALAN", "Chuva de flechas", [13], lambda n: [ef(12, 0, PERFURA, 0, dado=(1, 6))], projetil=AREA_INIMIGOS_VISTA, hostil=True, icone="SPCL905", vel=0)
 sempre("BLACKGUARD", "Aura do ódio", {7: [ef(285, 3), aura(AREA_ALIADOS_3M, False, [ef(326, v, q, 0, [ef(324, 0, "SOURCE", 0, "*"), ef(321, res="*", dur=0), ef(285, 3, 0, RODADA + 1)]) for v, q in ((4, "GENERAL=n"), (121, "RACE=n"), (141, "RACE=n"), (190, "RACE=n"))])]})
@@ -626,3 +655,90 @@ def garras_de_lobo(n):
 dado("SHAPESHIFTER", "Garras sem mudar o corpo", [7], garras_de_lobo, icone="SPCL643", vel=0)
 dado("UNDEAD_HUNTER", "Dissipar o Mal", [5, 10, 15, 20], lambda n: [ef(324, 0, "NOT_SUMMONED_CREATURE", 0, "*"), ef(324, 0, "ALIGNMENTBITS!=EVIL", 0, "*"), ef(68, 0, 1, 0, salva=(FEITICO, 0))], INIMIGO, 1, 1, True, "SPPR303", 3)
 curandeiro("CLERIC", "Curandeiro abençoado", 6)
+
+# ==== nona fornada (29/12): o que faltava das fichas. Metade delas pergunta quem lancou, e isso so a biblioteca sabe
+CURA_PROPRIA = 0x55560000  # no campo especial da cura: 0100 + circulo = gasta uma magia decorada; 0200 = parte da vida perdida
+ESCULPE_DADO, ESCULPE_TEMPO, CACA, FERA, ANIMAL = 222, 223, 229, 230, 224
+TOTENS = {225: ("Urso", "BEARBR", 7, 3, (1, 4), (103,)), 226: ("Lobo", "WOLFCHAR", 7, 1, (1, 5), (117,)), 227: ("Leão", "CATLIOSU", 5, 3, (1, 6), (137,)), 228: ("Cobra", "BDSNAKEH", 6, 1, (1, 1), (183,))}  # estado: corpo, armadura, ataques, dado, raças
+biblioteca("CLERIC", "Discípulo da Vida", 1, "cura")
+biblioteca("CONJURER", "Encanto do invocador", 1, "chama")
+biblioteca("FIGHTER", "Coragem", 2, "coragem")
+sempre("FIGHTER", "Coragem", {18: imune(24)})
+for nivel, dados in ((12, 1), (17, 2)):
+    biblioteca("SWASHBUCKLER", "Golpe preciso", nivel, "preciso", lambda n, d=dados: [ef(12, 0, PERFURA, 0, dado=(d, 6))])
+biblioteca("STALKER", "Olho de rua", 3, "busca")
+sempre("STALKER", "Olho de rua", {n: ([ef(321, res="-", dur=0)] if n > 3 else []) + [ef(91, 15 + 10 * (n - 3), 1)] for n in range(3, 12)})
+dado("STALKER", "Olho de rua", [3], lambda n: [ef("=UVDESAR")], PONTO, 30, icone="SPPR205", vel=0, livre=True, titulo="Desarmar o que achou")
+
+PACIENTE = lambda n: [ef(0, 5, 0, RODADA), ef(36, 5, 0, RODADA)]  # noqa: E731
+menu("MONK", "Postura paciente", [1, *range(5, 50, 4)], [(1, [("@SPCL811", "SPCL811")]), (2, [("@SPCL811", "SPCL811"), ("Postura paciente", PACIENTE)])], icone="SPCL811", vel=0, troca=("SPCL811", "novo"))
+
+# ---- druida totemico: um totem para sempre; a forma dele, e os bichos da especie nao atacam
+
+
+def do_totem(n, e):
+    corpo, cre, ca, ataques, dados, _ = TOTENS[e]
+    veneno = (ef(25, RODADA, 2, 5 * RODADA, salva=(MORTE, 0)),) if corpo == "Cobra" else ()
+    a = Arma("BRBRP", 0, dados, veneno, (ef(135, 0, 0, 0, cre), ef(335, 247, -1, 0, "SPINHUM"), ef(144, 0, 7, 0), ef(272, 1, 0, 0, "CDWSTYL1"), ef(0, ca, 16), ef(1, ataques, 1)), True, corpo)
+    return [ef(146, 0, 1, 0, "SPINHUMR", alvo=1), ef(111, 1, 0, FICA, a, alvo=1)]
+
+
+def bichos_da_especie(racas):
+    """uma vez em cada bicho: se o druida atacar, ele revida"""
+    return aura(AREA_INIMIGOS_VISTA, False, [ef(324, 0, "GENERAL!=ANIMAL", 0, "*"), *[ef(326, r, "RACE=n", 0, [ef(72, 128, 0, 0), ef(206, res="*")]) for r in racas]])
+
+
+menu("TOTEMIC_DRUID", "Fala dos bichos", [1], [(t[0], lambda n, e=e, t=t: [ef(328, 0, e, esp=1), bichos_da_especie(t[5]), ef(172, res="^", dur=0, alvo=1)]) for e, t in TOTENS.items()], icone="SPPR101", vel=0)
+PODERES[-1] = PODERES[-1]._replace(titulo="Animal do totem")
+dado("TOTEMIC_DRUID", "Forma do totem", [1, *range(3, 50, 3)], lambda n: [ef(326, e, "SPLSTATE=n", 0, do_totem(n, e)) for e in TOTENS], icone="SPCL612", vel=1)
+sempre("TOTEMIC_DRUID", "Invocador poderoso", {6: [aura(AREA_ALIADOS_VISTA, False, [*SO_CHAMADO, ef(324, ANIMAL, "SPLSTATE=n", 0, "*"), *[ef(326, k, "NIVEL=n", 0, [ef(18, 2 * k)]) for k in range(1, 21)], ef(328, 0, ANIMAL, esp=1)])]})
+junto("TOTEMIC_DRUID", "Espírito guardião", 10)
+
+menu("BEAST_FRIEND", "Arma a mais", [1], [(t, lambda n, k=k: [ef(233, 1, k, esp=1), ef(172, res="^", dur=0, alvo=1)]) for t, k in (("Cimitarra", 95), ("Adaga", 96), ("Clava", 115), ("Lança", 98), ("Bordão", 102), ("Dardo", 106), ("Funda", 107))], icone="SPPR101", vel=0)
+menu("SHAPESHIFTER", "Cura lunar", [2], [(2 * c - 1, [(f"{k}º círculo", lambda n, k=k: [ef(324, FERA, "SPLSTATE!=n", 0, "*"), ef(17, 0, 0, 0, esp=CURA_PROPRIA | 0x100 | k)]) for k in range(1, c + 1)]) for c in range(1, 8)], icone="SPPR103", vel=0, livre=True)
+formas("DRUID", "Vida nova na forma", 7, [ef(17, 0, 0, 0, esp=CURA_PROPRIA | 0x200)])
+
+# ---- salta de sombra em sombra: so escondido; o uso volta uma hora depois, ou na hora se nao estava escondido
+dado("THIEF", "Voo nas sombras", [21], lambda n: [ef(326, 0, "VISIVEL", 0, [ef(171, res="^", dur=0)], alvo=1), ef(324, 0, "VISIVEL", 0, "*", alvo=1), ef("=SPWI402"), ef(171, res="*", dur=Depois(HORA), alvo=1)], PONTO, 60, "SPWI402", icone="SPWI402", vel=0)
+
+# ---- a imagem do sacerdote de Mask: parada, e quem luta ao lado dela acerta mais
+IMAGEM = Bicho("PGOND", "Duplicata", arma=Arma("BRBRP", 0, (1, 1), (), (aura(AREA_ALIADOS_3M, False, [ef(321, res="*", dur=0), ef(278, 5, 0, RODADA + 1)]),), True, "Duplicata"), servo="parado")
+dado("OHMASK", "Duplicata", [2] * 3, lambda n: [ef(67, 0, 0, 10 * RODADA, IMAGEM)], PONTO, 30, icone="SPWI212", vel=1)
+
+# ---- patrulheiro: a biblioteca sabe quem e predileto, tambem os escolhidos depois
+dado("RANGER", "Mestre caçador", [20], lambda n: [ef(321, res="*", dur=0), ef(328, 0, CACA, DIA, esp=1)], icone="SPWI420", vel=0)
+biblioteca("RANGER", "Mestre caçador", 20, "caca", lambda n: [ef(321, res="@Mestre caçador", dur=0, alvo=9), morre(bonus=-3)])
+
+
+sempre("RANGER", "Ódio antigo", {25: [ef(326, r, "PREDILETO=n", 0, [odio(r)]) for r in (*dict(RACAS).values(), 104, 109, 110, 115)]})
+
+
+# ---- a magia esculpida: a escolha fica na ficha, e a biblioteca aumenta os efeitos dela
+def esculturas(circulo):
+    """duas janelas: o que muda, e depois a magia, entre as do circulo que tem o que mudar"""
+    import struct
+
+    def opcoes(l):
+        out = []
+        for titulo, estado, serve in (("2 dados de dano a mais", ESCULPE_DADO, lambda x: struct.unpack_from("<H", x)[0] == 12 and x[28] > 0),
+                                      ("O dobro da duração", ESCULPE_TEMPO, lambda x: x[12] in (0, 10) and struct.unpack_from("<I", x, 14)[0] >= RODADA and struct.unpack_from("<H", x)[0] not in (50, 61, 139, 141, 142, 174, 215))):
+            magias = []
+            for m in do_circulo(l, "spwi", circulo):
+                b = l.ler(m.lower(), "spl")
+                e = struct.unpack_from("<I", b, 0x6A)[0]
+                if any(serve(b[i:i + 48]) for i in range(e, len(b) - 47, 48)):
+                    magias.append(m)
+            dentro = Escolha(tuple(("@" + m, lambda n, m=m, estado=estado: [ef(328, 0, estado, res=m, esp=1), ef(172, res="^", dur=0, alvo=1)]) for m in magias))
+            if magias:
+                out.append((titulo, lambda n, dentro=dentro: [ef(214, 0, 0, 0, dentro, alvo=1)]))
+        return out
+    return opcoes
+
+
+for c, nivel in enumerate(range(12, 31, 3), 1):
+    titulo = f"Esculpir magia do {c}º círculo"
+    menu("MAGE", "Escultor de magia", [nivel], esculturas(c), icone="SPWI120", vel=0)
+    PODERES[-1] = PODERES[-1]._replace(titulo=titulo)
+    for k in MAGOS:
+        usos(k, "Escultura de feitiço", [nivel], ("MAGE", titulo))
+        PODERES[-1] = PODERES[-1]._replace(titulo=titulo)

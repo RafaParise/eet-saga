@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Ganhos por lado conta a recompensa de roteiro
+- P322: prova da biblioteca, lista da duração da Escultura; compra conta a pilha
+- P331 e P333: atos_morais.py, juizo_dos_atos.py e ganhos_por_lado.py; a régua proposta com fonte
+- P322: os ultimos 19 poderes das fichas (biblioteca sabe quem lançou cada efeito); retratos da base no depois_da_leva
+- Leva3c: retratos repostos pela ficha instalada; mão mede o malho pela haste; cor herda o motivo de fabrica da mae; poderes com fonte de Mask e motivo das lâminas; texto das Lâminas de Energia
 - P322: o feitiço de resposta (232) mira em quem bateu, não em quem lança
 - Leva: a bastarda de duas mãos golpeia como a espada de duas mãos (48/32/20); conferidores conhecem a irmã
 - P322: desvairado pela tabela que o motor le; proteção contra o próprio feitiço sempre no fim; prova ignora a marca da aura

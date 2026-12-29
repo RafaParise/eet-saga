@@ -24,3 +24,38 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 - **Cuidados:** (1) gatilho com OR ou com requisito misturado a estado do enredo: negar só a parte do personagem; o que depende do enredo NÃO aparece, senão conta o que ainda vai acontecer. (2) Par de gêmeas do próprio jogo (mau e não mau com a mesma ideia): mostrar as duas dobra a lista; decidir com foto. (3) Resposta apagada não pode mudar o número das outras no teclado nem prender a conversa que só tenha ela. (4) Fala que o NPC diz (gatilho do estado) é outra conta, ainda não medida.
 - **Cor:** a cor do P183 vale na liberada; na bloqueada, a mesma cor apagada. Vermelho é só alinhamento mau, nunca "bloqueado".
 - **Prova barata:** a mesma da de cima, na mesma conversa: um personagem com carisma 18 e um com 10, duas fotos.
+
+## P333 e P182: a régua, com fonte (proposta de 29/12/2026, nada instalado)
+
+### O que o jogo faz hoje [Certo, lido no executável e nos dados]
+- **Matar pesa pouco e só às vezes.** `CGameSprite::ApplyTriggers` só desconta reputação pela morte de cinco classes (INNOCENT, FLAMING_FIST, CANDLEKEEP_WATCHER, AMNISH_SOLDIER, TOWN_GUARD) ou de quem traz peso próprio na ficha (byte 0x7f: 17 fichas).
+- **Roubar não pesa nada.** `STEAL`, `INJURE_INNOCENT`, `MONEY_BEGGAR` e `KILL_EVIL` são colunas da `reputati.2da` que o executável nunca lê.
+- **Nos dois Icewind Dale nada pesa.** O Icewind Dale original tem 162 atores INNOCENT postos nas áreas (99 fichas); na saga, zero. O autor do iwd1_eet trocou a classe por NO_CLASS e deu ao Vale uma tabela de reputação zerada (`idreput.2da`), de propósito: lá a reputação fica fixa e na volta vale a da saga.
+- **O Icewind Dale 2 conta e joga fora:** 65 respostas mexem na conta `Good` e 63 na `Law`; nada as lê.
+- Toda mudança de reputação passa por uma função só: `CInfGame::ReputationAdjustment(short, int)`. A doação ao templo entra por `CScreenStore::OnDonateButtonClick`, então dá para saber a origem.
+
+### A régua proposta (mod Virtue v19, SimDing0, https://www.pocketplane.net/virtue/; roda no BG2 desde 2004)
+| Regra | Valor | Fonte |
+|---|---|---|
+| Conta à parte da reputação, 1 a 20; o bom começa em 14, o neutro em 11, o mau em 7 | igual | Virtue, ET_BALDR.BAF |
+| Abaixo de 7 vira mau; de 9 a 12, neutro; acima de 14, bom. 7, 8, 13 e 14 são folga: ninguém muda por um ato pequeno | igual | Virtue, ET_BALDR.BAF; Dungeon Master's Guide, "Charting the Changes": ato pequeno muda aos poucos |
+| A ordem ou o caos do personagem não muda | igual | Virtue |
+| Ato que já mexe na reputação: o mesmo peso na conta | igual | Virtue, setup-virtue.tp2, linhas 482 a 527 |
+| Doação ao templo: não conta | 0 | Virtue: só os atos dos roteiros e conversas contam, e bondade não se compra |
+| Matar inocente ou guarda | o peso da `reputati.2da` | tabela do próprio jogo |
+| Bater carteira ou roubar loja, com sucesso | -1 | `reputati.2da`, STEAL = -10, que o motor deixou de ler |
+| Exigir pagamento adiantado de quem está em perigo | -1 | Virtue, UHMAY01 |
+| Atacar quem não é inimigo, pela conversa | -1 | Virtue, GORMAD1 |
+| Mandar matar, ou deixar matar quem se podia salvar | -2 | Virtue, COR, ANOMENJ e VICONI |
+| Recusar a recompensa | +1 | jogo, aewimer1 |
+| Libertar ou poupar | +1 | jogo (reputação por libertar) e Virtue, ET_DJINNI |
+| Respostas do Icewind Dale 2 | o +1 e o -1 que elas já somam em `Good` | jogo original |
+
+### O que NÃO entra
+- A regra do livro que dobra a experiência do nível seguinte a quem muda de alinhamento (Dungeon Master's Guide, "Effects of Changing Alignment"): mexe na dificuldade.
+- A felicidade dos companheiros pela conta nova (o Virtue troca): mudaria quem fica e quem vai embora.
+- Texto original reescrito. A mudança aparece como aviso no alto do personagem e na ficha.
+
+### Decisão que é do Rafael
+- Paladino: no Virtue ele cai no segundo ato mau. Hoje cai só pela reputação. Proponho manter o motor (reputação) e somar a queda quando o alinhamento sair de leal e bom, que é a regra da classe em qualquer edição.
+- Item e kit presos ao alinhamento: com a mudança, o jogo passa a recusar o item, como recusa a qualquer um. Provar em partida antes de instalar.

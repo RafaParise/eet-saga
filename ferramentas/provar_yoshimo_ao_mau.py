@@ -64,7 +64,7 @@ def main(argv=None):
             if o.conserto:
                 import roteiro_consertado as rc
                 p.troca(alvo, rc.consertar(o.copia, TPH, [], dialogos=["slilmat"], juntos=["u!swakiz.itm"])["slilmat"][0])
-            for linhas in p.rodar(o.copia, o.destino, {c: fases(c) for c in CASOS}, {c: "log:UVREF.antes[^a-z] saves:antes,0 log:UVREF.fim foto:fim saves:depois,0" for c in CASOS}, base=o.base,
+            for linhas in p.rodar(o.copia, o.destino, {c: fases(c) for c in CASOS}, {c: "log:UVREF.antes saves:antes,0 log:UVREF.fim foto:fim saves:depois,0" for c in CASOS}, base=o.base,
                                   ganchos={"name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, extra="local uvDito = 0 uvAcha = {}\n" + cv.FALA.replace("uvAcha = {'como convidada', 'bito d'}", "").replace("uvD", "uvDito"), juntos=1, prazo=240).values():
                 print(*(x for x in linhas if x.startswith(("responde", "ERRO", "nao"))), sep="\n")
         finally:

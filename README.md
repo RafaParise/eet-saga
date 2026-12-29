@@ -448,13 +448,13 @@ Ainda sem lugar nas seções acima.
 - P324 📋 Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro
 - P325 🔨 Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam
 - P326 ✅ Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada
-- P327 📋 Junto das classes, reformular TODAS as habilidades passivas e perícias (skills) do jogo pelos manuais, livros e regras: os três casos que ele citou se fazem ao pé da letra e valem de modelo para tudo que é parecido
-- P328 🔨 Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras
-- P329 🔨 Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais
+- P327 🔨 Junto das classes, reformular TODAS as habilidades passivas e perícias (skills) do jogo pelos manuais, livros e regras: os três casos que ele citou se fazem ao pé da letra e valem de modelo para tudo que é parecido
+- P328 🧪 Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras
+- P329 🧪 Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais
 - P330 🧪 Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo
-- P331 📋 Ser mau ou ter péssima reputação precisa ter vantagens de verdade (mais dinheiro, mais coisas, mais poder), sem sair sempre perdendo e sem depender de matar e pilhar todo mundo; tudo de fonte oficial, nada inventado
-- P332 📋 Ser mau ou ter péssima reputação não pode estragar o jogo: missões, história e companheiros continuam possíveis
-- P333 📋 Atitudes, e não só conversas, mudam o alinhamento para bom, neutro ou mau (matar inocente, roubar, ajudar, trair)
+- P331 🔨 Ser mau ou ter péssima reputação precisa ter vantagens de verdade (mais dinheiro, mais coisas, mais poder), sem sair sempre perdendo e sem depender de matar e pilhar todo mundo; tudo de fonte oficial, nada inventado
+- P332 🔨 Ser mau ou ter péssima reputação não pode estragar o jogo: missões, história e companheiros continuam possíveis
+- P333 🔨 Atitudes, e não só conversas, mudam o alinhamento para bom, neutro ou mau (matar inocente, roubar, ajudar, trair)
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -490,7 +490,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 333 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 169 componentes, um a um |
 
-Em números: 662 programas em Python e 2348 testes automáticos.
+Em números: 669 programas em Python e 2372 testes automáticos.
 
 ## Como o trabalho é conferido
 

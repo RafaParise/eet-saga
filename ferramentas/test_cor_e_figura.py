@@ -312,3 +312,14 @@ def test_parte_que_so_o_comprado_pinta_e_acusada():
     assert apagadas(itm(), BG2=com) == ["couro, o comprado pinta"]
     assert apagadas(itm(), BG2=com, BG1=itm()) == []  # um dos comprados é igual ao de hoje: é escolha de lá
     assert apagadas(itm()) == [] == apagadas(com, BG2=com)
+
+
+def test_a_irma_de_duas_maos_responde_pela_cor_da_de_uma(monkeypatch):
+    """29/12: mesmo icone e mesmas tintas, outra figura; so vale se a de uma mao for de fabrica e as tintas forem as dela"""
+    monkeypatch.setitem(c.gemeas.IRMA, "uv2m999", "x")
+    a, la = [("COR", "UV2M999", "S2", "d")], {"A": {"X": ficha(letras="S1")}}
+    f = {"X": ficha(letras="S1"), "UV2M999": ficha(letras="S2")}
+    aberto, m = c.separa(a, f, la, {"A": []})
+    assert aberto == [] and m[0][4] == "cor da X, de fábrica: A"
+    assert c.separa(a, f, {"A": {}}, {"A": []})[0]
+    assert c.separa(a, {**f, "UV2M999": ficha(letras="S2", tintas=[(16, 9)])}, la, {"A": []})[0]

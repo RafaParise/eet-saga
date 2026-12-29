@@ -374,6 +374,11 @@ def separa(achados, fichas, originais, achados_la, base=None, motivos=None, gran
         mot = f"{mot}: {', '.join(sorted(de))}" if mot else ""
         if not mot:
             mot = next((m for k, m in (motivos or {}).items() if fnmatch.fnmatchcase(f"{t} {n}", k)), "")
+        mae = fichas.get(gemeas.original(n).upper())
+        if not mot and t == "COR" and mae and mae is not fichas[n] and (mae["ícone"], mae["tintas"]) == (fichas[n]["ícone"], fichas[n]["tintas"]):
+            # a bastarda de duas maos e a de uma: mesmo icone, mesmas tintas, outra figura. Se a de uma e de fabrica, a cor da irma tambem e
+            de = iguais.get((mae["ícone"], mae["letras"], tuple(mae["tintas"])), ())
+            mot = de and f"cor da {gemeas.original(n).upper()}, de fábrica: {', '.join(sorted(de))}" or ""
         if not mot and gemeas.original(n) != n:
             mot = next((m for k, m in (motivos or {}).items() if fnmatch.fnmatchcase(f"{t} {gemeas.original(n).upper()}", k)), "")
         if not mot and t == "NEM APARECE":

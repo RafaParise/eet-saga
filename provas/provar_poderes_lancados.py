@@ -25,21 +25,23 @@ TIQUE = 15  # passos do jogo por segundo: a unidade do prazo no save
 NIVEL_C, VIDA, CHEIA = 5, 300, 900
 POR_LOTE, POR_LOTE_AREA = 28, 6
 LUGARES_AREA = ((1440, 861), (3477, 808), (4172, 2294), (1290, 2666), (3121, 2877), (2689, 1761))  # onde mora alguem na BG2600: chao livre, longe um do outro
+CURA = {161: (24, 0, 0), 162: (175, 0, 2), 46: (45, 0, 0), 116: (20, 0, 0)}  # quem tira o que: a pessoa ja entra com o mal; quem nao devia receber a cura e o controle
+CHAMA, PULA, DEVOLVE = {67, 127}, 124, 261  # criatura chamada, teleporte, magia gasta que volta
 FRACO = 40  # vida do inimigo quando o feitico so pega quem tem pouca
 GOLPES, TARDE = {248, 249, 340}, {248, 249, 340, 272, 232}
 NA_HORA = {23, 150, 163}  # agem quando chegam e nao ficam na ficha, mesmo com prazo
 COM_DADO = {12, 17, 18, 67, 127, 331}  # nos outros os dois numeros do dado sao a faixa de nivel de quem recebe
 SORTEIA = {129}  # o jogo grava na ficha o que o dado deu
 HOSTIS = {12, 13, 24, 38, 39, 40, 45, 74, 78, 109, 128, 175, 185}  # caiu no aliado: a prova lanca no inimigo
-SEM_LEITURA = {2, 9, 337, 46, 58, 77, 79, 146, 161, 164, 171, 172, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 210, 230, 229, 177, 124}
+SEM_LEITURA = {2, 9, 337, 58, 77, 79, 146, 164, 171, 172, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 210, 230, 229, 177, 124}
 ANTES = {("DWARVEN_DEFENDER", "Defesa renovada"): ("Defesa sem medo", 81)}  # poder que so vale com outro ligado: (qual, o estado que ele poe)
 Efeito = collections.namedtuple("Efeito", "quem op p1 p2 dur fonte quando dado res", defaults=("",))  # quando: ja, golpe, aura, gatilho, revide; dur None = para sempre, 0 = na hora
-Pessoa = collections.namedtuple("Pessoa", "nivel geral mau aliado estados classe vida", defaults=(2, 300))
+Pessoa = collections.namedtuple("Pessoa", "nivel geral mau aliado estados classe vida bits", defaults=(2, 300, 0))
 
 
-def pessoas(nivel, estados=(), morto=False, fraco=False):
+def pessoas(nivel, estados=(), morto=False, fraco=False, nivel_c=None, sumido=False):
     amigo = lambda n, e=(): Pessoa(n, 1, False, True, frozenset(e))  # noqa: E731
-    mau = Pessoa(NIVEL_C, 4 if morto else 1, True, False, frozenset(), vida=FRACO if fraco else VIDA)
+    mau = Pessoa(nivel_c or NIVEL_C, 4 if morto else 1, True, False, frozenset(), vida=FRACO if fraco else VIDA, bits=16 if sumido else 0)
     return {"a": amigo(nivel, estados), "b": amigo(NIVEL_C), "c": mau, "d": amigo(NIVEL_C), "e": mau}
 
 
@@ -78,7 +80,7 @@ class Jogo:
         if stat == 0x110:
             return {(3, 7): p.mau, (3, 11): not p.mau}.get((valor, rel))
         if stat == 0x111:
-            return False if rel == 8 else None  # ninguem da prova entra com estado
+            return bool(p.bits & valor) if rel == 8 else None
         self.leu_vida |= stat == 0
         tem = {34: p.nivel, 0: p.vida, 59: 0, 0x10B: p.geral, 0x10D: p.classe, 0x10A: 4 if p.aliado else 255}.get(stat, 10 if stat in ATRIBUTO else None)
         return None if tem is None or rel not in RELACAO else RELACAO[rel](tem, valor)
@@ -128,6 +130,16 @@ def esperado(j, spl, nivel, gente, lanca="a", alvo=None, quando="ja", direto=Fal
             if para == 1 and quem != pega[0]:
                 continue  # o efeito em quem lanca vem uma vez so
             if op not in COM_DADO and any(dado) and not dado[1] <= gente[dono].nivel <= (dado[0] or 99):
+                continue
+            if op == PULA:
+                out.append(Efeito(dono, op, p1, p2, 0, spl.upper(), quando, dado))
+                continue
+            if op == 67 or op == 177 and (p1, p2) == (0, 2) and (j.chama(res) or (0,))[0] == 127:  # os sorteados entre si contam como um
+                if not any(e.op == 67 and e.fonte == spl.upper() for e in out):
+                    out.append(Efeito(dono, 67, p1, p2, 0, spl.upper(), quando, dado, res.upper()))
+                continue
+            if op in CURA or op == DEVOLVE:
+                out.append(Efeito(dono, op, p1, p2, 0, spl.upper(), quando, dado))
                 continue
             if tempo in (3, 4) and dur and op not in (318, 324):
                 duvida.append(f"{spl}: efeito {op} so vem depois de {dur} s")
@@ -186,8 +198,54 @@ def tem_item(f, item):
     return any(f[z:z + 8].split(b"\0")[0].decode("latin1").upper()[1:] == item[1:] for z in range(o, o + 20 * n, 20))
 
 
+def magias(f):
+    """[a marca de cada magia decorada: 1 = pronta, 0 = gasta]"""
+    o, n = struct.unpack_from("<II", f, 0x2B0)
+    return [struct.unpack_from("<I", f, z + 8)[0] & 1 for z in range(o, o + 12 * n, 12)]
+
+
+def com_magia_gasta(f, tipo):
+    """a ficha com uma magia de 1o nivel decorada e ja gasta; tipo 0 = sacerdote, 1 = mago, como a ficha conta"""
+    b = bytearray(f)
+    info, n = struct.unpack_from("<II", b, 0x2A8)
+    struct.pack_into("<II", b, 0x2B0, len(b), 1)
+    for z in range(info, info + 16 * n, 16):
+        nivel, _, _, t = struct.unpack_from("<4H", b, z)
+        meu = (nivel, t) == (0, tipo)
+        struct.pack_into("<HHHHII", b, z, nivel, int(meu), int(meu), t, 0, int(meu))
+    return bytes(b + (b"SPPR101" if tipo == 0 else b"SPWI112").ljust(8, b"\0") + bytes(4))
+
+
 def vida(f):
     return struct.unpack_from("<h", f, 0x24)[0]
+
+
+def lugares(d, save):
+    """[(recurso sem a 1a letra, nome, x, y)] de toda criatura das areas do save"""
+    out, sav = [], next(z for z in Path(save).iterdir() if z.name.lower() == "baldur.sav").read_bytes()
+    for nome, ar in d.r.pi.area(sav).items():
+        if nome.endswith(".ARE"):
+            o, n = struct.unpack_from("<IH", ar, 0x54)
+            for z in range(o, o + 272 * n, 272):
+                c, = struct.unpack_from("<I", ar, z + 0x88)
+                out.append((ar[z + 0x80:z + 0x88].split(b"\0")[0].decode("latin1").upper()[1:], d.v.c.txt(ar[c + 0x280:c + 0x2A0]).lower(), *struct.unpack_from("<HH", ar, z + 0x20)))
+    return out
+
+
+def quem_mora(are):
+    """os recursos de criatura que a area ja traz, com os que ela sorteia"""
+    o, n = struct.unpack_from("<IH", are, 0x54)
+    q, k = struct.unpack_from("<II", are, 0x60)
+    return [are[z + 0x80:z + 0x88] for z in range(o, o + 272 * n, 272)] + [are[z + 0x24 + 8 * i:z + 0x2C + 8 * i] for z in range(q, q + 200 * k, 200) for i in range(10)]
+
+
+def anotar(caso, i, onde, moradores):
+    """poe no caso quem atendeu ao chamado e se quem se teleporta chegou, pelos lugares do primeiro save"""
+    ponto = {n: (x, y) for _, n, x, y in onde if n.startswith("uvz")}
+    perto = lambda p, q, r: p and q and max(abs(p[0] - q[0]), abs(p[1] - q[1])) <= r  # noqa: E731
+    eu = ponto.get(f"uvza{i:02}")
+    caso["pulou"] = perto(eu, ponto.get(f"uvz{caso.get('alvo')}{i:02}"), 60) if eu else None
+    caso["chegou"] = [r for r, n, x, y in onde if not n.startswith("uvz") and r not in moradores and perto(eu, (x, y), 250)] if eu else None
 
 
 def julgar(caso, saves):
@@ -222,9 +280,34 @@ def julgar(caso, saves):
                 erros.append(f"{e.quem} devia morrer e tem {vida(f)} de vida")
             continue
         if e.op == 67:
-            certos += caso.get("chegou", 0) > 0
+            certos += bool(caso.get("chegou"))
             if not caso.get("chegou"):
-                falta.append("criatura chamada: conferir pela foto")
+                (falta if caso.get("chegou") is None else erros).append("ninguem atendeu ao chamado" if caso.get("chegou") == [] else "criatura chamada: lugar nao lido")
+            continue
+        if e.op == PULA:
+            perto = caso.get("pulou")
+            certos += perto is True
+            if not perto:
+                (falta if perto is None else erros).append("nao foi para o lugar escolhido" if perto is False else "teleporte: lugar nao lido")
+            continue
+        if e.op == DEVOLVE:
+            tem_magia = {q: magias(g) for q, g in saves[0][1].items() if g and q in "ab"}
+            if e.quem != "a" or tem_magia.get("b") != [0] or not tem_magia.get("a"):
+                falta.append(f"{e.quem}: magia gasta que volta nao medida")
+            elif tem_magia["a"] == [1]:
+                certos += 1
+            else:
+                erros.append("a magia gasta nao voltou")
+            continue
+        if e.op in CURA:
+            mal = CURA[e.op][0]
+            doente = lambda q: any(x[0] == mal and not x[5].startswith(familia) for x in tem[0].get(q, ()))  # noqa: E731
+            if e.quando != "ja" or mal not in caso.get("mal", ()) or e.quem == "a" or not any(doente(q) for q in "bcde" if (q, e.op) not in {(y.quem, y.op) for y in quer}):
+                falta.append(f"{e.quem}: cura {e.op} sem o mal posto antes, ou sem controle")
+            elif doente(e.quem):
+                erros.append(f"{e.quem} continua com o efeito {mal}, que {e.fonte} devia tirar")
+            else:
+                certos += 1
             continue
         if e.op == 111:
             tinha = any(tem_item(g.get(e.quem), e.res) for _, g in (saves[:1] if e.quando == "ja" else saves[1:]))
@@ -354,13 +437,21 @@ def casos(cl, pl, l, j, kits=None):
                     if alvo == "b" and any(e.op in HOSTIS and e.quando == "ja" for e in quer):
                         alvo = "c"
                         quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, cor[1:], morto), alvo=alvo)
-                    vidas = dict.fromkeys("abcde", VIDA)
+                    vidas, nivel_c, ops = dict.fromkeys("abcde", VIDA), NIVEL_C, {e.op for e in quer}
+                    if PULA in ops:
+                        alvo = "d"
+                    if s.startswith("uvil") and alvo == "a" and not quer:  # Ver o invisivel: so mexe em quem esta sumido
+                        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, cor[1:], morto, sumido=True), alvo=alvo)
+                    if alvo == "c" and not any(e.quem == "c" for e in quer) and not j.leu_vida:
+                        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, cor[1:], morto, nivel_c=1), alvo=alvo)
+                        nivel_c = 1
+                    area = area or bool(ops & {67, PULA})  # lugar largo, um longe do outro
                     if j.leu_vida and alvo != "a" and not any(e.quem == alvo for e in quer):  # so pega quem tem pouca vida
                         alvo = "c"
                         quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, cor[1:], morto, True), alvo=alvo)
                         vidas["c"] = FRACO
                     out.append({"kit": p.kit, "nome": p.nome, "titulo": m.nomes.get(s, p.nome), "spl": s, "nivel": nivel, "pre": cor[:1], "alvo": alvo, "quer": quer, "duvida": sorted(set(duvida)), "area": area,
-                                "quando": {e.quando for e in quer} | {"golpe" for e in quer if e.op in GOLPES}, "costas": any(e.op == 340 for e in quer), "proj": j.forma(s, nivel)[1], "morto": morto, "longe": any(e.op == 249 for e in quer), "gasta": gasta(j, s, nivel), "vida": vidas})
+                                "quando": {e.quando for e in quer} | {"golpe" for e in quer if e.op in GOLPES}, "costas": any(e.op == 340 for e in quer), "proj": j.forma(s, nivel)[1], "morto": morto, "nivel_c": nivel_c, "mal": {CURA[e.op][0] for e in quer if e.op in CURA and e.quem != "a"}, "devolve": next((e.p2 for e in quer if e.op == DEVOLVE), None), "longe": any(e.op == 249 for e in quer), "gasta": gasta(j, s, nivel), "vida": vidas})
     return out, fora
 
 
@@ -370,7 +461,7 @@ def sem_repetir(cs):
     for c in cs:
         nomes = {}
         troca = lambda n: nomes.setdefault(n, len(nomes))  # noqa: E731
-        chave = (c["nivel"], c["alvo"], c["area"], c["gasta"], c["pre"], c["proj"], tuple(e._replace(fonte=troca(e.fonte), res=bool(e.res)) for e in c["quer"]), tuple(x.split(": ", 1)[-1] for x in c["duvida"] if "arma" not in x))
+        chave = (c["nivel"], c["alvo"], c["area"], c["gasta"], c["pre"], c["proj"], tuple(e._replace(fonte=troca(e.fonte), res=e.res if e.op == 67 else bool(e.res)) for e in c["quer"]), tuple(x.split(": ", 1)[-1] for x in c["duvida"] if "arma" not in x))
         if not c["quer"] or chave not in vistos:
             out.append(c)
         vistos.add(chave)
@@ -456,11 +547,13 @@ PASSOS_VIDA = PASSOS.replace(" log:UVREF.salvo3[.]", "".join(f" log:UVREF.espera
 
 
 def ficha(pt, molde, nome, q, c):
-    n = c["nivel"] if q == "a" else NIVEL_C
-    f = {0x234: n, 0x235: 0, 0x236: 0, 0x271: 4 if c["morto"] and q in "ce" else 1, 0x272: 1, 0x273: 4 if c["costas"] and q == "a" else 2, 0x27B: 0x33 if q in "ce" else 0x11, 0x52: 0, 0x53: 1, **dict.fromkeys(range(0x54, 0x59), 30), **dict.fromkeys(range(0x59, 0x64), 0),
+    n = c["nivel"] if q == "a" else c.get("nivel_c", NIVEL_C) if q in "ce" else NIVEL_C
+    f = {0x234: n, 0x235: 0, 0x236: 0, 0x271: 4 if c["morto"] and q in "ce" else 1, 0x272: 1, 0x273: 4 if c["costas"] and q == "a" else (1, 3)[c["devolve"]] if c.get("devolve") is not None and q in "ab" else 2, 0x27B: 0x33 if q in "ce" else 0x11, 0x52: 0, 0x53: 1, **dict.fromkeys(range(0x54, 0x59), 30), **dict.fromkeys(range(0x59, 0x64), 0),
          **dict.fromkeys((0x238, 0x23A, 0x23B, 0x23C, 0x23D, 0x23E), 10), 0x239: 0, 0x46: 10, 0x47: 0, 0x48: 10, 0x49: 0}
     itens = ((pt.ARMA1, "BOW01"), (13, "AROW01")) if c["longe"] and q == "a" else ((pt.ARMA1, "DAGG01"),) if c["costas"] and q == "a" else ()
-    return pt.bicho(molde, nome, ficha=f, itens=itens, vida=(c["vida"][q], CHEIA), lado=255 if q in "ce" else 4)
+    males = [m for m in CURA.values() if m[0] in c.get("mal", ()) and q != "a"]
+    b = pt.bicho(molde, nome, males, ficha=f, itens=itens, vida=(c["vida"][q], CHEIA), lado=255 if q in "ce" else 4)
+    return com_magia_gasta(b, 1 - c["devolve"]) if c.get("devolve") is not None and q in "ab" else b
 
 
 def main_vida(a, d, lista):
@@ -550,9 +643,13 @@ def main(argv=None):
     conta = collections.Counter()
     for k in quais:
         lidos = d.r.lidos(a.destino / f"lote{k}")
+        moradores = {l_.split(b"\0")[0].decode("latin1").upper()[1:] for l_ in quem_mora(l.ler("bg2600", "are"))}
+        antes = sorted((struct.unpack_from("<I", d.v.gam_de(x).read_bytes(), 8)[0], x) for x in (a.destino / f"lote{k}").glob("s*/000000001-*"))
+        onde = [lugares(d, antes[z][1]) for z in (0, -1)] if antes else [[], []]
         fichas = [(t * TIQUE, {d.v.c.txt(f[0x280:0x2A0]).lower(): f for _, f in vivos}) for t, _, vivos in lidos]
         for i, c in enumerate(ls[k]):
             saves = [(t, {q: g.get(f"uvz{q}{i:02}") for q in ("abcde" if c["area"] else "abc")}) for t, g in fichas]
+            anotar(c, i, onde[any(e.op == 67 and e.quando != "ja" for e in c["quer"])], moradores)  # chamado pelo gatilho: so no fim
             erros, falta, certos = julgar(c, saves)
             sai = "ERRO" if erros else "ok" if certos else "SEM PROVA"
             conta[sai] += 1

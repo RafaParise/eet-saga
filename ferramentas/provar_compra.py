@@ -134,22 +134,24 @@ def fases(compras, carta=True):
 
 
 def bolsa_e_ouro(save):
-    """(ouro, {arquivo com a equipe: quantos})"""
+    """(ouro, {arquivo com a equipe: em quantos lugares}, {arquivo: soma das pilhas})"""
     g = v.gam_de(save).read_bytes()
     o, n = struct.unpack_from("<II", g, 0x20)
-    tem = collections.Counter()
+    tem, pilha = collections.Counter(), collections.Counter()
     for i in range(n):
         co, ct = struct.unpack_from("<II", g, o + 352 * i + 4)
         c = g[co:co + ct]
         io, q = struct.unpack_from("<II", c, 0x2BC)
         tem.update(af.res(c[io + 20 * k:io + 20 * k + 8]).lower() for k in range(q))
-    return struct.unpack_from("<I", g, 0x18)[0], tem
+        for k in range(q):
+            pilha[af.res(c[io + 20 * k:io + 20 * k + 8]).lower()] += struct.unpack_from("<H", c, io + 20 * k + 10)[0]
+    return struct.unpack_from("<I", g, 0x18)[0], tem, pilha
 
 
 def comparar(antes, depois, compras, carta=True):
     """linhas de falha; o mesmo item em duas lojas tem de vir duas vezes"""
     vezes = collections.Counter(i for itens in compras.values() for i, _n in itens)
-    ruim = [f"{i}: vieram {depois[1][i]} de {n}" for i, n in vezes.items() if n > 1 and i in depois[1] and depois[1][i] != n]
+    ruim = [f"{i}: vieram {depois[1][i]} de {n}" for i, n in vezes.items() if n > 1 and i in depois[1] and depois[1][i] != n and not (len(depois) > 2 and depois[2][i] == n)]  # pergaminho igual vira pilha (29/12)
     ruim += [f"{loja}: {i} ({n}) nao veio" for loja, itens in compras.items() for i, n in itens if i in antes[1] or i not in depois[1]]
     ruim += [f"carta de Garradun: falta {i}" for i in ("z1gengle", "z1gengol") if carta and i not in depois[1]]
     if depois[0] >= antes[0]:

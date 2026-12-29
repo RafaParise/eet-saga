@@ -148,3 +148,18 @@ def test_corpo_que_so_existe_no_mod_nao_ganha_motivo():
 def test_arma_trocada_nao_e_de_fabrica():
     f, g = {"CXXB1A1": "a", "WQLS1A1": "nova"}.get, {"CXXB1A1": "a", "WQLS1A1": "b"}.get
     assert m.de_fabrica([LINHA], f, {"BG2": g}) == ({}, {})
+
+
+def test_malho_se_mede_pela_haste_sobre_a_alabarda_do_mesmo_corpo():
+    """29/12: o canto muda de proposito (cabeca nova, cabo curto); haste fora do lugar continua acusada"""
+    def arma(x, *mais):
+        return justo(quadro((x, -34, 2, 12, 55), *mais))
+    alabarda, cabeca = arma(10, (8, -44, 6, 10, ACO)), (2, -40, 14, 8, 66)
+    b = {"WZLHBA2": bam(alabarda), "WZLVCA2": bam(arma(10, cabeca)), "WQLVCA2": bam(arma(20, cabeca))}
+    racas = {"WZL": ("WQL", .5, .5)}
+
+    def acima(malho, **troca):
+        return [(x[2], x[4]["acima"]) for x in m.Medidor({**b, **troca}.get, racas, malho=malho).arma("WZL", "VC")]
+    assert acima("VC") == [("A2", 0)] and acima(None) == [("A2", 1)]  # pelo canto, o mesmo malho reprovava
+    assert acima("VC", WZLVCA2=bam(arma(15, cabeca))) == [("A2", 1)]
+    assert acima("VC", WZLVCA2=None) == [("A2", 0)] and m.Medidor({**b, "WZLVCA2": None}.get, racas, malho="VC").arma("WZL", "VC")[0][4]["sem par"] == -1

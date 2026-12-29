@@ -20,6 +20,11 @@
  *   Falhou e foi notado (Player's Handbook: dado >= 100 - 3 x nivel da vitima): magia uvpunga, um ataque a mais para ela nesta rodada.
  * P319 (poderes das fichas). O motor so deixa o Dancarino das Sombras (kit 33) se esconder com inimigo olhando, e pergunta isso num lugar so, no Hide. Quem esta em
  *   override/uvavista.txt (classe, kit e nivel; componente 2190) passa por ele so durante a chamada. Sem o arquivo, ninguem a mais.
+ *   Todo efeito novo passa por AddEffect antes da salvaguarda e da duracao, ja com quem o lancou. override/uvpoder.txt diz quem tem o que: regra classe kit nivel lugar [magia], em que
+ *   lugar = qual dos tres niveis da ficha. Regras: cura (magia de sacerdote devolve 2 mais o circulo), chama (invocado fica mais metade do nivel em rodadas), coragem (salvaguarda contra
+ *   medo), preciso (golpe com a outra mao vazia), busca (acha armadilha sem o botao, com a pericia dele) e caca (golpe marcado em inimigo predileto). A magia esculpida fica gravada na
+ *   ficha como efeito 328, estado 222 (2 dados a mais) ou 223 (o dobro do tempo), com o nome dela. Cura com 0x5556 no campo especial: 01cc gasta uma magia decorada do circulo cc e cura
+ *   1d8 por circulo; 0200 devolve de 10% a 60% da vida perdida. Sem a biblioteca, essas duas curam 0.
  * UtilRandInt (0x5a7b80) fica intacta: a prova do nucleo engancha ali. UVPERICIAS_LOG=arquivo anota cada decisao; UVPERICIAS_DADO="90 10": os d100 seguidos (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -28,6 +33,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/mman.h>
 #include <sys/random.h>
 
@@ -142,6 +148,123 @@ static int a_vista(char *s) { /* assassino do 13 e patrulheiro do 17 em diante *
     return 0;
 }
 
+/* ---- poderes das fichas */
+#define RECEBE 0x42ab20 /* CGameSprite::AddEffect(efeito, lista, sem salvaguarda, ja) */
+#define ESCULPE_DADO 222
+#define ESCULPE_TEMPO 223
+#define CACA 229
+static struct poder { char regra[12]; int classe, kit, nivel, lugar; char magia[12]; } pod[256];
+static int npod = -1;
+
+static int nivel_em(char *s, int lugar) { return EM(unsigned short, ATRIB(s) + 0x44 + 2 * lugar); }
+
+static struct poder *poder(char *s, const char *regra) { /* a linha de nivel mais alto que esta pessoa alcanca */
+    if (npod < 0) {
+        FILE *f = fopen("override/uvpoder.txt", "r");
+        npod = 0;
+        while (f && npod < 256 && fscanf(f, "%11s %d %d %d %d %11s", pod[npod].regra, &pod[npod].classe, &pod[npod].kit, &pod[npod].nivel, &pod[npod].lugar, pod[npod].magia) == 6) npod++;
+        if (f) fclose(f);
+    }
+    int kit = (int)((unsigned)KIT_ALTO(s) << 16 | KIT_BAIXO(s)) & ~0x4000;
+    struct poder *r = 0;
+    for (int i = 0; i < npod; i++)
+        if (pod[i].classe == CLASSE(s) && pod[i].kit == kit && !strcmp(pod[i].regra, regra) && nivel_em(s, pod[i].lugar) >= pod[i].nivel && (!r || pod[i].nivel > r->nivel)) r = &pod[i];
+    return r;
+}
+
+struct no { struct no *prox, *ant; intptr_t dado; };
+
+static int mesma(const char *a, const char *b) { return !strncasecmp(a, b, 8); }
+
+static int gravado(char *s, int estado, const char *magia) { /* efeito 328 guardado na ficha, com o nome da magia no recurso */
+    for (struct no *n = EM(struct no *, s + 0x49f0); n; n = n->prox) {
+        char *e = (char *)n->dado;
+        if (e && EM(int, e + 0x10) == 328 && EM(int, e + 0x20) == estado && (!magia || mesma(e + 0x30, magia))) return 1;
+    }
+    return 0;
+}
+
+static int predileto(char *s, char *v) { /* o da criacao, ou um dos escolhidos depois (efeito 178, tabela 4 = raca) */
+    int raca = EM(unsigned char, v + 0x3a);
+    if (raca && EM(short, ATRIB(s) + 0x72) == raca) return 1;
+    for (struct no *n = EM(struct no *, s + 0x49f0); n; n = n->prox) {
+        char *e = (char *)n->dado;
+        if (e && EM(int, e + 0x10) == 178 && EM(int, e + 0x20) == 4 && EM(int, e + 0x1c) == raca) return 1;
+    }
+    return 0;
+}
+
+static int gasta(char *s, int circulo) { /* uma magia de sacerdote decorada e ainda nao usada */
+    if (circulo < 1 || circulo > 7) return 0;
+    for (struct no *n = EM(struct no *, s + 0xc08 + 56 * (circulo - 1) + 8); n; n = n->prox) {
+        unsigned short *m = (unsigned short *)(n->dado + 8);
+        if (n->dado && *m & 1) {
+            *m &= (unsigned short)~1;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int repetida(int de, int em, const char *magia, unsigned agora) { /* os misseis da mesma magia: os dados a mais entram uma vez em cada alvo */
+    static struct { int de, em; char magia[8]; unsigned quando; } feitas[32];
+    static unsigned vez;
+    for (int i = 0; i < 32; i++)
+        if (feitas[i].de == de && feitas[i].em == em && mesma(feitas[i].magia, magia) && agora - feitas[i].quando < 60) return 1;
+    unsigned i = vez++ % 32;
+    feitas[i].de = de, feitas[i].em = em, feitas[i].quando = agora;
+    memcpy(feitas[i].magia, magia, 8);
+    return 0;
+}
+
+static void ajusta(char *s, char *e) {
+    int op = EM(int, e + 0x10), tempo = EM(int, e + 0x24), *valor = &EM(int, e + 0x1c), *dura = &EM(int, e + 0x28), *dados = &EM(int, e + 0x38), esp = EM(int, e + 0x48);
+    const char *magia = e + 0x94;
+    char *de = 0;
+    struct poder *r;
+    if (op == 17 && (esp >> 16) == 0x5556) {
+        EM(int, e + 0x48) = 0;
+        if ((esp >> 8 & 255) == 1 && gasta(s, esp & 255)) *dados = esp & 255, EM(int, e + 0x3c) = 8;
+        if ((esp >> 8 & 255) == 2) {
+            int falta = EM(short, ATRIB(s) + 4) - EM(short, s + 0x57c);
+            if (falta > 0) *valor = (falta * dado(6) + 9) / 10;
+        }
+        anota("cura-propria", s, *valor, *dados);
+        return;
+    }
+    int conta = tempo == 0 || tempo == 10;
+    if (op != 12 && op != 17 && op != 24 && op != 67 && !(conta && *dura > 0)) return;
+    if (op == 24 && EM(int, e + 0x40) & 0x1f && (r = poder(s, "coragem"))) {
+        int n = nivel_em(s, r->lugar), mais = n >= 18 ? 5 : 1 + (n - 2) / 4;
+        EM(int, e + 0x44) += mais;
+        anota("coragem", s, mais, EM(int, e + 0x44));
+    }
+    if (getshare(EM(int, e + 0x110), &de, 0) || !de || EM(unsigned char, de + 8) != 0x31) return;
+    if (op == 17 && !strncasecmp(magia, "SPPR", 4) && !(EM(int, e + 0x20) & 0xffff) && (*valor > 0 || *dados > 0) && poder(de, "cura")) {
+        *valor += 2 + magia[4] - '0';
+        anota("cura", de, *valor, *dados);
+    }
+    if (op == 67 && conta && *dura > 0 && (r = poder(de, "chama"))) {
+        int n = nivel_em(de, r->lugar) / 2, antes = *dura;
+        *dura += (n > 0 ? n : 1) * (tempo ? 90 : 6);
+        anota("chama", de, antes, *dura);
+    }
+    if (op == 12 && *dados > 0 && gravado(de, ESCULPE_DADO, magia) && !repetida(ID_DE(de), ID_DE(s), magia, RELOGIO(s))) {
+        *dados += 2;
+        anota("esculpe-dado", de, *dados, EM(int, e + 0x3c));
+    }
+    if (conta && *dura > 0 && gravado(de, ESCULPE_TEMPO, magia)) {
+        *dura *= 2;
+        anota("esculpe-tempo", de, op, *dura);
+    }
+}
+
+static void (*recebe_velho)(char *, char *, unsigned char, int, int);
+static void recebe_novo(char *s, char *e, unsigned char lista, int livre, int ja) {
+    if (s && e && EM(unsigned char, s + 8) == 0x31) ajusta(s, e);
+    recebe_velho(s, e, lista, livre, ja);
+}
+
 static int (*esconde_velho)(char *);
 static int esconde_novo(char *s) {
     short antes = SILENCIO(s);
@@ -159,7 +282,6 @@ static int esconde_novo(char *s) {
     return r;
 }
 
-struct no { struct no *prox, *ant; intptr_t dado; };
 static struct { char area[9], nome[33], tipo; } arms[2048];
 static int narm = -1;
 
@@ -222,7 +344,10 @@ static void confere_novo(char *s) {
         return;
     }
     if (MODO(s) != 3) {
+        int sozinho = !MODO(s) && AREA(s) && RELOGIO(s) % 100 == (unsigned)ID_DE(s) % 100 && poder(s, "busca");
+        if (sozinho) MODO(s) = 2, anota("olho", s, ACHAR(s), 0);
         confere_velho(s);
+        if (sozinho && MODO(s) == 2) MODO(s) = 0;
         return;
     }
     struct furtivo *f = ficha(s, 1);
@@ -363,7 +488,13 @@ static unsigned char (*golpe_velho)(char *, char *, void *, int, int *, int);
 static unsigned char golpe_novo(char *s, char *v, void *arma, int hab, int *r, int mao) {
     if (s && v) surpreende(s, v);
     unsigned char acertou = golpe_velho(s, v, arma, hab, r, mao);
-    if (acertou && s && v && arma) punga(s, v, arma, hab);
+    if (acertou && s && v && arma) {
+        struct poder *r = poder(s, "preciso");
+        unsigned char *h = HABILIDADE(arma, hab);
+        if (r && h && h[0] == 1 && !(MARCAS_ITEM(arma) & 2) && !LUGAR(s, 9)) magia(s, v, r->magia), anota("preciso", s, r->nivel, 0);
+        if ((r = poder(s, "caca")) && gravado(s, CACA, 0) && predileto(s, v)) magia(s, v, r->magia), anota("caca", s, 0, 0);
+        punga(s, v, arma, hab);
+    }
     return acertou;
 }
 
@@ -403,7 +534,8 @@ __attribute__((constructor)) static void entra(void) {
         {ESCONDE, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)esconde_novo, &esconde_velho},
         {CONFERE, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)confere_novo, &confere_velho},
         {ESCURO, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x55, 0x48, 0x8d, 0x77, 0x0c, 0x41, 0x54, 0x49, 0x89, 0xfc}, (void *)escuro_novo, &escuro_velho},
-        {GOLPE, 16, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x4c, 0x8d, 0x7d, 0xa0}, (void *)golpe_novo, &golpe_velho}};
+        {GOLPE, 16, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x4c, 0x8d, 0x7d, 0xa0}, (void *)golpe_novo, &golpe_velho},
+        {RECEBE, 16, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x89, 0xce, 0x41, 0x55, 0x41, 0x89, 0xd5}, (void *)recebe_novo, &recebe_velho}};
     enum { N = sizeof G / sizeof *G };
     int certo = 0;
     dl_iterate_phdr(acha, &certo);

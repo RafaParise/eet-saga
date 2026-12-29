@@ -39,6 +39,7 @@ class Testes(unittest.TestCase):
         from collections import Counter
         self.assertEqual(P.comparar((10, Counter()), (5, Counter(uvmal2=2)), c, carta=False), [])
         self.assertEqual(len(P.comparar((10, Counter()), (5, Counter(uvmal2=1)), c, carta=False)), 1)  # uma das lojas falhou
+        self.assertEqual(P.comparar((10, Counter(), Counter()), (5, Counter(uvmal2=1), Counter(uvmal2=2)), c, carta=False), [])  # os dois na mesma pilha
 
     def test_estoque_que_acaba_reprova(self):
         import struct
