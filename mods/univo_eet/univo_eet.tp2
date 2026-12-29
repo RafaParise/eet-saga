@@ -1552,6 +1552,13 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvvirtud.2da~ AND FILE_EXISTS_IN_GAME ~ui
 INCLUDE ~univo_eet/lib/cores_da_fala.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// 29/12: a aura da salamandra de fogo e a flecha de fogo do Olho da Aguia nao queimavam, e a Integridade do Corpo dos monges do Vale nao curava. ANTES do 2230, que escreve o texto lendo o que o poder faz. Teste: test_poderes_vazios.py
+BEGIN @1615 DESIGNATED 2260 LABEL ~univo_eet-poderes-vazios~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/poderes_vazios.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P316: nome, texto e icone de todo poder que criatura lanca. poderes.tph sai do jogo como ele esta na hora (poderes_com_texto.py montar). ANTES do 2250, que olha quem tem nome. Teste: test_poderes_com_texto.py
 BEGIN @1614 DESIGNATED 2230 LABEL ~univo_eet-poderes-com-texto~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
@@ -1559,10 +1566,9 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/poderes/poderes.tph~ @3
 
 INCLUDE ~univo_eet/poderes/poderes.tph~
 INCLUDE ~univo_eet/lib/botoes_dos_modos.tph~
-INCLUDE ~univo_eet/lib/aura_salamandra.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// 29/12: feitico sem nome barrado pelo 324 derrubava o jogo na aura e na armadilha. DEPOIS de tudo que cria ou copia feitico. Confere: ferramentas/barreira_muda.py. Teste: test_barreira_muda.py
+// 29/12: feitico sem nome barrado pelo 324 derrubava o jogo na aura e na armadilha. O que a aura repete tambem perde o aviso, que enchia o registro. DEPOIS de tudo que cria ou copia feitico. Confere: ferramentas/barreira_muda.py. Teste: test_barreira_muda.py
 BEGIN @1613 DESIGNATED 2250 LABEL ~univo_eet-barreira-muda~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 

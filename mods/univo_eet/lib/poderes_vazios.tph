@@ -1,0 +1,40 @@
+// poderes_vazios.tph - 29/12/2026: tres poderes que nao faziam o que o nome diz. Teste: test_poderes_vazios.py. Confere: poderes_vazios.py
+// 1. A salamandra de fogo do Icewind Dale 2 nao queimava quem chega perto. O iwd2_eet copiou IDIN996.spl para IWIN996.spl e trocou o nome do .eff
+// que a aura (efeito 272) repete, sem copiar o .eff: IWIN996X.eff nao existia. Aqui ele nasce do da irma do Icewind Dale 1 e lanca o IWIN996X.spl (2d6 de fogo), que ja estava no jogo.
+ACTION_IF FILE_EXISTS_IN_GAME ~iwin996.spl~ AND FILE_EXISTS_IN_GAME ~iwin996x.spl~ BEGIN
+  COPY_EXISTING ~idin996.eff~ ~override/iwin996x.eff~
+    READ_ASCII 0x30 uv_r (8) NULL
+    PATCH_IF NOT ~%uv_r%~ STRING_EQUAL_CASE ~IDIN996X~ BEGIN
+      PATCH_FAIL ~idin996.eff: lanca %uv_r%, e nao IDIN996X~
+    END
+    WRITE_ASCIIE 0x30 ~IWIN996X~ #8
+END
+
+// 2. A flecha de fogo do Olho da Aguia (Trono de Bhaal, EYEEGLM3) saiu de fabrica com fogo 0; a de gelo ao lado (EYEEGLM4) tem o dela. Fica a Flecha de Fogo do jogo, AROW08: 1d6, resistencia contra magia anula
+ACTION_IF FILE_EXISTS_IN_GAME ~eyeeglm3.spl~ BEGIN
+  COPY_EXISTING ~eyeeglm3.spl~ ~override~
+    READ_LONG 0x6a uv_e
+    SET uv_achou = 0
+    FOR (uv_o = uv_e; uv_o + 48 <= SOURCE_SIZE; uv_o += 48) BEGIN
+      PATCH_IF SHORT_AT uv_o = 12 AND LONG_AT (uv_o + 8) = 0x80000 BEGIN
+        SET uv_achou += 1
+        PATCH_IF LONG_AT (uv_o + 4) = 0 AND LONG_AT (uv_o + 0x1c) = 0 BEGIN
+          WRITE_LONG (uv_o + 0x1c) 1
+          WRITE_LONG (uv_o + 0x20) 6
+          WRITE_LONG (uv_o + 0x24) 1
+        END
+      END
+    END
+    PATCH_IF uv_achou != 1 BEGIN PATCH_FAIL ~eyeeglm3.spl: %uv_achou% danos de fogo, e nao 1~ END
+  BUT_ONLY
+END
+
+// 3. Integridade do Corpo dos monges do Icewind Dale 2 (IWIN274, 25 roteiros): o iwd2_eet pos no lugar da cura uma contingencia que lanca IDSHP100.spl, que nao existe, e o monge gastava o turno sem se curar.
+// O original (SPIN274 do Icewind Dale 2) cura; a regra (SRD, Wholeness of Body: 2 por nivel de monge) e a do SPCL815 do proprio BG2, que ele passa a lancar em si
+ACTION_IF FILE_EXISTS_IN_GAME ~iwin274.spl~ AND FILE_EXISTS_IN_GAME ~spcl815.spl~ BEGIN
+  COPY_EXISTING ~iwin274.spl~ ~override~
+    LPF DELETE_EFFECT INT_VAR match_opcode = 232 STR_VAR match_resource = ~IDSHP100~ END
+    LPF DELETE_EFFECT INT_VAR match_opcode = 146 STR_VAR match_resource = ~SPCL815~ END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 146 target = 1 parameter2 = 1 timing = 1 STR_VAR resource = ~SPCL815~ END
+  BUT_ONLY
+END

@@ -36,3 +36,17 @@ def test_o_conferidor_ve_cada_falta():
 def test_na_ordem_da_montagem():
     o = re.search(r'ORDEM="([^"]+)"', (Path(__file__).with_name("instalar_na_prova.sh")).read_text(encoding="utf-8"))[1].split()
     assert o.index("2190") < o.index("2230") < o.index("2250")  # o 2250 olha quem ficou sem nome
+
+
+def test_poder_que_o_2260_consertou_tem_nome(monkeypatch):
+    """a 6c parou em 'iwin996: sem nome' (29/12): a aura passou a queimar e a lista do nucleo nao a conhecia; o que o nucleo escrever vale mais"""
+    import poderes_textos as pt
+    vistos = []
+    monkeypatch.setattr(pt, "ler", lambda j: {})
+    monkeypatch.setattr(pt, "base", lambda j: {})
+    monkeypatch.setattr(pt, "montar", lambda J, f, N: (vistos.append(N), ({}, []))[1])
+    p.levantar("x")
+    assert vistos[0]["iwin996"]["nome"] == vistos[0]["idin996"]["nome"]
+    monkeypatch.setitem(p.NOSSOS, "idin996", {"nome": "errado"})
+    p.levantar("x")
+    assert vistos[1]["idin996"]["nome"] == "Aura de Fogo"

@@ -1,4 +1,4 @@
-"""O 324 contra feitico sem nome vira 318; com nome (dele ou do arquivo de 7 letras) fica. A regra em Python e a do WeiDU dao o mesmo, num jogo de mentira."""
+"""O 324 contra feitico sem nome vira 318; com nome (dele ou do arquivo de 7 letras) fica, menos no que uma aura repete. A regra em Python e a do WeiDU dao o mesmo, num jogo de mentira."""
 import re
 import shutil
 import struct
@@ -23,7 +23,16 @@ def spl(nome, *efs):
 
 
 JOGO = {"mudo": spl(-1, (324, "MUDO"), (326, "MUDO"), (206, "MUDO")), "comnome": spl(5, (324, "COMNOME"), (324, "MUDO"), (324, "NAOHA")),
-        "filho_1": spl(5, (12, "")), "filho_1a": spl(-1, (324, "FILHO_1A")), "orfao_1a": spl(-1, (324, "ORFAO_1A"))}
+        "filho_1": spl(5, (12, "")), "filho_1a": spl(-1, (324, "FILHO_1A")), "orfao_1a": spl(-1, (324, "ORFAO_1A")),
+        # a aura repete AURA2 (pelo .eff), que lanca AURA3; a AURA4 so vem no golpe (248) e a propria AURA nao volta: nessas duas o aviso fica
+        "aura": spl(5, (272, "AURAE"), (324, "AURA")), "aura2": spl(5, (324, "AURA2"), (326, "AURA3"), (248, "GOLPE")), "aura3": spl(5, (324, "COMNOME")), "aura4": spl(5, (324, "AURA4"))}
+
+
+def eff(op, r):
+    return b"EFF V2.0" * 2 + struct.pack("<I", op) + bytes(0x30 - 0x14) + r.encode().ljust(8, b"\0") + bytes(272 - 0x38)
+
+
+EFF = {"aurae": eff(146, "AURA2"), "golpe": eff(146, "AURA4")}
 
 
 def ler(n):
@@ -46,6 +55,8 @@ def test_o_weidu_troca_so_os_mudos(tmp_path):
         shutil.copy(COPIA / "lang/pt_BR/dialog.tlk", t / f"lang/{g}/dialog.tlk")
     for n, b in JOGO.items():
         (t / f"override/{n}.spl").write_bytes(b)
+    for n, b in EFF.items():
+        (t / f"override/{n}.eff").write_bytes(b)
     (t / "override/vazio.spl").touch()  # existe nos jogos
     inc = "INCLUDE ~m/lib/barreira.tph~\n"
     (t / "m/m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)
@@ -58,7 +69,7 @@ def test_o_weidu_troca_so_os_mudos(tmp_path):
         assert r.returncode == 0 and "ERROR" not in r.stdout, r.stdout[-1200:]
         tem = {p.name.lower(): p.read_bytes() for p in (t / "override").iterdir()}
         muda = {n: [i for i in range(len(b)) if tem[n + ".spl"][i] != b[i]] for n, b in JOGO.items()}
-        assert muda == {"mudo": [0x9A], "comnome": [0x9A + 48], "filho_1": [], "filho_1a": [], "orfao_1a": [0x9A]}
+        assert muda == {"mudo": [0x9A], "comnome": [0x9A + 48], "filho_1": [], "filho_1a": [], "orfao_1a": [0x9A], "aura": [], "aura2": [0x9A], "aura3": [0x9A], "aura4": []}
         assert tem["mudo.spl"][0x9A:0x9C] == struct.pack("<H", 318)
     assert bm.main(t) == 0
 

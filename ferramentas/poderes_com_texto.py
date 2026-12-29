@@ -11,13 +11,15 @@ import sys
 from pathlib import Path
 
 NUCLEO = Path.home() / "Projetos/univo-core/entregas-eet"
+# poder que so passou a fazer algo com os nossos consertos (2260): a lista do nucleo o tinha como defeito e nao lhe deu nome (a 6c parou nisto, 29/12). Mesmo nome e icone da irma do Icewind Dale 1, IDIN996
+NOSSOS = {"iwin996": {"nome": "Aura de Fogo", "icone": "=spwi304"}}
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(NUCLEO)]
 
 
 def levantar(jogo):
     """{feitico: {classe, muda, nome, icone, texto}}, [erros]"""
     import poderes_textos as pt
-    nomes = json.loads(pt.NOMES.read_text(encoding="utf-8"))
+    nomes = NOSSOS | json.loads(pt.NOMES.read_text(encoding="utf-8"))
     return pt.montar(pt.ler(Path(jogo)), pt.base(Path(jogo)), nomes)
 
 

@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 140 |
 | Provado em cópia | 18 |
 | Em andamento | 59 |
-| Na fila | 31 |
+| Na fila | 33 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 80 |
 | Encerrado | 2 |
-| **Total** | **333** |
+| **Total** | **335** |
 
 ## ✅ Concluído (140)
 
@@ -245,7 +245,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P332 | Ser mau ou ter péssima reputação não pode estragar o jogo: missões, história e companheiros continuam possíveis | Na versão final: programa lista 100% das missões, conversas, lojas, guardas e companheiros que se fecham por reputação baixa ou alinhamento mau; cada um tem outro caminho até o fim ou motivo escrito tirado do original; saga inteira terminável com reputação 1 e personagem mau, provada em partida nas passagens de cada jogo; saída 0 |
 | P333 | Atitudes, e não só conversas, mudam o alinhamento para bom, neutro ou mau (matar inocente, roubar, ajudar, trair) | Na versão final: lista por programa das atitudes que contam em todos os jogos da saga, com o peso de cada uma e a fonte (Dungeon Master's Guide, mudança de alinhamento, com página ou link, ou mod público existente); cada tipo visto em partida com a ficha antes e depois; soma com o P182 na mesma conta; saída 0 |
 
-## 📋 Na fila (31)
+## 📋 Na fila (33)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -280,6 +280,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P318 | Poder criar um membro de equipe diferente, que não existe no jogo (exemplo dele: uma fada), com todas as habilidades próprias dele prontas para atribuir | Na versão final: docs com cada tipo de criatura dos livros que serve de membro de equipe (fada e as demais), as habilidades de cada um com livro e página e o código de cada poder; uma fada criada e mais duas criaturas de famílias diferentes na equipe, com retrato, boneco e poderes, jogadas, subidas de nível e levadas de um jogo a outro com o save conferido |
 | P321 | Nenhum item, arma ou estilo de luta melhor que todos os outros | Na versão final: além de armas (P308, P309) e estilos (P313), programa que compara armaduras, escudos, elmos, mantos, anéis, amuletos, cintos, botas, luvas, varinhas e munição, por jogo da saga e por classe que usa: 0 item dominado em tudo por outro do mesmo encanto e do mesmo momento da história, fora os comuns e os motivos escritos; nenhum item obrigatório para vencer; nenhum original perde força |
 | P324 | Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro | Na versão final: cada um dos quatro (e os kits deles) medido nos níveis 1, 10, 20 e 30 sem ser dominado em tudo por outro da mesma função; em partida na dificuldade máxima, sozinho, vence uma luta obrigatória do começo, do meio e do fim de cada jogo da saga, sem trapaça, save conferido; cada poder acrescentado com livro e página |
+| P334 | Patrulheiro (e Perseguidor, Arqueiro, Mestre das Feras) com metade da chance de se esconder e de silêncio fora da natureza, como no livro, e com compensação para não ficar pior que as outras classes | Na versão final: em partida, a chance medida em floresta, cidade, masmorra e interior é a do livro; a compensação entrou na MESMA montagem, com fonte de cada número e a conversão nossa dita no texto do jogo; juiz_classes.py com 0 dominados nos níveis 1, 10, 20 e 30 e medida em partida contra as outras classes |
+| P335 | Sacerdote de Ilmater sem armadura e sem expulsar mortos-vivos, com uma habilidade inata própria de Ilmater que não seja absorver para si o dano dos companheiros (ele joga a saga sem levar dano) | Na versão final: em partida, o kit não veste armadura nem expulsa; a CA e a inata compensam na MESMA montagem, com fonte de cada número; nenhum poder dele passa dano de companheiro para ele; quem já tem o kit num save recebe; texto da classe igual ao que faz; juiz_classes.py com 0 dominados nos níveis 1, 10, 20 e 30 |
 
 ## 💬 Aguarda decisão (3)
 

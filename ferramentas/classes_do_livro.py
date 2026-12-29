@@ -805,8 +805,8 @@ def conferir(l):
     postos = {eu.encode() for _, eu, _ in m.cantos}
 
     def limpos(b):
-        """sem o efeito que o componente poe nas magias do jogo: a copia de uma delas foi feita antes de ele entrar"""
-        return [e for e in so_efeitos(b) if e[20:28].split(b"\0")[0].lower() not in postos]
+        """sem o efeito que o componente poe nas magias do jogo: a copia de uma delas foi feita antes de ele entrar. O 324 e o 318 contam como um: o 2250, que vem depois, cala o que a aura repete"""
+        return [b"\x3e\1" + e[2:] if e[:2] == b"\x44\1" else e for e in so_efeitos(b) if e[20:28].split(b"\0")[0].lower() not in postos]
     for n, (b, _) in m.spl.items():
         no = l.ler(n, "spl")
         if len(no) < 0x72 or limpos(no) != limpos(b):
