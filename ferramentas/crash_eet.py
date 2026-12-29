@@ -203,8 +203,14 @@ def com_convidados(pasta):
     except Exception as e:  # noqa: BLE001
         print(f"sem a morte e o furto na conta de virtude: {e}")
         so4 = None
-    if so or so2 or so3 or so4:
-        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3, so4) if x)
+    try:  # P125: a arma guardada no corpo, so com os desenhos dela instalados
+        import gestos
+        so5 = gestos.compilar() if tem_marca(pasta, gestos.MARCA) and gestos.convidados.serve(pasta) else None
+    except Exception as e:  # noqa: BLE001
+        print(f"sem a arma guardada no corpo: {e}")
+        so5 = None
+    if so or so2 or so3 or so4 or so5:
+        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3, so4, so5) if x)
     return amb
 
 

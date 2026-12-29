@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P125: arma guardada no corpo em paz e ao conjurar, na mão em luta (biblioteca gestos e gerador guardadas)
 - P125, P185 e P186 voltam da versão 2 (decisão do Rafael, 29/12)
 - Pedidos P352 a P357 (toda ação com animação)
 - Prova dos arremessos em partida (--jogar)
@@ -432,7 +433,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Provar_cena_chegada: o relógio da fala e o uvDito do motor, e o teste confere no motor de verdade
 - Provar_estresse_feiticos andar: a equipe inteira anda, julgada pela posição no save (P180); falta a partida que confirma
 - Provar_cena_chegada --varre: um Escape por chegada, em instantes diferentes depois do adeus (P50)
-- P286: tom das falas do mago a decidir; direcao de ator em ingles nas falas da Visionaria (P19)
+- P286: tom das falas do mago a decidir; direção de ator em ingles nas falas da Visionaria (P19)
 - Candidata com 1750, 1760 e 1770 montada: 15 de 15; título oficial no nome dos diarios tem motivo
 - Respostas do Rafael (P275 aprovado, P276 como esta) e pedidos P283 a P285
 - Bloco 90: 1780 liberado pelo parise-linux, com os passos para por no mod

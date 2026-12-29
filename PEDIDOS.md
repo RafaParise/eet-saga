@@ -6,8 +6,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 140 |
 | Provado em cópia | 18 |
-| Em andamento | 70 |
-| Na fila | 47 |
+| Em andamento | 72 |
+| Na fila | 45 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 2 |
@@ -181,7 +181,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P329 | Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais | Na versão final: docs com toda classe e kit que acha armadilha (tirados do jogo por programa), como cada um acha e o que consegue fazer com ela, pelo livro com página ou link; diferença medida em partida com a mesma armadilha para ladrão, xamã e monge; texto igual ao efeito; sem quebrar o P275 (quem acha também tenta desarmar) |
 | P330 | Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo | Na versão final: em partida, quem tem Punga ataca corpo a corpo e o jogo tenta o roubo sozinho, com chance pela perícia e regra de livro com página ou link; item roubado vai para a mochila e some do inimigo, sem duplicar; item de história e item preso nunca saem; falha tem consequência escrita; funciona com mochila cheia; vale para todas as classes que têm Punga; texto igual ao efeito |
 
-## 🔨 Em andamento (70)
+## 🔨 Em andamento (72)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -197,6 +197,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P99 | Retrato sem repetição: quem aparece no jogo (Jaheira, Khalid e os outros) não pode ser opção de rosto nem personagem pronto na criação, e cada personagem do jogo tem uma foto só, também nos diálogos | Na versão final: comparação por IMAGEM (não por nome de arquivo) com 0 rosto de personagem do jogo na lista da criação e 0 retrato repetido entre personagens diferentes; personagens prontos da lista de importar conferidos do mesmo jeito; folha de contato olhada; foto da lista |
 | P121 | Ícone e boneco de cada item fiéis à história, às características e ao contexto dele (há itens cuja descrição diz uma coisa e o ícone e o boneco mostram outra); na dúvida, revisar a fonte original | Na versão final: docs com cada item que tem descrição própria: o que o texto original diz da aparência (material, cor, forma, tamanho), se o ícone e o boneco mostram isso, e o que foi refeito; 0 divergência sem motivo escrito; folha texto x ícone x boneco olhada; nenhum texto original mudado para caber no desenho |
 | P122 | Itens gigantes, que dão penalidade a quem usa, com tamanho de gigante no boneco e no ícone, conforme a história e as características originais | Na versão final: docs com cada item grande demais (pela descrição ou pela penalidade nos dados), a fonte e a escala usada; foto em jogo de cada um ao lado de uma arma comum, com a mão no cabo; penalidades iguais às originais |
+| P125 | Itens equipados evidentes no corpo: cajado, espada e machado de duas mãos nas costas; maça, espada longa e estrela da manhã na cintura | Na versão final: foto de cada tipo de arma guardada (costas ou cintura) em paz e na mão em luta, nas oito direções, sem arma duplicada; docs com o que o motor não permite |
 | P127 | Todo item pode ser pintado de qualquer cor, inclusive os que têm cor e característica próprias: começa sempre na cor original do item e muda no Rupert | Na versão final: programa em 0 para item visível que não aceite tinta nas partes dele; item novo com a cor original; três itens de cor própria (arma, elmo, armadura) pintados no Rupert, com foto antes e depois, iguais após gravar, carregar, tirar e vestir; volta à cor original possível |
 | P138 | Revisar TODOS os feitiços, novos e originais: efeito, dano, duração, alcance, resistência, nível de conjurador e texto | Na versão final: programa em 0 para magia com efeito quebrado, recurso que falta, número diferente do original ou texto que não bate com o efeito; docs com cada magia e o resultado; as de risco (invocar, transformar, parar o tempo, sequência, contingência) lançadas em jogo com o save conferido |
 | P139 | Revisar cada classe e cada kit minuciosamente, em todos os aspectos, novos e originais, começando por onde há mais problema | Na versão final: docs com uma ficha por classe e kit (vida, TAC0, salvaguardas, perícias, magias, poderes, restrições, HLA, texto) conferida contra as tabelas originais; programa em 0 para divergência sem motivo escrito; a ordem de trabalho sai do número de defeitos medidos |
@@ -255,8 +256,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P344 | Animações das próprias magias (projétil, explosão, área, aura e efeito em quem recebe) refeitas e melhoradas com base nas do Icewind Dale, em todos os feitiços | Na versão final: docs com 100% das magias e poderes: o desenho de hoje, o do Icewind Dale quando existe e o que ficou, com a origem do arquivo; 0 magia com desenho que não combina com o elemento dela, sem desenho ou com o desenho pior que o do Icewind Dale que existe; em partida, foto antes e depois de cada desenho trocado, olhada; área mostrada igual à área real; efeito e duração iguais aos de antes; sem queda e sem perder quadros com muitos conjuradores ao mesmo tempo |
 | P345 | Arma arremessada voa na velocidade que condiz: faca, martelo e machado hoje são lentos no ar (exemplos dele; vale para toda arma e objeto que se joga, dardo e azagaia inclusive) | Na versão final: tabela com 100% dos projéteis de arma arremessada, a velocidade antiga e a nova, tirada de medida ou de fonte escrita; programa em 0 para arremessada fora da tabela; em partida, tempo de voo medido na mesma distância de adaga, martelo, machado, azagaia e dardo, antes e depois, ao lado da flecha; dano, acerto, alcance e ataques por rodada iguais aos de antes |
 | P347 | Mais formas de arremessar e de golpear, somadas às originais e sorteadas, para nunca ver sempre o mesmo movimento | Na versão final: docs com os movimentos de cada tipo de arma e de cada corpo, os originais e os novos; 0 movimento original removido (comparado por conteúdo); toda arma de arremesso e de mão com pelo menos três movimentos sorteados; sequência de fotos em luta mostrando os diferentes, em corpo novo e antigo; arma sempre na mão certa (mao_e_arma.py em 0) |
+| P356 | Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta | Na versão final: em partida, sequência de fotos com arma de uma mão, de duas mãos, arco, duas armas e escudo: a arma sai da mão, aparece guardada, o feitiço sai e ela volta; varinha usada fica na mão; ataque, defesa e tempo de conjuração iguais aos de antes; interrompido, morto ou carregado no meio, a arma volta; depende do P125 |
 
-## 📋 Na fila (47)
+## 📋 Na fila (45)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -264,7 +266,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P90 | Perícias do IWD2 em toda a saga | Na versão final: perícias vistas na ficha e com efeito medido em jogo; docs com as 16, o efeito de cada uma ou por que não dá |
 | P91 | Recrutáveis e equipe criada na saga toda, sem exceção | Na versão final: um recrutável e um criado levados por todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2), provas de passagem e viagem em 0 |
 | P104 | Os melhores e mais modernos pacotes de modelos de personagens e NPC, instalados | Docs com cada pacote achado, versão, sim ou não e motivo; os sim no WeiDU.log da versão final, com foto antes e depois |
-| P125 | Itens equipados evidentes no corpo: cajado, espada e machado de duas mãos nas costas; maça, espada longa e estrela da manhã na cintura | Na versão final: foto de cada tipo de arma guardada (costas ou cintura) em paz e na mão em luta, nas oito direções, sem arma duplicada; docs com o que o motor não permite |
 | P150 | Lista da EET congelada: pedido novo vai para a versão 2; na final só conserto de defeito | Memoria/VERSAO-2.md existe, e na troca da versão final nenhum item entrou no jogo sem pedido até P149 ou defeito |
 | P153 | Feitiços literalmente iguais, só escritos de outra forma: manter apenas um, na melhor versão | Na versão final: programa que compara EFEITO por EFEITO (não o nome) todos os feitiços que se aprendem, com 0 par igual fora dos motivos escritos; docs com cada par, qual ficou e por quê; pergaminho, loja, livro de magias e save que tinham o retirado passam a ter o que ficou; os parecidos com número diferente continuam (P93) |
 | P168 | Estressar todos os componentes: tentar quebrar o jogo de todas as formas | Na versão final: docs com cada componente instalado, a prova de estresse que passou por ele e o resultado; nenhum sem prova ou motivo |
@@ -305,7 +306,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P353 | Discípulo de dragão com movimento do corpo ao soprar (fogo e os outros elementos) | Na versão final: em partida, sequência de fotos do discípulo soprando, em homem e mulher: o corpo se inclina e o sopro sai da boca, com o elemento da espécie dele; vale para todo personagem jogável com sopro, por lista de programa; dano, área e tempo iguais aos de antes |
 | P354 | Movimento próprio para detectar armadilhas e ilusões e para desarmar armadilhas (e abrir fechaduras) | Na versão final: em partida, sequência de fotos de cada perícia (procurar armadilha, achar ilusão, desarmar, abrir fechadura), diferentes entre si, em corpo alto e baixo; a chance e o tempo da perícia iguais aos de antes; save abre no meio da ação |
 | P355 | Movimento próprio para roubar, de pessoas e de animais | Na versão final: em partida, sequência de fotos de Punga contra uma pessoa e contra um animal (o ladrão se abaixa no animal), com sucesso e com falha; chance pela perícia igual à de antes; docs com quais animais têm o que roubar e a fonte |
-| P356 | Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta | Na versão final: em partida, sequência de fotos com arma de uma mão, de duas mãos, arco, duas armas e escudo: a arma sai da mão, aparece guardada, o feitiço sai e ela volta; varinha usada fica na mão; ataque, defesa e tempo de conjuração iguais aos de antes; interrompido, morto ou carregado no meio, a arma volta; depende do P125 |
 | P357 | Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros | Na versão final: em partida, foto da mesma magia lançada da memória (sem pergaminho) e do pergaminho (com ele), por mago, sacerdote e ladrão; 100% dos pergaminhos por programa; o pergaminho some ao fim, como no livro, com a página em docs; tempo e efeito iguais aos de antes |
 
 ## 💬 Aguarda decisão (3)

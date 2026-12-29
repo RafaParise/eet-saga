@@ -267,7 +267,7 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 
 - **Mods de personagens:** todos os que couberem, traduzidos e com marca de origem P49 💡 P78 💡 P79 💡 P80 💡
 - **Arte refeita:** ícones, figuras e modelos de todos os itens e personagens, cada arma com o próprio boneco P115 💡 P116 💡 P120 💡 P123 💡 P130 💡 P133 💡 P147 💡
-- **O que se carrega, à vista:** bolsas, aljavas, armas nas costas e na cintura, capas, anéis e o Boo no ombro do Minsc P124 💡 P125 📋 P188 💡 P189 💡 P190 💡
+- **O que se carrega, à vista:** bolsas, aljavas, armas nas costas e na cintura, capas, anéis e o Boo no ombro do Minsc P124 💡 P125 🔨 P188 💡 P189 💡 P190 💡
 - **Gestos:** varinha na mão, beber a poção, ler o pergaminho, frascos que voam iguais ao ícone P185 📋 P186 📋 P187 💡
 - **Raça e classe no corpo:** asas, chifres, olhos, escamas e auras P193 💡 P194 💡
 - **Luz e escuridão** valendo para cada raça P192 💡
@@ -477,7 +477,7 @@ Ainda sem lugar nas seções acima.
 - P353 📋 Discípulo de dragão com movimento do corpo ao soprar (fogo e os outros elementos)
 - P354 📋 Movimento próprio para detectar armadilhas e ilusões e para desarmar armadilhas (e abrir fechaduras)
 - P355 📋 Movimento próprio para roubar, de pessoas e de animais
-- P356 📋 Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta
+- P356 🔨 Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta
 - P357 📋 Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
@@ -532,7 +532,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 187 componentes, um a um |
 
-Em números: 736 programas em Python e 2722 testes automáticos.
+Em números: 739 programas em Python e 2731 testes automáticos.
 
 ## Como o trabalho é conferido
 
