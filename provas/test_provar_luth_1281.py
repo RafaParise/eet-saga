@@ -110,3 +110,16 @@ def test_andar_ja_passou_por_kuldahar():
     assert "'Para lugar nenhum'" in x and "'Para lugar nenhum'" not in p.lua()
     grava = 'SetGlobal("IWD_CHAPTER"'
     assert x.index(grava) < x.index("MoveToArea('ID2109')") and grava not in p.lua()
+
+
+def test_venda():
+    (g, gu), (m, tu) = p.GUARDADO, p.TOMADO
+    boa = {"ficou": {"bau": {(g, 0, 0, 0, 0): 1}, "itens": {m}}, "volta": {"itens": set(), "globais": {"uvnorte1": 1, gu.lower(): 99, "uvguarda1": 8}}}
+    assert p.a_venda(boa) == []
+    for muda, diz in ((lambda x: x["volta"]["globais"].pop(gu.lower()), "iria a venda"), (lambda x: x["volta"]["globais"].update({tu.lower(): 99}), "nao iria a venda"), (lambda x: x["volta"]["globais"].update(uvguarda1=6), "parou no passo 6"),
+                      (lambda x: x["volta"]["globais"].update(uvnorte1=5), "SEM PROVA"), (lambda x: x["ficou"].update(bau={}), "SEM PROVA")):
+        x = copy.deepcopy(boa)
+        muda(x)
+        assert any(diz in z for z in p.a_venda(x)), diz
+    com, sem = (p.lua(venda=v, convidados=True, familiares=True) for v in (True, False))
+    assert com.count(g) == 1 == com.count(m) and g not in sem and com.index("uvLog('fecha.')") < com.index(m)

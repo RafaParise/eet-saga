@@ -192,7 +192,7 @@ O que o kit tem foi lido na descrição dentro da `_prova-final-q`, em 28/12. A 
 | Velha Ordem | **nada**: "tem os poderes de todo monge" | Mão Aberta (a escola de luta pura) | rajada que derruba ou empurra (3), +1d4 + Sabedoria por soco e cura de 3 x nível (6), explosão de ki (9) |
 | Alquebrados (Ilmater) | **nada**: "tem os poderes de todo monge" | nenhuma: o BG3 não tem monge do sofrimento | imune a medo, Sofrimento Sagrado e redução de dano, do Campeão Martirizado de Ilmater (acima) |
 
-Velha Ordem e Alquebrados hoje só mudam a tendência permitida: são o mesmo monge com outro nome. São os dois primeiros a tratar.
+Velha Ordem e Alquebrados hoje só mudam a tendência permitida: são o mesmo monge com outro nome. São os dois primeiros a tratar. Proposta de ficha: `docs/fichas-monge-rascunho.json`.
 
 ## Leitura disto (opinião, para você decidir)
 - **Ladrão no fim da saga:** golpe improvisado, foco interior e indetectável, dos níveis 11 e 16, atacam a fraqueza certa (luta frontal, sozinho) sem sair da 2ª edição. O golpe improvisado é o mais forte.

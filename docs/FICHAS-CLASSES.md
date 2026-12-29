@@ -3,7 +3,7 @@
 Gerado por `python3 ferramentas/fichas_classes.py --md`; não editar à mão. Dados: `docs/fichas-classes.json`.
 **Proposta não é jogo:** só está no jogo o que diz *sim* na última coluna. Os livros foram lidos em cópia digital, que dá a seção e não a página impressa.
 
-Com ficha: 3. Sem ficha: 57.
+Com ficha: 6. Sem ficha: 54.
 
 ## Como se converte de uma edição para a outra
 
@@ -15,6 +15,8 @@ Com ficha: 3. Sem ficha: 57.
 - **C6.** '3 + modificador por dia' vale 6: modificador +3 de quem tem 16, o mínimo que o especialista precisa.
 - **C7.** 'Soma o modificador de Carisma ao dano da magia' vira +15% no dano daquele elemento: +4 (Carisma 18) sobre os 28 pontos médios de 8d6.
 - **C8.** Classe de armadura. A 3.5 e o BG3 sobem do 10; a 2ª desce do 10: 13 vira 7 e cada +1 natural vira -1.
+- **C9.** Vida vinda do Baldur's Gate 3 vale dois terços: um druida de nível 12 com Constituição 16 tem 99 pontos lá (8 no 1, 5 por nível, +3 em todos) e 64 de média aqui (9d8, +2 até o 9, 2 por nível depois).
+- **C10.** Animal da 3.5: cada dado de vida a mais dá os pontos que a ficha do animal já usa por dado e -1 no TAC0; armadura natural segue a C8; Força e Destreza seguem a C5, arredondadas para cima.
 
 ## Adivinho (`DIVINER`, mago): proposta
 
@@ -58,6 +60,23 @@ Paga com: Uma magia a menos por círculo por dia (jogo original).
 | 15 | Apoteose | Imune a sono, a paralisia e ao elemento da cor; +2 de Força, +1 de Carisma; enxerga no escuro. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Dragon_Disciple) | no 10: modelo do meio-dragão, +4 Força, +2 Carisma, armadura natural +4, visão no escuro, imune a sono, paralisia e ao elemento | C1: 10 + 5 = 15; C5; C3. O componente de hoje dá no 16 | 101 (39, 109, 175, 185), 44, 6, 63 e a resistência a 100% | parcial |
 | 17 | Sopro duas e três vezes | 2 vezes por dia no 17 e 3 no 20. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/sorcerer/bloodlines/bloodlines-from-paizo/draconic-bloodline/) | 1 vez no 9, 2 no 17, 3 no 20 | C1 | tabela da classe: ganha o feitiço de novo | não |
 
+## Druida totêmico (`TOTEMIC_DRUID`, druida): proposta
+
+Druida que chama e comanda animais. O espírito tem de segurar a linha de frente do começo ao fim da saga; quem o protege é a magia do druida.
+
+Paga com: Não tem as formas do druida comum, só a do próprio totem (jogo original, afrouxado pelo livro, que dá as duas). A forma do totem não cura, e a ferida dela continua no corpo humano (Complete Druid's Handbook). O totem é escolhido uma vez e não muda.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Animal espiritual | Chama por 6 turnos um urso, lobo, leão ou cobra espiritual, 1 vez por dia e mais 1 a cada 5 níveis. Cresce no 3, 5, 7 e 10. | [jogo original](https://regalgoblins.com/2erules/CDH/DD05057.htm) | não existe no livro: é do Baldur's Gate 2 | fica o do jogo original | 67 (SPCL621) | sim |
+| 1 | Forma do totem | Vira o animal do totem nível/3 + 1 vezes por dia: urso (CA 7, 3 ataques, 1d3/1d3/1d6), lobo (CA 7, 1 ataque, 1d4+1), leão (CA 5, 3 ataques, 1d4/1d4/1d10) ou cobra (CA 6, 1 ataque de 1 e veneno). | [AD&D 2ª edição](https://regalgoblins.com/2erules/CDH/DD05057.htm) | vira o totem, do tamanho de um rato ao de um urso, nível/3 (para baixo) + 1 vezes por dia, sem cura | nenhuma; os números são os do urso negro, lobo, leão e cobra venenosa do Monstrous Manual | 214 (escolha do totem, uma vez), depois 111 e 146 como nas outras formas | não |
+| 1 | Fala dos bichos | Animais comuns e gigantes da espécie do totem não o atacam. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CDH/DD05057.htm) | conversa livremente com a espécie do totem, como na magia falar com animais | conversa não existe no motor: vira paz com a espécie | 177 por raça, em volta do druida; a provar | não |
+| 2 | Aura do espírito | 1 vez por descanso, por 1 turno: cada aliado a até 9 metros ganha 5 pontos de vida temporários, mais 1 por nível do druida. | [D&D 5ª edição](https://dnd5e.wikidot.com/druid:shepherd) | no 2, espírito do urso: 5 + nível em vida temporária a cada criatura escolhida na aura, por 1 minuto | C1; o número fica igual: é menor que o de uma magia de cura do mesmo nível | 18 em área, com duração | não |
+| 6 | Invocador poderoso | Todo animal que ele chama tem 2 pontos de vida a mais por dado de vida. | [D&D 5ª edição](https://dnd5e.wikidot.com/druid:shepherd) | no 6, feras e fadas chamadas por magia ganham 2 pontos por dado e golpes mágicos | C1; o golpe mágico já existe: os espíritos ferem como arma +4 ou +6 | 18 na ficha dos animais chamados por ele | não |
+| 10 | Espírito guardião | Durante a aura, o animal chamado recupera metade do nível do druida por rodada. | [D&D 5ª edição](https://dnd5e.wikidot.com/druid:shepherd) | no 10, a fera chamada que termina o turno na aura recupera metade do nível do druida | C1; turno da 5ª edição é a rodada daqui | 98 no animal, com a duração da aura | não |
+| 12 | Espírito que não para de crescer | O animal espiritual ganha 2 dados de vida, -2 na CA, +1 de Força e +1 de Destreza no 12, outra vez no 15 e outra no 18. | [D&D 3.5 (SRD)](https://srd.dndtools.org/srd/classes/baseCore/druid.html) | companheiro animal: +2 dados, +2 de armadura natural e +1 em Força e Destreza a cada 3 níveis, até +12, +12 e +6 no 18 | C1, C8 e C10 (8 pontos por dado); só os três degraus depois do 9 a 11, porque até o 10 o jogo já o faz crescer | três fichas a mais por animal em SPCL621 | não |
+| 14 | Chamado fiel | 1 vez por descanso, quando a vida dele fica por um fio, quatro animais surgem e o defendem. | [D&D 5ª edição](https://dnd5e.wikidot.com/druid:shepherd) | no 14, ao cair a 0 ou ficar incapaz, chama quatro feras | C1; no jogo 0 é morte, então o gatilho é vida baixa | 232 (magia por condição) e 67 | não |
+
 ## Mestre das feras (`BEASTMASTER`, patrulheiro): proposta
 
 Patrulheiro que luta em dupla com um animal que cresce com ele. Sozinho tem de ficar atrás do patrulheiro comum em dano; com o animal ao lado, tem de empatar com ele nos níveis 10, 20 e 30.
@@ -71,9 +90,42 @@ Paga com: Nenhuma armadura acima de couro batido (jogo original; o livro diz que
 | 1 | Passo de bicho | +15% para se esconder e para andar em silêncio. | [jogo original](https://regalgoblins.com/2erules/CRH/DD05709.htm) | +5% para se esconder na natureza | fica o do jogo original, maior que o do livro | 59 e 275 | sim |
 | 1 | Amizade com animais | Acalma e atrai animais comuns ou gigantes. | [jogo original](https://regalgoblins.com/2erules/CRH/DD05709.htm) | telepatia a 30 pés: o animal se acalma e não ataca; pode virar companheiro | fica o Enfeitiçar Animal que o jogo dá a cada 2 níveis | 5 (SPCL311) | sim |
 | 5 | Laço de combate | O animal ganha -3 na CA e +3 de dano; do 9 em diante, -4 e +4. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Beast_Master) | no 5, o companheiro soma o bônus de proficiência à CA e ao dano | C1 e C8; o bônus é 3 do 5 ao 8 e 4 do 9 ao 12, e para aí porque o jogo de origem acaba no 12 | 0 e 73 no animal | não |
+| 6 | Animal que cresce | O animal ganha 2 dados de vida, -2 na CA, +1 de Força e +1 de Destreza no 6 e outra vez a cada 6 níveis, até o 36. | [D&D 3.5 (SRD)](https://srd.dndtools.org/srd/classes/baseCore/druid.html) | companheiro animal: +2 dados, +2 de armadura natural e +1 em Força e Destreza a cada 3 níveis de druida, a partir do 3; o patrulheiro conta metade do nível dele | C1, C8 e C10; metade do nível faz o degrau cair a cada 6 | uma ficha por animal e faixa de nível | não |
 | 8 | Invocação de animais | Lança Invocação de Animal 1 no 8, 2 no 10 e 3 no 12. | [jogo original](https://regalgoblins.com/2erules/CRH/DD05709.htm) | no 9, horda de até 100 dados de vida por nível, reunida em uma semana | fica o do jogo original: a horda é exército de campanha e não cabe numa luta de seis | 67 (SPRA304 a SPRA306) | sim |
 | 11 | Fúria bestial | O animal ganha 1 ataque a mais por rodada. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Beast_Master) | no 11, um ataque a mais para os companheiros | C1 | 1 no animal | não |
 
+## Metamorfo (`SHAPESHIFTER`, druida): proposta
+
+Druida que luta transformado. Na forma tem de chegar perto do guerreiro em dano e aguentar a linha de frente nos níveis 1, 10, 20 e 30; fora dela é um druida completo, sem armadura.
+
+Paga com: Nenhuma armadura (jogo original). Só o lobisomem e o lobisomem maior: nenhuma outra forma (jogo original). Por isso as formas elementais do Baldur's Gate 3 ficam de fora. Transformado, não lança magia nem usa item. Mudar de forma não cura: só ao voltar ao corpo humano recupera 1d4 (Complete Druid's Handbook).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Lobisomem | Vira lobisomem 1 vez por dia, mais 1 a cada 2 níveis, até 6 no 11: CA 1, Força 19, 2 ataques de 1d6, 20% de resistência à magia. | [jogo original](https://regalgoblins.com/2erules/CDH/DD05056.htm) | formas desde o 1 em vez do 7, e o dobro de vezes por dia; até o 7, só criatura com metade dos dados de vida do druida | fica o do jogo original: uma forma só, mais forte que as do livro no começo | 111 e 146 (SPCL643) | sim |
+| 2 | Transformação de combate | Transformar-se não gasta a rodada. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Moon) | no 2, assume a forma com a ação bônus | C1; ação bônus vira tempo de lançamento 0 | tempo de lançamento 0 em SPCL643 e SPCL644 | sim |
+| 2 | Vida da fera | Transformado, ganha 5 pontos de vida por nível, de 10 no 2 até 60 no 12. Somem ao voltar. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Wild_Shape) | a forma tem vida própria, que sobe a cada 2 níveis: o lobo vai de 18 no 2 a 97 no 12 | C1 e C9: 18 vira 12 e 97 vira 65; arredondado para 5 por nível e parado no 12, onde o jogo de origem acaba | 18 com a duração da forma, um degrau por nível | não |
+| 2 | Cura lunar | Transformado, gasta uma magia decorada e recupera 1d8 por círculo dela. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Moon) | no 2, gasta espaços de magia para recuperar 1d8 por círculo, na forma | C1; nenhuma no dado | 214 (escolha do círculo) e 17; tirar a magia decorada ainda está a provar no motor | não |
+| 4 | Garras que crescem | Os golpes da forma dão 1d6 a mais; 1d8 no 8 e 1d10 no 12. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Wild_Shape) | no 4, o lobo dá 1d6 a mais; o dado sobe um tamanho no 8 e outro no 12 | C1; nenhuma no dado | uma arma de forma por degrau (hoje CDBRBRP e CDBRBRP2) | não |
+| 6 | Golpe primitivo | Os golpes da forma ferem como arma +2; +3 no 9 e +4 no 11. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Moon) | no 6, os ataques na forma vencem resistência e imunidade a dano não mágico | na 2ª edição a imunidade é por encanto: o +2 já vem do jogo desde o 1; +3 e +4 nos níveis em que o druida sem kit os recebe pelo Urso Polar (9) e pelo Elemental do Fogo (11) | encanto da arma da forma | parcial |
+| 7 | Garras sem mudar o corpo | Em corpo humano, 2 ataques de 1d3 mais a Força. Cada uso conta como 1 transformação. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CDH/DD05056.htm) | no 7, transforma só parte do corpo: garras de urso, 2 ataques de 1d3 mais a Força; presas com veneno; asas | só as garras; voo e veneno ficam de fora, um por não existir no motor e o outro por não ser de lobo | 111 (arma nas mãos) | não |
+| 13 | Lobisomem maior | Vira lobisomem maior 1 vez por dia, mais 1 a cada 2 níveis, até 7 no 25: CA -6, Força 21, 3 ataques de 1d8, 50% contra os elementos, 40% de resistência à magia, regenera. | [jogo original](https://regalgoblins.com/2erules/CDH/DD05056.htm) | não existe no livro: é do Baldur's Gate 2 | fica o do jogo original | 111 e 146 (SPCL644) | sim |
+
+## Vingador (`BEAST_FRIEND`, druida): proposta
+
+Druida que ataca com magia de mago e formas venenosas. Tem de ser o druida que mais fere com magia, e pagar em corpo.
+
+Paga com: Nenhuma armadura acima de couro (jogo original; é também a regra do druida no livro). -2 em Força e Constituição na criação (jogo original). O livro não tem esta pena, só -1 de reação: fica, porque sem ela o vingador teria tudo do druida comum e mais, sem pagar nada.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Magia da terra ferida | Ganha uma magia de mago por círculo, 1 vez por dia cada: Esfera Cromática no 1, Teia no 3, Raio no 5, Invisibilidade Melhorada no 7, Caos no 9 e Cadeia de Raios no 11. | [jogo original](https://bg3.wiki/wiki/Circle_of_the_Land) | círculo da Terra: do 3 ao 9, magias fora da lista do druida sempre prontas, entre elas Teia, Raio e Invisibilidade Maior | fica a lista do jogo original; o círculo da Terra só confirma que druida com magia de mago é regra de livro | 171 (SPDR101 a SPDR601) | sim |
+| 1 | Arma a mais | Um ponto de perícia de arma a mais na criação, em arma que o druida possa usar. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CDH/DD05047.htm) | uma perícia de arma a mais, em qualquer uma que o ramo dele permita | nenhuma | 214 e 233, uma vez; a provar | não |
+| 2 | Recuperação natural | 1 vez por dia, fora de combate, recupera magias gastas cujos círculos somem até 1; 2 no 3, 3 no 5, 4 no 7, 5 no 9 e 6 no 11. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Land) | no 2, recupera espaços de magia fora de combate, com 1 carga; 2 no 3, 3 no 5, 4 no 7, 5 no 9 e 6 no 11 | C1 | 261 tipo 1 (sacerdote), um feitiço por degrau | não |
+| 6 | Passo da terra | Teia, Enredar e Graxa não o prendem. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Land) | no 6, terreno difícil não atrasa e há vantagem contra plantas mágicas que prendem | C1; terreno difícil vira as três magias que prendem no chão | 101 e 206 | não |
+| 7 | Formas do vingador | Aranha Espada, Filhote de Serpe e Salamandra de Fogo, além das formas do druida; mais 1 uso de cada no 19. | [jogo original](https://regalgoblins.com/2erules/CDH/DD05047.htm) | não existe no livro do kit: é do Baldur's Gate 2 | fica o do jogo original | 111 e 146 (SPCL632 a SPCL634) | sim |
+| 10 | Proteção da natureza | Imune a veneno e doença; seres elementais e fadas não o encantam nem amedrontam. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Circle_of_the_Land) | no 10, imune a veneno e doença, e elementais e fadas não o encantam nem amedrontam | C1; a imunidade a veneno já vem no 9, para todo druida, do Icewind Dale | 101 e 173 (CDIDRPS); encanto e medo por raça a provar | parcial |
+
 ## Sem ficha ainda
 
-`BARD`, `BLADE`, `JESTER`, `SKALD`, `CLERIC`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `BEAST_FRIEND`, `SHAPESHIFTER`, `TOTEMIC_DRUID`, `FIGHTER`, `BARBARIAN`, `BERSERKER`, `DWARVEN_DEFENDER`, `KENSAI`, `WIZARD_SLAYER`, `MAGE`, `ABJURER`, `CONJURER`, `ENCHANTER`, `ILLUSIONIST`, `INVOKER`, `NECROMANCER`, `TRANSMUTER`, `WILDMAGE`, `MONK`, `BROKEN_ONES`, `DARK_MOON`, `OLD_ORDER`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `THIEF`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`
+`BARD`, `BLADE`, `JESTER`, `SKALD`, `CLERIC`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `FIGHTER`, `BARBARIAN`, `BERSERKER`, `DWARVEN_DEFENDER`, `KENSAI`, `WIZARD_SLAYER`, `MAGE`, `ABJURER`, `CONJURER`, `ENCHANTER`, `ILLUSIONIST`, `INVOKER`, `NECROMANCER`, `TRANSMUTER`, `WILDMAGE`, `MONK`, `BROKEN_ONES`, `DARK_MOON`, `OLD_ORDER`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `THIEF`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`

@@ -55,7 +55,9 @@ def xp_da_equipe(equipe_save):
 
 
 def magias(xp_efeito):
-    return {"UVPNMENO": mv().des.magia(104, -xp_efeito, 0)}
+    b = bytearray(mv().des.magia(104, -xp_efeito, 0))
+    struct.pack_into("<BBI", b, 0x9A + 12, 1, 0, 0)  # permanente: com os 600 s do des.magia so muda o valor passageiro, e o save fica igual (28/12/2026)
+    return {"UVPNMENO": bytes(b)}
 
 
 def botoes(fase):
@@ -97,14 +99,14 @@ def passos(xp):
         if nome == "baixou":  # Escape cai nas Opcoes; Carregar > 1a linha (o save rapido mais novo) > Carregar, como no provar_volta.py
             t += (f"log:UVREF.fase.{recarga}[.] tecla:Escape espera:1.5 clique:ESC_MENU/LOAD_GAME_BUTTON espera:1.5 clique:637,390 espera:3 "
                   "foto:lista clique:LOAD/LOAD_BUTTON espera:9 foto:recarregou ")
-    return (t + "foto:fim").split()
+    return (t + "log:UVREF.botao.controle espera:1 foto:fim").split()  # sem esperar, o jogo fechava no ultimo save e o controle nunca era lido
 
 
 def ler_botoes(log):
     """{fase: {vaga: True/False}} das linhas 'UVREF botao FASE 0=true 1=false ...'; a ultima linha de cada fase vale"""
     out = {}
     for fase, resto in re.findall(r"UVREF botao (\w+) ((?:\d=\w+ ?)+)", log):
-        out[fase] = {int(k): v == "true" for k, v in re.findall(r"(\d)=(\w+)", resto)}  # retrato i = vaga i
+        out[fase] = {int(k): v in ("true", "1") for k, v in re.findall(r"(\d)=(\w+)", resto)}  # retrato i = vaga i; o motor responde 0 ou 1
     return out
 
 

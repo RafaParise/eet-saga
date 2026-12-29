@@ -6,11 +6,12 @@ import pytest
 from instalar import instalado
 
 JOGO = Path.home() / "Jogos/_teste-limpo"
+NORTE = [p for p in (Path.home() / "Jogos/EET-iwd/eet/override/UVNORTE.bcs",) if p.exists()]  # o 1970 da EET, que a _teste-limpo nao tem; so lido
 
 
 @pytest.fixture(scope="session")
 def montagens(tmp_path_factory):
-    donos = [instalado(JOGO, tmp_path_factory.mktemp("j") / "j", vezes=n) for n in (1, 2)]
+    donos = [instalado(JOGO, tmp_path_factory.mktemp("j") / "j", vezes=n, mais=NORTE) for n in (1, 2)]
     with ThreadPoolExecutor(2) as p:
         yield list(p.map(lambda d: d.__enter__(), donos))
     for d in donos:

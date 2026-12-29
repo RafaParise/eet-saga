@@ -444,7 +444,7 @@ Ainda sem lugar nas seções acima.
 - P320 📋 Nenhuma classe ou kit melhor que os outros nem obrigatório: qualquer escolha diverte a saga inteira
 - P321 📋 Nenhum item, arma ou estilo de luta melhor que todos os outros
 - P322 🔨 Unificar e reescrever todas as classes, kits e habilidades numa regra só, pelos livros, usando também as edições novas (exemplo dele: discípulo de dragão com apoteose, voo e poderes), para ninguém ficar preso a uma classe, arma ou estilo jogando sozinho ou na dificuldade máxima
-- P323 📋 Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece
+- P323 🔨 Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece
 - P324 📋 Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro
 - P325 🔨 Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam
 - P326 ✅ Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada
@@ -476,7 +476,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 326 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 162 componentes, um a um |
 
-Em números: 629 programas em Python e 2230 testes automáticos.
+Em números: 630 programas em Python e 2237 testes automáticos.
 
 ## Como o trabalho é conferido
 

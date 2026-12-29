@@ -60,10 +60,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("--base", type=Path)
+    ap.add_argument("--base", type=Path, default=Path.home() / ".cache/eet-prova-volta/base", help="partida do EET de onde a prova parte")
     ap.add_argument("--arma", default="sw1h62")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
+    if not a.so_comparar and not (a.base / "BALDUR.gam").exists():
+        ap.error(f"--base {a.base}: nao e uma partida do EET (falta BALDUR.gam)")
     irma = json.loads(b2.NOMES.read_text())[a.arma]
     if not a.so_comparar:
         from provar_corpos import livre  # noqa: PLC0415

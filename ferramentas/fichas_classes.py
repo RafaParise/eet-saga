@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-EDICOES = {"2ª": "AD&D 2ª edição", "jogo": "jogo original", "3.5": "D&D 3.5 (SRD)", "Pathfinder": "Pathfinder", "BG3": "Baldur's Gate 3 (5ª edição)"}
+EDICOES = {"2ª": "AD&D 2ª edição", "jogo": "jogo original", "3.5": "D&D 3.5 (SRD)", "Pathfinder": "Pathfinder", "BG3": "Baldur's Gate 3 (5ª edição)", "5ª": "D&D 5ª edição"}
 CAMPOS = ("nome", "regra", "edicao", "fonte", "livro", "conversao", "motor", "hoje")
 
 

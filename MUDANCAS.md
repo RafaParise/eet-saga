@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Régua das classes: linha de nome repetido apagava a anterior em 13 tabelas; so o clérigo puro e dominado em todos os níveis
+- P275 e BG1 em 0
+- P319/P322: juiz de dominancia entre classes e kits; clérigo puro e monge dos Alquebrados são os dois dominados em todos os níveis
+- P319/P322/P323: fichas do metamorfo, totêmico e vingador; animal do mestre das feras cresce até o 36; prova da bastarda com base padrão
 - Leitor: nome em maiusculas lia o arquivo velho; P326 fechado; leituras de P172, P195, P196 e P223 em 0 no jogo instalado
 - P323 a P325: números de hoje das formas de druida e dos animais do totêmico (so leitura)
 - P326: copia p78/certa analisada e registros guardados; P78 e P87 completos; ficha do mestre das feras

@@ -29,6 +29,8 @@ E, ROTA = t.r.eval_, t.vi.ROTAS[False]
 DADOS = [(n, q) for n, q in b.DADOS if not n.startswith("BAG")] + [("AMUL14", 0)]
 OURO, PREMIO = 777, 10000
 NA_MAO, BOLSA = "SW1H05", "BAG02"  # ganhos depois de fechar o bau: a espada o conduto toma, a bolsa Luth guarda (fatia 2)
+# --venda (guardado.tph): dois itens do Norte que a EET poria a venda (1970, itens_do_norte.tph): o 1o vai para o bau, o 2o chega depois de o bau fechar e o conduto o toma
+GUARDADO, TOMADO = ("AMAUNAT", "UVJ001"), ("AMULBAR", "UVJ002")
 FALA = E('ActionOverride("uvluth1",StartDialogNoSet(Player1))')
 # cada etapa: o que responder. A resposta mais especifica fica por ultimo no menu e ganha (uvFala olha de baixo para cima)
 DEIXA = "'Para casa', 'Longe', 'Temos coisas', 'Para quem vier', 'Vai demorar'"
@@ -81,10 +83,10 @@ def paradas(base, andar, depois="chegada", n=len(AREAS)):
     return (*base[:i], *(f"area{k}" for k in range(1, n + 1)), "andou", *base[i:])
 
 
-def etapas(andar=None, nada=False):
+def etapas(andar=None, nada=False, venda=False):
     """[(ms, Lua)] no lugar da cena da volta. andar = a missao (variavel, aberta, fechada) do --andar, ou None"""
     salva = lambda n: (4000, f"uvLog('{n}.') " + E("SaveGame(1)"))  # noqa: E731
-    da = " ".join(E(f'GiveItemCreate("{n}",Player1,{q},0,0)') for n, q in DADOS) + " " + E(f"GiveGoldForce({OURO})")
+    da = " ".join(E(f'GiveItemCreate("{n}",Player1,{q},0,0)') for n, q in DADOS) + " " + E(f"GiveGoldForce({OURO})") + (" " + E(f'GiveItemCreate("{GUARDADO[0]}",Player1,0,0,0)') if venda else "")
     # quem venceu o Vale ja passou por Kuldahar: com IWD_CHAPTER 0 a ID2100 abre a tela do capitulo e a prova para nela (28/12)
     abre = " " + E(f'SetGlobal("{andar[0]}","GLOBAL",{andar[1]})') + " " + E('SetGlobal("IWD_CHAPTER","GLOBAL",6)') if andar else ""
     vence = (6000, " ".join(E(f'SetGlobal("{g}","GLOBAL",1)') for g in ROTA["fim"]) + " " + E('SetGlobal("UVTEMPO","GLOBAL",1)') + " " + da + abre)
@@ -95,19 +97,19 @@ def etapas(andar=None, nada=False):
                 (4000, f"uvAcha = {{'Não temos nada', 'Esperar a última noite', 'lá antes de partir'}} uvLog('pede') " + FALA)]
     return [vence, *anda, luth,
             (2000, f"uvAcha = {{{DEIXA}}} " + FALA), (12000, "uvPoe()"), (3000, DEPOSITA), (3000, f"uvAcha = {{{PEDE_OURO}}} uvLog('fecha.')"),
-            (14000, f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), (12000, "uvLog('ficou') " + E(f'GiveItemCreate("{NA_MAO}",Player2,1,0,0)') + " " + E(f'GiveItemCreate("{BOLSA}",Player2,1,0,0)') + " " + E("GiveGoldForce(55)")), salva("ficou"),
+            (14000, f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), (12000, "uvLog('ficou') " + E(f'GiveItemCreate("{NA_MAO}",Player2,1,0,0)') + " " + E(f'GiveItemCreate("{BOLSA}",Player2,1,0,0)') + " " + E("GiveGoldForce(55)") + (" " + E(f'GiveItemCreate("{TOMADO[0]}",Player2,0,0,0)') if venda else "")), salva("ficou"),
             (4000, f"uvAcha = {{{VAI}, 'lá antes de partir'}} uvLog('pede') " + FALA)]
 
 
-def fases(andar=None, nada=False, **quem):
+def fases(andar=None, nada=False, venda=False, **quem):
     f = t.fases(ROTA, **quem)
     i = next(k for k, (_, x) in enumerate(f) if f'StartCutScene("{ROTA["cena"]}")' in x)
-    return f[:i] + [(8000, "uvLog('comeca')"), *etapas(andar, nada)] + f[i + 1:]
+    return f[:i] + [(8000, "uvLog('comeca')"), *etapas(andar, nada, venda)] + f[i + 1:]
 
 
-def lua(andar=None, nada=False, **quem):
+def lua(andar=None, nada=False, venda=False, **quem):
     base = t.lua(ROTA, **quem)
-    return sem_vigia(base[:base.index("uvP = {")] + b.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(andar, nada, **quem)) + "}\n", 1)
+    return sem_vigia(base[:base.index("uvP = {")] + b.LUA + "uvP = {\n" + "".join(f"  {{{ms}, function() {'' if any(z in x for z in NO_BAU) else t.p.PRONTO}{x} end}},\n" for ms, x in fases(andar, nada, venda, **quem)) + "}\n", 1)
 
 
 def passos(andar=False, nada=False):
@@ -193,6 +195,24 @@ def julgar(x, log, cinco=5, andar=None, nada=False):
     return ruim
 
 
+def a_venda(x):
+    """o que o --venda cobra: o guardado conta como trazido (a copia fica em 99 e nao vai a loja), o tomado nao. A conta da EET ja fechou (UVNORTE1 1)"""
+    f, v = x["ficou"], x["volta"]
+    g = v["globais"]
+    if GUARDADO[0] not in {z[0] for z in f["bau"]} or TOMADO[0] not in f["itens"]:
+        return [f"SEM PROVA: {GUARDADO[0]} nao foi para o bau, ou a equipe nao recebeu {TOMADO[0]}"]
+    if g.get("uvnorte1", 0) != 1:
+        return [f"SEM PROVA: a EET ainda nao contou a volta (UVNORTE1 {g.get('uvnorte1', 0)})"]
+    ruim = []
+    if g.get(GUARDADO[1].lower(), 0) != 99:
+        ruim.append(f"{GUARDADO[0]} esta guardado com Luth e a copia iria a venda ({GUARDADO[1]} {g.get(GUARDADO[1].lower(), 0)})")
+    if g.get(TOMADO[1].lower(), 0) == 99 or TOMADO[0] in v["itens"]:
+        ruim.append(f"{TOMADO[0]} ficou no Vale e a copia nao iria a venda ({TOMADO[1]} {g.get(TOMADO[1].lower(), 0)})")
+    if g.get("uvguarda1", 0) != 8:
+        ruim.append(f"a contagem da volta parou no passo {g.get('uvguarda1', 0)} de 8")
+    return ruim
+
+
 def sem_nada(x, cinco=5):
     """o que o --nada cobra: ninguem abriu o bau nem deixou ouro, "ainda nao" ficou, e a volta tirou da mochila o que era do Vale"""
     ruim = []
@@ -243,11 +263,12 @@ def main(argv=None):
     ap.add_argument("--andar", action="store_true", help="P293: tres areas e uma missao fechada antes de pedir a volta")
     ap.add_argument("--missao", type=missao, default=MISSAO, help="VAR:ABERTA:FECHADA (com --andar)")
     ap.add_argument("--nada", action="store_true", help='P293: "Nao temos nada para deixar"; o bau nao se abre')
+    ap.add_argument("--venda", action="store_true", help="o que ficou com Luth nao vai a venda na saga (so com o guardado.tph instalado)")
     a = ap.parse_args(argv)
     andar = a.missao if a.andar else None
     if not a.so_comparar:
         with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp, na_copia(a.copia, Path(tmp) / "jogo"):
-            t.p.jogar(a, lua(andar, a.nada, convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(a.andar, a.nada), 4)
+            t.p.jogar(a, lua(andar, a.nada, a.venda, convidados=not a.sem_convidados, familiares=not a.sem_familiares), passos(a.andar, a.nada), 4)
     registro = a.destino / "partida" / "jogo.log"
     if not registro.is_file():
         print(f"SEM PROVA: não há jogo.log em {registro.parent}")
@@ -258,6 +279,8 @@ def main(argv=None):
         print(f"{n}: {z['area']}, {z['equipe']} na equipe, {z['cinco']}, ouro {z['ouro']}, com Luth {z['globais'].get('uvouro1', 0)}, bau {sorted(z['bau'])}"
               + (f", missao {a.missao[0]} {z['globais'].get(a.missao[0].lower(), 0)}" if andar else ""))
     ruim = julgar(x, log, 2 * (not a.sem_convidados) + 3 * (not a.sem_familiares), andar, a.nada)
+    if a.venda and not any(z.startswith("SEM PROVA") for z in ruim):
+        ruim += a_venda(x)
     print(*ruim or [("despediu-se sem deixar nada, ficou quando quis e voltou sem o que era do Vale" if a.nada else "guardou itens e ouro com Luth, ficou quando quis e voltou pela conversa")
                     + (f"; andou por {', '.join(AREAS)} e fechou {a.missao[0]}" if andar else "")], sep="\n")
     return 2 if any(z.startswith("SEM PROVA") for z in ruim) else int(bool(ruim))

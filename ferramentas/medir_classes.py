@@ -31,7 +31,13 @@ def ler_2da(txt):
     ls = [x.split() for x in txt.replace("\r", "").split("\n")]
     ls = [x for x in ls[1:] if x]
     cab = [c.upper() for c in ls[1]]
-    return ls[0][0], {x[0].upper(): dict(zip(cab, x[1:])) for x in ls[2:]}
+    linhas = {}
+    for x in ls[2:]:
+        nome, n = x[0].upper(), 2
+        while nome in linhas:  # tabela de kit repete o nome da linha (ABILITY, UVPURA): cada uma vale
+            nome, n = f"{x[0].upper()}#{n}", n + 1
+        linhas[nome] = dict(zip(cab, x[1:]))
+    return ls[0][0], linhas
 
 
 def efeitos_spl(d, nivel):
@@ -166,6 +172,7 @@ class Medidor:
                 elif v[:3].upper() == "AP_":
                     aplicar(v[3:].lower())
         soma["imunes"] = len(imunes)
+        soma["quais"] = frozenset(imunes)
         return soma, usos, faltam
 
     def punho(self, nivel):
@@ -216,7 +223,7 @@ class Medidor:
         return {"kit": kit, "classe": PURAS[classe], "nivel": nivel, "vida": hp, "thac0": real, "apr": apr, "dano": round(dano, 1),
                 "dpr": round(apr * dano * acerto(real, ca_alvo), 1), "ca": soma.get("ca", 0), "ca_base": soma.get("ca_base"), "prot": round(prot, 1),
                 "rm": soma.get("rm", 0), "fis": round(soma.get("fis", 0)), "costas": costas, "magias": mag, "circulo": topo, "usos": usos,
-                "imunes": soma["imunes"], "estrelas": est, "faltam": sorted(faltam)}
+                "imunes": soma["imunes"], "quais": soma["quais"], "estrelas": est, "faltam": sorted(faltam)}
 
 
 def tabela_md(linhas, nivel):

@@ -27,8 +27,10 @@ def test_uma_pagina_e_a_volta_so_pela_narracao():
 
 def test_dois_cliques_no_bau_nao_repetem_a_narracao():
     baf = (AQUI / "lib/cais.tph").read_text(encoding="utf-8").split("<<<<<<<< uvbau.baf")[1].split(">>>>>>>>")[0]
-    com, sem = baf.split("\nEND")[:2]
-    assert 'CreateCreature("uvnarra"' in com and '!Exists("uvnarra")' in com.split("THEN")[0] and "uvnarra" not in sem and 'StartStore("uvbau2"' in sem
+    clique, com, sem = baf.split("\nEND")[:3]
+    assert "Clicked(" in clique and "StartStore" not in clique and "Clicked(" not in com + sem  # o clique so pede; abre quem espera a anotacao (guardado.tph)
+    assert all('!Exists("uvnarra")' in b.split("THEN")[0] for b in (clique, com)) and 'CreateCreature("uvnarra"' in com
+    assert "uvnarra" not in sem and all('StartStore("uvbau2"' in b and b.index("StartStore") < b.index("SmallWait") < b.index('"UVGUARDA2","GLOBAL",4') for b in (com, sem))
 
 
 def texto(t, n):

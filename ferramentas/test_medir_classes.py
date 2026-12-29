@@ -47,6 +47,10 @@ class Regua(unittest.TestCase):
     def test_feitico_vazio(self):
         self.assertEqual(m.efeitos_spl(b"", 5), [])
 
+    def test_linha_de_nome_repetido_nao_apaga_a_anterior(self):
+        t = m.ler_2da("2DA V1.0\n****\n 1\nUVPURA GA_A\nUVPURA GA_B\nUVPURA GA_C\n")[1]
+        self.assertEqual(t, {"UVPURA": {"1": "GA_A"}, "UVPURA#2": {"1": "GA_B"}, "UVPURA#3": {"1": "GA_C"}})
+
     def test_ler_2da(self):
         self.assertEqual(m.ler_2da("2DA V1.0\n0\n A b\nx 1 2\n")[1], {"X": {"A": "1", "B": "2"}})
 

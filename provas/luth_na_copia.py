@@ -3,6 +3,7 @@
 Os testes instalam num jogo minimo (univo_vidente/instalar.py); aqui e o jogo inteiro, com o mesmo tp2, para as provas em partida (nucleo_na_final.py).
 A origem so e lida. A copia tem de se chamar _prova-* e nao pode existir. Desfazer: apagar a copia.
 Uso: python3 luth_na_copia.py ORIGEM COPIA [--aplicar]      sem --aplicar so diz o que faria
+     python3 luth_na_copia.py --refazer COPIA [--aplicar]   troca o univo_vidente que a copia ja tem pelo de agora (desinstala e instala), sem gastar disco com outra; nenhuma prova pode estar correndo nela
 Saida 0 = instalado sem aviso; 1 = o WeiDU avisou ou falhou; 2 = nao comecou
 """
 import shutil
@@ -29,6 +30,16 @@ def recusa(origem, copia):
     return ""
 
 
+def recusa_refazer(copia):
+    if not copia.resolve().name.startswith("_prova-"):
+        return "so em copia _prova-*"
+    log = copia / "WeiDU.log"
+    mods = [l for l in log.read_text("utf-8", "replace").splitlines() if l.startswith("~")] if log.is_file() else []
+    if not mods or not mods[-1].lower().startswith("~univo_vidente/"):  # com outro mod por cima o WeiDU o tiraria e poria de novo
+        return "o ultimo mod da copia nao e o univo_vidente"
+    return ""
+
+
 def deu_certo(saida, log):
     limpo = "SUCCESSFULLY INSTALLED" in saida and not any(x in saida for x in ("WARNING", "ERROR", "Parse_error"))
     return limpo and any(l.lower().startswith(f"~{TP2}~ #0 #0") for l in log.splitlines())
@@ -45,9 +56,46 @@ def grafia(copia, opcao):
     subprocess.run([sys.executable, str(AQUI / "grafia_override.py"), str(copia), opcao], check=True, stdin=subprocess.DEVNULL)
 
 
+def weidu(copia, *opcoes):
+    r = subprocess.run(["./weidu", TP2, "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view", *opcoes],
+                       cwd=copia, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
+    return r.stdout + r.stderr
+
+
+def instalar_na(copia):
+    """com o override na grafia do WeiDU; ao sair, na do motor. 0 = sem aviso"""
+    por_o_mod(copia)
+    saida = weidu(copia, "--force-install", "0")
+    (copia / "univo_vidente/instalacao.log").write_text(saida, encoding="utf-8")
+    grafia(copia, "--aplicar")
+    certo = deu_certo(saida, (copia / "WeiDU.log").read_text("utf-8", "replace"))
+    print("\n".join([l for l in saida.splitlines() if "WARN" in l or "ERROR" in l or "INSTALLED" in l][:12]))
+    print("INSTALADO" if certo else f"REPROVADO: ver {copia}/univo_vidente/instalacao.log")
+    return 0 if certo else 1
+
+
+def refazer(copia, aplicar):
+    if r := recusa_refazer(copia):
+        print("PAROU:", r)
+        return 2
+    print(f"{'troca' if aplicar else 'trocaria'} o univo_vidente de {copia}", flush=True)
+    if not aplicar:
+        return 0
+    grafia(copia, "--desfazer")
+    saida = weidu(copia, "--force-uninstall", "0")
+    if not recusa_refazer(copia):  # ainda esta no WeiDU.log
+        print("REPROVADO: o WeiDU nao tirou o de antes\n" + saida[-800:])
+        grafia(copia, "--aplicar")
+        return 1
+    shutil.rmtree(copia / "univo_vidente")
+    return instalar_na(copia)
+
+
 def main(argv):
     pos = [a for a in argv if not a.startswith("--")]
-    if len(pos) != 2:
+    if "--refazer" in argv and len(pos) == 1:
+        return refazer(Path(pos[0]).absolute(), "--aplicar" in argv)
+    if len(pos) != 2 or "--refazer" in argv:
         print(__doc__)
         return 2
     origem, copia = Path(pos[0]).resolve(), Path(pos[1]).absolute()
@@ -58,17 +106,8 @@ def main(argv):
     if "--aplicar" not in argv:
         return 0
     subprocess.run(["cp", "-a", "--reflink=always", str(origem), str(copia)], check=True)
-    por_o_mod(copia)
     grafia(copia, "--desfazer")
-    r = subprocess.run(["./weidu", TP2, "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view", "--force-install", "0"],
-                       cwd=copia, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
-    saida = r.stdout + r.stderr
-    (copia / "univo_vidente/instalacao.log").write_text(saida, encoding="utf-8")
-    grafia(copia, "--aplicar")
-    certo = deu_certo(saida, (copia / "WeiDU.log").read_text("utf-8", "replace"))
-    print("\n".join([l for l in saida.splitlines() if "WARN" in l or "ERROR" in l or "INSTALLED" in l][:12]))
-    print("INSTALADO" if certo else f"REPROVADO: ver {copia}/univo_vidente/instalacao.log")
-    return 0 if certo else 1
+    return instalar_na(copia)
 
 
 if __name__ == "__main__":

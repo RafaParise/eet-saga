@@ -6,8 +6,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 140 |
 | Provado em cópia | 12 |
-| Em andamento | 53 |
-| Na fila | 34 |
+| Em andamento | 54 |
+| Na fila | 33 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 82 |
 | Encerrado | 2 |
@@ -175,7 +175,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P289 | Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original | Ele aprova a lista (item, força, jogo, loja, frase); na versão final: programa em 0 para item sem loja ou motivo, forte demais para o jogo, forma excluida a venda, ou a venda tendo sido pego pela equipe; texto original igual, so com a frase a mais; compra em partida em cada jogo, com foto |
 | P311 | Martelo de arremesso com dano de esmagamento; machado de arremesso com o tipo de dano do livro (corte, ou perfurante se a regra der) | Na versão final: 100% dos martelos e machados de arremesso com o tipo de dano do livro no golpe e no arremesso, por programa em 0, com a fonte; um de cada arremessado em jogo contra alvo resistente, com o dano conferido |
 
-## 🔨 Em andamento (53)
+## 🔨 Em andamento (54)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -231,9 +231,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P313 | Estilos de luta equilibrados pelos livros: arma única que compense não usar escudo, duas armas que preste antes do nível 3, duas mãos revisado (lança e alabarda), e escudo deixando de ser obrigatório | Na versão final: docs com cada estilo e cada ponto: o livro (título e página), o original e o jogo; medido em jogo com a mesma ficha, dano dado e dano levado de cada estilo nos níveis 1, 10 e 20, nenhum dominado em tudo por outro; texto da perícia igual ao efeito |
 | P319 | Revisar todos os kits de magos (principalmente os especialistas e o adivinhador), sacerdotes e druidas, o mestre das feras e todas as classes mal desenvolvidas, partindo dos relatos da internet sobre problemas, defeitos e regras não seguidas | Na versão final: docs com 100% dos kits do kitlist.2da mais as classes sem kit, começando pelos 9 de mago, os de clérigo, os 3 de druida e o mestre das feras: relatos com link e data, cada um conferido no arquivo ou em jogo; o que o livro dá e tira (livro e página), o arquivo original, o que o jogo faz hoje e a decisão; programa em 0 para diferença do livro sem motivo escrito; cada kit revisado criado e jogado nos níveis 1, 10 e 20, com os poderes usados e o save conferido |
 | P322 | Unificar e reescrever todas as classes, kits e habilidades numa regra só, pelos livros, usando também as edições novas (exemplo dele: discípulo de dragão com apoteose, voo e poderes), para ninguém ficar preso a uma classe, arma ou estilo jogando sozinho ou na dificuldade máxima | Na versão final: docs com cada classe e kit: o que vem da 2ª edição, o que vem de edição mais nova (livro e página) e por quê, com o número convertido para a 2ª edição; programa em 0 para diferença sem motivo escrito; texto da classe igual ao efeito; em partida na dificuldade máxima, cada classe e kit sozinho e em equipe num trecho obrigatório de cada jogo, com o save conferido |
+| P323 | Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece | Na versão final: docs com 100% das classes e kits e, em cada um, a linha 'BG3 / 5ª edição' lida em fonte com link (subclasse equivalente, poder, nível, número), o que entrou, convertido para a 2ª edição com a conta escrita, ou o motivo de não entrar; programa em 0 para classe ou kit sem a linha |
 | P325 | Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam | Na versão final: docs/LIVRO-DE-REGRAS.md com cada classe, kit e poder: livro, edição, página e a conversão feita; programa em 0 para poder no jogo sem linha no livro, linha sem poder no jogo ou número diferente entre os dois; texto do jogo igual ao efeito |
 
-## 📋 Na fila (34)
+## 📋 Na fila (33)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -269,7 +270,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P318 | Poder criar um membro de equipe diferente, que não existe no jogo (exemplo dele: uma fada), com todas as habilidades próprias dele prontas para atribuir | Na versão final: docs com cada tipo de criatura dos livros que serve de membro de equipe (fada e as demais), as habilidades de cada um com livro e página e o código de cada poder; uma fada criada e mais duas criaturas de famílias diferentes na equipe, com retrato, boneco e poderes, jogadas, subidas de nível e levadas de um jogo a outro com o save conferido |
 | P320 | Nenhuma classe ou kit melhor que os outros nem obrigatório: qualquer escolha diverte a saga inteira | Na versão final: comparação medida de 100% das classes e kits nos níveis 1, 10 e 20 (dano dado, dano levado, controle, cura e utilidade), com nenhum dominado em tudo por outro da mesma função; lista do que hoje só uma classe resolve (armadilha, fechadura, ressurreição, dreno, remover proteção mágica) e o outro caminho para cada um, provado em jogo; o que se acrescentar vem de livro oficial, com página, e nenhum kit original perde força |
 | P321 | Nenhum item, arma ou estilo de luta melhor que todos os outros | Na versão final: além de armas (P308, P309) e estilos (P313), programa que compara armaduras, escudos, elmos, mantos, anéis, amuletos, cintos, botas, luvas, varinhas e munição, por jogo da saga e por classe que usa: 0 item dominado em tudo por outro do mesmo encanto e do mesmo momento da história, fora os comuns e os motivos escritos; nenhum item obrigatório para vencer; nenhum original perde força |
-| P323 | Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece | Na versão final: docs com 100% das classes e kits e, em cada um, a linha 'BG3 / 5ª edição' lida em fonte com link (subclasse equivalente, poder, nível, número), o que entrou, convertido para a 2ª edição com a conta escrita, ou o motivo de não entrar; programa em 0 para classe ou kit sem a linha |
 | P324 | Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro | Na versão final: cada um dos quatro (e os kits deles) medido nos níveis 1, 10, 20 e 30 sem ser dominado em tudo por outro da mesma função; em partida na dificuldade máxima, sozinho, vence uma luta obrigatória do começo, do meio e do fim de cada jogo da saga, sem trapaça, save conferido; cada poder acrescentado com livro e página |
 
 ## 💬 Aguarda decisão (3)

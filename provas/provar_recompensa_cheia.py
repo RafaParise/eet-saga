@@ -16,6 +16,8 @@ import provar_ida_ao_vale as t
 E = t.r.eval_
 ROTA = t.vi.ROTAS[False]
 PREMIO, ENCHE, QUANTAS = "BLOOD", "SW1H01", 20
+# quem nunca falou com o mago ouve a apresentacao, que vem antes do pagamento e acaba na viagem (final2, 28/12: a equipe foi parar no filme do Vale); quem volta de la ja falou com ele
+VISTO = E('ActionOverride("FCIWDELM",SetNumTimesTalkedTo(1))')
 SALVA = "game:SelectAll() game:CenterOnGroupLeader() "
 
 
@@ -24,7 +26,7 @@ def fases():
     volta = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"Chapter": 7, "IWDEET_IWD1_COMPLETE": 1, "UVTEMPO": 1, "UVLUTHV": 1, "FC_GLOBAL_IWD_VARIABLE": 5}.items())
     # as variaveis antes de tudo: o mago puxa a conversa assim que ve a equipe, e com 0 ele oferecia a viagem (28/12)
     return [(5000, volta + " C:CreateCreature('kivan6') " + E('ActionOverride("Kivan",JoinParty())')), (12000, "game:SelectAll() uvC:MoveToArea('BG1001')"), *enche,
-            (3000, SALVA + "uvLog('cheio.') " + E("SaveGame(1)")), (4000, "uvLog('cheio salva.')"), (20000, E("ActionOverride(Player1,JumpToPoint([345.480]))")), (2000, "uvLog('chama') " + E('ActionOverride("FCIWDELM",StartDialogNoSet(Player1))')),
+            (3000, SALVA + "uvLog('cheio.') " + E("SaveGame(1)")), (4000, "uvLog('cheio salva.')"), (20000, VISTO + " " + E("ActionOverride(Player1,JumpToPoint([345.480]))")), (2000, "uvLog('chama') " + VISTO + " " + E('ActionOverride("FCIWDELM",StartDialogNoSet(Player1))')),
             (6000, "if Infinity_GetScriptVarInt('FC_GLOBAL_IWD_VARIABLE') ~= 6 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1000 return end uvLog('pagou')"),
             (3000, SALVA + "uvLog('pago.') " + E("SaveGame(1)")), (4000, "uvLog('pago salva.')")]
 

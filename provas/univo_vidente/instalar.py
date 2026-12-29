@@ -41,7 +41,7 @@ def ja_tem(jogo):
 
 
 @contextmanager
-def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg", "id1006.are", "iw1000.are", "pdialog.2da", "fciwdelm.cre", "hjollder.cre", "m_uvlivp.lua", "xplevel.2da", "scrl2l.itm"), vezes=1):
+def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dlg", "id1006.are", "iw1000.are", "pdialog.2da", "fciwdelm.cre", "hjollder.cre", "m_uvlivp.lua", "xplevel.2da", "scrl2l.itm"), vezes=1, mais=()):
     """da a pasta do jogo minimo com o mod instalado; as mudancas estao em override/ e lang/pt_BR/dialog.tlk"""
     jogo, t = Path(jogo), Path(tmp)
     if ja_tem(jogo):  # os .itm e .sto do rascunho sao atalhos: instalar de novo gravaria atraves deles, dentro do jogo (28/12)
@@ -59,6 +59,8 @@ def instalado(jogo, tmp, roteiros=ROTEIROS, outros=("worldmap.wmp", "dhjollde.dl
             (t / "override" / p.name.lower()).symlink_to(p.resolve())  # so lidos: as bolsas se acham pelo tipo
         elif p.suffix.lower() == ".ids" or p.name.lower() in quer:
             shutil.copy(p, t / "override" / p.name.lower())
+    for p in mais:  # arquivo de outro jogo que este nao tem
+        shutil.copy(p, t / "override" / Path(p).name.lower())
     shutil.copytree(AQUI, t / "univo_vidente", ignore=shutil.ignore_patterns("*.py", "__pycache__", ".*"))
     for n in FORA:
         shutil.copy(AQUI.parent / n, t / "univo_vidente/lib")

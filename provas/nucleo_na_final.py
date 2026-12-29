@@ -38,7 +38,7 @@ PROVAS = {
     "bau": ("P60", 2, True, "provar_bau_luth.py", []),
     "luth-1281": ("P59 P65", 5, True, "provar_luth_1281.py", []),
     "luth-1281-sozinhos": ("P59", 5, True, "provar_luth_1281.py", ["--sem-convidados", "--sem-familiares"]),
-    **{f"luth-1281-{c}": ("P59 P293", 6, True, "provar_luth_1281.py", [f"--{c}"]) for c in ("andar", "nada")},
+    **{f"luth-1281-{c}": ("P59 P293", 6, True, "provar_luth_1281.py", [f"--{c}"]) for c in ("andar", "nada", "venda")},
     **{f"cais-{c}": ("P59 P293", 8, True, "provar_cais.py", [f"--{c}"]) for c in ("andar", "nada")},
     "hjollder-ida-e-volta": ("P63 P294", 6, True, "provar_vitoria_hjollder.py", ["--mod", "--caso", "ida-e-volta"]),
     "cais": ("P59 P65", 7, True, "provar_cais.py", []),

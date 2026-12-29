@@ -65,7 +65,23 @@ Leitura disto: o livro da 2ª edição sozinho não resolve o adivinhador (chega
 - **Metamorfo.** Jogo: lobisomem 1 vez a cada 2 níveis, lobisomem maior no 13, sem armadura. Livro (CDH 5056): formas desde o 1, o dobro de vezes; no 7, duas garras de 1d3 mais Força sem mudar o corpo todo. [BG3, Lua](https://bg3.wiki/wiki/Circle_of_the_Moon): transforma sem gastar a ação; troca magia por cura de 1d8 por círculo; golpes mágicos no 6; vida da forma sobe a cada 2 níveis; no 10, formas elementais de 90 a 103 de vida. É a vida que cresce que conserta o lobisomem no fim.
 - **Totêmico.** Jogo: animal espiritual (parou de crescer no 10, com 10 dados), sem metamorfose. Livro (CDH 5057): vira o animal do totem nível/3 + 1 vezes por dia, ALÉM da metamorfose de druida.
 - **Vingador (`BEAST_FRIEND`).** Jogo: seis magias arcanas, três formas a mais, -2 em Força e Constituição, só couro. Livro (CDH 5047): uma perícia de arma a mais e -1 de reação; nenhuma perda de atributo.
-- **Falta para as três fichas:** os números das formas de hoje (criatura e arma de cada uma, vida, golpes, encantamento), tirados do jogo.
+- **Fichas dos três escritas em 28/12, 22h30** (`FICHAS-CLASSES.md`), com os números de `KITS-FORMAS-DRUIDA.md`.
+
+## Lido em 28/12/2026, 22h30: o que fecha as fichas dos druidas e do mestre das feras
+- **O animal que não crescia depois do 12:** a 3.5 faz crescer até o 20 ([companheiro animal](https://srd.dndtools.org/srd/classes/baseCore/druid.html)): +2 dados, +2 de armadura natural e +1 em Força e Destreza a cada 3 níveis de druida. O [patrulheiro](https://www.d20srd.org/srd/classes/ranger.htm) conta metade do nível. Entrou no totêmico e no mestre das feras.
+- **Vingador, a pena de -2:** quem a aplica é `ABCLSMOD.2da`, na criação. O feitiço `SPCL642` do kit vem de fábrica com 0 nos dois efeitos: não é defeito, e mexer nele não muda nada. O livro não tem a pena; fica, porque sem ela o kit tem tudo do druida comum e mais.
+- **Metamorfo, o livro limita:** até o 7, só formas com metade dos dados de vida do druida, e mudar de forma não cura.
+- **Druida sem kit (Player's Handbook, PHB 1493):** a transformação cura 10 a 60% do dano sofrido, 3 vezes por dia; +2 contra fogo e eletricidade. Vai na ficha dele, não na dos kits.
+- **Para todo sacerdote e druida (HLC 1377):** Força divina leva Força, Sabedoria ou Carisma a 18 no 10, 19 no 15, 20 no 20, 21 no 25 e 22 no 30, por 1 rodada por nível, com -2 nos outros dois. Candidato ao fim da saga nas fichas de base.
+- **Círculo do Pastor (5ª edição, Xanathar):** lido em transcrição de fã ([wikidot](https://dnd5e.wikidot.com/druid:shepherd)); conferir no livro antes de virar componente.
+- **d20srd.org** abre pelo leitor de páginas da pesquisa (exa), embora bloqueie programa comum.
+
+## Quem é dominado hoje, no jogo instalado (28/12/2026, `CLASSES-DOMINADAS.md`)
+`python3 ferramentas/juiz_classes.py JOGO`: dominado = outro da mesma classe tem tudo o que ele tem e mais alguma coisa, nos níveis 1, 10, 20 e 30.
+- **Clérigo puro**, por 8 sacerdócios que não pagam nada pelos poderes deles. O conserto é dar algo ao clérigo puro, não tirar dos deuses.
+- **Monge dos Alquebrados NÃO é dominado** (corrigido às 22h40): tem os mesmos poderes do monge comum. O problema dele é não ter poder próprio, identidade e não força. O engano veio de `medir_classes.py`, que apagava linha de nome repetido nas tabelas de 13 classes e kits.
+- Só no nível 1: guerreiro, Mão Solar, paladino de Helm, arqueiro e espadachim. Adivinho e mestre das feras NÃO saem dominados: perdem em força, não em tudo, e isso o programa não julga.
+- Não vê: alinhamento e atributo exigidos, a pena de -2 do vingador, valor de cada poder.
 
 ## Falta ler
 Pathfinder ilusão, necromancia e alteração; Skills & Powers por classe (SP 2929 a 2962); High-Level Campaigns, sacerdote e guerreiro até o fim (o começo foi lido); Complete Priest's Handbook, por deus; BG3 das outras classes. Monge e ladrão: `KITS-PESQUISA-MONGE-LADRAO.md`, do núcleo.

@@ -1,4 +1,5 @@
 """provar_perda_de_nivel: o julgamento e o roteiro, sem abrir o jogo (os modulos do projeto entram como imitacao)"""
+import struct
 import sys
 import types
 
@@ -99,6 +100,19 @@ def test_le_o_botao_do_log():
     assert m.ler_botoes(log) == {"antes": {i: False for i in range(6)}}
 
 
+def test_botao_do_motor_vem_em_0_e_1():
+    assert m.ler_botoes("UVREF botao controle 0=0 1=0 2=0 3=1 4=0 5=0\n")["controle"][3] is True
+    assert m.ler_botoes("UVREF botao antes 0=0 1=0 2=0 3=0 4=0 5=0\n")["antes"][3] is False
+
+
+def test_efeito_104_e_permanente(monkeypatch):
+    molde = bytearray(0x9A + 48)
+    struct.pack_into("<HBBiiBBI", molde, 0x9A, 104, 1, 0, -5, 0, 0, 0, 600)
+    monkeypatch.setattr(m, "mv", lambda: types.SimpleNamespace(des=types.SimpleNamespace(magia=lambda *a: bytes(molde))))
+    op, _, _, valor, _, tempo, _, dura = struct.unpack_from("<HBBiiBBI", m.magias(5)["UVPNMENO"], 0x9A)
+    assert (op, valor, tempo, dura) == (104, -5, 1, 0)
+
+
 def imitar():
     """os modulos do projeto, de mentira, so com o que o roteiro usa"""
     r = types.SimpleNamespace(eval_=lambda a: f"uvA([[{a}]])", MOTOR="-- motor\n")
@@ -114,6 +128,7 @@ def test_cada_parada_tem_o_seu_save_e_a_recarga_vem_depois_do_baixou():
     assert sum("SaveGame" in x for _, x in fs) == len(m.PARADAS) == sum(x.startswith("saves:") for x in ps)
     i = ps.index("saves:baixou,1")
     assert ps[i + 1].startswith("log:UVREF.fase.") and "clique:LOAD/LOAD_BUTTON" in ps and ps.index("clique:LOAD/LOAD_BUTTON") < ps.index("saves:recarregou,1")
+    assert ps.index("log:UVREF.botao.controle") > ps.index("saves:devolveu,1")
     lua = m.lua(xp)
     assert 'AddXPObject("UVT3",-223000)' in lua and "Infinity_CanLevelUp(5)" in lua and 'AddXPObject("UVT2",5000000)' in lua
     assert lua.index(m.MARCA) > lua.index('AddXPObject("UVT3",-223000)')
