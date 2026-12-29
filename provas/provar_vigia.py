@@ -8,9 +8,11 @@
   mesma  a cena do peso (medir_arma_vigiada.py), em que a uvza25 ficou sem o bonus no primeiro save nas duas vezes que se jogou, com a forma velha e com a nova
   comeco so a forma nova, na mesma cena, em duas partidas: "igual" (a cena de antes e mais 6 saves no fim) e "troca" (7 saves desde a troca de arma). Separa
          quem PISCOU (tinha o bonus, perdeu e estava com a arma na mao) de quem so COMECOU TARDE (nunca tinha tido)
+  grupo  a cena do peso com o heroi e cinco das 26 na equipe dele, sem ninguem mudar de lugar; duas partidas, com a tela em cima do grupo ("perto") e no outro canto do mapa ("longe"), 12 saves cada:
+         alguem da EQUIPE pisca? As outras 21 ficam de controle: se nenhuma piscar, a cena nao prova nada (saida 2)
 Dez saves em mais de 60 s de arma na mao: em cada um, cada pessoa tem de ter o bonus certo, uma vez de cada grau (falta = piscou; sobra = acumulou). Mais a conta de cada golpe e a leitura do motor.
-No fim todos sacam a espada: o bonus some em ate 4 s?
-Uso: ~/.cache/eet-vaga.sh python3 provar_vigia.py COPIA DESTINO [antes|forca|funda|mesma|comeco] [--so-comparar]      ~2 min por cena, duas por vez
+No fim todos sacam a espada: o bonus some em ate PRAZO + 2 s?
+Uso: ~/.cache/eet-vaga.sh python3 provar_vigia.py COPIA DESTINO [antes|forca|funda|mesma|comeco|grupo] [--prazo N] [--so-comparar]      ~2 min por cena, duas por vez
 Saida 0 = forca e funda certas em todos os saves; 1 = diferenca; 2 = falta prova. A cena antes so informa.
 """
 import argparse
@@ -32,8 +34,16 @@ FORCA = ((DARDO, 10, 0, "", 0), (DARDO, 16, 0, "", 1), (DARDO, 18, 0, "", 2), (D
 # (arma, nivel, pontos, a mais, ataques na ficha, tiros por rodada certos)
 FUNDAS = ((FUNDA, 1, 1, "", 1, 1), (FUNDA, 1, 2, "", 2, 2), (FUNDA, 7, 1, "", None, None), (FUNDA, 7, 2, "", 2.5, 2.5), (FUNDA, 13, 2, "", 3, 3), (FUNDA, 13, 2, "+1 ataque", 4, 4), (FUNDA, 13, 2, "pressa", 2, 4), (FUNDA, 30, 2, "", 3, 3))
 CENAS = {"antes": tuple((VELHO, 19, 0, "", 3) for _ in range(13)), "forca": FORCA, "funda": FUNDAS}
-SAVES, SOME = 10, 6
+ENTRAM = ("uvya02", "uvya05", "uvya09", "uvya18", "uvya22")  # os cinco do lado do heroi mais longe da uvya25, que e a que pisca
+CAMERA = {"perto": (1080, 740), "longe": (4000, 3000)}
+SAVES_GRUPO = 12
+SAVES, PRAZO = 10, 2  # PRAZO = quantos segundos dura cada bonus; a volta da vigia e sempre de 1 s
 ESPERA = 2350  # entre um save e outro: fora do compasso de 1 s da vigia
+
+
+def some(prazo):
+    """(leituras depois de sacar a espada, a partir de qual o bonus tem de ter sumido): 1 s entre elas, com 2 s de folga alem do prazo"""
+    return prazo + 4, prazo + 2
 
 
 def feitico(magia, *efs):
@@ -42,12 +52,11 @@ def feitico(magia, *efs):
     return bytes(b) + b"".join(efs)
 
 
-def arquivos(ler, eff, magia):
+def arquivos(ler, eff, magia, dura=PRAZO):
     out = w.arquivos(ler, eff, magia)
     _, linha = w.condicoes(ler("splprot", "2da").decode("latin1"))
     e = w.efeito
     se = lambda n, qual, spl: e(326, n, linha[qual], spl)  # noqa: E731
-    dura = 2
     grau = lambda nome, *mais: feitico(magia, e(321, res=nome), e(286, 1, 0, modo=0, dur=dura), *mais)  # noqa: E731
     out |= {"uvw1.spl": grau("UVW1"), "uvw2.spl": grau("UVW2", se(1, "EXCEPCIONAL", "UVW3")), "uvw3.spl": grau("UVW3"), "uvw4.spl": grau("UVW4"),
             "uvwx.spl": feitico(magia, se(76, "EXCEPCIONAL", "UVW4")), "uvwa.spl": feitico(magia, e(321, res="UVWA"), e(1, 7, 1, modo=0, dur=dura))}
@@ -105,7 +114,7 @@ def pessoas(d, l, nome, letra, bcs):
     return arq, cria
 
 
-def fases(E, cria, letra, n):
+def fases(E, cria, letra, n, prazo=PRAZO):
     junto = lambda xs: [(100, " ".join(E(x) for x in xs[i:i + 13])) for i in range(0, len(xs), 13)]  # noqa: E731
     le = lambda k, ms=100: [(ms, "".join(f"uvLog('le{g} {k} '" + "".join(f"..Infinity_GetScriptVarInt('UVN{g}{i:02}')..' '" for i in range(n)) + "..'.') " for g in "ABF"))]  # noqa: E731
     todos = lambda acao: junto([f'ActionOverride("uv{letra}a{i:02}",{acao})' for i in range(n)])  # noqa: E731
@@ -114,11 +123,12 @@ def fases(E, cria, letra, n):
     for k in range(1, SAVES + 1):
         out += [(700, E("SaveGame(1)")), (900, f"uvLog('salvo{k}.')"), (ESPERA + 170 * k, f"uvLog('copia{k}')"), *le(k)]
     out += [*todos("ClearActions(Myself)"), *todos("SelectWeaponAbility(SLOT_WEAPON1,0)"), (100, "uvLog('mudou')")]
-    return [*out, *(y for k in range(SOME) for y in le(20 + k, 1000)), fim]
+    return [*out, *(y for k in range(some(prazo)[0]) for y in le(20 + k, 1000)), fim]
 
 
-def relata(nome, por, saves, log, copia):
+def relata(nome, por, saves, log, copia, prazo=PRAZO):
     """(linhas, falta, erro)"""
+    ultimas, zero = some(prazo)
     out, falta, erro, total = [], 0, 0, [0, 0, 0, 0]
     vistos = w.golpes(log, {w.nome_na_tela(copia, k) for k in (*w.NOMES, 1078)})
     for i, c in enumerate(CENAS[nome]):
@@ -132,18 +142,18 @@ def relata(nome, por, saves, log, copia):
         if nome == "funda":
             arma, nivel, pontos, mais, ficha, tiros = c
             certo = int(pontos >= 2)
-            ve, motor, fim = [meio(f) for f in fichas], [m.ATAQUES.get(ler(k, "A")) for k in range(SAVES + 1)], [m.ATAQUES.get(ler(20 + k, "A")) for k in range(SOME)]
+            ve, motor, fim = [meio(f) for f in fichas], [m.ATAQUES.get(ler(k, "A")) for k in range(SAVES + 1)], [m.ATAQUES.get(ler(20 + k, "A")) for k in range(ultimas)]
             gasta = m.por_rodada(fichas[0], fichas[-1], saves[-1][0] - saves[0][0], w.BALA)
             bom = (ficha is None or set(motor) == {ficha}) and (tiros is None or tiros * .84 - .1 <= gasta <= tiros * 1.04)
             quem, viu = f"funda, nivel {nivel}, {pontos} pontos{', ' + mais if mais else ''}", f"motor {sorted(set(motor), key=str)}, {gasta} tiros por rodada (certo {tiros}); espada, por segundo {fim}"
-            sumiu = len(set(fim[4:])) == 1
+            sumiu = len(set(fim[zero:])) == 1
         else:
             arma, forca, extra, mais, certo = c
-            ve, motor, fim = [dano(f) for f in fichas], [ler(k, "B") for k in range(SAVES + 1)], [ler(20 + k, "B") for k in range(SOME)]
+            ve, motor, fim = [dano(f) for f in fichas], [ler(k, "B") for k in range(SAVES + 1)], [ler(20 + k, "B") for k in range(ultimas)]
             tiro = collections.Counter(x.get("Missile") for x in g)
             bom = set(motor) == {certo} == set(tiro)
             quem, viu = f"{arma}, Forca {forca}{'/' + str(extra) if extra else ''}{', ' + mais if mais else ''}", f"certo {certo}; motor {sorted(set(motor), key=str)}, golpes {dict(tiro)}; espada, por segundo {fim}"
-            sumiu = not any(fim[4:])
+            sumiu = not any(fim[zero:])
             if arma == DOIS:
                 x = {meio(f) for f in fichas}
                 bom = bom and x == {(1, 1)}
@@ -158,7 +168,7 @@ def relata(nome, por, saves, log, copia):
 
 def mesma(a, d, l):
     """0 = a forma nova nao falhou em nenhum save e a velha falhou no mesmo lugar; 2 = a velha tambem nao falhou: nao prova nada"""
-    arq = arquivos(l.ler, d.pt.eff, d.pr.magia)
+    arq = arquivos(l.ler, d.pt.eff, d.pr.magia, a.prazo)
     gente, cria = w.pessoas(d, l, "peso", b"")
     velha, nova = {}, []
     for n, b in gente.items():
@@ -219,7 +229,7 @@ def fases_comeco(E, cria):
 def comeco(a, d, l):
     """0 = ninguem piscou, e a falha do primeiro save apareceu e e de quem ainda nao tinha comecado; 1 = alguem piscou ou nunca recebeu; 2 = a falha nao apareceu ou faltou save"""
     gente, cria = w.pessoas(d, l, "peso", b"")
-    arq = arquivos(l.ler, d.pt.eff, d.pr.magia) | {n.replace("uvza", "uvya"): b.replace(VELHO.encode(), DARDO.encode()).replace(b"uvza", b"uvya") for n, b in gente.items()}
+    arq = arquivos(l.ler, d.pt.eff, d.pr.magia, a.prazo) | {n.replace("uvza", "uvya"): b.replace(VELHO.encode(), DARDO.encode()).replace(b"uvza", b"uvya") for n, b in gente.items()}
     cenas, quantos = fases_comeco(d.E, cria), {"igual": 8, "troca": 7}
     over, base = a.copia / "override", {x: a.destino / f"base-{x}" for x in cenas}
     if not a.so_comparar:
@@ -257,11 +267,92 @@ def comeco(a, d, l):
     return 1 if piscou else 0 if tarde and not falta else 2
 
 
+def vistos_no_grupo(gam):
+    """({nome: ficha} da equipe, canto da tela, lugar do heroi) do .gam"""
+    o, n = struct.unpack_from("<II", gam, 0x20)
+    out = {}
+    for z in range(o, o + 352 * n, 352):
+        c, tam = struct.unpack_from("<II", gam, z + 4)
+        f = gam[c:c + tam]
+        out["heroi" if z == o else f[0x280:0x2A0].split(b"\0")[0].decode("latin1").lower()] = f
+    return out, struct.unpack_from("<HH", gam, o + 0x24), struct.unpack_from("<HH", gam, o + 0x20)
+
+
+def fases_grupo(E, cria, camera):
+    """a cena do peso, todos no mesmo lugar; cinco entram na equipe do heroi, ele ganha o dardo, e a tela fica em `camera`"""
+    junto = lambda xs, ms=100: [(ms, " ".join(E(x) for x in xs[i:i + 13])) for i in range(0, len(xs), 13)]  # noqa: E731
+    *antes, fim = cena_de(E, cria, [])
+    out = [*antes, *((700, " ".join(E(f'ActionOverride("{q}",{x})') for x in ("SetNumTimesTalkedTo(1)", "JoinParty()"))) for q in ENTRAM), (3000, "uvLog('entraram')"),
+           (1500, E(f'GiveItemCreate("{DARDO}",Player1,40,0,0)')), (1500, E(f'ActionOverride(Player1,XEquipItem("{DARDO}",Player1,SLOT_WEAPON0,EQUIP))')), (500, E("ActionOverride(Player1,SelectWeaponAbility(SLOT_WEAPON0,0))")),
+           *junto([f'ActionOverride("{n}",SelectWeaponAbility(SLOT_WEAPON1,0))' for n, _ in cria])]
+    out += [(500, E(f"MoveViewPoint([{camera[0]}.{camera[1]}],INSTANT)")), (9000, "uvLog('camera')")]
+    return [*out, *(y for k in range(1, SAVES_GRUPO + 1) for y in ((1500, E("SaveGame(1)")), (ESPERA, f"uvLog('salvo{k}.')"))), fim]
+
+
+def julgar_grupo(historias):
+    """historias = {cena: {nome: historia}} -> 1 = alguem do grupo piscou; 0 = ninguem do grupo, e a falha apareceu em quem esta fora; 2 = a falha nao apareceu em ninguem: nao prova nada"""
+    ruim = lambda q: q == "nunca" or q.startswith("PISCOU")  # noqa: E731
+    dentro = [q for h in historias.values() for n, q in h.items() if n in (*ENTRAM, "heroi")]
+    fora = [q for h in historias.values() for n, q in h.items() if n not in (*ENTRAM, "heroi")]
+    return 1 if any(map(ruim, dentro)) else 0 if any(map(ruim, fora)) else 2
+
+
+def grupo(a, d, l):
+    gente, cria = w.pessoas(d, l, "peso", b"")
+    arq = arquivos(l.ler, d.pt.eff, d.pr.magia, a.prazo) | {n.replace("uvza", "uvya"): b.replace(VELHO.encode(), DARDO.encode()).replace(b"uvza", b"uvya") for n, b in gente.items()}
+    cria = [(n.replace("uvza", "uvya"), q) for n, q in cria]
+    cenas, base = {x: fases_grupo(d.E, cria, q) for x, q in CAMERA.items()}, {x: a.destino / f"base-{x}" for x in CAMERA}
+    over = a.copia / "override"
+    if not a.so_comparar:
+        for x in base.values():
+            t.por_base(d, x)
+            gam = d.v.gam_de(x)
+            b = bytearray(gam.read_bytes())
+            b[struct.unpack_from("<I", b, struct.unpack_from("<I", b, 0x20)[0] + 4)[0] + 0x238] = 19  # o heroi com a mesma Forca dos outros
+            gam.write_bytes(b)
+        existe = {z.name.lower(): z for z in over.iterdir()}
+        antes = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
+        passos = " ".join(f"log:UVREF.salvo{k}[.] saves:s{k},0" for k in range(1, SAVES_GRUPO + 1)) + " log:UVREF.fim"
+        try:
+            for n, z in arq.items():
+                existe.get(n, over / n).write_bytes(z)
+            for x, linhas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, "log:UVREF.entraram foto:entraram log:UVREF.camera foto:camera " + passos), base=base, juntos=1).items():
+                print(*(f"   {x}: {y}" for y in linhas if y.startswith(("ERRO", "nao"))), sep="\n")
+        finally:
+            for z, b in antes.items():
+                z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+        for x in base.values():
+            d.r.shutil.rmtree(x, ignore_errors=True)
+    historias, falta = {}, 0
+    for x in cenas:
+        saves = sorted({struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0]: s for s in (a.destino / x).glob("s*/000000001-*")}.items())
+        fichas, telas, lugares = [], set(), {}
+        for _, s in saves:
+            dentro, tela, onde = vistos_no_grupo(d.v.gam_de(s).read_bytes())
+            telas.add(tela)
+            lugares = {"heroi": onde} | {n: (px, py) for _, n, px, py, _ in criaturas(d, s) if n.startswith("uvya")}
+            fichas.append({n: f for _, n, _, _, f in criaturas(d, s) if n.startswith("uvya")} | dentro)
+        equipe = sorted(dentro) if saves else []
+        print(f"== {x}, prazo {a.prazo}: {len(saves)} saves de {SAVES_GRUPO}, horas {[h for h, _ in saves]}; canto da tela {sorted(telas)}; na equipe {equipe}")
+        if len(saves) < SAVES_GRUPO or set(equipe) != {"heroi", *ENTRAM} or any(len(f) != w.GENTE + 1 for f in fichas):
+            falta += 1
+            print(f"SEM PROVA {x}: faltou save, equipe ou gente {[len(f) for f in fichas]}")
+        historias[x] = {}
+        for n in sorted(set().union(*fichas)):
+            minhas = [f[n] for f in fichas if n in f]
+            vistos, mao = [dano(f)[0] for f in minhas], {struct.unpack_from("<h", f, struct.unpack_from("<I", f, 0x2B8)[0] + 76)[0] for f in minhas}
+            historias[x][n] = que = historia(vistos)
+            if que != "sempre" or n in equipe:
+                print(f"   {'EQUIPE' if n in equipe else 'fora  '} {n} em {lugares.get(n)}: {que}; bonus {vistos}, arma na mao {sorted(mao)}")
+    return 2 if falta else julgar_grupo(historias)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("qual", nargs="?", choices=(*CENAS, "mesma", "comeco"))
+    ap.add_argument("qual", nargs="?", choices=(*CENAS, "mesma", "comeco", "grupo"))
+    ap.add_argument("--prazo", type=int, default=PRAZO, help="segundos que o bonus dura (a volta fica em 1 s)")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -270,17 +361,17 @@ def main(argv=None):
     import medir_regras_combate as mc
     import provar_talentos_dados as d
     l, over, falta, erro = d.mm.gm.Leitor(a.copia), a.copia / "override", 0, 0
-    if a.qual in ("mesma", "comeco"):
-        return (mesma if a.qual == "mesma" else comeco)(a, d, l)
+    if a.qual in ("mesma", "comeco", "grupo"):
+        return {"mesma": mesma, "comeco": comeco, "grupo": grupo}[a.qual](a, d, l)
     quais = [a.qual] if a.qual else list(CENAS)
     a.destino.mkdir(parents=True, exist_ok=True)
     if not a.so_comparar:
-        arq, cenas, base = arquivos(l.ler, d.pt.eff, d.pr.magia), {}, {}
+        arq, cenas, base = arquivos(l.ler, d.pt.eff, d.pr.magia, a.prazo), {}, {}
         bcs = d.compilar(a.copia, w.roteiro)
         for letra, nome in zip("xyw", quais):
             gente, cria = pessoas(d, l, nome, letra, bcs)
             arq |= gente
-            cenas[nome], base[nome] = fases(d.E, cria, letra, len(CENAS[nome])), a.destino / f"base-{nome}"
+            cenas[nome], base[nome] = fases(d.E, cria, letra, len(CENAS[nome]), a.prazo), a.destino / f"base-{nome}"
             t.por_base(d, base[nome])
         passos = " ".join(f"log:UVREF.salvo{k}[.] saves:s{k},0" for k in range(1, SAVES + 1)) + " log:UVREF.mudou log:UVREF.fim"
         existe = {z.name.lower(): z for z in over.iterdir()}
@@ -302,7 +393,7 @@ def main(argv=None):
         saves = sorted({struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0]: s for s in aqui.glob("s*/000000001-*")}.items())
         saves = [(h, {n: f for _, n, _, _, f in criaturas(d, s)}) for h, s in saves]
         log = aqui / "jogo.log"
-        linhas, f, e = relata(nome, w.leituras(ditas, len(CENAS[nome])), saves, log.read_text(encoding="utf-8", errors="replace") if log.is_file() else "", a.copia)
+        linhas, f, e = relata(nome, w.leituras(ditas, len(CENAS[nome])), saves, log.read_text(encoding="utf-8", errors="replace") if log.is_file() else "", a.copia, a.prazo)
         print(f"== {nome}: {len(saves)} saves em {saves[-1][0] - saves[0][0] if saves else 0} s", *linhas, sep="\n")
         if nome != "antes":
             falta, erro = falta + f, erro + e

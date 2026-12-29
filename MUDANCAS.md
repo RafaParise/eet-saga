@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P343: como o motor desenha a conjuração e o gerador do elemento por cima do brilho da escola (amostra em fogo)
+- P336 e P340: limite conhecido do motor, anel e poção com a Barreira curam 25; fixar em 100 não serve de teto (127, cura 27)
 - FALAS: a fala do P343 e do P344
 - P343 e P344: conjurar com o elemento da magia misturado ao desenho da escola, e animações das magias com base no Icewind Dale (pedidos novos)
 - Ilmater inocente

@@ -65,6 +65,12 @@ O medidor não conta as magias de quem é invocado, e aqui elas pesam: o roteiro
 
 4 pontos por golpe valem 100% de 1d6 de fogo, 23% de 5d6 e 11% de uma bola de fogo de 10d6. Os 20% de hoje são generosos no golpe grande e curtos no pequeno; não há porcentagem certa. O que a salva é somar: os dois efeitos são do tipo cumulativo, então Resistir (50) mais Barreira (20) dão 70%. Lido no arquivo; ver em partida.
 
+### Limite conhecido do motor: anel e poção com a Barreira ainda curam (P340)
+
+- Medido em partida (29/12/2026), 100 de dano de fogo: Barreira Elemental com o anel `ring27` ou com a poção `potn02` (50% cada) soma 125% e **cura 25**.
+- Teto geral de 100 não dá com o efeito "fixar o valor". No save, a Proteção contra o Fogo do mago (`spwi319`) fixa 100 e a Barreira soma 75 por cima, lançada antes ou depois: o total bate nos 127 que o motor guarda e **cura 27**. O motor fixa primeiro e soma depois, seja qual for a ordem.
+- Decisão (EET e telemetria, 29/12): anel e poção ficam como estão, que é como o jogo original faz. Entre magias, o 2290 parte 1c resolve: contra cada dano vale a maior.
+
 ## Parte 2: as 15 adivinhações
 
 O P337 pede que cada uma mude uma luta **ou** mostre uma informação verdadeira que o jogo não mostrava. Cinco já mudam a luta (`spwi322`, `spwi515`, `spwi609`, `sppr505`, `spwi935`) e quatro já informam (`spwi110`, `sppr205`, `spwi424`, `sppr415`). As outras seis precisam de trabalho.
