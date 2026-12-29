@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- 2230: a aura da salamandra de fogo do Icewind Dale 2 volta a queimar (faltava IWIN996X.eff); leitura eff-repetido na bateria
+- Fontes de sacerdotes e dominios a conferir
+- 2190: bicho copiado leva a marca de dificuldade do nível novo (76 fichas); feiticos_iguais conhece os poderes do 2230
 - Conferidores conhecem o 2230 (poder nomeado so passa escondido do mago) e o 2240 (opção das cores, agora com número próprio)
 - Prova em partida das outras pagas do 2220, do furto em loja e da doação (falta rodar: espera a leva 6)
 - 2230 acerta também os 22 botões sem desenho

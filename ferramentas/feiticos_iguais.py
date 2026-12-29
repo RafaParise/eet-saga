@@ -6,6 +6,7 @@ P155: todo feitico com nome e descricao que o jogador nao alcanca: escondido na 
 Uso: python3 feiticos_iguais.py [--jogo PASTA] [--md FEITICOS-IGUAIS-E-ESCONDIDOS.md]       saida 1 = par igual na mesma lista sem motivo em IGUAIS, ou feitico de verdade sem destino em VEREDITO
 """
 import argparse
+import json
 import itertools
 import re
 import struct
@@ -141,6 +142,11 @@ def sem_enfeite(nome):
 # feitico de verdade (mago ou sacerdote, com nivel) que ninguem alcanca e que nao e copia: destino escrito a mao, conferido em 25/12/2026
 OPCAO, PECA = "opção", "peça"
 VEREDITO = {
+    # 29/12: ja tinham nome e ganharam o texto no 2230
+    "bdmepwat": ("poder", "Sopro do mephit da água."), "beguile": ("poder", "Olhar de demônio."), "dw#fitel": ("poder", "O salto dos demônios."), "spwi931": ("poder", "O salto dos demônios."),
+    "spwi015": ("poder", "Golpe de gelo de mercenário."), "spwi025": ("poder", "Raio de criatura, versão curta."), "spwi026": ("poder", "Raio de criatura, versão curta."), "spwi027": ("poder", "Raio de criatura, versão curta."),
+    "iwwi081": (PECA, "Só a figura: não muda regra nenhuma da luta."), "iwpr609": (PECA, "O jogador tem o mesmo no Escudo Entrópico (`sppr615`)."),
+    "ohddivrt": (OPCAO, "Castigo Divino de inimigo, 9º nível: 4d10 de frio e inconsciência em toda a área à vista. Sem pergaminho."),
     "spwi402": (OPCAO, "Pronto, com pergaminho (`scrl1v_`), mas escondido e sem loja. O BG2 o escondeu de propósito: quem salta por cima de porta ou de cena pode travar uma missão. Decidir sabendo disso."),
     "spin825": (OPCAO, "Vira drow de verdade. Falta texto próprio: usa o de Transmutar Outro. É de 1º nível no arquivo: escolher um nível."),
     "marw201": (OPCAO, "Pronto, com texto próprio e quatro formas por nível: lança feitiços mais rápido."),
@@ -183,7 +189,13 @@ def sem_motivo(ps, m):
     return [(a, b) for c, a, b, *_ in ps if c == "igual" and m[a][0] == m[b][0] and (a, b) not in IGUAIS]
 
 
-def escondidos(l, m, tem, esconde):
+def nomeados(pasta):
+    """os poderes de criatura a que o 2230 deu nome: nunca foram feitico de livro"""
+    f = Path(pasta) / "univo_eet/poderes/textos.json"
+    return {n for n, x in json.loads(f.read_text(encoding="utf-8")).items() if "nome" in x.get("muda", [])} if f.exists() else set()
+
+
+def escondidos(l, m, tem, esconde, poder=()):
     """[(feitico, nome, tipo, nivel, classe, motivo)] dos que tem nome e descricao e o jogador nao alcanca; classe: copia | poder | P93 | opcao | peca | ?"""
     from magias_iwd2 import CRIAR, EQUIVALE
     p93 = {"iw" + x[2:] for x in CRIAR | set(EQUIVALE)}
@@ -204,7 +216,7 @@ def escondidos(l, m, tem, esconde):
             c = ("cópia", "")
         elif n in p93:
             c = ("P93", "")
-        elif tipo not in (1, 2) or not nv:
+        elif tipo not in (1, 2) or not nv or n in poder:
             c = ("poder", "")
         else:
             c = ("?", "")
@@ -289,7 +301,7 @@ def main(argv=None):
     xama = {n for n in tem[2] & esconde if re.fullmatch(r"sppr[1-6]50", n)}
     usa, p = (tem[1] | tem[2]) - esconde | xama, pergaminhos(l)
     ps = pares(l, m, usa)
-    esc, alcancados, total = escondidos(l, m, tem, esconde)
+    esc, alcancados, total = escondidos(l, m, tem, esconde, nomeados(a.jogo))
     semloja = [n for n in sorted(tem[1] - esconde) if not any(o.startswith("sto:") for i in p[n] for o in onde.get(i, []))]
     conta = {c: sum(x[4] == c for x in esc) for c in dict.fromkeys(x[4] for x in esc)}
     print(f"{len(usa)} feitiços que se aprendem; pares: " + ", ".join(f"{c} {sum(x[0] == c for x in ps)}" for c in ("igual", "uso", "tempo")) + f"; fora do alcance: {conta}; sem loja: {semloja}")

@@ -69,3 +69,29 @@ def test_cena_separa_os_animais_por_druida():
     f[0x271] = p.ANIMAL
     gente = [("A", "uvza00", 1000, 1000, ficha(1)), ("A", "uvza01", 2000, 1000, ficha(1)), ("OLF", "lobo", 1100, 1000, bytes(f)), ("OLF", "lobo", 1900, 1000, bytes(f)), ("GOB", "x", 1010, 1000, ficha(1))]
     assert [len(p.cena(gente, i)[1]) for i in (0, 1)] == [1, 1] and set(p.cena(gente, 0)[0]) == {"a"}
+
+
+def test_modos():
+    liga = {(1, 1), (278, -2)}
+    com = ficha(300, ef(1, 1, "UVMO04A"), ef(278, -2, "UVMO04A"), ef(0, 3, "OUTRO"))
+    sem = ficha(300, ef(0, 3, "OUTRO"))
+    j = lambda *x: p.julgar_modo("UVMO04", liga, *x)[0]  # noqa: E731
+    assert j(True, com, sem) == [] and j(False, com, com) == []
+    assert "desligado" in j(True, com, com)[0]  # nao desligou
+    assert "sem desligar" in j(False, com, sem)[0]  # sumiu sozinho
+    assert "ligado" in j(True, sem, sem)[0]
+
+
+def com_arma(*itens):
+    b = bytearray(ficha(300))
+    struct.pack_into("<II", b, 0x2BC, len(b), len(itens))
+    return bytes(b + b"".join(i.encode().ljust(20, b"\0") for i in itens))
+
+
+def test_forma():
+    armas = {"UVTD05A": "BEARBR", "UVTD05C": "WOLFCHAR"}
+    j = lambda corpo, *f: p.julgar_forma(corpo, armas, *f)[0]  # noqa: E731
+    nada, urso, lobo = com_arma("SW1H01"), com_arma("*VTD05A"), com_arma("UVTD05C")
+    assert j("BEARBR", nada, urso) == [] and j(None, nada, nada) == []
+    assert j("BEARBR", nada, lobo) and j("BEARBR", nada, nada) and j(None, nada, urso)  # outro bicho; nao mudou; mudou sem escolher
+    assert "antes" in j("BEARBR", urso, urso)[0]

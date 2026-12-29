@@ -246,3 +246,16 @@ def test_todo_eff_que_o_2190_chama_existe():
     r = lambda e: e[20:28].split(b"\0")[0].decode("latin-1").lower()  # noqa: E731
     pede = {(n, r(e)) for n, (b, _) in m.spl.items() for e in c.so_efeitos(b) if int.from_bytes(e[:2], "little") in c.COM_EFF}
     assert len(pede) > 100 and not [x for x in pede if x[1] not in nossos and not l.ler(x[1], "eff")]
+
+
+@PRECISA
+def test_a_marca_de_dificuldade_acompanha_o_nivel_do_bicho():
+    import struct
+    import gerar_dificuldade as gd
+    l = Leitor(COPIA)
+    m = c.montar(l)
+    est = [int(w[0], 0) for x in gd.MARCA for w in map(str.split, l.ler("splstate", "ids").decode("latin1").splitlines()) if len(w) > 1 and w[1].upper() == x]
+    fichas = {n: b for n, (b, _) in m.outros.items() if n.endswith(".cre")}
+    faixas = {n: (min(b[0x234] // gd.SOBE, gd.FAIXAS - 1), [x for x in gd.marcas(b) if x in est]) for n, b in fichas.items()}
+    assert len(est) == 4 and [n for n, (f, tem) in faixas.items() if tem and tem != [est[f]]] == []
+    assert sum(f == 1 and bool(tem) for f, tem in faixas.values()) > 50  # ha bicho que mudou de faixa

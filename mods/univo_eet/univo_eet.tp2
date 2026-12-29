@@ -1559,6 +1559,7 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/poderes/poderes.tph~ @3
 
 INCLUDE ~univo_eet/poderes/poderes.tph~
 INCLUDE ~univo_eet/lib/botoes_dos_modos.tph~
+INCLUDE ~univo_eet/lib/aura_salamandra.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // 29/12: feitico sem nome barrado pelo 324 derrubava o jogo na aura e na armadilha. DEPOIS de tudo que cria ou copia feitico. Confere: ferramentas/barreira_muda.py. Teste: test_barreira_muda.py

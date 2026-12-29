@@ -5,8 +5,10 @@
            Invocador poderoso (6, 30, e 30 com dois totemicos lado a lado): cada animal com 2 de vida por nivel, UMA vez so em todos os saves; aliado que nao foi chamado e inimigo, nada
            Aura do espirito (10, 30): todos com 5 + nivel; os animais, feridos, recuperam metade do nivel por rodada; o aliado que nao foi chamado nao recupera; a aura (272) continua no druida
   quebra   Quebra-feitico: o inimigo lanca Armadura (SPWI102) em si mesmo e leva o golpe. Nivel 30 contra 5: todo acerto dissipa. Nivel 6: sorteio, tem de haver dos que dissipam. Sem o poder: nenhum
+  modos    ligar e desligar (Guarda elaborada do Kensai, Rajada de golpes do monge): ligado, os numeros da regra; desligado, nenhum; quem nao desligou continua com eles (controle).
+           Forma do totem: o druida escolhe o animal (Fala dos bichos) e muda de forma: a arma da forma e a do animal escolhido, e uma so; sem escolher, nenhuma
 O que se espera e a regra da ficha, escrita aqui, e nao os bytes do feitico: a prova nao pode concordar com o defeito.
-Uso: python3 provar_chamados.py COPIA DESTINO [chamado|quebra] [--so-comparar]      EET_FERRAMENTAS = o gerador do mesmo hash da copia
+Uso: python3 provar_chamados.py COPIA DESTINO [chamado|quebra|modos] [--so-comparar]      EET_FERRAMENTAS = o gerador do mesmo hash da copia
 Saida 0 = certo; 1 = diferenca, ou o jogo caiu com os quatro saves incompletos; 2 = falta prova.
 """
 import argparse
@@ -16,12 +18,18 @@ import sys
 from pathlib import Path
 
 import provar_poderes_lancados as t
+from eff_que_falta import efeitos as t_efeitos
+from menus_e_icones import txt
 
 CHAMA, ESCUDO, FERE = "SPPR402", "SPWI102", "uvzfere"
 RODADA = 6000
 CENAS = (("Invocador poderoso", 6, False), ("Invocador poderoso", 30, False), ("Invocador poderoso", 30, True), ("Aura do espírito", 10, False), ("Aura do espírito", 30, False))
 PARES = [6] * 12 + [30] * 6 + [None] * 6  # nivel do cacador; None = bate sem o poder
 ANIMAL, ALCANCE = 2, 700
+# (poder, nivel, {(efeito, valor)} ligado, desliga?). Guarda: -4 para acertar, +7 de armadura no 13. Rajada: um ataque a mais, com -2 ate o nivel 4 e sem perda do 9 em diante
+MODOS = (("Guarda elaborada", 13, {(278, -4), (0, 7)}, True), ("Guarda elaborada", 13, {(278, -4), (0, 7)}, False), ("Rajada de golpes", 3, {(1, 1), (278, -2)}, True),
+         ("Rajada de golpes", 30, {(1, 1)}, True), ("Rajada de golpes", 30, {(1, 1)}, False))
+TOTENS = (("Urso", "BEARBR"), ("Lobo", "WOLFCHAR"), ("Leão", "CATLIOSU"), ("Cobra", "BDSNAKEH"), (None, None))
 
 
 def criaturas(d, save):
@@ -142,6 +150,48 @@ def julgar_quebra(pares, saves):
     return erros, falta, "; ".join(f"{'sem o poder' if n is None else f'nivel {n}'}: dissipou {c} de {b}" for n, (b, c) in conta.items())
 
 
+def julgar_modo(familia, liga, desliga, antes, depois):
+    """([erros], [sem prova], o que se viu): os efeitos da familia nos dois saves"""
+    do = lambda f: sorted((e[0], e[1]) for e in t.efeitos(f) if e[5].startswith(familia) and e[0] != 321)  # noqa: E731
+    a, b = do(antes), do(depois)
+    erros = [] if a == sorted(liga) else [f"ligado: {a}, esperava {sorted(liga)}"]
+    if b != ([] if desliga else sorted(liga)):
+        erros.append(f"{'desligado' if desliga else 'sem desligar'}: {b}")
+    return erros, [], f"ligado {a}, {'desligado' if desliga else 'sem desligar'} {b}"
+
+
+def armas_da_ficha(f):
+    """[item da ficha, sem a primeira letra: o save a troca por * quando leva a copia]"""
+    o, n = struct.unpack_from("<II", f, 0x2BC)
+    return [txt(f[z:z + 8])[1:] for z in range(o, o + 20 * n, 20)]
+
+
+def julgar_forma(corpo, da_forma, antes, depois):
+    """da_forma = {arma da familia: criatura que ela imita}"""
+    achou = lambda f: sorted(c for a, c in da_forma.items() if a[1:] in armas_da_ficha(f))  # noqa: E731
+    a, b = achou(antes), achou(depois)
+    erros = [f"antes de mudar ja tinha {a}"] if a else []
+    if b != ([corpo] if corpo else []):
+        erros.append(f"forma {b}, esperava {corpo or 'nenhuma'}")
+    return erros, [], f"forma {b}"
+
+
+def formas(l, spls):
+    """{arma: criatura do 135} das armas que estes feiticos poem na mao (111)"""
+    out = {}
+    for s in spls:
+        b = l.ler(s, "spl")
+        for _, e in t_efeitos(b):
+            if struct.unpack_from("<H", e)[0] == 111:
+                arma = txt(e[20:28])
+                i = l.ler(arma.lower(), "itm")
+                o, k, n = struct.unpack_from("<I", i, 0x6A)[0], *struct.unpack_from("<HH", i, 0x6E)
+                for z in range(o + 48 * k, o + 48 * (k + n), 48):
+                    if struct.unpack_from("<H", i, z)[0] == 135:
+                        out[arma] = txt(i[z + 20:z + 28])
+    return out
+
+
 def na_area(l, j, spl):
     """o feitico que a aura lanca a cada rodada: 272 -> EFF -> feitico"""
     aura = next(e for e in j.forma(spl, 30)[2] if struct.unpack_from("<H", e)[0] == 272)
@@ -185,7 +235,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("qual", nargs="?", choices=("chamado", "quebra"))
+    ap.add_argument("qual", nargs="?", choices=("chamado", "quebra", "modos"))
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -197,10 +247,11 @@ def main(argv=None):
     from lojas_itens import Leitor
     l = Leitor(a.copia)
     j = t.Jogo(l)
-    cs, _ = t.casos(cl, pl, l, j, {"TOTEMIC_DRUID", "WIZARD_SLAYER"})
+    cs, _ = t.casos(cl, pl, l, j, {"TOTEMIC_DRUID", "WIZARD_SLAYER", "KENSAI", "MONK"})
     spl = {c["nome"]: c["spl"] for c in cs}
+    opcao = {(c["nome"], c["titulo"]): c["spl"] for c in cs}
     pior = 0
-    for qual in [a.qual] if a.qual else ["chamado", "quebra"]:
+    for qual in [a.qual] if a.qual else ["chamado", "quebra", "modos"]:
         if not a.so_comparar:
             molde, arq = d.mm.alvo(d.mm.gm.Leitor(a.copia), "a"), {}
             base = a.destino / f"base-{qual}"
@@ -221,6 +272,20 @@ def main(argv=None):
                         arq[f"{FERE}{i}.spl"] = ferida(l, j, na_area(l, j, spl["Invocador poderoso"]), 5 + nivel)
                         fere.append(forca(f"uvza{i:02}", f"{FERE}{i}"))
                 passos = [(4000, chama), (2000, liga), (0, "S1"), (1500, fere), (0, "S2"), (RODADA, []), (0, "S3"), (RODADA * 3 // 2, []), (0, "S4")]
+            elif qual == "modos":
+                cria, liga, muda = [], [], []
+                for i, (nome, nivel, *_, desliga) in enumerate((*MODOS, *(("Forma do totem", 9, bicho, False) for bicho, _ in TOTENS))):
+                    n = f"uvza{i:02}"
+                    arq[f"{n}.cre"] = t.ficha(d.pt, molde, n, "a", simples(nivel))
+                    cria.append((n, t.vaga(i)))
+                    if i < len(MODOS):
+                        liga.append(forca(n, opcao[nome, "Ligar"]))
+                        muda += [forca(n, opcao[nome, "Desligar"])] if desliga else []
+                    else:
+                        bicho = TOTENS[i - len(MODOS)][0]
+                        liga += [forca(n, opcao["Fala dos bichos", bicho])] if bicho else []
+                        muda.append(forca(n, spl[nome]))
+                passos = [(2000, liga), (0, "S1"), (3000, muda), (0, "S2"), (0, "S3"), (0, "S4")]
             else:
                 cria, escudo, poder, bate = [], [], [], []
                 for i, n in enumerate(PARES):
@@ -246,6 +311,16 @@ def main(argv=None):
         gente = [criaturas(d, s) for s in saves]
         if qual == "chamado":
             linhas = [(f"{nome} nivel {nivel}{', dois totemicos' if dois else ''} ({spl[nome]})", julgar_chamado(nome, spl[nome], nivel, [cena(g, i) for g in gente])) for i, (nome, nivel, dois) in enumerate(CENAS)]
+        elif qual == "modos":
+            fichas = [{n: f for _, n, _, _, f in g} for g in gente]
+            armas, linhas = formas(l, [n for n in (spl["Forma do totem"] + x for x in "abcdefgh") if l.ler(n, "spl")]), []
+            if sorted(armas.values()) != sorted(c for _, c in TOTENS if c):
+                linhas.append(("Forma do totem, as armas", ([f"imitam {sorted(armas.values())}"], [], "")))
+            for i, (titulo, julga) in enumerate([(f"{nome} nivel {nivel}{'' if desliga else ', controle'}", lambda a, b, nome=nome, liga=liga, desliga=desliga: julgar_modo(opcao[nome, "Ligar"][:6].upper(), liga, desliga, a, b)) for nome, nivel, liga, desliga in MODOS]
+                                                + [(f"Forma do totem, {bicho or 'sem animal escolhido'}", lambda a, b, corpo=corpo: julgar_forma(corpo, armas, a, b)) for bicho, corpo in TOTENS]):
+                n = f"uvza{i:02}"
+                pronto = len(fichas) == 4 and n in fichas[0] and n in fichas[-1]
+                linhas.append((titulo, julga(fichas[0][n], fichas[-1][n]) if pronto else ([f"{len(fichas)} saves de 4: o jogo caiu ou parou"] if len(fichas) < 4 else [], ["sumiu do mapa"], "")))
         else:
             linhas = [(f"Quebra-feitiço ({spl['Quebra-feitiço']})", julgar_quebra(PARES, [{n: f for _, n, _, _, f in g} for g in gente]))]
         for titulo, (erros, falta, viu) in linhas:
