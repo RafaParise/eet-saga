@@ -6,6 +6,7 @@ Le cada magia com os subfeiticos que ela lanca (146 no nivel da forma; o 326 usa
 Armadura (PHB 170): toque, uma criatura; a magia, a copia dela e o pergaminho miram o alvo, e todo efeito cai nele.
 Detectar Invisibilidade (PHB 182): lancada pela equipe dura 5 rodadas por nivel (40 niveis), com um pulso por rodada so em inimigo, enxergar o invisivel e o icone; a do inimigo segue num instante.
 Detectar o Mal (PHB 182 e 253): 5 rodadas por nivel (mais um turno a do sacerdote); em cada maligno visivel e de fora da equipe, o grau pelo nivel, uma vez por turno; o poder do paladino fica como era.
+Elementais do Ar e da Agua e Djinn (Monstrous Manual): os que a equipe invoca tem o redemoinho, o engolfar e as resistencias; os do inimigo seguem os de sempre, byte a byte.
 A familia vem do jogo: as oito magias e as copias delas (o 321 da copia cita a original).
 Uso: python3 ferramentas/conferir_magias_que_valem.py JOGO     ~20 s; saida 1 = falta alguma coisa
 """
@@ -282,13 +283,108 @@ def mal(l):
     return ruins
 
 
+# nova: (a de sempre, o .eff dela)
+INVOCADOS = {"uvair2": ("elairsu2", "spair1"), "uvair3": ("elairsu3", "spair2"), "uvair4": ("elairsu4", "spair3"), "uvagu2": ("dw#wate2", "dw#wat1"), "uvagu3": ("dw#wate3", "dw#wat2"),
+             "uvagu4": ("dw#wate4", "dw#wat3"), "uvdjin1": ("djinnisu", "spdj")}
+INVOCA = {"spwi621": "uvair", "uvw621": "uvair", "dwaw621": "uvair", "spwi633": "uvagu", "uvw633": "uvagu", "spwi718": "uvdjin"}
+TEXTO_INVOCA = {"spwi621": "2d10 de dano. Metade dos golpes que acertam cria um redemoinho de 4,5 metros", "spwi633": "causa 3d8 de dano. Metade dos golpes que acertam engolfa", "spwi718": "Uma única vez, ao ver um inimigo, o djinn se cerca de um redemoinho por 1 turno"}
+
+
+def inteiro(e):
+    """(codigo, alvo, p1, p2, tempo, duracao, recurso, chance, dados, lados, salvaguarda) de um efeito de 48 bytes"""
+    return (op(e), e[2], *struct.unpack_from("<ii", e, 4), e[12], struct.unpack_from("<I", e, 14)[0], res(e), (e[19], e[18]), *struct.unpack_from("<III", e, 28))
+
+
+def efeitos_da_ficha(b):
+    o, n = struct.unpack_from("<II", b, 0x2C4)
+    return [b[o + 264 * k:o + 264 * k + 264] for k in range(n)]
+
+
+def invocados(l):
+    """[falta] dos elementais e do Djinn da equipe"""
+    ruins = []
+    perg = [x.split()[1:4] for x in l.ler("splprot", "2da").decode("latin-1").splitlines()[3:] if x.split()]
+    if ["34", "-1", "0"] not in perg:
+        return ["splprot: falta a pergunta de nivel"]
+    ate = max(i for i, x in enumerate(perg) if x == ["34", "-1", "0"])
+    ids = {x.split()[1].lower(): int(x.split()[0], 0) for x in l.ler("projectl", "ids").decode("latin-1").splitlines() if len(x.split()) > 1 and x.split()[0].isdigit()}
+    for pro, raio in (("uvpredm", 255), ("uvpredd", 340)):
+        b = l.ler(pro, "pro")
+        if not b or struct.unpack_from("<H", b, 0x200)[0] != 0x40 or struct.unpack_from("<HH", b, 0x204) != (raio, raio) or pro not in ids:
+            ruins.append(f"{pro}.pro: nao pega so inimigo em {raio}")
+    cem, meio = (0, 100), (50, 99)
+    # feitico: (projetil, efeitos)
+    quer = {"uvengol": (None, [(12, 2, 4, 0, 1, 0, "", cem, 1, 8, 0), (126, 2, 0, 1, 0, 6, "", cem, 0, 0, 0), (278, 2, -4, 0, 0, 6, "", cem, 0, 0, 0), (0, 2, -4, 0, 0, 6, "", cem, 0, 0, 0)]),
+            "uvredma": ("uvpredm", [(326, 2, 2, ate, 1, 0, "uvredmm", cem, 0, 0, 0), (12, 2, 0, 0, 1, 0, "", cem, 2, 8, 0)]), "uvredmm": (None, [(13, 2, 0, 4, 1, 0, "", cem, 0, 0, 0)]),
+            "uvreddj": ("uvpredd", [(326, 2, 1, ate, 1, 0, "uvreddm", cem, 0, 0, 0), (12, 2, 0, 0, 1, 0, "", cem, 2, 6, 0)]), "uvreddm": (None, [(13, 2, 0, 4, 1, 0, "", cem, 0, 0, 2)]),
+            "uvredds": (None, [(146, 1, 0, 1, 1, 0, "uvreddt", cem, 0, 0, 0), (206, 1, -1, 0, 1, 0, "uvredds", cem, 0, 0, 0)]), "uvreddt": (None, [(272, 1, 6, 3, 0, 54, "uvredde", cem, 0, 0, 0), (146, 1, 0, 1, 1, 0, "uvreddj", cem, 0, 0, 0)])}
+    for n, (pro, efs) in quer.items():
+        b = l.ler(n, "spl") or bytes(0x72)
+        cs = cab(b)
+        if len(cs) != 1 or [inteiro(e) for e in cs[0][1]] != efs or struct.unpack_from("<H", b, 0x72 + 0x26)[0] != (ids.get(pro, -2) + 1 if pro else 1):
+            ruins.append(f"{n}: {[inteiro(e) for _, es in cs for e in es]}")
+    eff = l.ler("uvredde", "eff")
+    if not eff or struct.unpack_from("<II", eff, 0x10) != (146, 1) or struct.unpack_from("<I", eff, 0x20)[0] != 1 or eff[0x30:0x38].split(b"\0")[0].lower() != b"uvreddj":
+        ruins.append("uvredde: nao lanca o uvreddj em quem o tem")
+    velha = l.ler("b1-20m4", "itm")
+    armas = {"uvargol": (2, 10, [(206, 2, -1, 0, 0, 3, "uvredma", cem, 0, 0, 0), (215, 1, 0, 1, 0, 2, "spwhirl", meio, 0, 0, 0), (146, 1, 0, 1, 4, 1, "uvredma", meio, 0, 0, 0)]),
+             "uvaggol": (3, 8, [(326, 2, 0, 0, 1, 0, "uvengol", meio, 0, 0, 4)])}
+    for n, (dados, lados, efs) in armas.items():
+        b = l.ler(n, "itm")
+        if not b or not velha:
+            ruins.append(f"{n}.itm: nao existe")
+            continue
+        h, f = struct.unpack_from("<I", b, 0x64)[0], struct.unpack_from("<I", b, 0x6A)[0]
+        q, i = struct.unpack_from("<HH", b, h + 0x1E)
+        tem = [inteiro(b[f + 48 * k:f + 48 * k + 48]) for k in range(i, i + q)]
+        limpa = lambda x: bytes(0 if k in (h + 0x16, h + 0x18, h + 0x1E) else v for k, v in enumerate(x[:h + 56]))  # noqa: E731
+        if (b[h + 0x18], b[h + 0x16]) != (dados, lados) or tem != efs or limpa(b) != limpa(velha):
+            ruins.append(f"{n}.itm: {b[h + 0x18]}d{b[h + 0x16]} e {tem}")
+    for n, (de, ef) in INVOCADOS.items():
+        b, a, e, v = l.ler(n, "cre"), l.ler(de, "cre"), l.ler(n, "eff"), l.ler(ef, "eff")
+        if not b or not e:
+            ruins.append(f"{n}: falta a criatura ou o .eff")
+            continue
+        if e[:0x30] != v[:0x30] or e[0x38:] != v[0x38:] or e[0x30:0x38].split(b"\0")[0].lower() != n.encode() or v[0x30:0x38].split(b"\0")[0].lower() != de.encode():
+            ruins.append(f"{n}.eff: nao invoca {n} como o {ef} invoca {de}")
+        eram = efeitos_da_ficha(a)
+        so = efeitos_da_ficha(b)[len(eram):]
+        if efeitos_da_ficha(b)[:len(eram)] != eram:
+            ruins.append(f"{n}.cre: perdeu os efeitos da {de}")
+            continue
+        mais = [(struct.unpack_from("<I", x, 8)[0], *struct.unpack_from("<ii", x, 0x14), struct.unpack_from("<I", x, 0x1C)[0], x[0x28:0x30].split(b"\0")[0].lower().decode()) for x in so]
+        certo = {"uvair": [(126, 12, 1, 9, "")], "uvagu": [], "uvdjin": [(232, 0, 1, 9, "uvredds")]}[n[:-1]]
+        itens = lambda x: [x[struct.unpack_from("<I", x, 0x2BC)[0] + 20 * k:][:8].split(b"\0")[0].lower().decode() for k in range(struct.unpack_from("<I", x, 0x2C0)[0])]  # noqa: E731
+        arma = {"uvair": "uvargol", "uvagu": "uvaggol"}.get(n[:-1], "b1-20m4")
+        muda = {0x59, 0x5C, 0x5E} if n[:-1] == "uvagu" else set()
+        if mais != certo or itens(b) != [arma if x == "b1-20m4" else x for x in itens(a)] or {k for k in range(0x2A0) if a[k] != b[k]} != muda or any(b[k] != 50 for k in muda):
+            ruins.append(f"{n}.cre: {mais} {itens(b)}")
+        if n == "uvdjin1" and any(struct.unpack_from("<I", x, 0x40)[0] != 4 for x in so):
+            ruins.append("uvdjin1.cre: o disparo acaba ou aparece na tela")
+    for m, pre in INVOCA.items():
+        b = l.ler(m, "spl")
+        if not b:
+            ruins += [f"{m}: nao existe"] if m.startswith("spwi") else []
+            continue
+        for nivel, es in cab(b):
+            por = {x: [(vale(e), struct.unpack_from("<i", e, 8)[0], e[12:20] + e[2:4]) for e in es if op(e) == 177 and res(e) == x] for x in {res(e) for e in es if op(e) == 177}}
+            for n, (_, ef) in INVOCADOS.items():
+                if n[:-1] == pre and not (len(por.get(n, ())) == len(por.get(ef, ())) == 1 and por[n][0][:2] == (30, 2) and por[ef][0][:2] == (31, 2) and por[n][0][2] == por[ef][0][2]):
+                    ruins.append(f"{m}, nivel {nivel}: {ef} e {n} nao se dividem entre a equipe e os outros")
+        t = l.txt(struct.unpack_from("<i", b, 0x50)[0])
+        base = "spwi" + m[-3:]
+        if t.count(TEXTO_INVOCA[base]) != 1 or "%" in t.replace("% de chance", "").replace("50% do dano", ""):
+            ruins.append(f"{m}: o texto nao conta o poder novo")
+    return ruins
+
+
 def faltas(jogo):
     l, cache = Leitor(jogo), {}
     ler = lambda n: cache.setdefault(n, l.ler(n, "spl"))  # noqa: E731
     if fora := [n for n in VALE if not ler(n)]:
         return [f"{n}: nao existe" for n in fora]
     base = familia(l)
-    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l)
+    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l) + invocados(l)
     for m, o in base.items():
         r = struct.unpack_from("<i", ler(m), 0x50)[0]
         texto = l.txt(r) if r > 0 else None

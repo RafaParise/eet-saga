@@ -4,8 +4,9 @@
 A pericias.so dobra o efeito cuja magia de ORIGEM e a escolhida (328, estado 223, com o nome no recurso). Desde a parte 1c do 2290 a protecao contra o fogo e o frio magicos sai de subfeitico (UVRMFO, UVREF30...).
 Quatorze magos de nivel 12, cada um lanca em si: cada magia sem escolha, com a escolha de hoje e com a escolha tambem no nome dos subfeiticos (o conserto); e o Escudo (SPWI114) sem e com, de controle.
 O que se le: o que falta de cada efeito no save, e a linha "esculpe-tempo" do registro da biblioteca.
---de PASTA: poe por cima, so durante a prova, os .spl dessa pasta (para medir o arquivo de uma leva noutra copia).
-Uso: ~/.cache/eet-vaga.sh python3 provar_esculpir_tempo.py COPIA DESTINO [--de PASTA] [--so-comparar]      ~1 min
+--de PASTA: poe por cima, so durante a prova, os .spl e .eff dessa pasta (para medir o arquivo de uma leva noutra copia).
+--magias detectar: em vez das quatro protecoes, Detectar o Mal e Detectar Invisibilidade (SPWI202 e 203), cujo subfeitico vem por 326 so para quem e do jogador (102, EA=2): os magos entram com EA 2.
+Uso: ~/.cache/eet-vaga.sh python3 provar_esculpir_tempo.py COPIA DESTINO [--de PASTA] [--magias detectar] [--so-comparar]      ~1 min
 Saida 0 = o dobro chega em tudo; 1 = a escolha de hoje nao chega (diz se o conserto chega); 2 = falta prova
 """
 import argparse
@@ -22,8 +23,15 @@ ESCUDO = "SPWI114"  # o controle: tudo sai da propria magia
 # magia: (codigos que a ficha tem de mostrar, subfeiticos que ela chama, segundos no nivel 12)
 MAGIAS = {"SPWI232": ((28, 30, 84, 85, 142), ("UVRMFO", "UVRMFR"), 72), "SPWI319": ((30, 84, 142), ("UVRPFO",), 720), "SPWI320": ((28, 85, 142), ("UVRPFR",), 720),
           "SPWI731": ((27, 28, 29, 30, 84, 85, 142), ("UVREF30", "UVREF84", "UVREF28", "UVREF85"), 72), ESCUDO: ((0, 142), (), 300)}
+DETECTAR = {"SPWI202": ((142, 272), ("UVDMALW",), 360), "SPWI203": ((142, 193, 272), ("UVDINVS",), 360), ESCUDO: MAGIAS[ESCUDO]}
 SEM, HOJE, CONSERTO = "sem escolha", "escolha de hoje", "escolha e subfeiticos"
-CASOS = [(jeito, m, {SEM: (), HOJE: (m,), CONSERTO: (m, *MAGIAS[m][1])}[jeito]) for m in MAGIAS for jeito in ((SEM, HOJE) if m == ESCUDO else (SEM, HOJE, CONSERTO))]
+
+
+def casos(magias):
+    return [(jeito, m, {SEM: (), HOJE: (m,), CONSERTO: (m, *magias[m][1])}[jeito]) for m in magias for jeito in ((SEM, HOJE) if m == ESCUDO else (SEM, HOJE, CONSERTO))]
+
+
+CASOS = casos(MAGIAS)
 FOLGA = 3  # segundos
 
 
@@ -73,8 +81,12 @@ def main(argv=None):
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--de", type=Path)
+    ap.add_argument("--magias", choices=("protecoes", "detectar"), default="protecoes")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
+    global MAGIAS, CASOS
+    if a.magias == "detectar":
+        MAGIAS, CASOS = DETECTAR, casos(DETECTAR)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
     if not a.copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
@@ -87,13 +99,15 @@ def main(argv=None):
         log.unlink(missing_ok=True)
         d.r.shutil.rmtree(a.destino / "um", ignore_errors=True)
         l, o = d.mm.gm.Leitor(a.copia), a.copia / "override"
-        novos = {q.name.lower(): q.read_bytes() for q in a.de.glob("*.spl")} if a.de else {}
+        novos = {q.name.lower(): q.read_bytes() for q in a.de.iterdir() if q.suffix.lower() in (".spl", ".eff")} if a.de else {}
         molde = d.mm.alvo(l, "a")
         cria = []
         for i, (_, _, nomes) in enumerate(CASOS):
             q = f"uvza{i:02}"
             f = bytearray(t.ficha(d.pt, molde, q, "a", {"nivel": NIVEL, "morto": False, "costas": False, "longe": False, "vida": {"a": t.VIDA}}))
             f[0x273] = 1  # mago
+            if a.magias == "detectar":
+                f[0x270] = 2  # do jogador
             novos[q + ".cre"] = bytes(f)
             novos[f"uvzt{i}.spl"] = escolha(l.ler(ESCUDO.lower(), "spl"), nomes)
             cria.append((q, t.vaga(6 + i)))

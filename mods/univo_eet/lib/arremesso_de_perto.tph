@@ -34,6 +34,12 @@ COPY_EXISTING ~uvperto.spl~ ~override~
     LPF uv_efeito INT_VAR n = 1 op = 1 p1 = (0 - 1) END
     LPF uv_efeito INT_VAR n = 2 op = 328 p2 = uv_perto END
     WRITE_LONG (0x9a + 0x60 + 0x2c) 1
+    // vence sozinho: quem SAI da equipe o levava para sempre, e com outra arma ficava com 0 ataques (sondar_perto_ao_sair.py, 36 de 36 em partida).
+    // O estado (12 s) acaba antes do ataque a menos (14 s): na equipe o roteiro lanca de novo e o 321 tira o velho, sem piscar.
+    WRITE_BYTE (0x9a + 0x30 + 0xc) 0
+    WRITE_LONG (0x9a + 0x30 + 0xe) 14
+    WRITE_BYTE (0x9a + 0x60 + 0xc) 0
+    WRITE_LONG (0x9a + 0x60 + 0xe) 12
   END
 
 // a marca: toda arma que se arremessa E golpeia, e que da ataque a mais por estar na mao

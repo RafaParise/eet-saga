@@ -58,15 +58,15 @@ def donos(l, estados):
 
 
 def feitico(d):
-    """[(efeito, alvo, p1, p2, tempo, chance, recurso, especial)] da unica habilidade"""
+    """[(efeito, alvo, p1, p2, tempo, segundos, chance, recurso, especial)] da unica habilidade"""
     if len(d) < 0x9A or struct.unpack_from("<H", d, 0x68)[0] != 1 or len(d) != 0x9A + 48 * struct.unpack_from("<H", d, 0x90)[0]:
         return None
-    return [(*struct.unpack_from("<HB", d, p), *struct.unpack_from("<ii", d, p + 4), d[p + 12], d[p + 18], res(d[p + 20:p + 28]).lower(), struct.unpack_from("<i", d, p + 44)[0]) for p in range(0x9A, len(d), 48)]
+    return [(*struct.unpack_from("<HB", d, p), *struct.unpack_from("<ii", d, p + 4), d[p + 12], struct.unpack_from("<I", d, p + 14)[0], d[p + 18], res(d[p + 20:p + 28]).lower(), struct.unpack_from("<i", d, p + 44)[0]) for p in range(0x9A, len(d), 48)]
 
 
 def certos(perto):
-    tira = (321, 2, 0, 0, 1, 100, "uvperto", 0)
-    return {"uvperto": [tira, (1, 2, -1, 0, 9, 100, "", 0), (328, 2, 0, perto, 9, 100, "", 1)], "uvlonge": [tira]}
+    tira = (321, 2, 0, 0, 1, 0, 100, "uvperto", 0)
+    return {"uvperto": [tira, (1, 2, -1, 0, 0, 14, 100, "", 0), (328, 2, 0, perto, 0, 12, 100, "", 1)], "uvlonge": [tira]}
 
 
 def faltas(pasta):

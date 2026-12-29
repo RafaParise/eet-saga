@@ -20,6 +20,9 @@ MAL = ("spwi202", "sppr104", "uvba051")  # a Detectar o Mal, e a do saber do bar
 SO_TEXTO = ("uvba05j", "uvba06j")  # quem escolhe a do bardo mostra o mesmo texto
 OUTRO_MAL = ("spcl212", "spin120")  # o poder do paladino e o de nascenca: ficam
 GRAUS = {f"uvdmal{x}.spl" for x in "1234uwp"}
+INVOCA = [n for n in c.INVOCA]
+INVOCA_VELHO = [f"{x}.cre" for x, _ in c.INVOCADOS.values()] + [f"{x}.eff" for _, x in c.INVOCADOS.values()] + ["b1-20m4.itm", "uvmi30.pro"]
+INVOCA_NOVO = {f"{n}.{e}" for n in c.INVOCADOS for e in ("cre", "eff")} | {f"uvred{x}.spl" for x in ("ma", "mm", "dj", "dm", "dt", "ds")} | {"uvengol.spl", "uvredde.eff", "uvargol.itm", "uvaggol.itm", "uvpredm.pro", "uvpredd.pro"}
 PARTES = {"uvref30", "uvref84", "uvref28", "uvref85", "uvrrfo", "uvrrfr", "uvrmfo", "uvrmfr", "uvrpfo", "uvrpfr"}
 
 
@@ -54,12 +57,14 @@ def jogo(tmp_path_factory):
     (t / "lang/en_US").symlink_to("pt_BR")
     if l.ler("uvref30", "spl"):
         pytest.skip("a copia ja tem o 2290")
-    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL):
+    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL, *INVOCA):
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
     for n in ("scrl67", "z0ring78"):
         (t / f"override/{n}.itm").write_bytes(l.ler(n, "itm"))
     for n, e in (("statdesc", "2da"), ("splprot", "2da"), ("projectl", "ids"), ("bignarea", "pro"), ("ohdetevl", "pro")):
         (t / f"override/{n}.{e}").write_bytes(l.ler(n, e))
+    for n in INVOCA_VELHO:
+        (t / "override" / n).write_bytes(l.ler(*n.split(".")))
     shutil.copy(LIB, t / "m/lib")
     for n in ("uvdinvd", "uvdmald"):
         shutil.copy(LIB.parent / f"{n}.bam", t / "m/lib")
@@ -86,7 +91,7 @@ def test_as_copias_entram_na_familia(jogo):
 def test_instalar_de_novo_da_no_mesmo_e_so_mexe_no_que_deve(jogo):
     _, (antes, uma, duas), _ = jogo
     assert uma == duas
-    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO)} | GRAUS | {"uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
+    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO, *INVOCA)} | GRAUS | INVOCA_NOVO | {"projectl.ids", "uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
 
 
 def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
@@ -221,3 +226,29 @@ def test_detectar_o_mal_o_conferidor_acusa_cada_quebra(jogo):
             if (n, c.op(d[z:])) != ("spwi202.spl", 141):  # so desenho
                 assert c.mal(Falso(uma | {n: d[:z] + b"\x01\x01" + d[z + 2:]})), (n, c.op(d[z:]))
     assert c.mal(Falso(uma | {"spcl212.spl": uma["sppr104.spl"]}))
+
+
+def test_o_inimigo_invoca_os_de_sempre(jogo):
+    """as criaturas, as armas e os .eff de sempre nao mudam; em cada forma da magia so entra a copia da equipe, e a de sempre perde a equipe"""
+    _, (antes, uma, _), _ = jogo
+    assert all(uma[n] == antes[n] for n in INVOCA_VELHO)
+    for n in INVOCA:
+        for (k, a), (j, d) in zip(c.cab(antes[f"{n}.spl"]), c.cab(uma[f"{n}.spl"]), strict=True):
+            fica = [e for e in d if c.res(e) not in c.INVOCADOS]
+            assert k == j and len(d) == len(a) + sum(c.op(e) == 177 for e in a)
+            assert [e[:4] + e[12:] for e in fica] == [e[:4] + e[12:] for e in a]
+
+
+def test_invocados_o_conferidor_acusa_cada_quebra(jogo):
+    t, (antes, uma, _), _ = jogo
+    Falso = falso(t)
+    assert c.invocados(Falso(uma)) == []
+    for n in (*(f"{x}.spl" for x in INVOCA), *INVOCA_NOVO, "projectl.ids"):
+        assert c.invocados(Falso(uma | {n: antes.get(n, b"")})), n
+    for n in sorted(x for x in INVOCA_NOVO if x.endswith(".spl")) + ["spwi621.spl", "spwi633.spl", "spwi718.spl", "uvargol.itm", "uvaggol.itm"]:
+        d = uma[n]
+        h, f = struct.unpack_from("<I", d, 0x64)[0], struct.unpack_from("<I", d, 0x6A)[0]
+        q, i = struct.unpack_from("<HH", d, h + 0x1E)
+        for z in range(f + 48 * i, f + 48 * (i + q), 48):
+            for onde in (0, 4, 8, 18, 28):
+                assert c.invocados(Falso(uma | {n: d[:z + onde] + bytes([d[z + onde] ^ 1]) + d[z + onde + 1:]})) or (c.op(d[z:]), onde) == (177, 28), (n, c.op(d[z:]), onde)

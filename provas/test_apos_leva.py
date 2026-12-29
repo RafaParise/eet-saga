@@ -24,6 +24,16 @@ def test_sem_aviso_nao_roda(tmp_path):
     assert roda(tmp_path, velho, rodando, outro, imitador)[0] == 3
 
 
+@pytest.mark.parametrize("corpo", ["LEVA 10b ainda não FECHADA, fonte 45a29d0", "LEVA 10b NAO FECHADA: 45a29d0"])
+def test_nao_fechada_nao_roda(tmp_path, corpo):
+    assert roda(tmp_path, (11, "eet", "univo-core", corpo))[0] == 3
+
+
+@pytest.mark.parametrize("inicio", ["LEVA 10c FECHADA", "LEVA 10b FECHADA, não mexam nela"])
+def test_nome_novo_ou_nao_depois_vale(tmp_path, inicio):
+    assert roda(tmp_path, (11, "eet", "univo-core", f"{inicio}: 0000000"))[0] == 2  # leu como aviso e so parou no hash
+
+
 @pytest.mark.parametrize("corpo", ["LEVA 10b FECHADA, sem hash", "LEVA 10b FECHADA: 45a29d0, com c712b8b dentro", "LEVA 10b FECHADA: 0000000"])
 def test_hash_duvidoso_para(tmp_path, corpo):
     assert roda(tmp_path, (11, "eet", "univo-core", corpo))[0] == 2

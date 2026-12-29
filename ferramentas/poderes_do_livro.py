@@ -615,6 +615,10 @@ dado("PL_HELM", "Espada de busca", [7], lambda n: [ef(67, 0, 0, 2 * RODADA * n, 
 # ---- escolhas entre as magias do jogo: a lista sai do jogo instalado, por circulo
 
 
+# O 2290 vem DEPOIS e muda estas: a Armadura passa a tocar outra pessoa e as duas de detectar passam a durar. Sem isto, o menu montado antes dele nao as traz, todos os que vem depois andam uma casa e o conferidor, que le o jogo pronto, reprova (leva 10b, 29/12/2026)
+TOCA_NO_2290, DURA_NO_2290 = {"spwi102"}, {"SPWI202", "SPWI203"}
+
+
 def do_circulo(l, sigla, circulo, em_outro=False):
     """as magias que se aprendem naquele circulo; em_outro = so as que se lancam em alguem ou num lugar"""
     import struct
@@ -626,7 +630,7 @@ def do_circulo(l, sigla, circulo, em_outro=False):
     for n in l.nomes("spl"):
         if n[:5] == f"{sigla}{circulo}" and len(n) == 7 and n[5:].isdigit() and n not in fora:
             b = l.ler(n, "spl")
-            if len(b) >= 0x9A and len(l.txt(struct.unpack_from("<i", b, 0x50)[0])) > 60 and not (em_outro and b[struct.unpack_from("<I", b, 0x64)[0] + 12] in (5, 7)):
+            if len(b) >= 0x9A and len(l.txt(struct.unpack_from("<i", b, 0x50)[0])) > 60 and not (em_outro and n not in TOCA_NO_2290 and b[struct.unpack_from("<I", b, 0x64)[0] + 12] in (5, 7)):
                 out.append((l.txt(struct.unpack_from("<i", b, 8)[0]), n.upper()))
     ja[sigla, circulo, em_outro] = [n for _, n in sorted(out)]
     return ja[sigla, circulo, em_outro]
@@ -751,7 +755,7 @@ def esculturas(circulo):
                                       ("O dobro da duração", ESCULPE_TEMPO, lambda x: x[12] in (0, 10) and struct.unpack_from("<I", x, 14)[0] >= RODADA and struct.unpack_from("<H", x)[0] not in MARCAS)):
             magias = []
             for m in do_circulo(l, "spwi", circulo):
-                if any(serve(x) for x in da_magia(l, m.lower())):
+                if estado == ESCULPE_TEMPO and m in DURA_NO_2290 or any(serve(x) for x in da_magia(l, m.lower())):
                     magias.append(m)
             dentro = Escolha(tuple(("@" + m, lambda n, m=m, estado=estado: [ef(328, 0, estado, res=m, esp=1), ef(172, res="^", dur=0, alvo=1)]) for m in magias))
             if magias:
@@ -777,7 +781,7 @@ def terreno(kit, do_kit):
     """do_kit: o que o kit soma na furtividade (275 e 59) mora noutro campo, e a metade em porcento nao o alcanca: metade dele sai a parte (nucleo, 29/12: 60 no lugar de 50).
     A perda e o ganho tiram um ao outro: na masmorra o ganho posto na mesma volta entra depois da limpeza, e o +10 da cidade ficava (nucleo, em partida, 29/12: 55 no lugar de 45; com isto, 12 de 12)"""
     perda = [ef(321, res="*", dur=0), ef(321, res=Tardio(lambda: ganho), dur=0), ef(321, res=Tardio(lambda: dobro), dur=0), ef(275, 50, 2), ef(59, 50, 2), *([ef(275, -do_kit), ef(59, -do_kit)] if do_kit else [])]
-    mais = [ef(275, 10, 0, RODADA + 1), ef(59, 10, 0, RODADA + 1), ef(190, 1, 0, RODADA + 1)]
+    mais = [ef(275, 10, 0, 2 * RODADA + 1), ef(59, 10, 0, 2 * RODADA + 1), ef(190, 1, 0, 2 * RODADA + 1)]  # 13 s: com 7, a troca de area atrasava a volta e o bonus caia por 3 a 4 s (univo-core, em partida: 6 quedas em 48 trocas; com 13, nenhuma)
     dobro = [ef(321, res="*", dur=0), *mais]
     ganho = [ef(321, res="*", dur=0), ef(321, res=perda, dur=0), *mais, ef(326, 17, "NIVEL>n", 0, dobro)]
     limpa = [ef(321, res=perda, dur=0), ef(321, res=ganho, dur=0)]
