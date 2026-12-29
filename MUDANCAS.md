@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Provar_cena_chegada: a trava de 1 em 49 era a prova que não rearmou a cena, não o jogo (P50); --sem-zerar provoca, saida 2
 - P330: prova em partida da punga em combate
 - P330: punga em combate na biblioteca e no 2150, com a lista dos itens de história; falta a partida
 - Provar_cena_chegada: janela, cena perdida e guia (P50); a hipótese da briga do guia não se confirmou

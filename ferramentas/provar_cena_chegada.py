@@ -7,7 +7,8 @@ Uma partida recarrega o save da chegada, rearma o texto do capitulo e a cena, e 
 (EHHROTHC), ele para e a vez nao e anotada. --escape aperta Escape de 3 em 3 s desde que a conversa abre, como o jogador impaciente; --conserto joga com o chegada_do_vale.tph, posto e tirado do override.
 --janela N alarga em N tiques o vao entre a area marcar a cena como feita e chama-la (29/12: hipotese da trava de 1 em 49; com 20 tiques a cena sobreviveu 2 de 2) e conta as escritas do guia dentro dele; --sem-briga cala o guia,
 que dispara a cada giro porque o lugar de passagem, ainda vivo, escreve por cima. Os dois sao so da prova: saem do override com ela.
---perde: na 1a tentativa a area faz tudo menos chamar a cena. Trava, mas NAO e a trava de 26/12: aqui o modo de cena fica ligado e os roteiros da area param; la eles seguiam (29/12).
+--perde: na 1a tentativa a area faz tudo menos chamar a cena. E a cena perdida de verdade: o modo de cena fica ligado e os roteiros da area param (o guia escreve 1 vez depois da marca).
+--sem-zerar: a prova nao zera CDOpeningCut, que o save traz em 1. A area esconde a interface e nunca chama a cena, com o guia vivo (204 escritas em 26/12): foi a "trava de 1 em 49", defeito da prova. Sai SEM PROVA.
 --guia joga com a linha que o guia.baf ganha (InMyArea(Player1): so a area em que a equipe esta escreve) e conta as escritas do guia: sem briga, uma por chegada.
 O save: a pasta `chegada` que o provar_viagem.py guarda, a gravacao mais nova.
 Saida 0 = a interface voltou todas as vezes; 1 = sumiu e nao voltou, ou a cena se perdeu antes da conversa; 2 = sem prova: a conversa nao terminou.
@@ -118,12 +119,21 @@ def cena_perdida(log):
     return 0
 
 
-def fases(vezes, save):
+ZERA = """uvA([[SetGlobal("CDOpeningCut","ID1006",0)]]) """
+
+
+def nao_rearmou(log, k):
+    """a cena nao veio na vez k porque a prova nao zerou CDOpeningCut? O bloco que a chama liga o modo de cena, que cala o guia; guia vivo depois da marca = o bloco nem disparou"""
+    return log.split("UVREF armou")[k].partition("CHAPTER_BREAK_0,m_nValue=1")[2].count("UVLUGAR,m_nValue") > 6
+
+
+def fases(vezes, save, zera=True):
+    arma = ARMA if zera else ARMA.replace(ZERA, "")
     fs = [(500, "uvLog('comeca')")]
     for k in range(1, vezes + 1):
         if k > 1:
             fs.append((6000, f"uvFalou = false loadScreen:LoadGame('{save}')"))
-        fs += [(3000, ARMA), (JANELA, "if not uvFalou or uvLe('KNOW_HROTHGAR') ~= 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 500 return end"), (500, f"uvLog('volta {k}')")]
+        fs += [(3000, arma), (JANELA, "if not uvFalou or uvLe('KNOW_HROTHGAR') ~= 1 then uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 500 return end"), (500, f"uvLog('volta {k}')")]
     return [*fs, (500, "uvLog('fim')")]
 
 
@@ -162,6 +172,7 @@ def main(argv=None):
     ap.add_argument("--sem-briga", action="store_true")
     ap.add_argument("--guia", action="store_true")
     ap.add_argument("--perde", action="store_true")
+    ap.add_argument("--sem-zerar", action="store_true")
     ap.add_argument("--vezes", type=int, default=8)
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--so", type=Path, help="biblioteca dos convidados com uvConvDivida: joga com ela e anota a conta da interface")
@@ -173,7 +184,7 @@ def main(argv=None):
     gam = o.base / "BALDUR.gam"  # 29/12: a pasta-mae no lugar do save abriu o jogo na lista vazia, duas vezes
     if not o.so_comparar and (not gam.is_file() or gam.read_bytes()[0x40:0x46].upper() != b"ID1006"):
         sys.exit(f"SEM PROVA: --base nao e um save na ID1006: {o.base}")
-    nome = ("com" if o.conserto else "sem") + ("-varre" if o.varre is not None else "-escape" if o.escape else "") + (f"-janela{o.janela}" if o.janela else "") + ("-sembriga" if o.sem_briga else "") + ("-guia" if o.guia else "") + ("-perde" if o.perde else "")
+    nome = ("com" if o.conserto else "sem") + ("-varre" if o.varre is not None else "-escape" if o.escape else "") + (f"-janela{o.janela}" if o.janela else "") + ("-sembriga" if o.sem_briga else "") + ("-guia" if o.guia else "") + ("-perde" if o.perde else "") + ("-semzerar" if o.sem_zerar else "")
     if not o.so_comparar:
         novos, texto = {}, remendo(o.conserto, o.janela, o.sem_briga, o.guia, o.perde)
         if texto:
@@ -186,7 +197,7 @@ def main(argv=None):
             for arq in antes:
                 if novos:
                     p.troca(arq, novos[arq.stem.lower()])
-            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name)}, {nome: passos(o.vezes, o.escape, o.varre, o.inicio)}, base=o.base, ganchos=GANCHOS, extra=LUA + (MEDE if o.so else ""), juntos=1, prazo=150 + 110 * o.vezes)
+            p.rodar(o.copia, o.destino, {nome: fases(o.vezes, o.base.name, not o.sem_zerar)}, {nome: passos(o.vezes, o.escape, o.varre, o.inicio)}, base=o.base, ganchos=GANCHOS, extra=LUA + (MEDE if o.so else ""), juntos=1, prazo=150 + 110 * o.vezes)
         finally:
             for arq, b in antes.items():
                 p.troca(arq, b)
@@ -196,6 +207,9 @@ def main(argv=None):
         print("escritas do guia dentro da janela, por chegada:", na_janela(log))
     print("escritas do guia:", {int(x): log.count(f"UVLUGAR,m_nValue={x}\n") for x in sorted(set(re.findall(r"UVLUGAR,m_nValue=(\d+)", log)))})
     if sem and (k := cena_perdida(log)):
+        if nao_rearmou(log, k):
+            print(f"{nome}: SEM PROVA, na {k}a de {o.vezes} a prova nao rearmou a cena (CDOpeningCut seguiu em 1 e o guia, vivo): nao e defeito do jogo; repetir")
+            return 2
         print(f"{nome}: a CENA SE PERDEU na {k}a de {o.vezes}: a area deu a chegada por feita, a conversa nao abre e a interface fica escondida")
         return 1
     if o.so:

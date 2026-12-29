@@ -34,6 +34,15 @@ def test_cada_vez_recarrega_e_so_escape_aperta_tecla():
     assert "Escape" in c.passos(2, True) and "Escape" not in c.passos(2, False)
 
 
+def test_cena_perdida_ou_prova_que_nao_rearmou():
+    """29/12: a "trava de 1 em 49" era a prova sem zerar CDOpeningCut; o guia vivo depois da marca separa as duas"""
+    marca, guia = "UVREF armou\nx=CHAPTER_BREAK_0,m_nValue=0\nx=CHAPTER_BREAK_0,m_nValue=1\n", "x=UVLUGAR,m_nValue=129\n"
+    assert c.cena_perdida(marca + guia * 204) == 1 and c.nao_rearmou(marca + guia * 204, 1)
+    assert c.cena_perdida(marca + guia) == 1 and not c.nao_rearmou(marca + guia, 1)
+    com, sem = ("".join(x for _, x in c.fases(2, "s", z)) for z in (True, False))
+    assert com.count("CDOpeningCut") == 2 and "CDOpeningCut" not in sem and sem.count("CHAPTER_BREAK_0") == 2
+
+
 def test_a_varredura_aperta_um_escape_por_vez_cada_vez_mais_tarde():
     x = c.passos(3, False, 0.25)
     assert x.count("tecla:Escape") == 3 and [z for z in x.split() if z.startswith("espera")] == ["espera:0.01", "espera:0.26", "espera:0.51"]
