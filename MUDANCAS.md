@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Proposta das magias: Detectar Invisibilidade e Detectar o Mal feitas
+- 2290: Detectar Invisibilidade e Detectar o Mal duram e dizem o que veem; de pergaminho a parte de fogo e frio dura o mesmo que o ícone (146 no lugar do 326); 339 de 339 em partida
 - 2340: nuvens e teias com as peças do Icewind Dale no nosso raio (99 projéteis); quatro com imunidade por número mudam no lugar
 - Provar_desenhos.py: cada desenho e projétil novo em foto, antes em cima e depois embaixo
 - 2340: projéteis com a figura do Icewind Dale (57 pares), menos os citados por imunidade, os que se repetem no chão e os de outro tamanho

@@ -77,11 +77,11 @@ O P337 pede que cada uma mude uma luta **ou** mostre uma informação verdadeira
 
 | Magia | Hoje | Proposta | Fonte |
 |---|---|---|---|
-| Detectar Invisibilidade (`spwi203`) | um instante só | Dura 5 rodadas por nível: a cada rodada revela de novo, e o mago pode mirar em quem tem Invisibilidade Melhorada (efeito 193) | PHB 182: 5 rodadas por nível. BG3: enquanto dura, quem se aproxima invisível pode perder a invisibilidade |
+| Detectar Invisibilidade (`spwi203`) | um instante só | Dura 5 rodadas por nível: a cada rodada revela de novo, e o mago pode mirar em quem tem Invisibilidade Melhorada (efeito 193) **Feito (2290, c712b8b, 29/12): provado em partida** | PHB 182: 5 rodadas por nível. BG3: enquanto dura, quem se aproxima invisível pode perder a invisibilidade |
 | Conhecer Alinhamento (`spwi208`) | brilho de 3 cores por 30 s | Escreve na tela o alinhamento inteiro (leal, neutro ou caótico; bom, neutro ou mau). Salvaguarda como hoje | PHB 185: lê a aura; com uma rodada só, sabe apenas de lei e caos |
 | Conhecer Alinhamento (`sppr209`) | brilho de um instante | O mesmo texto | PHB 261: "exactly read the aura" |
-| Detectar o Mal (`spwi202`) | brilho de um instante | Dura 5 rodadas por nível e escreve a força do mal: fraco, moderado, forte ou esmagador | PHB 182: duração e graus |
-| Detectar o Mal (`sppr104`) | brilho de um instante | O mesmo, por 1 turno mais 5 rodadas por nível | PHB 253: duração e graus |
+| Detectar o Mal (`spwi202`) | brilho de um instante | Dura 5 rodadas por nível e escreve a força do mal: fraco, moderado, forte ou esmagador **Feito (2290, c712b8b, 29/12): provado em partida** | PHB 182: duração e graus |
+| Detectar o Mal (`sppr104`) | brilho de um instante | O mesmo, por 1 turno mais 5 rodadas por nível **Feito (2290, c712b8b, 29/12): provado em partida** | PHB 253: duração e graus |
 | Clarividência (`spwi301`) | mostra o mapa | Além do mapa, por 1 rodada por nível o mago vê ao vivo um lugar **já explorado**, com as criaturas (efeito 239, tipo 0) | PHB 190: vê o que está à vista de um lugar conhecido, 1 rodada por nível |
 | Visão de Longa Distância (`spwi424`, `sppr415`) | vê lugar **não** explorado, com criaturas | Não mudar. Com a Clarividência acima, cada uma tem o seu uso | sem página na 2ª edição |
 | Visão Verdadeira do sacerdote (`sppr505`) | derruba ilusão a cada rodada | Mostrar também o alinhamento dos inimigos na área | PHB 231: a versão do mago "unlike the clerical version" não mostra alinhamento |

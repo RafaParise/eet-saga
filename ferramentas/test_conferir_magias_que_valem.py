@@ -1,4 +1,5 @@
 """2290 com WeiDU de verdade, num jogo de mentira: fogo e frio, comuns e magicos, nunca passam de 100, nada mais muda e instalar de novo da no mesmo."""
+import os
 import shutil
 import struct
 import subprocess
@@ -9,11 +10,16 @@ import pytest
 import conferir_magias_que_valem as c
 from lojas_itens import Leitor
 
-COPIA = Path.home() / "Jogos/_prova-virtude"
+COPIA = Path(os.environ.get("EET_COPIA") or Path.home() / "Jogos/_prova-virtude")  # so le; sem o 2290
 LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/magias_que_valem.tph"
 COPIAS = ("uvba05bn", "uvba05a4", "uvba05dg", "dwsp306", "dwsw319", "dwsw320")
 FICA = ("spwi304", "uvpm04fi", "uvmg05z", "uvba05az")  # nada com isso, ou so citam as oito
 TOQUE = ("spwi102", "dwsw102")  # a Armadura e a copia
+VER = ("spwi203", "uvw203", "uvil03")  # a Detectar Invisibilidade, a do segredo magico e o poder nato
+MAL = ("spwi202", "sppr104", "uvba051")  # a Detectar o Mal, e a do saber do bardo
+SO_TEXTO = ("uvba05j", "uvba06j")  # quem escolhe a do bardo mostra o mesmo texto
+OUTRO_MAL = ("spcl212", "spin120")  # o poder do paladino e o de nascenca: ficam
+GRAUS = {f"uvdmal{x}.spl" for x in "1234uwp"}
 PARTES = {"uvref30", "uvref84", "uvref28", "uvref85", "uvrrfo", "uvrrfr", "uvrmfo", "uvrmfr", "uvrpfo", "uvrpfr"}
 
 
@@ -21,6 +27,17 @@ def instalar(t, k):
     r = subprocess.run(["weidu", "m/m.tp2", "--force-install", k, "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view"],
                        cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=300)
     assert r.returncode == 0 and "ERROR" not in r.stdout, r.stdout[-2500:]
+
+
+def falso(t):
+    """jogo de mentira a partir de {arquivo: bytes}; os textos sao lidos uma vez so (reler a cada quebra custava mais de um minuto)"""
+    l = Leitor(t)
+
+    class Falso:
+        def __init__(self, arq): self.arq = arq
+        def ler(self, n, ext): return self.arq.get(f"{n}.{ext}", b"")
+        def txt(self, r): return l.txt(r)
+    return Falso
 
 
 @pytest.fixture(scope="module")
@@ -37,11 +54,15 @@ def jogo(tmp_path_factory):
     (t / "lang/en_US").symlink_to("pt_BR")
     if l.ler("uvref30", "spl"):
         pytest.skip("a copia ja tem o 2290")
-    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE):
+    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL):
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
     for n in ("scrl67", "z0ring78"):
         (t / f"override/{n}.itm").write_bytes(l.ler(n, "itm"))
+    for n, e in (("statdesc", "2da"), ("splprot", "2da"), ("projectl", "ids"), ("bignarea", "pro"), ("ohdetevl", "pro")):
+        (t / f"override/{n}.{e}").write_bytes(l.ler(n, e))
     shutil.copy(LIB, t / "m/lib")
+    for n in ("uvdinvd", "uvdmald"):
+        shutil.copy(LIB.parent / f"{n}.bam", t / "m/lib")
     inc = "INCLUDE ~m/lib/magias_que_valem.tph~\n"
     (t / "m/m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)
     (t / "WeiDU.log").touch()
@@ -65,19 +86,38 @@ def test_as_copias_entram_na_familia(jogo):
 def test_instalar_de_novo_da_no_mesmo_e_so_mexe_no_que_deve(jogo):
     _, (antes, uma, duas), _ = jogo
     assert uma == duas
-    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE)} | {"scrl67.itm", "tlk"}
+    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO)} | GRAUS | {"uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
 
 
 def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
     _, (antes, uma, _), _ = jogo
-    limpa = lambda es: [e for e in es if c.op(e) not in (*c.KINDS, 326, 206, 321)]  # noqa: E731
+    limpa = lambda es: [e for e in es if c.op(e) not in (*c.KINDS, 206, 321) and not c.parte(e)]  # noqa: E731
     for n in (*c.VALE, *COPIAS):
         a, d = (c.cab(x[f"{n}.spl"]) for x in (antes, uma))
         assert [(k, limpa(es)) for k, es in a] == [(k, limpa(es)) for k, es in d]
-        for _, es in d:  # tirar vem antes de tudo, senao a magia levaria embora o que acabou de lancar
+        for k, es in d:  # tirar vem antes de tudo, senao a magia levaria embora o que acabou de lancar
             ops = [c.op(e) for e in es]
             assert ops[:ops.count(321)] == [321] * ops.count(321)
-            assert all(e[12] == 1 for e in es if c.op(e) == 326)
+            assert all(e[12] == 1 and c.vale(e) == max(k, 1) for e in es if c.parte(e)) and 326 not in ops
+
+
+def test_parte_no_nivel_de_quem_usa_reprova(jogo):
+    """29/12/2026: a parte saia pelo 326, no nivel de quem le o pergaminho; ou no nivel de outra forma: o prazo nao e o do icone"""
+    arq = {n[:-4]: b for n, b in jogo[1][1].items() if n.endswith(".spl")}
+    base = c.familia(Leitor(jogo[0]))
+    for n in base:
+        d = arq[n]
+        f, achou = struct.unpack_from("<I", d, 0x6A)[0], 0
+        for volta in ((326, 0, 0), (146, 0, 1)):
+            b = bytearray(d)
+            for z in range(f, len(d) - 47, 48):
+                if c.parte(d[z:z + 48]):
+                    struct.pack_into("<H", b, z, volta[0])
+                    struct.pack_into("<ii", b, z + 4, *volta[1:])
+                    achou += 1
+            if achou:
+                assert c.numeros(lambda x: bytes(b) if x == n else arq.get(x, b""), base), (n, volta)
+        assert achou or base[n] == "sppr306", n
 
 
 def test_a_armadura_so_muda_quem_recebe(jogo):
@@ -90,17 +130,46 @@ def test_a_armadura_so_muda_quem_recebe(jogo):
         assert len(d) == len(uma[f"{n}.spl"]) and mudou(f"{n}.spl") == {o + 0xC} | {z + 2 for z in range(f, len(d), 48) if d[z + 2] == 1}
     assert mudou("scrl67.itm") == {struct.unpack_from("<I", antes["scrl67.itm"], 0x64)[0] + 0xC}
 
-    class Falso:
-        def __init__(self, arq): self.arq = arq
-        def ler(self, n, ext): return self.arq.get(f"{n}.{ext}", b"")
-        def txt(self, r): return Leitor(t).txt(r)
+    Falso = falso(t)
     assert c.armadura(Falso(uma)) == [] and len(c.armadura(Falso(antes))) >= 5
     for n in (*(f"{x}.spl" for x in TOQUE), "scrl67.itm"):
         assert c.armadura(Falso(uma | {n: antes[n]})), n
 
 
+def test_detectar_invisibilidade_guarda_o_que_ja_fazia(jogo):
+    """as tres so ganham um efeito no fim, o que dura e so vale para a equipe; o pulso e a revelacao de sempre, sem o brilho de quem lanca"""
+    t, (antes, uma, _), _ = jogo
+    for n in VER:
+        a, d = antes[f"{n}.spl"], uma[f"{n}.spl"]
+        assert d[:0x72 + 0x1E] == a[:0x72 + 0x1E] and d[0x72 + 0x20:0x72 + 40] == a[0x72 + 0x20:0x72 + 40]
+        assert c.niveis(d)[0][:-1] == c.niveis(a)[0] and len(d) == len(a) + 48
+    pulso = c.niveis(uma["uvdinvp.spl"])[0]
+    limpo = lambda es: [e[:20] + (b"" if c.op(e) == 318 else e[20:28]) + e[28:] for e in es if c.op(e) != 215]  # noqa: E731
+    assert limpo(pulso) == limpo(c.niveis(antes["spwi203.spl"])[0])
+    a, d = (x["statdesc.2da"].decode("latin-1").split("\n") for x in (antes, uma))
+    assert len([x for x in d if x.strip()]) == len([x for x in a if x.strip()]) + 2 and [x.split() for x in a if x.strip()] == [x.split() for x in d if x.strip()][:-2]
+
+
+def test_detectar_invisibilidade_o_conferidor_acusa_cada_quebra(jogo):
+    t, (antes, uma, _), _ = jogo
+
+    Falso = falso(t)
+    assert c.detectar(Falso(uma)) == []
+    for n in (*(f"{x}.spl" for x in VER), "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "statdesc.2da"):
+        assert c.detectar(Falso(uma | {n: antes.get(n, b"")})), n
+    for n in ("spwi203.spl", "uvdinvs.spl"):
+        d = uma[n]
+        f = struct.unpack_from("<I", d, 0x6A)[0]
+        for z in range(f, f + 48 * len(c.niveis(d)[0]), 48):
+            if c.op(d[z:]) not in (141, 61, 174, 215):  # o resto e so desenho e som
+                assert c.detectar(Falso(uma | {n: d[:z] + b"\x01\x01" + d[z + 2:]})), (n, c.op(d[z:]))
+    pro = bytearray(uma["bignarea.pro"])
+    pro[0x200] = 0
+    assert c.detectar(Falso(uma | {"bignarea.pro": bytes(pro)}))
+
+
 def test_sem_uma_trava_o_conferidor_reprova(jogo):
-    """tira uma trava de cada vez (321, 206 ou 326): o conferidor tem de acusar todas"""
+    """tira uma trava de cada vez (321, 206 ou 146): o conferidor tem de acusar todas"""
     arq = {n[:-4]: b for n, b in jogo[1][1].items() if n.endswith(".spl")}
     base = c.familia(Leitor(jogo[0]))
     assert c.numeros(lambda n: arq.get(n, b""), base) == []
@@ -111,7 +180,7 @@ def test_sem_uma_trava_o_conferidor_reprova(jogo):
         qe, ie = struct.unpack_from("<HH", d, o + 40 * (q - 1) + 0x1E)
         for z in range(f + 48 * ie, f + 48 * (ie + qe), 48):
             e = d[z:z + 48]
-            if c.op(e) in (206, 321, 326) and c.res(e).startswith("uvr"):
+            if c.op(e) in (206, 321, 146) and c.res(e).startswith("uvr"):
                 b = d[:z + 20] + b"uvnada\0\0" + d[z + 28:]
                 vistas += 1
                 if not c.numeros(lambda x: b if x == n else arq.get(x, b""), base):
@@ -122,3 +191,33 @@ def test_sem_uma_trava_o_conferidor_reprova(jogo):
 @pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
 def test_a_lista_das_que_so_dao_fogo_e_frio_sai_do_jogo():
     assert c.so_fogo_e_frio(Leitor(COPIA)) == {n: max(v) for n, v in c.VALE.items() if n not in c.FORTE}
+
+
+def test_detectar_o_mal_guarda_o_que_ja_fazia(jogo):
+    """as tres so ganham um efeito no fim; o texto do sacerdote e novo, o do paladino continua o velho"""
+    t, (antes, uma, _), _ = jogo
+    for n in MAL:
+        a, d = antes[f"{n}.spl"], uma[f"{n}.spl"]
+        assert c.niveis(d)[0][:-1] == c.niveis(a)[0] and len(d) == len(a) + 48
+        assert {i for i in range(0x72 + 0x1E) if a[i] != d[i]} <= {0x50, 0x51, 0x52, 0x53}
+    l, ref = Leitor(t), lambda x, n: struct.unpack_from("<i", x[f"{n}.spl"], 0x50)[0]
+    assert ref(uma, "spwi202") == ref(antes, "spwi202") and len({ref(uma, n) for n in ("sppr104", "uvba051", *SO_TEXTO)}) == 1
+    assert ref(uma, "sppr104") != ref(antes, "sppr104") == ref(uma, "spcl212")
+    for n in ("spwi202", "sppr104"):
+        assert "%" not in l.txt(ref(uma, n)) and l.txt(ref(uma, n)).startswith("Detectar o Mal")
+
+
+def test_detectar_o_mal_o_conferidor_acusa_cada_quebra(jogo):
+    t, (antes, uma, _), _ = jogo
+
+    Falso = falso(t)
+    assert c.mal(Falso(uma)) == []
+    for n in (*(f"{x}.spl" for x in MAL), *GRAUS, "uvdmale.eff", "statdesc.2da", "splprot.2da"):
+        assert c.mal(Falso(uma | {n: antes.get(n, b"") if n != "splprot.2da" else b""})), n
+    for n in ("spwi202.spl", *GRAUS):
+        d = uma[n]
+        f = struct.unpack_from("<I", d, 0x6A)[0]
+        for z in range(f, f + 48 * len(c.niveis(d)[0]), 48):
+            if (n, c.op(d[z:])) != ("spwi202.spl", 141):  # so desenho
+                assert c.mal(Falso(uma | {n: d[:z] + b"\x01\x01" + d[z + 2:]})), (n, c.op(d[z:]))
+    assert c.mal(Falso(uma | {"spcl212.spl": uma["sppr104.spl"]}))

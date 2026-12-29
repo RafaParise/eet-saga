@@ -2,7 +2,7 @@
 """provar_barreiras.py - P336, componente 2290, em partida: as magias que so protegem de fogo e frio, sozinhas, em pares nas duas ordens e em trios, contra fogo e frio, comuns e magicos.
 
 Cada bicho leva 100 de dano de um tipo, com 150 de 400 de vida; a perda e lida no save, e tambem quais subfeiticos ficaram ativos. As magias e os subfeiticos sao os instalados, na forma do nivel 20 (o motor aplica a do nivel 1, que venceria no meio).
-O que se espera sai do conferidor, que simula as travas dos arquivos: a partida diz se o MOTOR obedece a elas (321 e 206 valendo para subfeitico do 326).
+O que se espera sai do conferidor, que simula as travas dos arquivos: a partida diz se o MOTOR obedece a elas (321 e 206 valendo para subfeitico lancado pelo 146).
 Resistir lancada depois que uma Barreira de 6 segundos ("curta") acaba tem de valer 50.
 "real": o protagonista, no nivel 12, lanca a Barreira pela acao de conjurar; os subfeiticos tem de vencer junto com a mae.
 Controles: sem magia nenhuma (perde 100); a Barreira de antes do conserto ("velha"), que deixa o fogo magico passar inteiro e com a Resistir faz o fogo curar.
@@ -53,7 +53,7 @@ def outro_nome(d, letra):
     """a magia que lanca as copias dos subfeiticos: uvref30 vira uv<letra>ef30 (tambem nas travas)"""
     b, f = bytearray(d), struct.unpack_from("<I", d, 0x6A)[0]
     for z in range(f, len(b), 48):
-        if c.op(b[z:z + 2]) == 326 and b[z + 20:z + 23].lower() == b"uvr":
+        if c.parte(b[z:z + 48]):
             b[z + 22] = ord(letra)
     return bytes(b)
 
@@ -92,7 +92,7 @@ def da_pocao(d):
 
 def montar(l, molde):
     ler = lambda n: l.ler(n, "spl")  # noqa: E731
-    partes = sorted({c.res(e) for m in c.VALE for es in c.niveis(ler(m)) for e in es if c.op(e) == 326 and c.res(e).startswith("uvr")})
+    partes = sorted({c.res(e) for m in c.VALE for es in c.niveis(ler(m)) for e in es if c.parte(e)})
     arq = {f"{m}.spl": do_nivel(ler(m)) for m in (*c.VALE, *BARDO, *partes)}
     arq |= {f"{x}.spl": do_nivel(outro_nome(ler(m), "c"), 1) for x, m in CURTA.items()} | {f"uvc{r[3:]}.spl": do_nivel(ler(r), 1) for r in partes}
     arq |= {f"{x}.spl": q.magia([(o, v, 0, 0, 120, 0) for o in ops]) for x, (v, ops) in VELHA.items()}

@@ -3,7 +3,7 @@
 //   Barreira Elemental 75 e a Menor 20: no Icewind Dale 2 valem contra todo fogo e frio; aqui faltavam os MAGICOS (efeitos 84 e 85).
 //   A do mago e a do sacerdote sao a mesma magia: vale a ultima. A Menor continua somando com Resistir (20 + 50 = 70) e com a Barreira Elemental (95).
 //   Protecao contra Fogo ou Frio: 100 no comum; no magico, 80 a do sacerdote e 50 a do mago, que perde dos 75 da Barreira.
-// O motor nao tem "a maior": ele soma. Por isso cada parte que pode perder vira um subfeitico (326, lancado no nivel da mae), que a mais forte tira (321) e barra enquanto dura (206).
+// O motor nao tem "a maior": ele soma. Por isso cada parte que pode perder vira um subfeitico (146 no nivel da forma da mae; o 326 usa o nivel de QUEM USA, e de pergaminho o prazo saia outro: medido em 29/12/2026), que a mais forte tira (321) e barra enquanto dura (206).
 // Copias da mesma magia (segredo magico do bardo, "lancado anteriormente") tem o 321 da original e entram junto.
 OUTER_SET uv_ineficaz = RESOLVE_STR_REF(~Feitiço Ineficaz~)
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_familia BEGIN sppr749 => e spwi731 => e sppr210 => r sppr223 => m spwi232 => m sppr306 => s spwi319 => f spwi320 => g END
@@ -86,7 +86,7 @@ ACTION_PHP_EACH uv_parte AS uv_p => uv_ops BEGIN
       READ_LONG 0x6a uv_oe
       PATCH_CLEAR_ARRAY uv_sai
       FOR (uv_h = uv_oh; uv_h < uv_oh + 40 * uv_q; uv_h += 40) BEGIN
-        WRITE_SHORT (uv_h + 0x26) 1  // sem projetil: 326 ja age em quem recebe a mae
+        WRITE_SHORT (uv_h + 0x26) 1  // sem projetil: age em quem recebe a mae
         FOR (uv_k = uv_oe + 48 * SHORT_AT (uv_h + 0x20); uv_k < uv_oe + 48 * (SHORT_AT (uv_h + 0x20) + SHORT_AT (uv_h + 0x1e)); uv_k += 48) BEGIN
           READ_SHORT uv_k uv_op
           PATCH_IF ~ %uv_ops% ~ STRING_CONTAINS_REGEXP ~ %uv_op% ~ BEGIN SET $uv_sai(~%uv_op%~) = 1 END
@@ -145,6 +145,21 @@ ACTION_PHP_EACH uv_membro AS uv_mag => uv_fam BEGIN
       END
       PATCH_IF ~%uv_fam%~ STRING_EQUAL ~f~ BEGIN LPF DELETE_EFFECT INT_VAR match_opcode = 84 END END
       PATCH_IF ~%uv_fam%~ STRING_EQUAL ~g~ BEGIN LPF DELETE_EFFECT INT_VAR match_opcode = 85 END END
+      // cada forma lanca as partes no nivel dela (146, jeito 2: na hora, no nivel dado), venha de quem conjura, de pergaminho ou de pocao
+      READ_LONG 0x64 uv_oh
+      READ_SHORT 0x68 uv_q
+      READ_LONG 0x6a uv_oe
+      FOR (uv_h = uv_oh; uv_h < uv_oh + 40 * uv_q; uv_h += 40) BEGIN
+        SET uv_nivel = SHORT_AT (uv_h + 0x10) > 1 ? SHORT_AT (uv_h + 0x10) : 1
+        FOR (uv_k = uv_oe + 48 * SHORT_AT (uv_h + 0x20); uv_k < uv_oe + 48 * (SHORT_AT (uv_h + 0x20) + SHORT_AT (uv_h + 0x1e)); uv_k += 48) BEGIN
+          READ_ASCII (uv_k + 0x14) uv_res (8) NULL
+          PATCH_IF SHORT_AT uv_k = 326 && ~%uv_res%~ STRING_MATCHES_REGEXP ~^uvr[ermp]f.+$~ = 0 BEGIN
+            WRITE_SHORT uv_k 146
+            WRITE_LONG (uv_k + 0x04) uv_nivel
+            WRITE_LONG (uv_k + 0x08) 2
+          END
+        END
+      END
     BUT_ONLY
   END
 END
@@ -236,4 +251,280 @@ ACTION_IF ~%uv_texto%~ STRING_CONTAINS_REGEXP ~vale a que protege mais\.~ BEGIN
     REPLACE_TEXTUALLY ~o lançador cria um campo mágico de força que~ ~o lançador cria, em si mesmo ou em outra criatura que ele toque, um campo mágico de força que~
   END
   STRING_SET_EVALUATE uv_ref ~%uv_novo% Não acumula com uma armadura vestida: das duas, vale a que protege mais.~
+END
+
+// 7. Detectar Invisibilidade dura. Player's Handbook, p. 182: "Duration: 5 rds./level". Era um instante: quem ficasse invisivel, ou chegasse, um segundo depois nao era mais visto.
+//   A magia segue como era e, lancada por alguem da equipe (326 com a condicao 102, EA = 2), poe nele o uvdinvs: 5 rodadas por nivel com
+//     um pulso por rodada (272 + uvdinve, o jeito do idin155) que lanca o uvdinvp = a mesma revelacao; o projetil dos dois so pega inimigo de quem lanca;
+//     193: enxergar quem continuar invisivel (Nao Deteccao barra a revelacao, como antes); e o icone.
+//   A do INIMIGO fica no instante de sempre: 195 roteiros a lancam, e em Legado de Bhaal ela derrubaria a invisibilidade da equipe por minutos. O Rafael decidiu (26/12/2026) que dificuldade nao se mexe.
+//   uvw203 = a do segredo magico do bardo; uvil03 = o poder nato do illithid. Os itens lancam a propria spwi203, no nivel que ja tinham. Niveis 1 a 40: a saga passa do 20.
+OUTER_SET uv_feita7 = 0
+COPY_EXISTING ~spwi203.spl~ ~override~
+  READ_SLONG 0x50 uv_ref7
+  SET uv_feita7 = INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvdinvs~) >= 0
+BUT_ONLY
+ACTION_IF NOT uv_feita7 BEGIN
+  // o icone de duracao: uma linha no fim da tabela, achada pela figura
+  COPY ~%MOD_FOLDER%/lib/uvdinvd.bam~ ~override~
+  OUTER_SET uv_nome7 = RESOLVE_STR_REF(~Detectar Invisibilidade~)
+  OUTER_SET uv_icone7 = 0 - 1
+  COPY_EXISTING ~statdesc.2da~ ~override~
+    COUNT_2DA_ROWS 3 uv_lin
+    FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 2 3 uv_bam
+      PATCH_IF ~%uv_bam%~ STRING_EQUAL_CASE ~UVDINVD~ BEGIN READ_2DA_ENTRY uv_i 0 3 uv_icone7 END
+    END
+    PATCH_IF uv_icone7 < 0 BEGIN
+      READ_2DA_ENTRY (uv_lin - 1) 0 3 uv_ult
+      SET uv_icone7 = uv_ult + 1
+      INSERT_2DA_ROW uv_lin 3 ~%uv_icone7% %uv_nome7% UVDINVD~
+    END
+  BUT_ONLY
+  // o pulso: a revelacao de sempre, sem o brilho em quem lanca
+  COPY_EXISTING ~spwi203.spl~ ~override/uvdinvp.spl~
+    PATCH_IF SHORT_AT 0x68 != 1 || SHORT_AT 0x70 != 0 BEGIN PATCH_FAIL ~2290: a spwi203 mudou~ END
+    WRITE_LONG 0x08 (0 - 1)
+    WRITE_LONG 0x0c (0 - 1)
+    WRITE_LONG 0x50 (0 - 1)
+    WRITE_LONG 0x54 (0 - 1)
+    WRITE_SHORT 0x1c 4
+    LPF DELETE_EFFECT INT_VAR match_opcode = 215 END
+    LPF ALTER_EFFECT INT_VAR match_opcode = 318 STR_VAR resource = ~UVDINVP~ END
+  CREATE EFF VERSION ~V2.0~ ~uvdinve~
+    WRITE_LONG 0x10 146
+    WRITE_LONG 0x14 1
+    WRITE_LONG 0x20 1
+    WRITE_LONG 0x24 1
+    WRITE_SHORT 0x2c 100
+    WRITE_ASCII 0x30 ~UVDINVP~ #8
+  // o que dura, em quem lanca: lancar de novo recomeca o prazo, nao empilha
+  CREATE SPL ~uvdinvs~
+    WRITE_LONG 0x08 (0 - 1)
+    WRITE_LONG 0x0c (0 - 1)
+    WRITE_LONG 0x50 (0 - 1)
+    WRITE_LONG 0x54 (0 - 1)
+    WRITE_SHORT 0x1c 4
+    WRITE_LONG 0x34 2
+    WRITE_LONG 0x64 0x72
+    WRITE_SHORT 0x68 40
+    WRITE_LONG 0x6a (0x72 + 40 * 40)
+    INSERT_BYTES 0x72 (40 * (40 + 48 * 4))
+    FOR (uv_h = 0; uv_h < 40; ++uv_h) BEGIN
+      SET uv_o = 0x72 + 40 * uv_h
+      WRITE_BYTE uv_o 1
+      WRITE_BYTE (uv_o + 0x02) 4
+      WRITE_BYTE (uv_o + 0x0c) 5
+      WRITE_SHORT (uv_o + 0x0e) 1
+      WRITE_SHORT (uv_o + 0x10) (uv_h + 1)
+      WRITE_SHORT (uv_o + 0x1e) 4
+      WRITE_SHORT (uv_o + 0x20) (4 * uv_h)
+      WRITE_SHORT (uv_o + 0x26) 1
+      FOR (uv_k = 0; uv_k < 4; ++uv_k) BEGIN
+        SET uv_o = 0x72 + 40 * 40 + 48 * (4 * uv_h + uv_k)
+        WRITE_SHORT uv_o (uv_k = 0 ? 321 : uv_k = 1 ? 272 : uv_k = 2 ? 193 : 142)
+        WRITE_BYTE (uv_o + 0x02) 2
+        WRITE_LONG (uv_o + 0x04) (uv_k = 1 ? 6 : 0)
+        WRITE_LONG (uv_o + 0x08) (uv_k = 0 ? 0 : uv_k = 1 ? 3 : uv_k = 2 ? 1 : uv_icone7)
+        WRITE_BYTE (uv_o + 0x0c) (uv_k = 0 ? 1 : 0)
+        WRITE_BYTE (uv_o + 0x0d) (uv_k = 0 ? 2 : 3)
+        WRITE_LONG (uv_o + 0x0e) (uv_k = 0 ? 0 : 30 * (uv_h + 1))
+        WRITE_BYTE (uv_o + 0x12) 100
+        PATCH_IF uv_k = 0 BEGIN WRITE_ASCII (uv_o + 0x14) ~UVDINVS~ #8 END
+        PATCH_IF uv_k = 1 BEGIN WRITE_ASCII (uv_o + 0x14) ~UVDINVE~ #8 END
+      END
+    END
+  ACTION_FOR_EACH uv_mag IN spwi203 uvw203 uvil03 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN
+      COPY_EXISTING ~%uv_mag%.spl~ ~override~
+        PATCH_IF INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~#cureinv~) < 0 BEGIN PATCH_FAIL ~2290: a %uv_mag% mudou~ END
+        LPF CLONE_EFFECT INT_VAR match_opcode = 215 opcode = 326 parameter1 = 2 parameter2 = 102 timing = 1 duration = 0 STR_VAR insert = ~last~ resource = ~UVDINVS~ END
+      BUT_ONLY
+    END ELSE ACTION_IF ~%uv_mag%~ STRING_EQUAL ~spwi203~ BEGIN FAIL ~2290: falta a magia spwi203~ END
+  END
+  ACTION_GET_STRREF uv_ref7 uv_texto
+  OUTER_SPRINT uv_nota ~Nota: se uma criatura invisível entrar na área de efeito depois que o feitiço tiver sido lançado, ela permanecerá invisível.~
+  OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+    PATCH_FOR_EACH uv_f IN ~Duração: Instantânea~ ~%uv_nota%~ BEGIN
+      PATCH_IF ~%uv_texto%~ STRING_CONTAINS_REGEXP ~%uv_f%~ BEGIN PATCH_FAIL ~2290: o texto da Detectar Invisibilidade mudou (%uv_f%)~ END
+    END
+    REPLACE_TEXTUALLY ~Duração: Instantânea~ ~Duração: 5 rodadas por nível~
+    REPLACE_TEXTUALLY ~%uv_nota%~ ~Ao ser lançado e, depois, uma vez por rodada enquanto durar, o feitiço revela os inimigos invisíveis na área de efeito, inclusive os que entrarem nela mais tarde. Ele não revela quem estiver sob Não Detecção, mas o lançador consegue enxergar essa criatura. O feitiço afeta apenas inimigos, por isso não dissipa a invisibilidade de um integrante da equipe. Lançá-lo de novo recomeça a duração.~
+  END
+  STRING_SET_EVALUATE uv_ref7 ~%uv_novo%~
+END
+
+// 8. Detectar o Mal dura e diz o grau. Player's Handbook, p. 182 (mago: "5 rds./level") e p. 253 (sacerdote: "1 turn + 5 rds./level"; "the degree of evil (dim, faint, moderate, strong, or overwhelming)").
+//   O livro nao da a tabela dos graus. Conversao nossa, pelo nivel de quem e maligno: 1 a 4 fraco, 5 a 9 moderado, 10 a 15 forte, 16 em diante esmagador.
+//   A magia segue como era (o brilho) e, lancada por alguem da equipe, poe nele o uvdmalw (mago) ou o uvdmalp (sacerdote): na hora e a cada rodada (272 + uvdmale) sai o uvdmalu, com o mesmo projetil,
+//     que lanca em cada maligno visivel e de fora da equipe o grau dele (uvdmal1 a 4). O grau barra a si mesmo por um turno (206), senao o texto subiria a cada seis segundos.
+//   uvba051 = a do sacerdote no saber do bardo. O poder do paladino (spcl212) e o de nascenca (spin120) ficam: nao sao esta magia. Eles usam o MESMO texto da sppr104, por isso ela ganha texto proprio.
+OUTER_SET uv_feita8 = 0
+COPY_EXISTING ~spwi202.spl~ ~override~
+  READ_SLONG 0x50 uv_ref8
+  READ_SLONG 0x08 uv_nome8
+  SET uv_feita8 = INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvdmalw~) >= 0
+BUT_ONLY
+ACTION_IF NOT uv_feita8 BEGIN
+  // as perguntas de nivel, achadas pelo que perguntam (34 = nivel; 3 = maior, 0 = ate)
+  OUTER_SET uv_maior8 = 0 - 1
+  OUTER_SET uv_ate8 = 0 - 1
+  COPY_EXISTING ~splprot.2da~ ~override~
+    COUNT_2DA_ROWS 4 uv_lin
+    FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 1 4 uv_a
+      READ_2DA_ENTRY uv_i 2 4 uv_b
+      READ_2DA_ENTRY uv_i 3 4 uv_c
+      PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~34 -1 3~ BEGIN SET uv_maior8 = uv_i END
+      PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~34 -1 0~ BEGIN SET uv_ate8 = uv_i END
+    END
+    PATCH_IF uv_maior8 < 0 || uv_ate8 < 0 BEGIN PATCH_FAIL ~2290: splprot.2da sem as perguntas de nivel (instalar depois das classes do livro)~ END
+  BUT_ONLY
+  COPY ~%MOD_FOLDER%/lib/uvdmald.bam~ ~override~
+  OUTER_SET uv_icone8 = 0 - 1
+  COPY_EXISTING ~statdesc.2da~ ~override~
+    COUNT_2DA_ROWS 3 uv_lin
+    FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 2 3 uv_bam
+      PATCH_IF ~%uv_bam%~ STRING_EQUAL_CASE ~UVDMALD~ BEGIN READ_2DA_ENTRY uv_i 0 3 uv_icone8 END
+    END
+    PATCH_IF uv_icone8 < 0 BEGIN
+      READ_2DA_ENTRY (uv_lin - 1) 0 3 uv_ult
+      SET uv_icone8 = uv_ult + 1
+      INSERT_2DA_ROW uv_lin 3 ~%uv_icone8% %uv_nome8% UVDMALD~
+    END
+  BUT_ONLY
+  // os quatro graus: o texto, o brilho de sempre e a trava de um turno. O nivel maior que o do grau nao recebe (318); o menor nem chega aqui
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_grau BEGIN 1, ~Mal fraco~ => 4 2, ~Mal moderado~ => 9 3, ~Mal forte~ => 15 4, ~Mal esmagador~ => 999 END
+  ACTION_PHP_EACH uv_grau AS uv_g => uv_teto BEGIN
+    OUTER_SPRINT uv_dizer ~%uv_g_1%~
+    OUTER_SET uv_diz = RESOLVE_STR_REF(~%uv_dizer%~)
+    CREATE SPL ~uvdmal%uv_g_0%~
+      WRITE_LONG 0x08 (0 - 1)
+      WRITE_LONG 0x0c (0 - 1)
+      WRITE_LONG 0x50 (0 - 1)
+      WRITE_LONG 0x54 (0 - 1)
+      WRITE_SHORT 0x1c 4
+      WRITE_LONG 0x34 1
+      WRITE_LONG 0x64 0x72
+      WRITE_SHORT 0x68 1
+      WRITE_LONG 0x6a (0x72 + 40)
+      INSERT_BYTES 0x72 (40 + 48 * 5)
+      WRITE_BYTE 0x72 1
+      WRITE_BYTE 0x74 4
+      WRITE_BYTE 0x7e 1
+      WRITE_SHORT 0x80 40
+      WRITE_SHORT 0x82 1
+      WRITE_SHORT 0x90 5
+      WRITE_SHORT 0x98 1
+      FOR (uv_k = 0; uv_k < 5; ++uv_k) BEGIN
+        SET uv_o = 0x72 + 40 + 48 * uv_k
+        WRITE_SHORT uv_o (uv_k = 0 ? 318 : uv_k = 1 ? 206 : uv_k = 2 ? 139 : uv_k = 3 ? 115 : 141)
+        WRITE_BYTE (uv_o + 0x02) 2
+        WRITE_LONG (uv_o + 0x04) (uv_k = 0 ? uv_teto : uv_k = 1 ? 0 - 1 : uv_k = 2 ? uv_diz : 0)
+        WRITE_LONG (uv_o + 0x08) (uv_k = 0 ? uv_maior8 : uv_k = 4 ? 30 : 0)
+        WRITE_BYTE (uv_o + 0x0c) (uv_k < 2 ? 0 : 1)
+        WRITE_BYTE (uv_o + 0x0d) 2
+        WRITE_LONG (uv_o + 0x0e) (uv_k = 1 ? 60 : 0)
+        WRITE_BYTE (uv_o + 0x12) 100
+        PATCH_IF uv_k < 2 BEGIN WRITE_ASCIIE (uv_o + 0x14) ~UVDMAL%uv_g_0%~ #8 END
+      END
+  END
+  // o pulso: quem nao e maligno, quem e da equipe (EA = 2) e quem esta invisivel ficam de fora; os outros recebem o grau do seu nivel
+  COPY_EXISTING ~spwi202.spl~ ~override/uvdmalu.spl~
+    PATCH_IF SHORT_AT 0x68 != 1 || SHORT_AT 0x70 != 0 || INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvdm~) >= 0 BEGIN PATCH_FAIL ~2290: a spwi202 mudou~ END
+    WRITE_LONG 0x08 (0 - 1)
+    WRITE_LONG 0x0c (0 - 1)
+    WRITE_LONG 0x50 (0 - 1)
+    WRITE_LONG 0x54 (0 - 1)
+    WRITE_SHORT 0x1c 4
+    LPF DELETE_EFFECT INT_VAR match_opcode = 141 END
+    LPF ALTER_EFFECT INT_VAR match_opcode = 115 opcode = 318 power = 0 parameter1 = 0 parameter2 = 38 timing = 0 resist_dispel = 2 duration = 0 STR_VAR resource = ~UVDMALU~ END
+    LPF CLONE_EFFECT INT_VAR match_parameter2 = 38 parameter1 = 2 parameter2 = 102 STR_VAR insert = ~last~ END
+    LPF CLONE_EFFECT INT_VAR match_parameter2 = 38 parameter1 = 0 parameter2 = 142 STR_VAR insert = ~last~ END
+    LPF CLONE_EFFECT INT_VAR match_parameter2 = 38 opcode = 326 parameter1 = 4 parameter2 = uv_ate8 timing = 1 STR_VAR insert = ~last~ resource = ~UVDMAL1~ END
+    LPF CLONE_EFFECT INT_VAR match_parameter2 = 38 opcode = 326 parameter1 = 4 parameter2 = uv_maior8 timing = 1 STR_VAR insert = ~last~ resource = ~UVDMAL2~ END
+    LPF CLONE_EFFECT INT_VAR match_parameter2 = 38 opcode = 326 parameter1 = 9 parameter2 = uv_maior8 timing = 1 STR_VAR insert = ~last~ resource = ~UVDMAL3~ END
+    LPF CLONE_EFFECT INT_VAR match_parameter2 = 38 opcode = 326 parameter1 = 15 parameter2 = uv_maior8 timing = 1 STR_VAR insert = ~last~ resource = ~UVDMAL4~ END
+  CREATE EFF VERSION ~V2.0~ ~uvdmale~
+    WRITE_LONG 0x10 146
+    WRITE_LONG 0x14 1
+    WRITE_LONG 0x20 1
+    WRITE_LONG 0x24 1
+    WRITE_SHORT 0x2c 100
+    WRITE_ASCII 0x30 ~UVDMALU~ #8
+  // o que dura, em quem lanca, nos niveis 1 a 40; o do sacerdote tem um turno a mais
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_dura8 BEGIN ~uvdmalw~ => 0 ~uvdmalp~ => 60 END
+  ACTION_PHP_EACH uv_dura8 AS uv_quem => uv_mais BEGIN
+    CREATE SPL ~%uv_quem%~
+      WRITE_LONG 0x08 (0 - 1)
+      WRITE_LONG 0x0c (0 - 1)
+      WRITE_LONG 0x50 (0 - 1)
+      WRITE_LONG 0x54 (0 - 1)
+      WRITE_SHORT 0x1c 4
+      WRITE_LONG 0x34 2
+      WRITE_LONG 0x64 0x72
+      WRITE_SHORT 0x68 40
+      WRITE_LONG 0x6a (0x72 + 40 * 40)
+      INSERT_BYTES 0x72 (40 * (40 + 48 * 4))
+      FOR (uv_h = 0; uv_h < 40; ++uv_h) BEGIN
+        SET uv_o = 0x72 + 40 * uv_h
+        WRITE_BYTE uv_o 1
+        WRITE_BYTE (uv_o + 0x02) 4
+        WRITE_BYTE (uv_o + 0x0c) 5
+        WRITE_SHORT (uv_o + 0x0e) 1
+        WRITE_SHORT (uv_o + 0x10) (uv_h + 1)
+        WRITE_SHORT (uv_o + 0x1e) 4
+        WRITE_SHORT (uv_o + 0x20) (4 * uv_h)
+        WRITE_SHORT (uv_o + 0x26) 1
+        FOR (uv_k = 0; uv_k < 4; ++uv_k) BEGIN
+          SET uv_o = 0x72 + 40 * 40 + 48 * (4 * uv_h + uv_k)
+          WRITE_SHORT uv_o (uv_k = 0 ? 321 : uv_k = 1 ? 146 : uv_k = 2 ? 272 : 142)
+          WRITE_BYTE (uv_o + 0x02) 2
+          WRITE_LONG (uv_o + 0x04) (uv_k = 2 ? 6 : 0)
+          WRITE_LONG (uv_o + 0x08) (uv_k = 0 ? 0 : uv_k = 1 ? 1 : uv_k = 2 ? 3 : uv_icone8)
+          WRITE_BYTE (uv_o + 0x0c) (uv_k < 2 ? 1 : 0)
+          WRITE_BYTE (uv_o + 0x0d) (uv_k < 2 ? 2 : 3)
+          WRITE_LONG (uv_o + 0x0e) (uv_k < 2 ? 0 : uv_mais + 30 * (uv_h + 1))
+          WRITE_BYTE (uv_o + 0x12) 100
+          PATCH_IF uv_k = 0 BEGIN WRITE_ASCIIE (uv_o + 0x14) ~%uv_quem%~ #8 END
+          PATCH_IF uv_k = 1 BEGIN WRITE_ASCII (uv_o + 0x14) ~UVDMALU~ #8 END
+          PATCH_IF uv_k = 2 BEGIN WRITE_ASCII (uv_o + 0x14) ~UVDMALE~ #8 END
+        END
+      END
+  END
+  // os dois textos: o do mago (e do pergaminho) muda no lugar; o do sacerdote e um novo
+  COPY_EXISTING ~sppr104.spl~ ~override~
+    READ_SLONG 0x50 uv_ref9
+  BUT_ONLY
+  OUTER_SPRINT uv_velho8 ~Qualquer criatura maligna ao alcance deste feitiço emitirá brevemente um brilho vermelho.~
+  OUTER_FOR (uv_k = 0; uv_k < 2; ++uv_k) BEGIN
+    OUTER_SET uv_r8 = uv_k ? uv_ref9 : uv_ref8
+    ACTION_GET_STRREF uv_r8 uv_texto
+    ACTION_IF uv_k BEGIN OUTER_SPRINT uv_prazo8 ~Duração: 1 turno mais 5 rodadas por nível~ END ELSE BEGIN OUTER_SPRINT uv_prazo8 ~Duração: 5 rodadas por nível~ END
+    OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+      PATCH_FOR_EACH uv_f IN ~Duração: Instantânea~ ~%uv_velho8%~ BEGIN
+        PATCH_IF ~%uv_texto%~ STRING_CONTAINS_REGEXP ~%uv_f%~ BEGIN PATCH_FAIL ~2290: o texto da Detectar o Mal mudou (%uv_f%)~ END
+      END
+      REPLACE_TEXTUALLY ~Duração: Instantânea~ ~%uv_prazo8%~
+      REPLACE_TEXTUALLY ~%uv_velho8%~ ~Ao ser lançado, toda criatura maligna ao alcance emite brevemente um brilho vermelho. Na hora e depois a cada rodada, enquanto durar, o feitiço também mostra a força do mal de cada criatura maligna ao alcance: fraco (níveis 1 a 4), moderado (5 a 9), forte (10 a 15) ou esmagador (16 em diante). O aviso não aparece para integrantes da equipe nem para quem está invisível, e cada criatura o mostra no máximo uma vez por turno. Lançá-lo de novo recomeça a duração.~
+    END
+    ACTION_IF uv_k BEGIN OUTER_SET uv_ref_novo8 = RESOLVE_STR_REF(~%uv_novo%~) END ELSE BEGIN STRING_SET_EVALUATE uv_r8 ~%uv_novo%~ END
+  END
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_mal8 BEGIN ~spwi202~ => ~UVDMALW~ ~sppr104~ => ~UVDMALP~ ~uvba051~ => ~UVDMALP~ END
+  ACTION_PHP_EACH uv_mal8 AS uv_mag => uv_quem BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN
+      COPY_EXISTING ~%uv_mag%.spl~ ~override~
+        LPF CLONE_EFFECT INT_VAR match_opcode = 115 opcode = 326 target = 1 power = 0 parameter1 = 2 parameter2 = 102 timing = 1 resist_dispel = 2 duration = 0 STR_VAR insert = ~last~ resource = EVAL ~%uv_quem%~ END
+        PATCH_IF INDEX_BUFFER(~%uv_quem%~) < 0 BEGIN PATCH_FAIL ~2290: a %uv_mag% mudou~ END
+      BUT_ONLY
+    END ELSE ACTION_IF NOT ~%uv_mag%~ STRING_EQUAL ~uvba051~ BEGIN FAIL ~2290: falta a magia %uv_mag%~ END
+  END
+  ACTION_FOR_EACH uv_mag IN sppr104 uvba051 uvba05j uvba06j BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN
+      COPY_EXISTING ~%uv_mag%.spl~ ~override~
+        PATCH_IF SLONG_AT 0x50 = uv_ref9 BEGIN WRITE_LONG 0x50 uv_ref_novo8 END
+      BUT_ONLY
+    END
+  END
 END
