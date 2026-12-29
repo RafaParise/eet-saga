@@ -50,3 +50,8 @@ def test_nome_fixo():
     mapa = m.nomear(["b", "a"], {})
     assert mapa == {"a": "uv2m001", "b": "uv2m002"}
     assert m.nomear(["b", "aa"], dict(mapa)) == {**mapa, "aa": "uv2m003"}
+
+
+def test_velocidade_com_erro_de_digitacao():
+    import bastarda2m  # noqa: PLC0415
+    assert "Fator de Velocidade: 8" in bastarda2m.texto_2("Dano: 2d4\nFatos de Velocidade: 6\nTipo: Uma mão")

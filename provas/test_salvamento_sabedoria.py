@@ -41,19 +41,26 @@ def condicao(d, linha, sab, n):
 def test_cada_sabedoria_recebe_o_do_livro(jogo):
     d, _ = jogo
     aplica = efeitos(d / "override/uvsaba.spl")
-    assert [e[0] for e in aplica] == [321] * 9 + [326] * 9 and {e[5] for e in aplica[:9]} == {e[5] for e in aplica[9:]}
+    assert [e[0] for e in aplica] == [326] * 10
+    faixas = {e[5] for e in aplica}
     for sab, livro in LIVRO.items():
         ganhos = []
-        for _, n, linha, _, _, magia, _ in aplica[9:]:
+        for _, n, linha, _, _, magia, _ in aplica:
             if not condicao(d, linha, sab, n):
                 continue
-            trava, bonus = efeitos(d / f"override/{magia}.spl")
+            trava, *tira = efeitos(d / f"override/{magia}.spl")
+            bonus = tira.pop() if len(tira) == 10 else None
+            assert [e[0] for e in tira] == [321] * 9 and {e[5] for e in tira} == faixas - {"uvsab0"}  # a propria faixa tira as antigas: nenhum instante sem bonus
             if trava[0] == 324 and condicao(d, trava[2], sab, trava[1]):
                 assert trava[5] == magia
                 continue
+            if not bonus:
+                assert magia == "uvsab0"
+                ganhos.append(0)
+                continue
             assert bonus[0] == 346 and (bonus[2], bonus[6]) == (0, m.ENCANTO) and bonus[3:5] == (0, 7), bonus  # o motor le a escola no especial; o parametro 2 e o modo (0 = soma)
             ganhos.append(bonus[1])
-        assert ganhos == ([livro] if livro else []), (sab, ganhos)
+        assert ganhos == [livro], (sab, ganhos)
 
 
 @precisa
@@ -126,7 +133,7 @@ def test_o_juiz():
 
 
 def test_uma_magia_por_vez_em_cada_um():
-    assert not any(x.count("UVRENCA") for _, x in m.fases()) and sum(x == f"uvGota = {2 * m.VEZES}" for _, x in m.fases()) == 1 and m.lua().count("uvTickGota = uvTick") == 1
+    assert not any(x.count("UVRENCA") for _, x in m.fases()) and sum(x == f"uvGota = {m.GOTAS}" for _, x in m.fases()) == 1 and m.lua().count("uvTickGota = uvTick") == 1
 
 
 def test_o_lua_compila_e_os_passos_batem(tmp_path):

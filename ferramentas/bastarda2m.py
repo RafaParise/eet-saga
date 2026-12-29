@@ -84,6 +84,7 @@ def texto_1(t):
 
 def texto_2(t):
     t = re.sub(r"(?m)^( *Tipo: *)(?:Uma mão|1[ -]mão|Duas mãos)", r"\1Duas mãos", t)
+    t = re.sub(r"(?m)^( *)Fatos de Velocidade:", r"\1Fator de Velocidade:", t)  # erro de digitacao da ubswd1a: a velocidade ficava a de uma mao
     t = re.sub(r"(?m)^( *(?:Fator de )?Velocidade: *)(\d+)", lambda m: f"{m[1]}{min(10, int(m[2]) + 2)}", t)
     return f"{t.rstrip()}\n\n{FALA_2}"
 
@@ -174,7 +175,7 @@ def conferir(jogo):
         if volta != [(122, n), (123, mapa[n])] or efeito(b, hs[-1])[1] != (123, n):
             ruins.append(f"{n}: a troca nao fecha {volta}")
         ruins += [f"{x}: sem o nome da habilidade" for x in (n, mapa[n]) if not re.search(rf"(?m)^{re.escape(x)}\s", dica)]
-        t = l.txt(struct.unpack_from("<i", d, 0x54)[0])
+        t = l.txt(struct.unpack_from("<i", d, 0x54)[0]) or l.txt(struct.unpack_from("<i", d, 0x50)[0])  # a comum so tem o texto de nao identificada
         if FALA_2 not in t or re.search(r"(?m)^ *Tipo: *(Uma|1)", t):
             ruins.append(f"{n}: texto da irma")
     print(*ruins, f"{vistas} bastardas, {len(ruins)} erro(s)", sep="\n")

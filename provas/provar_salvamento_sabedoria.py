@@ -4,12 +4,12 @@
 Os arquivos saem do proprio .tph, instalado num jogo de rascunho com as tabelas da copia; entram na copia so enquanto a partida dura. Cinco criados sem itens, com Sabedoria 10, 18, 3, 15 e 16:
   s1: cada um com o bonus do livro (tabela 5) na escola do Encantamento, um so; ao lado da equipe, um bicho criado com Sabedoria 18 nasce com +4 e outro com 9, sem nada
       um terceiro, de Sabedoria 18, nasce longe (28/12: la o efeito que se renova ficou 50 s sem disparar); so conta de s3 em diante, depois de vir para perto
-  s2: salvamento posto em 5 e 30 magias de cada escola: com 18 o Encantamento nunca pega (1 + 4 = 5) e a Evocacao pega em alguma; com 10 o Encantamento pega em alguma
-      (cada controle erra por acaso 1 vez em mil: 0,8 elevado a 30; uma magia por vez em cada um, porque no mesmo instante o motor reusa a rolagem; e o 1 nao falha sozinho: medir_regras_sorte.py)
+  s2: salvamento posto em 5 e 120 magias de Encantamento e 30 de Evocacao (9 renovacoes no meio: com 30, o instante sem bonus so aparecia por sorte): com 18 o Encantamento nunca pega (1 + 4 = 5) e a Evocacao pega em alguma; com 10 o Encantamento pega em alguma
+      (o controle erra por acaso 1 vez em mil: 0,8 elevado a 30; uma magia por vez em cada um, porque no mesmo instante o motor reusa a rolagem; e o 1 nao falha sozinho: medir_regras_sorte.py)
   s3: a Sabedoria do 1o vai a 17 e a do 2o a 8, e o UVSABR e posto de novo em todos: o bonus acompanha e nada soma
   s4: recarregado o s3, com o efeito ativo: tudo igual (uma marca posta depois de salvar tem de sumir, senao nao recarregou)
   s5 e s6: o 5o veste um amuleto que poe a Sabedoria em 3 (o +2 vira -3) e depois o tira (volta ao +2); o save diz se vestiu e se tirou
-Uso: python3 provar_salvamento_sabedoria.py COPIA DESTINO [--so-comparar] [--instalado]   (~3 min)   Saida 0 = como o livro; 1 = defeito; 2 = sem prova
+Uso: python3 provar_salvamento_sabedoria.py COPIA DESTINO [--so-comparar] [--instalado]   (~4 min)   Saida 0 = como o livro; 1 = defeito; 2 = sem prova
   --instalado: usa o componente que ja esta na copia; so entram as magias e os dois bichos de prova
 """
 import argparse
@@ -37,7 +37,7 @@ LONGE = "UVRLONGE"
 BICHOS = {"UVRSAB18": 18, "UVRSAB09": 9, LONGE: 18}
 LUGAR = {"UVRSAB18": (1180, 700), "UVRSAB09": (1040, 700), LONGE: (1110, 720)}  # ao lado da equipe
 PASSO = 220  # ms entre uma magia e outra
-VEZES, PARADAS, SUJO, AMULETO = 30, ("s1", "s2", "s3", "s4", "s5", "s6"), "UVRSUJO", "UVRAMUL"
+VEZES, GOTAS, PARADAS, SUJO, AMULETO = 120, 150, ("s1", "s2", "s3", "s4", "s5", "s6"), "UVRSUJO", "UVRAMUL"
 ENCANTO, EVOCACAO = 4, 6  # MSCHOOL.IDS
 
 
@@ -116,7 +116,7 @@ def fases():
         return " ".join(ev(f'ActionOverride("{q}",JumpToPoint([{LUGAR[q][0]}.{LUGAR[q][1]}]))') for q in quem)
     cria = " ".join(f"C:CreateCreature('{n}')" for n in BICHOS) + " " + perto("UVRSAB18", "UVRSAB09")
     return [(9000, cria + " " + em(SAB, "UVSABR")), salva,  # 1 2
-            (2000, em(SAB, *(f"UVRSAL{i}" for i in range(5)))), (2 * VEZES * PASSO + 8000, f"uvGota = {2 * VEZES}"), salva,  # 3 a 5
+            (2000, em(SAB, *(f"UVRSAL{i}" for i in range(5)))), (GOTAS * PASSO + 8000, f"uvGota = {GOTAS}"), salva,  # 3 a 5
             (9000, em(["UVT0"], "UVRSAB17") + " " + em(["UVT1"], "UVRSAB8") + " " + em(SAB, "UVSABR") + " " + perto(LONGE)), salva,  # 6 7
             (2000, em(["UVT0"], SUJO)), (14000, "loadScreen:LoadGame(uvNovo())"), salva,  # 8 a 10
             (1500, ev(f'ActionOverride("UVT4",GiveItemCreate("{AMULETO}",Myself,1,0,0))')), (9000, ev(f'ActionOverride("UVT4",XEquipItem("{AMULETO}",Myself,SLOT_AMULET,EQUIP))')), salva,  # 11 a 13
@@ -130,7 +130,7 @@ function uvTick()
   if uvGota and uvGota > 0 and t > (uvGotaT or 0) and e:GetActiveEngine() == worldScreen then
     uvGotaT = t + %d
     uvGota = uvGota - 1
-    for i = 0, 4 do uvC:Eval('ActionOverride("UVT' .. i .. '",ApplySpellRES("' .. (uvGota %% 2 == 0 and 'UVRENCA' or 'UVREVOC') .. '",Myself))') end
+    for i = 0, 4 do uvC:Eval('ActionOverride("UVT' .. i .. '",ApplySpellRES("' .. (uvGota %% 5 == 0 and 'UVREVOC' or 'UVRENCA') .. '",Myself))') end
     if uvGota == 0 then uvLog('GOTAS todas') end
   end
   return uvTickGota()
@@ -145,7 +145,7 @@ def lua():
 
 def passos():
     onde = [i for i, (_, x) in enumerate(fases(), 1) if "SaveGame" in x]
-    return (v.ABRE + " ".join(f"log:UVREF.fase.{i}[.] espera:3 saves:{nome},{min(n, 4)}" for n, (nome, i) in enumerate(zip(PARADAS, onde), 1)) + " foto:fim").split()
+    return (v.ABRE + " ".join((f"log:UVREF.fase.{i - 1}[.] espera:25 " if nome == "s2" else "") + f"log:UVREF.fase.{i}[.] espera:3 saves:{nome},{min(n, 4)}" for n, (nome, i) in enumerate(zip(PARADAS, onde), 1)) + " foto:fim").split()
 
 
 def ficha(f):
@@ -213,7 +213,7 @@ def comparar(s):
         ruim.append(f"com Sabedoria 18 o encanto pegou {conta['UVT1'][0]} de {VEZES} vezes; com salvamento 5 e +4 nunca devia")
     if s["s4"]["UVT0"]["marcas"].get(SUJO):
         return 2, ["SEM PROVA: a marca posta depois de salvar continua la: nao recarregou"]
-    return (1 if ruim else 0), [*ruim, f"pegou (encanto, evocacao) de {VEZES}: " + ", ".join(f"Sabedoria {SAB[q]} {c}" for q, c in conta.items())]
+    return (1 if ruim else 0), [*ruim, f"pegou (encanto de {VEZES}, evocacao de {GOTAS - VEZES}): " + ", ".join(f"Sabedoria {SAB[q]} {c}" for q, c in conta.items())]
 
 
 @contextlib.contextmanager

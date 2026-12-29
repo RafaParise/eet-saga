@@ -2,7 +2,7 @@
 
 Gerado por `python3 ferramentas/regras_mesa.py --md`; não editar à mão. Dados: `docs/regras-mesa.json`.
 
-Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). O enredo original não muda.
+Base: AD&D 2ª edição, Player's Handbook, escolha do Rafael (26/12/2026). O que nela não existe segue o livro mais novo que o traga (P200). Classes, kits e habilidades (decisão do Rafael, 28/12/2026): onde a 2ª edição deixa uma escolha dominada por outra, vale também o que a edição mais nova dá, convertido para os números da 2ª, com livro e página. O enredo original não muda.
 As tabelas do livro, casa por casa, estão em `docs/REGRAS-TABELAS.md`. O endereço de cada página é o da transcrição pública; o número da página impressa está por conferir.
 
 115 páginas de regra no índice do livro, 150 regras: 22 igual ao livro, 29 comparada casa por casa, 10 o motor não permite, 21 fica como no jogo original, 33 não se aplica ao jogo, 34 coberta por outro pedido, 1 por medir.

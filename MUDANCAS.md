@@ -4,6 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 28/12/2026
 
+- Bastarda em duas mãos: velocidade certa no texto com erro de digitação; conferência lê o texto da comum
+- FALAS: decisão das classes
+- P322: decisão dele: classes e kits reescritos pelos livros, com edições novas
+- FALAS: equilíbrio de classes, kits e itens
+- P319 a P321: kits de mago, sacerdote, druida e mestre das feras; nenhuma classe, item ou estilo dominante
+- FALAS: pedido dos poderes como feitiço completo
+- P315 a P318: poderes de inimigos, chefes e natos como feitiço completo e atribuível
 - Prova do dado de arma: 150 s por etapa e item que não quebra; malho certo em partida; 7 armas comuns repetem
 - P313: teste da conta dos estilos sem comparação exata de número quebrado
 - P313: conta dos estilos (duas mãos dominado por duas armas) e as regras do livro que servem de conserto
