@@ -3,7 +3,7 @@
 Gerado por `python3 ferramentas/fichas_classes.py --md`; não editar à mão. Dados: `docs/fichas-classes.json`.
 **Proposta não é jogo:** só está no jogo o que diz *sim* na última coluna. Os livros foram lidos em cópia digital, que dá a seção e não a página impressa.
 
-Com ficha: 8. Sem ficha: 52.
+Com ficha: 15. Sem ficha: 45.
 
 ## Como se converte de uma edição para a outra
 
@@ -19,6 +19,32 @@ Com ficha: 8. Sem ficha: 52.
 - **C10.** Animal da 3.5: cada dado de vida a mais dá os pontos que a ficha do animal já usa por dado e -1 no TAC0; armadura natural segue a C8; Força e Destreza seguem a C5, arredondadas para cima.
 - **C11.** Ponto de ki vira uso por dia, na escada do Golpe Atordoante do jogo original (SPCL811: 1, 5, 9, 13 e mais 1 a cada 4 níveis). No Baldur's Gate 3 o golpe atordoante e a postura paciente custam 1 ponto de ki cada: um uso paga o outro.
 - **C13.** Vantagem e desvantagem da 5ª edição valem 5 pontos em 20: o próprio livro usa +5 e -5 nos testes passivos. https://www.dndbeyond.com/sources/dnd/basic-rules-2014/using-ability-scores
+- **C14.** Metade do nível somada ao dano de magia de 1 dado de 6 por nível vira +15%: 0,5 sobre a média de 3,5 por dado é 14% em qualquer nível. É o mesmo número da C7.
+- **C15.** Toque à distância. Neste motor o feitiço não rola ataque: o poder acerta sempre e uma salvaguarda contra feitiço corta o dano à metade, ou anula o que não é dano.
+- **C16.** Recarga em descanso curto (Baldur's Gate 3) vale 3 usos por dia: lá são dois descansos curtos por dia, mais o uso com que se acorda.
+
+## Abjurador (`ABJURER`, mago): proposta
+
+Mago que protege a si e aos seus. Nenhum outro mago faz a equipe inteira apanhar menos; em troca fica sem Alteração e sem Ilusão.
+
+Paga com: Não aprende nem lança Alteração nem Ilusão (jogo original). -15% para aprender de outras escolas (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Escola de Abjuração | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03391.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
+| 1 | Resistência | Escolhe um elemento a cada descanso (fogo, frio, ácido ou eletricidade): 25% de resistência; 50% no 11; imune no 20. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/abjuration/) | resistência 5 a um elemento, trocável a cada dia; 10 no 11; imunidade no 20 | C1 e C3 | 214 (menu) que aplica 27, 28, 29 ou 30 até o descanso | não |
+| 1 | Campo de proteção | Por 3 rodadas, ele e os aliados a até 3 metros têm a classe de armadura 1 ponto melhor, e mais 1 a cada 5 níveis. 6 vezes por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/abjuration/) | raio de 10 pés por rodadas iguais ao modificador de Inteligência; +1 na classe de armadura e mais 1 a cada 5 níveis; 3 + Inteligência por dia | C6 (modificador +3) e C8 | 0 em área só de aliados | não |
+| 8 | Vontade de ferro | +1 na salvaguarda contra paralisia, veneno e morte. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03391.htm) | no 8, +1 contra paralisia, veneno e morte | nenhuma | 33 | não |
+| 11 | Pele protegida | A classe de armadura base melhora 1 ponto. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03391.htm) | no 11, a classe de armadura base melhora 1 ponto | nenhuma | 0, permanente | não |
+| 14 | Livre de amarras | Imune a toda magia de imobilizar. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03391.htm) | no 14, imune a todas as formas de hold | nenhuma | 101 contra 175 e 185, como na Ação Livre (SPPR403) | não |
+
+**Em aberto:**
+- Campo de proteção: no 30 são 7 pontos para a equipe: medir junto das proteções que não somam no jogo.
+
+**Ficou de fora:**
+- Absorver 3 pontos por nível de dano de elemento por dia (Pathfinder, 6): o motor não guarda um total que se gasta.
+- Barreira arcana, que cresce a cada abjuração lançada (BG3, 2, 6 e 10): o motor não soma pontos por escola nem desconta um por golpe.
+- Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
 
 ## Adivinho (`DIVINER`, mago): proposta
 
@@ -37,6 +63,30 @@ Paga com: Não aprende nem lança Conjuração (Player's Handbook; jogo original
 | 12 | Foco mental | Por 1 rodada por nível, Inteligência, Sabedoria ou Destreza vai a 18 (12 a 16), 19 (17 a 20), 20 (21 a 25), 21 (26 a 29) ou 22 (30); as outras duas caem 2. Vale para todo mago. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01372.htm) | Mental Focus, com teste que piora 2 a cada uso no dia | o teste (sucesso com 4 ou menos, mais o ajuste) vira 1 uso por dia que não falha | 19, 49 e 15 com valor fixo, escolhidos por 214 | não |
 | 12 | Escultura de feitiço | Uma magia escolhida ganha 2 dados de dano, dobro da duração, dobro do alcance ou metade do tempo. Círculo máximo: 1º no 12, 2º no 15, 3º no 18, 4º no 21, 5º no 24, 6º no 27, 7º no 30. Vale para todo mago. | [AD&D 2ª edição](https://regalgoblins.com/2erules/HLC/DD01372.htm) | Spell Sculpting, com teste e objeto de 500 po por círculo | por decidir: o motor não multiplica alcance de magia pronta | cada magia precisaria de cópia esculpida: medir o trabalho antes de prometer | não |
 | 14 | Mente fechada | Imune a sondagem: Conhecer Tendência e detecção não funcionam nele. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03393.htm) | no 14, imune a ESP, know alignment e clairaudience | nenhuma | 206 contra Conhecer Tendência e 69. Quase não aparece no jogo: vale pela regra, não pela força | não |
+
+## Conjurador (`CONJURER`, mago): proposta
+
+Mago dos aliados chamados: os dele ficam mais tempo em campo e os do inimigo somem.
+
+Paga com: Não aprende nem lança Invocação, nem Adivinhação do 5º círculo em diante (jogo original). -15% para aprender de outras escolas (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Escola de Conjuração | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03392.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
+| 1 | Encanto do invocador | Criatura que ele chama fica mais rodadas: metade do nível, no mínimo 1. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/conjuration/) | magia de invocar dura mais metade do nível em rodadas | C1; o invocado permanente do 20 não entra: o jogo limita invocados a cinco e a luta inteira passaria a ser deles | cada magia de invocar ganha, para quem tem o kit, a duração maior (177 e 67) | não |
+| 1 | Dardo de ácido | 1d6 de ácido mais metade do nível num inimigo a até 9 metros; metade se passar na salvaguarda contra feitiço. A resistência a magia não o para. 6 vezes por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/conjuration/) | 1d6 + 1 a cada 2 níveis, toque à distância a 30 pés, ignora resistência a magia; 3 + Inteligência por dia | C6 e C15 | 12 (ácido), sem dissipar nem resistir | não |
+| 6 | Transposição | Teleporta-se a um ponto à vista, 1 vez por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Conjuration_School) | no 6, teleporta ou troca de lugar com um aliado, 1 vez por descanso longo; volta ao lançar conjuração | C1; a troca de lugar e a recarga caem: o motor não faz nenhuma das duas | 124 (é o da Porta Dimensional, SPWI402) | não |
+| 14 | Mandar embora | Dispensa criaturas invocadas pelo inimigo: até 10 dados de vida ao todo, cada uma com 5 ou menos. 3 vezes por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03392.htm) | no 14, dispensa até 10 dados de vida de invocados, cada um até 5, 3 vezes por dia, à vista, com 1 rodada de concentração | o motor não soma dados de vida: até duas criaturas de 5 dados ou menos | 68, com condição de invocado e de nível | não |
+
+**Em aberto:**
+- Encanto do invocador: quantas magias são; medir antes de prometer.
+- Transposição: o jogo tirou a Porta Dimensional do jogador porque ela pula portas e gatilhos da história: só entra se o mapa provar que não se pula nada.
+
+**Ficou de fora:**
+- Lançar sem componente material (Spells & Magic, 11): o jogo não cobra componente; não mudaria nada.
+- Criar água (BG3, 2): sem uso no jogo.
+- Concentração que o dano não quebra (BG3, 10): nesta regra a magia já lançada não depende de concentração.
+- Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
 
 ## Discípulo de dragão (`DRAGON_DISCIPLE`, feiticeiro): proposta
 
@@ -78,6 +128,74 @@ Paga com: Não tem as formas do druida comum, só a do próprio totem (jogo orig
 | 10 | Espírito guardião | Durante a aura, o animal chamado recupera metade do nível do druida por rodada. | [D&D 5ª edição](https://dnd5e.wikidot.com/druid:shepherd) | no 10, a fera chamada que termina o turno na aura recupera metade do nível do druida | C1; turno da 5ª edição é a rodada daqui | 98 no animal, com a duração da aura | não |
 | 12 | Espírito que não para de crescer | O animal espiritual ganha 2 dados de vida, -2 na CA, +1 de Força e +1 de Destreza no 12, outra vez no 15 e outra no 18. | [D&D 3.5 (SRD)](https://srd.dndtools.org/srd/classes/baseCore/druid.html) | companheiro animal: +2 dados, +2 de armadura natural e +1 em Força e Destreza a cada 3 níveis, até +12, +12 e +6 no 18 | C1, C8 e C10 (8 pontos por dado); só os três degraus depois do 9 a 11, porque até o 10 o jogo já o faz crescer | três fichas a mais por animal em SPCL621 | não |
 | 14 | Chamado fiel | 1 vez por descanso, quando a vida dele fica por um fio, quatro animais surgem e o defendem. | [D&D 5ª edição](https://dnd5e.wikidot.com/druid:shepherd) | no 14, ao cair a 0 ou ficar incapaz, chama quatro feras | C1; no jogo 0 é morte, então o gatilho é vida baixa | 232 (magia por condição) e 67 | não |
+
+## Encantador (`ENCHANTER`, mago): proposta
+
+Mago que tira o inimigo da luta sem matá-lo. O bônus da escola some contra quem é imune à mente; por isso os poderes extras enfraquecem em vez de dominar.
+
+Paga com: Não aprende nem lança Invocação nem Necromancia (jogo original). -15% para aprender de outras escolas (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Escola de Encantamento | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03394.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
+| 1 | Toque que atordoa | Um inimigo tocado perde a rodada. Não pega quem tem mais dados de vida que o nível dele. 6 vezes por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/enchantment/) | toque; pasmo por 1 rodada; sem efeito em quem tem mais dados de vida que o nível; 3 + Inteligência por dia | C6; o toque rola ataque, como nas magias de toque do jogo | 45 por 6 segundos, com 324 para os de nível maior | não |
+| 8 | Aura de desespero | Inimigos a até 9 metros sofrem -2 no ataque, no dano e nas salvaguardas, por 1 rodada por nível, 1 vez por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/enchantment/) | aura de 30 pés, -2 em ataque, dano, salvaguarda e testes; rodadas por dia iguais ao nível | C1; as rodadas soltas viram um uso só, porque o motor não liga e desliga | 54, 73 e 325, repetidos a cada rodada só em inimigos | não |
+| 11 | Ação livre | 1 vez por dia, por 1 hora, em si ou em quem tocar: nada prende nem deixa lento. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03394.htm) | no 11, free action igual à magia de sacerdote do 4º círculo, por 1 hora | nenhuma | os efeitos da Ação Livre (SPPR403) | não |
+| 14 | Mente própria | Imune a encantos. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03394.htm) | no 14, imune a todas as formas de charm | nenhuma | 101 contra 5 e 241 | não |
+
+**Em aberto:**
+- Toque que atordoa: 6 rodadas seguidas prendem um inimigo sozinho: o livro permite; medir no solo.
+
+**Ficou de fora:**
+- Olhar hipnótico (BG3, 2): faz o mesmo que o Toque que atordoa, só que mais.
+- Encanto que vira o golpe do inimigo para outro (BG3, 6): o motor não desvia um golpe.
+- Encanto dividido em dois alvos (BG3, 10): pediria uma cópia de cada magia da escola. É o poder que mais falta a este kit: voltar aqui se o juiz o achar fraco.
+- Devolver encantamento ao resistir (Pathfinder, 20): o motor devolve sempre ou nunca.
+- Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
+
+## Ilusionista (`ILLUSIONIST`, mago): proposta
+
+Mago que não é achado. Perde as magias de matar e ganha sumir, cegar e desfazer a mentira dos outros.
+
+Paga com: Não aprende nem lança Necromancia, Invocação nem Abjuração (jogo original). -15% para aprender de outras escolas (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Escola de Ilusão | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03395.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
+| 1 | Raio que cega | Cega um inimigo a até 9 metros por 1 rodada; quem tem mais dados de vida que o nível dele sofre só -1 no ataque. Salvaguarda contra feitiço anula. 6 vezes por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/illusion/) | toque à distância a 30 pés; cego por 1 rodada, ou ofuscado se tiver mais dados de vida; 3 + Inteligência por dia | C6 e C15 | 74 por 6 segundos, ou 54 com -1 | não |
+| 6 | Ver o invisível | Lança Detectar Invisibilidade como poder nato, 3 vezes por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Illusion_School) | no 6, See Invisibility, volta no descanso curto | C1 e C16 | a magia SPWI203 como poder nato | não |
+| 8 | Campo de invisibilidade | Invisibilidade Melhorada em si, por 1 rodada por nível, 1 vez por dia, sem gastar tempo. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/illusion/) | no 8, invisível como na invisibilidade maior, em ação rápida, por rodadas por dia iguais ao nível | C1; as rodadas soltas viram um uso só | os efeitos da SPWI405, com tempo de lançar 0 | não |
+| 10 | Eu ilusório | Uma imagem falsa recebe um golpe por ele, 3 vezes por dia, sem gastar tempo. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Illusion_School) | no 10, uma cópia ilusória se põe diante do golpe e o faz errar; volta no descanso curto | C1 e C16; o motor não reage ao golpe: a imagem fica pronta antes | 159, com 1 imagem | não |
+| 11 | Dissipar ilusão | Desfaz as ilusões de um alvo a até 27 metros: 50% de chance, 5% a mais ou a menos por nível de diferença. 3 vezes por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03395.htm) | no 11, dispel phantasmal force 3 vezes por dia, 50% e 5% por nível de diferença, 30 jardas | nenhuma | 220 na escola de Ilusão; a conta por nível é a do 58 | não |
+
+**Em aberto:**
+- Dissipar ilusão: o 220 não faz a conta por nível: medir com 324 por faixa de nível.
+
+**Ficou de fora:**
+- O +2 na salvaguarda contra a escola no nível 8 (Spells & Magic): o jogo já dá +2 desde o 1.
+- Ilusões que duram mais (Pathfinder, 1): só as de concentração, que este jogo não tem.
+- Ilusão menor como ação bônus (BG3, 2): o jogo não tem a magia.
+- Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
+
+## Invocador (`INVOKER`, mago): proposta
+
+Mago de dano. É o único que bate mais forte com o elemento, e paga sem Encantamento e sem Conjuração.
+
+Paga com: Não aprende nem lança Encantamento nem Conjuração (jogo original). -15% para aprender de outras escolas (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Escola de Invocação | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03396.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
+| 1 | Magia intensa | +15% no dano de fogo, frio, eletricidade e magia pura que ele causa. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/evocation/) | magia de invocação que tira vida soma metade do nível, uma vez por magia; no BG3 (10) soma o modificador de Inteligência | C14; o motor mede tipo de dano, não escola: pega também a magia de outra escola com o mesmo elemento | 332 por tipo de dano | não |
+| 1 | Míssil de força | 1d4 mais metade do nível num inimigo, sem errar. 6 vezes por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/evocation/) | 1d4 + metade do nível, acerta sempre, como o míssil mágico; 3 + Inteligência por dia | C6 | 12 (magia) | não |
+| 11 | Casca grossa | A salvaguarda contra Invocação sobe de +2 para +3. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03396.htm) | +2 no 8 e +3 no 11, também contra varinhas | o +2 o jogo já dá; entra só o que falta | 346 na escola de Invocação | não |
+| 14 | Imune à própria arte | Escolhe uma magia de invocação até o 3º círculo: ela não o afeta mais. Item e sopro que a imitem, sim. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03396.htm) | no 14, imune a uma magia de invocação até o 3º círculo, à escolha | nenhuma | 214 (menu, uma vez só) que aplica 206 | não |
+
+**Ficou de fora:**
+- Esculpir magia, que poupa os aliados (BG3, 2): o motor pediria uma cópia de cada magia de área com projétil que só fere inimigo. É o poder que mais muda o jogo deste kit: medir o trabalho antes de prometer.
+- Muro de elemento (Pathfinder, 8): o jogo não tem muro que se desenhe.
+- Truque que fere mesmo quem resiste (BG3, 6): a 2ª edição não tem truque.
+- Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
 
 ## Mestre das feras (`BEASTMASTER`, patrulheiro): proposta
 
@@ -163,6 +281,54 @@ Paga com: Só Leal e Bom, Neutro e Bom ou Leal e Neutro (Icewind Dale 2). Não t
 - Diehard (Campeão Martirizado, 1): o texto do talento não foi lido.
 - Punho de 1d6 a 1d10: menor ou igual ao do monge.
 
+## Necromante (`NECROMANCER`, mago): proposta
+
+Mago da vida e da morte: manda em mortos-vivos, levanta os seus e não perde nível para os dos outros.
+
+Paga com: Não aprende nem lança Ilusão nem Encantamento (jogo original). -15% para aprender de outras escolas (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Escola de Necromancia | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03397.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
+| 1 | Comandar morto-vivo | Um morto-vivo a até 9 metros, com dados de vida até o nível dele, salva-se contra feitiço ou obedece. 6 vezes por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/necromancy/) | Command Undead a 30 pés, com salvaguarda; controla até o nível dele em dados de vida; 3 + Inteligência por dia | C6; o motor não soma dados de vida: um alvo por vez | 241 só em morto-vivo, com 324 por nível | não |
+| 1 | Toque da cova | Um vivo tocado sofre -2 no ataque e nas salvaguardas por rodadas iguais à metade do nível. 6 vezes por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/necromancy/) | toque; abalado por metade do nível em rodadas; já abalado e com menos dados de vida, foge 1 rodada; 3 + Inteligência por dia | C6; abalado na 3.5 é -2 em ataque e salvaguarda; a fuga no segundo toque não entra, porque o motor não sabe quem já foi tocado | 54 e 325 | não |
+| 6 | Servos mortos | Animar os Mortos como poder nato, 1 vez por dia, com um servo a mais e +1 de vida por nível em cada um. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Necromancy_School) | no 6, ganha Animate Dead, levanta um corpo a mais, e cada servo tem vida a mais igual ao nível | C1; 1 vez por dia porque lá a magia é do 3º círculo e aqui do 5º; a vida a mais segue a C9 a favor do kit: medir | cópia da SPWI501 com mais um 67 e servos com 18 | não |
+| 10 | Acostumado à morte | Imune a dreno de nível. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Necromancy_School) | no 10, a vida máxima não pode ser reduzida | C1; na 5ª edição o toque do espectro baixa a vida máxima, na 2ª tira nível: é o mesmo ataque. O livro da 2ª (Spells & Magic, 14) dá só uma salvaguarda com -4, que o motor não sabe pedir | 101 contra 216 | não |
+| 14 | Resistir aos mortos | +2 nas salvaguardas contra ataques de mortos-vivos. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03397.htm) | no 14, +2 contra dreno de Força, paralisia e outros efeitos de mortos-vivos | o motor junta a isso 2 pontos de classe de armadura contra eles: não há como dar um sem o outro | 219 em morto-vivo | não |
+
+**Em aberto:**
+- Comandar morto-vivo: morto-vivo de história não pode mudar de lado: usar a mesma lista que protege chefes.
+
+**Ficou de fora:**
+- O +2 na salvaguarda contra a escola no nível 8 (Spells & Magic): o jogo já dá +2 desde o 1.
+- Falar com os mortos (Spells & Magic, 11): não há conversa escrita para isso; inventar seria enredo.
+- Colheita sombria, vida ao matar com magia (BG3, 2): o motor não avisa que a magia matou.
+- Visão da vida (Pathfinder, 8): o jogo já mostra quem é morto-vivo.
+- Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
+
+## Transmutador (`TRANSMUTER`, mago): proposta
+
+Mago que muda o corpo, o seu e o dos outros. O mais versátil: cresce em atributo e troca de resistência a cada dia.
+
+Paga com: Não aprende nem lança Abjuração nem Necromancia (jogo original). -15% para aprender de outras escolas (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Escola de Alteração | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03398.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
+| 1 | Punho telecinético | 1d4 de impacto mais metade do nível num inimigo a até 9 metros; metade se passar na salvaguarda contra feitiço. 6 vezes por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/transmutation/) | 1d4 + 1 a cada 2 níveis, toque à distância a 30 pés; 3 + Inteligência por dia | C6 e C15 | 12 (impacto) | não |
+| 5 | Reforço físico | A cada descanso escolhe Força, Destreza ou Constituição: +1, e +2 do 15 em diante. No 20, dois atributos. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/transmutation/) | +1 num atributo físico, mais 1 a cada 5 níveis até +5 no 20; no 20 vale para dois; troca-se a cada dia | C5: a metade, para baixo; por isso começa no 5 | 214 (menu) que aplica 44, 15 ou 10 até o descanso | não |
+| 6 | Pedra do transmutador | 1 vez por dia dá a si ou a um aliado, até o descanso, um destes: visão no escuro, passo um terço mais rápido, ou 50% de resistência a ácido, frio, fogo ou eletricidade. Um de cada vez. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Transmutation_School) | no 6, faz uma pedra que dá a quem a leva: visão no escuro, +3 m de passo, resistência a um elemento ou proficiência em Constituição; uma só por vez | C1 e C3; 3 m sobre os 9 m de passo são um terço; a proficiência em Constituição não entra, para não repetir o poder do abjurador | 214 (menu) que aplica 63, 176, 27, 28, 29 ou 30 | não |
+| 8 | Mudar de forma | Transmutar Lançador como poder nato, 1 vez por dia, por 1 rodada por nível. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/wizard/arcane-schools/paizo-arcane-schools/classic-arcane-schools/transmutation/) | no 8, muda de forma como beast shape II ou elemental body I, por rodadas por dia iguais ao nível; melhora no 12 | C1; as rodadas soltas viram um uso só; as formas são as da magia do jogo | a SPWI416 como poder nato | não |
+| 11 | Corpo que não muda | A salvaguarda contra Alteração sobe de +2 para +3. | [AD&D 2ª edição](https://regalgoblins.com/2erules/SM/DD03398.htm) | +2 no 8 e +3 no 11, também contra varinha de metamorfose | o +2 o jogo já dá; entra só o que falta | 346 na escola de Alteração | não |
+
+**Em aberto:**
+- Mudar de forma: as formas da magia não crescem: ver se servem no 20 e no 30.
+
+**Ficou de fora:**
+- Alquimia que rende em dobro (BG3, 2): o jogo não tem alquimia.
+- Virar pássaro e voar (BG3, 10): o mapa não tem altura.
+- Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
+
 ## Vingador (`BEAST_FRIEND`, druida): proposta
 
 Druida que ataca com magia de mago e formas venenosas. Tem de ser o druida que mais fere com magia, e pagar em corpo.
@@ -180,4 +346,4 @@ Paga com: Nenhuma armadura acima de couro (jogo original; é também a regra do 
 
 ## Sem ficha ainda
 
-`BARD`, `BLADE`, `JESTER`, `SKALD`, `CLERIC`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `FIGHTER`, `BARBARIAN`, `BERSERKER`, `DWARVEN_DEFENDER`, `KENSAI`, `WIZARD_SLAYER`, `MAGE`, `ABJURER`, `CONJURER`, `ENCHANTER`, `ILLUSIONIST`, `INVOKER`, `NECROMANCER`, `TRANSMUTER`, `WILDMAGE`, `MONK`, `DARK_MOON`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `THIEF`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`
+`BARD`, `BLADE`, `JESTER`, `SKALD`, `CLERIC`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `FIGHTER`, `BARBARIAN`, `BERSERKER`, `DWARVEN_DEFENDER`, `KENSAI`, `WIZARD_SLAYER`, `MAGE`, `WILDMAGE`, `MONK`, `DARK_MOON`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `THIEF`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`

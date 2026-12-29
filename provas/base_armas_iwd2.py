@@ -149,6 +149,7 @@ def main():
     for x in bg:
         if x["larga"]:
             controle[x["tipo"], x["modo"]][x["classe"]] += 1
+    saida.mkdir(parents=True, exist_ok=True)
     (saida / "ARMAS-DO-IWD2-BASE.md").write_text(pagina(linhas, fora, controle), encoding="utf-8")
     (saida / "armas-do-iwd2-base.json").write_text(json.dumps({"fonte": FONTE, "golpes": linhas, "fora": fora}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(linhas)} golpes de {len({x['item'] for x in linhas})} armas;", dict(collections.Counter(x["classe"] for x in linhas if x["larga"])), "| fora:", {m: len(set(v)) for m, v in fora.items()})
