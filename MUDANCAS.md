@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P342: medidor le o arco do 2270 e a conta com pressa; ARMAS-DE-LONGE versão 3 com a leva 8 e o 2280 simulado
+- Besta e arco de 3 com pressa medidos
+- P334, 2190: a perda e o ganho do terreno predileto se tiram (o +10 da cidade ficava na masmorra)
 - Teto com Resistir pedido
 - P336: 2290 parte 1 provada em partida (90 de 90): Barreiras contra fogo e frio mágicos, Resistir mais Barreira da 70, e a do mago e a do sacerdote não somam
 - Defeito aberto no terreno predileto (P334)

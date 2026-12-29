@@ -6,6 +6,7 @@ Treze pessoas por partida, uma partida por nivel (1, 10, 20, 30) e coluna. O jog
   com item  mais um anel de protecao para todos, e bracadeiras para quem nao veste armadura (o livro nao deixa juntar anel e armadura magica: a armadura segue comum)
 Do MOTOR saem: Classe de Armadura, ataques por rodada, resistencia a corte (CheckStat) e, golpe a golpe, o bonus de acerto e o de dano ("Extra Feedback"). O dado e o da arma na mao.
 Conta igual para todos: dano por rodada contra a armadura do nivel (ALVO do medir_classes.py) e quantas rodadas a vida aguenta de um inimigo do nivel (INIMIGO, regua nossa).
+O alvo tem arma na mao (contra desarmado o motor da +4 a todo golpe) e a arma de quem bate nao quebra (o ferro podre do primeiro jogo): copia com a marca de magica, sem bonus.
 Todos com 10 em cada atributo, vida cheia do dado. Metamorfo ja transformado. NAO conta magia lancada, controle nem poder que se liga: diz quantas magias e poderes cada um tem ao lado.
 Uso: ~/.cache/eet-vaga.sh python3 medir_sem_armadura.py COPIA DESTINO [--niveis 1,10] [--colunas sem,com] [--so-comparar]    ~1 min por partida, duas por vez
 Saida 0 = medido e ninguem pior que o guerreiro em tudo; 1 = alguem pior em tudo; 2 = falta medida
@@ -36,6 +37,16 @@ NO_CORPO, NO_ESCUDO, NAS_MAOS, NO_ANEL = 1, 2, 3, 4  # ordem dos lugares na fich
 FORMA = ((13, "UVSS02"), (1, "UVSS01"))
 LUTA = 26000
 LE = (("A", "NUMBEROFATTACKS", range(11), 0), ("C", "ARMORCLASS", range(-30, 21), 40), ("R", "RESISTSLASHING", range(0, 101), 1))
+
+
+def firme(b):
+    """a arma com a marca de magica (0x40 em 0x18): nao quebra no meio da luta; dado, acerto e encanto ficam"""
+    b = bytearray(b)
+    b[0x18] |= 0x40
+    return bytes(b)
+
+
+FIRMES = {n: f"UVFI{i}" for i, n in enumerate((ESPADA, MACA, CIMITARRA, CAJADO))}
 
 
 def primeiro(nomes, ler, pode):
@@ -134,7 +145,7 @@ def fases(E, cria, letra, nivel, poderes):
     forma = [f'ActionOverride("{n}",ApplySpellRES("{next(s for k, s in FORMA if nivel >= k)}",Myself))' for n, g in zip(nomes, GENTE) if g[2] == "SHAPESHIFTER"]
     luta = [f'ActionOverride("{n}",Attack("uv{letra}c{n[4:]}"))' for n in nomes]
     le = "".join(f"uvLog('num{g} '" + "".join(f"..Infinity_GetScriptVarInt('UVN{g}{i:02}')..' '" for i in range(len(nomes))) + "..'.') " for g, *_ in LE)
-    return [*antes, *junto(kits), (3000, "uvLog('kits')"), *junto(forma), *junto([f'ActionOverride("{n}",SelectWeaponAbility(SLOT_WEAPON0,0))' for n, g in zip(nomes, GENTE) if g[3]]), (5000, "uvLog('prontos')"),
+    return [*antes, *junto(kits), (3000 + 200 * max(map(len, poderes.values()), default=0), "uvLog('kits')"), *junto(forma), *junto([f'ActionOverride("{n}",SelectWeaponAbility(SLOT_WEAPON0,0))' for n, g in zip(nomes, GENTE) if g[3]]), (5000, "uvLog('prontos')"),
             *junto(luta), (LUTA, "uvLog('lutam')"), (100, le), (1200, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), fim]
 
 
@@ -169,25 +180,25 @@ def main(argv=None):
     chave = lambda nivel, coluna: f"n{nivel}-{coluna}"  # noqa: E731
     letra = {q: "defghijk"[(NIVEIS.index(q[0]) * 2 + COLUNAS.index(q[1]))] for q in quais}
     if not a.so_comparar:
-        molde, arq, cenas, bases = d.mm.alvo(d.mm.gm.Leitor(a.copia), "a"), {}, {}, {}
+        molde, arq, cenas, bases = d.mm.alvo(d.mm.gm.Leitor(a.copia), "a"), {f"{y.lower()}.itm": firme(ler(x.lower(), "itm")) for x, y in FIRMES.items()}, {}, {}
         bcs = d.compilar(a.copia, roteiro)
         for i in range(len(GENTE)):
             b = bcs
             for g, *_ in LE:
                 b = b.replace(f"UVN{g}XX".encode(), f"UVN{g}{i:02}".encode())
-            arq[f"uvna{i:02}.bcs"] = b
+            arq[f"uvnp{i:02}.bcs"] = b
         for q in quais:
             (nivel, coluna), z, cria, poderes = q, letra[q], [], {}
             for i, g in enumerate(GENTE):
                 x, y = m.LUGARES[i]
                 r = corpo[nivel, g[0]]
                 ficha = {**d.FICHA, 0x46: 10, 0x48: 10, 0x52: int(med.tab("thac0")[mc.PURAS[g[1]]][str(nivel)]) & 255, 0x234: nivel, 0x235: 0, 0x236: 0, **dict.fromkeys((0x238, 0x23A, 0x23B, 0x23C, 0x23D, 0x23E), 10), 0x239: 0, 0x271: 1, 0x272: 1, 0x273: g[1], 0x275: 1}
-                itens = enxoval(g, nivel, coluna, ler, pode(g), lugares)
+                itens = [(k, FIRMES.get(z_, z_)) for k, z_ in enxoval(g, nivel, coluna, ler, pode(g), lugares)]
                 efs = [(233, r["estrelas"], ler(g[3].lower(), "itm")[0x31])] if g[3] else []
                 f = bytearray(d.pt.bicho(molde, f"uv{z}a{i:02}", efs, ficha=ficha, itens=itens))
-                f[0x248:0x250] = f"UVNA{i:02}".encode().ljust(8, b"\0")
+                f[0x248:0x250] = f"UVNP{i:02}".encode().ljust(8, b"\0")
                 struct.pack_into("<II", f, 8, NOMES[i], NOMES[i])
-                arq |= {f"uv{z}a{i:02}.cre": bytes(f), f"uv{z}c{i:02}.cre": d.pt.bicho(molde, f"uv{z}c{i:02}", [*d.pt.IMORTAL, (0, -30, 0)])}
+                arq |= {f"uv{z}a{i:02}.cre": bytes(f), f"uv{z}c{i:02}.cre": d.pt.bicho(molde, f"uv{z}c{i:02}", [*d.pt.IMORTAL, (0, -30, 0)], itens=[(d.pt.ARMA1, FIRMES[ESPADA])])}
                 cria += [(f"uv{z}a{i:02}", (x, y)), (f"uv{z}c{i:02}", (x, y + 45))]
                 if not g[2] and g[1] != 19:
                     poderes[g[0]] = [v[3:] for n in range(1, nivel + 1) for h in med.tab(mc.CLAB[g[1]]).values() if (v := h.get(str(n), "")).upper().startswith("AP_")]

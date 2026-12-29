@@ -46,6 +46,7 @@ LIVRO1 = {"besta pesada": -.5}
 ARCO_MEIO = (0, .5, 1)
 NORMAL = {"arco longo": 2, "arco curto": 2, "faca": 2, "dardo": 3}  # ataques da arma comum; o resto, 1
 EXPLODE = {"arow06"}
+TREINO = {"UVARCP": 1.5, "UVARCT": 2.5}  # componente 2270: de quanto o arco parte para as classes guerreiras (a ficha daqui e guerreiro)
 
 
 def efeitos_do_golpe(d, oe, k, n):
@@ -63,19 +64,26 @@ def efeitos_do_golpe(d, oe, k, n):
     return total
 
 
+def com_pressa(apr):
+    """ataques por rodada com a pressa comum, medido em partida (nucleo, 29/12): metade de (ataques + 1), para baixo no meio ataque, em dobro: o meio ataque se perde"""
+    return int(apr) + 1
+
+
 def ler(d):
     """o que interessa de uma arma de longe ou municao; None se nao for"""
     if d[:4] != b"ITM " or len(d) < 0x72:
         return None
     flags, cat = struct.unpack_from("<IH", d, 0x18)
     enc, o, n, oe, ini, q = struct.unpack_from("<IIHIHH", d, 0x60)
-    x = {"cat": cat, "pericia": d[0x31], "enc": enc, "larga": bool(flags & 4), "magica": bool(flags & 0x40) or enc > 0, "base": None, "mais": 0, "hit": 0, "dano": 0, "tiros": []}
+    x = {"cat": cat, "pericia": d[0x31], "enc": enc, "larga": bool(flags & 4), "magica": bool(flags & 0x40) or enc > 0, "base": None, "mais": 0, "treinado": False, "hit": 0, "dano": 0, "tiros": []}
     for i in range(ini, ini + q):  # o que vale so de estar na mao
         p = oe + 0x30 * i
         op, = struct.unpack_from("<H", d, p)
         p1, p2 = struct.unpack_from("<iI", d, p + 4)
         if op == 1 and p2 == 1:
             x["base"] = ATAQUES.get(p1, p1)
+        elif op == 177 and (v := TREINO.get(res(d[p + 0x14:p + 0x1C]).upper())):
+            x["base"], x["treinado"] = v, True
         elif op == 1 and p2 == 0:
             x["mais"] += ATAQUES.get(p1, 0) if p1 >= 0 else -ATAQUES.get(-p1, 0)
         elif op in (54, 278, 284) and p2 == 0:
@@ -123,7 +131,7 @@ def por_rodada(arma, tiro, muni, nivel, pontos, tabs, ca, rs, regra=frozenset(),
     treino = ataques_por_estrela(int(atk["LEVEL1" if nivel == 1 else str(nivel)]))
     if "arco" in regra and arma["cat"] == ARCO:
         treino = 0
-    if "meio" in regra and arma["cat"] == ARCO:
+    if "meio" in regra and arma["cat"] == ARCO and not arma["treinado"]:
         treino = min(treino, ARCO_MEIO[(nivel > 6) + (nivel > 12)])
     if "livro" in regra:
         treino = LIVRO.get(arma["tipo"], LIVRO["outra"])[(nivel > 6) + (nivel > 12)] if pontos > 1 else LIVRO1.get(arma["tipo"], 0)
@@ -133,6 +141,8 @@ def por_rodada(arma, tiro, muni, nivel, pontos, tabs, ca, rs, regra=frozenset(),
     if "funda" in regra and arma["tipo"] == "funda" and pontos > 1:
         treino += .5
     apr = min(5, cadencia + treino)
+    if "pressa" in regra:
+        apr = com_pressa(apr)
     fonte = muni[1] if muni else tiro
     hit = tiro["hit"] + (muni[1]["hit"] if muni else 0) + arma["hit"] + int(esp["HIT"]) + DESTREZA + mira
     dano = fonte["dado"] + tiro["bonus"] + (muni[1]["bonus"] if muni else 0) + arma["dano"] + int(esp["DAMAGE"]) + mira
@@ -285,7 +295,7 @@ def main(argv=None):
     a.add_argument("--forca", type=int, choices=FORCAS, default=18)
     a.add_argument("--arqueiro", action="store_true", help="soma a Mira do kit (vale para toda arma de longe)")
     a.add_argument("--resumo", action="store_true", help="uma linha por momento, so com 5 pontos: dano (parte do melhor; com escudo, para quem usa uma mao)")
-    a.add_argument("--regra", default="", help="simula, separado por virgula: arco = o treino nao da ataque ao arco (PHB, tabela 35); meio = o arco no meio entre o PHB e o Combat & Tactics; detonacao = fora da conta a flecha que explode (so existe para arco); livro = a tabela 35 inteira do PHB; funda = meio ataque a mais com 2 pontos; armadura = +5 da besta comum contra quem veste armadura; dado = o dano da Forca nao passa do dado cheio da arma ou municao (Combat & Tactics, o caso do dardo); miudas = o mesmo so para dardo, faca e funda; composto = arco soma a Forca ate +4; teto = arma magica com no maximo 1 ataque acima do normal do tipo")
+    a.add_argument("--regra", default="", help="simula, separado por virgula: arco = o treino nao da ataque ao arco (PHB, tabela 35); meio = o arco no meio entre o PHB e o Combat & Tactics; detonacao = fora da conta a flecha que explode (so existe para arco); livro = a tabela 35 inteira do PHB; funda = meio ataque a mais com 2 pontos; armadura = +5 da besta comum contra quem veste armadura; dado = o dano da Forca nao passa do dado cheio da arma ou municao (Combat & Tactics, o caso do dardo); miudas = o mesmo so para dardo, faca e funda; composto = arco soma a Forca ate +4; teto = arma magica com no maximo 1 ataque acima do normal do tipo; pressa = todos com a pressa comum")
     a.add_argument("--limite", type=float, default=0.25)
     a.add_argument("--md")
     a.add_argument("--lista", help="as 8 melhores duplas de um tipo em cada momento")

@@ -1,0 +1,48 @@
+"""a vigia que nao pisca (P342), sem jogo"""
+import struct
+
+import provar_vigia as v
+
+
+def ficha(*efs):
+    b = bytearray(0x2D4)
+    struct.pack_into("<II", b, 0x2C4, len(b), len(efs))
+    for op, p1, fonte in efs:
+        e = bytearray(264)
+        struct.pack_into("<I", e, 8, op)
+        struct.pack_into("<i", e, 0x14, p1)
+        e[0x8C:0x94] = fonte.encode().ljust(8, b"\0")
+        b += e
+    return bytes(b)
+
+
+def test_conta_o_bonus_e_ve_quem_repete():
+    assert v.dano(ficha((286, 1, "UVW1"), (286, 1, "UVW2"), (286, 1, "OUTRO"))) == (2, 1)
+    assert v.dano(ficha((286, 1, "UVW1"), (286, 1, "UVW1"))) == (2, 2)
+    assert v.dano(ficha()) == (0, 0) and v.meio(ficha((1, 7, "UVWA"))) == (1, 1)
+
+
+def test_julgar_separa_falta_sobra_e_acumulo():
+    assert v.julgar(3, [(3, 1)] * 10) == (0, 0, 0)
+    assert v.julgar(3, [(3, 1), (0, 0), (4, 2)]) == (1, 1, 1)
+    assert v.julgar(0, [(0, 0)] * 3) == (0, 0, 0)
+
+
+def test_o_vigia_novo_so_pergunta():
+    itm = bytearray(114 + 56)
+    struct.pack_into("<IHIHH", itm, 0x64, 114, 1, 170, 0, 0)
+    ler = lambda n, x: b"2DA V1.0\n0xffff\n STAT VALUE RELATION\n0_A 1 1 1\n" if x == "2da" else bytes(itm)  # noqa: E731
+    v.w.m.so_guerreiros, v.w.m.arco, guarda = (lambda b, n: (b, b"")), (lambda b, n: b), (v.w.m.so_guerreiros, v.w.m.arco)
+    try:
+        out = v.arquivos(ler, lambda *a, **k: b"", lambda efs: bytes(0x72 + 40))
+    finally:
+        v.w.m.so_guerreiros, v.w.m.arco = guarda
+    ops = lambda n: [(struct.unpack_from("<H", out[n], z)[0], out[n][z + 20:z + 28].rstrip(b"\0").decode()) for z in range(0x72 + 40, len(out[n]), 48)]  # noqa: E731
+    for n in ("uvwvd.spl", "uvwvq.spl", "uvwvf.spl"):
+        assert {op for op, _ in ops(n)} == {326}
+    assert ops("uvw2.spl") == [(321, "UVW2"), (286, ""), (326, "UVW3")]  # a excepcional so depois de "Forca 18 ou mais"
+    assert "UVWX" not in [r for _, r in ops("uvwvd.spl")] and ("UVWX" in [r for _, r in ops("uvwvq.spl")])
+
+
+def test_cenas_cabem_nas_vagas():
+    assert max(map(len, v.CENAS.values())) <= min(len(v.m.LUGARES), len(v.w.NOMES) + 1)

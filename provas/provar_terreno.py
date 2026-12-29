@@ -21,6 +21,8 @@ from provar_menu_duplo import heroi
 KITS = {"RANGER": (None, "clabrn01"), "FERALAN": (0x4007, "clabrn02"), "STALKER": (0x4008, "clabrn03"), "BEASTMASTER": (0x4009, "clabrn04")}
 NOME_IDS = {"FERALAN": "FERALAN", "STALKER": "STALKER", "BEASTMASTER": "BEASTMASTER"}
 BONUS = {"STALKER": 20, "BEASTMASTER": 15}
+MENOS = {"RANGER": 0, "FERALAN": 0, "STALKER": 10, "BEASTMASTER": 7}
+FIXO = (5, 10)  # o que a pessoa da prova soma por conta propria
 RUA, CASA, MASMORRA, FLORESTA, CAMPO = ("BG0700", (222, 522)), ("BG0110", (1265, 674)), ("BG5201", (2256, 1673)), ("BG1900", (1465, 669)), ("BG2600", None)
 # (lugar, o que ganha ao chegar, quanto sobre o cheio: None = metade)
 PARADAS = {8: ((CAMPO, "", 0), (RUA, "", None), ((RUA[0], None), "cidade", 10), (CASA, "", 10), (MASMORRA, "", None), ((MASMORRA[0], None), "subterraneo", 10), (FLORESTA, "", 0), ((FLORESTA[0], None), "tres", 10)),
@@ -84,11 +86,17 @@ def fases(E, kit, nivel, b):
     return out + [(1200, E("SaveGame(1)")), (900, "uvLog('salvo2.')"), (1500, "uvLog('fim')")]
 
 
-def quer(cheio, mais):
-    return cheio // 2 if mais is None else cheio + mais
+def ler_log(linhas):
+    """{(parada, leitura): (esconder-se, silencio)}: em patrulheiro o numero do motor ja traz o bonus do kit; o MTPBONUS nao se soma (29/12)"""
+    return {(int(a), int(b)): (int(c), int(e)) for x in linhas for a, b, c, e in f.re.findall(r"^le (\d+) (\d) (-?\d+) (-?\d+) ", x)}
 
 
-def julgar(lidos, nivel, cheio):
+def quer(cheio, mais, kit="RANGER"):
+    """a metade tira 40 dos 80 da ficha e a metade do bonus do kit; o bonus fixo da pessoa (5 e 10 nesta) o motor nao corta"""
+    return cheio - f.CHEIO // 2 - MENOS[kit] if mais is None else cheio + mais
+
+
+def julgar(lidos, nivel, cheio, kit="RANGER"):
     """([erros], [sem prova]). A primeira leitura de cada parada nao vale: a aura pode nao ter passado"""
     paradas, ultima = PARADAS[nivel], len(f.ESPERAS) - 1
     falta = [f"parada {k + 1} ({x[0][0]}): sem leitura {n + 1}" for k, x in enumerate(paradas) for n in range(len(f.ESPERAS)) if (k, n) not in lidos]
@@ -96,8 +104,8 @@ def julgar(lidos, nivel, cheio):
         return [], falta
     if not cheio or min(cheio) < f.CHEIO // 2:
         return [], [f"o valor cheio saiu {cheio}: nao ha com que comparar"]
-    return [f"parada {k + 1} ({x[0][0]}{', ' + x[1] if x[1] else ''}), leitura {n + 1}: {lidos[k, n]}, esperava {tuple(quer(c, x[2]) for c in cheio)}"
-            for k, x in enumerate(paradas) for n in range(1, ultima + 1) if any(abs(a - quer(c, x[2])) > 1 for a, c in zip(lidos[k, n], cheio))], []
+    return [f"parada {k + 1} ({x[0][0]}{', ' + x[1] if x[1] else ''}), leitura {n + 1}: {lidos[k, n]}, esperava {tuple(quer(c, x[2], kit) for c in cheio)}"
+            for k, x in enumerate(paradas) for n in range(1, ultima + 1) if any(abs(a - quer(c, x[2], kit)) > 1 for a, c in zip(lidos[k, n], cheio))], []
 
 
 def julgar_ficha(antes, depois, nivel, b):
@@ -169,10 +177,10 @@ def main(argv=None):
             passos = {x: "log:UVREF.salvo1[.] saves:s1,0 " + " ".join(f"log:UVREF.le.{k}.{len(f.ESPERAS) - 1}" for k in range(len(PARADAS[n]))) + " log:UVREF.salvo2[.] saves:s2,0 log:UVREF.fim" for n, x in nome.items()}
             todas = d.p.rodar(a.copia, a.destino, {x: fases(d.E, kit, n, b) for n, x in nome.items()}, passos, base=base, juntos=2)  # os dois niveis ao mesmo tempo
             for nivel, x in nome.items():
-                lidos = f.ler_log(todas[x])
+                lidos = ler_log(todas[x])
                 cheio = lidos.get((0, len(f.ESPERAS) - 1)) if nivel == 8 else cheio
-                erros, falta = julgar(lidos, nivel, cheio)
-                if nivel == 8 and cheio and any(y != f.CHEIO + BONUS.get(kit, 0) for y in cheio):
+                erros, falta = julgar(lidos, nivel, cheio, kit)
+                if nivel == 8 and cheio and any(y != f.CHEIO + z + BONUS.get(kit, 0) for y, z in zip(cheio, FIXO)):
                     falta.append(f"cheio {cheio}: o bonus do kit ({BONUS.get(kit, 0)}) nao entrou ou veio outro")
                 horas = {struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0]: s for s in (a.destino / x).glob("s*/000000001-*")}
                 fichas = [heroi(d.v.gam_de(horas[h]).read_bytes()) for h in sorted(horas)]

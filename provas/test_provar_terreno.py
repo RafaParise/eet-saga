@@ -18,12 +18,17 @@ def test_bases():
 
 
 def test_conta_por_parada():
-    assert m.julgar(lidos([100, 50, 110, 110, 50, 110, 100, 110]), 8, (100, 100)) == ([], [])
-    assert m.julgar(lidos([95, 48, 105, 105, 48, 105, 95, 105]), 8, (95, 95)) == ([], [])  # arredonda para cima
-    assert m.julgar(lidos([100, 60, 110, 110, 60, 110, 100, 110]), 8, (100, 100))[0]  # o bonus do kit escapou da metade
-    assert m.julgar(lidos([100, 50, 100, 110, 50, 110, 100, 110]), 8, (100, 100))[0]  # a escolha nao somou
+    assert m.julgar(lidos([85, 45, 95, 95, 45, 95, 85, 95]), 8, (85, 85)) == ([], [])
+    assert m.julgar(lidos([105, 55, 115, 115, 55, 115, 105, 115]), 8, (105, 105), "STALKER") == ([], [])
+    assert m.julgar(lidos([105, 65, 115, 115, 65, 115, 105, 115]), 8, (105, 105), "STALKER")[0]  # o bonus do kit escapou da metade
+    assert m.julgar(lidos([85, 45, 95, 95, 55, 95, 85, 95]), 8, (85, 85))[0]  # o +10 que ficava na masmorra (leva 7)
+    assert m.julgar(lidos([85, 45, 85, 95, 45, 95, 85, 95]), 8, (85, 85))[0]  # a escolha nao somou
     assert m.julgar(lidos([100] * 5), 18, (80, 80)) == ([], []) and m.julgar(lidos([90] * 5), 18, (80, 80))[0]
     assert m.julgar({}, 8, (80, 80))[1] and m.julgar(lidos([80] * 5), 18, None)[1]
+
+
+def test_o_bonus_do_kit_nao_soma_duas_vezes():
+    assert m.ler_log(["le 0 2 105 110 20 20 ."]) == {(0, 2): (105, 110)}
 
 
 def test_tabela():

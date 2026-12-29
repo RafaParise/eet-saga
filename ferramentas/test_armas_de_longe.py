@@ -77,6 +77,20 @@ class Provas(unittest.TestCase):
         self.assertAlmostEqual(self.conta(self.arco, regra=("meio",)) / self.conta(self.arco), 3 / 3.5)
         self.assertEqual(self.conta(self.arco, 7, 1, ("meio",)), self.conta(self.arco, 7, 1))  # nunca da mais do que hoje
 
+    def test_treino_do_guerreiro_no_arco(self):
+        """componente 2270: o 177 com UVARCP faz o arco partir de 1 1/2, e a regra "meio" nao corta de novo"""
+        d = bytearray(item(A.ARCO, 104, [(4, 0, 0, 6, 0, 4, 0)], [(1, 2, 1, 0, 0, 0), (177, 2, 5, 0, 0, 0)]))
+        d[-0x30 + 0x14:-0x30 + 0x1C] = b"UVARCP\0\0"
+        x = A.ler(bytes(d))
+        x["tipo"] = "arco longo"
+        self.assertEqual((x["base"], x["treinado"]), (1.5, True))
+        self.assertAlmostEqual(self.conta(x) / self.conta(self.arco), 3 / 3.5)
+        self.assertEqual(self.conta(x, regra=("meio",)), self.conta(x))
+
+    def test_pressa_como_em_partida(self):
+        self.assertEqual([A.com_pressa(a) for a in (2.5, 3, 3.5, 4)], [3, 4, 4, 5])  # besta, arco de 2, arco de antes, arco de 3
+        self.assertAlmostEqual(self.conta(self.arco, regra=("pressa",)) / self.conta(self.arco), 4 / 3.5)
+
     def test_teto_da_cadencia_magica(self):
         veloz = self.arma(A.ARCO, 104, [(4, 0, 0, 6, 0, 4, 0)], [(1, 4, 1, 0, 0, 0)])
         self.assertAlmostEqual(self.conta(veloz, regra=("teto", "arco")) / self.conta(self.arco, regra=("arco",)), 3 / 2)

@@ -20,6 +20,7 @@ Area = namedtuple("Area", "projetil hostil efs")
 Arma = namedtuple("Arma", "base encanto dado golpe mao so nome soma", defaults=(None, (), (), False, None, None))
 # bicho feito de outro do jogo ("@nome" = o que o .eff chama): vida, niveis a mais, armadura melhor, acerto, dano, ataques e atributos
 Bicho = namedtuple("Bicho", "base nome vida niveis ca acerto dano ataques forca destreza arma servo", defaults=(None, 0, 0, 0, 0, 0, 0, 0, 0, None, False))  # servo: com o roteiro de quem e chamado, no lugar do de inimigo; "parado" = sem roteiro, sem fala e so com a arma dada
+Tardio = namedtuple("Tardio", "de")  # de() = a lista de um feitico que tambem cita quem o cita: o nome entra no fim da montagem
 Escolha = namedtuple("Escolha", "opcoes")  # outra janela de escolha, aberta por uma opcao: ((titulo, forma), ...); fazer fora do lambda, para ser sempre a mesma
 Copia = namedtuple("Copia", "magia")  # a magia do jogo como poder nato, com o nome e a descricao dela
 Eff = namedtuple("Eff", "op p1 p2 esp p3 p4")  # efeito V2 inteiro, para o que so ele diz (o 345 por tipo de arma); entra pelo 177
@@ -756,10 +757,12 @@ TERRENOS = (("Cidade", 231), ("Subterrâneo", 232), ("Mata e campo", 233))
 
 
 def terreno(kit, do_kit):
-    """do_kit: o que o kit soma na furtividade (275 e 59) mora noutro campo, e a metade em porcento nao o alcanca: metade dele sai a parte (nucleo, 29/12: 60 no lugar de 50)"""
-    perda = [ef(321, res="*", dur=0), ef(275, 50, 2), ef(59, 50, 2), *([ef(275, -do_kit), ef(59, -do_kit)] if do_kit else [])]
+    """do_kit: o que o kit soma na furtividade (275 e 59) mora noutro campo, e a metade em porcento nao o alcanca: metade dele sai a parte (nucleo, 29/12: 60 no lugar de 50).
+    A perda e o ganho tiram um ao outro: na masmorra o ganho posto na mesma volta entra depois da limpeza, e o +10 da cidade ficava (nucleo, em partida, 29/12: 55 no lugar de 45; com isto, 12 de 12)"""
+    perda = [ef(321, res="*", dur=0), ef(321, res=Tardio(lambda: ganho), dur=0), ef(321, res=Tardio(lambda: dobro), dur=0), ef(275, 50, 2), ef(59, 50, 2), *([ef(275, -do_kit), ef(59, -do_kit)] if do_kit else [])]
     mais = [ef(275, 10, 0, RODADA + 1), ef(59, 10, 0, RODADA + 1), ef(190, 1, 0, RODADA + 1)]
-    ganho = [ef(321, res="*", dur=0), *mais, ef(326, 17, "NIVEL>n", 0, [ef(321, res="*", dur=0), *mais])]
+    dobro = [ef(321, res="*", dur=0), *mais]
+    ganho = [ef(321, res="*", dur=0), ef(321, res=perda, dur=0), *mais, ef(326, 17, "NIVEL>n", 0, dobro)]
     limpa = [ef(321, res=perda, dur=0), ef(321, res=ganho, dur=0)]
     paga = lambda e: [*limpa, ef(326, e, "SPLSTATE!=n", 0, perda), ef(326, e, "SPLSTATE=n", 0, ganho)]  # noqa: E731
     cidade, masmorra, mata = (x for _, x in TERRENOS)

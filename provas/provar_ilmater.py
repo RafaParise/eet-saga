@@ -128,7 +128,7 @@ def julgar_raio(nivel, quem, cheia, saves, raio):
     if len(saves) < 2 or None in saves:
         return [], ["faltam saves ou a vitima sumiu"], ""
     perdas = [cheia - t.vida(f) for f in saves]
-    meus = [{e[0] for e in t.efeitos(f) if e[5].startswith(raio)} for f in saves]
+    meus = [{e[0] for e in t.efeitos(f) if e[5].startswith(raio) and e[0] != 324} for f in saves]  # 324 = a imunidade que poupa morto-vivo e golem
     viu = f"perdeu {perdas}"
     if quem in ("morto-vivo", "golem", "resiste"):
         return ([f"{quem} nao devia sentir nada: {viu}, efeitos {sorted(set().union(*meus))}"] if any(perdas) or any(meus) else []), [], viu

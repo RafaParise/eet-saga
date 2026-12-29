@@ -67,6 +67,7 @@ class Montagem:
     def __init__(self, l):
         self.l, self.spl, self.menus, self.nomes, self.areas, self.linhas = l, {}, {}, {}, set(), {}
         self.vivas = []
+        self.tardios = {}  # id da lista: (marca, lista, base)
         self.portas = {}  # {feitico que so pergunta quem e: o que ele entrega}
         self.refs = {}  # {opcao: a magia que empresta nome e descricao}
         self.copias = {}  # {feitico: a magia do jogo de que ele e copia}
@@ -146,6 +147,9 @@ class Montagem:
                 self.feitos[r] = self.livre(base)
                 self.copia(self.feitos[r], base, r.magia, self.atual)
             return self.feitos[r]
+        if isinstance(r, pl.Tardio):
+            x = r.de()
+            return self.tardios.setdefault(id(x), (f"\1{len(self.tardios):07}", x, base))[0]
         if isinstance(r, pl.Escolha):
             return self.escolha(r, base)
         if isinstance(r, pl.Arma):
@@ -645,6 +649,13 @@ def montar(l):
     for p in pl.PODERES:
         conta[p.kit] = conta.get(p.kit, 0) + 1
         m.poder(conta[p.kit], p)
+    for marca, x, base in list(m.tardios.values()):
+        antes = len(m.spl)
+        nome = m.sub(x, base)
+        if len(m.spl) != antes:
+            raise ValueError(f"{base}: feitico citado que ninguem lanca")
+        for n, (b, dono) in m.spl.items():
+            m.spl[n] = (b.replace(marca.encode(), nome.upper().encode().ljust(8, b"\0")), dono)
     recrutas(m, l)
     for n, de in m.refs.items():
         b = bytearray(m.spl[n][0])

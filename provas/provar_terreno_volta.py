@@ -20,7 +20,7 @@ from provar_menu_duplo import heroi
 
 ESCOLHA = {"cidade": "A", "subterraneo": "B", "natureza": "C"}
 CAMINHO = ((p.RUA, "cidade"), (p.MASMORRA, "subterraneo"), (p.RUA, "cidade"), (p.FLORESTA, "natureza"), (p.MASMORRA, "subterraneo"))
-MENOS = {"RANGER": 0, "FERALAN": 0, "STALKER": 10, "BEASTMASTER": 7}  # a metade do bonus do kit, arredondada a favor de quem joga
+MENOS = p.MENOS  # a metade do bonus do kit, arredondada a favor de quem joga
 GANHO, SEGUNDOS = 10, 12
 LER = "uvLog('ve {} {} '" + "".join(f"..Infinity_GetScriptVarInt('{g}')..' '" for g in f.LIDOS) + "..'.')"
 

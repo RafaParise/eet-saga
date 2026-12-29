@@ -319,6 +319,24 @@ def test_furtividade_pela_metade_fora_da_mata_e_o_terreno_predileto():
 
 
 @PRECISA
+def test_a_perda_e_o_ganho_do_terreno_se_tiram():
+    """nucleo, em partida, 29/12: o ganho entrava depois da limpeza da aura e o +10 da cidade ficava na masmorra"""
+    m = c.montar(Leitor(COPIA))
+    assert not any(b"\x01" + b"%07d" % i in b for b, _ in m.spl.values() for i in range(len(m.tardios)))  # nenhuma marca por trocar
+    for kit in ("RANGER", "FERALAN", "STALKER", "BEASTMASTER"):
+        k = c.CODIGO[kit].lower()
+        efs = {n: [(int.from_bytes(e[:2], "little"), int.from_bytes(e[4:8], "little", signed=True), int.from_bytes(e[8:12], "little"), e[20:28].rstrip(b"\0").decode().lower()) for e in c.so_efeitos(b)] for n, (b, base) in m.spl.items() if base[2:4] == k}
+        perda, = (n for n, es in efs.items() if (275, 50, 2, "") in es)
+        bonus = {n for n, es in efs.items() if (275, 10, 0, "") in es}
+        ganho, = (n for n in bonus if any(x[0] == 326 for x in efs[n]))
+        assert len(bonus) == 2 and {x[3] for x in efs[perda] if x[0] == 321} == {perda, *bonus}
+        assert {x[3] for x in efs[ganho] if x[0] == 321} == {ganho, perda}
+        for n, tira in ((perda, bonus), (ganho, {perda})):  # o que sobrou da volta sai, venha na ordem que vier
+            onde = [i for i, x in enumerate(efs[n]) if x[0] == 321 and x[3] in tira]
+            assert max(onde) < min(i for i, x in enumerate(efs[n]) if x[0] != 321)
+
+
+@PRECISA
 def test_ilmater_cobra_e_paga():
     """sem armadura (2), escudo (12) e expulsar (botao 6) em todo nivel; a armadura natural pela tabela do voto; o raio com tres salvaguardas e nada que passe dano a quem lanca"""
     m = c.montar(Leitor(COPIA))

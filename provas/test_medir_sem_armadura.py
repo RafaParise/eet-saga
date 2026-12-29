@@ -55,3 +55,9 @@ def test_media_do_dado():
     b[0x80 + 0x18], b[0x80 + 0x16] = 2, 6
     struct.pack_into("<h", b, 0x80 + 0x1A, 1)
     assert z.media(b) == 8
+
+
+def test_arma_firme_so_muda_a_marca():
+    b = bytes(range(256))
+    c = z.firme(b)
+    assert c[0x18] == b[0x18] | 0x40 and c[:0x18] + c[0x19:] == b[:0x18] + b[0x19:]
