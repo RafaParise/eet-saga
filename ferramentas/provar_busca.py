@@ -23,7 +23,8 @@ import provar_volta as v  # noqa: E402
 
 E = pn.E
 MECANICAS, MAGICAS = ("arrowtrap", "crushtrap2"), ("firetrap",)
-ONDE = "4170.2060"  # firetrap a 200, arrowtrap a 270, crushtrap2 a 400
+# a busca do motor alcanca metade da visao (14 x 16 = 224 pontos), lido no CheckModal em 29/12: a prova visita as tres, uma por uma, num ponto pisavel ao lado e fora de todas
+ONDE = ("4017.2127", "4216.1916", "4560.2167")  # firetrap, arrowtrap, crushtrap2
 QUEM = {"ladrao": (4, {*MECANICAS, *MAGICAS}), "monge": (20, set(MECANICAS)), "xama": (21, set(MAGICAS))}
 
 
@@ -37,8 +38,9 @@ def fases():
     mata = " ".join([E("Kill(NearestEnemyOf(Player1))"), E('ActionOverride("uvt0",Kill(NearestEnemyOf(Myself)))')] * 10)
     longe = " ".join([E("Kill(NearestEnemyOf(Player1))")] * 10)  # so o Player1 mata: ordem ao uvt0 desligaria a busca
     imune = " ".join(E(f'ActionOverride({q},ApplySpellRES("{d.MINIMA}",Myself))') for q in ("Player1", '"uvt0"'))
-    return [(800, "uvLog('comeca')"), (1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (1500, imune), (12000, f"game:SelectAll() uvC:MoveToArea('{d.AREA}')"), (2000, mata), (2000, E(f'ActionOverride("uvt0",JumpToPoint([{ONDE}]))') + " " + E(f"MoveViewPoint([{ONDE}],INSTANT)")),
-            (2000, mata), (3500, E("SaveGame(1)")), (4000, E('ActionOverride("uvt0",FindTraps())')), *[(5000, longe)] * 9, (3000, "uvLog('meio')"), (3500, E("SaveGame(2)")), (500, "uvLog('fim')")]
+    return [(800, "uvLog('comeca')"), (1500, "if not uvC then uvC = C or CLUAConsole:new() end"), (1500, imune), (12000, f"game:SelectAll() uvC:MoveToArea('{d.AREA}')"), (2000, mata), (2000, mata), (3500, E("SaveGame(1)")),
+            *[x for o in ONDE for x in ((2000, E(f'ActionOverride("uvt0",JumpToPoint([{o}]))') + " " + E(f"MoveViewPoint([{o}],INSTANT)")), (1500, E('ActionOverride("uvt0",FindTraps())')), *[(5000, longe)] * 4)],
+            (3000, "uvLog('meio')"), (3500, E("SaveGame(2)")), (500, "uvLog('fim')")]
 
 
 def comparar(vistas):
@@ -92,7 +94,7 @@ def main(argv=None):
             sys.exit("outra prova esta com a copia")
         vida.write_bytes(d.magia(208, 1))
         try:
-            res = p.rodar(a.copia, a.destino, {q: fases() for q in QUEM}, {q: "log:UVREF.meio log:UVREF.meio log:UVREF.meio foto:busca log:UVREF.fim saves:s0,0" for q in QUEM}, base=bases, juntos=1)
+            res = p.rodar(a.copia, a.destino, {q: fases() for q in QUEM}, {q: "log:UVREF.comeca log:UVREF.meio log:UVREF.meio log:UVREF.meio log:UVREF.meio log:UVREF.meio foto:busca log:UVREF.fim saves:s0,0" for q in QUEM}, base=bases, juntos=1)
         finally:
             vida.unlink(missing_ok=True)
         for quem, linhas in res.items():

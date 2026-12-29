@@ -7,7 +7,7 @@ manda esconder quem nao esta escondido e manda dois deles andar enquanto escondi
   uvt2 Silencio 30 e Esconder-se 80, parado     uvt3 o mesmo, andando      uvt4 os dois em 30: o CONTROLE, que tem de sair diferente dos outros
 Conta a parte o ato de esconder e a conferencia de quem ja esta escondido. O desfecho e o modo na jogada SEGUINTE da pessoa, comparado com a conta de cada dado.
   --regra motor (o de fabrica): (Silencio + Esconder-se) / 2, menos a claridade
-  --regra livro (com a biblioteca pericias.so da EET): no ato e parado, Esconder-se menos a claridade; andando, Silencio, sem claridade
+  --regra livro (com a biblioteca pericias.so da EET, que a prova liga): no ato e parado, Esconder-se menos a claridade; andando, Silencio, sem claridade
 Uso: python3 provar_furtividade.py COPIA DESTINO [--regra motor|livro] [--quantas 200] [--segundos 900] [--quadros 120] [--so-comparar]
 Saida 0 = como a regra; 1 = o motor fez outra coisa; 2 = falta prova.
 """
@@ -46,9 +46,17 @@ def chance(j, anda, regra):
     """o numero contra o qual o d100 joga"""
     if regra == "motor":
         return (j["silencio"] + j["sombras"]) // 2 * (100 - j["claridade"]) // 100
-    if j["tipo"] == "confere" and anda:
-        return j["silencio"]
-    return j["sombras"] * (100 - j["claridade"]) // 100
+    return j["sombras"] * (100 - j["claridade"]) // 100  # a pericias.so poe nas duas pericias a que vale naquela hora, e claridade 0 para quem andou
+
+
+def ficha_errada(js, silencio, sombras, regra):
+    """[(Silencio, Esconder-se, sorte)] que nao sao os do caso. Na regra do livro as duas leem o valor em uso: Esconder-se no ato e em quem esta parado, Silencio em quem andou (claridade 0)"""
+    certo = (lambda j: (silencio, sombras, 0)) if regra == "motor" else lambda j: (silencio, silencio, 0) if andou(j) else (sombras, sombras, 0)
+    return sorted({z for j in js for z in [(j["silencio"], j["sombras"], j["sorte"])] if z != certo(j)})
+
+
+def andou(j):
+    return j["tipo"] == "confere" and j["claridade"] == 0
 
 
 def medir(js, anda, regra):
@@ -62,7 +70,7 @@ def medir(js, anda, regra):
         out[tipo] = {"n": n, "passou": sum(passou), "taxa": 100 * sum(passou) / n if n else 0, "esperada": sum(min(max(c, 0), 99) for c in certas) / n if n else 0,
                      "fora_da_conta": sum(p != (a["dado"] < 100 and c >= a["dado"]) for (a, _), c, p in zip(pares, certas, passou)),
                      "claridade": (min(a["claridade"] for a, _ in pares), max(a["claridade"] for a, _ in pares)) if n else (0, 0),
-                     "mexeu": sum((a["x"], a["y"]) != (b["x"], b["y"]) for a, b in zip(js, js[1:]) if b["tipo"] == tipo and (tipo == "ato" or b["modo"] == 3))}
+                     "mexeu": sum(andou(a) for a, _ in pares) if regra == "livro" and tipo == "confere" else sum((a["x"], a["y"]) != (b["x"], b["y"]) for a, b in zip(js, js[1:]) if b["tipo"] == tipo and (tipo == "ato" or b["modo"] == 3))}
     return out
 
 
@@ -85,9 +93,9 @@ def julgar(texto, regra, quantas):
     for nome, (silencio, sombras, anda) in CASOS.items():
         js = gente.get(nome, [])
         quem = f"{nome} Silencio {silencio}, Esconder-se {sombras}, {'andando' if anda else 'parado'}"
-        errado = {(j["silencio"], j["sombras"], j["sorte"]) for j in js} - {(silencio, sombras, 0)}
+        errado = ficha_errada(js, silencio, sombras, regra)
         if errado or not js:
-            yield None, f"{quem}: ficha com {sorted(errado)[:3]} (Silencio, Esconder-se, sorte)" if js else f"{quem}: nenhum dado"
+            yield False if js and regra == "livro" else None, f"{quem}: ficha com {errado[:3]} (Silencio, Esconder-se, sorte)" if js else f"{quem}: nenhum dado"  # no livro, valor errado e a biblioteca fora da regra
             continue
         for tipo, m in medir(js, anda, regra).items():
             taxas[nome, tipo] = m
@@ -164,7 +172,7 @@ def vigia(log, fim, parado=90, passo=10):
             return
 
 
-def jogar(copia, destino, segundos, quadros):
+def jogar(copia, destino, segundos, quadros, com_pericias=False):
     import provar_talentos_dados as d
     import provas_da_final
     import convidados
@@ -185,6 +193,11 @@ def jogar(copia, destino, segundos, quadros):
     log = destino / "dados.txt"
     log.unlink(missing_ok=True)
     amb = provas_da_final.ambiente(copia)
+    if com_pericias and "pericias.so" not in amb.get("UVABRIU_SO", ""):  # copia sem o 2150: liga a biblioteca a mao
+        import pericias
+        if not pericias.compilar():
+            sys.exit("sem a pericias.so")
+        amb["UVABRIU_SO"] = " ".join(x for x in (amb.get("UVABRIU_SO"), str(pericias.SO)) if x)
     os.environ.update(UVFURTO_LOG=str(log), UVABRIU_SO=" ".join(x for x in (amb.get("UVABRIU_SO"), str(biblioteca(convidados))) if x))
     E = d.E
     # o nome de roteiro dela e imoen2, em todas as fichas. Sem tirar a Imoen de Candlekeep, ela puxa conversa e o relogio do jogo para (29/12, 01h38: 784 passos em 90 s)
@@ -216,7 +229,7 @@ def main(argv=None):
     a.add_argument("--so-comparar", action="store_true")
     a = a.parse_args(argv)
     if not a.so_comparar:
-        jogar(a.copia.resolve(), a.destino.resolve(), a.segundos, a.quadros)
+        jogar(a.copia.resolve(), a.destino.resolve(), a.segundos, a.quadros, a.regra == "livro")
     log = a.destino / "dados.txt"
     texto = log.read_text(errors="replace") if log.is_file() else ""
     r = [j["relogio"] for js in ler(texto)[0].values() for j in js]

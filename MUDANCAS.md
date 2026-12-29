@@ -4,6 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P322: a vida por nível do clérigo e do discípulo de dragão entra uma vez so (a partida mostrou 374 de vida no nível 30)
+- P319, P322: segredos mágicos do bardo e os três feitiços do paladino de Mystra (escolha por círculo, lista do jogo); testes escrevem no disco, não na memória
+- Provar_yoshimo_ao_mau.py: o herói mau recebe o que Yoshimo deixou (2180); falta a partida
+- P319, P322: setima fornada do 2190 (dissipar ilusão, servos mortos, golpe que enfraquece, canção do escaldo, campeão sagrado, quasit, lâmina de Helm); teste copia o que o gerador le
+- P332: a entrada do Trono com herói mau e reputação 1 também em 0
+- Provar_busca: a pessoa visita cada armadilha (o motor so busca a 224 pontos)
+- P319: quem entra na equipe ja no nível recebe os poderes dos níveis passados (um feitiço e cinco blocos no roteiro da campanha); teste le os bytes das 60 classes em 4 níveis
 - Prova do esconder-se com inimigo olhando (P319)
 - P319: assassino do 13 e patrulheiro do 17 se escondem com inimigo olhando (pericias.so, pela tabela uvavista.txt do 2190); falta partida
 - P319, P322: sexta fornada do 2190 (fúria que não cai, golpe de mestre, predileto, rajada, misericordias e outros)

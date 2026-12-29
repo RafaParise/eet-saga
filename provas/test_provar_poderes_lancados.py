@@ -142,3 +142,19 @@ def test_sem_repetir():
     cs = [caso(j, s, nivel=1, alvo="a", area=False, pre=(), proj=1, duvida=[]) for s in ("uvaa01", "uvbb01", "uvcc01")]
     fica, saiu = t.sem_repetir(cs)
     assert [c["spl"] for c in fica] == ["uvaa01", "uvcc01"] and saiu == 1
+
+
+def cheia(f, n):
+    b = bytearray(f)
+    struct.pack_into("<h", b, 0x26, n)
+    return bytes(b)
+
+
+def test_vida_com_prazo_nao_mata():
+    com, sem = (18, 200, 2, 4096, 99, "UVPI02"), ()
+    ida = [{"b": cheia(cre(80, com), 80)}, {"b": cheia(cre(3, com), 80)}]
+    fim = lambda f: ida + [{"b": f}] * 2  # noqa: E731
+    assert t.julgar_vida("b", 40, fim(cheia(cre(1, *sem), 40)))[0] is True
+    assert t.julgar_vida("b", 40, fim(None))[0] is False and t.julgar_vida("b", 40, fim(cheia(cre(-37), 40)))[1].startswith("MORREU")
+    assert t.julgar_vida("b", 40, fim(cheia(cre(1), 80)))[0] is False  # o maximo ficou dobrado
+    assert t.julgar_vida("b", 40, [{"b": cheia(cre(40), 40)}] * 4)[0] is None

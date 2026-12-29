@@ -9,7 +9,9 @@ O que se espera sai dos BYTES do feitico instalado (forma do nivel, projetil, co
   gatilho (232)          o lancador perde vida depois do save 1; se o gatilho e "ser atingido", o inimigo o ataca (revide)
   arma (111)             a arma tem de estar na ficha de quem a recebe
 Nao prova: abrir a janela do menu (214), devolver o uso (171), magia recuperada (261), remocoes (161, 321...) sem o mal posto antes. Sao ditos como "sem leitura".
+Com --vida, outra prova: os poderes de pontos de vida com prazo. Quem os recebe tem 40 de 40, perde quase tudo com eles ligados, e o prazo acaba: tem de estar vivo, e com 40 de maximo.
 Uso: python3 provar_poderes_lancados.py COPIA DESTINO [--kits BARD,MONK] [--listar] [--lotes 0,1] [--so-comparar]      ~1 min por lote
+A lista vem do gerador da EET: com ele em obra, congelar a versao da copia (git archive) e apontar EET_FERRAMENTAS para ela, na partida e na comparacao.
 Saida 0 = tudo como o feitico diz; 1 = diferenca; 2 = falta prova.
 """
 import argparse
@@ -23,7 +25,7 @@ NIVEL_C, VIDA, CHEIA = 5, 300, 900
 POR_LOTE, POR_LOTE_AREA = 28, 6
 LUGARES_AREA = ((1440, 861), (3477, 808), (4172, 2294), (1290, 2666), (3121, 2877), (2689, 1761))  # onde mora alguem na BG2600: chao livre, longe um do outro
 GOLPES, TARDE = {248, 249, 340}, {248, 249, 340, 272, 232}
-SEM_LEITURA = {2, 46, 58, 77, 79, 146, 161, 164, 171, 172, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 210, 230, 229, 177, 124}
+SEM_LEITURA = {2, 9, 337, 46, 58, 77, 79, 146, 161, 164, 171, 172, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 210, 230, 229, 177, 124}
 ANTES = {("DWARVEN_DEFENDER", "Defesa renovada"): ("Defesa sem medo", 81)}  # poder que so vale com outro ligado: (qual, o estado que ele poe)
 Efeito = collections.namedtuple("Efeito", "quem op p1 p2 dur fonte quando dado res", defaults=("",))  # quando: ja, golpe, aura, gatilho, revide; dur None = para sempre, 0 = na hora
 Pessoa = collections.namedtuple("Pessoa", "nivel geral mau aliado estados classe", defaults=(2,))
@@ -106,7 +108,7 @@ def esperado(j, spl, nivel, gente, lanca="a", alvo=None, quando="ja", direto=Fal
     cab, proj, fxs = f
     alvo = alvo or (lanca if cab in (5, 7) else "c")
     pega, area = ([alvo], False) if direto or proj <= 1 else j.quem_pega(proj, alvo)
-    out, duvida = [], []
+    out, duvida, origem = [], [], lanca
     for quem in dict.fromkeys(pega):
         for x in fxs:
             op, para, _, p1, p2, tempo, _, dur = struct.unpack_from("<HBBiiBBi", x)
@@ -115,7 +117,7 @@ def esperado(j, spl, nivel, gente, lanca="a", alvo=None, quando="ja", direto=Fal
             if para == 1 and quem != pega[0]:
                 continue  # o efeito em quem lanca vem uma vez so
             if op in (318, 324):
-                v = j.vale(p2, p1, gente[dono])
+                v = dono == origem if p2 < len(j.prot) and j.prot[p2][1].lower() == "0x100" else j.vale(p2, p1, gente[dono])  # SOURCE: menos quem lancou
                 if v is None:
                     duvida.append(f"{spl}: condicao {j.prot[p2][0] if p2 < len(j.prot) else p2}")
                 elif v:
@@ -260,7 +262,7 @@ def julgar(caso, saves):
     pode = {(e.quem, e.op) for e in quer}
     for k, g in enumerate(tem):
         for q, xs in g.items():
-            for op in sorted({x[0] for x in xs if x[5].startswith(familia)} - SEM_LEITURA - {op for qq, op in pode if qq == q}):
+            for op in sorted({x[0] for x in xs if x[5].startswith(familia)} - SEM_LEITURA - {318, 324} - {op for qq, op in pode if qq == q}):
                 erros.append(f"{q} tem o efeito {op} de {familia}, que nao era para essa pessoa (save {k + 1})")
     # o proximo golpe se gasta
     for e in quer:
@@ -375,6 +377,45 @@ def fases(E, lote):
     return out + salva(2) + [(3000, "uvLog('mais')")] + salva(3) + [(4000, "uvLog('mais')")] + salva(4) + [(400, "uvLog('fim')")]
 
 
+INTEIRA, SOBRA = 40, 3
+
+
+def de_vida(cs):
+    """[(caso, quem recebe, pontos a mais, prazo)]: um por feitico, na forma do nivel 1, de prazo menor"""
+    out = {}
+    for c in cs:
+        for e in c["quer"]:
+            if e.op == 18 and e.dur and e.quando == "ja" and (c["spl"] not in out or c["nivel"] < out[c["spl"]][0]["nivel"]):
+                quem = "b" if any(x.op == 18 and x.quem == "b" for x in c["quer"]) else e.quem
+                out[c["spl"]] = c, quem, INTEIRA * (e.p1 - 100) // 100 if e.p2 == 2 else e.p1, e.dur
+    return list(out.values())
+
+
+def fases_vida(E, lista):
+    salva = lambda k: [(700, E("SaveGame(1)")), (900, f"uvLog('salvo{k}.')"), (1500, f"uvLog('copia{k}')")]  # noqa: E731
+    n = lambda q, i: f"uvz{q}{i:02}"  # noqa: E731
+    cria = [E(f'ActionOverride(Player1,CreateCreature("{n(q, i)}",[{LUGARES_AREA[i][0] + dx}.{LUGARES_AREA[i][1]}],0))') for i in range(len(lista)) for q, dx in (("a", 0), ("b", 55))]
+    lanca = [E(f'ActionOverride("{n("a", i)}",ReallyForceSpellRES("{c["spl"]}","{n(c["alvo"], i)}"))') for i, (c, *_) in enumerate(lista)]
+    fere = [E(f'ApplyDamage("{n(q, i)}",{INTEIRA + mais - SOBRA},0)') for i, (_, q, mais, _) in enumerate(lista)]
+    return [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)')), (800, " ".join(cria)), (2000, "uvLog('criados')"), (300, " ".join(lanca)),
+            (1200, "uvLog('lancados')"), *salva(1), (300, " ".join(fere)), (700, "uvLog('feridos')"), *salva(2), (1000 * (max(x[3] for x in lista) + 4), "uvLog('acabou')"), *salva(3), *salva(4), (400, "uvLog('fim')")]
+
+
+def julgar_vida(q, mais, saves):
+    """(ok?, o que diz); saves = [{letra: ficha}] em ordem"""
+    if len(saves) < 4 or any(g.get(q) is None for g in saves[:2]):
+        return None, f"{len(saves)} saves, ou a pessoa sumiu antes da hora"
+    cheia = lambda f: struct.unpack_from("<h", f, 0x26)[0]  # noqa: E731
+    antes, ferida, fim = saves[0][q], saves[1][q], saves[3].get(q)
+    diz = f"ligado {vida(antes)} de {cheia(antes)}; ferida {vida(ferida)}; no fim " + (f"{vida(fim)} de {cheia(fim)}" if fim else "fora do save")
+    if not any(x[0] == 18 for x in efeitos(antes)):
+        return None, "o efeito nao pegou: " + diz
+    if vida(ferida) >= mais + SOBRA:
+        return None, "nao foi ferida o bastante: " + diz
+    morta = fim is None or vida(fim) <= 0 or struct.unpack_from("<I", fim, 0x20)[0] & 0x800
+    return not morta and not any(x[0] == 18 for x in efeitos(fim)) and cheia(fim) == INTEIRA, ("MORREU: " if morta else "") + diz
+
+
 PASSOS = "log:UVREF.criados foto:antes " + " ".join(f"log:UVREF.salvo{k}[.] saves:s{k},0" for k in (1, 2, 3, 4)) + " foto:depois log:UVREF.fim"
 
 
@@ -386,12 +427,47 @@ def ficha(pt, molde, nome, q, c):
     return pt.bicho(molde, nome, ficha=f, itens=itens, vida=(VIDA, CHEIA), lado=255 if q in "ce" else 4)
 
 
+def main_vida(a, d, lista):
+    lista, pior = lista[:len(LUGARES_AREA)], 0
+    if not a.so_comparar:
+        if not a.copia.name.startswith("_prova"):
+            sys.exit("so em copia _prova-*")
+        molde, over, base = d.mm.alvo(d.mm.gm.Leitor(a.copia), "a"), a.copia / "override", a.destino / "base-vida"
+        for x in (base, a.destino / "vida"):
+            d.r.shutil.rmtree(x, ignore_errors=True)
+        d.r.shutil.copytree(d.p.BASE, base)
+        gam = d.v.gam_de(base)
+        gam.write_bytes(d.mm.forte(gam.read_bytes()))
+        arq = {}
+        for i, (c, *_) in enumerate(lista):
+            for q in "ab":
+                f = bytearray(ficha(d.pt, molde, f"uvz{q}{i:02}", q, {**c, "nivel": 1, "longe": False}))
+                struct.pack_into("<HH", f, 0x24, INTEIRA, INTEIRA)
+                arq[f"uvz{q}{i:02}.cre"] = bytes(f)
+        try:
+            for n, b in arq.items():
+                (over / n).write_bytes(b)
+            for y in d.p.rodar(a.copia, a.destino, {"vida": fases_vida(d.E, lista)}, {"vida": PASSOS}, base=base, juntos=1)["vida"]:
+                if y.startswith(("ERRO", "nao")):
+                    print(y)
+        finally:
+            for n in arq:
+                (over / n).unlink(missing_ok=True)
+    saves = [{d.v.c.txt(f[0x280:0x2A0]).lower(): f for _, f in vivos} for _, _, vivos in d.r.lidos(a.destino / "vida")]
+    for i, (c, q, mais, dur) in enumerate(lista):
+        ok, diz = julgar_vida(q, mais, [{q: g.get(f"uvz{q}{i:02}")} for g in saves])
+        print({True: "ok       ", False: "ERRO     ", None: "SEM PROVA"}[ok], c["kit"], c["nome"], f"({c['spl']}, +{mais} por {dur} s):", diz)
+        pior = max(pior, {True: 0, None: 1, False: 2}[ok])
+    return (0, 2, 1)[pior]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--kits")
     ap.add_argument("--lotes")
+    ap.add_argument("--vida", action="store_true")
     ap.add_argument("--listar", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
@@ -403,6 +479,8 @@ def main(argv=None):
     l = Leitor(a.copia)
     j = Jogo(l)
     cs, fora = casos(cl, pl, l, j, a.kits and set(a.kits.split(",")))
+    if a.vida:
+        return main_vida(a, d, de_vida(cs))
     cs, iguais = sem_repetir(cs)
     ls = lotes(cs)
     quais = [int(x) for x in a.lotes.split(",")] if a.lotes else range(len(ls))

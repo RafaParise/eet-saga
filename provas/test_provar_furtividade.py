@@ -14,9 +14,14 @@ def partida(regra, n=1500, claridade=10, troca=None, parado=False, sorte=0):
         s, e = (troca or {}).get(nome, (s, e))
         modo = 0
         for k in range(n):
-            j = {"tipo": "confere" if modo == 3 else "ato", "silencio": s, "sombras": e, "claridade": claridade}
+            tipo = "confere" if modo == 3 else "ato"
+            v, w, claro = s, e, claridade
+            if regra == "livro":  # como a pericias.so: o valor da hora nas duas pericias, e sem claridade para quem andou
+                v = w = s if tipo == "confere" and anda else e
+                claro = 0 if tipo == "confere" and anda else claridade
+            j = {"tipo": tipo, "silencio": v, "sombras": w, "claridade": claro}
             dado, x = r.randint(1, 100), 1000 + (k if anda and not parado else 0)
-            linhas.append(f"{j['tipo']} {nome.upper()} {x} 600 {claridade} {s} {e} {sorte} {modo} {dado} {k}")
+            linhas.append(f"{j['tipo']} {nome.upper()} {x} 600 {claro} {v} {w} {sorte} {modo} {dado} {k}")
             modo = 3 if dado < 100 and f.chance(j, anda, regra) >= dado else 0
     return "\n".join(linhas) + "\nconfere UV"  # a ultima linha cortada pelo kill
 
@@ -28,14 +33,14 @@ def pior(texto, regra, quantas=200):
 def test_motor_e_livro_se_reconhecem_e_nao_se_confundem():
     assert pior(partida("motor"), "motor") == {True}
     assert pior(partida("livro"), "livro") == {True}
-    assert False in pior(partida("livro"), "motor")
+    assert pior(partida("livro"), "motor") - {True}  # as fichas nao batem: sem prova, nunca certo
     assert False in pior(partida("motor"), "livro")
 
 
 def test_a_chance_e_a_do_executavel():
     j = {"tipo": "ato", "silencio": 80, "sombras": 21, "claridade": 33}
     assert f.chance(j, False, "motor") == 33  # 50 * 67 / 100, sem arredondar para cima
-    assert f.chance(j | {"tipo": "confere"}, True, "livro") == 80 and f.chance(j, True, "livro") == 14
+    assert f.chance(j, True, "livro") == 14 and f.chance({"tipo": "confere", "silencio": 80, "sombras": 80, "claridade": 0}, True, "livro") == 80
 
 
 def test_sem_prova_nao_e_certo():
@@ -77,3 +82,12 @@ def test_roteiro_esconde_todos_e_anda_so_dois():
 def test_a_biblioteca_compila(tmp_path):
     if shutil.which("gcc"):
         subprocess.run(["gcc", "-O2", "-fPIC", "-shared", "-Wall", "-Wextra", "-Werror", "-o", tmp_path / "x.so", Path(f.__file__).with_name("contar_furtividade.c")], check=True)
+
+
+def test_regra_do_livro_cobra_a_pericia_de_cada_hora():
+    j = lambda tipo, v, claro, sil=None: {"tipo": tipo, "silencio": sil or v, "sombras": v, "sorte": 0, "claridade": claro}  # noqa: E731
+    certos = [j("ato", 30, 50), j("confere", 30, 50), j("confere", 80, 0)]
+    assert f.ficha_errada(certos, 80, 30, "livro") == [] and [f.chance(x, True, "livro") for x in certos] == [15, 15, 80]
+    assert f.ficha_errada([j("confere", 30, 0)], 80, 30, "livro") == [(30, 30, 0)]  # andou e valeu Esconder-se: errado
+    assert f.ficha_errada([j("ato", 30, 50, 80)], 80, 30, "livro") == [(80, 30, 0)]  # sem a biblioteca
+    assert f.ficha_errada([j("ato", 30, 50, 80)], 80, 30, "motor") == []

@@ -17,9 +17,11 @@ Poder = namedtuple("Poder", "kit nome jeito niveis forma alvo alcance projetil h
 Golpe = namedtuple("Golpe", "efs uma", defaults=(True,))
 Area = namedtuple("Area", "projetil hostil efs")
 # arma feita de outra do jogo: encanto, dado, efeitos a mais no golpe e enquanto esta na mao; so=True tira os de fabrica (a mudanca de corpo)
-Arma = namedtuple("Arma", "base encanto dado golpe mao so nome", defaults=(None, (), (), False, None))
+Arma = namedtuple("Arma", "base encanto dado golpe mao so nome soma", defaults=(None, (), (), False, None, None))
 # bicho feito de outro do jogo ("@nome" = o que o .eff chama): vida, niveis a mais, armadura melhor, acerto, dano, ataques e atributos
-Bicho = namedtuple("Bicho", "base nome vida niveis ca acerto dano ataques forca destreza arma", defaults=(None, 0, 0, 0, 0, 0, 0, 0, 0, None))
+Bicho = namedtuple("Bicho", "base nome vida niveis ca acerto dano ataques forca destreza arma servo", defaults=(None, 0, 0, 0, 0, 0, 0, 0, 0, None, False))  # servo: com o roteiro de quem e chamado, no lugar do de inimigo
+Escolha = namedtuple("Escolha", "opcoes")  # outra janela de escolha, aberta por uma opcao: ((titulo, forma), ...); fazer fora do lambda, para ser sempre a mesma
+Copia = namedtuple("Copia", "magia")  # a magia do jogo como poder nato, com o nome e a descricao dela
 FICA = -1  # na hora, e so sai se outro tirar (111 e 112: tempo 4, como as formas do jogo)
 PODERES = []
 A_VISTA = []  # (kit, nivel)
@@ -53,6 +55,11 @@ def usos(kit, nome, niveis, magia):
     PODERES.append(Poder(kit, nome, "usos", list(niveis), magia, SI, 0, 1, False, "", 0, None, nome, False))
 
 
+def vida(kit, nome, niveis):
+    """+1 de vida em cada nivel. A vida maxima permanente (18) entra na ficha e nao sai mais: dada de novo em todo nivel, como em sempre(), o clerigo chegou ao 30 com 374 (partida de 29/12)"""
+    PODERES.append(Poder(kit, nome, "vida", list(niveis), None, SI, 0, 1, False, "", 0, None, nome, False))
+
+
 def por_estado(kit, nome, niveis, opcoes, icone="SPDD03", vel=0, troca=None):
     """poder nato que muda com um estado da ficha: {estado: (titulo, forma, {alvo, alcance, projetil})}"""
     PODERES.append(Poder(kit, nome, "estado", list(niveis), opcoes, PONTO, 30, 1, True, icone, vel, troca, nome, False))
@@ -69,6 +76,11 @@ def dominio(kit, circulo, magias):
     else:
         menu(kit, "Magias de domínio", [2 * circulo - 1], [(None, m) for m in magias], icone=magias[0], vel=0)
     PODERES[-1] = PODERES[-1]._replace(titulo=f"Domínio, {circulo}º círculo")
+
+
+def canto(kit, nome, nivel, musica, forma):
+    """efeito a mais em quem ouve a cancao do kit; forma(n) e pelo nivel do bardo"""
+    PODERES.append(Poder(kit, nome, "canto", [nivel], forma, ALIADO, 1, 1, False, "SPPR101", 0, (musica, "canto"), nome, False))
 
 
 def a_vista(kit, nome, nivel):
@@ -198,7 +210,7 @@ sempre("BROKEN_ONES", "Sofrimento Sagrado", {10: [ef(232, 0, 2, res=[ef(206, 0, 
 # ---- classes puras (o guerreiro/mago nao ganha: ver classes_do_livro.PURAS)
 dado("CLERIC", "Curandeiro perito", [1], "SPPR103", icone="SPPR103")
 sempre("CLERIC", "Mão pronta", {1: [ef(189, 1)]})
-sempre("CLERIC", "Vigor do ofício", {n: [ef(18, 1)] for n in range(1, 10)})
+vida("CLERIC", "Vigor do ofício", range(1, 10))
 dado("CLERIC", "Preservar a Vida", [2] * 3, lambda n: [ef(17, 2 * n, 0, 0)], projetil=AREA_ALIADOS_9M, icone="SPPR103")
 dado("CLERIC", "Vontade divina", [10], lambda n: [*imune(3, 5, 24, 241, dur=RODADA * n), *[ef(206, res=x, dur=RODADA * n) for x in ("SPPR102", "SPPR512")]], icone="SPPR108")
 foco("CLERIC", "Força divina", 10, (FOR, SAB, CAR), (10, 18), (15, 19), (20, 20), (25, 21), (30, 22))
@@ -274,7 +286,9 @@ dado("WIZARD_SLAYER", "Quebra-feitiço", [6, 12, 18], lambda n: [ef(321, res="*"
 dado("FERALAN", "Flecha da morte", [15], lambda n: [ef(321, res="*", dur=0), golpe([morre(bonus=-faixa(n, (1, 1), (16, 2), (19, 3), (22, 4), (25, 5), (28, 6)))], longe=True)], icone="SPCL905", vel=0)
 
 # ---- paladinos
-usos("PALADIN", "Destruir o Mal", [5, 10, 15, 20, 25, 30], "cdiplse")
+dado("PALADIN", "Destruir o Mal", [1, 5, 10, 15, 20, 25, 30], lambda n: [ef("=CDIPLSE", 12), ef(12, 6 * min(11, 1 + n // 3) if n >= 20 else 0, MAGICO, 0, dado=(min(11, 1 + n // 3), 6) if n < 20 else (0, 0))],
+     INIMIGO, 100, "CDIPLSE", True, "CDIPLSE", 0, troca=("cdiplse", "novo"))
+junto("PALADIN", "Campeão sagrado", 20)  # a cura pelas maos ja e fixa, 2 por nivel
 sempre("PALADIN", "Golpe divino maior", {11: [ef(248, res=Golpe([ef(326, 0, 37, 0, [ef(12, 0, SAGRADO, 0, dado=(1, 8))])], False))]})
 sempre("PALADIN", "Aura da fé", {14: [ef(345, 3, 0, esp=3)]})
 sempre("CAVALIER", "Mão de cavaleiro", {n: [ef(284, 1)] for n in (3, 9, 15)})
@@ -365,7 +379,7 @@ def pela_cor(efs):
 
 menu("DRAGON_DISCIPLE", "Cor do dragão", [1], [(t, lambda n, e=e: [ef(328, 0, e, esp=1), ef(172, res="^", dur=0, alvo=1)]) for t, e in CORES], icone="SPDD03", vel=0)
 sempre("DRAGON_DISCIPLE", "Escamas", {1: [ef(0, 7, 16)]})
-sempre("DRAGON_DISCIPLE", "Vigor dracônico", {n: [ef(18, 1)] for n in range(1, 41)})
+vida("DRAGON_DISCIPLE", "Vigor dracônico", range(1, 41))
 SOPRO_DADOS = (1, 3), (6, 4), (9, 5), (12, 6), (15, 7), (18, 8), (22, 10), (26, 12), (30, 14)
 por_estado("DRAGON_DISCIPLE", "Sopro", [3, 17, 20], {e: ("Sopro de " + t, lambda n, x=ELEMENTOS[e]: [ef(324, 0, 63, 0, "*"), ef(12, 0, x, 0, dado=(faixa(n, *SOPRO_DADOS), 8), salva=(SOPRO, 0), esp=METADE)], {"projetil": j}) for e, t, j in (
     (211, "ácido", 483), (212, "eletricidade", 476), (213, "ácido", "UVMACID"), (214, "fogo", 322), (215, "frio", 250), (216, "fogo", 482))}, troca=("SPDD03", None))
@@ -539,3 +553,56 @@ dado("SHADOWDANCER", "Rolamento defensivo", [10], lambda n: [ef(321, res="*", du
 dado("DARK_MOON", "Passo da sombra", range(6, 50, 4), lambda n: [ef("=SPWI402"), ef(278, 5, 0, RODADA, alvo=1)], PONTO, 60, "SPWI402", icone="SPWI402", vel=0)
 a_vista("RANGER", "Esconder-se à vista", 17)
 a_vista("ASSASIN", "Esconder-se à vista", 13)
+
+# ==== setima fornada (29/12)
+# a chance muda com a diferenca de nivel: uma pergunta por nivel do alvo, cada uma com a sua chance de tirar as ilusoes (220, escola 5)
+dado("ILLUSIONIST", "Dissipar ilusão", [11] * 3, lambda n: [ef(326, n - 10, "NIVEL<=n", 0, [ef(220, 9, 5, 0)]), *[ef(326, n + d, "NIVEL=n", 0, [ef(220, 9, 5, 0, prob=50 - 5 * d)]) for d in range(-9, 10)]], INIMIGO, 90, 1, True, "SPWI221", 3)
+dado("CONJURER", "Mandar embora", [14] * 3, lambda n: [ef(324, 0, "NOT_SUMMONED_CREATURE", 0, "*"), ef(324, 5, "NIVEL>n", 0, "*"), ef(68, 0, 1, 0)], projetil=AREA_INIMIGOS_9M, hostil=True, icone="SPWI402", vel=3)
+SERVOS = (1, "SKELSU01"), (7, "SKELSU07"), (11, "SKELSU11"), (15, "SKELWASU")  # os mesmos da Animar os Mortos do jogo, nos mesmos niveis
+dado("NECROMANCER", "Servos mortos", [6], lambda n: [ef(67, 0, 0, 8 * HORA, Bicho(faixa(n, *SERVOS), None, n))] * 2, PONTO, 30, icone="SPWI501", vel=5)
+FRACO = (218, 219, 220, 221)  # estados: ja perdeu 1, 2, 3 e 4 de Forca
+TIRA = [[ef(44, -1, 0, 5 * RODADA), ef(328, 0, s, 5 * RODADA, esp=1)] for s in FRACO]
+# do ultimo degrau para o primeiro: assim um golpe so nunca desce dois
+sempre("BOUNTY_HUNTER", "Golpe que enfraquece", {10: [ef(248, res=Golpe([*[ef(326, FRACO[k - 1], "SPLSTATE=n", 0, [ef(324, FRACO[k], "SPLSTATE=n", 0, "*"), *TIRA[k]]) for k in (3, 2, 1)], ef(326, FRACO[0], "SPLSTATE!=n", 0, TIRA[0])], False))]})
+canto("SKALD", "Pele de canção", 9, "SPCL542A", lambda n: [ef(o, faixa(n, (1, 3), (14, 6), (19, 9)), 0, RODADA + 1) for o in (86, 87, 88, 89)] if n >= 9 else [])
+canto("SKALD", "Mestre escaldo", 20, "SPCL542A", lambda n: [ef(1, 6, 0, RODADA + 1)] if n >= 20 else [])
+dado("BLACKGUARD", "Servo do abismo", [11], lambda n: [ef(67, 0, 0, TURNO * n, Bicho("IMPQUA01", "Quasit", 0, 2 * k, k, 0, k, 0, k, k, None, True)) for k in [faixa(n, (1, 0), (13, 1), (16, 2), (19, 3))]], PONTO, 30, icone="SPWI525", vel=3)
+dado("PL_HELM", "Espada de busca", [7], lambda n: [ef(67, 0, 0, 2 * RODADA * n, Bicho("SWORD01", "Lâmina de Helm", ataques=3, arma=Arma("MORSWORD", 4, (2, 4), nome="Lâmina de Helm", soma=0)))], PONTO, 30, icone="SPWI716", vel=1)
+
+# ---- escolhas entre as magias do jogo: a lista sai do jogo instalado, por circulo
+
+
+def do_circulo(l, sigla, circulo, em_outro=False):
+    """as magias que se aprendem naquele circulo; em_outro = so as que se lancam em alguem ou num lugar"""
+    import struct
+    ja = l.__dict__.setdefault("do_circulo", {})
+    if (sigla, circulo, em_outro) in ja:
+        return ja[sigla, circulo, em_outro]
+    fora = {x.split()[0].lower() for x in l.ler("hidespl", "2da").decode("latin1").splitlines()[3:] if x.split()}
+    out = []
+    for n in l.nomes("spl"):
+        if n[:5] == f"{sigla}{circulo}" and len(n) == 7 and n[5:].isdigit() and n not in fora:
+            b = l.ler(n, "spl")
+            if len(b) >= 0x9A and len(l.txt(struct.unpack_from("<i", b, 0x50)[0])) > 60 and not (em_outro and b[struct.unpack_from("<I", b, 0x64)[0] + 12] in (5, 7)):
+                out.append((l.txt(struct.unpack_from("<i", b, 8)[0]), n.upper()))
+    ja[sigla, circulo, em_outro] = [n for _, n in sorted(out)]
+    return ja[sigla, circulo, em_outro]
+
+
+def por_circulo(grupos, forma):
+    """opcoes de um menu: um grupo por circulo, e dentro dele as magias"""
+    def opcoes(l):
+        out = []
+        for titulo, sigla, circulo, outro in grupos:
+            dentro = Escolha(tuple(("@" + m, lambda n, m=m: [*forma(m), ef(172, res="^", dur=0, alvo=1)]) for m in do_circulo(l, sigla, circulo, outro)))
+            out.append((titulo, lambda n, dentro=dentro: [ef(214, 0, 0, 0, dentro, alvo=1)]))
+        return out
+    return opcoes
+
+
+for vez in ("Primeiro", "Segundo"):
+    menu("BARD", "Segredos mágicos", [10], por_circulo([(f"{c}º círculo", "sppr", c, False) for c in range(1, 5)], lambda m: [ef(171, 0, 0, 0, Copia(m))]), icone="SPPR316", vel=0)
+    PODERES[-1] = PODERES[-1]._replace(titulo=f"{vez} segredo mágico")
+for vez in ("Primeiro", "Segundo", "Terceiro"):
+    menu("PL_MYSTRA", "Imune a três feitiços", [15], por_circulo([(f"{nome}, {c}º círculo", s, c, True) for nome, s, ate in (("Mago", "spwi", 9), ("Sacerdote", "sppr", 7)) for c in range(1, ate + 1)], lambda m: [ef(206, res=m)]), icone="SPWI316", vel=0)
+    PODERES[-1] = PODERES[-1]._replace(titulo=f"{vez} feitiço que não o afeta")

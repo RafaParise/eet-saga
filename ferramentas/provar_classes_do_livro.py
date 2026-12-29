@@ -42,7 +42,8 @@ def experiencia(l):
     return {k: tuple(int(t[n][i - 1]) + 1 for i in NIVEIS) for k, n in NOME.items()}
 
 
-NA_HORA = {9, 146, 240, 337}  # agem uma vez e nao ficam na ficha, mesmo com tempo permanente (visto na Acao Livre, 29/12)
+VIDA_DO_D8 = {9: 98, 20: 120, 30: 140}  # o que o druida, de mesmo dado de vida, teve na partida de 29/12
+NA_HORA = {9, 18, 146, 240, 337}  # agem uma vez e nao ficam na ficha, mesmo com tempo permanente (visto na Acao Livre e, a vida maxima, no clerigo, 29/12)
 
 
 def do_jogo(l, tabela, magia, nivel):
@@ -105,6 +106,9 @@ def main(argv=None):
     def conferir(i, p, _med, ficha):
         kit, nivel = pc.CASOS[i][0], pc.CASOS[i][5][min(p, 2)][0][0]
         ruim = [f"nivel {ficha[0x234]}, esperava {nivel}"] if kit != CONTROLE and ficha[0x234] != nivel else []
+        maximo = int.from_bytes(ficha[0x26:0x28], "little")
+        if kit == "CLERIC" and maximo != VIDA_DO_D8[nivel] + 9:  # +1 por nivel ate o 9, uma vez so
+            ruim.append(f"vida {maximo}, esperava {VIDA_DO_D8[nivel] + 9}")
         return [f"{kit}, {pc.PARADAS[p]}: {x}" for x in ruim + erros(ficha, m, kit, ficha[0x234])]
     pc.conferir = conferir
     return pc.main(a)

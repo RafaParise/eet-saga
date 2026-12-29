@@ -48,13 +48,28 @@ def test_montagem():
 
 
 @PRECISA
-def test_componente(tmp_path):
+def test_montar_de_novo_da_no_mesmo():
+    """duas montagens iguais, e as tres escolhas de feitico do paladino de Mystra abrem cada uma as suas janelas"""
+    l = Leitor(COPIA)
+    a, b = c.montar(l), c.montar(l)
+    assert a.spl == b.spl and a.menus == b.menus
+    abre = {n: [e[20:28].rstrip(b"\0").decode().lower() for s in a.menus[n + "_x"] for e in c.so_efeitos(a.spl[s][0])] for n in a.spl if n + "_x" in a.menus and n.startswith("uvpm")}
+    assert len(abre) == 3 and all(len(v) == len(set(v)) == 16 and all(x.startswith(n) for x in v) for n, v in abre.items())
+
+
+@PRECISA
+def test_componente(tmp_path, monkeypatch):
     t = tmp_path
     for d in ("override", "lang", "univo_eet"):
         (t / d).mkdir()
     shutil.copy(COPIA / "chitin.key", t / "chitin.key")
     (t / "data").symlink_to(COPIA / "data")
-    subprocess.run(["cp", "-r", "--reflink=auto", str(COPIA / "lang/pt_BR"), str(t / "lang/pt_BR")], check=True)
+    (t / "lang/pt_BR").mkdir()
+    for x in (COPIA / "lang/pt_BR").iterdir():  # so o que o WeiDU escreve e copiado: a pasta inteira eram 364 MB em /tmp, que mora na memoria
+        if x.suffix.lower() == ".tlk":
+            shutil.copy(x, t / "lang/pt_BR" / x.name)
+        else:
+            (t / "lang/pt_BR" / x.name).symlink_to(x)
     (t / "lang/en_US").symlink_to("pt_BR")
     l = Leitor(COPIA)
     for ext in ("2da", "ids"):
@@ -63,20 +78,18 @@ def test_componente(tmp_path):
                 (t / f"override/{n}.{ext}").write_bytes(l.ler(n, ext))
     for n in ("invis10", "abreath"):
         (t / f"override/{n}.pro").write_bytes(l.ler(n, "pro"))
-    usadas = {p.troca[0] for p in pl.PODERES if p.troca and p.troca[1]} | {x for p in pl.PODERES for x in (p.icone, p.projetil, p.forma) if isinstance(x, str) and not x.startswith("UV") and x} | {"SPPR403", "CDIEVAD"}
-    for p in pl.PODERES:
-        if p.jeito == "menu":  # opcao que e a copia de uma magia do jogo
-            usadas |= {o[1] for x in p.forma for o in (x[1] if isinstance(x[0], int) else [x]) if isinstance(o[1], str)}
-            usadas |= {o[0][1:] for x in p.forma for o in (x[1] if isinstance(x[0], int) else [x]) if (o[0] or "").startswith("@SP")}
-    for n in usadas:
-        (t / f"override/{n.lower()}.spl").write_bytes(l.ler(n.lower(), "spl"))
-    for n, ext in [*((x, "itm") for x in ("cdbrbrp", "cdbrbrp2")), *((b, "cre") for b in ("shadowsu", *(x[1].lower() for x in pl.FERAS))), *((f"spirsu{x}{k}", "eff") for x in "abcd" for k in range(1, 6))]:
-        b = l.ler(n, ext)
-        (t / f"override/{n}.{ext}").write_bytes(b)
-        if ext == "eff":
-            n = b[0x30:0x38].split(b"\0")[0].decode().lower()
-            (t / f"override/{n}.cre").write_bytes(l.ler(n, "cre"))
+    lidos = set()
+
+    class Anota(Leitor):
+        def ler(self, nome, ext):
+            lidos.add((nome.lower(), ext))
+            return super().ler(nome, ext)
+    monkeypatch.setattr(c, "Leitor", Anota)
     c.gravar(COPIA, t / "univo_eet/classes")
+    for n, ext in lidos - {(p.stem.lower(), p.suffix[1:]) for p in (t / "override").iterdir()}:  # o que o gerador leu e o que a pasta precisa ter
+        b = l.ler(n, ext)
+        if b or f"{n}.{ext}" in l.over:  # vazio na override esconde o do .bif
+            (t / f"override/{n}.{ext}").write_bytes(b)
     (t / "univo_eet/univo_eet.tp2").write_text("BACKUP ~univo_eet/backup~\nAUTHOR ~u~\nBEGIN ~a~\nINCLUDE ~univo_eet/classes/poe.tph~\n")
     (t / "WeiDU.log").touch()
     r = subprocess.run(["weidu", "univo_eet/univo_eet.tp2", "--force-install", "0", "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view"],
@@ -90,3 +103,49 @@ def test_componente(tmp_path):
         b = n.ler(eu, "spl")
         assert int.from_bytes(b[0x72 + 0x26:0x72 + 0x28], "little") == ids[pro], (eu, pro)
     print(n.txt(c.tabelas(n)["OLD_ORDER"][1]))
+
+
+def recebe(m, l, kit, classe, niveis):
+    """o que o feitico das recrutas da a uma pessoa, lido dos bytes: ({poder nato: usos}, [feiticos que valem sempre, na ordem], [tirados])"""
+    import collections
+    import struct
+    nomes = {i: n for n, i in m.prot.items()}
+    vale = {"CLASS=n": lambda v: v == classe, "STAT(KIT)=n": lambda v: v & 0xFFFFFFFF == kit, "UVNIVEL>n": lambda v: niveis[0] > v, "UVNIVEL2>n": lambda v: niveis[1] > v, "UVNIVEL3>n": lambda v: niveis[2] > v}
+    nato, sempre, fora = collections.Counter(), [], set()
+
+    def anda(n):
+        for e in c.so_efeitos(m.spl[n][0]):
+            op, v, q = struct.unpack_from("<Hxxii", e)
+            r = e[20:28].rstrip(b"\0").decode().lower()
+            if op == 171:
+                nato[r.upper()] += 1
+            elif op == 326 and (nomes[q] in vale and vale[nomes[q]](v) or q == 0):
+                xs = c.so_efeitos(m.spl[r][0])
+                if r.startswith(c.RECRUTAS[:4]) or any(x[:2] == b"\xab\0" for x in xs) or len(xs) == 1 and nomes[struct.unpack_from("<i", xs[0], 8)[0]] == "CLASS=n":  # a porta de classe, ou a de um poder nato
+                    anda(r)
+                else:
+                    sempre.append(r)
+            elif op in (172, 321):
+                fora.add(r)
+            else:
+                assert op in (324, 326, 328), (n, op)
+    anda(c.RECRUTAS)
+    return nato, sempre, fora
+
+
+@PRECISA
+def test_quem_entra_no_nivel_recebe_o_que_a_tabela_daria():
+    import provar_classes_do_livro as pc
+    l = Leitor(COPIA)
+    m = c.montar(l)
+    kits = {w[1]: 0x4000 | int(w[0]) if 0x4000 < int(w[9], 0) < 0x8000 else int(w[9], 0) for w in (x.split() for x in l.ler("kitlist", "2da").decode("latin1").splitlines()[3:]) if len(w) > 9 and w[9].startswith("0x")}
+    for kit, classe, _ in pc.quem(l):
+        for nivel in (1, 7, 15, 30):
+            nato, sempre, fora = recebe(m, l, kits.get(kit, 0x4000), classe, (nivel, 0, 0))
+            quer_nato, quer_sempre = pc.esperado(m, kit, nivel)
+            assert {k: v for k, v in nato.items() if k.lower() in m.spl} == {k: v for k, v in quer_nato.items() if k.lower() in m.spl}, (kit, nivel)
+            assert {k.lower() for k in quer_sempre} <= set(sempre), (kit, nivel, sempre)
+            assert fora >= {p.troca[0].lower() for p in pl.PODERES if p.kit == kit and p.troca and p.jeito != "canto"}, kit
+    # guerreiro/mago nao recebe os do guerreiro puro; o clerigo/ilusionista recebe os do ilusionista pelo segundo nivel
+    assert recebe(m, l, 0x4000, 7, (9, 9, 0))[:2] == ({}, [])
+    assert sum(recebe(m, l, 0x400, 14, (1, 8, 0))[0].values()) > sum(recebe(m, l, 0x400, 14, (8, 1, 0))[0].values()) > 0
