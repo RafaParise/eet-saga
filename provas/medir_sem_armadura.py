@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """medir_sem_armadura.py - P99: quem nao veste armadura fica pior que o guerreiro em tudo? Numa COPIA _prova-*. (univo-core, 29/12/2026)
 
-Treze pessoas por partida, uma partida por nivel (1, 10, 20, 30) e coluna. O jogo da o kit (AddKit) ou, em classe pura, os poderes da tabela dela.
+Treze pessoas por partida, uma partida por nivel (1, 10, 20, 30; 5 e 15 com --niveis) e coluna. O jogo da o kit (AddKit) ou, em classe pura, os poderes da tabela dela.
   sem item  a melhor protecao comum que a classe pode vestir; ninguem tem magia
   com item  mais um anel de protecao para todos, e bracadeiras para quem nao veste armadura (o livro nao deixa juntar anel e armadura magica: a armadura segue comum)
 Do MOTOR saem: Classe de Armadura, ataques por rodada, resistencia a corte (CheckStat) e, golpe a golpe, o bonus de acerto e o de dano ("Extra Feedback"). O dado e o da arma na mao.
@@ -35,10 +35,11 @@ A_MAIS = {"clerigo com o voto": ("UVIM07A",), "clerigo com as maos limpas": ("UV
 GRUPOS = {"p99": GENTE, "ilmater": ILMATER}
 NOMES = (*w.NOMES, 1078)
 NIVEIS, COLUNAS = (1, 10, 20, 30), ("sem", "com")
-INIMIGO = {1: (19, 1, 4.5), 10: (10, 2, 9), 20: (2, 3, 13), 30: (-5, 3, 16)}  # TAC0, ataques, dano medio
+TODOS = (*NIVEIS, 5, 15)  # 5 e 15 so com --niveis (o P304 pede o 5); inimigo a meio caminho dos vizinhos, armadura do 1 no 5, itens do 10 no 15
+INIMIGO = {1: (19, 1, 4.5), 5: (15, 1.5, 6.5), 15: (6, 2.5, 11), 10: (10, 2, 9), 20: (2, 3, 13), 30: (-5, 3, 16)}  # TAC0, ataques, dano medio
 ARMADURAS = {1: ("PLAT01", "CHAN01", "LEAT04", "LEAT01"), 10: ("PLAT05", "CHAN01", "LEAT05", "LEAT04", "LEAT01")}  # da melhor para a pior; a primeira que a classe pode vestir
 ESCUDOS = ("SHLD05", "SHLD03", "SHLD01")  # grande, medio, pequeno: os comuns
-ANEL, BRACO = {1: None, 10: "RING06", 20: "RING07", 30: "RING07"}, {1: None, 10: "BRAC03", 20: "BRAC15", 30: "BRAC15"}
+ANEL, BRACO = {1: None, 5: "RING06", 15: "RING06", 10: "RING06", 20: "RING07", 30: "RING07"}, {1: None, 5: "BRAC02", 15: "BRAC03", 10: "BRAC03", 20: "BRAC15", 30: "BRAC15"}
 NO_CORPO, NO_ESCUDO, NAS_MAOS, NO_ANEL = 1, 2, 3, 4  # ordem dos lugares na ficha: elmo, corpo, escudo, maos, anel
 FORMA = ((13, "UVSS02"), (1, "UVSS01"))
 LUTA = 26000
@@ -77,7 +78,7 @@ def enxoval(pessoa, nivel, coluna, ler, pode, lugares):
     """[(lugar, item)]"""
     _, _, _, arma, veste, escudo = pessoa
     tem = [(lugares["arma"], arma)] if arma else []
-    corpo = primeiro(ARMADURAS[1 if nivel == 1 else 10], ler, pode) if veste else None
+    corpo = primeiro(ARMADURAS[1 if nivel < 10 else 10], ler, pode) if veste else None
     if corpo:
         tem.append((lugares["corpo"], corpo))
     if escudo and (e := primeiro(ESCUDOS, ler, pode)):
@@ -200,7 +201,7 @@ def main(argv=None):
             corpo[nivel, g[0]] = r
     a.destino.mkdir(parents=True, exist_ok=True)
     chave = lambda nivel, coluna: f"{'' if a.grupo == 'p99' else a.grupo + '-'}n{nivel}-{coluna}"  # noqa: E731
-    letra = {q: "defghijk"[(NIVEIS.index(q[0]) * 2 + COLUNAS.index(q[1]))] for q in quais}
+    letra = {q: "defghijklmno"[(TODOS.index(q[0]) * 2 + COLUNAS.index(q[1]))] for q in quais}
     if not a.so_comparar:
         molde, arq, cenas, bases = d.mm.alvo(d.mm.gm.Leitor(a.copia), "a"), {f"{y.lower()}.itm": firme(ler(x.lower(), "itm")) for x, y in FIRMES.items()}, {}, {}
         bcs = d.compilar(a.copia, roteiro)

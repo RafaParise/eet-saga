@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P125, P185 e P186 voltam da versão 2 (decisão do Rafael, 29/12)
+- Pedidos P352 a P357 (toda ação com animação)
+- Prova dos arremessos em partida (--jogar)
 - Merge branch 'p344-escala'
 - Pedidos P345 a P351 (arremesso, rastro, golpes, gestos de magia)
 - 2370 (P345): arma arremessada voa na velocidade que condiz, com conferidor e teste

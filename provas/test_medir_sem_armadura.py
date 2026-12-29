@@ -94,3 +94,9 @@ def test_o_heroi_vai_ao_meio_antes_da_luta():
     x = [y for _, y in z.fases(lambda y: y, [("uvfa00", (1, 1)), ("uvfc00", (1, 2))], "f", 1, {}, z.ILMATER[:1])]
     salto, luta = (next(i for i, y in enumerate(x) if q in y) for q in ("JumpToPoint", "Attack("))
     assert z.MEIO_DA_CENA in x[salto] and salto < luta
+
+
+def test_todo_nivel_tem_inimigo_itens_e_letra_propria():
+    assert set(z.TODOS) == set(z.INIMIGO) == set(z.ANEL) == set(z.BRACO) and len(z.TODOS) * len(z.COLUNAS) <= len("defghijklmno")
+    por = [z.INIMIGO[n] for n in sorted(z.TODOS)]
+    assert all(a[0] > b[0] and a[1] <= b[1] and a[2] < b[2] for a, b in zip(por, por[1:]))
