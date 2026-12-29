@@ -1,0 +1,38 @@
+"""2230: so escreve o que falta em cada poder, o conferidor ve o que ficou diferente, e entra na ordem certa. O WeiDU de verdade roda na montagem da copia."""
+import re
+import struct
+from pathlib import Path
+
+import pytest
+
+import poderes_com_texto as p
+
+T = {"a": dict(classe="poder", quem=["X"], muda=["nome", "texto", "icone"], nome="Golpe", icone="spwi112c", texto="Golpe\n\nTipo: poder"),
+     "b": dict(classe="poder", quem=["X"], muda=["texto"], nome="Outro", icone="x", texto="Outro\n\nfaz"), "c": dict(classe="peca", parte_de=["a"])}
+FALAS = {1: "Golpe", 2: "Golpe\r\n\r\nTipo: poder", 3: "Outro\n\nfaz", 9: "Velho"}
+
+
+def spl(nome, desc, icone):
+    b = bytearray(0x72)
+    struct.pack_into("<i", b, 8, nome)
+    struct.pack_into("<i", b, 0x50, desc)
+    b[0x3A:0x42] = icone.encode().ljust(8, b"\0")
+    return bytes(b)
+
+
+def test_so_escreve_o_que_falta():
+    t = p.tph(T)
+    assert t.count("COPY_EXISTING") == 2 and t.count("SAY NAME1") == 1 and t.count("SAY UNIDENTIFIED_DESC") == 2 and t.count("WRITE_ASCIIE 0x3a ~SPWI112C~ #8") == 1
+    with pytest.raises(ValueError):
+        p.tph({"a": {**T["a"], "nome": "til ~"}})
+
+
+def test_o_conferidor_ve_cada_falta():
+    certo = {"a": spl(1, 2, "SPWI112C"), "b": spl(9, 3, "")}
+    assert p.diferencas(T, certo.get, FALAS.get) == []  # o nome do b nao era do componente
+    assert len(p.diferencas(T, {**certo, "a": spl(9, 3, "")}.get, FALAS.get)) == 3 and len(p.diferencas(T, {"b": certo["b"]}.get, FALAS.get)) == 1
+
+
+def test_na_ordem_da_montagem():
+    o = re.search(r'ORDEM="([^"]+)"', (Path(__file__).with_name("instalar_na_prova.sh")).read_text(encoding="utf-8"))[1].split()
+    assert o.index("2190") < o.index("2230") < o.index("2250")  # o 2250 olha quem ficou sem nome

@@ -477,6 +477,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2200: Conta de virtude: o que o herói diz e faz soma pontos, com aviso na tela (a troca de alinhamento vem desligada)
 - Componente 2210: Icewind Dale: matar morador inocente volta a pesar na reputação, como no jogo original
 - Componente 2220: BG2: sete missões pagam ao lado mau perto do que pagam ao bom (valores do aTweaks, de aVENGER e Wisp, licença CC BY-NC-SA 3.0)
+- Componente 2230: Todo poder lançado por criatura tem nome, ícone e descrição completa de feitiço
 - Componente 2240: Cores nas conversas: a resposta boa em verde, a má em vermelho e a que não muda nada em azul (dá para desligar nas opções)
 - Componente 2250: Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo
 
@@ -493,9 +494,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 333 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 174 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 175 componentes, um a um |
 
-Em números: 679 programas em Python e 2423 testes automáticos.
+Em números: 683 programas em Python e 2442 testes automáticos.
 
 ## Como o trabalho é conferido
 

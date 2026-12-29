@@ -240,3 +240,8 @@ def test_tac0_igual_ao_da_tabela_do_jogo():
     assert [g.tac0(2, n) for n in niveis] == [20, 17, 14, 11, 8, 5, 2, 0, 0, 0]
     assert [g.tac0(3, n) for n in niveis] == [20, 18, 16, 14, 12, 10, 8, 6, 6, 6]
     assert [g.tac0(4, n) for n in niveis] == [20, 19, 17, 16, 14, 13, 11, 10, 10, 10]
+
+
+def test_botao_dos_modos_usa_o_desenho_que_existe():
+    """os botoes de fabrica tem B no fim: SPCL907.bam e SPCL906.bam nao existem, e o botao saia vazio na barra (univo-core, 29/12)"""
+    assert {n: x[1] for n, x in g.MODOS.items()} == {19: "SPCL907B", 47: "SPCL906B"}

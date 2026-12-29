@@ -1,0 +1,18 @@
+// botoes_dos_modos.tph - 29/12/2026: os botoes de Especializacao (UVQ19) e Ataque Poderoso (UVQ47) pediam SPCL907.bam e SPCL906.bam, que nao existem, e saiam sem desenho.
+// O 1360 ja nasce certo (gerar_talentos.py, MODOS); aqui se acerta a copia em que ele entrou antes disso. No jogo ja certo nao muda nada. Teste: test_botoes_dos_modos.py
+ACTION_FOR_EACH uv_t IN ~UVQ19~ ~UVQ47~ BEGIN
+  ACTION_FOR_EACH uv_m IN ~M0~ ~M1~ ~M2~ ~M3~ ~M4~ ~M5~ ~P1~ ~P2~ ~P3~ ~P4~ ~P5~ BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_t%%uv_m%.spl~ BEGIN
+      COPY_EXISTING ~%uv_t%%uv_m%.spl~ ~override~
+        READ_LONG 0x64 uv_h
+        FOR (uv_k = 0; uv_k < 2; ++uv_k) BEGIN
+          uv_o = uv_k ? uv_h + 4 : 0x3a  // o da magia e o da habilidade
+          READ_ASCII uv_o uv_i (8) NULL
+          PATCH_IF ~%uv_i%~ STRING_EQUAL_CASE ~SPCL907~ OR ~%uv_i%~ STRING_EQUAL_CASE ~SPCL906~ BEGIN
+            WRITE_ASCIIE uv_o ~%uv_i%B~ #8
+          END
+        END
+      BUT_ONLY
+    END
+  END
+END

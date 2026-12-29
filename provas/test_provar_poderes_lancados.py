@@ -305,3 +305,62 @@ def test_tendencia_do_inimigo():
     mau, bom = (t.pessoas(5, bom=b)["c"] for b in (False, True))
     assert [j.vale(i, 0, mau) for i in range(5)] == [False, True, True, False, True]
     assert [j.vale(i, 0, bom) for i in range(5)] == [True, False, False, True, False]
+
+
+def test_queda_do_jogo_e_defeito_e_nao_falta_de_prova(tmp_path):
+    assert not t.caiu(tmp_path)
+    (tmp_path / "jogo.log").write_text("INFO: UVREF fase 3.\n")
+    assert not t.caiu(tmp_path)
+    (tmp_path / "jogo.log").write_text("INFO: UVREF fase 3.\nnao veio no log: UVREF.salvo1[.] (o jogo morreu)\n")
+    assert t.caiu(tmp_path)
+    c = t.collections.Counter
+    assert t.saida(c({"QUEDA": 1, "SEM PROVA": 9})) == 1
+    assert t.saida(c({"SEM PROVA": 9})) == 2 == t.saida(c(), ["x"])
+    assert t.saida(c({"ok": 3})) == 0
+
+
+def com_natos(**usos):
+    b = bytearray(0x400)
+    sabe = b"".join(n.encode().ljust(8, b"\0") + struct.pack("<HH", 0, 2) for n in usos)
+    dec = b"".join(n.encode().ljust(8, b"\0") + struct.pack("<I", v) for n, v in usos.items())
+    struct.pack_into("<6I", b, 0x2A0, len(b), len(usos), 0, 0, len(b) + len(sabe), len(usos))
+    return bytes(b) + sabe + dec
+
+
+def test_poder_nato_que_entra_e_que_sai_da_ficha():
+    quer = [t.Efeito("a", 171, 0, 0, 0, "UVBA05X", "ja", (0, 0), "UVBA05E2"), t.Efeito("a", 172, 0, 0, 0, "UVBA05X", "ja", (0, 0), "UVBA05")]
+    caso = {"quer": quer, "spl": "uvba05x", "vida": dict.fromkeys("abc", 300), "sabia": {("a", "UVBA05")}}
+    j = lambda f, **k: t.julgar({**caso, **k}, [(i * 75, {"a": f}) for i in range(4)])  # noqa: E731
+    assert j(com_natos(UVBA05E2=1)) == ([], [], 2)
+    assert j(com_natos(UVBA05E2=1), sabia=set())[1:] == (["a: poder UVBA05 que sai da ficha: nao foi posto antes"], 1)
+    assert j(com_natos(UVBA05=1))[0] == ["a nao recebeu UVBA05E2", "a continua com UVBA05, que UVBA05X devia tirar"]
+    assert j(com_natos(UVBA05E2=0))[0] == ["a recebeu UVBA05E2 sem uso pronto"]
+
+
+def test_o_que_a_partida_deu_antes(tmp_path):
+    assert t.sabia(tmp_path) == set()
+    (tmp_path / "jogo.log").write_text('INFO: eval: ActionOverride("uvza07",AddSpecialAbility("uvba05"))\n')
+    assert t.sabia(tmp_path) == {("a", 7, "UVBA05")}
+
+
+def test_quem_chama_e_sai_correndo():
+    eu = lambda x, y: [("VZA00", "uvza00", x, y)]  # noqa: E731
+    lobo = [("OLFSU", "none", 992, 768)]
+    saves = [eu(1440, 852), eu(1275, 798), eu(840, 1067) + lobo, eu(504, 1249) + lobo]
+    c = {"alvo": "a"}
+    t.anotar(c, 0, saves[-1], set())
+    assert c["chegou"] == []
+    t.anotar(c, 0, saves[-1], set(), saves)
+    assert c["chegou"] == ["OLFSU"]
+    t.anotar(c, 0, saves[-1], {"OLFSU"}, saves)
+    assert c["chegou"] == []
+    longe = eu(504, 1249) + [("OLFSU", "none", 3000, 768)]
+    t.anotar(c, 0, longe, set(), saves)
+    assert c["chegou"] == []
+
+
+def test_palavra_de_poder_so_atordoa_quem_tem_pouca_vida():
+    j = jogo(p_spl=spl((1, [fx(210, dur=0)]), alvo=1))
+    assert quem(j, "p")[0] == [] and j.leu_vida  # 300 de vida
+    c = t.caso_de(j, "p", 20, hostil=True)
+    assert c["vida"]["c"] == t.FRACO and [(e.quem, e.op) for e in c["quer"]] == [("c", 45)]

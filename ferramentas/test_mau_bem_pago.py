@@ -12,7 +12,8 @@ from test_virtude import grafo  # noqa: E402
 
 TPH = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/mau_bem_pago.tph"
 CADA = {("bodhi", 22, 0): (36750, 45000), ("bodhi", 22, 1): (36750, 45000), ("bodhi", 22, 2): (36750, 45000), ("firkra02", 34, 0): (40500, 44500), ("trevil01", 39, 0): (0, 37500),
-        ("lehtin", 23, 0): (0, 25750), ("lehtin", 24, 0): (0, 25750), ("uddemon", 7, 9): (0, 25000), ("uddemon", 8, 0): (0, 74500), ("uddemon", 8, 2): (0, 74500)}
+        ("lehtin", 23, 0): (0, 25750), ("lehtin", 24, 0): (0, 25750), ("uddemon", 7, 9): (0, 25000), ("naliaj", 280, 0): (0, 25000), ("cerndj", 111, 0): (0, 25000),
+        ("uddemon", 8, 0): (0, 74500), ("uddemon", 8, 2): (0, 74500)}
 EQUIPE = {("inspect", 19, 0): 10000, ("welther", 1, 0): 15000, ("welther", 1, 1): 15000}
 OURO = {("trevil01", 39, 0): (1000, 3000)}
 

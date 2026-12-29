@@ -32,7 +32,7 @@ def ler(n):
 
 def test_quem_e_mudo():
     assert [n for n in JOGO if bm.mudo(n, ler)] == ["mudo", "orfao_1a"] and not bm.mudo("naoha", ler)
-    assert bm.barrados(JOGO["comnome"]) == ["comnome", "mudo", "naoha"] and bm.barrados(b"") == []
+    assert [r for _, r in bm.barrados(JOGO["comnome"])] == ["comnome", "mudo", "naoha"] and bm.barrados(b"") == []
 
 
 @pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
@@ -47,12 +47,12 @@ def test_o_weidu_troca_so_os_mudos(tmp_path):
     for n, b in JOGO.items():
         (t / f"override/{n}.spl").write_bytes(b)
     (t / "override/vazio.spl").touch()  # existe nos jogos
-    shutil.copy(MOD / "lib/barreira_muda.tph", t / "m/lib")
-    inc = "INCLUDE ~m/lib/barreira_muda.tph~\n"
+    inc = "INCLUDE ~m/lib/barreira.tph~\n"
     (t / "m/m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)
     (t / "WeiDU.log").touch()
     assert bm.main(t) == 1
     for c in ("0", "1"):
+        assert bm.montar(t, t / "m/lib/barreira.tph") == 0  # na segunda vez nao ha mais o que trocar
         r = subprocess.run(["weidu", "m/m.tp2", "--force-install", c, "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view"],
                            cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=300)
         assert r.returncode == 0 and "ERROR" not in r.stdout, r.stdout[-1200:]

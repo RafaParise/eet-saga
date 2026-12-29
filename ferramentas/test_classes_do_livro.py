@@ -228,3 +228,21 @@ def test_feitico_sem_nome_nunca_barra_com_aviso():
     mudos = {n for n, (b, _) in m.spl.items() if n not in m.nomes and b[8:12] == b"\xff" * 4}
     assert len(mudos) > 1000 and not [n for n in mudos if bm.barrados(m.spl[n][0])]
     assert any(bm.barrados(m.spl[n][0]) for n in m.nomes) and "SAY NAME1 ~~" not in c.tph(m, Leitor(COPIA), "x")
+
+
+def test_a_copia_nao_troca_o_nome_do_arquivo_eff():
+    """29/12, nucleo, em partida: o 248 do Golpe Estonteante copiado chamava UVMO06A.eff, que nao existe, e o jogo caia"""
+    b = bytearray(0x72 + 40) + b"".join(int.to_bytes(op, 2, "little") + bytes(18) + b"SPCL811\0" + bytes(20) for op in (*sorted(c.COM_EFF), 324))
+    b[0x64:0x72] = (0x72).to_bytes(4, "little") + b"\1\0" + (0x72 + 40).to_bytes(4, "little") + bytes(4)
+    b[0x72 + 0x1E:0x72 + 0x22] = len(c.COM_EFF).__add__(1).to_bytes(2, "little") + b"\0\0"
+    assert [e[20:27] for e in c.so_efeitos(c.com_o_proprio_nome(bytes(b), "SPCL811", "UVMO06A"))] == [b"SPCL811"] * len(c.COM_EFF) + [b"UVMO06A"]
+
+
+@PRECISA
+def test_todo_eff_que_o_2190_chama_existe():
+    l = Leitor(COPIA)
+    m = c.montar(l)
+    nossos = {x.lower() for x in m.eff}
+    r = lambda e: e[20:28].split(b"\0")[0].decode("latin-1").lower()  # noqa: E731
+    pede = {(n, r(e)) for n, (b, _) in m.spl.items() for e in c.so_efeitos(b) if int.from_bytes(e[:2], "little") in c.COM_EFF}
+    assert len(pede) > 100 and not [x for x in pede if x[1] not in nossos and not l.ler(x[1], "eff")]

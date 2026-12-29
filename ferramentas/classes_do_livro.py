@@ -110,7 +110,7 @@ class Montagem:
             q, i = struct.unpack_from("<HH", b, struct.unpack_from("<I", b, 0x64)[0] + 0x1E)
             o = struct.unpack_from("<I", b, 0x6A)[0]
             fxs = [b[o + 48 * k:o + 48 * k + 48] for k in range(i, i + q)]
-            return [x[:20] + eu.upper().encode().ljust(8, b"\0") + x[28:] if x[20:28].upper() == nome else x for x in fxs if struct.unpack_from("<H", x)[0] != (e.p1 or -1)]
+            return [x[:20] + eu.upper().encode().ljust(8, b"\0") + x[28:] if x[20:28].upper() == nome and struct.unpack_from("<H", x)[0] not in COM_EFF else x for x in fxs if struct.unpack_from("<H", x)[0] != (e.p1 or -1)]
         if isinstance(e.op, str):
             return self.efeitos_de(e.op, e.dur)
         if e.res in ("**", "-"):
@@ -495,9 +495,13 @@ def recrutas(m, l):
     m.spl[b] = (cabeca([(1, b"".join(y for e in todos for y in m.efeito(e, b, (), (), b)))]), b)
 
 
+COM_EFF = {177, 248, 249, 272, 283}  # o recurso destes e um arquivo .eff, nao um feitico
+
+
 def com_o_proprio_nome(b, velho, novo):
     """a copia de uma magia protege contra ELA mesma: o 318, o 324 e o 206 que citam a original passam a citar a copia (29/12: o Golpe Sagrado copiado cegava os aliados).
-    O 321 fica com os dois nomes: a copia tambem troca a original que estava valendo"""
+    O 321 fica com os dois nomes: a copia tambem troca a original que estava valendo.
+    O arquivo .eff de mesmo nome fica: com o nome da copia ele nao existe, e o motor cai no 248 (nucleo, 29/12, Golpe Estonteante)"""
     b = bytearray(b)
     h, n, e, g0, gn = struct.unpack_from("<IHIHH", b, 0x64)
     velho, novo = (x.upper().encode().ljust(8, b"\0") for x in (velho, novo))
@@ -507,7 +511,7 @@ def com_o_proprio_nome(b, velho, novo):
         ini = len(fxs)
         for k in range(i, i + q):
             x = bytes(b[e + 48 * k:e + 48 * k + 48])
-            cita = x[20:28].split(b"\0")[0].upper().ljust(8, b"\0") == velho
+            cita = x[20:28].split(b"\0")[0].upper().ljust(8, b"\0") == velho and int.from_bytes(x[:2], "little") not in COM_EFF
             if cita:
                 fxs.append(x[:20] + novo + x[28:])
             if not cita or x[:2] == b"\x41\x01":

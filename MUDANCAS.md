@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Prova em partida das outras pagas do 2220, do furto em loja e da doação (falta rodar: espera a leva 6)
+- 2230 acerta também os 22 botões sem desenho
+- 2220: com Nalia ou Cernd na equipe, os 25.000 dos ovos saem na despedida deles (caia de 99.500 para 74.500)
+- Especialização e Ataque Poderoso: o botão usa SPCL907B e SPCL906B, que existem (falta entrar no jogo)
+- 2230 (P316): 555 poderes com nome, texto e ícone; 2250: barreira muda pela lista do jogo; Golpe Estonteante guarda o .eff
 - P182: lista das azuis fechada, 339 atos; atos_morais aceita veredito fora da busca por palavra
 - P182: 863 respostas azuis lidas; atos que pesam de 213 para 336, com as gemeas de mesmo texto e a chantagem de três arquivos contada uma vez
 - Prova da conta de virtude: 8 de 8 em partida, com o furto

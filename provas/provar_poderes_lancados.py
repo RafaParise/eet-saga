@@ -27,6 +27,7 @@ NIVEL_C, VIDA, CHEIA = 5, 300, 900
 POR_LOTE, POR_LOTE_AREA = 28, 6
 LUGARES_AREA = ((1440, 861), (3477, 808), (4172, 2294), (1290, 2666), (3121, 2877), (2689, 1761))  # onde mora alguem na BG2600: chao livre, longe um do outro
 CURA = {161: (24, 0, 0), 162: (175, 0, 2), 46: (45, 0, 0), 116: (20, 0, 0)}  # quem tira o que: a pessoa ja entra com o mal; quem nao devia receber a cura e o controle
+DA, TIRA = 171, 172  # poder nato que entra na ficha e que sai dela
 CHAMA, PULA, DEVOLVE = {67, 127}, 124, 261  # criatura chamada, teleporte, magia gasta que volta
 FRACO = 40  # vida do inimigo quando o feitico so pega quem tem pouca
 GOLPES, TARDE = {248, 249, 340}, {248, 249, 340, 272, 232}
@@ -35,7 +36,7 @@ COM_DADO = {12, 17, 18, 67, 127, 331}  # nos outros os dois numeros do dado sao 
 SORTEIA = {129}  # o jogo grava na ficha o que o dado deu
 HOSTIS = {12, 13, 24, 38, 39, 40, 45, 74, 78, 109, 128, 175, 185}  # caiu no aliado: a prova lanca no inimigo
 SEM_GOLPE = ("nenhum golpe acertou", "nao aconteceu")
-SEM_LEITURA = {2, 9, 337, 58, 77, 79, 146, 164, 171, 172, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 230, 229, 177, 124}
+SEM_LEITURA = {2, 9, 337, 58, 77, 79, 146, 164, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 230, 229, 177, 124}
 ANTES = {("DWARVEN_DEFENDER", "Defesa renovada"): ("Defesa sem medo", 81)}  # poder que so vale com outro ligado: (qual, o estado que ele poe)
 Efeito = collections.namedtuple("Efeito", "quem op p1 p2 dur fonte quando dado res", defaults=("",))  # quando: ja, golpe, aura, gatilho, revide; dur None = para sempre, 0 = na hora
 Pessoa = collections.namedtuple("Pessoa", "nivel geral mau aliado estados classe vida bits", defaults=(2, 300, 0))
@@ -175,7 +176,13 @@ def esperado(j, spl, nivel, gente, lanca="a", alvo=None, quando="ja", direto=Fal
                 elif v:
                     break
                 continue
+            if op in (DA, TIRA):
+                out.append(Efeito(dono, op, p1, p2, 0, spl.upper(), quando, dado, res.upper()))
+                continue
             if op == 210:  # Palavra de Poder: Atordoar: na ficha fica o 45, com o prazo que a vida der
+                if gente[dono].vida >= 90:  # o motor nao atordoa quem tem 90 ou mais (SPWI959, 29/12)
+                    j.leu_vida = True
+                    continue
                 out.append(Efeito(dono, 45, p1, p2, None, spl.upper(), quando, dado, "PRAZO"))
                 continue
             if op == 209:  # Palavra de Poder: Matar, a de fabrica
@@ -229,6 +236,23 @@ def magias(f):
     """[a marca de cada magia decorada: 1 = pronta, 0 = gasta]"""
     o, n = struct.unpack_from("<II", f, 0x2B0)
     return [struct.unpack_from("<I", f, z + 8)[0] & 1 for z in range(o, o + 12 * n, 12)]
+
+
+def natos(f):
+    """{poder nato que a ficha sabe: quantos usos prontos}"""
+    o, n, _, _, m, r = struct.unpack_from("<6I", f, 0x2A0)
+    nome = lambda z: f[z:z + 8].split(b"\0")[0].decode("latin1").upper()  # noqa: E731
+    out = {nome(z): 0 for z in range(o, o + 12 * n, 12) if struct.unpack_from("<H", f, z + 10)[0] == 2}
+    for z in range(m, m + 12 * r, 12):
+        if nome(z) in out:
+            out[nome(z)] += f[z + 8] & 1
+    return out
+
+
+def sabia(lote):
+    """{(letra, numero do caso, poder)} que a partida deu antes de lancar: sem isso, o que sai da ficha (172) nao tem prova"""
+    log = Path(lote) / "jogo.log"
+    return {(q, int(i), r.upper()) for q, i, r in re.findall(r'"uvz([a-e])(\d\d)",AddSpecialAbility\("(\w+)"\)', log.read_text(encoding="utf-8", errors="replace"))} if log.is_file() else set()
 
 
 def com_magia_gasta(f, tipo):
@@ -296,13 +320,21 @@ def por_base(d, base):
     sav.write_bytes(sem_moradores(sav.read_bytes(), "BG2600.ARE"))
 
 
-def anotar(caso, i, onde, moradores):
-    """poe no caso quem atendeu ao chamado e se quem se teleporta chegou, pelos lugares do primeiro save"""
+def trilha(pontos):
+    """os lugares por onde a pessoa passou de um save ao outro, de 1/8 em 1/8"""
+    pontos = [q for q in pontos if q]
+    return pontos[:1] + [tuple(a + (b - a) * k // 8 for a, b in zip(p, q)) for p, q in zip(pontos, pontos[1:]) for k in range(1, 9)]
+
+
+def anotar(caso, i, onde, moradores, outros=()):
+    """poe no caso quem atendeu ao chamado e se quem se teleporta chegou, pelos lugares do primeiro save. outros = os lugares de cada save: quem chama ferido
+    pode sair correndo, e os lobos ficam onde ele os chamou (Chamado fiel 30, 29/12)"""
     ponto = {n: (x, y) for _, n, x, y in onde if n.startswith("uvz")}
     perto = lambda p, q, r: p and q and max(abs(p[0] - q[0]), abs(p[1] - q[1])) <= r  # noqa: E731
     eu = ponto.get(f"uvza{i:02}")
     caso["pulou"] = perto(eu, ponto.get(f"uvz{caso.get('alvo')}{i:02}"), 60) if eu else None
-    caso["chegou"] = [r for r, n, x, y in onde if not n.startswith("uvz") and r not in moradores and perto(eu, (x, y), 250)] if eu else None
+    passos = trilha([{n: (x, y) for _, n, x, y in o}.get(f"uvza{i:02}") for o in outros]) or [eu]
+    caso["chegou"] = [r for r, n, x, y in onde if not n.startswith("uvz") and r not in moradores and any(perto(e, (x, y), 250) for e in passos)] if eu else None
 
 
 def julgar(caso, saves):
@@ -361,6 +393,17 @@ def julgar(caso, saves):
                 certos += 1
             else:
                 erros.append("a magia gasta nao voltou")
+            continue
+        if e.op in (DA, TIRA):
+            f = (saves[0] if e.quando == "ja" else saves[-1])[1].get(e.quem)
+            if f is None or e.op == TIRA and (e.quem, e.res) not in caso.get("sabia", ()):
+                falta.append(f"{e.quem}: poder {e.res} que sai da ficha: nao foi posto antes" if f else f"{e.quem} nao esta no save")
+            elif e.op == TIRA and e.res in natos(f):
+                erros.append(f"{e.quem} continua com {e.res}, que {e.fonte} devia tirar")
+            elif e.op == DA and not natos(f).get(e.res):
+                erros.append(f"{e.quem} nao recebeu {e.res}" if e.res not in natos(f) else f"{e.quem} recebeu {e.res} sem uso pronto")
+            else:
+                certos += 1
             continue
         if e.op in CURA:
             mal = CURA[e.op][0]
@@ -451,6 +494,16 @@ def julgar(caso, saves):
         if e.op in (248, 249) and e.dur is not None and caso.get("gasta") and any(y[0] == e.op and y[5] == e.fonte for y in tem[-1].get(e.quem, ())):
             erros.append(f"o golpe marcado {e.fonte} nao se gastou")
     return list(dict.fromkeys(erros)), list(dict.fromkeys(falta)), certos
+
+
+def caiu(lote):
+    """o jogo morreu nesta partida (rodada antiga tambem: esta no jogo.log). Queda e defeito, nunca falta de prova (29/12: o golpe do monge derrubava o jogo e saia como SEM PROVA)"""
+    log = Path(lote) / "jogo.log"
+    return log.is_file() and "(o jogo morreu)" in log.read_text(encoding="utf-8", errors="replace")
+
+
+def saida(conta, fora=()):
+    return 1 if conta["ERRO"] or conta["QUEDA"] else 2 if conta["SEM PROVA"] or fora else 0
 
 
 def veredito(erros, falta, certos):
@@ -561,8 +614,11 @@ def sem_repetir(cs):
     for c in cs:
         nomes = {}
         troca = lambda n: nomes.setdefault(n, len(nomes))  # noqa: E731
-        chave = (c["nivel"], c["alvo"], c["area"], c["gasta"], c["pre"], c["proj"], tuple(e._replace(fonte=troca(e.fonte), res=e.res if e.op == 67 else bool(e.res)) for e in c["quer"]), tuple(x.split(": ", 1)[-1] for x in c["duvida"] if "arma" not in x))
-        if not c["quer"] or chave not in vistos:
+        # o 171 e o 172 contam como quando nao se liam: a numeracao dos lotes nao anda e os saves antigos continuam legiveis
+        quer = [e for e in c["quer"] if e.op not in (DA, TIRA)]
+        duvida = sorted({x.split(": ", 1)[-1] for x in c["duvida"] if "arma" not in x} | {f"efeito {e.op}" for e in c["quer"] if e.op in (DA, TIRA)})
+        chave = (c["nivel"], c["alvo"], c["area"], c["gasta"], c["pre"], c["proj"], tuple(e._replace(fonte=troca(e.fonte), res=e.res if e.op == 67 else bool(e.res)) for e in quer), tuple(duvida))
+        if not quer or chave not in vistos:
             out.append(c)
         vistos.add(chave)
     return out, len(cs) - len(out)
@@ -591,6 +647,8 @@ def fases(E, lote):
     out = [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)'))]
     out += junto([E(f'ActionOverride(Player1,CreateCreature("{n}",[{x}.{y}],0))') for n, _, _, (x, y) in gente], 12, 200) + [(2000, "uvLog('criados')")]
     out += junto([E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("{c["pre"][0]}","uvza{i:02}"))') for i, c in enumerate(lote) if c["pre"]], 12, 200) + [(1200, "uvLog('prontos')")]
+    tirar = [E(f'ActionOverride("uvz{e.quem}{i:02}",AddSpecialAbility("{e.res}"))') for i, c in enumerate(lote) for e in dict.fromkeys(e for e in c["quer"] if e.op == TIRA)]
+    out += junto(tirar, 12, 200) + [(1200, "uvLog('sabem')")] if tirar else []
     esconde = [E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("SPWI206","uvza{i:02}"))') for i, c in enumerate(lote) if c.get("escondido")]  # poder que so vale para quem nao esta a vista
     out += junto(esconde, 12, 200) + [(1200, "uvLog('escondidos')")] if esconde else []
     out += junto([E(f'ActionOverride("uvza{i:02}",ReallyForceSpellRES("{c["spl"]}","{alvo(i, c)}"))') for i, c in enumerate(lote)], 14, 100) + [(1500, "uvLog('lancados')")] + salva(1)
@@ -758,21 +816,27 @@ def main(argv=None):
                     (over / n).unlink(missing_ok=True)
     conta = collections.Counter()
     for k in quais:
+        if caiu(a.destino / f"lote{k}"):
+            conta["QUEDA"] += 1
+            print(f"QUEDA     lote {k}: o jogo morreu; um destes derruba:", ", ".join(dict.fromkeys(c["spl"] for c in ls[k])))
         lidos = d.r.lidos(a.destino / f"lote{k}")
         moradores = {l_.split(b"\0")[0].decode("latin1").upper()[1:] for l_ in quem_mora(l.ler("bg2600", "are"))}
         antes = sorted((struct.unpack_from("<I", d.v.gam_de(x).read_bytes(), 8)[0], x) for x in (a.destino / f"lote{k}").glob("s*/000000001-*"))
-        onde = [lugares(d, antes[z][1]) for z in (0, -1)] if antes else [[], []]
+        todos = [lugares(d, x) for _, x in antes]
+        onde = [todos[0], todos[-1]] if todos else [[], []]
+        antes_sabia = sabia(a.destino / f"lote{k}")
         fichas = [(t * TIQUE, {d.v.c.txt(f[0x280:0x2A0]).lower(): f for _, f in vivos}) for t, _, vivos in lidos]
         for i, c in enumerate(ls[k]):
             saves = [(t, {q: g.get(f"uvz{q}{i:02}") for q in ("abcde" if c["area"] else "abc")}) for t, g in fichas]
-            anotar(c, i, onde[any(e.op == PULA or e.op == 67 and e.quando != "ja" for e in c["quer"])], moradores)  # teleporte e chamado pelo gatilho: no ultimo save
+            anotar(c, i, onde[any(e.op == PULA or e.op == 67 and e.quando != "ja" for e in c["quer"])], moradores, todos if any(e.op == 67 and e.quando != "ja" for e in c["quer"]) else ())  # teleporte e chamado pelo gatilho: no ultimo save
+            c["sabia"] = {(q, r) for q, z, r in antes_sabia if z == i}
             erros, falta, certos = julgar(c, saves)
             sai = veredito(erros, falta, certos)
             conta[sai] += 1
             print(f"{sai:9} {c['kit']} {c['nome']} ({c['titulo']}, {c['spl']}, nivel {c['nivel']}{', cor ' + c['pre'][0] if c['pre'] else ''}): {certos} certos" + "".join(f"\n            {x}" for x in erros)
                   + (f"\n            sem leitura: {'; '.join([*falta, *c['duvida']])[:300]}" if falta or c["duvida"] else ""))
     print(dict(conta), "| fora desta copia:", len(fora), *([", ".join(fora)] if fora else []))
-    return 1 if conta["ERRO"] else 2 if conta["SEM PROVA"] or fora else 0
+    return saida(conta, fora)
 
 
 if __name__ == "__main__":

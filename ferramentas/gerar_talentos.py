@@ -199,7 +199,7 @@ AJUDA = {
 # Forma Selvagem Extra: as formas do druida e o nivel em que a classe as da (CLABDR01)
 FORMAS_DRUIDA = [(5, "CDIDRWW"), (7, "CDIDRBB"), (9, "CDIDRPB"), (11, "CDIDRFE"), (13, "CDIDREE"), (15, "CDIDRWE")]
 # modos: talento -> (nome, icone, desenho no retrato, efeitos do ponto n)
-MODOS = {19: ("Especialização", "SPCL907", 85, lambda n: [ef(54, -n), ef(0, n)]), 47: ("Ataque Poderoso", "SPCL906", 148, lambda n: [ef(284, -n), ef(285, n)])}
+MODOS = {19: ("Especialização", "SPCL907B", 85, lambda n: [ef(54, -n), ef(0, n)]), 47: ("Ataque Poderoso", "SPCL906B", 148, lambda n: [ef(284, -n), ef(285, n)])}
 PONTOS = 5
 # golpe do monte trepidante (00CWSHM2): em 51 de 100, prende por 7 s e esmaga, 1d4 agora, aos 3 e aos 7 s; um salvamento contra morte evita o esmagamento
 PRENDE = [por(154, 0, 0, dura=7, prob=(50, 0)), por(142, 0, 144, dura=7, prob=(50, 0)), *(ef(12, 0, 0, tempo=1 if s == 0 else 4, dura=s, dado=(1, 4), salva=SALVA_MORTE, prob=(50, 0)) for s in (0, 3, 7))]
