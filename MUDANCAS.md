@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Merge branch 'p344-escala'
+- Pedidos P345 a P351 (arremesso, rastro, golpes, gestos de magia)
+- 2370 (P345): arma arremessada voa na velocidade que condiz, com conferidor e teste
+- 2340: figura de area na medida da nossa area; de 69 recusas para 24, cada uma com motivo
+- FALAS: root autorizado
+- Regra estreita de root para o rebalanceamento do disco
 - Prova do brilho com magia decorada: o elemento nunca passa do brilho da escola
 - Brilho do elemento acompanha quem conjura depressa
 - Pedra e raizes aparecem por cima do brilho; prova de um par com dez magias

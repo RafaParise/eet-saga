@@ -101,9 +101,51 @@ def test_nuvem_de_pecas_mantem_o_raio_e_o_tempo_do_nosso():
     assert not porque and (g.campo(p, "<H", 0x204), g.campo(p, "<H", 0x206), p[0x216], g.campo(p, "<H", 0x210)) == (256, 256, 10, 100)
     assert (p[0x217], g.texto(p, 0x228), g.texto(p, 0x21C), g.campo(p, "<H", 0x200)) == (254, "weba", "webx", 0x41)  # alvos nossos; o anel de faiscas sai
     assert g.projetil(p, area(150, 15, 254, b"WEBA", b"WEBX", 1, 0))[1] == "igual"
-    assert g.projetil(area(256, 1, 255), area(150, 1, 255, figura=b"#GRNRING", marcas=0))[0] is None  # figura unica de outro tamanho mostraria a area errada
-    assert g.projetil(area(256, 1, 255), area(256, 4, 255, figura=b"SUNRAYX", marcas=0))[0] is None
-    assert g.projetil(area(256, 1, 255), area(256, 1, 254, b"X", b"Y", 434, 0))[0] is None
+    anel = lambda raio, repete=1, epro=79, marcas=0x400: area(raio, repete, 255, figura=b"#GRNRING", epro=epro, marcas=marcas)  # noqa: E731
+    p, porque = g.projetil(area(256, 1, 255, epro=53), anel(180))
+    assert not porque and (g.texto(p, 0x21C), g.campo(p, "<H", 0x206), g.campo(p, "<H", 0x214), g.campo(p, "<H", 0x21A), g.campo(p, "<H", 0x200)) == ("#grnring", 256, 0, 79, 0x441)
+    assert g.projetil(area(2000, 1, 255), anel(256))[0] is None  # alem do dobro
+    assert g.projetil(area(256, 1, 255), anel(256, 4))[0] and g.projetil(area(256, 10, 255), anel(256, 10))[0]
+    assert g.projetil(area(256, 10, 255), anel(256))[0] is None  # a figura de uma vez so se repetiria
+    assert g.projetil(area(256, 1, 255), anel(256, marcas=0xC00))[0] is None  # cone por circulo
+    assert g.projetil(area(256, 1, 255), anel(256, epro=479), {}, {478: "raio"})[0] is None
+    assert g.projetil(area(256, 1, 255, epro=448), anel(256, epro=513), {447: "onda"}, {512: "onda"})[0]  # o mesmo, com outro numero
+    p = g.projetil(area(256, 1, 255), area(256, 1, 254, b"X", b"Y", 1, 0)[:0x214] + b"\xb2\1" + area(256, 1, 254, b"X", b"Y", 1, 0)[0x216:])[0]
+    assert g.texto(p, 0x228) == "x" and g.campo(p, "<H", 0x214) == 0  # o segundo projetil dele nao vem
+
+
+def test_a_figura_em_outro_tamanho():
+    import numpy as np
+    pal = bytes(4) + b"".join(bytes((k, k, k, 0)) for k in range(1, 256))
+    um, dois = np.full((40, 60), 200, np.uint8), np.zeros((20, 20), np.uint8)
+    dois[:, 10:] = 100
+    corpo = struct.pack("<HBBIII", 2, 1, 0, 24, 24 + 24 + 4, 24 + 24 + 4 + 1024)
+    onde = 24 + 28 + 1024 + 6
+    b = (b"BAM V1  " + corpo + struct.pack("<HHhhI", 60, 40, 30, 20, onde | 1 << 31) + struct.pack("<HHhhI", 20, 20, 10, -4, onde + 2400 | 1 << 31)
+         + struct.pack("<HH", 3, 0) + pal + struct.pack("<3H", 0, 1, 0) + um.tobytes() + dois.tobytes())
+    m = g.redimensionar(b, 0.5)
+    assert [q[:4] for q in g.quadros(m)] == [(30, 20, 15, 10), (10, 10, 5, -2)]
+    assert set(g.cru(m, 0)[1]) == {200} and g.cru(m, 1)[1][:10] == bytes(5) + bytes([100] * 5)
+    from bam_foto import ciclos
+    assert ciclos(m) == ciclos(b) == [[0, 1, 0]]
+    assert [q[:2] for q in g.quadros(g.redimensionar(b, 1.5))] == [(90, 60), (30, 30)]
+
+
+@pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
+def test_na_medida_do_jogo():
+    a, i = Leitor(COPIA), Leitor(g.dm.IWD)
+    for x, y, menor in (("hold", "hold", 0.35), ("dispel", "idpro246", 0.5), ("spklarch", "hold", 1.3), ("inareanp", "idpro274", 1)):
+        o, t = a.ler(x, "pro"), i.ler(y, "pro")
+        p, porque = g.projetil(o, t, g.numeros(a), g.numeros(i))
+        assert not porque, (x, porque)
+        p, fig = g.na_medida(a, i, o, t, p)
+        n = g.texto(p, 0x21C)
+        assert set(fig) == {(n, "bam"), (n, "vvc")} and g.texto(fig[n, "vvc"], 8) == n and not a.ler(n, "vvc") or a.ler(n, "vvc") == fig[n, "vvc"]
+        dele = g.quadros(i.ler(g.texto(i.ler(g.texto(t, 0x21C), "vvc"), 8), "bam"))
+        razao = max(w for w, *_ in g.quadros(fig[n, "bam"])) / max(w for w, *_ in dele)
+        assert menor <= razao <= menor + 0.15, (x, razao)
+    o = a.ler("iceglyp", "pro")
+    assert g.projetil(o, i.ler("iceglyp", "pro"), g.numeros(a), g.numeros(i))[1] == "igual"  # ja e o mesmo desenho, com o raio da saga
 
 
 def test_cada_regra_de_troca():

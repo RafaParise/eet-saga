@@ -202,3 +202,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2340 | Quem recebe a magia, e o projétil dela, com o desenho do Icewind Dale |
 | 2350 | Itens de teste, sem livro que os descreva, ficam fora do jogo |
 | 2360 | O Escudo de Fogo do Balor marca quem o tem |
+| 2370 | Adaga, dardo, azagaia, machado e martelo arremessados voam mais depressa |

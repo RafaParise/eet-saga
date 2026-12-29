@@ -1,0 +1,36 @@
+// voo_do_arremesso.tph - P345, 29/12/2026, pedido do Rafael: faca, martelo e machado arremessados eram lentos no ar.
+// Medido antes: martelo 20, machado 30, azagaia 35, adaga e dardo 40; flecha, virote e bala 60. Agora: adaga, dardo e azagaia 55, machado e martelo 50, sempre abaixo da flecha. A escala e nossa: nenhum livro da a velocidade no ar.
+// So a velocidade do projetil muda (0x0a). Dano, acerto, alcance e ataques ficam. Cuspe de criatura (acidblob) nao e arma jogada e fica; quem ja voa mais depressa tambem.
+// Conferidor: ferramentas/voo_do_arremesso.py. Teste: test_voo_do_arremesso.py. Rodar duas vezes da no mesmo.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_voa BEGIN 16 => 55 24 => 55 29 => 55 21 => 50 25 => 50 END
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_tipo
+    PATCH_IF VARIABLE_IS_SET $uv_voa(~%uv_tipo%~) BEGIN
+      READ_LONG 0x64 uv_o
+      READ_SHORT 0x68 uv_n
+      FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+        uv_h = uv_o + 0x38 * uv_i
+        PATCH_IF BYTE_AT uv_h = 2 AND SHORT_AT (uv_h + 0x2a) > 1 BEGIN
+          uv_p = SHORT_AT (uv_h + 0x2a) - 1
+          LOOKUP_IDS_SYMBOL_OF_INT uv_s ~projectl~ uv_p
+          TO_LOWER uv_s
+          PATCH_IF NOT VARIABLE_IS_SET $uv_pro(~%uv_s%~) BEGIN SET $uv_pro(~%uv_s%~) = 0 END
+          PATCH_IF $uv_pro(~%uv_s%~) < $uv_voa(~%uv_tipo%~) BEGIN SET $uv_pro(~%uv_s%~) = $uv_voa(~%uv_tipo%~) END
+        END
+      END
+    END
+  END
+BUT_ONLY
+ACTION_PHP_EACH uv_pro AS uv_s => uv_v BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_s%.pro~ BEGIN
+    COPY_EXISTING ~%uv_s%.pro~ ~override~
+      PATCH_IF SOURCE_SIZE >= 0x200 BEGIN
+        READ_SHORT 0x08 uv_t
+        READ_SHORT 0x0a uv_de
+        READ_ASCII 0x104 uv_fig (8) NULL
+        PATCH_IF uv_t = 2 AND uv_de < uv_v AND ~%uv_fig%~ STRING_COMPARE_CASE ~acidblob~ BEGIN WRITE_SHORT 0x0a uv_v END
+      END
+    BUT_ONLY
+  END
+END

@@ -4,7 +4,7 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 140 de 344 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento, com 140 de 351 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
 
 ## O que esta versão tem que o original não tem
 
@@ -419,7 +419,7 @@ Ainda sem lugar nas seções acima.
 - P295 📋 A funda gira na mão com a bala à vista, na cor da bala que vai ser atirada
 - P296 📋 A flecha no arco e o virote na besta aparecem, antes do tiro, na cor da munição que vai ser atirada
 - P297 📋 A corda do arco e a da besta aparecem e se movem com o tiro
-- P298 📋 Corrigir as animações de arremesso do martelo e da lança (e das outras armas de arremesso): a arma sai da mão, voa certa e volta a aparecer
+- P298 🔨 Corrigir as animações de arremesso do martelo e da lança (e das outras armas de arremesso): a arma sai da mão, voa certa e volta a aparecer
 - P299 ✅ Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga
 - P300 ✅ Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma
 - P301 📋 Mod de preconceito de raça e sub-raça em toda a saga: quem fala com um drow, um duergar ou um meio-orc reage à raça, tanto se for o protagonista quanto se for alguém da equipe que está falando (exemplos dele: o protagonista bardo drow, a Astrid duergar, a Bodil meia-orc, malvista por orcs e pela maioria dos humanos). É para o final do projeto
@@ -466,6 +466,13 @@ Ainda sem lugar nas seções acima.
 - P342 🔨 Especialista em besta e especialista em funda tão bons quanto o especialista em arco: hoje o arco é obrigatório numa equipe forte (exemplo dele; vale para toda arma de longe, arremesso inclusive)
 - P343 🔨 Lançamento de feitiço refeito com base no Icewind Dale: cada magia mantém a animação da escola dela (exemplo dele: os orbes roxos da Bola de Fogo), misturada com o elemento, a cor ou uma referência do poder que vai sair (na Bola de Fogo, os mesmos orbes misturados em fogo), como quem abre um portal para a dimensão de onde a magia vem
 - P344 🔨 Animações das próprias magias (projétil, explosão, área, aura e efeito em quem recebe) refeitas e melhoradas com base nas do Icewind Dale, em todos os feitiços
+- P345 📋 Arma arremessada voa na velocidade que condiz: faca, martelo e machado hoje são lentos no ar (exemplos dele; vale para toda arma e objeto que se joga, dardo e azagaia inclusive)
+- P346 📋 Arma com dano de elemento ou magia mostra o rastro dele: fogo, gelo, raio, ácido, magia e os demais, no caminho do arremesso e no caminho do golpe corpo a corpo
+- P347 📋 Mais formas de arremessar e de golpear, somadas às originais e sorteadas, para nunca ver sempre o mesmo movimento
+- P348 📋 Novos movimentos de mãos ao lançar feitiço, diferentes para cada tipo de magia (escola ou efeito), mantendo os originais
+- P349 📋 Movimentos próprios para as magias de sacerdote, diferentes dos do mago
+- P350 📋 Movimentos próprios para as magias de druida, diferentes dos do mago e dos do sacerdote
+- P351 📋 Revisar todas as animações originais dos personagens e somar mais movimentos a elas
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -502,6 +509,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2340: Quem recebe a magia, e o projétil dela, com o desenho do Icewind Dale
 - Componente 2350: Itens de teste, sem livro que os descreva, ficam fora do jogo
 - Componente 2360: O Escudo de Fogo do Balor marca quem o tem
+- Componente 2370: Adaga, dardo, azagaia, machado e martelo arremessados voam mais depressa
 
 # Por dentro do projeto
 
@@ -515,10 +523,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 344 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 186 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 351 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 187 componentes, um a um |
 
-Em números: 735 programas em Python e 2717 testes automáticos.
+Em números: 736 programas em Python e 2721 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -7,20 +7,30 @@ Regra (folhas olhadas em 29/12): so se troca CLARAO (141, ou 215 que dura ate 6 
 O generico dele (um por escola) toma o lugar do brilho por numero (141); a figura propria da saga (olho, asas, pedra) fica, e o generico vai junto.
 Alvo, salvaguarda, resistencia, poder e chance sao os do clarao que ja estava la. Fora dos livros so muda a magia de mesmo nome que ja tinha desenho: as outras sao pecas internas.
 Projetil: um novo por par (uvprNNN), com raio, alvos, velocidade e repeticoes NOSSOS e a figura dele. Nuvem e teia entram: o motor espalha as pecas dele pelo nosso raio.
-Ficam como estao os de tipo diferente, os de figura unica de outro tamanho e os que alguem barra por numero, menos os quatro de NO_LUGAR, que mudam dentro do proprio arquivo.
+Figura unica de outro tamanho entra redimensionada pela razao dos raios (uvXXXXXX), nunca menor que ESCALA_MINIMA nem alem do dobro; a coluna de luz marca um ponto e fica do tamanho dela.
+O segundo projetil que ele solta ao explodir nao vem: a conta de quem e atingido e a nossa. Figura que se repete so entra onde o nosso tambem se repete.
+Ficam como estao os de tipo diferente e os que alguem barra por numero, menos os quatro de NO_LUGAR, que mudam dentro do proprio arquivo.
 """
 import re
 import struct
 import sys
+import zlib
 from pathlib import Path
+
+import numpy as np
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import desenho_da_magia as dm  # noqa: E402
+from bam_foto import abre, cru  # noqa: E402
 from elemento_da_magia import LANCA  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 GENERICO = {"abjurh", "alterh", "invoch", "enchah", "illush", "divinh", "necroh", "conjuh", "#gendivi"}
 CLARAO = 6  # segundos
+ESCALA_MINIMA = 0.35  # a figura do Icewind Dale tem de largura uns 0,9 do raio: a 0,35 ela ainda se ve e cabe na nossa area
+VISIVEL = [(0x10, 0x28), (0x28, 0x2A), (0x104, 0x114), (0x208, 0x210), (0x21C, 0x224), (0x228, 0x238)]  # os nomes: sons, faisca, voo, explosao e pecas de um .pro
+VISIVEL_CRU = [(0x100, 0x104), (0x217, 0x219), (0x238, 0x300)]  # e os numeros
 NO_LUGAR = {"cloud", "cloudkil", "lightb", "scorcher"}  # ha imunidade a eles por numero, e so a familia da magia os usa: muda a figura dentro do proprio arquivo
 LIVRO = re.compile(r"sp(wi|pr)[1-9]\d\d")
 
@@ -211,12 +221,10 @@ def plano_projeteis(a, i, muda):
             if not x or not y or x.startswith("uvpr") or campo(h, "<H", 0x26) < 2 or campo(dele, "<H", 0x26) < 2:
                 novas.append(h)
                 continue
-            if campo(h, "<H", 0x26) - 1 in presos and x not in NO_LUGAR:
-                fica[x, y] = "ha imunidade a este projetil, por numero"
-                novas.append(h)
-                continue
             if (x, y) not in feitos:
-                p, porque = projetil(a.ler(x, "pro"), i.ler(y, "pro"))
+                p, porque = projetil(a.ler(x, "pro"), i.ler(y, "pro"), na, ni)
+                if not porque and campo(h, "<H", 0x26) - 1 in presos and x not in NO_LUGAR:
+                    porque = "ha imunidade a este projetil, por numero"
                 if porque:
                     feitos[x, y] = None
                     if porque != "igual":
@@ -228,11 +236,13 @@ def plano_projeteis(a, i, muda):
                         artes |= {z for c in (0x21C, 0x228, 0x230) if len(p) >= 0x300 and (z := texto(p, c))}
                         muda |= som(a, i, p)
                 else:
+                    p, figuras = na_medida(a, i, a.ler(x, "pro"), i.ler(y, "pro"), p)
+                    muda |= figuras
                     k = len(pros) + 1
                     nome, num = f"uvpr{velhos + k:03}", max(na) + k
                     pros[nome] = (num, p)
                     feitos[x, y] = num
-                    artes |= {z for c in (0x21C, 0x228, 0x230) if len(p) >= 0x300 and (z := texto(p, c))}
+                    artes |= {z for c in (0x21C, 0x228, 0x230) if len(p) >= 0x300 and (z := texto(p, c)) and (z, "bam") not in figuras}
                     muda |= som(a, i, p)
             if num := feitos[x, y]:
                 h = bytearray(h)
@@ -242,6 +252,70 @@ def plano_projeteis(a, i, muda):
         if novas != hs:
             muda[n, "spl"] = escrever(cab, novas, comeco, efs)
     return muda, pros, artes, [f"{x} por {y}: {m}" for (x, y), m in sorted(fica.items())]
+
+
+def na_medida(a, i, o, t, p):
+    """(o .pro novo com a figura de area no tamanho da nossa area, {arquivos da figura}); nada muda quando ela ja serve"""
+    if len(p) < 0x300 or not (nome := texto(t, 0x21C)) or texto(p, 0x21C) != nome:
+        return p, {}
+    v = i.ler(nome, "vvc")
+    bam = i.ler(texto(v, 8) if v else nome, "bam")
+    if not bam:
+        return p, {}
+    w, h = max((w, h) for w, h, *_ in quadros(bam))
+    ro, rt = campo(o, "<H", 0x206), campo(t, "<H", 0x206)
+    pecas = t[0x217] == 254
+    escala = 1.0 if pecas or h > 2 * w or abs(ro - rt) * 4 <= ro else max(ro / rt, ESCALA_MINIMA)
+    meu = a.ler(nome, "bam")
+    tapa = v and not a.ler(nome, "vvc") and meu and len(quadros(meu)) != len(quadros(bam))  # na saga este nome e de outra figura
+    if escala == 1.0 and not tapa:
+        return p, {}
+    novo_nome = f"uv{zlib.crc32(f'{nome}{escala:.3f}'.encode()) & 0xFFFFFF:06x}"
+    fig = {(novo_nome, "bam"): bam if escala == 1.0 else redimensionar(bam, escala)}
+    if v:
+        v = bytearray(v)
+        v[8:16] = novo_nome.encode().ljust(8, b"\0")
+        struct.pack_into("<3i", v, 0x28, *(round(x * escala) for x in struct.unpack_from("<3i", v, 0x28)))
+        fig[novo_nome, "vvc"] = bytes(v)
+    p = bytearray(p)
+    p[0x21C:0x224] = novo_nome.encode().ljust(8, b"\0")
+    return bytes(p), fig
+
+
+def quadros(b):
+    """[(largura, altura, centro x, centro y, dados)] de um BAM V1"""
+    b = abre(b)
+    n, onde = campo(b, "<H", 8), campo(b, "<I", 12)
+    return [struct.unpack_from("<HHhhI", b, onde + 12 * k) for k in range(n)]
+
+
+def redimensionar(b, escala):
+    """o mesmo BAM V1 em outro tamanho, com a paleta dele. So para figura que soma luz (VVC 'blended'): o fundo e preto e a borda macia vira cor mais escura"""
+    b = abre(b)
+    nq, nc, rle, of, op, ol = struct.unpack_from("<HBBIII", b, 8)
+    pal = np.frombuffer(b, np.uint8, 1024, op).reshape(256, 4)[:, [2, 1, 0, 3]].astype(np.float32)
+    alfa = np.where(pal[:, 3] == 0, 255, pal[:, 3]) / 255  # zero quer dizer opaco
+    luz = pal[:, :3] * alfa[:, None]
+    luz[0] = 0
+    fim = of + 12 * nq + 4 * nc
+    usados = max((sum(struct.unpack_from("<HH", b, of + 12 * nq + 4 * c)) for c in range(nc)), default=0)
+    cabeca = 24 + 12 * nq + 4 * nc
+    novos, dados, soma = [], [], cabeca + 1024 + 2 * usados
+    for k, (w, h, cx, cy, _) in enumerate(quadros(b)):
+        im = np.zeros((1, 1, 3), np.float32)
+        if w and h:
+            im = luz[np.frombuffer(cru(b, k)[1], np.uint8).reshape(h, w)]
+        nw, nh = max(1, round(w * escala)), max(1, round(h * escala))
+        im = np.stack([np.asarray(Image.fromarray(im[:, :, c]).resize((nw, nh), Image.Resampling.BOX if escala < 1 else Image.Resampling.BILINEAR)) for c in range(3)], -1).round().astype(np.int32)
+        cores, volta = np.unique(im.reshape(-1, 3), axis=0, return_inverse=True)
+        perto = np.concatenate([((x[:, None] - luz[None]) ** 2).sum(-1).argmin(1) for x in np.array_split(cores, len(cores) // 4096 + 1)])
+        px = perto[volta.reshape(-1)].astype(np.uint8)
+        px[im.reshape(-1, 3).max(1) < 6] = 0
+        novos.append(struct.pack("<HHhhI", nw, nh, round(cx * escala), round(cy * escala), soma | 1 << 31))
+        dados.append(px.tobytes())
+        soma += len(px)
+    return (b"BAM V1  " + struct.pack("<HBBIII", nq, nc, rle, 24, cabeca, cabeca + 1024) + b"".join(novos) + b[of + 12 * nq:fim]
+            + b[op:op + 1024] + b[ol:ol + 2 * usados] + b"".join(dados))
 
 
 def no_golpe(d, deles):
@@ -257,13 +331,27 @@ def texto(d, o):
     return d[o:o + 8].split(b"\0")[0].decode("latin-1").lower()
 
 
-def projetil(o, t):
-    """(nosso .pro com a figura dele, motivo de nao dar)"""
+def outro(d, nomes):
+    """o projetil que faz a explosao deste, pelo nome"""
+    k = campo(d, "<H", 0x21A)
+    return "" if k in (0, 1, 79) else nomes.get(k - 1, str(k))
+
+
+def mesmo_desenho(o, t):
+    """os dois .pro ja mostram e tocam o mesmo"""
+    ve = lambda d: [d[p:q].split(b"\0")[0].lower() if q - p > 2 else d[p:q] for i, j in VISIVEL if j <= len(d) for p, q in ([(x, x + 8) for x in range(i, j, 8)] if j - i >= 8 else [(i, j)])]  # noqa: E731
+    return len(o) == len(t) and ve(o) == ve(t) and all(o[i:j] == t[i:j] for i, j in VISIVEL_CRU)
+
+
+def projetil(o, t, no={}, nt={}):
+    """(nosso .pro com a figura dele, motivo de nao dar); no e nt: os numeros de cada jogo"""
     if len(o) < 0x200 or len(t) < 0x200:
         return None, "um dos lados nao tem figura"
     tipo = campo(o, "<H", 8)
     if tipo != campo(t, "<H", 8):
         return None, "tipo diferente"
+    if mesmo_desenho(o, t):
+        return bytes(o), "igual"
     n = bytearray(o)
     if texto(t, 0x104) or campo(t, "<H", 0x28):  # o dele aparece voando: faisca, som e figura do voo; senao fica o nosso voo
         n[0x0C:0x10], n[0x28:0x2C], n[0x100:0x200] = t[0x0C:0x10], t[0x28:0x2C], t[0x100:0x200]
@@ -273,22 +361,23 @@ def projetil(o, t):
         if len(o) < 0x300 or len(t) < 0x300:
             return None, "area cortada"
         ro, rt = campo(o, "<H", 0x206), campo(t, "<H", 0x206)
+        figura = texto(t, 0x21C)
         pecas = t[0x217] == 254 and (texto(t, 0x228) or texto(t, 0x230))  # o motor espalha pecas pequenas pelo raio, que e o nosso
-        if (o[0x216] != 1 or t[0x216] != 1) and not pecas:
-            return None, "repete no chao sem pecas que se espalhem"
-        if not pecas and abs(ro - rt) * 4 > ro:
+        if outro(t, nt) and outro(t, nt) != outro(o, no) and t[0x21A:0x21C] != o[0x21A:0x21C]:
+            return None, "a explosao dele e outro projetil"
+        if (campo(t, "<H", 0x200) ^ campo(o, "<H", 0x200)) & 0x800:
+            return None, "um e cone e o outro e circulo"
+        if figura and not pecas and o[0x216] != 1 and t[0x216] == 1:
+            return None, "o nosso repete no chao e a figura dele e de uma vez so"
+        if figura and not pecas and ro > 2 * rt:
             return None, f"a figura dele e de raio {rt} e a area e de {ro}"
-        if campo(t, "<H", 0x214) or campo(t, "<H", 0x200) & 0x10 or campo(t, "<H", 0x21A) not in (0, 1, 79, campo(o, "<H", 0x21A)):
-            return None, "a explosao dele usa outro projetil"
         if pecas:
             n[0x226:0x300] = t[0x226:0x300]
-            n[0x212:0x216], n[0x217:0x224] = t[0x212:0x216], t[0x217:0x224]
+        if pecas or figura:  # figura de area: entra ela, sai o anel de faiscas
+            n[0x212:0x214], n[0x214:0x216], n[0x217:0x224] = t[0x212:0x214], bytes(2), t[0x217:0x21A] + (o if outro(t, nt) else t)[0x21A:0x21C] + t[0x21C:0x224]
             struct.pack_into("<H", n, 0x200, campo(o, "<H", 0x200) & ~0x430 | campo(t, "<H", 0x200) & 0x420)
-        elif texto(t, 0x21C):  # figura de area: entra ela, sai o anel de faiscas
-            struct.pack_into("<H", n, 0x200, campo(o, "<H", 0x200) & ~0x430 | campo(t, "<H", 0x200) & 0x420)
-            n[0x212:0x216], n[0x217:0x224] = t[0x212:0x216], t[0x217:0x224]
-        if texto(t, 0x208) and (pecas or texto(t, 0x21C)):
-            n[0x208:0x210] = t[0x208:0x210]
+            if texto(t, 0x208):
+                n[0x208:0x210] = t[0x208:0x210]
     return bytes(n), "" if bytes(n) != o else "igual"
 
 
@@ -336,6 +425,11 @@ def conferir(jogo):
     artes, fica = artes | artes2, fica + fica2
     ruim = [f"{n}.pro: falta" for n in pros] + [f"{n}.{x}: falta o desenho do Icewind Dale" for n, x in sorted(muda)]
     ruim += [f"{n}.{x}: falta ou difere do do Icewind Dale" for (n, x), d in arquivos(a, i, artes).items() if a.ler(n, x) != d]
+    for n in numeros(a).values():  # a figura de cada projetil novo existe, com o quadro dela
+        if n.startswith("uvpr") and (d := a.ler(n, "pro")) and len(d) >= 0x300 and (f := texto(d, 0x21C)):
+            v = a.ler(f, "vvc")
+            if not a.ler(texto(v, 8) if v else f, "bam"):
+                ruim.append(f"{n}.pro: a figura {f} nao existe")
     if not artes:
         ruim.append("nenhum desenho do Icewind Dale achado: a leitura nao vale")
     print(*ruim[:40], *fica, sep="\n")
