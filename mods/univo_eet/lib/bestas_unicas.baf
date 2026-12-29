@@ -1,0 +1,25 @@
+// Gerado por ferramentas/gerar_unicos.py; nao editar a mao. Unico repetido que a equipe ja tem sai das lojas.
+
+IF // Besta Pesada de Repetição +3
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_uhxbw5a","GLOBAL",0)
+  PartyHasItem("uhxbw5a")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("53heggr","uhxbw5a",1)
+    RemoveStoreItem("ldd_nym","uhxbw5a",1)
+    SetGlobal("uv_ja_uhxbw5a","GLOBAL",1)
+    Continue()
+END
+
+IF // Besta Leve de Repetição +3
+  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")
+  Global("uv_ja_ulxbw5a","GLOBAL",0)
+  PartyHasItem("ulxbw5a")
+THEN
+  RESPONSE #100
+    RemoveStoreItem("53heggr","ulxbw5a",1)
+    RemoveStoreItem("ldd_nym","ulxbw5a",1)
+    SetGlobal("uv_ja_ulxbw5a","GLOBAL",1)
+    Continue()
+END

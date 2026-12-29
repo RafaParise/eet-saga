@@ -4,8 +4,10 @@
 pares:  dez conjuradores neutros em volta do heroi lancam, ao mesmo tempo, uma magia de cada par; duas fotos por lote.
 casos:  cinco conjuradores com a mesma magia de tempo 9 (Bola de Fogo sem efeito no alvo): normal; com o tempo de conjurar 6 menor (189); com -10 (instantanea); interrompida por dano; morta no meio. Uma foto por segundo.
 As magias da prova sao as DO JOGO, com o efeito que o componente pos; so perdem os efeitos do alvo e ganham tempo 9. Tudo sai da override no fim.
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_brilho_pares.py COPIA DESTINO pares|casos
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_brilho_pares.py COPIA DESTINO pares|casos|par:evfr
+par:SIGLA: ate dez magias diferentes do mesmo par, para saber se a falha e da magia ou do par.
 """
+import os
 import re
 import struct
 import sys
@@ -15,7 +17,9 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brilho_das_magias as g  # noqa: E402
+import convidados  # noqa: E402
 import lugar_aberto as la  # noqa: E402
+import pericias  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_brilho as pb  # noqa: E402
 import provar_resistencias as q  # noqa: E402
@@ -59,8 +63,13 @@ def main():
     molde = q.mm.alvo(q.mm.gm.Leitor(copia), "a")
     tab = g.tabela(l)
     um_de = {}
-    for n, par in sorted(tab.items()):
-        um_de.setdefault(par, n)
+    if modo.startswith("par:"):
+        modo, so = "pares", modo[4:]
+        do_par = [n for n, par in sorted(tab.items()) if par[4:] == so]
+        um_de = {f"uvcg{n}": n for n in do_par[::max(1, len(do_par) // 10)][:10]}
+    else:
+        for n, par in sorted(tab.items()):
+            um_de.setdefault(par, n)
     novos = {f"uvbc{i}.cre": q.bicho(molde, f"uvbc{i}") for i in range(10)}
     cria = " ".join(E(f'ActionOverride(Player1,CreateCreatureObjectOffset("uvbc{i}",Player1,[{x}.{y}]))') for i, (x, y) in enumerate(LUGARES if modo == "pares" else CASOS))
     fases, passos, fotos = la.fases(cria), la.VAZIA, []
@@ -75,14 +84,17 @@ def main():
         novos["uvbp00.spl"] = lenta(l.ler("spwi304", "spl"))
         for i, efs in enumerate(((), [(189, 6, 0)], [(189, 10, 0)], (), ())):
             novos[f"uvbc{i}.cre"] = q.bicho(molde, f"uvbc{i}", efs=efs)
-        novos["uvbdor.spl"] = q.magia([(12, 5, 0, 1, 0, 0)])
-        fases += [(2000, " ".join(E(f'ActionOverride("uvbc{i}",ForceSpellRES("uvbp00",Myself))') for i in range(5))),
-                  (9000, E('ActionOverride("uvbc3",ApplySpellRES("uvbdor",Myself))') + " " + E('ActionOverride("uvbc4",Kill(Myself))'))]
+        fases += [(2000, " ".join(E(f'ActionOverride("uvbc{i}",{"Force" if i < 3 else ""}Spell{"" if i < 3 else "NoDec"}RES("uvbp00",Myself))') for i in range(5))),
+                  (9000, E('ActionOverride(Player1,ApplyDamage("uvbc3",5,CRUSHING))') + " " + E('ActionOverride(Player1,Kill("uvbc4"))'))]
         passos += " log:UVREF.fase.5[.] " + " espera:0.6 ".join(f"foto:c{k:02}" for k in range(12))
     fases.append((500, ""))
     sobra = [n for n in novos if (copia / "override" / n).exists()]
     if sobra:
         sys.exit(f"ja existem na copia: {sobra[:5]}")
+    log = destino / "brilho.txt"
+    destino.mkdir(parents=True, exist_ok=True)
+    log.unlink(missing_ok=True)
+    os.environ.update(UVABRIU_SO=f"{convidados.compilar()} {pericias.compilar()}", UVPERICIAS_LOG=str(log.resolve()))
     try:
         for n, d in novos.items():
             (copia / "override" / n).write_bytes(d)

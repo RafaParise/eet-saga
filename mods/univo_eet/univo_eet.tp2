@@ -1593,6 +1593,10 @@ BEGIN @1620 DESIGNATED 2310 LABEL ~univo_eet-bestas-a-venda~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 
 INCLUDE ~univo_eet/lib/bestas_a_venda.tph~
+// a trava do 830 para as duas de Repetição +3, que só este componente põe em mais de uma loja (gerar_unicos.py --gerar-depois)
+EXTEND_TOP ~baldur.bcs~ ~univo_eet/lib/bestas_unicas.baf~
+EXTEND_TOP ~baldur25.bcs~ ~univo_eet/lib/bestas_unicas.baf~
+EXTEND_TOP ~bdbaldur.bcs~ ~univo_eet/lib/bestas_unicas.baf~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P341: o ataque a mais do arremesso valia tambem no golpe de mao. DEPOIS de tudo que cria arma de arremesso e do 2190 (usa estados de feitico livres), ANTES do 1690. Confere: ferramentas/arremesso_de_perto.py. Teste: test_arremesso_de_perto.py
@@ -1641,6 +1645,14 @@ BEGIN @1624 DESIGNATED 2350 LABEL ~univo_eet-so-de-depuracao~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 
 INCLUDE ~univo_eet/lib/so_de_depuracao.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// univo-core, 29/12: no BALSHLD o gatilho (232) vinha antes do 233, e o motor perdia a marca. So muda a ordem. Confere: gatilho_no_meio.py (univo-core). Teste: test_escudo_do_balor.py (univo-core)
+BEGIN @1625 DESIGNATED 2360 LABEL ~univo_eet-escudo-do-balor~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~balshld.spl~ @3
+
+INCLUDE ~univo_eet/lib/escudo_do_balor.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista

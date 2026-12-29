@@ -1,0 +1,27 @@
+// escudo_do_balor.tph - o Escudo de Fogo do Balor (BALSHLD) marca quem o tem na estatistica 125 (WIZARD_FIRE_SHIELD), mas a marca vem DEPOIS do gatilho (232) e o motor a perde.
+// Medido em partida (univo-core, 29/12/2026, copia 3af063f): como estava, a ficha fica sem o 233; com o gatilho por ultimo, 328, 233 e 232 entram os tres.
+// So muda a ordem dos efeitos da habilidade: o 232 desce ate o fim. Instalar duas vezes da no mesmo.
+COPY_EXISTING ~balshld.spl~ ~override~
+  READ_LONG 0x64 uv_h
+  READ_SHORT 0x68 uv_n
+  READ_LONG 0x6a uv_fx
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    READ_SHORT (uv_h + 0x28 * uv_i + 0x1e) uv_q
+    READ_SHORT (uv_h + 0x28 * uv_i + 0x20) uv_p
+    FOR (uv_volta = 1; uv_volta < uv_q; ++uv_volta) BEGIN
+      FOR (uv_k = 0; uv_k < uv_q - 1; ++uv_k) BEGIN
+        SET uv_a = uv_fx + 0x30 * (uv_p + uv_k)
+        READ_SHORT uv_a uv_op
+        READ_SHORT (uv_a + 0x30) uv_op2
+        PATCH_IF (uv_op = 232) AND (uv_op2 != 232) BEGIN
+          FOR (uv_b = 0; uv_b < 0x30; uv_b += 4) BEGIN
+            READ_LONG (uv_a + uv_b) uv_x
+            READ_LONG (uv_a + uv_b + 0x30) uv_y
+            WRITE_LONG (uv_a + uv_b) uv_y
+            WRITE_LONG (uv_a + uv_b + 0x30) uv_x
+          END
+        END
+      END
+    END
+  END
+BUT_ONLY

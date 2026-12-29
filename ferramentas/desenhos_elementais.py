@@ -142,16 +142,20 @@ def agua(t, f, r):
 
 
 def pedra(t, f, r):
-    """lascas de rocha giram em volta, umas na frente e outras atras; poeira cai"""
-    for i in range(9):
-        a = TAU * (f + i) / 9  # um nono de volta por ciclo: cada lasca chega ao lugar da seguinte
-        x, y, q = cos(a) * r * 1.55, sin(a) * r * 0.7 + r * 0.08 * sin(TAU * f + i * TAU / 3), 5.2
-        frente = 0.55 + 0.4 * sin(a)
+    """lascas grandes de rocha giram em volta, umas na frente e outras atras, cada uma com o rasto de poeira; mais poeira cai"""
+    for i in range(7):
+        a = TAU * (f + i) / 7  # um setimo de volta por ciclo: cada lasca chega ao lugar da seguinte
+        frente = 0.8 + 0.2 * sin(a)
+        onde = lambda b, i=i: (cos(b) * r * 1.8, sin(b) * r * 0.95 + r * 0.1 * sin(TAU * f + i * TAU / 7))  # noqa: E731
+        t.linha([onde(a - 0.09 * j) for j in range(1, 8)], frente * 0.55, 4.5, True)
+        x, y = onde(a)
+        q = 9 * (0.85 + 0.25 * (i % 3) / 2)
         pts = [(x + cos(k * TAU / 6) * q * (1, 0.75, 1.1, 0.8, 1, 0.7)[k], y + sin(k * TAU / 6) * q * (0.9, 1, 0.7, 1, 0.8, 1.1)[k]) for k in range(6)]
-        t.forma(pts, frente * 0.5)
-        t.linha([pts[3], pts[4], pts[5]], frente + 0.2, 1.3)
-    for i, v, b, s in vidas(14, f, 6):
-        t.ponto((s[1] - 0.5) * 2.5 * r, (0.1 + 1.3 * v * v) * r + 3 * s[2], 0.7, b * 0.6)
+        t.forma(pts, frente * 0.42)
+        t.linha([pts[2], pts[3], pts[4], pts[5]], 1, 1.8)
+        t.linha([pts[4], (x, y), pts[1]], 0.75, 1.2)
+    for i, v, b, s in vidas(18, f, 6):
+        t.ponto((s[1] - 0.5) * 3.4 * r, (0.1 + 1.4 * v * v) * r + 3 * s[2], 1.1, b * 0.9)
 
 
 def vento(t, f, r):
@@ -164,21 +168,21 @@ def vento(t, f, r):
 
 
 def raiz(t, f, r):
-    """gavinhas crescem para fora, enrolam a ponta e recolhem; folhas nelas"""
+    """gavinhas nascem na beira do brilho, crescem para fora, enrolam a ponta e recolhem; folhas nelas"""
     for k in range(7):
-        a, c = k * TAU / 7 + 0.3, 0.62 + 0.38 * sin(TAU * f + k * TAU / 7 * 2)
-        lado, x, y, d = (-1) ** k, cos(a) * r * 0.4, sin(a) * r * 0.4, a
+        a, c = k * TAU / 7 + 0.3, 0.75 + 0.25 * sin(TAU * f + k * TAU / 7 * 2)
+        lado, x, y, d = (-1) ** k, cos(a) * r * 0.8, sin(a) * r * 0.8, a
         pts = [(x, y)]
-        for j in range(int(26 * c)):
-            d += lado * (0.03 + 0.42 * (j / 26) ** 2.2)
+        for j in range(int(28 * c)):
+            d += lado * (0.03 + 0.42 * (j / 28) ** 2.2)
             x, y = x + cos(d) * r * 0.075, y + sin(d) * r * 0.075
             pts.append((x, y))
-        t.linha(pts, 0.95, 2.3, True)
-        for j in (6, 11, 16):
+        t.linha(pts, 1, 3.4, True)
+        for j in (5, 10, 15):
             if j < len(pts) - 1:
                 px, py = pts[j]
                 b = a + lado * (1.2 if j % 2 else -1.2)
-                t.forma([(px, py), (px + cos(b - 0.4) * 3.4, py + sin(b - 0.4) * 3.4), (px + cos(b) * 6, py + sin(b) * 6), (px + cos(b + 0.4) * 3.4, py + sin(b + 0.4) * 3.4)], 0.75)
+                t.forma([(px, py), (px + cos(b - 0.4) * 4.6, py + sin(b - 0.4) * 4.6), (px + cos(b) * 8.5, py + sin(b) * 8.5), (px + cos(b + 0.4) * 4.6, py + sin(b + 0.4) * 4.6)], 0.95)
 
 
 def sagrado(t, f, r):
@@ -303,8 +307,8 @@ def forca(t, f, r):
 
 CORES = {"frio": ((0, 0, 0), (10, 50, 110), (60, 150, 225), (170, 225, 255), (240, 252, 255)), "raio": ((0, 0, 0), (25, 30, 130), (90, 120, 255), (185, 205, 255), (255, 255, 255)),
          "ácido": ((0, 0, 0), (50, 70, 0), (130, 175, 0), (205, 240, 30), (245, 255, 150)), "veneno": ((0, 0, 0), (25, 60, 15), (45, 120, 30), (90, 180, 60), (190, 235, 140)),
-         "água": ((0, 0, 0), (0, 40, 90), (10, 105, 170), (70, 185, 220), (200, 245, 255)), "pedra": ((0, 0, 0), (60, 38, 20), (130, 90, 52), (190, 150, 100), (235, 210, 165)),
-         "vento": ((0, 0, 0), (45, 55, 65), (115, 135, 150), (190, 208, 218), (245, 252, 255)), "raiz": ((0, 0, 0), (50, 34, 8), (85, 85, 18), (95, 165, 40), (190, 235, 110)),
+         "água": ((0, 0, 0), (0, 40, 90), (10, 105, 170), (70, 185, 220), (200, 245, 255)), "pedra": ((0, 0, 0), (62, 30, 10), (118, 62, 24), (170, 96, 42), (235, 165, 90)),
+         "vento": ((0, 0, 0), (45, 55, 65), (115, 135, 150), (190, 208, 218), (245, 252, 255)), "raiz": ((0, 0, 0), (45, 55, 5), (80, 130, 15), (115, 205, 45), (215, 255, 130)),
          "sagrado": ((0, 0, 0), (85, 55, 5), (190, 140, 40), (250, 215, 110), (255, 250, 215)), "morte": ((0, 0, 0), (25, 45, 40), (70, 110, 95), (140, 180, 155), (215, 235, 205)),
          "vida": ((0, 0, 0), (90, 25, 45), (205, 85, 95), (255, 165, 140), (255, 235, 200)), "mente": ((0, 0, 0), (70, 0, 65), (180, 25, 140), (245, 95, 190), (255, 205, 235)),
          "portal": ((0, 0, 0), (20, 15, 100), (60, 60, 205), (120, 140, 255), (220, 230, 255)), "tempo": ((0, 0, 0), (60, 45, 25), (150, 115, 60), (220, 185, 115), (255, 240, 200)),

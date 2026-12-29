@@ -722,6 +722,25 @@ sempre("RANGER", "Ódio antigo", {25: [ef(326, r, "PREDILETO=n", 0, [odio(r)]) f
 
 
 # ---- a magia esculpida: a escolha fica na ficha, e a biblioteca aumenta os efeitos dela
+BHAAL = 225  # a linha da splprot que so vale no Legado de Bhaal: fora dele o subfeitico nao roda, e o efeito da propria magia (Atordoar, Dormir) e do motor
+MARCAS = (50, 61, 139, 140, 141, 142, 174, 215, 233, 282, 328)  # desenho, som, texto, icone e estado: dobrar so isto nao muda a magia
+
+
+def da_magia(l, m, ja=()):
+    """os efeitos da magia e os dos subfeiticos que ela lanca (146 e 326): a pericias.so tambem os reconhece (29/12/2026: a Barreira Elemental Menor tem tudo em dois deles)"""
+    import struct
+    b = l.ler(m, "spl")
+    if not b or len(b) < 0x72:
+        return []
+    e, out = struct.unpack_from("<I", b, 0x6A)[0], []
+    for x in (b[i:i + 48] for i in range(e, len(b) - 47, 48)):
+        out.append(x)
+        op, linha, filho = struct.unpack_from("<H", x)[0], struct.unpack_from("<i", x, 8)[0], x[20:28].split(b"\0")[0].decode("latin1").lower()
+        if filho and filho not in (m, *ja) and (op == 146 or op == 326 and linha != BHAAL):
+            out += da_magia(l, filho, (m, *ja))
+    return out
+
+
 def esculturas(circulo):
     """duas janelas: o que muda, e depois a magia, entre as do circulo que tem o que mudar"""
     import struct
@@ -729,12 +748,10 @@ def esculturas(circulo):
     def opcoes(l):
         out = []
         for titulo, estado, serve in (("2 dados de dano a mais", ESCULPE_DADO, lambda x: struct.unpack_from("<H", x)[0] == 12 and x[28] > 0),
-                                      ("O dobro da duração", ESCULPE_TEMPO, lambda x: x[12] in (0, 10) and struct.unpack_from("<I", x, 14)[0] >= RODADA and struct.unpack_from("<H", x)[0] not in (50, 61, 139, 140, 141, 142, 174, 215))):
+                                      ("O dobro da duração", ESCULPE_TEMPO, lambda x: x[12] in (0, 10) and struct.unpack_from("<I", x, 14)[0] >= RODADA and struct.unpack_from("<H", x)[0] not in MARCAS)):
             magias = []
             for m in do_circulo(l, "spwi", circulo):
-                b = l.ler(m.lower(), "spl")
-                e = struct.unpack_from("<I", b, 0x6A)[0]
-                if any(serve(b[i:i + 48]) for i in range(e, len(b) - 47, 48)):
+                if any(serve(x) for x in da_magia(l, m.lower())):
                     magias.append(m)
             dentro = Escolha(tuple(("@" + m, lambda n, m=m, estado=estado: [ef(328, 0, estado, res=m, esp=1), ef(172, res="^", dur=0, alvo=1)]) for m in magias))
             if magias:

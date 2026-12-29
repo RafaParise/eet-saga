@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Brilho do elemento acompanha quem conjura depressa
+- Pedra e raizes aparecem por cima do brilho; prova de um par com dez magias
+- Escultura de Feitiço alcança o subfeitico (146 e 326), menu so com o que ela muda, trava das bestas +3, escudo do Balor (2360) e conferidor que aceita desenho; 20 de 20 em partida
 - Proposta das magias: Detectar Invisibilidade e Detectar o Mal feitas
 - 2290: Detectar Invisibilidade e Detectar o Mal duram e dizem o que veem; de pergaminho a parte de fogo e frio dura o mesmo que o ícone (146 no lugar do 326); 339 de 339 em partida
 - 2340: nuvens e teias com as peças do Icewind Dale no nosso raio (99 projéteis); quatro com imunidade por número mudam no lugar

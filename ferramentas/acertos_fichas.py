@@ -25,6 +25,7 @@ TLKS = ("dialog.tlk", "dialogf.tlk")
 # (item, trecho errado, trecho certo): o efeito do z0shld16 e +3, como no IWD2 (escudo grande +2, e o +1); o texto era o do escudo do BG
 DESCRICOES = [("z0shld16", "Classe de Armadura: +2, com", "Classe de Armadura: +3, com"),
               ("ohnhairb", "Este é um diadema simples", "Esta é uma faixa de cabelo simples")]  # Hairband no BG2; diadema e o band01 (Circlet)
+DESENHO = {140, 141, 215}
 PODERES = {"spcl213": "BG1"}  # Protecao contra o Mal do paladino: o IWDification 100 pos 7200 s e so em si mesmo; BG1 e BG2 sao 60 s, por toque
 SEM_SOM = struct.pack("<H8sII", 1, b"", 0, 0)
 
@@ -84,6 +85,8 @@ def efeitos(b):
 def dar_poder(b, original):
     """alcance e alvo de cada cabecalho; alvo, tipo de tempo e duracao de cada efeito. Para se a magia ja nao tem os mesmos efeitos"""
     ea, eo = (sorted(efeitos(x), key=lambda e: (e[1], e[0])) for x in (b, original))  # a ordem dos efeitos muda entre as edicoes
+    if [c for _, c in ea] != [c for _, c in eo]:  # o 2320 e o 2340, que vem depois, poem desenho: ele fica como esta
+        ea, eo = ([x for x in y if x[1] not in DESENHO] for y in (ea, eo))
     if [c for _, c in ea] != [c for _, c in eo] or b[0x68:0x6A] != original[0x68:0x6A]:
         raise ValueError("a magia nao tem os mesmos efeitos do original")
     certo = bytearray(b)

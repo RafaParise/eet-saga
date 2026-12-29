@@ -4,7 +4,7 @@
 Entra na tabela o unico (unicos_repetidos.py) vendido numa loja da saga e que tambem existe em outro lugar. Ficam fora: os que o 300 ja trata e o
 generico com nome bonito (GENERICO: +N sem historia, bracais de defesa, joia simples, arma que se gasta), que pode repetir. So lojas de verdade (recipiente nao).
 Os blocos so correm de 20 em 20 segundos de jogo (UVUNICOS): 100 perguntas por ciclo no roteiro do mundo pesariam.
-Uso: python3 ferramentas/gerar_unicos.py JOGO [--gerar mods/univo_eet/lib/unicos2.baf] [--conferir]
+Uso: python3 ferramentas/gerar_unicos.py JOGO [--gerar mods/univo_eet/lib/unicos2.baf] [--gerar-depois mods/univo_eet/lib/bestas_unicas.baf] [--conferir]
   --conferir: saida 1 se algum unico de loja repetido nao esta nem no 300 nem no 830
 """
 import argparse
@@ -57,7 +57,8 @@ def tratados(texto):
     return {m.lower() for m in re.findall(r'RemoveStoreItem\("[^"]+","([^"]+)"', texto)}
 
 
-def baf(lista):
+def baf(lista, freio=True):
+    """freio=False: para o componente que entra por cima do 830, cujo freio tem de ser o ultimo a correr"""
     t = ["// Gerado por ferramentas/gerar_unicos.py; nao editar a mao. Unico repetido que a equipe ja tem sai das lojas."]
     for nome, arqs, lojas in lista:
         for a in arqs:
@@ -65,7 +66,8 @@ def baf(lista):
             tira = "\n".join(f'    RemoveStoreItem("{s}","{i}",1)' for s, itens in sorted(lojas.items()) for i in itens)
             t.append(f'\nIF // {nome}\n  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")\n  Global("{var}","GLOBAL",0)\n  PartyHasItem("{a}")\nTHEN\n  RESPONSE #100\n{tira}\n'
                      f'    SetGlobal("{var}","GLOBAL",1)\n    Continue()\nEND')
-    t.append('\nIF // o freio, depois de todos\n  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")\nTHEN\n  RESPONSE #100\n    SetGlobalTimer("UVUNICOS","GLOBAL",20)\n    Continue()\nEND')
+    if freio:
+        t.append('\nIF // o freio, depois de todos\n  !GlobalTimerNotExpired("UVUNICOS","GLOBAL")\nTHEN\n  RESPONSE #100\n    SetGlobalTimer("UVUNICOS","GLOBAL",20)\n    Continue()\nEND')
     return "\n".join(t) + "\n"
 
 
@@ -73,6 +75,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("jogo", type=Path)
     ap.add_argument("--gerar", type=Path)
+    ap.add_argument("--gerar-depois", type=Path, help="so os que faltam no 830: o unico que um componente posterior pos a venda (o 2310)")
     ap.add_argument("--conferir", action="store_true")
     a = ap.parse_args(argv)
     ja = tratados((LIB / "unicos.baf").read_text(encoding="utf-8"))
@@ -81,10 +84,13 @@ def main(argv=None):
     print(f"{len(todos)} unicos repetidos com loja; {len(todos) - len(novos)} no 300; {len(novos)} para o 830")
     if a.gerar:
         a.gerar.write_text(baf(novos), encoding="utf-8")
+    def faltam(arquivos):
+        com = set().union(*(tratados((LIB / x).read_text(encoding="utf-8")) for x in arquivos if (LIB / x).exists()))
+        return [x for x in novos if not com & {i for v in x[2].values() for i in v}]
+    if a.gerar_depois:
+        a.gerar_depois.write_text(baf(faltam(["unicos2.baf"]), freio=False), encoding="utf-8")
     if a.conferir:
-        arq = LIB / "unicos2.baf"
-        no830 = tratados(arq.read_text(encoding="utf-8")) if arq.exists() else set()
-        fora = [x[0] for x in novos if not no830 & {i for v in x[2].values() for i in v}]
+        fora = [x[0] for x in faltam(["unicos2.baf", "bestas_unicas.baf"])]
         print("sem trava:", ", ".join(fora) or "nenhum")
         return int(bool(fora))
     return 0

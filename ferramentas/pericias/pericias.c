@@ -25,6 +25,8 @@
  *   medo), preciso (golpe com a outra mao vazia), busca (acha armadilha sem o botao, com a pericia dele) e caca (golpe marcado em inimigo predileto). A magia esculpida fica gravada na
  *   ficha como efeito 328, estado 222 (2 dados a mais) ou 223 (o dobro do tempo), com o nome dela. Cura com 0x5556 no campo especial: 01cc gasta uma magia decorada do circulo cc e cura
  *   1d8 por circulo; 0200 devolve de 10% a 60% da vida perdida. Sem a biblioteca, essas duas curam 0.
+ *   O que a magia esculpida faz por um subfeitico (146 e 326) chega com o nome dele: a biblioteca lembra de que magia ele saiu (29/12/2026, provar_escultura.py).
+ * P343. O elemento por cima do brilho da escola (2320, efeito 140) dura o tempo da magia; aqui ele encurta para o tempo de quem conjura mais depressa.
  * UtilRandInt (0x5a7b80) fica intacta: a prova do nucleo engancha ali. UVPERICIAS_LOG=arquivo anota cada decisao; UVPERICIAS_DADO="90 10": os d100 seguidos (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -79,6 +81,7 @@ static const int LUTANDO[] = {0xad22b0, 0xad2208, 0xad2200, 0xad21f2, 0xad21b8, 
 #define ENXERGA F(int, 0x178b10, char *, const void *, const void *, const void *, int, int) /* CGameArea::CheckLOS */
 #define RETRATO F(short, 0x2e4d70, char *, int)          /* CInfGame::GetCharacterPortraitNum: -1 = nao e da equipe */
 #define EXIGE F(int, 0x29bb20, char *, int)              /* CRuleTables::GetSlotStealSkill: a linha da sltsteal.2da; 0 = nunca */
+#define DEMORA F(int, 0x15d210, char *, int)             /* CDerivedStats::GetCastingTime: o tempo de conjurar desta pessoa */
 #define NIVEL F(short, 0x15c550, char *, int)            /* CDerivedStats::GetMaximumLevel */
 #define TIPO_ITEM F(short, 0x232ba0, char *)
 #define MARCAS_ITEM F(unsigned, 0x232d90, char *) /* CItem::GetFlagsFile: 2 duas maos, 4 pode cair */
@@ -217,6 +220,26 @@ static int repetida(int de, int em, const char *magia, unsigned agora) { /* os m
     return 0;
 }
 
+/* o que a magia esculpida faz por um subfeitico (146 e 326) chega com o nome do subfeitico: por uns segundos ele vale pela mae */
+static struct { int de; char filho[8], mae[8]; unsigned quando; } parte[64];
+static const char *mae_de(int de, const char *magia, unsigned agora) {
+    for (int i = 0; i < 64; i++)
+        if (parte[i].de == de && parte[i].filho[0] && mesma(parte[i].filho, magia) && agora - parte[i].quando < 90) return parte[i].mae;
+    return magia;
+}
+
+static void lembra(int de, const char *filho, const char *mae, unsigned agora) {
+    static unsigned vez;
+    unsigned i = 0;
+    while (i < 64 && !(parte[i].de == de && mesma(parte[i].filho, filho))) i++;
+    if (i == 64) i = vez++ % 64;
+    char m[8];
+    memcpy(m, mae, 8);
+    parte[i].de = de, parte[i].quando = agora;
+    memcpy(parte[i].filho, filho, 8);
+    memcpy(parte[i].mae, m, 8);
+}
+
 static void ajusta(char *s, char *e) {
     int op = EM(int, e + 0x10), tempo = EM(int, e + 0x24), *valor = &EM(int, e + 0x1c), *dura = &EM(int, e + 0x28), *dados = &EM(int, e + 0x38), esp = EM(int, e + 0x48);
     const char *magia = e + 0x94;
@@ -234,13 +257,21 @@ static void ajusta(char *s, char *e) {
     }
     int conta = tempo == 0 || tempo == 10;
     int chama = op == 67 || op == 127 || op == 331; /* os tres efeitos de invocar */
-    if (op != 12 && op != 17 && op != 24 && !chama && !(conta && *dura > 0)) return;
+    int abre = op == 146 || op == 326;
+    if (op != 12 && op != 17 && op != 24 && !chama && !abre && !(conta && *dura > 0)) return;
     if (op == 24 && EM(int, e + 0x40) & 0x1f && (r = poder(s, "coragem"))) {
         int n = nivel_em(s, r->lugar), mais = n >= 18 ? 5 : 1 + (n - 2) / 4;
         EM(int, e + 0x44) += mais;
         anota("coragem", s, mais, EM(int, e + 0x44));
     }
+    if (op == 140 && tempo == 10 && *valor && !EM(int, e + 0x20) && *dura % 10 == 4 && *dura <= 104) {
+        /* o elemento por cima do brilho (componente 2320) dura tempo x 10 + 4: quem conjura mais depressa o via queimar segundos depois de a magia sair */
+        int antes = *dura, t = DEMORA(ATRIB(s), antes / 10);
+        if (t >= 0 && t < antes / 10) *dura = t * 10 + 4, anota("brilho", s, antes, *dura);
+    }
     if (getshare(EM(int, e + 0x110), &de, 0) || !de || EM(unsigned char, de + 8) != 0x31) return;
+    const char *mae = mae_de(ID_DE(de), magia, RELOGIO(de));
+    if (abre && e[0x30] && (gravado(de, ESCULPE_TEMPO, mae) || gravado(de, ESCULPE_DADO, mae))) lembra(ID_DE(de), e + 0x30, mae, RELOGIO(de));
     if (op == 17 && !strncasecmp(magia, "SPPR", 4) && !(EM(int, e + 0x20) & 0xffff) && (*valor > 0 || *dados > 0) && poder(de, "cura")) {
         *valor += 2 + magia[4] - '0';
         anota("cura", de, *valor, *dados);
@@ -250,11 +281,11 @@ static void ajusta(char *s, char *e) {
         *dura += (n > 0 ? n : 1) * (tempo ? 90 : 6);
         anota("chama", de, antes, *dura);
     }
-    if (op == 12 && *dados > 0 && gravado(de, ESCULPE_DADO, magia) && !repetida(ID_DE(de), ID_DE(s), magia, RELOGIO(s))) {
+    if (op == 12 && *dados > 0 && gravado(de, ESCULPE_DADO, mae) && !repetida(ID_DE(de), ID_DE(s), mae, RELOGIO(s))) {
         *dados += 2;
         anota("esculpe-dado", de, *dados, EM(int, e + 0x3c));
     }
-    if (conta && *dura > 0 && gravado(de, ESCULPE_TEMPO, magia)) {
+    if (conta && *dura > 0 && gravado(de, ESCULPE_TEMPO, mae)) {
         *dura *= 2;
         anota("esculpe-tempo", de, op, *dura);
     }

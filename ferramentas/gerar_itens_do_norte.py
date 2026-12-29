@@ -72,7 +72,7 @@ def g(nome, valor, qual="Global"):
 def gemeos(itens):
     """{item do Norte: (outros itens do mesmo unico, no resto da saga; {(loja, gemeo)} que o controle de unicos tira)}, dos roteiros dele (componentes 300 e 830); achado do univo-core"""
     por = {}
-    for f in ("unicos", "unicos2"):
+    for f in ("unicos", "unicos2", "bestas_unicas"):
         for t in (MOD / f"lib/{f}.baf").read_text(encoding="utf-8").split("\nEND"):
             m = re.search(r"IF // (.*)", t)
             if m:
