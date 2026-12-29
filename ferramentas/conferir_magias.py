@@ -6,6 +6,7 @@ motor da sozinho a cada nivel (SPPRn01 a n50). Uma magia com o MESMO nome ja alc
 Uso: python3 ferramentas/conferir_magias.py JOGO [--tabela docs/MAGIAS-POR-CLASSE.md]     saida 1 = magia sem dono e sem motivo
 """
 import argparse
+import json
 import re
 import struct
 import sys
@@ -18,6 +19,15 @@ MOTIVOS = [(r"spwi(124|222|723)", "magia selvagem: o mago selvagem ja a conhece 
            (r"spwi298", "sub-escolha de contingencia"), (r"spwi9(2\d|31)|sppr7(2\d|51)", "poder epico, escolhido ao subir de nivel (HLA)"),
            (r"spwi9(89|38)", "poder de criatura, fora dos livros: o Raio do jogador e a magia de 3o nivel"),
            (r"sppr260", "so por dominio, como no Icewind Dale 2 (componente 980)"), (r"sppr76[0-2]", "o clerigo recebe no nivel 14, pela tabela da classe (componente 975): a faixa do 7o circulo lotou")]
+
+
+def nomeados(l, pasta):
+    """poder de criatura que ganhou nome no 2230 E esta escondido na hidespl (coluna IS_HIDDEN): o mago nao o ve ao subir de nivel. Nomeado e a vista continua sem motivo, que e defeito"""
+    f = Path(pasta) / "univo_eet/poderes/textos.json"
+    if not f.exists():
+        return set()
+    fora = {x[0].lower() for x in map(str.split, l.ler("hidespl", "2da").decode("latin1").splitlines()[3:]) if len(x) > 1 and x[1] == "1"}
+    return {n for n, x in json.loads(f.read_text(encoding="utf-8")).items() if "nome" in x.get("muda", [])} & fora
 
 
 def magias(l):
@@ -45,12 +55,12 @@ def ensinadas(l):
     return out
 
 
-def levantar(m, ens):
+def levantar(m, ens, poder=()):
     """({mago: {arquivos}, sacerdote: ...}, [(arquivo, nome, motivo|None)] dos que ninguem alcanca)"""
     tem = {1: {n for n, x in m.items() if x[0] == 1 and n in ens},
            2: {n for n, x in m.items() if x[0] == 2 and re.fullmatch(r"sppr[1-7](0[1-9]|[1-4]\d|50)", n)}}
     nomes = {t: {m[n][2].lower() for n in v} for t, v in tem.items()}
-    fora = [(n, x[2], next((t for r, t in MOTIVOS if re.fullmatch(r, n)), None)) for n, x in sorted(m.items())
+    fora = [(n, x[2], "poder de criatura com nome (2230), escondido da escolha" if n in poder else next((t for r, t in MOTIVOS if re.fullmatch(r, n)), None)) for n, x in sorted(m.items())
             if x[0] in tem and n not in tem[x[0]] and x[2].lower() not in nomes[x[0]]]
     return tem, fora
 
@@ -62,7 +72,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     l = Leitor(a.jogo)
     m = magias(l)
-    tem, fora = levantar(m, ensinadas(l))
+    tem, fora = levantar(m, ensinadas(l), nomeados(l, a.jogo))
     sem = [x for x in fora if x[2] is None]
     print(f"mago {len(tem[1])}, sacerdote {len(tem[2])}; fora com motivo {len(fora) - len(sem)}; sem motivo {len(sem)}: {sem[:8]}")
     if a.tabela:

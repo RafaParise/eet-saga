@@ -111,6 +111,6 @@ COPY_EXISTING ~ui.menu~ ~override~
     PATCH_IF uv_velho != 1 BEGIN PATCH_FAIL ~ui.menu sem a tela de conversa conhecida: %uv_velho%~ END
     REPLACE_TEXTUALLY ~local text = worldPlayerDialogChoices\[row\]\.text~ ~local text = uvCorDaFala(worldPlayerDialogChoices[row].text, row == worldPlayerDialogSelection)~
     REPLACE_TEXTUALLY ~ui2Todas = {~ ~ui2Todas = {
-	{'Cores nas Respostas', 'Nas conversas, pinta de verde a resposta boa, de vermelho a má e de azul a que não muda nada. As outras conversas ficam como sempre foram.', -540, 0, 0, 0, 'Univo Fala', 'Cores da Fala', 1},~
+	{'Cores nas Respostas', 'Nas conversas, pinta de verde a resposta boa, de vermelho a má e de azul a que não muda nada. As outras conversas ficam como sempre foram.', -554, 0, 0, 0, 'Univo Fala', 'Cores da Fala', 1},~
   END
 BUT_ONLY

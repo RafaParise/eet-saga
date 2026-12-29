@@ -460,6 +460,11 @@ def sem_pintura(menu):
     return "\n".join(x.rstrip() for x in menu.splitlines() if x.strip())
 
 
+def sem_as_cores(menu):
+    """o menu sem a opcao que o 2240 do univo_eet poe de proposito em Todas as Opcoes (29/12)"""
+    return re.sub(r"\n\t\{'Cores nas Respostas', [^\n]*'Cores da Fala', 1\},(?=\n)", "", menu, count=1)
+
+
 def conferir(jogo):
     ov = {f.name.upper(): f for f in (jogo / "override").iterdir()}
     menu = ov["UI.MENU"].read_text(encoding="utf-8", errors="replace")
@@ -468,6 +473,7 @@ def conferir(jogo):
         ["ui.menu sem uvRacaInfo (racas novas): rode refazer_aparencia.sh COPIA --sem-corpos e depois instalar_na_prova.sh COPIA 975 980"]
     menu = menu.replace("uvRacaInfo(chargen.information)", "zzCreateCharInfo(chargen.information)")  # troca de proposito do univo_aparencia (racas novas)
     menu = re.sub(r"Infinity_P(?:ush|op)Menu\('UV_CONVIDADOS'\) ", "", menu)  # o 1650 abre e fecha os retratos dos convidados junto da barra
+    menu = sem_as_cores(menu)
     import iwd2_menus  # ela importa este modulo
     # menus/ sai de iwd2_menus.py: sem gerar de novo, a instalacao leva o menu velho e nada reclama (24/12/2026)
     gerados = iwd2_menus.menus()

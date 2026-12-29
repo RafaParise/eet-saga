@@ -9,6 +9,17 @@ import iwd2_ui as u
 import telas_iwd2 as t
 
 
+def test_a_opcao_das_cores_nao_conta_como_menu_mudado():
+    """a linha sai do proprio 2240; qualquer outra linha a mais continua acusada"""
+    tph = (Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/cores_da_fala.tph").read_text(encoding="utf-8")
+    linha = re.search(r"\n\t\{'Cores nas Respostas'[^\n]*\},", tph)[0]
+    menu = "ui2Todas = {\n\t{'Outra', -500},\n}"
+    assert u.sem_as_cores(menu.replace("{\n", "{" + linha + "\n", 1)) == menu
+    assert u.sem_as_cores(menu.replace("Outra", "Mudada")) != menu
+    todas = re.findall(r", (-5\d\d), 0, 0, 0,", (u.FONTE / "menus/OPTIONS_GAMEPLAY.menu").read_text(encoding="utf-8") + linha)
+    assert len(todas) == len(set(todas)) > 50  # cada opcao com o seu numero
+
+
 def quadro(w, h, cor, furo=None):
     im = Image.new("RGBA", (w, h), cor)
     if furo:

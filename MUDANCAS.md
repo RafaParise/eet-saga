@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Conferidores conhecem o 2230 (poder nomeado so passa escondido do mago) e o 2240 (opção das cores, agora com número próprio)
 - Prova em partida das outras pagas do 2220, do furto em loja e da doação (falta rodar: espera a leva 6)
 - 2230 acerta também os 22 botões sem desenho
 - 2220: com Nalia ou Cernd na equipe, os 25.000 dos ovos saem na despedida deles (caia de 99.500 para 74.500)
