@@ -84,6 +84,9 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 |---|---|---|
 | Resposta boa (`11elytha` f44) | 14 para 15 | |
 | Resposta má (`10firtha` f3) | 15 para 14 | |
+| Soltar quem se rendeu (`palern` f0 r1) | 15 para 16 | verde na tela, com aviso (leva 6d, 13h46) |
+| Chantagem (`bdmaxwel` f5 r1) | 16 para 15 | vermelha na tela, com aviso |
+| A mesma chantagem no outro arquivo (`bdtherto` f6 r1) | não muda | resposta dada, sem aviso novo: desconta uma vez só |
 | Carteira batida com sucesso (`virtude.so`) | 14 para 13 | |
 | Lehtin e Bodhi pelo lado mau | não muda | 70.750 de experiência por pessoa, o que o 2220 promete |
 | Ovos do dragão, Trademeet, Garren, Cragmoon e Elgea (`provar_paga.py`) | não medida | 25.000 e 74.500; 37.500 e 3.000 de ouro; 44.500 por pessoa; 10.000 e 15.000 divididos pela equipe |
@@ -96,7 +99,7 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 
 Cores (29/12/2026, `ferramentas/provar_cores.py`, saída 0): uma conversa do BG1, uma de cada Icewind Dale, uma de Dragonspear, uma do BG2 e uma do Trono, cada uma com as cores que a lista manda e nenhuma outra; com a opção desligada, todas voltam à cor de sempre.
 
-**As 863 azuis foram lidas (29/12/2026, 12h).** As fotos tinham mostrado azul que o olho não aceita (`charle` f21 r3 ataca, `daslave1` f5 r2 manda os escravos à morte). Resultado: 126 respostas a mais pesam, contando as gêmeas (mesmo texto em outra fala, que a busca por palavra tinha pulado). Regras da leitura: recusar ajuda não pesa, omissão só pesa quando deixa presos para a morte; mentira só pesa quando dá lucro; se a fala seguinte já desconta, a resposta fica em zero (`bddosia` f25, `welther` f1 r2). Simulado sobre a lista nova: 258 verdes, 374 vermelhas, 758 azuis, e **nenhuma azul sem leitura**. As cores e a conta novas ainda não foram vistas em partida.
+**As 863 azuis foram lidas (29/12/2026, 12h).** As fotos tinham mostrado azul que o olho não aceita (`charle` f21 r3 ataca, `daslave1` f5 r2 manda os escravos à morte). Resultado: 126 respostas a mais pesam, contando as gêmeas (mesmo texto em outra fala, que a busca por palavra tinha pulado). Regras da leitura: recusar ajuda não pesa, omissão só pesa quando deixa presos para a morte; mentira só pesa quando dá lucro; se a fala seguinte já desconta, a resposta fica em zero (`bddosia` f25, `welther` f1 r2). Simulado sobre a lista nova: 258 verdes, 374 vermelhas, 758 azuis, e **nenhuma azul sem leitura**. Vistas em partida, cor e conta: `palern`, `bdmaxwel` e `bdtherto` (tabela acima); as outras, só por leitura.
 
 Falta em partida: as conversas de ponta a ponta (a prova abre a conversa já na fala certa).
 

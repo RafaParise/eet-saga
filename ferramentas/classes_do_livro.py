@@ -41,8 +41,9 @@ ESTADOS = {n: f"UV_DRAGAO_{x}" for n, x in enumerate(("ACIDO_LINHA", "RAIO_LINHA
 KIT_DESVAIRADO = 0x80000000 - (1 << 32)  # como o motor guarda: com sinal
 ESTADOS.update({218: "UV_FRACO1", 219: "UV_FRACO2", 220: "UV_FRACO3", 221: "UV_FRACO4"})
 ESTADOS.update({222: "UV_ESCULPE_DADO", 223: "UV_ESCULPE_TEMPO", 224: "UV_ANIMAL_FORTE", 225: "UV_TOTEM_URSO", 226: "UV_TOTEM_LOBO", 227: "UV_TOTEM_LEAO", 228: "UV_TOTEM_COBRA", 229: "UV_MESTRE_CACA", 230: "UV_FERA"})
+ESTADOS.update({231: "UV_TERRENO_CIDADE", 232: "UV_TERRENO_SUBTERRANEO", 233: "UV_TERRENO_MATA"})
 ESTADOS[217] = "UV_LIVRO"  # quem entrou na equipe ja no nivel e recebeu os poderes dos niveis passados
-LINHAS = {"VISIVEL": ("UVVISIVEL", "0x111", "16", "9"), "PREDILETO=n": ("UVPREDILETO=n", "49", "-1", "1"), "NIVEL2>n": ("UVNIVEL2>n", "68", "-1", "3"), "NIVEL3>n": ("UVNIVEL3>n", "69", "-1", "3"), "NIVEL=n": ("UVNIVEL=n", "34", "-1", "1"), "NIVEL>n": ("UVNIVEL>n", "34", "-1", "3"), "NIVEL<=n": ("UVNIVEL<=n", "34", "-1", "0")}  # splprot: stat 34 = LEVEL
+LINHAS = {"CIDADE": ("UVCIDADE", "0x106", "8", "8"), "MASMORRA": ("UVMASMORRA", "0x106", "32", "8"), "VISIVEL": ("UVVISIVEL", "0x111", "16", "9"), "PREDILETO=n": ("UVPREDILETO=n", "49", "-1", "1"), "NIVEL2>n": ("UVNIVEL2>n", "68", "-1", "3"), "NIVEL3>n": ("UVNIVEL3>n", "69", "-1", "3"), "NIVEL=n": ("UVNIVEL=n", "34", "-1", "1"), "NIVEL>n": ("UVNIVEL>n", "34", "-1", "3"), "NIVEL<=n": ("UVNIVEL<=n", "34", "-1", "0")}  # splprot: stat 34 = LEVEL
 # em que nivel da ficha esta a classe do kit: {classe do kit: {classe da pessoa: 1, 2 ou 3}} (a ordem da ficha e a do nome em CLASS.IDS)
 LUGAR = {1: {1: 1, 7: 2, 10: 2, 13: 1, 14: 2, 17: 2}, 2: {x: 1 for x in (2, 7, 8, 9, 10, 16, 17)}, 3: {3: 1, 8: 2, 14: 1, 15: 1, 17: 3, 18: 1}, 4: {4: 1, 9: 2, 10: 3, 13: 2, 15: 2}, 11: {11: 1, 16: 2}, 12: {12: 1, 18: 2}}
 RECRUTAS = "uvlv00"
@@ -462,7 +463,7 @@ class Montagem:
         self.linha(p.kit, celulas)
 
 
-NAO_SOMA = {101, 146, 171, 172, 206, 232, 248, 249, 272, 280, 318, 321, 324, 326, 328}  # neles o primeiro numero e condicao ou alvo, nao valor
+NAO_SOMA = {101, 144, 146, 171, 172, 181, 206, 232, 248, 249, 272, 280, 318, 321, 324, 326, 328}  # neles o primeiro numero e condicao ou alvo, nao valor
 
 
 def recrutas(m, l):

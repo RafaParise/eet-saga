@@ -298,9 +298,16 @@ dado("BARBARIAN", "Fúria maior", FURIA, lambda n: [ef("=SPCL152"), *([ef(o, fai
 junto("BARBARIAN", "Fúria que não cai", 11)
 junto("BARBARIAN", "Vontade de ferro", 14)
 junto("BARBARIAN", "Fúria apavorante", 24)
+
+
+def a_parte(gatilho):
+    """o motor perde o que vem depois de um 232 com o mesmo alvo (Frenesi, partida do nucleo, 29/12): o gatilho vai num feitico so dele"""
+    return ef(146, 0, 1, 0, [gatilho], alvo=1)
+
+
 dado("BERSERKER", "Frenesi", FURIA, lambda n: [ef("=SPCL321", 146 if n >= 17 else 0), *([ef(1, 6, 0, TURNO)] if n >= 6 else []), *([ef(73, 1, 0, TURNO)] if n >= 9 else []),
-                                               *([ef(232, 2, 1, TURNO, [ef(24, 0, 0, 2 * RODADA, salva=(FEITICO, 0))], esp=1)] if n >= 10 else []),
-                                               *([ef(232, 0, 4, TURNO, [ef(208, 1, 0, RODADA)], esp=1)] if n >= 12 else []), *([ef(278, 2, 0, TURNO), ef(73, 2, 0, TURNO)] if n >= 20 else [])],
+                                               *([a_parte(ef(232, 2, 1, TURNO, [ef(24, 0, 0, 2 * RODADA, salva=(FEITICO, 0))], esp=1))] if n >= 10 else []),
+                                               *([a_parte(ef(232, 0, 4, TURNO, [ef(208, 1, 0, RODADA)], esp=1))] if n >= 12 else []), *([ef(278, 2, 0, TURNO), ef(73, 2, 0, TURNO)] if n >= 20 else [])],
      icone="SPCL321", vel=0, troca=("SPCL321", "novo"), titulo="Enfurecer")
 junto("BERSERKER", "Presença que intimida", 10)
 junto("BERSERKER", "Frenesi sem morte", 12)
@@ -742,3 +749,46 @@ for c, nivel in enumerate(range(12, 31, 3), 1):
     for k in MAGOS:
         usos(k, "Escultura de feitiço", [nivel], ("MAGE", titulo))
         PODERES[-1] = PODERES[-1]._replace(titulo=titulo)
+
+# ==== P334 (29/12): fora da mata o patrulheiro se esconde pela metade, como no livro, e escolhe em que terreno isso nao vale
+# a aura olha a marca da area a cada rodada: rua e casa sao cidade (Pathfinder: "buildings, streets, and sewers"); a masmorra vem por ultimo, porque tambem nao e ar livre
+TERRENOS = (("Cidade", 231), ("Subterrâneo", 232), ("Mata e campo", 233))
+
+
+def terreno(kit, do_kit):
+    """do_kit: o que o kit soma na furtividade (275 e 59) mora noutro campo, e a metade em porcento nao o alcanca: metade dele sai a parte (nucleo, 29/12: 60 no lugar de 50)"""
+    perda = [ef(321, res="*", dur=0), ef(275, 50, 2), ef(59, 50, 2), *([ef(275, -do_kit), ef(59, -do_kit)] if do_kit else [])]
+    mais = [ef(275, 10, 0, RODADA + 1), ef(59, 10, 0, RODADA + 1), ef(190, 1, 0, RODADA + 1)]
+    ganho = [ef(321, res="*", dur=0), *mais, ef(326, 17, "NIVEL>n", 0, [ef(321, res="*", dur=0), *mais])]
+    limpa = [ef(321, res=perda, dur=0), ef(321, res=ganho, dur=0)]
+    paga = lambda e: [*limpa, ef(326, e, "SPLSTATE!=n", 0, perda), ef(326, e, "SPLSTATE=n", 0, ganho)]  # noqa: E731
+    cidade, masmorra, mata = (x for _, x in TERRENOS)
+    sempre(kit, "Longe da mata", {1: [ef(272, RODADA, 3, None, Area(1, False, [*limpa, ef(326, 0, "OUTDOOR", 0, [*limpa, ef(326, mata, "SPLSTATE=n", 0, ganho)]),
+                                                                              ef(326, 0, "CIDADE", 0, paga(cidade)), ef(326, 0, "NOTOUTDOOR", 0, paga(cidade)), ef(326, 0, "MASMORRA", 0, paga(masmorra))]))]})
+    for nivel, titulo in ((1, "Terreno predileto"), (8, "Segundo terreno predileto")):
+        menu(kit, "Terreno predileto", [nivel], [(t, lambda n, e=e: [ef(324, e, "SPLSTATE=n", 0, "*"), ef(328, 0, e, esp=1), ef(172, res="^", dur=0, alvo=1)]) for t, e in TERRENOS], icone="SPCL922", vel=0)
+        PODERES[-1] = PODERES[-1]._replace(titulo=titulo)
+    sempre(kit, "Terreno predileto", {13: [ef(328, 0, e, esp=1) for _, e in TERRENOS]})
+
+
+for k, do_kit in (("RANGER", 0), ("FERALAN", 0), ("STALKER", 10), ("BEASTMASTER", 7)):
+    terreno(k, do_kit)
+
+# ==== P335 (29/12): o sacerdote de Ilmater do livro: sem armadura e sem expulsar; o voto e o raio pagam a conta
+VOTO = {n: [ef(321, res="-", dur=0), ef(181, 2), ef(181, 12), ef(144, 0, 6), ef(0, 6 - faixa(n, (1, 0), (3, 1), (6, 2), (9, 3), (12, 4), (15, 5), (18, 6)), 16),
+            *([ef(0, k)] if (k := (n >= 6) + (n >= 8) + (n >= 12) + (n >= 16) + (n >= 18)) else [])] for n in (1, 3, 6, 8, 9, 12, 15, 16, 18)}
+sempre("OHILMATER", "Voto de pobreza", VOTO)
+DOR_PASSOU = [ef(12, 1, MAGICO, 0, dado=(1, 4)), ef(176, 50, 2, RODADA), ef(278, -2, 0, RODADA), ef(189, -3, 0, RODADA)]
+
+
+def raio_de_dor(n):
+    """tres salvaguardas, com -5, -4 e -3: cada falha da 1 de dano por nivel e segura ate a seguinte; a primeira que passa encerra. Quem falha fica 1 segundo imune ao feitico de quem passou"""
+    def rolar(k):
+        falhou = [ef(206, res=DOR_PASSOU, dur=1), ef(12, n, MAGICO, 0), ef(45, 0, 0, RODADA * (2 if k == 5 else 1))]
+        if k > 3:
+            falhou.append(ef(326, 0, 0, Depois(RODADA * (2 if k == 5 else 1)), rolar(k - 1)))
+        return [ef(326, 0, 0, 0, falhou, salva=(FEITICO, -k)), ef(326, 0, 0, 0, DOR_PASSOU)]
+    return [ef(324, 0, "GENERAL=UNDEAD", 0, "*"), ef(324, 144, "RACE=GOLEM", 0, "*"), ef(326, 0, 0, 0, rolar(5), mr=1)]
+
+
+dado("OHILMATER", "Raio de Dor", [9], raio_de_dor, INIMIGO, 60, 1, True, "SPPR512", 5)

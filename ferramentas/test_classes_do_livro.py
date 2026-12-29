@@ -262,3 +262,91 @@ def test_a_marca_de_dificuldade_acompanha_o_nivel_do_bicho():
     # a Duplicata perde os efeitos do molde, menos a marca: "if tem" sozinho deixava passar a ficha sem nenhuma (29/12)
     parada = [n for n in fichas if m.outros[n][1] == "Duplicata"]
     assert parada and all(faixas[n][1] == [est[faixas[n][0]]] for n in parada), parada
+
+
+def vale(m, linha, p1, quem):
+    """a condicao de um 326 ou 324 nosso, lida da splprot (jogo mais as linhas novas)"""
+    stat, valor, rel = linha
+    valor = p1 if int(valor, 0) == -1 else int(valor, 0)
+    if int(stat, 0) == 0x112:
+        return (valor in quem["estados"]) == (int(rel) == 1)
+    v = quem["area"] if int(stat, 0) == 0x106 else quem["nivel"]
+    return {"1": v == valor, "3": v > valor, "8": bool(v & valor), "9": not v & valor}[rel]
+
+
+def lancar(m, linhas, nome, quem, ativos):
+    """so o que a aura do terreno usa: 321 tira o que o feitico deixou, 326 lanca se a condicao vale; o resto fica em ativos[nome]"""
+    for e in c.so_efeitos(m.spl[nome][0]):
+        op, p1, p2 = int.from_bytes(e[:2], "little"), int.from_bytes(e[4:8], "little", signed=True), int.from_bytes(e[8:12], "little", signed=True)
+        res = e[20:28].split(b"\0")[0].decode().lower()
+        if op == 321:
+            ativos.pop(res, None)
+        elif op == 326:
+            if vale(m, linhas[p2], p1, quem):
+                lancar(m, linhas, res, quem, ativos)
+        else:
+            ativos.setdefault(nome, []).append((op, p1, p2))
+
+
+@PRECISA
+def test_furtividade_pela_metade_fora_da_mata_e_o_terreno_predileto():
+    l = Leitor(COPIA)
+    m = c.montar(l)
+    linhas = [x.split()[1:4] for x in l.ler("splprot", "2da").decode("latin1").splitlines()[3:] if x.split()] + [list(x[1:4]) for x in m.novas]
+    RUA, CASA, MASMORRA, FLORESTA, CAMPO = 1 | 8, 0, 32, 1 | 16, 1
+    for kit, do_kit in (("RANGER", 0), ("FERALAN", 0), ("STALKER", 20), ("BEASTMASTER", 15)):
+        k = c.CODIGO[kit].lower()
+        aura = next(n for n, (b, base) in m.spl.items() if base[2:4] == k and [int.from_bytes(e[8:12], "little") for e in c.so_efeitos(b) if e[:2] == b"\x46\1"] == [m.prot[x] for x in ("OUTDOOR", "UVCIDADE", "NOTOUTDOOR", "UVMASMORRA")])
+
+        def conta(area, nivel, *estados):
+            ativos = {}
+            for a in (MASMORRA, FLORESTA, RUA, area, area):  # quem vem de outro lugar nao traz nada, e a volta nao soma
+                lancar(m, linhas, aura, {"area": a, "nivel": nivel, "estados": estados}, ativos)
+            todos = [e for v in ativos.values() for e in v]
+            for op in (275, 59):
+                assert sum(e[:3] == (op, 50, 2) for e in todos) <= 1
+            base = 40 if (275, 50, 2) in todos else 80
+            return base + do_kit + sum(p1 for op, p1, p2 in todos if op == 275 and p2 == 0), sum(p1 for op, p1, _ in todos if op == 190)
+        cheio, meio = 80 + do_kit, 40 + do_kit - do_kit // 2
+        for area in (RUA, CASA, MASMORRA):
+            assert conta(area, 1) == (meio, 0), (kit, area)
+        for area in (FLORESTA, CAMPO):
+            assert conta(area, 1) == (cheio, 0), (kit, area)
+            assert conta(area, 5, 233) == (cheio + 10, 1)
+        assert [conta(a, 1, 231) for a in (RUA, CASA, MASMORRA, FLORESTA)] == [(cheio + 10, 1), (cheio + 10, 1), (meio, 0), (cheio, 0)]
+        assert [conta(a, 17, 232) for a in (RUA, CASA, MASMORRA, FLORESTA)] == [(meio, 0), (meio, 0), (cheio + 10, 1), (cheio, 0)]
+        assert [conta(a, 18, 231, 232, 233) for a in (RUA, CASA, MASMORRA, FLORESTA)] == [(cheio + 20, 2)] * 4
+
+
+@PRECISA
+def test_ilmater_cobra_e_paga():
+    """sem armadura (2), escudo (12) e expulsar (botao 6) em todo nivel; a armadura natural pela tabela do voto; o raio com tres salvaguardas e nada que passe dano a quem lanca"""
+    m = c.montar(Leitor(COPIA))
+    linha = next(li for li in m.linhas["OHILMATER"] if 18 in li and len(set(li.values())) == 9)
+    for nivel, base, soma in ((1, 6, 0), (2, 6, 0), (3, 5, 0), (6, 4, 1), (8, 4, 2), (9, 3, 2), (12, 2, 3), (15, 1, 3), (16, 1, 4), (18, 0, 5), (30, 0, 5)):
+        efs = [(int.from_bytes(e[:2], "little"), int.from_bytes(e[4:8], "little"), int.from_bytes(e[8:12], "little")) for e in c.so_efeitos(m.spl[linha[nivel][3:].lower()][0])]
+        assert {(181, 2, 0), (181, 12, 0), (144, 0, 6)} <= set(efs)
+        assert [e for e in efs if e[0] == 0] == [(0, base, 16), *([(0, soma, 0)] if soma else [])], nivel
+
+    def salvas(efs):
+        out = []
+        for e in efs:
+            if e.op == 326 and isinstance(e.res, list):
+                out += [e.salva[1]] * bool(e.salva[0]) + salvas(e.res)
+        return out
+    assert salvas(pl.raio_de_dor(9)) == [-5, -4, -3]
+    assert all(e.alvo == 2 for e in pl.raio_de_dor(9))
+
+
+@PRECISA
+def test_nada_vem_depois_de_um_gatilho():
+    """29/12, Frenesi em partida: o que vem depois de um 232 com o mesmo alvo nao entra na ficha"""
+    m = c.montar(Leitor(COPIA))
+    ruim = set()
+    for n, (b, _) in m.spl.items():
+        for efs in c.por_cabeca(b):
+            alvos = set()
+            for e in efs:
+                ruim |= {n} if e[2] in alvos else set()
+                alvos |= {e[2]} if e[:2] == b"\xe8\0" else set()
+    assert not ruim

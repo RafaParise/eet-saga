@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Palern e a chantagem de bdmaxwel/bdtherto em partida, na 6d (provar_virtude.py, 11 de 11)
+- P334, P335: furtividade pela metade fora da mata com terreno predileto, e Ilmater com voto de pobreza e Raio de Dor, na fonte do 2190; Frenesi sem gatilho no meio; 5 quedas fechadas
 - Nalia e Cernd pagam os 25.000 em partida, na leva 6 (provar_paga.py, 14 de 14)
 - Lei do equilíbrio anotada nos oito pedidos
 - Lei do equilíbrio (fala de 29/12 13h23): nada obrigatorio, original pode perder força, 5a edição e BG3 valem como fonte

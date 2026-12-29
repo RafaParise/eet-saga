@@ -3,7 +3,9 @@
 
 As respostas sao as INSTALADAS: a prova so poe na frente a fala certa da conversa, sem tocar na acao dela. Em ordem:
   paga: Lehtin (25750) e Bodhi (45000), pelo lado mau, somam por pessoa o que o 2220 promete
-  conta: um ato bom (11elytha f44 r1) sobe 1, um mau (10firtha f3 r2) desce 1
+  conta: um ato bom (11elytha f44 r1) sobe 1, um mau (10firtha f3 r2) desce 1; entre os dois, os atos de uma conversa que segue em outro arquivo:
+    solta: quem se rendeu (palern f0 r1) sobe 1
+    chantagem, cena: a mesma chantagem em dois arquivos (bdmaxwel f5 r1, depois bdtherto f6 r1) desce 1 na primeira e nada na segunda, com a resposta da segunda dada
   carteira: furto certo tira 1 pela virtude.so
   morador: morto no Vale (ID1100) com a classe que o 2210 devolveu, a reputacao cai e a conta cai junto; a mesma ficha com a classe de antes nao mexe em nada (controle)
 Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_virtude.py COPIA DESTINO [--so-comparar]     ~3 min
@@ -26,7 +28,8 @@ import virtude  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 ce, t, E = mina.ce, mina.t, mina.E
-FALAS = {"uvpleh": ("lehtin", 23, 0), "uvpbod": ("bodhi", 22, 0), "uvpbom": ("11elytha", 44, 0), "uvpmau": ("10firtha", 3, 1)}
+FALAS = {"uvpleh": ("lehtin", 23, 0), "uvpbod": ("bodhi", 22, 0), "uvpbom": ("11elytha", 44, 0), "uvpsol": ("palern", 0, 0),
+         "uvpcha": ("bdmaxwel", 5, 0), "uvpcen": ("bdtherto", 6, 0), "uvpmau": ("10firtha", 3, 1)}
 PAGA = 25750 + 45000
 VALE, PONTO = "ID1100", (1400, 1400)
 GUERREIRO = 2  # a classe que a EET tinha posto no lugar de INNOCENT
@@ -106,7 +109,7 @@ def fases():
     cria = lambda n: E(f'ActionOverride(Player1,CreateCreatureObject("{n}",Myself,0,0,0))')  # noqa: E731
     vai = " ".join(E(f'ActionOverride(Player{i},LeaveAreaLUA("{VALE}","",[{PONTO[0] + 25 * i}.{PONTO[1]}],0))') for i in range(1, 7))
     out = [(5000, E('SetGlobal("UVCENA","GLOBAL",1)')), (6000, "uvAcha = {} uvUltima = false " + conta("comeco")), (9000, E("SaveGame(1)")), (500, "uvLog('salvou antes')"), (6000, "")]
-    for n, espera in (("uvpleh", "paga1"), ("uvpbod", "paga2"), ("uvpbom", "bom"), ("uvpmau", "mau")):
+    for n, espera in (("uvpleh", "paga1"), ("uvpbod", "paga2"), ("uvpbom", "bom"), ("uvpsol", "solta"), ("uvpcha", "chantagem"), ("uvpcen", "cena"), ("uvpmau", "mau")):
         out += [(1500, um + " " + cria(n)), (7000, E(f'ActionOverride("{n}",StartDialogNoSet(Player1))')), (1500, conta(espera)), (500, E(f'ActionOverride("{n}",DestroySelf())'))]
         if n == "uvpbod":
             out += [(9000, E("SaveGame(1)")), (500, "uvLog('salvou pagos')"), (6000, "")]
@@ -150,8 +153,11 @@ def julgar(log, biblioteca, saves):
         return 2, [f"SEM PROVA: a magia nao matou os dois: {m}"]
     xp, rep = saves["pagos"][1] - saves["antes"][1], (saves["controle"][0], saves["fim"][0])
     morte = [q for o, q in b if o == "morte"]
+    respondeu = "UVREF responde" in log[log.index("UVREF conta chantagem"):log.index("UVREF conta cena")]  # sem isto, conversa que nao abriu passaria por conta parada
     casos = [("a conta comeca", c.get("comeco", 0) > 0, c.get("comeco")), (f"paga de Lehtin e Bodhi = {PAGA}", xp == PAGA, xp), ("ato bom soma 1", c["bom"] - c["paga2"] == 1, (c["paga2"], c["bom"])),
-             ("ato mau tira 1", c["mau"] - c["bom"] == -1, (c["bom"], c["mau"])), ("furto certo tira 1", c["furto"] - c["mau"] == -1 and b.count(("carteira", -1)) == 1, (c["mau"], c["furto"], b)),
+             ("soltar quem se rendeu soma 1", c["solta"] - c["bom"] == 1, (c["bom"], c["solta"])),
+             ("chantagem tira 1", c["chantagem"] - c["solta"] == -1, (c["solta"], c["chantagem"])), ("a mesma chantagem no outro arquivo nao tira de novo", respondeu and c["cena"] == c["chantagem"], (c["chantagem"], c["cena"], "respondida" if respondeu else "SEM resposta")),
+             ("ato mau tira 1", c["mau"] - c["cena"] == -1, (c["cena"], c["mau"])), ("furto certo tira 1", c["furto"] - c["mau"] == -1 and b.count(("carteira", -1)) == 1, (c["mau"], c["furto"], b)),
              ("controle: guerreiro morto nao mexe", c["uvpcon"] == c["vale"] and saves["controle"][0] == saves["antes"][0], (c["vale"], c["uvpcon"], saves["antes"][0], saves["controle"][0])),
              ("morador morto derruba a reputacao", rep[1] < rep[0], rep), ("e a conta junto, no mesmo tanto", len(morte) == 1 and morte[0] == rep[1] - rep[0] == c["uvpmor"] - c["uvpcon"], (c["uvpcon"], c["uvpmor"], morte))]
     return int(not all(x[1] for x in casos)), [f"{'certo ' if ok else 'ERRADO'} {nome}: {v}" for nome, ok, v in casos]
@@ -178,7 +184,7 @@ def main(argv=None):
             g = bytearray(ce.mm.forte(gam.read_bytes()))
             g[struct.unpack_from("<I", g, struct.unpack_from("<I", g, 0x20)[0] + 4)[0] + 0x6A] = 200  # bater carteira do heroi, na ficha
             gam.write_bytes(g)
-            passos = t.v.ABRE + "log:UVREF.salvou.antes saves:antes,1 log:UVREF.conta.paga1 foto:paga log:UVREF.salvou.pagos saves:pagos,1 log:UVREF.conta.bom foto:bom log:UVREF.conta.mau foto:mau " \
+            passos = t.v.ABRE + "log:UVREF.salvou.antes saves:antes,1 log:UVREF.conta.paga1 foto:paga log:UVREF.salvou.pagos saves:pagos,1 log:UVREF.conta.bom foto:bom log:UVREF.conta.solta foto:solta log:UVREF.conta.chantagem foto:chantagem log:UVREF.conta.cena foto:cena log:UVREF.conta.mau foto:mau " \
                 "log:UVREF.conta.furto foto:furto log:UVREF.viaja espera:9 foto:prologo clique:500,657 espera:3 clique:500,657 log:UVREF.chegou foto:vale log:UVREF.salvou.controle saves:controle,1 foto:controle log:UVREF.fim saves:fim,1 foto:fim"
             try:
                 for n, d in novos.items():
