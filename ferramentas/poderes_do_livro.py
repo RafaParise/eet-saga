@@ -22,6 +22,7 @@ Arma = namedtuple("Arma", "base encanto dado golpe mao so nome", defaults=(None,
 Bicho = namedtuple("Bicho", "base nome vida niveis ca acerto dano ataques forca destreza arma", defaults=(None, 0, 0, 0, 0, 0, 0, 0, 0, None))
 FICA = -1  # na hora, e so sai se outro tirar (111 e 112: tempo 4, como as formas do jogo)
 PODERES = []
+A_VISTA = []  # (kit, nivel)
 SI, ALIADO, INIMIGO, PONTO = 5, 1, 1, 4  # o "alvo" da forma do feitico: 5 = quem lanca, 1 = criatura, 4 = ponto
 AREA_ALIADOS_9M, AREA_INIMIGOS_9M, AREA_ALIADOS_3M, AREA_INIMIGOS_3M = "UVMA30", "UVMI30", 342, "UVPLAUR"
 AREA_ALIADOS_VISTA, AREA_INIMIGOS_VISTA = "UVMAVIS", "UVMIVIS"
@@ -68,6 +69,12 @@ def dominio(kit, circulo, magias):
     else:
         menu(kit, "Magias de domínio", [2 * circulo - 1], [(None, m) for m in magias], icone=magias[0], vel=0)
     PODERES[-1] = PODERES[-1]._replace(titulo=f"Domínio, {circulo}º círculo")
+
+
+def a_vista(kit, nome, nivel):
+    """esconde-se com inimigo olhando: quem age e a biblioteca pericias.so, pela tabela uvavista.txt que o componente escreve"""
+    A_VISTA.append((kit, nivel))
+    junto(kit, nome, nivel)
 
 
 def aura(projetil, hostil, efs, dur=None):
@@ -246,12 +253,16 @@ menu("THIEF", "Golpe improvisado", [16, 21, 26], [(t, lambda n, e=e: [ef(321, re
 FURIA = [1, *range(5, 50, 4)]
 AREA_DE_MEDO = [ef(24, 0, 0, 2 * RODADA + 3, salva=(FEITICO, -5))]
 dado("BARBARIAN", "Fúria maior", FURIA, lambda n: [ef("=SPCL152"), *([ef(o, faixa(n, (11, 2), (20, 4)), 0, 5 * RODADA) for o in (44, 10)] if n >= 11 else []), *([ef(37, 2, 0, 5 * RODADA)] if n >= 14 else []),
+                                                   *([ef(232, 0, 4, 5 * RODADA, [ef(208, 1, 0, RODADA), ef(206, res="*", dur=DIA)], esp=1)] if n >= 11 else []),  # 206: uma vez por dia
                                                    *([ef(146, 0, 1, 0, Area(AREA_INIMIGOS_9M, True, AREA_DE_MEDO), alvo=1)] if n >= 24 else [])], icone="SPCL152", vel=0, troca=("SPCL152", "novo"), titulo="Fúria Bárbara")
+junto("BARBARIAN", "Fúria que não cai", 11)
 junto("BARBARIAN", "Vontade de ferro", 14)
 junto("BARBARIAN", "Fúria apavorante", 24)
 dado("BERSERKER", "Frenesi", FURIA, lambda n: [ef("=SPCL321", 146 if n >= 17 else 0), *([ef(1, 6, 0, TURNO)] if n >= 6 else []), *([ef(73, 1, 0, TURNO)] if n >= 9 else []),
+                                               *([ef(232, 2, 1, TURNO, [ef(24, 0, 0, 2 * RODADA, salva=(FEITICO, 0))], esp=1)] if n >= 10 else []),
                                                *([ef(232, 0, 4, TURNO, [ef(208, 1, 0, RODADA)], esp=1)] if n >= 12 else []), *([ef(278, 2, 0, TURNO), ef(73, 2, 0, TURNO)] if n >= 20 else [])],
      icone="SPCL321", vel=0, troca=("SPCL321", "novo"), titulo="Enfurecer")
+junto("BERSERKER", "Presença que intimida", 10)
 junto("BERSERKER", "Frenesi sem morte", 12)
 junto("BERSERKER", "Fôlego de ferro", 17)
 junto("BERSERKER", "Fúria poderosa", 20)
@@ -292,7 +303,9 @@ dado("PL_HELM", "Glifo de proteção", [3], "SPPR304", icone="SPPR304", vel=3)
 dado("PL_HELM", "Exaltação", [5], lambda n: [ef(161, dur=0), ef(2, dur=0), ef(242, dur=0), ef(46, dur=0), ef(77, dur=0), *imune(24, 39, 128, 45, 76, dur=RODADA * n)], ALIADO, icone="SPPR108")
 dado("PL_ILMATER", "Favor de Ilmater", [5], favor_de_ilmater, ALIADO, icone="SPPR102")
 dado("PL_ILMATER", "Resistência de Ilmater", [7], lambda n: [ef(18, 200, 2, RODADA * (1 + n)), ef(325, 2, 0, RODADA * (1 + n))], ALIADO, icone="SPPR108")
-usos("PL_ILMATER", "Curar mais vezes", [6, 12, 18], "SPCL211")
+dado("PL_ILMATER", "Misericórdias", [1, 6, 12, 18], lambda n: [ef("=SPCL211", 17), ef(17, 2 * n, 0, 0), *[ef(o, 0, t, 0) for de, os in ((3, ((93, 1), (161, 0))), (6, ((79, 0), (46, 0))), (9, ((11, 0), (26, 0))), (12, ((75, 0), (81, 0), (162, 0)))) if n >= de for o, t in os]],
+     ALIADO, icone="SPCL211", troca=("SPCL211", "novo"), titulo="Curar pelas Mãos")
+junto("PL_ILMATER", "Curar mais vezes", 6)
 sempre("PL_ILMATER", "A dor passa por ele", {12: imune(45)})
 sempre("PL_MYSTRA", "Filho da Trama", {1: [ef(37, 2)]})
 dado("PL_MYSTRA", "Dissipar Magia", [5], "SPPR303", icone="SPPR303", vel=3)
@@ -423,8 +436,8 @@ def furia_de_batalha(kit):
     dado(kit, "Fúria de batalha", [1] * 3, lambda n: [ef(326, c, "CLASS=n", 0, [ef(321, res="*", dur=0), ef(161, dur=0), ef(278, 2, 0, 6 * TURNO), ef(73, 2, 0, 6 * TURNO), *imune(24, dur=6 * TURNO)]) for c in GUERREIROS], ALIADO, 30, icone="SPPR108")
 
 
-def sugestao(kit):
-    dado(kit, "Sugestão", [1] * 3, lambda n: [ef(5, 0, 1003, 5 * RODADA, salva=(FEITICO, 0), mr=1), ef(142, 0, 43, 5 * RODADA, salva=(FEITICO, 0), mr=1)], INIMIGO, 40, 1, True, "SPWI506", 3)
+def sugestao(kit, niveis=(1, 1, 1)):
+    dado(kit, "Sugestão", niveis, lambda n: [ef(5, 0, 1003, 5 * RODADA, salva=(FEITICO, 0), mr=1), ef(142, 0, 43, 5 * RODADA, salva=(FEITICO, 0), mr=1)], INIMIGO, 40, 1, True, "SPWI506", 3)
 
 
 for k, nivel in (("TALOS", 5), ("OHTYR", 3), ("OHTEMPUS", 5), ("OHSELUNE", 5), ("OHBANE", 1)):
@@ -486,3 +499,43 @@ dado("WILDMAGE", "Marés do caos", [1] * 3, lambda n: [ef(321, res="*", dur=0), 
 menu("WILDMAGE", "Dobrar a sorte", [6, 6, 6, 12, 12, 12], [("Azar de um inimigo", lambda n: [ef(321, res="**", dur=0), ef(278, -2, 0, RODADA), ef(325, -2, 0, RODADA)], {"alvo": INIMIGO, "alcance": 40, "hostil": True}),
                                                            ("Sorte de um aliado", lambda n: [ef(321, res="**", dur=0), ef(278, 2, 0, RODADA), ef(325, 2, 0, RODADA)], {"alvo": ALIADO, "alcance": 40})], icone="SPPR108", vel=0)
 dado("WILDMAGE", "Caos controlado", [11] * 3, lambda n: [ef(280, 0, 1, DIA)], INIMIGO, 40, 1, True, "SPWI222", 0)  # o surto forcado vale para qualquer um: o executavel so olha o estado
+
+# ==== sexta fornada (29/12): o que ja cabe nas formas de cima
+PELOS_DADOS = {1: (17, 34, 50, 67, 84, 100), 2: (0, 3, 8, 17, 28, 42, 58, 72, 83, 92, 97, 100)}  # chance acumulada de 1d6 e de 2d6, em 100
+
+
+def por_dado(dados, e):
+    """o efeito com a duracao sorteada em 1d6 ou 2d6 rodadas: uma copia por resultado, cada uma com a sua faixa de sorteio"""
+    c = PELOS_DADOS[dados]
+    return [e._replace(dur=RODADA * (k + 1), prob=(c[k] - 1, c[k - 1] if k else 0)) for k in range(len(c)) if c[k] > (c[k - 1] if k else 0)]
+
+
+sempre("DIVINER", "Mente fechada", {14: [ef(69), *[ef(206, res=x) for x in ("SPPR104", "SPWI202")]]})
+MESMA_ARTE = ("SPWI112", "SPWI118", "SPWI122", "SPWI204", "SPWI213", "SPWI215", "SPWI217", "SPWI229", "SPWI304", "SPWI308", "SPWI325", "SPWI327")  # as de invocacao que ferem ou prendem, ate o 3o circulo
+menu("INVOKER", "Imune à própria arte", [14], [("@" + x, lambda n, x=x: [ef(206, res=x), ef(172, res="^", dur=0, alvo=1)]) for x in MESMA_ARTE], icone="SPWI304", vel=0)
+dado("NECROMANCER", "Comandar morto-vivo", [1] * 6, lambda n: [ef(324, 4, "GENERAL!=n", 0, "*"), ef(324, n, "NIVEL>n", 0, "*"), ef(241, 4, 1003, RODADA * n, salva=(FEITICO, 0)), ef(142, 0, 43, RODADA * n, salva=(FEITICO, 0))], INIMIGO, 30, 1, True, "SPWI720", 4)
+sempre("NECROMANCER", "Resistir aos mortos", {14: [ef(219, 4, 3)]})
+QUEIMA = [ef(12, 0, MAGICO, 0, dado=(6, 8), salva=(SOPRO, 0), esp=METADE)]
+dado("CLERIC", "Golpe divino", [18], lambda n: [ef(146, 0, 1, 0, Area(faixa(n, (1, "UVMIC30"), (21, "UVMIC50"), (24, "UVMIC70"), (27, "UVMIC90"), (30, "UVMIC110")), True, QUEIMA))], INIMIGO, 100, 1, True, "SPPR503", 5)
+menu("THIEF", "Golpe de mestre", [20], [(t, lambda n, e=e: [ef(321, res="**", dur=0), ef(340, res=[*[x._replace(salva=(MORTE, -3)) for x in e], ef(206, res="*", dur=DIA)])]) for t, e in (
+    ("Adormecer", [ef(39, 0, 0, TURNO)]), ("Paralisar", por_dado(2, ef(175, 0, 2))), ("Matar", [MORRE]))], icone="SPCL905", vel=0, livre=True)
+menu("ASSASIN", "Ataque mortal", [16], [(t, lambda n, e=e: [ef(321, res="**", dur=0), ef(340, dur=DIA, res=Golpe([x._replace(salva=(MORTE, -2)) for x in e]))]) for t, e in (("Matar", [MORRE]), ("Paralisar", por_dado(1, ef(175, 0, 2))))], icone="SPCL905", vel=0)
+sempre("FIGHTER", "Fura-proteção", {n: [ef(345, 1, 0, esp=3)] for n in (21, 24, 27, 30)})
+menu("KENSAI", "Guarda elaborada", [13], [("Ligar", lambda n: [ef(321, res="**", dur=0), ef(278, -4), ef(0, faixa(n, (1, 7), (14, 8), (15, 9), (16, 10)))]), ("Desligar", lambda n: [ef(321, res="**", dur=0)])], icone="SPWI114", vel=0, livre=True)
+menu("MONK", "Rajada de golpes", [3], [("Ligar", lambda n: [ef(321, res="**", dur=0), ef(1, 1), *([ef(278, faixa(n, (1, -2), (5, -1)))] if n < 9 else [])]), ("Desligar", lambda n: [ef(321, res="**", dur=0)])], icone="SPCL811", vel=0, livre=True)
+dado("MONK", "Corpo vazio", [19], lambda n: [ef(120, 0, 1, 5 * RODADA), ef(120, 0, 2, 5 * RODADA), ef(1, 0, 1, 5 * RODADA)], icone="SPWI611", vel=0)
+RACAS = (("BEHOLDER", 123), ("DEMONIC", 121), ("DRAGON", 146), ("ELEMENTAL", 145), ("ETTERCAP", 107), ("FAIRY", 120), ("GENIE", 147), ("GHOUL", 108), ("GOLEM", 144), ("HOBGOBLIN", 111), ("IMP", 141), ("KOBOLD", 112), ("KUO-TOA", 135), ("LICH", 150),
+         ("LYCANTHROPE", 122), ("MEPHIT", 139), ("MIND_FLAYER", 124), ("OGRE", 113), ("OTYUGH", 127), ("RAKSHASA", 128), ("SAHUAGIN", 131), ("SHADOW", 132), ("SLIME", 119), ("SPIDER", 116), ("TROLL", 129), ("UMBERHULK", 130), ("VAMPIRE", 125), ("ORC", 143))
+for nivel in (5, 10, 15, 20):
+    menu("RANGER", "Mais uma presa", [nivel], [("@" + t, lambda n, r=r: [ef(178, r, 4, esp=4), ef(179, r, 4, esp=4), ef(172, res="^", dur=0, alvo=1)]) for t, r in RACAS], icone="SPWI420", vel=0)
+    PODERES[-1] = PODERES[-1]._replace(titulo=f"Inimigo predileto do nível {nivel}")
+dado("FERALAN", "Chuva de flechas", [13], lambda n: [ef(12, 0, PERFURA, 0, dado=(1, 6))], projetil=AREA_INIMIGOS_VISTA, hostil=True, icone="SPCL905", vel=0)
+sempre("BLACKGUARD", "Aura do ódio", {7: [ef(285, 3), aura(AREA_ALIADOS_3M, False, [ef(326, v, q, 0, [ef(324, 0, "SOURCE", 0, "*"), ef(321, res="*", dur=0), ef(285, 3, 0, RODADA + 1)]) for v, q in ((4, "GENERAL=n"), (121, "RACE=n"), (141, "RACE=n"), (190, "RACE=n"))])]})
+dado("BLACKGUARD", "Destruir o Bem", [8, 11, 16], lambda n: [*([ef(324, 0, "ALIGNMENTBITS!=GOOD", 0, "*")] if n < 20 else []), ef(12, 0, MAGICO, 0, dado=(min(11, 1 + n // 3), 6))], INIMIGO, 100, "CDIPLSE", True, "CDIPLSE", 0)
+dado("BARD", "Canção da liberdade", [12], lambda n: [*SEM_ENCANTO, ef(242, dur=0), ef(161, dur=0), ef(2, dur=0), ef(26, dur=0)], projetil=AREA_ALIADOS_VISTA, icone="SPPR101")
+sugestao("JESTER", [6])
+dado("SHADOWDANCER", "Sombra companheira", [8], lambda n: [ef(67, 0, 0, TURNO * n, Bicho("SHADOWSU", "Sombra", 0, 2 * k, k, 0, 0, 0, k, k)) for k in [min(6, (n - 8) // 3 if n > 8 else 0)]], PONTO, 30, icone="SPWI525", vel=1)
+dado("SHADOWDANCER", "Rolamento defensivo", [10], lambda n: [ef(321, res="*", dur=0), ef(232, 0, 4, DIA, [ef(o, 50, 0, RODADA) for o in (86, 87, 88, 89)], esp=1)], icone="SPWI212", vel=0)
+dado("DARK_MOON", "Passo da sombra", range(6, 50, 4), lambda n: [ef("=SPWI402"), ef(278, 5, 0, RODADA, alvo=1)], PONTO, 60, "SPWI402", icone="SPWI402", vel=0)
+a_vista("RANGER", "Esconder-se à vista", 17)
+a_vista("ASSASIN", "Esconder-se à vista", 13)

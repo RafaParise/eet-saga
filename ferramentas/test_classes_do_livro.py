@@ -19,7 +19,7 @@ def test_todo_poder_tem_ficha_e_o_mesmo_nivel():
     f = c.fichas()
     for p in pl.PODERES:
         x = next((q for q in f[p.kit]["poderes"] if q["nome"] == p.nome), None) or next(q for q in f["DIVINER"]["poderes"] if q["nome"] == p.nome)
-        assert x["nivel"] == min(p.niveis) or p.troca and p.troca[1] or p.titulo.startswith("Domínio, "), (p.kit, p.nome)
+        assert x["nivel"] == min(p.niveis) or p.troca and p.troca[1] or p.titulo.startswith(("Domínio, ", "Inimigo predileto do nível ")), (p.kit, p.nome)
         assert c.regra(f, p.kit, p.nome) and "~" not in x["regra"] and "%" not in x["regra"].replace("% ", "").replace("%;", "").replace("%.", "").replace("%,", "")
     assert len({(p.kit, p.nome, p.titulo, p.jeito) for p in pl.PODERES}) == len(pl.PODERES)
 
@@ -59,7 +59,7 @@ def test_componente(tmp_path):
     l = Leitor(COPIA)
     for ext in ("2da", "ids"):
         for n in l.nomes(ext):
-            if n in ("kitlist", "clastext", "splprot", "projectl", "missile", "splstate") or n.startswith(("clab", "oh")):
+            if n in ("kitlist", "clastext", "splprot", "projectl", "missile", "splstate", "haterace") or n.startswith(("clab", "oh")):
                 (t / f"override/{n}.{ext}").write_bytes(l.ler(n, ext))
     for n in ("invis10", "abreath"):
         (t / f"override/{n}.pro").write_bytes(l.ler(n, "pro"))
@@ -67,9 +67,10 @@ def test_componente(tmp_path):
     for p in pl.PODERES:
         if p.jeito == "menu":  # opcao que e a copia de uma magia do jogo
             usadas |= {o[1] for x in p.forma for o in (x[1] if isinstance(x[0], int) else [x]) if isinstance(o[1], str)}
+            usadas |= {o[0][1:] for x in p.forma for o in (x[1] if isinstance(x[0], int) else [x]) if (o[0] or "").startswith("@SP")}
     for n in usadas:
         (t / f"override/{n.lower()}.spl").write_bytes(l.ler(n.lower(), "spl"))
-    for n, ext in [*((x, "itm") for x in ("cdbrbrp", "cdbrbrp2")), *((b.lower(), "cre") for _, b, _ in pl.FERAS), *((f"spirsu{x}{k}", "eff") for x in "abcd" for k in range(1, 6))]:
+    for n, ext in [*((x, "itm") for x in ("cdbrbrp", "cdbrbrp2")), *((b, "cre") for b in ("shadowsu", *(x[1].lower() for x in pl.FERAS))), *((f"spirsu{x}{k}", "eff") for x in "abcd" for k in range(1, 6))]:
         b = l.ler(n, ext)
         (t / f"override/{n}.{ext}").write_bytes(b)
         if ext == "eff":
@@ -83,6 +84,7 @@ def test_componente(tmp_path):
     assert r.returncode == 0 and "ERROR" not in r.stdout, r.stdout[-3000:]
     n = Leitor(t)
     assert c.conferir(n) == []
+    assert (t / "override/uvavista.txt").read_text() == "12 0 17\n4 10 13\n"
     ids = c.Montagem(n).projetil
     for eu, pro in c.montar(n).areas:
         b = n.ler(eu, "spl")

@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Prova do esconder-se com inimigo olhando (P319)
+- P319: assassino do 13 e patrulheiro do 17 se escondem com inimigo olhando (pericias.so, pela tabela uvavista.txt do 2190); falta partida
+- P319, P322: sexta fornada do 2190 (fúria que não cai, golpe de mestre, predileto, rajada, misericordias e outros)
+- Prova das classes: efeito que age na hora não se cobra da ficha
+- P332: as três passagens entre os jogos com herói mau e reputação 1, saida 0
 - Inspirar Medo com o cone do livro; queda 225428 fechada
 - P319, P322: os dez sacerdotes, druida, xamã, feiticeiro, mago e desvairado no 2190; quatro números corrigidos; a prova da busca espera a conta inteira
 - Fichas: o texto de dois poderes prometia condição que o motor não tem (P322)

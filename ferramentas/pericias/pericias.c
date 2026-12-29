@@ -18,6 +18,8 @@
  *   (Steal: Pathfinder, Advanced Player's Guide, p. 322). O dado e nosso: 1d100 contra a Punga menos a da vitima. Passou, quem tira o item e a funcao do motor, com a vitima dada
  *   por neutra so durante a chamada. Nunca saem: arma em uso, armadura, botas, aneis e punho, item preso e item de historia (override/uvhistor.txt, itens_historia.py).
  *   Falhou e foi notado (Player's Handbook: dado >= 100 - 3 x nivel da vitima): magia uvpunga, um ataque a mais para ela nesta rodada.
+ * P319 (poderes das fichas). O motor so deixa o Dancarino das Sombras (kit 33) se esconder com inimigo olhando, e pergunta isso num lugar so, no Hide. Quem esta em
+ *   override/uvavista.txt (classe, kit e nivel; componente 2190) passa por ele so durante a chamada. Sem o arquivo, ninguem a mais.
  * UtilRandInt (0x5a7b80) fica intacta: a prova do nucleo engancha ali. UVPERICIAS_LOG=arquivo anota cada decisao; UVPERICIAS_DADO="90 10": os d100 seguidos (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -50,6 +52,9 @@ static uintptr_t base;
 #define ACHAR(s) EM(short, ATRIB(s) + 0x3a)
 #define ILUSOES(s) EM(int, ATRIB(s) + 0x78)
 #define CLASSE(s) EM(unsigned char, (s) + 0x3b)
+#define KIT_ALTO(s) EM(unsigned short, (s) + 0x79c) /* como o Hide le: o alto primeiro, e a marca 0x4000 de fora */
+#define KIT_BAIXO(s) EM(unsigned short, (s) + 0x79e)
+#define DANCARINO 33
 #define MONGE 20
 #define XAMA 21
 #define AREA(o) EM(char *, (o) + 0x18)
@@ -122,6 +127,21 @@ static struct furtivo *ficha(char *s, int nova) {
     return v;
 }
 
+static int a_vista(char *s) { /* assassino do 13 e patrulheiro do 17 em diante */
+    static struct { int classe, kit, nivel; } quem[16];
+    static int n = -1;
+    if (n < 0) {
+        FILE *f = fopen("override/uvavista.txt", "r");
+        n = 0;
+        while (f && n < 16 && fscanf(f, "%d %d %d", &quem[n].classe, &quem[n].kit, &quem[n].nivel) == 3) n++;
+        if (f) fclose(f);
+    }
+    int kit = (int)((unsigned)KIT_ALTO(s) << 16 | KIT_BAIXO(s)) & ~0x4000;
+    for (int i = 0; i < n; i++)
+        if (quem[i].classe == CLASSE(s) && quem[i].kit == kit && NIVEL(ATRIB(s), CLASSE(s)) >= quem[i].nivel) return 1;
+    return 0;
+}
+
 static int (*esconde_velho)(char *);
 static int esconde_novo(char *s) {
     short antes = SILENCIO(s);
@@ -129,7 +149,11 @@ static int esconde_novo(char *s) {
     struct furtivo *f = ficha(s, 1);
     f->x = EM(int, s + 0xc), f->y = EM(int, s + 0x10), f->andou = f->gasto = 0, f->visto = RELOGIO(s);
     SILENCIO(s) = (short)p;
+    unsigned short alto = KIT_ALTO(s), baixo = KIT_BAIXO(s);
+    int vista = a_vista(s);
+    if (vista) KIT_ALTO(s) = 0, KIT_BAIXO(s) = 0x4000 | DANCARINO;
     int r = esconde_velho(s);
+    if (vista) KIT_ALTO(s) = alto, KIT_BAIXO(s) = baixo;
     SILENCIO(s) = antes;
     anota("esconde", s, p, MODO(s) == 3); /* a invisibilidade chega depois, por mensagem */
     return r;

@@ -32,6 +32,9 @@ SEM_KIT = {"PALADIN": "clabpa01", "BARD": "clabba01", "MONK": "clabmo01", "SHAMA
 # projetis nossos: (de qual nasce, {campo: valor}). Raio em 0x204 e 0x206 (510 = 9 m; 448 = a vista); 0x200 = 0xC0 so aliados, 0x40 so inimigos; 0x224 = abertura do cone; 0x21a = 0 sem desenho
 AREAS = {"UVMA30": ("invis10", {0x200: 0xC0, 0x204: 510, 0x206: 510, 0x21A: 0}), "UVMI30": ("invis10", {0x200: 0x40, 0x204: 510, 0x206: 510, 0x21A: 0}), "UVMAVIS": ("invis10", {0x200: 0xC0, 0x204: 448, 0x206: 448, 0x21A: 0}),
          "UVMACID": ("abreath", {0x204: 426, 0x206: 426, 0x224: 90}),
+         "UVMIC30": ("abreath", {0x200: 0x840, 0x204: 510, 0x206: 510, 0x224: 90}), "UVMIC50": ("abreath", {0x200: 0x840, 0x204: 850, 0x206: 850, 0x224: 90}),
+         "UVMIC70": ("abreath", {0x200: 0x840, 0x204: 1190, 0x206: 1190, 0x224: 90}), "UVMIC90": ("abreath", {0x200: 0x840, 0x204: 1530, 0x206: 1530, 0x224: 90}),
+         "UVMIC110": ("abreath", {0x200: 0x840, 0x204: 1870, 0x206: 1870, 0x224: 90}), "UVMIVIS": ("invis10", {0x200: 0x40, 0x204: 448, 0x206: 448, 0x21A: 0}),
          "UVMICON": ("abreath", {0x200: 0x840, 0x204: 1020, 0x206: 1020, 0x224: 30})}
 ESTADOS = {n: f"UV_DRAGAO_{x}" for n, x in enumerate(("ACIDO_LINHA", "RAIO_LINHA", "ACIDO_CONE", "FOGO_CONE", "FRIO_CONE", "FOGO_LINHA"), 211)}  # splstate livres no jogo: a cor do discipulo de dragao
 LINHAS = {"NIVEL>n": ("UVNIVEL>n", "34", "-1", "3"), "NIVEL<=n": ("UVNIVEL<=n", "34", "-1", "0")}  # splprot: stat 34 = LEVEL
@@ -46,6 +49,7 @@ class Montagem:
         self.eff, self.feitos, self.outros = {}, {}, {}  # outros: {nome.itm ou nome.cre: (bytes, nome na tela)}
         prot = [x.split() for x in l.ler("splprot", "2da").decode("latin1").splitlines()[3:] if x.split()]
         self.prot = {re.sub(r"^\d+_", "", w[0]): i for i, w in enumerate(prot)}
+        self.racas = {w[0]: int(w[1]) for w in (x.split() for x in l.ler("haterace", "2da").decode("latin1").splitlines()[3:]) if len(w) > 2}
         self.novas = []
         for linha in LINHAS.values():
             if linha[0] not in self.prot:
@@ -90,7 +94,7 @@ class Montagem:
         b = bytearray(48)
         tempo = 9 if e.dur is None else 4 if e.dur == pl.FICA else 0 if e.dur else 1
         struct.pack_into("<HBBiiBBi", b, 0, e.op, e.alvo, 0, e.p1, p2, tempo, e.mr, max(0, e.dur or 0))
-        b[18] = e.prob
+        b[18:20] = e.prob if isinstance(e.prob, tuple) else (e.prob, 0)
         b[20:28] = res.upper().encode().ljust(8, b"\0")
         struct.pack_into("<IIIiI", b, 28, *e.dado, *e.salva, e.esp)
         return [bytes(b)]
@@ -103,7 +107,8 @@ class Montagem:
             return self.bicho(r, base)
         if isinstance(r, pl.Golpe):
             fim = [pl.ef(321, res=eu, dur=0, alvo=9)] if r.uma else []  # 9 = quem bateu
-            return self.arquivo_eff(326, self.sub([*r.efs, *fim], base), base)
+            s = self.sub([*r.efs, *fim], base)
+            return s if op == 340 else self.arquivo_eff(326, s, base)  # o 340 (golpe pelas costas) chama o feitico direto
         if isinstance(r, pl.Area):
             s = self.sub(r.efs, base, r.projetil, r.hostil)
             return s if op == 146 else self.arquivo_eff(146, s, base)
@@ -260,7 +265,11 @@ class Montagem:
                 celulas[m] = ["AP_" + g.upper()]
         self.linha(p.kit, celulas)
 
-    def titulo(self, magia):
+    def titulo(self, x):
+        """@RACA = o nome que a criacao de personagem da a raca (haterace); @MAGIA ou MAGIA = o da magia"""
+        if x[0] == "@" and x[1:] in self.racas:
+            return self.l.txt(self.racas[x[1:]])
+        magia = x.lstrip("@")
         return self.l.txt(struct.unpack_from("<i", self.magia(magia), 8)[0])
 
     def vazio(self, base, titulo):
@@ -293,7 +302,7 @@ class Montagem:
         volta = [pl.ef(171, res="*", dur=0, alvo=1)] if p.livre else []  # a vontade: usar devolve o uso
         if p.jeito == "menu":
             faixas = p.forma if isinstance(p.forma[0][0], int) else [(1, p.forma)]
-            listas = [(k, [self.vazio(base, t or self.titulo(f)) for t, f, *_ in ops]) for k, ops in faixas]
+            listas = [(k, [self.vazio(base, t if t and t[0] != "@" else self.titulo(t or f)) for t, f, *_ in ops]) for k, ops in faixas]
             todos = [s for _, nomes in listas for s in nomes]
             for (_, nomes), (_, ops) in zip(listas, faixas):
                 for s, (_, forma, *mais) in zip(nomes, ops):
@@ -375,6 +384,12 @@ def tabelas(l):
     return {k: tuple(v) for k, v in out.items()}
 
 
+def quem_a_vista(l):
+    """uvavista.txt: classe, numero do kit e nivel de quem se esconde com inimigo olhando"""
+    kits = {w[1]: (int(w[8]), int(w[0])) for w in (x.split() for x in l.ler("kitlist", "2da").decode("latin1").splitlines()[3:]) if len(w) > 8 and w[8].isdigit()}
+    return "".join("{} {} {}\n".format(*(kits[k] if k not in PURAS else (PURAS[k][1], 0)), n) for k, n in pl.A_VISTA)
+
+
 def fichas():
     return json.loads((RAIZ / "docs/fichas-classes.json").read_text(encoding="utf-8"))["classes"]
 
@@ -426,6 +441,7 @@ def tph(m, l, pasta):
         out.append(x)
     for n, (_, nome) in m.outros.items():
         out.append(f"COPY ~{pasta}/{n}~ ~override~" + (f"\n  SAY NAME1 ~{nome}~" + ("\n  SAY NAME2" if n.endswith("cre") else "\n  SAY NAME2") + f" ~{nome}~" if nome else ""))
+    out.append(f"COPY ~{pasta}/uvavista.txt~ ~override~")
     out += [f"COPY ~{pasta}/{n}.2da~ ~override~" for n in m.menus] + [f"COPY ~{pasta}/{n}.eff~ ~override~" for n in m.eff]
     for kit, linhas in m.linhas.items():
         tab, ref = t[kit]
@@ -468,6 +484,7 @@ def gravar(jogo, destino):
         (destino / n).write_bytes(b)
     for n, irmaos in m.menus.items():
         (destino / f"{n}.2da").write_text("2DA V1.0\n****\n ResRef Type\n" + "".join(f"{i} {s.upper()} 3\n" for i, s in enumerate(irmaos)), encoding="ascii")
+    (destino / "uvavista.txt").write_text(quem_a_vista(l), encoding="ascii")
     (destino / "poe.tph").write_text(tph(m, l, "univo_eet/classes"), encoding="utf-8")
     return m
 
@@ -490,6 +507,9 @@ def conferir(l):
         no = l.ler(n, "spl")
         if len(no) < 0x72 or so_efeitos(no) != so_efeitos(b):
             ruim.append(f"{n}.spl: falta ou e outro")
+    v = l.over.get("uvavista.txt")
+    if not v or v.read_text(encoding="ascii") != quem_a_vista(l):
+        ruim.append("uvavista.txt: falta ou e outro")
     ruim += [f"{n}.eff: falta ou e outro" for n, b in m.eff.items() if l.ler(n, "eff") != b]
     ruim += [f"{n}: falta ou e outro" for n, (b, _) in m.outros.items() if l.ler(*n.split("."))[0x20:] != b[0x20:]]
     return ruim

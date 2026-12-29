@@ -36,6 +36,9 @@ def test_os_ganchos_batem_com_o_executavel():
         quer = bytes(int(x, 16) for x in bs.split(","))
         assert len(quer) == int(n) >= 13 and b[onde[nome]:onde[nome] + int(n)] == quer, nome
 
+    hide = b[onde["ESCONDE"]:onde["ESCONDE"] + 0x210]  # P319: o kit lido em 0x79c e 0x79e, sem a marca 0x4000, contra o 33 do Dancarino, uma vez so
+    assert hide.count(bytes.fromhex("0fb7839c070000 0fb7939e070000 c1e010 09d0 80e4bf 83f821")) == 1
+
 
 def test_lancador_so_liga_com_o_2150(tmp_path):
     (tmp_path / "override").mkdir()

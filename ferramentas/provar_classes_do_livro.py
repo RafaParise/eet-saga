@@ -42,6 +42,9 @@ def experiencia(l):
     return {k: tuple(int(t[n][i - 1]) + 1 for i in NIVEIS) for k, n in NOME.items()}
 
 
+NA_HORA = {9, 146, 240, 337}  # agem uma vez e nao ficam na ficha, mesmo com tempo permanente (visto na Acao Livre, 29/12)
+
+
 def do_jogo(l, tabela, magia, nivel):
     """usos de um poder do proprio jogo, na tabela instalada, ate este nivel"""
     return sum(w[1 + n].upper() == "GA_" + magia for w in (x.split() for x in l.ler(tabela, "2da").decode("latin1").splitlines()[3:]) for n in range(nivel) if len(w) > 1 + n)
@@ -65,7 +68,7 @@ def esperado(m, kit, nivel):
             elif efs[0][:2] == b"\xab\0":  # 171: da um poder nato
                 nato[efs[0][20:28].rstrip(b"\0").decode()] += 1
             elif n == nivel:
-                sempre[nome.upper()] = sum(e[12] == 9 for e in efs)
+                sempre[nome.upper()] = sum(e[12] == 9 and e[0] | e[1] << 8 not in NA_HORA for e in efs)
     return nato, sempre
 
 
