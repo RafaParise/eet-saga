@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import classes_do_livro as cl  # noqa: E402
 import habilidades_originais as h  # noqa: E402
 
 CONVERSOES = h.EET / "docs/kits-iwd2-conversoes.json"
@@ -225,10 +226,15 @@ def duplas(texto, kit, pura):
     return [c for c, a, b in zip(ls[2], t[kit], t[pura]) if a < b] if kit in t and pura in t else []
 
 
-def medir(iwd2, final, conv, pares, nomes):
+def das_fichas(kit, tabela, magia, trocas):
+    """o que falta ao kit e das fichas? O poder novo da classe pura e so dela (o kit tem a ficha dele), e o do jogo que a ficha DESTE kit trocou nao se perdeu"""
+    return cl.dono("GA_" + magia) is not None or magia.upper() in trocas.get(tabela, {})
+
+
+def medir(iwd2, final, conv, pares, nomes, trocas=()):
     """{kit: {...}}; iwd2 e final são Fonte; pares = {magia do IWD2: [arquivos na saga]}"""
     txt = lambda f, n: (f.ler(n, "2da") or b"").decode("latin-1")  # noqa: E731
-    clabs = h.kits(final.ler("kitlist", "2da"))
+    clabs, trocas = h.kits(final.ler("kitlist", "2da")), dict(trocas)
     al2, al, dom = alinhamentos(txt(iwd2, "alignmnt")), alinhamentos(txt(final, "alignmnt")), dominios(txt(iwd2, "listdomn"))
     out = {}
     for kit, (origem, col, clabcl, pura) in KITS.items():
@@ -244,7 +250,7 @@ def medir(iwd2, final, conv, pares, nomes):
             else:
                 r["poderes"].append((n, *achar(conv[n], final, tab)))
         if pura:
-            r["perdas"] = perdas(h.poderes(final.ler(pura, "2da")), tab)
+            r["perdas"] = [x for x in perdas(h.poderes(final.ler(pura, "2da")), tab) if not das_fichas(kit, clabs.get(kit), x[0], trocas)]
             r["armas"] = armas(txt(final, "weapprof"), kit, PURA[pura])
             r["duplas"] = duplas(txt(final, "dualclas"), kit, PURA[pura])
         for nivel, m in dom.get(col, []):
@@ -316,12 +322,14 @@ def main(argv=None):
         iwd2, final, pares, nomes = abrir(a.jogo, a.iwd2)
         if a.dominios:
             ms = menus(final, dominios(iwd2.ler("listdomn", "2da").decode("latin1")), pares)
-            from lojas_itens import Leitor  # noqa: PLC0415
+            from lojas_itens import Leitor  # noqa: PLC0415,F811
             cita = citam(Leitor(a.jogo), copias_de(ms))
             a.dominios.write_text(dados_tph(ms, cita))
             print(f"{len(ms)} menus, {sum(len(x[3]) for x in ms)} magias, {len(copias_de(ms))} cópias, {len({x[0] for x in cita})} arquivos citam as originais")
             return 0
-        m = medir(iwd2, final, conv, pares, nomes)
+        from lojas_itens import Leitor  # noqa: PLC0415
+        l = Leitor(a.jogo)
+        m = medir(iwd2, final, conv, pares, nomes, cl.no_lugar(l) if cl.instalado(l) else {})
     except (OSError, ValueError, KeyError) as e:
         print("não deu para ler:", repr(e))
         return 2

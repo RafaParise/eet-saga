@@ -210,7 +210,7 @@ sempre("TRANSMUTER", "Corpo que não muda", {11: [ef(346, 1, 0, esp=8)]})
 # ---- druidas e patrulheiros
 # o animal chamado entra na conta uma vez, pelo estado; so quem foi chamado, e so animal
 SO_CHAMADO = [ef(324, 0, "NOT_SUMMONED_CREATURE", 0, "*"), ef(324, 0, "GENERAL!=ANIMAL", 0, "*")]
-dado("TOTEMIC_DRUID", "Aura do espírito", [2], lambda n: [ef(321, res="*", dur=0), ef(18, 5 + n, 0, TURNO), *([aura(AREA_ALIADOS_VISTA, False, [*SO_CHAMADO, ef(17, n // 2, 0, 0)], TURNO)._replace(alvo=1)] if n >= 10 else [])], projetil=AREA_ALIADOS_9M, icone="SPPR101")
+dado("TOTEMIC_DRUID", "Aura do espírito", [2], lambda n: [ef(321, res="*", dur=0), ef(18, 5 + n, 0, TURNO), *([ef(146, 0, 1, 0, [ef(321, res="*", dur=0), aura(AREA_ALIADOS_VISTA, False, [*SO_CHAMADO, ef(17, n // 2, 0, 0)], TURNO)], alvo=1)] if n >= 10 else [])], projetil=AREA_ALIADOS_9M, icone="SPPR101")
 dado("BEAST_FRIEND", "Recuperação natural", [2], lambda n: [ef(261, faixa(n, (1, 1), (3, 2), (5, 3), (7, 4), (9, 5), (11, 6)), 1, 0)], icone="SPPR103", vel=9)
 sempre("BEAST_FRIEND", "Passo da terra", {6: imune(154, 157, 158)})
 sempre("BEAST_FRIEND", "Proteção da natureza", {10: imune(25, 78)})
@@ -310,7 +310,7 @@ dado("DWARVEN_DEFENDER", "Defesa sem medo", [1, *range(4, 49, 4)], lambda n: [ef
      icone="SPDWD02", vel=0, troca=("SPDWD02", "novo"), titulo="Postura Defensiva")
 junto("DWARVEN_DEFENDER", "Defesa que anda", 15)
 dado("DWARVEN_DEFENDER", "Defesa renovada", [17], lambda n: [ef(324, 81, 111, 0, "*"), ef(17, 0, 0, 0, dado=(5, 8))], icone="SPPR401", vel=0)
-dado("WIZARD_SLAYER", "Quebra-feitiço", [6, 12, 18], lambda n: [ef(321, res="*", dur=0), golpe([ef(58, n, 2, 0)])], icone="SPWI326", vel=0)
+dado("WIZARD_SLAYER", "Quebra-feitiço", [6, 12, 18], lambda n: [ef(321, res="*", dur=0), golpe([ef(326, 0, "UV_NAO_INCHADA", 0, [ef(58, n, 2, 0)]), ef(326, 0, "UV_INCHADA", 0, [ef(58, n + 12, 2, 0)])])], icone="SPWI326", vel=0)  # no Legado de Bhaal o nivel do alvo tem 12 a mais (1250)
 dado("FERALAN", "Flecha da morte", [15], lambda n: [ef(321, res="*", dur=0), golpe([morre(bonus=-faixa(n, (1, 1), (16, 2), (19, 3), (22, 4), (25, 5), (28, 6)))], longe=True)], icone="SPCL905", vel=0)
 
 # ---- paladinos
@@ -407,7 +407,7 @@ def pela_cor(efs):
 
 menu("DRAGON_DISCIPLE", "Cor do dragão", [1], [(t, lambda n, e=e: [ef(328, 0, e, esp=1), ef(172, res="^", dur=0, alvo=1)]) for t, e in CORES], icone="SPDD03", vel=0)
 sempre("DRAGON_DISCIPLE", "Escamas", {1: [ef(0, 7, 16)]})
-vida("DRAGON_DISCIPLE", "Vigor dracônico", range(1, 41))
+vida("DRAGON_DISCIPLE", "Vigor dracônico", range(1, 51))
 SOPRO_DADOS = (1, 3), (6, 4), (9, 5), (12, 6), (15, 7), (18, 8), (22, 10), (26, 12), (30, 14)
 por_estado("DRAGON_DISCIPLE", "Sopro", [3, 17, 20], {e: ("Sopro de " + t, lambda n, x=ELEMENTOS[e]: [ef(324, 0, 63, 0, "*"), ef(12, 0, x, 0, dado=(faixa(n, *SOPRO_DADOS), 8), salva=(SOPRO, 0), esp=METADE)], {"projetil": j}) for e, t, j in (
     (211, "ácido", 483), (212, "eletricidade", 476), (213, "ácido", "UVMACID"), (214, "fogo", 322), (215, "frio", 250), (216, "fogo", 482))}, troca=("SPDD03", None))
@@ -507,7 +507,7 @@ dado("OHMASK", "Bênção do trapaceiro", [1], lambda n: [ef(321, res="*", dur=0
 dado("OHMASK", "Manto de sombras", [6] * 3, lambda n: [ef(20, 0, 0, 10 * RODADA)], icone="SPWI206")
 dado("OHOGHMA", "Palavra que acalma", [1] * 3, lambda n: [ef(161, dur=0), ef(4, dur=0)], ALIADO, 30, icone="SPPR108")
 sempre("OHOGHMA", "Mente firme", {1: imune(76, 128)})
-sempre("OHOGHMA", "Língua de todos", {n: [ef(21, 1)] for n in range(5, 41)})
+sempre("OHOGHMA", "Língua de todos", {n: [ef(21, 1)] for n in range(5, 51)})
 sempre("OHSELUNE", "Olhos da lua", {1: [ef(63)]})
 dado("OHILMATER", "Tirar medo e dor", [1] * 3, lambda n: [ef(161, dur=0), ef(46, dur=0)], ALIADO, icone="SPPR108")
 sempre("OHILMATER", "Mãos limpas", {1: [ef(33, 2), *imune(78)]})

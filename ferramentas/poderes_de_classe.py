@@ -141,6 +141,8 @@ class Jogo:
                     continue
             elif e["op"] in (177, 283):
                 p1, p2 = self.nome_de(QUEM.get(p2, ""), p1) if p1 else 0, p2 if p1 else 0
+            elif e["op"] == 83 and p2 > 400 and p2 - 1 in self.ids:  # projetil posto por mod (o jogo original vai ate 318): o numero muda a cada montagem, o nome nao
+                p2 = self.ids[p2 - 1]
             elif e["op"] == 328:
                 p2 = self.nome_de("splstate", p2)
                 p1 = 0 if e["esp"] == 1 else p1  # no modo 1 so conta o estado
@@ -154,8 +156,8 @@ class Jogo:
                     if x[0] != 321:
                         yield (), (*x[:2], e["dur"] if e["quando"] in (3, 4) else 0)
                 continue
-            if e["op"] in (318, 324):  # imunidade: o teste, o poder e o modo nao mudam a quem o feitico pega
-                e = {**e, "sv": 0, "sb": 0, "poder": 0, "tira": 0, "lados": 0}
+            if e["op"] in (318, 324):  # imunidade: o teste, o poder e o modo nao mudam a quem o feitico pega, e o 318 e o 324 sem o aviso (2250)
+                e = {**e, "op": 324, "sv": 0, "sb": 0, "poder": 0, "tira": 0, "lados": 0}
             yield (), (e["op"], p1, p2, e["quando"], e["dur"], e["dados"], e["lados"], e["chance"], e["sv"], e["sb"] if e["sv"] else 0, e["esp"], e["alvo"], e["poder"], e["tira"], quem)
             for c, x in dentro:
                 yield (e["op"], *c), x
@@ -284,7 +286,7 @@ def levantar(pasta, so=None):
             l = Leitor(g.EET / p)
             l.over = {}  # so os .bif: o override da pasta do BG1 tem 138 mods, nao e original
             jogos[j] = Jogo(l)
-    fontes = json.loads((g.EET / "docs/classes-fontes.json").read_text(encoding="utf-8"))
+    fontes = json.loads((g.EET / "docs/classes-fontes.json").read_text(encoding="utf-8"))  # so as linhas "igual", que o 2190 nao tem
     deles = {j: tabelas(x) for j, x in jogos.items()}
     out = {}
     for parte, ps in zip(("classe", "alto nível"), tabelas(saga)):
@@ -348,10 +350,12 @@ def main(argv=None):
     ap.add_argument("--md", type=Path)
     a = ap.parse_args(argv)
     r = levantar(a.jogo, a.ver)
+    from fontes_classes import todas
+    from lojas_itens import Leitor
     motivos = json.loads(MOTIVOS.read_text(encoding="utf-8"))
     log = (a.jogo / "WeiDU.log").read_text(encoding="utf-8", errors="replace")
     instalados = {int(x) for x in re.findall(r"(?mi)^~UNIVO_EET/[^~]*~ #\d+ #(\d+)", log)}
-    d = com_destino(r, motivos, instalados, json.loads((g.EET / "docs/classes-fontes.json").read_text(encoding="utf-8")))
+    d = com_destino(r, motivos, instalados, todas(Leitor(a.jogo)))
     ruins = [p for p, (ok, _) in d.items() if not ok]
     print(len(r), "poderes:", dict(Counter(x["veredito"] for x in r.values())), "| sem motivo:", len(ruins))
     for p, x in r.items():

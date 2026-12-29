@@ -188,3 +188,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2200 | Conta de virtude: o que o herói diz e faz soma pontos, com aviso na tela (a troca de alinhamento vem desligada) |
 | 2210 | Icewind Dale: matar morador inocente volta a pesar na reputação, como no jogo original |
 | 2220 | BG2: sete missões pagam ao lado mau perto do que pagam ao bom (valores do aTweaks, de aVENGER e Wisp, licença CC BY-NC-SA 3.0) |
+| 2240 | Cores nas conversas: a resposta boa em verde, a má em vermelho e a que não muda nada em azul (dá para desligar nas opções) |
+| 2250 | Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo |

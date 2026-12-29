@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import classes_do_livro as cl  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 DECISOES = Path(__file__).resolve().parent.parent / "docs/feiticos-dificuldade.json"
@@ -405,6 +406,24 @@ def marcas(cre):
     return [e.p2 for e in efeitos_ficha(cre) if e.op == 328]
 
 
+def partidos(k, nomes, inchada):
+    """os feiticos que so sao chamados em par: na inchada com o Dissipar 12 niveis acima, na outra com o nivel escrito"""
+    def nivel(n):
+        b = k.ler(n.lower(), "spl")
+        ns = {e.p1 for _, es in Arquivo(b).habs for e in es if e.op == 58} if b else set()
+        return ns.pop() if len(ns) == 1 else None
+    bons, ruins = set(), set()
+    for n in nomes:
+        for _, es in Arquivo(k.ler(n.lower(), "spl")).habs:
+            quem = {e.p2: e.res for e in es if e.op == 326 and e.res in nomes}
+            a, b = quem.get(inchada), quem.get(inchada + 1)
+            certo = a and b and nivel(a) is not None and nivel(b) is not None and nivel(a) == nivel(b) + SOBE
+            for e in es:
+                if e.op in (146, 326) and e.res in nomes:
+                    (bons if certo and e.res in (a, b) else ruins).add(e.res)
+    return bons - ruins
+
+
 def conferir(jogo):
     k, d = Leitor(jogo), decisoes()
     nomes = ids(k.ler("splstate", "ids").decode("latin1"))
@@ -421,10 +440,18 @@ def conferir(jogo):
     if fim != inchada or [l.split() for l in esperado] != prot[inchada - 14:inchada - 14 + len(esperado)]:
         falhas.append("as linhas do SPLPROT nao apontam umas para as outras")
     feitos, copias = 0, copias_do_norte()
+
+    def desviada(es):
+        return bool(es and es[0].op == 326 and es[0].p2 in (inchada, contraria) and k.ler(es[0].res.lower(), "spl"))
+    # componente 2190: a copia de magia ja adaptada chama a sombra sozinha; o feitico proprio se parte em dois (inchada e nao inchada) por quem o chama
+    das_fichas = {n.upper() for n in k.nomes("spl") if cl.dono("GA_" + n)}
+    separados = partidos(k, das_fichas, inchada)
     for n, t, a, _ in candidatos(k):
         if re.fullmatch(r"UVD\d{3}[ABC]?", n):
             continue
         z = d.get(f"{copias.get(n.upper(), n)}.{t}")
+        if not z and t == "spl" and (n in separados or n in das_fichas and all(desviada(es) for _, es in a.habs if precisa_hab(es))):
+            continue
         if not z:
             falhas.append(f"{n}.{t}: teto sem decisao")
         elif z["decisao"].startswith("adaptar"):
@@ -432,7 +459,7 @@ def conferir(jogo):
             for i, (_, es) in enumerate(a.habs):
                 if not precisa_hab(es) and a.item:
                     continue
-                if not (es and es[0].op == 326 and es[0].p2 in (inchada, contraria) and k.ler(es[0].res.lower(), "spl")):
+                if not desviada(es):
                     falhas.append(f"{n}.{t} habilidade {i}: nao chama a sombra")
     if feitos != sum(v["decisao"].startswith("adaptar") for v in d.values()):
         falhas.append("ha decisao de adaptar sem arquivo com teto no jogo")

@@ -37,3 +37,13 @@ def test_juiz():
         assert p.julgar(LOG.replace("conta " + velho if "conta" not in velho else velho, "conta " + novo if "conta" not in novo else novo), BIB, SAVES)[0] == 1, velho
     assert p.julgar(LOG, "", SAVES)[0] == 1 and p.julgar(LOG, BIB, SAVES | {"pagos": SAVES["antes"]})[0] == 1 and p.julgar(LOG, BIB, SAVES | {"fim": SAVES["antes"]})[0] == 1
     assert p.julgar(LOG.replace("uvpmor 1", "uvpmor 0"), BIB, SAVES)[0] == 2 and p.julgar(LOG.replace("UVREF fim", ""), BIB, SAVES)[0] == 2 and p.julgar(LOG, BIB, SAVES | {"fim": None})[0] == 2
+
+
+def test_alvo_leva_so_o_objeto():
+    cre = bytearray(0x2D4 + 80)
+    cre[:8] = b"CRE V1.0"
+    struct.pack_into("<III", cre, 0x2B8, 0x2D4, 0x2D4, 0)
+    d = p.com_objeto(bytes(cre), "RING01")
+    casas, itens, n = struct.unpack_from("<III", d, 0x2B8)
+    v = struct.unpack_from("<40h", d, casas)
+    assert n == 1 and d[itens:itens + 6] == b"RING01" and len(d) == itens + 20 and v[21] == 0 and v[38] == 1000 and set(v) == {0, -1, 1000}

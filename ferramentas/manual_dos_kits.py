@@ -61,7 +61,12 @@ def main(argv=None):
     from lojas_itens import Leitor
     l = Leitor(Path(a.jogo))
     ps = json.loads(DADOS.read_text(encoding="utf-8"))
-    r = conferir(ps, {t: poderes((l.ler(t, "2da") or b"").decode("latin-1")) for t in {x["tabela"] for x in ps}}, lambda n: bool(l.ler(n, "spl")))
+    tabelas = {t: poderes((l.ler(t, "2da") or b"").decode("latin-1")) for t in {x["tabela"] for x in ps}}
+    import classes_do_livro as cl
+    for t, trocas in (cl.no_lugar(l) if cl.instalado(l) else {}).items():  # poder da ficha no lugar do poder do jogo: a promessa de quando e quantas vezes vale para ele
+        for velha, (_, ns) in trocas.items():
+            tabelas.get(t, {}).setdefault("GA_" + velha, ns)
+    r = conferir(ps, tabelas, lambda n: bool(l.ler(n, "spl")))
     ruins = [x for x in r if x[2]]
     if a.md:
         def nome(n):

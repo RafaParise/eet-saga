@@ -537,15 +537,18 @@ def junta(efs):
     return out
 
 
-def protecao_no_fim(corpo):
-    """o 206 contra o proprio feitico corta os efeitos que vem depois dele no mesmo lancamento (nucleo, em partida, 29/12: Sofrimento Sagrado, Eminencia e Frenesi): vai para o fim"""
+def protecao_no_fim(corpo, alvo=0):
+    """o 206 contra o proprio feitico corta os efeitos que vem depois dele no mesmo lancamento (nucleo, em partida, 29/12: Sofrimento Sagrado, Eminencia e Frenesi): vai para o fim.
+    O motor aplica antes os de alvo 1: no feitico em si mesmo (alvo 5) um 206 de alvo 1 barrava os de alvo 2, mesmo no fim da lista (nucleo, Frenesi, 29/12)"""
     efs = [corpo[i:i + 48] for i in range(0, len(corpo), 48)]
+    if alvo == 5:
+        efs = [e[:2] + b"\2" + e[3:] if e[:3] == b"\xce\0\1" else e for e in efs]
     return b"".join(sorted(efs, key=lambda e: e[:2] == b"\xce\0"))
 
 
 def cabeca(degraus, alvo=5, alcance=1, proj=1, vel=0, marcas=0x2004000, livro=b"\0" * 8, icone=b"\0" * 8):
     """um .spl nato: degraus = [(nivel minimo, efeitos em bytes)]"""
-    degraus = [(nivel, protecao_no_fim(corpo)) for nivel, corpo in degraus]
+    degraus = [(nivel, protecao_no_fim(corpo, alvo)) for nivel, corpo in degraus]
     s = bytearray(0x72)
     s[:8] = b"SPL V1  "
     struct.pack_into("<II", s, 8, 0xFFFFFFFF, 0xFFFFFFFF)
@@ -627,7 +630,19 @@ def montar(l):
         b = bytearray(m.spl[n][0])
         b[8:12], b[0x50:0x54] = de[8:12], de[0x50:0x54]
         m.spl[n] = (bytes(b), m.spl[n][1])
+    for n, (b, base) in m.spl.items():
+        if n not in m.nomes and b[8:12] == b"\xff" * 4:
+            m.spl[n] = (barreira_muda(b), base)
     return m
+
+
+def barreira_muda(b):
+    """o 324 vira 318 no feitico sem nome: a mesma barreira, sem o aviso que derruba o jogo quando quem o lancou nao e criatura, como na aura do 272 (barreira_muda.py; 29/12, UVTD06V)"""
+    b, oe = bytearray(b), struct.unpack_from("<I", b, 0x6A)[0]
+    for o in range(oe, len(b) - 47, 48):
+        if b[o:o + 2] == b"\x44\x01":
+            b[o] = 0x3E
+    return bytes(b)
 
 
 def tph(m, l, pasta):
@@ -683,6 +698,51 @@ STRING_SET_EVALUATE {ref} ~%uv_antes%
 
 {texto(f, kit)}~""")
     return "\n\n".join(out) + "\n"
+
+
+def instalado(l):
+    """o 2190 esta neste jogo? A uvpoder.txt so ele escreve"""
+    return "uvpoder.txt" in l.over
+
+
+def dono(celula):
+    """o poder da lista de onde saiu uma celula nossa (GA_UVMO04 -> o 4o do monge), ou None se ela nao e do 2190"""
+    v = celula[3:].upper()
+    kit = next((k for k, c in CODIGO.items() if v[:2] == "UV" and v[2:4] == c), None)
+    da_classe = [p for p in pl.PODERES if p.kit == kit]
+    return da_classe[int(v[4:6]) - 1] if v[4:6].isdigit() and 0 < int(v[4:6]) <= len(da_classe) else None
+
+
+def fontes(m):
+    """{celula: linha de docs/classes-fontes.json} de todo poder novo: a fonte e a da ficha. So o que este programa poe hoje; que esteja igual no jogo, quem confere e conferir()"""
+    f, out = fichas(), {}
+    for linhas in m.linhas.values():
+        for cel in {v.upper() for li in linhas for v in li.values()}:
+            if p := dono(cel):
+                x = da_ficha(f, p.kit, p.nome)
+                if x["fonte"] and x["regra"]:
+                    out[cel] = {"o_que": p.nome, "livro": f"ficha {p.kit}, {x['edicao']}: {x['fonte']}"}
+    return out
+
+
+def no_lugar(l):
+    """{tabela: {MAGIA DO JOGO: (poder novo, niveis em que vem)}}: o que saiu da tabela porque o poder da ficha entrou no lugar (troca)"""
+    t, out = tabelas(l), {}
+    for p in pl.PODERES:
+        if p.troca and p.jeito != "canto":
+            out.setdefault(t[p.kit][0], {})[p.troca[0].upper()] = (p, sorted(p.niveis))
+    return out
+
+
+def motivos(l):
+    """{tabela: {magia do jogo: por que ela mudou}}: trocada, com mais usos ou com efeito a mais da ficha"""
+    t, f, out = tabelas(l), fichas(), {}
+    for p in pl.PODERES:
+        como = {"usos": "mais usos", "canto": "efeito a mais"}.get(p.jeito, "no lugar entrou" if p.troca else "")
+        qual = p.forma if p.jeito == "usos" else p.troca[0] if p.troca else ""
+        if como and isinstance(qual, str) and qual:  # tupla = mais usos de um poder nosso, que o jogo original nao tem
+            out.setdefault(t[p.kit][0], {})[re.sub("(?i)(?<=^spcl...)a$", "", qual).lower()] = f"{como}: {p.nome} ({da_ficha(f, p.kit, p.nome)['fonte']}; docs/fichas-classes.json, {p.kit})"
+    return out
 
 
 def gravar(jogo, destino):

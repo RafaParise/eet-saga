@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import classes_do_livro as cl  # noqa: E402
 from kits_saga import ORIGINAIS, PROJETO, linhas  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 from origem_override import TIPOS, Jogo  # noqa: E402
@@ -52,12 +53,18 @@ def sem_fonte(saga, originais, fontes, base=None):
     return out
 
 
+def todas(l):
+    """docs/classes-fontes.json mais os poderes das fichas (componente 2190), que trazem a fonte na ficha"""
+    d = json.loads((PROJETO / "docs/classes-fontes.json").read_text(encoding="utf8"))
+    return d | cl.fontes(cl.montar(l)) if cl.instalado(l) else d
+
+
 def main(argv=None):
     a = (argv or sys.argv[1:])
     if len(a) != 1:
         sys.exit(__doc__)
     l = Leitor(Path(a[0]))
-    fontes = json.loads((PROJETO / "docs/classes-fontes.json").read_text(encoding="utf8"))
+    fontes = todas(l)
     base = {x[5].lower(): BASE.get(x[8]) for x in linhas(l.ler("kitlist", "2da").decode("latin-1")) if len(x) > 8 and "*" not in x[5]}
     nomes = set(base) | {n for n in l.nomes("2da") if n.startswith("clab")}
     saga = {n: poderes((l.ler(n, "2da") or b"").decode("latin-1")) for n in nomes}

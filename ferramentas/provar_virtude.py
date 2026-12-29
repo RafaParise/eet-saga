@@ -33,15 +33,17 @@ GUERREIRO = 2  # a classe que a EET tinha posto no lugar de INNOCENT
 
 
 def so_esta(d, fala, resposta):
-    """a mesma conversa, abrindo direto na fala, com uma resposta so, que encerra; texto e acao intactos"""
+    """a mesma conversa, abrindo direto na fala, com uma resposta so (None = todas), que encerra; texto e acao intactos"""
     b = bytearray(d)
     ne, oe, _, orr = struct.unpack_from("<4I", b, 8)
     for s in range(ne):
         struct.pack_into("<i", b, oe + 16 * s + 12, 0 if s == fala else -1)
-    um = struct.unpack_from("<I", b, oe + 16 * fala + 4)[0] + resposta
-    struct.pack_into("<II", b, oe + 16 * fala + 4, um, 1)
-    p = orr + 32 * um
-    struct.pack_into("<I", b, p, struct.unpack_from("<I", b, p)[0] & ~2 | 8)
+    de, n = struct.unpack_from("<II", b, oe + 16 * fala + 4)
+    if resposta is not None:
+        de, n = de + resposta, 1
+    struct.pack_into("<II", b, oe + 16 * fala + 4, de, n)
+    for p in range(orr + 32 * de, orr + 32 * (de + n), 32):
+        struct.pack_into("<I", b, p, struct.unpack_from("<I", b, p)[0] & ~2 | 8)
     struct.pack_into("<II", b, 0x18, len(b), 1)  # a tabela de gatilhos de fala passa a ter um so: True()
     return bytes(b) + struct.pack("<II", len(b) + 8, 6) + b"True()"
 
@@ -54,10 +56,19 @@ def ficha(cre, nome, conversa="", classe=None):
     b[0x280:0x2A0], b[0x2CC:0x2D4] = nome.encode().ljust(32, b"\0"), conversa.encode().ljust(8, b"\0")
     b[0x248:0x270] = bytes(40)
     struct.pack_into("<HH", b, 0x24, 1, 1)
-    b[0x270] = 128  # EA NEUTRAL
+    b[0x270], b[0x6A] = 128, 0  # EA NEUTRAL; sem defesa contra furto
     if classe is not None:
         b[0x273] = classe
     return bytes(b)
+
+
+def com_objeto(cre, item):
+    """a ficha levando so um objeto, na primeira casa da mochila: o CreateItem nao chegava la a tempo do furto (29/12)"""
+    b = bytearray(cre)
+    casas, _, _ = struct.unpack_from("<III", b, 0x2B8)
+    struct.pack_into("<40h", b, casas, *[{21: 0, 38: 1000, 39: 0}.get(i, -1) for i in range(40)])  # 38 = a arma escolhida: 1000, a mao
+    struct.pack_into("<II", b, 0x2BC, len(b), 1)
+    return bytes(b) + struct.pack("<8sHHHHI", item.encode(), 0, 1, 0, 0, 1)
 
 
 def dedos():
@@ -81,7 +92,7 @@ def arquivos(l):
     base = l.ler(morador, "cre")
     out = {f"{n}.dlg": so_esta(l.ler(d, "dlg"), f, r) for n, (d, f, r) in FALAS.items()}
     out |= {f"{n}.cre": ficha(base, n, n, GUERREIRO) for n in FALAS}
-    out |= {"uvpbol.cre": ficha(base, "uvpbol", classe=GUERREIRO), "uvpmor.cre": ficha(base, "uvpmor"), "uvpcon.cre": ficha(base, "uvpcon", classe=GUERREIRO), "uvpdedo.spl": dedos()}
+    out |= {"uvpbol.cre": com_objeto(ficha(base, "uvpbol", classe=GUERREIRO), "RING01"), "uvpmor.cre": ficha(base, "uvpmor"), "uvpcon.cre": ficha(base, "uvpcon", classe=GUERREIRO), "uvpdedo.spl": dedos()}
     return out
 
 
@@ -99,7 +110,7 @@ def fases():
         out += [(1500, um + " " + cria(n)), (7000, E(f'ActionOverride("{n}",StartDialogNoSet(Player1))')), (1500, conta(espera)), (500, E(f'ActionOverride("{n}",DestroySelf())'))]
         if n == "uvpbod":
             out += [(9000, E("SaveGame(1)")), (500, "uvLog('salvou pagos')"), (6000, "")]
-    out += [(1500, cria("uvpbol") + " " + E('ReallyForceSpellRES("uvpdedo",Player1)')), (1500, E('ActionOverride(Player1,ReallyForceSpellRES("uvpdedo",Myself))') + " " + E('ActionOverride("uvpbol",CreateItem("MISC18",0,0,0))'))]
+    out += [(1500, cria("uvpbol") + " " + E('ReallyForceSpellRES("uvpdedo",Player1)')), (1500, E('ActionOverride(Player1,ReallyForceSpellRES("uvpdedo",Myself))'))]
     out += [(6000, um + " " + E('ActionOverride(Player1,PickPockets("uvpbol"))')), (1500, conta("furto")), (500, E('ActionOverride("uvpbol",DestroySelf())'))]
     out += [(16000, "uvLog('viaja') " + vai), (2500, "game:SelectAll() game:CenterOnGroupLeader() uvLog('chegou')"), (1500, conta("vale"))]
     for n in ("uvpcon", "uvpmor"):
@@ -164,9 +175,11 @@ def main(argv=None):
             a.base = Path(tmp) / "base"
             shutil.copytree(t.BASE, a.base)
             gam = t.v.gam_de(a.base)
-            gam.write_bytes(ce.mm.forte(gam.read_bytes()))
+            g = bytearray(ce.mm.forte(gam.read_bytes()))
+            g[struct.unpack_from("<I", g, struct.unpack_from("<I", g, 0x20)[0] + 4)[0] + 0x6A] = 200  # bater carteira do heroi, na ficha
+            gam.write_bytes(g)
             passos = t.v.ABRE + "log:UVREF.salvou.antes saves:antes,1 log:UVREF.conta.paga1 foto:paga log:UVREF.salvou.pagos saves:pagos,1 log:UVREF.conta.bom foto:bom log:UVREF.conta.mau foto:mau " \
-                "log:UVREF.conta.furto foto:furto log:UVREF.chegou foto:vale log:UVREF.salvou.controle saves:controle,1 foto:controle log:UVREF.fim saves:fim,1 foto:fim"
+                "log:UVREF.conta.furto foto:furto log:UVREF.viaja espera:9 foto:prologo clique:500,657 espera:3 clique:500,657 log:UVREF.chegou foto:vale log:UVREF.salvou.controle saves:controle,1 foto:controle log:UVREF.fim saves:fim,1 foto:fim"
             try:
                 for n, d in novos.items():
                     (a.copia / "override" / n).write_bytes(d)

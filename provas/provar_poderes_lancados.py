@@ -113,6 +113,21 @@ class Jogo:
         b = self.l.ler(eff.lower(), "eff")
         return None if len(b) < 0x38 else (struct.unpack_from("<I", b, 0x10)[0], struct.unpack_from("<ii", b, 0x1C), b[0x30:0x38].split(b"\0")[0].decode("latin1"))
 
+    def auras_de(self, cre):
+        """[(op, (p1, p2), feitico)] das auras (272) que os itens da criatura chamada espalham"""
+        b = self.l.ler(cre.lower(), "cre")
+        o, n = struct.unpack_from("<II", b, 0x2BC) if len(b) > 0x2C4 else (0, 0)
+        itens = [self.l.ler(b[z:z + 8].split(b"\0")[0].decode("latin1").lower(), "itm") for z in range(o, o + 20 * n, 20)]
+        out = [self.chama(x[20:28].split(b"\0")[0].decode("latin1")) for i in itens if len(i) > 0x72 for x in equipados(i) if struct.unpack_from("<H", x)[0] == 272]
+        return [c for c in out if c and c[0] in (146, 326)]
+
+
+def equipados(b):
+    """[48 bytes]: os efeitos que o item da a quem o empunha"""
+    fx, = struct.unpack_from("<I", b, 0x6A)
+    i, n = struct.unpack_from("<HH", b, 0x6E)
+    return [b[fx + 48 * k:fx + 48 * k + 48] for k in range(i, i + n)]
+
 
 def esperado(j, spl, nivel, gente, lanca="a", alvo=None, quando="ja", direto=False, fundo=0):
     """([Efeito], [o que nao sei ler], usa area?)"""
@@ -138,6 +153,9 @@ def esperado(j, spl, nivel, gente, lanca="a", alvo=None, quando="ja", direto=Fal
             if op == 67 or op == 177 and (p1, p2) == (0, 2) and (j.chama(res) or (0,))[0] == 127:  # os sorteados entre si contam como um
                 if not any(e.op == 67 and e.fonte == spl.upper() for e in out):
                     out.append(Efeito(dono, 67, p1, p2, 0, spl.upper(), quando, dado, res.upper()))
+                    for c in j.auras_de(res) if op == 67 else ():  # a imagem do sacerdote de Mask: quem luta ao lado dela acerta mais
+                        e, d, ar = esperado(j, c[2], nivel, gente, dono, dono, "aura", c[0] == 326, fundo + 1)
+                        out, duvida, area = out + e, duvida + d, area or ar
                 continue
             if op in CURA or op == DEVOLVE:
                 out.append(Efeito(dono, op, p1, p2, 0, spl.upper(), quando, dado))
@@ -293,6 +311,8 @@ def julgar(caso, saves):
     if saves[0][1].get("a") is None:
         return [], ["quem lanca nao esta no save"], 0
     tem = [{q: efeitos(f) for q, f in g.items() if f} for _, g in saves]
+    # nenhum golpe chegou ao inimigo (29/12: o ladrao passou os quatro saves invisivel, sem atacar): o que so vem com o golpe fica sem prova
+    sem_golpe = all(f is not None for f in (saves[0][1].get("c"), saves[-1][1].get("c"))) and min(vida(g["c"]) for _, g in saves if g.get("c")) >= vida(saves[0][1]["c"])
     dano, cura, morre = collections.defaultdict(lambda: [0, 0]), collections.defaultdict(lambda: [0, 0]), set()
     for e in quer:
         if e.op == 13:
@@ -357,9 +377,15 @@ def julgar(caso, saves):
         if (e.quem, e.quando) in morre:
             continue
         achados = [x for g in olha for x in g.get(e.quem, ()) if x[0] == e.op and x[5] == e.fonte]
+        if not achados and e.quando == "golpe" and sem_golpe:
+            falta.append(f"{e.quem}: efeito {e.op} de {e.fonte}: nenhum golpe acertou")
+            continue
         if not achados:
             curto = e.quando != "ja" and e.dur is not None and e.dur <= 5
             (falta if curto else erros).append(f"{e.quem} sem o efeito {e.op} ({e.p1}, {e.p2}) de {e.fonte} [{e.quando}]")
+            continue
+        if e.quando == "aura" and (n := max(sum(x[0] == e.op and x[5] == e.fonte for x in g.get(e.quem, ())) for g in olha)) > sum((y.quem, y.op, y.fonte, y.quando) == (e.quem, e.op, e.fonte, "aura") for y in quer):
+            erros.append(f"{e.quem}: efeito {e.op} de {e.fonte} esta {n} vezes: a aura se soma a cada rodada")
             continue
         if e.res == "PRAZO":
             certos += 1
@@ -389,6 +415,8 @@ def julgar(caso, saves):
         perdeu = (vida(f0) if f0 else caso["vida"][quem]) - vida(f1)
         if quando == "ja" and not de <= perdeu <= ate:
             erros.append(f"{quem} perdeu {perdeu}, esperava de {de} a {ate}")
+        elif quando == "golpe" and sem_golpe:
+            falta.append(f"{quem}: dano do golpe: nenhum golpe acertou")
         elif quando != "ja" and perdeu < de:
             erros.append(f"{quem} perdeu {perdeu} no golpe, esperava ao menos {de}")
         else:

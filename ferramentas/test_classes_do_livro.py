@@ -133,7 +133,7 @@ def recebe(m, l, kit, classe, niveis):
             elif op in (172, 321):
                 fora.add(r)
             else:
-                assert op in (324, 326, 328), (n, op)
+                assert op in (318, 324, 326, 328), (n, op)
     anda(c.RECRUTAS)
     return nato, sempre, fora
 
@@ -173,3 +173,58 @@ def test_copia_nao_cita_a_original():
     cita = lambda b: {e[20:28].split(b"\0")[0].upper().decode() for e in c.so_efeitos(b) if int.from_bytes(e[:2], "little") in (206, 318, 324)}  # noqa: E731
     assert len(m.copias) > 100 and sum(n.upper() in cita(m.spl[n][0]) for n in m.copias) > 40
     assert not {n: mae for n, mae in m.copias.items() if mae in cita(m.spl[n][0])}
+
+
+@PRECISA
+def test_a_onda_nao_apaga_o_que_deu_a_quem_lanca():
+    """29/12: a aura do totemico voltava no druida e o 321 dela tirava o 272 que ele tinha acabado de ganhar"""
+    m = c.montar(Leitor(COPIA))
+    for n, (b, _) in m.spl.items():
+        h, q = int.from_bytes(b[0x64:0x68], "little"), int.from_bytes(b[0x68:0x6A], "little")
+        for i, efs in enumerate(c.por_cabeca(b)):
+            if int.from_bytes(b[h + 40 * i + 0x26:h + 40 * i + 0x28], "little") == 1 or i >= q:
+                continue
+            apaga = any(e[:2] == b"\x41\x01" and e[2] == 2 and e[20:28].rstrip(b"\0").decode("latin1").lower() == n for e in efs)
+            assert not (apaga and any(e[2] == 1 and e[12] in (0, 9) for e in efs)) or n in m.copias, n
+
+
+@PRECISA
+def test_dissipar_conta_o_nivel_de_verdade_do_inimigo():
+    """no Legado de Bhaal o nivel sobe 12 (1250): todo efeito 58 nosso com nivel escrito tem o par com 12 a mais"""
+    m = c.montar(Leitor(COPIA))
+    op = lambda e: int.from_bytes(e[:2], "little")  # noqa: E731
+    cita = lambda e: e[20:28].rstrip(b"\0").decode("latin1").lower()  # noqa: E731
+    nivel = {n: int.from_bytes(e[4:8], "little") for n, (b, _) in m.spl.items() if n not in m.copias for e in c.so_efeitos(b) if op(e) == 58 and e[8] == 2}
+    chamam = {n: {int.from_bytes(e[8:12], "little"): cita(e) for e in c.so_efeitos(b) if op(e) == 326 and cita(e) in nivel} for n, (b, _) in m.spl.items()}
+    pares = [x for x in chamam.values() if x]
+    assert pares and all(nivel[x[m.prot["UV_INCHADA"]]] == nivel[x[m.prot["UV_NAO_INCHADA"]]] + 12 for x in pares)
+    assert {y for x in pares for y in x.values()} == set(nivel)
+
+
+@PRECISA
+def test_fontes_e_trocas_das_fichas():
+    l = Leitor(COPIA)
+    f, t = c.fontes(c.montar(l)), c.no_lugar(l)
+    assert c.dono("GA_UVMO01").kit == "MONK" and c.dono("GA_SPCL811") is None and c.dono("GA_UVMO99") is None and c.dono("GA_UVKHE1") is None
+    assert all(x["o_que"] and "http" in x["livro"] for x in f.values()) and len(f) > 300
+    assert t["clabmo01"]["SPCL815"][1] == [7] and t["clabfi05"]["SPCL152"][1][:3] == [1, 5, 9]
+
+
+@PRECISA
+def test_a_protecao_de_quem_lanca_nao_barra_os_outros_efeitos():
+    """29/12, em partida: a furia do berserker perdia os seis efeitos nossos, porque o 206 dela era de alvo 1 e eles de alvo 2"""
+    m = c.montar(Leitor(COPIA))
+    for n, (b, _) in m.spl.items():
+        for efs in c.por_cabeca(b):
+            barra = any(e[:2] in (b"\xce\0", b"\x3e\1", b"\x44\1") and e[2] == 1 and e[20:28].rstrip(b"\0").decode("latin1").lower() == n for e in efs)
+            assert not (barra and any(e[2] == 2 and e[:2] != b"\x41\1" for e in efs)) or n in m.copias, n
+
+
+@PRECISA
+def test_feitico_sem_nome_nunca_barra_com_aviso():
+    """29/12: o 324 num feitico sem nome derruba o jogo quando quem lancou nao e criatura (UVTD06V, aura do 272). O que tem nome guarda o aviso"""
+    import barreira_muda as bm
+    m = c.montar(Leitor(COPIA))
+    mudos = {n for n, (b, _) in m.spl.items() if n not in m.nomes and b[8:12] == b"\xff" * 4}
+    assert len(mudos) > 1000 and not [n for n in mudos if bm.barrados(m.spl[n][0])]
+    assert any(bm.barrados(m.spl[n][0]) for n in m.nomes) and "SAY NAME1 ~~" not in c.tph(m, Leitor(COPIA), "x")

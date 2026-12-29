@@ -277,6 +277,13 @@ def main(argv=None):
         print("não deu para ler:", e)
         return 2
     motivos = json.loads(a.motivos.read_text()) if a.motivos.exists() else {}
+    import classes_do_livro as cl  # noqa: PLC0415
+    from lojas_itens import Leitor  # noqa: PLC0415
+    l = Leitor(a.jogo)
+    if cl.instalado(l):  # o que as fichas (componente 2190) trocaram ou cresceram, com a fonte delas
+        das_fichas = cl.motivos(l)
+        tabs = kits(final.ler("kitlist", "2da")) | {n: c for c, n in CLASSES.items()}
+        motivos |= {f"{k}:{m}": porque for k, t in tabs.items() for m, porque in das_fichas.get(t, {}).items() if f"{k}:{m}" not in motivos}
     medidas = medir(origens, final)
     if not medidas:
         print("nenhum poder lido: não sei")

@@ -74,8 +74,25 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 ### Componentes
 1. **Conta de virtude e os 213 atos** (juntos): ESCRITO, componente 2200. `virtude.tph` + `virtude_atos.tph` (gerado): cada `ReputationInc` soma o mesmo na conta, a conta `Good` do Icewind Dale 2 soma junto, os 213 atos entram uma vez por conversa, e o alto do roteiro de cada campanha avisa e troca o alinhamento. `virtude.so` (`ferramentas/virtude/virtude.c`) soma morte e furto. Testado com o WeiDU em pasta temporária; **nada visto em partida**.
 2. **O que a partida tem de mostrar:** a conta subir e descer com cada tipo de ato (conversa, morte, carteira, loja), a doação não somar, a ficha antes e depois, e o que o motor faz sozinho com kit e item preso ao alinhamento.
-3. **Moradores do Vale**: ESCRITO, componente 2210 (`moradores_do_vale.tph`): a classe INNOCENT de volta nas 108 fichas do Icewind Dale 1, com o jogo original como fonte. Falta partida. O Icewind Dale 2 fica sem fonte.
-4. **Vantagem do mau (P331)**: ESCRITO, `mau_bem_pago.tph`, sem número ainda. Em sete missões do BG2 o lado mau pagava menos; os valores são os do componente 270 do aTweaks v4.53 (aVENGER e Wisp, https://github.com/FredrikLindgren/aTweaks), licença CC BY-NC-SA 3.0, que passa para o nosso arquivo. Só números: nenhuma fala nova. Testado com o WeiDU em pasta temporária, **sem partida**.
+3. **Moradores do Vale**: ESCRITO, componente 2210 (`moradores_do_vale.tph`): a classe INNOCENT de volta nas 108 fichas do Icewind Dale 1, com o jogo original como fonte. PROVADO em partida (abaixo). O Icewind Dale 2 fica sem fonte.
+4. **Vantagem do mau (P331)**: ESCRITO, `mau_bem_pago.tph`, componente 2220; Lehtin e Bodhi PROVADOS em partida (abaixo), as outras cinco só por programa. Em sete missões do BG2 o lado mau pagava menos; os valores são os do componente 270 do aTweaks v4.53 (aVENGER e Wisp, https://github.com/FredrikLindgren/aTweaks), licença CC BY-NC-SA 3.0, que passa para o nosso arquivo. Só números: nenhuma fala nova. Testado com o WeiDU em pasta temporária, **sem partida**.
+
+5. **Cores nas respostas (P183)**: ESCRITO, componente 2240 (`cores_da_fala.tph`), depois do 2200. Verde soma, vermelho tira, azul é a irmã da mesma fala que não muda nada; fala em que nada pesa fica como sempre foi. A cor sai da própria ação que soma na conta, sem segunda lista. Opção de desligar na página Todas as Opções. Confere: `ferramentas/cores_da_fala.py` (29/12, 95.821 respostas: 196 verdes, 312 vermelhas, 863 azuis; 0 cor diferente da ação, 0 palavra mudada).
+
+### O que a partida mostrou (29/12/2026, `ferramentas/provar_virtude.py`, cópia da leva)
+| Ato | Conta | Resto |
+|---|---|---|
+| Resposta boa (`11elytha` f44) | 14 para 15 | |
+| Resposta má (`10firtha` f3) | 15 para 14 | |
+| Lehtin e Bodhi pelo lado mau | não muda | 70.750 de experiência por pessoa, o que o 2220 promete |
+| Morador do Vale morto, com a classe do 2210 | 14 para 10 | reputação de 11 para 7, com aviso na tela |
+| A mesma ficha com a classe de antes (controle) | não muda | reputação não muda |
+
+Cores (29/12/2026, `ferramentas/provar_cores.py`, saída 0): uma conversa do BG1, uma de cada Icewind Dale, uma de Dragonspear, uma do BG2 e uma do Trono, cada uma com as cores que a lista manda e nenhuma outra; com a opção desligada, todas voltam à cor de sempre.
+
+**O que as fotos mostraram da lista:** azul quer dizer "não mexe na conta", e há azul que o olho não aceita: `charle` f21 r3 ameaça e ataca, `daslave1` f5 r2 manda os escravos à morte, e nenhuma das duas pesa. As 863 azuis são uma lista curta e vizinha de atos que pesam: ler as 863 é o próximo passo do P182.
+
+Falta em partida: furto em loja, a doação que não soma, as outras cinco missões do 2220 e as conversas de ponta a ponta (a prova abre a conversa já na fala certa).
 
 ### O que a pesquisa do P331 deixou para o Rafael decidir
 - **Preço de loja para quem tem má fama.** Existe pronto no Tweaks Anthology v18, que a saga já usa: "Change Effect of Reputation on Store Prices", opção "low reputation store discount". Sem desconto entre 8 e 13; cada ponto fora disso dá 5%, até 35% com 1 e com 20. Hoje a reputação 1 ou 2 paga dez vezes. Muda a dificuldade, então espera o sim dele.

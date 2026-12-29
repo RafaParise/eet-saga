@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import classes_do_livro as cl  # noqa: E402
 import fontes_classes as fc  # noqa: E402
 import kits_saga as ks  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
@@ -90,10 +91,13 @@ def main(argv=None):
     a = ap.parse_args(argv)
     l = Leitor(a.jogo)
     classes = json.loads((ks.PROJETO / "docs/classes-livros.json").read_text(encoding="utf8"))["classes"]
-    fontes = json.loads((ks.PROJETO / "docs/classes-fontes.json").read_text(encoding="utf8"))
+    fontes = fc.todas(l)
     kitlist = fc.linhas(l.ler("kitlist", "2da").decode("latin-1"))
     tabs = {x[1].upper(): x[5].lower() for x in kitlist if len(x) > 8 and "*" not in x[5]}
     pod = {t: fc.poderes((l.ler(t, "2da") or b"").decode("latin-1")) for t in {*tabs.values(), *(d["tabela"] for d in classes.values())}}
+    for t, trocas in (cl.no_lugar(l) if cl.instalado(l) else {}).items():  # o poder da ficha que entrou no lugar vale pelo do jogo, nos niveis dele
+        for velha, (_, ns) in trocas.items():
+            pod.setdefault(t, {}).setdefault("GA_" + velha, ns)
     nomes, dados = {}, {}
     for j, pasta in ks.ORIGINAIS.items():
         if j == "IWD2":

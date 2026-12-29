@@ -1,0 +1,116 @@
+// cores_da_fala.tph - P183 (29/12/2026): a resposta que pesa na conta de virtude (componente 2200) ganha cor: soma em verde, tira em vermelho; as outras respostas da MESMA fala, que mantem o alinhamento, em azul.
+// Fala em que nada pesa fica como e hoje. A cor sai da propria acao que soma na conta (UVVIRT), lida aqui na hora: nao ha segunda lista. As palavras nao mudam: o texto e o mesmo, com o codigo de cor em volta.
+// Resposta sem peso que leva direto, sem outra escolha, a uma fala que pesa conta como ela. DEPOIS do 2200 e de tudo que mexe em conversa ou texto. Rodar duas vezes da no mesmo. Confere: ferramentas/cores_da_fala.py
+
+// sem peso proprio, a resposta vale pela fala a que leva
+DEFINE_PATCH_MACRO UV_SEGUE BEGIN
+  PATCH_IF uv_p = 0 AND NOT (uv_fl BAND 8) BEGIN
+    READ_ASCII uv_o + 0x14 uv_d (8) NULL READ_LONG uv_o + 0x1c uv_ds
+    TO_LOWER uv_d
+    PATCH_IF VARIABLE_IS_SET $uv_e(~%uv_d%~ ~%uv_ds%~) BEGIN uv_p = $uv_e(~%uv_d%~ ~%uv_ds%~) END
+  END
+END
+
+// o peso da acao de uma resposta: 0 nada, 1 soma, 2 tira (macro, e nao funcao: a funcao copia todas as variaveis a cada chamada, e sao dezenas de milhares de respostas)
+DEFINE_PATCH_MACRO UV_PESO BEGIN
+  uv_p = 0
+  READ_LONG uv_o uv_fl
+  PATCH_IF (uv_fl BAND 4) BEGIN
+    READ_LONG uv_o + 0x10 uv_a
+    READ_LONG uv_ao + uv_a * 8 uv_de READ_LONG uv_ao + uv_a * 8 + 4 uv_n
+    READ_ASCII uv_de uv_faz (uv_n)
+    PATCH_IF ~%uv_faz%~ STRING_CONTAINS_REGEXP ~UVVIRT",\("GLOBAL",\)?[1-9]~ = 0 BEGIN uv_p = 1 END
+    PATCH_IF ~%uv_faz%~ STRING_CONTAINS_REGEXP ~UVVIRT",\("GLOBAL",\)?-[1-9]~ = 0 BEGIN uv_p = 2 END
+  END
+END
+
+// 1. O peso das falas que seguem sozinhas (sem resposta escrita): uv_e(conversa fala) = 1 soma, 2 tira. Todos os caminhos contam: o companheiro que se intromete abre varios.
+// As de passagem nao somam nada, mas levam a uma que soma: lista do cores_da_fala.py, que acusa se aparecer outra.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_quem BEGIN bdauziel => 1 bdrigah => 1 dynahj => 1 ggpcha => 1 imoen2j => 1 jaheiraj => 1 mazzyj => 1 melica => 1 minscj => 1 trskin05 => 1 xanj => 1 END
+COPY_EXISTING_REGEXP - GLOB ~^.+\.dlg$~ ~override~
+  uv_i = INDEX_BUFFER(~UVVIRT~)
+  PATCH_IF uv_i >= 0 AND NOT ~%SOURCE_RES%~ STRING_EQUAL_CASE ~bddebug~ BEGIN TO_LOWER SOURCE_RES SET $uv_quem(~%SOURCE_RES%~) = 1 END
+OUTER_SET uv_mudou = 1
+OUTER_WHILE uv_mudou BEGIN // de tras para a frente e ate parar: a cadeia mais funda (uhmay01) tem seis falas
+  OUTER_SET uv_mudou = 0
+  ACTION_PHP_EACH uv_quem AS uv_dlg => uv_nada BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_dlg%.dlg~ BEGIN
+      COPY_EXISTING - ~%uv_dlg%.dlg~ ~override~
+        READ_LONG 0x8 uv_ns READ_LONG 0xc uv_so READ_LONG 0x14 uv_to READ_LONG 0x28 uv_ao
+        FOR (uv_s = uv_ns - 1; uv_s >= 0; --uv_s) BEGIN
+          READ_LONG uv_so + uv_s * 16 + 4 uv_t0 READ_LONG uv_so + uv_s * 16 + 8 uv_nt
+          uv_v = 0
+          FOR (uv_t = uv_t0; uv_t < uv_t0 + uv_nt; ++uv_t) BEGIN
+            uv_o = uv_to + uv_t * 32
+            READ_LONG uv_o uv_fl
+            PATCH_IF (uv_fl BAND 1) BEGIN uv_v = 0 uv_t = uv_t0 + uv_nt END ELSE BEGIN
+              LPM UV_PESO
+              LPM UV_SEGUE
+              PATCH_IF uv_p > uv_v BEGIN uv_v = uv_p END
+            END
+          END
+          PATCH_IF uv_v > 0 BEGIN
+            uv_era = 0
+            PATCH_IF VARIABLE_IS_SET $uv_e(~%uv_dlg%~ ~%uv_s%~) BEGIN uv_era = $uv_e(~%uv_dlg%~ ~%uv_s%~) END
+            PATCH_IF uv_v > uv_era BEGIN SET $uv_e(~%uv_dlg%~ ~%uv_s%~) = uv_v uv_mudou = 1 END
+          END
+        END
+    END
+  END
+END
+
+// 2. A cor. So as conversas que pesam: abrir as 4.740 outra vez dobrava o tempo. As de fora que levam a uma delas entram pelo nome; o cores_da_fala.py acusa se aparecer outra
+ACTION_PHP_EACH uv_quem AS uv_dlg => uv_nada BEGIN
+ACTION_IF FILE_EXISTS_IN_GAME ~%uv_dlg%.dlg~ BEGIN
+COPY_EXISTING ~%uv_dlg%.dlg~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x30 BEGIN
+    READ_LONG 0x8 uv_ns READ_LONG 0xc uv_so READ_LONG 0x14 uv_to READ_LONG 0x28 uv_ao
+    FOR (uv_s = 0; uv_s < uv_ns; ++uv_s) BEGIN
+      READ_LONG uv_so + uv_s * 16 + 4 uv_t0 READ_LONG uv_so + uv_s * 16 + 8 uv_nt
+      uv_tem = 0
+      FOR (uv_t = uv_t0; uv_t < uv_t0 + uv_nt; ++uv_t) BEGIN
+        uv_o = uv_to + uv_t * 32 uv_p = 0
+        READ_LONG uv_o uv_fl
+        PATCH_IF (uv_fl BAND 1) BEGIN
+          LPM UV_PESO
+          LPM UV_SEGUE
+        END
+        uv_i = uv_t - uv_t0
+        SET $uv_q(~%uv_i%~) = uv_p
+        PATCH_IF uv_p > 0 BEGIN uv_tem = 1 END
+      END
+      PATCH_IF uv_tem BEGIN
+        FOR (uv_t = uv_t0; uv_t < uv_t0 + uv_nt; ++uv_t) BEGIN
+          uv_o = uv_to + uv_t * 32 uv_i = uv_t - uv_t0 uv_p = $uv_q(~%uv_i%~)
+          READ_LONG uv_o uv_fl READ_SLONG uv_o + 4 uv_n
+          PATCH_IF (uv_fl BAND 1) AND uv_n >= 0 BEGIN
+            READ_STRREF uv_o + 4 uv_x READ_STRREF_F uv_o + 4 uv_y
+            PATCH_IF ~%uv_y%~ STR_EQ ~~ BEGIN SPRINT uv_y ~%uv_x%~ END
+            PATCH_IF STRING_LENGTH ~~~~~%uv_x%~~~~~ > 0 AND INDEX (~\^0x~ ~~~~~%uv_x%~~~~~) != 0 BEGIN
+              SPRINT uv_c ~ffffb878~
+              PATCH_IF uv_p = 1 BEGIN SPRINT uv_c ~ff60d860~ END
+              PATCH_IF uv_p = 2 BEGIN SPRINT uv_c ~ff5020ff~ END
+              SPRINT uv_x ~~~~~^0x%uv_c%%uv_x%^-~~~~~ SPRINT uv_y ~~~~~^0x%uv_c%%uv_y%^-~~~~~
+              WRITE_LONG uv_o + 4 RESOLVE_STR_REF(~~~~~%uv_x%~~~~~ ~~~~~%uv_y%~~~~~)
+            END
+          END
+        END
+      END
+    END
+  END
+BUT_ONLY
+END
+END
+
+// 3. A interface: desligar, e a escolhida em branco como hoje
+COPY ~%MOD_FOLDER%/lib/cores_da_fala.lua~ ~override/m_uvcor.lua~
+COPY_EXISTING ~ui.menu~ ~override~
+  COUNT_REGEXP_INSTANCES ~uvCorDaFala~ uv_ja
+  PATCH_IF uv_ja = 0 BEGIN
+    COUNT_REGEXP_INSTANCES ~local text = worldPlayerDialogChoices\[row\]\.text~ uv_velho
+    PATCH_IF uv_velho != 1 BEGIN PATCH_FAIL ~ui.menu sem a tela de conversa conhecida: %uv_velho%~ END
+    REPLACE_TEXTUALLY ~local text = worldPlayerDialogChoices\[row\]\.text~ ~local text = uvCorDaFala(worldPlayerDialogChoices[row].text, row == worldPlayerDialogSelection)~
+    REPLACE_TEXTUALLY ~ui2Todas = {~ ~ui2Todas = {
+	{'Cores nas Respostas', 'Nas conversas, pinta de verde a resposta boa, de vermelho a má e de azul a que não muda nada. As outras conversas ficam como sempre foram.', -540, 0, 0, 0, 'Univo Fala', 'Cores da Fala', 1},~
+  END
+BUT_ONLY

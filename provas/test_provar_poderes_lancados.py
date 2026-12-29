@@ -251,3 +251,38 @@ def test_mapa_sem_moradores_e_o_resto_do_save_igual():
     assert novo.startswith(b"SAV V1.0" + item("worldmap.wmp", b"mapa")) and novo.endswith(item("BG2601.are", are))
     with pytest.raises(ValueError):
         t.sem_moradores(sav, "BG9999.ARE")
+
+
+def itm(*efs):
+    b = bytearray(0x72)
+    struct.pack_into("<IHH", b, 0x6A, 0x72, 0, len(efs))
+    return bytes(b) + b"".join(efs)
+
+
+def com_itens(*nomes):
+    b = bytearray(0x400)
+    struct.pack_into("<II", b, 0x2BC, 0x400, len(nomes))
+    return bytes(b) + b"".join(n.encode().ljust(20, b"\0") for n in nomes)
+
+
+def test_aura_da_criatura_chamada_vale_para_quem_esta_ao_lado_e_nao_se_soma():
+    j = jogo(uvim_spl=spl((1, [fx(67, dur=60, res="UVBICHO")]), alvo=4), uvbicho_cre=com_itens("UVARMA", "SEMARQ"), uvarma_itm=itm(fx(272, 6, 3, 0, "UVEFF"), fx(1, 1)),
+             uveff_eff=eff(146, "UVIMA"), uvima_spl=spl((1, [fx(278, 5, 0, 7)]), alvo=5, proj=11))
+    gente = t.pessoas(5)
+    quer, duvida, _ = t.esperado(j, "UVIM", 5, gente, alvo="b")
+    assert {(e.quem, e.op, e.p1, e.quando) for e in quer} == {("b", 67, 0, "ja"), ("a", 278, 5, "aura"), ("b", 278, 5, "aura")} and not duvida
+    um = (278, 5, 0, 4096, 9000, "UVIMA")
+    caso = {"spl": "UVIM", "quer": quer, "vida": {q: 300 for q in "abc"}, "chegou": ["GOND"], "duvida": []}
+    def saves(*xs): return [(100 + 75 * k, {"a": cre(300, *(xs if k else ())), "b": cre(300, *([um] if k else ())), "c": cre(300)}) for k in range(4)]  # noqa: E704
+    assert t.julgar(caso, saves(um))[0] == []
+    assert any("se soma" in x for x in t.julgar(caso, saves(um, um))[0])
+    assert any("sem o efeito 278" in x for x in t.julgar(caso, saves())[0])
+
+
+def test_sem_golpe_nenhum_nao_vira_defeito_do_poder():
+    e = t.Efeito("c", 0, -4, 0, 6, "UVTH04F", "golpe", (0, 0), "")
+    c = {"spl": "uvth04a", "quer": [e], "vida": dict.fromkeys("abcde", 300)}
+    g = lambda *vs: [(k * 90, {"a": cre(300), "c": cre(v)}) for k, v in enumerate(vs)]  # noqa: E731
+    erros, falta, _ = t.julgar(c, g(300, 300, 300, 300))
+    assert not erros and "nenhum golpe acertou" in falta[0]
+    assert "sem o efeito 0" in t.julgar(c, g(300, 288, 288, 280))[0][0]  # acertou e nao pos: e do poder

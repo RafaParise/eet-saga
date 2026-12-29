@@ -41,6 +41,9 @@ def test_o_desvio_do_legado_de_bhaal_e_aceito_e_a_sombra_tambem_e_julgada():
     assert fc.desvio(bytes(b)) == ""  # sem os nomes no lugar nao e o desvio do 1250
     b[0x9A + 0x14:0x9A + 0x1A], b[0x9A + 48 + 0x14:0x9A + 48 + 0x1B] = b"UVD021", b"IWIN991"
     assert fc.desvio(bytes(b)) == "uvd021" and fc.desvio(feitico(*nuvem)) == ""
+    mudo = bytearray(b)
+    mudo[0x9A + 48:0x9A + 50] = struct.pack("<H", 318)  # o 2250 troca o 324 do feitico sem nome
+    assert fc.desvio(bytes(mudo)) == "uvd021"
     efs = fc.efeitos(bytes(b), "spl")
     assert fc.julgar("iwin991", "spl", efs, sombra) == []
     assert len(fc.julgar("iwin991", "spl", efs, nuvem)) == 1 and len(fc.julgar("iwin991", "spl", efs, [])) == 1  # sombra sem os 12 niveis, ou que nao existe

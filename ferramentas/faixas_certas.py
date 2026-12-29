@@ -34,7 +34,7 @@ def desvio(b):
     """o feitico que o componente 1250 chama no lugar deste para a criatura inchada: um 326 com outro feitico e, logo depois, um 324 com este. "" = nao ha desvio"""
     oa, _, oe, _, _ = struct.unpack_from("<IHIHH", b, 0x64)
     q, i = struct.unpack_from("<HH", b, oa + 0x1E)
-    if q < 2 or [struct.unpack_from("<H", b, oe + 48 * (i + k))[0] for k in (0, 1)] != [326, 324]:
+    if q < 2 or [struct.unpack_from("<H", b, oe + 48 * (i + k))[0] for k in (0, 1)] not in ([326, 324], [326, 318]):  # o 318 e o 324 sem o aviso (2250)
         return ""
     outro, este = (b[oe + 48 * (i + k) + 0x14:][:8].split(b"\0")[0].decode("latin-1").lower() for k in (0, 1))
     return outro if este == "iwin991" and outro != este else ""

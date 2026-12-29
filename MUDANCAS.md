@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Conferidores de poderes e faixas: o 318 e o 324 são a mesma barreira (2250)
+- 2250 e 2190: feitiço sem nome barra com o 318, não com o 324 (a queda da aura: o motor procurava a arma de quem não e criatura); 2240 e 2250 na ordem e na bateria
+- Prova em partida do 2200, 2210 e 2220 (7 de 8 certos; falta o furto) e a das cores do P183
+- 2240 (P183) entra na próxima reinstalacao
+- P183: componente 2240, cor nas respostas (bom verde, neutro azul, mau vermelho) tirada da própria ação da conta de virtude
+- 2190: feitiço sem nome derrubava o jogo na aura (76), Frenesi perdia seis efeitos, aura do totêmico se apagava, Quebra-feitico conta o nível de verdade no Legado de Bhaal, níveis 41 a 50; sete conferidores leem as fichas
 - Lançador: a marca das bibliotecas vale em maiúscula (virtude.so e pericias.so ficavam de fora, caladas); prova em partida do 2200, 2210 e 2220
 - Leva montada até o 2200; biblioteca, recrutas e as 60 classes provadas em partida
 - 2200, 2210 e 2220 no instalador, virtude.so no lançador, tabela do que fica preso ao alinhamento

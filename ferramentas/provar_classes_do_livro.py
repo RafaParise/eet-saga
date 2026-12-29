@@ -80,7 +80,7 @@ def erros(ficha, m, kit, nivel):
     x, out = c.ler_cre(ficha), []
     por = collections.Counter()
     for (op, _, rec), n in x["efeitos"].items():
-        if op != 324:  # a marca de quem esta fora de uma aura (o proprio dono) fica gravada, e nao faz nada
+        if op not in (318, 324):  # a marca de quem esta fora de uma aura (o proprio dono) fica gravada, e nao faz nada
             por[rec.upper()] += n
     memo = collections.Counter({k.upper(): n for k, n in x["memo"].items()})
     nossos = {n.upper() for n in m.spl} - pela_cor(m) - {cl.RECRUTAS.upper()}  # a marca de quem entrou na equipe ja no nivel
