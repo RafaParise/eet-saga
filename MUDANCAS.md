@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- 2340: nuvens e teias com as peças do Icewind Dale no nosso raio (99 projéteis); quatro com imunidade por número mudam no lugar
 - Provar_desenhos.py: cada desenho e projétil novo em foto, antes em cima e depois embaixo
 - 2340: projéteis com a figura do Icewind Dale (57 pares), menos os citados por imunidade, os que se repetem no chão e os de outro tamanho
 - 2330: os seis da equipe numa volta so por roteiro; documentos do arremesso de perto e do 2340

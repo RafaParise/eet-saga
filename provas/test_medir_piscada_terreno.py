@@ -33,3 +33,17 @@ def test_julga():
     assert m.julgar(boas, (95, 100)) == 0
     assert m.julgar(boas[:10], (95, 100)) == 2
     assert m.julgar([*boas[:-3], (boas[-3][0], 0, (85, 90)), *boas[-2:]], (95, 100)) == 1
+
+
+def test_andando_troca_de_area_e_conta_desde_a_chegada():
+    fs = m.fases(lambda x: x, "FERALAN", 18, {"escolha1": "UVFE08"}, True)
+    vai = [c for _, c in fs if "uvLog('vai " in c]
+    assert len(vai) == (m.LEITURAS - 1) // m.POR_VISITA and "BG0110" in vai[0] and "BG5201" in vai[1] and "BG0700" in vai[3]
+    assert not [c for _, c in m.fases(lambda x: x, "FERALAN", 18, {"escolha1": "UVFE08"}) if "uvLog('vai " in c]
+    ch = m.ler_chegadas(["pt 0 105 110 5000 80.", "vai BG0110 6000.", "vai BG5201 20000."])
+    assert ch == [(1000, "BG0110"), (15000, "BG5201")]
+    assert m.depois_de_chegar(9000, ch) == (8.0, "BG0110") and m.depois_de_chegar(500, ch) is None
+
+
+def test_nivel_8_so_anda_na_cidade():
+    assert {a for a, _ in m.VOLTA[8]} == {m.p.RUA[0], m.p.CASA[0]}

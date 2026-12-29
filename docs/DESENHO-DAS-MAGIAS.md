@@ -2,7 +2,7 @@
 
 Gerado por `ferramentas/desenho_da_magia.py`; não editar à mão. Projétil; depois o que se desenha em quem recebe.
 
-**Regra do componente 2340** (folhas olhadas em 29/12/2026): só se troca clarão, que dura até 6 s; o desenho que dura com a magia fica. O específico do Icewind Dale toma o lugar do nosso. O genérico dele, um por escola, toma o lugar do brilho por número; a figura própria da saga (o olho, as asas, a pedra) fica, e o genérico vai junto. Alvo, salvaguarda e chance são os de antes. Faltam os projéteis.
+**Regra do componente 2340** (folhas olhadas em 29/12/2026): só se troca clarão, que dura até 6 s; o desenho que dura com a magia fica. O específico do Icewind Dale toma o lugar do nosso. O genérico dele, um por escola, toma o lugar do brilho por número; a figura própria da saga (o olho, as asas, a pedra) fica, e o genérico vai junto. Alvo, salvaguarda e chance são os de antes. Projétil: raio, alvos, velocidade e repetições são os nossos, e só a figura vem do Icewind Dale.
 
 | Magia | Arquivo | No IWD | Situação | Na saga | No Icewind Dale | Falta |
 |---|---|---|---|---|---|---|

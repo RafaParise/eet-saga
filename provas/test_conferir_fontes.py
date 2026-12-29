@@ -19,3 +19,16 @@ def test_acusa_so_o_numero_que_falta():
 
 def test_pagina_que_nao_abriu():
     assert len(f.conferir(MD, {"https://a.b/wiki/P_(T)": "\0HTTPError 404"})) == 2
+
+
+def test_link_do_fandom_que_nao_e_artigo_nao_derruba(tmp_path, monkeypatch):
+    monkeypatch.setattr(f, "GUARDA", tmp_path)
+    vistos = []
+
+    def abre(pede, timeout):
+        vistos.append(pede.full_url)
+        raise OSError("sem rede no teste")
+    monkeypatch.setattr(f.urllib.request, "urlopen", abre)
+    assert f.pagina("https://x.fandom.com/api.php?action=query&list=search").startswith("\0OSError")
+    f.pagina("https://x.fandom.com/wiki/Shield")
+    assert "action=query" in vistos[0] and "page=Shield" in vistos[1]

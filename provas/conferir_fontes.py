@@ -63,7 +63,7 @@ def pagina(link):
     if arq.is_file():
         return arq.read_text(encoding="utf-8")
     u = urllib.parse.urlsplit(limpo)
-    fandom = u.netloc.endswith("fandom.com")
+    fandom = u.netloc.endswith("fandom.com") and "/wiki/" in u.path   # o Duet tambem cita a busca do wiki (api.php)
     if fandom:
         nome = urllib.parse.unquote(u.path.split("/wiki/", 1)[1])
         limpo = f"https://{u.netloc}/api.php?" + urllib.parse.urlencode({"action": "parse", "page": nome, "prop": "text", "format": "json", "redirects": 1})

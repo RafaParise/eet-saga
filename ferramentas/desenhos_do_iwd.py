@@ -6,7 +6,8 @@ conferir JOGO       refaz a conta no jogo instalado: nenhuma magia ainda por mud
 Regra (folhas olhadas em 29/12): so se troca CLARAO (141, ou 215 que dura ate 6 s); o que dura com a magia fica. Desenho especifico do Icewind Dale toma o lugar do nosso.
 O generico dele (um por escola) toma o lugar do brilho por numero (141); a figura propria da saga (olho, asas, pedra) fica, e o generico vai junto.
 Alvo, salvaguarda, resistencia, poder e chance sao os do clarao que ja estava la. Fora dos livros so muda a magia de mesmo nome que ja tinha desenho: as outras sao pecas internas.
-Projetil: um novo por par (uvprNNN), com raio, alvos, velocidade e repeticoes NOSSOS e a figura dele. Ficam como estao os de tipo ou tamanho diferente, os que se repetem no chao e os que um dos lados nao tem.
+Projetil: um novo por par (uvprNNN), com raio, alvos, velocidade e repeticoes NOSSOS e a figura dele. Nuvem e teia entram: o motor espalha as pecas dele pelo nosso raio.
+Ficam como estao os de tipo diferente, os de figura unica de outro tamanho e os que alguem barra por numero, menos os quatro de NO_LUGAR, que mudam dentro do proprio arquivo.
 """
 import re
 import struct
@@ -20,6 +21,7 @@ from lojas_itens import Leitor  # noqa: E402
 
 GENERICO = {"abjurh", "alterh", "invoch", "enchah", "illush", "divinh", "necroh", "conjuh", "#gendivi"}
 CLARAO = 6  # segundos
+NO_LUGAR = {"cloud", "cloudkil", "lightb", "scorcher"}  # ha imunidade a eles por numero, e so a familia da magia os usa: muda a figura dentro do proprio arquivo
 LIVRO = re.compile(r"sp(wi|pr)[1-9]\d\d")
 
 
@@ -178,7 +180,7 @@ def citados(l):
 
 def som(a, i, d):
     """os sons e figuras que um .pro novo cita e a saga nao tem"""
-    return {(n, x): v for o, x in ((0x10, "wav"), (0x18, "wav"), (0x208, "wav"), (0x104, "bam"), (0x10C, "bam")) if len(d) > o + 8 and (n := texto(d, o)) and not a.ler(n, x) and (v := i.ler(n, x))}
+    return {(n, x): v for o, x in ((0x10, "wav"), (0x18, "wav"), (0x208, "wav"), (0x238, "wav"), (0x104, "bam"), (0x10C, "bam")) if len(d) > o + 8 and (n := texto(d, o)) and not a.ler(n, x) and (v := i.ler(n, x))}
 
 
 def plano_projeteis(a, i, muda):
@@ -209,7 +211,7 @@ def plano_projeteis(a, i, muda):
             if not x or not y or x.startswith("uvpr") or campo(h, "<H", 0x26) < 2 or campo(dele, "<H", 0x26) < 2:
                 novas.append(h)
                 continue
-            if campo(h, "<H", 0x26) - 1 in presos:
+            if campo(h, "<H", 0x26) - 1 in presos and x not in NO_LUGAR:
                 fica[x, y] = "ha imunidade a este projetil, por numero"
                 novas.append(h)
                 continue
@@ -219,13 +221,18 @@ def plano_projeteis(a, i, muda):
                     feitos[x, y] = None
                     if porque != "igual":
                         fica[x, y] = porque
+                elif x in NO_LUGAR:
+                    feitos[x, y] = None
+                    if (x, "pro") not in muda:  # a primeira magia de livro que o usa diz o par
+                        muda[x, "pro"] = p
+                        artes |= {z for c in (0x21C, 0x228, 0x230) if len(p) >= 0x300 and (z := texto(p, c))}
+                        muda |= som(a, i, p)
                 else:
                     k = len(pros) + 1
                     nome, num = f"uvpr{velhos + k:03}", max(na) + k
                     pros[nome] = (num, p)
                     feitos[x, y] = num
-                    if texto(p, 0x21C) and len(p) >= 0x300:
-                        artes.add(texto(p, 0x21C))
+                    artes |= {z for c in (0x21C, 0x228, 0x230) if len(p) >= 0x300 and (z := texto(p, c))}
                     muda |= som(a, i, p)
             if num := feitos[x, y]:
                 h = bytearray(h)
@@ -266,17 +273,22 @@ def projetil(o, t):
         if len(o) < 0x300 or len(t) < 0x300:
             return None, "area cortada"
         ro, rt = campo(o, "<H", 0x206), campo(t, "<H", 0x206)
-        if o[0x216] != 1 or t[0x216] != 1:
-            return None, "repete no chao"
-        if abs(ro - rt) * 4 > ro:
+        pecas = t[0x217] == 254 and (texto(t, 0x228) or texto(t, 0x230))  # o motor espalha pecas pequenas pelo raio, que e o nosso
+        if (o[0x216] != 1 or t[0x216] != 1) and not pecas:
+            return None, "repete no chao sem pecas que se espalhem"
+        if not pecas and abs(ro - rt) * 4 > ro:
             return None, f"a figura dele e de raio {rt} e a area e de {ro}"
-        if campo(t, "<H", 0x214) or campo(t, "<H", 0x200) & 0x10 or campo(t, "<H", 0x21A) != 79 and campo(t, "<H", 0x21A) != campo(o, "<H", 0x21A):
+        if campo(t, "<H", 0x214) or campo(t, "<H", 0x200) & 0x10 or campo(t, "<H", 0x21A) not in (0, 1, 79, campo(o, "<H", 0x21A)):
             return None, "a explosao dele usa outro projetil"
-        if texto(t, 0x21C):  # figura de area: entra ela, sai o anel de faiscas
+        if pecas:
+            n[0x226:0x300] = t[0x226:0x300]
+            n[0x212:0x216], n[0x217:0x224] = t[0x212:0x216], t[0x217:0x224]
+            struct.pack_into("<H", n, 0x200, campo(o, "<H", 0x200) & ~0x430 | campo(t, "<H", 0x200) & 0x420)
+        elif texto(t, 0x21C):  # figura de area: entra ela, sai o anel de faiscas
             struct.pack_into("<H", n, 0x200, campo(o, "<H", 0x200) & ~0x430 | campo(t, "<H", 0x200) & 0x420)
             n[0x212:0x216], n[0x217:0x224] = t[0x212:0x216], t[0x217:0x224]
-            if texto(t, 0x208):
-                n[0x208:0x210] = t[0x208:0x210]
+        if texto(t, 0x208) and (pecas or texto(t, 0x21C)):
+            n[0x208:0x210] = t[0x208:0x210]
     return bytes(n), "" if bytes(n) != o else "igual"
 
 

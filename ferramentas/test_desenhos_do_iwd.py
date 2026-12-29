@@ -58,7 +58,10 @@ def test_o_projetil_novo_tem_a_conta_do_nosso_e_a_figura_dele():
     na, presos = g.numeros(a), g.citados(a)
     nums = {k: n for n, (k, _) in pros.items()}
     assert min(nums) > max(na) and len(nums) == len(pros)
+    no_lugar = {n: d for (n, x), d in muda.items() if x == "pro"}
+    assert set(no_lugar) <= g.NO_LUGAR and (no_lugar or all(a.ler(n, "pro") for n in g.NO_LUGAR))
     conta = lambda d: (g.campo(d, "<I", 8), len(d) < 0x300 or (g.campo(d, "<H", 0x200) & ~0x430, d[0x202:0x208], d[0x210:0x212], d[0x216], d[0x224:0x226]))  # noqa: E731
+    assert all(conta(a.ler(n, "pro")) == conta(d) and a.ler(n, "pro") != d for n, d in no_lugar.items())
     for (n, x), d in muda.items():
         if x != "spl":
             continue
@@ -81,6 +84,26 @@ def ef(op=215, alvo=2, p2=0, tempo=1, dura=0, nome="", chance=100, salva=0):
 
 def nomes(efs):
     return [g.recurso(e) or g.campo(e, "<H", 0) for e in efs]
+
+
+def test_nuvem_de_pecas_mantem_o_raio_e_o_tempo_do_nosso():
+    def area(raio, repete, fx, peca=b"", figura=b"", epro=79, marcas=0x51):
+        d = bytearray(0x300)
+        struct.pack_into("<HH", d, 8, 3, 30)
+        struct.pack_into("<HHHH", d, 0x200, marcas, 0, raio, raio)
+        struct.pack_into("<H", d, 0x210, 100)
+        d[0x216], d[0x217] = repete, fx
+        struct.pack_into("<H", d, 0x21A, epro)
+        d[0x21C:0x224], d[0x228:0x230] = figura.ljust(8, b"\0"), peca.ljust(8, b"\0")
+        return bytes(d)
+
+    p, porque = g.projetil(area(256, 10, 5), area(150, 15, 254, b"WEBA", b"WEBX", 1, 0))
+    assert not porque and (g.campo(p, "<H", 0x204), g.campo(p, "<H", 0x206), p[0x216], g.campo(p, "<H", 0x210)) == (256, 256, 10, 100)
+    assert (p[0x217], g.texto(p, 0x228), g.texto(p, 0x21C), g.campo(p, "<H", 0x200)) == (254, "weba", "webx", 0x41)  # alvos nossos; o anel de faiscas sai
+    assert g.projetil(p, area(150, 15, 254, b"WEBA", b"WEBX", 1, 0))[1] == "igual"
+    assert g.projetil(area(256, 1, 255), area(150, 1, 255, figura=b"#GRNRING", marcas=0))[0] is None  # figura unica de outro tamanho mostraria a area errada
+    assert g.projetil(area(256, 1, 255), area(256, 4, 255, figura=b"SUNRAYX", marcas=0))[0] is None
+    assert g.projetil(area(256, 1, 255), area(256, 1, 254, b"X", b"Y", 434, 0))[0] is None
 
 
 def test_cada_regra_de_troca():
