@@ -364,3 +364,45 @@ def test_palavra_de_poder_so_atordoa_quem_tem_pouca_vida():
     assert quem(j, "p")[0] == [] and j.leu_vida  # 300 de vida
     c = t.caso_de(j, "p", 20, hostil=True)
     assert c["vida"]["c"] == t.FRACO and [(e.quem, e.op) for e in c["quer"]] == [("c", 45)]
+
+
+def test_criatura_chamada_e_mandada_embora():
+    prot = PROT + b"5_SUMMONED 271 6 1\n6_DEMONIO 271 9 1\n7_NAO_CHAMADA 260 5 6\n"
+    j = jogo(splprot_2da=prot, uvcj04_spl=spl((1, [fx(324, 0, 7, 0, "UVCJ04"), fx(68, 0, 1, 0)]), alvo=1))
+    assert t.esperado(j, "uvcj04", 9, t.pessoas(9), alvo="c")[:2] == ([], [])
+    c = t.caso_de(j, "uvcj04", 9, hostil=True)
+    assert c["chamado"] and c["alvo"] == "c" and [(e.quem, e.op) for e in c["quer"]] == [("c", 68)]
+    gente = {"a": cre(300), "b": cre(300), "c": cre(300)}
+    foi = {**gente, "c": None}
+    assert t.julgar(c, [(1000, gente), *[(1100, foi)] * 3]) == ([], [], 1)
+    assert "continua no mapa" in t.julgar(c, [(1000, gente)] * 4)[0][0]
+    comum = t.caso_de(jogo(x_spl=spl((1, [fx(0, 1)]), alvo=1)), "x", 9, hostil=True)
+    assert not comum["chamado"]
+
+
+def test_ilusao_posta_antes_sai_de_quem_levou_e_fica_no_outro():
+    j = jogo(uvil06_spl=spl((1, [fx(220, 9, 5, 0)]), alvo=1))
+    c = t.caso_de(j, "uvil06", 30, hostil=True)
+    assert c["ilusao"] and [(e.quem, e.op) for e in c["quer"]] == [("c", 220)]
+    com, sem = cre(300, (119, 4, 0, 0, 9999, t.ILUSAO)), cre(300)
+    s = lambda b, c_: [(1000, {"a": cre(300), "b": b, "c": c_})] * 4  # noqa: E731
+    assert t.julgar(c, s(com, sem)) == ([], [], 1)
+    assert "continua com a ilusao" in t.julgar(c, s(com, com))[0][0]
+    assert t.julgar(c, s(sem, sem))[1] == ["c: ilusao nao foi posta no controle"]
+    assert any(t.ILUSAO in y for _, y in t.fases(lambda x: x, [{**c, "pre": ()}]))
+    assert t.caso_de(jogo(x_spl=spl((1, [fx(220, 9, 1, 0)]), alvo=1)), "x", 30, hostil=True)["quer"] == []  # outra escola: sem leitura
+
+
+def test_marca_que_fica_porque_ninguem_bateu():
+    c = {"spl": "uvuh04", "quer": [t.Efeito("a", 248, 0, 0, 60, "UVUH04", "ja", (0, 0)), t.Efeito("c", 13, 0, 4, 0, "UVUH04AW", "golpe", (0, 0))], "vida": dict.fromkeys("abcde", 300), "gasta": True}
+    marca = (248, 0, 0, 0, 58 * 15, "UVUH04")
+    g = lambda *vs: [(k * 90, {"a": cre(300, marca), "c": cre(v)}) for k, v in enumerate(vs)]  # noqa: E731
+    erros, falta, _ = t.julgar(c, g(300, 300, 300, 300))
+    assert not erros and "o golpe marcado UVUH04 nao se gastou" in falta and t.veredito(erros, falta, 1) == "SEM PROVA"
+    assert "o golpe marcado UVUH04 nao se gastou" in t.julgar(c, g(300, 280, 280, 280))[0]  # bateu e a marca ficou: e do poder
+
+
+def test_ninguem_nasce_em_cima_da_casa():
+    c = {"area": False}
+    lugares = {(x, y) for n, q, _, (x, y) in t.elenco([c] * t.POR_LOTE) if q == "a"}
+    assert len(lugares) == t.POR_LOTE and not lugares & {(900, 520), (1070, 520), (900, 630)}

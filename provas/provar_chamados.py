@@ -224,7 +224,7 @@ def main(argv=None):
             else:
                 cria, escudo, poder, bate = [], [], [], []
                 for i, n in enumerate(PARES):
-                    x, y = 900 + 170 * (i % 7), 520 + 110 * (i // 7)
+                    x, y = t.vaga(i)
                     for q, dy in (("a", 0), ("c", 45)):
                         arq[f"uvz{q}{i:02}.cre"] = t.ficha(d.pt, molde, f"uvz{q}{i:02}", q, simples(n or 6))
                         cria.append((f"uvz{q}{i:02}", (x, y + dy)))

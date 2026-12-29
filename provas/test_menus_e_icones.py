@@ -25,3 +25,34 @@ def test_menu_e_desenho():
     assert list(t.defeitos("A", spl(menu="RUIM"), ler)) == ["A: menu RUIM repete BOA", "A: menu RUIM oferece MUDA, sem nome", "FEIA: botao sem desenho (SPCL907)", "A: menu RUIM oferece NADA, que nao existe"]
     assert list(t.defeitos("A", spl(desenho="SPCL907"), ler)) == ["A: botao sem desenho (SPCL907)"]
     assert list(t.defeitos("A", spl(nome=-1, desenho="SPCL907"), ler)) == []
+
+
+def folha(op, alvo, nome=5):
+    b = bytearray(spl(nome))
+    struct.pack_into("<H", b, len(b) - 48, op)
+    b[-28:-20] = alvo.encode().ljust(8, b"\0")
+    return bytes(b) + bytes(struct.pack("<H", 172)) + bytes(46)
+
+
+def magia(nome, tipo, circulo):
+    b = bytearray(spl(nome))
+    struct.pack_into("<H", b, 0x1C, tipo)
+    struct.pack_into("<I", b, 0x34, circulo)
+    return bytes(b)
+
+
+def test_escolha_leva_ao_feitico_do_nome_e_do_circulo():
+    nomes = {5: "Adaga de Gelo", 6: "Assustar", 7: "Mago, 1\u00ba c\u00edrculo", 8: "Sacerdote, 1\u00ba c\u00edrculo", 9: "Mago, 2\u00ba c\u00edrculo", 10: "3\u00ba c\u00edrculo", 5 + 90: "Adaga de Gelo"}
+    ha = {("SPCL907B", "bam"): b"x", ("SPWI122", "spl"): magia(5, 1, 1), ("SPWI125", "spl"): magia(6, 1, 1), ("UVCOPIA", "spl"): magia(95, 4, 1),
+          ("UVBOA", "spl"): folha(206, "SPWI122"), ("UVTROCA", "spl"): folha(206, "SPWI125"), ("UVDA", "spl"): folha(171, "UVCOPIA"), ("UVNADA", "spl"): folha(206, "SPWI199")}
+    ler = lambda n, x: ha.get((n, x), b"")  # noqa: E731
+
+    def roda(titulo, *ops):
+        ha["M", "2da"] = ("2DA V1.0\n****\n ResRef Type\n" + "".join(f"{i} {o} 3\n" for i, o in enumerate(ops))).encode()
+        return list(t.escolhas("A", spl(titulo, menu="M"), ler, lambda i: nomes.get(i, "")))
+    assert roda(7, "UVBOA", "UVDA") == [None, None]  # certo: o feitico do nome, e a copia nossa com o mesmo nome
+    assert roda(10, "UVDA") == [None]  # copia nossa nao guarda o circulo
+    assert roda(7, "UVTROCA") == ["A: UVTROCA diz Adaga de Gelo e mexe em SPWI125 (Assustar)"]
+    assert roda(7, "UVNADA") == ["A: UVNADA diz Adaga de Gelo e mexe em SPWI199 (que nao existe)"]
+    assert roda(9, "UVBOA") == ["A: UVBOA: SPWI122 e do circulo 1, o menu diz Mago, 2\u00ba c\u00edrculo"]
+    assert roda(8, "UVBOA") == ["A: UVBOA: SPWI122 nao e de sacerdote"]
