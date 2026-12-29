@@ -1,0 +1,63 @@
+// ca_como_o_texto.tph - P340 e P138, 29/12/2026: a Classe de Armadura do item e a do texto. Levantado por conferir_ca_texto.py (parise-linux) em todo item alcancavel. Confere: ferramentas/ca_como_o_texto.py. Teste: test_ca_como_o_texto.py
+// O efeito vai ao texto: Elmo do Nobre +2 -> +1 (helm03, com o mesmo texto, ja da +1), Amuleto de Barreiras +4 -> +2, Elmo da Gritaria 0 -> +1, Escudo de Corpo +1 +2 -> +3 (no Icewind Dale 2 e +3).
+// O texto vai ao efeito: Broquel do Santuario (+2 no Icewind Dale 2, e nada contra projetil e perfuracao) Martelo de Guerra Gigante (-1), Anel Aramita e Cajado da Dissipacao (+1, a deflexao do Icewind Dale 2, que o ca_do_norte.tph conserta), que o texto calava.
+// Acha as copias uvj* pelo nome: o numero delas muda a cada montagem. Rodar duas vezes da no mesmo.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ca_certa BEGIN palhelm => 1 fcaml01 => 2 helmsh => 1 z0shld17 => 3 END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ca_diz BEGIN z0shld95 => 1 u2ham2a => 2 z0ringar => 3 z0staf84 => 4 END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_por_nome BEGIN END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_texto_por_nome BEGIN END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ca_ref BEGIN END
+ACTION_PHP_EACH uv_ca_certa AS uv_arq => uv_quer BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_arq%.itm~ BEGIN FAIL ~ca_como_o_texto: falta o item %uv_arq%~ END
+  COPY_EXISTING - ~%uv_arq%.itm~ ~override~ READ_LONG 0xc uv_nome SET $uv_por_nome(~%uv_nome%~) = uv_quer
+END
+ACTION_PHP_EACH uv_ca_diz AS uv_arq => uv_quer BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_arq%.itm~ BEGIN FAIL ~ca_como_o_texto: falta o item %uv_arq%~ END
+  COPY_EXISTING - ~%uv_arq%.itm~ ~override~ READ_LONG 0xc uv_nome SET $uv_texto_por_nome(~%uv_nome%~) = uv_quer
+END
+COPY_EXISTING_REGEXP GLOB ~^\(uvj[0-9]+\|palhelm\|fcaml01\|helmsh\|z0shld17\|z0shld95\|u2ham2a\|z0ringar\|z0staf84\)\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG 0xc uv_nome
+    PATCH_IF VARIABLE_IS_SET $uv_por_nome(~%uv_nome%~) BEGIN
+      SET uv_quer = $uv_por_nome(~%uv_nome%~)
+      SET uv_achou = 0
+      READ_LONG 0x6a uv_o
+      READ_SHORT 0x6e uv_p
+      READ_SHORT 0x70 uv_n
+      FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+        SET uv_h = uv_o + 0x30 * uv_i
+        PATCH_IF SHORT_AT uv_h = 0 BEGIN
+          PATCH_IF LONG_AT (uv_h + 8) = 0 BEGIN
+            SET uv_achou += 1
+            WRITE_LONG (uv_h + 4) uv_quer
+          END
+        END
+      END
+      PATCH_IF uv_achou > 1 BEGIN PATCH_FAIL ~ca_como_o_texto: %SOURCE_FILE% tem %uv_achou% efeitos de CA~ END
+      PATCH_IF uv_achou = 0 BEGIN LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 0 target = 1 parameter1 = uv_quer parameter2 = 0 timing = 2 END END
+    END
+    PATCH_IF VARIABLE_IS_SET $uv_texto_por_nome(~%uv_nome%~) BEGIN
+      READ_LONG 0x54 uv_ref
+      SET $uv_ca_ref(~%uv_ref%~) = $uv_texto_por_nome(~%uv_nome%~)
+    END
+  END
+BUT_ONLY
+ACTION_PHP_EACH uv_ca_ref AS uv_ref => uv_caso BEGIN
+  ACTION_GET_STRREF uv_ref uv_texto
+  OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+    PATCH_IF uv_caso = 1 BEGIN
+      REPLACE_TEXTUALLY ~Classe de Armadura: \+1~ ~Classe de Armadura: +2 (nenhuma contra projéteis e perfuração)~
+    END ELSE PATCH_IF uv_caso = 3 BEGIN
+      REPLACE_TEXTUALLY ~Resistência a Projéteis: \+1~ ~Classe de Armadura: +1~
+    END ELSE PATCH_IF (~%uv_texto%~ STRING_CONTAINS_REGEXP ~Classe de Armadura~) != 0 BEGIN
+      PATCH_IF uv_caso = 4 BEGIN
+        REPLACE_TEXTUALLY ~Especial:~ ~Especial:
+- Classe de Armadura: +1~
+      END
+      REPLACE_TEXTUALLY ~PACA0: -2~ ~PACA0: -2
+Classe de Armadura: -1~
+    END
+  END
+  ACTION_IF (~%uv_novo%~ STRING_CONTAINS_REGEXP ~Classe de Armadura: \(\+2 (nenhuma\|\+1\|-1\)~) != 0 BEGIN FAIL ~ca_como_o_texto: o texto %uv_ref% mudou~ END
+  ACTION_IF NOT ~%uv_novo%~ STRING_EQUAL ~%uv_texto%~ BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
+END

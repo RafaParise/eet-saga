@@ -20,7 +20,7 @@ from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from balanco_armas import RES, TIPO_DANO, alcance, resistencias  # noqa: E402
+from balanco_armas import LOJAS_DE_TESTE, RES, TIPO_DANO, alcance, resistencias  # noqa: E402
 from estilos_conta import NIVEIS, chance, golpe  # noqa: E402
 from lojas_itens import Leitor, ler_sto, res  # noqa: E402
 from medir_classes import ATAQUES, ataques_por_estrela, ler_2da  # noqa: E402
@@ -35,7 +35,6 @@ ARREMESSO = {106: "dardo", 92: "machado", 96: "faca", 97: "martelo", 98: "azagai
 FORCAS = {18: (1, 2), 22: (4, 10)}  # acerto e dano (strmod.2da)
 DESTREZA = 2  # Destreza 18: +2 acerto de longe
 COMPOSTO = 4  # o maximo que o arco feito para a Forca do dono deixa somar (numero nosso; o livro deixa cada arco ter o seu)
-LOJAS_DE_TESTE = {"test"}
 MIUDAS = {"dardo", "faca", "funda"}
 UMA_MAO = {"funda", "dardo", "machado", "faca", "martelo", "azagaia/lanca"}
 LOTE = 20
@@ -46,6 +45,7 @@ LIVRO1 = {"besta pesada": -.5}
 ARCO_MEIO = (0, .5, 1)
 NORMAL = {"arco longo": 2, "arco curto": 2, "faca": 2, "dardo": 3}  # ataques da arma comum; o resto, 1
 EXPLODE = {"arow06"}
+VIGIA = {"UVFLVD": (3, 0), "UVFLVQ": (4, 0), "UVFLVF": (0, .5)}  # componente 2280: ate quanto a Forca soma ao dano, e o meio ataque da funda com 2 pontos
 TREINO = {"UVARCP": 1.5, "UVARCT": 2.5}  # componente 2270: de quanto o arco parte para as classes guerreiras (a ficha daqui e guerreiro)
 
 
@@ -75,7 +75,7 @@ def ler(d):
         return None
     flags, cat = struct.unpack_from("<IH", d, 0x18)
     enc, o, n, oe, ini, q = struct.unpack_from("<IIHIHH", d, 0x60)
-    x = {"cat": cat, "pericia": d[0x31], "enc": enc, "larga": bool(flags & 4), "magica": bool(flags & 0x40) or enc > 0, "base": None, "mais": 0, "treinado": False, "hit": 0, "dano": 0, "tiros": []}
+    x = {"cat": cat, "pericia": d[0x31], "enc": enc, "larga": bool(flags & 4), "magica": bool(flags & 0x40) or enc > 0, "base": None, "mais": 0, "treinado": False, "limite": None, "meio": 0, "hit": 0, "dano": 0, "tiros": []}
     for i in range(ini, ini + q):  # o que vale so de estar na mao
         p = oe + 0x30 * i
         op, = struct.unpack_from("<H", d, p)
@@ -84,6 +84,8 @@ def ler(d):
             x["base"] = ATAQUES.get(p1, p1)
         elif op == 177 and (v := TREINO.get(res(d[p + 0x14:p + 0x1C]).upper())):
             x["base"], x["treinado"] = v, True
+        elif op == 272 and (v := VIGIA.get(res(d[p + 0x14:p + 0x1C]).upper())):
+            x["limite"], x["meio"] = max(x["limite"] or 0, v[0]), x["meio"] or v[1]
         elif op == 1 and p2 == 0:
             x["mais"] += ATAQUES.get(p1, 0) if p1 >= 0 else -ATAQUES.get(-p1, 0)
         elif op in (54, 278, 284) and p2 == 0:
@@ -140,6 +142,8 @@ def por_rodada(arma, tiro, muni, nivel, pontos, tabs, ca, rs, regra=frozenset(),
         cadencia = min(cadencia, NORMAL.get(arma["tipo"], 1) + 1)
     if "funda" in regra and arma["tipo"] == "funda" and pontos > 1:
         treino += .5
+    if arma["meio"] and pontos > 1 and "funda" not in regra:
+        treino += arma["meio"]
     apr = min(5, cadencia + treino)
     if "pressa" in regra:
         apr = com_pressa(apr)
@@ -153,6 +157,8 @@ def por_rodada(arma, tiro, muni, nivel, pontos, tabs, ca, rs, regra=frozenset(),
         forte = min(forte, fonte["cheio"])
     if "composto" in regra and arma["cat"] == ARCO:
         forte = min(forca[1], COMPOSTO)
+    if arma["limite"]:
+        forte = min(forca[1], arma["limite"])
     dano += forte
     extra = fonte["extra"] + (tiro["extra"] if muni else 0)
     tac0 = 21 - nivel - hit
@@ -218,7 +224,7 @@ def armadura(l, d, cache, dex):
 def inimigos(l, criaturas, cache, dex):
     """([(CA, quanto dela a besta ignora, parte)], {tipo: resistencia media}, [encanto que nao fere cada um]) dos hostis do jogo"""
     v = []
-    for n in criaturas:
+    for n in sorted(criaturas):  # em ordem: no empate de experiencia, o corte do terco mudava a cada rodada
         d = l.ler(n, "cre")
         if d[:8] == b"CRE V1.0" and d[0x270] >= 200 and (xp := struct.unpack_from("<I", d, 0x14)[0]):
             v.append((xp, armadura(l, d, cache, dex), resistencias(l, d, cache), imune_ate(l, d, cache)))
@@ -227,15 +233,15 @@ def inimigos(l, criaturas, cache, dex):
     return [(*ca, q / len(v)) for ca, q in Counter(x[1] for x in v).items()], {t: sum(x[2][t] for x in v) / len(v) for t in RES}, [x[3] for x in v]
 
 
-@lru_cache(1)
-def carregar(pasta):
+@lru_cache(2)
+def carregar(pasta, sorteio=False):
     """o que se le uma vez so: abrir o jogo leva segundos, a conta de um cenario nao"""
     l = Leitor(pasta)
-    return l, alcance(l), {}, {}, {}
+    return l, alcance(l, sorteio), {}, {}, {}
 
 
 def medir(pasta, tudo=False, regra=frozenset(), forca=18, arqueiro=False, lote=LOTE):
-    l, alc, cache, fichas, vistos = carregar(pasta)
+    l, alc, cache, fichas, vistos = carregar(pasta, "sorte" in regra)
     tabs = {t: ler_2da(l.ler(t, "2da").decode("latin-1"))[1] for t in ("wspecial", "wspatck")}
     dex = {k: int(v["AC"]) for k, v in ler_2da(l.ler("dexmod", "2da").decode("latin-1"))[1].items()}
     mira = [x for x in ler_2da(l.ler("clabrn02", "2da").decode("latin-1"))[1].values() if "AP_SPCL122" in x.values()]
@@ -295,13 +301,18 @@ def main(argv=None):
     a.add_argument("--forca", type=int, choices=FORCAS, default=18)
     a.add_argument("--arqueiro", action="store_true", help="soma a Mira do kit (vale para toda arma de longe)")
     a.add_argument("--resumo", action="store_true", help="uma linha por momento, so com 5 pontos: dano (parte do melhor; com escudo, para quem usa uma mao)")
-    a.add_argument("--regra", default="", help="simula, separado por virgula: arco = o treino nao da ataque ao arco (PHB, tabela 35); meio = o arco no meio entre o PHB e o Combat & Tactics; detonacao = fora da conta a flecha que explode (so existe para arco); livro = a tabela 35 inteira do PHB; funda = meio ataque a mais com 2 pontos; armadura = +5 da besta comum contra quem veste armadura; dado = o dano da Forca nao passa do dado cheio da arma ou municao (Combat & Tactics, o caso do dardo); miudas = o mesmo so para dardo, faca e funda; composto = arco soma a Forca ate +4; teto = arma magica com no maximo 1 ataque acima do normal do tipo; pressa = todos com a pressa comum")
+    a.add_argument("--regra", default="", help="simula, separado por virgula: arco = o treino nao da ataque ao arco (PHB, tabela 35); meio = o arco no meio entre o PHB e o Combat & Tactics; detonacao = fora da conta a flecha que explode (so existe para arco); livro = a tabela 35 inteira do PHB; funda = meio ataque a mais com 2 pontos; armadura = +5 da besta comum contra quem veste armadura; dado = o dano da Forca nao passa do dado cheio da arma ou municao (Combat & Tactics, o caso do dardo); miudas = o mesmo so para dardo, faca e funda; composto = arco soma a Forca ate +4; teto = arma magica com no maximo 1 ataque acima do normal do tipo; pressa = todos com a pressa comum; sorte = conta tambem a arma que so sai do tesouro sorteado")
+    a.add_argument("--mais", default="", help="simula arma posta a venda: 'Icewind Dale 1=ulxbw3b,uhxbw3b;BG2=xbow06'")
     a.add_argument("--limite", type=float, default=0.25)
     a.add_argument("--md")
     a.add_argument("--lista", help="as 8 melhores duplas de um tipo em cada momento")
     a.add_argument("--lote", type=int, default=LOTE, help="municao conta se as lojas do jogo vendem ao menos tantas (sem fim = 9999)")
     a.add_argument("--cenarios", nargs="+", metavar="FORCA:REGRAS", help="varios resumos numa carga so, ex.: 18: 22:meio,teto (junte +arqueiro a Forca: 18+arqueiro:meio)")
     a = a.parse_args(argv)
+    for x in filter(None, a.mais.split(";")):
+        j, itens = x.split("=")
+        for so in {False, "sorte" in a.regra or "sorte" in "".join(a.cenarios or ())}:
+            carregar(a.jogo, so)[1][j]["itm"].update(itens.split(","))
     if a.cenarios:
         ruins = 0
         for c in a.cenarios:

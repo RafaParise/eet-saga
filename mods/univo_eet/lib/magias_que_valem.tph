@@ -1,6 +1,11 @@
 // magias_que_valem.tph - P336, componente 2290: docs/MAGIAS-PROPOSTA-P336-P337.md. Rodar duas vezes da no mesmo.
 // Barreira Elemental e a Menor: no Icewind Dale 2 valem contra todo fogo e frio; aqui faltavam o fogo e o frio MAGICOS (efeitos 84 e 85).
 // A do mago e a do sacerdote sao a mesma magia: cada uma tira a outra (321), senao 75 + 75 faria o fogo curar.
+// A Barreira Elemental tambem nao soma com Resistir ao Fogo/Frio (50 + 75 = 125 faria o fogo curar): ao lancar, tira; enquanto dura, barra (206).
+// Resistencia nao se acumula: SRD 5.2.1, p. 17, "No Stacking". A Menor continua somando (20 + 50 = 70).
+// As Protecoes contra o Fogo e contra o Frio dao 100 no comum: tirar seria perda, ficam de fora.
+OUTER_SET uv_ineficaz = RESOLVE_STR_REF(~Feitiço Ineficaz~)
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_cobre BEGIN sppr749 => sppr210 spwi731 => sppr210 END
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_gemea BEGIN sppr223 => spwi232 spwi232 => sppr223 sppr749 => spwi731 spwi731 => sppr749 END
 ACTION_PHP_EACH uv_gemea AS uv_mag => uv_outra BEGIN
   ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN FAIL ~2290: falta a magia %uv_mag%~ END
@@ -12,6 +17,14 @@ ACTION_PHP_EACH uv_gemea AS uv_mag => uv_outra BEGIN
     LPF CLONE_EFFECT INT_VAR match_opcode = 28 opcode = 85 END
     LPF DELETE_EFFECT INT_VAR match_opcode = 321 STR_VAR match_resource = EVAL ~%uv_outra%~ END
     LPF CLONE_EFFECT INT_VAR match_opcode = 321 STR_VAR match_resource = EVAL ~%uv_mag%~ resource = EVAL ~%uv_outra%~ END
+    PHP_EACH uv_cobre AS uv_quem => uv_fraca BEGIN
+      PATCH_IF ~%uv_quem%~ STRING_EQUAL_CASE ~%uv_mag%~ BEGIN
+        LPF DELETE_EFFECT INT_VAR match_opcode = 321 STR_VAR match_resource = EVAL ~%uv_fraca%~ END
+        LPF DELETE_EFFECT INT_VAR match_opcode = 206 STR_VAR match_resource = EVAL ~%uv_fraca%~ END
+        LPF CLONE_EFFECT INT_VAR match_opcode = 321 STR_VAR match_resource = EVAL ~%uv_mag%~ resource = EVAL ~%uv_fraca%~ END
+        LPF CLONE_EFFECT INT_VAR match_opcode = 30 opcode = 206 parameter1 = uv_ineficaz parameter2 = 0 STR_VAR resource = EVAL ~%uv_fraca%~ END
+      END
+    END
   BUT_ONLY
   ACTION_GET_STRREF uv_ref uv_texto
   OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
@@ -21,6 +34,11 @@ ACTION_PHP_EACH uv_gemea AS uv_mag => uv_outra BEGIN
       REPLACE_TEXTUALLY ~resistência a ácido, fogo, frio e eletricidade\.~ ~resistência a ácido, a eletricidade e a fogo e frio, comuns ou mágicos. Não acumula consigo mesma.~
     END ELSE PATCH_IF ~%uv_texto%~ STRING_CONTAINS_REGEXP ~frio, comuns ou mágicos\.~ BEGIN
       PATCH_FAIL ~2290: o texto da %uv_mag% mudou~
+    END
+    PHP_EACH uv_cobre AS uv_quem => uv_fraca BEGIN
+      PATCH_IF ~%uv_quem%~ STRING_EQUAL_CASE ~%uv_mag%~ BEGIN
+        REPLACE_TEXTUALLY ~Não acumula consigo mesma\.~ ~Não acumula consigo mesma nem com Resistir ao Fogo/Frio: ao ser lançada, encerra esse feitiço e, enquanto durar, impede que ele faça efeito.~
+      END
     END
   END
   ACTION_IF NOT ~%uv_novo%~ STRING_EQUAL ~%uv_texto%~ BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END

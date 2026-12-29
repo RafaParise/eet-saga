@@ -5,7 +5,7 @@ Conserto em prova: o feitico da perda (raiz + B) tira tambem o do ganho (D), e o
   Cada partida: um patrulheiro de nivel 8 mede o cheio ao ar livre, escolhe UM terreno e anda sem recarregar: rua, masmorra, rua, mata, masmorra.
   No fim, na masmorra: a aura sai, espera-se o ganho de 7 s vencer e a aura roda UMA vez so; a leitura de segundo em segundo diz se o +10 vence (prazo) ou fica.
 O numero e o Esconder-se e o Silencio do motor, que ja trazem o bonus do kit; o MTPBONUS vai ao lado, sem somar. Metade certa = cheio menos 40 (metade dos 80 da ficha) menos a metade do kit.
-Uso: EET_FERRAMENTAS=gerador do mesmo hash python3 provar_terreno_volta.py COPIA DESTINO [--so hoje|conserto] [--kits RANGER,...]      Saida 0 = o conserto passou (ou, com --so hoje, tudo medido); 1 = diferenca; 2 = falta
+Uso: EET_FERRAMENTAS=gerador do mesmo hash python3 provar_terreno_volta.py COPIA DESTINO [--so hoje|conserto|instalado] [--kits RANGER,...]      --so instalado: copia que ja traz o conserto (leva 9 em diante): nada e trocado, os doze casos, e julga      Saida 0 = passou (ou, com --so hoje, tudo medido); 1 = diferenca; 2 = falta
 """
 import argparse
 import re
@@ -45,6 +45,15 @@ def conserto(ler, raiz):
     return {f"{(raiz + x).lower()}.spl": com_tira(ler((raiz + x).lower(), "spl"), nomes) for x, nomes in (("B", (raiz + "D", raiz + "C")), ("D", (raiz + "B",)))}
 
 
+def tem_conserto(ler, raiz):
+    """a copia ja traz os 321 cruzados? (B tira D; D tira B)"""
+    def tira(x):
+        b = ler((raiz + x).lower(), "spl") or b""
+        o, n = struct.unpack_from("<I", b, 0x6A)[0], (len(b) - struct.unpack_from("<I", b, 0x6A)[0]) // 48
+        return {b[z + 20:z + 28].split(b"\0")[0].decode("latin1").upper() for z in range(o, o + 48 * n, 48) if struct.unpack_from("<H", b, z)[0] == 321}
+    return raiz + "D" in tira("B") and raiz + "B" in tira("D")
+
+
 def fases(E, kit, b, escolhido):
     da = lambda s: E(f'ActionOverride(Player1,ApplySpellRES("{s}",Myself))')  # noqa: E731
     out = [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)')), (1500, E('ActionOverride(Player1,ChangeAIScript("UVTERR",OVERRIDE))'))]
@@ -82,7 +91,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("--so", choices=("hoje", "conserto"))
+    ap.add_argument("--so", choices=("hoje", "conserto", "instalado"))
     ap.add_argument("--kits", default=",".join(p.KITS))
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -96,8 +105,11 @@ def main(argv=None):
     raizes = {k: p.bases(pl.PODERES, cl.CODIGO, k) for k in kits}
     comuns = {"uvterr.bcs": d.compilar(a.copia, f.roteiro), **{f"{x.lower()}.are": f.vazia(l.ler(x.lower(), "are")) for x, _ in (p.RUA, p.MASMORRA, p.FLORESTA)},
               "uvxtira.spl": f.feitico(l.ler("sppr101", "spl"), *(f.efeito(321, res=raizes[k]["aura"] + x, modo=1) for k in kits for x in "ABCD"))}
+    if a.so == "instalado" and (sem := [k for k in kits if not tem_conserto(l.ler, raizes[k]["aura"])]):
+        print(f"a copia nao traz o conserto do terreno em: {sem}")
+        return 1
     for versao in [a.so] if a.so else ["hoje", "conserto"]:
-        quais = [(k, e) for k in kits for e in ESCOLHA] if versao == "conserto" else [(k, e) for k in kits[:2] for e in ("cidade",)]  # hoje: o defeito ja foi visto nos quatro
+        quais = [(k, e) for k in kits for e in ESCOLHA] if versao != "hoje" else [(k, e) for k in kits[:2] for e in ("cidade",)]  # hoje: o defeito ja foi visto nos quatro
         novos = {**comuns, **({n: b for k in kits for n, b in conserto(l.ler, raizes[k]["aura"]).items()} if versao == "conserto" else {})}
         nomes = {q.name.lower(): q for q in o.iterdir()}
         antes = {n: (nomes.get(n, o / n), nomes[n].read_bytes() if n in nomes else None) for n in novos}

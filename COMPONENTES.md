@@ -193,3 +193,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2250 | Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo |
 | 2260 | Poderes que não faziam nada: a aura da salamandra e a cura dos monges do Icewind Dale 2, e a flecha de fogo do Olho da Águia |
 | 2270 | Arcos, bestas, fundas e dardos com cadência equilibrada pelos livros (nenhum obrigatório) |
+| 2280 | Força nas armas de longe com limite: dardo até +3, adaga arremessada, funda e arco até +4 |
+| 2290 | Barreira Elemental vale contra fogo e frio mágicos e não soma com Resistir ao Fogo/Frio |
+| 2300 | Classe de Armadura dos itens igual à do texto, incluindo a deflexão do Icewind Dale 2 |
+| 2310 | Bestas da Velocidade e de Repetição à venda nos dois Icewind Dale |

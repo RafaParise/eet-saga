@@ -18,6 +18,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from arremesso_variantes import JOGOS, jogo_da_area  # noqa: E402
 from dado_grande import e_grande, ganho, marcas  # noqa: E402
+from itens_orfaos import espalhar  # noqa: E402
+from itens_presos import linhas_de_sorteio  # noqa: E402
 from lojas_itens import Leitor, ler_sto, res  # noqa: E402
 
 PERICIAS = {89: "bastarda", 90: "longa", 91: "curta", 92: "machado", 93: "duas maos", 94: "katana", 95: "cimitarra/wak/ninja", 96: "adaga", 97: "martelo", 98: "lanca",
@@ -82,9 +84,16 @@ def resistencias(l, d, cache):
     return {t: max(-100, min(100, v)) for t, v in r.items()}
 
 
-def alcance(l):
-    """{jogo: {tipo: {nome}}} seguindo os nomes a partir das areas de cada jogo"""
+LOJAS_DE_TESTE = {"test"}  # vende tudo sem fim, so a conversa de depuracao a abre
+
+
+def alcance(l, sorteio=False):
+    """{jogo: {tipo: {nome}}} seguindo os nomes a partir das areas de cada jogo. sorteio=True soma o que so sai do tesouro sorteado: cada bau da UMA das armas da linha, entao e sorte, nao garantia"""
+    linhas = linhas_de_sorteio(l) if sorteio else {}
     tem = {e: set(l.nomes(e)) for e in ("itm", "cre", "sto", "dlg", "bcs")}
+    tem["sto"] -= LOJAS_DE_TESTE
+    reais = set(tem["itm"])
+    tem["itm"] |= set(linhas)
     lido = {}
 
     def filhos(n, e):
@@ -129,12 +138,13 @@ def alcance(l):
             visto |= novos
             fila = novos
         out[j] = {t: {n for n, u in visto if u == t} for t in tem}
+        out[j]["itm"] = espalhar(out[j]["itm"], linhas) & reais
     return out
 
 
-def medir(pasta):
+def medir(pasta, sorteio=False):
     l = Leitor(pasta)
-    alc, armas, cache, ms = alcance(l), {}, {}, marcas()
+    alc, armas, cache, ms = alcance(l, sorteio), {}, {}, marcas()
     for n in l.nomes("itm"):
         d = l.ler(n, "itm")
         if (x := arma(d)) and x["larga"]:
@@ -197,10 +207,11 @@ def main(argv=None):
     a.add_argument("--resistencias", action="store_true")
     a.add_argument("--lista")
     a.add_argument("--json")
+    a.add_argument("--sorteio", action="store_true", help="soma as armas que so saem do tesouro sorteado (sorte, nao garantia)")
     a.add_argument("--piso", action="store_true", help="P309: a pericia que fica abaixo do piso em cada jogo; saida 1 se houver")
     a.add_argument("--mais", default="", help="com --piso, simula: 'BG1=uvj412,uvj413;Dragonspear=uvj418'")
     a = a.parse_args(argv)
-    m = json.loads(Path(a.jogo).read_text()) if a.jogo.endswith(".json") else medir(a.jogo)
+    m = json.loads(Path(a.jogo).read_text()) if a.jogo.endswith(".json") else medir(a.jogo, a.sorteio)
     if a.json:
         Path(a.json).write_text(json.dumps(m, ensure_ascii=False))
     if a.bases:

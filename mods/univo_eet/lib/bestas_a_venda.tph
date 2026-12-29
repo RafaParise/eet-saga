@@ -1,0 +1,24 @@
+// bestas_a_venda.tph - P342 e P339, 29/12/2026: nos dois Icewind Dale a besta boa so saia do tesouro sorteado, e sem sorte a pericia valia metade do arco. Conta: ferramentas/armas_de_longe.py --mais. Teste: test_bestas_a_venda.py
+// Itens do proprio Icewind Dale (rndtres.2da: SH_XBOW, DE3TRES e LD2TRES). Uma de cada: Velocidade +2 com o Conlan (Kuldahar); Repeticao +3 com o Nym do Abismo de Dorn, de onde o sorteio as tira, e com o Heggr (Icewind Dale 2).
+// Preco e o do item. Rodar duas vezes da no mesmo.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_venda BEGIN
+  kusmith, ulxbw3b => 1
+  kusmith, uhxbw3b => 1
+  ldd_nym, ulxbw5a => 1
+  ldd_nym, uhxbw5a => 1
+  53heggr, ulxbw5a => 1
+  53heggr, uhxbw5a => 1
+END
+ACTION_PHP_EACH uv_venda AS uv_loja => uv_quantos BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_loja_0%.sto~ OR NOT FILE_EXISTS_IN_GAME ~%uv_loja_1%.itm~ BEGIN FAIL ~bestas_a_venda: falta %uv_loja_0% ou %uv_loja_1%~ END
+  COPY_EXISTING ~%uv_loja_0%.sto~ ~override~
+    READ_LONG 0x34 uv_o
+    READ_LONG 0x38 uv_n
+    SET uv_tem = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_ASCII (uv_o + 0x1c * uv_i) uv_item (8) NULL
+      PATCH_IF ~%uv_item%~ STRING_EQUAL_CASE ~%uv_loja_1%~ BEGIN SET uv_tem = 1 END
+    END
+    PATCH_IF uv_tem = 0 BEGIN ADD_STORE_ITEM ~%uv_loja_1%~ #1 #0 #0 ~IDENTIFIED~ #1 END
+  BUT_ONLY
+END

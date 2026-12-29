@@ -61,3 +61,30 @@ def test_arma_firme_so_muda_a_marca():
     b = bytes(range(256))
     c = z.firme(b)
     assert c[0x18] == b[0x18] | 0x40 and c[:0x18] + c[0x19:] == b[:0x18] + b[0x19:]
+
+
+def test_no_nivel_deixa_so_o_bloco_que_vale():
+    b = bytearray(0x72 + 40 * 3)
+    struct.pack_into("<IH", b, 0x64, 0x72, 3)
+    for i, nivel in enumerate((1, 5, 12)):
+        struct.pack_into("<H", b, 0x72 + 40 * i + 0x10, nivel)
+        b[0x72 + 40 * i + 0x1E] = 10 + i
+    c = z.no_nivel(bytes(b), 10)
+    assert struct.unpack_from("<IH", c, 0x64) == (0x72, 1) and c[0x72 + 0x1E] == 11 and c[0x72 + 0x10] == 1 and len(c) == len(b)
+    assert z.no_nivel(bytes(b), 1)[0x72 + 0x1E] == 10 and z.no_nivel(bytes(b), 30)[0x72 + 0x1E] == 12
+    struct.pack_into("<H", b, 0x68, 1)
+    assert z.no_nivel(bytes(b), 30) == bytes(b)  # um bloco so: nao mexe
+
+
+def test_grupo_do_ilmater_cabe_nas_vagas_e_nao_repete_nome():
+    nomes = [g[0] for g in z.ILMATER]
+    assert len(set(nomes)) == len(nomes) == len(z.GENTE) == len(z.NOMES) and set(z.A_MAIS) <= set(nomes)
+
+
+def test_cada_um_recebe_o_kit_do_seu_grupo():
+    """29/12/2026: o grupo do Ilmater rodou com os kits da lista do P99, e o quadro parecia absolver o Ilmater"""
+    cria = [(f"uvfa{i:02}", (1, 1)) for i in range(13)]
+    x = " ".join(y for _, y in z.fases(lambda y: y, cria, "f", 10, z.A_MAIS, z.ILMATER))
+    for i, g in enumerate(z.ILMATER):
+        assert (f'ActionOverride("uvfa{i:02}",AddKit({g[2]}))' in x) == bool(g[2])
+    assert "SHAPESHIFTER" not in x and 'ActionOverride("uvfa03",ApplySpellRES("UVIM07A",Myself))' in x

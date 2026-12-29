@@ -491,6 +491,10 @@ Ainda sem lugar nas seções acima.
 - Componente 2250: Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo
 - Componente 2260: Poderes que não faziam nada: a aura da salamandra e a cura dos monges do Icewind Dale 2, e a flecha de fogo do Olho da Águia
 - Componente 2270: Arcos, bestas, fundas e dardos com cadência equilibrada pelos livros (nenhum obrigatório)
+- Componente 2280: Força nas armas de longe com limite: dardo até +3, adaga arremessada, funda e arco até +4
+- Componente 2290: Barreira Elemental vale contra fogo e frio mágicos e não soma com Resistir ao Fogo/Frio
+- Componente 2300: Classe de Armadura dos itens igual à do texto, incluindo a deflexão do Icewind Dale 2
+- Componente 2310: Bestas da Velocidade e de Repetição à venda nos dois Icewind Dale
 
 # Por dentro do projeto
 
@@ -505,9 +509,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 342 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 177 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 181 componentes, um a um |
 
-Em números: 707 programas em Python e 2602 testes automáticos.
+Em números: 710 programas em Python e 2621 testes automáticos.
 
 ## Como o trabalho é conferido
 

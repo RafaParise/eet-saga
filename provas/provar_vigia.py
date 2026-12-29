@@ -6,9 +6,11 @@
          e uma funda com os dois vigias juntos
   funda  o meio ataque de quem tem 2 pontos, nos niveis 1, 7 e 13, com +1 ataque e com pressa
   mesma  a cena do peso (medir_arma_vigiada.py), em que a uvza25 ficou sem o bonus no primeiro save nas duas vezes que se jogou, com a forma velha e com a nova
+  comeco so a forma nova, na mesma cena, em duas partidas: "igual" (a cena de antes e mais 6 saves no fim) e "troca" (7 saves desde a troca de arma). Separa
+         quem PISCOU (tinha o bonus, perdeu e estava com a arma na mao) de quem so COMECOU TARDE (nunca tinha tido)
 Dez saves em mais de 60 s de arma na mao: em cada um, cada pessoa tem de ter o bonus certo, uma vez de cada grau (falta = piscou; sobra = acumulou). Mais a conta de cada golpe e a leitura do motor.
 No fim todos sacam a espada: o bonus some em ate 4 s?
-Uso: ~/.cache/eet-vaga.sh python3 provar_vigia.py COPIA DESTINO [antes|forca|funda|mesma] [--so-comparar]      ~2 min por cena, duas por vez
+Uso: ~/.cache/eet-vaga.sh python3 provar_vigia.py COPIA DESTINO [antes|forca|funda|mesma|comeco] [--so-comparar]      ~2 min por cena, duas por vez
 Saida 0 = forca e funda certas em todos os saves; 1 = diferenca; 2 = falta prova. A cena antes so informa.
 """
 import argparse
@@ -195,11 +197,71 @@ def mesma(a, d, l):
     return 1 if faltou["nova"] else 0 if faltou["velha"] else 2
 
 
+def historia(vistos, certo=3):
+    """vistos = o bonus de uma pessoa em cada save, na ordem -> 'sempre', 'nunca', 'comecou no save N' ou 'PISCOU no save N'"""
+    bom = [v == certo for v in vistos]
+    if not any(bom):
+        return "nunca"
+    um = bom.index(True)
+    if not all(bom[um:]):
+        return f"PISCOU no save {um + bom[um:].index(False) + 1}"
+    return f"comecou no save {um + 1}" if um else "sempre"
+
+
+def fases_comeco(E, cria):
+    """a cena do peso com a forma nova; 'troca' corta o fim e guarda saves desde a ultima troca de arma"""
+    x = [(ms, y.replace("uvza", "uvya")) for ms, y in w.fases_peso(E, cria)]
+    ultima = max(i for i, (_, y) in enumerate(x) if "trocou" in y)
+    salva = lambda ks, a, b: [y for k in ks for y in ((a, E("SaveGame(1)")), (b, f"uvLog('salvo{k}.')"))]  # noqa: E731
+    return {"igual": [*x[:-1], *salva(range(3, 9), 1500, 2300), x[-1]], "troca": [*x[:ultima], *salva(range(1, 8), 1300, 1200), x[-1]]}
+
+
+def comeco(a, d, l):
+    """0 = ninguem piscou, e a falha do primeiro save apareceu e e de quem ainda nao tinha comecado; 1 = alguem piscou ou nunca recebeu; 2 = a falha nao apareceu ou faltou save"""
+    gente, cria = w.pessoas(d, l, "peso", b"")
+    arq = arquivos(l.ler, d.pt.eff, d.pr.magia) | {n.replace("uvza", "uvya"): b.replace(VELHO.encode(), DARDO.encode()).replace(b"uvza", b"uvya") for n, b in gente.items()}
+    cenas, quantos = fases_comeco(d.E, cria), {"igual": 8, "troca": 7}
+    over, base = a.copia / "override", {x: a.destino / f"base-{x}" for x in cenas}
+    if not a.so_comparar:
+        for x in base.values():
+            t.por_base(d, x)
+        existe = {z.name.lower(): z for z in over.iterdir()}
+        antes = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
+        passos = {x: "log:UVREF.peso.1.vigiado log:UVREF.peso.3.vigiado " + " ".join(f"log:UVREF.salvo{k}[.] saves:s{k},0" for k in range(1, n + 1)) + " log:UVREF.fim" for x, n in quantos.items()}
+        try:
+            for n, z in arq.items():
+                existe.get(n, over / n).write_bytes(z)
+            d.p.rodar(a.copia, a.destino, cenas, passos, base=base, juntos=1, extra=w.CONTA)
+        finally:
+            for z, b in antes.items():
+                z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+        for x in base.values():
+            d.r.shutil.rmtree(x, ignore_errors=True)
+    piscou = tarde = falta = 0
+    for x in cenas:
+        saves = sorted({struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0]: s for s in (a.destino / x).glob("s*/000000001-*")}.items())
+        fichas = [{n: f for _, n, _, _, f in criaturas(d, s) if n.startswith("uvya")} for _, s in saves]
+        print(f"== {x}: {len(saves)} saves de {quantos[x]}, horas {[h for h, _ in saves]}")
+        if len(saves) < quantos[x] or any(len(f) != w.GENTE for f in fichas):
+            falta += 1
+            print(f"SEM PROVA {x}: faltou save ou gente {[len(f) for f in fichas]}")
+        for n in sorted(set().union(*fichas)):
+            minhas = [f[n] for f in fichas if n in f]
+            vistos, mao = [dano(f)[0] for f in minhas], [struct.unpack_from("<h", f, struct.unpack_from("<I", f, 0x2B8)[0] + 76)[0] for f in minhas]
+            que = historia(vistos)
+            piscou += que == "nunca" or que.startswith("PISCOU")
+            tarde += que.startswith("comecou")
+            if que != "sempre":
+                print(f"   {n}: {que}; bonus {vistos}, arma na mao {mao}")
+    print(f"TOTAL: piscou ou nunca {piscou}, comecou tarde {tarde}")
+    return 1 if piscou else 0 if tarde and not falta else 2
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("qual", nargs="?", choices=(*CENAS, "mesma"))
+    ap.add_argument("qual", nargs="?", choices=(*CENAS, "mesma", "comeco"))
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -208,8 +270,8 @@ def main(argv=None):
     import medir_regras_combate as mc
     import provar_talentos_dados as d
     l, over, falta, erro = d.mm.gm.Leitor(a.copia), a.copia / "override", 0, 0
-    if a.qual == "mesma":
-        return mesma(a, d, l)
+    if a.qual in ("mesma", "comeco"):
+        return (mesma if a.qual == "mesma" else comeco)(a, d, l)
     quais = [a.qual] if a.qual else list(CENAS)
     a.destino.mkdir(parents=True, exist_ok=True)
     if not a.so_comparar:

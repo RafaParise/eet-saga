@@ -1566,6 +1566,35 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/armas_de_longe.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P342 e P340: a Forca nas armas de longe, com limite. DEPOIS do 2270 (os dois escrevem no texto dos arcos) e de tudo que cria item, ANTES do 2230. Estudo: docs/ARMAS-DE-LONGE.md. Confere: ferramentas/forca_de_longe.py. Teste: test_forca_de_longe.py
+BEGIN @1617 DESIGNATED 2280 LABEL ~univo_eet-forca-de-longe~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/forca_de_longe.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P336 (telemetria): as magias que nao valiam o que o texto diz. DEPOIS do 2190 e do 2280, ANTES do 2230. Estudo: docs/MAGIAS-PROPOSTA-P336-P337.md. Confere: ferramentas/conferir_magias_que_valem.py. Teste: test_conferir_magias_que_valem.py
+BEGIN @1618 DESIGNATED 2290 LABEL ~univo_eet-magias-que-valem~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/magias_que_valem.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P340 e P138 (parise-linux e EET): a CA dos itens do Icewind Dale 2 que so parava flecha, e os itens em que a CA e o texto discordavam. Acha pelo nome e pelo texto: DEPOIS de tudo que cria item ou escreve texto de item. Confere: ferramentas/ca_como_o_texto.py. Testes: test_ca_como_o_texto.py e, no univo-core, test_ca_do_norte.py
+BEGIN @1619 DESIGNATED 2300 LABEL ~univo_eet-ca-como-o-texto~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/ca_do_norte.tph~
+INCLUDE ~univo_eet/lib/ca_como_o_texto.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P342 e P339: nos dois Icewind Dale a besta boa so saia do tesouro sorteado. DEPOIS do 2270 (o teto dos ataques) e de tudo que monta loja. Conta: ferramentas/armas_de_longe.py --mais. Teste: test_bestas_a_venda.py
+BEGIN @1620 DESIGNATED 2310 LABEL ~univo_eet-bestas-a-venda~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/bestas_a_venda.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P316: nome, texto e icone de todo poder que criatura lanca. poderes.tph sai do jogo como ele esta na hora (poderes_com_texto.py montar). ANTES do 2250, que olha quem tem nome. Teste: test_poderes_com_texto.py
 BEGIN @1614 DESIGNATED 2230 LABEL ~univo_eet-poderes-com-texto~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

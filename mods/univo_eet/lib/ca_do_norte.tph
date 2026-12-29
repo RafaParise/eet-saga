@@ -1,0 +1,63 @@
+// ca_do_norte.tph (parise-linux, 29/12/2026, achado do P340): a CA de deflexao, de escudo e de armadura dos itens do Icewind Dale 2 vale contra todo golpe.
+// No IWD2 o tipo do efeito 0 e 1 armadura, 2 deflexao, 3 escudo, 7 projetil; no motor do BG2 o 2 e projetil, o 1 esmagamento e a CA de base e o 16 (IESDP, opcode 0 dos dois jogos).
+// A conversao trocou o 7 pelo 2, certo, mas deixou o 2 como 2: "Bonus de Deflexao: +3" so parava flecha. Escudo da Fortitude ficou no 3 e a placa Corte de Diamante no 1.
+// Acha pela descricao e pelo nome, nao pelo arquivo: as copias uvj* mudam de numero a cada montagem. Instalar POR ULTIMO. So o tipo muda; o numero fica. Duas vezes da no mesmo.
+OUTER_SET uv_nome_anel = 0 - 1
+OUTER_SET uv_nome_cajado = 0 - 1
+OUTER_SET uv_nome_placa = 0 - 1
+ACTION_IF FILE_EXISTS_IN_GAME ~z0ringar.itm~ BEGIN COPY_EXISTING - ~z0ringar.itm~ ~override~ READ_LONG 0xc uv_nome_anel END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0staf84.itm~ BEGIN COPY_EXISTING - ~z0staf84.itm~ ~override~ READ_LONG 0xc uv_nome_cajado END
+ACTION_IF FILE_EXISTS_IN_GAME ~z6platdc.itm~ BEGIN COPY_EXISTING - ~z6platdc.itm~ ~override~ READ_LONG 0xc uv_nome_placa END
+OUTER_SET uv_mudou = 0
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG 0x6a uv_o
+    READ_SHORT 0x6e uv_p
+    READ_SHORT 0x70 uv_n
+    uv_t1 = 0 uv_t2 = 0 uv_t3 = 0 uv_outro = 0
+    FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+      uv_h = uv_o + 0x30 * uv_i
+      PATCH_IF SHORT_AT uv_h = 0 BEGIN
+        READ_LONG (uv_h + 8) uv_t
+        PATCH_IF uv_t = 1 BEGIN uv_t1 += 1 END
+        PATCH_IF uv_t = 2 BEGIN uv_t2 += 1 END
+        PATCH_IF uv_t = 3 BEGIN uv_t3 += 1 END
+        PATCH_IF uv_t = 0 OR uv_t = 16 BEGIN uv_outro += 1 END
+      END
+    END
+    PATCH_IF uv_outro = 0 AND (uv_t1 > 0 OR uv_t2 > 0 OR uv_t3 > 0) BEGIN
+      READ_LONG 0xc uv_nome
+      uv_de = 0 - 1
+      uv_para = 0
+      PATCH_IF uv_t3 > 0 BEGIN uv_de = 3 END ELSE
+      PATCH_IF uv_t1 > 0 AND uv_nome = uv_nome_placa BEGIN uv_de = 1 uv_para = 16 END ELSE
+      PATCH_IF uv_t2 > 0 BEGIN
+        PATCH_IF uv_nome = uv_nome_anel OR uv_nome = uv_nome_cajado BEGIN uv_de = 2 END ELSE BEGIN
+          READ_STRREF 0x54 uv_txt
+          PATCH_IF (~%uv_txt%~ STRING_CONTAINS_REGEXP ~[Dd]eflex~) = 0 BEGIN uv_de = 2 END
+        END
+      END
+      PATCH_IF uv_de > 0 BEGIN
+        FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+          uv_h = uv_o + 0x30 * uv_i
+          PATCH_IF SHORT_AT uv_h = 0 BEGIN
+            PATCH_IF LONG_AT (uv_h + 8) = uv_de BEGIN WRITE_LONG (uv_h + 8) uv_para uv_mudou += 1 END
+          END
+        END
+      END
+    END
+  END
+BUT_ONLY
+ACTION_IF uv_mudou > 0 BEGIN PRINT ~ca_do_norte: %uv_mudou% efeito(s) de CA no tipo certo~ END
+ACTION_IF FILE_EXISTS_IN_GAME ~z0flal88.itm~ BEGIN // prova de que o texto foi lido: o Mangual do Defensor nao pode continuar no 2
+  COPY_EXISTING - ~z0flal88.itm~ ~override~
+    READ_LONG 0x6a uv_o
+    READ_SHORT 0x6e uv_p
+    READ_SHORT 0x70 uv_n
+    FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+      uv_h = uv_o + 0x30 * uv_i
+      PATCH_IF SHORT_AT uv_h = 0 BEGIN
+        PATCH_IF LONG_AT (uv_h + 8) = 2 BEGIN PATCH_FAIL ~ca_do_norte: a descricao nao diz deflexao nesta lingua; nada foi consertado pelo texto~ END
+      END
+    END
+END

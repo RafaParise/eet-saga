@@ -4,6 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- 2310 pronto para a leva 10; sorteio no medidor
+- P342 e P339: 2310, bestas da Velocidade e de Repetição a venda nos dois Icewind Dale (leva 10); medidor simula venda (--mais)
+- P342 e P309: o medidor de armas segue o tesouro sorteado (opção a parte) e deixa a loja de depuração de fora
+- P340, P138 e P336: 2290 (Barreiras) e 2300 (CA dos itens igual a do texto, com a deflexao do Icewind Dale 2) ligados ao instalador, a ordem e a bateria; quebra de linha nos kits do patrulheiro
+- Cura acima de 100 medida, vai na 1c
+- P342 e P340: 2280, Força com limite nas armas de longe (dardo +3; adaga arremessada, funda e arco +4) e meio ataque na funda; a bateria passa a julgar o 2270; medidor repete os números
+- P336: 2290 parte 1b provada em partida (122 de 122): a Barreira Elemental tira a Resistir ao Fogo/Frio e a barra enquanto dura; Proteção + Barreira medida: cura (P340)
 - P342: medidor le o arco do 2270 e a conta com pressa; ARMAS-DE-LONGE versão 3 com a leva 8 e o 2280 simulado
 - Besta e arco de 3 com pressa medidos
 - P334, 2190: a perda e o ganho do terreno predileto se tiram (o +10 da cidade ficava na masmorra)

@@ -87,6 +87,24 @@ class Provas(unittest.TestCase):
         self.assertAlmostEqual(self.conta(x) / self.conta(self.arco), 3 / 3.5)
         self.assertEqual(self.conta(x, regra=("meio",)), self.conta(x))
 
+    def test_forca_com_limite_do_2280(self):
+        """a arma ja com o vigia da a mesma conta que a regra simulada na arma sem ele"""
+        def vigiada(d, *quais):
+            d = bytearray(d)
+            for i, r in enumerate(reversed(quais)):
+                d[len(d) - 48 * (i + 1) + 0x14:len(d) - 48 * (i + 1) + 0x1C] = r.ljust(8, b"\0")
+            return A.ler(bytes(d))
+
+        v = (272, 1, 3, 0, 0, 0)
+        so = lambda x, m, regra: A.por_rodada(x, x["tiros"][0], m and (m, m["tiros"][0]), 20, 5, TABS, 0, NADA, frozenset(regra), (0, 10))  # noqa: E731
+        for velha, nova, tipo, m, regra in (
+                (item(0x18, 106, [(2, 0, 1, 3, 0, 4, 1)], [(1, 3, 1, 0, 0, 0)]), vigiada(item(0x18, 106, [(2, 0, 1, 3, 0, 4, 0)], [(1, 3, 1, 0, 0, 0), v]), b"UVFLVD"), "dardo", None, ("miudas",)),
+                (item(A.ARCO, 104, [(4, 0, 0, 6, 0, 4, 0)], [(1, 2, 1, 0, 0, 0)]), vigiada(item(A.ARCO, 104, [(4, 0, 0, 6, 0, 4, 0)], [(1, 2, 1, 0, 0, 0), v]), b"UVFLVQ"), "arco longo", self.flecha, ("composto",)),
+                (item(A.FUNDA, 107, [(4, 0, 0, 6, 0, 4, 4)], [(1, 1, 1, 0, 0, 0)]), vigiada(item(A.FUNDA, 107, [(4, 0, 0, 6, 0, 4, 0)], [(1, 1, 1, 0, 0, 0), v, v]), b"UVFLVQ", b"UVFLVF"), "funda", self.arma(A.BALA, 0, [(2, 0, 1, 4, 0, 4, 0)]), ("miudas", "funda"))):
+            velha = A.ler(velha)
+            velha["tipo"] = nova["tipo"] = tipo
+            self.assertAlmostEqual(so(nova, m, ()), so(velha, m, regra), msg=tipo)
+
     def test_pressa_como_em_partida(self):
         self.assertEqual([A.com_pressa(a) for a in (2.5, 3, 3.5, 4)], [3, 4, 4, 5])  # besta, arco de 2, arco de antes, arco de 3
         self.assertAlmostEqual(self.conta(self.arco, regra=("pressa",)) / self.conta(self.arco), 4 / 3.5)

@@ -1,0 +1,162 @@
+// forca_de_longe.tph - P342 e P340, 29/12/2026: a Forca nas armas de longe, com limite. Estudo e contas: docs/ARMAS-DE-LONGE.md. Confere: forca_de_longe.py. Teste: test_forca_de_longe.py
+// Combat & Tactics, "The 16th-level Dart Specialist": no arremesso miudo o dano da Forca nao passa do dado cheio da arma; e o arco pode ser feito para a Forca do dono, ate o limite daquele arco. Limites (numeros nossos):
+//   dardo +3; adaga arremessada, funda e arco +4. Antes: dardo, adaga e funda somavam a Forca toda (+14 com Forca 25), e o arco nada. No corpo a corpo a adaga segue com a Forca toda.
+// Funda: com 2 pontos ou mais, meio ataque a mais por rodada (proposta nossa: no SRD 5.1 a funda nao tem Loading, que prende a besta a um tiro).
+// Como: a arma perde a marca da Forca no dano (fica a do acerto) e, enquanto esta na mao, a cada 1 s um feitico pergunta pela ficha e da +1 por grau, por 2 s. Cada grau so tira a si mesmo: o vigia que tirava
+// todos faltou a uma pessoa em 1 de 2 saves. Provado em partida (nucleo, 29/12, provar_vigia.py: 210 fichas, nada faltou nem acumulou; a forma velha tambem nao falhou ali, entao o fim do pisca nao esta provado). Preco: ao trocar de arma o bonus sobra ate 4 s; Forca baixa deixa de tirar dano nestas armas.
+// So arma que se larga: a que um feitico cria fica com o feitico (P336), a do bicho com o bicho. A Pedra Gigante (2d10, pericia de dardo) fica como esta.
+INCLUDE ~univo_eet/lib/feitico.tpa~
+
+OUTER_SET uv_exc = 0 - 1
+OUTER_SET uv_fun = 0 - 1
+OUTER_SET uv_for = 0 - 1
+COPY_EXISTING ~splprot.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  COUNT_2DA_ROWS uv_col uv_lin
+  FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 0 uv_col uv_nome
+    READ_2DA_ENTRY uv_i 1 uv_col uv_a
+    READ_2DA_ENTRY uv_i 2 uv_col uv_b
+    READ_2DA_ENTRY uv_i 3 uv_col uv_c
+    PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~36 -1 4~ AND uv_for < 0 BEGIN uv_for = uv_i END
+    PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~37 -1 4~ AND uv_exc < 0 BEGIN uv_exc = uv_i END
+    PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~107 -1 4~ AND uv_fun < 0 BEGIN uv_fun = uv_i END
+  END
+  PATCH_IF uv_for < 0 BEGIN PATCH_FAIL ~forca_de_longe: splprot.2da sem a pergunta "Forca >= n"~ END
+  PATCH_IF uv_exc < 0 BEGIN
+    uv_exc = uv_lin
+    INSERT_2DA_ROW uv_lin uv_col ~%uv_lin%_UVEXCEPCIONAL>=n 37 -1 4~
+    uv_lin += 1
+  END
+  PATCH_IF uv_fun < 0 BEGIN
+    uv_fun = uv_lin
+    INSERT_2DA_ROW uv_lin uv_col ~%uv_lin%_UVPERICIA_107>=n 107 -1 4~
+    uv_lin += 1
+  END
+  PATCH_IF uv_lin > 256 BEGIN PATCH_FAIL ~forca_de_longe: splprot.2da sem lugar~ END
+BUT_ONLY
+
+// os graus: 1 a 4 dao +1 no dano de longe (286); A deixa a funda em 1 1/2 (efeito 1, valor 7, modo "fica em")
+ACTION_FOR_EACH uv_g IN 1 2 3 4 a BEGIN
+  LAF uv_spl INT_VAR efeitos = (~%uv_g%~ STRING_EQUAL ~2~ ? 3 : 2) STR_VAR nome = EVAL ~uvflg%uv_g%~ END
+  COPY_EXISTING ~uvflg%uv_g%.spl~ ~override~
+    LPF uv_efeito INT_VAR n = 0 op = 321 STR_VAR recurso = EVAL ~UVFLG%uv_g%~ END
+    WRITE_BYTE (0x9a + 0xc) 1
+    PATCH_IF ~%uv_g%~ STRING_EQUAL ~a~ BEGIN
+      LPF uv_efeito INT_VAR n = 1 op = 1 p1 = 7 p2 = 1 END
+    END ELSE BEGIN
+      LPF uv_efeito INT_VAR n = 1 op = 286 p1 = 1 END
+    END
+    WRITE_BYTE (0x9a + 0x30 + 0xc) 0
+    WRITE_LONG (0x9a + 0x30 + 0xe) 2
+    PATCH_IF ~%uv_g%~ STRING_EQUAL ~2~ BEGIN    // 18/01 ou mais: so se pergunta a quem tem Forca 18, para nao valer a sobra de 18/xx em quem foi enfraquecido
+      LPF uv_efeito INT_VAR n = 2 op = 326 p1 = 1 p2 = uv_exc STR_VAR recurso = ~UVFLG3~ END
+      WRITE_BYTE (0x9a + 0x60 + 0xc) 1
+    END
+END
+
+// o que cada vigia pergunta: d = dardo (ate 3), q = adaga, funda e arco (ate 4), f = a pericia em funda, x = 18/76 ou mais
+ACTION_FOR_EACH uv_g IN x f d q BEGIN
+  OUTER_SET uv_n = ~%uv_g%~ STRING_EQUAL ~q~ ? 5 : ~%uv_g%~ STRING_EQUAL ~d~ ? 3 : 1
+  LAF uv_spl INT_VAR efeitos = uv_n STR_VAR nome = EVAL ~uvflv%uv_g%~ END
+  COPY_EXISTING ~uvflv%uv_g%.spl~ ~override~
+    PATCH_IF uv_n = 1 BEGIN
+      PATCH_IF ~%uv_g%~ STRING_EQUAL ~x~ BEGIN
+        LPF uv_efeito INT_VAR n = 0 op = 326 p1 = 76 p2 = uv_exc STR_VAR recurso = ~UVFLG4~ END
+      END ELSE BEGIN
+        LPF uv_efeito INT_VAR n = 0 op = 326 p1 = 2 p2 = uv_fun STR_VAR recurso = ~UVFLGA~ END
+      END
+    END ELSE BEGIN
+      LPF uv_efeito INT_VAR n = 0 op = 326 p1 = 16 p2 = uv_for STR_VAR recurso = ~UVFLG1~ END
+      LPF uv_efeito INT_VAR n = 1 op = 326 p1 = 18 p2 = uv_for STR_VAR recurso = ~UVFLG2~ END
+      LPF uv_efeito INT_VAR n = 2 op = 326 p1 = 19 p2 = uv_for STR_VAR recurso = ~UVFLG3~ END
+      PATCH_IF uv_n = 5 BEGIN
+        LPF uv_efeito INT_VAR n = 3 op = 326 p1 = 18 p2 = uv_for STR_VAR recurso = ~UVFLVX~ END
+        LPF uv_efeito INT_VAR n = 4 op = 326 p1 = 19 p2 = uv_for STR_VAR recurso = ~UVFLG4~ END
+      END
+    END
+    FOR (uv_k = 0; uv_k < uv_n; ++uv_k) BEGIN WRITE_BYTE (0x9a + 0x30 * uv_k + 0xc) 1 END
+  ACTION_IF NOT ~%uv_g%~ STRING_EQUAL ~x~ BEGIN
+    CREATE EFF VERSION ~V2.0~ ~uvflv%uv_g%~
+      WRITE_LONG 0x10 146
+      WRITE_LONG 0x14 2
+      WRITE_LONG 0x20 1
+      WRITE_LONG 0x24 1
+      WRITE_SHORT 0x2c 100
+      WRITE_ASCIIE 0x30 ~UVFLV%uv_g%~ #8
+  END
+END
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  SET uv_n = 0
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG 0x18 uv_marcas
+    READ_SHORT 0x1c uv_cat
+    READ_BYTE 0x31 uv_per
+    PATCH_IF (uv_marcas BAND 4) AND (uv_cat = 0x0f OR uv_cat = 0x12 OR uv_cat = 0x18 AND uv_per = 106 OR uv_cat = 0x10 AND uv_per = 96) BEGIN
+      READ_LONG 0x64 uv_o
+      READ_SHORT 0x68 uv_n
+    END
+  END
+  SET uv_sim = 0
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    SET uv_h = uv_o + 0x38 * uv_i
+    SET uv_t = BYTE_AT uv_h
+    PATCH_IF (uv_t = 4 OR uv_t = 2) AND BYTE_AT (uv_h + 0x16) < 9 BEGIN    // 2 = tiro da propria arma, 4 = lancador; dado de mais de 8 lados = a pedra do gigante
+      SET uv_sim = 1
+      READ_LONG (uv_h + 0x26) uv_f
+      SET uv_z = (uv_f BAND (BNOT 0xd)) BOR ((uv_f BAND 9) ? 8 : 0)    // 1 = Forca no acerto e no dano; 4 = so no dano; 8 = so no acerto
+      PATCH_IF uv_z != uv_f BEGIN WRITE_LONG (uv_h + 0x26) uv_z END
+    END
+  END
+  PATCH_IF uv_sim BEGIN
+    TEXT_SPRINT uv_vigias ~q~
+    PATCH_IF uv_cat = 0x18 BEGIN TEXT_SPRINT uv_vigias ~d~ END
+    PATCH_IF uv_cat = 0x12 BEGIN TEXT_SPRINT uv_vigias ~q f~ END
+    READ_LONG 0x6a uv_e
+    READ_SHORT 0x6e uv_i
+    READ_SHORT 0x70 uv_n
+    FOR (uv_k = 0; uv_k < uv_n; ++uv_k) BEGIN
+      SET uv_p = uv_e + 48 * (uv_i + uv_k)
+      PATCH_IF SHORT_AT uv_p = 272 BEGIN
+        READ_ASCII (uv_p + 0x14) uv_r (8) NULL
+        PATCH_IF (~%uv_r%~ STRING_MATCHES_REGEXP ~uvflv[dqf]~) = 0 BEGIN TEXT_SPRINT uv_vigias ~~ END
+      END
+    END
+    PATCH_FOR_EACH uv_g IN d q f BEGIN
+      PATCH_IF (~ %uv_vigias% ~ STRING_CONTAINS_REGEXP ~ %uv_g% ~) = 0 BEGIN
+        LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 272 target = 1 parameter1 = 1 parameter2 = 3 timing = 2 insert_point = (SHORT_AT 0x70) STR_VAR resource = EVAL ~UVFLV%uv_g%~ END
+      END
+    END
+  END
+BUT_ONLY
+
+// o que cada pericia diz
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_regra BEGIN
+  ~SLING~ => ~A Força soma ao dano da funda até 4 pontos: 1 com Força 16, 2 com 18, 3 com 18/01 e 4 com 18/76 ou mais. Com 2 pontos ou mais, a funda atira meia vez a mais por rodada.~
+  ~DART~ => ~A Força soma ao dano do dardo até 3 pontos: 1 com Força 16, 2 com 18 e 3 com 18/01 ou mais.~
+  ~DAGGER~ => ~Na adaga arremessada a Força soma ao dano até 4 pontos: 1 com Força 16, 2 com 18, 3 com 18/01 e 4 com 18/76 ou mais. No corpo a corpo, soma toda.~
+  ~LONGBOW~ => ~O arco é feito para a Força de quem o usa, que soma ao dano até 4 pontos: 1 com Força 16, 2 com 18, 3 com 18/01 e 4 com 18/76 ou mais.~
+  ~SHORTBOW~ => ~O arco é feito para a Força de quem o usa, que soma ao dano até 4 pontos: 1 com Força 16, 2 com 18, 3 com 18/01 e 4 com 18/76 ou mais.~
+END
+ACTION_PHP_EACH uv_regra AS uv_linha => uv_diz BEGIN
+  OUTER_SET uv_ref = 0 - 1
+  COPY_EXISTING - ~weapprof.2da~ ~override~
+    COUNT_2DA_COLS uv_col
+    COUNT_2DA_ROWS uv_col uv_lin
+    FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 0 uv_col uv_nome
+      PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~%uv_linha%~ BEGIN READ_2DA_ENTRY uv_i 3 uv_col uv_ref END
+    END
+  ACTION_IF uv_ref <= 0 BEGIN FAIL ~forca_de_longe: weapprof.2da sem a linha %uv_linha%~ END
+  ACTION_GET_STRREF uv_ref uv_velho
+  ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~<DOTS1>~) != 0 BEGIN FAIL ~forca_de_longe: o texto da pericia %uv_linha% mudou~ END
+  ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~18/01~) != 0 BEGIN    // 0 = achou
+    OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+      REPLACE_TEXTUALLY ~<DOTS1>~ ~%uv_diz%
+
+<DOTS1>~
+    END
+    STRING_SET_EVALUATE uv_ref ~%uv_novo%~
+  END
+END

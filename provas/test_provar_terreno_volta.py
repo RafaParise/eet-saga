@@ -47,3 +47,11 @@ def test_julga_o_mais_dez_que_sobra_na_masmorra():
 
 def test_le_o_log():
     assert v.ler_log(["ve 2 1 45 50 0 0 .", "outra"]) == {(2, 1): (45, 50, 0, 0)}
+
+
+def test_sabe_se_a_copia_ja_traz_o_conserto():
+    novo = v.conserto(lambda n, x: spl(), "UVRN11")
+    assert not v.tem_conserto(lambda n, x: spl(), "UVRN11")
+    assert v.tem_conserto(lambda n, x: novo[f"{n}.{x}"], "UVRN11")
+    so_b = {**novo, "uvrn11d.spl": spl()}
+    assert not v.tem_conserto(lambda n, x: so_b[f"{n}.{x}"], "UVRN11")

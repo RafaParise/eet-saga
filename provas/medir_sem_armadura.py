@@ -8,7 +8,7 @@ Do MOTOR saem: Classe de Armadura, ataques por rodada, resistencia a corte (Chec
 Conta igual para todos: dano por rodada contra a armadura do nivel (ALVO do medir_classes.py) e quantas rodadas a vida aguenta de um inimigo do nivel (INIMIGO, regua nossa).
 O alvo tem arma na mao (contra desarmado o motor da +4 a todo golpe) e a arma de quem bate nao quebra (o ferro podre do primeiro jogo): copia com a marca de magica, sem bonus.
 Todos com 10 em cada atributo, vida cheia do dado. Metamorfo ja transformado. NAO conta magia lancada, controle nem poder que se liga: diz quantas magias e poderes cada um tem ao lado.
-Uso: ~/.cache/eet-vaga.sh python3 medir_sem_armadura.py COPIA DESTINO [--niveis 1,10] [--colunas sem,com] [--so-comparar]    ~1 min por partida, duas por vez
+Uso: ~/.cache/eet-vaga.sh python3 medir_sem_armadura.py COPIA DESTINO [--niveis 1,10] [--colunas sem,com] [--grupo ilmater] [--so-comparar]    ~1 min por partida, duas por vez
 Saida 0 = medido e ninguem pior que o guerreiro em tudo; 1 = alguem pior em tudo; 2 = falta medida
 """
 import argparse
@@ -27,6 +27,12 @@ ESPADA, MACA, CIMITARRA, CAJADO = "SW1H04", "BLUN04", "SW1H20", "STAF01"
 GENTE = (("guerreiro", 2, "", ESPADA, 1, 1), ("clerigo", 3, "", MACA, 1, 1), ("druida", 11, "", CIMITARRA, 1, 1), ("patrulheiro", 12, "", ESPADA, 1, 1), ("metamorfo", 11, "SHAPESHIFTER", "", 1, 0),
          ("monge", 20, "", "", 0, 0), ("monge da Lua Negra", 20, "DARK_MOON", "", 0, 0), ("monge da Alma do Sol", 20, "SUN_SOUL", "", 0, 0), ("monge da Velha Ordem", 20, "OLD_ORDER", "", 0, 0),
          ("monge dos Alquebrados", 20, "BROKEN_ONES", "", 0, 0), ("kensai", 2, "KENSAI", ESPADA, 1, 0), ("feiticeiro", 19, "", CAJADO, 0, 0), ("Ilmater", 3, "OHILMATER", MACA, 0, 0))
+# por que o Ilmater so acerta um golpe em 26 s? Ele em tres vagas, outros deuses, e o clerigo comum com um pedaco so do kit (29/12/2026)
+_C = lambda nome, kit="", veste=0: (nome, 3, kit, MACA, veste, 0)  # noqa: E731
+ILMATER = (_C("Ilmater na vaga 0", "OHILMATER"), _C("clerigo vestido", veste=1), _C("clerigo sem armadura"), _C("clerigo com o voto"), _C("clerigo com as maos limpas"), _C("clerigo com os dois"), _C("Ilmater na vaga 6", "OHILMATER"),
+           _C("Tyr", "OHTYR", 1), _C("Bane", "OHBANE", 1), _C("Oghma", "OHOGHMA", 1), _C("Tempus", "OHTEMPUS", 1), _C("Ilmater na vaga 11", "OHILMATER"), _C("clerigo na vaga 12"))
+A_MAIS = {"clerigo com o voto": ("UVIM07A",), "clerigo com as maos limpas": ("UVIM02A",), "clerigo com os dois": ("UVIM02A", "UVIM07A")}
+GRUPOS = {"p99": GENTE, "ilmater": ILMATER}
 NOMES = (*w.NOMES, 1078)
 NIVEIS, COLUNAS = (1, 10, 20, 30), ("sem", "com")
 INIMIGO = {1: (19, 1, 4.5), 10: (10, 2, 9), 20: (2, 3, 13), 30: (-5, 3, 16)}  # TAC0, ataques, dano medio
@@ -47,6 +53,18 @@ def firme(b):
 
 
 FIRMES = {n: f"UVFI{i}" for i, n in enumerate((ESPADA, MACA, CIMITARRA, CAJADO))}
+
+
+def no_nivel(b, nivel):
+    """o feitico so com o bloco que vale no nivel, pedindo nivel 1: ApplySpellRES lanca como nivel 1, e o SPCL822 (fixa a CA do monge pelo nivel) deixava o monge puro com CA 9 ate o 30"""
+    b = bytearray(b)
+    o, n = struct.unpack_from("<IH", b, 0x64)
+    vale = [i for i in range(n) if struct.unpack_from("<H", b, o + 40 * i + 0x10)[0] <= nivel]
+    if n > 1 and vale:
+        b[o:o + 40] = b[o + 40 * vale[-1]:o + 40 * vale[-1] + 40]
+        struct.pack_into("<H", b, o + 0x10, 1)
+        struct.pack_into("<H", b, 0x68, 1)
+    return bytes(b)
 
 
 def primeiro(nomes, ler, pode):
@@ -137,15 +155,15 @@ def dominados(linhas):
     return [n for n, x in linhas.items() if n != "guerreiro" and all(a <= b for a, b in zip(olhos(x), olhos(g))) and olhos(x) != olhos(g)]
 
 
-def fases(E, cria, letra, nivel, poderes):
+def fases(E, cria, letra, nivel, poderes, gente):
     nomes = [n for n, _ in cria if n[3] == "a"]
     junto = lambda xs, ms=100: [(ms, " ".join(E(x) for x in xs[i:i + 12])) for i in range(0, len(xs), 12)]  # noqa: E731
     *antes, fim = cena_de(E, cria, [])
-    kits = [f'ActionOverride("{n}",AddKit({g[2]}))' for n, g in zip(nomes, GENTE) if g[2]] + [f'ActionOverride("{n}",ApplySpellRES("{s}",Myself))' for n, g in zip(nomes, GENTE) for s in poderes.get(g[0], ())]
-    forma = [f'ActionOverride("{n}",ApplySpellRES("{next(s for k, s in FORMA if nivel >= k)}",Myself))' for n, g in zip(nomes, GENTE) if g[2] == "SHAPESHIFTER"]
+    kits = [f'ActionOverride("{n}",AddKit({g[2]}))' for n, g in zip(nomes, gente) if g[2]] + [f'ActionOverride("{n}",ApplySpellRES("{s}",Myself))' for n, g in zip(nomes, gente) for s in poderes.get(g[0], ())]
+    forma = [f'ActionOverride("{n}",ApplySpellRES("{next(s for k, s in FORMA if nivel >= k)}",Myself))' for n, g in zip(nomes, gente) if g[2] == "SHAPESHIFTER"]
     luta = [f'ActionOverride("{n}",Attack("uv{letra}c{n[4:]}"))' for n in nomes]
     le = "".join(f"uvLog('num{g} '" + "".join(f"..Infinity_GetScriptVarInt('UVN{g}{i:02}')..' '" for i in range(len(nomes))) + "..'.') " for g, *_ in LE)
-    return [*antes, *junto(kits), (3000 + 200 * max(map(len, poderes.values()), default=0), "uvLog('kits')"), *junto(forma), *junto([f'ActionOverride("{n}",SelectWeaponAbility(SLOT_WEAPON0,0))' for n, g in zip(nomes, GENTE) if g[3]]), (5000, "uvLog('prontos')"),
+    return [*antes, *junto(kits), (3000 + 200 * max(map(len, poderes.values()), default=0), "uvLog('kits')"), *junto(forma), *junto([f'ActionOverride("{n}",SelectWeaponAbility(SLOT_WEAPON0,0))' for n, g in zip(nomes, gente) if g[3]]), (5000, "uvLog('prontos')"),
             *junto(luta), (LUTA, "uvLog('lutam')"), (100, le), (1200, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), fim]
 
 
@@ -155,8 +173,10 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--niveis", default=",".join(map(str, NIVEIS)))
     ap.add_argument("--colunas", default=",".join(COLUNAS))
+    ap.add_argument("--grupo", choices=tuple(GRUPOS), default="p99")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
+    gente = GRUPOS[a.grupo]
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
     if not a.copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
@@ -173,23 +193,23 @@ def main(argv=None):
     pode = lambda g: lambda b: jc.usavel(b, jc.BIT[mc.PURAS[g[1]]], mascara(g))  # noqa: E731
     corpo = {}
     for nivel, coluna in quais:
-        for g in GENTE:
+        for g in gente:
             r = med.medir(g[2] or mc.PURAS[g[1]], g[1], kits[g[2]]["ABILITIES"].lower() if g[2] else mc.CLAB[g[1]] if g[1] != 19 else "", nivel)
             corpo[nivel, g[0]] = r
     a.destino.mkdir(parents=True, exist_ok=True)
-    chave = lambda nivel, coluna: f"n{nivel}-{coluna}"  # noqa: E731
+    chave = lambda nivel, coluna: f"{'' if a.grupo == 'p99' else a.grupo + '-'}n{nivel}-{coluna}"  # noqa: E731
     letra = {q: "defghijk"[(NIVEIS.index(q[0]) * 2 + COLUNAS.index(q[1]))] for q in quais}
     if not a.so_comparar:
         molde, arq, cenas, bases = d.mm.alvo(d.mm.gm.Leitor(a.copia), "a"), {f"{y.lower()}.itm": firme(ler(x.lower(), "itm")) for x, y in FIRMES.items()}, {}, {}
         bcs = d.compilar(a.copia, roteiro)
-        for i in range(len(GENTE)):
+        for i in range(len(gente)):
             b = bcs
             for g, *_ in LE:
                 b = b.replace(f"UVN{g}XX".encode(), f"UVN{g}{i:02}".encode())
             arq[f"uvnp{i:02}.bcs"] = b
         for q in quais:
             (nivel, coluna), z, cria, poderes = q, letra[q], [], {}
-            for i, g in enumerate(GENTE):
+            for i, g in enumerate(gente):
                 x, y = m.LUGARES[i]
                 r = corpo[nivel, g[0]]
                 ficha = {**d.FICHA, 0x46: 10, 0x48: 10, 0x52: int(med.tab("thac0")[mc.PURAS[g[1]]][str(nivel)]) & 255, 0x234: nivel, 0x235: 0, 0x236: 0, **dict.fromkeys((0x238, 0x23A, 0x23B, 0x23C, 0x23D, 0x23E), 10), 0x239: 0, 0x271: 1, 0x272: 1, 0x273: g[1], 0x275: 1}
@@ -201,11 +221,17 @@ def main(argv=None):
                 arq |= {f"uv{z}a{i:02}.cre": bytes(f), f"uv{z}c{i:02}.cre": d.pt.bicho(molde, f"uv{z}c{i:02}", [*d.pt.IMORTAL, (0, -30, 0)], itens=[(d.pt.ARMA1, FIRMES[ESPADA])])}
                 cria += [(f"uv{z}a{i:02}", (x, y)), (f"uv{z}c{i:02}", (x, y + 45))]
                 if not g[2] and g[1] != 19:
-                    poderes[g[0]] = [v[3:] for n in range(1, nivel + 1) for h in med.tab(mc.CLAB[g[1]]).values() if (v := h.get(str(n), "")).upper().startswith("AP_")]
+                    poderes[g[0]] = [v[3:] for n in range(1, nivel + 1) for h in med.tab(mc.CLAB[g[1]]).values() if (v := h.get(str(n), "")).upper().startswith("AP_")] + [*A_MAIS.get(g[0], ())]
+            troco = {}
+            for s in sorted({x.lower() for v in poderes.values() for x in v}):
+                if (b := ler(s, "spl")) and (c := no_nivel(b, nivel)) != b:
+                    troco[s] = f"uvn{z}{len(troco):02}"
+                    arq[troco[s] + ".spl"] = c
+            poderes = {n: [troco.get(x.lower(), x).upper() for x in v] for n, v in poderes.items()}
             nome = chave(*q)
             bases[nome] = a.destino / f"base-{nome}"
             t.por_base(d, bases[nome])
-            cenas[nome] = fases(d.E, cria, z, nivel, poderes)
+            cenas[nome] = fases(d.E, cria, z, nivel, poderes, gente)
         over = a.copia / "override"
         ja = [n for n in arq if (over / n).exists()]
         if ja:
@@ -227,10 +253,14 @@ def main(argv=None):
         num, vistos = leitura(ditas), golpes((aqui / "jogo.log").read_text(encoding="utf-8", errors="replace")) if (aqui / "jogo.log").is_file() else {}
         alvo, linhas = mc.referencia(nivel)[0], {}
         print(f"== nivel {nivel}, {coluna} item; inimigo TAC0 {INIMIGO[nivel][0]}, {INIMIGO[nivel][1]} ataques de {INIMIGO[nivel][2]}; armadura do alvo {alvo}")
-        for i, g in enumerate(GENTE):
+        for i, g in enumerate(gente):
             r = corpo[nivel, g[0]]
-            ca, at, rs = ((num.get(k) or [None] * len(GENTE))[i] for k in "CAR")
+            ca, at, rs = ((num.get(k) or [None] * len(gente))[i] for k in "CAR")
             v = vistos.get(w.nome_na_tela(a.copia, NOMES[i]), [])
+            if a.grupo == "ilmater":
+                print(f"   {g[0]:28} CA {ca}  ataques {m.ATAQUES.get(at)}  golpes que acertaram {len(v)}")
+                falta += ca is None
+                continue
             if ca is None or at is None or len(v) < 3:
                 falta += 1
                 print(f"SEM MEDIDA {g[0]}: CA {ca}, ataques {at}, {len(v)} golpes")

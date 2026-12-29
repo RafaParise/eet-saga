@@ -46,3 +46,18 @@ def test_o_vigia_novo_so_pergunta():
 
 def test_cenas_cabem_nas_vagas():
     assert max(map(len, v.CENAS.values())) <= min(len(v.m.LUGARES), len(v.w.NOMES) + 1)
+
+
+def test_historia_separa_piscar_de_comecar_tarde():
+    assert v.historia([3, 3, 3]) == "sempre" and v.historia([0, 0]) == "nunca"
+    assert v.historia([0, 3, 3]) == "comecou no save 2"
+    assert v.historia([3, 0, 3]) == "PISCOU no save 2" and v.historia([0, 3, 2, 3]) == "PISCOU no save 3"
+
+
+def test_cena_do_comeco_guarda_os_saves_que_promete():
+    x = v.fases_comeco(lambda y: y, [("uvza00", (1, 1))])
+    conta = {k: sum(y == "SaveGame(1)" for _, y in f) for k, f in x.items()}
+    assert conta == {"igual": 8, "troca": 7}
+    assert all(f"uvLog('salvo{n}.')" in [y for _, y in f] for k, f in x.items() for n in range(1, conta[k] + 1))
+    assert not any("uvza" in y for f in x.values() for _, y in f) and all("fim" in f[-1][1] for f in x.values())
+    assert "SLOT_WEAPON1" in [y for _, y in x["troca"] if "SelectWeapon" in y][-1]  # a ultima troca e para a arma vigiada
