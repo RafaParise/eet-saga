@@ -143,8 +143,9 @@ def levantar(l):
             formas = efeitos(l, rec)
             efs = no_nivel(formas, ns[0]) if formas else None
             uteis = [e for e in efs or [] if util(e)]
-            alto = [e for e in no_nivel(formas, ns[-1]) if util(e)]  # a forma do nivel mais alto: o monge vai de +9 a -6 contra projeteis
-            x["passivas"].append((rec, ns, uteis, alto if list(map(regra, alto)) != list(map(regra, uteis)) else []))
+            alto = [e for e in no_nivel(formas, ns[-1]) if util(e)]
+            muda = list(map(regra, alto)) != list(map(regra, uteis))  # a forma do nivel mais alto: o monge vai de +9 a -6 contra projeteis
+            x["passivas"].append((rec, ns, uteis, alto if muda else []))
             if efs is None or not uteis:
                 x["olhar"].append((rec, "vazia", "o arquivo nao existe" if efs is None else "so aparencia ou marcador: " + ", ".join(sorted({str(e["op"]) for e in efs})) or "sem efeito"))
                 continue
@@ -153,7 +154,7 @@ def levantar(l):
                 x["olhar"].append((rec, "repetida", f"os mesmos numeros de {vistas[chave]}"))
             vistas[chave] = rec
             t = "\n".join(filter(None, (textos.get(kit), textos.get(mae.get(kit)))))  # o texto do kit nao repete o da classe
-            fora = sorted({diz(e) for e in uteis if e["op"] in COM_NUMERO and e["p1"] and not citado(e, ns, somas, t)})
+            fora = sorted({diz(e) for e in ([] if muda else uteis) if e["op"] in COM_NUMERO and e["p1"] and not citado(e, ns, somas, t)})
             if fora:
                 x["olhar"].append((rec, "texto", ("a descricao nao cita: " if t else "sem descricao: ") + "; ".join(fora)))
     return out

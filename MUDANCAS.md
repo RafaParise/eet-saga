@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P302: a copia so vale com alguém da equipe a vista (o jogo recusava gravar) e bloco de cena fica de fora (rodaria duas vezes)
+- Save_vilao.py: o save das provas com herói mau e reputação 1 (P332)
+- PORTAS-DO-MAU: preço de loja por reputação e os 38 roteiros que olham o herói (P331, P332)
+- Fim_de_jogo_no_vale.tph: no Icewind Dale o herói morto encerra a partida e a gravacao por intervalo funciona (queda 20261229-015558-124088); prova 7 de 7
+- Fichas: 3 patrulheiros, 8 paladinos e 4 bardos (38 de 60); C18 a C20
+- 13 s em vez de 56
 - P327: componente 2160, evasão contra Golpe Sagrado e Doença Profana e cinco descrições completas
 - Yoshimo_ao_mau.tph entrega os itens que o UB 24 esquecia
 - P330: punga em combate provada em partida; a leva não para mais no texto do 970 e aceita componentes novos ao retomar
@@ -538,9 +544,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 1110 a 1140 na copia: ícones, cursores, elmos e bordão, surto de cor (P121, P106, P129, P146); formas do druida em foto (P94)
 - Prova_criacao_iwd2: CAMPANHA=bp1|bp2 cria nos Fossos Negros, e reprova quando a partida não entra no jogo
 - Foto_jogo: quando a prova para num log que não vem, guarda a tela em que parou (parou.png)
-- Prova em jogo das cancoes do Icewind Dale nos bardos recrutados (P94)
+- Prova em jogo das canções do Icewind Dale nos bardos recrutados (P94)
 - Herói importado mantem corpo, raça e cores na janela de aparencia (P97, P38), provado em jogo na copia
-- 1100: as seis cancoes do Icewind Dale nos três kits de bardo (P94), falta ver em jogo
+- 1100: as seis canções do Icewind Dale nos três kits de bardo (P94), falta ver em jogo
 - Fotos do chapéu de mago (P126) e dos quatro itens de cor duvidosa (P129), na prova dos corpos
 - 1090: Lâmina de Aihonen +5 sempre, também na descrição (P161, decisão do Rafael)
 - 1080 (chapéu em todas as racas)

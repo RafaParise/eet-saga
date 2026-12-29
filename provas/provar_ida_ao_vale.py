@@ -352,6 +352,7 @@ def main(argv=None):
     ap.add_argument("--passagem", action="store_true", help="com o passagem_so_com_a_equipe.tph")
     ap.add_argument("--cenas", action="store_true", help="com o cenas_sem_brecha.tph")
     ap.add_argument("--limpa", action="store_true", help="comeca a cena da volta como o jogo: ClearAllActions antes. Sem isso, com familiares e sem convidados, a volta parou na taverna (c2 e c2b, 27/12)")
+    ap.add_argument("--morto", action="store_true", help="o protagonista morre no Vale, logo antes da cena da volta (29/12)")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.equipe = a.equipe or equipe()
@@ -384,6 +385,9 @@ def main(argv=None):
                 cena = r.eval_("StartCutSceneMode()") + " " + r.eval_(f'StartCutScene("{rota["cena"]}")')
                 assert texto.count(cena) == 1, "a cena da volta mudou de forma na prova da EET"
                 texto = texto.replace(cena, r.eval_("ClearAllActions()") + " " + cena)
+            if a.morto:
+                assert texto.count("uvLog('sossega')") == 1
+                texto = texto.replace("uvLog('sossega')", "uvLog('sossega') " + r.eval_("ActionOverride(Player1,Kill(Myself))"))
             p.jogar(a, texto, passos(rota, a.mochila, a.escape, a.recruta), 4)
         finally:
             for n, b in velhos.items():

@@ -54,7 +54,7 @@ def blocos(t):
 
 @pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")
 def test_com_o_protagonista_morto(uma_vez):
-    """morto, ele fica sem area: ninguem abre conversa nem bau com ele (SIGSEGV em StartDialog, 29/12, 01:55), e o conduto o levanta antes de tomar qualquer coisa"""
+    """morto, ele fica sem area: ninguem abre conversa nem bau com ele (SIGSEGV em StartDialog, 29/12, 01:55)"""
     for n in ("uvnarra", "uvnarm", "uvbau"):
         bs = [b for b in blocos(texto(uma_vez, n)) if "StartDialogNoSet(" in b or "StartStore(" in b]
         assert len(bs) == (12 if n == "uvbau" else 6), n
@@ -63,12 +63,7 @@ def test_com_o_protagonista_morto(uma_vez):
             antes = b.split("THEN")[0]
             assert f"InMyArea(Player{k})" in antes and f"!StateCheck(Player{k},STATE_REALLY_DEAD)" in antes, (n, b)
     assert "Player1" not in re.sub("//.*", "", (AQUI / "lib/uvluth1.baf").read_text(encoding="utf-8"))
-    for area, pede in (("id1006", "UVLUTHF"), ("iw1000", "UVLUTHF2")):
-        bs = blocos(texto(uma_vez, area))
-        ergue = [i for i, b in enumerate(bs) if '"bdresurr",Player1' in b]
-        usa = [i for i, b in enumerate(bs) if f'Global("{pede}","GLOBAL",1)' in b and i not in ergue]
-        assert len(ergue) == 5 and max(ergue) < min(usa), area
-        assert all(f'Global("{pede}","GLOBAL",1)' in bs[i] and " StateCheck(Player1,STATE_REALLY_DEAD)" in bs[i] and "Continue()" not in bs[i] for i in ergue), area
+    assert all("bdresurr" not in texto(uma_vez, area) for area in ("id1006", "iw1000"))  # em quem esta sem area essa magia fecha o jogo (29/12, 02:58)
 
 
 @pytest.mark.skipif(not (JOGO / "chitin.key").exists(), reason="precisa do jogo")

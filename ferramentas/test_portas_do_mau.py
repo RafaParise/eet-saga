@@ -54,3 +54,31 @@ def test_porta_sem_veredito_reprova_e_o_escrito_a_mao_fica(tmp_path):
     md.write_text(md.read_text() + "minha nota\n")
     mot.write_text('{"a": ["so a fala muda", "x"], "b": ["so a fala muda", "y"]}')
     assert m.main(args) == 0 and "FALTA LER" not in md.read_text() and md.read_text().endswith("minha nota\n")
+
+
+def test_escolha_boa_contra_ma():
+    g = m.ler('''a.dlg f0 IF True() DIZ me ajude
+a.dlg f0 r1 IF  RESP ajudo FAZ ReputationInc(1) VAI a f1
+a.dlg f0 r2 IF  RESP pague FAZ ReputationInc(-1) GivePartyGold(50) VAI FIM
+a.dlg f0 r3 IF  RESP tchau FAZ  VAI a f0
+a.dlg f1 IF  DIZ obrigado
+a.dlg f1 r1 IF  RESP  FAZ AddexperienceParty(600) GiveItem("x",Player1) VAI FIM
+b.dlg f0 IF True() DIZ so bem
+b.dlg f0 r1 IF  RESP oi FAZ ReputationInc(1) VAI FIM
+'''.splitlines())
+    assert m.escolhas(g) == [{"conversa": "a", "fala": 0, "bem": (100, 0, ("x",)), "mal": (0, 50, ())}]
+    assert m.ganho("AddXPObject(Player1,500) AddXPObject(Player2,500)")[0] == 500
+
+
+def test_roteiro_que_so_vale_para_um_lado(tmp_path):
+    (tmp_path / "bcs.txt").write_text('''a.bcs b1 IF Alignment(#21,3) THEN GiveItem(#21,0 0"X" "")
+a.bcs b2 IF !Alignment(#21,3) !ReputationLT(#21,8) THEN SetGlobal(1 0 0"GLOBALq" "") Continue(0"" "")
+a.bcs b3 IF ReputationLT(#21,8) THEN Continue(0"" "")
+b.bcs b1 IF Alignment(#21,17) THEN Enemy(0"" "")
+c.bcs b1 IF Alignment(#2,3) THEN Enemy(0"" "")
+''')
+    r = m.roteiros(tmp_path)
+    vai = {(x["roteiro"], x["bloco"], x["de"], x["para"]) for x in r}
+    assert vai == {("a.bcs", b, d, p) for b, d, p in (("b1", "mau1", "bom18"), ("b1", "mau10", "bom18"), ("b2", "bom18", "mau1"), ("b2", "bom18", "mau10"))} | {("b.bcs", "b1", "bom18", "mau1"), ("b.bcs", "b1", "bom18", "mau10")}
+    assert [x["acoes"] for x in r if x["bloco"] == "b2"][0] == ['SetGlobal(1"GLOBALq" "")']  # o Continue os dois fazem
+    assert m.do_roteiro("Alignment(#21,16)") == "True()"

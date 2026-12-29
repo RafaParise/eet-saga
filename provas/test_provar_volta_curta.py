@@ -10,5 +10,11 @@ def test_quem_chama_e_o_que_se_le():
 
 def test_morto():
     """com --morto ele cai na taverna, antes da cena; sem a opcao ninguem morre"""
-    x = c.lua("", False, "IWTOEET", False, True)
+    x = c.lua("", False, "IWTOEET", False, 1)
     assert x.count("Kill(Myself)") == 1 and x.index("na taverna.") < x.index("Kill(Myself)") < x.index("uvLog('morto.')") < x.index("uvLog('parte.')") and "Kill(" not in c.lua("", False)
+
+
+def test_morto_longe():
+    x = c.lua("", False, "IWTOEET", False, 2, True, 'ActionOverride(Player1,ReallyForceSpellRES("bdresurr",Player2))')
+    assert x.index("MoveToArea('ID1000')") < x.index("Player2,Kill(Myself)") < x.rindex("MoveToArea('ID1006')") < x.index("uvLog('morto.')") < x.index("bdresurr") < x.index("uvLog('parte.')")
+    assert c.julgar("UVREF parte.", True).startswith("CAIU") and c.julgar("", True).startswith("CAIU") and c.julgar("").startswith("SEM PROVA")

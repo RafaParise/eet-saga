@@ -3,7 +3,9 @@
 
 Cada bloco de roteiro que comeca conversa com "qualquer um" ([PC], o mais proximo, quem foi visto) ganha, logo ACIMA dele, uma copia com duas condicoes a mais (o protagonista
 esta nesta area e em pe) e com Player1 no lugar do alvo. O bloco original fica inteiro embaixo: morto, preso, petrificado ou em outra area, vale o de sempre. Nenhuma fala muda.
-Ficam de fora, com o motivo na lista: quem procura uma raca, classe ou pessoa certa (o Rafael quer a conversa certa com a pessoa certa).
+Bloco que nao pergunta se alguem da equipe esta a vista (Dialog([PC]) so valia com alguem ali) ganha essa pergunta na copia: sem ela a pessoa atravessava o mapa atras do
+protagonista e, com a conversa pendente, o jogo recusava gravar (achado do nucleo, em partida, 29/12: 380 blocos). Em roteiro de area ou de outra pessoa, quem olha e quem vai falar.
+Ficam de fora, com o motivo na lista: bloco de cena (o motor roda todos, e a copia repetiria a cena) e quem procura uma raca, classe ou pessoa certa (o Rafael quer a conversa certa com a pessoa certa).
 Uso: python3 conversa_ao_protagonista.py montar JOGO DESTINO    grava em DESTINO os .bcs mudados (o JOGO so e lido) e imprime a conta
      python3 conversa_ao_protagonista.py conferir JOGO          0 = nenhum bloco sem a copia; 1 = lista os que faltam
 """
@@ -20,10 +22,34 @@ P1 = '0 0 0 0 0 0 0 21 0 0 0 0 ""OB\n'
 INVALIDO = 0x80101FEF - (1 << 32)  # CD_STATE_NOTVALID, com sinal, como o motor grava
 NA_AREA = f'TR\n16587 0 0 0 0 "" "" OB\n{P1}TR\n'                  # InMyArea(Player1)
 DE_PE = f'TR\n16439 {INVALIDO} 1 0 0 "" "" OB\n{P1}TR\n'           # !StateCheck(Player1,CD_STATE_NOTVALID)
+CENA = "AC\n127OB\n"  # CutSceneId: o motor roda TODOS os blocos da cena sem olhar as condicoes (StartCutScene), e a copia repetiria a cena (29/12: 113 roteiros)
 MARCA = NA_AREA + DE_PE + "CO\n"
 ANDA = q.FALA | {22, 180, 208, 84}  # as de conversa e as que levam ate a mesma pessoa: MoveToObject, Follow, NoInterrupt, FaceObject
 OBJ = re.compile(r"OB\n([^\"]*)\"([^\"]*)\"OB\n")
 CERTA = re.compile(r'TR\n(?:16412|16500|16408) -?\d+ 0 .*?OB\n2 ((?:-?\d+ ){6})', re.S)  # See, Detect ou Range de um [PC.ALGO]
+
+
+VISTA = re.compile(r"TR\n(?:16412|16500|16408) -?\d+ 0 [^\n]*OB\n((?:-?\d+ )+)")  # See, Detect ou Range, sem !
+VE = 'TR\n16412 0 0 0 0 "" "" OB\n2 0 0 0 0 0 0 0 0 0 0 0 ""OB\nTR\n'  # See([PC])
+
+
+def quem_fala(resposta):
+    """o objeto de quem vai puxar a primeira conversa, se a ordem e dada a outro (ActionOverride); '' = o dono do roteiro"""
+    for m in q.AC.finditer(resposta):
+        if int(m[1]) in q.FALA:
+            o = OBJ.search(m[0])
+            return "" if not o or o[0] == "OB\n" + NADA else o[0][3:]
+    return ""
+
+
+def a_vista(condicoes, resposta):
+    """a pergunta que falta ao bloco: alguem da equipe esta a vista de quem fala?"""
+    for m in VISTA.finditer(condicoes):
+        o = [int(x) for x in m[1].split()]
+        if o[0] in (2, 3, 4, 30) or 21 in o[7:12]:
+            return ""
+    fala = quem_fala(resposta)
+    return (f'TR\n16608 0 0 0 0 "" "" OB\n{fala}TR\n' if fala else "") + VE
 
 
 def alvo_solto(numeros, nome):
@@ -52,12 +78,12 @@ def acoes(resposta):
 def bloco(b):
     """a copia do bloco que vai ao protagonista, ou None"""
     i = b.find("CO\nRS\n")
-    if i < 0:
+    if i < 0 or CENA in b:
         return None
     r = acoes(b[i + 3:])
     if r is None or any(m[1].split() != ["0"] * 6 for m in CERTA.finditer(b[:i])):
         return None
-    return b[:i] + MARCA + r
+    return b[:i] + MARCA[:-3] + a_vista(b[:i], r) + "CO\n" + r
 
 
 def roteiro(d):

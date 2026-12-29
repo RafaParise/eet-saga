@@ -3,7 +3,7 @@
 Gerado por `python3 ferramentas/fichas_classes.py --md`; não editar à mão. Dados: `docs/fichas-classes.json`.
 **Proposta não é jogo:** só está no jogo o que diz *sim* na última coluna. Os livros foram lidos em cópia digital, que dá a seção e não a página impressa.
 
-Com ficha: 23. Sem ficha: 37.
+Com ficha: 38. Sem ficha: 22.
 
 ## Como se converte de uma edição para a outra
 
@@ -23,6 +23,9 @@ Com ficha: 23. Sem ficha: 37.
 - **C15.** Toque à distância. Neste motor o feitiço não rola ataque: o poder acerta sempre e uma salvaguarda contra feitiço corta o dano à metade, ou anula o que não é dano.
 - **C16.** Recarga em descanso curto (Baldur's Gate 3) vale 3 usos por dia: lá são dois descansos curtos por dia, mais o uso com que se acorda.
 - **C17.** Classe de prestígio que pede ataque-base: o nível de prestígio soma o ataque-base pedido, que no guerreiro é o nível (Defensor +7: o 1º de prestígio é o 8º nível; Duelista +6: o 7º). A C1 fica para a que pede perícia.
+- **C18.** Redução de dano. 5 pontos a menos por golpe viram 15% de resistência a dano físico: 5 sobre os 30 de um golpe forte em nível alto, a régua que o jogo original usou no Bárbaro (20% no 19) e que a ficha do Guerreiro já segue.
+- **C19.** Uma vez por encontro vale 3 vezes por dia, a mesma conta do descanso curto (C16).
+- **C20.** Ataque Extra do Baldur's Gate 3: lá todo combatente ganha um golpe a mais por volta do 5. Aqui o guerreiro ganha o mesmo golpe em duas metades, no 7 e no 13; quem o recebe por outra classe segue essas metades.
 
 ## Abjurador (`ABJURER`, mago): proposta
 
@@ -88,6 +91,77 @@ Paga com: Só anão (jogo original e 3.5). Mestre, quatro pontos, só em machado
 - Força e Constituição na postura (3.5): 50% de resistência já vale mais que os pontos de vida de +4 de Constituição.
 - Guardiã do Lar (Complete Book of Dwarves): +1 defendendo a fortaleza, que não existe na saga.
 
+## Arqueiro (`FERALAN`, patrulheiro): proposta
+
+O dano à distância do grupo. Já é forte no começo, então o que ganha vem tarde: um golpe de área, flechas que ferem quem exige arma mágica e defesa contra outros atiradores.
+
+Paga com: No máximo um ponto em arma corpo a corpo (jogo original). Não usa armadura de metal (jogo original). Não encanta animais (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 3 | Mira de arqueiro | +1 para acertar e no dano à distância a cada 3 níveis. | [jogo original](https://www.d20pfsrd.com/classes/core-classes/fighter/archetypes/paizo-fighter-archetypes/archer/) | +1 no ataque e no dano com arcos no 5, e mais 1 a cada 4 níveis | números do jogo original, que são maiores | já existe | sim |
+| 4 | Disparo Anunciado | Por 10 segundos, cada flecha que acerta também tira armadura, salvaguarda e Força, conforme o nível. 1 vez por dia a cada 4 níveis. | [jogo original](https://www.d20pfsrd.com/classes/core-classes/fighter/archetypes/paizo-fighter-archetypes/archer/) | tiros de truque: desarmar, derrubar, agarrar | números do jogo original | já existe | sim |
+| 6 | Flechas encantadas | As flechas dele ferem quem só arma mágica fere: contam como +1 no 6, +2 no 8, +3 no 10, +4 no 12 e +5 no 14. Acerto e dano não mudam. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/arcaneArcher.html) | no 1, 3, 5, 7 e 9 da classe de prestígio, as flechas viram mágicas de +1 a +5 | C1; o acerto e o dano ficam de fora porque a Mira de arqueiro já os dá | 345, só enquanto usa arma de projétil | não |
+| 9 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/ranger.html) | evasão no 9, só com armadura leve ou nenhuma | C1 e C2; o kit já não usa metal, então a condição do livro está cumprida | 328, estado EVASION (252) | não |
+| 13 | Arqueiro esquivo | Classe de armadura 2 pontos melhor contra projéteis; 4 pontos no 17. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/fighter/archetypes/paizo-fighter-archetypes/archer/) | +2 de esquiva contra ataques à distância no 13 e +4 no 17 | C1 e C8 | 0 só contra projéteis | não |
+| 13 | Chuva de flechas | 1 vez por dia, uma flecha em cada inimigo à vista, até 1 por nível. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/arcaneArcher.html) | no 8 de prestígio, 1 vez por dia, um ataque contra até um alvo por nível | C1; o feitiço não rola ataque, então vale a C15: a salvaguarda corta à metade | 326 em área, com 12 perfurante | não |
+| 15 | Flecha da morte | 1 vez por dia, a próxima flecha que ferir mata, salvo com salvaguarda contra morte com -1; -2 no 16 e segue a tabela. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/arcaneArcher.html) | no 10 de prestígio, o alvo ferido passa numa salvaguarda de Fortitude ou morre | C1 e C2 | 249 com 55 | não |
+| 19 | Defesa à distância | 15% de resistência a dano de projétil. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/fighter/archetypes/paizo-fighter-archetypes/archer/) | no 19, redução de dano 5 contra ataques à distância | C18 | 89, com +15 | não |
+
+**Em aberto:**
+- Flechas encantadas: medir se o 345 vale para a munição ou só para o arco.
+- Chuva de flechas: o dano é o de uma flecha comum mais o bônus da Mira no nível: a conta sai da tabela do kit.
+
+**Ficou de fora:**
+- O kit chamado Feralan no livro da 2ª edição é outra coisa (criado por animais, sem armadura e sem arco longo): FERALAN aqui é só o nome interno.
+- Tiro rápido (3.5, no 2; 2ª edição, elfo arqueiro): um ataque a mais no kit que já mais atira deixaria os outros para trás.
+- Baldur's Gate 3, Caçador: a Saraivada (11) é a mesma Chuva de flechas; o Matador de Colossos soma dano a quem já tem o maior à distância.
+- Interceptar flecha (Pathfinder, Toxófilo): o motor não desvia um projétil já lançado.
+
+## Bardo puro (`BARD`, bardo): proposta
+
+O que sabe de tudo um pouco: canta, identifica, rouba, conjura até o 6º círculo e empresta magia de outras classes.
+
+Paga com: Só um ponto por arma e por estilo (jogo original). Não conjura de armadura e não usa escudo maior que broquel (jogo original). Tem de ser neutro em algum eixo (jogo original e 2ª edição).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Canções | As seis canções dos bardos, no 1, 3, 5, 7, 9 e 11. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01508.htm) | canta por 3 rodadas antes da luta: +1 para acertar, nas salvaguardas ou +2 de moral | números do Icewind Dale 1, que são maiores | já existe | sim |
+| 1 | Saber de bardo | 10 pontos de Conhecimento por nível. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01508.htm) | 5% por nível de saber a história de um item mágico | números do jogo original | já existe | sim |
+| 2 | Magia de mago | Conjura até o 6º círculo. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01509.htm) | tabela 32 | números do jogo original | já existe | sim |
+| 3 | Inspiração | Um aliado tem +3 para acertar e nas salvaguardas por 1 rodada; +4 no 5 e +5 no 10. 3 vezes por dia; 4 no 5 e 5 no 8. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Bard) | soma um dado a uma jogada de um aliado: d6 no 1, d8 no 5 e d10 no 10; 3 usos, 4 no 5 e 5 no 8 | o dado vira a média dele (3, 4 e 5) e vale 1 rodada, porque o motor não deixa escolher a jogada; chega no 3 para não competir com a primeira canção | 278 e 33 a 37 num aliado | não |
+| 10 | Segredos mágicos | Escolhe dois feitiços de sacerdote ou de druida, até o 4º círculo. Lança cada um 1 vez por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Bard) | no 10 aprende duas magias de qualquer classe | C1; o limite é o círculo que o bardo de 10 já alcança aqui | 214 (menu) que aplica 171 | não |
+| 12 | Canção da liberdade | 1 vez por dia, tira de todos os aliados à vista encanto, confusão, medo, sono e maldição. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/bard.html) | no 12, a canção quebra encantamentos | C1 | cura de cada estado, em área | não |
+| 15 | Heroísmo | 1 vez por dia, um aliado tem armadura 4 pontos melhor e +4 nas salvaguardas por 1 turno; dois aliados no 18. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/bard.html) | no 15, +4 nas salvaguardas e +4 de esquiva para um aliado, dois no 18 | C1 e C8 | 0 e 33 a 37 | não |
+| 20 | Canção fatal | 1 vez por dia, um inimigo que a ouve morre, salvo com salvaguarda contra feitiço com -3; quem se salva fica atordoado 1 rodada. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/bard/) | no 20, a apresentação mata um alvo que falhe na Vontade; quem passa fica atordoado por 1d4 rodadas | C1 e C2; o atordoamento fica no mínimo do dado | 13 e 45 | não |
+
+**Ficou de fora:**
+- Usar varinhas como mago (High-Level Campaigns, 24): o bardo do jogo já usa.
+- Criar pergaminhos e poções (High-Level Campaigns, 27): já estão entre os talentos de alto nível do jogo.
+- Fascinar (3.5): parar o inimigo que não está lutando não tem uso no jogo.
+
+## Bufão (`JESTER`, bardo): proposta
+
+O bobo que ninguém consegue levar a sério nem enganar: confunde o inimigo e tem sorte de sobra.
+
+Paga com: A canção dele não ajuda os aliados (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Canções | As seis canções dos bardos, no 1, 3, 5, 7, 9 e 11, e a do bufão, que confunde, deixa lento e derruba. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01508.htm) | canta por 3 rodadas antes da luta: +1 para acertar, nas salvaguardas ou +2 de moral | números do Icewind Dale 1, que são maiores | já existe | sim |
+| 1 | Sorte do bobo | +1 em todas as salvaguardas e armadura 1 ponto melhor. | [AD&D 2ª edição](https://regalgoblins.com/2erules/) | Complete Bard's Handbook, Jester: +1 nas salvaguardas, na iniciativa, na surpresa, nas perícias e na armadura; não vale para acertar nem para o dano | igual ao livro no que o motor tem | 0 e 33 a 37 | não |
+| 1 | Mente de bufão | Imune a confusão; no 10, imune a encanto. | [AD&D 2ª edição](https://regalgoblins.com/2erules/) | Complete Bard's Handbook, Jester: imune a loucura; bônus igual ao nível contra encantamento | loucura vira confusão; +10 numa salvaguarda é quase nunca falhar, e aí vira imunidade | 101 do 128 e do 5 | não |
+| 3 | Palavras cortantes | Um inimigo tem -3 para acertar e no dano por 1 turno, sem salvaguarda. 3 vezes por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/College_of_Lore) | no 3, tira 1d6 do ataque ou do dano de um inimigo, gastando uma inspiração | o dado vira a média, 3; vale 1 turno porque o motor não deixa escolher a jogada | 278 e 73 no alvo | não |
+| 6 | Sugestão | 1 vez por dia, um inimigo luta por ele por 5 rodadas, salvo com salvaguarda contra feitiço. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/bard.html) | no 6, sugestão em quem ele fascinou | C1 e C2 | 5, ou o domínio com prazo | não |
+| 14 | Melodia assustadora | 1 vez por dia, inimigos a até 9 metros fogem de medo por 1 rodada a cada 2 níveis, salvo com salvaguarda contra feitiço com -1. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/bard/) | no 14, uma canção que apavora quem falha na Vontade | C1 e C2 | 24 em área | não |
+
+**Em aberto:**
+- Sugestão: sugestão não obriga a lutar contra os amigos: decidir entre encanto e parar de lutar.
+
+**Ficou de fora:**
+- Provocação (2ª edição): obrigar o inimigo a atacar só o bufão não existe no motor.
+- Piadas que mudam a reação (2ª edição): as conversas do jogo são escritas, não sorteadas.
+
 ## Bárbaro (`BARBARIAN`, guerreiro): proposta
 
 Aguenta mais que qualquer guerreiro e, na fúria, bate como gigante. O kit da 2ª edição não tem poder nenhum depois do nível 1: a escada dele é a da 3.5.
@@ -113,6 +187,56 @@ Paga com: Sem armadura de placas (jogo original). No máximo especialização, d
 - Fúria sem cansaço (3.5, 17): a fúria do bárbaro no jogo já não cansa.
 - Ataque imprudente (BG3, 2): vantagem nos dois sentidos; a fúria já é essa troca.
 - Resistência depois do 19 (3.5 épico, +1 a cada 3): com 20% e os itens da saga, chega à imunidade; fica no teto do jogo.
+
+## Cavaleiro (`CAVALIER`, paladino): proposta
+
+O paladino contra dragões e demônios: não treme, não queima e segura o moral dos outros.
+
+Paga com: Não usa arma de projétil (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Caçador de monstros | +3 para acertar e no dano contra demônios e dragões. | [jogo original](https://adnd2e.fandom.com/wiki/Wyrmslayer_(Character_Kit)) | o Matador de Dragões soma o nível ao dano contra a espécie jurada e +1 contra os outros dragões maus | números do jogo original | já existe | sim |
+| 1 | Coração firme | Imune a encanto, medo e veneno. | [jogo original](https://regalgoblins.com/2erules/) | Complete Fighter's Handbook, Cavalier: imune a medo e +4 contra encanto, sono e ordem | números do jogo original, que são maiores | já existe | sim |
+| 1 | Couraça do juramento | 20% de resistência a fogo e a ácido. | [jogo original](https://adnd2e.fandom.com/wiki/Wyrmslayer_(Character_Kit)) | escudo do deus contra o sopro | números do jogo original | já existe | sim |
+| 1 | Remover o Medo | 1 vez por dia por nível. | [jogo original](https://regalgoblins.com/2erules/) | Complete Fighter's Handbook, Cavalier: irradia coragem a 10 pés enquanto luta | números do jogo original | já existe | sim |
+| 3 | Mão de cavaleiro | +1 para acertar corpo a corpo; +2 no 9 e +3 no 15. | [AD&D 2ª edição](https://regalgoblins.com/2erules/) | Complete Fighter's Handbook, Cavalier: +1 com a espada no 3, +2 no 9, +3 no 15, e o mesmo com maça e mangual no 5, 11 e 17 | a escada da espada vale para toda arma de mão, porque o motor não separa por arma num bônus de classe | 284 | não |
+| 9 | Escudo contra o sopro | Passou na salvaguarda contra sopro, nenhum dano, em vez de metade. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Wyrmslayer_(Character_Kit)) | com o escudo do deus, salvaguarda contra sopro bem-sucedida tira todo o dano | o livro dá o escudo depois de uma missão de 1 a 2 anos; aqui chega no 9, quando o paladino do livro começa a lançar magia | 328, estado EVASION (252) | não |
+| 14 | Estandarte maior | Aliados a até 9 metros têm +2 nas salvaguardas contra feitiço. | [Pathfinder](https://www.d20pfsrd.com/classes/base-classes/cavalier/) | no 14, o estandarte dá +2 contra encanto e compulsão a quem o vê | C1 e C2; o motor não separa encanto das outras magias numa salvaguarda | 272 com 37 em área, como a aura de proteção que já existe | não |
+
+**Em aberto:**
+- Escudo contra o sopro: vale para tudo que consulta a evasão, não só o sopro: o texto tem de dizer.
+
+**Ficou de fora:**
+- Desafio (Pathfinder): soma o nível ao dano. Com 4 golpes por rodada seriam 80 pontos a mais no 20.
+- Lança montada, Investida poderosa e Investida suprema: pedem montaria.
+- Baldur's Gate 3, Juramento da Coroa: receber o dano de um aliado e obrigar o inimigo a atacá-lo não existem no motor.
+
+## Caçador de mortos-vivos (`UNDEAD_HUNTER`, paladino): proposta
+
+Expulsa como clérigo, não paralisa, não perde nível, e termina o lich que os outros só arranham.
+
+Paga com: Não cura pelas mãos (jogo original e 2ª edição).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Inimigo dos mortos | +3 para acertar e no dano contra mortos-vivos. | [jogo original](https://www.d20pfsrd.com/classes/core-classes/paladin/archetypes/paizo-paladin-archetypes/undead-scourge/) | o golpe sagrado vale em dobro contra mortos-vivos | números do jogo original | já existe | sim |
+| 1 | Corpo consagrado | Imune a imobilização, paralisia e dreno de nível. | [jogo original](https://regalgoblins.com/2erules/) | Complete Paladin's Handbook, Ghosthunter: 95% contra a paralisia dos mortos-vivos | números do jogo original | já existe | sim |
+| 1 | Tirar a paralisia | Remover Paralisia 3 vezes por dia; 4 no 5, 5 no 10, 6 no 15 e 7 no 20. | [AD&D 2ª edição](https://regalgoblins.com/2erules/) | Complete Paladin's Handbook, Ghosthunter: 3 vezes por dia até o 4, e mais 1 a cada 5 níveis | igual ao livro | 171 com a magia de sacerdote que já existe | não |
+| 1 | Expulsar como clérigo | Expulsa mortos-vivos com o nível inteiro, sem perder 2, e desde o 1. | [AD&D 2ª edição](https://regalgoblins.com/2erules/) | Complete Paladin's Handbook, Ghosthunter: expulsa como clérigo do mesmo nível | igual ao livro | 323, com +2 | não |
+| 5 | Dissipar o Mal | 1 vez por dia; 2 no 10, 3 no 15 e 4 no 20. | [AD&D 2ª edição](https://regalgoblins.com/2erules/) | Complete Paladin's Handbook, Ghosthunter: Dissipar o Mal 1 vez por dia no 5, 2 no 10, 3 no 15 e 4 no 20 | igual ao livro | 171 com magia de sacerdote de 5º círculo | não |
+| 8 | Aura da vida | Mortos-vivos a até 3 metros têm -4 nas salvaguardas contra feitiço. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/paladin/archetypes/paizo-paladin-archetypes/undead-scourge/) | no 8, mortos-vivos a 10 pés têm -4 na Vontade contra energia positiva e não se curam com a negativa | C1 e C2; o motor não separa energia positiva das outras magias | 272 com 37 em área, só em morto-vivo | não |
+| 11 | Aniquilar | 1 vez por dia, o próximo golpe que ferir um morto-vivo o destrói, salvo com salvaguarda contra feitiço. Quem tem mais que o dobro do nível dele é imune. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/paladin/archetypes/paizo-paladin-archetypes/undead-scourge/) | no 11, gasta um golpe sagrado: Vontade ou o morto-vivo é destruído; quem tem o dobro dos dados de vida é imune | C1 e C2 | 248 com 13 só em morto-vivo e limite de nível | não |
+
+**Em aberto:**
+- Expulsar como clérigo: o botão só aparece no 3: conferir se dá para adiantar.
+- Dissipar o Mal: achar qual dos feitiços do jogo é o Dispel Evil do livro.
+- Aniquilar: morto-vivo de história não pode sumir antes da conversa: usar a lista de quem já é imune à morte súbita.
+
+**Ficou de fora:**
+- Baldur's Gate 3, Expulsar o Profano: é a expulsão que ele já faz.
+- Olhos de caçador (Pathfinder, detectar mortos-vivos): o jogo já marca inimigo na tela.
+- No livro não tem magia de sacerdote; no jogo original tem, e nada original se tira.
 
 ## Clérigo puro (`CLERIC`, clérigo): proposta
 
@@ -241,6 +365,78 @@ Paga com: Não aprende nem lança Invocação nem Necromancia (jogo original). -
 - Devolver encantamento ao resistir (Pathfinder, 20): o motor devolve sempre ou nunca.
 - Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
 
+## Escaldo (`SKALD`, bardo): proposta
+
+O bardo de guerra: canta e o grupo inteiro bate mais forte, aguenta mais e, no fim, levanta quem caiu.
+
+Paga com: Bater Carteiras é um quarto do normal (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Canções | As seis canções dos bardos, no 1, 3, 5, 7, 9 e 11, e a do escaldo, de +2 a +4 para acertar, no dano e na armadura. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01508.htm) | canta por 3 rodadas antes da luta: +1 para acertar, nas salvaguardas ou +2 de moral | números do Icewind Dale 1, que são maiores | já existe | sim |
+| 1 | Mão de guerreiro | +1 para acertar e no dano com qualquer arma. | [jogo original](https://regalgoblins.com/2erules/) | Complete Bard's Handbook, Skald: +1 no ataque enquanto canta e +1 no dano com espada larga, machado ou lança | números do jogo original | já existe | sim |
+| 3 | Canto antes da batalha | Cada aliado à vista ganha pontos de vida a mais, iguais ao nível dele, por 1 turno. 1 vez por dia; 2 no 9 e 3 no 15. | [AD&D 2ª edição](https://regalgoblins.com/2erules/) | Complete Bard's Handbook, Skald: pontos de vida extras iguais aos dados de vida dele, entre os efeitos do canto | igual ao livro no número; os usos crescem com os degraus do canto (3, 9 e 15) | 18 em área, com prazo | não |
+| 9 | Pele de canção | Ele e os aliados que ouvem a canção têm 3% de resistência a dano físico; 6% no 14 e 9% no 19. | [Pathfinder](https://www.d20pfsrd.com/classes/hybrid-classes/skald/) | redução de dano 1 no 9, 2 no 14 e 3 no 19, também para os aliados em fúria | C1 e C18 | 86 a 89 dentro da canção do escaldo | não |
+| 10 | Canto fúnebre | 1 vez por dia, inimigos a até 9 metros têm -2 para acertar e nas salvaguardas por 1 turno. | [Pathfinder](https://www.d20pfsrd.com/classes/hybrid-classes/skald/) | no 10, inimigos a 30 pés ficam abalados enquanto ele canta | C1; abalado é -2 nas jogadas | 278 e 33 a 37 em área | não |
+| 14 | Canção dos caídos | 1 vez por dia, levanta um aliado morto com 1 ponto de vida. | [Pathfinder](https://www.d20pfsrd.com/classes/hybrid-classes/skald/) | no 14, aliados mortos a 60 pés voltam a lutar, atordoados, enquanto ele canta | C1; o motor não devolve à morte quem levantou, então é um só e com 1 ponto | 32 | não |
+| 20 | Mestre escaldo | A canção do escaldo dá meio ataque a mais por rodada aos aliados. | [Pathfinder](https://www.d20pfsrd.com/classes/hybrid-classes/skald/) | no 20, um ataque a mais no ataque total | C1; ataque total pede ficar parado, metade das rodadas: meio ataque | 1, com +1/2, dentro da canção | não |
+
+**Em aberto:**
+- Canto antes da batalha: ver o que o motor faz quando o prazo acaba com a pessoa abaixo da vida emprestada: não pode matar.
+- Mestre escaldo: é o número que mais mexe com o grupo inteiro: o juiz mede com quatro guerreiros antes de entrar.
+
+**Ficou de fora:**
+- Baldur's Gate 3, Colégio da Bravura, ataque extra: a canção dele já é a melhor para acertar e ferir.
+- Poderes de fúria (Pathfinder): são do Bárbaro.
+- Canção da Marcha (Pathfinder): o cansaço do jogo se resolve dormindo.
+
+## Espadachim (`BLADE`, bardo): proposta
+
+O bardo que briga na frente: gira, desvia e aprende a bater duas vezes.
+
+Paga com: Metade do Conhecimento e metade de Bater Carteiras (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Canções | As seis canções dos bardos, no 1, 3, 5, 7, 9 e 11, e a própria do espadachim. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01508.htm) | canta por 3 rodadas antes da luta: +1 para acertar, nas salvaguardas ou +2 de moral | números do Icewind Dale 1, que são maiores | já existe | sim |
+| 1 | Giro ofensivo | Por 4 rodadas, +2 para acertar e no dano, 1 ataque a mais e dano máximo. 1 vez por dia a cada 4 níveis. | [jogo original](https://regalgoblins.com/2erules/) | Complete Bard's Handbook, Blade: 1 rodada girando e um golpe que abala o inimigo | números do jogo original, que são maiores | já existe | sim |
+| 1 | Giro defensivo | Por 4 rodadas, parado, armadura 1 ponto melhor por nível, até 10. 1 vez por dia a cada 4 níveis. | [jogo original](https://regalgoblins.com/2erules/) | Complete Bard's Handbook, Blade: armadura melhora metade do nível e quem o ataca pode se ferir | números do jogo original, que são maiores | já existe | sim |
+| 1 | Duas armas | Pode pôr três pontos em Lutar com Duas Armas. | [jogo original](https://regalgoblins.com/2erules/) | Complete Bard's Handbook, Blade: duas armas sem penalidade na principal e -2 na outra | números do jogo original | já existe | sim |
+| 3 | Exibição de armas | Por 1 rodada por nível, aliados à vista têm +1 para acertar. 3 vezes por dia. | [AD&D 2ª edição](https://regalgoblins.com/2erules/) | Complete Bard's Handbook, Blade: gira a arma por 1 rodada; moral inimigo -2 e aliados +1 no ataque, por 1 rodada por nível, 1 vez por encontro | C19; o moral do inimigo quase não conta no motor e fica de fora; no 1 ele já tem os dois giros, então chega no 3 | 278 em área | não |
+| 6 | Sede de lâmina | A arma de um aliado, ou a dele, ganha +1 para acertar e no dano por 1 turno; +2 no 9, +3 no 12, +4 no 15 e +5 no 18. 1 vez por dia. | [Pathfinder](https://legacy.aonprd.com/advancedPlayersGuide/coreClasses/bard.html) | Duelista Arcano: +1 numa arma no 6, e mais 1 a cada 3 níveis até +5 no 18 | C1 | 278 e 73, e 345 com o mesmo número | não |
+| 7 | Ataque extra | Meio ataque a mais por rodada; mais meio no 13. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/College_of_Swords) | ataque extra no 6 | C20 | 1, com +1/2 | não |
+| 10 | Graça | +2 nas salvaguardas contra sopro. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/duelist.html) | no 4 de prestígio, +2 em Reflexos | C17 (ataque-base 6) e C2 | 36, com +2 | não |
+
+**Ficou de fora:**
+- Golpe preciso do Duelista (3.5): os giros já dão o dano dele.
+- Floreio de Lâmina (Baldur's Gate 3): empurrar e teleportar até o alvo no meio do golpe não existe no motor.
+- Arremesso de truque (2ª edição): o jogo não tem mira em parte do corpo.
+
+## Guarda Negro (`BLACKGUARD`, paladino): proposta
+
+O paladino do outro lado: veneno, desespero e um servo do abismo.
+
+Paga com: Tem de ser mau (jogo original e 3.5). Não cura pelas mãos nem lança magia de paladino (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Absorver Vida | Tira 2 pontos por nível de um inimigo e cura o mesmo tanto. 1 vez por dia. | [jogo original](https://www.d20pfsrd.com/classes/alternate-classes/antipaladin/) | toque da corrupção: 1d6 a cada 2 níveis | números do jogo original | já existe | sim |
+| 1 | Envenenar Arma | 1 vez por dia, mais 1 a cada 5 níveis. | [jogo original](https://cayzle.com/3Esrd/blackguard.html) | usa veneno sem risco de se envenenar | números do jogo original | já existe | sim |
+| 1 | Sem medo nem dreno | Imune a medo e a dreno de nível. | [jogo original](https://cayzle.com/3Esrd/blackguard.html) | fala com o plano negativo e comanda mortos-vivos | números do jogo original | já existe | sim |
+| 3 | Aura de Desespero | Inimigos a até 9 metros perdem acerto, dano e armadura, mais a cada degrau. 1 vez por dia. | [jogo original](https://cayzle.com/3Esrd/blackguard.html) | no 3 de prestígio, inimigos a 10 pés têm -2 nas salvaguardas | números do jogo original | já existe | sim |
+| 7 | Aura do ódio | +3 no dano corpo a corpo dele e dos mortos-vivos e demônios aliados a até 3 metros. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Oathbreaker) | no 7, soma o Carisma ao dano corpo a corpo dele e dos mortos-vivos e demônios por perto | C1; o modificador vale 3, como na C6 | 272 com 73 em área, só em aliado morto-vivo ou demônio | não |
+| 8 | Bênção sombria | +2 em todas as salvaguardas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/blackguard.html) | no 2 de prestígio soma o Carisma às salvaguardas | C17 (ataque-base 6: o 1º de prestígio é o 7º); o número é o +2 que a 2ª edição dá ao paladino pelo mesmo motivo | 33 a 37 | não |
+| 8 | Destruir o Bem | O Destruir o Mal do paladino, virado contra os bons. 1 vez por dia; 2 no 11 e 3 no 16. No 20 vale contra qualquer um. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/blackguard.html) | 1 vez por dia no 2 de prestígio, 2 no 5 e 3 no 10 | C17; o dano é o do Destruir o Mal do jogo; valer contra todos no 20 é a Ponta de Lança do antipaladino (Pathfinder) | cópia de cdiplse com o alinhamento trocado | não |
+| 11 | Servo do abismo | 1 vez por dia, chama um demônio menor por 1 turno por nível; ele cresce no 13, no 16 e no 19. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/blackguard.html) | no 5 de prestígio ganha um servo demoníaco, mais forte no 13, 16 e 19 | C17; o servo é uma invocação, não um companheiro fixo | 67 com uma criatura por degrau | não |
+| 17 | Aura da depravação | 15% de resistência a dano físico. | [Pathfinder](https://www.d20pfsrd.com/classes/alternate-classes/antipaladin/) | no 17, redução de dano 5, vencida por arma do bem | C1 e C18; o motor não sabe se a arma é do bem | 86 a 89, com +15 | não |
+
+**Em aberto:**
+- Servo do abismo: a criatura sai do que o jogo já tem: escolher pela força, com a C10.
+
+**Ficou de fora:**
+- Ataque furtivo (3.5, 4, 7 e 10 de prestígio): ele não se esconde e o motor não reconhece flanco.
+- Crueldades (Pathfinder): seis efeitos no toque; Envenenar Arma e Absorver Vida já ocupam o papel.
+
 ## Guerreiro puro (`FIGHTER`, guerreiro): proposta
 
 O melhor com qualquer arma e o único que serve de tanque, arqueiro ou duelista sem trocar de ficha. Os kits trocam essa liberdade por um poder só.
@@ -296,6 +492,30 @@ Paga com: Não aprende nem lança Necromancia, Invocação nem Abjuração (jogo
 - Ilusões que duram mais (Pathfinder, 1): só as de concentração, que este jogo não tem.
 - Ilusão menor como ação bônus (BG3, 2): o jogo não tem a magia.
 - Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
+
+## Inquisidor (`INQUISITOR`, paladino): proposta
+
+O fim da magia dos outros: dissipa, enxerga o que é falso e julga.
+
+Paga com: Não cura pelas mãos (jogo original e 2ª edição). Não lança magia de sacerdote (jogo original e 2ª edição). Não expulsa mortos-vivos (jogo original e 2ª edição).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Dissipar Magia | Com o dobro do nível dele, velocidade 1. 1 vez por dia, mais 1 a cada 4 níveis. | [jogo original](https://regalgoblins.com/2erules/) | Complete Paladin's Handbook, Inquisitor: dissipa magia má sem componentes, de 1 a 6 vezes por dia, do 3 ao 18 | números do jogo original | já existe | sim |
+| 1 | Visão Verdadeira | 1 vez por dia, mais 1 a cada 4 níveis. | [jogo original](https://regalgoblins.com/2erules/) | Complete Paladin's Handbook, Inquisitor: 80% de imunidade a ilusões e mais 1% por nível | números do jogo original | já existe | sim |
+| 1 | Vontade de ferro | Imune a encanto e a imobilização. | [jogo original](https://regalgoblins.com/2erules/) | Complete Paladin's Handbook, Inquisitor: 90% de imunidade a controle da mente e a possessão | números do jogo original | já existe | sim |
+| 1 | Julgamento | Por 1 turno, à escolha: +1 no dano (mais 1 a cada 3 níveis), +1 para acertar, na armadura ou nas salvaguardas (mais 1 a cada 5). 1 vez por dia, mais 1 a cada 3 níveis, até 7 no 19. | [Pathfinder](https://www.d20pfsrd.com/classes/base-classes/inquisitor/) | 1 a 7 por dia; Destruição +1 e mais 1 a cada 3 níveis; Justiça, Proteção e Pureza +1 e mais 1 a cada 5 | C1 e C8; vale 1 turno, a duração de uma luta | 214 (menu) com 73, 278, 0 e 33 a 37 | não |
+| 8 | Segundo julgamento | Dois julgamentos valem ao mesmo tempo; três no 16. | [Pathfinder](https://www.d20pfsrd.com/classes/base-classes/inquisitor/) | dois de uma vez no 8 e três no 16 | C1 | um 328 por julgamento conta quantos estão ligados | não |
+| 15 | Nada o engana | Imune a feitiços de ilusão. | [AD&D 2ª edição](https://regalgoblins.com/2erules/) | Complete Paladin's Handbook, Inquisitor: 80% mais 1% por nível, no máximo 95% | 95% no 15 vira imunidade: o motor não sorteia imunidade a cada feitiço | 204, escola de ilusão | não |
+| 20 | Julgamento final | 1 vez por dia, o próximo golpe que ferir mata, salvo com salvaguarda contra morte com -3. | [Pathfinder](https://www.d20pfsrd.com/classes/base-classes/inquisitor/) | no 20, um ataque; se acerta, salvaguarda de Fortitude ou morre | C1 e C2 | 248 com 55 | não |
+
+**Em aberto:**
+- Nada o engana: conferir se não barra a Imagem de Espelho que um aliado põe nele.
+
+**Ficou de fora:**
+- Maldição da arma (Pathfinder, 5 e 12, 4d6 contra um tipo): com o julgamento no dano, dois bônus no mesmo golpe.
+- Firmeza (Pathfinder, 11): o motor não anula efeito parcial de Fortitude.
+- Baldur's Gate 3, Juramento de Vingança: o Voto de Inimizade é vantagem contra um inimigo, o mesmo papel do julgamento Justiça.
 
 ## Invocador (`INVOKER`, mago): proposta
 
@@ -531,6 +751,162 @@ Paga com: Não aprende nem lança Ilusão nem Encantamento (jogo original). -15%
 - Visão da vida (Pathfinder, 8): o jogo já mostra quem é morto-vivo.
 - Copiar magia da escola pela metade do preço (BG3, 2): o jogo não cobra para copiar.
 
+## Paladino de Helm (`PL_HELM`, paladino): proposta
+
+A sentinela: ninguém o pega de surpresa, e a guarda dele vale para o grupo.
+
+Paga com: As de todo paladino: leal e bom, dois pontos por arma no máximo.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Curar pelas Mãos | Cura 2 pontos por nível, 1 vez por dia. | [jogo original](https://adnd2e.fandom.com/wiki/Laying_On_Hands_(CPaH)) | 2 pontos por nível, 1 vez por dia | igual ao livro | já existe | sim |
+| 1 | Poderes de paladino | Detectar e Destruir o Mal, Curar Doença, Proteção contra o Mal, aura de proteção, +2 nas salvaguardas, imune a doença; imune a medo e expulsa mortos-vivos no 3; magia de sacerdote no 6. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01464.htm) | os mesmos poderes, no livro com magia do 9 em diante | números do jogo original e do Icewind Dale | já existe | sim |
+| 1 | Vigília | Ninguém lhe dá golpe pelas costas. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Helm_(FA)) | o Vigilante de Helm tem +2 para não ser surpreendido | neste motor a surpresa só existe como golpe pelas costas | 292 | não |
+| 3 | Glifo de proteção | Glifo de Proteção 1 vez por dia, fora as magias. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Helm_(FA)) | um glifo por dia, desde o 1, que dura 1 dia por nível | no 1 o feitiço, de 3º círculo, seria a melhor arma do grupo: chega no 3, com a expulsão | 171 com a magia que já existe | não |
+| 5 | Exaltação | Toca um aliado: por 1 rodada por nível, imune a medo, sono, confusão, atordoamento e debilidade mental. 1 vez por dia. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Exaltation_(Priest_Spell)) | tira e impede medo, sono, debilidade mental, náusea e loucura por 1 rodada por nível | igual ao livro; loucura vira confusão | 101 para cada estado, mais as curas | não |
+| 7 | Espada de busca | 1 vez por dia, uma lâmina de força luta por ele 2 rodadas por nível: 4 golpes por rodada de 2d4, fere como arma +4. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Seeking_Sword_(Priest_Spell)) | 4 golpes por rodada de 2d4, conta como +4, e o sacerdote fica concentrado | igual ao livro, sem a concentração: a lâmina é uma invocação com esses números | 67 com uma lâmina própria | não |
+| 10 | Aura de Coragem | Aliados a até 3 metros ficam sem medo e recuperam o moral. | [jogo original](https://bg3.wiki/wiki/Paladin) | aura de coragem no 10 | números do Icewind Dale 2 | já existe | sim |
+
+**Em aberto:**
+- Espada de busca: conferir se o jogo já tem uma lâmina assim para servir de base.
+
+**Ficou de fora:**
+- Ataques a mais do sacerdote de Helm (7 e 13): o paladino já tem os de guerreiro.
+- Chamar um observador (2ª edição, 10): ele guarda um lugar por anos e não segue ninguém.
+- Baldur's Gate 3 não tem juramento de Helm; o da Coroa é o mais próximo e depende de regras que o motor não tem.
+
+## Paladino de Ilmater (`PL_ILMATER`, paladino): proposta
+
+O que sofre no lugar dos outros: as mãos dele tiram qualquer mal, não só o ferimento.
+
+Paga com: As de todo paladino: leal e bom, dois pontos por arma no máximo.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Curar pelas Mãos | Cura 2 pontos por nível, 1 vez por dia. | [jogo original](https://adnd2e.fandom.com/wiki/Laying_On_Hands_(CPaH)) | 2 pontos por nível, 1 vez por dia | igual ao livro | já existe | sim |
+| 1 | Poderes de paladino | Detectar e Destruir o Mal, Curar Doença, Proteção contra o Mal, aura de proteção, +2 nas salvaguardas, imune a doença; imune a medo e expulsa mortos-vivos no 3; magia de sacerdote no 6. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01464.htm) | os mesmos poderes, no livro com magia do 9 em diante | números do jogo original e do Icewind Dale | já existe | sim |
+| 3 | Misericórdias | Curar pelas Mãos também tira fadiga e medo; no 6, doença e atordoamento; no 9, veneno e maldição; no 12, cegueira, surdez e paralisia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/paladin/) | seis degraus de efeitos somados à cura das mãos, no 3, 6, 9, 12, 15 e 18 | C1; no livro escolhe um efeito por degrau, aqui vêm os do degrau, porque a cura é uma só por dia | cura das mãos com 161, 79, 46, 11, 75, 80 e 162 conforme o nível | não |
+| 5 | Favor de Ilmater | 1 vez por dia, tira de um aliado dor, encanto, confusão, sono e debilidade, e impede por 1 turno. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Ilmater_(FA)) | tira dor, encanto, hipnose, confusão e desmaio, por 1 turno por nível | 1 turno só: por nível seria a luta inteira e a seguinte | 101 para cada estado, mais as curas | não |
+| 6 | Curar mais vezes | Curar pelas Mãos 2 vezes por dia; 3 no 12 e 4 no 18. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/paladin/) | usos por dia: metade do nível mais o Carisma | C1; a cura aqui é por inteiro e não 1d6 a cada 2 níveis, então os usos crescem de 6 em 6 | 171, mais um uso por degrau | não |
+| 7 | Resistência de Ilmater | 1 vez por dia, dobra os pontos de vida de quem ele toca e dá +2 nas salvaguardas, por 1 rodada mais 1 por nível. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Endurance_of_Ilmater_(Priest_Spell)) | dobra os pontos de vida, os falsos se perdem primeiro; +2 nas salvaguardas | igual ao livro | 18 com o dobro, 33 a 37 | não |
+| 12 | A dor passa por ele | Imune a atordoamento. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Ilmater_(FA)) | no 12, um servo de Ilmater sente a dor no lugar dele | dor, no motor, é atordoamento | 101 do 45 | não |
+
+**Em aberto:**
+- Resistência de Ilmater: ver o que o motor faz quando o prazo acaba com a pessoa abaixo da vida falsa: não pode matar.
+
+**Ficou de fora:**
+- Lutar sem armadura (sacerdote de Ilmater): é regra do sacerdote, não dos paladinos da ordem.
+- Raio de Dor (5º círculo): paladino só chega ao 4º.
+- Baldur's Gate 3 não tem juramento de Ilmater; o da Devoção cura e protege, que é o que ele já faz.
+
+## Paladino de Mystra (`PL_MYSTRA`, paladino): proposta
+
+O paladino que enfrenta mago: resiste à magia, dissipa e lança as dele mais depressa.
+
+Paga com: As de todo paladino: leal e bom, dois pontos por arma no máximo.
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Curar pelas Mãos | Cura 2 pontos por nível, 1 vez por dia. | [jogo original](https://adnd2e.fandom.com/wiki/Laying_On_Hands_(CPaH)) | 2 pontos por nível, 1 vez por dia | igual ao livro | já existe | sim |
+| 1 | Poderes de paladino | Detectar e Destruir o Mal, Curar Doença, Proteção contra o Mal, aura de proteção, +2 nas salvaguardas, imune a doença; imune a medo e expulsa mortos-vivos no 3; magia de sacerdote no 6. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01464.htm) | os mesmos poderes, no livro com magia do 9 em diante | números do jogo original e do Icewind Dale | já existe | sim |
+| 1 | Filho da Trama | +2 nas salvaguardas contra feitiço, somados aos do paladino. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Mystra_(FA)) | +2 nas salvaguardas contra qualquer magia | C2 | 37 | não |
+| 5 | Dissipar Magia | 1 vez por dia, fora as magias. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Mystra_(FA)) | 1 vez por dia no 5 | igual ao livro | 171 com a magia que já existe | não |
+| 7 | Conjuração rápida | As magias dele saem 3 pontos mais rápidas; o mínimo é 1. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Mystra_(FA)) | no 7, tempo de conjuração 3 a menos, mínimo 1 | igual ao livro | 189, com +3 | não |
+| 15 | Imune a três feitiços | Escolhe três feitiços: não valem contra ele. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Mystra_(FA)) | no 15, imune a 3 magias à escolha | igual ao livro | 214 (menu) que aplica 206 | não |
+
+**Em aberto:**
+- Imune a três feitiços: a lista do menu: só feitiços de inimigo que o jogo usa mesmo, e fora os que servem para curar.
+
+**Ficou de fora:**
+- Andar no ar (2ª edição, 9): o motor não voa.
+- Quebra-feitiço dos Cavaleiros do Fogo Místico (Champions of Valor): só achado em resumo de fã, sem número nem nível.
+- Baldur's Gate 3 não tem juramento de Mystra nem de magia.
+
+## Paladino puro (`PALADIN`, paladino): proposta
+
+O paladino que mais vezes derruba um inimigo mau com um golpe só. Os kits trocam isso por uma especialidade.
+
+Paga com: Tem de ser leal e bom; se cair, perde os poderes (jogo original). Não passa de dois pontos em arma nenhuma (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Curar pelas Mãos | Cura 2 pontos por nível, 1 vez por dia. | [jogo original](https://adnd2e.fandom.com/wiki/Laying_On_Hands_(CPaH)) | 2 pontos por nível, 1 vez por dia | igual ao livro | já existe | sim |
+| 1 | Aura de proteção | Inimigo mau a até 3 metros tem -1 para acertar. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Aura_of_Protection_(CPaH)) | inimigos maus a 10 pés têm -1 no ataque | igual ao livro | já existe | sim |
+| 1 | Salvaguardas de paladino | +2 em todas as salvaguardas e imune a doença. | [AD&D 2ª edição](https://adnd2e.fandom.com/wiki/Saving-Throw_Bonus_(CPaH)) | +2 em todas desde o 1; imune a toda doença | igual ao livro | já existe | sim |
+| 3 | Coragem Divina | Imune a medo. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/paladin.html) | aura de coragem no 3 | C1 | já existe | sim |
+| 3 | Expulsar mortos-vivos | Expulsa como clérigo de 2 níveis a menos. | [AD&D 2ª edição](https://regalgoblins.com/2erules/PHB/DD01464.htm) | no 3, como clérigo 2 níveis abaixo | igual ao livro, lido no motor | já existe | sim |
+| 5 | Destruir o Mal | O golpe que já existe, 1 vez por dia no 1: 2 no 5, 3 no 10, 4 no 15, 5 no 20, 6 no 25 e 7 no 30. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/paladin.html) | 1 vez por dia no 1, 2 no 5, 3 no 10, 4 no 15, 5 no 20, e mais 1 a cada 5 depois | C1; o dano fica o do jogo | 171, mais um uso de cdiplse por degrau | parcial |
+| 11 | Golpe divino maior | Todo golpe corpo a corpo soma 1d8 de dano sagrado contra inimigos maus. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Paladin) | no 11, todo golpe corpo a corpo soma 1d8 radiante | C1; nenhuma no dado; só contra maus, como todo golpe sagrado neste jogo | 248 com 12, limitado a alinhamento mau | não |
+| 14 | Aura da fé | A arma dele fere quem só arma mágica fere, como se fosse +3. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/paladin/) | no 14, as armas dele e de quem está perto contam como boas contra resistências | C1; aqui a resistência é por encanto da arma, então vira encanto | 345, com +3 | não |
+| 20 | Campeão sagrado | Curar pelas Mãos e Destruir o Mal dão sempre o máximo. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/paladin/) | no 20, a cura das mãos e o dano canalizado são o máximo | C1 | troca dos dois poderes por outros de número fixo | não |
+
+**Em aberto:**
+- Golpe divino maior: os kits não recebem: é a paga por não ter especialidade.
+
+**Ficou de fora:**
+- Curar Doença mais vezes (2ª edição, 1 por semana a cada 5 níveis): no jogo já é 1 por dia, melhor que o livro.
+- Graça Divina (3.5): Carisma nas salvaguardas é a mesma ideia do +2 da 2ª edição.
+- Montaria: não há montaria no jogo.
+- Imunidade a maldição e licantropia (High-Level Campaigns, 27): a imunidade a doença do jogo já é inteira.
+
+## Patrulheiro (`RANGER`, patrulheiro): proposta
+
+O caçador que conhece a presa: duas armas, furtividade, magia de druida e o melhor acerto do grupo contra quem ele escolheu caçar.
+
+Paga com: Tem de ser bom (jogo original). Não passa de dois pontos em arma nenhuma (jogo original). Só se esconde sem armadura ou com couro, até o cravejado (jogo original e 2ª edição).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Inimigo predileto | +4 para acertar e no dano contra a raça escolhida na criação. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01466.htm) | escolhe um inimigo de espécie antes do 2º nível e nunca muda | números do jogo original | já existe | sim |
+| 1 | Encantar Animal | Encanta um animal. 1 vez por dia, mais 1 a cada 2 níveis. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01466.htm) | empatia com animais, que fica mais difícil de resistir com o nível | números do jogo original | já existe | sim |
+| 1 | Rastrear | Mostra na borda da tela para que lado há criaturas. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01601.htm) | segue rastros sem a penalidade que os outros têm | o jogo original não pede dado: nunca falha | já existe | sim |
+| 5 | Mais uma presa | Escolhe outro inimigo predileto no 5, no 10, no 15 e no 20, com os mesmos +4. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/ranger.html) | 1 inimigo no 1, 2 no 5, 3 no 10, 4 no 15 e 5 no 20 | C1; cada inimigo novo vale o +4 que o jogo já dá ao primeiro | 214 (menu) que aplica 178 e 179 da raça escolhida | não |
+| 8 | Magia de druida | Lança feitiços de druida até o 3º círculo. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01466.htm) | magias de sacerdote do 8 em diante | números do jogo original | já existe | sim |
+| 9 | Evasão | Sopro, bola de fogo e parecidos não lhe fazem dano quando passa na salvaguarda, em vez de metade. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/ranger.html) | evasão no 9, só com armadura leve ou nenhuma | C1 e C2 | 328, estado EVASION (252), o mesmo que o ladrão já usa | não |
+| 11 | Presa marcada | Marca um inimigo por 1 turno: a classe de armadura dele fica 2 pontos pior; 4 no 19. Uma presa por vez. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/ranger/) | no 11 marca uma presa e ganha +2 para acertá-la; no 19 o bônus vira +4 | C1; o motor não dá bônus contra uma pessoa só, então a presa é que perde armadura | 0 no alvo, com 321 para tirar a marca anterior | não |
+| 17 | Esconder-se à vista | Esconde-se mesmo com inimigo olhando. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/ranger.html) | no 17 esconde-se sendo observado, em terreno natural | C1 | o que o motor já faz pelo Dançarino das Sombras | não |
+| 20 | Mestre caçador | 1 vez por dia, o próximo golpe que ferir um inimigo predileto mata, salvo com salvaguarda contra morte com -3. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/ranger/) | no 20, um golpe contra inimigo predileto mata ou deixa inconsciente, com salvaguarda de Fortitude | C1 e C2 | 248 com 55 limitado à raça predileta | não |
+| 25 | Ódio antigo | O bônus contra todos os inimigos prediletos sobe 1; sobe mais 1 no 30. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/epicClasses.html) | depois do 20, o bônus de inimigo predileto sobe 1 a cada 5 níveis | C1 | 178 e 179 | não |
+
+**Em aberto:**
+- Mais uma presa: a descrição da raça do menu tem de ser a mesma lista da criação.
+- Evasão: o motor não desliga a evasão quando ele veste armadura pesada: ou se acha como, ou o texto diz que vale sempre.
+- Presa marcada: a perda vale para o grupo todo, e no livro só para ele: o juiz mede se passa do ponto.
+- Esconder-se à vista: não é efeito de magia: o motor parece decidir pelo kit; ler no executável antes de prometer.
+
+**Ficou de fora:**
+- Baldur's Gate 3, estilos de luta: ele já começa com o de duas armas.
+- Baldur's Gate 3, Passo na Mata (8): só vale contra terreno comum; todo terreno que prende neste jogo é mágico.
+- Companheiro animal (3.5, no 4): é o que separa o Mestre das Feras dele.
+- Seguidores, escrutínio e pergaminhos de sacerdote (High-Level Campaigns, 21 a 27): não há fortaleza nem uso no jogo.
+
+## Perseguidor (`STALKER`, patrulheiro): proposta
+
+O patrulheiro da cidade e da masmorra: some, abre a luta pelas costas, acha armadilha e resiste a quem mexe com a mente.
+
+Paga com: Não usa armadura mais pesada que couro cravejado (jogo original). Golpe pelas costas menor que o do ladrão (jogo original).
+
+| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
+|---|---|---|---|---|---|---|---|
+| 1 | Passo de sombra | +20 em Esconder-se nas Sombras e em Mover-se em Silêncio. | [jogo original](https://regalgoblins.com/2erules/) | Complete Ranger's Handbook, Stalker: +10% nas duas, com a chance inteira também na cidade e na masmorra | números do jogo original | já existe | sim |
+| 1 | Golpe pelas costas | Dano x2 até o 8, x3 até o 16 e x4 do 17 em diante. | [jogo original](https://regalgoblins.com/2erules/) | Complete Ranger's Handbook, Stalker: quem ele surpreende tem -3 no teste de surpresa | números do jogo original | já existe | sim |
+| 3 | Olho de rua | Acha armadilhas: 15 pontos no 3 e mais 10 por nível, até 95. Achando, também tenta desarmar. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/ranger/archetypes/paizo-ranger-archetypes/urban-ranger/) | no 3, o patrulheiro urbano acha e desarma armadilhas como um ladino | C1; os pontos seguem os que um ladrão poria por nível só nessa perícia, com a metade de atraso | 91, pelo mesmo caminho do sacerdote de Mask (componente 2130) | não |
+| 3 | Mortalha umbral | Fica invisível até atacar. 3 vezes por dia. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Gloom_Stalker) | no 3, some quando está na sombra; volta num descanso curto | C1 e C16 | 20 numa inata | não |
+| 3 | Emboscador | A arma dele é 1 ponto mais rápida. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Gloom_Stalker) | no 3, +3 de iniciativa | C1 e C4, arredondado para baixo | 190, com +1 | não |
+| 7 | Mente de ferro | +3 nas salvaguardas contra feitiço. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Gloom_Stalker) | no 7, proficiência nas salvaguardas de Sabedoria e Inteligência | C1 e C2; a proficiência no 7 vale +3 | 37, com +3 | não |
+| 11 | Rajada do perseguidor | Meio ataque a mais por rodada. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Gloom_Stalker) | no 11, quando erra um golpe, dá outro de graça | C1; quem erra 4 em 10 ganha 4 golpes a cada 10: meio ataque por rodada | 1, com +1/2 | não |
+| 12 | Magia do caçador | Três feitiços de mago: Aceleração, Absorção de Feitiço Menor e Proteção contra Projéteis Normais, 1 vez por dia cada. | [jogo original](https://regalgoblins.com/2erules/) | Complete Ranger's Handbook, Stalker: não tem magia de mago; é do jogo | números do jogo original | já existe | sim |
+| 17 | Truque da invisibilidade | Invisibilidade melhorada por 1 rodada por nível. 3 vezes por dia. | [Pathfinder](https://www.d20pfsrd.com/classes/core-classes/ranger/archetypes/paizo-ranger-archetypes/urban-ranger/) | no 17, invisibilidade maior em si mesmo, ação rápida, tantas vezes por dia quanto o modificador de Sabedoria | C1; o modificador vale 3, como na C6 | 20, melhorada, numa inata de velocidade 1 | não |
+
+**Em aberto:**
+- Olho de rua: o 2130 mediu que o motor zera a perícia de quem não é ladrão; vale a solução que ele achar.
+- Mortalha umbral: no livro só na sombra; o motor não testa a claridade numa magia.
+
+**Ficou de fora:**
+- Memória fotográfica (2ª edição, no 10): lembrar de coisas é do jogador, não do motor.
+- Interrogar (2ª edição): saber se alguém mente exigiria escrever de novo as conversas.
+- O bônus de dano do primeiro turno do Baldur's Gate 3: o golpe pelas costas já faz esse papel.
+
 ## Transmutador (`TRANSMUTER`, mago): proposta
 
 Mago que muda o corpo, o seu e o dos outros. O mais versátil: cresce em atributo e troca de resistência a cada dia.
@@ -571,4 +947,4 @@ Paga com: Nenhuma armadura acima de couro (jogo original; é também a regra do 
 
 ## Sem ficha ainda
 
-`BARD`, `BLADE`, `JESTER`, `SKALD`, `HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `MAGE`, `WILDMAGE`, `MONK`, `DARK_MOON`, `SUN_SOUL`, `PALADIN`, `BLACKGUARD`, `CAVALIER`, `INQUISITOR`, `PL_HELM`, `PL_ILMATER`, `PL_MYSTRA`, `UNDEAD_HUNTER`, `RANGER`, `FERALAN`, `STALKER`, `SHAMAN`, `SORCERER`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`
+`HELM`, `LATHANDER`, `OHBANE`, `OHILMATER`, `OHMASK`, `OHOGHMA`, `OHSELUNE`, `OHTEMPUS`, `OHTYR`, `TALOS`, `DRUID`, `MAGE`, `WILDMAGE`, `MONK`, `DARK_MOON`, `SUN_SOUL`, `SHAMAN`, `SORCERER`, `ASSASIN`, `BOUNTY_HUNTER`, `SHADOWDANCER`, `SWASHBUCKLER`

@@ -1,0 +1,33 @@
+// fim_de_jogo_no_vale.tph - no Icewind Dale o heroi morto encerra a partida e a gravacao por intervalo funciona, como no resto da saga (queda 20261229-015558-124088; telemetria, 29/12/2026)
+// O iwd1_eet poe no roteiro da campanha uma cancela (!Global("PARTY_IN_ICEWIND_DALE","GLOBAL",0) -> NoAction, sem Continue), para o que e de Baldur's Gate nao rodar no Vale. Ela ficou acima de blocos que sao do
+// jogo inteiro: Interval Saves (cdtweaks 3354) e Death Cam (cdtweaks 3300). Este diz ao motor, em toda area, que o protagonista pode morrer, e passa o fim de jogo para o roteiro: no Vale a partida seguia sem o heroi,
+// na troca de area o corpo ficava sem area, e a primeira conversa de roteiro com o Player1 fechava o jogo. Aqui a cancela desce para logo depois do Death Cam; os blocos entre os dois lugares sao so de mods, nenhum de enredo.
+// Sem a cancela ou sem o Death Cam abaixo dela: nada muda. Rodar duas vezes da no mesmo. Partida: provar_fim_de_jogo.py
+ACTION_FOR_EACH uv_s IN ~baldur~ ~baldur25~ ~bdbaldur~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_s%.bcs~ BEGIN
+    COPY_EXISTING ~%uv_s%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        SPRINT uv_re ~IF[%TAB%%WNL% ]+!Global("PARTY_IN_ICEWIND_DALE","GLOBAL",0)[%TAB%%WNL% ]+THEN[%TAB%%WNL% ]+RESPONSE #100[%TAB%%WNL% ]+NoAction()[%TAB%%WNL% ]+END[%WNL%]+~
+        SET uv_c = INDEX_BUFFER(~%uv_re%~)
+        SET uv_d = RINDEX_BUFFER(~SetGlobalTimer("CD_game_is_over","GLOBAL",~)
+        PATCH_IF uv_c >= 0 AND uv_d > uv_c BEGIN
+          SET uv_f = INDEX_BUFFER(~^END[%WNL%]+~ uv_d)
+          PATCH_IF uv_f < uv_d BEGIN PATCH_FAIL ~%uv_s%: nao achei o fim do bloco do Death Cam~ END
+          SPRINT uv_novo ~END
+
+IF
+  !Global("PARTY_IN_ICEWIND_DALE","GLOBAL",0)
+THEN
+  RESPONSE #100
+    NoAction()
+~
+          INSERT_BYTES uv_f STRING_LENGTH ~%uv_novo%~
+          WRITE_ASCIIE uv_f ~%uv_novo%~
+          READ_ASCII uv_c uv_velho (uv_f - uv_c)
+          SET uv_t = INDEX (~^END[%WNL%]+~ ~%uv_velho%~)
+          DELETE_BYTES uv_c (uv_t + 4)
+        END
+      END
+    BUT_ONLY
+  END
+END

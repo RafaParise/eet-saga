@@ -14,6 +14,7 @@ import json
 import re
 import subprocess
 import sys
+from multiprocessing import get_context
 from pathlib import Path
 
 RE_T = re.compile(r'(!?)([A-Za-z_][A-Za-z_0-9]*)\(((?:"[^"]*"|[^()"])*)\)')
@@ -148,6 +149,42 @@ def fechar(g, perfil, base, pasta):
     return faz, visto, fechadas
 
 
+_G = None
+
+
+def _fecha(perfil):
+    g, base, pasta = _G
+    return fechar(g, perfil, base, pasta)
+
+
+def do_roteiro(cond):
+    """a condicao do roteiro na lingua das conversas: #21 = Player1, e o alinhamento em numero vira a mascara dele (1 bom, 2 neutro, 3 mau no ultimo algarismo; 0 = so leal ou caotico)"""
+    def alinha(m):
+        n = int(m[1])
+        nome = {1: "GOOD", 2: "NEUTRAL", 3: "EVIL"}.get(n & 15)
+        return f"Alignment(Player1,{'' if n > 15 else 'MASK_'}{'GE' if n == 2 else ''}{nome})" if nome else "True()"
+    return re.sub(r"Alignment\(#21,(\d+)\)", alinha, cond).replace("(#21", "(Player1")
+
+
+def roteiros(pasta):
+    """[{roteiro, bloco, de, para, acoes, condicao}]: blocos que olham reputacao ou alinhamento do heroi e fazem, para um perfil, o que nenhum bloco do mesmo roteiro faz para o outro"""
+    r = subprocess.run(["rg", "-iN", "--no-filename", r" IF .*(Reputation(LT|GT)?|Alignment)\(#21,.* THEN ", str(pasta / "bcs.txt")], capture_output=True, text=True, errors="replace").stdout
+    por = collections.defaultdict(list)
+    for x in r.splitlines():
+        cab, _, resto = x.partition(" IF ")
+        cond, _, faz = resto.partition(" THEN ")
+        por[cab.split()[0].lower()].append((cab.split()[1], do_roteiro(cond), [re.sub(r"( 0)+(?=[\")])", "", f"{a[1]}({a[2]})") for a in RE_T.findall(faz)]))
+    out = []
+    for nome, bs in por.items():
+        tem = {n: {a for _, c, faz in bs if pode(c, p, {}) for a in faz} for n, p in PERFIS.items()}
+        for a, b in (("bom18", "mau1"), ("mau1", "bom18"), ("bom18", "mau10"), ("mau10", "bom18")):
+            for bloco, c, faz in bs:
+                so = [x for x in faz if x not in tem[b]]
+                if so and pode(c, PERFIS[a], {}):
+                    out.append({"roteiro": nome, "bloco": bloco, "de": a, "para": b, "acoes": so, "condicao": c})
+    return out
+
+
 def tipo(acao):
     n = acao.partition("(")[0].lower()
     return next((t for t, r in TIPOS if re.search(r, n)), "outra")
@@ -156,7 +193,10 @@ def tipo(acao):
 def portas(g, pasta):
     """[{de, para, conversa, tipo, acao, fala, resposta, texto}]: o que 'de' alcanca e 'para' nao, nos dois sentidos"""
     base = marcas(alcanca(g, ("", 0), {})[0] | {k: v for p in PERFIS.values() for k, v in alcanca(g, p, {})[0].items()})
-    al = {n: fechar(g, p, base, pasta) for n, p in PERFIS.items()}
+    global _G
+    _G = g, base, pasta
+    with get_context("fork").Pool(3) as fila:  # 3: o PC tambem roda partidas
+        al = dict(zip(PERFIS, fila.map(_fecha, PERFIS.values())))
     out = []
     for a, b in (("bom18", "mau1"), ("mau1", "bom18"), ("bom18", "mau10"), ("mau10", "bom18"), ("bom18", "bom1"), ("bom1", "bom18")):
         for (c, acao), (f, r) in al[a][0].items():
@@ -165,11 +205,52 @@ def portas(g, pasta):
     return out, al
 
 
+def ganho(acoes):
+    """(experiencia por pessoa, ouro, itens) de um texto de acoes. Experiencia da equipe vale um sexto por pessoa; AddXP2DA (tabela por dificuldade) nao entra"""
+    xp = sum(int(x) / 6 for x in re.findall(r"AddexperienceParty\((\d+)\)", acoes, re.I)) + max([int(x) for x in re.findall(r"AddXPObject\([^,()]*,(\d+)\)", acoes, re.I)] or [0])
+    ouro = sum(int(x) for x in re.findall(r"Give(?:PartyGold|GoldForce|PartyGoldGlobal)\((\d+)\)", acoes, re.I))
+    return round(xp), ouro, tuple(re.findall(r'GiveItem(?:Create)?\("([^"]+)"', acoes, re.I))
+
+
+def caminhos(g, k, visto=(), acoes=""):
+    """as acoes somadas de cada caminho da fala k ate o fim da conversa, sem passar duas vezes na mesma fala"""
+    for _, _, a, vai in g[k][2]:
+        if vai in g and vai not in visto and vai != k and len(visto) < 14:
+            yield from caminhos(g, vai, (*visto, k), acoes + " " + a)
+        else:
+            yield acoes + " " + a
+
+
+def escolhas(g, teto=4000):
+    """[{conversa, fala, bem, mal}]: falas de onde sai tanto um caminho que sobe a reputacao quanto um que a baixa, com o melhor ganho de cada lado. So a fala mais funda de cada conversa conta"""
+    sinal = collections.defaultdict(set)
+    for (c, _), v in g.items():
+        sinal[c] |= {x[0] for r in v[2] for x in re.findall(r"ReputationInc\((-?[1-4])\)", r[2])}
+    quais = {c for c, s in sinal.items() if "-" in s and s - {"-"}}
+    out = []
+    for k in g:
+        if k[0] not in quais:
+            continue
+        lados = {1: None, -1: None}
+        for i, a in enumerate(caminhos(g, k)):
+            if i > teto:
+                break
+            s = sum(int(x) for x in re.findall(r"ReputationInc\((-?\d+)\)", a))
+            if s:
+                lado, v = 1 if s > 0 else -1, ganho(a)
+                if lados[lado] is None or (v[0], v[1], len(v[2])) > (lados[lado][0], lados[lado][1], len(lados[lado][2])):
+                    lados[lado] = v
+        if lados[1] and lados[-1]:
+            out.append({"conversa": k[0], "fala": k[1], "bem": lados[1], "mal": lados[-1]})
+    tem = {(e["conversa"], e["fala"]) for e in out}
+    return [e for e in out if not any(r[3] in tem and r[3] != (e["conversa"], e["fala"]) for r in g[e["conversa"], e["fala"]][2])]
+
+
 MOTIVOS = Path(__file__).resolve().parent.parent / "docs/portas-do-mau-motivos.json"
 FECHA = [("bom18", "mau1"), ("bom18", "mau10"), ("bom18", "bom1")]
 
 
-def texto(ps, motivos):
+def texto(ps, motivos, es=()):
     """o documento"""
     def lado(sentidos):
         d = {}
@@ -188,6 +269,20 @@ def texto(ps, motivos):
     s += ["", f"## So o mau ou o mal-afamado: {len(abre)} conversas", "", "| Conversa | O que acontece | Fala |", "|---|---|---|"]
     for c in sorted(abre):
         s.append(f"| {c} | {resumo(abre[c])} | {next(iter(abre[c].values()))['texto'][:90].replace('|', '/')} |")
+    ditos = {}
+    for e in es:
+        ditos.setdefault((e["conversa"], e["bem"], e["mal"]), e)
+    dif = [e for e in ditos.values() if e["bem"] != e["mal"]]
+    s += ["", f"## Escolha boa contra escolha má na mesma conversa: {len(ditos)} pares, {len(dif)} com ganho diferente", "",
+          "O melhor caminho que sobe a reputação e o melhor que a baixa. Experiência por pessoa, equipe de 6; ouro e itens entregues na conversa. Não conta o que se saqueia de quem morre, nem o que o roteiro dá depois.", "",
+          "| Conversa | Bem: exp. | ouro | itens | Mal: exp. | ouro | itens |", "|---|---|---|---|---|---|---|"]
+    for e in sorted(dif, key=lambda e: e["mal"][0] - e["bem"][0]):
+        s.append(f"| {e['conversa']} f{e['fala']} | " + " | ".join(f"{x[0]} | {x[1]} | {', '.join(x[2])}" for x in (e["bem"], e["mal"])) + " |")
+    por = {}  # uma vez por conversa: a de maior ganho
+    for e in dif:
+        por[e["conversa"]] = max(por.get(e["conversa"], e), e, key=lambda e: e["bem"][0] + e["mal"][0])
+    soma = [sum(e[lado][i] for e in por.values()) for lado in ("bem", "mal") for i in (0, 1)]
+    s += ["", f"Soma, uma vez por conversa: bem {soma[0]} de experiência e {soma[1]} de ouro; mal {soma[2]} e {soma[3]}."]
     return "\n".join(s) + "\n"
 
 
@@ -212,12 +307,12 @@ def main(argv=None):
     for (a, b) in dict.fromkeys((p["de"], p["para"]) for p in ps):
         print(f"  {a} faz e {b} nao:", ", ".join(f"{t} {n}" for (x, y, t), n in c.most_common() if (x, y) == (a, b)))
     if o.json:
-        o.json.write_text(json.dumps({"portas": ps, "marcas_fechadas": {n: {k: sorted(v) for k, v in x[2].items()} for n, x in al.items()}}, ensure_ascii=False, indent=1), encoding="utf-8")
+        o.json.write_text(json.dumps({"portas": ps, "roteiros": roteiros(o.pasta), "marcas_fechadas": {n: {k: sorted(v) for k, v in x[2].items()} for n, x in al.items()}}, ensure_ascii=False, indent=1), encoding="utf-8")
     motivos = json.loads(o.motivos.read_text(encoding="utf-8"))
     if o.md:
         fim = "\n## Escrito a mao\n"
         velho = o.md.read_text(encoding="utf-8").partition(fim)[2] if o.md.exists() else ""
-        o.md.write_text(texto(ps, motivos) + fim + velho, encoding="utf-8")
+        o.md.write_text(texto(ps, motivos, escolhas(g)) + fim + velho, encoding="utf-8")
     falta = sorted({p["conversa"] for p in ps if (p["de"], p["para"]) in FECHA and p["tipo"] != "outra"} - motivos.keys())
     print("sem veredito:", ", ".join(falta) or "nenhuma")
     return 2 if not g else int(bool(falta))
