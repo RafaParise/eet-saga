@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P125: segunda arma fica atrás do corpo quando esta do outro lado; escudo, duas armas, arco e besta vistos em partida
 - 2290 parte 9: elementais do Ar e da Água e Djinn da equipe com o redemoinho, o engolfar e as resistências do livro; os do inimigo não mudam; 19 de 19 em partida
 - Leva 10c: menu das classes conta as três magias que o 2290 muda depois (Armadura, Detectar o Mal e a Invisibilidade), terreno predileto com 13 s, arremesso de perto vence sozinho fora da equipe, anéis de teste com motivo escrito
 - P125: arma guardada no corpo em paz e ao conjurar, na mão em luta (biblioteca gestos e gerador guardadas)

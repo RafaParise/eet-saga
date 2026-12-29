@@ -177,8 +177,8 @@ static void poe(char *a, struct antes *b, int desenhando) {
     int atras = comprimento(nova, d) > 0;
     *b = (struct antes){corpo, EM(char *, a + ARMA), EM(char *, a + ESCUDO), EM(char *, a + ELMO), COM_ARMA(a), COM_ELMO(a), ARMA_NA_FRENTE(a), .mexeu = 1};
     char *escudo = b->escudo, *outra = escudo ? desenho(a + ESCUDO_G1) : 0;
+    int atras2 = outra && comprimento(outra, d) > 0;
     if (outra) {
-        int atras2 = comprimento(outra, d) > 0;
         veste(&b->e, a + ESCUDO_G1, outra, atras2 ? d : 9 + d, q);
         escudo = a + ESCUDO_G1;
     } else if (!b->com_arma) escudo = 0; /* conjurando, o motor esconde o escudo */
@@ -187,12 +187,27 @@ static void poe(char *a, struct antes *b, int desenhando) {
     COM_ARMA(a) = COM_ELMO(a) = 1;
     EM(char *, a + ESCUDO) = escudo, EM(char *, a + ELMO) = elmo, EM(char *, a + ARMA) = f;
     if (!desenhando) return; /* para medir, a ordem nao importa, e a altura do corpo se le na figura do corpo */
-    if (d >= 3 && d <= 7) ARMA_NA_FRENTE(a) = !atras; /* o motor ja tem a ordem certa: arma, corpo, elmo, escudo; ou por ultimo */
-    else if (d < 3) {
-        if (atras && !PALETA_PROPRIA(a)) /* a ordem fixa e corpo, elmo, escudo, arma: as figuras trocam de lugar para a arma sair primeiro */
-            EM(char *, a + CORPO) = f, EM(char *, a + ELMO) = corpo, EM(char *, a + ESCUDO) = elmo, EM(char *, a + ARMA) = escudo;
-    } else if (!atras && !escudo) /* de costas a ordem e arma, corpo, escudo, elmo */
-        EM(char *, a + ESCUDO) = f, EM(char *, a + ARMA) = 0;
+    /* a ordem certa, de tras para a frente: o que fica atras do corpo, corpo, elmo, armas na frente e o escudo, que esta na mao e cobre a cintura */
+    char *l[5] = {0};
+    int n = 0;
+    if (atras) l[n++] = f;
+    if (atras2) l[n++] = escudo;
+    int c = n;
+    l[n++] = corpo;
+    if (d == 8 && escudo && !outra) l[n++] = escudo; /* de costas o motor poe o escudo antes do elmo */
+    if (elmo) l[n++] = elmo;
+    if (!atras) l[n++] = f;
+    if (escudo && !atras2 && (outra || d != 8)) l[n++] = escudo;
+    /* as vagas, na ordem em que o motor as desenha: de costas arma, corpo, escudo, elmo; no resto corpo, elmo, escudo, arma, e de lado a arma pode ser a primeira */
+    static const int COSTAS[4] = {ARMA, CORPO, ESCUDO, ELMO}, PRIMEIRO[4] = {ARMA, CORPO, ELMO, ESCUDO}, RESTO[4] = {CORPO, ELMO, ESCUDO, ARMA};
+    const int *vaga = d == 8 ? COSTAS : d >= 3 && c == 1 ? PRIMEIRO : RESTO;
+    int pula = vaga[0] == ARMA && c == 0 && n < 4; /* nada atras: o corpo fica na vaga dele e a primeira vai vazia */
+    if (PALETA_PROPRIA(a) && vaga[c + pula] != CORPO) { /* a cor propria e so da vaga do corpo: ele nao muda de lugar, e o que ficaria atras sai na frente */
+        for (int i = c; i > 0; i--) l[i] = l[i - 1];
+        l[0] = corpo, vaga = RESTO, pula = 0;
+    }
+    for (int i = 0; i < 4; i++) EM(char *, a + vaga[i]) = i < pula ? 0 : l[i - pula];
+    if (d >= 3 && d <= 7) ARMA_NA_FRENTE(a) = vaga == RESTO;
 }
 
 static void tira(char *a, struct antes *b) {

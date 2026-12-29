@@ -15,7 +15,10 @@ Lido no executável em 29/12/2026 (`ghidra-decompila PROJETO NOME SAIDA ENDERECO
 - `ferramentas/gestos.py conferir JOGO` (100% das armas dos corpos novos), `ferramentas/provar_gestos.py` (partida), `ferramentas/test_guardadas.py`.
 
 ## Falta no P125
-Corpos antigos do BG1 (`WP*`, `CGameAnimationTypeCharacterOld`: `Render` 0x401de0, outras posições na memória, duas figuras por parte); segunda arma e escudo em partida; escudo nas costas ao conjurar; foto de cada tipo de arma; o componente que instala.
+Corpos antigos do BG1 (`WP*`, `CGameAnimationTypeCharacterOld`: `Render` 0x401de0, outras posições na memória, duas figuras por parte); escudo nas costas ao conjurar (hoje ele some, como no motor original); outros corpos em partida; gravar e carregar; muitos personagens na tela; o componente que instala.
+
+Visto em partida em 29/12 (corpo baixo, `WQS`; folhas em `~/Jogos/_fotos-provas/p125/` d a g): longa com escudo grande, longa com curta, machado com escudo pequeno, alabarda, cajado, arco, besta, adaga, lança. O escudo fica na mão em paz.
+A lâmina do machado comum é branca e, no corpo baixo, parece um remendo da roupa: é ela. A ordem das quatro figuras é montada de uma vez em `poe()` (de trás para a frente): antes, a segunda arma saía sempre depois do corpo e cruzava o peito de lado.
 
 ## Desenho do P185 e do P186
 - Gancho em `UseItem`/`UseItemPoint`: o item em uso está em `sprite+0x4ad0` (nome em +0x10), a figura do corpo em `sprite+0x3c28`. Guardar item e tique de início; no desenho, trocar o corpo pelo quadro do gesto e pôr o objeto na vez da arma.

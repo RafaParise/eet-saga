@@ -18,6 +18,7 @@ import provar_golpes as g  # noqa: E402
 
 E, EU, p, pn, v = g.E, g.EU, g.p, g.pn, g.v
 ARMAS = {"sw1h04": "longa", "sw2h01": "duas maos", "blun04": "maca", "ax1h01": "machado", "halb01": "alabarda", "staf01": "cajado", "bow01": "arco", "dagg01": "adaga"}
+TIRO = {"bow01": "arow01", "xbow01": "bolt01"}
 X, Y = map(int, g.CAMPO.split("."))
 VE = E(f"MoveViewPoint([{g.CAMPO}],INSTANT)")
 LUTA = 8  # fotos da luta
@@ -30,10 +31,13 @@ def eu(acao):
 def fases():
     out = [(800, "uvLog('comeca')"), (900, E(f'ActionOverride(Player1,JumpToPoint([{X}.{Y + 400}]))')), (900, eu(f"JumpToPoint([{g.CAMPO}])") + VE)]
     for i, a in enumerate(ARMAS):
-        out += [(500, eu(f'GiveItemCreate("{a}",Myself,1,0,0)')), (700, eu(f'XEquipItem("{a}",Myself,SLOT_WEAPON,EQUIP)') + VE)]
+        if a in TIRO:  # sem flecha o motor nem mostra o arco na mao
+            out += [(400, eu(f'GiveItemCreate("{TIRO[a]}",Myself,20,0,0)')), (400, eu(f'XEquipItem("{TIRO[a]}",Myself,SLOT_AMMO,EQUIP)'))]
+        for x, lugar in zip(a.split("+"), ("SLOT_WEAPON", "SLOT_SHIELD")):
+            out += [(500, eu(f'GiveItemCreate("{x}",Myself,1,0,0)')), (700, eu(f'XEquipItem("{x}",Myself,{lugar},EQUIP)') + VE)]
         for d in range(8):
             out += [(500, eu(f"Face({2 * d})")), (450, f"uvLog('pose {i}_{d}.')")]
-    out += [(700, eu(f'XEquipItem("{a}",Myself,SLOT_WEAPON,EQUIP)')) for a in ("sw2h01",)]
+    out += [(700, eu(f'XEquipItem("{a}",Myself,SLOT_WEAPON,EQUIP)')) for a in ("sw2h01",) if a in ARMAS]
     out += [(300, eu(f"MoveToPoint([{X + 260}.{Y}])")), (1500, "uvLog('anda 0.')"), (900, eu(f"JumpToPoint([{g.CAMPO}])") + VE),
             (300, eu("Face(4)")), (300, eu("ForceSpell(Myself,WIZARD_HOLD_PERSON)")), (3000, "uvLog('conjura 0.')"), (900, eu("ClearActions()")),
             (900, E(f'ActionOverride(Player1,CreateCreature("uvmalva",[{X - 40}.{Y}],0))')), (300, eu("AttackReevaluate(NearestEnemyOf(Myself),3000)") + VE), (5000, "uvLog('luta 0.')"),
@@ -80,11 +84,12 @@ def main(argv=None):
     ap.add_argument("--equipe", type=Path)
     ap.add_argument("--corpo", type=lambda x: int(x, 0))
     ap.add_argument("--so-folha", action="store_true")
-    ap.add_argument("--armas", type=lambda x: x.split(","), help="so estas (codigos dos itens); a prova inteira leva uns 2 minutos")
+    ap.add_argument("--armas", type=lambda x: x.split(","), help="so estas (codigos dos itens; ARMA+ESCUDO ou ARMA+ARMA poe a segunda na outra mao); tres por vez, 80 s. Andar, conjurar e lutar sao com a ultima")
     a = ap.parse_args(argv)
     if a.armas:
-        for k in [k for k in ARMAS if k not in a.armas]:
-            del ARMAS[k]
+        velhas = dict(ARMAS)
+        ARMAS.clear()
+        ARMAS.update({k: " + ".join(velhas.get(x, x) for x in k.split("+")) for k in a.armas})
     a.copia = a.copia.resolve()
     a.destino.mkdir(parents=True, exist_ok=True)
     if not a.so_folha:
