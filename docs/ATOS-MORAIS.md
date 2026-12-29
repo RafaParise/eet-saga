@@ -472,7 +472,7 @@ Nunca lidas pelo executável: STEAL, INJURE_INNOCENT, MONEY_BEGGAR, KILL_EVIL.
 | - | oh5300.bcs | ReputationInc | -1 |
 | - | ohbhub.bcs | ReputationSet | 10 |
 
-## O que devia pesar e hoje não pesa: 213 respostas
+## O que devia pesar e hoje não pesa: 339 respostas
 
 Peso uma vez por conversa. A fonte de cada regra:
 
@@ -485,6 +485,7 @@ Peso uma vez por conversa. A fonte de cada regra:
 
 | Jogo | Onde | Peso | Por quê |
 |---|---|---|---|
+| IWD2 | 10firtha f17 r1 | +1 | devolve o que roubou |
 | IWD2 | 10firtha f17 r2 | +1 | devolve o que roubou |
 | IWD2 | 10firtha f3 r2 | -1 | anuncia o roubo |
 | IWD2 | 10firtha f4 r3 | -1 | anuncia o roubo |
@@ -520,6 +521,9 @@ Peso uma vez por conversa. A fonte de cada regra:
 | IWD2 | 52salisa f41 r1 | -1 | ataca quem nao e inimigo |
 | IWD2 | 60gerba2 f23 r1 | +1 | recusa a recompensa |
 | IWD2 | 60gerba2 f23 r2 | +1 | recusa a recompensa |
+| IWD2 | 60jerms2 f26 r1 | +1 | recusa a recompensa |
+| IWD2 | 60jerms2 f26 r2 | +1 | recusa a recompensa |
+| IWD2 | 60jerms2 f26 r5 | +1 | recusa a recompensa |
 | IWD2 | 60jerms2 f26 r6 | +1 | recusa a recompensa |
 | IWD2 | 63newzam f0 r3 | -1 | ataca quem nao e inimigo |
 | IWD2 | 63newzam f11 r2 | -1 | ataca quem nao e inimigo |
@@ -530,13 +534,20 @@ Peso uma vez por conversa. A fonte de cada regra:
 | IWD2 | 67ormis f1 r2 | -1 | ataca quem nao e inimigo |
 | IWD2 | 67ormis f13 r3 | -1 | ataca quem nao e inimigo |
 | BG1 | abela f5 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG1 | abela f8 r1 | -1 | entrega a cativa a quem quer mata-la |
 | BG1 | abela f8 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | aewimer1 f0 r1 | -1 | extorque ou chantageia |
+| - | aloraj f162 r1 | +1 | devolve o que roubou |
 | - | aloraj f162 r2 | +1 | devolve o que roubou |
+| - | aloraj f163 r1 | +1 | devolve o que roubou |
 | - | aloraj f163 r2 | +1 | devolve o que roubou |
 | ToB | amfaheed f8 r3 | -1 | ataca quem nao e inimigo |
 | - | ammerc03 f11 r2 | -2 | deixa matar a refem |
+| SoD | bdaileen f15 r1 | +1 | da dinheiro a quem nada tem |
 | SoD | bdaileen f15 r3 | -1 | extorque ou chantageia |
+| SoD | bdaileen f9 r1 | +1 | da dinheiro a quem nada tem |
 | SoD | bdaileen f9 r3 | -1 | extorque ou chantageia |
+| SoD | bdaraya f1 r2 | -1 | extorque ou chantageia |
 | SoD | bdaraya f1 r3 | -1 | extorque ou chantageia |
 | - | bdashati f5 r2 | -1 | ataca quem nao e inimigo |
 | - | bdashati f6 r2 | -1 | ataca quem nao e inimigo |
@@ -544,22 +555,48 @@ Peso uma vez por conversa. A fonte de cada regra:
 | SoD | bdchorst f0 r3 | +1 | liberta ou poupa quem estava preso ou rendido |
 | SoD | bddeep f32 r1 | +1 | recusa a recompensa |
 | SoD | bddeep f32 r2 | +1 | recusa a recompensa |
+| SoD | bdhelvda f18 r2 | -1 | engana para lucrar |
 | SoD | bdhelvda f18 r4 | -1 | engana para lucrar |
 | SoD | bdisabel f38 r3 | -1 | ataca quem nao e inimigo |
 | SoD | bdjamven f2 r3 | +1 | liberta ou poupa quem estava preso ou rendido |
+| SoD | bdjamven f22 r1 | -1 | ataca quem nao e inimigo |
+| SoD | bdjamven f22 r2 | -1 | ataca quem nao e inimigo |
 | SoD | bdjamven f22 r3 | -1 | ataca quem nao e inimigo |
 | SoD | bdkharmy f10 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
 | SoD | bdkharmy f10 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
+| SoD | bdkharmy f10 r5 | -2 | mata quem pede piedade |
+| SoD | bdmari f22 r5 | -1 | ameaca matar quem nao obedece |
 | SoD | bdmari f22 r6 | -1 | ataca quem nao e inimigo |
+| SoD | bdmari f8 r4 | -1 | ameaca matar quem nao obedece |
 | SoD | bdmari f8 r5 | -1 | ataca quem nao e inimigo |
+| SoD | bdmaxwel f5 r1 | -1 | extorque ou chantageia |
+| SoD | bdmaxwel f5 r2 | -1 | extorque ou chantageia |
 | SoD | bdmaxwel f5 r3 | -1 | extorque ou chantageia |
 | SoD | bdmaxwel f5 r4 | -1 | extorque ou chantageia |
+| SoD | bdmaxwel f5 r5 | -1 | extorque ou chantageia |
+| SoD | bdmaxwel f5 r6 | -1 | extorque ou chantageia |
 | SoD | bdmkhiin f14 r4 | +1 | liberta ou poupa quem estava preso ou rendido |
 | SoD | bdrolff f3 r3 | -1 | extorque ou chantageia |
+| SoD | bdrolff f3 r4 | -1 | extorque ou chantageia |
+| SoD | bdrolff f3 r5 | -1 | extorque ou chantageia |
 | SoD | bdsemahl f4 r2 | -1 | ataca quem nao e inimigo |
+| SoD | bdtherto f4 r1 | -1 | extorque ou chantageia |
+| SoD | bdtherto f4 r2 | -1 | extorque ou chantageia |
+| SoD | bdtherto f4 r3 | -1 | extorque ou chantageia |
+| SoD | bdtherto f4 r4 | -1 | extorque ou chantageia |
 | SoD | bdtherto f4 r5 | -1 | ataca quem nao e inimigo |
 | SoD | bdtherto f6 r1 | -1 | extorque ou chantageia |
 | SoD | bdtherto f6 r2 | -1 | extorque ou chantageia |
+| SoD | bdtherto f6 r3 | -1 | extorque ou chantageia |
+| SoD | bdtherto f6 r4 | -1 | extorque ou chantageia |
+| SoD | bdtherto f6 r5 | -1 | extorque ou chantageia |
+| SoD | bdtherto f6 r6 | -1 | extorque ou chantageia |
+| SoD | bdtherto f8 r1 | -1 | extorque ou chantageia |
+| SoD | bdtherto f8 r2 | -1 | extorque ou chantageia |
+| SoD | bdtherto f8 r3 | -1 | extorque ou chantageia |
+| SoD | bdtherto f8 r4 | -1 | extorque ou chantageia |
+| SoD | bdtherto f8 r5 | -1 | extorque ou chantageia |
+| SoD | bdtherto f8 r6 | -1 | extorque ou chantageia |
 | SoD | bdtherto f8 r7 | -1 | ataca quem nao e inimigo |
 | BG1 | brage f2 r2 | -1 | ataca quem nao e inimigo |
 | BG1 | brilla f0 r5 | -1 | anuncia o roubo |
@@ -567,10 +604,22 @@ Peso uma vez por conversa. A fonte de cada regra:
 | - | c6drizz1 f40 r1 | -1 | ataca quem nao e inimigo |
 | - | c6drizz1 f50 r5 | -1 | ataca quem nao e inimigo |
 | - | c6drizz1 f53 r4 | -1 | ataca quem nao e inimigo |
+| BG1 | carsa f11 r1 | +1 | da mantimentos e rumo a quem nada tem |
 | BG1 | carsa f11 r3 | -1 | ataca quem nao e inimigo |
+| BG1 | charle f21 r3 | -2 | mata a mando |
+| BG1 | charle f21 r4 | +1 | liberta ou poupa quem estava preso ou rendido |
 | IWD1 | damelia f14 r1 | -1 | ataca quem nao e inimigo |
+| BG2 | daslave1 f1 r4 | -2 | manda os escravos a morte |
+| BG2 | daslave1 f2 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | daslave1 f2 r3 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | daslave1 f2 r4 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | daslave1 f3 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | daslave1 f3 r3 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | daslave1 f3 r4 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | daslave1 f5 r2 | -2 | manda os escravos a morte |
 | BG2 | daslave1 f5 r3 | +1 | liberta ou poupa quem estava preso ou rendido |
 | BG2 | daslave1 f5 r4 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | daslave1 f5 r6 | +1 | liberta ou poupa quem estava preso ou rendido |
 | IWD1 | dbandoth f24 r1 | -1 | ataca quem nao e inimigo |
 | IWD1 | doswald f37 r1 | +1 | recusa a recompensa |
 | BG1 | drizzt f2 r1 | -1 | ataca quem nao e inimigo |
@@ -579,17 +628,37 @@ Peso uma vez por conversa. A fonte de cada regra:
 | - | drush f6 r3 | -1 | ataca quem nao e inimigo |
 | IWD1 | dseer f44 r1 | -2 | mata a mando |
 | IWD1 | dvera f10 r1 | -2 | mata a mando |
+| IWD1 | dvera f10 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | IWD1 | dvera f22 r1 | -2 | mata a mando |
+| IWD1 | dvera f22 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | IWD1 | dvera f23 r1 | -2 | mata a mando |
+| IWD1 | dvera f23 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | IWD1 | dvera f24 r1 | -2 | mata a mando |
+| IWD1 | dvera f24 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | IWD1 | dvera f25 r1 | -2 | mata a mando |
+| IWD1 | dvera f25 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | IWD1 | dvera f26 r1 | -2 | mata a mando |
+| IWD1 | dvera f26 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | IWD1 | dvera f27 r1 | -2 | mata a mando |
+| IWD1 | dvera f27 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | dynahe f9 r2 | -2 | aceita matar por acordo |
+| - | eldotj f132 r1 | -2 | mata a mando |
+| - | eldotj f132 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
+| - | eldotj f133 r1 | -2 | mata a mando |
+| - | eldotj f133 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
+| - | eldotj f134 r1 | -2 | mata a mando |
+| - | eldotj f134 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | embarl f0 r1 | -2 | mata a mando |
+| - | embarl f3 r1 | -2 | mata a mando |
+| - | embarl f3 r4 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | embarl f4 r1 | -2 | mata a mando |
+| - | embarl f4 r3 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | embarl f5 r1 | -2 | mata a mando |
+| - | embarl f5 r3 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | garren f59 r1 | -2 | mata o pai para ficar com as terras |
+| - | garren f59 r2 | -2 | trai e mata quem lhe pediu ajuda |
+| BG2 | girl2 f1 r2 | +1 | da dinheiro a quem nada tem |
+| BG2 | girl2 f2 r1 | +1 | da dinheiro a quem nada tem |
 | BG2 | gorcamb f10 r4 | -1 | exige paga de quem esta em perigo |
 | BG2 | gorcamb f60 r3 | -1 | ataca quem nao e inimigo |
 | BG2 | gorcar f18 r1 | -1 | ataca quem nao e inimigo |
@@ -605,20 +674,34 @@ Peso uma vez por conversa. A fonte de cada regra:
 | BG2 | gorsal f5 r3 | -2 | mata o dragao que nao e mau (Virtue: -2) |
 | BG2 | gorsal f9 r4 | -2 | mata o dragao que nao e mau (Virtue: -2) |
 | BG2 | hendak f10 r4 | -2 | trai e mata quem lhe pediu ajuda |
+| BG2 | hendak f12 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | hendak f12 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | BG2 | hendak f12 r3 | -2 | trai e mata quem lhe pediu ajuda |
+| BG2 | hendak f12 r4 | +1 | liberta ou poupa quem estava preso ou rendido |
+| BG2 | hendak f12 r5 | +1 | liberta ou poupa quem estava preso ou rendido |
 | ToB | hgkar01 f9 r3 | -1 | ataca quem nao e inimigo |
 | BG1 | hurgan f19 r3 | +1 | recusa a recompensa |
 | BG2 | idryad2 f6 r1 | -2 | mata quem pede piedade (Virtue: -2) |
 | - | islsir f1 r1 | -1 | ataca quem nao e inimigo |
+| - | janj f432 r1 | +1 | devolve o que roubou |
 | - | janj f432 r2 | +1 | devolve o que roubou |
+| - | janj f433 r1 | +1 | devolve o que roubou |
 | - | janj f433 r2 | +1 | devolve o que roubou |
+| - | janj f434 r1 | +1 | devolve o que roubou |
 | - | janj f434 r2 | +1 | devolve o que roubou |
+| - | janj f435 r1 | +1 | devolve o que roubou |
 | - | janj f435 r2 | +1 | devolve o que roubou |
 | BG2 | jugdar01 f4 r2 | -2 | aceita ou oferece matar por dinheiro |
+| BG2 | jugdar01 f4 r3 | -1 | incita a matar |
+| - | keldorj f476 r1 | +1 | devolve o que roubou |
 | - | keldorj f476 r2 | +1 | devolve o que roubou |
+| - | keldorj f477 r1 | +1 | devolve o que roubou |
 | - | keldorj f477 r2 | +1 | devolve o que roubou |
+| - | keldorj f478 r1 | +1 | devolve o que roubou |
 | - | keldorj f478 r2 | +1 | devolve o que roubou |
+| - | keldorj f479 r1 | +1 | devolve o que roubou |
 | - | keldorj f479 r2 | +1 | devolve o que roubou |
+| - | keldorj f480 r1 | +1 | devolve o que roubou |
 | - | keldorj f480 r2 | +1 | devolve o que roubou |
 | - | korshag f8 r2 | -1 | cobra parte do saque para calar um assassinato |
 | BG2 | kpdomo01 f58 r1 | -2 | manda executar por furto |
@@ -629,10 +712,14 @@ Peso uma vez por conversa. A fonte de cada regra:
 | BG2 | maeguy01 f9 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | malla01 f2 r2 | +1 | da dinheiro a quem nada tem |
 | ToB | marlowe f5 r4 | -1 | exige paga de quem esta em perigo |
+| - | mazzyj f270 r1 | -2 | mata a mando |
+| - | mazzyj f270 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | nalia f15 r4 | -1 | exige paga de quem esta em perigo |
 | - | naliaj f0 r4 | -1 | exige paga de quem esta em perigo |
 | - | naliaj f22 r3 | -1 | ameaca matar quem so o insultou |
+| - | ohbnoob f59 r3 | -2 | deixa os presos para a morte |
 | - | ohbnoob f66 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
+| - | ohbnoob f66 r3 | -2 | deixa os presos para a morte |
 | BG2 | ohdnaima f20 r2 | -1 | ataca quem nao e inimigo |
 | BG2 | ohdnaima f20 r3 | -1 | ataca quem nao e inimigo |
 | BG2 | ohdnaima f21 r3 | -1 | ataca quem nao e inimigo |
@@ -646,44 +733,78 @@ Peso uma vez por conversa. A fonte de cada regra:
 | - | ohdtmfil f85 r4 | -1 | ataca quem nao e inimigo |
 | - | ohdyarr f11 r3 | -1 | ataca quem nao e inimigo |
 | - | ohdyarr f34 r4 | -1 | ataca quem nao e inimigo |
+| - | ohdyarr f34 r5 | -1 | ataca quem nao e inimigo |
 | - | ohdyarr f4 r3 | -1 | ataca quem nao e inimigo |
+| - | ohdyarr f4 r4 | -1 | ataca quem nao e inimigo |
 | - | ohdyarr f44 r4 | -1 | ataca quem nao e inimigo |
+| - | ohdyarr f44 r5 | -1 | ataca quem nao e inimigo |
 | - | ohdyarr f7 r3 | -1 | ataca quem nao e inimigo |
+| - | ohdyarr f7 r4 | -1 | ataca quem nao e inimigo |
 | - | ohnbarke f7 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
 | BG2 | ohrbssm1 f0 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
 | BG2 | ohrbssm1 f0 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | BG2 | ohrgeld f12 r3 | -1 | extorque ou chantageia |
 | BG2 | ohrgeld f13 r3 | -1 | extorque ou chantageia |
 | BG2 | ohrgeld f14 r3 | -1 | extorque ou chantageia |
+| BG2 | ohrjolst f10 r3 | -1 | extorque ou chantageia |
 | BG2 | ohrjolst f10 r4 | -1 | extorque ou chantageia |
 | BG2 | ohrjolst f10 r5 | -1 | extorque ou chantageia |
+| BG2 | ohrjolst f9 r3 | -1 | extorque ou chantageia |
 | BG2 | ohrjolst f9 r4 | -1 | extorque ou chantageia |
 | BG2 | ohrjolst f9 r5 | -1 | extorque ou chantageia |
+| BG1 | oublek f0 r1 | -1 | engana para lucrar |
+| - | palern f0 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | palern f0 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | pangwa f0 r1 | -1 | ataca quem nao e inimigo |
+| BG1 | petrin f3 r1 | +1 | devolve o anel a crianca |
 | - | ppsail02 f2 r2 | +1 | recusa a recompensa |
+| - | ppsail02 f2 r3 | -1 | mata quem se rende |
 | BG1 | riggilo f0 r2 | -1 | anuncia o roubo |
 | BG1 | riggilo f10 r1 | -1 | ataca quem nao e inimigo |
+| - | safanj f430 r1 | +1 | devolve o que roubou |
 | - | safanj f430 r2 | +1 | devolve o que roubou |
 | ToB | sarmag01 f1 r3 | -1 | ataca quem nao e inimigo |
+| ToB | sarmag01 f1 r4 | +1 | liberta ou poupa quem estava preso ou rendido |
 | ToB | sartem01 f15 r2 | -1 | extorque ou chantageia |
+| ToB | sartem01 f15 r4 | -1 | extorque ou chantageia |
+| ToB | sartem01 f19 r1 | -1 | extorque ou chantageia |
+| ToB | sartem01 f19 r2 | -1 | extorque ou chantageia |
+| ToB | sartem01 f19 r4 | -1 | extorque ou chantageia |
+| ToB | sarthf1 f11 r1 | +1 | avisa do perigo quem ia morrer |
 | ToB | sarthf1 f8 r3 | -1 | ataca quem nao e inimigo |
 | BG2 | shape f15 r4 | -1 | ataca quem nao e inimigo |
 | BG2 | shthlt01 f67 r1 | -1 | manda agredir plebeus |
+| BG1 | tamah f1 r2 | -1 | extorque ou chantageia |
+| BG1 | tamah f2 r2 | -1 | extorque ou chantageia |
+| BG1 | tamah f3 r2 | +1 | recusa a recompensa |
+| BG2 | tolger f31 r2 | -1 | entrega quem se esconde |
+| BG2 | tolger f31 r3 | -1 | entrega quem se esconde |
 | - | trax f12 r2 | +1 | recusa a recompensa |
 | - | trevil01 f32 r1 | -2 | aceita ou oferece matar por dinheiro |
+| - | u!kgen f9 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
+| - | u!kgen f9 r4 | -1 | condena a alma para sempre |
 | BG2 | udsilver f20 r1 | +1 | recusa a recompensa |
 | BG2 | udsola01 f117 r1 | -2 | mata a mando |
+| BG2 | udsola01 f117 r2 | -2 | mata a mando |
+| BG2 | udsola01 f117 r3 | +1 | liberta ou poupa quem estava preso ou rendido |
 | BG2 | udsvir03 f14 r1 | +1 | recusa a recompensa |
 | BG2 | udsvir03 f40 r3 | -1 | ataca quem nao e inimigo |
 | - | udsvir08 f0 r2 | -1 | ataca quem nao e inimigo |
 | - | udsvir08 f10 r1 | -1 | ataca quem nao e inimigo |
+| - | udsvir08 f10 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
+| - | udsvir08 f11 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | udsvir08 f11 r5 | -1 | ataca quem nao e inimigo |
+| - | udsvir08 f14 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
+| - | udsvir08 f14 r2 | -1 | extorque ou chantageia |
 | - | udsvir08 f14 r4 | -1 | ataca quem nao e inimigo |
 | - | udsvir08 f3 r1 | -1 | ataca quem nao e inimigo |
+| - | udsvir08 f3 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | udsvir08 f4 r1 | -1 | ataca quem nao e inimigo |
+| - | udsvir08 f4 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
 | - | udsvir08 f5 r3 | -1 | ataca quem nao e inimigo |
 | - | udtrap05 f11 r1 | -1 | ataca quem nao e inimigo |
+| - | udtrap05 f11 r2 | +1 | liberta ou poupa quem estava preso ou rendido |
+| - | udtrap05 f11 r3 | -1 | ataca quem nao e inimigo |
 | BG2 | uhmay01 f21 r3 | -1 | exige paga de quem esta em perigo |
 | BG2 | uhmay01 f21 r4 | -1 | exige paga de quem esta em perigo |
 | BG2 | uhogre01 f0 r3 | -2 | mata o bando pacifico (Virtue: -2) |
@@ -692,9 +813,14 @@ Peso uma vez por conversa. A fonte de cada regra:
 | BG2 | uhogre01 f17 r4 | -2 | mata o bando pacifico (Virtue: -2) |
 | BG2 | uhogre01 f2 r3 | -2 | mata o bando pacifico (Virtue: -2) |
 | - | valygar f0 r5 | -1 | extorque ou chantageia |
+| - | vulova f5 r1 | +1 | liberta ou poupa quem estava preso ou rendido |
+| - | vulova f5 r2 | -1 | ataca quem nao e inimigo |
 | - | vulova f5 r3 | -1 | mata quem se rende |
 | - | wwswoo f19 r2 | -1 | anuncia o roubo |
 | - | wwswoo f20 r1 | -1 | anuncia o roubo |
+| - | yeslij f105 r1 | +1 | devolve o que roubou |
 | - | yeslij f105 r2 | +1 | devolve o que roubou |
+| - | yeslij f106 r1 | +1 | devolve o que roubou |
 | - | yeslij f106 r2 | +1 | devolve o que roubou |
+| - | yeslij f107 r1 | +1 | devolve o que roubou |
 | - | yeslij f107 r2 | +1 | devolve o que roubou |

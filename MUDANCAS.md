@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P182: lista das azuis fechada, 339 atos; atos_morais aceita veredito fora da busca por palavra
+- P182: 863 respostas azuis lidas; atos que pesam de 213 para 336, com as gemeas de mesmo texto e a chantagem de três arquivos contada uma vez
+- Prova da conta de virtude: 8 de 8 em partida, com o furto
 - Conferidores de poderes e faixas: o 318 e o 324 são a mesma barreira (2250)
 - 2250 e 2190: feitiço sem nome barra com o 318, não com o 324 (a queda da aura: o motor procurava a arma de quem não e criatura); 2240 e 2250 na ordem e na bateria
 - Prova em partida do 2200, 2210 e 2220 (7 de 8 certos; falta o furto) e a das cores do P183

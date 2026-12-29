@@ -34,15 +34,16 @@ NA_HORA = {23, 150, 163}  # agem quando chegam e nao ficam na ficha, mesmo com p
 COM_DADO = {12, 17, 18, 67, 127, 331}  # nos outros os dois numeros do dado sao a faixa de nivel de quem recebe
 SORTEIA = {129}  # o jogo grava na ficha o que o dado deu
 HOSTIS = {12, 13, 24, 38, 39, 40, 45, 74, 78, 109, 128, 175, 185}  # caiu no aliado: a prova lanca no inimigo
+SEM_GOLPE = ("nenhum golpe acertou", "nao aconteceu")
 SEM_LEITURA = {2, 9, 337, 58, 77, 79, 146, 164, 171, 172, 212, 214, 220, 221, 242, 261, 321, 112, 141, 174, 139, 142, 169, 240, 50, 61, 215, 48, 47, 32, 224, 230, 229, 177, 124}
 ANTES = {("DWARVEN_DEFENDER", "Defesa renovada"): ("Defesa sem medo", 81)}  # poder que so vale com outro ligado: (qual, o estado que ele poe)
 Efeito = collections.namedtuple("Efeito", "quem op p1 p2 dur fonte quando dado res", defaults=("",))  # quando: ja, golpe, aura, gatilho, revide; dur None = para sempre, 0 = na hora
 Pessoa = collections.namedtuple("Pessoa", "nivel geral mau aliado estados classe vida bits", defaults=(2, 300, 0))
 
 
-def pessoas(nivel, estados=(), morto=False, fraco=False, nivel_c=None, sumido=False):
+def pessoas(nivel, estados=(), morto=False, fraco=False, nivel_c=None, sumido=False, bom=False):
     amigo = lambda n, e=(): Pessoa(n, 1, False, True, frozenset(e))  # noqa: E731
-    mau = Pessoa(nivel_c or NIVEL_C, 4 if morto else 1, True, False, frozenset(), vida=FRACO if fraco else VIDA, bits=16 if sumido else 0)
+    mau = Pessoa(nivel_c or NIVEL_C, 4 if morto else 1, not bom, False, frozenset(), vida=FRACO if fraco else VIDA, bits=16 if sumido else 0)
     return {"a": amigo(nivel, estados), "b": amigo(NIVEL_C), "c": mau, "d": amigo(NIVEL_C), "e": mau}
 
 
@@ -56,7 +57,7 @@ class Jogo:
     def __init__(self, l):
         self.l = l
         self.prot = [x.split() for x in l.ler("splprot", "2da").decode("latin1").splitlines()[3:] if x.split()]
-        self.pro, self.leu_vida = {}, False
+        self.pro, self.leu_vida, self.leu_tendencia = {}, False, False
         for w in (x.split() for x in l.ler("projectl", "ids").decode("latin1").splitlines()):
             if len(w) == 2:
                 try:
@@ -79,7 +80,9 @@ class Jogo:
         if stat == 0x112:
             return RELACAO[rel](int(valor in p.estados), 1) if rel == 1 else valor not in p.estados if rel == 5 else None
         if stat == 0x110:
-            return {(3, 7): p.mau, (3, 11): not p.mau}.get((valor, rel))
+            self.leu_tendencia = True
+            tem = 0x33 if p.mau else 0x11  # 7 = todos os bits, 8 = algum, 9 = nenhum, 11 = nem todos (33_ALIGNMENTBITS=GOOD e 2, 9)
+            return {7: tem & valor == valor, 8: bool(tem & valor), 9: not tem & valor, 11: tem & valor != valor}.get(rel)
         if stat == 0x111:
             return bool(p.bits & valor) if rel == 8 else None
         self.leu_vida |= stat == 0
@@ -313,6 +316,8 @@ def julgar(caso, saves):
     tem = [{q: efeitos(f) for q, f in g.items() if f} for _, g in saves]
     # nenhum golpe chegou ao inimigo (29/12: o ladrao passou os quatro saves invisivel, sem atacar): o que so vem com o golpe fica sem prova
     sem_golpe = all(f is not None for f in (saves[0][1].get("c"), saves[-1][1].get("c"))) and min(vida(g["c"]) for _, g in saves if g.get("c")) >= vida(saves[0][1]["c"])
+    # o golpe pelas costas que se gasta e ainda esta em quem lanca: o primeiro errou, a invisibilidade acabou e os outros foram golpes comuns (Matar, 29/12)
+    errou_costas = bool(caso.get("gasta_costas") and any(x[0] == 340 and x[5].startswith(familia) for x in tem[-1].get("a", ())))
     dano, cura, morre = collections.defaultdict(lambda: [0, 0]), collections.defaultdict(lambda: [0, 0]), set()
     for e in quer:
         if e.op == 13:
@@ -332,6 +337,8 @@ def julgar(caso, saves):
             f = (saves[0] if e.quando == "ja" else saves[-1])[1].get(e.quem)
             if f is None or vida(f) <= 0 or struct.unpack_from("<I", f, 0x20)[0] & 0x800:
                 certos += 1
+            elif e.quando == "golpe" and (errou_costas or sem_golpe):
+                falta.append(f"{e.quem} devia morrer: o golpe nao aconteceu")
             else:
                 erros.append(f"{e.quem} devia morrer e tem {vida(f)} de vida")
             continue
@@ -377,6 +384,9 @@ def julgar(caso, saves):
         if (e.quem, e.quando) in morre:
             continue
         achados = [x for g in olha for x in g.get(e.quem, ()) if x[0] == e.op and x[5] == e.fonte]
+        if not achados and e.quando == "golpe" and errou_costas:
+            falta.append(f"{e.quem}: efeito {e.op} de {e.fonte}: o golpe pelas costas nao aconteceu")
+            continue
         if not achados and e.quando == "golpe" and sem_golpe:
             falta.append(f"{e.quem}: efeito {e.op} de {e.fonte}: nenhum golpe acertou")
             continue
@@ -443,6 +453,11 @@ def julgar(caso, saves):
     return list(dict.fromkeys(erros)), list(dict.fromkeys(falta)), certos
 
 
+def veredito(erros, falta, certos):
+    """a marca em quem lanca nao prova o golpe: sem o golpe, o poder fica sem prova"""
+    return "ERRO" if erros else "ok" if certos and not any(x.endswith(SEM_GOLPE) for x in falta) else "SEM PROVA"
+
+
 def gasta(j, spl, nivel):
     """o golpe marcado se tira sozinho? (321 com alvo 9 dentro do que ele chama)"""
     for x in j.forma(spl, nivel)[2]:
@@ -453,10 +468,16 @@ def gasta(j, spl, nivel):
     return False
 
 
+def gasta_costas(j, spl, nivel):
+    """o mesmo no golpe pelas costas: o 340 cita o feitico direto, sem EFF. Fica fora de `gasta` para nao mudar a numeracao dos lotes ja gravados"""
+    fs = [j.forma(x[20:28].split(b"\0")[0].decode("latin1"), nivel) for x in j.forma(spl, nivel)[2] if struct.unpack_from("<H", x)[0] == 340]
+    return any(f and any(struct.unpack_from("<HB", y) == (321, 9) for y in f[2]) for f in fs)
+
+
 def caso_de(j, s, nivel, estados=(), morto=False, hostil=False):
     """o caso de um feitico: em quem se lanca e o que se espera, pelos bytes"""
     alvo = "a" if j.forma(s, nivel)[0] in (5, 7) else "c" if j.l.ler(s, "spl")[0x19] & 4 or hostil else "b"  # 0x400 = hostil
-    j.leu_vida = False
+    j.leu_vida = j.leu_tendencia = bom = False
     quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto), alvo=alvo)
     if alvo == "b" and any(e.op in HOSTIS and e.quando == "ja" for e in quer):
         alvo = "c"
@@ -466,6 +487,9 @@ def caso_de(j, s, nivel, estados=(), morto=False, hostil=False):
         alvo = "d"
     if alvo == "a" and not quer:  # Ver o invisivel: so mexe em quem esta sumido
         quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto, sumido=True), alvo=alvo)
+    if alvo == "c" and not quer and j.leu_tendencia:  # Destruir o Bem: so fere quem e bom
+        quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto, bom=True), alvo=alvo)
+        bom = bool(quer)
     if alvo == "c" and not any(e.quem == "c" for e in quer) and not j.leu_vida:
         quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto, nivel_c=1), alvo=alvo)
         nivel_c = 1
@@ -474,7 +498,7 @@ def caso_de(j, s, nivel, estados=(), morto=False, hostil=False):
         alvo = "c"
         quer, duvida, area = esperado(j, s, nivel, pessoas(nivel, estados, morto, True), alvo=alvo)
         vidas["c"] = FRACO
-    return {"spl": s, "nivel": nivel, "alvo": alvo, "quer": quer, "duvida": sorted(set(duvida)), "area": area,
+    return {"spl": s, "nivel": nivel, "bom": bom, "gasta_costas": gasta_costas(j, s, nivel), "alvo": alvo, "quer": quer, "duvida": sorted(set(duvida)), "area": area,
             "quando": {e.quando for e in quer} | {"golpe" for e in quer if e.op in GOLPES}, "costas": any(e.op == 340 for e in quer), "escondido": any("UVVISIVEL" in x for x in duvida), "proj": j.forma(s, nivel)[1], "morto": morto, "nivel_c": nivel_c, "mal": {CURA[e.op][0] for e in quer if e.op in CURA and e.quem != "a"}, "devolve": next((e.p2 for e in quer if e.op == DEVOLVE), None), "longe": any(e.op == 249 for e in quer), "gasta": gasta(j, s, nivel), "vida": vidas}
 
 
@@ -633,7 +657,7 @@ PASSOS_VIDA = PASSOS.replace(" log:UVREF.salvo3[.]", "".join(f" log:UVREF.espera
 
 def ficha(pt, molde, nome, q, c):
     n = c["nivel"] if q == "a" else c.get("nivel_c", NIVEL_C) if q in "ce" else NIVEL_C
-    f = {0x234: n, 0x235: 0, 0x236: 0, 0x271: 4 if c["morto"] and q in "ce" else 1, 0x272: 1, 0x273: 4 if c["costas"] and q == "a" else (1, 3)[c["devolve"]] if c.get("devolve") is not None and q in "ab" else 2, 0x27B: 0x33 if q in "ce" else 0x11, 0x52: 0, 0x53: 1, **dict.fromkeys(range(0x54, 0x59), 30), **dict.fromkeys(range(0x59, 0x64), 0),
+    f = {0x234: n, 0x235: 0, 0x236: 0, 0x271: 4 if c["morto"] and q in "ce" else 1, 0x272: 1, 0x273: 4 if c["costas"] and q == "a" else (1, 3)[c["devolve"]] if c.get("devolve") is not None and q in "ab" else 2, 0x27B: 0x33 if q in "ce" and not c.get("bom") else 0x11, 0x52: 0, 0x53: 1, **dict.fromkeys(range(0x54, 0x59), 30), **dict.fromkeys(range(0x59, 0x64), 0),
          **dict.fromkeys((0x238, 0x23A, 0x23B, 0x23C, 0x23D, 0x23E), 10), 0x239: 0, 0x46: 10, 0x47: 0, 0x48: 10, 0x49: 0}
     itens = ((pt.ARMA1, "BOW01"), (13, "AROW01")) if c["longe"] and q == "a" else ((pt.ARMA1, "DAGG01"),) if c["costas"] and q == "a" else ()
     males = [m for m in CURA.values() if m[0] in c.get("mal", ()) and q != "a"]
@@ -743,7 +767,7 @@ def main(argv=None):
             saves = [(t, {q: g.get(f"uvz{q}{i:02}") for q in ("abcde" if c["area"] else "abc")}) for t, g in fichas]
             anotar(c, i, onde[any(e.op == PULA or e.op == 67 and e.quando != "ja" for e in c["quer"])], moradores)  # teleporte e chamado pelo gatilho: no ultimo save
             erros, falta, certos = julgar(c, saves)
-            sai = "ERRO" if erros else "ok" if certos else "SEM PROVA"
+            sai = veredito(erros, falta, certos)
             conta[sai] += 1
             print(f"{sai:9} {c['kit']} {c['nome']} ({c['titulo']}, {c['spl']}, nivel {c['nivel']}{', cor ' + c['pre'][0] if c['pre'] else ''}): {certos} certos" + "".join(f"\n            {x}" for x in erros)
                   + (f"\n            sem leitura: {'; '.join([*falta, *c['duvida']])[:300]}" if falta or c["duvida"] else ""))

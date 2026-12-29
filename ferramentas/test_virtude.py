@@ -102,4 +102,9 @@ def test_enderecos_da_biblioteca(tmp_path):
 
 def test_os_atos_sao_os_dos_vereditos():
     assert v.ATOS.read_text(encoding="utf-8") == v.montar(VER), "rode virtude.py montar"
-    assert v.ATOS.read_text(encoding="utf-8").count("ADD_TRANS_ACTION") == sum(bool(x[0]) for x in VER.values()) == 213
+    assert v.ATOS.read_text(encoding="utf-8").count("ADD_TRANS_ACTION") == sum(bool(x[0]) for x in VER.values()) == 339
+
+
+def test_a_chantagem_em_tres_arquivos_desconta_uma_vez():
+    t = v.montar({k: x for k, x in VER.items() if k.split()[0] in ("bdmaxwel", "bdtherto", "bdaraya")})
+    assert t.count("ADD_TRANS_ACTION") > 20 and set(re.findall(r'"GLOBAL(UVA_\w+)"', t)) == {"UVA_M_bdmaxwel"}

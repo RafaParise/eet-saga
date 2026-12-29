@@ -61,7 +61,7 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 - Item e kit presos ao alinhamento: com a mudança, o jogo passa a recusar o item, como recusa a qualquer um. Provar em partida antes de instalar.
 
 ### A lista, e o que ela vale (29/12/2026)
-- `python3 ferramentas/atos_morais.py JOGO PASTA_DO_TEXTO` (~20 s): 95.593 respostas filtradas por palavra e por efeito; 912 candidatas, todas lidas. **213 deviam pesar e hoje não pesam**, em 106 conversas: 64 de +1, 119 de -1 e 30 de -2. Candidata sem veredito reprova. Tabela: `docs/ATOS-MORAIS.md`.
+- `python3 ferramentas/atos_morais.py JOGO PASTA_DO_TEXTO` (~20 s): 95.593 respostas filtradas por palavra e por efeito; 912 candidatas, todas lidas. **339 deviam pesar e hoje não pesam**, em 116 conversas: 128 de +1, 168 de -1 e 43 de -2 (eram 213 até a leitura das azuis, 29/12, 12h). Candidata sem veredito reprova. Tabela: `docs/ATOS-MORAIS.md`.
 - Já pesam 438 atos de conversa e roteiro: 274 `ReputationInc`, 26 `ReputationSet`, 10 `ChangeAlignment` e 128 das contas do Icewind Dale 2.
 - Limite: a busca é por regra. Ato dito de um jeito que nenhuma regra prevê não aparece; a lista não prova que as outras respostas são neutras, e o P182 pede 100% classificadas.
 
@@ -72,7 +72,7 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 - A perda grande não está nas conversas: loja a 10 vezes o preço com reputação 1 ou 2, e a 70% com 20 (`repmodst.2da`, original).
 
 ### Componentes
-1. **Conta de virtude e os 213 atos** (juntos): ESCRITO, componente 2200. `virtude.tph` + `virtude_atos.tph` (gerado): cada `ReputationInc` soma o mesmo na conta, a conta `Good` do Icewind Dale 2 soma junto, os 213 atos entram uma vez por conversa, e o alto do roteiro de cada campanha avisa e troca o alinhamento. `virtude.so` (`ferramentas/virtude/virtude.c`) soma morte e furto. Testado com o WeiDU em pasta temporária; **nada visto em partida**.
+1. **Conta de virtude e os 339 atos** (juntos): ESCRITO, componente 2200. `virtude.tph` + `virtude_atos.tph` (gerado): cada `ReputationInc` soma o mesmo na conta, a conta `Good` do Icewind Dale 2 soma junto, os 339 atos entram uma vez por conversa (a chantagem de `bdmaxwel`, `bdtherto` e `bdaraya` conta como uma só), e o alto do roteiro de cada campanha avisa e troca o alinhamento. `virtude.so` (`ferramentas/virtude/virtude.c`) soma morte e furto. Testado com o WeiDU em pasta temporária; **nada visto em partida**.
 2. **O que a partida tem de mostrar:** a conta subir e descer com cada tipo de ato (conversa, morte, carteira, loja), a doação não somar, a ficha antes e depois, e o que o motor faz sozinho com kit e item preso ao alinhamento.
 3. **Moradores do Vale**: ESCRITO, componente 2210 (`moradores_do_vale.tph`): a classe INNOCENT de volta nas 108 fichas do Icewind Dale 1, com o jogo original como fonte. PROVADO em partida (abaixo). O Icewind Dale 2 fica sem fonte.
 4. **Vantagem do mau (P331)**: ESCRITO, `mau_bem_pago.tph`, componente 2220; Lehtin e Bodhi PROVADOS em partida (abaixo), as outras cinco só por programa. Em sete missões do BG2 o lado mau pagava menos; os valores são os do componente 270 do aTweaks v4.53 (aVENGER e Wisp, https://github.com/FredrikLindgren/aTweaks), licença CC BY-NC-SA 3.0, que passa para o nosso arquivo. Só números: nenhuma fala nova. Testado com o WeiDU em pasta temporária, **sem partida**.
@@ -84,13 +84,14 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 |---|---|---|
 | Resposta boa (`11elytha` f44) | 14 para 15 | |
 | Resposta má (`10firtha` f3) | 15 para 14 | |
+| Carteira batida com sucesso (`virtude.so`) | 14 para 13 | |
 | Lehtin e Bodhi pelo lado mau | não muda | 70.750 de experiência por pessoa, o que o 2220 promete |
-| Morador do Vale morto, com a classe do 2210 | 14 para 10 | reputação de 11 para 7, com aviso na tela |
+| Morador do Vale morto, com a classe do 2210 | desce 4 | reputação de 11 para 7, com aviso na tela |
 | A mesma ficha com a classe de antes (controle) | não muda | reputação não muda |
 
 Cores (29/12/2026, `ferramentas/provar_cores.py`, saída 0): uma conversa do BG1, uma de cada Icewind Dale, uma de Dragonspear, uma do BG2 e uma do Trono, cada uma com as cores que a lista manda e nenhuma outra; com a opção desligada, todas voltam à cor de sempre.
 
-**O que as fotos mostraram da lista:** azul quer dizer "não mexe na conta", e há azul que o olho não aceita: `charle` f21 r3 ameaça e ataca, `daslave1` f5 r2 manda os escravos à morte, e nenhuma das duas pesa. As 863 azuis são uma lista curta e vizinha de atos que pesam: ler as 863 é o próximo passo do P182.
+**As 863 azuis foram lidas (29/12/2026, 12h).** As fotos tinham mostrado azul que o olho não aceita (`charle` f21 r3 ataca, `daslave1` f5 r2 manda os escravos à morte). Resultado: 126 respostas a mais pesam, contando as gêmeas (mesmo texto em outra fala, que a busca por palavra tinha pulado). Regras da leitura: recusar ajuda não pesa, omissão só pesa quando deixa presos para a morte; mentira só pesa quando dá lucro; se a fala seguinte já desconta, a resposta fica em zero (`bddosia` f25, `welther` f1 r2). Simulado sobre a lista nova: 258 verdes, 374 vermelhas, 758 azuis, e **nenhuma azul sem leitura**. As cores e a conta novas ainda não foram vistas em partida.
 
 Falta em partida: furto em loja, a doação que não soma, as outras cinco missões do 2220 e as conversas de ponta a ponta (a prova abre a conversa já na fala certa).
 

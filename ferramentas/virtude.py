@@ -20,13 +20,14 @@ SO = convidados.SO.with_name("virtude.so")
 MARCA = "uvvirtud.2da"  # com ela no override o lancador liga a biblioteca
 CHAMA = {"MORTE_1": "MUDA", "MORTE_2": "MUDA", "MORTE_FICHA": "AJUSTA", "DA_LOJA": "TIRA", "DO_BOTAO": "PUNGA"}
 
+CENA = {"bdtherto": "bdmaxwel", "bdaraya": "bdmaxwel"}  # a mesma chantagem corre por tres arquivos de conversa: desconta uma vez so
 
 RAIZ = Path(__file__).resolve().parent.parent
 VEREDITOS, ATOS = RAIZ / "docs/atos-vereditos.json", RAIZ / "mods/univo_eet/lib/virtude_atos.tph"
 
 
 def montar(ver):
-    """o tph dos atos: a acao entra na resposta sem tocar no resto, uma vez por conversa e por peso (IncrementGlobalOnceEx, como o Icewind Dale 2 faz com a conta dele)"""
+    """o tph dos atos: a acao entra na resposta sem tocar no resto, uma vez por conversa (ou por CENA) e por peso (IncrementGlobalOnceEx, como o Icewind Dale 2 faz com a conta dele)"""
     por = collections.defaultdict(list)
     for k, (peso, _) in ver.items():
         if peso:
@@ -37,7 +38,7 @@ def montar(ver):
         t.append(f"ACTION_IF FILE_EXISTS_IN_GAME ~{c}.dlg~ BEGIN")
         t.append(f"  OUTER_SET uv_c = 0 COPY_EXISTING - ~{c}.dlg~ ~override~ uv_c = INDEX_BUFFER(~UVA_~) >= 0")
         t.append("  ACTION_IF uv_c = 0 BEGIN OUTER_SPRINT uv_d ~~~~~%uv_d%")
-        t += [f'ADD_TRANS_ACTION {c} BEGIN {f} END BEGIN {r} END ~IncrementGlobalOnceEx("GLOBALUVA_{"B" if p > 0 else "MP"[-p - 1]}_{c}","GLOBALUVVIRT",{p})~' for f, r, p in sorted(v)]
+        t += [f'ADD_TRANS_ACTION {c if re.fullmatch(r'\w+', c) else f'~{c}~'} BEGIN {f} END BEGIN {r} END ~IncrementGlobalOnceEx("GLOBALUVA_{"B" if p > 0 else "MP"[-p - 1]}_{CENA.get(c, c)}","GLOBALUVVIRT",{p})~' for f, r, p in sorted(v)]
         t.append("~~~~~ END\nEND")
     return "\n".join(t) + "\n<<<<<<<< .../uvatos.d\n%uv_d%\n>>>>>>>>\nCOMPILE EVALUATE_BUFFER ~.../uvatos.d~\n"
 

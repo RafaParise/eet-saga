@@ -286,3 +286,22 @@ def test_sem_golpe_nenhum_nao_vira_defeito_do_poder():
     erros, falta, _ = t.julgar(c, g(300, 300, 300, 300))
     assert not erros and "nenhum golpe acertou" in falta[0]
     assert "sem o efeito 0" in t.julgar(c, g(300, 288, 288, 280))[0][0]  # acertou e nao pos: e do poder
+
+
+def test_golpe_pelas_costas_que_nao_aconteceu():
+    c = {"spl": "uvas03a", "quer": [t.Efeito("a", 340, 0, 0, None, "UVAS03A", "golpe", (0, 0), "PRAZO"), t.Efeito("c", 13, 0, 4, 0, "UVAS03C", "golpe", (0, 0), "")], "vida": dict.fromkeys("abcde", 300), "gasta_costas": True}
+    j = jogo(uvas03a_spl=spl((1, [fx(340, res="UVAS03C")])), uvas03c_spl=spl((1, [fx(13, dur=0), fx(321, res="UVAS03A", dur=0, alvo=9)])), uvth04a_spl=spl((1, [fx(340, res="UVTH04F")])), uvth04f_spl=spl((1, [fx(0, -4)])))
+    assert t.gasta_costas(j, "uvas03a", 16) and not t.gasta_costas(j, "uvth04a", 30)
+    marca = (340, 0, 0, 0, 99, "UVAS03A")
+    g = lambda *efs: [(k * 90, {"a": cre(300, *efs), "c": cre(v)}) for k, v in enumerate((300, 300, 295, 290))]  # noqa: E731
+    assert t.veredito(*t.julgar(c, g(marca))) == "SEM PROVA" and t.julgar(c, g(marca))[2] == 1  # so a marca pegou
+    assert t.veredito([], ["a: efeito 23 e na hora"], 2) == "ok"
+    assert any("devia morrer" in x for x in t.julgar(c, g())[0])  # gastou a marca e nao matou: e do poder
+
+
+def test_tendencia_do_inimigo():
+    j = jogo()
+    j.prot = [["BOM", "0x110", "2", "9"], ["NAO_BOM", "0x110", "2", "8"], ["MAU", "0x110", "3", "7"], ["NAO_MAU", "0x110", "3", "11"], ["CAOTICO", "0x110", "0x30", "7"]]
+    mau, bom = (t.pessoas(5, bom=b)["c"] for b in (False, True))
+    assert [j.vale(i, 0, mau) for i in range(5)] == [False, True, True, False, True]
+    assert [j.vale(i, 0, bom) for i in range(5)] == [True, False, False, True, False]

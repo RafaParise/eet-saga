@@ -5,7 +5,7 @@ O que o motor faz sozinho (lido no executavel, CGameSprite::ApplyTriggers): so a
 reputati.2da, ou o peso escrito na propria ficha (byte 0x7f). As colunas STEAL, INJURE_INNOCENT, MONEY_BEGGAR e KILL_EVIL existem na tabela e o executavel nunca as le: roubar hoje nao pesa nada.
 O resto vem das conversas e dos roteiros: ReputationInc, ReputationSet, ChangeAlignment e as contas Good e Law do Icewind Dale 2, que ninguem le.
 O que devia pesar se acha por regra com precedente (campo "fonte" de cada REGRA): o proprio jogo, ou o mod Virtue v19 (SimDing0, https://www.pocketplane.net/virtue/).
-Uso: python3 texto_do_jogo.py JOGO PASTA (25 s) e depois  python3 atos_morais.py JOGO PASTA [--json SAIDA] [--md docs/ATOS-MORAIS.md]        ~20 s; saida 0 = tudo lido; 1 = candidata sem veredito, ou veredito que sobrou; 2 = nao deu
+Uso: python3 texto_do_jogo.py JOGO PASTA (25 s) e depois  python3 atos_morais.py JOGO PASTA [--json SAIDA] [--md docs/ATOS-MORAIS.md]        ~20 s; saida 0 = tudo lido; 1 = candidata sem veredito, ou veredito de resposta que nao existe; 2 = nao deu
 """
 import argparse
 import collections
@@ -172,7 +172,7 @@ def ler_roteiros(pasta):
     return out
 
 
-def relatorio(l, pesa, ver, todas, com, sem, dono):
+def relatorio(l, pesa, ver, com, sem, dono):
     limpo = lambda s, n: re.sub(r"[|\n]", " ", s)[:n]  # noqa: E731
     t = ["# Atos que pesam e atos que deviam pesar (P333 e P182)", "", "Gerado por `ferramentas/atos_morais.py`; vereditos lidos à mão em `docs/atos-vereditos.json`. Não editar à mão. Só leitura.", "",
          "O texto das falas não entra aqui (conteúdo do jogo não vai para o git): `--json` o grava fora do projeto.", "",
@@ -187,9 +187,9 @@ def relatorio(l, pesa, ver, todas, com, sem, dono):
         t.append(f"| {j} | {q(com, False) + q(com, True)} | {q(sem, False)} | {q(sem, True)} |")
     t += ["", f"## O que já pesa nas conversas e nos roteiros: {len(pesa)}", "", "| Jogo | Onde | Ato | Peso |", "|---|---|---|---|"]
     t += [f"| {dono.get(re.split(r'[ .]', o)[0], (None,))[0] or '-'} | {o} | {ato} | {limpo(str(p), 40)} |" for o, ato, p, _, _ in pesa]
-    sim = [(k, v) for k, v in ver.items() if v[0] and k in todas]
+    sim = [(k, v) for k, v in ver.items() if v[0]]  # as candidatas da busca e as irmas lidas em 29/12
     t += ["", f"## O que devia pesar e hoje não pesa: {len(sim)} respostas", "", "Peso uma vez por conversa. A fonte de cada regra:", ""] + [f"- {k} ({v[0]:+d}): {v[3]}" for k, v in REGRAS.items()]
-    t += ["", "| Jogo | Onde | Peso | Por quê |", "|---|---|---|---|"] + [f"| {todas[k][0] or '-'} | {k} | {v[0]:+d} | {v[1]} |" for k, v in sorted(sim)]
+    t += ["", "| Jogo | Onde | Peso | Por quê |", "|---|---|---|---|"] + [f"| {dono.get(k.split()[0], (None,))[0] or '-'} | {k} | {v[0]:+d} | {v[1]} |" for k, v in sorted(sim)]
     return "\n".join(t) + "\n"
 
 
@@ -219,11 +219,12 @@ def main(argv=None):
         print(f"neutros em {j}: matar pesa em {q(com, False)} + {q(com, True)} maus; nao pesa em {q(sem, False)} + {q(sem, True)} maus")
     todas = {x[1]: (x[0], k, x[2], x[3]) for k, v in branco.items() for x in v}
     ver = json.loads(a.vereditos.read_text(encoding="utf-8")) if a.vereditos.exists() else {}
-    falta, sobra = sorted(set(todas) - set(ver)), sorted(k for k, v in ver.items() if v[0] and k not in todas)
+    existe = {f"{c} f{f} r{i}" for (c, f), x in g.items() for i in range(1, len(x[2]) + 1)}
+    falta, sobra = sorted(set(todas) - set(ver)), sorted(set(ver) - existe)
     print(f"candidatas {len(todas)}; lidas {len(set(todas) & set(ver))}; sem veredito {len(falta)} {falta[:5]}; veredito que sobrou {len(sobra)} {sobra[:5]}")
     print("deviam pesar:", dict(sorted(collections.Counter(v[0] for v in ver.values() if v[0]).items())), "respostas, em", len({k.split()[0] for k, v in ver.items() if v[0]}), "conversas")
     if a.md:
-        a.md.write_text(relatorio(l, pesa, ver, todas, com, sem, dono), encoding="utf-8")
+        a.md.write_text(relatorio(l, pesa, ver, com, sem, dono), encoding="utf-8")
     if a.json:
         a.json.write_text(json.dumps({"pesa": pesa, "branco": branco, "sem_peso": {f"{k[0]}{' mau' if k[1] else ''}": sorted(v) for k, v in sem.items()}}, ensure_ascii=False, indent=0), encoding="utf-8")
     return 1 if falta or sobra else 0
