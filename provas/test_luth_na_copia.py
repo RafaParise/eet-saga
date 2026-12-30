@@ -54,3 +54,18 @@ def test_refazer_tira_e_poe(tmp_path, monkeypatch):
     assert (c / "univo_vidente/lib/guardado.tph").is_file()
     monkeypatch.setattr(l, "weidu", lambda *_a: "nao tirou")
     assert l.main(["--refazer", str(c), "--aplicar"]) == 1 and (c / "univo_vidente/lib").is_dir()
+
+
+def test_a_tabela_dos_livros_se_refaz_depois_do_mod(tmp_path, monkeypatch):
+    c = jogo(tmp_path / "_prova-a")
+    posta, falso = c / "override/M_UVLIVD.lua", tmp_path / "livros.py"
+    monkeypatch.setattr(l, "LIVROS", falso)
+    assert l.livros(c)  # sem o 1760 nao ha o que refazer
+    falso.write_text("import sys\nfrom pathlib import Path\nj, op = Path(sys.argv[1]), sys.argv[2]\n"
+                     "if op == '--montar':\n    (Path(sys.argv[3]) / 'm_uvlivd.lua').write_text('nova')\n"
+                     "else:\n    sys.exit((j / 'override/M_UVLIVD.lua').read_text() != 'nova')\n")
+    posta.write_text("velha")
+    assert l.livros(c) and posta.read_text() == "nova"
+    falso.write_text("import sys\nsys.exit(1)\n")
+    posta.write_text("velha")
+    assert not l.livros(c) and posta.read_text() == "velha"

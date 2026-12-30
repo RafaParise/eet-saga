@@ -9,6 +9,7 @@ Moinesse: os quatro niveis, com o andar inteiro no G1 (split_bams=0). Figura do 
 Para a EET: em gerar_aparencias.modelos(), antes do `novos = {`, a linha  pacotes_modelos.acrescentar(f, lista, inis, bams)
 Uso: python3 pacotes_modelos.py JOGO      so confere: 16 corpos, numeros e nomes livres; saida 0 = tudo certo, 2 = falta a pasta
 """
+import os
 import struct
 import sys
 import zlib
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-EET = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"
+EET = Path(os.environ.get("EET_FERRAMENTAS") or Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas")
 if str(EET) not in sys.path:
     sys.path.append(str(EET))
 import gerar_aparencias as g  # noqa: E402

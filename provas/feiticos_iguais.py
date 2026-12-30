@@ -7,6 +7,7 @@ Uso: python3 feiticos_iguais.py [--jogo PASTA] [--md FEITICOS-IGUAIS-E-ESCONDIDO
 """
 import argparse
 import itertools
+import json
 import re
 import struct
 import sys
@@ -178,6 +179,19 @@ IGUAIS = {
 }
 
 
+# P316: o que so uma criatura usa ganhou nome e texto (componente 2450 em diante, 30/12/2026) e passou a parecer feitico de jogador; quem usa esta escrito na lista
+CRIATURA = {n.lower() for n, x in json.loads((Path(__file__).resolve().parent / "poderes-textos.json").read_text(encoding="utf-8")).items() if x["classe"] == "poder" and x["quem"]}
+
+
+def classe(n, tipo, nv, repetido, p93):
+    """copia | poder | P93 | ? de um feitico que o jogador nao alcanca e nao esta no VEREDITO"""
+    if repetido:
+        return "cópia"
+    if n in p93:
+        return "P93"
+    return "poder" if tipo not in (1, 2) or not nv or n in CRIATURA else "?"
+
+
 def sem_motivo(ps, m):
     """pares iguais em tudo, da mesma lista, sem motivo escrito. Entre mago e sacerdote nao conta: tirar um tira o feitico daquela classe inteira"""
     return [(a, b) for c, a, b, *_ in ps if c == "igual" and m[a][0] == m[b][0] and (a, b) not in IGUAIS]
@@ -200,14 +214,8 @@ def escondidos(l, m, tem, esconde):
         tipo, nv = struct.unpack_from("<H", d, 0x1C)[0], struct.unpack_from("<I", d, 0x34)[0]
         if n in VEREDITO:
             c = VEREDITO[n]
-        elif sem_enfeite(nome[n]) in nomes:
-            c = ("cópia", "")
-        elif n in p93:
-            c = ("P93", "")
-        elif tipo not in (1, 2) or not nv:
-            c = ("poder", "")
         else:
-            c = ("?", "")
+            c = (classe(n, tipo, nv, sem_enfeite(nome[n]) in nomes, p93), "")
         out.append((n, nome[n], tipo, nv, *c))
     return out, len(alvo & alcanca), len(alvo)
 

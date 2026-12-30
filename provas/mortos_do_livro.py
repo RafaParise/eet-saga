@@ -40,6 +40,16 @@ def numeros(ids):
     return {x[1].lower(): int(x[0], 0) for x in (y.split() for y in ids.splitlines()) if len(x) > 1 and re.fullmatch(r"0x[0-9a-fA-F]+|\d+", x[0])}
 
 
+def sem_desenho(b):
+    """o projetil sem o que so se ve ou se ouve (os campos que o desenhos_do_iwd.py da EET troca); pulsos, raio, espera e o resto da area ficam"""
+    b = bytearray(b)
+    if len(b) >= 0x300:
+        struct.pack_into("<H", b, 0x200, struct.unpack_from("<H", b, 0x200)[0] & ~0x430)
+        for i, f in ((0x208, 0x210), (0x212, 0x216), (0x217, 0x224)):
+            b[i:f] = bytes(f - i)
+    return bytes(b)
+
+
 def linha_nova(texto):
     """a linha da duracao, velha e nova"""
     for x in texto.replace("\r", "").split("\n"):
@@ -134,13 +144,14 @@ def conferir(ler, texto, caso):
     hs, num = habilidades(b), numeros(ler("projectl", "ids").decode("latin-1"))
     if [n for n, *_ in hs] != [n for n, _ in degraus()]:
         return [f"{MAGIA}: niveis errados {[n for n, *_ in hs]}"]
-    velho = ler(PROJETIL, "pro")
+    velho, nome = ler(PROJETIL, "pro"), {v: k for k, v in num.items()}
     for (_, pro, fx), (_, conta) in zip(hs, degraus()):
-        if pro != num.get(arq(conta)):
-            erros.append(f"nivel {conta}: projetil {pro}, devia ser {num.get(arq(conta))}")
-            continue
         quer = bytearray(velho)
         quer[0x216] = POR_NIVEL * conta
+        # outro projetil so vale se for o do nivel com outro desenho (30/12/2026: na leva 16 o desenho do Icewind Dale entrou em copias uvprNNN)
+        if pro != num.get(arq(conta)) and (pro not in nome or sem_desenho(ler(nome[pro], "pro") or b"") != sem_desenho(quer)):
+            erros.append(f"nivel {conta}: projetil {pro}, devia ser {num.get(arq(conta))}")
+            continue
         if ler(arq(conta), "pro") != quer:
             erros.append(f"{arq(conta)}: nao e o {PROJETIL} com {POR_NIVEL * conta} pulsos")
         if fx != hs[0][2]:

@@ -88,6 +88,22 @@ def test_piloto_gasta_o_que_tem_protege_se_primeiro_e_o_mago_nao_vai_para_o_soco
     assert "AttackReevaluate" in p.piloto([], "POTN52", ())
 
 
+def test_piloto_cura_so_ferido_e_arma_a_armadilha_so_antes():
+    b = {m: next(x for x in p.piloto([("A", "cura"), ("B", "antes"), ("C", "luta")], "POTN52", ()).split("END\n") if f'SpellRES("{m}"' in x) for m in "ABC"}
+    assert "HPPercentLT(Myself,50)" in b["A"] and "!See(" in b["B"] and "  See(" in b["C"] and all('",Myself)' in x for x in b.values())
+
+
+def test_o_uso_de_cada_magia_e_dito_e_a_que_ninguem_listou_nao_se_usa():
+    assert [p.uso_da(m) for m in ("SPWI305", "SPWI112", "SPPR402", "SPCL412", "SPCL815", "SPWI909", "SPCL922")] == ["eu", "ele", "eu", "antes", "cura", "luta", None]
+    assert all(p.uso_da(m) for d in (p.MAGIAS, p.DE_SACERDOTE) for ms in d.values() for m in ms)
+
+
+def test_sacerdote_so_memoriza_o_que_ja_conhece():
+    f = bytearray(ficha(vagas=((0, 2, 2, 0),), inatas=()))
+    assert not p.tabelas_da_ficha(p.com_magias(f, {}, {1: ("SPPR111",)}))[1][0][4]
+    assert [p.res(m[:8]) for m in p.tabelas_da_ficha(p.com_magias(f, {}, {1: ("SPPR111", "SPWI112")}))[1][0][4]] == ["SPWI112"] * 2
+
+
 def test_so_conta_contra_a_classe_a_luta_que_o_controle_vence():
     V, D = ["venceu"], ["perdeu"]
     j = lambda monge, guerreiro: p.julgar({("MONK", "x"): monge, ("FIGHTER", "x"): guerreiro}, ("MONK", "FIGHTER"))[0]  # noqa: E731
@@ -102,3 +118,28 @@ def test_toda_luta_tem_jogo_do_caminho_e_as_tres_etapas():
 def test_nenhuma_partida_da_subida_passa_das_gravacoes_que_o_jogo_guarda():
     partes = p.degraus()
     assert tuple(x for q in partes for x in q) == p.XPS and max(map(len, partes)) <= p.GUARDA == 4
+
+
+class Lojas:
+    """uma loja do jogo de agora, com um item barato e um caro"""
+    def ler(self, n, ext):
+        if ext == "sto":
+            d = bytearray(0x9C)
+            struct.pack_into("<II", d, 0x34, 0x9C, 2)
+            return bytes(d) + b"".join(x.ljust(28, b"\0") for x in (b"BARATO", b"CARO"))
+        d = bytearray(item(2))
+        struct.pack_into("<I", d, 0x34, {"barato": 100, "caro": 5000}[n])
+        return bytes(d)
+
+
+def test_do_jogo_da_luta_so_o_que_a_loja_vende_e_cabe_no_teto():
+    alc = {"BG1": {"itm": {"placa do chefe", "barato"}, "sto": {"loja"}}, "Icewind Dale 1": {"itm": {"tesouro do fim"}, "sto": {"loja"}}}
+    assert p.ao_alcance(Lojas(), alc, "BG1", "comeco") == {"barato"} and p.ao_alcance(Lojas(), alc, "BG1", "meio") == {"barato", "caro"}
+    assert p.ao_alcance(Lojas(), alc, "Icewind Dale 1", "comeco") == {"placa do chefe", "barato"}
+
+
+def test_arma_de_cargas_nao_conta():
+    d = bytearray(ITENS["espada"])
+    assert p.dano(d) > 0
+    struct.pack_into("<H", d, 0x72 + 0x22, 25)
+    assert p.dano(d) == 0

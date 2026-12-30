@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- P360 a P363: biografias da equipe revisadas, fatos oficiais, nomes e referencias dos Reinos
 - P239, 28 pontos com um bando dominante
 - P314 com a lança suspensa em Dragonspear
 - Leva 17 montando

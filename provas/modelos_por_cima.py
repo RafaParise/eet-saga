@@ -4,7 +4,8 @@
 O caminho de sempre (gerar_aparencias.py) refaz a janela, e tudo o que veio depois dela teria de ser reposto. Aqui um componente proprio, `univo_modelos` #0, entra por ultimo e so ACRESCENTA:
   as animacoes Y01B a Y16B, as fichas 6180 a 618F, os estados UVB/UVC 235 a 250 (o corpo volta depois de ressuscitar) e as linhas do ANIMATE.IDS;
   e regrava o que lista os modelos: M_UVAPAD.LUA, as 256 figuras UVFcc da janela, UVCORPO.SPL e M_UVMARC.LUA. Nenhum corpo do jogo muda.
-O pacote fica em ~/Jogos/_mod-univo_modelos, fora de qualquer git: os desenhos sao de terceiros (Sentrizeal: so uso pessoal; Moinesse: CC BY-NC).
+O pacote guarda a lista INTEIRA da janela: mudou o univo_aparencia (raca nova), montar de novo; devolver o velho tira os corpos novos da janela (30/12: 26 deles).
+O pacote fica em ~/Jogos/_mod-univo_modelos (ou EET_GERADOS), fora de qualquer git: os desenhos sao de terceiros (Sentrizeal: so uso pessoal; Moinesse: CC BY-NC).
 
 Uso: python3 modelos_por_cima.py montar COPIA                 gera o pacote contra esta copia (~1 min, so le o jogo)
      python3 modelos_por_cima.py instalar|tirar COPIA --aplicar     pelo WeiDU; so em _prova-* (a final e da EET)
@@ -22,7 +23,7 @@ import provar_janela_pacotes as pj
 import provar_ressuscita_pacotes as pr
 
 pm, gf = pj.pm, pr.gf
-MOD = Path.home() / "Jogos/_mod-univo_modelos/univo_modelos"
+MOD = pm.g.GERADOS / "_mod-univo_modelos/univo_modelos"
 FAIXA = range(pm.NUMERO, pm.NUMERO + 16)
 TP2 = """// univo_modelos - 16 corpos do Sentrizeal 1.6 e do Moinesse na janela de aparencia (P104 do Rafael). Gerado por entregas-eet/modelos_por_cima.py
 BACKUP ~univo_modelos/backup~
@@ -80,6 +81,14 @@ def conferir(jogo):
     ids = [int(x) for x in re.findall(r"\{ id = (\d+)", lua)]
     falhas = [] if instalado(jogo) else ["univo_modelos fora do WeiDU.log"]
     falhas += [f"0x{i:04X} fora da janela" for i in FAIXA if i not in ids] + [f"0x{i:04X} repetido na janela" for i in FAIXA if ids.count(i) > 1]
+    # a lista que o univo_aparencia DESTA copia montou: a tabela de numeros nao serve de regua, porque o pacote velho troca as duas juntas
+    dele = next((p for p in Path(jogo).glob("univo_aparencia/dados/solto/*") if p.name.upper() == "M_UVAPAD.LUA"), None)
+    base = [int(x) for x in re.findall(r"\{ id = (\d+)", dele.read_text(encoding="utf-8"))] if dele else []
+    marcados = {int(a) for a in re.findall(r"\[(\d+)\] = ", k.ov["M_UVMARC.LUA"].read_text())} if "M_UVMARC.LUA" in k.ov else set()
+    if not base:
+        falhas.append("sem a lista do univo_aparencia para comparar")
+    if fora := [f"0x{i:04X}" for i in base if i not in ids or i not in marcados]:
+        falhas.append(f"{len(fora)} corpo(s) do univo_aparencia fora da janela ou sem numero, o pacote e velho (montar de novo): {' '.join(fora[:6])}")
     anim = k.pega("ANIMATE", 0x3F0).decode("latin1").upper()
     falhas += [f"0x{i:04X} aparece {len(re.findall(f'(?m)^0X{i:04X} ', anim))} vezes no ANIMATE.IDS" for i in FAIXA if len(re.findall(f"(?m)^0X{i:04X} ", anim)) != 1]
     for p in sorted((MOD / "dados").rglob("*")):

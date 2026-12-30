@@ -70,6 +70,12 @@ def test_todo_escondido_tem_destino(jogo):
     assert not {"spcl918", "sppr150", "spwi228", "spwi304", "spwi222"} & set(esc)  # alto nivel, xama, liberado, comum e magia selvagem se alcancam
 
 
+def test_poder_de_criatura_com_nome_e_texto_nao_e_feitico_esquecido():
+    assert f.classe("bdlon", 1, 1, False, set()) == "poder" and f.classe("iwwi081", 1, 9, False, set()) == "poder"
+    assert f.classe("xx!nada", 1, 5, False, set()) == "?"  # feitico de verdade sem destino continua reprovando
+    assert f.classe("xx!nada", 1, 5, True, set()) == "cópia" and f.classe("iwpr1", 2, 5, False, {"iwpr1"}) == "P93" and f.classe("x", 4, 5, False, set()) == "poder"
+
+
 def test_par_igual_sem_motivo_reprova():
     m = {"sppr221": (2, 2, "Lâmina de Gelo"), "sppr332": (2, 3, "Lâmina de Gelo"), "sppr101": (2, 1, "Bênção"), "marw201": (1, 2, "X"), "spwi210": (1, 2, "Y"), "sppr108": (2, 1, "Z")}
     p = lambda c, a, b: (c, a, b, {}, {})  # noqa: E731

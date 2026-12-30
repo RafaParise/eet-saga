@@ -20,3 +20,29 @@ def test_o_pacote():
     soltos = {p.name.upper() for p in (m.MOD / "dados/solto").iterdir()}
     assert {n for n in soltos if not n.startswith(("UVF", "UVB2", "UVC2", "61"))} == {"M_UVAPAD.LUA", "M_UVMARC.LUA", "UVCORPO.SPL"} | {n for n in soltos if n.startswith("UVAM")}
     assert all(p.name.startswith("Y") for d in ("bam0", "bam1") for p in (m.MOD / "dados" / d).iterdir())
+
+
+def test_corpo_do_aparencia_fora_da_janela_reprova(tmp_path, monkeypatch):
+    """30/12: o pacote velho voltou por cima das racas novas e tirou 26 corpos da janela E da tabela de numeros, com a conferencia em 0"""
+    velho = {"M_UVAPAD.LUA": "{ id = 24832, }", "M_UVMARC.LUA": "uvMarca = { [24832] = 1 }"}
+    for n, t in velho.items():
+        (tmp_path / n).write_text(t)
+    d = tmp_path / "univo_aparencia/dados/solto"
+    d.mkdir(parents=True)
+
+    class K:
+        def __init__(self, _):
+            self.ov = {n: tmp_path / n for n in velho}
+
+        def pega(self, *_):
+            return b""
+    monkeypatch.setattr(m.pm.g, "K", K)
+    monkeypatch.setattr(m, "MOD", tmp_path / "nada")
+    (tmp_path / "nada/dados").mkdir(parents=True)
+    (tmp_path / "WeiDU.log").touch()
+    acusa = lambda: [f for f in m.conferir(tmp_path) if "univo_aparencia" in f]  # noqa: E731
+    assert acusa() == ["sem a lista do univo_aparencia para comparar"]
+    (d / "M_UVAPAD.lua").write_text("{ id = 24832, }, { id = 24786, }")
+    assert len(acusa()) == 1 and "0x60D2" in acusa()[0]
+    (d / "M_UVAPAD.lua").write_text("{ id = 24832, }")
+    assert not acusa()

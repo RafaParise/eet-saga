@@ -9,6 +9,7 @@ Saida 0 = instalado sem aviso; 1 = o WeiDU avisou ou falhou; 2 = nao comecou
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -16,6 +17,7 @@ sys.path.insert(0, str(AQUI / "univo_vidente"))
 import instalar  # noqa: E402
 
 TP2 = "univo_vidente/univo_vidente.tp2"
+LIVROS = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas/livros_da_saga.py"
 
 
 def recusa(origem, copia):
@@ -62,8 +64,27 @@ def weidu(copia, *opcoes):
     return r.stdout + r.stderr
 
 
+def livros(copia):
+    """as paginas que o mod acaba de por entram no livro do jogo certo: a tabela e do 1760, de antes delas (30/12/2026: 16 paginas no livro errado na _prova-luth7). True = certa"""
+    posta = next((x for x in (copia / "override").iterdir() if x.name.lower() == "m_uvlivd.lua"), None)
+    if not posta:
+        print("AVISO: sem a tabela dos livros (componente 1760 fora): nada a refazer")
+        return True
+
+    def roda(*opcoes):
+        return subprocess.run([sys.executable, str(LIVROS), str(copia), *opcoes], stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if roda("--conferir").returncode == 0:
+        return True
+    with tempfile.TemporaryDirectory(dir=Path.home() / ".cache") as tmp:
+        if roda("--montar", tmp).returncode == 0:
+            shutil.copyfile(Path(tmp) / "m_uvlivd.lua", posta)
+    r = roda("--conferir")
+    print("livros da saga: tabela refeita" if r.returncode == 0 else "REPROVADO: livros da saga: " + r.stdout[-400:])
+    return r.returncode == 0
+
+
 def instalar_na(copia):
-    """com o override na grafia do WeiDU; ao sair, na do motor. 0 = sem aviso"""
+    """com o override na grafia do WeiDU; ao sair, na do motor, e com a tabela dos livros refeita. 0 = sem aviso"""
     por_o_mod(copia)
     saida = weidu(copia, "--force-install", "0")
     (copia / "univo_vidente/instalacao.log").write_text(saida, encoding="utf-8")
@@ -71,7 +92,7 @@ def instalar_na(copia):
     certo = deu_certo(saida, (copia / "WeiDU.log").read_text("utf-8", "replace"))
     print("\n".join([l for l in saida.splitlines() if "WARN" in l or "ERROR" in l or "INSTALLED" in l][:12]))
     print("INSTALADO" if certo else f"REPROVADO: ver {copia}/univo_vidente/instalacao.log")
-    return 0 if certo else 1
+    return 0 if certo and livros(copia) else 1
 
 
 def refazer(copia, aplicar):

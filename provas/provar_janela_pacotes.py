@@ -16,7 +16,7 @@ from PIL import Image
 import pacotes_modelos as pm
 
 g = pm.g
-JANELA = Path.home() / "Jogos/_corpos-pacotes/janela/univo_aparencia"
+JANELA = g.GERADOS / "_corpos-pacotes/janela/univo_aparencia"  # EET_GERADOS, como no gerar_aparencias.py: duas sessoes nao se atropelam
 QUAL = 13  # o que fica escolhido no fim: o barbaro
 
 

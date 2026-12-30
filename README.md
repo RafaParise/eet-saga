@@ -8,16 +8,16 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**50,5% concluído: 141 de 279 pedidos**
+**49,8% concluído: 141 de 283 pedidos**
 
-`██████████░░░░░░░░░░`
+`█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 141 | 50,5% |
-| 🧪 Provado em cópia | 25 | 8,9% |
-| 🔨 Em andamento | 106 | 37,9% |
-| 📋 Na fila | 4 | 1,4% |
+| ✅ Concluído | 141 | 49,8% |
+| 🧪 Provado em cópia | 25 | 8,8% |
+| 🔨 Em andamento | 106 | 37,4% |
+| 📋 Na fila | 8 | 2,8% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 30/12 | 141 | 279 | 50,5% |
+| 30/12 | 141 | 283 | 49,8% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
 | 27/12 | 121 | 215 | 56,2% |
@@ -465,6 +465,10 @@ Ainda sem lugar nas seções acima.
 
 - P358 ✅ Liberar espaço no disco do PC, começando pelas cópias de prova velhas da EET
 - P359 📋 Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear
+- P360 📋 Biografias da equipe do Rafael reescritas como um profissional de literatura e de português, sem perder nenhuma informação ou fato da biografia atual
+- P361 📋 Fatos das biografias corrigidos pelo oficial de D&D e Forgotten Realms (raça, classe, idade, deuses, lugares, datas)
+- P362 📋 Nomes, sobrenomes e nomenclaturas das biografias melhorados com nomes que existem ou cabem nos Reinos Esquecidos, onde o de hoje puder melhorar
+- P363 📋 Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele)
 - Componente aparencia:4: Retratos das racas novas
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
@@ -501,10 +505,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 359 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 363 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 211 componentes, um a um |
 
-Em números: 820 programas em Python e 3301 testes automáticos.
+Em números: 822 programas em Python e 3327 testes automáticos.
 
 ## Como o trabalho é conferido
 

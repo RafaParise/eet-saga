@@ -60,6 +60,19 @@ def test_pega_pulso_projetil_nivel_efeito_e_texto_errados():
     assert "pergaminho" in erros({**j, "cdid521.itm": bytes(item)})[0]
 
 
+def test_copia_com_outro_desenho_vale_e_copia_com_outra_regra_nao():
+    j = jogo()
+    habs = [(n, 700 if c == 14 else 600 + c) for n, c in m.degraus()]
+    j = {**j, "sppr521.spl": spl(habs), "projectl.ids": j["projectl.ids"] + b"700 uvpr077\n"}
+    copia = bytearray(pro(140))
+    copia[0x201], copia[0x21A], copia[0x21C:0x222] = 4, 1, b"UWARDX"
+    assert erros({**j, "uvpr077.pro": bytes(copia)}) == []
+    for onde, valor in ((0x216, 10), (0x206, 9), (0x210, 5), (0x201, 8), (0x30, 1)):  # pulsos, raio, espera, marca de area, fora da area
+        x = bytearray(copia)
+        x[onde] = valor
+        assert erros({**j, "uvpr077.pro": bytes(x)}) == ["nivel 14: projetil 700, devia ser 614"], hex(onde)
+
+
 def test_so_isso_pega_mudanca_fora_do_combinado():
     a, d = spl([(1, 473)]), jogo()["sppr521.spl"]
     assert m.so_isso(a, d)

@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 141 |
 | Provado em cópia | 25 |
 | Em andamento | 106 |
-| Na fila | 4 |
+| Na fila | 8 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
-| **Total** | **359** |
+| **Total** | **363** |
 
 ## ✅ Concluído (141)
 
@@ -300,7 +300,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P356 | Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta | Na versão final: em partida, sequência de fotos com arma de uma mão, de duas mãos, arco, duas armas e escudo: a arma sai da mão, aparece guardada, o feitiço sai e ela volta; varinha usada fica na mão; ataque, defesa e tempo de conjuração iguais aos de antes; interrompido, morto ou carregado no meio, a arma volta; depende do P125 |
 | P357 | Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros | Na versão final: em partida, foto da mesma magia lançada da memória (sem pergaminho) e do pergaminho (com ele), por mago, sacerdote e ladrão; 100% dos pergaminhos por programa; o pergaminho some ao fim, como no livro, com a página em docs; tempo e efeito iguais aos de antes |
 
-## 📋 Na fila (4)
+## 📋 Na fila (8)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -308,6 +308,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P91 | Recrutáveis e equipe criada na saga toda, sem exceção | Na versão final: um recrutável e um criado levados por todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2), provas de passagem e viagem em 0 |
 | P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |
+| P360 | Biografias da equipe do Rafael reescritas como um profissional de literatura e de português, sem perder nenhuma informação ou fato da biografia atual | Na versão final, as 6 biografias novas aparecem na ficha de cada um; lista de fatos da antiga, um a um, com o trecho da nova onde está (100%); revisão de português sem erro; cabe no campo de biografia do jogo |
+| P361 | Fatos das biografias corrigidos pelo oficial de D&D e Forgotten Realms (raça, classe, idade, deuses, lugares, datas) | Docs com cada afirmação de mundo das 6 biografias, a fonte (livro, manual ou jogo e página/endereço) e o que mudou; nenhuma sem fonte; bate com a ficha do personagem |
+| P362 | Nomes, sobrenomes e nomenclaturas das biografias melhorados com nomes que existem ou cabem nos Reinos Esquecidos, onde o de hoje puder melhorar | Docs com cada nome: o de hoje, o proposto, a regra de nome da raça/região com fonte e o motivo de ficar ou mudar; o nome trocado é o mesmo na ficha, na biografia, nas cenas e nos arquivos da equipe |
+| P363 | Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele) | Cada biografia tem pelo menos uma ligação com lugar, povo, fé ou evento dos Reinos, com fonte, sem contradizer a história original dos jogos nem a das outras cinco |
 
 ## 💬 Aguarda decisão (3)
 
