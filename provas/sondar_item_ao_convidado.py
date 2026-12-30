@@ -2,7 +2,8 @@
 """sondar_item_ao_convidado.py - item dado ao 7o ou ao 8o tambem aparece no protagonista? Em partida, numa COPIA _prova-*; um item-marca por modo de dar. (parise-linux, 30/12/2026)
 
 O Minsc vira convidado; a Dynaheir fica de fora e faz o papel do NPC que da o item. O save diz quem ficou com cada marca.
-Uso: ~/.cache/eet-vaga.sh python3 sondar_item_ao_convidado.py COPIA DESTINO [--sem-biblioteca] [--so-comparar]      ~1 min
+Uso: ~/.cache/eet-vaga.sh python3 sondar_item_ao_convidado.py COPIA DESTINO [--sem-biblioteca | --biblioteca ARQ.so] [--so-comparar]      ~1 min
+     --biblioteca: outra versao dela (a do convidados_item.patch), no lugar da da EET
      --sem-biblioteca: sem a convidados.so, para saber se a copia e dela ou do motor do jogo
 Saida 0 = cada item ficou so com quem devia; 1 = ha copia, sobra ou falta; 2 = sem prova
 """
@@ -57,7 +58,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
-    ap.add_argument("--sem-biblioteca", action="store_true")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--sem-biblioteca", action="store_true")
+    g.add_argument("--biblioteca", type=lambda x: Path(x).resolve(strict=True))
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -74,7 +77,7 @@ def main(argv=None):
         a.destino.mkdir(parents=True, exist_ok=True)
         os.environ.pop("UVABRIU_SO", None)
         if not a.sem_biblioteca:
-            os.environ["UVABRIU_SO"] = str(convidados.compilar())
+            os.environ["UVABRIU_SO"] = str(a.biblioteca or convidados.compilar())
         partida(d, a.copia, a.destino, "item", {}, cena(d.E), PASSOS)
     s = d.v.ultimo(a.destino / "item/depois")
     if not s:
