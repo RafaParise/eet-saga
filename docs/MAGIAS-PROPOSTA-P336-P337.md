@@ -22,11 +22,11 @@ O medidor acusava 8. Entram mais 3 arquivos com o mesmo defeito da Barreira Meno
 | Magia | Hoje | O que a fonte diz | Proposta |
 |---|---|---|---|
 | Dissipar Magia (`spwi326`) | igual a Remover Magia, mas pega também a equipe | PHB 191: tira magia de quem estiver na área | **Não mudar: o medidor errou.** Pegar a equipe é a utilidade dela: solta aliado enfeitiçado, confuso ou preso, e desfaz armadilha mágica. Remover Magia não faz nenhuma das duas. Motivo gravado no `.json` |
-| Elemental do Ar (`spwi621`) | golpe 1d20 (média 10,5); o de 12 Dados anda a 7, a Terra a 10 | MM: 2 a 20 de dano, voo 36 contra 6 da Terra; redemoinho de 2d8 em todos no cone, mata quem tem menos de 3 Dados | Golpe 2d10; redemoinho; mais rápido que a Terra (abaixo) |
-| Elemental da Água (`spwi633`) | usa a arma do Ar (`b1-20m4`, 1d20) | MM: 5d6, menos 1 por dado fora d'água. SRD 5: resiste a fogo e ácido; Engolfar, 4d8+4 e prende | Golpe próprio; 50% contra fogo e ácido; Engolfar (abaixo) |
-| Invocar Djinn (`spwi718`) | 59 de vida, golpe 2d8, 6 magias e imune a veneno | MM: redemoinho uma vez por dia, 2d6 por rodada de contato; +4 nas salvaguardas contra gás e ar | Redemoinho e o +4. Vida e golpe ficam: já são os do livro ou melhores |
+| Elemental do Ar (`spwi621`) | golpe 1d20 (média 10,5); o de 12 Dados anda a 7, a Terra a 10 | MM: 2 a 20 de dano, voo 36 contra 6 da Terra; redemoinho de 2d8 em todos no cone, mata quem tem menos de 3 Dados | Golpe 2d10; redemoinho; mais rápido que a Terra (abaixo) **Feito (parte 9).** |
+| Elemental da Água (`spwi633`) | usa a arma do Ar (`b1-20m4`, 1d20) | MM: 5d6, menos 1 por dado fora d'água. SRD 5: resiste a fogo e ácido; Engolfar, 4d8+4 e prende | Golpe próprio; 50% contra fogo e ácido; Engolfar (abaixo) **Feito (parte 9).** |
+| Invocar Djinn (`spwi718`) | 59 de vida, golpe 2d8, 6 magias e imune a veneno | MM: redemoinho uma vez por dia, 2d6 por rodada de contato; +4 nas salvaguardas contra gás e ar | Redemoinho e o +4. Vida e golpe ficam: já são os do livro ou melhores **Feito (parte 9).** |
 | Armadura (`spwi102`) | só no próprio mago | PHB 170: alcance toque, 1 criatura, sem efeito em quem já veste armadura | Poder lançar em outro. **Feito (2290 parte 2, 29/12): 13 de 13 em partida.** O livro diz "sem efeito em quem já veste armadura"; o motor fica com a melhor das duas, então quem veste couro (CA 8) passa a 6 e malha ou placas não mudam. O texto do feitiço diz isso |
-| Aliado da Natureza VII e VIII (`sppr740`, `sppr741`) | no mesmo 7º círculo do IX, que ganha dos dois em tudo | SRD 3.5: o druida ganha o 7º círculo no nível 13, o 8º no 15 e o 9º no 17 | Uma magia só, que cresce com o nível (abaixo). **Decisão da EET ou do Rafael** |
+| Aliado da Natureza VII e VIII (`sppr740`, `sppr741`) | no mesmo 7º círculo do IX, que ganha dos dois em tudo | SRD 3.5: o druida ganha o 7º círculo no nível 13, o 8º no 15 e o 9º no 17 | Uma forma para cada, pela regra do SRD 3.5 (1, 1d3 ou 1d4+1 criaturas): VII 2 a 5 animais, VIII um elemental maior ou 2 a 3 comuns, IX um ancião. **Feito (parte 10, 77e676e).** |
 | Barreira Menor (`sppr223`, `spwi232`) | 20% contra fogo e frio comuns; nada contra o fogo e o frio **mágicos** (efeitos 84 e 85) | IWD2: "4/- fire and cold resistance", sem separar mágico de comum | Somar 84 e 85, +20 cada. Dizer no texto que soma com Resistir ao Fogo/Frio |
 | Barreira Elemental (`sppr749`, `spwi731`) | 75% nos quatro tipos comuns; nada contra fogo e frio mágicos | IWD2: 15/- a ácido, fogo, frio e eletricidade | Somar 84 e 85, +75 cada. É defeito, não equilíbrio |
 
@@ -45,7 +45,7 @@ Dano médio por rodada, com o golpe acertando e o alvo falhando quando não se d
 | Água, alvo que passa metade das vezes | 10,5 | 14,9, e prende |
 
 - **Ar:** metade das rodadas 2d10 (11), metade redemoinho de 2d8 (9) em cada inimigo. O dano é do MM. A cadência é a do SRD 5 (recarrega com 4 a 6 no dado, perto de rodada sim, rodada não), porque o MM não dá uma: **conversão nossa**. O MM leva um turno para formar o redemoinho; não cabe numa luta e fica de fora. "Mata quem tem menos de 3 Dados" fica, com a salvaguarda contra sopro que o MM dá ao Djinn.
-- **Ar, velocidade:** o livro dá 36 contra 6. Proposta: 1,5 vez a da Terra, **conversão nossa**, para não atravessar a tela.
+- **Ar, velocidade:** o livro dá 36 contra 6. Feito: o dobro da Terra, **conversão nossa**; o motor anda em passos inteiros, e 1,5 vez dava no mesmo que ela (medido em partida).
 - **Água, golpe:** 5d6 com menos 1 por dado (mínimo 1 em cada) dá média 13,3. O motor não faz mínimo por dado; 3d8 (13,5) é o mais perto, **conversão nossa**.
 - **Água, Engolfar:** 4d8+4 (22), metade se passar, mesma cadência. Quem falha não anda e leva -4 no acerto e na armadura por 1 rodada. O livro diz "Restrained" (desvantagem); o -4 é **conversão nossa**.
 - Resultado: Terra é a melhor contra um inimigo só, Ar contra grupo, Água para prender e contra fogo, Fogo contra quem não resiste a fogo. Nenhuma ganha em tudo.
@@ -119,3 +119,53 @@ Emprestar o número de uma para a outra seria **conversão nossa**; o caminho li
 ## Ainda não lidas
 
 As outras magias com sinal (48 na contagem do medidor), por círculo, e todas as "sem sinal, não lida": falta de sinal não é prova de que a magia é boa.
+
+## Parte 11: as 55 "a decidir", lidas contra o livro (29/12/2026)
+
+Do inimigo nada muda. Provado em partida, 26 de 26 (`ferramentas/provar_do_livro.py`).
+
+### 1. Conserto com fonte (proposta; do inimigo nao muda)
+| Magia | Hoje | Livro | Proposta | Criaturas que usam |
+|---|---|---|---|---|
+| Incinerador de Agannazar `spwi217` | 3d6 uma vez, alcance 15 | 3d6 na 1a rodada e 3d6 na seguinte; 20 jardas; quem esta no caminho: 2d8, metade se salvar | segunda rodada de 3d6 no alvo; alcance maior (numero: conversao nossa) | 166 |
+| Toque Macabro `spwi117` | 1d8 e -2 no acerto, dura 1 turno; nada em morto-vivo | PHB 172: 3 rodadas + 1 por nivel; morto-vivo que falha foge 1d4 rodadas + 1 por nivel | duracao do livro e a fuga do morto-vivo; dano fica (ja e maior que o do livro) | 21 |
+| Muralha de Fogo do sacerdote `sppr528` | 2d6 + nivel ate 20 | PHB 286: 4d4 + nivel, sem teto; a do mago (PHB 208) e que e 2d6 | 4d4 + nivel | 0 |
+| Lamina de Fogo `sppr206` | 1d4 + 1d2+4 | PHB 260: +2 contra morto-vivo e vulneravel a fogo; fere morto-vivo que so arma magica fere | os dois | 179 |
+| Jato de Espinhos `sppr426` | 2d10, metade se salvar | Faiths & Avatars: 4 espinhos por nivel, 1 de dano cada, sem salvaguarda, repartidos | dano que cresce com o nivel (reparticao: conversao nossa) | 20 |
+| Causar Ferimentos Medios `sppr328` | 14, metade se salvar | Spells and Magic 164: 1d10+1, 2o circulo, SEM salvaguarda | tirar a salvaguarda | 20 |
+
+### 2. O medidor errou: fere por pulso, por segundo ou por carga
+`spwi435` `sppr422` `spwi422` `spwi429` `sppr739` `sppr319` `sppr517` `sppr717` `spwi911` `sppr325` (numeros da partida: ver partida.txt); `spwi325` (um meteoro por nivel, 8,5 cada, 5 por rodada), `spwi529` (8 esferas de 2d6 em area), `sppr606` (4 sementes de 2d8 em area), `sppr332` (por golpe).
+
+### 3. Vale pelo que faz alem do dano: ficam
+`spwi118` (mata ou petrifica) `spwi323` (atordoa 3 rodadas) `spwi430` `spwi806` (surdez, atordoa, tempo 1; dano ja acima do livro) `spwi818` (prende) `spwi714` `spwi711` (sorteio de condicoes) `sppr425` `sppr720` `sppr748` (derrubam) `sppr609` (so morto-vivo, sem salvaguarda, confunde) `sppr511` (mata) `sppr617` (tempo 2, poupa o mesmo alinhamento; o 10d6 do livro pede seis sacerdotes).
+
+### 4. Igual ao livro, e a rival cobra algo em troca: ficam
+`spwi304` `spwi308` (10d6 e o teto do livro; a Caveira so estoura quando alguem chega perto) `spwi327` `spwi503` `spwi712` (na hora; a Tempestade Acida espalha o dano por rodadas) `spwi812` `spwi615` (so inimigo) `sppr304` (armadilha que fica) `sppr313` `sppr314` (por alinhamento; Espinhos so fere quem anda dentro) `spwi248` (tempo 1, sem salvaguarda) `spwi726` (tempo 1).
+
+### 5. Sem fonte achada: seguem abertas, sem decisao
+`spwi119` (4 de dano fixo; 171 criaturas usam), `spwi628` (3d8 no 6o circulo), `sppr523` (sem pagina; a irma de um alvo nao tem salvaguarda).
+
+### Erros achados no medidor (consertar em ferramentas/magias_que_valem.py com a leva fechada)
+- "sem pagina na 2a edicao" e falso para `spwi435` (PHB 208), `sppr528` (PHB 286), `sppr328` (S&M 164), `sppr332` (Faiths & Avatars, 4o circulo) e `sppr739` (inversa de Regenerate, PHB).
+- `dano()` nao soma pulso do projetil, subefeito por segundo (272), carga repetida (333), arma criada nem explosao do projetil.
+
+### Numeros da partida de 29/12, 21h40 (nivel 20, um alvo parado que falha em tudo; `partida.txt`, saida 0, controles certos)
+| Magia | Dano do comeco ao fim | Conclusao |
+|---|---|---|
+| Muralha de Fogo `spwi435` e `sppr528` | 30 e 30; 26 e 26 (aos 9 s e no fim) | **DEFEITO: bate uma vez**; o texto diz 5 rodadas. Conserto na parte 11 do 2290 (projetil proprio) |
+| `sppr422` | 6 aos 9 s, 12 no fim | fere por pulso: fica |
+| `spwi422` 81, `spwi429` 128, `sppr739` 180, `spwi911` 92 | | ferem por segundo ou por pulso: ficam |
+| `sppr517` 19, `sppr717` 36, `sppr319` 20 | | baixo, mas prendem, afligem ou espantam: ficam |
+| `sppr325` | 0 | nao prova nada: dois pulsos com 50% cada dao zero em 1 de cada 4 vezes; medir de novo antes de concluir |
+
+### Mudancas de decisao ao escrever a parte 11 (29/12, 22h)
+- Incinerador: o alcance NAO muda. E um numero so da magia, e as 166 criaturas que a usam ganhariam alcance junto.
+- Toque Macabro: o turno de hoje e o piso; pelo livro ela encurtaria ate o 6o nivel.
+- Muralha do sacerdote: 4d4 + nivel, mas o teto de +20 FICA: com cinco golpes em vez de um, sem teto daria 250 no nivel 40.
+- Jato de Espinhos: 1d3 por nivel em cada inimigo do cone, ate 20d3, Salvamento para metade.
+- Do inimigo nada muda: quem nao e inimigo leva a magia de antes; o Toque pergunta quem lancou.
+
+### O que a partida mudou no conserto
+- Projétil de muralha bate a cada instante em quem está dentro (1824 de dano em 4 s): uma trava de 6 s no próprio feitiço deixa um golpe por rodada, cinco ao todo (110 a 160 a do mago no nível 20; 120 a 180 a do sacerdote).
+- Lâmina de Fogo: o +2 entrou. Ferir o morto-vivo que só arma mágica fere ficou de FORA: 341 deles são imunes a arma sem a marca de mágica, e pôr a marca feriria também 327 vivos que o livro poupa.

@@ -108,6 +108,17 @@ def no_alvo():
     return out, " ".join(f"log:UVREF.{l[0][:-1]}.0[.] " + " ".join(f"foto:{n} espera:.15" for n in l) for l in ls) + " log:UVREF.fim", ls
 
 
+def pergaminho():
+    """P357: a mesma magia (Armadura) lida do pergaminho em quatro direcoes e, por fim, da memoria, que nao pode mostrar pergaminho nenhum"""
+    out, ls = COMECO + equipa("staf01") + [(500, eu('GiveItemCreate("scrl67",Myself,9,1,1)'))], []
+    for d in range(4):
+        out += [(300, eu(f"Face({4 * d})") + VE), (300, eu('UseItem("scrl67",Myself)')), (300, f"uvLog('perg{d} 0.')"), (6900, eu("ClearActions()"))]
+        ls.append([f"perg{d}{j}" for j in range(8)])
+    out += [(300, eu("Face(0)")), (300, eu("ForceSpell(Myself,WIZARD_ARMOR)")), (300, "uvLog('mem 0.')"), (3500, "uvLog('fim')")]
+    ls.append([f"mem{j}" for j in range(8)])
+    return out, " ".join(f"log:UVREF.{l[0][:-1]}.0[.] " + " ".join(f"foto:{n} espera:.3" for n in l) for l in ls) + " log:UVREF.fim", ls
+
+
 def tempos(diario):
     """[(tiques do pedido ao gasto)] de cada uso anotado no diario"""
     out, pede = [], {}
@@ -134,7 +145,7 @@ def passos():
 def folha(pasta, destino, lado=120, esc=2, ls=None):
     from PIL import Image, ImageDraw
     ls = ls or nomes()
-    titulos = [""] if ls[0][0] == "u0" else ["varinha num alvo", "andar no meio"] if ls[0][0] == "alvo0" else list(SEQ.values()) if ls[0][0] == "golpe0" else list(ARMAS.values()) + ["andar", "conjurar", "luta", "paz de novo"]
+    titulos = ["pergaminho"] * 4 + ["da memoria"] if ls[0][0] == "perg00" else [""] if ls[0][0] == "u0" else ["varinha num alvo", "andar no meio"] if ls[0][0] == "alvo0" else list(SEQ.values()) if ls[0][0] == "golpe0" else list(ARMAS.values()) + ["andar", "conjurar", "luta", "paz de novo"]
     o = Image.new("RGB", (8 * lado * esc, len(ls) * lado * esc))
     falta = 0
     for y, l in enumerate(ls):
@@ -176,6 +187,7 @@ def main(argv=None):
     ap.add_argument("--armas", type=lambda x: x.split(","), help="so estas (codigos dos itens; ARMA+ESCUDO ou ARMA+ARMA poe a segunda na outra mao); tres por vez, 80 s. Andar, conjurar e lutar sao com a ultima")
     ap.add_argument("--feitico", action="store_true", help="P356: so conjurar, com cada arma, em quatro direcoes; depois golpeado, carregado e morto no meio do feitico")
     ap.add_argument("--usar", action="store_true", help="P185 e P186: pocao, pergaminho e varinha nas oito direcoes, e o tempo de cada uso")
+    ap.add_argument("--pergaminho", action="store_true", help="P357: o pergaminho flutua enquanto se conjura a magia dele; a da memoria nao tem pergaminho (use --corpo de mago, 0x6200)")
     ap.add_argument("--cega", action="store_true", help="a mesma partida com a biblioteca so anotando os tempos, sem mudar desenho")
     ap.add_argument("--sem-biblioteca", action="store_true", help="a mesma partida como o motor faz, para comparar")
     a = ap.parse_args(argv)
@@ -190,6 +202,8 @@ def main(argv=None):
     if a.usar:
         roteiro = {f"{c}-{n}": usar(x) for c in casos for x, n in COISAS.items()} | {f"{c}-alvo": no_alvo() for c in casos}
         casos = {k: casos[k.rsplit("-", 1)[0]] for k in roteiro}
+    if a.pergaminho:
+        roteiro = {c: pergaminho() for c in casos}
     if a.feitico:  # duas partidas curtas por corpo: depois de uns 80 s uma conversa da area rouba a camera
         roteiro = {f"{c}{n}": f() for c in casos for n, f in (("-armas", feitico_armas), ("-meio", feitico_meio))}
         casos = {k: casos[k.rsplit("-", 1)[0]] for k in roteiro}
@@ -201,7 +215,7 @@ def main(argv=None):
             base = bases[caso] = a.destino / "base" / caso
             shutil.rmtree(base, ignore_errors=True)
             shutil.copytree(a.base, base)
-            gam, lutador = v.gam_de(base), bytearray(pn.ficha(molde, 2, (20, 0)))
+            gam, lutador = v.gam_de(base), bytearray(pn.ficha(molde, 1 if a.pergaminho else 2, (20, 0)))
             if corpo:
                 struct.pack_into("<I", lutador, 0x28, corpo)
             gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
@@ -234,7 +248,7 @@ def main(argv=None):
         return 2
     if a.usar and not a.so_folha:
         print("tiques do pedido ao gasto, por uso:", tempos(diario))
-    return 0 if not falta and (a.feitico or a.usar or all(pn.lidos(a.destino / c) for c in casos)) else 2
+    return 0 if not falta and (a.feitico or a.usar or a.pergaminho or all(pn.lidos(a.destino / c) for c in casos)) else 2
 
 
 if __name__ == "__main__":

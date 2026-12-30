@@ -136,7 +136,7 @@ def main(argv=None):
         arq, cria = pessoas(d, l)
         arma = l.ler(s.ARMAS["UVARR1"].lower(), "itm")
         if a.instalado:
-            if not all((a.copia / "override" / z).is_file() for z in ("uvperto.spl", "uvlonge.spl")):
+            if not s.tem_2330(a.copia):
                 sys.exit("a copia nao tem o componente 2330 (uvperto.spl, uvlonge.spl)")
             arq["uvarr1.itm"] = arma
         else:

@@ -1,0 +1,54 @@
+"""Componente 2380: entra com os desenhos gerados, troca os antigos, sai devolvendo o que havia, e sem a pasta gerada nao instala"""
+import re
+import shutil
+import struct
+import subprocess
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+LIB = RAIZ / "mods/univo_eet/lib"
+TLK = b"TLK V1  " + struct.pack("<HII", 0, 1, 18 + 26) + bytes(26)
+
+
+def jogo(t):
+    for d in ("override", "lang/pt_BR", "univo_eet/lib"):
+        (t / d).mkdir(parents=True)
+    (t / "chitin.key").write_bytes(b"KEY V1  " + struct.pack("<IIII", 0, 0, 24, 24))
+    (t / "lang/pt_BR/dialog.tlk").write_bytes(TLK)
+    (t / "lang/en_US").symlink_to("pt_BR")
+    shutil.copy(LIB / "gestos.tph", t / "univo_eet/lib")
+    (t / "univo_eet/univo_eet.tp2").write_text("BACKUP ~univo_eet/backup~\nAUTHOR ~u~\nBEGIN ~a~\nINCLUDE ~univo_eet/lib/gestos.tph~\n")
+    (t / "WeiDU.log").touch()
+    (t / "override/WQLS1GD.BAM").write_bytes(b"velho")
+
+
+def weidu(t, modo):
+    return subprocess.run(["weidu", "univo_eet/univo_eet.tp2", modo, "0", "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view"],
+                          cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60)
+
+
+def test_entra_e_sai_como_achou(tmp_path):
+    jogo(tmp_path)
+    g = tmp_path / "univo_eet/gestos"
+    g.mkdir()
+    novos = {"WQLS1GD.BAM": b"BAM V1  novo", "UVUS0000.BAM": b"BAMCV1  x", "uvguard.txt": b"WQLS1\n", "uvusar.txt": b"POTN08 UVUS0000 1\n", "uvmaos.bin": bytes(104)}
+    for n, b in novos.items():
+        (g / n).write_bytes(b)
+    r = weidu(tmp_path, "--force-install")
+    assert r.returncode == 0 and "ERROR" not in r.stdout, r.stdout[-1500:]
+    assert {p.name.lower(): p.read_bytes() for p in (tmp_path / "override").iterdir()} == {n.lower(): b for n, b in novos.items()}
+    r = weidu(tmp_path, "--force-uninstall")
+    assert {p.name.lower(): p.read_bytes() for p in (tmp_path / "override").iterdir()} == {"wqls1gd.bam": b"velho"}, r.stdout[-1500:]
+
+
+def test_sem_os_desenhos_nao_instala(tmp_path):
+    jogo(tmp_path)
+    assert "INSTALLED" not in weidu(tmp_path, "--force-install").stdout.replace("NOT INSTALLED", "")
+    assert [p.name for p in (tmp_path / "override").iterdir()] == ["WQLS1GD.BAM"]
+
+
+def test_ligado_no_mod_na_ordem_e_na_conferencia_final():
+    assert "DESIGNATED 2380" in (RAIZ / "mods/univo_eet/univo_eet.tp2").read_text(encoding="utf-8")
+    ordem = re.search(r'^ORDEM="([\d ]+)"', (RAIZ / "ferramentas/instalar_na_prova.sh").read_text(encoding="utf-8"), re.M)[1].split()
+    assert max(ordem.index(x) for x in ("1110", "1130", "1200", "2080", "2100", "2370")) < ordem.index("2380") < ordem.index("1690")
+    assert (RAIZ / "ferramentas/provar_final.sh").read_text(encoding="utf-8").count("tem 2380") == 2

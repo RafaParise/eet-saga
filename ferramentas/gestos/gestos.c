@@ -11,6 +11,8 @@
  * Varinha, pocao e pergaminho (P185, P186). Quem usa um deles, parado, toma por instantes a pose de um arquivo que o corpo ja tem (tiro de arco, de besta, conjurar) com o objeto na mao, do
  *   icone do item; a arma vai ao corpo. O uso e do motor, no tempo dele: aqui so se anota quem usou o que. Andar, golpear, levar dano ou conjurar vencem a pose na hora. Desenhos e
  *   lugares da mao: usadas.py (uvusar.txt, uvmaos.bin, UVUSnnnn).
+ * Pergaminho que lanca magia (P357). O motor le o pergaminho e, em seguida, faz a pessoa conjurar. Conjuracao que comeca logo depois de um pergaminho e dele: ele flutua diante da pessoa,
+ *   abaixo do brilho, ate ela acabar. Magia da memoria nao tem pergaminho antes, e nao mostra nada.
  * UVGESTOS_LOG=arquivo anota cada mudanca, e UVGESTOS_CEGA=1 anota sem mudar o desenho (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -152,6 +154,7 @@ static const char *const POSE[3] = {"SA", "SX", "CA"};
 /* os quadros da pose, um a cada dois tiques; o ultimo fica. [corpo novo, corpo antigo]. O ultimo e o FICA do usadas.py, onde a mao foi medida */
 static const unsigned char SOBE[2][3][6] = {{{2, 3, 4, 5, 6, 6}, {3, 4, 5, 6, 7, 8}, {10, 11, 30, 30, 30, 30}}, {{1, 2, 3, 5, 5, 5}, {3, 4, 5, 6, 6, 6}, {0, 0, 0, 0, 0, 0}}};
 static const int SOBRA[3] = {10, 24, 10}; /* tiques que a pose dura depois do uso: a pocao sai na hora, e e so aqui que se ve beber */
+#define LOGO 30   /* tiques entre o uso do pergaminho e a conjuracao que e dele */
 #define MINIMO 24 /* o que esperou pela rodada sai na hora: a pose dura ao menos isto */
 #define QUADRADO 40 /* o quadro do objeto, com o centro no meio */
 
@@ -190,14 +193,14 @@ static int segunda_arma(char *f) { /* CONJUNTO+LETRAS+O+G1; sem o O e escudo, qu
 }
 
 /* ---------- em paz ou em luta, por personagem ---------- */
-struct visto { char *a; unsigned luta; char paz; unsigned agora, desde, ate; struct item *usa; }; /* agora: o relogio no ultimo desenho; desde e ate: do comeco ao fim do uso */
+struct visto { char *a; unsigned luta; char paz; unsigned agora, desde, ate; struct item *usa; char conjura, flutua; }; /* agora: o relogio no ultimo desenho; desde e ate: do comeco ao fim do uso */
 static struct visto vistos[2048];
 static struct visto *de_quem(char *a) {
     unsigned h = ((uintptr_t)a >> 4) * 2654435761u >> 21;
     for (int k = 0; k < 8; k++) if (vistos[(h + k) & 2047].a == a) return &vistos[(h + k) & 2047];
     for (int k = 0; k < 8; k++) if (!vistos[(h + k) & 2047].a) { h += k; break; }
     struct visto *v = &vistos[h & 2047];
-    *v = (struct visto){a, 0, 1, 0, 0, 0, 0};
+    *v = (struct visto){.a = a, .paz = 1};
     return v;
 }
 
@@ -218,6 +221,11 @@ static void repara(const struct forma *f, char *a, char *s) { /* so depois do de
     if (luta) v->luta = agora ? agora : 1;
     char paz = !v->luta || agora - v->luta > GUARDA;
     if (diario && paz != v->paz) fprintf(diario, "%u %d %s\n", agora, EM(int, s + 0x48), paz ? "guarda" : "saca"), fflush(diario);
+    if (ca && !v->conjura) {
+        v->flutua = v->usa && v->usa->gesto == LER && v->usa->obj && agora - v->ate <= LOGO;
+        if (diario) fprintf(diario, "%u %d conjura%s\n", agora, EM(int, s + 0x48), v->flutua ? " do pergaminho" : ""), fflush(diario);
+    }
+    v->conjura = ca;
     v->paz = paz, v->agora = agora;
 }
 
@@ -254,18 +262,21 @@ struct antes { char *parte[5]; int com_arma, com_elmo, na_frente; struct troca a
 
 /* a pose de quem usa um objeto: o que por no lugar do corpo e do elmo, e onde fica o objeto. 0 = nao esta usando nada */
 struct pose { char *corpo, *elmo, *obj; int ciclo, quadro, ca, rabo, x, y; };
+static struct maos *maos_de(const struct forma *f, char *a) {
+    char chave[8] = {0};
+    memcpy(chave, a + f->ca + NOME, 8);
+    size_t n = strnlen(chave, 8);
+    if (n < 6 || !nmaos) return 0;
+    chave[n - 2] = chave[n - 1] = 0;
+    return bsearch(chave, maos, nmaos, sizeof *maos, ordem);
+}
 static int pose(const struct forma *f, char *a, int g, int d, int lado_e, struct pose *p) {
     struct visto *v = de_quem(a);
     if (!v->usa || g < 1 || g >= f->dano) return 0;
     int passou = v->agora - v->ate, t = v->agora - v->desde, q = v->usa->gesto;
     if ((passou > SOBRA[q] && t > MINIMO) || passou < -30) return 0;
     uint64_t nome = EM(uint64_t, a + f->ca + NOME);
-    char chave[8] = {0};
-    memcpy(chave, &nome, 8);
-    size_t n = strnlen(chave, 8);
-    if (n < 6) return 0;
-    chave[n - 2] = chave[n - 1] = 0;
-    struct maos *m = nmaos ? bsearch(chave, maos, nmaos, sizeof *maos, ordem) : 0;
+    struct maos *m = maos_de(f, a);
     if (!m) return 0;
     char fim[4];
     snprintf(fim, sizeof fim, "%s%s", POSE[q], lado_e ? "E" : "");
@@ -317,7 +328,10 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
     }
     if (!ca && !u.corpo && !de_quem(a)->paz) return;
     char *arma = a + f->arma_g1, *corpo = EM(char *, a + f->parte[CORPO]), *nova = EM(void *, a + f->parte[ARMA]) ? desenho(arma) : 0;
-    if (!nova && !u.corpo) return;
+    struct visto *v = de_quem(a);
+    struct maos *m = ca && v->conjura && v->flutua ? maos_de(f, a) : 0;
+    char *solto = m ? figura(v->usa->obj, "") : 0;
+    if (!nova && !u.corpo && !solto) return;
     if (d < 0 || d > 15) return;
     if (direita && (f == &N || ESPELHA)) d = 16 - d, direita = 0;
     int q = QUADRO(corpo), dirs = f == &N ? 9 : 16;
@@ -333,6 +347,7 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
             q += n - (de_quem(a)->usa->gesto == VARINHA ? 2 : 1) * k;
         }
         ca = 1;
+    } else if (!nova) {
     } else if (f == &N) { /* a fila do GD: os grupos do G1 e, em seguida, os do CA */
         for (int c = d; c < (ca ? 99 : 9 * g); c += 9) q += comprimento(arma, c);
         if (ca) for (int c = d; c < 9 * g; c += 9) q += comprimento(corpo, c);
@@ -349,6 +364,11 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
         if (u.elmo) veste(&b->h, b->parte[ELMO], u.elmo, u.ciclo, u.quadro);
         b->obj = u.obj, b->x = espelho ? -u.x : u.x, b->y = u.y, b->obj_atras = d > 4 && d < 12;
         if (u.obj) CICLO(u.obj) = d, QUADRO(u.obj) = 0, PRONTO(u.obj) = 0;
+    }
+    if (solto) { /* sobe e desce um pouco, para se ver que flutua */
+        static const signed char SOBE_DESCE[8] = {0, 1, 2, 2, 1, 0, -1, -1};
+        b->obj = solto, b->x = espelho ? -m->xy[LER][d][0] : m->xy[LER][d][0], b->y = m->xy[LER][d][1] + 9 - SOBE_DESCE[v->agora / 3 & 7], b->obj_atras = d > 4 && d < 12;
+        CICLO(solto) = d, QUADRO(solto) = 0, PRONTO(solto) = 0;
     }
     char *escudo = b->parte[ESCUDO], *outra = escudo && (ca || segunda_arma(a + f->escudo_g1)) ? desenho(a + f->escudo_g1) : 0, *elmo = b->com_elmo && (!u.corpo || u.elmo) ? b->parte[ELMO] : 0;
     int atras2 = outra && comprimento(outra, d) > 0;

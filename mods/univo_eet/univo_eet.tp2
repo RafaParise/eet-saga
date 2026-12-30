@@ -1662,6 +1662,14 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/voo_do_arremesso.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P125, P185, P186 e P356 (Rafael, 29/12): arma guardada no corpo, maos livres ao conjurar, varinha, pocao e pergaminho na mao. DEPOIS de tudo que muda item, icone ou boneco. univo_eet/gestos/ e gerado NA HORA: gestos.py montar JOGO JOGO/univo_eet/gestos. Teste: test_gestos_mod.py
+BEGIN @1627 DESIGNATED 2380 LABEL ~univo_eet-gestos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/gestos~ @3
+
+INCLUDE ~univo_eet/lib/gestos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

@@ -478,7 +478,7 @@ Ainda sem lugar nas seções acima.
 - P354 📋 Movimento próprio para detectar armadilhas e ilusões e para desarmar armadilhas (e abrir fechaduras)
 - P355 📋 Movimento próprio para roubar, de pessoas e de animais
 - P356 🔨 Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta
-- P357 📋 Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros
+- P357 🔨 Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros
 - Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
 - Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
 - Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
@@ -516,6 +516,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2350: Itens de teste, sem livro que os descreva, ficam fora do jogo
 - Componente 2360: O Escudo de Fogo do Balor marca quem o tem
 - Componente 2370: Adaga, dardo, azagaia, machado e martelo arremessados voam mais depressa
+- Componente 2380: Armas guardadas no corpo em paz, mãos livres ao conjurar, e varinha, poção e pergaminho na mão de quem usa
 
 # Por dentro do projeto
 
@@ -530,9 +531,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 187 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 188 componentes, um a um |
 
-Em números: 741 programas em Python e 2749 testes automáticos.
+Em números: 743 programas em Python e 2767 testes automáticos.
 
 ## Como o trabalho é conferido
 

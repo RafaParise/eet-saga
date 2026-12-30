@@ -6,8 +6,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 140 |
 | Provado em cópia | 18 |
-| Em andamento | 74 |
-| Na fila | 43 |
+| Em andamento | 75 |
+| Na fila | 42 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 2 |
@@ -181,7 +181,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P329 | Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais | Na versão final: docs com toda classe e kit que acha armadilha (tirados do jogo por programa), como cada um acha e o que consegue fazer com ela, pelo livro com página ou link; diferença medida em partida com a mesma armadilha para ladrão, xamã e monge; texto igual ao efeito; sem quebrar o P275 (quem acha também tenta desarmar) |
 | P330 | Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo | Na versão final: em partida, quem tem Punga ataca corpo a corpo e o jogo tenta o roubo sozinho, com chance pela perícia e regra de livro com página ou link; item roubado vai para a mochila e some do inimigo, sem duplicar; item de história e item preso nunca saem; falha tem consequência escrita; funciona com mochila cheia; vale para todas as classes que têm Punga; texto igual ao efeito |
 
-## 🔨 Em andamento (74)
+## 🔨 Em andamento (75)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -259,8 +259,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P345 | Arma arremessada voa na velocidade que condiz: faca, martelo e machado hoje são lentos no ar (exemplos dele; vale para toda arma e objeto que se joga, dardo e azagaia inclusive) | Na versão final: tabela com 100% dos projéteis de arma arremessada, a velocidade antiga e a nova, tirada de medida ou de fonte escrita; programa em 0 para arremessada fora da tabela; em partida, tempo de voo medido na mesma distância de adaga, martelo, machado, azagaia e dardo, antes e depois, ao lado da flecha; dano, acerto, alcance e ataques por rodada iguais aos de antes |
 | P347 | Mais formas de arremessar e de golpear, somadas às originais e sorteadas, para nunca ver sempre o mesmo movimento | Na versão final: docs com os movimentos de cada tipo de arma e de cada corpo, os originais e os novos; 0 movimento original removido (comparado por conteúdo); toda arma de arremesso e de mão com pelo menos três movimentos sorteados; sequência de fotos em luta mostrando os diferentes, em corpo novo e antigo; arma sempre na mão certa (mao_e_arma.py em 0) |
 | P356 | Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta | Na versão final: em partida, sequência de fotos com arma de uma mão, de duas mãos, arco, duas armas e escudo: a arma sai da mão, aparece guardada, o feitiço sai e ela volta; varinha usada fica na mão; ataque, defesa e tempo de conjuração iguais aos de antes; interrompido, morto ou carregado no meio, a arma volta; depende do P125 |
+| P357 | Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros | Na versão final: em partida, foto da mesma magia lançada da memória (sem pergaminho) e do pergaminho (com ele), por mago, sacerdote e ladrão; 100% dos pergaminhos por programa; o pergaminho some ao fim, como no livro, com a página em docs; tempo e efeito iguais aos de antes |
 
-## 📋 Na fila (43)
+## 📋 Na fila (42)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -306,7 +307,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P353 | Discípulo de dragão com movimento do corpo ao soprar (fogo e os outros elementos) | Na versão final: em partida, sequência de fotos do discípulo soprando, em homem e mulher: o corpo se inclina e o sopro sai da boca, com o elemento da espécie dele; vale para todo personagem jogável com sopro, por lista de programa; dano, área e tempo iguais aos de antes |
 | P354 | Movimento próprio para detectar armadilhas e ilusões e para desarmar armadilhas (e abrir fechaduras) | Na versão final: em partida, sequência de fotos de cada perícia (procurar armadilha, achar ilusão, desarmar, abrir fechadura), diferentes entre si, em corpo alto e baixo; a chance e o tempo da perícia iguais aos de antes; save abre no meio da ação |
 | P355 | Movimento próprio para roubar, de pessoas e de animais | Na versão final: em partida, sequência de fotos de Punga contra uma pessoa e contra um animal (o ladrão se abaixa no animal), com sucesso e com falha; chance pela perícia igual à de antes; docs com quais animais têm o que roubar e a fonte |
-| P357 | Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros | Na versão final: em partida, foto da mesma magia lançada da memória (sem pergaminho) e do pergaminho (com ele), por mago, sacerdote e ladrão; 100% dos pergaminhos por programa; o pergaminho some ao fim, como no livro, com a página em docs; tempo e efeito iguais aos de antes |
 
 ## 💬 Aguarda decisão (3)
 

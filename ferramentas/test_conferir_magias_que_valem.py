@@ -23,6 +23,9 @@ GRAUS = {f"uvdmal{x}.spl" for x in "1234uwp"}
 INVOCA = [n for n in c.INVOCA]
 INVOCA_VELHO = [f"{x}.cre" for x, _ in c.INVOCADOS.values()] + [f"{x}.eff" for _, x in c.INVOCADOS.values()] + ["b1-20m4.itm", "uvmi30.pro"]
 INVOCA_NOVO = {f"{n}.{e}" for n in c.INVOCADOS for e in ("cre", "eff")} | {f"uvred{x}.spl" for x in ("ma", "mm", "dj", "dm", "dt", "ds")} | {"uvengol.spl", "uvredde.eff", "uvargol.itm", "uvaggol.itm", "uvpredm.pro", "uvpredd.pro"}
+LIVRO = [m for m in c.DO_LIVRO] + [x for v, _ in c.DO_LIVRO.values() for x in v]
+LIVRO_ARMAS = [f"{x}.itm" for x in c.ARMAS] + ["spwi117a.spl", "wofire.pro"]
+LIVRO_NOVO = {f"uv{x}.spl" for x in ("inci2", "toqv", "toqg", "toqf", "lamg", "lamf", "espiv", "fermv")} | {"uvmurof.pro"}
 PARTES = {"uvref30", "uvref84", "uvref28", "uvref85", "uvrrfo", "uvrrfr", "uvrmfo", "uvrmfr", "uvrpfo", "uvrpfr"}
 
 
@@ -57,13 +60,13 @@ def jogo(tmp_path_factory):
     (t / "lang/en_US").symlink_to("pt_BR")
     if l.ler("uvref30", "spl"):
         pytest.skip("a copia ja tem o 2290")
-    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL, *INVOCA):
+    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL, *INVOCA, *c.ALIADOS, *LIVRO):
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
     for n in ("scrl67", "z0ring78"):
         (t / f"override/{n}.itm").write_bytes(l.ler(n, "itm"))
     for n, e in (("statdesc", "2da"), ("splprot", "2da"), ("projectl", "ids"), ("bignarea", "pro"), ("ohdetevl", "pro")):
         (t / f"override/{n}.{e}").write_bytes(l.ler(n, e))
-    for n in INVOCA_VELHO:
+    for n in INVOCA_VELHO + LIVRO_ARMAS:
         (t / "override" / n).write_bytes(l.ler(*n.split(".")))
     shutil.copy(LIB, t / "m/lib")
     for n in ("uvdinvd", "uvdmald"):
@@ -91,7 +94,7 @@ def test_as_copias_entram_na_familia(jogo):
 def test_instalar_de_novo_da_no_mesmo_e_so_mexe_no_que_deve(jogo):
     _, (antes, uma, duas), _ = jogo
     assert uma == duas
-    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO, *INVOCA)} | GRAUS | INVOCA_NOVO | {"projectl.ids", "uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
+    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO, *INVOCA, *c.ALIADOS, *(set(LIVRO) - {"sppr206"}))} | GRAUS | INVOCA_NOVO | LIVRO_NOVO | {"chillt.itm", "fblade.itm"} | {"projectl.ids", "uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
 
 
 def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
@@ -252,3 +255,72 @@ def test_invocados_o_conferidor_acusa_cada_quebra(jogo):
         for z in range(f + 48 * i, f + 48 * (i + q), 48):
             for onde in (0, 4, 8, 18, 28):
                 assert c.invocados(Falso(uma | {n: d[:z + onde] + bytes([d[z + onde] ^ 1]) + d[z + onde + 1:]})) or (c.op(d[z:]), onde) == (177, 28), (n, c.op(d[z:]), onde)
+
+
+def test_aliados_so_muda_quem_vem(jogo):
+    """fora os 67, cada forma das tres magias fica igual, na mesma ordem e com o mesmo prazo; o texto so troca a frase de quem vem"""
+    _, (antes, uma, _), _ = jogo
+    for n in c.ALIADOS:
+        a, d = (c.cab(x[f"{n}.spl"]) for x in (antes, uma))
+        assert [(k, [e for e in es if c.op(e) != 67]) for k, es in a] == [(k, [e for e in es if c.op(e) != 67]) for k, es in d]
+        assert [{c.prazo(e) for e in es if c.op(e) == 67} for _, es in a] == [{c.prazo(e) for e in es if c.op(e) == 67} for _, es in d]
+        assert antes[f"{n}.spl"][:0x64] == uma[f"{n}.spl"][:0x64]
+
+
+def test_aliados_nenhuma_ganha_das_outras_em_tudo(jogo):
+    """P336: menos corpos, criatura melhor. Quantas vem cai da VII para a IX; vida, acerto e armadura de cada uma sobem"""
+    l, forca = Leitor(COPIA), []
+    for n, (quer, _) in c.ALIADOS.items():
+        fichas = [(k, v, l.ler(x, "cre")) for (x, k), v in quer.items()]
+        forca.append((sum(k * v for k, v, _ in fichas), min(struct.unpack_from("<H", b, 0x24)[0] for *_, b in fichas), -max(b[0x52] for *_, b in fichas), -max(struct.unpack_from("<h", b, 0x46)[0] for *_, b in fichas)))
+    q, *resto = zip(*forca)
+    assert q[0] > q[1] > q[2] == 100 and all(a < b <= z for a, b, z in resto)
+
+
+def test_aliados_o_conferidor_acusa_cada_quebra(jogo):
+    t, (antes, uma, _), _ = jogo
+    Falso = falso(t)
+    assert c.aliados(Falso(uma)) == []
+    for n in c.ALIADOS:
+        d = uma[f"{n}.spl"]
+        assert c.aliados(Falso(uma | {f"{n}.spl": antes[f"{n}.spl"]})), n
+        h, f = struct.unpack_from("<I", d, 0x64)[0], struct.unpack_from("<I", d, 0x6A)[0]
+        q, i = struct.unpack_from("<HH", d, h + 0x1E)
+        for z in range(f + 48 * i, f + 48 * (i + q), 48):
+            if c.op(d[z:]) == 67:
+                for onde in (0, 2, 4, 8, 12, 14, 19, 20):
+                    assert c.aliados(Falso(uma | {f"{n}.spl": d[:z + onde] + bytes([d[z + onde] ^ 1]) + d[z + onde + 1:]})), (n, z, onde)
+
+
+def test_do_livro_o_inimigo_recebe_e_lanca_o_de_antes(jogo):
+    """o que cai em quem nao e inimigo, e a mao de quem nao e da equipe, em todo nivel: igual ao jogo de antes (dificuldade nao se mexe)"""
+    t, (antes, uma, _), _ = jogo
+    a, d = falso(t)(antes | {"splprot.2da": uma["splprot.2da"]}), falso(t)(uma)
+    for n in (1, 7, 9, 12, 20, 40):
+        for ea in (2, 4, 128):
+            for m in ("spwi217", "uvw217", "sppr426", "uvba05ew", "sppr328", "uvba05cs"):
+                assert c.sobra(a, m, n, {"ea": ea, "geral": 1, "fogo": 0}) == c.sobra(d, m, n, {"ea": ea, "geral": 1, "fogo": 0}) != [], (m, n, ea)
+            for m in c.ARMAS:
+                for geral in (1, 4):
+                    assert c.sobra(a, m, n, {"ea": ea, "geral": geral, "fogo": -50}, "itm") == c.sobra(d, m, n, {"ea": ea, "geral": geral, "fogo": -50}, "itm")
+        assert c.sobra(a, "spwi117", n, {"ea": 255, "geral": 1, "fogo": 0}) == c.sobra(d, "spwi117", n, {"ea": 255, "geral": 1, "fogo": 0}) != []
+    assert uma["wofire.pro"] == antes["wofire.pro"] and uma["spwi117a.spl"] == antes["spwi117a.spl"]
+
+
+def test_do_livro_o_conferidor_acusa_cada_quebra(jogo):
+    t, (antes, uma, _), _ = jogo
+    Falso = falso(t)
+    assert c.do_livro(Falso(uma)) == []
+    for n in [f"{m}.spl" for m in LIVRO if m != "sppr206"] + ["chillt.itm", "fblade.itm"]:
+        assert c.do_livro(Falso(uma | {n: antes[n]})), n
+    for n in LIVRO_NOVO:
+        assert c.do_livro(Falso(uma | {n: b""})), n
+    # cada campo que decide: codigo, os dois parametros, tempo, prazo, chance, recurso, dados e salvaguarda
+    for n in ("spwi217.spl", "sppr328.spl", "uvinci2.spl", "uvlamg.spl", "uvlamf.spl", "uvtoqg.spl", "uvfermv.spl", "uvespiv.spl"):
+        d = uma[n]
+        h, f = struct.unpack_from("<I", d, 0x64)[0], struct.unpack_from("<I", d, 0x6A)[0]
+        q, i = struct.unpack_from("<HH", d, h + 0x1E)
+        for z in range(f + 48 * i, f + 48 * (i + q), 48):
+            campos = {12: (0, 4, 8, 12, 14, 19, 28, 32, 36), 326: (0, 8, 20), 318: (0, 8, 20)}.get(c.op(d[z:]), ())
+            for onde in campos:
+                assert c.do_livro(Falso(uma | {n: d[:z + onde] + bytes([d[z + onde] ^ 1]) + d[z + onde + 1:]})), (n, z, onde)

@@ -743,3 +743,339 @@ ACTION_IF NOT uv_feita9 BEGIN
     STRING_SET_EVALUATE uv_ref9b ~%uv_texto%%WNL%%WNL%%uv_frase%~
   END
 END
+
+// 10. Invocar Aliado da Natureza VII, VIII e IX: na 2a edicao o sacerdote para no 7o circulo, e a IX ganhava das outras duas em tudo (3,4 criaturas e 646 de vida, contra 2,3 e 172).
+//   SRD 3.5, Summon Nature's Ally: "one [do nivel]..., 1d3 [do anterior] creatures of the same kind, or 1d4+1 lower-level creatures of the same kind". Cada uma fica com uma das tres formas:
+//     VII 2 a 5 animais (corpos em campo); VIII um elemental maior, ou dois ou tres comuns (dano e vida somados); IX um anciao (acerto, armadura, salvaguardas, e uma vaga so das cinco de evocado).
+//   O motor sorteia uma vez de 0 a 99 para todos os efeitos do nivel: as faixas se encaixam, e o numero de criaturas sai do mesmo sorteio que a especie. As criaturas nao mudam. Nenhum inimigo decora ou lanca as tres.
+//   magia, ordem, criatura, de => ate
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_chama10 BEGIN
+  sppr740, 0, uvmpber, 0 => 24 sppr740, 1, uvmpber, 0 => 24 sppr740, 2, uvmpber, 7 => 24 sppr740, 3, uvmpber, 13 => 24 sppr740, 4, uvmpber, 19 => 24
+  sppr740, 5, uvmwtwlf, 25 => 49 sppr740, 6, uvmwtwlf, 25 => 49 sppr740, 7, uvmwtwlf, 32 => 49 sppr740, 8, uvmwtwlf, 38 => 49 sppr740, 9, uvmwtwlf, 44 => 49
+  sppr740, 10, uvmcber, 50 => 74 sppr740, 11, uvmcber, 50 => 74 sppr740, 12, uvmcber, 57 => 74 sppr740, 13, uvmcber, 63 => 74 sppr740, 14, uvmcber, 69 => 74
+  sppr740, 15, uvmwrg, 75 => 100 sppr740, 16, uvmwrg, 75 => 100 sppr740, 17, uvmwrg, 82 => 100 sppr740, 18, uvmwrg, 88 => 100 sppr740, 19, uvmwrg, 94 => 100
+  sppr741, 0, uvmear20, 0 => 16
+  sppr741, 1, uvmear16, 17 => 49 sppr741, 2, uvmear16, 17 => 49 sppr741, 3, uvmear16, 34 => 49
+  sppr741, 4, uvmwat20, 50 => 66
+  sppr741, 5, uvmwat16, 67 => 100 sppr741, 6, uvmwat16, 67 => 100 sppr741, 7, uvmwat16, 84 => 100
+  sppr742, 0, uvmear24, 0 => 49
+  sppr742, 1, uvmwat24, 50 => 100
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_conta10 BEGIN
+  sppr740 => ~de dois a cinco animais da mesma espécie: ursos polares, lobos das estepes, ursos das cavernas ou worgs~
+  sppr741 => ~um elemental maior, ou dois ou três elementais comuns, da terra ou da água~
+  sppr742 => ~um único elemental ancião, da terra ou da água~
+END
+ACTION_PHP_EACH uv_conta10 AS uv_mag => uv_frase BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN FAIL ~2290: falta a magia %uv_mag%~ END
+  COPY_EXISTING ~%uv_mag%.spl~ ~override~
+    READ_SLONG 0x50 uv_ref10
+    READ_LONG 0x64 uv_h
+    READ_SHORT 0x68 uv_hq
+    // so mexe se ainda chama as mesmas criaturas: outra coisa ali e de outro mod, e se olha antes
+    READ_LONG 0x6a uv_f
+    SET uv_t = 0
+    FOR (uv_i = 0; uv_i < uv_hq; ++uv_i) BEGIN
+      READ_SHORT (uv_h + 40 * uv_i + 0x1e) uv_q
+      READ_SHORT (uv_h + 40 * uv_i + 0x20) uv_de
+      SET $uv_prazo10(~%uv_i%~) = 0 - 1
+      FOR (uv_k = uv_de; uv_k < uv_de + uv_q; ++uv_k) BEGIN
+        PATCH_IF SHORT_AT (uv_f + 48 * uv_k) = 67 BEGIN
+          SET $uv_prazo10(~%uv_i%~) = LONG_AT (uv_f + 48 * uv_k + 0x0e)
+          READ_ASCII (uv_f + 48 * uv_k + 0x14) uv_x (8) NULL
+          PATCH_IF ~%uv_x%~ STRING_MATCHES_REGEXP ~uvm\(ear16\|ear20\|ear24\|wat16\|wat20\|wat24\|pber\|wtwlf\|cber\|wrg\)$~ BEGIN PATCH_FAIL ~2290: a %uv_mag% chama %uv_x%~ END
+          SET uv_t += 1
+        END
+      END
+      PATCH_IF $uv_prazo10(~%uv_i%~) < 0 BEGIN PATCH_FAIL ~2290: a %uv_mag% nao chama ninguem na forma %uv_i%~ END
+    END
+    PATCH_IF uv_t = 0 BEGIN PATCH_FAIL ~2290: a %uv_mag% nao invoca~ END
+    LPF DELETE_EFFECT INT_VAR match_opcode = 67 END
+    // header conta de 1; 0 = todas as formas
+    FOR (uv_i = 0; uv_i < uv_hq; ++uv_i) BEGIN
+      SET uv_prazo = $uv_prazo10(~%uv_i%~)
+      PATCH_PHP_EACH uv_chama10 AS uv_quem => uv_ate BEGIN
+        PATCH_IF ~%uv_quem_0%~ STRING_EQUAL_CASE ~%uv_mag%~ BEGIN
+          LPF ADD_SPELL_EFFECT INT_VAR header = (uv_i + 1) insert_point = uv_quem_1 opcode = 67 target = 1 timing = 0 resist_dispel = 2 duration = uv_prazo probability1 = uv_ate probability2 = uv_quem_3 STR_VAR resource = EVAL ~%uv_quem_2%~ END
+        END
+      END
+    END
+  BUT_ONLY
+  // o texto: o menu do poder nato e o pergaminho usam o mesmo
+  ACTION_GET_STRREF uv_ref10 uv_texto
+  OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+    COUNT_REGEXP_INSTANCES ~convoca, ao acaso, [^.]*\.~ uv_t
+    PATCH_IF uv_t != 1 BEGIN PATCH_FAIL ~2290: o texto da %uv_mag% nao diz mais quem ela convoca~ END
+    REPLACE_TEXTUALLY ~convoca, ao acaso, [^.]*\.~ ~convoca, ao acaso, %uv_frase%.~
+  END
+  STRING_SET_EVALUATE uv_ref10 ~%uv_novo%~
+END
+
+// 11. Seis magias que ficavam atras das irmas porque faltava nelas algo do livro (P336, lista "a decidir", lida em 29/12/2026), e as duas Muralhas de Fogo, que batiam uma vez em vez de cinco rodadas.
+//   Do INIMIGO nada muda (o Rafael, 26/12/2026: dificuldade nao se mexe): 166 criaturas usam o Incinerador, 179 a Lamina, 21 o Toque, 20 o Jato e 20 a Causar Ferimentos. As que ferem perguntam em quem bateram
+//     (splprot 102 e 112, EA 255 = inimigo): quem nao e inimigo leva a de antes, inteira, por um subfeitico, e o 318 barra o resto. A que se poe em si pergunta quem lancou (EA 2 = da equipe).
+//   Incinerador de Agannazar: Wizard's Spell Compendium: "3-18 points of damage in the first round and 3-18 points the following round". O alcance fica: e um numero so da magia, e mudaria o do inimigo.
+//   Toque Macabro: Player's Handbook, p. 172: "3 rds. + 1 rd./level"; morto-vivo: "save vs. spell or flee for 1d4 rounds + 1 round per level". O turno de hoje e o piso: pelo livro ela encurtaria ate o 6o nivel.
+//     O 24 com parametro 2 = 1 passa da imunidade a medo, que quase todo morto-vivo tem.
+//   Lamina de Fogo: p. 260: "+2 ... if the creature is undead or is especially vulnerable to fire". Ferir o morto-vivo que so arma magica fere NAO da: 341 deles sao imunes a arma sem a marca de magica, o 344 so muda o encanto
+//     (medido em partida, 29/12/2026: 0 de dano), e por a marca feriria tambem 327 vivos que o livro poupa.
+//   Jato de Espinhos: Faiths & Avatars: 4 espinhos por nivel, 1 ponto cada, repartidos, com jogada de ataque. Conversao nossa: 1d3 por nivel em cada inimigo do cone (metade dos espinhos), ate 20d3; a salvaguarda faz a vez do ataque.
+//   Causar Ferimentos Medios: Spells and Magic, p. 164: sem salvaguarda.
+//   Muralha de Fogo: p. 208 (mago, 2d6 + nivel) e p. 286 (sacerdote, 4d4 + nivel). O WOFIRE batia UMA vez, num raio de 30 (medido em partida, 29/12/2026: 30 aos 9 s e 30 no fim); o texto dizia 5 rodadas. Projetil so delas, de 28 s (4 intervalos de 105 quadros; com 90 vivia 24 s e as vezes perdia o quinto golpe),
+//     no raio de 85 (5 pes = a figura das chamas). Projetil de muralha bate a cada instante em quem esta dentro (1824 em 4 s, medido): a trava de 6 s (206, como a de 60 s da Parede de Luz Lunar) deixa um golpe por rodada. O teto de +20 fica. Nenhuma criatura usa as duas; a iwpr427, de uma criatura do Icewind Dale, segue com o WOFIRE.
+
+// as formas da magia: a unica que ha, repetida para os niveis 1 a "quantas"
+DEFINE_PATCH_FUNCTION UV_NIVEIS INT_VAR quantas = 20 BEGIN
+  PATCH_IF SHORT_AT 0x68 != 1 BEGIN PATCH_FAIL ~2290: %SOURCE_FILE% nao tem mais uma forma so~ END
+  READ_LONG 0x64 uv_h
+  READ_LONG 0x6a uv_f
+  READ_SHORT (uv_h + 0x1e) uv_q
+  READ_SHORT (uv_h + 0x20) uv_de
+  PATCH_IF uv_f < uv_h + 40 || BUFFER_LENGTH != uv_f + 48 * (uv_de + uv_q) BEGIN PATCH_FAIL ~2290: %SOURCE_FILE% tem outra ordem por dentro~ END
+  INSERT_BYTES (uv_h + 40) (40 * (quantas - 1))
+  SET uv_f += 40 * (quantas - 1)
+  WRITE_LONG 0x6a uv_f
+  INSERT_BYTES (uv_f + 48 * (uv_de + uv_q)) (48 * uv_q * (quantas - 1))
+  FOR (uv_i = 1; uv_i < quantas; ++uv_i) BEGIN
+    FOR (uv_z = 0; uv_z < 40; uv_z += 4) BEGIN WRITE_LONG (uv_h + 40 * uv_i + uv_z) LONG_AT (uv_h + uv_z) END
+    WRITE_SHORT (uv_h + 40 * uv_i + 0x10) (uv_i + 1)
+    WRITE_SHORT (uv_h + 40 * uv_i + 0x20) (uv_de + uv_q * uv_i)
+    FOR (uv_z = 0; uv_z < 48 * uv_q; uv_z += 4) BEGIN WRITE_LONG (uv_f + 48 * (uv_de + uv_q * uv_i) + uv_z) LONG_AT (uv_f + 48 * uv_de + uv_z) END
+  END
+  WRITE_SHORT (uv_h + 0x10) 1
+  WRITE_SHORT 0x68 quantas
+END
+// tira nome, texto e brilhos de lancamento: vira subfeitico
+DEFINE_PATCH_FUNCTION UV_SUB BEGIN
+  PATCH_FOR_EACH uv_z IN 0x08 0x0c 0x50 0x54 BEGIN WRITE_LONG uv_z (0 - 1) END
+  WRITE_SHORT 0x1c 4
+  LPF DELETE_EFFECT INT_VAR check_headers = 0 match_opcode = 0 - 1 END
+  READ_LONG 0x64 uv_h
+  READ_SHORT 0x68 uv_n
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN WRITE_SHORT (uv_h + 40 * uv_i + 0x26) 1 END
+END
+// quem NAO passa na pergunta leva "velha" e para ali. Entra antes do primeiro efeito "codigo"
+DEFINE_PATCH_FUNCTION UV_SO_PARA INT_VAR codigo = 12 quem = 255 STR_VAR velha = ~~ eu = ~~ BEGIN
+  LPF CLONE_EFFECT INT_VAR multi_match = 1 match_opcode = codigo opcode = 326 parameter1 = quem parameter2 = 112 timing = 1 resist_dispel = 2 duration = 0 dicenumber = 0 dicesize = 0 savingthrow = 0 savebonus = 0 special = 0 STR_VAR insert = ~above~ resource = EVAL ~%velha%~ END
+  LPF CLONE_EFFECT INT_VAR multi_match = 1 match_opcode = 326 opcode = 318 parameter1 = quem parameter2 = 112 timing = 0 resist_dispel = 2 duration = 0 dicenumber = 0 dicesize = 0 savingthrow = 0 savebonus = 0 special = 0 STR_VAR match_resource = EVAL ~%velha%~ insert = ~below~ resource = EVAL ~%eu%~ END
+END
+
+OUTER_SET uv_feita11 = 0
+COPY_EXISTING ~spwi217.spl~ ~override~
+  SET uv_feita11 = INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvinci2~) >= 0
+BUT_ONLY
+ACTION_IF NOT uv_feita11 BEGIN
+  // quem o fogo fere a mais: a tabela le a resistencia sem sinal, e -50 passa de 127 (com "ate -1" passava todo mundo: medido em partida, 29/12/2026)
+  OUTER_SET uv_vuln11 = 0 - 1
+  COPY_EXISTING ~splprot.2da~ ~override~
+    COUNT_2DA_ROWS 4 uv_lin
+    FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 1 4 uv_a
+      READ_2DA_ENTRY uv_i 2 4 uv_b
+      READ_2DA_ENTRY uv_i 3 4 uv_c
+      PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~14 127 3~ BEGIN SET uv_vuln11 = uv_i END
+    END
+    PATCH_IF uv_vuln11 < 0 BEGIN PATCH_FAIL ~2290: splprot.2da sem a pergunta da resistencia ao fogo~ END
+  BUT_ONLY
+
+  // subfeiticos novos. codigo alvo p1 p2 tempo duracao dados lados salvaguarda chance_de chance_ate recurso
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_faz11 BEGIN
+    uvinci2, 0 => ~321 2 0 0 1 0 0 0 0 0 100 UVINCI2~ uvinci2, 1 => ~12 2 0 524288 4 6 3 6 16777216 0 100 *~
+    uvtoqg, 0 => ~326 2 0 1 1 0 0 0 0 0 100 UVTOQF~
+    uvtoqf, 0 => ~24 2 0 1 0 6 0 0 1 0 24 *~ uvtoqf, 1 => ~24 2 0 1 0 12 0 0 1 25 49 *~ uvtoqf, 2 => ~24 2 0 1 0 18 0 0 1 50 74 *~ uvtoqf, 3 => ~24 2 0 1 0 24 0 0 1 75 100 *~
+    uvlamg, 0 => ~326 2 0 1 1 0 0 0 0 0 100 UVLAMF~ uvlamg, 1 => ~318 2 0 1 0 0 0 0 0 0 100 UVLAMG~ uvlamg, 2 => ~326 2 0 %uv_vuln11% 1 0 0 0 0 0 100 UVLAMF~
+    uvlamf, 0 => ~12 2 2 524288 1 0 0 0 0 0 100 *~
+  END
+  ACTION_FOR_EACH uv_spl IN uvinci2 uvtoqg uvtoqf uvlamg uvlamf BEGIN
+    CREATE SPL ~%uv_spl%~
+      PATCH_FOR_EACH uv_z IN 0x08 0x0c 0x50 0x54 BEGIN WRITE_LONG uv_z (0 - 1) END
+      WRITE_SHORT 0x1c 4
+      WRITE_LONG 0x34 1
+      WRITE_LONG 0x64 0x72
+      WRITE_SHORT 0x68 1
+      WRITE_LONG 0x6a (0x72 + 40)
+      INSERT_BYTES 0x72 40
+      WRITE_BYTE 0x72 1
+      WRITE_BYTE 0x74 4
+      WRITE_BYTE 0x7e 1
+      WRITE_SHORT 0x80 40
+      WRITE_SHORT 0x82 1
+      WRITE_SHORT 0x98 1
+      SET uv_n = 0
+      PHP_EACH uv_faz11 AS uv_q => uv_l BEGIN
+        PATCH_IF ~%uv_q_0%~ STRING_EQUAL ~%uv_spl%~ BEGIN
+          SPRINT uv_l EVAL ~%uv_l%~
+          INNER_PATCH ~%uv_l%~ BEGIN
+            REPLACE_TEXTUALLY ~ +~ ~%WNL%~
+            SET uv_j = 0
+            PATCH_FOR_EACH uv_c IN op al p1 p2 te du da la sa cd ca re BEGIN
+              READ_2DA_ENTRY uv_j 0 1 uv_v
+              SPRINT $uv_e11(~%uv_c%~) ~%uv_v%~
+              ++uv_j
+            END
+          END
+          SET uv_o = 0x72 + 40 + 48 * uv_n
+          INSERT_BYTES uv_o 48
+          WRITE_SHORT uv_o $uv_e11(~op~)
+          WRITE_BYTE (uv_o + 0x02) $uv_e11(~al~)
+          WRITE_LONG (uv_o + 0x04) $uv_e11(~p1~)
+          WRITE_LONG (uv_o + 0x08) $uv_e11(~p2~)
+          WRITE_BYTE (uv_o + 0x0c) $uv_e11(~te~)
+          WRITE_BYTE (uv_o + 0x0d) ($uv_e11(~op~) = 12 ? 1 : $uv_e11(~op~) = 24 ? 1 : 2)
+          WRITE_LONG (uv_o + 0x0e) $uv_e11(~du~)
+          WRITE_BYTE (uv_o + 0x12) $uv_e11(~ca~)
+          WRITE_BYTE (uv_o + 0x13) $uv_e11(~cd~)
+          SPRINT uv_v $uv_e11(~re~)
+          PATCH_IF NOT ~%uv_v%~ STRING_EQUAL ~*~ BEGIN WRITE_ASCIIE (uv_o + 0x14) ~%uv_v%~ #8 END
+          WRITE_LONG (uv_o + 0x1c) $uv_e11(~da~)
+          WRITE_LONG (uv_o + 0x20) $uv_e11(~la~)
+          WRITE_LONG (uv_o + 0x24) $uv_e11(~sa~)
+          ++uv_n
+        END
+      END
+      WRITE_SHORT 0x90 uv_n
+      // a fuga: 1d4 rodadas mais uma por nivel de quem bate
+      PATCH_IF ~%uv_spl%~ STRING_EQUAL ~uvtoqf~ BEGIN
+        LPF UV_NIVEIS INT_VAR quantas = 40 END
+        FOR (uv_i = 0; uv_i < 40; ++uv_i) BEGIN
+          FOR (uv_k = 0; uv_k < 4; ++uv_k) BEGIN WRITE_LONG (0x72 + 40 * 40 + 48 * (4 * uv_i + uv_k) + 0x0e) (6 * (uv_i + uv_k + 2)) END
+        END
+      END
+  END
+
+  // Incinerador (uvw217 = a do segredo magico do bardo): o fogo da rodada seguinte
+  ACTION_FOR_EACH uv_mag IN spwi217 uvw217 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN
+      COPY_EXISTING ~%uv_mag%.spl~ ~override~
+        PATCH_IF SHORT_AT 0x68 != 1 BEGIN PATCH_FAIL ~2290: a %uv_mag% mudou~ END
+        LPF CLONE_EFFECT INT_VAR multi_match = 1 match_opcode = 12 opcode = 326 parameter1 = 255 parameter2 = 102 timing = 1 resist_dispel = 2 duration = 0 dicenumber = 0 dicesize = 0 savingthrow = 0 STR_VAR insert = ~below~ resource = ~UVINCI2~ END
+      BUT_ONLY
+    END
+  END
+
+  // Toque Macabro
+  COPY_EXISTING ~spwi117.spl~ ~override/uvtoqv.spl~
+    LPF UV_SUB END
+  COPY_EXISTING ~spwi117.spl~ ~override~
+    // na frente do 326 que ja havia (o que limpa a mao)
+    LPF UV_SO_PARA INT_VAR codigo = 326 quem = 2 STR_VAR velha = ~UVTOQV~ eu = ~SPWI117~ END
+    LPF UV_NIVEIS INT_VAR quantas = 40 END
+    READ_LONG 0x64 uv_h
+    READ_LONG 0x6a uv_f
+    FOR (uv_i = 0; uv_i < 40; ++uv_i) BEGIN
+      READ_SHORT (uv_h + 40 * uv_i + 0x1e) uv_q
+      READ_SHORT (uv_h + 40 * uv_i + 0x20) uv_de
+      SET uv_t = 0
+      FOR (uv_k = uv_de; uv_k < uv_de + uv_q; ++uv_k) BEGIN
+        PATCH_IF SHORT_AT (uv_f + 48 * uv_k) = 111 && LONG_AT (uv_f + 48 * uv_k + 0x0e) = 60 BEGIN
+          SET uv_t += 1
+          PATCH_IF uv_i > 6 BEGIN WRITE_LONG (uv_f + 48 * uv_k + 0x0e) (6 * (uv_i + 4)) END
+        END
+      END
+      PATCH_IF uv_t != 1 BEGIN PATCH_FAIL ~2290: o Toque Macabro nao dura mais um turno~ END
+    END
+  BUT_ONLY
+  // a mao: a pergunta do morto-vivo vem antes da trava que o poupa do resto
+  COPY_EXISTING ~chillt.itm~ ~override~
+    PATCH_IF SHORT_AT 0x68 != 1 BEGIN PATCH_FAIL ~2290: a chillt.itm mudou~ END
+    LPF CLONE_EFFECT INT_VAR check_globals = 0 multi_match = 1 match_opcode = 146 opcode = 326 target = 2 parameter1 = 255 parameter2 = 102 timing = 1 resist_dispel = 2 duration = 0 STR_VAR insert = ~first~ resource = ~UVTOQG~ END
+  BUT_ONLY
+
+  // Lamina de Fogo: na arma, porque o +2 depende de quem leva o golpe
+  COPY_EXISTING ~fblade.itm~ ~override~
+    PATCH_IF SHORT_AT 0x68 != 1 BEGIN PATCH_FAIL ~2290: a fblade.itm mudou~ END
+    LPF CLONE_EFFECT INT_VAR check_globals = 0 multi_match = 1 match_opcode = 12 opcode = 326 target = 2 parameter1 = 255 parameter2 = 102 timing = 1 resist_dispel = 2 duration = 0 dicenumber = 0 dicesize = 0 savingthrow = 0 STR_VAR insert = ~last~ resource = ~UVLAMG~ END
+  BUT_ONLY
+
+  // Jato de Espinhos (uvba05ew = a do saber do bardo) e Causar Ferimentos Medios (uvba05cs)
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_velha11 BEGIN sppr426 => uvespiv uvba05ew => uvespiv sppr328 => uvfermv uvba05cs => uvfermv END
+  ACTION_PHP_EACH uv_velha11 AS uv_mag => uv_velha BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN
+      ACTION_IF ~%uv_mag%~ STRING_EQUAL ~sppr426~ || ~%uv_mag%~ STRING_EQUAL ~sppr328~ BEGIN
+        COPY_EXISTING ~%uv_mag%.spl~ ~override/%uv_velha%.spl~
+          LPF UV_SUB END
+          LPF DELETE_EFFECT INT_VAR match_opcode = 324 END
+          PATCH_IF ~%uv_mag%~ STRING_EQUAL ~sppr426~ BEGIN LPF DELETE_EFFECT INT_VAR match_opcode = 174 END END
+      END
+      COPY_EXISTING ~%uv_mag%.spl~ ~override~
+        SET uv_t = 0
+        READ_LONG 0x64 uv_h
+        READ_LONG 0x6a uv_f
+        READ_SHORT (uv_h + 0x1e) uv_q
+        READ_SHORT (uv_h + 0x20) uv_de
+        FOR (uv_k = uv_de; uv_k < uv_de + uv_q; ++uv_k) BEGIN SET uv_t += SHORT_AT (uv_f + 48 * uv_k) = 12 END
+        PATCH_IF uv_t != 1 BEGIN PATCH_FAIL ~2290: a %uv_mag% mudou~ END
+        LPF UV_SO_PARA INT_VAR codigo = 12 quem = 255 STR_VAR velha = EVAL ~%uv_velha%~ eu = EVAL ~%uv_mag%~ END
+        PATCH_IF ~%uv_velha%~ STRING_EQUAL ~uvfermv~ BEGIN
+          LPF ALTER_EFFECT INT_VAR match_opcode = 12 savingthrow = 0 savebonus = 0 special = 0 END
+        END ELSE BEGIN
+          LPF UV_NIVEIS INT_VAR quantas = 20 END
+          READ_LONG 0x64 uv_h
+          READ_LONG 0x6a uv_f
+          FOR (uv_i = 0; uv_i < 20; ++uv_i) BEGIN
+            READ_SHORT (uv_h + 40 * uv_i + 0x1e) uv_q
+            READ_SHORT (uv_h + 40 * uv_i + 0x20) uv_de
+            FOR (uv_k = uv_de; uv_k < uv_de + uv_q; ++uv_k) BEGIN
+              PATCH_IF SHORT_AT (uv_f + 48 * uv_k) = 12 BEGIN
+                WRITE_LONG (uv_f + 48 * uv_k + 0x1c) (uv_i + 1)
+                WRITE_LONG (uv_f + 48 * uv_k + 0x20) 3
+              END
+            END
+          END
+        END
+      BUT_ONLY
+    END
+  END
+
+  // Muralhas de Fogo
+  COPY_EXISTING ~wofire.pro~ ~override/uvmurof.pro~
+    PATCH_IF SHORT_AT 0x204 != 30 || SHORT_AT 0x210 != 500 || BYTE_AT 0x216 != 1 BEGIN PATCH_FAIL ~2290: o wofire.pro mudou~ END
+    WRITE_SHORT 0x204 85
+    WRITE_SHORT 0x206 85
+    WRITE_SHORT 0x210 105
+    WRITE_BYTE 0x216 5
+  ADD_PROJECTILE ~override/uvmurof.pro~
+  OUTER_SET uv_proj = IDS_OF_SYMBOL (~projectl~ ~uvmurof~) + 1
+  ACTION_FOR_EACH uv_mag IN spwi435 sppr528 BEGIN
+    COPY_EXISTING ~%uv_mag%.spl~ ~override~
+      READ_LONG 0x64 uv_h
+      READ_SHORT 0x68 uv_n
+      FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN WRITE_SHORT (uv_h + 40 * uv_i + 0x26) uv_proj END
+      LPF CLONE_EFFECT INT_VAR match_opcode = 12 opcode = 206 parameter1 = 0 parameter2 = 0 timing = 0 resist_dispel = 2 duration = 6 dicenumber = 0 dicesize = 0 STR_VAR insert = ~below~ resource = EVAL ~%uv_mag%~ END
+      // -1 = sem aviso na tela; a CLONE_EFFECT le -1 como "nao mexa"
+      READ_LONG 0x6a uv_f
+      FOR (uv_z = uv_f; uv_z < BUFFER_LENGTH; uv_z += 48) BEGIN PATCH_IF SHORT_AT uv_z = 206 BEGIN WRITE_LONG (uv_z + 4) (0 - 1) END END
+      PATCH_IF ~%uv_mag%~ STRING_EQUAL ~sppr528~ BEGIN LPF ALTER_EFFECT INT_VAR match_opcode = 12 dicenumber = 4 dicesize = 4 END END
+    BUT_ONLY
+  END
+
+  // os textos: tudo o que muda, no lugar; pedaco que nao estiver la para a instalacao
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_diz11 BEGIN
+    spwi217, ~Duração: 1 rodada~ => ~Duração: 2 rodadas~
+    spwi217, ~sofrerá de 3 a 18 pontos de dano\.~ => ~sofrerá de 3 a 18 pontos de dano. O inimigo atingido continua em chamas e sofre mais 3 a 18 pontos na rodada seguinte.~
+    spwi117, ~Duração: 1 turno~ => ~Duração: 1 turno; do 8º nível em diante, 3 rodadas + 1 rodada/nível~
+    spwi117, ~para sua PACA0 por 5 rodadas\.~ => ~para sua PACA0 por 5 rodadas. Já o inimigo morto-vivo atingido precisa ter sucesso numa jogada de Salvamento contra Feitiço ou fugirá por 1d4 rodadas, mais 1 rodada por nível do lançador.~
+    sppr206, ~mais um dano de fogo adicional de 1d2\+4\.~ => ~mais um dano de fogo adicional de 1d2+4. O inimigo morto-vivo, ou especialmente vulnerável ao fogo, sofre mais 2 pontos.~
+    sppr426, ~causando 2d10 pontos de dano perfurante a todas as criaturas dentro da área de efeito, ou 1d10 pontos de dano se elas se Salvarem contra Morte\.~ => ~e cada inimigo dentro dela é atingido por 1d3 espinhos por nível do lançador (máximo de 20d3), com 1 ponto de dano perfurante por espinho. Quem estiver na área e não for inimigo sofre 2d10 pontos. Um Salvamento contra Morte reduz o dano à metade.~
+    sppr328, ~Jogada de Salvamento: 1/2~ => ~Jogada de Salvamento: Nenhuma~
+    sppr328, ~ao alvo (Salvamento contra Feitiço para metade)\.~ => ~ao inimigo tocado, sem jogada de Salvamento (quem não for inimigo pode se Salvar contra Feitiço para metade).~
+    spwi435, ~Área de Efeito: Muralha de 6 metros por 1,5 metro~ => ~Área de Efeito: 1,5 metro em volta das chamas~
+    spwi435, ~Uma cortina de chamas de 6 metros de comprimento queima quem passa por ela: 2d6~ => ~Uma cortina de chamas se ergue no lugar escolhido e, uma vez por rodada, queima todos os que estiverem nela ou junto dela, inclusive os aliados: 2d6~
+    sppr528, ~Área de Efeito: Muralha de 6 metros por 1,5 metro~ => ~Área de Efeito: 1,5 metro em volta das chamas~
+    sppr528, ~Uma cortina de chamas de 6 metros de comprimento queima quem passa por ela: 2d6~ => ~Uma cortina de chamas se ergue no lugar escolhido e, uma vez por rodada, queima todos os que estiverem nela ou junto dela, inclusive os aliados: 4d4~
+    sppr528, ~máximo de 2d6\+20~ => ~máximo de 4d4+20~
+  END
+  ACTION_PHP_EACH uv_diz11 AS uv_onde => uv_frase BEGIN
+    OUTER_SPRINT uv_mag ~%uv_onde_0%~
+    COPY_EXISTING ~%uv_mag%.spl~ ~override~
+      READ_SLONG 0x50 uv_ref11
+    BUT_ONLY
+    ACTION_GET_STRREF uv_ref11 uv_texto
+    OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+      COUNT_REGEXP_INSTANCES ~%uv_onde_1%~ uv_t
+      PATCH_IF uv_t != 1 BEGIN PATCH_FAIL ~2290: o texto da %uv_mag% mudou: %uv_onde_1%~ END
+      REPLACE_TEXTUALLY ~%uv_onde_1%~ ~%uv_frase%~
+    END
+    STRING_SET_EVALUATE uv_ref11 ~%uv_novo%~
+  END
+END

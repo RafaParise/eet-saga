@@ -4,6 +4,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Proposta P336: Ar, Água, Djinn e Aliados feitos; as 55 a decidir com a decisão de cada uma e os números da partida
+- 2290 parte 11: Incinerador queima duas rodadas, Toque Macabro espanta morto-vivo, Lâmina de Fogo +2, Jato de Espinhos por nível, Causar Ferimentos Médios sem salvaguarda e Muralhas de Fogo por cinco rodadas; do inimigo nada muda
+- Fala de 29/12 triada
+- Componente 2380 (gestos no corpo), pergaminho flutuante do P357 escrito, leva 10c fechada em 0
+- 2290 parte 10: Aliado da Natureza VII chama 2 a 5 animais, VIII um elemental maior ou 2 a 3 comuns, IX um anciao; nenhuma ganha das outras em tudo
 - P185 e P186: varinha, poção e pergaminho na mão de quem usa, com o desenho do ícone; visto em partida no humano, nas direções que a prova pegou
 - Desenho do P185 e do P186 pelo que o motor permite
 - P356: escudo vai as costas enquanto conjura; prova de feitiço com cada arma, golpeado, carregado e morto no meio; elfa e humano com a espada junto das costas em partida

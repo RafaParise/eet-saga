@@ -7,6 +7,8 @@ Armadura (PHB 170): toque, uma criatura; a magia, a copia dela e o pergaminho mi
 Detectar Invisibilidade (PHB 182): lancada pela equipe dura 5 rodadas por nivel (40 niveis), com um pulso por rodada so em inimigo, enxergar o invisivel e o icone; a do inimigo segue num instante.
 Detectar o Mal (PHB 182 e 253): 5 rodadas por nivel (mais um turno a do sacerdote); em cada maligno visivel e de fora da equipe, o grau pelo nivel, uma vez por turno; o poder do paladino fica como era.
 Elementais do Ar e da Agua e Djinn (Monstrous Manual): os que a equipe invoca tem o redemoinho, o engolfar e as resistencias; os do inimigo seguem os de sempre, byte a byte.
+Invocar Aliado da Natureza VII, VIII e IX (SRD 3.5, 1 / 1d3 / 1d4+1 da mesma especie): 2 a 5 animais; um elemental maior ou 2 a 3 comuns; um anciao. Sorteia os 100 numeros em cada nivel e confere especie, quantidade e prazo.
+Incinerador, Toque Macabro, Lamina de Fogo, Jato de Espinhos, Causar Ferimentos Medios e as duas Muralhas de Fogo (PHB 172, 208, 260 e 286 e os compendios): simula o que sobra em cada alvo (da equipe, inimigo, morto-vivo, vulneravel ao fogo), do nivel 1 ao 40; quem nao e inimigo leva o de antes.
 A familia vem do jogo: as oito magias e as copias delas (o 321 da copia cita a original).
 Uso: python3 ferramentas/conferir_magias_que_valem.py JOGO     ~20 s; saida 1 = falta alguma coisa
 """
@@ -378,13 +380,138 @@ def invocados(l):
     return ruins
 
 
+ALIADOS = {"sppr740": ({(x, k): v for x in ("uvmpber", "uvmwtwlf", "uvmcber", "uvmwrg") for k, v in zip((2, 3, 4, 5), (7, 6, 6, 6))}, "de dois a cinco animais da mesma espécie: ursos polares, lobos das estepes, ursos das cavernas ou worgs"),
+           "sppr741": ({(f"uvm{x}{d}", k): v for x in ("ear", "wat") for d, k, v in ((20, 1, 17), (16, 2, 17), (16, 3, 16))}, "um elemental maior, ou dois ou três elementais comuns, da terra ou da água"),
+           "sppr742": ({("uvmear24", 1): 50, ("uvmwat24", 1): 50}, "um único elemental ancião, da terra ou da água")}
+
+
+def aliados(l):
+    """[falta] dos Aliados da Natureza do 7o circulo: o que sai em cada numero do sorteio (0 a 99), por nivel"""
+    ruins = []
+    for m, (quer, frase) in ALIADOS.items():
+        d = l.ler(m, "spl")
+        if not d:
+            ruins.append(f"{m}: nao existe")
+            continue
+        for nivel, es in cab(d):
+            chama, sai = [inteiro(e) for e in es if op(e) == 67], {}
+            for n in range(100):
+                x = [e[6] for e in chama if e[7][0] <= n <= e[7][1]]
+                k = (x[0] if len(set(x)) == 1 else tuple(x), len(x))
+                sai[k] = sai.get(k, 0) + 1
+            if sai != quer:
+                ruins.append(f"{m}, nivel {nivel}: chama {sai}")
+            if any((e[1], e[2], e[3], e[4], e[5]) != (1, 0, 0, 0, 6 * max(nivel, 1)) for e in chama):
+                ruins.append(f"{m}, nivel {nivel}: o prazo ou o lugar mudou")
+        if l.txt(struct.unpack_from("<i", d, 0x50)[0]).count(f"convoca, ao acaso, {frase}.") != 1:
+            ruins.append(f"{m}: o texto nao diz quem ela convoca")
+    return ruins
+
+
+ARMAS = {"chillt": "spwi117a", "fblade": ""}  # a arma que a magia cria e o feitico que ela ja lancava
+DO_LIVRO = {  # magia: (copias que mudam junto, frases que o texto tem de ter)
+    "spwi217": (("uvw217",), ("Duração: 2 rodadas", "sofre mais 3 a 18 pontos na rodada seguinte")),
+    "spwi117": ((), ("3 rodadas + 1 rodada/nível", "fugirá por 1d4 rodadas, mais 1 rodada por nível")),
+    "sppr206": ((), ("especialmente vulnerável ao fogo, sofre mais 2 pontos",)),
+    "sppr426": (("uvba05ew",), ("1d3 espinhos por nível do lançador (máximo de 20d3)", "não for inimigo sofre 2d10")),
+    "sppr328": (("uvba05cs",), ("Jogada de Salvamento: Nenhuma", "sem jogada de Salvamento")),
+    "spwi435": ((), ("uma vez por rodada", "2d6 pontos", "1,5 metro em volta")),
+    "sppr528": ((), ("uma vez por rodada", "4d4 pontos", "4d4+20", "1,5 metro em volta"))}
+CONTA = {0: int.__le__, 1: int.__eq__, 2: int.__lt__, 3: int.__gt__, 4: int.__ge__, 5: int.__ne__}
+
+
+def responde(l, linha, n, alvo):
+    """a pergunta da splprot.2da feita a um alvo {EA, GENERAL, fogo}; o que nao se sabe dele responde nao"""
+    t = l.ler("splprot", "2da").decode("latin-1").splitlines()[3:]
+    if not 0 <= linha < len(t):
+        return False
+    _, stat, v, r = t[linha].split()
+    if stat.lower() == "0x103":  # uma pergunta ou a outra
+        return responde(l, int(v), n, alvo) or responde(l, int(r), n, alvo)
+    tem = {0x10A: "ea", 0x10B: "geral", 14: "fogo"}.get(int(stat, 0) if stat != "*" else -1)
+    return tem is not None and CONTA[int(r)](alvo[tem] % 2 ** 32 if tem == "fogo" else alvo[tem], n if v == "-1" else int(v, 0))
+
+
+def sobra(l, nome, nivel, alvo, ext="spl", fundo=0):
+    """[(codigo, p1, p2, tempo, prazo, dados, lados, salvaguarda, especial, chances, recurso)] que pegam no alvo, seguindo os 326 e parando nos 318 e 324 do proprio feitico"""
+    d, out = l.ler(nome, ext), []
+    if not d or fundo > 4:
+        return ["nao existe"]
+    if ext == "itm":
+        f, (q, i) = struct.unpack_from("<I", d, 0x6A)[0], struct.unpack_from("<HH", d, struct.unpack_from("<I", d, 0x64)[0] + 0x1E)
+        es = [d[f + 48 * e:f + 48 * e + 48] for e in range(i, i + q)]
+    else:
+        es = da_forma(d, nivel)
+    for e in es:
+        p1, p2 = struct.unpack_from("<ii", e, 4)
+        if op(e) in (318, 324) and res(e) == nome:
+            if responde(l, p2, p1, alvo):
+                break
+        elif op(e) == 326:
+            if responde(l, p2, p1, alvo):
+                out += sobra(l, res(e), nivel, alvo, "spl", fundo + 1)
+        elif op(e) in (12, 24, 54, 111, 146, 206):
+            out.append((op(e), p1, p2, e[12], struct.unpack_from("<I", e, 14)[0], *struct.unpack_from("<III", e, 28), struct.unpack_from("<I", e, 44)[0], (e[19], e[18]), res(e)))
+    return out
+
+
+def do_livro(l):
+    """[falta] das seis magias que ganharam algo do livro e das duas Muralhas; do inimigo, tudo como era"""
+    if not l.ler("spwi217", "spl"):
+        return ["spwi217: nao existe"]
+    ruins, tudo = [], (0, 100)
+    bicho = lambda ea, geral=1, fogo=0: {"ea": ea, "geral": geral, "fogo": fogo}  # noqa: E731
+    inimigo, equipe = bicho(255), bicho(2)
+
+    def quer(m, nivel, alvo, certo, ext="spl"):
+        if (sai := sobra(l, m, nivel, alvo, ext)) != certo:
+            ruins.append(f"{m}, nivel {nivel}, {alvo}: {sai}")
+    fogo = lambda p1, tempo, prazo, d, x, s=0: (12, p1, 0x80000, tempo, prazo, d, x, s, 0, tudo, "")  # noqa: E731
+    for n in range(1, 41):
+        for m in ("spwi217", "uvw217"):
+            quer(m, n, equipe, [fogo(0, 1, 0, 3, 6, 1 << 24)])
+            quer(m, n, inimigo, [fogo(0, 1, 0, 3, 6, 1 << 24), fogo(0, 4, 6, 3, 6, 1 << 24)])
+        for ea, prazo_ in ((2, max(60, 6 * (3 + n))), (255, 60), (4, 60)):
+            quer("spwi117", n, bicho(ea), [(111, 0, 0, 0, prazo_, 0, 0, 0, 0, tudo, "chillt")])
+        golpe = [(146, 0, 1, 1, 0, 0, 0, 0, 0, tudo, "spwi117a")]
+        foge = [(24, 0, 1, 0, 6 * (k + n), 0, 0, 1, 0, (25 * k - 25, 24 + 25 * k - 25 + (k == 4)), "") for k in (1, 2, 3, 4)]
+        quer("chillt", n, inimigo, golpe, "itm")
+        quer("chillt", n, bicho(255, 4), foge, "itm")
+        quer("chillt", n, bicho(2, 4), [], "itm")
+        for m in ("sppr426", "uvba05ew"):
+            quer(m, n, inimigo, [(12, 0, 0x100000, 1, 0, min(n, 20), 3, 1 << 24 | 4, 256, tudo, "")])
+            quer(m, n, equipe, [(12, 0, 0x100000, 1, 0, 2, 10, 1 << 24 | 4, 256, tudo, "")])
+        for m in ("sppr328", "uvba05cs"):
+            quer(m, n, inimigo, [(12, 14, 0x400000, 1, 0, 0, 0, 0, 0, tudo, "")])
+            quer(m, n, equipe, [(12, 14, 0x400000, 1, 0, 0, 0, 1, 256, tudo, "")])
+        for m, dado in (("spwi435", (2, 6)), ("sppr528", (4, 4))):
+            quer(m, n, equipe, [fogo(min(max(n, 7), 20), 1, 0, *dado), (206, -1, 0, 0, 6, 0, 0, 0, 0, tudo, m)])
+    base, mais = fogo(4, 1, 0, 1, 2), fogo(2, 1, 0, 0, 0)
+    for alvo, certo in ((inimigo, [base]), (equipe, [base]), (bicho(255, 4), [base, mais]), (bicho(255, 1, -1), [base, mais]), (bicho(255, 4, -50), [base, mais]), (bicho(2, 4, -50), [base])):
+        quer("fblade", 1, alvo, certo, "itm")
+    ids = {x.split()[1].lower(): int(x.split()[0], 0) for x in l.ler("projectl", "ids").decode("latin-1").splitlines() if len(x.split()) > 1 and x.split()[0][:1].isdigit()}
+    p = l.ler("uvmurof", "pro")
+    if not p or (*struct.unpack_from("<HH", p, 0x204), struct.unpack_from("<H", p, 0x210)[0], p[0x216]) != (85, 85, 105, 5):
+        ruins.append("uvmurof.pro: nao fica 28 s no lugar")
+    for m in ("spwi435", "sppr528"):
+        d = l.ler(m, "spl")
+        o, q = struct.unpack_from("<IH", d, 0x64)
+        if {struct.unpack_from("<H", d, o + 40 * h + 38)[0] for h in range(q)} != {ids.get("uvmurof", -2) + 1}:
+            ruins.append(f"{m}: nao usa o projetil das cinco rodadas")
+    for m, (copias, frases) in DO_LIVRO.items():
+        for n in (m, *copias):
+            texto = l.txt(struct.unpack_from("<i", l.ler(n, "spl"), 0x50)[0])
+            ruins += [f"{n}: o texto nao diz '{x}'" for x in frases if texto.count(x) != 1]
+    return ruins
+
+
 def faltas(jogo):
     l, cache = Leitor(jogo), {}
     ler = lambda n: cache.setdefault(n, l.ler(n, "spl"))  # noqa: E731
     if fora := [n for n in VALE if not ler(n)]:
         return [f"{n}: nao existe" for n in fora]
     base = familia(l)
-    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l) + invocados(l)
+    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l) + invocados(l) + aliados(l) + do_livro(l)
     for m, o in base.items():
         r = struct.unpack_from("<i", ler(m), 0x50)[0]
         texto = l.txt(r) if r > 0 else None

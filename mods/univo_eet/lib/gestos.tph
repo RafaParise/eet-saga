@@ -1,0 +1,7 @@
+// gestos.tph - P125, P185, P186 e P356: a arma guardada no corpo em paz, as maos livres ao conjurar, e varinha, pocao e pergaminho na mao de quem usa. So desenhos: nenhuma regra muda.
+// Antes de instalar: python3 gestos.py montar JOGO JOGO/univo_eet/gestos   (gera os desenhos a partir das armas, dos corpos e dos icones deste jogo; a pasta fica fora do git)
+// Depois de tudo que cria ou muda item, icone e boneco. Quem mostra e a biblioteca gestos.so, que o lancador liga sozinho quando ha uvguard.txt no override; sem ela o jogo fica como o original.
+ACTION_IF !FILE_EXISTS ~%MOD_FOLDER%/gestos/uvguard.txt~ OR !FILE_EXISTS ~%MOD_FOLDER%/gestos/uvusar.txt~ BEGIN
+  FAIL ~gestos: rode antes o gestos.py montar; falta a pasta %MOD_FOLDER%/gestos~
+END
+COPY ~%MOD_FOLDER%/gestos~ ~override~

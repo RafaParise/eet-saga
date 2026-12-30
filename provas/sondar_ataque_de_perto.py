@@ -49,6 +49,11 @@ def estado_328(estado, modo):
     return struct.pack("<HBBiIBBIBB8sIIIII", 328, 1 if modo == 2 else 2, 0, 0, estado, modo, 0, 0, 100, 0, b"", 0, 0, 0, 0, 1)
 
 
+def tem_2330(copia):
+    """os dois feiticos do componente estao na copia? O WeiDU grava UVPERTO.spl, e no Linux maiuscula conta (29/12, 22h00: a sonda recusou uma copia certa)"""
+    return {"uvperto.spl", "uvlonge.spl"} <= {z.name.lower() for z in (copia / "override").iterdir()}
+
+
 def feiticos(magia):
     vazio = magia([])
     def faz(*efs):  # noqa: E306

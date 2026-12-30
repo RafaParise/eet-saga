@@ -203,3 +203,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2350 | Itens de teste, sem livro que os descreva, ficam fora do jogo |
 | 2360 | O Escudo de Fogo do Balor marca quem o tem |
 | 2370 | Adaga, dardo, azagaia, machado e martelo arremessados voam mais depressa |
+| 2380 | Armas guardadas no corpo em paz, mãos livres ao conjurar, e varinha, poção e pergaminho na mão de quem usa |

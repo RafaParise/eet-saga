@@ -131,7 +131,7 @@ def jogar(d, copia, destino, extra, so=None, instalado=False):
     l = d.mm.gm.Leitor(copia)
     arq, cria = pessoas(d, l)
     if instalado:  # a arma, os feiticos e o roteiro da propria copia; so entra quem le a ficha
-        if not all((copia / "override" / z).is_file() for z in ("uvperto.spl", "uvlonge.spl")):
+        if not s.tem_2330(copia):
             sys.exit("a copia nao tem o componente 2330 (uvperto.spl, uvlonge.spl)")
         arq |= {f"{n.lower()}.itm": l.ler(de.lower(), "itm") for n, de in s.ARMAS.items()}
     else:

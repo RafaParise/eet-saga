@@ -58,3 +58,11 @@ def test_vence_muda_so_o_tempo():
     n = len(a)
     assert novo["uvlonge.spl"] == velho["uvlonge.spl"] and len(b) == n and a[:n - 96] == b[:n - 96]
     assert [(z.struct.unpack_from("<H", b, o)[0], b[o + 0xC], z.struct.unpack_from("<I", b, o + 0xE)[0]) for o in (n - 96, n - 48)] == [(1, 0, 14), (328, 0, 12)]
+
+
+def test_acha_o_2330_com_qualquer_caixa(tmp_path):
+    (tmp_path / "override").mkdir()
+    (tmp_path / "override/UVPERTO.spl").touch()
+    assert not z.s.tem_2330(tmp_path)
+    (tmp_path / "override/uvlonge.SPL").touch()
+    assert z.s.tem_2330(tmp_path)
