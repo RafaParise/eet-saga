@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 140 |
+| Concluído | 141 |
 | Provado em cópia | 25 |
 | Em andamento | 105 |
 | Na fila | 4 |
-| Aguarda decisão | 4 |
+| Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
 | **Total** | **358** |
 
-## ✅ Concluído (140)
+## ✅ Concluído (141)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -157,6 +157,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P299 | Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga | Na versão final: programa em 0 para jogo ou capítulo com loja de armas aberta sem cada tipo de arremesso e de munição, comum e na melhor variante que cabe naquele ponto; estoque que não acaba; compra em partida em cada jogo, com foto |
 | P300 | Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma | Tabela tipo x jogo x variante (encantamento e elemento) aprovada por ele, com a fonte de cada uma nos livros de AD&D ou nos jogos; na versão final: programa em 0 para inimigo da saga que algum tipo de arremesso não consiga ferir com o que se compra naquele ponto (encantamento exigido, resistência e imunidade), sem variante forte demais para o jogo; nome, descrição, ícone e projétil próprios; partida com cada tipo contra inimigo imune à arma comum |
 | P326 | Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada | Ele recebe a recomendação com o motivo e o que se perde; a cópia só sai com o sim dele |
+| P358 | Liberar espaço no disco do PC, começando pelas cópias de prova velhas da EET | Df do /var/home com 40 GB livres ou mais, sem apagar cópia de que prova ou teste depende, nem jogo comprado sem o sim dele |
 
 ## 🧪 Provado em cópia (25)
 
@@ -307,14 +308,13 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P318 | Poder criar um membro de equipe diferente, que não existe no jogo (exemplo dele: uma fada), com todas as habilidades próprias dele prontas para atribuir | Na versão final: docs com cada tipo de criatura dos livros que serve de membro de equipe (fada e as demais), as habilidades de cada um com livro e página e o código de cada poder; uma fada criada e mais duas criaturas de famílias diferentes na equipe, com retrato, boneco e poderes, jogadas, subidas de nível e levadas de um jogo a outro com o save conferido |
 
-## 💬 Aguarda decisão (4)
+## 💬 Aguarda decisão (3)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
-| P358 | Liberar espaço no disco do PC, começando pelas cópias de prova velhas da EET | Df do /var/home com 40 GB livres ou mais, sem apagar cópia de que prova ou teste depende, nem jogo comprado sem o sim dele |
 
 ## 💡 Guardado para a versão 2 (77)
 

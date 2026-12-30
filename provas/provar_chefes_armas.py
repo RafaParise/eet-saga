@@ -10,7 +10,7 @@ A primeira equipe (30/12, seis de espada na mao, sem cura) perdeu do Sarevok com
 Nivel pela experiencia de cada jogo (XP), vida media do dado, Forca 18/75, Destreza e Constituicao 16. Arma: as que se alcancam ate ali sem passar pelo Luth (as do Vale so contam no Vale), que ferem o chefe, as melhores por armas_de_mao.py, uma diferente por pessoa.
 Armadura completa comum, anel de protecao, escudo para quem usa uma mao (menos no caso arma unica, que e o estilo sem escudo) e pocoes de cura bebidas abaixo de metade da vida.
 Na copia do chefe muda so: nasce hostil; o Balthazar sem o roteiro da conversa; Isair e Madae com nome interno proprio e os roteiros que a area lhes da. A cena depois da morte do Belhifet do Vale so devolve o comando.
-NAO e a luta na area dele: sem armadilha, reforco da area nem conversa. O Matador nao morre: vence quem o leva ao fim (DEFEATEDJON).
+NAO e a luta na area dele: sem armadilha, reforco da area nem conversa. O Matador nao morre: vence quem o leva ao fim (DEFEATEDJON). Isair e Madae tambem nao (anel de vida minima): no jogo a cena do fim (63cFB05) vem quando UM deles cai abaixo de 25% da vida.
 Uso: python3 provar_chefes_armas.py COPIA DESTINO [--chefes sarevok,balthazar] [--armas lanca,forte] [--vezes 1] [--listar] [--so-comparar]      ate ~6 min por luta, duas por vez
 Saida 0 = toda arma fraca venceu todo chefe ao menos uma vez; 1 = a forte venceu e alguma fraca nao; 2 = falta prova
 """
@@ -26,6 +26,8 @@ from armas_de_longe import SemLuth
 import provar_poderes_lancados as t
 
 TETO, MEIO, ATRAS = 300, (1155, 700), (1155, 860)
+LADO = 220  # os inimigos nascem a leste: ao norte (y 480) e muralha, e o Sarevok e o Isair ficaram presos num beco (30/12)
+PAREDE = {0, 8, 10, 12, 13}  # cores do mapa de passagem por onde ninguem anda
 GENTE = (2, 12, 6, 2, 2)  # classe de quem bate; o protagonista e o clerigo
 CLERIGO, MACA = 3, "BLUN04"
 NOME = {2: "guerreiro", 6: "paladino", 12: "patrulheiro"}
@@ -41,13 +43,15 @@ FRACAS = ("lanca", "clava", "bastarda", "alabarda", UMA)
 ESTILO = {"duas": 111, "escudo": 112, "uma": 113}
 # chefe: (jogo do arsenal, momento da conta, experiencia de cada pessoa, quem luta, {globais}, [variaveis que dizem que venceu])
 CHEFES = {
-    "sarevok": ("BG1", 1, 161000, ("sarevo", "galdor", "dw#diarm", "semaj", "tazok2"), {"DMWWSarevokFight": 4, "SarevokBehavior": 2}, ("SPRITE_IS_DEADSarevok",)),
+    "sarevok": ("BG1", 1, 161000, ("sarevo", "galdor", "dw#diarm", "semaj", "tazok2"), {"DMWWSarevokFight": 4, "SarevokBehavior": 2, "DMWWMoveAngelo": 1}, ("SPRITE_IS_DEADSarevok",)),
     "belhifet-dragonspear": ("Dragonspear", 10, 500000, ("bdbelhif",), {}, ("SPRITE_IS_DEADBDBELHIF",)),
     "irenicus": ("BG2", 20, 2950000, ("hellslay",), {}, ("DEFEATEDJON",)),
     "balthazar": ("Trono de Bhaal", 30, 5000000, ("balth",), {}, ("SPRITE_IS_DEADbalth",)),
     "belhifet-vale": ("Icewind Dale 1", 10, 1000000, ("belhif",), {}, ("IWDEET_IWD1_COMPLETE",)),
-    "gemeos": ("Icewind Dale 2", 20, 2950000, ("63isarn2", "63madan2"), {"SH_Teleported_To_6303": 2}, ("SPRITE_IS_DEADIsair2", "SPRITE_IS_DEADMadae2")),
+    "gemeos": ("Icewind Dale 2", 20, 2950000, ("63isarn2", "63madan2"), {"SH_Teleported_To_6303": 2}, ("UVFIM",)),
 }
+# o Angelo (galdor) se apaga ao nascer enquanto DMWWMoveAngelo nao for 1, e sem a morte dele o Sarevok nao perde o anel de vida minima
+FIM = {"gemeos": ("Isair2", "Madae2")}  # a luta acaba quando um destes cai abaixo de 25% da vida
 SEM_CONVERSA = {"balth": 0x248}
 # nome e roteiros (classe, raca, geral, padrao) que a IW6305.are da a eles: a ficha vem sem nenhum. Ficam fora o IWHIDE1 e o 63BOSS0, que so esperam a cena da area
 GEMEOS = {"63isarn2": ("Isair2", "00T19ET", "63ISAIR2", "63ISAIRC", "00T19M"), "63madan2": ("Madae2", "00T19ET", "63MADAE2", "63MADAEC", "00T19M")}
@@ -122,7 +126,41 @@ END
 """
 
 
-def roteiro(primeiro=()):
+def acabou(quem):
+    """marca UVFIM quando um destes cai abaixo de 25% da vida"""
+    return "".join(f"""IF
+  Global("UVFIM","GLOBAL",0)
+  HPPercentLT("{n}",25)
+THEN
+  RESPONSE #100
+    SetGlobal("UVFIM","GLOBAL",1)
+END
+""" for n in quem)
+
+
+def lugares_dos_chefes(quantos):
+    return [(MEIO[0] + LADO, MEIO[1] - 20 + 50 * (i - quantos // 2)) for i in range(quantos)]
+
+
+def alcanca_a_pe(bmp, de):
+    """{(coluna, linha)} do mapa de passagem (BMP de 16 cores, casas de 16 x 12) ligadas ao ponto de, contando so casa com chao em volta: um beco de uma casa nao deixa passar"""
+    ini, = struct.unpack_from("<I", bmp, 10)
+    larg, alt = struct.unpack_from("<ii", bmp, 18)
+    passo = (larg * 4 + 31) // 32 * 4
+    cor = lambda x, y: bmp[ini + (alt - 1 - y) * passo + x // 2] >> (0 if x & 1 else 4) & 15  # noqa: E731
+    chao = lambda x, y: all(0 <= a < larg and 0 <= b < alt and cor(a, b) not in PAREDE for a in (x - 1, x, x + 1) for b in (y - 1, y, y + 1))  # noqa: E731
+    fila = [(de[0] // 16, de[1] // 12)]
+    vistos = {c for c in fila if chao(*c)}
+    while fila:
+        x, y = fila.pop()
+        for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if c not in vistos and chao(*c):
+                vistos.add(c)
+                fila.append(c)
+    return vistos
+
+
+def roteiro(primeiro=(), fim=()):
     """quem bate"""
     ataca = "".join(f"""IF
   See({q})
@@ -131,7 +169,7 @@ THEN
     AttackReevaluate({q},30)
 END
 """ for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
-    return bebe() + ataca + volta(*MEIO)
+    return acabou(fim) + bebe() + ataca + volta(*MEIO)
 
 
 def roteiro_clerigo(curas):
@@ -270,17 +308,17 @@ def fases(E, copias, globais, vence, preparo=()):
     junta = " ".join(E(f"ActionOverride(Player{i + 1},JumpToPoint([{a}.{b}]))") for i, (a, b) in enumerate(lugares))
     reza = " ".join(E(f'ActionOverride(Player1,ReallyForceSpellRES("{m}",Player1))') for m in preparo) or "uvLog('sem preparo')"
     poe = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"TalkedToGorion": 1, **globais}.items())
-    cria = " ".join(E(f'ActionOverride(Player1,CreateCreature("{c}",[{x + 60 * (i - len(copias) // 2)}.{y - 220}],0))') for i, c in enumerate(copias))
+    cria = " ".join(E(f'ActionOverride(Player1,CreateCreature("{c}",[{a}.{b}],0))') for c, (a, b) in zip(copias, lugares_dos_chefes(len(copias))))
     lista = "{" + ",".join(f"'{v}'" for v in vence) + "}"
     return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (16000, "uvLog('bebem')"), (3000, reza), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, "uvDiario() " + cria), (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
             (3000, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), (400, "uvLog('fim')")]
 
 
 def ler(log):
-    """'venceu', 'perdeu' ou None (sem prova)"""
-    if re.search(r"UVREF VENCEU", log):
-        return "venceu"
-    return "perdeu" if re.search(r"UVREF (DERROTA|TEMPO)", log) else None
+    """'venceu', 'perdeu' ou None (sem prova). Protagonista morto e fim de jogo, ainda que o chefe caia depois (30/12, Balthazar: ele aos 54 s, o chefe aos 58)"""
+    if re.search(r"UVREF (DERROTA|TEMPO)", log):
+        return "perdeu"
+    return "venceu" if re.search(r"UVREF VENCEU", log) else None
 
 
 def julgar(tudo):
@@ -335,6 +373,9 @@ def main(argv=None):
         postos = {f"uvch{i}{j}.cre": do_chefe(ler_(n, "cre"), n) for i, c in enumerate(CHEFES) for j, n in enumerate(CHEFES[c][3])}
         postos["eebelkil.bcs"] = d.compilar(a.copia, cena_vazia)
         ficha = lambda z, n, arma, prof, momento, sv, *resto: pessoa(d.mm.pc.nua(molde, z, 0, (n, 0)), efeito, z, n, arma, prof, momento, int(tac0[TABELA[z]][str(n)]), [int(sv[s][str(n)]) for s in ("DEATH", "WANDS", "POLY", "BREATH", "SPELL")], *resto)  # noqa: E731
+        chao = alcanca_a_pe(ler_("bg2600sr", "bmp"), MEIO)
+        if fora := [z for c in chefes for z in [ATRAS, *lugares_dos_chefes(len(CHEFES[c][3]))] if (z[0] // 16, z[1] // 12) not in chao]:
+            sys.exit(f"a equipe nao alcanca {fora}: lugar ruim na prova")
         cenas, bases = {}, {}
         for c, w, k in casos:
             jogo, momento, xp, quem, globais, vence = CHEFES[c]
@@ -359,7 +400,7 @@ def main(argv=None):
             nome = pasta(c, w, k)
             i, nc = list(CHEFES).index(c), nivel_de(niveis, CLERIGO, xp)
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ())))
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ()), FIM.get(c, ())))
                 postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas_de(vagas_c, nc)))
                 print(f"   clerigo {nc}: curas {curas_de(vagas_c, nc)}, preparo {preparo_de(vagas_c, nc)}", flush=True)
             fichas = [ficha(CLERIGO, nc, {"arq": MACA, "duas": False}, ler_(MACA, "itm")[0x31], momento, salva_c, False, f"UVREZA{i}")]

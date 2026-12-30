@@ -72,6 +72,7 @@ def test_julgar():
 
 def test_ler():
     assert p.ler("UVREF VENCEU em 30 s") == "venceu" and p.ler("UVREF TEMPO") == p.ler("UVREF DERROTA: x") == "perdeu" and p.ler("nada") is None
+    assert p.ler("UVREF VENCEU em 56 s\nUVREF DERROTA: o protagonista morreu") == "perdeu"
 
 
 def test_ficha_aponta_para_efeitos_e_itens():
@@ -139,3 +140,33 @@ def test_bebe_uma_por_rodada_e_so_deixa_de_beber_quando_a_pocao_acaba():
     blocos = [b for b in r.split("END\n") if any(x in b for x in p.ANTES)]
     assert len(blocos) == 2 and all('!GlobalTimerNotExpired("UVBEBE"' in b and "HasItem" in b and "UVTOMOU" not in b for b in blocos)
     assert "POTN09" not in p.roteiro_clerigo({1: 1})
+
+
+def _mapa(linhas):
+    """BMP de 16 cores com uma casa por letra: # parede, . chao"""
+    larg, passo = len(linhas[0]), (len(linhas[0]) * 4 + 31) // 32 * 4
+    corpo = b"".join(bytes.fromhex("".join("0" if c == "#" else "9" for c in li).ljust(passo * 2, "0")) for li in reversed(linhas))
+    return struct.pack("<2sIIIIiiHH", b"BM", 0, 0, 54, 40, larg, len(linhas), 1, 4).ljust(54, b"\0") + corpo
+
+
+def test_lugar_atras_da_parede_ou_em_beco_de_uma_casa_nao_se_alcanca():
+    m = _mapa(["###########", "#...###...#", "#.........#", "#...###...#", "#...###...#", "###########"])
+    assert p.alcanca_a_pe(m, (2 * 16, 3 * 12)) == {(2, 2), (2, 3)}
+    aberto = _mapa(["###########", "#.........#", "#.........#", "#.........#", "###########"])
+    assert (8, 2) in p.alcanca_a_pe(aberto, (2 * 16, 2 * 12)) and (8, 1) not in p.alcanca_a_pe(aberto, (2 * 16, 2 * 12))
+
+
+def test_cada_inimigo_nasce_num_lugar_so_dele_a_leste_da_equipe():
+    for c in p.CHEFES.values():
+        v = p.lugares_dos_chefes(len(c[3]))
+        assert len(set(v)) == len(c[3]) and all(x == p.MEIO[0] + p.LADO and abs(y - p.MEIO[1]) <= 120 for x, y in v)
+
+
+def test_a_luta_dos_gemeos_acaba_quando_um_cai_abaixo_de_um_quarto():
+    r = p.roteiro((), p.FIM["gemeos"])
+    assert r.startswith("IF\n  Global(\"UVFIM\"") and r.count('SetGlobal("UVFIM","GLOBAL",1)') == 2 and 'HPPercentLT("Madae2",25)' in r
+    assert p.CHEFES["gemeos"][5] == ("UVFIM",) and "UVFIM" not in p.roteiro()
+
+
+def test_angelo_fica_e_a_cena_leva_a_marca():
+    assert any('SetGlobal("DMWWMoveAngelo","GLOBAL",1)' in t for _, t in p.fases(lambda x: x, ["a"], p.CHEFES["sarevok"][4], ("V",)))

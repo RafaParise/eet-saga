@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- FALAS: o sim para apagar a _saga-futura (P358)
+- P358 pronto: 54,7 GB livres; _saga-futura apagada com o sim do Rafael
 - FALAS: a fala do pedido P358
 - PEDIDOS: liberar espaço no disco, com o que saiu e o que espera o Rafael
 - P339: citados medidos de novo sobre a leva 15 (171 entram, 0 por decidir; so muda a divisão entre lojas)
