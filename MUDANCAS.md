@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- 2430 escrito (P339); P346 conferido
 - Rastro do elemento visto em partida; leva 13 desenhada
 - Próxima leva parte do 2150
 - Régua do nível 1 consertada

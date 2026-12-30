@@ -2,6 +2,7 @@
 """conferir_fontes.py - as tabelas de fontes que o Duet entrega (FONTES-*.md): cada numero da linha esta na pagina que ela cita? (univo-core, 29/12/2026)
 Baixa cada pagina uma vez (guardada em ~/.cache/nucleo-kits/fontes) e procura nela os numeros da coluna do texto, em algarismo ou por extenso em ingles. "idem" = o link da linha de cima.
 Tabela com um link em cada coluna (sem link na ultima): cada trecho e conferido no link que vem logo depois dele, e conta como uma linha.
+Trecho entre « » (citacao curta do original) tambem tem de estar na pagina, sem contar maiuscula, espaco e tipo de aspas.
 O numero estar na pagina NAO prova que a frase esta certa; o que falta diz so onde olhar primeiro.
 Uso: python3 conferir_fontes.py ARQUIVO.md [...] [--todas]      saida 0 = todos achados; 1 = ha numero fora da pagina ou pagina que nao abriu
 """
@@ -62,7 +63,17 @@ def linhas(md):
     return out
 
 
+def iguala(t):
+    """para comparar citacao: minuscula, um espaco so, aspas retas"""
+    return re.sub(r"\s+", " ", t.translate(str.maketrans("\u2018\u2019\u201c\u201d", "''\"\""))).strip().lower()
+
+
+def citacoes(t):
+    return re.findall(r"«([^»]+)»", t)
+
+
 def numeros(t):
+    t = re.sub(r"«[^»]*»", " ", t)   # a citacao inteira ja e conferida a parte
     t = re.sub(r"\((?:p\.|pág|cap)[^)]*\)|\[[^\]]*\]\([^)]*\)", " ", t)
     return sorted(set(re.findall(r"\d+(?:[.,]\d+)*", t)))
 
@@ -109,6 +120,8 @@ def conferir(md, paginas):
             out.append((n, "pagina nao abriu: " + p[1:80], texto, link))
         elif falta := [x for x in numeros(texto) if not tem(x, p)]:
             out.append((n, "fora da pagina: " + " ".join(falta), texto, link))
+        elif falta := [c for c in citacoes(texto) if iguala(c) not in iguala(p)]:
+            out.append((n, "citacao fora da pagina: " + " / ".join(falta), texto, link))
     return out
 
 

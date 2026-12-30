@@ -16,8 +16,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 140 | 50,3% |
 | 🧪 Provado em cópia | 17 | 6,1% |
-| 🔨 Em andamento | 81 | 29,1% |
-| 📋 Na fila | 37 | 13,3% |
+| 🔨 Em andamento | 82 | 29,4% |
+| 📋 Na fila | 36 | 12,9% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 2 pedidos encerrados.
@@ -235,7 +235,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Armas com os números do livro** | | Dano, dano contra criaturas grandes, velocidade, tipo e mãos; espada bastarda também com as duas mãos | 2070 2100 2110 | P308 🔨 P311 🧪 |
 | **Martelo de duas mãos** | Não existe | O malho dos livros, comum e de +1 a +4, com boneco e ícone próprios | 2080 | P312 🔨 |
 | **Nenhuma arma obrigatória** | A espada longa e o arco levam os melhores itens | Itens mágicos equilibrados por tipo de arma; besta e funda à altura do arco | 2270 2280 2310 | P309 🔨 P321 🔨 P342 🔨 |
-| **Itens de uso e itens esquecidos** | | Poções, varinhas, pergaminhos e amuletos revistos, e todo item bem feito à venda | 2300 2020 | P338 📋 P339 📋 |
+| **Itens de uso e itens esquecidos** | | Poções, varinhas, pergaminhos e amuletos revistos, e todo item bem feito à venda | 2300 2020 | P338 📋 P339 🔨 |
 | **Item forte demais** | Alguns decidem o jogo sozinhos | Reformulado para caber no equilíbrio, e o que era só de teste fora do jogo | 2350 | P340 🔨 |
 
 ## Defeitos do jogo original corrigidos
@@ -483,7 +483,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 192 componentes, um a um |
 
-Em números: 761 programas em Python e 2898 testes automáticos.
+Em números: 763 programas em Python e 2916 testes automáticos.
 
 ## Como o trabalho é conferido
 

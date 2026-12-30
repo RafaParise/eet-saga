@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""sondar_item_ao_convidado.py - item dado ao 7o ou ao 8o tambem aparece no protagonista? Em partida, numa COPIA _prova-*; um item-marca por modo de dar. (parise-linux, 30/12/2026)
+
+O Minsc vira convidado; a Dynaheir fica de fora e faz o papel do NPC que da o item. O save diz quem ficou com cada marca.
+Uso: ~/.cache/eet-vaga.sh python3 sondar_item_ao_convidado.py COPIA DESTINO [--sem-biblioteca] [--so-comparar]      ~1 min
+     --sem-biblioteca: sem a convidados.so, para saber se a copia e dela ou do motor do jogo
+Saida 0 = cada item ficou so com quem devia; 1 = ha copia, sobra ou falta; 2 = sem prova
+"""
+import argparse
+import os
+import sys
+from pathlib import Path
+
+M, N = '"MINSC"', '"DYNAHEIR"'
+da = lambda quem, item, a: f'ActionOverride({quem},GiveItemCreate("{item}",{a},1,0,0))'  # noqa: E731
+ANTES = {"HELM01": ("NPC da a quem ainda NAO e convidado", "MINSC", [da(N, "HELM01", M)])}
+MODOS = {
+    "HELM02": ("NPC da ao protagonista", "Player1", [da(N, "HELM02", "Player1")]),
+    "BOOT01": ("NPC da ao convidado (GiveItemCreate)", "MINSC", [da(N, "BOOT01", M)]),
+    "BOOT02": ("protagonista da ao convidado (GiveItemCreate)", "MINSC", [da("Player1", "BOOT02", M)]),
+    "RING02": ("o convidado cria para si (GiveItemCreate Myself)", "MINSC", [da(M, "RING02", "Myself")]),
+    "AMUL02": ("NPC passa um item que tinha (GiveItem)", "MINSC", [f'ActionOverride({N},CreateItem("AMUL02",1,0,0))', f'ActionOverride({N},GiveItem("AMUL02",{M}))']),
+    "BELT02": ("o convidado cria para si (CreateItem)", "MINSC", [f'ActionOverride({M},CreateItem("BELT02",1,0,0))']),
+}
+TODOS = ANTES | MODOS
+PASSOS = "log:UVREF.salvou[.] espera:2 foto:depois saves:depois,1 log:UVREF.fim"
+
+
+def cena(E):
+    vira = " ".join(E(f"ActionOverride({M},{a})") for a in ("SetNumTimesTalkedTo(1)", "MakeGlobalOverride()", "ChangeEnemyAlly(Myself,FAMILIAR)", "AddFamiliar()", *(f'ChangeAIScript("",{n})' for n in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT"))))
+    cria = " ".join(E(f'ActionOverride(Player1,CreateCreature("{f}",[{x}.{y}],0))') for f, x, y in (("MINSC4", 1010, 730), ("DYNAHE4", 1050, 700)))
+    calada = " ".join(E(f"ActionOverride({N},{a})") for a in ("SetNumTimesTalkedTo(1)", *(f'ChangeAIScript("",{n})' for n in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT"))))
+    return [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)')), (2500, cria), (1200, calada),
+            (900, " ".join(E(f"ActionOverride({q},DestroyAllEquipment())") for q in (M, N))),
+            *((1200, E(a)) for _, _, acoes in ANTES.values() for a in acoes), (1500, vira),
+            *((1200, E(a)) for _, _, acoes in MODOS.values() for a in acoes), (2500, E("SaveGame(1)")), (4500, "uvLog('salvou.')"), (400, "uvLog('fim')")]
+
+
+def julgar(s):
+    """([linhas], saida) do save, como o provar_familiar.ler o da"""
+    fora = {n.upper(): x for n, x in s["fora"].items()}
+    if "MINSC" not in fora or fora["MINSC"]["ea"] != 3:
+        return ["SEM PROVA: o Minsc nao esta como convidado no save"], 2
+    leva = {"Player1": s["equipe"]["Player1"]["itens"], "MINSC": fora["MINSC"]["itens"], "NPC": fora.get("DYNAHEIR", {"itens": []})["itens"]}
+    onde = {i: {q: t.count(i) for q, t in leva.items() if i in t} for i in TODOS}
+    if onde["HELM02"] != {"Player1": 1} or onde["BELT02"] != {"MINSC": 1}:
+        return [f"SEM PROVA: os controles falharam: {onde}"], 2
+    out, ruim = [], 0
+    for i, (nome, quem, _) in TODOS.items():
+        certo = onde[i] == {quem: 1}
+        ruim += not certo
+        out.append(f"{'certo    ' if certo else 'DIFERENTE'} {nome}: devia {quem}; ficou {onde[i] or 'com ninguem'}")
+    return out, int(bool(ruim))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--sem-biblioteca", action="store_true")
+    ap.add_argument("--so-comparar", action="store_true")
+    a = ap.parse_args(argv)
+    a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
+    if not a.copia.name.startswith("_prova"):
+        sys.exit("so em copia _prova-*")
+    import provar_talentos_dados as d
+    import convidados
+    import provar_familiar as pf
+    from sondar_arma_de_longe import partida
+    if not a.so_comparar:
+        if not convidados.serve(a.copia):
+            print("SEM PROVA: a biblioteca dos convidados nao conhece o executavel desta copia")
+            return 2
+        a.destino.mkdir(parents=True, exist_ok=True)
+        os.environ.pop("UVABRIU_SO", None)
+        if not a.sem_biblioteca:
+            os.environ["UVABRIU_SO"] = str(convidados.compilar())
+        partida(d, a.copia, a.destino, "item", {}, cena(d.E), PASSOS)
+    s = d.v.ultimo(a.destino / "item/depois")
+    if not s:
+        print("SEM PROVA: a partida nao gravou o save")
+        return 2
+    linhas, saida = julgar(pf.ler(s))
+    print(*linhas, sep="\n")
+    return saida
+
+
+if __name__ == "__main__":
+    sys.exit(main())

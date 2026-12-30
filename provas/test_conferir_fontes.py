@@ -39,3 +39,9 @@ def test_um_link_por_coluna():
     assert [(n, k) for n, _, k in f.linhas(md)] == [(3, "https://a.b/wiki/M_(R)"), (3, "https://c.d/x")]
     r = f.conferir(md, {"https://a.b/wiki/M_(R)": "AC 5 and 7", "https://c.d/x": "a +4 bonus"})
     assert [(x[1], x[3]) for x in r] == [("fora da pagina: 7", "https://c.d/x")]
+
+
+def test_citacao_entre_aspas_angulares():
+    md = "| O que | A | B | Nota |\n|---|---|---|---|\n| Kit | fraco: «It's by far   the worst 9» https://a.b/x | «never said» https://c.d/y | nada |\n"
+    r = f.conferir(md, {"https://a.b/x": "well, it\u2019s by far the Worst 9 kit", "https://c.d/y": "something else"})
+    assert [(x[1], x[3]) for x in r] == [("citacao fora da pagina: never said", "https://c.d/y")]
