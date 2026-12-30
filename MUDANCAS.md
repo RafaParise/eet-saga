@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Gesto do mago alterna; medidores do P340; vigia calado em 11 provas
 - Rastro do elemento refeito em árvore separada
 - Docs/MAGIAS-QUE-VALEM.md regerado na leva 11, com o 2290 inteiro instalado: 0 a decidir
 - Componente 2400 (P340): o que encurta a conjuração soma até o teto do livro; menu do dobro da duração sem magia que so tem trava; bala, funda e a bateria que não lia 4 conferidores
