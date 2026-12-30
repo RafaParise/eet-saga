@@ -157,13 +157,7 @@ def main(argv=None):
             base = a.destino / f"base-{nome}"
             t.por_base(d, base)
             d.r.shutil.rmtree(aqui, ignore_errors=True)
-            try:
-                for n, z in arq.items():
-                    (over / n).write_bytes(z)
-                linhas = d.p.rodar(a.copia, a.destino, {nome: fases(d.E, cria, len(casos))}, {nome: PASSOS}, base=base, juntos=1)[nome]
-            finally:
-                for n in arq:
-                    (over / n).unlink(missing_ok=True)
+            linhas = d.p.rodar(a.copia, a.destino, {nome: fases(d.E, cria, len(casos))}, {nome: PASSOS}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})[nome]
             (aqui / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")
             print(*(f"   {y}" for y in linhas if y.startswith(("ERRO", "nao"))), sep="\n")
         linhas = (aqui / "linhas.txt").read_text(encoding="utf-8").splitlines() if (aqui / "linhas.txt").is_file() else []

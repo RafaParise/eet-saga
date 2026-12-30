@@ -53,13 +53,13 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
+| 30/12 | 140 | 278 | 50,3% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
 | 27/12 | 121 | 215 | 56,2% |
 | 26/12 | 105 | 207 | 50,7% |
 | 25/12 | 106 | 179 | 59,2% |
 | 24/12 | 78 | 141 | 55,3% |
-| 23/12 | 27 | 73 | 36,9% |
 
 </details>
 
@@ -466,6 +466,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
 - Componente 2400: O que apressa o lançamento de feitiços soma só até o limite do livro
+- Componente 2410: Armadilhas de raio voltam a ferir, e o herói deixa de ser o Matador quando volta à forma humana
 
 # Por dentro do projeto
 
@@ -480,9 +481,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 191 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 192 componentes, um a um |
 
-Em números: 756 programas em Python e 2854 testes automáticos.
+Em números: 756 programas em Python e 2855 testes automáticos.
 
 ## Como o trabalho é conferido
 

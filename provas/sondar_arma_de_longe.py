@@ -95,19 +95,15 @@ def pessoas(d, l, bcs):
     return arq, cria
 
 
+def no_override(copia, arq):
+    return {copia / "override" / n: b for n, b in (arq() if callable(arq) else arq).items()}
+
+
 def partida(d, copia, destino, nome, arq, cena, passos, extra=""):
-    """poe os arquivos, joga e devolve os que estavam"""
-    over, base = copia / "override", destino / "base"
+    """joga com os arquivos {nome: bytes} postos e devolvidos com a copia trancada; arq pode ser a funcao que os monta (quem le o baldur.bcs da copia le ja com a tranca)"""
+    base = destino / "base"
     t.por_base(d, base)
-    existe = {z.name.lower(): z for z in over.iterdir()}
-    guarda = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
-    try:
-        for n, z in arq.items():
-            existe.get(n, over / n).write_bytes(z)
-        linhas = d.p.rodar(copia, destino, {nome: cena}, {nome: passos}, base=base, juntos=1, extra=extra)[nome]
-    finally:
-        for z, b in guarda.items():
-            z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+    linhas = d.p.rodar(copia, destino, {nome: cena}, {nome: passos}, base=base, juntos=1, extra=extra, postos=lambda: no_override(copia, arq))[nome]
     (destino / nome / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")
 
 

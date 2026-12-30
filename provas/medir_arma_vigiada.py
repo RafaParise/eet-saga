@@ -387,20 +387,14 @@ def main(argv=None):
             passos = "log:UVREF.peso.1.vigiado log:UVREF.peso.3.vigiado foto:gente log:UVREF.salvo1[.] saves:s1,0 log:UVREF.salvo2[.] saves:s2,0 log:UVREF.fim" if nome == "peso" else m.PASSOS.replace("log:UVREF.fim", "log:UVREF.mudou log:UVREF.fim")
             base = a.destino / f"base-{nome}"
             t.por_base(d, base)
-            existe = {z.name.lower(): z for z in over.iterdir()}
-            velho = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
             para, amostras = threading.Event(), []
             espia = threading.Thread(target=espiar, args=(a.copia, para, amostras), daemon=True)
             if nome == "peso":
                 espia.start()
             try:
-                for n, z in arq.items():
-                    existe.get(n, over / n).write_bytes(z)
-                linhas = d.p.rodar(a.copia, a.destino, {nome: cena}, {nome: passos}, base=base, juntos=1, extra=CONTA if nome == "peso" else mc.OUVE)[nome]
+                linhas = d.p.rodar(a.copia, a.destino, {nome: cena}, {nome: passos}, base=base, juntos=1, extra=CONTA if nome == "peso" else mc.OUVE, postos={over / n: b for n, b in arq.items()})[nome]
             finally:
                 para.set()
-                for z, b in velho.items():
-                    z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
             (aqui / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")
             if nome == "peso":
                 (aqui / "processador.json").write_text(json.dumps(amostras))

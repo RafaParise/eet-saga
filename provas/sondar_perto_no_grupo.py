@@ -18,6 +18,7 @@ import medir_arremesso_de_perto as mp
 import medir_ataques_arco as m
 import sondar_ataque_de_perto as s
 from provar_chamados import fases as cena_de, salva
+from sondar_arma_de_longe import no_override
 
 ADAGA = "DAGG02"  # +1: a comum QUEBRA no meio da luta (crise do ferro do BG1) e a mao esquerda para de bater (29/12, 16h59)
 ESCUDO = 2  # lugar da mao esquerda na ficha
@@ -136,28 +137,21 @@ def jogar(d, copia, destino, extra, so=None, instalado=False):
         arq |= {f"{n.lower()}.itm": l.ler(de.lower(), "itm") for n, de in s.ARMAS.items()}
     else:
         arq |= {f"{n.lower()}.itm": s.com_marca(l.ler(de.lower(), "itm")) for n, de in s.ARMAS.items()} | s.feiticos(d.pr.magia)
-    arq["baldur.bcs"] = s.junta(d.compilar(copia, lambda: global_(instalado)), l.ler("baldur", "bcs"))
-    over, base = copia / "override", destino / "base"
+    def postos():  # o baldur.bcs se le e se troca com a copia trancada
+        return no_override(copia, arq | {"baldur.bcs": s.junta(d.compilar(copia, lambda: global_(instalado)), l.ler("baldur", "bcs"))})
+    base = destino / "base"
     s.partida.__globals__["t"].por_base(d, base)
-    existe = {z.name.lower(): z for z in over.iterdir()}
-    antes = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
-    try:
-        for n, z in arq.items():
-            existe.get(n, over / n).write_bytes(z)
-        for nome, cena in (("junta", fases_junta(d.E, cria)), ("recarga", fases_recarga(d.E))):
-            if nome == "recarga":
-                achou = saves(d, destino / "junta/s3")
-                if not achou:
-                    print("sem o save do meio da luta: a recarga nao foi feita")
-                    break
-                base = achou[-1][1]
-            if so not in (None, nome):
-                continue
-            linhas = d.p.rodar(copia, destino, {nome: cena}, {nome: PASSOS[nome]}, base=base, juntos=1, extra=extra)[nome]
-            (destino / nome / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")
-    finally:
-        for z, b in antes.items():
-            z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+    for nome, cena in (("junta", fases_junta(d.E, cria)), ("recarga", fases_recarga(d.E))):
+        if nome == "recarga":
+            achou = saves(d, destino / "junta/s3")
+            if not achou:
+                print("sem o save do meio da luta: a recarga nao foi feita")
+                break
+            base = achou[-1][1]
+        if so not in (None, nome):
+            continue
+        linhas = d.p.rodar(copia, destino, {nome: cena}, {nome: PASSOS[nome]}, base=base, juntos=1, extra=extra, postos=postos)[nome]
+        (destino / nome / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")
 
 
 def main(argv=None):

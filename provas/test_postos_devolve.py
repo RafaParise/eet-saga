@@ -1,4 +1,4 @@
-"""o postos= do prova_rapida.py da EET devolve o arquivo que ja existia (29/12: apagava, e o baldur.bcs da copia sumia). Remendo: postos_devolve.patch"""
+"""o postos= do prova_rapida.py da EET devolve o arquivo que ja existia (29/12: apagava, e o baldur.bcs da copia sumia). A EET consertou em 30/12, do jeito dela: guarda em disco antes de trocar"""
 import os
 import sys
 from pathlib import Path

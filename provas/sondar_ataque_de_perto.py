@@ -189,8 +189,7 @@ def main(argv=None):
         l = d.mm.gm.Leitor(a.copia)
         arq, cria = pessoas(d, l)
         arq |= {f"{n.lower()}.itm": com_marca(l.ler(de.lower(), "itm")) for n, de in ARMAS.items()} | feiticos(d.pr.magia)
-        arq["baldur.bcs"] = junta(d.compilar(a.copia, global_), l.ler("baldur", "bcs"))
-        partida(d, a.copia, a.destino, "vira", arq, fases(d.E, cria), m.PASSOS, mc.OUVE)
+        partida(d, a.copia, a.destino, "vira", lambda: arq | {"baldur.bcs": junta(d.compilar(a.copia, global_), l.ler("baldur", "bcs"))}, fases(d.E, cria), m.PASSOS, mc.OUVE)
     ditas = (aqui / "linhas.txt").read_text(encoding="utf-8").splitlines()
     horas = sorted({struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0] for s in aqui.glob("s*/000000001-*")})
     nomes = [g.nome_na_tela(a.copia, z) for z in g.NOMES[:N]]

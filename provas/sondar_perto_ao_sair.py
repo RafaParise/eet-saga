@@ -141,8 +141,7 @@ def main(argv=None):
             arq["uvarr1.itm"] = arma
         else:
             arq |= {"uvarr1.itm": s.com_marca(arma)} | (vence if a.vence else s.feiticos)(d.pr.magia)
-        arq["baldur.bcs"] = s.junta(d.compilar(a.copia, lambda: global_(a.instalado)), l.ler("baldur", "bcs"))
-        partida(d, a.copia, a.destino, "sai", arq, fases(d.E, cria), PASSOS)
+        partida(d, a.copia, a.destino, "sai", lambda: arq | {"baldur.bcs": s.junta(d.compilar(a.copia, lambda: global_(a.instalado)), l.ler("baldur", "bcs"))}, fases(d.E, cria), PASSOS)
     linhas = (a.destino / "sai/linhas.txt").read_text(encoding="utf-8").splitlines()
     print(*(f"   {y}" for y in linhas if y.startswith(("ERRO", "nao"))), sep="\n")
     out, falta, erro = julgar(leituras(linhas))

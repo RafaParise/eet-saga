@@ -19,6 +19,8 @@
  * Gestos de conjurar (P348 a P350). O motor sorteia um de quatro movimentos de conjurar e um de quatro de lancar, sem olhar a magia. Aqui, so no desenho, a familia (mago, sacerdote, druida) e a escola
  *   da magia em curso escolhem o gesto: uma lista de quadros do mesmo arquivo CA, na tabela GESTO. O relogio do gesto e o do jogo; o do motor corre por baixo, igual. O mago alterna o gesto novo da escola
  *   com um par dos originais; magia sem escola e poder de criatura ficam com o sorteio do motor.
+ * Rastro do elemento (P346). O motor ja sabe soltar um rastro de faiscas atras de um projetil, numa de doze cores, mas so o liga pelo arquivo do projetil, que e o mesmo para a arma comum e a de fogo; e
+ *   projetil com numero novo furaria a imunidade, que e por numero. Aqui se liga o rastro no proprio projetil em voo, pela cor do maior dano de elemento que ele leva de um item. Nada mais nele muda.
  * UVGESTOS_LOG=arquivo anota cada mudanca em arquivo.PID (um por partida), e UVGESTOS_CEGA=1 anota sem mudar o desenho (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -72,6 +74,10 @@ enum { ATIRA = 8, REVES = 12, ESTOCADA = 13 };
 #define proibida_a F(unsigned, 0x2b9df0, char *)          /* CSpell::GetNotUsableBy: bit 30 clerigo e paladino, bit 31 druida e patrulheiro */
 #define escola_da_magia F(unsigned char, 0x2ba1f0, char *) /* CSpell::GetSchool */
 #define FEITO EM(short, base + 0xabf84c)
+#define VOA 0x28c850       /* CProjectileBAM::AIUpdate, a cada passo do voo */
+#define FAISCA(p) EM(int, (p) + 0x10c)       /* 0 = sem rastro */
+#define COR_DA_FAISCA(p) EM(short, (p) + 0xc0)
+#define LEVA(p) EM(char *, (p) + 0x78)       /* a lista de efeitos: no = {proximo, anterior, efeito} */
 #define ERRO EM(short, base + 0xabf846)
 static const int ATACANDO[] = {0xad22b0, 0xad2208, 0xad2200, 0xad21f2, 0xad21b8}; /* Attack, GroupAttack, AttackNoSound, AttackOneRound, AttackReevaluate */
 
@@ -235,10 +241,10 @@ static const struct gesto GESTO[4][9] = {
      {"mago conjuracao", {{"0:0-7 0:7*8 | 0:7-10 0:10-7 0:7*6", "0:4-7 0:7*5"}, {"0:0-10 | 0:10-0/2 0:0-10/2", "1:0-5"}}},
      {"mago adivinhacao", {{"1:0*6 | 1:0*14 3:0-2 3:2*6 3:2-0", "1:0-2 1:2*4"}, {"1:0-1 1:1*8 | 1:1*8 1:1-0/2 1:0-1/2", "1:1 4:0-2"}}},
      {"mago encantamento", {{"6:0-8/2 | 6:8-0/2 6:0-8/2", "7:0-2 7:2*3 7:2-0"}, {"0:0-16/2 | 0:16-0/2 0:0-16/2", "6:0-7"}}},
-     {"mago ilusao", {{"0:14-28 | 0:28-14 0:14-28", "4:11-23"}, {"4:0-6 | 4:6-0 4:0-6", "7:0-7"}}},
-     {"mago evocacao", {{"0:14-17 0:17*4 | 6:5-8 6:8-5", "3:7-13 3:13*3"}, {"6:0-7 | 6:7-3 6:3-7", "3:4-7"}}},
-     {"mago necromancia", {{"6:0-7 6:7*10 | 6:7-5 6:5*4 6:5-7 6:7*10", "1:4-6 1:6*3"}, {"4:0-6 4:6*6 | 4:6-4/2 4:4-6/2 4:6*4", "5:2-5"}}},
-     {"mago transmutacao", {{"4:17-41 | 4:41-23 4:23-41", "5:2-7"}, {"0:17-33 | 0:33-17 0:17-33", "5:0-7"}}}},
+     {"mago ilusao", {{"4:6-21 1:0*10 | 4:21-6 4:6-21 1:0*20", "4:11-23"}, {"4:0-6 | 4:6-0 4:0-6", "7:0-7"}}},
+     {"mago evocacao", {{"0:14-28 | 3:4-10 3:10*3 3:10-4 0:14-28", "3:7-13 3:13*3"}, {"6:0-7 | 6:7-3 6:3-7", "3:4-7"}}},
+     {"mago necromancia", {{"1:0-5/2 1:5*8 | 1:5-3/3 1:3-5/3 1:5*8", "1:4-6 1:6*3"}, {"4:0-6 4:6*6 | 4:6-4/2 4:4-6/2 4:6*4", "5:2-5"}}},
+     {"mago transmutacao", {{"0:0-28 | 0:28-0 0:0-28", "5:2-7"}, {"0:17-33 | 0:33-17 0:17-33", "5:0-7"}}}},
     {{"sacerdote", {{"6:0*10 | 6:0*20", "3:19-16 3:16*5"}, {"1:0-2 | 1:2*20 1:1 1:2", "1:2-0 4:0-2 4:2*3"}}},
      {"sacerdote abjuracao", {{"2:0-12 2:12*10 | 2:12-16 2:16*10 2:16-12 2:12*10", "2:16-19 2:19*5"}, {"2:0-4 | 2:4*20 2:3-4", "2:4*6 2:5-6"}}},
      {"sacerdote conjuracao", {{"4:23-11 4:11*8 | 4:11-14 4:14-11 4:11*8", "4:11-23 4:23*3"}, {"1:0-2 1:2*6 1:1-0 4:0-2 | 4:2*16 4:1-2", "4:2-6"}}},
@@ -669,6 +675,47 @@ static void move_novo(char *s, short m) {
     if (arma && !EM(void *, arma + RECURSO)) ((short (*)(char *, short))anima)(a, ATIRA); /* este corpo nao tem a arma neste golpe: ela sumiria da mao */
 }
 
+/* ---------- o rastro do elemento ---------- */
+static int cor_do_elemento(unsigned dano) { /* a metade alta do tipo do efeito 12 -> a cor da faisca (as do SPARKL* do jogo); 0 = dano comum */
+    switch (dano) {
+        case 1: return 5;            /* acido: verde */
+        case 2: case 0x400: return 9; /* frio, frio magico: gelo */
+        case 4: return 2;            /* raio: azul */
+        case 8: case 0x200: return 12; /* fogo, fogo magico: laranja */
+        case 0x20: return 4;         /* veneno: amarelo */
+        case 0x40: return 6;         /* magia: roxo */
+    }
+    return 0;
+}
+static int cor_do_rastro(char *no, int *de) { /* o elemento de maior dano medio (em dobro, para nao ter fracao) entre os efeitos que vieram de um item */
+    int cor = 0, maior = 0;
+    for (int n = 0; no && n < 64; no = EM(char *, no), n++) {
+        char *e = EM(char *, no + 0x10);
+        if (!e || EM(int, e + 0x10) != 12 || EM(int, e + 0x90) != 2) continue;
+        int c = cor_do_elemento(EM(unsigned, e + 0x20) >> 16), d = 2 * EM(int, e + 0x1c) + EM(int, e + 0x38) * (EM(int, e + 0x3c) + 1);
+        if (c && d >= maior) cor = c, maior = d;
+    }
+    return *de = maior, cor;
+}
+typedef void voa_t(char *);
+static voa_t *voa;
+static void voa_novo(char *p) {
+    static char *ultimo;
+    if (!FAISCA(p) && LEVA(p)) {
+        int d, c = cor_do_rastro(LEVA(p), &d);
+        if (diario && p != ultimo) {
+            for (char *no = LEVA(p); no; no = EM(char *, no)) if (EM(char *, no + 0x10)) {
+                char *e = EM(char *, no + 0x10);
+                if (EM(int, e + 0x10) == 12) fprintf(diario, "- voa: dano %d +%dd%d tipo %x origem %d %.8s\n", EM(int, e + 0x1c), EM(int, e + 0x38), EM(int, e + 0x3c), EM(unsigned, e + 0x20) >> 16, EM(int, e + 0x90), e + 0x94);
+            }
+            fprintf(diario, "- rastro %d\n", c), fflush(diario);
+        }
+        ultimo = p;
+        if (c && !cega) COR_DA_FAISCA(p) = c, FAISCA(p) = 1;
+    }
+    voa(p);
+}
+
 /* ---------- entrada ---------- */
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
     uintptr_t a = (uintptr_t)alvo;
@@ -710,7 +757,8 @@ __attribute__((constructor)) static void entra(void) {
         {USA, 17, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x53}, (void *)usa_novo, &usa},
         {USA_PONTO, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x45, 0x31, 0xdb, 0x48, 0x89, 0xe5, 0x41, 0x57}, (void *)usa_ponto_novo, &usa_ponto},
         {GASTA, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x49, 0x89, 0xfe, 0x41, 0x55}, (void *)gasta_novo, &gasta},
-        {MOVE, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x41, 0x89, 0xf4}, (void *)move_novo, &move}};
+        {MOVE, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x41, 0x89, 0xf4}, (void *)move_novo, &move},
+        {VOA, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)voa_novo, &voa}};
     enum { N = sizeof G / sizeof *G };
     int certo = 0;
     char nome[4096];

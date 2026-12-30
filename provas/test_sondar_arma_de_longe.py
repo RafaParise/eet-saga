@@ -33,3 +33,23 @@ def test_quanto_demora_a_virar():
 def test_leitura_da_linha():
     n = len(p.CASOS)
     assert p.leituras(["le 10 " + "2 " * n, "le 11 0 " + "1.0 " * (n - 1), "le 12 1 2 "]) == {10: [2] * n, 11: [None] + [1] * (n - 1)}
+
+
+def test_a_partida_so_monta_os_arquivos_com_a_copia_trancada(tmp_path, monkeypatch):
+    ordem, copia = [], tmp_path / "_prova-x"
+    monkeypatch.setattr(p.t, "por_base", lambda *_: None)
+
+    class D:
+        class p:
+            @staticmethod
+            def rodar(_copia, destino, casos, _passos, postos, **_):
+                ordem.append("trancou")
+                assert postos() == {copia / "override/baldur.bcs": b"novo"}
+                (destino / "olha").mkdir(parents=True)
+                return {n: ["fim"] for n in casos}
+
+    def monta():
+        ordem.append("montou")
+        return {"baldur.bcs": b"novo"}
+    p.partida(D, copia, tmp_path / "sai", "olha", monta, [], "")
+    assert ordem == ["trancou", "montou"] and (tmp_path / "sai/olha/linhas.txt").read_text() == "fim"

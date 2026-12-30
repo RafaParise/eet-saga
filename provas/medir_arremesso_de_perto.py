@@ -90,15 +90,7 @@ def main(argv=None):
         arq, cria = pessoas(d, l, d.compilar(a.copia, m.roteiro))
         base = a.destino / "base"
         t.por_base(d, base)
-        existe = {z.name.lower(): z for z in over.iterdir()}
-        guarda = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
-        try:
-            for n, z in arq.items():
-                existe.get(n, over / n).write_bytes(z)
-            linhas = d.p.rodar(a.copia, a.destino, {"perto": fases(d.E, cria)}, {"perto": m.PASSOS}, base=base, juntos=1, extra=mc.OUVE)["perto"]
-        finally:
-            for z, b in guarda.items():
-                z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+        linhas = d.p.rodar(a.copia, a.destino, {"perto": fases(d.E, cria)}, {"perto": m.PASSOS}, base=base, juntos=1, extra=mc.OUVE, postos={over / n: b for n, b in arq.items()})["perto"]
         (aqui / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")
     ditas = (aqui / "linhas.txt").read_text(encoding="utf-8").splitlines()
     por = {x.split()[0]: x.split()[1:] for x in ditas if re.match(r"le\d ", x)}
