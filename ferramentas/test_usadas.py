@@ -99,3 +99,20 @@ def test_a_sombra_do_corpo_antigo_nao_sai_de_novo_com_o_objeto():
     qs, cic = u.g.le_quadros(b)[:2]
     assert len(qs) == len(cic) == 1 and not qs[0][0].any()
     assert f'memcpy(&nome, "{u.VAZIO[:-4]}", 8)' in C and len(u.VAZIO[:-4]) == 7
+
+
+def test_a_prova_deixa_o_uso_acabar():
+    """29/12: a prova limpava as acoes 600 ms depois do pedido, antes dos 20 tiques do motor, e culpava a biblioteca"""
+    import provar_gestos as pg
+    for fases in (pg.usar("scrl03")[0], pg.pergaminho()[0]):
+        espera = None
+        vistos = 0
+        for ms, x in fases:
+            if "ClearActions" in x and espera is not None:
+                assert espera >= 3000
+                vistos, espera = vistos + 1, None
+            if "UseItem" in x:
+                espera = 0
+            if espera is not None:
+                espera += ms
+        assert vistos >= 4

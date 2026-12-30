@@ -124,6 +124,17 @@ def test_julgar_dano_cura_morte_e_golpe_que_nao_se_gasta():
     assert t.julgar(caso(j, "uvba04"), ida + [(75, {"a": marcado, "b": n, "c": cego})] * 3)[0] == ["o golpe marcado UVBA04 nao se gastou"]
 
 
+def test_marca_que_fica_porque_o_golpe_errou_nao_e_defeito():
+    """Quebra-feitico: o que ele faz no inimigo (58) nao se le na ficha; com o inimigo intacto a marca fica mesmo (leva 10c, 29/12)"""
+    j = jogo(uvba04_spl=spl((1, [fx(248, res="ge")])), ge_eff=eff(326, "uvba04b", 0, 0), uvba04b_spl=spl((1, [fx(58, 30, 2, dur=0), fx(321, dur=0, res="uvba04", alvo=9)])))
+    n, marcado, c = cre(300), cre(300, (248, 0, 0, 4096, 60 * 15, "UVBA04")), caso(j, "uvba04")
+    s = lambda a, vida: [(0, {"a": marcado, "b": n, "c": n})] + [(75, {"a": a, "b": n, "c": cre(vida)})] * 3  # noqa: E731
+    errou = t.julgar(c, s(marcado, 300))
+    assert errou[0] == [] and t.veredito(*errou) == "SEM PROVA"
+    assert t.julgar(c, s(marcado, 298))[0] == ["o golpe marcado UVBA04 nao se gastou"]
+    assert t.veredito(*t.julgar(c, s(n, 298))) == "ok"
+
+
 def test_revide_classe_acaso_e_arma():
     prot = PROT + b"5_CLASS=n 0x10d -1 1\n"
     j = jogo(aura_spl=spl((1, [fx(272, 6, 3, res="ae")])), ae_eff=eff(146, "as"), as_spl=spl((1, [fx(232, 1, 0, dur=7, res="raio")])), raio_spl=spl((1, [fx(12, 0, dur=0, dado=(2, 8))])),
@@ -147,6 +158,11 @@ def test_sem_repetir():
     cs = [caso(j, s, nivel=1, alvo="a", area=False, pre=(), proj=1, duvida=[]) for s in ("uvaa01", "uvbb01", "uvcc01")]
     fica, saiu = t.sem_repetir(cs)
     assert [c["spl"] for c in fica] == ["uvaa01", "uvcc01"] and saiu == 1
+
+
+def test_feitico_pedido_oito_vezes_e_tentado_oito_vezes():
+    cs = [{"spl": "uvws03", "nivel": 30}] * 8
+    assert t.sem_repetir(cs, pedidos=True) == (cs, 0)
 
 
 def cheia(f, n):
@@ -398,7 +414,7 @@ def test_marca_que_fica_porque_ninguem_bateu():
     marca = (248, 0, 0, 0, 58 * 15, "UVUH04")
     g = lambda *vs: [(k * 90, {"a": cre(300, marca), "c": cre(v)}) for k, v in enumerate(vs)]  # noqa: E731
     erros, falta, _ = t.julgar(c, g(300, 300, 300, 300))
-    assert not erros and "o golpe marcado UVUH04 nao se gastou" in falta and t.veredito(erros, falta, 1) == "SEM PROVA"
+    assert not erros and "o golpe marcado UVUH04 nao se gastou: nenhum golpe acertou" in falta and t.veredito(erros, falta, 1) == "SEM PROVA"
     assert "o golpe marcado UVUH04 nao se gastou" in t.julgar(c, g(300, 280, 280, 280))[0]  # bateu e a marca ficou: e do poder
 
 

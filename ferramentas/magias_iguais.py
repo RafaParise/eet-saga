@@ -15,6 +15,7 @@ EET = Path.home() / "Projetos/Enhanced Edition Trilogy (EET)"
 sys.path.insert(0, str(EET / "ferramentas"))
 RODADA = {"iwd2": 7, "saga": 6}  # segundos; o IWD2 conta 7 (medido: "10 rounds" no texto = 70 no arquivo)
 ALTO = 20
+LUTA = 120  # segundos: o que passa disto nao muda a mesma luta
 TIPO_DANO = {0: "impacto", 1: "ácido", 2: "frio", 4: "eletricidade", 8: "fogo", 0x10: "perfuração", 0x20: "veneno", 0x40: "mágico", 0x80: "projétil",
              0x100: "corte", 0x200: "fogo mágico", 0x400: "frio mágico", 0x800: "atordoante"}
 TIPO_ARMA = {0: "", 1: "perfuração", 2: "impacto", 3: "corte", 4: "projétil", 5: "punho", 6: "impacto", 7: "impacto", 8: "impacto"}
@@ -61,6 +62,23 @@ def habilidade(d, nivel):
     return bons[-1] if bons else (o if n else None)
 
 
+def batidas(e, dentro):
+    """em que segundos o efeito de fora aplica os de dentro, ate o fim da luta (LUTA); a maioria aplica uma vez, na hora.
+    272 e 333: IESDP bgee, conferidos na partida de 29/12/2026 (magias_que_valem.py --regua). Arma criada: um golpe por ataque que ela da por rodada, ate acabar a carga ou o prazo"""
+    prazo = min(LUTA, e["dur"]) if e["quando"] in (0, 10) else LUTA
+    if e["op"] == 272:
+        n = max(1, e["p1"])
+        return {0: range(prazo), 2: [s for s in range(prazo) for _ in range(n)], 3: range(0, prazo, n), 4: range(prazo)}.get(e["p2"], ())
+    if e["op"] == 333:
+        return [k * (e["esp"] or 6) for k in range(max(1, e["p1"])) if k * (e["esp"] or 6) < LUTA]
+    if e["op"] in (111, 122):
+        a = next((x["p1"] for x in dentro if x["op"] == 1 and x["p2"] == 1 and x["fundo"] == e["fundo"] + 1), 1)
+        a = max(1, int(a if a < 6 else a - 5.5))
+        n = a * max(1, prazo // 6)
+        return [6 * (k // a) for k in range(min(n, e["p1"]) if e["p1"] > 0 else n)]
+    return (0,)
+
+
 def colher(ler, jogo, nome, nivel, ext="spl", vistos=(), fundo=0):
     """[efeito] da magia nesse nivel, seguindo as magias, os efeitos externos e as armas que ela cria; arma: efeito de op 'arma'"""
     d = ler(nome, ext)
@@ -97,6 +115,7 @@ def colher(ler, jogo, nome, nivel, ext="spl", vistos=(), fundo=0):
             e["res"] = nome[:7] + "b"  # regra do motor: sem nome, vale o arquivo irmao com B no fim
         if segue and e["res"]:
             dentro = colher(ler, jogo, e["res"], nivel, segue, vistos, fundo + 1)
+            vez = batidas(e, dentro) if jogo == "saga" else (0,)
             for x in dentro:  # o teste ou o atraso de fora vale para o de dentro
                 if e["op"] in (177, 283, 326):  # so vale para quem passa no filtro de fora (raca, tamanho, morto-vivo...)
                     x["cond"] = ((e["op"], e["p1"], e["p2"]), *x.get("cond", ()))
@@ -104,6 +123,8 @@ def colher(ler, jogo, nome, nivel, ext="spl", vistos=(), fundo=0):
                     x["dados"], x["lados"] = e["dados"], e["lados"]  # Carga Estatica: os dados moram no efeito de fora
                 x["pct"] = x.get("pct", 1) * e.get("pct", 1)
                 x["atraso"] = x.get("atraso", 0) + (e["dur"] if e["quando"] in (3, 4, 5) else 0)
+                if len(vez) != 1 or vez[0]:
+                    x["tempos"] = tuple(s + t for s in vez for t in x.get("tempos", (0,)) if s + t < LUTA)
                 if not x["sv"] and x["op"] != "arma":
                     x["sv"], x["sb"] = e["sv"], e["sb"]
             out += dentro

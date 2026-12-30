@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Gestos: varinha e sombra certas em partida; a prova do pergaminho cortava o uso antes dos 20 tiques; hipótese da azagaia refutada
+- Medidor das magias soma pulso, efeito por segundo, carga, arma criada e misseis juntos (9 de 9 com a partida); 55 a decidir viram 2, com a decisão de cada uma; Rebento de Nuvens fere (cinco lancamentos)
 - Gestos: sombra do corpo antigo fora do objeto, objeto so com o braço no lugar, um diario por partida
 - Proposta P336: Ar, Água, Djinn e Aliados feitos; as 55 a decidir com a decisão de cada uma e os números da partida
 - 2290 parte 11: Incinerador queima duas rodadas, Toque Macabro espanta morto-vivo, Lâmina de Fogo +2, Jato de Espinhos por nível, Causar Ferimentos Médios sem salvaguarda e Muralhas de Fogo por cinco rodadas; do inimigo nada muda

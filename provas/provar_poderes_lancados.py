@@ -527,7 +527,9 @@ def julgar(caso, saves):
     # o proximo golpe se gasta
     for e in quer:
         if e.op in (248, 249) and e.dur is not None and caso.get("gasta") and any(y[0] == e.op and y[5] == e.fonte for y in tem[-1].get(e.quem, ())):
-            (falta if sem_golpe and any(x.endswith(SEM_GOLPE) for x in falta) else erros).append(f"o golpe marcado {e.fonte} nao se gastou")  # sem golpe nenhum, a marca fica mesmo
+            # sem golpe nenhum, a marca fica mesmo: SEM PROVA, ainda que o poder nao tenha efeito a ler no inimigo (Quebra-feitico 30, leva 10c). Efeito do poder no inimigo = o golpe entrou
+            errou = sem_golpe and not any(x[5].startswith(familia) for g in tem for x in g.get("c", ()))
+            (falta if errou else erros).append(f"o golpe marcado {e.fonte} nao se gastou" + (": nenhum golpe acertou" if errou else ""))
     return list(dict.fromkeys(erros)), list(dict.fromkeys(falta)), certos
 
 
@@ -646,8 +648,10 @@ def casos(cl, pl, l, j, kits=None):
     return out, fora
 
 
-def sem_repetir(cs):
+def sem_repetir(cs, pedidos=False):
     """([caso], quantos sairam): o mesmo poder em outro kit (o Foco mental dos oito magos) e o mesmo feitico com outro nome; os bytes de cada um o conferir da EET cobra"""
+    if pedidos:
+        return cs, 0  # --feiticos: quem escreve o mesmo oito vezes quer oito tentativas (29/12: a Quebra-feitico oito vezes virou uma, calada)
     vistos, out = set(), []
     for c in cs:
         nomes = {}
@@ -808,7 +812,7 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--kits")
     ap.add_argument("--lotes")
-    ap.add_argument("--feiticos", help="em vez dos poderes, estes feiticos do jogo: spwi524,spwi806[:nivel]")
+    ap.add_argument("--feiticos", help="em vez dos poderes, estes feiticos do jogo: spwi524,spwi806[:nivel]; repetido = tentado de novo")
     ap.add_argument("--vida", action="store_true")
     ap.add_argument("--listar", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
@@ -832,7 +836,7 @@ def main(argv=None):
         cs, fora = casos(cl, pl, l, j, a.kits and set(a.kits.split(",")))
     if a.vida:
         return main_vida(a, d, de_vida(cs))
-    cs, iguais = sem_repetir(cs)
+    cs, iguais = sem_repetir(cs, bool(a.feiticos))
     ls = lotes(cs)
     quais = [int(x) for x in a.lotes.split(",")] if a.lotes else range(len(ls))
     if a.listar:

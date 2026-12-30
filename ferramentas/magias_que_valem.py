@@ -4,8 +4,10 @@
 Perde em tudo = a outra tem cada efeito dela com forca, duracao, chance e teste iguais ou melhores, chega tao longe, pega a mesma area (ou maior, sem ferir aliado a mais),
 sai tao rapido, e e melhor em pelo menos um ponto, em TODOS os niveis medidos. Um motivo so de nao perder = "quase", com o motivo escrito.
 Efeito que a conta nao entende (roteiro, tabela, protecao por nome) so empata com o mesmo efeito: na duvida, NAO acusa.
+Dano = total na luta (2 minutos) e o da 1a rodada: soma o pulso da area, o efeito por segundo (272), a carga repetida (333), a arma criada (um golpe por ataque) e os misseis que saem juntos.
+Fraca em dano = uma so rival do mesmo circulo, lista e jeito passa dela com folga no total e nao perde na 1a rodada. --regua compara a conta com o dano medido em partida.
 NAO conta: os feiticos e imunidades de quem e invocado, dano fora do arquivo da magia, valor de uso fora da luta. Conta, nao partida: quem confirma e o jogo.
-Uso: python3 ferramentas/magias_que_valem.py JOGO [--quase] [--ver ARQUIVO] [--dano] [--md ARQ]
+Uso: python3 ferramentas/magias_que_valem.py JOGO [--quase] [--ver ARQUIVO] [--dano] [--regua] [--md ARQ]
 Saida 1 = ha magia que perde em tudo sem motivo em docs/magias-que-valem-motivos.json ("PIOR|MELHOR").
 """
 import argparse
@@ -22,7 +24,15 @@ import magias_iguais as g  # noqa: E402
 EET = Path(__file__).resolve().parent.parent
 NIVEIS = (1, 10, 20, 30)
 SEMPRE = 10 ** 9
-LUTA = 120  # segundos: duracao acima disto nao muda a mesma luta
+LUTA = g.LUTA
+JOGO = Path.home() / "Jogos/_prova-congelada"
+# dano que UM alvo parado, falhando em tudo, levou do comeco ao fim (partida de 29/12/2026, lancador no nivel 20); as Muralhas de Fogo ficam fora: a parte 11 do 2290 muda o golpe
+MEDIDO = {"sppr422": 12, "spwi422": 81, "spwi429": 128, "sppr739": 180, "sppr517": 19, "spwi911": 92, "sppr717": 36, "spwi323": 19, "sppr319": 20}
+NO_INIMIGO = {(326, 255, 102)}  # filtro "o alvo e inimigo" (SPLPROT 102, EA 255): para a magia da equipe e sempre verdade
+# pagina que o titulo do jogo nao acha sozinho; lida em 29/12/2026
+PAGINA = {"spwi435": ("Player's Handbook page 208", "Wall of Fire (Wizard Spell)"), "sppr528": ("Player's Handbook page 286", "Wall of Fire (Priest Spell)"),
+          "sppr328": ("Spells and Magic page 164", "Cure Moderate Wounds (Priest Spell)"), "sppr332": ("Faiths & Avatars", "Ice Blade (Priest Spell)"), "sppr221": ("Faiths & Avatars", "Ice Blade (Priest Spell)"),
+          "sppr739": ("Player's Handbook", "Regenerate (Priest Spell)")}
 CURSO = 0.25  # magia de dano mais que isto abaixo da melhor do circulo: a mesma folga proposta no P342
 VER = {206, 318, 321, 324}  # enfeite para quem mede numero, mas protecao de verdade quando cita outra magia
 # nome curto do que nao e numero; conferido em gibberlings3.github.io/iesdp/opcodes/bgee.htm (29/12/2026); o que falta aqui sai "efeito N" e entra na conta do fim
@@ -43,8 +53,6 @@ NOME = {2: "cura sono", 3: "fúria", 4: "tira a fúria", 5: "encanta", 11: "cura
         238: "desintegra", 239: "vê longe", 241: "controla", 242: "tira confusão", 250: "mexe nos dados de dano", 257: "cria sequência", 259: "armadilha de feitiço", 261: "recupera magia",
         269: "treme", 273: "limpa zona", 275: "esconder-se", 276: "detectar ilusão", 277: "armar armadilha", 278: "acerto", 301: "mais crítico", 309: "marca do roteiro", 325: "salva tudo",
         329: "segura o veneno", 331: "chama", 334: "expulsa morto-vivo", 335: "sete olhos", 336: "figura dos olhos", 343: "troca de vida", 345: "encanto da arma"}
-# o motor multiplica o golpe: projeteis do Projetil Magico (texto da magia)
-VEZES = {"spwi112": lambda nv: min(5, (nv + 1) // 2)}
 
 
 def media(e):
@@ -116,7 +124,7 @@ def perfil(efs, nome, vezes=1, chama=lambda e: None):
     """{efeito: {medida: valor}}, tudo em 'maior e melhor para quem lanca'"""
     out, vistos = {}, {}
     for e in efs:
-        op, cond = e["op"], tuple(sorted(e.get("cond", ())))
+        op, cond = e["op"], tuple(sorted(set(e.get("cond", ())) - NO_INIMIGO))
         if op in VER:
             if e["res"] in ("", nome) or e["res"].startswith(nome[:7]):
                 continue
@@ -127,8 +135,12 @@ def perfil(efs, nome, vezes=1, chama=lambda e: None):
         if op == 12 or op == "arma" or op == 17:
             modo, tipo = (e["p2"] & 0xFFFF, e["p2"] >> 16) if op == 12 else (0, e["p2"])
             k = ("cura" if op == 17 else "arma criada" if op == "arma" else "dano", modo, tipo, cond)
-            x = out.setdefault(k, {"força": 0, "teste": 1000, "meio dano": 1})
-            x["força"] += media(e) * largura(e) * vezes
+            x = out.setdefault(k, {"força": 0, "já": 0, "teste": 1000, "meio dano": 1})
+            t0 = e.get("atraso", 0) + (e["dur"] if e["quando"] in (3, 4, 5) else 0)
+            ts = [t0 + t for t in e.get("tempos", (0,)) if t0 + t < LUTA]
+            v = media(e) * largura(e) * vezes
+            x["força"] += v * len(ts)
+            x["já"] += v * sum(t < 6 for t in ts)
             x["teste"] = min(x["teste"], teste(e))
             x["meio dano"] = min(x["meio dano"], 1 if not e["sv"] or e.get("esp", 0) & 0x100 else 0)
             continue
@@ -139,8 +151,10 @@ def perfil(efs, nome, vezes=1, chama=lambda e: None):
                 x[m] = x.get(m, 0) + v * largura(e) if m in ("vida", "quantos") else min(x.get(m, SEMPRE), v)
             continue
         if op == 25 and e["p2"] in (0, 2, 3):  # veneno: vira o dano do tempo inteiro
-            x = out.setdefault(("dano", 0, 32, cond), {"força": 0, "teste": 1000, "meio dano": 1})
-            x["força"] += (e["p1"] * e["dur"] if e["p2"] == 2 else e["dur"] / max(1, e["p1"]) if e["p2"] == 3 else e["dur"]) * largura(e) * vezes
+            x = out.setdefault(("dano", 0, 32, cond), {"força": 0, "já": 0, "teste": 1000, "meio dano": 1})
+            por_s = (e["p1"] if e["p2"] == 2 else 1 / max(1, e["p1"]) if e["p2"] == 3 else 1) * largura(e) * vezes
+            x["força"] += por_s * min(e["dur"], LUTA)
+            x["já"] += por_s * min(e["dur"], 6)
             x["teste"], x["meio dano"] = min(x["teste"], teste(e)), min(x["meio dano"], int(not e["sv"]))
             continue
         v = media(e)
@@ -155,12 +169,28 @@ def perfil(efs, nome, vezes=1, chama=lambda e: None):
     return out
 
 
+def misseis(l, ids, p):
+    """quantos projeteis saem juntos: os dez do Projetil Magico sao do motor; nos outros, a marca 'multiplos' soma o numero de baixo (IESDP, PRO 0x2C bit 10)"""
+    if 69 <= p <= 78:
+        return p - 68
+    n = 1
+    while n < 20 and len(x := l.ler(ids.get(p - n, ""), "pro")) > 0x30 and struct.unpack_from("<I", x, 0x2C)[0] & 0x400:
+        n += 1
+    return n
+
+
 def uso(l, ids, nome, d, b):
     """alvo, alcance, area, quem poupa, repeticoes e tempo de execucao"""
     p = struct.unpack_from("<H", d, b + 0x26)[0]
     r, poupa = f.raio(l, ids, p)
     x = l.ler(ids.get(p - 1, ""), "pro") if r else b""
-    return {"alvo": d[b + 0xC], "alcance": struct.unpack_from("<H", d, b + 0xE)[0], "área": r, "poupa": poupa, "vezes": max(1, x[0x216]) if x else 1,
+    vezes, ja = max(1, x[0x216]) if x else 1, 1
+    if x and struct.unpack_from("<I", x, 0x2C)[0] & 2:
+        vezes = 1  # atravessa e bate uma vez em cada um (bit 1); quantas voltas da nao foi medido
+    elif x:
+        passo = max(1, struct.unpack_from("<H", x, 0x210)[0])  # tiques entre os pulsos, 15 por segundo
+        vezes, ja = min(vezes, 1 + (LUTA * 15 - 1) // passo), min(vezes, 1 + 89 // passo)
+    return {"alvo": d[b + 0xC], "alcance": struct.unpack_from("<H", d, b + 0xE)[0], "área": r, "poupa": poupa, "vezes": vezes, "já": ja,
             "rapidez": -struct.unpack_from("<H", d, b + 0x12)[0]}
 
 
@@ -223,28 +253,37 @@ def pares(ms, m, menor=False, teto=SEMPRE):
 
 
 def dano(ms, nv):
-    """{magia: (dano medio do golpe inteiro, 'área' | 'toque' | 'longe')} no nivel"""
+    """{magia: (dano medio na luta inteira, na 1a rodada, 'área' | 'toque' | 'longe')} no nivel; arma criada conta como toque"""
     out = {}
     for n, x in ms.items():
         if nv in x:
             p, u = x[nv]
-            v = sum(y["força"] for k, y in p.items() if k[0] == "dano" and k[1] in (0, 3) and not k[3]) * u["vezes"]
+            golpes = [y for k, y in p.items() if k[0] in ("dano", "arma criada") and k[1] in (0, 3) and not k[3]]
+            v, ja = sum(y["força"] for y in golpes) * u["vezes"], sum(y["já"] for y in golpes) * u.get("já", 1)
             if v:
-                out[n] = v, "área" if u["área"] else "toque" if u["alcance"] <= 5 or any(k[0] == "arma criada" for k in p) else "longe"
+                out[n] = v, ja, "área" if u["área"] else "toque" if u["alcance"] <= 5 or any(k[0] == "arma criada" for k in p) else "longe"
     return out
 
 
 def fracas(ms, m, nv):
-    """[(magia, dano, melhor, dano da melhor)] mais que CURSO abaixo da melhor do circulo, da lista e do mesmo jeito (area, toque ou de longe)"""
-    d, melhor = dano(ms, nv), {}
-    for n, (v, ar) in d.items():
-        k = (*m[n][:2], ar)
-        if v > melhor.get(k, (0,))[0]:
-            melhor[k] = v, n
-    return [(n, v, melhor[(*m[n][:2], ar)][1], melhor[(*m[n][:2], ar)][0]) for n, (v, ar) in sorted(d.items()) if v < (1 - CURSO) * melhor[(*m[n][:2], ar)][0]]
+    """[(magia, dano, rival, dano da rival)] a rival mais forte do circulo, da lista e do mesmo jeito (area, toque ou de longe) que passa dela com folga no total e nao perde na 1a rodada:
+    golpe na hora nao se mede pela nuvem que leva um minuto"""
+    d, out = dano(ms, nv), []
+    for n, (v, ja, jeito) in sorted(d.items()):
+        xs = [(w, y) for y, (w, z, j) in d.items() if m[y][:2] == m[n][:2] and j == jeito and v < (1 - CURSO) * w and z >= ja]
+        if xs:
+            out.append((n, v, *reversed(max(xs))))
+    return out
 
 
-def levantar(jogo):
+def regua(jogo):
+    """[frase] das magias em que a conta foge mais de um quarto do que a partida mediu"""
+    _l, _m, ms = levantar(jogo, set(MEDIDO))
+    d = dano(ms, 20)
+    return [f"{n}: a conta diz {d.get(n, (0,))[0]:.0f}, a partida mediu {v}" for n, v in MEDIDO.items() if abs(d.get(n, (0,))[0] - v) > v / 4]
+
+
+def levantar(jogo, so=None):
     from conferir_magias import ensinadas, levantar as listas, magias
     from lojas_itens import Leitor
     l = Leitor(jogo)
@@ -252,13 +291,13 @@ def levantar(jogo):
     tem, _ = listas(m, ensinadas(l))
     fora = {x.split()[0].lower() for x in l.ler("hidespl", "2da").decode("latin-1").splitlines()[3:] if "1" in x.split()[1:]}
     ids, ms = f.projeteis(l), {}
-    for n in sorted((tem[1] | tem[2]) - fora):
+    for n in sorted(so or (tem[1] | tem[2]) - fora):
         d, ms[n] = l.ler(n, "spl"), {}
         for nv in sorted({max(1, 2 * m[n][1] - 1), *(x for x in NIVEIS if x >= 2 * m[n][1] - 1)}):
             b = g.habilidade(d, nv)
             if b is not None:
                 efs = g.colher(l.ler, "saga", n, nv)
-                ms[n][nv] = perfil(efs, n, VEZES.get(n, lambda _: 1)(nv), lambda e: invoca(l, e)), uso(l, ids, n, d, b)
+                ms[n][nv] = perfil(efs, n, misseis(l, ids, struct.unpack_from("<H", d, b + 0x26)[0]), lambda e: invoca(l, e)), uso(l, ids, n, d, b)
     return l, m, ms
 
 
@@ -327,9 +366,14 @@ def main(argv=None):
     ap.add_argument("jogo", type=Path)
     ap.add_argument("--quase", action="store_true")
     ap.add_argument("--dano", action="store_true")
+    ap.add_argument("--regua", action="store_true")
     ap.add_argument("--ver")
     ap.add_argument("--md", type=Path)
     a = ap.parse_args(argv)
+    if a.regua:
+        fora = regua(a.jogo)
+        print("\n".join(fora) or f"{len(MEDIDO)} de {len(MEDIDO)} iguais à partida")
+        return int(bool(fora))
     l, m, ms = levantar(a.jogo)
     if a.ver:
         for nv, (p, u) in ms[a.ver].items():
@@ -355,12 +399,13 @@ def main(argv=None):
     if a.md:
         import magias_livro as ml
         livro = {c["arq"]: f"[{c['fonte'] or 'página'}]({ml.SITE}wiki/{ml.urllib.parse.quote(c['titulo'].replace(' ', '_'))})" for c in ml.levantar(a.jogo, ml.PASTA) if c["livro"]}
+        livro.update({n: f"[{p}]({ml.SITE}wiki/{ml.urllib.parse.quote(t.replace(' ', '_'))})" for n, (p, t) in PAGINA.items() if n in ms})
         corpo, semnome, abertas = documento(m, ms, livro, ruins, menor, luta, motivo)
         adiv = sorted((n for n in ms if l.ler(n, "spl")[0x25] == 3), key=lambda n: (m[n][0], m[n][1], m[n][2]))
         cab = ["# As magias que valem a pena (P336 e P337)", "", "Gerado por `ferramentas/magias_que_valem.py`; não editar à mão. Conta, não partida.", "",
                f"{len(ms)} magias que se aprendem, {len(livro)} com página no livro. Perdem em tudo para outra do mesmo círculo: {len({x[0] for x in ruins})}. Perdem para uma de círculo menor: {len({x[0] for x in menor})}. "
                f"Só ganham em duração que a luta não usa: {len({x[0] for x in luta})}. Com algum sinal e sem decisão: {len(abertas)}. As outras não têm sinal, o que não é o mesmo que serem boas: falta ler uma a uma.", "",
-               "Dano somado como se o alvo ficasse na área até o fim e falhasse no teste: serve para suspeitar, não para condenar.", "",
+               "Dano somado por até 2 minutos, como se o alvo ficasse na área até o fim, falhasse no teste e a arma criada acertasse todo golpe: serve para suspeitar, não para condenar. Conferido com a partida: `--regua`.", "",
                f"## Adivinhação ({len(adiv)})", "", "| Magia | Lista | O que faz | Livro |", "|---|---|---|---|",
                *(f"| {m[n][2]} (`{n}`) | {'mago' if m[n][0] == 1 else 'sacerdote'} {m[n][1]}º | {faz(ms[n][max(ms[n])][0])[0]} | {livro.get(n, 'sem página na 2ª edição')} |" for n in adiv), "", "## Todas", ""]
         a.md.write_text("\n".join(cab + corpo), encoding="utf-8")

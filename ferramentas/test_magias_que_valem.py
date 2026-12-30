@@ -1,5 +1,8 @@
 """P336: a conta de 'perde em tudo' so acusa quando a outra cobre mesmo a magia inteira"""
+import struct
+
 import magias_que_valem as q
+import pytest
 
 USO = {"alvo": 1, "alcance": 30, "área": 0, "poupa": "", "vezes": 1, "rapidez": -3}
 
@@ -86,3 +89,93 @@ def test_resultado_sorteado_conta_pela_chance():
 
 def test_sorteio_le_a_faixa_do_arquivo():
     assert [round(q.g.sorteio(*x), 2) for x in ((100, 0), (99, 0), (49, 0), (100, 50), (9, 0))] == [1, 1, 0.5, 0.51, 0.1]
+
+def pasta(**arqs):
+    """leitor de mentira: nome_ext -> bytes"""
+    return lambda n, ext="spl": arqs.get(f"{n}_{ext}", b"")
+
+
+def fx(op, p1=0, p2=0, quando=1, dur=0, res="", dados=0, lados=0, esp=0):
+    return struct.pack("<HBBiiBBiBB8siiiiiI", op, 2, 0, p1, p2, quando, 0, dur, 100, 0, res.encode().ljust(8, b"\0"), dados, lados, 0, 0, 0, esp)[:44].ljust(44, b"\0") + struct.pack("<I", esp)
+
+
+def spl(*efs):
+    d = bytearray(0x72 + 40)
+    struct.pack_into("<IHI", d, 0x64, 0x72, 1, 0x72 + 40)
+    struct.pack_into("<HH", d, 0x72 + 0x1E, len(efs), 0)
+    return bytes(d) + b"".join(efs)
+
+
+def itm(*efs, dados=0, lados=0, mais=0):
+    d = bytearray(0x72 + 56)
+    struct.pack_into("<IHI", d, 0x64, 0x72, 1, 0x72 + 56)
+    d[0x72 + 0x16], d[0x72 + 0x18] = lados, dados
+    struct.pack_into("<h", d, 0x72 + 0x1A, mais)
+    struct.pack_into("<HH", d, 0x72 + 0x1E, len(efs), 0)
+    return bytes(d) + b"".join(efs)
+
+
+def eff(op, p1=0, p2=0, quando=1):
+    d = bytearray(0x110)
+    struct.pack_into("<IIIii", d, 0x10, op, 2, 0, p1, p2)
+    struct.pack_into("<I", d, 0x24, quando)
+    struct.pack_into("<HH", d, 0x2C, 100, 0)
+    return bytes(d)
+
+
+def golpes(ler, tipo="dano"):
+    p = q.perfil(q.g.colher(ler, "saga", "m", 20), "m")
+    x = [v for k, v in p.items() if k[0] == tipo]
+    return round(sum(v["força"] for v in x), 1), round(sum(v["já"] for v in x), 1)
+
+
+def test_efeito_que_repete_por_segundo_soma_cada_vez():
+    assert golpes(pasta(m_spl=spl(fx(272, 1, 2, 0, 60, "e")), e_eff=eff(12, 3))) == (180, 18)  # Definhar: 180 na partida de 29/12
+    assert golpes(pasta(m_spl=spl(fx(272, 2, 3, 0, 36, "e")), e_eff=eff(12, 1))) == (18, 3)  # Praga de Insetos: 19
+    assert golpes(pasta(m_spl=spl(fx(272, 1, 1, 0, 36, "e")), e_eff=eff(12, 1))) == (0, 0)  # tipo 1 nao faz nada no motor
+
+
+def test_carga_repetida_soma_cada_golpe_no_seu_prazo():
+    assert golpes(pasta(m_spl=spl(fx(333, 10, res="b")), b_spl=spl(fx(12, dados=3, lados=4)))) == (75, 7.5)  # Sangue Ardente: 81
+    assert golpes(pasta(m_spl=spl(fx(333, 10, res="b", esp=2)), b_spl=spl(fx(12, 1)))) == (10, 3)
+    assert golpes(pasta(m_spl=spl(fx(333, 40, res="b")), b_spl=spl(fx(12, 1)))) == (20, 1)  # depois de 2 minutos a luta acabou
+
+
+def test_arma_criada_bate_uma_vez_por_ataque_ate_acabar():
+    lamina = itm(fx(12, 6), dados=1, lados=3)
+    m_ = pasta(m_spl=spl(fx(111, 0, quando=0, dur=60, res="a")), a_itm=lamina)
+    assert golpes(m_) == (60, 6) and golpes(m_, "arma criada") == (20, 2)
+    assert golpes(pasta(m_spl=spl(fx(111, 1, quando=0, dur=60, res="a")), a_itm=lamina)) == (6, 6)
+    dardo = itm(fx(12, 3), fx(1, 5, 1, 2))
+    assert golpes(pasta(m_spl=spl(fx(111, 20, res="a")), a_itm=dardo)) == (60, 15)  # 20 meteoros, 5 por rodada
+
+
+def test_misseis_que_saem_juntos():
+    pro = lambda marca: b"\0" * 0x2C + struct.pack("<I", marca) + b"\0" * 0x100  # noqa: E731
+    l = type("L", (), {"ler": staticmethod(lambda n, e: {"a": pro(0), "b": pro(0x400)}.get(n, b""))})
+    ids = {10: "a", 11: "b", 12: "b"}
+    assert [q.misseis(l, ids, p) for p in (11, 12, 13)] == [1, 2, 3]
+    assert [q.misseis(l, {}, p) for p in (1, 69, 73, 78, 79)] == [1, 1, 5, 10, 1]
+
+
+def test_golpe_rapido_nao_perde_de_dano_que_demora():
+    ms = {n: {20: m(ef(p1=p, **k))} for n, p, k in (("rapida", 40, {}), ("lenta", 3, {"tempos": tuple(range(100))}), ("fraca", 20, {}))}
+    fs = {n: (1, 3, n, 0) for n in ms}
+    assert [x[0] for x in q.fracas(ms, fs, 20)] == ["fraca"]
+
+
+def test_filtro_de_inimigo_nao_esconde_o_golpe_da_equipe():
+    ms = {n: {20: m(ef(dados=3, lados=6), ef(dados=3, lados=6, quando=4, dur=6, cond=(c,)))} for n, c in (("no inimigo", (326, 255, 102)), ("no morto-vivo", (326, 0, 1)))}
+    assert {n: x[0] for n, x in q.dano(ms, 20).items()} == {"no inimigo": 21, "no morto-vivo": 10.5}
+
+
+def test_area_que_pulsa_soma_os_pulsos():
+    ms = {"nuvem": {20: m(ef(p1=3), área=200, já=1)}}
+    ms["nuvem"][20][1]["vezes"] = 4
+    assert q.dano(ms, 20) == {"nuvem": (12, 3, "área")}
+
+
+@pytest.mark.skipif(not (q.JOGO / "chitin.key").is_file(), reason="sem o jogo")
+def test_regua_da_partida():
+    """a conta bate com o dano que a partida mediu (29/12/2026, nivel 20, um alvo que falha em tudo)"""
+    assert q.regua(q.JOGO) == []

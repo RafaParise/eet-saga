@@ -147,8 +147,11 @@ Do inimigo nada muda. Provado em partida, 26 de 26 (`ferramentas/provar_do_livro
 `spwi119` (4 de dano fixo; 171 criaturas usam), `spwi628` (3d8 no 6o circulo), `sppr523` (sem pagina; a irma de um alvo nao tem salvaguarda).
 
 ### Erros achados no medidor (consertar em ferramentas/magias_que_valem.py com a leva fechada)
-- "sem pagina na 2a edicao" e falso para `spwi435` (PHB 208), `sppr528` (PHB 286), `sppr328` (S&M 164), `sppr332` (Faiths & Avatars, 4o circulo) e `sppr739` (inversa de Regenerate, PHB).
-- `dano()` nao soma pulso do projetil, subefeito por segundo (272), carga repetida (333), arma criada nem explosao do projetil.
+CONSERTADOS em 29/12, 22h30. O medidor soma pulso da area, efeito por segundo (272), carga (333), arma criada e misseis juntos; `--regua` compara com a partida: 9 de 9.
+Prova fora da calibragem: na parte 11 a conta preve 135 e 150 para as duas Muralhas; a partida deu 134 a 141 e 158.
+Fraca em dano agora e quem perde no total e tambem nao ganha na 1a rodada (golpe na hora nao se mede por nuvem de um minuto). Decisao de cada magia em `docs/magias-que-valem-motivos.json`, na coluna do `docs/MAGIAS-QUE-VALEM.md`.
+Abertas, sem fonte: `spwi119`, `spwi628` e `sppr523`.
+DEPOIS DA LEVA 11: refazer o documento (`magias_que_valem.py COPIA --md docs/MAGIAS-QUE-VALEM.md`); os Aliados e as seis da parte 11 mudam de linha.
 
 ### Numeros da partida de 29/12, 21h40 (nivel 20, um alvo parado que falha em tudo; `partida.txt`, saida 0, controles certos)
 | Magia | Dano do comeco ao fim | Conclusao |
@@ -157,7 +160,7 @@ Do inimigo nada muda. Provado em partida, 26 de 26 (`ferramentas/provar_do_livro
 | `sppr422` | 6 aos 9 s, 12 no fim | fere por pulso: fica |
 | `spwi422` 81, `spwi429` 128, `sppr739` 180, `spwi911` 92 | | ferem por segundo ou por pulso: ficam |
 | `sppr517` 19, `sppr717` 36, `sppr319` 20 | | baixo, mas prendem, afligem ou espantam: ficam |
-| `sppr325` | 0 | nao prova nada: dois pulsos com 50% cada dao zero em 1 de cada 4 vezes; medir de novo antes de concluir |
+| `sppr325` | 12, 11, 0, 6 e 0 (cinco lancamentos, 22h20) | fere: media 5,8 contra 7,1 da conta; o 0 da primeira vez foi o sorteio de 50%: fica |
 
 ### Mudancas de decisao ao escrever a parte 11 (29/12, 22h)
 - Incinerador: o alcance NAO muda. E um numero so da magia, e as 166 criaturas que a usam ganhariam alcance junto.

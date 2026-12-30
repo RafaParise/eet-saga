@@ -94,7 +94,7 @@ def usar(c):
     conversa da area rouba a camera"""
     out = COMECO + equipa("sw1h04+shld03") + [(500, eu(f'GiveItemCreate("{c}",Myself,20,20,20)'))]
     for d in range(8):
-        out += [(300, eu(f"Face({2 * d})") + VE), (300, eu(f'UseItem("{c}",Myself)')), (950, f"uvLog('u {d}.')"), (5150, eu("ClearActions()"))]
+        out += [(300, eu(f"Face({2 * d})") + VE), (300, eu(f'UseItem("{c}",Myself)')), (6100, f"uvLog('u {d}.')"), (300, eu("ClearActions()"))]
     return out + [(500, "uvLog('fim')")], " ".join(f"log:UVREF.u.{d}[.] foto:u{d}" for d in range(8)) + " log:UVREF.fim", [[f"u{d}" for d in range(8)]]
 
 
@@ -109,12 +109,13 @@ def no_alvo():
 
 
 def pergaminho():
-    """P357: a mesma magia (Armadura) lida do pergaminho em quatro direcoes e, por fim, da memoria, que nao pode mostrar pergaminho nenhum"""
+    """Cada numero e a espera DEPOIS do comando. O uso leva 20 tiques (1333 ms): ClearActions antes disso o desfaz, e a prova dizia que o pergaminho nao funcionava (29/12).
+    P357: a mesma magia (Armadura) lida do pergaminho em quatro direcoes e, por fim, da memoria, que nao pode mostrar pergaminho nenhum"""
     out, ls = COMECO + equipa("staf01") + [(500, eu('GiveItemCreate("scrl67",Myself,9,1,1)'))], []
     for d in range(4):
-        out += [(300, eu(f"Face({4 * d})") + VE), (300, eu('UseItem("scrl67",Myself)')), (300, f"uvLog('perg{d} 0.')"), (6900, eu("ClearActions()"))]
+        out += [(300, eu(f"Face({4 * d})") + VE), (1300, eu('UseItem("scrl67",Myself)')), (5900, f"uvLog('perg{d} 0.')"), (300, eu("ClearActions()"))]
         ls.append([f"perg{d}{j}" for j in range(8)])
-    out += [(300, eu("Face(0)")), (300, eu("ForceSpell(Myself,WIZARD_ARMOR)")), (300, "uvLog('mem 0.')"), (3500, "uvLog('fim')")]
+    out += [(300, eu("Face(0)")), (300, eu("ForceSpell(Myself,WIZARD_ARMOR)")), (3500, "uvLog('mem 0.')"), (500, "uvLog('fim')")]
     ls.append([f"mem{j}" for j in range(8)])
     return out, " ".join(f"log:UVREF.{l[0][:-1]}.0[.] " + " ".join(f"foto:{n} espera:.3" for n in l) for l in ls) + " log:UVREF.fim", ls
 
