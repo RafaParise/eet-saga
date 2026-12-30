@@ -61,23 +61,13 @@ def main():
         shutil.copytree(q.p.BASE, base)
         molde = q.mm.alvo(q.mm.gm.Leitor(a.copia), "a")
         arq = {"uvlonge.cre": bytes(q.bicho(molde, "uvlonge", {0x270: pi.INIMIGO}, efs=((185, 0, 2),))), "uvlini.cre": bytes(q.bicho(molde, "uvlini", {0x270: pi.INIMIGO}))}
-        ha = {x.name.lower(): x for x in over.iterdir()}
-        if ruim := [n for n in arq if n in ha]:
-            sys.exit(f"outra prova esta usando esta copia: {ruim}")
         arq |= {x.name.lower(): x.read_bytes() for x in (a.arquivos.glob("*.spl") if a.arquivos else ())}
-        era = {n: ha[n].read_bytes() for n in arq if n in ha}
         vigia = ("log:UVREF.antes[.] espera:1 foto:0antes log:UVREF.lanca1[.] espera:2.5 foto:1mapa clique:{0} espera:1.5 foto:1virgem pula:UVREF.livre1[.] log:UVREF.depois1[.] espera:1 foto:1depois "
                  "log:UVREF.lanca2[.] espera:2.5 foto:2mapa clique:{0} espera:1.5 foto:2vivo pula:UVREF.livre2[.] log:UVREF.acabou2[.] espera:1 foto:2acabou "
                  "log:UVREF.lanca3[.] espera:2 foto:3inimigo log:UVREF.fim").format(NOMAPA(LA))
-        try:
-            for n, b in arq.items():
-                (ha.get(n) or over / n).write_bytes(b)
-            for x in q.p.rodar(a.copia, a.destino, {"longe": fases()}, {"longe": vigia}, base=base, juntos=1)["longe"]:
-                if x.startswith(("ERRO", "nao")):
-                    print(x)
-        finally:
-            for n in arq:
-                ha[n].write_bytes(era[n]) if n in era else (over / n).unlink(missing_ok=True)
+        for x in q.p.rodar(a.copia, a.destino, {"longe": fases()}, {"longe": vigia}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["longe"]:
+            if x.startswith(("ERRO", "nao")):
+                print(x)
     if falta := [n for n in FOTOS if not (a.destino / "longe" / f"{n}.png").exists()]:
         print("SEM PROVA: faltam", falta)
         return 2

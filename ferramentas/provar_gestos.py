@@ -229,14 +229,10 @@ def main(argv=None):
         os.environ.pop("UVGESTOS_CEGA", None)
         if a.cega:
             os.environ["UVGESTOS_CEGA"] = "1"
-        try:
-            alvo.write_bytes(g.com_nome(pn.alvo(l, "a")))
-            for caso, linhas in p.rodar(a.copia, a.destino, {c: r[0] for c, r in roteiro.items()}, {c: r[1] for c, r in roteiro.items()}, base=bases, juntos=a.juntos).items():
-                for x in linhas:
-                    if x.startswith(("ERRO", "nao")):
-                        print(caso, x)
-        finally:
-            alvo.unlink(missing_ok=True)
+        for caso, linhas in p.rodar(a.copia, a.destino, {c: r[0] for c, r in roteiro.items()}, {c: r[1] for c, r in roteiro.items()}, base=bases, juntos=a.juntos, postos={alvo: g.com_nome(pn.alvo(l, "a"))}).items():
+            for x in linhas:
+                if x.startswith(("ERRO", "nao")):
+                    print(caso, x)
     falta = 0
     for caso in casos:
         f = a.destino / ("folha.png" if len(casos) == 1 else f"folha-{caso}.png")

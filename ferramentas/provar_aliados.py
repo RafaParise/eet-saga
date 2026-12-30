@@ -105,40 +105,19 @@ def main(argv=None):
         if not la.conferir(l):
             sys.exit("o lugar aberto da prova mudou: rode lugar_aberto.py e escolha outro")
         base, over = a.destino / "base", a.copia / "override"
-        if (a.destino / "antes").exists():
-            sys.exit(f"{a.destino / 'antes'} ficou de uma prova interrompida: devolva os arquivos a copia e apague")
         shutil.rmtree(a.destino, ignore_errors=True)
         shutil.copytree(q.p.BASE, base)
         gam = q.v.gam_de(base)
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
         molde = q.mm.alvo(q.mm.gm.Leitor(a.copia), "a")
         arq = {f"{n}.cre": bytes(q.bicho(molde, n, {0x270: 128, 0x234: NIVEL, 0x273: DRUIDA})) for n in NEUTROS}
-        ha = {x.name.lower(): x for x in over.iterdir()}
-        if ruim := [n for n in arq if n in ha]:
-            sys.exit(f"outra prova esta usando esta copia: {ruim[:3]}")
         are = bytearray(l.ler("bg5600", "are"))
         are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        troca = {pi.AREA: bytes(are)} | ({f"{m}.spl": (a.magias / f"{m}.spl").read_bytes() for m in ORDEM} if a.magias else {})
-        (a.destino / "antes").mkdir()
-        for n in troca:
-            if n in ha:
-                shutil.copy2(ha[n], a.destino / "antes" / ha[n].name)
-        try:
-            for n, b in (arq | troca).items():
-                ha.get(n, over / n).write_bytes(b)
-            vigia = la.VAZIA + "".join(f" log:UVREF.vez{k}" + RECOLHE.get(k, "") for k in range(VEZES)) + " foto:sorteio" + "".join(f" log:UVREF.espera{k}" for k in range(5)) + " log:UVREF.salvo[.] foto:equipe saves:s2,0 log:UVREF.fim"
-            for y in q.p.rodar(a.copia, a.destino, {"ali": fases()}, {"ali": vigia}, base=base, juntos=1)["ali"]:
-                if y.startswith(("ERRO", "nao")):
-                    print(y)
-        finally:
-            for n in arq:
-                (over / n).unlink(missing_ok=True)
-            for n in troca:
-                if n in ha:
-                    shutil.copy2(a.destino / "antes" / ha[n].name, ha[n])
-                else:
-                    (over / n).unlink(missing_ok=True)
-            shutil.rmtree(a.destino / "antes")
+        arq |= {pi.AREA: bytes(are)} | ({f"{m}.spl": (a.magias / f"{m}.spl").read_bytes() for m in ORDEM} if a.magias else {})
+        vigia = la.VAZIA + "".join(f" log:UVREF.vez{k}" + RECOLHE.get(k, "") for k in range(VEZES)) + " foto:sorteio" + "".join(f" log:UVREF.espera{k}" for k in range(5)) + " log:UVREF.salvo[.] foto:equipe saves:s2,0 log:UVREF.fim"
+        for y in q.p.rodar(a.copia, a.destino, {"ali": fases()}, {"ali": vigia}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["ali"]:
+            if y.startswith(("ERRO", "nao")):
+                print(y)
     ss = ler(a.destino / "ali", marcas(l))
     if len(ss) != SAVES:
         print(f"SEM PROVA: {len(ss)} saves de {SAVES}")

@@ -7,7 +7,7 @@
   lamina       +2 em morto-vivo OU vulneravel ao fogo, uma vez so; quem so arma magica fere (morto-vivo ou nao) segue sem dano
   toque        poe em fuga o morto-vivo (1d4 rodadas + 1 por nivel de quem bate), nao o vivo; na mao da equipe dura o do livro, na de outro um turno
 Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_do_livro.py COPIA DESTINO [--arquivos PASTA] [--so-comparar]     ~2 min
-  --arquivos PASTA: copia sem a parte 11: o que ha na PASTA e difere dela entra so durante a prova (o que havia fica em DESTINO/antes e volta no fim)
+  --arquivos PASTA: copia sem a parte 11: o que ha na PASTA e difere dela entra so durante a prova (o que havia volta no fim)
 Saida 0 = tudo como a regra; 1 = algo diferente; 2 = falta prova.
 """
 import argparse
@@ -144,8 +144,6 @@ def main(argv=None):
         if not la.conferir(l):
             sys.exit("o lugar aberto da prova mudou: rode lugar_aberto.py e escolha outro")
         base, over = a.destino / "base", a.copia / "override"
-        if (a.destino / "antes").exists():
-            sys.exit(f"{a.destino / 'antes'} ficou de uma prova interrompida: devolva os arquivos a copia e apague")
         shutil.rmtree(a.destino, ignore_errors=True)
         shutil.copytree(q.p.BASE, base)
         gam = q.v.gam_de(base)
@@ -154,32 +152,13 @@ def main(argv=None):
         g[o + 0x234], g[o + 0x273] = 20, MAGO  # no nivel 1 o prazo do livro empata com o de antes
         gam.write_bytes(g)
         arq = montar(q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
-        ha = {x.name.lower(): x for x in over.iterdir()}
-        if ruim := [n for n in arq if n in ha]:
-            sys.exit(f"outra prova esta usando esta copia: {ruim[:3]}")
         are = bytearray(l.ler("bg5600", "are"))
         are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        troca = {pi.AREA: bytes(are)} | {x.name.lower(): x.read_bytes() for x in (a.arquivos.iterdir() if a.arquivos else ()) if x.read_bytes() != l.ler(*x.name.lower().split("."))}
-        (a.destino / "antes").mkdir()
-        for n in troca:
-            if n in ha:
-                shutil.copy2(ha[n], a.destino / "antes" / ha[n].name)
-        try:
-            for n, b in (arq | troca).items():
-                ha.get(n, over / n).write_bytes(b)
-            vigia = la.VAZIA + " log:UVREF.meio foto:muro" + "".join(f" log:UVREF.corre{j}" for j in range(4)) + " log:UVREF.lotea log:UVREF.jato foto:jato log:UVREF.loteb log:UVREF.bate0 foto:luta log:UVREF.bate1 log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
-            for y in q.p.rodar(a.copia, a.destino, {"livro": fases()}, {"livro": vigia}, base=base, juntos=1)["livro"]:
-                if y.startswith(("ERRO", "nao")):
-                    print(y)
-        finally:
-            for n in arq:
-                (over / n).unlink(missing_ok=True)
-            for n in troca:
-                if n in ha:
-                    shutil.copy2(a.destino / "antes" / ha[n].name, ha[n])
-                else:
-                    (over / n).unlink(missing_ok=True)
-        shutil.rmtree(a.destino / "antes")
+        arq |= {pi.AREA: bytes(are)} | {x.name.lower(): x.read_bytes() for x in (a.arquivos.iterdir() if a.arquivos else ()) if x.read_bytes() != l.ler(*x.name.lower().split("."))}
+        vigia = la.VAZIA + " log:UVREF.meio foto:muro" + "".join(f" log:UVREF.corre{j}" for j in range(4)) + " log:UVREF.lotea log:UVREF.jato foto:jato log:UVREF.loteb log:UVREF.bate0 foto:luta log:UVREF.bate1 log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
+        for y in q.p.rodar(a.copia, a.destino, {"livro": fases()}, {"livro": vigia}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["livro"]:
+            if y.startswith(("ERRO", "nao")):
+                print(y)
     saves = ler(a.destino / "livro")
     linhas = julgar(saves)
     for certo, texto in linhas:

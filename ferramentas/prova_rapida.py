@@ -10,6 +10,7 @@ import argparse
 import concurrent.futures
 import contextlib
 import fcntl
+import json
 import re
 import shutil
 import signal
@@ -77,7 +78,44 @@ def tranca(copia, avisa=print):
         except BlockingIOError:
             avisa(f"outra prova esta usando {copia.name}: esperando ela acabar", flush=True)
             fcntl.flock(f, fcntl.LOCK_EX)
+        devolver(copia)
         yield
+
+
+def guardada(copia):
+    return Path.home() / ".cache/eet-trancas" / f"{copia.name}.postos"
+
+
+def por(copia, postos):
+    """{arquivo: bytes} na copia, com a tranca na mao. O que havia (achado sem olhar a caixa do nome) fica guardado em disco ANTES da 1a troca: `devolver` serve ate a quem foi morto com SIGKILL"""
+    guarda, lista, nomes = guardada(copia), [], {}
+    guarda.mkdir(parents=True)
+    for f, b in postos.items():
+        f = Path(f)
+        if f.parent not in nomes:
+            nomes[f.parent] = {x.name.lower(): x for x in f.parent.iterdir()}
+        ha = nomes[f.parent].get(f.name.lower())
+        if ha:
+            shutil.copy2(ha, guarda / str(len(lista)))
+        lista.append((str(ha or f), bool(ha), b))
+    troca(guarda / "lista.json", json.dumps([x[:2] for x in lista]).encode())
+    for f, _, b in lista:
+        troca(Path(f), b)
+
+
+def devolver(copia):
+    """a copia como estava antes de `por`; nada guardado = nada a fazer"""
+    guarda = guardada(copia)
+    if (guarda / "lista.json").exists():
+        for i, (f, havia) in enumerate(json.loads((guarda / "lista.json").read_bytes())):
+            f = Path(f)
+            if not havia:
+                f.unlink(missing_ok=True)
+            elif f.parent.is_dir():
+                novo = f.with_name(f.name + ".uvnovo")
+                shutil.copy2(guarda / str(i), novo)
+                novo.replace(f)
+    shutil.rmtree(guarda, ignore_errors=True)
 
 
 def uma_saida(*_):
@@ -122,13 +160,18 @@ def com_prazo(cmd, prazo):
         return False
 
 
-def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400):
-    """{caso: linhas UVREF}. base: a pasta do save, ou {caso: pasta}. passos: {caso: texto com os passos depois de entrar}. ini: 'CHAVE=N' a mais no perfil da prova. prazo: segundos por partida, contando a abertura. O override volta como estava, mesmo com erro."""
+def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400, postos=None):
+    """{caso: linhas UVREF}. base: a pasta do save, ou {caso: pasta}. passos: {caso: texto com os passos depois de entrar}. ini: 'CHAVE=N' a mais no perfil da prova. prazo: segundos por partida, contando a abertura. O override volta como estava, mesmo com erro.
+    postos: {arquivo da copia: bytes} que so esta prova usa; entram e saem com a copia trancada, e o que havia no lugar volta. Pode ser uma funcao que devolve o dicionario: ela roda ja com a tranca (para quem le a copia antes de montar). Quem os grava por fora da tranca pisa na prova que esta rodando (29/12, duas vezes no mesmo dia)."""
     copia, destino = Path(copia).resolve(), Path(destino)
     if not copia.name.startswith("_prova"):
         sys.exit("so roda numa copia chamada _prova-*: mexe no override")
     with tranca(copia):
-        return _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo)
+        try:
+            por(copia, postos() if callable(postos) else postos or {})
+            return _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo)
+        finally:
+            devolver(copia)
 
 
 def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo=400):

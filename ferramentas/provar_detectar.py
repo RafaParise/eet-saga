@@ -149,18 +149,9 @@ def main(argv=None):
         gam = q.v.gam_de(base)
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
         arq = montar(l, q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
-        ha = {x.name.lower() for x in over.iterdir()}
-        if ruim := [n for n in arq if n.lower() in ha]:
-            sys.exit(f"outra prova esta usando esta copia: {ruim[:3]}")
-        try:
-            for n, b in arq.items():
-                (over / n).write_bytes(b)
-            for y in q.p.rodar(a.copia, a.destino, {"det": fases()}, {"det": "log:UVREF.criados foto:antes log:UVREF.meio saves:s1,3 log:UVREF.lancado log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"}, base=base, juntos=1)["det"]:
-                if y.startswith(("ERRO", "nao")):
-                    print(y)
-        finally:
-            for n in arq:
-                (over / n).unlink(missing_ok=True)
+        for y in q.p.rodar(a.copia, a.destino, {"det": fases()}, {"det": "log:UVREF.criados foto:antes log:UVREF.meio saves:s1,3 log:UVREF.lancado log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["det"]:
+            if y.startswith(("ERRO", "nao")):
+                print(y)
     ss = ler_saves(a.destino / "det")
     print("saves aos", [t - ss[0][0] for t, _ in ss], "s")
     if len(ss) != len(SAVES):

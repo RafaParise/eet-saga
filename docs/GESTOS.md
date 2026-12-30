@@ -60,3 +60,11 @@ A lâmina do machado comum é branca e, no corpo baixo, parece um remendo da rou
 - A azagaia NÃO sumia da mão: o que sumia era a da prova, com pesos zerados de propósito. Nenhuma azagaia do jogo vem assim.
 - Dardo não tem desenho na mão no jogo original (item sem letras de boneco): só o corpo muda de golpe.
 - Conferir: `golpes_no_arremesso.py JOGO`. Ver: `provar_golpes.py --jogar [--corpo N]`.
+
+## Plano dos gestos de conjurar (P348 a P350), NADA escrito ainda
+- **Hoje:** `SetSequence` 3 (conjurar) sorteia entre os grupos 0, 2, 4 e 6 do `CA`, e 2 (lançar) entre 1, 3, 5 e 7, sem olhar a magia nem a classe. Quadros por grupo, iguais nos corpos novos conferidos (humano, humana, anão, elfa): 56, 10, 29, 20, 94, 8, 20, 7. Folha: `~/Jogos/_fotos-provas/p348/movimentos-de-conjurar-CHMB1.png`.
+- **Poses que já existem (grupo:quadro):** braços ao lado 2:0; abertos 2:7; erguidos 2:12 a 2:16; mãos no peito 6:0; girando no peito 6:2 a 6:17; empurrão em pé 3:7; agachado, empurrando 3:10 a 3:13; mão à frente 3:15. Mais o tiro (`SA`) e a besta (`SX`).
+- **Caminho:** um gesto = lista de (grupo, quadro) por tique, trocada só na hora de desenhar, como já se faz com a varinha. Nenhum desenho novo, nenhum tempo mudado, os originais continuam no sorteio do mago.
+- **Proposta:** mago = os originais, um por família de escola; sacerdote = braços erguidos e parados, e a bênção de mão à frente; druida = começa agachado, com as mãos no chão, e sobe até os braços abertos. A decidir com fonte: que gesto cada escola tem no Icewind Dale e nos livros.
+- **De onde ler:** a magia em curso fica em `sprite+0x4ac8` (`CSpell *`, ao lado do item em uso, `0x4ad0`), lido no `CGameSprite::Spell` (0x438080); `CSpell::GetCasterType` diz mago ou sacerdote. Falta conferir em partida se ela já está lá quando o movimento 3 começa.
+- **Falta saber antes de escrever:** como separar druida de sacerdote (classe da pessoa ou os sinais de exclusão do SPL) e o corpo antigo do BG1, que tem o `CA` em outra conta.

@@ -11,7 +11,6 @@ Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_barreiras.py COPIA DESTINO 
 Saida 0 = tudo como a regra; 1 = algo diferente; 2 = falta prova.
 """
 import argparse
-import re
 import shutil
 import struct
 import sys
@@ -190,20 +189,9 @@ def main(argv=None):
         shutil.copytree(q.p.BASE, base)
         gam = q.v.gam_de(base)
         gam.write_bytes(nivel_doze(q.mm.forte(gam.read_bytes())))
-        ha = {x.name.lower(): x.name for x in over.iterdir()}  # SPPR223.SPL: gravar sppr223.spl ao lado deixa o jogo com o velho (29/12)
-        arq = {ha.get(n, n): b for n, b in arq.items()}
-        era = {n: (over / n).read_bytes() if n in ha.values() else None for n in arq}
-        if ruim := [n for n, b in era.items() if b is not None and re.match("uvb", n)]:
-            sys.exit(f"outra prova esta usando esta copia: {ruim[:3]}")
-        try:
-            for n, b in arq.items():
-                (over / n).write_bytes(b)
-            for y in q.p.rodar(a.copia, a.destino, {"bar": fases(gente)}, {"bar": "log:UVREF.protegidos foto:antes log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"}, base=base, juntos=1)["bar"]:
-                if y.startswith(("ERRO", "nao")):
-                    print(y)
-        finally:
-            for n, b in era.items():
-                (over / n).unlink(missing_ok=True) if b is None else (over / n).write_bytes(b)
+        for y in q.p.rodar(a.copia, a.destino, {"bar": fases(gente)}, {"bar": "log:UVREF.protegidos foto:antes log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["bar"]:
+            if y.startswith(("ERRO", "nao")):
+                print(y)
     ss = q.dos_saves(a.destino / "bar")
     if len(ss) != 2:
         print(f"SEM PROVA: {len(ss)} saves de 2")

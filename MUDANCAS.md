@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Dez provas do 2290 gravam pela tranca
+- Arquivo de prova so entra na copia com ela trancada; pergaminho e três arremessos certos em partida nos dois corpos; plano dos gestos de conjurar
 - Proposta P336: Clarividência feita e provada em partida
 - 2290 parte 12: Clarividência mostra ao vivo um lugar ja explorado, 1 rodada por nível, so para a equipe; quatro textos diziam no corpo um raio maior que o do projétil
 - Componente 2375: arma jogada não some da mão e tem três movimentos; pergaminho aberto embaixo do brilho; objeto na mão com o tom do ícone (mediana 7,6 para 2,0)

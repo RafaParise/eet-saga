@@ -95,27 +95,13 @@ def main(argv=None):
         gam = q.v.gam_de(base)
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
         arq = montar(q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
-        ha = {x.name.lower(): x for x in over.iterdir()}
-        if ruim := [n for n in arq if n in ha]:
-            sys.exit(f"outra prova esta usando esta copia: {ruim[:3]}")
         are = bytearray(l.ler("bg5600", "are"))
         are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        velha = ha.get(pi.AREA)
-        era = velha.read_bytes() if velha else None
-        if velha:
-            shutil.copy2(velha, a.destino / "bg5600.antes")
-        try:
-            for n, b in arq.items():
-                (over / n).write_bytes(b)
-            (velha or over / pi.AREA).write_bytes(are)
-            vigia = la.VAZIA + " log:UVREF.meio foto:meio" + "".join("".join(f" log:UVREF.corre{i}x{j}[.]" for j in range(-(-LOTES[i][0] // 12))) + f" log:UVREF.lote{i}" + (" foto:lote1 saves:s0,3" if i == 1 else "") for i in range(len(LOTES))) + " log:UVREF.salvo[.] saves:s1,0 log:UVREF.fim"
-            for y in q.p.rodar(a.copia, a.destino, {"dano": fases()}, {"dano": vigia}, base=base, juntos=1)["dano"]:
-                if y.startswith(("ERRO", "nao")):
-                    print(y)
-        finally:
-            for n in arq:
-                (over / n).unlink(missing_ok=True)
-            velha.write_bytes(era) if velha else (over / pi.AREA).unlink(missing_ok=True)
+        arq[pi.AREA] = bytes(are)
+        vigia = la.VAZIA + " log:UVREF.meio foto:meio" + "".join("".join(f" log:UVREF.corre{i}x{j}[.]" for j in range(-(-LOTES[i][0] // 12))) + f" log:UVREF.lote{i}" + (" foto:lote1 saves:s0,3" if i == 1 else "") for i in range(len(LOTES))) + " log:UVREF.salvo[.] saves:s1,0 log:UVREF.fim"
+        for y in q.p.rodar(a.copia, a.destino, {"dano": fases()}, {"dano": vigia}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["dano"]:
+            if y.startswith(("ERRO", "nao")):
+                print(y)
     d, falta, ruim = ler(a.destino / "dano"), 0, 0
     for i, (seg, ms) in enumerate(LOTES):
         for k, m in enumerate(ms):

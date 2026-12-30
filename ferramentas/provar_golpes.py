@@ -38,8 +38,8 @@ def so_um(d, golpe):
     return bytes(b)
 
 
-# arma jogada: (nome, golpe em 100%; None = como o jogo a traz; "2375" = como o componente a deixa, com o golpe sorteado). O Z0DAGG81 vem com 0/0/0 e marca de bala: some da mao
-JOGADAS = [("sper04", "azagaia", 0), ("sper04", "azagaia", 1), ("sper04", "azagaia", 2), ("z0dagg81", "adaga", None), ("z0dagg81", "adaga", "2375"), ("ax1h04", "machado", 0), ("ax1h04", "machado", 1), ("ax1h04", "machado", 2),
+# arma jogada: (nome, golpe em 100%; None = como o jogo a traz; "2375" = como o componente a deixa, com o golpe sorteado). O AX1H18 vem com 0/0/0 e marca de bala: some da mao
+JOGADAS = [("sper04", "azagaia", 0), ("sper04", "azagaia", 1), ("sper04", "azagaia", 2), ("ax1h18", "machado magico", None), ("ax1h18", "machado magico", "2375"), ("ax1h04", "machado", 0), ("ax1h04", "machado", 1), ("ax1h04", "machado", 2),
            ("hamm06", "martelo", 1), ("dagg05", "adaga", 1), ("dart01", "dardo", 1)]
 
 
@@ -136,10 +136,13 @@ def main(argv=None):
     ap.add_argument("--corpo", type=lambda x: int(x, 0), help="numero do modelo (ANIMATE.IDS), ex.: 0x5611 = corpo antigo do BG1")
     ap.add_argument("--arco", action="store_true")
     ap.add_argument("--jogar", action="store_true", help="P347: cada arremesso com cada um dos tres golpes")
+    ap.add_argument("--so-item", help="com --jogar: so as linhas deste item")
     ap.add_argument("--lados", action="store_true", help="com --arco: o alvo em quatro lados do arqueiro, seis fotos em cada")
     ap.add_argument("--so-folha", action="store_true")
     a = ap.parse_args(argv)
     a.copia = a.copia.resolve()
+    if a.so_item:
+        JOGADAS[:] = [x for x in JOGADAS if x[0] == a.so_item]
     if not a.so_folha:
         l = gm.Leitor(a.copia)
         reg, molde = next(z for z in v.criados(v.gam_de(a.equipe).read_bytes()) if z[1][0x273] == 2)
@@ -159,19 +162,13 @@ def main(argv=None):
             os.environ["UVGESTOS_LOG"] = str((a.destino / "gestos.log").resolve())
             for x in a.destino.glob("gestos.log*"):
                 x.unlink()
-        try:
-            for f, b in postos.items():
-                f.write_bytes(b)
-            fs = fases_lados() if a.arco and a.lados else fases_arco() if a.arco else fases()
-            passos = "log:UVREF.luta.0[.] " + "".join((f"log:UVREF.luta.{k // 6}[.] " if a.lados and k and k % 6 == 0 else "") + f"foto:g0_{k} espera:0.12 " for k in range(24)) if a.arco else "".join(f"log:UVREF.luta.{i}[.] " + "".join(f"foto:g{i}_{k} espera:0.35 " for k in range(FOTOS)) for i in range(len(ARMAS)))
-            if a.jogar:
-                fs, passos = fases_jogar(), "".join(f"log:UVREF.luta.{i}[.] " + "".join(f"foto:g{i}_{k} espera:0.1 " for k in range(16)) for i in range(len(JOGADAS)))
-            for x in p.rodar(a.copia, a.destino, {"golpes": fs}, {"golpes": passos + "log:UVREF.fim saves:s0,0"}, base=base)["golpes"]:
-                if x.startswith(("ERRO", "nao")):
-                    print(x)
-        finally:
-            for f in postos:
-                f.unlink(missing_ok=True)
+        fs = fases_lados() if a.arco and a.lados else fases_arco() if a.arco else fases()
+        passos = "log:UVREF.luta.0[.] " + "".join((f"log:UVREF.luta.{k // 6}[.] " if a.lados and k and k % 6 == 0 else "") + f"foto:g0_{k} espera:0.12 " for k in range(24)) if a.arco else "".join(f"log:UVREF.luta.{i}[.] " + "".join(f"foto:g{i}_{k} espera:0.35 " for k in range(FOTOS)) for i in range(len(ARMAS)))
+        if a.jogar:
+            fs, passos = fases_jogar(), "".join(f"log:UVREF.luta.{i}[.] " + "".join(f"foto:g{i}_{k} espera:0.1 " for k in range(16)) for i in range(len(JOGADAS)))
+        for x in p.rodar(a.copia, a.destino, {"golpes": fs}, {"golpes": passos + "log:UVREF.fim saves:s0,0"}, base=base, postos=postos)["golpes"]:
+            if x.startswith(("ERRO", "nao")):
+                print(x)
     folha(a.destino / "golpes", a.destino / "folha.png", 24 if a.arco else None, a.jogar)
     ss = pn.lidos(a.destino / "golpes")
     if not ss:

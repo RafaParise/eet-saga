@@ -176,26 +176,13 @@ def main(argv=None):
         gam = q.v.gam_de(base)
         gam.write_bytes(q.mm.forte(gam.read_bytes()))
         arq = montar(l, q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
-        ha = {x.name.lower() for x in over.iterdir()}
-        ha -= {AREA}  # guardada e devolvida
         are = bytearray(l.ler("bg5600", "are"))
         are[0x14] &= 0xFE  # a area aberta proibe salvar: liberada so durante a prova
-        velha = next((x for x in over.iterdir() if x.name.lower() == AREA), None)
-        era = velha and velha.read_bytes()
-        if ruim := [n for n in arq if n.lower() in ha]:
-            sys.exit(f"outra prova esta usando esta copia: {ruim[:3]}")
-        try:
-            for n, b in arq.items():
-                (over / n).write_bytes(b)
-            (velha or over / AREA).write_bytes(are)
-            vigia = la.VAZIA + " log:UVREF.corre foto:corre log:UVREF.meio foto:luta log:UVREF.gira foto:gira log:UVREF.gira log:UVREF.depois log:UVREF.salvo[.] foto:invocados saves:s0,0 log:UVREF.fim"
-            for y in q.p.rodar(a.copia, a.destino, {"inv": fases()}, {"inv": vigia}, base=base, juntos=1)["inv"]:
-                if y.startswith(("ERRO", "nao")):
-                    print(y)
-        finally:
-            for n in arq:
-                (over / n).unlink(missing_ok=True)
-            velha.write_bytes(era) if velha else (over / AREA).unlink(missing_ok=True)
+        arq[AREA] = bytes(are)
+        vigia = la.VAZIA + " log:UVREF.corre foto:corre log:UVREF.meio foto:luta log:UVREF.gira foto:gira log:UVREF.gira log:UVREF.depois log:UVREF.salvo[.] foto:invocados saves:s0,0 log:UVREF.fim"
+        for y in q.p.rodar(a.copia, a.destino, {"inv": fases()}, {"inv": vigia}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["inv"]:
+            if y.startswith(("ERRO", "nao")):
+                print(y)
     ss = ler(a.destino / "inv")
     if len(ss) != len(SAVES):
         print(f"SEM PROVA: {len(ss)} saves de {len(SAVES)}")
