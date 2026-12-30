@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- P239, 28 pontos com um bando dominante
+- P314 com a lança suspensa em Dragonspear
 - Leva 17 montando
 - Merge branch 'trab-armas-equipe'
 - P321: motivo da Capa de Shandalar (peça de missão); leitura equilibrio-de-itens em 0 na leva 16

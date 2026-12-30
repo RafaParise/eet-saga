@@ -50,6 +50,8 @@ EQUIPE = {"sarevok": ({ELMO: "HELM07", CINTO: "BELT04", ESCUDO: "SHLD06"}, {LUVA
 VELOZ = {"sarevok": 2}
 ESQUELETOS = {"sarevok": 2}
 ANIMAR = "SPPR301"
+# marcadas para NAO cair do dono, e a conta de alcance da EET ainda as dava (30/12; consertado la no eba3e52, ramo trab-armas-equipe: com ele na main, esta linha nao muda nada)
+NAO_CAI = {"dwblun01", "dwsper01", "ohhphrey"}
 UMA = "arma unica"
 FRACAS = ("lanca", "clava", "bastarda", "alabarda", UMA)
 ESTILO = {"duas": 111, "escudo": 112, "uma": 113}
@@ -427,7 +429,7 @@ def main(argv=None):
         cenas, bases = {}, {}
         for c, w, k in casos:
             jogo, momento, xp, quem, globais, vence = CHEFES[c]
-            alcanca = set().union(*(alc[j]["itm"] for j in fere.CAMINHO[jogo]))
+            alcanca = set().union(*(alc[j]["itm"] for j in fere.CAMINHO[jogo])) - NAO_CAI
             alvo = next(iter(fere.inimigos(l, [quem[0]], {}).values()), {"imune": (), "res": {}})  # o Matador nao da experiencia: a conta o pula
             if c == "sarevok":
                 alvo = {"imune": alvo["imune"], "res": {}}  # a resistencia cai quando os quatro morrem
