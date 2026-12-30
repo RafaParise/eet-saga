@@ -78,20 +78,11 @@ def main():
         sys.exit("so em copia _prova-*")
     if "--so-comparar" not in sys.argv:
         novos = {} if "--instalado" in sys.argv else provar_pacotes.arquivos(copia) | magias(copia)
-        antes = {x.name.upper(): (x, x.read_bytes()) for x in (copia / "override").iterdir() if x.name.upper() in novos}
-        if set(antes) - {"UVCORPO.SPL"}:  # essa a copia ja tem, para os modelos antigos: sai por cima e volta no fim
-            sys.exit(f"ja existe no override: {sorted(antes)[:5]}")
-        try:
-            for n, b in novos.items():
-                (antes[n][0] if n in antes else copia / "override" / n).write_bytes(b)
-            for z in p.rodar(copia, destino, {"ressuscita": fases()}, {"ressuscita": PASSOS}, base={"ressuscita": destino / "base-mo2"}, juntos=1, extra=q.TELA).values():
-                print(*(y[:200] for y in z if y.startswith(("ERRO", "nao"))), sep="\n")
-        finally:
-            for n in novos:
-                if n in antes:
-                    antes[n][0].write_bytes(antes[n][1])
-                else:
-                    (copia / "override" / n).unlink(missing_ok=True)
+        ha = {x.name.upper() for x in (copia / "override").iterdir()} & set(novos)
+        if ha - {"UVCORPO.SPL"}:  # essa a copia ja tem, para os modelos antigos: sai por cima e volta no fim
+            sys.exit(f"ja existe no override: {sorted(ha)[:5]}")
+        for z in p.rodar(copia, destino, {"ressuscita": fases()}, {"ressuscita": PASSOS}, postos={copia / "override" / n: b for n, b in novos.items()}, base={"ressuscita": destino / "base-mo2"}, juntos=1, extra=q.TELA).values():
+            print(*(y[:200] for y in z if y.startswith(("ERRO", "nao"))), sep="\n")
 
     def ler(x):
         d = destino / "ressuscita" / x

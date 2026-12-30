@@ -78,22 +78,11 @@ def main(argv=None):
         ap.error("so em copia _prova-*")
     if not o.so_comparar:
         novo = roteiro_consertado.consertar(o.original, Path(__file__).with_name("consertos_guello.tph"), ROTEIROS)
-        arqs = {n: q.achar(copia / "override", f"{n}.bcs") for n in ROTEIROS}
-        antes = {n: f.read_bytes() for n, f in arqs.items()}
         magia = provar_kuldahar.golpe("comum")  # pega todo inimigo da area: os tres tem o mesmo nome, e a ordem pelo nome so acha o primeiro
-        try:
-            for n, b in magia.items():
-                (copia / "override" / n).write_bytes(b)
-            for c in CASOS:
-                for n, f in arqs.items():
-                    f.write_bytes(novo[n][0] if c == "depois" else antes[n])
-                for z in p.rodar(copia, o.destino, {c: fases()}, {c: PASSOS}, base={c: p.BASE}, juntos=1, extra=q.TELA + LUA).values():
-                    print(f"== {c}", *(y[:200] for y in z if y.startswith(("FALA", "ERRO", "nao", "escolhe"))), sep="\n   ")
-        finally:
-            for n in magia:
-                (copia / "override" / n).unlink(missing_ok=True)
-            for n, f in arqs.items():
-                f.write_bytes(antes[n])
+        for c in CASOS:
+            arq = {**magia, **({f"{n}.bcs": novo[n][0] for n in ROTEIROS} if c == "depois" else {})}
+            for z in p.rodar(copia, o.destino, {c: fases()}, {c: PASSOS}, postos={copia / "override" / n: b for n, b in arq.items()}, base={c: p.BASE}, juntos=1, extra=q.TELA + LUA).values():
+                print(f"== {c}", *(y[:200] for y in z if y.startswith(("FALA", "ERRO", "nao", "escolhe"))), sep="\n   ")
     saida, linhas = julgar({c: ler(o.destino / c / "fim") for c in CASOS})
     print(*linhas, sep="\n")
     print({0: "certo", 1: "ERRADO", 2: "SEM PROVA"}[saida])

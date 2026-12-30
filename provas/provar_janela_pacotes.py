@@ -97,20 +97,9 @@ def main():
     if "--instalado" in sys.argv:
         lua = next(x for x in (copia / "override").iterdir() if x.name.upper() == "M_UVAPAD.LUA").read_text(encoding="utf-8")
     if "--so-comparar" not in sys.argv:
-        novos = {} if "--instalado" in sys.argv else muda(copia)  # ja instalados pelo modelos_por_cima.py: mede o que esta no jogo
-        antes = {n: next((p for p in (copia / "override").iterdir() if p.name.upper() == n), None) for n in novos if (copia / "override" / n).exists() or n.startswith(("M_", "UVAM"))}
-        velho = {p: p.read_bytes() for p in antes.values() if p}
-        try:
-            for n, b in novos.items():
-                (antes.get(n) or copia / "override" / n).write_bytes(b)
-            for z in q.p.rodar(copia, destino, {"janela": fases(len(re.findall(r"\{ id = ", lua)))}, {"janela": passos()}, base={"janela": q.p.BASE}, juntos=1, extra=q.TELA).values():
-                print(*(y[:200] for y in z if "ERRO" in y or y.startswith(("nao", "lista", "m0", "m1"))), sep="\n")
-        finally:
-            for n in novos:
-                if not antes.get(n):
-                    (copia / "override" / n).unlink(missing_ok=True)
-            for p, b in velho.items():
-                p.write_bytes(b)
+        novos = {} if "--instalado" in sys.argv else lambda: {copia / "override" / n: b for n, b in muda(copia).items()}  # ja instalados pelo modelos_por_cima.py: mede o que esta no jogo
+        for z in q.p.rodar(copia, destino, {"janela": fases(len(re.findall(r"\{ id = ", lua)))}, {"janela": passos()}, postos=novos, base={"janela": q.p.BASE}, juntos=1, extra=q.TELA).values():
+            print(*(y[:200] for y in z if "ERRO" in y or y.startswith(("nao", "lista", "m0", "m1"))), sep="\n")
         fs = [destino / "janela" / f"m{i:02d}.png" for i in range(16)]
         if all(f.exists() for f in fs):
             im = Image.new("RGB", (4 * 640, 4 * 360))

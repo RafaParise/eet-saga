@@ -142,25 +142,13 @@ def main(argv=None):
         ap.error(f"so em copia _prova-*, e os casos sao {CASOS}")
     if not o.so_comparar:
         fixos = {**VIVE, "uvneutro.cre": neutro(provar_resistencias.mm.gm.Leitor(copia).ler("60iselor", "cre"))}
-        novos = [copia / "override" / n for n in {**golpe("comum"), **fixos}]
         le = provar_resistencias.mm.gm.Leitor(o.original)
         sem = {n: le.ler(*n.split(".")) for n in TROCA}
         com = {n if "." in n else f"{n}.bcs": b for n, (b, _) in roteiro_consertado.consertar(o.original, Path(__file__).with_name("consertos_preso.tph"), [n[:-4] for n in TROCA if n.endswith(".bcs")], outros=[n for n in TROCA if n.endswith(".spl")], avisos=True).items()}
-        lugar = {n: q.achar(copia / "override", n) for n in TROCA}
-        antes = {n: f.read_bytes() if f.exists() else None for n, f in lugar.items()}
-        try:
-            for c in casos:
-                for n, f in lugar.items():
-                    f.write_bytes((com if c.endswith(C) else sem)[n])
-                for n, b in {**golpe(c), **fixos}.items():
-                    (copia / "override" / n).write_bytes(b)
-                for z in p.rodar(copia, o.destino, {c: fases(c)}, {c: PASSOS}, base={c: p.BASE}, juntos=1, extra=q.TELA).values():
-                    print(f"== {c}", *(y[:200] for y in z if y.startswith(("ERRO", "nao", "FALA"))), sep="\n   ")
-        finally:
-            for n, f in lugar.items():
-                f.write_bytes(antes[n]) if antes[n] is not None else f.unlink(missing_ok=True)
-            for f in novos:
-                f.unlink(missing_ok=True)
+        for c in casos:
+            arq = {**{n: (com if c.endswith(C) else sem)[n] for n in TROCA}, **golpe(c), **fixos}
+            for z in p.rodar(copia, o.destino, {c: fases(c)}, {c: PASSOS}, postos={copia / "override" / n: b for n, b in arq.items()}, base={c: p.BASE}, juntos=1, extra=q.TELA).values():
+                print(f"== {c}", *(y[:200] for y in z if y.startswith(("ERRO", "nao", "FALA"))), sep="\n   ")
     r = []
     for c in casos:
         certo, linhas = julgar(ler(o.destino / c / "p1"), c)

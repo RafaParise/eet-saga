@@ -112,27 +112,16 @@ def main(argv=None):
         if len(criados) < 5:
             ap.error("o save de --equipe precisa de cinco criados")
         novo = roteiro_consertado.consertar(copia, Path(__file__).with_name("cena_sod.tph"), ROTEIROS, 1, (), MAGIAS)
-        arqs = {n: q.achar(copia / "override", f"{n}.bcs") for n in ROTEIROS}
-        antes = {n: f.read_bytes() for n, f in arqs.items()}
         extra = {**k.golpe("comum"), **k.VIVE, "uvmata.spl": k.provar_resistencias.magia([(208, 0, 0, 1, 0, 0), (13, 0, 4, 1, 0, 0)])}
-        try:
-            for n, b in extra.items():
-                (copia / "override" / n).write_bytes(b)
-            for c in casos:
-                base = o.destino / f"base-{c}" / "000000007-Base"
-                g = v.gam_de(q.pb.base_bg2(base))
-                b = bytearray(v.montar(g.read_bytes(), criados[:CASOS[c] - 1]))
-                b[0x94:0x9C] = b"SOD".ljust(8, b"\0")
-                g.write_bytes(b)
-                for n, f in arqs.items():
-                    f.write_bytes(novo[n][0] if c.startswith("depois") else antes[n])
-                for z in p.rodar(copia, o.destino, {c: fases(c)}, {c: passos(c)}, base={c: base}, juntos=1, extra=q.TELA, prazo=600, ganchos=p.CAPITULO).values():
-                    print(f"== {c}", *(y[:160] for y in z if y.startswith(("FALA", "ERRO", "nao"))), sep="\n   ")
-        finally:
-            for n in extra:
-                (copia / "override" / n).unlink(missing_ok=True)
-            for n, f in arqs.items():
-                f.write_bytes(antes[n])
+        for c in casos:
+            base = o.destino / f"base-{c}" / "000000007-Base"
+            g = v.gam_de(q.pb.base_bg2(base))
+            b = bytearray(v.montar(g.read_bytes(), criados[:CASOS[c] - 1]))
+            b[0x94:0x9C] = b"SOD".ljust(8, b"\0")
+            g.write_bytes(b)
+            arq = {**extra, **({f"{n}.bcs": novo[n][0] for n in ROTEIROS} if c.startswith("depois") else {})}
+            for z in p.rodar(copia, o.destino, {c: fases(c)}, {c: passos(c)}, postos={copia / "override" / n: x for n, x in arq.items()}, base={c: base}, juntos=1, extra=q.TELA, prazo=600, ganchos=p.CAPITULO).values():
+                print(f"== {c}", *(y[:160] for y in z if y.startswith(("FALA", "ERRO", "nao"))), sep="\n   ")
     r = []
     for c in casos:
         certo, linhas = julgar(c, {x: ler(o.destino / c / x) for x in paradas(c)})

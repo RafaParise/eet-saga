@@ -291,4 +291,5 @@ def ida_e_volta(a):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import trancada
+    sys.exit(trancada.rodar(main))
