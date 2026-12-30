@@ -1,0 +1,129 @@
+// forca_no_arremesso.tph (2600) - P342, 30/12/2026: machado, martelo, lanca e azagaia arremessados somam a Forca mais uma vez no dano, com limite. Conta: docs/ARMAS-DE-LONGE.md. Confere: forca_no_arremesso.py. Teste: test_forca_no_arremesso.py
+// Baldur's Gate 3, Tavern Brawler: ao arremessar, "your Strength Modifier is added to the damage and Attack Rolls an additional time". https://bg3.wiki/wiki/Tavern_Brawler
+// Sem isto, com Forca 18, o machado e o martelo ficavam em 48% a 79% do arco longo e a azagaia em 45% a 52%. Limites (numeros nossos, da conta com Forca 18 e 22): machado e martelo +2, lanca e azagaia +4; sem limite, com Forca 22
+// o martelo passaria o arco em quase toda a saga. Os graus sao os do 2280: 1 com Forca 16, 2 com 18, 3 com 18/01, 4 com 18/76. So no arremesso: o golpe de mao fica igual. O bonus no acerto da mesma regra NAO entra.
+// Faca e dardo ficam fora: ja tem a Forca com limite no 2280. Como: o vigia do 2280 (provado em partida), com feiticos proprios.
+INCLUDE ~univo_eet/lib/feitico.tpa~
+
+OUTER_SET uv_exc = 0 - 1
+OUTER_SET uv_for = 0 - 1
+COPY_EXISTING ~splprot.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  COUNT_2DA_ROWS uv_col uv_lin
+  FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 1 uv_col uv_a
+    READ_2DA_ENTRY uv_i 2 uv_col uv_b
+    READ_2DA_ENTRY uv_i 3 uv_col uv_c
+    PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~36 -1 4~ AND uv_for < 0 BEGIN uv_for = uv_i END
+    PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~37 -1 4~ AND uv_exc < 0 BEGIN uv_exc = uv_i END
+  END
+  PATCH_IF uv_for < 0 BEGIN PATCH_FAIL ~forca_no_arremesso: splprot.2da sem a pergunta "Forca >= n"~ END
+  PATCH_IF uv_exc < 0 BEGIN
+    uv_exc = uv_lin
+    INSERT_2DA_ROW uv_lin uv_col ~%uv_lin%_UVEXCEPCIONAL>=n 37 -1 4~
+    uv_lin += 1
+  END
+  PATCH_IF uv_lin > 256 BEGIN PATCH_FAIL ~forca_no_arremesso: splprot.2da sem lugar~ END
+BUT_ONLY
+
+// os graus: cada um da +1 no dano de longe (286)
+ACTION_FOR_EACH uv_g IN 1 2 3 4 BEGIN
+  LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = EVAL ~uvf3g%uv_g%~ END
+  COPY_EXISTING ~uvf3g%uv_g%.spl~ ~override~
+    LPF uv_efeito INT_VAR n = 0 op = 321 STR_VAR recurso = EVAL ~UVF3G%uv_g%~ END
+    WRITE_BYTE (0x9a + 0xc) 1
+    LPF uv_efeito INT_VAR n = 1 op = 286 p1 = 1 END
+    WRITE_BYTE (0x9a + 0x30 + 0xc) 0
+    WRITE_LONG (0x9a + 0x30 + 0xe) 3
+END
+
+// 18/xx: so se pergunta a quem tem Forca 18 ou mais, para nao valer a sobra em quem foi enfraquecido
+LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = ~uvf3x~ END
+COPY_EXISTING ~uvf3x.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 326 p1 = 1 p2 = uv_exc STR_VAR recurso = ~UVF3G3~ END
+  LPF uv_efeito INT_VAR n = 1 op = 326 p1 = 76 p2 = uv_exc STR_VAR recurso = ~UVF3G4~ END
+  FOR (uv_k = 0; uv_k < 2; ++uv_k) BEGIN WRITE_BYTE (0x9a + 0x30 * uv_k + 0xc) 1 END
+
+// v = machado e martelo (ate 2), w = lanca e azagaia (ate 4)
+ACTION_FOR_EACH uv_g IN v w BEGIN
+  OUTER_SET uv_n = ~%uv_g%~ STRING_EQUAL ~w~ ? 5 : 2
+  LAF uv_spl INT_VAR efeitos = uv_n STR_VAR nome = EVAL ~uvf3%uv_g%~ END
+  COPY_EXISTING ~uvf3%uv_g%.spl~ ~override~
+    LPF uv_efeito INT_VAR n = 0 op = 326 p1 = 16 p2 = uv_for STR_VAR recurso = ~UVF3G1~ END
+    LPF uv_efeito INT_VAR n = 1 op = 326 p1 = 18 p2 = uv_for STR_VAR recurso = ~UVF3G2~ END
+    PATCH_IF uv_n = 5 BEGIN
+      LPF uv_efeito INT_VAR n = 2 op = 326 p1 = 18 p2 = uv_for STR_VAR recurso = ~UVF3X~ END
+      LPF uv_efeito INT_VAR n = 3 op = 326 p1 = 19 p2 = uv_for STR_VAR recurso = ~UVF3G3~ END
+      LPF uv_efeito INT_VAR n = 4 op = 326 p1 = 19 p2 = uv_for STR_VAR recurso = ~UVF3G4~ END
+    END
+    FOR (uv_k = 0; uv_k < uv_n; ++uv_k) BEGIN WRITE_BYTE (0x9a + 0x30 * uv_k + 0xc) 1 END
+  CREATE EFF VERSION ~V2.0~ ~uvf3%uv_g%~
+    WRITE_LONG 0x10 146
+    WRITE_LONG 0x14 2
+    WRITE_LONG 0x20 1
+    WRITE_LONG 0x24 1
+    WRITE_SHORT 0x2c 100
+    WRITE_ASCIIE 0x30 ~UVF3%uv_g%~ #8
+END
+
+// so arma que se larga, com um arremesso (tipo 2) que soma a Forca no dano; pericia 92 = machado, 97 = martelo, 98 = lanca
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  SET uv_n = 0
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_BYTE 0x31 uv_per
+    PATCH_IF (LONG_AT 0x18) BAND 4 AND (uv_per = 92 OR uv_per = 97 OR uv_per = 98) BEGIN
+      READ_LONG 0x64 uv_o
+      READ_SHORT 0x68 uv_n
+    END
+  END
+  SET uv_sim = 0
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    SET uv_h = uv_o + 0x38 * uv_i
+    PATCH_IF BYTE_AT uv_h = 2 AND ((LONG_AT (uv_h + 0x26)) BAND 5) != 0 BEGIN SET uv_sim = 1 END
+  END
+  PATCH_IF uv_sim BEGIN
+    READ_LONG 0x6a uv_e
+    READ_SHORT 0x6e uv_i
+    READ_SHORT 0x70 uv_n
+    FOR (uv_k = 0; uv_k < uv_n; ++uv_k) BEGIN
+      SET uv_p = uv_e + 48 * (uv_i + uv_k)
+      PATCH_IF SHORT_AT uv_p = 272 BEGIN
+        READ_ASCII (uv_p + 0x14) uv_r (8) NULL
+        PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~uvf3v~ OR ~%uv_r%~ STRING_EQUAL_CASE ~uvf3w~ BEGIN SET uv_sim = 0 END
+      END
+    END
+  END
+  PATCH_IF uv_sim BEGIN
+    TEXT_SPRINT uv_g ~V~
+    PATCH_IF uv_per = 98 BEGIN TEXT_SPRINT uv_g ~W~ END
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 272 target = 1 parameter1 = 1 parameter2 = 3 timing = 2 insert_point = (SHORT_AT 0x70) STR_VAR resource = EVAL ~UVF3%uv_g%~ END
+  END
+BUT_ONLY
+
+// o que cada pericia diz
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_regra BEGIN
+  ~92~ => ~No machado arremessado a Força soma ao dano mais uma vez, até 2 pontos: 1 com Força 16 e 2 com 18 ou mais.~
+  ~97~ => ~No martelo arremessado a Força soma ao dano mais uma vez, até 2 pontos: 1 com Força 16 e 2 com 18 ou mais.~
+  ~98~ => ~Na lança e na azagaia arremessadas a Força soma ao dano mais uma vez, até 4 pontos: 1 com Força 16, 2 com 18, 3 com 18/01 e 4 com 18/76 ou mais.~
+END
+ACTION_PHP_EACH uv_regra AS uv_linha => uv_diz BEGIN
+  OUTER_SET uv_ref = 0 - 1
+  COPY_EXISTING - ~weapprof.2da~ ~override~
+    COUNT_2DA_COLS uv_col
+    COUNT_2DA_ROWS uv_col uv_lin
+    FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 1 uv_col uv_id
+      PATCH_IF ~%uv_id%~ STRING_EQUAL ~%uv_linha%~ BEGIN READ_2DA_ENTRY uv_i 3 uv_col uv_ref END
+    END
+  ACTION_IF uv_ref <= 0 BEGIN FAIL ~forca_no_arremesso: weapprof.2da sem a pericia %uv_linha%~ END
+  ACTION_GET_STRREF uv_ref uv_velho
+  ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~<DOTS1>~) != 0 BEGIN FAIL ~forca_no_arremesso: o texto da pericia %uv_linha% mudou~ END
+  ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~soma ao dano mais uma vez~) != 0 BEGIN    // 0 = achou
+    OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+      REPLACE_TEXTUALLY ~<DOTS1>~ ~%uv_diz%
+
+<DOTS1>~
+    END
+    STRING_SET_EVALUATE uv_ref ~%uv_novo%~
+  END
+END

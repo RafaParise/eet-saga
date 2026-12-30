@@ -1,8 +1,9 @@
-// tamanho_grande.tph - P341 (30/12/2026): as racas novas que o livro diz grandes (ogro, meio-ogro, ogro mago, gnoll, bugbear) pagam pelo tamanho.
+// tamanho_grande.tph - P341 (30/12/2026): as racas novas que o livro diz grandes (ogro, meio-ogro, ogro mago, gnoll, bugbear, minotauro) pagam pelo tamanho.
 // Complete Book of Humanoids: sofrem dano como criatura grande; isso o 2110 ja faz, porque o dado contra grandes olha a raca do alvo. Faltava o resto do preco:
 // SRD 3.5, Combat, Size Modifiers, e Table of Creature Size and Scale: criatura grande tem -1 no ataque e -1 na armadura. Sem isso o ogro era obrigatorio no nivel 1 (equipe_de_racas.py: a melhor equipe sem ele, 87%).
 // Os mesmos efeitos do gerar_racas.py, no mesmo lugar: num jogo montado do zero as magias ja os trazem e aqui nada muda. Rodar de novo nao soma.
-ACTION_FOR_EACH uv_m IN uvrogr uvrmog uvrogm uvrgno uvrbug BEGIN
+ACTION_FOR_EACH uv_m IN uvrogr uvrmog uvrogm uvrgno uvrbug uvrmin BEGIN
+ACTION_IF FILE_EXISTS_IN_GAME ~%uv_m%.spl~ OR NOT ~%uv_m%~ STRING_EQUAL_CASE ~uvrmin~ BEGIN // o minotauro (P318) so existe nos jogos montados depois de 30/12
   COPY_EXISTING ~%uv_m%.spl~ ~override~
     READ_LONG 0x64 uv_ab
     READ_LONG 0x6a uv_fx
@@ -41,4 +42,5 @@ ACTION_FOR_EACH uv_m IN uvrogr uvrmog uvrogm uvrgno uvrbug BEGIN
   END
   ACTION_IF uv_ja < 0 AND uv_ha < 0 BEGIN FAIL ~tamanho_grande: o texto de %uv_m% mudou~ END
   ACTION_IF uv_ja < 0 BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
+END
 END

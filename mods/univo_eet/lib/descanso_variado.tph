@@ -1,0 +1,4 @@
+// descanso_variado.tph (2570) - quem interrompe o descanso e sorteado entre os moradores comuns do lugar, com mago ou clerigo quando ha (P239, 30/12/2026)
+// univo_eet/descanso/ e gerado NA HORA: python3 descanso_variado.py montar JOGO JOGO/univo_eet/descanso (pasta vazia). Depois do 1660 e de tudo que mexe em area ou ficha
+// Confere: descanso_variado.py conferir JOGO e sorteio_sem_fim.py JOGO saem 0. Partida: provar_descanso.py COPIA DESTINO --montado PASTA
+COPY ~univo_eet/descanso~ ~override~

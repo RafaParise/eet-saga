@@ -1,0 +1,119 @@
+// forca_duas_maos.tph (2580) - P313, 30/12/2026: golpe com arma de duas maos soma uma vez e meia a Forca no dano. Conta e fontes: docs/ARMAS-LIVROS.md. Confere: forca_duas_maos.py. Teste: test_forca_duas_maos.py
+// D&D 3.5 (SRD), "Wielding a Weapon Two-Handed": "you add 1 1/2 times your Strength bonus". https://www.d20srd.org/srd/combat/combatStatistics.htm
+// Sem isto, duas maos dava menos dano que duas armas nos niveis 1, 10 e 20, com o mesmo dano levado (estilos_conta.py). A metade a mais, arredondada para baixo, da coluna de dano da strmod e da strmodex do jogo:
+//   18 +1, 18/76 +2, 18/00 e 19 +3, 20 e 21 +4, 22 e 23 +5, 24 +6, 25 +7. Nada perde forca. Vale para quem usar a arma, amigo ou inimigo.
+// A outra metade da regra (a segunda arma soma so meia Forca) NAO entra: o motor nao tem efeito de dano so para a mao esquerda, e a conta ja empata sem ela.
+// Como (o mesmo do 2280, provado em partida): enquanto a arma esta na mao, a cada 1 s um feitico pergunta pela ficha e da +1 por grau, por 3 s. Cada grau so tira a si mesmo. Preco: ao trocar de arma o bonus sobra de 3 a 4 s.
+INCLUDE ~univo_eet/lib/feitico.tpa~
+
+OUTER_SET uv_exc = 0 - 1
+OUTER_SET uv_for = 0 - 1
+COPY_EXISTING ~splprot.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  COUNT_2DA_ROWS uv_col uv_lin
+  FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 1 uv_col uv_a
+    READ_2DA_ENTRY uv_i 2 uv_col uv_b
+    READ_2DA_ENTRY uv_i 3 uv_col uv_c
+    PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~36 -1 4~ AND uv_for < 0 BEGIN uv_for = uv_i END
+    PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~37 -1 4~ AND uv_exc < 0 BEGIN uv_exc = uv_i END
+  END
+  PATCH_IF uv_for < 0 BEGIN PATCH_FAIL ~forca_duas_maos: splprot.2da sem a pergunta "Forca >= n"~ END
+  PATCH_IF uv_exc < 0 BEGIN
+    uv_exc = uv_lin
+    INSERT_2DA_ROW uv_lin uv_col ~%uv_lin%_UVEXCEPCIONAL>=n 37 -1 4~
+    uv_lin += 1
+  END
+  PATCH_IF uv_lin > 256 BEGIN PATCH_FAIL ~forca_duas_maos: splprot.2da sem lugar~ END
+BUT_ONLY
+
+// os graus: cada um da +1 no dano corpo a corpo (285)
+ACTION_FOR_EACH uv_g IN 1 2 3 4 5 6 7 BEGIN
+  LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = EVAL ~uvf2g%uv_g%~ END
+  COPY_EXISTING ~uvf2g%uv_g%.spl~ ~override~
+    LPF uv_efeito INT_VAR n = 0 op = 321 STR_VAR recurso = EVAL ~UVF2G%uv_g%~ END
+    WRITE_BYTE (0x9a + 0xc) 1
+    LPF uv_efeito INT_VAR n = 1 op = 285 p1 = 1 END
+    WRITE_BYTE (0x9a + 0x30 + 0xc) 0
+    WRITE_LONG (0x9a + 0x30 + 0xe) 3
+END
+
+// 18/xx: so se pergunta a quem tem Forca 18 ou mais, para nao valer a sobra em quem foi enfraquecido
+LAF uv_spl INT_VAR efeitos = 2 STR_VAR nome = ~uvf2x~ END
+COPY_EXISTING ~uvf2x.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 326 p1 = 76 p2 = uv_exc STR_VAR recurso = ~UVF2G2~ END
+  LPF uv_efeito INT_VAR n = 1 op = 326 p1 = 100 p2 = uv_exc STR_VAR recurso = ~UVF2G3~ END
+  FOR (uv_k = 0; uv_k < 2; ++uv_k) BEGIN WRITE_BYTE (0x9a + 0x30 * uv_k + 0xc) 1 END
+
+LAF uv_spl INT_VAR efeitos = 8 STR_VAR nome = ~uvf2v~ END
+COPY_EXISTING ~uvf2v.spl~ ~override~
+  LPF uv_efeito INT_VAR n = 0 op = 326 p1 = 18 p2 = uv_for STR_VAR recurso = ~UVF2G1~ END
+  LPF uv_efeito INT_VAR n = 1 op = 326 p1 = 18 p2 = uv_for STR_VAR recurso = ~UVF2X~ END
+  LPF uv_efeito INT_VAR n = 2 op = 326 p1 = 19 p2 = uv_for STR_VAR recurso = ~UVF2G2~ END
+  LPF uv_efeito INT_VAR n = 3 op = 326 p1 = 19 p2 = uv_for STR_VAR recurso = ~UVF2G3~ END
+  LPF uv_efeito INT_VAR n = 4 op = 326 p1 = 20 p2 = uv_for STR_VAR recurso = ~UVF2G4~ END
+  LPF uv_efeito INT_VAR n = 5 op = 326 p1 = 22 p2 = uv_for STR_VAR recurso = ~UVF2G5~ END
+  LPF uv_efeito INT_VAR n = 6 op = 326 p1 = 24 p2 = uv_for STR_VAR recurso = ~UVF2G6~ END
+  LPF uv_efeito INT_VAR n = 7 op = 326 p1 = 25 p2 = uv_for STR_VAR recurso = ~UVF2G7~ END
+  FOR (uv_k = 0; uv_k < 8; ++uv_k) BEGIN WRITE_BYTE (0x9a + 0x30 * uv_k + 0xc) 1 END
+
+CREATE EFF VERSION ~V2.0~ ~uvf2v~
+  WRITE_LONG 0x10 146
+  WRITE_LONG 0x14 2
+  WRITE_LONG 0x20 1
+  WRITE_LONG 0x24 1
+  WRITE_SHORT 0x2c 100
+  WRITE_ASCIIE 0x30 ~UVF2V~ #8
+
+// so arma que se larga, de duas maos, com golpe de mao que soma a Forca no dano (a que um feitico cria fica com o feitico; a do bicho, com o bicho)
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  SET uv_n = 0
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG 0x18 uv_marcas
+    PATCH_IF (uv_marcas BAND 6) = 6 AND SHORT_AT 0x1c != 0x10 BEGIN    // 0x10 = as garras de quem muda de forma (dw#sh*), marcadas como adaga de duas maos
+      READ_LONG 0x64 uv_o
+      READ_SHORT 0x68 uv_n
+    END
+  END
+  SET uv_sim = 0
+  FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+    SET uv_h = uv_o + 0x38 * uv_i
+    PATCH_IF BYTE_AT uv_h = 1 AND ((LONG_AT (uv_h + 0x26)) BAND 5) != 0 BEGIN SET uv_sim = 1 END
+  END
+  PATCH_IF uv_sim BEGIN
+    READ_LONG 0x6a uv_e
+    READ_SHORT 0x6e uv_i
+    READ_SHORT 0x70 uv_n
+    FOR (uv_k = 0; uv_k < uv_n; ++uv_k) BEGIN
+      SET uv_p = uv_e + 48 * (uv_i + uv_k)
+      PATCH_IF SHORT_AT uv_p = 272 BEGIN
+        READ_ASCII (uv_p + 0x14) uv_r (8) NULL
+        PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~uvf2v~ BEGIN SET uv_sim = 0 END
+      END
+    END
+  END
+  PATCH_IF uv_sim BEGIN
+    LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 272 target = 1 parameter1 = 1 parameter2 = 3 timing = 2 insert_point = (SHORT_AT 0x70) STR_VAR resource = ~UVF2V~ END
+  END
+BUT_ONLY
+
+// o que a pericia diz
+OUTER_SET uv_ref = 0 - 1
+COPY_EXISTING - ~weapprof.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  COUNT_2DA_ROWS uv_col uv_lin
+  FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 1 uv_col uv_id
+    PATCH_IF ~%uv_id%~ STRING_EQUAL ~111~ BEGIN READ_2DA_ENTRY uv_i 3 uv_col uv_ref END
+  END
+ACTION_IF uv_ref <= 0 BEGIN FAIL ~forca_duas_maos: weapprof.2da sem a pericia 111~ END
+ACTION_GET_STRREF uv_ref uv_velho
+ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~uma vez e meia a For~) != 0 BEGIN    // 0 = achou
+  ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~Proficiente (1 ponto):~) != 0 BEGIN FAIL ~forca_duas_maos: o texto do estilo de duas maos mudou~ END
+  OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+    REPLACE_TEXTUALLY ~Proficiente (1 ponto):~ ~Com ou sem pontos, o golpe com arma de duas mãos soma ao dano uma vez e meia a Força: 1 ponto a mais com Força 18, 2 com 18/76, 3 com 18/00 ou 19, 4 com 20, 5 com 22, 6 com 24 e 7 com 25.
+
+Proficiente (1 ponto):~
+  END
+  STRING_SET_EVALUATE uv_ref ~%uv_novo%~
+END

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gerar_aparencias.py - monta e instala o mod univo_aparencia: modelos e as sete cores a escolha na criacao (P98, P101, P102, P103).
 
-gerar_aparencias.py montar JOGO                gera ~/Jogos/_mod-univo_aparencia dos arquivos do proprio jogo (e do NostalgiaPack que ja mora nele)
+gerar_aparencias.py montar JOGO                gera ~/Jogos/_mod-univo_aparencia (ou EET_GERADOS) dos arquivos do proprio jogo (e do NostalgiaPack que ja mora nele)
 gerar_aparencias.py instalar JOGO [--aplicar]  monta e instala; reinstala se ja houver. Sem --aplicar so diz o que faria
 gerar_aparencias.py tirar JOGO [--aplicar]
 gerar_aparencias.py conferir JOGO              0 = instalado e todo modelo e cor da lista existe no jogo
@@ -31,18 +31,22 @@ import iwd2_ui  # noqa: E402
 from chave_jogo import K  # noqa: E402
 
 FONTE = Path(__file__).resolve().parent.parent / "mods" / "univo_aparencia"
-MOD = Path.home() / "Jogos" / "_mod-univo_aparencia" / "univo_aparencia"
+# o montar APAGA e refaz _corpos e _mod-univo_aparencia: com duas sessoes ao mesmo tempo, cada uma roda com EET_GERADOS=OUTRA_PASTA
+GERADOS = Path(os.environ.get("EET_GERADOS") or Path.home() / "Jogos")
+MOD = GERADOS / "_mod-univo_aparencia" / "univo_aparencia"
 TP2 = "univo_aparencia/univo_aparencia.tp2"
-CORPOS = Path.home() / "Jogos" / "_corpos"
+CORPOS = GERADOS / "_corpos"
+GUARDA_INTEIROS = Path.home() / "Jogos" / "_bam-inteiros"  # escrita uma vez, serve a todas as sessoes
 BAM, INI, SPL = 1000, 0x802, 0x3EE
 RACAS = (("humano", "humana"), ("elfo", "elfa"), ("anão", "anã"), ("halfling", "halfling"), ("gnomo", "gnoma"), ("meio-orc", "meia-orc"),
          ("orc", "orquisa"), ("goblin", "goblina"), ("ogro", "ogra"), ("hobgoblin", "hobgoblina"), ("kobold", "kobolda"), ("gnoll", "gnolla"),
-         ("bugbear", "bugbeara"), ("meio-ogro", "meia-ogra"), ("ogro mago", "ogra maga"))  # da setima em diante so com os corpos de gerar_corpos.py
+         ("bugbear", "bugbeara"), ("meio-ogro", "meia-ogra"), ("ogro mago", "ogra maga"),
+         ("pixie", "pixie fêmea"), ("homem-lagarto", "mulher-lagarto"), ("minotauro", "minotaura"))  # da setima em diante so com os corpos de gerar_corpos.py
 CLASSES = (("Clérigo", "Clériga"), ("Guerreiro", "Guerreira"), ("Mago", "Maga"), ("Ladrão", "Ladra"), ("Monge", "Monja"))
 MANTOS = {2: "manto simples", 3: "manto com capa", 4: "manto com touca"}
 ESPECIAIS = {0x6400: "Drizzt", 0x6401: "Elminster", 0x6404: "Sarevok"}  # corpo unico: a armadura vestida nao aparece
 MONGE_BG1 = 0x6402
-DONOS = dict(zip("CHM CHF CEM CEF CDM CDF ZGM ZGF ZHM ZHF ZMM ZMF".split(), "ABCDEFIJKLST"))  # letra do manto fixo de cada corpo
+DONOS = dict(zip("CHM CHF CEM CEF CDM CDF ZGM ZGF ZHM ZHF ZMM ZMF ZTM ZTF".split(), "ABCDEFIJKLSTUX"))  # letra do manto fixo de cada corpo
 # do np_spritess.tph do NostalgiaPack: numero novo -> numero do BG1
 BG1 = {0x6000: 0x5622, 0x6010: 0x5626, 0x6100: 0x5600, 0x6110: 0x5604, 0x6200: 0x5608, 0x6210: 0x5611, 0x6300: 0x5614, 0x6310: 0x5618,
        0x6001: 0x5623, 0x6011: 0x5627, 0x6101: 0x5601, 0x6111: 0x5605, 0x6201: 0x5609, 0x6211: 0x5612, 0x6301: 0x5615, 0x6311: 0x5619,
@@ -50,6 +54,7 @@ BG1 = {0x6000: 0x5622, 0x6010: 0x5626, 0x6100: 0x5600, 0x6110: 0x5604, 0x6200: 0
        0x6003: 0x5625, 0x6013: 0x5629, 0x6103: 0x5603, 0x6113: 0x5607, 0x6303: 0x5617, 0x6313: 0x5621,
        0x6004: 0x5642, 0x6014: 0x5644, 0x6104: 0x5630, 0x6114: 0x5632, 0x6204: 0x5634, 0x6214: 0x5636, 0x6304: 0x5638, 0x6314: 0x5640,
        0x6005: 0x5643, 0x6015: 0x5645, 0x6105: 0x5631, 0x6115: 0x5633, 0x6205: 0x5635, 0x6215: 0x5637, 0x6305: 0x5639, 0x6315: 0x5641}
+MANTO_NOVO = {14: ("ST", 0x62E0), 17: ("UX", 0x62E8)}  # das racas novas so o ogro mago e o minotauro tem mago: letras e primeiro numero dos mantos
 CORES = (30, 47, 57, 12, 23, 28, 2)  # metal, menor, maior, pele, couro, armadura, cabelo da amostra
 OITO = (1, 2, 1, 0, 4, 4, 1)  # as faixas misturadas de 8 tons, de 0x58 a 0x8F
 
@@ -100,7 +105,7 @@ INTEIROS, BG1_COMPRADO = ("CHMW4A6",), Path(__file__).resolve().parent.parent / 
 
 def inteiro(n):
     """o arquivo do BG1:EE, fora do jogo"""
-    p = CORPOS.parent / "_bam-inteiros" / f"{n}.BAM"
+    p = GUARDA_INTEIROS / f"{n}.BAM"
     if not p.is_file():
         p.parent.mkdir(exist_ok=True)
         novo = p.with_suffix(f".{os.getpid()}")
@@ -188,9 +193,9 @@ def modelos(f):
                 if c == 2:  # o halfling nao tem corpo de mago: usa o do anao, com a figura dele mesmo
                     if not mago:
                         ini, rr, fig = f.ini(0x6202 + 0x10 * s), f"CD{'MF'[s]}W", f"CD{'MF'[s]}W"
-                    assert r < 6 or r == 14  # das racas novas so o ogro mago tem mago; outra pede letras e numeros proprios
+                    assert r < 6 or r in MANTO_NOVO
                     for nivel, manto in MANTOS.items():
-                        novo, rn = f"V{'ABCDEFGHIJKL'[2 * r + s] if r < 6 else 'ST'[s]}{nivel}W", (0x6220 + 0x10 * r if r < 6 else 0x62E0) + 4 * s + nivel - 2
+                        novo, rn = f"V{'ABCDEFGHIJKL'[2 * r + s] if r < 6 else MANTO_NOVO[r][0][s]}{nivel}W", (0x6220 + 0x10 * r if r < 6 else MANTO_NOVO[r][1]) + 4 * s + nivel - 2
                         dono = f"V{DONOS[rr[:3]]}{nivel}W"  # quem divide o corpo divide o arquivo
                         inis[rn] = troca(ini, armor_max_code=4, resref=dono, resref_paperdoll=novo)
                         for n in todos:

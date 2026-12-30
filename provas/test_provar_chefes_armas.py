@@ -201,3 +201,33 @@ def test_pecas_da_equipe_uma_por_pessoa_e_a_fase_de_beber_cabe():
     E = lambda x: x  # noqa: E731
     dura = lambda n: next(ms for ms, f in p.fases(E, ["a"], {}, ["V"], goles=n) if "bebem" in f)  # noqa: E731
     assert (dura(2), dura(3)) == (16000, 22000)
+
+
+def test_velocidade_dissipada_se_repoe_na_luta_e_antes_dela_nao_se_gasta():
+    r = p.roteiro(forca=("POTN04",), veloz=2)
+    bloco = next(b for b in r.split("END\n") if p.ANTES[0] in b)
+    assert r.count('UseItem("POTN14"') == 1 and "!StateCheck(Myself,STATE_HASTED)" in bloco and "NearestEnemyOf" not in bloco
+    assert r.index("POTN14") < r.index("AttackReevaluate") and "STATE_HASTED" not in p.roteiro()
+
+
+def test_a_ficha_leva_as_velocidades_a_mais_e_so_elas():
+    nua = bytearray(0x2D4 + 80)
+    struct.pack_into("<I", nua, 0x2B8, 0x2D4)
+    nua[0x2D4:] = b"\xff" * 80
+
+    def quantas(**k):
+        b = p.pessoa(bytes(nua), lambda *a: bytes(264), 2, 8, {"arq": "sw1h01", "duas": False}, 89, 1, 13, [1] * 5, False, **k)
+        o, n = struct.unpack_from("<II", b, 0x2BC)
+        return {b[o + 20 * i:o + 20 * i + 6].decode(): struct.unpack_from("<H", b, o + 20 * i + 10)[0] for i in range(n)}
+    assert (quantas()["POTN14"], quantas(veloz=2)["POTN14"], quantas(veloz=2)["POTN09"]) == (1, 3, 1)
+
+
+def test_esqueletos_tomam_o_lugar_das_curas_e_nunca_passam_das_vagas():
+    curas, preparo = p.com_esqueletos(p.curas_de(VAGAS, 8), p.preparo_de(VAGAS, 8), 2)
+    assert curas[3] == 0 and preparo.count(p.ANIMAR) == 2 and preparo[:-2] == p.preparo_de(VAGAS, 8)
+    assert p.com_esqueletos({3: 1}, [], 2) == ({3: 0}, [p.ANIMAR]) and p.com_esqueletos({3: 2}, ["x"], 0) == ({3: 2}, ["x"])
+
+
+def test_quem_esta_protegido_de_arma_magica_espera_e_o_resto_segue():
+    r = p.roteiro(("SEMAJ", "GALDOR"))
+    assert '!CheckSpellState("SEMAJ",PROTECTION_FROM_MAGICAL_WEAPONS)' in r and "CheckSpellState(NearestEnemyOf" not in r

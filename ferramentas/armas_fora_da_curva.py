@@ -43,7 +43,9 @@ def de_perto(d, medias, vida, forcas):
         return None
     flags, = struct.unpack_from("<I", d, 0x18)
     enc, o, n, oe, ini, q = struct.unpack_from("<IIHIHH", d, 0x60)
-    x = {"pericia": d[0x31], "enc": enc, "larga": bool(flags & 4), "magica": bool(flags & 0x40) or enc > 0, "base": 1, "mais": 0, "dobra": 1, "fixo": None, "forca": None, "hit": 0, "dano": 0, "golpes": []}
+    x = {"pericia": d[0x31], "enc": enc, "larga": bool(flags & 4), "magica": bool(flags & 0x40) or enc > 0, "base": 1, "mais": 0, "dobra": 1, "fixo": None, "forca": None, "meia": False, "hit": 0, "dano": 0, "golpes": []}
+    for i in range(ini, ini + q):  # componente 2580: duas maos soma uma vez e meia a Forca
+        x["meia"] |= struct.unpack_from("<H", d, oe + 0x30 * i)[0] == 272 and res(d[oe + 0x30 * i + 0x14:oe + 0x30 * i + 0x1C]).upper() == "UVF2V"
     for op, p1, p2, *_ in efeitos(d, oe + 0x30 * ini, q):
         if op == 1 and p2 == 3:  # "ataques fixos em N": nem a pericia nem a pressa somam (a alabarda de Chesley)
             x["fixo"] = ATAQUES.get(p1, p1)
@@ -97,6 +99,7 @@ def por_rodada(x, g, nivel, tabs, ca, rs, passa):
     apr = min(5, x["base"] + x["mais"] + (nivel > 6) * .5 + (nivel > 12) * .5 + ataques_por_estrela(int(atk["LEVEL1" if nivel == 1 else str(nivel)]))) * x["dobra"]
     apr = apr if x["fixo"] is None else x["fixo"]
     ah, ad = x.get("bonus_forca", al.FORCAS[18])
+    ad += ad // 2 if x["meia"] and g["forca"] & 5 else 0
     tac0 = 21 - nivel - (g["hit"] + x["hit"] + int(esp["HIT"]) + ah)
     dano = (g["dado"] + g["bonus"] + x["dano"] + int(esp["DAMAGE"]) + ad) * al.fisico(g["tipo"], rs)
     acerta = sum(q * chance(tac0, c) for c, _, q in ca)

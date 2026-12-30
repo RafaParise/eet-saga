@@ -37,12 +37,14 @@ case $M in
   cores) P="$(ate 1) $PRONTO $(passo 4) $(l 1) $PRONTO $(passo 5) $(w 248 108) $PRONTO $(passo 6) $(w 248 108) $(w 248 108) $(w 248 144) $(w 248 144) $PRONTO $(passo 7) $(f janela) $(cor 1 5 3) $(cor 3 7 20) $(cor 5 9 9) $(f pintado) \
      $(modelo 4) $(f modelo) $(ENTRA Prova) $(c 273 212 1.5) $(f janela2) $(modelo 3) $(cor 3 3 4) $(f janela3) $(a 696 720 1) $(f inventario2) tecla:i espera:3 $(f jogo2) tecla:i espera:2 $(f inventario3) tecla:i espera:1 $SALVA";;
   corpo[1-7]) P="$(ate 1 ${M#corpo}) $(f raca) $PRONTO $(passo 4) $(l 1) $PRONTO $(passo 5) $(w 248 108) $PRONTO $(passo 6) $(w 248 108) $(w 248 108) $(w 248 144) $(w 248 144) $PRONTO $(passo 7) $(modelo 8) $(cor 3 8 10) $(f janela) $(ENTRA Prova) $VESTE $MANTO";;
-  cria-*) # P112: cria-R-C-S-LETRAS = raca da linha R, classe da linha C, sexo m|f; LETRAS: g l (ladrao) m (mago) x (xama) c (clerigo) e u (classe unica, tem a tela de kit)
-    IFS=- read -r _ R C S K <<<"$M"; if [ "$R" -gt 10 ]; then LR="$(echo "$(w 148 200)" | sed 's/clique/desce/') $(w 148 "405-35.2*(16-$R)")"; else LR="$(l "$R")"; fi
+  cria-*) # P112: cria-R-C-S-LETRAS = raca da linha R, classe da linha C, sexo m|f; LETRAS: g p (patrulheiro) l (ladrao) m (mago) x (xama) c (clerigo) e u (classe unica, tem a tela de kit)
+    IFS=- read -r _ R C S K <<<"$M"; if [ "$R" -gt 10 ]; then LR="$(echo "$(w 148 200)" | sed 's/clique/desce/') $(w 148 "405-35.2*(19-$R)")"; else LR="$(l "$R")"; fi
     n() { local i; for ((i = 0; i < $1; i++)); do w "$2" "$3" 0.35; done; }
     P="$NOVO $(passo 1) $(w 148 "$([ "$S" = f ] && echo 324 || echo 128)") $(f genero) $PRONTO $PRONTO $(passo 2) $LR $(f raca) $PRONTO $(passo 3) $(l "$C") $(f classe) $PRONTO"
     [[ $K = *u* ]] && P+=" $(f kit) $PRONTO"
-    P+=" $(passo 4) $(l 1) $PRONTO $(passo 5) $(w 248 108) $(f atributos) $PRONTO $(passo 6) $(n 2 248 108) $(n 2 248 144) $(n 2 248 181) $(n 2 248 218)"
+    P+=" $(passo 4) $(l 1) $PRONTO $(passo 5) $(w 248 108) $(f atributos) $PRONTO $(passo 6)"
+    [[ $K = *p* ]] && P+=" $(l 3) $(f inimigo) $PRONTO"  # o patrulheiro escolhe antes o inimigo racial
+    P+=" $(n 2 248 108) $(n 2 248 144) $(n 2 248 181) $(n 2 248 218)"
     [[ $K = *l* ]] && P+=" $(n 10 248 340) $(n 10 248 377)"
     P+=" $(f pericias) $PRONTO"
     [[ $K = *[mx]* ]] && P+=" $(w 148 453) $(f aprender) $PRONTO"
@@ -50,7 +52,7 @@ case $M in
     [[ $K = *c* ]] && P+=" $(n 6 41 118) $(f memo_clerigo) $PRONTO"
     P+=" $(f passo7) $(passo 7) $(f janela) $(ENTRA Prova) tecla:i espera:1 tecla:r espera:2.5 $(f ficha) tecla:r espera:1 $SALVA";;
   raca*-*) # P111: racaR-C = a raca da linha R (8 orc ... 16 ogro mago) na classe da linha C da lista JA filtrada; entra no jogo, abre a ficha e salva
-    R=${M#raca}; C=${R#*-}; R=${R%-*}; if [ "$R" -gt 10 ]; then LR="$(echo "$(w 148 200)" | sed 's/clique/desce/') $(w 148 "405-35.2*(16-$R)")"; else LR="$(l "$R")"; fi
+    R=${M#raca}; C=${R#*-}; R=${R%-*}; if [ "$R" -gt 10 ]; then LR="$(echo "$(w 148 200)" | sed 's/clique/desce/') $(w 148 "405-35.2*(19-$R)")"; else LR="$(l "$R")"; fi
     P="$NOVO $(passo 1) $(w 148 128) $PRONTO $PRONTO $(passo 2) $LR $(f raca) $PRONTO $(passo 3) $(f classes) $(l "$C") $(f classe) $PRONTO $PRONTO $(passo 4) $(f tendencias) $(l 1) $PRONTO $(passo 5) $(w 248 108) $(f atributos) $PRONTO $(passo 6) \
      $(w 248 108) $(w 248 108) $(w 248 144) $(w 248 144) $SOBRA $(f pericias) $PRONTO $(passo 7) $(f janela) $(ENTRA Prova) tecla:i espera:1 tecla:r espera:2.5 $(f ficha) tecla:r espera:1 $SALVA";;
   manto[678]) P="$(ate 6) $PRONTO $(passo 4) $(l 1) $PRONTO $(passo 5) $PRONTO $(passo 6) $(w 248 108) $PRONTO $(w 148 453) $PRONTO $(f antes) $(w 41 118) $PRONTO $(passo 7) $(modelo ${M#manto}) $(cor 3 8 10) $(f janela) $(ENTRA Prova) $VESTE $MANTO";;

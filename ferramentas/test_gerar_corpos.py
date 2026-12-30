@@ -82,7 +82,7 @@ def test_estica_nao_inventa_tinta():
 
 def test_cada_raca_e_sexo_tem_letra_propria_para_as_armas_da_figura():
     letras = [c.RACAS[n][4][2] for n in c.FIGURAS]
-    assert len(set(letras)) == len(letras) == 18 and not set(letras) & set("SMLNH")  # S M L N H sao do jogo
+    assert len(set(letras)) == len(letras) == 24 and not set(letras) & set("SMLNH")  # S M L N H sao do jogo
 
 
 def test_barba_sai_e_o_peito_fecha():
@@ -110,3 +110,21 @@ def test_arma_que_passa_da_tela_da_figura_encolhe_so_no_comprimento_e_a_que_cabe
     assert antes[:, 0].min() < 0 <= depois[:, 0].min() <= 3                              # a ponta aparece, e a arma vai ate a borda
     assert abs(int(antes[:, 0].max()) - int(depois[:, 0].max())) <= 1                     # do lado que cabia, nada muda
     assert abs(int(np.ptp(antes[:, 1])) - int(np.ptp(depois[:, 1]))) <= 1                  # a grossura e a da raca
+
+
+def test_raca_nova_tem_todas_as_tabelas_e_numero_so_dela():
+    """P318: a pixie entrou em RACAS e ficou fora de SO, e o gerador caia com KeyError"""
+    novas = [n for n in c.RACAS if n not in c.JA_TEM]
+    assert set(novas) == set(c.NOVAS) == set(c.FIGURAS) == set(c.SO) and all(c.FIGURAS[n][0] in c.QUEIXO for n in novas)
+    assert len(set(c.NOVAS.values())) == len(novas) and max(c.NOVAS.values()) < 0xE0  # 0xE0 em diante e de outra gente
+
+
+def test_cabeca_desenhada_tem_contorno_e_a_pixie_ganha_asas_sem_cobrir_o_corpo():
+    for nome in ("homem-lagarto", "mulher-lagarto", "minotauro", "minotaura"):
+        m, x, queixo = c.desenhado(nome, 1.1)
+        assert 0 < x < m.shape[1] and 0 < queixo <= m.shape[0] and set(np.unique(m)) <= {0, *range(4, 16), *range(40, 52), *range(76, 88)}
+    corpo = np.zeros((320, 320), np.uint8)
+    corpo[c.TELA_Y + 60:c.TELA_Y + 150, c.TELA_X + 50:c.TELA_X + 74] = 30
+    novo = corpo.copy()
+    c.asas_e_antenas(novo, "pixie", c.TELA_X + 62, c.TELA_Y + 80, .8)
+    assert (novo[corpo > 0] == 30).all() and ((novo >= 4) & (novo < 16)).sum() > 150

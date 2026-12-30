@@ -23,5 +23,6 @@
  "Capa do Caçador Errante": "só perde para a Piwafwi do Solaufein, que vira pó na luz do sol (ar2500.bcs)",
  "Cabeça-Dura": "escada de +N com nome próprio: broquel de +2, perde por 1 ponto para o Broquel +3 e para o escudo médio de mesmo encanto, que é maior",
  "Gorro do Gigante Triste": "escada de +N com nome próprio: broquel de +3, perde por 1 ponto para o escudo médio e o grande de mesmo encanto, que são maiores",
- "Anel do Camaleão": "escada do livro: o Maior é o mesmo anel, com mais; o nome já avisa"
+ "Anel do Camaleão": "escada do livro: o Maior é o mesmo anel, com mais; o nome já avisa",
+ "Capa de Shandalar": "peça de missão do Baldur's Gate 1: é a capa da Ilha de Gelo, que o Shandalar recolhe na conversa (shandal2, TakePartyItem) em troca de 500 de experiência; só ele a veste, e não é equipamento da equipe"
 }

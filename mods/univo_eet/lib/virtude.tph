@@ -1,7 +1,9 @@
 // virtude.tph - P333 e P182 (29/12/2026): o que o heroi diz e faz soma numa conta de virtude (UVVIRT, 1 a 20), e a conta muda o alinhamento dele. Regua do mod Virtue v19, de SimDing0
 // (https://www.pocketplane.net/virtue/), relida e reescrita: o bom comeca em 14, o neutro em 11, o mau em 7; abaixo de 7 vira mau, de 9 a 12 neutro, acima de 14 bom. Ordem e caos nao mudam.
 // Fontes de cada peso: docs/ALINHAMENTO-POR-ESCOLHA.md. A reputacao, os companheiros, os precos e os textos originais ficam como estao. Morte e furto entram pela virtude.so (ferramentas/virtude.py).
-// A troca de alinhamento nasce DESLIGADA: so anda com UVVIRTL em 1, que nada liga. O motor recusa item e kit presos ao alinhamento (docs/ALINHAMENTO-PRESO.md), e isso e decisao do Rafael. A conta e os avisos valem.
+// A troca de alinhamento nasce LIGADA (sim do Rafael, 30/12/2026). Desliga em Todas as Opcoes, 'Alinhamento Pelos Atos': a virtude_troca.lua poe UVVIRTD em 1. A conta e os avisos valem sempre.
+// QUEDA DO TITULO, outra opcao, nasce DESLIGADA (o Rafael ainda nao decidiu, 30/12/2026): UVVIRTF em 1 liga. Paladino que deixa de ser leal e bom e patrulheiro que deixa de ser bom perdem o titulo, como o proprio jogo faz nas provas do Inferno (ar2901.bcs), e o recuperam ao voltar. As outras classes ficam: o jogo original nao cobra delas.
+// UVVIRTQ: acabou de trocar. UVVIRTP: titulo tirado por NOS (1 paladino, 2 patrulheiro); so esse volta. A marca anda na fila do heroi junto com a perda: fila apagada por uma ordem do jogador perde as duas, e o bloco tenta de novo (UVVIRTW).
 // Rodar duas vezes da no mesmo: cada passo procura UVVIRT antes de escrever.
 
 // 1. Resposta que ja mexe na reputacao soma o mesmo na conta; a conta Good do Icewind Dale 2, que ninguem lia, soma junto, uma vez por escolha como la.
@@ -64,17 +66,33 @@ IF GlobalsEqual("UVVIRT","UVVIRTV") Global("UVVIRTM","GLOBAL",2) THEN RESPONSE #
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ordem BEGIN MASK_LAWFUL => LAWFUL MASK_LCNEUTRAL => NEUTRAL MASK_CHAOTIC => CHAOTIC END
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_faixa BEGIN EVIL => ~GlobalLT("UVVIRT","GLOBAL",7) !Alignment(Player1,MASK_EVIL)~ GOOD => ~GlobalGT("UVVIRT","GLOBAL",14) !Alignment(Player1,MASK_GOOD)~
   NEUTRAL => ~GlobalGT("UVVIRT","GLOBAL",8) GlobalLT("UVVIRT","GLOBAL",13) !Alignment(Player1,MASK_GENEUTRAL)~ END
-ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_nome BEGIN LAWFUL_EVIL => ~Leal e Mau~ NEUTRAL_EVIL => ~Neutro e Mau~ CHAOTIC_EVIL => ~Caótico e Mau~ LAWFUL_NEUTRAL => ~Leal e Neutro~ NEUTRAL => ~Neutro~
-  CHAOTIC_NEUTRAL => ~Caótico e Neutro~ LAWFUL_GOOD => ~Leal e Bom~ NEUTRAL_GOOD => ~Neutro e Bom~ CHAOTIC_GOOD => ~Caótico e Bom~ END
+// os nomes sao os da ficha do jogo (1102 a 1110)
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_nome BEGIN LAWFUL_EVIL => 1103 NEUTRAL_EVIL => 1107 CHAOTIC_EVIL => 1110 LAWFUL_NEUTRAL => 1104 NEUTRAL => 1106 CHAOTIC_NEUTRAL => 1109 LAWFUL_GOOD => 1102 NEUTRAL_GOOD => 1105 CHAOTIC_GOOD => 1108 END
 ACTION_PHP_EACH uv_faixa AS uv_bem => uv_quando BEGIN
   ACTION_PHP_EACH uv_ordem AS uv_mascara => uv_lei BEGIN
     ACTION_IF ~%uv_lei%~ STR_EQ ~NEUTRAL~ AND ~%uv_bem%~ STR_EQ ~NEUTRAL~ BEGIN OUTER_SPRINT uv_novo ~NEUTRAL~ END ELSE BEGIN OUTER_SPRINT uv_novo ~%uv_lei%_%uv_bem%~ END
-    OUTER_SPRINT uv_dito $uv_nome(~%uv_novo%~)
+    OUTER_SET uv_ref = $uv_nome(~%uv_novo%~) ACTION_GET_STRREF uv_ref uv_dito
     OUTER_SET uv_s = RESOLVE_STR_REF(~Seus atos mudaram quem você é. Alinhamento agora: %uv_dito%.~)
     OUTER_SPRINT uv_baf ~%uv_baf%
-IF Global("UVVIRTL","GLOBAL",1) Global("UVVIRT0","GLOBAL",1) %uv_quando% Alignment(Player1,%uv_mascara%) THEN RESPONSE #100 ChangeAlignment(Player1,%uv_novo%) DisplayStringNoName(Player1,%uv_s%) Continue() END~
+IF !Global("UVVIRTD","GLOBAL",1) Global("UVVIRT0","GLOBAL",1) %uv_quando% Alignment(Player1,%uv_mascara%) THEN RESPONSE #100 ChangeAlignment(Player1,%uv_novo%) SetGlobal("UVVIRTQ","GLOBAL",1) DisplayStringNoName(Player1,%uv_s%) Continue() END~
   END
 END
+OUTER_SET uv_cai1 = RESOLVE_STR_REF(~Você não é mais bom e ordeiro. O título de paladino se perdeu até que seus atos o tragam de volta.~)
+OUTER_SET uv_cai2 = RESOLVE_STR_REF(~Você não é mais bom. O título de patrulheiro se perdeu até que seus atos o tragam de volta.~)
+OUTER_SET uv_volta1 = RESOLVE_STR_REF(~Seus atos trouxeram de volta o título de paladino.~)
+OUTER_SET uv_volta2 = RESOLVE_STR_REF(~Seus atos trouxeram de volta o título de patrulheiro.~)
+ACTION_FOR_EACH uv_k IN 1 2 BEGIN
+  ACTION_IF uv_k = 1 BEGIN OUTER_SPRINT uv_hood ~Paladin~ OUTER_SPRINT uv_classe ~Class(Player1,PALADIN_ALL) !Kit(Player1,Blackguard)~ OUTER_SPRINT uv_lado ~LAWFUL_GOOD~ END
+  ELSE BEGIN OUTER_SPRINT uv_hood ~Ranger~ OUTER_SPRINT uv_classe ~Class(Player1,RANGER_ALL) !Class(Player1,CLERIC_RANGER)~ OUTER_SPRINT uv_lado ~MASK_GOOD~ END
+  OUTER_SET uv_c = EVAL ~uv_cai%uv_k%~ OUTER_SET uv_v = EVAL ~uv_volta%uv_k%~
+  OUTER_SPRINT uv_baf ~%uv_baf%
+IF Global("UVVIRTF","GLOBAL",1) Global("UVVIRTQ","GLOBAL",1) Global("UVVIRTP","GLOBAL",0) Global("Abyss%uv_hood%Gone","GLOBAL",0) !GlobalTimerNotExpired("UVVIRTW","GLOBAL") %uv_classe% !Alignment(Player1,%uv_lado%) THEN RESPONSE #100
+  SetGlobalTimer("UVVIRTW","GLOBAL",12) ActionOverride(Player1,Remove%uv_hood%Hood()) ActionOverride(Player1,SetGlobal("UVVIRTP","GLOBAL",%uv_k%)) ActionOverride(Player1,DisplayStringNoName(Myself,%uv_c%)) Continue() END
+IF Global("UVVIRTP","GLOBAL",%uv_k%) Global("Abyss%uv_hood%Gone","GLOBAL",0) !GlobalTimerNotExpired("UVVIRTW","GLOBAL") Alignment(Player1,%uv_lado%) ReputationGT(Player1,9) THEN RESPONSE #100
+  SetGlobalTimer("UVVIRTW","GLOBAL",12) ActionOverride(Player1,Regain%uv_hood%Hood()) ActionOverride(Player1,SetGlobal("UVVIRTP","GLOBAL",0)) ActionOverride(Player1,DisplayStringNoName(Myself,%uv_v%)) Continue() END~
+END
+OUTER_SPRINT uv_baf ~%uv_baf%
+IF Global("UVVIRTQ","GLOBAL",1) OR(3) GlobalGT("UVVIRTP","GLOBAL",0) Alignment(Player1,MASK_GOOD) !Class(Player1,PALADIN_ALL) OR(3) GlobalGT("UVVIRTP","GLOBAL",0) Alignment(Player1,MASK_GOOD) !Class(Player1,RANGER_ALL) THEN RESPONSE #100 SetGlobal("UVVIRTQ","GLOBAL",0) Continue() END~
 <<<<<<<< .../uvvirt.baf
 %uv_baf%
 >>>>>>>>
@@ -85,6 +103,19 @@ ACTION_FOR_EACH uv_r IN baldur baldur25 bdbaldur BEGIN
       DECOMPILE_AND_PATCH BEGIN uv_tem = INDEX_BUFFER(~UVVIRT0~) >= 0 END
     ACTION_IF uv_tem = 0 BEGIN EXTEND_TOP ~%uv_r%.bcs~ ~.../uvvirt.baf~ EVALUATE_BUFFER END
   END
+END
+
+// 5b. As duas opcoes na tela. So onde a pagina Todas as Opcoes existe; sem ela a troca fica ligada
+ACTION_IF FILE_EXISTS_IN_GAME ~ui.menu~ BEGIN
+  COPY ~%MOD_FOLDER%/lib/virtude_troca.lua~ ~override/m_uvtroc.lua~
+  COPY_EXISTING ~ui.menu~ ~override~
+    COUNT_REGEXP_INSTANCES ~Alinhamento Pelos Atos~ uv_ja
+    PATCH_IF uv_ja = 0 BEGIN
+      REPLACE_TEXTUALLY ~ui2Todas = {~ ~ui2Todas = {
+	{'Alinhamento Pelos Atos', 'O que o seu personagem diz e faz muda o alinhamento dele.\n\nDesligada: a virtude continua contada, mas o alinhamento não muda mais. O que já mudou fica.', -555, 0, 0, 0, 'Univo Fala', 'Alinhamento Pelos Atos', 1},
+	{'Queda do Paladino e do Patrulheiro', 'O paladino que deixa de ser leal e bom, e o patrulheiro que deixa de ser bom, perdem o título e os poderes dele até voltarem ao bem.\n\nVem desligada: o alinhamento muda, mas o título fica.', -556, 0, 0, 0, 'Univo Fala', 'Queda do Titulo', 0},~
+    END
+  BUT_ONLY
 END
 
 // 6. A marca que liga a biblioteca.

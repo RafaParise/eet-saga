@@ -12,6 +12,8 @@ import portas_do_mau as portas  # noqa: E402
 import virtude as v  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 from test_gerar_arremesso import COPIA  # noqa: E402
+
+MOD = Path(__file__).resolve().parent.parent / "mods/univo_eet"
 from test_moradores_do_vale import brinquedo, instalar  # noqa: E402
 from texto_do_jogo import linhas_dlg  # noqa: E402
 
@@ -85,7 +87,15 @@ def test_regua_e_inferno(pronto):
         assert len(re.findall(r"ChangeAlignment\(Player1,(\w+)\)", s)) == len(set(re.findall(r"ChangeAlignment\(Player1,(\w+)\)", s))) == 9, n
         assert s.count("ReputationInc(") == s.count('ReputationInc(') and re.findall(r"ReputationInc\((-?\d+)\)", s) == re.findall(r'ReputationInc\(-?\d+\) IncrementGlobal\("UVVIRT","GLOBAL",(-?\d+)\)', s), n
         blocos = re.findall(r"IF ((?:(?!RESPONSE).)*) RESPONSE #100 ChangeAlignment\(Player1", s)
-        assert len(blocos) == 9 and all('Global("UVVIRTL","GLOBAL",1)' in b for b in blocos) and 'SetGlobal("UVVIRTL"' not in s, "a troca nasce desligada"
+        assert len(blocos) == 9 and all('!Global("UVVIRTD","GLOBAL",1)' in b for b in blocos) and 'SetGlobal("UVVIRTD"' not in s and "UVVIRTL" not in s, "a troca nasce ligada, e so a opcao da tela a desliga"
+        for hood, k, lado in (("Paladin", 1, "LAWFUL_GOOD"), ("Ranger", 2, "MASK_GOOD")):
+            cai = re.findall(r"IF ((?:(?!RESPONSE).)*) RESPONSE #100 ((?:(?!END).)*)", s)
+            tira, volta = ([(c, r) for c, r in cai if f"{z}{hood}Hood()" in r] for z in ("Remove", "Regain"))
+            assert len(tira) == len(volta) == 1, (n, hood)
+            assert f"!Alignment(Player1,{lado})" in tira[0][0] and 'Global("UVVIRTQ","GLOBAL",1)' in tira[0][0] and f'ActionOverride(Player1,SetGlobal("UVVIRTP","GLOBAL",{k}))' in tira[0][1]
+            assert ' Global("UVVIRTF","GLOBAL",1) ' in f" {tira[0][0]} ", "a queda so existe com a opcao dela ligada"
+            assert "UVVIRTF" not in volta[0][0] and 'SetGlobal("UVVIRTF"' not in s
+            assert f'Global("UVVIRTP","GLOBAL",{k})' in volta[0][0] and f"!Alignment(Player1,{lado})" not in volta[0][0] and all(f'Global("Abyss{hood}Gone","GLOBAL",0)' in c for c, _ in tira + volta), "so volta o titulo que nos tiramos, e nunca o do Inferno"
     s = re.sub(r"\s+", " ", baf(t, "ar2900"))
     assert len(re.findall(r'ChangeAlignment\(Player1,\w*EVIL\) SetGlobal\("UVVIRT","GLOBAL",7\)', s)) == s.count("ChangeAlignment(Player1,") == 3
     assert um["id1006.bcs"] == antes["id1006.bcs"]
@@ -108,3 +118,17 @@ def test_os_atos_sao_os_dos_vereditos():
 def test_a_chantagem_em_tres_arquivos_desconta_uma_vez():
     t = v.montar({k: x for k, x in VER.items() if k.split()[0] in ("bdmaxwel", "bdtherto", "bdaraya")})
     assert t.count("ADD_TRANS_ACTION") > 20 and set(re.findall(r'"GLOBAL(UVA_\w+)"', t)) == {"UVA_M_bdmaxwel"}
+
+
+def test_nome_que_o_jogo_le():
+    """30/12/2026: m_uvtroca.lua tinha 9 letras; o jogo so le ate 8 e a opcao de desligar nao fazia nada, sem erro nenhum"""
+    nomes = re.findall(r"~override/([^~/]+)\.\w+~", TPH.read_text(encoding="utf-8"))
+    assert "m_uvtroc" in nomes and all(len(n) <= 8 for n in nomes if "%" not in n), nomes
+
+
+def test_a_queda_do_titulo_nasce_desligada():
+    """30/12/2026: o Rafael disse sim a troca de alinhamento, nao a queda do paladino; ela e outra opcao e vem desligada"""
+    t = (MOD / "lib/virtude.tph").read_text(encoding="utf-8")
+    assert re.findall(r"'Univo Fala', '([^']+)', ([01])\}", t) == [("Alinhamento Pelos Atos", "1"), ("Queda do Titulo", "0")]
+    lua = (MOD / "lib/virtude_troca.lua").read_text(encoding="utf-8")
+    assert "{ 'Alinhamento Pelos Atos', 1, 'UVVIRTD', 0 }, { 'Queda do Titulo', 0, 'UVVIRTF', 1 }" in lua

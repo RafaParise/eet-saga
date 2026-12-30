@@ -50,7 +50,32 @@ CABECAS = {
     "meia-ogra": CRANIO + CACHOS + [(PELE, 0, .5, -.5, .68, .55, .44), (PELE, 0, .97, -.05, .26, .23, .21), (CABELO, 0, -.9, -.6, .5, .42, 1.1)] + olhos(z=.12, r=.13) + par(METAL, .36, .98, -.34, .09, .09, .2),
     "ogro mago": [(PELE, 0, 0, 0, .9, .92, .95), (PELE, 0, .5, -.5, .82, .66, .5), (PELE, 0, 1, -.04, .34, .28, .26), (CABELO, 0, -.45, .15, .95, .75, .95), (CABELO, 0, -.7, -.7, .8, .4, .9)] + olhos(z=.14, r=.13) + par(METAL, .45, 1.04, -.32, .13, .13, .32) + par(METAL, .5, .45, 1.1, .16, .16, .5),
     "ogra maga": [(PELE, 0, 0, 0, .86, .9, .92), (PELE, 0, .48, -.48, .68, .56, .42), (PELE, 0, .97, -.05, .27, .23, .21), (CABELO, 0, -.35, .3, .95, .85, .85), (CABELO, 0, -.75, -.9, .75, .4, 1.3)] + olhos(z=.12, r=.13) + par(METAL, .36, 1, -.32, .1, .1, .22) + par(METAL, .45, .45, 1.05, .12, .12, .36),
+    # P318: a fada, o homem-lagarto e o minotauro
+    "pixie": CRANIO + CACHOS + [(CABELO, 0, .1, .85, .5, .6, .4), (PELE, 0, 1, -.1, .12, .16, .14)] + olhos(.38, .84, .08, .2) + par(PELE, 1.1, -.2, .32, .55, .14, .2) + par(CABELO, .42, .35, 1.5, .09, .09, .62) + par(METAL, .52, .4, 2.1, .17, .17, .17),
+    "pixie fêmea": CRANIO + CACHOS + [(PELE, 0, 1, -.1, .11, .15, .12), (CABELO, 0, -.95, -.35, .7, .45, 1.15)] + olhos(.38, .84, .08, .2) + par(PELE, 1.1, -.2, .32, .5, .13, .18) + par(CABELO, .42, .35, 1.5, .09, .09, .62) + par(METAL, .52, .4, 2.1, .17, .17, .17),
+    "homem-lagarto": [(PELE, 0, -.4, -1.3, .52, .5, 1.2), (PELE, 0, 0, 0, .74, .95, .66), (PELE, 0, .95, -.12, .5, .85, .34), (PELE, 0, .85, -.42, .44, .75, .2), (PELE, 0, -.75, -.35, .62, .6, .6)] + olhos(.5, .42, .42, .19) + par(PELE, .5, .3, .5, .24, .26, .2) + par(OLHO, .16, 1.76, -.02, .08, .08, .08)
+    + [(CABELO, 0, .1, .72, .1, .42, .34), (CABELO, 0, -.55, .62, .1, .42, .42), (CABELO, 0, -1.15, .3, .1, .36, .4)] + par(METAL, .36, 1.25, -.34, .07, .07, .13),
+    "mulher-lagarto": [(PELE, 0, -.4, -1.3, .44, .44, 1.2), (PELE, 0, 0, 0, .7, .92, .62), (PELE, 0, .9, -.12, .44, .8, .3), (PELE, 0, .8, -.4, .38, .7, .18), (PELE, 0, -.7, -.35, .56, .55, .55)] + olhos(.47, .42, .4, .19) + par(PELE, .47, .3, .48, .22, .24, .18) + par(OLHO, .14, 1.66, -.02, .08, .08, .08)
+    + par(CABELO, .72, -.45, .2, .12, .5, .42),
+    "minotauro": [(PELE, 0, -.4, -1.25, .68, .55, 1.05), (PELE, 0, 0, .05, .84, .9, .82), (PELE, 0, .85, -.35, .56, .75, .48), (PELE, 0, 1.45, -.45, .52, .3, .38), (CABELO, 0, -.25, .55, .62, .75, .48), (CABELO, 0, -.8, -.3, .8, .55, .95)] + olhos(.52, .62, .22, .15) + par(OLHO, .22, 1.7, -.38, .11, .08, .1)
+    + par(PELE, 1.12, -.1, .12, .46, .15, .2) + par(METAL, .95, -.05, .62, .42, .2, .2) + par(METAL, 1.42, .05, .85, .24, .17, .28) + par(METAL, 1.6, .15, 1.25, .12, .12, .34) + [(METAL, 0, 1.72, -.62, .13, .06, .12)],
+    "minotaura": [(PELE, 0, -.4, -1.25, .52, .46, 1.1), (PELE, 0, 0, .05, .78, .86, .78), (PELE, 0, .8, -.32, .48, .7, .42), (PELE, 0, 1.36, -.42, .44, .28, .33), (CABELO, 0, -.2, .5, .7, .78, .52), (CABELO, 0, -.8, -.6, .72, .5, 1.25)] + olhos(.48, .6, .2, .15) + par(OLHO, .19, 1.6, -.36, .1, .08, .09)
+    + par(PELE, 1.05, -.1, .1, .44, .14, .18) + par(METAL, .86, -.05, .6, .34, .16, .16) + par(METAL, 1.22, .05, .8, .18, .13, .24) + par(METAL, 1.35, .12, 1.12, .09, .09, .26),
 }
+
+# asas de mariposa: presas nas costas, abaixo da cabeca. Quem prega e o gerar_corpos.py: de frente ficam atras do corpo, de costas passam na frente dele
+ASAS = {n: par(METAL, 1.45, -1.5, -.45, 1.3, .28, 1.3) + par(METAL, 1.0, -1.45, -2.4, .85, .25, .95) + par(PELE, 1.8, -1.2, -.2, .42, .2, .5) + par(PELE, 1.15, -1.2, -2.5, .28, .18, .34) for n in ("pixie", "pixie fêmea")}
+CABECAS |= {f"{n} asas": z for n, z in ASAS.items()}
+# a mesma cabeca, de perto, para a figura do inventario: palpebra, narina, dente e pescoco que os poucos pontos do boneco do mapa nao mostram
+CABECAS |= {
+    "homem-lagarto figura": [(PELE, 0, -.4, -1.2, .56, .5, .9), (PELE, 0, 0, .1, .8, .9, .7), (PELE, 0, .95, -.3, .58, .85, .36), (PELE, 0, .85, -.62, .5, .72, .2)] + par(PELE, .55, .4, .46, .28, .3, .24) + par(METAL, .57, .66, .42, .15, .1, .13) + par(OLHO, .57, .75, .42, .05, .06, .12)
+    + par(OLHO, .2, 1.76, -.2, .07, .08, .06) + [(OLHO, 0, 1.5, -.56, .5, .2, .05)] + par(METAL, .34, 1.62, -.6, .06, .07, .13) + par(METAL, .14, 1.7, -.6, .05, .07, .1) + [(CABELO, 0, .1, .85, .13, .42, .4), (CABELO, 0, -.4, .9, .24, .3, .5)] + par(CABELO, .8, -.3, .1, .16, .3, .42),
+    "minotauro figura": [(PELE, 0, -.4, -1.1, .8, .55, .8), (PELE, 0, 0, .1, .84, .85, .84), (PELE, 0, .8, -.42, .54, .7, .56), (PELE, 0, 1.4, -.66, .54, .3, .36), (CABELO, 0, .1, .72, .56, .75, .4), (CABELO, 0, .55, .5, .3, .4, .3), (CABELO, 0, -.6, -.2, .98, .5, 1)] + par(PELE, .5, .62, .36, .3, .24, .12)
+    + par(METAL, .5, .72, .18, .14, .1, .09) + par(OLHO, .48, .8, .18, .07, .06, .09) + par(OLHO, .24, 1.68, -.6, .11, .08, .1) + [(OLHO, 0, 1.6, -.88, .34, .15, .05), (METAL, 0, 1.75, -.76, .16, .06, .15), (OLHO, 0, 1.8, -.72, .08, .06, .08)] + par(PELE, 1.12, -.1, .14, .46, .15, .2)
+    + par(METAL, .9, -.05, .62, .4, .2, .2) + par(METAL, 1.36, .05, .82, .25, .17, .27) + par(METAL, 1.56, .15, 1.2, .14, .12, .34),
+}
+CABECAS["mulher-lagarto figura"] = [b for b in CABECAS["homem-lagarto figura"] if b[0] != CABELO] + par(CABELO, .78, -.45, .25, .2, .5, .5)
+CABECAS["minotaura figura"] = [b for b in CABECAS["minotauro figura"] if b[0] != METAL or abs(b[1]) < .8] + [(CABELO, 0, -.6, -.7, 1.02, .45, 1.1)] + par(METAL, .85, -.05, .6, .32, .16, .16) + par(METAL, 1.18, .05, .78, .18, .13, .24) + par(METAL, 1.3, .12, 1.08, .1, .09, .26)
 
 
 @lru_cache(maxsize=None)
@@ -58,7 +83,7 @@ def desenho(nome, direcao, raio, giro=0, camera=CAMERA):
     """{(x, y): numero da paleta} da cabeca com o centro em (0, 0); raio em pontos do jogo; giro em graus no plano da tela (quem cai)"""
     a, g = math.radians(22.5 * direcao), math.radians(giro)
     sa, ca, sc, cc, sg, cg = math.sin(a), math.cos(a), math.sin(camera), math.cos(camera), math.sin(g), math.cos(g)
-    lim, n = math.ceil(raio * 2.6), 4
+    lim, n = math.ceil(raio * (3.6 if nome.endswith(" asas") else 2.6)), 4
     lado = 2 * lim + 1
     eixo = (np.arange(lado * n) + .5) / n - .5 - lim
     u, v = np.meshgrid(eixo / raio, -eixo / raio)

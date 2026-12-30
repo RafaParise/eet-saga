@@ -27,6 +27,9 @@ LIVRO = [m for m in c.DO_LIVRO] + [x for v, _ in c.DO_LIVRO.values() for x in v]
 LIVRO_ARMAS = [f"{x}.itm" for x in c.ARMAS] + ["spwi117a.spl", "wofire.pro"]
 LIVRO_NOVO = {f"uv{x}.spl" for x in ("inci2", "toqv", "toqg", "toqf", "lamg", "lamf", "espiv", "fermv")} | {"uvmurof.pro"}
 LONGE = (c.LONGE, *c.RAIO_TEXTO)  # a Clarividencia, e as quatro em que so o texto muda
+FURIA = ("sppr518", "sppr518a")  # a Furia Virtuosa dos Fieis
+AURA = ("spwi208", "sppr209", "uvba05a6", "sppr505")  # leem o alinhamento (parte 14)
+AURA_FICA = ("spwi609", "spin633")
 PARTES = {"uvref30", "uvref84", "uvref28", "uvref85", "uvrrfo", "uvrrfr", "uvrmfo", "uvrmfr", "uvrpfo", "uvrpfr"}
 
 
@@ -61,7 +64,7 @@ def jogo(tmp_path_factory):
     (t / "lang/en_US").symlink_to("pt_BR")
     if l.ler("uvref30", "spl"):
         pytest.skip("a copia ja tem o 2290")
-    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL, *INVOCA, *c.ALIADOS, *LIVRO, *LONGE):
+    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL, *INVOCA, *c.ALIADOS, *LIVRO, *LONGE, *FURIA, *AURA, *AURA_FICA):
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
     for n in ("scrl67", "z0ring78"):
         (t / f"override/{n}.itm").write_bytes(l.ler(n, "itm"))
@@ -69,10 +72,11 @@ def jogo(tmp_path_factory):
         (t / f"override/{n}.{e}").write_bytes(l.ler(n, e))
     for n in INVOCA_VELHO + LIVRO_ARMAS:
         (t / "override" / n).write_bytes(l.ler(*n.split(".")))
-    shutil.copy(LIB, t / "m/lib")
+    for x in (LIB, LIB.with_name("magias_alinhamento.tph")):
+        shutil.copy(x, t / "m/lib")
     for n in ("uvdinvd", "uvdmald"):
         shutil.copy(LIB.parent / f"{n}.bam", t / "m/lib")
-    inc = "INCLUDE ~m/lib/magias_que_valem.tph~\n"
+    inc = "INCLUDE ~m/lib/magias_que_valem.tph~\nINCLUDE ~m/lib/magias_alinhamento.tph~\n"
     (t / "m/m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)
     (t / "WeiDU.log").touch()
     foto = lambda: {p.name.lower(): p.read_bytes() for p in (t / "override").iterdir()} | {"tlk": (t / "lang/pt_BR/dialog.tlk").read_bytes()}  # noqa: E731
@@ -95,7 +99,7 @@ def test_as_copias_entram_na_familia(jogo):
 def test_instalar_de_novo_da_no_mesmo_e_so_mexe_no_que_deve(jogo):
     _, (antes, uma, duas), _ = jogo
     assert uma == duas
-    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO, *INVOCA, *c.ALIADOS, *(set(LIVRO) - {"sppr206"}))} | GRAUS | INVOCA_NOVO | LIVRO_NOVO | {"spwi301.spl", "uvclari.spl"} | {"chillt.itm", "fblade.itm"} | {"projectl.ids", "uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
+    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO, *INVOCA, *c.ALIADOS, *(set(LIVRO) - {"sppr206"}))} | {f"{n}.spl" for n in (*AURA, "uvalin")} | {f"uval{x}.spl" for x in c.ALINHAMENTO.values()} | GRAUS | INVOCA_NOVO | LIVRO_NOVO | {"sppr518.spl", "uvfuria.spl", "spwi301.spl", "uvclari.spl"} | {"chillt.itm", "fblade.itm"} | {"projectl.ids", "uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
 
 
 def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
@@ -340,3 +344,36 @@ def test_clarividencia_so_atrasa_o_mapa_e_o_conferidor_acusa_cada_quebra(jogo):
             if c.op(b[z:z + 48]) in (117, 239, 326):
                 assert c.de_longe(Falso(uma | {n: b[:z + 14] + b"\x63" + b[z + 15:]})), (n, z)  # prazo errado
     assert c.raios("Área de Efeito: Raio de 1,5 metro\nem um raio de 2,5 metros") == ({1.5}, {2.5})
+
+
+def test_furia_virtuosa_da_o_dano_ao_sacerdote_e_o_conferidor_acusa_cada_quebra(jogo):
+    t, (antes, uma, _), _ = jogo
+    a, d = c.niveis(antes["sppr518.spl"])[0], c.niveis(uma["sppr518.spl"])[0]
+    assert d[:len(a)] == a and len(d) == len(a) + 1  # o que ja fazia, byte a byte
+    Falso = falso(t)
+    assert c.furia(Falso(uma)) == [] and c.furia(Falso(antes))
+    for n in ("sppr518.spl", "uvfuria.spl"):
+        b = uma[n]
+        assert c.furia(Falso(uma | {n: antes.get(n, b"")})), n
+        for z in range(struct.unpack_from("<I", b, 0x6A)[0], len(b) - 47, 48):
+            if c.res(b[z:z + 48]) == "uvfuria" or c.op(b[z:]) == 73:
+                for onde in (0, 2, 4, 8, 12, 14, 20):
+                    if c.op(b[z:]) != 321 or onde in (0, 20):
+                        assert c.furia(Falso(uma | {n: b[:z + onde] + bytes([b[z + onde] ^ 1]) + b[z + onde + 1:]})), (n, z, onde)
+
+
+def test_aura_quebrada_reprova(jogo):
+    """30/12/2026: cada quebra da parte 14 tem de ser acusada: sem salvaguarda, texto trocado, e a Visao Verdadeira lendo quem nao e inimigo"""
+    arq, falso_ = jogo[1][1], falso(jogo[0])
+    assert c.aura(falso_(arq)) == []
+
+    def com(n, muda):
+        b = bytearray(arq[n])
+        muda(b)
+        return c.aura(falso_({**arq, n: bytes(b)}))
+    ult = lambda b: len(b) - 48  # noqa: E731  o efeito novo e o ultimo
+    assert com("spwi208.spl", lambda b: struct.pack_into("<I", b, ult(b) + 0x24, 0))
+    assert com("sppr505.spl", lambda b: struct.pack_into("<i", b, ult(b) + 4, 0))
+    assert com("uval1103.spl", lambda b: struct.pack_into("<I", b, ult(b) + 4, 1102))
+    assert com("uvalin.spl", lambda b: struct.pack_into("<H", b, 0x9A + 48, 177))
+    assert com("uval1106.spl", lambda b: struct.pack_into("<i", b, 0x9A + 8, 61))  # o ordeiro e neutro passaria

@@ -1537,7 +1537,7 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/mau_bem_pago.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// P333 e P182 (telemetria): a conta de virtude. DEPOIS de tudo que mexe em conversa. A troca de alinhamento nasce desligada (UVVIRTL). Biblioteca: ferramentas/virtude.py. Teste: test_virtude.py
+// P333 e P182 (telemetria): a conta de virtude. DEPOIS de tudo que mexe em conversa. A troca de alinhamento nasce ligada; a opcao 'Alinhamento Pelos Atos' desliga (UVVIRTD). Biblioteca: ferramentas/virtude.py. Teste: test_virtude.py
 BEGIN @1611 DESIGNATED 2200 LABEL ~univo_eet-conta-de-virtude~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 
@@ -1578,6 +1578,7 @@ BEGIN @1618 DESIGNATED 2290 LABEL ~univo_eet-magias-que-valem~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 
 INCLUDE ~univo_eet/lib/magias_que_valem.tph~
+INCLUDE ~univo_eet/lib/magias_alinhamento.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P340 e P138 (parise-linux e EET): a CA dos itens do Icewind Dale 2 que so parava flecha, e os itens em que a CA e o texto discordavam. Acha pelo nome e pelo texto: DEPOIS de tudo que cria item ou escreve texto de item. Confere: ferramentas/ca_como_o_texto.py. Testes: test_ca_como_o_texto.py e, no univo-core, test_ca_do_norte.py
@@ -1793,12 +1794,48 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/falas/fala_uma_vez.d~ @3
 INCLUDE ~univo_eet/lib/fala_uma_vez.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// P341 (30/12): quem o livro diz grande (ogro, meio-ogro, ogro mago, gnoll, bugbear) paga o tamanho. Confere: equipe_de_racas.py (0 raca obrigatoria) e gerar_racas.py conferir
+// P341 (30/12): quem o livro diz grande (ogro, meio-ogro, ogro mago, gnoll, bugbear, minotauro) paga o tamanho. Confere: equipe_de_racas.py (0 raca obrigatoria) e gerar_racas.py conferir
 BEGIN @1647 DESIGNATED 2540 LABEL ~univo_eet-tamanho-grande~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvrogr.spl~ AND FILE_EXISTS_IN_GAME ~m_uvracd.lua~ @3
 
 INCLUDE ~univo_eet/lib/tamanho_grande.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P331 (30/12): a loja cobrava dez vezes o preco de quem tem reputacao 1 ou 2. Numeros do Tweaks Anthology 3070. Teste: test_preco_do_mau.py
+BEGIN @1648 DESIGNATED 2550 LABEL ~univo_eet-preco-do-mau~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/preco_do_mau.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P341 (30/12): a fusao dos jogos apagou proibicoes de kit do BG1, e o Kensai vestia armadura. Confere: proibicoes_perdidas.py ORIGINAL SAGA --corpo
+BEGIN @1649 DESIGNATED 2560 LABEL ~univo_eet-proibicoes-do-original~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/proibicoes_do_original.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P239 (30/12): 149 dos 266 descansos traziam sempre a mesma criatura. Os arquivos saem do descanso_variado.py na montagem, na pasta descanso. Depois do 1660. Teste: test_descanso_variado.py
+BEGIN @1650 DESIGNATED 2570 LABEL ~univo_eet-descanso-variado~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/descanso/uvy000.cre~ @3
+
+INCLUDE ~univo_eet/lib/descanso_variado.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P313 (30/12): duas maos dava menos dano que duas armas em todo nivel. Regra da 3.5 (SRD): uma vez e meia a Forca. Depois do 2120 (texto do estilo), do 2100 (bastarda de duas maos) e do 2280. Confere: forca_duas_maos.py JOGO sai 0
+BEGIN @1651 DESIGNATED 2580 LABEL ~univo_eet-forca-duas-maos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/forca_duas_maos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P342 (30/12): machado, martelo, lanca e azagaia arremessados ficavam em metade do arco. Baldur's Gate 3, Tavern Brawler, com limite. Depois do 2280. Confere: forca_no_arremesso.py JOGO sai 0
+BEGIN @1652 DESIGNATED 2600 LABEL ~univo_eet-forca-no-arremesso~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/forca_no_arremesso.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista

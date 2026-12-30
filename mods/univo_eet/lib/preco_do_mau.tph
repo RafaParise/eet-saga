@@ -1,0 +1,20 @@
+// preco_do_mau.tph - P331 (30/12/2026): ma reputacao deixa de encarecer a loja e passa a dar desconto, como a boa. Vale nos sete jogos: a tabela e uma so.
+// Fonte dos numeros: Tweaks Anthology, "low reputation store discount [Sabre, Richardson, Weimer]" (componente 3070), 5% por ponto abaixo de 8, ate 65% com reputacao 1.
+// https://gibberlings3.github.io/Documentation/readmes/readme-cdtweaks.html#contents_3070
+// Original (BG1, BG2 e IWD, a mesma tabela): 1000 1000 200 150 140 130 120 120 110, de 1 a 9. De 10 a 20 nada muda aqui: o heroi segue com o desconto do jogo, ate 70%.
+COPY_EXISTING ~repmodst.2da~ ~override~
+  COUNT_2DA_COLS uv_c
+  READ_2DA_ENTRIES_NOW uv_t uv_c
+  uv_l = 0 - 1
+  FOR (uv_i = 0; uv_i < uv_t; ++uv_i) BEGIN
+    READ_2DA_ENTRY_FORMER uv_t uv_i 0 uv_n
+    PATCH_IF ~%uv_n%~ STRING_EQUAL ~1~ BEGIN uv_l = uv_i END
+  END
+  PATCH_IF uv_c != 21 OR uv_l < 0 BEGIN PATCH_FAIL ~preco_do_mau: repmodst.2da nao tem a linha 1 com 20 reputacoes~ END
+  FOR (uv_r = 1; uv_r <= 9; ++uv_r) BEGIN
+    uv_p = uv_r < 8 ? 60 + 5 * uv_r : 100
+    READ_2DA_ENTRY uv_l uv_r uv_c uv_v
+    PATCH_IF uv_v > uv_p BEGIN SET_2DA_ENTRY uv_l uv_r uv_c uv_p END // desconto maior que outro mod tenha dado fica
+  END
+  PRETTY_PRINT_2DA
+BUT_ONLY

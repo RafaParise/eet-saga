@@ -43,3 +43,44 @@ def test_sorteio_e_loja_de_teste():
     j = b.jogo_da_area("bg2600")
     assert b.alcance(L())[j]["itm"] == {"certa"}
     assert b.alcance(L(), True)[j]["itm"] == {"certa", "besta", "funda"}
+
+
+def ac(num, *textos, objeto=""):
+    """uma acao como o jogo a guarda no .bcs: tres objetos, os numeros e os textos"""
+    ob = "OB\n0 0 0 0 0 0 0 0 0 0 0 0 " + f'"{objeto}"' + "OB\n"
+    return f"AC\n{num}{ob}{ob}{ob}0 0 0 0 0" + " ".join(f'"{t}"' for t in textos) + " AC\n"
+
+
+def test_so_o_que_a_acao_entrega_conta():
+    """30/12/2026: o roteiro de combate da Viconia pergunta se alguem carrega a Ticao Espectral +5, e a conta a dava como achada em Dragonspear"""
+    pergunta = 'CO\nTR\n16610 0 0 0 0 "PERGUNTA" "" OB\n0 0 ""OB\nTR\nCO\n'
+    bcs = pergunta + ac(140, "DADA", "") + ac(82, "CRIADA", "") + ac(169, "DESTROI", "") + ac(116, "TIRA", "") + ac(278, "NOVA", "VELHA", objeto="TAZOK") + ac(356, "ANTES", "DEPOIS") + ac(363, "LOJA", "VENDIDA") + ac(256, "GLOBALX", "GLOBAL2")
+    assert b.entrega(bcs.encode(), "bcs") == {"dada", "criada", "nova", "depois", "vendida", "global2"}
+    dlg = b'PartyHasItem("PERGUNTA")TakePartyItem("TIRA")DestroyItem("DESTROI")ActionOverride("X",GiveItemCreate("DADA",LastTalkedTo(Myself),1,0,0))AddStoreItem("LOJA","VENDIDA",1,1)CreateItemGlobal("V","GLOBAL","GLOBAL2")TransformItem("ANTES","DEPOIS")giveitem("Minha",Player1)'
+    assert b.entrega(dlg, "dlg") == {"dada", "vendida", "global2", "depois", "minha"}
+    cena = ac(120, "PIPE04") + ac(140, "DADA")
+    assert b.cenas(cena.encode(), "bcs") == b.cenas(b'StartCutSceneMode()StartCutScene("Pipe04")GiveItemCreate("X",Player1,1,0,0)', "dlg") == {"pipe04"}
+    assert b.cenas((ac(127, "ATOR") + ac(121) + ac(60, "NOVO") + ac(352, "DAAREA")).encode(), "bcs") == {"novo", "daarea"}  # 127 e o CutSceneId, que so diz quem age
+    assert b.entrega(b"", "bcs") == b.entrega(b"", "dlg") == set()
+
+
+def test_a_arma_que_so_a_cena_entrega():
+    """a Lilarcor sai da pipe04, chamada por conversa; a cena vale pelo que entrega, e nao pelas criaturas que mostra (elas podem ser de outro jogo)"""
+    import struct
+
+    are = bytearray(0x200)
+    are[:8] = b"AREAV1.0"
+    struct.pack_into("<IH", are, 0x54, 0, 0)
+    struct.pack_into("<HI", are, 0x76, 0, 0x150)
+    struct.pack_into("<HI", are, 0x5A, 1, 0x100)  # uma regiao, com o roteiro dela em 0x7C
+    are[0x17C:0x184] = b"CANO\0\0\0\0"
+    arq = {("bg2600", "are"): bytes(are), ("cano", "bcs"): ac(120, "pipe04").encode(), ("pipe04", "bcs"): (ac(140, "lilarcor") + ac(7, "bicho") + ac(120, "pipe05")).encode(), ("pipe05", "bcs"): ac(82, "outra").encode()}
+
+    class L:
+        def nomes(self, e):
+            return {"itm": ["lilarcor", "outra", "garra"], "are": ["bg2600"], "cre": ["bicho"], "bcs": ["cano", "pipe04", "pipe05"]}.get(e, [])
+
+        def ler(self, n, e):
+            return arq.get((n, e), b"")
+    a = b.alcance(L())[b.jogo_da_area("bg2600")]
+    assert a["itm"] == {"lilarcor", "outra"} and a["cre"] == set()

@@ -9,6 +9,7 @@ Detectar o Mal (PHB 182 e 253): 5 rodadas por nivel (mais um turno a do sacerdot
 Elementais do Ar e da Agua e Djinn (Monstrous Manual): os que a equipe invoca tem o redemoinho, o engolfar e as resistencias; os do inimigo seguem os de sempre, byte a byte.
 Invocar Aliado da Natureza VII, VIII e IX (SRD 3.5, 1 / 1d3 / 1d4+1 da mesma especie): 2 a 5 animais; um elemental maior ou 2 a 3 comuns; um anciao. Sorteia os 100 numeros em cada nivel e confere especie, quantidade e prazo.
 Incinerador, Toque Macabro, Lamina de Fogo, Jato de Espinhos, Causar Ferimentos Medios e as duas Muralhas de Fogo (PHB 172, 208, 260 e 286 e os compendios): simula o que sobra em cada alvo (da equipe, inimigo, morto-vivo, vulneravel ao fogo), do nivel 1 ao 40; quem nao e inimigo leva o de antes.
+Furia Virtuosa dos Fieis (Spells and Magic 175): +2 de dano no proprio sacerdote, se for da equipe, pelo prazo da magia; o texto diz isso.
 Clarividencia (PHB 190): lancada pela equipe, 1 rodada por nivel (40 niveis) vendo ao vivo um lugar ja explorado (239 tipo 0), e o mapa so 1 s depois; e Maldicao, Nuvem de Pestilencia, Devorador de Almas e Esfera Vitriolica dizem um raio so;
 A familia vem do jogo: as oito magias e as copias delas (o 321 da copia cita a original).
 Uso: python3 ferramentas/conferir_magias_que_valem.py JOGO     ~20 s; saida 1 = falta alguma coisa
@@ -543,13 +544,75 @@ def de_longe(l):
     return ruins
 
 
+def furia(l):
+    """[falta] da Furia Virtuosa dos Fieis: +2 de dano no sacerdote da equipe, no prazo do +2 de acerto, e o texto que diz isso"""
+    mae, a, dano = (l.ler(n, "spl") for n in ("sppr518", "sppr518a", "uvfuria"))
+    if not mae or not a or not dano:
+        return ["sppr518, sppr518a ou uvfuria: nao existe"]
+    ruins = []
+    for es in niveis(mae):
+        if (tem := [inteiro(e)[:6] for e in es if res(e) == "uvfuria"]) != [(326, 1, 2, 102, 1, 0)]:
+            ruins.append(f"sppr518: lanca o +2 de dano assim: {tem}")
+    texto = l.txt(struct.unpack_from("<i", mae, 0x50)[0])
+    if texto.count("O próprio sacerdote ganha também um bônus de +2 no dano.") != 1 or "ataque, dano e" in texto:
+        ruins.append("sppr518: o texto nao diz de quem e o +2 de dano")
+    acerto = [(k, [(73, *inteiro(e)[1:]) for e in es if op(e) == 54]) for k, es in cab(a)]
+    da = [(k, [inteiro(e) for e in es if op(e) != 321]) for k, es in cab(dano)]
+    if da != acerto or any(len(x) != 1 or x[0][2] != 2 for _, x in da):
+        ruins.append(f"uvfuria: o dano nao acompanha o acerto: {da}")
+    if any([res(e) for e in es if op(e) == 321] != ["uvfuria"] for _, es in cab(dano)):
+        ruins.append("uvfuria: relancada, soma consigo mesma")
+    return ruins
+
+
+ALINHAMENTO = {0x11: 1102, 0x13: 1103, 0x12: 1104, 0x21: 1105, 0x22: 1106, 0x23: 1107, 0x31: 1108, 0x32: 1109, 0x33: 1110}  # o texto da ficha
+TEXTO_AURA = {"spwi208": "e o alinhamento inteiro dele aparece escrito", "sppr209": "e o alinhamento inteiro dele aparece escrito", "sppr505": "escreve o alinhamento de cada inimigo visível na área"}
+
+
+def aura(l):
+    """[falta] da parte 14: Conhecer Alinhamento e a Visao Verdadeira do sacerdote escrevem o alinhamento, e so em quem devem"""
+    pares = lambda es: [(op(e), *struct.unpack_from("<ii", e, 4), res(e)) for e in es]  # noqa: E731
+    g, linhas = cab(l.ler("uvalin", "spl") or bytes(0x72)), {}
+    for x in l.ler("splprot", "2da").decode("latin1").splitlines()[3:]:
+        if len(c := x.split()) == 4 and c[1].lower() == "0x110" and c[2] != "-1":
+            linhas[int(c[0].split("_")[0])] = (int(c[2], 0), int(c[3], 0))
+    barra = {7: lambda a, v: a & v == v, 8: lambda a, v: a & v != 0, 9: lambda a, v: a & v == 0, 11: lambda a, v: a & v != v}
+    if len(g) != 1 or pares(g[0][1]) != [(318, 0, 142, "uvalin"), *((326, 0, 0, f"uval{s}") for s in sorted(ALINHAMENTO.values()))]:
+        return ["uvalin: nao chama um texto por alinhamento, ou le quem esta invisivel"]
+    sai = {a: [] for a in ALINHAMENTO}
+    for s in ALINHAMENTO.values():
+        *trava, fim = pares(cab(l.ler(f"uval{s}", "spl") or bytes(0x72))[0][1]) if l.ler(f"uval{s}", "spl") else [(0, 0, 0, "")]
+        if fim[0] != 139 or any(t[0] != 318 or t[3] != f"uval{s}" or t[2] not in linhas for t in trava):
+            return [f"uval{s}: nao e uma fila de travas e um texto"]
+        for a in sai:
+            if not any(barra[linhas[t[2]][1]](a, linhas[t[2]][0]) for t in trava):
+                sai[a].append(fim[1])
+    ruins = [f"alinhamento {a:#x}: escreve {sai[a]}, a regra da {s}" for a, s in ALINHAMENTO.items() if sai[a] != [s]]
+    for n in ("spwi208", "sppr209", "uvba05a6", "sppr505"):
+        if not (d := l.ler(n, "spl")):
+            ruins += [f"{n}: nao existe"] if n != "uvba05a6" else []
+            continue
+        for es in niveis(d):
+            tem = [e for e in es if res(e) == "uvalin"]
+            certo = [(326, 255, 102, "uvalin")] if n == "sppr505" else [(146, 1, 1, "uvalin")]
+            brilho = [e for e in es if op(e) == 115]
+            if pares(tem) != certo or tem[0][2] != 2 or n != "sppr505" and {e[0x24:0x2C] for e in brilho} != {tem[0][0x24:0x2C]}:
+                ruins.append(f"{n}: {pares(tem)}, alvo ou salvaguarda diferente do brilho")
+        if n in TEXTO_AURA and l.txt(struct.unpack_from("<i", d, 0x50)[0]).count(TEXTO_AURA[n]) != 1:
+            ruins.append(f"{n}: o texto nao diz que o alinhamento aparece")
+    for n in ("spwi609", "spin633"):
+        if (d := l.ler(n, "spl")) and (b"UVALIN" in d.upper() or TEXTO_AURA["sppr505"] in l.txt(struct.unpack_from("<i", d, 0x50)[0])):
+            ruins.append(f"{n}: nao devia ler alinhamento")
+    return ruins
+
+
 def faltas(jogo):
     l, cache = Leitor(jogo), {}
     ler = lambda n: cache.setdefault(n, l.ler(n, "spl"))  # noqa: E731
     if fora := [n for n in VALE if not ler(n)]:
         return [f"{n}: nao existe" for n in fora]
     base = familia(l)
-    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l) + invocados(l) + aliados(l) + do_livro(l) + de_longe(l)
+    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l) + invocados(l) + aliados(l) + do_livro(l) + de_longe(l) + furia(l) + aura(l)
     for m, o in base.items():
         r = struct.unpack_from("<i", ler(m), 0x50)[0]
         texto = l.txt(r) if r > 0 else None

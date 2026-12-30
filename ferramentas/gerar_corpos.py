@@ -50,10 +50,17 @@ RACAS = {
     "meia-ogra": ("E", "F", "CHF", "WQN", "WEZ", 1.30, 1.14, 6.2, "CHF"),
     "ogro mago": ("M", "M", "CHM", "WQL", "WMA", 1.52, 1.36, 7.2, "CHM"),
     "ogra maga": ("M", "F", "CHF", "WQN", "WMC", 1.42, 1.26, 6.7, "CHF"),
+    "pixie": ("P", "M", "CEM", "WQM", "WZD", .56, .52, 3.9, "CEM"),
+    "pixie fêmea": ("P", "F", "CEF", "WQM", "WZF", .54, .51, 3.8, "CEF"),
+    "homem-lagarto": ("L", "M", "CHM", "WQL", "WZW", 1.12, 1.06, 5.9, "CHM"),
+    "mulher-lagarto": ("L", "F", "CHF", "WQN", "WZ1", 1.10, 1.05, 5.6, "CHF"),
+    "minotauro": ("T", "M", "CHM", "WQL", "WZ2", 1.40, 1.22, 7.0, "CHM"),
+    "minotaura": ("T", "F", "CHF", "WQN", "WZ3", 1.32, 1.18, 6.5, "CHF"),
 }
 # corpos que cada raca nova precisa: so as classes do Complete Book of Humanoids (docs/racas-jogaveis.json). B serve a guerreiro, clerigo e xama; T ao ladrao; W ao mago
 SO = {**dict.fromkeys(("ogro", "ogra", "meio-ogro", "meia-ogra"), "B"), **dict.fromkeys(("ogro mago", "ogra maga"), "BWT"),
-      **dict.fromkeys(("orc", "orquisa", "goblin", "goblina", "hobgoblin", "hobgoblina", "kobold", "kobolda", "gnoll", "gnolla", "bugbear", "bugbeara"), "BT")}
+      **dict.fromkeys(("orc", "orquisa", "goblin", "goblina", "hobgoblin", "hobgoblina", "kobold", "kobolda", "gnoll", "gnolla", "bugbear", "bugbeara", "pixie", "pixie fêmea"), "BT"),
+      "homem-lagarto": "BT", "mulher-lagarto": "BT", "minotauro": "BWT", "minotaura": "BWT"}
 
 
 @lru_cache(maxsize=64)
@@ -129,8 +136,11 @@ def prega(nome, corpo, elmo, direcao, sx, sy, raio, giro=None, camera=True):
     m, cx, cy = escala(m, cx, cy, sx, sy)
     if not onde:
         return m, cx, cy
-    d = cabecas.desenho(nome, direcao, raio, -giro)
     ox, oy = round(hx * sx) + cx, round(hy * sy) + cy
+    tem = lambda x, y: 0 <= y + oy < m.shape[0] and 0 <= x + ox < m.shape[1] and m[y + oy, x + ox] > 1  # noqa: E731
+    # as asas: de frente e de lado ficam atras do corpo (so onde ele nao esta); de costas, na frente dele
+    asas = {p: v for p, v in cabecas.desenho(f"{nome} asas", direcao, raio, -giro).items() if direcao > 4 or not tem(*p)} if nome in cabecas.ASAS else {}
+    d = asas | cabecas.desenho(nome, direcao, raio, -giro)
     xs, ys = [x + ox for x, _ in d], [y + oy for _, y in d]
     e, t, w, h = max(0, -min(xs)), max(0, -min(ys)), max(m.shape[1], max(xs) + 1), max(m.shape[0], max(ys) + 1)
     novo = np.zeros((h + t, w + e), np.uint8)
@@ -192,7 +202,10 @@ FIGURAS = {"orc": ("COM", TROCA, 1.06, .98, "ogro", 1.15, 3, False, True), "orqu
            "gnoll": ("CHM", TROCA, 1.0, 1.05, "lobo", 1.1, 0, False, False), "gnolla": ("CHF", TROCA, 1.0, 1.05, "lobo", 1.0, 0, False, False),
            "bugbear": ("CIM", IGUAL, 1.26, 1.4, "lobo", 1.3, 0, False, False), "bugbeara": ("CIF", IGUAL, 1.2, 1.36, "lobo", 1.18, 0, False, False),
            "meio-ogro": ("CDM", TROCA, 1.22, 1.42, "ogro", 1.35, 3, False, False), "meia-ogra": ("CDF", TROCA, 1.18, 1.37, "ogro", 1.2, 2, True, False),
-           "ogro mago": ("CGM", IGUAL, 1.36, 1.44, "ogro", 1.5, 4, False, False), "ogra maga": ("CGF", IGUAL, 1.3, 1.4, "ogro", 1.32, 3, True, False)}
+           "ogro mago": ("CGM", IGUAL, 1.36, 1.44, "ogro", 1.5, 4, False, False), "ogra maga": ("CGF", IGUAL, 1.3, 1.4, "ogro", 1.32, 3, True, False),
+           "pixie": ("CEM", IGUAL, .74, .76, None, .8, 0, True, False), "pixie fêmea": ("CEF", IGUAL, .72, .75, None, .78, 0, True, False),
+           "homem-lagarto": ("CHM", IGUAL, 1.08, 1.0, "desenho", 1.08, 0, False, False), "mulher-lagarto": ("CHF", IGUAL, 1.05, .99, "desenho", 1.0, 0, False, False),
+           "minotauro": ("COM", IGUAL, 1.24, 1.02, "desenho", 1.22, 0, False, False), "minotaura": ("COF", IGUAL, 1.18, 1.01, "desenho", 1.1, 0, False, False)}
 PELUDAS = {"bugbear", "bugbeara"}  # a pele do corpo tambem e pelo
 ARMAS_DA_FIGURA = {"CHM": "L", "COM": "L", "CHF": "N", "COF": "N", "CEM": "M", "CEF": "M", "CIM": "HS", "CIF": "HS", "CDM": "S", "CDF": "S", "CGM": "S", "CGF": "S"}  # letra das figuras de arma do jogo
 CHIFRES = {"ogro mago": 9, "ogra maga": 7, "kobold": 5, "kobolda": 4}  # altura em pontos na figura
@@ -251,6 +264,45 @@ def focinho(f, nome, esc):
         tom = np.where(rosto_ | (fora == dentro), np.clip(tom * .85 + 2.6, 0, 11).astype(np.uint8), tom)
     orelha = (y < 7) & (np.abs(x - 11.5) < 11)
     return np.where(cheio & ((longe <= 1) | orelha), 4 + 12 * np.where(rosto_, dentro, fora) + tom, 0).astype(np.uint8), 11.5 * esc, 21 * esc
+
+
+def desenhado(nome, esc):
+    """(matriz, meio x, queixo y) da cabeca de cabecas.py no tamanho da figura: contorno, escama no lagarto e pelo no touro, para nao virar balao (P318: o jogo nao tem figura dessas racas)"""
+    raio = 10 * esc
+    d = cabecas.desenho(f"{nome} figura", 2 if "lagarto" in nome else 0, raio, camera=.16)  # de frente o focinho do lagarto some
+    x0, y0 = min(x for x, _ in d), min(y for _, y in d)
+    m = np.zeros((max(y for _, y in d) - y0 + 1, max(x for x, _ in d) - x0 + 1), np.uint8)
+    for (x, y), c in d.items():
+        escuro = 0
+        if (c - 4) // 12 != cabecas.METAL and (c - 4) % 12 < 10:
+            escuro = ((x + 2 * (y % 4 // 2)) % 4 == 0 or y % 4 == 0 and (x + y) % 2 == 0) if "lagarto" in nome else (x * 7 + y // 3 * 5) % 6 == 0
+        borda = any((x + i, y + j) not in d for i, j in ((1, 0), (-1, 0), (0, 1)))
+        m[y - y0, x - x0] = c - (c - 4) % 12 + min(11, (c - 4) % 12 + int(escuro) + 3 * borda)
+    return m, -x0, round(raio * 1.0) - y0
+
+
+def asas_e_antenas(novo, nome, x, queixo, esc):
+    """a pixie fica com o rosto do jogo; as asas entram atras do corpo e as antenas saem do cabelo"""
+    raio, ombro = 10 * esc, queixo + round(4 * esc)
+    yy, xx = np.mgrid[0:novo.shape[0], 0:novo.shape[1]]
+    for lado in (-1, 1):
+        for graus, longo, largo in ((42, 38 * esc, 10.5 * esc), (-28, 30 * esc, 8 * esc)):  # a asa de cima fica na frente da de baixo
+            s, c = math.sin(math.radians(graus)), math.cos(math.radians(graus))
+            u = ((xx - x) * lado * c - (yy - ombro) * s) / longo   # 0 na raiz, 1 na ponta
+            v = ((xx - x) * lado * s + (yy - ombro) * c) / largo
+            meia = np.sqrt(np.clip(u, 0, 1)) * np.sqrt(np.clip(1 - u ** 3, 0, 1))  # estreita na raiz, larga e redonda na ponta
+            dentro = (u > 0) & (u < 1) & (np.abs(v) < meia)
+            borda = dentro & ~(np.roll(dentro, 1, 0) & np.roll(dentro, -1, 0) & np.roll(dentro, 1, 1) & np.roll(dentro, -1, 1))
+            nervo = np.min([np.abs(v - k * np.clip(u, 0, 1)) * largo for k in (-.55, 0, .55)], 0) < .5
+            tom = np.where(borda, 8, np.where(nervo, 5, np.clip(np.round(1 + 2.5 * (1 - u)), 0, 11))).astype(int)
+            novo[dentro & (novo < 4)] = (4 + tom)[dentro & (novo < 4)]
+    for lado in (-1, 1):
+        x0 = x + lado * round(3.5 * esc)
+        cheio = np.nonzero(novo[:queixo, x0] > 3)[0]
+        topo = int(cheio[0]) - 1 if len(cheio) else queixo - round(2 * raio)
+        for k in range(8):
+            novo[topo - k, x0 + lado * (k * k // 14)] = 4 + 12 * cabecas.CABELO + 7
+        novo[topo - 9:topo - 7, x0 + lado * 3:x0 + lado * 3 + 2] = 5
 
 
 def mesa(qs, n0=0, n1=1):
@@ -396,12 +448,16 @@ def figura(f, nome, letra, nivel):
     hx, queixo = QUEIXO[base]
     capuz = letra == "T"
     sx, sy, chao, meio = ajuste(nome)
+    if qual is None:  # a pixie
+        novo = estica(mesa(qs), sx, sy, chao, meio)
+        asas_e_antenas(novo, nome, TELA_X + round((hx - meio[0]) * sx + meio[1]), TELA_Y + round((queixo - chao[0]) * sy + chao[1]), esc)
+        return grava_bam(desmonta(novo), [[0, 0, 1, 1]], pal)
     t, hx, longo = tira_cabeca(mesa(qs), hx, queixo, capuz, cabelo)
     if nome in PELUDAS:
         t = np.where((t >= 40) & (t < 52), t + 36, t).astype(np.uint8)
     novo, longo = estica(t, sx, sy, chao, meio), estica(longo, sx, sy, chao, meio)
     hx, queixo = round((hx - meio[0]) * sx + meio[1]), round((queixo - chao[0]) * sy + chao[1]) + (2 if capuz else 0)
-    r, rx, ry = focinho(f, nome, esc) if qual == "lobo" else rosto(f, qual)
+    r, rx, ry = focinho(f, nome, esc) if qual == "lobo" else desenhado(nome, esc) if qual == "desenho" else rosto(f, qual)
     camada = []  # (matriz, meio, queixo, escala)
     if orelhas:
         o, ox, oy = rosto(f, "goblin")
@@ -409,7 +465,7 @@ def figura(f, nome, letra, nivel):
         o[:, int(ox) - 7:int(ox) + 8] = 0
         o[int(oy) - 8:] = 0
         camada.append((o, ox, oy, .85))
-    camada.append((r, rx, ry, 1 if qual == "lobo" else esc))
+    camada.append((r, rx, ry, 1 if qual in ("lobo", "desenho") else esc))
     X, Y = TELA_X, TELA_Y
     for q, qx, qy, s in camada:
         q, _, _ = escala(q, 0, 0, s, s)
@@ -441,9 +497,12 @@ def figura(f, nome, letra, nivel):
     return grava_bam(desmonta(novo), [[0, 0, 1, 1]], pal)
 
 
+PELE_DA_FOLHA = {"lagarto": 53, "minotauro": 8, "minotaura": 8}  # so na folha para olhar: a pele de verdade e a que a pessoa escolhe
+
+
 def folha_figuras(saida, jogo, so):
     f = g.Fonte(jogo)
-    pal = g.tinge([(0, 0, 0)] * 256, g.degrades(f))
+    graus = g.degrades(f)
     colunas = [("F", 1), ("F", 4), ("W", 2), ("T", 1)]
     nomes = [("gnomo", "CGM"), ("gnoma", "CGF"), ("meio-orc", "COM"), ("meia-orc", "COF"), *((n, None) for n in FIGURAS)]
     nomes = [x for x in nomes if x[0] in so]
@@ -453,6 +512,9 @@ def folha_figuras(saida, jogo, so):
         for j, (letra, nivel) in enumerate(colunas):
             b = f.figura(f"{pronta}{letra}{nivel}INV") if pronta else figura(f, nome, letra, nivel)
             tela = np.full((h, w, 3), (70, 80, 70), np.uint8)
+            tons = list(graus)
+            tons[g.CORES[3]] = graus[PELE_DA_FOLHA.get(nome.split("-")[-1], g.CORES[3])]
+            pal = g.tinge([(0, 0, 0)] * 256, tons)
             for k, q in enumerate(le_quadros(b)[0][:2]):
                 poe(tela, q, pal, 0, 80 * k)
             x, y = (i % 3) * 4 + j, i // 3
@@ -496,11 +558,12 @@ def folha(saida, jogo, nomes, letra, nivel):
     print(saida, o.size)
 
 
-SAIDA = Path.home() / "Jogos" / "_corpos"
+SAIDA = g.CORPOS  # EET_GERADOS troca a pasta
 CLASSES = (("B", "C", 0x60), ("B", "F", 0x61), ("W", "W", 0x62), ("T", "T", 0x63))  # corpo, figura, primeiro par do numero
 JA_TEM = {"gnomo": 4, "gnoma": 0x14, "meio-orc": 5, "meia-orc": 0x15}  # numeros do proprio jogo: passam a usar o corpo novo
 NOVAS = {"orc": 0xC0, "orquisa": 0xC1, "goblin": 0xC2, "goblina": 0xC3, "ogro": 0xC4, "ogra": 0xC5, "hobgoblin": 0xC6, "hobgoblina": 0xC7, "kobold": 0xC8, "kobolda": 0xC9, "gnoll": 0xCA, "gnolla": 0xCB,
-         "bugbear": 0xCC, "bugbeara": 0xCD, "meio-ogro": 0xCE, "meia-ogra": 0xCF, "ogro mago": 0xD0, "ogra maga": 0xD1}
+         "bugbear": 0xCC, "bugbeara": 0xCD, "meio-ogro": 0xCE, "meia-ogra": 0xCF, "ogro mago": 0xD0, "ogra maga": 0xD1,
+         "pixie": 0xD2, "pixie fêmea": 0xD3, "homem-lagarto": 0xD4, "mulher-lagarto": 0xD5, "minotauro": 0xD6, "minotaura": 0xD7}
 # a lobisomem femea nasce do lobisomem do jogo (garra, cauda, postura de bicho): mais esguia e de pelo cinza-claro. Corpo de gente com cabeca de lobo parecia fantasia (24/12/2026)
 # 0x7E02 a 0x7E04 o motor nao desenha (so o circulo); 0x7E10 e 0x7E20 sim (foto de 24/12)
 LOBAS = {0x7E10: (0x7E00, "MWER", "ZWER"), 0x7E20: (0x7E01, "MGWE", "ZGWE")}

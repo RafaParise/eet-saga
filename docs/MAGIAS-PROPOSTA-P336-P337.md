@@ -78,13 +78,13 @@ O P337 pede que cada uma mude uma luta **ou** mostre uma informação verdadeira
 | Magia | Hoje | Proposta | Fonte |
 |---|---|---|---|
 | Detectar Invisibilidade (`spwi203`) | um instante só | Dura 5 rodadas por nível: a cada rodada revela de novo, e o mago pode mirar em quem tem Invisibilidade Melhorada (efeito 193) **Feito (2290, c712b8b, 29/12): provado em partida** | PHB 182: 5 rodadas por nível. BG3: enquanto dura, quem se aproxima invisível pode perder a invisibilidade |
-| Conhecer Alinhamento (`spwi208`) | brilho de 3 cores por 30 s | Escreve na tela o alinhamento inteiro (leal, neutro ou caótico; bom, neutro ou mau). Salvaguarda como hoje | PHB 185: lê a aura; com uma rodada só, sabe apenas de lei e caos |
-| Conhecer Alinhamento (`sppr209`) | brilho de um instante | O mesmo texto | PHB 261: "exactly read the aura" |
+| Conhecer Alinhamento (`spwi208`) | brilho de 3 cores por 30 s | Escreve na tela o alinhamento inteiro, com o nome da ficha do jogo. Salvaguarda como hoje **Feito (2290, parte 14, 30/12): escrito e testado com o WeiDU; falta a partida** | PHB 185: lê a aura; com uma rodada só, sabe apenas de lei e caos |
+| Conhecer Alinhamento (`sppr209`) | brilho de um instante | O mesmo texto **Feito (2290, parte 14, 30/12): escrito e testado com o WeiDU; falta a partida** | PHB 261: "exactly read the aura" |
 | Detectar o Mal (`spwi202`) | brilho de um instante | Dura 5 rodadas por nível e escreve a força do mal: fraco, moderado, forte ou esmagador **Feito (2290, c712b8b, 29/12): provado em partida** | PHB 182: duração e graus |
 | Detectar o Mal (`sppr104`) | brilho de um instante | O mesmo, por 1 turno mais 5 rodadas por nível **Feito (2290, c712b8b, 29/12): provado em partida** | PHB 253: duração e graus |
 | Clarividência (`spwi301`) | mostra o mapa | Além do mapa, por 1 rodada por nível o mago vê ao vivo um lugar **já explorado**, com as criaturas (efeito 239, tipo 0) **Feito (2290, parte 12, ab6be9c, 29/12): provado em partida; o mapa vem 1 s depois, para não fazer o serviço da Visão de Longa Distância** | PHB 190: vê o que está à vista de um lugar conhecido, 1 rodada por nível |
 | Visão de Longa Distância (`spwi424`, `sppr415`) | vê lugar **não** explorado, com criaturas | Não mudar. Com a Clarividência acima, cada uma tem o seu uso | sem página na 2ª edição |
-| Visão Verdadeira do sacerdote (`sppr505`) | derruba ilusão a cada rodada | Mostrar também o alinhamento dos inimigos na área | PHB 231: a versão do mago "unlike the clerical version" não mostra alinhamento |
+| Visão Verdadeira do sacerdote (`sppr505`) | derruba ilusão a cada rodada | Escrever também, uma vez, ao lançar, o alinhamento dos inimigos visíveis na área **Feito (2290, parte 14, 30/12): escrito e testado com o WeiDU; falta a partida** | PHB 231: a versão do mago "unlike the clerical version" não mostra alinhamento |
 | Visão Verdadeira do mago (`spwi609`) | derruba ilusão a cada rodada | Não mudar | PHB 231 |
 | Oráculo (`spwi515`), Detectar Ilusões (`spwi322`) | derrubam ilusão de uma vez | Não mudar | sem página com este nome e círculo |
 | Olhos do Carrasco (`spwi935`) | +4 no acerto e no crítico | Não mudar | Icewind Dale 2 |
@@ -92,7 +92,7 @@ O P337 pede que cada uma mude uma luta **ou** mostre uma informação verdadeira
 | Identificar (`spwi110`) | um objeto | Não mudar o efeito; é informação por natureza. O livro dá 1 objeto por nível: fica de reserva | PHB 175 |
 
 - **Graus do mal:** o livro dá os nomes, não a tabela. Proposta por nível da criatura: 1 a 4 fraco, 5 a 9 moderado, 10 a 15 forte, 16 ou mais esmagador. **Conversão nossa.**
-- **Não estragar surpresa da história:** o texto só sai para criatura já visível, e nunca diz nome, classe ou lado. Falta listar quem a história finge ser bom (é alinhamento "errado" de propósito) e deixar essas de fora.
+- **Não estragar surpresa da história (resolvido em 30/12/2026, com o sim do Rafael):** a lista de quem a história disfarça não é precisa. A Conhecer Alinhamento original já denuncia o mau pela cor do brilho (efeito 115): o texto só acrescenta a ordem e o caos. A Visão Verdadeira escreve só em quem já é inimigo declarado (EA 255) e está visível.
 
 ### Reserva: efeito de luta para as que só informam
 

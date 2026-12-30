@@ -221,3 +221,21 @@ Os 2 ataques do arremesso valem também no golpe de perto: 16 golpes contra 8 da
 - **Quais:** 47 armas, por programa: 43 que fixam 2 ataques e 4 que somam 1. `ferramentas/arremesso_de_perto.py` confere todas.
 - **Limite:** quem está fora da equipe (inimigo com arma de arremesso) fica com os 2 de perto; o roteiro não o alcança.
 - **Falta em partida:** gravar e carregar no meio, duas armas na mão, Player2 a 6, sair da equipe com a arma na mão.
+
+## Machado, martelo, lança e azagaia: a Força mais uma vez no arremesso (componente 2600, 30/12/2026; conta, SEM partida)
+Medido na leva 15 (`_prova-luth6`): com Força 18, o arco, as bestas, a funda e o dardo já estão quase todos a até 20% do melhor do nível 7 em diante. No chão ficavam as armas de arremesso pesadas: machado 49% a 72%, martelo 48% a 79%, azagaia e lança 45% a 52%.
+- **Regra:** Baldur's Gate 3, *Tavern Brawler*: ao arremessar, "your Strength Modifier is added to the damage and Attack Rolls an additional time" (https://bg3.wiki/wiki/Tavern_Brawler, lida em 30/12/2026).
+- **Conversão, com limite nosso:** machado e martelo até +2, lança e azagaia até +4, nos graus do 2280 (16, 18, 18/01, 18/76). Sem limite, com Força 22 o martelo passaria o arco em quase toda a saga. O bônus no acerto não entrou: no fim da saga quase todo golpe já acerta.
+- No livro é um talento, que se escolhe; aqui vale para quem arremessa, como a Força do arco.
+
+| Momento | Arco longo, Força 18 | Machado, Força 18 | Martelo, Força 18 | Azagaia, Força 18 | Arco longo, Força 22 | Machado, Força 22 | Martelo, Força 22 | Azagaia, Força 22 |
+|---|---|---|---|---|---|---|---|---|
+| BG1, nível 1 | 84% -> 84% | 58% -> 69% | 53% -> 65% | 51% -> 62% | 66% -> 64% | 90% -> 98% | 88% -> 95% | 83% -> 100% |
+| BG1, nível 7 | 100% -> 100% | 57% -> 64% | 54% -> 62% | 51% -> 59% | 98% -> 98% | 89% -> 97% | 87% -> 95% | 83% -> 99% |
+| Dragonspear, nível 10 | 100% -> 100% | 72% -> 84% | 52% -> 60% | 51% -> 59% | 86% -> 79% | 100% -> 100% | 70% -> 70% | 69% -> 75% |
+| Icewind Dale 1, nível 12 | 98% -> 98% | 49% -> 56% | 48% -> 55% | 45% -> 52% | 100% -> 100% | 78% -> 85% | 79% -> 86% | 74% -> 88% |
+| Icewind Dale 2, nível 16 | 100% -> 100% | 59% -> 69% | 73% -> 82% | 49% -> 56% | 93% -> 86% | 87% -> 88% | 100% -> 100% | 67% -> 73% |
+| BG2, nível 20 | 100% -> 100% | 64% -> 74% | 79% -> 90% | 50% -> 58% | 91% -> 84% | 86% -> 87% | 100% -> 100% | 67% -> 74% |
+| Trono de Bhaal, nível 30 | 100% -> 100% | 62% -> 70% | 69% -> 79% | 52% -> 59% | 100% -> 93% | 82% -> 82% | 98% -> 100% | 72% -> 79% |
+
+**O que continua atrás, com Força 18:** a azagaia e a lança, a 52% a 62%. A vantagem própria delas, e do machado e do martelo, é outra: a mesma arma serve de perto com a Força toda e deixa a outra mão para o escudo. No BG2 e no Trono, contando o escudo, a azagaia passa de 100% do arco.

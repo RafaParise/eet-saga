@@ -1,4 +1,4 @@
-"""2540 (P341) com o WeiDU de verdade: as cinco racas grandes ficam com os bytes do gerar_racas.py e o texto que a tela mostra, e rodar de novo nao soma"""
+"""2540 (P341) com o WeiDU de verdade: as seis racas grandes ficam com os bytes do gerar_racas.py e o texto que a tela mostra, e rodar de novo nao soma"""
 import json
 import re
 import shutil
@@ -18,11 +18,12 @@ RACAS = json.loads((RAIZ / "docs/racas-jogaveis.json").read_text(encoding="utf-8
 
 
 def test_grandes_sao_as_do_livro():
-    assert {n for n, x in RACAS.items() if r.grande(x)} == {"gnoll", "bugbear", "meio-ogro", "ogro", "ogro mago"}
+    assert {n for n, x in RACAS.items() if r.grande(x)} == {"gnoll", "bugbear", "meio-ogro", "ogro", "ogro mago", "minotauro"}
 
 
 @pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
-def test_componente(tmp_path):
+@pytest.mark.parametrize("com_minotauro", [False, True])
+def test_componente(tmp_path, com_minotauro):
     t = tmp_path
     for d in ("override", "lang/pt_BR", "univo_eet/lib"):
         (t / d).mkdir(parents=True)
@@ -32,9 +33,17 @@ def test_componente(tmp_path):
     shutil.copy(COPIA / "lang/pt_BR/dialog.tlk", t / "lang/pt_BR/dialog.tlk")
     (t / "lang/en_US").symlink_to("pt_BR")
     lua = Leitor(COPIA).ler("m_uvracd", "lua").decode()
+    no_jogo = {n: x for n, x in RACAS.items() if re.search(rf"magia = 'uvr{r.RACAS[n][0]}'", lua, re.I)}
+    assert "ogro" in no_jogo
+    emprestado = None
+    if com_minotauro and "minotauro" not in no_jogo:  # a copia e de antes do minotauro: ele entra na tabela com o texto do orc
+        emprestado = "orc"
+        linha_orc = re.search(rf"desc = \d+, magia = 'uvr{r.RACAS['orc'][0]}'", lua, re.I)[0]
+        lua = "-- { " + re.sub(r"'uvr\w+'", "'uvrmin'", linha_orc, flags=re.I) + " }\n" + lua
+        no_jogo["minotauro"] = RACAS["minotauro"]
     (t / "override/m_uvracd.lua").write_text(lua)
     velha = {}
-    for n, x in RACAS.items():
+    for n, x in no_jogo.items():
         inteira = r.magia(r.da_raca(n, x))
         velha[n] = r.magia([e for e in (inteira[0x9A + 48 * i:0xCA + 48 * i] for i in range((len(inteira) - 0x9A) // 48)) if e not in (r.efeito(278, -1), r.efeito(0, -1))])
         assert (velha[n] != inteira) == r.grande(x)
@@ -51,10 +60,10 @@ def test_componente(tmp_path):
         vistos.append({x.name.lower(): x.read_bytes() for x in (t / "override").iterdir()} | {"tlk": (t / "lang/pt_BR/dialog.tlk").read_bytes()})
     assert vistos[0] == vistos[1]
     g, antes = Leitor(t), Leitor(COPIA)
-    for n, x in RACAS.items():
+    for n, x in no_jogo.items():
         nome = f"uvr{r.RACAS[n][0].lower()}"
         assert vistos[0][nome + ".spl"] == r.magia(r.da_raca(n, x)), n
         ref = int(re.search(rf"desc = (\d+), magia = '{nome}'", lua, re.I)[1])
         linha = "- Tamanho grande: -1 no ataque e na classe de armadura, e sofre o dano que as armas causam em criaturas grandes.\n"
-        assert g.txt(ref) == (antes.txt(ref).replace("- Classes: ", linha + "- Classes: ") if r.grande(x) else antes.txt(ref)), n
+        assert g.txt(ref) == (antes.txt(ref).replace("- Classes: ", linha + "- Classes: ") if r.grande(x) or n == emprestado else antes.txt(ref)), n
         assert not r.grande(x) or linha in r.descricao(n, x)

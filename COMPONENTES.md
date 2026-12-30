@@ -16,6 +16,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1 | Rupert com a janela de cores |
 | 2 | Racas novas na criacao |
 | 3 | O corpo escolhido volta depois de ressuscitar |
+| 4 | Retratos das racas novas |
 
 ## univo_eet
 
@@ -221,3 +222,8 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2520 | Quem sorteia o que vai dizer conta primeiro o que vai para o diário |
 | 2530 | Cada pessoa diz cada fala sorteada uma vez, e termina numa frase final; loja e missão continuam abertas |
 | 2540 | Raças grandes pagam pelo tamanho: ogro, meio-ogro, ogro mago, gnoll e bugbear com -1 no ataque e na armadura |
+| 2550 | Má reputação dá desconto nas lojas, como a boa: 5% por ponto abaixo de 8, até 35% |
+| 2560 | Kensai sem armadura nem escudo, e as proibições de classe que nove itens do Baldur's Gate 1 perderam na fusão |
+| 2570 | Encontros do descanso e das masmorras sorteados entre os moradores do lugar, com magos e clérigos, em número à altura da equipe |
+| 2580 | Golpe com arma de duas mãos soma uma vez e meia a Força no dano |
+| 2600 | Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite |

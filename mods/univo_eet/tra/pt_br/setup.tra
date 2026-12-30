@@ -918,6 +918,11 @@ Peso: 0~
 @1645 = ~Quem sorteia o que vai dizer conta primeiro o que vai para o diário~
 @1646 = ~Cada pessoa diz cada fala sorteada uma vez, e termina numa frase final; loja e missão continuam abertas~
 @1647 = ~Raças grandes pagam pelo tamanho: ogro, meio-ogro, ogro mago, gnoll e bugbear com -1 no ataque e na armadura~
+@1648 = ~Má reputação dá desconto nas lojas, como a boa: 5% por ponto abaixo de 8, até 35%~
+@1649 = ~Kensai sem armadura nem escudo, e as proibições de classe que nove itens do Baldur's Gate 1 perderam na fusão~
+@1650 = ~Encontros do descanso e das masmorras sorteados entre os moradores do lugar, com magos e clérigos, em número à altura da equipe~
+@1651 = ~Golpe com arma de duas mãos soma uma vez e meia a Força no dano~
+@1652 = ~Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite~
 @8601 = ~Sopro Gélido~
 @8602 = ~Sopro Gélido
 

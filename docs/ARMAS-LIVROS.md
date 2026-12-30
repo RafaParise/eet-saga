@@ -123,3 +123,22 @@ Mesma ficha (guerreiro, Força 18, mesma armadura), 2 pontos no estilo, 30% de i
 - **Escudo:** com 1 ponto, uma pancada de escudo por rodada sem perder a CA; nada contra projétil: https://regalgoblins.com/2erules/CT/DD02646.htm
 - **Crítico pelo tamanho da arma:** quanto maior a arma perto do alvo, pior o crítico; duas categorias acima chega a dano triplo: https://regalgoblins.com/2erules/CT/DD02712.htm
 - **Derrubada:** a lista geral de armas tem uma coluna Knockdown: https://regalgoblins.com/2erules/CT/DD02741.htm . A regra dela deve estar no capítulo 2 (página antes da DD02540), ainda não lida.
+
+## Duas mãos: uma vez e meia a Força (componente 2580, 30/12/2026; conta, SEM partida)
+O 2120 não bastou: com 2 pontos, montante, alabarda e lança davam menos dano que duas armas nos níveis 10 e 20 (e alabarda e lança também no 1), levando o mesmo dano.
+- **Regra:** D&D 3.5, SRD, "Wielding a Weapon Two-Handed": "you add 1½ times your Strength bonus" (https://www.d20srd.org/srd/combat/combatStatistics.htm, lida em 30/12/2026).
+- **Conversão:** a metade a mais, arredondada para baixo, da coluna de dano das tabelas do jogo (`strmod`, `strmodex`): +1 com Força 18, +2 com 18/76, +3 com 18/00 e 19, +4 com 20, +5 com 22, +6 com 24, +7 com 25. O conferidor cobra ponto a ponto.
+- **O que NÃO entrou:** a outra metade da mesma regra (a segunda arma soma meia Força). O motor não tem efeito de dano só da mão esquerda, e a conta já empata sem ela.
+- **Fora:** garra de quem muda de forma, arma criada por feitiço e arma de bicho. Vale também para o inimigo que usa arma comum de duas mãos.
+
+Dano por rodada com 2 pontos no estilo (Força 18, 19 e 22; o dano levado é igual entre os três):
+
+| Nível | Montante antes | depois | Alabarda e lança antes | depois | Duas armas |
+|---|---|---|---|---|---|
+| 1 | 9,0 | 9,8 | 8,3 | 9,1 | 9,7 |
+| 10 | 44,1 | 50,4 | 42,2 | 48,5 | 53,0 |
+| 20 | 68,2 | 81,4 | 65,9 | 79,0 | 79,5 |
+
+A conta agora trata como empate a diferença de até 10% (`EMPATE`), escolha nossa. Sem essa folga, duas mãos ainda apareceria 5% a 8% atrás no nível 10.
+
+**Fica um caso, no nível 1:** com 2 pontos, a arma única empata com o escudo comum no dano levado e bate mais forte. Não se mexe: é só até o primeiro escudo melhor (com CA 2 o escudo volta a levar menos), e nos níveis 10 e 20 o escudo leva bem menos dano. O pedido é que o escudo não seja obrigatório, e fortalecê-lo iria contra isso.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gerar_racas.py - P111 e P112: as nove racas do Complete Book of Humanoids na criacao de personagem (componente 2 do univo_aparencia).
+"""gerar_racas.py - P111, P112 e P318: as doze racas do Complete Book of Humanoids na criacao de personagem (componente 2 do univo_aparencia).
 
 gerar_racas.py montar JOGO | instalar JOGO [--aplicar] | tirar JOGO [--aplicar] | conferir JOGO     sem --aplicar so diz o que faria
 Os numeros saem de docs/racas-jogaveis.json, nenhum fica escrito aqui. O motor so conhece sete racas na criacao: as novas entram na MESMA lista como humano (sem ajuste nem dual),
@@ -12,6 +12,8 @@ import shutil
 import struct
 import sys
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gerar_aparencias as g  # noqa: E402
@@ -31,9 +33,12 @@ RACAS = {
     "meio-ogro": ("MOG", 188, "HALF_OGRE", (165, 130, 90), "Meio-ogros nascem de ogros e humanos. Têm muito do tamanho e da força do lado ogro e boa parte da razão do lado humano. Medem de dois metros e dez a dois e quarenta e parecem humanos enormes e feios, o que lhes facilita achar lugar entre as pessoas."),
     "ogro": ("OGR", 113, "OGRE", (165, 140, 70), "Ogros passam de dois metros e setenta. Têm couro amarelo-opaco coberto de verrugas escuras, olhos roxos e cabelo comprido e oleoso. Vivem de emboscada e saque, comem de tudo e cobiçam o que veem. São fortes como poucos, e pouco dados a conversa."),
     "ogro mago": ("OGM", 192, "OGRE_MAGE", (80, 110, 160), "Ogros magos têm pele azul ou verde-clara, chifres de marfim na testa, unhas negras e olhos escuros de pupila branca, e passam de três metros. Mais espertos que os ogros comuns, moram em fortalezas ou cavernas e temem acima de tudo perder a honra."),
+    "pixie": ("PIX", 120, "FAIRY", (232, 186, 150), "Pixies são fadas pequeninas, com asas de mariposa, antenas e orelhas pontudas. Vivem escondidas em bosques calmos e adoram pregar peça em quem passa. A que larga o bosque costuma sair por curiosidade."),
+    "homem-lagarto": ("LAG", 162, "LIZARDMAN", (72, 112, 48), "Homens-lagarto medem entre um metro e oitenta e dois metros e dez e têm couro de escamas entre o verde-escuro e o marrom, garras longas e cauda grossa. Vivem em tribos nos pântanos. São ótimos nadadores e, em terra, lentos e desajeitados. Os que saem em aventura vêm das tribos que usam arma e armadura."),
+    "minotauro": ("MIN", 171, "MINOTAUR", (124, 84, 54), "Minotauros têm corpo de humano enorme e cabeça de touro, e passam de dois metros e dez. Vivem em labirintos, onde nunca se perdem, e respeitam a força acima de tudo. O orgulho e a honra do guerreiro guiam os que deixam o labirinto para viver entre outros povos."),
 }
 ROTULO = {"ogro mago": "Ogro mago", "meio-ogro": "Meio-ogro"}
-CLASSES = {"guerreiro": 2, "clerigo": 3, "ladrao": 4, "xama": 21, "mago": 1, "guerreiro/mago": 7, "guerreiro/clerigo": 8, "guerreiro/ladrao": 9, "guerreiro/mago/ladrao": 10, "mago/ladrao": 13, "clerigo/ladrao": 15}
+CLASSES = {"guerreiro": 2, "patrulheiro": 12, "clerigo": 3, "ladrao": 4, "xama": 21, "mago": 1, "guerreiro/mago": 7, "guerreiro/clerigo": 8, "guerreiro/ladrao": 9, "guerreiro/mago/ladrao": 10, "mago/ladrao": 13, "clerigo/ladrao": 15}
 ACENTO = {"clerigo": "clérigo", "ladrao": "ladrão", "xama": "xamã"}
 SEM_MOTOR = {"guerreiro/xama", "xama/ladrao"}  # multiclasse que o jogo nao tem
 COM_LADRAO = {4, 9, 10, 13, 15}
@@ -46,6 +51,20 @@ TEXTOS = ("RACETEXT", "BGRACTXT", "SODRACE")  # cada campanha le a sua (coluna R
 CAMPANHAS = ("baldur", "baldur25", "bdbaldur")
 # poderes do ogro mago: nivel -> [(magia nova, magia do jogo, a vontade)]; o voo e a metamorfose em bipede o motor nao tem
 PODERES = {1: [("UVOGAS", "BDGASFOR", False)], 2: [("UVOINV", "SPWI206", True), ("UVOENC", "SPWI104", False)], 3: [("UVOSON", "SPWI116", False)], 4: [("UVOESC", "SPWI228", True)], 5: [("UVOCON", "SPWI503", False)]}
+
+
+# P318: {raca: [(magia nova, magia do jogo, a vontade)]} que a pessoa ja nasce sabendo, uma vez por dia; a pixie e invisivel por natureza no livro, e aqui uma vez por dia (P341)
+NATOS = {"ogro mago": PODERES[1], "pixie": [("UVPINV", "SPWI206", False), ("UVPTEN", "SPPR209", False), ("UVPCON", "SPWI401", False), ("UVPDIS", "SPWI302", False)]}
+# ataque natural: raca -> (sigla de 6 letras: S saca, R recolhe, a arma tem o mesmo nome do S; ataques, dados, faces, dano 2 = esmaga 3 = corta; icone; nome, nome de recolher, texto)
+NATURAL = {"homem-lagarto": ("UVLGAR", 3, 1, 4, 3, "SPIN155B", "Garras e cauda", "Recolher as garras",
+                             "O homem-lagarto larga a arma da mão e luta com as garras e a cauda: três ataques por rodada, cada um com 1d4 de dano cortante. O bônus de Força vale. Fica assim até recolher as garras."),
+           "minotauro": ("UVTCAB", 1, 2, 6, 2, "UVTCABB", "Cabeçada", "Parar de usar os chifres",
+                         "O minotauro abaixa a cabeça e luta com os chifres: um ataque por rodada, com 2d6 de dano de esmagamento. O bônus de Força vale. Fica assim até a pessoa mandar parar.")}
+
+
+def natos(nome):
+    """os poderes prontos na ficha de quem acaba de nascer, em ordem"""
+    return sorted([m for m, _, _ in NATOS.get(nome, ())] + ([NATURAL[nome][0] + "S"] if nome in NATURAL else []))
 
 
 def dados():
@@ -79,7 +98,12 @@ def da_raca(nome, r):
     if nome in ("ogro", "meio-ogro"):
         out += [efeito(178, GNOMO, 4, especial=-4), efeito(178, ANAO, 4, especial=-4 if nome == "ogro" else -2)]
     if nome == "ogro mago":
-        out += [efeito(104, 50, 2)] + [efeito(171, res=m.encode()) for m, _, _ in PODERES[1]]
+        out.append(efeito(104, 50, 2))
+    if nome == "pixie":
+        out.append(efeito(104, 50, 2))
+    if nome == "minotauro":
+        out += [efeito(101, 0, 213), efeito(23, 3)]
+    out += [efeito(171, res=m.encode()) for m in natos(nome)]
     if grande(r):  # SRD 3.5, Size Modifiers: -1 no ataque e na armadura; o componente 2540 poe o mesmo nos jogos ja montados. O dano contra grandes e o 2110, pela raca
         out += [efeito(278, -1), efeito(0, -1)]
     return out
@@ -119,6 +143,95 @@ def inata(b, nova, velha, vontade):
     return bytes(b[:0x72]) + b"".join(map(bytes, habs)) + b"".join(glob) + b"".join(map(bytes, efs))
 
 
+GASOSA = ("Forma Gasosa\n\nTipo: poder especial\nAlcance: Pessoal\nDuração: 3 rodadas\nTempo de Lançamento: 1\nÁrea de Efeito: O próprio personagem\nJogada de Salvamento: Nenhuma\n\n"
+          "O corpo vira névoa. Enquanto dura, armas cortantes, perfurantes, de esmagamento e projéteis não ferem o personagem, nem ácido, frio, veneno ou dano mágico. Fogo e eletricidade ferem normalmente.")
+
+
+def da_nevoa(b):
+    """a forma gasosa do livro (como a pocao) nao cura: a do Dragonspear, de onde ela e copiada, devolve 13 pontos de vida por segundo (234 no nivel 1; 30/12/2026). O efeito 98 vira o de icone repetido, que nao faz nada"""
+    b = bytearray(b)
+    fo, = struct.unpack_from("<I", b, 0x6A)
+    icone = next(bytes(b[o:o + 48]) for o in range(fo, len(b), 48) if struct.unpack_from("<H", b, o)[0] == 142)
+    cura = [o for o in range(fo, len(b), 48) if struct.unpack_from("<H", b, o)[0] == 98]
+    assert cura, "a Forma Gasosa do jogo mudou: nao tem mais a cura"
+    for o in cura:
+        b[o:o + 48] = icone
+    return bytes(b)
+
+
+def da_pixie(nova, b):
+    """a confusao sai pelo toque, numa pessoa so; o dissipar vale como o de um mago de 8o nivel"""
+    b = bytearray(b)
+    ho, hn, fo = struct.unpack_from("<IHI", b, 0x64)
+    if nova == "UVPCON":  # so a habilidade do nivel mais baixo: alvo criatura, alcance de toque, sem projetil de area
+        n, p = struct.unpack_from("<HH", b, ho + 0x1E)
+        assert p == 0 and hn > 1
+        b = b[:ho + 40] + b[fo:fo + 48 * n]
+        struct.pack_into("<HI", b, 0x68, 1, ho + 40)
+        b[ho + 0xC] = 1
+        struct.pack_into("<H", b, ho + 0xE, 1)
+        struct.pack_into("<H", b, ho + 0x26, 1)
+    if nova == "UVPDIS":
+        certos = 0
+        for o in range(fo, len(b), 48):
+            if struct.unpack_from("<H", b, o)[0] == 58:
+                alto = struct.unpack_from("<i", b, o + 8)[0] & ~0xFFFF
+                struct.pack_into("<ii", b, o + 4, 8, alto | 2)
+                certos += 1
+        assert certos, "Dissipar Magia sem o efeito 58"
+    return bytes(b)
+
+
+def do_natural(nome):
+    """{nome do arquivo: bytes}: saca (entrega a arma e o botao de recolher), recolhe (tira a arma e devolve o botao de sacar) e a arma"""
+    cod, ataques, dados_, faces, dano, icone, *_ = NATURAL[nome]
+    def botao(eu, outro, op):
+        b = bytearray(magia([efeito(172, res=eu.encode(), timing=1), efeito(op, 1 if op == 111 else 0, res=(cod + "S").encode(), timing=4 if op == 111 else 1), efeito(171, res=outro.encode(), timing=1)]))
+        for i in range(3):
+            b[0x9A + 48 * i + 2] = 1  # quem lanca
+        b[0x3A:0x42] = b[0x76:0x7E] = icone.lower().encode().ljust(8, b"\0")
+        struct.pack_into("<H", b, 0x72 + 0x26, 1)
+        return bytes(b)
+    i = bytearray(0x72)
+    i[:8] = b"ITM V1  "
+    struct.pack_into("<iiIH", i, 8, -1, -1, 0, 0)
+    struct.pack_into("<IH", i, 0x18, 0x010000E8, 28)
+    i[0x22:0x24] = b"H6"
+    struct.pack_into("<ii", i, 0x50, -1, -1)
+    struct.pack_into("<IHIHH", i, 0x64, 0x72, 1, 0x72 + 56, 0, 1)
+    h = bytearray(56)
+    h[0], h[2], h[4:12], h[0xC] = 1, 1, b"ISHAPE05", 1
+    struct.pack_into("<HHHHHHhHHHHHIHHH", h, 0xE, 1, 0, 3, 0, faces, dados_, 0, dano, 0, 1, 0, 1, 1, 1, 0x32, 0x32)
+    fixo = bytearray(efeito(1, ataques, 1, timing=2))
+    return {f"{cod}S.spl": botao(cod + "S", cod + "R", 111), f"{cod}R.spl": botao(cod + "R", cod + "S", 112), f"{cod}S.itm": bytes(i + h + fixo)}
+
+
+def icone_da_cabecada(graus):
+    """o botao da cabecada: a cabeca do minotauro em bronze sobre o fundo escuro dos icones do jogo; aceso e apertado"""
+    import cabecas
+    import gerar_corpos as c
+    d = cabecas.desenho("minotauro figura", 0, 8.2, camera=.16)
+    cx, cy = 15, 19
+    quadros = []
+    for fundo in (0, 1):
+        m = np.full((30, 30), 2, np.uint8)
+        m[0, :] = m[:, 0] = 200 if not fundo else 201
+        m[-1, :] = m[:, -1] = 201 if not fundo else 200
+        for (x, y), v in d.items():
+            if 1 <= cy + y < 29 and 1 <= cx + x < 29:
+                m[cy + y, cx + x] = v
+        quadros.append((m, 0, 0))
+    pal = bytearray(1024)
+    pal[0:4] = bytes((0, 255, 0, 0))
+    pal[8:12] = bytes((14, 18, 26, 0))
+    pal[800:804], pal[804:808] = bytes((70, 120, 160, 0)), bytes((24, 40, 58, 0))
+    for parte, cor in ((cabecas.METAL, (235, 225, 200)), (cabecas.PELE, (190, 130, 70)), (cabecas.CABELO, (120, 74, 36))):
+        for k in range(12):
+            r, gr, b = (int(z * (1.12 - k * .078)) for z in cor)
+            pal[4 * (4 + 12 * parte + k):4 * (4 + 12 * parte + k) + 4] = bytes((min(255, b), min(255, gr), min(255, r), 0))
+    return g.aperta(c.grava_bam(quadros, [[0], [1]], bytes(pal)))
+
+
 def bonito(c):
     return "/".join(ACENTO.get(x, x) for x in c.split("/"))
 
@@ -144,11 +257,17 @@ def descricao(nome, r):
     if nome == "ogro mago":
         t += ["- Poderes: Forma Gasosa (nível 1); Invisibilidade à vontade e Encantar Pessoa (nível 2); Dormir e regenerar 1 ponto de vida por rodada (nível 3); Escuridão à vontade (nível 4); Cone de Frio, 8d8 (nível 5). Os demais, uma vez por dia.",
               "- Precisa do dobro da experiência para subir de nível.", "- Só tendências leais."]
+    if nome == "pixie":
+        t += ["- Poderes, uma vez por dia cada: Invisibilidade, Conhecer Tendência, Confusão pelo toque em uma criatura e Dissipar Magia como um mago de 8º nível.", "- Precisa do dobro da experiência para subir de nível."]
+    if nome == "homem-lagarto":
+        t.append("- Garras e cauda, à vontade: três ataques por rodada de 1d4 no lugar da arma da mão.")
+    if nome == "minotauro":
+        t += ["- Cabeçada, à vontade: um ataque por rodada de 2d6 no lugar da arma da mão.", "- Imune a Labirinto.", "- +3 na moral."]
     if r["ladrao"] and (l := ", ".join(f"{sinal(v)}% {n}" for v, n in zip(r["ladrao"], NOME_LADRAO) if v)):
         t.append(f"- Como ladrão: {l}.")
     if grande(r):
         t.append("- Tamanho grande: -1 no ataque e na classe de armadura, e sofre o dano que as armas causam em criaturas grandes.")
-    t += ["- Classes: " + ", ".join(bonito(c) for c in [*r["niveis"], *(m for m in r["multi"] if m not in SEM_MOTOR)]) + ".", "", "Fonte: The Complete Book of Humanoids."]
+    t += ["- Classes: " + ", ".join(bonito(c) for c in [*r["niveis"], *(m for m in r["multi"] if m not in SEM_MOTOR)]) + ".", "", "Fonte: The Complete Book of Humanoids" + (" e Player's Option: Skills & Powers." if nome in ("pixie", *NATURAL) else ".")]
     return "\n".join(t)
 
 
@@ -194,6 +313,10 @@ def magias(f, racas, estado):
     for n, ps in PODERES.items():
         for nova, velha, vontade in ps:
             out[nova] = inata(f.k.pega(velha, SPL), nova, velha, vontade)
+    out["UVOGAS"] = da_nevoa(out["UVOGAS"])
+    for nova, velha, vontade in NATOS["pixie"]:
+        out[nova] = da_pixie(nova, inata(f.k.pega(velha, SPL), nova, velha, vontade))
+    for n, ps in PODERES.items():
         if n > 1:
             out[f"UVOGM{n}"] = magia([efeito(328, 0, estado[f"UV_OGRO{n}"], especial=1)] + ([efeito(98, 6, 3)] if n == 3 else []) + [efeito(171, res=m.encode()) for m, _, _ in ps])
     return out
@@ -220,11 +343,23 @@ def montar(jogo, mod=g.MOD):
     for n, b in magias(f, racas, estado).items():
         assert not f.tem(n, SPL), f"{n} ja existe no jogo"
         (d / "spl" / f"{n}.spl").write_bytes(b)
+    (d / "natural").mkdir()
+    for nome in NATURAL:
+        for n, b in do_natural(nome).items():
+            assert not f.tem(n[:-4], SPL if n.endswith("spl") else 0x3ED), f"{n} ja existe no jogo"
+            (d / "natural" / n).write_bytes(b)
+    (d / "natural" / "UVTCABB.bam").write_bytes(icone_da_cabecada(None))
     (d / "M_UVRACD.lua").write_text(lua(racas, g.degrades(f)), encoding="utf-8")
     (d / "roteiro.baf").write_text(roteiro(estado))
     t = "// gerado por ferramentas/gerar_racas.py\n"
     for nome, (sigla, num, chave, _, _) in RACAS.items():
         t += f"OUTER_SET uv_n{sigla} = RESOLVE_STR_REF(~{ROTULO.get(nome, nome.capitalize())}~)\nOUTER_SET uv_d{sigla} = RESOLVE_STR_REF(~{descricao(nome, racas[nome])}~)\n"
+    t += "COPY ~univo_aparencia/dados/raca/natural/UVTCABB.bam~ ~override~\n"
+    t += f"OUTER_SET uv_gasosa = RESOLVE_STR_REF(~{GASOSA}~)  // gravado no .tp2, depois da copia dos feiticos\n"
+    for cod, *_, saca, recolhe, texto in NATURAL.values():
+        t += f"OUTER_SET uv_t = RESOLVE_STR_REF(~{texto}~)\n"
+        for arq, rotulo in ((f"{cod}S.spl", saca), (f"{cod}R.spl", recolhe), (f"{cod}S.itm", saca)):
+            t += f"OUTER_SET uv_s = RESOLVE_STR_REF(~{rotulo}~)\nCOPY ~univo_aparencia/dados/raca/natural/{arq}~ ~override~\n  WRITE_LONG 0x08 uv_s\n  WRITE_LONG 0x0C uv_s\n  WRITE_LONG 0x50 uv_t\n  WRITE_LONG 0x54 uv_t\n"
     for num, n in novos.items():
         t += f"APPEND ~race.ids~ ~{num} {n}~\n"
     for n, e in estado.items():
@@ -249,7 +384,12 @@ def conferir(jogo):
         n = f"UVR{RACAS[nome][0]}.SPL"
         if n not in k.ov or k.ov[n].read_bytes() != magia(da_raca(nome, r)):
             falhas.append(f"{nome}: {n} falta ou difere do livro")
-    falhas += [f"falta {n}" for n in ("M_UVRACA.LUA", "M_UVRACD.LUA", "UVRSOL.SPL", "UVOCON.SPL", "UVN620.SPL") if n not in k.ov]
+    for nome in NATURAL:
+        for n, b in do_natural(nome).items():
+            tem = bytearray(k.ov[n.upper()].read_bytes()) if n.upper() in k.ov else b""
+            if len(tem) != len(b) or bytes(tem[0x10:0x50] + tem[0x58:]) != b[0x10:0x50] + b[0x58:] or struct.unpack_from("<i", tem, 8)[0] < 1:
+                falhas.append(f"{nome}: {n} falta, difere ou esta sem nome")
+    falhas += [f"falta {n}" for n in ("M_UVRACA.LUA", "M_UVRACD.LUA", "UVRSOL.SPL", "UVOCON.SPL", "UVN620.SPL", "UVPINV.SPL", "UVPTEN.SPL", "UVPCON.SPL", "UVPDIS.SPL", "UVTCABB.BAM") if n not in k.ov]
     falhas += [f"{n}: nome com mais de 8 letras, o motor nao le" for n in k.ov if n.startswith("M_UV") and len(n.split(".")[0]) > 8]
     if "M_UVRACD.LUA" in k.ov and "%" in k.ov["M_UVRACD.LUA"].read_text(encoding="utf-8"):
         falhas.append("textos das racas sem numero")
@@ -298,7 +438,7 @@ def main(argv=None):
     montar(jogo, jogo / "univo_aparencia")
     saida = g.weidu(jogo, "--force-install", "2")
     falhas = conferir(jogo)
-    print("\n".join(falhas + saida.splitlines()[-25:]) if falhas else "nove racas novas: instaladas e conferidas")
+    print("\n".join(falhas + saida.splitlines()[-25:]) if falhas else f"{len(RACAS)} racas novas: instaladas e conferidas")
     return int(bool(falhas))
 
 

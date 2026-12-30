@@ -1,0 +1,56 @@
+// proibicoes_do_original.tph - P341 (30/12/2026): quem o jogo proibe de vestir volta a nao vestir.
+// 1. A fusao dos jogos pos no lugar de nove itens do BG1 o arquivo de mesmo nome do BG2, sem as proibicoes: monge de armadura de placas, Kensai de escudo, Mestre das Feras de espada de metal.
+//    Os numeros sao os do BG1 comprado (classe em 0x1E, kit nos bytes 0x29, 0x2B, 0x2D e 0x2F). So liga proibicao, nunca apaga.
+// 2. O Kensai nao veste armadura nem escudo (texto do kit; The Complete Fighter's Handbook): vale para toda peca que da classe de armadura, tambem a Grande Unidade de Metal e a Armadura do Luto +4.
+//    Fora: a peca de uma pessoa so (efeito 319 pelo nome), a roupa que nao protege a pedra ioun, que o BG2 deixa,
+//    e o traje que guerreiro nenhum veste (0x800): o Kensai que vira mago segue com ele, como no original.
+// Confere: proibicoes_perdidas.py ORIGINAL SAGA --corpo. Teste: test_proibicoes_do_original.py
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_volta BEGIN // arquivo => classe, bytes de kit
+  ichan01 => ~0x604c0000 0x30 0x03 0x80 0x04~
+  ichan04 => ~0x604c0040 0x30 0x03 0x80 0x04~
+  ileat04 => ~0x20040000 0x30 0x00 0x00 0x04~
+  iplat01 => ~0x604c0040 0x70 0x03 0x80 0x04~
+  ishld02 => ~0x604c0040 0x00 0x00 0x00 0x04~
+  ishld03 => ~0x604c0040 0x00 0x00 0x00 0x04~
+  halbrd01 => ~0x604cd780 0x00 0x02 0x00 0x00~
+  sw1h15 => ~0x0004c780 0x00 0x02 0x00 0x00~
+  sw1h16 => ~0x0004c78a 0x00 0x02 0x00 0x00~
+END
+ACTION_PHP_EACH uv_volta AS uv_i => uv_v BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_i%.itm~ BEGIN
+    COPY_EXISTING ~%uv_i%.itm~ ~override~
+      PATCH_IF SOURCE_SIZE < 0x72 BEGIN PATCH_FAIL ~proibicoes_do_original: %uv_i%.itm vazio~ END
+      INNER_PATCH_SAVE uv_x ~%uv_v%~ BEGIN
+        REPLACE_EVALUATE ~^\([^ ]+\) \([^ ]+\) \([^ ]+\) \([^ ]+\) \([^ ]+\)$~ BEGIN
+          uv_c = MATCH1  uv_k1 = MATCH2  uv_k2 = MATCH3  uv_k3 = MATCH4  uv_k4 = MATCH5
+        END ~ok~
+      END
+      WRITE_LONG 0x1e THIS BOR uv_c
+      WRITE_BYTE 0x29 THIS BOR uv_k1
+      WRITE_BYTE 0x2b THIS BOR uv_k2
+      WRITE_BYTE 0x2d THIS BOR uv_k3
+      WRITE_BYTE 0x2f THIS BOR uv_k4
+    BUT_ONLY
+  END
+END
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_t
+    READ_LONG 0x1e uv_quem
+    PATCH_IF (uv_quem BAND 0x800) = 0 AND (uv_t = 2 OR uv_t >= 60 AND uv_t <= 68 OR uv_t = 12 OR uv_t = 41 OR uv_t = 47 OR uv_t = 49 OR uv_t = 53) BEGIN
+      READ_LONG 0x6a uv_o  READ_SHORT 0x6e uv_p  READ_SHORT 0x70 uv_n
+      uv_ca = 0  uv_dono = 0
+      FOR (uv_j = uv_p; uv_j < uv_p + uv_n; ++uv_j) BEGIN
+        uv_e = uv_o + 0x30 * uv_j
+        PATCH_IF uv_e + 0x30 <= SOURCE_SIZE BEGIN
+          READ_SHORT uv_e uv_op
+          READ_LONG (uv_e + 8) uv_q
+          PATCH_IF uv_op = 0 BEGIN uv_ca = 1 END
+          PATCH_IF uv_op = 319 AND (uv_q = 10 OR uv_q = 11) BEGIN uv_dono = 1 END
+        END
+      END
+      PATCH_IF uv_ca AND !uv_dono BEGIN WRITE_BYTE 0x2f THIS BOR 4 END
+    END
+  END
+BUT_ONLY

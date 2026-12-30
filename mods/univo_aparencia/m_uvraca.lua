@@ -1,4 +1,4 @@
--- P111, P112: as nove racas novas na criacao. A lista (uvRacasNovas) vem do M_UVRACD.lua, com os numeros do livro.
+-- P111, P112, P318: as doze racas novas na criacao. A lista (uvRacasNovas) vem do M_UVRACD.lua, com os numeros do livro.
 -- Para o motor elas sao humanas ate a pessoa chegar ao jogo; ai a fila do m_uvapar.lua entrega a raca, os atributos e os poderes.
 local SIGLA = { 'FOR', 'DES', 'CON', 'INT', 'SAB', 'CAR' }
 local LADRAO = { [4] = true, [9] = true, [10] = true, [13] = true, [15] = true }

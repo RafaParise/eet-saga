@@ -331,7 +331,8 @@ def fechar(b, raca=None, altura=None):
     leva_g *= 1 + x["leva"] / (4.5 + mais + 2)  # pontos a mais que cada golpe do inimigo da altura tira (ficha de espada longa, +2 de Forca)
     leva_m = (1 - min(r["rm"] + x["resistencia"], 100) / 100) * (1 - (21 - min(max(r["prot"] - x["salvamento"], 2), 20)) / 20 / 2)
     return {"kit": r["kit"], "classe": r["classe"], "nivel": nivel, "dano": dano + b["animal"] + at["solto"], "vida": (r["vida"] + x["vida1"] + x["vida"] * min(nivel, 9)) / (.75 * leva_g + .25 * leva_m), "golpes": 0 if dia and dia[0] > golpe else r["apr"],
-            "por_golpe": por_golpe, "acerto": chance, "cancoes": b["cancoes"], "inimigo": inimigo, "ca": ca}
+            "por_golpe": por_golpe, "acerto": chance, "cancoes": b["cancoes"], "inimigo": inimigo, "ca": ca, "pv": r["vida"] + x["vida1"] + x["vida"] * min(nivel, 9),
+            "leva_g": leva_g, "leva_m": leva_m, "rm": min(r["rm"] + x["resistencia"], 100)}
 
 
 def medir(j, quem, nivel, cenario=(1, 4)):

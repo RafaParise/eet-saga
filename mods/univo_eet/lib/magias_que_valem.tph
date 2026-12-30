@@ -1151,3 +1151,56 @@ ACTION_IF NOT uv_feita12 BEGIN
     STRING_SET_EVALUATE uv_ref12 ~%uv_novo%~
   END
 END
+
+// 13. Furia Virtuosa dos Fieis. Spells and Magic, p. 175: "Allies who share the same faith (not just alignment) of the caster ... +2 bonus to saving throws and attack and damage rolls".
+//   O texto prometia o dano e o arquivo nao dava a ninguem. O jogo ja e mais generoso que o livro: da o ataque a mais e o +2 a quem so tem o mesmo alinhamento. Com o dano tambem para esses, ela virava
+//     a unica magia obrigatoria da equipe (sem ela, 85% a 94% no nivel 20; equipe_de_magias.py, 30/12/2026), contra a lei do equilibrio (P341).
+//   Entao o dano vai a quem o jogo sabe que partilha a fe: o proprio sacerdote, se for da equipe (326 em quem lanca, condicao 102, EA = 2, como a Detectar o Mal). O texto passa a dizer isso. O inimigo nao muda.
+OUTER_SET uv_feita13 = 0
+COPY_EXISTING ~sppr518.spl~ ~override~
+  SET uv_feita13 = INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvfuria~) >= 0
+BUT_ONLY
+ACTION_IF NOT uv_feita13 BEGIN
+  COPY_EXISTING ~sppr518a.spl~ ~override/uvfuria.spl~
+    // em cada nivel ficam dois: o 321 dela mesma e o 54 (+2 no acerto), que vira 73 (+2 no dano) com o mesmo prazo
+    READ_LONG 0x64 uv_h
+    READ_LONG 0x6a uv_f
+    READ_SHORT 0x68 uv_n
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_SHORT (uv_h + 40 * uv_i + 0x1e) uv_q
+      READ_SHORT (uv_h + 40 * uv_i + 0x20) uv_p
+      SET uv_k = 0
+      FOR (uv_e = 0; uv_e < uv_q; ++uv_e) BEGIN
+        SET uv_o = uv_f + 48 * (uv_p + uv_e)
+        READ_SHORT uv_o uv_op
+        READ_ASCII (uv_o + 0x14) uv_r (8) NULL
+        PATCH_IF uv_op = 54 && SLONG_AT (uv_o + 4) = 2 BEGIN
+          WRITE_SHORT uv_o 73
+          SET uv_k += 1
+        END ELSE PATCH_IF uv_op = 321 && ~%uv_r%~ STRING_EQUAL_CASE ~SPPR518A~ BEGIN
+          WRITE_ASCII (uv_o + 0x14) ~UVFURIA~ #8
+          SET uv_k += 10
+        END ELSE BEGIN
+          WRITE_SHORT uv_o 999
+        END
+      END
+      PATCH_IF uv_k != 11 BEGIN PATCH_FAIL ~2290: a sppr518a mudou (forma %uv_i%)~ END
+    END
+    LPF DELETE_EFFECT INT_VAR match_opcode = 999 END
+  COPY_EXISTING ~sppr518.spl~ ~override~
+    PATCH_IF SHORT_AT 0x68 != 1 BEGIN PATCH_FAIL ~2290: a sppr518 mudou~ END
+    READ_SLONG 0x50 uv_ref13
+    LPF CLONE_EFFECT INT_VAR match_opcode = 146 target = 1 opcode = 326 parameter1 = 2 parameter2 = 102 STR_VAR match_resource = ~SPPR518A~ insert = ~last~ resource = ~UVFURIA~ END
+    PATCH_IF INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvfuria~) < 0 BEGIN PATCH_FAIL ~2290: a sppr518 nao lanca a sppr518a~ END
+  BUT_ONLY
+  ACTION_GET_STRREF uv_ref13 uv_texto
+  OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+    PATCH_FOR_EACH uv_frase IN ~jogadas de ataque, dano e de Salvamento~ ~imunidade a encantamento e imobilização\.~ BEGIN
+      COUNT_REGEXP_INSTANCES ~%uv_frase%~ uv_t
+      PATCH_IF uv_t != 1 BEGIN PATCH_FAIL ~2290: o texto da sppr518 mudou: %uv_frase%~ END
+    END
+    REPLACE_TEXTUALLY ~jogadas de ataque, dano e de Salvamento~ ~jogadas de ataque e de Salvamento~
+    REPLACE_TEXTUALLY ~imunidade a encantamento e imobilização\.~ ~imunidade a encantamento e imobilização. O próprio sacerdote ganha também um bônus de +2 no dano.~
+  END
+  STRING_SET_EVALUATE uv_ref13 ~%uv_novo%~
+END

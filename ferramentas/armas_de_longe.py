@@ -45,7 +45,8 @@ LIVRO1 = {"besta pesada": -.5}
 ARCO_MEIO = (0, .5, 1)
 NORMAL = {"arco longo": 2, "arco curto": 2, "faca": 2, "dardo": 3}  # ataques da arma comum; o resto, 1
 EXPLODE = {"arow06"}
-VIGIA = {"UVFLVD": (3, 0), "UVFLVQ": (4, 0), "UVFLVF": (0, .5)}  # componente 2280: ate quanto a Forca soma ao dano, e o meio ataque da funda com 2 pontos
+VIGIA = {"UVFLVD": (3, 0), "UVFLVQ": (4, 0), "UVFLVF": (0, .5)}
+SOMA = {"UVF3V": 2, "UVF3W": 4}  # componente 2600: a Forca mais uma vez no arremesso, ate tanto  # componente 2280: ate quanto a Forca soma ao dano, e o meio ataque da funda com 2 pontos
 TREINO = {"UVARCP": 1.5, "UVARCT": 2.5}  # componente 2270: de quanto o arco parte para as classes guerreiras (a ficha daqui e guerreiro)
 
 
@@ -75,7 +76,7 @@ def ler(d):
         return None
     flags, cat = struct.unpack_from("<IH", d, 0x18)
     enc, o, n, oe, ini, q = struct.unpack_from("<IIHIHH", d, 0x60)
-    x = {"cat": cat, "pericia": d[0x31], "enc": enc, "larga": bool(flags & 4), "magica": bool(flags & 0x40) or enc > 0, "base": None, "mais": 0, "treinado": False, "limite": None, "meio": 0, "hit": 0, "dano": 0, "tiros": []}
+    x = {"cat": cat, "pericia": d[0x31], "enc": enc, "larga": bool(flags & 4), "magica": bool(flags & 0x40) or enc > 0, "base": None, "mais": 0, "treinado": False, "limite": None, "soma": 0, "meio": 0, "hit": 0, "dano": 0, "tiros": []}
     for i in range(ini, ini + q):  # o que vale so de estar na mao
         p = oe + 0x30 * i
         op, = struct.unpack_from("<H", d, p)
@@ -86,6 +87,8 @@ def ler(d):
             x["base"], x["treinado"] = v, True
         elif op == 272 and (v := VIGIA.get(res(d[p + 0x14:p + 0x1C]).upper())):
             x["limite"], x["meio"] = max(x["limite"] or 0, v[0]), x["meio"] or v[1]
+        elif op == 272 and (v := SOMA.get(res(d[p + 0x14:p + 0x1C]).upper())):
+            x["soma"] = v
         elif op == 1 and p2 == 0:
             x["mais"] += ATAQUES.get(p1, 0) if p1 >= 0 else -ATAQUES.get(-p1, 0)
         elif op in (54, 278, 284) and p2 == 0:
@@ -159,6 +162,8 @@ def por_rodada(arma, tiro, muni, nivel, pontos, tabs, ca, rs, regra=frozenset(),
         forte = min(forca[1], COMPOSTO)
     if arma["limite"]:
         forte = min(forca[1], arma["limite"])
+    if f & 5:
+        forte += min(forca[1], arma["soma"])
     dano += forte
     extra = fonte["extra"] + (tiro["extra"] if muni else 0)
     tac0 = 21 - nivel - hit

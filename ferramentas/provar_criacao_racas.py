@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """provar_criacao_racas.py - P112, numa COPIA: cria cada raca nova CLICANDO, em qualquer classe do livro e nos dois sexos, e confere o save contra docs/racas-jogaveis.json.
 
-Sem --todas roda a AMOSTRA: as nove racas em mulher e as onze classes, pelo menos uma vez cada. Ate 3 jogos juntos. Saida 0 = tudo certo.
+Sem --todas roda a AMOSTRA: as doze racas em mulher e as doze classes, pelo menos uma vez cada. Ate 3 jogos juntos. Saida 0 = tudo certo.
 Uso: python3 ferramentas/provar_criacao_racas.py COPIA PASTA [--todas] [--so "orc:clerigo:f" ...] [--so-comparar] [--juntas 3]
      ... --equipe SAVE_NOVO     junta ate cinco das criadas em PASTA num save (para provar_passagem.py --equipe SAVE_NOVO: cinco racas novas na mesma equipe, do BG1 ao BG2)
      ... --na-saga DESTINO      depois da passagem: cada uma dessas pessoas, em cada parada, ainda igual ao livro
@@ -22,11 +22,12 @@ import provar_volta as v  # noqa: E402
 import ver_ficha_raca as ver  # noqa: E402
 
 FOTOS = Path.home() / "Jogos/_fotos-provas"
-LETRA = {"guerreiro": "g", "clerigo": "c", "ladrao": "l", "mago": "m", "xama": "x"}
-SIMPLES = ("guerreiro", "clerigo", "mago", "ladrao", "xama")  # a ordem da tela; as multiclasses vem depois, pelo numero
+LETRA = {"guerreiro": "g", "clerigo": "c", "ladrao": "l", "mago": "m", "xama": "x", "patrulheiro": "p"}
+SIMPLES = ("guerreiro", "patrulheiro", "clerigo", "mago", "ladrao", "xama")  # a ordem da tela; as multiclasses vem depois, pelo numero
 LINHA = {n: i for i, n in enumerate(gr.RACAS, 8)}  # as sete do jogo primeiro
 AMOSTRA = ["orc:clerigo:f", "goblin:guerreiro/clerigo:f", "hobgoblin:ladrao:f", "kobold:clerigo/ladrao:f", "gnoll:xama:f", "bugbear:guerreiro/ladrao:f", "meio-ogro:guerreiro/clerigo:f",
-           "ogro:xama:f", "ogro mago:mago:f", "ogro mago:guerreiro/mago:m", "ogro mago:mago/ladrao:m", "ogro mago:guerreiro/mago/ladrao:f", "goblin:guerreiro:f"]
+           "ogro:xama:f", "ogro mago:mago:f", "ogro mago:guerreiro/mago:m", "ogro mago:mago/ladrao:m", "ogro mago:guerreiro/mago/ladrao:f", "goblin:guerreiro:f",
+           "pixie:ladrao:f", "pixie:guerreiro/ladrao:m", "homem-lagarto:xama:f", "homem-lagarto:guerreiro:m", "minotauro:patrulheiro:f", "minotauro:guerreiro/mago:m", "minotauro:mago:f"]
 
 
 def classes(raca):
@@ -57,7 +58,7 @@ def conferir(caso, b):
     fora = [f"{n} {a}" for n, a, lo, hi in zip(("FOR", "DES", "CON", "INT", "SAB", "CAR"), x["atributos"], r["min"], r["max"], strict=True) if not lo <= a <= hi]
     exige("atributos fora da faixa", fora, [])
     exige("CA natural", [e[1:3] for e in x["efeitos"] if e[0] == 0], [(r["ca"], 16)] if r["ca"] < 10 else [])
-    exige("poderes", sorted(x["prontas"]), sorted(m for n, ps in gr.PODERES.items() if n <= 1 for m, _, _ in ps) if raca == "ogro mago" else [])
+    exige("poderes", sorted(x["prontas"]), gr.natos(raca))
     if gr.CLASSES[classe] in gr.COM_LADRAO:
         tem = {e[0] for e in x["efeitos"]}
         exige("ajuste de ladrao sem efeito", [n for n, op, a in zip(gr.NOME_LADRAO, gr.LADRAO, r["ladrao"], strict=False) if a and op not in tem], [])
@@ -136,7 +137,7 @@ def main(argv=None):
         gam = v.gam_de(a.equipe)
         gam.write_bytes(juntar(gam.read_bytes(), gente))
         print(*(c for c, _ in gente), sep="\n")
-        return int(len(gente) < 5)
+        return int(len(gente) < min(5, len({c.split(":")[0] for c in casos})))  # uma pessoa de cada raca pedida
     if a.na_saga:
         ruim = na_saga(a.na_saga, casos)
         print(*ruim or [f"{len(casos)} pessoas de raca nova iguais ao livro em todas as paradas"], sep="\n")

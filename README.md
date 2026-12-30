@@ -16,8 +16,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 141 | 50,5% |
 | 🧪 Provado em cópia | 25 | 8,9% |
-| 🔨 Em andamento | 105 | 37,6% |
-| 📋 Na fila | 5 | 1,7% |
+| 🔨 Em andamento | 106 | 37,9% |
+| 📋 Na fila | 4 | 1,4% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -155,7 +155,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Novas raças jogáveis** | Orc, goblin, hobgoblin, kobold, gnoll, ogro e parecidas são só inimigos | Escolhíveis, com ajustes, limites e poderes do *Complete Book of Humanoids* (AD&D 2ª edição) | 2 | P111 ✅ P112 ✅ P143 ✅ |
 | **Corpos próprios** | O gnomo usa o corpo do anão; as raças novas têm modelos pobres | Em trabalho: gnomo distinto, modelos refeitos, versões femininas e lobisomens | em trabalho | P119 ✅ P134 ✅ P144 ✅ |
 | **Raças pelos livros** | Traços do livro que o jogo não aplicava | A escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto | 1350 | P191 🔨 |
-| **Um membro de equipe que não existe no jogo** | | Uma fada, por exemplo, com os poderes dela prontos para atribuir | na fila | P318 📋 |
+| **Um membro de equipe que não existe no jogo** | | Uma fada, por exemplo, com os poderes dela prontos para atribuir | na fila | P318 🔨 |
 | **O mundo reage à raça** | Um drow ou um meio-orc é tratado como qualquer um | Comentários conforme a raça de quem fala, sem nunca tirar missão, registro ou informação | na fila | P301 🧪 P305 🧪 |
 
 ## Classes, kits e progressão
@@ -465,6 +465,7 @@ Ainda sem lugar nas seções acima.
 
 - P358 ✅ Liberar espaço no disco do PC, começando pelas cópias de prova velhas da EET
 - P359 📋 Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear
+- Componente aparencia:4: Retratos das racas novas
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
 - Componente 2400: O que apressa o lançamento de feitiços soma só até o limite do livro
@@ -482,6 +483,11 @@ Ainda sem lugar nas seções acima.
 - Componente 2520: Quem sorteia o que vai dizer conta primeiro o que vai para o diário
 - Componente 2530: Cada pessoa diz cada fala sorteada uma vez, e termina numa frase final; loja e missão continuam abertas
 - Componente 2540: Raças grandes pagam pelo tamanho: ogro, meio-ogro, ogro mago, gnoll e bugbear com -1 no ataque e na armadura
+- Componente 2550: Má reputação dá desconto nas lojas, como a boa: 5% por ponto abaixo de 8, até 35%
+- Componente 2560: Kensai sem armadura nem escudo, e as proibições de classe que nove itens do Baldur's Gate 1 perderam na fusão
+- Componente 2570: Encontros do descanso e das masmorras sorteados entre os moradores do lugar, com magos e clérigos, em número à altura da equipe
+- Componente 2580: Golpe com arma de duas mãos soma uma vez e meia a Força no dano
+- Componente 2600: Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite
 
 # Por dentro do projeto
 
@@ -496,9 +502,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 359 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 205 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 211 componentes, um a um |
 
-Em números: 806 programas em Python e 3177 testes automáticos.
+Em números: 818 programas em Python e 3289 testes automáticos.
 
 ## Como o trabalho é conferido
 

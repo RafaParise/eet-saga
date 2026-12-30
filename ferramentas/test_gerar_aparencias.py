@@ -50,7 +50,7 @@ def test_bam_da_cor_abre_igual_ao_que_entrou():
 
 def test_numero_de_cada_corpo_e_so_dele():
     corpos = [g.numero(r, s, c) for r in range(len(g.RACAS)) for s in (0, 1) for c in range(len(g.CLASSES))]
-    mantos = [0x6220 + 0x10 * r + 4 * s + n for r in range(6) for s in (0, 1) for n in range(3)] + [0x62E0 + 4 * s + n for s in (0, 1) for n in range(3)]
+    mantos = [0x6220 + 0x10 * r + 4 * s + n for r in range(6) for s in (0, 1) for n in range(3)] + [b + 4 * s + n for _, b in g.MANTO_NOVO.values() for s in (0, 1) for n in range(3)]
     todos = corpos + mantos + list(g.BG1.values())
     assert len(set(todos)) == len(todos)
 
@@ -59,7 +59,7 @@ def test_numeros_do_gerador_de_corpos_sao_os_da_lista():
     import gerar_corpos as c
     for r, (ele, ela) in enumerate(g.RACAS[6:], 6):
         assert [c.NOVAS[ele], c.NOVAS[ela]] == [g.numero(r, s, 0) & 0xFF for s in (0, 1)]
-        assert set(c.SO[ele]) == set(c.SO[ela]) and ("W" not in c.SO[ele] or r == 14)
+        assert set(c.SO[ele]) == set(c.SO[ela]) and ("W" not in c.SO[ele] or r in g.MANTO_NOVO)
 
 
 def test_flecha_do_corpo_que_a_propria_montagem_poe(monkeypatch):

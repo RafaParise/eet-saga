@@ -158,3 +158,15 @@ class Provas(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_o_2600_soma_a_forca_de_novo_ate_o_limite():
+    """machado (ate 2) e lanca (ate 4) com Forca 22 (+10): +2 e +4 por golpe certo, e nada no dardo"""
+    import armas_de_longe as a
+    assert a.SOMA == {"UVF3V": 2, "UVF3W": 4}
+    tabs = {"wspecial": {"2": {"HIT": "0", "DAMAGE": "0"}}, "wspatck": {"2": {"10": "0"}}}
+    tiro = {"hit": 90, "bonus": 0, "dado": 5, "cheio": 9, "tipo": "-", "extra": 0, "forca": 1}
+    arma = {"cat": 0, "tipo": "machado", "base": 1, "mais": 0, "treinado": False, "limite": None, "soma": 0, "meio": 0, "hit": 0, "dano": 0}
+    quanto = lambda soma: a.por_rodada(arma | {"soma": soma}, tiro, None, 10, 2, tabs, 10, {}, forca=(4, 10))  # noqa: E731
+    um = quanto(0) / 15
+    assert abs(quanto(2) - 17 * um) < 1e-6 and abs(quanto(4) - 19 * um) < 1e-6

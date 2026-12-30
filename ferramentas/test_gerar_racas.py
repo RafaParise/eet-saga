@@ -28,7 +28,7 @@ def test_cada_raca_leva_os_numeros_do_livro():
 
 
 def test_numeros_e_siglas_sem_repeticao_e_corpo_existente():
-    assert len({x[1] for x in r.RACAS.values()}) == len({x[0] for x in r.RACAS.values()}) == 9
+    assert len({x[1] for x in r.RACAS.values()}) == len({x[0] for x in r.RACAS.values()}) == 12
     assert set(r.RACAS) == set(RACAS) == {x[0] for x in g.RACAS[6:]}
 
 
@@ -88,8 +88,8 @@ def lua(prova):
 CORPO = {x[0]: i for i, x in enumerate(g.RACAS)}
 
 
-def test_lista_ganha_nove_linhas_uma_vez_so():
-    assert lua("getRaceSubraceTitle(0) getRaceSubraceTitle(0) print(#chargen.races, chargen.races[8].id, chargen.races[16].uv.magia)") == ["16\t1\tUVROGM"]
+def test_lista_ganha_doze_linhas_uma_vez_so():
+    assert lua("getRaceSubraceTitle(0) getRaceSubraceTitle(0) print(#chargen.races, chargen.races[8].id, chargen.races[16].uv.magia)") == ["19\t1\tUVROGM"]
 
 
 def test_classes_do_ogro_e_volta_ao_humano():
@@ -117,3 +117,42 @@ def test_ladrao_leva_a_tabela_dele_e_a_classe_dupla_nao_conta():
 def test_resumo_mostra_a_raca_verdadeira():
     s = lua(f"escolhe({CORPO['orc']}) rola(17, 10, 10, 10, 10, 10) abilityOrGeneralHelp() print(uvRacaInfo('Nome\\nHumano(a)\\nGuerreiro'))")
     assert s[:3] == ["Nome", "T9000", "Guerreiro"] and "FOR 17 -> 18 (de 6 a 18)" in s and "CAR 10 -> 8 (de 3 a 12)" in s
+
+
+def test_minotauro_patrulheiro_forca_20_e_imune_a_labirinto():
+    s = lua(f"escolhe({CORPO['minotauro']}) rola('18/76', 15, 18, 10, 9, 9) abilityOrGeneralHelp() classOrGeneralHelp() print(ids(chargen.class)) currentChargenClass = 1 print(table.concat(uvRacaAcoes(), ' '))")
+    assert s[0] == "1 2 4 7 9 12" and all(x in s[1] for x in ("UVRMIN", "UVN120", "UVN214", "UVN320", "UVN507", "UVN607"))
+    e = efeitos(r.magia(r.da_raca("minotauro", RACAS["minotauro"])))
+    assert {(101, 0, 213, 0), (23, 3, 0, 0), (63, 0, 0, 0), (18, 6, 0, 0)} <= set(e)
+
+
+def test_ataque_natural_saca_recolhe_e_nao_acumula():
+    """cada botao gasta a si mesmo e devolve o outro; a arma FIXA o numero de ataques (modo 1), nao soma ao do guerreiro"""
+    for nome, (cod, ataques, dados_, faces, *_) in r.NATURAL.items():
+        x = r.do_natural(nome)
+        nomes = lambda b: [b[0x9A + 48 * i + 0x14:0x9A + 48 * i + 0x1C].rstrip(b"\0").decode() for i in range(3)]  # noqa: E731
+        assert [e[0] for e in efeitos(x[f"{cod}S.spl"])] == [172, 111, 171] and nomes(x[f"{cod}S.spl"]) == [cod + "S", cod + "S", cod + "R"]
+        assert [e[0] for e in efeitos(x[f"{cod}R.spl"])] == [172, 112, 171] and nomes(x[f"{cod}R.spl"]) == [cod + "R", cod + "S", cod + "S"]
+        i = x[f"{cod}S.itm"]
+        assert struct.unpack_from("<HH", i, 0x72 + 0x16) == (faces, dados_) and struct.unpack_from("<H2xii", i, 0x72 + 56) == (1, ataques, 1) and len(i) == 0x72 + 56 + 48
+        assert all(struct.unpack_from("<H", x[n], 0x1C)[0] == 4 and struct.unpack_from("<I", x[n], 0x34)[0] == 1 for n in x if n.endswith("spl"))  # a regra do botao (P317)
+        assert len(cod) == 6 and r.natos(nome) == [cod + "S"]
+
+
+def test_pixie_confunde_uma_pessoa_pelo_toque_e_dissipa_como_mago_de_oitavo():
+    um = r.magia([r.efeito(128), r.efeito(58, 0, 0x20001)])
+    dois = bytearray(um[:0x72] + um[0x72:0x9A] * 2 + um[0x9A:])
+    struct.pack_into("<HI", dois, 0x68, 2, 0x72 + 80)
+    b = r.da_pixie("UVPCON", bytes(dois))
+    assert struct.unpack_from("<HI", b, 0x68) == (1, 0x9A) and b[0x72 + 0xC] == 1 and struct.unpack_from("<H", b, 0x72 + 0xE)[0] == 1 and len(b) == 0x9A + 96
+    assert [e for e in efeitos(r.da_pixie("UVPDIS", um)) if e[0] == 58] == [(58, 8, 0x20002, 0)]
+    assert len(r.natos("pixie")) == 4
+
+
+def test_forma_gasosa_nao_cura_e_tem_texto():
+    """30/12: a copia do Dragonspear devolvia 13 pontos de vida por segundo ao ogro mago de nivel 1"""
+    b = r.magia([r.efeito(98, 13, 2, timing=0, dur=18), r.efeito(142, 0, 56, timing=0, dur=18), r.efeito(86, 100, 1, timing=0, dur=18)])
+    d = r.da_nevoa(b)
+    assert len(d) == len(b) and [e[0] for e in efeitos(d)] == [142, 142, 86]
+    tp2 = (MOD / "univo_aparencia.tp2").read_text(encoding="utf-8")
+    assert tp2.index("raca/spl~ ~override~") < tp2.index("WRITE_LONG 0x50 uv_gasosa") and "~" not in r.GASOSA

@@ -45,6 +45,11 @@ PRIMEIRO = {"sarevok": ("diarmi", "Tazok", "SEMAJ", "GALDOR")}
 # Sem segundo anel nem capa de protecao: pela regra nao somam com o anel que ja levam
 FORCA = {"sarevok": ("POTN04", "POTN05")}
 EQUIPE = {"sarevok": ({ELMO: "HELM07", CINTO: "BELT04", ESCUDO: "SHLD06"}, {LUVAS: "BRAC10"}, {LUVAS: "BRAC09"}, {}, {}, {})}
+# 30/12, tres derrotas: o Dissipar tira a Velocidade aos 6 s e ninguem tinha outra (o BG1 da 19 em baus e vende mais); 55 a 65% do dano vem do Sarevok, intocavel ate os quatro cairem,
+# e nada ficava entre ele e a equipe. Duas Velocidades a mais por pessoa que bate, e os dois circulos 3 que sobram ao clerigo viram esqueletos em vez de cura
+VELOZ = {"sarevok": 2}
+ESQUELETOS = {"sarevok": 2}
+ANIMAR = "SPPR301"
 UMA = "arma unica"
 FRACAS = ("lanca", "clava", "bastarda", "alabarda", UMA)
 ESTILO = {"duas": 111, "escudo": 112, "uma": 113}
@@ -108,6 +113,20 @@ THEN
     UseItem("{p}",Myself)
 END
 """ for p in pocoes)
+
+
+def bebe_veloz():
+    """outra Velocidade no meio da luta, quando a primeira foi dissipada (ou veio a Lentidao)"""
+    return f"""IF
+  !StateCheck(Myself,STATE_HASTED)
+  HasItem("{ANTES[0]}",Myself)
+  !GlobalTimerNotExpired("UVBEBE","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)
+    UseItem("{ANTES[0]}",Myself)
+END
+"""
 
 
 def bebe(antes=ANTES):
@@ -180,16 +199,17 @@ def alcanca_a_pe(bmp, de):
     return vistos
 
 
-def roteiro(primeiro=(), fim=(), forca=()):
-    """quem bate"""
+def roteiro(primeiro=(), fim=(), forca=(), veloz=0):
+    """quem bate. Quem esta sob Protecao contra Armas Magicas espera a vez (30/12: 11 golpes perdidos no Semaj numa luta so)"""
+    livre = lambda q: f"  !CheckSpellState({q},PROTECTION_FROM_MAGICAL_WEAPONS)\n" if q[0] == '"' else ""  # noqa: E731
     ataca = "".join(f"""IF
   See({q})
-THEN
+{livre(q)}THEN
   RESPONSE #100
     AttackReevaluate({q},30)
 END
 """ for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
-    return acabou(fim) + bebe_forca(forca) + bebe() + ataca + volta(*MEIO)
+    return acabou(fim) + bebe_forca(forca) + (bebe_veloz() + bebe(ANTES[1:]) if veloz else bebe()) + ataca + volta(*MEIO)
 
 
 def roteiro_clerigo(curas):
@@ -213,6 +233,12 @@ def curas_de(tabela, nivel):
     """{circulo: quantas} da mxsplprs.2da ({nivel: {circulo: vagas}}), fora as da preparacao"""
     gasta = [c for c, _ in PREPARO]
     return {c: max(0, int(tabela[str(nivel)][str(c)]) - gasta.count(c)) for c in CURAS}
+
+
+def com_esqueletos(curas, preparo, quantos):
+    """troca curas do circulo 3 por esqueletos chamados antes da luta: (curas, preparo)"""
+    n = min(quantos, curas[3])
+    return {**curas, 3: curas[3] - n}, [*preparo, *[ANIMAR] * n]
 
 
 def preparo_de(tabela, nivel):
@@ -274,7 +300,7 @@ def mais_forte(linhas, classes, serve):
     return max(soma, key=soma.get)
 
 
-def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo, roteiro_="UVJOGA", mais=None, forca=()):
+def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo, roteiro_="UVJOGA", mais=None, forca=(), veloz=0):
     """a ficha pronta: efeito(op, p1, p2) devolve os 264 bytes; prof = numero da pericia da arma"""
     b = bytearray(nua)
     struct.pack_into("<HH", b, 0x24, *[(vida_clerigo if classe == CLERIGO else vida)(nivel)] * 2)
@@ -285,7 +311,7 @@ def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_es
     estilo = "duas" if arma["duas"] else "uma" if sem_escudo else "escudo"
     efs = [efeito(233, pontos(classe, nivel), prof), efeito(233, 2 if classe == 2 else 1, ESTILO[estilo])]
     pocao, quantas = POCAO[momento]
-    itens = [(ELMO, "HELM01", 0), (CORPO, "PLAT04", 0), (NO_ANEL, ANEL[momento], 0), (ARMA1, arma["arq"].upper(), 0), (RAPIDO, pocao, quantas), *((RAPIDO + 1 + i, p, 1) for i, p in enumerate(ANTES))] + ([(ESCUDO, "SHLD05", 0)] if estilo == "escudo" else [])
+    itens = [(ELMO, "HELM01", 0), (CORPO, "PLAT04", 0), (NO_ANEL, ANEL[momento], 0), (ARMA1, arma["arq"].upper(), 0), (RAPIDO, pocao, quantas), *((RAPIDO + 1 + i, p, 1 + (veloz if i == 0 else 0)) for i, p in enumerate(ANTES))] + ([(ESCUDO, "SHLD05", 0)] if estilo == "escudo" else [])
     itens = [(lugar, (mais or {}).get(lugar, item), n) for lugar, item, n in itens] + [(lugar, item, 0) for lugar, item in (mais or {}).items() if lugar not in (ELMO, CORPO, ESCUDO, NO_ANEL)]
     itens += [(RAPIDO + 3 + i, p, 1) for i, p in enumerate(forca)]
     b[0x33] = 1
@@ -421,14 +447,15 @@ def main(argv=None):
                 continue
             nome = pasta(c, w, k)
             i, nc = list(CHEFES).index(c), nivel_de(niveis, CLERIGO, xp)
+            curas, preparo = com_esqueletos(curas_de(vagas_c, nc), preparo_de(vagas_c, nc), ESQUELETOS.get(c, 0))
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ()), FIM.get(c, ()), FORCA.get(c, ())))
-                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas_de(vagas_c, nc)))
-                print(f"   clerigo {nc}: curas {curas_de(vagas_c, nc)}, preparo {preparo_de(vagas_c, nc)}", flush=True)
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ()), FIM.get(c, ()), FORCA.get(c, ()), VELOZ.get(c, 0)))
+                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas))
+                print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             veste = EQUIPE.get(c, ({},) * (len(GENTE) + 1))
             fichas = [ficha(CLERIGO, nc, {"arq": MACA, "duas": False}, ler_(MACA, "itm")[0x31], momento, salva_c, False, f"UVREZA{i}", veste[0])]
-            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, FORCA.get(c, ())) for z, n, x, m in zip(GENTE, nvs, armas, veste[1:])]
-            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo_de(vagas_c, nc), 3 if c in FORCA else 2), a.destino / f"base-{nome}"
+            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, FORCA.get(c, ()), VELOZ.get(c, 0)) for z, n, x, m in zip(GENTE, nvs, armas, veste[1:])]
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, 3 if c in FORCA else 2), a.destino / f"base-{nome}"
             if a.listar:
                 continue
             t.por_base(d, bases[nome])

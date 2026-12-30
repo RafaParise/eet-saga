@@ -4,11 +4,37 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Leva 17 montando
+- Merge branch 'trab-armas-equipe'
+- P321: motivo da Capa de Shandalar (peça de missão); leitura equilibrio-de-itens em 0 na leva 16
+- P182, P333 e P337: a troca de alinhamento nasce ligada (2200) e as magias escrevem o alinhamento (2290, parte 14), com o sim do Rafael
 - Divisão do trabalho
+- P342: tabela do 2600 refeita com os limites exatos
+- P342: componente 2600, machado, martelo, lança e azagaia arremessados somam a Força mais uma vez, com limite (Baldur's Gate 3, Tavern Brawler); medidores conhecem o 2580 e o 2600
+- P313: componente 2580, golpe de duas mãos soma uma vez e meia a Força (3.5, SRD); conta dos estilos com a Força de cada altura da saga
+- P239 e P240: 2570 também nos pontos que soltavam um ou dois (55 de 238), com a experiência perto da original; leitura descanso na bateria
+- P333: fontes do livro para a régua do alinhamento e para a queda do paladino e do patrulheiro
+- P239: componente 2570, quem interrompe o descanso e sorteado entre os moradores do lugar, com mago ou clérigo (129 de 266 áreas; 10 testes); bateria final conta fala-uma-vez e equipe-de-racas
 - FALAS: o sim para apagar a _saga-futura (P358)
 - P358 pronto: 54,7 GB livres; _saga-futura apagada com o sim do Rafael
+- Perde so no preço das lojas, que o 2550 conserta)
+- Junta racas-junta (P318: pixie, homem-lagarto e minotauro) para a leva 17
+- 2290 parte 13 (P154/P336/P341): Fúria Virtuosa da ao sacerdote da equipe o +2 de dano do livro, e o texto diz de quem e; para todos ela virava obrigatoria
 - FALAS: a fala do pedido P358
 - PEDIDOS: liberar espaço no disco, com o que saiu e o que espera o Rafael
+- P341: equipe_de_magias.py, as magias do jogo na conta da equipe de seis (26 testes); nenhuma obrigatoria sobre a leva 15
+- Junta a main nos ramos das racas (fada e fada-retratos); o minotauro paga o tamanho e a prova em partida conhece o 2540
+- Merge branch 'fada' into racas-junta
+- P355: mais 135 fichas de animal com a página do livro (311 de 411), e tesouro de toca separado do que o bicho leva no corpo
+- 2560: o traje que guerreiro nenhum veste fica como estava (Kensai que vira mago)
+- P341: componente 2560, voltam as proibicoes de kit que nove itens do BG1 perderam na fusao, e o Kensai não veste armadura nem escudo
+- Merge branch 'trab-mau' into trab-armas-equipe
+- P341: conferidor das proibicoes de kit que a fusao dos jogos perdeu; medidor mais rápido e item de dono único fora
+- P341: armas, estilos e itens de vestir na conta da equipe de seis (equipe_de_itens.py), com testes
+- P318: os seis retratos das racas novas, olhados um a um, com pedido, semente, estilo e veto de cada um
+- Gerar_retratos: estilo e veto por item da lista
+- Refazer_aparencia: devolve o univo_modelos, que o WeiDU perde ao tirar o componente 3
+- P331: componente 2550, ma reputação da desconto na loja como a boa (números do Tweaks Anthology 3070); o original cobrava dez vezes o preço
 - P339: citados medidos de novo sobre a leva 15 (171 entram, 0 por decidir; so muda a divisão entre lojas)
 - 2500: o Encantar Pessoa da ninfa lança quando dado a um personagem (leitura da leva 15), com teste
 - Merge branch 'main' into trab-citados
@@ -34,18 +60,28 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Equipe_de_racas.py (P341): a raça na equipe de seis; na leva 13 o ogro e obrigatório no nível 1
 - P339: o Trono vende em três lojas; o Zefiro, em Amkethran, fica com armas e armaduras, e o hgkar01 e a Floresta do Norte (o código o dava como Amkethran)
 - Quedas da _prova-poderes fechadas, P317 provado em copia
+- P318: retratos das racas novas na lista da criacao (componente 4), falta desenhar e olhar
 - P339: nota do pedido com os números certos
 - P339: o que o Cespenar forja fica a venda (menos os dois acima da régua), gemeos viram um so, e o conferidor acusa nome repetido na própria lista
+- Refazer_aparencia: tira os quatro componentes numa chamada so do WeiDU (cada chamada remontava 144)
 - Duas quedas fechadas
 - P306, P307: componente 2530, cada fala sorteada sai uma vez so (gerador do parise-linux); entra na leva 16
 - P339: os itens citados ganham loja (170 entram, com a 2430 vai a 563), e o que fica fora tem motivo
+- Ogro mago: a Forma Gasosa não cura mais 234 pontos no nível 1 e ganhou descrição
+- P318: prova da subida de nível das racas criadas; a da saga aceita outras pessoas
+- P318: lista dos seis retratos e --so na prova das racas
 - Merge trab-tel-gestos-final: gestos dos oficios provados em partida, furto na virtude
 - Foto_jogo espera o BALDUR.SAV
 - P352 a P355, P333: gestos dos oficios provados em partida nos três corpos, e o furto volta a contar na virtude
 - Leituras da leva 14: sete itens novos no 2420, anel e Carsomyr de rascunho fora da loja, pergaminho de Liberdade com a figura na mão, conferidores que não sabiam do 2430 e do 2500
+- P318: pixie, homem-lagarto e minotauro na criacao: dados, poderes, ataque natural, mantos e provas (falta instalar e jogar)
+- Merge branch 'main' into fada
+- P318: a antena da pixie nasce fora do cabelo; teste verde
+- P318: figura do inventário da pixie, do lagarto e do minotauro; tabelas e números 0xD2 a 0xD7
 - Docs/SO-UMA-CLASSE.md
 - P339: saem 17 itens repetidos, entram 9 unicos que so estavam em bolsa; o conferidor barra os dois casos
 - Merge branch 'trab-tel-provas'
+- P318: asas da pixie finas e presas nas costas; pescoco do lagarto e do minotauro sem vão
 - 2190: Canto de guerra do escaldo com os números do 3.5, e Ataque furtivo da 5a edição nos cinco ladrões (P341, P320, P324)
 - P304/P317: Passo Ligeiro 1/dia no lugar do passo permanente, que o motor não cumpre; poder de mago, de sacerdote ou de nível 0 passa a sair do botão de habilidades
 - Equipe_de_seis.py (P341): quem e obrigatório ou morto na equipe de 6 mais forte, em quatro cenarios
@@ -56,6 +92,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P301 e P305 em copia
 - Merge branch 'trab-venda'
 - P339: a munição a venda respeita o teto do P300; a +5 sai da lista (400 a venda, 84 fora)
+- P318 (em andamento): corpos de pixie, homem-lagarto e minotauro; asas ainda arredondadas demais
 - So_uma_classe.py: que obstaculo da saga so uma classe resolve
 - Provar_final: os cinco conferidores novos contam na saida
 - Merge branch 'trab-tel-provas' into trab-venda

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gerar_retratos.py - P99: desenha retratos novos NESTE computador (stable-diffusion.cpp no video integrado); nada sai para a internet (24/12/2026).
 
-Le uma lista (docs/retratos-amostra.json): nome, pedido em ingles, retrato que a pessoa divide hoje. O retrato do jogo so entra na folha de comparacao, nunca no gerador.
+Le uma lista (docs/retratos-amostra.json): nome, pedido em ingles, retrato que a pessoa divide hoje; por item, se quiser, semente, estilo (troca o ESTILO) e fora (soma ao FORA). O retrato do jogo so entra na folha de comparacao, nunca no gerador.
 Uso: python3 ferramentas/gerar_retratos.py LISTA.json DESTINO [--jogo COPIA] [--semente N] [--so-folha]
   --jogo: poe o retrato atual ao lado do novo na folha.png. Retoma: o que ja existe em DESTINO nao e refeito.
 Gerador e modelos em ~/Jogos/_gerador-retratos (fora do git): sd-cli, DreamShaper 8 e a LoRA LCM.
@@ -32,7 +32,7 @@ def arquivo(nome):
 
 def comando(item, destino, semente):
     return [str(CASA / "pacote/sd-cli"), "-m", str(CASA / "modelos/dreamshaper8.safetensors"), "--lora-model-dir", str(CASA / "modelos"),
-            "-p", ESTILO.format(item["pedido"]), "-n", FORA, "--sampling-method", "lcm", "--steps", "8", "--cfg-scale", "1.8",
+            "-p", item.get("estilo", ESTILO).format(item["pedido"]), "-n", ", ".join(x for x in (FORA, item.get("fora")) if x), "--sampling-method", "lcm", "--steps", "8", "--cfg-scale", "1.8",
             "-W", str(LARG), "-H", str(ALT), "-s", str(item.get("semente", semente)), "--vae-tiling", "-o", str(destino)]
 
 

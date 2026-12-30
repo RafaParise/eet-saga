@@ -1,0 +1,112 @@
+// magias_alinhamento.tph - P337, componente 2290, parte 14 (30/12/2026): as adivinhacoes que leem a aura escrevem o alinhamento inteiro. docs/MAGIAS-PROPOSTA-P336-P337.md. Rodar duas vezes da no mesmo.
+//   Conhecer Alinhamento: Player's Handbook, p. 185 (mago) e p. 261 (sacerdote: "exactly read the aura"). O brilho de tres cores fica, com a salvaguarda de sempre; ele ja denunciava o mau: o texto so acrescenta a ordem e o caos.
+//   Visao Verdadeira do sacerdote (sppr505): p. 231, a do mago e "unlike the clerical version". Escreve uma vez, ao lancar, so em quem ja e INIMIGO declarado (EA 255) e esta visivel: nao estraga surpresa da historia.
+//     Lancada por inimigo nao escreve nada: os alvos dele sao a equipe, que nao e EA 255. A do mago (spwi609) e o poder spin633 ficam como estao.
+//   uvalin chama os nove uval1102 a uval1110 (326); em cada um o 318 barra quem nao e daquele alinhamento (linhas da splprot original) e sobra o texto que a ficha do jogo usa. uvba05a6 = a do segredo magico do bardo.
+//   Nao usar o 177 aqui: permanente, ele fica preso na criatura e o save o guarda (visto em partida, 30/12/2026); o 326 aplica uma vez e some.
+DEFINE_PATCH_MACRO uv_casca13 BEGIN // magia sem nome nem texto, uma forma, mira quem a recebe
+  WRITE_LONG 0x08 (0 - 1)
+  WRITE_LONG 0x0c (0 - 1)
+  WRITE_LONG 0x50 (0 - 1)
+  WRITE_LONG 0x54 (0 - 1)
+  WRITE_SHORT 0x1c 4
+  WRITE_LONG 0x34 1
+  WRITE_LONG 0x64 0x72
+  WRITE_SHORT 0x68 1
+  WRITE_LONG 0x6a (0x72 + 40)
+  INSERT_BYTES 0x72 40
+  WRITE_BYTE 0x72 1
+  WRITE_BYTE 0x74 4
+  WRITE_BYTE 0x7e 1
+  WRITE_SHORT 0x80 40
+  WRITE_SHORT 0x82 1
+  WRITE_SHORT 0x98 1
+END
+OUTER_SET uv_feita13 = 0
+COPY_EXISTING ~spwi208.spl~ ~override~
+  READ_SLONG 0x50 uv_ref13a
+  SET uv_feita13 = INDEX_BUFFER(~UVALIN~) >= 0
+BUT_ONLY
+ACTION_IF NOT uv_feita13 BEGIN
+  COPY_EXISTING - ~sppr209.spl~ ~override~ READ_SLONG 0x50 uv_ref13b
+  COPY_EXISTING - ~sppr505.spl~ ~override~ READ_SLONG 0x50 uv_ref13c
+  // cada texto e as linhas da splprot que o barram: 34 nao bom, 36 bom ou mau, 38 nao mau, 60 nao ordeiro, 62 nao caotico, 59 ordeiro, 61 caotico; 0 = nenhuma
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_lado13 BEGIN 1102, 60, 34 => 0 1103, 60, 38 => 0 1104, 60, 36 => 0 1105, 59, 34 => 61 1106, 59, 36 => 61 1107, 59, 38 => 61 1108, 62, 34 => 0 1109, 62, 36 => 0 1110, 62, 38 => 0 END
+  OUTER_SET uv_k13 = 0
+  CREATE SPL ~uvalin~
+    LPM ~uv_casca13~
+    WRITE_SHORT 0x90 10
+    INSERT_BYTES 0x9a (48 * 10)
+    // invisivel de verdade nao se le: o 318 barra o resto
+    SET uv_o = 0x9a
+    WRITE_SHORT uv_o 318
+    WRITE_BYTE (uv_o + 0x02) 2
+    WRITE_LONG (uv_o + 0x08) 142
+    WRITE_BYTE (uv_o + 0x0d) 2
+    WRITE_BYTE (uv_o + 0x12) 100
+    WRITE_ASCII (uv_o + 0x14) ~UVALIN~ #8
+    PHP_EACH uv_lado13 AS uv_al => uv_c13 BEGIN
+      SET uv_k13 = uv_k13 + 1
+      SET uv_o = 0x9a + 48 * uv_k13
+      WRITE_SHORT uv_o 326
+      WRITE_BYTE (uv_o + 0x02) 2
+      WRITE_BYTE (uv_o + 0x0c) 1
+      WRITE_BYTE (uv_o + 0x0d) 2
+      WRITE_BYTE (uv_o + 0x12) 100
+      WRITE_ASCIIE (uv_o + 0x14) ~UVAL%uv_al_0%~ #8
+    END
+  ACTION_PHP_EACH uv_lado13 AS uv_al => uv_c13 BEGIN
+    // oito letras: UVAL + 1102
+    CREATE SPL ~uval%uv_al_0%~
+      LPM ~uv_casca13~
+      SET uv_n13 = uv_c13 > 0 ? 4 : 3
+      WRITE_SHORT 0x90 uv_n13
+      INSERT_BYTES 0x9a (48 * uv_n13)
+      FOR (uv_i13 = 0; uv_i13 < uv_n13; ++uv_i13) BEGIN
+        SET uv_o = 0x9a + 48 * uv_i13
+        SET uv_fim13 = uv_i13 = uv_n13 - 1
+        WRITE_SHORT uv_o (uv_fim13 ? 139 : 318)
+        WRITE_BYTE (uv_o + 0x02) 2
+        WRITE_LONG (uv_o + 0x04) (uv_fim13 ? uv_al_0 : 0)
+        WRITE_LONG (uv_o + 0x08) (uv_fim13 ? 0 : uv_i13 = 0 ? uv_al_1 : uv_i13 = 1 ? uv_al_2 : uv_c13)
+        WRITE_BYTE (uv_o + 0x0c) (uv_fim13 ? 1 : 0)
+        WRITE_BYTE (uv_o + 0x0d) 2
+        WRITE_BYTE (uv_o + 0x12) 100
+        PATCH_IF NOT uv_fim13 BEGIN WRITE_ASCIIE (uv_o + 0x14) ~UVAL%uv_al_0%~ #8 END
+      END
+  END
+  ACTION_FOR_EACH uv_mag IN spwi208 sppr209 uvba05a6 BEGIN
+    ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN
+      COPY_EXISTING ~%uv_mag%.spl~ ~override~
+        // o irmao do brilho dos bons: herda alvo e salvaguarda
+        LPF CLONE_EFFECT INT_VAR match_opcode = 115 match_parameter2 = 2 opcode = 146 parameter1 = 1 parameter2 = 1 timing = 1 duration = 0 STR_VAR insert = ~last~ resource = ~UVALIN~ END
+        PATCH_IF INDEX_BUFFER(~UVALIN~) < 0 BEGIN PATCH_FAIL ~2290: a %uv_mag% mudou~ END
+      BUT_ONLY
+    END ELSE ACTION_IF NOT ~%uv_mag%~ STRING_EQUAL ~uvba05a6~ BEGIN FAIL ~2290: falta a magia %uv_mag%~ END
+  END
+  COPY_EXISTING ~sppr505.spl~ ~override~
+    LPF CLONE_EFFECT INT_VAR match_opcode = 221 opcode = 326 target = 2 power = 0 parameter1 = 255 parameter2 = 102 timing = 1 resist_dispel = 2 duration = 0 STR_VAR insert = ~last~ resource = ~UVALIN~ END
+    PATCH_IF INDEX_BUFFER(~UVALIN~) < 0 BEGIN PATCH_FAIL ~2290: a sppr505 mudou~ END
+  BUT_ONLY
+  // os textos: a frase entra no lugar certo; a da 505 vira texto proprio, porque o spin633 usa o mesmo e nao escreve nada
+  ACTION_GET_STRREF uv_ref13a uv_t13a
+  ACTION_GET_STRREF uv_ref13b uv_t13b
+  ACTION_GET_STRREF uv_ref13c uv_t13c
+  OUTER_SPRINT uv_f13 ~branco se for neutro.~
+  OUTER_SPRINT uv_g13 ~O feitiço afeta apenas inimigos~
+  ACTION_FOR_EACH uv_x IN a b BEGIN
+    OUTER_SPRINT uv_t EVAL ~%uv_t13%uv_x%%~
+    OUTER_SET uv_r = EVAL ~uv_ref13%uv_x%~
+    OUTER_PATCH_SAVE uv_n ~%uv_t%~ BEGIN
+      PATCH_IF ~%uv_t%~ STRING_CONTAINS_REGEXP ~%uv_f13%~ BEGIN PATCH_FAIL ~2290: o texto da Conhecer Alinhamento mudou~ END
+      REPLACE_TEXTUALLY ~%uv_f13%~ ~branco se for neutro, e o alinhamento inteiro dele aparece escrito.~
+    END
+    STRING_SET_EVALUATE uv_r ~%uv_n%~
+  END
+  OUTER_PATCH_SAVE uv_n ~%uv_t13c%~ BEGIN
+    PATCH_IF ~%uv_t13c%~ STRING_CONTAINS_REGEXP ~%uv_g13%~ BEGIN PATCH_FAIL ~2290: o texto da Visao Verdadeira mudou~ END
+    REPLACE_TEXTUALLY ~%uv_g13%~ ~Ao ser lançado, o feitiço também escreve o alinhamento de cada inimigo visível na área. %uv_g13%~
+  END
+  OUTER_SET uv_r = RESOLVE_STR_REF(~%uv_n%~)
+  COPY_EXISTING ~sppr505.spl~ ~override~ WRITE_LONG 0x50 uv_r BUT_ONLY
+END

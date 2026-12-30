@@ -8,7 +8,7 @@ def test_todas_cobre_cada_classe_do_livro_nos_dois_sexos():
     assert {tuple(c.split(":")) for c in p.todas()} == quer and len(p.todas()) == len(quer)
 
 
-def test_amostra_tem_as_nove_racas_em_mulher_e_todas_as_classes():
+def test_amostra_tem_as_doze_racas_em_mulher_e_todas_as_classes():
     a = [c.split(":") for c in p.AMOSTRA]
     assert {r for r, _, s in a if s == "f"} == set(gr.RACAS)
     assert {c for _, c, _ in a} == set(gr.CLASSES)

@@ -102,7 +102,7 @@ COPY ~univo_aparencia/dados/tinta/M_UVQUEM.lua~ ~override/M_UVQUEM.lua~
 COPY ~univo_aparencia/m_uvrupe.lua~ ~override/M_UVRUPE.lua~
 COMPILE ~univo_aparencia/dados/tinta/rupert.d~ USING ~univo_aparencia/rupert.tra~
 
-// P111, P112: as nove racas do Complete Book of Humanoids na criacao. dados/raca e montada por ferramentas/gerar_racas.py a partir de docs/racas-jogaveis.json.
+// P111, P112, P318: as doze racas do Complete Book of Humanoids na criacao. dados/raca e montada por ferramentas/gerar_racas.py a partir de docs/racas-jogaveis.json.
 BEGIN ~Racas novas na criacao~ DESIGNATED 2 LABEL ~univo_aparencia-racas~
 REQUIRE_COMPONENT ~univo_aparencia/univo_aparencia.tp2~ ~0~ ~Falta o componente 0~
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~m_zzsubr.lua~ ~Falta o mod Subrace~
@@ -110,6 +110,9 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_aparencia/dados/raca/racas.tpa~ ~Falta mont
 
 INCLUDE ~univo_aparencia/dados/raca/racas.tpa~
 COPY ~univo_aparencia/dados/raca/spl~ ~override~
+COPY_EXISTING ~UVOGAS.spl~ ~override~
+  WRITE_LONG 0x50 uv_gasosa
+  WRITE_LONG 0x54 uv_gasosa
 COPY ~univo_aparencia/dados/raca/M_UVRACD.lua~ ~override/M_UVRACD.lua~
   EVALUATE_BUFFER
 COPY ~univo_aparencia/m_uvraca.lua~ ~override/M_UVRACA.lua~
@@ -130,3 +133,11 @@ COPY ~univo_aparencia/dados/fica/spl~ ~override~
 COPY ~univo_aparencia/dados/fica/M_UVMARC.lua~ ~override/M_UVMARC.lua~
 COPY ~univo_aparencia/m_uvapar.lua~ ~override/M_UVAPAR.lua~
 INCLUDE ~univo_aparencia/dados/fica/fica.tpa~
+
+// P318: retratos das racas novas na lista da criacao. dados/retratos e montada por ferramentas/retratos_racas.py. Nao depende da ordem: so poe seis nomes no fim da lista.
+BEGIN ~Retratos das racas novas~ DESIGNATED 4 LABEL ~univo_aparencia-retratos~
+REQUIRE_COMPONENT ~univo_aparencia/univo_aparencia.tp2~ ~2~ ~Falta o componente 2~
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~M_ZZRET.lua~ ~Falta a lista de retratos: ferramentas/retratos.py~
+REQUIRE_PREDICATE FILE_EXISTS ~univo_aparencia/dados/retratos/lista.tpa~ ~Falta montar: ferramentas/retratos_racas.py~
+COPY ~univo_aparencia/dados/retratos/bmp~ ~override~
+INCLUDE ~univo_aparencia/dados/retratos/lista.tpa~

@@ -56,7 +56,15 @@ Contado na `_prova-p195` (gatilho da resposta, só leitura): **7.144 respostas c
 - A felicidade dos companheiros pela conta nova (o Virtue troca): mudaria quem fica e quem vai embora.
 - Texto original reescrito. A mudança aparece como aviso no alto do personagem e na ficha.
 
-### Decisão que é do Rafael
+### Decisão do Rafael: LIGADA (30/12/2026: "Pode fazer o que mais recomenda tem o meu sim")
+- **A queda do título é outra opção, "Queda do Paladino e do Patrulheiro", e nasce DESLIGADA** até o Rafael decidir (30/12/2026): o alinhamento muda e o paladino segue com os poderes; ligada, cai na hora quem já deixou o bem (`UVVIRTF`).
+- A troca nasce ligada e se desliga em Todas as Opções, "Alinhamento Pelos Atos" (`virtude_troca.lua` põe `UVVIRTD` em 1). Desligada, a conta segue andando; o que já mudou fica.
+- Paladino que deixa de ser bom e ordeiro, e patrulheiro que deixa de ser bom, perdem o título, como o próprio jogo faz nas provas do Inferno (`ar2901.bcs`: `RemovePaladinHood`, `RemoveRangerHood`). A diferença a favor do jogador: o título volta quando os atos o trazem de volta (conta acima de 14 e reputação acima de 9). O título perdido no Inferno não volta por aqui.
+- As outras classes e os kits não perdem poder: o jogo original não cobra. O item que recusa o novo lado passa a ser recusado (`ALINHAMENTO-PRESO.md`).
+- Prova em partida: `ferramentas/provar_troca.py`.
+- **O que a partida mostrou (30/12/2026):** paladino vira neutro ou mau e cai (o jogo escreve "Seus feitiços de sacerdote foram desativados"); volta ao bem e recupera o título e os poderes; patrulheiro igual; druida que vira bom não perde nada. **O item que recusa o novo lado e já está vestido continua vestido** (Carsomyr e o Medalhão da Purificação, no save).
+
+### O que foi proposto antes da decisão
 - Paladino: no Virtue ele cai no segundo ato mau. Hoje cai só pela reputação. Proponho manter o motor (reputação) e somar a queda quando o alinhamento sair de leal e bom, que é a regra da classe em qualquer edição.
 - Item e kit presos ao alinhamento: com a mudança, o jogo passa a recusar o item, como recusa a qualquer um. Provar em partida antes de instalar.
 
@@ -107,3 +115,10 @@ Falta em partida: as conversas de ponta a ponta (a prova abre a conversa já na 
 - **Preço de loja para quem tem má fama.** Existe pronto no Tweaks Anthology v18, que a saga já usa: "Change Effect of Reputation on Store Prices", opção "low reputation store discount". Sem desconto entre 8 e 13; cada ponto fora disso dá 5%, até 35% com 1 e com 20. Hoje a reputação 1 ou 2 paga dez vezes. Muda a dificuldade, então espera o sim dele.
 - **Furto.** O manual oficial (Adventurer's Guide, Beamdog, "Criminal Acts") dá "Theft -1" a quem rouba e é pego. O 2200 tira 1 da conta de virtude no furto que dá certo, porque a conta mede o ato, não a fama. A reputação continua sem perder nada.
 - BG1, Dragonspear, Trono e os dois Icewind Dale: nenhuma fonte achada para recompensa maior ao lado mau. O aTweaks só cobre o BG2 (e o Errard, no Trono).
+
+### Fontes lidas em 30/12/2026 (FONTES-ALINHAMENTO do Duet, conferidas pelo univo-core; transcrições de fã, sem número de página)
+- **A régua acima está de acordo com a 2ª edição:** um deslize só não muda ninguém, são precisas "várias ocasiões", e atos fiéis ao alinhamento puxam de volta ([Player's Handbook, cap. 4](https://adnd2e.fandom.com/wiki/Alignment_(PHB)#Changing_Alignment)). Ato grave muda na hora ([Dungeon Master's Guide, cap. 4](https://adnd2e.fandom.com/wiki/Changing_Alignment_(DMG))).
+- **Paladino, para a decisão do Rafael:** ato mau consciente e de vontade própria tira os poderes na hora e para sempre; vira guerreiro do mesmo nível. Ato mau sob controle mágico: perde e recupera com uma missão. Ato caótico: confissão e penitência com um clérigo leal e bom de nível 7 ou mais ([PHB, Paladin](https://adnd2e.fandom.com/wiki/Paladin_(PHB))).
+- **Patrulheiro:** ato mau intencional, perde o status para sempre ([PHB, Ranger](https://adnd2e.fandom.com/wiki/Ranger_(PHB))). Mesma decisão do paladino: a proposta de cair quando o alinhamento sai do permitido serve aos dois.
+- **Volta:** a magia Atonement (sacerdote, 5º círculo) só apaga ato sem querer ou sob controle, nunca o deliberado.
+- 3.5 e 5ª edição: sem regra geral de mudança nas páginas abertas.

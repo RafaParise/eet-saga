@@ -20,17 +20,21 @@ from lojas_itens import Leitor, res  # noqa: E402
 LUGARES = ["elmo", "armadura", "escudo", "luvas", "anel esquerdo", "anel direito", "amuleto", "cinto", "botas", "arma 1", "arma 2", "arma 3", "arma 4", "municao 1", "municao 2", "municao 3", "municao 4",
            "capa", "rapido 1", "rapido 2", "rapido 3", *[f"mochila {i}" for i in range(1, 17)], "arma magica"]
 
-WIKI = "https://adnd2e.fandom.com/wiki/"  # transcricao de fa dos livros da 2a edicao, lida em 30/12/2026 (Duet, rodada 17, entrada-duet/FONTES-FURTO.md)
+WIKI = "https://adnd2e.fandom.com/wiki/"  # transcricao de fa dos livros da 2a edicao, lida em 30/12/2026 (Duet, rodadas 17 e 18, entrada-duet/FONTES-FURTO.md e FONTES-ANIMAIS-2.md)
 NIL = "Nil"
+SEM = "a ficha não traz"  # pagina lida, sem linha Treasure
 # (bicho, nome na ficha sem acento, classes da ficha ou None, tesouro na ficha do livro, o que o livro diz que se tira dele, livro, pagina). Vale a primeira linha que servir.
 LIVRO = [
+    ("cão infernal", r"\bcao (infernal|do inferno)\b", None, "C", "guarda na toca as bolsas das vítimas", "Monstrous Manual", "Hell_Hound"),
+    ("cão teleportador", r"\bcao teleportador\b", None, "(C)", "filhote treinável vale de 1.000 a 2.000 po", "Monstrous Manual", "Blink_Dog"),
+    ("fera deslocadora", r"\bdeslocador", None, "(D)", "couro e olhos procurados; couro 3.000 po no Complete Barbarian's Handbook", "Monstrous Manual", "Displacer_Beast"),
     ("fora do mundo comum", r"infern|celestial|demoniac|teleport|boalisk|de pedra|ankheg", None, None, "", "", ""),
     ("lobo invernal", r"", frozenset({"WOLF_WINTER"}), "I", "a pele em bom estado vale 5.000 po", "Monstrous Manual", "Wolf"),
     ("lobo, worg e lobo atroz", r"\b(lobo|worg)", None, NIL, "", "Monstrous Manual", "Wolf"),
     ("urso", r"\burs[oa]\b", None, NIL, "fala do pelo denso, sem preço", "Monstrous Manual", "Bear"),
     ("cão de guerra", r"\bcao de (guerra|caca)\b", None, NIL, "", "Monstrous Manual", "War_Dog"),
     ("cão selvagem", r"\bcao selvagem\b", None, NIL, "", "Monstrous Manual", "Wild_Dog"),
-    ("grande felino", r"leopardo|\bleao\b|sucuarana|tigre|jaguar|puma|guepardo|\blince\b", None, NIL, "", "Monstrous Manual", "Great_Cat"),
+    ("grande felino", r"leopardo|\bpantera\b|\bleao\b|sucuarana|tigre|jaguar|puma|guepardo|\blince\b", None, NIL, "", "Monstrous Manual", "Great_Cat"),
     ("cavalo", r"\bcavalo|\begua\b|\bponei\b|\bmula\b", None, NIL, "", "Monstrous Manual e Monstrous Compendium", "Horse"),
     ("animal de rebanho", r"\b(vaca|boi|touro|ovelha|camelo|bufalo|antilope)\b", None, NIL, "couro, pelo, carne e leite, sem preço", "Monstrous Manual", "Herd_Mammal"),
     ("rato gigante", r"\brato gigante", None, "C", "", "Monstrous Manual", "Rat"),
@@ -41,7 +45,23 @@ LIVRO = [
     ("aranha de fase", r"", frozenset({"SPIDER_PHASE"}), "E", "", "Monstrous Manual, MC2 e FOR2", "Spider_(Creature)"),
     ("javali", r"\bjavali", None, NIL, "carne, banha, couro e cerdas, sem preço", "MC1", "Boar"),
     ("cervo", r"\b(cervo|veado)\b", None, NIL, "", "MC4 (Dragonlance)", "Stag"),
+    ("gato", r"^gato( selvagem)?$", None, NIL, "", "Monstrous Manual", "Small_Cat_(MM)"),
+    ("coelho", r"^coelho$", None, SEM, "", "Monstrous Manual e MC2", "Small_Mammal"),
+    ("furão", r"^furao$", None, SEM, "filhote se treina, sem preço", "Monstrous Manual e MC2", "Small_Mammal"),
+    ("esquilo", r"^esquilo$", None, SEM, "5 peles por 1 po no Complete Barbarian's Handbook", "Monstrous Manual e MC2", "Small_Mammal"),
+    ("marmota", r"^marmota$", None, SEM, "a pele vale 1 po", "Monstrous Manual e MC2", "Small_Mammal"),
+    ("abutre", r"\babutre\b", None, NIL, "ovo ou filhote do gigante, de 30 a 60 po", "MC3 (Forgotten Realms)", "Vulture"),
+    ("águia", r"^aguia$", None, "só no ninho", "10% de chance de o ninho guardar moedas ou gemas; ovo ou filhote, de 60 a 100 po", "MC2", "Eagle"),
+    ("besouro broca", r"\bbesouro (broca|perfurador)\b", None, "C, R, S, T", "o ninho junta os bens das vítimas", "Monstrous Manual e MC1", "Giant_Beetle"),
+    ("besouro bombardeiro", r"\bbesouro bombardeiro\b", None, NIL, "os químicos, 50 po por dose", "Monstrous Manual e MC1", "Giant_Beetle"),
+    ("besouro de fogo", r"\bbesouro d[eo] fogo\b", None, NIL, "três glândulas que brilham de 1 a 6 dias; 50 po no Complete Barbarian's Handbook", "Monstrous Manual e MC1", "Giant_Beetle"),
+    ("besouro rinoceronte", r"\bbesouro rinoceronte\b", None, NIL, "o casco inteiro vale para clérigos egípcios, sem preço", "Monstrous Manual e MC1", "Giant_Beetle"),
 ]
+
+
+def no_corpo(tesouro):
+    """o tipo de tesouro inclui algum de individuo ou covil pequeno (J a Z)? A a I so existem na toca (Tabela 84 do Dungeon Master's Guide)"""
+    return bool(re.fullmatch(r"[A-Z()., -]+", tesouro) and re.search("[J-Z]", tesouro))
 
 
 def do_livro(nome, classe):
@@ -125,13 +145,16 @@ def pagina(bichos, historia):
         else:
             fora[b[1] or "(sem nome)"] += 1
     t += ["", "## No livro", "",
-          "A linha \"Treasure\" da ficha de cada bicho na 2ª edição. \"Nil\" é nenhum; letra é a tabela de tesouro do Dungeon Master's Guide. Lido numa transcrição de fã, não no livro impresso. Preço de pele é de esfolar o bicho morto, e não de furtar.", "",
+          "A linha \"Treasure\" da ficha de cada bicho na 2ª edição. \"Nil\" é nenhum; letra é a tabela de tesouro do Dungeon Master's Guide. \"A ficha não traz\": a página foi lida e não tem essa linha. Lido numa transcrição de fã, não no livro impresso. Preço de pele é de esfolar o bicho morto, e não de furtar.", "",
           "| Bicho | Fichas na saga | Com o que furtar | Tesouro no livro | O que se tira dele | Livro | Página |", "|---|---|---|---|---|---|---|"]
     t += [f"| {x[0]} | {len(grupos[x])} | {sum(bool(b[4] or b[2]) for b in grupos[x])} | {x[3]} | {x[4] or '-'} | {x[5]} | <{WIKI}{x[6]}> |" for x in LIVRO if x in grupos]
-    vazios = [f"{x[0]} ({', '.join('`' + b[0] + '`' for b in grupos[x] if not (b[4] or b[2]))})" for x in LIVRO if x in grupos and x[3] != NIL and any(not (b[4] or b[2]) for b in grupos[x])]
+    vazios = [f"{x[0]} ({', '.join('`' + b[0] + '`' for b in grupos[x] if not (b[4] or b[2]))})" for x in LIVRO if x in grupos and no_corpo(x[3]) and any(not (b[4] or b[2]) for b in grupos[x])]
+    toca = [x[0] for x in LIVRO if x in grupos and re.fullmatch(r"\(?[A-I]\)?", x[3])]
+    if toca:
+        t += ["", "Tesouro só de toca (tipos A a I da Tabela 84 do Dungeon Master's Guide), que o bicho não leva no corpo: " + ", ".join(toca) + ". Ficha vazia, nesses, está de acordo com o livro."]
     if vazios:
-        t += ["", "O livro dá tesouro e a ficha do jogo está vazia: " + "; ".join(vazios) + "."]
-    t += ["", f"Livro ainda não lido, {sum(fora.values())} fichas: " + ", ".join(f"{n} {q}" for n, q in sorted(fora.items(), key=lambda x: (-x[1], x[0]))) + "."]
+        t += ["", "O livro dá tesouro que o próprio bicho pode levar (tipos J a Z) e a ficha do jogo está vazia: " + "; ".join(vazios) + "."]
+    t += ["", f"Livro ainda não lido, {sum(fora.values())} fichas: " + ", ".join(f"{n} {q}" for n, q in sorted(fora.items(), key=lambda x: (-x[1], x[0]))) + ". Cachorro, galinha e alce foram procurados e não têm ficha própria nas páginas lidas."]
     return "\n".join(t) + "\n"
 
 

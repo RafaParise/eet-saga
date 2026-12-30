@@ -1,10 +1,13 @@
 #!/bin/bash
-# P112: cria clicando cinco racas novas, junta as cinco, leva do BG1 ao BG2 e confere ficha e corpo em cada parada. provar_saga_racas.sh COPIA (~12 min; sem outra prova na mesma copia). Saida 0 = tudo certo.
+# P112, P318: cria clicando as racas novas, junta (ate cinco), leva do BG1 ao BG2 e confere ficha e corpo em cada parada. Saida 0 = tudo certo.
+# provar_saga_racas.sh COPIA [CASO...]   (~12 min; sem outra prova na mesma copia; CASO = raca:classe:sexo, padrao as cinco do P112). CRIADAS=PASTA usa as ja criadas em _fotos-provas/PASTA
 set -e
 cd "$(dirname "$0")"
-C=$1; Q=(orc:clerigo:f hobgoblin:ladrao:f kobold:clerigo/ladrao:f gnoll:xama:f bugbear:guerreiro/ladrao:f); E=~/.cache/eet-racas-equipe; D=~/Jogos/_fotos-provas/passa-racas
-python3 provar_criacao_racas.py "$C" cria --so "${Q[@]}" --juntas 3
-python3 provar_criacao_racas.py "$C" cria --equipe "$E"
+C=$1; shift; n=racas; Q=("$@")
+if [ $# -eq 0 ]; then Q=(orc:clerigo:f hobgoblin:ladrao:f kobold:clerigo/ladrao:f gnoll:xama:f bugbear:guerreiro/ladrao:f); else n=racas-$(printf %s "$*" | md5sum | cut -c1-6); fi
+E=~/.cache/eet-$n-equipe; D=~/Jogos/_fotos-provas/passa-$n; P=${CRIADAS:-cria}
+[ -n "${CRIADAS:-}" ] || python3 provar_criacao_racas.py "$C" "$P" --so "${Q[@]}" --juntas 3
+python3 provar_criacao_racas.py "$C" "$P" --equipe "$E" --so "${Q[@]}"
 python3 provar_passagem.py "$C" "$D" --base ~/.cache/eet-prova-volta/base --equipe "$E"
-python3 provar_criacao_racas.py "$C" cria --na-saga "$D" --so "${Q[@]}"
-echo "SAGA CERTA: cinco racas novas, do BG1 ao BG2, ficha e corpo iguais"
+python3 provar_criacao_racas.py "$C" "$P" --na-saga "$D" --so "${Q[@]}"
+echo "SAGA CERTA: ${#Q[@]} pessoas de raca nova, do BG1 ao BG2, ficha e corpo iguais"

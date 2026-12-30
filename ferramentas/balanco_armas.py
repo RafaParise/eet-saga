@@ -84,6 +84,44 @@ def resistencias(l, d, cache):
     return {t: max(-100, min(100, v)) for t, v in r.items()}
 
 
+# acao que poe um item no jogo: (numero no .bcs, qual dos textos dela e o item). Quem so pergunta (HasItem), tira ou destroi nao entrega nada
+ENTREGAM = {"createitem": (82, 0), "giveitemcreate": (140, 0), "giveitem": (15, 0), "takeitemreplace": (278, 0), "transformitem": (356, 1), "addstoreitem": (363, 1), "createitemglobal": (256, -1)}
+POR_NUMERO = {n: k for n, k in ENTREGAM.values()}
+ACAO_BCS, ACAO_DLG, TEXTO = re.compile(rb"AC\r?\n(\d+)OB(.*?)AC\r?\n", re.S), re.compile(rb"(\w+)\((?=([^()]*))"), re.compile(rb'"([^"]*)"')
+
+
+def entrega(d, e):
+    """{item que este roteiro ou conversa poe no jogo}"""
+    if e == "bcs":  # os textos da acao vem depois do ultimo objeto, que tambem pode ter nome entre aspas
+        q = [(POR_NUMERO[int(m[1])], re.split(rb"OB\r?\n", m[2])[-1]) for m in ACAO_BCS.finditer(d) if int(m[1]) in POR_NUMERO]
+    else:
+        q = [(ENTREGAM[f][1], m[2]) for m in ACAO_DLG.finditer(d) if (f := m[1].decode("latin-1").lower()) in ENTREGAM]
+    out = set()
+    for k, texto in q:
+        t = TEXTO.findall(texto)
+        if e == "bcs" and k == -1:
+            t = [x for x in t if x]  # sobra um texto vazio no fim da acao
+        if -len(t) <= k < len(t):
+            out.add(t[k].decode("latin-1").lower())
+    return out - {""}
+
+
+CENAS = {"startcutscene": 120, "startcutsceneex": 120, "changeaiscript": 60, "setareascript": 352}  # numeros da ACTION.IDS
+
+
+def cenas(d, e):
+    """{cena ou roteiro que este roteiro ou conversa poe para rodar}: a Lilarcor so sai de uma"""
+    if e == "bcs":
+        return {t[0].decode("latin-1").lower() for m in ACAO_BCS.finditer(d) if int(m[1]) in CENAS.values() and (t := TEXTO.findall(re.split(rb"OB\r?\n", m[2])[-1]))} - {""}
+    return {t[0].decode("latin-1").lower() for m in ACAO_DLG.finditer(d) if m[1].decode("latin-1").lower() in CENAS and (t := TEXTO.findall(m[2]))} - {""}
+
+
+def roteiros_do_mapa(d):
+    """{roteiro de regiao, bau e porta da area}: o cano dos esgotos que devolve a Lilarcor e uma regiao"""
+    (o, n), (co, cn), (n2, po) = (struct.unpack_from("<HI", d, 0x5A)[::-1], struct.unpack_from("<IH", d, 0x70), struct.unpack_from("<II", d, 0xA4))
+    return {res(d[p:p + 8]) for ini, q, tam, k in ((o, n, 0xC4, 0x7C), (co, cn, 0xC0, 0x48), (po, n2, 0xC8, 0x80)) for p in range(ini + k, ini + k + q * tam, tam)}
+
+
 LOJAS_DE_TESTE = {"test"}  # vende tudo sem fim, so a conversa de depuracao a abre
 
 
@@ -92,6 +130,7 @@ def alcance(l, sorteio=False):
     linhas = linhas_de_sorteio(l) if sorteio else {}
     tem = {e: set(l.nomes(e)) for e in ("itm", "cre", "sto", "dlg", "bcs")}
     tem["sto"] -= LOJAS_DE_TESTE
+    tem["cena"] = tem["bcs"] - GERAIS
     reais = set(tem["itm"])
     tem["itm"] |= set(linhas)
     lido = {}
@@ -99,7 +138,7 @@ def alcance(l, sorteio=False):
     def filhos(n, e):
         if (n, e) in lido:
             return lido[n, e]
-        d, f = l.ler(n, e), set()
+        d, f = b"" if e == "cena" else l.ler(n, e), set()
         if e == "cre" and d[:8] == b"CRE V1.0":
             o, q = struct.unpack_from("<II", d, 0x2BC)
             f |= {(res(d[o + 20 * k:o + 20 * k + 8]), "itm") for k in range(q)} | {(res(d[0x2CC:0x2D4]), "dlg")}
@@ -109,7 +148,11 @@ def alcance(l, sorteio=False):
         elif e in ("dlg", "bcs"):
             for x in ASPAS.findall(d):
                 x = x.decode("latin-1").lower()
-                f |= {(x, t) for t in ("itm", "cre", "sto") if x in tem[t]}
+                f |= {(x, t) for t in ("cre", "sto") if x in tem[t]}
+            f |= {(x, "itm") for x in entrega(d, e)} | {(x, "cena") for x in cenas(d, e)}
+        elif e == "cena":  # vale pelo que entrega: as criaturas que mostra podem ser de outro jogo
+            d = l.ler(n, "bcs")
+            f |= {(x, "itm") for x in entrega(d, "bcs")} | {(x, "cena") for x in cenas(d, "bcs")}
         f = set() if n in GERAIS and e == "bcs" else f
         lido[n, e] = {(n, t) for n, t in f if n in tem[t]}
         return lido[n, e]
@@ -131,6 +174,7 @@ def alcance(l, sorteio=False):
             q, = struct.unpack_from("<H", d, 0x76)
             o, = struct.unpack_from("<I", d, 0x78)
             fila |= {(res(d[o + 20 * k:o + 20 * k + 8]), "itm") for k in range(q)} | {(res(d[0x94:0x9C]), "bcs"), (a, "bcs")}
+            fila |= {(n, "bcs") for n in roteiros_do_mapa(d)}
         fila = {(n, t) for n, t in fila if n in tem[t]}
         visto = set(fila)
         while fila:
