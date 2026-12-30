@@ -162,7 +162,19 @@ def test_poder_de_lista_gasta_o_poder_e_lanca_a_escolha():
 
 def test_mago_so_vai_de_arma_sem_magia_de_ataque():
     fim = p.piloto([("SPWI304", "ele"), ("SPWI112", "ele")], "POTN08", (), perto=False).split("END\n")[-2]
-    assert "AttackReevaluate" in fim and '!HaveSpellRES("SPWI304")' in fim and '!HaveSpellRES("SPWI112")' in fim
+    assert "AttackReevaluate" in fim and '!HaveSpellRES("SPWI112")' in fim
+    assert 'OR(2)\n  !HaveSpellRES("SPWI304")\n  ' + p.LONGE[1:] in fim  # a que explode pode sobrar com o inimigo colado: nao segura a arma
+
+
+def test_o_que_explode_so_vai_com_o_inimigo_longe():
+    b = p.piloto([("SPWI412", "ele"), ("SPWI304", "ele"), ("SPWI112", "ele")], "POTN08", (), perto=False).split("END\n")
+    de = lambda m: next(i for i, x in enumerate(b) if f'SpellRES("{m}",N' in x)  # noqa: E731
+    assert p.LONGE in b[de("SPWI304")] and p.LONGE not in b[de("SPWI112")] and de("SPWI304") < de("SPWI412") < de("SPWI112")
+
+
+def test_pele_de_pedra_volta_quando_acaba():
+    b = p.piloto([("SPWI408", "eu"), ("SPWI405", "eu")], "POTN08", ())
+    assert "STONESKINS" in next(x for x in b.split("END\n") if 'SpellRES("SPWI408",M' in x) and 'UVM1","LOCALS",120' in b
 
 
 def vestido(f):
@@ -200,3 +212,23 @@ def test_bodhi_acaba_onde_ela_foge_e_nao_na_morte():
     assert p.VENCE["bg2-meio"] == "UVFIM" and set(p.QUASE) == {x for x, v in p.VENCE.items() if v == "UVFIM"}
     assert 'HPPercentLT("c6bodhi",10)' in p.piloto([], "POTN52", (), fim=p.QUASE["bg2-meio"])
     assert "UVFIM" not in p.piloto([], "POTN52", ())
+
+
+def test_pontos_do_ladrao_mudam_de_lugar_e_nao_de_soma():
+    todas = [c for g in p.PONTOS for c in g]
+    for bolso, abrir in ((150, 0), (200, 0), (225, 125), (225, 225)):
+        f = bytearray(ficha())
+        f[0x6A], f[0x67], f[0x66] = bolso, abrir, 18
+        g = p.com_pontos(f)
+        assert sum(g[c] for c in todas) == bolso + abrir and g[0x66] == 18
+        assert min(g[c] for c in p.PONTOS[0]) >= min(100, (bolso + abrir) // 3)
+    cheio = bytearray(ficha())
+    for c in todas:
+        cheio[c] = 200
+    assert sum(p.com_pontos(cheio)[c] for c in todas) == 1400
+
+
+def test_so_o_ladrao_some_e_so_depois_das_armadilhas():
+    b = p.piloto([("SPCL412", "antes")], "POTN52", ("POTN14",), some="POTN10")
+    assert b.index("SPCL412") < b.index("Hide()") < b.index('UseItem("POTN10",Myself)') < b.index("AttackReevaluate")
+    assert "Hide()" not in p.piloto([], "POTN52", ("POTN14",))

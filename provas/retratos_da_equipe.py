@@ -5,6 +5,7 @@ Tudo sai dos originais grandes (BASE.jpg), nunca do .bmp de 210x330: quatro dos 
 L (210x330) = quase a imagem toda, sem deformar. M (169x266) = busto. S (54x84) = o rosto enche o quadro e vai ESTICADO de proposito:
 a barra da equipe desenha o arquivo inteiro numa caixa de 47x51 (medido em jogo, provar_tamanho_retrato.py) e devolve a proporcao certa.
 O S so serve para a barra se o campo pequeno da ficha terminar em S (hoje o equipe_padrao.py grava M).
+PRECO (visto em jogo): a miniatura do save usa o mesmo arquivo na proporcao normal, e la o S esticado sai comprido. Se o Rafael escolher a caixa estreita na barra: MOSTRA["S"] = TAMANHOS["S"] antes de recortar.
 As caixas do rosto (testa ao queixo, bochecha a bochecha) foram marcadas a olho e valem so para aquele arquivo: trocou o .jpg, a digital nao bate e o programa recusa.
 Quem usa: retratos_da_equipe.recortar(bytes do .bmp dele) devolve {S, M, L: bmp}, como o recortar() do retratos.py, ou None se a imagem nao e de um dos seis (ai vale o recorte de la).
 Uso: python3 retratos_da_equipe.py --saida PASTA       escreve os 18 .bmp
