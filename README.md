@@ -15,9 +15,9 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 140 | 50,5% |
-| 🧪 Provado em cópia | 24 | 8,6% |
+| 🧪 Provado em cópia | 25 | 9,0% |
 | 🔨 Em andamento | 105 | 37,9% |
-| 📋 Na fila | 5 | 1,8% |
+| 📋 Na fila | 4 | 1,4% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -205,7 +205,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Magias repetidas** | | Lista das que são iguais entre os jogos, para escolher a melhor versão | [documento](docs/MAGIAS-IGUAIS.md) | P152 🔨 P153 🔨 |
 | **Toda magia vale a pena** | Boa parte não compensa o espaço que ocupa | As fracas compensadas dentro das regras dos livros, sem criar uma obrigatória | 2290 | P336 🔨 |
 | **Adivinhação útil em combate** | | Revela mais e ajuda na luta | em trabalho | P337 🔨 |
-| **Nenhum poder sem feitiço completo** | Poderes de chefes e criaturas sem nome nem texto | Cada um com nome, ícone, regra e descrição, e utilizável por um personagem | 2230 | P315 🔨 P316 🔨 P317 🔨 |
+| **Nenhum poder sem feitiço completo** | Poderes de chefes e criaturas sem nome nem texto | Cada um com nome, ícone, regra e descrição, e utilizável por um personagem | 2230 | P315 🔨 P316 🔨 P317 🧪 |
 | **A escola e o elemento à vista** | | Ao conjurar, o elemento da magia aparece misturado ao brilho da escola, no estilo do Icewind Dale; projéteis, explosões e auras refeitos | 2320 2340 | P343 🔨 P344 🔨 |
 | **Criaturas evocadas** | | Limite conferido nos livros; estudo dos companheiros que evocam uma criatura só deles | revisão | P270 ✅ P258 ✅ |
 
@@ -322,7 +322,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Carregamento sem cor estranha** | Telas de carregar com tons que destoam | Tudo na pedra da interface | 0 | P100 🧪 |
 | **Todas as opções à vista** | Opções escondidas em arquivo de configuração | Uma página no menu, com o que cada uma faz | 0 | P157 ✅ P159 ✅ |
 | **Editor de personagem sem estrago** | O EEKeeper pode corromper atributos, magias e estados | Edição conferida, dentro da saga | ferramenta | P47 ✅ P107 ✅ |
-| **Ninguém repete a mesma frase** | As falas saem por sorteio, e é preciso insistir | Cada conversa traz o que ainda não foi dito; quem não tem mais nada a contar avisa logo | na fila | P306 🔨 P307 📋 |
+| **Ninguém repete a mesma frase** | As falas saem por sorteio, e é preciso insistir | Cada conversa traz o que ainda não foi dito; quem não tem mais nada a contar avisa logo | na fila | P306 🔨 P307 🔨 |
 
 ## Som, vídeo, retratos e idioma
 

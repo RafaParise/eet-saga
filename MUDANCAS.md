@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Quedas da _prova-poderes fechadas, P317 provado em copia
+- P339: nota do pedido com os números certos
+- Duas quedas fechadas
 - Merge trab-tel-gestos-final: gestos dos oficios provados em partida, furto na virtude
 - Foto_jogo espera o BALDUR.SAV
 - P352 a P355, P333: gestos dos oficios provados em partida nos três corpos, e o furto volta a contar na virtude
