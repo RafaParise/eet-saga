@@ -63,10 +63,16 @@ MAGIAS = {1: ("SPWI114", "SPWI112"), 2: ("SPWI212", "SPWI201"), 3: ("SPWI305", "
 # do mestre das feras: os animais que ele chama e o que o protege; so entra a que a ficha dele ja conhece
 DE_SACERDOTE = {1: ("SPPR111", "SPRA304"), 2: ("SPPR202", "SPRA305"), 3: ("SPRA306",), 4: ("SPPR402", "SPPR406"), 5: ("SPPR506", "SPPR501")}
 ARMADILHAS = ("SPCL412", "SPCL910", "SPCL911", "SPCL912")  # so se armam sem inimigo a vista: todas antes da luta
-CURAM = ("SPCL815",)
-DURA_POUCO = ("SPCL811", "SPCL820", "SPCL900", "SPCL901", "SPCL907", "SPCL908", "SPWI909")  # uma rodada ou duas: com o inimigo a vista
+CURAM = ("SPCL815", "UVMO02", "UVFI01")
+DURA_POUCO = ("SPCL811", "SPCL820", "SPCL900", "SPCL901", "SPCL907", "SPCL908", "SPWI909", "UVMO05", "UVFI04", "UVFI06", "UVFI07")  # uma rodada ou duas: com o inimigo a vista
 # contra o inimigo. A marca de hostil do jogo nao serve para isto: o Projetil Magico nao a tem, e a Invocacao de Animal tem (30/12)
 CONTRA = ("SPWI112", "SPWI304", "SPWI313", "SPWI412", "SPWI503", "SPWI513", "SPWI615", "SPWI608", "SPWI714", "SPWI712", "SPWI812", "SPWI912")
+# poder do livro que abre uma lista (2190): o roteiro nao clica, entao gasta o poder e lanca a escolha, como o motor faz depois do clique. (escolha, uso, a vontade)
+DE_MENU = {"UVMO04": ("UVMO04A", "uma", True), "UVMO06": ("UVMO06B", "luta", False),  # rajada ligada; o Golpe Estonteante
+           "UVTH02": ("UVTH02A", "uma", False), "UVTH04": ("UVTH04A", "uma", True), "UVTH05": ("UVTH05D", "luta", False), "UVTH06": ("UVTH06C", "uma", True),  # Destreza; abrir a guarda; atordoar; matar
+           "UVBM01": ("UVBM01A", "uma", False), "UVBM07": ("UVBM07C", "uma", False), "UVBM08": ("UVBM08B", "uma", False),  # urso; mata e campo (a BG2600 e ao ar livre); subterraneo
+           "UVDV05": ("UVDV05A", "uma", False), "UVFI03": ("UVFI03A", "uma", False)}  # Inteligencia; Forca
+DO_LIVRO = ("UVBM10",)  # Marca do Cacador: em si, uma hora. Fora: Sorte do adivinho e Pressagio (uma rodada, e a rodada ja foi gasta em usa-los), Voo nas sombras e Passo abundante (mudam de lugar)
 ESCOLA_PROIBIDA = {"DIVINER": 2}  # conjuracao: a oposta da adivinhacao (campo da escola na SPL: 1 abjuracao, 2 conjuracao...)
 CAPA, ANEL2, AMULETO, BOTAS, MOCHILA = 17, 5, 6, 8, 21
 VAGA = {1: (AMULETO,), 2: (pca.CORPO,), 3: (pca.CINTO,), 4: (BOTAS,), 6: (pca.LUVAS,), 7: (pca.ELMO,), 10: (pca.NO_ANEL, ANEL2), 12: (pca.ESCUDO,), 32: (CAPA,)}
@@ -209,11 +215,21 @@ def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve):
 
 
 def uso_da(nome):
-    """como o piloto usa a magia: 'antes' (armadilha), 'eu' (protege ou chama, vale a luta toda), 'luta' (em si, dura pouco), 'ele' (contra o inimigo), 'cura'; None = nao usa"""
+    """como o piloto usa a magia: 'uma' (vale o dia: uma vez so), 'antes' (armadilha), 'eu' (protege ou chama, vale a luta toda), 'luta' (em si, dura pouco), 'ele' (contra o inimigo), 'cura'; None = nao usa"""
+    if nome in DE_MENU:
+        return DE_MENU[nome][1]
     for uso, quais in (("antes", ARMADILHAS), ("cura", CURAM), ("luta", DURA_POUCO), ("ele", CONTRA)):
         if nome in quais:
             return uso
-    return "eu" if any(nome in ms for d in (MAGIAS, DE_SACERDOTE) for ms in d.values()) else None
+    return "eu" if nome in DO_LIVRO or any(nome in ms for d in (MAGIAS, DE_SACERDOTE) for ms in d.values()) else None
+
+
+def lanca(nome, alvo):
+    """as acoes que usam o poder: o de lista gasta a si mesmo (menos o que e a vontade) e lanca a escolha"""
+    if nome not in DE_MENU:
+        return [f'SpellRES("{nome}",{alvo})']
+    filho, _, livre = DE_MENU[nome]
+    return ([] if livre else [f'RemoveSpellRES("{nome}")']) + [f'ForceSpellRES("{filho}",{alvo})']
 
 
 def bloco(cond, acao):
@@ -221,7 +237,7 @@ def bloco(cond, acao):
 
 
 def piloto(magias, cura, antes, perto=True, fim=()):
-    """o roteiro da pessoa. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma quando nao ha magia a usar"""
+    """o roteiro da pessoa. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba"""
     espera = ['!GlobalTimerNotExpired("UVREZA","LOCALS")']
     marca = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
     out = pca.acabou(fim)
@@ -233,16 +249,19 @@ def piloto(magias, cura, antes, perto=True, fim=()):
     eu, ele, vejo = "Myself", "NearestEnemyOf(Myself)", "See(NearestEnemyOf(Myself))"
     for i, m in de("cura"):
         out += bloco([f'HaveSpellRES("{m}")', "HPPercentLT(Myself,50)", *espera], [marca, f'SpellRES("{m}",{eu})'])
+    for i, m in de("uma"):
+        out += bloco([f'HaveSpellRES("{m}")', f'Global("UVU{i}","LOCALS",0)', *espera], [marca, f'SetGlobal("UVU{i}","LOCALS",1)', *lanca(m, eu)])
     for i, m in de("eu"):  # vale uns dois minutos: so se repete depois disso
         out += bloco([f'HaveSpellRES("{m}")', f'!GlobalTimerNotExpired("UVM{i}","LOCALS")', *espera], [marca, f'SetGlobalTimer("UVM{i}","LOCALS",120)', f'SpellRES("{m}",{eu})'])
     for i, m in de("antes"):
         out += bloco([f'HaveSpellRES("{m}")', "!" + vejo, *espera], [marca, f'SpellRES("{m}",{eu})'])
     for i, m in de("luta"):
-        out += bloco([f'HaveSpellRES("{m}")', vejo, *espera], [marca, f'SpellRES("{m}",{eu})'])
+        out += bloco([f'HaveSpellRES("{m}")', vejo, *espera], [marca, *lanca(m, eu)])
     for i, m in de("ele"):
         out += bloco([f'HaveSpellRES("{m}")', vejo, *espera], [marca, f'SpellRES("{m}",{ele})'])
-    if perto:
-        out += bloco(["See(NearestEnemyOf(Myself))"], ["AttackReevaluate(NearestEnemyOf(Myself),30)"])
+    acabaram = [] if perto else [f'!HaveSpellRES("{m}")' for _, m in de("ele")]  # o mago so ataca com a arma quando a magia de ataque acaba (30/12: ele se escudou ate o tempo estourar)
+    if perto or acabaram:
+        out += bloco([vejo, *acabaram], ["AttackReevaluate(NearestEnemyOf(Myself),30)"])
     return out
 
 
@@ -420,7 +439,7 @@ def main(argv=None):
                     continue
                 postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", pca.FIM["gemeos"] if x == "iwd2-fim" else ()))
                 todas = [res(m[:8]) for v in tabelas_da_ficha(f)[1] for m in v[4]]
-                prepara = min(96, RODADA * (sum(1 if z == "eu" else todas.count(q) for q, z in magias if z in ("eu", "antes")) + len(antes)) + 4)
+                prepara = min(96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):
                     nome = pasta(c, x, k)
                     fs, bases[nome] = pca.fases(d.E, [f"uvso{i:02d}{j}" for j in range(len(quem))], globais, (vence,), (), 2 + max(0, prepara - 16) // RODADA + 1), a.destino / f"base-{nome}"

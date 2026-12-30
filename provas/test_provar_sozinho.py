@@ -83,8 +83,8 @@ def test_trava_de_classe_e_de_kit():
 
 def test_piloto_gasta_o_que_tem_protege_se_primeiro_e_o_mago_nao_vai_para_o_soco():
     r = p.piloto([("SPWI304", "ele"), ("SPWI408", "eu")], "POTN52", ("POTN14", "POTN09"), perto=False)
-    assert r.index('SpellRES("SPWI408",Myself)') < r.index('SpellRES("SPWI304",NearestEnemyOf') and "Attack" not in r and "ForceSpell" not in r
-    assert r.count("HaveSpellRES") == 2 and r.count("IF\n") == r.count("END\n")
+    assert r.index('SpellRES("SPWI408",Myself)') < r.index('SpellRES("SPWI304",NearestEnemyOf') and r.index("Attack") > r.index('!HaveSpellRES("SPWI304")') and "ForceSpell" not in r
+    assert r.count("HaveSpellRES") == 3 and r.count("IF\n") == r.count("END\n")
     assert "AttackReevaluate" in p.piloto([], "POTN52", ())
 
 
@@ -149,3 +149,17 @@ def test_luta_fora_da_dificuldade_maxima_nao_e_prova():
     v = "UVREF VENCEU em 10 s\n"
     assert p.ler_luta("UVREF dificuldade 5\n" + v) == "venceu" and p.ler_luta("UVREF dificuldade 2\n" + v) is None and p.ler_luta(v) is None
     assert p.DIFICULDADE == ("Game Options/Difficulty Level=5",)
+
+
+def test_poder_de_lista_gasta_o_poder_e_lanca_a_escolha():
+    b = p.piloto([("UVMO04", p.uso_da("UVMO04")), ("UVBM01", p.uso_da("UVBM01")), ("UVTH05", p.uso_da("UVTH05")), ("UVBM10", p.uso_da("UVBM10"))], "POTN08", ())
+    assert 'ForceSpellRES("UVMO04A",Myself)' in b and 'RemoveSpellRES("UVMO04")' not in b  # a vontade
+    assert b.index('RemoveSpellRES("UVBM01")') < b.index('ForceSpellRES("UVBM01A",Myself)') and b.count("UVBM01A") == 1
+    golpe = next(x for x in b.split("END\n") if "UVTH05D" in x)
+    assert "See(NearestEnemyOf(Myself))" in golpe and "UVU" not in golpe
+    assert 'SpellRES("UVBM10",Myself)' in b
+
+
+def test_mago_so_vai_de_arma_sem_magia_de_ataque():
+    fim = p.piloto([("SPWI304", "ele"), ("SPWI112", "ele")], "POTN08", (), perto=False).split("END\n")[-2]
+    assert "AttackReevaluate" in fim and '!HaveSpellRES("SPWI304")' in fim and '!HaveSpellRES("SPWI112")' in fim
