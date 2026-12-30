@@ -64,6 +64,7 @@ static uintptr_t base;
 #define DORME 0x385300 /* CScreenStore::RestParty, o quarto da estalagem */
 #define ROTEIRO 0x160b78 /* CGameAIBase::ProcessPendingTriggers, so com o roteiro automatico desligado: "ele esta numa vaga?" */
 #define COND 0x161ca0 /* CGameAIBase::EvaluateStatusTrigger; a negacao (!InParty) e feita por quem a chama */
+#define GANHA 0x265d31 /* CMessageAddItem::Run, "quem ganha esta na lista de familiares?": se sim, o motor manda uma copia ao protagonista */
 
 /* CInfGame */
 #define JOGO (CHITIN ? EM(char *, CHITIN + 0x10e0) : 0)
@@ -84,7 +85,6 @@ struct no { struct no *prox, *ant; intptr_t dado; };
 #define GLOBAIS(j) EM(struct no *, (j) + 0x6640) /* a lista comeca em 0x6638 (MakeGlobal) */
 /* CGameSprite: a CRE comeca em 0x558 */
 #define CLASSE(s) EM(unsigned char, (s) + 0x3b) /* do tipo vivo (CAIObjectType em 0x30); o byte 0x273 da copia da CRE o motor nao usa */
-#define SEXO(s) EM(unsigned char, (s) + 0x46) /* tambem do tipo vivo: 1 homem, 2 mulher, 4 nenhum (os familiares) */
 #define RETRATO(s) ((s) + 0x558 + 0x34)
 #define VIDA(s) EM(short, (s) + 0x558 + 0x24)
 #define VIDAMAX(s) EM(short, (s) + 0x558 + 0x26)
@@ -116,16 +116,24 @@ static char *sprite(int id) {
     return id != -1 && !getshare(id, &s, 0) ? s : 0;
 }
 
+/* a classe (0x0b do tipo) ou o sexo (0x16): do tipo vivo, ou da primeira copia preenchida. Quem acabou de entrar na lista tem o tipo vivo e a copia do meio em 0 ate o
+ * proximo save; a ultima guarda a verdade (partida de 30/12, 06h24: Minsc 12 e 1, dragao-fada recem-chamado contado como convidado) */
+static int do_tipo(char *s, int desl) {
+    for (int i = 0; i < 3; i++)
+        if (EM(unsigned char, s + ALIANCAS[i] + 3)) return EM(unsigned char, s + ALIANCAS[i] - 8 + desl);
+    return EM(unsigned char, s + 0x30 + desl);
+}
+
 /* o sprite do convidado, ou 0: esta na lista de familiares, tem retrato e nao tem classe de bicho nem sexo de familiar. O coelho, o gato e o furao do mago tem
  * retrato e classe de ladrao ou bardo: sem o sexo, um deles tomava a vaga de quem a equipe dispensava (partidas de 27/12, 02h33 e 02h42).
- * Quem acabou de entrar pela tela "quem sai?" passa um tempo com a classe viva em 0 (visto em partida, 26/12): 0 tambem vale */
+ * Quem acabou de entrar pela tela "quem sai?" passa um tempo com a classe viva em 0 (visto em partida, 26/12): 0 nas tres copias tambem vale */
 static char *convidado(int id) {
     char *j = JOGO;
     if (!j) return 0;
     for (struct no *n = FAMILIARES(j); n; n = n->prox)
         if ((int)n->dado == id) {
             char *s = sprite(id);
-            return s && CLASSE(s) <= 21 && SEXO(s) != 4 && RETRATO(s)[0] ? s : 0;
+            return s && do_tipo(s, 0x0b) <= 21 && do_tipo(s, 0x16) != 4 && RETRATO(s)[0] ? s : 0;
         }
     return 0;
 }
@@ -487,6 +495,15 @@ static int obedece(char *j, int id) {
     return F(short, 0x2e4d70, char *, int)(j, id) != -1 || convidado(id); /* GetCharacterPortraitNum */
 }
 
+/* item dado (GiveItem, GiveItemCreate) a quem esta na lista de familiares vai a ele E ao protagonista: no familiar tanto faz, no convidado saia em dobro
+ * (partida de 30/12, 05h59: entregas-eet/sondar_item_ao_convidado.py). So o familiar de verdade manda a copia */
+static int manda_copia(int id) {
+    char *j = JOGO;
+    for (struct no *n = j ? FAMILIARES(j) : 0; n; n = n->prox)
+        if ((int)n->dado == id) return !convidado(id);
+    return 0;
+}
+
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
     uintptr_t a = (uintptr_t)alvo;
     p[0] = 0x49, p[1] = 0xbb;
@@ -537,6 +554,9 @@ __attribute__((constructor)) static void entra(void) {
     if (memcmp((void *)(base + DORME), Q, 13)) return;
     static const unsigned char U[24] = {0x48, 0x8b, 0x05, 0x22, 0x19, 0xbb, 0x00, 0x48, 0x8b, 0xb8, 0x60, 0x11, 0x00, 0x00, 0xe8, 0x26, 0x74, 0x22, 0x00, 0xe9, 0xa1, 0xc5, 0xff, 0xff}; /* mov rax,[chitin]; mov rdi,[rax+0x1160]; call; jmp 0x16e230 */
     if (memcmp((void *)(base + MOSTRA), U, 24)) return;
+    static const unsigned char I[14] = {0x48, 0x8b, 0xb8, 0xe0, 0x10, 0x00, 0x00, 0x48, 0x81, 0xc7, 0x28, 0x67, 0x00, 0x00}; /* mov rdi,[rax+0x10e0]; add rdi,0x6728 */
+    static const unsigned char J[9] = {0x48, 0x85, 0xc0, 0x0f, 0x84, 0xa3, 0x00, 0x00, 0x00}; /* depois do call: test rax,rax; je 0x265df0 */
+    if (memcmp((void *)(base + GANHA), I, 14) || memcmp((void *)(base + GANHA + 19), J, 9)) return;
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;
     uintptr_t r15 = base + 0xa7f7a1;
@@ -565,7 +585,13 @@ __attribute__((constructor)) static void entra(void) {
     memcpy(t + 269, (const unsigned char[6]){0xff, 0xd0, 0x85, 0xc0, 0x74, 13}, 6);
     salto(t + 275, (void *)(base + ROTEIRO + 18)); /* parado, como um dos seis */
     salto(t + 288, (void *)(base + 0x1609ec)); /* o roteiro segue */
+    uintptr_t g = (uintptr_t)manda_copia;
+    memcpy(t + 448, (const unsigned char[5]){0x8b, 0x7b, 0x08, 0x48, 0xb8}, 5); /* mov edi,[rbx+8]; movabs rax; call rax; test eax,eax; je + 13 */
+    memcpy(t + 453, &g, 8);
+    memcpy(t + 461, (const unsigned char[6]){0xff, 0xd0, 0x85, 0xc0, 0x74, 13}, 6);
+    salto(t + 467, (void *)(base + 0x265d4d)); /* familiar: a copia ao protagonista */
+    salto(t + 480, (void *)(base + 0x265df0)); /* so a quem ganhou */
     mprotect(t, 4096, PROT_READ | PROT_EXEC);
     save_velho = (void *)t, cond_velha = (void *)(t + 64), sai_velha = (void *)(t + 128), morre_velha = (void *)(t + 192);
-    if (troca(base + MOSTRA, t + 384) && troca(base + DORME, (void *)dorme_nova) && troca(base + ROTEIRO, t + 256) && troca(base + MORRE, (void *)morre_nova) && troca(base + SAI, (void *)sai_nova) && troca(base + COND, (void *)cond_nova) && troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
+    if (troca(base + GANHA, t + 448) && troca(base + MOSTRA, t + 384) && troca(base + DORME, (void *)dorme_nova) && troca(base + ROTEIRO, t + 256) && troca(base + MORRE, (void *)morre_nova) && troca(base + SAI, (void *)sai_nova) && troca(base + COND, (void *)cond_nova) && troca(base + SAVE, (void *)save_novo) && troca(base + SELECT, (void *)select_novo)) fprintf(stderr, "UVCONV pronta\n");
 }

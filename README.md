@@ -476,6 +476,8 @@ Ainda sem lugar nas seções acima.
 - Componente 2480: O último gesto de conjurar do monge e dos elmos antigos aponta para o lado certo
 - Componente 2490: Itens de usar: o preço da Essência Espiritual vale a cura que ela dá
 - Componente 2500: Poderes de criaturas: duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz
+- Componente 2510: Pergaminho de Liberdade que qualquer classe lê, nos templos e lojas que vendem o de Pedra para Carne
+- Componente 2520: Quem sorteia o que vai dizer conta primeiro o que vai para o diário
 
 # Por dentro do projeto
 
@@ -490,9 +492,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 201 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 203 componentes, um a um |
 
-Em números: 792 programas em Python e 3033 testes automáticos.
+Em números: 793 programas em Python e 3035 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -67,7 +67,7 @@ def julgar(nome, criado, ficha):
             return [f"o resumo da criacao nao mostra {atributo}"]
         return [] if ficha["atributos"][i] == int(m[1]) + 1 else [f"{atributo} {m[1]} na criacao e {ficha['atributos'][i]} no jogo, esperava 1 a mais"]
     if nome == "meio-elfo-do-bosque":
-        return [] if any(e[:2] == (176, 1) for e in ficha["efeitos"]) else ["sem o passo mais rapido"]
+        return [] if any(e[:2] == (126, 117) for e in ficha["efeitos"]) else ["sem o passo mais rapido"]
     if nome == "drow":
         xp = [e[1] for e in ficha["efeitos"] if e[0] == 104]
         return [] if xp == [80] else [f"experiencia {xp}, esperava 80"]

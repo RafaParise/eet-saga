@@ -33,7 +33,7 @@ def test_julgar():
 
 def test_cada_poder_tem_passo_e_fase():
     t, f = d.passos(), " ".join(x for _, x in d.fases(lambda a: a, (0, 0)))
-    for k, (p, (_, quem, _)) in enumerate(d.PODERES.items(), 1):
+    for k, (p, (_, quem, _)) in enumerate(d.TODOS.items(), 1):
         assert f"salvo{k}[.]" in t and f"salvo{k}." in f and (f"foto:m{k} clique" in t) == (quem == d.ALVO)
 
 
@@ -48,19 +48,19 @@ def test_ficha_ganha_os_natos_e_guarda_o_que_tinha():
     cre = bytes(b + velho + info + pronto)
     struct.pack_into("<II", gam, 0x34, 0x40, len(cre))
     f = d.md.heroi(d.dar_ao_heroi(bytes(gam) + cre, ["IWPR801", "IBODHI4"]))
-    assert d.t.natos(f) == {"IWPR801": 1, "IBODHI4": 1}
+    assert d.t.natos(f) == {"IWPR801": 2, "IBODHI4": 2}
     ko, kn, io, ni, mo, mn = struct.unpack_from("<6I", f, 0x2A0)
-    assert (kn, ni, mn) == (3, 3, 4) and f[ko:ko + 12] == velho
+    assert (kn, ni, mn) == (3, 3, 6) and f[ko:ko + 12] == velho
     linhas = [struct.unpack_from("<HHHHII", f, io + 16 * k) for k in range(3)]
-    assert [f[mo + 12 * a:mo + 12 * a + 7] for *_, a, q in linhas if q] == [b"SPWI101", b"IWPR801", b"SPPR101"] and linhas[1][1:3] == (2, 2)
+    assert [f[mo + 12 * a:mo + 12 * a + 7] for *_, a, q in linhas if q] == [b"SPWI101", b"IWPR801", b"SPPR101"] and linhas[1][1:3] == (4, 4)
 
 
 def test_ficha_sem_a_linha_dos_natos_ganha_uma():
     b = bytearray(0x2D4)
     struct.pack_into("<6I", b, 0x2A0, 0x2D4, 0, 0x2D4, 0, 0x2D4, 0)
     f = d.com_poderes(bytes(b), ["IWIN281"])
-    assert d.t.natos(f) == {"IWIN281": 1} and struct.unpack_from("<I", f, 0x2AC)[0] == 1
-    assert struct.unpack_from("<HHHHII", f, struct.unpack_from("<I", f, 0x2A8)[0]) == (0, 1, 1, 2, 0, 1)
+    assert d.t.natos(f) == {"IWIN281": 2} and struct.unpack_from("<I", f, 0x2AC)[0] == 1
+    assert struct.unpack_from("<HHHHII", f, struct.unpack_from("<I", f, 0x2A8)[0]) == (0, 2, 2, 2, 0, 2)
 
 
 @pytest.mark.skipif(not shutil.which("weidu") or not (COPIA / "chitin.key").exists(), reason="precisa do WeiDU e do jogo")

@@ -217,3 +217,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2480 | O último gesto de conjurar do monge e dos elmos antigos aponta para o lado certo |
 | 2490 | Itens de usar: o preço da Essência Espiritual vale a cura que ela dá |
 | 2500 | Poderes de criaturas: duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz |
+| 2510 | Pergaminho de Liberdade que qualquer classe lê, nos templos e lojas que vendem o de Pedra para Carne |
+| 2520 | Quem sorteia o que vai dizer conta primeiro o que vai para o diário |

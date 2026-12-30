@@ -1769,6 +1769,22 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/poderes_de_criaturas.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P320 e P341 (30/12): libertar quem foi aprisionado deixa de depender de mago, feiticeiro ou bardo. Medido e conferido: so_uma_classe.py JOGO. DEPOIS de quem mexe nas lojas
+BEGIN @1642 DESIGNATED 2510 LABEL ~univo_eet-liberdade-para-todos~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~scrl9z.itm~ AND FILE_EXISTS_IN_GAME ~scrlpet.itm~ @3
+
+INCLUDE ~univo_eet/lib/liberdade_para_todos.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P306 (parise-linux, 30/12): a fala sorteada que poe registro no diario sai primeiro, uma vez. O .d leva numero de estado: gerado na montagem, DEPOIS de quem mexe em conversa. Confere: registro_primeiro.py JOGO
+BEGIN @1645 DESIGNATED 2520 LABEL ~univo_eet-registro-primeiro~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/registro/registro_primeiro.d~ @3
+
+INCLUDE ~univo_eet/lib/registro_primeiro.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

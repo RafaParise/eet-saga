@@ -1,90 +1,90 @@
-# Auditoria da versão final (29/12/2026 08h15)
+# Auditoria da versão final (30/12/2026 06h45)
 Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi feita numa cópia idêntica ao jogo de agora.
 
-## Leituras: 83 de 84
+## Leituras: 82 de 84
 | O quê | Resultado | Detalhe |
 |---|---|---|
 | vozes-feitico | passou |  |
-| vozes | passou |  |
-| vozes-iwd2 | passou |  |
-| racas-tabela | passou |  |
-| itens-iwd | passou |  |
+| mapa-leitura | passou |  |
 | arsenal | passou |  |
-| magias | passou |  |
-| lojas | passou |  |
-| wiki | passou |  |
-| recrutas | passou |  |
+| racas-tabela | passou |  |
+| sons | passou |  |
 | criaturas-iwd | passou |  |
-| flecha | passou |  |
-| retratos | passou |  |
+| vozes | passou |  |
+| magias | passou |  |
 | defeitos | passou |  |
 | telas-iwd2 | passou |  |
-| mapa-leitura | passou |  |
+| recrutas | passou |  |
+| retratos | passou |  |
 | kits-iwd2 | passou |  |
-| acertos | passou |  |
-| textos | passou |  |
-| campos | passou |  |
-| iwd2 | passou |  |
-| fichas | passou |  |
-| mao | passou |  |
+| wiki | passou |  |
 | corpo-volta | passou |  |
+| vozes-iwd2 | passou |  |
+| acertos | passou |  |
+| itens-iwd | passou |  |
+| campos | passou |  |
+| fichas | passou |  |
+| lojas | passou |  |
+| flecha | passou |  |
 | oficio | passou |  |
-| sons | passou |  |
 | unicos | passou |  |
-| universo | passou |  |
+| textos | **NÃO** |  |
 | corpos-racas | passou |  |
-| referencias | passou |  |
-| nomes | passou |  |
 | ingles | passou |  |
-| cancoes-leitura | passou |  |
+| iwd2 | passou |  |
+| universo | passou |  |
+| nomes | passou |  |
+| referencias | passou |  |
+| mao | passou |  |
 | aihonen | passou |  |
-| golpes | passou |  |
 | itens-texto | passou |  |
+| golpes | passou |  |
+| cancoes-leitura | passou |  |
 | gigantes | passou |  |
-| habilidades | passou |  |
-| dificuldade | passou |  |
+| nome-bolsa | passou |  |
 | ocultos | passou |  |
+| dificuldade | passou |  |
 | baus | passou |  |
 | manual | passou |  |
-| nome-bolsa | passou |  |
 | historia | passou |  |
-| boo | passou |  |
+| habilidades | passou |  |
 | cor-figura | passou |  |
-| saidas | passou |  |
 | alto-nivel | passou |  |
-| faixas | passou |  |
-| poderes | passou |  |
+| boo | passou |  |
 | diario | passou |  |
-| presos | passou |  |
-| decididos | passou |  |
+| saidas | passou |  |
+| poderes | passou |  |
+| faixas | passou |  |
 | fontes | passou |  |
+| blocos | passou |  |
 | inacabados | passou |  |
 | sem-versao-2 | passou |  |
-| sem-versao-3 | passou |  |
 | sem-versao | passou |  |
-| blocos | passou |  |
+| sem-versao-3 | passou |  |
+| decididos | passou |  |
+| foruns | passou |  |
 | sem-versao-4 | passou |  |
 | sequenciador-linhas | passou |  |
+| tinta-itens | passou |  |
 | conhecidos | passou |  |
-| foruns | passou |  |
+| presos | passou |  |
 | templos-iwd | passou |  |
+| sorteio | passou |  |
+| regras-livro | passou |  |
 | magos | passou |  |
 | bandos | passou |  |
+| missoes | passou |  |
 | restos-relatos | passou |  |
 | salvaguarda | passou |  |
-| regras-livro | passou |  |
-| sorteio | passou |  |
-| conversas-familiar | passou |  |
 | passagens | passou |  |
-| livros | passou |  |
-| missoes | passou |  |
+| conversas-familiar | passou |  |
 | combinacoes | passou |  |
-| tinta-itens | passou |  |
-| feiticos-iguais | passou |  |
+| livros | passou |  |
 | mapas | passou |  |
-| livros-saga | passou |  |
+| feiticos-iguais | passou |  |
 | bonecos | passou |  |
 | contagens | passou |  |
+| livros-saga | passou |  |
 | bhaal | **NÃO** |  |
 | morte-subita | passou |  |
 | pasta | passou |  |
@@ -96,7 +96,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | versão modificada dele | passou | 138 componentes dele: 138 presentes ou com motivo, 0 sem |
 | só acréscimo na história | **NÃO** | 4715 dialogos de antes conferidos; 1 coisa(s) original(is) mudada(s) |
 
-## Provas em jogo: 67 de 68
+## Provas em jogo: 68 de 68
 | O quê | Resultado | Detalhe |
 |---|---|---|
 | mapa | passou |  |
@@ -121,7 +121,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | semkit | passou |  |
 | familiar | passou |  |
 | convite | passou |  |
-| compra | **NÃO** |  |
+| compra | passou |  |
 | soltos | passou |  |
 | guia | passou |  |
 | avisos | passou |  |
@@ -168,7 +168,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | opcoes | passou |  |
 | estresse-itens | passou |  |
 
-## Pedidos: 140 de 333 prontos
+## Pedidos: 140 de 357 prontos
 | Pedido | Estado | Prova |
 |---|---|---|
 | P1 | pronto | {'quando': '2026-12-23 22:49', 'como': 'bash ferramentas/provar_final.sh vale passagem && python3 ferramentas/provar_campanhas.py ~/Jogos/EET-iwd/eet ~/.cache/eet-final/campanhas --so-comparar', 'cmd' |
@@ -266,7 +266,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P93 | pronto | {'quando': '2026-12-28 19:01', 'como': "python3 ferramentas/vale_na_final.py magias magias-novas --e 'python3 ferramentas/conferir_magias.py {FINAL}'", 'cmd': True} |
 | P94 | pronto | {'quando': '2026-12-25 17:37', 'como': 'J=$HOME/Jogos/EET-iwd/eet; V="bash ferramentas/provar_final.sh vale"; $V formas cancoes aprender progressao && python3 ferramentas/habilidades_originais.py $J & |
 | P95 | pronto | {'quando': '2026-12-25 17:37', 'como': 'J=$HOME/Jogos/EET-iwd/eet; V="bash ferramentas/provar_final.sh vale"; $V kits-jogo dominios && python3 ferramentas/kits_saga.py $J', 'cmd': True} |
-| P96 | fazendo | 28/12: o 'sem reequilibrar' foi substituido por decisao dele (P322); fica a tabela do numero original de cada kit, cancao e habilidade |
+| P96 | fazendo | LEI NOVA 29/12/2026 (P341, fala 865e4b84), vale sobre o texto deste pedido: o original deixa de ser intocavel; segue a tabela original x jogo, mas a diferenca de equilibrio e permitida com fonte ofici |
 | P97 | pronto | {'quando': '2026-12-27 15:55', 'como': "python3 ferramentas/vale_na_final.py --e 'python3 ~/Projetos/univo-core/entregas-eet/conferir_equipe_final.py {FINAL} ~/.cache/pclx-mod16/equipe'", 'cmd': True} |
 | P98 | pronto | {'quando': '2026-12-27 15:52', 'como': 'python3 ferramentas/vale_na_final.py pclx:aparencia-magia pclx:aparencia-bg1mago pclx:aparencia-capuz pclx:monge pclx:catalogo pclx:telas', 'cmd': True} |
 | P99 | fazendo | 24/12 noite: na copia, prontos e lista da criacao em 0 (33 arquivos). 25/12: ele decidiu que os 149 rostos repetidos entre personagens vao para a versao 2. Falta a foto em jogo e a versao final |
@@ -295,7 +295,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P122 | fazendo | 25/12: o Rafael disse sim para gerar os desenhos (docs/ITENS-GIGANTES.md, 12 itens); com a telemetria |
 | P123 | fora | VERSAO 2, por decisao dele, NAO cancelado: '2 sim' a pergunta 'vao para a versao 2 os 9 pedidos grandes, P78 e P79?' (Rafael, 24/12 23h53, na conversa do univo-core (frase conferida la)). Lista em mem |
 | P124 | fora | VERSAO 2, por decisao dele, NAO cancelado: '2 sim' a pergunta 'vao para a versao 2 os 9 pedidos grandes, P78 e P79?' (Rafael, 24/12 23h53, na conversa do univo-core (frase conferida la)). Lista em mem |
-| P125 | fora | VERSAO 2, por decisao dele, NAO cancelado: '2 sim' a pergunta 'vao para a versao 2 os 9 pedidos grandes, P78 e P79?' (Rafael, 24/12 23h53, na conversa do univo-core (frase conferida la)). Lista em mem |
+| P125 | fazendo | 29/12 22h: visto em partida na _prova-classes; componente 2380 escrito e testado em miniatura; faltam muitos personagens na tela e a instalacao em copia inteira |
 | P126 | pronto | {'quando': '2026-12-27 16:18', 'como': "python3 ferramentas/vale_na_final.py bonecos pclx:bonecos pclx:folha-racas pclx:folha-arcos --e 'test -s ~/Jogos/_fotos-provas/p126-goblin/folha.png && test -s  |
 | P127 | fazendo | 25/12, na copia: 1160 da cor propria a toda parte de arma, escudo e elmo (aceita_tinta.py em 0). Medido: a tinta da pessoa ganha da do item e fica ao tirar e vestir, mas segue o lugar e nao o item (p1 |
 | P128 | pronto | {'quando': '2026-12-27 20:52', 'como': 'python3 ferramentas/vale_na_final.py rupert rupert-pobre', 'cmd': True} |
@@ -355,8 +355,8 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P182 | aberto | 29/12, 01h10 (fala e5ddd813): ele reforçou o pedido e deixou a ordem comigo; volta para esta versão, depois das classes e perícias; partir de mods públicos que já fazem isso. Desenho em docs/ALINHAMEN |
 | P183 | aberto | 29/12, 01h10 (fala e5ddd813): ele reforçou o pedido e deixou a ordem comigo; volta para esta versão, depois das classes e perícias; partir de mods públicos que já fazem isso. Desenho em docs/ALINHAMEN |
 | P184 | pronto | {'quando': '2026-12-28 19:01', 'como': 'python3 ferramentas/vale_na_final.py missoes guia', 'cmd': True} |
-| P185 | fora | VERSAO 2, NAO cancelado: lista congelada por ele (P150), junto do P120, P123, P124, P125 e P130, que ele ja mandou para a versao 2; medir antes o que o motor deixa desenhar |
-| P186 | fora | VERSAO 2, NAO cancelado: lista congelada por ele (P150), junto do P120, P123, P124, P125 e P130, que ele ja mandou para a versao 2; medir antes o que o motor deixa desenhar |
+| P185 | fazendo | 29/12 23h: tempo igual ao original nas oito direcoes (20 tiques); tom do objeto contra o icone nos 549: mediana 2,0, pior 18,7 de 255 (usadas.py comparar em 0). Falta instalar o 2380 e a final |
+| P186 | fazendo | 29/12 23h: tempo igual ao original (pergaminho 20 tiques, pocao 0); frasco com a cor do icone; visto em corpo novo e antigo. Falta instalar o 2380 e a final |
 | P187 | fora | VERSAO 2, NAO cancelado: lista congelada por ele (P150), junto do P120, P123, P124, P125 e P130, que ele ja mandou para a versao 2; medir antes o que o motor deixa desenhar |
 | P188 | fora | VERSAO 2, NAO cancelado: lista congelada por ele (P150), junto do P120, P123, P124, P125 e P130, que ele ja mandou para a versao 2; medir antes o que o motor deixa desenhar |
 | P189 | fora | VERSAO 2, NAO cancelado: lista congelada por ele (P150), junto do P120, P123, P124, P125 e P130, que ele ja mandou para a versao 2; medir antes o que o motor deixa desenhar |
@@ -370,7 +370,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P197 | fazendo | com o pc-linux: mede abrir e rolar cada bolsa, vazia e cheia; conserto vem como proposta |
 | P198 | aberto |  |
 | P199 | fazendo | 26/12, 1h25: SRD 3.5 conferido na fonte (copia da D&D Wiki), 90 caracteristicas; o programa compara o nivel do jogo com o do livro. Aura de Coragem de Helm vai ao nivel 10 (5a edicao), instalada na _p |
-| P200 | fazendo | 28/12, 22h15: ficha proposta com fonte, conversao e efeito do motor em docs/FICHAS-CLASSES.md (apoteose no 15, asas no 14, garras no 7, sopro da cor); nada no jogo ainda |
+| P200 | fazendo | 29/12: discipulo de dragao no 2190: cor escolhida, sopro, resistencia, garras, asas e apoteose; subiu do 1 ao 30 em partida; falta a versao final |
 | P201 | fora | VERSAO 2, NAO cancelado: lista congelada por ele (P150), como o P192 a P194. Ele pode puxar para esta. A conferencia da fonte (P199) vem antes e fica nesta |
 | P202 | fora | VERSAO 2, NAO cancelado: lista congelada por ele (P150), como o P192 a P194. Ele pode puxar para esta. A conferencia da fonte (P199) vem antes e fica nesta |
 | P203 | fora | VERSAO 2, NAO cancelado: lista congelada por ele (P150). Ele pode puxar para esta |
@@ -454,7 +454,7 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P281 | fazendo | 28/12: criterio acertado pela escolha dele (fala ba84d4b3, 'A sigo o livro a risca', em resposta a tabela que dizia 'levar ao 2 o que veio do 1: nao leva; fica guardado e nao se perde'). O criterio an |
 | P282 | fazendo | 26/12, 23h55: bau confirmado por ele e gatilho da volta decidido (P293). Desenho: univo-core/entregas-eet/VOLTA-PELO-LUTH.md; montagem: pc-linux. O 1750 fica ate isso existir provado |
 | P283 | aberto |  |
-| P284 | aberto |  |
+| P284 | fazendo | 29/12: tabela em univo-core/entregas-eet/VOLTA-ENTRE-JOGOS.md; falta sair do Icewind Dale 2 vencido (fala nova do Oswald, decisao do Rafael) |
 | P285 | fazendo | 27/12 22h35: 109 de 110 casos lidos; aviso em jogo escrito para as 8 passagens mudas (componente 2010, 6 vistas em partida pela telemetria, instalando na copia). Falta: as 2 notas de conversa em parti |
 | P286 | fazendo | 26/12: aprovado por ele com o Luth (docs/FALAS-LUTH.md). Ate o Luth entrar, as falas de comedia sairam do mod e ficou o texto serio do Maladernoth, na montagem do 1790; falta ver em jogo |
 | P287 | fazendo | 27/12: falas, paginas e consequencia aprovadas por ele (fala 372bc04f). Falta montar (pc-linux, univo_vidente) e provar na versao final |
@@ -468,39 +468,63 @@ Gerado por `python3 ferramentas/auditar_tudo.py`. Prova em jogo só vale se foi 
 | P295 | aberto | 27/12: nao segura a troca da versao (P150: so conserto de defeito entra na final; o resto vai na leva seguinte). Desenho combinado com o parise-linux |
 | P296 | aberto | 27/12: nao segura a troca da versao (P150: so conserto de defeito entra na final; o resto vai na leva seguinte). Desenho combinado com o parise-linux |
 | P297 | aberto | 27/12: nao segura a troca da versao (P150: so conserto de defeito entra na final; o resto vai na leva seguinte). Desenho combinado com o parise-linux |
-| P298 | aberto | 27/12: nao segura a troca da versao (P150: so conserto de defeito entra na final; o resto vai na leva seguinte). Desenho combinado com o parise-linux |
+| P298 | fazendo | 29/12 23h15: visto em partida: no corpo novo o AX1H18 some da mao como vem e fica com o 2375; no antigo nunca sumiu (p347/bala-novo e bala-antigo). 2375 entrando na _prova-congelada pela leva 11; falt |
 | P299 | pronto | {'quando': '2026-12-28 19:01', 'como': "python3 ferramentas/vale_na_final.py compra-arremesso1 compra-arremesso2 --e 'python3 ferramentas/arremesso_variantes.py {FINAL}'", 'cmd': True} |
 | P300 | pronto | {'quando': '2026-12-28 19:01', 'como': "python3 ferramentas/vale_na_final.py itens-texto cor-figura luta-arremesso --e 'python3 ferramentas/arremesso_variantes.py {FINAL}' --e 'python3 ~/Projetos/univ |
 | P301 | aberto | 28/12: 1a busca nao achou mod pronto; ideias de fala: gibberlings3.net topico 37996. Anda junto do P305 (fala 5cddb135): o preconceito so acrescenta, nunca tira registro, missao ou conversa. Entra por |
 | P302 | copia | 29/12: 2060 certo em partida nos dez casos (7 campanhas e 3 bordas), na _prova-final-r; falta a versao final |
 | P303 | aberto |  |
-| P304 | aberto |  |
+| P304 | aberto | LEI NOVA 29/12/2026 (P341, fala 865e4b84), vale sobre o texto deste pedido: 5a edicao e BG3 valem como fonte. |
 | P305 | aberto |  |
 | P306 | aberto |  |
 | P307 | aberto |  |
-| P308 | fazendo | 28/12, 21h: dado de base das armas do IWD2 consertado no 2070 (maca, mangual e martelo sem o +1; Maca +5, Longa da Velocidade +1 e Cimitarra +4), com teste; instalacao e partida na fila (armas-base.lo |
-| P309 | fazendo | 28/12, 20h50: conta refeita com o dano contra grandes; proposta em docs/ARMAS-PROPOSTA-P309.md espera o sim dele; maca do IWD2 esta com o dado de base errado |
-| P310 | fazendo | 28/12: medida por jogo em docs/ARMAS-LIVROS.md: perfurante quase igual a corte; o resistido e o projetil. Falta a ficha por monstro e a CA por tipo |
+| P308 | fazendo | LEI NOVA 29/12/2026 (P341, fala 865e4b84), vale sobre o texto deste pedido: o dado de base segue o livro; o equilibrio entre armas pode vir de regra mais nova, com fonte. / antes: 28/12, 21h: dado de  |
+| P309 | fazendo | LEI NOVA 29/12/2026 (P341, fala 865e4b84), vale sobre o texto deste pedido: item original PODE perder forca se for melhor que todos do mesmo momento. / antes: 28/12, 20h50: conta refeita com o dano co |
+| P310 | fazendo | 30/12 04h55: flecha confirmada em partida (sem o vigia, 0 nos 14 imunes a projetil); falta instalar a leva 12, a p310/e, o livro para as especies que a wiki nao deixou ler e a CA por tipo |
 | P311 | copia | 28/12, 20h13: provado em partida na _prova-final-r (provar_tipo_dano.py): martelo esmaga, machado corta; falta a versao final |
 | P312 | fazendo | 28/12, 21h10: 2080 na copia: 9 corpos com foto, compra na loja e dado 2d4 do malho comum e do +4 certos em partida; falta a versao final |
-| P313 | fazendo | 28/12, 21h10: conta em estilos_conta.py mostra duas maos dominado por duas armas nos niveis 1, 10 e 20; regras do Combat & Tactics que servem de conserto em docs/ARMAS-LIVROS.md; falta escolher, escre |
+| P313 | fazendo | LEI NOVA 29/12/2026 (P341, fala 865e4b84), vale sobre o texto deste pedido: 5a edicao e BG3 valem como fonte. / antes: 28/12, 21h10: conta em estilos_conta.py mostra duas maos dominado por duas armas  |
 | P314 | aberto |  |
 | P315 | aberto |  |
-| P316 | aberto |  |
+| P316 | fazendo | 29/12: textos de 555 poderes prontos em univo-core/entregas-eet/poderes-textos.json (d7a117845); falta escrever o componente 2230 |
 | P317 | aberto |  |
 | P318 | aberto |  |
-| P319 | fazendo | 29/12: 15 fichas de 60, proposta, nada no jogo: os 9 de mago menos o desvairado, discipulo de dragao, mestre das feras, 3 druidas, 2 monges |
-| P320 | aberto |  |
-| P321 | aberto |  |
-| P322 | fazendo | 29/12, 00h50: 23 fichas de 60 em docs/FICHAS-CLASSES.md, 35 dos 168 poderes ja no jogo; falta 37 fichas, componente e partida |
+| P319 | copia | 29/12: 60 classes e kits sobem do 1 ao 30 em partida com os poderes certos (13 partidas), recrutas 15 de 15, esconder-se a vista certo; na _prova-classes; falta a versao final |
+| P320 | fazendo | LEI NOVA 29/12/2026 (P341, fala 865e4b84), vale sobre o texto deste pedido: kit original PODE perder forca, com fonte oficial; 5a edicao e BG3 valem como fonte. / antes: 29/12: com o 2190, juiz_classe |
+| P321 | fazendo | 30/12: 26 itens dominados decididos um a um com fonte (docs/ITENS-EM-EQUILIBRIO.md, ramo trab-p321); falta escrever o 2420, instalar e jogar |
+| P322 | fazendo | LEI NOVA 29/12/2026 (P341, fala 865e4b84), vale sobre o texto deste pedido: BG3 e 5a edicao confirmados por ele como fonte. / antes: 29/12: 2190 completo na _prova-classes e na _prova-congelada; os 8  |
 | P323 | fazendo | 29/12, 00h50: BG3 convertido onde ha equivalente nas 23 fichas; falta nas outras 37 |
 | P324 | aberto |  |
 | P325 | fazendo | 28/12, 22h15: ferramentas/fichas_classes.py cobra fonte, conversao e efeito de cada poder; 2 fichas de 60. Falta a pagina impressa, que as copias digitais nao trazem |
 | P326 | pronto | {'quando': '2026-12-28 22:16', 'como': 'Rafael: sim, apague a p78/certa', 'cmd': False} |
-| P327 | aberto |  |
-| P328 | fazendo | 29/12, 01h22: biblioteca, componente 2150 e os seis ladroes que viviam da media, testes em 0; falta a partida |
-| P329 | fazendo | 29/12: busca por classe na pericias.so e textos no 2150, testes em 0; falta a partida (mesma armadilha para ladrao, xama e monge) |
-| P330 | copia | 29/12 02h52: partida com saida 0 (~/.cache/eet-punga/p3), componente 2150 na leva em curso; falta a versao final |
-| P331 | aberto |  |
-| P332 | aberto |  |
-| P333 | aberto |  |
+| P327 | fazendo | 29/12: 2150 (furtividade, busca, punga) e 2160 (textos das passivas) provados em copia; falta a lista de 100% conferida na montagem nova |
+| P328 | copia | 29/12: em partida, 1573 jogadas seguem a regra (parado = Esconder-se, andando = Silencio), nenhuma fora; na _prova-*; falta a versao final |
+| P329 | copia | 29/12: em partida na _prova-final-r, o ladrao acha as tres armadilhas, o monge so as mecanicas e o xama so a magica; falta a versao final |
+| P330 | fazendo | 30/12: a lista de itens de historia nao lia as conversas (faltavam 432 itens); conserto com teste no ramo trab-p321; falta reinstalar do 2150 em diante e provar em partida |
+| P331 | fazendo | 29/12: 2220 (lado mau pago em 7 missoes do BG2, aTweaks) instalado na _prova-congelada; falta partida e fonte para BG1, SoD e Vales |
+| P332 | fazendo | 29/12: heroi mau passa pelas tres passagens e pela entrada do Trono sem perda (telemetria); 2180 provado; falta a lista de 100% |
+| P333 | fazendo | 29/12: 2200 (213 atos, virtude.so) e 2210 (108 moradores do Vale) instalados na _prova-congelada; falta partida; troca de alinhamento desligada ate o Rafael decidir |
+| P334 | fazendo | 29/12: escrito na fonte do 2190 (metade fora da natureza, terreno predileto); perdas medidas em partida pelo nucleo; falta instalar na leva 7, partida e juiz_classes |
+| P335 | fazendo | 29/12: escrito na fonte do 2190 (Voto de pobreza e Raio de Dor); falta instalar na leva 7, partida e juiz_classes |
+| P336 | fazendo | 29/12, 14h: a sessao da telemetria comecou o estudo (ferramentas/magias_que_valem.py), so leitura |
+| P337 | fazendo | 29/12, 14h: a sessao da telemetria comecou o estudo, junto do P336, so leitura |
+| P338 | aberto |  |
+| P339 | fazendo | 30/12 06h: componente 2430 escrito, teste de WeiDU 3 de 3: 431 itens a venda, 53 fora com motivo (docs/venda-fora.json); unico so depois do ultimo jogo em que se acha. Falta instalar (leva 13), repeti |
+| P340 | fazendo | 30/12: 7 armas acima de 1,5x na leva 12 parcial; ajuste decidido e simulado para 5 (Crom Faeyr ainda em 1,53 so com a Forca), motivo escrito para 2; falta escrever o 2420, instalar e jogar |
+| P341 | aberto |  |
+| P342 | fazendo | 29/12, 14h10: conta refeita (Forca 18 e 22, Arqueiro, armadura vestida, escudo; a loja test, de depuracao, saiu). Com Forca 18 lidera o arco; com 22, o dardo. Proposta com quatro limites oficiais ou n |
+| P343 | fazendo | 29/12 17h25: 2320 em 0 num jogo inteiro e na leva 10. Prova em partida rodou, mas a casa do cenario tampa seis de cada dez conjuradores: repetir em lugar aberto. Vistos: pares visiveis certos, morto e |
+| P344 | fazendo | 29/12 20h15: figura de area em escala; 24 pares ficam, com motivo; falta partida e a versao final |
+| P345 | fazendo | 29/12: componente 2370 escrito e testado com o WeiDU; falta instalar e medir em partida |
+| P346 | fazendo | 30/12 06h: p346/e olhada: fogo, gelo, raio, acido, veneno e magia com rastro proprio no golpe, espada comum sem; p346/d saida 0 no ar. Falta instalar o 2380 novo (leva 13) e a final |
+| P347 | fazendo | 29/12 23h: arremesso com tres movimentos sorteados pelos pesos do item, visto em partida no corpo novo e no antigo (p347/novo e p347/antigo); componente 2375 testado com o WeiDU. Falta instalar 2375 e |
+| P348 | fazendo | 30/12 06h: refeito com as poses do SA e do SX; o conferidor compara a silhueta (977 pares confundidos -> 0, minimo 0,14 no corpo novo e 0,05 no antigo). p348/h (homem alto) olhada em partida: 0 fora d |
+| P349 | fazendo | 30/12 06h: refeito com as poses do SA e do SX; o conferidor compara a silhueta (977 pares confundidos -> 0, minimo 0,14 no corpo novo e 0,05 no antigo). p348/h (homem alto) olhada em partida: 0 fora d |
+| P350 | fazendo | 30/12 06h: refeito com as poses do SA e do SX; o conferidor compara a silhueta (977 pares confundidos -> 0, minimo 0,14 no corpo novo e 0,05 no antigo). p348/h (homem alto) olhada em partida: 0 fora d |
+| P351 | aberto |  |
+| P352 | aberto |  |
+| P353 | aberto |  |
+| P354 | aberto |  |
+| P355 | aberto |  |
+| P356 | fazendo | 29/12 21h25: visto na _prova-classes com uma mao, duas maos, arco, duas armas e escudo; golpeado, carregado e morto no meio, com o cajado; faltam a varinha na mao, medir ataque, defesa e tempo de conj |
+| P357 | fazendo | 29/12 23h: certo em partida em corpo alto e baixo, quatro direcoes: aberto embaixo do brilho, some no fim, nada na magia da memoria (p357/e). Faltam sacerdote e ladrao, a pagina do livro, instalar o 2 |

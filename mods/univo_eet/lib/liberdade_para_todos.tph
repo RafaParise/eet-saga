@@ -1,0 +1,50 @@
+// liberdade_para_todos.tph - P320 e P341 (30/12/2026): soltar quem foi aprisionado era o unico obstaculo da saga que so mago, feiticeiro e bardo resolviam (medido: so_uma_classe.py JOGO).
+// Item novo UVLIBER: o pergaminho de Liberdade original (SCRL9Z, mesmo efeito, mesmo preco), sem trava de classe nem de Inteligencia e sem a habilidade de copiar no grimorio. O SCRL9Z nao muda.
+// Fontes: Baldur's Gate 3 (qualquer personagem lanca de um pergaminho, seja qual for a classe) e o proprio jogo, que ja faz assim o Pergaminho de Pedra para Carne (SCRLPET). Vende-se onde ele se vende, dois por loja.
+COPY_EXISTING ~scrl9z.itm~ ~override/uvliber.itm~
+  READ_LONG  0x64 uv_hab
+  READ_SHORT 0x68 uv_n
+  READ_LONG  0x6a uv_fx
+  READ_SHORT 0x70 uv_vestir
+  READ_SHORT (uv_hab + 0x1e) uv_q
+  READ_SHORT (uv_hab + 0x20) uv_i
+  PATCH_IF uv_n != 2 OR uv_fx != uv_hab + 112 OR uv_vestir != 0 OR uv_q != 1 OR uv_i != 0 OR SOURCE_SIZE != uv_fx + 96 BEGIN
+    PATCH_FAIL ~SCRL9Z.ITM nao tem o formato esperado: refazer liberdade_para_todos.tph~
+  END
+  DELETE_BYTES (uv_fx + 48) 48       // o efeito e a habilidade de copiar no grimorio
+  DELETE_BYTES (uv_hab + 56) 56
+  WRITE_SHORT 0x68 1
+  WRITE_LONG  0x6a (uv_hab + 56)
+  WRITE_LONG  0x1e 0                 // qualquer classe, raca e tendencia
+  WRITE_BYTE  0x29 0                 // e qualquer kit
+  WRITE_BYTE  0x2b 0
+  WRITE_BYTE  0x2d 0
+  WRITE_BYTE  0x2f 0
+  WRITE_SHORT 0x24 0                 // nivel, atributos
+  WRITE_SHORT 0x26 0
+  WRITE_BYTE  0x28 0
+  WRITE_BYTE  0x2a 0
+  WRITE_BYTE  0x2c 0
+  WRITE_BYTE  0x2e 0
+  WRITE_SHORT 0x30 0
+  SAY NAME1 @1643
+  SAY NAME2 @1643
+  SAY UNIDENTIFIED_DESC @1644
+  SAY DESC @1644
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.sto$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x9b BEGIN
+    READ_LONG 0x34 uv_o
+    READ_LONG 0x38 uv_n
+    SET uv_pedra = 0
+    SET uv_ja = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      READ_ASCII (uv_o + 28 * uv_i) uv_item (8) NULL
+      PATCH_IF ~%uv_item%~ STRING_EQUAL_CASE ~scrlpet~ BEGIN SET uv_pedra = 1 END
+      PATCH_IF ~%uv_item%~ STRING_EQUAL_CASE ~uvliber~ BEGIN SET uv_ja = 1 END
+    END
+    PATCH_IF uv_pedra = 1 AND uv_ja = 0 BEGIN
+      ADD_STORE_ITEM ~uvliber~ AFTER ~scrlpet~ #1 #0 #0 ~IDENTIFIED~ #2
+    END
+  END
+BUT_ONLY

@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- 2510: Pergaminho de Liberdade para qualquer classe (P320, P341); 2520: a fala que da registro no diario sai primeiro (P306)
+- Convidados: item dado ao setimo ou oitavo não sai em dobro, e o familiar recem-chamado não toma a vaga (parise-linux, 0417 e 0421)
+- Fala triada; auditoria final atualizada pelo programa
 - P301 e P305 em copia
 - Merge branch 'trab-venda'
 - P339: a munição a venda respeita o teto do P300; a +5 sai da lista (400 a venda, 84 fora)

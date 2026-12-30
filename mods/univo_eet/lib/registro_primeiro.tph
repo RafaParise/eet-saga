@@ -1,0 +1,12 @@
+// registro_primeiro.tph - P306 (30/12/2026): 23 conversas do primeiro jogo sorteavam a fala, e quem falava uma vez podia nunca ver a que poe registro no diario. Agora essas saem primeiro, uma vez cada;
+// depois o sorteio volta a ser o de antes. Nenhuma fala nova, tirada ou mudada. O .d e gerado na montagem (gerar_registro_primeiro.py, parise-linux), porque leva numero de estado. Conferir: registro_primeiro.py JOGO
+COMPILE ~univo_eet/registro/registro_primeiro.d~
+
+// erro de grafia da traducao, visto na mesma leitura: "a viajem" (com j e o verbo). So se o texto ainda for esse
+ACTION_GET_STRREF 200358 uv_txt
+OUTER_PATCH_SAVE uv_novo ~%uv_txt%~ BEGIN
+  REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~ a viajem que ~ ~ a viagem que ~
+END
+ACTION_IF NOT ~%uv_novo%~ STRING_EQUAL ~%uv_txt%~ BEGIN
+  STRING_SET_EVALUATE 200358 ~%uv_novo%~
+END

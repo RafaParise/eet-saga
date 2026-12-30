@@ -899,6 +899,23 @@ Peso: 1~
 @1639 = ~O último gesto de conjurar do monge e dos elmos antigos aponta para o lado certo~
 @1640 = ~Itens de usar: o preço da Essência Espiritual vale a cura que ela dá~
 @1641 = ~Poderes de criaturas: duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz~
+@1642 = ~Pergaminho de Liberdade que qualquer classe lê, nos templos e lojas que vendem o de Pedra para Carne~
+@1643 = ~Pergaminho de Liberdade~
+@1644 = ~Um pergaminho de runas mágicas que qualquer classe de personagem pode ler, possuindo ou não habilidades mágicas. Lido em voz alta na área onde alguém foi aprisionado, ele traz a vítima de volta ao lugar exato onde estava quando a terra a engoliu.
+
+ESTATÍSTICAS:
+
+– Liberdade (9º nível, Abjuração)
+  Liberta da área todas as criaturas presas pelo feitiço Aprisionamento
+  Cancela o feitiço Labirinto e traz de volta quem estava perdido nele
+  Alcance: a área onde o pergaminho é lido
+  Tempo de Lançamento: 5
+  Jogada de Salvamento: Nenhuma
+
+Não pode ser copiado para o grimório.
+
+Peso: 0~
+@1645 = ~Quem sorteia o que vai dizer conta primeiro o que vai para o diário~
 @8601 = ~Sopro Gélido~
 @8602 = ~Sopro Gélido
 

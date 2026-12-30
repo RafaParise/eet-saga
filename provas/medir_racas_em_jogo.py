@@ -19,7 +19,7 @@ p, v, mm, E, r = q.p, q.v, q.mm, q.E, q.r
 GNOMOS = {"uvg01": (2, (1, 0, 0)), "uvg03": (2, (3, 0, 0)), "uvg04": (2, (4, 0, 0)), "uvg06": (2, (6, 0, 0)), "uvg08": (2, (8, 0, 0)), "uvg09": (2, (9, 0, 0)), "uvg20": (2, (20, 0, 0)),
           "uvg0308": (7, (3, 8, 0)), "uvg0707": (7, (7, 7, 0)), "uvg0225": (10, (2, 2, 5))}
 ANDAM = {"uvanda0": None, "uvanda1": "UVS_MBOS", "uvanda2": None, "uvanda3": "UVS_MBOS", "uvanda4": "SPCL151"}  # o ultimo, com os +2 do barbaro, e a regua: a medida tem de enxerga-lo
-RUA, LONGE, ANDA_MS = (1392, 828), 700, 8000  # a mesma rua livre do medir_regras_classe.py
+RUA, LONGE, ANDA_MS = (1392, 828), 700, 4500  # a mesma rua livre do medir_regras_classe.py
 HUMANO = 0x6100
 
 
@@ -43,8 +43,8 @@ def fases():
     out += [(2500, " ".join(em(n, 'ApplySpellRES("SR_SVIRF",Myself)') for n in GNOMOS) + " " + " ".join(em(n, f'ApplySpellRES("{z}",Myself)') for n, z in ANDAM.items() if z)),
             (14000, "uvLog('14 s')"), salva, (1500, "uvLog('salvo 1.')")]
     out += [(3000, " ".join(em(n, f"JumpToPoint([{x}.{y + 40 * i}])") for i, n in enumerate(ANDAM)) + " " + E(f"MoveViewPoint([{x + LONGE // 2}.{y + 80}],INSTANT)")),
-            (3000, " ".join(em(n, f"MoveToPoint([{x + LONGE}.{y + 40 * i}])") for i, n in enumerate(ANDAM))), (1200, "uvLog('andando')"), (100, E("SaveGame(1)")), (1500, "uvLog('salvo 2.')"),
-            (ANDA_MS, E("SaveGame(1)")), (1500, "uvLog('salvo 3.')"),
+            (1000, " ".join(em(n, f"MoveToPoint([{x + LONGE}.{y + 40 * i}])") for i, n in enumerate(ANDAM))), (ANDA_MS, E("SaveGame(1)")), (100, "uvLog('salvo 2.')"),  # o prazo conta DEPOIS da acao
+            (1500, E("SaveGame(1)")), (1500, "uvLog('salvo 3.')"),
             (50000, "uvLog('75 s')"), salva, (1500, "uvLog('salvo 4.')"), (400, "uvLog('fim')")]
     return out
 
@@ -88,13 +88,13 @@ def julgar(cedo, tarde, antes, depois):
     andou = {n: abs(depois[n][0] - antes[n][0]) for n in ANDAM if n in antes and n in depois}
     sem, com, barbaro = ([andou.get(n, 0) for n, z in ANDAM.items() if z == q_] for q_ in (None, "UVS_MBOS", "SPCL151"))
     texto = f"sem {sem}, com +1 {com}, com os +2 do barbaro {barbaro}"
-    if min(sem + com + barbaro) < 200 or any(z[0] > RUA[0] + LONGE - 20 or z[0] < RUA[0] + 5 for q_ in (antes, depois) for z in (q_[n] for n in andou)):
+    if min(sem + com + barbaro) < 150 or any(z[0] > RUA[0] + LONGE - 20 or z[0] < RUA[0] + 5 for q_ in (antes, depois) for z in (q_[n] for n in andou)):
         out.append((None, f"passo: caminhada curta demais ou ja no fim da rua ({texto})"))
-    elif barbaro[0] <= max(sem) or max(sem) - min(sem) > 16:
+    elif barbaro[0] <= max(sem) or max(sem) - min(sem) > 24:
         out.append((None, f"passo: a medida nao enxerga nem o barbaro, ou os iguais andaram diferente ({texto})"))
     else:
         razao = sum(com) / sum(sem)
-        out.append((min(com) > max(sem) and razao <= 1.2, f"passo: {texto}: {razao:.2f} vez(es)"))
+        out.append((min(com) > max(sem) and 1.1 <= razao <= 1.25, f"passo: {texto}: {razao:.2f} vez(es)"))
     return out
 
 

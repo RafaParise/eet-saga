@@ -21,7 +21,7 @@ OP_ATR = {44: 0, 15: 1, 10: 2, 19: 3, 49: 4, 6: 5}
 LADRAO = {92: "furtar bolsos", 90: "abrir fechaduras", 91: "achar armadilhas", 59: "mover-se em silêncio", 275: "esconder-se", 276: "detectar ilusões", 277: "armar armadilhas"}
 COL_LADRAO = dict(zip(("PICK_POCKETS", "OPEN_LOCKS", "FIND_TRAPS", "MOVE_SILENTLY", "HIDE_IN_SHADOWS", "DETECT_ILLUSION", "SET_TRAPS"), LADRAO.values()))
 ELEMENTO = {27: "ácido", 28: "frio", 29: "eletricidade", 30: "fogo"}
-SOMA = {18: "vida no nível 1", 166: "resistência à magia", 108: "reputação", 63: "visão no escuro", 69: "indetectável", 176: "passo", 233: "perícia com machado"}
+SOMA = {18: "vida no nível 1", 166: "resistência à magia", 108: "reputação", 63: "visão no escuro", 69: "indetectável", 233: "perícia com machado"}
 # numero da raca na tela: (linha das tabelas, texto da raca, nome)
 BASE = {1: ("HUMAN", 9550, "Humano"), 2: ("ELF", 9552, "Elfo"), 3: ("HALF_ELF", 9555, "Meio-elfo"), 4: ("DWARF", 9551, "Anão"), 5: ("HALFLING", 9554, "Halfling"), 6: ("GNOME", 9553, "Gnomo"),
         7: ("HALFORC", 53191, "Meio-orc")}
@@ -44,6 +44,8 @@ def aplicar(olhos, ajuste, efeitos):
             mais(SOMA[op], p1 or 1)
         elif op == 0:
             mais("CA contra projéteis" if p2 == 2 else "CA natural", p1 if p2 == 2 else 10 - p1)
+        elif op == 126 and p2 == 5:
+            mais("passo", p1 - 100)
         elif op == 37:
             mais("salvamento contra magias", p1)
         elif op == 325:
