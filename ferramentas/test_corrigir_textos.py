@@ -128,3 +128,8 @@ def test_mod_e_correcao_dizem_o_mesmo():
     falas = dict(re.findall(r"(?ms)^(@8[3-5]\d) = ~(.*?)~$", t))
     velhas = [a for a, _ in X.so_se_houver()]
     assert not [n for n, f in falas.items() if f in velhas] and not re.search(r"(?i)espirr|meu chá|bêbados", " ".join(falas.values()))
+
+
+def test_a_copia_so_vigia_a_propria_pasta(tmp_path):
+    assert X.onde_vigiar(tmp_path / "Jogos/_prova-x") == (tmp_path / "Jogos/_prova-x").resolve()
+    assert X.onde_vigiar(tmp_path / "EET/eet") == (tmp_path / "EET").resolve()

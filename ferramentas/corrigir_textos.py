@@ -252,6 +252,12 @@ def biografias(pasta):
     return {i: E.texto_bio(arqs[f"{n.upper()}.BIO"].read_bytes()) for n, i in E.ler_registro(pasta)[1].items()}
 
 
+def onde_vigiar(pasta):
+    """a pasta em que um WeiDU aberto atrapalha: a base inteira do jogo instalado, ou so a copia, se for _prova-* (ao lado dela moram as copias das outras sessoes; 30/12/2026)"""
+    pasta = Path(pasta).resolve()
+    return pasta if pasta.name.startswith("_prova-") else pasta.parent
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pasta", type=Path)
@@ -263,7 +269,7 @@ def main(argv=None):
     if not (lang / "dialog.tlk").is_file():
         print(f"NAO da: falta {lang / 'dialog.tlk'}")
         return 2
-    if (a.aplicar or a.desfazer) and I.weidu_na_base(a.pasta.resolve().parent):
+    if (a.aplicar or a.desfazer) and I.weidu_na_base(onde_vigiar(a.pasta)):
         print("NAO da: ha WeiDU aberto nesta base")
         return 2
     pares, regras, nums, mods = trocas(), presas(), numeradas(), so_se_houver()

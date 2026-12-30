@@ -9,7 +9,10 @@ C=$(realpath "$1"); E=$HOME/Projetos/univo-core/entregas-eet; export Q=${Q:-$HOM
 [[ $C == */Jogos/_prova-* ]] || { echo "so numa copia _prova-*"; exit 2; }
 fim() { echo "$(date +%T) FIM saida $1${2:+: $2}"; exit "$1"; }
 p() { local n=$1; shift; "$@" > "$Q/$n.txt" 2>&1 </dev/null; local s=$?; echo $s > "$Q/$n.passo"; echo "$(date +%T) $n: saida $s"; return $s; }
-for _ in $(seq 180); do pgrep -x weidu > /dev/null || break; sleep 5; done; ! pgrep -x weidu > /dev/null || fim 1 "WeiDU de outra sessao"
+# so o WeiDU que trabalha NESTA copia: o de outra sessao, noutra pasta, nao atrapalha (30/12: o do nucleo fez a leva 15 esperar a toa)
+weidu_aqui() { local x; for x in $(pgrep -x weidu); do [ "$(readlink "/proc/$x/cwd")" = "$C" ] && return 0; done; return 1; }
+for _ in $(seq "${ESPERAS:-180}"); do weidu_aqui || break; sleep 5; done; ! weidu_aqui || fim 1 "WeiDU aberto nesta copia"
+[ -z "${SO_A_ESPERA:-}" ] || fim 0 "so a espera (teste)"
 python3 - <<'PY' || fim 1 "lista de textos"
 import json
 from pathlib import Path
