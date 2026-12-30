@@ -6,8 +6,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 140 |
 | Provado em cópia | 18 |
-| Em andamento | 72 |
-| Na fila | 45 |
+| Em andamento | 74 |
+| Na fila | 43 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 2 |
@@ -181,7 +181,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P329 | Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais | Na versão final: docs com toda classe e kit que acha armadilha (tirados do jogo por programa), como cada um acha e o que consegue fazer com ela, pelo livro com página ou link; diferença medida em partida com a mesma armadilha para ladrão, xamã e monge; texto igual ao efeito; sem quebrar o P275 (quem acha também tenta desarmar) |
 | P330 | Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo | Na versão final: em partida, quem tem Punga ataca corpo a corpo e o jogo tenta o roubo sozinho, com chance pela perícia e regra de livro com página ou link; item roubado vai para a mochila e some do inimigo, sem duplicar; item de história e item preso nunca saem; falha tem consequência escrita; funciona com mochila cheia; vale para todas as classes que têm Punga; texto igual ao efeito |
 
-## 🔨 Em andamento (72)
+## 🔨 Em andamento (74)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -210,6 +210,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P177 | Revisar projetos iguais ou parecidos com o dele (EET com Icewind Dale também): o que fazem, relatos de defeito e soluções | Docs com cada projeto achado, versão, data, lista de mods e ordem comparada com a nossa, os defeitos relatados lá medidos aqui, e o que vale trazer |
 | P178 | Ver novidades e atualizações de cada mod instalado | Tabela com 100% dos mods: versão instalada, última publicada com data e link, o que mudou, e a decisão (atualizar agora, na versão 2 ou não, com motivo) |
 | P181 | Feitiços que ficam inúteis na dificuldade máxima (ex.: Dormir) adaptados para funcionar, se couber dentro das regras | Na versão final, na dificuldade em que ele joga: docs com 100% dos feitiços que têm limite de nível ou dado de vida ou que a dificuldade anula, o que a dificuldade muda (medido em jogo), a regra do livro e a decisão de cada um; Dormir e os outros adaptados pegam as mesmas criaturas que pegariam na dificuldade normal, e nenhuma a mais, provado em jogo antes e depois; saída 0 |
+| P185 | Varinha na mão ao usar, com o mesmo desenho do ícone, e animação própria de usar a varinha | Em jogo, foto de cada varinha do jogo na mão durante o uso, igual ao ícone (comparada por programa); a mão e a arma de antes voltam depois; tempo de uso igual ao original; docs com o que o motor não permite |
+| P186 | Animação de beber poção e de ler pergaminho, com o frasco e o pergaminho iguais ao ícone, no tempo original de lançamento | Em jogo, sequência de fotos de beber e de ler em corpo alto e baixo, homem e mulher; o objeto na mão tem a cor e a forma do ícone; tempo de uso medido igual ao original antes e depois; docs com o que o motor não permite |
 | P191 | Revisar as habilidades passivas, vantagens e fraquezas de TODAS as raças e sub-raças (o duergar e a cegueira são só exemplo), pelo contexto, pela história e pelas regras reais | Na versão final: docs com cada raça e sub-raça jogável e cada característica do livro (visão, resistências, imunidades, bônus, fraquezas, poderes): fonte com livro e página ou arquivo do jogo original, o que o jogo tem hoje e a decisão; programa em 0 para característica sem fonte, ou que cabe no motor e falta; efeito de cada uma medido em jogo, saída 0 |
 | P196 | Item que, posto no inventário, não pode mais ser removido por estar mal feito | Na versão final: programa em 0 para item alcançável que não se largue, mova ou tire sem ser maldito de propósito (os malditos de verdade listados com o motivo); prova em jogo de vestir, tirar e largar um exemplar de cada caso consertado |
 | P197 | Saco de armazenamento com muitos itens abre na hora e não trava dentro da janela ao ver os itens; vale para todas as bolsas, inclusive o cinturão de munição | Na versão final: tempo medido em jogo de abrir e rolar cada tipo de bolsa, vazia e com centenas de itens, antes e depois: cheia abre sem espera perceptível (até 0,3 s a mais que a vazia) e rola sem travar; lista de 100% das bolsas |
@@ -258,7 +260,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P347 | Mais formas de arremessar e de golpear, somadas às originais e sorteadas, para nunca ver sempre o mesmo movimento | Na versão final: docs com os movimentos de cada tipo de arma e de cada corpo, os originais e os novos; 0 movimento original removido (comparado por conteúdo); toda arma de arremesso e de mão com pelo menos três movimentos sorteados; sequência de fotos em luta mostrando os diferentes, em corpo novo e antigo; arma sempre na mão certa (mao_e_arma.py em 0) |
 | P356 | Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta | Na versão final: em partida, sequência de fotos com arma de uma mão, de duas mãos, arco, duas armas e escudo: a arma sai da mão, aparece guardada, o feitiço sai e ela volta; varinha usada fica na mão; ataque, defesa e tempo de conjuração iguais aos de antes; interrompido, morto ou carregado no meio, a arma volta; depende do P125 |
 
-## 📋 Na fila (45)
+## 📋 Na fila (43)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -272,8 +274,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P180 | Todos os feitiços ao mesmo tempo, com os comportamentos errados: o efeito de cada um tem de ser o que o texto e a regra dizem | Na versão final: prova com muitos conjuradores lançando 100% dos feitiços ao mesmo tempo, dos dois lados, sem queda, sem efeito que fica preso depois de vencer e com o save abrindo; texto_efeito.py e feitiços em 0; cada feitiço que faz coisa diferente do texto ou da regra listado em docs com o conserto; saída 0 |
 | P182 | As decisões do jogador influenciam o alinhamento dele, se for possível | Em todos os jogos da saga: programa lista 100% das respostas de diálogo com a classificação (boa, neutra, má, ou sem peso) e o motivo; escolhas boas ou más somam e mudam o alinhamento do personagem, visto em jogo com foto da ficha antes e depois; o que acontece com paladino, ranger, druida, monge, itens e kits presos ao alinhamento escrito e provado; nenhum texto nem enredo original reescrito; saída 0 |
 | P183 | Marcador nas conversas: resposta de alinhamento bom em verde, neutro em azul e mau em vermelho, para indicar o que pode mudar ou manter o alinhamento | Em todos os jogos da saga: foto de conversa com as três cores; a cor de cada resposta sai da mesma lista que muda o alinhamento (programa compara: 0 diferença); resposta sem peso fica na cor de hoje; legível nas interfaces da versão final; saída 0 |
-| P185 | Varinha na mão ao usar, com o mesmo desenho do ícone, e animação própria de usar a varinha | Em jogo, foto de cada varinha do jogo na mão durante o uso, igual ao ícone (comparada por programa); a mão e a arma de antes voltam depois; tempo de uso igual ao original; docs com o que o motor não permite |
-| P186 | Animação de beber poção e de ler pergaminho, com o frasco e o pergaminho iguais ao ícone, no tempo original de lançamento | Em jogo, sequência de fotos de beber e de ler em corpo alto e baixo, homem e mulher; o objeto na mão tem a cor e a forma do ícone; tempo de uso medido igual ao original antes e depois; docs com o que o motor não permite |
 | P198 | Todas as bolsas (saco, cinturão de munição, aljava, estojos e as demais) pintáveis pela lógica do Rupert: a tinta de couro pinta só a parte de couro, a de metal só o metal, e assim por diante | Na versão final: programa em 0 para bolsa sem as partes por material marcadas; foto no Rupert e no inventário de cada tipo de bolsa pintada, com só a parte daquele material mudando; a cor continua depois de salvar e carregar |
 | P206 | Nunca remover classe original: 100% das classes e kits do Baldur's Gate 1 e 2 e do Icewind Dale 1 e 2 continuam escolhíveis, e as novas só se somam | Na versão final: programa lê as classes e kits dos cinco jogos originais e dá 0 para qualquer um que falte na criação; todos abertos na tela de criação com foto |
 | P239 | Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost | Na versão final: programa lista 100% das áreas da saga com encontro de estrada, ponto de surgimento ou emboscada, e cada uma tem tabela sorteada com vários grupos que combinam com o lugar e o nível, com mago e clérigo entre eles, ou motivo escrito; inimigos de missão e da história intactos (programa em 0); mesma área visitada várias vezes em jogo dá grupos diferentes, com foto; saída 0 |

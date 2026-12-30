@@ -58,6 +58,15 @@ def test_a_arma_das_costas_encosta_em_cada_corpo():
         assert abs(x.mean() - 50 * (borda + g.FOLGA)) < 1.5
 
 
+def test_o_escudo_nas_costas_fica_de_pe_e_estreita_de_lado():
+    m = np.full((30, 20), 7, np.uint8)
+    q, c = g.guardada(*g.face([(m, 0, 0), (m[:, :5], 0, 0)]), g.ESCUDO, [[(0, -50)]] * 9, 0, .1)
+    lado = [q[(c[d] or c[9 + d])[0]][0].shape for d in range(9)]
+    assert all(abs(h - 30) <= 1 for h, _ in lado)
+    assert lado[0][1] == lado[8][1] >= 19 and lado[4][1] <= 7
+    assert c[0] and c[9 + 8]  # atras de quem olha para nos, na frente de quem esta de costas
+
+
 def test_corpo_antigo_tem_dezesseis_direcoes_e_as_impares_so_andam():
     e = [(np.full((9, 9), 5, np.uint8), 4, 50)]
     arq = {m + l: (e, [[0] * (3 if (i % 8 > 4) == bool(l) else 0) for i in range(n)]) for m, n in (("G1", 72), ("W2", 8), ("CA", 64)) for l in ("", "E")}

@@ -34,11 +34,13 @@ VISTA = .6       # quanto um passo para o fundo sobe na tela; a altura encolhe p
 COSTAS = ((.02, -.17, .63), (.50, .0, 1.0), .75)
 CINTURA = ((-.165, -.07, .40), (-.04, .42, .85), .45)
 CINTURA_O = ((.165, -.07, .40), (.04, .42, .85), .45)
+ESCUDO = ((.0, -.17, .60), (1.0, .0, .0), .75)  # nas costas so enquanto se conjura; em paz ele fica no braco
 FOLGA = .02      # da borda das costas ao meio da arma: o que cada corpo tem de costas se mede (dorso), porque o anao tem o dobro da elfa
 FIXOS = {"WQL": ("CHMB",), "WQN": ("CHFB",), "WQM": ("CEMB", "CEFB"), "WQS": ("CDMB", "CDFB", "CIMB", "CIFB")}  # corpos do proprio motor, que nenhum .ini lista
 VELHOS = ("WPL", "WPM", "WPS")
 
 
+ESCUDOS = (12, 41, 47, 49, 53)
 PESADA = (17, 21, 22, 25, 26, 29, 30, 44)  # tipos de item: maca, martelo, estrela da manha, machado, cajado, lanca, alabarda, clava
 
 
@@ -83,6 +85,23 @@ def reta(fontes, cabecas):
     r[ok] = m[o[..., 1][ok], o[..., 0][ok]]
     r[r == 1] = 0
     return emenda(r), s
+
+
+def face(qs):
+    """o escudo visto de frente: o quadro em que ele aparece maior"""
+    m = max((q[0] for q in qs), key=lambda m: int((m > 1).sum()), default=np.zeros((1, 1), np.uint8))
+    y, x = np.nonzero(m > 1)
+    if len(x) < 6:
+        return None
+    r = m[y.min():y.max() + 1, x.min():x.max() + 1].copy()
+    r[r == 1] = 0
+    y, x = np.nonzero(r)
+    q = np.stack([x, y], 1) - (x.mean(), y.mean())
+    v = np.linalg.svd(q, full_matrices=False)[2]
+    if np.ptp(q @ v[0]) > 1.15 * np.ptp(q @ v[1]):  # comprido: no braco ele vai torto, nas costas fica de pe
+        a = math.pi / 2 - math.atan2(*(v[0] * (1 if v[0][1] > 0 else -1))[::-1])
+        r = girada(r, 1, math.cos(a), math.sin(a))[0]
+    return r, 1
 
 
 def emenda(r):
@@ -169,7 +188,7 @@ def fila_velha(e):
 def guardada(r, s, lugar, cabecas, parado, dorso=None):
     """(quadros, ciclos) do GD. parado = onde comeca na fila o grupo de quem esta em pe a vontade, a pose reta (um numero, ou um por direcao); dorso = onde acabam as costas"""
     meio, cabo, segue = lugar
-    if dorso is not None and lugar is COSTAS:
+    if dorso is not None and lugar is not CINTURA and lugar is not CINTURA_O:
         meio = (meio[0], -dorso - FOLGA, meio[2])
     parados = parado if isinstance(parado, list) else [parado] * len(cabecas)
     alt = -np.median([c[k][1] for c, k in zip(cabecas, parados)])  # a altura da cabeca deste conjunto
@@ -180,7 +199,8 @@ def guardada(r, s, lugar, cabecas, parado, dorso=None):
         p, _ = na_tela(np.array(meio) * alt, d)
         t, _ = na_tela(np.array((v[0], v[1], v[2] * .8)), d)
         fundo = na_tela(np.array(meio), d)[1]
-        q = girada(r, s, -t[0], -t[1], math.hypot(*t))
+        # o escudo fica de pe e so estreita conforme a pessoa vira de lado; a arma aponta para onde o cabo manda
+        q = girada(r, s, 1, 0, abs(math.cos(d * math.pi / 8))) if lugar is ESCUDO else girada(r, s, -t[0], -t[1], math.hypot(*t))
         base = cabecas[d][parado]
         lista, vistos = [], {}
         for c in cabecas[d]:
@@ -190,7 +210,7 @@ def guardada(r, s, lugar, cabecas, parado, dorso=None):
                 vistos[k] = len(quadros)
                 quadros.append((q[0], q[1] - k[0], q[2] - k[1]))
             lista.append(vistos[k])
-        na_frente = d == 4 or fundo > .02 or (lugar is not COSTAS and d != 8 and fundo > -.12)  # d = 4, de lado: a arma das costas passa por cima da capa
+        na_frente = d == 4 or fundo > .02 or (lugar in (CINTURA, CINTURA_O) and d != 8 and fundo > -.12)  # d = 4, de lado: a arma das costas passa por cima da capa
         (frente if na_frente else atras).append(lista)
         (atras if na_frente else frente).append([])
     return quadros, atras + frente
@@ -211,14 +231,16 @@ def grava(quadros, ciclos, pal):
 
 
 def tipos(j):
-    """letras -> 'costas' ou 'cintura', pela maioria dos itens que as usam (marca de duas maos do item; arco e besta tambem vao nas costas); com '+cabeca', a ponta pesada
+    """letras -> 'costas' ou 'cintura', pela maioria dos itens que as usam (marca de duas maos do item; arco e besta tambem vao nas costas) ou 'escudo'; com '+cabeca', a ponta pesada
     fica para cima (maca, martelo, machado, lanca, alabarda, cajado); espada, adaga, arco, funda e mangual ficam com o cabo para cima"""
     c = collections.defaultdict(collections.Counter)
     for n in j.nomes(ITM):
         b = j.pega(n, ITM)
         l = b[0x22:0x24].decode("latin1").strip("\0 ").upper()
         t = struct.unpack_from("<H", b, 0x1C)[0]
-        if len(l) == 2 and t in (5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 44, 57, 69):
+        if len(l) == 2 and t in ESCUDOS:
+            c[l]["escudo"] += 1
+        elif len(l) == 2 and t in (5, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 44, 57, 69):
             c[l][("costas" if struct.unpack_from("<I", b, 0x18)[0] & 2 or t in (15, 27) else "cintura") + ("+cabeca" if t in PESADA else "")] += 1
     return {l: x.most_common(1)[0][0] for l, x in c.items()}
 
@@ -270,6 +292,12 @@ class Fonte:
             self.bordas[alt] = float(np.median(l)) if l else -COSTAS[0][1] - FOLGA
         return self.bordas[alt]
 
+    def em_pe(self, alt, letras):
+        """os quadros do escudo com a pessoa em pe a vontade (grupo 2 do G1); nos de golpe ele sai torto, ou o arquivo traz ate uma pessoa inteira (WQLD1A1)"""
+        qs, cic = self.le(f"{alt}{letras}G1")[:2]
+        n = 8 if alt in VELHOS else 9
+        return [qs[i] for c in cic[2 * n:3 * n] for i in c if i < len(qs)]
+
     def faz(self, alt, letras, lugar):
         """os bytes do GD, ou None se a arma nao tem desenho"""
         e, fontes, cab, pal = self.elmos(alt), [], [], None
@@ -279,13 +307,13 @@ class Fonte:
                 fontes.append(x[:2])
                 qs, cic = e.get(m, ([], []))
                 cab.append({n: cabeca(qs[c2[i]]) for c1, c2 in zip(x[1], cic) for i, n in enumerate(c1) if i < len(c2)})
-        r = reta(fontes, cab) if fontes else None
+        r = None if not fontes else face(self.em_pe(alt, letras)) if lugar == "escudo" else reta(fontes, cab)
         if r is None:
             return None
         r, s = r
         if lugar.endswith("+cabeca") and (r[:, :r.shape[1] // 2] > 0).sum() < (r > 0).sum() / 2:
             r = r[:, ::-1]
-        l = COSTAS if lugar.startswith("costas") else CINTURA_O if letras.endswith("O") else CINTURA
+        l = ESCUDO if lugar == "escudo" else COSTAS if lugar.startswith("costas") else CINTURA_O if letras.endswith("O") else CINTURA
         return grava(*guardada(r, s, l, *self.fila(alt), self.dorso(alt)), pal)
 
 

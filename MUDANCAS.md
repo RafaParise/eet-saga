@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Desenho do P185 e do P186 pelo que o motor permite
+- P356: escudo vai as costas enquanto conjura; prova de feitiço com cada arma, golpeado, carregado e morto no meio; elfa e humano com a espada junto das costas em partida
 - P125: arma guardada nos corpos antigos do BG1 e distância das costas medida em cada corpo; vistos em partida humano e anão antigos, humano, elfa, ogro e kobold
 - P125: segunda arma fica atrás do corpo quando esta do outro lado; escudo, duas armas, arco e besta vistos em partida
 - 2290 parte 9: elementais do Ar e da Água e Djinn da equipe com o redemoinho, o engolfar e as resistências do livro; os do inimigo não mudam; 19 de 19 em partida

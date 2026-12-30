@@ -268,7 +268,7 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 - **Mods de personagens:** todos os que couberem, traduzidos e com marca de origem P49 💡 P78 💡 P79 💡 P80 💡
 - **Arte refeita:** ícones, figuras e modelos de todos os itens e personagens, cada arma com o próprio boneco P115 💡 P116 💡 P120 💡 P123 💡 P130 💡 P133 💡 P147 💡
 - **O que se carrega, à vista:** bolsas, aljavas, armas nas costas e na cintura, capas, anéis e o Boo no ombro do Minsc P124 💡 P125 🔨 P188 💡 P189 💡 P190 💡
-- **Gestos:** varinha na mão, beber a poção, ler o pergaminho, frascos que voam iguais ao ícone P185 📋 P186 📋 P187 💡
+- **Gestos:** varinha na mão, beber a poção, ler o pergaminho, frascos que voam iguais ao ícone P185 🔨 P186 🔨 P187 💡
 - **Raça e classe no corpo:** asas, chifres, olhos, escamas e auras P193 💡 P194 💡
 - **Luz e escuridão** valendo para cada raça P192 💡
 - **Escolhas que mudam o alinhamento**, com marca nas respostas P182 📋 P183 📋
@@ -532,7 +532,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 187 componentes, um a um |
 
-Em números: 740 programas em Python e 2741 testes automáticos.
+Em números: 740 programas em Python e 2742 testes automáticos.
 
 ## Como o trabalho é conferido
 

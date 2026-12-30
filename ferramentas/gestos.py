@@ -2,7 +2,7 @@
 """gestos.py - P125: compila a biblioteca que mostra no corpo o que o personagem faz e carrega (gestos/gestos.c). O lancador a poe no jogo quando os desenhos estao instalados.
 
 Uso: python3 ferramentas/gestos.py compilar [DESTINO.so]     (padrao ~/.cache/eet-convidados/gestos.so; so recompila se o .c mudou)
-     python3 ferramentas/gestos.py conferir JOGO             saida 0 = toda arma que aparece na mao tem o desenho dela guardada, com 18 ciclos (32 nos corpos
+     python3 ferramentas/gestos.py conferir JOGO             saida 0 = toda arma e todo escudo que aparece na mao tem o desenho dela guardada, com 18 ciclos (32 nos corpos
                                                              antigos do BG1) e um quadro para cada quadro do corpo
 """
 import sys
@@ -28,11 +28,10 @@ def conferir(jogo):
     p = next((x for x in (Path(jogo) / "override").iterdir() if x.name.lower() == MARCA), None)
     lista, ruim = set(p.read_text(encoding="ascii").split()) if p else set(), []
     filas = {}
-    for alt, letras, _ in g.pares(f):
+    for alt, letras, lugar in g.pares(f):
         n = alt + letras
         if n not in lista or n + "GD" not in f.nomes:
-            m1 = ("G1", "A1", "A2", "A3", "A4")
-            if g.reta([x[:2] for m in m1 if (x := f.le(n + m))], [{}] * len(m1)):
+            if f.faz(alt, letras, lugar):
                 ruim.append(f"{n}: sem o desenho guardado")
             continue
         if alt not in filas:

@@ -5,7 +5,7 @@
  *
  * Arma guardada. O motor (CGameAnimationTypeCharacter) tem quatro figuras por personagem, na ordem em que as desenha: corpo, elmo, escudo e arma. A arma esta sempre na
  *   mao, em paz ou em luta, e some enquanto se conjura. Aqui, em paz e ao conjurar, a figura da arma aponta para outro arquivo so durante o desenho: o CONJUNTO+LETRAS+GD do
- *   guardadas.py, com ela nas costas ou na cintura. Como e a mesma figura, a cor do item e o brilho vem juntos. Depois do desenho tudo volta ao que era.
+ *   guardadas.py, com ela nas costas ou na cintura; o escudo vai as costas so ao conjurar. Como e a mesma figura, a cor do item e o brilho vem juntos. Depois do desenho tudo volta ao que era.
  *   Em luta = golpeando, atirando, levando dano ou com ordem de atacar, agora ou ha menos de GUARDA ticks do relogio do jogo (a pausa nao conta). A pose de guarda nao
  *   serve de sinal: o motor deixa a pessoa nela tambem em paz (29/12, visto em partida).
  * UVGESTOS_LOG=arquivo anota cada mudanca (so para a prova). */
@@ -118,6 +118,11 @@ static char *desenho(char *f) { /* a figura da arma na mao -> a do arquivo dela 
     return 0;
 }
 
+static int segunda_arma(char *f) { /* CONJUNTO+LETRAS+O+G1; sem o O e escudo, que so vai para as costas de quem conjura */
+    char c = ((char *)(f + NOME))[5];
+    return c == 'O' || c == 'o';
+}
+
 /* ---------- em paz ou em luta, por personagem ---------- */
 struct visto { char *a; unsigned luta; char paz; };
 static struct visto vistos[2048];
@@ -217,12 +222,12 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
     int atras = comprimento(nova, d) > 0;
     *b = (struct antes){.com_arma = COM_ARMA(a), .com_elmo = COM_ELMO(a), .na_frente = ARMA_NA_FRENTE(a), .mexeu = 1};
     for (int i = CORPO; i <= ARMA; i++) b->parte[i] = EM(char *, a + f->parte[i]);
-    char *escudo = b->parte[ESCUDO], *outra = escudo ? desenho(a + f->escudo_g1) : 0, *elmo = b->com_elmo ? b->parte[ELMO] : 0;
+    char *escudo = b->parte[ESCUDO], *outra = escudo && (ca || segunda_arma(a + f->escudo_g1)) ? desenho(a + f->escudo_g1) : 0, *elmo = b->com_elmo ? b->parte[ELMO] : 0;
     int atras2 = outra && comprimento(outra, d) > 0;
     if (outra) {
         veste(&b->e, a + f->escudo_g1, outra, atras2 ? d : dirs + d, q);
         escudo = a + f->escudo_g1;
-    } else if (!b->com_arma) escudo = 0; /* conjurando, o motor esconde o escudo */
+    } else if (!b->com_arma) escudo = 0; /* conjurando, o motor esconde o escudo; o que nao tem desenho guardado continua assim */
     veste(&b->a, arma, nova, atras ? d : dirs + d, q);
     COM_ARMA(a) = COM_ELMO(a) = 1;
     EM(char *, a + f->parte[ESCUDO]) = escudo, EM(char *, a + f->parte[ELMO]) = elmo, EM(char *, a + f->parte[ARMA]) = arma;
