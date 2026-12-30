@@ -79,3 +79,16 @@ def test_o_que_nao_acumula_conta_uma_vez_por_rodada():
 def test_mediana_ignora_o_item_raro_e_o_nome_repetido():
     ls = [{"nivel": 1, "pontos": 1, "tipo": "funda", "rodada": r, "dura": True, "nome": n} for n, r in (("a", 10), ("a", 9), ("b", 11), ("c", 12), ("d", 13), ("raro", 99))]
     assert a.medianas(ls, True)[1, 1]["funda"] == 12
+
+
+def test_leitor_sem_o_luth_esconde_so_os_roteiros_dele(monkeypatch):
+    import pytest
+    monkeypatch.setattr(a.Leitor, "__init__", lambda self, p: None)
+    monkeypatch.setattr(a.Leitor, "nomes", lambda self, e: ["imoen", "uvnarm"])
+    monkeypatch.setattr(a.Leitor, "ler", lambda self, n, e: b"x")
+    l = a.SemLuth("jogo")
+    assert l.nomes("cre") == ["imoen"] and l.nomes("itm") == ["imoen", "uvnarm"]
+    assert l.ler("ID1006", "bcs") == b"" and l.ler("id1006", "are") == l.ler("fciwdelm", "dlg") == b"x"
+    a.sem_luth(set(l.nomes("cre")))
+    with pytest.raises(SystemExit):
+        a.sem_luth(set(a.Leitor("jogo").nomes("cre")))

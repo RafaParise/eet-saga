@@ -7,7 +7,7 @@ A primeira equipe (30/12, seis de espada na mao, sem cura) perdeu do Sarevok com
   fraca vence                    provado
   fraca perde e a forte vence    achado de verdade: a arma pesa demais
   as duas perdem                 a prova e fraca, nao diz nada da arma
-Nivel pela experiencia de cada jogo (XP), vida media do dado, Forca 18/75, Destreza e Constituicao 16. Arma: as que se alcancam ate ali (as do Vale so contam no Vale), que ferem o chefe, as melhores por armas_de_mao.py, uma diferente por pessoa.
+Nivel pela experiencia de cada jogo (XP), vida media do dado, Forca 18/75, Destreza e Constituicao 16. Arma: as que se alcancam ate ali sem passar pelo Luth (as do Vale so contam no Vale), que ferem o chefe, as melhores por armas_de_mao.py, uma diferente por pessoa.
 Armadura completa comum, anel de protecao, escudo para quem usa uma mao (menos no caso arma unica, que e o estilo sem escudo) e pocoes de cura bebidas abaixo de metade da vida.
 Na copia do chefe muda so: nasce hostil; o Balthazar sem o roteiro da conversa; Isair e Madae com nome interno proprio e os roteiros que a area lhes da. A cena depois da morte do Belhifet do Vale so devolve o comando.
 NAO e a luta na area dele: sem armadilha, reforco da area nem conversa. O Matador nao morre: vence quem o leva ao fim (DEFEATEDJON).
@@ -22,6 +22,7 @@ from pathlib import Path
 
 import arma_que_fere as fere
 import armas_de_mao as mao
+from armas_de_longe import SemLuth
 import provar_poderes_lancados as t
 
 TETO, MEIO, ATRAS = 300, (1155, 700), (1155, 860)
@@ -295,11 +296,11 @@ def main(argv=None):
         import provar_risco as r
         import provar_talentos_dados as d
         from equipe_padrao import efeito
-        l = mao.Leitor(a.copia)
+        l = SemLuth(a.copia)
         ler_ = lambda n, x: l.ler(n, x) or b""  # noqa: E731
         med = mc.Medidor(a.copia)
         niveis, tac0, salva, salva_c, vagas_c = ({k.upper(): v for k, v in med.tab(n).items()} for n in ("xplevel", "thac0", "savewar", "saveprs", "mxsplprs"))
-        contas, alc = mao.medir(a.copia, 18, 2)["linhas"], mao.alcance(l)
+        contas, alc = mao.medir(a.copia, 18, 2, l)["linhas"], mao.alcance(l)
         reg, molde = next(z for z in d.v.criados(d.v.gam_de(r.equipe_padrao()).read_bytes()) if z[1][0x273] == 2)
         postos = {f"uvch{i}{j}.cre": do_chefe(ler_(n, "cre"), n) for i, c in enumerate(CHEFES) for j, n in enumerate(CHEFES[c][3])}
         postos["eebelkil.bcs"] = d.compilar(a.copia, cena_vazia)

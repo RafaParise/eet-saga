@@ -173,6 +173,19 @@ def sem_luth(nomes):
         raise SystemExit("SEM PROVA: esta copia tem o mod do Luth, que mistura as armas dos jogos; meca numa copia sem ele")
 
 
+DO_LUTH = {("uvnarm", "cre"), ("uvnarm", "dlg"), ("uvnarm", "bcs"), ("fciwdelm", "bcs"), ("id1006", "bcs"), ("iw1000", "bcs")}
+
+
+class SemLuth(Leitor):
+    """a copia como se o mod do Luth nao estivesse la: os roteiros por onde ele guarda e devolve itens nao sao seguidos. O que so sai por eles fica de fora (conta para menos, nunca para mais)"""
+
+    def nomes(self, ext):
+        return [n for n in super().nomes(ext) if (n, ext) not in DO_LUTH]
+
+    def ler(self, nome, ext):
+        return b"" if (nome.lower(), ext) in DO_LUTH else super().ler(nome, ext)
+
+
 def medir(jogo, ficha, simula=None):
     """simula = {tipo: ataques a mais que toda arma daquele tipo ganharia}"""
     l = Leitor(jogo)

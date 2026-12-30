@@ -180,8 +180,9 @@ def salvas(l, alc, jogos):
     return [statistics.median(x[i] for x in v) for i in range(5)]
 
 
-def medir(jogo, forca, pontos=5):
-    l = Leitor(jogo)
+def medir(jogo, forca, pontos=5, l=None):
+    """l = leitor pronto (o SemLuth, por exemplo)"""
+    l = l or Leitor(jogo)
     longe.sem_luth(set(l.nomes("cre")))
     alc, t = alcance(l), tabelas(l)
     itens = {n: x for n in l.nomes("itm") if (x := ler_arma(l, n, l.ler(n, "itm")))}
