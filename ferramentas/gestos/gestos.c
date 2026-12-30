@@ -26,26 +26,30 @@ static uintptr_t base;
 
 #define DESENHA 0x401650 /* CGameAnimationTypeCharacter::Render */
 #define MEDE 0x3e2d30    /* CGameAnimationTypeCharacter::CalculateFxRect */
+#define DESENHA_V 0x401de0 /* as mesmas duas em CGameAnimationTypeCharacterOld, os corpos do Baldur's Gate 1 */
+#define MEDE_V 0x3e30d0
+#define ESPELHA EM(int, base + 0xdcbb18) /* CGameAnimationType::MIRROR_BAM: 0 = o corpo antigo usa os arquivos E, do lado direito */
 #define figura_nova F(void, 0x5ba4a0, char *, uint64_t)          /* CVidCell::CVidCell(CResRef) */
 #define comprimento F(short, 0x5babe0, char *, unsigned short)   /* CVidCell::GetSequenceLength */
 #define RELOGIO(s) EM(unsigned, (s) + 0x3a4)
 #define ACAO(s) EM(short, (s) + 0x3f8)
 static const int ATACANDO[] = {0xad22b0, 0xad2208, 0xad2200, 0xad21f2, 0xad21b8}; /* Attack, GroupAttack, AttackNoSound, AttackOneRound, AttackReevaluate */
 
-/* CGameAnimationTypeCharacter: a figura em uso de cada parte, e onde mora a de cada arquivo */
-#define CORPO 0xd00
-#define ARMA 0x1360
-#define ESCUDO 0x1888
-#define ELMO 0x1db0
-#define CORPO_G1 0xd10
-#define CORPO_CA 0xe48
-#define ARMA_G1 0x1370
-#define ESCUDO_G1 0x1898
-#define DIRECAO(a) EM(short, (a) + 0x240a)
-#define COM_ARMA(a) EM(int, (a) + 0x240c)
-#define COM_ELMO(a) EM(int, (a) + 0x2414)
-#define ARMA_NA_FRENTE(a) EM(int, (a) + 0x241c)
-#define ULTIMA_DIRECAO(a) EM(unsigned char, (a) + 0x2425) /* dai em diante e espelho */
+/* onde mora cada coisa em CGameAnimationTypeCharacter (N) e em CGameAnimationTypeCharacterOld (V): a figura em uso de cada parte e a de cada arquivo */
+enum { VAZIA, CORPO, ELMO, ESCUDO, ARMA };
+struct forma {
+    int parte[5];                          /* pela ordem acima */
+    int g1, g1e, w2, w2e, ca, cae;         /* figuras do corpo; 0 = esta forma nao tem */
+    int arma_g1, escudo_g1, direcao, com_arma, com_elmo, na_frente, ultima;
+    int por_grupo, dano, chao;             /* ciclos por movimento do G1; do dano ao chao o motor fica como e */
+};
+static const struct forma N = {{0, 0xd00, 0x1db0, 0x1888, 0x1360}, 0xd10, 0, 0, 0, 0xe48, 0, 0x1370, 0x1898, 0x240a, 0x240c, 0x2414, 0x241c, 0x2425, 9, 4, 6},
+                          V = {{0, 0xcf8, 0x34e8, 0x2868, 0x1be8}, 0xd10, 0xe48, 0xf80, 0x10b8, 0x11f0, 0x1328, 0x1c00, 0x2880, 0x528a, 0x528c, 0x5294, 0x529c, 0x52a5, 8, 5, 7};
+#define DIRECAO(a) EM(short, (a) + f->direcao)
+#define COM_ARMA(a) EM(int, (a) + f->com_arma)
+#define COM_ELMO(a) EM(int, (a) + f->com_elmo)
+#define ARMA_NA_FRENTE(a) EM(int, (a) + f->na_frente)
+#define ULTIMA_DIRECAO(a) EM(unsigned char, (a) + f->ultima) /* dai em diante e espelho, ou o arquivo E no corpo antigo */
 #define PALETA_PROPRIA(a) EM(int, (a) + 0xba8)
 /* CVidCell */
 #define RECURSO 0x108
@@ -126,18 +130,19 @@ static struct visto *de_quem(char *a) {
     return v;
 }
 
-enum { DANO = 4, QUEDA, CHAO }; /* grupos do G1; 0 anda, 1 e 3 em guarda, 2 parado */
-static int grupo(char *a, int *ca) { /* o movimento que o corpo mostra agora; -1 = golpe ou tiro */
-    char *c = EM(char *, a + CORPO);
-    *ca = c == a + CORPO_CA;
-    return c && (*ca || c == a + CORPO_G1) ? CICLO(c) / 9 : -1;
+static int grupo(const struct forma *f, char *a, int *ca) { /* o movimento que o corpo mostra agora; -1 = golpe ou tiro. Grupos do G1: 0 anda, 1 e 3 em guarda, 2 parado */
+    char *c = EM(char *, a + f->parte[CORPO]);
+    int o = c ? c - a : 0;
+    *ca = o && (o == f->ca || o == f->cae);
+    if (o && (o == f->w2 || o == f->w2e)) return 0; /* o corpo antigo anda nas direcoes impares por outro arquivo */
+    return o && (*ca || o == f->g1 || o == f->g1e) ? CICLO(c) / f->por_grupo : -1;
 }
 
-static void repara(char *a, char *s) { /* so depois do desenho: medida e desenho do mesmo quadro usam a mesma resposta */
+static void repara(const struct forma *f, char *a, char *s) { /* so depois do desenho: medida e desenho do mesmo quadro usam a mesma resposta */
     struct visto *v = de_quem(a);
-    int ca, g = grupo(a, &ca);
+    int ca, g = grupo(f, a, &ca);
     unsigned agora = RELOGIO(s);
-    int luta = g < 0 || (!ca && g == DANO);
+    int luta = g < 0 || (!ca && g == f->dano);
     for (unsigned i = 0; i < sizeof ATACANDO / sizeof *ATACANDO; i++) luta |= ACAO(s) == EM(short, base + ATACANDO[i]);
     if (luta) v->luta = agora ? agora : 1;
     char paz = !v->luta || agora - v->luta > GUARDA;
@@ -158,83 +163,117 @@ static void despe(struct troca *t) {
     QUADRO(t->f) = t->quadro, CICLO(t->f) = t->ciclo, PRONTO(t->f) = t->pronto;
 }
 
-struct antes { char *corpo, *arma, *escudo, *elmo; int com_arma, com_elmo, na_frente; struct troca a, e; int mexeu; };
+struct antes { char *parte[5]; int com_arma, com_elmo, na_frente; struct troca a, e; int mexeu; };
 
-static void poe(char *a, struct antes *b, int desenhando) {
-    memset(b, 0, sizeof *b);
-    int ca, g = grupo(a, &ca);
-    if (g < 0) return;
-    if (!ca && g >= DANO && g <= CHAO) return; /* dano, queda e chao: como o motor faz */
-    if (!ca && !de_quem(a)->paz) return;
-    char *f = a + ARMA_G1, *corpo = EM(char *, a + CORPO), *nova = EM(void *, a + ARMA) ? desenho(f) : 0;
-    if (!nova) return;
-    int d = DIRECAO(a);
-    if (d > ULTIMA_DIRECAO(a)) d = 16 - d;
-    if (d < 0 || d > 8) return;
-    int q = QUADRO(corpo), alem = ca ? 99 : 9 * g;
-    for (int c = d; c < alem; c += 9) q += comprimento(f, c); /* a fila do GD: os grupos do G1 e, em seguida, os do CA */
-    if (ca) for (int c = d; c < 9 * g; c += 9) q += comprimento(corpo, c);
-    int atras = comprimento(nova, d) > 0;
-    *b = (struct antes){corpo, EM(char *, a + ARMA), EM(char *, a + ESCUDO), EM(char *, a + ELMO), COM_ARMA(a), COM_ELMO(a), ARMA_NA_FRENTE(a), .mexeu = 1};
-    char *escudo = b->escudo, *outra = escudo ? desenho(a + ESCUDO_G1) : 0;
-    int atras2 = outra && comprimento(outra, d) > 0;
-    if (outra) {
-        veste(&b->e, a + ESCUDO_G1, outra, atras2 ? d : 9 + d, q);
-        escudo = a + ESCUDO_G1;
-    } else if (!b->com_arma) escudo = 0; /* conjurando, o motor esconde o escudo */
-    char *elmo = b->com_elmo ? b->elmo : 0;
-    veste(&b->a, f, nova, atras ? d : 9 + d, q);
-    COM_ARMA(a) = COM_ELMO(a) = 1;
-    EM(char *, a + ESCUDO) = escudo, EM(char *, a + ELMO) = elmo, EM(char *, a + ARMA) = f;
-    if (!desenhando) return; /* para medir, a ordem nao importa, e a altura do corpo se le na figura do corpo */
-    /* a ordem certa, de tras para a frente: o que fica atras do corpo, corpo, elmo, armas na frente e o escudo, que esta na mao e cobre a cintura */
-    char *l[5] = {0};
-    int n = 0;
-    if (atras) l[n++] = f;
-    if (atras2) l[n++] = escudo;
-    int c = n;
-    l[n++] = corpo;
-    if (d == 8 && escudo && !outra) l[n++] = escudo; /* de costas o motor poe o escudo antes do elmo */
-    if (elmo) l[n++] = elmo;
-    if (!atras) l[n++] = f;
-    if (escudo && !atras2 && (outra || d != 8)) l[n++] = escudo;
-    /* as vagas, na ordem em que o motor as desenha: de costas arma, corpo, escudo, elmo; no resto corpo, elmo, escudo, arma, e de lado a arma pode ser a primeira */
-    static const int COSTAS[4] = {ARMA, CORPO, ESCUDO, ELMO}, PRIMEIRO[4] = {ARMA, CORPO, ELMO, ESCUDO}, RESTO[4] = {CORPO, ELMO, ESCUDO, ARMA};
-    const int *vaga = d == 8 ? COSTAS : d >= 3 && c == 1 ? PRIMEIRO : RESTO;
-    int pula = vaga[0] == ARMA && c == 0 && n < 4; /* nada atras: o corpo fica na vaga dele e a primeira vai vazia */
-    if (PALETA_PROPRIA(a) && vaga[c + pula] != CORPO) { /* a cor propria e so da vaga do corpo: ele nao muda de lugar, e o que ficaria atras sai na frente */
-        for (int i = c; i > 0; i--) l[i] = l[i - 1];
-        l[0] = corpo, vaga = RESTO, pula = 0;
-    }
-    for (int i = 0; i < 4; i++) EM(char *, a + vaga[i]) = i < pula ? 0 : l[i - pula];
-    if (d >= 3 && d <= 7) ARMA_NA_FRENTE(a) = vaga == RESTO;
+/* as vagas, na ordem em que o motor as desenha, por direcao: [frente] = a arma sai por ultimo (o motor le ARMA_NA_FRENTE so de lado) */
+static const unsigned char *vagas(const struct forma *f, int d, int frente) {
+    static const unsigned char RESTO[4] = {CORPO, ELMO, ESCUDO, ARMA}, LADO[4] = {ARMA, CORPO, ELMO, ESCUDO}, COSTAS_N[4] = {ARMA, CORPO, ESCUDO, ELMO},
+                               COSTAS_V[4] = {ESCUDO, ARMA, CORPO, ELMO}, DIREITA[4] = {ESCUDO, CORPO, ELMO, ARMA};
+    if (d < 3) return RESTO;
+    if (d < 8) return frente ? RESTO : LADO;
+    if (f == &N) return COSTAS_N;
+    return d > 8 && !frente ? DIREITA : COSTAS_V; /* do lado direito o motor le ARMA_NA_FRENTE ao contrario */
 }
 
-static void tira(char *a, struct antes *b) {
+static int arruma(const struct forma *f, char *a, int d, char **l, int n, char *corpo) { /* poe as n figuras de l nas vagas sem mudar a ordem. 0 = nao cabe */
+    for (int frente = 0; frente < 2; frente++) {
+        const unsigned char *v = vagas(f, d, frente);
+        for (int justo = 1; justo >= !!PALETA_PROPRIA(a); justo--) /* de preferencia o corpo na vaga dele; com cor propria, so nela */
+            for (int m = 1; m < 16; m++) {
+                if (__builtin_popcount(m) != n) continue;
+                char *p[5] = {0};
+                for (int i = 0, k = 0; i < 4; i++) if (m >> i & 1) p[v[i]] = l[k++];
+                if (justo ? p[CORPO] != corpo : !p[CORPO]) continue; /* a vaga do corpo e a unica que o motor nao deixa vazia */
+                for (int i = CORPO; i <= ARMA; i++) EM(char *, a + f->parte[i]) = p[i];
+                if (d > 2 && d != 8) ARMA_NA_FRENTE(a) = frente;
+                return 1;
+            }
+    }
+    return 0;
+}
+
+static void tira(const struct forma *, char *, struct antes *);
+static void poe(const struct forma *f, char *a, struct antes *b, int desenhando) {
+    memset(b, 0, sizeof *b);
+    int ca, g = grupo(f, a, &ca);
+    if (g < 0) return;
+    if (!ca && g >= f->dano && g <= f->chao) return; /* dano, queda e chao: como o motor faz */
+    if (!ca && !de_quem(a)->paz) return;
+    char *arma = a + f->arma_g1, *corpo = EM(char *, a + f->parte[CORPO]), *nova = EM(void *, a + f->parte[ARMA]) ? desenho(arma) : 0;
+    if (!nova) return;
+    int d = DIRECAO(a), direita = d > ULTIMA_DIRECAO(a);
+    if (d < 0 || d > 15) return;
+    if (direita && (f == &N || ESPELHA)) d = 16 - d, direita = 0;
+    int q = QUADRO(corpo), dirs = f == &N ? 9 : 16;
+    if (d >= dirs) return;
+    if (f == &N) { /* a fila do GD: os grupos do G1 e, em seguida, os do CA */
+        for (int c = d; c < (ca ? 99 : 9 * g); c += 9) q += comprimento(arma, c);
+        if (ca) for (int c = d; c < 9 * g; c += 9) q += comprimento(corpo, c);
+    } else if (!(d & 1)) { /* o mesmo, contado no corpo: o mangual antigo tem outra conta de quadros */
+        char *g1 = a + (direita ? f->g1e : f->g1);
+        for (int c = d / 2; c < (ca ? 72 : 8 * g); c += 8) q += comprimento(g1, c);
+        if (ca) for (int c = d / 2; c < 8 * g; c += 8) q += comprimento(corpo, c);
+    } else if (corpo != a + f->w2 && corpo != a + f->w2e) return; /* direcao impar so tem quadro andando */
+    int atras = comprimento(nova, d) > 0;
+    *b = (struct antes){.com_arma = COM_ARMA(a), .com_elmo = COM_ELMO(a), .na_frente = ARMA_NA_FRENTE(a), .mexeu = 1};
+    for (int i = CORPO; i <= ARMA; i++) b->parte[i] = EM(char *, a + f->parte[i]);
+    char *escudo = b->parte[ESCUDO], *outra = escudo ? desenho(a + f->escudo_g1) : 0, *elmo = b->com_elmo ? b->parte[ELMO] : 0;
+    int atras2 = outra && comprimento(outra, d) > 0;
+    if (outra) {
+        veste(&b->e, a + f->escudo_g1, outra, atras2 ? d : dirs + d, q);
+        escudo = a + f->escudo_g1;
+    } else if (!b->com_arma) escudo = 0; /* conjurando, o motor esconde o escudo */
+    veste(&b->a, arma, nova, atras ? d : dirs + d, q);
+    COM_ARMA(a) = COM_ELMO(a) = 1;
+    EM(char *, a + f->parte[ESCUDO]) = escudo, EM(char *, a + f->parte[ELMO]) = elmo, EM(char *, a + f->parte[ARMA]) = arma;
+    if (!desenhando) return; /* para medir, a ordem nao importa, e a altura do corpo se le na figura do corpo */
+    /* a ordem certa, de tras para a frente: o que fica atras do corpo, corpo, elmo, armas na frente e o escudo, que esta na mao e cobre a cintura */
+    char *l[4];
+    int n = 0, na_mao = escudo && !outra, longe = na_mao && f == &V && d >= 8; /* no corpo antigo, de costas e do lado direito, o escudo fica atras do corpo */
+    if (longe) l[n++] = escudo;
+    if (atras) l[n++] = arma;
+    if (atras2) l[n++] = escudo;
+    int antes = n;
+    l[n++] = corpo;
+    if (na_mao && !longe && d == 8) l[n++] = escudo; /* de costas o motor poe o escudo antes do elmo */
+    if (elmo) l[n++] = elmo;
+    if (!atras) l[n++] = arma;
+    if ((outra && !atras2) || (na_mao && !longe && d != 8)) l[n++] = escudo;
+    if (arruma(f, a, d, l, n, corpo)) return;
+    for (int i = antes; i > 0; i--) l[i] = l[i - 1]; /* cor propria e muita coisa atras: o corpo vai primeiro e o resto sai por cima dele */
+    l[0] = corpo;
+    if (!arruma(f, a, d, l, n, corpo)) tira(f, a, b); /* nem assim: fica como o motor faz, com a arma na mao */
+}
+
+static void tira(const struct forma *f, char *a, struct antes *b) {
     if (!b->mexeu) return;
     despe(&b->a), despe(&b->e);
-    EM(char *, a + CORPO) = b->corpo, EM(char *, a + ARMA) = b->arma, EM(char *, a + ESCUDO) = b->escudo, EM(char *, a + ELMO) = b->elmo;
+    for (int i = CORPO; i <= ARMA; i++) EM(char *, a + f->parte[i]) = b->parte[i];
     COM_ARMA(a) = b->com_arma, COM_ELMO(a) = b->com_elmo, ARMA_NA_FRENTE(a) = b->na_frente;
+    b->mexeu = 0;
 }
 
 typedef void desenha_t(char *, void *, void *, void *, void *, void *, unsigned, unsigned, void *, int, int, int, unsigned char, char *);
-static desenha_t *desenha_velho;
-static void desenha_novo(char *a, void *v, void *m, void *r, void *p, void *q, unsigned u, unsigned w, void *c, int x, int y, int z, unsigned char h, char *s) {
-    struct antes b;
-    poe(a, &b, 1);
-    desenha_velho(a, v, m, r, p, q, u, w, c, x, y, z, h, s);
-    tira(a, &b);
-    if (s) repara(a, s);
-}
-
-static uint64_t (*mede_velho)(char *, void *, void *, int);
-static uint64_t mede_novo(char *a, void *r, void *p, int n) {
-    struct antes b;
-    poe(a, &b, 0);
-    uint64_t x = mede_velho(a, r, p, n);
-    tira(a, &b);
-    return x;
-}
+typedef uint64_t mede_t(char *, void *, void *, int);
+static desenha_t *desenha_n, *desenha_v;
+static mede_t *mede_n, *mede_v;
+#define GANCHOS(F, desenha, mede) \
+    static void desenha##_novo(char *a, void *v, void *m, void *r, void *p, void *q, unsigned u, unsigned w, void *c, int x, int y, int z, unsigned char h, char *s) { \
+        struct antes b; \
+        poe(&F, a, &b, 1); \
+        desenha(a, v, m, r, p, q, u, w, c, x, y, z, h, s); \
+        tira(&F, a, &b); \
+        if (s) repara(&F, a, s); \
+    } \
+    static uint64_t mede##_novo(char *a, void *r, void *p, int n) { \
+        struct antes b; \
+        poe(&F, a, &b, 0); \
+        uint64_t x = mede(a, r, p, n); \
+        tira(&F, a, &b); \
+        return x; \
+    }
+GANCHOS(N, desenha_n, mede_n)
+GANCHOS(V, desenha_v, mede_v)
 
 /* ---------- entrada ---------- */
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
@@ -270,8 +309,10 @@ static int acha(struct dl_phdr_info *i, size_t n, void *certo) { /* o primeiro e
 
 __attribute__((constructor)) static void entra(void) {
     static const struct { int onde, n; unsigned char b[20]; void *novo, *velho; } G[] = { /* inicios que se copiam sem conserto: nenhum endereco relativo */
-        {DESENHA, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x49, 0x89, 0xff, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54}, (void *)desenha_novo, &desenha_velho},
-        {MEDE, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x55, 0x41, 0x54, 0x49, 0x89, 0xf4, 0x55, 0x48, 0x89, 0xd5}, (void *)mede_novo, &mede_velho}};
+        {DESENHA, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x49, 0x89, 0xff, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54}, (void *)desenha_n_novo, &desenha_n},
+        {MEDE, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x55, 0x41, 0x54, 0x49, 0x89, 0xf4, 0x55, 0x48, 0x89, 0xd5}, (void *)mede_n_novo, &mede_n},
+        {DESENHA_V, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x49, 0x89, 0xfd, 0x41, 0x54}, (void *)desenha_v_novo, &desenha_v},
+        {MEDE_V, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x49, 0x89, 0xf4, 0x55}, (void *)mede_v_novo, &mede_v}};
     enum { N = sizeof G / sizeof *G };
     int certo = 0;
     dl_iterate_phdr(acha, &certo);

@@ -4,6 +4,8 @@
 O motor so desenha a arma da mao. Quem troca uma pela outra e a biblioteca gestos.so, que so mexe no que se ve. Para cada conjunto de armas (WQL, WQN...) e cada par
 de letras sai um arquivo pequeno, CONJUNTO + LETRAS + GD (a segunda arma: ...OGD). Os desenhos da arma na mao nao mudam. As cores sao as mesmas faixas, entao a arma
 guardada pega sozinha a cor do item.
+Corpos antigos do Baldur's Gate 1 (WPL, WPM, WPS): 16 direcoes em vez de 9 (o lado direito tem desenho proprio, nos arquivos terminados em E), entao 32 ciclos: 0 a 15 atras,
+16 a 31 na frente. Direcao par: os grupos do G1 e depois os do CA; impar so existe andando, no W2.
 Ciclos do GD: 0 a 8 = o que se desenha ANTES do corpo (atras dele), 9 a 17 = DEPOIS (na frente), um por direcao; um dos dois e vazio. O quadro e o do corpo contado em fila:
 todos os grupos do G1 (parado, andar, virar a cabeca...) e, em seguida, os do CA (conjurar). A arma acompanha o tronco pelo lugar do elmo naquele mesmo quadro.
 Uso: python3 guardadas.py montar JOGO SAIDA [--so WQL] [--letras S1,S2]     (so le o jogo; escreve em SAIDA)
@@ -32,6 +34,9 @@ VISTA = .6       # quanto um passo para o fundo sobe na tela; a altura encolhe p
 COSTAS = ((.02, -.17, .63), (.50, .0, 1.0), .75)
 CINTURA = ((-.165, -.07, .40), (-.04, .42, .85), .45)
 CINTURA_O = ((.165, -.07, .40), (.04, .42, .85), .45)
+FOLGA = .02      # da borda das costas ao meio da arma: o que cada corpo tem de costas se mede (dorso), porque o anao tem o dobro da elfa
+FIXOS = {"WQL": ("CHMB",), "WQN": ("CHFB",), "WQM": ("CEMB", "CEFB"), "WQS": ("CDMB", "CDFB", "CIMB", "CIFB")}  # corpos do proprio motor, que nenhum .ini lista
+VELHOS = ("WPL", "WPM", "WPS")
 
 
 PESADA = (17, 21, 22, 25, 26, 29, 30, 44)  # tipos de item: maca, martelo, estrela da manha, machado, cajado, lanca, alabarda, clava
@@ -148,14 +153,30 @@ def fila(elmo_g1, elmo_ca):
     return out
 
 
-def guardada(r, s, lugar, cabecas, parado):
-    """(quadros, ciclos) do GD. parado = onde comeca na fila o grupo de quem esta em pe a vontade, a pose reta"""
+def fila_velha(e):
+    """a fila dos corpos antigos, por direcao de 0 a 15. e: {arquivo: (quadros, ciclos)}"""
+    out = []
+    for d in range(16):
+        lado, l = "E" if d > 9 else "", []
+        for qs, cic in (e[m + lado] for m in (("W2",) if d % 2 else ("G1", "CA"))):
+            for c in cic[d // 2::8]:
+                l += [cabeca(qs[n]) or (l[-1] if l else None) for n in c]
+        cheio = next((x for x in l if x), (0., -40.))
+        out.append([x or cheio for x in l])
+    return out
+
+
+def guardada(r, s, lugar, cabecas, parado, dorso=None):
+    """(quadros, ciclos) do GD. parado = onde comeca na fila o grupo de quem esta em pe a vontade, a pose reta (um numero, ou um por direcao); dorso = onde acabam as costas"""
     meio, cabo, segue = lugar
-    alt = -np.median([d[parado][1] for d in cabecas])  # a altura da cabeca deste conjunto
+    if dorso is not None and lugar is COSTAS:
+        meio = (meio[0], -dorso - FOLGA, meio[2])
+    parados = parado if isinstance(parado, list) else [parado] * len(cabecas)
+    alt = -np.median([c[k][1] for c, k in zip(cabecas, parados)])  # a altura da cabeca deste conjunto
     v = np.array(cabo) / np.linalg.norm(cabo)
     vazio = (np.zeros((1, 1), np.uint8), 0, 0)
     quadros, atras, frente = [vazio], [], []
-    for d in range(9):
+    for d, parado in enumerate(parados):
         p, _ = na_tela(np.array(meio) * alt, d)
         t, _ = na_tela(np.array((v[0], v[1], v[2] * .8)), d)
         fundo = na_tela(np.array(meio), d)[1]
@@ -169,7 +190,7 @@ def guardada(r, s, lugar, cabecas, parado):
                 vistos[k] = len(quadros)
                 quadros.append((q[0], q[1] - k[0], q[2] - k[1]))
             lista.append(vistos[k])
-        na_frente = fundo > .02 or (lugar is not COSTAS and d != 8 and fundo > -.12)
+        na_frente = d == 4 or fundo > .02 or (lugar is not COSTAS and d != 8 and fundo > -.12)  # d = 4, de lado: a arma das costas passa por cima da capa
         (frente if na_frente else atras).append(lista)
         (atras if na_frente else frente).append([])
     return quadros, atras + frente
@@ -204,7 +225,7 @@ def tipos(j):
 
 class Fonte:
     def __init__(self, jogo):
-        self.j, self.memo = Jogo(jogo, AQUI), {}
+        self.j, self.memo, self.bordas, self.dono, self.jogo = Jogo(jogo, AQUI), {}, {}, None, Path(jogo)
         self.nomes = self.j.nomes(BAM)
 
     def le(self, n):
@@ -212,17 +233,51 @@ class Fonte:
 
     def elmos(self, alt):
         if alt not in self.memo:
-            self.memo[alt] = {m: self.le(f"{alt}H1{m}")[:2] for m in ("G1", "CA", "A1", "A2", "A3")}
+            self.memo[alt] = {m: x[:2] for m in ("G1", "CA", "A1", "A2", "A3", *(("A4", "G1E", "CAE", "W2", "W2E") if alt in VELHOS else ())) if (x := self.le(f"{alt}{'H0' if alt in VELHOS else 'H1'}{m}"))}
         return self.memo[alt]
+
+    def fila(self, alt):
+        """(centro da cabeca de cada quadro, por direcao; onde comeca o grupo de quem esta em pe, em cada uma)"""
+        e = self.elmos(alt)
+        if alt in VELHOS:
+            return fila_velha(e), [0 if d % 2 else sum(len(c) for c in e["G1E" if d > 9 else "G1"][1][d // 2:16:8]) for d in range(16)]
+        return fila(e["G1"], e["CA"]), [sum(len(c) for c in e["G1"][1][d:18:9]) for d in range(9)]
+
+    def corpos(self, alt):
+        """os nomes dos corpos que usam este conjunto, sem o numero da armadura"""
+        if self.dono is None:
+            self.dono = collections.defaultdict(set, {k: set(v) for k, v in FIXOS.items()})
+            for p in self.jogo.glob("override/*.ini"):
+                x = p.read_text(errors="replace")
+                if (h := re.search(r"^height_code *= *(\w+)", x, re.M)) and (r := re.search(r"^resref *= *(\w+)", x, re.M)):
+                    self.dono[h[1].upper()].add(r[1].upper())
+        return self.dono[alt]
+
+    def dorso(self, alt):
+        """onde acabam as costas de quem se ve de lado, a partir da cabeca e em partes da altura dela: a mediana dos corpos do conjunto"""
+        if alt not in self.bordas:
+            cab, par = self.fila(alt)
+            x0, y0 = cab[4][par[4]]
+            arq, n = ("G1", 8 * 2 + 2) if alt in VELHOS else ("G12", 9 * 2 + 4)
+            l = []
+            for nome in sorted(f"{r}{a}{arq}" for r in self.corpos(alt) for a in "1234"):
+                x = self.le(nome)
+                if x and len(x[1]) > n and x[1][n]:
+                    m, cx, cy = x[0][x[1][n][0]]
+                    ys = (np.arange(m.shape[0]) - cy) / -y0
+                    if len(c := np.nonzero((m[(ys > -.8) & (ys < -.55)] > 1).any(0))[0]):
+                        l.append((c.max() + 1 - cx - x0) / -y0)
+            self.bordas[alt] = float(np.median(l)) if l else -COSTAS[0][1] - FOLGA
+        return self.bordas[alt]
 
     def faz(self, alt, letras, lugar):
         """os bytes do GD, ou None se a arma nao tem desenho"""
         e, fontes, cab, pal = self.elmos(alt), [], [], None
-        for m in ("G1", "A1", "A2", "A3"):
+        for m in ("G1", "A1", "A2", "A3", "A4"):
             if x := self.le(f"{alt}{letras}{m}"):
                 pal = pal or x[2]
                 fontes.append(x[:2])
-                qs, cic = e[m]
+                qs, cic = e.get(m, ([], []))
                 cab.append({n: cabeca(qs[c2[i]]) for c1, c2 in zip(x[1], cic) for i, n in enumerate(c1) if i < len(c2)})
         r = reta(fontes, cab) if fontes else None
         if r is None:
@@ -231,7 +286,7 @@ class Fonte:
         if lugar.endswith("+cabeca") and (r[:, :r.shape[1] // 2] > 0).sum() < (r > 0).sum() / 2:
             r = r[:, ::-1]
         l = COSTAS if lugar.startswith("costas") else CINTURA_O if letras.endswith("O") else CINTURA
-        return grava(*guardada(r, s, l, fila(e["G1"], e["CA"]), len(e["G1"][1][0]) + len(e["G1"][1][9])), pal)
+        return grava(*guardada(r, s, l, *self.fila(alt), self.dorso(alt)), pal)
 
 
 def pares(f, so=None, letras=None):
@@ -239,9 +294,9 @@ def pares(f, so=None, letras=None):
     t = tipos(f.j)
     out = []
     for n in f.nomes:
-        if n.upper().startswith("WP"):
-            continue  # os corpos antigos do Baldur's Gate 1: outra divisao de arquivos e outra funcao de desenho no motor; falta fazer
-        if (m := re.fullmatch(r"(...)(..)(O?)G1", n.upper())) and m[2] in t and f"{m[1]}H1CA" in f.nomes and (not so or m[1] in so) and (not letras or m[2] in letras):
+        if n.upper().startswith("WP") and n.upper()[:3] not in VELHOS:
+            continue  # WPT: conjunto pela metade, que nenhum corpo usa
+        if (m := re.fullmatch(r"(...)(..)(O?)G1", n.upper())) and m[2] in t and f"{m[1]}{'H0' if m[1] in VELHOS else 'H1'}CA" in f.nomes and (not so or m[1] in so) and (not letras or m[2] in letras):
             out.append((m[1], m[2] + m[3], t[m[2]]))
     return sorted(out)
 

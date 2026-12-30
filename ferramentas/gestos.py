@@ -2,7 +2,8 @@
 """gestos.py - P125: compila a biblioteca que mostra no corpo o que o personagem faz e carrega (gestos/gestos.c). O lancador a poe no jogo quando os desenhos estao instalados.
 
 Uso: python3 ferramentas/gestos.py compilar [DESTINO.so]     (padrao ~/.cache/eet-convidados/gestos.so; so recompila se o .c mudou)
-     python3 ferramentas/gestos.py conferir JOGO             saida 0 = toda arma que aparece na mao tem o desenho dela guardada, com 18 ciclos e um quadro para cada quadro do corpo
+     python3 ferramentas/gestos.py conferir JOGO             saida 0 = toda arma que aparece na mao tem o desenho dela guardada, com 18 ciclos (32 nos corpos
+                                                             antigos do BG1) e um quadro para cada quadro do corpo
 """
 import sys
 from pathlib import Path
@@ -30,13 +31,15 @@ def conferir(jogo):
     for alt, letras, _ in g.pares(f):
         n = alt + letras
         if n not in lista or n + "GD" not in f.nomes:
-            if g.reta([x[:2] for m in ("G1", "A1", "A2", "A3") if (x := f.le(n + m))], [{}] * 4):
+            m1 = ("G1", "A1", "A2", "A3", "A4")
+            if g.reta([x[:2] for m in m1 if (x := f.le(n + m))], [{}] * len(m1)):
                 ruim.append(f"{n}: sem o desenho guardado")
             continue
         if alt not in filas:
-            filas[alt] = [sum(len(c) for m in ("G1", "CA") for c in molduras(f.j.pega(f"{alt}H1{m}", g.BAM))[1][d::9]) for d in range(9)]
+            filas[alt] = [len(x) for x in f.fila(alt)[0]]
         c = molduras(f.j.pega(n + "GD", g.BAM))[1]
-        if len(c) != 18 or any(sorted((len(c[d]), len(c[9 + d]))) != [0, filas[alt][d]] for d in range(9)):
+        k = len(filas[alt])
+        if len(c) != 2 * k or any(sorted((len(c[d]), len(c[k + d]))) != [0, filas[alt][d]] for d in range(k)):
             ruim.append(f"{n}GD: ciclos errados")
     return ruim
 

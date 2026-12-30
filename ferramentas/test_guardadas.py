@@ -48,6 +48,28 @@ def test_cada_direcao_tem_um_lado_so_e_um_quadro_por_quadro_do_corpo(lugar):
     assert len(c) == 18 and all(sorted((len(c[d]), len(c[9 + d]))) == [0, 4] for d in range(9))
 
 
+def test_a_arma_das_costas_encosta_em_cada_corpo():
+    """de lado (direcao 4, de frente para a esquerda) a arma fica logo depois da borda medida das costas, no corpo largo e no estreito"""
+    r, s = g.reta([([(espada(), 6, 60)], [[0]])], [{0: (0, -20)}])
+    for borda in (.05, .17, .39):
+        q, c = g.guardada(r, s, g.COSTAS, [[(0, -50)]] * 9, 0, borda)
+        m, cx, _ = q[c[9 + 4][0]]
+        x = np.nonzero(m.any(0))[0] - cx
+        assert abs(x.mean() - 50 * (borda + g.FOLGA)) < 1.5
+
+
+def test_corpo_antigo_tem_dezesseis_direcoes_e_as_impares_so_andam():
+    e = [(np.full((9, 9), 5, np.uint8), 4, 50)]
+    arq = {m + l: (e, [[0] * (3 if (i % 8 > 4) == bool(l) else 0) for i in range(n)]) for m, n in (("G1", 72), ("W2", 8), ("CA", 64)) for l in ("", "E")}
+    arq["W2E"] = (e, [[0] * 3] * 8)
+    f = g.fila_velha(arq)
+    assert [len(x) for x in f] == [51 if d % 2 == 0 else 3 for d in range(16)]
+    r, s = g.reta([([(espada(), 6, 60)], [[0]])], [{0: (0, -20)}])
+    c = g.guardada(r, s, g.CINTURA, f, [0] * 16)[1]
+    assert len(c) == 32 and all(sorted((len(c[d]), len(c[16 + d]))) == [0, len(f[d])] for d in range(16))
+    assert c[16 + 4] and c[12]  # na cintura do lado esquerdo: a vista de quem olha para a esquerda, tapada pelo corpo de quem olha para a direita
+
+
 def test_desenho_repetido_entra_uma_vez_e_se_le_de_volta():
     b = gd(g.CINTURA)
     n = struct.unpack_from("<H", b, 8)[0]

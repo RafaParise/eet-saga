@@ -2,7 +2,8 @@
 """provar_gestos.py - P125, numa COPIA com os desenhos do guardadas.py: a arma guardada no corpo, vista em partida.
 
 Um guerreiro equipa cada arma e olha para as oito direcoes em paz; depois anda, conjura, luta e volta a paz. Folha em DESTINO/folha.png: uma linha por arma.
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_gestos.py COPIA DESTINO --base SAVE --equipe SAVE [--corpo 0x6100] [--so-folha]
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_gestos.py COPIA DESTINO --base SAVE --equipe SAVE [--corpo 0x6100,0x61C4] [--so-folha]
+Varios corpos = uma partida por corpo, duas de cada vez, e uma folha para cada um (folha-CORPO.png).
 Saida 0 = a partida acabou e todas as fotos sairam; 2 = nao. Quem diz se esta certo e o olho, na folha; o diario da biblioteca (gestos.log) diz quando guardou e sacou.
 """
 import argparse
@@ -82,7 +83,8 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--base", type=Path, default=p.BASE)
     ap.add_argument("--equipe", type=Path)
-    ap.add_argument("--corpo", type=lambda x: int(x, 0))
+    ap.add_argument("--corpo", type=lambda x: [int(y, 0) for y in x.split(",")], default=[None])
+    ap.add_argument("--juntos", type=int, default=2, help="partidas ao mesmo tempo; tres com um WeiDU rodando enchem a memoria")
     ap.add_argument("--so-folha", action="store_true")
     ap.add_argument("--armas", type=lambda x: x.split(","), help="so estas (codigos dos itens; ARMA+ESCUDO ou ARMA+ARMA poe a segunda na outra mao); tres por vez, 80 s. Andar, conjurar e lutar sao com a ultima")
     a = ap.parse_args(argv)
@@ -92,33 +94,42 @@ def main(argv=None):
         ARMAS.update({k: " + ".join(velhas.get(x, x) for x in k.split("+")) for k in a.armas})
     a.copia = a.copia.resolve()
     a.destino.mkdir(parents=True, exist_ok=True)
+    casos = {f"{c:04X}" if c and len(a.corpo) > 1 else "gestos": c for c in a.corpo}
     if not a.so_folha:
         l = g.gm.Leitor(a.copia)
         reg, molde = next(z for z in v.criados(v.gam_de(a.equipe).read_bytes()) if z[1][0x273] == 2)
-        base = a.destino / "base"
-        shutil.rmtree(base, ignore_errors=True)
-        shutil.copytree(a.base, base)
-        gam, lutador = v.gam_de(base), bytearray(pn.ficha(molde, 2, (20, 0)))
-        if a.corpo:
-            struct.pack_into("<I", lutador, 0x28, a.corpo)
-        gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
+        bases = {}
+        for caso, corpo in casos.items():
+            base = bases[caso] = a.destino / "base" / caso
+            shutil.rmtree(base, ignore_errors=True)
+            shutil.copytree(a.base, base)
+            gam, lutador = v.gam_de(base), bytearray(pn.ficha(molde, 2, (20, 0)))
+            if corpo:
+                struct.pack_into("<I", lutador, 0x28, corpo)
+            gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
         alvo = a.copia / "override/uvmalva.cre"
         os.environ["UVABRIU_SO"] = crash_eet.com_convidados(a.copia)["LD_PRELOAD"]  # o gamescope apaga o LD_PRELOAD: o foto_jogo o repoe a partir daqui
-        os.environ["UVGESTOS_LOG"] = str((a.destino / "gestos.log").resolve())
-        (a.destino / "gestos.log").unlink(missing_ok=True)
+        diario = (a.destino / "gestos.log").resolve()  # um so para todas as partidas: cada uma escreve "entrou"
+        os.environ["UVGESTOS_LOG"] = str(diario)
+        diario.unlink(missing_ok=True)
         try:
             alvo.write_bytes(g.com_nome(pn.alvo(l, "a")))
-            for x in p.rodar(a.copia, a.destino, {"gestos": fases()}, {"gestos": passos()}, base=base)["gestos"]:
-                if x.startswith(("ERRO", "nao")):
-                    print(x)
+            for caso, linhas in p.rodar(a.copia, a.destino, {c: fases() for c in casos}, {c: passos() for c in casos}, base=bases, juntos=a.juntos).items():
+                for x in linhas:
+                    if x.startswith(("ERRO", "nao")):
+                        print(caso, x)
         finally:
             alvo.unlink(missing_ok=True)
-    falta = folha(a.destino / "gestos", a.destino / "folha.png")
-    print("folha em", a.destino / "folha.png", f"fotos que faltam: {falta}")
-    if not a.so_folha and not (a.destino / "gestos.log").is_file():
-        print("SEM PROVA: a biblioteca nao entrou no jogo")
+    falta = 0
+    for caso in casos:
+        f = a.destino / ("folha.png" if len(casos) == 1 else f"folha-{caso}.png")
+        n = folha(a.destino / caso, f)
+        falta += n
+        print("folha em", f, f"fotos que faltam: {n}")
+    if not a.so_folha and (not diario.is_file() or diario.read_text().count("entrou") < len(casos)):
+        print("SEM PROVA: a biblioteca nao entrou em todas as partidas")
         return 2
-    return 0 if not falta and pn.lidos(a.destino / "gestos") else 2
+    return 0 if not falta and all(pn.lidos(a.destino / c) for c in casos) else 2
 
 
 if __name__ == "__main__":
