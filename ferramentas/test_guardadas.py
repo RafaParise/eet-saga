@@ -69,10 +69,10 @@ def test_o_escudo_nas_costas_fica_de_pe_e_estreita_de_lado():
 
 def test_corpo_antigo_tem_dezesseis_direcoes_e_as_impares_so_andam():
     e = [(np.full((9, 9), 5, np.uint8), 4, 50)]
-    arq = {m + l: (e, [[0] * (3 if (i % 8 > 4) == bool(l) else 0) for i in range(n)]) for m, n in (("G1", 72), ("W2", 8), ("CA", 64)) for l in ("", "E")}
+    arq = {m + l: (e, [[0] * (3 if (i % 8 > 4) == bool(l) else 0) for i in range(n)]) for m, n in (("G1", 72), ("W2", 8), ("CA", 64), ("SA", 8), ("SX", 8)) for l in ("", "E")}
     arq["W2E"] = (e, [[0] * 3] * 8)
     f = g.fila_velha(arq)
-    assert [len(x) for x in f] == [51 if d % 2 == 0 else 3 for d in range(16)]
+    assert [len(x) for x in f] == [57 if d % 2 == 0 else 3 for d in range(16)]
     r, s = g.reta([([(espada(), 6, 60)], [[0]])], [{0: (0, -20)}])
     c = g.guardada(r, s, g.CINTURA, f, [0] * 16)[1]
     assert len(c) == 32 and all(sorted((len(c[d]), len(c[16 + d]))) == [0, len(f[d])] for d in range(16))

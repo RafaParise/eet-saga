@@ -8,7 +8,10 @@
  *   guardadas.py, com ela nas costas ou na cintura; o escudo vai as costas so ao conjurar. Como e a mesma figura, a cor do item e o brilho vem juntos. Depois do desenho tudo volta ao que era.
  *   Em luta = golpeando, atirando, levando dano ou com ordem de atacar, agora ou ha menos de GUARDA ticks do relogio do jogo (a pausa nao conta). A pose de guarda nao
  *   serve de sinal: o motor deixa a pessoa nela tambem em paz (29/12, visto em partida).
- * UVGESTOS_LOG=arquivo anota cada mudanca (so para a prova). */
+ * Varinha, pocao e pergaminho (P185, P186). Quem usa um deles, parado, toma por instantes a pose de um arquivo que o corpo ja tem (tiro de arco, de besta, conjurar) com o objeto na mao, do
+ *   icone do item; a arma vai ao corpo. O uso e do motor, no tempo dele: aqui so se anota quem usou o que. Andar, golpear, levar dano ou conjurar vencem a pose na hora. Desenhos e
+ *   lugares da mao: usadas.py (uvusar.txt, uvmaos.bin, UVUSnnnn).
+ * UVGESTOS_LOG=arquivo anota cada mudanca, e UVGESTOS_CEGA=1 anota sem mudar o desenho (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
 #include <link.h>
@@ -33,6 +36,15 @@ static uintptr_t base;
 #define comprimento F(short, 0x5babe0, char *, unsigned short)   /* CVidCell::GetSequenceLength */
 #define RELOGIO(s) EM(unsigned, (s) + 0x3a4)
 #define ACAO(s) EM(short, (s) + 0x3f8)
+#define USA 0x441490       /* CGameSprite::UseItem */
+#define USA_PONTO 0x442d40 /* CGameSprite::UseItemPoint */
+#define GASTA 0x440670     /* CGameSprite::CheckIfUsedUp: na hora do uso, com o item ainda vivo */
+#define ESPERA(s) EM(short, (s) + 0x3ec)
+#define ITEM(s) EM(char *, (s) + 0x4ad0)
+#define LIBERADO(s) EM(int, (s) + 0x497c) /* 0 = a rodada ainda esta ocupada: o motor segura o uso, e a pose espera com ele */
+#define FIGURAS(s) EM(char *, (s) + 0x3c28)
+#define FEITO EM(short, base + 0xabf84c)
+#define ERRO EM(short, base + 0xabf846)
 static const int ATACANDO[] = {0xad22b0, 0xad2208, 0xad2200, 0xad21f2, 0xad21b8}; /* Attack, GroupAttack, AttackNoSound, AttackOneRound, AttackReevaluate */
 
 /* onde mora cada coisa em CGameAnimationTypeCharacter (N) e em CGameAnimationTypeCharacterOld (V): a figura em uso de cada parte e a de cada arquivo */
@@ -60,6 +72,7 @@ static const struct forma N = {{0, 0xd00, 0x1db0, 0x1888, 0x1360}, 0xd10, 0, 0, 
 #define GUARDA 45 /* ticks: tres segundos de jogo depois da ultima pose de luta */
 
 static FILE *diario;
+static int cega; /* so para a prova: anota os tempos e nao desenha nada, para comparar */
 
 /* ---------- que armas tem desenho guardado ---------- */
 static char (*lista)[8];
@@ -84,38 +97,91 @@ static void le_lista(void) {
     qsort(lista, nlista, 8, ordem);
 }
 
-struct guardado { uint64_t de, nome; char *fig; };
-static struct guardado feito[4096];
+/* o arquivo que troca o fim (duas letras) do nome de uma figura: a arma dela guardada (GD), o corpo e o elmo em outra pose (SA, SX, CA) */
+struct outro { uint64_t de; char fim[4]; char *fig; };
+static struct outro feito[8192];
 
-static char *desenho(char *f) { /* a figura da arma na mao -> a do arquivo dela guardada, ou 0 */
-    uint64_t de = EM(uint64_t, f + NOME);
+static char *figura(uint64_t de, const char *fim) { /* 0 = nao ha */
     if (!de) return 0;
-    unsigned h = (de * 0x9e3779b97f4a7c15ull) >> 52;
-    for (int k = 0; k < 4096; k++, h = (h + 1) & 4095) {
-        struct guardado *g = &feito[h];
-        if (g->de == de) return g->fig;
+    uint32_t f4 = 0;
+    memcpy(&f4, fim, strlen(fim));
+    unsigned h = ((de ^ f4) * 0x9e3779b97f4a7c15ull) >> 51;
+    for (int k = 0; k < 8192; k++, h = (h + 1) & 8191) {
+        struct outro *g = &feito[h];
+        if (g->de == de && !memcmp(g->fim, &f4, 4)) return g->fig;
         if (g->de) continue;
-        char n[9] = {0};
+        char n[12] = {0};
         memcpy(n, &de, 8);
         size_t t = strlen(n);
         g->de = de;
-        if (nlista < 0) le_lista();
-        if (t < 7 || t > 8 || strcasecmp(n + t - 2, "G1")) return 0;
-        char chave[8] = {0};
-        memcpy(chave, n, t - 2);
-        if (!nlista || !bsearch(chave, lista, nlista, 8, ordem)) return 0;
-        n[t - 2] = 'G', n[t - 1] = 'D';
-        for (size_t i = 0; i < t; i++) if (n[i] >= 'A' && n[i] <= 'Z') n[i] += 32; /* CResRef guarda minusculas ou maiusculas conforme veio; segue o original abaixo */
-        if (((char *)&de)[0] >= 'A' && ((char *)&de)[0] <= 'Z') for (size_t i = 0; i < t; i++) if (n[i] >= 'a' && n[i] <= 'z') n[i] -= 32;
-        memcpy(&g->nome, n, 8);
+        memcpy(g->fim, &f4, 4);
+        if (*fim) {
+            if (t < 6) return 0;
+            if (!strcmp(fim, "GD")) {
+                if (nlista < 0) le_lista();
+                if (t < 7 || strcasecmp(n + t - 2, "G1")) return 0;
+                char chave[8] = {0};
+                memcpy(chave, n, t - 2);
+                if (!nlista || !bsearch(chave, lista, nlista, 8, ordem)) return 0;
+            }
+            strcpy(n + t - 2, fim);
+            if (strlen(n) > 8) return 0;
+            if (n[0] >= 'a' && n[0] <= 'z') for (char *p = n + t - 2; *p; p++) *p |= 32; /* CResRef guarda minusculas ou maiusculas conforme veio: segue o original */
+        }
+        uint64_t nome;
+        memcpy(&nome, n, 8);
         char *c = calloc(1, 0x138);
         if (!c) return 0;
-        figura_nova(c, g->nome);
+        figura_nova(c, nome);
         if (EM(void *, c + RECURSO)) g->fig = c;
         if (diario) fprintf(diario, "desenho %.8s %s\n", n, g->fig ? "ok" : "falta"), fflush(diario);
         return g->fig;
     }
     return 0;
+}
+static char *desenho(char *f) { return figura(EM(uint64_t, f + NOME), "GD"); } /* a figura da arma na mao -> a dela guardada, ou 0 */
+
+/* ---------- o que se usa com a mao ---------- */
+enum { VARINHA, BEBER, LER };
+struct item { char nome[8]; uint64_t obj; int gesto; };
+struct maos { char corpo[8]; signed char xy[3][16][2]; };
+static struct item *itens;
+static struct maos *maos;
+static int nitens = -1, nmaos;
+static const char *const POSE[3] = {"SA", "SX", "CA"};
+/* os quadros da pose, um a cada dois tiques; o ultimo fica. [corpo novo, corpo antigo]. O ultimo e o FICA do usadas.py, onde a mao foi medida */
+static const unsigned char SOBE[2][3][6] = {{{2, 3, 4, 5, 6, 6}, {3, 4, 5, 6, 7, 8}, {10, 11, 30, 30, 30, 30}}, {{1, 2, 3, 5, 5, 5}, {3, 4, 5, 6, 6, 6}, {0, 0, 0, 0, 0, 0}}};
+static const int SOBRA[3] = {10, 24, 10}; /* tiques que a pose dura depois do uso: a pocao sai na hora, e e so aqui que se ve beber */
+#define MINIMO 24 /* o que esperou pela rodada sai na hora: a pose dura ao menos isto */
+#define QUADRADO 40 /* o quadro do objeto, com o centro no meio */
+
+static void le_usos(void) {
+    nitens = 0;
+    char l[64], n[16], o[16];
+    int g;
+    FILE *f = fopen("override/uvusar.txt", "r"), *m = fopen("override/uvmaos.bin", "rb");
+    if (f && m) {
+        while (fgets(l, sizeof l, f)) {
+            if (sscanf(l, "%8s %8s %d", n, o, &g) != 3 || g < 0 || g > 2) continue;
+            if (!(nitens & 255)) {
+                void *p = realloc(itens, (nitens + 256) * sizeof *itens);
+                if (!p) break;
+                itens = p;
+            }
+            struct item *i = &itens[nitens++];
+            memset(i, 0, sizeof *i);
+            memcpy(i->nome, n, strlen(n)), i->gesto = g;
+            if (*o != '-') memcpy(&i->obj, o, strlen(o));
+        }
+        fseek(m, 0, SEEK_END);
+        long t = ftell(m);
+        rewind(m);
+        if (t > 0 && (maos = malloc(t))) nmaos = fread(maos, sizeof *maos, t / sizeof *maos, m);
+        qsort(itens, nitens, sizeof *itens, ordem);
+        qsort(maos, nmaos, sizeof *maos, ordem);
+    }
+    if (f) fclose(f);
+    if (m) fclose(m);
 }
 
 static int segunda_arma(char *f) { /* CONJUNTO+LETRAS+O+G1; sem o O e escudo, que so vai para as costas de quem conjura */
@@ -124,14 +190,14 @@ static int segunda_arma(char *f) { /* CONJUNTO+LETRAS+O+G1; sem o O e escudo, qu
 }
 
 /* ---------- em paz ou em luta, por personagem ---------- */
-struct visto { char *a; unsigned luta; char paz; };
+struct visto { char *a; unsigned luta; char paz; unsigned agora, desde, ate; struct item *usa; }; /* agora: o relogio no ultimo desenho; desde e ate: do comeco ao fim do uso */
 static struct visto vistos[2048];
 static struct visto *de_quem(char *a) {
     unsigned h = ((uintptr_t)a >> 4) * 2654435761u >> 21;
     for (int k = 0; k < 8; k++) if (vistos[(h + k) & 2047].a == a) return &vistos[(h + k) & 2047];
     for (int k = 0; k < 8; k++) if (!vistos[(h + k) & 2047].a) { h += k; break; }
     struct visto *v = &vistos[h & 2047];
-    *v = (struct visto){a, 0, 1};
+    *v = (struct visto){a, 0, 1, 0, 0, 0, 0};
     return v;
 }
 
@@ -152,7 +218,23 @@ static void repara(const struct forma *f, char *a, char *s) { /* so depois do de
     if (luta) v->luta = agora ? agora : 1;
     char paz = !v->luta || agora - v->luta > GUARDA;
     if (diario && paz != v->paz) fprintf(diario, "%u %d %s\n", agora, EM(int, s + 0x48), paz ? "guarda" : "saca"), fflush(diario);
-    v->paz = paz;
+    v->paz = paz, v->agora = agora;
+}
+
+static char *usando; /* quem esta dentro do UseItem agora */
+static void marca(char *s) { /* o uso comecou, ou continua */
+    char *i = ITEM(s), *a = FIGURAS(s);
+    if (nitens < 0) le_usos();
+    if (!i || !a || !nitens) return;
+    struct item *u = bsearch(i + 0x10, itens, nitens, sizeof *itens, ordem);
+    if (!u) return;
+    struct visto *v = de_quem(a);
+    unsigned agora = RELOGIO(s);
+    if (v->usa != u || agora - v->ate > 30) {
+        v->desde = agora;
+        if (diario) fprintf(diario, "%u %d usa %.8s\n", agora, EM(int, s + 0x48), u->nome), fflush(diario);
+    }
+    v->usa = u, v->ate = agora;
 }
 
 /* ---------- a troca, so enquanto se mede ou se desenha ---------- */
@@ -168,7 +250,30 @@ static void despe(struct troca *t) {
     QUADRO(t->f) = t->quadro, CICLO(t->f) = t->ciclo, PRONTO(t->f) = t->pronto;
 }
 
-struct antes { char *parte[5]; int com_arma, com_elmo, na_frente; struct troca a, e; int mexeu; };
+struct antes { char *parte[5]; int com_arma, com_elmo, na_frente; struct troca a, e, c, h; int mexeu; char *obj; int x, y, obj_atras; };
+
+/* a pose de quem usa um objeto: o que por no lugar do corpo e do elmo, e onde fica o objeto. 0 = nao esta usando nada */
+struct pose { char *corpo, *elmo, *obj; int ciclo, quadro, ca, rabo, x, y; };
+static int pose(const struct forma *f, char *a, int g, int d, int lado_e, struct pose *p) {
+    struct visto *v = de_quem(a);
+    if (!v->usa || g < 1 || g >= f->dano) return 0;
+    int passou = v->agora - v->ate, t = v->agora - v->desde, q = v->usa->gesto;
+    if ((passou > SOBRA[q] && t > MINIMO) || passou < -30) return 0;
+    uint64_t nome = EM(uint64_t, a + f->ca + NOME);
+    char chave[8] = {0};
+    memcpy(chave, &nome, 8);
+    size_t n = strnlen(chave, 8);
+    if (n < 6) return 0;
+    chave[n - 2] = chave[n - 1] = 0;
+    struct maos *m = nmaos ? bsearch(chave, maos, nmaos, sizeof *maos, ordem) : 0;
+    if (!m) return 0;
+    char fim[4];
+    snprintf(fim, sizeof fim, "%s%s", POSE[q], lado_e ? "E" : "");
+    char *elmo = COM_ELMO(a) && EM(char *, a + f->parte[ELMO]) ? a + f->parte[ELMO] + (f->g1 - f->parte[CORPO]) : 0;
+    *p = (struct pose){figura(nome, fim), elmo ? figura(EM(uint64_t, elmo + NOME), fim) : 0, v->usa->obj ? figura(v->usa->obj, "") : 0, f == &N ? d : d / 2,
+                       SOBE[f == &V][q][t < 0 ? 0 : t / 2 > 5 ? 5 : t / 2], q == LER, 0, m->xy[q][d][0], m->xy[q][d][1]};
+    return !!p->corpo;
+}
 
 /* as vagas, na ordem em que o motor as desenha, por direcao: [frente] = a arma sai por ultimo (o motor le ARMA_NA_FRENTE so de lado) */
 static const unsigned char *vagas(const struct forma *f, int d, int frente) {
@@ -200,18 +305,35 @@ static int arruma(const struct forma *f, char *a, int d, char **l, int n, char *
 static void tira(const struct forma *, char *, struct antes *);
 static void poe(const struct forma *f, char *a, struct antes *b, int desenhando) {
     memset(b, 0, sizeof *b);
+    if (cega) return;
     int ca, g = grupo(f, a, &ca);
     if (g < 0) return;
     if (!ca && g >= f->dano && g <= f->chao) return; /* dano, queda e chao: como o motor faz */
-    if (!ca && !de_quem(a)->paz) return;
+    int d = DIRECAO(a), direita = d > ULTIMA_DIRECAO(a), espelho = direita;
+    struct pose u = {0};
+    if (!ca && d >= 0 && d < 16) {
+        int e = direita && f == &V && !ESPELHA;
+        if (f == &N || !(d & 1)) pose(f, a, g, direita && !e ? 16 - d : d, e, &u);
+    }
+    if (!ca && !u.corpo && !de_quem(a)->paz) return;
     char *arma = a + f->arma_g1, *corpo = EM(char *, a + f->parte[CORPO]), *nova = EM(void *, a + f->parte[ARMA]) ? desenho(arma) : 0;
-    if (!nova) return;
-    int d = DIRECAO(a), direita = d > ULTIMA_DIRECAO(a);
+    if (!nova && !u.corpo) return;
     if (d < 0 || d > 15) return;
     if (direita && (f == &N || ESPELHA)) d = 16 - d, direita = 0;
     int q = QUADRO(corpo), dirs = f == &N ? 9 : 16;
     if (d >= dirs) return;
-    if (f == &N) { /* a fila do GD: os grupos do G1 e, em seguida, os do CA */
+    if (direita && f == &V) espelho = 0;
+    if (u.corpo) { /* o fim da fila do GD: SA e depois SX; o que se le com o CA conta como conjurar */
+        q = u.quadro;
+        if (nova && u.ca) {
+            char *g1 = f == &N ? arma : a + (direita ? f->g1e : f->g1);
+            for (int c = u.ciclo; c < (f == &N ? 99 : 72); c += f->por_grupo) q += comprimento(g1, c);
+        } else if (nova) {
+            int n = comprimento(nova, d) + comprimento(nova, dirs + d), k = comprimento(u.corpo, u.ciclo);
+            q += n - (de_quem(a)->usa->gesto == VARINHA ? 2 : 1) * k;
+        }
+        ca = 1;
+    } else if (f == &N) { /* a fila do GD: os grupos do G1 e, em seguida, os do CA */
         for (int c = d; c < (ca ? 99 : 9 * g); c += 9) q += comprimento(arma, c);
         if (ca) for (int c = d; c < 9 * g; c += 9) q += comprimento(corpo, c);
     } else if (!(d & 1)) { /* o mesmo, contado no corpo: o mangual antigo tem outra conta de quadros */
@@ -219,16 +341,23 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
         for (int c = d / 2; c < (ca ? 72 : 8 * g); c += 8) q += comprimento(g1, c);
         if (ca) for (int c = d / 2; c < 8 * g; c += 8) q += comprimento(corpo, c);
     } else if (corpo != a + f->w2 && corpo != a + f->w2e) return; /* direcao impar so tem quadro andando */
-    int atras = comprimento(nova, d) > 0;
+    int atras = nova && comprimento(nova, d) > 0;
     *b = (struct antes){.com_arma = COM_ARMA(a), .com_elmo = COM_ELMO(a), .na_frente = ARMA_NA_FRENTE(a), .mexeu = 1};
     for (int i = CORPO; i <= ARMA; i++) b->parte[i] = EM(char *, a + f->parte[i]);
-    char *escudo = b->parte[ESCUDO], *outra = escudo && (ca || segunda_arma(a + f->escudo_g1)) ? desenho(a + f->escudo_g1) : 0, *elmo = b->com_elmo ? b->parte[ELMO] : 0;
+    if (u.corpo) {
+        veste(&b->c, corpo, u.corpo, u.ciclo, u.quadro);
+        if (u.elmo) veste(&b->h, b->parte[ELMO], u.elmo, u.ciclo, u.quadro);
+        b->obj = u.obj, b->x = espelho ? -u.x : u.x, b->y = u.y, b->obj_atras = d > 4 && d < 12;
+        if (u.obj) CICLO(u.obj) = d, QUADRO(u.obj) = 0, PRONTO(u.obj) = 0;
+    }
+    char *escudo = b->parte[ESCUDO], *outra = escudo && (ca || segunda_arma(a + f->escudo_g1)) ? desenho(a + f->escudo_g1) : 0, *elmo = b->com_elmo && (!u.corpo || u.elmo) ? b->parte[ELMO] : 0;
     int atras2 = outra && comprimento(outra, d) > 0;
     if (outra) {
         veste(&b->e, a + f->escudo_g1, outra, atras2 ? d : dirs + d, q);
         escudo = a + f->escudo_g1;
-    } else if (!b->com_arma) escudo = 0; /* conjurando, o motor esconde o escudo; o que nao tem desenho guardado continua assim */
-    veste(&b->a, arma, nova, atras ? d : dirs + d, q);
+    } else if (!b->com_arma || u.corpo) escudo = 0; /* conjurando, o motor esconde o escudo; o que nao tem desenho guardado continua assim */
+    if (nova) veste(&b->a, arma, nova, atras ? d : dirs + d, q);
+    else arma = 0;
     COM_ARMA(a) = COM_ELMO(a) = 1;
     EM(char *, a + f->parte[ESCUDO]) = escudo, EM(char *, a + f->parte[ELMO]) = elmo, EM(char *, a + f->parte[ARMA]) = arma;
     if (!desenhando) return; /* para medir, a ordem nao importa, e a altura do corpo se le na figura do corpo */
@@ -236,13 +365,13 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
     char *l[4];
     int n = 0, na_mao = escudo && !outra, longe = na_mao && f == &V && d >= 8; /* no corpo antigo, de costas e do lado direito, o escudo fica atras do corpo */
     if (longe) l[n++] = escudo;
-    if (atras) l[n++] = arma;
+    if (arma && atras) l[n++] = arma;
     if (atras2) l[n++] = escudo;
     int antes = n;
     l[n++] = corpo;
     if (na_mao && !longe && d == 8) l[n++] = escudo; /* de costas o motor poe o escudo antes do elmo */
     if (elmo) l[n++] = elmo;
-    if (!atras) l[n++] = arma;
+    if (arma && !atras) l[n++] = arma;
     if ((outra && !atras2) || (na_mao && !longe && d != 8)) l[n++] = escudo;
     if (arruma(f, a, d, l, n, corpo)) return;
     for (int i = antes; i > 0; i--) l[i] = l[i - 1]; /* cor propria e muita coisa atras: o corpo vai primeiro e o resto sai por cima dele */
@@ -252,21 +381,31 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
 
 static void tira(const struct forma *f, char *a, struct antes *b) {
     if (!b->mexeu) return;
-    despe(&b->a), despe(&b->e);
+    despe(&b->a), despe(&b->e), despe(&b->c), despe(&b->h);
     for (int i = CORPO; i <= ARMA; i++) EM(char *, a + f->parte[i]) = b->parte[i];
     COM_ARMA(a) = b->com_arma, COM_ELMO(a) = b->com_elmo, ARMA_NA_FRENTE(a) = b->na_frente;
-    b->mexeu = 0;
+    b->mexeu = 0, b->obj = 0;
 }
 
 typedef void desenha_t(char *, void *, void *, void *, void *, void *, unsigned, unsigned, void *, int, int, int, unsigned char, char *);
 typedef uint64_t mede_t(char *, void *, void *, int);
 static desenha_t *desenha_n, *desenha_v;
 static mede_t *mede_n, *mede_v;
+static void objeto(desenha_t *desenha, const struct forma *f, char *a, struct antes *b, void *v, void *m, int *p, unsigned u, unsigned w, void *c, int x, int y, int z, unsigned char h, char *s) {
+    int r[4] = {0, 0, QUADRADO, QUADRADO}, meio[2] = {QUADRADO / 2, QUADRADO / 2}, onde[2] = {p[0] + b->x, p[1] + b->y}; /* sozinho, no lugar do corpo, com a moldura dele */
+    int arma = COM_ARMA(a), elmo = COM_ELMO(a), cor = PALETA_PROPRIA(a);
+    char *corpo = EM(char *, a + f->parte[CORPO]);
+    COM_ARMA(a) = COM_ELMO(a) = PALETA_PROPRIA(a) = 0, EM(char *, a + f->parte[CORPO]) = b->obj;
+    desenha(a, v, m, r, onde, meio, u, w, c, x, y, z, h, s);
+    COM_ARMA(a) = arma, COM_ELMO(a) = elmo, PALETA_PROPRIA(a) = cor, EM(char *, a + f->parte[CORPO]) = corpo;
+}
 #define GANCHOS(F, desenha, mede) \
     static void desenha##_novo(char *a, void *v, void *m, void *r, void *p, void *q, unsigned u, unsigned w, void *c, int x, int y, int z, unsigned char h, char *s) { \
         struct antes b; \
         poe(&F, a, &b, 1); \
+        if (b.obj && b.obj_atras) objeto(desenha, &F, a, &b, v, m, p, u, w, c, x, y, z, h, s); \
         desenha(a, v, m, r, p, q, u, w, c, x, y, z, h, s); \
+        if (b.obj && !b.obj_atras) objeto(desenha, &F, a, &b, v, m, p, u, w, c, x, y, z, h, s); \
         tira(&F, a, &b); \
         if (s) repara(&F, a, s); \
     } \
@@ -279,6 +418,38 @@ static mede_t *mede_n, *mede_v;
     }
 GANCHOS(N, desenha_n, mede_n)
 GANCHOS(V, desenha_v, mede_v)
+
+typedef uint64_t usa_t(char *, char *), usa_ponto_t(char *);
+typedef unsigned gasta_t(char *, short, short);
+static usa_t *usa;
+static usa_ponto_t *usa_ponto;
+static gasta_t *gasta;
+static void depois(char *s, short r) { if (r != FEITO && r != ERRO && ESPERA(s) > 0 && LIBERADO(s)) marca(s); } /* acabado o uso, o item pode ja nao existir */
+static void mede_uso(char *s, const char *o_que, int seguido) { /* o tique do primeiro pedido e o do gasto */
+    static char *quem;
+    static unsigned quando;
+    if (!diario) return;
+    if (!seguido || s != quem || RELOGIO(s) - quando > 3) fprintf(diario, "%u %d %s\n", RELOGIO(s), EM(int, s + 0x48), o_que), fflush(diario);
+    quem = s, quando = RELOGIO(s);
+}
+static uint64_t usa_novo(char *s, char *alvo) {
+    mede_uso(s, "pede", 1);
+    usando = s;
+    uint64_t r = usa(s, alvo);
+    usando = 0;
+    return depois(s, r), r;
+}
+static uint64_t usa_ponto_novo(char *s) {
+    mede_uso(s, "pede", 1);
+    usando = s;
+    uint64_t r = usa_ponto(s);
+    usando = 0;
+    return depois(s, r), r;
+}
+static unsigned gasta_novo(char *s, short lugar, short qual) {
+    if (usando == s) mede_uso(s, "gasta", 0), marca(s);
+    return gasta(s, lugar, qual);
+}
 
 /* ---------- entrada ---------- */
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
@@ -317,14 +488,17 @@ __attribute__((constructor)) static void entra(void) {
         {DESENHA, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x49, 0x89, 0xff, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54}, (void *)desenha_n_novo, &desenha_n},
         {MEDE, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x55, 0x41, 0x54, 0x49, 0x89, 0xf4, 0x55, 0x48, 0x89, 0xd5}, (void *)mede_n_novo, &mede_n},
         {DESENHA_V, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x49, 0x89, 0xfd, 0x41, 0x54}, (void *)desenha_v_novo, &desenha_v},
-        {MEDE_V, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x49, 0x89, 0xf4, 0x55}, (void *)mede_v_novo, &mede_v}};
+        {MEDE_V, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x49, 0x89, 0xf4, 0x55}, (void *)mede_v_novo, &mede_v},
+        {USA, 17, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x53}, (void *)usa_novo, &usa},
+        {USA_PONTO, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x45, 0x31, 0xdb, 0x48, 0x89, 0xe5, 0x41, 0x57}, (void *)usa_ponto_novo, &usa_ponto},
+        {GASTA, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x49, 0x89, 0xfe, 0x41, 0x55}, (void *)gasta_novo, &gasta}};
     enum { N = sizeof G / sizeof *G };
     int certo = 0;
     dl_iterate_phdr(acha, &certo);
     if (!certo) return;
     for (int i = 0; i < N; i++)
         if (memcmp((void *)(base + G[i].onde), G[i].b, G[i].n)) return;
-    if (getenv("UVGESTOS_LOG")) diario = fopen(getenv("UVGESTOS_LOG"), "a");
+    if (getenv("UVGESTOS_LOG")) diario = fopen(getenv("UVGESTOS_LOG"), "a"), cega = !!getenv("UVGESTOS_CEGA");
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;
     for (int i = 0; i < N; i++) {

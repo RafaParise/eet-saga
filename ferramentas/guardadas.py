@@ -7,7 +7,7 @@ guardada pega sozinha a cor do item.
 Corpos antigos do Baldur's Gate 1 (WPL, WPM, WPS): 16 direcoes em vez de 9 (o lado direito tem desenho proprio, nos arquivos terminados em E), entao 32 ciclos: 0 a 15 atras,
 16 a 31 na frente. Direcao par: os grupos do G1 e depois os do CA; impar so existe andando, no W2.
 Ciclos do GD: 0 a 8 = o que se desenha ANTES do corpo (atras dele), 9 a 17 = DEPOIS (na frente), um por direcao; um dos dois e vazio. O quadro e o do corpo contado em fila:
-todos os grupos do G1 (parado, andar, virar a cabeca...) e, em seguida, os do CA (conjurar). A arma acompanha o tronco pelo lugar do elmo naquele mesmo quadro.
+todos os grupos do G1 (parado, andar, virar a cabeca...), os do CA (conjurar) e, no fim, o SA e o SX (arco e besta: as poses de usar varinha e pocao, usadas.py). A arma acompanha o tronco pelo lugar do elmo naquele mesmo quadro.
 Uso: python3 guardadas.py montar JOGO SAIDA [--so WQL] [--letras S1,S2]     (so le o jogo; escreve em SAIDA)
      python3 guardadas.py folha JOGO SAIDA.png [--corpo CHMB1] [--letras S1,S2,CL]    previa sem abrir o jogo: as nove direcoes, em pe, andando e conjurando
 """
@@ -158,12 +158,12 @@ def cabeca(q):
     return None if len(x) < 5 else ((x.min() + x.max() + 1) / 2 - cx, (y.min() + y.max() + 1) / 2 - cy)
 
 
-def fila(elmo_g1, elmo_ca):
-    """[[centro da cabeca de cada quadro] por direcao], os grupos do G1 e depois os do CA"""
+def fila(*elmos):
+    """[[centro da cabeca de cada quadro] por direcao], os grupos do G1, os do CA, o SA e o SX"""
     out = []
     for d in range(9):
         l = []
-        for qs, cic in (elmo_g1, elmo_ca):
+        for qs, cic in elmos:
             for g in range(len(cic) // 9):
                 for n in cic[9 * g + d]:
                     l.append(cabeca(qs[n]) or (l[-1] if l else None))
@@ -177,7 +177,7 @@ def fila_velha(e):
     out = []
     for d in range(16):
         lado, l = "E" if d > 9 else "", []
-        for qs, cic in (e[m + lado] for m in (("W2",) if d % 2 else ("G1", "CA"))):
+        for qs, cic in (e[m + lado] for m in (("W2",) if d % 2 else ("G1", "CA", "SA", "SX"))):
             for c in cic[d // 2::8]:
                 l += [cabeca(qs[n]) or (l[-1] if l else None) for n in c]
         cheio = next((x for x in l if x), (0., -40.))
@@ -255,7 +255,7 @@ class Fonte:
 
     def elmos(self, alt):
         if alt not in self.memo:
-            self.memo[alt] = {m: x[:2] for m in ("G1", "CA", "A1", "A2", "A3", *(("A4", "G1E", "CAE", "W2", "W2E") if alt in VELHOS else ())) if (x := self.le(f"{alt}{'H0' if alt in VELHOS else 'H1'}{m}"))}
+            self.memo[alt] = {m: x[:2] for m in ("G1", "CA", "SA", "SX", "A1", "A2", "A3", *(("A4", "G1E", "CAE", "SAE", "SXE", "W2", "W2E") if alt in VELHOS else ())) if (x := self.le(f"{alt}{'H0' if alt in VELHOS else 'H1'}{m}"))}
         return self.memo[alt]
 
     def fila(self, alt):
@@ -263,7 +263,7 @@ class Fonte:
         e = self.elmos(alt)
         if alt in VELHOS:
             return fila_velha(e), [0 if d % 2 else sum(len(c) for c in e["G1E" if d > 9 else "G1"][1][d // 2:16:8]) for d in range(16)]
-        return fila(e["G1"], e["CA"]), [sum(len(c) for c in e["G1"][1][d:18:9]) for d in range(9)]
+        return fila(e["G1"], e["CA"], e["SA"], e["SX"]), [sum(len(c) for c in e["G1"][1][d:18:9]) for d in range(9)]
 
     def corpos(self, alt):
         """os nomes dos corpos que usam este conjunto, sem o numero da armadura"""

@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P185 e P186: varinha, poção e pergaminho na mão de quem usa, com o desenho do ícone; visto em partida no humano, nas direções que a prova pegou
 - Desenho do P185 e do P186 pelo que o motor permite
 - P356: escudo vai as costas enquanto conjura; prova de feitiço com cada arma, golpeado, carregado e morto no meio; elfa e humano com a espada junto das costas em partida
 - P125: arma guardada nos corpos antigos do BG1 e distância das costas medida em cada corpo; vistos em partida humano e anão antigos, humano, elfa, ogro e kobold

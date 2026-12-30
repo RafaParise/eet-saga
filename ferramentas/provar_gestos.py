@@ -86,6 +86,40 @@ def feitico_meio():
     return out, ps + " log:UVREF.fim", [[f"{k}{n}" for n in range(5)] for k in SEQ]
 
 
+COISAS = {"potn08": "beber", "scrl03": "ler", "wand03": "varinha"}
+
+
+def usar(c):
+    """P185 e P186: uma coisa usada em si mesmo nas oito direcoes, com a espada e o escudo no corpo. Uma por partida: o motor so deixa usar um item por rodada, e depois de uns 60 s uma
+    conversa da area rouba a camera"""
+    out = COMECO + equipa("sw1h04+shld03") + [(500, eu(f'GiveItemCreate("{c}",Myself,20,20,20)'))]
+    for d in range(8):
+        out += [(300, eu(f"Face({2 * d})") + VE), (300, eu(f'UseItem("{c}",Myself)')), (950, f"uvLog('u {d}.')"), (5150, eu("ClearActions()"))]
+    return out + [(500, "uvLog('fim')")], " ".join(f"log:UVREF.u.{d}[.] foto:u{d}" for d in range(8)) + " log:UVREF.fim", [[f"u{d}" for d in range(8)]]
+
+
+def no_alvo():
+    """a varinha num inimigo, foto a foto; depois outra vez, com ordem de andar no meio: a pose tem de sumir na hora"""
+    w = list(COISAS)[-1]
+    out = COMECO + equipa("sw1h04+shld03") + [(500, eu(f'GiveItemCreate("{w}",Myself,20,20,20)')), (900, E(f'ActionOverride(Player1,CreateCreature("uvmalva",[{X - 90}.{Y + 60}],0))')),
+                                            (100, eu(f'UseItem("{w}",NearestEnemyOf(Myself))') + VE), (300, "uvLog('alvo 0.')"), (7500, VE), (600, eu(f'UseItem("{w}",NearestEnemyOf(Myself))')),
+                                            (400, "uvLog('foge 0.')"), (300, eu("ClearActions()")), (100, eu(f"MoveToPoint([{X + 200}.{Y}])")), (2500, "uvLog('fim')")]
+    ls = [[f"alvo{j}" for j in range(8)], [f"foge{j}" for j in range(8)]]
+    return out, " ".join(f"log:UVREF.{l[0][:-1]}.0[.] " + " ".join(f"foto:{n} espera:.15" for n in l) for l in ls) + " log:UVREF.fim", ls
+
+
+def tempos(diario):
+    """[(tiques do pedido ao gasto)] de cada uso anotado no diario"""
+    out, pede = [], {}
+    for l in diario.read_text().splitlines():
+        x = l.split()
+        if len(x) == 3 and x[2] == "pede":
+            pede[x[1]] = int(x[0])
+        elif len(x) == 3 and x[2] == "gasta" and x[1] in pede:
+            out.append(int(x[0]) - pede.pop(x[1]))
+    return out
+
+
 def nomes():
     return [[f"p{i}_{d}" for d in range(8)] for i in range(len(ARMAS))] + [[f"{k}{n}" for n in range(8)] for k in ("anda", "conjura", "luta")] + [["paz0"]]
 
@@ -100,7 +134,7 @@ def passos():
 def folha(pasta, destino, lado=120, esc=2, ls=None):
     from PIL import Image, ImageDraw
     ls = ls or nomes()
-    titulos = list(SEQ.values()) if ls[0][0] == "golpe0" else list(ARMAS.values()) + ["andar", "conjurar", "luta", "paz de novo"]
+    titulos = [""] if ls[0][0] == "u0" else ["varinha num alvo", "andar no meio"] if ls[0][0] == "alvo0" else list(SEQ.values()) if ls[0][0] == "golpe0" else list(ARMAS.values()) + ["andar", "conjurar", "luta", "paz de novo"]
     o = Image.new("RGB", (8 * lado * esc, len(ls) * lado * esc))
     falta = 0
     for y, l in enumerate(ls):
@@ -118,6 +152,18 @@ def folha(pasta, destino, lado=120, esc=2, ls=None):
     return falta
 
 
+def junta(destino, casos):
+    """as folhas de --usar numa so, cada linha com o nome da partida"""
+    from PIL import Image, ImageDraw
+    l = [(c, Image.open(destino / f"folha-{c}.png")) for c in casos]
+    o, y = Image.new("RGB", (max(i.width for _, i in l), sum(i.height for _, i in l))), 0
+    for c, i in l:
+        o.paste(i, (0, y))
+        ImageDraw.Draw(o).text((60, y + 2), c, fill="yellow")
+        y += i.height
+    o.save(destino / "folha.png")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
@@ -129,6 +175,8 @@ def main(argv=None):
     ap.add_argument("--so-folha", action="store_true")
     ap.add_argument("--armas", type=lambda x: x.split(","), help="so estas (codigos dos itens; ARMA+ESCUDO ou ARMA+ARMA poe a segunda na outra mao); tres por vez, 80 s. Andar, conjurar e lutar sao com a ultima")
     ap.add_argument("--feitico", action="store_true", help="P356: so conjurar, com cada arma, em quatro direcoes; depois golpeado, carregado e morto no meio do feitico")
+    ap.add_argument("--usar", action="store_true", help="P185 e P186: pocao, pergaminho e varinha nas oito direcoes, e o tempo de cada uso")
+    ap.add_argument("--cega", action="store_true", help="a mesma partida com a biblioteca so anotando os tempos, sem mudar desenho")
     ap.add_argument("--sem-biblioteca", action="store_true", help="a mesma partida como o motor faz, para comparar")
     a = ap.parse_args(argv)
     if a.armas:
@@ -139,6 +187,9 @@ def main(argv=None):
     a.destino.mkdir(parents=True, exist_ok=True)
     casos = {f"{c:04X}" if c and len(a.corpo) > 1 else "gestos": c for c in a.corpo}
     roteiro = {c: (fases(), passos(), nomes()) for c in casos}
+    if a.usar:
+        roteiro = {f"{c}-{n}": usar(x) for c in casos for x, n in COISAS.items()} | {f"{c}-alvo": no_alvo() for c in casos}
+        casos = {k: casos[k.rsplit("-", 1)[0]] for k in roteiro}
     if a.feitico:  # duas partidas curtas por corpo: depois de uns 80 s uma conversa da area rouba a camera
         roteiro = {f"{c}{n}": f() for c in casos for n, f in (("-armas", feitico_armas), ("-meio", feitico_meio))}
         casos = {k: casos[k.rsplit("-", 1)[0]] for k in roteiro}
@@ -159,6 +210,9 @@ def main(argv=None):
         diario = (a.destino / "gestos.log").resolve()  # um so para todas as partidas: cada uma escreve "entrou"
         os.environ["UVGESTOS_LOG"] = str(diario)
         diario.unlink(missing_ok=True)
+        os.environ.pop("UVGESTOS_CEGA", None)
+        if a.cega:
+            os.environ["UVGESTOS_CEGA"] = "1"
         try:
             alvo.write_bytes(g.com_nome(pn.alvo(l, "a")))
             for caso, linhas in p.rodar(a.copia, a.destino, {c: r[0] for c, r in roteiro.items()}, {c: r[1] for c, r in roteiro.items()}, base=bases, juntos=a.juntos).items():
@@ -173,10 +227,14 @@ def main(argv=None):
         n = folha(a.destino / caso, f, ls=roteiro[caso][2])
         falta += n
         print("folha em", f, f"fotos que faltam: {n}")
+    if a.usar:
+        junta(a.destino, casos)
     if not a.so_folha and not a.sem_biblioteca and (not diario.is_file() or diario.read_text().count("entrou") < len(casos)):
         print("SEM PROVA: a biblioteca nao entrou em todas as partidas")
         return 2
-    return 0 if not falta and (a.feitico or all(pn.lidos(a.destino / c) for c in casos)) else 2
+    if a.usar and not a.so_folha:
+        print("tiques do pedido ao gasto, por uso:", tempos(diario))
+    return 0 if not falta and (a.feitico or a.usar or all(pn.lidos(a.destino / c) for c in casos)) else 2
 
 
 if __name__ == "__main__":
