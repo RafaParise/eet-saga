@@ -238,3 +238,23 @@ def test_o_sarevok_e_o_alvo_depois_dos_quatro_e_a_cura_vem_cedo():
     ordem = [r.index(f'AttackReevaluate({q}') for q in ('"GALDOR"', '"Sarevok"', "NearestEnemyOf(Myself)")]
     assert ordem == sorted(ordem) and "HPPercentLT(Myself,70)" in r and "HPPercentLT(Myself,50)" not in r
     assert "HPPercentLT(Myself,50)" in p.roteiro()
+
+
+def test_mago_nao_gasta_mais_que_as_vagas_do_nivel_9_e_nao_fere_a_equipe():
+    vagas = {1: 4, 2: 3, 3: 3, 4: 2, 5: 1}  # mxsplwiz.2da
+    gasta = {}
+    for m, _, n in p.MAGIAS_DO_MAGO:
+        gasta[int(m[4])] = gasta.get(int(m[4]), 0) + n
+    assert gasta == vagas and not {"SPWI304", "SPWI503", "SPWI313"} & {m for m, *_ in p.MAGIAS_DO_MAGO}
+
+
+def test_mago_mira_a_fila_e_chama_os_bichos_no_mais_perto():
+    b = p.roteiro_mago(primeiro=p.PRIMEIRO["sarevok"])
+    assert b.index('ForceSpellRES("SPWI112","diarmi")') < b.index('ForceSpellRES("SPWI112","Sarevok")') and 'ForceSpellRES("SPWI504",NearestEnemyOf(Myself))' in b
+    assert b.count("IF\n") == b.count("END\n") and "Attack" not in b
+
+
+def test_so_o_sarevok_tem_mago_e_ele_fica_atras():
+    assert set(p.COM_MAGO) == {"sarevok"}
+    salta = lambda m: next(t for _, t in p.fases(lambda x: x, ["a"], {}, ("V",), com_mago=m) if "Player6,JumpToPoint" in t)  # noqa: E731
+    assert f"Player6,JumpToPoint([{p.ATRAS[0] + 60}.{p.ATRAS[1]}])" in salta(True) and f"{p.ATRAS[1]}])\") uv" not in salta(False)

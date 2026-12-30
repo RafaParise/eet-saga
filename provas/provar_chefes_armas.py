@@ -31,8 +31,8 @@ LADO = 220  # os inimigos nascem a leste: ao norte (y 480) e muralha, e o Sarevo
 PAREDE = {0, 8, 10, 12, 13}  # cores do mapa de passagem por onde ninguem anda
 GENTE = (2, 12, 6, 2, 2)  # classe de quem bate; o protagonista e o clerigo
 CLERIGO, MACA = 3, "BLUN04"
-NOME = {2: "guerreiro", 6: "paladino", 12: "patrulheiro"}
-TABELA = {2: "FIGHTER", 3: "CLERIC", 6: "PALADIN", 12: "RANGER"}
+NOME = {1: "mago", 2: "guerreiro", 6: "paladino", 12: "patrulheiro"}
+TABELA = {1: "MAGE", 2: "FIGHTER", 3: "CLERIC", 6: "PALADIN", 12: "RANGER"}
 CURAS = {1: "SPPR103", 2: "SPPR215", 3: "SPPR315", 4: "SPPR401", 5: "SPPR502", 6: "SPPR607"}
 # magias da preparacao, por circulo: Abencoar, Remover o Medo, Louvacao, Oracao, Harmonia Defensiva, Protecao contra o Mal 3 m
 PREPARO = ((1, "SPPR101"), (1, "SPPR108"), (2, "SPPR203"), (3, "SPPR316"), (4, "SPPR406"), (4, "SPPR408"))
@@ -52,6 +52,11 @@ EQUIPE = {"sarevok": ({ELMO: "HELM07", CINTO: "BELT04", ESCUDO: "SHLD06"}, {LUVA
 # e nada ficava entre ele e a equipe. Duas Velocidades a mais por pessoa que bate, e os dois circulos 3 que sobram ao clerigo viram esqueletos em vez de cura
 VELOZ = {"sarevok": 2}
 ESQUELETOS = {"sarevok": 2}
+# 30/12, 19h30, seis derrotas com cinco guerreiros e um clerigo: ele tem 250 de vida e o melhor foi tirar 117. O quinto da lugar ao mago que todo grupo do BG1 leva, igual para toda arma.
+# (magia, onde, quantas): as vagas do nivel 9; antes = sem inimigo a vista; bichos entre o Sarevok e a equipe, Lentidao, e o resto e dano que nao passa pela armadura. Nada que fira a propria equipe
+MAGO, BASTAO = 1, "STAF01"
+MAGIAS_DO_MAGO = (("SPWI408", "antes", 1), ("SPWI212", "antes", 1), ("SPWI312", "ele", 1), ("SPWI504", "ele", 1), ("SPWI407", "ele", 1), ("SPWI309", "ele", 2), ("SPWI211", "alvo", 2), ("SPWI112", "alvo", 4))
+COM_MAGO = {"sarevok": {ELMO: "", CORPO: "", LUVAS: "BRAC02"}}
 ANIMAR = "SPPR301"
 # marcadas para NAO cair do dono, e a conta de alcance da EET ainda as dava (30/12; consertado la no eba3e52, ramo trab-armas-equipe: com ele na main, esta linha nao muda nada)
 NAO_CAI = {"dwblun01", "dwsper01", "ohhphrey"}
@@ -234,6 +239,26 @@ END
     return bebe(ANTES[:1]) + "".join(v) + volta(*ATRAS)  # clerigo nao pode beber Heroismo
 
 
+def roteiro_mago(magias=MAGIAS_DO_MAGO, primeiro=(), cura=50):
+    """uma magia por rodada, na ordem da lista; 'alvo' = o primeiro da fila que esteja a vista, e sem fila o mais perto"""
+    v = []
+    for m, onde, n in magias:
+        alvos = ["Myself"] if onde == "antes" else [*(f'"{q}"' for q in primeiro if onde == "alvo"), "NearestEnemyOf(Myself)"]
+        for q in alvos:
+            v.append(f"""IF
+  GlobalLT("UV{m}","LOCALS",{n})
+  !GlobalTimerNotExpired("UVREZA","LOCALS")
+  {"!See(NearestEnemyOf(Myself))" if onde == "antes" else f"See({q})"}
+THEN
+  RESPONSE #100
+    SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)
+    IncrementGlobal("UV{m}","LOCALS",1)
+    ForceSpellRES("{m}",{q})
+END
+""")
+    return bebe(ANTES[:1], cura) + "".join(v) + volta(*ATRAS)
+
+
 def curas_de(tabela, nivel):
     """{circulo: quantas} da mxsplprs.2da ({nivel: {circulo: vagas}}), fora as da preparacao"""
     gasta = [c for c, _ in PREPARO]
@@ -270,7 +295,14 @@ def vida_clerigo(nivel):
     return round(8 + 4.5 * (min(nivel, 9) - 1) + 2 * max(0, nivel - 9))
 
 
+def vida_mago(nivel):
+    """dado de 4, na mesma regra; depois 1 por nivel"""
+    return round(4 + 2.5 * (min(nivel, 9) - 1) + max(0, nivel - 9))
+
+
 def pontos(classe, nivel):
+    if classe == MAGO:
+        return 1
     return (5 if nivel >= 9 else 4) if classe == 2 else 2
 
 
@@ -308,7 +340,7 @@ def mais_forte(linhas, classes, serve):
 def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo, roteiro_="UVJOGA", mais=None, forca=(), veloz=0):
     """a ficha pronta: efeito(op, p1, p2) devolve os 264 bytes; prof = numero da pericia da arma"""
     b = bytearray(nua)
-    struct.pack_into("<HH", b, 0x24, *[(vida_clerigo if classe == CLERIGO else vida)(nivel)] * 2)
+    struct.pack_into("<HH", b, 0x24, *[{CLERIGO: vida_clerigo, MAGO: vida_mago}.get(classe, vida)(nivel)] * 2)
     b[0x52] = tac0 & 255
     b[0x54:0x59] = bytes(salvas)
     b[0x238:0x23F] = bytes((18, 75, 10, 12, 16, 16, 12))
@@ -318,6 +350,7 @@ def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_es
     pocao, quantas = POCAO[momento]
     itens = [(ELMO, "HELM01", 0), (CORPO, "PLAT04", 0), (NO_ANEL, ANEL[momento], 0), (ARMA1, arma["arq"].upper(), 0), (RAPIDO, pocao, quantas), *((RAPIDO + 1 + i, p, 1 + (veloz if i == 0 else 0)) for i, p in enumerate(ANTES))] + ([(ESCUDO, "SHLD05", 0)] if estilo == "escudo" else [])
     itens = [(lugar, (mais or {}).get(lugar, item), n) for lugar, item, n in itens] + [(lugar, item, 0) for lugar, item in (mais or {}).items() if lugar not in (ELMO, CORPO, ESCUDO, NO_ANEL)]
+    itens = [x for x in itens if x[1] and not (classe == MAGO and x[1] == "POTN09")]
     itens += [(RAPIDO + 3 + i, p, 1) for i, p in enumerate(forca)]
     b[0x33] = 1
     struct.pack_into("<II", b, 0x2C4, len(b), len(efs))
@@ -355,9 +388,11 @@ def do_chefe(cre, nome):
     return bytes(b)
 
 
-def fases(E, copias, globais, vence, preparo=(), goles=2):
+def fases(E, copias, globais, vence, preparo=(), goles=2, com_mago=False):
     x, y = MEIO
     lugares = [ATRAS] + [(x + 40 * (i % 3 - 1), y + 40 * (i // 3)) for i in range(len(GENTE))]
+    if com_mago:  # o ultimo, ao lado do clerigo
+        lugares[-1] = (ATRAS[0] + 60, ATRAS[1])
     junta = " ".join(E(f"ActionOverride(Player{i + 1},JumpToPoint([{a}.{b}]))") for i, (a, b) in enumerate(lugares))
     reza = " ".join(E(f'ActionOverride(Player1,ReallyForceSpellRES("{m}",Player1))') for m in preparo) or "uvLog('sem preparo')"
     poe = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"TalkedToGorion": 1, **globais}.items())
@@ -420,7 +455,7 @@ def main(argv=None):
         l = SemLuth(a.copia)
         ler_ = lambda n, x: l.ler(n, x) or b""  # noqa: E731
         med = mc.Medidor(a.copia)
-        niveis, tac0, salva, salva_c, vagas_c = ({k.upper(): v for k, v in med.tab(n).items()} for n in ("xplevel", "thac0", "savewar", "saveprs", "mxsplprs"))
+        niveis, tac0, salva, salva_c, salva_m, vagas_c = ({k.upper(): v for k, v in med.tab(n).items()} for n in ("xplevel", "thac0", "savewar", "saveprs", "savewiz", "mxsplprs"))
         contas, alc = mao.medir(a.copia, 18, 2, l)["linhas"], mao.alcance(l)
         reg, molde = next(z for z in d.v.criados(d.v.gam_de(r.equipe_padrao()).read_bytes()) if z[1][0x273] == 2)
         postos = {f"uvch{i}{j}.cre": do_chefe(ler_(n, "cre"), n) for i, c in enumerate(CHEFES) for j, n in enumerate(CHEFES[c][3])}
@@ -459,8 +494,17 @@ def main(argv=None):
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             veste = EQUIPE.get(c, ({},) * (len(GENTE) + 1))
             fichas = [ficha(CLERIGO, nc, {"arq": MACA, "duas": False}, ler_(MACA, "itm")[0x31], momento, salva_c, False, f"UVREZA{i}", veste[0])]
-            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, FORCA.get(c, ()), VELOZ.get(c, 0)) for z, n, x, m in zip(GENTE, nvs, armas, veste[1:])]
-            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, 3 if c in FORCA else 2), a.destino / f"base-{nome}"
+            gente = list(zip(GENTE, nvs, armas, veste[1:]))
+            if c in COM_MAGO:
+                nm = nivel_de(niveis, MAGO, xp)
+                if f"uvmago{i}.bcs" not in postos:
+                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_mago(MAGIAS_DO_MAGO, PRIMEIRO.get(c, ()), BEBE_COM.get(c, 50)))
+                    print(f"   mago {nm} no lugar do ultimo: {MAGIAS_DO_MAGO}", flush=True)
+                gente.pop()
+            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, FORCA.get(c, ()), VELOZ.get(c, 0)) for z, n, x, m in gente]
+            if c in COM_MAGO:
+                fichas.append(ficha(MAGO, nm, {"arq": BASTAO, "duas": True}, ler_(BASTAO, "itm")[0x31], momento, salva_m, False, f"UVMAGO{i}", COM_MAGO[c]))
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, 3 if c in FORCA else 2, c in COM_MAGO), a.destino / f"base-{nome}"
             if a.listar:
                 continue
             t.por_base(d, bases[nome])
