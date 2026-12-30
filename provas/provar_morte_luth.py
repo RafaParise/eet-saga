@@ -41,8 +41,13 @@ def fases(caso):
     if caso == "moco":
         chega = [(2000, " ".join(E(f'SetGlobal("{n}","GLOBAL",{v})') for n, v in {"UVTEMPO": 1, "PARTY_IN_ICEWIND_DALE": 1, "FC_GLOBAL_IWD_VARIABLE": 4, "CHAPTER_BREAK_0": 1, "IWD_CHAPTER": 6, "Know_Hrothgar": 1, "UVCHEGA1": 4, "UVCHEGOU1": 1}.items()) + " " + E('SetGlobal("CDOpeningCut","ID1006",1)')), *vai]
     else:  # com o capitulo 7 ele aparece; ja falado, nao puxa conversa
-        feito = E('SetGlobal("IWDEET_IWD1_COMPLETE","GLOBAL",1)') + " " + E('SetGlobal("FC_GLOBAL_IWD_VARIABLE","GLOBAL",6)') + " " + E('SetGlobal("UVVOLTOU1","GLOBAL",1)') + " " + E(f'GiveItemCreate("{DO_VALE}",Player2,1,0,0)') if caso in ("uma", "xp") else ""
-        chega = [*vai, (3000, feito + " " + E('SetGlobal("Chapter","GLOBAL",7)')), (1500, E('ActionOverride("FCIWDELM",SetNumTimesTalkedTo(1))')), (3000, " ".join(E(f"ActionOverride(Player{i},JumpToPoint([{345 + 12 * i}.{490 + 10 * i}]))") for i in range(1, 6)))]
+        # o jogo pode engolir comando dado logo depois de uma conversa (30/12: 3 de 4): a cena se repete, um comando que faltou por vez, ate ele confirmar
+        cena = {"Chapter": 7} | ({"IWDEET_IWD1_COMPLETE": 1, "FC_GLOBAL_IWD_VARIABLE": 6, "UVVOLTOU1": 1} if caso in ("uma", "xp") else {})
+        falta = " or ".join(f"Infinity_GetScriptVarInt('{n}') ~= {v}" for n, v in cena.items())
+        poe = " ".join(f"if Infinity_GetScriptVarInt('{n}') ~= {v} then " + E(f'SetGlobal("{n}","GLOBAL",{v})') + " end" for n, v in cena.items())
+        monta = f"if ({falta}) and (uvCena or 0) < 10 then uvCena = (uvCena or 0) + 1 {poe} uvN = uvN - 1 uvQ = Infinity_GetClockTicks() + 1500 return end uvLog('cena ' .. (uvCena or 0))"
+        item = [(1500, E(f'GiveItemCreate("{DO_VALE}",Player2,1,0,0)'))] if caso in ("uma", "xp") else []  # depois da cena, e uma vez so
+        chega = [*vai, (3000, monta), *item, (1500, E('ActionOverride("FCIWDELM",SetNumTimesTalkedTo(1))')), (3000, " ".join(E(f"ActionOverride(Player{i},JumpToPoint([{345 + 12 * i}.{490 + 10 * i}]))") for i in range(1, 6)))]
     if caso == "xp":  # o que a equipe ganhou na viagem: a biblioteca anota antes e depois (pedidos 1 e 2), e a morte dele (pedido 3) tira so isso
         ganha = " ".join(E(f"ActionOverride(Player{i},AddXPObject(Player{i},{GANHO}))") for i in range(1, 6))
         chega += [(1500, E('SetGlobal("UVXPPEDE","GLOBAL",1)')), (3000, "uvLog('ida.')"), (1500, ganha), (1500, E('SetGlobal("UVXPPEDE","GLOBAL",2)')), (3000, "uvLog('volta.')")]
@@ -116,6 +121,8 @@ def julgar(caso, x, log):
     if falta := [n for n in ("antes", "depois") if n not in x]:
         return [f"SEM PROVA: falta o save {falta}"]
     a, d = x["antes"], x["depois"]
+    if a["globais"].get("chapter") != 7 or caso in ("uma", "xp") and (a["globais"].get("uvvoltou1") != 1 or DO_VALE not in a["itens"]):
+        return ["SEM PROVA: a cena nao se montou (capitulo 7, viagem feita e o item do Vale), entao o velho pode nem ter aparecido"]
     g, ruim = d["globais"], []
     if caso == "presos":
         prazo = [tuple(map(int, p)) for p in re.findall(r"UVREF PRAZO (-?\d+) (-?\d+)", log.split("UVREF presos.")[0])]
