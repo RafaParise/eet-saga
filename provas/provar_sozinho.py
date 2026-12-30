@@ -43,7 +43,7 @@ LUTAS = {
     "bg2-meio": ("BG2", 1800000, ("c6bodhi",), {}, "c6bodhi"),
     "bg2-fim": ("BG2", 2950000, ("hellslay",), {}, None),
     "tob-comeco": ("Trono de Bhaal", 2950000, ("illasera",), {}, "illasera"),
-    "tob-meio": ("Trono de Bhaal", 5000000, ("yaga01",), {}, "yaga01"),
+    "tob-meio": ("Trono de Bhaal", 5000000, ("yaga01",), {"YagaShuraHeart": 3}, "yaga01"),
     "tob-fim": ("Trono de Bhaal", 8000000, ("balth",), {}, "balth"),
     "iwd1-comeco": ("Icewind Dale 1", 300000, ("tanarri",), {}, "Yxunomei"),
     "iwd1-meio": ("Icewind Dale 1", 500000, ("malavon", "umberhlk", "umberhlk", "umberhlk"), {}, None),
@@ -52,7 +52,10 @@ LUTAS = {
     "iwd2-meio": ("Icewind Dale 2", 2950000, ("41sheri", "41priesf", "41priesf", "41barwar", "41barwar"), {}, None),
     "iwd2-fim": ("Icewind Dale 2", 2950000, ("63isarn2", "63madan2"), {"SH_Teleported_To_6303": 2}, None),
 }
-VENCE = {"bg2-fim": "DEFEATEDJON", "iwd1-fim": "IWDEET_IWD1_COMPLETE", "iwd2-fim": "UVFIM"}  # quem cai de outro jeito que nao a morte
+VENCE = {"bg2-fim": "DEFEATEDJON", "iwd1-fim": "IWDEET_IWD1_COMPLETE", "iwd2-fim": "UVFIM", "bg2-meio": "UVFIM"}  # quem cai de outro jeito que nao a morte
+QUASE = {"iwd2-fim": (pca.FIM["gemeos"], 25), "bg2-meio": (("c6bodhi",), 10)}  # quem, e abaixo de quantos % acaba. A Bodhi no Insano se cura INTEIRA abaixo de 10 de vida ate a conversa da fuga acontecer, e aqui nao ha conversa
+# item de vida minima que o proprio jogo tira antes da luta: a conversa do duelo (BDASHATI.dlg, estado 1) e o roteiro YAGA01 (coracao achado e cena da AR5203). Com ele, cinco lutas acabaram em TEMPO com ela no piso de vida (30/12)
+TIRA = {"bdashati": ("MINHP1",), "yaga01": ("SUREHP1", "INVULNER")}
 XPS = tuple(sorted({v[1] for v in LUTAS.values()}))
 GUARDA = 4  # o jogo so fica com as quatro ultimas gravacoes rapidas (30/12: dez degraus numa partida so deixaram quatro saves)
 DIFICULDADE = ("Game Options/Difficulty Level=5",)  # Insano. Sem a secao ela caia em Program Options, que o jogo nao le: as quatro primeiras lutas (30/12, 18h51) foram no nivel 2 e nao contam
@@ -236,11 +239,11 @@ def bloco(cond, acao):
     return "IF\n" + "".join(f"  {c}\n" for c in cond) + "THEN\n  RESPONSE #100\n" + "".join(f"    {a}\n" for a in acao) + "END\n"
 
 
-def piloto(magias, cura, antes, perto=True, fim=()):
+def piloto(magias, cura, antes, perto=True, fim=((), 25)):
     """o roteiro da pessoa. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba"""
     espera = ['!GlobalTimerNotExpired("UVREZA","LOCALS")']
     marca = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
-    out = pca.acabou(fim)
+    out = pca.acabou(*fim)
     out += bloco(["HPPercentLT(Myself,50)", f'HasItem("{cura}",Myself)', '!GlobalTimerNotExpired("UVBEBE","LOCALS")'], ['SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)', f'UseItem("{cura}",Myself)'])
     for p in antes:
         so = ["!StateCheck(Myself,STATE_HASTED)"] if p == "POTN14" else ["!See(NearestEnemyOf(Myself))"]
@@ -280,9 +283,30 @@ def da_area(l, ficha):
     return None
 
 
+def sem_item(cre, fora):
+    """a ficha sem estes itens: tira a entrada, acerta os lugares do corpo e o endereco das secoes que vem depois"""
+    b = bytearray(cre)
+    lugares, o, n = struct.unpack_from("<III", b, 0x2B8)
+    for i in reversed(range(n)):
+        if res(b[o + 20 * i:o + 20 * i + 8]) not in fora:
+            continue
+        for k in range(38):
+            v, = struct.unpack_from("<H", b, lugares + 2 * k)
+            if v != 0xFFFF and v >= i:
+                struct.pack_into("<H", b, lugares + 2 * k, 0xFFFF if v == i else v - 1)
+        del b[o + 20 * i:o + 20 * i + 20]
+        n -= 1
+        struct.pack_into("<I", b, 0x2C0, n)
+        for c in (0x2A0, 0x2A8, 0x2B0, 0x2B8, 0x2C4):
+            if (v := struct.unpack_from("<I", b, c)[0]) > o + 20 * i:
+                struct.pack_into("<I", b, c, v - 20)
+        lugares, = struct.unpack_from("<I", b, 0x2B8)
+    return bytes(b)
+
+
 def inimigo(l, nome, interno):
     """a ficha hostil, com os roteiros da area se a dela vier sem nenhum, e sem conversa que pare a luta"""
-    b = bytearray(pca.do_chefe(l.ler(nome, "cre"), nome))
+    b = bytearray(sem_item(pca.do_chefe(l.ler(nome, "cre"), nome), TIRA.get(nome, ())))
     sem = all(res(b[o:o + 8]) in ("", "NONE") for o in range(0x248, 0x270, 8))
     if sem and (x := da_area(l, nome)):
         b[0x248:0x270] = b"".join(x[1])
@@ -437,7 +461,7 @@ def main(argv=None):
                 if a.listar:
                     print(f"{x} {c} nivel {f[0x234]}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)} | sem uso: {' '.join(dict.fromkeys(q for v in tabelas_da_ficha(f)[1] for q in (res(m[:8]) for m in v[4]) if not uso_da(q)))}", flush=True)
                     continue
-                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", pca.FIM["gemeos"] if x == "iwd2-fim" else ()))
+                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25))))
                 todas = [res(m[:8]) for v in tabelas_da_ficha(f)[1] for m in v[4]]
                 prepara = min(96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):

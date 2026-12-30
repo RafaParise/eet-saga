@@ -163,3 +163,40 @@ def test_poder_de_lista_gasta_o_poder_e_lanca_a_escolha():
 def test_mago_so_vai_de_arma_sem_magia_de_ataque():
     fim = p.piloto([("SPWI304", "ele"), ("SPWI112", "ele")], "POTN08", (), perto=False).split("END\n")[-2]
     assert "AttackReevaluate" in fim and '!HaveSpellRES("SPWI304")' in fim and '!HaveSpellRES("SPWI112")' in fim
+
+
+def vestido(f):
+    """{lugar do corpo: item}"""
+    lug, o, n = struct.unpack_from("<III", f, 0x2B8)
+    itens = [p.res(f[o + 20 * i:o + 20 * i + 8]) for i in range(n)]
+    return {k: itens[v] for k in range(38) if (v := struct.unpack_from("<H", f, lug + 2 * k)[0]) != 0xFFFF}
+
+
+def com_tres_itens():
+    f = bytearray(ficha())
+    itens = b"".join(n.ljust(20, b"\0") for n in (b"ELMO", b"MINHP1", b"ESPADA"))
+    o = 0x2D4 + 80
+    f[o:o] = itens
+    for c in (0x2A0, 0x2A8, 0x2B0, 0x2C4):
+        struct.pack_into("<I", f, c, struct.unpack_from("<I", f, c)[0] + len(itens))
+    struct.pack_into("<II", f, 0x2BC, o, 3)
+    f[0x2D4:0x2D4 + 76] = b"\xff" * 76
+    for lugar, i in ((0, 0), (5, 1), (9, 2)):
+        struct.pack_into("<H", f, 0x2D4 + 2 * lugar, i)
+    return bytes(f)
+
+
+def test_tirar_a_vida_minima_deixa_o_resto_da_ficha_igual():
+    f = com_tres_itens()
+    g = p.sem_item(f, ("MINHP1",))
+    assert vestido(f) == {0: "ELMO", 5: "MINHP1", 9: "ESPADA"} and vestido(g) == {0: "ELMO", 9: "ESPADA"}
+    assert len(g) == len(f) - 20 and p.tabelas_da_ficha(g) == p.tabelas_da_ficha(f)
+    e, = struct.unpack_from("<I", g, 0x2C4)
+    assert g[e:e + 264] == b"\x07" * 264
+    assert p.sem_item(f, ()) == f
+
+
+def test_bodhi_acaba_onde_ela_foge_e_nao_na_morte():
+    assert p.VENCE["bg2-meio"] == "UVFIM" and set(p.QUASE) == {x for x, v in p.VENCE.items() if v == "UVFIM"}
+    assert 'HPPercentLT("c6bodhi",10)' in p.piloto([], "POTN52", (), fim=p.QUASE["bg2-meio"])
+    assert "UVFIM" not in p.piloto([], "POTN52", ())

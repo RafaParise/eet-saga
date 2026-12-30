@@ -1,55 +1,69 @@
+import hashlib
 import io
+from pathlib import Path
 
 import pytest
 import retratos_da_equipe as R
 from PIL import Image
 
+DELE = Path.home() / "Documentos/Baldur's Gate - Enhanced Edition/portraits"
+
 
 @pytest.fixture
-def dele(tmp_path, monkeypatch):
-    """seis imagens de mentira no lugar das dele, com as mesmas caixas de rosto"""
-    pasta, novos = tmp_path / "portraits", {}
+def grandes(tmp_path, monkeypatch):
+    """seis imagens de mentira no lugar das dele, com as mesmas medidas e caixas de rosto"""
+    pasta, novos = tmp_path / "originais", {}
     pasta.mkdir()
-    for i, (n, (_, rosto)) in enumerate(R.ROSTOS.items()):
-        im = Image.effect_noise(R.ORIGINAL, 60 + i).convert("RGB")
-        im.save(pasta / f"{n}L.bmp")
-        novos[n] = (R.digital(im), rosto)
+    for i, (n, q) in enumerate(R.ROSTOS.items()):
+        p = pasta / f"{n}.jpg"
+        Image.effect_noise((q.tamanho[0] // 8, q.tamanho[1] // 8), 60 + i).resize(q.tamanho).convert("RGB").save(p)
+        novos[n] = q._replace(jpg=hashlib.sha256(p.read_bytes()).hexdigest()[:16], bmp=R.digital(Image.new("RGB", (210, 330), (i, 0, 0))))
     monkeypatch.setattr(R, "ROSTOS", novos)
+    monkeypatch.setattr(R, "ORIGINAIS", pasta)
     return pasta
+
+
+def roda(pasta, *a):
+    return R.main(["--originais", str(pasta), *map(str, a)])
 
 
 @pytest.mark.parametrize("n", R.ROSTOS)
 @pytest.mark.parametrize("t", R.TAMANHOS)
 def test_enquadramento_de_cada_um(n, t):
-    assert R.enquadramento(R.ROSTOS[n][1], t) == []
-    e, c, d, b = R.janela(R.ROSTOS[n][1], t)
-    assert e >= 0 and c >= 0 and d <= R.ORIGINAL[0] + 1e-9 and b <= R.ORIGINAL[1] + 1e-9
+    q = R.ROSTOS[n]
+    assert R.enquadramento(q, t) == []
+    e, c, d, b = R.janela(q, t)
+    assert e >= 0 and c >= 0 and d <= q.tamanho[0] + 1e-9 and b <= q.tamanho[1] + 1e-9
 
 
-def test_gera_e_confere(dele, tmp_path):
-    assert R.main([str(dele), "--saida", str(tmp_path / "s")]) == 0
+@pytest.mark.parametrize("t,caixa", [("S", R.BARRA), ("M", (169, 266)), ("L", (210, 330))])
+def test_circulo_aparece_redondo(t, caixa):
+    """um circulo no lugar do rosto tem de aparecer redondo na caixa em que a tela desenha o arquivo"""
+    from PIL import ImageDraw
+    q = R.ROSTOS["SHADO"]
+    im = Image.new("RGB", q.tamanho)
+    x, y = (q.rosto[0] + q.rosto[2]) / 2, (q.rosto[1] + q.rosto[3]) / 2
+    ImageDraw.Draw(im).ellipse((x - 150, y - 150, x + 150, y + 150), fill="white")
+    tela = R.desenhar(im, q, t).resize((caixa[0] * 8, caixa[1] * 8), Image.BICUBIC).convert("L").point(lambda v: 255 * (v > 127))
+    e, c, d, b = tela.getbbox()
+    assert (d - e) / (b - c) == pytest.approx(1, abs=0.03)
+
+
+def test_gera_e_confere(grandes, tmp_path):
+    assert roda(grandes, "--saida", tmp_path / "s") == 0
     assert len(list((tmp_path / "s").iterdir())) == 18
-    assert R.main([str(dele), "--conferir", str(tmp_path / "s")]) == 0
+    assert roda(grandes, "--conferir", tmp_path / "s") == 0
 
 
-def test_l_igual_e_m_sem_mistura(dele):
-    im = Image.open(dele / "BLADEL.bmp").convert("RGB")
-    r = {t: Image.open(io.BytesIO(b)) for t, b in R.recortar((dele / "BLADEL.bmp").read_bytes()).items()}
-    assert {t: x.size for t, x in r.items()} == R.TAMANHOS
-    assert r["L"].tobytes() == im.tobytes()
-    e, c, _, _ = R.janela(R.ROSTOS["BLADE"][1], "M")
-    assert r["M"].getpixel((0, 0)) == im.getpixel((e, c)) and r["M"].getpixel((168, 265)) == im.getpixel((e + 168, c + 265))
-
-
-@pytest.mark.parametrize("estrago", ["falta", "encolhido", "png", "cortado", "trocado"])
-def test_conferente_pega(dele, tmp_path, estrago, capsys):
+@pytest.mark.parametrize("estrago", ["falta", "sem esticar", "png", "cortado", "trocado"])
+def test_conferente_pega(grandes, tmp_path, estrago, capsys):
     s = tmp_path / "s"
-    R.main([str(dele), "--saida", str(s)])
-    p = s / "SHADOS.bmp"
+    roda(grandes, "--saida", s)
+    p, q = s / "SHADOS.bmp", R.ROSTOS["SHADO"]
     if estrago == "falta":
         p.unlink()
-    elif estrago == "encolhido":  # o que o retratos.py faz hoje
-        p.write_bytes(R.bmp(Image.open(dele / "SHADOL.bmp").resize(R.TAMANHOS["S"])))
+    elif estrago == "sem esticar":  # certo no arquivo, achatado na barra
+        p.write_bytes(R.bmp(R.abrir("SHADO", grandes).resize(R.TAMANHOS["S"], box=R.janela(q, "S", R.TAMANHOS["S"]))))
     elif estrago == "png":
         Image.open(s / "SHADOS.bmp").save(p, "PNG")
     elif estrago == "cortado":
@@ -57,19 +71,33 @@ def test_conferente_pega(dele, tmp_path, estrago, capsys):
     else:
         p.write_bytes((s / "PRIESS.bmp").read_bytes())
     capsys.readouterr()
-    assert R.main([str(dele), "--conferir", str(s)]) == 1
+    assert roda(grandes, "--conferir", s) == 1
     assert "SHADOS" in capsys.readouterr().out
 
 
-def test_imagem_trocada_e_recusada(dele):
-    Image.new("RGB", R.ORIGINAL).save(dele / "BERSEL.bmp")
-    assert R.main([str(dele), "--conferir", str(dele)]) == 2
+@pytest.mark.parametrize("como", ["trocada", "falta"])
+def test_sem_o_original_certo_recusa(grandes, tmp_path, como):
+    p = grandes / "BERSE.jpg"
+    p.unlink()
+    if como == "trocada":
+        Image.new("RGB", (1021, 1600)).save(p)
+    assert roda(grandes, "--saida", tmp_path / "s") == 2
+    with pytest.raises(ValueError):  # quem usa pela funcao tambem nao fica com o recorte velho sem saber
+        R.recortar(R.bmp(Image.new("RGB", (210, 330), (list(R.ROSTOS).index("BERSE"), 0, 0))))
 
 
-def test_imagem_de_outro_devolve_none():
-    assert R.recortar(R.bmp(Image.new("RGB", R.ORIGINAL))) is None
+def test_recortar_como_a_eet_usa(grandes):
+    r = R.recortar(R.bmp(Image.new("RGB", (210, 330), (0, 0, 0))))
+    assert {t: Image.open(io.BytesIO(b)).size for t, b in r.items()} == R.TAMANHOS
+    assert R.recortar(R.bmp(Image.new("RGB", (210, 330), "white"))) is None
 
 
-@pytest.mark.parametrize("rosto,defeito", [((0, 100, 60, 200), "centro"), ((80, 100, 120, 130), "minimo")])
+@pytest.mark.parametrize("rosto,defeito", [((0, 500, 200, 1000), "centro"), ((380, 500, 520, 700), "minimo")])
 def test_caixa_ruim_reprova(rosto, defeito):
-    assert any(defeito in x for x in R.enquadramento(rosto, "M"))
+    assert any(defeito in x for x in R.enquadramento(R.ROSTOS["TOTEM"]._replace(rosto=rosto), "M"))
+
+
+@pytest.mark.skipif(not (DELE.is_dir() and R.ORIGINAIS.is_dir()), reason="as imagens dele so existem no PC")
+def test_as_dele_de_verdade():
+    achados = {r["L"] for p in DELE.glob("*L.bmp") if (r := R.recortar(p.read_bytes()))}  # ha copias da mesma imagem com outro nome
+    assert len(achados) == 6

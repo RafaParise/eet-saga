@@ -175,11 +175,11 @@ END
 """
 
 
-def acabou(quem):
-    """marca UVFIM quando um destes cai abaixo de 25% da vida"""
+def acabou(quem, menos=25):
+    """marca UVFIM quando um destes cai abaixo de tantos % da vida"""
     return "".join(f"""IF
   Global("UVFIM","GLOBAL",0)
-  HPPercentLT("{n}",25)
+  HPPercentLT("{n}",{menos})
 THEN
   RESPONSE #100
     SetGlobal("UVFIM","GLOBAL",1)
