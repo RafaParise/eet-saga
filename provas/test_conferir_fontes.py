@@ -32,3 +32,10 @@ def test_link_do_fandom_que_nao_e_artigo_nao_derruba(tmp_path, monkeypatch):
     assert f.pagina("https://x.fandom.com/api.php?action=query&list=search").startswith("\0OSError")
     f.pagina("https://x.fandom.com/wiki/Shield")
     assert "action=query" in vistos[0] and "page=Shield" in vistos[1]
+
+
+def test_um_link_por_coluna():
+    md = "| Item | 2e | 3.5 | 5e | Nota |\n|---|---|---|---|---|\n| Manto | CA 5. Fã. [link](https://a.b/wiki/M_(R)) | +7 na CA. [link](https://c.d/x) | Não procurei | igual |\n"
+    assert [(n, k) for n, _, k in f.linhas(md)] == [(3, "https://a.b/wiki/M_(R)"), (3, "https://c.d/x")]
+    r = f.conferir(md, {"https://a.b/wiki/M_(R)": "AC 5 and 7", "https://c.d/x": "a +4 bonus"})
+    assert [(x[1], x[3]) for x in r] == [("fora da pagina: 7", "https://c.d/x")]

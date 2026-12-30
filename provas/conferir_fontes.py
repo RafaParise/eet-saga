@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """conferir_fontes.py - as tabelas de fontes que o Duet entrega (FONTES-*.md): cada numero da linha esta na pagina que ela cita? (univo-core, 29/12/2026)
 Baixa cada pagina uma vez (guardada em ~/.cache/nucleo-kits/fontes) e procura nela os numeros da coluna do texto, em algarismo ou por extenso em ingles. "idem" = o link da linha de cima.
+Tabela com um link em cada coluna (sem link na ultima): cada trecho e conferido no link que vem logo depois dele, e conta como uma linha.
 O numero estar na pagina NAO prova que a frase esta certa; o que falta diz so onde olhar primeiro.
 Uso: python3 conferir_fontes.py ARQUIVO.md [...] [--todas]      saida 0 = todos achados; 1 = ha numero fora da pagina ou pagina que nao abriu
 """
@@ -20,6 +21,27 @@ ORDINAL = "zeroth first second third fourth fifth sixth seventh eighth ninth ten
 OUTROS = {"1": ("once", "a ", "an "), "2": ("twice", "double", "half", "both", "pair"), "3": ("thrice", "triple"), "4": ("quarter",)}
 
 
+LINK = re.compile(r"\[[^\]]*\]\((https?://[^\s|]+)\)|(https?://[^\s|>\]]+)")
+
+
+def limpa(link):
+    link = link.rstrip(";,.")
+    while link.endswith(")") and link.count(")") > link.count("("):
+        link = link[:-1]
+    return link
+
+
+def por_coluna(cel):
+    """[(texto, link)]: numa linha com link no meio, cada trecho vai com o link que o segue na mesma coluna"""
+    out = []
+    for c in cel:
+        antes = 0
+        for m in LINK.finditer(c):
+            out.append((c[antes:m.start()].strip(), limpa(m[1] or m[2])))
+            antes = m.end()
+    return out
+
+
 def linhas(md):
     """[(numero da linha, texto, link)] das linhas de tabela com link ou idem"""
     out, link = [], None
@@ -31,10 +53,9 @@ def linhas(md):
         cel = [c.strip() for c in l.strip().strip("|").split("|")]
         achado = re.search(r"https?://[^\s|>\]]+", cel[-1])
         if achado:
-            link = achado[0].rstrip(";,.")
-            while link.endswith(")") and link.count(")") > link.count("("):
-                link = link[:-1]
+            link = limpa(achado[0])
         elif not cel[-1].lower().startswith("idem"):
+            out += [(n, t, k) for t, k in por_coluna(cel)]
             continue
         if link and len(cel) >= 3:
             out.append((n, cel[2] if len(cel) >= 5 else " ".join(cel[1:-1]), link))
