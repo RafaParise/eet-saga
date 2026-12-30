@@ -8,6 +8,8 @@ Uso: python3 rodar_luth.py COPIA [--voltas 2] [--lista]      ~2 h e meia do zero
 Saida 0 = todas em 0; 1 = alguma reprovou ate o fim; 2 = falta prova (mod fora da copia, partida que nao acabou, copia que mudou)
 """
 import argparse
+import json
+import os
 import sys
 from pathlib import Path
 
@@ -17,13 +19,42 @@ ORDEM = ("cais", "cais-fim")  # a segunda parte do save que a primeira grava
 VALES = ("vale-1", "vale-2")
 
 
+def firme(copia):
+    """o WeiDU regrava o weidu.conf ate quando so le (outra sessao olhando a copia): mesmo conteudo, a data volta a ser a primeira vista. Conteudo novo fica como esta e para a serie"""
+    c, g = copia / "weidu.conf", n.SAIDAS / copia.name / "weidu-conf.txt"
+    if not c.is_file():
+        return
+    texto, data = c.read_text(errors="replace"), c.stat().st_mtime_ns
+    if not g.is_file():
+        g.parent.mkdir(parents=True, exist_ok=True)
+        g.write_text(json.dumps([texto, data]))
+    t0, d0 = json.loads(g.read_text())
+    if texto == t0 and data != d0:
+        os.utime(c, ns=(d0, d0))
+
+
+def digital(copia):
+    firme(copia)
+    return n.digital(copia)
+
+
+def rodar(copia, nomes):
+    """n.rodar conferindo a copia, depois de cada prova, pela mesma regra"""
+    original = n.digital
+    n.digital = lambda c: (firme(c), original(c))[1]
+    try:
+        n.rodar(copia, nomes)
+    finally:
+        n.digital = original
+
+
 def grupo():
     luth = [k for k, v in n.PROVAS.items() if v[2]]
     return [*ORDEM, *(k for k in luth if k not in ORDEM), *VALES]
 
 
 def faltam(copia, nomes):
-    d = n.digital(copia)
+    d = digital(copia)
     return [k for k in nomes if (n.guardado(copia, k).get("saida"), n.guardado(copia, k).get("digital")) != (0, d)]
 
 
@@ -36,21 +67,21 @@ def main(argv=None):
     copia = a.copia.expanduser().resolve()
     if not copia.name.startswith("_prova") or not (copia / "override").is_dir():
         ap.error("so em copia _prova-* do jogo, nunca no instalado")
-    todas, inicio = grupo(), n.digital(copia)
+    todas, inicio = grupo(), digital(copia)
     falta = faltam(copia, todas)
     if a.lista:
         print(f"faltam {len(falta)} de {len(todas)}:", *falta)
         return int(bool(falta))
     repetidas = []
     for volta in range(a.voltas):
-        if not falta or n.digital(copia) != inicio:
+        if not falta or digital(copia) != inicio:
             break
         print(f"volta {volta + 1}: {len(falta)} de {len(todas)}:", *falta, flush=True)
         if volta:
             repetidas = list(falta)
-        n.rodar(copia, falta)
+        rodar(copia, falta)
         falta = faltam(copia, todas)
-    if n.digital(copia) != inicio:
+    if digital(copia) != inicio:
         print("a copia mudou no meio: nada disto vale para ela como esta agora")
         s = 2
     else:

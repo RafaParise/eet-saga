@@ -1,4 +1,5 @@
 """rodar_luth.py: so o que falta, repete o que falhou, e diz a verdade no fim"""
+import os
 import provar_fim_no_cais as f
 import pytest
 import rodar_luth as r
@@ -63,3 +64,44 @@ def test_julgar_o_fim_no_cais():
     assert f.julgar(bom)[0] == 0
     assert f.julgar(bom + "UVREF fim\n")[0] == 1 == f.julgar(bom + "nao veio (o jogo morreu)")[0]
     assert f.julgar("UVREF comeca")[0] == 2 == f.julgar(bom.replace("última noite", ""))[0] == f.julgar(bom.replace("UVNARRAC", "X"))[0]
+
+
+def copia_falsa(tmp_path, monkeypatch):
+    monkeypatch.setattr(r.n, "SAIDAS", tmp_path / "saidas")
+    c = tmp_path / "_prova-x"
+    (c / "override").mkdir(parents=True)
+    (c / "override/ui.menu").write_text("m")
+    (c / "override/a.itm").write_text("item")
+    (c / "weidu.conf").write_text("lang_dir = pt_BR\n")
+    return c
+
+
+def test_weidu_que_so_leu_nao_muda_a_copia(tmp_path, monkeypatch):
+    c = copia_falsa(tmp_path, monkeypatch)
+    d = r.digital(c)
+    os.utime(c / "weidu.conf", ns=(1, 1))  # 30/12, 15h54: outra sessao leu a copia com o WeiDU e a serie parou em 11 de 24
+    assert r.n.digital(c) != d
+    assert r.digital(c) == d == r.n.digital(c)
+
+
+def test_mudanca_de_verdade_continua_parando(tmp_path, monkeypatch):
+    c = copia_falsa(tmp_path, monkeypatch)
+    d = r.digital(c)
+    (c / "weidu.conf").write_text("lang_dir = en_US\n")
+    assert r.digital(c) != d
+    (c / "weidu.conf").write_text("lang_dir = pt_BR\n")
+    assert r.digital(c) == d
+    (c / "override/a.itm").write_text("outro item")
+    assert r.digital(c) != d
+
+
+def test_a_serie_confere_pela_mesma_regra(tmp_path, monkeypatch):
+    c = copia_falsa(tmp_path, monkeypatch)
+    d, original, visto = r.digital(c), r.n.digital, []
+
+    def prova(copia, _nomes):
+        os.utime(c / "weidu.conf", ns=(5, 5))
+        visto.append(r.n.digital(copia))
+    monkeypatch.setattr(r.n, "rodar", prova)
+    r.rodar(c, ["cais"])
+    assert visto == [d] and r.n.digital is original

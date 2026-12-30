@@ -55,7 +55,8 @@ def test_chefe_nasce_hostil_e_so_os_marcados_mudam_mais():
     cre = bytes(0x2D4)
     b = p.do_chefe(cre, "sarevo")
     assert b[0x270] == 255 and b[:0x270] == cre[:0x270] and b[0x271:] == cre[0x271:]
-    assert p.do_chefe(cre, "63madan2")[0x280:0x287] == b"uvmadae"
+    g = p.do_chefe(cre, "63madan2")
+    assert g[0x280:0x287] == b"Madae2\0" and [g[o:o + 8].rstrip(b"\0") for o in range(0x250, 0x270, 8)] == [b"00T19ET", b"63MADAE2", b"63MADAEC", b"00T19M"]
     assert p.do_chefe(cre, "balth")[0x248:0x24C] == b"None"
 
 
@@ -108,3 +109,33 @@ def test_clerigo_tem_roteiro_e_vida_dele():
     struct.pack_into("<I", nua, 0x2B8, 0x2D4)
     b = p.pessoa(nua, lambda *e: bytes(264), p.CLERIGO, 8, {"arq": p.MACA, "duas": False}, 115, 1, 16, [1, 2, 3, 4, 5], False, "UVREZA0")
     assert b[0x248:0x250] == b"UVREZA0\0" and struct.unpack_from("<H", b, 0x24)[0] == p.vida_clerigo(8)
+
+
+def test_gemeo_deixa_de_nascer_invisivel_e_guarda_os_outros_efeitos():
+    for v2 in (0, 1):
+        ef = lambda op: struct.pack("<8xI", op).ljust(264, b"\0") if v2 else struct.pack("<H", op).ljust(48, b"\0")  # noqa: E731
+        cre = bytearray(0x2D4) + ef(120) + ef(20) + ef(33)
+        cre[0x33] = v2
+        struct.pack_into("<II", cre, 0x2C4, 0x2D4, 3)
+        b = p.do_chefe(cre, "63isarn2")
+        o, n = struct.unpack_from("<II", b, 0x2C4)
+        assert n == 2 and b[o:] == ef(120) + ef(33)
+
+
+def test_diario_grava_cada_linha_uma_vez_mesmo_com_a_tabela_no_limite():
+    import shutil
+    import subprocess
+    lua = next(filter(None, map(shutil.which, ("luajit", "lua", "lua5.4", "lua5.1"))))
+    prog = "function uvLog(t) print(t) end\n" + p.LUA + """
+combatLog = {'velha'} uvDiario()
+combatLog = {'velha', '^0xff00ff00a^-', 'b', 'b'} uvDiario() uvDiario()
+combatLog = {'^0xff00ff00a^-', 'b', 'b', 'c'} uvDiario()
+"""
+    assert subprocess.run([lua, "-"], input=prog, capture_output=True, text=True, check=True).stdout.split("\n") == ["DIARIO a", "DIARIO b", "DIARIO b", "DIARIO c", ""]
+
+
+def test_bebe_uma_por_rodada_e_so_deixa_de_beber_quando_a_pocao_acaba():
+    r = p.roteiro()
+    blocos = [b for b in r.split("END\n") if any(x in b for x in p.ANTES)]
+    assert len(blocos) == 2 and all('!GlobalTimerNotExpired("UVBEBE"' in b and "HasItem" in b and "UVTOMOU" not in b for b in blocos)
+    assert "POTN09" not in p.roteiro_clerigo({1: 1})

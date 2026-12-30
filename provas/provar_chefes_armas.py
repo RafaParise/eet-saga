@@ -46,15 +46,33 @@ CHEFES = {
     "irenicus": ("BG2", 20, 2950000, ("hellslay",), {}, ("DEFEATEDJON",)),
     "balthazar": ("Trono de Bhaal", 30, 5000000, ("balth",), {}, ("SPRITE_IS_DEADbalth",)),
     "belhifet-vale": ("Icewind Dale 1", 10, 1000000, ("belhif",), {}, ("IWDEET_IWD1_COMPLETE",)),
-    "gemeos": ("Icewind Dale 2", 20, 2950000, ("63isarn2", "63madan2"), {}, ("SPRITE_IS_DEADuvisair", "SPRITE_IS_DEADuvmadae")),
+    "gemeos": ("Icewind Dale 2", 20, 2950000, ("63isarn2", "63madan2"), {"SH_Teleported_To_6303": 2}, ("SPRITE_IS_DEADIsair2", "SPRITE_IS_DEADMadae2")),
 }
 SEM_CONVERSA = {"balth": 0x248}
-GEMEOS = {"63isarn2": ("uvisair", "63ISAIR2"), "63madan2": ("uvmadae", "63MADAE2")}
+# nome e roteiros (classe, raca, geral, padrao) que a IW6305.are da a eles: a ficha vem sem nenhum. Ficam fora o IWHIDE1 e o 63BOSS0, que so esperam a cena da area
+GEMEOS = {"63isarn2": ("Isair2", "00T19ET", "63ISAIR2", "63ISAIRC", "00T19M"), "63madan2": ("Madae2", "00T19ET", "63MADAE2", "63MADAEC", "00T19M")}
 POCAO = {1: ("POTN52", 5), 10: ("POTN52", 5), 20: ("POTN55", 10), 30: ("POTN55", 10)}
 ANEL = {1: "RING06", 10: "RING06", 20: "RING07", 30: "RING07"}
 ELMO, CORPO, ESCUDO, NO_ANEL, ARMA1, RAPIDO = 0, 1, 2, 4, 9, 18
 LUA = """
+-- o texto do combate vai para o jogo.log, so o que ainda nao foi: na DERROTA nao ha save do fim, e a foto mostra 6 linhas
+function uvDiario()
+  local c = combatLog or {}
+  local n, i = #c, uvLido or #c
+  if uvLido and n <= uvLido then
+    i = n
+    while i > 0 do
+      local igual = true
+      for j = 0, 2 do if c[i - j] ~= uvCauda[j] then igual = false end end
+      if igual then break end
+      i = i - 1
+    end
+  end
+  for k = i + 1, n do uvLog('DIARIO ' .. tostring(c[k]):gsub('%^0x' .. ('%x'):rep(8), ''):gsub('%^%-', ''):gsub('%s+', ' '):sub(1, 220)) end
+  uvLido, uvCauda = n, {[0] = c[n], c[n - 1], c[n - 2]}
+end
 function uvLuta(vars, teto)
+  uvDiario()
   local t = Infinity_GetClockTicks()
   uvT0 = uvT0 or t
   local tudo = true
@@ -64,21 +82,22 @@ function uvLuta(vars, teto)
   uvN = uvN - 1
 end
 -- a tela de morte do protagonista: o nome e um dos que a prova_rapida sabe limpar do menu
-function uvCapitulo() if not uvMorto then uvMorto = true uvLog('DERROTA: o protagonista morreu') uvLog('fim') end return '' end
+function uvCapitulo() if not uvMorto then uvMorto = true uvDiario() uvLog('DERROTA: o protagonista morreu') uvLog('fim') end return '' end
 """
 
 
-def bebe():
+def bebe(antes=ANTES):
+    """uma pocao por rodada, ate sair da bolsa: marcada antes de beber, a segunda se perdia (30/12: o Heroismo sobrou nos seis)"""
     v = [f"""IF
   !See(NearestEnemyOf(Myself))
-  Global("UVTOMOU{i}","LOCALS",0)
   HasItem("{p}",Myself)
+  !GlobalTimerNotExpired("UVBEBE","LOCALS")
 THEN
   RESPONSE #100
-    SetGlobal("UVTOMOU{i}","LOCALS",1)
+    SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)
     UseItem("{p}",Myself)
 END
-""" for i, p in enumerate(ANTES)]
+""" for p in antes]
     v += [f"""IF
   HPPercentLT(Myself,50)
   HasItem("{p}",Myself)
@@ -129,7 +148,7 @@ THEN
     ForceSpellRES("{CURAS[c]}",Player{p})
 END
 """ for c, n in sorted(curas.items(), reverse=True) if n > 0 for p in range(1, len(GENTE) + 2)]
-    return bebe() + "".join(v) + volta(*ATRAS)
+    return bebe(ANTES[:1]) + "".join(v) + volta(*ATRAS)  # clerigo nao pode beber Heroismo
 
 
 def curas_de(tabela, nivel):
@@ -221,6 +240,16 @@ def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_es
     return bytes(b)
 
 
+def sem_efeito(cre, op):
+    """a ficha sem os efeitos deste numero (a lista que fica vai para o fim do arquivo)"""
+    b, tam = bytearray(cre), 264 if cre[0x33] else 48
+    o, n = struct.unpack_from("<II", b, 0x2C4)
+    v = [bytes(b[o + tam * i:o + tam * (i + 1)]) for i in range(n)]
+    v = [e for e in v if (struct.unpack_from("<I", e, 8) if tam == 264 else struct.unpack_from("<H", e))[0] != op]
+    struct.pack_into("<II", b, 0x2C4, len(b), len(v))
+    return b + b"".join(v)
+
+
 def do_chefe(cre, nome):
     """a copia que nasce hostil"""
     b = bytearray(cre)
@@ -228,9 +257,10 @@ def do_chefe(cre, nome):
     if nome in SEM_CONVERSA:
         b[SEM_CONVERSA[nome]:SEM_CONVERSA[nome] + 8] = b"None\0\0\0\0"
     if nome in GEMEOS:
-        interno, classe = GEMEOS[nome]
+        interno, *roteiros = GEMEOS[nome]
         b[0x280:0x2A0] = interno.encode().ljust(32, b"\0")
-        b[0x250:0x258], b[0x258:0x260] = b"63BOSS0\0", classe.encode().ljust(8, b"\0")
+        b[0x250:0x270] = b"".join(r.encode().ljust(8, b"\0") for r in roteiros)
+        b = sem_efeito(b, 20)  # nascem invisiveis para sempre: a equipe nao os via (30/12)
     return bytes(b)
 
 
@@ -242,7 +272,7 @@ def fases(E, copias, globais, vence, preparo=()):
     poe = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"TalkedToGorion": 1, **globais}.items())
     cria = " ".join(E(f'ActionOverride(Player1,CreateCreature("{c}",[{x + 60 * (i - len(copias) // 2)}.{y - 220}],0))') for i, c in enumerate(copias))
     lista = "{" + ",".join(f"'{v}'" for v in vence) + "}"
-    return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (16000, "uvLog('bebem')"), (3000, reza), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, cria), (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
+    return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (16000, "uvLog('bebem')"), (3000, reza), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, "uvDiario() " + cria), (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
             (3000, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), (400, "uvLog('fim')")]
 
 
@@ -345,7 +375,7 @@ def main(argv=None):
         if a.listar:
             return 0
         a.destino.mkdir(parents=True, exist_ok=True)
-        passos = "log:UVREF.salvo0[.] saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (TETO // 45 + 1) + "foto:fim log:UVREF.fim saves:s1,0"
+        passos = "log:UVREF.salvo0[.] saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (TETO // 45 + 3) + "foto:fim log:UVREF.fim saves:s1,0"
         for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=a.juntos, extra=LUA, ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=TETO + 240,
                                      postos={a.copia / "override" / n: b for n, b in postos.items()}).items():
             print(*(f"   {nome}: {y}" for y in ditas if y.startswith(("ERRO", "nao", "VENCEU", "TEMPO", "DERROTA"))), sep="\n", flush=True)
