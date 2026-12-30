@@ -21,6 +21,7 @@
  *   com um par dos originais; magia sem escola e poder de criatura ficam com o sorteio do motor.
  * Rastro do elemento (P346). O motor ja sabe soltar um rastro de faiscas atras de um projetil, numa de doze cores, mas so o liga pelo arquivo do projetil, que e o mesmo para a arma comum e a de fogo; e
  *   projetil com numero novo furaria a imunidade, que e por numero. Aqui se liga o rastro no proprio projetil em voo, pela cor do maior dano de elemento que ele leva de um item. Nada mais nele muda.
+ *   As faiscas sao pontos de um pixel (30/12, em partida: ninguem ve). Por isso o rastro que se ve e outro, tambem do motor: a figura que ele solta no caminho a cada tantos passos (rastro_do_elemento.py).
  * UVGESTOS_LOG=arquivo anota cada mudanca em arquivo.PID (um por partida), e UVGESTOS_CEGA=1 anota sem mudar o desenho (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -57,7 +58,7 @@ static uintptr_t base;
 #define MOVIMENTO(s) EM(short, (s) + 0x46f8)
 #define NA_MAO(s) EM(char *, (s) + 0xfc0 + 8 * EM(unsigned char, (s) + 0x10f8))
 #define ATAQUE(s) EM(short, (s) + 0x10fa)
-enum { ATIRA = 8, REVES = 12, ESTOCADA = 13 };
+enum { ATIRA = 8, CIMA = 11, REVES = 12, ESTOCADA = 13 };
 #define ESPERA(s) EM(short, (s) + 0x3ec)
 #define ITEM(s) EM(char *, (s) + 0x4ad0)
 #define LIBERADO(s) EM(int, (s) + 0x497c) /* 0 = a rodada ainda esta ocupada: o motor segura o uso, e a pose espera com ele */
@@ -77,6 +78,12 @@ enum { ATIRA = 8, REVES = 12, ESTOCADA = 13 };
 #define VOA 0x28c850       /* CProjectileBAM::AIUpdate, a cada passo do voo */
 #define FAISCA(p) EM(int, (p) + 0x10c)       /* 0 = sem rastro */
 #define COR_DA_FAISCA(p) EM(short, (p) + 0xc0)
+#define PASSO 0x4b7440     /* CGameSprite::AIUpdate, a cada tique de cada personagem */
+#define LUGAR(o) ((int *)((o) + 0xc))        /* x, y e altura de tudo que esta na area */
+#define AREA(o) EM(void *, (o) + 0x18)
+#define solta_figura F(int, 0x2c5130, char **, void *, int *, int, const int *, int, int, int) /* CVisualEffect::Load(nome, area, onde, de quem (-1 = de ninguem: fica parada), destino, altura, 1, 0) */
+#define centro_do_quadro F(int, 0x5ba940, char *, int *)  /* CVidCell::GetCurrentCenterPoint */
+#define tamanho_do_quadro F(int, 0x5baa90, char *, int *) /* CVidCell::GetCurrentFrameSize */
 #define LEVA(p) EM(char *, (p) + 0x78)       /* a lista de efeitos: no = {proximo, anterior, efeito} */
 #define ERRO EM(short, base + 0xabf846)
 static const int ATACANDO[] = {0xad22b0, 0xad2208, 0xad2200, 0xad21f2, 0xad21b8}; /* Attack, GroupAttack, AttackNoSound, AttackOneRound, AttackReevaluate */
@@ -230,39 +237,39 @@ static int segunda_arma(char *f) { /* CONJUNTO+LETRAS+O+G1; sem o O e escudo, qu
 }
 
 /* ---------- os gestos de conjurar ---------- */
-/* Cada lista: G:A-B = quadros A a B do grupo G do CA, um por tique; /N = cada um dura N; G:A*N = parado N tiques; | = daqui em diante repete ate a magia sair. {conjurar, lancar} do corpo novo e do
+/* Cada lista: G:A-B = quadros A a B do grupo G do CA (8 = o arquivo SA, do arco; 9 = o SX, da besta: so o corpo, sem a arma), um por tique; /N = cada um dura N; G:A*N = parado N tiques; | = daqui em diante repete ate a magia sair. {conjurar, lancar} do corpo novo e do
  * antigo. O corpo antigo tem os quadros em outra conta e poucas poses (a mao na frente, a mao alta, curvado, inclinado): o gesto dele diz a mesma coisa com o que ha.
  * Mago: as maos giram, cruzam e apontam. Sacerdote: bracos ao alto ou mao que abencoa, parados. Druida: agachado, com a mao no chao, e o corpo que sobe. Conferir: test_gestos_de_conjurar.py */
 struct gesto { const char *nome, *lista[2][2]; };
 enum { MAGO, SACERDOTE, DRUIDA, ORIGINAL };
 static const struct gesto GESTO[4][9] = {
     {{0, {{0, 0}, {0, 0}}},
-     {"mago abjuracao", {{"3:0-7 3:7*6 | 3:7-2 3:2-7 3:7*6", "3:4-7 3:7*4"}, {"2:10-7 | 2:7-10/2 2:10-7/2", "7:0-4"}}},
-     {"mago conjuracao", {{"0:0-7 0:7*8 | 0:7-10 0:10-7 0:7*6", "0:4-7 0:7*5"}, {"0:0-10 | 0:10-0/2 0:0-10/2", "1:0-5"}}},
-     {"mago adivinhacao", {{"1:0*6 | 1:0*14 3:0-2 3:2*6 3:2-0", "1:0-2 1:2*4"}, {"1:0-1 1:1*8 | 1:1*8 1:1-0/2 1:0-1/2", "1:1 4:0-2"}}},
-     {"mago encantamento", {{"6:0-8/2 | 6:8-0/2 6:0-8/2", "7:0-2 7:2*3 7:2-0"}, {"0:0-16/2 | 0:16-0/2 0:0-16/2", "6:0-7"}}},
-     {"mago ilusao", {{"4:6-21 1:0*10 | 4:21-6 4:6-21 1:0*20", "4:11-23"}, {"4:0-6 | 4:6-0 4:0-6", "7:0-7"}}},
-     {"mago evocacao", {{"0:14-28 | 3:4-10 3:10*3 3:10-4 0:14-28", "3:7-13 3:13*3"}, {"6:0-7 | 6:7-3 6:3-7", "3:4-7"}}},
-     {"mago necromancia", {{"1:0-5/2 1:5*8 | 1:5-3/3 1:3-5/3 1:5*8", "1:4-6 1:6*3"}, {"4:0-6 4:6*6 | 4:6-4/2 4:4-6/2 4:6*4", "5:2-5"}}},
-     {"mago transmutacao", {{"0:0-28 | 0:28-0 0:0-28", "5:2-7"}, {"0:17-33 | 0:33-17 0:17-33", "5:0-7"}}}},
-    {{"sacerdote", {{"6:0*10 | 6:0*20", "3:19-16 3:16*5"}, {"1:0-2 | 1:2*20 1:1 1:2", "1:2-0 4:0-2 4:2*3"}}},
-     {"sacerdote abjuracao", {{"2:0-12 2:12*10 | 2:12-16 2:16*10 2:16-12 2:12*10", "2:16-19 2:19*5"}, {"2:0-4 | 2:4*20 2:3-4", "2:4*6 2:5-6"}}},
-     {"sacerdote conjuracao", {{"4:23-11 4:11*8 | 4:11-14 4:14-11 4:11*8", "4:11-23 4:23*3"}, {"1:0-2 1:2*6 1:1-0 4:0-2 | 4:2*16 4:1-2", "4:2-6"}}},
-     {"sacerdote adivinhacao", {{"3:19*8 | 3:19*6 3:19-16 3:16*10 3:16-19", "3:19-16 3:16*6"}, {"1:0-2 1:2*12 | 1:2*24", "1:2-0/2"}}},
-     {"sacerdote encantamento", {{"2:0-9 2:9*6 | 2:9-5 2:5*4 2:5-9 2:9*6", "2:9-12 2:12*5"}, {"2:0-4/2 | 2:4-2/2 2:2-4/2 2:4*6", "2:4-10"}}},
-     {"sacerdote ilusao", {{"2:0-12 2:12-9 | 2:9-12 2:12-9", "2:12-0"}, {"2:0-4 | 2:4*4 2:3-2 2:2-4", "4:2-0"}}},
-     {"sacerdote evocacao", {{"2:0-14 2:14*12 | 2:14*12 2:14-10 2:10-14", "3:6-8 3:8*4"}, {"2:0-4 2:4*8 | 2:4*8 2:5-4", "1:1-3 1:3*3"}}},
-     {"sacerdote necromancia", {{"3:19-16 3:16*12 | 3:16*14 3:16-18 3:18-16", "3:16*3 3:16-19 3:19*3"}, {"1:0-2 | 1:2*8 1:1-0 1:0*3 1:1-2", "1:2-3 1:3*2 1:4"}}},
-     {"sacerdote transmutacao", {{"2:0-28 | 2:0-28", "2:12-28"}, {"2:0-4 2:4*8 | 2:4-0/2 2:0-4/2 2:4*10", "4:2-6"}}}},
-    {{"druida", {{"3:19-13 3:13*8 | 3:13*16 3:13-10 3:10-13", "3:10-7"}, {"1:0-3 | 1:3*16 1:2-3", "1:3-5 2:10"}}},
-     {"druida abjuracao", {{"3:19-10 3:10*10 | 3:10*12 3:10-12 3:12-10", "3:10-7 3:7*4"}, {"1:0-3 1:3*6 | 1:3*20", "1:3-5 4:0-2"}}},
-     {"druida conjuracao", {{"3:19-12 3:12*6 | 3:12-7 3:7*6 3:7-12 3:12*6", "3:12-5"}, {"1:0-3 | 1:3*6 1:4-5 1:0-3", "7:4-7"}}},
-     {"druida adivinhacao", {{"3:19-13 3:13*14 | 3:13*20", "3:13-19"}, {"5:2-3 | 5:3*24 5:4-3", "5:4-7"}}},
-     {"druida encantamento", {{"2:0-5 2:5*6 | 2:5-3 2:3-5 2:5*6", "2:5-9 2:9*3"}, {"2:0*6 | 2:0*6 2:0-2/2 2:2-0/2", "2:0-4"}}},
-     {"druida ilusao", {{"2:0-6 | 2:6-2/2 2:2-6/2", "2:6-0"}, {"2:0-1 | 2:1-0/3 2:0-1/3", "6:3-7"}}},
-     {"druida evocacao", {{"3:19-10 3:10-8 | 3:8-11 3:11-8", "3:7-10 3:10*5"}, {"1:0-3 | 1:3*4 1:4-5 1:4", "1:2-3 1:3*5"}}},
-     {"druida necromancia", {{"3:19-13 3:13*6 | 3:13-17 3:17-13 3:13*6", "3:13-15 3:15*4"}, {"7:1-4 | 7:4*8 7:5-4", "7:4-7"}}},
-     {"druida transmutacao", {{"3:19-13 3:13*6 3:13-19 4:23-11 4:11*4 | 4:11-23 3:19-13 3:13*6 3:13-19 4:23-11 4:11*4", "4:11-4"}, {"1:0-3 1:3*6 1:4-5 2:10-4 | 2:4-10 1:0-3 1:3*14 1:4-5 2:10-4", "2:4-0"}}}},
+     {"mago abjuracao", {{"0:14*5 0:13*14 | 0:14-13/14", "0:13 1:2 1:3*4"}, {"0:7*5 5:6*2 0:11*2 5:0*2 1:2*14 | 5:0*2 0:11*2 5:6*2 0:7*14 5:6*2 0:11*2 5:0*2 1:2*14", "1:2 1:3*4"}}},
+     {"mago conjuracao", {{"1:1*5 0:9*6 | 1:1*24 0:9*6", "0:9 1:2 1:3*4"}, {"0:9*5 0:5*6 | 0:9*24 0:5*6", "0:5 1:1 5:3 1:3*4"}}},
+     {"mago adivinhacao", {{"0:17*5 0:9*2 9:7*2 8:8*14 | 9:7*2 0:9*2 0:17*14 0:9*2 9:7*2 8:8*14", "8:8 8:4 1:3*4"}, {"0:11*5 0:3*6 | 0:11*24 0:3*6", "0:3 5:0 1:2 1:3*4"}}},
+     {"mago encantamento", {{"1:3*5 8:4*14 | 1:3*14 8:4*14", "8:4 1:3*4"}, {"1:2*5 5:3*6 | 1:2*24 5:3*6", "5:3 1:3*4"}}},
+     {"mago ilusao", {{"8:2*5 8:5*14 | 8:2*14 8:5*14", "8:5-4 1:3*4"}, {"0:11*5 5:0*2 5:3*14 | 5:0*2 0:11*14 5:0*2 5:3*14", "5:3 1:3*4"}}},
+     {"mago evocacao", {{"0:8*5 9:7*2 8:7*2 8:5*6 | 8:7*2 9:7*2 0:8*24 9:7*2 8:7*2 8:5*6", "8:5-4 1:3*4"}, {"0:5*5 1:1*2 5:3*6 | 1:1*2 0:5*24 1:1*2 5:3*6", "5:3 1:3*4"}}},
+     {"mago necromancia", {{"8:2*5 0:10*2 0:7*14 | 0:10*2 8:2*14 0:10*2 0:7*14", "0:7-8 1:2 1:3*4"}, {"1:1*5 5:1-0/2 1:2*6 | 5:0-1/2 1:1*24 5:1-0/2 1:2*6", "1:2 1:3*4"}}},
+     {"mago transmutacao", {{"8:3*5 0:12*6 | 8:3*24 0:12*6", "0:12 1:2 1:3*4"}, {"0:3*5 5:0*2 1:2*14 | 5:0*2 0:3*14 5:0*2 1:2*14", "1:2 1:3*4"}}}},
+    {{"sacerdote", {{"0:3*5 1:2*14 | 0:3*14 1:2*14", "1:2 0:8 0:5*4"}, {"9:0*5 0:11*2 5:6*2 0:7*14 | 5:6*2 0:11*2 9:0*14 0:11*2 5:6*2 0:7*14", "0:7 5:6 0:11 9:5*4"}}},
+     {"sacerdote abjuracao", {{"0:5*5 0:4*2 9:7*14 | 0:4*2 0:5*14 0:4*2 9:7*14", "9:7 0:4 0:5*4"}, {"9:5*5 0:11*2 5:0*2 1:2*2 1:3*14 | 1:2*2 5:0*2 0:11*2 9:5*14 0:11*2 5:0*2 1:2*2 1:3*14", "1:3-2 5:0 0:11 9:5*4"}}},
+     {"sacerdote conjuracao", {{"9:7*5 8:4*2 9:5*14 | 8:4*2 9:7*14 8:4*2 9:5*14", "9:5 0:11-10 0:5*4"}, {"1:1*5 0:3*14 | 1:1*14 0:3*14", "0:3-2 9:5*4"}}},
+     {"sacerdote adivinhacao", {{"0:4*5 0:11*2 9:4*14 | 0:11*2 0:4*14 0:11*2 9:4*14", "9:4 0:11-10 0:5*4"}, {"9:0*5 9:5*14 | 9:0*14 9:5*14", "9:5 0:11 5:0 1:2 1:3*4"}}},
+     {"sacerdote encantamento", {{"9:8*5 9:7*2 0:1*2 1:3*14 | 0:1*2 9:7*2 9:8*14 9:7*2 0:1*2 1:3*14", "1:3-2 0:8 0:5*4"}, {"1:1*5 9:0*14 | 1:1*14 9:0*14", "9:0 9:5*4"}}},
+     {"sacerdote ilusao", {{"0:6*5 0:10-11/2 9:5*2 9:6*6 | 9:5*2 0:11-10/2 0:6*24 0:10-11/2 9:5*2 9:6*6", "9:6-5 0:11-10 0:5*4"}, {"9:0*5 0:3*14 | 9:0*14 0:3*14", "0:3-2 9:5*4"}}},
+     {"sacerdote evocacao", {{"0:4*5 0:7*14 | 0:4*14 0:7*14", "0:7-6 0:5*4"}, {"9:5*5 0:0*14 | 9:5*14 0:0*14", "0:0 9:5*4"}}},
+     {"sacerdote necromancia", {{"9:6*5 9:5*2 0:1*2 0:2*14 | 0:1*2 9:5*2 9:6*14 9:5*2 0:1*2 0:2*14", "0:2 0:5*4"}, {"0:7*5 0:5*2 0:3*14 | 0:5*2 0:7*14 0:5*2 0:3*14", "0:3-2 9:5*4"}}},
+     {"sacerdote transmutacao", {{"2:0-28 | 2:0-28", "2:12-28"}, {"0:7*5 2:9*2 0:9*2 5:1*2 1:1*2 5:3*2 1:3*14 | 5:3*2 1:1*2 5:1*2 0:9*2 2:9*2 0:7*14 2:9*2 0:9*2 5:1*2 1:1*2 5:3*2 1:3*14", "1:3-2 5:0 0:11 9:5*4"}}}},
+    {{"druida", {{"1:4*5 9:3*2 8:5*2 8:8*14 | 8:5*2 9:3*2 1:4*14 9:3*2 8:5*2 8:8*14", "8:8 1:5*4"}, {"8:2*5 8:1*14 | 8:2-1/14", "8:1 8:3*4"}}},
+     {"druida abjuracao", {{"8:12*5 9:2*14 | 8:12*14 9:2*14", "9:2 1:5*4"}, {"8:2*5 8:1-0/2 1:2*2 5:0*2 0:11*2 9:0*14 | 0:11*2 5:0*2 1:2*2 8:0-1/2 8:2*14 8:1-0/2 1:2*2 5:0*2 0:11*2 9:0*14", "9:0 0:11 5:0 1:2 8:0-1 8:3*4"}}},
+     {"druida conjuracao", {{"8:12*5 0:18*2 0:5*14 | 0:18*2 8:12*14 0:18*2 0:5*14", "0:5 1:0 1:8-7 1:5*4"}, {"8:3*5 8:1*14 | 8:3*14 8:1*14", "8:1 8:3*4"}}},
+     {"druida adivinhacao", {{"8:0*5 8:10*2 8:9*14 | 8:10*2 8:0*14 8:10*2 8:9*14", "8:9 1:5*4"}, {"8:3*5 8:1-0/2 1:2*2 5:0*2 0:11*2 9:0*6 | 0:11*2 5:0*2 1:2*2 8:0-1/2 8:3*24 8:1-0/2 1:2*2 5:0*2 0:11*2 9:0*6", "9:0 0:11 5:0 1:2 8:0-1 8:3*4"}}},
+     {"druida encantamento", {{"1:5*5 1:6*6 | 1:5*24 1:6*6", "1:6 1:5*4"}, {"8:3*5 8:2*14 | 8:3-2/14", "8:2 8:3*4"}}},
+     {"druida ilusao", {{"8:0*5 0:0-1/2 0:2*6 | 0:1-0/2 8:0*24 0:0-1/2 0:2*6", "0:2 1:8-7 1:5*4"}, {"8:2*5 8:1-0/2 1:2*2 1:3*6 | 1:2*2 8:0-1/2 8:2*24 8:1-0/2 1:2*2 1:3*6", "1:3-2 8:0-1 8:3*4"}}},
+     {"druida evocacao", {{"8:1*5 9:9*2 9:8*14 | 9:9*2 8:1*14 9:9*2 9:8*14", "9:8 1:5*4"}, {"8:0*5 8:1*6 | 8:0*24 8:1*6", "8:1 8:3*4"}}},
+     {"druida necromancia", {{"1:4*5 9:3*2 0:2*2 0:3*14 | 0:2*2 9:3*2 1:4*14 9:3*2 0:2*2 0:3*14", "0:3 1:8-7 1:5*4"}, {"8:1*5 8:0*2 1:2*14 | 8:0*2 8:1*14 8:0*2 1:2*14", "1:2 8:0-1 8:3*4"}}},
+     {"druida transmutacao", {{"1:4*5 9:11-12/2 8:1*14 | 9:12-11/2 1:4*14 9:11-12/2 8:1*14", "8:1 1:5*4"}, {"8:3*5 8:1-0/2 1:2*2 1:3*14 | 1:2*2 8:0-1/2 8:3*14 8:1-0/2 1:2*2 1:3*14", "1:3-2 8:0-1 8:3*4"}}}},
     /* os do motor, um par por escola: o sorteio dele ja usava estes mesmos pares. O grupo 2, de bracos ao alto, ficou com o sacerdote */
     {{0, {{0, 0}, {0, 0}}},
      {"original abjuracao", {{"6:0-19 | 6:0-19", "7:0-6"}, {"6:0-7 | 6:0-7", "7:0-7"}}},
@@ -303,11 +310,11 @@ static int familia(int tipo, unsigned proibida, int classe) { /* -1 = o sorteio 
     return tipo != 4 ? -1 : druida ? DRUIDA : padre ? SACERDOTE : -1;
 }
 
-static const struct gesto *escolhe(int tipo, unsigned proibida, int classe, int escola, unsigned sorte) { /* 0 = o sorteio do motor */
+static const struct gesto *escolhe(int tipo, unsigned proibida, int classe, int escola, unsigned original) { /* 0 = o sorteio do motor */
     int f = familia(tipo, proibida, classe);
     if (f < 0) return 0;
     if (escola > 8) escola = 0;
-    if (f == MAGO && sorte & 1) f = ORIGINAL;
+    if (f == MAGO && original) f = ORIGINAL;
     return GESTO[f][escola].nome ? &GESTO[f][escola] : 0;
 }
 
@@ -349,6 +356,7 @@ static void repara(const struct forma *f, char *a, char *s) { /* so depois do de
         v->flutua = 0;
         if (diario) fprintf(diario, "%u %d some o pergaminho, acao %d\n", agora, EM(int, s + 0x48), ACAO(s)), fflush(diario);
     }
+    if (diario && !ca && v->conjura) fprintf(diario, "%u %d acaba, %u tiques\n", agora, EM(int, s + 0x48), agora - v->comeco), fflush(diario);
     v->conjura = ca;
     v->paz = paz, v->agora = agora;
 }
@@ -385,7 +393,7 @@ static void despe(struct troca *t) {
 struct antes { char *parte[5]; int com_arma, com_elmo, na_frente; struct troca a, e, c, h, s; int mexeu; char *obj; int x, y, obj_atras; };
 
 /* a pose de quem usa um objeto: o que por no lugar do corpo e do elmo, e onde fica o objeto. 0 = nao esta usando nada */
-struct pose { char *corpo, *elmo, *obj; int ciclo, quadro, ca, rabo, x, y; };
+struct pose { char *corpo, *elmo, *obj; int ciclo, quadro, ca, sa, x, y; }; /* ca: o quadro e do CA; sa: e do SA */
 static struct maos *maos_de(const struct forma *f, char *a) {
     char chave[8] = {0};
     memcpy(chave, a + f->ca + NOME, 8);
@@ -406,7 +414,7 @@ static int pose(const struct forma *f, char *a, int g, int d, int lado_e, struct
     snprintf(fim, sizeof fim, "%s%s", POSE[q], lado_e ? "E" : "");
     char *elmo = COM_ELMO(a) && EM(char *, a + f->parte[ELMO]) ? a + f->parte[ELMO] + (f->g1 - f->parte[CORPO]) : 0;
     *p = (struct pose){figura(nome, fim), elmo ? figura(EM(uint64_t, elmo + NOME), fim) : 0, v->usa->obj ? figura(v->usa->obj, "") : 0, f == &N ? d : d / 2,
-                       SOBE[f == &V][q][t < 0 ? 0 : t > 5 ? 5 : t], q == LER, 0, m->xy[q][d][0], m->xy[q][d][1]};
+                       SOBE[f == &V][q][t < 0 ? 0 : t > 5 ? 5 : t], q == LER, q == VARINHA, m->xy[q][d][0], m->xy[q][d][1]};
     if (p->quadro != SOBE[f == &V][q][5]) p->obj = 0;
     return !!p->corpo;
 }
@@ -443,6 +451,10 @@ static uint32_t sorteia(void) { /* so nosso: nao gasta numero do jogo */
     if (!sorte) sorte = (uint32_t)(getpid() * 2654435761u) | 1;
     return sorte ^= sorte << 13, sorte ^= sorte >> 17, sorte ^= sorte << 5;
 }
+static unsigned vez_da_escola(int escola) { /* 0 = o gesto novo, 1 = o original. Alterna por escola, comecando pelo novo: por sorteio, uma maga passou sete escolas seguidas so com os originais (30/12, p348/e) */
+    static unsigned char vez[16];
+    return vez[escola & 15]++ & 1;
+}
 static void escolhe_gesto(char *s) { /* quando o movimento comeca. A magia so existe dentro do Spell do motor (29/12, diario de p348/a): aqui ela sai da acao, como ele faz */
     struct visto *v = de_quem(FIGURAS(s));
     struct { char *arquivo; uint64_t nome; } g = {0, 0}; /* o CSpell */
@@ -455,8 +467,10 @@ static void escolhe_gesto(char *s) { /* quando o movimento comeca. A magia so ex
         if (lido && *lido) nasce_nome(&g.nome, lido);
         morre_texto(&lido);
     }
-    if (g.nome && (g.arquivo = acha_arquivo(&g.nome, 0x3ee, 0)))
-        v->gesto = escolhe(tipo_da_magia((char *)&g), proibida_a((char *)&g), CLASSE(s), escola_da_magia((char *)&g), sorteia() >> 8);
+    if (g.nome && (g.arquivo = acha_arquivo(&g.nome, 0x3ee, 0))) {
+        int tipo = tipo_da_magia((char *)&g), escola = escola_da_magia((char *)&g);
+        v->gesto = escolhe(tipo, proibida_a((char *)&g), CLASSE(s), escola, tipo == 1 ? vez_da_escola(escola) : 0);
+    }
     if (diario) fprintf(diario, "%u %d gesto %d %.8s classe %d: %s\n", RELOGIO(s), EM(int, s + 0x48), ACAO(s), g.nome ? (char *)&g.nome : "-", CLASSE(s), v->gesto ? v->gesto->nome : "do motor"), fflush(diario);
 }
 static void tira(const struct forma *, char *, struct antes *);
@@ -489,13 +503,20 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
         int t = v->agora - v->comeco, gg = 0, qq = 0, n = comprimento(corpo, CICLO(corpo));
         if (g & 1) t = n > 0 ? q * quadro_do_gesto(l, -1, 0, 0) / n : 0;
         quadro_do_gesto(l, t < 0 ? 0 : t, &gg, &qq);
+        if (gg > 7) { /* a pose de outro arquivo do mesmo corpo, como a de quem usa varinha ou pocao: a arma guardada ja tem desenho para ela */
+            char fim[4], *e = COM_ELMO(a) && EM(char *, a + f->parte[ELMO]) ? a + f->parte[ELMO] + (f->g1 - f->parte[CORPO]) : 0;
+            snprintf(fim, sizeof fim, "S%c%s", gg == 8 ? 'A' : 'X', direita ? "E" : "");
+            u = (struct pose){.corpo = f == &N || !(d & 1) ? figura(EM(uint64_t, a + f->ca + NOME), fim) : 0, .elmo = e ? figura(EM(uint64_t, e + NOME), fim) : 0, .ciclo = f == &N ? d : d / 2, .quadro = qq, .sa = gg == 8};
+            if (u.corpo && qq >= (n = comprimento(u.corpo, u.ciclo))) u.quadro = n - 1;
+            gesto = 0; /* sem a pose, fica o quadro do motor */
+        }
         ciclo = gg * f->por_grupo + CICLO(corpo) % f->por_grupo;
-        n = gg < 7 || f == &N ? comprimento(corpo, ciclo) : ciclo < 62 ? comprimento(corpo, ciclo) : 0; /* dois corpos antigos param no ciclo 62 */
+        n = gg > 7 ? 0 : gg < 7 || f == &N ? comprimento(corpo, ciclo) : ciclo < 62 ? comprimento(corpo, ciclo) : 0; /* dois corpos antigos param no ciclo 62 */
         if (n > 0) g = gg, q = qq < n ? qq : n - 1;
         else gesto = 0;
-        if (!gesto && !nova && !solto) return;
+        if (!gesto && !nova && !solto && !u.corpo) return;
     }
-    int quadro = q;
+    int quadro = q, ca_do_motor = ca;
     if (u.corpo) { /* o fim da fila do GD: SA e depois SX; o que se le com o CA conta como conjurar */
         q = u.quadro;
         if (nova && u.ca) {
@@ -503,7 +524,7 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
             for (int c = u.ciclo; c < (f == &N ? 99 : 72); c += f->por_grupo) q += comprimento(g1, c);
         } else if (nova) {
             int n = comprimento(nova, d) + comprimento(nova, dirs + d), k = comprimento(u.corpo, u.ciclo);
-            q += n - (de_quem(a)->usa->gesto == VARINHA ? 2 : 1) * k;
+            q += n - (u.sa ? 2 : 1) * k;
         }
         ca = 1;
     } else if (!nova) {
@@ -521,8 +542,9 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
     if (u.corpo) {
         veste(&b->c, corpo, u.corpo, u.ciclo, u.quadro);
         if (u.elmo) veste(&b->h, b->parte[ELMO], u.elmo, u.ciclo, u.quadro);
-        b->obj = u.obj, b->x = espelho ? -u.x : u.x, b->y = u.y, b->obj_atras = d > 4 && d < 12;
+        b->obj = u.obj, b->x = espelho ? -u.x : u.x, b->y = u.y, b->obj_atras = u.obj && d > 4 && d < 12;
         if (u.obj) CICLO(u.obj) = d, QUADRO(u.obj) = 0, PRONTO(u.obj) = 0;
+        if (v->gesto && f == &V && ca_do_motor && SOMBRA_V(a)) veste(&b->s, SOMBRA_V(a), SOMBRA_V(a), CICLO(SOMBRA_V(a)) % f->por_grupo, 0); /* a sombra so existe para o CA: a de quem esta de pe */
     }
     if (gesto) { /* o mesmo arquivo, em outro ciclo e quadro: corpo, elmo e, no corpo antigo, a sombra */
         veste(&b->c, corpo, corpo, ciclo, quadro);
@@ -691,11 +713,36 @@ static int cor_do_rastro(char *no, int *de) { /* o elemento de maior dano medio 
     int cor = 0, maior = 0;
     for (int n = 0; no && n < 64; no = EM(char *, no), n++) {
         char *e = EM(char *, no + 0x10);
-        if (!e || EM(int, e + 0x10) != 12 || EM(int, e + 0x90) != 2) continue;
-        int c = cor_do_elemento(EM(unsigned, e + 0x20) >> 16), d = 2 * EM(int, e + 0x1c) + EM(int, e + 0x38) * (EM(int, e + 0x3c) + 1);
+        if (!e || EM(int, e + 0x90) != 2 || (EM(int, e + 0x10) != 12 && EM(int, e + 0x10) != 25)) continue;
+        int veneno = EM(int, e + 0x10) == 25; /* o 25 fere aos poucos: conta como o menor dos danos */
+        int c = veneno ? 4 : cor_do_elemento(EM(unsigned, e + 0x20) >> 16), d = veneno ? 0 : 2 * EM(int, e + 0x1c) + EM(int, e + 0x38) * (EM(int, e + 0x3c) + 1);
         if (c && d >= maior) cor = c, maior = d;
     }
     return *de = maior, cor;
+}
+static const char RASTRO[13][3] = {[2] = "RA", [4] = "VE", [5] = "AC", [6] = "MA", [9] = "FR", [12] = "FG"}; /* as figuras do rastro_do_elemento.py */
+static int figuras; /* o jogo tem as figuras? sem elas ficam so as faiscas */
+struct ponta { char *dono; unsigned quando, conta; int x, y, cor; }; /* onde o rastro parou, por projetil ou por personagem */
+static struct ponta *ponta_de(char *dono) { /* 128 rastros ao mesmo tempo; dois donos na mesma casa so perdem um pedaco do rastro */
+    static struct ponta p[128];
+    struct ponta *q = &p[((uintptr_t)dono >> 4) * 2654435761u >> 25 & 127];
+    if (q->dono != dono) *q = (struct ponta){.dono = dono};
+    return q;
+}
+static void deixa(struct ponta *q, void *area, int x, int y, int alto, int cor) { /* do ultimo lugar ate aqui, uma figura a cada PASSADA pontos; tres figuras por elemento, uma depois da outra */
+    enum { PASSADA = 12, TETO = 6 };
+    int dx = x - q->x, dy = y - q->y, longe = abs(dx) > abs(dy) ? abs(dx) : abs(dy), n = longe / PASSADA;
+    if (!area || !RASTRO[cor][0] || (q->conta && !n)) return;
+    if (!q->conta || longe > 200) n = 1, dx = dy = 0, q->x = x, q->y = y; /* comeco, ou salto de lugar: so uma, aqui */
+    if (n > TETO) n = TETO;
+    for (int k = 1; k <= n; k++) {
+        char nome[9] = {'U', 'V', 'R', 'S', RASTRO[cor][0], RASTRO[cor][1], 'A' + q->conta++ % 3, 0}, *texto = 0;
+        int onde[2] = {q->x + dx * k / n, q->y + dy * k / n};
+        nasce_texto(&texto, nome);
+        solta_figura(&texto, area, onde, -1, onde, alto, 1, 0);
+        morre_texto(&texto);
+    }
+    q->x = x, q->y = y;
 }
 typedef void voa_t(char *);
 static voa_t *voa;
@@ -703,7 +750,7 @@ static void voa_novo(char *p) {
     static char *ultimo;
     if (!FAISCA(p) && LEVA(p)) {
         int d, c = cor_do_rastro(LEVA(p), &d);
-        if (diario && p != ultimo) {
+        if (diario && ((c && !cega) || p != ultimo)) { /* com cor so passa aqui uma vez por projetil (a FAISCA liga abaixo); o endereco do anterior volta a ser usado, e so por ele o de gelo nao entrou no diario (30/12) */
             for (char *no = LEVA(p); no; no = EM(char *, no)) if (EM(char *, no + 0x10)) {
                 char *e = EM(char *, no + 0x10);
                 if (EM(int, e + 0x10) == 12) fprintf(diario, "- voa: dano %d +%dd%d tipo %x origem %d %.8s\n", EM(int, e + 0x1c), EM(int, e + 0x38), EM(int, e + 0x3c), EM(unsigned, e + 0x20) >> 16, EM(int, e + 0x90), e + 0x94);
@@ -711,9 +758,58 @@ static void voa_novo(char *p) {
             fprintf(diario, "- rastro %d\n", c), fflush(diario);
         }
         ultimo = p;
-        if (c && !cega) COR_DA_FAISCA(p) = c, FAISCA(p) = 1;
+        if (c && !cega) {
+            COR_DA_FAISCA(p) = c, FAISCA(p) = 1;
+            if (figuras) *ponta_de(p) = (struct ponta){.dono = p, .cor = c}; /* o endereco pode ser o de um projetil que ja acabou */
+        }
     }
+    struct ponta *q = figuras && FAISCA(p) ? ponta_de(p) : 0;
+    if (q && q->cor && q->cor == COR_DA_FAISCA(p)) deixa(q, AREA(p), LUGAR(p)[0], LUGAR(p)[1], LUGAR(p)[2], q->cor);
     voa(p);
+}
+
+/* o mesmo rastro no golpe de perto: sai da ponta da arma que esta na mao */
+static int cor_da_arma(char *i, char *h) { /* o elemento de maior dano do ataque de perto, lido no arquivo do item */
+    char *r = EM(char *, i + 8), *item = r ? EM(char *, r + 0x62) : 0;
+    if (!item || EM(int, item) != 0x204d5449) return 0; /* "ITM " */
+    char *e = item + EM(unsigned, item + 0x6a) + 48 * EM(unsigned short, h + 0x20);
+    int cor = 0, maior = -1;
+    for (int n = EM(unsigned short, h + 0x1e); n > 0 && n < 64; n--, e += 48) {
+        int op = EM(unsigned short, e), c = op == 25 ? 4 : op == 12 ? cor_do_elemento(EM(unsigned short, e + 10)) : 0;
+        int d = op == 25 ? 0 : 2 * EM(int, e + 4) + EM(int, e + 0x1c) * (EM(int, e + 0x20) + 1);
+        if (c && d > maior) cor = c, maior = d;
+    }
+    return cor;
+}
+static void golpe_no_ar(char *s) {
+    char *a = FIGURAS(s), *i = NA_MAO(s);
+    short m = MOVIMENTO(s);
+    if ((m && m != CIMA && m != REVES && m != ESTOCADA) || !a || !i || !AREA(s)) return;
+    uintptr_t anima = EM(uintptr_t, EM(char *, a) + 0x170);
+    const struct forma *f = anima == base + MOVE_N ? &N : anima == base + MOVE_V ? &V : 0;
+    char *arma = f ? EM(char *, a + f->parte[ARMA]) : 0, *h = arma && EM(void *, arma + RECURSO) ? ataque_do_item(i, ATAQUE(s)) : 0;
+    int ca, c, meio[2] = {0}, lado[2] = {0};
+    if (!h || *h != 1 || grupo(f, a, &ca) >= 0 || !(c = cor_da_arma(i, h))) return;
+    centro_do_quadro(arma, meio), tamanho_do_quadro(arma, lado);
+    if (lado[0] < 6 && lado[1] < 6) return;
+    int x = 0, y = 0, longe = -1, d = DIRECAO(a);
+    for (int k = 0; k < 4; k++) { /* a ponta e o canto da figura mais longe do peito: a mao fica no canto oposto */
+        int cx = (k & 1 ? lado[0] : 0) - meio[0], cy = (k & 2 ? lado[1] : 0) - meio[1], l = cx * cx + (cy + 35) * (cy + 35);
+        if (l > longe) longe = l, x = cx, y = cy;
+    }
+    if (d > ULTIMA_DIRECAO(a) && (f == &N || ESPELHA)) x = -x;
+    struct ponta *q = ponta_de(s);
+    if (RELOGIO(s) - q->quando > 3) {
+        q->conta = 0;
+        if (diario) fprintf(diario, "%u %d golpe %d rastro %d ponta %d %d\n", RELOGIO(s), EM(int, s + 0x48), m, c, x, y), fflush(diario);
+    }
+    q->quando = RELOGIO(s);
+    deixa(q, AREA(s), LUGAR(s)[0] + x, LUGAR(s)[1] + y, LUGAR(s)[2], c);
+}
+static voa_t *passo;
+static void passo_novo(char *s) {
+    if (figuras && !cega) golpe_no_ar(s); /* antes: depois do passo a pessoa pode ja nao existir */
+    passo(s);
 }
 
 /* ---------- entrada ---------- */
@@ -758,7 +854,8 @@ __attribute__((constructor)) static void entra(void) {
         {USA_PONTO, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x45, 0x31, 0xdb, 0x48, 0x89, 0xe5, 0x41, 0x57}, (void *)usa_ponto_novo, &usa_ponto},
         {GASTA, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x49, 0x89, 0xfe, 0x41, 0x55}, (void *)gasta_novo, &gasta},
         {MOVE, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x41, 0x89, 0xf4}, (void *)move_novo, &move},
-        {VOA, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)voa_novo, &voa}};
+        {VOA, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)voa_novo, &voa},
+        {PASSO, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x55, 0x53}, (void *)passo_novo, &passo}};
     enum { N = sizeof G / sizeof *G };
     int certo = 0;
     char nome[4096];
@@ -766,6 +863,7 @@ __attribute__((constructor)) static void entra(void) {
     if (!certo) return;
     for (int i = 0; i < N; i++)
         if (memcmp((void *)(base + G[i].onde), G[i].b, G[i].n)) return;
+    figuras = !access("override/uvrsfga.vvc", R_OK);
     if (getenv("UVGESTOS_LOG")) snprintf(nome, sizeof nome, "%s.%d", getenv("UVGESTOS_LOG"), getpid()), diario = fopen(nome, "a"), cega = !!getenv("UVGESTOS_CEGA");
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;

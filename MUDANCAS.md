@@ -4,12 +4,28 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- P339: 2430 sem os 22 que ja tem loja e sem as 6 formas de outro item; 16 unicos do tesouro sorteado so depois de onde se acham
+- Leva 13 montando; oficios com movimento escritos
+- P353: lista dos sopros; 2440: item drow vira po com o setimo e o oitavo (parise-linux)
+- Merge branch 'trab-venda'
+- Leva 12: o 2400 não avisa mais pela magia so dos liches do SCS (DW#QALAC); conferidor das classes ignora maiúscula no nome do recurso
 - 2430 escrito (P339); P346 conferido
+- P339: componente 2430, 431 itens sem loja passam a ter; o único so depois do último lugar em que se acha
+- P348: o diario anota quanto durou cada conjuração
+- P348 a P350: nenhum gesto se confunde com outro; conferência pela silhueta, poses do SA e do SX no gesto
 - Rastro do elemento visto em partida; leva 13 desenhada
+- P321 e P340: componente 2420, itens em equilíbrio (31 regras, texto e efeito, conferidor e motivos); P346: diario do rastro não perde projétil e um alvo por arma
 - Próxima leva parte do 2150
 - Régua do nível 1 consertada
+- P321 e P340: as decisões do 2420, item por item com fonte; a régua do nível 1 usa 2 pontos
 - Gesto do mago alterna; medidores do P340; vigia calado em 11 provas
+- P340: itens_fora_da_curva.py, quem vence em tudo mais de um terço dos rivais do mesmo lugar e momento
+- P340: armas_fora_da_curva.py mede todas as armas da saga contra a mediana das perícias no mesmo momento
+- Provas com inimigo em Candlekeep calam o vigia (P310): quieto() no prova_rapida, em 11 provas, com teste
+- P348: o mago alterna de verdade o gesto novo e o original, por escola; doc do rastro reescrita
 - Rastro do elemento refeito em árvore separada
+- P310: o vigia de Candlekeep sai das provas de luta (batia nos alvos)
+- P346: rastro do elemento visivel, no ar e no golpe (sem partida)
 - Docs/MAGIAS-QUE-VALEM.md regerado na leva 11, com o 2290 inteiro instalado: 0 a decidir
 - Componente 2400 (P340): o que encurta a conjuração soma até o teto do livro; menu do dobro da duração sem magia que so tem trava; bala, funda e a bateria que não lia 4 conferidores
 - P175/P178: 5a leva dos consertos sem versão (armadilhas de raio que não feriam, variavel do Matador), provada em partida
@@ -728,7 +744,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Falta a celula do Rupert nos Fossos Negros
 - Nota do bp2
 - Tinta corrigida
-- 1110 a 1140 na copia: ícones, cursores, elmos e bordão, surto de cor (P121, P106, P129, P146); formas do druida em foto (P94)
+- 1110 a 1140 na copia: ícones, cursores, elmos e bordao, surto de cor (P121, P106, P129, P146); formas do druida em foto (P94)
 - Prova_criacao_iwd2: CAMPANHA=bp1|bp2 cria nos Fossos Negros, e reprova quando a partida não entra no jogo
 - Foto_jogo: quando a prova para num log que não vem, guarda a tela em que parou (parou.png)
 - Prova em jogo das canções do Icewind Dale nos bardos recrutados (P94)

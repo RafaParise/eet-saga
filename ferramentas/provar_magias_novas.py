@@ -335,7 +335,7 @@ def main(argv=None):
         try:
             for f in postos if set(quais) & set(INIMIGO) else ():
                 f.write_bytes(alvo(l, f.stem[-1]))
-            for n, x in p.rodar(a.copia, a.destino, {c: fases(c, todos[c]) for c in quais}, {c: passos(c, todos[c]) for c in quais}, base=pasta).items():
+            for n, x in p.rodar(a.copia, a.destino, {c: fases(c, todos[c]) for c in quais}, {c: passos(c, todos[c]) for c in quais}, base=pasta, postos=p.quieto(a.copia)).items():
                 print(*(f"{n}: {y}" for y in x if y.startswith(("ERRO", "nao"))), sep="\n", end="")
         finally:
             for f in postos:

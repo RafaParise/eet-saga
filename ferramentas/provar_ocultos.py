@@ -169,7 +169,7 @@ def main(argv=None):
         try:
             for f, b in postos.items():
                 f.write_bytes(b)
-            for n, x in p.rodar(a.copia, a.destino, {c: fases(c, todos[c]) for c in quais}, {c: passos(todos[c]) for c in quais}, base=pasta).items():
+            for n, x in p.rodar(a.copia, a.destino, {c: fases(c, todos[c]) for c in quais}, {c: passos(todos[c]) for c in quais}, base=pasta, postos=p.quieto(a.copia)).items():
                 print(*(f"{n}: {y}" for y in x if y.startswith(("ERRO", "nao"))), sep="\n", end="")
         finally:
             for f in postos:

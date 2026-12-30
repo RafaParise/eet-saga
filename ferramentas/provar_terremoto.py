@@ -61,7 +61,7 @@ def main(argv=None):
     ogro = copia / "override/uvmalva.cre"
     try:
         ogro.write_bytes(mm.alvo(mm.gm.Leitor(copia), "a"))
-        linhas = p.rodar(copia, a.destino, {c: fases(a.magia, x) for c, x in CASOS.items()}, {c: "log:UVREF.foto foto:tremor log:UVREF.fim saves:s0,0" for c in CASOS}, base=base, juntos=2)
+        linhas = p.rodar(copia, a.destino, {c: fases(a.magia, x) for c, x in CASOS.items()}, {c: "log:UVREF.foto foto:tremor log:UVREF.fim saves:s0,0" for c in CASOS}, base=base, juntos=2, postos=p.quieto(copia))
     finally:
         ogro.unlink(missing_ok=True)
     out = []

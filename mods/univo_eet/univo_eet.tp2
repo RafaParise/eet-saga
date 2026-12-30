@@ -1700,6 +1700,31 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~gtlb.bcs~ @3
 INCLUDE ~univo_eet/lib/consertos_sem_versao_5.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P321 e P340, 30/12: item que perde em tudo para outro sobe ate o livro, item forte demais desce ate ele. Tabela e fontes: docs/ITENS-EM-EQUILIBRIO.md. Depois do 2270 (ataques do arco), do 2300 (CA) e do 720 (loja). Confere: equilibrio_de_itens.py JOGO
+BEGIN @1632 DESIGNATED 2420 LABEL ~univo_eet-equilibrio-de-itens~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvarcp.eff~ AND FILE_EXISTS_IN_GAME ~z0ring94.itm~ AND FILE_EXISTS_IN_GAME ~ribald.sto~ @3
+
+INCLUDE ~univo_eet/lib/equilibrio_de_itens.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P339 (Rafael, 29/12): todo item bom que nao tinha loja passa a ter; o unico so depois do ultimo lugar em que se acha, e com a trava dos outros unicos. Depois do 2420, que muda numero. Prova: vender_o_resto.py
+BEGIN @1633 DESIGNATED 2430 LABEL ~univo_eet-vender-o-resto~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~sarbar01.sto~ AND FILE_EXISTS_IN_GAME ~bdwaizah.sto~ AND FILE_EXISTS_IN_GAME ~hgkar01.sto~ @3
+
+INCLUDE ~univo_eet/lib/vender_o_resto.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// parise-linux, 30/12: o item drow vira po tambem com o setimo e o oitavo da equipe, na saida do Submundo e na de Sendai. DEPOIS de quem mexe no ar2500, ar6100, ar4500 e baldur25. Provas (univo-core): test_po_drow_*.py e provar_po_drow.py
+BEGIN @1635 DESIGNATED 2440 LABEL ~univo_eet-po-drow~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ar2500.bcs~ AND FILE_EXISTS_IN_GAME ~pdialog.2da~ @3
+
+INCLUDE ~univo_eet/lib/po_drow_convidados.tph~
+INCLUDE ~univo_eet/lib/po_drow_trono.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

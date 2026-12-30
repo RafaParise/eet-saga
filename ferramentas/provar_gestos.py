@@ -277,7 +277,7 @@ def main(argv=None):
         os.environ.pop("UVGESTOS_CEGA", None)
         if a.cega:
             os.environ["UVGESTOS_CEGA"] = "1"
-        for caso, linhas in p.rodar(a.copia, a.destino, {c: r[0] for c, r in roteiro.items()}, {c: r[1] for c, r in roteiro.items()}, base=bases, juntos=a.juntos, postos={alvo: g.com_nome(pn.alvo(l, "a"))} | ({a.copia / "override" / n: b for n, b in magias_da_prova().items()} if a.conjurar else {})).items():
+        for caso, linhas in p.rodar(a.copia, a.destino, {c: r[0] for c, r in roteiro.items()}, {c: r[1] for c, r in roteiro.items()}, base=bases, juntos=a.juntos, postos=p.quieto(a.copia) | {alvo: g.com_nome(pn.alvo(l, "a"))} | ({a.copia / "override" / n: b for n, b in magias_da_prova().items()} if a.conjurar else {})).items():
             for x in linhas:
                 if x.startswith(("ERRO", "nao")):
                     print(caso, x)

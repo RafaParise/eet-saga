@@ -1,0 +1,13 @@
+// 2420: a Capa de Protecao Melhorada agora e do Ribald. Quem ja a tem, ou a teve pela Cerca Alta, nao a ve de novo. Mesmo metodo do blackpits.baf.
+
+IF
+  Global("uv_tem_clck31b","GLOBAL",0)
+  OR(2)
+    PartyHasItem("clck31")
+    Global("uv_tem_clck31","GLOBAL",1)
+THEN
+  RESPONSE #100
+    RemoveStoreItem("ribald","clck31",1)
+    SetGlobal("uv_tem_clck31b","GLOBAL",1)
+    Continue()
+END

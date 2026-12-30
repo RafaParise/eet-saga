@@ -117,3 +117,10 @@ finally:
         assert q.stdout.readline().strip() == fala
         q.terminate()
     assert q.wait(20) == 143 and menu.read_text() == "limpo" and [x.name for x in tmp_path.iterdir()] == ["ui.menu"]
+
+
+def test_prova_com_inimigo_em_candlekeep_cala_o_vigia(tmp_path):
+    """30/12: um vigia andou ate os alvos e bateu neles; o dano passou por dano da flecha (P310). Vale para 100% das provas que criam o inimigo parado"""
+    fora = [f.name for f in Path(p.__file__).parent.glob("provar_*.py") if re.search(r'CreateCreature\("uvm?alv|\bmm\.LONGE|\bpn\.LONGE', t := f.read_text(encoding="utf-8")) and ".rodar(" in t and "quieto(" not in t]
+    assert not fora
+    assert all(f.is_relative_to(tmp_path) for f in p.quieto(tmp_path))

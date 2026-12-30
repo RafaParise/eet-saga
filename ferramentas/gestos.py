@@ -6,6 +6,7 @@ Uso: python3 ferramentas/gestos.py compilar [DESTINO.so]     (padrao ~/.cache/ee
      python3 ferramentas/gestos.py conferir JOGO             saida 0 = toda arma e todo escudo que aparece na mao tem o desenho dela guardada, com 18 ciclos (32 nos corpos
                                                              antigos do BG1) e um quadro para cada quadro do corpo; e todo item que se usa tem o objeto dele (usadas.py)
 """
+import re
 import sys
 from pathlib import Path
 
@@ -15,6 +16,7 @@ import convidados  # noqa: E402
 FONTE = Path(__file__).resolve().parent / "gestos" / "gestos.c"
 SO = convidados.SO.with_name("gestos.so")
 MARCA = "uvguard.txt"  # com ela no override o lancador liga a biblioteca
+SOPROS = "uvsopro.txt"
 
 
 def compilar(destino=SO):
@@ -44,11 +46,33 @@ def conferir(jogo):
     return ruim
 
 
+def sopros(jogo):
+    """P353: as magias e poderes que sao um sopro, pelo nome no jogo (os do discipulo de dragao, os dos itens e os das criaturas): a biblioteca faz quem os solta soprar"""
+    from lojas_itens import Leitor
+    l, out = Leitor(Path(jogo)), []
+    for n in l.nomes("spl"):
+        b = l.ler(n, "spl") or b""
+        if len(b) >= 0x72 and re.match(r"(arma de )?sopro\b", l.txt(int.from_bytes(b[8:12], "little", signed=True)).lower()):
+            out.append(n.upper())
+    return sorted(out)
+
+
+def sopros_conferir(jogo):
+    p = next((x for x in (Path(jogo) / "override").iterdir() if x.name.lower() == SOPROS), None)
+    tem, certo = set(p.read_text(encoding="ascii").split()) if p else set(), set(sopros(jogo))
+    return [f"{n}: sopro {'fora da' if n in certo else 'a mais na'} {SOPROS}" for n in sorted(tem ^ certo)] or ([] if certo else ["nenhum sopro no jogo"])
+
+
 def montar(jogo, saida):
     """0 = tudo gerado em SAIDA (quem instala a esvazia antes)"""
     import guardadas
+    import rastro_do_elemento as rastro
     import usadas
-    return guardadas.main(["montar", str(jogo), str(saida)]) or usadas.main(["montar", str(jogo), str(saida)])
+    Path(saida).mkdir(parents=True, exist_ok=True)
+    r = guardadas.main(["montar", str(jogo), str(saida)]) or usadas.main(["montar", str(jogo), str(saida)]) or rastro.montar(jogo, saida)
+    if not r:
+        (Path(saida) / SOPROS).write_text("".join(n + "\n" for n in sopros(jogo)), encoding="ascii")
+    return r
 
 
 def main(a):
@@ -59,10 +83,11 @@ def main(a):
         print(so or "sem gcc")
         return 0 if so else 1
     if len(a) == 2 and a[0] == "conferir":
+        import rastro_do_elemento as rastro
         import usadas
-        r = conferir(a[1]) + usadas.conferir(a[1])
+        r = conferir(a[1]) + usadas.conferir(a[1]) + rastro.conferir(a[1]) + sopros_conferir(a[1])
         print("\n".join(r[:20]))
-        print(f"{len(r)} falta(s): arma sem o desenho dela guardada ou objeto de usar com a mao")
+        print(f"{len(r)} falta(s): arma sem o desenho dela guardada ou objeto de usar com a mao, ou figura do rastro do elemento")
         return 1 if r else 0
     print(__doc__)
     return 2

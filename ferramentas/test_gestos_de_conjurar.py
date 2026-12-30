@@ -7,7 +7,10 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gestos_de_conjurar as c  # noqa: E402
 
-NOVO, VELHO = (56, 10, 29, 20, 94, 8, 20, 7), (34, 6, 11, 8, 7, 8, 8, 8)  # quadros por grupo do CA, medidos nos 680 corpos em 29/12
+# quadros por grupo do CA e, no fim, os do SA e do SX (8 e 9), medidos nos 680 corpos em 29 e 30/12
+NOVO, VELHO = (56, 10, 29, 20, 94, 8, 20, 7, 14, 14), (34, 6, 11, 8, 7, 8, 8, 8, 12, 12)
+
+JOGO = Path.home() / "Jogos" / "_prova-congelada"
 
 
 @pytest.fixture(scope="module")
@@ -43,11 +46,35 @@ def test_quem_conjura_decide(tudo):
     assert q[4, 0, 2, 0, 0] == q[1, 0, 1, 0, 0] == q[0, 0, 3, 1, 0] == "-"
 
 
-def test_a_volta_nao_passa_pelo_comeco(tudo):
-    total, passos, lista = tudo[0]["sacerdote abjuracao", 0, 0]
-    assert "|" in lista
-    assert passos[0] == (2, 0) and (2, 0) not in passos[13:]  # os bracos sobem uma vez so e ficam no alto
+def test_todo_gesto_se_mexe_e_so_o_corpo_usa_outro_arquivo(tudo):
+    for (n, v, l), (_, passos, lista) in tudo[0].items():
+        if not l:
+            assert "|" in lista and len(set(passos)) > 1, (n, v)
+        if c.da_familia(n) == "original":
+            assert max(g for g, _ in passos) < 8, n
 
 
-def test_lista_lida_como_escrita(tudo):
-    assert tudo[0]["druida ilusao", 1, 0][1][:8] == [(2, 0), (2, 1), (2, 1), (2, 1), (2, 1), (2, 0), (2, 0), (2, 0)]  # /3 = cada quadro tres tiques
+def test_lista_lida_como_escrita():
+    import subprocess
+    prova = c.PERGUNTA.split("int main")[0] % c.FONTE + """int main(void) { int g, q; const char *s = "8:5-3/2 9:1*2 | 0:4 0:5*2";
+        for (int t = 0; t < 14; t++) quadro_do_gesto(s, t, &g, &q), printf("%d:%d ", g, q); printf("%d", quadro_do_gesto(s, -1, 0, 0)); return 0; }"""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "p.c").write_text(prova, encoding="utf-8")
+        subprocess.run(["gcc", "-w", "-o", d + "/p", d + "/p.c"], check=True)
+        r = subprocess.run([d + "/p"], capture_output=True, text=True, check=True).stdout
+    assert r == "8:5 8:5 8:4 8:4 8:3 8:3 9:1 9:1 0:4 0:5 0:5 0:4 0:5 0:5 11"
+
+
+@pytest.mark.skipif(not JOGO.exists(), reason="sem o jogo")
+def test_dois_gestos_nunca_se_confundem(tudo):
+    """abjuracao e evocacao do sacerdote eram a mesma pose com outro numero (30/12, p348/g)"""
+    import guardadas
+    f = guardadas.Fonte(str(JOGO))
+    for corpo, lim in (("CHMB1", 0), ("CDMB1", 0), ("QDFC1", 1)):
+        d, x, y = c.distancias(f, corpo, tudo[0])[0]
+        assert d >= c.DIFERENTE[lim], (corpo, x, y, d)
+    velha = dict(tudo[0])
+    velha["sacerdote abjuracao", 0, 0] = 0, [(2, 0)] * 5 + [(2, 12)] * 195, ""  # a tabela de antes
+    velha["sacerdote evocacao", 0, 0] = 0, [(2, 0)] * 5 + [(2, 14)] * 195, ""
+    assert c.distancias(f, "CHMB1", velha)[0][0] < .02

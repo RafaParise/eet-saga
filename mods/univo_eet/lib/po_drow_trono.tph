@@ -1,0 +1,60 @@
+// po_drow_trono.tph - no Trono, o item drow tambem vira po com o 7o e o 8o da equipe (parise-linux, 30/12/2026; mesmo buraco do po_drow_convidados.tph)
+// No enclave de Sendai (AR6101 a AR6111) a marca oh_drow_items_safe vale 1 e o item drow e seguro. Ao sair para AR6100 ou AR4500 ela volta a 0 e o baldur25.bcs troca tudo por DWDUST, so de Player1 a Player6.
+// Os blocos do convidado entram nas duas areas, logo antes do bloco que volta a marca a 0 e com a mesma condicao dele: valem uma vez por saida. No baldur25.bcs seriam centenas de perguntas a cada batida, no Trono inteiro.
+// A lista de itens sai do proprio baldur25.bcs, os nomes da PDIALOG.2DA. Cada troca tem o seu HasItem: TakeItemReplace em quem nao tem o item cria po assim mesmo. Nada do que ja havia muda; rodar duas vezes da no mesmo.
+// Teste: test_po_drow_trono.py
+ACTION_IF FILE_EXISTS_IN_GAME ~baldur25.bcs~ AND FILE_EXISTS_IN_GAME ~ar6100.bcs~ AND FILE_EXISTS_IN_GAME ~ar4500.bcs~ BEGIN
+  OUTER_SET uv_qn = 0
+  OUTER_SET uv_n = 0
+  OUTER_TEXT_SPRINT uv_molde ~~
+  COPY_EXISTING - ~pdialog.2da~ ~override~
+    READ_2DA_ENTRIES_NOW uv_pd 1
+    FOR (uv_i = 0; uv_i < uv_pd; ++uv_i) BEGIN
+      READ_2DA_ENTRY_FORMER uv_pd uv_i 0 uv_q
+      PATCH_IF NOT ~%uv_q%~ STRING_EQUAL_CASE ~POST_DIALOG_FILE~ AND NOT ~%uv_q%~ STRING_EQUAL_CASE ~2DA~ AND NOT ~%uv_q%~ STRING_EQUAL_CASE ~multig~ BEGIN
+        TEXT_SPRINT $uv_quem(~%uv_qn%~) ~%uv_q%~
+        SET uv_qn = uv_qn + 1
+      END
+    END
+  COPY_EXISTING - ~baldur25.bcs~ ~override~
+    DECOMPILE_AND_PATCH BEGIN
+      REPLACE_EVALUATE ~TakeItemReplace("DWDUST","\([^"]+\)",Player1)~ BEGIN
+        TEXT_SPRINT uv_item ~%MATCH1%~
+        SET uv_n = uv_n + 1
+        TEXT_SPRINT uv_molde ~%uv_molde%IF
+  !Global("oh_drow_items_safe","GLOBAL",0)
+  InMyArea(Player1)
+  Allegiance("UVQUEM",FAMILIAR)
+  HasItem("%uv_item%","UVQUEM")
+THEN
+  RESPONSE #100
+    TakeItemReplace("DWDUST","%uv_item%","UVQUEM")
+    Continue()
+END
+
+~
+      END ~%MATCH0%~
+    END
+  ACTION_IF uv_n < 2 OR uv_qn = 0 BEGIN FAIL ~baldur25.bcs mudou: %uv_n% itens drow trocados por po, %uv_qn% recrutaveis na PDIALOG.2DA~ END
+  ACTION_FOR_EACH uv_area IN ~ar6100~ ~ar4500~ BEGIN
+    COPY_EXISTING ~%uv_area%.bcs~ ~override~
+      DECOMPILE_AND_PATCH BEGIN
+        PATCH_IF INDEX_BUFFER (~",FAMILIAR)[^a-zA-Z]+HasItem("~) < 0 BEGIN
+          TEXT_SPRINT uv_blocos ~~
+          FOR (uv_i = 0; uv_i < uv_qn; ++uv_i) BEGIN
+            TEXT_SPRINT uv_q $uv_quem(~%uv_i%~)
+            INNER_PATCH_SAVE uv_um ~%uv_molde%~ BEGIN
+              REPLACE_TEXTUALLY EXACT_MATCH ~UVQUEM~ ~%uv_q%~
+            END
+            TEXT_SPRINT uv_blocos ~%uv_blocos%%uv_um%~
+          END
+          SET uv_p = INDEX_BUFFER (~SetGlobal("oh_drow_items_safe","GLOBAL",0)~)
+          SET uv_a = uv_p < 0 ? 0 - 1 : RINDEX_BUFFER (~^IF~ uv_p)
+          PATCH_IF uv_a < 0 BEGIN PATCH_FAIL ~%uv_area%.bcs mudou: sem o bloco que volta a marca a 0~ END
+          INSERT_BYTES uv_a STRING_LENGTH ~%uv_blocos%~
+          WRITE_ASCIIE uv_a ~%uv_blocos%~
+        END
+      END
+    BUT_ONLY
+  END
+END

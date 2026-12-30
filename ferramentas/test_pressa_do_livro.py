@@ -16,7 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 LIB = RAIZ / "mods/univo_eet/lib"
 COPIA = Path(os.environ.get("UVCOPIA", Path.home() / "Jogos/_prova-luth4"))
 ITENS = ("amul21", "bdhelm12", "bdrobe03", "cishelh", "kossuth", "uvj097", "dw#kakat", "dw#udkak", "dwchan01", "wa2robe", "rgwa2roa", "rgwa2rob", "sw1h01")
-MAGIAS = ("marw201", "spwi249", "uvdv01a", "uvdv01e", "uvpm03a", "uvcl02a", "spwm104", "dw#cc13b", "spwi304")
+MAGIAS = ("marw201", "spwi249", "uvdv01a", "uvdv01e", "uvpm03a", "uvcl02a", "spwm104", "dw#cc13b", "spwi304", "dw#qalac")
 
 PROVA = r"""
 #include "%s"

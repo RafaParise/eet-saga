@@ -21,7 +21,8 @@ ACTION_FOR_EACH uv_ext IN itm spl BEGIN
       END
       PATCH_IF uv_tem BEGIN
         READ_SLONG (~%uv_ext%~ STRING_EQUAL ~itm~ ? 0x54 : 0x50) uv_ref
-        PATCH_IF uv_ref > 0 AND uv_ref < 9999999 BEGIN DEFINE_ASSOCIATIVE_ARRAY uv_descr BEGIN ~%uv_ref%~ => ~%SOURCE_FILE%~ END END
+        // DW#QALAC: a Atividade Melhorada que o SCS da so aos liches, com o MESMO texto da do jogador (SPWI921), que nao apressa nada: o texto fica (30/12, parou a leva 12 com aviso)
+        PATCH_IF uv_ref > 0 AND uv_ref < 9999999 AND NOT ~%SOURCE_RES%~ STRING_EQUAL_CASE ~dw#qalac~ BEGIN DEFINE_ASSOCIATIVE_ARRAY uv_descr BEGIN ~%uv_ref%~ => ~%SOURCE_FILE%~ END END
       END
     END
   BUT_ONLY

@@ -800,7 +800,7 @@ def gravar(jogo, destino):
 
 def so_efeitos(b):
     e = struct.unpack_from("<I", b, 0x6A)[0]
-    return [b[i:i + 48] for i in range(e, len(b), 48)]
+    return [b[i:i + 20] + b[i + 20:i + 28].upper() + b[i + 28:i + 48] for i in range(e, len(b), 48)]  # o motor nao separa maiuscula de minuscula no nome do recurso: o WeiDU grava como lhe vem
 
 
 def por_cabeca(b):

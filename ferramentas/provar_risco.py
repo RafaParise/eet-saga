@@ -292,7 +292,7 @@ def main(argv=None):
         shutil.copytree(o.base, pasta)
         gam = v.gam_de(pasta)
         gam.write_bytes(mm.forte(v.montar(gam.read_bytes(), [(reg, mm.ficha(molde, 14, (NIVEL, NIVEL))), (reg, mm.ficha(molde, 2, (NIVEL, 0)))])))
-        for n, z in p.rodar(o.copia, o.destino, {c: fases(x, todos[c]) for c in quais}, {c: passos(todos[c]) for c in quais}, base=pasta, juntos=o.juntos).items():
+        for n, z in p.rodar(o.copia, o.destino, {c: fases(x, todos[c]) for c in quais}, {c: passos(todos[c]) for c in quais}, base=pasta, juntos=o.juntos, postos=p.quieto(o.copia)).items():
             print(*(f"{n}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     conta = collections.Counter()
     for c in quais:

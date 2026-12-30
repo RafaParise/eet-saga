@@ -881,3 +881,15 @@ Em combate, quem tem esta perícia e uma das mãos livre tenta o furto sozinho, 
 @1629 = ~Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos~
 @1630 = ~O que apressa o lançamento de feitiços soma só até o limite do livro~
 @1631 = ~Armadilhas de raio voltam a ferir, e o herói deixa de ser o Matador quando volta à forma humana~
+@1632 = ~Itens que ninguém escolheria melhoram e itens fortes demais voltam ao que diz o livro~
+@1633 = ~Itens que nenhuma loja vendia passam a ser vendidos, cada um no jogo em que a força dele cabe~
+@1634 = ~Caldo grosso de cogumelos do Subterrâneo, servido quente. O cheiro afasta quem nunca provou; quem já lutou de estômago vazio não reclama.
+
+ESTATÍSTICAS:
+
+Cura 9 pontos de vida
+Destreza: +1
+Duração: 90 segundos
+
+Peso: 1~
+@1635 = ~Itens dos drow também viram pó com o sétimo e o oitavo da equipe~

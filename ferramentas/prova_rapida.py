@@ -163,6 +163,11 @@ def com_prazo(cmd, prazo):
         return False
 
 
+def quieto(copia):
+    """o `postos` que cala os vigias de Candlekeep: um deles (cajado, esmagamento) anda ate os inimigos da prova e bate neles pelo roteiro SEEENEMY (30/12: 11 e 12 de dano que pareciam da flecha, P310)"""
+    return {Path(copia) / "override/seeenemy.bcs": b"SC\nSC\n"}
+
+
 def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400, postos=None):
     """{caso: linhas UVREF}. base: a pasta do save, ou {caso: pasta}. passos: {caso: texto com os passos depois de entrar}. ini: 'CHAVE=N' a mais no perfil da prova. prazo: segundos por partida, contando a abertura. O override volta como estava, mesmo com erro.
     postos: {arquivo da copia: bytes} que so esta prova usa; entram e saem com a copia trancada, e o que havia no lugar volta. Pode ser uma funcao que devolve o dicionario: ela roda ja com a tranca (para quem le a copia antes de montar). Quem os grava por fora da tranca pisa na prova que esta rodando (29/12, duas vezes no mesmo dia)."""

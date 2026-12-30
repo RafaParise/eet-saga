@@ -115,16 +115,10 @@ def main(argv=None):
         gam, lutador = v.gam_de(base), bytearray(pn.ficha(molde, 2, (20, 0)))
         lutador[0x53] = 5  # ataques por rodada
         gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
-        postos = {a.copia / f"override/{n}.cre": ficha_alvo(l, n, c, i[5:]) for n, _t, c, i in lista}
-        try:
-            for f, b in postos.items():
-                f.write_bytes(b)
-            for x in p.rodar(a.copia, a.destino, {"luta": fases(lista, a.ms)}, {"luta": passos(lista)}, base=base, prazo=900)["luta"]:
-                if x.startswith(("ERRO", "nao")):
-                    print(x)
-        finally:
-            for f in postos:
-                f.unlink(missing_ok=True)
+        postos = {a.copia / f"override/{n}.cre": ficha_alvo(l, n, c, i[5:]) for n, _t, c, i in lista} | p.quieto(a.copia)
+        for x in p.rodar(a.copia, a.destino, {"luta": fases(lista, a.ms)}, {"luta": passos(lista)}, base=base, prazo=900, postos=postos)["luta"]:
+            if x.startswith(("ERRO", "nao")):
+                print(x)
         folha(a.destino / "luta", a.destino / "folha.png")
     ss = pn.lidos(a.destino / "luta")
     if not ss:

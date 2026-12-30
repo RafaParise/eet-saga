@@ -467,6 +467,9 @@ Ainda sem lugar nas seções acima.
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
 - Componente 2400: O que apressa o lançamento de feitiços soma só até o limite do livro
 - Componente 2410: Armadilhas de raio voltam a ferir, e o herói deixa de ser o Matador quando volta à forma humana
+- Componente 2420: Itens que ninguém escolheria melhoram e itens fortes demais voltam ao que diz o livro
+- Componente 2430: Itens que nenhuma loja vendia passam a ser vendidos, cada um no jogo em que a força dele cabe
+- Componente 2440: Itens dos drow também viram pó com o sétimo e o oitavo da equipe
 
 # Por dentro do projeto
 
@@ -481,9 +484,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 192 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 195 componentes, um a um |
 
-Em números: 764 programas em Python e 2920 testes automáticos.
+Em números: 771 programas em Python e 2959 testes automáticos.
 
 ## Como o trabalho é conferido
 

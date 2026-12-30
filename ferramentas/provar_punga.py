@@ -118,7 +118,7 @@ def jogar(a, log):
     try:
         for f, b in postos.items():
             f.write_bytes(b)
-        for x in p.rodar(a.copia, a.destino, {"punga": fases(a.segundos)}, {"punga": f"log:UVREF.lutando espera:4 foto:cedo espera:{a.segundos - 10} foto:tarde log:UVREF.fim saves:s0,0"}, base=base, juntos=1)["punga"]:
+        for x in p.rodar(a.copia, a.destino, {"punga": fases(a.segundos)}, {"punga": f"log:UVREF.lutando espera:4 foto:cedo espera:{a.segundos - 10} foto:tarde log:UVREF.fim saves:s0,0"}, base=base, juntos=1, postos=p.quieto(a.copia))["punga"]:
             if x.startswith(("ERRO", "nao")):
                 print(x)
     finally:

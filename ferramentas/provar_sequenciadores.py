@@ -228,7 +228,7 @@ def main(argv=None):
         posto = a.copia / "override/uvmalva.cre"
         try:
             posto.write_bytes(pn.alvo(Leitor(a.copia), "a"))
-            p.rodar(a.copia, a.destino, {"seis": fases()}, {"seis": PASSOS}, base=base, extra=LUA)
+            p.rodar(a.copia, a.destino, {"seis": fases()}, {"seis": PASSOS}, base=base, extra=LUA, postos=p.quieto(a.copia))
         finally:
             posto.unlink(missing_ok=True)
     registro = a.destino / "seis/jogo.log"

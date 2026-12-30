@@ -208,3 +208,6 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2390 | Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos |
 | 2400 | O que apressa o lançamento de feitiços soma só até o limite do livro |
 | 2410 | Armadilhas de raio voltam a ferir, e o herói deixa de ser o Matador quando volta à forma humana |
+| 2420 | Itens que ninguém escolheria melhoram e itens fortes demais voltam ao que diz o livro |
+| 2430 | Itens que nenhuma loja vendia passam a ser vendidos, cada um no jogo em que a força dele cabe |
+| 2440 | Itens dos drow também viram pó com o sétimo e o oitavo da equipe |

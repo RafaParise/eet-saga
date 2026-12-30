@@ -290,7 +290,7 @@ def medir(pasta, tudo=False, regra=frozenset(), forca=18, arqueiro=False, lote=L
                     passa = sum(i < enc for i in imunes) / len(imunes)
                     v = tuple(passa * por_rodada(x, tiro, (mx, mt) if m else None, nivel, p, tabs, ca, rs, regra, FORCAS[forca], bonus) for p in PONTOS)
                     melhores.setdefault(t, []).append((v, n, m, enc))
-        out.append({"jogo": jogo, "nivel": nivel, "ca": sum(c * q for c, _, q in ca), "vestidos": sum(q for _, r, q in ca if r), "res": rs, "imunes": imunes, "tipos": {t: sorted(v, key=lambda z: -z[0][2]) for t, v in melhores.items()}, "nomes": lambda n: fichas[n]["nome"]})
+        out.append({"jogo": jogo, "nivel": nivel, "ca": sum(c * q for c, _, q in ca), "cas": ca, "vestidos": sum(q for _, r, q in ca if r), "res": rs, "imunes": imunes, "tipos": {t: sorted(v, key=lambda z: -z[0][2]) for t, v in melhores.items()}, "nomes": lambda n: fichas[n]["nome"]})
     return out
 
 

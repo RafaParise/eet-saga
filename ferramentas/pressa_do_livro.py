@@ -15,6 +15,7 @@ from lojas_itens import Leitor  # noqa: E402
 
 PRESSA, TETO, MARCA, DIZ = 189, 2, "uvpressa.txt", "limite de tudo somado"
 VELHAS = ("3 no 12, 4 no 16 e 5 no 20", "saem 3 pontos mais rápidas", "Velocidade de Lançamento de Feitiços: +4")
+SO_DE_INIMIGO = ("dw#qalac.spl",)  # a Atividade Melhorada dos liches do SCS: divide o texto com a do jogador (SPWI921), que nao apressa nada
 
 
 def teto(tempo):
@@ -51,7 +52,7 @@ def faltas(l):
     for n, v, t in levantar(l):
         if max(v) > TETO:
             ruim.append(f"{n} encurta {max(v)}")
-        if t and DIZ not in t:
+        if t and DIZ not in t and n.lower() not in SO_DE_INIMIGO:
             ruim.append(f"{n}: o texto nao diz o limite")
     for x in (l.ler("kitlist", "2da") or b"").decode("latin1").splitlines():
         c = x.split()

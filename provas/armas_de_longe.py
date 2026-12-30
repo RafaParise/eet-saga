@@ -15,11 +15,12 @@ import argparse
 import json
 import re
 import statistics
+import os
 import struct
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
+sys.path.insert(0, os.environ.get("EET_FERRAMENTAS") or str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas"))
 from balanco_armas import alcance, efeitos, resistencias  # noqa: E402
 from lojas_itens import Leitor, ler_sto  # noqa: E402
 

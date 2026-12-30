@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lojas_itens import Leitor, res  # noqa: E402
-from unicos_repetidos import itens_cre, textos_dlg  # noqa: E402
+from unicos_repetidos import itens_cre  # noqa: E402
 
 NOME = "uvhistor.txt"
 EQUIPE = {"PartyHasItem", "PartyHasItemIdentified", "NumItemsParty", "NumItemsPartyGT", "NumItemsPartyLT", "TakePartyItem", "TakePartyItemAll", "TakePartyItemRange", "TakePartyItemNum",
@@ -56,6 +56,20 @@ def citados_dlg(textos):
         for f, args in re.findall(r"(\w+)\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)", t):
             if f in EQUIPE or f in CRIATURA:
                 out |= {(f, x.lower()) for x in re.findall(r'"([^"]*)"', args) if x}
+    return out
+
+
+def textos_dlg(d):
+    """[texto] das tres tabelas do .dlg: gatilhos de estado, gatilhos de resposta e acoes. A do unicos_repetidos so da as acoes, num texto corrido: aqui ele era lido letra a letra, e nenhuma
+    conversa contava (univo-core, 30/12/2026: faltavam 432 itens na lista, como a cabeca de mangual que o Cespenar pede)"""
+    if d[:8] != b"DLG V1.0" or len(d) < 0x30:
+        return []
+    out = []
+    for campo in (0x18, 0x20, 0x28):
+        o, n = struct.unpack_from("<II", d, campo)
+        for i in range(n):
+            p, t = struct.unpack_from("<II", d, o + 8 * i)
+            out.append(d[p:p + t].decode("latin-1"))
     return out
 
 

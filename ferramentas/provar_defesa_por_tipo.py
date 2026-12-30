@@ -81,7 +81,7 @@ def main(argv=None):
         gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
         bala = luta.TIPOS["b"][1]
         over = a.copia / "override"
-        postos = {over / f"{n}.cre": ficha_alvo(l, n, c) for n, _t, c, _i in tiros} | {over / f"{bala}.itm": bala_certa(l.ler(bala, "itm"))}
+        postos = {over / f"{n}.cre": ficha_alvo(l, n, c) for n, _t, c, _i in tiros} | {over / f"{bala}.itm": bala_certa(l.ler(bala, "itm"))} | p.quieto(a.copia)
         for x in p.rodar(a.copia, a.destino, {"luta": luta.fases(tiros, a.ms)}, {"luta": luta.passos(tiros)}, base=base, prazo=900, postos=postos)["luta"]:
             if x.startswith(("ERRO", "nao")):
                 print(x)

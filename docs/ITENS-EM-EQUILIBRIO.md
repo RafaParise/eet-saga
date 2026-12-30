@@ -1,0 +1,45 @@
+# Itens em equilíbrio: componente 2420 (P321 e P340), decidido em 30/12/2026
+
+Vale a lei do equilíbrio (P341). Medido na leva 12 ainda montando (até o 2280): `itens_dominados.py` (univo-core/entregas-eet) deu 35 dominados; `armas_fora_da_curva.py` deu 7 armas acima de 1,5 vez a régua.
+**Estado: escrito (`equilibrio_de_itens.tph`, teste e conferidor), ainda NÃO instalado numa cópia inteira nem jogado.** Páginas conferidas pela parise-linux: `univo-core/entregas-eet/PAGINAS-DO-2420.md`. Os números "depois" das armas são simulação.
+
+Regras de escrita: achar o item pelo NOME (as cópias `uvj*` mudam de número a cada montagem; `z0*`, `u*` e `uvj*` têm o mesmo texto de nome), trocar o texto de cada descrição (cada cópia tem a sua), escrever o valor final, instalar depois do 2300 e do 2410 e antes do 1690.
+
+## Muda
+| Item (nome exato) | Hoje | Fica | Fonte |
+|---|---|---|---|
+| Anel de Resistência ao Gelo, a Choque, a Ácido | 15% (efeitos 28, 29, 27) | 40% | O IWD2 dá 3/- aos quatro anéis; o do Fogo já está em 40% na cópia (`zring02z`), como o do BG2 (`ring02`) |
+| Anel de Regeneração (`z0ring97`, `uvj538`) | 1 ponto a cada 10 rodadas (98: 60, 3) | 1 por rodada (98: 6, 3) | BG2, `ring31`, mesmo nome. Não mexer no `bdwolfd1` |
+| Anel da Regeneração Maior | 1 a cada 3 rodadas (98: 18, 3) | 1 a cada 3 segundos (98: 3, 3; conferir no `ring39`) | BG2, Anel de Gaxx |
+| Anel de Desvio de Projéteis | 10% contra projétil | mais CA +4 contra projétil (0: 4, 2) | IWD, Escudo Grande +1 de Desvio de Projéteis (`ushld2b`), mesma magia |
+| Anel de Ação Livre (`uvj729`, `zring09z`) | falta a imunidade à `spcl522` | ganha o efeito 206 (-1, 175, `spcl522`) | BG2, `bdring09`, mesmo item |
+| Escudos Pequenos da Fortitude, da Fortitude Aumentada, da Invisibilidade +1 e Loucura do Soldado | CA contra projétil -1 ou -2 | +1 | **Erro de conversão**: no IWD2 (`00shld91` a `93`, `00shldff`) é "+1 vs. missile weapons". O texto passa a dizer |
+| Cabeça-Dura e Penhascos de Targos | -3 e -2 contra projétil e perfuração | -1 nos dois | O broquel comum do IWD2 e do BG perde só o 1 de base; o encanto vale contra tudo |
+| Escudo das Estrelas Cadentes (`shld07`, `shld07a`) | +4 contra projétil | mais 10% de resistência a projétil (89) | IWD, `ushld2b`: é o mesmo escudo do DMG, tabela 107 (+1, +4 contra projéteis) |
+| Armadura de Placas de Mithril (`plat09`, `uvj130`; NÃO o `bruenpla`) | 70 libras, Força 15, `plat09` sem descrição | 35 libras, sem Força mínima, com descrição | Metade do peso: SRD 3.5, mithral. Sem Força mínima: 5ª edição, Mithral Armor. |
+| Botas Silenciosas | furtividade +7 | +25 | SRD 3.5, botas élficas: +5 em Mover-se em Silêncio, 5% por ponto. |
+| Botas do Galho Seco | "Entangle" em inglês | "Emaranhar" | A proibição a druida (319) e a patrulheiro (marca) está no texto do IWD2: fica |
+| Anel do Inverno | 35% de frio | 60% | No IWD2 ele é 7/- e o de Resistência ao Gelo 3/-: 4 pontos a mais, 5% cada, sobre os 40% |
+| Devastadora +6 (`halb11`) | 3d6 de veneno | 2d6 | 2d6 é o maior dano extra fixo de arma no SRD 3.5 (Holy, Bane); passava de 1,5 quando os arcos desceram |
+| Chapéu, coroa, diadema, capuz e lenço (10 nomes) | protegem de golpe crítico, sem dizer | não protegem | O texto nunca prometeu, e só elmo protege; é a marca que as pedras Ioun já têm |
+| Seis elmos (Espelhado, Patriota, Gritaria, Mãos Negras, Visão de Dragão, Bocarra) | protegem de golpe crítico, sem dizer | o texto diz | São elmos |
+| Pedra Ioun Rosa Empoeirada (`helm19`) | CA +1 | CA +1 e salvamentos +1 (33 a 37) | DMG da 2ª edição, pedras Ioun: "+1 protection". |
+| Capa do Caçador Errante | esconder-se +10 | esconder-se +20 e furtividade +20 | IWD2 dá +2; a capa élfica é +5 no SRD e 50 no BG2, 10 por ponto; na 5ª edição esconder-se e mover-se são uma perícia só. As botas da família (+3, hoje 15) seguem a mesma conta: +30 e +30 |
+| Capa de Proteção Melhorada (`clck31`) | à venda na Cerca Alta, nível 1 | sai do `highhedg.sto`, vai ao `ribald.sto`, com bloco no `baldur.bcs` como o do `blackpits.baf` | Aceleração Melhorada é magia de 6º círculo: não é do nível 1 |
+| Crom Faeyr (`hamm09`) | Força 25, +5 elétrico | Força 21, +1d6 elétrico | O próprio cinturão da receita dá 21 (`belt08`); elétrico: SRD 3.5, Shock |
+| Espigão de Ixil +6 (`sper12`) | preso, sofre 1d6+5 por rodada | 1d6 por rodada (só os efeitos 12 atrasados perdem o +5) | SRD 3.5, dano de energia +1d6 |
+| Arco Longo +4: Martelo e Arco Curto do Entusiasmo +3 | 3 ataques | 2 (efeito 1: 2; e o 177 `uvarct` vira `uvarcp`) | PHB, tabela 45: arco 2/1 |
+| Arco Longo Composto de Mestre (`z0bowc02`) | +2 e +2 | acerto +2, dano +1 (o comum, `bow01`, é +1 e +1) | IWD2: a obra-prima só soma 1 no acerto |
+
+Simulado: Martelo 1,81 para 1,29; Entusiasmo 1,71 para 1,22; Espigão 1,50 para 1,25; Crom Faeyr 1,83 para 1,53 só com a Força (falta simular com o 1d6).
+
+## Fica, com motivo (vai para um `docs/itens-dominados-motivos.json`)
+- **Escada de +N com nome próprio:** Armadura de Fallorain, Bastião de Magma, Cota dos Mortos, Protetora da Segunda, Penhascos de Targos, e os 9 da escada do relatório do parise-linux.
+- **Força mínima 12 contra 15:** Graça Salvadora e Pena de Coruja; é a própria história da Pena ("slender warriors"). O programa não olha atributo mínimo.
+- **Capa Élfica:** só perde para a Piwafwi do Solaufein, que vira pó na luz (`ar2500.bcs`).
+- **Capa do Fazendeiro e Anel Aramita:** já consertados pelo 2300.
+- **Dardo, no nível 1 (1,70):** o livro dá 3 por rodada (PHB, tabela 45); são 3 pontos de dano a mais, e no nível 7 já não passa.
+- **Mangual Lacerante dos Elementos +5 (1,50):** no limite; fogo e frio de 1d6 são do SRD e do IWD2.
+
+## Régua consertada
+`armas_fora_da_curva.py` dava 5 pontos de perícia no nível 1; a criação só deixa 2. Agora usa 2.

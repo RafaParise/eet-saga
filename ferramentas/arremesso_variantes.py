@@ -39,8 +39,8 @@ NO_DLG = re.compile(rb'StartStore\(\s*"([^"]*)"', re.I)
 def jogo_da_area(a):
     if a.startswith("bp"):
         return "Black Pits 1"
-    if a.startswith("oh"):
-        return "Black Pits 2"
+    if a.startswith("oh"):  # oh1 a oh3: missoes da Neera, do Rasaad e do Dorn no BG1; oh4 a oh7: deles e da Hexxat no BG2; so oh8 e oh9 sao a arena (30/12: 99 itens da saga passavam por itens de arena)
+        return "BG1" if a[2:3] in "123" else "Black Pits 2" if a[2:3] in "89" else "BG2"
     if a.startswith("bg"):
         return "BG1"
     if a.startswith("bd"):
@@ -107,7 +107,7 @@ def lojas_por_jogo(l):
         if s in de:
             continue
         irmas = set().union(*(j for t, j in de.items() if s.rstrip("0123456789") == t.rstrip("0123456789") and len(s.rstrip("0123456789")) > 3), set())
-        j = {"Black Pits 1"} if s.startswith("bp") else {"Black Pits 2"} if s.startswith("oh") else irmas
+        j = {"Black Pits 1"} if s.startswith("bp") else {"Black Pits 2"} if s.startswith("ohb") else irmas
         if j:
             de[s] = set(j)
         else:

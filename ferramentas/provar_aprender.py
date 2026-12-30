@@ -210,7 +210,7 @@ def main(argv=None):
         posto = a.copia / "override/uvmalva.cre"
         try:
             posto.write_bytes(pn.alvo(gm.Leitor(a.copia), "a"))
-            for n, linhas in p.rodar(a.copia, a.destino, {c: fases(c, a.copia, x) for c in quais}, {c: PASSOS.get(c) or compra(len(comprados(a.copia, c))) for c in quais}, base=bases, ganchos=GANCHOS, extra=d.GASTA + t.AJUDA + pc.AJUDA + cp.LUA + LUA).items():
+            for n, linhas in p.rodar(a.copia, a.destino, {c: fases(c, a.copia, x) for c in quais}, {c: PASSOS.get(c) or compra(len(comprados(a.copia, c))) for c in quais}, base=bases, ganchos=GANCHOS, extra=d.GASTA + t.AJUDA + pc.AJUDA + cp.LUA + LUA, postos=p.quieto(a.copia)).items():
                 print(*(f"{n}: {y}" for y in linhas if not y.startswith(("fase", "console"))), sep="\n")
         finally:
             posto.unlink(missing_ok=True)

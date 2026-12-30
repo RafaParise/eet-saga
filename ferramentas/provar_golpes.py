@@ -19,6 +19,7 @@ import golpes_no_arremesso  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_magias_novas as pn  # noqa: E402
 import provar_volta as v  # noqa: E402
+import rastro_do_elemento  # noqa: E402
 
 E, EU, FOTOS = pn.E, pn.LANCA, 12
 CAMPO = "1250.600"  # terra lisa, longe da torre onde o LONGE cai
@@ -45,6 +46,8 @@ JOGADAS = [("sper04", "azagaia", 0), ("sper04", "azagaia", 1), ("sper04", "azaga
 
 # P346: um arremesso de cada elemento e um comum, que nao pode ter rastro
 ELEMENTOS = [("uvrd2f", "dardo de fogo", None), ("uvrx1g", "machado de gelo", None), ("uvrl1e", "azagaia de raio", None), ("uvra1a", "adaga de acido", None), ("dobone", "osso, dano magico", None), ("ax1h04", "machado comum", None)]
+# de perto: uma arma de cada elemento, de feitios e golpes diferentes; a ultima e comum e nao pode ter rastro
+PERTO = {"sw1h39": ("espada de fogo", 1), "bdax1h03": ("machado de gelo", 0), "bdhalb01": ("alabarda de raio", 1), "z0flal89": ("mangual de ácido", 0), "sw2h17": ("montante de veneno", 1), "bdhamm02": ("martelo de magia", 0), "sw1h04": ("espada comum", 1)}
 
 
 def so_jogada(d, golpe):
@@ -70,6 +73,8 @@ def fases_jogar():
 def fases():
     out = [(800, "uvLog('comeca')"), (900, E(f'ActionOverride(Player1,JumpToPoint([{pn.LONGE}]))')), (900, E(f'ActionOverride("{EU}",JumpToPoint([{pn.LONGE}]))')), (800, E(f'ActionOverride(Player1,CreateCreature("uvmalvg",[{pn.LONGE}],0))') + " game:SelectAll() game:CenterOnGroupLeader()")]
     for i in range(len(ARMAS)):
+        if i and ARMAS.keys() == PERTO.keys():  # outro alvo por arma: o veneno matou o unico, e as duas ultimas bateram no vento (30/12)
+            out += [(500, E(f'ActionOverride(Player1,CreateCreature("uvmalvg",[{pn.LONGE}],0))'))]
         out += [(500, E(f'ActionOverride("{EU}",GiveItemCreate("uvgolp{i}",Myself,1,0,0))')), (500, E(f'ActionOverride("{EU}",XEquipItem("uvgolp{i}",Myself,SLOT_WEAPON,EQUIP))')),
                 (1500, E(f'ActionOverride("{EU}",AttackReevaluate(NearestEnemyOf(Myself),3000))') + f" game:SelectAll() game:CenterOnGroupLeader()"), (10000, f"uvLog('luta {i}.')")]
     return out + [(3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
@@ -140,7 +145,7 @@ def main(argv=None):
     ap.add_argument("--corpo", type=lambda x: int(x, 0), help="numero do modelo (ANIMATE.IDS), ex.: 0x5611 = corpo antigo do BG1")
     ap.add_argument("--arco", action="store_true")
     ap.add_argument("--jogar", action="store_true", help="P347: cada arremesso com cada um dos tres golpes")
-    ap.add_argument("--elementos", action="store_true", help="P346: com --jogar, o rastro de cada elemento no ar")
+    ap.add_argument("--elementos", action="store_true", help="P346: o rastro de cada elemento no golpe de perto; com --jogar, no ar")
     ap.add_argument("--so-item", help="com --jogar: so as linhas deste item")
     ap.add_argument("--lados", action="store_true", help="com --arco: o alvo em quatro lados do arqueiro, seis fotos em cada")
     ap.add_argument("--so-folha", action="store_true")
@@ -148,6 +153,8 @@ def main(argv=None):
     a.copia = a.copia.resolve()
     if a.elementos:
         JOGADAS[:] = ELEMENTOS
+        if not a.jogar:
+            ARMAS.clear(), ARMAS.update(PERTO)
     if a.so_item:
         JOGADAS[:] = [x for x in JOGADAS if x[0] == a.so_item]
     if not a.so_folha:
@@ -164,16 +171,20 @@ def main(argv=None):
         postos = {a.copia / "override/uvmalvg.cre": com_nome(pn.alvo(l, "a")), **{a.copia / f"override/uvgolp{i}.itm": so_um(l.ler(n, "itm"), g) for i, (n, (_, g)) in enumerate(ARMAS.items())}}
         if a.jogar:
             postos = {a.copia / "override/uvmalvg.cre": com_nome(pn.alvo(l, "a")), **{a.copia / f"override/uvgolp{i}.itm": so_jogada(l.ler(n, "itm"), g) for i, (n, _, g) in enumerate(JOGADAS)}}
+        if a.jogar or a.elementos:
             a.destino.mkdir(parents=True, exist_ok=True)
+            if a.elementos:  # as figuras entram so durante a partida: a copia nao precisa do 2380 novo
+                rastro_do_elemento.montar(a.copia, a.destino / "rastro")
+                postos |= {a.copia / "override" / f.name: f.read_bytes() for f in (a.destino / "rastro").iterdir()}
             os.environ["UVABRIU_SO"] = crash_eet.com_convidados(a.copia)["LD_PRELOAD"]  # quem sorteia o golpe e a gestos.so
             os.environ["UVGESTOS_LOG"] = str((a.destino / "gestos.log").resolve())
             for x in a.destino.glob("gestos.log*"):
                 x.unlink()
         fs = fases_lados() if a.arco and a.lados else fases_arco() if a.arco else fases()
-        passos = "log:UVREF.luta.0[.] " + "".join((f"log:UVREF.luta.{k // 6}[.] " if a.lados and k and k % 6 == 0 else "") + f"foto:g0_{k} espera:0.12 " for k in range(24)) if a.arco else "".join(f"log:UVREF.luta.{i}[.] " + "".join(f"foto:g{i}_{k} espera:0.35 " for k in range(FOTOS)) for i in range(len(ARMAS)))
+        passos = "log:UVREF.luta.0[.] " + "".join((f"log:UVREF.luta.{k // 6}[.] " if a.lados and k and k % 6 == 0 else "") + f"foto:g0_{k} espera:0.12 " for k in range(24)) if a.arco else "".join(f"log:UVREF.luta.{i}[.] " + "".join(f"foto:g{i}_{k} espera:{0.1 if a.elementos else 0.35} " for k in range(FOTOS)) for i in range(len(ARMAS)))
         if a.jogar:
             fs, passos = fases_jogar(), "".join(f"log:UVREF.luta.{i}[.] " + "".join(f"foto:g{i}_{k} espera:0.1 " for k in range(16)) for i in range(len(JOGADAS)))
-        for x in p.rodar(a.copia, a.destino, {"golpes": fs}, {"golpes": passos + "log:UVREF.fim saves:s0,0"}, base=base, postos=postos)["golpes"]:
+        for x in p.rodar(a.copia, a.destino, {"golpes": fs}, {"golpes": passos + "log:UVREF.fim saves:s0,0"}, base=base, postos=(postos or {}) | p.quieto(a.copia))["golpes"]:
             if x.startswith(("ERRO", "nao")):
                 print(x)
     folha(a.destino / "golpes", a.destino / "folha.png", 24 if a.arco else None, a.jogar)
@@ -182,9 +193,10 @@ def main(argv=None):
         print("SEM PROVA: a partida nao acabou")
         return 2
     if a.elementos:
-        r = [int(x.split()[2]) for f in a.destino.glob("gestos.log.*") for x in f.read_text().splitlines() if x.startswith("- rastro")]
-        print("cores vistas no diario:", sorted(set(r)), "(5 acido, 9 frio, 2 raio, 12 fogo, 6 magia; 0 = comum)")
-        if set(r) != {0, 2, 5, 6, 9, 12}:
+        linhas = [x.split() for f in a.destino.glob("gestos.log.*") for x in f.read_text().splitlines()]
+        r = [int(x[2]) for x in linhas if x[:2] == ["-", "rastro"]] if a.jogar else [int(x[5]) for x in linhas if x[2:3] == ["golpe"] and x[4] == "rastro"]
+        print("cores vistas no diario:", sorted(set(r)), "(5 acido, 9 frio, 2 raio, 12 fogo, 6 magia, 4 veneno; 0 = comum)")
+        if set(r) != ({0, 2, 5, 6, 9, 12} if a.jogar else {2, 4, 5, 6, 9, 12}):
             return 2
     print("folha em", a.destino / "folha.png")
     return 0

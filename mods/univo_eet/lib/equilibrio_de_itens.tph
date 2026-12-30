@@ -1,0 +1,223 @@
+// equilibrio_de_itens.tph - P321 e P340, componente 2420, 30/12/2026: o item que ninguem escolheria sobe ate o livro, o que ninguem dispensaria desce ate ele. A tabela, os numeros e as fontes: docs/ITENS-EM-EQUILIBRIO.md
+// Acha as copias uvj* pelo nome: o numero delas muda a cada montagem. Escreve o valor final: rodar duas vezes da no mesmo. Confere: ferramentas/equilibrio_de_itens.py. Teste: test_equilibrio_de_itens.py
+INCLUDE ~univo_eet/lib/lojas.tpa~
+
+DEFINE_PATCH_FUNCTION uv_ao_vestir INT_VAR uv_op = 0 uv_p2 = 0 uv_vale = 0 uv_cria = 1 BEGIN // o efeito de vestir (uv_op, uv_p2) vale uv_vale; sem ele, nasce, ou reprova quando uv_cria = 0
+  SET uv_achou = 0
+  READ_LONG 0x6a uv_o
+  READ_SHORT 0x6e uv_p
+  READ_SHORT 0x70 uv_n
+  FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+    SET uv_h = uv_o + 0x30 * uv_i
+    PATCH_IF SHORT_AT uv_h = uv_op AND LONG_AT (uv_h + 8) = uv_p2 BEGIN
+      SET uv_achou += 1
+      WRITE_LONG (uv_h + 4) uv_vale
+    END
+  END
+  PATCH_IF uv_achou = 0 AND uv_cria = 0 BEGIN PATCH_FAIL ~equilibrio_de_itens: %SOURCE_FILE% sem o efeito %uv_op%, %uv_p2%~ END
+  PATCH_IF uv_achou = 0 BEGIN LPF ADD_ITEM_EQEFFECT INT_VAR opcode = uv_op target = 1 parameter1 = uv_vale parameter2 = uv_p2 timing = 2 END END
+END
+
+DEFINE_PATCH_FUNCTION uv_no_golpe INT_VAR uv_so_depois = 0 uv_vale = 0 uv_dados = 1 uv_lados = 6 BEGIN // o dano a mais (efeito 12) de cada golpe
+  SET uv_achou = 0
+  READ_LONG 0x64 uv_a
+  READ_SHORT 0x68 uv_an
+  READ_LONG 0x6a uv_o
+  FOR (uv_k = 0; uv_k < uv_an; ++uv_k) BEGIN
+    READ_SHORT (uv_a + 0x38 * uv_k + 0x1e) uv_n
+    READ_SHORT (uv_a + 0x38 * uv_k + 0x20) uv_p
+    FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+      SET uv_h = uv_o + 0x30 * uv_i
+      PATCH_IF SHORT_AT uv_h = 12 AND (uv_so_depois = 0 OR LONG_AT (uv_h + 14) > 0) BEGIN // 14 = quando: 0 e na hora
+        SET uv_achou += 1
+        WRITE_LONG (uv_h + 4) uv_vale
+        WRITE_LONG (uv_h + 0x1c) uv_dados
+        WRITE_LONG (uv_h + 0x20) uv_lados
+      END
+    END
+  END
+  PATCH_IF uv_achou = 0 BEGIN PATCH_FAIL ~equilibrio_de_itens: %SOURCE_FILE% sem o dano a mais~ END
+END
+
+DEFINE_PATCH_FUNCTION uv_dois_ataques BEGIN // 3 ataques viram 2, tambem para quem tem a pericia (o uvarct guarda o 3, o uvarcp o 2)
+  LPF uv_ao_vestir INT_VAR uv_op = 1 uv_p2 = 1 uv_vale = 2 uv_cria = 0 END
+  READ_LONG 0x6a uv_o
+  READ_SHORT 0x6e uv_p
+  READ_SHORT 0x70 uv_n
+  FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+    SET uv_h = uv_o + 0x30 * uv_i
+    PATCH_IF SHORT_AT uv_h = 177 BEGIN
+      READ_ASCII (uv_h + 0x14) uv_r (8) NULL
+      PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~uvarct~ BEGIN WRITE_ASCIIE (uv_h + 0x14) ~uvarcp~ #8 END
+    END
+  END
+END
+
+// o item de onde se le o nome => o caso
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_eq_casos BEGIN
+  z0ring94 => gelo z0ring90 => choque z0ring95 => acido z0ring97 => regenera z0ring89 => regenera_maior uring2b => desvio zring09z => livre
+  z0shld93 => fortitude z0shld92 => fortitude z0shld91 => invisivel z0shldff => soldado z1shldkd => cabeca z1shldct => targos shld07 => estrelas
+  plat09 => mithril bootqui => silencio z0boot09 => galho helm19 => ioun z5clck17 => capa z5boot14 => botas
+  hamm09 => crom sper12 => ixil ulbow5a => arco sbowebu => arco z0bowc02 => mestre z0ring88 => inverno halb11 => devasta
+  cone => pano icmh01 => pano rgcirc01 => pano rgcirc02 => pano rogue => pano helmsun => pano z0helm18 => pano z0helm19 => pano z0helmsc => pano z0helmsm => pano // protegiam de critico como elmo, calados
+  helm35 => elmo helmpat => elmo helmsh => elmo z0helmbh => elmo z0helmds => elmo z5helmwm => elmo
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_eq_nome BEGIN END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_eq_texto BEGIN END
+ACTION_PHP_EACH uv_eq_casos AS uv_arq => uv_caso BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_arq%.itm~ BEGIN FAIL ~equilibrio_de_itens: falta o item %uv_arq%~ END
+  COPY_EXISTING - ~%uv_arq%.itm~ ~override~ READ_LONG 0xc uv_nome SPRINT $uv_eq_nome(~%uv_nome%~) ~%uv_caso%~
+END
+
+OUTER_SPRINT uv_mithril ~A armadura de placas completa é a melhor que um guerreiro pode comprar, tanto em aparência quanto em proteção. As chapas com encaixe perfeito foram especialmente anguladas para desviar flechas e golpes, e todo o conjunto foi adornado cuidadosamente com ricas gravuras e detalhes em relevo.
+
+ESTATÍSTICAS:
+
+Classe de Armadura: 1 (-3 contra corte, -2 contra perfuração e projéteis)
+
+Peso: 35~
+
+COPY_EXISTING_REGEXP GLOB ~^\(uvj[0-9]+\|z0ring9[0457]\|z0ring8[89]\|halb11\|cone\|icmh01\|rgcirc0[12]\|rogue\|helmsun\|z0helm1[89]\|z0helmsc\|z0helmsm\|helm35\|helmpat\|helmsh\|z0helmbh\|z0helmds\|z5helmwm\|uring2b\|zring09z\|z0shld9[123]\|z0shldff\|z1shldkd\|z1shldct\|shld07a?\|plat09\|bootqui\|z0boot09\|helm19\|z5clck17\|z5boot14\|hamm09\|sper12\|ulbow5a\|sbowebu\|z0bowc02\)\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG 0xc uv_nome
+    PATCH_IF VARIABLE_IS_SET $uv_eq_nome(~%uv_nome%~) BEGIN
+      SPRINT uv_caso $uv_eq_nome(~%uv_nome%~)
+      PATCH_MATCH ~%uv_caso%~ WITH
+        ~gelo~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 28 uv_vale = 40 uv_cria = 0 END END
+        ~inverno~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 28 uv_vale = 60 uv_cria = 0 END END
+        ~choque~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 29 uv_vale = 40 uv_cria = 0 END END
+        ~acido~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 27 uv_vale = 40 uv_cria = 0 END END
+        ~regenera~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 98 uv_p2 = 3 uv_vale = 6 uv_cria = 0 END END
+        ~regenera_maior~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 98 uv_p2 = 3 uv_vale = 3 uv_cria = 0 END END
+        ~desvio~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 0 uv_p2 = 2 uv_vale = 4 END END
+        ~livre~ BEGIN // a mesma imunidade do bdring09
+          SET uv_achou = 0
+          READ_LONG 0x6a uv_o
+          READ_SHORT 0x6e uv_p
+          READ_SHORT 0x70 uv_n
+          FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+            SET uv_h = uv_o + 0x30 * uv_i
+            READ_ASCII (uv_h + 0x14) uv_r (8) NULL
+            PATCH_IF SHORT_AT uv_h = 206 AND ~%uv_r%~ STRING_EQUAL_CASE ~spcl522~ BEGIN SET uv_achou = 1 END
+          END
+          PATCH_IF uv_achou = 0 BEGIN LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 206 target = 1 parameter1 = 0 - 1 parameter2 = 175 timing = 2 STR_VAR resource = ~spcl522~ END END
+        END
+        ~fortitude~ ~invisivel~ ~soldado~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 0 uv_p2 = 2 uv_vale = 1 uv_cria = 0 END END
+        ~cabeca~ ~targos~ BEGIN
+          LPF uv_ao_vestir INT_VAR uv_op = 0 uv_p2 = 2 uv_vale = 0 - 1 uv_cria = 0 END
+          LPF uv_ao_vestir INT_VAR uv_op = 0 uv_p2 = 4 uv_vale = 0 - 1 uv_cria = 0 END
+        END
+        ~estrelas~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 89 uv_vale = 10 END END
+        ~mithril~ BEGIN // o bruenpla e o visplat2 tem o mesmo nome; das copias, so a de CA 1
+          SET uv_achou = 0
+          READ_LONG 0x6a uv_o
+          READ_SHORT 0x6e uv_p
+          READ_SHORT 0x70 uv_n
+          FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+            SET uv_h = uv_o + 0x30 * uv_i
+            PATCH_IF SHORT_AT uv_h = 0 AND LONG_AT (uv_h + 8) = 16 AND LONG_AT (uv_h + 4) = 1 BEGIN SET uv_achou = 1 END
+          END
+          PATCH_IF uv_achou = 1 BEGIN
+            WRITE_BYTE 0x26 0
+            WRITE_LONG 0x4c 35
+            PATCH_IF SLONG_AT 0x54 < 0 BEGIN SAY_EVALUATED DESC ~%uv_mithril%~ END
+          END ELSE BEGIN SPRINT uv_caso ~~ END
+        END
+        ~silencio~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 59 uv_vale = 25 uv_cria = 0 END END
+        ~galho~ ~elmo~ BEGIN END // so o texto
+        ~pano~ BEGIN WRITE_LONG 0x18 (THIS BOR 0x2000000) END // na cabeca, esta marca tira a protecao contra golpe critico, como nas pedras Ioun
+        ~devasta~ BEGIN LPF uv_no_golpe INT_VAR uv_dados = 2 END END
+        ~ioun~ BEGIN FOR (uv_s = 33; uv_s < 38; ++uv_s) BEGIN LPF uv_ao_vestir INT_VAR uv_op = uv_s uv_vale = 1 END END END
+        ~capa~ BEGIN
+          LPF uv_ao_vestir INT_VAR uv_op = 275 uv_vale = 20 uv_cria = 0 END
+          LPF uv_ao_vestir INT_VAR uv_op = 59 uv_vale = 20 END
+        END
+        ~botas~ BEGIN
+          LPF uv_ao_vestir INT_VAR uv_op = 275 uv_vale = 30 uv_cria = 0 END
+          LPF uv_ao_vestir INT_VAR uv_op = 59 uv_vale = 30 END
+        END
+        ~crom~ BEGIN
+          LPF uv_ao_vestir INT_VAR uv_op = 44 uv_p2 = 1 uv_vale = 21 uv_cria = 0 END
+          LPF uv_no_golpe END
+        END
+        ~ixil~ BEGIN LPF uv_no_golpe INT_VAR uv_so_depois = 1 END END
+        ~arco~ BEGIN LPF uv_dois_ataques END END
+        ~mestre~ BEGIN
+          READ_LONG 0x64 uv_a
+          WRITE_SHORT (uv_a + 0x1a) 1
+        END
+        DEFAULT PATCH_FAIL ~equilibrio_de_itens: caso %uv_caso% sem conta~
+      END
+      READ_SLONG 0x54 uv_ref
+      PATCH_IF NOT ~%uv_caso%~ STRING_EQUAL ~~ AND uv_ref >= 0 BEGIN SPRINT $uv_eq_texto(~%uv_ref%~) ~%uv_caso%~ END
+    END
+  END
+BUT_ONLY
+
+// o texto diz o numero novo. uv_diz = o que tem de estar la no fim; se ja esta, nada muda
+ACTION_PHP_EACH uv_eq_texto AS uv_ref => uv_caso BEGIN
+  ACTION_GET_STRREF uv_ref uv_texto
+  OUTER_SPRINT uv_de ~~
+  ACTION_MATCH ~%uv_caso%~ WITH
+    ~gelo~ ~choque~ ~acido~ BEGIN OUTER_SPRINT uv_de ~Resistência: \+15 de~ OUTER_SPRINT uv_diz ~Resistência: +40% de~ END
+    ~inverno~ BEGIN OUTER_SPRINT uv_de ~Resistência: \+35 de~ OUTER_SPRINT uv_diz ~Resistência: +60% de~ END
+    ~devasta~ BEGIN OUTER_SPRINT uv_de ~3d6 pontos de dano de veneno~ OUTER_SPRINT uv_diz ~2d6 pontos de dano de veneno~ END
+    ~elmo~ BEGIN OUTER_SPRINT uv_de ~ESTATÍSTICAS:~ OUTER_SPRINT uv_diz ~ESTATÍSTICAS:
+
+Protege contra golpes críticos~ END
+    ~regenera~ BEGIN OUTER_SPRINT uv_de ~1 ponto de vida a cada 10 rodadas~ OUTER_SPRINT uv_diz ~1 ponto de vida por rodada~ END
+    ~regenera_maior~ BEGIN OUTER_SPRINT uv_de ~1 ponto de vida a cada 3 rodadas~ OUTER_SPRINT uv_diz ~1 ponto de vida a cada 3 segundos~ END
+    ~desvio~ BEGIN OUTER_SPRINT uv_de ~- Resistência a Projétil: \+10%~ OUTER_SPRINT uv_diz ~- Classe de Armadura: +4 contra projéteis
+- Resistência a Projétil: +10%~ END
+    ~fortitude~ BEGIN OUTER_SPRINT uv_de ~Classe de Armadura: \+1~ OUTER_SPRINT uv_diz ~Classe de Armadura: +1, com um adicional de +1 contra projéteis~ END
+    ~invisivel~ BEGIN OUTER_SPRINT uv_de ~Classe de Armadura: \+2~ OUTER_SPRINT uv_diz ~Classe de Armadura: +2, com um adicional de +1 contra projéteis~ END
+    ~soldado~ BEGIN OUTER_SPRINT uv_de ~Classe de Armadura: \+2
+Não protege contra ataques de mísseis\.~ OUTER_SPRINT uv_diz ~Classe de Armadura: +2, com um adicional de +1 contra projéteis~ END
+    ~cabeca~ BEGIN OUTER_SPRINT uv_de ~Classe de Armadura: \+3
+Sem proteção contra ataques com mísseis ou ataques perfurantes\.~ OUTER_SPRINT uv_diz ~Classe de Armadura: +3 (+2 contra projéteis e perfuração)~ END
+    ~targos~ BEGIN OUTER_SPRINT uv_de ~Classe de Armadura: \+2
+Sem proteção contra ataques com mísseis ou ataques perfurantes\.~ OUTER_SPRINT uv_diz ~Classe de Armadura: +2 (+1 contra projéteis e perfuração)~ END
+    ~estrelas~ BEGIN OUTER_SPRINT uv_de ~com um adicional de \+4 contra projéteis~ OUTER_SPRINT uv_diz ~com um adicional de +4 contra projéteis
+- Resistência a Projétil: +10%~ END
+    ~mithril~ BEGIN OUTER_SPRINT uv_de ~Requer:
+ 15 Força
+
+Peso: 70~ OUTER_SPRINT uv_diz ~
+Peso: 35~ END
+    ~silencio~ BEGIN OUTER_SPRINT uv_de ~Mover-se em Silêncio: \+7%~ OUTER_SPRINT uv_diz ~Mover-se em Silêncio: +25%~ END
+    ~galho~ BEGIN OUTER_SPRINT uv_de ~magia "Entangle"~ OUTER_SPRINT uv_diz ~magia "Emaranhar"~ END
+    ~ioun~ BEGIN OUTER_SPRINT uv_de ~- Classe de Armadura: \+1~ OUTER_SPRINT uv_diz ~- Classe de Armadura: +1
+- Jogadas de Salvamento: +1~ END
+    ~capa~ BEGIN OUTER_SPRINT uv_de ~Esconder-se nas Sombras: \+10~ OUTER_SPRINT uv_diz ~Esconder-se nas Sombras: +20
+Mover-se em Silêncio: +20~ END
+    ~botas~ BEGIN OUTER_SPRINT uv_de ~Esconder-se nas Sombras: \+15~ OUTER_SPRINT uv_diz ~Esconder-se nas Sombras: +30
+Mover-se em Silêncio: +30~ END
+    ~crom~ BEGIN OUTER_SPRINT uv_de ~- Força: 25~ OUTER_SPRINT uv_diz ~- Força: 21~ END
+    ~ixil~ BEGIN OUTER_SPRINT uv_de ~sofrendo um dano adicional de 1D6\+5 por rodada~ OUTER_SPRINT uv_diz ~sofrendo um dano adicional de 1D6+5 na hora e de 1D6 em cada uma das 2 rodadas seguintes~ END
+    ~arco~ BEGIN OUTER_SPRINT uv_de ~3 ataques por rodada~ OUTER_SPRINT uv_diz ~2 ataques por rodada~ END
+    ~mestre~ BEGIN OUTER_SPRINT uv_de ~Dano: \+2 (projétil)~ OUTER_SPRINT uv_diz ~Dano: +1 (projétil)~ END
+    DEFAULT
+  END
+  ACTION_IF NOT ~%uv_de%~ STRING_EQUAL ~~ BEGIN
+    OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+      PATCH_IF INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%uv_diz%~) < 0 BEGIN REPLACE_TEXTUALLY CASE_SENSITIVE ~%uv_de%~ ~%uv_diz%~ END
+      PATCH_IF ~%uv_caso%~ STRING_EQUAL ~crom~ BEGIN REPLACE_TEXTUALLY CASE_SENSITIVE ~, \+5 de dano elétrico~ ~, +1d6 de dano elétrico~ END
+    END
+    ACTION_IF NOT ~%uv_novo%~ STRING_EQUAL ~%uv_texto%~ BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
+    ACTION_GET_STRREF uv_ref uv_novo
+    OUTER_PATCH ~%uv_novo%~ BEGIN
+      PATCH_IF INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%uv_diz%~) < 0 BEGIN PATCH_FAIL ~equilibrio_de_itens: o texto %uv_ref% (%uv_caso%) mudou~ END
+    END
+  END
+END
+
+// a capa com magia de 6o circulo sai da Cerca Alta (nivel 1) e vai ao Mercado do Aventureiro; quem ja a trouxe nao a ve la
+COPY_EXISTING ~highhedg.sto~ ~override~
+  REMOVE_STORE_ITEM ~clck31~
+BUT_ONLY
+COPY_EXISTING ~ribald.sto~ ~override~
+  LPF uv_vender INT_VAR lote = 0 estoque = 1 STR_VAR item = ~clck31~ END
+BUT_ONLY
+ACTION_IF NOT FILE_CONTAINS_EVALUATED (~baldur.bcs~ ~uv_tem_clck31b~) BEGIN
+  EXTEND_TOP ~baldur.bcs~ ~univo_eet/lib/capa_no_ribald.baf~
+END

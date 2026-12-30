@@ -31,7 +31,7 @@ class T(unittest.TestCase):
 
     def test_jogo_da_area(self):
         for a, j in (("bg0100", "BG1"), ("bd0120", "Dragonspear"), ("ar0406", "BG2"), ("ar5000", "Trono de Bhaal"), ("id1001", "Icewind Dale 1"),
-                     ("iw5004", "Icewind Dale 2"), ("oh8100", "Black Pits 2"), ("bp0001", "Black Pits 1"), ("zz", None)):
+                     ("iw5004", "Icewind Dale 2"), ("oh8100", "Black Pits 2"), ("oh9310", "Black Pits 2"), ("oh2000", "BG1"), ("oh6460", "BG2"), ("bp0001", "Black Pits 1"), ("zz", None)):
             self.assertEqual(av.jogo_da_area(a), j)
 
     def test_exige(self):
