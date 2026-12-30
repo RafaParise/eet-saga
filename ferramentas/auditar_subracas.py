@@ -11,7 +11,7 @@ from pathlib import Path
 ARQ = {1: "aasim", 2: "tiefl", 3: "drow", 4: "ewild", 5: "dwgld", 6: "duerg", 7: "hlstr", 8: "hlgho", 9: "svirf", 11: "emoon", 12: "sol", 13: "bosq", 14: "avar",
        15: "escu", 16: "leve", 17: "roch", 18: "mlua", 19: "mbos", 20: "mdro", 21: "omon", 22: "ocin"}
 ATRIBUTO = {6: "Carisma", 10: "Constituição", 15: "Destreza", 19: "Inteligência", 44: "Força", 49: "Sabedoria"}
-INATA = {"SRFFIRE": "Fogo das Fadas", "UVDLUZ": "Luzes Dançantes", "UVDESC": "Escuridão", "SRBLIND": "Cegueira 1", "SRSNSCOH": "Queimadura Solar", "SRSVINV": "Invisibilidade",
+INATA = {"SRFFIRE": "Fogo das Fadas", "UVDLUZ": "Luzes Dançantes", "UVPASSO": "Passo Ligeiro", "UVDESC": "Escuridão", "SRBLIND": "Cegueira 1", "SRSNSCOH": "Queimadura Solar", "SRSVINV": "Invisibilidade",
          "SRSVMIM": "Imagem de Espelho", "SRSVBLR": "Desfoque", "SPCL412": "Armar Armadilha"}
 # 142 icone, 328 estado interno, 318 condicao do efeito seguinte, 7 cor
 CALADO = {142, 328, 318, 7}

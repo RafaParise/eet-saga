@@ -3,7 +3,7 @@
 
 Instala o .tph com o WeiDU numa pasta a parte, poe os arquivos na copia (trancada; saem no fim), cria cada personagem escolhendo a sub-raca (motor do provar_subraca.py da EET)
 e compara o resumo da criacao com o save: o atributo sobe 1, o poder e o passo entram, o drow fica com 80% da experiencia e o gnomo com 20 de resistencia. O fantasma e guerreiro de proposito: o que vem depois do 318 dele so chega a ladrao.
-Uso: python3 provar_racas_consertadas.py COPIA DESTINO [--so-comparar]    (~5 min)    Saida 0 = as seis certas
+Uso: python3 provar_racas_consertadas.py COPIA DESTINO [--so-comparar] [--so NOME]    (~5 min as seis, 1 min cada)    Saida 0 = as seis certas
 """
 import os
 import re
@@ -20,7 +20,7 @@ ARQUIVOS = ("uvs_leve.spl", "sr_hlgho.spl", "uvs_mlua.spl", "uvs_mbos.spl", "sr_
 FALAS = "lang/pt_BR/dialog.tlk"
 GUERREIRO, LADRAO, ELFO, MEIO_ELFO, HALFLING, GNOMO = 2, 4, 2, 3, 5, 6
 CASOS = (("pes-leves", HALFLING, LADRAO, 16, "UVS_LEVE", set()), ("fantasma", HALFLING, GUERREIRO, 8, "SR_HLGHO", set()),
-         ("meio-elfo-da-lua", MEIO_ELFO, GUERREIRO, 18, "UVS_MLUA", {"UVDLUZ"}), ("meio-elfo-do-bosque", MEIO_ELFO, GUERREIRO, 19, "UVS_MBOS", set()),
+         ("meio-elfo-da-lua", MEIO_ELFO, GUERREIRO, 18, "UVS_MLUA", {"UVDLUZ"}), ("meio-elfo-do-bosque", MEIO_ELFO, GUERREIRO, 19, "UVS_MBOS", {"UVPASSO"}),
          ("drow", ELFO, GUERREIRO, 3, "SR_DROW", {"SRFFIRE", "UVDLUZ", "UVDESC"}), ("gnomo-das-profundezas", GNOMO, GUERREIRO, 9, "SR_SVIRF", {"SRSVMIM", "SRSVINV", "SRSVBLR"}))
 SOBE = {"pes-leves": ("Carisma", 6), "fantasma": ("Sabedoria", 3)}  # lugar na lista de atributos de comparar_personagem.ler_cre
 
@@ -66,8 +66,6 @@ def julgar(nome, criado, ficha):
         if not m:
             return [f"o resumo da criacao nao mostra {atributo}"]
         return [] if ficha["atributos"][i] == int(m[1]) + 1 else [f"{atributo} {m[1]} na criacao e {ficha['atributos'][i]} no jogo, esperava 1 a mais"]
-    if nome == "meio-elfo-do-bosque":
-        return [] if any(e[:2] == (126, 117) for e in ficha["efeitos"]) else ["sem o passo mais rapido"]
     if nome == "drow":
         xp = [e[1] for e in ficha["efeitos"] if e[0] == 104]
         return [] if xp == [80] else [f"experiencia {xp}, esperava 80"]
@@ -82,20 +80,24 @@ def main():
     import prova_rapida as rapida
     import provar_equipe as q
     import provar_subraca as ps
-    ps.CASOS = CASOS
+    casos = tuple(c for c in CASOS if "--so" not in sys.argv or c[0] == sys.argv[sys.argv.index("--so") + 1])
+    if not casos:
+        sys.exit("--so: " + ", ".join(c[0] for c in CASOS))
+    ps.CASOS = casos
+    args = [x for x in sys.argv[1:] if x not in ("--so", casos[0][0])]
     copia, destino = Path(sys.argv[1]).resolve(), Path(sys.argv[2])
     if "--so-comparar" in sys.argv:
-        ruim = ps.main(sys.argv[1:])
+        ruim = ps.main(args)
     else:
         with tempfile.TemporaryDirectory(prefix="racas-", dir=Path.home() / ".cache") as t:
             magias = instalar(copia, t + "/j")[0]
         with rapida.tranca(copia):
             try:
                 rapida.por(copia, {copia / n: b for n, b in magias.items()})
-                ruim = ps.main(sys.argv[1:])
+                ruim = ps.main(args)
             finally:
                 rapida.devolver(copia)
-    for nome, *_ in CASOS:
+    for nome, *_ in casos:
         gams, log = q.lidos(destino / nome), destino / nome / "jogo.log"
         if not gams:
             continue

@@ -4,6 +4,8 @@
 A criatura lanca por ordem do roteiro, que nao olha botao, alvo nem icone; a pessoa lanca pela barra. As regras sao do motor (IESDP, spl_v1: https://gibberlings3.github.io/iesdp/file_formats/ie_formats/spl_v1.htm):
   BOTAO   posicao da forma: 4 = botao de habilidades especiais, 2 = botao de lancar feitico (que guerreiro e ladrao nao tem), outra = botao nenhum. O de mago ou sacerdote serve com 2 ou 4, menos o que nao tem pagina no livro (mago fora do 1 ao 9,
           sacerdote fora do 1 ao 7), que so se da como habilidade: 4, como todos os outros
+  TIPO    o botao de habilidades so lanca feitico que nao e de mago nem de sacerdote, e de nivel 1 para cima: os outros aparecem na barra, o clique fecha o menu e nada acontece
+          (medido em partida, 30/12, o mesmo feitico com cada tipo e nivel: provar_poderes_dados.py --gemeos)
   ALVO    0, 2, 6 e acima de 7 = nao se consegue ativar a mao
   ICONE   sem icone da forma (o do botao) ou com um que nao existe no jogo
   NIVEL   a primeira forma pede mais que o 1o nivel: antes dele, nada acontece (dito, nao reprova)
@@ -13,7 +15,7 @@ A criatura lanca por ordem do roteiro, que nao olha botao, alvo nem icone; a pes
 Peca de cena, sem nome ou sem texto, nao se da a ninguem: fica de fora (quem julga e o poderes_textos.py).
 Nome, texto e icone do livro sao do componente 2230 (poderes_com_texto.py). Aqui nao se prova em partida.
 Uso: python3 poderes_atribuiveis.py JOGO [--md ARQ] [--json ARQ] [--consertos ARQ.tph]     (~40 s)
-Saida 0 = nenhum poder com defeito de BOTAO, ALVO, ICONE, CONTRA, DONO ou VAZIO sem motivo escrito em poderes-atribuiveis-motivos.json; 1 = ha; 2 = falta dado
+Saida 0 = nenhum poder com defeito de BOTAO, TIPO, ALVO, ICONE, CONTRA, DONO ou VAZIO sem motivo escrito em poderes-atribuiveis-motivos.json; 1 = ha; 2 = falta dado
 """
 import argparse
 import collections
@@ -25,12 +27,14 @@ from pathlib import Path
 import poderes_textos as pt
 
 MOTIVOS = Path(__file__).with_name("poderes-atribuiveis-motivos.json")
-ORDEM = ("BOTAO", "ALVO", "ICONE", "CONTRA", "DONO", "VAZIO")
+ORDEM = ("BOTAO", "TIPO", "ALVO", "ICONE", "CONTRA", "DONO", "VAZIO")
 SO_DIZ = ("NIVEL",)
 # sem icone nenhum, ou com uma figura que nao veio do Icewind Dale (visto em jogo, 30/12: buraco preto na barra). A do irmao de mesmo nome; Golpe Arterial e Cortar Tendao nao tem irmao: a de causar ferimentos
 ICONES = {"idwi899": "spwi819c", "iwin231": "spcl423c", "iwin277": "sppr510c", "iwin278": "sppr414c", "iwin967": "uvmw122c", "iwwi122": "uvmw122c", "iwpr117": "uvmp117c", "iwpr219": "spwi801c", "iwpr222": "uvmp222c",
           "iwpr801": "uvmp801c", "iwwi227": "uvmw227c", "iwwi422": "spwi429c"}
 DO_LIVRO = {1: 9, 2: 7}
+# {original: copia nata}: criatura que tem o original no livro e pergunta se ainda o tem (HaveSpellRES da Madae) ficaria muda com o tipo trocado. O original fica, e a pessoa ganha a copia
+COPIAS = {"iwpr801": "uvpr801"}
 CLICA = {1, 3, 4, 5, 7}
 PEDE_ALGUEM = {102: "lado", 104: "raca", 105: "classe", 106: "especifico", 107: "sexo"}
 CRIA = 67
@@ -45,7 +49,18 @@ def formas(d):
 
 def certas(tipo, nivel):
     """as posicoes que servem; a primeira e a que se poe"""
-    return (2, 4) if 1 <= nivel <= DO_LIVRO.get(tipo, 0) else (4,)
+    return (2, 4) if do_livro(tipo, nivel) else (4,)
+
+
+def do_livro(tipo, nivel):
+    return 1 <= nivel <= DO_LIVRO.get(tipo, 0)
+
+
+def nao_sai(tipo, nivel):
+    """o defeito TIPO, ou None"""
+    if do_livro(tipo, nivel) or tipo not in DO_LIVRO and nivel > 0:
+        return None
+    return f"tipo {tipo}, nivel {nivel}: aparece na barra e nao lanca"
 
 
 def soltos(J, s):
@@ -72,6 +87,8 @@ def julgar(J, n, bams):
     errado = sorted({p for _, p, _, _ in fs} - set(boas))
     if errado or not fs:
         out["BOTAO"] = f"posicao {errado}, devia ser {boas[0]}" if fs else "sem forma nenhuma"
+    if m := nao_sai(s["tipo"], s["nivel"]):
+        out["TIPO"] = m
     if m := sorted({a for *_, a in fs} - CLICA):
         out["ALVO"] = f"alvo {m}: nao se ativa a mao"
     if falta := sorted({i or "(nenhum)" for _, _, i, _ in fs if not i or bams and i not in bams and i[:-1] + "b" not in bams}):
@@ -102,7 +119,9 @@ def medir(jogo):
 
 
 def consertos(J, ruins):
-    """o .tph: a posicao na barra e o icone do botao que falta e existe no livro; sao campos de barra e nao mudam nada para a criatura"""
+    """o .tph: a posicao na barra, o icone do botao que falta e existe no livro, e o tipo e o nivel de quem nao sai do botao de habilidades"""
+    tipos = "\n".join(f"  ~{n}~" for n, z in ruins.items() if "TIPO" in z and n not in COPIAS)
+    copias = "\n".join(f"  ~{n}~ => ~{COPIAS[n]}~" for n, z in ruins.items() if "TIPO" in z and n in COPIAS)
     lista = [f"  ~{n} {certas(J['S'][n]['tipo'], J['S'][n]['nivel'])[0] if 'BOTAO' in z else 0}~" for n, z in ruins.items() if "BOTAO" in z or "ICONE" in z and (J["S"][n]["ic"] or n in ICONES)]
     return """// poderes_atribuiveis.tph - P317: poder que so o roteiro conseguia lancar passa a ter botao e icone para a pessoa que o ganhar. GERADO por poderes_atribuiveis.py; nao editar a mao
 // Fonte: IESDP, spl_v1, Extended Header 0x02 (posicao na barra) e 0x04 (icone). O roteiro nao olha estes campos: para a criatura, nada muda. "nome 0" = so falta o icone. Os que tem nome escrito la embaixo citavam figura que nao existe no jogo
@@ -125,7 +144,37 @@ BEGIN
     BUT_ONLY
   END
 END
-"""
+""" + (f"""// do botao de habilidades so sai feitico que nao e de mago nem de sacerdote, de nivel 1 para cima (medido em partida, 30/12). O nivel que globo e imunidade olham e o de cada efeito, e esse nao muda
+ACTION_FOR_EACH uv_n IN
+{tipos}
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_n%.spl~ BEGIN
+    COPY_EXISTING ~%uv_n%.spl~ ~override~
+      READ_SHORT 0x1c uv_t
+      READ_LONG 0x34 uv_v
+      PATCH_IF uv_t = 1 OR uv_t = 2 BEGIN WRITE_SHORT 0x1c 4 END
+      PATCH_IF uv_v < 1 BEGIN WRITE_LONG 0x34 1 END
+    BUT_ONLY
+  END
+END
+""" if tipos else "") + (f"""// o dono pergunta se ainda tem o original no livro: o original fica, e a pessoa ganha a copia nata
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_copias BEGIN
+{copias}
+END
+ACTION_PHP_EACH uv_copias AS uv_n => uv_c BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_n%.spl~ BEGIN
+    COPY_EXISTING ~%uv_n%.spl~ ~override/%uv_c%.spl~
+      WRITE_SHORT 0x1c 4
+      READ_LONG 0x34 uv_v
+      PATCH_IF uv_v < 1 BEGIN WRITE_LONG 0x34 1 END
+      READ_LONG 0x6a uv_o
+      FOR (uv_k = uv_o; uv_k + 47 < SOURCE_SIZE; uv_k += 48) BEGIN
+        READ_ASCII (uv_k + 20) uv_r (8) NULL
+        PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~%uv_n%~ BEGIN WRITE_ASCIIE (uv_k + 20) ~%uv_c%~ #8 END
+      END
+  END
+END
+""" if copias else "")
 
 
 def main(argv=None):

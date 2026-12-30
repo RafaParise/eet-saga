@@ -42,3 +42,9 @@ def test_resistencia_por_nivel_e_passo():
     efeitos = [(272, 6, 3, "UVSVRM", 0), (166, 20, 0, "", 0), (176, 1, 0, "", 0)]
     assert a.comparar(efeitos, texto) == []
     assert a.comparar(efeitos[1:], texto) == [] and len(a.comparar(efeitos, texto.replace(", mais 5% por nível acima do 3º, até 50%", ""))) == 1
+
+
+def test_passo_ligeiro_do_meio_elfo_do_bosque():
+    texto = "Vantagens:\n Passo Ligeiro 1/dia\n +5 Mover-se em Silêncio\n"
+    efeitos = [(171, 0, 0, "UVPASSO", 0), (59, 5, 0, "", 0)]
+    assert a.comparar(efeitos, texto) == [] and len(a.comparar(efeitos[1:], texto)) == 1

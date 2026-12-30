@@ -4,8 +4,15 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Docs/SO-UMA-CLASSE.md
+- P339: saem 17 itens repetidos, entram 9 unicos que so estavam em bolsa; o conferidor barra os dois casos
+- Merge branch 'trab-tel-provas'
+- 2190: Canto de guerra do escaldo com os números do 3.5, e Ataque furtivo da 5a edição nos cinco ladrões (P341, P320, P324)
+- P304/P317: Passo Ligeiro 1/dia no lugar do passo permanente, que o motor não cumpre; poder de mago, de sacerdote ou de nível 0 passa a sair do botão de habilidades
+- Equipe_de_seis.py (P341): quem e obrigatório ou morto na equipe de 6 mais forte, em quatro cenarios
 - 2510: Pergaminho de Liberdade para qualquer classe (P320, P341); 2520: a fala que da registro no diario sai primeiro (P306)
 - Convidados: item dado ao setimo ou oitavo não sai em dobro, e o familiar recem-chamado não toma a vaga (parise-linux, 0417 e 0421)
+- P339: provar_compra --resto aceita loja com um único so ou nenhum (BG1 novo); a trava dos unicos so onde ha dois
 - Fala triada; auditoria final atualizada pelo programa
 - P301 e P305 em copia
 - Merge branch 'trab-venda'
@@ -155,7 +162,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P334, P335: furtividade pela metade fora da mata com terreno predileto, e Ilmater com voto de pobreza e Raio de Dor, na fonte do 2190; Frenesi sem gatilho no meio; 5 quedas fechadas
 - Nalia e Cernd pagam os 25.000 em partida, na leva 6 (provar_paga.py, 14 de 14)
 - Lei do equilíbrio anotada nos oito pedidos
-- Lei do equilíbrio (fala de 29/12 13h23): nada obrigatorio, original pode perder força, 5a edição e BG3 valem como fonte
+- Lei do equilíbrio (fala de 29/12 13h23): nada obrigatório, original pode perder força, 5a edição e BG3 valem como fonte
 - 2190: a Duplicata guarda a marca de dificuldade; 2250: texto 0 conta como sem nome; bateria chama o feiticos_iguais daqui
 - P336 a P340: magias, adivinhação, itens de uso, tudo a venda e item forte demais (fala de 29/12 13h17)
 - Furto em loja, compra, doação e seis pagas do 2220 provados em partida; o herói da prova vira ladrão, senão o botão FURTAR não existe

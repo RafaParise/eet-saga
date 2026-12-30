@@ -44,6 +44,11 @@ def test_botao_por_tipo_e_por_pagina_no_livro():
     assert "BOTAO" in p.julgar(jogo(1, 0, spl(1, 0, 2, b"a"), [DANO]), "x", set()) and "BOTAO" in p.julgar(jogo(1, 3, spl(1, 3, 0, b"a"), [DANO]), "x", set())
 
 
+def test_tipo_e_nivel_que_o_botao_nao_lanca():
+    assert [bool(p.nao_sai(*x)) for x in ((4, 1), (4, 0), (3, 1), (0, 1), (0, 0), (1, 0), (2, 8), (1, 3), (2, 7))] == [False, True, False, False, True, True, True, False, False]
+    assert "TIPO" in p.julgar(jogo(4, 0, spl(4, 0, 4, b"a"), [DANO]), "x", set())
+
+
 def test_alvo_icone_e_vazio():
     r = p.julgar(jogo(4, 1, spl(4, 1, 4, alvo=0), [ef(174)]), "x", set())
     assert set(r) == {"ALVO", "ICONE", "VAZIO"}
@@ -75,7 +80,7 @@ def test_conserto_instala_duas_vezes_igual_e_so_mexe_na_barra(tmp_path):
     for n, b in antes.items():
         (t / f"override/{n}.spl").write_bytes(b)
     S = {"nato": dict(tipo=4, nivel=1, ic="spwi304c"), "mago0": dict(tipo=1, nivel=0, ic="x"), "soicone": dict(tipo=1, nivel=3, ic="spwi304c"), "idwi899": dict(tipo=1, nivel=6, ic=""), "iwpr801": dict(tipo=2, nivel=8, ic="sppr801c"), "naoha": dict(tipo=4, nivel=1, ic="x")}
-    (t / "m/a.tph").write_text(p.consertos({"S": S}, {"nato": {"BOTAO": "", "ICONE": ""}, "mago0": {"BOTAO": ""}, "soicone": {"ICONE": ""}, "idwi899": {"ICONE": ""}, "iwpr801": {"BOTAO": "", "ICONE": ""}, "naoha": {"BOTAO": ""}}), encoding="utf-8")
+    (t / "m/a.tph").write_text(p.consertos({"S": S}, {"nato": {"BOTAO": "", "ICONE": ""}, "mago0": {"BOTAO": "", "TIPO": ""}, "soicone": {"ICONE": ""}, "idwi899": {"ICONE": ""}, "iwpr801": {"BOTAO": "", "ICONE": "", "TIPO": ""}, "naoha": {"BOTAO": ""}}), encoding="utf-8")
     (t / "m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nBEGIN ~a~\nINCLUDE ~m/a.tph~\n")
     (t / "WeiDU.log").touch()
     voltas = []
@@ -86,10 +91,16 @@ def test_conserto_instala_duas_vezes_igual_e_so_mexe_na_barra(tmp_path):
     assert voltas[0] == voltas[1]
     v = {n: [(a, i, z) for _, a, i, z in p.formas(b)] for n, b in voltas[0].items()}
     assert v == {"nato": [(4, "spwi304c", 1)] * 3, "mago0": [(4, "tem", 1)], "soicone": [(2, "spwi304c", 1)], "idwi899": [(2, "spwi819c", 1)], "iwpr801": [(4, "uvmp801c", 1)]}
+    cabeca = {n: struct.unpack_from("<H", b, 0x1C) + struct.unpack_from("<I", b, 0x34) for n, b in voltas[0].items()}
+    assert cabeca == {"nato": (4, 1), "mago0": (4, 1), "soicone": (1, 3), "idwi899": (1, 6), "iwpr801": (2, 8)}  # o que tem dono no livro nao muda
+    c = voltas[0]["uvpr801"] if "uvpr801" in voltas[0] else (t / "override/uvpr801.spl").read_bytes()
+    assert struct.unpack_from("<H", c, 0x1C) == (4,) and c[:0x1C] == voltas[0]["iwpr801"][:0x1C] and p.formas(c) == p.formas(voltas[0]["iwpr801"])
     for n in ("nato", "mago0", "soicone"):  # fora a posicao e o icone do botao, nem um byte
         a, b = bytearray(antes[n]), bytearray(voltas[0][n])
         for o, *_ in p.formas(antes[n]):
             a[o + 2:o + 12] = b[o + 2:o + 12] = b"\0" * 10
+        if n == "mago0":  # e, nele, o tipo e o nivel
+            a[0x1C], a[0x34] = 4, 1
         assert a == b
 
 
@@ -100,7 +111,7 @@ COPIA = p.Path.home() / "Jogos/_prova-poderes"
 def test_os_poderes_de_verdade_ficam_todos_com_botao_e_icone(tmp_path):
     from types import SimpleNamespace
     J, poderes, ruins, _ = p.medir(COPIA)
-    alvo = [n for n, z in ruins.items() if "BOTAO" in z or "ICONE" in z]
+    alvo = [n for n, z in ruins.items() if {"BOTAO", "ICONE", "TIPO"} & z.keys()]
     if not alvo:
         return  # copia ja com o conserto
     t = tmp_path
@@ -120,5 +131,9 @@ def test_os_poderes_de_verdade_ficam_todos_com_botao_e_icone(tmp_path):
     J["l"] = SimpleNamespace(ler=lambda n, e: (t / f"override/{n}.spl").read_bytes() if e == "spl" and n in alvo else ler(n, e))
     bams = set(J["bams"])  # com a lista das figuras: com o conjunto vazio, icone que nao existe passava por bom (30/12)
     assert bams
-    sobra = {n: z for n in alvo if (z := {k: v for k, v in p.julgar(J, n, bams).items() if k in ("BOTAO", "ICONE")})}
-    assert sobra == {}
+    for n in alvo:
+        b = ler(n, "spl") if n in p.COPIAS else J["l"].ler(n, "spl")
+        J["S"][n] |= {"tipo": struct.unpack_from("<H", b, 0x1C)[0], "nivel": struct.unpack_from("<I", b, 0x34)[0]}
+    assert all((t / f"override/{c}.spl").exists() for n, c in p.COPIAS.items() if "TIPO" in ruins.get(n, ()))
+    sobra = {n: z for n in alvo if (z := {k: v for k, v in p.julgar(J, n, bams).items() if k in ("BOTAO", "ICONE", "TIPO")})}
+    assert set(sobra) <= set(p.COPIAS) and all(set(z) == {"TIPO"} for z in sobra.values())

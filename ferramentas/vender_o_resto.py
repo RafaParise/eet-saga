@@ -32,6 +32,7 @@ CRIA = re.compile(rb'"([A-Za-z0-9_#\-!]{1,8})"')
 TIPO = {**dict.fromkeys(("amuleto", "anel", "bota", "cinto", "bracal", "capa"), "joia"), **dict.fromkeys(("armadura", "escudo", "elmo"), "armadura")}
 ESTOQUE = 5
 MUNICAO, TETO = ("flecha", "virote", "bala de funda", "dardo"), {"BG1": 1, "SoD": 2, "BG2": 3, "ToB": 4}  # P300: quem confere e o conferir_teto_arremesso.py (univo-core)
+MESMO_NOME = {"scrlsd"}  # tem o nome de outro item a venda e e outra coisa: Restauracao Maior, e nao Menor
 TEXTO = {"ohbptn11": 1634}  # item -> a descricao dele no setup.tra
 
 
@@ -171,6 +172,26 @@ def documento(venda, fora):
     return "\n".join(t) + "\n"
 
 
+def nome_de(l, i):
+    d = l.ler(i, "itm") or b""
+    return (l.txt(struct.unpack_from("<i", d, 0xC)[0]) or l.txt(struct.unpack_from("<i", d, 8)[0])).strip().lower() if d[:4] == b"ITM " else ""
+
+
+def conferir_repetidos(l, venda, fora):
+    """item da lista com o nome de outro que loja de verdade ja vende, e item que so se 'vende' dentro de bolsa (loja do tipo 5), sem estar na lista nem fora dela. Achado da telemetria, 30/12: dois iguais na mesma prateleira"""
+    nosso, na_loja, na_bolsa = {x["arquivo"] for x in venda}, set(), set()
+    for s in l.nomes("sto"):
+        d = l.ler(s, "sto")
+        if d[:8] == b"STORV1.0":
+            (na_bolsa if struct.unpack_from("<I", d, 8)[0] == 5 else na_loja).update(a.lower() for a, *_ in ler_sto(d)[2])
+    nomes = collections.defaultdict(set)
+    for i in na_loja - nosso:
+        nomes[nome_de(l, i)].add(i)
+    nomes.pop("", None)
+    ruim = [f"{i}: mesmo nome de {', '.join(sorted(nomes[nome_de(l, i)]))}, que ja se vende" for i in sorted(nosso - MESMO_NOME) if nome_de(l, i) in nomes]
+    return ruim + [f"{i}: so esta a venda dentro de bolsa" for i in sorted(na_bolsa - na_loja - nosso - set(fora)) if nome_de(l, i)]
+
+
 def conferir(l, venda, fora):
     ruim, lojas = [f"{x['arquivo']}: acha-se, e nao se sabe em que jogo; por em docs/venda-origem.json" for x in venda if x.get("onde") == ["?"]], {}
     trava = tratados((LIB / "vender_o_resto.baf").read_text(encoding="utf-8")) | tratados((LIB / "unicos.baf").read_text(encoding="utf-8")) | tratados((LIB / "unicos2.baf").read_text(encoding="utf-8"))
@@ -196,7 +217,7 @@ def conferir(l, venda, fora):
             ruim.append(f"{i}: sem nome ou sem descricao ({nome!r})")
         if x["classe"] != "COMUM" and i not in trava:
             ruim.append(f"{i}: unico sem trava")
-    return ruim
+    return ruim + conferir_repetidos(l, venda, fora)
 
 
 def main(argv=None):

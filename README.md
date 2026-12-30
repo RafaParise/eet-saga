@@ -16,8 +16,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 140 | 50,5% |
 | 🧪 Provado em cópia | 24 | 8,6% |
-| 🔨 Em andamento | 103 | 37,1% |
-| 📋 Na fila | 7 | 2,5% |
+| 🔨 Em andamento | 105 | 37,9% |
+| 📋 Na fila | 5 | 1,8% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -181,7 +181,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Tudo segue os livros** | Regras diferentes em cada jogo | Um livro de regras único para a saga, sem poder inventado e sem duas regras que se contradigam | em trabalho | P276 🔨 P325 🔨 |
 | **Classes e kits numa regra só** | | Cada poder que o livro dá e o jogo não dava, com a fonte de cada número em [FICHAS-CLASSES](docs/FICHAS-CLASSES.md); Baldur's Gate 3 e as edições novas também servem de fonte | 2190 2160 2260 | P319 🧪 P322 🔨 P323 🔨 P200 🔨 |
 | **Nenhuma escolha obrigatória** | Algumas classes, armas e magias valem muito mais que as outras | Qualquer classe, raça e equipe chega ao fim da saga | em trabalho | P304 🔨 P314 🔨 P320 🔨 P341 🔨 |
-| **Forte o bastante para jogar só** | | Monge, ladrão, mestre das feras e adivinhador até o fim da saga, com regra de livro | em trabalho | P324 📋 |
+| **Forte o bastante para jogar só** | | Monge, ladrão, mestre das feras e adivinhador até o fim da saga, com regra de livro | em trabalho | P324 🔨 |
 | **Perícias que fazem diferença** | Mover-se em Silêncio só completava o Esconder-se | Cada uma com efeito próprio, armadilhas procuradas de um jeito em cada classe e Punga durante o combate | 2150 2130 | P327 🔨 P328 🧪 P329 🧪 P330 🔨 |
 | **O ladrão deixa de ser obrigatório** | Quem acha a armadilha por magia não a desarma | Também tenta desarmar | 1800 | P275 🧪 |
 | **Patrulheiro na natureza** | | Metade da furtividade fora dela, como no livro, com compensação para não ficar atrás das outras classes | 2190 | P334 🔨 |
@@ -322,7 +322,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Carregamento sem cor estranha** | Telas de carregar com tons que destoam | Tudo na pedra da interface | 0 | P100 🧪 |
 | **Todas as opções à vista** | Opções escondidas em arquivo de configuração | Uma página no menu, com o que cada uma faz | 0 | P157 ✅ P159 ✅ |
 | **Editor de personagem sem estrago** | O EEKeeper pode corromper atributos, magias e estados | Edição conferida, dentro da saga | ferramenta | P47 ✅ P107 ✅ |
-| **Ninguém repete a mesma frase** | As falas saem por sorteio, e é preciso insistir | Cada conversa traz o que ainda não foi dito; quem não tem mais nada a contar avisa logo | na fila | P306 📋 P307 📋 |
+| **Ninguém repete a mesma frase** | As falas saem por sorteio, e é preciso insistir | Cada conversa traz o que ainda não foi dito; quem não tem mais nada a contar avisa logo | na fila | P306 🔨 P307 📋 |
 
 ## Som, vídeo, retratos e idioma
 
@@ -494,7 +494,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 203 componentes, um a um |
 
-Em números: 793 programas em Python e 3035 testes automáticos.
+Em números: 797 programas em Python e 3075 testes automáticos.
 
 ## Como o trabalho é conferido
 

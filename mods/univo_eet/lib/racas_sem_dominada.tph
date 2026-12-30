@@ -2,16 +2,48 @@
 // Confere: juiz_racas.py (0 dominada dentro da propria raca). Roda depois de quem cria as magias uvs_* e sr_*; rodar de novo nao soma.
 // pes-leves +1 Carisma: Player's Handbook (5a edicao), halfling, Lightfoot. fantasma +1 Sabedoria: Sword Coast Adventurer's Guide, Ghostwise.
 // meio-elfo da lua, Luzes Dancantes: Baldur's Gate 3, High Half-Elf, um truque da lista do mago (https://bg3.wiki/wiki/Half-Elf); aqui 1/dia, como no meio-drow.
-// meio-elfo do bosque, passo +1: Baldur's Gate 3, Wood Half-Elf, Fleet of Foot (1,5 m sobre 9 m = 1/6; no passo do jogo, que e 9 para gente [provavel], da 1,5, arredondado para baixo). O mesmo efeito 176 do barbaro,
-// que tem +2. Sem isso, com as Luzes Dancantes do da lua, o do bosque ficava dominado para quem nao e ladrao.
+// meio-elfo do bosque, Passo Ligeiro 1/dia por 1 turno: Baldur's Gate 3, Wood Half-Elf, Fleet of Foot (1,5 m sobre 9 m, o tempo todo). O passo permanente nao existe neste motor: 176 com +1 e 126 com 117%
+// nao mudam nada em jogo, e o 176 com +2, o do barbaro, dobra (medir_racas_em_jogo.py). Por isso o +2 que funciona, com prazo. Sem isso, com as Luzes Dancantes do da lua, o do bosque ficava dominado para quem nao e ladrao.
 // drow, experiencia a 80%: Complete Book of Elves, The Elf Subraces, "Additional Experience Cost: 20%". gnomo das profundezas, resistencia a magia de 20% mais 5% por nivel acima do 3o
 // (teto 50%, no nivel 9): Complete Book of Gnomes and Halflings, Svirfneblin (Deep Gnomes). As duas paginas lidas em discmaster.textfiles.com (ajuda do CD Core Rules 2.0 Expansion).
 // Textos: mudam aqui mesmo; o numero de cada fala sai da m_zzsubr.lua, porque muda de uma instalacao para outra.
 // O efeito entra na frente dos outros: no fantasma ha um 318 que corta, para quem nao e ladrao, tudo o que vem depois dele.
 // 1. as quatro dominadas
+CREATE SPL ~uvpasso~
+COPY_EXISTING ~uvpasso.spl~ ~override~
+  SAY NAME1 ~Passo Ligeiro~
+  SAY UNIDENTIFIED_DESC ~Passo Ligeiro
+
+Nível: 1
+Alcance: 0
+Duração: 1 turno
+Tempo de Lançamento: 1
+Área de Efeito: O personagem
+Jogada de Salvamento: Nenhuma
+
+O sangue dos elfos do bosque responde ao chamado do caminho. Durante 1 turno, o personagem anda com o dobro da rapidez de costume. O número de ataques e o tempo de lançamento não mudam.~
+  WRITE_SHORT 0x1c 4
+  WRITE_LONG 0x34 1
+  WRITE_ASCIIE 0x3a ~SPWI305C~ #8
+  INSERT_BYTES 0x72 0x28 // a forma unica: este WeiDU nao tem ADD_SPELL_HEADER
+  WRITE_LONG 0x64 0x72
+  WRITE_SHORT 0x68 1
+  WRITE_LONG 0x6a 0x9a
+  WRITE_BYTE 0x72 1
+  WRITE_SHORT 0x74 4 // botao de habilidades especiais
+  WRITE_ASCIIE 0x76 ~SPWI305B~ #8
+  WRITE_BYTE 0x7e 5 // em si mesmo
+  WRITE_SHORT 0x80 1
+  WRITE_SHORT 0x82 1
+  WRITE_SHORT 0x84 1
+  WRITE_SHORT 0x98 1
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 STR_VAR resource = ~UVPASSO~ END
+  LPF ADD_SPELL_EFFECT INT_VAR opcode = 176 target = 1 parameter1 = 2 timing = 0 duration = 60 insert_point = 1 END
 ACTION_FOR_EACH m IN uvs_leve sr_hlgho uvs_mlua uvs_mbos BEGIN
   COPY_EXISTING ~%m%.spl~ ~override~
-    SET op = ~%m%~ STRING_EQUAL ~uvs_leve~ ? 6 : ~%m%~ STRING_EQUAL ~sr_hlgho~ ? 49 : ~%m%~ STRING_EQUAL ~uvs_mbos~ ? 176 : 171
+    SET op = ~%m%~ STRING_EQUAL ~uvs_leve~ ? 6 : ~%m%~ STRING_EQUAL ~sr_hlgho~ ? 49 : 171
+    SPRINT poder ~%m%~
+    PATCH_IF ~%m%~ STRING_EQUAL ~uvs_mbos~ BEGIN SPRINT poder ~uvpasso~ END ELSE BEGIN SPRINT poder ~uvdluz~ END
     SET ja = 0
     READ_LONG 0x64 ab
     READ_LONG 0x6a fx
@@ -20,14 +52,14 @@ ACTION_FOR_EACH m IN uvs_leve sr_hlgho uvs_mlua uvs_mbos BEGIN
       READ_SHORT (fx + i * 0x30) x
       PATCH_IF x = op BEGIN
         READ_ASCII (fx + i * 0x30 + 0x14) r (8) NULL
-        PATCH_IF op != 171 OR ~%r%~ STRING_EQUAL_CASE ~uvdluz~ BEGIN SET ja = 1 END
+        PATCH_IF op != 171 OR ~%r%~ STRING_EQUAL_CASE ~%poder%~ BEGIN SET ja = 1 END
       END
     END
     PATCH_IF ja = 0 BEGIN
       PATCH_IF op = 171 BEGIN
-        LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 target = 2 power = 1 timing = 9 insert_point = 0 STR_VAR resource = ~uvdluz~ END
+        LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 target = 2 power = 1 timing = 9 insert_point = 0 STR_VAR resource = EVAL ~%poder%~ END
       END ELSE BEGIN
-        LPF ADD_SPELL_EFFECT INT_VAR opcode = op target = 2 power = 1 parameter1 = 1 timing = (op = 176 ? 9 : 1) insert_point = 0 END
+        LPF ADD_SPELL_EFFECT INT_VAR opcode = op target = 2 power = 1 parameter1 = 1 timing = 1 insert_point = 0 END
       END
     END
   BUT_ONLY
@@ -151,7 +183,7 @@ Desvantagens:
  nenhuma~ END
 LAF uv_racas_troca INT_VAR numero = 19 STR_VAR de = ~Vantagens:
  +5 Mover-se~ para = ~Vantagens:
- Passo mais rápido: +1
+ Passo Ligeiro 1/dia
  +5 Mover-se~ END
 LAF uv_racas_troca INT_VAR numero = 8 STR_VAR de = ~Vantagens:
  +5 Achar~ para = ~Vantagens:

@@ -1,5 +1,5 @@
 // poderes_atribuiveis.tph - P317: poder que so o roteiro conseguia lancar passa a ter botao e icone para a pessoa que o ganhar. GERADO por poderes_atribuiveis.py; nao editar a mao
-// Fonte: IESDP, spl_v1, Extended Header 0x02 (posicao na barra) e 0x04 (icone). O roteiro nao olha estes campos: para a criatura, nada muda. "nome 0" = so falta o icone
+// Fonte: IESDP, spl_v1, Extended Header 0x02 (posicao na barra) e 0x04 (icone). O roteiro nao olha estes campos: para a criatura, nada muda. "nome 0" = so falta o icone. Os que tem nome escrito la embaixo citavam figura que nao existe no jogo
 ACTION_FOR_EACH uv_l IN
   ~abzaway 4~
   ~balth01 4~
@@ -245,12 +245,96 @@ BEGIN
       READ_LONG 0x64 uv_o
       READ_SHORT 0x68 uv_q
       READ_ASCII 0x3a uv_i
-      PATCH_IF ~%uv_i%~ STRING_EQUAL ~~ AND ~%uv_n%~ STRING_EQUAL_CASE ~idwi899~ BEGIN SPRINT uv_i ~spwi819c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 END
+      SET uv_t = 0
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~idwi899~ BEGIN SPRINT uv_i ~spwi819c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwin231~ BEGIN SPRINT uv_i ~spcl423c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwin277~ BEGIN SPRINT uv_i ~sppr510c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwin278~ BEGIN SPRINT uv_i ~sppr414c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwin967~ BEGIN SPRINT uv_i ~uvmw122c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwwi122~ BEGIN SPRINT uv_i ~uvmw122c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwpr117~ BEGIN SPRINT uv_i ~uvmp117c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwpr219~ BEGIN SPRINT uv_i ~spwi801c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwpr222~ BEGIN SPRINT uv_i ~uvmp222c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwpr801~ BEGIN SPRINT uv_i ~uvmp801c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwwi227~ BEGIN SPRINT uv_i ~uvmw227c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
+      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~iwwi422~ BEGIN SPRINT uv_i ~spwi429c~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END
       FOR (uv_k = 0; uv_k < uv_q; ++uv_k) BEGIN
         PATCH_IF uv_p > 0 BEGIN WRITE_SHORT (uv_o + 40 * uv_k + 2) uv_p END
         READ_BYTE (uv_o + 40 * uv_k + 4) uv_c
-        PATCH_IF uv_c = 0 AND NOT ~%uv_i%~ STRING_EQUAL ~~ BEGIN WRITE_ASCIIE (uv_o + 40 * uv_k + 4) ~%uv_i%~ #8 END
+        PATCH_IF (uv_c = 0 OR uv_t) AND NOT ~%uv_i%~ STRING_EQUAL ~~ BEGIN WRITE_ASCIIE (uv_o + 40 * uv_k + 4) ~%uv_i%~ #8 END
       END
     BUT_ONLY
+  END
+END
+// do botao de habilidades so sai feitico que nao e de mago nem de sacerdote, de nivel 1 para cima (medido em partida, 30/12). O nivel que globo e imunidade olham e o de cada efeito, e esse nao muda
+ACTION_FOR_EACH uv_n IN
+  ~abzaway~
+  ~bddragg2~
+  ~bgdgbrht~
+  ~bgwi927~
+  ~bgwi930~
+  ~dw#airbu~
+  ~dw#chrsl~
+  ~dw#imsta~
+  ~ibodhi2~
+  ~melis03~
+  ~spin107~
+  ~spin547~
+  ~spin559~
+  ~spin643~
+  ~spin678~
+  ~spin695~
+  ~spin746~
+  ~spin803~
+  ~spin806~
+  ~spin809~
+  ~spin811~
+  ~spin812~
+  ~spin814~
+  ~spin815~
+  ~spin816~
+  ~spin854~
+  ~spin873~
+  ~spin879~
+  ~spin880~
+  ~spin895~
+  ~spin904~
+  ~spin919~
+  ~spin957~
+  ~spwi005~
+  ~spwi010~
+  ~spwi011~
+  ~spwi012~
+  ~spwi013~
+  ~spwi023~
+  ~spwi928~
+  ~spwi929~
+  ~spwi930~
+  ~spwi932~
+BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_n%.spl~ BEGIN
+    COPY_EXISTING ~%uv_n%.spl~ ~override~
+      READ_SHORT 0x1c uv_t
+      READ_LONG 0x34 uv_v
+      PATCH_IF uv_t = 1 OR uv_t = 2 BEGIN WRITE_SHORT 0x1c 4 END
+      PATCH_IF uv_v < 1 BEGIN WRITE_LONG 0x34 1 END
+    BUT_ONLY
+  END
+END
+// o dono pergunta se ainda tem o original no livro: o original fica, e a pessoa ganha a copia nata
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_copias BEGIN
+  ~iwpr801~ => ~uvpr801~
+END
+ACTION_PHP_EACH uv_copias AS uv_n => uv_c BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_n%.spl~ BEGIN
+    COPY_EXISTING ~%uv_n%.spl~ ~override/%uv_c%.spl~
+      WRITE_SHORT 0x1c 4
+      READ_LONG 0x34 uv_v
+      PATCH_IF uv_v < 1 BEGIN WRITE_LONG 0x34 1 END
+      READ_LONG 0x6a uv_o
+      FOR (uv_k = uv_o; uv_k + 47 < SOURCE_SIZE; uv_k += 48) BEGIN
+        READ_ASCII (uv_k + 20) uv_r (8) NULL
+        PATCH_IF ~%uv_r%~ STRING_EQUAL_CASE ~%uv_n%~ BEGIN WRITE_ASCIIE (uv_k + 20) ~%uv_c%~ #8 END
+      END
   END
 END

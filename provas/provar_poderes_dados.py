@@ -5,7 +5,7 @@ O heroi da base entra com os poderes na ficha (o mesmo registro que o EEKeeper e
 Todos os da lista tinham defeito de botao ou de icone; o poderes_atribuiveis.tph entra so durante a prova. Com --sem-conserto o jogo fica como estava: a prova tem de sair 1.
 Quem julga e o save tirado depois de cada um: o efeito do poder na ficha de quem devia, ou a vida que o alvo perdeu. No fim o save e reaberto e salvo outra vez,
 e os poderes tem de estar na ficha dos dois. Cada um tem dois usos: o botao nao muda de lugar.
-Uso: python3 provar_poderes_dados.py COPIA DESTINO [--sem-conserto] [--so-comparar]    (~4 min)    fotos em DESTINO/dados/m*.png
+Uso: python3 provar_poderes_dados.py COPIA DESTINO [--sem-conserto] [--so-comparar] [--gemeos] [--so A,B]    (~3 min; --gemeos, 1 min e meio)    fotos em DESTINO/dados/m*.png
 Saida 0 = certo; 1 = diferenca; 2 = falta prova
 """
 import struct
@@ -20,18 +20,25 @@ import provar_poderes_lancados as t
 
 HEROI, ALVO = "heroi", "uvalvop"
 #        poder: (familia, quem mostra, efeito que tem de estar na ficha; 12 = perdeu vida)
-PODERES = {"IWPR801": ("sacerdote (Icewind Dale)", HEROI, 325), "BGWI927": ("mago (Black Pits)", HEROI, 20), "IBODHI4": ("chefe (Bodhi)", ALVO, 12), "DRGRBRHT": ("monstro (dragao verde)", ALVO, 12),
+PODERES = {"UVPR801": ("sacerdote (Icewind Dale), a copia da IWPR801", HEROI, 232), "BGWI927": ("mago (Black Pits)", HEROI, 20), "IBODHI4": ("chefe (Bodhi)", ALVO, 12), "DRGRBRHT": ("monstro (dragao verde)", ALVO, 12),
            "IWWI089": ("criatura do fogo (Icewind Dale)", ALVO, 12), "IWIN281": ("nato (Icewind Dale)", ALVO, 157), "BGWI930": ("mago, com alvo (Black Pits)", ALVO, 5)}
-CONTROLE = {"SPPR111": ("controle: sacerdote de nivel 1, que nunca teve defeito", HEROI, None)}  # None = qualquer efeito do feitico na ficha
+CONTROLE = {"SPIN118": ("controle: Invisibilidade, nato que nunca teve defeito", HEROI, 20)}  # ate 30/12 era o SPPR111, de sacerdote: o botao de habilidades nem o mostra. Efeito None = qualquer um do feitico
 TODOS = {**PODERES, **CONTROLE}
+# feitos so para a prova, com todas as formas no botao de habilidades: (copia de, tipo, nivel)
+FEITOS = {"UVGAF20": ("SPPR111", 2, 1), "UVGAF41": ("SPPR111", 4, 1), "UVGAF40": ("SPPR111", 4, 0), "UVGAF31": ("SPPR111", 3, 1), "UVGAF01": ("SPPR111", 0, 1), "UVGFE41": ("BGWI927", 4, 1),
+          "UVGEP41": ("BGWI930", 4, 1), "UVGAS48": ("IWPR801", 4, 8)}
+GEMEOS = {"UVGAF40": ("nato de nivel 0", HEROI, None), "UVGAF31": ("tipo 3, nivel 1", HEROI, None), "UVGAF01": ("tipo 0, nivel 1", HEROI, None), "UVGFE41": ("Forma Eterea, nato de nivel 1", HEROI, 20),
+          "UVGEP41": ("Encantar Pessoa, nato de nivel 1", ALVO, 5), "UVGAS48": ("Aura Sagrada, nato de nivel 8", HEROI, 325), "UVPASSO": ("Passo Ligeiro do meio-elfo do bosque", HEROI, 176)}
+SO_INIMIGO = {"IBODHI4", "DRGRBRHT"}  # o texto diz que so atinge inimigo: o alvo, neutro, vira inimigo na hora da mira e volta ao lugar depois (30/12: contra o neutro o uso saia e o dano nao)
 USOS = 2  # com sobra, o botao nao some depois de usado, e cada poder fica sempre no mesmo lugar da barra
+LANCA = 9000  # ms do clique ao save: o mais lento desta lista leva 4,2 s, e o projetil anda
 CENTRO = (638, 360)  # o pe da criatura quando a camera vai a ela, na tela de 1280 x 720: poder que exige criatura nao aceita o clique no peito (30/12)
 
 
 def consertados(copia, pasta):
     """{arquivo relativo: bytes} dos poderes desta prova depois do poderes_atribuiveis.tph, com o WeiDU de verdade"""
     jogo, _, ruins, _ = pa.medir(copia)
-    ruins = {n: z for n, z in ruins.items() if n.upper() in PODERES}
+    ruins = {n: z for n, z in ruins.items() if {n.upper(), pa.COPIAS.get(n, "").upper()} & PODERES.keys()}
     raiz = Path(pasta)
     for d in ("override", "lang/pt_BR", "m"):
         (raiz / d).mkdir(parents=True)
@@ -47,7 +54,18 @@ def consertados(copia, pasta):
                        errors="replace", stdin=subprocess.DEVNULL, timeout=90)
     if r.returncode or "ERROR" in r.stdout:
         raise RuntimeError(r.stdout[-2000:])
-    return {f"override/{n}.spl": (raiz / f"override/{n}.spl").read_bytes() for n in ruins}
+    return {f"override/{n}.spl": (raiz / f"override/{n}.spl").read_bytes() for n in [*ruins, *(pa.COPIAS[n] for n in ruins if n in pa.COPIAS)]}
+
+
+def gemeo(spl, tipo=4, nivel=1):
+    """o mesmo feitico com o tipo (1 mago, 2 sacerdote, 4 nato) e o nivel trocados e todas as formas no botao de habilidades: se so o gemeo lanca, o que prende e o tipo"""
+    b = bytearray(spl)
+    struct.pack_into("<H", b, 0x1C, tipo)
+    struct.pack_into("<I", b, 0x34, nivel)
+    o, n = struct.unpack_from("<IH", b, 0x64)
+    for k in range(n):
+        struct.pack_into("<H", b, o + 40 * k + 2, 4)
+    return bytes(b)
 
 
 def com_poderes(cre, poderes):
@@ -92,9 +110,11 @@ def fases(E, onde):
     x, y = onde
     out = [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)')),
            (300, E(f'ActionOverride(Player1,CreateCreature("{ALVO}",[{x}.{y}],0))') + " " + E(f"ActionOverride(Player1,JumpToPoint([{x - 110}.{y + 20}]))")), (2500, E("SaveGame(1)")), (1500, "uvLog('salvo0.')")]
-    for k in range(1, len(TODOS) + 1):
-        out += [(1000, E(f"MoveViewPoint([{x}.{y}],INSTANT)")), (1000, f"buttonArray:OnLButtonPressed({md.ESPECIAIS})"), (900, f"uvLog('barra{k}.')"),
-                (2200, f"buttonArray:OnLButtonPressed({k - 1})"), (700, f"uvLog('mira{k}.')"), (12000, E("SaveGame(1)")), (1500, f"uvLog('salvo{k}.')")]
+    for k, poder in enumerate(TODOS, 1):  # cada par e (quanto ESPERAR DEPOIS, o que fazer): em 30/12 o save saia 0,7 s depois do clique, antes do efeito, e tudo reprovava
+        out += [(800, E(f"MoveViewPoint([{x}.{y}],INSTANT)")), (900, f"buttonArray:OnLButtonPressed({md.ESPECIAIS})"), (1200, f"uvLog('barra{k}.')"),
+                (700, f"buttonArray:OnLButtonPressed({k - 1})"), (LANCA, f"uvLog('mira{k}.')" + (" " + E(f'ActionOverride("{ALVO}",ChangeEnemyAlly(Myself,255))') if poder in SO_INIMIGO else "")), (1500, E("SaveGame(1)")), (400, f"uvLog('salvo{k}.')")]
+        if poder in SO_INIMIGO:
+            out += [(300, E(f'ActionOverride("{ALVO}",ChangeEnemyAlly(Myself,128))')), (300, E(f'ActionOverride("{ALVO}",ClearActions(Myself))')), (900, E(f'ActionOverride("{ALVO}",JumpToPoint([{x}.{y}]))'))]
     return out + [(800, "uvLog('fim')")]
 
 
@@ -121,6 +141,12 @@ def julgar(poder, antes, depois):
     return None if any((op is None or e[0] == op) and e[4] == poder for e in marcas(depois[quem])) else f"o efeito {op} de {poder} nao esta na ficha de {quem}"
 
 
+def usos(f, poder):
+    """quantas vezes o poder ainda esta pronto"""
+    o, n = struct.unpack_from("<2I", f, 0x2B0)
+    return sum(f[z + 8] & 1 for z in range(o, o + 12 * n, 12) if md.txt(f[z:z + 8]).upper() == poder)
+
+
 def marcas(f):
     """[(op, p1, p2, prazo, feitico de onde veio)]"""
     o, n = struct.unpack_from("<II", f, 0x2C4)
@@ -133,6 +159,15 @@ def main():
     import provar_resistencias as q
     if not copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
+    if "--gemeos" in sys.argv:  # so a pergunta do tipo: cada um de mago ou sacerdote ao lado do gemeo nato
+        TODOS.clear()
+        TODOS.update(GEMEOS)
+    if "--so" in sys.argv:
+        quais = set(sys.argv[sys.argv.index("--so") + 1].upper().split(","))
+        for n in [n for n in TODOS if n not in quais]:
+            del TODOS[n]
+        if len(TODOS) != len(quais):
+            sys.exit("--so: ha nome que nao esta na lista")
     if "--so-comparar" not in sys.argv:
         destino.mkdir(parents=True, exist_ok=True)
         for x in ("dados", "volta", "base", "base2"):
@@ -141,6 +176,12 @@ def main():
             postos = {} if "--sem-conserto" in sys.argv else {copia / n: b for n, b in consertados(copia, z + "/j").items()}
         # neutro, 900 de vida, nao passa em salvaguarda
         postos[copia / f"override/{ALVO}.cre"] = q.bicho(q.mm.alvo(q.mm.gm.Leitor(copia), "a"), ALVO, ficha={0x271: 1, 0x272: 1, **{0x54 + i: 30 for i in range(5)}, 0x24: 0x84, 0x25: 3, 0x26: 0x84, 0x27: 3})
+        for n, (de, tipo, nivel) in FEITOS.items():
+            postos[copia / f"override/{n}.spl"] = gemeo(q.mm.gm.Leitor(copia).ler(de.lower(), "spl"), tipo, nivel)
+        if "UVPASSO" in TODOS:
+            import provar_racas_consertadas as pr
+            with tempfile.TemporaryDirectory(prefix="racas-", dir=Path.home() / ".cache") as z:
+                postos |= {copia / n: b for n, b in pr.instalar(copia, z + "/j")[0].items()}
         t.por_base(d, destino / "base")
         gam = d.v.gam_de(destino / "base")
         gam.write_bytes(dar_ao_heroi(gam.read_bytes(), TODOS))
@@ -161,6 +202,8 @@ def main():
     ruim = 0
     for k, (p, (familia, *_)) in enumerate(TODOS.items(), 1):
         erro = julgar(p, fichas[k - 1], fichas[k])
+        if erro:
+            erro += "; o uso foi gasto" if usos(fichas[k][HEROI], p) < usos(fichas[k - 1][HEROI], p) else "; o uso NAO foi gasto: o jogo nem comecou a lancar"
         ruim |= bool(erro)
         print(f"{'ERRO' if erro else 'ok':5} {familia}: {p}" + (f": {erro}" if erro else ""))
     reaberto = salvos(d, destino / "volta/s0", 2)

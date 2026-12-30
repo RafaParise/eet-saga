@@ -28,7 +28,7 @@ def test_julgar():
     assert d.julgar("IBODHI4", cheio, {**cheio, d.ALVO: ficha(890)}) is None and d.julgar("IBODHI4", cheio, cheio)
     assert d.julgar("BGWI930", cheio, {**cheio, d.ALVO: ficha(900, (5, "BGWI930"))}) is None
     assert d.julgar("BGWI930", cheio, {**cheio, d.ALVO: ficha(900, (5, "SPWI104"))}) and d.julgar("BGWI930", cheio, {**cheio, d.HEROI: ficha(400, (5, "BGWI930"))})
-    assert d.julgar("IWPR801", {}, cheio)
+    assert d.julgar("UVPR801", {}, cheio)
 
 
 def test_cada_poder_tem_passo_e_fase():
@@ -67,5 +67,15 @@ def test_ficha_sem_a_linha_dos_natos_ganha_uma():
 def test_todos_os_da_prova_tinham_defeito():
     with tempfile.TemporaryDirectory(prefix="poderes-", dir=Path.home() / ".cache") as z:
         n = d.consertados(COPIA, z + "/j")
-    assert {x.split("/")[1][:-4].upper() for x in n} == set(d.PODERES)
+    assert {x.split("/")[1][:-4].upper() for x in n} == {*d.PODERES, "IWPR801"}
+    assert all(struct.unpack_from("<H", b, 0x1C)[0] not in (1, 2) and struct.unpack_from("<I", b, 0x34)[0] > 0 for x, b in n.items() if "iwpr801" not in x)
     assert all(struct.unpack_from("<H", b, struct.unpack_from("<I", b, 0x64)[0] + 2)[0] == 4 for b in n.values())
+
+
+def test_quem_so_atinge_inimigo_tem_inimigo():
+    f = [x for _, x in d.fases(lambda a: a, (0, 0))]
+    assert d.SO_INIMIGO <= set(d.PODERES)
+    for p in d.SO_INIMIGO:
+        k = list(d.TODOS).index(p) + 1
+        i = next(n for n, x in enumerate(f) if f"mira{k}." in x)
+        assert "255" in f[i] and "128" not in f[i] and "128" in " ".join(f[i + 1:i + 5])

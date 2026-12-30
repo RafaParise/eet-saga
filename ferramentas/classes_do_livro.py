@@ -39,6 +39,7 @@ AREAS = {"UVMA30": ("invis10", {0x200: 0xC0, 0x204: 510, 0x206: 510, 0x21A: 0}),
          "UVMICON": ("abreath", {0x200: 0x840, 0x204: 1020, 0x206: 1020, 0x224: 30})}
 ESTADOS = {n: f"UV_DRAGAO_{x}" for n, x in enumerate(("ACIDO_LINHA", "RAIO_LINHA", "ACIDO_CONE", "FOGO_CONE", "FRIO_CONE", "FOGO_LINHA"), 211)}  # splstate livres no jogo: a cor do discipulo de dragao
 KIT_DESVAIRADO = 0x80000000 - (1 << 32)  # como o motor guarda: com sinal
+ESTADOS.update({234: "UV_FURTIVO"})
 ESTADOS.update({218: "UV_FRACO1", 219: "UV_FRACO2", 220: "UV_FRACO3", 221: "UV_FRACO4"})
 ESTADOS.update({222: "UV_ESCULPE_DADO", 223: "UV_ESCULPE_TEMPO", 224: "UV_ANIMAL_FORTE", 225: "UV_TOTEM_URSO", 226: "UV_TOTEM_LOBO", 227: "UV_TOTEM_LEAO", 228: "UV_TOTEM_COBRA", 229: "UV_MESTRE_CACA", 230: "UV_FERA"})
 ESTADOS.update({231: "UV_TERRENO_CIDADE", 232: "UV_TERRENO_SUBTERRANEO", 233: "UV_TERRENO_MATA"})
@@ -701,6 +702,8 @@ def tph(m, l, pasta):
         out.append(f"COPY ~{pasta}/{n}~ ~override~" + (f"\n  SAY NAME1 ~{nome}~" + ("\n  SAY NAME2" if n.endswith("cre") else "\n  SAY NAME2") + f" ~{nome}~" if nome else ""))
     out += [f"COPY ~{pasta}/{x}.txt~ ~override~" for x in ("uvavista", "uvpoder")]
     out += [f"COPY_EXISTING ~{musica}.spl~ ~override~\n  LPF ADD_SPELL_EFFECT INT_VAR opcode = 326 target = 2 parameter1 = 0 parameter2 = {quem} timing = 1 resist_dispel = 2 probability1 = 100 STR_VAR resource = EVAL ~{eu.upper()}~ END" for musica, eu, quem in m.cantos]
+    # os numeros que a cancao do jogo dava saem dela, e as linhas da descricao que os diziam tambem: quem os da e diz e o canto
+    out += [f"COPY_EXISTING ~{musica.lower()}.spl~ ~override~\n" + "\n".join(f"  LPF DELETE_EFFECT INT_VAR silent = 1 match_opcode = {op} END" for op in ops) for musica, ops in pl.NUMEROS_DA_CANCAO.items()]
     out.append(f"""ACTION_FOR_EACH uv_s IN ~baldur~ ~baldur25~ ~bdbaldur~ BEGIN
   ACTION_IF FILE_EXISTS_IN_GAME ~%uv_s%.bcs~ BEGIN EXTEND_TOP ~%uv_s%.bcs~ ~{pasta}/recrutas.baf~ END
 END""")
@@ -715,6 +718,7 @@ END""")
         for i, li in enumerate(linhas):
             x += f"\n  COUNT_2DA_ROWS uv_col uv_lin\n  INSERT_2DA_ROW uv_lin uv_col ~UVLIVRO{i} " + " ".join(li.get(n, "****") for n in range(1, cols)) + "~"
         out.append(x)
+        velho = "OUTER_PATCH_SAVE uv_antes ~%uv_antes%~ BEGIN REPLACE_TEXTUALLY ~{}~ ~{}~ END\n".format(*pl.SAI_DO_TEXTO[kit]) if kit in pl.SAI_DO_TEXTO else ""
         out.append(f"""ACTION_GET_STRREF {ref} uv_antes
 OUTER_PATCH ~%uv_antes%~ BEGIN
   uv_p = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~{TITULO}~)
@@ -725,7 +729,7 @@ OUTER_PATCH ~%uv_antes%~ BEGIN
   WHILE uv_p > 0 AND (BYTE_AT (uv_p - 1) = 10 OR BYTE_AT (uv_p - 1) = 13 OR BYTE_AT (uv_p - 1) = 32) BEGIN uv_p -= 1 END
   READ_ASCII 0 uv_antes (uv_p)
 END
-STRING_SET_EVALUATE {ref} ~%uv_antes%
+{velho}STRING_SET_EVALUATE {ref} ~%uv_antes%
 
 {texto(f, kit)}~""")
     return "\n\n".join(out) + "\n"
@@ -824,6 +828,8 @@ def conferir(l):
         ruim += [f"{kit}: {p.troca[0]} continua na tabela" for p in pl.PODERES if p.kit == kit and p.troca and p.jeito != "canto" and f"_{p.troca[0].upper()}" in tab]
         if texto(f, kit) not in l.txt(t[kit][1]):
             ruim.append(f"{kit}: a descricao nao tem os poderes dos livros")
+        if kit in pl.SAI_DO_TEXTO and re.search(pl.SAI_DO_TEXTO[kit][0], l.txt(t[kit][1])):
+            ruim.append(f"{kit}: a descricao ainda diz os numeros velhos")
     postos = {eu.encode() for _, eu, _ in m.cantos}
 
     def limpos(b):
@@ -835,6 +841,7 @@ def conferir(l):
         if len(no) < 0x72 or limpos(no) != limpos(b):
             ruim.append(f"{n}.spl: falta ou e outro")
     ruim += [f"{musica}: a magia nao leva {eu}" for musica, eu, _ in m.cantos if not all(any(e[20:28].split(b"\0")[0].lower() == eu.encode() for e in h) for h in por_cabeca(l.ler(musica, "spl")))]
+    ruim += [f"{musica}: ainda da os numeros do jogo ({op})" for musica, ops in pl.NUMEROS_DA_CANCAO.items() for h in por_cabeca(l.ler(musica.lower(), "spl")) for op in ops if any(e[:2] == op.to_bytes(2, "little") for e in h)]
     for arq, certo in (("uvavista.txt", quem_a_vista(l)), ("uvpoder.txt", quem_na_biblioteca(m))):
         v = l.over.get(arq)
         if not v or v.read_text(encoding="ascii") != certo:

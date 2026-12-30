@@ -43,10 +43,11 @@ def test_o_conserto_deixa_zero_dominada_e_nao_soma_na_segunda_vez(monkeypatch):
     assert voltas[0] == voltas[1]
     import auditar_subracas as aud
     mudou = {n.removeprefix("override/") for n in voltas[0]}
-    assert mudou <= {"uvs_leve.spl", "sr_hlgho.spl", "uvs_mlua.spl", "uvs_mbos.spl", "sr_drow.spl", "sr_svirf.spl", "uvsvrm.spl", "uvsvrm.eff", "splprot.2da", pr.FALAS} | {f"uvsvr{n}.spl" for n in range(3, 9)}
+    assert mudou <= {"uvs_leve.spl", "sr_hlgho.spl", "uvs_mlua.spl", "uvs_mbos.spl", "sr_drow.spl", "sr_svirf.spl", "uvsvrm.spl", "uvsvrm.eff", "uvpasso.spl", "splprot.2da", pr.FALAS} | {f"uvsvr{n}.spl" for n in range(3, 9)}
     magias = {n.removeprefix("override/").removesuffix(".spl"): b for n, b in voltas[0].items() if n.endswith(".spl")}
     ef = {n: [e[:4] for e in aud.efeitos(b)] for n, b in magias.items()}
-    assert ef["uvs_leve"][0] == (6, 1, 0, "") and ef["sr_hlgho"][0] == (49, 1, 0, "") and ef["uvs_mlua"][0] == (171, 0, 0, "UVDLUZ") and ef["uvs_mbos"][0] == (126, 117, 5, "")
+    assert ef["uvs_leve"][0] == (6, 1, 0, "") and ef["sr_hlgho"][0] == (49, 1, 0, "") and ef["uvs_mlua"][0] == (171, 0, 0, "UVDLUZ") and ef["uvs_mbos"][0] == (171, 0, 0, "UVPASSO")
+    assert ef["uvpasso"] == [(321, 0, 0, "UVPASSO"), (176, 2, 0, "")]
     assert len(ef["sr_hlgho"]) == 5 and len(ef["uvs_leve"]) == len(ef["uvs_mlua"]) == 2
     assert [e[1] for e in ef["sr_drow"] if e[0] == 104] == [80]
     assert [e[1] for e in ef["sr_svirf"] if e[0] == 166] == [20] and ef["sr_svirf"].count((272, 6, 3, "UVSVRM")) == 1
@@ -59,7 +60,7 @@ def test_o_conserto_deixa_zero_dominada_e_nao_soma_na_segunda_vez(monkeypatch):
     assert voltas[0]["override/uvsvrm.eff"][0x30:0x38] == b"UVSVRM\0\0"
     novas = pr.falas(voltas[0][pr.FALAS], 301909, 301913, 301915, 306255, 306250, 306256, 301053, 301066, 301072, 301055, 301067, 301073)
     assert "sem outras" not in novas[0] + novas[1] and novas[6:] == ["HALFLING CORAÇÃO-FORTE", *["Halfling Coração-Forte"] * 2, "HALFLING FANTASMA", *["Halfling Fantasma"] * 2]
-    for texto, trecho in zip(novas, ("+1 Carisma", "Luzes Dançantes 1/dia", "Passo 17% mais rápido", "+1 Sabedoria", "80% da experiência", "20% Resistência à Magia, mais 5% por nível acima do 3º, até 50%")):
+    for texto, trecho in zip(novas, ("+1 Carisma", "Luzes Dançantes 1/dia", "Passo Ligeiro 1/dia", "+1 Sabedoria", "80% da experiência", "20% Resistência à Magia, mais 5% por nível acima do 3º, até 50%")):
         assert texto.count(trecho) == 1, texto
     import medir_classes as mc
     Medidor = mc.Medidor
@@ -78,8 +79,7 @@ def test_o_conserto_deixa_zero_dominada_e_nao_soma_na_segunda_vez(monkeypatch):
 def test_a_prova_em_partida_reprova_quem_nao_ganhou():
     f = lambda **k: {"atributos": (9, 0, 9, 9, 9, 9, 9), "efeitos": {}} | k  # noqa: E731
     assert pr.julgar("pes-leves", "Destreza: 12|Carisma: 8|", f()) == [] == pr.julgar("fantasma", "Sabedoria: 8|", f())
-    assert pr.julgar("pes-leves", "Carisma: 9|", f()) and pr.julgar("fantasma", "", f()) and pr.julgar("meio-elfo-do-bosque", "", f())
-    assert pr.julgar("meio-elfo-do-bosque", "", f(efeitos={(126, 117, "UVS_MBOS"): 1})) == []
+    assert pr.julgar("pes-leves", "Carisma: 9|", f()) and pr.julgar("fantasma", "", f())
     assert pr.julgar("drow", "", f(efeitos={(104, 80, ""): 1})) == [] and pr.julgar("drow", "", f(efeitos={(104, 90, ""): 1}))
     assert pr.julgar("gnomo-das-profundezas", "", f(efeitos={(166, 20, ""): 1}, passageiros={})) == []
     assert pr.julgar("gnomo-das-profundezas", "", f(efeitos={(166, 20, ""): 1}, passageiros={(166, 5, "UVSVR3"): 1}))

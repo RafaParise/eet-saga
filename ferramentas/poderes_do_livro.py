@@ -608,7 +608,18 @@ TIRA = [[ef(44, -1, 0, 5 * RODADA), ef(328, 0, s, 5 * RODADA, esp=1)] for s in F
 # do ultimo degrau para o primeiro: assim um golpe so nunca desce dois
 sempre("BOUNTY_HUNTER", "Golpe que enfraquece", {10: [ef(248, res=Golpe([*[ef(326, FRACO[k - 1], "SPLSTATE=n", 0, [ef(324, FRACO[k], "SPLSTATE=n", 0, "*"), *TIRA[k]]) for k in (3, 2, 1)], ef(326, FRACO[0], "SPLSTATE!=n", 0, TIRA[0])], False))]})
 canto("SKALD", "Pele de canção", 9, "SPCL542A", lambda n: [ef(o, faixa(n, (1, 3), (14, 6), (19, 9)), 0, RODADA + 1) for o in (86, 87, 88, 89)] if n >= 9 else [])
-canto("SKALD", "Mestre escaldo", 20, "SPCL542A", lambda n: [ef(1, 6, 0, RODADA + 1)] if n >= 20 else [])
+# Medido na equipe de 6 (equipe_de_seis.py, 30/12/2026): com os +2 e +4 do jogo e o meio ataque do Mestre escaldo, a melhor equipe sem o escaldo ficava em 78% a 91% da melhor de todas nos niveis 1, 5 e 20.
+# Inspirar Coragem do 3.5 (+1, +2 no 8, +3 no 14), sem o +4 do 20, mais o +1 de armadura do canto de guerra da 2a edicao: 95% ou mais em todo nivel, e ele segue em equipe do topo.
+NUMEROS_DA_CANCAO = {"SPCL542A": (278, 73, 0)}  # cancao do jogo: opcodes que saem dela, porque quem os da agora e o canto
+SAI_DO_TEXTO = {"SKALD": (r", e varia de acordo com o n[^-]*confus[^-.]*\.", " (Canto de guerra, abaixo).")}  # kit: o trecho da descricao original que dizia os numeros velhos, e o que fica no lugar
+canto("SKALD", "Canto de guerra", 1, "SPCL542A", lambda n: [ef(321, res="*", dur=0), *[ef(o, faixa(n, (1, 1), (8, 2), (14, 3)), 0, RODADA + 1) for o in (278, 73)], ef(0, 1, 0, RODADA + 1)])
+
+# Ataque furtivo inteiro da 5a edicao: 1d6 a cada 2 niveis, uma vez por rodada. O motor nao diz se ha aliado perto do alvo nem se ele foi pego de lado: vale sempre, e a rodada se conta no alvo (dois ladroes no mesmo alvo dividem um).
+# Medido: os cinco ladroes nunca entravam em equipe do topo (90 a 94%); com ele chegam a 95 a 99% e a melhor equipe sem ladrao nao perde nada.
+FURTIVO = 234
+for ladrao in ("THIEF", "ASSASIN", "BOUNTY_HUNTER", "SWASHBUCKLER", "SHADOWDANCER"):
+    sempre(ladrao, "Ataque furtivo", {2 * k - 1: ([ef(321, res="-", dur=0)] if k > 1 else []) + [ef(248, res=Golpe([ef(324, FURTIVO, "SPLSTATE=n", 0, "*"), ef(12, 0, PERFURA, 0, dado=(k, 6)), ef(328, 0, FURTIVO, RODADA, esp=1)], False))]
+                                      for k in range(1, 11)})
 dado("BLACKGUARD", "Servo do abismo", [11], lambda n: [ef(67, 0, 0, TURNO * n, Bicho("IMPQUA01", "Quasit", 0, 2 * k, k, 0, k, 0, k, k, None, True)) for k in [faixa(n, (1, 0), (13, 1), (16, 2), (19, 3))]], PONTO, 30, icone="SPWI525", vel=3)
 dado("PL_HELM", "Espada de busca", [7], lambda n: [ef(67, 0, 0, 2 * RODADA * n, Bicho("SWORD01", "Lâmina de Helm", ataques=3, arma=Arma("MORSWORD", 4, (2, 4), nome="Lâmina de Helm", soma=0)))], PONTO, 30, icone="SPWI716", vel=1)
 

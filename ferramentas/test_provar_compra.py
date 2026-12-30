@@ -66,9 +66,22 @@ class Testes(unittest.TestCase):
         lista = P.ler_resto(self.DOC)
         self.assertEqual(len(lista["BG1"]), 5)
         prat = {"boa": [("aa", "Anel A"), ("ab", "Anel"), ("ac", "Anel C"), ("pp", "Poção")], "bar": [("ce", "Cerveja")]}
-        self.assertEqual(P.escolher_resto(lista, prat, lambda s: int(s == "bar")), ({"boa": [("aa", "Anel A"), ("pp", "Poção")]}, {"boa": "ac"}))
+        self.assertEqual(P.escolher_resto(lista, prat, lambda s: int(s == "bar")), ({"boa": [("aa", "Anel A"), ("pp", "Poção")]}, {"boa": "ac"}, {("boa", "aa")}))
         with self.assertRaises(SystemExit):
             P.escolher_resto(lista, prat, lambda s: 1)
+
+    def test_resto_loja_com_um_unico_so_ou_nenhum(self):
+        dois = [("dois", "ua", "Anel", True), ("dois", "ub", "Elmo", True), ("dois", "cc", "Dardo", False)]
+        um = [("um", "vaca", "Invocar Vaca", True), ("um", "flecha", "Flecha", False)] + [("cheia", f"m{k}", f"Malha {k}", False) for k in range(9)]
+        prat = lambda xs: {s: [(i, n) for t, i, n, _u in xs if t == s] for s in {x[0] for x in xs}}  # noqa: E731
+        # BG1 da leva 13: um unico so; a loja com os dois tipos ganha da que tem mais itens, e nela nao ha trava a provar
+        c, ja, unico = P.escolher_resto({"BG1": um, "BG2": dois}, prat(um + dois), lambda s: 0)
+        self.assertEqual(c, {"um": [("vaca", "Invocar Vaca"), ("flecha", "Flecha")], "dois": [("ua", "Anel"), ("cc", "Dardo")]})
+        self.assertEqual((ja, unico), ({"dois": "ub"}, {("um", "vaca"), ("dois", "ua")}))
+        c, ja, unico = P.escolher_resto({"BG1": um[2:], "BG2": dois}, prat(um[2:] + dois), lambda s: 0)
+        self.assertEqual((c["cheia"], ja, unico), ([("m0", "Malha 0")], {"dois": "ub"}, {("dois", "ua")}))
+        with self.assertRaises(SystemExit):  # sem dois unicos em lugar nenhum a trava ficaria sem prova
+            P.escolher_resto({"BG1": um}, prat(um), lambda s: 0)
 
     def test_resto_prateleira_do_save(self):
         import struct
@@ -76,12 +89,14 @@ class Testes(unittest.TestCase):
             corpo = b"".join(i.encode().ljust(8, b"\0") + bytes(12) + struct.pack("<II", q, 0) for i, q in xs)
             return b"STORV1.0" + struct.pack("<Ii", 0, 0) + bytes(0x24) + struct.pack("<II", 0x9C, len(xs)) + bytes(0x9C - 0x3C) + corpo
         c, ja, havia = {"boa": [("aa", "Anel A"), ("pp", "Poção")]}, {"boa": "ac"}, {("boa", "pp"): 5}
-        falhas = lambda *xs: len(P.prateleira_do_resto({"BOA.STO": loja(*xs)}, c, ja, havia))  # noqa: E731
+        u = {("boa", "aa")}
+        falhas = lambda *xs: len(P.prateleira_do_resto({"BOA.STO": loja(*xs)}, c, ja, havia, u))  # noqa: E731
         self.assertEqual(falhas(("pp", 4)), 0)
         self.assertEqual(falhas(("pp", 5)), 1)  # comprado sem baixar o estoque
         self.assertEqual(falhas(("pp", 4), ("aa", 1)), 1)  # o unico nao saiu
         self.assertEqual(falhas(("pp", 4), ("ac", 1)), 1)  # a trava nao tirou o que a equipe ja tem
-        self.assertEqual(len(P.prateleira_do_resto({}, c, ja, havia)), 1)
+        self.assertEqual(P.prateleira_do_resto({"BOA.STO": loja(("pp", 4), ("ac", 1))}, c, {}, havia, u), [])  # sem trava combinada, nada a cobrar
+        self.assertEqual(len(P.prateleira_do_resto({}, c, ja, havia, u)), 1)
 
 
 if __name__ == "__main__":

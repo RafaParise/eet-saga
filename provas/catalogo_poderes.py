@@ -92,11 +92,17 @@ def montar(J):
         bams = set(J["l"].nomes("bam"))
     except KeyError:
         bams = set()
+    dono_da_copia = {c: n for n, c in pa.COPIAS.items()}
     linhas, fora, gente = [], collections.Counter(), roteiros_de_gente(J["l"])
     for n, s in sorted(J["S"].items()):
         quem = [*sorted(classe.get(n, ())), *sorted(dado.get(n, ())), *sorted(ensina.get(n, ()))]
         if s["tipo"] == 2 and re.fullmatch(r"sppr[1-7]\d\d", n) and 1 <= s["nivel"] <= 7:
             quem.append("lista de sacerdote")
+        if pa.COPIAS.get(n) in J["S"]:
+            fora["tem cópia própria para dar"] += 1
+            continue
+        if n in dono_da_copia:
+            quem.append(f"cópia de {dono_da_copia[n]}, para dar")
         tipo = pt.classificar(J, n)[0]
         if tipo != "poder" and not quem:
             fora[{"peca": "peça de outro feitiço", "roteiro": "só aplicado por roteiro", "item": "nome de item, criatura ou fala", "ninguem": "ninguém usa"}[tipo]] += 1
@@ -106,7 +112,7 @@ def montar(J):
             continue
         quem += sorted(ficha.get(n, ())) or (["roteiro de combate"] if tipo == "poder" and not quem else [])
         z = pa.julgar(J, n, bams)
-        ruim = [k for k in ("BOTAO", "ICONE") if k in z] + ["NOME"] * (not s["nome"]) + ["TEXTO"] * (not o_que_faz(s["nome"], s["desc"]))
+        ruim = [k for k in ("BOTAO", "TIPO", "ICONE") if k in z] + ["NOME"] * (not s["nome"]) + ["TEXTO"] * (not o_que_faz(s["nome"], s["desc"]))
         if ruim and quem == ["roteiro de combate"] and not {b for b, a in J["rot"][n] if a in pt.LANCA} & gente:
             fora["cena, porta ou armadilha, sem ficha de feitiço"] += 1
             continue

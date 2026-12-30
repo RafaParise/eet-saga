@@ -111,38 +111,46 @@ def ler_resto(texto):
 
 
 def escolher_resto(lista, prateleira, tipo):
-    """({loja: [(arquivo, nome)]}, {loja: arquivo que a equipe ja tem}): por jogo, a loja comum com mais itens da lista. Nome que aparece em mais de um item da prateleira nao serve: a prova marca pelo nome.
-    prateleira = {loja: [(arquivo, nome)]}, o que a loja vende no jogo"""
-    compra, ja = {}, {}
+    """({loja: [(arquivo, nome)]}, {loja: arquivo que a equipe ja tem}, {(loja, arquivo) dos unicos}): por jogo, uma loja comum e nela um unico e um item comum, ou o que houver dos dois.
+    A trava (a equipe ja tem um unico, a loja nao o vende) so se prova onde ha dois unicos: essa loja vem primeiro; depois a que tem os dois tipos; depois a de mais itens.
+    Nome que aparece em mais de um item da prateleira nao serve: a prova marca pelo nome. prateleira = {loja: [(arquivo, nome)]}, o que a loja vende no jogo"""
+    compra, ja, unico = {}, {}, set()
     for jogo, xs in lista.items():
         def serve(x):
             return sum(x[2] in n for _i, n in prateleira[x[0]]) == 1
-        por = collections.defaultdict(list)
+        por = collections.defaultdict(lambda: ([], []))
         for x in xs:
             if x[0] in prateleira and tipo(x[0]) == 0 and x[0] not in compra and serve(x):
-                por[x[0]].append(x)
-        boas = [s for s, v_ in por.items() if sum(k[3] for k in v_) > 1 and not all(k[3] for k in v_)]
-        if not boas:
-            raise SystemExit(f"{jogo}: nenhuma loja comum com dois unicos e um comum da lista")
-        s = min(boas, key=lambda k: (-len(por[k]), k))
-        unicos, comuns = [x for x in por[s] if x[3]], [x for x in por[s] if not x[3]]
-        compra[s] = [(x[1], x[2]) for x in (unicos[0], comuns[0])]
-        ja[s] = unicos[-1][1]
-    return compra, ja
+                por[x[0]][not x[3]].append(x)
+        if not por:
+            raise SystemExit(f"{jogo}: nenhuma loja comum vende item da lista")
+        s = min(por, key=lambda k: (not (len(por[k][0]) > 1 and por[k][1]), not (por[k][0] and por[k][1]), -len(por[k][0] + por[k][1]), k))
+        unicos, comuns = por[s]
+        compra[s] = [(x[1], x[2]) for x in unicos[:1] + comuns[:1]]
+        unico |= {(s, x[1]) for x in unicos[:1]}
+        if len(unicos) > 1:
+            ja[s] = unicos[-1][1]
+    if not ja:
+        raise SystemExit("nenhuma loja com dois unicos: a trava dos unicos ficaria sem prova")
+    return compra, ja, unico
 
 
-def prateleira_do_resto(sav, compras, ja, antes):
-    """linhas de falha do 2430 nas lojas guardadas no save; antes = {(loja, arquivo): quantos o jogo instalado vende}"""
+def prateleira_do_resto(sav, compras, ja, antes, unico):
+    """linhas de falha do 2430 nas lojas guardadas no save; antes = {(loja, arquivo): quantos o jogo instalado vende}; unico = {(loja, arquivo)} dos que tem de sair da loja"""
     ruim = []
-    for loja, ((unico, _a), (comum, _b)) in compras.items():
+    for loja, itens in compras.items():
         b = sav.get(f"{loja}.sto".upper())
         if not b:
             ruim.append(f"{loja}: a loja nao esta no save")
             continue
         tem = estoque(b)
-        ruim += [f"{loja}: o unico {unico} segue a venda depois da compra"] if unico in tem else []
-        ruim += [f"{loja}: {comum} tinha {antes[loja, comum]} e ficou com {tem.get(comum, 0)}"] if tem.get(comum, 0) != antes[loja, comum] - 1 else []
-        ruim += [f"{loja}: {ja[loja]} esta a venda e a equipe ja o tem"] if ja[loja] in tem else []
+        for i, _n in itens:
+            if (loja, i) in unico:
+                ruim += [f"{loja}: o unico {i} segue a venda depois da compra"] if i in tem else []
+            elif tem.get(i, 0) != antes[loja, i] - 1:
+                ruim.append(f"{loja}: {i} tinha {antes[loja, i]} e ficou com {tem.get(i, 0)}")
+        if ja.get(loja) in tem:
+            ruim.append(f"{loja}: {ja[loja]} esta a venda e a equipe ja o tem")
     return ruim
 
 
@@ -239,7 +247,7 @@ def main(argv=None):
         lista = ler_resto((Path(__file__).resolve().parent.parent / "docs" / "ITENS-A-VENDA.md").read_text(encoding="utf-8"))
         lojas = {x[0]: ler_sto(l.ler(x[0], "sto")) for xs in lista.values() for x in xs}
         prat = {s: [(i, (lambda x: l.txt(x["ident"]) or l.txt(x["geral"]))(ler_itm(l.ler(i, "itm")))) for i, *_ in x[2]] for s, x in lojas.items()}
-        compras, ja = escolher_resto(lista, prat, lambda s: lojas[s][0])
+        compras, ja, unico = escolher_resto(lista, prat, lambda s: lojas[s][0])
         havia = {(s, i): n for s in compras for i, n in estoque(l.ler(s, "sto")).items()}
     elif a.arremesso:
         compras = {loja: [(i, l.txt(ler_itm(l.ler(i, "itm"))["ident"])) for i in itens]
@@ -275,7 +283,7 @@ def main(argv=None):
     if a.arremesso or a.malho:
         ruim += (sobrou if a.malho else acabou)(pas.ler_sav(pas.arquivo(v.gam_de(depois).parent, "baldur.sav").read_bytes()), compras)
     if a.resto:
-        ruim += prateleira_do_resto(pas.ler_sav(pas.arquivo(v.gam_de(depois).parent, "baldur.sav").read_bytes()), compras, ja, havia)
+        ruim += prateleira_do_resto(pas.ler_sav(pas.arquivo(v.gam_de(depois).parent, "baldur.sav").read_bytes()), compras, ja, havia, unico)
         ruim += [f"{i}: a equipe devia ter um e tem {y[1][i]}" for i in ja.values() if y[1][i] != 1]
         print("ja com a equipe, fora da loja:", ", ".join(f"{s}: {i}" for s, i in ja.items()))
     print(f"ouro {x[0]} > {y[0]};", "; ".join(f"{loja}: " + ", ".join(n for _i, n in it) for loja, it in compras.items()))
