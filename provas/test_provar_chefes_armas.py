@@ -63,3 +63,30 @@ def test_ficha_aponta_para_efeitos_e_itens():
     oe, ne = struct.unpack_from("<II", b, 0x2C4)
     assert oi == oe + 264 * ne and len(b) == oi + 20 * ni and b[0x52] == 13
     assert b[oi + 20 * struct.unpack_from("<H", b, 0x2D4 + 2 * p.ARMA1)[0]:][:6] == b"SPER02"
+
+
+VAGAS = {"8": dict(zip("1234567", "3332000")), "1": dict(zip("1234567", "1000000"))}
+
+
+def test_curas_descontam_a_preparacao_e_nunca_ficam_negativas():
+    assert p.curas_de(VAGAS, 8) == {1: 1, 2: 2, 3: 2, 4: 0, 5: 0, 6: 0}
+    assert p.preparo_de(VAGAS, 8) == [m for _, m in p.PREPARO]
+    assert p.curas_de(VAGAS, 1)[1] == 0 and p.preparo_de(VAGAS, 1) == ["SPPR101"]
+
+
+def test_clerigo_cura_a_maior_primeiro_e_nao_ataca():
+    r = p.roteiro_clerigo({1: 1, 3: 2, 4: 0})
+    assert r.index("SPPR315") < r.index("SPPR103") and "SPPR401" not in r and "Attack" not in r
+    assert r.count("SPPR103") == 6 and r.count("IF\n") == r.count("END\n")
+
+
+def test_quem_bate_vai_primeiro_nos_que_protegem_o_chefe():
+    r = p.roteiro(("SEMAJ",))
+    assert r.index('AttackReevaluate("SEMAJ"') < r.index("AttackReevaluate(NearestEnemyOf")
+
+
+def test_clerigo_tem_roteiro_e_vida_dele():
+    nua = bytearray(0x2D4 + 80)
+    struct.pack_into("<I", nua, 0x2B8, 0x2D4)
+    b = p.pessoa(nua, lambda *e: bytes(264), p.CLERIGO, 8, {"arq": p.MACA, "duas": False}, 115, 1, 16, [1, 2, 3, 4, 5], False, "UVREZA0")
+    assert b[0x248:0x250] == b"UVREZA0\0" and struct.unpack_from("<H", b, 0x24)[0] == p.vida_clerigo(8)

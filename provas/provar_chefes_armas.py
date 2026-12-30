@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """provar_chefes_armas.py - P314, numa COPIA _prova-*: uma equipe que so bate com armas de pericia fraca vence os chefes obrigatorios? (univo-core, 30/12/2026)
 
-Seis pessoas no save (tres guerreiros, dois patrulheiros, um paladino), sem magia nenhuma, contra os arquivos de verdade do chefe e de quem luta ao lado dele. A mesma equipe luta com a pericia mais forte do momento (forte): e o controle.
+Seis pessoas no save contra os arquivos de verdade do chefe e de quem luta ao lado dele: cinco batem (tres guerreiros, um patrulheiro, um paladino) e o protagonista e um clerigo que fica atras, prepara a equipe e cura, sem bater nem lancar magia de ataque. Nao ha mago. A mesma equipe luta com a pericia mais forte do momento (forte): e o controle.
+Curas: tantas por circulo quantas a mxsplprs.2da da ao nivel dele, menos as da preparacao; por ForceSpell, que nao se interrompe. Antes da luta cada um bebe Velocidade e Heroismo.
+A primeira equipe (30/12, seis de espada na mao, sem cura) perdeu do Sarevok com qualquer arma.
   fraca vence                    provado
   fraca perde e a forte vence    achado de verdade: a arma pesa demais
-  as duas perdem                 a prova e fraca (equipe sem magia), nao diz nada da arma
+  as duas perdem                 a prova e fraca, nao diz nada da arma
 Nivel pela experiencia de cada jogo (XP), vida media do dado, Forca 18/75, Destreza e Constituicao 16. Arma: as que se alcancam ate ali (as do Vale so contam no Vale), que ferem o chefe, as melhores por armas_de_mao.py, uma diferente por pessoa.
 Armadura completa comum, anel de protecao, escudo para quem usa uma mao (menos no caso arma unica, que e o estilo sem escudo) e pocoes de cura bebidas abaixo de metade da vida.
 Na copia do chefe muda so: nasce hostil; o Balthazar sem o roteiro da conversa; Isair e Madae com nome interno proprio e os roteiros que a area lhes da. A cena depois da morte do Belhifet do Vale so devolve o comando.
 NAO e a luta na area dele: sem armadilha, reforco da area nem conversa. O Matador nao morre: vence quem o leva ao fim (DEFEATEDJON).
-Uso: python3 provar_chefes_armas.py COPIA DESTINO [--chefes sarevok,balthazar] [--armas lanca,forte] [--vezes 1] [--listar] [--so-comparar]      ate ~6 min por luta, uma por vez
+Uso: python3 provar_chefes_armas.py COPIA DESTINO [--chefes sarevok,balthazar] [--armas lanca,forte] [--vezes 1] [--listar] [--so-comparar]      ate ~6 min por luta, duas por vez
 Saida 0 = toda arma fraca venceu todo chefe ao menos uma vez; 1 = a forte venceu e alguma fraca nao; 2 = falta prova
 """
 import argparse
@@ -22,10 +24,17 @@ import arma_que_fere as fere
 import armas_de_mao as mao
 import provar_poderes_lancados as t
 
-TETO, MEIO = 300, (1155, 700)
-GENTE = (2, 2, 12, 6, 12, 2)  # classe de cada um; o primeiro e o protagonista
+TETO, MEIO, ATRAS = 300, (1155, 700), (1155, 860)
+GENTE = (2, 12, 6, 2, 2)  # classe de quem bate; o protagonista e o clerigo
+CLERIGO, MACA = 3, "BLUN04"
 NOME = {2: "guerreiro", 6: "paladino", 12: "patrulheiro"}
-TABELA = {2: "FIGHTER", 6: "PALADIN", 12: "RANGER"}
+TABELA = {2: "FIGHTER", 3: "CLERIC", 6: "PALADIN", 12: "RANGER"}
+CURAS = {1: "SPPR103", 2: "SPPR215", 3: "SPPR315", 4: "SPPR401", 5: "SPPR502", 6: "SPPR607"}
+# magias da preparacao, por circulo: Abencoar, Remover o Medo, Louvacao, Oracao, Harmonia Defensiva, Protecao contra o Mal 3 m
+PREPARO = ((1, "SPPR101"), (1, "SPPR108"), (2, "SPPR203"), (3, "SPPR316"), (4, "SPPR406"), (4, "SPPR408"))
+ANTES = ("POTN14", "POTN09")  # Velocidade e Heroismo
+# quem cai primeiro: o Sarevok so perde a imunidade sem os quatro
+PRIMEIRO = {"sarevok": ("SEMAJ", "diarmi", "GALDOR", "Tazok")}
 UMA = "arma unica"
 FRACAS = ("lanca", "clava", "bastarda", "alabarda", UMA)
 ESTILO = {"duas": 111, "escudo": 112, "uma": 113}
@@ -58,8 +67,18 @@ function uvCapitulo() if not uvMorto then uvMorto = true uvLog('DERROTA: o prota
 """
 
 
-def roteiro():
-    bebe = "".join(f"""IF
+def bebe():
+    v = [f"""IF
+  !See(NearestEnemyOf(Myself))
+  Global("UVTOMOU{i}","LOCALS",0)
+  HasItem("{p}",Myself)
+THEN
+  RESPONSE #100
+    SetGlobal("UVTOMOU{i}","LOCALS",1)
+    UseItem("{p}",Myself)
+END
+""" for i, p in enumerate(ANTES)]
+    v += [f"""IF
   HPPercentLT(Myself,50)
   HasItem("{p}",Myself)
   !GlobalTimerNotExpired("UVBEBE","LOCALS")
@@ -68,21 +87,58 @@ THEN
     SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)
     UseItem("{p}",Myself)
 END
-""" for p in sorted({p for p, _ in POCAO.values()}))
-    return bebe + """IF
-  See(NearestEnemyOf(Myself))
-THEN
-  RESPONSE #100
-    AttackReevaluate(NearestEnemyOf(Myself),30)
-END
-IF
+""" for p in sorted({p for p, _ in POCAO.values()})]
+    return "".join(v)
+
+
+def volta(x, y):
+    return f"""IF
   ActionListEmpty()
   !See(NearestEnemyOf(Myself))
 THEN
   RESPONSE #100
-    MoveToPoint([%d.%d])
+    MoveToPoint([{x}.{y}])
 END
-""" % MEIO
+"""
+
+
+def roteiro(primeiro=()):
+    """quem bate"""
+    ataca = "".join(f"""IF
+  See({q})
+THEN
+  RESPONSE #100
+    AttackReevaluate({q},30)
+END
+""" for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
+    return bebe() + ataca + volta(*MEIO)
+
+
+def roteiro_clerigo(curas):
+    """cura quem esta abaixo da metade, a maior cura que ainda tiver, uma por rodada. curas = {circulo: quantas}"""
+    v = [f"""IF
+  GlobalLT("UVCURA{c}","LOCALS",{n})
+  !GlobalTimerNotExpired("UVREZA","LOCALS")
+  HPPercentLT(Player{p},50)
+  !StateCheck(Player{p},STATE_REALLY_DEAD)
+THEN
+  RESPONSE #100
+    SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)
+    IncrementGlobal("UVCURA{c}","LOCALS",1)
+    ForceSpellRES("{CURAS[c]}",Player{p})
+END
+""" for c, n in sorted(curas.items(), reverse=True) if n > 0 for p in range(1, len(GENTE) + 2)]
+    return bebe() + "".join(v) + volta(*ATRAS)
+
+
+def curas_de(tabela, nivel):
+    """{circulo: quantas} da mxsplprs.2da ({nivel: {circulo: vagas}}), fora as da preparacao"""
+    gasta = [c for c, _ in PREPARO]
+    return {c: max(0, int(tabela[str(nivel)][str(c)]) - gasta.count(c)) for c in CURAS}
+
+
+def preparo_de(tabela, nivel):
+    return [m for i, (c, m) in enumerate(PREPARO) if int(tabela[str(nivel)][str(c)]) > [x for x, _ in PREPARO[:i]].count(c)]
 
 
 def cena_vazia():
@@ -98,6 +154,11 @@ def nivel_de(tabela, classe, xp):
 def vida(nivel):
     """dado de 10 na media ate o 9, cheio no 1; depois 3 por nivel. O bonus de Constituicao e do jogo"""
     return round(10 + 5.5 * (min(nivel, 9) - 1) + 3 * max(0, nivel - 9))
+
+
+def vida_clerigo(nivel):
+    """dado de 8, na mesma regra; depois 2 por nivel"""
+    return round(8 + 4.5 * (min(nivel, 9) - 1) + 2 * max(0, nivel - 9))
 
 
 def pontos(classe, nivel):
@@ -135,18 +196,18 @@ def mais_forte(linhas, classes, serve):
     return max(soma, key=soma.get)
 
 
-def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo):
+def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo, roteiro_="UVJOGA"):
     """a ficha pronta: efeito(op, p1, p2) devolve os 264 bytes; prof = numero da pericia da arma"""
     b = bytearray(nua)
-    struct.pack_into("<HH", b, 0x24, vida(nivel), vida(nivel))
+    struct.pack_into("<HH", b, 0x24, *[(vida_clerigo if classe == CLERIGO else vida)(nivel)] * 2)
     b[0x52] = tac0 & 255
     b[0x54:0x59] = bytes(salvas)
     b[0x238:0x23F] = bytes((18, 75, 10, 12, 16, 16, 12))
-    b[0x248:0x270] = b"UVJOGA\0\0" + b"None\0\0\0\0" * 4
+    b[0x248:0x270] = roteiro_.encode().ljust(8, b"\0") + b"None\0\0\0\0" * 4
     estilo = "duas" if arma["duas"] else "uma" if sem_escudo else "escudo"
     efs = [efeito(233, pontos(classe, nivel), prof), efeito(233, 2 if classe == 2 else 1, ESTILO[estilo])]
     pocao, quantas = POCAO[momento]
-    itens = [(ELMO, "HELM01", 0), (CORPO, "PLAT04", 0), (NO_ANEL, ANEL[momento], 0), (ARMA1, arma["arq"].upper(), 0), (RAPIDO, pocao, quantas)] + ([(ESCUDO, "SHLD05", 0)] if estilo == "escudo" else [])
+    itens = [(ELMO, "HELM01", 0), (CORPO, "PLAT04", 0), (NO_ANEL, ANEL[momento], 0), (ARMA1, arma["arq"].upper(), 0), (RAPIDO, pocao, quantas), *((RAPIDO + 1 + i, p, 1) for i, p in enumerate(ANTES))] + ([(ESCUDO, "SHLD05", 0)] if estilo == "escudo" else [])
     b[0x33] = 1
     struct.pack_into("<II", b, 0x2C4, len(b), len(efs))
     b += b"".join(efs)
@@ -172,13 +233,15 @@ def do_chefe(cre, nome):
     return bytes(b)
 
 
-def fases(E, copias, globais, vence):
+def fases(E, copias, globais, vence, preparo=()):
     x, y = MEIO
-    junta = " ".join(E(f"ActionOverride(Player{i + 1},JumpToPoint([{x + 40 * (i % 3 - 1)}.{y + 40 * (i // 3)}]))") for i in range(len(GENTE)))
+    lugares = [ATRAS] + [(x + 40 * (i % 3 - 1), y + 40 * (i // 3)) for i in range(len(GENTE))]
+    junta = " ".join(E(f"ActionOverride(Player{i + 1},JumpToPoint([{a}.{b}]))") for i, (a, b) in enumerate(lugares))
+    reza = " ".join(E(f'ActionOverride(Player1,ReallyForceSpellRES("{m}",Player1))') for m in preparo) or "uvLog('sem preparo')"
     poe = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"TalkedToGorion": 1, **globais}.items())
     cria = " ".join(E(f'ActionOverride(Player1,CreateCreature("{c}",[{x + 60 * (i - len(copias) // 2)}.{y - 220}],0))') for i, c in enumerate(copias))
     lista = "{" + ",".join(f"'{v}'" for v in vence) + "}"
-    return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, cria), (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
+    return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (16000, "uvLog('bebem')"), (3000, reza), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, cria), (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
             (3000, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), (400, "uvLog('fim')")]
 
 
@@ -215,6 +278,7 @@ def main(argv=None):
     ap.add_argument("--chefes", default=",".join(CHEFES))
     ap.add_argument("--armas", default=",".join((*FRACAS, "forte")))
     ap.add_argument("--vezes", type=int, default=1)
+    ap.add_argument("--juntos", type=int, default=2, help="lutas ao mesmo tempo")
     ap.add_argument("--listar", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
@@ -234,11 +298,12 @@ def main(argv=None):
         l = mao.Leitor(a.copia)
         ler_ = lambda n, x: l.ler(n, x) or b""  # noqa: E731
         med = mc.Medidor(a.copia)
-        niveis, tac0, salva = ({k.upper(): v for k, v in med.tab(n).items()} for n in ("xplevel", "thac0", "savewar"))
+        niveis, tac0, salva, salva_c, vagas_c = ({k.upper(): v for k, v in med.tab(n).items()} for n in ("xplevel", "thac0", "savewar", "saveprs", "mxsplprs"))
         contas, alc = mao.medir(a.copia, 18, 2)["linhas"], mao.alcance(l)
         reg, molde = next(z for z in d.v.criados(d.v.gam_de(r.equipe_padrao()).read_bytes()) if z[1][0x273] == 2)
         postos = {f"uvch{i}{j}.cre": do_chefe(ler_(n, "cre"), n) for i, c in enumerate(CHEFES) for j, n in enumerate(CHEFES[c][3])}
-        postos |= {"uvjoga.bcs": d.compilar(a.copia, roteiro), "eebelkil.bcs": d.compilar(a.copia, cena_vazia)}
+        postos["eebelkil.bcs"] = d.compilar(a.copia, cena_vazia)
+        ficha = lambda z, n, arma, prof, momento, sv, *resto: pessoa(d.mm.pc.nua(molde, z, 0, (n, 0)), efeito, z, n, arma, prof, momento, int(tac0[TABELA[z]][str(n)]), [int(sv[s][str(n)]) for s in ("DEATH", "WANDS", "POLY", "BREATH", "SPELL")], *resto)  # noqa: E731
         cenas, bases = {}, {}
         for c, w, k in casos:
             jogo, momento, xp, quem, globais, vence = CHEFES[c]
@@ -261,9 +326,14 @@ def main(argv=None):
             if not all(armas):
                 continue
             nome = pasta(c, w, k)
-            fichas = [pessoa(d.mm.pc.nua(molde, z, 0, (n, 0)), efeito, z, n, x, ler_(x["arq"], "itm")[0x31], momento, int(tac0[TABELA[z]][str(n)]), [int(salva[s][str(n)]) for s in ("DEATH", "WANDS", "POLY", "BREATH", "SPELL")], w == UMA)
-                      for z, n, x in zip(GENTE, nvs, armas)]
-            cenas[nome], bases[nome] = fases(d.E, [f"uvch{list(CHEFES).index(c)}{j}" for j in range(len(quem))], globais, vence), a.destino / f"base-{nome}"
+            i, nc = list(CHEFES).index(c), nivel_de(niveis, CLERIGO, xp)
+            if f"uvbate{i}.bcs" not in postos:
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ())))
+                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas_de(vagas_c, nc)))
+                print(f"   clerigo {nc}: curas {curas_de(vagas_c, nc)}, preparo {preparo_de(vagas_c, nc)}", flush=True)
+            fichas = [ficha(CLERIGO, nc, {"arq": MACA, "duas": False}, ler_(MACA, "itm")[0x31], momento, salva_c, False, f"UVREZA{i}")]
+            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}") for z, n, x in zip(GENTE, nvs, armas)]
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo_de(vagas_c, nc)), a.destino / f"base-{nome}"
             if a.listar:
                 continue
             t.por_base(d, bases[nome])
@@ -275,7 +345,7 @@ def main(argv=None):
             return 0
         a.destino.mkdir(parents=True, exist_ok=True)
         passos = "log:UVREF.salvo0[.] saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (TETO // 45 + 1) + "foto:fim log:UVREF.fim saves:s1,0"
-        for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=1, extra=LUA, ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=TETO + 240,
+        for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=a.juntos, extra=LUA, ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=TETO + 240,
                                      postos={a.copia / "override" / n: b for n, b in postos.items()}).items():
             print(*(f"   {nome}: {y}" for y in ditas if y.startswith(("ERRO", "nao", "VENCEU", "TEMPO", "DERROTA"))), sep="\n", flush=True)
     tudo = {}
