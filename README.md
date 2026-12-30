@@ -4,7 +4,64 @@ Baldur's Gate 1, Siege of Dragonspear, Baldur's Gate 2, Black Pits 1 e 2, Icewin
 
 Este repositório reúne os **mods**, as **ferramentas** e as **provas automáticas** escritos para isso, sobre a base do [EET](https://github.com/Gibberlings3/EET) (Enhanced Edition Trilogy) e do instalador [WeiDU](https://github.com/WeiDUorg/weidu).
 
-> **Situação:** em desenvolvimento, com 140 de 357 pedidos concluídos. O estado de cada um está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+> **Situação:** em desenvolvimento. O estado de cada pedido está em [PEDIDOS.md](PEDIDOS.md), e o que mudou a cada dia, em [MUDANCAS.md](MUDANCAS.md).
+
+## Em que pé está
+
+**50,3% concluído: 140 de 278 pedidos**
+
+`██████████░░░░░░░░░░`
+
+| Situação | Pedidos | Parte |
+|---|---|---|
+| ✅ Concluído | 140 | 50,3% |
+| 🧪 Provado em cópia | 18 | 6,4% |
+| 🔨 Em andamento | 75 | 26,9% |
+| 📋 Na fila | 42 | 15,1% |
+| 💬 Aguarda decisão | 3 | 1,0% |
+
+A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 2 pedidos encerrados.
+
+<details><summary><b>Por assunto</b></summary>
+
+Um pedido que toca dois assuntos conta nos dois.
+
+| Assunto | Concluídos | Parte |
+|---|---|---|
+| Uma saga só | 19 de 33 | 57,5% |
+| A história avisa antes de fechar portas | 3 de 4 | 75,0% |
+| Companheiros | 18 de 24 | 75,0% |
+| Raças e sub-raças | 8 de 13 | 61,5% |
+| Classes, kits e progressão | 12 de 40 | 30,0% |
+| Magia | 10 de 23 | 43,4% |
+| Itens e lojas | 14 de 28 | 50,0% |
+| Defeitos do jogo original corrigidos | 5 de 8 | 62,5% |
+| Gatilhos e travas | 3 de 6 | 50,0% |
+| Defeitos de mods corrigidos | 2 de 8 | 25,0% |
+| Aparência e cores | 10 de 21 | 47,6% |
+| Movimento e combate | 3 de 22 | 13,6% |
+| Interface | 6 de 11 | 54,5% |
+| Som, vídeo, retratos e idioma | 8 de 11 | 72,7% |
+| Desafio | 1 de 5 | 20,0% |
+| Conteúdo cortado que voltou | 2 de 2 | 100,0% |
+| Revisões completas | 13 de 19 | 68,4% |
+| Bastidores | 11 de 12 | 91,6% |
+
+</details>
+
+<details><summary><b>Dia a dia</b></summary>
+
+| Dia | Concluídos | Pedidos na conta | Parte |
+|---|---|---|---|
+| 29/12 | 140 | 278 | 50,3% |
+| 28/12 | 140 | 242 | 57,8% |
+| 27/12 | 121 | 215 | 56,2% |
+| 26/12 | 105 | 207 | 50,7% |
+| 25/12 | 106 | 179 | 59,2% |
+| 24/12 | 78 | 141 | 55,3% |
+| 23/12 | 27 | 73 | 36,9% |
+
+</details>
 
 ## O que esta versão tem que o original não tem
 
@@ -49,6 +106,13 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Poderes de alto nível na saga inteira** | Só no Trono de Bhaal | Também no BG1 e nos dois Icewind Dale | ajuste | P12 ✅ |
 | **Qualquer companheiro até o fim** | Kivan, Coran, Ajantis e Branwen, entre outros, não seguem ao BG2 como recrutáveis | Quem entrou na equipe pode ir até o último ato | continuidade | P57 ✅ P91 📋 |
 | **Filho de Bhaal até o fim** | Os poderes do protagonista ficam pelo caminho, e o Black Pits II os tirava | Permanecem na saga inteira; os que Irenicus leva no Spellhold voltam com a alma | 1320 1340 | P223 🧪 P224 ✅ |
+| **Andar por todo jogo já concluído** | Terminado um jogo, não se volta a ele | Ir e voltar entre todos para fazer a missão que ficou para trás, também com a saga inteira fechada | em trabalho | P284 🔨 |
+| **Icewind Dale começa sem nada e não perde nada** | | Começa-se de mãos vazias; o que se ganha no 1 entra no 2, e o que se ganha nos dois volta com a equipe e os convidados até o fim do Trono de Bhaal | 1740 1750 1780 | P281 🔨 P282 🔨 |
+| **Um motivo para as viagens ao Vale** | | História ligada ao portal, com base só no que é oficial: um adivinho muito velho, as visões do xamã Hjollder e páginas no diário que abrem e fecham cada viagem | 1810 | P286 🔨 P287 🔨 P290 🔨 P291 🔨 |
+| **A volta do Vale quando a equipe quiser** | Vencer expulsa a equipe do lugar | Ela pede para voltar; depois da vitória no 1, Heart of Winter continua aberto | em trabalho | P293 🔨 P294 🔨 |
+| **Diários para colecionar** | | Um livro por jogo da saga, e as anotações do jogador seguem até o fim | 1760 1770 | P232 ✅ P233 ✅ |
+| **Casas para a equipe** | | Algumas pela saga, também em Dragonspear | conteúdo | P234 ✅ |
+| **O começo de Dragonspear faz sentido** | A equipe dorme no chão enquanto o protagonista está na cama | A equipe entra de pé pela porta quando a Imoen sai | 1680 | P235 ✅ |
 
 ## A história avisa antes de fechar portas
 
@@ -57,6 +121,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Guia no diário** | O diário mostra só o que já foi descoberto | Missões de cada lugar: em curso, feitas e por descobrir, e o que falta em cada parte da saga | 820 | P29 ✅ P184 ✅ |
 | **Aviso antes de cada ponto sem volta** | O navio para Brynnlaw, Suldanessellar e o fim do Trono de Bhaal fecham missões sem dizer | O jogo lista o que se perde e deixa escolher ficar | 840 | P30 ✅ |
 | **Aviso no fim dos Icewind Dale** | A equipe é levada embora sem pergunta | Aviso antes do fim do IWD1, do Heart of Winter e do IWD2 | 890 | P30 ✅ |
+| **Tudo o que se perde sem volta** | | Aviso na tela e no diário antes de cada ponto sem volta e de cada missão que exclui outra | 2010 | P285 🔨 |
 
 ## Companheiros
 
@@ -74,6 +139,10 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Mais conversa** | Companheiros calados no Vale e em trechos do BG2 | Mais falas entre eles, com mods da comunidade | Banter Pack e outros | P11 ✅ |
 | **Personagem criado não quebra** | Sair da equipe e voltar podia estragar a ficha | Sai e volta igual | continuidade | P32 ✅ |
 | **A equipe da casa pronta** | Só os personagens prontos de fábrica | Seis personagens de nível 1, com cores, perícias e biografia, na tela de escolha | equipe | P38 ✅ P71 ✅ P97 ✅ |
+| **Dois convidados além dos seis** | A equipe para em seis | Em trabalho: um sétimo e um oitavo nas missões em que faz sentido, com retrato, inventário, ficha e controle completos, sem mandar ninguém embora | em trabalho | P227 🔨 P228 🔨 P231 🔨 |
+| **O familiar fica com o dono** | | Convidados e quem sai da equipe também lançam Encontrar Familiar, e mantêm o familiar e os benefícios dele | 1700 | P229 ✅ P236 ✅ |
+| **O convidado que morre** | | Pode ser levado e ressuscitado em qualquer jogo, por feitiço, pergaminho ou templo | em trabalho | P283 📋 |
+| **Quem chega fala com o protagonista** | Quem vem conversar para no primeiro que encontra | Vai até o protagonista | 2060 | P302 🧪 |
 
 ## Raças e sub-raças
 
@@ -86,6 +155,8 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Novas raças jogáveis** | Orc, goblin, hobgoblin, kobold, gnoll, ogro e parecidas são só inimigos | Escolhíveis, com ajustes, limites e poderes do *Complete Book of Humanoids* (AD&D 2ª edição) | 2 | P111 ✅ P112 ✅ P143 ✅ |
 | **Corpos próprios** | O gnomo usa o corpo do anão; as raças novas têm modelos pobres | Em trabalho: gnomo distinto, modelos refeitos, versões femininas e lobisomens | em trabalho | P119 ✅ P134 ✅ P144 ✅ |
 | **Raças pelos livros** | Traços do livro que o jogo não aplicava | A escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto | 1350 | P191 🔨 |
+| **Um membro de equipe que não existe no jogo** | | Uma fada, por exemplo, com os poderes dela prontos para atribuir | na fila | P318 📋 |
+| **O mundo reage à raça** | Um drow ou um meio-orc é tratado como qualquer um | Comentários conforme a raça de quem fala, sem nunca tirar missão, registro ou informação | na fila | P301 📋 P305 📋 |
 
 ## Classes, kits e progressão
 
@@ -107,6 +178,16 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Poderes de classe como eram** | Trocados por mods | Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra; a Aura de Proteção do paladino como no livro | 1400 1390 | P205 ✅ |
 | **O druida soma os dois jogos** | Cada jogo com as suas formas | As formas e as resistências do Baldur's Gate com as do Icewind Dale | 1380 | P205 ✅ |
 | **Nenhuma classe original de fora** | | As dos quatro jogos continuam escolhíveis, e as novas só se somam | conferência | P206 📋 |
+| **Tudo segue os livros** | Regras diferentes em cada jogo | Um livro de regras único para a saga, sem poder inventado e sem duas regras que se contradigam | em trabalho | P276 🔨 P325 🔨 |
+| **Classes e kits numa regra só** | | Cada poder que o livro dá e o jogo não dava, com a fonte de cada número em [FICHAS-CLASSES](docs/FICHAS-CLASSES.md); Baldur's Gate 3 e as edições novas também servem de fonte | 2190 2160 2260 | P319 🧪 P322 🔨 P323 🔨 P200 🔨 |
+| **Nenhuma escolha obrigatória** | Algumas classes, armas e magias valem muito mais que as outras | Qualquer classe, raça e equipe chega ao fim da saga | em trabalho | P304 📋 P314 📋 P320 🔨 P341 📋 |
+| **Forte o bastante para jogar só** | | Monge, ladrão, mestre das feras e adivinhador até o fim da saga, com regra de livro | em trabalho | P324 📋 |
+| **Perícias que fazem diferença** | Mover-se em Silêncio só completava o Esconder-se | Cada uma com efeito próprio, armadilhas procuradas de um jeito em cada classe e Punga durante o combate | 2150 2130 | P327 🔨 P328 🧪 P329 🧪 P330 🧪 |
+| **O ladrão deixa de ser obrigatório** | Quem acha a armadilha por magia não a desarma | Também tenta desarmar | 1800 | P275 🧪 |
+| **Patrulheiro na natureza** | | Metade da furtividade fora dela, como no livro, com compensação para não ficar atrás das outras classes | 2190 | P334 🔨 |
+| **Sacerdote de Ilmater** | | Sem armadura e sem expulsar mortos-vivos, com um poder próprio de Ilmater | 2190 | P335 🔨 |
+| **Ser mau também compensa** | Só dá prejuízo | Vantagens de verdade, sem estragar missões, história nem companheiros | 2180 2210 2220 | P331 🔨 P332 🔨 |
+| **O que se faz muda quem se é** | O alinhamento só muda em raras conversas | Atitudes e falas somam pontos, com aviso na tela; as respostas podem aparecer em cores | 2200 2240 | P333 🔨 P182 📋 P183 📋 |
 
 ## Magia
 
@@ -122,6 +203,11 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Feitiços úteis na dificuldade máxima** | Em Legado de Bhaal todo inimigo ganha 12 níveis, e Dormir deixa de funcionar contra qualquer um | Pegam as mesmas criaturas da dificuldade normal, e nenhuma a mais | 1250 | P181 🔨 |
 | **Terremoto** | A magia de 7º nível parecia não fazer nada | Conferida e provada em jogo | revisão | P162 ✅ |
 | **Magias repetidas** | | Lista das que são iguais entre os jogos, para escolher a melhor versão | [documento](docs/MAGIAS-IGUAIS.md) | P152 🔨 P153 📋 |
+| **Toda magia vale a pena** | Boa parte não compensa o espaço que ocupa | As fracas compensadas dentro das regras dos livros, sem criar uma obrigatória | 2290 | P336 🔨 |
+| **Adivinhação útil em combate** | | Revela mais e ajuda na luta | em trabalho | P337 🔨 |
+| **Nenhum poder sem feitiço completo** | Poderes de chefes e criaturas sem nome nem texto | Cada um com nome, ícone, regra e descrição, e utilizável por um personagem | 2230 | P315 📋 P316 🔨 P317 📋 |
+| **A escola e o elemento à vista** | | Ao conjurar, o elemento da magia aparece misturado ao brilho da escola, no estilo do Icewind Dale; projéteis, explosões e auras refeitos | 2320 2340 | P343 🔨 P344 🔨 |
+| **Criaturas evocadas** | | Limite conferido nos livros; estudo dos companheiros que evocam uma criatura só deles | revisão | P270 ✅ P258 ✅ |
 
 ## Itens e lojas
 
@@ -144,6 +230,13 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Armas e textos mal feitos** | Armas que não contavam a perícia, textos que prometiam outra coisa | Consertados | 1270 | P61 ✅ |
 | **Efeitos que nunca agiam** | Lança de Alicórnio, Invulnerabilidade, a nuvem do golem de ferro e o golpe da sombra | Agem | 1290 | P138 🔨 |
 | **A bolsa diz o próprio nome** | A janela de toda bolsa é igual | Mostra o nome dela | 1300 | P197 🔨 |
+| **Arremesso e munição para a saga inteira** | Martelo, faca, machado e lança de arremesso quase só na versão comum | Variantes de +1 a +4 e dos quatro elementos, sempre à venda em todos os jogos | 2000 | P299 ✅ P300 ✅ |
+| **O que ficou no Vale reaparece** | Item não recolhido em Icewind Dale se perde | À venda mais adiante, na loja e no jogo certos para a força dele | 1970 | P289 🧪 |
+| **Armas com os números do livro** | | Dano, dano contra criaturas grandes, velocidade, tipo e mãos; espada bastarda também com as duas mãos | 2070 2100 2110 | P308 🔨 P311 🧪 |
+| **Martelo de duas mãos** | Não existe | O malho dos livros, comum e de +1 a +4, com boneco e ícone próprios | 2080 | P312 🔨 |
+| **Nenhuma arma obrigatória** | A espada longa e o arco levam os melhores itens | Itens mágicos equilibrados por tipo de arma; besta e funda à altura do arco | 2270 2280 2310 | P309 🔨 P321 📋 P342 🔨 |
+| **Itens de uso e itens esquecidos** | | Poções, varinhas, pergaminhos e amuletos revistos, e todo item bem feito à venda | 2300 2020 | P338 📋 P339 📋 |
+| **Item forte demais** | Alguns decidem o jogo sozinhos | Reformulado para caber no equilíbrio, e o que era só de teste fora do jogo | 2350 | P340 🔨 |
 
 ## Defeitos do jogo original corrigidos
 
@@ -201,6 +294,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Itens de gigante com tamanho de gigante** | A Clava de Ettin parece uma clava comum | Maiores no corpo e no inventário | 1200 | P122 🔨 |
 | **Todo corpo mostra todo item** | Corpos sem desenho para certos itens | Variantes por raça | 1050 1080 | P126 ✅ |
 | **O melhor de cada versão** | | Bonecos de papel e ícones da primeira versão, gráficos atuais | Nostalgia Pack e outros | P20 ✅ P104 📋 |
+| **Munição à vista** | | Bala na funda, flecha no arco e virote na besta na cor do que vai ser atirado, com a corda em movimento | na fila | P295 📋 P296 📋 P297 📋 |
 
 ## Movimento e combate
 
@@ -209,6 +303,15 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Três golpes para toda arma de mão** | Cada arma usa só parte dos golpes que o motor sabe fazer | De cima, de revés e de ponta, sem mudar dano, acerto nem velocidade | 995 1060 | P118 ✅ |
 | **Flecha na corda** | O arco é só a vara | A flecha aparece ao puxar | 1070 | P105 ✅ P117 ✅ |
 | **Arma que acompanha a mão** | | 4,6 milhões de quadros conferidos, nenhum desalinhado sem motivo | [documento](docs/ANIMACOES.md) | P117 ✅ |
+| **Estilos de luta que compensam** | O escudo é quase obrigatório | Arma única, duas armas e duas mãos com os números do livro | 2120 | P313 🔨 |
+| **Resistência dos monstros** | Quem usa arma perfurante sai perdendo | Resistência a corte, perfuração e contusão revista pelos livros | em trabalho | P310 🔨 |
+| **O arremesso sai da mão e volta** | Martelo e lança com a animação errada, e tudo lento no ar | A arma sai da mão, voa na velocidade dela e reaparece; de perto, golpeia como arma de mão | 1980 2330 2370 | P298 🔨 P345 🔨 |
+| **Rastro de elemento** | | Fogo, gelo, raio, ácido e magia no caminho do arremesso e do golpe | na fila | P346 📋 |
+| **Mais movimentos** | Sempre os mesmos | Novas formas de arremessar e golpear, somadas às originais e sorteadas, e todas as animações revistas | em trabalho | P347 🔨 P351 📋 |
+| **Gestos próprios para cada magia** | O mesmo gesto para todas | Por tipo de magia, e diferentes para mago, sacerdote e druida | na fila | P348 📋 P349 📋 P350 📋 |
+| **Cada ação com o seu gesto** | Várias ações sem movimento nenhum | Soprar, procurar e desarmar armadilhas, abrir fechaduras e furtar | na fila | P352 📋 P353 📋 P354 📋 P355 📋 |
+| **Mãos livres ao conjurar** | A arma continua na mão | Vai para as costas ou a cintura e volta depois; em paz, fica guardada no corpo | 2380 | P356 🔨 P125 🔨 |
+| **O objeto usado aparece** | Varinha, poção e pergaminho não são mostrados | Na mão de quem usa; o pergaminho flutua embaixo do brilho | 2380 | P185 🔨 P186 🔨 P357 🔨 |
 
 ## Interface
 
@@ -219,6 +322,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Carregamento sem cor estranha** | Telas de carregar com tons que destoam | Tudo na pedra da interface | 0 | P100 🧪 |
 | **Todas as opções à vista** | Opções escondidas em arquivo de configuração | Uma página no menu, com o que cada uma faz | 0 | P157 ✅ P159 ✅ |
 | **Editor de personagem sem estrago** | O EEKeeper pode corromper atributos, magias e estados | Edição conferida, dentro da saga | ferramenta | P47 ✅ P107 ✅ |
+| **Ninguém repete a mesma frase** | As falas saem por sorteio, e é preciso insistir | Cada conversa traz o que ainda não foi dito; quem não tem mais nada a contar avisa logo | na fila | P306 📋 P307 📋 |
 
 ## Som, vídeo, retratos e idioma
 
@@ -236,6 +340,8 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
 | **A pior dificuldade, sem travar** | | Legado de Bhaal com a inteligência artificial do Sword Coast Stratagems | SCS | P23 ✅ |
+| **Inimigos variados** | Os mesmos grupos nos mesmos lugares | Sorteados em toda a saga e em número à altura da equipe | na fila | P239 📋 P240 📋 |
+| **Luth Hornraven** | | Entre os chefes mais difíceis da saga, só com o que o livro dá ao transmutador, e com consequência pesada para quem o matar | em trabalho | P288 🔨 P292 🔨 |
 
 ## Conteúdo cortado que voltou
 
@@ -260,6 +366,7 @@ Não basta consertar o que alguém notou. Estas revisões passam por **todos** o
 | Estresse de itens, equipe e componentes | Poções e itens aos milhares; recrutar e dispensar de todas as formas | P166 ✅ P167 ✅ P168 📋 |
 | Auditoria final | Uma só, com tudo, antes de cada versão | P148 🔨 P55 ✅ |
 | O melhor que a comunidade tem | Mods e atualizações, um a um, com cada componente explicado | P21 ✅ P76 ✅ P77 ✅ P18 ✅ |
+| A guerra de Dragonspear | Dezenas de pessoas em combate ao mesmo tempo, com magias, contingências, varinhas e poções | P303 📋 |
 
 ## Versão 2: ideias guardadas
 
@@ -267,22 +374,26 @@ Não foram descartadas. Ficaram para depois da versão final, para que ela termi
 
 - **Mods de personagens:** todos os que couberem, traduzidos e com marca de origem P49 💡 P78 💡 P79 💡 P80 💡
 - **Arte refeita:** ícones, figuras e modelos de todos os itens e personagens, cada arma com o próprio boneco P115 💡 P116 💡 P120 💡 P123 💡 P130 💡 P133 💡 P147 💡
-- **O que se carrega, à vista:** bolsas, aljavas, armas nas costas e na cintura, capas, anéis e o Boo no ombro do Minsc P124 💡 P125 🔨 P188 💡 P189 💡 P190 💡
-- **Gestos:** varinha na mão, beber a poção, ler o pergaminho, frascos que voam iguais ao ícone P185 🔨 P186 🔨 P187 💡
+- **O que se carrega, à vista:** bolsas, aljavas, capas, anéis e o Boo no ombro do Minsc P124 💡 P188 💡 P189 💡 P190 💡
+- **Frascos que voam** iguais ao ícone P187 💡
 - **Raça e classe no corpo:** asas, chifres, olhos, escamas e auras P193 💡 P194 💡
 - **Luz e escuridão** valendo para cada raça P192 💡
-- **Escolhas que mudam o alinhamento**, com marca nas respostas P182 📋 P183 📋
 - **A mesma saga no celular:** retirada da lista P42 ➖
-- **Mais classes e feiticeiros dos livros**, o discípulo do dragão completo, monge e ladrões revistos P200 🔨 P201 💡 P202 💡 P203 💡 P204 💡
+- **Mais classes e feiticeiros dos livros**, o discípulo do dragão completo, monge e ladrões revistos P201 💡 P202 💡 P203 💡 P204 💡
 - **Corpos à altura:** modelos para as classes novas, voo, o elemento visível no golpe, um corpo só por personagem e a equipe igual às fotografias P207 💡 P208 💡 P209 💡 P210 💡 P213 💡 P222 💡
 - **Itens das fotografias**, com o que Sarevok, Kagain e Dorn carregam P211 💡 P214 💡 P215 💡 P216 💡
 - **Palavras de feitiço:** dois pacotes, todas as vozes, com legenda; e legenda nas falas P217 💡 P218 💡 P219 💡 P220 💬 P221 💡
 - **Toda opção de fala à vista**, com o requisito quando ele falta P212 💡
+- **Familiares e companheiros animais:** todos os tipos dos livros à escolha, que seguem o dono, lutam, carregam itens e aparecem no corpo dele P230 💡 P237 💡 P238 💡 P251 💡 P252 💡 P253 💡 P254 💡 P255 💡 P256 💡 P257 💡 P259 💡 P260 💡 P261 💡 P262 💡 P263 💡 P264 💡 P269 💡 P272 💡 P273 💡 P277 💡 P278 💡 P279 💡 P280 💡
+- **Quem o personagem é:** corpo, identidade, tratamento e afinidade na criação, reconhecidos em conversa P241 💡 P242 💡 P243 💡 P244 💡
+- **Viagem com peso:** suprimentos, cansaço e encontros sorteados nos descansos, sem nunca impedir de terminar o jogo P245 💡 P246 💡 P247 💡 P248 💡 P249 💡 P250 💡
+- **Os mortos ficam:** corpos que permanecem no lugar e podem ser carregados, com aviso antes de partir sem eles P265 💡 P266 💡 P267 💡 P268 💡 P271 💡
+- **Inimigos com tática** também nos dois Icewind Dale P226 💡
 - **Planescape: Torment**, só depois desta saga pronta P225 💬
 
 ## Bastidores
 
-Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 ✅, testes sem ninguém por perto P75 ✅, toda queda investigada P24 ✅, nenhum pedido esquecido P135 ✅, organização, espaço e custo P45 ✅ P73 ✅ P74 ✅ P136 ✅ P137 ✅ P160 🔨.
+Pedidos que cuidam do trabalho, e não do jogo: provas em cópia idêntica P72 ✅, testes sem ninguém por perto P75 ✅, toda queda investigada P24 ✅, nenhum pedido esquecido P135 ✅, análise do plano e das cópias de ensaio P274 ✅ P326 ✅, organização, espaço e custo P45 ✅ P73 ✅ P74 ✅ P136 ✅ P137 ✅ P160 🔨.
 
 ## Componentes dos livros e das revisões de falhas
 
@@ -311,9 +422,7 @@ O que cada um faz, pelo número com que se instala. Cada componente traz no pró
 | 1640 | Em Athkatla, item que solta magia sozinho não chama mais os Magos Encapuzados |
 | 1650 | Retratos do sétimo e do oitavo da equipe |
 | 1660 | Encontros sorteados em bandos coerentes, em número à altura da equipe |
-| 1680 | Abertura de Siege of Dragonspear: a equipe não dorme mais no chão |
 | 1690 | Inimigo aprisionado por magia também conta como caído |
-| 1700 | O familiar atravessa de um jogo ao outro e acompanha o dono |
 | 1710 | O que ficou no baú da viagem de Siege of Dragonspear chega a Shadows of Amn |
 | 1720 | Emboscadas de viagem de Baldur's Gate sorteadas |
 | 1730 | Tabelas do Livro do Jogador: classe de armadura, furtividade e magia |
@@ -342,181 +451,13 @@ O que cada um faz, pelo número com que se instala. Cada componente traz no pró
 | 1960 | A Neera convidada volta a conversar e continua convidada depois de morrer |
 | 1970 | O que ficou no Vale do Vento Gelado aparece à venda no resto da saga. Entra na próxima versão |
 | 1980 | Os oito martelos de arremesso do Icewind Dale 2 voam como martelos |
-
-## Chegaram agora
-
-Ainda sem lugar nas seções acima.
-
-- P226 💡 Versão 2: levar a inteligência de luta do Stratagems aos dois Icewind Dale (inimigos usarem magias, poções, alvos e pedidos de ajuda como no Baldur's Gate)
-- P227 🔨 Equipe com 8 (6 mais 2 convidados) nas missões que só fazem sentido assim, em toda a saga; exemplo a seguir à risca: resgate da Dynaheir, com o Minsc de 7º e ela de 8ª, sem mandar ninguém embora
-- P228 🔨 O 7º e o 8º aparecem como personagem normal: retrato na tela e acesso ao inventário, ficha e magias
-- P229 ✅ Os convidados e os que saem da equipe também lançam Encontrar Familiar e ficam com o familiar deles depois de sair
-- P230 💡 Familiar segue o dono sempre, com botão para ligar e desligar ao clicar no familiar, como nos roteiros da equipe
-- P231 🔨 Controlar os 2 convidados como qualquer um da equipe, inclusive na luta em dificuldade extrema: clicar, mandar andar, atacar, usar item e lançar magia
-- P232 ✅ Diário, notas escritas pelo jogador e tudo que é anotado ao longo do jogo vão junto por toda a saga
-- P233 ✅ Um diário de cada jogo para colecionar: item com ícone de livro de couro e o emblema do jogo (Black Pits, BG1, SoD, BG2, ToB, IWD1, IWD2), que abre para ler o que se viveu ali; os originais desses livros também se guardam
-- P234 ✅ Algumas casas para a equipe pela saga, inclusive a de Siege of Dragonspear que ele viu em um mod
-- P235 ✅ Começo de Siege of Dragonspear: a equipe não dorme no chão enquanto o protagonista está na cama; a cena tem de fazer sentido
-- P236 ✅ Quem sai da equipe com o familiar mantém também a vida extra e os outros benefícios que o familiar dá ao dono
-- P237 💡 Todos os tipos de familiar que existem em D&D, somados aos originais sem substituir nenhum
-- P238 💡 Tela ao lançar Encontrar Familiar para escolher QUALQUER familiar, sem trava de alinhamento: foto das conversas, modelo em jogo, habilidades, magias que terá no futuro, nome e, se possível, cores
-- P239 📋 Inimigos sorteados e variados em todos os lugares da saga: uma rolagem de dados decide quem aparece (xvarts, kobolds, ladrões, gibberlings e outros, com magos e clérigos no meio), em vez de sempre os mesmos tipos; exemplo dele: a estrada para o Braço Amigo e para Beregost
-- P240 📋 Sempre uma quantidade maior de inimigos, à altura da equipe: nunca um ou dois gibberlings contra 6 a 8 personagens
-- P241 💡 Corpo na criação de personagem: masculino, feminino, de dupla natureza ou sem sexo, adaptado aos livros e jogos oficiais
-- P242 💡 Identidade, tratamento e origem na criação (masculino, feminino, neutro; de nascença, espírito distinto do nascimento, transmutado, mutável), adaptados aos livros e jogos oficiais
-- P243 💡 Afinidade na criação (homens, mulheres, ambos, sem interesse), separada do corpo e da identidade, fechando os romances que não combinam
-- P244 💡 Reconhecimento pontual em conversa do corpo, da identidade e da origem, coerente com Forgotten Realms, sem reescrever a campanha
-- P245 💡 Suprimentos para acampar: descansar fora de pousada ou casa consome suprimento
-- P246 💡 Cansaço e fadiga realistas, pela Constituição de cada personagem: não dá para viajar dias seguidos a pé sem descansar
-- P247 💡 Viagem muito longa exige suprimento suficiente antes de partir, sem nunca impedir de terminar o jogo
-- P248 💡 A viagem relata quantas vezes a equipe descansou, e os descansos aumentam o tempo de viagem
-- P249 💡 Em cada descanso da viagem rolam os dados: aparecem inimigos ou não
-- P250 💡 Se um personagem precisa descansar, todos descansam junto
-- P251 💡 Exportar o personagem leva o familiar junto, já evocado, de um jogo para o outro
-- P252 💡 Na criação do personagem, quem escolhe Encontrar Familiar pode começar o jogo com ele já evocado ou não: a pergunta vem logo depois de escolher a magia
-- P253 💡 Personagem já criado antes ou exportado que tenha Encontrar Familiar no repertório vê a mesma pergunta depois de pôr o nome
-- P254 💡 Todo recrutável que lança Encontrar Familiar ou a tem por habilidade especial já começa o jogo com o familiar evocado ao lado, onde as regras, os livros e a história permitirem
-- P255 💡 O familiar dos recrutáveis age sozinho: segue o dono, ataca inimigos e o resto, por roteiro automático
-- P256 💡 Recrutável que só alcança a magia lendo pergaminho não começa com familiar: só ganha um se o Rafael fizer isso jogando
-- P257 💡 O familiar de cada recrutável é escolhido pela história, personalidade e características dele, entre todos os familiares (originais e acrescentados)
-- P258 ✅ Revisar, antes de implementar, a ideia de recrutáveis que evocam criatura específica (Tiax, Faldorn, Hexxat e outros) a terem como companheira, com as regras, livros, jogos e a história de D&D e Forgotten Realms
-- P259 💡 Criatura evocada específica vira companheira do recrutável, personalizada como os familiares, só no que o Rafael aprovar da revisão
-- P260 💡 Analisar TODOS os companheiros da saga que evocam criatura específica que só eles podem, e aplicar a decisão A a cada um (os exemplos Tiax, Faldorn e Hexxat são regra geral)
-- P261 💡 Companheiro animal ou criatura pode ser guardado no inventário; animal grande e morto-vivo num compartimento mágico ou artefato que caiba na história do jogo
-- P262 💡 Companheiro animal e familiar podem ser ressuscitados por poder ou pergaminho, e tudo volta como se nunca tivessem morrido
-- P263 💡 Patrulheiro pode escolher ter ou não um animal como companheiro
-- P264 💡 Todo recrutável em que caiba já começa com familiar ou animal companheiro, escolhido pela personalidade, história e contexto dele
-- P265 💡 Toda criatura morta deixa cadáver que fica no lugar até a equipe descansar ou viajar, inclusive recrutáveis e personagens criados
-- P266 💡 O cadáver de companheiro, familiar ou animal pode ser coletado e carregado no inventário, ocupando espaço e peso, como os corpos das missões; ao ressuscitar, o ícone some e ele surge do feitiço, como o familiar
-- P267 💡 Ícone de cadáver próprio para cada recrutável e para cada personagem da equipe que o Rafael trouxe
-- P268 💡 Para personagem criado depois, ícone de cadáver genérico por raça, sexo e tipo de personagem
-- P269 💡 Familiares e companheiros não ocupam o limite de criaturas evocadas
-- P270 ✅ Limite de criaturas evocadas: manter se as regras dos livros e dos jogos o tiverem; senão, remover
-- P271 💡 Aviso antes de descansar ou viajar quando fica um corpo para trás, com a opção de recolher; vale também para familiares e companheiros animais
-- P272 💡 Companheiros e familiares carregam itens no próprio inventário, com o peso que as regras permitem, e podem levar bolsas
-- P273 💡 Companheiros e familiares equipam e usam itens conforme o corpo (dedos para anel, por exemplo), a inteligência e as regras dos livros e jogos
-- P274 ✅ Apresentar o plano de implementação de tudo o que ele pediu sobre companheiros e a lista do que ele ainda não decidiu
-- P275 🧪 Quem lança Encontrar Armadilhas (magia ou pergaminho), ou acha armadilha por dom próprio, também desarma, se couber nas regras, nos livros de D&D e em Forgotten Realms; o ladrão deixa de ser obrigatório para seguir a saga
-- P276 🔨 Tudo no jogo segue os livros de regras: ler o livro e ver aquilo acontecer no jogo, unificado em toda a saga; vale para tudo o que existe e para o que for acrescentado depois (a apoteose do discípulo de dragão e o voo são só exemplos)
-- P277 💡 Boo como companheiro animal: anda ao lado do Minsc no mapa e, quando vai para o inventário, aparece no ombro dele
-- P278 💡 Familiar guardado aparece no dono, como o texto dele diz (o pseudodragão com a cabeça para fora da bolsa é o exemplo): vale para todos os familiares em que couber
-- P279 💡 Bolsa carregada por companheiro animal ou familiar aparece no corpo dele, como no personagem; arma e item equipados aparecem no corpo, e o que está só no inventário não aparece
-- P280 💡 Modelos novos feitos para as duas formas de gráfico do jogo (a lisa e a de pixel, que ele mais usa), sem contorno preto desenhado
-- P281 🔨 Icewind Dale 1 comeca sem nada; tudo o que se ganha nele (itens, livros, ouro, derrotas, inimigo mais forte, diario, notas) entra junto no Icewind Dale 2, da equipe e dos convidados
-- P282 🔨 Voltar dos dois Icewind Dale para o lugar onde a saga parou com tudo o que se ganhou nos dois, sem perder nada fora do que a história tira, e poder usar e colecionar até o fim do Trono de Bhaal
-- P283 📋 Convidado que morre: não ressuscita sozinho na ida ao Vale; da para levar o corpo (no inventário) até ter feitiço, pergaminho ou templo, e ressuscita sem problema em qualquer jogo
-- P284 🔨 Andar a vontade por todo jogo ja concluido, ir e voltar entre todos (BG1, Dragonspear, BG2, Trono, Icewind Dale 1 com Heart of Winter e Trials of the Luremaster, Icewind Dale 2), para fazer missão que ficou para trás, também com a saga inteira fechada
-- P285 🔨 Saber sempre, e antes, o que se perde de forma irreversivel por história, enredo ou contexto (missões que se excluem, pontos sem volta)
-- P286 🔨 Viagens aos dois Icewind Dale com história profunda e imersiva: destino que atravessa passado e futuro, as visoes do xamã Hjollder e da Visionaria da Escuridão Fria; ele le as falas do mago e decide
-- P287 🔨 Mago novo, num mod nosso, no lugar do Maladernoth: adivinho especialista muito velho e fora da curva, dentro das regras; motivo das duas viagens ligado ao portal, a Belhifet e ao sacrifício de Jerrod no 1, e ao equivalente no 2; so com base oficial
-- P288 🔨 Luth Hornraven em combate: o de 1281 e o velho, entre os chefes mais dificeis da saga, so com o que o livro da ao transmutador; nada se rouba nem cai, so uma carta (três versões); matar o de 1281 tem consequencia sem volta
-- P289 🧪 Itens dos Icewind Dale 1 e 2 que a equipe não pegou aparecem a venda no resto da saga, em lojas certas e no jogo certo para a força de cada um; arma única de escolha (a forjada) não aparece nas outras formas; descrição ganha so uma frase com a data e o motivo de ter saido do Norte, sem mudar a história original
-- P290 🔨 Páginas do mago no diario de cada Icewind Dale: a PRIMEIRA diz se aceitamos ou não a viagem (na 1 e na 2) e, no Vale, se falamos com ele ou não (no 2 ele pede para não falar, e entende)
-- P291 🔨 O diario de cada Icewind Dale FECHA com uma página sobre o mago: quem foi, o que fez, como terminou, sem ponta solta
-- P292 🔨 Consequencia BEM PESADA por matar Luth Hornraven em qualquer época: dentro do Icewind Dale 1, dentro do 2, e fora deles, antes ou depois de completar o 1 ou o 2, porque sem ele os mercenários nunca chegam ao passado para lutar e vencer
-- P293 🔨 A volta de cada Icewind Dale acontece quando a equipe pede: no 1, vai ao Luth mais novo e pede que ele guarde as coisas até ela voltar; vencer não expulsa ninguém do Vale; com explicação pela história, regras e livros
-- P294 🔨 A vitória do Icewind Dale 1 leva a equipe a casa do xamã Hjollder, em Kuldahar: a mesma fala gravada e a conversa original do fim do jogo, com um texto a mais em que ele leva de volta ao Heart of Winter (Lonelywood); dali ela anda a vontade e, quando quiser ir embora, fala com o Luth na taverna para guardar os itens
-- P295 📋 A funda gira na mão com a bala à vista, na cor da bala que vai ser atirada
-- P296 📋 A flecha no arco e o virote na besta aparecem, antes do tiro, na cor da munição que vai ser atirada
-- P297 📋 A corda do arco e a da besta aparecem e se movem com o tiro
-- P298 🔨 Corrigir as animações de arremesso do martelo e da lança (e das outras armas de arremesso): a arma sai da mão, voa certa e volta a aparecer
-- P299 ✅ Armas de arremesso, fundas, arcos, bestas e as munições, com as variantes, sempre à venda nas lojas correspondentes de todos os jogos da saga
-- P300 ✅ Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma
-- P301 📋 Mod de preconceito de raça e sub-raça em toda a saga: quem fala com um drow, um duergar ou um meio-orc reage à raça, tanto se for o protagonista quanto se for alguém da equipe que está falando (exemplos dele: o protagonista bardo drow, a Astrid duergar, a Bodil meia-orc, malvista por orcs e pela maioria dos humanos). É para o final do projeto
-- P302 🧪 Toda pessoa que vem falar com a equipe vai sempre até o protagonista, em vez de parar em qualquer um que encontrar; procurar primeiro se já existe mod que faça isso
-- P303 📋 Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas
-- P304 📋 Equilibrar todas as classes e raças sem fugir das regras: nenhuma classe melhor que as outras nem obrigatória
-- P305 📋 O preconceito de raça nunca tira do personagem registro de diário, conversa, missão ou informação: só acrescenta o comentário maldoso, com base na história e no contexto do mundo
-- P306 📋 Ninguém repete a mesma frase: a cada conversa a pessoa diz o que ainda não disse, até uma frase final que mostra que não tem mais nada a contar nem registro a dar; hoje as falas saem por sorteio e é preciso insistir
-- P307 📋 Quem só tem registros de diário e informações que o personagem já obteve com outra pessoa vai direto para a frase genérica de que não quer conversar
-- P308 🔨 Dados de base de todas as armas conforme os livros, revisando lança, bastarda, clava, maça, alabarda, lança de arremesso e as demais (as citadas são exemplo): dado, dado contra grandes, velocidade, tipo de dano, mãos e regra especial (bastarda em duas mãos, lança contra carga)
-- P309 🔨 Itens mágicos equilibrados por tipo de arma: 5 pontos em qualquer perícia (clava, lança, bastarda, maça, alabarda são exemplos) tem de valer a pena na saga inteira, não só a espada longa
-- P310 🔨 Resistência a dano perfurante (e a cortante e contundente) dos monstros revisada pelos livros, porque lança e outras perfurantes só levam desvantagem
-- P311 🧪 Martelo de arremesso com dano de esmagamento; machado de arremesso com o tipo de dano do livro (corte, ou perfurante se a regra der)
-- P312 🔨 Martelo de duas mãos no jogo
-- P313 🔨 Estilos de luta equilibrados pelos livros: arma única que compense não usar escudo, duas armas que preste antes do nível 3, duas mãos revisado (lança e alabarda), e escudo deixando de ser obrigatório
-- P314 📋 Montar a equipe do jeito que quiser: com qualquer classe e qualquer arma dá para vencer a saga
-- P315 📋 Todo poder usado por inimigo, chefe ou NPC (exemplo dele: os do Baeloth no Black Pits 1) revisado e desenvolvido como feitiço de verdade, mesmo que o jogador nunca o alcance por feiticeiro ou pergaminho: regra, livro, rodadas, duração e efeito bem estabelecidos
-- P316 🔨 Nenhuma habilidade, poder nato, poder de sacerdote, poder especial ou de chefe sem um feitiço completo e bem explicado: reescrever o que está sem nome, sem texto ou mal feito
-- P317 📋 Todo feitiço, poder nato e habilidade especial pode ser dado a um personagem pelo EEKeeper e funciona nele como feitiço perfeito
-- P318 📋 Poder criar um membro de equipe diferente, que não existe no jogo (exemplo dele: uma fada), com todas as habilidades próprias dele prontas para atribuir
-- P319 🧪 Revisar todos os kits de magos (principalmente os especialistas e o adivinhador), sacerdotes e druidas, o mestre das feras e todas as classes mal desenvolvidas, partindo dos relatos da internet sobre problemas, defeitos e regras não seguidas
-- P320 🔨 Nenhuma classe ou kit melhor que os outros nem obrigatório: qualquer escolha diverte a saga inteira
-- P321 📋 Nenhum item, arma ou estilo de luta melhor que todos os outros
-- P322 🔨 Unificar e reescrever todas as classes, kits e habilidades numa regra só, pelos livros, usando também as edições novas (exemplo dele: discípulo de dragão com apoteose, voo e poderes), para ninguém ficar preso a uma classe, arma ou estilo jogando sozinho ou na dificuldade máxima
-- P323 🔨 Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece
-- P324 📋 Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro
-- P325 🔨 Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam
-- P326 ✅ Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada
-- P327 🔨 Junto das classes, reformular TODAS as habilidades passivas e perícias (skills) do jogo pelos manuais, livros e regras: os três casos que ele citou se fazem ao pé da letra e valem de modelo para tudo que é parecido
-- P328 🧪 Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras
-- P329 🧪 Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais
-- P330 🧪 Punga em combate: tentar roubar item do inimigo automaticamente enquanto ataca corpo a corpo
-- P331 🔨 Ser mau ou ter péssima reputação precisa ter vantagens de verdade (mais dinheiro, mais coisas, mais poder), sem sair sempre perdendo e sem depender de matar e pilhar todo mundo; tudo de fonte oficial, nada inventado
-- P332 🔨 Ser mau ou ter péssima reputação não pode estragar o jogo: missões, história e companheiros continuam possíveis
-- P333 🔨 Atitudes, e não só conversas, mudam o alinhamento para bom, neutro ou mau (matar inocente, roubar, ajudar, trair)
-- P334 🔨 Patrulheiro (e Perseguidor, Arqueiro, Mestre das Feras) com metade da chance de se esconder e de silêncio fora da natureza, como no livro, e com compensação para não ficar pior que as outras classes
-- P335 🔨 Sacerdote de Ilmater sem armadura e sem expulsar mortos-vivos, com uma habilidade inata própria de Ilmater que não seja absorver para si o dano dos companheiros (ele joga a saga sem levar dano)
-- P336 🔨 Todas as magias valem a pena: a maioria hoje é inútil; compensar a magia ruim ou criar efeitos novos dentro das regras e dos livros, para nenhuma ser obrigatória nem perder em tudo para outra do mesmo círculo
-- P337 🔨 Magias de adivinhação úteis em combate, e as adivinhações revelando mais informações e outros aspectos do que estamos reformulando, quando couber no universo do jogo
-- P338 📋 Poções, varinhas, pergaminhos, itens de uso, efeitos e magias de itens e amuletos equilibrados e bem feitos, como as classes, as armas e as magias
-- P339 📋 Todos os itens que existem no jogo bem formulados e à venda, inclusive os que foram mal feitos ou que nunca apareceram em loja
-- P340 🔨 Item quebrado de tão forte (exemplo dele: arco de deus) reformulado para ficar equilibrado, como tudo no jogo
-- P341 📋 Lei nova do projeto (29/12/2026): jogo equilibrado de forma geral; nenhum item, arma, classe, raça, magia ou estilo melhor que os outros nem obrigatório para a equipe de 6 mais poderosa; pode misturar regras novas (5ª edição, Baldur's Gate 3), sempre de fonte oficial
-- P342 🔨 Especialista em besta e especialista em funda tão bons quanto o especialista em arco: hoje o arco é obrigatório numa equipe forte (exemplo dele; vale para toda arma de longe, arremesso inclusive)
-- P343 🔨 Lançamento de feitiço refeito com base no Icewind Dale: cada magia mantém a animação da escola dela (exemplo dele: os orbes roxos da Bola de Fogo), misturada com o elemento, a cor ou uma referência do poder que vai sair (na Bola de Fogo, os mesmos orbes misturados em fogo), como quem abre um portal para a dimensão de onde a magia vem
-- P344 🔨 Animações das próprias magias (projétil, explosão, área, aura e efeito em quem recebe) refeitas e melhoradas com base nas do Icewind Dale, em todos os feitiços
-- P345 🔨 Arma arremessada voa na velocidade que condiz: faca, martelo e machado hoje são lentos no ar (exemplos dele; vale para toda arma e objeto que se joga, dardo e azagaia inclusive)
-- P346 📋 Arma com dano de elemento ou magia mostra o rastro dele: fogo, gelo, raio, ácido, magia e os demais, no caminho do arremesso e no caminho do golpe corpo a corpo
-- P347 🔨 Mais formas de arremessar e de golpear, somadas às originais e sorteadas, para nunca ver sempre o mesmo movimento
-- P348 📋 Novos movimentos de mãos ao lançar feitiço, diferentes para cada tipo de magia (escola ou efeito), mantendo os originais
-- P349 📋 Movimentos próprios para as magias de sacerdote, diferentes dos do mago
-- P350 📋 Movimentos próprios para as magias de druida, diferentes dos do mago e dos do sacerdote
-- P351 📋 Revisar todas as animações originais dos personagens e somar mais movimentos a elas
-- P352 📋 Nenhuma ação do jogo sem animação própria
-- P353 📋 Discípulo de dragão com movimento do corpo ao soprar (fogo e os outros elementos)
-- P354 📋 Movimento próprio para detectar armadilhas e ilusões e para desarmar armadilhas (e abrir fechaduras)
-- P355 📋 Movimento próprio para roubar, de pessoas e de animais
-- P356 🔨 Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta
-- P357 🔨 Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros
-- Componente 1990: Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu
-- Componente 2000: Armas de arremesso, balas, flechas e setas de +1 a +4 e dos quatro elementos, sempre à venda nas lojas de armas de toda a saga
-- Componente 2010: Antes de cada passagem sem volta da saga, um aviso na tela e no diário enquanto ainda dá para ficar
-- Componente 2020: Três itens pedem a Força que a descrição deles diz
-- Componente 2030: No Trono de Bhaal, o Espírito do Destino também traz os companheiros do Baldur's Gate 1 e de Dragonspear
-- Componente 2035: Na captura do fim de Dragonspear, o que ficou no chão vai com a equipe em vez de sumir
-- Componente 2060: Quem vem conversar com a equipe vai até o protagonista, e não até o primeiro que encontrar
-- Componente 2070: Armas com os números do livro: lança de duas mãos, arremesso que corta, esmaga ou perfura, alabarda que perfura ou corta e bastarda mais rápida
-- Componente 2080: Martelo de duas mãos: o malho dos livros, comum e de +1 a +4, com boneco e ícone próprios, à venda em cada jogo
-- Componente 2100: Espada bastarda também com as duas mãos: uma habilidade da arma troca a empunhadura
-- Componente 2110: Dano contra criaturas grandes, como na tabela do livro: longa, bastarda, montante, katana, curta, lança, alabarda, malho e mangual
-- Componente 2120: Estilos de luta do livro: duas mãos mais rápida com 1 ponto, ambidestro com 2 pontos em duas armas, e o texto das perícias certo
-- Componente 2130: O sacerdote de Mask tem a perícia de achar e desarmar armadilhas do livro: 15% por nível, no máximo 95%
-- Componente 2140: Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save
-- Componente 2150: Perícias do livro: Mover-se em Silêncio e Esconder-se nas Sombras têm cada uma o seu efeito
-- Componente 2160: A Evasão vale também contra Golpe Sagrado e Doença Profana, e a descrição de quatro druidas e do Dançarino das Sombras conta tudo o que eles ganham
-- Componente 2170: No Icewind Dale a morte do protagonista encerra a partida, como no resto da saga, e a gravação automática por intervalo funciona
-- Componente 2180: Trono de Bhaal: quem é mau ou mal-afamado também recebe o que Yoshimo deixou no templo de Ilmater
-- Componente 2190: Classes e kits pelos livros: os poderes que cada um devia ter e não tinha, com a fonte de cada número em docs/FICHAS-CLASSES.md
-- Componente 2200: Conta de virtude: o que o herói diz e faz soma pontos, com aviso na tela (a troca de alinhamento vem desligada)
-- Componente 2210: Icewind Dale: matar morador inocente volta a pesar na reputação, como no jogo original
-- Componente 2220: BG2: sete missões pagam ao lado mau perto do que pagam ao bom (valores do aTweaks, de aVENGER e Wisp, licença CC BY-NC-SA 3.0)
-- Componente 2230: Todo poder lançado por criatura tem nome, ícone e descrição completa de feitiço
-- Componente 2240: Cores nas conversas: a resposta boa em verde, a má em vermelho e a que não muda nada em azul (dá para desligar nas opções)
-- Componente 2250: Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo
-- Componente 2260: Poderes que não faziam nada: a aura da salamandra e a cura dos monges do Icewind Dale 2, e a flecha de fogo do Olho da Águia
-- Componente 2270: Arcos, bestas, fundas e dardos com cadência equilibrada pelos livros (nenhum obrigatório)
-- Componente 2280: Força nas armas de longe com limite: dardo até +3, adaga arremessada, funda e arco até +4
-- Componente 2290: Magias que valem o que o livro diz: Barreira Elemental contra fogo e frio mágicos (vale a maior proteção), Armadura em outro, Detectar Invisibilidade e Detectar o Mal com duração
-- Componente 2300: Classe de Armadura dos itens igual à do texto, incluindo a deflexão do Icewind Dale 2
-- Componente 2310: Bestas da Velocidade e de Repetição à venda nos dois Icewind Dale
-- Componente 2320: Ao conjurar, o elemento da magia (fogo, frio, raio, sagrado e outros) aparece por cima do brilho da escola
-- Componente 2330: Arma de arremesso usada de perto golpeia como outra arma de mão: o ataque a mais só vale no arremesso
-- Componente 2340: Quem recebe a magia, e o projétil dela, com o desenho do Icewind Dale
-- Componente 2350: Itens de teste, sem livro que os descreva, ficam fora do jogo
-- Componente 2360: O Escudo de Fogo do Balor marca quem o tem
-- Componente 2370: Adaga, dardo, azagaia, machado e martelo arremessados voam mais depressa
-- Componente 2380: Armas guardadas no corpo em paz, mãos livres ao conjurar, e varinha, poção e pergaminho na mão de quem usa
+| 1990 | Nos dois Icewind Dale, o inimigo em alerta vai atrás de quem está vivo e por perto, não do corpo de quem morreu |
+| 2030 | No Trono de Bhaal, o Espírito do Destino também traz os companheiros do Baldur's Gate 1 e de Dragonspear |
+| 2035 | Na captura do fim de Dragonspear, o que ficou no chão vai com a equipe em vez de sumir |
+| 2140 | Jogo novo no Trono de Bhaal: a Mudança para Matador chega sempre, e não some ao carregar o primeiro save |
+| 2170 | No Icewind Dale a morte do protagonista encerra a partida, como no resto da saga, e a gravação automática por intervalo funciona |
+| 2250 | Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo |
+| 2360 | O Escudo de Fogo do Balor marca quem o tem |
 
 # Por dentro do projeto
 

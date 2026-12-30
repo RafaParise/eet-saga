@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Magias que valem: as três sem página no livro (Drenagem de Larloch, Devorador de Almas, Causar Ferimentos Leves em Massa) decididas pelo manual do jogo de origem
 - Gestos: varinha e sombra certas em partida; a prova do pergaminho cortava o uso antes dos 20 tiques; hipótese da azagaia refutada
 - Medidor das magias soma pulso, efeito por segundo, carga, arma criada e misseis juntos (9 de 9 com a partida); 55 a decidir viram 2, com a decisão de cada uma; Rebento de Nuvens fere (cinco lancamentos)
 - Gestos: sombra do corpo antigo fora do objeto, objeto so com o braço no lugar, um diario por partida

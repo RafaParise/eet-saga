@@ -61,5 +61,8 @@
  "sppr333": "fica: dois ataques por rodada, e a mordida envenena e paralisa",
  "sppr411": "fica: fere na hora e envenena por um turno; a Carga Estática leva um turno entre os raios",
  "sppr519": "fica: cobre a área por 12 pulsos e freia quem anda nela",
- "spwi404": "fica: já fere mais que no livro e cobre mais área que a Muralha"
+ "spwi404": "fica: já fere mais que no livro e cobre mais área que a Muralha",
+ "spwi119": "fica: não existe no livro (é do Baldur's Gate, 1998, 1 a 4 de dano); fere pouco, mas não erra, o Escudo não barra e devolve 4 de vida a quem lança",
+ "spwi628": "fica: não existe no livro (é do Icewind Dale: Heart of Winter, 3d8, igual aqui); poupa dano porque cada morto vira esqueleto da equipe e dá +1 em três atributos",
+ "sppr523": "fica: não existe no livro (é do Icewind Dale, 1d8 +1 por nível, metade com salvaguarda, igual aqui); é a única do círculo que só pega inimigo em volta"
 }
