@@ -79,3 +79,20 @@ def test_quem_so_atinge_inimigo_tem_inimigo():
         k = list(d.TODOS).index(p) + 1
         i = next(n for n, x in enumerate(f) if f"mira{k}." in x)
         assert "255" in f[i] and "128" not in f[i] and "128" in " ".join(f[i + 1:i + 5])
+
+
+def test_gemeo_muda_um_campo_so():
+    """cada cruzamento da Aura (30/12) tem de diferir do gemeo comum so no campo que diz, senao a partida nao prova nada"""
+    spl = bytearray(0x72 + 40 + 48 * 2)
+    struct.pack_into("<IH", spl, 0x64, 0x72, 1)
+    struct.pack_into("<I", spl, 0x6A, 0x72 + 40)
+    struct.pack_into("<H", spl, 0x72 + 40, 318)
+    struct.pack_into("<H", spl, 0x72 + 88, 232)
+    base = d.gemeo(spl, 4, 8)
+    onde = lambda muda: {i for i, (a, b) in enumerate(zip(base, d.gemeo(spl, 4, 8, muda))) if a != b}
+    assert onde({"alcance": 15}) == {0x72 + 0x0E}
+    assert onde({"projetil": 473}) == {0x72 + 0x26, 0x72 + 0x27}
+    assert onde({"tira": 232}) <= {0x72 + 88, 0x72 + 89, *range(0x72 + 88 + 0x14, 0x72 + 88 + 0x1C)}
+    assert onde({"area": 232}) == {0x72 + 90}
+    with pytest.raises(ValueError):
+        d.gemeo(spl, 4, 8, {"tira": 7})

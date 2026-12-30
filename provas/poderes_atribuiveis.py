@@ -35,6 +35,19 @@ ICONES = {"idwi899": "spwi819c", "iwin231": "spcl423c", "iwin277": "sppr510c", "
 DO_LIVRO = {1: 9, 2: 7}
 # {original: copia nata}: criatura que tem o original no livro e pergunta se ainda o tem (HaveSpellRES da Madae) ficaria muda com o tipo trocado. O original fica, e a pessoa ganha a copia
 COPIAS = {"iwpr801": "uvpr801"}
+# 30/12, em partida: com o op 232 so em quem lanca, ele chega antes da area e o motor recusa o resto do mesmo feitico; quem lancava ficava sem os outros sete efeitos. Pela area, chega por ultimo, e todos ganham o que a descricao promete. No jogo todo so a Aura Sagrada e assim.
+GATILHO = """// Aura Sagrada: a cegueira de quem ataca (op 232) vai pela area, como os outros efeitos: so em quem lanca, ela barrava o resto para ele (medido em partida, 30/12/2026)
+ACTION_IF FILE_EXISTS_IN_GAME ~iwpr801.spl~ BEGIN
+  COPY_EXISTING ~iwpr801.spl~ ~override~
+    READ_LONG 0x6a uv_o
+    FOR (uv_k = uv_o; uv_k + 47 < SOURCE_SIZE; uv_k += 48) BEGIN
+      READ_SHORT uv_k uv_e
+      READ_BYTE (uv_k + 2) uv_a
+      PATCH_IF uv_e = 232 AND uv_a = 1 BEGIN WRITE_BYTE (uv_k + 2) 2 END
+    END
+  BUT_ONLY
+END
+"""
 CLICA = {1, 3, 4, 5, 7}
 PEDE_ALGUEM = {102: "lado", 104: "raca", 105: "classe", 106: "especifico", 107: "sexo"}
 CRIA = 67
@@ -157,7 +170,7 @@ BEGIN
     BUT_ONLY
   END
 END
-""" if tipos else "") + (f"""// o dono pergunta se ainda tem o original no livro: o original fica, e a pessoa ganha a copia nata
+""" if tipos else "") + (GATILHO + f"""// o dono pergunta se ainda tem o original no livro: o original fica, e a pessoa ganha a copia nata
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_copias BEGIN
 {copias}
 END

@@ -26,9 +26,13 @@ CONTROLE = {"SPIN118": ("controle: Invisibilidade, nato que nunca teve defeito",
 TODOS = {**PODERES, **CONTROLE}
 # feitos so para a prova, com todas as formas no botao de habilidades: (copia de, tipo, nivel)
 FEITOS = {"UVGAF20": ("SPPR111", 2, 1), "UVGAF41": ("SPPR111", 4, 1), "UVGAF40": ("SPPR111", 4, 0), "UVGAF31": ("SPPR111", 3, 1), "UVGAF01": ("SPPR111", 0, 1), "UVGFE41": ("BGWI927", 4, 1),
-          "UVGEP41": ("BGWI930", 4, 1), "UVGAS48": ("IWPR801", 4, 8), "UVGAV47": ("IWPR729", 4, 7)}
+          "UVGEP41": ("BGWI930", 4, 1), "UVGAS48": ("IWPR801", 4, 8), "UVGAV47": ("IWPR729", 4, 7),
+          "UVGA8P": ("IWPR801", 4, 8, {"projetil": 473}), "UVGA8R": ("IWPR801", 4, 8, {"alcance": 1}), "UVGA8X": ("IWPR801", 4, 8, {"tira": 232}), "UVGA8B": ("IWPR801", 4, 8, {"tira": 318}),
+          "UVGA8C": ("IWPR801", 4, 8, {"area": 232}), "UVGA7P": ("IWPR729", 4, 7, {"projetil": 471}), "UVGA7R": ("IWPR729", 4, 7, {"alcance": 15})}  # 30/12: quem lanca a Aura Sagrada nao a recebe, e a de Vitalidade sim: cruzar o que as separa
 GEMEOS = {"UVGAF40": ("nato de nivel 0", HEROI, None), "UVGAF31": ("tipo 3, nivel 1", HEROI, None), "UVGAF01": ("tipo 0, nivel 1", HEROI, None), "UVGFE41": ("Forma Eterea, nato de nivel 1", HEROI, 20),
-          "UVGEP41": ("Encantar Pessoa, nato de nivel 1", ALVO, 5), "UVGAS48": ("Aura Sagrada, nato de nivel 8", HEROI, 325), "UVGAV47": ("Aura de Vitalidade, nato de nivel 7", HEROI, 44), "UVPASSO": ("Passo Ligeiro do meio-elfo do bosque", HEROI, 176)}
+          "UVGEP41": ("Encantar Pessoa, nato de nivel 1", ALVO, 5), "UVGAS48": ("Aura Sagrada, nato de nivel 8", HEROI, 325), "UVGAV47": ("Aura de Vitalidade, nato de nivel 7", HEROI, 44), "UVGA8P": ("Aura Sagrada com o projetil da Vitalidade", HEROI, 325),
+          "UVGA8R": ("Aura Sagrada com alcance 1", HEROI, 325), "UVGA8X": ("Aura Sagrada sem o op 232", HEROI, 325), "UVGA8B": ("Aura Sagrada sem o op 318", HEROI, 325),
+          "UVGA8C": ("Aura Sagrada com o op 232 pela area", HEROI, 325), "UVGA7P": ("Vitalidade com o projetil da Sagrada", HEROI, 44), "UVGA7R": ("Vitalidade com alcance 15", HEROI, 44), "UVPASSO": ("Passo Ligeiro do meio-elfo do bosque", HEROI, 176)}
 SO_INIMIGO = {"IBODHI4", "DRGRBRHT"}  # o texto diz que so atinge inimigo: o alvo, neutro, vira inimigo na hora da mira e volta ao lugar depois (30/12: contra o neutro o uso saia e o dano nao)
 USOS = 2  # com sobra, o botao nao some depois de usado, e cada poder fica sempre no mesmo lugar da barra
 LANCA = 9000  # ms do clique ao save: o mais lento desta lista leva 4,2 s, e o projetil anda
@@ -57,7 +61,7 @@ def consertados(copia, pasta):
     return {f"override/{n}.spl": (raiz / f"override/{n}.spl").read_bytes() for n in [*ruins, *(pa.COPIAS[n] for n in ruins if n in pa.COPIAS)]}
 
 
-def gemeo(spl, tipo=4, nivel=1):
+def gemeo(spl, tipo=4, nivel=1, muda=None):
     """o mesmo feitico com o tipo (1 mago, 2 sacerdote, 4 nato) e o nivel trocados e todas as formas no botao de habilidades: se so o gemeo lanca, o que prende e o tipo"""
     b = bytearray(spl)
     struct.pack_into("<H", b, 0x1C, tipo)
@@ -65,6 +69,21 @@ def gemeo(spl, tipo=4, nivel=1):
     o, n = struct.unpack_from("<IH", b, 0x64)
     for k in range(n):
         struct.pack_into("<H", b, o + 40 * k + 2, 4)
+    muda = muda or {}
+    for campo, onde in (("alcance", 0x0E), ("projetil", 0x26)):
+        if campo in muda:
+            for k in range(n):
+                struct.pack_into("<H", b, o + 40 * k + onde, muda[campo])
+    if "tira" in muda or "area" in muda:
+        op = muda.get("tira", muda.get("area"))
+        achou = [z for z in range(struct.unpack_from("<I", b, 0x6A)[0], len(b), 48) if struct.unpack_from("<H", b, z)[0] == op]
+        if len(achou) != 1:
+            raise ValueError(f"esperava um op {op}, achei {len(achou)}")
+        if "area" in muda:  # de quem lanca (1) para todos os que o projetil alcanca (2)
+            b[achou[0] + 2] = 2
+        else:  # vira op 321 de um feitico que nao existe: nao faz nada
+            struct.pack_into("<H", b, achou[0], 321)
+            b[achou[0] + 0x14:achou[0] + 0x1C] = b"UVNADA\0\0"
     return bytes(b)
 
 
@@ -176,8 +195,8 @@ def main():
             postos = {} if "--sem-conserto" in sys.argv else {copia / n: b for n, b in consertados(copia, z + "/j").items()}
         # neutro, 900 de vida, nao passa em salvaguarda
         postos[copia / f"override/{ALVO}.cre"] = q.bicho(q.mm.alvo(q.mm.gm.Leitor(copia), "a"), ALVO, ficha={0x271: 1, 0x272: 1, **{0x54 + i: 30 for i in range(5)}, 0x24: 0x84, 0x25: 3, 0x26: 0x84, 0x27: 3})
-        for n, (de, tipo, nivel) in FEITOS.items():
-            postos[copia / f"override/{n}.spl"] = gemeo(q.mm.gm.Leitor(copia).ler(de.lower(), "spl"), tipo, nivel)
+        for n, (de, *como) in FEITOS.items():
+            postos[copia / f"override/{n}.spl"] = gemeo(q.mm.gm.Leitor(copia).ler(de.lower(), "spl"), *como)
         if "UVPASSO" in TODOS:
             import provar_racas_consertadas as pr
             with tempfile.TemporaryDirectory(prefix="racas-", dir=Path.home() / ".cache") as z:

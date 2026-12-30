@@ -77,6 +77,9 @@ def test_conserto_instala_duas_vezes_igual_e_so_mexe_na_barra(tmp_path):
     (t / "lang/pt_BR/dialog.tlk").write_bytes(b"TLK V1  \0\0" + struct.pack("<II", 1, 18 + 26) + b"\0" * 26)
     (t / "lang/en_US").symlink_to("pt_BR")
     antes = {"nato": spl(4, 1, 2, formas=3), "mago0": spl(1, 0, 2, b"tem"), "soicone": spl(1, 3, 2), "idwi899": spl(1, 6, 2, livro=b""), "iwpr801": spl(2, 8, 2, b"SPPR801B", livro=b"SPPR801C")}
+    efs = b"".join(struct.pack("<HB", op, alvo) + b"\1" * 45 for op, alvo in ((0, 1), (232, 1), (232, 5)))  # so o do meio e o gatilho que barrava quem lanca
+    antes["iwpr801"] += efs
+    antes["nato"] += efs
     for n, b in antes.items():
         (t / f"override/{n}.spl").write_bytes(b)
     S = {"nato": dict(tipo=4, nivel=1, ic="spwi304c"), "mago0": dict(tipo=1, nivel=0, ic="x"), "soicone": dict(tipo=1, nivel=3, ic="spwi304c"), "idwi899": dict(tipo=1, nivel=6, ic=""), "iwpr801": dict(tipo=2, nivel=8, ic="sppr801c"), "naoha": dict(tipo=4, nivel=1, ic="x")}
@@ -95,6 +98,10 @@ def test_conserto_instala_duas_vezes_igual_e_so_mexe_na_barra(tmp_path):
     assert cabeca == {"nato": (4, 1), "mago0": (4, 1), "soicone": (1, 3), "idwi899": (1, 6), "iwpr801": (2, 8)}  # o que tem dono no livro nao muda
     c = voltas[0]["uvpr801"] if "uvpr801" in voltas[0] else (t / "override/uvpr801.spl").read_bytes()
     assert struct.unpack_from("<H", c, 0x1C) == (4,) and c[:0x1C] == voltas[0]["iwpr801"][:0x1C] and p.formas(c) == p.formas(voltas[0]["iwpr801"])
+    certo = bytearray(efs)
+    certo[48 + 2] = 2
+    assert voltas[0]["iwpr801"][-144:] == c[-144:] == bytes(certo)
+    assert p.GATILHO in p.Path(p.__file__).with_suffix(".tph").read_text(encoding="utf-8")
     for n in ("nato", "mago0", "soicone"):  # fora a posicao e o icone do botao, nem um byte
         a, b = bytearray(antes[n]), bytearray(voltas[0][n])
         for o, *_ in p.formas(antes[n]):
