@@ -28,6 +28,24 @@ def test_ferir_so_conta_golpe_de_perto_que_passa_do_encanto():
     assert not p.fere_o_chefe({**a, "golpes": [(2, {"perf"})]}, {"imune": [], "res": {}})
 
 
+def test_a_que_comeca_arremessando_nao_serve():
+    alvo, tipos = {"imune": (), "res": {}}, next(iter(p.fere.ler_arma(_punhal(1, 2))["golpes"]))[1]
+    assert tipos and p.fere_o_chefe(p.fere.ler_arma(_punhal(1, 2)), alvo) and not p.fere_o_chefe(p.fere.ler_arma(_punhal(2, 1)), alvo)
+
+
+def _punhal(*modos):
+    """um punhal +2 com um golpe por modo (1 = de perto, 2 = arremesso)"""
+    b = bytearray(0x72 + 56 * len(modos))
+    b[:8] = b"ITM V1  "
+    struct.pack_into("<I", b, 0x60, 2)
+    struct.pack_into("<IH", b, 0x64, 0x72, len(modos))
+    for i, m in enumerate(modos):
+        o = 0x72 + 56 * i
+        b[o], b[o + 0x18], b[o + 0x16] = m, 1, 4
+        struct.pack_into("<H", b, o + 0x1C, 2)
+    return bytes(b)
+
+
 def test_nivel_cabe_na_experiencia_e_ignora_o_resto_da_linha():
     t = {"FIGHTER": {"1": "0", "2": "2000", "3": "4000", "41": "-1", "X": "9"}}
     assert [p.nivel_de(t, 2, x) for x in (0, 3999, 4000)] == [1, 2, 3]

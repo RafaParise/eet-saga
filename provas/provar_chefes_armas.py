@@ -183,8 +183,8 @@ def melhores(linhas, pericia, classes, serve):
 
 
 def fere_o_chefe(arma, alvo):
-    """algum golpe de perto passa da defesa dele"""
-    return any(modo == 1 and tipos and fere.fere({"enc": arma["enc"], "flags": arma["flags"], "tipos": tipos}, alvo) for modo, tipos in arma["golpes"])
+    """a arma comeca pelo golpe de perto, e algum deles passa da defesa dele. A que comeca arremessando fica fora: a de pilha sai da mao na primeira jogada (30/12: dois da equipe forte lutaram com o Sarevok no soco)"""
+    return bool(arma["golpes"]) and arma["golpes"][0][0] == 1 and any(modo == 1 and tipos and fere.fere({"enc": arma["enc"], "flags": arma["flags"], "tipos": tipos}, alvo) for modo, tipos in arma["golpes"])
 
 
 def mais_forte(linhas, classes, serve):
