@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Gestos: sombra do corpo antigo fora do objeto, objeto so com o braço no lugar, um diario por partida
 - Proposta P336: Ar, Água, Djinn e Aliados feitos; as 55 a decidir com a decisão de cada uma e os números da partida
 - 2290 parte 11: Incinerador queima duas rodadas, Toque Macabro espanta morto-vivo, Lâmina de Fogo +2, Jato de Espinhos por nível, Causar Ferimentos Médios sem salvaguarda e Muralhas de Fogo por cinco rodadas; do inimigo nada muda
 - Fala de 29/12 triada

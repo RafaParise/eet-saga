@@ -3,7 +3,7 @@
 
 O corpo toma a pose de arquivos que ele ja tem: varinha = tiro com arco (SA, o braco vai para onde a pessoa olha), pocao = besta (SX, a mao no rosto), pergaminho = conjurar
 (CA, as maos juntas no peito). O lugar da mao se mede em cada corpo: um ponto (direita, frente, altura) achado nas direcoes em que o braco se destaca do corpo, e dele saem as 16.
-Escreve em SAIDA: UVUSnnnn.bam (um por icone, 16 ciclos = 16 direcoes), uvusar.txt (item, desenho, gesto) e uvmaos.bin (por corpo: nome em 8 letras e 3 gestos x 16 direcoes x (x, y)).
+Escreve em SAIDA: UVUSnnnn.bam (um por icone, 16 ciclos = 16 direcoes), UVVAZIO.bam (nada: toma o lugar da sombra do corpo antigo quando se desenha o objeto), uvusar.txt (item, desenho, gesto) e uvmaos.bin (por corpo: nome em 8 letras e 3 gestos x 16 direcoes x (x, y)).
 Uso: python3 usadas.py montar JOGO SAIDA
      python3 usadas.py conferir JOGO              saida 0 = todo item que se usa e todo corpo que tem as poses estao nas listas, com o desenho igual ao que sai do icone de agora
      python3 usadas.py folha JOGO SAIDA.png [--corpo CHMB1] [--itens POTN08,SCRL09,WAND02]
@@ -32,7 +32,7 @@ GRANDE = (19, 12, 15)                              # tamanho do objeto na tela, 
 
 FLAUTA = ("BRDFLUT",)                                 # tipo varinha, mas se leva a boca
 SEM_OBJETO = ("JL#CCLRC", "JL#CFGTR", "JL#CMAGE", "JL#CTHIF")  # o icone e uma roupa inteira: faz o gesto sem nada na mao
-MAOS, USAR = "uvmaos.bin", "uvusar.txt"
+MAOS, USAR, VAZIO = "uvmaos.bin", "uvusar.txt", "UVVAZIO.BAM"
 
 
 def matriz(d):
@@ -122,6 +122,10 @@ def forma(ty, m):
     return (r[:, ::-1] if a > b else r), "aponta" if ty == 35 else "rolo"  # a ponta e o lado mais largo
 
 
+def comprime(c):
+    return b"BAMCV1  " + struct.pack("<I", len(c)) + zlib.compress(c, 9)
+
+
 def objeto(b, ty, gesto):
     """bytes do BAM do objeto na mao, a partir do BAM do icone"""
     qs, cic, pal = g.le_quadros(b)[:3]
@@ -140,8 +144,7 @@ def objeto(b, ty, gesto):
         o[y:y + k.shape[0], x:x + k.shape[1]] = k
         quadros.append((o, LADO // 2, LADO // 2))
         ciclos.append([d])
-    c = g.grava(quadros, ciclos, pal)
-    return b"BAMCV1  " + struct.pack("<I", len(c)) + zlib.compress(c, 9)
+    return comprime(g.grava(quadros, ciclos, pal))
 
 
 def itens(f):
@@ -167,7 +170,7 @@ def _um(x):
 def tudo(jogo):
     """({arquivo: bytes}, [corpos sem figura])"""
     f = g.Fonte(jogo)
-    out, nomes, linhas = {}, {}, []
+    out, nomes, linhas = {VAZIO: comprime(g.grava([(np.zeros((1, 1), np.uint8), 0, 0)], [[0]], bytes(1024)))}, {}, []
     its = itens(f)
     for ic, ty, gesto in sorted({x[1:] for x in its if x[1]}):
         nomes[ic, ty, gesto] = n = f"UVUS{len(nomes):04d}"

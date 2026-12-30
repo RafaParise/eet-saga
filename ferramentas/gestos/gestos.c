@@ -13,7 +13,7 @@
  *   lugares da mao: usadas.py (uvusar.txt, uvmaos.bin, UVUSnnnn).
  * Pergaminho que lanca magia (P357). O motor le o pergaminho e, em seguida, faz a pessoa conjurar. Conjuracao que comeca logo depois de um pergaminho e dele: ele flutua diante da pessoa,
  *   abaixo do brilho, ate ela acabar. Magia da memoria nao tem pergaminho antes, e nao mostra nada.
- * UVGESTOS_LOG=arquivo anota cada mudanca, e UVGESTOS_CEGA=1 anota sem mudar o desenho (so para a prova). */
+ * UVGESTOS_LOG=arquivo anota cada mudanca em arquivo.PID (um por partida), e UVGESTOS_CEGA=1 anota sem mudar o desenho (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
 #include <link.h>
@@ -23,6 +23,7 @@
 #include <string.h>
 #include <strings.h>
 #include <sys/mman.h>
+#include <unistd.h>
 
 static const unsigned char ID[20] = {0x42, 0x47, 0x82, 0x1a, 0x11, 0x69, 0x2c, 0xc5, 0xa3, 0xe5, 0xa2, 0xa5, 0x5b, 0x72, 0x12, 0x54, 0xf0, 0xb1, 0x04, 0xeb};
 static uintptr_t base;
@@ -65,6 +66,7 @@ static const struct forma N = {{0, 0xd00, 0x1db0, 0x1888, 0x1360}, 0xd10, 0, 0, 
 #define ARMA_NA_FRENTE(a) EM(int, (a) + f->na_frente)
 #define ULTIMA_DIRECAO(a) EM(unsigned char, (a) + f->ultima) /* dai em diante e espelho, ou o arquivo E no corpo antigo */
 #define PALETA_PROPRIA(a) EM(int, (a) + 0xba8)
+#define SOMBRA_V(a) EM(char *, (a) + 0x43d0) /* o corpo antigo tem a sombra em figura a parte, desenhada sempre; o novo a traz no proprio corpo */
 /* CVidCell */
 #define RECURSO 0x108
 #define NOME 0x110
@@ -151,7 +153,7 @@ static struct item *itens;
 static struct maos *maos;
 static int nitens = -1, nmaos;
 static const char *const POSE[3] = {"SA", "SX", "CA"};
-/* os quadros da pose, um a cada dois tiques; o ultimo fica. [corpo novo, corpo antigo]. O ultimo e o FICA do usadas.py, onde a mao foi medida */
+/* os quadros da pose, um por tique; o ultimo fica, e so com ele o objeto aparece: antes, a mao ainda nao chegou ao lugar dele. [corpo novo, corpo antigo]. O ultimo e o FICA do usadas.py, onde a mao foi medida */
 static const unsigned char SOBE[2][3][6] = {{{2, 3, 4, 5, 6, 6}, {3, 4, 5, 6, 7, 8}, {10, 11, 30, 30, 30, 30}}, {{1, 2, 3, 5, 5, 5}, {3, 4, 5, 6, 6, 6}, {0, 0, 0, 0, 0, 0}}};
 static const int SOBRA[3] = {10, 24, 10}; /* tiques que a pose dura depois do uso: a pocao sai na hora, e e so aqui que se ve beber */
 #define LOGO 30   /* tiques entre o uso do pergaminho e a conjuracao que e dele */
@@ -282,7 +284,8 @@ static int pose(const struct forma *f, char *a, int g, int d, int lado_e, struct
     snprintf(fim, sizeof fim, "%s%s", POSE[q], lado_e ? "E" : "");
     char *elmo = COM_ELMO(a) && EM(char *, a + f->parte[ELMO]) ? a + f->parte[ELMO] + (f->g1 - f->parte[CORPO]) : 0;
     *p = (struct pose){figura(nome, fim), elmo ? figura(EM(uint64_t, elmo + NOME), fim) : 0, v->usa->obj ? figura(v->usa->obj, "") : 0, f == &N ? d : d / 2,
-                       SOBE[f == &V][q][t < 0 ? 0 : t / 2 > 5 ? 5 : t / 2], q == LER, 0, m->xy[q][d][0], m->xy[q][d][1]};
+                       SOBE[f == &V][q][t < 0 ? 0 : t > 5 ? 5 : t], q == LER, 0, m->xy[q][d][0], m->xy[q][d][1]};
+    if (p->quadro != SOBE[f == &V][q][5]) p->obj = 0;
     return !!p->corpo;
 }
 
@@ -414,10 +417,17 @@ static mede_t *mede_n, *mede_v;
 static void objeto(desenha_t *desenha, const struct forma *f, char *a, struct antes *b, void *v, void *m, int *p, unsigned u, unsigned w, void *c, int x, int y, int z, unsigned char h, char *s) {
     int r[4] = {0, 0, QUADRADO, QUADRADO}, meio[2] = {QUADRADO / 2, QUADRADO / 2}, onde[2] = {p[0] + b->x, p[1] + b->y}; /* sozinho, no lugar do corpo, com a moldura dele */
     int arma = COM_ARMA(a), elmo = COM_ELMO(a), cor = PALETA_PROPRIA(a);
-    char *corpo = EM(char *, a + f->parte[CORPO]);
+    char *corpo = EM(char *, a + f->parte[CORPO]), *sombra = 0, *vazio;
+    if (f == &V) { /* sem isto a sombra da pessoa sai outra vez, ao lado do objeto */
+        uint64_t nome;
+        memcpy(&nome, "UVVAZIO", 8);
+        if (!(vazio = figura(nome, ""))) return;
+        sombra = SOMBRA_V(a), SOMBRA_V(a) = vazio;
+    }
     COM_ARMA(a) = COM_ELMO(a) = PALETA_PROPRIA(a) = 0, EM(char *, a + f->parte[CORPO]) = b->obj;
     desenha(a, v, m, r, onde, meio, u, w, c, x, y, z, h, s);
     COM_ARMA(a) = arma, COM_ELMO(a) = elmo, PALETA_PROPRIA(a) = cor, EM(char *, a + f->parte[CORPO]) = corpo;
+    if (f == &V) SOMBRA_V(a) = sombra;
 }
 #define GANCHOS(F, desenha, mede) \
     static void desenha##_novo(char *a, void *v, void *m, void *r, void *p, void *q, unsigned u, unsigned w, void *c, int x, int y, int z, unsigned char h, char *s) { \
@@ -452,19 +462,25 @@ static void mede_uso(char *s, const char *o_que, int seguido) { /* o tique do pr
     if (!seguido || s != quem || RELOGIO(s) - quando > 3) fprintf(diario, "%u %d %s\n", RELOGIO(s), EM(int, s + 0x48), o_que), fflush(diario);
     quem = s, quando = RELOGIO(s);
 }
+static void volta(char *s, short r) { /* como o motor respondeu, quando muda: diz por que um uso nao acabou */
+    static char *quem;
+    static short que;
+    if (diario && (s != quem || r != que)) fprintf(diario, "%u %d volta %d espera %d livre %d\n", RELOGIO(s), EM(int, s + 0x48), r, ESPERA(s), LIBERADO(s)), fflush(diario);
+    quem = s, que = r;
+}
 static uint64_t usa_novo(char *s, char *alvo) {
     mede_uso(s, "pede", 1);
     usando = s;
     uint64_t r = usa(s, alvo);
     usando = 0;
-    return depois(s, r), r;
+    return volta(s, r), depois(s, r), r;
 }
 static uint64_t usa_ponto_novo(char *s) {
     mede_uso(s, "pede", 1);
     usando = s;
     uint64_t r = usa_ponto(s);
     usando = 0;
-    return depois(s, r), r;
+    return volta(s, r), depois(s, r), r;
 }
 static unsigned gasta_novo(char *s, short lugar, short qual) {
     if (usando == s) mede_uso(s, "gasta", 0), marca(s);
@@ -514,11 +530,12 @@ __attribute__((constructor)) static void entra(void) {
         {GASTA, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x49, 0x89, 0xfe, 0x41, 0x55}, (void *)gasta_novo, &gasta}};
     enum { N = sizeof G / sizeof *G };
     int certo = 0;
+    char nome[4096];
     dl_iterate_phdr(acha, &certo);
     if (!certo) return;
     for (int i = 0; i < N; i++)
         if (memcmp((void *)(base + G[i].onde), G[i].b, G[i].n)) return;
-    if (getenv("UVGESTOS_LOG")) diario = fopen(getenv("UVGESTOS_LOG"), "a"), cega = !!getenv("UVGESTOS_CEGA");
+    if (getenv("UVGESTOS_LOG")) snprintf(nome, sizeof nome, "%s.%d", getenv("UVGESTOS_LOG"), getpid()), diario = fopen(nome, "a"), cega = !!getenv("UVGESTOS_CEGA");
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;
     for (int i = 0; i < N; i++) {

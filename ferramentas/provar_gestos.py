@@ -86,7 +86,7 @@ def feitico_meio():
     return out, ps + " log:UVREF.fim", [[f"{k}{n}" for n in range(5)] for k in SEQ]
 
 
-COISAS = {"potn08": "beber", "scrl03": "ler", "wand03": "varinha"}
+COISAS = {"potn99": "beber", "scrl03": "ler", "wand03": "varinha"}
 
 
 def usar(c):
@@ -120,7 +120,7 @@ def pergaminho():
 
 
 def tempos(diario):
-    """[(tiques do pedido ao gasto)] de cada uso anotado no diario"""
+    """[tiques do pedido ao gasto] de cada uso anotado no diario de UMA partida (em duas o numero do personagem e o mesmo)"""
     out, pede = [], {}
     for l in diario.read_text().splitlines():
         x = l.split()
@@ -221,9 +221,10 @@ def main(argv=None):
             gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
         alvo = a.copia / "override/uvmalva.cre"
         os.environ["UVABRIU_SO"] = "" if a.sem_biblioteca else crash_eet.com_convidados(a.copia)["LD_PRELOAD"]  # o gamescope apaga o LD_PRELOAD: o foto_jogo o repoe a partir daqui
-        diario = (a.destino / "gestos.log").resolve()  # um so para todas as partidas: cada uma escreve "entrou"
+        diario = (a.destino / "gestos.log").resolve()  # a biblioteca poe o numero do processo no fim: um por partida
         os.environ["UVGESTOS_LOG"] = str(diario)
-        diario.unlink(missing_ok=True)
+        for x in a.destino.glob("gestos.log*"):
+            x.unlink()
         os.environ.pop("UVGESTOS_CEGA", None)
         if a.cega:
             os.environ["UVGESTOS_CEGA"] = "1"
@@ -243,11 +244,13 @@ def main(argv=None):
         print("folha em", f, f"fotos que faltam: {n}")
     if a.usar:
         junta(a.destino, casos)
-    if not a.so_folha and not a.sem_biblioteca and (not diario.is_file() or diario.read_text().count("entrou") < len(casos)):
+    if not a.so_folha and not a.sem_biblioteca and sum("entrou" in x.read_text() for x in a.destino.glob("gestos.log.*")) < len(casos):
         print("SEM PROVA: a biblioteca nao entrou em todas as partidas")
         return 2
     if a.usar and not a.so_folha:
-        print("tiques do pedido ao gasto, por uso:", tempos(diario))
+        for x in sorted(a.destino.glob("gestos.log.*")):
+            t = x.read_text()
+            print("tiques do pedido ao gasto,", next((c for c in COISAS if f"usa {c.upper()}" in t), "?"), tempos(x))
     return 0 if not falta and (a.feitico or a.usar or a.pergaminho or all(pn.lidos(a.destino / c) for c in casos)) else 2
 
 

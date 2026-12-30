@@ -87,3 +87,15 @@ def test_o_tempo_de_cada_uso_sai_do_diario(tmp_path):
     f = tmp_path / "d.log"
     f.write_text("entrou\n10 7 pede\n11 7 usa WAND03\n30 7 gasta\n40 9 pede\n50 7 pede\n50 7 gasta\n")
     assert provar_gestos.tempos(f) == [20, 0]
+
+
+def test_o_objeto_so_aparece_com_o_braco_no_lugar():
+    assert "if (p->quadro != SOBE[f == &V][q][5]) p->obj = 0;" in C and "t < 0 ? 0 : t > 5 ? 5 : t]" in C
+
+
+def test_a_sombra_do_corpo_antigo_nao_sai_de_novo_com_o_objeto():
+    """a figura vazia tem um quadro so, sem nenhum ponto pintado, e a biblioteca a procura por este nome"""
+    b = u.comprime(u.g.grava([(np.zeros((1, 1), np.uint8), 0, 0)], [[0]], bytes(1024)))
+    qs, cic = u.g.le_quadros(b)[:2]
+    assert len(qs) == len(cic) == 1 and not qs[0][0].any()
+    assert f'memcpy(&nome, "{u.VAZIO[:-4]}", 8)' in C and len(u.VAZIO[:-4]) == 7
