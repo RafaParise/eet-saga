@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Pedidos: mais doze estados acertados com o que ja existe e o que falta
+- Leva 13 montando
+- Pedidos: estados acertados com o que ja foi provado em copia (P182, P183, P295 a P297, P352 a P355)
 - P339: 2430 sem os 22 que ja tem loja e sem as 6 formas de outro item; 16 unicos do tesouro sorteado so depois de onde se acham
 - Leva 13 montando; oficios com movimento escritos
 - P353: lista dos sopros; 2440: item drow vira po com o setimo e o oitavo (parise-linux)

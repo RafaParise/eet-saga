@@ -59,3 +59,8 @@ def test_completar_soma_e_nao_apaga_o_motivo_de_la(tmp_path):
 def test_tesouro_dado_por_companheiro_vale_so_no_jogo_dele():
     assert set(o.so_do_tesouro({"BG1": "sorteio t < dlg coranj < x", "IWD1": "sorteio t < are id1", "ToB": "sorteio t < dlg hexxatj < y"})) == {"IWD1"}
     assert set(o.so_do_tesouro({"BG1": "are bg1", "IWD1": "sorteio t < are id1"})) == {"BG1", "IWD1"}
+
+
+def test_area_so_nos_campos_de_nome():
+    d = b"x" * 4 + b"aran\0\0\0\0" + b"zz" + b"baranor\0" + b"\0" * 10  # um nome no campo 4 e um texto fora dele
+    assert list(o.campos(d, 0, 1, 32, (4,))) == ["aran"] and list(o.campos(d, 0, 1, 32, (24,))) == []

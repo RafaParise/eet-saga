@@ -47,12 +47,12 @@ def jogo_da_area(n):
     return next((j for r, j in AREAS if re.match(r, n)), None)
 
 
-def campos(d, o, n, tam, pula=0x20):
-    """os nomes de recurso que cabem em cada estrutura da area, menos o nome dela"""
+def campos(d, o, n, tam, onde):
+    """os nomes de recurso nos campos ONDE de cada estrutura da area (IESDP, are_v1)"""
     for i in range(n):
-        p = o + tam * i
-        for k in range(p + pula, min(p + tam, len(d)) - 7, 4):
-            if d[k] > 32 and (r := res(d[k:k + 8])):
+        for k in onde:
+            p = o + tam * i + k
+            if p + 8 <= len(d) and (r := res(d[p:p + 8])):
                 yield r
 
 
@@ -136,11 +136,14 @@ class Grafo:
 
     def montar(self):
         l, le, amigos = self.l, struct.unpack_from, self.companheiros()
+        self.de_companheiro = set().union(*amigos.values()) if amigos else set()
         for n in self.tem["cre"]:
             d = l.ler(n, "cre")
             if d[:8] != b"CRE V1.0":
                 continue
             no, (o, q) = ("cre", n), le("<II", d, 0x2BC)
+            if res(d[0x280:0x2A0]) in amigos:
+                self.de_companheiro.add(res(d[0x2CC:0x2D4]))
             self.poe(no, {res(d[p:p + 8]) for p in range(o, min(o + 20 * q, len(d) - 19), 20) if not le("<I", d, p + 0x10)[0] & 8})
             self.liga[no] |= self.nos({res(d[0x248 + 8 * k:0x250 + 8 * k]) for k in range(5)}, "bcs") | self.nos({res(d[0x2CC:0x2D4])} | amigos.get(res(d[0x280:0x2A0]), set()), "dlg")
         for n in self.tem["bcs"]:
@@ -178,9 +181,14 @@ class Grafo:
             o, = le("<I", d, 0x78)
             self.poe(no, {res(d[o + 20 * k:o + 20 * k + 8]) for k in range(q)})
             nomes = {res(d[0x94:0x9C])}
-            for off, qt, tam in ((le("<I", d, 0x54)[0], le("<H", d, 0x58)[0], 0x110), (le("<I", d, 0x5C)[0], le("<H", d, 0x5A)[0], 0xC4), (le("<I", d, 0x60)[0], le("<I", d, 0x64)[0], 0xC8),
-                                 (le("<I", d, 0x70)[0], le("<H", d, 0x74)[0], 0xC0), (le("<I", d, 0xA8)[0], le("<I", d, 0xA4)[0], 0xC8), (le("<I", d, 0xC0)[0], 1, 0xE4)):
-                nomes |= set(campos(d, off, qt, tam))
+            dez = range(0, 80, 8)  # dez nomes seguidos
+            for off, qt, tam, onde in ((le("<I", d, 0x54)[0], le("<H", d, 0x58)[0], 0x110, range(0x48, 0x88, 8)),               # ator: conversa, seis roteiros, ficha
+                                       (le("<I", d, 0x5C)[0], le("<H", d, 0x5A)[0], 0xC4, (0x7C,)),                             # gatilho
+                                       (le("<I", d, 0x60)[0], le("<I", d, 0x64)[0], 0xC8, [0x24 + z for z in dez]),             # ponto de emboscada
+                                       (le("<I", d, 0x70)[0], le("<H", d, 0x74)[0], 0xC0, (0x48,)),                             # bau
+                                       (le("<I", d, 0xA8)[0], le("<I", d, 0xA4)[0], 0xC8, (0x80, 0xB8)),                        # porta
+                                       (le("<I", d, 0xC0)[0], 1, 0xE4, [0x48 + z for z in dez])):                               # descanso
+                nomes |= set(campos(d, off, qt, tam, onde))
             self.liga[no] |= self.nos(nomes, "cre", "dlg", "bcs")
         self.balcoes()
         return self
@@ -205,6 +213,12 @@ class Grafo:
                     r[i].setdefault(j, n)
         return r
 
+    def caminho(self, no, j):
+        passos = [no]
+        while no := self.veio.get((no, j)):
+            passos.append(no)
+        return passos
+
     def andar(self):
         """{item: {jogo: caminho}}; '?' = alguem o da, mas nenhuma area chega la"""
         veio, fila = {}, [(no, j, None) for no, js in self.inicio.items() for j in js]
@@ -226,7 +240,7 @@ class Grafo:
                     while j != "?" and (x := veio[x, j]):
                         passos.append(x)
                     r[i][j] = " < ".join(" ".join(p) for p in passos)
-        self.nas_lojas = self.lojas(chega)
+        self.nas_lojas, self.chega, self.veio = self.lojas(chega), chega, veio
         return r
 
 

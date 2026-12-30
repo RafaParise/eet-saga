@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
 """arma_que_fere.py - P314: com qualquer classe e qualquer pericia de arma, ha arma que fere todo inimigo de cada jogo da saga? (so le; univo-core, 30/12/2026)
 
-INIMIGO: toda ficha com experiencia que uma area do jogo poe ou cria (o grafo do origem_dos_itens.py); "hostil" = ja nasce inimiga, "vira" = nasce neutra e so luta se o roteiro ou o jogador quiser. O que o defende da arma: a resistencia a corte, pancada, ponta e projetil (ficha mais o que veste) e a imunidade a arma (efeito 120: por encanto, magica,
+INIMIGO: toda ficha com experiencia que uma area do jogo poe ou cria (o grafo do origem_dos_itens.py); o que so vem de conversa de companheiro (ela anda por todos os jogos), magia ou item vai a parte; "hostil" = ja nasce inimiga, "vira" = nasce neutra e so luta se o roteiro ou o jogador quiser. O que o defende da arma: a resistencia a corte, pancada, ponta e projetil (ficha mais o que veste) e a imunidade a arma (efeito 120: por encanto, magica,
          comum, prata, ferro frio, duas maos), da ficha e do que veste. Resistencia de elemento tambem: arma que da fogo fere quem aguenta o corte.
 ARMA:    a que se alcanca ate aquele jogo: BG1 > SoD > BG2 > ToB; no Vale entra o caminho ate ele (IWD1 depois do BG1, IWD2 depois do BG2). As do Vale NAO contam para os outros, porque a viagem e opcional.
          Arco, besta e funda precisam da municao, e e o encanto DELA que conta. Classe pela trava do item, e so pericia que a classe treina (weapprof.2da).
 FERE:    o golpe passa da imunidade e tira algo: o tipo dele com menos de 100% de resistencia, ou um elemento com menos de 100%.
 NAO VE:  protecao que o inimigo LANCA (Protecao contra Armas Magicas: passa), quantas armas ha para a equipe, se o golpe acerta, imortalidade de roteiro.
 Uso: python3 arma_que_fere.py JOGO [--md ARQ] [--json ARQ]     (~40 s)
-Saida 0 = toda dupla de classe e pericia fere todo inimigo; 1 = ha inimigo que alguma dupla nao fere; 2 = falta dado
+OBRIGATORIO: quem algum bloco que move a historia espera ver morto (gatilhos_chefes.py da EET: capitulo, cena, tela de texto, fim). E lista larga: cena de missao opcional entra. Quem morre e so abre porta fica de fora.
+Saida 0 = toda dupla de classe e pericia fere todo inimigo obrigatorio que nasce hostil; 1 = ha obrigatorio que alguma dupla nao fere; 2 = falta dado
 """
 import argparse
 import json
+import os
 import struct
+import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
-from armas_de_longe import Leitor, alcance, efeitos, resistencias
+from armas_de_longe import Leitor, alcance, efeitos
 from balanco_armas import PERICIAS
 from origem_dos_itens import Grafo
 
@@ -28,7 +32,8 @@ COLUNA = {"guerreiro": "fighter", "patrulheiro": "ranger", "paladino": "paladin"
 CLASSES = {"guerreiro": 0x800, "patrulheiro": 0x200000, "paladino": 0x100000, "clerigo": 0x80, "druida": 0x40000000, "mago": 0x40000, "ladrao": 0x400000, "bardo": 0x40, "monge": 0x20000000}
 TIPOS = {1: ("perf",), 2: ("esm",), 3: ("corte",), 4: ("dist",), 5: ("esm",), 6: ("perf", "esm"), 7: ("perf", "corte"), 8: ("esm", "corte"), 9: ("dist", "esm")}
 ELEMENTO = {0x0: "esm", 0x1: "acido", 0x2: "frio", 0x4: "raio", 0x8: "fogo", 0x10: "perf", 0x20: "veneno", 0x40: "magia", 0x80: "dist", 0x100: "corte", 0x200: "fogo magico", 0x400: "frio magico"}
-RES_ELEM = {"fogo": (0x59, 30), "frio": (0x5A, 28), "raio": (0x5B, 29), "acido": (0x5C, 27), "fogo magico": (0x5E, 84), "frio magico": (0x5F, 85)}
+HISTORIA = {"invulner"}  # o item que o jogo poe em quem nao pode morrer ainda, e o roteiro tira (o coracao do Yaga-Shura): mede-se sem ele, e diz-se quem o usa
+RES_ELEM = {"corte": (0x60, 86), "esm": (0x61, 87), "perf": (0x62, 88), "dist": (0x63, 89), "fogo": (0x59, 30), "frio": (0x5A, 28), "raio": (0x5B, 29), "acido": (0x5C, 27), "fogo magico": (0x5E, 84), "frio magico": (0x5F, 85)}
 MUNICAO = {5: "arco", 0x1F: "besta", 0x0E: "funda"}
 LANCADOR = {103: 0x1F, 104: 5, 105: 5, 107: 0x0E}
 DUAS, MALDITA, MAGICA, PRATA, FERRO = 0x2, 0x10, 0x40, 0x100, 0x200
@@ -117,40 +122,59 @@ def veste(l, d, cache):
         if n not in cache:
             b = l.ler(n, "itm")
             cache[n] = [(op, p1, p2) for op, p1, p2, *_ in efeitos(b, struct.unpack_from("<I", b, 0x6A)[0] + 0x30 * struct.unpack_from("<H", b, 0x6E)[0], struct.unpack_from("<H", b, 0x70)[0])] if len(b) >= 0x72 else []
-        yield from cache[n]
+        yield from [("historia", 0, 0)] if n in HISTORIA else cache[n]
 
 
-def inimigos(l, nomes, c1, c2):
+def inimigos(l, nomes, c2):
     r = {}
     for n in nomes:
         d = l.ler(n, "cre")
         if d[:8] != b"CRE V1.0" or not struct.unpack_from("<I", d, 0x14)[0]:
             continue
         ef = [*efeitos_da_ficha(d), *veste(l, d, c2)]
-        re = resistencias(l, d, c1)
+        re = {}
         for t, (p, op) in RES_ELEM.items():
             v = struct.unpack_from("<b", d, p)[0]
             for o, p1, p2 in ef:
                 if o == op:
                     v = p1 if p2 == 1 else v + p1
-            re[t] = v
-        r[n] = {"nome": l.txt(struct.unpack_from("<i", d, 8)[0]) or n, "hostil": d[0x270] >= 200, "xp": struct.unpack_from("<I", d, 0x14)[0], "res": re, "imune": sorted({(p2, p1) for o, p1, p2 in ef if o == 120})}
+            re[t] = max(-100, min(100, v)) if t in ("corte", "esm", "perf", "dist") else v
+        r[n] = {"nome": l.txt(struct.unpack_from("<i", d, 8)[0]) or n, "interno": d[0x280:0x2A0].split(b"\0")[0].decode("latin-1").lower(), "hostil": d[0x270] >= 200, "historia": any(o == "historia" for o, *_ in ef), "xp": struct.unpack_from("<I", d, 0x14)[0], "res": re, "imune": sorted({(p2, p1) for o, p1, p2 in ef if o == 120})}
     return r
 
 
+def comecar_obrigatorios(jogo, pasta):
+    """o levantamento da EET num processo a parte: em paralelo, e porque la ha outro armas_de_longe.py"""
+    f = os.environ.get("EET_FERRAMENTAS") or str(Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/ferramentas")
+    return subprocess.Popen([sys.executable, "gatilhos_chefes.py", str(jogo.resolve()), "--json", f"{pasta}/g.json"], cwd=f, stdout=subprocess.DEVNULL)
+
+
+def obrigatorios(gatilhos):
+    """nomes internos de quem a historia espera ver morto"""
+    return {str(q).lower() for g in gatilhos for q in [*g.get("mortes", ()), *g.get("por_variavel", ())]}
+
+
 def medir(jogo):
+    pasta = tempfile.TemporaryDirectory()
+    p = comecar_obrigatorios(jogo, pasta.name)
     l = Leitor(jogo)
-    alc, c1, c2, sai, total, sabe = alcance(l), {}, {}, [], {}, treina(l.ler("weapprof", "2da").decode("latin-1"))
+    alc, c2, sai, total, sabe, presos = alcance(l), {}, [], {}, treina(l.ler("weapprof", "2da").decode("latin-1")), defaultdict(set)
     g = Grafo(l)
     g.montar().andar()
+    p.wait(300)
+    lido = json.loads(Path(pasta.name, "g.json").read_text(encoding="utf-8"))
+    deve, quantos = obrigatorios(lido if isinstance(lido, list) else lido["gatilhos"]), {}
     for j, antes in CAMINHO.items():
-        arsenal, alvos = armas(l, set().union(*(alc[a]["itm"] for a in antes)), sabe), inimigos(l, sorted(n for (t, n), js in g.chega.items() if t == "cre" and NO_GRAFO.get(j, j) in js), c1, c2)
+        arsenal, alvos = armas(l, set().union(*(alc[a]["itm"] for a in antes)), sabe), inimigos(l, sorted(n for (t, n), js in g.chega.items() if t == "cre" and NO_GRAFO.get(j, j) in js), c2)
         total[j] = (len(alvos), len(arsenal))
+        quantos[j] = sum(a["interno"] in deve for a in alvos.values())
         for n, a in alvos.items():
+            if a["historia"]:
+                presos[j].add(a["nome"])
             nao = sorted(k for k, gs in arsenal.items() if not any(fere(g, a) for g in gs))
             if nao:
-                sai.append({"jogo": j, "ficha": n, **a, "nao": nao, "de": len(arsenal)})
-    return total, sai
+                sai.append({"jogo": j, "ficha": n, **a, "nao": nao, "deve": a["interno"] in deve, "de": len(arsenal), "chamado": any(t in ("itm", "spl") or t == "dlg" and q in g.de_companheiro for t, q in g.caminho(("cre", n), NO_GRAFO.get(j, j)))})
+    return total, sai, presos, quantos
 
 
 def defesa(x):
@@ -171,27 +195,28 @@ def main(argv=None):
     ap.add_argument("--md", type=Path)
     ap.add_argument("--json", type=Path)
     o = ap.parse_args(argv)
-    total, sai = medir(o.jogo)
-    if not all(a and b for a, b in total.values()):
+    total, sai, presos, quantos = medir(o.jogo)
+    if not all(a and b for a, b in total.values()) or not all(quantos[j] for j in ("BG1", "BG2", "Trono de Bhaal")):
         print("SEM PROVA: jogo sem inimigo ou sem arma lida", total)
         return 2
-    m = ["# Arma que fere todo inimigo, por classe e perícia (P314)", "", "Gerado por `arma_que_fere.py JOGO --md`. Não editar à mão. Conta feita nos arquivos, não partida.", "", "| Jogo | Inimigos | Duplas de classe e perícia | Inimigos que alguma dupla não fere |", "|---|---|---|---|"]
-    m += [f"| {j} | {a} | {b} | {sum(x['jogo'] == j for x in sai)} |" for j, (a, b) in total.items()]
+    m = ["# Arma que fere todo inimigo, por classe e perícia (P314)", "", "Gerado por `arma_que_fere.py JOGO --md`. Não editar à mão. Conta feita nos arquivos, não partida.", "", "| Jogo | Inimigos | Obrigatórios | Duplas de classe e perícia | Inimigos que alguma dupla não fere | Obrigatórios e hostis que alguma dupla não fere |", "|---|---|---|---|---|---|"]
+    m += [f"| {j} | {a} | {quantos[j]} | {b} | {sum(x['jogo'] == j for x in sai)} | {sum(x['jogo'] == j and x['deve'] and x['hostil'] and not x['chamado'] for x in sai)} |" for j, (a, b) in total.items()]
     grupos = defaultdict(list)
     for x in sai:
-        grupos[x["jogo"], x["nome"], defesa(x), tuple(x["nao"]), x["hostil"]].append(x)
-    partes = {"Hostil que alguma dupla não fere": [], "Hostil que arma nenhuma fere": [], "Nasce neutro: só importa se virar inimigo": []}
-    for (j, nome, defe, nao, host), xs in sorted(grupos.items(), key=lambda z: (list(CAMINHO).index(z[0][0]), -len(z[0][3]), z[0][1])):
+        grupos[x["jogo"], x["nome"], defesa(x), tuple(x["nao"]), x["hostil"] and not x["chamado"], x["deve"]].append(x)
+    partes = {"Hostil que alguma dupla não fere": [], "Hostil que arma nenhuma fere": [], "Nasce neutro, ou só vem de magia, item ou conversa de companheiro: só importa se virar inimigo": []}
+    for (j, nome, defe, nao, host, deve), xs in sorted(grupos.items(), key=lambda z: (list(CAMINHO).index(z[0][0]), -len(z[0][3]), z[0][1])):
         q = "TODAS" if len(nao) == xs[0]["de"] else "; ".join(f"{p}: {', '.join(c)}" for p, c in sorted(por_pericia(nao).items()))
-        partes[list(partes)[2 if not host else int(q == "TODAS")]].append(f"| {j} | {nome} | {', '.join(x['ficha'] for x in xs[:4])}{' e mais ' + str(len(xs) - 4) if len(xs) > 4 else ''} | {defe} | {q} |")
+        partes[list(partes)[2 if not host else int(q == "TODAS")]].append(f"| {'**obrigatório** ' if deve else ''}{j} | {nome} | {', '.join(x['ficha'] for x in xs[:4])}{' e mais ' + str(len(xs) - 4) if len(xs) > 4 else ''} | {defe} | {q} |")
     for t, ls in partes.items():
         m += ["", f"## {t}: {len(ls)}", "", "| Jogo | Inimigo | Fichas | Defesa | Duplas que não ferem |", "|---|---|---|---|---|", *ls]
+    m += ["", "## Não morre ainda, por história (item INVULNER; medido sem ele)", ""] + [f"- **{j}:** {', '.join(sorted(v))}" for j, v in presos.items()]
     print("\n".join(m))
     if o.md:
         o.md.write_text("\n".join(m) + "\n", encoding="utf-8")
     if o.json:
         o.json.write_text(json.dumps(sai, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return int(any(x["hostil"] for x in sai))
+    return int(any(x["deve"] and x["hostil"] and not x["chamado"] for x in sai))
 
 
 if __name__ == "__main__":

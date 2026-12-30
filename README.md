@@ -15,9 +15,9 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 140 | 50,3% |
-| 🧪 Provado em cópia | 17 | 6,1% |
-| 🔨 Em andamento | 82 | 29,4% |
-| 📋 Na fila | 36 | 12,9% |
+| 🧪 Provado em cópia | 21 | 7,5% |
+| 🔨 Em andamento | 99 | 35,6% |
+| 📋 Na fila | 15 | 5,3% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 2 pedidos encerrados.
@@ -141,7 +141,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **A equipe da casa pronta** | Só os personagens prontos de fábrica | Seis personagens de nível 1, com cores, perícias e biografia, na tela de escolha | equipe | P38 ✅ P71 ✅ P97 ✅ |
 | **Dois convidados além dos seis** | A equipe para em seis | Em trabalho: um sétimo e um oitavo nas missões em que faz sentido, com retrato, inventário, ficha e controle completos, sem mandar ninguém embora | em trabalho | P227 🔨 P228 🔨 P231 🔨 |
 | **O familiar fica com o dono** | | Convidados e quem sai da equipe também lançam Encontrar Familiar, e mantêm o familiar e os benefícios dele | 1700 | P229 ✅ P236 ✅ |
-| **O convidado que morre** | | Pode ser levado e ressuscitado em qualquer jogo, por feitiço, pergaminho ou templo | em trabalho | P283 📋 |
+| **O convidado que morre** | | Pode ser levado e ressuscitado em qualquer jogo, por feitiço, pergaminho ou templo | em trabalho | P283 🔨 |
 | **Quem chega fala com o protagonista** | Quem vem conversar para no primeiro que encontra | Vai até o protagonista | 2060 | P302 🧪 |
 
 ## Raças e sub-raças
@@ -171,23 +171,23 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Bardos com mais repertório** | Espadachim, Bufão e Escaldo só com a própria canção | Também as seis canções do Icewind Dale, com volta à própria quando quiserem | 1100 | P94 ✅ |
 | **Paladino e druida completos** | Na junção dos jogos, o paladino perdeu usos da Proteção contra o Mal, cinco magias do druida ficaram só com o clérigo e duas formas ganharam aceleração indevida | Como no jogo de origem | 1040 1170 990 | P37 ✅ P94 ✅ |
 | **Talentos do Icewind Dale 2** | Não existem fora dele | 45 talentos em toda a saga, escolhidos numa janela na ficha; seguem na exportação, no save e na volta da morte | 1360 | P89 🔨 |
-| **Perícias do Icewind Dale 2** | Na conversão, os testes de perícia dos diálogos viraram testes de atributo | 14 perícias na ficha, e a perícia volta como alternativa em 61 conversas: quem passava continua passando | 1360 | P90 📋 |
+| **Perícias do Icewind Dale 2** | Na conversão, os testes de perícia dos diálogos viraram testes de atributo | 14 perícias na ficha, e a perícia volta como alternativa em 61 conversas: quem passava continua passando | 1360 | P90 🔨 |
 | **Regras lado a lado** | | Texto que explica as diferenças de regra do IWD2 | [documento](docs/COMO-FUNCIONA-O-IWD2.md) | P88 ✅ |
 | **Só o que os livros dão** | | Monge, ladrão de classe única e discípulo do dragão reforçados com o que está nos livros, sem vantagem inventada | 1280 | P199 🔨 |
 | **Kits do Icewind Dale 2 com fonte** | | Cada poder vem do jogo original ou de livro; o que não tinha fonte saiu | 1370 | P199 🔨 |
 | **Poderes de classe como eram** | Trocados por mods | Destruir o Mal, a volta dos Elementais do druida e o sopro da Salamandra; a Aura de Proteção do paladino como no livro | 1400 1390 | P205 ✅ |
 | **O druida soma os dois jogos** | Cada jogo com as suas formas | As formas e as resistências do Baldur's Gate com as do Icewind Dale | 1380 | P205 ✅ |
-| **Nenhuma classe original de fora** | | As dos quatro jogos continuam escolhíveis, e as novas só se somam | conferência | P206 📋 |
+| **Nenhuma classe original de fora** | | As dos quatro jogos continuam escolhíveis, e as novas só se somam | conferência | P206 🔨 |
 | **Tudo segue os livros** | Regras diferentes em cada jogo | Um livro de regras único para a saga, sem poder inventado e sem duas regras que se contradigam | em trabalho | P276 🔨 P325 🔨 |
 | **Classes e kits numa regra só** | | Cada poder que o livro dá e o jogo não dava, com a fonte de cada número em [FICHAS-CLASSES](docs/FICHAS-CLASSES.md); Baldur's Gate 3 e as edições novas também servem de fonte | 2190 2160 2260 | P319 🧪 P322 🔨 P323 🔨 P200 🔨 |
-| **Nenhuma escolha obrigatória** | Algumas classes, armas e magias valem muito mais que as outras | Qualquer classe, raça e equipe chega ao fim da saga | em trabalho | P304 📋 P314 📋 P320 🔨 P341 📋 |
+| **Nenhuma escolha obrigatória** | Algumas classes, armas e magias valem muito mais que as outras | Qualquer classe, raça e equipe chega ao fim da saga | em trabalho | P304 🔨 P314 🔨 P320 🔨 P341 🔨 |
 | **Forte o bastante para jogar só** | | Monge, ladrão, mestre das feras e adivinhador até o fim da saga, com regra de livro | em trabalho | P324 📋 |
 | **Perícias que fazem diferença** | Mover-se em Silêncio só completava o Esconder-se | Cada uma com efeito próprio, armadilhas procuradas de um jeito em cada classe e Punga durante o combate | 2150 2130 | P327 🔨 P328 🧪 P329 🧪 P330 🔨 |
 | **O ladrão deixa de ser obrigatório** | Quem acha a armadilha por magia não a desarma | Também tenta desarmar | 1800 | P275 🧪 |
 | **Patrulheiro na natureza** | | Metade da furtividade fora dela, como no livro, com compensação para não ficar atrás das outras classes | 2190 | P334 🔨 |
 | **Sacerdote de Ilmater** | | Sem armadura e sem expulsar mortos-vivos, com um poder próprio de Ilmater | 2190 | P335 🔨 |
 | **Ser mau também compensa** | Só dá prejuízo | Vantagens de verdade, sem estragar missões, história nem companheiros | 2180 2210 2220 | P331 🔨 P332 🔨 |
-| **O que se faz muda quem se é** | O alinhamento só muda em raras conversas | Atitudes e falas somam pontos, com aviso na tela; as respostas podem aparecer em cores | 2200 2240 | P333 🔨 P182 📋 P183 📋 |
+| **O que se faz muda quem se é** | O alinhamento só muda em raras conversas | Atitudes e falas somam pontos, com aviso na tela; as respostas podem aparecer em cores | 2200 2240 | P333 🔨 P182 🔨 P183 🧪 |
 
 ## Magia
 
@@ -202,10 +202,10 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Transformações que voltam certas** | | Cada forma foi provada em jogo: ao voltar, corpo, itens e cores são os de antes | 3 | P145 ✅ |
 | **Feitiços úteis na dificuldade máxima** | Em Legado de Bhaal todo inimigo ganha 12 níveis, e Dormir deixa de funcionar contra qualquer um | Pegam as mesmas criaturas da dificuldade normal, e nenhuma a mais | 1250 | P181 🔨 |
 | **Terremoto** | A magia de 7º nível parecia não fazer nada | Conferida e provada em jogo | revisão | P162 ✅ |
-| **Magias repetidas** | | Lista das que são iguais entre os jogos, para escolher a melhor versão | [documento](docs/MAGIAS-IGUAIS.md) | P152 🔨 P153 📋 |
+| **Magias repetidas** | | Lista das que são iguais entre os jogos, para escolher a melhor versão | [documento](docs/MAGIAS-IGUAIS.md) | P152 🔨 P153 🔨 |
 | **Toda magia vale a pena** | Boa parte não compensa o espaço que ocupa | As fracas compensadas dentro das regras dos livros, sem criar uma obrigatória | 2290 | P336 🔨 |
 | **Adivinhação útil em combate** | | Revela mais e ajuda na luta | em trabalho | P337 🔨 |
-| **Nenhum poder sem feitiço completo** | Poderes de chefes e criaturas sem nome nem texto | Cada um com nome, ícone, regra e descrição, e utilizável por um personagem | 2230 | P315 📋 P316 🔨 P317 📋 |
+| **Nenhum poder sem feitiço completo** | Poderes de chefes e criaturas sem nome nem texto | Cada um com nome, ícone, regra e descrição, e utilizável por um personagem | 2230 | P315 📋 P316 🔨 P317 🔨 |
 | **A escola e o elemento à vista** | | Ao conjurar, o elemento da magia aparece misturado ao brilho da escola, no estilo do Icewind Dale; projéteis, explosões e auras refeitos | 2320 2340 | P343 🔨 P344 🔨 |
 | **Criaturas evocadas** | | Limite conferido nos livros; estudo dos companheiros que evocam uma criatura só deles | revisão | P270 ✅ P258 ✅ |
 
@@ -288,13 +288,13 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Cores completas e ao vivo** | Duas cores de roupa, pele e cabelo | Couro, metal, armadura e cada parte da roupa, em quadrados, com o boneco mudando na hora | 0 | P102 ✅ P114 ✅ |
 | **Rupert, o tintureiro** | Não existe no original; no mod, tinta era poção de beber | A mesma janela de cores, com prévia e preço, também no meio do jogo | 1 | P128 ✅ P131 🧪 P132 🧪 P110 ✅ |
 | **Pintar a arma, o escudo e o elmo** | Impossível | Cada parte com a sua cor; começa na original (1160) e dá para voltar a ela. Em andamento | | P127 🔨 |
-| **Bolsas pintáveis** | Impossível | Na fila: couro pinta couro, metal pinta metal | na fila | P198 📋 |
+| **Bolsas pintáveis** | Impossível | Na fila: couro pinta couro, metal pinta metal | na fila | P198 🔨 |
 | **A cor do item vale quando vestido** | A cor da pessoa cobre a do item | O item mostra a dele | 1030 | P129 🧪 |
 | **Ícone, figura e boneco iguais** | O ícone é de um jogo e o boneco de outro: em sete desenhos eram objetos diferentes | Elmos e bordão iguais nos três lugares; ícone com a cor que o texto diz | 1110 1130 | P129 🧪 P121 🔨 |
 | **Itens de gigante com tamanho de gigante** | A Clava de Ettin parece uma clava comum | Maiores no corpo e no inventário | 1200 | P122 🔨 |
 | **Todo corpo mostra todo item** | Corpos sem desenho para certos itens | Variantes por raça | 1050 1080 | P126 ✅ |
-| **O melhor de cada versão** | | Bonecos de papel e ícones da primeira versão, gráficos atuais | Nostalgia Pack e outros | P20 ✅ P104 📋 |
-| **Munição à vista** | | Bala na funda, flecha no arco e virote na besta na cor do que vai ser atirado, com a corda em movimento | na fila | P295 📋 P296 📋 P297 📋 |
+| **O melhor de cada versão** | | Bonecos de papel e ícones da primeira versão, gráficos atuais | Nostalgia Pack e outros | P20 ✅ P104 🔨 |
+| **Munição à vista** | | Bala na funda, flecha no arco e virote na besta na cor do que vai ser atirado, com a corda em movimento | na fila | P295 🧪 P296 🧪 P297 🧪 |
 
 ## Movimento e combate
 
@@ -309,7 +309,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Rastro de elemento** | | Fogo, gelo, raio, ácido e magia no caminho do arremesso e do golpe | na fila | P346 🔨 |
 | **Mais movimentos** | Sempre os mesmos | Novas formas de arremessar e golpear, somadas às originais e sorteadas, e todas as animações revistas | em trabalho | P347 🔨 P351 📋 |
 | **Gestos próprios para cada magia** | O mesmo gesto para todas | Por tipo de magia, e diferentes para mago, sacerdote e druida | na fila | P348 🔨 P349 🔨 P350 🔨 |
-| **Cada ação com o seu gesto** | Várias ações sem movimento nenhum | Soprar, procurar e desarmar armadilhas, abrir fechaduras e furtar | na fila | P352 📋 P353 📋 P354 📋 P355 📋 |
+| **Cada ação com o seu gesto** | Várias ações sem movimento nenhum | Soprar, procurar e desarmar armadilhas, abrir fechaduras e furtar | na fila | P352 🔨 P353 🔨 P354 🔨 P355 🔨 |
 | **Mãos livres ao conjurar** | A arma continua na mão | Vai para as costas ou a cintura e volta depois; em paz, fica guardada no corpo | 2380 | P356 🔨 P125 🔨 |
 | **O objeto usado aparece** | Varinha, poção e pergaminho não são mostrados | Na mão de quem usa; o pergaminho flutua embaixo do brilho | 2380 | P185 🔨 P186 🔨 P357 🔨 |
 
@@ -340,7 +340,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
 | **A pior dificuldade, sem travar** | | Legado de Bhaal com a inteligência artificial do Sword Coast Stratagems | SCS | P23 ✅ |
-| **Inimigos variados** | Os mesmos grupos nos mesmos lugares | Sorteados em toda a saga e em número à altura da equipe | na fila | P239 📋 P240 📋 |
+| **Inimigos variados** | Os mesmos grupos nos mesmos lugares | Sorteados em toda a saga e em número à altura da equipe | na fila | P239 🔨 P240 🔨 |
 | **Luth Hornraven** | | Entre os chefes mais difíceis da saga, só com o que o livro dá ao transmutador, e com consequência pesada para quem o matar | em trabalho | P288 🔨 P292 🔨 |
 
 ## Conteúdo cortado que voltou
@@ -486,7 +486,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 195 componentes, um a um |
 
-Em números: 773 programas em Python e 2963 testes automáticos.
+Em números: 775 programas em Python e 2979 testes automáticos.
 
 ## Como o trabalho é conferido
 
