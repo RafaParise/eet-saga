@@ -1,0 +1,14 @@
+{
+ "Y\\d\\d.*/G1\\d/-/-": "corpo trazido do Icewind Dale 2 em formato de arquivo único: parado, andar, dano e queda moram todos no G1, conferidos ali",
+ "UDRZ1/.*/-/-": "corpo próprio do Drizzt: só usa os golpes das duas cimitarras e nunca atira; o G1 dele também é arquivo único",
+ "DEMB1/.*/-/-": "corpo de personagem de história, de arquivo único, que nunca atira",
+ "(CMNK1|MSKL1|WP[LMST].*)/CA/-/-": "DEFEITO do arquivo original, consertado pelo componente 2480: faltavam 2 ciclos no meio do último gesto de conjurar, e o elmo (ou o monge) apontava para outro lado",
+ "(QHFR\\d|QOFR\\d|QDFR\\d|QEFR\\d|WP[LMST].*)/A1/-/-": "o ciclo que falta é o da última direção, que nos corpos antigos mora no arquivo A1E e está lá",
+ "M(LIC|MIN|SAH|SAT|UMB).*": "monstro, não corpo de personagem: tem tabela de movimentos própria, e o ciclo que some é o desaparecer dele",
+ "([CZ][EHM]MW|V[ACKST]\\dW|Y08W|ZHMW)\\d/G15/5/[78]": "olhado em 30/12/2026: a queda do mago, que se dobra no chão e cai para trás; o meio da figura vai e volta, o desenho está certo",
+ "(VS|VT|ZMF|ZMM)\\d?W\\d/A4/0/3": "olhado em 30/12/2026: a capa do mago abre com o golpe e volta; o corpo está no lugar",
+ "W...?.?.?/G1/[45]/\\d": "olhado em 30/12/2026: capacete e arma acompanham a cabeça e o braço de quem leva o golpe ou cai; na queda há um quadro em que a cabeça fica atrás do corpo",
+ "W...?.?.?/G1/(9|10)/\\d": "olhado em 30/12/2026: ao deitar e levantar, a cabeça passa por trás do ombro",
+ "W(MA|RR)..?/CA/7/\\d": "olhado em 30/12/2026: o chapéu ou elmo acompanha quem se ajoelha ao conjurar",
+ "Y0(2B2|7W4)/.*/-/-": "ciclos a mais, no fim do arquivo, que vieram do Icewind Dale 2 e o jogo não toca; os que ele toca estão completos"
+}

@@ -42,7 +42,7 @@ def esperado(lista):
         elif op in (27, 28, 29, 30):
             saida.append(r"Resistência a .*" + {27: "ácido", 28: "frio", 29: "eletricidade", 30: "fogo"}[op] + rf".*\+{p1}\b")
         elif op == 272:
-            saida += [r"Cegueira à Luz.*-1 no PACA0.*salvamento.*-5 nas habilidades de ladrão.*visão"] if res == "SRDBLIND" else [r"\+10 em Achar Armadilhas em áreas escuras", r"melhora para \+20 em áreas escuras"]
+            saida += [r"5% por nível acima do 3º, até 50%"] if res == "UVSVRM" else [r"Cegueira à Luz.*-1 no PACA0.*salvamento.*-5 nas habilidades de ladrão.*visão"] if res == "SRDBLIND" else [r"\+10 em Achar Armadilhas em áreas escuras", r"melhora para \+20 em áreas escuras"]
         elif op == 101 and p2 in PARALISIA:
             imunes.add(p2)
         elif op == 233:
@@ -50,10 +50,10 @@ def esperado(lista):
         elif op == 178:
             saida.append(rf"\+{esp} .*ataque contra .*\b{INIMIGO.get(p1, 'aberrações')}\b")
         elif op == 219:
-            saida.append(rf"\+{esp} na Classe de Armadura contra gigantes")
+            saida.append(r"\+2 na Classe de Armadura contra gigantes")  # o motor vale sempre 2, seja qual for o numero escrito (visto em jogo: provar_inimigos_raca.py)
         elif op not in CALADO:
             regra = {37: rf"\+{p1}\b.*salvamento contra magias", 59: rf"\+{p1}\b.*Mover-se em Silêncio|Mover-se em Silêncio.*\+{p1}\b", 63: "Visão no Escuro", 69: "Indetectabilidade",
-                     91: rf"\+{p1}\b.*(?:Achar Armadilhas|armadilhas em pedra)", 104: rf"apenas {p1}% da experiência", 108: rf"{p1} Reputação", 166: rf"{p1}% Resistência à Magia",
+                     91: rf"\+{p1}\b.*(?:Achar Armadilhas|armadilhas em pedra)", 104: rf"apenas {p1}% da experiência", 108: rf"{p1} Reputação", 166: rf"{p1}% Resistência à Magia", 176: rf"Passo mais rápido: \+{p1}\b",
                      275: rf"\+{p1}\b.*Esconder-se nas Sombras|Esconder-se nas Sombras.*\+{p1}\b", 325: rf"\+{p1}\b.*em todas as jogadas de salvamento"}
             saida.append(regra.get(op, f"SEM REGRA opcode {op}"))
     if imunes:

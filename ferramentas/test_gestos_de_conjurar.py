@@ -30,7 +30,7 @@ def test_cada_familia_tem_o_seu_e_os_originais_ficam(tudo):
 
 def test_nenhum_gesto_de_uma_familia_se_repete_em_outra_escola(tudo):
     for v in (0, 1):
-        p = [tuple(x[1]) for (n, a, l), x in tudo[0].items() if a == v and not l and c.da_familia(n) != "original"]
+        p = [tuple(x[1]) for (n, a, l), x in tudo[0].items() if a == v and not l and c.da_familia(n) not in ("original", "oficio")]
         assert len(p) == len(set(p)) == 26
 
 
@@ -49,7 +49,7 @@ def test_quem_conjura_decide(tudo):
 def test_todo_gesto_se_mexe_e_so_o_corpo_usa_outro_arquivo(tudo):
     for (n, v, l), (_, passos, lista) in tudo[0].items():
         if not l:
-            assert "|" in lista and len(set(passos)) > 1, (n, v)
+            assert ("|" in lista) != (c.da_familia(n) == "oficio") and len(set(passos)) > 1, (n, v)  # o oficio toca uma vez
         if c.da_familia(n) == "original":
             assert max(g for g, _ in passos) < 8, n
 
@@ -78,3 +78,27 @@ def test_dois_gestos_nunca_se_confundem(tudo):
     velha["sacerdote abjuracao", 0, 0] = 0, [(2, 0)] * 5 + [(2, 12)] * 195, ""  # a tabela de antes
     velha["sacerdote evocacao", 0, 0] = 0, [(2, 0)] * 5 + [(2, 14)] * 195, ""
     assert c.distancias(f, "CHMB1", velha)[0][0] < .02
+
+
+def test_oficios(tudo):
+    """P352 a P355: cada oficio cabe na rodada do motor (100 tiques), e procurar armadilha alterna com achar ilusao so em quem sabe os dois"""
+    oficios = {(n, v): x[0] for (n, v, _), x in tudo[0].items() if c.da_familia(n) == "oficio"}
+    assert len(oficios) == 30 and all(12 <= t <= 100 for t in oficios.values()), oficios
+    import subprocess
+    import tempfile
+    prova = c.PERGUNTA.split("int main")[0] % c.FONTE + """int main(void) { int x[][4] = {{1, 0, 0, 0}, {2, 50, 0, 0}, {2, 50, 0, 1}, {2, 50, 30, 0}, {2, 50, 30, 1}, {2, 0, 30, 0}, {3, 50, 50, 1}, {4, 0, 0, 0}, {5, 0, 0, 0}, {0, 0, 0, 0}};
+        for (int i = 0; i < 10; i++) { int o = oficio_do_modo(x[i][0], x[i][1], x[i][2], x[i][3]); printf("%s,", o < NENHUM ? OFICIO[o].nome : "-"); } return 0; }"""
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "p.c").write_text(prova, encoding="utf-8")
+        subprocess.run(["gcc", "-w", "-o", d + "/p", d + "/p.c"], check=True)
+        r = subprocess.run([d + "/p"], capture_output=True, text=True, check=True).stdout
+    assert r == "canta,procura armadilha,procura armadilha,procura armadilha,acha ilusao,acha ilusao,-,expulsa mortos-vivos,danca,-,"
+
+
+@pytest.mark.skipif(not JOGO.exists(), reason="sem o jogo")
+def test_oficios_nao_se_confundem(tudo):
+    import guardadas
+    f = guardadas.Fonte(str(JOGO))
+    for corpo, lim in (("CHMB1", 0), ("CHFW2", 0), ("QDFC1", 1)):
+        d, x, y = c.distancias(f, corpo, tudo[0], True)[0]
+        assert d >= c.OFICIO_DIFERENTE[lim], (corpo, x, y, d)

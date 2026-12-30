@@ -1,6 +1,6 @@
 /* gestos.c - P125: o que o personagem faz e carrega, visto no corpo dele. SO MEXE NO DESENHO: nenhuma regra, tempo, dado ou save passa por aqui.
  *
- * Entra por LD_PRELOAD, ao lado das outras (nao divide funcao com nenhuma). So age no executavel do BuildID abaixo e so depois de conferir os bytes que troca.
+ * Entra por LD_PRELOAD, ao lado das outras (as funcoes que divide com elas estao em entra_tarde). So age no executavel do BuildID abaixo e so depois de conferir os bytes que troca.
  * Compilar, conferir e testar: ferramentas/gestos.py. O que o motor permite e o que se decidiu: docs/GESTOS.md
  *
  * Arma guardada. O motor (CGameAnimationTypeCharacter) tem quatro figuras por personagem, na ordem em que as desenha: corpo, elmo, escudo e arma. A arma esta sempre na
@@ -22,6 +22,9 @@
  * Rastro do elemento (P346). O motor ja sabe soltar um rastro de faiscas atras de um projetil, numa de doze cores, mas so o liga pelo arquivo do projetil, que e o mesmo para a arma comum e a de fogo; e
  *   projetil com numero novo furaria a imunidade, que e por numero. Aqui se liga o rastro no proprio projetil em voo, pela cor do maior dano de elemento que ele leva de um item. Nada mais nele muda.
  *   As faiscas sao pontos de um pixel (30/12, em partida: ninguem ve). Por isso o rastro que se ve e outro, tambem do motor: a figura que ele solta no caminho a cada tantos passos (rastro_do_elemento.py).
+ * Oficios (P352 a P355). O motor nao mexe o corpo de quem sopra, procura armadilha, acha ilusao, desarma, abre fechadura, furta, abre bau, canta, expulsa mortos-vivos ou danca. Aqui, so no desenho, cada um
+ *   toma um gesto da tabela OFICIO. Os que o motor resolve num instante (furtar, desarmar, abrir) comecam quando a funcao dele responde que acabou: chance e tempo sao os dele. Os que duram (procurar, cantar)
+ *   seguem a batida do proprio motor, uma por rodada, e so em quem esta parado. Andar, golpear, levar dano ou conjurar vencem o gesto na hora. O sopro se reconhece por uvsopro.txt (gestos.py, sopros).
  * UVGESTOS_LOG=arquivo anota cada mudanca em arquivo.PID (um por partida), e UVGESTOS_CEGA=1 anota sem mudar o desenho (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -45,7 +48,7 @@ static uintptr_t base;
 #define MEDE_V 0x3e30d0
 #define ESPELHA EM(int, base + 0xdcbb18) /* CGameAnimationType::MIRROR_BAM: 0 = o corpo antigo usa os arquivos E, do lado direito */
 #define figura_nova F(void, 0x5ba4a0, char *, uint64_t)          /* CVidCell::CVidCell(CResRef) */
-#define comprimento F(short, 0x5babe0, char *, unsigned short)   /* CVidCell::GetSequenceLength */
+#define comprimento_do_motor F(short, 0x5babe0, char *, unsigned short) /* CVidCell::GetSequenceLength: so o byte de baixo */
 #define RELOGIO(s) EM(unsigned, (s) + 0x3a4)
 #define ACAO(s) EM(short, (s) + 0x3f8)
 #define USA 0x441490       /* CGameSprite::UseItem */
@@ -78,6 +81,25 @@ enum { ATIRA = 8, CIMA = 11, REVES = 12, ESTOCADA = 13 };
 #define VOA 0x28c850       /* CProjectileBAM::AIUpdate, a cada passo do voo */
 #define FAISCA(p) EM(int, (p) + 0x10c)       /* 0 = sem rastro */
 #define COR_DA_FAISCA(p) EM(short, (p) + 0xc0)
+#define FURTA 0x445340    /* CGameSprite::PickPockets(CGameSprite*) */
+#define DESARMA 0x4464a0  /* CGameSprite::RemoveTraps(CGameAIBase*) */
+#define ABRE 0x4481d0     /* CGameSprite::PickLock(CGameAIBase*) */
+#define BAU 0x41a8a0      /* CGameSprite::UseContainer() */
+#define FEITICO 0x438080  /* CGameSprite::Spell(CGameAIBase*) */
+#define FEITICO_PONTO 0x43b0e0 /* CGameSprite::SpellPoint() */
+#define FORCADO 0x555150  /* CGameAIBase::ForceSpell(CGameSprite*): tambem de armadilha e de area, que nao sao gente */
+#define FORCADO_PONTO 0x557480 /* CGameAIBase::ForceSpellPoint() */
+#define E_GENTE(s) (EM(unsigned char, (s) + 8) == EM(unsigned char, base + 0xac4c20)) /* CGameObject::TYPE_SPRITE */
+#define PORTAS 0x41d9c0   /* CGameSprite::UseDoor() */
+#define ESCONDER 0x444d10 /* CGameSprite::Hide() */
+#define ARROMBAR 0x449590 /* CGameSprite::BashDoor(CGameAIBase*) */
+#define DAR 0x456df0      /* CGameSprite::GiveItem(CGameSprite*): alguem entrega um item a outro, por roteiro */
+#define APANHAR 0x41f870  /* CGameSprite::PickUpItem(): idem, do chao */
+#define MODO(s) EM(unsigned char, (s) + 0x3a11)  /* 1 cancao, 2 armadilhas, 3 furtivo, 4 expulsar, 5 danca do xama: MODAL.IDS */
+#define NUMEROS(s) ((s) + (EM(int, (s) + 0x4e8c) ? 0x1120 : 0x1dc0)) /* CDerivedStats em uso */
+#define ARMADILHAS(s) EM(short, NUMEROS(s) + 0x3a)
+#define ILUSOES(s) EM(int, NUMEROS(s) + 0x78)
+#define GERAL(s) EM(unsigned char, (s) + 0x39)   /* GENERAL.IDS: 2 = animal */
 #define PASSO 0x4b7440     /* CGameSprite::AIUpdate, a cada tique de cada personagem */
 #define LUGAR(o) ((int *)((o) + 0xc))        /* x, y e altura de tudo que esta na area */
 #define AREA(o) EM(void *, (o) + 0x18)
@@ -111,6 +133,13 @@ static const struct forma N = {{0, 0xd00, 0x1db0, 0x1888, 0x1360}, 0xd10, 0, 0, 
 #define QUADRO(f) EM(short, (f) + 0x118)
 #define CICLO(f) EM(unsigned short, (f) + 0x11a)
 #define PRONTO(f) EM(void *, (f) + 0x128)
+static int comprimento(char *f, int ciclo) { /* o motor devolve um byte, e o GD tem ate 562 quadros por ciclo: 507 virava 251, e 256, dos corpos pequenos antigos, 0. O cajado da maga saia com o quadro de outra pose (30/12, p348/j) */
+    comprimento_do_motor(f, ciclo); /* carrega o arquivo */
+    char *r = EM(char *, f + RECURSO), *novo = r ? EM(char *, r + 0x70) : 0, *velho = r ? EM(char *, r + 0x68) : 0, *tabela = r ? EM(char *, r + 0x88) : 0;
+    if (!tabela || (!novo && !velho)) return 0;
+    int ciclos = novo ? EM(unsigned short, novo + 0xc) : EM(unsigned char, velho + 0xa);
+    return ciclo >= 0 && ciclo < (ciclos ? ciclos : 256) ? EM(short, tabela + 4 * ciclo) : 0;
+}
 #define GUARDA 45 /* ticks: tres segundos de jogo depois da ultima pose de luta */
 
 static FILE *diario;
@@ -281,6 +310,25 @@ static const struct gesto GESTO[4][9] = {
      {"original necromancia", {{"4:0-93 | 4:12-93", "5:0-7"}, {"2:0-10 | 2:0-10", "5:0-7"}}},
      {"original transmutacao", {{"4:0-93 | 4:12-93", "3:0-19"}, {"4:0-6 | 4:0-6", "3:0-7"}}}}};
 
+/* Oficios: a lista toca uma vez, no relogio do jogo, a partir do comeco; a segunda fica vazia. Poses nossas: os livros nao descrevem nenhuma. */
+enum { SOPRO, PROCURA, ILUSAO, DESARME, FECHADURA, FURTO, FURTO_ANIMAL, MEXE, PORTA, ESCONDE, ARROMBA, ENTREGA, CANTA, EXPULSA, DANCA, NENHUM };
+static const struct gesto OFICIO[NENHUM] = {
+    [SOPRO] = {"sopro", {{"0:3*2 0:4*2 9:11*2 9:12*22 9:11*2", 0}, {"8:1*4 1:2*1 1:3*23 1:2*2", 0}}},
+    [PROCURA] = {"procura armadilha", {{"1:4*14 1:8*2 1:7*12 1:8*2 1:4*14", 0}, {"1:1*3 1:2*16 9:0*8 1:2*14", 0}}},
+    [ILUSAO] = {"acha ilusao", {{"8:4*4 8:8*14 8:9*8 8:8*10 8:4*4", 0}, {"9:0*6 9:5*14 9:0*8 9:5*14", 0}}},
+    [DESARME] = {"desarma", {{"8:0*2 8:2*5 8:3*4 8:2*5 8:3*4 8:2*5 8:3*4 8:2*5 8:0*2", 0}, {"5:3*4 0:3*4 5:3*5 0:3*4 5:3*5 0:3*4", 0}}},
+    [FECHADURA] = {"abre fechadura", {{"1:1*2 0:10*6 0:12*4 0:14*6 0:12*4 0:10*6 0:12*4 1:1*2", 0}, {"0:0*6 1:1*4 0:0*6 1:1*4 0:0*6 1:1*4", 0}}},
+    [FURTO] = {"furta", {{"1:1*2 1:4*3 1:3*9 1:4*3 0:8*5 1:1*2", 0}, {"1:1*3 1:2*3 0:3*9 1:1*5", 0}}},
+    [FURTO_ANIMAL] = {"furta animal", {{"1:7*2 1:5*12 1:6*8 1:5*4 1:7*2", 0}, {"8:0*2 8:2*3 8:3*14 8:2*3 8:0*2", 0}}},
+    [MEXE] = {"mexe no bau", {{"9:11*2 9:12*4 0:12*8 9:12*4 0:12*7", 0}, {"1:2*2 1:3*5 0:0*5 1:3*5 0:0*5", 0}}},
+    [PORTA] = {"abre porta", {{"8:3*2 8:4*9 8:5*3", 0}, {"1:1*3 0:7*10 1:1*2", 0}}},
+    [ESCONDE] = {"esconde-se", {{"8:9*3 8:10*3 8:11*20 8:10*3", 0}, {"1:1*8 8:0*18 1:1*4", 0}}},
+    [ARROMBA] = {"arromba", {{"9:7*4 9:8*7 9:12*3 8:0*8 9:12*3", 0}, {"8:3*7 0:7*10 8:3*5", 0}}},
+    [ENTREGA] = {"entrega", {{"1:1*3 0:8*3 0:7*12 0:8*3", 0}, {"5:0*3 0:3*4 9:0*12 0:3*3", 0}}},
+    [CANTA] = {"canta", {{"0:8*12 0:7*4 0:5*18 0:4*8 0:3*8 0:1*4 0:8*12 0:7*4 0:5*18 0:4*8 0:1*4", 0}, {"0:0*14 0:3*10 0:7*20 0:3*10 0:0*16 0:7*20 0:3*10", 0}}},
+    [EXPULSA] = {"expulsa mortos-vivos", {{"0:4*4 9:7*3 9:8*24 9:7*3 1:3*26 1:2*4", 0}, {"0:7*24 0:3*4 9:5*24 9:0*8", 0}}},
+    [DANCA] = {"danca", {{"0:3*6 1:7*4 1:6*8 1:7*4 0:5*10 8:10*6 8:9*10 8:10*6 0:3*6 1:7*4 1:5*8 1:7*4 0:5*10 0:3*4", 0}, {"8:0*8 8:2*10 1:2*4 1:3*10 9:0*12 8:3*10 8:0*8 1:2*4 1:3*10 9:0*14", 0}}}};
+
 static int quadro_do_gesto(const char *l, int t, int *g, int *q) { /* o grupo e o quadro da lista no tique t; devolve quantos tiques a lista tem. t < 0 = so contar */
     int total = 0, volta = 0;
     for (int passada = 0; passada < 2; passada++) {
@@ -319,15 +367,48 @@ static const struct gesto *escolhe(int tipo, unsigned proibida, int classe, int 
 }
 
 /* ---------- em paz ou em luta, por personagem ---------- */
-struct visto { char *a; unsigned luta; char paz; unsigned agora, desde, ate; struct item *usa; char conjura, flutua; short acao; const struct gesto *gesto; unsigned comeco; }; /* agora: o relogio no ultimo desenho; desde e ate: do comeco ao fim do uso */
+struct visto { char *a; unsigned luta; char paz; unsigned agora, desde, ate; struct item *usa; char conjura, flutua; short acao; const struct gesto *gesto; unsigned comeco; signed char oficio; unsigned desde_o; char soprando; uint64_t feitico; unsigned lancou; }; /* agora: o relogio no ultimo desenho; desde e ate: do comeco ao fim do uso */
 static struct visto vistos[2048];
 static struct visto *de_quem(char *a) {
     unsigned h = ((uintptr_t)a >> 4) * 2654435761u >> 21;
     for (int k = 0; k < 8; k++) if (vistos[(h + k) & 2047].a == a) return &vistos[(h + k) & 2047];
     for (int k = 0; k < 8; k++) if (!vistos[(h + k) & 2047].a) { h += k; break; }
     struct visto *v = &vistos[h & 2047];
-    *v = (struct visto){.a = a, .paz = 1};
+    *v = (struct visto){.a = a, .paz = 1, .oficio = NENHUM};
     return v;
+}
+
+/* ---------- os oficios ---------- */
+static uint64_t *sopro;
+static int nsopro = -1;
+static int ordem_sopro(const void *a, const void *b) { return strncasecmp(a, b, 8); }
+static int e_sopro(uint64_t nome) {
+    if (nsopro < 0) {
+        nsopro = 0;
+        FILE *f = fopen("override/uvsopro.txt", "r");
+        char l[32];
+        while (f && fscanf(f, "%31s", l) == 1) {
+            void *m = nsopro & 63 ? sopro : realloc(sopro, (nsopro + 64) * 8);
+            if (!m) break;
+            sopro = m, sopro[nsopro] = 0;
+            memcpy(&sopro[nsopro++], l, strnlen(l, 8));
+        }
+        if (f) fclose(f);
+        qsort(sopro, nsopro, 8, ordem_sopro);
+    }
+    return nsopro && bsearch(&nome, sopro, nsopro, 8, ordem_sopro);
+}
+static const struct gesto ENCHE = {"sopro", {{"0:1*2 0:2*3 0:3*6 0:4*8 | 0:4*8 0:3*4", "9:12*4"}, {"9:0*4 8:0*6 8:1*8 | 8:0*4 8:1*8", "1:3*4"}}}; /* o peito que se enche, enquanto dura o tempo de conjurar */
+static const char *lista_do_oficio(int o, int antigo) { return OFICIO[o].lista[antigo][0]; }
+static int oficio_do_modo(int modo, int armadilhas, int ilusoes, unsigned rodada) { /* quem procura armadilha tambem acha ilusao, na mesma batida: quem sabe os dois alterna os gestos */
+    if (modo == 1) return CANTA;
+    if (modo == 2) return ilusoes > 0 && (armadilhas <= 0 || rodada & 1) ? ILUSAO : PROCURA;
+    return modo == 4 ? EXPULSA : modo == 5 ? DANCA : NENHUM;
+}
+static void comeca_oficio(char *s, int o) {
+    struct visto *v = de_quem(FIGURAS(s));
+    v->oficio = o, v->desde_o = RELOGIO(s);
+    if (diario) fprintf(diario, "%u %d oficio %s\n", RELOGIO(s), EM(int, s + 0x48), OFICIO[o].nome), fflush(diario);
 }
 
 static int grupo(const struct forma *f, char *a, int *ca) { /* o movimento que o corpo mostra agora; -1 = golpe ou tiro. Grupos do G1: 0 anda, 1 e 3 em guarda, 2 parado */
@@ -359,6 +440,10 @@ static void repara(const struct forma *f, char *a, char *s) { /* so depois do de
     if (diario && !ca && v->conjura) fprintf(diario, "%u %d acaba, %u tiques\n", agora, EM(int, s + 0x48), agora - v->comeco), fflush(diario);
     v->conjura = ca;
     v->paz = paz, v->agora = agora;
+    if (v->oficio < NENHUM && (luta || (!g && !ca) || (ca && !v->soprando) || agora - v->desde_o >= (unsigned)quadro_do_gesto(lista_do_oficio(v->oficio, f == &V), -1, 0, 0))) v->oficio = NENHUM, v->soprando = 0;
+    unsigned id = EM(unsigned, s + 0x48) % 100, fase = (agora % 100 + 100 - id) % 100; /* a batida do CheckModal: relogio % 100 == numero da pessoa % 100 */
+    int o = MODO(s) && v->oficio == NENHUM && !luta && !ca && g > 0 && g < f->dano ? oficio_do_modo(MODO(s), ARMADILHAS(s), ILUSOES(s), (agora - fase) / 100) : NENHUM;
+    if (o < NENHUM && fase < 5) comeca_oficio(s, o), v->desde_o = agora - fase;
 }
 
 static char *usando; /* quem esta dentro do UseItem agora */
@@ -394,6 +479,17 @@ struct antes { char *parte[5]; int com_arma, com_elmo, na_frente; struct troca a
 
 /* a pose de quem usa um objeto: o que por no lugar do corpo e do elmo, e onde fica o objeto. 0 = nao esta usando nada */
 struct pose { char *corpo, *elmo, *obj; int ciclo, quadro, ca, sa, x, y; }; /* ca: o quadro e do CA; sa: e do SA */
+static int pose_da_lista(const struct forma *f, char *a, int d, int lado_e, int gg, int qq, struct pose *p) { /* um quadro qualquer de uma lista de gesto, num corpo que nao esta conjurando */
+    char fim[4], *e = COM_ELMO(a) && EM(char *, a + f->parte[ELMO]) ? a + f->parte[ELMO] + (f->g1 - f->parte[CORPO]) : 0;
+    snprintf(fim, sizeof fim, "%s%s", gg == 8 ? "SA" : gg == 9 ? "SX" : "CA", lado_e ? "E" : "");
+    int ciclo = (f == &N ? d : d / 2) + (gg < 8 ? gg * f->por_grupo : 0);
+    if (gg == 7 && f == &V && ciclo >= 62) return 0;
+    *p = (struct pose){.corpo = figura(EM(uint64_t, a + f->ca + NOME), fim), .elmo = e ? figura(EM(uint64_t, e + NOME), fim) : 0, .ciclo = ciclo, .quadro = qq, .ca = gg < 8, .sa = gg == 8};
+    int n = p->corpo ? comprimento(p->corpo, ciclo) : 0;
+    if (n < 1) return p->corpo = 0, 0;
+    if (qq >= n) p->quadro = n - 1;
+    return 1;
+}
 static struct maos *maos_de(const struct forma *f, char *a) {
     char chave[8] = {0};
     memcpy(chave, a + f->ca + NOME, 8);
@@ -404,7 +500,13 @@ static struct maos *maos_de(const struct forma *f, char *a) {
 }
 static int pose(const struct forma *f, char *a, int g, int d, int lado_e, struct pose *p) {
     struct visto *v = de_quem(a);
-    if (!v->usa || g < 1 || g >= f->dano) return 0;
+    if (g < 1 || g >= f->dano) return 0;
+    if (v->oficio < NENHUM) {
+        const char *l = lista_do_oficio(v->oficio, f == &V);
+        int t = v->agora - v->desde_o, gg, qq;
+        if (t >= 0 && t < quadro_do_gesto(l, -1, 0, 0) && quadro_do_gesto(l, t, &gg, &qq) && pose_da_lista(f, a, d, lado_e, gg, qq, p)) return 1;
+    }
+    if (!v->usa) return 0;
     int passou = v->agora - v->ate, t = v->agora - v->desde, q = v->usa->gesto;
     if ((passou > SOBRA[q] && t > MINIMO) || passou < -30) return 0;
     uint64_t nome = EM(uint64_t, a + f->ca + NOME);
@@ -455,19 +557,32 @@ static unsigned vez_da_escola(int escola) { /* 0 = o gesto novo, 1 = o original.
     static unsigned char vez[16];
     return vez[escola & 15]++ & 1;
 }
-static void escolhe_gesto(char *s) { /* quando o movimento comeca. A magia so existe dentro do Spell do motor (29/12, diario de p348/a): aqui ela sai da acao, como ele faz */
-    struct visto *v = de_quem(FIGURAS(s));
-    struct { char *arquivo; uint64_t nome; } g = {0, 0}; /* o CSpell */
+static uint64_t nome_do_feitico(char *s) { /* a magia da acao em curso, lida como o motor faz; 0 = a acao nao e de magia */
     char *texto = TEXTO_DA_ACAO(s), *lido = 0;
-    v->comeco = RELOGIO(s), v->gesto = 0;
-    if (texto && *texto) nasce_nome(&g.nome, texto);
+    uint64_t nome = 0;
+    if (texto && *texto) nasce_nome(&nome, texto);
     else if (NUMERO_DA_ACAO(s) > 999) {
         nasce_texto(&lido, "");
         nome_da_magia(s, NUMERO_DA_ACAO(s), &lido);
-        if (lido && *lido) nasce_nome(&g.nome, lido);
+        if (lido && *lido) nasce_nome(&nome, lido);
         morre_texto(&lido);
     }
-    if (g.nome && (g.arquivo = acha_arquivo(&g.nome, 0x3ee, 0))) {
+    return nome;
+}
+static void lembra(char *s) { /* o feitico instantaneo acaba antes de o corpo se mexer: a ordem do movimento chega por mensagem, com a acao ja apagada (30/12, p352/d, o sopro do discipulo) */
+    if (!E_GENTE(s) || !FIGURAS(s)) return;
+    struct visto *v = de_quem(FIGURAS(s));
+    v->feitico = nome_do_feitico(s), v->lancou = RELOGIO(s);
+}
+static void escolhe_gesto(char *s) { /* quando o movimento comeca. A magia so existe dentro do Spell do motor (29/12, diario de p348/a): aqui ela sai da acao */
+    struct visto *v = de_quem(FIGURAS(s));
+    struct { char *arquivo; uint64_t nome; } g = {0, nome_do_feitico(s)}; /* o CSpell */
+    v->comeco = RELOGIO(s), v->gesto = 0, v->oficio = NENHUM, v->soprando = 0;
+    if (!g.nome && !ACAO(s) && v->comeco - v->lancou <= 5) g.nome = v->feitico;
+    if (g.nome && e_sopro(g.nome)) { /* o tempo de conjurar e o do motor: enchendo o peito, se houver; o sopro sai no lancamento */
+        v->gesto = &ENCHE;
+        if (MOVIMENTO(s) == 2) comeca_oficio(s, SOPRO), v->soprando = 1;
+    } else if (g.nome && (g.arquivo = acha_arquivo(&g.nome, 0x3ee, 0))) {
         int tipo = tipo_da_magia((char *)&g), escola = escola_da_magia((char *)&g);
         v->gesto = escolhe(tipo, proibida_a((char *)&g), CLASSE(s), escola, tipo == 1 ? vez_da_escola(escola) : 0);
     }
@@ -499,9 +614,11 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
     if (direita && f == &V) espelho = 0;
     int ciclo = 0;
     if (gesto) { /* na conjuracao anda pelo relogio; no lancamento, que dura o que o motor sorteou, cabe inteiro nele */
-        const char *l = gesto->lista[f == &V][g & 1];
+        int sopra = v->soprando && v->oficio == SOPRO;
+        const char *l = sopra ? lista_do_oficio(SOPRO, f == &V) : gesto->lista[f == &V][g & 1];
         int t = v->agora - v->comeco, gg = 0, qq = 0, n = comprimento(corpo, CICLO(corpo));
-        if (g & 1) t = n > 0 ? q * quadro_do_gesto(l, -1, 0, 0) / n : 0;
+        if (sopra) t = v->agora - v->desde_o; /* o sopro segue depois do lancamento, no mesmo relogio */
+        else if (g & 1) t = n > 0 ? q * quadro_do_gesto(l, -1, 0, 0) / n : 0;
         quadro_do_gesto(l, t < 0 ? 0 : t, &gg, &qq);
         if (gg > 7) { /* a pose de outro arquivo do mesmo corpo, como a de quem usa varinha ou pocao: a arma guardada ja tem desenho para ela */
             char fim[4], *e = COM_ELMO(a) && EM(char *, a + f->parte[ELMO]) ? a + f->parte[ELMO] + (f->g1 - f->parte[CORPO]) : 0;
@@ -521,7 +638,8 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
         q = u.quadro;
         if (nova && u.ca) {
             char *g1 = f == &N ? arma : a + (direita ? f->g1e : f->g1);
-            for (int c = u.ciclo; c < (f == &N ? 99 : 72); c += f->por_grupo) q += comprimento(g1, c);
+            for (int c = u.ciclo % f->por_grupo; c < (f == &N ? 99 : 72); c += f->por_grupo) q += comprimento(g1, c);
+            for (int c = u.ciclo % f->por_grupo; c < u.ciclo; c += f->por_grupo) q += comprimento(u.corpo, c);
         } else if (nova) {
             int n = comprimento(nova, d) + comprimento(nova, dirs + d), k = comprimento(u.corpo, u.ciclo);
             q += n - (u.sa ? 2 : 1) * k;
@@ -676,12 +794,38 @@ static int golpe_sorteado(const unsigned short *p, unsigned n) { /* p: os pesos 
     if (p[0] + p[1] + p[2] != 100 || p[3] || p[4] || p[5]) return ATIRA; /* arco, besta, funda, ou item sem pesos */
     return n < p[0] ? ATIRA : n < p[0] + p[1] ? REVES : ESTOCADA;
 }
+typedef short alvo_t(char *, char *), sozinho_t(char *);
+static alvo_t *furta, *desarma, *abre, *arromba, *da;
+static sozinho_t *bau, *porta, *esconde, *apanha;
+static void volta(char *, short);
+static short acabou(char *s, short r, int o) { return volta(s, r), r == FEITO && FIGURAS(s) ? comeca_oficio(s, o), r : r; }
+static short furta_novo(char *s, char *alvo) { /* o alvo pode sumir com o furto: pergunta-se antes */
+    int o = alvo && GERAL(alvo) == 2 ? FURTO_ANIMAL : FURTO;
+    return acabou(s, furta(s, alvo), o);
+}
+static short desarma_novo(char *s, char *alvo) { return acabou(s, desarma(s, alvo), DESARME); }
+static short abre_novo(char *s, char *alvo) { return acabou(s, abre(s, alvo), FECHADURA); }
+static short bau_novo(char *s) { return acabou(s, bau(s), MEXE); }
+static short porta_novo(char *s) { return acabou(s, porta(s), PORTA); }
+static short apanha_novo(char *s) { return acabou(s, apanha(s), MEXE); }
+static short arromba_novo(char *s, char *alvo) { return acabou(s, arromba(s, alvo), ARROMBA); }
+static short da_novo(char *s, char *alvo) { return acabou(s, da(s, alvo), ENTREGA); }
+static short esconde_novo(char *s) { return acabou(s, esconde(s), ESCONDE); }
+
+static alvo_t *feitico, *feitico_ponto, *forcado, *forcado_ponto;
+static short feitico_novo(char *s, char *alvo) { return lembra(s), feitico(s, alvo); }
+static short feitico_ponto_novo(char *s, char *nada) { return lembra(s), feitico_ponto(s, nada); }
+static short forcado_novo(char *s, char *alvo) { return lembra(s), forcado(s, alvo); }
+static short forcado_ponto_novo(char *s, char *nada) { return lembra(s), forcado_ponto(s, nada); }
+
 typedef void move_t(char *, short);
 static move_t *move;
 static void move_novo(char *s, short m) {
     short antes = MOVIMENTO(s);
     move(s, m);
-    if ((m == 3 || (m == 2 && antes != 3)) && antes != m && MOVIMENTO(s) == m && FIGURAS(s)) escolhe_gesto(s); /* 3 = conjurar, 2 = lancar: o que vem depois do 3 e o mesmo gesto */
+    if ((m == 3 || (m == 2 && antes != 3)) && antes != m && MOVIMENTO(s) == m && FIGURAS(s)) escolhe_gesto(s);
+    else if (m == 2 && antes == 3 && MOVIMENTO(s) == 2 && FIGURAS(s) && de_quem(FIGURAS(s))->gesto == &ENCHE) comeca_oficio(s, SOPRO), de_quem(FIGURAS(s))->soprando = 1;
+    /* 3 = conjurar, 2 = lancar: o que vem depois do 3 e o mesmo gesto */
     if (m != ATIRA || antes == ATIRA || MOVIMENTO(s) != ATIRA) return;
     char *a = FIGURAS(s), *i = NA_MAO(s);
     if (!a || !i) return;
@@ -807,7 +951,10 @@ static void golpe_no_ar(char *s) {
     deixa(q, AREA(s), LUGAR(s)[0] + x, LUGAR(s)[1] + y, LUGAR(s)[2], c);
 }
 static voa_t *passo;
+static void entra_tarde(void);
 static void passo_novo(char *s) {
+    static int entrou;
+    if (!entrou) entrou = 1, entra_tarde();
     if (figuras && !cega) golpe_no_ar(s); /* antes: depois do passo a pessoa pode ja nao existir */
     passo(s);
 }
@@ -826,6 +973,48 @@ static int troca(uintptr_t onde, const void *alvo) {
     salto((unsigned char *)onde, alvo);
     mprotect((void *)pag, 8192, PROT_READ | PROT_EXEC);
     return 1;
+}
+
+/* As funcoes dos oficios e dos feiticos, que outras bibliotecas nossas tambem trocam: virtude.c (furto), desarme.c (armadilha), pericias.c (esconder-se). Elas so entram se acharem os bytes do motor; por
+ *   isso esta espera o primeiro tique do jogo, com todas ja no lugar, e chama a que estiver la. Uma que nao se reconheca fica sem gesto, e as outras seguem. */
+static void entra_tarde(void) {
+    static const struct { int onde, n; unsigned char b[20]; void *novo, *velho; } G[] = {
+        {FURTA, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)furta_novo, &furta},
+        {DESARMA, 17, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x4c, 0x8d, 0x3d, 0x1f, 0xcf, 0xd0, 0xff}, (void *)desarma_novo, &desarma},
+        {ABRE, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)abre_novo, &abre},
+        {BAU, 16, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x55, 0x53, 0x48, 0x83, 0xec, 0x50}, (void *)bau_novo, &bau},
+        {FEITICO, 19, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x4c, 0x8d, 0xbd, 0x88, 0xfe, 0xff, 0xff}, (void *)feitico_novo, &feitico},
+        {FEITICO_PONTO, 19, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x4c, 0x8d, 0xbd, 0x68, 0xfe, 0xff, 0xff}, (void *)feitico_ponto_novo, &feitico_ponto},
+        {FORCADO, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)forcado_novo, &forcado},
+        {FORCADO_PONTO, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x49, 0x89, 0xff, 0x41, 0x56}, (void *)forcado_ponto_novo, &forcado_ponto},
+        {ARROMBAR, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)arromba_novo, &arromba},
+        {DAR, 16, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x55, 0x53, 0x48, 0x83, 0xec, 0x10}, (void *)da_novo, &da},
+        {APANHAR, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0xbe, 0x0a, 0x00, 0x00, 0x00, 0x48, 0x89, 0xe5}, (void *)apanha_novo, &apanha},
+        {PORTAS, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)porta_novo, &porta},
+        {ESCONDER, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)esconde_novo, &esconde}};
+    enum { N = sizeof G / sizeof *G };
+    unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (t == MAP_FAILED) return;
+    int pode[N];
+    for (int i = 0; i < N; i++) {
+        unsigned char *f = (unsigned char *)(base + G[i].onde), *c = t + 64 * i;
+        int n = G[i].n, outra = f[0] == 0x49 && f[1] == 0xbb && f[10] == 0x41 && f[11] == 0xff && f[12] == 0xe3; /* o salto() de outra biblioteca */
+        pode[i] = outra || !memcmp(f, G[i].b, n);
+        if (outra) memcpy(G[i].velho, f + 2, 8);
+        else if (pode[i]) {
+            memcpy(c, f, n);
+            if (G[i].onde == DESARMA) { /* o unico com endereco relativo: lea r15, [rip - 0x2f30e1] vira movabs r15, o mesmo endereco */
+                uintptr_t r15 = base + 0x1533d0;
+                n = 20, c[10] = 0x49, c[11] = 0xbf;
+                memcpy(c + 12, &r15, 8);
+            }
+            salto(c + n, f + G[i].n);
+            *(void **)G[i].velho = c;
+        }
+        if (diario) fprintf(diario, "funcao %x %s\n", G[i].onde, outra ? "encadeada" : pode[i] ? "do motor" : "desconhecida: sem gesto"), fflush(diario);
+    }
+    mprotect(t, 4096, PROT_READ | PROT_EXEC);
+    for (int i = 0; i < N; i++) if (pode[i]) troca(base + G[i].onde, G[i].novo);
 }
 
 static int acha(struct dl_phdr_info *i, size_t n, void *certo) { /* o primeiro e sempre o executavel */

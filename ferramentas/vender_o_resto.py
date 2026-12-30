@@ -31,6 +31,7 @@ AREAS = [(r"bg\d", "BG1"), (r"bd\d", "SoD"), (r"id\d", "IWD1"), (r"iw\d", "IWD2"
 CRIA = re.compile(rb'"([A-Za-z0-9_#\-!]{1,8})"')
 TIPO = {**dict.fromkeys(("amuleto", "anel", "bota", "cinto", "bracal", "capa"), "joia"), **dict.fromkeys(("armadura", "escudo", "elmo"), "armadura")}
 ESTOQUE = 5
+MUNICAO, TETO = ("flecha", "virote", "bala de funda", "dardo"), {"BG1": 1, "SoD": 2, "BG2": 3, "ToB": 4}  # P300: quem confere e o conferir_teto_arremesso.py (univo-core)
 TEXTO = {"ohbptn11": 1634}  # item -> a descricao dele no setup.tra
 
 
@@ -100,6 +101,16 @@ def lugar(x, onde, vez):
     return j, v[vez[j, x["tipo"]] % len(v)]
 
 
+def cabe(x, encanto):
+    """o primeiro jogo, do proposto em diante, cujo teto de municao (P300) aceita este encantamento"""
+    if x["tipo"] not in MUNICAO:
+        return x["vende"]
+    j = next((k for k in list(TETO)[list(TETO).index(x["vende"]):] if encanto <= TETO[k]), None)
+    if not j:
+        raise SystemExit(f"{x['arquivo']}: municao +{encanto} nao cabe em jogo nenhum; por em docs/venda-fora.json")
+    return j
+
+
 def lista(l):
     fora = json.loads((DOCS / "venda-fora.json").read_text(encoding="utf-8"))
     tudo = json.loads((DOCS / "venda-proposta.json").read_text(encoding="utf-8"))
@@ -109,6 +120,8 @@ def lista(l):
             continue
         # as outras formas do mesmo objeto (campo outros) contam: a Vara do Poder Real vendia-se no BG1 e se achava no BG2 (30/12)
         x["onde"] = sorted(onde.get(x["arquivo"], set()).union(*(onde.get(o, set()) for o in x["outros"] or ())) if x["classe"] != "COMUM" else onde.get(x["arquivo"], ()), key=lambda k: ORDEM.index(k) if k in ORDEM else 9)
+        if (j := cabe(x, struct.unpack_from("<I", l.ler(x["arquivo"], "itm"), 0x60)[0])) != x["vende"]:
+            x["vende"], x["loja"] = j, None
         x["jogo"], x["sto"] = lugar(x, x["onde"], vez)
         r.append(x)
     return r, fora

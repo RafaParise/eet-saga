@@ -8,19 +8,19 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**50,3% concluído: 140 de 278 pedidos**
+**50,5% concluído: 140 de 277 pedidos**
 
 `██████████░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 140 | 50,3% |
-| 🧪 Provado em cópia | 21 | 7,5% |
-| 🔨 Em andamento | 104 | 37,4% |
-| 📋 Na fila | 10 | 3,5% |
+| ✅ Concluído | 140 | 50,5% |
+| 🧪 Provado em cópia | 24 | 8,6% |
+| 🔨 Em andamento | 103 | 37,1% |
+| 📋 Na fila | 7 | 2,5% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
-A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 2 pedidos encerrados.
+A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
 
 <details><summary><b>Por assunto</b></summary>
 
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 30/12 | 140 | 278 | 50,3% |
+| 30/12 | 140 | 277 | 50,5% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
 | 27/12 | 121 | 215 | 56,2% |
@@ -156,7 +156,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Corpos próprios** | O gnomo usa o corpo do anão; as raças novas têm modelos pobres | Em trabalho: gnomo distinto, modelos refeitos, versões femininas e lobisomens | em trabalho | P119 ✅ P134 ✅ P144 ✅ |
 | **Raças pelos livros** | Traços do livro que o jogo não aplicava | A escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto | 1350 | P191 🔨 |
 | **Um membro de equipe que não existe no jogo** | | Uma fada, por exemplo, com os poderes dela prontos para atribuir | na fila | P318 📋 |
-| **O mundo reage à raça** | Um drow ou um meio-orc é tratado como qualquer um | Comentários conforme a raça de quem fala, sem nunca tirar missão, registro ou informação | na fila | P301 🔨 P305 🔨 |
+| **O mundo reage à raça** | Um drow ou um meio-orc é tratado como qualquer um | Comentários conforme a raça de quem fala, sem nunca tirar missão, registro ou informação | na fila | P301 🧪 P305 🧪 |
 
 ## Classes, kits e progressão
 
@@ -361,16 +361,16 @@ Não basta consertar o que alguém notou. Estas revisões passam por **todos** o
 | Magia sobre resistência | 12 tipos de dano e 20 estados, com proteção natural, de item e de magia: 248 casos em jogo, todos certos | P163 ✅ |
 | Magias acumuladas | 134 magias juntas, 101 conferências, nenhuma diferença | P164 ✅ |
 | Feitiços e contrafeitiços | Cada remoção contra cada proteção. Já medido: Dissipar contra alguém cinco níveis acima nunca funciona, embora o texto prometa 1% | P179 🧪 |
-| Todos os feitiços ao mesmo tempo | Comportamento certo sob carga | P180 📋 |
+| Todos os feitiços ao mesmo tempo | Comportamento certo sob carga | P180 🧪 |
 | Estresse da interface | Milhares de cliques sorteados, com semente gravada para repetir | P165 ✅ |
-| Estresse de itens, equipe e componentes | Poções e itens aos milhares; recrutar e dispensar de todas as formas | P166 ✅ P167 ✅ P168 📋 |
+| Estresse de itens, equipe e componentes | Poções e itens aos milhares; recrutar e dispensar de todas as formas | P166 ✅ P167 ✅ P168 🔨 |
 | Auditoria final | Uma só, com tudo, antes de cada versão | P148 🔨 P55 ✅ |
 | O melhor que a comunidade tem | Mods e atualizações, um a um, com cada componente explicado | P21 ✅ P76 ✅ P77 ✅ P18 ✅ |
 | A guerra de Dragonspear | Dezenas de pessoas em combate ao mesmo tempo, com magias, contingências, varinhas e poções | P303 📋 |
 
 ## Versão 2: ideias guardadas
 
-Não foram descartadas. Ficaram para depois da versão final, para que ela termine P150 📋.
+Não foram descartadas. Ficaram para depois da versão final, para que ela termine P150 ➖.
 
 - **Mods de personagens:** todos os que couberem, traduzidos e com marca de origem P49 💡 P78 💡 P79 💡 P80 💡
 - **Arte refeita:** ícones, figuras e modelos de todos os itens e personagens, cada arma com o próprio boneco P115 💡 P116 💡 P120 💡 P123 💡 P130 💡 P133 💡 P147 💡
@@ -470,6 +470,12 @@ Ainda sem lugar nas seções acima.
 - Componente 2420: Itens que ninguém escolheria melhoram e itens fortes demais voltam ao que diz o livro
 - Componente 2430: Itens que nenhuma loja vendia passam a ser vendidos, cada um no jogo em que a força dele cabe
 - Componente 2440: Itens dos drow também viram pó com o sétimo e o oitavo da equipe
+- Componente 2450: Poderes de criaturas dados a um personagem aparecem no botão, com ícone
+- Componente 2460: Meio-elfos, halflings, drow e gnomos das profundezas: nenhuma sub-raça pior em tudo que outra da mesma raça
+- Componente 2470: Preconceito de raça: quem estranha drow, duergar, meio-orc, goblin, ogro ou tiefling solta um comentário depois da conversa
+- Componente 2480: O último gesto de conjurar do monge e dos elmos antigos aponta para o lado certo
+- Componente 2490: Itens de usar: o preço da Essência Espiritual vale a cura que ela dá
+- Componente 2500: Poderes de criaturas: duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz
 
 # Por dentro do projeto
 
@@ -484,9 +490,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 195 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 201 componentes, um a um |
 
-Em números: 783 programas em Python e 3011 testes automáticos.
+Em números: 792 programas em Python e 3033 testes automáticos.
 
 ## Como o trabalho é conferido
 

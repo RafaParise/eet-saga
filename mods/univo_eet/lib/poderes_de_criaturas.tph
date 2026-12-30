@@ -1,0 +1,86 @@
+// poderes_de_criaturas.tph - P315 (30/12/2026): poder de criatura com duracao em rodada inteira, e com o nome de uma magia fazendo o que a magia faz. Medida e motivos: poderes_de_criaturas.py JOGO
+// Depois do 2230, que escreve os textos a partir dos efeitos. Rodar de novo nao muda nada: so troca quem ainda tem o numero velho.
+
+// --- duracao: "poder de para" em segundos (rodada = 6 s); o texto troca junto. De 6 s para baixo nada muda: e o tombo, que cabe dentro da rodada
+DEFINE_ACTION_FUNCTION uv_dura INT_VAR de = 0 para = 0 STR_VAR poder = ~~ velho = ~~ novo = ~~ BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%poder%.spl~ THEN BEGIN
+    COPY_EXISTING ~%poder%.spl~ ~override~
+      READ_LONG 0x6a fx
+      SET mexeu = 0
+      FOR (o = fx; o + 0x30 <= SOURCE_SIZE; o += 0x30) BEGIN
+        READ_LONG (o + 0x0e) d
+        READ_BYTE (o + 0x0c) t
+        PATCH_IF d = de AND (t = 0 OR t = 3 OR t = 4) BEGIN WRITE_LONG (o + 0x0e) para SET mexeu = 1 END
+      END
+      PATCH_IF mexeu AND STRING_LENGTH ~%velho%~ > 0 BEGIN
+        READ_STRREF 0x50 texto
+        PATCH_IF ~%texto%~ STRING_CONTAINS_REGEXP ~%velho%~ = 0 BEGIN
+          INNER_PATCH_SAVE texto ~%texto%~ BEGIN REPLACE_TEXTUALLY CASE_INSENSITIVE ~%velho%~ ~%novo%~ END
+          SAY 0x50 ~%texto%~
+        END
+      END
+    BUT_ONLY
+  END
+END
+// meio panico de 20 s vira 3 rodadas, a rodada mais proxima; metade exata sobe
+LAF uv_dura INT_VAR de = 20 para = 18 STR_VAR poder = bdpanic velho = ~20 segundos~ novo = ~3 rodadas~ END
+LAF uv_dura INT_VAR de = 10 para = 12 STR_VAR poder = bgdgbrht velho = ~por 10 segundos~ novo = ~por 2 rodadas~ END
+LAF uv_dura INT_VAR de = 8 para = 6 STR_VAR poder = bpgiaqke velho = ~8 segundos~ novo = ~1 rodada~ END
+LAF uv_dura INT_VAR de = 45 para = 48 STR_VAR poder = iwin990 velho = ~45 segundos~ novo = ~8 rodadas~ END
+LAF uv_dura INT_VAR de = 15 para = 18 STR_VAR poder = idin994x END
+LAF uv_dura INT_VAR de = 20 para = 18 STR_VAR poder = effpsn1 END
+ACTION_FOR_EACH p IN spin575 spin977 spin983 spin839 spin975 spin985 BEGIN
+  LAF uv_dura INT_VAR de = 45 para = 48 STR_VAR poder = EVAL ~%p%~ velho = ~45 segundos~ novo = ~8 rodadas~ END
+  LAF uv_dura INT_VAR de = 144 para = 48 STR_VAR poder = EVAL ~%p%~ END // a marca de "lento" sobrava 16 rodadas depois da lentidao acabar
+END
+LAF uv_dura INT_VAR de = 25 para = 24 STR_VAR poder = spin775 velho = ~25 segundos~ novo = ~4 rodadas~ END
+ACTION_FOR_EACH p IN spin802 spin940 spwi004 BEGIN
+  LAF uv_dura INT_VAR de = 9 para = 12 STR_VAR poder = EVAL ~%p%~ velho = ~9 segundos~ novo = ~2 rodadas~ END
+END
+ACTION_FOR_EACH p IN spin929 spin931 BEGIN
+  LAF uv_dura INT_VAR de = 10 para = 12 STR_VAR poder = EVAL ~%p%~ velho = ~por 1 rodada~ novo = ~por 2 rodadas~ END
+END
+LAF uv_dura INT_VAR de = 17 para = 18 STR_VAR poder = spwi008 velho = ~17 segundos~ novo = ~3 rodadas~ END
+
+// --- o nome e o de uma magia: a mesma duracao dela. Encantar Pessoa: 5 rodadas; Dominacao: 8; Esperanca: 1 hora do jogo, como o texto ja dizia
+LAF uv_dura INT_VAR de = 100 para = 30 STR_VAR poder = spin119 END
+LAF uv_dura INT_VAR de = 100 para = 30 STR_VAR poder = spin980 END
+LAF uv_dura INT_VAR de = 120 para = 30 STR_VAR poder = spin558 END
+LAF uv_dura INT_VAR de = 120 para = 30 STR_VAR poder = bgwi930 END
+LAF uv_dura INT_VAR de = 120 para = 48 STR_VAR poder = spin910 velho = ~2 turnos~ novo = ~8 rodadas~ END
+LAF uv_dura INT_VAR de = 30 para = 300 STR_VAR poder = iwwi421 END
+
+// --- a magia respeita a resistencia a magia, e a copia dos inimigos passava por cima dela: agora respeita tambem (0x0d = 1). So dano (12), atordoar (45) e desintegrar (238)
+ACTION_FOR_EACH p IN idwi612 iwwi612 iwwi122 iwwi227 iwwi319 iwpr613 uvd022 iwpr719 spin542 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%p%.spl~ THEN BEGIN
+    COPY_EXISTING ~%p%.spl~ ~override~
+      READ_LONG 0x6a fx
+      FOR (o = fx; o + 0x30 <= SOURCE_SIZE; o += 0x30) BEGIN
+        READ_SHORT o op
+        READ_BYTE (o + 0x0d) rm
+        PATCH_IF rm = 0 AND (op = 12 OR op = 45 OR op = 238) BEGIN WRITE_BYTE (o + 0x0d) 1 END
+      END
+    BUT_ONLY
+  END
+END
+
+// --- o sopro do lobo do inverno dizia ser a Nevoa da Morte, com o texto dela (acido, mata invocados), e faz dano de frio. Monstrous Manual, Wolf, Winter: breath weapon of frost
+ACTION_IF FILE_EXISTS_IN_GAME ~idin971.spl~ THEN BEGIN
+  COPY_EXISTING ~idin971.spl~ ~override~
+    SAY 0x08 @8601
+    SAY 0x50 @8602
+  BUT_ONLY
+END
+ACTION_IF FILE_EXISTS_IN_GAME ~iwin971.spl~ THEN BEGIN
+  COPY_EXISTING ~iwin971.spl~ ~override~
+    SAY 0x08 @8601
+    SAY 0x50 @8603
+  BUT_ONLY
+END
+// Encantar Pessoa da ninfa: sem texto nenhum
+ACTION_IF FILE_EXISTS_IN_GAME ~uvfada3.spl~ THEN BEGIN
+  COPY_EXISTING ~uvfada3.spl~ ~override~
+    READ_STRREF 0x50 texto
+    PATCH_IF STRING_LENGTH ~%texto%~ < 40 BEGIN SAY 0x50 @8604 END
+  BUT_ONLY
+END

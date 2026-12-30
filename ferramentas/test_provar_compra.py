@@ -50,6 +50,39 @@ class Testes(unittest.TestCase):
         self.assertEqual(len(P.acabou({"HIGHHEDG.STO": loja(0)}, c)), 1)
         self.assertEqual(len(P.acabou({}, c)), 1)
 
+    DOC = """# x
+## BG1: 4
+
+| Loja | Tipo | Item | Arquivo | Preço | Classe | Onde ainda se acha |
+|---|---|---|---|---|---|---|
+| boa | anel | Anel A | aa | 100 | único | BG1 |
+| boa | anel | Anel | ab | 100 | único | BG1 |
+| boa | anel | Anel C | ac | 100 | único | BG1 |
+| boa | pocao | Poção | pp | 10 | comum | ? |
+| bar | pocao | Cerveja | ce | 10 | comum | ? |
+"""
+
+    def test_resto_dois_unicos_e_um_comum_de_nome_que_nao_se_repete(self):
+        lista = P.ler_resto(self.DOC)
+        self.assertEqual(len(lista["BG1"]), 5)
+        prat = {"boa": [("aa", "Anel A"), ("ab", "Anel"), ("ac", "Anel C"), ("pp", "Poção")], "bar": [("ce", "Cerveja")]}
+        self.assertEqual(P.escolher_resto(lista, prat, lambda s: int(s == "bar")), ({"boa": [("aa", "Anel A"), ("pp", "Poção")]}, {"boa": "ac"}))
+        with self.assertRaises(SystemExit):
+            P.escolher_resto(lista, prat, lambda s: 1)
+
+    def test_resto_prateleira_do_save(self):
+        import struct
+        def loja(*xs):
+            corpo = b"".join(i.encode().ljust(8, b"\0") + bytes(12) + struct.pack("<II", q, 0) for i, q in xs)
+            return b"STORV1.0" + struct.pack("<Ii", 0, 0) + bytes(0x24) + struct.pack("<II", 0x9C, len(xs)) + bytes(0x9C - 0x3C) + corpo
+        c, ja, havia = {"boa": [("aa", "Anel A"), ("pp", "Poção")]}, {"boa": "ac"}, {("boa", "pp"): 5}
+        falhas = lambda *xs: len(P.prateleira_do_resto({"BOA.STO": loja(*xs)}, c, ja, havia))  # noqa: E731
+        self.assertEqual(falhas(("pp", 4)), 0)
+        self.assertEqual(falhas(("pp", 5)), 1)  # comprado sem baixar o estoque
+        self.assertEqual(falhas(("pp", 4), ("aa", 1)), 1)  # o unico nao saiu
+        self.assertEqual(falhas(("pp", 4), ("ac", 1)), 1)  # a trava nao tirou o que a equipe ja tem
+        self.assertEqual(len(P.prateleira_do_resto({}, c, ja, havia)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

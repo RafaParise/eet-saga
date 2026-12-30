@@ -6,7 +6,7 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 - **Único:** só depois do último jogo em que ainda se pode achá-lo; quem já o teve não o vê à venda.
 - **Força e preço:** proposta do univo-core, medida nas réguas do P341 (conta, não partida).
 
-## BG1: 33
+## BG1: 29
 
 | Loja | Tipo | Item | Arquivo | Preço | Classe | Onde ainda se acha |
 |---|---|---|---|---|---|---|
@@ -31,12 +31,8 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | taerum | armadura | Armadura de Placas | plat99 | 600 | comum | em lugar nenhum |
 | taerum | besta | Besta Pesada de Alta Qualidade | hqhxbow | 250 | comum | em lugar nenhum |
 | taerum | escudo | Escudo de Besouro Rinoceronte de Nym +2 | nymshld | 12000 | comum | IWD1 |
-| taerum | flecha | Flecha +2 | arow1a | 300 | comum | em lugar nenhum |
-| taerum | flecha | Flecha Infernal +2 | uarow4a | 1000 | comum | IWD1, ? |
 | taerum | flecha | Flecha Martelo | uarow2a | 50 | comum | em lugar nenhum |
 | taerum | flecha | Flecha Martelo +1 | uarow3b | 150 | comum | em lugar nenhum |
-| taerum | flecha | Flecha da Confusão +3 | uarow3a | 200 | comum | IWD1, ? |
-| taerum | flecha | Flecha da Mão +2 | arhand | 30 | comum | IWD1 |
 | taerum | flecha | Flecha da Perfuração +1 | uarow3c | 400 | comum | em lugar nenhum |
 | taerum | flecha | Flecha de Alta Qualidade | hqarow | 5 | comum | em lugar nenhum |
 | taerum | flecha | Flecha de Translocação +1 | arowtrn | 250 | comum | IWD1 |
@@ -65,16 +61,16 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | bdwaizah | armadura | Armadura de Placas de Besouro Rinoceronte | bdplat04 | 8500 | comum | SoD, BG2, ? |
 | bdwaizah | armadura | Couraça de Jegg | bdchan01 | 7500 | comum | SoD |
 | bdwaizah | armadura | Vestimentas de Clérigo | bdrobe04 | 100 | comum | SoD |
-| bdwaizah | bala de funda | Bala +3 | bdbull03 | 35 | comum | SoD |
-| bdwaizah | bala de funda | Bala da Escuridão +3 | bdbull02 | 35 | comum | SoD |
 | bdwaizah | espada | Atormentadora | sw1h79 | 2500 | único | BG1 |
 | bdwaizah | espada | Katana Mágica +2 | dw#kakat | 2200 | único | BG1 |
-| bdwaizah | flecha | Flecha do Vazio +3 | bdarow02 | 35 | comum | SoD |
+| bdwaizah | flecha | Flecha +2 | arow1a | 300 | comum | em lugar nenhum |
+| bdwaizah | flecha | Flecha Infernal +2 | uarow4a | 1000 | comum | IWD1, ? |
+| bdwaizah | flecha | Flecha da Mão +2 | arhand | 30 | comum | IWD1 |
 | bdwaizah | maca | A Espantosa | blun41 | 1500 | único | BG1 |
 | bdwaizah | martelo | Martelo do Amanhecer | hamm13 | 1500 | único | BG1 |
 | bdwaizah | varinha | Vara de Blindagem | wandarm | 9300 | único | IWD1 |
 
-## BG2: 88
+## BG2: 89
 
 | Loja | Tipo | Item | Arquivo | Preço | Classe | Onde ainda se acha |
 |---|---|---|---|---|---|---|
@@ -100,13 +96,10 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | ribald | capa | Capa Arcana Inferior | bdclck06 | 3500 | único | SoD |
 | ribald | capa | Capa de Zibelina | bdclck02 | 6000 | único | SoD |
 | ribald | dardo | Dardo Estático +3 | udart4a | 500 | comum | IWD1 |
-| ribald | dardo | Dardo Infernal +4 | udart5a | 1000 | comum | em lugar nenhum |
 | ribald | dardo | Dardos Afiados da Explosão Flamejante | z0dart98 | 2515 | comum | IWD2, ? |
-| ribald | dardo | Dardos Glaciais +4 | z0dart94 | 2515 | comum | IWD2 |
 | ribald | dardo | Dardos da Peste | z0dartpd | 450 | comum | IWD2 |
 | ribald | dardo | Dardos de Choque | z0dart87 | 115 | comum | IWD2 |
 | ribald | dardo | Dardos de Ponta Ácida | z0dart99 | 415 | comum | IWD2, ? |
-| ribald | dardo | Dardos do Golpe Certo | z0dart88 | 115 | comum | IWD2 |
 | ribald | diverso | A Benção da Rainha da Floresta | bdbrd01 | 6000 | único | SoD |
 | ribald | diverso | Coleira com Campainha | ohncoll | 2000 | comum | BG2 |
 | ribald | diverso | Raiz de Mandrágora | z6genmr | 500 | comum | IWD2 |
@@ -129,10 +122,12 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | ribald | virote | Vara de Projéteis Mágicos | puls02 | 5000 | único | em lugar nenhum |
 | shthstor | adaga | Lâmina de Jóias +1 | bddagg03 | 300 | único | SoD |
 | shthstor | arco | Rasga-carne | bdbow03 | 6500 | único | SoD |
+| shthstor | bala de funda | Bala +3 | bdbull03 | 35 | comum | SoD |
 | shthstor | espada | Espada da Ruína | bdsw2h03 | 4500 | único | SoD |
 | shthstor | espada | Língua de Ácido | bdsw1h02 | 8750 | único | SoD |
 | shthstor | espada | Rompedora de Feitiço | bdsw1h25 | 6000 | único | SoD |
 | shthstor | espada curta | Espada Curta de Ophyllis | bdsw1h20 | 7500 | único | SoD |
+| shthstor | flecha | Flecha da Confusão +3 | uarow3a | 200 | comum | IWD1, ? |
 | shthstor | lanca | Lança Escurecida | bdsper01 | 7000 | único | SoD |
 | shthstor | machado | Machado Gélido | bdax1h03 | 5500 | único | SoD, ? |
 | shthstor | mangual | A Hidra | bdblun05 | 4500 | único | SoD |
@@ -144,6 +139,7 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | trmer04 | armadura | Armadura de Placas Completa de Daeros | bdplat01 | 6500 | único | SoD |
 | trmer04 | armadura | Manto do Iniciado | z6clckir | 7500 | comum | IWD2 |
 | trmer04 | armadura | O Traje dos Sonhadores Fantasmas | bdrobe03 | 6000 | único | SoD |
+| trmer04 | bala de funda | Bala da Escuridão +3 | bdbull02 | 35 | comum | SoD |
 | trmer04 | besta | Harold | bdxbow02 | 5500 | único | SoD |
 | trmer04 | bordao | O Bastão do Conjurador +3 | bdsumstx | 3500 | único | em lugar nenhum |
 | trmer04 | bordao | O Cajado Desconjurado | bdblun06 | 2250 | único | SoD |
@@ -155,6 +151,7 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | trmer04 | espada | Justiça Pálida +4 | zz57pj | 32315 | comum | IWD1 |
 | trmer04 | espada curta | Espada Curta de Herdrin | bdsw1h09 | 4500 | único | SoD |
 | trmer04 | espada curta | Lâmina Fractal | bdsw1h14 | 9000 | único | SoD |
+| trmer04 | flecha | Flecha do Vazio +3 | bdarow02 | 35 | comum | SoD |
 | trmer04 | funda | Pirilampo | bdslng01 | 1250 | único | SoD |
 | trmer04 | lanca | Lança Purulenta | bdhalb02 | 3500 | único | SoD |
 | trmer04 | maca | Lampejo de Esperança | bdblun08 | 3500 | único | SoD |
@@ -167,7 +164,7 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | trmer04 | pedra ioun | Pedra Ioun Vermelho Sangue | bdioun02 | 5000 | único | SoD |
 | trmer04 | varinha | Vara da Convocação de Elemental da Água | bdwand01 | 9000 | único | SoD |
 
-## ToB: 256
+## ToB: 257
 
 | Loja | Tipo | Item | Arquivo | Preço | Classe | Onde ainda se acha |
 |---|---|---|---|---|---|---|
@@ -189,6 +186,7 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | hgkar01 | anel | Anel de Durame | ring44 | 5000 | único | BG2, ToB |
 | hgkar01 | anel | Anel de Proteção | ring41 | 9000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | anel | O Anel do Guarda | ring07 | 7000 | único | BG1, SoD, BG2, ToB, ? |
+| hgkar01 | arco | Arco Curto da Resistência à Magia +1 | z0bows92 | 8330 | único | IWD2 |
 | hgkar01 | arco | Arco Mana | bow13 | 3500 | único | BG2 |
 | hgkar01 | arco | Arco Tuigano | bow14 | 3500 | único | BG2 |
 | hgkar01 | arco | Arco do Fogo Negro +5 | bow21 | 6500 | único | BG2, ToB |
@@ -197,7 +195,6 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | hgkar01 | armadura | Armadura da Grande Mestre | leat24 | 13500 | único | BG2, ToB |
 | hgkar01 | armadura | Armadura da Víbora | leat18 | 7000 | único | BG2 |
 | hgkar01 | armadura | Armadura de Couro Orc | leat16 | 5000 | único | BG1, SoD, BG2, ToB |
-| hgkar01 | armadura | Armadura de Couro da Sorte | z0leat93 | 1160 | único | IWD2 |
 | hgkar01 | armadura | Armadura de Dragão Azul | plat20 | 10000 | único | BG2, ToB |
 | hgkar01 | armadura | Armadura de Dragão Prateado | ohdarmor | 12500 | único | ToB |
 | hgkar01 | armadura | Armadura de Fallorain | plat02 | 5000 | único | BG1, IWD1, SoD, BG2, IWD2, ToB, ? |
@@ -214,19 +211,17 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | hgkar01 | armadura | Grande Unidade de Metal | secret05 | 8250 | único | ToB |
 | hgkar01 | armadura | Moda Aventureira Jansen | nparm | 7500 | comum | ToB, ? |
 | hgkar01 | armadura | O Presente da Noite | leat14 | 8500 | único | BG2 |
-| hgkar01 | bala de funda | Bala do Retorno das Chamas +1 | z0bull86 | 18000 | único | IWD2 |
 | hgkar01 | bala de funda | Saco da Abundância +2 | quiver06 | 3000 | único | ToB |
-| hgkar01 | besta | Besta da Aflição | xbow13 | 35 | único | BG2 |
 | hgkar01 | besta | Besta de Necaradan | xbow10 | 4500 | único | BG2 |
 | hgkar01 | besta | Dente de Fogo +5 | xbow16 | 15500 | único | ToB |
 | hgkar01 | besta | Grande Vara de Metal | secret01 | 5500 | único | ToB |
 | hgkar01 | bordao | Cajado do Aríete +6 | staf22 | 8500 | único | ToB |
 | hgkar01 | bordao | Cajado do Poder | staf12 | 2500 | único | BG2 |
 | hgkar01 | bordao | Cajado do Raio e do Trovão | staf13 | 2500 | único | BG2 |
+| hgkar01 | bordao | Cajado dos Elementos +1 | z0staf82 | 8600 | único | IWD2 |
 | hgkar01 | bota | Botas da Partida Acelerada | boot09 | 5000 | único | BG2 |
 | hgkar01 | bota | Botas da Velocidade do Raio | boot10 | 10000 | único | BG2 |
 | hgkar01 | bota | Botas de Jansenkind | j#janshu | 2300 | único | BG2 |
-| hgkar01 | bota | Botas de Pele de Yeti | z0boot14 | 700 | único | IWD2 |
 | hgkar01 | bota | Botas de Teletransporte | boot08 | 2500 | único | BG2, ToB |
 | hgkar01 | bracal | Braçais do Capanga | ohbbrac1 | 6500 | único | BG2 |
 | hgkar01 | bracal | Faixas de Latão | z0bracbb | 36000 | único | IWD2 |
@@ -241,8 +236,9 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | hgkar01 | capa | O Erro de Relair | clck04 | 4000 | único | BG1, SoD, BG2 |
 | hgkar01 | cinto | Cinturão de Coragem | belt09 | 6600 | único | BG2 |
 | hgkar01 | cinto | Cinturão de Força de Gigante do Fogo | belt11 | 15000 | único | BG2, ToB |
+| hgkar01 | dardo | Dardo Infernal +4 | udart5a | 1000 | comum | em lugar nenhum |
+| hgkar01 | dardo | Dardo do Retorno de Ponta Envenenada | z0dart84 | 3000 | único | IWD2 |
 | hgkar01 | dardo | Dardo do Retorno do Gelo | z0dart86 | 2500 | único | IWD2, ? |
-| hgkar01 | dardo | Dardos da Chama +5 | z0dart97 | 4025 | comum | IWD2 |
 | hgkar01 | diverso | Canção de Ninar de Owain | shawm | 27500 | único | IWD1, IWD2 |
 | hgkar01 | diverso | Cão de Jade | misc3f | 2000 | único | BG2 |
 | hgkar01 | diverso | Estatueta da Aranha Negra | misc3e | 2000 | único | BG2 |
@@ -296,11 +292,11 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | hgkar01 | maca | Clava de Detonação +5 | blun27 | 12000 | único | BG2, ToB |
 | hgkar01 | maca | Estrela da Tempestade +5 | blun29 | 5500 | único | ToB |
 | hgkar01 | maca | Marreta do Marduuk | ohbblun1 | 4000 | único | BG2 |
-| hgkar01 | maca | Maça Mata-Goblins +1 | zzl6ma | 8312 | único | IWD2 |
 | hgkar01 | maca | Maça da Criada | hlolth | 2500 | único | BG2 |
 | hgkar01 | maca | Rangedora | blun24 | 1000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | machado | Fama de Hojar | ohrax1h1 | 3000 | único | BG2 |
 | hgkar01 | machado | Machado da Ruína Forjado por Duergar | z5hfaxdf | 50310 | único | IWD2 |
+| hgkar01 | machado | Machado de Arremesso Mata-Magos | z0ax1h75 | 8310 | único | IWD2 |
 | hgkar01 | machado | Machado de Duas Mãos +2: O Tombador de Tremain | cdax2h3 | 3800 | único | BG1, BG2 |
 | hgkar01 | machado | Machado de Duas Mãos +5: O Estandarte de Batalha | cdax2h6 | 9900 | único | ToB |
 | hgkar01 | machado | Machado do Obstinado +5 | ax1h15 | 7700 | único | BG2, ToB |
@@ -308,14 +304,15 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | hgkar01 | machado | Picareta Anã | ohraxe01 | 1200 | único | BG2, ToB |
 | hgkar01 | mangual | Estrela de Gelo | blun35 | 5400 | único | BG2, ToB |
 | hgkar01 | mangual | Mangual Drow +3 | flolth | 575 | único | BG2, ToB, ? |
+| hgkar01 | martelo | Martelo da Dissipação +1 | z0hamm90 | 8312 | único | IWD2 |
+| hgkar01 | martelo | Martelo da Escuridão | z5hammda | 18312 | único | IWD2 |
 | hgkar01 | martelo | Martelo das Chamas +1 | z0hamm98 | 8312 | único | IWD2 |
 | hgkar01 | martelo | Sangue da Escuridão Fria +4 | bloodgf | 27000 | único | IWD1, ? |
 | hgkar01 | pocao | Poção de Dissipação | uspot5a | 8000 | comum | em lugar nenhum |
-| hgkar01 | pocao | Poção de Transferência Sagrada | uspot5b | 8000 | comum | IWD2 |
 | hgkar01 | varinha | Cetro de Passo da Sombra | ohdrod | 8000 | único | ToB |
-| hgkar01 | varinha | Varinha do Emaranhamento | z0wand30 | 1250 | único | IWD2 |
+| hgkar01 | varinha | Poção de Gelo em Pó | wand17 | 4000 | único | BG2 |
+| hgkar01 | varinha | Varinha da Flecha Ácida de Melf | z0wand28 | 4500 | único | IWD2 |
 | hgkar01 | varinha | Varinha do Enfraquecimento | z0wand29 | 1250 | único | IWD2 |
-| hgkar01 | varinha | Varinha dos Mortos | z0wand18 | 32500 | único | IWD2 |
 | hgkar01 | virote | Estojo da Abundância +2 | quiver04 | 3000 | único | ToB |
 | hgkar01 | virote | Munição Incineradora | secret04 | 75 | único | ToB |
 | hgkar01 | virote | Munição de Pulso | secret02 | 35 | único | ToB |
@@ -335,28 +332,30 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | sarbar01 | anel | Anel de Influência Humana | ring30 | 4500 | único | BG2, IWD2 |
 | sarbar01 | anel | Anel do Ladrão da Areia | rossland | 3000 | único | em lugar nenhum |
 | sarbar01 | anel | Presente de Edventar | rossring | 5500 | único | em lugar nenhum |
-| sarbar01 | arco | Arco Curto da Resistência à Magia +1 | z0bows92 | 8330 | único | IWD2 |
 | sarbar01 | arco | Arco Curto de Gesen | bow19 | 7500 | único | BG2 |
 | sarbar01 | arco | Arco Longo da Resistência ao Fogo +1 | z0bowl98 | 8375 | único | IWD2 |
 | sarbar01 | arco | Estripador | bow09 | 3700 | único | BG2 |
 | sarbar01 | armadura | Armadura Importunada | vexed3 | 27000 | único | IWD1 |
+| sarbar01 | armadura | Armadura de Couro da Sorte | z0leat93 | 1160 | único | IWD2 |
 | sarbar01 | armadura | Carne Humana +5 | leat21 | 2 | único | BG2 |
 | sarbar01 | armadura | Cota de Malha Élfica Negra +1 | clolth | 7000 | único | BG2 |
 | sarbar01 | armadura | Escama de Dragão Branco | cdscale | 11500 | comum | IWD1, IWD2 |
 | sarbar01 | armadura | Escama de Dragão Vermelho | plat18 | 12500 | único | BG2 |
 | sarbar01 | armadura | Pele do Carniçal | leat13 | 7000 | único | BG2, ? |
+| sarbar01 | bala de funda | Bala do Retorno das Chamas +1 | z0bull86 | 18000 | único | IWD2 |
 | sarbar01 | besta | Besta Leve da Resistência à Magia +1 | z0bwlx96 | 8350 | único | IWD2 |
 | sarbar01 | besta | Besta Muito Grande de Dominação | j#janxbo | 4500 | único | BG2 |
+| sarbar01 | besta | Besta da Aflição | xbow13 | 35 | único | BG2 |
 | sarbar01 | bordao | Cajado da Cura | staf10 | 2500 | único | BG2 |
 | sarbar01 | bordao | Cajado das Matas | staf14 | 7000 | único | BG2 |
 | sarbar01 | bordao | Cajado de Ordem | staf09 | 2500 | único | BG2 |
 | sarbar01 | bordao | Cajado do Ar | staf15 | 2500 | único | BG2 |
 | sarbar01 | bordao | Cajado do Fogo | staf17 | 2500 | único | BG2 |
-| sarbar01 | bordao | Cajado dos Elementos +1 | z0staf82 | 8600 | único | IWD2 |
 | sarbar01 | bordao | Vara do Terror | rods05 | 5500 | único | BG2 |
 | sarbar01 | bota | As Patas do Guepardo | bdboot11 | 2300 | único | em lugar nenhum |
 | sarbar01 | bota | Botas Etéreas | boot11 | 5000 | único | BG2 |
 | sarbar01 | bota | Botas de Lobo Invernal | z0boot15 | 1000 | único | IWD2 |
+| sarbar01 | bota | Botas de Pele de Yeti | z0boot14 | 700 | único | IWD2 |
 | sarbar01 | bota | Botas Élficas | boot07 | 2500 | único | BG2 |
 | sarbar01 | bracal | Braçais de Defesa CA 5 | brac13 | 3600 | único | BG2, ? |
 | sarbar01 | bracal | Braçais de Tzu-Zan | brac26 | 9000 | único | BG2, ? |
@@ -371,7 +370,7 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | sarbar01 | dardo | Dardo Carmesim | dart08 | 1250 | único | BG2 |
 | sarbar01 | dardo | Dardo da Dissipação de Delnar | z0dartdd | 16000 | único | IWD2, ? |
 | sarbar01 | dardo | Dardo do Retorno de Atordoamento +1 | z0dart83 | 4000 | único | IWD2 |
-| sarbar01 | dardo | Dardo do Retorno de Ponta Envenenada | z0dart84 | 3000 | único | IWD2 |
+| sarbar01 | dardo | Dardos Glaciais +4 | z0dart94 | 2515 | comum | IWD2 |
 | sarbar01 | diverso | A Harpa Sem Cordas | harp | 14500 | único | IWD1, IWD2 |
 | sarbar01 | diverso | Corneta de Ferro de Valhalla | misc3k | 5000 | único | BG2 |
 | sarbar01 | diverso | Corneta do Estouro | misc3h | 2000 | único | BG2 |
@@ -406,29 +405,28 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | sarbar01 | flecha | Flecha do Retorno de Ponta Envenenada | z0arow86 | 18000 | único | em lugar nenhum |
 | sarbar01 | funda | Funda da Resistência +1 | z0slng89 | 8300 | único | IWD2 |
 | sarbar01 | lanca | Alcíone | sper09 | 3300 | único | BG2 |
+| sarbar01 | maca | Maça Mata-Goblins +1 | zzl6ma | 8312 | único | IWD2 |
 | sarbar01 | maca | Punho da Escuridão Fria +4 | fistgf | 27000 | único | IWD1, ? |
 | sarbar01 | maca | Quebra-crânio | blun18 | 5000 | único | BG2 |
 | sarbar01 | machado | Machado Dourado | ax1h19 | 1500 | único | BG1, BG2 |
 | sarbar01 | machado | Machado Forjado por Duergar | z5ax1hdf | 8310 | único | IWD2 |
-| sarbar01 | machado | Machado de Arremesso Mata-Magos | z0ax1h75 | 8310 | único | IWD2 |
 | sarbar01 | machado | Machado de Hangard | ax1h08 | 2500 | único | BG2 |
 | sarbar01 | machado | Machado de Rifthome | ax1h09 | 3500 | único | BG2 |
 | sarbar01 | mangual | Cauda da Serpe | blun17 | 3500 | único | BG2 |
 | sarbar01 | mangual | Glória Ardente | bdblun09 | 7500 | único | SoD |
 | sarbar01 | mangual | Maça-estrela da Estática +1 | z0mstr98 | 18308 | único | IWD2 |
-| sarbar01 | martelo | Martelo da Dissipação +1 | z0hamm90 | 8312 | único | IWD2 |
-| sarbar01 | martelo | Martelo da Escuridão | z5hammda | 18312 | único | IWD2 |
 | sarbar01 | martelo | O Tijolo | ohnhamm1 | 10000 | único | BG2 |
-| sarbar01 | varinha | Poção de Gelo em Pó | wand17 | 4000 | único | BG2 |
+| sarbar01 | pocao | Poção de Transferência Sagrada | uspot5b | 8000 | comum | IWD2 |
 | sarbar01 | varinha | Saco de Teias | wand14 | 5000 | único | BG2 |
 | sarbar01 | varinha | Vara de Pó Brilhante | ohdwand1 | 3500 | único | BG2 |
 | sarbar01 | varinha | Vara de Raios | misc7n | 20000 | único | em lugar nenhum |
-| sarbar01 | varinha | Varinha da Flecha Ácida de Melf | z0wand28 | 4500 | único | IWD2 |
 | sarbar01 | varinha | Varinha da Lança de Alicórnio | z0wand41 | 4500 | único | IWD2 |
 | sarbar01 | varinha | Varinha da Teia de Aranha | z0wand25 | 4500 | único | IWD2 |
+| sarbar01 | varinha | Varinha do Emaranhamento | z0wand30 | 1250 | único | IWD2 |
 | sarbar01 | varinha | Varinha do Toque Macabro | z0wand20 | 1250 | único | IWD2 |
+| sarbar01 | varinha | Varinha dos Mortos | z0wand18 | 32500 | único | IWD2 |
 
-## Ficam de fora: 82
+## Ficam de fora: 84
 
 | Arquivo | Motivo |
 |---|---|
@@ -509,6 +507,8 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | wand12 | Já tem loja na saga: o Nimim, no refúgio dos anões (oh6460), no BG2 (ohnimim.sto). Vendido de novo, haveria dois. |
 | xbow12 | Peça pessoal de quem entra na equipe com ela: para tê-la, chama-se a pessoa; vendida, haveria duas. |
 | z0bardrs | Já tem loja na saga: o Bashshar, mercador da Jarra de Avarine, no Icewind Dale 2 (00bashs1.sto). Vendido de novo, haveria dois. |
+| z0dart88 | Munição +5 passa do teto de todos os jogos da saga (P300: no máximo +4, no Trono de Bhaal). Continua onde se acha. |
+| z0dart97 | Munição +5 passa do teto de todos os jogos da saga (P300: no máximo +4, no Trono de Bhaal). Continua onde se acha. |
 | z0helmds | Já tem loja na saga: o Bashshar, mercador da Jarra de Avarine, no Icewind Dale 2 (00bashs1.sto). Vendido de novo, haveria dois. |
 | z0wand24 | Já tem loja na saga: o Bashshar, mercador da Jarra de Avarine, no Icewind Dale 2 (00bashs1.sto). Vendido de novo, haveria dois. |
 | z0wand38 | Já tem loja na saga: o Bashshar, mercador da Jarra de Avarine, no Icewind Dale 2 (00bashs1.sto). Vendido de novo, haveria dois. |

@@ -33,6 +33,14 @@ def test_todo_item_da_proposta_tem_destino():
     assert all(f" | {i} | " in doc or f"| {i} | " in doc for i in tudo)
 
 
+def test_municao_no_teto():
+    """30/12: a leva 13 vendia 9 municoes acima do teto do P300"""
+    f = lambda e, j="BG1", t="flecha": v.cabe({"arquivo": "x", "tipo": t, "vende": j}, e)  # noqa: E731
+    assert [f(1), f(2), f(3), f(4), f(3, "ToB"), f(5, t="espada")] == ["BG1", "SoD", "BG2", "ToB", "ToB", "BG1"]
+    with pytest.raises(SystemExit):
+        f(5)
+
+
 @pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
 def test_instala_duas_vezes_igual_e_o_conferidor_aprova(tmp_path):
     t, l = tmp_path, Leitor(COPIA)
@@ -81,7 +89,9 @@ def test_unico_so_depois_do_ultimo_jogo_em_que_se_acha():
     import vender_o_resto as v
     doc = (v.DOCS / "ITENS-A-VENDA.md").read_text(encoding="utf-8")
     linhas = re.findall(r"(?m)^\| (\S+) \|[^|]*\|[^|]*\| (\S+) \| \d+ \| (único|comum) \| ([^|]+) \|$", doc)
-    assert len(linhas) > 400 and not any(x[3] == "?" for x in linhas)
+    fora = json.loads((v.DOCS / "venda-fora.json").read_text(encoding="utf-8"))
+    proposta = [x["arquivo"] for x in json.loads((v.DOCS / "venda-proposta.json").read_text(encoding="utf-8"))]
+    assert {x[1] for x in linhas} == set(proposta) - set(fora) and not any(x[3] == "?" for x in linhas)
     jogo = {s: j for j, tipos in v.LOJAS.items() for ls in tipos.values() for s in ls} | {"hgkar01": "ToB", "sarbar01": "ToB"}
     for sto, item, classe, onde in linhas:
         if classe == "único" and onde != "em lugar nenhum" and sto in jogo:

@@ -25,6 +25,7 @@ TIQUES = 200  # a conjuracao mais longa leva 100
 # Distancia entre dois gestos: a cada tique, a silhueta de um contra a mais proxima do outro (1 - area comum / area junta), na media dos tiques, das direcoes e dos dois lados. Ate 30/12 comparava-se
 # o numero do quadro, e so entre familias: o arquivo CA repete 28 poses em 244 quadros, e abjuracao e evocacao do sacerdote, "diferentes" ali, eram a mesma pose em partida (p348/g, distancia 0).
 DIFERENTE = (.12, .05)  # corpo novo e antigo (13 a 16 poses ao todo); numero nosso: o teto do material no pior corpo e .14 e .056 (um milhao de tabelas, 30/12)
+OFICIO_DIFERENTE = (.08, .05)  # entre dois oficios: ninguem furta e procura armadilha no mesmo lugar, e o contexto ajuda
 AMOSTRA = ("CHMB1", "CHFB1", "CHFW2", "CDMB1", "CIMB2", "CEFW2", "VA4W1", "QDFC1", "QHMF4", "QIMC2")  # homem e mulher, alto e baixo, com e sem manto, novo e antigo
 ARQUIVO = {8: "SA", 9: "SX"}  # do gesto que usa pose de fora do CA
 FAMILIAS = ("mago", "sacerdote", "druida", "original")
@@ -36,6 +37,13 @@ int main(void) {
         int n = quadro_do_gesto(s, -1, 0, 0), g, q;
         printf("G\t%%s\t%%d\t%%d\t%%d\t", GESTO[f][e].nome, v, l, n);
         for (int t = 0; t < (l ? n : %d); t++) quadro_do_gesto(s, t, &g, &q), printf("%%d:%%d ", g, q);
+        printf("\t%%s\n", s);
+    }
+    for (int o = 0; o < NENHUM; o++) for (int v = 0; v < 2; v++) {
+        const char *s = OFICIO[o].lista[v][0];
+        int n = quadro_do_gesto(s, -1, 0, 0), g, q;
+        printf("G\toficio %%s\t%%d\t0\t%%d\t", OFICIO[o].nome, v, n);
+        for (int t = 0; t < n; t++) quadro_do_gesto(s, t, &g, &q), printf("%%d:%%d ", g, q);
         printf("\t%%s\n", s);
     }
     for (int t = 0; t < 6; t++) for (unsigned p = 0; p < 4; p++) for (int c = 0; c < 256; c++) for (int e = 0; e < 13; e++) for (int s = 0; s < 2; s++) {
@@ -105,12 +113,12 @@ def silhuetas(f, corpo, antigo):
     return r
 
 
-def distancias(f, corpo, gestos):
+def distancias(f, corpo, gestos, oficios=False):
     """[(distancia, gesto, gesto)], do par mais parecido ao mais diferente; os originais do motor ficam de fora, que nao sao nossos"""
     import numpy as np
     antigo = corpo + "SAE" in f.nomes
     s = silhuetas(f, corpo, antigo)
-    conj = {n: collections.Counter(p[:120]) for (n, a, l), (_, p, _) in gestos.items() if a == antigo and not l and da_familia(n) != "original"}
+    conj = {n: collections.Counter(p[:120]) for (n, a, l), (_, p, _) in gestos.items() if a == antigo and not l and (da_familia(n) == "oficio" if oficios else da_familia(n) not in ("original", "oficio"))}
     ks = sorted({k for p in conj.values() for k in p})
     a, m = np.stack([s[k] for k in ks]), 0
     for d in range(5):
@@ -126,9 +134,11 @@ def parecidos(jogo, gestos, mostra=0):
     import guardadas as g
     f, ruim = g.Fonte(jogo), []
     for corpo in AMOSTRA:
-        r = distancias(f, corpo, gestos)
+        r, o = sorted(distancias(f, corpo, gestos)), sorted(distancias(f, corpo, gestos, True))  # magia tem brilho e oficio nao: um nao se confunde com o outro
         lim = DIFERENTE[corpo + "SAE" in f.nomes]
         ruim += [f"{corpo}: {x} parece {y} (distancia {d:.2f}, minimo {lim})" for d, x, y in r if d < lim]
+        lim = OFICIO_DIFERENTE[corpo + "SAE" in f.nomes]
+        ruim += [f"{corpo}: {x} parece {y} (distancia {d:.2f}, minimo {lim})" for d, x, y in o if d < lim]
         if mostra:
             print(corpo, *(f"{d:.2f} {x}/{y}" for d, x, y in r[:mostra]), sep="  ")
     return ruim
@@ -184,7 +194,7 @@ def conferir(jogo):
     return ruim, conta
 
 
-def folha(jogo, saida, corpo, d):
+def folha(jogo, saida, corpo, d, oficios=False):
     import numpy as np
     from PIL import Image, ImageDraw
     import guardadas as g
@@ -193,13 +203,13 @@ def folha(jogo, saida, corpo, d):
     gestos = pergunta()[0]
     pal, arqs = f.le(corpo + "CA")[2], {x: f.le(corpo + ARQUIVO.get(x, "CA"))[:2] for x in range(10)}
     cor, por = np.frombuffer(pal, np.uint8).reshape(256, 4)[:, [2, 1, 0]], 8 if v else 9
-    nomes = [n for n, a, l in gestos if a == v and not l]
+    nomes = [n for n, a, l in gestos if a == v and not l and (da_familia(n) == "oficio" or not oficios)]
     W, H, z = 64, 72, 2
     o = Image.new("RGB", (14 * W * z, len(nomes) * H * z), (70, 70, 90))
     dr = ImageDraw.Draw(o)
     for y, n in enumerate(nomes):
-        a, b = gestos[n, v, 0][1], gestos[n, v, 1][1]
-        for x, (gr, q) in enumerate([a[6 * i] for i in range(10)] + [b[i * (len(b) - 1) // 3] for i in range(4)]):
+        a, b = gestos[n, v, 0][1], gestos.get((n, v, 1), (0, []))[1]
+        for x, (gr, q) in enumerate(([a[6 * i] for i in range(10)] + [b[i * (len(b) - 1) // 3] for i in range(4)] if b else [a[i * (len(a) - 1) // 9] for i in range(10)])):
             qs, cic = arqs[gr]
             c = cic[(gr * por if gr < 8 else 0) + d]
             m, cx, cy = qs[c[min(q, len(c) - 1)]]
@@ -220,6 +230,7 @@ def main(a=None):
     ap.add_argument("saida", type=Path, nargs="?")
     ap.add_argument("--corpo", default="CHMB1")
     ap.add_argument("--direcao", type=int, default=1)
+    ap.add_argument("--oficios", action="store_true", help="folha: so os oficios (sopro, armadilha, ilusao, furto...)")
     a = ap.parse_args(a)
     if a.o_que == "tabela":
         g = pergunta()[0]
@@ -227,7 +238,7 @@ def main(a=None):
             print("| " + " | ".join([n] + [g[n, v, l][2].replace("|", "‖") for v in (0, 1) for l in (0, 1)]) + " |")
         return 0
     if a.o_que == "folha":
-        folha(a.jogo, a.saida, a.corpo, a.direcao)
+        folha(a.jogo, a.saida, a.corpo, a.direcao, a.oficios)
         return 0
     if a.o_que == "parecidos":
         r = parecidos(a.jogo, pergunta()[0], 4)

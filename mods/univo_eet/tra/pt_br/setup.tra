@@ -893,3 +893,39 @@ Duração: 90 segundos
 
 Peso: 1~
 @1635 = ~Itens dos drow também viram pó com o sétimo e o oitavo da equipe~
+@1636 = ~Poderes de criaturas dados a um personagem aparecem no botão, com ícone~
+@1637 = ~Meio-elfos, halflings, drow e gnomos das profundezas: nenhuma sub-raça pior em tudo que outra da mesma raça~
+@1638 = ~Preconceito de raça: quem estranha drow, duergar, meio-orc, goblin, ogro ou tiefling solta um comentário depois da conversa~
+@1639 = ~O último gesto de conjurar do monge e dos elmos antigos aponta para o lado certo~
+@1640 = ~Itens de usar: o preço da Essência Espiritual vale a cura que ela dá~
+@1641 = ~Poderes de criaturas: duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz~
+@8601 = ~Sopro Gélido~
+@8602 = ~Sopro Gélido
+
+Tipo: poder especial
+Alcance: 2 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Cone à frente
+Jogada de Salvamento: Parcial
+
+O lobo solta uma nuvem de geada. Cada criatura na área sofre 2d4 pontos de dano de frio e mais 1d4. Uma jogada de salvamento contra Sopro evita o 1d4 a mais.~
+@8603 = ~Sopro Gélido
+
+Tipo: poder especial
+Alcance: 2 metros
+Duração: Instantânea
+Tempo de Lançamento: 1
+Área de Efeito: Cone à frente
+Jogada de Salvamento: Parcial
+
+O lobo solta uma nuvem de geada. Cada criatura na área sofre 5d4 pontos de dano de frio e mais 3d4. Uma jogada de salvamento contra Sopro evita os 3d4 a mais.~
+@8604 = ~Encantar Pessoa
+
+Tipo: poder especial
+Alcance: 16 metros
+Duração: 10 rodadas
+Área de Efeito: 1 pessoa
+Jogada de Salvamento: Anula
+
+O alvo passa a lutar ao lado de quem o encantou por 10 rodadas. Uma jogada de salvamento contra Feitiço, com penalidade de 2, evita o encanto. Mesmo quem resiste fica abalado e recebe −2 nos salvamentos contra Feitiço e −5% de resistência à magia pelo resto da troca de olhares (10 segundos).~

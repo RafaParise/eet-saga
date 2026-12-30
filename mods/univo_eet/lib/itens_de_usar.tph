@@ -1,0 +1,5 @@
+// itens_de_usar.tph - P338 (30/12/2026): a Essencia Espiritual (Icewind Dale) cura 25 pontos e custava 5000 moedas em cinco lojas da saga; a Pocao de Cura Extra cura 27 por 450.
+// O efeito fica o do original; o preco passa a ser o da cura: 25/27 de 450, arredondado para 400. Conferir: itens_de_usar_decididos.py JOGO
+COPY_EXISTING ~spirit.itm~ ~override~
+  WRITE_LONG 0x34 400
+BUT_ONLY

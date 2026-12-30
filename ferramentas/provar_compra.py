@@ -3,9 +3,11 @@
 
 Da ouro ao grupo, salva, abre cada loja de COMPRAS, marca os itens na lista, aperta Comprar, fecha e salva de novo. Confere no save: os itens
 estao com a equipe e o ouro baixou. Itens escolhidos: magia que so um jogo tinha, bolsa copiada (uvb...) e os unicos do Black Pits (720).
-Uso: python3 ferramentas/provar_compra.py COPIA DESTINO --base SAVE_DO_EET [--equipe SAVE, ignorada] [--soltos | --arremesso 1|2 | --malho] [--so-comparar]   (~1,5 min)
+Uso: python3 ferramentas/provar_compra.py COPIA DESTINO --base SAVE_DO_EET [--equipe SAVE, ignorada] [--soltos | --arremesso 1|2 | --malho | --resto] [--so-comparar]   (~1,5 min)
   --arremesso: P299, o componente 2000 (uvr*): uma loja de cada jogo, metade dos jogos por partida (a mochila enche); o estoque tem de seguir na loja depois da compra
   --malho: P312, o componente 2080 (uvmal*): em cada jogo, uma loja comum e o melhor malho que ela vende; o magico (um so) tem de sair da prateleira
+  --resto: P339, o componente 2430 (docs/ITENS-A-VENDA.md): em cada jogo, uma loja comum, um unico e um comum da lista; o unico comprado sai da prateleira, o comum fica com um a menos,
+           e um segundo unico, que a equipe ja tem, nao pode estar a venda
 Saida 0 = tudo comprado; 1 = faltou item ou o ouro nao baixou; 2 = a partida nao acabou.
 """
 import argparse
@@ -96,6 +98,59 @@ def escolher_malho(prat, de, tipo):
     return out
 
 
+def ler_resto(texto):
+    """{jogo: [(loja, arquivo, nome, unico)]} de docs/ITENS-A-VENDA.md"""
+    out, jogo = collections.defaultdict(list), None
+    for x in texto.splitlines():
+        if x.startswith("## "):
+            jogo = x[3:].split(":")[0]
+        c = [k.strip() for k in x.strip("|").split("|")]
+        if jogo and x.startswith("| ") and len(c) == 7 and c[4].isdigit():
+            out[jogo].append((c[0], c[3], c[2], c[5] == "único"))
+    return dict(out)
+
+
+def escolher_resto(lista, prateleira, tipo):
+    """({loja: [(arquivo, nome)]}, {loja: arquivo que a equipe ja tem}): por jogo, a loja comum com mais itens da lista. Nome que aparece em mais de um item da prateleira nao serve: a prova marca pelo nome.
+    prateleira = {loja: [(arquivo, nome)]}, o que a loja vende no jogo"""
+    compra, ja = {}, {}
+    for jogo, xs in lista.items():
+        def serve(x):
+            return sum(x[2] in n for _i, n in prateleira[x[0]]) == 1
+        por = collections.defaultdict(list)
+        for x in xs:
+            if x[0] in prateleira and tipo(x[0]) == 0 and x[0] not in compra and serve(x):
+                por[x[0]].append(x)
+        boas = [s for s, v_ in por.items() if sum(k[3] for k in v_) > 1 and not all(k[3] for k in v_)]
+        if not boas:
+            raise SystemExit(f"{jogo}: nenhuma loja comum com dois unicos e um comum da lista")
+        s = min(boas, key=lambda k: (-len(por[k]), k))
+        unicos, comuns = [x for x in por[s] if x[3]], [x for x in por[s] if not x[3]]
+        compra[s] = [(x[1], x[2]) for x in (unicos[0], comuns[0])]
+        ja[s] = unicos[-1][1]
+    return compra, ja
+
+
+def prateleira_do_resto(sav, compras, ja, antes):
+    """linhas de falha do 2430 nas lojas guardadas no save; antes = {(loja, arquivo): quantos o jogo instalado vende}"""
+    ruim = []
+    for loja, ((unico, _a), (comum, _b)) in compras.items():
+        b = sav.get(f"{loja}.sto".upper())
+        if not b:
+            ruim.append(f"{loja}: a loja nao esta no save")
+            continue
+        tem = estoque(b)
+        ruim += [f"{loja}: o unico {unico} segue a venda depois da compra"] if unico in tem else []
+        ruim += [f"{loja}: {comum} tinha {antes[loja, comum]} e ficou com {tem.get(comum, 0)}"] if tem.get(comum, 0) != antes[loja, comum] - 1 else []
+        ruim += [f"{loja}: {ja[loja]} esta a venda e a equipe ja o tem"] if ja[loja] in tem else []
+    return ruim
+
+
+def estoque(b):
+    """{arquivo: quantos} de um .sto"""
+    return {i: q for i, q, _f in ler_sto(b)[2]}
+
+
 def sobrou(sav, compras):
     """linhas de falha do malho: o magico e um por loja, o comum nao acaba"""
     ruim = []
@@ -119,9 +174,12 @@ def acabou(sav, compras):
     return ruim
 
 
-def fases(compras, carta=True):
+def fases(compras, carta=True, ja=()):
     salva = r.eval_("SaveGame(1)")
     out = [(1500, "C:CreateCreature('ribald') " + r.eval_("GiveGoldForce(400000)")), (6000, salva)]
+    if ja:  # a trava dos unicos olha a mochila a cada 20 s de jogo; na loja o relogio para
+        out[0] = (1500, out[0][1] + "".join(f" C:CreateItem('{i}')" for i in ja))
+        out[1] = (30000, salva)
     for loja, itens in compras.items():
         out += [(14000 if loja in TAVERNAS else 3500, r.eval_(f'ActionOverride("ribald",StartStore("{loja}",Player1))')), (1500, " ".join(f"uvMarca([[{n}]])" for _i, n in itens)),
                 (1500, "uvLog('custo ' .. tostring(storeScreen:GetStoreCost()))"),
@@ -168,13 +226,21 @@ def main(argv=None):
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--soltos", action="store_true", help="so os itens do componente 870")
     ap.add_argument("--arremesso", type=int, choices=(1, 2), help="so os itens do componente 2000, 1a ou 2a metade dos jogos")
+    ap.add_argument("--resto", action="store_true", help="so os itens do componente 2430")
     ap.add_argument("--malho", action="store_true", help="so o martelo de duas maos do componente 2080")
     a = ap.parse_args(argv)
-    l, carta = Leitor(a.copia), not (a.soltos or a.arremesso or a.malho)
+    l, carta = Leitor(a.copia), not (a.soltos or a.arremesso or a.malho or a.resto)
+    ja = {}
     if a.malho:
         import boneco_martelo2m as bm  # noqa: PLC0415
         prat, de = bm.lojas_do_malho(a.copia)
         compras = {loja: [(i, l.txt(ler_itm(l.ler(i, "itm"))["ident"])) for i in itens] for loja, itens in escolher_malho(prat, de, lambda s: ler_sto(l.ler(s, "sto"))[0]).items()}
+    elif a.resto:
+        lista = ler_resto((Path(__file__).resolve().parent.parent / "docs" / "ITENS-A-VENDA.md").read_text(encoding="utf-8"))
+        lojas = {x[0]: ler_sto(l.ler(x[0], "sto")) for xs in lista.values() for x in xs}
+        prat = {s: [(i, (lambda x: l.txt(x["ident"]) or l.txt(x["geral"]))(ler_itm(l.ler(i, "itm")))) for i, *_ in x[2]] for s, x in lojas.items()}
+        compras, ja = escolher_resto(lista, prat, lambda s: lojas[s][0])
+        havia = {(s, i): n for s in compras for i, n in estoque(l.ler(s, "sto")).items()}
     elif a.arremesso:
         compras = {loja: [(i, l.txt(ler_itm(l.ler(i, "itm"))["ident"])) for i in itens]
                    for loja, itens in escolher_arremesso(av.levantar(l)[1], lambda s: ler_sto(l.ler(s, "sto"))[0], a.arremesso).items()}
@@ -187,7 +253,7 @@ def main(argv=None):
         if alvo.exists():
             sys.exit("outra prova esta usando esta copia")
         shutil.rmtree(a.destino, ignore_errors=True)
-        original, fs = menu.read_bytes(), fases(compras, carta)
+        original, fs = menu.read_bytes(), fases(compras, carta, ja.values())
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
         roteiro = v.ABRE + "log:UVREF.fase.2[.] log:UVREF.fase.2[.] saves:antes,1 "
         for k, loja in enumerate(compras):
@@ -208,6 +274,10 @@ def main(argv=None):
     ruim = comparar(x, y, compras, carta)
     if a.arremesso or a.malho:
         ruim += (sobrou if a.malho else acabou)(pas.ler_sav(pas.arquivo(v.gam_de(depois).parent, "baldur.sav").read_bytes()), compras)
+    if a.resto:
+        ruim += prateleira_do_resto(pas.ler_sav(pas.arquivo(v.gam_de(depois).parent, "baldur.sav").read_bytes()), compras, ja, havia)
+        ruim += [f"{i}: a equipe devia ter um e tem {y[1][i]}" for i in ja.values() if y[1][i] != 1]
+        print("ja com a equipe, fora da loja:", ", ".join(f"{s}: {i}" for s, i in ja.items()))
     print(f"ouro {x[0]} > {y[0]};", "; ".join(f"{loja}: " + ", ".join(n for _i, n in it) for loja, it in compras.items()))
     print("\n".join(ruim) or "tudo comprado pela tela da loja")
     return int(bool(ruim))

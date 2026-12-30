@@ -1,0 +1,71 @@
+// gesto_deslocado.tph - P351 (30/12/2026): 43 desenhos ORIGINAIS de conjurar (o corpo do monge, o do esqueleto e os elmos e chapeus de numero 1 a A dos corpos antigos) tem 62 ciclos,
+// e os irmaos deles 64: faltam o 55 (vazio: a direcao que mora no arquivo E) e o 57 (o ultimo gesto visto da direcao 1). Tudo o que vem depois ficava deslocado,
+// e no ultimo gesto o elmo e o monge apontavam para um lado e o resto do corpo para outro. Entram os dois ciclos, com os quadros que o proprio arquivo ja tem.
+// Achado e conferido por ferramentas/animacoes_originais.py; rodar de novo nao muda nada (so mexe em quem tem 62 ciclos).
+ACTION_FOR_EACH f IN ~cmnk1ca~ ~mskl1ca~ BEGIN
+  OUTER_SET $uv_gd(~%f%~) = 1
+END
+ACTION_FOR_EACH c IN l m s t BEGIN
+  ACTION_FOR_EACH n IN h1 h2 h3 h4 h5 h6 j1 j2 j3 j4 j5 j6 j7 j8 j9 ja jb jc BEGIN
+    OUTER_SET $uv_gd(~wp%c%%n%ca~) = 1
+  END
+END
+ACTION_PHP_EACH uv_gd AS f => x BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%f_0%.bam~ THEN BEGIN
+    COPY_EXISTING ~%f_0%.bam~ ~override~
+      READ_ASCII 0 uv_tipo (4)
+      PATCH_IF ~%uv_tipo%~ STRING_EQUAL ~BAMC~ BEGIN
+        READ_LONG 0x08 uv_tam
+        DECOMPRESS_REPLACE_FILE 0x0c (SOURCE_SIZE - 0x0c) uv_tam
+      END
+      READ_SHORT 0x08 nf
+      READ_BYTE 0x0a nc
+      PATCH_IF nc = 62 BEGIN
+        READ_LONG 0x0c of
+        READ_LONG 0x10 op
+        READ_LONG 0x14 ol
+        SET oc = of + nf * 12
+        // tamanho da tabela de quadros dos ciclos: o maior fim de ciclo
+        SET nl = 0
+        FOR (i = 0; i < nc; ++i) BEGIN
+          READ_SHORT (oc + i * 4) q
+          READ_SHORT (oc + i * 4 + 2) p
+          PATCH_IF p + q > nl BEGIN SET nl = p + q END
+        END
+        // o 6o gesto na direcao 1 usa os quadros 10 a 19; o ultimo e o mesmo desenho de volta. Confere pela direcao 0, que esta no arquivo: 6 5 3 8 9 8 7 6
+        READ_SHORT (oc + 55 * 4) q0
+        READ_SHORT (oc + 55 * 4 + 2) p0
+        SET certo = (q0 = 8)
+        FOR (i = 0; i < 8 AND certo; ++i) BEGIN
+          READ_SHORT (ol + (p0 + i) * 2) uv_v
+          SET $uv_q(~%i%~) = uv_v + 10
+          PATCH_IF uv_v > 9 BEGIN SET certo = 0 END
+        END
+        PATCH_IF NOT certo OR nf < 20 BEGIN PATCH_FAIL ~gesto_deslocado: %f_0% nao tem a forma esperada~ END
+        // do fim para o comeco: a tabela de quadros cresce 16 bytes, a de ciclos 8
+        INSERT_BYTES (ol + nl * 2) 16
+        FOR (i = 0; i < 8; ++i) BEGIN
+          SET uv_v = $uv_q(~%i%~)
+          WRITE_SHORT (ol + (nl + i) * 2) uv_v
+        END
+        READ_LONG (oc + 54 * 4) vazio
+        INSERT_BYTES (oc + 56 * 4) 4
+        WRITE_SHORT (oc + 56 * 4) 8
+        WRITE_SHORT (oc + 56 * 4 + 2) nl
+        INSERT_BYTES (oc + 55 * 4) 4
+        WRITE_LONG (oc + 55 * 4) vazio
+        WRITE_BYTE 0x0a 64
+        SET fl = ol + nl * 2 // antes de mexer
+        FOR (i = 0; i < nf; ++i) BEGIN
+          READ_LONG (of + i * 12 + 8) d
+          SET rle = d BAND 0x80000000
+          SET d = d BAND 0x7fffffff
+          SET d += (d >= fl ? 16 : 0) + (d >= oc + 55 * 4 ? 8 : 0)
+          WRITE_LONG (of + i * 12 + 8) (d BOR rle)
+        END
+        WRITE_LONG 0x10 (op >= fl ? op + 24 : op > oc ? op + 8 : op)
+        WRITE_LONG 0x14 (ol > oc ? ol + 8 : ol)
+      END
+    BUT_ONLY
+  END
+END

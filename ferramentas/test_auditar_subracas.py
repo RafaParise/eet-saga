@@ -30,3 +30,15 @@ def test_cada_raca_inimiga_tem_de_estar_no_texto():
     texto = "Vantagens:\n +1 nas jogadas de ataque contra orcs e kobolds\n +2 na Classe de Armadura contra gigantes\n\nDesvantagens:\n nenhuma\n"
     assert a.comparar(efeitos, texto) == []
     assert "orcs" in a.comparar(efeitos, texto.replace("orcs e ", ""))[0]
+
+
+def test_contra_gigantes_vale_2_seja_qual_for_o_numero_escrito():
+    texto = "Vantagens:\n +2 na Classe de Armadura contra gigantes\n"
+    assert a.comparar([(219, 5, 3, "", 4)], texto) == [] and a.comparar([(219, 5, 3, "", 4)], texto.replace("+2", "+4"))
+
+
+def test_resistencia_por_nivel_e_passo():
+    texto = "Vantagens:\n 20% Resistência à Magia, mais 5% por nível acima do 3º, até 50%\n Passo mais rápido: +1\n"
+    efeitos = [(272, 6, 3, "UVSVRM", 0), (166, 20, 0, "", 0), (176, 1, 0, "", 0)]
+    assert a.comparar(efeitos, texto) == []
+    assert a.comparar(efeitos[1:], texto) == [] and len(a.comparar(efeitos, texto.replace(", mais 5% por nível acima do 3º, até 50%", ""))) == 1

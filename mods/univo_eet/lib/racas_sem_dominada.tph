@@ -1,0 +1,177 @@
+// racas_sem_dominada.tph - P304 (30/12/2026): quatro sub-racas que perdiam em tudo para outra da mesma raca ganham um traco proprio, com fonte oficial.
+// Confere: juiz_racas.py (0 dominada dentro da propria raca). Roda depois de quem cria as magias uvs_* e sr_*; rodar de novo nao soma.
+// pes-leves +1 Carisma: Player's Handbook (5a edicao), halfling, Lightfoot. fantasma +1 Sabedoria: Sword Coast Adventurer's Guide, Ghostwise.
+// meio-elfo da lua, Luzes Dancantes: Baldur's Gate 3, High Half-Elf, um truque da lista do mago (https://bg3.wiki/wiki/Half-Elf); aqui 1/dia, como no meio-drow.
+// meio-elfo do bosque, passo +1: Baldur's Gate 3, Wood Half-Elf, Fleet of Foot (1,5 m sobre 9 m = 1/6; no passo do jogo, que e 9 para gente [provavel], da 1,5, arredondado para baixo). O mesmo efeito 176 do barbaro,
+// que tem +2. Sem isso, com as Luzes Dancantes do da lua, o do bosque ficava dominado para quem nao e ladrao.
+// drow, experiencia a 80%: Complete Book of Elves, The Elf Subraces, "Additional Experience Cost: 20%". gnomo das profundezas, resistencia a magia de 20% mais 5% por nivel acima do 3o
+// (teto 50%, no nivel 9): Complete Book of Gnomes and Halflings, Svirfneblin (Deep Gnomes). As duas paginas lidas em discmaster.textfiles.com (ajuda do CD Core Rules 2.0 Expansion).
+// Textos: mudam aqui mesmo; o numero de cada fala sai da m_zzsubr.lua, porque muda de uma instalacao para outra.
+// O efeito entra na frente dos outros: no fantasma ha um 318 que corta, para quem nao e ladrao, tudo o que vem depois dele.
+// 1. as quatro dominadas
+ACTION_FOR_EACH m IN uvs_leve sr_hlgho uvs_mlua uvs_mbos BEGIN
+  COPY_EXISTING ~%m%.spl~ ~override~
+    SET op = ~%m%~ STRING_EQUAL ~uvs_leve~ ? 6 : ~%m%~ STRING_EQUAL ~sr_hlgho~ ? 49 : ~%m%~ STRING_EQUAL ~uvs_mbos~ ? 176 : 171
+    SET ja = 0
+    READ_LONG 0x64 ab
+    READ_LONG 0x6a fx
+    READ_SHORT (ab + 0x1e) quantos
+    FOR (i = 0; i < quantos; ++i) BEGIN
+      READ_SHORT (fx + i * 0x30) x
+      PATCH_IF x = op BEGIN
+        READ_ASCII (fx + i * 0x30 + 0x14) r (8) NULL
+        PATCH_IF op != 171 OR ~%r%~ STRING_EQUAL_CASE ~uvdluz~ BEGIN SET ja = 1 END
+      END
+    END
+    PATCH_IF ja = 0 BEGIN
+      PATCH_IF op = 171 BEGIN
+        LPF ADD_SPELL_EFFECT INT_VAR opcode = 171 target = 2 power = 1 timing = 9 insert_point = 0 STR_VAR resource = ~uvdluz~ END
+      END ELSE BEGIN
+        LPF ADD_SPELL_EFFECT INT_VAR opcode = op target = 2 power = 1 parameter1 = 1 timing = (op = 176 ? 9 : 1) insert_point = 0 END
+      END
+    END
+  BUT_ONLY
+END
+
+// 2. drow
+COPY_EXISTING ~sr_drow.spl~ ~override~
+  READ_LONG 0x64 ab
+  READ_LONG 0x6a fx
+  READ_SHORT (ab + 0x1e) quantos
+  SET uv_n = 0
+  FOR (i = 0; i < quantos; ++i) BEGIN
+    READ_SHORT (fx + i * 0x30) x
+    PATCH_IF x = 104 BEGIN WRITE_LONG (fx + i * 0x30 + 4) 80 SET uv_n += 1 END
+  END
+  PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~racas_sem_dominada: sr_drow com %uv_n% efeitos de experiencia, esperava 1~ END
+BUT_ONLY
+
+// 3. gnomo das profundezas. A cada 6 s (272, o mesmo caminho do Conhecimento de Pedra dele) a UVSVRM pergunta "algum nivel e maior que n?", n de 3 a 8, e cada sim poe +5 por 60 s.
+// Cada parcela tira a si mesma antes de entrar (321): repetir, ou ter duas classes acima de n, nao soma.
+OUTER_SET uv_p_34 = 0 - 1
+OUTER_SET uv_p_68 = 0 - 1
+OUTER_SET uv_p_69 = 0 - 1
+COPY_EXISTING ~splprot.2da~ ~override~
+  COUNT_2DA_COLS uv_col
+  COUNT_2DA_ROWS uv_col uv_lin
+  FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+    READ_2DA_ENTRY uv_i 1 uv_col uv_a
+    READ_2DA_ENTRY uv_i 2 uv_col uv_b
+    READ_2DA_ENTRY uv_i 3 uv_col uv_c
+    PATCH_FOR_EACH uv_e IN 34 68 69 BEGIN
+      PATCH_IF ~%uv_a% %uv_b% %uv_c%~ STRING_EQUAL ~%uv_e% -1 3~ AND $uv_p(~%uv_e%~) < 0 BEGIN SET $uv_p(~%uv_e%~) = uv_i END
+    END
+  END
+  PATCH_FOR_EACH uv_e IN 34 68 69 BEGIN
+    PATCH_IF $uv_p(~%uv_e%~) < 0 BEGIN
+      INSERT_2DA_ROW uv_lin uv_col ~%uv_lin%_UVNIVEL_%uv_e%>n %uv_e% -1 3~
+      SET $uv_p(~%uv_e%~) = uv_lin
+      SET uv_lin += 1
+    END
+  END
+  PATCH_IF uv_lin > 256 BEGIN PATCH_FAIL ~racas_sem_dominada: splprot.2da sem lugar~ END
+BUT_ONLY
+
+OUTER_FOR (uv_k = 3; uv_k <= 8; ++uv_k) BEGIN
+  COPY_EXISTING ~srsvshd.spl~ ~override/uvsvr%uv_k%.spl~
+    LPF DELETE_EFFECT END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 2 timing = 1 STR_VAR resource = EVAL ~UVSVR%uv_k%~ END
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 166 target = 2 parameter1 = 5 timing = 0 duration = 60 insert_point = 1 END
+END
+COPY_EXISTING ~srsvshd.spl~ ~override/uvsvrm.spl~
+  LPF DELETE_EFFECT END
+  FOR (uv_k = 3; uv_k <= 8; ++uv_k) BEGIN
+    PATCH_FOR_EACH uv_e IN 34 68 69 BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 326 target = 2 parameter1 = uv_k parameter2 = $uv_p(~%uv_e%~) timing = 1 STR_VAR resource = EVAL ~UVSVR%uv_k%~ END
+    END
+  END
+COPY_EXISTING ~srsvshd.eff~ ~override/uvsvrm.eff~
+  WRITE_ASCIIE 0x30 ~UVSVRM~ #8
+COPY_EXISTING ~sr_svirf.spl~ ~override~
+  READ_LONG 0x64 ab
+  READ_LONG 0x6a fx
+  READ_SHORT (ab + 0x1e) quantos
+  SET uv_n = 0
+  SET ja = 0
+  FOR (i = 0; i < quantos; ++i) BEGIN
+    READ_SHORT (fx + i * 0x30) x
+    PATCH_IF x = 166 BEGIN WRITE_LONG (fx + i * 0x30 + 4) 20 SET uv_n += 1 END
+    PATCH_IF x = 272 BEGIN
+      READ_ASCII (fx + i * 0x30 + 0x14) r (8) NULL
+      PATCH_IF ~%r%~ STRING_EQUAL_CASE ~UVSVRM~ BEGIN SET ja = 1 END
+    END
+  END
+  PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~racas_sem_dominada: sr_svirf com %uv_n% efeitos de resistencia a magia, esperava 1~ END
+  PATCH_IF ja = 0 BEGIN
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 272 target = 2 power = 1 parameter1 = 6 parameter2 = 3 timing = 9 insert_point = 0 STR_VAR resource = ~UVSVRM~ END
+  END
+BUT_ONLY
+
+// 4. textos
+DEFINE_ACTION_FUNCTION uv_racas_fala STR_VAR acha = ~~ RET ref BEGIN
+  OUTER_SET ref = 0 - 1
+  COPY_EXISTING - ~m_zzsubr.lua~ ~override~
+    SET uv_o = INDEX_BUFFER (CASE_SENSITIVE EVALUATE_REGEXP ~%acha%~)
+    PATCH_IF uv_o >= 0 BEGIN
+      READ_ASCII uv_o uv_t (200)
+      INNER_PATCH ~%uv_t%~ BEGIN
+        REPLACE_EVALUATE CASE_SENSITIVE ~^%acha%~ BEGIN SET ref = %MATCH1% END ~~
+      END
+    END
+  ACTION_IF ref < 0 BEGIN FAIL ~racas_sem_dominada: a m_zzsubr.lua mudou, nao achei %acha%~ END
+END
+DEFINE_ACTION_FUNCTION uv_racas_troca INT_VAR numero = 0 STR_VAR de = ~~ para = ~~ BEGIN
+  LAF uv_racas_fala STR_VAR acha = EVAL ~'\] = {%numero%, \([0-9]+\)}~ RET ref END
+  ACTION_GET_STRREF ref uv_velho
+  OUTER_SET uv_ja = 0 - 1
+  OUTER_SET uv_ha = 0 - 1
+  OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+    SET uv_ja = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%para%~)
+    PATCH_IF uv_ja < 0 BEGIN
+      SET uv_ha = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%de%~)
+      REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~%de%~ ~%para%~
+    END
+  END
+  ACTION_IF uv_ja < 0 AND uv_ha < 0 BEGIN FAIL ~racas_sem_dominada: o texto da sub-raca %numero% mudou, falta "%de%"~ END
+  ACTION_IF uv_ja < 0 BEGIN STRING_SET_EVALUATE ref ~%uv_novo%~ END
+END
+LAF uv_racas_troca INT_VAR numero = 16 STR_VAR de = ~ de todo halfling, sem outras mudanças.~ para = ~ de todo halfling.
+
+Vantagens:
+ +1 Carisma
+
+Desvantagens:
+ nenhuma~ END
+LAF uv_racas_troca INT_VAR numero = 18 STR_VAR de = ~ de todo meio-elfo, sem outras mudanças.~ para = ~ de todo meio-elfo.
+
+Vantagens:
+ Luzes Dançantes 1/dia
+
+Desvantagens:
+ nenhuma~ END
+LAF uv_racas_troca INT_VAR numero = 19 STR_VAR de = ~Vantagens:
+ +5 Mover-se~ para = ~Vantagens:
+ Passo mais rápido: +1
+ +5 Mover-se~ END
+LAF uv_racas_troca INT_VAR numero = 8 STR_VAR de = ~Vantagens:
+ +5 Achar~ para = ~Vantagens:
+ +1 Sabedoria
+ +5 Achar~ END
+LAF uv_racas_troca INT_VAR numero = 3 STR_VAR de = ~90% da experiência~ para = ~80% da experiência~ END
+LAF uv_racas_troca INT_VAR numero = 9 STR_VAR de = ~50% Resistência à Magia~ para = ~20% Resistência à Magia, mais 5% por nível acima do 3º, até 50%~ END
+
+// um nome so para cada uma: o que o texto da propria tela ja usa ("coracoes-fortes", "halflings fantasmas")
+ACTION_FOR_EACH uv_q IN 7 8 BEGIN
+  OUTER_TEXT_SPRINT uv_nome ~Halfling Coração-Forte~
+  OUTER_TEXT_SPRINT uv_maius ~HALFLING CORAÇÃO-FORTE~
+  ACTION_IF uv_q = 8 BEGIN
+    OUTER_TEXT_SPRINT uv_nome ~Halfling Fantasma~
+    OUTER_TEXT_SPRINT uv_maius ~HALFLING FANTASMA~
+  END
+  LAF uv_racas_fala STR_VAR acha = EVAL ~\['\([0-9]+\)'\] = {%uv_q%,~ RET uv_r1 = ref END
+  LAF uv_racas_fala STR_VAR acha = EVAL ~{\([0-9]+\), [0-9]+, %uv_q%}~ RET uv_r2 = ref END
+  LAF uv_racas_fala STR_VAR acha = EVAL ~(chr == %uv_q%) then return Infinity_FetchString(\([0-9]+\))~ RET uv_r3 = ref END
+  STRING_SET_EVALUATE uv_r1 ~%uv_nome%~
+  STRING_SET_EVALUATE uv_r2 ~%uv_nome%~
+  STRING_SET_EVALUATE uv_r3 ~%uv_maius%~
+END

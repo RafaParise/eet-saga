@@ -121,3 +121,35 @@ Notação: `G:A-B` quadros A a B do grupo G do `CA` (8 = `SA`, 9 = `SX`); `/N` c
 - **Ponta da arma é aproximação:** o canto da figura da arma mais longe do peito.
 - **De onde vem o elemento:** no ar, da lista de efeitos que o projétil leva (cabeça em `+0x78`; nó: próximo em +0, dado em +0x10), o que pega também o elemento que o arco dá à flecha; no golpe, do item da mão (`NA_MAO`). Só desenho: dano, tempo e proteção não mudam.
 - O começo de `CProjectileBAM::AIUpdate` se copia sem conserto em 17 bytes: `f3 0f 1e fa 55 48 89 e5 41 57 41 56 41 55 41 54 53`.
+
+## Ofícios (P352 a P355), escritos em 30/12
+- **O que o motor faz:** nada no corpo. `PickPockets` 0x445340, `RemoveTraps` 0x4464a0, `PickLock` 0x4481d0, `UseContainer` 0x41a8a0, `UseDoor` 0x41d9c0 e `Hide` 0x444d10 decidem num instante e a pessoa fica parada. Procurar armadilha e achar ilusão são um modo só (`sprite+0x3a11` = 2; 1 canção, 3 furtivo, 4 expulsar, 5 dança), que o `CheckModal` 0x42d630 resolve uma vez a cada 100 tiques, quando o relógio e o número da pessoa coincidem na centena.
+- **O que foi feito:** um gesto por ofício (`gestos.c`, tabela `OFICIO`), só no desenho. Furtar, desarmar, abrir fechadura, abrir porta, mexer num baú e esconder-se começam quando a função do motor responde que acabou (com sucesso ou não): chance, tempo e som são os dele. Os modos começam na mesma batida do motor e só em quem está parado. Quem sabe procurar armadilha e achar ilusão alterna os dois, uma rodada cada. Andar, golpear, levar dano ou conjurar tiram o gesto na hora.
+- **Furtar animal:** decide-se pela ficha do alvo (`GENERAL.IDS`, 2 = animal): o ladrão se abaixa.
+- **Sopro:** a magia que se chama "sopro" no jogo está em `uvsopro.txt`, gerado por programa (`gestos.py`, `sopros`): 33 em 30/12, entre elas as seis do discípulo de dragão. Enche o peito enquanto dura o tempo de conjurar e se inclina no lançamento. Só o corpo muda: o projétil é o do motor.
+- **Fonte:** os livros não descrevem movimento nenhum destes. As poses são nossa escolha.
+- **Corpo antigo:** não tem pose agachada em `CA`, `SA` nem `SX`; ali ele se inclina.
+- **Conferir:** `gestos_de_conjurar.py conferir JOGO` (todo quadro existe em todo corpo jogável; distância mínima entre dois ofícios 0,08 no corpo novo e 0,05 no antigo). Ver: `folha --oficios`, e em partida `provar_gestos.py --oficios todos`.
+
+- **Funções divididas:** `virtude.c` (furto), `desarme.c` (armadilha) e `pericias.c` (esconder-se) também trocam funções destas, e só entram se acharem os bytes do motor. A `gestos.c` troca as dela no primeiro tique do jogo e chama a que já estiver lá (`entra_tarde`); um teste reprova disputa nova.
+- **Feitiço instantâneo:** com tempo de conjurar 0, a ordem de mover o corpo chega por mensagem, depois de a ação acabar. A biblioteca guarda o nome da magia ao entrar em `Spell` e `ForceSpell`.
+- **Todas as ações:** `docs/ACOES-E-MOVIMENTOS.md`, por programa (`acoes_e_movimentos.py`).
+- **Tamanho do ciclo (30/12):** `GetSequenceLength` 0x5babe0 devolve UM byte. O desenho da arma guardada tem de 256 a 562 quadros por ciclo, e por isso a arma saía com o quadro de outra pose sempre que o corpo usava o `SA` ou o `SX` (varinha, poção e gestos), e sumia nos corpos pequenos antigos com 256. A biblioteca lê o número inteiro na tabela de ciclos do arquivo (`comprimento`).
+
+| ofício | corpo novo | corpo antigo |
+|---|---|---|
+| sopro | 0:3*2 0:4*2 9:11*2 9:12*22 9:11*2 | 8:1*4 1:2*1 1:3*23 1:2*2 |
+| procura armadilha | 1:4*14 1:8*2 1:7*12 1:8*2 1:4*14 | 1:1*3 1:2*16 9:0*8 1:2*14 |
+| acha ilusao | 8:4*4 8:8*14 8:9*8 8:8*10 8:4*4 | 9:0*6 9:5*14 9:0*8 9:5*14 |
+| desarma | 8:0*2 8:2*5 8:3*4 8:2*5 8:3*4 8:2*5 8:3*4 8:2*5 8:0*2 | 5:3*4 0:3*4 5:3*5 0:3*4 5:3*5 0:3*4 |
+| abre fechadura | 1:1*2 0:10*6 0:12*4 0:14*6 0:12*4 0:10*6 0:12*4 1:1*2 | 0:0*6 1:1*4 0:0*6 1:1*4 0:0*6 1:1*4 |
+| furta | 1:1*2 1:4*3 1:3*9 1:4*3 0:8*5 1:1*2 | 1:1*3 1:2*3 0:3*9 1:1*5 |
+| furta animal | 1:7*2 1:5*12 1:6*8 1:5*4 1:7*2 | 8:0*2 8:2*3 8:3*14 8:2*3 8:0*2 |
+| mexe no bau | 9:11*2 9:12*4 0:12*8 9:12*4 0:12*7 | 1:2*2 1:3*5 0:0*5 1:3*5 0:0*5 |
+| abre porta | 8:3*2 8:4*9 8:5*3 | 1:1*3 0:7*10 1:1*2 |
+| esconde-se | 8:9*3 8:10*3 8:11*20 8:10*3 | 1:1*8 8:0*18 1:1*4 |
+| arromba | 9:7*4 9:8*7 9:12*3 8:0*8 9:12*3 | 8:3*7 0:7*10 8:3*5 |
+| entrega | 1:1*3 0:8*3 0:7*12 0:8*3 | 5:0*3 0:3*4 9:0*12 0:3*3 |
+| canta | 0:8*12 0:7*4 0:5*18 0:4*8 0:3*8 0:1*4 0:8*12 0:7*4 0:5*18 0:4*8 0:1*4 | 0:0*14 0:3*10 0:7*20 0:3*10 0:0*16 0:7*20 0:3*10 |
+| expulsa mortos-vivos | 0:4*4 9:7*3 9:8*24 9:7*3 1:3*26 1:2*4 | 0:7*24 0:3*4 9:5*24 9:0*8 |
+| danca | 0:3*6 1:7*4 1:6*8 1:7*4 0:5*10 8:10*6 8:9*10 8:10*6 0:3*6 1:7*4 1:5*8 1:7*4 0:5*10 0:3*4 | 8:0*8 8:2*10 1:2*4 1:3*10 9:0*12 8:3*10 8:0*8 1:2*4 1:3*10 9:0*14 |

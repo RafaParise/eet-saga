@@ -3218,7 +3218,7 @@ IF // Poção de Gelo em Pó
   PartyHasItem("wand16")
 THEN
   RESPONSE #100
-    RemoveStoreItem("sarbar01","wand17",1)
+    RemoveStoreItem("hgkar01","wand17",1)
     SetGlobal("uv_ja_wand16","GLOBAL",1)
     Continue()
 END
@@ -3229,7 +3229,7 @@ IF // Poção de Gelo em Pó
   PartyHasItem("wand17")
 THEN
   RESPONSE #100
-    RemoveStoreItem("sarbar01","wand17",1)
+    RemoveStoreItem("hgkar01","wand17",1)
     SetGlobal("uv_ja_wand17","GLOBAL",1)
     Continue()
 END
@@ -3262,7 +3262,7 @@ IF // Besta da Aflição
   PartyHasItem("xbow13")
 THEN
   RESPONSE #100
-    RemoveStoreItem("hgkar01","xbow13",1)
+    RemoveStoreItem("sarbar01","xbow13",1)
     SetGlobal("uv_ja_xbow13","GLOBAL",1)
     Continue()
 END
@@ -3306,7 +3306,7 @@ IF // Machado de Arremesso Mata-Magos
   PartyHasItem("z0ax1h75")
 THEN
   RESPONSE #100
-    RemoveStoreItem("sarbar01","z0ax1h75",1)
+    RemoveStoreItem("hgkar01","z0ax1h75",1)
     SetGlobal("uv_ja_z0ax1h75","GLOBAL",1)
     Continue()
 END
@@ -3328,7 +3328,7 @@ IF // Botas de Pele de Yeti
   PartyHasItem("z0boot14")
 THEN
   RESPONSE #100
-    RemoveStoreItem("hgkar01","z0boot14",1)
+    RemoveStoreItem("sarbar01","z0boot14",1)
     SetGlobal("uv_ja_z0boot14","GLOBAL",1)
     Continue()
 END
@@ -3361,7 +3361,7 @@ IF // Arco Curto da Resistência à Magia +1
   PartyHasItem("z0bows92")
 THEN
   RESPONSE #100
-    RemoveStoreItem("sarbar01","z0bows92",1)
+    RemoveStoreItem("hgkar01","z0bows92",1)
     SetGlobal("uv_ja_z0bows92","GLOBAL",1)
     Continue()
 END
@@ -3383,7 +3383,7 @@ IF // Bala do Retorno das Chamas +1
   PartyHasItem("z0bull86")
 THEN
   RESPONSE #100
-    RemoveStoreItem("hgkar01","z0bull86",1)
+    RemoveStoreItem("sarbar01","z0bull86",1)
     SetGlobal("uv_ja_z0bull86","GLOBAL",1)
     Continue()
 END
@@ -3416,7 +3416,7 @@ IF // Dardo do Retorno de Ponta Envenenada
   PartyHasItem("z0dart84")
 THEN
   RESPONSE #100
-    RemoveStoreItem("sarbar01","z0dart84",1)
+    RemoveStoreItem("hgkar01","z0dart84",1)
     SetGlobal("uv_ja_z0dart84","GLOBAL",1)
     Continue()
 END
@@ -3460,7 +3460,7 @@ IF // Martelo da Dissipação +1
   PartyHasItem("z0hamm90")
 THEN
   RESPONSE #100
-    RemoveStoreItem("sarbar01","z0hamm90",1)
+    RemoveStoreItem("hgkar01","z0hamm90",1)
     SetGlobal("uv_ja_z0hamm90","GLOBAL",1)
     Continue()
 END
@@ -3482,7 +3482,7 @@ IF // Armadura de Couro da Sorte
   PartyHasItem("z0leat93")
 THEN
   RESPONSE #100
-    RemoveStoreItem("hgkar01","z0leat93",1)
+    RemoveStoreItem("sarbar01","z0leat93",1)
     SetGlobal("uv_ja_z0leat93","GLOBAL",1)
     Continue()
 END
@@ -3515,7 +3515,7 @@ IF // Cajado dos Elementos +1
   PartyHasItem("z0staf82")
 THEN
   RESPONSE #100
-    RemoveStoreItem("sarbar01","z0staf82",1)
+    RemoveStoreItem("hgkar01","z0staf82",1)
     SetGlobal("uv_ja_z0staf82","GLOBAL",1)
     Continue()
 END
@@ -3537,7 +3537,7 @@ IF // Varinha dos Mortos
   PartyHasItem("z0wand18")
 THEN
   RESPONSE #100
-    RemoveStoreItem("hgkar01","z0wand18",1)
+    RemoveStoreItem("sarbar01","z0wand18",1)
     SetGlobal("uv_ja_z0wand18","GLOBAL",1)
     Continue()
 END
@@ -3570,7 +3570,7 @@ IF // Varinha da Flecha Ácida de Melf
   PartyHasItem("z0wand28")
 THEN
   RESPONSE #100
-    RemoveStoreItem("sarbar01","z0wand28",1)
+    RemoveStoreItem("hgkar01","z0wand28",1)
     SetGlobal("uv_ja_z0wand28","GLOBAL",1)
     Continue()
 END
@@ -3592,7 +3592,7 @@ IF // Varinha do Emaranhamento
   PartyHasItem("z0wand30")
 THEN
   RESPONSE #100
-    RemoveStoreItem("hgkar01","z0wand30",1)
+    RemoveStoreItem("sarbar01","z0wand30",1)
     SetGlobal("uv_ja_z0wand30","GLOBAL",1)
     Continue()
 END
@@ -3625,7 +3625,7 @@ IF // Martelo da Escuridão
   PartyHasItem("z5hammda")
 THEN
   RESPONSE #100
-    RemoveStoreItem("sarbar01","z5hammda",1)
+    RemoveStoreItem("hgkar01","z5hammda",1)
     SetGlobal("uv_ja_z5hammda","GLOBAL",1)
     Continue()
 END
@@ -3647,7 +3647,7 @@ IF // Maça Mata-Goblins +1
   PartyHasItem("zzl6ma")
 THEN
   RESPONSE #100
-    RemoveStoreItem("hgkar01","zzl6ma",1)
+    RemoveStoreItem("sarbar01","zzl6ma",1)
     SetGlobal("uv_ja_zzl6ma","GLOBAL",1)
     Continue()
 END

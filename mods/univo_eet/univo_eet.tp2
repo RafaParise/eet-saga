@@ -1725,6 +1725,50 @@ INCLUDE ~univo_eet/lib/po_drow_convidados.tph~
 INCLUDE ~univo_eet/lib/po_drow_trono.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P317 (univo-core): poder que so o roteiro conseguia lancar ganha botao e icone para a pessoa que o receber (EEKeeper). So a posicao na barra e o icone; nenhum efeito. DEPOIS do 2230, que da nome e icone. Gerado na montagem: poderes_atribuiveis.py (univo-core)
+BEGIN @1636 DESIGNATED 2450 LABEL ~univo_eet-poderes-atribuiveis~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/poderes_atribuiveis.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P304 (univo-core, 30/12): nenhuma sub-raca perde em tudo para outra da mesma raca; drow paga os 20% de experiencia do livro e o gnomo das profundezas ganha a resistencia por nivel. Confere: juiz_racas.py e auditar_subracas.py. DEPOIS de quem cria uvs_* e sr_*
+BEGIN @1637 DESIGNATED 2460 LABEL ~univo_eet-racas-sem-dominada~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvs_leve.spl~ AND FILE_EXISTS_IN_GAME ~sr_svirf.spl~ @3
+
+INCLUDE ~univo_eet/lib/racas_sem_dominada.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P301 e P305 (30/12): comentario de quem estranha a raca de quem falou, DEPOIS da conversa, num roteiro a parte; nenhuma conversa muda. Fontes: docs/PRECONCEITO.md. Gerado na montagem e conferido: preconceito.py JOGO. DEPOIS de quem poe gente ou roteiro nas fichas
+BEGIN @1638 DESIGNATED 2470 LABEL ~univo_eet-preconceito~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/preconceito.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P351 (30/12): defeito dos arquivos originais: 43 desenhos do ultimo gesto de conjurar sem dois ciclos, e o elmo (ou o monge) virado para outro lado. Achado e conferido: animacoes_originais.py. Teste: test_gesto_deslocado.py
+BEGIN @1639 DESIGNATED 2480 LABEL ~univo_eet-gesto-deslocado~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/gesto_deslocado.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P338 (30/12): item de usar que custava onze vezes o que valia. Medida: itens_de_usar.py (univo-core); decisoes: docs/itens-de-usar-motivos.json
+BEGIN @1640 DESIGNATED 2490 LABEL ~univo_eet-itens-de-usar~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~spirit.itm~ @3
+
+INCLUDE ~univo_eet/lib/itens_de_usar.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P315 (30/12): poder de criatura com duracao quebrada ou diferente da magia de mesmo nome. Depois do 2230, que escreve os textos. Confere: poderes_de_criaturas.py JOGO; motivos: docs/poderes-de-criaturas-motivos.json
+BEGIN @1641 DESIGNATED 2500 LABEL ~univo_eet-poderes-de-criaturas~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/poderes_de_criaturas.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

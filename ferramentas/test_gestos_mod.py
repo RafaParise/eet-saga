@@ -51,7 +51,7 @@ def test_ligado_no_mod_na_ordem_e_na_conferencia_final():
     assert "DESIGNATED 2380" in (RAIZ / "mods/univo_eet/univo_eet.tp2").read_text(encoding="utf-8")
     ordem = re.search(r'^ORDEM="([\d ]+)"', (RAIZ / "ferramentas/instalar_na_prova.sh").read_text(encoding="utf-8"), re.M)[1].split()
     assert max(ordem.index(x) for x in ("1110", "1130", "1200", "2080", "2100", "2370")) < ordem.index("2380") < ordem.index("1690")
-    assert (RAIZ / "ferramentas/provar_final.sh").read_text(encoding="utf-8").count("tem 2380") == 3
+    assert (RAIZ / "ferramentas/provar_final.sh").read_text(encoding="utf-8").count("tem 2380") == 4
 
 
 def test_toda_leitura_que_roda_conta_na_saida():
@@ -63,3 +63,19 @@ def test_toda_leitura_que_roda_conta_na_saida():
     linha = next(x for x in parte.splitlines() if x.lstrip().startswith('cat "$Q"'))
     lido = set(re.findall(r"\$Q/([\w-]+)\.saida", linha)) | {n for g in re.findall(r"\{([^}]*)\}\.saida", linha) for n in g.split(",")}
     assert set(re.findall(r"\br ([\w-]+) ", parte)) == lido
+
+
+def test_nenhuma_biblioteca_disputa_funcao():
+    """30/12: virtude, desarme e pericias so entram se acharem os bytes do motor; uma funcao trocada por duas no inicio do programa desligaria uma delas calada. A gestos divide so em entra_tarde, que encadeia"""
+    trocas = {}
+    for c in sorted((RAIZ / "ferramentas").glob("*/*.c")):
+        s = c.read_text(encoding="utf-8")
+        if c.name == "gestos.c":
+            i, j = s.index("static void entra_tarde(void) {"), s.index("static int acha(struct dl_phdr_info")
+            s, tarde = s[:i] + s[j:], s[i:j]
+        onde = {m[1]: int(m[2], 16) for m in re.finditer(r"(?m)^#define (\w+) (0x[0-9a-f]+)\b", s)}
+        for n in {*re.findall(r"\{(\w+), \d+, \{0x", s), *re.findall(r"troca\(base \+ (\w+),", s)} & set(onde):
+            trocas.setdefault(onde[n], []).append(f"{c.name} {n}")
+        if c.name == "gestos.c":
+            assert {onde[n] for n in re.findall(r"\{(\w+), \d+, \{0x", tarde)} >= {0x445340, 0x4464A0, 0x444D10}
+    assert len(trocas) > 25 and not {hex(k): v for k, v in trocas.items() if len(v) > 1}

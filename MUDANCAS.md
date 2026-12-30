@@ -4,14 +4,33 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- P301 e P305 em copia
+- Merge branch 'trab-venda'
+- P339: a munição a venda respeita o teto do P300; a +5 sai da lista (400 a venda, 84 fora)
+- So_uma_classe.py: que obstaculo da saga so uma classe resolve
+- Provar_final: os cinco conferidores novos contam na saida
+- Merge branch 'trab-tel-provas' into trab-venda
+- Merge branch 'subracas-219' into trab-venda
+- Conferidor na prova final
 - Pedidos: P301, P305, P315, P338 e P351 em andamento, com o que falta
+- P315: 2257 poderes de criaturas medidos um a um, 38 achados consertados no 2500, o resto com motivo escrito
+- P338: itens de usar com decisão escrita e o preço da Essência Espiritual (2490); conferidores do 2470, 2480 e 2490 na prova final
+- P351: animações originais conferidas quadro a quadro, 43 desenhos com ciclo faltando consertados (2480)
+- P154/P304: auditar_subracas cobra +2 contra gigantes (o motor vale sempre 2) e conhece a resistência por nível e o passo
 - Pedidos: mais doze estados acertados com o que ja existe e o que falta
+- P339, P321, P340: provar_compra.py --resto (2430, compra por jogo na tela da loja) e provar_equilibrio.py (2420, número lido na ficha: 23 de 23; sem o componente, reprova)
+- Merge branch 'main' into trab-venda
 - Leva 13 montando
+- P355: que animais tem o que furtar (16 de 411 fichas que aparecem), por programa
 - Pedidos: estados acertados com o que ja foi provado em copia (P182, P183, P295 a P297, P352 a P355)
+- Bateria final le o conferidor das ações
+- P352: arrombar, entregar e apanhar; toda ação do executável classificada por programa (acoes_e_movimentos.py)
+- Gestos: funções divididas com virtude, desarme e perícias encadeiam no primeiro tique; feitiço instantaneo acha o gesto (o sopro do discípulo); teste de disputa
+- P352: abrir porta e esconder-se; P356: arma guardada com o quadro certo em varinha, poção e gestos (o motor devolvia o tamanho do ciclo em um byte)
 - P339: 2430 sem os 22 que ja tem loja e sem as 6 formas de outro item; 16 unicos do tesouro sorteado so depois de onde se acham
 - Leva 13 montando; oficios com movimento escritos
+- P352 a P355: movimento de soprar, furtar gente e bicho, desarmar, abrir fechadura, procurar armadilha, achar ilusão, baú, cantar, expulsar e dancar (so desenho; partida em curso)
 - P353: lista dos sopros; 2440: item drow vira po com o setimo e o oitavo (parise-linux)
-- Merge branch 'trab-venda'
 - Leva 12: o 2400 não avisa mais pela magia so dos liches do SCS (DW#QALAC); conferidor das classes ignora maiúscula no nome do recurso
 - 2430 escrito (P339); P346 conferido
 - P339: componente 2430, 431 itens sem loja passam a ter; o único so depois do último lugar em que se acha
