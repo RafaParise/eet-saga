@@ -52,6 +52,7 @@ leitura)
   tem 2320 && { r brilho-das-magias python3 $F/brilho_das_magias.py conferir "$JOGO" & }
   tem 2350 && { r so-de-depuracao python3 $F/so_de_depuracao.py "$JOGO" & }
   tem 2370 && { r voo-do-arremesso python3 $F/voo_do_arremesso.py "$JOGO" & }
+  tem 2375 && { r golpes-no-arremesso python3 $F/golpes_no_arremesso.py "$JOGO" & }
   tem 2380 && { r gestos python3 $F/gestos.py conferir "$JOGO" & }
   tem 2260 && { r poderes-vazios python3 $F/poderes_vazios.py "$JOGO" & }
   wait

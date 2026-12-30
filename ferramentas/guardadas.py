@@ -124,8 +124,9 @@ def na_tela(p, d):
     return np.array((x, VISTA * y - p[2])), y
 
 
-def girada(r, s, dx, dy, encolhe=1.0):
-    """a arma deitada vira para (dx, dy) = do cabo a ponta, na tela; devolve o quadro com o centro no meio dela"""
+def girada(r, s, dx, dy, encolhe=1.0, pal=None):
+    """a arma deitada vira para (dx, dy) = do cabo a ponta, na tela; devolve o quadro com o centro no meio dela.
+    Sem pal, cada ponto fica com a cor que mais aparece nele (arma: as cores sao faixas que a tinta troca). Com pal, com a cor do desenho mais perto da media: num icone, a que mais aparece e o contorno preto"""
     h, w = r.shape
     comp = math.hypot(dx, dy) or 1
     v = np.array((dx, dy)) / comp
@@ -141,9 +142,11 @@ def girada(r, s, dx, dy, encolhe=1.0):
     o[ok] = r[ib[ok], ia[ok]]
     bl = o.reshape(2 * R, t, 2 * R, t).transpose(0, 2, 1, 3).reshape(2 * R, 2 * R, t * t)
     fora = np.zeros((2 * R, 2 * R), np.uint8)
+    if pal is not None:
+        c, usa = np.frombuffer(pal, np.uint8).reshape(256, 4)[:, :3].astype(float), np.unique(r[r > 0])
     for y, x in zip(*np.nonzero((bl > 0).sum(-1) >= t * t * .42)):
         z = bl[y, x][bl[y, x] > 0]
-        fora[y, x] = np.bincount(z).argmax()
+        fora[y, x] = np.bincount(z).argmax() if pal is None else usa[((c[usa] - c[z].mean(0)) ** 2).sum(1).argmin()]
     ys, xs = np.nonzero(fora)
     if not len(ys):
         return None

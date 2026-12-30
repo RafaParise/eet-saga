@@ -39,10 +39,21 @@ def test_dezesseis_direcoes_no_quadrado_que_a_biblioteca_espera(ty, gesto, d):
     b = u.objeto(icone(d), ty, gesto)
     assert b[:8] == b"BAMCV1  "
     qs, cic = g.le_quadros(b)[:2]
-    assert len(cic) == 16 and all(len(c) == 1 for c in cic)
+    assert len(cic) == (u.FLUTUA + 1 if gesto == 2 else 16) and all(len(c) == 1 for c in cic)
     assert all(q[0].shape == (u.LADO, u.LADO) and q[1:] == (u.LADO // 2, u.LADO // 2) for q in qs)
     assert all((q[0] > 0).any() for q in qs)
-    assert max(np.ptp(np.nonzero(q[0])[1]) for q in qs) <= u.GRANDE[gesto] * 1.3
+    assert max(np.ptp(np.nonzero(q[0])[1]) for q in qs[:16]) <= u.GRANDE[gesto] * 1.3
+    assert gesto != 2 or u.ABERTO * .8 <= max(np.ptp(np.nonzero(qs[u.FLUTUA][0])[k]) + 1 for k in (0, 1)) <= u.ABERTO * 1.2
+
+
+def test_o_contorno_preto_nao_toma_a_cor_do_objeto():
+    """frasco com listras pretas a cada tres pontos: a cor que mais aparece em cada ponto da tela seria ora uma, ora outra; o tom tem de ficar o do icone"""
+    def listrado(m):
+        m[4:34, 12:28] = 60
+        m[6:32:3, 14:26] = 2
+    b = icone(listrado)
+    b = b.replace(PAL, PAL[:12] + b"".join(bytes((i // 8, i // 8, i * 3 // 4, 0)) for i in range(3, 256)))  # tons do preto ao vermelho, para a media ter onde cair
+    assert u.distancia(b, u.objeto(b, 9, 1)) < 8
 
 
 def test_a_varinha_aponta_para_onde_a_pessoa_olha():
@@ -79,6 +90,7 @@ def test_a_biblioteca_e_o_gerador_tem_os_mesmos_numeros():
     sobe = [[int(x) for x in l.split(",")] for l in re.findall(r"\{([\d, ]+)\}", re.search(r"SOBE\[2\]\[3\]\[6\] = (.*?);", C)[1])]
     assert [l[-1] for l in sobe] == [*u.FICA[0], *u.FICA[1]]
     assert int(re.search(r"#define QUADRADO (\d+)", C)[1]) == u.LADO
+    assert int(re.search(r"#define FLUTUA (\d+)", C)[1]) == u.FLUTUA and "CICLO(solto) = FLUTUA" in C
     assert re.search(r'POSE\[3\] = \{(.*?)\}', C)[1].replace('"', "").split(", ") == list(u.ARQUIVO)
     assert struct.calcsize("8s96b") == 104 and "struct maos { char corpo[8]; signed char xy[3][16][2]; }" in C
 
@@ -116,3 +128,12 @@ def test_a_prova_deixa_o_uso_acabar():
             if espera is not None:
                 espera += ms
         assert vistos >= 4
+
+
+def test_cada_prova_tem_o_seu_arquivo_de_alvo():
+    """29/12: provar_gestos.py apagou o uvmalva.cre que o provar_golpes.py tinha posto, e a sonda da azagaia ficou sem inimigo"""
+    aqui = Path(__file__).resolve().parent
+    a, b = (set(re.findall(r"override/(uvmalv\w)\.cre", (aqui / n).read_text())) for n in ("provar_gestos.py", "provar_golpes.py"))
+    assert a and b and not a & b
+    for n, x in (("provar_gestos.py", a), ("provar_golpes.py", b)):
+        assert set(re.findall(r'CreateCreature\("(\w+)"', (aqui / n).read_text())) == x

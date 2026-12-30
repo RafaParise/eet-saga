@@ -1662,6 +1662,13 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/voo_do_arremesso.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P298 e P347 (Rafael): arma jogada que sumia da mao, e tres movimentos de arremesso. DEPOIS do 995 e de quem cria arma. Confere: ferramentas/golpes_no_arremesso.py. Teste: test_golpes_no_arremesso.py
+BEGIN @1628 DESIGNATED 2375 LABEL ~univo_eet-golpes-no-arremesso~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/golpes_no_arremesso.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P125, P185, P186 e P356 (Rafael, 29/12): arma guardada no corpo, maos livres ao conjurar, varinha, pocao e pergaminho na mao. DEPOIS de tudo que muda item, icone ou boneco. univo_eet/gestos/ e gerado NA HORA: gestos.py montar JOGO JOGO/univo_eet/gestos. Teste: test_gestos_mod.py
 BEGIN @1627 DESIGNATED 2380 LABEL ~univo_eet-gestos~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

@@ -3,9 +3,10 @@
 
 O corpo toma a pose de arquivos que ele ja tem: varinha = tiro com arco (SA, o braco vai para onde a pessoa olha), pocao = besta (SX, a mao no rosto), pergaminho = conjurar
 (CA, as maos juntas no peito). O lugar da mao se mede em cada corpo: um ponto (direita, frente, altura) achado nas direcoes em que o braco se destaca do corpo, e dele saem as 16.
-Escreve em SAIDA: UVUSnnnn.bam (um por icone, 16 ciclos = 16 direcoes), UVVAZIO.bam (nada: toma o lugar da sombra do corpo antigo quando se desenha o objeto), uvusar.txt (item, desenho, gesto) e uvmaos.bin (por corpo: nome em 8 letras e 3 gestos x 16 direcoes x (x, y)).
+Escreve em SAIDA: UVUSnnnn.bam (um por icone, 16 ciclos = 16 direcoes; o do pergaminho tem mais um, FLUTUA: aberto para quem olha a tela), UVVAZIO.bam (nada: toma o lugar da sombra do corpo antigo quando se desenha o objeto), uvusar.txt (item, desenho, gesto) e uvmaos.bin (por corpo: nome em 8 letras e 3 gestos x 16 direcoes x (x, y)).
 Uso: python3 usadas.py montar JOGO SAIDA
      python3 usadas.py conferir JOGO              saida 0 = todo item que se usa e todo corpo que tem as poses estao nas listas, com o desenho igual ao que sai do icone de agora
+     python3 usadas.py comparar JOGO              saida 0 = todo objeto tem o tom do icone dele (LONGE)
      python3 usadas.py folha JOGO SAIDA.png [--corpo CHMB1] [--itens POTN08,SCRL09,WAND02]
 """
 import argparse
@@ -28,6 +29,8 @@ FICA = ((6, 8, 30), (5, 6, 0))                     # o quadro em que a pose fica
 OLHA = (((2, 3, 4, 5, 6), (3, 4, 5), (3, 4, 5)), ((2, 4, 6), (2, 4, 6), (2, 4, 6)))  # direcoes em que a mao e o ponto mais avancado, por corpo novo e antigo (este so tem as pares)
 LADO = 40                                          # todo quadro do objeto tem este tamanho, com o centro no meio: a biblioteca conta com isso
 GRANDE = (19, 12, 15)                              # tamanho do objeto na tela, pelo lado maior
+FLUTUA, ABERTO = 16, 20                            # P357: o ciclo do pergaminho que flutua, e o tamanho dele
+LONGE = 22                                         # diferenca de cor media, de 0 a 255, entre o objeto e o icone; em 29/12 a mediana era 2,0 e a pior 18,7 (SPPR414A)
 
 
 FLAUTA = ("BRDFLUT",)                                 # tipo varinha, mas se leva a boca
@@ -132,12 +135,12 @@ def objeto(b, ty, gesto):
     m = max((qs[c[0]][0] for c in cic if c), key=lambda m: m.size)
     limpo = sem_sombra(m, pal)
     r, como = forma(ty, limpo if (limpo > 0).sum() > 40 else m)
-    s = max(r.shape) / GRANDE[gesto]
     quadros, ciclos = [], []
-    for d in range(16):
+    for d in range(17 if gesto == TIPOS[11] else 16):
+        s = max(r.shape) / (ABERTO if d == FLUTUA else GRANDE[gesto])
         t = {"aponta": (0, 1, .25), "vira": (0, -1, -.35), "folha": (1, 0, 0), "rolo": (1, 0, 0)}[como]
         v = g.na_tela(np.array(t, float), d)[0]
-        q = g.girada(r, s, 1, 0, abs(np.cos(d * np.pi / 8))) if como == "folha" else g.girada(r, s, *v, min(1, np.hypot(*v)))
+        q = g.girada(r, s, 1, 0, abs(np.cos(d * np.pi / 8)), pal) if como == "folha" else g.girada(r, s, *v, min(1, np.hypot(*v)), pal)
         o = np.zeros((LADO, LADO), np.uint8)
         k = q[0][:LADO, :LADO]
         y, x = (LADO - k.shape[0]) // 2, (LADO - k.shape[1]) // 2
@@ -145,6 +148,25 @@ def objeto(b, ty, gesto):
         quadros.append((o, LADO // 2, LADO // 2))
         ciclos.append([d])
     return comprime(g.grava(quadros, ciclos, pal))
+
+
+def distancia(icone, obj):
+    """diferenca de cor media (0 a 255) entre o icone, sem a sombra, e o objeto, na media das direcoes"""
+    media = lambda m, pal: np.frombuffer(pal, np.uint8).reshape(256, 4)[:, :3][m[m > 1]].astype(float).mean(0)  # noqa: E731
+    qs, cic, pal = g.le_quadros(icone)[:3]
+    m = max((qs[c[0]][0] for c in cic if c), key=lambda m: m.size)
+    limpo = sem_sombra(m, pal)
+    a = media(limpo if (limpo > 0).sum() > 40 else m, pal)
+    qs, _, pal = g.le_quadros(obj)[:3]
+    return float(np.mean([np.abs(media(q[0], pal) - a).mean() for q in qs]))
+
+
+def comparar(jogo):
+    """[(diferenca, icone)] de todo icone, da maior para a menor, lendo o objeto que esta no jogo"""
+    f = g.Fonte(jogo)
+    ov = {p.name.upper(): p for p in (Path(jogo) / "override").iterdir()}
+    dono = dict(l.split()[:2] for l in ov[USAR.upper()].read_text().splitlines())
+    return sorted({(round(distancia(f.j.pega(ic, g.BAM), ov[dono[n] + ".BAM"].read_bytes()), 1), ic) for n, ic, _, _ in itens(f) if ic}, reverse=True)
 
 
 def itens(f):
@@ -223,7 +245,7 @@ def folha(jogo, saida, corpo, nomes):
 
 def main(a=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("o_que", choices=("montar", "conferir", "folha"))
+    ap.add_argument("o_que", choices=("montar", "conferir", "comparar", "folha"))
     ap.add_argument("jogo")
     ap.add_argument("saida", type=Path, nargs="?")
     ap.add_argument("--corpo", default="CHMB1")
@@ -234,6 +256,12 @@ def main(a=None):
         print("\n".join(r[:20]))
         print(f"{len(r)} diferenca(s)")
         return 1 if r else 0
+    if a.o_que == "comparar":
+        r = comparar(a.jogo)
+        print(f"{len(r)} icones; diferenca de cor media: mediana {r[len(r) // 2][0]}, pior {r[0][0]} ({r[0][1]}); limite {LONGE}")
+        ruim = [x for x in r if x[0] > LONGE]
+        print("\n".join(f"{ic}: {n}" for n, ic in ruim))
+        return 1 if ruim else 0
     if a.o_que == "folha":
         folha(a.jogo, a.saida, a.corpo, a.itens)
         return 0

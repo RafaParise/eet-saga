@@ -42,7 +42,21 @@ A lâmina do machado comum é branca e, no corpo baixo, parece um remendo da rou
 - **Arma.** Vai ao corpo durante o uso, como ao conjurar. Por isso a fila do `GD` ganhou, no fim, os quadros do `SA` e do `SX`: a cabeça anda até 9 pontos nessas poses.
 - **Consertados em 29/12 e vistos em partida (`p185/e`, corpo novo 0x6100 e antigo 0x5600):** a mancha nos corpos antigos era a sombra da pessoa (figura em `0x43d0`, desenhada sempre), trocada pelo `UVVAZIO.BAM` quando se desenha o objeto; a varinha solta era o objeto no lugar final com o braço ainda subindo, e agora ele só aparece no último quadro da pose.
 - **P357, "o pergaminho não gasta" era erro da PROVA, não do mod:** em `prova_rapida.py` os milissegundos de cada fase são a espera DEPOIS do comando. A prova mandava `ClearActions` 600 ms depois do uso (1250 ms no P185), antes dos 20 tiques (1333 ms) que o motor exige. Diário por tique: `UseItem` responde 1 e a contagem sobe até ser cortada. Consertado, com teste.
-- **Objeto contra ícone, medido nos 549 ícones (cores em comum, histograma de 64 faixas):** mediana 0,89, 10% abaixo de 0,82, pior 0,58 (`BDPOTN01`, frasco comprido que vira borrão escuro: a redução pega um ponto só e cai no contorno).
+- **Objeto contra ícone (29/12, `usadas.py comparar JOGO`, 549 ícones):** diferença de cor média, de 0 a 255: antes mediana 7,6 e pior 38 (`BDPOTN01`); agora mediana 2,0 e pior 18,7 (`SPPR414A`); limite 22. A redução pegava em cada ponto a cor que mais aparecia, e num ícone é o contorno preto; agora pega a do ícone mais perto da média. O número antigo, "cores em comum", foi abandonado: premiava o contorno.
+- **Tempo de uso igual ao original:** 20 tiques no pergaminho e na varinha e 0 na poção, nas oito direções, com a biblioteca (`p185/f` e `p185/g`) e sem mudar desenho (`p185/e-cega`).
 - **Quem não tem pose:** `CSHD` e `MDGU1` (sem figura pintada), `UDRZ1`, `UELM1` e `DEMB1` (faltam os arquivos `SA` e `SX`) e os monstros de corpo próprio, que o motor desenha por outra classe. Usam o item como no original.
 - **Sem objeto na mão, só a pose:** os itens sem ícone no jogo e as quatro "varinhas" cujo ícone é uma roupa inteira (`SEM_OBJETO`).
 - Ferramentas: `usadas.py montar | conferir | folha`, `provar_gestos.py --usar` (e `--cega`, que anota os tempos sem mudar desenho), `test_usadas.py`. Partida pronta: `~/.cache/eet-audit/gestos-usar.sh DESTINO CORPOS [--cega]`.
+
+## Pergaminho flutuando (P357)
+- Fala do Rafael: "deve ficar flutuando em baixo do feitiço". Primeira versão: na mão, de perfil, tapado pelo brilho (`p357/c`). Agora: aberto para quem olha a tela, maior (20 pontos, ciclo 16 do desenho), embaixo do brilho e, com a pessoa de costas, ao lado dela.
+- O brilho do motor fica à mesma altura do chão em corpo alto e baixo (33 pontos; de costas, 50): o lugar é fixo por direção (`EMBAIXO`), sem depender da mão. Medido em `p357/c` (humano) e `p357/d` (anão).
+- Ele some quando a ação da pessoa muda, e não só quando a pose acaba: em `p357/d`, no anão, a magia da memória começou colada na anterior e herdou o pergaminho.
+
+## Arremesso (P298 e P347), lido no executável em 29/12
+- `CItem::Equip` passa ao `EquipWeapon` os seis números do ataque (+0x2C): cima, revés, estocada, flecha, virote, bala. **Os três primeiros em zero = o corpo faz pose de arco, besta ou funda e a arma não aparece na mão.** Assim vinham 25 armas jogadas do jogo (17 com desenho: 14 adagas e 3 machados), todas com a marca de bala.
+- O arremesso pede o movimento 8, que é sempre o golpe de cima (`A1`, ou `A2` de duas mãos): **os pesos do ataque de longe não valem nada no motor** (diário de `p347/diag`: 0 golpes `A3` ou `A5` com peso 100 neles). Os golpes 12 e 13 já estão carregados.
+- Solução: componente **2375** (`golpes_no_arremesso.tph`) põe no ataque de longe os pesos do de perto do mesmo item e tira a marca de bala; a `gestos.so` sorteia por eles e troca as figuras logo depois de o motor começar o movimento 8. Para o motor continua a ser o 8: tempo, som e hora de soltar não mudam. Corpo sem o desenho do golpe sorteado fica no de cima.
+- A azagaia NÃO sumia da mão: o que sumia era a da prova, com pesos zerados de propósito. Nenhuma azagaia do jogo vem assim.
+- Dardo não tem desenho na mão no jogo original (item sem letras de boneco): só o corpo muda de golpe.
+- Conferir: `golpes_no_arremesso.py JOGO`. Ver: `provar_golpes.py --jogar [--corpo N]`.

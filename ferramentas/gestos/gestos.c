@@ -12,7 +12,10 @@
  *   icone do item; a arma vai ao corpo. O uso e do motor, no tempo dele: aqui so se anota quem usou o que. Andar, golpear, levar dano ou conjurar vencem a pose na hora. Desenhos e
  *   lugares da mao: usadas.py (uvusar.txt, uvmaos.bin, UVUSnnnn).
  * Pergaminho que lanca magia (P357). O motor le o pergaminho e, em seguida, faz a pessoa conjurar. Conjuracao que comeca logo depois de um pergaminho e dele: ele flutua diante da pessoa,
- *   abaixo do brilho, ate ela acabar. Magia da memoria nao tem pergaminho antes, e nao mostra nada.
+ *   abaixo do brilho e aberto para quem olha a tela (ciclo FLUTUA do desenho), ate ela acabar; de costas o corpo o taparia, e ele fica ao lado. Magia da memoria nao tem pergaminho antes, e nao mostra nada.
+ * Arremesso (P347). O motor joga toda arma com o golpe de cima (movimento 8), embora o reves e a estocada ja estejam carregados. Aqui, logo depois de ele comecar o movimento, as figuras passam ao
+ *   golpe sorteado pelos tres pesos do ataque de longe do item (golpes_no_arremesso.tph). O movimento continua a ser o 8 para o motor: tempo, som e hora de soltar a arma nao mudam. O sorteio e daqui,
+ *   e nao gasta numero do jogo.
  * UVGESTOS_LOG=arquivo anota cada mudanca em arquivo.PID (um por partida), e UVGESTOS_CEGA=1 anota sem mudar o desenho (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -42,6 +45,14 @@ static uintptr_t base;
 #define USA 0x441490       /* CGameSprite::UseItem */
 #define USA_PONTO 0x442d40 /* CGameSprite::UseItemPoint */
 #define GASTA 0x440670     /* CGameSprite::CheckIfUsedUp: na hora do uso, com o item ainda vivo */
+#define MOVE 0x467aa0      /* CGameSprite::SetSequence */
+#define MOVE_N 0x3e1060    /* CGameAnimationTypeCharacter::SetSequence */
+#define MOVE_V 0x3de820    /* o mesmo em CGameAnimationTypeCharacterOld */
+#define ataque_do_item F(char *, 0x232970, char *, int) /* CItem::GetAbility */
+#define MOVIMENTO(s) EM(short, (s) + 0x46f8)
+#define NA_MAO(s) EM(char *, (s) + 0xfc0 + 8 * EM(unsigned char, (s) + 0x10f8))
+#define ATAQUE(s) EM(short, (s) + 0x10fa)
+enum { ATIRA = 8, REVES = 12, ESTOCADA = 13 };
 #define ESPERA(s) EM(short, (s) + 0x3ec)
 #define ITEM(s) EM(char *, (s) + 0x4ad0)
 #define LIBERADO(s) EM(int, (s) + 0x497c) /* 0 = a rodada ainda esta ocupada: o motor segura o uso, e a pose espera com ele */
@@ -158,6 +169,10 @@ static const unsigned char SOBE[2][3][6] = {{{2, 3, 4, 5, 6, 6}, {3, 4, 5, 6, 7,
 static const int SOBRA[3] = {10, 24, 10}; /* tiques que a pose dura depois do uso: a pocao sai na hora, e e so aqui que se ve beber */
 #define LOGO 30   /* tiques entre o uso do pergaminho e a conjuracao que e dele */
 #define MINIMO 24 /* o que esperou pela rodada sai na hora: a pose dura ao menos isto */
+#define FLUTUA 16 /* o ciclo do pergaminho aberto, no usadas.py */
+/* o meio dele, a partir do pe, por direcao de 0 (frente) a 8 (costas). O brilho do motor fica a mesma altura do chao em corpo alto e baixo (33 pontos; de costas, 50), medido em p357/c e p357/d */
+static const signed char EMBAIXO[9][2] = {{0, -15}, {-12, -15}, {-22, -16}, {-29, -17}, {-31, -18}, {-30, -22}, {-27, -26}, {-22, -30}, {-18, -32}};
+#define RODADA 130 /* tiques depois do uso em que a conjuracao dele ja acabou de certeza: a mais longa leva 100 */
 #define QUADRADO 40 /* o quadro do objeto, com o centro no meio */
 
 static void le_usos(void) {
@@ -195,7 +210,7 @@ static int segunda_arma(char *f) { /* CONJUNTO+LETRAS+O+G1; sem o O e escudo, qu
 }
 
 /* ---------- em paz ou em luta, por personagem ---------- */
-struct visto { char *a; unsigned luta; char paz; unsigned agora, desde, ate; struct item *usa; char conjura, flutua; }; /* agora: o relogio no ultimo desenho; desde e ate: do comeco ao fim do uso */
+struct visto { char *a; unsigned luta; char paz; unsigned agora, desde, ate; struct item *usa; char conjura, flutua; short acao; }; /* agora: o relogio no ultimo desenho; desde e ate: do comeco ao fim do uso */
 static struct visto vistos[2048];
 static struct visto *de_quem(char *a) {
     unsigned h = ((uintptr_t)a >> 4) * 2654435761u >> 21;
@@ -225,7 +240,12 @@ static void repara(const struct forma *f, char *a, char *s) { /* so depois do de
     if (diario && paz != v->paz) fprintf(diario, "%u %d %s\n", agora, EM(int, s + 0x48), paz ? "guarda" : "saca"), fflush(diario);
     if (ca && !v->conjura) {
         v->flutua = v->usa && v->usa->gesto == LER && v->usa->obj && agora - v->ate <= LOGO;
-        if (diario) fprintf(diario, "%u %d conjura%s\n", agora, EM(int, s + 0x48), v->flutua ? " do pergaminho" : ""), fflush(diario);
+        v->acao = ACAO(s);
+        if (diario) fprintf(diario, "%u %d conjura%s, acao %d\n", agora, EM(int, s + 0x48), v->flutua ? " do pergaminho" : "", v->acao), fflush(diario);
+    }
+    if (v->flutua && (!ca || ACAO(s) != v->acao || agora - v->ate > RODADA)) { /* outra magia logo em seguida nao passa por fora da pose: quem diz que esta acabou e a acao */
+        v->flutua = 0;
+        if (diario) fprintf(diario, "%u %d some o pergaminho, acao %d\n", agora, EM(int, s + 0x48), ACAO(s)), fflush(diario);
     }
     v->conjura = ca;
     v->paz = paz, v->agora = agora;
@@ -332,8 +352,7 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
     if (!ca && !u.corpo && !de_quem(a)->paz) return;
     char *arma = a + f->arma_g1, *corpo = EM(char *, a + f->parte[CORPO]), *nova = EM(void *, a + f->parte[ARMA]) ? desenho(arma) : 0;
     struct visto *v = de_quem(a);
-    struct maos *m = ca && v->conjura && v->flutua ? maos_de(f, a) : 0;
-    char *solto = m ? figura(v->usa->obj, "") : 0;
+    char *solto = ca && v->conjura && v->flutua ? figura(v->usa->obj, "") : 0;
     if (!nova && !u.corpo && !solto) return;
     if (d < 0 || d > 15) return;
     if (direita && (f == &N || ESPELHA)) d = 16 - d, direita = 0;
@@ -370,8 +389,9 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
     }
     if (solto) { /* sobe e desce um pouco, para se ver que flutua */
         static const signed char SOBE_DESCE[8] = {0, 1, 2, 2, 1, 0, -1, -1};
-        b->obj = solto, b->x = espelho ? -m->xy[LER][d][0] : m->xy[LER][d][0], b->y = m->xy[LER][d][1] + 9 - SOBE_DESCE[v->agora / 3 & 7], b->obj_atras = d > 4 && d < 12;
-        CICLO(solto) = d, QUADRO(solto) = 0, PRONTO(solto) = 0;
+        int l = d > 8 ? 16 - d : d, x = d > 8 ? -EMBAIXO[l][0] : EMBAIXO[l][0];
+        b->obj = solto, b->x = espelho ? -x : x, b->y = EMBAIXO[l][1] - SOBE_DESCE[v->agora / 3 & 7];
+        CICLO(solto) = FLUTUA, QUADRO(solto) = 0, PRONTO(solto) = 0;
     }
     char *escudo = b->parte[ESCUDO], *outra = escudo && (ca || segunda_arma(a + f->escudo_g1)) ? desenho(a + f->escudo_g1) : 0, *elmo = b->com_elmo && (!u.corpo || u.elmo) ? b->parte[ELMO] : 0;
     int atras2 = outra && comprimento(outra, d) > 0;
@@ -487,6 +507,34 @@ static unsigned gasta_novo(char *s, short lugar, short qual) {
     return gasta(s, lugar, qual);
 }
 
+/* ---------- o arremesso ---------- */
+static int golpe_sorteado(const unsigned short *p, unsigned n) { /* p: os pesos do item (cima, reves, estocada, flecha, virote, bala); n: 0 a 99 */
+    if (p[0] + p[1] + p[2] != 100 || p[3] || p[4] || p[5]) return ATIRA; /* arco, besta, funda, ou item sem pesos */
+    return n < p[0] ? ATIRA : n < p[0] + p[1] ? REVES : ESTOCADA;
+}
+typedef void move_t(char *, short);
+static move_t *move;
+static void move_novo(char *s, short m) {
+    static uint32_t sorte;
+    short antes = MOVIMENTO(s);
+    move(s, m);
+    if (m != ATIRA || antes == ATIRA || MOVIMENTO(s) != ATIRA) return;
+    char *a = FIGURAS(s), *i = NA_MAO(s);
+    if (!a || !i) return;
+    uintptr_t anima = EM(uintptr_t, EM(char *, a) + 0x170);
+    const struct forma *f = anima == base + MOVE_N ? &N : anima == base + MOVE_V ? &V : 0;
+    char *h = f ? ataque_do_item(i, ATAQUE(s)) : 0;
+    if (!h || *h != 2) return;
+    if (!sorte) sorte = (uint32_t)(getpid() * 2654435761u) | 1;
+    sorte ^= sorte << 13, sorte ^= sorte >> 17, sorte ^= sorte << 5;
+    int g = golpe_sorteado((unsigned short *)(h + 0x2c), sorte % 100);
+    if (diario) fprintf(diario, "%u %d arremessa %d\n", RELOGIO(s), EM(int, s + 0x48), g), fflush(diario);
+    if (g == ATIRA || cega) return;
+    ((short (*)(char *, short))anima)(a, g);
+    char *arma = EM(char *, a + f->parte[ARMA]);
+    if (arma && !EM(void *, arma + RECURSO)) ((short (*)(char *, short))anima)(a, ATIRA); /* este corpo nao tem a arma neste golpe: ela sumiria da mao */
+}
+
 /* ---------- entrada ---------- */
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
     uintptr_t a = (uintptr_t)alvo;
@@ -527,7 +575,8 @@ __attribute__((constructor)) static void entra(void) {
         {MEDE_V, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x49, 0x89, 0xf4, 0x55}, (void *)mede_v_novo, &mede_v},
         {USA, 17, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x53}, (void *)usa_novo, &usa},
         {USA_PONTO, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x45, 0x31, 0xdb, 0x48, 0x89, 0xe5, 0x41, 0x57}, (void *)usa_ponto_novo, &usa_ponto},
-        {GASTA, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x49, 0x89, 0xfe, 0x41, 0x55}, (void *)gasta_novo, &gasta}};
+        {GASTA, 13, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x49, 0x89, 0xfe, 0x41, 0x55}, (void *)gasta_novo, &gasta},
+        {MOVE, 15, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x41, 0x89, 0xf4}, (void *)move_novo, &move}};
     enum { N = sizeof G / sizeof *G };
     int certo = 0;
     char nome[4096];

@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Proposta P336: Clarividência feita e provada em partida
+- 2290 parte 12: Clarividência mostra ao vivo um lugar ja explorado, 1 rodada por nível, so para a equipe; quatro textos diziam no corpo um raio maior que o do projétil
+- Componente 2375: arma jogada não some da mão e tem três movimentos; pergaminho aberto embaixo do brilho; objeto na mão com o tom do ícone (mediana 7,6 para 2,0)
 - Magias que valem: as três sem página no livro (Drenagem de Larloch, Devorador de Almas, Causar Ferimentos Leves em Massa) decididas pelo manual do jogo de origem
 - Gestos: varinha e sombra certas em partida; a prova do pergaminho cortava o uso antes dos 20 tiques; hipótese da azagaia refutada
 - Medidor das magias soma pulso, efeito por segundo, carga, arma criada e misseis juntos (9 de 9 com a partida); 55 a decidir viram 2, com a decisão de cada uma; Rebento de Nuvens fere (cinco lancamentos)

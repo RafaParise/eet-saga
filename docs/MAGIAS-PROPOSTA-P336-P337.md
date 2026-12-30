@@ -82,7 +82,7 @@ O P337 pede que cada uma mude uma luta **ou** mostre uma informação verdadeira
 | Conhecer Alinhamento (`sppr209`) | brilho de um instante | O mesmo texto | PHB 261: "exactly read the aura" |
 | Detectar o Mal (`spwi202`) | brilho de um instante | Dura 5 rodadas por nível e escreve a força do mal: fraco, moderado, forte ou esmagador **Feito (2290, c712b8b, 29/12): provado em partida** | PHB 182: duração e graus |
 | Detectar o Mal (`sppr104`) | brilho de um instante | O mesmo, por 1 turno mais 5 rodadas por nível **Feito (2290, c712b8b, 29/12): provado em partida** | PHB 253: duração e graus |
-| Clarividência (`spwi301`) | mostra o mapa | Além do mapa, por 1 rodada por nível o mago vê ao vivo um lugar **já explorado**, com as criaturas (efeito 239, tipo 0) | PHB 190: vê o que está à vista de um lugar conhecido, 1 rodada por nível |
+| Clarividência (`spwi301`) | mostra o mapa | Além do mapa, por 1 rodada por nível o mago vê ao vivo um lugar **já explorado**, com as criaturas (efeito 239, tipo 0) **Feito (2290, parte 12, ab6be9c, 29/12): provado em partida; o mapa vem 1 s depois, para não fazer o serviço da Visão de Longa Distância** | PHB 190: vê o que está à vista de um lugar conhecido, 1 rodada por nível |
 | Visão de Longa Distância (`spwi424`, `sppr415`) | vê lugar **não** explorado, com criaturas | Não mudar. Com a Clarividência acima, cada uma tem o seu uso | sem página na 2ª edição |
 | Visão Verdadeira do sacerdote (`sppr505`) | derruba ilusão a cada rodada | Mostrar também o alinhamento dos inimigos na área | PHB 231: a versão do mago "unlike the clerical version" não mostra alinhamento |
 | Visão Verdadeira do mago (`spwi609`) | derruba ilusão a cada rodada | Não mudar | PHB 231 |
@@ -111,7 +111,7 @@ Emprestar o número de uma para a outra seria **conversão nossa**; o caminho li
 
 1. Redemoinho e Engolfar pela inteligência da criatura: usam sozinhos, na cadência, sem ferir a equipe.
 2. Efeito 193 no mago contra Invisibilidade Melhorada; o pulso não derruba a invisibilidade da equipe.
-3. Efeito 239 tipo 0. A documentação dele (IESDP) avisa que não funcionava no Dragonspear 2.5; **medir antes de prometer**.
+3. Efeito 239 tipo 0. A documentação dele (IESDP) avisa que não funcionava no Dragonspear 2.5; **medir antes de prometer**. Medido em 29/12: funciona nesta versão, recusa lugar não explorado e acaba no prazo (`provar_ver_longe.py`).
 4. Resistir mais Barreira dando 70%, e o fogo mágico passando a respeitar a Barreira.
 5. Armadura lançada em aliado sem armadura e em aliado com armadura.
 6. O texto do alinhamento, com alvo que passa e que falha na salvaguarda.

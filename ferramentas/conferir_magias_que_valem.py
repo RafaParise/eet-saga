@@ -9,10 +9,12 @@ Detectar o Mal (PHB 182 e 253): 5 rodadas por nivel (mais um turno a do sacerdot
 Elementais do Ar e da Agua e Djinn (Monstrous Manual): os que a equipe invoca tem o redemoinho, o engolfar e as resistencias; os do inimigo seguem os de sempre, byte a byte.
 Invocar Aliado da Natureza VII, VIII e IX (SRD 3.5, 1 / 1d3 / 1d4+1 da mesma especie): 2 a 5 animais; um elemental maior ou 2 a 3 comuns; um anciao. Sorteia os 100 numeros em cada nivel e confere especie, quantidade e prazo.
 Incinerador, Toque Macabro, Lamina de Fogo, Jato de Espinhos, Causar Ferimentos Medios e as duas Muralhas de Fogo (PHB 172, 208, 260 e 286 e os compendios): simula o que sobra em cada alvo (da equipe, inimigo, morto-vivo, vulneravel ao fogo), do nivel 1 ao 40; quem nao e inimigo leva o de antes.
+Clarividencia (PHB 190): lancada pela equipe, 1 rodada por nivel (40 niveis) vendo ao vivo um lugar ja explorado (239 tipo 0), e o mapa so 1 s depois; e Maldicao, Nuvem de Pestilencia, Devorador de Almas e Esfera Vitriolica dizem um raio so;
 A familia vem do jogo: as oito magias e as copias delas (o 321 da copia cita a original).
 Uso: python3 ferramentas/conferir_magias_que_valem.py JOGO     ~20 s; saida 1 = falta alguma coisa
 """
 import itertools
+import re
 import struct
 import sys
 from pathlib import Path
@@ -505,13 +507,49 @@ def do_livro(l):
     return ruins
 
 
+LONGE = "spwi301"
+RAIO_TEXTO = ("sppr112", "sppr422", "spwi628", "spwi431")
+TEXTO_LONGE = ("Duração: 1 rodada/nível", "um lugar que já tenha explorado", "só pode ser escolhida num novo lançamento")
+
+
+def raios(texto):
+    """({raios do cabecalho}, {raios do corpo}), em metros"""
+    cabeca, _, corpo = texto.partition("Área de Efeito:")[2].partition("\n")
+    le = lambda x: {float(v.replace(",", ".")) for v in re.findall(r"raio de (\d+(?:,\d+)?) metro", x, re.I)}  # noqa: E731
+    return le(cabeca), le(corpo)
+
+
+def de_longe(l):
+    """[falta] da Clarividencia, e dos textos que dizem dois raios"""
+    d, ruins = l.ler(LONGE, "spl"), []
+    if not d:
+        return [f"{LONGE}: nao existe"]
+    tem = lambda es: [(op(e), e[2], *struct.unpack_from("<ii", e, 4), e[12], struct.unpack_from("<I", e, 14)[0], res(e)) for e in es]  # noqa: E731
+    for es in niveis(d):
+        if [x for x in tem(es) if x[0] in (117, 239, 326)] != [(326, 1, 2, 102, 1, 0, "uvclari"), (117, 1, 0, 0, 4, 1, "")]:
+            ruins.append(f"{LONGE}: nao ve so para a equipe, ou o mapa nao vem depois: {tem(es)}")
+    formas = cab(l.ler("uvclari", "spl") or bytes(0x72))
+    if [k for k, _ in formas] != list(range(1, 41)):
+        ruins.append("uvclari: nao tem os niveis 1 a 40")
+    ruins += [f"uvclari, nivel {k}: {tem(es)}" for k, es in formas if tem(es) != [(321, 2, 0, 0, 1, 0, "uvclari"), (239, 2, 0, 0, 0, 6 * k, "")]]
+    for n in (LONGE, *RAIO_TEXTO):
+        b = l.ler(n, "spl")
+        t = b and l.txt(struct.unpack_from("<i", b, 0x50)[0]) or ""
+        a, c = raios(t)
+        if n == LONGE:
+            ruins += [f"{n}: o texto diz {t.count(x)} vez(es) '{x}'" for x in TEXTO_LONGE if t.count(x) != 1]
+        elif not a or a != c:
+            ruins.append(f"{n}: o cabecalho diz raio de {a} e o corpo, {c}")
+    return ruins
+
+
 def faltas(jogo):
     l, cache = Leitor(jogo), {}
     ler = lambda n: cache.setdefault(n, l.ler(n, "spl"))  # noqa: E731
     if fora := [n for n in VALE if not ler(n)]:
         return [f"{n}: nao existe" for n in fora]
     base = familia(l)
-    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l) + invocados(l) + aliados(l) + do_livro(l)
+    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l) + invocados(l) + aliados(l) + do_livro(l) + de_longe(l)
     for m, o in base.items():
         r = struct.unpack_from("<i", ler(m), 0x50)[0]
         texto = l.txt(r) if r > 0 else None

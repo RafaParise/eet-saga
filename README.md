@@ -459,6 +459,12 @@ O que cada um faz, pelo número com que se instala. Cada componente traz no pró
 | 2250 | Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo |
 | 2360 | O Escudo de Fogo do Balor marca quem o tem |
 
+## Chegaram agora
+
+Ainda sem lugar nas seções acima.
+
+- Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
+
 # Por dentro do projeto
 
 ## O que há aqui
@@ -472,9 +478,9 @@ O que cada um faz, pelo número com que se instala. Cada componente traz no pró
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 188 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 189 componentes, um a um |
 
-Em números: 744 programas em Python e 2780 testes automáticos.
+Em números: 746 programas em Python e 2792 testes automáticos.
 
 ## Como o trabalho é conferido
 

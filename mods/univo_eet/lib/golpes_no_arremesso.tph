@@ -1,0 +1,74 @@
+// golpes_no_arremesso.tph - P298 e P347: os tres pesos do ataque DE LONGE de adaga, martelo, dardo, machado e azagaia. So animacao: nao entram em dano, acerto nem velocidade.
+// 1. Item com 0/0/0 e a marca de bala (+0x36): o motor o tratava como funda, e a arma sumia da mao. Sai a marca e entram os pesos.
+// 2. Os pesos ficam os do ataque de perto do proprio item (a azagaia estoca, o machado desce); sem ataque de perto, os de hoje, com os tres golpes. Quem os sorteia ao arremessar e a gestos.so (2380).
+// Depois do 995 e de tudo que cria arma. Rodar de novo nao muda nada. A mesma conta mora em golpes_no_arremesso.py.
+DEFINE_PATCH_FUNCTION ~UV_TRES_GOLPES~ INT_VAR p0 = 0 p1 = 0 p2 = 0 RET p0 p1 p2 BEGIN
+  PATCH_IF p0 + p1 + p2 != 100 BEGIN
+    SET p0 = 60
+    SET p1 = 20
+    SET p2 = 20
+  END ELSE BEGIN
+    SET zeros = (p0 = 0) + (p1 = 0) + (p2 = 0)
+    FOR (k = 0; k < 3; ++k) BEGIN
+      SET v = (k = 0) ? p0 : ((k = 1) ? p1 : p2)
+      SET v = (v = 0) ? 20 : ((v * (100 - 20 * zeros)) / 100)
+      SET $q(~%k%~) = (v < 5) ? 5 : v
+    END
+    SET m = 0
+    PATCH_IF $q(~1~) > $q(~%m%~) BEGIN SET m = 1 END
+    PATCH_IF $q(~2~) > $q(~%m%~) BEGIN SET m = 2 END
+    SET a = (m + 1) MODULO 3
+    SET b = (m + 2) MODULO 3
+    SET $q(~%m%~) = 100 - $q(~%a%~) - $q(~%b%~)
+    PATCH_IF $q(~%m%~) > 60 BEGIN
+      SET x = $q(~%m%~) - 60
+      SET $q(~%m%~) = 60
+      SET $q(~%a%~) = $q(~%a%~) + x / 2
+      SET $q(~%b%~) = $q(~%b%~) + x - x / 2
+    END
+    SET p0 = $q(~0~)
+    SET p1 = $q(~1~)
+    SET p2 = $q(~2~)
+  END
+END
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_tipo
+    PATCH_IF uv_tipo = 16 || uv_tipo = 21 || uv_tipo = 24 || uv_tipo = 25 || uv_tipo = 29 BEGIN
+      READ_LONG  0x64 uv_oh
+      READ_SHORT 0x68 uv_nh
+      SET uv_perto = 0 - 1
+      FOR (uv_i = uv_nh - 1; uv_i >= 0; --uv_i) BEGIN
+        SET uv_o = uv_oh + uv_i * 0x38
+        PATCH_IF uv_o + 0x38 <= SOURCE_SIZE BEGIN
+          READ_BYTE uv_o uv_ataque
+          PATCH_IF uv_ataque = 1 BEGIN SET uv_perto = uv_o END
+        END
+      END
+      FOR (uv_i = 0; uv_i < uv_nh; ++uv_i) BEGIN
+        SET uv_o = uv_oh + uv_i * 0x38
+        PATCH_IF uv_o + 0x38 <= SOURCE_SIZE BEGIN
+          READ_BYTE uv_o uv_ataque
+          PATCH_IF uv_ataque = 2 BEGIN
+            SET uv_de = uv_o
+            PATCH_IF uv_perto >= 0 BEGIN
+              READ_SHORT (uv_perto + 0x2c) uv_a
+              READ_SHORT (uv_perto + 0x2e) uv_b
+              READ_SHORT (uv_perto + 0x30) uv_c
+              PATCH_IF uv_a + uv_b + uv_c = 100 BEGIN SET uv_de = uv_perto END
+            END
+            READ_SHORT (uv_de + 0x2c) uv_a
+            READ_SHORT (uv_de + 0x2e) uv_b
+            READ_SHORT (uv_de + 0x30) uv_c
+            LPF ~UV_TRES_GOLPES~ INT_VAR p0 = uv_a p1 = uv_b p2 = uv_c RET uv_a = p0 uv_b = p1 uv_c = p2 END
+            WRITE_SHORT (uv_o + 0x2c) uv_a
+            WRITE_SHORT (uv_o + 0x2e) uv_b
+            WRITE_SHORT (uv_o + 0x30) uv_c
+            WRITE_SHORT (uv_o + 0x36) 0
+          END
+        END
+      END
+    END
+  END
+BUT_ONLY

@@ -1079,3 +1079,75 @@ ACTION_IF NOT uv_feita11 BEGIN
     STRING_SET_EVALUATE uv_ref11 ~%uv_novo%~
   END
 END
+
+// 12. Clarividencia ve ao vivo. Player's Handbook, p. 190: "to see in his mind whatever is within sight range from the spell locale chosen ... known or familiar"; "1 round/level". Aqui so abria o mapa.
+//   Lancada por alguem da equipe (326 com a condicao 102, EA = 2), poe nele o uvclari: 239 tipo 0, 1 rodada por nivel (1 a 40). O jogo abre o mapa, o jogador escolhe um lugar JA explorado e ve o que ha la, com as criaturas.
+//     Medido em partida, 29/12/2026: o tipo 0 funciona (a documentacao dizia que nao), recusa lugar virgem e acaba no prazo. O do inimigo nao entra: abriria o mapa na cara do jogador.
+//   O mapa da regiao (117) passa a vir 1 s depois: com ele antes, tudo ja estaria explorado e ela faria o servico da Visao de Longa Distancia, que e do 4o circulo.
+OUTER_SET uv_feita12 = 0
+COPY_EXISTING ~spwi301.spl~ ~override~
+  SET uv_feita12 = INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvclari~) >= 0
+BUT_ONLY
+ACTION_IF NOT uv_feita12 BEGIN
+  CREATE SPL ~uvclari~
+    PATCH_FOR_EACH uv_z IN 0x08 0x0c 0x50 0x54 BEGIN WRITE_LONG uv_z (0 - 1) END
+    WRITE_SHORT 0x1c 4
+    WRITE_LONG 0x34 3
+    WRITE_LONG 0x64 0x72
+    WRITE_SHORT 0x68 40
+    WRITE_LONG 0x6a (0x72 + 40 * 40)
+    INSERT_BYTES 0x72 (40 * (40 + 48 * 2))
+    FOR (uv_h = 0; uv_h < 40; ++uv_h) BEGIN
+      SET uv_o = 0x72 + 40 * uv_h
+      WRITE_BYTE uv_o 1
+      WRITE_BYTE (uv_o + 0x02) 4
+      WRITE_BYTE (uv_o + 0x0c) 5
+      WRITE_SHORT (uv_o + 0x0e) 1
+      WRITE_SHORT (uv_o + 0x10) (uv_h + 1)
+      WRITE_SHORT (uv_o + 0x1e) 2
+      WRITE_SHORT (uv_o + 0x20) (2 * uv_h)
+      WRITE_SHORT (uv_o + 0x26) 1
+      FOR (uv_k = 0; uv_k < 2; ++uv_k) BEGIN
+        SET uv_o = 0x72 + 40 * 40 + 48 * (2 * uv_h + uv_k)
+        WRITE_SHORT uv_o (uv_k = 0 ? 321 : 239)
+        WRITE_BYTE (uv_o + 0x02) 2
+        WRITE_BYTE (uv_o + 0x0c) (uv_k = 0 ? 1 : 0)
+        WRITE_BYTE (uv_o + 0x0d) (uv_k = 0 ? 2 : 3)
+        WRITE_LONG (uv_o + 0x0e) (uv_k = 0 ? 0 : 6 * (uv_h + 1))
+        WRITE_BYTE (uv_o + 0x12) 100
+        PATCH_IF uv_k = 0 BEGIN WRITE_ASCII (uv_o + 0x14) ~UVCLARI~ #8 END
+      END
+    END
+  COPY_EXISTING ~spwi301.spl~ ~override~
+    PATCH_IF SHORT_AT 0x68 != 1 BEGIN PATCH_FAIL ~2290: a spwi301 mudou~ END
+    LPF CLONE_EFFECT INT_VAR match_opcode = 117 opcode = 326 parameter1 = 2 parameter2 = 102 timing = 1 duration = 0 STR_VAR insert = ~above~ resource = ~UVCLARI~ END
+    LPF ALTER_EFFECT INT_VAR match_opcode = 117 timing = 4 duration = 1 END
+    PATCH_IF INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvclari~) < 0 BEGIN PATCH_FAIL ~2290: a spwi301 nao mostra mais o mapa~ END
+  BUT_ONLY
+
+  // o texto dela, e quatro que diziam um raio no cabecalho e outro no corpo: vale o do cabecalho, que e o do projetil (256 = 4,5 m; 200 = 3,5; 120 = 2; 86 = 1,5; a regua e a Bola de Fogo)
+  ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_diz12 BEGIN
+    spwi301, ~Duração: Instantânea~ => ~Duração: 1 rodada/nível~
+    spwi301, ~que ele atualmente está explorando\. Ele tem um grande alcance, mas não revela criaturas nem a movimentação delas\.~ => ~que ele atualmente está explorando. O mapa tem um grande alcance, mas não revela criaturas nem a movimentação delas.%WNL%%WNL%Ao lançar o feitiço, o lançador também escolhe no mapa um lugar que já tenha explorado e, enquanto o feitiço durar, vê o que acontece ali, inclusive as criaturas. A parte da região que o próprio feitiço revela só pode ser escolhida num novo lançamento.~
+    sppr112, ~em um raio de 9 metros~ => ~em um raio de 4,5 metros~
+    sppr422, ~de um raio de 7 metros~ => ~de um raio de 3,5 metros~
+    spwi628, ~de um raio de 4 metros~ => ~de um raio de 2 metros~
+    spwi431, ~em um raio de 2,5 metros~ => ~em um raio de 1,5 metro~
+    spwi431, ~dois danos de dano a menos~ => ~dois dados de dano a menos~
+    spwi431, ~nível 8 cau 8d4~ => ~nível 8 causa 8d4~
+  END
+  ACTION_PHP_EACH uv_diz12 AS uv_onde => uv_frase BEGIN
+    OUTER_SPRINT uv_mag ~%uv_onde_0%~
+    COPY_EXISTING ~%uv_mag%.spl~ ~override~
+      READ_SLONG 0x50 uv_ref12
+    BUT_ONLY
+    ACTION_GET_STRREF uv_ref12 uv_texto
+    OUTER_SPRINT uv_frase EVAL ~%uv_frase%~
+    OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+      COUNT_REGEXP_INSTANCES ~%uv_onde_1%~ uv_t
+      PATCH_IF uv_t != 1 BEGIN PATCH_FAIL ~2290: o texto da %uv_mag% mudou: %uv_onde_1%~ END
+      REPLACE_TEXTUALLY ~%uv_onde_1%~ ~%uv_frase%~
+    END
+    STRING_SET_EVALUATE uv_ref12 ~%uv_novo%~
+  END
+END

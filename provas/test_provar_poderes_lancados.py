@@ -160,6 +160,22 @@ def test_sem_repetir():
     assert [c["spl"] for c in fica] == ["uvaa01", "uvcc01"] and saiu == 1
 
 
+def test_desenho_trocado_nao_tira_o_poder_da_prova():
+    a, b = [fx(140, p1=0, p2=3), fx(17, 5), fx(215)], [fx(141), fx(17, 5)]
+    assert t.so_regra(a) == t.so_regra(b) and t.so_regra(a) != t.so_regra([fx(17, 6)])
+
+
+def test_quem_entra_com_medo_nao_foge_da_cura():
+    class Pt:
+        ARMA1 = 9
+        @staticmethod
+        def bicho(molde, nome, males, **k):
+            return males
+    c = {"nivel": 30, "morto": False, "costas": False, "longe": False, "vida": {q: 300 for q in "abc"}, "mal": {24}}
+    assert t.ficha(Pt, b"", "x", "b", c) == [(24, 0, 0), t.PRESO] and t.ficha(Pt, b"", "x", "a", c) == []
+    assert t.PRESO not in t.ficha(Pt, b"", "x", "b", {**c, "mal": {45}})
+
+
 def test_feitico_pedido_oito_vezes_e_tentado_oito_vezes():
     cs = [{"spl": "uvws03", "nivel": 30}] * 8
     assert t.sem_repetir(cs, pedidos=True) == (cs, 0)

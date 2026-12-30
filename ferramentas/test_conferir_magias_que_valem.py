@@ -26,6 +26,7 @@ INVOCA_NOVO = {f"{n}.{e}" for n in c.INVOCADOS for e in ("cre", "eff")} | {f"uvr
 LIVRO = [m for m in c.DO_LIVRO] + [x for v, _ in c.DO_LIVRO.values() for x in v]
 LIVRO_ARMAS = [f"{x}.itm" for x in c.ARMAS] + ["spwi117a.spl", "wofire.pro"]
 LIVRO_NOVO = {f"uv{x}.spl" for x in ("inci2", "toqv", "toqg", "toqf", "lamg", "lamf", "espiv", "fermv")} | {"uvmurof.pro"}
+LONGE = (c.LONGE, *c.RAIO_TEXTO)  # a Clarividencia, e as quatro em que so o texto muda
 PARTES = {"uvref30", "uvref84", "uvref28", "uvref85", "uvrrfo", "uvrrfr", "uvrmfo", "uvrmfr", "uvrpfo", "uvrpfr"}
 
 
@@ -60,7 +61,7 @@ def jogo(tmp_path_factory):
     (t / "lang/en_US").symlink_to("pt_BR")
     if l.ler("uvref30", "spl"):
         pytest.skip("a copia ja tem o 2290")
-    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL, *INVOCA, *c.ALIADOS, *LIVRO):
+    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL, *INVOCA, *c.ALIADOS, *LIVRO, *LONGE):
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
     for n in ("scrl67", "z0ring78"):
         (t / f"override/{n}.itm").write_bytes(l.ler(n, "itm"))
@@ -94,7 +95,7 @@ def test_as_copias_entram_na_familia(jogo):
 def test_instalar_de_novo_da_no_mesmo_e_so_mexe_no_que_deve(jogo):
     _, (antes, uma, duas), _ = jogo
     assert uma == duas
-    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO, *INVOCA, *c.ALIADOS, *(set(LIVRO) - {"sppr206"}))} | GRAUS | INVOCA_NOVO | LIVRO_NOVO | {"chillt.itm", "fblade.itm"} | {"projectl.ids", "uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
+    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO, *INVOCA, *c.ALIADOS, *(set(LIVRO) - {"sppr206"}))} | GRAUS | INVOCA_NOVO | LIVRO_NOVO | {"spwi301.spl", "uvclari.spl"} | {"chillt.itm", "fblade.itm"} | {"projectl.ids", "uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
 
 
 def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
@@ -324,3 +325,18 @@ def test_do_livro_o_conferidor_acusa_cada_quebra(jogo):
             campos = {12: (0, 4, 8, 12, 14, 19, 28, 32, 36), 326: (0, 8, 20), 318: (0, 8, 20)}.get(c.op(d[z:]), ())
             for onde in campos:
                 assert c.do_livro(Falso(uma | {n: d[:z + onde] + bytes([d[z + onde] ^ 1]) + d[z + onde + 1:]})), (n, z, onde)
+
+
+def test_clarividencia_so_atrasa_o_mapa_e_o_conferidor_acusa_cada_quebra(jogo):
+    t, (antes, uma, _), _ = jogo
+    a, d = c.niveis(antes["spwi301.spl"])[0], c.niveis(uma["spwi301.spl"])[0]
+    assert [c.op(e) for e in d] == [326, *(c.op(e) for e in a)] and [e for e in d if c.op(e) not in (117, 326)] == [e for e in a if c.op(e) != 117]
+    Falso = falso(t)
+    assert c.de_longe(Falso(uma)) == []
+    for n in ("spwi301.spl", "uvclari.spl"):
+        assert c.de_longe(Falso(uma | {n: antes.get(n, b"")})), n
+        b = uma[n]
+        for z in range(struct.unpack_from("<I", b, 0x6A)[0], len(b) - 47, 48):
+            if c.op(b[z:z + 48]) in (117, 239, 326):
+                assert c.de_longe(Falso(uma | {n: b[:z + 14] + b"\x63" + b[z + 15:]})), (n, z)  # prazo errado
+    assert c.raios("Área de Efeito: Raio de 1,5 metro\nem um raio de 2,5 metros") == ({1.5}, {2.5})

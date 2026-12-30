@@ -35,6 +35,8 @@ FRACO = 40  # vida do inimigo quando o feitico so pega quem tem pouca
 GOLPES, TARDE = {248, 249, 340}, {248, 249, 340, 272, 232}
 NA_HORA = {23, 150, 163}  # agem quando chegam e nao ficam na ficha, mesmo com prazo
 COM_DADO = {12, 17, 18, 67, 127, 331}  # nos outros os dois numeros do dado sao a faixa de nivel de quem recebe
+PRESO = (126, 0, 1)  # quem entra com medo entra tambem de pes presos: solto, fugia 500 pontos antes de a cura sair (Cancao da liberdade 30, leva 10c)
+DESENHO = {140, 141, 215}
 SORTEIA = {129}  # o jogo grava na ficha o que o dado deu
 HOSTIS = {12, 13, 24, 38, 39, 40, 45, 74, 78, 109, 128, 175, 185}  # caiu no aliado: a prova lanca no inimigo
 SEM_GOLPE = ("nenhum golpe acertou", "nao aconteceu", "resistiu ao golpe")
@@ -595,6 +597,11 @@ def caso_de(j, s, nivel, estados=(), morto=False, hostil=False):
             "quando": {e.quando for e in quer} | {"golpe" for e in quer if e.op in GOLPES}, "costas": any(e.op == 340 for e in quer), "escondido": any("UVVISIVEL" in x for x in duvida), "proj": j.forma(s, nivel)[1], "morto": morto, "nivel_c": nivel_c, "mal": {CURA[e.op][0] for e in quer if e.op in CURA and e.quem != "a"}, "devolve": next((e.p2 for e in quer if e.op == DEVOLVE), None), "longe": any(e.op == 249 for e in quer), "gasta": gasta(j, s, nivel), "vida": vidas}
 
 
+def so_regra(es):
+    """sem o desenho (brilho ao conjurar, luz e figura): os componentes de aparencia o trocam depois, e o poder e o mesmo (leva 10c, 29/12: 26 poderes ficaram sem prova por isto)"""
+    return [e for e in es if struct.unpack_from("<H", e)[0] not in DESENHO]
+
+
 def casos(cl, pl, l, j, kits=None):
     """([caso], [o que a copia nao tem])"""
     m, out, fora, conta = cl.montar(l), [], [], collections.Counter()
@@ -610,7 +617,7 @@ def casos(cl, pl, l, j, kits=None):
 
     def limpos(b):
         """como o conferir da EET: sem o efeito que o componente poe nas magias do jogo depois de copia-las"""
-        return [e for e in cl.so_efeitos(b) if e[20:28].split(b"\0")[0].lower() not in postos]
+        return [e for e in so_regra(cl.so_efeitos(b)) if e[20:28].split(b"\0")[0].lower() not in postos]
     for p in pl.PODERES:
         conta[p.kit] += 1
         base = f"uv{cl.CODIGO[p.kit].lower()}{conta[p.kit]:02d}"
@@ -768,6 +775,7 @@ def ficha(pt, molde, nome, q, c):
          **dict.fromkeys((0x238, 0x23A, 0x23B, 0x23C, 0x23D, 0x23E), 10), 0x239: 0, 0x46: 10, 0x47: 0, 0x48: 10, 0x49: 0}
     itens = ((pt.ARMA1, "BOW01"), (13, "AROW01")) if c["longe"] and q == "a" else ((pt.ARMA1, "DAGG01"),) if c["costas"] and q == "a" else ()
     males = [m for m in CURA.values() if m[0] in c.get("mal", ()) and q != "a"]
+    males += [PRESO] * any(m[0] == 24 for m in males)
     b = pt.bicho(molde, nome, males, ficha=f, itens=itens, vida=(c["vida"][q], CHEIA), lado=255 if q in "ce" else 4)
     return com_magia_gasta(b, 1 - c["devolve"]) if c.get("devolve") is not None and q in "ab" else b
 

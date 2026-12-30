@@ -41,7 +41,7 @@ def fases():
     out += [(700, eu(f'XEquipItem("{a}",Myself,SLOT_WEAPON,EQUIP)')) for a in ("sw2h01",) if a in ARMAS]
     out += [(300, eu(f"MoveToPoint([{X + 260}.{Y}])")), (1500, "uvLog('anda 0.')"), (900, eu(f"JumpToPoint([{g.CAMPO}])") + VE),
             (300, eu("Face(4)")), (300, eu("ForceSpell(Myself,WIZARD_HOLD_PERSON)")), (3000, "uvLog('conjura 0.')"), (900, eu("ClearActions()")),
-            (900, E(f'ActionOverride(Player1,CreateCreature("uvmalva",[{X - 40}.{Y}],0))')), (300, eu("AttackReevaluate(NearestEnemyOf(Myself),3000)") + VE), (5000, "uvLog('luta 0.')"),
+            (900, E(f'ActionOverride(Player1,CreateCreature("uvmalvc",[{X - 40}.{Y}],0))')), (300, eu("AttackReevaluate(NearestEnemyOf(Myself),3000)") + VE), (5000, "uvLog('luta 0.')"),
             (300, E(f'ActionOverride("{g.ALVO}",DestroySelf())')), (6500, eu("ClearActions()")), (1500, "uvLog('paz 0.')")]
     return out + [(3000, E("SaveGame(1)")), (500, "uvLog('fim')")]
 
@@ -80,7 +80,7 @@ def feitico_meio():
     out = COMECO + equipa(a) + [
         (600, eu("Face(4)")), (900, eu("SpellNoDec(Myself,WIZARD_HOLD_PERSON)")), (2000, eu("ApplyDamage(Myself,9,CRUSHING)") + "uvLog('golpe 0.')"), (600, eu("ClearActions()")),
         (900, CONJURA), (3000, E("SaveGame(1)")), (9000, f"loadScreen:LoadGame('{SALVO}')"), (2000, VE + "uvLog('volta 0.')"),
-        (900, E(f'ActionOverride(Player1,CreateCreature("uvmalva",[{X - 40}.{Y}],0))')), (300, eu("AttackReevaluate(NearestEnemyOf(Myself),3000)") + VE), (4000, "uvLog('luta 0.')"),
+        (900, E(f'ActionOverride(Player1,CreateCreature("uvmalvc",[{X - 40}.{Y}],0))')), (300, eu("AttackReevaluate(NearestEnemyOf(Myself),3000)") + VE), (4000, "uvLog('luta 0.')"),
         (300, E(f'ActionOverride("{g.ALVO}",DestroySelf())')), (900, eu("ClearActions()")), (900, CONJURA), (3000, eu("Kill(Myself)") + "uvLog('morre 0.')"), (500, "uvLog('fim')")]
     ps = " ".join(f"log:UVREF.{k}.0[.] " + " ".join(f"foto:{k}{j} espera:.25" for j in range(5)) for k in SEQ)
     return out, ps + " log:UVREF.fim", [[f"{k}{n}" for n in range(5)] for k in SEQ]
@@ -101,7 +101,7 @@ def usar(c):
 def no_alvo():
     """a varinha num inimigo, foto a foto; depois outra vez, com ordem de andar no meio: a pose tem de sumir na hora"""
     w = list(COISAS)[-1]
-    out = COMECO + equipa("sw1h04+shld03") + [(500, eu(f'GiveItemCreate("{w}",Myself,20,20,20)')), (900, E(f'ActionOverride(Player1,CreateCreature("uvmalva",[{X - 90}.{Y + 60}],0))')),
+    out = COMECO + equipa("sw1h04+shld03") + [(500, eu(f'GiveItemCreate("{w}",Myself,20,20,20)')), (900, E(f'ActionOverride(Player1,CreateCreature("uvmalvc",[{X - 90}.{Y + 60}],0))')),
                                             (100, eu(f'UseItem("{w}",NearestEnemyOf(Myself))') + VE), (300, "uvLog('alvo 0.')"), (7500, VE), (600, eu(f'UseItem("{w}",NearestEnemyOf(Myself))')),
                                             (400, "uvLog('foge 0.')"), (300, eu("ClearActions()")), (100, eu(f"MoveToPoint([{X + 200}.{Y}])")), (2500, "uvLog('fim')")]
     ls = [[f"alvo{j}" for j in range(8)], [f"foge{j}" for j in range(8)]]
@@ -220,7 +220,7 @@ def main(argv=None):
             if corpo:
                 struct.pack_into("<I", lutador, 0x28, corpo)
             gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
-        alvo = a.copia / "override/uvmalva.cre"
+        alvo = a.copia / "override/uvmalvc.cre"
         os.environ["UVABRIU_SO"] = "" if a.sem_biblioteca else crash_eet.com_convidados(a.copia)["LD_PRELOAD"]  # o gamescope apaga o LD_PRELOAD: o foto_jogo o repoe a partir daqui
         diario = (a.destino / "gestos.log").resolve()  # a biblioteca poe o numero do processo no fim: um por partida
         os.environ["UVGESTOS_LOG"] = str(diario)
