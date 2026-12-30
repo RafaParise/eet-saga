@@ -53,6 +53,12 @@ LISTA = {
     "wemic": ("Wemic", "meio-animal de quatro patas", "Wemic", FORA, [("Duas garras de 1d4", "")], "O mesmo do centauro, com leão"),
 }
 
+# pagina em que a raca comeca no PHBR10, pelo sumario publicado no dnd-wiki.org (transcricao de fa; o livro impresso nao foi aberto). Lido inteiro em 30/12/2026
+SUMARIO = "https://dnd-wiki.org/wiki/Publication:The_Complete_Book_of_Humanoids"
+PAGINAS = {"aarakocra": 16, "alaghi": 18, "beastman": 19, "bugbear": 21, "bullywug": 22, "centaur": 24, "fremlin": 25, "firbolg": 27, "voadkyn": 29, "gnoll": 31, "flind": 32, "goblin": 35, "hobgoblin": 36, "kobold": 38,
+           "lizard-man": 40, "minotaur": 42, "mongrelman": 43, "ogre": 46, "half-ogre": 46, "ogre-mage": 47, "orc": 49, "half-orc": 49, "pixie": 51, "satyr": 53,
+           "saurial-finhead": 55, "saurial-hornhead": 55, "saurial-bladeback": 55, "saurial-flyer": 55, "swanmay": 59, "wemic": 60}
+
 
 def pedacos(texto):
     t = re.sub(r"(?is)<(script|style).*?</\1>", "", texto)
@@ -113,7 +119,7 @@ def md(pasta):
     lim = limites((pasta / "wku.html").read_text(encoding="utf-8", errors="replace"))
     o = ["# Criaturas que servem de membro da equipe (P318)", "", "Gerado por `criaturas_da_equipe.py --md`. Não editar à mão.", "",
          "Livro: The Complete Book of Humanoids (PHBR10, 1993), as raças que ele abre ao jogador. Os números foram lidos na transcrição do 2ehero.app e os limites de nível na tabela da WKU, porque o livro impresso não foi aberto: "
-         "**a página de cada raça fica por conferir** `[CONFERIR: página no PHBR10]`.", "", "Código: o feitiço ou arma que dá o poder na saga. \"a escrever\" = ainda não existe; \"o motor não tem\" = não vai ser prometido no texto.", ""]
+         f"A página de cada raça é a do sumário publicado em {SUMARIO} (transcrição de fã).", "", "Código: o feitiço ou arma que dá o poder na saga. \"a escrever\" = ainda não existe; \"o motor não tem\" = não vai ser prometido no texto.", ""]
     for estado in (FEITA, SERVE, JA, FORA):
         nomes = [s for s, x in LISTA.items() if x[3] == estado]
         o += [f"## {estado[0].upper()}{estado[1:]}: {len(nomes)}", ""]
@@ -123,7 +129,7 @@ def md(pasta):
             niveis = ", ".join(f"{pt(c) if c != 'Shaman' else 'xamã'} {'sem limite' if v.startswith('U') else v.rstrip('*')}" for c, v in n.items() if c != "Specialist") or "a tabela não traz esta raça"
             o += [f"### {nome} ({familia})", "", *([motivo + ".", ""] if motivo else []), f"- Ajustes: {pt(d.get('Ability adjustments', '?')).replace('não', 'nenhum')}. Faixas: {pt(d.get('Ability range', '?'))}. Infravisão: {pt(d.get('Infravision', '?'))}.",
                   f"- Classes: {pt(d.get('Classes', '?'))}. Juntas: {pt(d.get('Multiclass', 'nenhuma'))}.", f"- Nível máximo no livro: {niveis}."]
-            o += [f"- {p}: {'o motor não tem' if c is None else 'a escrever' if not c else f'`{c}`' if re.fullmatch(r'[A-Z0-9#]{4,8}', c) else c}" for p, c in poderes] + [f"- Fonte: {SITE}/{s}", ""]
+            o += [f"- {p}: {'o motor não tem' if c is None else 'a escrever' if not c else f'`{c}`' if re.fullmatch(r'[A-Z0-9#]{4,8}', c) else c}" for p, c in poderes] + [f"- Fonte: PHBR10, p. {PAGINAS[s]}; {SITE}/{s}", ""]
     return "\n".join(o)
 
 

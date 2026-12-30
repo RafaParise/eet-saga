@@ -31,3 +31,4 @@ def test_md_diz_o_que_falta(tmp_path):
     t = c.md(tmp_path)
     assert t.count("### ") == len(c.LISTA) and "guerreiro 7, ladrão 12" in t and "`UVPINV`" in t and "Voo, ilusão com som, Luzes Dançantes, ESP: o motor não tem" in t
     assert all(x[3] in (c.JA, c.FEITA, c.SERVE, c.FORA) and (x[5] or x[3] in (c.JA, c.FEITA)) for x in c.LISTA.values())  # fora ou por fazer sempre tem o motivo
+    assert set(c.PAGINAS) == set(c.LISTA) and t.count("- Fonte: PHBR10, p. ") == len(c.LISTA) and "PHBR10, p. 51;" in t and "CONFERIR" not in t

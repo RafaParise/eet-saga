@@ -5,7 +5,7 @@ O heroi da base entra com os poderes na ficha (o mesmo registro que o EEKeeper e
 Todos os da lista tinham defeito de botao ou de icone; o poderes_atribuiveis.tph entra so durante a prova. Com --sem-conserto o jogo fica como estava: a prova tem de sair 1.
 Quem julga e o save tirado depois de cada um: o efeito do poder na ficha de quem devia, ou a vida que o alvo perdeu. No fim o save e reaberto e salvo outra vez,
 e os poderes tem de estar na ficha dos dois. Cada um tem dois usos: o botao nao muda de lugar.
-Uso: python3 provar_poderes_dados.py COPIA DESTINO [--sem-conserto] [--so-comparar] [--gemeos] [--so A,B]    (~3 min; --gemeos, 1 min e meio)    fotos em DESTINO/dados/m*.png
+Uso: python3 provar_poderes_dados.py COPIA DESTINO [--sem-conserto] [--so-comparar] [--gemeos] [--aliado] [--so A,B]    (~3 min; --gemeos, 1 min e meio)    fotos em DESTINO/dados/m*.png
 Saida 0 = certo; 1 = diferenca; 2 = falta prova
 """
 import struct
@@ -17,6 +17,7 @@ from pathlib import Path
 import poderes_atribuiveis as pa
 import provar_menu_duplo as md
 import provar_poderes_lancados as t
+from quem_recebeu import efeitos, sentidos
 
 HEROI, ALVO = "heroi", "uvalvop"
 #        poder: (familia, quem mostra, efeito que tem de estar na ficha; 12 = perdeu vida)
@@ -128,7 +129,7 @@ def dar_ao_heroi(gam, poderes):
 def fases(E, onde):
     x, y = onde
     out = [(800, "uvLog('comeca')"), (300, E('ActionOverride("imoen2",DestroySelf())') + " " + E('SetGlobal("TalkedToGorion","GLOBAL",1)')),
-           (300, E(f'ActionOverride(Player1,CreateCreature("{ALVO}",[{x}.{y}],0))') + " " + E(f"ActionOverride(Player1,JumpToPoint([{x - 110}.{y + 20}]))")), (2500, E("SaveGame(1)")), (1500, "uvLog('salvo0.')")]
+           (300, E(f'ActionOverride(Player1,CreateCreature("{ALVO}",[{x}.{y}],0))') + " " + E(f"ActionOverride(Player1,JumpToPoint([{x - 110}.{y + 20}]))")), *([(300, E(f'ActionOverride("{ALVO}",ChangeEnemyAlly(Myself,4))'))] if "--aliado" in sys.argv else []), (2500, E("SaveGame(1)")), (1500, "uvLog('salvo0.')")]
     for k, poder in enumerate(TODOS, 1):  # cada par e (quanto ESPERAR DEPOIS, o que fazer): em 30/12 o save saia 0,7 s depois do clique, antes do efeito, e tudo reprovava
         out += [(800, E(f"MoveViewPoint([{x}.{y}],INSTANT)")), (900, f"buttonArray:OnLButtonPressed({md.ESPECIAIS})"), (1200, f"uvLog('barra{k}.')"),
                 (700, f"buttonArray:OnLButtonPressed({k - 1})"), (LANCA, f"uvLog('mira{k}.')" + (" " + E(f'ActionOverride("{ALVO}",ChangeEnemyAlly(Myself,255))') if poder in SO_INIMIGO else "")), (1500, E("SaveGame(1)")), (400, f"uvLog('salvo{k}.')")]
@@ -225,6 +226,10 @@ def main():
             erro += "; o uso foi gasto" if usos(fichas[k][HEROI], p) < usos(fichas[k - 1][HEROI], p) else "; o uso NAO foi gasto: o jogo nem comecou a lancar"
         ruim |= bool(erro)
         print(f"{'ERRO' if erro else 'ok':5} {familia}: {p}" + (f": {erro}" if erro else ""))
+        if "--aliado" in sys.argv and not erro:  # a criatura ao lado, agora aliada, tem de levar o mesmo que quem lancou
+            meu, dele = (sentidos(efeitos(fichas[k][x], p)) for x in (HEROI, ALVO))
+            ruim |= meu != dele
+            print(f"{'ok' if meu == dele else 'ERRO':5} o aliado ao lado recebe o mesmo de {p}: {len(dele)} de {len(meu)}" + ("" if meu == dele else f"; so em quem lanca {[e for e in meu if e not in dele]}, so no aliado {[e for e in dele if e not in meu]}"))
     reaberto = salvos(d, destino / "volta/s0", 2)
     if not reaberto:
         print("SEM PROVA: o save nao reabriu")
