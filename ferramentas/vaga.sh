@@ -9,6 +9,8 @@ L=${EET_VAGA_DIR:-$HOME/.cache/eet-vaga}; J=${EET_VAGA_JOGO:-BaldursGateII}; P=$
 partidas() { pgrep -xc "$J"; }
 instalando() { pgrep -xc "${EET_VAGA_WEIDU:-weidu}"; } # cada WeiDU conta como uma partida (28/12: 3 partidas e um WeiDU de 633 MB encheram a memoria e a troca)
 memoria() { awk '/^MemAvailable/{exit !($2>2300000)}' /proc/meminfo; }
+tv() { ls "${EET_VAGA_REDE:-/sys/class/net}" | grep -q '^p2p-wl'; } # o Rafael com a TV sem fio ligada nesta maquina: o video dela sai do mesmo chip que as fotos das provas (29/12, pedido do a12)
+if tv; then echo "TV sem fio ligada: espera desde $(date +%T)"; ate=$((SECONDS+${EET_VAGA_TV:-21600})); while tv && [ $SECONDS -lt $ate ]; do sleep "$P"; done; tv && { echo "TV ligada ha 6 h: sem vaga"; exit 3; }; fim=$((SECONDS+3000)); fi
 sleep $((P*2)) # solta a vaga para as outras sessoes entre uma prova e outra
 exec 8>"$L/porta"
 flock -w 3000 8 || { echo "sem vaga em 50 min"; exit 3; }

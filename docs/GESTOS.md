@@ -61,10 +61,60 @@ A lâmina do machado comum é branca e, no corpo baixo, parece um remendo da rou
 - Dardo não tem desenho na mão no jogo original (item sem letras de boneco): só o corpo muda de golpe.
 - Conferir: `golpes_no_arremesso.py JOGO`. Ver: `provar_golpes.py --jogar [--corpo N]`.
 
-## Plano dos gestos de conjurar (P348 a P350), NADA escrito ainda
-- **Hoje:** `SetSequence` 3 (conjurar) sorteia entre os grupos 0, 2, 4 e 6 do `CA`, e 2 (lançar) entre 1, 3, 5 e 7, sem olhar a magia nem a classe. Quadros por grupo, iguais nos corpos novos conferidos (humano, humana, anão, elfa): 56, 10, 29, 20, 94, 8, 20, 7. Folha: `~/Jogos/_fotos-provas/p348/movimentos-de-conjurar-CHMB1.png`.
-- **Poses que já existem (grupo:quadro):** braços ao lado 2:0; abertos 2:7; erguidos 2:12 a 2:16; mãos no peito 6:0; girando no peito 6:2 a 6:17; empurrão em pé 3:7; agachado, empurrando 3:10 a 3:13; mão à frente 3:15. Mais o tiro (`SA`) e a besta (`SX`).
-- **Caminho:** um gesto = lista de (grupo, quadro) por tique, trocada só na hora de desenhar, como já se faz com a varinha. Nenhum desenho novo, nenhum tempo mudado, os originais continuam no sorteio do mago.
-- **Proposta:** mago = os originais, um por família de escola; sacerdote = braços erguidos e parados, e a bênção de mão à frente; druida = começa agachado, com as mãos no chão, e sobe até os braços abertos. A decidir com fonte: que gesto cada escola tem no Icewind Dale e nos livros.
-- **De onde ler:** a magia em curso fica em `sprite+0x4ac8` (`CSpell *`, ao lado do item em uso, `0x4ad0`), lido no `CGameSprite::Spell` (0x438080); `CSpell::GetCasterType` diz mago ou sacerdote. Falta conferir em partida se ela já está lá quando o movimento 3 começa.
-- **Falta saber antes de escrever:** como separar druida de sacerdote (classe da pessoa ou os sinais de exclusão do SPL) e o corpo antigo do BG1, que tem o `CA` em outra conta.
+## Gestos de conjurar (P348 a P350), escritos em 29/12
+- **O que o motor faz:** `SetSequence` 3 (conjurar) sorteia entre os grupos 0, 2, 4 e 6 do `CA`, e 2 (lançar) entre 1, 3, 5 e 7, sem olhar a magia nem a classe. Quadros por grupo: 56, 10, 29, 20, 94, 8, 20, 7 nos 512 corpos novos (cinco têm 47 no primeiro) e 34, 6, 11, 8, 7, 8, 8, 8 nos 168 antigos (`CMNK1` e `MSKL1` param no ciclo 62).
+- **O que foi feito:** um gesto = lista de quadros do mesmo `CA`, trocada só no desenho, pela família de quem conjura e pela escola da magia (`gestos.c`, tabela `GESTO`). Nenhum desenho novo; tempo, som e regra são os do motor, que continua a contar por baixo.
+- **Quem é quem:** magia de mago = mago. Magia de sacerdote = druida se quem lança é druida, patrulheiro, guerreiro/druida ou xamã, ou se só druida pode tê-la; senão sacerdote. Poder inato de clérigo, paladino, druida, patrulheiro e xamã usa o gesto da família. Magia de mago sem escola e poder das outras classes ficam com o sorteio do motor.
+- **Vocabulário:** mago gira, cruza e aponta; sacerdote ergue os braços ou abençoa, parado; druida trabalha agachado, com a mão no chão, e o corpo sobe. No corpo antigo há menos poses: mão à frente e alta (mago), curvado ou de mão alta e parada (sacerdote), inclinado (druida).
+- **Originais:** os oito continuam. O mago alterna, por sorteio, o gesto novo da escola com um par dos originais, um par por escola; o grupo 2 (braços ao alto) ficou com a transmutação do sacerdote.
+- **Fonte:** os livros só dizem que o componente somático é um gesto medido e preciso, sem descrever qual por escola. A escolha das poses é nossa, só desenho.
+- **De onde se lê:** magia em curso em `sprite+0x4ac8` (`CSpell`: +0 recurso, +8 nome), `GetCasterType` 0x2b9f50, `GetNotUsableBy` 0x2b9df0, `GetSchool` 0x2ba1f0; classe em `sprite+0x3b`.
+- **Conferir:** `gestos_de_conjurar.py conferir JOGO` pergunta ao próprio C e cobre 100% das magias e dos corpos. Ver: `gestos_de_conjurar.py folha`, e em partida `provar_gestos.py --conjurar`.
+
+Notação: `G:A-B` quadros A a B do grupo G; `/N` cada um dura N tiques; `G:A*N` parado; `‖` repete daí em diante (no código é `|`).
+
+| gesto | conjurar, corpo novo | lançar | conjurar, corpo antigo | lançar |
+|---|---|---|---|---|
+| mago abjuracao | 3:0-7 3:7*6 ‖ 3:7-2 3:2-7 3:7*6 | 3:4-7 3:7*4 | 2:10-7 ‖ 2:7-10/2 2:10-7/2 | 7:0-4 |
+| mago conjuracao | 0:0-7 0:7*8 ‖ 0:7-10 0:10-7 0:7*6 | 0:4-7 0:7*5 | 0:0-10 ‖ 0:10-0/2 0:0-10/2 | 1:0-5 |
+| mago adivinhacao | 1:0*6 ‖ 1:0*14 3:0-2 3:2*6 3:2-0 | 1:0-2 1:2*4 | 1:0-1 1:1*8 ‖ 1:1*8 1:1-0/2 1:0-1/2 | 1:1 4:0-2 |
+| mago encantamento | 6:0-8/2 ‖ 6:8-0/2 6:0-8/2 | 7:0-2 7:2*3 7:2-0 | 0:0-16/2 ‖ 0:16-0/2 0:0-16/2 | 6:0-7 |
+| mago ilusao | 0:14-28 ‖ 0:28-14 0:14-28 | 4:11-23 | 4:0-6 ‖ 4:6-0 4:0-6 | 7:0-7 |
+| mago evocacao | 0:14-17 0:17*4 ‖ 6:5-8 6:8-5 | 3:7-13 3:13*3 | 6:0-7 ‖ 6:7-3 6:3-7 | 3:4-7 |
+| mago necromancia | 6:0-7 6:7*10 ‖ 6:7-5 6:5*4 6:5-7 6:7*10 | 1:4-6 1:6*3 | 4:0-6 4:6*6 ‖ 4:6-4/2 4:4-6/2 4:6*4 | 5:2-5 |
+| mago transmutacao | 4:17-41 ‖ 4:41-23 4:23-41 | 5:2-7 | 0:17-33 ‖ 0:33-17 0:17-33 | 5:0-7 |
+| sacerdote | 6:0*10 ‖ 6:0*20 | 3:19-16 3:16*5 | 1:0-2 ‖ 1:2*20 1:1 1:2 | 1:2-0 4:0-2 4:2*3 |
+| sacerdote abjuracao | 2:0-12 2:12*10 ‖ 2:12-16 2:16*10 2:16-12 2:12*10 | 2:16-19 2:19*5 | 2:0-4 ‖ 2:4*20 2:3-4 | 2:4*6 2:5-6 |
+| sacerdote conjuracao | 4:23-11 4:11*8 ‖ 4:11-14 4:14-11 4:11*8 | 4:11-23 4:23*3 | 1:0-2 1:2*6 1:1-0 4:0-2 ‖ 4:2*16 4:1-2 | 4:2-6 |
+| sacerdote adivinhacao | 3:19*8 ‖ 3:19*6 3:19-16 3:16*10 3:16-19 | 3:19-16 3:16*6 | 1:0-2 1:2*12 ‖ 1:2*24 | 1:2-0/2 |
+| sacerdote encantamento | 2:0-9 2:9*6 ‖ 2:9-5 2:5*4 2:5-9 2:9*6 | 2:9-12 2:12*5 | 2:0-4/2 ‖ 2:4-2/2 2:2-4/2 2:4*6 | 2:4-10 |
+| sacerdote ilusao | 2:0-12 2:12-9 ‖ 2:9-12 2:12-9 | 2:12-0 | 2:0-4 ‖ 2:4*4 2:3-2 2:2-4 | 4:2-0 |
+| sacerdote evocacao | 2:0-14 2:14*12 ‖ 2:14*12 2:14-10 2:10-14 | 3:6-8 3:8*4 | 2:0-4 2:4*8 ‖ 2:4*8 2:5-4 | 1:1-3 1:3*3 |
+| sacerdote necromancia | 3:19-16 3:16*12 ‖ 3:16*14 3:16-18 3:18-16 | 3:16*3 3:16-19 3:19*3 | 1:0-2 ‖ 1:2*8 1:1-0 1:0*3 1:1-2 | 1:2-3 1:3*2 1:4 |
+| sacerdote transmutacao | 2:0-28 ‖ 2:0-28 | 2:12-28 | 2:0-4 2:4*8 ‖ 2:4-0/2 2:0-4/2 2:4*10 | 4:2-6 |
+| druida | 3:19-13 3:13*8 ‖ 3:13*16 3:13-10 3:10-13 | 3:10-7 | 1:0-3 ‖ 1:3*16 1:2-3 | 1:3-5 2:10 |
+| druida abjuracao | 3:19-10 3:10*10 ‖ 3:10*12 3:10-12 3:12-10 | 3:10-7 3:7*4 | 1:0-3 1:3*6 ‖ 1:3*20 | 1:3-5 4:0-2 |
+| druida conjuracao | 3:19-12 3:12*6 ‖ 3:12-7 3:7*6 3:7-12 3:12*6 | 3:12-5 | 1:0-3 ‖ 1:3*6 1:4-5 1:0-3 | 7:4-7 |
+| druida adivinhacao | 3:19-13 3:13*14 ‖ 3:13*20 | 3:13-19 | 5:2-3 ‖ 5:3*24 5:4-3 | 5:4-7 |
+| druida encantamento | 2:0-5 2:5*6 ‖ 2:5-3 2:3-5 2:5*6 | 2:5-9 2:9*3 | 2:0*6 ‖ 2:0*6 2:0-2/2 2:2-0/2 | 2:0-4 |
+| druida ilusao | 2:0-6 ‖ 2:6-2/2 2:2-6/2 | 2:6-0 | 2:0-1 ‖ 2:1-0/3 2:0-1/3 | 6:3-7 |
+| druida evocacao | 3:19-10 3:10-8 ‖ 3:8-11 3:11-8 | 3:7-10 3:10*5 | 1:0-3 ‖ 1:3*4 1:4-5 1:4 | 1:2-3 1:3*5 |
+| druida necromancia | 3:19-13 3:13*6 ‖ 3:13-17 3:17-13 3:13*6 | 3:13-15 3:15*4 | 7:1-4 ‖ 7:4*8 7:5-4 | 7:4-7 |
+| druida transmutacao | 3:19-13 3:13*6 3:13-19 4:23-11 4:11*4 ‖ 4:11-23 3:19-13 3:13*6 3:13-19 4:23-11 4:11*4 | 4:11-4 | 1:0-3 1:3*6 1:4-5 2:10-4 ‖ 2:4-10 1:0-3 1:3*14 1:4-5 2:10-4 | 2:4-0 |
+| original abjuracao | 6:0-19 ‖ 6:0-19 | 7:0-6 | 6:0-7 ‖ 6:0-7 | 7:0-7 |
+| original conjuracao | 4:0-93 ‖ 4:12-93 | 1:0-9 | 2:0-10 ‖ 2:0-10 | 1:0-5 |
+| original adivinhacao | 6:0-19 ‖ 6:0-19 | 1:0-9 | 6:0-7 ‖ 6:0-7 | 1:0-5 |
+| original encantamento | 6:0-19 ‖ 6:0-19 | 5:0-7 | 4:0-6 ‖ 4:0-6 | 5:0-7 |
+| original ilusao | 0:0-46 ‖ 0:0-46 | 7:0-6 | 0:0-33 ‖ 0:0-33 | 7:0-7 |
+| original evocacao | 0:0-46 ‖ 0:0-46 | 3:0-19 | 0:0-33 ‖ 0:0-33 | 3:0-7 |
+| original necromancia | 4:0-93 ‖ 4:12-93 | 5:0-7 | 2:0-10 ‖ 2:0-10 | 5:0-7 |
+| original transmutacao | 4:0-93 ‖ 4:12-93 | 3:0-19 | 4:0-6 ‖ 4:0-6 | 3:0-7 |
+
+## Rastro do elemento (P346), motor lido em 29/12; o do ar escrito, o do golpe não
+- **Quantos:** 183 armas e munições têm ataque de longe com dano de elemento, em 98 pares de projétil e elemento (`_prova-classes`).
+- **Por que não clonar projétil:** a imunidade e o reflexo (efeitos 83 e 197) são por NÚMERO de projétil. 44 pares dividem o projétil com arma comum ou magia; 35 deles são citados por alguma proteção. Um dardo de fogo com número novo atravessaria a Proteção contra Projéteis.
+- **Caminho:** o motor já solta um rastro de faíscas. Em `CProjectileBAM::AIUpdate` (0x28c850), se `projétil+0x10c` não for 0, cada passo cria um `CSparkleCluster` com a cor de `projétil+0xc0` (short). A `gestos.so` liga os dois lendo o dano que o projétil leva: lista de efeitos com a cabeça em `+0x78` (nó: próximo em +0, dado em +0x10). Isso pega também o elemento que o arco dá à flecha.
+- **Efeito (a conferir pelo diário):** parece a mesma conta do EFF V2: opcode +0x10, p1 +0x1c, p2 +0x20 (tipo de dano na metade alta), dados +0x38 e lados +0x3c, origem +0x90 (2 = item).
+- **Cores** (pelos nomes dos projéteis do jogo, `SPARKL*`): azul 2, dourado 4, verde 5, roxo 6, vermelho 7, gelo 9, pedra 10, magenta 11, laranja 12. Proposta: fogo 12, frio 9, raio 2, ácido 5, magia 6.
+- **Golpe corpo a corpo (508 ataques de perto têm elemento), desenho pensado, não escrito:** o rastro é a própria arma. Durante o golpe, a `gestos.so` desenha outra vez só a figura da arma, nos dois quadros anteriores, tingida da cor do elemento e translúcida; é o caminho exato da lâmina. O `Render` aceita as duas coisas: tinta no 8º parâmetro (`SetTintColor`) e transparência no 13º. O jeito de desenhar uma figura só já existe na função `objeto`. O elemento se lê uma vez por arma, no item da mão (`NA_MAO`). Corpo antigo: tirar a sombra, como em `objeto`.
+- O começo de `AIUpdate` se copia sem conserto em 17 bytes: `f3 0f 1e fa 55 48 89 e5 41 57 41 56 41 55 41 54 53`.

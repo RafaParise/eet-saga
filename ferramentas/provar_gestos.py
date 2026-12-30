@@ -120,6 +120,48 @@ def pergaminho():
     return out, " ".join(f"log:UVREF.{l[0][:-1]}.0[.] " + " ".join(f"foto:{n} espera:.3" for n in l) for l in ls) + " log:UVREF.fim", ls
 
 
+ESCOLAS = ("sem escola", "abjuracao", "conjuracao", "adivinhacao", "encantamento", "ilusao", "evocacao", "necromancia", "transmutacao")
+MAGIAS = {"mago": (1, 1), "sacerdote": (3, 2), "druida": (11, 2)}  # classe da ficha, tipo da magia
+
+
+def magias_da_prova():
+    """{arquivo: bytes}: uma magia por familia e escola, em si mesmo, 5 de tempo de conjurar, sem efeito e sem brilho, que taparia o corpo (29/12: as do jogo o deixavam todo branco)"""
+    out = {}
+    for f, (_, tipo) in MAGIAS.items():
+        for e in range(9):
+            b = bytearray(0x72 + 0x28)
+            b[:8] = b"SPL V1  "
+            struct.pack_into("<ii", b, 8, -1, -1)
+            struct.pack_into("<H", b, 0x1C, tipo)
+            b[0x25] = e
+            struct.pack_into("<I", b, 0x34, 1)
+            struct.pack_into("<ii", b, 0x50, -1, -1)
+            struct.pack_into("<IHIHH", b, 0x64, 0x72, 1, 0x72 + 0x28, 0, 0)
+            h = 0x72
+            b[h], b[h + 2], b[h + 0xC], b[h + 0xD] = 1, 2, 5, 0
+            struct.pack_into("<HHH", b, h + 0xE, 30, 1, 5)
+            struct.pack_into("<H", b, h + 0x26, 1)
+            out[f"uvg{f[0]}{e}.spl"] = bytes(b)
+    return out
+
+
+MOMENTOS = 10
+
+
+def conjurar(familia):
+    """P348 a P350: uma magia de cada escola, foto a foto, do comeco ao lancamento. A classe da ficha e a da familia"""
+    out, ls = COMECO + equipa("staf01"), []
+    for i in range(9):
+        out += [(300, eu(f"Face({4 if i % 2 else 0})") + VE), (150, eu(f'ForceSpellRES("uvg{familia[0]}{i}",Myself)')), (5000, f"uvLog('m{i} 0.')"), (300, eu("ClearActions()"))]
+        ls.append([f"m{i}{j}" for j in range(MOMENTOS)])
+    return out + [(500, "uvLog('fim')")], " ".join(f"log:UVREF.{l[0][:-1]}.0[.] " + " ".join(f"foto:{n} espera:.15" for n in l) for l in ls) + " log:UVREF.fim", ls
+
+
+def gestos_vistos(diario):
+    """{magia: gesto} do diario de uma partida"""
+    return {x[4].lower(): " ".join(x[7:]) for x in (l.split() for l in diario.read_text().splitlines()) if len(x) > 6 and x[2] == "gesto"}
+
+
 def tempos(diario):
     """[tiques do pedido ao gasto] de cada uso anotado no diario de UMA partida (em duas o numero do personagem e o mesmo)"""
     out, pede = [], {}
@@ -146,8 +188,8 @@ def passos():
 def folha(pasta, destino, lado=120, esc=2, ls=None):
     from PIL import Image, ImageDraw
     ls = ls or nomes()
-    titulos = ["pergaminho"] * 4 + ["da memoria"] if ls[0][0] == "perg00" else [""] if ls[0][0] == "u0" else ["varinha num alvo", "andar no meio"] if ls[0][0] == "alvo0" else list(SEQ.values()) if ls[0][0] == "golpe0" else list(ARMAS.values()) + ["andar", "conjurar", "luta", "paz de novo"]
-    o = Image.new("RGB", (8 * lado * esc, len(ls) * lado * esc))
+    titulos = [ESCOLAS[int(l[0][1])] for l in ls] if len(ls[0]) == MOMENTOS else ["pergaminho"] * 4 + ["da memoria"] if ls[0][0] == "perg00" else [""] if ls[0][0] == "u0" else ["varinha num alvo", "andar no meio"] if ls[0][0] == "alvo0" else list(SEQ.values()) if ls[0][0] == "golpe0" else list(ARMAS.values()) + ["andar", "conjurar", "luta", "paz de novo"]
+    o = Image.new("RGB", (max(8, len(ls[0])) * lado * esc, len(ls) * lado * esc))
     falta = 0
     for y, l in enumerate(ls):
         for x, n in enumerate(l):
@@ -189,6 +231,7 @@ def main(argv=None):
     ap.add_argument("--feitico", action="store_true", help="P356: so conjurar, com cada arma, em quatro direcoes; depois golpeado, carregado e morto no meio do feitico")
     ap.add_argument("--usar", action="store_true", help="P185 e P186: pocao, pergaminho e varinha nas oito direcoes, e o tempo de cada uso")
     ap.add_argument("--pergaminho", action="store_true", help="P357: o pergaminho flutua enquanto se conjura a magia dele; a da memoria nao tem pergaminho (use --corpo de mago, 0x6200)")
+    ap.add_argument("--conjurar", action="store_true", help="P348 a P350: mago, clerigo e druida, uma magia de cada escola; tres partidas por corpo")
     ap.add_argument("--cega", action="store_true", help="a mesma partida com a biblioteca so anotando os tempos, sem mudar desenho")
     ap.add_argument("--sem-biblioteca", action="store_true", help="a mesma partida como o motor faz, para comparar")
     a = ap.parse_args(argv)
@@ -208,6 +251,11 @@ def main(argv=None):
     if a.feitico:  # duas partidas curtas por corpo: depois de uns 80 s uma conversa da area rouba a camera
         roteiro = {f"{c}{n}": f() for c in casos for n, f in (("-armas", feitico_armas), ("-meio", feitico_meio))}
         casos = {k: casos[k.rsplit("-", 1)[0]] for k in roteiro}
+    classe = {}
+    if a.conjurar:
+        roteiro = {f"{c}-{n}": conjurar(n) for c in casos for n in MAGIAS}
+        casos = {k: casos[k.rsplit("-", 1)[0]] for k in roteiro}
+        classe = {k: MAGIAS[k.rsplit("-", 1)[1]][0] for k in roteiro}
     if not a.so_folha:
         l = g.gm.Leitor(a.copia)
         reg, molde = next(z for z in v.criados(v.gam_de(a.equipe).read_bytes()) if z[1][0x273] == 2)
@@ -216,7 +264,7 @@ def main(argv=None):
             base = bases[caso] = a.destino / "base" / caso
             shutil.rmtree(base, ignore_errors=True)
             shutil.copytree(a.base, base)
-            gam, lutador = v.gam_de(base), bytearray(pn.ficha(molde, 1 if a.pergaminho else 2, (20, 0)))
+            gam, lutador = v.gam_de(base), bytearray(pn.ficha(molde, classe.get(caso, 1 if a.pergaminho else 2), (20, 0)))
             if corpo:
                 struct.pack_into("<I", lutador, 0x28, corpo)
             gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
@@ -229,7 +277,7 @@ def main(argv=None):
         os.environ.pop("UVGESTOS_CEGA", None)
         if a.cega:
             os.environ["UVGESTOS_CEGA"] = "1"
-        for caso, linhas in p.rodar(a.copia, a.destino, {c: r[0] for c, r in roteiro.items()}, {c: r[1] for c, r in roteiro.items()}, base=bases, juntos=a.juntos, postos={alvo: g.com_nome(pn.alvo(l, "a"))}).items():
+        for caso, linhas in p.rodar(a.copia, a.destino, {c: r[0] for c, r in roteiro.items()}, {c: r[1] for c, r in roteiro.items()}, base=bases, juntos=a.juntos, postos={alvo: g.com_nome(pn.alvo(l, "a"))} | ({a.copia / "override" / n: b for n, b in magias_da_prova().items()} if a.conjurar else {})).items():
             for x in linhas:
                 if x.startswith(("ERRO", "nao")):
                     print(caso, x)
@@ -244,11 +292,17 @@ def main(argv=None):
     if not a.so_folha and not a.sem_biblioteca and sum("entrou" in x.read_text() for x in a.destino.glob("gestos.log.*")) < len(casos):
         print("SEM PROVA: a biblioteca nao entrou em todas as partidas")
         return 2
+    if a.conjurar and not a.so_folha:
+        vistos = {k: x for d in a.destino.glob("gestos.log.*") for k, x in gestos_vistos(d).items()}
+        espera = {f"uvg{n[0]}{e}": ("do motor",) if n == "mago" and not e else (n,) if not e else (f"mago {x}", f"original {x}") if n == "mago" else (f"{n} {x}",) for n in MAGIAS for e, x in enumerate(ESCOLAS)}
+        ruim = [f"{m}: {vistos.get(m)}" for m, x in espera.items() if vistos.get(m) not in x]
+        print("gestos do diario fora do esperado:", ruim or 0)
+        falta += len(ruim)
     if a.usar and not a.so_folha:
         for x in sorted(a.destino.glob("gestos.log.*")):
             t = x.read_text()
             print("tiques do pedido ao gasto,", next((c for c in COISAS if f"usa {c.upper()}" in t), "?"), tempos(x))
-    return 0 if not falta and (a.feitico or a.usar or a.pergaminho or all(pn.lidos(a.destino / c) for c in casos)) else 2
+    return 0 if not falta and (a.feitico or a.usar or a.pergaminho or a.conjurar or all(pn.lidos(a.destino / c) for c in casos)) else 2
 
 
 if __name__ == "__main__":

@@ -16,8 +16,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 140 | 50,3% |
 | 🧪 Provado em cópia | 18 | 6,4% |
-| 🔨 Em andamento | 75 | 26,9% |
-| 📋 Na fila | 42 | 15,1% |
+| 🔨 Em andamento | 79 | 28,4% |
+| 📋 Na fila | 38 | 13,6% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 2 pedidos encerrados.
@@ -306,9 +306,9 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Estilos de luta que compensam** | O escudo é quase obrigatório | Arma única, duas armas e duas mãos com os números do livro | 2120 | P313 🔨 |
 | **Resistência dos monstros** | Quem usa arma perfurante sai perdendo | Resistência a corte, perfuração e contusão revista pelos livros | em trabalho | P310 🔨 |
 | **O arremesso sai da mão e volta** | Martelo e lança com a animação errada, e tudo lento no ar | A arma sai da mão, voa na velocidade dela e reaparece; de perto, golpeia como arma de mão | 1980 2330 2370 | P298 🔨 P345 🔨 |
-| **Rastro de elemento** | | Fogo, gelo, raio, ácido e magia no caminho do arremesso e do golpe | na fila | P346 📋 |
+| **Rastro de elemento** | | Fogo, gelo, raio, ácido e magia no caminho do arremesso e do golpe | na fila | P346 🔨 |
 | **Mais movimentos** | Sempre os mesmos | Novas formas de arremessar e golpear, somadas às originais e sorteadas, e todas as animações revistas | em trabalho | P347 🔨 P351 📋 |
-| **Gestos próprios para cada magia** | O mesmo gesto para todas | Por tipo de magia, e diferentes para mago, sacerdote e druida | na fila | P348 📋 P349 📋 P350 📋 |
+| **Gestos próprios para cada magia** | O mesmo gesto para todas | Por tipo de magia, e diferentes para mago, sacerdote e druida | na fila | P348 🔨 P349 🔨 P350 🔨 |
 | **Cada ação com o seu gesto** | Várias ações sem movimento nenhum | Soprar, procurar e desarmar armadilhas, abrir fechaduras e furtar | na fila | P352 📋 P353 📋 P354 📋 P355 📋 |
 | **Mãos livres ao conjurar** | A arma continua na mão | Vai para as costas ou a cintura e volta depois; em paz, fica guardada no corpo | 2380 | P356 🔨 P125 🔨 |
 | **O objeto usado aparece** | Varinha, poção e pergaminho não são mostrados | Na mão de quem usa; o pergaminho flutua embaixo do brilho | 2380 | P185 🔨 P186 🔨 P357 🔨 |
@@ -480,7 +480,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 189 componentes, um a um |
 
-Em números: 746 programas em Python e 2799 testes automáticos.
+Em números: 748 programas em Python e 2805 testes automáticos.
 
 ## Como o trabalho é conferido
 

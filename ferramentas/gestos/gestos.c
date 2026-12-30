@@ -16,6 +16,9 @@
  * Arremesso (P347). O motor joga toda arma com o golpe de cima (movimento 8), embora o reves e a estocada ja estejam carregados. Aqui, logo depois de ele comecar o movimento, as figuras passam ao
  *   golpe sorteado pelos tres pesos do ataque de longe do item (golpes_no_arremesso.tph). O movimento continua a ser o 8 para o motor: tempo, som e hora de soltar a arma nao mudam. O sorteio e daqui,
  *   e nao gasta numero do jogo.
+ * Gestos de conjurar (P348 a P350). O motor sorteia um de quatro movimentos de conjurar e um de quatro de lancar, sem olhar a magia. Aqui, so no desenho, a familia (mago, sacerdote, druida) e a escola
+ *   da magia em curso escolhem o gesto: uma lista de quadros do mesmo arquivo CA, na tabela GESTO. O relogio do gesto e o do jogo; o do motor corre por baixo, igual. O mago alterna o gesto novo da escola
+ *   com um par dos originais; magia sem escola e poder de criatura ficam com o sorteio do motor.
  * UVGESTOS_LOG=arquivo anota cada mudanca em arquivo.PID (um por partida), e UVGESTOS_CEGA=1 anota sem mudar o desenho (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -57,6 +60,17 @@ enum { ATIRA = 8, REVES = 12, ESTOCADA = 13 };
 #define ITEM(s) EM(char *, (s) + 0x4ad0)
 #define LIBERADO(s) EM(int, (s) + 0x497c) /* 0 = a rodada ainda esta ocupada: o motor segura o uso, e a pose espera com ele */
 #define FIGURAS(s) EM(char *, (s) + 0x3c28)
+#define TEXTO_DA_ACAO(s) EM(char *, (s) + 0x458)   /* a acao em curso: o texto e o numero dela */
+#define NUMERO_DA_ACAO(s) EM(int, (s) + 0x448)
+#define nome_da_magia F(void, 0x160fb0, char *, int, char **)     /* CGameAIBase::DecodeSpell: 2103 -> SPWI103 */
+#define nasce_texto F(void, 0x5c8b70, char **, const char *)      /* CString */
+#define morre_texto F(void, 0x5c89c0, char **)
+#define nasce_nome F(void, 0x5a9990, uint64_t *, const char *)    /* CResRef = texto */
+#define acha_arquivo F(char *, 0x586730, uint64_t *, int, int)    /* dimmGetResObject; soltar nao faz nada neste executavel */
+#define CLASSE(s) EM(unsigned char, (s) + 0x3b)
+#define tipo_da_magia F(unsigned short, 0x2b9f50, char *) /* CSpell::GetCasterType: 1 mago, 2 sacerdote */
+#define proibida_a F(unsigned, 0x2b9df0, char *)          /* CSpell::GetNotUsableBy: bit 30 clerigo e paladino, bit 31 druida e patrulheiro */
+#define escola_da_magia F(unsigned char, 0x2ba1f0, char *) /* CSpell::GetSchool */
 #define FEITO EM(short, base + 0xabf84c)
 #define ERRO EM(short, base + 0xabf846)
 static const int ATACANDO[] = {0xad22b0, 0xad2208, 0xad2200, 0xad21f2, 0xad21b8}; /* Attack, GroupAttack, AttackNoSound, AttackOneRound, AttackReevaluate */
@@ -209,8 +223,90 @@ static int segunda_arma(char *f) { /* CONJUNTO+LETRAS+O+G1; sem o O e escudo, qu
     return c == 'O' || c == 'o';
 }
 
+/* ---------- os gestos de conjurar ---------- */
+/* Cada lista: G:A-B = quadros A a B do grupo G do CA, um por tique; /N = cada um dura N; G:A*N = parado N tiques; | = daqui em diante repete ate a magia sair. {conjurar, lancar} do corpo novo e do
+ * antigo. O corpo antigo tem os quadros em outra conta e poucas poses (a mao na frente, a mao alta, curvado, inclinado): o gesto dele diz a mesma coisa com o que ha.
+ * Mago: as maos giram, cruzam e apontam. Sacerdote: bracos ao alto ou mao que abencoa, parados. Druida: agachado, com a mao no chao, e o corpo que sobe. Conferir: test_gestos_de_conjurar.py */
+struct gesto { const char *nome, *lista[2][2]; };
+enum { MAGO, SACERDOTE, DRUIDA, ORIGINAL };
+static const struct gesto GESTO[4][9] = {
+    {{0, {{0, 0}, {0, 0}}},
+     {"mago abjuracao", {{"3:0-7 3:7*6 | 3:7-2 3:2-7 3:7*6", "3:4-7 3:7*4"}, {"2:10-7 | 2:7-10/2 2:10-7/2", "7:0-4"}}},
+     {"mago conjuracao", {{"0:0-7 0:7*8 | 0:7-10 0:10-7 0:7*6", "0:4-7 0:7*5"}, {"0:0-10 | 0:10-0/2 0:0-10/2", "1:0-5"}}},
+     {"mago adivinhacao", {{"1:0*6 | 1:0*14 3:0-2 3:2*6 3:2-0", "1:0-2 1:2*4"}, {"1:0-1 1:1*8 | 1:1*8 1:1-0/2 1:0-1/2", "1:1 4:0-2"}}},
+     {"mago encantamento", {{"6:0-8/2 | 6:8-0/2 6:0-8/2", "7:0-2 7:2*3 7:2-0"}, {"0:0-16/2 | 0:16-0/2 0:0-16/2", "6:0-7"}}},
+     {"mago ilusao", {{"0:14-28 | 0:28-14 0:14-28", "4:11-23"}, {"4:0-6 | 4:6-0 4:0-6", "7:0-7"}}},
+     {"mago evocacao", {{"0:14-17 0:17*4 | 6:5-8 6:8-5", "3:7-13 3:13*3"}, {"6:0-7 | 6:7-3 6:3-7", "3:4-7"}}},
+     {"mago necromancia", {{"6:0-7 6:7*10 | 6:7-5 6:5*4 6:5-7 6:7*10", "1:4-6 1:6*3"}, {"4:0-6 4:6*6 | 4:6-4/2 4:4-6/2 4:6*4", "5:2-5"}}},
+     {"mago transmutacao", {{"4:17-41 | 4:41-23 4:23-41", "5:2-7"}, {"0:17-33 | 0:33-17 0:17-33", "5:0-7"}}}},
+    {{"sacerdote", {{"6:0*10 | 6:0*20", "3:19-16 3:16*5"}, {"1:0-2 | 1:2*20 1:1 1:2", "1:2-0 4:0-2 4:2*3"}}},
+     {"sacerdote abjuracao", {{"2:0-12 2:12*10 | 2:12-16 2:16*10 2:16-12 2:12*10", "2:16-19 2:19*5"}, {"2:0-4 | 2:4*20 2:3-4", "2:4*6 2:5-6"}}},
+     {"sacerdote conjuracao", {{"4:23-11 4:11*8 | 4:11-14 4:14-11 4:11*8", "4:11-23 4:23*3"}, {"1:0-2 1:2*6 1:1-0 4:0-2 | 4:2*16 4:1-2", "4:2-6"}}},
+     {"sacerdote adivinhacao", {{"3:19*8 | 3:19*6 3:19-16 3:16*10 3:16-19", "3:19-16 3:16*6"}, {"1:0-2 1:2*12 | 1:2*24", "1:2-0/2"}}},
+     {"sacerdote encantamento", {{"2:0-9 2:9*6 | 2:9-5 2:5*4 2:5-9 2:9*6", "2:9-12 2:12*5"}, {"2:0-4/2 | 2:4-2/2 2:2-4/2 2:4*6", "2:4-10"}}},
+     {"sacerdote ilusao", {{"2:0-12 2:12-9 | 2:9-12 2:12-9", "2:12-0"}, {"2:0-4 | 2:4*4 2:3-2 2:2-4", "4:2-0"}}},
+     {"sacerdote evocacao", {{"2:0-14 2:14*12 | 2:14*12 2:14-10 2:10-14", "3:6-8 3:8*4"}, {"2:0-4 2:4*8 | 2:4*8 2:5-4", "1:1-3 1:3*3"}}},
+     {"sacerdote necromancia", {{"3:19-16 3:16*12 | 3:16*14 3:16-18 3:18-16", "3:16*3 3:16-19 3:19*3"}, {"1:0-2 | 1:2*8 1:1-0 1:0*3 1:1-2", "1:2-3 1:3*2 1:4"}}},
+     {"sacerdote transmutacao", {{"2:0-28 | 2:0-28", "2:12-28"}, {"2:0-4 2:4*8 | 2:4-0/2 2:0-4/2 2:4*10", "4:2-6"}}}},
+    {{"druida", {{"3:19-13 3:13*8 | 3:13*16 3:13-10 3:10-13", "3:10-7"}, {"1:0-3 | 1:3*16 1:2-3", "1:3-5 2:10"}}},
+     {"druida abjuracao", {{"3:19-10 3:10*10 | 3:10*12 3:10-12 3:12-10", "3:10-7 3:7*4"}, {"1:0-3 1:3*6 | 1:3*20", "1:3-5 4:0-2"}}},
+     {"druida conjuracao", {{"3:19-12 3:12*6 | 3:12-7 3:7*6 3:7-12 3:12*6", "3:12-5"}, {"1:0-3 | 1:3*6 1:4-5 1:0-3", "7:4-7"}}},
+     {"druida adivinhacao", {{"3:19-13 3:13*14 | 3:13*20", "3:13-19"}, {"5:2-3 | 5:3*24 5:4-3", "5:4-7"}}},
+     {"druida encantamento", {{"2:0-5 2:5*6 | 2:5-3 2:3-5 2:5*6", "2:5-9 2:9*3"}, {"2:0*6 | 2:0*6 2:0-2/2 2:2-0/2", "2:0-4"}}},
+     {"druida ilusao", {{"2:0-6 | 2:6-2/2 2:2-6/2", "2:6-0"}, {"2:0-1 | 2:1-0/3 2:0-1/3", "6:3-7"}}},
+     {"druida evocacao", {{"3:19-10 3:10-8 | 3:8-11 3:11-8", "3:7-10 3:10*5"}, {"1:0-3 | 1:3*4 1:4-5 1:4", "1:2-3 1:3*5"}}},
+     {"druida necromancia", {{"3:19-13 3:13*6 | 3:13-17 3:17-13 3:13*6", "3:13-15 3:15*4"}, {"7:1-4 | 7:4*8 7:5-4", "7:4-7"}}},
+     {"druida transmutacao", {{"3:19-13 3:13*6 3:13-19 4:23-11 4:11*4 | 4:11-23 3:19-13 3:13*6 3:13-19 4:23-11 4:11*4", "4:11-4"}, {"1:0-3 1:3*6 1:4-5 2:10-4 | 2:4-10 1:0-3 1:3*14 1:4-5 2:10-4", "2:4-0"}}}},
+    /* os do motor, um par por escola: o sorteio dele ja usava estes mesmos pares. O grupo 2, de bracos ao alto, ficou com o sacerdote */
+    {{0, {{0, 0}, {0, 0}}},
+     {"original abjuracao", {{"6:0-19 | 6:0-19", "7:0-6"}, {"6:0-7 | 6:0-7", "7:0-7"}}},
+     {"original conjuracao", {{"4:0-93 | 4:12-93", "1:0-9"}, {"2:0-10 | 2:0-10", "1:0-5"}}},
+     {"original adivinhacao", {{"6:0-19 | 6:0-19", "1:0-9"}, {"6:0-7 | 6:0-7", "1:0-5"}}},
+     {"original encantamento", {{"6:0-19 | 6:0-19", "5:0-7"}, {"4:0-6 | 4:0-6", "5:0-7"}}},
+     {"original ilusao", {{"0:0-46 | 0:0-46", "7:0-6"}, {"0:0-33 | 0:0-33", "7:0-7"}}},
+     {"original evocacao", {{"0:0-46 | 0:0-46", "3:0-19"}, {"0:0-33 | 0:0-33", "3:0-7"}}},
+     {"original necromancia", {{"4:0-93 | 4:12-93", "5:0-7"}, {"2:0-10 | 2:0-10", "5:0-7"}}},
+     {"original transmutacao", {{"4:0-93 | 4:12-93", "3:0-19"}, {"4:0-6 | 4:0-6", "3:0-7"}}}}};
+
+static int quadro_do_gesto(const char *l, int t, int *g, int *q) { /* o grupo e o quadro da lista no tique t; devolve quantos tiques a lista tem. t < 0 = so contar */
+    int total = 0, volta = 0;
+    for (int passada = 0; passada < 2; passada++) {
+        int n = 0;
+        for (const char *c = l; *c;) {
+            if (*c == ' ') { c++; continue; }
+            if (*c == '|') { volta = n, c++; continue; }
+            char *f;
+            int gr = strtol(c, &f, 10), a = strtol(f + 1, &f, 10), b = a, dura = 1;
+            if (*f == '-') b = strtol(f + 1, &f, 10);
+            if (*f == '*' || *f == '/') dura = strtol(f + 1, &f, 10);
+            int tem = (abs(b - a) + 1) * dura;
+            if (passada && t < n + tem) return *g = gr, *q = a + (b < a ? -1 : 1) * ((t - n) / dura), total;
+            n += tem, c = f;
+        }
+        total = n;
+        if (t < 0) break;
+        if (t >= n) t = volta + (t - volta) % (n - volta);
+    }
+    return total;
+}
+
+static int familia(int tipo, unsigned proibida, int classe) { /* -1 = o sorteio do motor. Quem conjura decide; a magia so desempata quem pode as duas */
+    int so_druida = (proibida >> 30 & 3) == 1, druida = classe == 11 || classe == 12 || classe == 16 || classe == 21, padre = classe == 3 || classe == 6; /* druida, patrulheiro, guerreiro/druida, xama; clerigo, paladino */
+    if (tipo == 1) return MAGO;
+    if (tipo == 2) return druida || so_druida ? DRUIDA : SACERDOTE;
+    return tipo != 4 ? -1 : druida ? DRUIDA : padre ? SACERDOTE : -1;
+}
+
+static const struct gesto *escolhe(int tipo, unsigned proibida, int classe, int escola, unsigned sorte) { /* 0 = o sorteio do motor */
+    int f = familia(tipo, proibida, classe);
+    if (f < 0) return 0;
+    if (escola > 8) escola = 0;
+    if (f == MAGO && sorte & 1) f = ORIGINAL;
+    return GESTO[f][escola].nome ? &GESTO[f][escola] : 0;
+}
+
 /* ---------- em paz ou em luta, por personagem ---------- */
-struct visto { char *a; unsigned luta; char paz; unsigned agora, desde, ate; struct item *usa; char conjura, flutua; short acao; }; /* agora: o relogio no ultimo desenho; desde e ate: do comeco ao fim do uso */
+struct visto { char *a; unsigned luta; char paz; unsigned agora, desde, ate; struct item *usa; char conjura, flutua; short acao; const struct gesto *gesto; unsigned comeco; }; /* agora: o relogio no ultimo desenho; desde e ate: do comeco ao fim do uso */
 static struct visto vistos[2048];
 static struct visto *de_quem(char *a) {
     unsigned h = ((uintptr_t)a >> 4) * 2654435761u >> 21;
@@ -280,7 +376,7 @@ static void despe(struct troca *t) {
     QUADRO(t->f) = t->quadro, CICLO(t->f) = t->ciclo, PRONTO(t->f) = t->pronto;
 }
 
-struct antes { char *parte[5]; int com_arma, com_elmo, na_frente; struct troca a, e, c, h; int mexeu; char *obj; int x, y, obj_atras; };
+struct antes { char *parte[5]; int com_arma, com_elmo, na_frente; struct troca a, e, c, h, s; int mexeu; char *obj; int x, y, obj_atras; };
 
 /* a pose de quem usa um objeto: o que por no lugar do corpo e do elmo, e onde fica o objeto. 0 = nao esta usando nada */
 struct pose { char *corpo, *elmo, *obj; int ciclo, quadro, ca, rabo, x, y; };
@@ -336,6 +432,27 @@ static int arruma(const struct forma *f, char *a, int d, char **l, int n, char *
     return 0;
 }
 
+static uint32_t sorteia(void) { /* so nosso: nao gasta numero do jogo */
+    static uint32_t sorte;
+    if (!sorte) sorte = (uint32_t)(getpid() * 2654435761u) | 1;
+    return sorte ^= sorte << 13, sorte ^= sorte >> 17, sorte ^= sorte << 5;
+}
+static void escolhe_gesto(char *s) { /* quando o movimento comeca. A magia so existe dentro do Spell do motor (29/12, diario de p348/a): aqui ela sai da acao, como ele faz */
+    struct visto *v = de_quem(FIGURAS(s));
+    struct { char *arquivo; uint64_t nome; } g = {0, 0}; /* o CSpell */
+    char *texto = TEXTO_DA_ACAO(s), *lido = 0;
+    v->comeco = RELOGIO(s), v->gesto = 0;
+    if (texto && *texto) nasce_nome(&g.nome, texto);
+    else if (NUMERO_DA_ACAO(s) > 999) {
+        nasce_texto(&lido, "");
+        nome_da_magia(s, NUMERO_DA_ACAO(s), &lido);
+        if (lido && *lido) nasce_nome(&g.nome, lido);
+        morre_texto(&lido);
+    }
+    if (g.nome && (g.arquivo = acha_arquivo(&g.nome, 0x3ee, 0)))
+        v->gesto = escolhe(tipo_da_magia((char *)&g), proibida_a((char *)&g), CLASSE(s), escola_da_magia((char *)&g), sorteia() >> 8);
+    if (diario) fprintf(diario, "%u %d gesto %d %.8s classe %d: %s\n", RELOGIO(s), EM(int, s + 0x48), ACAO(s), g.nome ? (char *)&g.nome : "-", CLASSE(s), v->gesto ? v->gesto->nome : "do motor"), fflush(diario);
+}
 static void tira(const struct forma *, char *, struct antes *);
 static void poe(const struct forma *f, char *a, struct antes *b, int desenhando) {
     memset(b, 0, sizeof *b);
@@ -353,12 +470,26 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
     char *arma = a + f->arma_g1, *corpo = EM(char *, a + f->parte[CORPO]), *nova = EM(void *, a + f->parte[ARMA]) ? desenho(arma) : 0;
     struct visto *v = de_quem(a);
     char *solto = ca && v->conjura && v->flutua ? figura(v->usa->obj, "") : 0;
-    if (!nova && !u.corpo && !solto) return;
+    const struct gesto *gesto = ca && corpo ? v->gesto : 0;
+    if (!nova && !u.corpo && !solto && !gesto) return;
     if (d < 0 || d > 15) return;
     if (direita && (f == &N || ESPELHA)) d = 16 - d, direita = 0;
     int q = QUADRO(corpo), dirs = f == &N ? 9 : 16;
     if (d >= dirs) return;
     if (direita && f == &V) espelho = 0;
+    int ciclo = 0;
+    if (gesto) { /* na conjuracao anda pelo relogio; no lancamento, que dura o que o motor sorteou, cabe inteiro nele */
+        const char *l = gesto->lista[f == &V][g & 1];
+        int t = v->agora - v->comeco, gg = 0, qq = 0, n = comprimento(corpo, CICLO(corpo));
+        if (g & 1) t = n > 0 ? q * quadro_do_gesto(l, -1, 0, 0) / n : 0;
+        quadro_do_gesto(l, t < 0 ? 0 : t, &gg, &qq);
+        ciclo = gg * f->por_grupo + CICLO(corpo) % f->por_grupo;
+        n = gg < 7 || f == &N ? comprimento(corpo, ciclo) : ciclo < 62 ? comprimento(corpo, ciclo) : 0; /* dois corpos antigos param no ciclo 62 */
+        if (n > 0) g = gg, q = qq < n ? qq : n - 1;
+        else gesto = 0;
+        if (!gesto && !nova && !solto) return;
+    }
+    int quadro = q;
     if (u.corpo) { /* o fim da fila do GD: SA e depois SX; o que se le com o CA conta como conjurar */
         q = u.quadro;
         if (nova && u.ca) {
@@ -386,6 +517,11 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
         if (u.elmo) veste(&b->h, b->parte[ELMO], u.elmo, u.ciclo, u.quadro);
         b->obj = u.obj, b->x = espelho ? -u.x : u.x, b->y = u.y, b->obj_atras = d > 4 && d < 12;
         if (u.obj) CICLO(u.obj) = d, QUADRO(u.obj) = 0, PRONTO(u.obj) = 0;
+    }
+    if (gesto) { /* o mesmo arquivo, em outro ciclo e quadro: corpo, elmo e, no corpo antigo, a sombra */
+        veste(&b->c, corpo, corpo, ciclo, quadro);
+        if (b->com_elmo && b->parte[ELMO]) veste(&b->h, b->parte[ELMO], b->parte[ELMO], ciclo, quadro);
+        if (f == &V && SOMBRA_V(a)) veste(&b->s, SOMBRA_V(a), SOMBRA_V(a), ciclo, quadro);
     }
     if (solto) { /* sobe e desce um pouco, para se ver que flutua */
         static const signed char SOBE_DESCE[8] = {0, 1, 2, 2, 1, 0, -1, -1};
@@ -424,7 +560,7 @@ static void poe(const struct forma *f, char *a, struct antes *b, int desenhando)
 
 static void tira(const struct forma *f, char *a, struct antes *b) {
     if (!b->mexeu) return;
-    despe(&b->a), despe(&b->e), despe(&b->c), despe(&b->h);
+    despe(&b->a), despe(&b->e), despe(&b->c), despe(&b->h), despe(&b->s);
     for (int i = CORPO; i <= ARMA; i++) EM(char *, a + f->parte[i]) = b->parte[i];
     COM_ARMA(a) = b->com_arma, COM_ELMO(a) = b->com_elmo, ARMA_NA_FRENTE(a) = b->na_frente;
     b->mexeu = 0, b->obj = 0;
@@ -515,9 +651,9 @@ static int golpe_sorteado(const unsigned short *p, unsigned n) { /* p: os pesos 
 typedef void move_t(char *, short);
 static move_t *move;
 static void move_novo(char *s, short m) {
-    static uint32_t sorte;
     short antes = MOVIMENTO(s);
     move(s, m);
+    if ((m == 3 || (m == 2 && antes != 3)) && antes != m && MOVIMENTO(s) == m && FIGURAS(s)) escolhe_gesto(s); /* 3 = conjurar, 2 = lancar: o que vem depois do 3 e o mesmo gesto */
     if (m != ATIRA || antes == ATIRA || MOVIMENTO(s) != ATIRA) return;
     char *a = FIGURAS(s), *i = NA_MAO(s);
     if (!a || !i) return;
@@ -525,9 +661,7 @@ static void move_novo(char *s, short m) {
     const struct forma *f = anima == base + MOVE_N ? &N : anima == base + MOVE_V ? &V : 0;
     char *h = f ? ataque_do_item(i, ATAQUE(s)) : 0;
     if (!h || *h != 2) return;
-    if (!sorte) sorte = (uint32_t)(getpid() * 2654435761u) | 1;
-    sorte ^= sorte << 13, sorte ^= sorte >> 17, sorte ^= sorte << 5;
-    int g = golpe_sorteado((unsigned short *)(h + 0x2c), sorte % 100);
+    int g = golpe_sorteado((unsigned short *)(h + 0x2c), sorteia() % 100);
     if (diario) fprintf(diario, "%u %d arremessa %d\n", RELOGIO(s), EM(int, s + 0x48), g), fflush(diario);
     if (g == ATIRA || cega) return;
     ((short (*)(char *, short))anima)(a, g);

@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Notas velhas de pedidos prontos acertadas
+- Gesto de conjurar lido da ação em curso; magias limpas so da prova; prova do rastro por elemento; 41 notas velhas de pedidos prontos acertadas
+- Gestos de conjurar por família (mago, sacerdote, druida) e escola, so no desenho, com os oito originais em uso; conferência de 100% das magias e corpos; prova espera quando a TV sem fio esta ligada na maquina
 - Dez provas do 2290 gravam pela tranca
 - Arquivo de prova so entra na copia com ela trancada; pergaminho e três arremessos certos em partida nos dois corpos; plano dos gestos de conjurar
 - Proposta P336: Clarividência feita e provada em partida

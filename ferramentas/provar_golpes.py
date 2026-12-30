@@ -43,6 +43,10 @@ JOGADAS = [("sper04", "azagaia", 0), ("sper04", "azagaia", 1), ("sper04", "azaga
            ("hamm06", "martelo", 1), ("dagg05", "adaga", 1), ("dart01", "dardo", 1)]
 
 
+# P346: um arremesso de cada elemento e um comum, que nao pode ter rastro
+ELEMENTOS = [("uvrd2f", "dardo de fogo", None), ("uvrx1g", "machado de gelo", None), ("uvrl1e", "azagaia de raio", None), ("uvra1a", "adaga de acido", None), ("dobone", "osso, dano magico", None), ("ax1h04", "machado comum", None)]
+
+
 def so_jogada(d, golpe):
     """a arma so com o ataque de arremesso, com 100% no golpe pedido"""
     b = bytearray(so_um(d, golpe) if isinstance(golpe, int) else so_um(golpes_no_arremesso.certo(d) if golpe else d, golpe))
@@ -136,11 +140,14 @@ def main(argv=None):
     ap.add_argument("--corpo", type=lambda x: int(x, 0), help="numero do modelo (ANIMATE.IDS), ex.: 0x5611 = corpo antigo do BG1")
     ap.add_argument("--arco", action="store_true")
     ap.add_argument("--jogar", action="store_true", help="P347: cada arremesso com cada um dos tres golpes")
+    ap.add_argument("--elementos", action="store_true", help="P346: com --jogar, o rastro de cada elemento no ar")
     ap.add_argument("--so-item", help="com --jogar: so as linhas deste item")
     ap.add_argument("--lados", action="store_true", help="com --arco: o alvo em quatro lados do arqueiro, seis fotos em cada")
     ap.add_argument("--so-folha", action="store_true")
     a = ap.parse_args(argv)
     a.copia = a.copia.resolve()
+    if a.elementos:
+        JOGADAS[:] = ELEMENTOS
     if a.so_item:
         JOGADAS[:] = [x for x in JOGADAS if x[0] == a.so_item]
     if not a.so_folha:
@@ -174,6 +181,11 @@ def main(argv=None):
     if not ss:
         print("SEM PROVA: a partida nao acabou")
         return 2
+    if a.elementos:
+        r = [int(x.split()[2]) for f in a.destino.glob("gestos.log.*") for x in f.read_text().splitlines() if x.startswith("- rastro")]
+        print("cores vistas no diario:", sorted(set(r)), "(5 acido, 9 frio, 2 raio, 12 fogo, 6 magia; 0 = comum)")
+        if set(r) != {0, 2, 5, 6, 9, 12}:
+            return 2
     print("folha em", a.destino / "folha.png")
     return 0
 
