@@ -63,6 +63,8 @@ def aplicar(olhos, ajuste, efeitos):
             mais("sob o sol", -2)  # acerto e salvamento
         elif op == 272 and res == "SRSVSHD":
             mais("ladrão: no escuro do subterrâneo", 10)
+        elif op == 272 and res == "UVSVRM":
+            mais("resistência à magia por nível", 30)
         elif op not in CALADO:
             raise ValueError(f"efeito {op} ({p1}, {p2}, {res}) sem regra")
 

@@ -1,12 +1,12 @@
 """P304: quem domina quem, a leitura dos efeitos e o conserto com o WeiDU de verdade numa copia das magias do jogo."""
 import shutil
-import struct
-import subprocess
+import tempfile
 from pathlib import Path
 
 import pytest
 
 import juiz_racas as j
+import provar_racas_consertadas as pr
 
 COPIA = Path.home() / "Jogos/_prova-poderes"
 
@@ -37,40 +37,49 @@ def test_efeitos_e_limite_de_atributo():
 
 
 @pytest.mark.skipif(not shutil.which("weidu") or not (COPIA / "chitin.key").exists(), reason="precisa do WeiDU e do jogo")
-def test_o_conserto_deixa_zero_dominada_e_nao_soma_na_segunda_vez(tmp_path, monkeypatch):
-    t, reais = tmp_path, {p.name.lower(): p for p in (COPIA / "override").iterdir()}
-    for d in ("override", "lang/pt_BR", "m"):
-        (t / d).mkdir(parents=True)
-    (t / "chitin.key").write_bytes(b"KEY V1  " + struct.pack("<IIII", 0, 0, 24, 24))
-    (t / "lang/pt_BR/dialog.tlk").write_bytes(b"TLK V1  \0\0" + struct.pack("<II", 1, 18 + 26) + b"\0" * 26)
-    (t / "lang/en_US").symlink_to("pt_BR")
-    for n in ("uvs_leve", "sr_hlgho", "uvs_mlua", "uvs_mbos"):
-        shutil.copyfile(reais[n + ".spl"], t / f"override/{n}.spl")
-    shutil.copyfile(Path(j.__file__).with_name("racas_sem_dominada.tph"), t / "m/a.tph")
-    (t / "m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nBEGIN ~a~\nINCLUDE ~m/a.tph~\n")
-    (t / "WeiDU.log").touch()
-    voltas = []
-    for _ in range(2):
-        # --force-install desfaz a volta anterior; tirar o registro faz a segunda rodar por cima da primeira
-        (t / "WeiDU.log").write_text("")
-        r = subprocess.run(["weidu", "m.tp2", "--force-install", "0", "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view"], cwd=t, capture_output=True,
-                           text=True, stdin=subprocess.DEVNULL, timeout=60)
-        assert r.returncode == 0 and "ERROR" not in r.stdout, r.stdout[-2000:]
-        voltas.append({p.stem: p.read_bytes() for p in (t / "override").glob("*.spl")})
+def test_o_conserto_deixa_zero_dominada_e_nao_soma_na_segunda_vez(monkeypatch):
+    with tempfile.TemporaryDirectory(prefix="racas-", dir=Path.home() / ".cache") as t:  # o dialog.tlk e grande para o /tmp, que mora na memoria
+        voltas = pr.instalar(COPIA, t + "/j", 2)
     assert voltas[0] == voltas[1]
     import auditar_subracas as aud
-    ef = {n: [e[:4] for e in aud.efeitos(b)] for n, b in voltas[0].items()}
+    mudou = {n.removeprefix("override/") for n in voltas[0]}
+    assert mudou <= {"uvs_leve.spl", "sr_hlgho.spl", "uvs_mlua.spl", "uvs_mbos.spl", "sr_drow.spl", "sr_svirf.spl", "uvsvrm.spl", "uvsvrm.eff", "splprot.2da", pr.FALAS} | {f"uvsvr{n}.spl" for n in range(3, 9)}
+    magias = {n.removeprefix("override/").removesuffix(".spl"): b for n, b in voltas[0].items() if n.endswith(".spl")}
+    ef = {n: [e[:4] for e in aud.efeitos(b)] for n, b in magias.items()}
     assert ef["uvs_leve"][0] == (6, 1, 0, "") and ef["sr_hlgho"][0] == (49, 1, 0, "") and ef["uvs_mlua"][0] == (171, 0, 0, "UVDLUZ") and ef["uvs_mbos"][0] == (176, 1, 0, "")
     assert len(ef["sr_hlgho"]) == 5 and len(ef["uvs_leve"]) == len(ef["uvs_mlua"]) == 2
+    assert [e[1] for e in ef["sr_drow"] if e[0] == 104] == [80]
+    assert [e[1] for e in ef["sr_svirf"] if e[0] == 166] == [20] and ef["sr_svirf"].count((272, 6, 3, "UVSVRM")) == 1
+    assert ef["uvsvr3"] == [(321, 0, 0, "UVSVR3"), (166, 5, 0, "")]
+    assert [(op, n, r) for op, n, _, r in ef["uvsvrm"]] == [(326, n, f"UVSVR{n}") for n in range(3, 9) for _ in range(3)]
+    # as tres perguntas apontam para "nivel 1, 2 ou 3 maior que n"
+    tab = voltas[0].get("override/splprot.2da") or next(p for p in (COPIA / "override").iterdir() if p.name.lower() == "splprot.2da").read_bytes()
+    linhas = [x.split()[1:] for x in tab.decode("latin1").splitlines()[3:] if x.split()]
+    assert {tuple(linhas[p2]) for _, _, p2, _ in ef["uvsvrm"]} == {("34", "-1", "3"), ("68", "-1", "3"), ("69", "-1", "3")}
+    assert voltas[0]["override/uvsvrm.eff"][0x30:0x38] == b"UVSVRM\0\0"
+    novas = pr.falas(voltas[0][pr.FALAS], 301909, 301913, 301915, 306255, 306250, 306256, 301053, 301066, 301072, 301055, 301067, 301073)
+    assert "sem outras" not in novas[0] + novas[1] and novas[6:] == ["HALFLING CORAÇÃO-FORTE", *["Halfling Coração-Forte"] * 2, "HALFLING FANTASMA", *["Halfling Fantasma"] * 2]
+    for texto, trecho in zip(novas, ("+1 Carisma", "Luzes Dançantes 1/dia", "Passo mais rápido: +1", "+1 Sabedoria", "80% da experiência", "20% Resistência à Magia, mais 5% por nível acima do 3º, até 50%")):
+        assert texto.count(trecho) == 1, texto
     import medir_classes as mc
     Medidor = mc.Medidor
 
     def com_conserto(jogo):
         m = Medidor(jogo)
         ler = m.l.ler
-        m.l.ler = lambda n, tipo: voltas[0].get(n.lower()) if tipo == "spl" and n.lower() in voltas[0] else ler(n, tipo)
+        m.l.ler = lambda n, tipo: magias.get(n.lower()) if tipo == "spl" and n.lower() in magias else ler(n, tipo)
         return m
     monkeypatch.setattr(mc, "Medidor", com_conserto)
     racas = j.ler_jogo(COPIA)
     assert len(racas) == 31 and [x[:2] for x in j.julgar(racas) if x[3]] == []
     assert [x[:2] for x in j.julgar(racas, j.SO_LADRAO) if x[3]] == []
+
+
+def test_a_prova_em_partida_reprova_quem_nao_ganhou():
+    f = lambda **k: {"atributos": (9, 0, 9, 9, 9, 9, 9), "efeitos": {}} | k  # noqa: E731
+    assert pr.julgar("pes-leves", "Destreza: 12|Carisma: 8|", f()) == [] == pr.julgar("fantasma", "Sabedoria: 8|", f())
+    assert pr.julgar("pes-leves", "Carisma: 9|", f()) and pr.julgar("fantasma", "", f()) and pr.julgar("meio-elfo-do-bosque", "", f())
+    assert pr.julgar("meio-elfo-do-bosque", "", f(efeitos={(176, 1, "UVS_MBOS"): 1})) == []
+    assert pr.julgar("drow", "", f(efeitos={(104, 80, ""): 1})) == [] and pr.julgar("drow", "", f(efeitos={(104, 90, ""): 1}))
+    assert pr.julgar("gnomo-das-profundezas", "", f(efeitos={(166, 20, ""): 1}, passageiros={})) == []
+    assert pr.julgar("gnomo-das-profundezas", "", f(efeitos={(166, 20, ""): 1}, passageiros={(166, 5, "UVSVR3"): 1}))

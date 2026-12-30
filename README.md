@@ -16,8 +16,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 140 | 50,3% |
 | 🧪 Provado em cópia | 21 | 7,5% |
-| 🔨 Em andamento | 99 | 35,6% |
-| 📋 Na fila | 15 | 5,3% |
+| 🔨 Em andamento | 104 | 37,4% |
+| 📋 Na fila | 10 | 3,5% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 2 pedidos encerrados.
@@ -156,7 +156,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Corpos próprios** | O gnomo usa o corpo do anão; as raças novas têm modelos pobres | Em trabalho: gnomo distinto, modelos refeitos, versões femininas e lobisomens | em trabalho | P119 ✅ P134 ✅ P144 ✅ |
 | **Raças pelos livros** | Traços do livro que o jogo não aplicava | A escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto | 1350 | P191 🔨 |
 | **Um membro de equipe que não existe no jogo** | | Uma fada, por exemplo, com os poderes dela prontos para atribuir | na fila | P318 📋 |
-| **O mundo reage à raça** | Um drow ou um meio-orc é tratado como qualquer um | Comentários conforme a raça de quem fala, sem nunca tirar missão, registro ou informação | na fila | P301 📋 P305 📋 |
+| **O mundo reage à raça** | Um drow ou um meio-orc é tratado como qualquer um | Comentários conforme a raça de quem fala, sem nunca tirar missão, registro ou informação | na fila | P301 🔨 P305 🔨 |
 
 ## Classes, kits e progressão
 
@@ -205,7 +205,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Magias repetidas** | | Lista das que são iguais entre os jogos, para escolher a melhor versão | [documento](docs/MAGIAS-IGUAIS.md) | P152 🔨 P153 🔨 |
 | **Toda magia vale a pena** | Boa parte não compensa o espaço que ocupa | As fracas compensadas dentro das regras dos livros, sem criar uma obrigatória | 2290 | P336 🔨 |
 | **Adivinhação útil em combate** | | Revela mais e ajuda na luta | em trabalho | P337 🔨 |
-| **Nenhum poder sem feitiço completo** | Poderes de chefes e criaturas sem nome nem texto | Cada um com nome, ícone, regra e descrição, e utilizável por um personagem | 2230 | P315 📋 P316 🔨 P317 🔨 |
+| **Nenhum poder sem feitiço completo** | Poderes de chefes e criaturas sem nome nem texto | Cada um com nome, ícone, regra e descrição, e utilizável por um personagem | 2230 | P315 🔨 P316 🔨 P317 🔨 |
 | **A escola e o elemento à vista** | | Ao conjurar, o elemento da magia aparece misturado ao brilho da escola, no estilo do Icewind Dale; projéteis, explosões e auras refeitos | 2320 2340 | P343 🔨 P344 🔨 |
 | **Criaturas evocadas** | | Limite conferido nos livros; estudo dos companheiros que evocam uma criatura só deles | revisão | P270 ✅ P258 ✅ |
 
@@ -235,7 +235,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Armas com os números do livro** | | Dano, dano contra criaturas grandes, velocidade, tipo e mãos; espada bastarda também com as duas mãos | 2070 2100 2110 | P308 🔨 P311 🧪 |
 | **Martelo de duas mãos** | Não existe | O malho dos livros, comum e de +1 a +4, com boneco e ícone próprios | 2080 | P312 🔨 |
 | **Nenhuma arma obrigatória** | A espada longa e o arco levam os melhores itens | Itens mágicos equilibrados por tipo de arma; besta e funda à altura do arco | 2270 2280 2310 | P309 🔨 P321 🔨 P342 🔨 |
-| **Itens de uso e itens esquecidos** | | Poções, varinhas, pergaminhos e amuletos revistos, e todo item bem feito à venda | 2300 2020 | P338 📋 P339 🔨 |
+| **Itens de uso e itens esquecidos** | | Poções, varinhas, pergaminhos e amuletos revistos, e todo item bem feito à venda | 2300 2020 | P338 🔨 P339 🔨 |
 | **Item forte demais** | Alguns decidem o jogo sozinhos | Reformulado para caber no equilíbrio, e o que era só de teste fora do jogo | 2350 | P340 🔨 |
 
 ## Defeitos do jogo original corrigidos
@@ -307,7 +307,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Resistência dos monstros** | Quem usa arma perfurante sai perdendo | Resistência a corte, perfuração e contusão revista pelos livros | em trabalho | P310 🔨 |
 | **O arremesso sai da mão e volta** | Martelo e lança com a animação errada, e tudo lento no ar | A arma sai da mão, voa na velocidade dela e reaparece; de perto, golpeia como arma de mão | 1980 2330 2370 | P298 🔨 P345 🔨 |
 | **Rastro de elemento** | | Fogo, gelo, raio, ácido e magia no caminho do arremesso e do golpe | na fila | P346 🔨 |
-| **Mais movimentos** | Sempre os mesmos | Novas formas de arremessar e golpear, somadas às originais e sorteadas, e todas as animações revistas | em trabalho | P347 🔨 P351 📋 |
+| **Mais movimentos** | Sempre os mesmos | Novas formas de arremessar e golpear, somadas às originais e sorteadas, e todas as animações revistas | em trabalho | P347 🔨 P351 🔨 |
 | **Gestos próprios para cada magia** | O mesmo gesto para todas | Por tipo de magia, e diferentes para mago, sacerdote e druida | na fila | P348 🔨 P349 🔨 P350 🔨 |
 | **Cada ação com o seu gesto** | Várias ações sem movimento nenhum | Soprar, procurar e desarmar armadilhas, abrir fechaduras e furtar | na fila | P352 🔨 P353 🔨 P354 🔨 P355 🔨 |
 | **Mãos livres ao conjurar** | A arma continua na mão | Vai para as costas ou a cintura e volta depois; em paz, fica guardada no corpo | 2380 | P356 🔨 P125 🔨 |
@@ -486,7 +486,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 195 componentes, um a um |
 
-Em números: 775 programas em Python e 2980 testes automáticos.
+Em números: 783 programas em Python e 3011 testes automáticos.
 
 ## Como o trabalho é conferido
 

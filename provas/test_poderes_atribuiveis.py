@@ -71,11 +71,11 @@ def test_conserto_instala_duas_vezes_igual_e_so_mexe_na_barra(tmp_path):
     (t / "chitin.key").write_bytes(b"KEY V1  " + struct.pack("<IIII", 0, 0, 24, 24))
     (t / "lang/pt_BR/dialog.tlk").write_bytes(b"TLK V1  \0\0" + struct.pack("<II", 1, 18 + 26) + b"\0" * 26)
     (t / "lang/en_US").symlink_to("pt_BR")
-    antes = {"nato": spl(4, 1, 2, formas=3), "mago0": spl(1, 0, 2, b"tem"), "soicone": spl(1, 3, 2), "idwi899": spl(1, 6, 2, livro=b"")}
+    antes = {"nato": spl(4, 1, 2, formas=3), "mago0": spl(1, 0, 2, b"tem"), "soicone": spl(1, 3, 2), "idwi899": spl(1, 6, 2, livro=b""), "iwpr801": spl(2, 8, 2, b"SPPR801B", livro=b"SPPR801C")}
     for n, b in antes.items():
         (t / f"override/{n}.spl").write_bytes(b)
-    S = {"nato": dict(tipo=4, nivel=1, ic="spwi304c"), "mago0": dict(tipo=1, nivel=0, ic="x"), "soicone": dict(tipo=1, nivel=3, ic="spwi304c"), "idwi899": dict(tipo=1, nivel=6, ic=""), "naoha": dict(tipo=4, nivel=1, ic="x")}
-    (t / "m/a.tph").write_text(p.consertos({"S": S}, {"nato": {"BOTAO": "", "ICONE": ""}, "mago0": {"BOTAO": ""}, "soicone": {"ICONE": ""}, "idwi899": {"ICONE": ""}, "naoha": {"BOTAO": ""}}), encoding="utf-8")
+    S = {"nato": dict(tipo=4, nivel=1, ic="spwi304c"), "mago0": dict(tipo=1, nivel=0, ic="x"), "soicone": dict(tipo=1, nivel=3, ic="spwi304c"), "idwi899": dict(tipo=1, nivel=6, ic=""), "iwpr801": dict(tipo=2, nivel=8, ic="sppr801c"), "naoha": dict(tipo=4, nivel=1, ic="x")}
+    (t / "m/a.tph").write_text(p.consertos({"S": S}, {"nato": {"BOTAO": "", "ICONE": ""}, "mago0": {"BOTAO": ""}, "soicone": {"ICONE": ""}, "idwi899": {"ICONE": ""}, "iwpr801": {"BOTAO": "", "ICONE": ""}, "naoha": {"BOTAO": ""}}), encoding="utf-8")
     (t / "m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nBEGIN ~a~\nINCLUDE ~m/a.tph~\n")
     (t / "WeiDU.log").touch()
     voltas = []
@@ -85,7 +85,7 @@ def test_conserto_instala_duas_vezes_igual_e_so_mexe_na_barra(tmp_path):
         voltas.append({n: (t / f"override/{n}.spl").read_bytes() for n in antes})
     assert voltas[0] == voltas[1]
     v = {n: [(a, i, z) for _, a, i, z in p.formas(b)] for n, b in voltas[0].items()}
-    assert v == {"nato": [(4, "spwi304c", 1)] * 3, "mago0": [(4, "tem", 1)], "soicone": [(2, "spwi304c", 1)], "idwi899": [(2, "spwi819c", 1)]}
+    assert v == {"nato": [(4, "spwi304c", 1)] * 3, "mago0": [(4, "tem", 1)], "soicone": [(2, "spwi304c", 1)], "idwi899": [(2, "spwi819c", 1)], "iwpr801": [(4, "uvmp801c", 1)]}
     for n in ("nato", "mago0", "soicone"):  # fora a posicao e o icone do botao, nem um byte
         a, b = bytearray(antes[n]), bytearray(voltas[0][n])
         for o, *_ in p.formas(antes[n]):
@@ -118,5 +118,7 @@ def test_os_poderes_de_verdade_ficam_todos_com_botao_e_icone(tmp_path):
     assert r.returncode == 0 and "ERROR" not in r.stdout, r.stdout[-2000:]
     ler = J["l"].ler
     J["l"] = SimpleNamespace(ler=lambda n, e: (t / f"override/{n}.spl").read_bytes() if e == "spl" and n in alvo else ler(n, e))
-    sobra = {n: z for n in alvo if (z := {k: v for k, v in p.julgar(J, n, set()).items() if k in ("BOTAO", "ICONE")})}
+    bams = set(J["bams"])  # com a lista das figuras: com o conjunto vazio, icone que nao existe passava por bom (30/12)
+    assert bams
+    sobra = {n: z for n in alvo if (z := {k: v for k, v in p.julgar(J, n, bams).items() if k in ("BOTAO", "ICONE")})}
     assert sobra == {}

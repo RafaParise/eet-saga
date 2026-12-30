@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Pedidos: P301, P305, P315, P338 e P351 em andamento, com o que falta
 - Pedidos: mais doze estados acertados com o que ja existe e o que falta
 - Leva 13 montando
 - Pedidos: estados acertados com o que ja foi provado em copia (P182, P183, P295 a P297, P352 a P355)

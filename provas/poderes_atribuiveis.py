@@ -27,7 +27,9 @@ import poderes_textos as pt
 MOTIVOS = Path(__file__).with_name("poderes-atribuiveis-motivos.json")
 ORDEM = ("BOTAO", "ALVO", "ICONE", "CONTRA", "DONO", "VAZIO")
 SO_DIZ = ("NIVEL",)
-ICONES = {"idwi899": "spwi819c"}  # sem icone nem no livro: o do irmao de mesmo nome
+# sem icone nenhum, ou com uma figura que nao veio do Icewind Dale (visto em jogo, 30/12: buraco preto na barra). A do irmao de mesmo nome; Golpe Arterial e Cortar Tendao nao tem irmao: a de causar ferimentos
+ICONES = {"idwi899": "spwi819c", "iwin231": "spcl423c", "iwin277": "sppr510c", "iwin278": "sppr414c", "iwin967": "uvmw122c", "iwwi122": "uvmw122c", "iwpr117": "uvmp117c", "iwpr219": "spwi801c", "iwpr222": "uvmp222c",
+          "iwpr801": "uvmp801c", "iwwi227": "uvmw227c", "iwwi422": "spwi429c"}
 DO_LIVRO = {1: 9, 2: 7}
 CLICA = {1, 3, 4, 5, 7}
 PEDE_ALGUEM = {102: "lado", 104: "raca", 105: "classe", 106: "especifico", 107: "sexo"}
@@ -94,6 +96,7 @@ def medir(jogo):
         bams = set(J["l"].nomes("bam"))
     except KeyError:
         bams = set()
+    J["bams"] = bams
     poderes = [n for n in sorted(J["S"]) if J["S"][n]["nome"] and len(J["S"][n]["desc"]) >= 40 and pt.classificar(J, n)[0] == "poder"]
     return J, poderes, {n: z for n in poderes if (z := julgar(J, n, bams))}, bool(bams)
 
@@ -102,7 +105,7 @@ def consertos(J, ruins):
     """o .tph: a posicao na barra e o icone do botao que falta e existe no livro; sao campos de barra e nao mudam nada para a criatura"""
     lista = [f"  ~{n} {certas(J['S'][n]['tipo'], J['S'][n]['nivel'])[0] if 'BOTAO' in z else 0}~" for n, z in ruins.items() if "BOTAO" in z or "ICONE" in z and (J["S"][n]["ic"] or n in ICONES)]
     return """// poderes_atribuiveis.tph - P317: poder que so o roteiro conseguia lancar passa a ter botao e icone para a pessoa que o ganhar. GERADO por poderes_atribuiveis.py; nao editar a mao
-// Fonte: IESDP, spl_v1, Extended Header 0x02 (posicao na barra) e 0x04 (icone). O roteiro nao olha estes campos: para a criatura, nada muda. "nome 0" = so falta o icone
+// Fonte: IESDP, spl_v1, Extended Header 0x02 (posicao na barra) e 0x04 (icone). O roteiro nao olha estes campos: para a criatura, nada muda. "nome 0" = so falta o icone. Os que tem nome escrito la embaixo citavam figura que nao existe no jogo
 ACTION_FOR_EACH uv_l IN
 """ + "\n".join(lista) + """
 BEGIN
@@ -113,10 +116,11 @@ BEGIN
       READ_LONG 0x64 uv_o
       READ_SHORT 0x68 uv_q
       READ_ASCII 0x3a uv_i
-""" + "".join(f"      PATCH_IF ~%uv_i%~ STRING_EQUAL ~~ AND ~%uv_n%~ STRING_EQUAL_CASE ~{n}~ BEGIN SPRINT uv_i ~{i}~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 END\n" for n, i in ICONES.items()) + """      FOR (uv_k = 0; uv_k < uv_q; ++uv_k) BEGIN
+      SET uv_t = 0
+""" + "".join(f"      PATCH_IF ~%uv_n%~ STRING_EQUAL_CASE ~{n}~ BEGIN SPRINT uv_i ~{i}~ WRITE_ASCIIE 0x3a ~%uv_i%~ #8 SET uv_t = 1 END\n" for n, i in ICONES.items()) + """      FOR (uv_k = 0; uv_k < uv_q; ++uv_k) BEGIN
         PATCH_IF uv_p > 0 BEGIN WRITE_SHORT (uv_o + 40 * uv_k + 2) uv_p END
         READ_BYTE (uv_o + 40 * uv_k + 4) uv_c
-        PATCH_IF uv_c = 0 AND NOT ~%uv_i%~ STRING_EQUAL ~~ BEGIN WRITE_ASCIIE (uv_o + 40 * uv_k + 4) ~%uv_i%~ #8 END
+        PATCH_IF (uv_c = 0 OR uv_t) AND NOT ~%uv_i%~ STRING_EQUAL ~~ BEGIN WRITE_ASCIIE (uv_o + 40 * uv_k + 4) ~%uv_i%~ #8 END
       END
     BUT_ONLY
   END
