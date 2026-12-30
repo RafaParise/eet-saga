@@ -96,7 +96,7 @@ def rodar(copia, nomes):
             print(f"{n}: disco abaixo de {LIVRE_MINIMO // 10**9} GB; parei antes dela, nunca no meio", flush=True)
             break
         cmd = [sys.executable, str(AQUI / programa), str(copia)]
-        cmd = [VAGA, *cmd, str(pasta / n), *args] if minutos else [*cmd, *args]
+        cmd = ["bash", VAGA, *cmd, str(pasta / n), *args] if minutos else [*cmd, *args]
         with open(pasta / f"{n}.txt", "w", encoding="utf-8") as txt:
             try:
                 # 50 min é o que a fila espera por uma vaga; o resto é a partida com folga

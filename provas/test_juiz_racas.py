@@ -28,6 +28,9 @@ def test_efeitos_e_limite_de_atributo():
     o, aj = {}, [0] * 6
     j.aplicar(o, aj, [(44, 1, 0, "", 0), (219, 5, 3, "", 4), (0, 5, 16, "", 0), (171, 0, 0, "P", 0), (171, 0, 0, "P", 0), (104, 90, 2, "", 0)])
     assert aj[0] == 1 and o == {"CA contra gigantes": 2, "CA natural": 5, "poder P": 2, "experiência": 90}
+    t = {}
+    j.aplicar(t, [0] * 6, [(278, -1, 0, "", 0), (0, -1, 0, "", 0), (0, 7, 16, "", 0)])  # raca grande: o tamanho pesa contra, a armadura natural segue a parte
+    assert t == {"acerto pelo tamanho": -1, "armadura pelo tamanho": -1, "CA natural": 3} and j.vence({}, {"acerto pelo tamanho": -1}) == ["acerto pelo tamanho"]
     with pytest.raises(ValueError):
         j.aplicar({}, aj, [(999, 0, 0, "", 0)])
     j.notas(o, [3] * 6, [18] * 6, aj, False)

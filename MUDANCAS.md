@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Roteiros .sh: o git passa a guardar a permissao de execucao que eles ja tem no disco
+- Vaga.sh: volta a permissao de execucao (o git a guardava sem ela, e a juncao do a7c40dc a tirou do disco)
+- Vaga.sh: com menos de 500 MB livres na troca, no máximo 2 partidas ou instalacoes; teste com memória de mentira
 - Quedas da _prova-poderes fechadas, P317 provado em copia
 - P339: nota do pedido com os números certos
 - Duas quedas fechadas

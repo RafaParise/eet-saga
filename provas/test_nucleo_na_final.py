@@ -14,7 +14,8 @@ def mesa(tmp_path, monkeypatch):
     (copia / "override/UVBAU1.STO").write_text("bau")
     vaga = tmp_path / "vaga.sh"
     vaga.write_text(f'#!/bin/bash\necho "$@" >> {tmp_path}/chamadas\n[ -f {tmp_path}/suja ] && echo x > {copia}/override/novo.itm\nexit $(cat {tmp_path}/saida.txt)\n')
-    vaga.chmod(0o755)
+    # sem permissao de execucao de proposito: em 30/12 a junção de um ramo a tirou e a serie caiu
+    vaga.chmod(0o644)
     (tmp_path / "saida.txt").write_text("0")
     monkeypatch.setattr(n, "VAGA", str(vaga))
     monkeypatch.setattr(n, "SAIDAS", tmp_path / "saidas")

@@ -42,6 +42,10 @@ def aplicar(olhos, ajuste, efeitos):
             mais(f"resistência a {ELEMENTO[op]}", p1)
         elif op in SOMA:
             mais(SOMA[op], p1 or 1)
+        elif op == 278:
+            mais("acerto pelo tamanho", p1)
+        elif op == 0 and p2 == 0:  # soma; o 16 e a armadura natural
+            mais("armadura pelo tamanho", p1)
         elif op == 0:
             mais("CA contra projéteis" if p2 == 2 else "CA natural", p1 if p2 == 2 else 10 - p1)
         elif op == 126 and p2 == 5:
