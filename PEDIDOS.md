@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 141 |
 | Provado em cópia | 25 |
-| Em andamento | 106 |
-| Na fila | 8 |
-| Aguarda decisão | 3 |
+| Em andamento | 115 |
+| Na fila | 7 |
+| Aguarda decisão | 5 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
-| **Total** | **363** |
+| **Total** | **373** |
 
 ## ✅ Concluído (141)
 
@@ -189,7 +189,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P328 | Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras | Na versão final: Mover-se em Silêncio alto e baixo, com o mesmo Esconder-se, dão resultados diferentes e medidos em partida (o que cada um faz, pelo livro com página ou link); vale para toda classe que tem a perícia (ladrão, patrulheiro, monge e kits); texto da perícia igual ao efeito |
 | P329 | Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais | Na versão final: docs com toda classe e kit que acha armadilha (tirados do jogo por programa), como cada um acha e o que consegue fazer com ela, pelo livro com página ou link; diferença medida em partida com a mesma armadilha para ladrão, xamã e monge; texto igual ao efeito; sem quebrar o P275 (quem acha também tenta desarmar) |
 
-## 🔨 Em andamento (106)
+## 🔨 Em andamento (115)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -299,8 +299,17 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P355 | Movimento próprio para roubar, de pessoas e de animais | Na versão final: em partida, sequência de fotos de Punga contra uma pessoa e contra um animal (o ladrão se abaixa no animal), com sucesso e com falha; chance pela perícia igual à de antes; docs com quais animais têm o que roubar e a fonte |
 | P356 | Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta | Na versão final: em partida, sequência de fotos com arma de uma mão, de duas mãos, arco, duas armas e escudo: a arma sai da mão, aparece guardada, o feitiço sai e ela volta; varinha usada fica na mão; ataque, defesa e tempo de conjuração iguais aos de antes; interrompido, morto ou carregado no meio, a arma volta; depende do P125 |
 | P357 | Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros | Na versão final: em partida, foto da mesma magia lançada da memória (sem pergaminho) e do pergaminho (com ele), por mago, sacerdote e ladrão; 100% dos pergaminhos por programa; o pergaminho some ao fim, como no livro, com a página em docs; tempo e efeito iguais aos de antes |
+| P360 | Biografias da equipe do Rafael reescritas como um profissional de literatura e de português, sem perder nenhuma informação ou fato da biografia atual | Na versão final, as 6 biografias novas aparecem na ficha de cada um; lista de fatos da antiga, um a um, com o trecho da nova onde está (100%); revisão de português sem erro; cabe no campo de biografia do jogo |
+| P361 | Fatos das biografias corrigidos pelo oficial de D&D e Forgotten Realms (raça, classe, idade, deuses, lugares, datas) | Docs com cada afirmação de mundo das 6 biografias, a fonte (livro, manual ou jogo e página/endereço) e o que mudou; nenhuma sem fonte; bate com a ficha do personagem |
+| P362 | Nomes, sobrenomes e nomenclaturas das biografias melhorados com nomes que existem ou cabem nos Reinos Esquecidos, onde o de hoje puder melhorar | Docs com cada nome: o de hoje, o proposto, a regra de nome da raça/região com fonte e o motivo de ficar ou mudar; o nome trocado é o mesmo na ficha, na biografia, nas cenas e nos arquivos da equipe |
+| P363 | Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele) | Cada biografia tem pelo menos uma ligação com lugar, povo, fé ou evento dos Reinos, com fonte, sem contradizer a história original dos jogos nem a das outras cinco |
+| P364 | Biografias: todo mundo que compõe as histórias tem nome (pais, mestres, amigos, inimigos), com referências e sub-raças do mundo | Lista de cada pessoa citada nas 6 biografias com nome, povo ou sub-raça e a fonte do nome; nenhuma pessoa sem nome, salvo a que o mistério da história exige, com o motivo |
+| P365 | Biografias: um motivo que faça sentido para os seis se encontrarem nos Fossos Negros (a ligação da Astrid com Baeloth ele aprovou: fica) | O motivo aparece nas 6 biografias sem se contradizer, apoiado no que o jogo diz dos Fossos, de Baeloth e do gênio Najim |
+| P366 | Biografias: quem captura cada um dos seis é o Baeloth em pessoa; o djinni só onde o lugar é muito difícil de acessar, como a Fortaleza da Vela; as seis revistas e coerentes com a história e o contexto | Nas 5 biografias fora da Fortaleza da Vela é Baeloth quem captura e Najim não aparece; na do Rafael é Najim, por ordem dele, com o motivo; cada captura diz por que Baeloth quis aquela pessoa; conferido por ferramentas/biografias.py |
+| P367 | Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele | Cada uma das 6 tem uma cena de contato com o deus patrono, com a manifestação que a fonte descreve, e o motivo dos atributos altos; lista do que não fazia sentido e como ficou, em docs/BIOGRAFIAS.md; ferramentas/biografias.py em 0 |
+| P370 | Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha) | Cada um dos 6 com o seu poder ligado a um trecho da biografia, com fonte e conta (lei do equilíbrio, P341), provado em jogo; nenhum outro personagem o recebe |
 
-## 📋 Na fila (8)
+## 📋 Na fila (7)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -308,18 +317,19 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P91 | Recrutáveis e equipe criada na saga toda, sem exceção | Na versão final: um recrutável e um criado levados por todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2), provas de passagem e viagem em 0 |
 | P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |
-| P360 | Biografias da equipe do Rafael reescritas como um profissional de literatura e de português, sem perder nenhuma informação ou fato da biografia atual | Na versão final, as 6 biografias novas aparecem na ficha de cada um; lista de fatos da antiga, um a um, com o trecho da nova onde está (100%); revisão de português sem erro; cabe no campo de biografia do jogo |
-| P361 | Fatos das biografias corrigidos pelo oficial de D&D e Forgotten Realms (raça, classe, idade, deuses, lugares, datas) | Docs com cada afirmação de mundo das 6 biografias, a fonte (livro, manual ou jogo e página/endereço) e o que mudou; nenhuma sem fonte; bate com a ficha do personagem |
-| P362 | Nomes, sobrenomes e nomenclaturas das biografias melhorados com nomes que existem ou cabem nos Reinos Esquecidos, onde o de hoje puder melhorar | Docs com cada nome: o de hoje, o proposto, a regra de nome da raça/região com fonte e o motivo de ficar ou mudar; o nome trocado é o mesmo na ficha, na biografia, nas cenas e nos arquivos da equipe |
-| P363 | Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele) | Cada biografia tem pelo menos uma ligação com lugar, povo, fé ou evento dos Reinos, com fonte, sem contradizer a história original dos jogos nem a das outras cinco |
+| P369 | Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário | Foto de cada um dos 6 em jogo e no inventário com os olhos acesos na cor da biografia; só os personagens dele têm |
+| P372 | Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um | Para cada um dos 6: lista do que o retrato mostra (roupa, cabelo, pele, enfeites, olhos) e foto do corpo em jogo e do inventário com cada item da lista, ou o limite do motor escrito e dito a ele |
+| P373 | Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate | Foto de cada tela com os 6: rosto inteiro, centrado e nítido em cada tamanho, sem corte nem distorção; programa confere medida e arquivo dos três tamanhos |
 
-## 💬 Aguarda decisão (3)
+## 💬 Aguarda decisão (5)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
+| P368 | Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto | Tabela com cada característica da ficha, do retrato e do texto e o trecho da biografia que a desenvolve, para os 6; ele leu e aprovou |
+| P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
 
 ## 💡 Guardado para a versão 2 (77)
 

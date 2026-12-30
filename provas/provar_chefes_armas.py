@@ -39,7 +39,10 @@ PREPARO = ((1, "SPPR101"), (1, "SPPR108"), (2, "SPPR203"), (3, "SPPR316"), (4, "
 ANTES = ("POTN14", "POTN09")  # Velocidade e Heroismo
 # quem cai primeiro: o Sarevok so perde a imunidade sem os quatro
 # O Tazok antes: foi ele quem matou o protagonista aos 54 s (100 dos 146 de dano), e a equipe o deixava por ultimo
-PRIMEIRO = {"sarevok": ("diarmi", "Tazok", "SEMAJ", "GALDOR")}
+# E ele logo depois dos quatro: numa luta quase ganha (30/12, 18h55) a equipe deu 168 de dano no esqueleto que o Diarmid levanta e 114 nele
+PRIMEIRO = {"sarevok": ("diarmi", "Tazok", "SEMAJ", "GALDOR", "Sarevok")}
+BEBE_COM = {"sarevok": 70}  # % de vida em que bebe a cura: ele tira uns 40 por rodada de quem tem 64
+
 # o que mais um jogador teria ali, igual para toda arma (contado nas areas e lojas do BG1 em 30/12): forca de gigante do gelo (4 a venda, 7 em baus) e do fogo (4 e 5),
 # uma antes e outra quando o pergaminho do Diarmid dissipa a primeira; escudos +1 (5 a venda), elmo de Balduran e cinto contra corte no protagonista, luvas de pericia.
 # Sem segundo anel nem capa de protecao: pela regra nao somam com o anel que ja levam
@@ -131,7 +134,7 @@ END
 """
 
 
-def bebe(antes=ANTES):
+def bebe(antes=ANTES, cura=50):
     """uma pocao por rodada, ate sair da bolsa: marcada antes de beber, a segunda se perdia (30/12: o Heroismo sobrou nos seis)"""
     v = [f"""IF
   !See(NearestEnemyOf(Myself))
@@ -144,7 +147,7 @@ THEN
 END
 """ for p in antes]
     v += [f"""IF
-  HPPercentLT(Myself,50)
+  HPPercentLT(Myself,{cura})
   HasItem("{p}",Myself)
   !GlobalTimerNotExpired("UVBEBE","LOCALS")
 THEN
@@ -201,7 +204,7 @@ def alcanca_a_pe(bmp, de):
     return vistos
 
 
-def roteiro(primeiro=(), fim=(), forca=(), veloz=0):
+def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50):
     """quem bate. Quem esta sob Protecao contra Armas Magicas espera a vez (30/12: 11 golpes perdidos no Semaj numa luta so)"""
     livre = lambda q: f"  !CheckSpellState({q},PROTECTION_FROM_MAGICAL_WEAPONS)\n" if q[0] == '"' else ""  # noqa: E731
     ataca = "".join(f"""IF
@@ -211,7 +214,7 @@ def roteiro(primeiro=(), fim=(), forca=(), veloz=0):
     AttackReevaluate({q},30)
 END
 """ for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
-    return acabou(fim) + bebe_forca(forca) + (bebe_veloz() + bebe(ANTES[1:]) if veloz else bebe()) + ataca + volta(*MEIO)
+    return acabou(fim) + bebe_forca(forca) + (bebe_veloz() + bebe(ANTES[1:], cura) if veloz else bebe(cura=cura)) + ataca + volta(*MEIO)
 
 
 def roteiro_clerigo(curas):
@@ -451,7 +454,7 @@ def main(argv=None):
             i, nc = list(CHEFES).index(c), nivel_de(niveis, CLERIGO, xp)
             curas, preparo = com_esqueletos(curas_de(vagas_c, nc), preparo_de(vagas_c, nc), ESQUELETOS.get(c, 0))
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ()), FIM.get(c, ()), FORCA.get(c, ()), VELOZ.get(c, 0)))
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ()), FIM.get(c, ()), FORCA.get(c, ()), VELOZ.get(c, 0), BEBE_COM.get(c, 50)))
                 postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             veste = EQUIPE.get(c, ({},) * (len(GENTE) + 1))

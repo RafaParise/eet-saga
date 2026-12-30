@@ -143,3 +143,9 @@ def test_arma_de_cargas_nao_conta():
     assert p.dano(d) > 0
     struct.pack_into("<H", d, 0x72 + 0x22, 25)
     assert p.dano(d) == 0
+
+
+def test_luta_fora_da_dificuldade_maxima_nao_e_prova():
+    v = "UVREF VENCEU em 10 s\n"
+    assert p.ler_luta("UVREF dificuldade 5\n" + v) == "venceu" and p.ler_luta("UVREF dificuldade 2\n" + v) is None and p.ler_luta(v) is None
+    assert p.DIFICULDADE == ("Game Options/Difficulty Level=5",)

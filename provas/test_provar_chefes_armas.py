@@ -231,3 +231,10 @@ def test_esqueletos_tomam_o_lugar_das_curas_e_nunca_passam_das_vagas():
 def test_quem_esta_protegido_de_arma_magica_espera_e_o_resto_segue():
     r = p.roteiro(("SEMAJ", "GALDOR"))
     assert '!CheckSpellState("SEMAJ",PROTECTION_FROM_MAGICAL_WEAPONS)' in r and "CheckSpellState(NearestEnemyOf" not in r
+
+
+def test_o_sarevok_e_o_alvo_depois_dos_quatro_e_a_cura_vem_cedo():
+    r = p.roteiro(p.PRIMEIRO["sarevok"], veloz=2, cura=p.BEBE_COM["sarevok"])
+    ordem = [r.index(f'AttackReevaluate({q}') for q in ('"GALDOR"', '"Sarevok"', "NearestEnemyOf(Myself)")]
+    assert ordem == sorted(ordem) and "HPPercentLT(Myself,70)" in r and "HPPercentLT(Myself,50)" not in r
+    assert "HPPercentLT(Myself,50)" in p.roteiro()

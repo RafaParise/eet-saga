@@ -6,6 +6,7 @@ Duas etapas:
   lutas   a pessoa veste so o que se alcanca ate aquele jogo (armas_de_mao.alcance), memoriza magias da lista MAGIAS que a classe pode aprender, bebe, se prepara, luta.
           O guerreiro puro e o CONTROLE: a luta que ele tambem perde nao diz nada contra a classe
 Experiencia: quem viaja sozinho recebe a da equipe inteira, ate o teto de cada jogo.
+Dificuldade: Insano (5), a maior da tela de opcoes; o Legado de Bhaal, que se escolhe ao comecar o jogo, NAO foi medido.
 Piloto: gasta o que a ficha TEM (HaveSpellRES), primeiro o que protege, antes da luta; ataca com a arma; o BDDEFAI do proprio jogo cobre o resto. Um jogador de verdade faz melhor: vencer prova que da; perder pede olhar a luta.
 NAO VE: armadilha, fuga, descanso no meio, luta em que o lugar ajuda.
 Uso: python3 provar_sozinho.py COPIA DESTINO [--classes MONK,THIEF] [--lutas bg1-comeco] [--vezes 1] [--juntos 2] [--so-fichas | --so-comparar | --listar]      fichas ~6 min uma vez; luta ate ~6 min, duas por vez
@@ -29,10 +30,11 @@ DA_CLASSE = {"MONK": "monge", "THIEF": "ladrao", "BEASTMASTER": "patrulheiro", "
 # forca, forca extra, inteligencia, sabedoria, destreza, constituicao, carisma
 ATRIBUTOS = {"MONK": (18, 0, 10, 18, 18, 16, 10), "THIEF": (18, 0, 16, 10, 18, 16, 10), "BEASTMASTER": (18, 75, 10, 16, 18, 18, 17), "DIVINER": (10, 0, 18, 16, 18, 16, 10), "FIGHTER": (18, 75, 10, 10, 18, 18, 10)}
 SARE = pca.CHEFES["sarevok"]
+# quem luta = o chefe e quem a area de verdade poe ao lado dele (ate 600 passos, ate quatro; lido nas .are em 30/12). O Mulahey grita por ajuda, e a area nao tem ninguem perto; a Ashatiel e duelo no proprio jogo
 # luta: (jogo do arsenal, experiencia de quem vem sozinho, quem luta, {globais}, quem tem de morrer)
 LUTAS = {
     "bg1-comeco": ("BG1", 20000, ("mulahe",), {}, "Mulahey"),
-    "bg1-meio": ("BG1", 90000, ("davaeo",), {}, "Davaeorn"),
+    "bg1-meio": ("BG1", 90000, ("davaeo", "dw#davho", "dw#davho"), {}, "Davaeorn"),
     "bg1-fim": ("BG1", 161000, SARE[3], SARE[4], "Sarevok"),
     "sod-comeco": ("Dragonspear", 161000, ("bdkorlas",), {}, "BDKORLAS"),
     "sod-meio": ("Dragonspear", 300000, ("bdashati",), {}, "BDASHATI"),
@@ -44,16 +46,17 @@ LUTAS = {
     "tob-meio": ("Trono de Bhaal", 5000000, ("yaga01",), {}, "yaga01"),
     "tob-fim": ("Trono de Bhaal", 8000000, ("balth",), {}, "balth"),
     "iwd1-comeco": ("Icewind Dale 1", 300000, ("tanarri",), {}, "Yxunomei"),
-    "iwd1-meio": ("Icewind Dale 1", 500000, ("malavon",), {}, None),
+    "iwd1-meio": ("Icewind Dale 1", 500000, ("malavon", "umberhlk", "umberhlk", "umberhlk"), {}, None),
     "iwd1-fim": ("Icewind Dale 1", 1000000, ("belhif",), {}, None),
-    "iwd2-comeco": ("Icewind Dale 2", 2950000, ("20orcchf",), {}, None),
-    "iwd2-meio": ("Icewind Dale 2", 2950000, ("41sheri",), {}, None),
+    "iwd2-comeco": ("Icewind Dale 2", 2950000, ("20orcchf", "20orcach", "20orcach", "20orcwar", "20orcshm"), {}, None),
+    "iwd2-meio": ("Icewind Dale 2", 2950000, ("41sheri", "41priesf", "41priesf", "41barwar", "41barwar"), {}, None),
     "iwd2-fim": ("Icewind Dale 2", 2950000, ("63isarn2", "63madan2"), {"SH_Teleported_To_6303": 2}, None),
 }
 VENCE = {"bg2-fim": "DEFEATEDJON", "iwd1-fim": "IWDEET_IWD1_COMPLETE", "iwd2-fim": "UVFIM"}  # quem cai de outro jeito que nao a morte
 XPS = tuple(sorted({v[1] for v in LUTAS.values()}))
 GUARDA = 4  # o jogo so fica com as quatro ultimas gravacoes rapidas (30/12: dez degraus numa partida so deixaram quatro saves)
-DIFICULDADE = ("Difficulty Level=5",)
+DIFICULDADE = ("Game Options/Difficulty Level=5",)  # Insano. Sem a secao ela caia em Program Options, que o jogo nao le: as quatro primeiras lutas (30/12, 18h51) foram no nivel 2 e nao contam
+DIZ_DIFICULDADE = "uvLog('dificuldade ' .. tostring(Infinity_GetINIValue('Game Options','Difficulty Level',0))) "
 # por circulo, na ordem de uso: primeiro as que protegem. Fora: Cadeia de Contingencia (abre janela) e Projetar Imagem (tira o comando da pessoa). O jogo diz quais a classe aprende; a que nao existe ou e de escola proibida sai da lista
 MAGIAS = {1: ("SPWI114", "SPWI112"), 2: ("SPWI212", "SPWI201"), 3: ("SPWI305", "SPWI304", "SPWI313"), 4: ("SPWI408", "SPWI405", "SPWI412"), 5: ("SPWI522", "SPWI503", "SPWI513"),
           6: ("SPWI611", "SPWI615", "SPWI608"), 7: ("SPWI714", "SPWI712"), 8: ("SPWI812", "SPWI803"), 9: ("SPWI909", "SPWI912")}
@@ -270,6 +273,11 @@ def inimigo(l, nome, interno):
     return bytes(b)
 
 
+def ler_luta(log):
+    """como a pca.ler, e so vale se o proprio jogo disse que esta na dificuldade pedida"""
+    return pca.ler(log) if re.search(r"UVREF dificuldade 5\b", log) else None
+
+
 def julgar(tudo, classes, controle=CONTROLE):
     """tudo[(classe, luta)] = ['venceu' | 'perdeu' | None]. (saida, [linha]): so conta contra a classe a luta que o controle venceu"""
     s, linhas = 0, []
@@ -386,7 +394,7 @@ def main(argv=None):
             tem = ao_alcance(l, alc, jogo, x.split("-")[1])
             alvo = next(iter(fere.inimigos(l, [quem[0]], {}).values()), {"imune": (), "res": {}})
             for j, n in enumerate(quem):
-                postos[f"uvso{i:02d}{j}.cre"] = inimigo(l, n, None if morre or x in VENCE else f"UVALVO{i}")
+                postos[f"uvso{i:02d}{j}.cre"] = inimigo(l, n, None if morre or x in VENCE else f"UVALVO{i}" if j == 0 else f"UVGUARDA{j}")
             if fora := [z for z in pca.lugares_dos_chefes(len(quem)) if (z[0] // 16, z[1] // 12) not in chao]:
                 sys.exit(f"nao se alcanca {fora}: lugar ruim na prova")
             vence = VENCE.get(x) or f"SPRITE_IS_DEAD{morre or f'UVALVO{i}'}"
@@ -415,7 +423,8 @@ def main(argv=None):
                 prepara = min(96, RODADA * (sum(1 if z == "eu" else todas.count(q) for q, z in magias if z in ("eu", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):
                     nome = pasta(c, x, k)
-                    cenas[nome], bases[nome] = pca.fases(d.E, [f"uvso{i:02d}{j}" for j in range(len(quem))], globais, (vence,), (), 2 + max(0, prepara - 16) // RODADA + 1), a.destino / f"base-{nome}"
+                    fs, bases[nome] = pca.fases(d.E, [f"uvso{i:02d}{j}" for j in range(len(quem))], globais, (vence,), (), 2 + max(0, prepara - 16) // RODADA + 1), a.destino / f"base-{nome}"
+                    cenas[nome] = [(fs[0][0], DIZ_DIFICULDADE + fs[0][1]), *fs[1:]]
                     t.por_base(d, bases[nome])
                     gam = d.v.gam_de(bases[nome])
                     g = bytearray(d.v.montar(gam.read_bytes(), []))
@@ -423,14 +432,14 @@ def main(argv=None):
                     gam.write_bytes(bytes(g) + bytes(f))
         if a.listar:
             return 0
-        passos = "log:UVREF.salvo0[.] saves:s0,0 " * 1 + "log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (pca.TETO // 45 + 3) + "foto:fim log:UVREF.fim saves:s1,0"
+        passos = "log:UVREF.salvo0[.] " * 4 + "saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (pca.TETO // 45 + 3) + "foto:fim log:UVREF.fim saves:s1,0"
         for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=a.juntos, extra=pca.LUA, ini=DIFICULDADE,
                                      ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=pca.TETO + 420, postos={a.copia / "override" / n: b for n, b in postos.items()}).items():
             print(*(f"   {nome}: {y}" for y in ditas if y.startswith(("ERRO", "nao", "VENCEU", "TEMPO", "DERROTA"))), sep="\n", flush=True)
     tudo = {}
     for c, x, k in casos:
         f = a.destino / pasta(c, x, k) / "jogo.log"
-        tudo.setdefault((c, x), []).append(pca.ler(f.read_text(encoding="utf-8", errors="replace")) if f.is_file() else None)
+        tudo.setdefault((c, x), []).append(ler_luta(f.read_text(encoding="utf-8", errors="replace")) if f.is_file() else None)
     s, linhas = julgar(tudo, classes)
     print(*linhas, sep="\n")
     return s

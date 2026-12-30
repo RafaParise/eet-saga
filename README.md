@@ -8,17 +8,17 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**49,8% concluído: 141 de 283 pedidos**
+**48,1% concluído: 141 de 293 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 141 | 49,8% |
-| 🧪 Provado em cópia | 25 | 8,8% |
-| 🔨 Em andamento | 106 | 37,4% |
-| 📋 Na fila | 8 | 2,8% |
-| 💬 Aguarda decisão | 3 | 1,0% |
+| ✅ Concluído | 141 | 48,1% |
+| 🧪 Provado em cópia | 25 | 8,5% |
+| 🔨 Em andamento | 115 | 39,2% |
+| 📋 Na fila | 7 | 2,3% |
+| 💬 Aguarda decisão | 5 | 1,7% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
 
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 30/12 | 141 | 283 | 49,8% |
+| 30/12 | 141 | 293 | 48,1% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
 | 27/12 | 121 | 215 | 56,2% |
@@ -465,10 +465,20 @@ Ainda sem lugar nas seções acima.
 
 - P358 ✅ Liberar espaço no disco do PC, começando pelas cópias de prova velhas da EET
 - P359 📋 Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear
-- P360 📋 Biografias da equipe do Rafael reescritas como um profissional de literatura e de português, sem perder nenhuma informação ou fato da biografia atual
-- P361 📋 Fatos das biografias corrigidos pelo oficial de D&D e Forgotten Realms (raça, classe, idade, deuses, lugares, datas)
-- P362 📋 Nomes, sobrenomes e nomenclaturas das biografias melhorados com nomes que existem ou cabem nos Reinos Esquecidos, onde o de hoje puder melhorar
-- P363 📋 Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele)
+- P360 🔨 Biografias da equipe do Rafael reescritas como um profissional de literatura e de português, sem perder nenhuma informação ou fato da biografia atual
+- P361 🔨 Fatos das biografias corrigidos pelo oficial de D&D e Forgotten Realms (raça, classe, idade, deuses, lugares, datas)
+- P362 🔨 Nomes, sobrenomes e nomenclaturas das biografias melhorados com nomes que existem ou cabem nos Reinos Esquecidos, onde o de hoje puder melhorar
+- P363 🔨 Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele)
+- P364 🔨 Biografias: todo mundo que compõe as histórias tem nome (pais, mestres, amigos, inimigos), com referências e sub-raças do mundo
+- P365 🔨 Biografias: um motivo que faça sentido para os seis se encontrarem nos Fossos Negros (a ligação da Astrid com Baeloth ele aprovou: fica)
+- P366 🔨 Biografias: quem captura cada um dos seis é o Baeloth em pessoa; o djinni só onde o lugar é muito difícil de acessar, como a Fortaleza da Vela; as seis revistas e coerentes com a história e o contexto
+- P367 🔨 Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele
+- P368 💬 Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto
+- P369 📋 Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário
+- P370 🔨 Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha)
+- P371 💬 Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora
+- P372 📋 Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um
+- P373 📋 Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate
 - Componente aparencia:4: Retratos das racas novas
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
@@ -505,10 +515,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 363 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 373 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 211 componentes, um a um |
 
-Em números: 822 programas em Python e 3327 testes automáticos.
+Em números: 824 programas em Python e 3340 testes automáticos.
 
 ## Como o trabalho é conferido
 
