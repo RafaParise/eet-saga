@@ -232,3 +232,13 @@ def test_so_o_ladrao_some_e_so_depois_das_armadilhas():
     b = p.piloto([("SPCL412", "antes")], "POTN52", ("POTN14",), some="POTN10")
     assert b.index("SPCL412") < b.index("Hide()") < b.index('UseItem("POTN10",Myself)') < b.index("AttackReevaluate")
     assert "Hide()" not in p.piloto([], "POTN52", ("POTN14",))
+
+
+def test_bomba_so_depois_da_protecao_e_nunca_estraga_o_golpe_escondido():
+    b = p.piloto([("UVTH05", "luta")], "POTN52", ("POTN14", *p.FARTURA), some="POTN10", bomba=p.BOMBA[0]).split("END\n")
+    usa = lambda q: next(x for x in b if f'UseItem("{q}",' in x)  # noqa: E731
+    assert all("!See(NearestEnemyOf(Myself))" in usa(q) and 'SetGlobalTimer("UVREZA"' in usa(q) for q in p.FARTURA)
+    assert "  See(" in usa(p.BOMBA[0]) and "!StateCheck(Myself,STATE_INVISIBLE)" in usa(p.BOMBA[0]) and "NearestEnemyOf(Myself))" in usa(p.BOMBA[0])
+    assert f'!HasItem("{p.BOMBA[0]}",Myself)' in usa("POTN10")
+    assert b.index(usa(p.BOMBA[0])) < next(i for i, x in enumerate(b) if "AttackReevaluate" in x)
+    assert p.BOMBA[0] not in p.piloto([], "POTN52", ("POTN14",))

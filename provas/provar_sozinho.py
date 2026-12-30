@@ -9,7 +9,7 @@ Experiencia: quem viaja sozinho recebe a da equipe inteira, ate o teto de cada j
 Dificuldade: Insano (5), a maior da tela de opcoes; o Legado de Bhaal, que se escolhe ao comecar o jogo, NAO foi medido.
 Piloto: gasta o que a ficha TEM (HaveSpellRES), primeiro o que protege, antes da luta; ataca com a arma; o BDDEFAI do proprio jogo cobre o resto. Um jogador de verdade faz melhor: vencer prova que da; perder pede olhar a luta.
 NAO VE: armadilha, fuga, descanso no meio, luta em que o lugar ajuda.
-Uso: python3 provar_sozinho.py COPIA DESTINO [--classes MONK,THIEF] [--lutas bg1-comeco] [--vezes 1] [--juntos 2] [--so-fichas | --so-comparar | --listar]      fichas ~6 min uma vez; luta ate ~6 min, duas por vez
+Uso: python3 provar_sozinho.py COPIA DESTINO [--classes MONK,THIEF] [--lutas bg1-comeco] [--vezes 1] [--juntos 2] [--consumiveis] [--so-fichas | --so-comparar | --listar]      fichas ~6 min uma vez; luta ate ~6 min, duas por vez
 Saida 0 = cada classe venceu toda luta que o controle venceu; 1 = perdeu alguma que ele venceu; 2 = falta prova
 """
 import argparse
@@ -67,6 +67,10 @@ MAGIAS = {1: ("SPWI114", "SPWI112"), 2: ("SPWI212", "SPWI201"), 3: ("SPWI305", "
 DE_SACERDOTE = {1: ("SPPR111", "SPRA304"), 2: ("SPPR202", "SPRA305"), 3: ("SPRA306",), 4: ("SPPR402", "SPPR406"), 5: ("SPPR506", "SPPR501")}
 ARMADILHAS = ("SPCL412", "SPCL910", "SPCL911", "SPCL912")  # so se armam sem inimigo a vista: todas antes da luta
 PONTOS = (0x45, 0x68, 0x65), (0x69, 0x64, 0x67, 0x6A)  # esconder, mover em silencio, armar armadilhas; depois achar, ver ilusao, abrir, bolso
+# --consumiveis: o que as lojas do BG1 ja vendem a qualquer classe. Imune ao fogo (pergaminho 50% + pocao 50%), a bomba (6d6 em 16 passos) queima o grupo colado sem ferir quem a joga
+FARTURA = ("POTN24", "SCRL06", "POTN02")  # defesa, protecao contra fogo, resistencia ao fogo
+FARTURA_GUERREIRO = ("POTN11", *FARTURA[1:])  # a invulnerabilidade, que so guerreiro bebe
+BOMBA = ("POTN26", {"comeco": 3, "meio": 8, "fim": 15})
 SOME = ("POTN10", 5)  # pocao de invisibilidade, a venda desde o comeco do BG1
 CURAM = ("SPCL815", "UVMO02", "UVFI01")
 DURA_POUCO = ("SPCL811", "SPCL820", "SPCL900", "SPCL901", "SPCL907", "SPCL908", "SPWI909", "UVMO05", "UVFI04", "UVFI06", "UVFI07")  # uma rodada ou duas: com o inimigo a vista
@@ -244,15 +248,15 @@ def bloco(cond, acao):
     return "IF\n" + "".join(f"  {c}\n" for c in cond) + "THEN\n  RESPONSE #100\n" + "".join(f"    {a}\n" for a in acao) + "END\n"
 
 
-def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None):
+def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None):
     """o roteiro da pessoa. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba"""
     espera = ['!GlobalTimerNotExpired("UVREZA","LOCALS")']
     marca = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
     out = pca.acabou(*fim)
     out += bloco(["HPPercentLT(Myself,50)", f'HasItem("{cura}",Myself)', '!GlobalTimerNotExpired("UVBEBE","LOCALS")'], ['SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)', f'UseItem("{cura}",Myself)'])
     for p in antes:
-        so = ["!StateCheck(Myself,STATE_HASTED)"] if p == "POTN14" else ["!See(NearestEnemyOf(Myself))"]
-        out += bloco([*so, f'HasItem("{p}",Myself)', '!GlobalTimerNotExpired("UVBEBE","LOCALS")'], ['SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)', f'UseItem("{p}",Myself)'])
+        so = ["!StateCheck(Myself,STATE_HASTED)"] if p == "POTN14" else ["!See(NearestEnemyOf(Myself))", *espera]
+        out += bloco([*so, f'HasItem("{p}",Myself)', '!GlobalTimerNotExpired("UVBEBE","LOCALS")'], [*([] if p == "POTN14" else [marca]), 'SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)', f'UseItem("{p}",Myself)'])
     de = lambda *usos: [(i, m) for i, (m, uso) in enumerate(magias) if uso in usos]  # noqa: E731
     eu, ele, vejo = "Myself", "NearestEnemyOf(Myself)", "See(NearestEnemyOf(Myself))"
     for i, m in de("cura"):
@@ -266,11 +270,13 @@ def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None):
     if some:  # o ladrao: some antes da luta, depois das armadilhas; no meio dela, a pocao, para bater de novo pelas costas
         visivel = "!StateCheck(Myself,STATE_INVISIBLE)"
         out += bloco(["!" + vejo, visivel, '!GlobalTimerNotExpired("UVESCONDE","LOCALS")', *espera], ['SetGlobalTimer("UVESCONDE","LOCALS",ONE_ROUND)', "Hide()"])
-        out += bloco([vejo, visivel, f'HasItem("{some}",Myself)', '!GlobalTimerNotExpired("UVSOME","LOCALS")'], ['SetGlobalTimer("UVSOME","LOCALS",TWO_ROUNDS)', f'UseItem("{some}",Myself)'])
+        out += bloco([vejo, visivel, *([f'!HasItem("{bomba}",Myself)'] if bomba else []), f'HasItem("{some}",Myself)', '!GlobalTimerNotExpired("UVSOME","LOCALS")'], ['SetGlobalTimer("UVSOME","LOCALS",TWO_ROUNDS)', f'UseItem("{some}",Myself)'])
     for i, m in de("luta"):
         out += bloco([f'HaveSpellRES("{m}")', vejo, *espera], [marca, *lanca(m, eu)])
     for i, m in sorted(de("ele"), key=lambda z: z[1] not in EXPLODE):
         out += bloco([f'HaveSpellRES("{m}")', vejo, *([LONGE] if m in EXPLODE else []), *espera], [marca, f'SpellRES("{m}",{ele})'])
+    if bomba:  # quem esta escondido bate primeiro
+        out += bloco([vejo, "!StateCheck(Myself,STATE_INVISIBLE)", f'HasItem("{bomba}",Myself)', *espera], [marca, f'UseItem("{bomba}",{ele})'])
     acabaram = [] if perto else [z for _, m in de("ele") for z in (("OR(2)", f'!HaveSpellRES("{m}")', LONGE[1:]) if m in EXPLODE else (f'!HaveSpellRES("{m}")',))]  # o mago so ataca com a arma quando a magia de ataque acaba (30/12: ele se escudou ate o tempo estourar)
     if perto or acabaram:
         out += bloco([vejo, *acabaram], ["AttackReevaluate(NearestEnemyOf(Myself),30)"])
@@ -426,6 +432,7 @@ def main(argv=None):
     ap.add_argument("--lutas", default=",".join(LUTAS))
     ap.add_argument("--vezes", type=int, default=1)
     ap.add_argument("--juntos", type=int, default=2)
+    ap.add_argument("--consumiveis", action="store_true", help="outra medida: com a protecao e as bombas de fogo que as lojas vendem (use outro DESTINO)")
     ap.add_argument("--so-fichas", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--listar", action="store_true", help="mostra a roupa e as magias, sem lutar")
@@ -480,18 +487,21 @@ def main(argv=None):
                         if q not in dict(magias) and (z := uso_da(q)):
                             magias.append((q, z))
                 cura, _ = pca.POCAO[momento]
-                antes = ("POTN14", *(SO_GUERREIRO if c in ("BEASTMASTER", CONTROLE) else ()))
+                forte = c in ("BEASTMASTER", CONTROLE)
+                antes = ("POTN14", *(SO_GUERREIRO if forte else ()), *((FARTURA_GUERREIRO if forte else FARTURA) if a.consumiveis else ()))
+                antes = tuple(q for q in antes if pode(ler(q.lower(), "itm"), c, mascara.get(c, 0x4000)))  # o monge nao usa o oleo de velocidade
+                bomba = (BOMBA[0], BOMBA[1][x.split("-")[1]]) if a.consumiveis else None
                 arma = next((n for q, n in roupa if q == pca.ARMA1), None)
                 efs = [efeito(233, {"FIGHTER": 5, "BEASTMASTER": 2}.get(c, 1), ler(arma, "itm")[0x31])] if arma else []
-                rapidos = [(pca.RAPIDO, cura, 15), (pca.RAPIDO + 1, "POTN14", 3), *((pca.RAPIDO + 2 + k, p, 1) for k, p in enumerate(antes[1:])), *([(pca.RAPIDO + 2, *SOME)] if c == "THIEF" else [])]
+                rapidos = [(pca.RAPIDO, cura, 15), *((pca.RAPIDO + 1 + k, *q) for k, q in enumerate([*((q, 3 if q == "POTN14" else 1) for q in antes), *([SOME] if c == "THIEF" else []), *([bomba] if bomba else [])]))]
                 f = bytearray(com_itens(f, [*((q, n, 0) for q, n in roupa), *rapidos], efs))
                 f[0x248:0x270] = f"UVS{i:02d}{CLASSES.index(c)}".encode().ljust(8, b"\0") + b"None\0\0\0\0" * 3 + b"BDDEFAI\0"
                 if a.listar:
                     print(f"{x} {c} nivel {f[0x234]}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)} | sem uso: {' '.join(dict.fromkeys(q for v in tabelas_da_ficha(f)[1] for q in (res(m[:8]) for m in v[4]) if not uso_da(q)))}", flush=True)
                     continue
-                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None))
+                postos[f"uvs{i:02d}{CLASSES.index(c)}.bcs"] = d.compilar(a.copia, lambda: piloto(magias, cura, antes, c != "DIVINER", QUASE.get(x, ((), 25)), SOME[0] if c == "THIEF" else None, bomba and bomba[0]))
                 todas = [res(m[:8]) for v in tabelas_da_ficha(f)[1] for m in v[4]]
-                prepara = min(96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
+                prepara = min(114 if a.consumiveis else 96, RODADA * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4)
                 for k in range(a.vezes):
                     nome = pasta(c, x, k)
                     fs, bases[nome] = pca.fases(d.E, [f"uvso{i:02d}{j}" for j in range(len(quem))], globais, (vence,), (), 2 + max(0, prepara - 16) // RODADA + 1), a.destino / f"base-{nome}"
