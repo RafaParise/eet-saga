@@ -72,3 +72,38 @@ def test_historia_que_outro_componente_reescreveu_e_acusada():
 def test_linha_que_outro_componente_ja_trocou_fica_como_ele_deixou():
     x = TROCAS[0][1].replace("- Resistência: +5", "- Resistência a corte: +7%")
     assert "- Resistência a corte: +7%" in g.trocar(x, g.regras(TROCAS))
+
+
+def corpo(*linhas):
+    return "Um machado.\n\nESTATÍSTICAS:\n" + "\n".join(linhas) + "\nPeso: 1"
+
+
+def test_o_salvamento_sai_do_arquivo_e_nao_do_nome():
+    medo = "- Medo: 50% de chance de medo (Jogada de Salvamento de Vontade)"
+    dreno = "- Vampírica: 1d4 (Jogada de Salvamento de Fortitude para evitar)"
+    t = [corpo(medo), corpo(medo.replace("50%", "33%")), corpo(dreno), corpo(dreno), "Fala: a Jogada de Salvamento de Vontade."]
+    m = {0: [[(24, 0, 1, ""), (12, 0, 4, "")]], 1: [[(24, 0, 2, "")]], 2: [[(12, 0, 4, "")]]}  # o texto 3 nao tem item: segue a linha igual
+    p, sem = g.salvamentos(t, m)
+    assert ["contra Feitiço)" in p[0], "contra Sopro)" in p[1], "contra Morte para evitar)" in p[2], p[3] == p[2], 4 in p, sem] == [True, True, True, True, False, []]
+    assert g.salvamentos([p.get(i, x) for i, x in enumerate(t)], m) == ({}, [])
+
+
+def test_sem_acordo_ou_sem_medida_o_texto_fica():
+    y = "- Vampírica: 1d4 (Jogada de Salvamento de Fortitude para evitar)"
+    p, sem = g.salvamentos([corpo(y)] * 3, {0: [[(12, 0, 4, "")]], 1: [[(12, 0, 16, "")]]})
+    assert "contra Morte" in p[0] and "contra Petrificação/Transmutação" in p[1] and sem == [(2, y)] and 2 not in p
+
+
+def test_bonus_diz_todos_os_salvamentos_que_o_item_da():
+    p, sem = g.salvamentos([corpo("- Bônus de Jogada de Salvamento: +1 em Fortitude")], {0: [[(33, 1, 0, ""), (35, 1, 0, ""), (36, 1, 0, ""), (37, 9, 0, "")]]})
+    assert "- Bônus de Jogada de Salvamento: +1 contra Morte, Petrificação/Transmutação e Sopro\n" in p[0] and not sem
+
+
+def test_a_chance_escrita_e_a_do_arquivo():
+    rup = "- Ruptura: {}todo morto-vivo ou extraplanar atingido precisa passar numa Jogada de Salvamento de Fortitude ou é destruído"
+    t = [corpo("- Atordoamento: 50% de chance (Jogada de Salvamento de Fortitude)"), corpo(rup.format("")), corpo(rup.format("")), corpo(rup.format("50% de chance. "))]
+    m = {0: [[(45, 0, 4, "", 25)]], 1: [[(13, 0, 4, "", 50)]], 2: [[(13, 0, 4, "", 100)]], 3: [[(13, 0, 4, "", 50), (13, 1, 4, "", 25)]]}
+    p, _ = g.salvamentos(t, m)
+    novo = "- Ruptura: 50% de chance de o morto-vivo ou extraplanar atingido precisar passar numa Jogada de Salvamento contra Morte ou ser destruído"
+    assert "Atordoamento: 25%" in p[0] and novo in p[1] and "Ruptura: todo" in p[2] and novo in p[3]
+    assert g.salvamentos([p[i] for i in range(4)], m) == ({}, [])
