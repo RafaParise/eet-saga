@@ -77,16 +77,10 @@ def jogar(copia, destino):
     d.r.shutil.copytree(p.BASE, base)
     gam = v.gam_de(base)
     gam.write_bytes(d.mm.forte(gam.read_bytes()))
-    try:
-        for n, b in arq.items():
-            (over / n).write_bytes(b)
-        for y in p.rodar(copia, destino, {"pericias": fases(cria), "fala0": conversa(False), "fala1": conversa(True)},
-                         {"pericias": "log:UVREF.dez foto:meio log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim", **dict.fromkeys(("fala0", "fala1"), "log:UVREF.falando foto:fala log:UVREF.fim")}, base=base, juntos=1)["pericias"]:
-            if y.startswith(("ERRO", "nao")):
-                print(y)
-    finally:
-        for n in arq:
-            (over / n).unlink(missing_ok=True)
+    for y in p.rodar(copia, destino, {"pericias": fases(cria), "fala0": conversa(False), "fala1": conversa(True)},
+                     {"pericias": "log:UVREF.dez foto:meio log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim", **dict.fromkeys(("fala0", "fala1"), "log:UVREF.falando foto:fala log:UVREF.fim")}, postos={over / n: b for n, b in arq.items()}, base=base, juntos=1)["pericias"]:
+        if y.startswith(("ERRO", "nao")):
+            print(y)
 
 
 def conversa(com):

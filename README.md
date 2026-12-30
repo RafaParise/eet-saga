@@ -465,6 +465,7 @@ Ainda sem lugar nas seções acima.
 
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
+- Componente 2400: O que apressa o lançamento de feitiços soma só até o limite do livro
 
 # Por dentro do projeto
 
@@ -479,9 +480,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 190 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 191 componentes, um a um |
 
-Em números: 752 programas em Python e 2835 testes automáticos.
+Em números: 756 programas em Python e 2854 testes automáticos.
 
 ## Como o trabalho é conferido
 

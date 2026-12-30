@@ -206,3 +206,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2375 | Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta |
 | 2380 | Armas guardadas no corpo em paz, mãos livres ao conjurar, e varinha, poção e pergaminho na mão de quem usa |
 | 2390 | Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos |
+| 2400 | O que apressa o lançamento de feitiços soma só até o limite do livro |

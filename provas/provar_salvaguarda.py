@@ -76,23 +76,17 @@ def jogar(o, casos):
     arq = {d.QUEM + ".cre": bytes(quem), FEITICO + ".spl": feitico(), **{n + ".cre": ficha(molde, n, nota, com) for n, nota, com in todos}}
     assert not any((o.copia / "override" / n).exists() for n in arq), "sobrou arquivo de prova na copia"
     passos = "log:UVREF.postos log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
-    try:
-        for n, b in arq.items():
-            (o.copia / "override" / n).write_bytes(b)
-        for i, caso in enumerate(casos):
-            base = o.destino / f"base-{caso}"
-            d.r.shutil.rmtree(base, ignore_errors=True)
-            d.r.shutil.copytree(p.BASE, base)
-            gam = v.gam_de(base)
-            gam.write_bytes(d.dificuldade(mm.forte(gam.read_bytes()), caso == "bhaal"))
-            if i:
-                time.sleep(0 if os.environ.get("EET_VAGA_DENTRO") else 15)
-            d.r.shutil.rmtree(o.destino / caso, ignore_errors=True)
-            z = p.rodar(o.copia, o.destino, {caso: d.fases([(n, FEITICO) for n, *_ in todos])}, {caso: passos}, base=base, juntos=1, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(caso == 'bhaal')}",))[caso]
-            print(f"{caso}:", *[y for y in z if y.startswith(("ERRO", "nao", "fim"))], flush=True)
-    finally:
-        for n in arq:
-            (o.copia / "override" / n).unlink(missing_ok=True)
+    for i, caso in enumerate(casos):
+        base = o.destino / f"base-{caso}"
+        d.r.shutil.rmtree(base, ignore_errors=True)
+        d.r.shutil.copytree(p.BASE, base)
+        gam = v.gam_de(base)
+        gam.write_bytes(d.dificuldade(mm.forte(gam.read_bytes()), caso == "bhaal"))
+        if i:
+            time.sleep(0 if os.environ.get("EET_VAGA_DENTRO") else 15)
+        d.r.shutil.rmtree(o.destino / caso, ignore_errors=True)
+        z = p.rodar(o.copia, o.destino, {caso: d.fases([(n, FEITICO) for n, *_ in todos])}, {caso: passos}, postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(caso == 'bhaal')}",))[caso]
+        print(f"{caso}:", *[y for y in z if y.startswith(("ERRO", "nao", "fim"))], flush=True)
 
 
 def main(argv=None):

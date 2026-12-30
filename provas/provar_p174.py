@@ -138,15 +138,9 @@ def main(argv=None):
             meu, crias = so(arq, cria, parte)
             for caso, mais in (("velho", {}), ("novo", novos)):
                 nome = f"{parte}-{caso}"
-                try:
-                    for n, b in (meu | mais).items():
-                        (o.copia / "override" / n).write_bytes(b)
-                    z = p.rodar(o.copia, o.destino, {nome: fases(crias, parte)}, {nome: "log:UVREF.criados foto:antes log:UVREF.salvo[.] foto:fim" + (" saves:s0,0" if parte in "sz" else "") + " log:UVREF.fim"}, base=base, juntos=1)[nome]
-                    (o.destino / f"{nome}.txt").write_text("\n".join(z))
-                    print(*(f"{nome}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
-                finally:
-                    for n in meu | mais:
-                        (o.copia / "override" / n).unlink(missing_ok=True)
+                z = p.rodar(o.copia, o.destino, {nome: fases(crias, parte)}, {nome: "log:UVREF.criados foto:antes log:UVREF.salvo[.] foto:fim" + (" saves:s0,0" if parte in "sz" else "") + " log:UVREF.fim"}, postos={o.copia / "override" / n: b for n, b in (meu | mais).items()}, base=base, juntos=1)[nome]
+                (o.destino / f"{nome}.txt").write_text("\n".join(z))
+                print(*(f"{nome}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     m = {}
     for parte in o.partes:
         for caso in ("velho", "novo"):

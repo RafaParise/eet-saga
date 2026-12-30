@@ -176,24 +176,18 @@ def jogar(o, k, gente, casos):
     arq = {QUEM + ".cre": bytes(quem), **feiticos_de_eff(k)}
     arq |= {n + ".cre": ficha(molde, n, nivel, vida, estados[min(nivel // g.SOBE, 3)] if m else None, 4 if f == "SPWI720" else None, bool(o.salva), 0x11 if f == "SPPR715" else None) for n, f, nivel, vida, m in gente}
     passos = "log:UVREF.postos log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
-    try:
-        for n, b in arq.items():
-            (o.copia / "override" / n).write_bytes(b)
-        for i, caso in enumerate(casos):
-            modo = caso.split("-")[0] == "bhaal"
-            base = o.destino / f"base-{caso}"
-            r.shutil.rmtree(base, ignore_errors=True)
-            r.shutil.copytree(p.BASE, base)
-            gam = v.gam_de(base)
-            gam.write_bytes(dificuldade(mm.forte(gam.read_bytes()), modo))
-            if i:
-                time.sleep(0 if os.environ.get("EET_VAGA_DENTRO") else 15)
-            for y in p.rodar(o.copia, o.destino, {caso: fases(partes(gente)[int(caso.split("-")[1])])}, {caso: passos}, base=base, juntos=1, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(modo)}",))[caso]:
-                if y.startswith(("ERRO", "nao")):
-                    print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)
-    finally:
-        for n in arq:
-            (o.copia / "override" / n).unlink(missing_ok=True)
+    for i, caso in enumerate(casos):
+        modo = caso.split("-")[0] == "bhaal"
+        base = o.destino / f"base-{caso}"
+        r.shutil.rmtree(base, ignore_errors=True)
+        r.shutil.copytree(p.BASE, base)
+        gam = v.gam_de(base)
+        gam.write_bytes(dificuldade(mm.forte(gam.read_bytes()), modo))
+        if i:
+            time.sleep(0 if os.environ.get("EET_VAGA_DENTRO") else 15)
+        for y in p.rodar(o.copia, o.destino, {caso: fases(partes(gente)[int(caso.split("-")[1])])}, {caso: passos}, postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(modo)}",))[caso]:
+            if y.startswith(("ERRO", "nao")):
+                print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)
 
 
 def partes(gente):
@@ -297,22 +291,16 @@ def de_verdade(o, k):
     struct.pack_into("<I", x1, 0x10, struct.unpack_from("<I", x1, 0x10)[0] | SOZINHA)
     arq["uvdx1.cre"] = bytes(x1)
     if not o.so_comparar:
-        try:
-            for n, b in arq.items():
-                (o.copia / "override" / n).write_bytes(b)
-            for caso in o.casos.split(","):
-                base = o.destino / f"base-{caso}"
-                r.shutil.rmtree(base, ignore_errors=True)
-                r.shutil.copytree(p.BASE, base)
-                gam = v.gam_de(base)
-                gam.write_bytes(dificuldade(mm.forte(gam.read_bytes()), caso == "bhaal"))
-                passos = "log:UVREF.postos saves:s0,0 log:UVREF.xp1 foto:depois saves:s1,0 log:UVREF.xp2 saves:s2,0 log:UVREF.xp3 saves:s3,0 log:UVREF.fim"
-                for y in p.rodar(o.copia, o.destino, {caso: fases_reais()}, {caso: passos}, base=base, juntos=1, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(caso == 'bhaal')}",))[caso]:
-                    if y.startswith(("ERRO", "nao")):
-                        print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)
-        finally:
-            for n in arq:
-                (o.copia / "override" / n).unlink(missing_ok=True)
+        for caso in o.casos.split(","):
+            base = o.destino / f"base-{caso}"
+            r.shutil.rmtree(base, ignore_errors=True)
+            r.shutil.copytree(p.BASE, base)
+            gam = v.gam_de(base)
+            gam.write_bytes(dificuldade(mm.forte(gam.read_bytes()), caso == "bhaal"))
+            passos = "log:UVREF.postos saves:s0,0 log:UVREF.xp1 foto:depois saves:s1,0 log:UVREF.xp2 saves:s2,0 log:UVREF.xp3 saves:s3,0 log:UVREF.fim"
+            for y in p.rodar(o.copia, o.destino, {caso: fases_reais()}, {caso: passos}, postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(caso == 'bhaal')}",))[caso]:
+                if y.startswith(("ERRO", "nao")):
+                    print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)
     ruim, visto = 0, {}
     for caso in o.casos.split(","):
         gs = [max((x.read_bytes() for x in (o.destino / caso / f"s{j}").glob("*/*") if x.name.lower() == "baldur.gam"), key=lambda z: struct.unpack_from("<I", z, 8)[0], default=None) for j in range(4)]

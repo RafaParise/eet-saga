@@ -232,17 +232,11 @@ def main(argv=None):
         r.shutil.copytree(p.BASE, base)
         gam = v.gam_de(base)
         gam.write_bytes(mm.forte(gam.read_bytes()))
-        try:
-            for n, b in arq.items():
-                (o.copia / "override" / n).write_bytes(b)
-            linhas = p.rodar(o.copia, o.destino, {c: fases(c, g, cria) for c, (_, g, cria) in feitos.items()},
-                             {c: "log:UVREF.criados espera:6 foto:meio log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim" for c in feitos}, base=base, juntos=1)
-            (o.destino / "pericia.txt").write_text("\n".join(linhas.get("pericia", ())))
-            for c, z in linhas.items():
-                print(*(f"{c}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
-        finally:
-            for n in arq:
-                (o.copia / "override" / n).unlink(missing_ok=True)
+        linhas = p.rodar(o.copia, o.destino, {c: fases(c, g, cria) for c, (_, g, cria) in feitos.items()},
+                         {c: "log:UVREF.criados espera:6 foto:meio log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim" for c in feitos}, postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1)
+        (o.destino / "pericia.txt").write_text("\n".join(linhas.get("pericia", ())))
+        for c, z in linhas.items():
+            print(*(f"{c}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     conta = {True: 0, False: 0, None: 0}
     for c, (_, gente, _) in feitos.items():
         ss = pr.dos_saves(o.destino / c)

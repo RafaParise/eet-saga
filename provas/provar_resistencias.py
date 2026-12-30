@@ -278,14 +278,8 @@ def main(argv=None):
         r.shutil.copytree(p.BASE, base)
         gam = v.gam_de(base)
         gam.write_bytes(mm.forte(gam.read_bytes()))
-        try:
-            for n, b in arq.items():
-                (o.copia / "override" / n).write_bytes(b)
-            for c, z in p.rodar(o.copia, o.destino, {c: fases(c, feitos[c][1]) for c in quais}, {c: "log:UVREF.protegidos foto:antes log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim" for c in quais}, base=base, juntos=1).items():
-                print(*(f"{c}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
-        finally:
-            for n in arq:
-                (o.copia / "override" / n).unlink(missing_ok=True)
+        for c, z in p.rodar(o.copia, o.destino, {c: fases(c, feitos[c][1]) for c in quais}, {c: "log:UVREF.protegidos foto:antes log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim" for c in quais}, postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1).items():
+            print(*(f"{c}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     ruim = falta = certo = 0
     for c in quais:
         ss = dos_saves(o.destino / c)

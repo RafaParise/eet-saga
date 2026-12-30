@@ -197,14 +197,14 @@ def lidos(pasta):
 
 
 def bichos(save):
-    """[(arquivo, ficha)] das criaturas uvm* e uvtd* vivas nas areas do save"""
+    """[(arquivo, ficha)] das criaturas uvm*, uvtd* e uvdt* vivas nas areas do save"""
     sav, out = next(x for x in Path(save).iterdir() if x.name.lower() == "baldur.sav").read_bytes(), []
     for nome, a in pi.area(sav).items():
         if nome.endswith(".ARE"):
             o, n = struct.unpack_from("<IH", a, 0x54)
             for z in range(o, o + 272 * n, 272):
                 r = v.c.txt(a[z + 0x80:z + 0x88]).lower()
-                if r[1:3] == "vm" or r[1:4] == "vtd":  # uvtd* = provar_tipo_dano.py
+                if r[1:3] == "vm" or r[1:4] in ("vtd", "vdt"):  # uvtd* = provar_tipo_dano.py; uvdt* = provar_defesa_por_tipo.py (30/12: fora daqui, duas partidas boas deram SEM PROVA)
                     c, t = struct.unpack_from("<II", a, z + 0x88)
                     out.append(("u" + r[1:], a[c:c + t]))
     return out

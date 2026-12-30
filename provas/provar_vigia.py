@@ -195,16 +195,8 @@ def mesma(a, d, l):
     if not a.so_comparar:
         for x in base.values():
             t.por_base(d, x)
-        existe = {z.name.lower(): z for z in over.iterdir()}
         arq |= velha
-        antes = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
-        try:
-            for n, z in arq.items():
-                existe.get(n, over / n).write_bytes(z)
-            d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=base, juntos=1, extra=w.CONTA)  # uma de cada vez, como quando falhou
-        finally:
-            for z, b in antes.items():
-                z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+        d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), postos={over / n: b for n, b in arq.items()}, base=base, juntos=1, extra=w.CONTA)  # uma de cada vez, como quando falhou
         for x in base.values():
             d.r.shutil.rmtree(x, ignore_errors=True)
     faltou = {}
@@ -249,16 +241,8 @@ def comeco(a, d, l):
     if not a.so_comparar:
         for x in base.values():
             t.por_base(d, x)
-        existe = {z.name.lower(): z for z in over.iterdir()}
-        antes = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
         passos = {x: "log:UVREF.peso.1.vigiado log:UVREF.peso.3.vigiado " + " ".join(f"log:UVREF.salvo{k}[.] saves:s{k},0" for k in range(1, n + 1)) + " log:UVREF.fim" for x, n in quantos.items()}
-        try:
-            for n, z in arq.items():
-                existe.get(n, over / n).write_bytes(z)
-            d.p.rodar(a.copia, a.destino, cenas, passos, base=base, juntos=1, extra=w.CONTA)
-        finally:
-            for z, b in antes.items():
-                z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+        d.p.rodar(a.copia, a.destino, cenas, passos, postos={over / n: b for n, b in arq.items()}, base=base, juntos=1, extra=w.CONTA)
         for x in base.values():
             d.r.shutil.rmtree(x, ignore_errors=True)
     piscou = tarde = falta = 0
@@ -339,17 +323,9 @@ def grupo(a, d, l):
             b = bytearray(gam.read_bytes())
             b[struct.unpack_from("<I", b, struct.unpack_from("<I", b, 0x20)[0] + 4)[0] + 0x238] = 19  # o heroi com a mesma Forca dos outros
             gam.write_bytes(b)
-        existe = {z.name.lower(): z for z in over.iterdir()}
-        antes = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
         passos = " ".join(f"log:UVREF.salvo{k}[.] saves:s{k},0" for k in range(1, SAVES_GRUPO + 1)) + " log:UVREF.fim"
-        try:
-            for n, z in arq.items():
-                existe.get(n, over / n).write_bytes(z)
-            for x, linhas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, "log:UVREF.entraram foto:entraram log:UVREF.camera foto:camera " + passos), base=base, juntos=1).items():
-                print(*(f"   {x}: {y}" for y in linhas if y.startswith(("ERRO", "nao"))), sep="\n")
-        finally:
-            for z, b in antes.items():
-                z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+        for x, linhas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, "log:UVREF.entraram foto:entraram log:UVREF.camera foto:camera " + passos), postos={over / n: b for n, b in arq.items()}, base=base, juntos=1).items():
+            print(*(f"   {x}: {y}" for y in linhas if y.startswith(("ERRO", "nao"))), sep="\n")
         for x in base.values():
             d.r.shutil.rmtree(x, ignore_errors=True)
     historias, falta = {}, 0
@@ -411,15 +387,7 @@ def main(argv=None):
             cenas[nome], base[nome] = fases(d.E, cria, letra, len(CENAS[nome]), a.prazo), a.destino / f"base-{nome}"
             t.por_base(d, base[nome])
         passos = " ".join(f"log:UVREF.salvo{k}[.] saves:s{k},0" for k in range(1, SAVES + 1)) + " log:UVREF.mudou log:UVREF.fim"
-        existe = {z.name.lower(): z for z in over.iterdir()}
-        velho = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
-        try:
-            for n, z in arq.items():
-                existe.get(n, over / n).write_bytes(z)
-            todas = d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=base, juntos=2, extra=mc.OUVE)
-        finally:
-            for z, b in velho.items():
-                z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+        todas = d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), postos={over / n: b for n, b in arq.items()}, base=base, juntos=2, extra=mc.OUVE)
         for nome, linhas in todas.items():
             d.r.shutil.rmtree(base[nome], ignore_errors=True)
             (a.destino / nome / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")

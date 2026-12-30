@@ -256,19 +256,13 @@ def jogar(o, casos):
     r.shutil.copytree(p.BASE, base)
     gam = v.gam_de(base)
     gam.write_bytes(mm.forte(gam.read_bytes()))
-    try:
-        for n, b in arq.items():
-            (o.copia / "override" / n).write_bytes(b)
-        passos = {c: "log:UVREF.postos foto:antes" + (" log:UVREF.lancado foto:depois" if contra else "") + " log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim" for c, (_, contra) in casos.items()}
-        for i, (c, z) in enumerate(casos.items()):
-            if i:
-                time.sleep(0 if os.environ.get("EET_VAGA_DENTRO") else 15)  # solta a vaga: o limite de partidas e das sessoes somadas
-            for y in p.rodar(o.copia, o.destino, {c: fases(*z)}, passos, base=base, juntos=1)[c]:
-                if y.startswith(("ERRO", "nao")):
-                    print(f"{c}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)  # queda nao e "sem prova": e defeito a investigar
-    finally:
-        for n in arq:
-            (o.copia / "override" / n).unlink(missing_ok=True)
+    passos = {c: "log:UVREF.postos foto:antes" + (" log:UVREF.lancado foto:depois" if contra else "") + " log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim" for c, (_, contra) in casos.items()}
+    for i, (c, z) in enumerate(casos.items()):
+        if i:
+            time.sleep(0 if os.environ.get("EET_VAGA_DENTRO") else 15)  # solta a vaga: o limite de partidas e das sessoes somadas
+        for y in p.rodar(o.copia, o.destino, {c: fases(*z)}, passos, postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1)[c]:
+            if y.startswith(("ERRO", "nao")):
+                print(f"{c}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)  # queda nao e "sem prova": e defeito a investigar
 
 
 def saves(pasta):

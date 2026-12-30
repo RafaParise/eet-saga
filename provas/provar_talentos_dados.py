@@ -358,14 +358,8 @@ def main(argv=None):
         r.shutil.copytree(p.BASE, base)
         gam = v.gam_de(base)
         gam.write_bytes(mm.forte(gam.read_bytes()))
-        try:
-            for n, b in arq.items():
-                (over / n).write_bytes(b)
-            for c, z in p.rodar(o.copia, o.destino, {c: fases(c, cria) for c, (_, cria) in feito.items()}, {c: "log:UVREF.dados foto:meio log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim" for c in casos}, base=base, juntos=1).items():
-                print(*(f"{c}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
-        finally:
-            for n in arq:
-                (over / n).unlink(missing_ok=True)
+        for c, z in p.rodar(o.copia, o.destino, {c: fases(c, cria) for c, (_, cria) in feito.items()}, {c: "log:UVREF.dados foto:meio log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim" for c in casos}, postos={over / n: b for n, b in arq.items()}, base=base, juntos=1).items():
+            print(*(f"{c}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     js = [z for c in casos for z in julgar(c, o.destino / c)]
     provado = {z.split(":")[0] for ok, z in js if ok is not None}
     js = [(ok, z) for ok, z in js if not (ok is None and z.endswith("nenhum golpe acertou") and z.split(":")[0] in provado)]  # errou um, acertou os irmaos: ja esta provado

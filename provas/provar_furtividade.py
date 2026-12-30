@@ -213,16 +213,12 @@ def jogar(copia, destino, segundos, quadros, com_pericias=False):
     fim = threading.Event()
     threading.Thread(target=vigia, args=(log, fim), daemon=True).start()
     try:
-        for n, b in arq.items():
-            (over / n).write_bytes(b)
-        for y in p.rodar(copia, destino, {"furto": fases}, {"furto": f"log:UVREF.contando espera:20 foto:cedo espera:{max(segundos - 25, 1)} foto:tarde log:UVREF.fim"}, base=base, juntos=1,
+        for y in p.rodar(copia, destino, {"furto": fases}, {"furto": f"log:UVREF.contando espera:20 foto:cedo espera:{max(segundos - 25, 1)} foto:tarde log:UVREF.fim"}, postos={over / n: b for n, b in arq.items()}, base=base, juntos=1,
                          ini=(f"Maximum Frame Rate={quadros}",), prazo=segundos + 400)["furto"]:
             if y.startswith(("ERRO", "nao")):
                 print(y)
     finally:
         fim.set()
-        for n in arq:
-            (over / n).unlink(missing_ok=True)
 
 
 def main(argv=None):

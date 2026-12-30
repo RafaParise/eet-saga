@@ -94,6 +94,12 @@ def paradas(base, andar, depois="chegada", n=len(AREAS)):
     return (*base[:i], *(f"area{k}" for k in range(1, n + 1)), "andou", *base[i:])
 
 
+def ganhos(venda=False):
+    """[(ms, Lua)] do que o grupo ganha com o bau ja fechado, UMA ordem por fase: as quatro juntas, so a 1a chegou (leva 10c, 29/12)"""
+    ordens = [f'GiveItemCreate("{NA_MAO}",Player2,1,0,0)', f'GiveItemCreate("{BOLSA}",Player2,1,0,0)', "GiveGoldForce(55)"] + ([f'GiveItemCreate("{TOMADO[0]}",Player2,0,0,0)'] if venda else [])
+    return [(600 if i else 12000, ("" if i else "uvLog('ficou') ") + E(o)) for i, o in enumerate(ordens)]
+
+
 def etapas(andar=None, nada=False, venda=False):
     """[(ms, Lua)] no lugar da cena da volta. andar = a missao (variavel, aberta, fechada) do --andar, ou None"""
     salva = lambda n: (4000, f"uvLog('{n}.') " + E("SaveGame(1)"))  # noqa: E731
@@ -108,7 +114,7 @@ def etapas(andar=None, nada=False, venda=False):
                 (4000, f"uvAcha = {{'Não temos nada', 'Esperar a última noite', 'lá antes de partir'}} uvLog('pede') " + FALA)]
     return [vence, *anda, luth,
             (2000, f"uvAcha = {{{DEIXA}}} " + FALA), (1000, POE), (3000, DEPOSITA), (3000, f"uvAcha = {{{PEDE_OURO}, {FICA}}} uvLog('fecha.')"),
-            (3000, OURO_CONTADO + f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), (12000, "uvLog('ficou') " + E(f'GiveItemCreate("{NA_MAO}",Player2,1,0,0)') + " " + E(f'GiveItemCreate("{BOLSA}",Player2,1,0,0)') + " " + E("GiveGoldForce(55)") + (" " + E(f'GiveItemCreate("{TOMADO[0]}",Player2,0,0,0)') if venda else "")), salva("ficou"),
+            (3000, OURO_CONTADO + f"uvAcha = {{{FICA}}} uvLog('ouro ' .. tostring(Infinity_GetScriptVarInt('UVOURO1')))"), (2000, FALA), *ganhos(venda), salva("ficou"),
             (4000, f"uvAcha = {{{VAI}, 'lá antes de partir'}} uvLog('pede') " + FALA)]
 
 

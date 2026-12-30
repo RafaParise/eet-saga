@@ -1,0 +1,23 @@
+// consertos_sem_versao_5.tph - 5a leva dos defeitos que os autores ja acharam e ainda nao publicaram (P175 e P178; telemetria, 30/12/2026)
+// Origem: EE Fixpack, contribuicoes 311 e 313 (abertas em 29/12/2026). Os dois defeitos vieram do proprio Fixpack; o jogo original nao os tem.
+// Rodar duas vezes da no mesmo. Medida: sem_versao.py JOGO --leva 5; em partida: provar_raio_das_armadilhas.py e provar_volta_do_matador.py
+
+// 1. As armadilhas de raio (gtlb, 45 na saga) avisavam e nao feriam: quem lanca o raio e o ajudante criado na hora, e o LastTrigger dele e vazio
+COPY_EXISTING ~gtlb.bcs~ ~override~
+  DECOMPILE_AND_PATCH BEGIN
+    REPLACE_TEXTUALLY ~ReallyForceSpell(LastTrigger,TRAP_LIGHTNING_BOLT)~ ~ReallyForceSpell([PC],TRAP_LIGHTNING_BOLT)~
+  END
+BUT_ONLY IF_EXISTS
+
+// 2. Voltar a forma humana deixava SLAYER10 em 2, e o jogo seguia achando que o heroi era o Matador (sonho final, rosto de pedra do inferno).
+//    O pai *PINHUMS protege a transformacao voluntaria, que passa pelo mesmo feitico, como ja faz com o SPINHUMS.EFF
+ACTION_IF FILE_EXISTS_IN_GAME ~spinhumr.spl~ AND FILE_EXISTS_IN_GAME ~spinhums.eff~ AND NOT FILE_EXISTS_IN_GAME ~spinhumv.eff~ BEGIN
+  CREATE EFF ~spinhumv~
+    WRITE_LONG 0x10 265
+    WRITE_SHORT 0x2c 100
+    WRITE_ASCIIE 0x30 ~SLAYER10~ #8
+    WRITE_ASCII 0x94 ~*PINHUMS~ #8
+  COPY_EXISTING ~spinhumr.spl~ ~override~
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 177 target = 2 parameter2 = 2 timing = 1 STR_VAR resource = ~SPINHUMV~ END
+  BUT_ONLY
+END

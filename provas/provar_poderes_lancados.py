@@ -794,15 +794,9 @@ def main_vida(a, d, lista):
                 f = bytearray(ficha(d.pt, molde, f"uvz{q}{i:02}", q, {**c, "nivel": 1, "longe": False, "costas": False}))
                 struct.pack_into("<HH", f, 0x24, INTEIRA, INTEIRA)
                 arq[f"uvz{q}{i:02}.cre"] = bytes(f)
-        try:
-            for n, b in arq.items():
-                (over / n).write_bytes(b)
-            for y in d.p.rodar(a.copia, a.destino, {"vida": fases_vida(d.E, lista)}, {"vida": PASSOS_VIDA}, base=base, juntos=1)["vida"]:
-                if y.startswith(("ERRO", "nao")):
-                    print(y)
-        finally:
-            for n in arq:
-                (over / n).unlink(missing_ok=True)
+        for y in d.p.rodar(a.copia, a.destino, {"vida": fases_vida(d.E, lista)}, {"vida": PASSOS_VIDA}, postos={over / n: b for n, b in arq.items()}, base=base, juntos=1)["vida"]:
+            if y.startswith(("ERRO", "nao")):
+                print(y)
     saves = [{d.v.c.txt(f[0x280:0x2A0]).lower(): f for _, f in vivos} for _, _, vivos in d.r.lidos(a.destino / "vida")]
     for i, (c, q, mais, dur) in enumerate(lista):
         batidos = atacados(saves)
@@ -862,15 +856,9 @@ def main(argv=None):
             d.r.shutil.rmtree(a.destino / f"lote{k}", ignore_errors=True)
             por_base(d, base)
             arq = {f"{n}.cre": ficha(d.pt, molde, n, q, c) for n, q, c, _ in elenco(ls[k])}
-            try:
-                for n, b in arq.items():
-                    (over / n).write_bytes(b)
-                for y in d.p.rodar(a.copia, a.destino, {f"lote{k}": fases(d.E, ls[k])}, {f"lote{k}": PASSOS}, base=base, juntos=1)[f"lote{k}"]:
-                    if y.startswith(("ERRO", "nao")):
-                        print(f"lote {k}: {y}")
-            finally:
-                for n in arq:
-                    (over / n).unlink(missing_ok=True)
+            for y in d.p.rodar(a.copia, a.destino, {f"lote{k}": fases(d.E, ls[k])}, {f"lote{k}": PASSOS}, postos={over / n: b for n, b in arq.items()}, base=base, juntos=1)[f"lote{k}"]:
+                if y.startswith(("ERRO", "nao")):
+                    print(f"lote {k}: {y}")
     conta = collections.Counter()
     for k in quais:
         if caiu(a.destino / f"lote{k}"):

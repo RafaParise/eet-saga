@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """sem_versao.py - P178: os defeitos que os autores dos mods ja consertaram no repositorio e ainda nao publicaram, medidos nos arquivos do jogo (univo-core, 26/12/2026)
 
-Uso: python3 sem_versao.py JOGO [--leva 1|2|3|4] [--itens | --familiares]     --leva: so o que aquela leva conserta (sem ela, todas). --itens: so os itens que chamariam os Magos Encapuzados (sem prova em jogo). saida 0 = nenhum; 1 = ha defeito, agrupado; ~15 s. So le.
+Uso: python3 sem_versao.py JOGO [--leva 1|2|3|4|5] [--itens | --familiares]     --leva: so o que aquela leva conserta (sem ela, as quatro primeiras; a 5 entra na soma quando estiver instalada). --itens: so os itens que chamariam os Magos Encapuzados (sem prova em jogo). saida 0 = nenhum; 1 = ha defeito, agrupado; ~15 s. So le.
 Fontes: EE Fixpack depois da Beta 2, EET depois da 15.0, Tweaks 18, iwdification 11 (commits de 05/2026 a 12/2026).
 """
 import re
@@ -121,6 +121,17 @@ def medir4(ler):
                 yield f"{n}{x}.bam", "o bicho nao tem a animacao de ataque a distancia"
 
 
+def medir5(ler):
+    """a 5a leva (consertos_sem_versao_5.tph): dois defeitos que o proprio EE Fixpack criou (contribuicoes 311 e 313)"""
+    d = ler("gtlb", "bcs") or b""
+    # ReallyForceSpell (181) mandado ao ajudante com o alvo 17, o LastTrigger, que nele e vazio
+    if re.search(rb'181OB\n[^"]*"cdgtlbtr"OB\nOB\n(0 ){7}17 ', d):
+        yield "gtlb.bcs", "a armadilha de raio avisa e nao fere (45 na saga)"
+    d = ler("spinhumr", "spl")
+    if d and ler("spinhums", "eff") and not any(m == "spinhumv" for _, _, _, m in efeitos(d, "spl")):
+        yield "spinhumr.spl", "voltar a forma humana deixa o jogo achando que o heroi ainda e o Matador"
+
+
 def familiares(ler):
     """vida_do_familiar.tph, que espera o sim do Rafael: por isso so com --familiares"""
     for n, v in VIDA_FAMILIAR.items():
@@ -145,7 +156,7 @@ def main(argv=None):
     import chave_jogo
     k = chave_jogo.K(jogo)
 
-    k.EXT[0x3F8] = "eff"
+    k.EXT.update({0x3F8: "eff", 0x3EF: "bcs"})
     tipos = {e: n for n, e in k.EXT.items()}
 
     def ler(n, t):
@@ -158,8 +169,8 @@ def main(argv=None):
     quer = [*ROTEIROS, *(f.da_saga(n, "iwdee") for n in SEGUE)]
     argv = argv or sys.argv[1:]
     leva = argv[argv.index("--leva") + 1] if "--leva" in argv else ""
-    if leva not in ("", "1", "2", "3", "4"):
-        sys.exit("--leva 1, 2, 3 ou 4")
+    if leva not in ("", "1", "2", "3", "4", "5"):
+        sys.exit("--leva 1, 2, 3, 4 ou 5")
     achados = []
     if "--itens" in argv:
         achados += magos(ler)
@@ -174,6 +185,8 @@ def main(argv=None):
             achados += medir3(f.desmontar(jogo, SEGUE2))
         if leva in ("", "4"):
             achados += medir4(ler)
+        if leva == "5":
+            achados += medir5(ler)
     juntos = {}
     for n, o in achados:
         juntos.setdefault(o, []).append(n)

@@ -138,15 +138,7 @@ def main(argv=None):
             base = a.destino / f"base-{cena}"
             t.por_base(d, base)
             arq = gente | poe
-            existe = {z.name.lower(): z for z in over.iterdir()}
-            guarda = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
-            try:
-                for n, z in arq.items():
-                    existe.get(n, over / n).write_bytes(z)
-                linhas = d.p.rodar(a.copia, a.destino, {cena: fases(d.E, cria)}, {cena: "log:UVREF.gente foto:gente log:UVREF.fim"}, base=base, juntos=1)[cena]
-            finally:
-                for z, b in guarda.items():
-                    z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+            linhas = d.p.rodar(a.copia, a.destino, {cena: fases(d.E, cria)}, {cena: "log:UVREF.gente foto:gente log:UVREF.fim"}, postos={over / n: b for n, b in arq.items()}, base=base, juntos=1)[cena]
             (a.destino / cena).mkdir(exist_ok=True)
             (a.destino / cena / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")
     lidas = [leituras(p.read_text(encoding="utf-8").splitlines() if (p := a.destino / c / "linhas.txt").is_file() else [], len(nomes)) for c in ("antes", "depois")]

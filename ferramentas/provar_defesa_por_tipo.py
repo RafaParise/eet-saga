@@ -18,9 +18,9 @@ import provar_arremesso_luta as luta  # noqa: E402
 from defesa_por_tipo import BALA, ESMAGAMENTO, PROJETIL  # noqa: E402
 
 pn, p, v = luta.pn, luta.p, luta.v
-IMUNE = {"esm": 0x61, "perf": 0x62, "dist": 0x63}
+IMUNE = {"esm": (0x61,), "perf": (0x62,), "dist": (0x63,), "dist e esm": (0x63, 0x61)}  # o ultimo separa a flecha do soco: na troca de arma o guerreiro bate de mao vazia (30/12)
 # (tipo do provar_arremesso_luta, imune a, tem de ferir)
-CASOS = (("b", "esm", False), ("b", "dist", True), ("f", "dist", False), ("f", "perf", True), ("v", "dist", False), ("v", "perf", True))
+CASOS = (("b", "esm", False), ("b", "dist", True), ("f", "dist e esm", False), ("f", "dist", False), ("f", "perf", True), ("v", "dist", False), ("v", "perf", True))
 
 
 def lista():
@@ -31,7 +31,8 @@ def ficha_alvo(l, nome, caso):
     b = bytearray(luta.ficha_alvo(l, nome, "comum", ""))
     for o in range(0x60, 0x64):
         b[o] = 0
-    b[IMUNE[caso]] = 100
+    for o in IMUNE[caso]:
+        b[o] = 100
     return bytes(b)
 
 
@@ -53,7 +54,7 @@ def comparar(vida):
             ruim.append(f"SEM PROVA: {alvo} nao esta no save")
             continue
         dano = pn.VIDA - vida[alvo]
-        tabela.append(f"{luta.TIPOS[t][0]:7} em imune a {caso:4} tirou {dano}")
+        tabela.append(f"{luta.TIPOS[t][0]:7} em imune a {caso:10} tirou {dano}")
         if (dano > 0) != fere:
             ruim.append(f"{luta.TIPOS[t][0]} em imune a {caso}: tirou {dano}, devia {'ferir' if fere else 'dar zero'}")
     return tabela, ruim

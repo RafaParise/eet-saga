@@ -122,6 +122,17 @@ def test_andar_ja_passou_por_kuldahar():
     assert x.index(grava) < x.index("MoveToArea('ID2109')") and grava not in p.lua()
 
 
+def test_uma_ordem_por_fase_depois_do_bau():
+    for venda, n in ((False, 3), (True, 4)):
+        g = p.ganhos(venda)
+        assert len(g) == n and [ms for ms, _ in g] == [12000] + [600] * (n - 1)
+        assert all(x.count("GiveItemCreate") + x.count("GiveGoldForce") == 1 for _, x in g)
+        assert [k for k, (_, x) in enumerate(g) if "uvLog('ficou')" in x] == [0]
+        e = p.etapas(venda=venda)
+        i = e.index(g[0])
+        assert e[i:i + n] == g and "uvLog('ficou.')" in e[i + n][1]  # so grava depois da ultima ordem
+
+
 def test_venda():
     (g, gu), (m, tu) = p.GUARDADO, p.TOMADO
     boa = {"ficou": {"bau": {(g, 0, 0, 0, 0): 1}, "itens": {m}}, "volta": {"itens": set(), "globais": {"uvnorte1": 1, gu.lower(): 99, "uvguarda1": 8}}}

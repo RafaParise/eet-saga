@@ -2,6 +2,11 @@
 
 Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` seguido de número é o pedido em [PEDIDOS.md](PEDIDOS.md).
 
+## 30/12/2026
+
+- Componente 2400 (P340): o que encurta a conjuração soma até o teto do livro; menu do dobro da duração sem magia que so tem trava; bala, funda e a bateria que não lia 4 conferidores
+- P175/P178: 5a leva dos consertos sem versão (armadilhas de raio que não feriam, variavel do Matador), provada em partida
+
 ## 29/12/2026
 
 - P153: feitiços iguais medidos na versão instalada, saida 0 (e 0 na leva 10c); documento refeito

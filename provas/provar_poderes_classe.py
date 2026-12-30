@@ -133,14 +133,8 @@ def main(argv=None):
         r.shutil.copytree(p.BASE, base)
         gam = v.gam_de(base)
         gam.write_bytes(mm.forte(gam.read_bytes()))
-        try:
-            for n, b in arq.items():
-                (o.copia / "override" / n).write_bytes(b)
-            for z in p.rodar(o.copia, o.destino, {"classe": fases(cria, *grupos)}, {"classe": "log:UVREF.criados foto:antes log:UVREF.forma foto:forma log:UVREF.salvo[.] foto:fim saves:s0,0 log:UVREF.fim"}, base=base, juntos=1).values():
-                print(*(y for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
-        finally:
-            for n in arq:
-                (o.copia / "override" / n).unlink(missing_ok=True)
+        for z in p.rodar(o.copia, o.destino, {"classe": fases(cria, *grupos)}, {"classe": "log:UVREF.criados foto:antes log:UVREF.forma foto:forma log:UVREF.salvo[.] foto:fim saves:s0,0 log:UVREF.fim"}, postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1).values():
+            print(*(y for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     ss = dos_saves(o.destino / "classe")
     if len(ss) != 4:
         print(f"SEM PROVA: {len(ss)} saves de 4")

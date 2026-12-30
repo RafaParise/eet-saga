@@ -297,15 +297,9 @@ def main(argv=None):
                     poder += [forca(f"uvza{i:02}", spl["Quebra-feitiço"])] if n else []
                     bate.append(f'ActionOverride("uvza{i:02}",AttackReevaluate("uvzc{i:02}",30))')
                 passos = [(2000, escudo), (1500, poder), (0, "S1"), (4000, bate), (0, "S2"), (3000, []), (0, "S3"), (5000, []), (0, "S4")]
-            try:
-                for n, b in arq.items():
-                    (a.copia / "override" / n).write_bytes(b)
-                for y in d.p.rodar(a.copia, a.destino, {qual: fases(d.E, cria, passos)}, {qual: t.PASSOS}, base=base, juntos=1)[qual]:
-                    if y.startswith(("ERRO", "nao")):
-                        print(y)
-            finally:
-                for n in arq:
-                    (a.copia / "override" / n).unlink(missing_ok=True)
+            for y in d.p.rodar(a.copia, a.destino, {qual: fases(d.E, cria, passos)}, {qual: t.PASSOS}, postos={a.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1)[qual]:
+                if y.startswith(("ERRO", "nao")):
+                    print(y)
         horas = {struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0]: s for s in (a.destino / qual).glob("s*/000000001-*")}  # a pasta de um save as vezes traz o anterior junto
         saves = [horas[h] for h in sorted(horas)]
         gente = [criaturas(d, s) for s in saves]

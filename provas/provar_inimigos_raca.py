@@ -118,14 +118,8 @@ def main(argv=None):
         r.shutil.copytree(p.BASE, base)
         gam = v.gam_de(base)
         gam.write_bytes(mm.forte(gam.read_bytes()))
-        try:
-            for n, b in arq.items():
-                (o.copia / "override" / n).write_bytes(b)
-            for z in p.rodar(o.copia, o.destino, {"raca": fases(*passos)}, {"raca": "log:UVREF.dados foto:antes log:UVREF.CAIXA foto:luta log:UVREF.fim"}, base=base, juntos=1, extra=MEDE).values():
-                print(*(y for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
-        finally:
-            for n in arq:
-                (o.copia / "override" / n).unlink(missing_ok=True)
+        for z in p.rodar(o.copia, o.destino, {"raca": fases(*passos)}, {"raca": "log:UVREF.dados foto:antes log:UVREF.CAIXA foto:luta log:UVREF.fim"}, postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1, extra=MEDE).values():
+            print(*(y for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     log = o.destino / "raca/jogo.log"
     js = julgar(ler(log.read_text(errors="replace") if log.exists() else ""), [n for n, _ in nomes(x)])
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRO':9} {z}" for ok, z in js), sep="\n")

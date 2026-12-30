@@ -159,7 +159,7 @@ def foco(kit, nome, nivel, atributos, *degraus):
 FOR, DES, CON, INT, SAB, CAR = ("Força", 44, 124), ("Destreza", 15, 122), ("Constituição", 10, 126), ("Inteligência", 19, 128), ("Sabedoria", 49, 130), ("Carisma", 6, 132)
 
 # ---- adivinho
-sempre("DIVINER", "Pressentimento", {1: [ef(292, 0, 1), ef(189, 1)], **{n: [ef(189, 1)] for n in (8, 12, 16, 20)}})
+sempre("DIVINER", "Pressentimento", {1: [ef(292, 0, 1), ef(189, 1)], 8: [ef(189, 1)]})
 dado("DIVINER", "Sorte do adivinho", [1] * 6, lambda n: [ef(278, max(1, n // 2), 0, RODADA), ef(325, max(1, n // 2), 0, RODADA)], ALIADO, icone="SPPR108")
 sempre("DIVINER", "Terceiro olho", {10: [ef(63), ef(193, 0, 1)]})
 dado("DIVINER", "Achar armadilhas", [11] * 3, lambda n: [ef(146, 0, 1, 0, "SPPR205", alvo=1)], icone="SPPR205")
@@ -359,7 +359,7 @@ junto("PL_ILMATER", "Curar mais vezes", 6)
 sempre("PL_ILMATER", "A dor passa por ele", {12: imune(45)})
 sempre("PL_MYSTRA", "Filho da Trama", {1: [ef(37, 2)]})
 dado("PL_MYSTRA", "Dissipar Magia", [5], "SPPR303", icone="SPPR303", vel=3)
-sempre("PL_MYSTRA", "Conjuração rápida", {7: [ef(189, 3)]})
+sempre("PL_MYSTRA", "Conjuração rápida", {7: [ef(189, 2)]})
 
 # ---- bardos
 dado("BARD", "Inspiração", [3, 3, 3, 5, 8], lambda n: [ef(321, res="*", dur=0), *[ef(o, faixa(n, (1, 3), (5, 4), (10, 5)), 0, RODADA) for o in (278, 325)]], ALIADO, 40, icone="SPPR101", vel=0)
@@ -616,7 +616,7 @@ dado("PL_HELM", "Espada de busca", [7], lambda n: [ef(67, 0, 0, 2 * RODADA * n, 
 
 
 # O 2290 vem DEPOIS e muda estas: a Armadura passa a tocar outra pessoa e as duas de detectar passam a durar. Sem isto, o menu montado antes dele nao as traz, todos os que vem depois andam uma casa e o conferidor, que le o jogo pronto, reprova (leva 10b, 29/12/2026)
-TOCA_NO_2290, DURA_NO_2290 = {"spwi102"}, {"SPWI202", "SPWI203"}
+TOCA_NO_2290, DURA_NO_2290 = {"spwi102"}, {"SPWI202", "SPWI203", "SPWI301"}  # 301: a Clarividencia da parte 12 (leva 11, 30/12/2026)
 
 
 def do_circulo(l, sigla, circulo, em_outro=False):
@@ -730,6 +730,9 @@ BHAAL = 225  # a linha da splprot que so vale no Legado de Bhaal: fora dele o su
 MARCAS = (50, 61, 139, 140, 141, 142, 174, 215, 233, 282, 328)  # desenho, som, texto, icone e estado: dobrar so isto nao muda a magia
 
 
+TRAVAS = (206, 318, 324)  # "imune a esta magia por tanto tempo": magia que so tem isto que dure nao ganha nada com o dobro. A Muralha de Fogo feriria metade das vezes, e a Transmutar Lancador so demoraria mais a poder ser usada de novo (30/12/2026)
+
+
 def da_magia(l, m, ja=()):
     """os efeitos da magia e os dos subfeiticos que ela lanca (146 e 326): a pericias.so tambem os reconhece (29/12/2026: a Barreira Elemental Menor tem tudo em dois deles)"""
     import struct
@@ -752,7 +755,7 @@ def esculturas(circulo):
     def opcoes(l):
         out = []
         for titulo, estado, serve in (("2 dados de dano a mais", ESCULPE_DADO, lambda x: struct.unpack_from("<H", x)[0] == 12 and x[28] > 0),
-                                      ("O dobro da duração", ESCULPE_TEMPO, lambda x: x[12] in (0, 10) and struct.unpack_from("<I", x, 14)[0] >= RODADA and struct.unpack_from("<H", x)[0] not in MARCAS)):
+                                      ("O dobro da duração", ESCULPE_TEMPO, lambda x: x[12] in (0, 10) and struct.unpack_from("<I", x, 14)[0] >= RODADA and struct.unpack_from("<H", x)[0] not in MARCAS + TRAVAS)):
             magias = []
             for m in do_circulo(l, "spwi", circulo):
                 if estado == ESCULPE_TEMPO and m in DURA_NO_2290 or any(serve(x) for x in da_magia(l, m.lower())):

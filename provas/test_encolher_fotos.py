@@ -27,3 +27,9 @@ def test_quebrada_fica_e_recente_nao_entra(tmp_path):
     q = tmp_path / "q.png"; d = b"\x89PNG nada" * 30000; q.write_bytes(d); assert e.encolhe(q)[2] and q.read_bytes() == d
     r = tmp_path / "r.png"; foto(r); os.utime(r); v = tmp_path / "v.png"; foto(v)
     os.utime(q, (1, 1)); assert e.lista([tmp_path], 10) == sorted([q, v], key=lambda f: -f.stat().st_size)
+
+
+def test_fora_fica_de_fora(tmp_path):
+    for d in ("p310", "p3100"):
+        (tmp_path / d).mkdir(); foto(tmp_path / d / "a.png")
+    assert e.lista([tmp_path], 10, [tmp_path / "p310"]) == [tmp_path / "p3100/a.png"]

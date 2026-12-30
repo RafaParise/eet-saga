@@ -80,15 +80,7 @@ def main(argv=None):
         arq, cria = pessoas(d, d.mm.gm.Leitor(a.copia))
         base = a.destino / "base"
         t.por_base(d, base)
-        existe = {z.name.lower(): z for z in over.iterdir()}
-        guarda = {existe.get(n, over / n): existe[n].read_bytes() if n in existe else None for n in arq}
-        try:
-            for n, z in arq.items():
-                existe.get(n, over / n).write_bytes(z)
-            d.p.rodar(a.copia, a.destino, {"forca": fases(d.E, cria)}, {"forca": PASSOS}, base=base, juntos=1, extra=mc.OUVE)
-        finally:
-            for z, b in guarda.items():
-                z.write_bytes(b) if b is not None else z.unlink(missing_ok=True)
+        d.p.rodar(a.copia, a.destino, {"forca": fases(d.E, cria)}, {"forca": PASSOS}, postos={over / n: b for n, b in arq.items()}, base=base, juntos=1, extra=mc.OUVE)
         d.r.shutil.rmtree(base, ignore_errors=True)
     nomes = [w.nome_na_tela(a.copia, z) for z in w.NOMES]
     g = w.golpes((a.destino / "forca" / "jogo.log").read_text(encoding="utf-8", errors="replace"), set(nomes))

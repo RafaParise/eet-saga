@@ -166,6 +166,18 @@ def test_esculturas_oferecem_o_que_tem_o_que_mudar():
 
 
 @PRECISA
+def test_o_dobro_da_duracao_nao_oferece_magia_que_so_tem_trava():
+    """30/12, leva 11: a Muralha de Fogo so tem de duravel a trava de 6 s contra ferir duas vezes; dobrada, feriria metade. A Clarividencia entra antes mesmo de o 2290 a mudar"""
+    l = Leitor(COPIA)
+
+    def dobra(circulo):
+        titulo = {t: f for t, f in pl.esculturas(circulo)(l)}["O dobro da duração"]
+        return {o[0].strip("@") for o in next(x for x in titulo(1)[0] if isinstance(x, pl.Escolha))[0]}
+    assert "SPWI301" in dobra(3)
+    assert not {"SPWI435", "SPWI416"} & dobra(4) and "SPWI403" in dobra(4)
+
+
+@PRECISA
 def test_copia_nao_cita_a_original():
     """29/12, medido pelo nucleo: 47 poderes copiados protegiam os aliados da magia original, e nao da copia"""
     l = Leitor(COPIA)

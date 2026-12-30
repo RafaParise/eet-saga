@@ -51,4 +51,15 @@ def test_ligado_no_mod_na_ordem_e_na_conferencia_final():
     assert "DESIGNATED 2380" in (RAIZ / "mods/univo_eet/univo_eet.tp2").read_text(encoding="utf-8")
     ordem = re.search(r'^ORDEM="([\d ]+)"', (RAIZ / "ferramentas/instalar_na_prova.sh").read_text(encoding="utf-8"), re.M)[1].split()
     assert max(ordem.index(x) for x in ("1110", "1130", "1200", "2080", "2100", "2370")) < ordem.index("2380") < ordem.index("1690")
-    assert (RAIZ / "ferramentas/provar_final.sh").read_text(encoding="utf-8").count("tem 2380") == 2
+    assert (RAIZ / "ferramentas/provar_final.sh").read_text(encoding="utf-8").count("tem 2380") == 3
+
+
+def test_toda_leitura_que_roda_conta_na_saida():
+    """30/12: quatro conferidores novos rodavam e a bateria nao lia o resultado: reprovados, a saida dela seguia 0"""
+    import re
+    s = (RAIZ / "ferramentas/provar_final.sh").read_text(encoding="utf-8")
+    parte = s[s.index("\nleitura)"):]
+    parte = parte[:parte.index(";;")]
+    linha = next(x for x in parte.splitlines() if x.lstrip().startswith('cat "$Q"'))
+    lido = set(re.findall(r"\$Q/([\w-]+)\.saida", linha)) | {n for g in re.findall(r"\{([^}]*)\}\.saida", linha) for n in g.split(",")}
+    assert set(re.findall(r"\br ([\w-]+) ", parte)) == lido

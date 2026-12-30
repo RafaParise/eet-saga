@@ -27,6 +27,9 @@
  *   1d8 por circulo; 0200 devolve de 10% a 60% da vida perdida. Sem a biblioteca, essas duas curam 0.
  *   O que a magia esculpida faz por um subfeitico (146 e 326) chega com o nome dele: a biblioteca lembra de que magia ele saiu (29/12/2026, provar_escultura.py).
  * P343. O elemento por cima do brilho da escola (2320, efeito 140) dura o tempo da magia; aqui ele encurta para o tempo de quem conjura mais depressa.
+ * P340 (componente 2400, override/uvpressa.txt). O motor soma tudo que encurta o tempo de conjurar e deixa chegar a 0: Traje de Vecna, Sangue de Kossuth e Chapeu de Mago faziam 83% das
+ *   magias do nivel 20 sairem na hora. Aqui, para a equipe e quem esta do lado dela, o total segue a magia Alacrity (Tome of Magic, p. 24): tempo 2 a 5 perde no maximo 1, 6 ou mais perde no
+ *   maximo 2, tempo 1 nao muda. Penalidade passa inteira. Inimigo fica como era: a pressa dele e da criatura, e os sequenciadores do SCS usam menos 10 por 1 segundo.
  * UtilRandInt (0x5a7b80) fica intacta: a prova do nucleo engancha ali. UVPERICIAS_LOG=arquivo anota cada decisao; UVPERICIAS_DADO="90 10": os d100 seguidos (so para a prova). */
 #define _GNU_SOURCE
 #include <elf.h>
@@ -38,6 +41,7 @@
 #include <strings.h>
 #include <sys/mman.h>
 #include <sys/random.h>
+#include <unistd.h>
 
 static const unsigned char ID[20] = {0x42, 0x47, 0x82, 0x1a, 0x11, 0x69, 0x2c, 0xc5, 0xa3, 0xe5, 0xa2, 0xa5, 0x5b, 0x72, 0x12, 0x54, 0xf0, 0xb1, 0x04, 0xeb};
 static uintptr_t base;
@@ -81,7 +85,8 @@ static const int LUTANDO[] = {0xad22b0, 0xad2208, 0xad2200, 0xad21f2, 0xad21b8, 
 #define ENXERGA F(int, 0x178b10, char *, const void *, const void *, const void *, int, int) /* CGameArea::CheckLOS */
 #define RETRATO F(short, 0x2e4d70, char *, int)          /* CInfGame::GetCharacterPortraitNum: -1 = nao e da equipe */
 #define EXIGE F(int, 0x29bb20, char *, int)              /* CRuleTables::GetSlotStealSkill: a linha da sltsteal.2da; 0 = nunca */
-#define DEMORA F(int, 0x15d210, char *, int)             /* CDerivedStats::GetCastingTime: o tempo de conjurar desta pessoa */
+#define TEMPO 0x15d210
+#define DEMORA F(int, TEMPO, char *, int)                /* CDerivedStats::GetCastingTime: o tempo de conjurar desta pessoa */
 #define NIVEL F(short, 0x15c550, char *, int)            /* CDerivedStats::GetMaximumLevel */
 #define TIPO_ITEM F(short, 0x232ba0, char *)
 #define MARCAS_ITEM F(unsigned, 0x232d90, char *) /* CItem::GetFlagsFile: 2 duas maos, 4 pode cair */
@@ -149,6 +154,28 @@ static int a_vista(char *s) { /* assassino do 13 e patrulheiro do 17 em diante *
     for (int i = 0; i < n; i++)
         if (quem[i].classe == CLASSE(s) && quem[i].kit == kit && NIVEL(ATRIB(s), CLASSE(s)) >= quem[i].nivel) return 1;
     return 0;
+}
+
+/* ---- P340: o tempo de conjurar com o teto do livro */
+#define FICHA_NOVA 0x1120 /* os dois lugares da ficha calculada dentro da pessoa, os mesmos da ATRIB */
+#define FICHA_VELHA 0x1dc0
+#define PESSOA (base + 0xcf9530) /* a tabela de funcoes do CGameSprite: diz que ali comeca uma pessoa */
+#define LADO(s) EM(unsigned char, (s) + 0x38) /* EA.IDS: 1 a 30 = a equipe e quem esta do lado dela */
+
+static int teto_da_pressa(int tempo) { return tempo >= 6 ? 2 : tempo >= 2 ? 1 : 0; }
+
+static int demora_nova(char *d, int tempo) { /* o GetCastingTime inteiro: 5 lugares o chamam, sempre com a ficha de dentro de uma pessoa */
+    static int ligado = -1;
+    int modo = EM(int, d + 0xcc), v = EM(short, d + 0xd0);
+    if (modo == 1) return v;
+    if (modo) return tempo < v ? tempo : v;
+    if (ligado < 0) ligado = !access("override/uvpressa.txt", F_OK);
+    if (ligado && v > teto_da_pressa(tempo)) {
+        char *s = d - FICHA_NOVA; /* esta conta fica dentro da pessoa nos dois casos; a outra, so se esta falhar */
+        if (EM(uintptr_t, s) != PESSOA) s = d - FICHA_VELHA;
+        if (EM(uintptr_t, s) == PESSOA && LADO(s) >= 1 && LADO(s) <= 30 && (v < 10 || RETRATO(JOGO, ID_DE(s)) != -1)) anota("pressa", s, tempo, v), v = teto_da_pressa(tempo);
+    }
+    return tempo > v ? tempo - v : 0;
 }
 
 /* ---- poderes das fichas */
@@ -574,6 +601,8 @@ __attribute__((constructor)) static void entra(void) {
     if (!certo) return;
     for (int i = 0; i < N; i++)
         if (memcmp((void *)(base + G[i].onde), G[i].b, G[i].n)) return;
+    static const unsigned char TEMPO_ERA[] = {0xf3, 0x0f, 0x1e, 0xfa, 0x48, 0x83, 0xec, 0x28, 0x8b, 0x97, 0xcc, 0x00, 0x00, 0x00}; /* trocada inteira: nao precisa do inicio velho */
+    if (memcmp((void *)(base + TEMPO), TEMPO_ERA, sizeof TEMPO_ERA)) return;
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;
     for (int i = 0; i < N; i++) {
@@ -584,6 +613,7 @@ __attribute__((constructor)) static void entra(void) {
     mprotect(t, 4096, PROT_READ | PROT_EXEC);
     for (int i = 0; i < N; i++)
         if (!troca(base + G[i].onde, G[i].novo)) return;
+    if (!troca(base + TEMPO, (void *)demora_nova)) return;
     if (mprotect((void *)((base + CHANCE_OURO) & ~4095ul), 4096, PROT_READ | PROT_WRITE)) nhist = 0; /* sem escrever ali, nada de punga: sem lista nada sai */
     anota("entrou", 0, N, 0);
 }

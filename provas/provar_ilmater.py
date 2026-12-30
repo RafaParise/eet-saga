@@ -189,13 +189,7 @@ def main(argv=None):
 
     def joga(nome, fases, passos, arq=None, base=None):
         d.r.shutil.rmtree(a.destino / nome, ignore_errors=True)
-        try:
-            for n, b in (arq or {}).items():
-                (over / n).write_bytes(b)
-            linhas = d.p.rodar(a.copia, a.destino, {nome: fases}, {nome: passos}, base=base, juntos=1)[nome]
-        finally:
-            for n in arq or {}:
-                (over / n).unlink(missing_ok=True)
+        linhas = d.p.rodar(a.copia, a.destino, {nome: fases}, {nome: passos}, postos={over / n: b for n, b in (arq or {}).items()}, base=base, juntos=1)[nome]
         print(*(f"   {y}" for y in linhas if y.startswith(("ERRO", "nao"))), sep="\n")
         (a.destino / nome / "linhas.txt").write_text("\n".join(linhas), encoding="utf-8")
 

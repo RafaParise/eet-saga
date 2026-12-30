@@ -1,0 +1,81 @@
+// pressa_do_livro.tph - P340 (Rafael), 30/12/2026: o que encurta o tempo de conjurar soma ate o teto do livro, e nenhuma magia sai na hora por causa de item.
+// Fonte: Alacrity, Tome of Magic (TSR, 1991), p. 24: tempo 2 a 5 perde 1, 6 a 9 perde 2, tempo 1 nao muda. Spells & Magic (clerigo) e Faiths & Avatars (Mystra): nunca abaixo de 1.
+// (1) uvpressa.txt liga o teto na biblioteca (ferramentas/pericias/pericias.c, demora_nova): vale para a equipe e aliados. (2) nenhum item ou magia encurta mais de 2. (3) os textos dizem o teto.
+// Ficam: criaturas (a pressa do chefe e dele) e os menos 10 por 1 segundo do SCS. Conferidor: ferramentas/pressa_do_livro.py. Teste: test_pressa_do_livro.py. Rodar duas vezes da no mesmo.
+<<<<<<<< .../uvpressa.txt
+Alacrity, Tome of Magic, p. 24
+>>>>>>>>
+COPY ~.../uvpressa.txt~ ~override/uvpressa.txt~
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_descr BEGIN END
+ACTION_FOR_EACH uv_ext IN itm spl BEGIN
+  COPY_EXISTING_REGEXP GLOB ~^.+\.%uv_ext%$~ ~override~
+    PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+      READ_LONG 0x6a uv_o
+      SET uv_tem = 0
+      FOR (uv_e = uv_o; uv_e + 0x30 <= SOURCE_SIZE; uv_e += 0x30) BEGIN
+        PATCH_IF SHORT_AT uv_e = 189 AND LONG_AT (uv_e + 8) = 0 AND LONG_AT (uv_e + 4) > 0 AND LONG_AT (uv_e + 4) < 10 BEGIN
+          SET uv_tem = 1
+          PATCH_IF LONG_AT (uv_e + 4) > 2 BEGIN WRITE_LONG (uv_e + 4) 2 END
+        END
+      END
+      PATCH_IF uv_tem BEGIN
+        READ_SLONG (~%uv_ext%~ STRING_EQUAL ~itm~ ? 0x54 : 0x50) uv_ref
+        PATCH_IF uv_ref > 0 AND uv_ref < 9999999 BEGIN DEFINE_ASSOCIATIVE_ARRAY uv_descr BEGIN ~%uv_ref%~ => ~%SOURCE_FILE%~ END END
+      END
+    END
+  BUT_ONLY
+END
+
+// a frase de cada item ou magia, e quanto ele encurta
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_frase BEGIN
+  ~Velocidade de lançamento de feitiços diminuída em 1~ => 1
+  ~Melhora o tempo de lançamento em 1~ => 1
+  ~Melhora o tempo de lançamento de feitiços em 1~ => 1
+  ~Melhora a velocidade de lançamento de feitiços em 1~ => 1
+  ~Melhora a velocidade de conjuração em 1~ => 1
+  ~Velocidade de Lançamento: +1~ => 1
+  ~Velocidade de Lançamento de Feitiços: +4~ => 2
+  ~Todos os tempos de lançamento são reduzidos em 2.~ => 2
+END
+ACTION_PHP_EACH uv_descr AS uv_ref => uv_de BEGIN
+  ACTION_GET_STRREF uv_ref uv_velho
+  ACTION_IF (~%uv_velho%~ STRING_CONTAINS_REGEXP ~limite de tudo somado~) != 0 BEGIN // 0 = achou
+    OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+      PHP_EACH uv_frase AS uv_diz => uv_n BEGIN
+        REPLACE_TEXTUALLY CASE_INSENSITIVE EXACT_MATCH ~%uv_diz%~ ~Tempo de lançamento: -%uv_n% (limite de tudo somado: -1 nos feitiços de tempo 2 a 5, -2 nos de 6 ou mais)~
+      END
+      REPLACE_TEXTUALLY EXACT_MATCH ~A redução passa a 2 no nível 12, 3 no nível 16 e 4 no nível 20.~ ~A redução passa a 2 no nível 12. O limite de tudo somado é 1 nos feitiços de tempo 2 a 5 e 2 nos de 6 ou mais.~
+    END
+    ACTION_IF (~%uv_novo%~ STRING_CONTAINS_REGEXP ~limite de tudo somado~) != 0 BEGIN // o marw201, a copia do jogo original, nao diz numero nenhum
+      OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+        REPLACE_TEXTUALLY EXACT_MATCH ~permitindo que ele lance feitiços mais rápido que o normal.~ ~permitindo que ele lance feitiços mais rápido que o normal. O limite de tudo somado é 1 nos feitiços de tempo 2 a 5 e 2 nos de 6 ou mais.~
+      END
+    END
+    ACTION_IF (~%uv_novo%~ STRING_CONTAINS_REGEXP ~limite de tudo somado~) = 0 BEGIN
+      STRING_SET_EVALUATE uv_ref ~%uv_novo%~
+    END ELSE BEGIN
+      ACTION_IF NOT ~%uv_velho%~ STRING_EQUAL ~~ BEGIN WARN ~pressa_do_livro: a descricao de %uv_de% (texto %uv_ref%) nao diz o tempo de lancamento na frase esperada~ END
+    END
+  END
+END
+
+// os dois kits que passavam do teto (docs/fichas-classes.json tem o mesmo texto)
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_kit BEGIN
+  ~DIVINER~, ~Lança mais rápido: 1 no 1, 2 no 8, 3 no 12, 4 no 16 e 5 no 20.~ => ~Lança mais rápido: 1 no 1 e 2 no 8. O limite de tudo somado é 1 nas magias de tempo 2 a 5 e 2 nas de 6 ou mais.~
+  ~PL_MYSTRA~, ~As magias dele saem 3 pontos mais rápidas; o mínimo é 1.~ => ~As magias dele de tempo 6 ou mais saem 2 pontos mais rápidas, e as de tempo 2 a 5, 1 ponto. É o limite de tudo somado.~
+END
+ACTION_PHP_EACH uv_kit AS uv_chave => uv_diz BEGIN
+  OUTER_SET uv_ref = 0 - 1
+  COPY_EXISTING - ~kitlist.2da~ ~override~
+    COUNT_2DA_ROWS 9 uv_lin
+    FOR (uv_i = 0; uv_i < uv_lin; ++uv_i) BEGIN
+      READ_2DA_ENTRY uv_i 1 9 uv_nome
+      PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~%uv_chave_0%~ BEGIN READ_2DA_ENTRY uv_i 4 9 uv_ref END
+    END
+  ACTION_IF uv_ref > 0 BEGIN
+    ACTION_GET_STRREF uv_ref uv_velho
+    OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN REPLACE_TEXTUALLY EXACT_MATCH ~%uv_chave_1%~ ~%uv_diz%~ END
+    ACTION_IF NOT ~%uv_novo%~ STRING_EQUAL ~%uv_velho%~ BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
+  END
+END

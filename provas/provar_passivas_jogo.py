@@ -121,15 +121,9 @@ def main(argv=None):
         r.shutil.copytree(p.BASE, base)
         gam = v.gam_de(base)
         gam.write_bytes(mm.forte(gam.read_bytes()))
-        try:
-            for n, b in arq.items():
-                (o.copia / "override" / n).write_bytes(b)
-            jogo = "log:UVREF.protegidos foto:antes log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
-            for c, z in p.rodar(o.copia, o.destino, {c: fases(g) for c, (_, g) in feitos.items()}, dict.fromkeys(feitos, jogo), base=base, juntos=1).items():
-                print(*(f"{c}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
-        finally:
-            for n in arq:
-                (o.copia / "override" / n).unlink(missing_ok=True)
+        jogo = "log:UVREF.protegidos foto:antes log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
+        for c, z in p.rodar(o.copia, o.destino, {c: fases(g) for c, (_, g) in feitos.items()}, dict.fromkeys(feitos, jogo), postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1).items():
+            print(*(f"{c}: {y}" for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     ruim = falta = certo = 0
     for c, (_, gente) in feitos.items():
         ss = q.dos_saves(o.destino / c)

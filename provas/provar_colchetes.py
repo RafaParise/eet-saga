@@ -98,14 +98,8 @@ def main(argv=None):
     if not o.so_comparar:
         arq = gente(mm.alvo(x, "a"))
         passos = "log:UVREF.abriu " + " ".join(f"log:UVREF.tela{i}[.] foto:fala{i}" for i in range(len(FALAS))) + " log:UVREF.cabeca[.] foto:cabeca log:UVREF.fim"
-        try:
-            for n, b in arq.items():
-                (o.copia / "override" / n).write_bytes(b)
-            for z in p.rodar(o.copia, o.destino, {"colchetes": fases()}, {"colchetes": passos}, juntos=1, extra=VE).values():
-                print(*(y for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
-        finally:
-            for n in arq:
-                (o.copia / "override" / n).unlink(missing_ok=True)
+        for z in p.rodar(o.copia, o.destino, {"colchetes": fases()}, {"colchetes": passos}, juntos=1, extra=VE, postos={o.copia / "override" / n: b for n, b in arq.items()}).values():
+            print(*(y for y in z if y.startswith(("ERRO", "nao"))), sep="\n", end="")
     log = o.destino / "colchetes/jogo.log"
     js = julgar(ler(log.read_text(errors="replace") if log.exists() else ""), x.tlk)
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRO':9} {z}" for ok, z in js), sep="\n")

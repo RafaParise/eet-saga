@@ -77,17 +77,11 @@ def main(argv=None):
         for caso in casos:
             arq = {f"uvdq{i}.cre": quem(molde, f"uvdq{i}", n, k) for i, (n, k, _) in enumerate(CASOS[caso])}
             arq |= {f"uvda{i}.cre": quem(molde, f"uvda{i}", 1, 2) for i in range(len(CASOS[caso]))}
-            try:
-                for n, b in arq.items():
-                    (o.copia / "override" / n).write_bytes(b)
-                passos = "log:UVREF.postos log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
-                for y in p.rodar(o.copia, o.destino, {caso: fases(caso)}, {caso: passos}, base=base, juntos=1)[caso]:
-                    if y.startswith(("ERRO", "nao")):
-                        caiu |= "o jogo morreu" in y
-                        print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)
-            finally:
-                for n in arq:
-                    (o.copia / "override" / n).unlink(missing_ok=True)
+            passos = "log:UVREF.postos log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
+            for y in p.rodar(o.copia, o.destino, {caso: fases(caso)}, {caso: passos}, postos={o.copia / "override" / n: b for n, b in arq.items()}, base=base, juntos=1)[caso]:
+                if y.startswith(("ERRO", "nao")):
+                    caiu |= "o jogo morreu" in y
+                    print(f"{caso}: {'QUEDA DO JOGO: ' if 'o jogo morreu' in y else ''}{y}", flush=True)
     js = [z for caso in casos for z in julgar(caso, o.destino / caso)]
     print(*(f"{'SEM PROVA' if ok is None else 'ok' if ok else 'ERRO'} {z}" for ok, z in js), sep="\n")
     return 1 if caiu or any(ok is False for ok, _ in js) else 2 if any(ok is None for ok, _ in js) else 0
