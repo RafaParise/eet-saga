@@ -289,6 +289,18 @@ def sem_cor(b):
     return bytes(b[:0x22]) + bytes(b[0x24:0x54]) + bytes(b[0x58:0x64]), cab, seus, ef(ig, ng)
 
 
+def decidido(n, b):
+    """o item de antes do 1200 com os efeitos de vestir que o 2420 mudou depois, por decisao nossa (docs/ITENS-EM-EQUILIBRIO.md); o proprio 2420 se confere em equilibrio_de_itens.py"""
+    from equilibrio_de_itens import MUDA
+    quer, b = MUDA.get(n.lower(), ({}, ""))[0], bytearray(b)
+    pf, i, k = struct.unpack_from("<IHH", b, 0x6A)
+    for o in range(pf + 48 * i, pf + 48 * (i + k), 48):
+        c = struct.unpack_from("<H", b, o)[0], struct.unpack_from("<i", b, o + 8)[0]
+        if c in quer:
+            struct.pack_into("<i", b, o + 4, quer[c])
+    return bytes(b)
+
+
 def conferir(jogo):
     j = Jogo(jogo, str(Path(__file__).resolve().parent))
     nomes, ruins = set(j.nomes(BAM)), []
@@ -301,7 +313,7 @@ def conferir(jogo):
         velhas, novas = (x[0x22:0x24].decode("latin1") for x in (a, d))
         if velhas == novas:
             ruins.append(f"{n}: continua com o boneco comum ({velhas})")
-        if sem_cor(a) != sem_cor(d):
+        if sem_cor(decidido(n, a)) != sem_cor(d):
             ruins.append(f"{n}: mudou mais do que o boneco")
         falta = [x for x in nomes if x[3:5] == velhas and (x[:3] in alturas(j) or x.startswith("WP") and x.endswith("INV")) and x[5:] != "OIN" and x[:3] + novas + x[5:] not in nomes]
         ruins += [f"{n}: faltam {len(falta)} desenhos, ex. {falta[0]}"] if falta else []

@@ -25,8 +25,8 @@ Instala e confere: `ferramentas/gerar_racas.py`. Prova em jogo: `provar_racas_no
 - As nove entram na lista de raças, depois do meio-orc. Para o motor são humanas até a pessoa chegar ao jogo; aí ela recebe a raça verdadeira (o número de RACE.IDS), os atributos e o resto. Vale para todos os criados da equipe, não só o protagonista.
 - **Atributos**: a nota rolada mais o ajuste, cortada na faixa do livro ("o que passar do máximo pode ser baixado até o limite"). A tela mostra a conta. Um ogro comporta 73 pontos e o jogo nunca rola menos de 75: sempre se perde algum.
 - **Classes**: a lista só mostra as do livro. O ogro mago só tem tendências leais.
-- **Aplicado**: vida extra, CA natural, infravisão, ajuste de ladrão (bolsos, fechaduras, armadilhas, furtividade, esconder), -1 no ataque sob o sol (orc, goblin, kobold), -4 e -2 do ogro e do meio-ogro contra gnomos e anões, dobro da experiência e poderes por nível do ogro mago.
-- **O motor não tem**: dano "como criatura grande"; ouvir, escalar e ler; voo; metamorfose em bípede comum; multiclasse guerreiro/xamã e xamã/ladrão; bônus de surpresa do bugbear; detectar construção.
+- **Aplicado**: vida extra, CA natural, infravisão, ajuste de ladrão (bolsos, fechaduras, armadilhas, furtividade, esconder), -1 no ataque sob o sol (orc, goblin, kobold), -4 e -2 do ogro e do meio-ogro contra gnomos e anões, dobro da experiência e poderes por nível do ogro mago; dano como criatura grande (componente 2110, pela raça do alvo) e, pelo tamanho, -1 no ataque e na armadura (SRD 3.5, Size Modifiers; componente 2540, P341) para gnoll, bugbear, meio-ogro, ogro e ogro mago.
+- **O motor não tem**: ouvir, escalar e ler; voo; metamorfose em bípede comum; multiclasse guerreiro/xamã e xamã/ladrão; bônus de surpresa do bugbear; detectar construção.
 - **Decisão**: o nível máximo por classe do livro fica escrito aqui e NÃO é aplicado, como o jogo já faz com anões, elfos e halflings.
 - **Não feito**: +1 dos gnomos contra kobolds e dos anões contra hobgoblins; quem é exportado da criação sem entrar no jogo sai como humano.
 """

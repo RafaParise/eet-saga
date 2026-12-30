@@ -22,7 +22,8 @@ def test_cada_raca_leva_os_numeros_do_livro():
         e = efeitos(r.magia(r.da_raca(nome, x)))
         assert e[0] == (72, r.RACAS[nome][1], 2, 0)
         assert [p for op, p, *_ in e if op == 18] == ([x["vida_nivel_1"]] if x["vida_nivel_1"] else [])
-        assert [(p, t) for op, p, t, _ in e if op == 0] == ([(x["ca"], 16)] if x["ca"] < 10 else [])
+        assert [(p, t) for op, p, t, _ in e if op == 0] == ([(x["ca"], 16)] if x["ca"] < 10 else []) + ([(-1, 0)] if r.grande(x) else [])
+        assert [p for op, p, *_ in e if op == 278] == ([-1] if r.grande(x) else [])  # SRD 3.5, tamanho grande (P341)
     assert [(p, s) for op, p, _, s in efeitos(r.magia(r.da_raca("meio-ogro", RACAS["meio-ogro"]))) if op == 178] == [(6, -4), (4, -2)]
 
 

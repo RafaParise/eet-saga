@@ -1,6 +1,7 @@
 """2430: a regra do lugar, e o componente com WeiDU de verdade num jogo de mentira (lojas, precos e travas), duas vezes igual."""
 import collections
 import json
+import re
 import shutil
 import struct
 import subprocess
@@ -19,7 +20,8 @@ def test_unico_so_depois_do_ultimo_lugar():
     vez = collections.Counter()
     assert v.lugar(x, {"BG1"}, vez)[0] == "SoD" and v.lugar(x, {"BG1", "SoD"}, vez)[0] == "BG2" and v.lugar(x, {"IWD1"}, vez)[0] == "SoD"
     assert v.lugar(x, {"BG2"}, vez)[0] == v.lugar(x, {"IWD2"}, vez)[0] == "ToB"
-    assert v.lugar(x, {"ToB"}, vez) == ("ToB", "hgkar01")            # o que ainda se acha em ToB nao fica em Saradush, que cai
+    for _ in range(6):  # o que ainda se acha em ToB nao fica em Saradush, que cai
+        assert v.lugar(x, {"ToB"}, vez) == ("ToB", v.KARTHIS) and v.lugar({**x, "tipo": "espada"}, {"ToB"}, vez) == ("ToB", v.ZEFIRO)
     assert v.lugar(x, set(), vez) == v.lugar(x, {"?"}, vez) == ("BG1", "highhedg")
     assert v.lugar({**x, "vende": "BG2", "loja": "ribald"}, {"BG1"}, vez) == ("BG2", "ribald")  # a forca manda
     assert v.lugar({**x, "classe": "COMUM"}, {"BG2"}, vez) == ("BG1", "highhedg")
@@ -29,7 +31,8 @@ def test_todo_item_da_proposta_tem_destino():
     fora = json.loads((v.DOCS / "venda-fora.json").read_text(encoding="utf-8"))
     tudo = {x["arquivo"] for x in json.loads((v.DOCS / "venda-proposta.json").read_text(encoding="utf-8"))}
     doc = (v.DOCS / "ITENS-A-VENDA.md").read_text(encoding="utf-8")
-    assert set(fora) - {"misc18", "misc19", "ohhcask"} <= tudo and all(len(m) > 30 for m in fora.values())
+    vende = set(re.findall(r"(?m)^\| \S+ \|[^|]*\|[^|]*\| (\S+) \| \d+ \|", doc))
+    assert vende == tudo - set(fora) and all(len(m) > 30 for m in fora.values())
     assert all(f" | {i} | " in doc or f"| {i} | " in doc for i in tudo)
 
 
@@ -55,7 +58,7 @@ def test_instala_duas_vezes_igual_e_o_conferidor_aprova(tmp_path):
     venda = [x for x in json.loads((v.DOCS / "venda-proposta.json").read_text(encoding="utf-8")) if x["arquivo"] not in fora]
     for x in venda:
         (t / f"override/{x['arquivo']}.itm").write_bytes(l.ler(x["arquivo"], "itm"))
-    lojas = {s for j in v.LOJAS.values() for g in j.values() for s in g} | {x["loja"] for x in venda if x["loja"]}
+    lojas = {s for j in v.LOJAS.values() for g in j.values() for s in g} | set(v.TRONO) | {x["loja"] for x in venda if x["loja"]}
     for s in lojas:
         (t / f"override/{s}.sto").write_bytes(l.ler(s, "sto"))
     for n in ("trigger", "action", "object", "ea", "general", "race", "class", "specific", "gender", "align"):
@@ -92,7 +95,7 @@ def test_unico_so_depois_do_ultimo_jogo_em_que_se_acha():
     fora = json.loads((v.DOCS / "venda-fora.json").read_text(encoding="utf-8"))
     proposta = [x["arquivo"] for x in json.loads((v.DOCS / "venda-proposta.json").read_text(encoding="utf-8"))]
     assert {x[1] for x in linhas} == set(proposta) - set(fora) and not any(x[3] == "?" for x in linhas)
-    jogo = {s: j for j, tipos in v.LOJAS.items() for ls in tipos.values() for s in ls} | {"hgkar01": "ToB", "sarbar01": "ToB"}
+    jogo = {s: j for j, tipos in v.LOJAS.items() for ls in tipos.values() for s in ls} | dict.fromkeys(v.TRONO, "ToB")
     for sto, item, classe, onde in linhas:
         if classe == "único" and onde != "em lugar nenhum" and sto in jogo:
             assert v.ORDEM.index(jogo[sto]) > max(v.ORDEM.index(k) for k in onde.split(", ") if k != "?") or jogo[sto] == "ToB", (sto, item, onde)

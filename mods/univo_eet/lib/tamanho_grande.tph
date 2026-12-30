@@ -1,0 +1,44 @@
+// tamanho_grande.tph - P341 (30/12/2026): as racas novas que o livro diz grandes (ogro, meio-ogro, ogro mago, gnoll, bugbear) pagam pelo tamanho.
+// Complete Book of Humanoids: sofrem dano como criatura grande; isso o 2110 ja faz, porque o dado contra grandes olha a raca do alvo. Faltava o resto do preco:
+// SRD 3.5, Combat, Size Modifiers, e Table of Creature Size and Scale: criatura grande tem -1 no ataque e -1 na armadura. Sem isso o ogro era obrigatorio no nivel 1 (equipe_de_racas.py: a melhor equipe sem ele, 87%).
+// Os mesmos efeitos do gerar_racas.py, no mesmo lugar: num jogo montado do zero as magias ja os trazem e aqui nada muda. Rodar de novo nao soma.
+ACTION_FOR_EACH uv_m IN uvrogr uvrmog uvrogm uvrgno uvrbug BEGIN
+  COPY_EXISTING ~%uv_m%.spl~ ~override~
+    READ_LONG 0x64 uv_ab
+    READ_LONG 0x6a uv_fx
+    READ_SHORT (uv_ab + 0x1e) uv_q
+    SET uv_ja = 0
+    FOR (uv_i = 0; uv_i < uv_q; ++uv_i) BEGIN
+      READ_SHORT (uv_fx + uv_i * 0x30) uv_op
+      PATCH_IF uv_op = 278 BEGIN SET uv_ja = 1 END
+    END
+    PATCH_IF uv_ja = 0 BEGIN
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 278 target = 2 power = 1 parameter1 = 0 - 1 timing = 9 resist_dispel = 2 insert_point = uv_q END
+      LPF ADD_SPELL_EFFECT INT_VAR opcode = 0 target = 2 power = 1 parameter1 = 0 - 1 timing = 9 resist_dispel = 2 insert_point = (uv_q + 1) END
+    END
+  BUT_ONLY
+
+  OUTER_SET uv_ref = 0 - 1 // o numero do texto muda de uma instalacao para outra: sai da tabela da tela de criacao
+  COPY_EXISTING - ~m_uvracd.lua~ ~override~
+    SET uv_o = INDEX_BUFFER (CASE_INSENSITIVE EVALUATE_REGEXP ~desc = [0-9]+, magia = '%uv_m%'~)
+    PATCH_IF uv_o >= 0 BEGIN
+      READ_ASCII uv_o uv_t (40)
+      INNER_PATCH ~%uv_t%~ BEGIN
+        REPLACE_EVALUATE CASE_SENSITIVE ~^desc = \([0-9]+\)~ BEGIN SET uv_ref = %MATCH1% END ~~
+      END
+    END
+  ACTION_IF uv_ref < 0 BEGIN FAIL ~tamanho_grande: a m_uvracd.lua mudou, nao achei o texto de %uv_m%~ END
+  ACTION_GET_STRREF uv_ref uv_velho
+  OUTER_SET uv_ja = 0 - 1
+  OUTER_SET uv_ha = 0 - 1
+  OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+    SET uv_ja = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~- Tamanho grande: ~)
+    SET uv_ha = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~- Classes: ~)
+    PATCH_IF uv_ja < 0 BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~- Classes: ~ ~- Tamanho grande: -1 no ataque e na classe de armadura, e sofre o dano que as armas causam em criaturas grandes.
+- Classes: ~
+    END
+  END
+  ACTION_IF uv_ja < 0 AND uv_ha < 0 BEGIN FAIL ~tamanho_grande: o texto de %uv_m% mudou~ END
+  ACTION_IF uv_ja < 0 BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
+END

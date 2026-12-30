@@ -1711,7 +1711,7 @@ INCLUDE ~univo_eet/lib/equilibrio_de_itens.tph~
 // P339 (Rafael, 29/12): todo item bom que nao tinha loja passa a ter; o unico so depois do ultimo lugar em que se acha, e com a trava dos outros unicos. Depois do 2420, que muda numero. Prova: vender_o_resto.py
 BEGIN @1633 DESIGNATED 2430 LABEL ~univo_eet-vender-o-resto~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
-REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~sarbar01.sto~ AND FILE_EXISTS_IN_GAME ~bdwaizah.sto~ AND FILE_EXISTS_IN_GAME ~hgkar01.sto~ @3
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~sarbar01.sto~ AND FILE_EXISTS_IN_GAME ~ambar01.sto~ AND FILE_EXISTS_IN_GAME ~bdwaizah.sto~ AND FILE_EXISTS_IN_GAME ~hgkar01.sto~ @3
 
 INCLUDE ~univo_eet/lib/vender_o_resto.tph~
 
@@ -1783,6 +1783,22 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/registro/registro_primeiro.d~ @3
 
 INCLUDE ~univo_eet/lib/registro_primeiro.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P306 e P307 (parise-linux, 30/12): cada fala sorteada sai uma vez so. Depois do 2520 e de tudo o que mexe em conversa; gerado na montagem. Confere: gerar_fala_uma_vez.py JOGO --instalado (univo-core)
+BEGIN @1646 DESIGNATED 2530 LABEL ~univo_eet-fala-uma-vez~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/falas/fala_uma_vez.d~ @3
+
+INCLUDE ~univo_eet/lib/fala_uma_vez.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P341 (30/12): quem o livro diz grande (ogro, meio-ogro, ogro mago, gnoll, bugbear) paga o tamanho. Confere: equipe_de_racas.py (0 raca obrigatoria) e gerar_racas.py conferir
+BEGIN @1647 DESIGNATED 2540 LABEL ~univo_eet-tamanho-grande~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvrogr.spl~ AND FILE_EXISTS_IN_GAME ~m_uvracd.lua~ @3
+
+INCLUDE ~univo_eet/lib/tamanho_grande.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista

@@ -219,3 +219,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2500 | Poderes de criaturas: duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz |
 | 2510 | Pergaminho de Liberdade que qualquer classe lê, nos templos e lojas que vendem o de Pedra para Carne |
 | 2520 | Quem sorteia o que vai dizer conta primeiro o que vai para o diário |
+| 2530 | Cada pessoa diz cada fala sorteada uma vez, e termina numa frase final; loja e missão continuam abertas |
+| 2540 | Raças grandes pagam pelo tamanho: ogro, meio-ogro, ogro mago, gnoll e bugbear com -1 no ataque e na armadura |

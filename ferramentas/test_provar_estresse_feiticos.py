@@ -160,6 +160,18 @@ def test_som_marcado_pelo_golpe_novo_vem_com_ele():
     assert e.outra_ficha(ficha(golpe, som), ficha(golpe, som, som), luta=True)                 # a recarga dobrou
 
 
+def test_feitico_marcado_para_o_fim_de_outro_dispara_e_sai():
+    """guerra g8, 30/12: gravou em 2369 s, releu em 2378; a SPWI505 venceu em 2373,6 e o 326 dela (lanca dw#blhda, a limpeza) disparou e saiu da ficha"""
+    for op in (326, 146, 172, 12):
+        fim = (op, 0, 43, 7, 35604, "SPWI505")
+        assert not e.outra_ficha(ficha(fim), ficha(), janela=(2369, 2378))
+        assert e.outra_ficha(ficha(fim), ficha(), janela=(2360, 2369))                             # sumiu antes da hora
+        assert e.outra_ficha(ficha(fim), ficha(fim, fim), janela=(2369, 2378))                     # a recarga dobrou
+        assert e.outra_ficha(ficha((*fim[:3], 1, 0, "SPWI505")), ficha(), janela=(2369, 2378))     # permanente nao tem hora
+    golpe = (142, 0, 41, 0x1000, 36486, "SPWI312")
+    assert not e.outra_ficha(ficha(), ficha(golpe, (326, 0, 0, 7, 36486, "SPWI312")), luta=True)
+
+
 def test_so_inimigo_de_pe_desculpa_a_vida_que_caiu():
     eu = lambda v: {**pessoa(), "vida": v}  # noqa: E731
     s = partida(venceu=retrato(20000, eu=eu(100), outro=pessoa(pos=(9, 9))), recarregou=retrato(20010, eu=eu(92), outro=pessoa(pos=(9, 9))))

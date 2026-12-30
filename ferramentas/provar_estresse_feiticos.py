@@ -55,7 +55,7 @@ LABIRINTO = 213         # o mesmo, mas acaba sozinho: enquanto dura o motor soma
 # no Labirinto de tempo fixo (tipo 1) quem solta e o 212, e o motor le o combate da area antes: em luta e com mais de 3 criaturas ativas ele poe outro 213 de 4 s, quantas vezes for preciso (CGameEffectFreedom::ApplyEffect, 28/12)
 LIBERDADE = 212
 MORTO = 0x800
-SOM = 174
+UMA_VEZ = {12, 146, 172, 174, 326}  # dano, lancar feitico, tirar feitico, som, lancar se: disparam e saem da ficha; em 15.848 fichas gravadas nenhum ficou permanente, com 7.730 esperando a hora (30/12)
 BATIDAS = 15             # por segundo: a hora de vencer de um efeito esta em batidas, a do save em segundos
 SNAPS = ("comeco", "lutou", "venceu", "recarregou")
 ESTADO = 0x20           # estados gravados na ficha (morto, pedra, congelado...)
@@ -373,11 +373,11 @@ def em_paz(antes, saves):
 def outra_ficha(a, b, luta=False, janela=(0, 0)):
     """a ficha `b`, de segundos depois da recarga, contradiz a `a` gravada? Sumir o que tem fim (hora marcada, ou as batidas contadas do 333) e o mundo andando; surgir efeito, sumir permanente ou mudar de estado nao. luta: ha inimigo de pe, entao a vida pode cair, e so cair, e golpe novo deixa efeito com hora de acabar: outra hora, porque o que estava no save volta com a mesma"""
     golpe = [e for e in b["efeitos"] if luta and e[3] in (0, 0x1000) and e not in a["efeitos"]]
-    horas = {e[4:] for e in golpe}  # o som do fim do golpe novo chega com ele, marcado para a mesma hora
-    golpe += [e for e in b["efeitos"] if e[0] == SOM and e[3] == 7 and e[4:] in horas and e not in a["efeitos"]]
+    horas = {e[4:] for e in golpe}  # o som (ou outro disparo) do fim do golpe novo chega com ele, marcado para a mesma hora
+    golpe += [e for e in b["efeitos"] if e[0] in UMA_VEZ and e[3] == 7 and e[4:] in horas and e not in a["efeitos"]]
     tem = lambda f: collections.Counter(e[:4] + e[5:] for e in f["efeitos"])  # noqa: E731
-    # o som marcado para o fim do feitico (modo 7) toca e sai; janela: (hora de gravar, hora de reler). So o som: outro efeito desse modo teria de ficar
-    tocou = collections.Counter(e[:4] + e[5:] for e in a["efeitos"] if e[0] == SOM and e[3] == 7 and janela[0] * BATIDAS < e[4] <= (janela[1] + 1) * BATIDAS)
+    # o que dispara uma vez so, marcado para o fim do feitico (modo 7), dispara e sai; janela: (hora de gravar, hora de reler). Outro efeito desse modo teria de ficar
+    tocou = collections.Counter(e[:4] + e[5:] for e in a["efeitos"] if e[0] in UMA_VEZ and e[3] == 7 and janela[0] * BATIDAS < e[4] <= (janela[1] + 1) * BATIDAS)
     sumiu = [e for e in tem(a) - tem(b) - tocou if e[3] not in (0, 0x1000) and e[0] != 333]
     fogo = any(e[0] == 333 or e[3] in (0, 0x1000) for e in tem(a))
     return bool(sumiu or tem(b) - tem(a) - tem({"efeitos": golpe}) or a["estado"] != b["estado"] or a["vida"] != b["vida"] and not (fogo or luta and b["vida"] < a["vida"]))

@@ -82,5 +82,12 @@ ACTION_IF FILE_EXISTS_IN_GAME ~uvfada3.spl~ THEN BEGIN
   COPY_EXISTING ~uvfada3.spl~ ~override~
     READ_STRREF 0x50 texto
     PATCH_IF STRING_LENGTH ~%texto%~ < 40 BEGIN SAY 0x50 @8604 END
+    // com texto ele se da a um personagem, e o 2450 ja passou: nato, de nivel 1 e no botao de habilidades, como os outros de la (P317). O roteiro da ninfa nao olha estes campos
+    WRITE_SHORT 0x1c 4
+    READ_LONG 0x34 uv_v
+    PATCH_IF uv_v < 1 BEGIN WRITE_LONG 0x34 1 END
+    READ_LONG 0x64 uv_o
+    READ_SHORT 0x68 uv_q
+    FOR (uv_k = 0; uv_k < uv_q; ++uv_k) BEGIN WRITE_SHORT (uv_o + 40 * uv_k + 2) 4 END
   BUT_ONLY
 END

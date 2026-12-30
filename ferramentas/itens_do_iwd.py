@@ -21,6 +21,8 @@ from lojas_itens import Leitor  # noqa: E402
 
 COPIAS = {"cdgloom": "cynicis", "cdmyr": "myrloch", "cdxbowbm": "lxbowbm"}  # iwd1_eet/iu_iwd/iu_iwd.tph faz estes a partir daqueles
 SEM_TRAVA = {"zzg7ts"}  # o iwdfixpack, dentro do iwd1_eet, muda a velocidade para 2; original, ingles e portugues dizem 6
+# decisao nossa depois do original, com fonte em docs/ITENS-EM-EQUILIBRIO.md: item -> {(campo, golpe): valor}. O 2420 baixa este acerto de 4 para 2, o mesmo 2 do iwd1_eet, e a trava nao o ve
+DECIDIDOS = {"uhxbw3b": {("Acerto", 0): 2}}
 CABECA = {"Forca minima": (0x26, "<H"), "Peso": (0x4C, "<I")}
 GOLPE = {"Velocidade": (0x12, "<B"), "Acerto": (0x14, "<h"), "Lados do dado": (0x16, "<B"), "Dados": (0x18, "<B"), "Dano somado": (0x1A, "<h")}
 
@@ -35,8 +37,8 @@ def item(b):
     return b[:8] == b"ITM V1  " and len(b) >= 0x72
 
 
-def acertar(b, original, do_mod, trava=True):
-    """(item certo, [(campo, golpe, tinha, original)], [os que outro mod mudou])"""
+def acertar(b, original, do_mod, trava=True, nossos=None):
+    """(item certo, [(campo, golpe, tinha, original)], [os que outro mod, ou decisao nossa, mudou])"""
     if not (item(b) and item(original)) or campos(b).keys() != campos(original).keys():
         return b, [], []
     certo, mudou, alheio, mod = bytearray(b), [], [], campos(do_mod) if item(do_mod) else {}
@@ -44,7 +46,7 @@ def acertar(b, original, do_mod, trava=True):
         tem, quer = struct.unpack_from(f, b, p)[0], struct.unpack_from(f, original, campos(original)[c][0])[0]
         if tem == quer:
             continue
-        if trava and (c not in mod or struct.unpack_from(mod[c][1], do_mod, mod[c][0])[0] != tem):
+        if (nossos or {}).get(c) == tem or trava and (c not in mod or struct.unpack_from(mod[c][1], do_mod, mod[c][0])[0] != tem):
             alheio.append((*c, tem, quer))
             continue
         struct.pack_into(f, certo, p, quer)
@@ -82,7 +84,7 @@ def main(argv=None):
         if nome not in do_mod:  # nao veio do Icewind Dale: o nome e de um item do Baldur's Gate
             continue
         b, q = l.ler(nome, "itm"), o.ler(nome, "itm")
-        certo, mudou, alheio = acertar(b, q, do_mod[nome].read_bytes(), nome not in SEM_TRAVA)
+        certo, mudou, alheio = acertar(b, q, do_mod[nome].read_bytes(), nome not in SEM_TRAVA, DECIDIDOS.get(nome))
         if item(b) and item(q) and campos(b).keys() != campos(q).keys():
             sem_golpe.append(nome)
         titulo = l.txt(struct.unpack_from("<i", b, 0xC)[0]) if item(b) else ""

@@ -63,6 +63,10 @@ def magia(efeitos):
     return bytes(b) + b"".join(efeitos)
 
 
+def grande(r):
+    return any("criatura grande" in x for x in r["outros"])
+
+
 def da_raca(nome, r):
     """os efeitos fixos da raca (fora os atributos, que dependem da rolagem)"""
     out = [efeito(72, RACAS[nome][1], 2, timing=1)]
@@ -76,6 +80,8 @@ def da_raca(nome, r):
         out += [efeito(178, GNOMO, 4, especial=-4), efeito(178, ANAO, 4, especial=-4 if nome == "ogro" else -2)]
     if nome == "ogro mago":
         out += [efeito(104, 50, 2)] + [efeito(171, res=m.encode()) for m, _, _ in PODERES[1]]
+    if grande(r):  # SRD 3.5, Size Modifiers: -1 no ataque e na armadura; o componente 2540 poe o mesmo nos jogos ja montados. O dano contra grandes e o 2110, pela raca
+        out += [efeito(278, -1), efeito(0, -1)]
     return out
 
 
@@ -140,6 +146,8 @@ def descricao(nome, r):
               "- Precisa do dobro da experiência para subir de nível.", "- Só tendências leais."]
     if r["ladrao"] and (l := ", ".join(f"{sinal(v)}% {n}" for v, n in zip(r["ladrao"], NOME_LADRAO) if v)):
         t.append(f"- Como ladrão: {l}.")
+    if grande(r):
+        t.append("- Tamanho grande: -1 no ataque e na classe de armadura, e sofre o dano que as armas causam em criaturas grandes.")
     t += ["- Classes: " + ", ".join(bonito(c) for c in [*r["niveis"], *(m for m in r["multi"] if m not in SEM_MOTOR)]) + ".", "", "Fonte: The Complete Book of Humanoids."]
     return "\n".join(t)
 

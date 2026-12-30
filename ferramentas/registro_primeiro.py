@@ -16,6 +16,7 @@ import missoes  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 COMPONENTE = "2520"
+DEPOIS = "2530"
 MARCA = re.compile(rb'"UVR[0-9A-F]{8}"')
 
 
@@ -24,6 +25,9 @@ def conferir(jogo, backup=None):
     jogo = Path(jogo)
     backup = backup or jogo / "univo_eet/backup" / COMPONENTE
     agora = Leitor(jogo)
+    for p in (jogo / "univo_eet/backup" / DEPOIS).glob("*"):  # o 2530 troca o gatilho destas falas: a conferencia deste e do jogo como ele o deixou (a do 2530: gerar_fala_uma_vez.py JOGO --instalado)
+        if p.suffix.lower() == ".dlg":
+            agora.over[p.name.lower()] = p
     mexidas = {n for n in agora.nomes("dlg") if MARCA.search(agora.ler(n, "dlg"))}
     velhas = {p.name.lower(): p for p in backup.glob("*") if p.suffix.lower() == ".dlg"}
 

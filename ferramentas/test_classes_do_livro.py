@@ -53,6 +53,28 @@ def test_montagem():
 
 
 @PRECISA
+def test_cor_escolhida_depois_do_nivel():
+    """30/12, prova da guerra: o discipulo de nivel 15 que so entao escolheu a cor ficava sem sopro e sem garras, porque a tabela pergunta a cor uma vez, no nivel"""
+    m = c.montar(Leitor(COPIA))
+    nome = lambda e: e[20:28].rstrip(b"\0").decode("latin1").lower()  # noqa: E731
+    opcoes = m.menus["uvds01_x"]
+    assert len(opcoes) == len(pl.CORES)
+    chama = set()
+    for s in opcoes:
+        efs = c.so_efeitos(m.spl[s][0])
+        k, (passa,) = [e[0] | e[1] << 8 for e in efs], [e for e in efs if e[:2] == b"\x46\x01"]
+        assert k.index(328) < k.index(326) and passa[12] == 4 and int.from_bytes(passa[14:18], "little") == 1  # depois de a cor estar na ficha
+        chama.add(nome(passa))
+    dentro = c.so_efeitos(m.spl[chama.pop()][0])
+    assert not chama and all(e[:2] == b"\x46\x01" and nome(e) in m.spl for e in dentro)
+    # os mesmos feiticos que a tabela entrega, cada um so para quem passou do nivel dele, e nada para quem escolhe no nivel 1
+    tem = [(int.from_bytes(e[4:8], "little") + 1, nome(e)) for e in dentro]
+    assert [n for n, _ in tem] == [3, 17, 20, 4, 8, 12, 15, 6, 7]
+    da_tabela = {(n, x[3:].lower()) for li in m.linhas["DRAGON_DISCIPLE"] for n, x in li.items()}
+    assert set(tem) <= da_tabela
+
+
+@PRECISA
 def test_montar_de_novo_da_no_mesmo():
     """duas montagens iguais, e as tres escolhas de feitico do paladino de Mystra abrem cada uma as suas janelas"""
     l = Leitor(COPIA)
@@ -380,3 +402,25 @@ def test_nada_vem_depois_de_um_gatilho():
                 ruim |= {n} if e[2] in alvos else set()
                 alvos |= {e[2]} if e[:2] == b"\xe8\0" else set()
     assert not ruim
+
+
+def test_p341_postura_furias_e_o_que_paladino_patrulheiro_e_ladrao_ganham():
+    """os numeros que tiraram a classe guerreiro e o Anao defensor de obrigatorios (equipe_de_seis.py, 30/12/2026)"""
+    de = lambda kit, titulo: next(p for p in pl.PODERES if p.kit == kit and p.titulo == titulo)  # noqa: E731
+    soma = lambda efs, op: sum(x.p1 for x in efs if x.op == op)  # noqa: E731
+    postura = de("DWARVEN_DEFENDER", "Postura Defensiva").forma
+    assert [soma(postura(n), 0) for n in (1, 7, 8, 30)] == [2, 2, 4, 4] and {86, 87, 88, 89} <= set(postura(1)[0].p1) and 176 in postura(15)[0].p1
+    furia = de("BARBARIAN", "Fúria Bárbara").forma
+    assert [soma(furia(n), 44) for n in (1, 11, 20)] == [2, 3, 4] == [soma(furia(n), 10) for n in (1, 11, 20)]
+    louco = de("BERSERKER", "Enfurecer").forma
+    assert (soma(louco(1), 278), soma(louco(1), 73), soma(louco(1), 18)) == (1, 3, 5) and (soma(louco(20), 278), soma(louco(20), 73)) == (3, 6)
+    for kit in ("PALADIN", "CAVALIER", "INQUISITOR", "UNDEAD_HUNTER", "BLACKGUARD", "PL_HELM", "PL_ILMATER", "PL_MYSTRA"):
+        p = de(kit, "Destruição Divina")
+        assert [sum(x <= n for x in p.niveis) for n in (1, 2, 5, 9, 19)] == [0, 2, 6, 9, 15]
+        assert [p.forma(n)[1].res.efs[0].dado for n in (2, 9, 17)] == [(2, 8), (3, 8), (4, 8)] and p.forma(2)[1].res.uma
+    for kit in ("RANGER", "FERALAN", "STALKER", "BEASTMASTER"):
+        p = de(kit, "Marca do Caçador")
+        assert [sum(x <= n for x in p.niveis) for n in (1, 5, 9, 13, 17)] == [2, 3, 4, 5, 6]
+        assert [p.forma(n)[1].dur for n in (1, 2)] == [pl.TURNO, pl.HORA] and {x.op for x in p.forma(2)} == {321, 248, 249}
+    for kit in ("THIEF", "ASSASIN", "BOUNTY_HUNTER", "SWASHBUCKLER", "SHADOWDANCER"):
+        assert {x.op: x.p1 for x in de(kit, "Esquiva instintiva").niveis[5]} == {86: 15, 87: 15, 88: 15, 89: 15}

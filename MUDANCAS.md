@@ -4,13 +4,36 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- P339: citados medidos de novo sobre a leva 15 (171 entram, 0 por decidir; so muda a divisão entre lojas)
+- 2500: o Encantar Pessoa da ninfa lança quando dado a um personagem (leitura da leva 15), com teste
+- Merge branch 'main' into trab-citados
+- Merge branch 'trab-tel-poderes' into trab-citados
+- Merge branch 'trab-tel-guerra' into trab-citados
+- Equipe_de_racas: diz a folga por nível (o drow passa com 95,8% no nível 1)
+- Poderes_motivos: a canção do escaldo da leva 15, sem o Mestre escaldo
+- Bonecos_gigantes: a leitura conhece o que o 2420 mudou no Gorro do Gigante Triste
+- Itens_do_iwd: a decisão do 2420 (Besta Pesada da Velocidade +2) não e mais acusada nem desfeita; pergunta de andamento triada
 - Corrigir_textos: numa copia _prova-*, a trava do WeiDU olha so a própria copia
+- P355: a página do que se furta de animal ganha o que o livro diz de cada um, a peça presa a história e o que falta ler
+- P341 e P200: prova em partida dos poderes de 30/12 (2190), 22 de 22 no notebook
+- 2450: a Aura Sagrada passa a proteger também quem a lança; a cegueira de quem ataca (op 232) vai pela area, como a descrição promete
+- P303: prova da guerra do Dragonspear, dois casos em 0 no notebook
+- Equipe_de_seis e equipe_de_racas: --fonte mede o 2190 desta pasta por cima do jogo, sem instalar; docs/EQUIPE-DE-SEIS.md
+- Teste dos números do P341 no arquivo que le a fonte do ramo
+- P341: Anão defensor e classe guerreiro deixam de ser obrigatorios. Postura, fúria do bárbaro e do Louco Furioso pelos livros; Destruição Divina (paladinos), Marca do Caçador (patrulheiros), Esquiva instintiva (ladrões); canto do escaldo sem armadura no nível 1
+- Equipe_de_seis (P341): os poderes de uso por dia entram na conta; o Anão defensor e a classe guerreiro aparecem como obrigatorios. Abre o jogo uma vez por nível (11 s)
 - Roteiros .sh: o git passa a guardar a permissao de execucao que eles ja tem no disco
 - Vaga.sh: volta a permissao de execucao (o git a guardava sem ela, e a juncao do a7c40dc a tirou do disco)
 - Vaga.sh: com menos de 500 MB livres na troca, no máximo 2 partidas ou instalacoes; teste com memória de mentira
+- 2540 (P341): racas grandes pagam pelo tamanho (SRD 3.5, -1 no ataque e na armadura); equipe_de_racas conta o dano contra grandes
+- Equipe_de_racas.py (P341): a raça na equipe de seis; na leva 13 o ogro e obrigatório no nível 1
+- P339: o Trono vende em três lojas; o Zefiro, em Amkethran, fica com armas e armaduras, e o hgkar01 e a Floresta do Norte (o código o dava como Amkethran)
 - Quedas da _prova-poderes fechadas, P317 provado em copia
 - P339: nota do pedido com os números certos
+- P339: o que o Cespenar forja fica a venda (menos os dois acima da régua), gemeos viram um so, e o conferidor acusa nome repetido na própria lista
 - Duas quedas fechadas
+- P306, P307: componente 2530, cada fala sorteada sai uma vez so (gerador do parise-linux); entra na leva 16
+- P339: os itens citados ganham loja (170 entram, com a 2430 vai a 563), e o que fica fora tem motivo
 - Merge trab-tel-gestos-final: gestos dos oficios provados em partida, furto na virtude
 - Foto_jogo espera o BALDUR.SAV
 - P352 a P355, P333: gestos dos oficios provados em partida nos três corpos, e o furto volta a contar na virtude
@@ -510,7 +533,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Contagem das páginas do Luth: 22
 - Bloco 92: livros do Vale provados em partida; guia com 615 missões; Ano da Alma Fria com um nome so
 - Magias contra o livro do AD&D 2a edição, por programa: círculo, escola, tempo, duração e salvamento (P138, P276)
-- P290 e P291: as páginas do mago abrem e fecham o livro de cada Icewind Dale (1810); leitor de roteiros lia 0 de 951 anotacoes; textos do Luth para aprovar
+- P290 e P291: as páginas do mago abrem e fecham o livro de cada Icewind Dale (1810); leitor de roteiros lia 0 de 951 anotações; textos do Luth para aprovar
 - P284: do BG2 a Nashkel pelo mapa, visto em partida com os dois controles; a prova entende quem não saiu
 - Itens: a régua passa a ler o dano de arco, besta e funda (P138); 2 fundas iguais ao original, com motivo
 - Provar_cena_chegada --so: anota a conta da interface que valia em cada chegada (P50)
@@ -603,10 +626,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P227/P228: 7o e 8o da equipe entram pela tela do jogo e ganham retrato com item, mochila e barra (1650, provado em copia); 1640 na candidata; reguas do 1610
 - P233: prova em jogo dos sete diarios, entrega, botão e anotação certa em cada um
 - P233: um diario de cada jogo para colecionar (livro de couro com o emblema, botão Abrir o diario)
-- P232: prova das quatro passagens da saga com o diario cheio (289 anotacoes)
+- P232: prova das quatro passagens da saga com o diario cheio (289 anotações)
 - P240: medida em jogo dos pontos de surgimento (ainda sem resultado); P232: a prova fecha a tela do Prologo
 - P228/P231: mochila, ficha e magias dos dois convidados em partida (biblioteca convidados.so); clique e barra próprios
-- P232: o fim do Icewind Dale 1, do Heart of Winter e do 2 conclui as anotacoes do diario em vez de apagar 84, 31 e 174 delas (diario_iwd.tph, fora do tp2
+- P232: o fim do Icewind Dale 1, do Heart of Winter e do 2 conclui as anotações do diario em vez de apagar 84, 31 e 174 delas (diario_iwd.tph, fora do tp2
 - Falas em dia
 - P239 e P240 registrados: inimigos sorteados e quantidade a altura da equipe
 - P227/P228/P231: prova dos dois convidados juntos e o que o motor permite; nome do 1570 corrigido
@@ -764,7 +787,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P191 a P194 registrados: passivas das racas, luz e escuridão, tracos no modelo
 - P166: provas da fila de equipe cheia e do sorteio com ritmo ajustavel
 - P172 e P173: componentes 1230 e 1240 com conferidor e teste; P171: prova volta ao mundo pela Lua; aval dos talentos; P182 a P190 registrados
-- P179 a P181 registrados; causa dos feitiços inuteis na dificuldade máxima; prova do save do começo; roteiro da montagem
+- P179 a P181 registrados; causa dos feitiços inúteis na dificuldade máxima; prova do save do começo; roteiro da montagem
 - P122: bonecos gigantes, prova em jogo e motivos da cobertura; P169: leitor dos gatilhos de chefe
 - P174 a P178: primeira colheita de bugs conhecidos, medida na versão final; guarda sem equipe tirada
 - P171: causa do save do começo e componente 1210; guarda sem equipe no roteiro; P81 e P164 prontos; P172 e P173 registrados

@@ -7,7 +7,7 @@ Uma linha por poder; o nome e o da ficha, de onde saem nivel, regra e texto (o t
   usos(kit, nome, [niveis], magia)                           mais usos de um poder que o jogo ja tem
   junto(kit, nome)                                           so o texto: o efeito esta no feitico de outro poder da mesma ficha
 No lugar do recurso: [efeitos] = um feitico so para eles; Golpe(efeitos) = o proximo golpe os leva e acaba (248 ou 249), Golpe(efeitos, False) = todo golpe; Area(projetil, hostil, efeitos) = lanca em volta de si (146),
-ou de rodada em rodada, no 272. ef("=MAGIA") copia os efeitos da magia sem mexer, com o nome dela trocado pelo do poder; p1 = um opcode que nao vai.
+ou de rodada em rodada, no 272. ef("=MAGIA") copia os efeitos da magia sem mexer, com o nome dela trocado pelo do poder; p1 = o opcode, ou os opcodes entre parenteses, que nao vao.
 Efeito: ef(opcode, p1, p2, segundos, recurso, ...). Segundos 0 = na hora; None = para sempre. Sinais conferidos em itens do jogo: positivo e bom para quem recebe em 0, 33 a 37, 278, 325, 189, 190 e 301.
 """
 from collections import namedtuple
@@ -21,6 +21,7 @@ Arma = namedtuple("Arma", "base encanto dado golpe mao so nome soma", defaults=(
 # bicho feito de outro do jogo ("@nome" = o que o .eff chama): vida, niveis a mais, armadura melhor, acerto, dano, ataques e atributos
 Bicho = namedtuple("Bicho", "base nome vida niveis ca acerto dano ataques forca destreza arma servo", defaults=(None, 0, 0, 0, 0, 0, 0, 0, 0, None, False))  # servo: com o roteiro de quem e chamado, no lugar do de inimigo; "parado" = sem roteiro, sem fala e so com a arma dada
 Tardio = namedtuple("Tardio", "de")  # de() = a lista de um feitico que tambem cita quem o cita: o nome entra no fim da montagem
+Passados = namedtuple("Passados", "kit nomes")  # os degraus ja vencidos destes poderes, que perguntaram por uma escolha antes de ela ser feita; o nome entra no fim da montagem
 Escolha = namedtuple("Escolha", "opcoes")  # outra janela de escolha, aberta por uma opcao: ((titulo, forma), ...); fazer fora do lambda, para ser sempre a mesma
 Copia = namedtuple("Copia", "magia")  # a magia do jogo como poder nato, com o nome e a descricao dela
 Eff = namedtuple("Eff", "op p1 p2 esp p3 p4")  # efeito V2 inteiro, para o que so ele diz (o 345 por tipo de arma); entra pelo 177
@@ -256,7 +257,7 @@ dado("FIGHTER", "Olhar que intimida", [21] * 3, lambda n: [ef(326, 4, "NIVEL<=n"
      projetil=AREA_INIMIGOS_9M, hostil=True, icone="SPCL908", vel=0)
 
 # ---- kits de guerreiro
-sempre("DWARVEN_DEFENDER", "Escudo do ofício", {n: [ef(0, 1)] for n in (8, 11, 14, 17)})
+junto("DWARVEN_DEFENDER", "Escudo do ofício", 1)  # a armadura do livro vai dentro da postura, no lugar dos 50% de resistencia (P341)
 sempre("DWARVEN_DEFENDER", "Costas guardadas", {13: [ef(292, 0, 1)]})
 sempre("KENSAI", "Desviar flechas", {15: [ef(0, 4, 2)]})
 sempre("KENSAI", "Mestre do iaijutsu", {19: [ef(190, 10)]})
@@ -293,7 +294,7 @@ menu("THIEF", "Golpe improvisado", [16, 21, 26], [(t, lambda n, e=e: [ef(321, re
 # ---- furias e postura: o feitico do jogo com o que o livro soma por nivel, no lugar dele
 FURIA = [1, *range(5, 50, 4)]
 AREA_DE_MEDO = [ef(24, 0, 0, 2 * RODADA + 3, salva=(FEITICO, -5))]
-dado("BARBARIAN", "Fúria maior", FURIA, lambda n: [ef("=SPCL152"), *([ef(o, faixa(n, (11, 2), (20, 4)), 0, 5 * RODADA) for o in (44, 10)] if n >= 11 else []), *([ef(37, 2, 0, 5 * RODADA)] if n >= 14 else []),
+dado("BARBARIAN", "Fúria maior", FURIA, lambda n: [ef("=SPCL152", (44, 10)), *[ef(o, faixa(n, (1, 2), (11, 3), (20, 4)), 0, 5 * RODADA) for o in (44, 10)], *([ef(37, 2, 0, 5 * RODADA)] if n >= 14 else []),
                                                    *([ef(232, 0, 4, 5 * RODADA, [ef(208, 1, 0, RODADA), ef(206, res="*", dur=DIA)], esp=1)] if n >= 11 else []),  # 206: uma vez por dia
                                                    *([ef(146, 0, 1, 0, Area(AREA_INIMIGOS_9M, True, AREA_DE_MEDO), alvo=1)] if n >= 24 else [])], icone="SPCL152", vel=0, troca=("SPCL152", "novo"), titulo="Fúria Bárbara")
 junto("BARBARIAN", "Fúria que não cai", 11)
@@ -306,7 +307,7 @@ def a_parte(gatilho):
     return ef(146, 0, 1, 0, [gatilho], alvo=1)
 
 
-dado("BERSERKER", "Frenesi", FURIA, lambda n: [ef("=SPCL321", 146 if n >= 17 else 0), *([ef(1, 6, 0, TURNO)] if n >= 6 else []), *([ef(73, 1, 0, TURNO)] if n >= 9 else []),
+dado("BERSERKER", "Frenesi", FURIA, lambda n: [ef("=SPCL321", (0, 278, 73, 18, 17, 12, *([146] if n >= 17 else []))), ef(278, 1, 0, TURNO), ef(73, 3, 0, TURNO), ef(18, 5, 3, TURNO), ef(17, 5, 0, 0), *([ef(1, 6, 0, TURNO)] if n >= 6 else []), *([ef(73, 1, 0, TURNO)] if n >= 9 else []),
                                                *([a_parte(ef(232, 2, 1, TURNO, [ef(24, 0, 0, 2 * RODADA, salva=(FEITICO, 0))], esp=1))] if n >= 10 else []),
                                                *([a_parte(ef(232, 0, 4, TURNO, [ef(208, 1, 0, RODADA)], esp=1))] if n >= 12 else []), *([ef(278, 2, 0, TURNO), ef(73, 2, 0, TURNO)] if n >= 20 else [])],
      icone="SPCL321", vel=0, troca=("SPCL321", "novo"), titulo="Enfurecer")
@@ -314,7 +315,7 @@ junto("BERSERKER", "Presença que intimida", 10)
 junto("BERSERKER", "Frenesi sem morte", 12)
 junto("BERSERKER", "Fôlego de ferro", 17)
 junto("BERSERKER", "Fúria poderosa", 20)
-dado("DWARVEN_DEFENDER", "Defesa sem medo", [1, *range(4, 49, 4)], lambda n: [ef("=SPDWD02", 176 if n >= 15 else 0), *([ef(101, 0, 24, TURNO), ef(161, dur=0)] if n >= 11 else []), *([ef(176, 75, 2, TURNO)] if n >= 15 else [])],
+dado("DWARVEN_DEFENDER", "Defesa sem medo", [1, *range(4, 49, 4)], lambda n: [ef("=SPDWD02", (86, 87, 88, 89, *([176] if n >= 15 else []))), ef(0, faixa(n, (1, 2), (8, 4)), 0, TURNO), ef(44, 1, 0, TURNO), ef(10, 2, 0, TURNO), *([ef(101, 0, 24, TURNO), ef(161, dur=0)] if n >= 11 else []), *([ef(176, 75, 2, TURNO)] if n >= 15 else [])],
      icone="SPDWD02", vel=0, troca=("SPDWD02", "novo"), titulo="Postura Defensiva")
 junto("DWARVEN_DEFENDER", "Defesa que anda", 15)
 dado("DWARVEN_DEFENDER", "Defesa renovada", [17], lambda n: [ef(324, 81, 111, 0, "*"), ef(17, 0, 0, 0, dado=(5, 8))], icone="SPPR401", vel=0)
@@ -413,7 +414,8 @@ def pela_cor(efs):
     return [ef(326, e, "SPLSTATE=n", 0, efs(x)) for e, x in ELEMENTOS.items()]
 
 
-menu("DRAGON_DISCIPLE", "Cor do dragão", [1], [(t, lambda n, e=e: [ef(328, 0, e, esp=1), ef(172, res="^", dur=0, alvo=1)]) for t, e in CORES], icone="SPDD03", vel=0)
+DA_COR = Passados("DRAGON_DISCIPLE", ("Sopro", "Resistência da cor", "Afinidade elemental", "Garras e mordida"))  # quem escolhe a cor depois do nivel deles (convidado, personagem criado em nivel alto) os recebe na escolha
+menu("DRAGON_DISCIPLE", "Cor do dragão", [1], [(t, lambda n, e=e: [ef(328, 0, e, esp=1), ef(326, 0, 0, Depois(1), DA_COR), ef(172, res="^", dur=0, alvo=1)]) for t, e in CORES], icone="SPDD03", vel=0)
 sempre("DRAGON_DISCIPLE", "Escamas", {1: [ef(0, 7, 16)]})
 vida("DRAGON_DISCIPLE", "Vigor dracônico", range(1, 51))
 SOPRO_DADOS = (1, 3), (6, 4), (9, 5), (12, 6), (15, 7), (18, 8), (22, 10), (26, 12), (30, 14)
@@ -611,8 +613,14 @@ canto("SKALD", "Pele de canção", 9, "SPCL542A", lambda n: [ef(o, faixa(n, (1, 
 # Medido na equipe de 6 (equipe_de_seis.py, 30/12/2026): com os +2 e +4 do jogo e o meio ataque do Mestre escaldo, a melhor equipe sem o escaldo ficava em 78% a 91% da melhor de todas nos niveis 1, 5 e 20.
 # Inspirar Coragem do 3.5 (+1, +2 no 8, +3 no 14), sem o +4 do 20, mais o +1 de armadura do canto de guerra da 2a edicao: 95% ou mais em todo nivel, e ele segue em equipe do topo.
 NUMEROS_DA_CANCAO = {"SPCL542A": (278, 73, 0)}  # cancao do jogo: opcodes que saem dela, porque quem os da agora e o canto
-SAI_DO_TEXTO = {"SKALD": (r", e varia de acordo com o n[^-]*confus[^-.]*\.", " (Canto de guerra, abaixo).")}  # kit: o trecho da descricao original que dizia os numeros velhos, e o que fica no lugar
-canto("SKALD", "Canto de guerra", 1, "SPCL542A", lambda n: [ef(321, res="*", dur=0), *[ef(o, faixa(n, (1, 1), (8, 2), (14, 3)), 0, RODADA + 1) for o in (278, 73)], ef(0, 1, 0, RODADA + 1)])
+SAI_DO_TEXTO = {  # kit: os trechos da descricao original que diziam os numeros velhos, e o que fica no lugar de cada um
+    "SKALD": ((r", e varia de acordo com o n[^-]*confus[^-.]*\.", " (Canto de guerra, abaixo)."),),
+    "DWARVEN_DEFENDER": ((r"o An[^ ]* Defensor ganha 50% de resist[^,]*,", "o Anão Defensor ganha 2 pontos de Classe de Armadura (4 do nível 8 em diante), 1 de Força e 2 de Constituição,"),),
+    "BARBARIAN": ((r"ganha \+4 de For", "ganha +2 de For"),),
+    "BERSERKER": ((r"um b[^ ]*nus de \+2 para atingir e dano, bem como para sua Classe de Armadura, e se torna", "+1 para atingir e +3 no dano, e se torna"),
+                  (r"ganha 15 pontos de vida tempor[^,]*, os quais s[^,]*, o que", "ganha 5 pontos de vida temporários, os quais são removidos ao final da fúria, o que")),
+}
+canto("SKALD", "Canto de guerra", 1, "SPCL542A", lambda n: [ef(321, res="*", dur=0), *[ef(o, faixa(n, (1, 1), (8, 2), (14, 3)), 0, RODADA + 1) for o in (278, 73)], *([ef(0, 1, 0, RODADA + 1)] if n >= 3 else [])])
 
 # Ataque furtivo inteiro da 5a edicao: 1d6 a cada 2 niveis, uma vez por rodada. O motor nao diz se ha aliado perto do alvo nem se ele foi pego de lado: vale sempre, e a rodada se conta no alvo (dois ladroes no mesmo alvo dividem um).
 # Medido: os cinco ladroes nunca entravam em equipe do topo (90 a 94%); com ele chegam a 95 a 99% e a melhor equipe sem ladrao nao perde nada.
@@ -830,3 +838,12 @@ def raio_de_dor(n):
 
 
 dado("OHILMATER", "Raio de Dor", [9], raio_de_dor, INIMIGO, 60, 1, True, "SPPR512", 5)
+
+# ==== P341 (30/12/2026): com os poderes de uso por dia na conta (equipe_de_seis.py), a classe guerreiro fazia falta em toda equipe do topo e o Anao defensor nos niveis 20 e 30.
+# O que o jogo original dava acima do livro desceu ao livro (postura, furia do barbaro pela C5, furia do Louco Furioso); o que o livro da a paladino, patrulheiro e ladrao e o jogo nao tinha entrou.
+for paladino in ("PALADIN", "CAVALIER", "INQUISITOR", "UNDEAD_HUNTER", "BLACKGUARD", "PL_HELM", "PL_ILMATER", "PL_MYSTRA"):
+    dado(paladino, "Destruição Divina", [2, 2, 3, 5, 5, 5, 7, 9, 9, 11, 13, 15, 17, 17, 19], lambda n: [ef(321, res="*", dur=0), golpe([ef(12, 0, SAGRADO, 0, dado=(faixa(n, (1, 2), (9, 3), (17, 4)), 8))])], icone="CDIPLSE", vel=0)
+for patrulheiro in ("RANGER", "FERALAN", "STALKER", "BEASTMASTER"):
+    dado(patrulheiro, "Marca do Caçador", [1, 1, 5, 9, 13, 17], lambda n: [ef(321, res="*", dur=0), *[ef(o, 0, 0, HORA if n > 1 else TURNO, Golpe([ef(12, 0, PERFURA, 0, dado=(1, 6))], False)) for o in (248, 249)]], icone="SPWI420", vel=0)
+for ladrao in ("THIEF", "ASSASIN", "BOUNTY_HUNTER", "SWASHBUCKLER", "SHADOWDANCER"):
+    sempre(ladrao, "Esquiva instintiva", {5: [ef(o, 15) for o in (86, 87, 88, 89)]})

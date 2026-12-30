@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""provar_chefes_armas.py - P314, numa COPIA _prova-*: uma equipe que so bate com armas de pericia fraca vence os chefes obrigatorios? (univo-core, 30/12/2026)
+
+Seis pessoas no save (tres guerreiros, dois patrulheiros, um paladino), sem magia nenhuma, contra os arquivos de verdade do chefe e de quem luta ao lado dele. A mesma equipe luta com a pericia mais forte do momento (forte): e o controle.
+  fraca vence                    provado
+  fraca perde e a forte vence    achado de verdade: a arma pesa demais
+  as duas perdem                 a prova e fraca (equipe sem magia), nao diz nada da arma
+Nivel pela experiencia de cada jogo (XP), vida media do dado, Forca 18/75, Destreza e Constituicao 16. Arma: as que se alcancam ate ali (as do Vale so contam no Vale), que ferem o chefe, as melhores por armas_de_mao.py, uma diferente por pessoa.
+Armadura completa comum, anel de protecao, escudo para quem usa uma mao (menos no caso arma unica, que e o estilo sem escudo) e pocoes de cura bebidas abaixo de metade da vida.
+Na copia do chefe muda so: nasce hostil; o Balthazar sem o roteiro da conversa; Isair e Madae com nome interno proprio e os roteiros que a area lhes da. A cena depois da morte do Belhifet do Vale so devolve o comando.
+NAO e a luta na area dele: sem armadilha, reforco da area nem conversa. O Matador nao morre: vence quem o leva ao fim (DEFEATEDJON).
+Uso: python3 provar_chefes_armas.py COPIA DESTINO [--chefes sarevok,balthazar] [--armas lanca,forte] [--vezes 1] [--listar] [--so-comparar]      ate ~6 min por luta, uma por vez
+Saida 0 = toda arma fraca venceu todo chefe ao menos uma vez; 1 = a forte venceu e alguma fraca nao; 2 = falta prova
+"""
+import argparse
+import re
+import struct
+import sys
+from pathlib import Path
+
+import arma_que_fere as fere
+import armas_de_mao as mao
+import provar_poderes_lancados as t
+
+TETO, MEIO = 300, (1155, 700)
+GENTE = (2, 2, 12, 6, 12, 2)  # classe de cada um; o primeiro e o protagonista
+NOME = {2: "guerreiro", 6: "paladino", 12: "patrulheiro"}
+TABELA = {2: "FIGHTER", 6: "PALADIN", 12: "RANGER"}
+UMA = "arma unica"
+FRACAS = ("lanca", "clava", "bastarda", "alabarda", UMA)
+ESTILO = {"duas": 111, "escudo": 112, "uma": 113}
+# chefe: (jogo do arsenal, momento da conta, experiencia de cada pessoa, quem luta, {globais}, [variaveis que dizem que venceu])
+CHEFES = {
+    "sarevok": ("BG1", 1, 161000, ("sarevo", "galdor", "dw#diarm", "semaj", "tazok2"), {"DMWWSarevokFight": 4, "SarevokBehavior": 2}, ("SPRITE_IS_DEADSarevok",)),
+    "belhifet-dragonspear": ("Dragonspear", 10, 500000, ("bdbelhif",), {}, ("SPRITE_IS_DEADBDBELHIF",)),
+    "irenicus": ("BG2", 20, 2950000, ("hellslay",), {}, ("DEFEATEDJON",)),
+    "balthazar": ("Trono de Bhaal", 30, 5000000, ("balth",), {}, ("SPRITE_IS_DEADbalth",)),
+    "belhifet-vale": ("Icewind Dale 1", 10, 1000000, ("belhif",), {}, ("IWDEET_IWD1_COMPLETE",)),
+    "gemeos": ("Icewind Dale 2", 20, 2950000, ("63isarn2", "63madan2"), {}, ("SPRITE_IS_DEADuvisair", "SPRITE_IS_DEADuvmadae")),
+}
+SEM_CONVERSA = {"balth": 0x248}
+GEMEOS = {"63isarn2": ("uvisair", "63ISAIR2"), "63madan2": ("uvmadae", "63MADAE2")}
+POCAO = {1: ("POTN52", 5), 10: ("POTN52", 5), 20: ("POTN55", 10), 30: ("POTN55", 10)}
+ANEL = {1: "RING06", 10: "RING06", 20: "RING07", 30: "RING07"}
+ELMO, CORPO, ESCUDO, NO_ANEL, ARMA1, RAPIDO = 0, 1, 2, 4, 9, 18
+LUA = """
+function uvLuta(vars, teto)
+  local t = Infinity_GetClockTicks()
+  uvT0 = uvT0 or t
+  local tudo = true
+  for _, v in ipairs(vars) do if Infinity_GetScriptVarInt(v) == 0 then tudo = false end end
+  if tudo then uvLog('VENCEU em ' .. math.floor((t - uvT0) / 1000) .. ' s') return end
+  if t - uvT0 > teto * 1000 then uvLog('TEMPO') return end
+  uvN = uvN - 1
+end
+-- a tela de morte do protagonista: o nome e um dos que a prova_rapida sabe limpar do menu
+function uvCapitulo() if not uvMorto then uvMorto = true uvLog('DERROTA: o protagonista morreu') uvLog('fim') end return '' end
+"""
+
+
+def roteiro():
+    bebe = "".join(f"""IF
+  HPPercentLT(Myself,50)
+  HasItem("{p}",Myself)
+  !GlobalTimerNotExpired("UVBEBE","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)
+    UseItem("{p}",Myself)
+END
+""" for p in sorted({p for p, _ in POCAO.values()}))
+    return bebe + """IF
+  See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    AttackReevaluate(NearestEnemyOf(Myself),30)
+END
+IF
+  ActionListEmpty()
+  !See(NearestEnemyOf(Myself))
+THEN
+  RESPONSE #100
+    MoveToPoint([%d.%d])
+END
+""" % MEIO
+
+
+def cena_vazia():
+    return "IF\n  True()\nTHEN\n  RESPONSE #100\n    CutSceneId(Player1)\n    EndCutSceneMode()\nEND\n"
+
+
+def nivel_de(tabela, classe, xp):
+    """xplevel.2da: o maior nivel cuja experiencia cabe"""
+    r = tabela[TABELA[classe]]
+    return max(int(n) for n, v in r.items() if n.isdigit() and v.lstrip("-").isdigit() and 0 <= int(v) <= xp)
+
+
+def vida(nivel):
+    """dado de 10 na media ate o 9, cheio no 1; depois 3 por nivel. O bonus de Constituicao e do jogo"""
+    return round(10 + 5.5 * (min(nivel, 9) - 1) + 3 * max(0, nivel - 9))
+
+
+def pontos(classe, nivel):
+    return (5 if nivel >= 9 else 4) if classe == 2 else 2
+
+
+def melhores(linhas, pericia, classes, serve):
+    """[arma] uma por pessoa, das melhores: nome diferente enquanto houver; faltando, repete as que ja tem. linhas = as do momento"""
+    v, vistos = [], set()
+    for x in sorted(linhas, key=lambda x: -x["rodada"]):
+        if x["nome"] not in vistos and serve(x) and (not x["duas"] if pericia == UMA else x["pericia"] == pericia):
+            vistos.add(x["nome"])
+            v.append(x)
+    out, livres = [], list(v)
+    for c in classes:
+        x = next((x for x in livres if NOME[c] in x["quem"]), None)
+        if x:
+            livres.remove(x)
+        out.append(x or next((x for x in reversed(v) if NOME[c] in x["quem"]), None))
+    return out
+
+
+def fere_o_chefe(arma, alvo):
+    """algum golpe de perto passa da defesa dele"""
+    return any(modo == 1 and tipos and fere.fere({"enc": arma["enc"], "flags": arma["flags"], "tipos": tipos}, alvo) for modo, tipos in arma["golpes"])
+
+
+def mais_forte(linhas, classes, serve):
+    """a pericia de maior soma de dano para esta equipe, fora as fracas"""
+    soma = {}
+    for p in sorted({x["pericia"] for x in linhas} - set(FRACAS)):
+        z = melhores(linhas, p, classes, serve)
+        if all(z):
+            soma[p] = sum(x["rodada"] for x in z)
+    return max(soma, key=soma.get)
+
+
+def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo):
+    """a ficha pronta: efeito(op, p1, p2) devolve os 264 bytes; prof = numero da pericia da arma"""
+    b = bytearray(nua)
+    struct.pack_into("<HH", b, 0x24, vida(nivel), vida(nivel))
+    b[0x52] = tac0 & 255
+    b[0x54:0x59] = bytes(salvas)
+    b[0x238:0x23F] = bytes((18, 75, 10, 12, 16, 16, 12))
+    b[0x248:0x270] = b"UVJOGA\0\0" + b"None\0\0\0\0" * 4
+    estilo = "duas" if arma["duas"] else "uma" if sem_escudo else "escudo"
+    efs = [efeito(233, pontos(classe, nivel), prof), efeito(233, 2 if classe == 2 else 1, ESTILO[estilo])]
+    pocao, quantas = POCAO[momento]
+    itens = [(ELMO, "HELM01", 0), (CORPO, "PLAT04", 0), (NO_ANEL, ANEL[momento], 0), (ARMA1, arma["arq"].upper(), 0), (RAPIDO, pocao, quantas)] + ([(ESCUDO, "SHLD05", 0)] if estilo == "escudo" else [])
+    b[0x33] = 1
+    struct.pack_into("<II", b, 0x2C4, len(b), len(efs))
+    b += b"".join(efs)
+    vagas, = struct.unpack_from("<I", b, 0x2B8)
+    struct.pack_into("<II", b, 0x2BC, len(b), len(itens))
+    for i, (lugar, item, n) in enumerate(itens):
+        b += struct.pack("<8sHHHHI", item.encode(), 0, n, 0, 0, 1)
+        struct.pack_into("<H", b, vagas + 2 * lugar, i)
+    struct.pack_into("<HH", b, vagas + 76, 0, 0)
+    return bytes(b)
+
+
+def do_chefe(cre, nome):
+    """a copia que nasce hostil"""
+    b = bytearray(cre)
+    b[0x270] = 255
+    if nome in SEM_CONVERSA:
+        b[SEM_CONVERSA[nome]:SEM_CONVERSA[nome] + 8] = b"None\0\0\0\0"
+    if nome in GEMEOS:
+        interno, classe = GEMEOS[nome]
+        b[0x280:0x2A0] = interno.encode().ljust(32, b"\0")
+        b[0x250:0x258], b[0x258:0x260] = b"63BOSS0\0", classe.encode().ljust(8, b"\0")
+    return bytes(b)
+
+
+def fases(E, copias, globais, vence):
+    x, y = MEIO
+    junta = " ".join(E(f"ActionOverride(Player{i + 1},JumpToPoint([{x + 40 * (i % 3 - 1)}.{y + 40 * (i // 3)}]))") for i in range(len(GENTE)))
+    poe = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"TalkedToGorion": 1, **globais}.items())
+    cria = " ".join(E(f'ActionOverride(Player1,CreateCreature("{c}",[{x + 60 * (i - len(copias) // 2)}.{y - 220}],0))') for i, c in enumerate(copias))
+    lista = "{" + ",".join(f"'{v}'" for v in vence) + "}"
+    return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, cria), (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
+            (3000, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), (400, "uvLog('fim')")]
+
+
+def ler(log):
+    """'venceu', 'perdeu' ou None (sem prova)"""
+    if re.search(r"UVREF VENCEU", log):
+        return "venceu"
+    return "perdeu" if re.search(r"UVREF (DERROTA|TEMPO)", log) else None
+
+
+def julgar(tudo):
+    """(saida, [linha]). tudo = {(chefe, arma): [resultado de cada vez]}"""
+    linhas, ruim, falta = [], 0, 0
+    for (chefe, arma), v in tudo.items():
+        if arma == "forte":
+            continue
+        forte = tudo.get((chefe, "forte"), [])
+        if "venceu" in v:
+            diz = "venceu"
+        elif None in v or not v:
+            diz, falta = "SEM PROVA: a partida nao acabou", falta + 1
+        elif "venceu" in forte:
+            diz, ruim = "PERDEU, e a mais forte venceu", ruim + 1
+        else:
+            diz, falta = "SEM PROVA: a mais forte tambem nao venceu", falta + 1
+        linhas.append(f"{chefe:22} {arma:11} {diz} ({v.count('venceu')} de {len(v)}; a forte, {forte.count('venceu')} de {len(forte)})")
+    return 1 if ruim else 2 if falta or not linhas else 0, linhas
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--chefes", default=",".join(CHEFES))
+    ap.add_argument("--armas", default=",".join((*FRACAS, "forte")))
+    ap.add_argument("--vezes", type=int, default=1)
+    ap.add_argument("--listar", action="store_true")
+    ap.add_argument("--so-comparar", action="store_true")
+    a = ap.parse_args(argv)
+    a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
+    chefes, quais = a.chefes.split(","), a.armas.split(",")
+    if ruins := [x for x in chefes if x not in CHEFES] + [x for x in quais if x not in (*FRACAS, "forte")]:
+        ap.error(f"nao conheco {ruins}")
+    if not a.copia.name.startswith("_prova"):
+        sys.exit("so em copia _prova-*")
+    casos = [(c, w, k) for c in chefes for w in quais for k in range(a.vezes)]
+    pasta = lambda c, w, k: f"{c}-{w.replace(' ', '-')}-{k}"  # noqa: E731
+    if not a.so_comparar:
+        import medir_classes as mc
+        import provar_risco as r
+        import provar_talentos_dados as d
+        from equipe_padrao import efeito
+        l = mao.Leitor(a.copia)
+        ler_ = lambda n, x: l.ler(n, x) or b""  # noqa: E731
+        med = mc.Medidor(a.copia)
+        niveis, tac0, salva = ({k.upper(): v for k, v in med.tab(n).items()} for n in ("xplevel", "thac0", "savewar"))
+        contas, alc = mao.medir(a.copia, 18, 2)["linhas"], mao.alcance(l)
+        reg, molde = next(z for z in d.v.criados(d.v.gam_de(r.equipe_padrao()).read_bytes()) if z[1][0x273] == 2)
+        postos = {f"uvch{i}{j}.cre": do_chefe(ler_(n, "cre"), n) for i, c in enumerate(CHEFES) for j, n in enumerate(CHEFES[c][3])}
+        postos |= {"uvjoga.bcs": d.compilar(a.copia, roteiro), "eebelkil.bcs": d.compilar(a.copia, cena_vazia)}
+        cenas, bases = {}, {}
+        for c, w, k in casos:
+            jogo, momento, xp, quem, globais, vence = CHEFES[c]
+            alcanca = set().union(*(alc[j]["itm"] for j in fere.CAMINHO[jogo]))
+            alvo = next(iter(fere.inimigos(l, [quem[0]], {}).values()), {"imune": (), "res": {}})  # o Matador nao da experiencia: a conta o pula
+            if c == "sarevok":
+                alvo = {"imune": alvo["imune"], "res": {}}  # a resistencia cai quando os quatro morrem
+            memo = {}
+
+            def serve(x):
+                if x["arq"] not in memo:
+                    memo[x["arq"]] = x["arq"] in alcanca and fere_o_chefe(fere.ler_arma(ler_(x["arq"], "itm")), alvo)
+                return memo[x["arq"]]
+            linhas = [{**x, "arq": x["arma"]} for x in contas if x["nivel"] == momento]
+            pericia = mais_forte(linhas, GENTE, serve) if w == "forte" else w
+            armas = melhores(linhas, pericia, GENTE, serve)
+            nvs = [nivel_de(niveis, z, xp) for z in GENTE]
+            if k == 0:
+                print(f"{c}, {w}{' (' + pericia + ')' if w == 'forte' else ''}:", "; ".join(f"{NOME[z]} {n} {x['nome'] if x else 'SEM ARMA'} +{x['enc'] if x else 0}" for z, n, x in zip(GENTE, nvs, armas)), flush=True)
+            if not all(armas):
+                continue
+            nome = pasta(c, w, k)
+            fichas = [pessoa(d.mm.pc.nua(molde, z, 0, (n, 0)), efeito, z, n, x, ler_(x["arq"], "itm")[0x31], momento, int(tac0[TABELA[z]][str(n)]), [int(salva[s][str(n)]) for s in ("DEATH", "WANDS", "POLY", "BREATH", "SPELL")], w == UMA)
+                      for z, n, x in zip(GENTE, nvs, armas)]
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{list(CHEFES).index(c)}{j}" for j in range(len(quem))], globais, vence), a.destino / f"base-{nome}"
+            if a.listar:
+                continue
+            t.por_base(d, bases[nome])
+            gam = d.v.gam_de(bases[nome])
+            g = bytearray(d.v.montar(gam.read_bytes(), [(reg, f) for f in fichas[1:]]))
+            struct.pack_into("<II", g, struct.unpack_from("<I", g, 0x20)[0] + 4, len(g), len(fichas[0]))
+            gam.write_bytes(bytes(g) + fichas[0])
+        if a.listar:
+            return 0
+        a.destino.mkdir(parents=True, exist_ok=True)
+        passos = "log:UVREF.salvo0[.] saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (TETO // 45 + 1) + "foto:fim log:UVREF.fim saves:s1,0"
+        for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=1, extra=LUA, ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=TETO + 240,
+                                     postos={a.copia / "override" / n: b for n, b in postos.items()}).items():
+            print(*(f"   {nome}: {y}" for y in ditas if y.startswith(("ERRO", "nao", "VENCEU", "TEMPO", "DERROTA"))), sep="\n", flush=True)
+    tudo = {}
+    for c, w, k in casos:
+        f = a.destino / pasta(c, w, k) / "jogo.log"
+        tudo.setdefault((c, w), []).append(ler(f.read_text(encoding="utf-8", errors="replace")) if f.is_file() else None)
+    s, linhas = julgar(tudo)
+    print(*linhas, sep="\n")
+    return s
+
+
+if __name__ == "__main__":
+    import trancada
+    sys.exit(trancada.rodar(main))

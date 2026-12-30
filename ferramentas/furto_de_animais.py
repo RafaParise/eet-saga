@@ -3,11 +3,15 @@
 
 O motor furta o que esta na mochila, nos lugares rapidos e no pescoco, dedos e afins, se o item se pode largar, e cada lugar pede uma pericia (SLTSTEAL.2DA); e, por sorteio, ouro. Animal e GENERAL 2 na ficha.
 So conta quem aparece no jogo: posto numa area ou criado por roteiro ou conversa.
+O que o livro diz de cada bicho (ficha "Treasure" e o que a descricao manda tirar dele) esta em LIVRO, com a pagina lida; bicho fora de LIVRO sai na pagina como nao lido, nunca como "nada".
 Uso: python3 ferramentas/furto_de_animais.py JOGO [--documento SAIDA.md]
 """
 import collections
+import concurrent.futures
+import re
 import struct
 import sys
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -15,6 +19,42 @@ from lojas_itens import Leitor, res  # noqa: E402
 
 LUGARES = ["elmo", "armadura", "escudo", "luvas", "anel esquerdo", "anel direito", "amuleto", "cinto", "botas", "arma 1", "arma 2", "arma 3", "arma 4", "municao 1", "municao 2", "municao 3", "municao 4",
            "capa", "rapido 1", "rapido 2", "rapido 3", *[f"mochila {i}" for i in range(1, 17)], "arma magica"]
+
+WIKI = "https://adnd2e.fandom.com/wiki/"  # transcricao de fa dos livros da 2a edicao, lida em 30/12/2026 (Duet, rodada 17, entrada-duet/FONTES-FURTO.md)
+NIL = "Nil"
+# (bicho, nome na ficha sem acento, classes da ficha ou None, tesouro na ficha do livro, o que o livro diz que se tira dele, livro, pagina). Vale a primeira linha que servir.
+LIVRO = [
+    ("fora do mundo comum", r"infern|celestial|demoniac|teleport|boalisk|de pedra|ankheg", None, None, "", "", ""),
+    ("lobo invernal", r"", frozenset({"WOLF_WINTER"}), "I", "a pele em bom estado vale 5.000 po", "Monstrous Manual", "Wolf"),
+    ("lobo, worg e lobo atroz", r"\b(lobo|worg)", None, NIL, "", "Monstrous Manual", "Wolf"),
+    ("urso", r"\burs[oa]\b", None, NIL, "fala do pelo denso, sem preço", "Monstrous Manual", "Bear"),
+    ("cão de guerra", r"\bcao de (guerra|caca)\b", None, NIL, "", "Monstrous Manual", "War_Dog"),
+    ("cão selvagem", r"\bcao selvagem\b", None, NIL, "", "Monstrous Manual", "Wild_Dog"),
+    ("grande felino", r"leopardo|\bleao\b|sucuarana|tigre|jaguar|puma|guepardo|\blince\b", None, NIL, "", "Monstrous Manual", "Great_Cat"),
+    ("cavalo", r"\bcavalo|\begua\b|\bponei\b|\bmula\b", None, NIL, "", "Monstrous Manual e Monstrous Compendium", "Horse"),
+    ("animal de rebanho", r"\b(vaca|boi|touro|ovelha|camelo|bufalo|antilope)\b", None, NIL, "couro, pelo, carne e leite, sem preço", "Monstrous Manual", "Herd_Mammal"),
+    ("rato gigante", r"\brato gigante", None, "C", "", "Monstrous Manual", "Rat"),
+    ("rato", r"\brato\b", None, NIL, "", "Monstrous Manual", "Rat"),
+    ("morcego", r"\bmorcego", None, NIL, "", "Monstrous Manual", "Bat"),
+    ("cobra", r"\b(cobra|vibora|serpente)", None, NIL, "", "Monstrous Manual e MC2", "Snake_(MM)"),
+    ("aranha enorme", r"", frozenset({"SPIDER_HUGE"}), "J-N, Q", "", "Monstrous Manual, MC2 e FOR2", "Spider_(Creature)"),
+    ("aranha de fase", r"", frozenset({"SPIDER_PHASE"}), "E", "", "Monstrous Manual, MC2 e FOR2", "Spider_(Creature)"),
+    ("javali", r"\bjavali", None, NIL, "carne, banha, couro e cerdas, sem preço", "MC1", "Boar"),
+    ("cervo", r"\b(cervo|veado)\b", None, NIL, "", "MC4 (Dragonlance)", "Stag"),
+]
+
+
+def do_livro(nome, classe):
+    """a linha de LIVRO deste bicho, ou None: ninguem leu a pagina dele"""
+    n = "".join(c for c in unicodedata.normalize("NFD", nome.lower()) if not unicodedata.combining(c))
+    for x in LIVRO:
+        if classe in x[2] if x[2] else re.search(x[1], n):
+            return x if x[3] else None
+    return None
+
+
+def classes(l):
+    return {int(m[1], 0): m[2] for x in (l.ler("class", "ids") or b"").decode("latin1").splitlines() if (m := re.match(r"\s*(0x[0-9a-fA-F]+|\d+)\s+(\S+)", x))}
 
 
 def itens(d):
@@ -48,8 +88,8 @@ def aparecem(l):
 
 
 def levantar(l):
-    """[(ficha, nome, ouro, defesa contra punga, [(lugar, item, nome)])] dos animais"""
-    out = []
+    """[(ficha, nome, ouro, defesa contra punga, [(lugar, item, nome)], classe)] dos animais"""
+    out, cl = [], classes(l)
     for n in sorted(l.nomes("cre")):
         d = l.ler(n, "cre") or b""
         if d[:8] != b"CRE V1.0" or d[0x271] != 2:
@@ -61,26 +101,60 @@ def levantar(l):
                 continue
             nome = l.txt(struct.unpack_from("<i", b, 0xC)[0]) or l.txt(struct.unpack_from("<i", b, 8)[0])
             tira.append((lugar, i, nome))
-        out.append((n, l.txt(struct.unpack_from("<i", d, 8)[0]), struct.unpack_from("<I", d, 0x1C)[0], d[0x6A], tira))
+        out.append((n, l.txt(struct.unpack_from("<i", d, 8)[0]), struct.unpack_from("<I", d, 0x1C)[0], d[0x6A], tira, cl.get(d[0x273], '')))
     return out
+
+
+def pagina(bichos, historia):
+    com = [b for b in bichos if b[4] or b[2]]
+    t = ["# O que se furta de animal (P355)", "",
+         f"Gerado por `ferramentas/furto_de_animais.py`. Animal = GENERAL 2 na ficha (`GENERAL.IDS`). De {len(bichos)} fichas de animal que aparecem na saga, {len(com)} têm item ou ouro.", "",
+         "Quem não está na primeira tabela não tem nada: o motor responde que não havia o que furtar, e o ladrão se abaixa do mesmo jeito.", "",
+         "## No jogo", "",
+         "\"Preso à história\": alguma conversa, roteiro ou fechadura conta com a peça (`itens_historia.py`). A Punga usada pelo botão a tira; a Punga automática em combate (P330), nunca.", "",
+         "| Ficha | Nome | Ouro | Defesa contra punga | Itens | Preso à história | No livro |", "|---|---|---|---|---|---|---|"]
+    for n, nome, ouro, pp, tira, classe in com:
+        x = do_livro(nome, classe)
+        livro = "não lido" if not x else f"{x[0]}: tesouro {x[3]}" + (f"; {x[4]}" if x[4] else "")
+        pecas = "; ".join(f"{i[2]} (`{i[1]}`, {i[0]})" for i in tira) or "-"
+        t.append(f"| {n} | {nome} | {ouro} | {pp} | {pecas} | {', '.join(f'`{i[1]}`' for i in tira if i[1].lower() in historia) or 'não'} | {livro} |")
+    grupos, fora = collections.defaultdict(list), collections.Counter()
+    for b in bichos:
+        if x := do_livro(b[1], b[5]):
+            grupos[x].append(b)
+        else:
+            fora[b[1] or "(sem nome)"] += 1
+    t += ["", "## No livro", "",
+          "A linha \"Treasure\" da ficha de cada bicho na 2ª edição. \"Nil\" é nenhum; letra é a tabela de tesouro do Dungeon Master's Guide. Lido numa transcrição de fã, não no livro impresso. Preço de pele é de esfolar o bicho morto, e não de furtar.", "",
+          "| Bicho | Fichas na saga | Com o que furtar | Tesouro no livro | O que se tira dele | Livro | Página |", "|---|---|---|---|---|---|---|"]
+    t += [f"| {x[0]} | {len(grupos[x])} | {sum(bool(b[4] or b[2]) for b in grupos[x])} | {x[3]} | {x[4] or '-'} | {x[5]} | <{WIKI}{x[6]}> |" for x in LIVRO if x in grupos]
+    vazios = [f"{x[0]} ({', '.join('`' + b[0] + '`' for b in grupos[x] if not (b[4] or b[2]))})" for x in LIVRO if x in grupos and x[3] != NIL and any(not (b[4] or b[2]) for b in grupos[x])]
+    if vazios:
+        t += ["", "O livro dá tesouro e a ficha do jogo está vazia: " + "; ".join(vazios) + "."]
+    t += ["", f"Livro ainda não lido, {sum(fora.values())} fichas: " + ", ".join(f"{n} {q}" for n, q in sorted(fora.items(), key=lambda x: (-x[1], x[0]))) + "."]
+    return "\n".join(t) + "\n"
+
+
+def de_historia(jogo):
+    import itens_historia
+    return {i.lower() for i in itens_historia.levantar(Leitor(Path(jogo)))}
 
 
 def main(a):
     if not a:
         print(__doc__)
         return 2
-    l = Leitor(Path(a[0]))
-    bichos = levantar(l)
-    vivos = aparecem(l)
-    bichos = [b for b in bichos if b[0].lower() in vivos]
-    com = [b for b in bichos if b[4] or b[2]]
-    print(len(bichos), "animais;", sum(bool(b[4]) for b in bichos), "com item que se furta;", sum(bool(b[2]) for b in bichos), "com ouro")
-    print(collections.Counter(i for b in bichos for _, i, _ in b[4]).most_common(12))
-    if len(a) == 3 and a[1] == "--documento":
-        t = ["# O que se furta de animal (P355)", "", f"Gerado por `ferramentas/furto_de_animais.py`. Animal = GENERAL 2 na ficha (`GENERAL.IDS`). De {len(bichos)} fichas de animal que aparecem na saga, {len(com)} têm item ou ouro. Fonte: as fichas do próprio jogo.", "",
-             "Quem não está aqui não tem nada: o motor responde que não havia o que furtar, e o ladrão se abaixa do mesmo jeito.", "", "| Ficha | Nome | Ouro | Defesa contra punga | Itens |", "|---|---|---|---|---|"]
-        t += [f"| {n} | {nome} | {ouro} | {pp} | {'; '.join(f'{x[2]} (`{x[1]}`, {x[0]})' for x in tira) or '-'} |" for n, nome, ouro, pp, tira in com]
-        Path(a[2]).write_text("\n".join(t) + "\n", encoding="utf-8")
+    documento = len(a) == 3 and a[1] == "--documento"
+    with concurrent.futures.ProcessPoolExecutor(1) as outro:  # as duas leituras do jogo inteiro nao dependem uma da outra
+        historia = outro.submit(de_historia, a[0]) if documento else None
+        l = Leitor(Path(a[0]))
+        vivos = aparecem(l)
+        bichos = [b for b in levantar(l) if b[0].lower() in vivos]
+        lidos = sum(bool(do_livro(b[1], b[5])) for b in bichos)
+        print(len(bichos), "animais;", sum(bool(b[4]) for b in bichos), "com item que se furta;", sum(bool(b[2]) for b in bichos), "com ouro;", lidos, "com a pagina do livro lida")
+        print(collections.Counter(i for b in bichos for _, i, _ in b[4]).most_common(12))
+        if documento:
+            Path(a[2]).write_text(pagina(bichos, historia.result()), encoding="utf-8")
     return 0
 
 

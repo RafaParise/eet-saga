@@ -69,6 +69,8 @@ leitura)
   tem 2500 && { r poderes-de-criaturas python3 $F/poderes_de_criaturas.py "$JOGO" --achados & }
   tem 2510 && { r so-uma-classe python3 $F/so_uma_classe.py "$JOGO" & }
   tem 2520 && { r registro-primeiro python3 $F/registro_primeiro.py "$JOGO" & }
+  tem 2530 && { r fala-uma-vez python3 $HOME/Projetos/univo-core/entregas-eet/gerar_fala_uma_vez.py "$JOGO" --instalado & }
+  tem 2540 && { r equipe-de-racas python3 $F/equipe_de_racas.py "$JOGO" & }
   tem 2420 && { r armas-fora-da-curva python3 $F/armas_fora_da_curva.py "$JOGO" & }
   tem 2260 && { r poderes-vazios python3 $F/poderes_vazios.py "$JOGO" & }
   wait

@@ -31,8 +31,12 @@ AREAS = [(r"bg\d", "BG1"), (r"bd\d", "SoD"), (r"id\d", "IWD1"), (r"iw\d", "IWD2"
 CRIA = re.compile(rb'"([A-Za-z0-9_#\-!]{1,8})"')
 TIPO = {**dict.fromkeys(("amuleto", "anel", "bota", "cinto", "bracal", "capa"), "joia"), **dict.fromkeys(("armadura", "escudo", "elmo"), "armadura")}
 ESTOQUE = 5
+# Trono de Bhaal, lido nas conversas (30/12): Karthis, na Floresta do Norte, reabre sempre (so foge de quem o ameaca); o Zefiro, taverna de Amkethran, abre sem condicao ate o fim; a Arvore das Canecas some com Saradush.
+# Os contrabandistas de Amkethran ficam de fora: tem duas lojas conforme a trama e vao embora depois dela
+SARADUSH, KARTHIS, ZEFIRO = TRONO = "sarbar01", "hgkar01", "ambar01"
+DO_MAGO = ("amuleto", "anel", "bota", "cinto", "bracal", "capa", "bordao", "varinha", "pergaminho", "pocao", "diverso")
 MUNICAO, TETO = ("flecha", "virote", "bala de funda", "dardo"), {"BG1": 1, "SoD": 2, "BG2": 3, "ToB": 4}  # P300: quem confere e o conferir_teto_arremesso.py (univo-core)
-MESMO_NOME = {"scrlsd"}  # tem o nome de outro item a venda e e outra coisa: Restauracao Maior, e nao Menor
+MESMO_NOME = {"scrlsd", "bdarow03"}  # tem o nome de outro item a venda e e outra coisa: Restauracao Maior, e nao Menor; bdarow03 e a flecha, e o outro o pergaminho
 TEXTO = {"ohbptn11": 1634}  # item -> a descricao dele no setup.tra
 
 
@@ -40,8 +44,8 @@ def jogo_da_area(n):
     return next((j for r, j in AREAS if re.match(r, n)), None)
 
 
-def saidas(l):
-    """{item: {jogo em que se acha}}. Grafo area -> quem esta nela -> o roteiro e a conversa dele -> quem eles criam; '?' = achado, sem se saber em que jogo"""
+def grafo(l):
+    """({no: itens que ele entrega}, {no: {jogo}}). Area -> quem esta nela -> o roteiro e a conversa dele -> quem eles criam; no = (extensao, nome)"""
     cres, dlgs, areas = set(l.nomes("cre")), set(l.nomes("dlg")), [n for n in l.nomes("are") if jogo_da_area(n)]
     scripts = set(l.nomes("bcs"))
     liga, da = collections.defaultdict(set), collections.defaultdict(set)
@@ -74,6 +78,12 @@ def saidas(l):
         if j not in jogos[no]:
             jogos[no].add(j)
             fila += [(x, j) for x in liga[no]]
+    return da, jogos
+
+
+def saidas(l, g=None):
+    """{item: {jogo em que se acha}}; '?' = achado, sem se saber em que jogo. g = o grafo(l), se ja foi feito"""
+    da, jogos = g or grafo(l)
     r = collections.defaultdict(set)
     for no, itens in da.items():
         for i in itens:
@@ -92,9 +102,9 @@ def lugar(x, onde, vez):
         ultimo = max((ORDEM.index(k) for k in onde if k != "?"), default=-1)
         depois = [k for k in ("BG1", "SoD", "BG2", "ToB") if ORDEM.index(k) > ultimo]
         j = max(depois[0] if depois else "ToB", j, key=ORDEM.index)
-    if j == "ToB":  # Saradush cai no meio da historia: la, metade do que ja nao se acha; o resto em Amkethran, que fica aberta ate o fim
+    if j == "ToB":  # Saradush cai no meio da historia: la, so um em cinco do que ja nao se acha; o resto nas duas que ficam, armas e armaduras numa e o mais na outra
         vez[j] += "ToB" not in onde
-        return j, "sarbar01" if "ToB" not in onde and vez[j] % 5 > 1 else "hgkar01"
+        return j, SARADUSH if "ToB" not in onde and vez[j] % 5 == 0 else KARTHIS if x["tipo"] in DO_MAGO else ZEFIRO
     if j == x["vende"] and x["loja"]:
         return j, x["loja"]
     v = LOJAS[j][TIPO.get(x["tipo"], "arma" if x["medido"] else "joia")]
@@ -189,6 +199,11 @@ def conferir_repetidos(l, venda, fora):
         nomes[nome_de(l, i)].add(i)
     nomes.pop("", None)
     ruim = [f"{i}: mesmo nome de {', '.join(sorted(nomes[nome_de(l, i)]))}, que ja se vende" for i in sorted(nosso - MESMO_NOME) if nome_de(l, i) in nomes]
+    entre = collections.defaultdict(list)
+    for i in sorted(nosso):
+        entre[nome_de(l, i)].append(i)
+    entre.pop("", None)
+    ruim += [f"{', '.join(v)}: o mesmo nome duas vezes na nossa lista" for v in entre.values() if len(v) > 1]
     return ruim + [f"{i}: so esta a venda dentro de bolsa" for i in sorted(na_bolsa - na_loja - nosso - set(fora)) if nome_de(l, i)]
 
 

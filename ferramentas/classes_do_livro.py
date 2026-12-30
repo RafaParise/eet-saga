@@ -69,6 +69,7 @@ class Montagem:
         self.l, self.spl, self.menus, self.nomes, self.areas, self.linhas = l, {}, {}, {}, set(), {}
         self.vivas = []
         self.tardios = {}  # id da lista: (marca, lista, base)
+        self.degraus = {}  # {(kit, poder): [(nivel, feitico que o entrega)]}, para o pl.Passados
         self.portas = {}  # {feitico que so pergunta quem e: o que ele entrega}
         self.refs = {}  # {opcao: a magia que empresta nome e descricao}
         self.copias = {}  # {feitico: a magia do jogo de que ele e copia}
@@ -113,7 +114,7 @@ class Montagem:
             q, i = struct.unpack_from("<HH", b, struct.unpack_from("<I", b, 0x64)[0] + 0x1E)
             o = struct.unpack_from("<I", b, 0x6A)[0]
             fxs = [b[o + 48 * k:o + 48 * k + 48] for k in range(i, i + q)]
-            return [x[:20] + eu.upper().encode().ljust(8, b"\0") + x[28:] if x[20:28].upper() == nome and struct.unpack_from("<H", x)[0] not in COM_EFF else x for x in fxs if struct.unpack_from("<H", x)[0] != (e.p1 or -1)]
+            return [x[:20] + eu.upper().encode().ljust(8, b"\0") + x[28:] if x[20:28].upper() == nome and struct.unpack_from("<H", x)[0] not in COM_EFF else x for x in fxs if struct.unpack_from("<H", x)[0] not in (e.p1 if isinstance(e.p1, tuple) else (e.p1,) if e.p1 else ())]
         if isinstance(e.op, str):
             return self.efeitos_de(e.op, e.dur)
         if e.res in ("**", "-"):
@@ -148,6 +149,8 @@ class Montagem:
                 self.feitos[r] = self.livre(base)
                 self.copia(self.feitos[r], base, r.magia, self.atual)
             return self.feitos[r]
+        if isinstance(r, pl.Passados):
+            return self.tardios.setdefault(r, (f"\1{len(self.tardios):07}", r, base))[0]
         if isinstance(r, pl.Tardio):
             x = r.de()
             return self.tardios.setdefault(id(x), (f"\1{len(self.tardios):07}", x, base))[0]
@@ -351,6 +354,7 @@ class Montagem:
             self.spl[todos[-1]] = (b"", base)
         # o que um degrau chama com 326 fica na ficha com o nome do chamado: o degrau seguinte tira esses tambem
         dentro = sorted({self.chamado(e.res, "", base, 326) for efs in p.niveis.values() if not isinstance(efs, str) for e in junta(efs) if e.op == 326 and isinstance(e.res, list)}) if len(niveis) >= 1 else []
+        self.degraus.setdefault((p.kit, p.nome), []).extend(zip(niveis, todos))
         total, celulas = [], {}
         assert not any(e.op == 18 and e.dur is None for efs in p.niveis.values() if not isinstance(efs, str) for e in efs), f"{p.kit} {p.nome}: vida permanente se escreve com vida()"
         for k, n in enumerate(niveis):
@@ -408,6 +412,7 @@ class Montagem:
             g = self.livre(base)
             self.spl[g] = (cabeca([(1, b"".join(y for e in portas for y in self.efeito(e, g, (), (), base)))]), base)
             self.linha(p.kit, {n: ["AP_" + g.upper()] for n in p.niveis})
+            self.degraus.setdefault((p.kit, p.nome), []).extend((n, g) for n in p.niveis)
             self.dao_uso.add("AP_" + g.upper())
             return
         if p.jeito == "canto":
@@ -651,9 +656,11 @@ def montar(l):
         conta[p.kit] = conta.get(p.kit, 0) + 1
         m.poder(conta[p.kit], p)
     for marca, x, base in list(m.tardios.values()):
-        antes = len(m.spl)
+        antes, passados = len(m.spl), isinstance(x, pl.Passados)
+        if passados:
+            x = [pl.ef(326, n - 1, "NIVEL>n", 0, s) for nome in x.nomes for n, s in m.degraus[x.kit, nome]]
         nome = m.sub(x, base)
-        if len(m.spl) != antes:
+        if len(m.spl) != antes and not passados:
             raise ValueError(f"{base}: feitico citado que ninguem lanca")
         for n, (b, dono) in m.spl.items():
             m.spl[n] = (b.replace(marca.encode(), nome.upper().encode().ljust(8, b"\0")), dono)
@@ -718,7 +725,7 @@ END""")
         for i, li in enumerate(linhas):
             x += f"\n  COUNT_2DA_ROWS uv_col uv_lin\n  INSERT_2DA_ROW uv_lin uv_col ~UVLIVRO{i} " + " ".join(li.get(n, "****") for n in range(1, cols)) + "~"
         out.append(x)
-        velho = "OUTER_PATCH_SAVE uv_antes ~%uv_antes%~ BEGIN REPLACE_TEXTUALLY ~{}~ ~{}~ END\n".format(*pl.SAI_DO_TEXTO[kit]) if kit in pl.SAI_DO_TEXTO else ""
+        velho = "".join("OUTER_PATCH_SAVE uv_antes ~%uv_antes%~ BEGIN REPLACE_TEXTUALLY ~{}~ ~{}~ END\n".format(*x) for x in pl.SAI_DO_TEXTO.get(kit, ()))
         out.append(f"""ACTION_GET_STRREF {ref} uv_antes
 OUTER_PATCH ~%uv_antes%~ BEGIN
   uv_p = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~{TITULO}~)
@@ -828,7 +835,7 @@ def conferir(l):
         ruim += [f"{kit}: {p.troca[0]} continua na tabela" for p in pl.PODERES if p.kit == kit and p.troca and p.jeito != "canto" and f"_{p.troca[0].upper()}" in tab]
         if texto(f, kit) not in l.txt(t[kit][1]):
             ruim.append(f"{kit}: a descricao nao tem os poderes dos livros")
-        if kit in pl.SAI_DO_TEXTO and re.search(pl.SAI_DO_TEXTO[kit][0], l.txt(t[kit][1])):
+        if any(re.search(velho, l.txt(t[kit][1])) for velho, _ in pl.SAI_DO_TEXTO.get(kit, ())):
             ruim.append(f"{kit}: a descricao ainda diz os numeros velhos")
     postos = {eu.encode() for _, eu, _ in m.cantos}
 

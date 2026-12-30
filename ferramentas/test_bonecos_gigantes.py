@@ -101,3 +101,17 @@ def test_alabarda_vai_na_mao_e_nao_na_cabeca():
 def test_componente_so_troca_as_letras():
     t = b.tph({"U2HAM2A": ["VB", "WH", 1.36]})
     assert "COPY ~%MOD_FOLDER%/gigantes~ ~override~" in t and t.count("WRITE_") == 1 and "WRITE_ASCII 0x22 ~VB~ #2" in t
+
+
+def test_decisao_do_2420_entra_na_copia_de_antes_e_so_ela():
+    import struct
+
+    def item(*ca):
+        e = b"".join(struct.pack("<HBBii", 0, 1, 0, v, p2).ljust(48, b"\0") for v, p2 in ca)
+        x = bytearray(0x72) + e
+        x[:8] = b"ITM V1  "
+        struct.pack_into("<IHIHH", x, 0x64, 0x72, 0, 0x72, 0, len(ca))
+        return bytes(x)
+    antes = item((4, 0), (-4, 2), (-4, 4))
+    assert b.decidido("Z1SHLDSG", antes) == item((4, 0), (-1, 2), (-1, 4))
+    assert b.decidido("Z1SHLDSG", item((4, 0), (-4, 9))) == item((4, 0), (-4, 9)) and b.decidido("OUTRO", antes) == antes

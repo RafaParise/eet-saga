@@ -478,6 +478,8 @@ Ainda sem lugar nas seções acima.
 - Componente 2500: Poderes de criaturas: duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz
 - Componente 2510: Pergaminho de Liberdade que qualquer classe lê, nos templos e lojas que vendem o de Pedra para Carne
 - Componente 2520: Quem sorteia o que vai dizer conta primeiro o que vai para o diário
+- Componente 2530: Cada pessoa diz cada fala sorteada uma vez, e termina numa frase final; loja e missão continuam abertas
+- Componente 2540: Raças grandes pagam pelo tamanho: ogro, meio-ogro, ogro mago, gnoll e bugbear com -1 no ataque e na armadura
 
 # Por dentro do projeto
 
@@ -492,9 +494,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 203 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 205 componentes, um a um |
 
-Em números: 800 programas em Python e 3096 testes automáticos.
+Em números: 805 programas em Python e 3155 testes automáticos.
 
 ## Como o trabalho é conferido
 

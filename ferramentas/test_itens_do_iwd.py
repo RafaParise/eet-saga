@@ -32,3 +32,15 @@ def test_resto_fica_igual():
 
 def test_golpes_diferentes_nao_mexe():
     assert d.acertar(itm(5, 2, 4), itm(8, 5, 4, golpes=2), itm(5, 2, 4))[1] == []
+
+
+def test_decisao_nossa_fica_so_no_valor_decidido():
+    """30/12: o 2420 baixa a Besta Pesada da Velocidade +2 de acerto +4 para +2, que e o mesmo +2 trazido pelo iwd1_eet: a trava nao a via"""
+    ruim = itm(5, 2, 4)
+    assert d.acertar(ruim, itm(8, 2, 4), ruim, nossos={("Velocidade", 0): 5}) == (ruim, [], [("Velocidade", 0, 5, 8)])
+    assert d.acertar(ruim, itm(8, 2, 4), ruim, nossos={("Velocidade", 0): 6})[1] == [("Velocidade", 0, 5, 8)]
+
+
+def test_decidido_igual_ao_componente():
+    import equilibrio_de_itens as e
+    assert all(e.MUDA[n][0] and {c[0] for c in x} <= {"Acerto"} for n, x in d.DECIDIDOS.items())

@@ -321,6 +321,17 @@ BEGIN
     BUT_ONLY
   END
 END
+// Aura Sagrada: a cegueira de quem ataca (op 232) vai pela area, como os outros efeitos: so em quem lanca, ela barrava o resto para ele (medido em partida, 30/12/2026)
+ACTION_IF FILE_EXISTS_IN_GAME ~iwpr801.spl~ BEGIN
+  COPY_EXISTING ~iwpr801.spl~ ~override~
+    READ_LONG 0x6a uv_o
+    FOR (uv_k = uv_o; uv_k + 47 < SOURCE_SIZE; uv_k += 48) BEGIN
+      READ_SHORT uv_k uv_e
+      READ_BYTE (uv_k + 2) uv_a
+      PATCH_IF uv_e = 232 AND uv_a = 1 BEGIN WRITE_BYTE (uv_k + 2) 2 END
+    END
+  BUT_ONLY
+END
 // o dono pergunta se ainda tem o original no livro: o original fica, e a pessoa ganha a copia nata
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_copias BEGIN
   ~iwpr801~ => ~uvpr801~

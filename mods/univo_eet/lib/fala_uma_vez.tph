@@ -1,0 +1,4 @@
+// fala_uma_vez.tph - P306 e P307, componente 2530 (parise-linux, 30/12/2026): cada pessoa diz cada fala uma vez, primeiro as que poem registro no diario, e termina numa frase final. Loja e missao que se pode recusar nunca se fecham.
+// Depois do 2520. O .d leva numero de estado: gerar na montagem, sobre a copia onde ele vai entrar:   python3 gerar_fala_uma_vez.py COPIA --saida COPIA/univo_eet/falas
+// Conferir depois:   python3 gerar_fala_uma_vez.py COPIA --instalado   (e o do 2520, com o registro_primeiro.patch)
+COMPILE ~univo_eet/falas/fala_uma_vez.d~ USING ~univo_eet/falas/fala_uma_vez.tra~

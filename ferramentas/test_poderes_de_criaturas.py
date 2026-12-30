@@ -90,3 +90,31 @@ def test_componente(tmp_path):
     for n in ("idin971", "iwin971"):
         assert novo.txt(struct.unpack_from("<i", vistos[0][n], 8)[0]) == "Sopro Gélido"
     assert "10 rodadas" in novo.txt(struct.unpack_from("<i", vistos[0]["uvfada3"], 0x50)[0])
+
+
+def test_encantar_pessoa_da_ninfa_lanca_na_mao_de_personagem(tmp_path):
+    """leitura da leva 15: ganhou texto aqui, depois de o 2450 passar, e aparecia na barra sem lancar (P317)"""
+    t, l = tmp_path, Leitor(COPIA)
+    for d in ("override", "lang/pt_BR", "m/lib", "data"):
+        (t / d).mkdir(parents=True)
+    k = bytearray((COPIA / "chitin.key").read_bytes())
+    struct.pack_into("<II", k, 8, 0, 0)
+    (t / "chitin.key").write_bytes(k)
+    shutil.copy(COPIA / "lang/pt_BR/dialog.tlk", t / "lang/pt_BR/dialog.tlk")
+    (t / "lang/en_US").symlink_to("pt_BR")
+    velho = bytearray(l.ler("uvfada3", "spl"))
+    o, = struct.unpack_from("<I", velho, 0x64)
+    struct.pack_into("<H", velho, 0x1C, 1), struct.pack_into("<I", velho, 0x34, 0), struct.pack_into("<H", velho, o + 2, 2)
+    (t / "override/uvfada3.spl").write_bytes(velho)
+    parte = TPH[TPH.index("ACTION_IF FILE_EXISTS_IN_GAME ~uvfada3.spl~"):]
+    (t / "m/lib/p.tph").write_text(parte[:parte.index("\nEND\n") + 5], encoding="utf-8")
+    shutil.copy(MOD / "tra/pt_br/setup.tra", t / "m/setup.tra")
+    (t / "m/m.tp2").write_text("BACKUP ~m/backup~\nAUTHOR ~u~\nLANGUAGE ~p~ ~p~ ~m/setup.tra~\nBEGIN ~a~\nINCLUDE ~m/lib/p.tph~\n")
+    (t / "WeiDU.log").touch()
+    r = subprocess.run(["weidu", "m/m.tp2", "--force-install", "0", "--game", ".", "--use-lang", "pt_BR", "--language", "0", "--no-exit-pause", "--noautoupdate", "--skip-at-view"],
+                       cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=100)
+    assert r.returncode == 0 and not re.search("ERROR|WARNING", r.stdout), r.stdout[-1500:]
+    b = next(x for x in (t / "override").iterdir() if x.name.lower() == "uvfada3.spl").read_bytes()
+    q, = struct.unpack_from("<H", b, 0x68)
+    assert (struct.unpack_from("<H", b, 0x1C)[0], struct.unpack_from("<I", b, 0x34)[0]) == (4, 1) and q
+    assert [struct.unpack_from("<H", b, o + 40 * i + 2)[0] for i in range(q)] == [4] * q
