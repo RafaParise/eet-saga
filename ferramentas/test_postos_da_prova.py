@@ -69,3 +69,15 @@ def test_quem_morreu_guardando_nao_trocou_nada(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "_rodar", lambda *_a, **_k: None)
     p.rodar(copia, tmp_path, {}, {}, postos=postos)
     assert tudo(copia) == {"BG5600.ARE": b"da copia"}
+
+
+def test_arquivo_fora_da_copia_e_recusado_antes_de_gravar(tmp_path, monkeypatch):
+    """29/12: a prova do 2390 passou nome sem pasta, gravou no projeto e a partida rodou sem os alvos"""
+    copia = tmp_path / "_prova-x"
+    (copia / "override").mkdir(parents=True)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(p, "guardada", lambda c: tmp_path / "guarda")
+    for f in ("alvo.cre", tmp_path / "alvo.cre", copia / "../alvo.cre"):
+        with pytest.raises(ValueError, match="fora da copia"):
+            p.por(copia, {f: b"x"})
+    assert not (tmp_path / "alvo.cre").exists() and not (tmp_path / "guarda").exists()

@@ -88,6 +88,9 @@ def guardada(copia):
 
 def por(copia, postos):
     """{arquivo: bytes} na copia, com a tranca na mao. O que havia (achado sem olhar a caixa do nome) fica guardado em disco ANTES da 1a troca: `devolver` serve ate a quem foi morto com SIGKILL"""
+    fora = [str(f) for f in postos if not Path(f).is_absolute() or not Path(f).resolve().is_relative_to(Path(copia).resolve())]
+    if fora:  # 29/12: nome sem pasta foi parar na pasta do projeto, e a partida rodou sem os alvos
+        raise ValueError(f"arquivo da prova fora da copia: {fora[0]}")
     guarda, lista, nomes = guardada(copia), [], {}
     guarda.mkdir(parents=True)
     for f, b in postos.items():

@@ -62,6 +62,8 @@ Média da resistência no jogo de hoje, em inimigos com experiência:
 | Icewind Dale 2 | 3,4% | 0,9% | 3,5% | 3,5% |
 
 A perfuração perde quase o mesmo que o corte. Quem perde é o projétil, e quem ganha é o esmagamento. A lança era fraca pelo dado, não pela resistência.
+**Conserto (30/12), componente 2390, sem partida ainda:** o livro não tem o tipo "projétil": flecha e virote são de perfuração, bala de funda é de esmagamento (PHB, tabela 44). A resistência a projétil de cada criatura desce até a de perfuração (nunca sobe), a bala de funda passa a esmagar, e a geleia ocre sofre metade do corte (Baldur's Gate 3). São 382 criaturas e 33 balas. Projétil depois: BG1 4,2%, Dragonspear 4,1%, BG2 6,9%, Trono 6,9%, Icewind Dale 1 9,6%, Icewind Dale 2 1,7%. Ficha de 100% das espécies: `RESISTENCIA-DOS-INIMIGOS.md`.
+Por que não trocar o tipo da flecha: ela deixaria de contar contra a armadura e o escudo "contra projéteis", que têm fonte no livro. A bala perde isso, como já perdiam o machado e o martelo arremessados. O tipo 9 do motor (projétil de esmagamento) não serve: `CGameSprite::Hit` não aplica armadura nenhuma por tipo a ele.
 Limites da medida: cada ficha conta uma vez, não quantas vezes aparece; a armadura (CA por tipo de dano) ainda não entrou.
 
 ## Armas mágicas que se alcançam (P309): quantas, e o maior encanto

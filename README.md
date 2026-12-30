@@ -464,6 +464,7 @@ O que cada um faz, pelo número com que se instala. Cada componente traz no pró
 Ainda sem lugar nas seções acima.
 
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
+- Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
 
 # Por dentro do projeto
 
@@ -478,9 +479,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 189 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 190 componentes, um a um |
 
-Em números: 748 programas em Python e 2805 testes automáticos.
+Em números: 750 programas em Python e 2811 testes automáticos.
 
 ## Como o trabalho é conferido
 

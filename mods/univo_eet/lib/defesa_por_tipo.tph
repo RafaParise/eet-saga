@@ -1,0 +1,32 @@
+// defesa_por_tipo.tph - P310, 30/12/2026, pedido do Rafael: flecha, virote e bala de funda contra a resistencia que o livro da, e nao a que o jogo inventou.
+// Fonte: Player's Handbook 2a ed., tabela 44: flecha e virote sao de perfuracao (P); bala de funda e de esmagamento (B). Nao existe tipo "projetil" no livro.
+// (1) bala de funda causa esmagamento. (2) ninguem resiste ao projetil mais do que resiste a perfuracao (so desce, nunca sobe). (3) geleia ocre resiste a corte pela metade: Baldur's Gate 3 (bg3.wiki/wiki/Ochre_Jelly); na 3.5 e na 5a ela nem o sente.
+// Fica: ppsanik (-100 e da cena). Flecha e virote continuam "projetil" para a armadura e o escudo. Conferidor: ferramentas/defesa_por_tipo.py. Teste: test_defesa_por_tipo.py. Rodar duas vezes da no mesmo.
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_tipo
+    PATCH_IF uv_tipo = 14 BEGIN
+      READ_LONG 0x64 uv_o
+      READ_SHORT 0x68 uv_n
+      FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+        PATCH_IF SHORT_AT (uv_o + 0x38 * uv_i + 0x1c) = 4 BEGIN WRITE_SHORT (uv_o + 0x38 * uv_i + 0x1c) 2 END
+      END
+    END
+  END
+BUT_ONLY
+OUTER_SET uv_limo = IDS_OF_SYMBOL (~race~ ~SLIME~)
+OUTER_SET uv_ocre = IDS_OF_SYMBOL (~class~ ~OCRE_JELLY~)
+COPY_EXISTING_REGEXP GLOB ~^.+\.cre$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x2d3 AND NOT ~%SOURCE_RES%~ STRING_EQUAL_CASE ~ppsanik~ BEGIN
+    READ_ASCII 0 uv_v (8)
+    PATCH_IF ~%uv_v%~ STRING_EQUAL ~CRE V1.0~ BEGIN
+      READ_SBYTE 0x62 uv_perf
+      READ_SBYTE 0x63 uv_dist
+      PATCH_IF uv_dist > uv_perf BEGIN WRITE_BYTE 0x63 uv_perf END
+      READ_BYTE 0x272 uv_raca
+      READ_BYTE 0x273 uv_classe
+      READ_SBYTE 0x60 uv_corte
+      PATCH_IF uv_raca = uv_limo AND uv_classe = uv_ocre AND uv_corte < 50 BEGIN WRITE_BYTE 0x60 50 END
+    END
+  END
+BUT_ONLY

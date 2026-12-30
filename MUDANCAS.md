@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- Prova do 2390: fichas dos alvos iam para a pasta do projeto; a prova rápida recusa arquivo fora da copia
+- Componente 2390 a espera da partida; fila de provas em servico
+- Documentos do P310 e do P344 regerados na copia com a leva 10c inteira
+- P310: armadura por tipo de dano medida por jogo; as armaduras do jogo batem com a tabela 52 do livro
+- Prova em partida do 2390: bala, flecha e virote contra alvos imunes a um tipo so
+- Componente 2390 (P310): flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos; ficha de 100% das especies
 - Notas velhas de pedidos prontos acertadas
 - Gesto de conjurar lido da ação em curso; magias limpas so da prova; prova do rastro por elemento; 41 notas velhas de pedidos prontos acertadas
 - Gestos de conjurar por família (mago, sacerdote, druida) e escola, so no desenho, com os oito originais em uso; conferência de 100% das magias e corpos; prova espera quando a TV sem fio esta ligada na maquina
@@ -20,7 +26,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - 2290 parte 11: Incinerador queima duas rodadas, Toque Macabro espanta morto-vivo, Lâmina de Fogo +2, Jato de Espinhos por nível, Causar Ferimentos Médios sem salvaguarda e Muralhas de Fogo por cinco rodadas; do inimigo nada muda
 - Fala de 29/12 triada
 - Componente 2380 (gestos no corpo), pergaminho flutuante do P357 escrito, leva 10c fechada em 0
-- 2290 parte 10: Aliado da Natureza VII chama 2 a 5 animais, VIII um elemental maior ou 2 a 3 comuns, IX um anciao; nenhuma ganha das outras em tudo
+- 2290 parte 10: Aliado da Natureza VII chama 2 a 5 animais, VIII um elemental maior ou 2 a 3 comuns, IX um ancião; nenhuma ganha das outras em tudo
 - P185 e P186: varinha, poção e pergaminho na mão de quem usa, com o desenho do ícone; visto em partida no humano, nas direções que a prova pegou
 - Desenho do P185 e do P186 pelo que o motor permite
 - P356: escudo vai as costas enquanto conjura; prova de feitiço com cada arma, golpeado, carregado e morto no meio; elfa e humano com a espada junto das costas em partida

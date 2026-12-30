@@ -1677,6 +1677,13 @@ REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/gestos~ @3
 INCLUDE ~univo_eet/lib/gestos.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P310 (Rafael): flecha e virote contra a resistencia a perfuracao, bala de funda com esmagamento, geleia ocre com metade do corte. DEPOIS de quem cria ou copia criatura e municao. Confere: ferramentas/defesa_por_tipo.py. Teste: test_defesa_por_tipo.py
+BEGIN @1629 DESIGNATED 2390 LABEL ~univo_eet-defesa-por-tipo~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/defesa_por_tipo.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
