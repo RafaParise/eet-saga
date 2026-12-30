@@ -34,11 +34,22 @@ VENDA = {"pergaminho": (1, 2), "pocao": (1, 5), "varinha": (10, 1), "municao": (
 # fontes na saga inteira para ser mercadoria e nao achado (auditado pelos nomes em 24/12/2026); toda magia em pergaminho conta
 MINIMO = {"pergaminho": 1, "pocao": 4, "varinha": 3, "municao": 5, "equipamento": 5, "bolsa": 5, "outro": 5}
 COPIA = re.compile(r"uv[xz]\d+$")  # ficha copiada pelos bandos e emboscadas (1660, 1720): nao e fonte nova; a flecha do rktskelr virou "comum" so pelas copias dele (26/12)
+PRATELEIRA = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/vender_o_resto.tph"  # o que o 2430 pos numa loja nao vira "comum" por isso: a venda dele nao e fonte nova (leva 14, 30/12)
 SEMPRE = {"rgwandc1"}  # estojo de varinhas: bolsa comum, de um mod que so a vende no BG2
 NUNCA = {"colar", "anel", "botas velhas"}  # joia sem poder e sucata
 RE_INGLES = re.compile(r"\b(of|the|potion|wand|arrows?|bolts?|bullets?|scroll|and|from|darts?|summon|cure|shield|sword|axe|bow|helm|helmet|armor|leather|"
                        r"masterwork|gloves|hat|spear|mace|hammer|flail|staff|dagger|robe|cloak|boots|belt|ring|amulet|mail|plate|club|sling|halberd|skin|oil|brew|sack|case|bag|wolf)\b", re.I)
 TIPOS_NOME = {9: "pocao", 11: "pergaminho", 35: "varinha", 36: "bolsa", 14: "municao", 5: "municao", 31: "municao"}
+
+
+def postos(texto):
+    """{(loja, item)} que um .tph com COPY_EXISTING de loja e ADD_STORE_ITEM poe a venda"""
+    r, s = set(), None
+    for m in re.finditer(r"COPY_EXISTING ~([^~]+)\.sto~|ADD_STORE_ITEM ~([^~]+)~", texto):
+        s = m[1] or s
+        if m[2]:
+            r.add((s.lower(), m[2].lower()))
+    return r
 
 
 def fontes(l, de):
@@ -48,6 +59,7 @@ def fontes(l, de):
         for k, v in sorteios(l.ler(t, "2da").decode("latin-1")).items():
             linhas[k] |= v
     tem = {j: collections.defaultdict(set) for j in JOGOS}
+    nossos = postos(PRATELEIRA.read_text(encoding="utf-8")) if PRATELEIRA.exists() else set()
 
     def dar(jogos, itens, quem):
         todos = espalhar(set(itens), linhas)
@@ -65,7 +77,7 @@ def fontes(l, de):
         if e == "sto":
             d = l.ler(n, "sto")
             if d[:8] == b"STORV1.0":
-                dar(jogos, {i for i, _q, _f in ler_sto(d)[2]}, "sto:" + n)
+                dar(jogos, {i for i, _q, _f in ler_sto(d)[2] if (n.lower(), i.lower()) not in nossos}, "sto:" + n)
         elif e == "cre" and not COPIA.match(n):
             d = l.ler(n, "cre")
             if d[:8] == b"CRE V1.0":

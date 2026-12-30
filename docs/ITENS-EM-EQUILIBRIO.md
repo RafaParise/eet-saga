@@ -30,6 +30,13 @@ Regras de escrita: achar o item pelo NOME (as cópias `uvj*` mudam de número a 
 | Espigão de Ixil +6 (`sper12`) | preso, sofre 1d6+5 por rodada | 1d6 por rodada (só os efeitos 12 atrasados perdem o +5) | SRD 3.5, dano de energia +1d6 |
 | Arco Longo +4: Martelo e Arco Curto do Entusiasmo +3 | 3 ataques | 2 (efeito 1: 2; e o 177 `uvarct` vira `uvarcp`) | PHB, tabela 45: arco 2/1 |
 | Arco Longo Composto de Mestre (`z0bowc02`) | +2 e +2 | acerto +2, dano +1 (o comum, `bow01`, é +1 e +1) | IWD2: a obra-prima só soma 1 no acerto |
+| Gorro do Gigante Triste (`z1shldsg`, `uvj662`) | CA +4, e 0 contra projétil e perfuração, sem dizer | +4 (+3 contra os dois) | A mesma regra do Cabeça-Dura: o broquel perde só o 1 de base (leva 14) |
+| Sentinela (`shld22`, `chalshld`) | só CA +5: perdia em tudo para o Escudo de Kazrah | mais fator de velocidade da arma +2 | 5ª edição (DMG) e BG3, *Sentinel Shield*: vantagem ou +3 na iniciativa. A iniciativa da 2ª edição é o fator de velocidade (d10); o passo é o da pedra Ioun do SoD (`bdioun02`) |
+| Couro Rústico (`leat25`) | -15 em Mover-se em Silêncio e mais nada | mais 5% contra corte, esmagamento, perfuração e projétil | O texto do próprio item: "compensa em resistência, protegendo contra os golpes mais duros". Conta: SRD 3.5, armadura leve de adamante, 1/-; 5% por ponto. Passa a ter loja |
+| Elmo de Dragão (`helm21`) | 25% de fogo, frio e raio: o Elmo da Rocha dá o mesmo e mais | mais 3 no salvamento contra sopro | 5ª edição (DMG), *Dragon Scale Mail*: vantagem contra sopro de dragão; vantagem vale 3,3 no d20 |
+| Presente da Paz (`chalhelm`) | 50% de fogo, frio e raio, com o texto de 20% | 20% | O `helm04`, o mesmo elmo, e o texto dos dois |
+| Anel do Camaleão Menor, normal e Maior | esconder-se +5, +10, +15 (o texto do Maior diz +3) | +10, +20 e +30, também em Mover-se em Silêncio | A conta da Capa e das Botas do Caçador Errante, acima: 10 por ponto do IWD2, uma perícia só |
+| Besta Pesada da Velocidade +2 (`uhxbw3b`, `uvj241`) | acerto +4, dano +4 | acerto +2, dano +4 | BG2, Besta Pesada +2 (`xbow07`) e Harold. Com +4 passava de 1,5 da régua no nível 7 (1,57) |
 
 Simulado: Martelo 1,81 para 1,29; Entusiasmo 1,71 para 1,22; Espigão 1,50 para 1,25; Crom Faeyr 1,83 para 1,53 só com a Força (falta simular com o 1d6).
 

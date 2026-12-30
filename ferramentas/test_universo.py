@@ -47,6 +47,10 @@ class Testes(unittest.TestCase):
         self.assertTrue(U.ensina_ou_lanca(pergaminho(147)))
         self.assertFalse(U.ensina_ou_lanca(pergaminho(12)))
 
+    def test_prateleira_do_2430_nao_e_fonte(self):
+        self.assertEqual(U.postos("COPY_EXISTING ~a.itm~ ~override~\nCOPY_EXISTING ~Lojaa.sto~ ~override~\n ADD_STORE_ITEM ~x1~ LAST #1\n ADD_STORE_ITEM ~X2~ LAST\nCOPY_EXISTING ~lojab.sto~ ~override~\n ADD_STORE_ITEM ~x1~ LAST"),
+                         {("lojaa", "x1"), ("lojaa", "x2"), ("lojab", "x1")})
+
     def test_plano(self):
         c = {"a": item("Bola de Fogo", "pergaminho", self.TODOS - {"BG1"}, ["scrl1x", "outro"]),
              "b": item("Espada +3", "equipamento", self.TODOS - {"BG1", "ToB"}, ["sw3"], 3),

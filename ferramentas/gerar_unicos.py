@@ -90,7 +90,7 @@ def main(argv=None):
     if a.gerar_depois:
         a.gerar_depois.write_text(baf(faltam(["unicos2.baf"]), freio=False), encoding="utf-8")
     if a.conferir:
-        fora = [x[0] for x in faltam(["unicos2.baf", "bestas_unicas.baf"])]
+        fora = [x[0] for x in faltam(["unicos2.baf", "bestas_unicas.baf", "vender_o_resto.baf"])]
         print("sem trava:", ", ".join(fora) or "nenhum")
         return int(bool(fora))
     return 0

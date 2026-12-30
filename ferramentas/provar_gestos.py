@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import crash_eet  # noqa: E402
 import gestos  # noqa: E402
 import provar_golpes as g  # noqa: E402
+import provar_virtude  # noqa: E402
 
 E, EU, p, pn, v = g.E, g.EU, g.p, g.pn, g.v
 ARMAS = {"sw1h04": "longa", "sw2h01": "duas maos", "blun04": "maca", "ax1h01": "machado", "halb01": "alabarda", "staf01": "cajado", "bow01": "arco", "dagg01": "adaga"}
@@ -165,12 +166,39 @@ BATIDA = 7600
 OFICIOS = {
     "ladrao": (4, [("pes", "furta", f'PickPockets("{PESSOA}")', 300), ("bic", "furta animal", f'PickPockets("{BICHO}")', 300), ("fec", "abre fechadura", 'PickLock("Container 1")', 300),
                    ("arm", "desarma", 'RemoveTraps("Container 1")', 300), ("pro", "procura armadilha", "FindTraps()", 0)]),
-    "furtivo": (4, [("esc", "esconde-se", "Hide()", 300), ("por", "abre porta", 'ClickLButtonObject("Door2616",INSTANT)', 300), ("bau", "mexe no bau", 'ClickLButtonObject("Container 1",INSTANT)', 300)]),
+    "furtivo": (4, [("esc", "esconde-se", "Hide()", 300), ("por", "abre porta", "", 300), ("bau", "mexe no bau", "", 300)]),
+    "bruto": (2, [("arr", "arromba", 'BashDoor("Door2616")', 300), ("ent", "entrega", f'GiveItem("potn08","{PESSOA}")', 300)]),
+    "xama": (21, [("dan", "danca", "", 0)]),  # nenhuma acao de roteiro comeca a danca, e a que o save traz ligada acaba no primeiro passo ("Fim da Danca Xamanica", 30/12): so o botao
     "ilusionista": (4, [("ilu", "acha ilusao", "FindTraps()", 0)]),
     "bardo": (5, [("can", "canta", "BattleSong()", 0)]),
     "clerigo": (3, [("exp", "expulsa mortos-vivos", "Turn()", 0)]),
     "discipulo": (19, [("so0", "sopro", 'SpellNoDecRES("uvds04g","%s")' % g.ALVO, 0), ("so1", "sopro", 'ForceSpellRES("spin596","%s")' % g.ALVO, 0), ("so2", "sopro", 'ForceSpellRES("uvds04i","%s")' % g.ALVO, 0)]),
 }
+
+
+# o que so o mouse faz (o ClickLButtonObject de roteiro mandou o Player1, o selecionado, andar ate la): seleciona a pessoa pelo retrato e clica. A camera esta nela: os pes ficam em 640,357
+DANCAR = 3  # o botao da danca na barra da xama
+LONGE = "aponta:300,120"  # o ponteiro parado em cima dela abre a etiqueta com o nome, que tapa a foto
+RETRATO, BARRA = "clique:850,553", [f"clique:{190 + 49 * i},555" for i in range(12)]
+CLIQUES = {"por": f"{RETRATO} espera:.7 clique:575,294 {LONGE}", "bau": f"{RETRATO} espera:.7 clique:608,341 {LONGE}", "dan": f"{RETRATO} espera:.7 foto:barra {BARRA[DANCAR]} {LONGE}"}
+LENTO = 8  # quadros por segundo da prova dos oficios (o normal e 30): no notebook uma foto leva 2 s, e o gesto inteiro 1 a 6; a 30, a fila de fotos de um oficio acabava no meio do seguinte (30/12)
+FOTO = 2300  # ms por foto, com folga
+# as outras bibliotecas que trocam as mesmas funcoes: {variavel do diario: {partida: comeco da linha que tem de estar la}}
+VIZINHAS = {"UVVIRTUDE_LOG": {"ladrao": "carteira -1"}, "UVDESARME_LOG": {"ladrao": "entrou "}, "UVPERICIAS_LOG": {"furtivo": "esconde "}}
+ENCADEADAS = ("445340", "4464a0", "444d10")  # furto (virtude.c), armadilha (desarme.c), esconder-se (pericias.c)
+
+
+def vizinhas_mudas(destino, partidas):
+    """o que falta nos diarios: funcao nossa que nao encadeou, ou biblioteca de baixo que parou de anotar (o desarme por magia inteiro e a provar_desarme_magia.py)"""
+    ruim = []
+    for d in sorted(destino.glob("gestos.log.*")):
+        t = d.read_text()
+        ruim += [f"{d.name}: funcao {f} nao encadeou" for f in ENCADEADAS if f"funcao {f} encadeada" not in t]
+    for var, quer in VIZINHAS.items():
+        f = destino / f"{var}.txt"
+        t = f.read_text(errors="replace").splitlines() if f.is_file() else []
+        ruim += [f"{var}: falta '{x}' (partida {q})" for q, x in quer.items() if q in partidas and not any(y.startswith(x) for y in t)]
+    return ruim
 
 
 def pericias(ficha, quem):
@@ -181,14 +209,14 @@ def pericias(ficha, quem):
 
 
 def gente(l):
-    """a pessoa e o bicho de quem se furta: neutros, sem roteiro, sem defesa contra punga"""
+    """a pessoa e o bicho de quem se furta: neutros, sem roteiro, sem defesa contra punga, com um objeto cada (de bolso vazio nao ha furto, e a virtude nao conta: 30/12)"""
     out = {}
     for n, geral, corpo in ((PESSOA, 1, 0x6100), (BICHO, 2, 0xC100)):
         b = bytearray(pn.alvo(l, "b"))
         struct.pack_into("<I", b, 0x28, corpo)
         b[0x270], b[0x271], b[0x6A] = 128, geral, 0
         b[0x280:0x2A0] = n.encode().ljust(32, b"\0")
-        out[n + ".cre"] = bytes(b)
+        out[n + ".cre"] = provar_virtude.com_objeto(bytes(b), "RING01")
     return out
 
 
@@ -207,14 +235,19 @@ def oficio(quem):
             out += [(900, eu(f"JumpToPoint([{g.CAMPO}])") + VE)]
         if n == "bic":
             out += [(700, eu(f"JumpToPoint([{g.CAMPO}])") + VE)]
+        if n == "arr":  # porta fechada e trancada
+            out += [(900, eu("JumpToPoint([1092.580])")), (500, E("MoveViewPoint([1092.580],INSTANT)")), (400, E('ActionOverride(Player1,CloseDoor("Door2616"))') + E('ActionOverride(Player1,Lock("Door2616"))'))]
+        if n == "ent":
+            out += [(900, eu(f"JumpToPoint([{g.CAMPO}])") + VE), (700, E(f'ActionOverride(Player1,CreateCreature("{PESSOA}",{c},0))') + eu('GiveItemCreate("potn08",Myself,1,0,0)'))]
         if n[:2] != "so":
-            out += [(300, eu("Face(4)"))] if n in ("pes", "bic") else [(300, eu("Face(0)"))] if n not in ("fec", "arm", "por", "bau") else []
+            out += [(300, eu("Face(4)"))] if n in ("pes", "bic") else [(300, eu("Face(0)"))] if n not in ("fec", "arm", "por", "bau", "arr", "ent") else []
         out += [(400, eu("MoveViewObject(Myself,INSTANT)"))]  # a pessoa anda ate o alvo e o bau, e saia da foto (p352/a)
-        out += [(espera + 50, eu(acao)), (9000 if espera == 0 and n[:2] != "so" else 5500, f"uvLog('{n} 0.')")]
-        if n in ("pes", "bic"):
-            out += [(400, E(f'ActionOverride("{PESSOA if n == "pes" else BICHO}",DestroySelf())'))]
+        out += [(espera + 50, eu(acao) if acao else ""), (FOTO * (MOMENTOS if espera or n[:2] == "so" else 24) + 3000 * (n in CLIQUES), f"uvLog('{n} 0.')")]
+        if n in ("pes", "bic", "ent"):
+            out += [(400, E(f'ActionOverride("{BICHO if n == "bic" else PESSOA}",DestroySelf())'))] if n == "ent" else [(400, E(f'ActionOverride("{PESSOA if n == "pes" else BICHO}",DestroySelf())'))]
         ls.append([f"{n}{j}" for j in range(MOMENTOS if n[:2] == "so" or espera else 24)])
-    return out + [(500, "uvLog('fim')")], " ".join(f"log:UVREF.{l[0][:-1]}.0[.] " + " ".join(f"foto:{n} espera:{.12 if len(l) == MOMENTOS else .3}" for n in l) for l in ls) + " log:UVREF.fim", ls
+    out = [(ms if "0.')" in x else 3 * ms, x) for ms, x in out]  # a acao tambem anda mais devagar
+    return out + [(500, "uvLog('fim')")], " ".join(f"log:UVREF.{l[0][:-1]}.0[.] {CLIQUES.get(l[0][:-1], '')} " + " ".join(f"foto:{n} espera:{.12 if len(l) == MOMENTOS else .3}" for n in l) for l in ls) + " log:UVREF.fim", ls
 
 
 def gestos_vistos(diario):
@@ -334,7 +367,8 @@ def main(argv=None):
             if corpo:
                 struct.pack_into("<I", lutador, 0x28, corpo)
             if a.oficios:
-                lutador = bytearray(pericias(lutador, caso.rsplit("-", 1)[1]))
+                quem = caso.rsplit("-", 1)[1]
+                lutador = bytearray(pericias(lutador, quem))
             gam.write_bytes(pn.forte(v.montar(gam.read_bytes(), [(reg, lutador)])))
         alvo = a.copia / "override/uvmalvc.cre"
         os.environ["UVABRIU_SO"] = "" if a.sem_biblioteca else crash_eet.com_convidados(a.copia)["LD_PRELOAD"]  # o gamescope apaga o LD_PRELOAD: o foto_jogo o repoe a partir daqui
@@ -342,10 +376,14 @@ def main(argv=None):
         os.environ["UVGESTOS_LOG"] = str(diario)
         for x in a.destino.glob("gestos.log*"):
             x.unlink()
+        if a.oficios:
+            for var in VIZINHAS:
+                (a.destino / f"{var}.txt").unlink(missing_ok=True)
+                os.environ[var] = str((a.destino / f"{var}.txt").resolve())
         os.environ.pop("UVGESTOS_CEGA", None)
         if a.cega:
             os.environ["UVGESTOS_CEGA"] = "1"
-        for caso, linhas in p.rodar(a.copia, a.destino, {c: r[0] for c, r in roteiro.items()}, {c: r[1] for c, r in roteiro.items()}, base=bases, juntos=a.juntos, postos=p.quieto(a.copia) | {alvo: g.com_nome(pn.alvo(l, "a"))} | ({a.copia / "override" / n: b for n, b in magias_da_prova().items()} if a.conjurar else {}) | ({a.copia / "override" / n: b for n, b in (gente(l) | {"uvsopro.txt": "\n".join(gestos.sopros(a.copia)).encode()}).items()} if a.oficios else {})).items():
+        for caso, linhas in p.rodar(a.copia, a.destino, {c: r[0] for c, r in roteiro.items()}, {c: r[1] for c, r in roteiro.items()}, base=bases, juntos=a.juntos, ini=(f"Maximum Frame Rate={LENTO}",) if a.oficios else (), prazo=600 if a.oficios else 400, postos=p.quieto(a.copia) | {alvo: g.com_nome(pn.alvo(l, "a"))} | ({a.copia / "override" / n: b for n, b in magias_da_prova().items()} if a.conjurar else {}) | ({a.copia / "override" / n: b for n, b in (gente(l) | {"uvsopro.txt": "\n".join(gestos.sopros(a.copia)).encode()}).items()} if a.oficios else {})).items():
             for x in linhas:
                 if x.startswith(("ERRO", "nao")):
                     print(caso, x)
@@ -372,6 +410,10 @@ def main(argv=None):
         ruim = [f"{o}: {conta[o]} de {n}" for o, n in pede.items() if conta[o] < n]  # os tres sopros contavam por um (30/12)
         print("oficios que o diario nao viu:", ruim or 0)
         falta += len(ruim)
+        if not a.sem_biblioteca:
+            mudas = vizinhas_mudas(a.destino, {c.rsplit("-", 1)[1] for c in roteiro})
+            print("bibliotecas de baixo:", mudas or "todas encadeadas e anotando")
+            falta += len(mudas)
     if a.usar and not a.so_folha:
         for x in sorted(a.destino.glob("gestos.log.*")):
             t = x.read_text()

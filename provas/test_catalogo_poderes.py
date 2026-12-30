@@ -47,3 +47,12 @@ def test_pagina_nao_fecha_o_script_com_texto_do_jogo():
     p = c.pagina([("a", "</script>", "nato", 1, "faz", ["q"] * 8, [])], "frase")
     assert p.count("</script>") == 1
     assert json.loads(re.search(r"const D=(\[.*?\]\]),\$", p)[1].replace("<\\/", "</"))[0][5].endswith("e mais 2")
+
+
+def test_pacote_que_se_recarrega_nao_se_da_a_ninguem():
+    """30/12: 32 pacotes do SCS estavam como poder sem texto; dados a uma pessoa, lancariam tres feiticos de graca para sempre"""
+    e = lambda op, r: N(op=op, r=r)  # noqa: E731
+    pacote = [e(146, "spwi633"), e(172, "dw#cc1"), e(171, "dw#cc1")]
+    assert c.engrenagem("dw#cc1", pacote) and c.engrenagem("ag#ai", [e(177, "ag#ai")])
+    assert not c.engrenagem("dw#cc1", [*pacote, e(12, "")]) and not c.engrenagem("x", pacote) and not c.engrenagem("x", [])
+    assert not c.engrenagem("uvpinv", [e(172, "uvpinv"), e(20, "")])

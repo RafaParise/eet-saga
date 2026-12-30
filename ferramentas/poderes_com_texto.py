@@ -6,10 +6,12 @@ Uso: python3 ferramentas/poderes_com_texto.py montar JOGO PASTA     le o jogo co
      python3 ferramentas/poderes_com_texto.py conferir JOGO         saida 0 = nenhum poder lancado por criatura sem nome, texto ou icone, e os do componente como ele os escreveu
 """
 import json
+import re
 import struct
 import sys
 from pathlib import Path
 
+MOD = Path(__file__).resolve().parent.parent / "mods/univo_eet"
 NUCLEO = Path.home() / "Projetos/univo-core/entregas-eet"
 # poder que so passou a fazer algo com os nossos consertos (2260): a lista do nucleo o tinha como defeito e nao lhe deu nome (a 6c parou nisto, 29/12). Mesmo nome e icone da irma do Icewind Dale 1, IDIN996
 NOSSOS = {"iwin996": {"nome": "Aura de Fogo", "icone": "=spwi304"}}
@@ -70,10 +72,40 @@ def diferencas(textos, ler, txt):
     return ruim
 
 
+def depois(textos, tph, falas):
+    """o que o 2500 (poderes_de_criaturas.tph) escreve por cima do 2230: a duracao nova no texto e o nome certo; falas(numero) = a linha do setup.tra"""
+    r = {n: dict(x) for n, x in textos.items()}
+    laco = []
+    for l in tph.splitlines():
+        if m := re.match(r"ACTION_FOR_EACH p IN (.+) BEGIN", l):
+            laco = m[1].lower().split()
+        elif l.startswith("END"):
+            laco = []
+        elif m := re.search(r"LAF uv_dura .*poder = (?:EVAL )?~?([^~ ]+)~?.*?velho = ~([^~]+)~ novo = ~([^~]+)~", l):
+            for n in laco if "%p%" in m[1] else [m[1].lower()]:
+                if n in r and "texto" in r[n]:
+                    r[n]["texto"] = re.sub(re.escape(m[2]), m[3], r[n]["texto"], flags=re.I)
+    for n, corpo in re.findall(r"COPY_EXISTING ~(\w+)\.spl~ ~override~\n((?:    SAY 0x(?:08|50) @\d+\n)+)", tph):
+        for onde, k in re.findall(r"SAY 0x(08|50) @(\d+)", corpo):
+            if n in r:
+                r[n]["nome" if onde == "08" else "texto"] = falas(int(k))
+    return r
+
+
+def tra(numero):
+    return re.search(rf"(?m)^@{numero}\s*=\s*~([^~]*)~", (MOD / "tra/pt_br/setup.tra").read_text(encoding="utf-8"))[1]
+
+
+def esperado(jogo, textos):
+    if "#2500 " not in (Path(jogo) / "WeiDU.log").read_text(encoding="utf-8", errors="replace"):
+        return textos
+    return depois(textos, (MOD / "lib/poderes_de_criaturas.tph").read_text(encoding="utf-8"), tra)
+
+
 def conferir(jogo):
     from lojas_itens import Leitor
     l, feito = Leitor(jogo), Path(jogo) / "univo_eet/poderes/textos.json"
-    ruim = diferencas(json.loads(feito.read_text(encoding="utf-8")), lambda n: l.ler(n, "spl"), l.txt) if feito.exists() else [f"falta {feito}: o 2230 nao entrou"]
+    ruim = diferencas(esperado(jogo, json.loads(feito.read_text(encoding="utf-8"))), lambda n: l.ler(n, "spl"), l.txt) if feito.exists() else [f"falta {feito}: o 2230 nao entrou"]
     agora, erros = levantar(jogo)
     ruim += erros + [f"{n}.spl: poder de {', '.join(x['quem'])} ainda sem {', '.join(x['muda'])}" for n, x in agora.items() if x.get("muda")]
     print(*ruim[:60], sep="\n", end="\n" if ruim else "")

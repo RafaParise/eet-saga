@@ -27,5 +27,6 @@
  "spwi925": "conserto do EE Fixpack: o empurrão passou para um arquivo de efeito, para respeitar a resistência à magia; mesmos 30 e 2 s",
  "sppr729": "univo_aparencia: quem volta à vida recupera o corpo da raça nova (efeito 53, só a aparência, pela magia que a 729A dispara); cura e quantidade iguais",
  "sppr722": "P181 (componente 1250): dois efeitos na frente reconhecem a criatura inchada pelo Legado de Bhaal e a mandam para a versão com a faixa de nível corrigida; em quem não foi inchado, números iguais",
- "spcl914:números": "a munição na cor certa (P295 a P298) trouxe projéteis novos: a magia barra também os novos, para continuar barrando o que barrava (pc-linux, conferir_municao.py em 0)"
+ "spcl914:números": "a munição na cor certa (P295 a P298) trouxe projéteis novos: a magia barra também os novos, para continuar barrando o que barrava (pc-linux, conferir_municao.py em 0)",
+ "cdidree:resistência a projétil": "componente 2390 (P310): flecha e virote são de perfuração (Player's Handbook, tabela 44), e ninguém resiste ao projétil mais do que à perfuração, que nesta forma é 50"
 }

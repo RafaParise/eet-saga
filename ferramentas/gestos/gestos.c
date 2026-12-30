@@ -84,7 +84,7 @@ enum { ATIRA = 8, CIMA = 11, REVES = 12, ESTOCADA = 13 };
 #define FURTA 0x445340    /* CGameSprite::PickPockets(CGameSprite*) */
 #define DESARMA 0x4464a0  /* CGameSprite::RemoveTraps(CGameAIBase*) */
 #define ABRE 0x4481d0     /* CGameSprite::PickLock(CGameAIBase*) */
-#define BAU 0x41a8a0      /* CGameSprite::UseContainer() */
+#define BAU 0x19be90      /* CGameContainer::OpenContainer(CAIObjectType *de quem abre). A CGameSprite::UseContainer() (0x41a8a0) existe e ninguem a chama: o compilador a copiou para dentro da ExecuteAction (30/12) */
 #define FEITICO 0x438080  /* CGameSprite::Spell(CGameAIBase*) */
 #define FEITICO_PONTO 0x43b0e0 /* CGameSprite::SpellPoint() */
 #define FORCADO 0x555150  /* CGameAIBase::ForceSpell(CGameSprite*): tambem de armadilha e de area, que nao sao gente */
@@ -120,6 +120,9 @@ struct forma {
 };
 static const struct forma N = {{0, 0xd00, 0x1db0, 0x1888, 0x1360}, 0xd10, 0, 0, 0, 0xe48, 0, 0x1370, 0x1898, 0x240a, 0x240c, 0x2414, 0x241c, 0x2425, 9, 4, 6},
                           V = {{0, 0xcf8, 0x34e8, 0x2868, 0x1be8}, 0xd10, 0xe48, 0xf80, 0x10b8, 0x11f0, 0x1328, 0x1c00, 0x2880, 0x528a, 0x528c, 0x5294, 0x529c, 0x52a5, 8, 5, 7};
+static int parado(const struct forma *f, int g) { /* de pe, sem andar nem cair. No corpo novo, 7 e 8 (G17 e G18) sao quem esta parado virando a cabeca: sem eles a busca de armadilha perdia uma batida em cada duas (30/12, P353) */
+    return (g > 0 && g < f->dano) || (f == &N && (g == 7 || g == 8));
+}
 #define DIRECAO(a) EM(short, (a) + f->direcao)
 #define COM_ARMA(a) EM(int, (a) + f->com_arma)
 #define COM_ELMO(a) EM(int, (a) + f->com_elmo)
@@ -411,7 +414,7 @@ static void comeca_oficio(char *s, int o) {
     if (diario) fprintf(diario, "%u %d oficio %s\n", RELOGIO(s), EM(int, s + 0x48), OFICIO[o].nome), fflush(diario);
 }
 
-static int grupo(const struct forma *f, char *a, int *ca) { /* o movimento que o corpo mostra agora; -1 = golpe ou tiro. Grupos do G1: 0 anda, 1 e 3 em guarda, 2 parado */
+static int grupo(const struct forma *f, char *a, int *ca) { /* o movimento que o corpo mostra agora; -1 = golpe ou tiro. Grupos do G1: 0 anda, 1 e 3 em guarda, 2 parado; no corpo novo tambem 7 e 8, parado virando a cabeca */
     char *c = EM(char *, a + f->parte[CORPO]);
     int o = c ? c - a : 0;
     *ca = o && (o == f->ca || o == f->cae);
@@ -442,7 +445,9 @@ static void repara(const struct forma *f, char *a, char *s) { /* so depois do de
     v->paz = paz, v->agora = agora;
     if (v->oficio < NENHUM && (luta || (!g && !ca) || (ca && !v->soprando) || agora - v->desde_o >= (unsigned)quadro_do_gesto(lista_do_oficio(v->oficio, f == &V), -1, 0, 0))) v->oficio = NENHUM, v->soprando = 0;
     unsigned id = EM(unsigned, s + 0x48) % 100, fase = (agora % 100 + 100 - id) % 100; /* a batida do CheckModal: relogio % 100 == numero da pessoa % 100 */
-    int o = MODO(s) && v->oficio == NENHUM && !luta && !ca && g > 0 && g < f->dano ? oficio_do_modo(MODO(s), ARMADILHAS(s), ILUSOES(s), (agora - fase) / 100) : NENHUM;
+    int o = MODO(s) && v->oficio == NENHUM && !luta && !ca && parado(f, g) ? oficio_do_modo(MODO(s), ARMADILHAS(s), ILUSOES(s), (agora - fase) / 100) : NENHUM;
+    static unsigned dita; /* no diario, uma linha por batida: por que o oficio comecou ou nao */
+    if (diario && MODO(s) && fase < 5 && dita != agora - fase + 1) dita = agora - fase + 1, fprintf(diario, "%u %u batida, modo %d oficio %d de antes %d luta %d grupo %d ca %d armadilhas %d\n", agora, EM(unsigned, s + 0x48), MODO(s), o, v->oficio, luta, g, ca, ARMADILHAS(s)), fflush(diario);
     if (o < NENHUM && fase < 5) comeca_oficio(s, o), v->desde_o = agora - fase;
 }
 
@@ -500,7 +505,7 @@ static struct maos *maos_de(const struct forma *f, char *a) {
 }
 static int pose(const struct forma *f, char *a, int g, int d, int lado_e, struct pose *p) {
     struct visto *v = de_quem(a);
-    if (g < 1 || g >= f->dano) return 0;
+    if (!parado(f, g)) return 0;
     if (v->oficio < NENHUM) {
         const char *l = lista_do_oficio(v->oficio, f == &V);
         int t = v->agora - v->desde_o, gg, qq;
@@ -796,16 +801,25 @@ static int golpe_sorteado(const unsigned short *p, unsigned n) { /* p: os pesos 
 }
 typedef short alvo_t(char *, char *), sozinho_t(char *);
 static alvo_t *furta, *desarma, *abre, *arromba, *da;
-static sozinho_t *bau, *porta, *esconde, *apanha;
+static sozinho_t *porta, *esconde, *apanha;
+static void (*bau)(char *, char *);
 static void volta(char *, short);
 static short acabou(char *s, short r, int o) { return volta(s, r), r == FEITO && FIGURAS(s) ? comeca_oficio(s, o), r : r; }
+uintptr_t uv_veio_de; /* a virtude.c so conta o furto que veio do botao, e sabe disso por quem a chamou; com esta biblioteca no meio, quem chama e ela: passa adiante quem foi (30/12) */
 static short furta_novo(char *s, char *alvo) { /* o alvo pode sumir com o furto: pergunta-se antes */
     int o = alvo && GERAL(alvo) == 2 ? FURTO_ANIMAL : FURTO;
-    return acabou(s, furta(s, alvo), o);
+    uv_veio_de = (uintptr_t)__builtin_return_address(0);
+    short r = furta(s, alvo);
+    uv_veio_de = 0;
+    return acabou(s, r, o);
 }
 static short desarma_novo(char *s, char *alvo) { return acabou(s, desarma(s, alvo), DESARME); }
 static short abre_novo(char *s, char *alvo) { return acabou(s, abre(s, alvo), FECHADURA); }
-static short bau_novo(char *s) { return acabou(s, bau(s), MEXE); }
+static void bau_novo(char *b, char *tipo) { /* as duas que a chamam dao o tipo que mora em sprite+0x30 */
+    char *s = tipo - 0x30;
+    bau(b, tipo);
+    if (FIGURAS(s)) comeca_oficio(s, MEXE);
+}
 static short porta_novo(char *s) { return acabou(s, porta(s), PORTA); }
 static short apanha_novo(char *s) { return acabou(s, apanha(s), MEXE); }
 static short arromba_novo(char *s, char *alvo) { return acabou(s, arromba(s, alvo), ARROMBA); }
@@ -982,7 +996,7 @@ static void entra_tarde(void) {
         {FURTA, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)furta_novo, &furta},
         {DESARMA, 17, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x4c, 0x8d, 0x3d, 0x1f, 0xcf, 0xd0, 0xff}, (void *)desarma_novo, &desarma},
         {ABRE, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)abre_novo, &abre},
-        {BAU, 16, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x55, 0x53, 0x48, 0x83, 0xec, 0x50}, (void *)bau_novo, &bau},
+        {BAU, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x55, 0x53}, (void *)bau_novo, &bau},
         {FEITICO, 19, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x4c, 0x8d, 0xbd, 0x88, 0xfe, 0xff, 0xff}, (void *)feitico_novo, &feitico},
         {FEITICO_PONTO, 19, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x4c, 0x8d, 0xbd, 0x68, 0xfe, 0xff, 0xff}, (void *)feitico_ponto_novo, &feitico_ponto},
         {FORCADO, 14, {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55}, (void *)forcado_novo, &forcado},

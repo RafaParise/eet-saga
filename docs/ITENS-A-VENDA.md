@@ -156,133 +156,140 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | trmer04 | pedra ioun | Pedra Ioun Vermelho Sangue | bdioun02 | 5000 | único | SoD |
 | trmer04 | varinha | Vara da Convocação de Elemental da Água | bdwand01 | 9000 | único | SoD |
 
-## ToB: 257
+## ToB: 258
 
 | Loja | Tipo | Item | Arquivo | Preço | Classe | Onde ainda se acha |
 |---|---|---|---|---|---|---|
 | hgkar01 | adaga | Adaga da Estrela +5 | dagg22 | 7500 | único | ToB |
+| hgkar01 | adaga | Estilete de Demarche | dagg17 | 2000 | único | BG2 |
 | hgkar01 | adaga | Facão Horrível de Neb | nebdag | 1000 | único | BG2 |
+| hgkar01 | adaga | Presa da Escuridão Fria +4 | fanggf | 27000 | único | IWD1, ? |
+| hgkar01 | adaga | Presa de Jade | ohhdag01 | 6000 | único | BG2 |
 | hgkar01 | adaga | Rouba-vidas | dagg20 | 6000 | único | BG2 |
-| hgkar01 | alabarda | Onda | halb09 | 7500 | único | BG2 |
-| hgkar01 | alabarda | Ruína do Dragão | halb04 | 5500 | único | BG2, ? |
+| hgkar01 | alabarda | Lâmina do Crepúsculo | halb08 | 3500 | único | BG1, SoD, BG2, ToB, ? |
+| hgkar01 | alabarda | Onda | halb09 | 7500 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | amuleto | Amuleto dos Seldarine | amul27 | 5000 | único | ToB |
 | hgkar01 | amuleto | Medalha de Valor | bdmisc32 | 2000 | único | SoD |
 | hgkar01 | amuleto | Talismã de Proteção da Vida | amul23 | 1800 | único | SoD, BG2 |
 | hgkar01 | anel | Anel de Acuidade | ring40 | 4000 | único | BG1, IWD1, SoD, BG2, ToB |
-| hgkar01 | anel | Anel de Controle da Terra | ringpico | 10000 | único | BG2 |
-| hgkar01 | anel | Anel de Controle do Fogo | ring27 | 3000 | único | BG2 |
+| hgkar01 | anel | Anel de Controle da Terra | ring29 | 3000 | único | BG2 |
+| hgkar01 | anel | Anel de Duplicação | ohrring1 | 4000 | único | BG2 |
 | hgkar01 | anel | Anel de Durame | ring44 | 5000 | único | BG2, ToB |
-| hgkar01 | anel | Anel de Extensão | ohringwi | 7000 | único | BG2 |
+| hgkar01 | anel | Anel de Influência Humana | ring30 | 4500 | único | BG2, IWD2 |
+| hgkar01 | anel | Anel de Proteção | ring41 | 9000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | anel | O Anel do Guarda | ring07 | 7000 | único | BG1, SoD, BG2, ToB, ? |
 | hgkar01 | arco | Arco Mana | bow13 | 3500 | único | BG2 |
+| hgkar01 | arco | Arco Tuigano | bow14 | 3500 | único | BG2 |
 | hgkar01 | arco | Arco do Fogo Negro +5 | bow21 | 6500 | único | BG2, ToB |
-| hgkar01 | arco | Estripador | bow09 | 3700 | único | BG2 |
 | hgkar01 | arco | Taralash +5 | bow23 | 4200 | único | ToB |
 | hgkar01 | armadura | Armadura Importunada | vexed3 | 27000 | único | IWD1 |
 | hgkar01 | armadura | Armadura da Escuridão | plat05 | 8500 | único | BG1, IWD1, SoD, BG2, IWD2, ToB, ? |
 | hgkar01 | armadura | Armadura da Grande Mestre | leat24 | 13500 | único | BG2, ToB |
+| hgkar01 | armadura | Armadura da Víbora | leat18 | 7000 | único | BG2 |
+| hgkar01 | armadura | Armadura de Couro Orc | leat16 | 5000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | armadura | Armadura de Couro da Sorte | z0leat93 | 1160 | único | IWD2 |
 | hgkar01 | armadura | Armadura de Dragão Azul | plat20 | 10000 | único | BG2, ToB |
 | hgkar01 | armadura | Armadura de Dragão Prateado | ohdarmor | 12500 | único | ToB |
 | hgkar01 | armadura | Armadura de Fallorain | plat02 | 5000 | único | BG1, IWD1, SoD, BG2, IWD2, ToB, ? |
+| hgkar01 | armadura | Armadura de Pele de Yeti +1 | cdharmor | 1800 | comum | IWD1, IWD2 |
 | hgkar01 | armadura | Armadura de Placas Completa Drow +5 | dwplat01 | 700 | único | BG2, ToB, ? |
-| hgkar01 | armadura | Armadura de Shuruppak | plat22 | 17500 | único | BG2, ToB |
+| hgkar01 | armadura | Armadura de Shuruppak | plat22 | 17500 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | armadura | Cota de Dragão Branco | chan20 | 11500 | único | BG2, ToB |
 | hgkar01 | armadura | Cota de Malha Drow +3 | dwchan01 | 500 | único | BG2, ToB, ? |
-| hgkar01 | armadura | Cota de Malha Élfica Negra +1 | clolth | 7000 | único | BG2 |
 | hgkar01 | armadura | Cota Élfica de Aslyferund | chan19 | 32000 | único | BG2, ToB |
 | hgkar01 | armadura | Couro Cravejado de Espinhos | leat23 | 14500 | único | BG2, ToB, ? |
-| hgkar01 | armadura | Escama de Dragão Branco | cdscale | 11500 | comum | IWD1, IWD2 |
-| hgkar01 | armadura | Escama de Dragão Vermelho | plat18 | 12500 | único | BG2 |
-| hgkar01 | armadura | Escama de Dragão das Sombras | leat19 | 1000 | único | BG2, ToB |
+| hgkar01 | armadura | Escama de Dragão das Sombras | leat19 | 1000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | armadura | Grande Unidade de Metal | secret05 | 8250 | único | ToB |
 | hgkar01 | armadura | Moda Aventureira Jansen | nparm | 7500 | comum | ToB, ? |
 | hgkar01 | armadura | O Presente da Noite | leat14 | 8500 | único | BG2 |
-| hgkar01 | armadura | Pele do Carniçal | leat13 | 7000 | único | BG2, ? |
 | hgkar01 | bala de funda | Bala do Retorno das Chamas +1 | z0bull86 | 18000 | único | IWD2 |
 | hgkar01 | bala de funda | Saco da Abundância +2 | quiver06 | 3000 | único | ToB |
 | hgkar01 | besta | Besta Leve da Resistência à Magia +1 | z0bwlx96 | 8350 | único | IWD2 |
 | hgkar01 | besta | Besta da Aflição | xbow13 | 35 | único | BG2 |
 | hgkar01 | besta | Dente de Fogo +5 | xbow16 | 15500 | único | ToB |
 | hgkar01 | besta | Grande Vara de Metal | secret01 | 5500 | único | ToB |
-| hgkar01 | bordao | Cajado da Cura | staf10 | 2500 | único | BG2 |
+| hgkar01 | bordao | Cajado das Matas | staf14 | 7000 | único | BG2 |
 | hgkar01 | bordao | Cajado de Ordem | staf09 | 2500 | único | BG2 |
 | hgkar01 | bordao | Cajado do Ar | staf15 | 2500 | único | BG2 |
 | hgkar01 | bordao | Cajado do Aríete +6 | staf22 | 8500 | único | ToB |
-| hgkar01 | bordao | Cajado do Fogo | staf17 | 2500 | único | BG2 |
-| hgkar01 | bordao | Vara do Terror | rods05 | 5500 | único | BG2 |
 | hgkar01 | bota | Botas da Partida Acelerada | boot09 | 5000 | único | BG2 |
+| hgkar01 | bota | Botas da Velocidade do Raio | boot10 | 10000 | único | BG2 |
+| hgkar01 | bota | Botas de Jansenkind | j#janshu | 2300 | único | BG2 |
 | hgkar01 | bota | Botas de Lobo Invernal | z0boot15 | 1000 | único | IWD2 |
 | hgkar01 | bota | Botas de Pele de Yeti | z0boot14 | 700 | único | IWD2 |
 | hgkar01 | bota | Botas de Teletransporte | boot08 | 2500 | único | BG2, ToB |
-| hgkar01 | bota | Botas Élficas | boot07 | 2500 | único | BG2 |
-| hgkar01 | bracal | Braçais de Tzu-Zan | brac26 | 9000 | único | BG2, ? |
-| hgkar01 | bracal | Braçais do Golpe Cegante | brac16 | 7000 | único | BG2 |
 | hgkar01 | bracal | Luvas Maravilhosas | brac25 | 5000 | único | BG2, ToB |
 | hgkar01 | bracal | Luvas de Bater Carteiras | brac17 | 5000 | único | BG2 |
-| hgkar01 | capa | Capa de Lobo das Estepes | cdwuff | 2500 | comum | IWD1, IWD2 |
+| hgkar01 | bracal | Luvas de Desvio de Projéteis | brac18 | 5000 | único | BG2 |
+| hgkar01 | bracal | Manoplas de Especialização Extraordinária | brac21 | 9000 | único | BG1, SoD, BG2, ToB, ? |
+| hgkar01 | capa | Capa da Expiação | ohrclck3 | 4500 | único | BG2, ? |
+| hgkar01 | capa | Capa das Estrelas | clck25 | 6500 | único | BG2, ? |
 | hgkar01 | capa | Capa de Montolio | clck32 | 7500 | único | BG2, ToB |
-| hgkar01 | capa | Capa dos Esgotos | clck27 | 4000 | único | BG2 |
+| hgkar01 | capa | Capa dos Esgotos | clck27 | 4000 | único | BG1, SoD, BG2, ToB |
+| hgkar01 | capa | Capa dos Golpes Certeiros | ohrclck2 | 1500 | único | BG2 |
+| hgkar01 | capa | Capa Élfica | clck23 | 7500 | único | BG2 |
 | hgkar01 | capa | O Escudo do Espírito | clck02 | 3000 | único | BG1, IWD1, SoD, BG2, ToB, ? |
-| hgkar01 | cinto | Cinto de Invulnerabilidade Menor | ohrbelt2 | 2500 | único | BG2 |
-| hgkar01 | cinto | Cinto de Rabo de Boi | ohrbelt1 | 500 | único | BG2 |
 | hgkar01 | cinto | Cinturão de Força de Gigante do Fogo | belt11 | 15000 | único | BG2, ToB |
-| hgkar01 | dardo | Dardo Carmesim | dart08 | 1250 | único | BG2 |
 | hgkar01 | dardo | Dardo da Dissipação de Delnar | z0dartdd | 16000 | único | IWD2, ? |
 | hgkar01 | dardo | Dardos Glaciais +4 | z0dart94 | 2515 | comum | IWD2 |
 | hgkar01 | diverso | Corneta de Ferro de Valhalla | misc3k | 5000 | único | BG2 |
-| hgkar01 | diverso | Corneta de Prata de Valhalla | misc3i | 1000 | único | BG2 |
-| hgkar01 | diverso | Estatueta de Bezerro de Ouro | ohbrew06 | 6000 | único | BG2 |
+| hgkar01 | diverso | Corneta do Silêncio | misc3l | 2000 | único | BG2 |
+| hgkar01 | diverso | Estatueta da Aranha Negra | misc3e | 2000 | único | BG2 |
+| hgkar01 | diverso | Estatueta de Bezerro de Ouro | ohbrew06 | 6000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | diverso | Estatueta de Leão Dourado | misc3d | 2000 | único | BG2, ? |
 | hgkar01 | diverso | Estatueta de Shakti | figure01 | 6000 | único | ToB |
-| hgkar01 | diverso | Harpa de Methild | misc3o | 1000 | único | BG2 |
 | hgkar01 | diverso | Manual de Golens Colossais | tome04 | 9000 | único | ToB |
-| hgkar01 | diverso | O Chifre-curto Divertido | mhorn | 2100 | único | IWD2 |
 | hgkar01 | elmo | Diadema | band01 | 12 | único | BG2 |
-| hgkar01 | elmo | Diadema Thayano | ohnhelm1 | 7500 | único | BG2 |
-| hgkar01 | elmo | Diadema de Netheril | helm28 | 7500 | único | BG2, ToB |
+| hgkar01 | elmo | Diadema de Netheril | helm28 | 7500 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | elmo | Diadema de Prata | band02 | 920 | único | BG1, IWD1, SoD, BG2, IWD2, ToB, ? |
 | hgkar01 | elmo | Elmo da Rocha | helm32 | 13400 | único | BG2, ToB |
+| hgkar01 | elmo | Elmo de Carapaça de Remorhaz | cdrelm | 2000 | comum | IWD1, ? |
 | hgkar01 | elmo | Elmo de Chifres Dourados | helm33 | 200 | único | ToB |
-| hgkar01 | elmo | Elmo de Dragão | helm21 | 5000 | único | BG2, ? |
 | hgkar01 | elmo | Elmo de Equus | bdhelm07 | 800 | único | SoD |
-| hgkar01 | elmo | Olhos do Observador | ohreyeb | 8500 | único | BG2 |
 | hgkar01 | elmo | Os Olhos da Verdade | helm05 | 800 | único | BG1, IWD1, SoD, BG2, IWD2, ToB, ? |
 | hgkar01 | elmo | Pedra Ioun Branca Perolada | helm18 | 5000 | único | BG1, IWD1, SoD, BG2, ToB |
 | hgkar01 | elmo | Pedra Ioun Lavanda | helm26 | 5000 | único | BG2, ToB |
 | hgkar01 | elmo | Pedra Ioun Verde Pálida | helm20 | 5000 | único | BG1, IWD1, SoD, BG2, IWD2, ToB, ? |
-| hgkar01 | elmo | Pedra Ioun de Wong Fei | helm34 | 5000 | único | BG2, ToB, ? |
+| hgkar01 | elmo | Pedra Ioun de Wong Fei | helm34 | 5000 | único | BG1, SoD, BG2, ToB, ? |
 | hgkar01 | escudo | Escudo Drow +3 | dwshld01 | 240 | único | BG2, ToB, ? |
 | hgkar01 | escudo | Escudo da Família Delryn | npshld | 2000 | comum | ToB, ? |
+| hgkar01 | escudo | Escudo da Harmonia | shld25 | 5000 | único | BG2 |
 | hgkar01 | escudo | Escudo da Ordem | shld32 | 9800 | único | BG2, ToB |
+| hgkar01 | escudo | Escudo das Estrelas Cadentes | shld07 | 3500 | único | BG2 |
 | hgkar01 | escudo | Escudo de Aço Negro | shld31a | 11000 | único | BG2, ToB |
-| hgkar01 | escudo | Graça Salvadora | shld27a | 5000 | único | BG2, ? |
-| hgkar01 | espada | A Resposta | sw1h77 | 8250 | único | BG2, ToB |
-| hgkar01 | espada | Angurvadal +5 | sw1h61 | 9750 | único | BG2, ToB |
+| hgkar01 | escudo | Escudo do Fyrus Khal | ohnshld1 | 5000 | único | BG2 |
+| hgkar01 | espada | A Resposta | sw1h77 | 8250 | único | BG1, SoD, BG2, ToB |
+| hgkar01 | espada | Angurvadal +5 | sw1h61 | 9750 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | espada | Belm | sw1h30 | 3000 | único | BG2, ? |
 | hgkar01 | espada | Borda | sw1h52 | 7550 | único | SoD, BG2, ToB, ? |
-| hgkar01 | espada | Carsomyr +5 | carsomyr | 20000 | único | em lugar nenhum |
+| hgkar01 | espada | Carsomyr +5 | sw2h10 | 20000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | espada | Chama do Norte | sw2h12 | 5000 | único | BG2 |
 | hgkar01 | espada | Cimitarra Drow +3 | dwsw1h01 | 456 | único | BG2, ToB, ? |
 | hgkar01 | espada | Espada Longa Drow +3 | dwsw1h02 | 300 | único | BG2, ToB, ? |
-| hgkar01 | espada | Espada Longa Sagrada de Tyr | ohdhswd | 6250 | único | BG2, ? |
 | hgkar01 | espada | Estrela do Dia | sw1h31 | 10000 | único | BG2 |
 | hgkar01 | espada | Garra da Escuridão Fria +4 | talongf | 27000 | único | IWD1, ? |
 | hgkar01 | espada | Gram, a Espada da Aflição | sw2h18 | 13500 | único | BG2, ToB |
 | hgkar01 | espada | Katana de Yoshimo | npsw02 | 100 | comum | ToB, ? |
 | hgkar01 | espada | Lâmina de Usuno | sw1h67 | 6000 | único | BG2 |
+| hgkar01 | espada | Mão da Escuridão Fria +4 | handgf | 27000 | único | IWD1, ? |
 | hgkar01 | espada | Purificadora +5 | sw1h65 | 11500 | único | ToB |
 | hgkar01 | espada | Redentora Sagrada | npsw03 | 4250 | comum | ToB, ? |
 | hgkar01 | espada | Shazzellim | sw1h50 | 3000 | único | BG2 |
+| hgkar01 | espada curta | Corta-gargantas | sw1h28 | 11000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | flecha | Flecha Envenenada | arow14 | 150 | único | BG1, IWD1, SoD, BG2, IWD2, ToB, ? |
 | hgkar01 | flecha | Flecha do Retorno de Ponta Envenenada | z0arow86 | 18000 | único | em lugar nenhum |
-| hgkar01 | funda | A Perdição do Dragão de Arla | slng05 | 1500 | único | SoD, BG2 |
+| hgkar01 | funda | Funda Desvairada | ohnslng1 | 3000 | único | BG2 |
+| hgkar01 | funda | Funda Lupina | ohrslng1 | 3500 | único | BG2 |
 | hgkar01 | funda | Funda de Erinne +5 | slng09 | 4500 | único | ToB |
+| hgkar01 | lanca | Alcíone | sper09 | 3300 | único | BG2 |
+| hgkar01 | lanca | Empaladora | sper08 | 2000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | maca | Clava de Detonação +5 | blun27 | 12000 | único | BG2, ToB |
 | hgkar01 | maca | Estrela da Tempestade +5 | blun29 | 5500 | único | ToB |
+| hgkar01 | maca | Marreta do Marduuk | ohbblun1 | 4000 | único | BG2 |
 | hgkar01 | maca | Maça Mata-Goblins +1 | zzl6ma | 8312 | único | IWD2 |
 | hgkar01 | maca | Maça da Criada | hlolth | 2500 | único | BG2 |
 | hgkar01 | maca | Punho da Escuridão Fria +4 | fistgf | 27000 | único | IWD1, ? |
+| hgkar01 | maca | Rangedora | blun24 | 1000 | único | BG1, SoD, BG2, ToB |
 | hgkar01 | machado | Machado Dourado | ax1h19 | 1500 | único | BG1, BG2 |
 | hgkar01 | machado | Machado de Duas Mãos +5: O Estandarte de Batalha | cdax2h6 | 9900 | único | ToB |
 | hgkar01 | machado | Machado do Obstinado +5 | ax1h15 | 7700 | único | BG2, ToB |
@@ -292,10 +299,10 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | hgkar01 | mangual | Mangual das Eras +3 | blun14 | 4500 | único | BG2 |
 | hgkar01 | mangual | Maça-estrela da Estática +1 | z0mstr98 | 18308 | único | IWD2 |
 | hgkar01 | martelo | Martelo dos Relâmpagos | hamm07 | 10000 | único | BG2 |
-| hgkar01 | martelo | O Tijolo | ohnhamm1 | 10000 | único | BG2 |
 | hgkar01 | martelo | Sangue da Escuridão Fria +4 | bloodgf | 27000 | único | IWD1, ? |
 | hgkar01 | pocao | Poção de Transferência Sagrada | uspot5b | 8000 | comum | IWD2 |
 | hgkar01 | varinha | Cetro de Passo da Sombra | ohdrod | 8000 | único | ToB |
+| hgkar01 | varinha | Vara de Pó Brilhante | ohdwand1 | 3500 | único | BG2 |
 | hgkar01 | varinha | Varinha da Lança de Alicórnio | z0wand41 | 4500 | único | IWD2 |
 | hgkar01 | varinha | Varinha do Emaranhamento | z0wand30 | 1250 | único | IWD2 |
 | hgkar01 | varinha | Varinha do Toque Macabro | z0wand20 | 1250 | único | IWD2 |
@@ -305,97 +312,91 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | hgkar01 | virote | Munição de Pulso | secret02 | 35 | único | ToB |
 | sarbar01 | adaga | Adaga Ornamentada | ohbdagg1 | 2000 | único | em lugar nenhum |
 | sarbar01 | adaga | Espinho de Duende | dagg13 | 3000 | único | BG2 |
-| sarbar01 | adaga | Estilete de Demarche | dagg17 | 2000 | único | BG2 |
 | sarbar01 | adaga | Lâmina de Osso | dagg14 | 6000 | único | BG2 |
-| sarbar01 | adaga | Presa da Escuridão Fria +4 | fanggf | 27000 | único | IWD1, ? |
-| sarbar01 | adaga | Presa de Jade | ohhdag01 | 6000 | único | BG2 |
 | sarbar01 | alabarda | Alabarda do Fogo Corrosivo +1 | z0halb92 | 8310 | único | IWD2 |
-| sarbar01 | alabarda | Lâmina do Crepúsculo | halb08 | 3500 | único | BG2, ? |
 | sarbar01 | alabarda | Língua da Escuridão Fria +4 | tonggf | 27000 | único | IWD1, ? |
 | sarbar01 | alabarda | Névoa Negra | halb06 | 11500 | único | BG2 |
+| sarbar01 | alabarda | Ruína do Dragão | halb04 | 5500 | único | BG2, ? |
 | sarbar01 | alabarda | Sopro do Dragão | halb05 | 6500 | único | BG2 |
 | sarbar01 | amuleto | Colar com Cavalo de Madeira | ohnamul2 | 5900 | único | BG2 |
 | sarbar01 | amuleto | O Presente | bdamul12 | 300 | comum | SoD, ? |
+| sarbar01 | anel | Anel de Controle do Fogo | ring27 | 3000 | único | BG2 |
 | sarbar01 | anel | Anel de Desvio de Feitiços | ring34 | 7500 | único | BG2 |
-| sarbar01 | anel | Anel de Duplicação | ohrring1 | 4000 | único | BG2 |
-| sarbar01 | anel | Anel de Influência Humana | ring30 | 4500 | único | BG2, IWD2 |
-| sarbar01 | anel | Anel de Proteção | ring41 | 9000 | único | BG2 |
+| sarbar01 | anel | Anel de Extensão | ohringwi | 7000 | único | BG2 |
 | sarbar01 | arco | Arco Curto da Resistência à Magia +1 | z0bows92 | 8330 | único | IWD2 |
 | sarbar01 | arco | Arco Curto de Gesen | bow19 | 7500 | único | BG2 |
 | sarbar01 | arco | Arco Longo da Resistência ao Fogo +1 | z0bowl98 | 8375 | único | IWD2 |
-| sarbar01 | arco | Arco Tuigano | bow14 | 3500 | único | BG2 |
-| sarbar01 | armadura | Armadura da Víbora | leat18 | 7000 | único | BG2 |
-| sarbar01 | armadura | Armadura de Couro Orc | leat16 | 5000 | único | BG2 |
-| sarbar01 | armadura | Armadura de Pele de Yeti +1 | cdharmor | 1800 | comum | IWD1, IWD2 |
+| sarbar01 | arco | Estripador | bow09 | 3700 | único | BG2 |
 | sarbar01 | armadura | Carne Humana +5 | leat21 | 2 | único | BG2 |
 | sarbar01 | armadura | Cota de Malha do Comandante | bdchan04 | 5000 | único | SoD |
+| sarbar01 | armadura | Cota de Malha Élfica Negra +1 | clolth | 7000 | único | BG2 |
+| sarbar01 | armadura | Couro Rústico | leat25 | 3500 | único | BG2 |
+| sarbar01 | armadura | Escama de Dragão Branco | cdscale | 11500 | comum | IWD1, IWD2 |
+| sarbar01 | armadura | Escama de Dragão Vermelho | plat18 | 12500 | único | BG2 |
+| sarbar01 | armadura | Pele do Carniçal | leat13 | 7000 | único | BG2, ? |
 | sarbar01 | besta | Besta Muito Grande de Dominação | j#janxbo | 4500 | único | BG2 |
 | sarbar01 | besta | Besta de Necaradan | xbow10 | 4500 | único | BG2 |
-| sarbar01 | bordao | Cajado das Matas | staf14 | 7000 | único | BG2 |
+| sarbar01 | bordao | Cajado da Cura | staf10 | 2500 | único | BG2 |
+| sarbar01 | bordao | Cajado do Fogo | staf17 | 2500 | único | BG2 |
 | sarbar01 | bordao | Cajado do Poder | staf12 | 2500 | único | BG2 |
 | sarbar01 | bordao | Cajado do Raio e do Trovão | staf13 | 2500 | único | BG2 |
 | sarbar01 | bordao | Cajado dos Elementos +1 | z0staf82 | 8600 | único | IWD2 |
+| sarbar01 | bordao | Vara do Terror | rods05 | 5500 | único | BG2 |
 | sarbar01 | bota | Botas Etéreas | boot11 | 5000 | único | BG2 |
-| sarbar01 | bota | Botas da Velocidade do Raio | boot10 | 10000 | único | BG2 |
-| sarbar01 | bota | Botas de Jansenkind | j#janshu | 2300 | único | BG2 |
+| sarbar01 | bota | Botas Élficas | boot07 | 2500 | único | BG2 |
 | sarbar01 | bracal | Braçais de Defesa CA 5 | brac13 | 3600 | único | BG2, ? |
+| sarbar01 | bracal | Braçais de Tzu-Zan | brac26 | 9000 | único | BG2, ? |
 | sarbar01 | bracal | Braçais do Capanga | ohbbrac1 | 6500 | único | BG2 |
+| sarbar01 | bracal | Braçais do Golpe Cegante | brac16 | 7000 | único | BG2 |
 | sarbar01 | bracal | Faixas de Latão | z0bracbb | 36000 | único | IWD2 |
 | sarbar01 | bracal | Luvas da Cura | brac20 | 5000 | único | SoD, BG2, ? |
-| sarbar01 | bracal | Luvas de Desvio de Projéteis | brac18 | 5000 | único | BG2 |
-| sarbar01 | bracal | Manoplas de Especialização Extraordinária | brac21 | 9000 | único | BG2, ? |
-| sarbar01 | capa | Capa da Expiação | ohrclck3 | 4500 | único | BG2, ? |
-| sarbar01 | capa | Capa das Estrelas | clck25 | 6500 | único | BG2, ? |
-| sarbar01 | capa | Capa dos Golpes Certeiros | ohrclck2 | 1500 | único | BG2 |
-| sarbar01 | capa | Capa Élfica | clck23 | 7500 | único | BG2 |
+| sarbar01 | capa | Capa de Lobo das Estepes | cdwuff | 2500 | comum | IWD1, IWD2 |
 | sarbar01 | capa | O Erro de Relair | clck04 | 4000 | único | BG1, SoD, BG2 |
+| sarbar01 | cinto | Cinto de Invulnerabilidade Menor | ohrbelt2 | 2500 | único | BG2 |
+| sarbar01 | cinto | Cinto de Rabo de Boi | ohrbelt1 | 500 | único | BG2 |
 | sarbar01 | cinto | Cinturão de Coragem | belt09 | 6600 | único | BG2 |
 | sarbar01 | cinto | Cinturão de Força de Gigante da Pedra | belt07 | 12500 | único | BG2 |
+| sarbar01 | dardo | Dardo Carmesim | dart08 | 1250 | único | BG2 |
 | sarbar01 | dardo | Dardo Infernal +4 | udart5a | 1000 | comum | em lugar nenhum |
 | sarbar01 | dardo | Dardo do Retorno de Atordoamento +1 | z0dart83 | 4000 | único | IWD2 |
 | sarbar01 | dardo | Dardo do Retorno de Ponta Envenenada | z0dart84 | 3000 | único | IWD2 |
 | sarbar01 | dardo | Dardo do Retorno do Gelo | z0dart86 | 2500 | único | IWD2, ? |
 | sarbar01 | diverso | A Harpa Sem Cordas | harp | 14500 | único | IWD1, IWD2 |
 | sarbar01 | diverso | Canção de Ninar de Owain | shawm | 27500 | único | IWD1, IWD2 |
+| sarbar01 | diverso | Corneta de Prata de Valhalla | misc3i | 1000 | único | BG2 |
 | sarbar01 | diverso | Corneta do Estouro | misc3h | 2000 | único | BG2 |
-| sarbar01 | diverso | Corneta do Silêncio | misc3l | 2000 | único | BG2 |
 | sarbar01 | diverso | Cão de Jade | misc3f | 2000 | único | BG2 |
-| sarbar01 | diverso | Estatueta da Aranha Negra | misc3e | 2000 | único | BG2 |
 | sarbar01 | diverso | Garrafa de Efreeti | botsmith | 5000 | único | BG2 |
 | sarbar01 | diverso | Grimório Maior de Vinculação de Demônios | dw#grmgt | 5000 | único | BG2 |
 | sarbar01 | diverso | Grimório Menor de Vinculação de Demônios | dw#grmls | 5000 | único | BG2 |
 | sarbar01 | diverso | Harpa da Discórdia | misc3m | 1000 | único | BG2 |
 | sarbar01 | diverso | Harpa de Azlaer | misc3n | 1000 | único | BG2 |
+| sarbar01 | diverso | Harpa de Methild | misc3o | 1000 | único | BG2 |
+| sarbar01 | diverso | O Chifre-curto Divertido | mhorn | 2100 | único | IWD2 |
 | sarbar01 | elmo | Crânio da Morte | helm17 | 5000 | único | BG2 |
-| sarbar01 | elmo | Elmo de Carapaça de Remorhaz | cdrelm | 2000 | comum | IWD1, ? |
-| sarbar01 | escudo | Escudo da Harmonia | shld25 | 5000 | único | BG2 |
-| sarbar01 | escudo | Escudo das Estrelas Cadentes | shld07 | 3500 | único | BG2 |
-| sarbar01 | escudo | Escudo do Fyrus Khal | ohnshld1 | 5000 | único | BG2 |
+| sarbar01 | elmo | Diadema Thayano | ohnhelm1 | 7500 | único | BG2 |
+| sarbar01 | elmo | Elmo de Dragão | helm21 | 5000 | único | BG2, ? |
+| sarbar01 | elmo | Olhos do Observador | ohreyeb | 8500 | único | BG2 |
 | sarbar01 | escudo | Escudo dos Egons | bdshld03 | 3500 | único | SoD |
 | sarbar01 | escudo | Grande Protetor +1 | stout | 1000 | único | IWD2 |
+| sarbar01 | escudo | Graça Salvadora | shld27a | 5000 | único | BG2, ? |
 | sarbar01 | espada | Beijo da Escuridão Fria +4 | kissgf | 27000 | único | IWD1, ? |
+| sarbar01 | espada | Espada Longa Sagrada de Tyr | ohdhswd | 6250 | único | BG2, ? |
 | sarbar01 | espada | Espada Longa do Ferimento +1 | z0swdl82 | 8315 | único | em lugar nenhum |
 | sarbar01 | espada | Ir'revrykal | ohreaver | 18000 | único | BG2 |
 | sarbar01 | espada | Ladra de Almas | sw2h08 | 12500 | único | BG2, ? |
 | sarbar01 | espada | Lâmina Cauterizadora | sw1h39 | 10000 | único | BG2 |
 | sarbar01 | espada | Malakar | sw1h45 | 2500 | único | BG2, ? |
-| sarbar01 | espada | Mão da Escuridão Fria +4 | handgf | 27000 | único | IWD1, ? |
 | sarbar01 | espada | Namarra | sw1h36 | 10000 | único | BG2 |
 | sarbar01 | espada | Tição Espectral +4 | sw1h68c | 9550 | único | em lugar nenhum |
 | sarbar01 | espada | Tição Espectral +5 | sw1h69c | 11550 | único | em lugar nenhum |
 | sarbar01 | espada | Visão do Falcão | ohrsw1h1 | 3000 | único | BG2 |
-| sarbar01 | espada curta | Corta-gargantas | sw1h28 | 11000 | único | BG2 |
 | sarbar01 | espada curta | Kundane | sw1h25 | 4000 | único | BG2 |
 | sarbar01 | flecha | Flecha Eterna | z0arow91 | 2000 | único | IWD2 |
-| sarbar01 | funda | Funda Desvairada | ohnslng1 | 3000 | único | BG2 |
-| sarbar01 | funda | Funda Lupina | ohrslng1 | 3500 | único | BG2 |
+| sarbar01 | funda | A Perdição do Dragão de Arla | slng05 | 1500 | único | SoD, BG2 |
 | sarbar01 | funda | Funda da Resistência +1 | z0slng89 | 8300 | único | IWD2 |
 | sarbar01 | funda | Funda de Arvoreen | slng06 | 2500 | único | BG2 |
-| sarbar01 | lanca | Alcíone | sper09 | 3300 | único | BG2 |
-| sarbar01 | lanca | Empaladora | sper08 | 2000 | único | BG2 |
-| sarbar01 | maca | Marreta do Marduuk | ohbblun1 | 4000 | único | BG2 |
 | sarbar01 | maca | Quebra-crânio | blun18 | 5000 | único | BG2 |
-| sarbar01 | maca | Rangedora | blun24 | 1000 | único | BG2 |
 | sarbar01 | machado | Fama de Hojar | ohrax1h1 | 3000 | único | BG2 |
 | sarbar01 | machado | Fogo da Pedra | ax1h12 | 4780 | único | BG2, ? |
 | sarbar01 | machado | Machado Forjado por Duergar | z5ax1hdf | 8310 | único | IWD2 |
@@ -410,15 +411,15 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | sarbar01 | martelo | Martelo da Dissipação +1 | z0hamm90 | 8312 | único | IWD2 |
 | sarbar01 | martelo | Martelo da Escuridão | z5hammda | 18312 | único | IWD2 |
 | sarbar01 | martelo | Martelo das Chamas +1 | z0hamm98 | 8312 | único | IWD2 |
+| sarbar01 | martelo | O Tijolo | ohnhamm1 | 10000 | único | BG2 |
 | sarbar01 | pocao | Poção de Dissipação | uspot5a | 8000 | comum | em lugar nenhum |
 | sarbar01 | varinha | Poção de Gelo em Pó | wand17 | 4000 | único | BG2 |
 | sarbar01 | varinha | Saco de Teias | wand14 | 5000 | único | BG2 |
-| sarbar01 | varinha | Vara de Pó Brilhante | ohdwand1 | 3500 | único | BG2 |
 | sarbar01 | varinha | Varinha da Flecha Ácida de Melf | z0wand28 | 4500 | único | IWD2 |
 | sarbar01 | varinha | Varinha da Teia de Aranha | z0wand25 | 4500 | único | IWD2 |
 | sarbar01 | varinha | Varinha do Enfraquecimento | z0wand29 | 1250 | único | IWD2 |
 
-## Ficam de fora: 104
+## Ficam de fora: 103
 
 | Arquivo | Motivo |
 |---|---|
@@ -452,7 +453,6 @@ Gerado por `ferramentas/vender_o_resto.py JOGO --gerar`. Não editar à mão.
 | halbrd01 | Alabarda comum igual à halb01, já à venda, e com a descrição errada de uma lança amaldiçoada. |
 | holding | Peça de história: só serve à conversa ou à missão que a pede. |
 | l-clck | Sem efeito nenhum: não é item bom, é enfeite de cena ou disfarce de uma conversa. |
-| leat25 | Já nasce pior que outro que se vende no mesmo jogo, em tudo (P321). Entra quando tiver número novo com fonte. |
 | misc18 | Pedra preciosa: serve para vender, e as lojas compram; ninguém a compraria de volta. |
 | misc19 | Pedra preciosa: serve para vender, e as lojas compram; ninguém a compraria de volta. |
 | misc3aa | Outra forma de um item que já existe (o misc3a5 se transforma nela): vendida, seria metade de um objeto. |

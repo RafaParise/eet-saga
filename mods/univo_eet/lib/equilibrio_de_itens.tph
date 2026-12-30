@@ -59,6 +59,7 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_eq_casos BEGIN
   z0shld93 => fortitude z0shld92 => fortitude z0shld91 => invisivel z0shldff => soldado z1shldkd => cabeca z1shldct => targos shld07 => estrelas
   plat09 => mithril bootqui => silencio z0boot09 => galho helm19 => ioun z5clck17 => capa z5boot14 => botas
   hamm09 => crom sper12 => ixil ulbow5a => arco sbowebu => arco z0bowc02 => mestre z0ring88 => inverno halb11 => devasta
+  z1shldsg => gigante shld22 => sentinela leat25 => rustico helm21 => dragao helm04 => presente uhxbw3b => besta z0ring87 => camaleao1 z0ring98 => camaleao2 z0ring96 => camaleao3
   cone => pano icmh01 => pano rgcirc01 => pano rgcirc02 => pano rogue => pano helmsun => pano z0helm18 => pano z0helm19 => pano z0helmsc => pano z0helmsm => pano // protegiam de critico como elmo, calados
   helm35 => elmo helmpat => elmo helmsh => elmo z0helmbh => elmo z0helmds => elmo z5helmwm => elmo
 END
@@ -77,7 +78,7 @@ Classe de Armadura: 1 (-3 contra corte, -2 contra perfuração e projéteis)
 
 Peso: 35~
 
-COPY_EXISTING_REGEXP GLOB ~^\(uvj[0-9]+\|z0ring9[0457]\|z0ring8[89]\|halb11\|cone\|icmh01\|rgcirc0[12]\|rogue\|helmsun\|z0helm1[89]\|z0helmsc\|z0helmsm\|helm35\|helmpat\|helmsh\|z0helmbh\|z0helmds\|z5helmwm\|uring2b\|zring09z\|z0shld9[123]\|z0shldff\|z1shldkd\|z1shldct\|shld07a?\|plat09\|bootqui\|z0boot09\|helm19\|z5clck17\|z5boot14\|hamm09\|sper12\|ulbow5a\|sbowebu\|z0bowc02\)\.itm$~ ~override~
+COPY_EXISTING_REGEXP GLOB ~^\(uvj[0-9]+\|z0ring9[0457]\|z0ring8[89]\|halb11\|cone\|icmh01\|rgcirc0[12]\|rogue\|helmsun\|z0helm1[89]\|z0helmsc\|z0helmsm\|helm35\|helmpat\|helmsh\|z0helmbh\|z0helmds\|z5helmwm\|uring2b\|zring09z\|z0shld9[123]\|z0shldff\|z1shldkd\|z1shldct\|shld07a?\|plat09\|bootqui\|z0boot09\|helm19\|z5clck17\|z5boot14\|hamm09\|sper12\|ulbow5a\|sbowebu\|z0bowc02\|z1shldsg\|shld22\|chalshld\|leat25\|helm21\|helm04\|chalhelm\|uhxbw3b\|z0ring87\|z0ring9[68]\)\.itm$~ ~override~
   PATCH_IF SOURCE_SIZE > 0x71 BEGIN
     READ_LONG 0xc uv_nome
     PATCH_IF VARIABLE_IS_SET $uv_eq_nome(~%uv_nome%~) BEGIN
@@ -103,9 +104,22 @@ COPY_EXISTING_REGEXP GLOB ~^\(uvj[0-9]+\|z0ring9[0457]\|z0ring8[89]\|halb11\|con
           PATCH_IF uv_achou = 0 BEGIN LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 206 target = 1 parameter1 = 0 - 1 parameter2 = 175 timing = 2 STR_VAR resource = ~spcl522~ END END
         END
         ~fortitude~ ~invisivel~ ~soldado~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 0 uv_p2 = 2 uv_vale = 1 uv_cria = 0 END END
-        ~cabeca~ ~targos~ BEGIN
+        ~cabeca~ ~targos~ ~gigante~ BEGIN
           LPF uv_ao_vestir INT_VAR uv_op = 0 uv_p2 = 2 uv_vale = 0 - 1 uv_cria = 0 END
           LPF uv_ao_vestir INT_VAR uv_op = 0 uv_p2 = 4 uv_vale = 0 - 1 uv_cria = 0 END
+        END
+        ~sentinela~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 190 uv_vale = 2 END END
+        ~rustico~ BEGIN FOR (uv_s = 86; uv_s < 90; ++uv_s) BEGIN LPF uv_ao_vestir INT_VAR uv_op = uv_s uv_vale = 5 END END END
+        ~dragao~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 36 uv_vale = 3 END END
+        ~presente~ BEGIN FOR (uv_s = 28; uv_s < 31; ++uv_s) BEGIN LPF uv_ao_vestir INT_VAR uv_op = uv_s uv_vale = 20 uv_cria = 0 END END END // o chalhelm dava 50, com o texto de 20
+        ~besta~ BEGIN
+          READ_LONG 0x64 uv_a
+          WRITE_SHORT (uv_a + 0x14) 2
+        END
+        ~camaleao1~ ~camaleao2~ ~camaleao3~ BEGIN
+          INNER_PATCH_SAVE uv_q ~%uv_caso%~ BEGIN REPLACE_TEXTUALLY ~camaleao~ ~~ END
+          LPF uv_ao_vestir INT_VAR uv_op = 275 uv_vale = uv_q * 10 uv_cria = 0 END
+          LPF uv_ao_vestir INT_VAR uv_op = 59 uv_vale = uv_q * 10 END
         END
         ~estrelas~ BEGIN LPF uv_ao_vestir INT_VAR uv_op = 89 uv_vale = 10 END END
         ~mithril~ BEGIN // o bruenpla e o visplat2 tem o mesmo nome; das copias, so a de CA 1
@@ -177,6 +191,20 @@ Não protege contra ataques de mísseis\.~ OUTER_SPRINT uv_diz ~Classe de Armadu
 Sem proteção contra ataques com mísseis ou ataques perfurantes\.~ OUTER_SPRINT uv_diz ~Classe de Armadura: +3 (+2 contra projéteis e perfuração)~ END
     ~targos~ BEGIN OUTER_SPRINT uv_de ~Classe de Armadura: \+2
 Sem proteção contra ataques com mísseis ou ataques perfurantes\.~ OUTER_SPRINT uv_diz ~Classe de Armadura: +2 (+1 contra projéteis e perfuração)~ END
+    ~gigante~ BEGIN OUTER_SPRINT uv_de ~Classe de Armadura: \+4~ OUTER_SPRINT uv_diz ~Classe de Armadura: +4 (+3 contra projéteis e perfuração)~ END
+    ~sentinela~ BEGIN OUTER_SPRINT uv_de ~- Classe de Armadura: \+5~ OUTER_SPRINT uv_diz ~- Classe de Armadura: +5
+- Fator de Velocidade da Arma: +2~ END
+    ~rustico~ BEGIN OUTER_SPRINT uv_de ~- Mover-se em Silêncio: -15%~ OUTER_SPRINT uv_diz ~- Mover-se em Silêncio: -15%
+- Resistência a corte, esmagamento, perfuração e projétil: +5%~ END
+    ~dragao~ BEGIN OUTER_SPRINT uv_de ~- Resistência ao fogo, frio e eletricidade: \+25%~ OUTER_SPRINT uv_diz ~- Resistência ao fogo, frio e eletricidade: +25%
+- Salvamento contra Sopro: +3~ END
+    ~besta~ BEGIN OUTER_SPRINT uv_de ~PACA0: \+4~ OUTER_SPRINT uv_diz ~PACA0: +2~ END
+    ~camaleao1~ BEGIN OUTER_SPRINT uv_de ~Sombria: \+5 em Esconder-se nas Sombras~ OUTER_SPRINT uv_diz ~Esconder-se nas Sombras: +10
+Mover-se em Silêncio: +10~ END
+    ~camaleao2~ BEGIN OUTER_SPRINT uv_de ~Esconder-se nas Sombras: \+10~ OUTER_SPRINT uv_diz ~Esconder-se nas Sombras: +20
+Mover-se em Silêncio: +20~ END
+    ~camaleao3~ BEGIN OUTER_SPRINT uv_de ~Esconder-se nas Sombras: \+3~ OUTER_SPRINT uv_diz ~Esconder-se nas Sombras: +30
+Mover-se em Silêncio: +30~ END
     ~estrelas~ BEGIN OUTER_SPRINT uv_de ~com um adicional de \+4 contra projéteis~ OUTER_SPRINT uv_diz ~com um adicional de +4 contra projéteis
 - Resistência a Projétil: +10%~ END
     ~mithril~ BEGIN OUTER_SPRINT uv_de ~Requer:

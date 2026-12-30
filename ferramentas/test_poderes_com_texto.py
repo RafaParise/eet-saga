@@ -50,3 +50,10 @@ def test_poder_que_o_2260_consertou_tem_nome(monkeypatch):
     monkeypatch.setitem(p.NOSSOS, "idin996", {"nome": "errado"})
     p.levantar("x")
     assert vistos[1]["idin996"]["nome"] == "Aura de Fogo"
+
+
+def test_o_2500_escreve_por_cima():
+    t = 'ACTION_FOR_EACH p IN a b BEGIN\n  LAF uv_dura INT_VAR de = 9 para = 12 STR_VAR poder = EVAL ~%p%~ velho = ~9 segundos~ novo = ~2 rodadas~ END\nEND\nLAF uv_dura INT_VAR de = 2 para = 1 STR_VAR poder = c END\n' \
+        'ACTION_IF x THEN BEGIN\n  COPY_EXISTING ~d.spl~ ~override~\n    SAY 0x08 @1\n    SAY 0x50 @2\n  BUT_ONLY\nEND\n'
+    r = p.depois({"a": {"texto": "Dura 9 segundos"}, "c": {"texto": "Dura 9 segundos"}, "d": {"nome": "x", "texto": "y"}}, t, {1: "Sopro", 2: "frio"}.get)
+    assert (r["a"]["texto"], r["c"]["texto"], r["d"]) == ("Dura 2 rodadas", "Dura 9 segundos", {"nome": "Sopro", "texto": "frio"})

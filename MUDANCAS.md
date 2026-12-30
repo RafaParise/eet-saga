@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Merge trab-tel-gestos-final: gestos dos oficios provados em partida, furto na virtude
+- Foto_jogo espera o BALDUR.SAV
+- P352 a P355, P333: gestos dos oficios provados em partida nos três corpos, e o furto volta a contar na virtude
+- Leituras da leva 14: sete itens novos no 2420, anel e Carsomyr de rascunho fora da loja, pergaminho de Liberdade com a figura na mão, conferidores que não sabiam do 2430 e do 2500
 - Docs/SO-UMA-CLASSE.md
 - P339: saem 17 itens repetidos, entram 9 unicos que so estavam em bolsa; o conferidor barra os dois casos
 - Merge branch 'trab-tel-provas'

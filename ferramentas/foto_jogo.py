@@ -41,7 +41,7 @@ PERFIL = ".local/share/Baldur's Gate - Enhanced Edition Trilogy"
 
 
 # pelo registro do jogo, nao pelo relogio: com a maquina cheia a espera fixa clicava antes de o menu existir (23/12)
-# P168: o gamescope apaga o LD_PRELOAD; quem quer anotar o que o jogo abre passa a biblioteca em UVABRIU_SO (e a pasta em UVABRIU). Sem a variavel, nada muda
+# P168: o gamescope apaga o LD_PRELOAD; quem quer anotar o que o jogo abre passa a biblioteca em UVABRIU_SO (e a pasta em UVABRIU). Sem a variavel, nada muda. Com ela entram tambem todas as do lancador: ver bibliotecas()
 ANOTA = '${UVABRIU_SO:+env LD_PRELOAD="$UVABRIU_SO"} '
 MENU = "log:Trilogy.v2 log:Trilogy.v2 log:Trilogy.v2 espera:6 tecla:Escape log:loaded.font.NORMAL espera:4 tecla:Escape espera:5"
 # 4 s entre "Um jogador" e "Novo jogo": com 2 s, em 25/12, quatro campanhas pararam nesse menu com a maquina cheia
@@ -162,7 +162,10 @@ def roteiro(passos, destino, sobe=0):
             s = q(str(destino / v))
             # o Black Pits grava em bpsave: sem ela os saves dele nunca apareciam (P171)
             linhas.append(f'for i in $(seq 60); do [ $(ls "$HOME/{PERFIL}"/{{save,bpsave}}/000000001-*/BALDUR.SAV 2>/dev/null | wc -l) -ge {int(n or 0)} ] && break; '
-                          f'sleep 0.5; done; sleep 1; rm -rf {s}; mkdir -p {s}; for d in save bpsave; do [ ! -d "$HOME/{PERFIL}/$d" ] || cp -r "$HOME/{PERFIL}/$d/." {s}; done')
+                          f'sleep 0.5; done; sleep 1; '
+                          # com o PC cheio a copia saiu entre o BALDUR.gam e o BALDUR.SAV (parise-linux, 30/12): espera a pasta que ainda se grava
+                          f'for i in $(seq 60); do m=; for g in "$HOME/{PERFIL}"/{{save,bpsave}}/000000001-*/BALDUR.gam; do [ ! -e "$g" ] || [ -e "${{g%.gam}}.SAV" ] || m=1; done; [ -n "$m" ] || break; sleep 0.5; done; '
+                          f'rm -rf {s}; mkdir -p {s}; for d in save bpsave; do [ ! -d "$HOME/{PERFIL}/$d" ] || cp -r "$HOME/{PERFIL}/$d/." {s}; done')
         elif tipo == "grava":  # nas Opcoes e no mapa o console nao abre: quem diz que o jogo esta no mundo e o save que nasceu
             ha = f'ls "$HOME/{PERFIL}"/{{save,bpsave}}/000000001-*/BALDUR.SAV 2>/dev/null | grep -q .'
             linhas.append(f"for t in $(seq {int(v)}); do\n{ha} && break\n{roteiro(['chama:1'], destino, sobe)}\nfor i in $(seq 12); do {ha} && break 2; sleep 0.5; done; xdotool key Escape; sleep 4; done")
@@ -186,6 +189,18 @@ def roteiro(passos, destino, sobe=0):
     return "\n".join(linhas)
 
 
+def bibliotecas(jogo, pedidas, isola=False):
+    """a lista do LD_PRELOAD: TODAS as que o lancador liga neste jogo, mais as pedidas; a pedida de mesmo nome entra no lugar da do lancador (prova de versao antiga ou de defeito plantado).
+    Uma prova so com a biblioteca dela nao ve quando outra a cala (30/12: a gestos.so por cima da virtude.so parou a conta do furto). UVABRIU_ISOLA=1 no ambiente deixa so as pedidas"""
+    pedidas = [x for x in pedidas.split() if x and x != "None"]
+    if isola:
+        return " ".join(pedidas)
+    import crash_eet  # noqa: PLC0415
+    minhas = {Path(x).name: x for x in pedidas}
+    lista = [minhas.pop(Path(x).name, x) for x in crash_eet.com_convidados(jogo).get("LD_PRELOAD", "").split()]
+    return " ".join(lista + list(minhas.values()))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("jogo", type=Path)
@@ -203,6 +218,8 @@ def main(argv=None):
     a.passos = a.passos or ROTEIROS[a.roteiro].split()
     jogo, destino = a.jogo.resolve(), a.destino.resolve()
     a.passos = mirar(a.passos, jogo)
+    if os.environ.get("UVABRIU_SO"):
+        os.environ["UVABRIU_SO"] = bibliotecas(jogo, os.environ["UVABRIU_SO"], bool(os.environ.get("UVABRIU_ISOLA")))
     corpo = roteiro(a.passos, destino, sobe_console(jogo))
     fotos = [destino / f"{v}.png" for t, v in map(ler_passo, a.passos) if t in ("foto", "ponteiro")]
     if not (jogo / "BaldursGateII").is_file():

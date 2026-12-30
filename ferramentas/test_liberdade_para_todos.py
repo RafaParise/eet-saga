@@ -14,6 +14,21 @@ COPIA = Path.home() / "Jogos/_prova-congelada"
 MOD = Path(__file__).resolve().parents[1] / "mods/univo_eet"
 
 
+def sem(d, item):
+    """a loja sem aquele item a venda"""
+    o, n = struct.unpack_from("<II", d, 0x34)
+    k = next((k for k in range(n) if d[o + 28 * k:o + 28 * k + 8].split(b"\0")[0].lower() == item), None)
+    if k is None:
+        return d
+    b = bytearray(d[:o + 28 * k] + d[o + 28 * k + 28:])
+    struct.pack_into("<I", b, 0x38, n - 1)
+    for c in (0x2C, 0x4C, 0x70):  # o que comeca depois da lista de vendas anda 28 para tras
+        v, = struct.unpack_from("<I", b, c)
+        if v > o + 28 * k:
+            struct.pack_into("<I", b, c, v - 28)
+    return bytes(b)
+
+
 @pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
 def test_componente(tmp_path):
     t, l = tmp_path, Leitor(COPIA)
@@ -27,12 +42,12 @@ def test_componente(tmp_path):
     velho = l.ler("scrl9z", "itm")
     for n, e in (("scrl9z", "itm"), ("scrlpet", "itm"), ("spwi917", "spl")):
         (t / f"override/{n}.{e}").write_bytes(l.ler(n, e))
+    (t / "override/uvusar.txt").write_text("SCRL9Y UVUS0517 2\nSCRL9Z UVUS0518 2\nWAND01 UVUS0600 1\n")
     lojas = {s: l.ler(s, "sto") for s in l.nomes("sto")}
+    lojas = {s: d if d[:8] != b"STORV1.0" else sem(d, b"uvliber") for s, d in lojas.items()}  # a copia que ja tem o 2510 volta ao que era
     for s, d in lojas.items():
         (t / f"override/{s}.sto").write_bytes(d)
     vende = {s: [a.lower() for a, *_ in ler_sto(d)[2]] for s, d in lojas.items()}
-    if any("uvliber" in v for v in vende.values()):
-        pytest.skip("esta copia ja tem o 2510")
     alvo = {s for s, v in vende.items() if "scrlpet" in v}
     assert len(alvo) >= 30
     shutil.copy(MOD / "lib/liberdade_para_todos.tph", t / "univo_eet/lib")
@@ -47,6 +62,7 @@ def test_componente(tmp_path):
         assert r.returncode == 0 and "ERROR" not in r.stdout and "WARNING" not in r.stdout, r.stdout[-1500:]
         vistos.append({p.name.lower(): p.read_bytes() for p in (t / "override").iterdir()})
     assert vistos[0] == vistos[1]
+    assert vistos[0]["uvusar.txt"].decode().split("\n") == ["SCRL9Y UVUS0517 2", "SCRL9Z UVUS0518 2", "UVLIBER UVUS0518 2", "WAND01 UVUS0600 1", ""]
     g, n = Leitor(t), vistos[0]["uvliber.itm"]
     assert vistos[0]["scrl9z.itm"] == velho and len(n) == len(velho) - 104
     a, q, f = struct.unpack_from("<IHI", n, 0x64)

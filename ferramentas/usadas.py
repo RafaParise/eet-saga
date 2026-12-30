@@ -206,11 +206,16 @@ def tudo(jogo):
     return out, [c for c, l in r if not l]
 
 
+def igual(n, tem, certo):
+    """a lista dos itens vale em qualquer ordem: o item que nasce depois do 2380 entra junto do original (o UVLIBER, do 2510)"""
+    return sorted(tem.splitlines()) == sorted(certo.splitlines()) if n == USAR else tem == certo
+
+
 def conferir(jogo):
     """[o que falta ou mudou]"""
     certo, _ = tudo(jogo)
     ov = {p.name.upper(): p for p in (Path(jogo) / "override").iterdir()}
-    ruim = [f"{n}: {'falta' if n.upper() not in ov else 'diferente'}" for n, b in certo.items() if n.upper() not in ov or ov[n.upper()].read_bytes() != b]
+    ruim = [f"{n}: {'falta' if n.upper() not in ov else 'diferente'}" for n, b in certo.items() if n.upper() not in ov or not igual(n, ov[n.upper()].read_bytes(), b)]
     return ruim + [f"{n}: sobra" for n in ov if re.fullmatch(r"UVUS\d{4}\.BAM", n) and n not in certo]
 
 

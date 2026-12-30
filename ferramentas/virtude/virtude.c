@@ -81,10 +81,11 @@ static long tira_nova(char *loja, int qual, int quantos) {
     return r;
 }
 
+extern __attribute__((weak)) uintptr_t uv_veio_de; /* da gestos.c, que troca o mesmo furto por cima desta: quem o chamou de verdade. Sem ela, nao existe */
 static int botao;
 static short (*punga_velha)(char *, char *);
 static short punga_nova(char *s, char *v) {
-    botao = VOLTA == DO_BOTAO;
+    botao = (&uv_veio_de && uv_veio_de ? uv_veio_de - base : VOLTA) == DO_BOTAO;
     short r = punga_velha(s, v);
     botao = 0;
     return r;

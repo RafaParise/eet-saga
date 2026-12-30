@@ -30,6 +30,10 @@ MUDA = {
     "z5boot14": ({(275, 0): 30, (59, 0): 30}, "Mover-se em Silêncio: +30"), "hamm09": ({(44, 1): 21}, "- Força: 21"), "sper12": ({}, "de 1D6 em cada uma das 2 rodadas seguintes"),
     "ulbow5a": ({(1, 1): 2}, "2 ataques por rodada"), "sbowebu": ({(1, 1): 2}, "2 ataques por rodada"), "z0bowc02": ({(1, 1): 2}, "Dano: +1 (projétil)"), "z0ring88": ({(28, 0): 60}, "Resistência: +60% de"),
     "halb11": ({}, "2d6 pontos de dano de veneno"),
+    "z1shldsg": ({(0, 0): 4, (0, 2): -1, (0, 4): -1}, "+4 (+3 contra projéteis e perfuração)"), "shld22": ({(0, 0): 5, (190, 0): 2}, "- Fator de Velocidade da Arma: +2"),
+    "leat25": ({(k, 0): 5 for k in range(86, 90)}, "- Resistência a corte, esmagamento, perfuração e projétil: +5%"), "helm21": ({(36, 0): 3}, "- Salvamento contra Sopro: +3"),
+    "helm04": ({(k, 0): 20 for k in range(28, 31)}, "eletricidade, fogo e frio: +20%"), "uhxbw3b": ({(1, 1): 2}, "PACA0: +2"),
+    "z0ring87": ({(275, 0): 10, (59, 0): 10}, "Mover-se em Silêncio: +10"), "z0ring98": ({(275, 0): 20, (59, 0): 20}, "Mover-se em Silêncio: +20"), "z0ring96": ({(275, 0): 30, (59, 0): 30}, "Mover-se em Silêncio: +30"),
 }
 PANO = ("cone", "icmh01", "rgcirc01", "rgcirc02", "rogue", "helmsun", "z0helm18", "z0helm19", "z0helmsc", "z0helmsm")  # chapeu, coroa, diadema, capuz e lenco: sem protecao de critico
 ELMO = ("helm35", "helmpat", "helmsh", "z0helmbh", "z0helmds", "z5helmwm")
@@ -92,6 +96,8 @@ def erros_do_item(d, b, texto):
         out.append("ainda protege de golpe critico")
     if b == "z0bowc02" and [x for x, _ in golpes(d)] != [1]:
         out.append("o dano do arco nao e +1")
+    if b == "uhxbw3b" and struct.unpack_from("<h", d, struct.unpack_from("<I", d, 0x64)[0] + 0x14)[0] != 2:
+        out.append("o acerto da besta nao e +2")
     if b in ("ulbow5a", "sbowebu") and any(x[0] == 177 and x[4] == "uvarct" for x in v):
         out.append("quem tem a pericia ainda ganha 3 ataques")
     if b == "plat09" and (d[0x26], struct.unpack_from("<I", d, 0x4C)[0]) != (0, 35):

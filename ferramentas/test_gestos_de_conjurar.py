@@ -95,6 +95,18 @@ def test_oficios(tudo):
     assert r == "canta,procura armadilha,procura armadilha,procura armadilha,acha ilusao,acha ilusao,-,expulsa mortos-vivos,danca,-,"
 
 
+def test_quem_vira_a_cabeca_esta_parado():
+    """30/12, P353: no corpo novo os grupos 7 e 8 sao de quem esta parado; dano, queda, chao, sono e andar nao sao. O corpo antigo nao tem os dois"""
+    import subprocess
+    import tempfile
+    prova = c.PERGUNTA.split("int main")[0] % c.FONTE + """int main(void) { for (int g = -1; g < 11; g++) printf("%d", parado(&N, g)); printf(" "); for (int g = -1; g < 9; g++) printf("%d", parado(&V, g)); return 0; }"""
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "p.c").write_text(prova, encoding="utf-8")
+        subprocess.run(["gcc", "-w", "-o", d + "/p", d + "/p.c"], check=True)
+        r = subprocess.run([d + "/p"], capture_output=True, text=True, check=True).stdout
+    assert r == "001110001100 0011110000"
+
+
 @pytest.mark.skipif(not JOGO.exists(), reason="sem o jogo")
 def test_oficios_nao_se_confundem(tudo):
     import guardadas

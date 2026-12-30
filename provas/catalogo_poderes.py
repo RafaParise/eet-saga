@@ -81,6 +81,13 @@ def roteiros_de_gente(l):
     return out - {"", "none"}
 
 
+def engrenagem(n, efeitos):
+    """o pacote de Contingencia, Gatilho ou Sequenciador do SCS (lanca outros, tira a si mesmo e se devolve: dado a alguem, seria magia sem fim) e a marca que so aplica um efeito com o proprio nome"""
+    es = list(efeitos)
+    volta = {e.op for e in es if e.r == n} >= {171, 172} and all(e.op in (146, 171, 172) for e in es)
+    return volta or bool(es) and all(e.op == 177 and e.r == n for e in es)
+
+
 def montar(J):
     """[(codigo, nome, tipo, nivel, faz, quem, defeitos)], {motivo de ficar fora: quantos}"""
     ficha = collections.defaultdict(set)
@@ -109,6 +116,9 @@ def montar(J):
             continue
         if not s["h"]:
             fora["sem forma de lançar"] += 1
+            continue
+        if engrenagem(n, pt.todos(s)):
+            fora["pacote que se recarrega ou marca escondida de mod"] += 1
             continue
         quem += sorted(ficha.get(n, ())) or (["roteiro de combate"] if tipo == "poder" and not quem else [])
         z = pa.julgar(J, n, bams)

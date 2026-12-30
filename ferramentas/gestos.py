@@ -17,6 +17,7 @@ FONTE = Path(__file__).resolve().parent / "gestos" / "gestos.c"
 SO = convidados.SO.with_name("gestos.so")
 MARCA = "uvguard.txt"  # com ela no override o lancador liga a biblioteca
 SOPROS = "uvsopro.txt"
+VIRAM_SOPRO = {"IDIN971", "IWIN971"}  # o do lobo do inverno: o 2500, que entra depois da lista, lhe da o nome de Sopro Gelido (leva 14, 30/12)
 
 
 def compilar(destino=SO):
@@ -52,7 +53,7 @@ def sopros(jogo):
     l, out = Leitor(Path(jogo)), []
     for n in l.nomes("spl"):
         b = l.ler(n, "spl") or b""
-        if len(b) >= 0x72 and re.match(r"(arma de )?sopro\b", l.txt(int.from_bytes(b[8:12], "little", signed=True)).lower()):
+        if len(b) >= 0x72 and re.match(r"(arma de )?sopro\b", l.txt(int.from_bytes(b[8:12], "little", signed=True)).lower()) or b and n.upper() in VIRAM_SOPRO:
             out.append(n.upper())
     return sorted(out)
 
