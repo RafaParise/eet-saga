@@ -26,9 +26,9 @@ CONTROLE = {"SPIN118": ("controle: Invisibilidade, nato que nunca teve defeito",
 TODOS = {**PODERES, **CONTROLE}
 # feitos so para a prova, com todas as formas no botao de habilidades: (copia de, tipo, nivel)
 FEITOS = {"UVGAF20": ("SPPR111", 2, 1), "UVGAF41": ("SPPR111", 4, 1), "UVGAF40": ("SPPR111", 4, 0), "UVGAF31": ("SPPR111", 3, 1), "UVGAF01": ("SPPR111", 0, 1), "UVGFE41": ("BGWI927", 4, 1),
-          "UVGEP41": ("BGWI930", 4, 1), "UVGAS48": ("IWPR801", 4, 8)}
+          "UVGEP41": ("BGWI930", 4, 1), "UVGAS48": ("IWPR801", 4, 8), "UVGAV47": ("IWPR729", 4, 7)}
 GEMEOS = {"UVGAF40": ("nato de nivel 0", HEROI, None), "UVGAF31": ("tipo 3, nivel 1", HEROI, None), "UVGAF01": ("tipo 0, nivel 1", HEROI, None), "UVGFE41": ("Forma Eterea, nato de nivel 1", HEROI, 20),
-          "UVGEP41": ("Encantar Pessoa, nato de nivel 1", ALVO, 5), "UVGAS48": ("Aura Sagrada, nato de nivel 8", HEROI, 325), "UVPASSO": ("Passo Ligeiro do meio-elfo do bosque", HEROI, 176)}
+          "UVGEP41": ("Encantar Pessoa, nato de nivel 1", ALVO, 5), "UVGAS48": ("Aura Sagrada, nato de nivel 8", HEROI, 325), "UVGAV47": ("Aura de Vitalidade, nato de nivel 7", HEROI, 44), "UVPASSO": ("Passo Ligeiro do meio-elfo do bosque", HEROI, 176)}
 SO_INIMIGO = {"IBODHI4", "DRGRBRHT"}  # o texto diz que so atinge inimigo: o alvo, neutro, vira inimigo na hora da mira e volta ao lugar depois (30/12: contra o neutro o uso saia e o dano nao)
 USOS = 2  # com sobra, o botao nao some depois de usado, e cada poder fica sempre no mesmo lugar da barra
 LANCA = 9000  # ms do clique ao save: o mais lento desta lista leva 4,2 s, e o projetil anda
