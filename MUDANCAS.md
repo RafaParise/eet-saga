@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Próxima leva parte do 2150
+- Régua do nível 1 consertada
 - Gesto do mago alterna; medidores do P340; vigia calado em 11 provas
 - Rastro do elemento refeito em árvore separada
 - Docs/MAGIAS-QUE-VALEM.md regerado na leva 11, com o 2290 inteiro instalado: 0 a decidir

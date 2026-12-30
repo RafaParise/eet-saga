@@ -37,7 +37,7 @@ TIPO = {0: "diverso", 1: "amuleto", 2: "armadura", 3: "cinto", 4: "bota", 5: "fl
         0xF: "arco", 0x10: "adaga", 0x11: "maca", 0x12: "funda", 0x13: "espada curta", 0x14: "espada", 0x15: "martelo", 0x16: "mangual", 0x17: "mangual", 0x18: "dardo", 0x19: "machado", 0x1A: "bordao", 0x1B: "besta",
         0x1C: "punho", 0x1D: "lanca", 0x1E: "alabarda", 0x1F: "virote", 0x20: "capa", 0x21: "ouro", 0x22: "gema", 0x23: "varinha", 0x24: "recipiente", 0x25: "livro", 0x26: "familiar", 0x27: "tatuagem", 0x28: "lente",
         0x29: "escudo", 0x2F: "escudo", 0x31: "escudo", 0x35: "escudo", 0x39: "espada grande", 0x3C: "armadura", 0x3D: "armadura", 0x3E: "armadura", 0x3F: "armadura", 0x40: "armadura", 0x41: "armadura", 0x42: "armadura",
-        0x43: "tunica", 0x44: "tunica", 0x45: "espada bastarda"}
+        0x43: "tunica", 0x44: "tunica", 0x45: "espada bastarda", 0x2D: "corpo", 0x48: "pedra ioun"}
 GASTA = {"flecha", "bala de funda", "virote", "dardo", "pocao", "pergaminho", "gema", "comida", "livro", "ouro"}
 
 
@@ -57,14 +57,16 @@ def julgar(itens, vende, fonte, historia, motivo, arena=frozenset()):
             r = "INTERNO", "sem nome" if not x["nome"] else "nao se move"
         elif gemeo:
             r = "GEMEO", gemeo
-        elif vende.get(i) and x["serve"]:
-            r = "SO ARENA", ", ".join(sorted(vende[i])[:4])
         elif q := motivo(i):
             r = "MOTIVO", q
         elif "chave" in historia.get(i, ()) or i in historia and not x["equipa"]:
             r = "HISTORIA", "+".join(sorted(historia[i]))
         elif not x["serve"]:
             r = "SEM USO", x["tipo"]
+        elif vende.get(i) and i in historia:
+            r = "CITADO", "+".join(sorted(historia[i])) + "; so arena"
+        elif vende.get(i):
+            r = "SO ARENA", ", ".join(sorted(vende[i])[:4])
         elif not fonte.get(i):
             r = ("INTERNO", "so no corpo de criatura ou na mao por magia") if x.get("preso") else ("NUNCA", "")
         elif all(f.startswith("spl:") for f in fonte[i]):
@@ -90,7 +92,7 @@ def nomes_na_fila(dec, itens):
     return dict(f)
 
 
-PAPEL = {"diverso", "livro", "pergaminho", "chave", "gema", "ouro", "amuleto", "anel", "comida"}
+PAPEL = {"diverso", "livro", "pergaminho", "chave", "gema", "ouro", "amuleto", "anel", "comida", "tatuagem", "corpo", "outro"}  # outro = tipo que o motor nao veste nem empunha
 CONTAM = {"uvnorte", "uvnortc"}  # contam os itens do Norte para a loja: citar ali nao e historia
 
 
@@ -98,6 +100,13 @@ def serve(d, tipo):
     """tem algum poder: efeito ao vestir ou ao usar (gema tem cabecalho de uso vazio). Fora do PAPEL (arma, armadura, varinha...) sempre serve"""
     o, n = struct.unpack_from("<IH", d, 0x64)
     return tipo not in PAPEL or bool(struct.unpack_from("<H", d, 0x70)[0] or any(struct.unpack_from("<H", d, o + 56 * k + 0x1E)[0] for k in range(n)))
+
+
+def conversas(d):
+    """[texto] das tres tabelas do .dlg: gatilhos de estado, de resposta e acoes. A da EET so dava as acoes e, no itens_historia, nenhuma contava (30/12/2026, historia_conversas.patch)"""
+    if d[:8] != b"DLG V1.0" or len(d) < 0x30:
+        return []
+    return [d[p:p + t].decode("latin-1") for c in (0x18, 0x20, 0x28) for o, n in [struct.unpack_from("<II", d, c)] for p, t in struct.iter_unpack("<II", d[o:o + 8 * n])]
 
 
 def postos_na_loja(l, numero, textos_dlg):
@@ -180,9 +189,10 @@ def medir(jogo):
         if d[:4] != b"ITM " or len(d) < 0x72 or n in linhas:
             continue
         i = ler_itm(d)
-        itens[n] = {"nome": l.txt(i["ident"]) or l.txt(i["geral"]), "jogo": decidir_itens.de_jogo(d), "move": bool(i["flags"] & 4), "maldito": i["flags"] & 0x14 == 0x14, "tipo": (tipo := TIPO.get(i["cat"], f"tipo {i['cat']}")), "serve": serve(d, tipo),
+        itens[n] = {"nome": l.txt(i["ident"]) or l.txt(i["geral"]), "jogo": decidir_itens.de_jogo(d), "move": bool(i["flags"] & 4), "maldito": i["flags"] & 0x14 == 0x14, "tipo": (tipo := TIPO.get(i["cat"], "outro")), "serve": serve(d, tipo),
                     "equipa": i["cat"] in EQUIPAMENTO, "preso": n in presos, "preco": struct.unpack_from("<I", d, 0x34)[0], "magico": bool(i["flags"] & 0x40), "enc": i["enc"],
                     "saga": next((j for j in SAGA if n in certo[j]["itm"]), "") or next((j + " (so sorteio)" for j in SAGA if n in sorte[j]["itm"]), "")}
+    itens_historia.textos_dlg = conversas
     historia = {i: m for i, (m, *_) in itens_historia.levantar(SemContador(l)).items()}
     arena = set(lojas) - set().union(*(certo[j]["sto"] for j in SAGA if not j.startswith("Black Pits")))
     return itens, dict(vende), dict(fonte), historia, lojas, arena

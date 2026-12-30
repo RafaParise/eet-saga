@@ -84,3 +84,21 @@ def test_a_fila_conta_por_nome_e_a_tabela_mostra_o_sem_preco():
     assert v.nomes_na_fila(dec, itens) == {"espada azul": ["a", "b"]}
     t = v.tabela(dec, itens, v.collections.Counter(d for d, _ in dec.values()))
     assert "a, b" in t and "**sem preço**" in t and "Outra" not in t
+
+
+def test_peca_que_a_conversa_pede_nao_vai_a_venda_so_porque_a_arena_a_vende():
+    so_arena = dict(vende={"a": {"bp"}}, fonte={"a": {"are:x"}}, historia={"a": {"equipe"}}, arena={"bp"})
+    assert um(item(equipa=False), **so_arena) == "HISTORIA"  # a cabeca de mangual do Cespenar
+    assert um(item(), **so_arena) == "CITADO"
+    assert um(item(serve=False), {"a": {"bp"}}, arena={"bp"}) == "SEM USO"
+
+
+def test_conversas_le_as_tres_tabelas():
+    textos = [b'PartyHasItem("a")', b'HasItem("b",Myself)', b'TakePartyItem("c")']
+    cab, tab, corpo = bytearray(b"DLG V1.0" + bytes(0x2C)), b"", b""
+    for k, (c, t) in enumerate(zip((0x18, 0x20, 0x28), textos)):
+        struct.pack_into("<II", cab, c, len(cab) + 8 * k, 1)
+        tab += struct.pack("<II", len(cab) + 24 + len(corpo), len(t))
+        corpo += t
+    assert v.conversas(bytes(cab) + tab + corpo) == [t.decode() for t in textos]
+    assert v.conversas(b"") == []

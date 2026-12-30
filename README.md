@@ -15,9 +15,9 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 140 | 50,3% |
-| 🧪 Provado em cópia | 18 | 6,4% |
-| 🔨 Em andamento | 79 | 28,4% |
-| 📋 Na fila | 38 | 13,6% |
+| 🧪 Provado em cópia | 17 | 6,1% |
+| 🔨 Em andamento | 81 | 29,1% |
+| 📋 Na fila | 37 | 13,3% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 2 pedidos encerrados.
@@ -182,7 +182,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Classes e kits numa regra só** | | Cada poder que o livro dá e o jogo não dava, com a fonte de cada número em [FICHAS-CLASSES](docs/FICHAS-CLASSES.md); Baldur's Gate 3 e as edições novas também servem de fonte | 2190 2160 2260 | P319 🧪 P322 🔨 P323 🔨 P200 🔨 |
 | **Nenhuma escolha obrigatória** | Algumas classes, armas e magias valem muito mais que as outras | Qualquer classe, raça e equipe chega ao fim da saga | em trabalho | P304 📋 P314 📋 P320 🔨 P341 📋 |
 | **Forte o bastante para jogar só** | | Monge, ladrão, mestre das feras e adivinhador até o fim da saga, com regra de livro | em trabalho | P324 📋 |
-| **Perícias que fazem diferença** | Mover-se em Silêncio só completava o Esconder-se | Cada uma com efeito próprio, armadilhas procuradas de um jeito em cada classe e Punga durante o combate | 2150 2130 | P327 🔨 P328 🧪 P329 🧪 P330 🧪 |
+| **Perícias que fazem diferença** | Mover-se em Silêncio só completava o Esconder-se | Cada uma com efeito próprio, armadilhas procuradas de um jeito em cada classe e Punga durante o combate | 2150 2130 | P327 🔨 P328 🧪 P329 🧪 P330 🔨 |
 | **O ladrão deixa de ser obrigatório** | Quem acha a armadilha por magia não a desarma | Também tenta desarmar | 1800 | P275 🧪 |
 | **Patrulheiro na natureza** | | Metade da furtividade fora dela, como no livro, com compensação para não ficar atrás das outras classes | 2190 | P334 🔨 |
 | **Sacerdote de Ilmater** | | Sem armadura e sem expulsar mortos-vivos, com um poder próprio de Ilmater | 2190 | P335 🔨 |
@@ -234,7 +234,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **O que ficou no Vale reaparece** | Item não recolhido em Icewind Dale se perde | À venda mais adiante, na loja e no jogo certos para a força dele | 1970 | P289 🧪 |
 | **Armas com os números do livro** | | Dano, dano contra criaturas grandes, velocidade, tipo e mãos; espada bastarda também com as duas mãos | 2070 2100 2110 | P308 🔨 P311 🧪 |
 | **Martelo de duas mãos** | Não existe | O malho dos livros, comum e de +1 a +4, com boneco e ícone próprios | 2080 | P312 🔨 |
-| **Nenhuma arma obrigatória** | A espada longa e o arco levam os melhores itens | Itens mágicos equilibrados por tipo de arma; besta e funda à altura do arco | 2270 2280 2310 | P309 🔨 P321 📋 P342 🔨 |
+| **Nenhuma arma obrigatória** | A espada longa e o arco levam os melhores itens | Itens mágicos equilibrados por tipo de arma; besta e funda à altura do arco | 2270 2280 2310 | P309 🔨 P321 🔨 P342 🔨 |
 | **Itens de uso e itens esquecidos** | | Poções, varinhas, pergaminhos e amuletos revistos, e todo item bem feito à venda | 2300 2020 | P338 📋 P339 📋 |
 | **Item forte demais** | Alguns decidem o jogo sozinhos | Reformulado para caber no equilíbrio, e o que era só de teste fora do jogo | 2350 | P340 🔨 |
 
@@ -483,7 +483,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 357 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 192 componentes, um a um |
 
-Em números: 759 programas em Python e 2874 testes automáticos.
+Em números: 760 programas em Python e 2888 testes automáticos.
 
 ## Como o trabalho é conferido
 
