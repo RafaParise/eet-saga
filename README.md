@@ -8,16 +8,16 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**50,7% concluído: 141 de 278 pedidos**
+**50,5% concluído: 141 de 279 pedidos**
 
 `██████████░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 141 | 50,7% |
+| ✅ Concluído | 141 | 50,5% |
 | 🧪 Provado em cópia | 25 | 8,9% |
-| 🔨 Em andamento | 105 | 37,7% |
-| 📋 Na fila | 4 | 1,4% |
+| 🔨 Em andamento | 105 | 37,6% |
+| 📋 Na fila | 5 | 1,7% |
 | 💬 Aguarda decisão | 3 | 1,0% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 30/12 | 141 | 278 | 50,7% |
+| 30/12 | 141 | 279 | 50,5% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
 | 27/12 | 121 | 215 | 56,2% |
@@ -464,6 +464,7 @@ O que cada um faz, pelo número com que se instala. Cada componente traz no pró
 Ainda sem lugar nas seções acima.
 
 - P358 ✅ Liberar espaço no disco do PC, começando pelas cópias de prova velhas da EET
+- P359 📋 Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
 - Componente 2400: O que apressa o lançamento de feitiços soma só até o limite do livro
@@ -494,10 +495,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 358 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 359 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 205 componentes, um a um |
 
-Em números: 806 programas em Python e 3174 testes automáticos.
+Em números: 806 programas em Python e 3177 testes automáticos.
 
 ## Como o trabalho é conferido
 

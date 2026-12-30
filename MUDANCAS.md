@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Divisão do trabalho
 - FALAS: o sim para apagar a _saga-futura (P358)
 - P358 pronto: 54,7 GB livres; _saga-futura apagada com o sim do Rafael
 - FALAS: a fala do pedido P358

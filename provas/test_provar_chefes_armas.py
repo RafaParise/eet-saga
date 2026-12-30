@@ -170,3 +170,34 @@ def test_a_luta_dos_gemeos_acaba_quando_um_cai_abaixo_de_um_quarto():
 
 def test_angelo_fica_e_a_cena_leva_a_marca():
     assert any('SetGlobal("DMWWMoveAngelo","GLOBAL",1)' in t for _, t in p.fases(lambda x: x, ["a"], p.CHEFES["sarevok"][4], ("V",)))
+
+
+def _itens(b):
+    o, n = struct.unpack_from("<II", b, 0x2BC)
+    vagas, = struct.unpack_from("<I", b, 0x2B8)
+    nomes = [b[o + 20 * i:o + 20 * i + 8].rstrip(b"\0").decode() for i in range(n)]
+    return {k: nomes[i] for k in range(38) for i in [struct.unpack_from("<h", b, vagas + 2 * k)[0]] if 0 <= i < n}
+
+
+def test_o_que_a_equipe_tem_a_mais_entra_no_lugar_certo_e_nao_dobra():
+    nua = bytearray(0x2D4 + 80)
+    struct.pack_into("<I", nua, 0x2B8, 0x2D4)
+    nua[0x2D4:] = b"\xff" * 80
+    faz = lambda duas, **k: _itens(p.pessoa(bytes(nua), lambda *a: bytes(264), 2, 8, {"arq": "sw1h01", "duas": duas}, 89, 1, 13, [1] * 5, False, **k))  # noqa: E731
+    v = faz(False, mais={p.ELMO: "HELM07", p.ESCUDO: "SHLD06", p.CINTO: "BELT04"}, forca=("POTN04", "POTN05"))
+    assert (v[p.ELMO], v[p.ESCUDO], v[p.CINTO], v[21], v[22]) == ("HELM07", "SHLD06", "BELT04", "POTN04", "POTN05")
+    assert p.ESCUDO not in faz(True, mais={p.ESCUDO: "SHLD06"})
+    assert faz(False)[p.ELMO] == "HELM01"
+
+
+def test_a_segunda_pocao_de_forca_espera_a_primeira_acabar():
+    r = p.roteiro(forca=("POTN04", "POTN05"))
+    assert r.count("CheckStatLT(Myself,20,STR)") == 2 and r.index("POTN05") < r.index("AttackReevaluate")
+    assert "STR" not in p.roteiro()
+
+
+def test_pecas_da_equipe_uma_por_pessoa_e_a_fase_de_beber_cabe():
+    assert all(len(v) == len(p.GENTE) + 1 for v in p.EQUIPE.values())
+    E = lambda x: x  # noqa: E731
+    dura = lambda n: next(ms for ms, f in p.fases(E, ["a"], {}, ["V"], goles=n) if "bebem" in f)  # noqa: E731
+    assert (dura(2), dura(3)) == (16000, 22000)

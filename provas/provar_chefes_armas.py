@@ -25,6 +25,7 @@ import armas_de_mao as mao
 from armas_de_longe import SemLuth
 import provar_poderes_lancados as t
 
+ELMO, CORPO, ESCUDO, LUVAS, NO_ANEL, CINTO, ARMA1, RAPIDO = 0, 1, 2, 3, 4, 7, 9, 18
 TETO, MEIO, ATRAS = 300, (1155, 700), (1155, 860)
 LADO = 220  # os inimigos nascem a leste: ao norte (y 480) e muralha, e o Sarevok e o Isair ficaram presos num beco (30/12)
 PAREDE = {0, 8, 10, 12, 13}  # cores do mapa de passagem por onde ninguem anda
@@ -37,7 +38,13 @@ CURAS = {1: "SPPR103", 2: "SPPR215", 3: "SPPR315", 4: "SPPR401", 5: "SPPR502", 6
 PREPARO = ((1, "SPPR101"), (1, "SPPR108"), (2, "SPPR203"), (3, "SPPR316"), (4, "SPPR406"), (4, "SPPR408"))
 ANTES = ("POTN14", "POTN09")  # Velocidade e Heroismo
 # quem cai primeiro: o Sarevok so perde a imunidade sem os quatro
-PRIMEIRO = {"sarevok": ("SEMAJ", "diarmi", "GALDOR", "Tazok")}
+# O Tazok antes: foi ele quem matou o protagonista aos 54 s (100 dos 146 de dano), e a equipe o deixava por ultimo
+PRIMEIRO = {"sarevok": ("diarmi", "Tazok", "SEMAJ", "GALDOR")}
+# o que mais um jogador teria ali, igual para toda arma (contado nas areas e lojas do BG1 em 30/12): forca de gigante do gelo (4 a venda, 7 em baus) e do fogo (4 e 5),
+# uma antes e outra quando o pergaminho do Diarmid dissipa a primeira; escudos +1 (5 a venda), elmo de Balduran e cinto contra corte no protagonista, luvas de pericia.
+# Sem segundo anel nem capa de protecao: pela regra nao somam com o anel que ja levam
+FORCA = {"sarevok": ("POTN04", "POTN05")}
+EQUIPE = {"sarevok": ({ELMO: "HELM07", CINTO: "BELT04", ESCUDO: "SHLD06"}, {LUVAS: "BRAC10"}, {LUVAS: "BRAC09"}, {}, {}, {})}
 UMA = "arma unica"
 FRACAS = ("lanca", "clava", "bastarda", "alabarda", UMA)
 ESTILO = {"duas": 111, "escudo": 112, "uma": 113}
@@ -57,7 +64,6 @@ SEM_CONVERSA = {"balth": 0x248}
 GEMEOS = {"63isarn2": ("Isair2", "00T19ET", "63ISAIR2", "63ISAIRC", "00T19M"), "63madan2": ("Madae2", "00T19ET", "63MADAE2", "63MADAEC", "00T19M")}
 POCAO = {1: ("POTN52", 5), 10: ("POTN52", 5), 20: ("POTN55", 10), 30: ("POTN55", 10)}
 ANEL = {1: "RING06", 10: "RING06", 20: "RING07", 30: "RING07"}
-ELMO, CORPO, ESCUDO, NO_ANEL, ARMA1, RAPIDO = 0, 1, 2, 4, 9, 18
 LUA = """
 -- o texto do combate vai para o jogo.log, so o que ainda nao foi: na DERROTA nao ha save do fim, e a foto mostra 6 linhas
 function uvDiario()
@@ -88,6 +94,20 @@ end
 -- a tela de morte do protagonista: o nome e um dos que a prova_rapida sabe limpar do menu
 function uvCapitulo() if not uvMorto then uvMorto = true uvDiario() uvLog('DERROTA: o protagonista morreu') uvLog('fim') end return '' end
 """
+
+
+def bebe_forca(pocoes):
+    """so com a forca abaixo de 20, com ou sem inimigo a vista: a segunda fica para quando dissiparem a primeira"""
+    return "".join(f"""IF
+  CheckStatLT(Myself,20,STR)
+  HasItem("{p}",Myself)
+  !GlobalTimerNotExpired("UVBEBE","LOCALS")
+THEN
+  RESPONSE #100
+    SetGlobalTimer("UVBEBE","LOCALS",ONE_ROUND)
+    UseItem("{p}",Myself)
+END
+""" for p in pocoes)
 
 
 def bebe(antes=ANTES):
@@ -160,7 +180,7 @@ def alcanca_a_pe(bmp, de):
     return vistos
 
 
-def roteiro(primeiro=(), fim=()):
+def roteiro(primeiro=(), fim=(), forca=()):
     """quem bate"""
     ataca = "".join(f"""IF
   See({q})
@@ -169,7 +189,7 @@ THEN
     AttackReevaluate({q},30)
 END
 """ for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
-    return acabou(fim) + bebe() + ataca + volta(*MEIO)
+    return acabou(fim) + bebe_forca(forca) + bebe() + ataca + volta(*MEIO)
 
 
 def roteiro_clerigo(curas):
@@ -254,7 +274,7 @@ def mais_forte(linhas, classes, serve):
     return max(soma, key=soma.get)
 
 
-def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo, roteiro_="UVJOGA"):
+def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo, roteiro_="UVJOGA", mais=None, forca=()):
     """a ficha pronta: efeito(op, p1, p2) devolve os 264 bytes; prof = numero da pericia da arma"""
     b = bytearray(nua)
     struct.pack_into("<HH", b, 0x24, *[(vida_clerigo if classe == CLERIGO else vida)(nivel)] * 2)
@@ -266,6 +286,8 @@ def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_es
     efs = [efeito(233, pontos(classe, nivel), prof), efeito(233, 2 if classe == 2 else 1, ESTILO[estilo])]
     pocao, quantas = POCAO[momento]
     itens = [(ELMO, "HELM01", 0), (CORPO, "PLAT04", 0), (NO_ANEL, ANEL[momento], 0), (ARMA1, arma["arq"].upper(), 0), (RAPIDO, pocao, quantas), *((RAPIDO + 1 + i, p, 1) for i, p in enumerate(ANTES))] + ([(ESCUDO, "SHLD05", 0)] if estilo == "escudo" else [])
+    itens = [(lugar, (mais or {}).get(lugar, item), n) for lugar, item, n in itens] + [(lugar, item, 0) for lugar, item in (mais or {}).items() if lugar not in (ELMO, CORPO, ESCUDO, NO_ANEL)]
+    itens += [(RAPIDO + 3 + i, p, 1) for i, p in enumerate(forca)]
     b[0x33] = 1
     struct.pack_into("<II", b, 0x2C4, len(b), len(efs))
     b += b"".join(efs)
@@ -302,7 +324,7 @@ def do_chefe(cre, nome):
     return bytes(b)
 
 
-def fases(E, copias, globais, vence, preparo=()):
+def fases(E, copias, globais, vence, preparo=(), goles=2):
     x, y = MEIO
     lugares = [ATRAS] + [(x + 40 * (i % 3 - 1), y + 40 * (i // 3)) for i in range(len(GENTE))]
     junta = " ".join(E(f"ActionOverride(Player{i + 1},JumpToPoint([{a}.{b}]))") for i, (a, b) in enumerate(lugares))
@@ -310,7 +332,7 @@ def fases(E, copias, globais, vence, preparo=()):
     poe = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"TalkedToGorion": 1, **globais}.items())
     cria = " ".join(E(f'ActionOverride(Player1,CreateCreature("{c}",[{a}.{b}],0))') for c, (a, b) in zip(copias, lugares_dos_chefes(len(copias))))
     lista = "{" + ",".join(f"'{v}'" for v in vence) + "}"
-    return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (16000, "uvLog('bebem')"), (3000, reza), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, "uvDiario() " + cria), (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
+    return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (16000 + 6000 * (goles - 2), "uvLog('bebem')"), (3000, reza), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, "uvDiario() " + cria), (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
             (3000, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), (400, "uvLog('fim')")]
 
 
@@ -400,12 +422,13 @@ def main(argv=None):
             nome = pasta(c, w, k)
             i, nc = list(CHEFES).index(c), nivel_de(niveis, CLERIGO, xp)
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ()), FIM.get(c, ())))
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ()), FIM.get(c, ()), FORCA.get(c, ())))
                 postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas_de(vagas_c, nc)))
                 print(f"   clerigo {nc}: curas {curas_de(vagas_c, nc)}, preparo {preparo_de(vagas_c, nc)}", flush=True)
-            fichas = [ficha(CLERIGO, nc, {"arq": MACA, "duas": False}, ler_(MACA, "itm")[0x31], momento, salva_c, False, f"UVREZA{i}")]
-            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}") for z, n, x in zip(GENTE, nvs, armas)]
-            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo_de(vagas_c, nc)), a.destino / f"base-{nome}"
+            veste = EQUIPE.get(c, ({},) * (len(GENTE) + 1))
+            fichas = [ficha(CLERIGO, nc, {"arq": MACA, "duas": False}, ler_(MACA, "itm")[0x31], momento, salva_c, False, f"UVREZA{i}", veste[0])]
+            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, FORCA.get(c, ())) for z, n, x, m in zip(GENTE, nvs, armas, veste[1:])]
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo_de(vagas_c, nc), 3 if c in FORCA else 2), a.destino / f"base-{nome}"
             if a.listar:
                 continue
             t.por_base(d, bases[nome])

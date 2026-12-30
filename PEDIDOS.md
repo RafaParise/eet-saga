@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 141 |
 | Provado em cópia | 25 |
 | Em andamento | 105 |
-| Na fila | 4 |
+| Na fila | 5 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
-| **Total** | **358** |
+| **Total** | **359** |
 
 ## ✅ Concluído (141)
 
@@ -299,7 +299,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P356 | Ao lançar feitiço, o personagem guarda a arma no corpo (costas ou cintura), conjura de mãos livres e a pega de volta | Na versão final: em partida, sequência de fotos com arma de uma mão, de duas mãos, arco, duas armas e escudo: a arma sai da mão, aparece guardada, o feitiço sai e ela volta; varinha usada fica na mão; ataque, defesa e tempo de conjuração iguais aos de antes; interrompido, morto ou carregado no meio, a arma volta; depende do P125 |
 | P357 | Feitiço lançado de pergaminho mostra o pergaminho flutuando embaixo do brilho, para se ver que a magia é de pergaminho; o desenho segue o ícone e as regras dos livros | Na versão final: em partida, foto da mesma magia lançada da memória (sem pergaminho) e do pergaminho (com ele), por mago, sacerdote e ladrão; 100% dos pergaminhos por programa; o pergaminho some ao fim, como no livro, com a página em docs; tempo e efeito iguais aos de antes |
 
-## 📋 Na fila (4)
+## 📋 Na fila (5)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -307,6 +307,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P91 | Recrutáveis e equipe criada na saga toda, sem exceção | Na versão final: um recrutável e um criado levados por todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2), provas de passagem e viagem em 0 |
 | P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P318 | Poder criar um membro de equipe diferente, que não existe no jogo (exemplo dele: uma fada), com todas as habilidades próprias dele prontas para atribuir | Na versão final: docs com cada tipo de criatura dos livros que serve de membro de equipe (fada e as demais), as habilidades de cada um com livro e página e o código de cada poder; uma fada criada e mais duas criaturas de famílias diferentes na equipe, com retrato, boneco e poderes, jogadas, subidas de nível e levadas de um jogo a outro com o save conferido |
+| P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |
 
 ## 💬 Aguarda decisão (3)
 
