@@ -1,6 +1,6 @@
 # Feitiços iguais e feitiços escondidos (P153 e P155)
 
-Gerado por `feiticos_iguais.py`; não editar à mão. Base lida: `_prova-iwd2ui`. Tudo saiu dos arquivos; nada foi lançado em jogo para estas listas.
+Gerado por `feiticos_iguais.py`; não editar à mão. Base lida: `eet`. Tudo saiu dos arquivos; nada foi lançado em jogo para estas listas.
 
 ## Resumo
 
@@ -57,8 +57,8 @@ Tempo, alcance e teste medidos no nível 20. "Pega todos" inclui o seu grupo. Na
 | Invisibilidade (`spwi206`, 2º): toque; um alvo; 2 h; sem teste | Invisibilidade, Raio de 3 m (`spwi307`, 3º): no próprio; em área, só aliados; 2 h; sem teste |
 | Escuridão, Raio de 4,5 metros (`spwi228`, 2º): 9 m; em área, só inimigos; 6 s; sem teste; morto-vivo é imune; tem outros imunes | Palavra de Poder: Cegar (`spwi815`, 8º): 24 m; em área, só inimigos; 36 s; sem teste |
 | Remover Magia (`spwi302`, 3º): 12 m; em área, só inimigos; instantânea; sem teste | Dissipar Magia (`spwi326`, 3º): 12 m; em área, pega todos; instantânea; sem teste |
-| Invisibilidade Melhorada (`spwi405`, 4º): toque; um alvo; 2 min 18 s; sem teste | Porta das Sombras (`spwi505`, 5º): no próprio; um alvo; 2 min; sem teste |
-| Invisibilidade Melhorada (`spwi405`, 4º): toque; um alvo; 2 min 18 s; sem teste | Invisibilidade em Massa (`spwi721`, 7º): 10 m; em área, só aliados; 2 min; sem teste |
+| Invisibilidade Melhorada (`spwi405`, 4º): toque; um alvo; 2 min 24 s; sem teste | Porta das Sombras (`spwi505`, 5º): no próprio; um alvo; 2 min; sem teste |
+| Invisibilidade Melhorada (`spwi405`, 4º): toque; um alvo; 2 min 24 s; sem teste | Invisibilidade em Massa (`spwi721`, 7º): 10 m; em área, só aliados; 2 min; sem teste |
 | Palavra Secreta (`spwi419`, 4º): 12 m; um alvo; instantânea; sem teste | Chicote de Proteções de Khelben (`spwi705`, 7º): 6 m; um alvo; instantânea; sem teste |
 | Emoção: Medo (`spwi428`, 4º): 15 m; em área, só inimigos; 30 s; contra magia | Símbolo, Medo (`spwi811`, 8º): 21 m; em área, pega todos; 48 s; contra magia com -4; tem outros imunes |
 | Porta das Sombras (`spwi505`, 5º): no próprio; um alvo; 2 min; sem teste | Invisibilidade em Massa (`spwi721`, 7º): 10 m; em área, só aliados; 2 min; sem teste |
@@ -135,9 +135,9 @@ Dedos Congelantes (`iwpr117`); Centelhas Lunares (`iwpr226`); Planta Cambaleante
 
 ## O resto, só a conta
 
-- São 1144 arquivos com nome e descrição fora das listas de aprender. 399 o jogador alcança por classe, kit, alto nível, domínio ou outro feitiço.
+- São 1147 arquivos com nome e descrição fora das listas de aprender. 401 o jogador alcança por classe, kit, alto nível, domínio ou outro feitiço.
 - 574 repetem o nome de um que já se alcança: versões para criatura, item ou cena.
-- 116 são poderes de criatura, de item ou de cena, e não feitiços de livro.
+- 117 são poderes de criatura, de item ou de cena, e não feitiços de livro.
 - Escuridão e Luzes Dançantes já saíram da `HIDESPL.2DA`. O feiticeiro já as escolhe; falta o pergaminho à venda para o mago.
 - Defeito de nome: `idwi511x`, `idwi511y`, `iwwi511x` e `iwwi511y` mostram uma fala de personagem no lugar do nome (texto 272795). São peças da Mortalha de Fogo.
 - `sppr414`, `sppr510` e `sppr699` são as versões do BG2 de Causar Ferimentos e Ferir. Estão escondidas com razão.

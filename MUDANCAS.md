@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 29/12/2026
 
+- P153: feitiços iguais medidos na versão instalada, saida 0 (e 0 na leva 10c); documento refeito
 - Prova do 2390: fichas dos alvos iam para a pasta do projeto; a prova rápida recusa arquivo fora da copia
 - Componente 2390 a espera da partida; fila de provas em servico
 - Documentos do P310 e do P344 regerados na copia com a leva 10c inteira
