@@ -156,4 +156,4 @@ def test_mago_com_brecha_guarda_a_vez_enquanto_a_visao_sai():
     assert all(tl.GUARDA not in b for q in ("SPWI408", "SPWI513") for b in blocos[q])
     assert "UVGUARDA" not in tl.roteiro_mago([x for x in m if x[1] != "brecha"], ("SEMAJ",))
     v = tl.revela(("SEMAJ",), 1, depois=12)
-    assert v.index('SetGlobalTimer("UVGUARDA","GLOBAL",8)') < v.index("ForceSpellRES")
+    assert v.index(f'SetGlobalTimer("UVGUARDA","GLOBAL",{tl.GUARDA_S})') < v.index("ForceSpellRES")
