@@ -66,10 +66,10 @@ def test_vara_so_em_quem_ainda_se_mexe():
     assert r.count("STATE_HELPLESS") == 2 and 'UseItem("WAND04","Tazok")' in r and "NumCreatureLT" in r
 
 
-def test_fogo_so_longe_da_equipe():
-    r = tl.fogo(("SEMAJ", "Tazok"))
-    assert r.count('",20,1)') == 2 and 'UseItemSlotAbility("SEMAJ",20,1)' in r and r.index('"SEMAJ"') < r.index('"Tazok"')
-    assert all(f'!TriggerOverride("{q}",Range(Player{p},17))' in r for q in ("SEMAJ", "Tazok") for p in range(1, 7)) and tl.fogo(()) == ""
+def test_espera_recuado_luta_se_colarem():
+    r = tl.espera(12, (5, 6))
+    assert '"UVESPERA","LOCALS",12' in r and "MoveToPoint([5.6])" in r and "!Range(NearestEnemyOf(Myself),6)" in r
+    assert "SmallWait(5)" in tl.espera() and "MoveToPoint" not in tl.espera()
 
 
 def test_cada_um_leva_o_nome_do_papel():

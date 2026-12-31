@@ -119,10 +119,11 @@ def epico(vigor, furacao, maior, alvos=(), classe=""):
                    for m, n, t, s, cond in (("SPCL907", vigor, "VIGOR", 90, ["See(NearestEnemyOf(Myself))"]), ("SPCL901", maior, "FURACAO", 7, perto), ("SPCL900", furacao, "FURACAO", 7, perto)) if n)
 
 
-def espera():
-    """os da frente chegam antes: marca a hora em que viu o inimigo e segura quatro segundos"""
-    return (_bloco(["See(NearestEnemyOf(Myself))", 'Global("UVVIU","LOCALS",0)'], ['SetGlobal("UVVIU","LOCALS",1)', 'SetGlobalTimer("UVESPERA","LOCALS",4)'])
-            + _bloco(['Global("UVVIU","LOCALS",1)', 'GlobalTimerNotExpired("UVESPERA","LOCALS")'], ["SmallWait(5)"]))
+def espera(segundos=4, atras=None):
+    """os da frente chegam antes: marca a hora em que viu o inimigo e segura esse tempo. atras = (x, y): espera recuado, e so luta antes da hora se o inimigo colar"""
+    livre = ["!Range(NearestEnemyOf(Myself),6)"] if atras else []
+    return (_bloco(["See(NearestEnemyOf(Myself))", 'Global("UVVIU","LOCALS",0)'], ['SetGlobal("UVVIU","LOCALS",1)', f'SetGlobalTimer("UVESPERA","LOCALS",{segundos})'])
+            + _bloco(['Global("UVVIU","LOCALS",1)', 'GlobalTimerNotExpired("UVESPERA","LOCALS")', *livre], [f"MoveToPoint([{atras[0]}.{atras[1]}])" if atras else "SmallWait(5)"]))
 
 
 def segura(meio):
@@ -178,12 +179,6 @@ def varas(alvos, bicho="WAND10", prende="WAND04", vezes=2):
     return (_bloco([VEZ, f'HasItem("{bicho}",Myself)', "See(NearestEnemyOf(Myself))", *FALTA["bicho"]], [GASTA, f'SetGlobalTimer("UVBICHO","LOCALS",{BICHO_S})', f'UseItem("{bicho}",NearestEnemyOf(Myself))'])
             + "".join(_bloco([VEZ, f'HasItem("{prende}",Myself)', f'See("{q}")', f'!StateCheck("{q}",STATE_HELPLESS)', f'GlobalLT("UVVARA{i}","LOCALS",{vezes})'],
                              [GASTA, f'IncrementGlobal("UVVARA{i}","LOCALS",1)', f'UseItem("{prende}","{q}")']) for i, q in enumerate(alvos)))
-
-
-def fogo(alvos, gente=6, vara="WAND05", vezes=10, livre=17, lugar=20):
-    """do mago, antes de invocar: a Bola de Fogo da Varinha do Fogo (a segunda habilidade dela) no primeiro de alvos sem ninguem da equipe no raio. O invocado fica de fora da conta. Sarevok, 31/12: os magos tiravam uns 40 numa luta em que faltavam mil, e ele, Semaj e Tazok abrem juntos a 400 pontos. lugar = o da vara na conta do motor (18 = a primeira casa da mochila): so assim o roteiro escolhe a habilidade"""
-    return "".join(_bloco([VEZ, f'HasItem("{vara}",Myself)', f'GlobalLT("UVFOGO","LOCALS",{vezes})', f'See("{q}")', f'!StateCheck("{q}",STATE_REALLY_DEAD)', *(f'!TriggerOverride("{q}",Range(Player{p},{livre}))' for p in range(1, gente + 1))],
-                          [GASTA, 'IncrementGlobal("UVFOGO","LOCALS",1)', f'UseItemSlotAbility("{q}",{lugar},1)']) for q in alvos)
 
 
 def batiza(gam, nomes=PAPEIS):

@@ -3,7 +3,7 @@
 
 A dificuldade tira 5 de cada salvaguarda da ficha, e o motor le esse numero SEM sinal: 3 - 5 = 254, aparado para 20. O chefe mais resistente vira o mais fragil.
 Conserto: a ficha guarda 5 e um efeito permanente (33 a 37) da a diferenca. Na dificuldade normal o total e o mesmo; no Legado fica S - 5, como era para ser.
-Fora: quem a dificuldade nao toca (bandeira 22), os recrutaveis (a salvaguarda deles muda com o nivel) e quem usa item que FIXA a salvaguarda (o Matador: 2).
+Fora: quem a dificuldade nao toca (bandeira 22), os recrutaveis (a salvaguarda deles muda com o nivel; quem so tem o nome de um deles e luta contra a equipe entra) e quem usa item que FIXA a salvaguarda (o Matador: 2).
 Uso: python3 salvaguarda_bhaal.py medir JOGO            quantas fichas ainda caem no defeito (saida 0 = nenhuma; 1 = ha)
      python3 salvaguarda_bhaal.py montar JOGO PASTA     escreve em PASTA as fichas consertadas, para um COPY do WeiDU
 Prova em jogo: provar_salvaguarda.py. A bateria final da EET chama este arquivo com "medir" (portao salvaguarda): nao mudar o nome nem a acao sem avisar la.
@@ -49,6 +49,19 @@ def itens(b):
     return {b[z:z + 8].split(b"\0")[0].decode("latin1").lower() for z in range(o, o + 20 * q, 20)}
 
 
+def so_tem_o_nome(b, k):
+    """o nome de roteiro e de recrutavel, mas esta ficha luta contra a equipe: hostil (255), ou a conversa dela nao leva ninguem para a equipe. Sem conversa que se leia, vale como recrutavel: consertar um deles por engano deixaria a diferenca para sempre.
+    A conversa sozinha nao basta: a Caelar inimiga (bdcaela2) usa a mesma da recrutavel (31/12/2026, achado da EET)"""
+    if b[0x270] == 255:
+        return True
+    d = b[0x2CC:0x2D4].split(b"\0")[0].decode("latin1")
+    try:
+        conversa = k.ler(d, "dlg") if d and d.lower() != "none" else None
+    except (FileNotFoundError, KeyError):
+        conversa = None
+    return bool(conversa) and b"joinparty" not in conversa.lower()
+
+
 def fichas(k):
     """(nome, ficha) de quem cai no defeito"""
     fora = set(g.recrutaveis(k))
@@ -58,7 +71,7 @@ def fichas(k):
             b = k.ler(n, "cre")
         except (FileNotFoundError, KeyError):
             continue
-        if b and g.faixa(b, fora) is not None and baixas(b) and not itens(b) & fixam:
+        if b and g.faixa(b, ()) is not None and baixas(b) and (g.faixa(b, fora) is not None or so_tem_o_nome(b, k)) and not itens(b) & fixam:
             yield n, b
 
 

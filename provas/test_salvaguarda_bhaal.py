@@ -69,3 +69,24 @@ def test_item_que_fixa_a_salvaguarda_tira_a_ficha_da_conta():
         def ler(self, n, t):
             return {"slayer": bytes(b), "outra": outra, "SLAYERWP": item(33, 1), "pdialog": b"a\nb\nc\n", "interdia": b"a\nb\nc\n"}[n]
     assert [n for n, _ in s.fichas(Jogo())] == ["outra"]
+
+
+def test_inimigo_com_nome_de_recrutavel_entra_e_o_recrutavel_nao():
+    """31/12: a Caelar inimiga e os dois Sarevok do palacio passavam por recrutaveis, e o medir dizia 0"""
+    def ficha(nome, ea, conversa):
+        b = bytearray(cre([1] * 5))
+        b[0x270], b[0x280:0x288], b[0x2CC:0x2D4] = ea, nome.ljust(8, b"\0"), conversa.ljust(8, b"\0")
+        return bytes(b)
+    gente = {"bdcaela2": ficha(b"BDCAELAR", 255, b"BDCAELAR"), "sarevo": ficha(b"SAREVOK", 128, b"SAREVO"), "sarevo2": ficha(b"SAREVOK", 128, b"SAREVO"),
+             "bdcaelar": ficha(b"BDCAELAR", 128, b"BDCAELAR"), "muda": ficha(b"SAREVOK", 128, b"None"), "sumida": ficha(b"SAREVOK", 128, b"NAOHA")}
+
+    class Jogo:
+        def nomes(self, t):
+            return {"cre": list(gente), "itm": []}[t]
+
+        def ler(self, n, t):
+            tab = b"a\nb\nc\nSAREVOK x\nBDCAELAR x\n"
+            if t == "dlg":
+                return {"BDCAELAR": b'SetGlobal("x","GLOBAL",1) JoinParty()', "SAREVO": b"Enemy()"}[n]
+            return gente.get(n) or {"pdialog": tab, "interdia": tab}[n]
+    assert [n for n, _ in s.fichas(Jogo())] == ["bdcaela2", "sarevo", "sarevo2"]
