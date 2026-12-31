@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Junta trab-tel-aparencia
+- Junta trab-tel-icone
+- 2190: a Ação Livre que o Encantador da mostra o ícone no retrato
+- P377: lista por programa da mesma criatura com corpos diferentes (so leitura)
+- Junta trab-tel-evasao: a Evasão so fala uma vez, e nenhum nome de topo se repete nas ferramentas
+- 2190: a Evasão não se anuncia mais a cada nível
 - Música: o instalador conserta as voltas e os finais depois de cada passo
 - Junta trab-tel-musica: finais e voltas das musicas do Icewind Dale abrem no Linux
 - Junta trab-tel-elementos: Proteção contra os Elementos vale so a maior com as Barreiras (2290)
@@ -991,7 +997,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Nove racas do Complete Book of Humanoids na criacao de personagem (componente 2 do univo_aparencia), números do livro, testes e provas
 - Corpos das nove racas novas provados em jogo na copia, nos dois sexos; focinho do kobold, gnoll e bugbear; 0 par repetido nos modelos novos
 - Bloco 12: corpos das racas provados em jogo; seis racas no meio
-- P145: 31 transformacoes ida e volta em 0; P144: lobisomem fêmea a partir do original
+- P145: 31 transformacoes ida e volta em 0; P144: lobisomem femea a partir do original
 - Corpos das racas: montagem, prova em jogo e ligação com a janela; P145: a forma volta por poder ou Dissipar Magia; P138: relatorio dos feitiços
 - P141: régua dos kits (urso, mago desvairado, discípulo do dragão); gerador de corpos por raça e sexo
 - P140: 49 duplas em 0; P119/P134/P143/P144: cabeças próprias por raça e sexo

@@ -1,6 +1,7 @@
 """o componente 2190 (classes do livro): cada poder da lista tem ficha, e o WeiDU de verdade poe tudo no lugar, numa pasta com as tabelas do jogo"""
 import shutil
 import subprocess
+import struct
 import sys
 from pathlib import Path
 
@@ -50,6 +51,30 @@ def test_montagem():
     assert int.from_bytes(dentro[4:8], "little") == 2 and int.from_bytes(dentro[:2], "little") == 326
     alvo = c.so_efeitos(m.spl[dentro[20:28].rstrip(b"\0").decode().lower()][0])
     assert [(x[0] | x[1] << 8, x[4]) for x in alvo][-2:] == [(278, 4), (73, 4)] and sum(x[0] | x[1] << 8 == 321 for x in alvo) == 4
+
+
+@PRECISA
+def test_poder_dado_de_novo_a_cada_nivel_nao_aparece_na_tela():
+    """30/12: a tabela repete o AP_ em todo nivel, e a Evasao de seis classes levava a frase "Ganhou Habilidade Passiva" junto: 42 a 44 vezes por personagem"""
+    m, ruins = c.montar(Leitor(COPIA)), []
+
+    def aparece(n, vistos=frozenset()):
+        if n in vistos or n not in m.spl:
+            return set()
+        efs = c.so_efeitos(m.spl[n][0])
+        return {e[0] | e[1] << 8 for e in efs} & {50, 61, 139, 141, 174, 215, 330} | {o for e in efs if e[0] | e[1] << 8 in (146, 148, 326) for o in aparece(e[20:28].rstrip(b"\0").decode("latin1").lower(), vistos | {n})}
+    repetidos = {(kit, x) for kit, linhas in m.linhas.items() for li in linhas for x in li.values() if x[:3] == "AP_" and list(li.values()).count(x) > 1 and x not in m.dao_uso}
+    assert len(repetidos) > 50
+    ruins = [(kit, x, o) for kit, x in sorted(repetidos) if (o := aparece(x[3:].lower()))]
+    assert not ruins, ruins
+
+
+@PRECISA
+def test_icone_da_acao_livre_so_onde_ela_acaba():
+    m = c.montar(Leitor(COPIA))
+    icones = {s: [(struct.unpack_from("<i", e, 8)[0], e[12], struct.unpack_from("<I", e, 14)[0]) for e in c.so_efeitos(m.spl[s][0]) if e[:2] == b"\x8e\0"] for s in ("uven03", "uvoo02a", "uvbh03a")}
+    assert icones == {"uven03": [(19, 0, pl.HORA)], "uvoo02a": [], "uvbh03a": []}
+    assert all(any(e[:2] == b"\x65\0" for e in c.so_efeitos(m.spl[s][0])) for s in icones)  # 101: a Acao Livre esta la
 
 
 @PRECISA

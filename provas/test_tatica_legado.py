@@ -37,3 +37,37 @@ def test_magos_ficam_entre_o_inimigo_e_quem_bate():
 
 def test_sem_esqueleto_sobrando_nao_ha_bloco():
     assert tl.esqueletos_na_luta("SPPR301", 0) == "" and "SPPR301" in tl.esqueletos_na_luta("SPPR301", 1)
+
+
+def test_a_arma_do_matador_pede_protecao_antes_do_manto():
+    quando = [q for _, q, _ in tl.magias_do_mago({"6": "2", "8": "2", "9": "1"})]
+    assert quando.index("imune") < quando.index("arma") < quando.index("manto")
+
+
+def test_invocar_tem_descanso_e_com_os_magos_atras_o_bicho_nasce_la_na_frente():
+    m = [("SPWI309", "bicho", 2), ("SPWI716", "bicho", 1)]
+    perto, longe = tl.roteiro_mago(m), tl.roteiro_mago(m, atras=(1215, 700))
+    assert perto.count('SetGlobalTimer("UVBICHO"') == 2 and 'ForceSpellRES("SPWI309",Myself)' in perto and "AttackReevaluate" in perto
+    assert 'ForceSpellPointRES("SPWI309",[1215.700])' in longe and 'ForceSpellRES("SPWI716",Myself)' in longe and "Attack" not in longe
+
+
+def test_magos_atras_nao_mudam_o_lugar_de_quem_bate():
+    a, b = tl.LUGARES((1155, 700), (1155, 860)), tl.ATRAS_TODOS((1155, 700), (1155, 860))
+    assert a[:4] == b[:4] and {y for _, y in b[4:]} == {860} and len(set(b)) == 6
+
+
+def test_reencontro_so_depois_de_ter_visto_e_o_clerigo_traz_o_chefe():
+    r = tl.reencontro((1, 2), ("balth",), (3, 4))
+    assert "Continue()" in r and 'GlobalTimerExpired("UVVISTO","LOCALS")' in r and 'ActionOverride("balth",JumpToPoint([3.4]))' in r and "JumpToPoint([1.2])" in r
+
+
+def test_vara_so_em_quem_ainda_se_mexe():
+    r = tl.varas(("SEMAJ", "Tazok"))
+    assert r.count("STATE_HELPLESS") == 2 and 'UseItem("WAND04","Tazok")' in r and "NumCreatureLT" in r
+
+
+def test_cada_um_leva_o_nome_do_papel():
+    g = bytearray(0x28 + 352 * 2)
+    g[0x20:0x28] = (0x28).to_bytes(4, "little") + (2).to_bytes(4, "little")
+    b = tl.batiza(g)
+    assert b[0x28 + 0xC0:].startswith(b"Clerigo\0") and b[0x28 + 352 + 0xC0:].startswith(b"Guerreiro\0") and len(b) == len(g)

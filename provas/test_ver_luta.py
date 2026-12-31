@@ -35,3 +35,8 @@ def test_le_as_criaturas_do_save():
 
 def test_pasta_vazia_nao_passa_por_boa(tmp_path):
     assert v.main([str(tmp_path)]) == 2
+
+
+def test_diz_quem_bateu_em_quem():
+    log = "UVREF DIARIO Mago 1: Sofreu 40 de dano esmagamento de Paladino (20 de dano bonus)\nUVREF DIARIO X: Paladino causou 3 de dano em Belhifet"
+    assert v.autores(log) == {"Paladino": {"Mago 1": 40, "Belhifet": 3}}

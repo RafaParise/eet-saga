@@ -27,7 +27,7 @@ from armas_de_longe import SemLuth
 import provar_poderes_lancados as t
 import tatica_legado as tl
 
-ELMO, CORPO, ESCUDO, LUVAS, NO_ANEL, CINTO, ARMA1, RAPIDO = 0, 1, 2, 3, 4, 7, 9, 18
+ELMO, CORPO, ESCUDO, LUVAS, NO_ANEL, CINTO, BOTAS, ARMA1, RAPIDO = 0, 1, 2, 3, 4, 7, 8, 9, 18
 TETO, MEIO, ATRAS = 300, (1155, 700), (1155, 860)
 DIFICULDADE = ("Game Options/Difficulty Level=5",)  # Insano. Sem a secao ela caia em Program Options, que o jogo nao le: as quatro primeiras lutas (30/12, 18h51) foram no nivel 2 e nao contam
 LEGADO = (*DIFICULDADE, "Game Options/BD_NIGHTMARE_MODE=1")
@@ -64,6 +64,14 @@ MAGO, BASTAO = 1, "STAF01"
 MAGIAS_DO_MAGO = (("SPWI408", "antes", 1), ("SPWI212", "antes", 1), ("SPWI312", "ele", 1), ("SPWI504", "ele", 1), ("SPWI407", "ele", 1), ("SPWI309", "ele", 2), ("SPWI211", "alvo", 2), ("SPWI112", "alvo", 4))
 COM_MAGO = {"sarevok": {ELMO: "", CORPO: "", LUVAS: "BRAC02"}}
 ANIMAR = "SPPR301"
+# So no Legado, e igual para toda arma. O que o Rafael compra e usa (COMPRAS-BLACK-PITS.md): botas de velocidade nos seis e, para os magos, as varas de Invocacao e de Paralisacao
+VESTE_LEGADO = {"sarevok": {BOTAS: "BOOT01"}}
+VARAS = {"sarevok": (("WAND10", 10), ("WAND04", 10))}
+# pocao de Resistir ao Fogo antes da luta: raio solar do Balthazar 28 a 34 em cada um dos seis de uma vez; chamas do Matador 114 e 125; do Belhifet 36 a 62
+SECA = dict.fromkeys(("balthazar", "irenicus", "belhifet-dragonspear"), ("POTN02",))
+PUXA = {"balthazar": ("balth",)}
+# um alvo por vez, como nos videos dele. Os gemeos (30/12) aguentaram 600 s com 607 de dano na Madae e 361 no Isair: os mesmos 968 num so passavam dos 870 que faltavam. Nos outros, o chefe antes de quem ele chama
+ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",)}
 # marcadas para NAO cair do dono, e a conta de alcance da EET ainda as dava (30/12; consertado la no eba3e52, ramo trab-armas-equipe: com ele na main, esta linha nao muda nada)
 NAO_CAI = {"dwblun01", "dwsper01", "ohhphrey"}
 UMA = "arma unica"
@@ -215,7 +223,7 @@ def alcanca_a_pe(bmp, de):
     return vistos
 
 
-def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False):
+def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=()):
     """quem bate. Quem esta sob Protecao contra Armas Magicas espera a vez (30/12: 11 golpes perdidos no Semaj numa luta so)"""
     livre = lambda q: f"  !CheckSpellState({q},PROTECTION_FROM_MAGICAL_WEAPONS)\n" if q[0] == '"' else ""  # noqa: E731
     ataca = "".join(f"""IF
@@ -225,11 +233,11 @@ def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False):
     AttackReevaluate({q},30)
 END
 """ for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
-    antes = tl.espera() + tl.recua(sorted({p for p, _ in POCAO.values()}), cura) if legado else ""
-    return acabou(fim) + antes + bebe_forca(forca) + (bebe_veloz() + bebe(ANTES[1:], cura) if veloz else bebe(cura=cura)) + ataca + volta(*MEIO)
+    antes = tl.reencontro(MEIO) + tl.espera() + tl.recua(sorted({p for p, _ in POCAO.values()}), cura) if legado else ""
+    return acabou(fim) + antes + bebe_forca(forca) + (bebe_veloz() + bebe((*ANTES[1:], *seca), cura) if veloz else bebe((*ANTES, *seca), cura)) + ataca + volta(*MEIO)
 
 
-def roteiro_clerigo(curas, abaixo=50, esqueletos=0):
+def roteiro_clerigo(curas, abaixo=50, esqueletos=0, seca=(), antes=""):
     """cura quem esta abaixo da metade, a maior cura que ainda tiver, uma por rodada. curas = {circulo: quantas}"""
     v = [f"""IF
   GlobalLT("UVCURA{c}","LOCALS",{n})
@@ -243,7 +251,7 @@ THEN
     ForceSpellRES("{CURAS[c]}",Player{p})
 END
 """ for c, n in sorted(curas.items(), reverse=True) if n > 0 for p in range(1, len(GENTE) + 2)]
-    return bebe(ANTES[:1]) + tl.esqueletos_na_luta(ANIMAR, esqueletos) + "".join(v) + volta(*ATRAS)  # clerigo nao pode beber Heroismo
+    return antes + bebe((ANTES[0], *seca)) + tl.esqueletos_na_luta(ANIMAR, esqueletos) + "".join(v) + volta(*ATRAS)  # clerigo nao pode beber Heroismo
 
 
 def roteiro_mago(magias=MAGIAS_DO_MAGO, primeiro=(), cura=50):
@@ -329,6 +337,13 @@ def melhores(linhas, pericia, classes, serve):
     return out
 
 
+def enfurece(itm):
+    """vestida, poe o dono em furia (efeito 3): ele bate em quem estiver mais perto. A de Kiel tirou 210 de vida da propria equipe contra o Belhifet (30/12)"""
+    onde, = struct.unpack_from("<I", itm, 0x6A)
+    i, n = struct.unpack_from("<HH", itm, 0x6E)
+    return any(struct.unpack_from("<H", itm, onde + 0x30 * k)[0] == 3 for k in range(i, i + n))
+
+
 def fere_o_chefe(arma, alvo):
     """a arma comeca pelo golpe de perto, e algum deles passa da defesa dele. A que comeca arremessando fica fora: a de pilha sai da mao na primeira jogada (30/12: dois da equipe forte lutaram com o Sarevok no soco)"""
     return bool(arma["golpes"]) and arma["golpes"][0][0] == 1 and any(modo == 1 and tipos and fere.fere({"enc": arma["enc"], "flags": arma["flags"], "tipos": tipos}, alvo) for modo, tipos in arma["golpes"])
@@ -344,7 +359,7 @@ def mais_forte(linhas, classes, serve):
     return max(soma, key=soma.get)
 
 
-def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo, roteiro_="UVJOGA", mais=None, forca=(), veloz=0):
+def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_escudo, roteiro_="UVJOGA", mais=None, forca=(), veloz=0, varas=()):
     """a ficha pronta: efeito(op, p1, p2) devolve os 264 bytes; prof = numero da pericia da arma"""
     b = bytearray(nua)
     struct.pack_into("<HH", b, 0x24, *[{CLERIGO: vida_clerigo, MAGO: vida_mago}.get(classe, vida)(nivel)] * 2)
@@ -358,7 +373,7 @@ def pessoa(nua, efeito, classe, nivel, arma, prof, momento, tac0, salvas, sem_es
     itens = [(ELMO, "HELM01", 0), (CORPO, "PLAT04", 0), (NO_ANEL, ANEL[momento], 0), (ARMA1, arma["arq"].upper(), 0), (RAPIDO, pocao, quantas), *((RAPIDO + 1 + i, p, 1 + (veloz if i == 0 else 0)) for i, p in enumerate(ANTES))] + ([(ESCUDO, "SHLD05", 0)] if estilo == "escudo" else [])
     itens = [(lugar, (mais or {}).get(lugar, item), n) for lugar, item, n in itens] + [(lugar, item, 0) for lugar, item in (mais or {}).items() if lugar not in (ELMO, CORPO, ESCUDO, NO_ANEL)]
     itens = [x for x in itens if x[1] and not (classe == MAGO and x[1] == "POTN09")]
-    itens += [(RAPIDO + 3 + i, p, 1) for i, p in enumerate(forca)]
+    itens += [(RAPIDO + 3 + i, p, n) for i, (p, n) in enumerate([*((q, 1) for q in forca), *varas])]
     b[0x33] = 1
     struct.pack_into("<II", b, 0x2C4, len(b), len(efs))
     b += b"".join(efs)
@@ -395,13 +410,13 @@ def do_chefe(cre, nome):
     return bytes(b)
 
 
-def fases(E, copias, globais, vence, preparo=(), goles=2, com_mago=False, legado=False):
+def fases(E, copias, globais, vence, preparo=(), goles=2, com_mago=False, legado=False, magos_atras=False):
     x, y = MEIO
     lugares = [ATRAS] + [(x + 40 * (i % 3 - 1), y + 40 * (i // 3)) for i in range(len(GENTE))]
     if com_mago:  # o ultimo, ao lado do clerigo
         lugares[-1] = (ATRAS[0] + 60, ATRAS[1])
     if legado:
-        lugares = tl.LUGARES(MEIO, ATRAS)
+        lugares = (tl.ATRAS_TODOS if magos_atras else tl.LUGARES)(MEIO, ATRAS)
     junta = " ".join(E(f"ActionOverride(Player{i + 1},JumpToPoint([{a}.{b}]))") for i, (a, b) in enumerate(lugares))
     reza = " ".join(E(f'ActionOverride(Player1,ReallyForceSpellRES("{m}",Player1))') for m in preparo) or "uvLog('sem preparo')"
     poe = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"TalkedToGorion": 1, **globais}.items())
@@ -425,7 +440,9 @@ def na_dificuldade(log, legado):
 
 
 def ler(log):
-    """'venceu', 'perdeu' ou None (sem prova). Protagonista morto e fim de jogo, ainda que o chefe caia depois (30/12, Balthazar: ele aos 54 s, o chefe aos 58)"""
+    """'venceu', 'perdeu' ou None (sem prova). Protagonista morto e fim de jogo, ainda que o chefe caia depois (30/12, Balthazar: ele aos 54 s, o chefe aos 58). TEMPO com um minuto ou mais sem dano de ninguem tambem nao e prova: os dois lados nao se achavam"""
+    if re.search(r"UVREF TEMPO", log) and len(re.findall(r"UVREF luta\b", re.split(r"de dano\b", log)[-1])) >= 30:
+        return None
     if re.search(r"UVREF (DERROTA|TEMPO)", log):
         return "perdeu"
     return "venceu" if re.search(r"UVREF VENCEU", log) else None
@@ -461,6 +478,7 @@ def main(argv=None):
     ap.add_argument("--listar", action="store_true")
     ap.add_argument("--normal", action="store_true", help="dificuldade do perfil da prova (2), como ate 30/12; sem isto, Legado de Bhaal, a unica em que o Rafael joga")
     ap.add_argument("--piloto-antigo", action="store_true", help="no Legado, a equipe de cinco que batem (perdeu 12 de 12 em 30/12)")
+    ap.add_argument("--magos-atras", action="store_true", help="no Legado, os magos atras com o clerigo, e so os invocados na frente")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -504,7 +522,7 @@ def main(argv=None):
 
             def serve(x):
                 if x["arq"] not in memo:
-                    memo[x["arq"]] = x["arq"] in alcanca and fere_o_chefe(fere.ler_arma(ler_(x["arq"], "itm")), alvo)
+                    memo[x["arq"]] = x["arq"] in alcanca and not enfurece(ler_(x["arq"], "itm")) and fere_o_chefe(fere.ler_arma(ler_(x["arq"], "itm")), alvo)
                 return memo[x["arq"]]
             linhas = [{**x, "arq": x["arma"]} for x in contas if x["nivel"] == momento]
             pericia = mais_forte(linhas, GENTE_, serve) if w == "forte" else w
@@ -521,29 +539,32 @@ def main(argv=None):
             if novo:  # dois antes da luta, os outros quando faltar gente na frente
                 extra = max(0, preparo.count(ANIMAR) - 2)
                 preparo = [m for m in preparo if m != ANIMAR] + [ANIMAR] * min(2, preparo.count(ANIMAR))
+            seca = SECA.get(c, ()) if novo else ()
+            alvos = (ALVO_LEGADO if novo else PRIMEIRO).get(c, ())
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(PRIMEIRO.get(c, ()), FIM.get(c, ()), FORCA.get(c, ()), VELOZ.get(c, 0), BEBE_COM.get(c, 50), novo))
-                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra))
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), FORCA.get(c, ()), VELOZ.get(c, 0), BEBE_COM.get(c, 50), novo, seca))
+                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(ATRAS, PUXA.get(c, ()), (MEIO[0] + LADO, MEIO[1])) if novo else ""))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
-            veste = EQUIPE.get(c, ({},) * (len(GENTE) + 1))
-            fichas = [ficha(CLERIGO, nc, {"arq": MACA, "duas": False}, ler_(MACA, "itm")[0x31], momento, salva_c, False, f"UVREZA{i}", veste[0])]
+            calca = VESTE_LEGADO.get(c, {}) if novo else {}
+            veste = [{**v, **calca} for v in EQUIPE.get(c, ({},) * (len(GENTE) + 1))]
+            fichas = [ficha(CLERIGO, nc, {"arq": MACA, "duas": False}, ler_(MACA, "itm")[0x31], momento, salva_c, False, f"UVREZA{i}", veste[0], seca)]
             gente = list(zip(GENTE_, nvs, armas, veste[1:]))
             if novo:
                 nm = nivel_de(niveis, MAGO, xp)
                 magias = tl.magias_do_mago(vagas_m[str(nm)])
                 if f"uvmago{i}.bcs" not in postos:
-                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, PRIMEIRO.get(c, ()), bebe(ANTES[:1])))
-                    print(f"   dois magos {nm} na frente: {magias}; esqueletos do clerigo na luta: {extra}", flush=True)
+                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(ATRAS if a.magos_atras else MEIO) + bebe((ANTES[0], *seca)) + (tl.varas(PRIMEIRO.get(c, ())[1:]) if c in VARAS else ""), atras=(MEIO[0] + 60, MEIO[1]) if a.magos_atras else None))
+                    print(f"   dois magos {nm} {"atras" if a.magos_atras else "na frente"}: {magias}; esqueletos do clerigo na luta: {extra}", flush=True)
             elif c in COM_MAGO:
                 nm = nivel_de(niveis, MAGO, xp)
                 if f"uvmago{i}.bcs" not in postos:
                     postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_mago(MAGIAS_DO_MAGO, PRIMEIRO.get(c, ()), BEBE_COM.get(c, 50)))
                     print(f"   mago {nm} no lugar do ultimo: {MAGIAS_DO_MAGO}", flush=True)
                 gente.pop()
-            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, FORCA.get(c, ()), VELOZ.get(c, 0)) for z, n, x, m in gente]
+            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, (*FORCA.get(c, ()), *seca), VELOZ.get(c, 0)) for z, n, x, m in gente]
             for veste_m in ([COM_MAGO["sarevok"]] * 2 if novo else [COM_MAGO[c]] if c in COM_MAGO else []):
-                fichas.append(ficha(MAGO, nm, {"arq": BASTAO, "duas": True}, ler_(BASTAO, "itm")[0x31], momento, salva_m, False, f"UVMAGO{i}", veste_m))
-            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, 4 if novo else 3 if c in FORCA else 2, c in COM_MAGO, novo), a.destino / f"base-{nome}"
+                fichas.append(ficha(MAGO, nm, {"arq": BASTAO, "duas": True}, ler_(BASTAO, "itm")[0x31], momento, salva_m, False, f"UVMAGO{i}", {**veste_m, **calca}, seca if novo else (), 0, VARAS.get(c, ()) if novo else ()))
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, 4 + len(seca) if novo else 3 if c in FORCA else 2, c in COM_MAGO, novo, a.magos_atras), a.destino / f"base-{nome}"
             if a.listar:
                 continue
             cenas[nome] = [(cenas[nome][0][0], DIZ_DIFICULDADE + cenas[nome][0][1]), *cenas[nome][1:]]
@@ -551,7 +572,7 @@ def main(argv=None):
             gam = d.v.gam_de(bases[nome])
             g = bytearray(d.v.montar(marca_legado(gam.read_bytes(), not a.normal), [(reg, f) for f in fichas[1:]]))
             struct.pack_into("<II", g, struct.unpack_from("<I", g, 0x20)[0] + 4, len(g), len(fichas[0]))
-            gam.write_bytes(bytes(g) + fichas[0])
+            gam.write_bytes((tl.batiza(g) if novo else bytes(g)) + fichas[0])
         if a.listar:
             return 0
         a.destino.mkdir(parents=True, exist_ok=True)

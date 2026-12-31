@@ -7,6 +7,8 @@ Equipe, igual para toda arma: clerigo (protagonista, atras), tres que batem com 
   mago    refaz Pele de Pedra e Imagem de Espelho assim que acabam, Protecao contra Armas Magicas com o inimigo perto, invocado quando ha menos de quatro, e por fim dano
   bate    espera quatro segundos os da frente; abaixo de metade da vida com o inimigo colado, corre e bebe; depois volta
   clerigo esqueletos antes e durante, cura quem esta abaixo de 60%
+A 1a rodada (30/12, 23h: nenhuma vitoria em cinco) mostrou, e aqui se consertou: Manto Melhorado gasto com o Matador, cuja arma conta como +5 (a Protecao contra Armas Magicas vem antes); rodada perdida invocando com o limite cheio (descanso de duas rodadas entre invocacoes);
+equipe e chefe sem se ver ate o fim do tempo (reencontro). Magos a frente ou atras (--magos-atras, o jeito do Rafael: so o invocado apanha) e opcao, para medir.
 """
 GENTE = (2, 12, 6, 1, 1)
 BATEM = 3
@@ -21,21 +23,27 @@ PLANO = {
     6: (("SPWI611", "arma"), ("SPWI611", "arma"), ("SPWI613", "ajuda")),
     7: (("SPWI716", "bicho"),),
     8: (("SPWI808", "manto"),),
-    9: (("SPWI907", "manto"),),
+    9: (("SPWI907", "imune"),),
 }
-ORDEM = ("pele", "espelho", "manto", "arma", "abre", "bicho", "ajuda", "dano")
+ORDEM = ("pele", "espelho", "imune", "arma", "manto", "abre", "bicho", "ajuda", "dano")
 FALTA = {  # condicao para gastar
     "pele": ["CheckStat(Myself,0,STONESKINS)"],
     "espelho": ["!StateCheck(Myself,STATE_MIRRORIMAGE)"],
+    "imune": ["Range(NearestEnemyOf(Myself),12)", '!GlobalTimerNotExpired("UVESCUDO","LOCALS")'],
     "manto": ["Range(NearestEnemyOf(Myself),12)", '!GlobalTimerNotExpired("UVESCUDO","LOCALS")'],
     "arma": ["Range(NearestEnemyOf(Myself),12)", '!GlobalTimerNotExpired("UVESCUDO","LOCALS")'],
     "abre": ["See(NearestEnemyOf(Myself))"],
-    "bicho": [f"NumCreatureLT([ALLY],{QUANTOS_BICHOS})"],
+    "bicho": [f"NumCreatureLT([ALLY],{QUANTOS_BICHOS})", '!GlobalTimerNotExpired("UVBICHO","LOCALS")'],
     "dano": ["See(NearestEnemyOf(Myself))"],
 }
 ESCUDO_S = 24  # Protecao contra Armas Magicas e os mantos: quatro rodadas
+BICHO_S = 12  # o motor nao diz que o limite de invocados encheu: "Voce nao pode invocar mais criaturas" gastava uma rodada atras da outra
+NO_PONTO = ("SPWI309", "SPWI501")  # as que miram um lugar; a Espada de Mordenkainen so nasce ao lado de quem lanca
+PAPEIS = ("Clerigo", "Guerreiro", "Patrulheiro", "Paladino", "Mago 1", "Mago 2")
+SEM_VER = 20  # segundos
 # na frente: os magos entre o inimigo (leste) e quem bate
 LUGARES = lambda meio, atras: [atras, (meio[0] - 90, meio[1] - 60), (meio[0] - 90, meio[1]), (meio[0] - 90, meio[1] + 60), (meio[0] + 40, meio[1] - 40), (meio[0] + 40, meio[1] + 40)]  # noqa: E731
+ATRAS_TODOS = lambda meio, atras: [*LUGARES(meio, atras)[:4], (atras[0] - 60, atras[1]), (atras[0] + 60, atras[1])]  # noqa: E731
 
 
 def magias_do_mago(vagas):
@@ -56,8 +64,8 @@ VEZ = '!GlobalTimerNotExpired("UVREZA","LOCALS")'
 GASTA = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
 
 
-def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4)):
-    """uma magia por rodada; o que protege vem antes do que fere. Fica na frente: sem magia a lancar, bate com o cajado"""
+def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None):
+    """uma magia por rodada; o que protege vem antes do que fere. Na frente, sem magia a lancar, bate com o cajado; com atras = (x, y) nao bate, e o invocado nasce naquele ponto antes da luta e junto do inimigo durante ela"""
     v = []
     for m, quando, n in magias:
         conta = [f'GlobalLT("UV{m}","LOCALS",{n})', VEZ]
@@ -66,10 +74,17 @@ def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4)):
             v += [_bloco([*conta, "See(NearestEnemyOf(Myself))", f'Global("UVAJUDA{p}","LOCALS",0)', f"!StateCheck(Player{p},STATE_REALLY_DEAD)"], [*gasta, f'SetGlobal("UVAJUDA{p}","LOCALS",1)', f'ForceSpellRES("{m}",Player{p})']) for p in quem_bate]
         elif quando == "dano":
             v += [_bloco([*conta, f"See({q})"], [*gasta, f'ForceSpellRES("{m}",{q})']) for q in (*(f'"{x}"' for x in primeiro), "NearestEnemyOf(Myself)")]
+        elif quando == "bicho":
+            gasta = [*gasta, f'SetGlobalTimer("UVBICHO","LOCALS",{BICHO_S})']
+            if atras and m in NO_PONTO:
+                v.append(_bloco([*conta, *FALTA[quando], "See(NearestEnemyOf(Myself))"], [*gasta, f'ForceSpellRES("{m}",NearestEnemyOf(Myself))']))
+                v.append(_bloco([*conta, *FALTA[quando], "!See(NearestEnemyOf(Myself))"], [*gasta, f'ForceSpellPointRES("{m}",[{atras[0]}.{atras[1]}])']))
+            else:
+                v.append(_bloco([*conta, *FALTA[quando]], [*gasta, f'ForceSpellRES("{m}",Myself)']))
         else:
             alvo = "NearestEnemyOf(Myself)" if quando == "abre" else "Myself"
-            v.append(_bloco([*conta, *FALTA[quando]], [*gasta, *(['SetGlobalTimer("UVESCUDO","LOCALS",%d)' % ESCUDO_S] if quando in ("arma", "manto") else []), f'ForceSpellRES("{m}",{alvo})']))
-    return bebe + "".join(v) + _bloco(["See(NearestEnemyOf(Myself))"], ["AttackReevaluate(NearestEnemyOf(Myself),30)"])
+            v.append(_bloco([*conta, *FALTA[quando]], [*gasta, *(['SetGlobalTimer("UVESCUDO","LOCALS",%d)' % ESCUDO_S] if quando in ("arma", "manto", "imune") else []), f'ForceSpellRES("{m}",{alvo})']))
+    return bebe + "".join(v) + ("" if atras else _bloco(["See(NearestEnemyOf(Myself))"], ["AttackReevaluate(NearestEnemyOf(Myself),30)"]))
 
 
 def recua(pocoes, cura=50, perto=8):
@@ -88,3 +103,26 @@ def esqueletos_na_luta(magia, quantos):
     """do clerigo, no comeco do roteiro dele"""
     return _bloco([f'GlobalLT("UV{magia}","LOCALS",{quantos})', VEZ, "See(NearestEnemyOf(Myself))", f"NumCreatureLT([ALLY],{QUANTOS_BICHOS})"],
                   [GASTA, f'IncrementGlobal("UV{magia}","LOCALS",1)', f'ForceSpellRES("{magia}",Myself)']) if quantos > 0 else ""
+
+
+def reencontro(meio, puxa=(), para=(0, 0)):
+    """ninguem a vista por SEM_VER segundos depois de ja ter visto: volta ao meio de uma vez, porque andando a muralha segura (Balthazar, 30/12: 550 s sem contato). puxa = nomes internos que o clerigo traz junto"""
+    return (_bloco(["See(NearestEnemyOf(Myself))", '!GlobalTimerNotExpired("UVVISTO","LOCALS")'], [f'SetGlobalTimer("UVVISTO","LOCALS",{SEM_VER})', "Continue()"])
+            + _bloco(["!See(NearestEnemyOf(Myself))", 'GlobalTimerExpired("UVVISTO","LOCALS")'],
+                     [f'SetGlobalTimer("UVVISTO","LOCALS",{SEM_VER})', *(f'ActionOverride("{q}",JumpToPoint([{para[0]}.{para[1]}]))' for q in puxa), f"JumpToPoint([{meio[0]}.{meio[1]}])"]))
+
+
+def varas(alvos, bicho="WAND10", prende="WAND04", vezes=2):
+    """do mago: a de Invocacao quando falta gente na frente, e a de Paralisacao em cada um de alvos que ainda se mexe, ate tantas vezes"""
+    return (_bloco([VEZ, f'HasItem("{bicho}",Myself)', "See(NearestEnemyOf(Myself))", *FALTA["bicho"]], [GASTA, f'SetGlobalTimer("UVBICHO","LOCALS",{BICHO_S})', f'UseItem("{bicho}",NearestEnemyOf(Myself))'])
+            + "".join(_bloco([VEZ, f'HasItem("{prende}",Myself)', f'See("{q}")', f'!StateCheck("{q}",STATE_HELPLESS)', f'GlobalLT("UVVARA{i}","LOCALS",{vezes})'],
+                             [GASTA, f'IncrementGlobal("UVVARA{i}","LOCALS",1)', f'UseItem("{prende}","{q}")']) for i, q in enumerate(alvos)))
+
+
+def batiza(gam, nomes=PAPEIS):
+    """o papel de cada um no lugar do nome: com os seis iguais o diario nao dizia quem fez o que"""
+    b = bytearray(gam)
+    o, n = int.from_bytes(b[0x20:0x24], "little"), int.from_bytes(b[0x24:0x28], "little")
+    for i, x in zip(range(n), nomes):
+        b[o + 352 * i + 0xC0:o + 352 * i + 0xE0] = x.encode().ljust(32, b"\0")
+    return bytes(b)

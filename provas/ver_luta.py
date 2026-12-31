@@ -12,6 +12,7 @@ import zlib
 from pathlib import Path
 
 PASSO = 2
+PAPEIS = ("Clerigo", "Guerreiro", "Patrulheiro", "Paladino", "Mago 1", "Mago 2")  # os da tatica_legado.py
 
 
 def texto(b):
@@ -38,6 +39,21 @@ def diario(log):
         z = levou.setdefault(quem, [0, 0, t, t])
         z[0], z[1], z[3] = z[0] + n, z[1] + 1, t
     return levou, mortes, t
+
+
+def autores(log):
+    """{quem bateu: {quem levou: dano}}"""
+    v = {}
+    for li in log.splitlines():
+        if m := re.search(r"UVREF DIARIO (.+?): Sofreu? (\d+) de dano \S+ de ([^(]+)", li):
+            quem, n, autor = m[1], int(m[2]), m[3].strip()
+        elif m := re.search(r"([^:]+) causou (\d+) de dano em (.+)", li):
+            quem, n, autor = m[3].strip(), int(m[2]), m[1].strip()
+        else:
+            continue
+        z = v.setdefault(autor, {})
+        z[quem] = z.get(quem, 0) + n
+    return v
 
 
 def arquivos(sav):
@@ -77,6 +93,8 @@ def main(argv=None):
         print(f"   {t} s de luta")
         for quem, (n, golpes, a, b) in sorted(levou.items(), key=lambda x: -x[1][0]):
             print(f"   {quem}: {n} de dano em {golpes} golpes, de {a} a {b} s ({n / max(b - a, PASSO):.1f} por segundo)")
+        for autor, v in sorted(autores((p / "jogo.log").read_text(encoding="utf-8", errors="replace")).items(), key=lambda x: -sum(x[1].values())):
+            print(f"   de {autor}: " + ", ".join(f"{n} em {q}" for q, n in sorted(v.items(), key=lambda x: -x[1])) + ("   FOGO AMIGO" if autor in PAPEIS and set(v) & set(PAPEIS) else ""))
         print("   mortes:", "; ".join(f"{q} aos {s} s" for s, q in mortes) or "nenhuma")
         saves = sorted((p / "s1").glob("*/BALDUR.SAV"), key=lambda f: f.stat().st_mtime)
         for nome, b in arquivos(saves[-1].read_bytes()) if saves else ():

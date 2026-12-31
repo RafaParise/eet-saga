@@ -274,3 +274,24 @@ def test_no_legado_a_luta_sem_a_marca_do_jogo_nao_conta(tmp_path, capsys):
         assert "2 de 2" in capsys.readouterr().out and p.TETO == teto
     finally:
         p.TETO = teto
+
+
+def test_arma_que_enfurece_o_dono_fica_fora():
+    b = bytearray(0x72 + 0x30 * 2)
+    struct.pack_into("<IHH", b, 0x6A, 0x72, 0, 2)
+    struct.pack_into("<H", b, 0x72 + 0x30, 3)
+    assert p.enfurece(bytes(b))
+    struct.pack_into("<H", b, 0x72 + 0x30, 5)
+    assert not p.enfurece(bytes(b))
+
+
+def test_tempo_sem_ninguem_se_achar_nao_e_derrota():
+    luta, dano = "UVREF luta\n", "UVREF DIARIO A: Sofreu 5 de dano corte de B\n"
+    assert p.ler(luta * 5 + dano + luta * 30 + "UVREF TEMPO") is None
+    assert p.ler(luta * 40 + dano + luta * 5 + "UVREF TEMPO") == "perdeu"
+
+
+def test_no_legado_todo_chefe_tem_alvo_e_o_piloto_antigo_segue_igual():
+    assert set(p.ALVO_LEGADO) == set(p.CHEFES) and set(p.PRIMEIRO) == {"sarevok"} and p.ALVO_LEGADO["sarevok"] == p.PRIMEIRO["sarevok"]
+    r = p.roteiro(p.ALVO_LEGADO["gemeos"], legado=True)
+    assert r.index('AttackReevaluate("Isair2"') < r.index('AttackReevaluate("Madae2"') < r.index("AttackReevaluate(NearestEnemyOf")

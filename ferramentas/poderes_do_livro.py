@@ -181,7 +181,7 @@ dado("CONJURER", "Transposição", [6], "SPWI402", icone="SPWI402")
 
 # ---- encantador
 dado("ENCHANTER", "Toque que atordoa", [1] * 6, lambda n: [ef(324, n, "NIVEL>n", 0, "*"), ef(45, 0, 0, RODADA, mr=2), ef(142, 0, 55, RODADA, mr=2)], INIMIGO, 1, 1, True, "SPWI113")
-dado("ENCHANTER", "Ação livre", [11], lambda n: [ef("SPPR403", dur=HORA)], ALIADO, icone="SPPR403")
+dado("ENCHANTER", "Ação livre", [11], lambda n: [ef("SPPR403", dur=HORA), ef(142, 0, 19, HORA)], ALIADO, icone="SPPR403")  # 142: a copia sai sem o icone, e este poder acaba: quem o recebe ve no retrato ate quando
 sempre("ENCHANTER", "Mente própria", {14: imune(5, 241)})
 
 # ---- ilusionista
