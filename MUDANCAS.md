@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P384: componente 2690, a biografia de cada um dos seis entregue pelo instalador (o bloco sumira do jogo em 28/12); conferente e prova da equipe criada clicando
 - Liga o 2680 (corpos restantes, P377); teste das perícias não supõe mais lista vazia de bibliotecas
 - Junta trab-tel-corpos: componente 2680, o mesmo desenho nas 168 fichas que faltavam (P377)
 - Junta a main no trab-tel-corpos

@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""provar_biografia_na_tela.py - P384, CLICANDO, numa COPIA: menu > campanha > Criar equipe > os seis do Rafael importados um a um > Jogar > salvar. Cada um fica com a biografia do .bio dele?
+
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_biografia_na_tela.py COPIA DESTINO [--campanhas bg1,bp1,iwd1] [--sem] [--so-comparar]     ~4 min, ate 3 partidas juntas
+--sem = sem a biblioteca (biografia.so): serve para ver se o defeito aparece por este caminho. Saida 0 = todos certos; 1 = alguem com texto errado; 2 = sem prova
+"""
+import argparse
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import biografia  # noqa: E402
+import biografias_do_save as b  # noqa: E402
+import equipe_padrao as q  # noqa: E402
+import foto_jogo as f  # noqa: E402
+from provar_equipe import LUGAR  # noqa: E402
+
+CAMPANHAS = {"bg1": 4, "bp1": 6, "iwd1": 6}  # quantos Escape para passar a abertura
+
+
+def passos(campanha):
+    um = lambda i: (f"clique:IMPORTPARTY/OnCreateDeleteButtonClick#{i} espera:2 clique:CHARGEN/IMPORT_BUTTON espera:1.5 clique:640,435 espera:2 equipe:{i} {f.APARENCIA} "  # noqa: E731
+                    f"clique:CHARGEN_NAME/DONE_BUTTON espera:1.5 clique:CHARGEN/chargenAcceptOrExport espera:2.5")
+    vai = "" if campanha == "bg1" else f.campanha(campanha)
+    return (f"{f.MENU} {vai} clique:390,315 espera:4 clique:390,315 espera:5 clique:CHARGEN/CREATE_PARTY_BUTTON espera:2 {' '.join(map(um, range(1, 7)))} foto:equipe "
+            f"clique:IMPORTPARTY/PLAY_IMPORT_BUTTON espera:3 foto:jogar clique:CHARGEN_DIFFICULTY/VENTURE_FORTH {'espera:5 tecla:Escape ' * CAMPANHAS[campanha]} espera:8 foto:jogo "
+            "tecla:q espera:4 foto:salvo saves:save,1").split()
+
+
+def certos(copia):
+    """{nome: biografia}, dos seis .chr com .bio ao lado"""
+    out = {}
+    for x in (copia / "characters").iterdir():
+        if x.suffix.lower() == ".chr" and x.stem in LUGAR:
+            out[x.read_bytes()[8:0x28].split(b"\0")[0].decode("utf-8")] = q.texto_bio(x.with_suffix(".bio").read_bytes()).decode()
+    return out
+
+
+def limpo(t):
+    return " ".join((t or "").split())
+
+
+def julgar(certo, gente, tlk):
+    """[erro]; gente = [(nome, numero, texto ou None)] do save"""
+    tem = {n: limpo(tlk(r) if t is None else t) for n, r, t in gente}
+    dono = {limpo(t): n for n, t in certo.items()}
+    return [f"{n}: " + ("NAO ESTA NA EQUIPE" if n not in tem else f"tem a de {dono[tem[n]]}" if tem[n] in dono else f"tem {tem[n][:60]!r}") for n, t in certo.items() if tem.get(n) != limpo(t)]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("copia", type=Path)
+    ap.add_argument("destino", type=Path)
+    ap.add_argument("--campanhas", default=",".join(CAMPANHAS))
+    ap.add_argument("--sem", action="store_true")
+    ap.add_argument("--so-comparar", action="store_true")
+    a = ap.parse_args(argv)
+    quais = a.campanhas.split(",")
+    if set(quais) - set(CAMPANHAS):
+        ap.error("campanhas: " + " ".join(CAMPANHAS))
+    if not a.so_comparar:
+        env = {k: v for k, v in os.environ.items() if k != "UVABRIU_SO"} | ({} if a.sem else {"UVABRIU_SO": f"{os.environ.get('UVABRIU_SO', '')} {biografia.compilar()}".strip()})
+        with ThreadPoolExecutor(3) as fila:
+            list(fila.map(lambda k: subprocess.run([sys.executable, f.__file__, str(a.copia), str(a.destino / k), *passos(k)], env=env, stdout=subprocess.DEVNULL, timeout=560), quais))
+    falas = q.ler_tlk(a.copia / "lang/pt_BR/dialog.tlk")[1]
+    tlk = lambda r: falas[r][1].decode("utf-8", "replace") if 0 <= r < len(falas) else ""  # noqa: E731
+    certo, fim = certos(a.copia), 0
+    for k in quais:
+        saves = [x.parent for x in (a.destino / k / "save").rglob("*") if x.name.lower() == "baldur.gam"]
+        if not saves:
+            print(f"{k}: SEM PROVA, nao salvou (veja {a.destino / k})")
+            fim = 2
+            continue
+        ruins = julgar(certo, b.ler(max(saves, key=lambda x: x.stat().st_mtime)), tlk)
+        print(f"{k}: {'certo, os seis com a sua' if not ruins else 'ERRADO'}", *ruins, sep="\n   ")
+        fim = fim or int(bool(ruins))
+    return fim
+
+
+if __name__ == "__main__":
+    sys.exit(main())

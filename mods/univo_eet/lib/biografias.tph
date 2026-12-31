@@ -1,0 +1,23 @@
+// biografias.tph - P384, componente 2690 (31/12/2026): cada um dos seis do Rafael recebe a biografia dele ao entrar na equipe.
+// O equipe_padrao.py punha este bloco nos roteiros do mundo por FORA do WeiDU; a primeira montagem que desfez um componente que mexe neles o levou junto (28/12), e as seis nasciam sem texto.
+// O texto vem do characters/NOME.bio do jogo na hora de instalar. Ficha ausente: o bloco dela nunca vale. Rodar duas vezes repete o bloco, que nao acha mais ninguem para entregar. Confere: biografias_no_jogo.py COPIA; em partida: provar_biografia_na_tela.py
+OUTER_SET uv_n = 0
+ACTION_FOR_EACH uv_ficha IN OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER BEGIN
+  OUTER_SET uv_n = uv_n + 1
+  OUTER_SET EVAL ~uv_bio_%uv_n%~ = 0 - 1
+  ACTION_IF FILE_EXISTS ~characters/%uv_ficha%.bio~ BEGIN
+    COPY - ~characters/%uv_ficha%.bio~ ~characters~
+      PATCH_IF SOURCE_SIZE > 0 BEGIN
+        REPLACE_TEXTUALLY ~%WNL%~ ~%LNL%~
+        READ_BYTE 0 uv_c
+        WHILE uv_c = 32 OR uv_c = 10 OR uv_c = 9 BEGIN DELETE_BYTES 0 1 READ_BYTE 0 uv_c END
+        READ_ASCII 0 uv_texto (BUFFER_LENGTH)
+        SET EVAL ~uv_bio_%uv_n%~ = RESOLVE_STR_REF (~%uv_texto%~)
+      END
+  END
+END
+ACTION_FOR_EACH uv_mundo IN baldur baldur25 bdbaldur BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mundo%.bcs~ BEGIN
+    EXTEND_TOP ~%uv_mundo%.bcs~ ~univo_eet/lib/biografias.baf~ EVALUATE_BUFFER
+  END
+END

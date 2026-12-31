@@ -2,7 +2,7 @@
 """biografias_do_save.py SAVE... - P384: a biografia de cada um da equipe, lida do save (so le).
 
 A ficha guarda um numero (fala 74: 0xA4 + 4*74). De 0xF00000 para cima o texto e do usuario e mora no default.toh, dentro do BALDUR.SAV; abaixo, no dialog.tlk.
-SAVE = a pasta do save, ou uma pasta com varios. Saida 0 = cada um com texto proprio; 1 = numero sem texto, texto vazio ou o mesmo texto do usuario (ou uma versao dele) em duas pessoas.
+SAVE = a pasta do save, ou uma pasta com varios. Saida 0 = cada um com texto proprio; 1 = numero sem texto, texto vazio ou o mesmo texto do usuario (ou uma versao dele) em duas pessoas; 2 = nenhum save na pasta.
 default.toh das Enhanced Editions: 'TLK ', versao 2, soma, quantos, 0x14; pares (numero, onde comeca); os textos em UTF-8, com zero no fim.
 """
 import argparse
@@ -83,16 +83,17 @@ def erros(gente):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("saves", nargs="+", type=Path)
-    ruins = 0
+    ruins = lidos = 0
     for raiz in ap.parse_args(argv).saves:
         for g in sorted(p for p in raiz.rglob("*") if p.name.lower() == "baldur.gam"):
             gente = ler(g.parent)
+            lidos += 1
             e = erros(gente)
             ruins += bool(e)
             print(f"{'ERRO ' if e else 'certo'} {g.parent.parent.name}/{g.parent.name}: " + "; ".join(f"{n or '-'}={r if t is None else repr(' '.join(t.split())[:28])}" for n, r, t in gente))
             print(*(f"      {x}" for x in e), sep="\n", end="\n" if e else "")
-    print(f"{ruins} save(s) com biografia errada")
-    return int(bool(ruins))
+    print(f"{ruins} de {lidos} save(s) com biografia errada" if lidos else "nenhum save aqui: nada foi conferido")
+    return int(bool(ruins)) if lidos else 2
 
 
 if __name__ == "__main__":

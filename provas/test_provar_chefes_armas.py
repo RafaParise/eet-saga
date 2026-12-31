@@ -353,3 +353,24 @@ def test_o_protagonista_nasce_a_mais_de_20_passos_do_balthazar():
 
 def test_duas_pocoes_de_fogo_contra_o_sopro_do_irenicus():
     assert p.SECA["irenicus"] == ("POTN02", "POTN02")
+
+
+def test_a_resistencia_do_chefe_entra_na_conta_da_arma():
+    clava, machado, morningstar = ({"golpes": [(1, z)]} for z in ({"esm"}, {"corte", "fogo"}, {"perf", "esm"}))
+    isair, madae = {"esm": 50, "perf": 25, "corte": 0, "fogo": 50}, {"esm": 0, "perf": 50, "corte": 50}
+    assert [p.passa(x, isair) for x in (clava, machado, morningstar)] == [0.5, 1, 0.75]
+    assert [p.passa(x, madae) for x in (clava, machado, morningstar)] == [1, 0.5, 1]
+    assert p.passa(clava, {}) == 1 and p.passa({"golpes": []}, isair) == 1
+    x = {"tac0": 0, "ataques": 2, "golpe": 20, "fixo": 0}
+    inteiro, metade = p.contra_ca([x], -10)[0]["rodada"], p.contra_ca([x], -10, parte=lambda _: 0.5)[0]["rodada"]
+    assert metade == inteiro / 2
+
+
+def test_a_equipe_vai_no_gemeo_que_cai_antes():
+    assert p.mais_rapido([40, 23]) == 1 and p.mais_rapido([23, 23]) == 0 and p.mais_rapido([None, 90]) == 1 and p.mais_rapido([None]) == 0
+
+
+def test_contra_quem_bate_com_o_corpo_a_espada_vem_antes_de_todo_bicho():
+    assert p.SO_ESPADA <= set(p.CHEFES) and p.REVELA["balthazar"] >= 2
+    bichos = [m for m, q, _ in p.tl.magias_do_mago({"3": 2, "5": 2, "7": 3}) if q == "bicho"]
+    assert bichos[0] == "SPWI716"

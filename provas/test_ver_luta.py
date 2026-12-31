@@ -66,3 +66,9 @@ def test_ca_medida_pelas_jogadas():
 def v_ca(log):
     import ver_luta
     return ver_luta.ca_medida(log, {"Guerreiro": 11})
+
+
+def test_diz_quanto_a_resistencia_barrou_por_tipo():
+    log = "UVREF DIARIO Isair: Sofre 16 de dano esmagamento de Monge (15 de dano resistido)\nUVREF DIARIO Isair: Sofre 14 de dano esmagamento de Monge (13 de dano resistido)\n" \
+          "UVREF DIARIO Isair: Sofreu 40 de dano frio de Monge (20 de dano bônus)\nUVREF DIARIO Isair: Guerreiro 2 causou 29 de dano em Isair"
+    assert v.barrado(log) == {("Monge", "Isair", "esmagamento"): [30, 28, 2]}

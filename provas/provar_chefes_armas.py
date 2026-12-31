@@ -75,7 +75,7 @@ VARAS = {"sarevok": (("WAND10", 10), ("WAND04", 10))}
 # A Crom Faeyr da Forca 25 a quem a leva, e foi ela que matou o Isair (663 dos 888 de dano, 30/12); os outros, com 18/75, erram por pouco a CA -12 do Belhifet. Sem isto a prova mede a Forca, nao a arma: as mesmas pocoes do Sarevok em todo chefe
 FORCA_LEGADO, VELOZ_LEGADO = ("POTN04", "POTN05"), 2
 FORCA_ACERTO = 3  # Forca 21 da +4 no acerto, 18 da +1 (diario de 31/12: "STR 4" com a pocao, "STR 1" sem)
-REVELA = {"belhifet-dragonspear": 2}  # vagas do circulo 5 do clerigo guardadas para a Visao da Verdade: so ele some (medido em 31/12 nos seis chefes)
+REVELA = {"belhifet-dragonspear": 2, "balthazar": 3}  # vagas do circulo 5 do clerigo guardadas para a Visao da Verdade: eles somem no meio da luta (Balthazar: Postura da Sombra, 20 s longe e volta no clerigo)
 SANTUARIO = 3  # do circulo 1 do clerigo, antes do Remover o Medo: ele e o protagonista, e a morte dele acaba a partida
 CORAGEM = 2  # Remover o Medo durante a luta: sai das curas do circulo 1
 # pocao de Resistir ao Fogo antes da luta: raio solar do Balthazar 28 a 34 em cada um dos seis de uma vez; chamas do Matador 114 e 125; do Belhifet 36 a 62
@@ -84,6 +84,7 @@ SECA["irenicus"] = ("POTN02", "POTN02")  # 31/12: uma da 50%, e somam (efeito 30
 PUXA = {"balthazar": ("balth",)}
 FOGE = {"balthazar": ("balth",)}  # quem ataca o protagonista por estar perto dele: fica a mais de 20 passos, e so cura quem se afastou do chefe
 # Medido e descartado (31/12): a equipe a 600 pontos por 36 s, com quatro esqueletos de isca. O Irenicus guarda o Parar o Tempo para a equipe: 0 em 2, e ninguem chegou a bater nele
+SO_ESPADA = {"balthazar", "irenicus"}  # batem com o corpo, e a Espada de Mordenkainen e imune a isso (diario de 31/12: 18 s cercado por elas sem ferir ninguem). O clerigo nao anima esqueleto, que tomava as vagas de invocado e atrasava as espadas para os 12 a 38 s
 MAGO_INIMIGO = {"irenicus"}  # os magos levam Brecha
 # um alvo por vez, como nos videos dele. Os gemeos (30/12) aguentaram 600 s com 607 de dano na Madae e 361 no Isair: os mesmos 968 num so passavam dos 870 que faltavam. Nos outros, o chefe antes de quem ele chama
 ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",)}
@@ -373,15 +374,23 @@ def fere_o_chefe(arma, alvo):
     return bool(arma["golpes"]) and arma["golpes"][0][0] == 1 and any(modo == 1 and tipos and fere.fere({"enc": arma["enc"], "flags": arma["flags"], "tipos": tipos}, alvo) for modo, tipos in arma["golpes"])
 
 
-def contra_ca(linhas, ca, nivel=0, forca=0):
+def passa(arma, res):
+    """a parte do golpe de perto que a resistencia do chefe deixa passar (0 a 1). Arma de dois tipos usa o que ele aguenta menos; fraqueza conta a mais. O elemento da arma vai junto, sem conta propria.
+    31/12: o Isair barra 50% do esmagamento e nada do corte, a Madae o contrario, e a clava parecia fraca por bater no gemeo errado"""
+    tipos = [t for modo, ts in arma["golpes"] if modo == 1 for t in ts if t in ("corte", "esm", "perf")]
+    return max(0, 100 - min((res.get(t, 0) for t in tipos), default=0)) / 100
+
+
+def contra_ca(linhas, ca, nivel=0, forca=0, parte=lambda x: 1):
     """as mesmas armas com a chance e o dano por rodada refeitos contra esta CA. A conta de armas_de_mao.py usa a CA mediana dos inimigos comuns, onde quase tudo acerta: contra a do chefe o encanto pesa mais que o dado.
-    nivel = quanto o TAC0 da pessoa e melhor que o da conta (que no BG1 e a de nivel 1); forca = o que a pocao de gigante soma no acerto, menos na arma que ja da a Forca dela"""
+    nivel = quanto o TAC0 da pessoa e melhor que o da conta (que no BG1 e a de nivel 1); forca = o que a pocao de gigante soma no acerto, menos na arma que ja da a Forca dela;
+    parte(linha) = quanto do golpe a resistencia deixa passar"""
     if ca is None:
         return linhas
     out = []
     for x in linhas:
         c = chance(x["tac0"] - nivel - (0 if x.get("forca") else forca), ca)
-        out.append({**x, "chance": c, "rodada": round(x["ataques"] * c * x["golpe"] + x["fixo"] * (1 - (1 - c) ** x["ataques"]), 1)})
+        out.append({**x, "chance": c, "rodada": round(x["ataques"] * c * x["golpe"] * parte(x) + x["fixo"] * (1 - (1 - c) ** x["ataques"]), 1)})
     return out
 
 
@@ -408,6 +417,11 @@ def rodadas(vida, parte, armas):
     """quantas rodadas os que batem levam para tirar esta parte (%) da vida que o chefe tem no Legado (x 3 + 80), batendo sem parar. Passou das 100 do teto da prova = a arma nao decide esta luta, forte ou fraca"""
     soma = sum(x["rodada"] for x in armas)
     return round((vida * 3 + 80) * parte / 100 / soma) if soma else None
+
+
+def mais_rapido(quantas):
+    """o lugar do alvo que cai em menos rodadas; empate fica com o primeiro, e quem a arma nao fere (None) perde"""
+    return min(range(len(quantas)), key=lambda j: (quantas[j] is None, quantas[j] or 0, j))
 
 
 def mais_forte(linhas, classes, serve):
@@ -596,28 +610,43 @@ def main(argv=None):
             jogo, momento, xp, quem, globais, vence = CHEFES[c]
             meio, atras = palco(c if novo else "")
             alcanca = set().union(*(alc[j]["itm"] for j in fere.CAMINHO[jogo])) - NAO_CAI
-            alvo = next(iter(fere.inimigos(l, [quem[0]], {}).values()), {"imune": (), "res": {}})  # o Matador nao da experiencia: a conta o pula
-            if c == "sarevok":
-                alvo = {"imune": alvo["imune"], "res": {}}  # a resistencia cai quando os quatro morrem
-            memo = {}
-
-            def serve(x):
-                if x["arq"] not in memo:
-                    memo[x["arq"]] = x["arq"] in alcanca and not enfurece(ler_(x["arq"], "itm")) and fere_o_chefe(fere.ler_arma(ler_(x["arq"], "itm")), alvo)
-                return memo[x["arq"]]
             nvs = [nivel_de(niveis, z, xp) for z in GENTE_]
-            linhas = contra_ca([{**x, "arq": x["arma"]} for x in contas if x["nivel"] == momento], CA_LEGADO[c] if novo else None, int(tac0["FIGHTER"][str(momento)]) - int(tac0["FIGHTER"][str(min(nvs))]), FORCA_ACERTO)
-            pericia = mais_forte(linhas, GENTE_, serve) if w == "forte" else w
-            armas = melhores(linhas, pericia, GENTE_, serve)
+
+            def contra(q):
+                """(rodadas para derrubar q, a defesa dele, a pericia, as armas)"""
+                alvo = next(iter(fere.inimigos(l, [q], {}).values()), {"imune": (), "res": {}})  # o Matador nao da experiencia: a conta o pula
+                if c == "sarevok":
+                    alvo = {"imune": alvo["imune"], "res": {}}  # a resistencia cai quando os quatro morrem
+                memo, corta = {}, {}
+
+                def serve(x):
+                    if x["arq"] not in memo:
+                        memo[x["arq"]] = x["arq"] in alcanca and not enfurece(ler_(x["arq"], "itm")) and fere_o_chefe(fere.ler_arma(ler_(x["arq"], "itm")), alvo)
+                    return memo[x["arq"]]
+
+                def parte(x):
+                    if x["arq"] not in corta:
+                        corta[x["arq"]] = passa(fere.ler_arma(ler_(x["arq"], "itm")), alvo["res"])
+                    return corta[x["arq"]]
+                linhas = contra_ca([{**x, "arq": x["arma"]} for x in contas if x["nivel"] == momento], CA_LEGADO[c] if novo else None, int(tac0["FIGHTER"][str(momento)]) - int(tac0["FIGHTER"][str(min(nvs))]), FORCA_ACERTO, parte)
+                pericia = mais_forte(linhas, GENTE_, serve) if w == "forte" else w
+                armas = melhores(linhas, pericia, GENTE_, serve)
+                return (rodadas(struct.unpack_from("<H", ler_(q, "cre"), 0x24)[0], 75 if c in FIM else 100, armas) if all(armas) else None), alvo, pericia, armas
+            contas_q = [contra(q) for q in (quem if novo and c in FIM else quem[:1])]
+            qual = mais_rapido([z[0] for z in contas_q])
+            n, alvo, pericia, armas = contas_q[qual]
+            alvos = (ALVO_LEGADO if novo else PRIMEIRO).get(c, ())
+            alvos = (*alvos[qual:qual + 1], *alvos[:qual], *alvos[qual + 1:])
             if k == 0:
-                print(f"{c}, {w}{' (' + pericia + ')' if w == 'forte' else ''}:", "; ".join(f"{NOME[z]} {n} {x['nome'] if x else 'SEM ARMA'} +{x['enc'] if x else 0}{f" ({x['chance']:.0%}, {x['rodada']:g} por rodada)" if x else ''}" for z, n, x in zip(GENTE_, nvs, armas)), flush=True)
+                print(f"{c}, {w}{' (' + pericia + ')' if w == 'forte' else ''}:", "; ".join(f"{NOME[z]} {m} {x['nome'] if x else 'SEM ARMA'} +{x['enc'] if x else 0}{f" ({x['chance']:.0%}, {x['rodada']:g} por rodada)" if x else ''}" for z, m, x in zip(GENTE_, nvs, armas)), flush=True)
             if not all(armas):
                 continue
             if novo and k == 0:
-                n = rodadas(struct.unpack_from("<H", ler_(quem[0], "cre"), 0x24)[0], 75 if c in FIM else 100, armas)
+                if len(contas_q) > 1:
+                    print(f"   alvo: {alvos[0]} ({', '.join(f'{q} em {z[0]} rodadas' for q, z in zip(quem, contas_q))})", flush=True)
                 print(f"   batendo sem parar, {n} rodadas para derrubar{': A ARMA NAO DECIDE esta luta, passa do tempo da prova' if n is None or n * 6 > TETO else ''}", flush=True)
             nome = pasta(c, w, k)
-            i, nc = list(CHEFES).index(c), nivel_de(niveis, CLERIGO, xp)
+            i, nc = f"{list(CHEFES).index(c)}{'b' * qual}", nivel_de(niveis, CLERIGO, xp)  # outro alvo = outro roteiro
             curas, preparo = com_esqueletos(curas_de(vagas_c, nc), preparo_de(vagas_c, nc), 9 if novo else ESQUELETOS.get(c, 0))
             extra = 0
             santo = min(SANTUARIO, curas[1]) if novo and not a.sem_santuario and c not in FOGE else 0  # quem foge e de chefe que ve o invisivel
@@ -629,9 +658,10 @@ def main(argv=None):
             if novo:  # dois antes da luta, os outros quando faltar gente na frente
                 extra = max(0, preparo.count(ANIMAR) - 2)
                 preparo = [m for m in preparo if m != ANIMAR] + [ANIMAR] * min(2, preparo.count(ANIMAR))
+                if c in SO_ESPADA:
+                    extra, preparo = 0, [m for m in preparo if m != ANIMAR]
             seca = SECA.get(c, ()) if novo else ()
             foge = FOGE.get(c, ()) if novo else ()
-            alvos = (ALVO_LEGADO if novo else PRIMEIRO).get(c, ())
             if f"uvbate{i}.bcs" not in postos:
                 postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia))
                 postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.some(santo) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras, foge))
@@ -663,7 +693,7 @@ def main(argv=None):
                 fichas[2], goles = trocada[c]
             for veste_m in ([COM_MAGO["sarevok"]] * 2 if novo else [COM_MAGO[c]] if c in COM_MAGO else []):
                 fichas.append(ficha(MAGO, nm, {"arq": BASTAO, "duas": True}, ler_(BASTAO, "itm")[0x31], momento, salva_m, False, f"UVMAGO{i}", {**veste_m, **calca}, seca if novo else (), 0, VARAS.get(c, ()) if novo else ()))
-            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, goles, c in COM_MAGO, novo, a.magos_atras, c if novo else ""), a.destino / f"base-{nome}"
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{list(CHEFES).index(c)}{j}" for j in range(len(quem))], globais, vence, preparo, goles, c in COM_MAGO, novo, a.magos_atras, c if novo else ""), a.destino / f"base-{nome}"
             if a.listar:
                 continue
             cenas[nome] = [(cenas[nome][0][0], DIZ_DIFICULDADE + cenas[nome][0][1]), *cenas[nome][1:]]

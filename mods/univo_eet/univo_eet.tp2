@@ -1900,6 +1900,14 @@ REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/bandos_equilibrados~ @3
 INCLUDE ~univo_eet/lib/bandos_equilibrados.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P384 (31/12): a biografia de cada um dos seis, entregue pelo roteiro do mundo. Antes era posta por fora do WeiDU e sumiu na montagem de 28/12. Logo antes do 1690. Confere: biografias_no_jogo.py JOGO sai 0
+BEGIN @1662 DESIGNATED 2690 LABEL ~univo_eet-biografias~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~characters/OBBLADE.bio~ @3
+
+INCLUDE ~univo_eet/lib/biografias.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

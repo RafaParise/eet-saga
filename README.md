@@ -525,6 +525,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2650: A mesma criatura com o mesmo desenho em todos os jogos, o do Baldur's Gate, no passo de sempre
 - Componente 2670: Itens inventados por autor de mod com o número que tem fonte, e o texto igual ao que fazem
 - Componente 2680: A mesma criatura com o mesmo desenho também dentro do Baldur's Gate e nos casos que faltavam do Icewind Dale, no passo de sempre
+- Componente 2690: A biografia de cada personagem da equipe pronta, entregue ao começar a partida
 
 # Por dentro do projeto
 
@@ -539,9 +540,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 388 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 219 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 220 componentes, um a um |
 
-Em números: 852 programas em Python e 3538 testes automáticos.
+Em números: 854 programas em Python e 3548 testes automáticos.
 
 ## Como o trabalho é conferido
 

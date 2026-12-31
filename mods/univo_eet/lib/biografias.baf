@@ -1,0 +1,325 @@
+// 2690 (P384): o motor nao le a biografia das seis fichas prontas; quem a entrega e o roteiro do mundo, uma vez, quando a pessoa entra na equipe. UVBIO = 1 a 6, na ficha. Gerado: seis pessoas por seis lugares
+IF
+  TriggerOverride(Player1,Global("UVBIO","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player1,%uv_bio_1%,74)
+    ActionOverride(Player1,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVBIO","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player2,%uv_bio_1%,74)
+    ActionOverride(Player2,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVBIO","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player3,%uv_bio_1%,74)
+    ActionOverride(Player3,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVBIO","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player4,%uv_bio_1%,74)
+    ActionOverride(Player4,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVBIO","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player5,%uv_bio_1%,74)
+    ActionOverride(Player5,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVBIO","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player6,%uv_bio_1%,74)
+    ActionOverride(Player6,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVBIO","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player1,%uv_bio_2%,74)
+    ActionOverride(Player1,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVBIO","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player2,%uv_bio_2%,74)
+    ActionOverride(Player2,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVBIO","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player3,%uv_bio_2%,74)
+    ActionOverride(Player3,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVBIO","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player4,%uv_bio_2%,74)
+    ActionOverride(Player4,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVBIO","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player5,%uv_bio_2%,74)
+    ActionOverride(Player5,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVBIO","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player6,%uv_bio_2%,74)
+    ActionOverride(Player6,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVBIO","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player1,%uv_bio_3%,74)
+    ActionOverride(Player1,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVBIO","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player2,%uv_bio_3%,74)
+    ActionOverride(Player2,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVBIO","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player3,%uv_bio_3%,74)
+    ActionOverride(Player3,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVBIO","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player4,%uv_bio_3%,74)
+    ActionOverride(Player4,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVBIO","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player5,%uv_bio_3%,74)
+    ActionOverride(Player5,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVBIO","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player6,%uv_bio_3%,74)
+    ActionOverride(Player6,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVBIO","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player1,%uv_bio_4%,74)
+    ActionOverride(Player1,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVBIO","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player2,%uv_bio_4%,74)
+    ActionOverride(Player2,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVBIO","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player3,%uv_bio_4%,74)
+    ActionOverride(Player3,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVBIO","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player4,%uv_bio_4%,74)
+    ActionOverride(Player4,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVBIO","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player5,%uv_bio_4%,74)
+    ActionOverride(Player5,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVBIO","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player6,%uv_bio_4%,74)
+    ActionOverride(Player6,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVBIO","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player1,%uv_bio_5%,74)
+    ActionOverride(Player1,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVBIO","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player2,%uv_bio_5%,74)
+    ActionOverride(Player2,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVBIO","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player3,%uv_bio_5%,74)
+    ActionOverride(Player3,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVBIO","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player4,%uv_bio_5%,74)
+    ActionOverride(Player4,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVBIO","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player5,%uv_bio_5%,74)
+    ActionOverride(Player5,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVBIO","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player6,%uv_bio_5%,74)
+    ActionOverride(Player6,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player1,Global("UVBIO","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player1,%uv_bio_6%,74)
+    ActionOverride(Player1,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player2,Global("UVBIO","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player2,%uv_bio_6%,74)
+    ActionOverride(Player2,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player3,Global("UVBIO","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player3,%uv_bio_6%,74)
+    ActionOverride(Player3,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player4,Global("UVBIO","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player4,%uv_bio_6%,74)
+    ActionOverride(Player4,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player5,Global("UVBIO","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player5,%uv_bio_6%,74)
+    ActionOverride(Player5,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+
+IF
+  TriggerOverride(Player6,Global("UVBIO","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetPlayerSound(Player6,%uv_bio_6%,74)
+    ActionOverride(Player6,SetGlobal("UVBIO","LOCALS",0))
+    Continue()
+END
+

@@ -64,3 +64,7 @@ def test_numero_novo_fica_na_faixa_do_usuario():
     t = p.biografia.FONTE.read_text()
     ini, faixa = (int(x, 16) for x in re.search(r"n = (0x\w+?)u \+ n % (0x\w+?)u;", t).groups())
     assert ini > b.DO_USUARIO + 0x3B0 and ini + faixa <= 0x1000000  # acima das falas internas do motor e abaixo das marcas dos 8 bits de cima
+
+
+def test_pasta_sem_save_nao_aprova(tmp_path, capsys):
+    assert b.main([str(tmp_path)]) == 2 and "nada foi conferido" in capsys.readouterr().out

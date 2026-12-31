@@ -47,9 +47,9 @@ def main(argv=None):
     base = r.equipe_padrao()
     nomes = [n for n, *_ in b.ler(base)]
     if not a.so_comparar:
-        os.environ.pop("UVABRIU_SO", None)
+        outras = os.environ.pop("UVABRIU_SO", "")  # as que o provar_final.sh pede
         if not a.sem:
-            os.environ["UVABRIU_SO"] = str(biografia.compilar())
+            os.environ["UVABRIU_SO"] = f"{outras} {biografia.compilar()}".strip()
         os.environ["UVBIO_LOG"] = str(a.destino.resolve() / "trocas.txt")
         a.destino.mkdir(parents=True, exist_ok=True)
         (a.destino / "trocas.txt").unlink(missing_ok=True)

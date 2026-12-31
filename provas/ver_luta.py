@@ -57,6 +57,16 @@ def autores(log):
     return v
 
 
+def barrado(log):
+    """{(quem bateu, quem levou, tipo do dano): [entrou, barrado, golpes]} dos golpes que a resistencia cortou: 31/12, o Isair barra metade do esmagamento, e a classe de punho ou de clava parecia fraca"""
+    v = {}
+    for li in log.splitlines():
+        if m := re.search(r"UVREF DIARIO (.+?): Sofreu? (\d+) de dano (\S+) de ([^(]+?) \((\d+) de dano resistido\)", li):
+            z = v.setdefault((m[4], m[1], m[3]), [0, 0, 0])
+            z[0], z[1], z[2] = z[0] + int(m[2]), z[1] + int(m[5]), z[2] + 1
+    return v
+
+
 def jogadas(log):
     """{quem bate: [jogadas de ataque, segundo da primeira, segundo da ultima]} dos tres que batem: 7 jogadas em 82 s era fila em volta do chefe, e nao arma fraca (30/12)"""
     v, t = {q: [0, None, None] for q in PAPEIS[1:4]}, 0
@@ -157,6 +167,9 @@ def main(argv=None):
             print(f"   {quem}: {n} de dano em {golpes} golpes, de {a} a {b} s ({n / max(b - a, PASSO):.1f} por segundo)")
         for autor, v in sorted(autores((p / "jogo.log").read_text(encoding="utf-8", errors="replace")).items(), key=lambda x: -sum(x[1].values())):
             print(f"   de {autor}: " + ", ".join(f"{n} em {q}" for q, n in sorted(v.items(), key=lambda x: -x[1])) + ("   FOGO AMIGO" if autor in PAPEIS and set(v) & set(PAPEIS) else ""))
+        for (autor, quem, tipo), (n, fora, golpes) in sorted(barrado((p / "jogo.log").read_text(encoding="utf-8", errors="replace")).items(), key=lambda x: -x[1][1]):
+            if autor in PAPEIS + MEDIDAS and n + fora >= 40:
+                print(f"   resistencia: {quem} barrou {fora} dos {n + fora} de {tipo} de {autor} ({100 * fora // (n + fora)}%, {golpes} golpes)")
         print("   jogadas de ataque:", "; ".join(f"{q} {n}" + (f" (de {a} a {b} s)" if n else "") for q, (n, a, b) in jogadas((p / "jogo.log").read_text(encoding="utf-8", errors="replace")).items()))
         print("   mortes:", "; ".join(f"{q} aos {s} s" for s, q in mortes) or "nenhuma")
         if gams := sorted((p / "s0").glob("*/BALDUR.gam"), key=lambda f: f.stat().st_mtime):
