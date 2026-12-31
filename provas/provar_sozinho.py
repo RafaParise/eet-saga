@@ -58,6 +58,8 @@ VENCE = {"bg2-fim": "DEFEATEDJON", "iwd1-fim": "IWDEET_IWD1_COMPLETE", "iwd2-fim
 QUASE = {"iwd2-fim": (pca.FIM["gemeos"], 25), "bg2-meio": (("c6bodhi",), 10)}  # quem, e abaixo de quantos % acaba. A Bodhi no Insano se cura INTEIRA abaixo de 10 de vida ate a conversa da fuga acontecer, e aqui nao ha conversa
 # item de vida minima que o proprio jogo tira antes da luta: a conversa do duelo (BDASHATI.dlg, estado 1) e o roteiro YAGA01 (coracao achado e cena da AR5203). Com ele, cinco lutas acabaram em TEMPO com ela no piso de vida (30/12)
 TIRA = {"bdashati": ("MINHP1",), "yaga01": ("SUREHP1", "INVULNER")}
+# a Sherincal so abre a luta (tira a propria invulnerabilidade, IDRINVUL) depois de conversar, e volta sempre a um ponto da area dela, que neste mapa nao existe (41SHERIN.bcs). 31/12: 540 s invisivel, e o guerreiro inteiro em TEMPO
+JA_FALOU = {"iwd2-meio": ('ActionOverride("UVALVO16",SetNumTimesTalkedTo(1))', 'ActionOverride("UVALVO16",SetGlobal("INITIALIZED_41SHERIN","LOCALS",1))')}
 XPS = tuple(sorted({v[1] for v in LUTAS.values()}))
 GUARDA = 4  # o jogo so fica com as quatro ultimas gravacoes rapidas (30/12: dez degraus numa partida so deixaram quatro saves)
 DIFICULDADE, LEGADO, TETO_LEGADO, DIZ_DIFICULDADE, marca_legado = pca.DIFICULDADE, pca.LEGADO, pca.TETO_LEGADO, pca.DIZ_DIFICULDADE, pca.marca_legado
@@ -287,7 +289,8 @@ def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None,
 
 
 def da_area(l, ficha):
-    """(nome interno, [5 roteiros: classe, raca, geral, padrao...]) que a area da a esta ficha; None se nenhuma a poe com roteiro"""
+    """(nome interno, [5 roteiros: classe, raca, geral, padrao...]) que a area da a esta ficha; None se nenhuma a poe com roteiro. A area em que ela espera escondida (IWHIDE*) so serve se nao houver outra"""
+    escondida = None
     for a in sorted(l.nomes("are")):
         d = l.ler(a, "are") or b""
         if len(d) < 0x5A or ficha.upper().encode() not in d.upper():
@@ -296,9 +299,18 @@ def da_area(l, ficha):
         for z in range(o, o + 272 * struct.unpack_from("<H", d, 0x58)[0], 272):
             if res(d[z + 0x80:z + 0x88]) == ficha.upper():
                 rot = [bytes(d[z + k:z + k + 8]) for k in (0x78, 0x60, 0x58, 0x50, 0x68)]  # especifico, classe, raca, geral, padrao
-                if any(res(r) not in ("", "NONE") for r in rot):
+                if all(res(r) in ("", "NONE") or res(r).startswith("IWHIDE") for r in rot):
+                    continue  # so o de espera nao ataca: o Torak apanhou 351 e devolveu zero (31/12)
+                if not any(res(r).startswith("IWHIDE") for r in rot):
                     return bytes(d[z:z + 32]), rot
-    return None
+                escondida = escondida or (bytes(d[z:z + 32]), rot)
+    return escondida
+
+
+def com_conversa(fases, acoes, E):
+    """as mesmas fases, com `acoes` logo depois de o inimigo nascer (a fase antes da luta)"""
+    i = next(k for k, (_, x) in enumerate(fases) if x.startswith("uvLog('luta')")) - 1
+    return [(ms, " ".join([x, *map(E, acoes)]) if k == i and acoes else x) for k, (ms, x) in enumerate(fases)]
 
 
 def com_pontos(cre):
@@ -530,6 +542,7 @@ def main(argv=None):
                 for k in range(a.vezes):
                     nome = pasta(c, x, k)
                     fs, bases[nome] = pca.fases(d.E, [f"uvso{i:02d}{j}" for j in range(len(quem))], globais, (vence,), (), 2 + max(0, prepara - 16) // RODADA + 1), a.destino / f"base-{nome}"
+                    fs = com_conversa(fs, JA_FALOU.get(x, ()), d.E)
                     cenas[nome] = [(fs[0][0], DIZ_DIFICULDADE + fs[0][1]), *fs[1:]]
                     t.por_base(d, bases[nome])
                     gam = d.v.gam_de(bases[nome])

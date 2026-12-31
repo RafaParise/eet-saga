@@ -263,3 +263,48 @@ def test_o_nivel_conta_a_experiencia_da_raca():
     assert p.conta_para_o_nivel(214000, 1, t) == 235400 and p.conta_para_o_nivel(214000, 1, {"tracos": {"Humano": {}}}) == 214000
     with pytest.raises(SystemExit):
         p.conta_para_o_nivel(214000, 2, t)
+
+
+def area(*atores):
+    d = bytearray(0x60)
+    struct.pack_into("<I", d, 0x54, len(d))
+    struct.pack_into("<H", d, 0x58, len(atores))
+    for ficha, lugares in atores:
+        a = bytearray(272)
+        for o, n in {0x80: ficha, **lugares}.items():
+            a[o:o + 8] = n.encode().ljust(8, b"\0")
+        d += a
+    return bytes(d)
+
+
+class Areas(dict):
+    def nomes(self, _):
+        return list(self)
+
+    def ler(self, nome, _):
+        return self[nome]
+
+
+def test_chefe_vem_da_area_em_que_luta_e_nao_daquela_em_que_esta_escondido():
+    escondida, luta = area(("41SHERI", {0x50: "41SHERI", 0x78: "IWHIDE3"})), area(("41SHERI", {0x50: "41ARSPEC", 0x58: "41SHERIN"}))
+    _, r = p.da_area(Areas(iw4000=escondida, iw4100=luta), "41sheri")
+    assert b"41SHERIN" in r and not any(b"IWHIDE" in x for x in r)
+    _, r = p.da_area(Areas(iw4000=escondida), "41sheri")  # so ha essa: melhor que ficha sem roteiro (Malavon e os gemeos lutam assim)
+    assert any(b"IWHIDE3" in x for x in r)
+    assert p.da_area(Areas(iw4000=area(("OUTRO", {0x50: "X"}))), "41sheri") is None
+
+
+def test_quem_so_luta_depois_da_conversa_entra_ja_tendo_conversado():
+    fs = [(1, "uvLog('comeca')"), (2, "cria"), (3, "uvLog('luta') uvLuta()"), (4, "fim")]
+    assert p.com_conversa(fs, (), lambda a: f"[{a}]") == fs
+    g = p.com_conversa(fs, p.JA_FALOU["iwd2-meio"], lambda a: f"[{a}]")
+    assert [x for x in g if x not in fs] == [g[1]] and g[1][1].startswith("cria ") and 'SetNumTimesTalkedTo(1)' in g[1][1]
+    assert set(p.JA_FALOU) <= set(p.LUTAS)
+    assert all(f'"UVALVO{list(p.LUTAS).index(x)}"' in a for x, v in p.JA_FALOU.items() for a in v)
+
+
+def test_roteiro_de_espera_sozinho_nao_e_roteiro_de_luta():
+    d = area(("20ORCCHF", {0x50: "IWHIDE1"}), ("20ORCCHF", {0x50: "IWHIDE1", 0x68: "20TORAKC", 0x78: "00T02ET"}))
+    _, r = p.da_area(Areas(iw2001=d), "20orcchf")
+    assert b"20TORAKC" in r
+    assert p.da_area(Areas(iw2001=area(("20ORCCHF", {0x50: "IWHIDE1"}))), "20orcchf") is None
