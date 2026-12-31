@@ -10,8 +10,8 @@ import provar_familiares_juntos as p  # noqa: E402
 GENTE = ["heroi", "a", "b", "c", "d", "e"]
 
 
-def x(vagas, bichos, heroi=0):
-    return {"equipe": list(zip(GENTE, vagas)), "bichos": {f"uvfam{n}": 1 for n in bichos}, "heroi": heroi}
+def x(vagas, bichos, heroi=0, ocupadas=None):
+    return {"equipe": list(zip(GENTE, vagas)), "bichos": {f"uvfam{n}": 1 for n in bichos}, "heroi": heroi, "ocupadas": sorted(bichos if ocupadas is None else ocupadas)}
 
 
 ANTES = x([0] * 6, [])
@@ -48,6 +48,24 @@ def test_todos_lancam_na_mesma_fase():
     assert len(um) == 1 and all(f"Player{n}" in um[0] for n in range(1, 7)) and "Player1" not in [a for _, a in p.fases() if "SPWI123" in a][0]
 
 
+def test_vaga_presa_reprova():
+    """a reserva antecipada nao pode sobrar: dono morto com o feitico no ar, ou que lancou duas vezes"""
+    vivos = [2, 6]
+    assert p.comparar_vagas(ANTES, x([0, 1, 0, 0, 0, 2], [1, 2]), vivos) == []
+    assert p.comparar_vagas(ANTES, x([0, 1, 0, 3, 0, 2], [1, 2, 3]), vivos) == []  # nasceu antes de o dono morrer
+    assert p.comparar_vagas(ANTES, x([0, 1, 0, 0, 0, 2], [1, 2], ocupadas=[1, 2, 3]), vivos)
+    assert p.comparar_vagas(ANTES, x([0, 1, 0, 0, 0, 2], [1, 2, 3]), vivos)  # familiar sem dono
+    assert p.comparar_vagas(ANTES, x([0, 1, 0, 0, 0, 0], [1]), vivos)  # vivo sem familiar
+    assert p.comparar_vagas(ANTES, ANTES, vivos)[0].startswith("SEM PROVA")
+
+
+def test_morrem_e_lancam_na_mesma_fase():
+    um = [a for _, a in p.fases(morre=True) if "SPWI123" in a]
+    assert len(um) == 1 and um[0].count("Kill(Myself)") == 3 and um[0].index("SPWI123") < um[0].index("Kill")
+    assert [a for _, a in p.fases(duas=True) if "SPWI123" in a][0].count("Player2,Really") == 2
+    assert "Kill" not in str(p.fases()) and str(p.fases()).count("Player2,Really") == 1
+
+
 def test_o_remendo_reserva_antes_de_escolher():
     z = Path(p.__file__).with_name("consertos_familiar_vaga.tph").read_text()
     assert re.search(r'~SetGlobal\("UVFOC\\1","GLOBAL",1\) SetGlobal\("UVVAGA","LOCALS",\\1\)~', z)
@@ -71,6 +89,11 @@ def test_o_remendo_compila_e_repetir_nao_muda(tmp_path):
     velho = next(f for f in (copia / "override").iterdir() if f.name.lower() == "k#famsum.bcs").read_bytes()
     assert ordem(um) == [("UVFOC", n) if k == 0 else ("UVVAGA", n) for n in range(1, 9) for k in (0, 1)]
     assert ordem(um) != ordem(velho) or um == velho  # copia que ja tem o conserto
+    assert b'"GLOBALK#FAMPRO"' in velho and b'"LOCALSUVHEROI"' in um
+    blocos = [b.split(b"RS\n", 1) for b in um.split(b"CR\nCR\n")]
+    assert not [c for c, *_ in blocos if b"K#FAMPRO" in c]  # ninguem mais decide pela global
+    voltam = [a[0] for _, *a in blocos if a and re.search(rb'OB\n0 [-\d ]*"GLOBALUVFOC\d"', a[0])]
+    assert len(voltam) == 8  # cada vaga reservada e sem uso volta
 
 
 def ordem(b):

@@ -48,7 +48,61 @@ def test_sem_par_so_passa_com_motivo():
     assert len(e.sem_par({}, {193: {"b.bcs"}}, NUM, fica)) == 1
 
 
+OUTRO, NOME = b'0 0 0 0 0 0 0 1 18 0 0 0 ""OB', b'0 0 0 0 0 0 0 0 0 0 0 0 "Edwin"OB'
+
+
+def bloco(alvo, magia=2604, texto=b"", escolhe=True):
+    se = e.gatilho(16610, 190, 1, alvo=alvo) if escolhe else e.gatilho(16419, 0)
+    return b'SC\nCR\nCO\n%sCO\nRS\nRE\n100AC\n31OB\n%s\nOB\n%s\nOB\n%s\n%d 0 0 0 0"%s" "" AC\nRE\nRS\nCR\nSC\n' % (se, e.VAZIO, alvo, e.VAZIO, magia, texto)
+
+
+def test_quem_petrifica_pergunta_antes_e_a_cena_nao_muda():
+    muda = lambda d: e.pergunta_antes(d, {2604, "spin865"}, 134, 165)  # noqa: E731
+    novo = muda(bloco(OUTRO))
+    fim = e.gatilho(16521, 2) + e.gatilho(16610, 165, 1, alvo=OUTRO) + e.gatilho(16610, 134, 1, alvo=OUTRO) + b"CO\nRS\n"
+    assert fim in novo and novo.replace(fim, b"CO\nRS\n") == bloco(OUTRO) and muda(novo) == novo
+    assert muda(bloco(OUTRO, 0, b"SPIN865")) != bloco(OUTRO, 0, b"SPIN865")
+    janela = bloco(OUTRO).replace(b"\n", b"\r\n")
+    assert muda(janela).replace(b"\r\n", b"\n") == novo and b"\n" not in muda(janela).replace(b"\r\n", b"")
+    for igual in (bloco(OUTRO, 2605), bloco(e.EU), bloco(NOME), bloco(OUTRO, escolhe=False)):
+        assert muda(igual) == igual
+
+
+def test_estado_que_so_existe_como_estatistica():
+    d = e.gatilho(16610, 27, 1, alvo=OUTRO) + e.gatilho(16610, 190, 1)
+    assert e.pela_estatistica(d, {27: 67}) == e.gatilho(16453, 0, 1, 67, alvo=OUTRO) + e.gatilho(16610, 190, 1)
+
+
+def test_o_bardo_ataca_o_mais_perto():
+    ou, canta, hora = e.gatilho(16521, 2), e.gatilho(16610, 85, alvo=e.EU), e.gatilho(16399, 3, 1)
+    assert e.sem_a_sobra(ou + canta + hora + canta + hora, 85) == ou + canta + hora + hora
+    nao = e.gatilho(16610, 85, 1, alvo=e.EU)
+    assert e.sem_a_sobra(nao, 85) == nao and e.troca_estado(canta, 85, 86) == e.gatilho(16610, 86, alvo=e.EU)
+
+
+def test_a_cancao_poe_o_estado_em_quem_canta():
+    lenta = bytearray(ef(54, dur=100))
+    lenta[12] = 10
+    novo = e.canta([ef(321), bytes(lenta)], 85)
+    assert e.poe(novo[-1]) == 85 and novo[-1][2] == 1 and struct.unpack_from("<I", novo[-1], 14)[0] == 7 and e.canta(novo, 85) == novo
+    assert struct.unpack_from("<I", e.canta([ef(54, dur=19)], 85)[-1], 14)[0] == 19 and e.canta([ef(321)], 85) == [ef(321)]
+
+
+def test_o_segundo_anel_igual_sai_e_o_resto_da_ficha_anda_junto():
+    itens = [b"RING95", b"VAMPREG2", b"VAMPREG2", b"BODHI"]
+    d = bytearray(0x2D4) + b"".join(x.ljust(20, b"\0") for x in itens)
+    lugares = len(d)
+    d += struct.pack("<40h", *([-1] * 4 + [0, 1, 2, -1, -1, 3] + [-1] * 30))
+    struct.pack_into("<III", d, 0x2B8, lugares, 0x2D4, 4)
+    novo = e.um_so(bytes(d), "vampreg2")
+    onde, item, n = struct.unpack_from("<III", novo, 0x2B8)
+    assert (onde, item, n, len(novo)) == (lugares - 20, 0x2D4, 3, len(d) - 20)
+    assert struct.unpack_from("<10h", novo, onde) == (-1, -1, -1, -1, 0, 1, -1, -1, -1, 2) and novo[0x2D4 + 40:0x2D4 + 45] == b"BODHI"
+    assert e.um_so(novo, "vampreg2") == novo
+
+
 def test_os_dados_tem_fonte_e_motivo():
     d = json.loads(e.DADOS.read_text(encoding="utf-8"))
     assert all(len(r["fonte"]) > 30 and r["estados"] and r["tipo"] in ("spl", "itm") for r in d["volta"])
+    assert all(len(r["fonte"]) > 30 for r in (d["estatistica"], *d["canta"].values(), *d["roteiro"], *d["pergunta_antes"].values()))
     assert all(len(m) > 20 for x in d["fica"].values() for m in x.values())

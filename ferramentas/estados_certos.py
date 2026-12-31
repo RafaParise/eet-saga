@@ -3,6 +3,10 @@
 
   1. estado perdido na juncao dos jogos (venceu o arquivo do BG2 de mesmo nome) ou no SCS volta ao feitico e ao item: docs/estados-fontes.json, "volta". Vale tambem para o irmao: mesmo nome na tela e o mesmo efeito
   2. a marca "ja vi que este alvo e imune" (X_IMMUNITY_SEEN), que o SCS poe DEPOIS da barreira 324: a barreira corta o resto do feitico, o imune nunca era marcado e o inimigo repetia o feitico para sempre. Vai para antes dela
+  3. o roteiro que pergunta pelo estado que so existe como ESTATISTICA (preso, teia, graxa, emaranhado, santuario: o motor guarda na STATS.IDS) pergunta pela estatistica, como os outros roteiros do jogo
+  4. cada cancao poe o estado dela, como a do escaldo e a do bufao ja punham; e o bardo de Dragonspear deixa de so atacar o terceiro inimigo mais perto
+  5. quem lanca petrificacao pergunta antes, na forma do SCS para as outras imunidades: OR(2) ainda nao vi que e imune, ou nao e imune
+  6. a ficha que veste duas vezes o mesmo anel de regeneracao, porque o SCS deu um a quem ja tinha o seu, fica com um
 Uso: python3 ferramentas/estados_certos.py montar JOGO PASTA      PASTA/override, PASTA/enxuga.tph e PASTA/enxuga.json
      python3 ferramentas/estados_certos.py conferir JOGO          0 = nada a por, e todo estado sem par tem motivo escrito em docs/estados-fontes.json, "fica"
 Depois do 2780, antes do 1690.
@@ -25,9 +29,12 @@ BIBLIOTECA = Path(__file__).with_name("pericias") / "pericias.c"
 ESTADO, BARREIRA, PERGUNTA = 328, (318, 324), (318, 324, 326)
 # IESDP, opcode 328: no modo 0 o tipo n e o bit 18 + n da EXTSTATE.IDS, e cada bit dela e um estado da SPLSTATE.IDS
 DO_BIT = {0: 12, 1: 13, 2: 14, 3: 15, 4: 48, 5: 49, 6: 50, 7: 51, 8: 52, 9: 53, 10: 54, 11: 39, 12: 35, 13: 33, 14: 40, 15: 255, 16: 37, 17: 38, 18: 41, 19: 42, 20: 43, 21: 44, 22: 34, 23: 45, 24: 46, 25: 47, 26: 116, 27: 36}
-DO_MOTOR = {3: "BERSERK_ALWAYS_ACTIVE", 39: "PRONE", 78: "DISEASED", 80: "DEAFENED", 330: "CYNICISM_EQUIPPED"}  # IESDP: o proprio efeito mantem o estado
+DO_MOTOR = {78: "DISEASED", 80: "DEAFENED"}  # o proprio efeito mantem o estado: medido em partida (medir_estados.py)
 IGUAL_ESTADO = "0x112"
 MARCA = 144  # 24 rodadas, como o SCS
+VAZIO, EU = b'0 0 0 0 0 0 0 0 0 0 0 0 ""OB', b'0 0 0 0 0 0 0 1 0 0 0 0 ""OB'
+ACAO = re.compile(rb'AC\n\d+OB\n[^\n]*OB\nOB\n([^\n]*OB)\nOB\n[^\n]*OB\n(-?\d+) [^"\n]*"([^"\n]*)" "[^"\n]*" ?AC')  # quem, em quem, onde, numero, texto
+FAMILIA = {"sppr": 1, "spwi": 2, "spin": 3, "spcl": 4}  # SPELL.IDS: 2604 = SPWI604
 
 
 def nomes(b):
@@ -103,6 +110,96 @@ def marca_no_comeco(efs, seen):
     return efs if alvo is None or any(poe(e) == seen for e in efs) else efs[:alvo] + [estado(efs[alvo], seen, duracao=MARCA, certo=True)] + efs[alvo:]
 
 
+def canta(efs, n):
+    """o estado n em quem canta, no fim da cancao (o 321 do comeco limpa o que veio antes), pelo tempo que ela dura: a forma da cancao do bufao"""
+    if any(poe(e) == n for e in efs):
+        return efs
+    tempo = [struct.unpack_from("<I", e, 14)[0] for e in efs if e[12] == 0] + [-(-struct.unpack_from("<I", e, 14)[0] // 15) for e in efs if e[12] == 10]
+    if not max(tempo, default=0):
+        return efs
+    e = bytearray(estado(efs[-1], n, duracao=max(tempo), certo=True))
+    e[2] = 1
+    return [*efs, bytes(e)]
+
+
+# --- os roteiros ---------------------------------------------------------------------------------------------------------------------------------------------
+def gatilho(quem, n1, quer=0, n2=0, n3=0, alvo=VAZIO):
+    return b"TR\n%d %d %d %d %d \"\" \"\" OB\n%s\nTR\n" % (quem, n1, quer, n2, n3, alvo)
+
+
+def pela_estatistica(d, de_para):
+    """CheckSpellState(X,HELD) vira CheckStatGT(X,0,HELD); o ! continua"""
+    return re.sub(rb"(TR\r?\n)16610 (\d+) ([01]) 0 0 ", lambda m: b"%s16453 0 %s %d 0 " % (m[1], m[3], de_para[int(m[2])]) if int(m[2]) in de_para else m[0], d)
+
+
+def sem_a_sobra(d, n):
+    """a pergunta afirmativa pelo estado n que nao esta logo depois de um OR repete a de cima e fecha o bloco para quem nao canta: sai"""
+    alvo = re.compile(rb"TR\r?\n16610 %d 0 0 0 [^\n]*\n[^\n]*\nTR\r?\n" % n)
+    return alvo.sub(lambda m: m[0] if re.search(rb"TR\r?\n16521 [^\n]*\n[^\n]*\nTR\r?\n$", d[:m.start()]) else b"", d)
+
+
+def troca_estado(d, de, para):
+    return re.sub(rb"(TR\r?\n16610 )%d " % de, rb"\g<1>%d " % para, d)
+
+
+def pergunta_antes(d, magias, imune, visto):
+    """em cada bloco que lanca uma dessas magias em outro, no fim das condicoes: OR(2) !visto !imune, do mesmo alvo. So onde o roteiro ja escolhe o alvo nas condicoes: cena nao pergunta, alvo com nome ("Edwin") e enredo, e nenhum dos dois muda"""
+    nl = b"\r\n" if b"\r\n" in d[:20] else b"\n"
+    blocos = d.replace(b"\r\n", b"\n").split(b"CR\nCO\n")
+    for i, bloco in enumerate(blocos):
+        se, meio, entao = bloco.partition(b"CO\nRS\n")
+        alvos = {a: 0 for a, n, rec in ACAO.findall(entao) if (int(n) in magias or rec.lower().decode("latin1") in magias) and a.endswith(b' ""OB') and a not in (VAZIO, EU) and a in se}
+        for alvo in alvos:
+            if gatilho(16610, visto, 1, alvo=alvo) not in se:
+                se += gatilho(16521, 2) + gatilho(16610, visto, 1, alvo=alvo) + gatilho(16610, imune, 1, alvo=alvo)
+        blocos[i] = se + meio + entao
+    return b"CR\nCO\n".join(blocos).replace(b"\n", nl)
+
+
+def roteiros(b, dados, num, faz):
+    """{nome.bcs: bytes} dos roteiros que mudam. faz = {marca: feiticos que fazem aquilo em todo nivel}"""
+    stats = {x.split()[1].upper(): int(x.split()[0], 0) for x in b.l.ler("stats", "ids").decode("latin1").splitlines()[1:] if len(x.split()) > 1}
+    de_para = {num[n]: stats[n] for n in dados["estatistica"]["estados"]}
+    marcas = []
+    for seen, r in dados["pergunta_antes"].items():
+        quais = faz[seen]
+        marcas.append((quais | {FAMILIA[n[:4]] * 1000 + int(n[4:]) for n in quais if n[:4] in FAMILIA and n[4:].isdigit()}, num[r["imune"]], num[seen]))
+    novos = {}
+    for n in b.l.nomes("bcs"):
+        d = velho = b.l.ler(n, "bcs")
+        d = pela_estatistica(d, de_para)
+        for r in dados["roteiro"]:
+            if n in r["arquivos"]:
+                d = sem_a_sobra(d, num[r["sobra"]])
+                if "troca" in r:
+                    d = troca_estado(d, num[r["sobra"]], num[r["troca"]])
+        for m in marcas:
+            d = pergunta_antes(d, *m)
+        if d != velho:
+            novos[f"{n}.bcs"] = d
+    return novos
+
+
+def um_so(d, item):
+    """a ficha sem o segundo exemplar deste item vestido (os 10 primeiros lugares e as aljavas nao importam: so 0 a 9)"""
+    lugares, itens, n = struct.unpack_from("<III", d, 0x2B8)
+    nome = lambda i: d[itens + 20 * i:itens + 20 * i + 8].split(b"\0")[0].decode("latin1").lower()  # noqa: E731
+    veste = [(k, i) for k in range(10) if 0 <= (i := struct.unpack_from("<h", d, lugares + 2 * k)[0]) < n and nome(i) == item]
+    if len(veste) < 2:
+        return d
+    lugar, i = veste[1]
+    out, corte = bytearray(d), itens + 20 * i
+    struct.pack_into("<h", out, lugares + 2 * lugar, -1)
+    for k in range(38):
+        if (x := struct.unpack_from("<h", out, lugares + 2 * k)[0]) > i:
+            struct.pack_into("<h", out, lugares + 2 * k, x - 1)
+    for campo in (0x2A0, 0x2A8, 0x2B0, 0x2B8, 0x2BC, 0x2C4):
+        if (x := struct.unpack_from("<I", out, campo)[0]) > corte:
+            struct.pack_into("<I", out, campo, x - 20)
+    struct.pack_into("<I", out, 0x2C0, n - 1)
+    return bytes(out[:corte] + out[corte + 20:])
+
+
 # --- o jogo --------------------------------------------------------------------------------------------------------------------------------------------------
 def na_tela(b, d):
     return re.sub(r" \(lançado anteriormente\)$", "", b.l.txt(struct.unpack_from("<i", d, 8)[0])) if len(d) >= 0x72 else ""
@@ -123,7 +220,7 @@ def donos(b, vivos, regra):
     return sorted(out), ext, passo
 
 
-def planejar(b, vivos, dados):
+def planejar(b, vivos, dados, fichas=()):
     """{arquivo.ext: bytes} do que muda"""
     num, perguntam, novos = nomes(b), linhas_do_estado(linhas(b)), {}
     visto = {num[n[:-5]]: v for n, v in num.items() if n.endswith("_SEEN") and n[:-5] in num}
@@ -144,7 +241,18 @@ def planejar(b, vivos, dados):
     for n, x in dados["marca_no_comeco"].items():
         if n in vivos:
             muda(n, "spl", 0x28, lambda efs, x=x: marca_no_comeco(efs, num[x]))
-    return novos
+    for x, r in dados["canta"].items():
+        for n in r["arquivos"]:
+            if n in vivos:
+                muda(n, "spl", 0x28, lambda efs, x=x: canta(efs, num[x]))
+                if struct.pack("<i", num[x]) not in novos.get(f"{n}.spl", b.l.ler(n, "spl")):
+                    raise ex.NaoSei(f"cancao sem duracao: {n}")
+    faz = {x: {n for n in b.spl if n in vivos and (ns := b.magia[n]["niveis"]) and all(any(e["op"] == r["efeito"] for e in es) for *_, es in ns)} for x, r in dados["pergunta_antes"].items()}
+    for n, d in fichas:
+        for item in dados["um_so"]:
+            if len(d) > 0x2D4 and (x := um_so(d, item)) != d:
+                novos[f"{n}.cre"] = x
+    return novos | roteiros(b, dados, num, faz)
 
 
 def pares(b, vivos, fichas, usados):
@@ -213,7 +321,7 @@ def main(argv=None):
     dados = json.loads(DADOS.read_text(encoding="utf-8"))
     b, vivos, fichas, usados = ec.levantar(o.jogo)
     try:
-        novos = planejar(b, vivos, dados)
+        novos = planejar(b, vivos, dados, fichas)
     except ex.NaoSei as e:
         print(f"PAROU: {e}")
         return 2

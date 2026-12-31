@@ -23,7 +23,9 @@ from lojas_itens import Leitor  # noqa: E402
 q, E = pi.q, pi.E
 # nome: (efeito, p1, p2); os de prender pedem "quem": 1, 3 = GENERAL HUMANOID
 EFEITOS = {"nada": (142, 0, 0), "controle": (328, 0, 200), "berserk": (3, 0, 0), "medo": (24, 0, 0), "veneno": (25, 1, 2), "silencio": (38, 0, 0), "sono": (39, 0, 0), "atordoar": (45, 1, 3), "cegueira": (74, 0, 0), "doenca": (78, 0, 0),
-           "surdez": (80, 0, 0), "preso109": (109, 1, 3), "confusao": (128, 0, 0), "santuario": (153, 0, 0), "enredar": (154, 0, 0), "teia": (157, 0, 0), "graxa": (158, 0, 0), "preso175": (175, 1, 3), "preso185": (185, 1, 3), "gas": (66, 128, 1)}
+           "surdez": (80, 0, 0), "preso109": (109, 1, 3), "confusao": (128, 0, 0), "santuario": (153, 0, 0), "enredar": (154, 0, 0), "teia": (157, 0, 0), "graxa": (158, 0, 0), "preso175": (175, 1, 3), "preso185": (185, 1, 3), "gas": (66, 128, 1), "berserk1": (3, 0, 1), "sono1": (39, 0, 1), "cinismo": (330, 0, 0)}
+# STATS.IDS: a pergunta que o roteiro passa a fazer (CheckStatGT). Aparecem na lista com o numero 300 + estatistica
+ESTATISTICAS = {58: "stat HELD", 62: "stat ENTANGLE", 63: "stat SANCTUARY", 66: "stat GREASE", 67: "stat WEB"}
 # feitico, estado de imunidade: lancados em quem tem a imunidade
 MARCAS = {"spwi104": "CHARM_IMMUNITY", "spwi205": "PANIC_IMMUNITY", "spwi306": "HOLD_IMMUNITY", "spwi312": "SLOW_IMMUNITY", "spwi612": "SILENCE_IMMUNITY", "spwi522": None, "spwi701": None, "spwi902": None}
 DURA, ESPERA = 4, 3500
@@ -35,11 +37,11 @@ def ef(op, p1=0, p2=0, tempo=1, dur=0, rec="", esp=0, alvo=2):
     return struct.pack("<HBBiiBBIBB8siiIiI", op, alvo, 0, p1, p2, tempo, 0, dur, 100, 0, rec.upper().encode().ljust(8, b"\0"), 0, 0, 0, 0, esp)
 
 
-def feiticos(num, linha):
+def feiticos(num, linha, nova):
     """{nome.spl: bytes}: a sonda, um por efeito e um por marca"""
     um = lambda *es: cl.cabeca([(1, b"".join(es))], alvo=5, alcance=1)  # noqa: E731
-    out = {f"uvz{n:03d}.spl": um(ef(265, 1, 1, rec=f"UVZ{n}")) for n in range(256)}
-    out["uvzsonda.spl"] = um(*(ef(326, n, linha, rec=f"uvz{n:03d}") for n in range(256)))
+    out = {f"uvz{n:03d}.spl": um(ef(265, 1, 1, rec=f"UVZ{n}")) for n in [*range(256), *(300 + s for s in ESTATISTICAS)]}
+    out["uvzsonda.spl"] = um(*(ef(326, n, linha, rec=f"uvz{n:03d}") for n in range(256)), *(ef(326, 0, nova + i, rec=f"uvz{300 + s:03d}") for i, s in enumerate(ESTATISTICAS)))
     for i, (op, p1, p2) in enumerate(EFEITOS.values()):
         out[f"uvze{i:02d}.spl"] = um(ef(op, p1, p2, 0, DURA, esp=int(op == 328)), ef(146, 1, 1, 4, 2, "uvzsonda"))
     for i, x in enumerate(MARCAS.values()):  # a imunidade antes, a pergunta depois
@@ -61,7 +63,7 @@ EM_SI = ("spwi522", "spwi701", "spwi902")  # quem age em si mesmo: lancado pela 
 
 
 def fases(casos):
-    le = lambda n: f"local t = '' for i = 0, 255 do if uvLe('UVZ' .. i) == 1 then t = t .. ' ' .. i uvA('SetGlobal(\"UVZ' .. i .. '\",\"GLOBAL\",0)') end end uvLog('estados {n}' .. t .. '.')"  # noqa: E731
+    le = lambda n: f"local t = '' for i = 0, 367 do if uvLe('UVZ' .. i) == 1 then t = t .. ' ' .. i uvA('SetGlobal(\"UVZ' .. i .. '\",\"GLOBAL\",0)') end end uvLog('estados {n}' .. t .. '.')"  # noqa: E731
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end")]
     for n in casos:
         i = CASOS.index(n)
@@ -88,13 +90,16 @@ def main(argv=None):
         ap.error("so em copia _prova-*, nunca na congelada")
     b = type("B", (), {"l": Leitor(a.copia)})
     num = ec.nomes(b)
-    nome = {v: k for k, v in num.items()}
+    nome = {v: k for k, v in num.items()} | {300 + s: n for s, n in ESTATISTICAS.items()}
+    tab = b.l.ler("splprot", "2da").decode("latin1").rstrip()
+    nova = len(ec.linhas(b))
+    tab += "".join(f"\n{nova + i}_UVMEDIR {s} 1 4" for i, s in enumerate(ESTATISTICAS)) + "\n"  # estatistica >= 1
     shutil.rmtree(a.destino, ignore_errors=True)
     base = a.destino / "base"
     shutil.copytree(q.p.BASE, base)
     gam = q.v.gam_de(base)
     gam.write_bytes(q.mm.forte(gam.read_bytes()))
-    postos = {a.copia / "override" / n: d for n, d in feiticos(num, min(ec.linhas_do_estado(ec.linhas(b)))).items()}
+    postos = {a.copia / "override" / n: d for n, d in feiticos(num, min(ec.linhas_do_estado(ec.linhas(b))), nova).items()} | {a.copia / "override/splprot.2da": tab.encode("latin1")}
     postos |= {a.copia / "override" / n: d for n, d in cobaias(q.mm.alvo(q.mm.gm.Leitor(a.copia), "a")).items()}
     partes = {"p1": casos[::2], "p2": casos[1::2]}
     saiu = q.p.rodar(a.copia, a.destino, {k: fases(x) for k, x in partes.items()}, {k: " ".join(f"log:UVREF.estados.{n}" for n in x) + " log:UVREF.fim" for k, x in partes.items()}, base=base, juntos=2, postos=postos)
