@@ -1,0 +1,61 @@
+// golens.tph (2640) - P376, 30/12/2026: todo golem de todos os jogos no passo do Monstrous Manual, e carne, pedra, areia e cerebro com cor de corpo propria.
+// Homem 12 no livro = 9 no jogo; o motor so le numero inteiro (medido por provar_passo.py). A tabela, a fonte e a conta de cada tipo: ferramentas/golens.py. A lista de fichas e gerada por ele.
+// O corpo novo e o ini do velho com outro passo e, no desenho do barro, outra paleta (palette1/palette2, como o jogo faz com o elemental de fogo roxo). O desenho nao e copiado.
+// Confere: golens.py JOGO sai 0. Partida: provar_passo.py. Rodar duas vezes da no mesmo.
+COPY ~univo_eet/golens~ ~override~
+
+// os proprios corpos: todo mundo que os usa anda no passo do livro. O e250 e o golem de ferro do Icewind Dale
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_golem_passo BEGIN ~7f07~ => 5 ~7f40~ => 5 ~7f04~ => 4 ~e250~ => 4 END
+ACTION_PHP_EACH uv_golem_passo AS uv_ini => uv_passo BEGIN
+  COPY_EXISTING ~%uv_ini%.ini~ ~override~
+    COUNT_REGEXP_INSTANCES ~^move_scale=[0-9]+~ uv_n
+    PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~2640: o %uv_ini%.ini mudou de forma~ END
+    REPLACE_TEXTUALLY ~^move_scale=[0-9]+~ ~move_scale=%uv_passo%~
+  BUT_ONLY
+END
+
+// corpo novo, ini de onde nasce, nome => passo
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_golem_corpo BEGIN
+  ~7f63~, ~7f07~, ~UV_GOLEM_FLESH~ => 6
+  ~7f64~, ~7f07~, ~UV_GOLEM_STONE~ => 4
+  ~7f65~, ~7f07~, ~UV_GOLEM_SAND~ => 4
+  ~7f66~, ~7f07~, ~UV_GOLEM_BRAIN~ => 4
+  ~7f67~, ~7f07~, ~UV_GOLEM_JUGGERNAUT~ => 6
+  ~7f68~, ~7f04~, ~UV_GOLEM_JUGGERNAUT_IRON~ => 6
+  ~7f69~, ~7001~, ~UV_GOLEM_SNOW~ => 7
+  ~7f6a~, ~7312~, ~UV_GOLEM_MAGIC~ => 13
+  ~eb30~, ~eb20~, ~UV_GOLEM_BONE~ => 9
+END
+ACTION_PHP_EACH uv_golem_corpo AS uv_c => uv_passo BEGIN
+  COPY_EXISTING ~%uv_c_1%.ini~ ~override/%uv_c_0%.ini~
+    COUNT_REGEXP_INSTANCES ~^move_scale=[0-9]+~ uv_n
+    PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~2640: o %uv_c_1%.ini mudou de forma~ END
+    REPLACE_TEXTUALLY ~^move_scale=[0-9]+~ ~move_scale=%uv_passo%~
+    PATCH_IF FILE_EXISTS ~univo_eet/golens/uv%uv_c_0%g1.bmp~ BEGIN
+      COUNT_REGEXP_INSTANCES ~^split_bams=1~ uv_n
+      PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~2640: o %uv_c_1%.ini nao tem split_bams=1~ END
+      REPLACE_TEXTUALLY ~^split_bams=1~ ~split_bams=1%WNL%palette1=uv%uv_c_0%g1%WNL%palette2=uv%uv_c_0%g2~
+    END
+  ACTION_IF NOT FILE_CONTAINS_EVALUATED (~animate.ids~ ~%uv_c_2%[^A-Z_]~) BEGIN APPEND ~animate.ids~ ~0x%uv_c_0% %uv_c_2%~ END  // o UNLESS nao le variavel
+END
+
+INCLUDE ~univo_eet/lib/golens_lista.tph~
+ACTION_CLEAR_ARRAY uv_golem_nome
+ACTION_PHP_EACH uv_golem_ficha AS uv_cre => uv_corpo BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_cre%.cre~ BEGIN
+    COPY_EXISTING ~%uv_cre%.cre~ ~override~
+      PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+        READ_SLONG 0x08 uv_ref
+        WRITE_LONG 0x28 uv_corpo
+        PATCH_IF uv_ref > 0 BEGIN SET $uv_golem_nome(~%uv_ref%~) = uv_corpo END
+      END
+    BUT_ONLY
+  END
+END
+// as copias que os bandos e as emboscadas fizeram (uvx, uvy, uvz) tem numero que muda a cada montagem: o nome na tela diz de quem sao
+COPY_EXISTING_REGEXP GLOB ~^uv[xyz][0-9]+\.cre$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+    READ_SLONG 0x08 uv_ref
+    PATCH_IF uv_ref > 0 && VARIABLE_IS_SET $uv_golem_nome(~%uv_ref%~) BEGIN WRITE_LONG 0x28 $uv_golem_nome(~%uv_ref%~) END
+  END
+BUT_ONLY

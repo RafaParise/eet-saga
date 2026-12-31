@@ -164,3 +164,16 @@ def test_a_decisao_da_area_sai_no_documento_so_quando_ela_esta_nele():
     r = {"area": "ar5202", "ponto": 1, "antes": ["rdundead"], "antes_pesos": [1], "depois": None, "fonte": "", "motivo": "m"}
     assert "**ar5202**: Fica, sem exceção" in b.documento(Path("x"), [r])
     assert "Pontos decididos" not in b.documento(Path("x"), [r | {"area": "ar0001"}])
+
+
+def test_a_area_da_prova_fica_so_com_os_pontos():
+    import struct
+
+    import provar_bandos_equilibrados as p
+    d = bytearray(range(1, 201)) * 4
+    struct.pack_into("<II", d, 0x60, 300, 2)  # dois pontos de encontro
+    a, f, c = p.vazia(lambda d, m, gs: (bytes(d), {"x": b""}, {"y": 1}))(d, None, None)
+    assert struct.unpack_from("<HH", a, 0x58) == (0, 0) and a[0x94:0x9C] == bytes(8) and (f, c) == ({"x": b""}, {"y": 1})
+    assert all(struct.unpack_from("<IHH", a, z + 0x88) == (0xFFFFFFFF, 100, 100) for z in (300, 500))
+    pode = {*range(0x58, 0x5C), *range(0x94, 0x9C), *range(300 + 0x88, 300 + 0x90), *range(500 + 0x88, 500 + 0x90)}
+    assert {i for i in range(len(d)) if a[i] != d[i]} <= pode

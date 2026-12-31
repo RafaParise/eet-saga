@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- P376: golens no passo do Monstrous Manual e com cor de corpo própria (2640), medida de passo em partida
 - Junta trab-tel-aparencia
 - Junta trab-tel-icone
 - 2190: a Ação Livre que o Encantador da mostra o ícone no retrato

@@ -1,0 +1,16 @@
+// gerado por ferramentas/golens.py JOGO --gerar; nao editar a mao. ficha => o corpo do tipo dela
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_golem_ficha BEGIN
+  ~ohbgol01~ => 0x7f07  // barro
+  ~53fgolem~ => 0x7f63 ~53golim~ => 0x7f63 ~53golimh~ => 0x7f63 ~53golimx~ => 0x7f63 ~bdgolemf~ => 0x7f63 ~bpgofl01~ => 0x7f63 ~fgolem~ => 0x7f63 ~golemf~ => 0x7f63  // carne
+  ~golemf2~ => 0x7f63 ~golfle01~ => 0x7f63 ~kpgol01~ => 0x7f63 ~kpgol06~ => 0x7f63 ~tomegol1~ => 0x7f63 ~xgolem~ => 0x7f63 ~xgolem1~ => 0x7f63  // carne
+  ~arghh~ => 0x7f64 ~bdgolsto~ => 0x7f64 ~bdmengo~ => 0x7f64 ~bdpetsg~ => 0x7f64 ~bdpetsg2~ => 0x7f64 ~bdpetsgs~ => 0x7f64 ~dstone1~ => 0x7f64 ~dw#drctg~ => 0x7f64  // pedra
+  ~golsto01~ => 0x7f64 ~jugjug01~ => 0x7f64 ~jugjug02~ => 0x7f64 ~kpgol03~ => 0x7f64 ~kpgol05~ => 0x7f64 ~stgol01~ => 0x7f64 ~stonec~ => 0x7f64 ~stoned~ => 0x7f64  // pedra
+  ~stonedl~ => 0x7f64 ~stonedw~ => 0x7f64 ~stoneg~ => 0x7f64 ~tomegol3~ => 0x7f64 ~uddoor07~ => 0x7f64 ~ughh~ => 0x7f64  // pedra
+  ~golsan01~ => 0x7f65  // areia
+  ~golbra01~ => 0x7f66 ~udgolem~ => 0x7f66  // cerebro
+  ~goljug01~ => 0x7f67  // colossal
+  ~tomegol4~ => 0x7f68  // colossal de ferro
+  ~ubsnogol~ => 0x7f69  // neve
+  ~golmag01~ => 0x7f6a  // magia
+  ~icbone01~ => 0xeb30 ~ohbgolb1~ => 0xeb30  // ossos
+END

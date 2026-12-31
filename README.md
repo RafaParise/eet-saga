@@ -16,8 +16,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 |---|---|---|
 | ✅ Concluído | 141 | 47,4% |
 | 🧪 Provado em cópia | 27 | 9,0% |
-| 🔨 Em andamento | 114 | 38,3% |
-| 📋 Na fila | 10 | 3,3% |
+| 🔨 Em andamento | 115 | 38,7% |
+| 📋 Na fila | 9 | 3,0% |
 | 💬 Aguarda decisão | 5 | 1,6% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -482,7 +482,7 @@ Ainda sem lugar nas seções acima.
 - P374 📋 Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão
 - P375 📋 As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela
 - P376 🔨 Golens no passo do livro, em todos os jogos (fala de 30/12/2026, 22h37, dita na sessão do univo-core: 'golens no passo do livro por favor, em todos os jogos deve ter a mesma aparência pode ser a aparência do baldurs gate como base quando for reformular todos os modelos e animações')
-- P377 📋 A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo)
+- P377 🔨 A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo)
 - Componente aparencia:4: Retratos das racas novas
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
@@ -510,6 +510,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2610: Faixas de Foco, Amuleto de Barreiras e Armadura de Placa Sarevok com o número da fonte, para nenhum dos três ser obrigatório
 - Componente 2620: Nenhum bando aparece sempre no mesmo ponto: quem já vive ali ou ao lado divide o sorteio
 - Componente 2630: Armas Algoz e mata-gigantes: o bônus vale para o dono, e só contra o inimigo que a descrição diz; Faca da Chama com 5%
+- Componente 2640: Golens no passo do livro em todos os jogos, e carne, pedra, areia e cérebro com cor de corpo própria
 
 # Por dentro do projeto
 
@@ -524,9 +525,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 377 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 215 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 216 componentes, um a um |
 
-Em números: 843 programas em Python e 3483 testes automáticos.
+Em números: 845 programas em Python e 3488 testes automáticos.
 
 ## Como o trabalho é conferido
 

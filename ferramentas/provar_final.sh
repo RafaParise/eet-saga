@@ -76,6 +76,7 @@ leitura)
   tem 2600 && { r forca-no-arremesso python3 $F/forca_no_arremesso.py "$JOGO" & }
   tem 2610 && { r itens-inflados python3 $F/itens_inflados.py "$JOGO" & }
   tem 2630 && { r algoz python3 $F/algoz_iwd2.py "$JOGO" & }
+  tem 2640 && { r golens python3 $F/golens.py "$JOGO" & }
   tem 2590 && { r itens-iwd2-texto python3 $E/gerar_itens_iwd2.py "$JOGO" --salvamentos --instalado & }
   tem 2590 && { r grafia python3 $E/grafia_tlk.py "$JOGO" --instalado & }
   tem 2620 && { r bandos-equilibrados python3 $E/bandos_equilibrados.py conferir "$JOGO" & }

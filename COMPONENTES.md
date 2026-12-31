@@ -231,3 +231,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2610 | Faixas de Foco, Amuleto de Barreiras e Armadura de Placa Sarevok com o número da fonte, para nenhum dos três ser obrigatório |
 | 2620 | Nenhum bando aparece sempre no mesmo ponto: quem já vive ali ou ao lado divide o sorteio |
 | 2630 | Armas Algoz e mata-gigantes: o bônus vale para o dono, e só contra o inimigo que a descrição diz; Faca da Chama com 5% |
+| 2640 | Golens no passo do livro em todos os jogos, e carne, pedra, areia e cérebro com cor de corpo própria |
