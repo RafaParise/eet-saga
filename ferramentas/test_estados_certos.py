@@ -1,0 +1,54 @@
+"""estados_certos.py (P391, componente 2790): o estado volta com o tempo do efeito, a marca de imune passa para antes da barreira, e o que nao tem par reprova"""
+import json
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import estados_certos as e  # noqa: E402
+
+NUM = {"BUFF": 66, "PROT": 193, "CHARM_IMMUNITY": 119, "CHARM_IMMUNITY_SEEN": 155}
+
+
+def ef(op, p1=0, p2=0, dur=0, esp=0, alvo=2, save=0, rec=""):
+    return struct.pack("<HBBiiBBIBB8siiIiI", op, alvo, 0, p1, p2, 0, 1, dur, 100, 0, rec.encode().ljust(8, b"\0"), 0, 0, save, 0, esp)
+
+
+def test_o_estado_volta_com_o_tempo_do_efeito_e_uma_vez_so():
+    regra = {"op": 200, "estados": ["BUFF", "PROT"]}
+    efs = [ef(140), ef(200, 12, 1, 252, alvo=1), ef(200, 12, 2, 252, alvo=1), ef(215)]
+    novo = e.volta(efs, regra, NUM)
+    assert [e.poe(x) for x in novo] == [None, None, 66, 193, None, None]
+    assert struct.unpack_from("<I", novo[2], 14)[0] == 252 and novo[2][2] == 1 and novo[2][20:28] == bytes(8)
+    assert e.volta(novo, regra, NUM) == novo
+    assert e.volta([ef(140)], regra, NUM) == [ef(140)]  # sem o efeito que faz o servico, nada
+    assert e.volta([ef(200, dur=9), ef(328, 0, 66, 9, 1)], regra, NUM).__len__() == 3  # so o que falta
+    assert struct.unpack_from("<I", e.volta([ef(17, 9)], {"op": 17, "estados": ["BUFF"], "duracao": 12}, NUM)[1], 14)[0] == 12
+
+
+def test_a_marca_vem_antes_da_barreira_sem_salvaguarda():
+    barra, outra, encanta, marca = ef(324, 119, 110, rec="SPWI104"), ef(324, 1, 113, rec="SPWI104"), ef(5, save=1), ef(328, 1, 155, 144, 1, save=1)
+    novo = e.marca_antes([ef(146), barra, outra, encanta, marca], {119: 155}, {76, 110})
+    assert [e.op(x) for x in novo] == [146, 328, 324, 324, 5] and e.poe(novo[1]) == 155
+    assert struct.unpack_from("<I", novo[1], 36)[0] == 0 and novo[1][13] == 0 and struct.unpack_from("<I", novo[1], 14)[0] == 144
+    assert e.marca_antes(novo, {119: 155}, {76, 110}) == novo
+    assert e.marca_antes([outra, encanta, marca], {119: 155}, {76, 110}) == [outra, encanta, marca]  # sem barreira, a ordem do SCS serve
+    assert e.op(e.marca_antes([ef(324, 119, 76)], {119: 155}, {76, 110})[0]) == 328  # as duas linhas da SPLPROT que perguntam o mesmo
+
+
+def test_marca_no_comeco_so_em_quem_e_alvo():
+    efs = [ef(142, alvo=1), ef(12, 5)]
+    assert [e.poe(x) for x in e.marca_no_comeco(efs, 158)] == [None, 158, None]
+    assert e.marca_no_comeco([ef(142, alvo=1)], 158) == [ef(142, alvo=1)]
+
+
+def test_sem_par_so_passa_com_motivo():
+    fica = {"ninguem poe": {"BUFF": "x"}, "ninguem pergunta": {}}
+    assert e.sem_par({193: {"a.spl"}}, {66: {"b.bcs"}}, NUM, fica) == ["PROT (193): poem 1 (a.spl) e ninguem pergunta"]
+    assert len(e.sem_par({}, {193: {"b.bcs"}}, NUM, fica)) == 1
+
+
+def test_os_dados_tem_fonte_e_motivo():
+    d = json.loads(e.DADOS.read_text(encoding="utf-8"))
+    assert all(len(r["fonte"]) > 30 and r["estados"] and r["tipo"] in ("spl", "itm") for r in d["volta"])
+    assert all(len(m) > 20 for x in d["fica"].values() for m in x.values())

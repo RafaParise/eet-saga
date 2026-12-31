@@ -547,6 +547,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2760: Cada boneco com um número só e os svirfneblins escuros com o desenho que faltava
 - Componente 2770: Um item só de cada: as cópias iguais saem, e efeito que não fazia nada é tirado ou consertado
 - Componente 2780: Efeito que nunca agia sai dos feitiços e das criaturas, e o que tinha conserto é consertado
+- Componente 2790: Estados que os inimigos consultam voltam a existir: poção de cura, desvio de feitiço, magia morta e a memória de quem é imune
 
 # Por dentro do projeto
 
@@ -561,9 +562,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 397 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 232 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 233 componentes, um a um |
 
-Em números: 910 programas em Python e 3834 testes automáticos.
+Em números: 912 programas em Python e 3839 testes automáticos.
 
 ## Como o trabalho é conferido
 
