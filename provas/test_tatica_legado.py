@@ -16,8 +16,8 @@ def test_circulo_seis_reparte_entre_escudo_e_ajuda():
 
 def test_protecao_so_se_gasta_quando_acabou():
     r = tl.roteiro_mago([("SPWI408", "pele", 3), ("SPWI212", "espelho", 4), ("SPWI501", "bicho", 2)])
-    assert "CheckStat(Myself,0,STONESKINS)" in r and "!StateCheck(Myself,STATE_MIRRORIMAGE)" in r and "NumCreatureLT([ALLY],4)" in r
-    assert r.index("SPWI408") < r.index("SPWI212") < r.index("SPWI501") < r.index("AttackReevaluate")
+    assert "CheckStat(Myself,0,STONESKINS)" in r and "!StateCheck(Myself,STATE_MIRRORIMAGE)" in r and "NumCreatureLT([ALLY],3)" in r
+    assert r.index("SPWI408") < r.index("SPWI212") < r.index("SPWI501")
 
 
 def test_ajuda_vai_uma_vez_a_cada_um_que_bate():
@@ -47,8 +47,8 @@ def test_a_arma_do_matador_pede_protecao_antes_do_manto():
 def test_invocar_tem_descanso_e_com_os_magos_atras_o_bicho_nasce_la_na_frente():
     m = [("SPWI309", "bicho", 2), ("SPWI716", "bicho", 1)]
     perto, longe = tl.roteiro_mago(m), tl.roteiro_mago(m, atras=(1215, 700))
-    assert perto.count('SetGlobalTimer("UVBICHO"') == 2 and 'ForceSpellRES("SPWI309",Myself)' in perto and "AttackReevaluate" in perto
-    assert 'ForceSpellPointRES("SPWI309",[1215.700])' in longe and 'ForceSpellRES("SPWI716",Myself)' in longe and "Attack" not in longe
+    assert perto.count('SetGlobalTimer("UVBICHO"') == 2 and 'ForceSpellRES("SPWI309",Myself)' in perto
+    assert 'ForceSpellPointRES("SPWI309",[1215.700])' in longe and 'ForceSpellRES("SPWI716",Myself)' in longe
 
 
 def test_magos_atras_nao_mudam_o_lugar_de_quem_bate():
@@ -71,3 +71,14 @@ def test_cada_um_leva_o_nome_do_papel():
     g[0x20:0x28] = (0x28).to_bytes(4, "little") + (2).to_bytes(4, "little")
     b = tl.batiza(g)
     assert b[0x28 + 0xC0:].startswith(b"Clerigo\0") and b[0x28 + 352 + 0xC0:].startswith(b"Guerreiro\0") and len(b) == len(g)
+
+
+def test_mago_nunca_bate_para_nao_tomar_o_lugar_de_quem_fere():
+    m = [("SPWI112", "dano", 1)]
+    assert "Attack" not in tl.roteiro_mago(m) and "Attack" not in tl.roteiro_mago(m, atras=(1, 2))
+
+
+def test_coragem_volta_a_quem_entrou_em_panico_e_so_enquanto_houver():
+    r = tl.coragem(2)
+    assert r.count("STATE_PANIC") == 6 and 'GlobalLT("UVCORAGEM","LOCALS",2)' in r and 'ForceSpellRES("SPPR108",Player4)' in r
+    assert tl.coragem(0) == ""

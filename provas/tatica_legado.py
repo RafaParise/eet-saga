@@ -8,11 +8,13 @@ Equipe, igual para toda arma: clerigo (protagonista, atras), tres que batem com 
   bate    espera quatro segundos os da frente; abaixo de metade da vida com o inimigo colado, corre e bebe; depois volta
   clerigo esqueletos antes e durante, cura quem esta abaixo de 60%
 A 1a rodada (30/12, 23h: nenhuma vitoria em cinco) mostrou, e aqui se consertou: Manto Melhorado gasto com o Matador, cuja arma conta como +5 (a Protecao contra Armas Magicas vem antes); rodada perdida invocando com o limite cheio (descanso de duas rodadas entre invocacoes);
-equipe e chefe sem se ver ate o fim do tempo (reencontro). Magos a frente ou atras (--magos-atras, o jeito do Rafael: so o invocado apanha) e opcao, para medir.
+equipe e chefe sem se ver ate o fim do tempo (reencontro).
+A 2a (30/12, 23h40: so os gemeos venceram) mostrou: cinco esqueletos e os dois magos, com um cajado que nem o fere, enchiam a roda em volta do Belhifet, e os tres que batem ficaram em fila 16 s sem um golpe (agora tres invocados, e o mago nao bate);
+e a protecao contra o medo, dissipada aos 6 s, nao voltava (coragem). Magos a frente ou atras (--magos-atras, o jeito do Rafael: so o invocado apanha) e opcao, para medir.
 """
 GENTE = (2, 12, 6, 1, 1)
 BATEM = 3
-QUANTOS_BICHOS = 4  # o motor aceita uns cinco invocados
+QUANTOS_BICHOS = 3  # o motor aceita uns cinco invocados, mas a roda em volta do chefe tem de sobrar para os tres que batem
 # circulo: ((magia, quando), ...), repartidas em roda ate acabarem as vagas. quando: espelho, pele, arma, bicho, dano, antes, ajuda
 PLANO = {
     1: (("SPWI112", "dano"),),
@@ -65,7 +67,7 @@ GASTA = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
 
 
 def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None):
-    """uma magia por rodada; o que protege vem antes do que fere. Na frente, sem magia a lancar, bate com o cajado; com atras = (x, y) nao bate, e o invocado nasce naquele ponto antes da luta e junto do inimigo durante ela"""
+    """uma magia por rodada; o que protege vem antes do que fere. Nao bate: o cajado nao fere chefe nenhum e toma o lugar de quem fere. Com atras = (x, y), o invocado nasce naquele ponto antes da luta e junto do inimigo durante ela"""
     v = []
     for m, quando, n in magias:
         conta = [f'GlobalLT("UV{m}","LOCALS",{n})', VEZ]
@@ -84,7 +86,7 @@ def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None):
         else:
             alvo = "NearestEnemyOf(Myself)" if quando == "abre" else "Myself"
             v.append(_bloco([*conta, *FALTA[quando]], [*gasta, *(['SetGlobalTimer("UVESCUDO","LOCALS",%d)' % ESCUDO_S] if quando in ("arma", "manto", "imune") else []), f'ForceSpellRES("{m}",{alvo})']))
-    return bebe + "".join(v) + ("" if atras else _bloco(["See(NearestEnemyOf(Myself))"], ["AttackReevaluate(NearestEnemyOf(Myself),30)"]))
+    return bebe + "".join(v)
 
 
 def recua(pocoes, cura=50, perto=8):
@@ -103,6 +105,12 @@ def esqueletos_na_luta(magia, quantos):
     """do clerigo, no comeco do roteiro dele"""
     return _bloco([f'GlobalLT("UV{magia}","LOCALS",{quantos})', VEZ, "See(NearestEnemyOf(Myself))", f"NumCreatureLT([ALLY],{QUANTOS_BICHOS})"],
                   [GASTA, f'IncrementGlobal("UV{magia}","LOCALS",1)', f'ForceSpellRES("{magia}",Myself)']) if quantos > 0 else ""
+
+
+def coragem(quantas, gente=6, magia="SPPR108"):
+    """do clerigo, antes da cura: Remover o Medo de novo em quem entrou em panico, porque a primeira se dissipa"""
+    return "".join(_bloco([f'GlobalLT("UVCORAGEM","LOCALS",{quantas})', VEZ, f"StateCheck(Player{p},STATE_PANIC)", f"!StateCheck(Player{p},STATE_REALLY_DEAD)"],
+                          [GASTA, 'IncrementGlobal("UVCORAGEM","LOCALS",1)', f'ForceSpellRES("{magia}",Player{p})']) for p in range(1, gente + 1)) if quantas > 0 else ""
 
 
 def reencontro(meio, puxa=(), para=(0, 0)):

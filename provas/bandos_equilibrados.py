@@ -32,6 +32,9 @@ NOSSO = re.compile(f"({'|'.join(sorted({b[:7].lower() for b in m.BANDOS}))})\\d"
 MORTOS = ("rdundead", "rdundea2")  # os grupos do BG2 que o pesos_dos_bandos.py também conta
 SOMA_MENOR = 42  # seis pessoas no começo do BG2: daí para cima os grupos do jogo cabem todos na verba
 DECISOES = {"ar5202": "Fica, sem exceção (EET, 30/12/2026). O RDSHAD2 já vem no descanso da própria área, a experiência de 1,96 vez está dentro do teto de 2, e a alternativa era o mesmo bando 100% das vezes."}
+PARTIDA = {  # quantas vezes cada bando saiu, dos logs do provar_bandos_equilibrados.py de 30/12/2026
+    "bg5201": {"rdukobc4": 9, "rdukobo7": 7}, "bg2100": {"rdutasl3": 6, "rduaran4": 6}, "bg3901": {"rdulobo1": 3, "rdulobo7": 2, "rduaran4": 2, "rduaran3": 1},
+    "bg1802": {"rduhobg1": 1, "rdugarr3": 1}, "ar0202": {"rdundea2": 2, "rdundead": 1}, "ar0802": {"rdundea2": 9, "rdundead": 6}, "ar5202": {"rdshad2": 9, "rdundead": 5}}
 SO_ELE, PESADO = "ninguém mais mora ali nem ao lado", "os outros que moram ali dariam mais que o dobro da experiência"
 
 
@@ -254,7 +257,19 @@ def documento(jogo, feitos):
                       "| Área | Ponto | Antes | Depois | Fonte de quem entra, ou o motivo | Experiência |", "|---|---|---|---|---|---|",
                       *(f"| {r['area']} | {r['ponto']} | {lin(r['antes'], r['antes_pesos'])} | " +
                         (f"{lin(r['depois'], r['pesos'])} | {r['fonte']} | {razao(r)} |" if r["depois"] else f"fica | {r['motivo']} | |") for r in feitos),
-                      *(["", "## Pontos decididos", "", *linhas] if (linhas := [f"- **{a}**: {t}" for a, t in DECISOES.items() if any(r["area"] == a for r in feitos)]) else [])]) + "\n"
+                      *(["", "## Pontos decididos", "", *linhas] if (linhas := [f"- **{a}**: {t}" for a, t in DECISOES.items() if any(r["area"] == a for r in feitos)]) else []),
+                      *partida({r["area"] for r in feitos})]) + "\n"
+
+
+def partida(areas):
+    vistas = {a: n for a, n in PARTIDA.items() if a in areas}
+    if not vistas:
+        return []
+    return ["", "## Visto em partida (30/12/2026)", "",
+            f"{len(vistas)} das {len(areas)} áreas, {sum(sum(n.values()) for n in vistas.values())} sorteios: em todas saiu mais de um bando, um por vez, sempre com o número de criaturas da conta.",
+            "Mede quem nasce, não se a luta fica pesada, e são poucos sorteios para conferir a porcentagem. A área da prova é uma cópia só com os pontos, ligados a toda hora; na ar0802 e na ar5202, com criaturas neutras.", "",
+            "| Área | Quantas vezes cada bando saiu |", "|---|---|",
+            *(f"| {a} | {', '.join(f'{b} {q}' for b, q in n.items())} |" for a, n in vistas.items())]
 
 
 def main(argv=None):

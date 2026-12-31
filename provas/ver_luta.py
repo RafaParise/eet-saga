@@ -56,6 +56,18 @@ def autores(log):
     return v
 
 
+def jogadas(log):
+    """{quem bate: [jogadas de ataque, segundo da primeira, segundo da ultima]} dos tres que batem: 7 jogadas em 82 s era fila em volta do chefe, e nao arma fraca (30/12)"""
+    v, t = {q: [0, None, None] for q in PAPEIS[1:4]}, 0
+    for li in log.splitlines():
+        if re.search(r"UVREF luta\b", li):
+            t += PASSO
+        elif (m := re.search(r"UVREF DIARIO (.+?): Roll:.*SpecialAC", li)) and m[1] in v:
+            z = v[m[1]]
+            z[0], z[1], z[2] = z[0] + 1, t if z[1] is None else z[1], t
+    return v
+
+
 def arquivos(sav):
     """[(nome, bytes)] de um BALDUR.SAV"""
     o = 8
@@ -95,6 +107,7 @@ def main(argv=None):
             print(f"   {quem}: {n} de dano em {golpes} golpes, de {a} a {b} s ({n / max(b - a, PASSO):.1f} por segundo)")
         for autor, v in sorted(autores((p / "jogo.log").read_text(encoding="utf-8", errors="replace")).items(), key=lambda x: -sum(x[1].values())):
             print(f"   de {autor}: " + ", ".join(f"{n} em {q}" for q, n in sorted(v.items(), key=lambda x: -x[1])) + ("   FOGO AMIGO" if autor in PAPEIS and set(v) & set(PAPEIS) else ""))
+        print("   jogadas de ataque:", "; ".join(f"{q} {n}" + (f" (de {a} a {b} s)" if n else "") for q, (n, a, b) in jogadas((p / "jogo.log").read_text(encoding="utf-8", errors="replace")).items()))
         print("   mortes:", "; ".join(f"{q} aos {s} s" for s, q in mortes) or "nenhuma")
         saves = sorted((p / "s1").glob("*/BALDUR.SAV"), key=lambda f: f.stat().st_mtime)
         for nome, b in arquivos(saves[-1].read_bytes()) if saves else ():

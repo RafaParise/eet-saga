@@ -40,3 +40,15 @@ def test_pasta_vazia_nao_passa_por_boa(tmp_path):
 def test_diz_quem_bateu_em_quem():
     log = "UVREF DIARIO Mago 1: Sofreu 40 de dano esmagamento de Paladino (20 de dano bonus)\nUVREF DIARIO X: Paladino causou 3 de dano em Belhifet"
     assert v.autores(log) == {"Paladino": {"Mago 1": 40, "Belhifet": 3}}
+
+
+def test_conta_as_jogadas_de_ataque_de_quem_bate():
+    log = "\n".join(["UVREF luta", "UVREF DIARIO Guerreiro: Roll:17 +Luck:1 +SpecialAC:0", "UVREF DIARIO Guerreiro: Roll:6 +DamageMod:2", "UVREF luta", "UVREF DIARIO Guerreiro: Roll:3 +Luck:1 +SpecialAC:0", "UVREF DIARIO Mago 1: Roll:3 +Luck:1 +SpecialAC:0"])
+    assert v.jogadas(log) == {"Guerreiro": [2, 2, 4], "Patrulheiro": [0, None, None], "Paladino": [0, None, None]}
+
+
+def test_o_programa_inteiro_le_uma_pasta(tmp_path, capsys):
+    (tmp_path / "jogo.log").write_text(LOG + "UVREF DIARIO Guerreiro: Roll:17 +Luck:1 +SpecialAC:0\n")
+    assert v.main([str(tmp_path)]) == 0
+    fala = capsys.readouterr().out
+    assert "Guerreiro 1 (de 6 a 6 s)" in fala and "Tazok aos 6 s" in fala

@@ -166,6 +166,13 @@ def test_a_decisao_da_area_sai_no_documento_so_quando_ela_esta_nele():
     assert "Pontos decididos" not in b.documento(Path("x"), [r | {"area": "ar0001"}])
 
 
+def test_a_partida_entra_no_documento_so_com_as_areas_dele():
+    r = {"area": "ar0202", "ponto": 1, "antes": ["rdundea2"], "antes_pesos": [1], "depois": None, "fonte": "", "motivo": "m"}
+    doc = b.documento(Path("x"), [r])
+    assert "1 das 1 áreas, 3 sorteios" in doc and "| ar0202 | rdundea2 2, rdundead 1 |" in doc and "| bg5201 |" not in doc
+    assert "Visto em partida" not in b.documento(Path("x"), [r | {"area": "ar0001"}])
+
+
 def test_a_area_da_prova_fica_so_com_os_pontos():
     import struct
 

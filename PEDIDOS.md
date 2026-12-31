@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 141 |
+| Concluído | 143 |
 | Provado em cópia | 27 |
 | Em andamento | 115 |
-| Na fila | 9 |
-| Aguarda decisão | 5 |
+| Na fila | 13 |
+| Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
-| **Total** | **377** |
+| **Total** | **381** |
 
-## ✅ Concluído (141)
+## ✅ Concluído (143)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -158,6 +158,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P300 | Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma | Tabela tipo x jogo x variante (encantamento e elemento) aprovada por ele, com a fonte de cada uma nos livros de AD&D ou nos jogos; na versão final: programa em 0 para inimigo da saga que algum tipo de arremesso não consiga ferir com o que se compra naquele ponto (encantamento exigido, resistência e imunidade), sem variante forte demais para o jogo; nome, descrição, ícone e projétil próprios; partida com cada tipo contra inimigo imune à arma comum |
 | P326 | Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada | Ele recebe a recomendação com o motivo e o que se perde; a cópia só sai com o sim dele |
 | P358 | Liberar espaço no disco do PC, começando pelas cópias de prova velhas da EET | Df do /var/home com 40 GB livres ou mais, sem apagar cópia de que prova ou teste depende, nem jogo comprado sem o sim dele |
+| P368 | Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto | Tabela com cada característica da ficha, do retrato e do texto e o trecho da biografia que a desenvolve, para os 6; ele leu e aprovou |
+| P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
 
 ## 🧪 Provado em cópia (27)
 
@@ -311,7 +313,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P376 | Golens no passo do livro, em todos os jogos | Na versão final: programa lista 100% das fichas de golem de todos os jogos com o corpo e o passo; cada tipo anda no número do Monstrous Manual convertido pela escala do jogo (homem 12 no livro = 9 no jogo: carne 6, barro 5,25, pedra e ferro 4,5), 0 fora sem motivo escrito; o de barro guarda a aceleração do livro; passo visto em partida |
 | P377 | A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo) | Na versão final: programa lista 100% das criaturas que existem em mais de um jogo com o corpo de cada ficha; 0 criatura com corpos diferentes sem motivo escrito (enredo ou criatura de fato diferente); golem de carne sem o corpo do de barro nem o do ogrillon; fotos em partida para o Rafael ver |
 
-## 📋 Na fila (9)
+## 📋 Na fila (13)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -324,16 +326,18 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P373 | Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate | Foto de cada tela com os 6: rosto inteiro, centrado e nítido em cada tamanho, sem corte nem distorção; programa confere medida e arquivo dos três tamanhos |
 | P374 | Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão | Na versão final: docs com cada raça nova jogável, cada característica com fonte (livro e página, ou Baldur's Gate 3/5ª edição com a conta da conversão) e a história dela nos Reinos; programa em 0 para característica sem fonte; equipe_de_racas.py em 0 (nenhuma obrigatória nem morta); efeito de cada uma medido em jogo, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
+| P378 | Feitiço único de cada um dos seis, só dele, que reflita a biografia (além da habilidade especial e da passiva do P370) | Cada um dos 6 com feitiço próprio ligado a um trecho citado da biografia, com fonte e conta (lei do equilíbrio, P341), texto e ícone no jogo, lançado em partida; nenhum outro personagem o recebe |
+| P379 | Os itens citados nas biografias dos seis existem no jogo como itens únicos, mágicos ou não conforme o texto (exemplos dele: a carta da mãe do Rafael, que ficou com a Elowen; o martelo da Bodil), com bônus pequeno, como os itens que vêm com os companheiros | Programa lista 100% dos objetos citados nas 6 biografias, cada um com o trecho e a decisão (item, já existe no jogo, ou fora com motivo escrito); cada item com nome, descrição tirada da biografia e ícone; nenhum melhor que o item comum de companheiro do mesmo nível (P341); vistos no inventário em partida |
+| P380 | Capacete personalizado para cada um dos seis | 6 capacetes, um por pessoa, com nome, descrição e aparência ligados à biografia (o da Bodil: chifres de touro), sem bônus acima do capacete comum; foto de cada um vestido, no jogo e no inventário |
+| P381 | Chão do Black Pits 1 só para a equipe dele: armas de qualidade das perícias de cada um com um pacote de munição cheio, escudos de qualidade, botas e braceletes comuns, o capacete de cada um e os poucos itens da biografia; SEM armaduras (muda o P7, que punha um de cada capacete) | Programa compara o monte com as perícias das 6 fichas: toda perícia com a sua arma de qualidade, toda arma de tiro ou arremesso com a pilha cheia, 0 armadura, 0 item fora da lista; foto do monte aberto em partida; com outra equipe o monte continua como hoje |
 
-## 💬 Aguarda decisão (5)
+## 💬 Aguarda decisão (3)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
 | P9 | Pacotes de voz completos do BG1, BG2 e IWD1 na criação | Vozes_jogador.py --conferir na versão final sai 0 e o Rafael ouve |
 | P220 | Palavras de feitiço sem texto publicado (as ocultas) identificadas pelo SOM, com as melhores ferramentas de áudio gratuitas, e legendadas | Docs com a lista de 100% dos sons de conjuração: o que se ouve, como foi achado (texto publicado com fonte, ou transcrição de pelo menos duas ferramentas ou modelos que concordam) e o grau de certeza de cada um; o que as ferramentas não concordam fica marcado como duvidoso e vai ao Rafael para ouvir, nunca inventado; 0 som sem linha; teste com saída 0 |
 | P225 | Planescape: Torment, do mesmo mundo: só depois do EET pronto com todos os pedidos dele contemplados; aí decidimos JUNTOS como integrar o jogo à saga e as adaptações | Com o EET entregue (os outros pedidos fechados), ele escolhe como o Planescape entra, e o jogo entra do jeito escolhido; antes disso nada de Planescape se instala nem se desenha |
-| P368 | Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto | Tabela com cada característica da ficha, do retrato e do texto e o trecho da biografia que a desenvolve, para os 6; ele leu e aprovou |
-| P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
 
 ## 💡 Guardado para a versão 2 (77)
 

@@ -295,3 +295,11 @@ def test_no_legado_todo_chefe_tem_alvo_e_o_piloto_antigo_segue_igual():
     assert set(p.ALVO_LEGADO) == set(p.CHEFES) and set(p.PRIMEIRO) == {"sarevok"} and p.ALVO_LEGADO["sarevok"] == p.PRIMEIRO["sarevok"]
     r = p.roteiro(p.ALVO_LEGADO["gemeos"], legado=True)
     assert r.index('AttackReevaluate("Isair2"') < r.index('AttackReevaluate("Madae2"') < r.index("AttackReevaluate(NearestEnemyOf")
+
+
+def test_a_receita_espera_o_preparo_mais_longo_e_a_luta_inteira():
+    r = p.receita(p.TETO_LEGADO).split()
+    maior = 4 + max(map(len, p.SECA.values()))
+    preparo = sum(ms for ms, _ in p.fases(lambda a: a, ["uvch00"], {}, ("X",), [], maior, False, True)[:7]) / 1000
+    assert preparo < 40 * r.count("log:UVREF.salvo0[.]") - 20
+    assert 40 * r.count("log:UVREF.(VENCEU|TEMPO|DERROTA)") > p.TETO_LEGADO + 60

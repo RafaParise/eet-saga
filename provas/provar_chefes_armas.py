@@ -67,6 +67,9 @@ ANIMAR = "SPPR301"
 # So no Legado, e igual para toda arma. O que o Rafael compra e usa (COMPRAS-BLACK-PITS.md): botas de velocidade nos seis e, para os magos, as varas de Invocacao e de Paralisacao
 VESTE_LEGADO = {"sarevok": {BOTAS: "BOOT01"}}
 VARAS = {"sarevok": (("WAND10", 10), ("WAND04", 10))}
+# A Crom Faeyr da Forca 25 a quem a leva, e foi ela que matou o Isair (663 dos 888 de dano, 30/12); os outros, com 18/75, erram por pouco a CA -12 do Belhifet. Sem isto a prova mede a Forca, nao a arma: as mesmas pocoes do Sarevok em todo chefe
+FORCA_LEGADO, VELOZ_LEGADO = ("POTN04", "POTN05"), 2
+CORAGEM = 2  # Remover o Medo durante a luta: sai das curas do circulo 1
 # pocao de Resistir ao Fogo antes da luta: raio solar do Balthazar 28 a 34 em cada um dos seis de uma vez; chamas do Matador 114 e 125; do Belhifet 36 a 62
 SECA = dict.fromkeys(("balthazar", "irenicus", "belhifet-dragonspear"), ("POTN02",))
 PUXA = {"balthazar": ("balth",)}
@@ -107,7 +110,7 @@ function uvDiario()
       i = i - 1
     end
   end
-  for k = i + 1, n do uvLog('DIARIO ' .. tostring(c[k]):gsub('%^0x' .. ('%x'):rep(8), ''):gsub('%^%-', ''):gsub('%s+', ' '):sub(1, 220)) end
+  for k = i + 1, n do uvLog('DIARIO ' .. tostring(c[k]):gsub('%^0x' .. ('%x'):rep(8), ''):gsub('%^%-', ''):gsub('%s+', ' '):sub(1, 420)) end
   uvLido, uvCauda = n, {[0] = c[n], c[n - 1], c[n - 2]}
 end
 function uvLuta(vars, teto)
@@ -420,10 +423,16 @@ def fases(E, copias, globais, vence, preparo=(), goles=2, com_mago=False, legado
     junta = " ".join(E(f"ActionOverride(Player{i + 1},JumpToPoint([{a}.{b}]))") for i, (a, b) in enumerate(lugares))
     reza = " ".join(E(f'ActionOverride(Player1,ReallyForceSpellRES("{m}",Player1))') for m in preparo) or "uvLog('sem preparo')"
     poe = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"TalkedToGorion": 1, **globais}.items())
-    cria = " ".join(E(f'ActionOverride(Player1,CreateCreature("{c}",[{a}.{b}],0))') for c, (a, b) in zip(copias, lugares_dos_chefes(len(copias))))
+    olha = E(f"MoveViewPoint([{x}.{y}],INSTANT)") + " "  # a luta saia cortada no canto da foto
+    cria = olha + " ".join(E(f'ActionOverride(Player1,CreateCreature("{c}",[{a}.{b}],0))') for c, (a, b) in zip(copias, lugares_dos_chefes(len(copias))))
     lista = "{" + ",".join(f"'{v}'" for v in vence) + "}"
     return [(800, "uvLog('comeca')"), (1500, E('ActionOverride("imoen2",DestroySelf())') + " " + poe), (2500, junta), (16000 + 6000 * (goles - 2), "uvLog('bebem')"), (3000, reza), (1500, E("SaveGame(1)")), (2500, "uvLog('salvo0.')"), (1500, "uvDiario() " + cria), (2000, f"uvLog('luta') uvLuta({lista}, {TETO})"),
             (3000, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), (400, "uvLog('fim')")]
+
+
+def receita(teto):
+    """o que a ferramenta de fotos espera. log: desiste em 40 s, repetido soma; o preparo com mais uma pocao leva uns 40, e a prova matava jogo sao como se tivesse caido (30/12, 4 lutas)"""
+    return "log:UVREF.salvo0[.] log:UVREF.salvo0[.] saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (teto // 40 + 3) + "foto:fim log:UVREF.fim saves:s1,0"
 
 
 def marca_legado(gam, liga):
@@ -536,14 +545,17 @@ def main(argv=None):
             i, nc = list(CHEFES).index(c), nivel_de(niveis, CLERIGO, xp)
             curas, preparo = com_esqueletos(curas_de(vagas_c, nc), preparo_de(vagas_c, nc), 9 if novo else ESQUELETOS.get(c, 0))
             extra = 0
+            medo = min(CORAGEM, curas[1]) if novo else 0
+            curas[1] -= medo
+            forca, veloz = (FORCA_LEGADO, VELOZ_LEGADO) if novo else (FORCA.get(c, ()), VELOZ.get(c, 0))
             if novo:  # dois antes da luta, os outros quando faltar gente na frente
                 extra = max(0, preparo.count(ANIMAR) - 2)
                 preparo = [m for m in preparo if m != ANIMAR] + [ANIMAR] * min(2, preparo.count(ANIMAR))
             seca = SECA.get(c, ()) if novo else ()
             alvos = (ALVO_LEGADO if novo else PRIMEIRO).get(c, ())
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), FORCA.get(c, ()), VELOZ.get(c, 0), BEBE_COM.get(c, 50), novo, seca))
-                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(ATRAS, PUXA.get(c, ()), (MEIO[0] + LADO, MEIO[1])) if novo else ""))
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca))
+                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(ATRAS, PUXA.get(c, ()), (MEIO[0] + LADO, MEIO[1])) + tl.coragem(medo) if novo else ""))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             calca = VESTE_LEGADO.get(c, {}) if novo else {}
             veste = [{**v, **calca} for v in EQUIPE.get(c, ({},) * (len(GENTE) + 1))]
@@ -561,7 +573,7 @@ def main(argv=None):
                     postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_mago(MAGIAS_DO_MAGO, PRIMEIRO.get(c, ()), BEBE_COM.get(c, 50)))
                     print(f"   mago {nm} no lugar do ultimo: {MAGIAS_DO_MAGO}", flush=True)
                 gente.pop()
-            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, (*FORCA.get(c, ()), *seca), VELOZ.get(c, 0)) for z, n, x, m in gente]
+            fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, (*forca, *seca), veloz) for z, n, x, m in gente]
             for veste_m in ([COM_MAGO["sarevok"]] * 2 if novo else [COM_MAGO[c]] if c in COM_MAGO else []):
                 fichas.append(ficha(MAGO, nm, {"arq": BASTAO, "duas": True}, ler_(BASTAO, "itm")[0x31], momento, salva_m, False, f"UVMAGO{i}", {**veste_m, **calca}, seca if novo else (), 0, VARAS.get(c, ()) if novo else ()))
             cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, 4 + len(seca) if novo else 3 if c in FORCA else 2, c in COM_MAGO, novo, a.magos_atras), a.destino / f"base-{nome}"
@@ -576,7 +588,7 @@ def main(argv=None):
         if a.listar:
             return 0
         a.destino.mkdir(parents=True, exist_ok=True)
-        passos = "log:UVREF.salvo0[.] saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (TETO // 45 + 3) + "foto:fim log:UVREF.fim saves:s1,0"
+        passos = receita(TETO)
         for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=a.juntos, extra=LUA, ini=() if a.normal else LEGADO, ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=TETO + 240,
                                      postos={a.copia / "override" / n: b for n, b in postos.items()}).items():
             print(*(f"   {nome}: {y}" for y in ditas if y.startswith(("ERRO", "nao", "VENCEU", "TEMPO", "DERROTA"))), sep="\n", flush=True)
