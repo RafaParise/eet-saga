@@ -227,3 +227,5 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2570 | Encontros do descanso e das masmorras sorteados entre os moradores do lugar, com magos e clérigos, em número à altura da equipe |
 | 2580 | Golpe com arma de duas mãos soma uma vez e meia a Força no dano |
 | 2600 | Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite |
+| 2610 | Faixas de Foco e Amuleto de Barreiras com o número da fonte, para nenhum dos dois ser obrigatório |
+| 2630 | Armas Algoz e mata-gigantes: o bônus vale para o dono, e só contra o inimigo que a descrição diz; Faca da Chama com 5% |

@@ -276,9 +276,9 @@ def tph(letras):
 
 
 def sem_cor(b):
-    """o item sem as letras do boneco e sem os efeitos de cor (7), que o 1160 acrescenta, nem o que os componentes das armas mudam depois (dano contra grandes, 179; tipo de dano; texto; o treino do arco do 2270, conferido em cadencia_de_longe.py; a Forca de longe do 2280, conferida em forca_de_longe.py): cabecalho, ataques e efeitos em ordem"""
+    """o item sem as letras do boneco e sem os efeitos de cor (7), que o 1160 acrescenta, nem o que os componentes das armas mudam depois (dano contra grandes, 179; tipo de dano; texto; o treino do arco do 2270, conferido em cadencia_de_longe.py; a Forca de longe do 2280, conferida em forca_de_longe.py; a das duas maos e a do arremesso, 2580 e 2600): cabecalho, ataques e efeitos em ordem"""
     ph, nh, pf, ig, ng = struct.unpack_from("<IHIHH", b, 0x64)
-    ef = lambda i, k: [bytes(b[o:o + 48]) for o in range(pf + 48 * i, pf + 48 * (i + k), 48) if (op := struct.unpack_from("<H", b, o)[0]) not in (7, 179) and not (op == 177 and bytes(b[o + 20:o + 28]).rstrip(b"\0").upper() in (b"UVARCP", b"UVARCT")) and not (op == 272 and bytes(b[o + 20:o + 28]).rstrip(b"\0").upper() in (b"UVFLVD", b"UVFLVQ", b"UVFLVF"))]  # noqa: E731
+    ef = lambda i, k: [bytes(b[o:o + 48]) for o in range(pf + 48 * i, pf + 48 * (i + k), 48) if (op := struct.unpack_from("<H", b, o)[0]) not in (7, 179) and not (op == 177 and bytes(b[o + 20:o + 28]).rstrip(b"\0").upper() in (b"UVARCP", b"UVARCT")) and not (op == 272 and bytes(b[o + 20:o + 28]).rstrip(b"\0").upper() in (b"UVFLVD", b"UVFLVQ", b"UVFLVF", b"UVF2V", b"UVF3V", b"UVF3W"))]  # noqa: E731
     vigiada = any(x in bytes(b[pf + 48 * ig:pf + 48 * (ig + ng)]).upper() for x in (b"UVFLVD", b"UVFLVQ", b"UVFLVF"))
     b = bytearray(b)
     for o in range(ph, ph + 56 * nh, 56):  # arma de longe que se larga: as marcas da Forca (1, 4 e 8) sao do 2280

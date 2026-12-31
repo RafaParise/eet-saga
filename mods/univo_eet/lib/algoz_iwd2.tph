@@ -1,0 +1,72 @@
+// P19 (parise-linux, 30/12/2026): as armas Algoz do Icewind Dale 2 fazem o que a descricao diz, e a Faca da Chama volta a 5. Medidas e fontes: ITENS-IWD2-DECISOES.md
+// O conversor punha os +2 de ataque por ZZL6MA.eff (opcode 278 em quem recebe): com alvo 2 o bonus ia para o INIMIGO atingido, a cada golpe; com alvo 1 pedia que o DONO fosse goblin ou morto-vivo.
+// Agora: opcode 178 no item, como os arcos de Dragonspear (bdbow01), e magia propria com 2d6+2. A EFFUHC1 (2d6) fica: as armas sagradas, malignas, ordeiras e caoticas usam a mesma. Repetir nao muda.
+COPY_EXISTING ~effuhc1.spl~ ~override/uvalg1.spl~
+  SET uv_t = 0
+  READ_LONG 0x64 uv_h
+  READ_LONG 0x6a uv_e
+  READ_SHORT (uv_h + 0x1e) uv_n
+  READ_SHORT (uv_h + 0x20) uv_p
+  FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+    PATCH_IF SHORT_AT (uv_e + 0x30 * uv_i) = 12 BEGIN
+      WRITE_LONG (uv_e + 0x30 * uv_i + 4) 2
+      SET uv_t += 1
+    END
+  END
+  PATCH_IF uv_t != 1 BEGIN PATCH_FAIL ~algoz_iwd2: EFFUHC1 mudou, %uv_t% efeitos de dano e nao 1~ END
+
+COPY_EXISTING ~uvalg1.spl~ ~override/uvalg2.spl~ // o mata-gigantes: 1d6+2
+  READ_LONG 0x64 uv_h
+  READ_LONG 0x6a uv_e
+  READ_SHORT (uv_h + 0x20) uv_p
+  WRITE_LONG (uv_e + 0x30 * uv_p + 0x1c) 1
+
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG 0x64 uv_h
+    READ_SHORT 0x68 uv_n
+    READ_LONG 0x6a uv_e
+    READ_SHORT 0x6e uv_p
+    READ_SHORT 0x70 uv_q
+    SET uv_fim = uv_p + uv_q // os efeitos do item e os das habilidades, numa lista so
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      SET uv_x = SHORT_AT (uv_h + 0x38 * uv_i + 0x1e) + SHORT_AT (uv_h + 0x38 * uv_i + 0x20)
+      PATCH_IF uv_x > uv_fim BEGIN SET uv_fim = uv_x END
+    END
+    SET uv_r = 0 - 1
+    FOR (uv_i = 0; uv_i < uv_fim; ++uv_i) BEGIN
+      SET uv_o = uv_e + 0x30 * uv_i
+      PATCH_IF SHORT_AT uv_o = 177 BEGIN
+        READ_ASCII (uv_o + 0x14) uv_s (8) NULL
+        PATCH_IF ~%uv_s%~ STRING_EQUAL_CASE ~ZZL6MA~ BEGIN
+          READ_LONG (uv_o + 4) uv_r
+          READ_LONG (uv_o + 8) uv_f
+        END
+      END
+    END
+    PATCH_IF uv_r >= 0 BEGIN
+      PATCH_IF uv_r = 0 AND uv_f = 2 BEGIN // o mata-gigantes pedia "qualquer um": o +2 valia contra todos, e o 1d6 tambem (decisao da EET, 30/12/2026: vale a descricao, so contra gigante)
+        SET uv_r = 142
+        SET uv_f = 4
+        LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 0 match_opcode = 12 match_parameter1 = 0 opcode = 326 parameter1 = 142 parameter2 = 104 dicenumber = 0 dicesize = 0 STR_VAR resource = ~UVALG2~ END
+      END
+      LPF DELETE_EFFECT INT_VAR match_opcode = 177 STR_VAR match_resource = ~ZZL6MA~ END
+      LPF ALTER_EFFECT INT_VAR silent = 1 match_opcode = 326 STR_VAR match_resource = ~EFFUHC1~ resource = ~UVALG1~ END
+      LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 178 target = 1 timing = 2 parameter1 = uv_r parameter2 = uv_f special = 2 END
+    END
+  END
+BUT_ONLY
+
+// Faca da Chama e a copia dela vendida na saga: o original e "1/- Magic Resistance"; o conversor da 5 por ponto nos outros 21 itens e deu 10 so aqui
+// Reconhecida pelo icone (IDAGGM0) com o 10: as outras adagas do mesmo icone tem 5 ou nada
+COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_SHORT 0x1c uv_t
+    PATCH_IF uv_t = 16 BEGIN
+      READ_ASCII 0x3a uv_s (8) NULL
+      PATCH_IF ~%uv_s%~ STRING_EQUAL_CASE ~IDAGGM0~ BEGIN
+        LPF ALTER_EFFECT INT_VAR silent = 1 check_headers = 0 match_opcode = 166 match_parameter1 = 10 parameter1 = 5 END
+      END
+    END
+  END
+BUT_ONLY

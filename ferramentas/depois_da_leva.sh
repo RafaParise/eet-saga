@@ -39,13 +39,13 @@ fi
 p retratos-da-base python3 ferramentas/retratos_da_base.py "$C" --base "$HOME/Jogos/EET-iwd/eet" --aplicar || fim 1 retratos-da-base
 p grafia python3 "$E/grafia_override.py" "$C" --aplicar || fim 1 grafia  # o WeiDU regrava na grafia do mod
 p conf-municao python3 "$E/conferir_municao.py" "$C" & p conf-gemeas python3 "$E/conferir_gemeas.py" "$C" & p conf-p26 python3 "$E/conferir_p26.py" "$C" & wait
-p conf-teto python3 "$E/conferir_teto_arremesso.py" "$C" & p conf-arremesso python3 ferramentas/arremesso_variantes.py "$C" --conferir & wait
+p conf-teto python3 "$E/conferir_teto_arremesso.py" "$C" & p conf-arremesso python3 ferramentas/arremesso_variantes.py "$C" --conferir & p conf-linhas python3 ferramentas/linhas_fixas.py conferir "$C" & wait
 python3 -c 'import struct,sys
 from pathlib import Path
 o={x.name.lower():x for x in Path(sys.argv[1],"override").iterdir()}
 v=[struct.unpack_from("<I",o[f"uvj{n}.itm"].read_bytes(),0x34)[0] for n in (465,466)]
 print("martelos do Norte:",v); sys.exit(v!=[30,52])' "$C" || fim 1 "preco dos martelos"
-for n in conf-municao conf-gemeas conf-p26 conf-teto conf-arremesso; do tail -1 "$Q/$n.txt" | cut -c1-160 | sed "s/^/  $n: /"; [ "$(cat "$Q/$n.passo")" = 0 ] || ruins="${ruins:-} $n"; done
+for n in conf-municao conf-gemeas conf-p26 conf-teto conf-arremesso conf-linhas; do tail -1 "$Q/$n.txt" | cut -c1-160 | sed "s/^/  $n: /"; [ "$(cat "$Q/$n.passo")" = 0 ] || ruins="${ruins:-} $n"; done
 [ -z "${ruins:-}" ] || fim 1 "reprovou:$ruins"
 export Q=$Q/leitura; mkdir -p "$Q"; rm -f "$Q"/*.saida
 # 3 nucleos: com os 8, em 28/12 a carga foi a 160 e o sistema matou processos por falta de memoria

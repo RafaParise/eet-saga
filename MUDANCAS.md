@@ -4,11 +4,43 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Merge branch 'trab-armas-equipe'
+- P374 e P375: racas novas no padrão das classes; provas de luta no Legado de Bhaal
+- Leva 17: equipe_de_racas aceita raça que a copia ainda não tem; motivo da Cota de Malha do Bufão
+- P19: componente 2630, Algoz e mata-gigantes com o bônus no dono e so contra o tipo certo; Faca da Chama com 5; conferidor e teste
+- Conferidores conhecem a leva 17: opções do alinhamento, marcas de Força do 2580 e 2600, cópias uvy do 2570
+- Merge branch 'main' into trab-armas-equipe
+- P341: busca da equipe sem o ruido de vestir (10% para menos de 1%) e com memória por equipe
+- Biografia do Rafael: sai o nome Jondalar, que contradizia o prologo do jogo
+- BIOGRAFIAS: clero de Eilistraee e Jondalar conferidos
+- P360 a P368: biografias revistas e sobrenomes nas fichas, so depois de o Rafael ler (LIDAS.txt)
+- P341: a busca da equipe com itens disputa os itens e a vaga; quatro ordens de partida e troca entre duas pessoas
+- Depois_da_leva: toda leva confere as linhas do splprot com número escrito a mão
+- Merge branch 'racas-junta' into trab-armas-equipe
+- P240: BG4900 certa com 3 e 6 pessoas; o comentário diz so o que foi medido
+- P318: linhas do splprot com número escrito a mão ficam com a vaga reservada; a linha 210 saindo do meio invertia os poderes de todo companheiro
+- P368 e P371: olhos e aparencia do retrato no texto, e o motivo de cada saida de casa; rascunho das habilidades próprias
+- P367: o contato de cada um com o deus patrono, os atributos explicados e o que não fazia sentido
+- P366: quem captura e Baeloth; o djinni so na Fortaleza da Vela; cada captura com o seu motivo
+- P360 a P365: as seis biografias reescritas, com fontes, nomes e um motivo para o encontro; conferidor de 265 fatos
+- Refazer_aparencia: o univo_modelos e montado de novo, porque o pacote velho tirava os corpos novos da janela
+- Corpo_fica: números dos 26 modelos das racas novas; os 250 de antes não mudaram
 - P360 a P363: biografias da equipe revisadas, fatos oficiais, nomes e referencias dos Reinos
+- Equipe_de_itens: num ramo, os programas do ramo valem sobre os da pasta principal
+- Merge branches 'main' and 'racas-junta' into trab-armas-equipe
+- Racas: a conta dos estados livres vem antes de tirar qualquer componente, e para com o número se faltar
+- Corpo_fica: a marca do corpo passa a nove bits (260 modelos e 16 antigos não cabiam em 255); número velho não muda
 - P239, 28 pontos com um bando dominante
+- Racas: os blocos de uma instalação anterior saem do roteiro de mundo antes de entrarem os novos (o univo_eet guarda o baldur.bcs inteiro)
 - P314 com a lança suspensa em Dragonspear
 - Leva 17 montando
-- Merge branch 'trab-armas-equipe'
+- Docs: a página da tabela 48 do DMG
+- P341: componente 2610, Faixas de Foco (5%) e Amuleto de Barreiras (20%) com o número da fonte; a conta do que se alcança respeita a marca de não cair
+- Gerar_racas: a confusão da pixie aceita a magia com efeito de quem conjura, e feitiço nosso copiado por outro mod da casa pode ser regravado
+- Gerar_aparencias: a mesma regra de dono dos corpos (nossos), num lugar so
+- Provar_bandos: com mais de uma pessoa toda segunda troca de area se perdia; agora vai um por um e o registro diz a area de verdade
+- Gerar_corpos: numa copia com o univo_eet por cima, os corpos dele ficam; refazer_aparencia le o WeiDU.log em latin-1
+- Refazer_aparencia: devolve tudo o que cai junto (2320 do univo_eet e univo_modelos), e o gerador aceita os corpos nossos que a munição guardou
 - P321: motivo da Capa de Shandalar (peça de missão); leitura equilibrio-de-itens em 0 na leva 16
 - P182, P333 e P337: a troca de alinhamento nasce ligada (2200) e as magias escrevem o alinhamento (2290, parte 14), com o sim do Rafael
 - Divisão do trabalho
@@ -285,7 +317,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P322: prova da biblioteca, lista da duração da Escultura; compra conta a pilha
 - P331 e P333: atos_morais.py, juizo_dos_atos.py e ganhos_por_lado.py; a régua proposta com fonte
 - P322: os ultimos 19 poderes das fichas (biblioteca sabe quem lançou cada efeito); retratos da base no depois_da_leva
-- Leva3c: retratos repostos pela ficha instalada; mão mede o malho pela haste; cor herda o motivo de fabrica da mae; poderes com fonte de Mask e motivo das lâminas; texto das Lâminas de Energia
+- Leva3c: retratos repostos pela ficha instalada; mão mede o malho pela haste; cor herda o motivo de fabrica da mãe; poderes com fonte de Mask e motivo das lâminas; texto das Lâminas de Energia
 - P322: o feitiço de resposta (232) mira em quem bateu, não em quem lança
 - Leva: a bastarda de duas mãos golpeia como a espada de duas mãos (48/32/20); conferidores conhecem a irmã
 - P322: desvairado pela tabela que o motor le; proteção contra o próprio feitiço sempre no fim; prova ignora a marca da aura

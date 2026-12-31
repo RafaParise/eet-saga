@@ -33,7 +33,7 @@ TETO = {"BP": 2, "BG1": 2, "SoD": 2, "IWD1": 3}  # maior encantamento a venda; o
 VENDA = {"pergaminho": (1, 2), "pocao": (1, 5), "varinha": (10, 1), "municao": (20, 5), "equipamento": (1, 1), "bolsa": (1, 1)}  # lote (cargas), estoque
 # fontes na saga inteira para ser mercadoria e nao achado (auditado pelos nomes em 24/12/2026); toda magia em pergaminho conta
 MINIMO = {"pergaminho": 1, "pocao": 4, "varinha": 3, "municao": 5, "equipamento": 5, "bolsa": 5, "outro": 5}
-COPIA = re.compile(r"uv[xz]\d+$")  # ficha copiada pelos bandos e emboscadas (1660, 1720): nao e fonte nova; a flecha do rktskelr virou "comum" so pelas copias dele (26/12)
+COPIA = re.compile(r"uv[xyz]\d+$")  # ficha copiada pelos bandos, emboscadas e encontros do descanso (1660, 1720, 2570): nao e fonte nova; a flecha do rktskelr virou "comum" so pelas copias dele (26/12)
 PRATELEIRA = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/vender_o_resto.tph"  # o que o 2430 pos numa loja nao vira "comum" por isso: a venda dele nao e fonte nova (leva 14, 30/12)
 SEMPRE = {"rgwandc1"}  # estojo de varinhas: bolsa comum, de um mod que so a vende no BG2
 NUNCA = {"colar", "anel", "botas velhas"}  # joia sem poder e sucata

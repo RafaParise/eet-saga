@@ -128,3 +128,18 @@ def test_cabeca_desenhada_tem_contorno_e_a_pixie_ganha_asas_sem_cobrir_o_corpo()
     novo = corpo.copy()
     c.asas_e_antenas(novo, "pixie", c.TELA_X + 62, c.TELA_Y + 80, .8)
     assert (novo[corpo > 0] == 30).all() and ((novo >= 4) & (novo < 16)).sum() > 150
+
+
+def test_nome_que_ja_esta_no_jogo_nosso_refaz_dos_gigantes_fica_e_de_terceiro_reprova(tmp_path):
+    from types import SimpleNamespace as N
+
+    import pytest
+    for d, n in (("univo_aparencia/dados/bam0", "ZGMB1G1"), ("univo_eet/gigantes", "ZRMB1G1")):
+        (tmp_path / d).mkdir(parents=True)
+        (tmp_path / d / f"{n}.BAM").touch()
+    (tmp_path / "WeiDU.log").touch()
+    k = lambda *mais: N(k=N(r={(n, c.BAM): 0 for n in ("CHMB1G1", "CDMB1G1", *mais)}, ov={}, j=tmp_path))  # noqa: E731
+    feito = dict(c.tarefas(k("ZGMB1G1", "ZRMB1G1")))
+    assert "ZGMB1G1" in feito and "ZRMB1G1" not in feito and "ZRMB1G1" in dict(c.tarefas(k()))
+    with pytest.raises(AssertionError):
+        c.tarefas(k("ZGFB1G1", "CHFB1G1"))

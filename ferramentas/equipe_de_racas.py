@@ -134,7 +134,8 @@ def main(argv=None):
     racas = jr.ler_jogo(a.jogo)
     for n, r in json.loads((jc.RAIZ / "docs/racas-jogaveis.json").read_text(encoding="utf-8"))["racas"].items():
         if any("criatura grande" in x for x in r["outros"]):
-            next(o for k, (_, o) in racas.items() if k.lower() == n)["grande"] = 1
+            for o in [o for k, (_, o) in racas.items() if k.lower() == n]:  # raca do documento que esta copia ainda nao tem: quem acusa e o corpos_racas.py
+                o["grande"] = 1
     with ProcessPoolExecutor(4) as p:
         contas = [c for cs in p.map(um, [(str(a.jogo), n, racas, a.fonte) for n in map(int, a.niveis.split(","))]) for c in cs]
     ob, mortas, com = resumo(contas)

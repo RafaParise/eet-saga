@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import linhas_fixas  # noqa: E402
 import poderes_do_livro as pl  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
@@ -600,6 +601,20 @@ def cabeca(degraus, alvo=5, alcance=1, proj=1, vel=0, marcas=0x2004000, livro=b"
     return bytes(s + b"".join(c for _, c in degraus))
 
 
+def sem_os_da_classe(nomes, nivel):
+    """os poderes prontos de uma ficha menos os que a classe dela ja tem NESTE nivel; poder de nivel que ela nao alcancou fica na lista e reprova quem compara (30/12: o de 21 numa ficha de 1)"""
+    kit_de = {c: k for k, c in CODIGO.items()}
+    out, dados = [], {}
+    for n in nomes:
+        kit = kit_de.get(n[2:4]) if re.fullmatch(r"UV..\d\d", n) else None
+        meus = [p.niveis for p in pl.PODERES if p.kit == kit] if kit else []
+        i = int(n[4:6]) - 1 if meus else -1
+        dados[n] = dados.get(n, 0) + 1
+        if not (0 <= i < len(meus)) or dados[n] > sum(x <= nivel for x in meus[i]):
+            out.append(n)
+    return out
+
+
 def tabelas(l):
     """{kit: (tabela, strref da descricao)}, da kitlist e da clastext do jogo"""
     out = {k: [t, None] for k, t in ({k: t for k, (t, _) in PURAS.items()} | SEM_KIT).items()}
@@ -687,7 +702,7 @@ def barreira_muda(b):
 def tph(m, l, pasta):
     f, t = fichas(), tabelas(l)
     out = ["// gerado por ferramentas/classes_do_livro.py montar: nao editar"]
-    out += [f"APPEND ~splprot.2da~ ~{m.prot[n[0]]}_{' '.join(n)}~ UNLESS ~{n[0]}~" for n in m.novas]
+    out.append(linhas_fixas.com_reserva("\n".join(f"APPEND ~splprot.2da~ ~{m.prot[n[0]]}_{' '.join(n)}~ UNLESS ~{n[0]}~" for n in m.novas)))
     if m.spl:
         out += [f"APPEND ~splstate.ids~ ~{n} {x}~ UNLESS ~{x}~" for n, x in ESTADOS.items()]
     for pro, (mae, campos) in AREAS.items():

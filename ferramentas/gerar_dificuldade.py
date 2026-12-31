@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import linhas_fixas  # noqa: E402
 import classes_do_livro as cl  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
@@ -326,7 +327,7 @@ def montar(jogo):
     (mod / "dificuldade.json").write_text(json.dumps({"inchada": inchada, "estados": livres, "contraria": contraria, "sombras": mapa, "linhas": linhas}, indent=0))
     fora = recrutaveis(k)
     t = "// gerado por ferramentas/gerar_dificuldade.py (P181): nao editar\n"
-    t += "".join(f"APPEND ~splstate.ids~ ~{e} {m}~\n" for e, m in zip(livres, MARCA)) + "".join(f"APPEND ~splprot.2da~ ~{l}~\n" for l in linhas)
+    t += "".join(f"APPEND ~splstate.ids~ ~{e} {m}~\n" for e, m in zip(livres, MARCA)) + linhas_fixas.com_reserva("".join(f"APPEND ~splprot.2da~ ~{l}~\n" for l in linhas))
     t += "COPY ~univo_eet/dificuldade~ ~override~\n"
     t += clones(k, mapa, matar)
     t += "COPY ~univo_eet/dificuldade_cre~ ~override~\n"

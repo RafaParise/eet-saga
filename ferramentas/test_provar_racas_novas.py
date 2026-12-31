@@ -29,3 +29,19 @@ def test_a_ficha_certa_passa(nome):
 def test_grande_sem_o_preco_do_tamanho_reprova(nome):
     erros = p.conferir(nome, 1, ficha(nome, tamanho=False), ficha(nome, True, False))
     assert {e.split(":")[0] for e in erros} >= {"CA natural", "sol de dia", "sol de noite"}
+
+
+def humano(prontas, efeitos=()):
+    return {"raca": 1, "vida": (0, p.VIDA), "efeitos": list(efeitos), "prontas": prontas, "itens": []}
+
+
+def test_o_poder_da_classe_no_nivel_certo_nao_e_da_raca():
+    bom = humano(["UVFI01"] * 3)
+    assert p.conferir("humano", 1, bom, bom) == []
+
+
+def test_os_poderes_invertidos_reprovam():
+    """30/12: com a linha do splprot fora do lugar, o guerreiro de nivel 1 saiu com os do 10, 15 e 21, sem os do 1"""
+    mau = humano(["UVFI03", "UVFI04", "UVFI07", "UVFI06", "UVFI06", "UVFI06"], [(278, 4, 0)])
+    assert len(p.conferir("humano", 1, mau, mau)) == 3
+    assert len(p.conferir("humano", 1, humano(["UVFI01"] * 4), humano(["UVFI01"] * 4))) == 3

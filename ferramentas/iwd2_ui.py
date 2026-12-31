@@ -461,8 +461,10 @@ def sem_pintura(menu):
 
 
 def sem_as_cores(menu):
-    """o menu sem a opcao que o 2240 do univo_eet poe de proposito em Todas as Opcoes (29/12)"""
-    return re.sub(r"\n\t\{'Cores nas Respostas', [^\n]*'Cores da Fala', 1\},(?=\n)", "", menu, count=1)
+    """o menu sem as opcoes que o univo_eet poe de proposito em Todas as Opcoes: a cor das falas (2240) e as duas do alinhamento (2200)"""
+    for nome in ("Cores nas Respostas", "Alinhamento Pelos Atos", "Queda do Paladino e do Patrulheiro"):
+        menu = re.sub(rf"\n\t\{{'{nome}', [^\n]*'Univo Fala'[^\n]*, [01]\}},(?=\n)", "", menu, count=1)
+    return menu
 
 
 def conferir(jogo):

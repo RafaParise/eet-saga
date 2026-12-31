@@ -31,8 +31,9 @@ function ui2EquipePrimeiro()
 	local lugar = {}
 	for i, v in ipairs(character_select) do
 		lugar[v] = 100 + i
-		for k, n in ipairs({'Rafael Parise', 'Elowen Aster', 'Valkyrja Hilde', 'Astrid Siefried', 'Kaira Solveig', 'Boddil Gunnhildr'}) do
-			if v.name:sub(1, #n) == n then lugar[v] = k end
+		for k, n in ipairs({'Rafael Parise', 'Elowen Aster', 'Valkyrja Hilde', 'Astrid Siefried', 'Kaira Solveig', 'Boddil Gunnhildr',
+			'Rafael Parise', 'Elowen Aster', 'Valkyrja Seamfinder', 'Astrid Ironthew', 'Kaira Underbough', 'Bodil Hornraven'}) do -- os nomes de antes e os de hoje
+			if v.name:sub(1, #n) == n then lugar[v] = (k - 1) % 6 + 1 end
 		end
 	end
 	table.sort(character_select, function(a, b) return lugar[a] < lugar[b] end)

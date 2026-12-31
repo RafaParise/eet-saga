@@ -71,7 +71,7 @@ class Testes(unittest.TestCase):
 def test_copia_dos_bandos_nao_e_fonte(monkeypatch):
     monkeypatch.setattr(U, "itens_cre", lambda d: ([("hqarow", True)], None))
     monkeypatch.setattr(U, "sorteios", lambda t: {})
-    de = {(n, "cre"): {"IWD1"} for n in ("rktskelr", "uvx397", "uvz012", "uvxarope")}
+    de = {(n, "cre"): {"IWD1"} for n in ("rktskelr", "uvx397", "uvy215", "uvz012", "uvxarope")}
     assert U.fontes(Fichas(), de)["IWD1"]["hqarow"] == {"cre:rktskelr", "cre:uvxarope"}
 
 

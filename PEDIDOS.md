@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 141 |
 | Provado em cópia | 25 |
 | Em andamento | 115 |
-| Na fila | 7 |
+| Na fila | 9 |
 | Aguarda decisão | 5 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
-| **Total** | **373** |
+| **Total** | **375** |
 
 ## ✅ Concluído (141)
 
@@ -309,7 +309,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P367 | Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele | Cada uma das 6 tem uma cena de contato com o deus patrono, com a manifestação que a fonte descreve, e o motivo dos atributos altos; lista do que não fazia sentido e como ficou, em docs/BIOGRAFIAS.md; ferramentas/biografias.py em 0 |
 | P370 | Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha) | Cada um dos 6 com o seu poder ligado a um trecho da biografia, com fonte e conta (lei do equilíbrio, P341), provado em jogo; nenhum outro personagem o recebe |
 
-## 📋 Na fila (7)
+## 📋 Na fila (9)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -320,6 +320,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P369 | Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário | Foto de cada um dos 6 em jogo e no inventário com os olhos acesos na cor da biografia; só os personagens dele têm |
 | P372 | Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um | Para cada um dos 6: lista do que o retrato mostra (roupa, cabelo, pele, enfeites, olhos) e foto do corpo em jogo e do inventário com cada item da lista, ou o limite do motor escrito e dito a ele |
 | P373 | Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate | Foto de cada tela com os 6: rosto inteiro, centrado e nítido em cada tamanho, sem corte nem distorção; programa confere medida e arquivo dos três tamanhos |
+| P374 | Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão | Na versão final: docs com cada raça nova jogável, cada característica com fonte (livro e página, ou Baldur's Gate 3/5ª edição com a conta da conversão) e a história dela nos Reinos; programa em 0 para característica sem fonte; equipe_de_racas.py em 0 (nenhuma obrigatória nem morta); efeito de cada uma medido em jogo, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core |
+| P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
 
 ## 💬 Aguarda decisão (5)
 

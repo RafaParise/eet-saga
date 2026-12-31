@@ -1,0 +1,47 @@
+// itens_inflados.tph (2610) - P341, 30/12/2026: dois itens que a equipe forte nao podia dispensar, e nos dois o numero nao era da fonte. Contas: docs/ITENS-EM-EQUILIBRIO.md. Confere: itens_inflados.py. Teste: test_itens_inflados.py
+// Faixas de Foco: no Icewind Dale 2 sao "Damage reduction 5/+1" (so contra golpe sem +1); o conversor deu 15% contra tudo. Amuleto de Barreiras: nao existe no Icewind Dale 2, e do autor do conversor; 50% de resistencia a magia vira 20% (SRD 3.5, resistencia 21).
+// Acha as copias uvj* pelo nome, como o 2420. Escreve o valor final: rodar duas vezes da no mesmo.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_if_nome BEGIN END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_if_texto BEGIN END
+ACTION_FOR_EACH uv_arq IN z0brachf fcaml01 BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_arq%.itm~ BEGIN FAIL ~itens_inflados: falta o item %uv_arq%~ END
+  COPY_EXISTING - ~%uv_arq%.itm~ ~override~ READ_LONG 0xc uv_nome SPRINT $uv_if_nome(~%uv_nome%~) ~%uv_arq%~
+END
+
+COPY_EXISTING_REGEXP GLOB ~^\(uvj[0-9]+\|z0brachf\|fcaml01\)\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    READ_LONG 0xc uv_nome
+    PATCH_IF VARIABLE_IS_SET $uv_if_nome(~%uv_nome%~) BEGIN
+      SPRINT uv_caso $uv_if_nome(~%uv_nome%~)
+      SET uv_achou = 0
+      READ_LONG 0x6a uv_o
+      READ_SHORT 0x6e uv_p
+      READ_SHORT 0x70 uv_n
+      FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+        SET uv_h = uv_o + 0x30 * uv_i
+        SET uv_op = SHORT_AT uv_h
+        PATCH_IF ~%uv_caso%~ STRING_EQUAL ~z0brachf~ AND uv_op > 85 AND uv_op < 90 BEGIN SET uv_achou += 1 WRITE_LONG (uv_h + 4) 5 END
+        PATCH_IF ~%uv_caso%~ STRING_EQUAL ~fcaml01~ AND uv_op = 166 BEGIN SET uv_achou += 4 WRITE_LONG (uv_h + 4) 20 END
+      END
+      PATCH_IF uv_achou != 4 BEGIN PATCH_FAIL ~itens_inflados: %SOURCE_FILE% mudou (%uv_achou%)~ END
+      READ_LONG 0x54 uv_ref
+      SPRINT $uv_if_texto(~%uv_ref%~) ~%uv_caso%~
+    END
+  END
+BUT_ONLY
+
+ACTION_PHP_EACH uv_if_texto AS uv_ref => uv_caso BEGIN
+  ACTION_IF ~%uv_caso%~ STRING_EQUAL ~z0brachf~ BEGIN
+    OUTER_SPRINT uv_de ~- Redução de dano: -15%~
+    OUTER_SPRINT uv_diz ~- Resistência a corte, esmagamento, perfuração e projétil: +5%~
+  END ELSE BEGIN
+    OUTER_SPRINT uv_de ~- Resistência à Magia: \+50%~
+    OUTER_SPRINT uv_diz ~- Resistência à Magia: +20%~
+  END
+  ACTION_GET_STRREF uv_ref uv_texto
+  OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+    REPLACE_TEXTUALLY CASE_SENSITIVE ~%uv_de%~ ~%uv_diz%~
+    PATCH_IF INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%uv_diz%~) < 0 BEGIN PATCH_FAIL ~itens_inflados: o texto %uv_ref% (%uv_caso%) mudou~ END
+  END
+  ACTION_IF NOT ~%uv_novo%~ STRING_EQUAL ~%uv_texto%~ BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
+END

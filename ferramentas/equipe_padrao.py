@@ -42,6 +42,8 @@ TIRA = {"OGBERSER": "T-HAMM03"}  # ficha -> item de que sai UM lote, o menor (Ra
 REGISTRO = ".equipe-padrao.json"
 LISTA = Path("override") / "M_UVPRON.lua"
 BIO = 74  # lugar da biografia entre as falas (SNDSLOT.IDS)
+NOVAS = Path(__file__).resolve().parent.parent / "docs/biografias"  # P360 a P368: os textos revistos; so entram com o arquivo LIDAS.txt la, posto depois de o Rafael ler
+NOMES = {"ODSHADOW": "Valkyrja Seamfinder", "OEPRIEST": "Astrid Ironthew", "OFSORCER": "Kaira Underbough", "OGBERSER": "Bodil Hornraven"}  # o sobrenome oficial (docs/BIOGRAFIAS.md); entra junto com o texto
 VAR_BIO = "UVBIO"  # variavel local da ficha: qual biografia e a dele; zera depois de entregue
 TLKS = ("dialog.tlk", "dialogf.tlk")
 BG1 = 200000  # deslocamento dos textos do BG:EE dentro do EET
@@ -243,8 +245,19 @@ def retrato(chr_, pastas):
 
 
 def biografia(chr_):
-    """O .bio de mesmo nome ao lado do .chr (o jogo guarda a biografia fora da ficha), sem ligar para maiusculas; None se nao ha."""
-    return next((p for p in chr_.parent.iterdir() if p.name.lower() == chr_.stem.lower() + ".bio" and p.stat().st_size), None)
+    """os bytes da biografia: a revista (NOVAS), se ele ja a leu; senao o .bio de mesmo nome ao lado do .chr (o jogo guarda a biografia fora da ficha), sem ligar para maiusculas; None se nao ha"""
+    nova = NOVAS / (chr_.stem.upper() + ".txt")
+    if (NOVAS / "LIDAS.txt").exists() and nova.exists():
+        pars = [x.strip() for x in nova.read_text(encoding="utf-8").split("\n") if x.strip()]
+        return "\r\n".join("  " + x for x in pars).encode()  # o desenho dos .bio dele: um paragrafo por linha, recuado
+    return next((p.read_bytes() for p in chr_.parent.iterdir() if p.name.lower() == chr_.stem.lower() + ".bio" and p.stat().st_size), None)
+
+
+def com_nome(chr_, ficha):
+    """a ficha com o sobrenome novo, se as biografias revistas ja valem"""
+    if ficha.upper() not in NOMES or not (NOVAS / "LIDAS.txt").exists():
+        return chr_
+    return chr_[:8] + NOMES[ficha.upper()].encode().ljust(32, b"\0") + chr_[0x28:]
 
 
 def ler_registro(pasta):
@@ -400,7 +413,7 @@ def main(argv=None):
     som_para = Sons(vozes(pasta / "lang/pt_BR/dialog.tlk"))
     sons_de, saidas, bios, ruim = vozes(tlk), {}, {}, False
     for arq in sorted(Path(a.de).expanduser().glob("*.chr")):
-        dado = arq.read_bytes()
+        dado = com_nome(arq.read_bytes(), arq.stem)
         tirados = 0
         if arq.stem.upper() in TIRA:
             dado, tirados = sem_lote(dado, TIRA[arq.stem.upper()])
@@ -414,8 +427,8 @@ def main(argv=None):
         saidas[Path("characters") / arq.name] = novo
         bio = biografia(arq)
         if bio:
-            saidas[Path("characters") / (arq.stem + ".bio")] = bio.read_bytes()
-            bios[arq.stem] = texto_bio(bio.read_bytes())
+            saidas[Path("characters") / (arq.stem + ".bio")] = bio
+            bios[arq.stem] = texto_bio(bio)
         else:
             print("    aviso: sem .bio ao lado do .chr: vai sem a biografia dele")
         base, foto = retrato(dado, (Path(a.de).expanduser().parent / "portraits", DOCS / "portraits"))

@@ -2,11 +2,11 @@
 """gerar_corpo_fica.py - P112, P119, P98: o corpo escolhido (raca nova, manto, classico do BG1) volta depois de ressuscitar. Componente 3 do univo_aparencia.
 
 O motor, no efeito 32 (ressuscitar), poe em QUALQUER pessoa o corpo padrao da classe, ate em quem esta vivo; a passagem do BG1 a Dragonspear faz isso com a equipe toda (24/12/2026).
-  UVBnnn   da o corpo do modelo nnn e grava o numero dele na pessoa: oito estados de feitico (UVBIT0 a 7), um por bit
+  UVBnnn   da o corpo do modelo nnn e grava o numero dele na pessoa: nove estados de feitico (UVBIT0 a 8), um por bit. Eram oito ate 30/12: 260 modelos e 16 antigos passam de 255. Save velho segue valendo, porque o bit novo so existe acima de 255
   UVCORPO  tenta as UVCnnn; cada uma so passa em quem tem exatamente os bits do numero nnn, e devolve o corpo. Quem nao tem marca fica como esta
   Toda magia e item que ressuscita chama a UVCORPO logo depois.
 O numero de cada modelo fica em docs/modelos-marca.json e NUNCA muda (esta nos saves): modelo novo entra no fim.
-Uso: python3 ferramentas/gerar_corpo_fica.py montar|instalar|tirar|conferir JOGO [--aplicar] [--final]     (depois dos componentes 0, 1 e 2; ~20 s)
+Uso: python3 ferramentas/gerar_corpo_fica.py montar|instalar|tirar|conferir|cabe JOGO [--aplicar] [--final]     (depois dos componentes 0, 1 e 2; ~20 s)
 """
 import argparse
 import json
@@ -16,13 +16,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import linhas_fixas  # noqa: E402
 import gerar_aparencias as g  # noqa: E402
 import gerar_racas as gr  # noqa: E402
 import iwd2_ui  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 MARCAS = Path(__file__).resolve().parent.parent / "docs/modelos-marca.json"
-BITS, IGUAL, DIFERE = 8, "SPLSTATE=n", "UV_SPLSTATE!=n"
+DAS_RACAS = 5  # UV_SOL e UV_OGRO2 a 5, do gerar_racas.py
+BITS, IGUAL, DIFERE = 9, "SPLSTATE=n", "UV_SPLSTATE!=n"
 
 
 def modelos(jogo):
@@ -78,6 +80,13 @@ def ressuscitam(leitor):
     return out
 
 
+def sobra(texto):
+    """quantos estados sobram depois de por os componentes 2 e 3, contando de volta os que eles ja usam (negativo = faltam). O 0 e o 255 nao contam: nunca provados"""
+    usa = {int(x.split()[0], 0): x.split()[1].upper() for x in texto.splitlines() if re.match(r"\s*\d\S*\s+\S", x)}
+    livres = sum(1 for n in range(1, 255) if n not in usa or re.fullmatch(r"UV_SOL|UV_OGRO[2-5]|UV_CORPO\d", usa[n]))
+    return livres - DAS_RACAS - BITS
+
+
 def montar(jogo, mod):
     f, d = g.Fonte(jogo), mod / "dados/fica"
     marca = marcas(modelos(jogo), ler_marcas())
@@ -99,7 +108,7 @@ def montar(jogo, mod):
     for n, tipo, _ in ressuscitam(Leitor(jogo)):
         t += (f"COPY_EXISTING ~{n}.{tipo}~ ~override~\n  LPF CLONE_EFFECT INT_VAR silent=1 match_opcode=32 opcode=146 parameter1=1 parameter2=1 timing=1 duration=0 power=0 resist_dispel=2 "
               "dicenumber=0 dicesize=0 savingthrow=0 savebonus=0 STR_VAR insert=below resource=~UVCORPO~ END\n")
-    (d / "fica.tpa").write_text(t)
+    (d / "fica.tpa").write_text(linhas_fixas.com_reserva(t))
 
 
 def instalado(jogo):
@@ -125,12 +134,16 @@ def conferir(jogo):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("acao", choices=("montar", "instalar", "tirar", "conferir"))
+    p.add_argument("acao", choices=("montar", "instalar", "tirar", "conferir", "cabe"))
     p.add_argument("jogo", type=Path)
     p.add_argument("--aplicar", action="store_true")
     p.add_argument("--final", action="store_true")
     a = p.parse_args(argv)
     jogo = a.jogo.resolve()
+    if a.acao == "cabe":
+        n = sobra(g.K(jogo).pega("SPLSTATE", gr.IDS).decode("latin1"))
+        print(f"estados de feitico: os componentes 2 e 3 pedem {DAS_RACAS + BITS}; " + (f"sobram {n}" if n >= 0 else f"FALTAM {-n}"))
+        return int(n < 0)
     if a.acao == "conferir":
         falhas = conferir(jogo)
         print("\n".join(falhas) or "o corpo volta depois de ressuscitar: marca, magias e tudo o que ressuscita no lugar")

@@ -89,3 +89,54 @@ def test_acumular_leva_o_do_jogo_anterior():
     alc = {j: {"itm": {j}, "sto": set(), "cre": {j}} for j in "AB"}
     r = q.acumular(alc, "AB")
     assert r["B"]["itm"] == {"A", "B"} and r["B"]["cre"] == {"B"} and r["B"]["todas"] == {"A", "B"} and r["A"]["itm"] == {"A"}
+
+
+def test_o_unico_passa_para_quem_o_aproveita_melhor():
+    """o primeiro da fila pega o item; se rende mais no outro, ele entrega e fica com o melhor livre"""
+    a, b = pessoa("A"), pessoa("B")
+    b.b["r"]["apr"] = 5
+    x, y = item("Forte", "cinto", dano=10), item("Medio", "cinto", dano=8)
+    l = {k: listas(cinto=[x, y]) for k in "AB"}
+    sem, _ = q.vestir([a, b], l, troca=False)
+    com, _ = q.vestir([a, b], l)
+    s = q.VESTIR.index("cinto")
+    assert com >= sem and b.veste[s] is x and a.veste[s] is y
+
+
+def test_uma_pessoa_que_faz_falta_e_obrigatoria_e_a_fraca_e_morta(monkeypatch):
+    ps = [pessoa(f"K{i}", "FIGHTER" if i < 7 else "THIEF") for i in range(15)]
+    ps[0].b["r"].update(dano=60, vida=300)
+    ps[8].b["r"].update(dano=0, vida=5)
+    l = {p.kit: listas() for p in ps}
+    for p in ps:
+        p.so = p.medir()
+    monkeypatch.setattr(q.e, "forca", q.forca)
+    topo, time, usa, r = q.equipes(ps, l)
+    assert "K0" in {p.kit for p in time} and r["K0"][0] < q.FOLGA and r["K8"][1] < q.FOLGA and r["K3"][0] >= q.CHEGA and len(time) == 6
+
+
+def test_refinar_acha_o_topo_de_verdade_e_respeita_o_que_esta_fora():
+    """tres pessoas, tres cintos e tres elmos unicos: todas as distribuicoes, na forca bruta, contra o refino saindo da ordem ao contrario"""
+    from itertools import permutations
+    for k in range(4):
+        ps = [pessoa(c) for c in "ABC"]
+        for i, p in enumerate(ps):
+            p.b["r"].update(apr=1 + (i * (k + 1)) % 4, vida=30 + 50 * ((i + k) % 3), dano=6 + 5 * i)
+        cintos = [item(f"C{n}", "cinto", dano=3 * n, armadura=-n if k % 2 else 0) for n in range(1, 4)]
+        elmos = [item(f"E{n}", "elmo", vida=15 * n, armadura=2 * (3 - n)) for n in range(1, 4)]
+        l = {p.kit: listas(cinto=cintos, elmo=elmos) for p in ps}
+        c, e = q.VESTIR.index("cinto"), q.VESTIR.index("elmo")
+        topo = 0
+        for x in permutations(cintos):
+            for y in permutations(elmos):
+                for p, a, b in zip(ps, x, y):
+                    p.veste = [None] * len(q.VESTIR)
+                    p.veste[c], p.veste[e] = a, b
+                topo = max(topo, q.forca([p.medir() for p in ps]))
+        f, _ = q.vestir(ps[::-1], l)
+        f, usa = q.refinar(ps, l, q.veste_de(ps), f)
+        assert f >= topo * .999
+        assert q.refinar(ps, l, usa, f)[0] >= f
+        f, usa = q.refinar(ps, l, {p.kit: (None, [None] * len(q.VESTIR)) for p in ps}, 0, fora=frozenset(("item C3",)))
+        usados = [x["nome"] for _, v in usa.values() for x in v if x]
+        assert "C3" not in usados and len(usados) == len(set(usados)) and f == q.forca([p.medir() for p in ps])

@@ -156,3 +156,27 @@ def test_forma_gasosa_nao_cura_e_tem_texto():
     assert len(d) == len(b) and [e[0] for e in efeitos(d)] == [142, 142, 86]
     tp2 = (MOD / "univo_aparencia.tp2").read_text(encoding="utf-8")
     assert tp2.index("raca/spl~ ~override~") < tp2.index("WRITE_LONG 0x50 uv_gasosa") and "~" not in r.GASOSA
+
+
+def test_confusao_da_pixie_guarda_o_brilho_de_quem_conjura_e_so_os_efeitos_do_primeiro_nivel():
+    """a magia de outra leva ja vem com efeito de quem conjura na frente (30/12): o indice da habilidade nao e mais 0"""
+    import struct
+
+    import gerar_racas as r
+    for cn in (0, 2):
+        efs = [bytes([op]) + bytes(47) for op in [*[50] * cn, 1, 2, 3, 4]]
+        b = bytearray(0x72 + 80)
+        struct.pack_into("<IHIHH", b, 0x64, 0x72, 2, 0x72 + 80, 0, cn)
+        for h, p in enumerate((cn, cn + 2)):
+            struct.pack_into("<HH", b, 0x72 + 40 * h + 0x1E, 2, p)
+        b = r.da_pixie("UVPCON", bytes(b) + b"".join(efs))
+        ho, hn, fo, cp, n = struct.unpack_from("<IHIHH", b, 0x64)
+        q, p = struct.unpack_from("<HH", b, ho + 0x1E)
+        assert (hn, cp, n, q, p) == (1, 0, cn, 2, cn) and [b[fo + 48 * i] for i in range(cn + 2)] == [50] * cn + [1, 2] and len(b) == fo + 48 * (cn + 2)
+
+
+def test_so_o_que_um_mod_nosso_leva_pronto_pode_ser_regravado(tmp_path):
+    for q in ("univo_eet/desenhos/uvoinv.spl", "outro_mod/uvoenc.spl", "univo_eet/dificuldade/UVOSON.SPL", "univo_eet/x.itm"):
+        (tmp_path / q).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / q).touch()
+    assert g.da_casa(tmp_path, "spl") == {"UVOINV", "UVOSON"}

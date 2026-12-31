@@ -145,10 +145,15 @@ def test_arma_de_cargas_nao_conta():
     assert p.dano(d) == 0
 
 
-def test_luta_fora_da_dificuldade_maxima_nao_e_prova():
+def test_luta_fora_da_dificuldade_pedida_nao_e_prova():
     v = "UVREF VENCEU em 10 s\n"
-    assert p.ler_luta("UVREF dificuldade 5\n" + v) == "venceu" and p.ler_luta("UVREF dificuldade 2\n" + v) is None and p.ler_luta(v) is None
-    assert p.DIFICULDADE == ("Game Options/Difficulty Level=5",)
+    assert p.ler_luta("UVREF dificuldade 5 legado 1\n" + v) == "venceu"
+    assert all(p.ler_luta(x + v) is None for x in ("UVREF dificuldade 5\n", "UVREF dificuldade 5 legado 0\n", "UVREF dificuldade 2 legado 1\n", ""))
+    assert p.ler_luta("UVREF dificuldade 5\n" + v, False) == p.ler_luta("UVREF dificuldade 5 legado 0\n" + v, False) == "venceu"
+    assert p.ler_luta("UVREF dificuldade 5 legado 1\n" + v, False) is None
+    assert p.LEGADO == ("Game Options/Difficulty Level=5", "Game Options/BD_NIGHTMARE_MODE=1")
+    g = b"xx" + b"BD_NIGHTMARE_MODE".ljust(0x28, b"\0") + bytes(8)
+    assert p.marca_legado(g, True)[2 + 0x28] == 1 and p.marca_legado(p.marca_legado(g, True), False) == g
 
 
 def test_poder_de_lista_gasta_o_poder_e_lanca_a_escolha():

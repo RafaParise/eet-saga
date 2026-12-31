@@ -56,3 +56,14 @@ def test_magia_gasta():
 
 def test_grupo_sem_rd_e_ficha_para_o_motor():
     assert t.sem_rd(GS, [["uva", "wolf"]]) == ["uva"] and t.sem_rd({"rduva": (1, [])}, [["rduva", "wolf"]]) == []
+
+
+def test_a_viagem_leva_um_por_um_e_o_registro_diz_a_area_de_verdade():
+    pts = [{"x": 1000, "y": 1000}, {"x": 3000, "y": 500}]
+    lua = "\n".join(x for _, x in t.fases(pts, (4000, 2000), ["UVB1", "UVB2"]))
+    assert all(lua.count(f'ActionOverride(Player{i},LeaveAreaLUA("UVB2"') == 1 for i in range(1, 7)) and "MoveToArea" not in lua
+    assert lua.count("currentAreaResref") == 2
+
+
+def test_o_lugar_fica_a_tantos_passos_para_o_lado_do_meio():
+    assert t.longe_de({"x": 1000, "y": 1000}, (4000, 2000), 650) == (1650, 1000) and t.longe_de({"x": 2000, "y": 2000}, (4000, 2000), 400) == (2000, 1700)

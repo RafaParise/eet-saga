@@ -122,6 +122,18 @@ def roteiros_do_mapa(d):
     return {res(d[p:p + 8]) for ini, q, tam, k in ((o, n, 0xC4, 0x7C), (co, cn, 0xC0, 0x48), (po, n2, 0xC8, 0x80)) for p in range(ini + k, ini + k + q * tam, tam)}
 
 
+def o_que_larga(d, entram=frozenset()):
+    """[itens que a equipe pode tirar desta ficha]: o marcado para nao cair (8) fica no corpo, menos o de quem entra na equipe (nome de roteiro no pdialog.2da)"""
+    o, q = struct.unpack_from("<II", d, 0x2BC)
+    dele = d[0x280:0x2A0].split(b"\0")[0].decode("latin-1").lower() in entram
+    return [res(d[p:p + 8]) for p in range(o, o + 20 * q, 20) if dele or not d[p + 16] & 8]
+
+
+def quem_entra(l):
+    """{nome de roteiro} dos recrutaveis"""
+    return {x.split()[0].lower() for x in l.ler("pdialog", "2da").decode("latin-1").splitlines()[3:] if x.split()}
+
+
 LOJAS_DE_TESTE = {"test"}  # vende tudo sem fim, so a conversa de depuracao a abre
 
 
@@ -131,7 +143,7 @@ def alcance(l, sorteio=False):
     tem = {e: set(l.nomes(e)) for e in ("itm", "cre", "sto", "dlg", "bcs")}
     tem["sto"] -= LOJAS_DE_TESTE
     tem["cena"] = tem["bcs"] - GERAIS
-    reais = set(tem["itm"])
+    reais, entram = set(tem["itm"]), quem_entra(l)
     tem["itm"] |= set(linhas)
     lido = {}
 
@@ -140,8 +152,7 @@ def alcance(l, sorteio=False):
             return lido[n, e]
         d, f = b"" if e == "cena" else l.ler(n, e), set()
         if e == "cre" and d[:8] == b"CRE V1.0":
-            o, q = struct.unpack_from("<II", d, 0x2BC)
-            f |= {(res(d[o + 20 * k:o + 20 * k + 8]), "itm") for k in range(q)} | {(res(d[0x2CC:0x2D4]), "dlg")}
+            f |= {(i, "itm") for i in o_que_larga(d, entram)} | {(res(d[0x2CC:0x2D4]), "dlg")}
             f |= {(res(d[p:p + 8]), "bcs") for p in range(0x248, 0x270, 8)}
         elif e == "sto" and d[:8] == b"STORV1.0":
             f |= {(i, "itm") for i, _, _ in ler_sto(d)[2]}

@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import classes_do_livro as cl  # noqa: E402
 import gerar_racas as gr  # noqa: E402
 import prova_rapida as p  # noqa: E402
 import provar_classes as pc  # noqa: E402
@@ -37,8 +38,11 @@ def fases(gente):
 
 def conferir(nome, nivel, dia, noite):
     """[o que nao bate]; dia e noite = ver.resumo() da mesma pessoa"""
-    if nome == "humano":
-        return [f"humano mudou: {x}" for x in (dia, noite) if x["raca"] != 1 or any(e[0] in (278, 98, 171, 178) for e in x["efeitos"])]
+    folego = [x["prontas"].count("UVFI01") for x in (dia, noite)]
+    dia, noite = ({**x, "prontas": cl.sem_os_da_classe(x["prontas"], nivel)} for x in (dia, noite))
+    if nome == "humano":  # o controle: raca 1, nada de raca, e nenhum poder de classe acima do nivel
+        return [f"humano mudou: {x}" for x in (dia, noite) if x["raca"] != 1 or x["prontas"] or any(e[0] in (98, 171, 178) or e[0] == 278 and (nivel < 5 or e[1] < 0) for e in x["efeitos"])] + (
+            [f"os tres Retomar o folego do guerreiro: {folego}"] if folego != [3, 3] else [])
     r, out = gr.dados()[nome], []
     ops = lambda x, op: [e for e in x["efeitos"] if e[0] == op]  # noqa: E731
     def exige(o_que, tem, quer):
@@ -50,8 +54,8 @@ def conferir(nome, nivel, dia, noite):
     exige("infravisao", len(ops(dia, 63)), int(any("infravisao" in x for x in r["outros"])))
     exige("experiencia", [e[1:3] for e in ops(dia, 104)], [(50, 2)] if nome in ("ogro mago", "pixie") else [])
     tamanho = [-1] if gr.grande(r) else []  # 2540: o preco do tamanho vale de dia e de noite
-    exige("sol de dia", [e[1] for e in ops(dia, 278)], tamanho + ([-1] if nome in gr.SOL else []))
-    exige("sol de noite", [e[1] for e in ops(noite, 278)], tamanho)
+    exige("sol de dia", [e[1] for e in ops(dia, 278) if e[1] < 0], tamanho + ([-1] if nome in gr.SOL else []))
+    exige("sol de noite", [e[1] for e in ops(noite, 278) if e[1] < 0], tamanho)
     exige("contra gnomo e anao", sorted(e[1:3] for e in ops(dia, 178)), [(4, 4), (6, 4)] if nome in ("ogro", "meio-ogro") else [])
     if nome == "pixie":
         exige("poderes", sorted(dia["prontas"]), gr.natos(nome))

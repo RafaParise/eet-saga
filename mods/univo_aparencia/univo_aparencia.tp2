@@ -121,7 +121,12 @@ COPY_EXISTING ~ui.menu~ ~override~
   SET uv_ok = 0
   REPLACE_EVALUATE ~zzCreateCharInfo(chargen\.information)~ BEGIN SET uv_ok += 1 END ~uvRacaInfo(chargen.information)~
   PATCH_IF uv_ok != 1 BEGIN PATCH_FAIL ~a tela da criacao mudou: %uv_ok% ponto(s) achado(s)~ END
+// outro mod nosso guarda o roteiro de mundo inteiro (univo_eet/protagonista), com os blocos de uma instalacao anterior: saem antes, senao cada poder viria em dobro e com o numero de estado velho (30/12)
+INCLUDE ~univo_aparencia/sem_blocos.tph~
 ACTION_FOR_EACH uv_b IN baldur baldur25 bdbaldur BEGIN
+  COPY_EXISTING ~%uv_b%.bcs~ ~override~
+    LPF uv_sem_blocos STR_VAR marca = ~UVRSOL\|UVOGM[2-5]~ END
+  BUT_ONLY
   EXTEND_TOP ~%uv_b%.bcs~ ~univo_aparencia/dados/raca/roteiro.baf~
 END
 

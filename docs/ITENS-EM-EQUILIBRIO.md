@@ -50,3 +50,13 @@ Simulado: Martelo 1,81 para 1,29; Entusiasmo 1,71 para 1,22; Espigão 1,50 para 
 
 ## Régua consertada
 `armas_fora_da_curva.py` dava 5 pontos de perícia no nível 1; a criação só deixa 2. Agora usa 2.
+
+## Componente 2610 (30/12/2026): dois itens que a equipe forte não podia dispensar
+O `equipe_de_itens.py`, na leva 16, deu os dois como obrigatórios no nível 16: sem o Amuleto de Barreiras a equipe ficava em 88%; sem as Faixas de Foco, em 93% (o limite é 95%). Nos dois, o número não era da fonte.
+
+| Item | Hoje | Fica | Fonte e conta |
+|---|---|---|---|
+| Faixas de Foco (`z0brachf`) | 15% contra os quatro tipos de golpe | 5% | Icewind Dale 2, texto do item: "Damage reduction 5/+1", ou seja, 5 pontos, e só contra golpe **sem** +1. 5% por ponto (a conta do Couro Rústico) dá 25%. Na 2ª edição, quem tem mais de 4 dados de vida já fere como +1 (Dungeon Master Guide, tabela 48, "4+1 or more": https://adnd2e.fandom.com/wiki/Immunity_to_Weapons_(DMG), transcrição de fã); medido na leva 16, dos inimigos só 16% no BG2 e 10% no Trono de Bhaal têm até 4 níveis e nenhuma arma +1. 25% x 16% = 4%, arredondado para 5% |
+| Amuleto de Barreiras (`fcaml01`) | 50% de resistência à magia | 20% | O item não existe no Icewind Dale 2: é do autor do conversor. SRD 3.5, Mantle of Spell Resistance: resistência 21. O conjurador joga 1d20 + nível contra 21; com nível 16, o do momento em que o item pesava, falha com 1 a 4: 4 em 20. O Reflexo Frio, do Icewind Dale 2, também dá 20%. CA +2, a proteção contra petrificação e o veto a lançar magia ficam |
+
+O Amuleto de Diorito `chalcy3` (50% o tempo todo) não entra: só o Preferido de Cyric o leva, marcado para não cair. A conta o dava como da equipe; o `balanco_armas.py` passou a respeitar essa marca.

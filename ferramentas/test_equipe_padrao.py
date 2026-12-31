@@ -1,4 +1,5 @@
 """Conversor da equipe (equipe_padrao.py) com ficha e jogo falsos: nada do jogo comprado entra aqui."""
+from pathlib import Path
 import struct
 
 import equipe_padrao as ep
@@ -96,7 +97,26 @@ def test_biografia_acompanha_o_chr(tmp_path):
     (tmp_path / "HEROI.chr").write_bytes(b"x")
     assert ep.biografia(tmp_path / "HEROI.chr") is None
     (tmp_path / "heroi.BIO").write_bytes(b"nasceu no escuro")
-    assert ep.biografia(tmp_path / "HEROI.chr").read_bytes() == b"nasceu no escuro"
+    assert ep.biografia(tmp_path / "HEROI.chr") == b"nasceu no escuro"
+
+
+def test_biografia_revista_e_sobrenome_so_entram_depois_de_ele_ler(tmp_path, monkeypatch):
+    monkeypatch.setattr(ep, "NOVAS", tmp_path / "novas")
+    ep.NOVAS.mkdir()
+    (ep.NOVAS / "OGBERSER.txt").write_text("Bodil nasceu.\n\nCresceu.\n", encoding="utf-8")
+    chr_ = tmp_path / "ogberser.chr"
+    chr_.write_bytes(b"CHR V2.0" + b"Boddil Gunnhildr".ljust(32, b"\0") + b"resto")
+    chr_.with_suffix(".bio").write_bytes(b"velha")
+    assert ep.biografia(chr_) == b"velha" and ep.com_nome(chr_.read_bytes(), chr_.stem) == chr_.read_bytes()
+    (ep.NOVAS / "LIDAS.txt").write_text("")
+    assert ep.biografia(chr_) == b"  Bodil nasceu.\r\n  Cresceu."
+    b = ep.com_nome(chr_.read_bytes(), chr_.stem)
+    assert len(b) == len(chr_.read_bytes()) and ep.txt(b[8:0x28]) == "Bodil Hornraven" and b.endswith(b"resto") and ep.com_nome(b, "OBBLADE") == b
+
+
+def test_a_lista_da_criacao_conhece_os_nomes_de_antes_e_os_de_hoje():
+    menu = (Path(ep.__file__).parent.parent / "mods/iwd2_ui/menus/CHARGEN.menu").read_text(encoding="utf-8", errors="replace")
+    assert all(f"'{n}'" in menu for n in (*ep.NOMES.values(), "Valkyrja Hilde", "Boddil Gunnhildr"))
 
 
 def test_cor_da_sub_raca_continua_antes_da_cor_do_rupert():

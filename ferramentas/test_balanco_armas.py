@@ -84,3 +84,16 @@ def test_a_arma_que_so_a_cena_entrega():
             return arq.get((n, e), b"")
     a = b.alcance(L())[b.jogo_da_area("bg2600")]
     assert a["itm"] == {"lilarcor", "outra"} and a["cre"] == set()
+
+
+def test_o_que_a_criatura_larga():
+    """30/12/2026: o Preferido de Cyric leva um amuleto marcado para nao cair, e a conta o dava como da equipe; quem entra na equipe leva o que veste"""
+    import struct
+
+    d = bytearray(0x2D4 + 40)
+    struct.pack_into("<II", d, 0x2BC, 0x2D4, 2)
+    d[0x280:0x285] = b"Minsc"
+    d[0x2D4:0x2DB], d[0x2E8:0x2ED] = b"CHALCY3", b"RING1"
+    d[0x2D4 + 16], d[0x2E8 + 16] = 10, 3  # 8 = nao cai; 2 = nao se furta
+    assert b.o_que_larga(bytes(d)) == ["ring1"]
+    assert b.o_que_larga(bytes(d), {"minsc"}) == ["chalcy3", "ring1"]

@@ -8,17 +8,17 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**48,1% concluído: 141 de 293 pedidos**
+**47,7% concluído: 141 de 295 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 141 | 48,1% |
-| 🧪 Provado em cópia | 25 | 8,5% |
-| 🔨 Em andamento | 115 | 39,2% |
-| 📋 Na fila | 7 | 2,3% |
-| 💬 Aguarda decisão | 5 | 1,7% |
+| ✅ Concluído | 141 | 47,7% |
+| 🧪 Provado em cópia | 25 | 8,4% |
+| 🔨 Em andamento | 115 | 38,9% |
+| 📋 Na fila | 9 | 3,0% |
+| 💬 Aguarda decisão | 5 | 1,6% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
 
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 30/12 | 141 | 293 | 48,1% |
+| 30/12 | 141 | 295 | 47,7% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
 | 27/12 | 121 | 215 | 56,2% |
@@ -479,6 +479,8 @@ Ainda sem lugar nas seções acima.
 - P371 💬 Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora
 - P372 📋 Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um
 - P373 📋 Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate
+- P374 📋 Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão
+- P375 📋 As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela
 - Componente aparencia:4: Retratos das racas novas
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
@@ -502,6 +504,8 @@ Ainda sem lugar nas seções acima.
 - Componente 2570: Encontros do descanso e das masmorras sorteados entre os moradores do lugar, com magos e clérigos, em número à altura da equipe
 - Componente 2580: Golpe com arma de duas mãos soma uma vez e meia a Força no dano
 - Componente 2600: Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite
+- Componente 2610: Faixas de Foco e Amuleto de Barreiras com o número da fonte, para nenhum dos dois ser obrigatório
+- Componente 2630: Armas Algoz e mata-gigantes: o bônus vale para o dono, e só contra o inimigo que a descrição diz; Faca da Chama com 5%
 
 # Por dentro do projeto
 
@@ -515,10 +519,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 373 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 211 componentes, um a um |
+| [PEDIDOS.md](PEDIDOS.md) | Os 375 pedidos, com critério de aceite e estado |
+| [COMPONENTES.md](COMPONENTES.md) | Os 213 componentes, um a um |
 
-Em números: 827 programas em Python e 3372 testes automáticos.
+Em números: 831 programas em Python e 3398 testes automáticos.
 
 ## Como o trabalho é conferido
 

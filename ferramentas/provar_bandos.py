@@ -99,19 +99,26 @@ def clone(d, m, gs):
     return bytes(a), fichas, colunas
 
 
+def longe_de(t, tam, passos):
+    """o lugar a tantos passos do ponto, para o lado do meio da area"""
+    dx, dy = tam[0] / 2 - t["x"], tam[1] / 2 - t["y"]
+    r = passos / max(1, (dx * dx + dy * dy * 16 / 9) ** .5)
+    return round(t["x"] + dx * r), round(t["y"] + dy * r)
+
+
 def fases(pts, tam, areas):
     pula = lambda x, y: " ".join(e.E(f"ActionOverride(Player{i},JumpToPoint([{round(x)}.{round(y)}]))") for i in range(1, 7))  # noqa: E731
     fs = [(3000, "uvA('ClearActions(Player1)')")]
     for i, a in enumerate(areas):
         if i == len(areas) // 2:
             fs += [(4000, e.E("AdvanceTime(4200)"))]
-        fs += [(9000, f"game:SelectAll() uvC:MoveToArea('{a}')")]
+        x, y = longe_de(pts[0], tam, e.LONGE)
+        # um por um: com o MoveToArea do console a BG4900 perdeu a segunda troca de area com 3 e com 6 pessoas (a OH3000 nao, 30/12); assim as duas trocam
+        fs += [(9000, " ".join(e.E(f'ActionOverride(Player{i},LeaveAreaLUA("{a}","",[{x}.{y}],0))') for i in range(1, 7)))]
         for longe, ms in ((e.LONGE, 4000), (220, 9000)):  # fora da vista, para nascerem; perto, para o conjurador ver a equipe
             for t in pts:
-                dx, dy = tam[0] / 2 - t["x"], tam[1] / 2 - t["y"]
-                r = longe / max(1, (dx * dx + dy * dy * 16 / 9) ** .5)
-                fs += [(ms, pula(t["x"] + dx * r, t["y"] + dy * r))]
-        fs += [(500, f"uvLog('visto {a}')")]
+                fs += [(ms, pula(*longe_de(t, tam, longe)))]
+        fs += [(500, f"uvLog('visto {a}') uvLog('estava em ' .. tostring(currentAreaResref))")]
     return [(ms, pe.SOLTA + x) for ms, x in [*fs, (5000, e.E("SaveGame(1)")), (500, "uvLog('fim')")]]
 
 
@@ -221,7 +228,8 @@ def main(argv=None):
             lido = ler(s) if s else {}
             print(f"== {area} {n}")
             if set(lido) != set(entradas):
-                print(f"SEM PROVA: o save tem {sorted(lido)} de {entradas}")
+                log = destino / n / "jogo.log"
+                print(f"SEM PROVA: o save tem {sorted(lido)} de {entradas}; a equipe estava em", re.findall(r"UVREF estava em (\S+)", log.read_text(errors="replace")) if log.is_file() else "?")
                 saida = 2
                 continue
             linhas, ruim, magia = julgar(lido, pts, gs, m, q * nv)

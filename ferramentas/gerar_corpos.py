@@ -612,7 +612,11 @@ def tarefas(f):
             out += [(f"WP{r[4][2]}{n[3:]}", ("arma_da_figura", nome, n[3:-3])) for n in sorted(bams) if n.startswith("WP" + letra) and n.endswith("INV")]
     for _, de, para in LOBAS.values():
         out += [(para + n[4:], ("loba", n)) for n in sorted(bams) if n.startswith(de)]
-    usados = [n for n, _ in out if n in bams]
+    nossos = g.nossos(f.k.j)
+    # as armas dos gigantes, o chapeu e o martelo de duas maos (univo_eet) ja vem prontos para as racas antigas: ficam os dele
+    dele = {p.stem.upper() for d in ("gigantes", "chapeu", "martelo2m") for p in Path(f.k.j).glob(f"univo_eet/{d}/*")} - nossos if f.k.j else set()
+    out = [x for x in out if x[0] not in dele or x[0] not in bams]
+    usados = [n for n, _ in out if n in bams and n not in nossos]
     # instalado, os nomes do jogo sao os nossos; fora disso, nome repetido estragaria um arquivo dele
     assert len({n for n, _ in out}) == len(out) and (not usados or g.instalado(f.k.j)), usados[:5]
     return out

@@ -1,0 +1,14 @@
+// tira de um .bcs compilado todo bloco que cita `marca` (expressao). Um bloco vai de um CR seguido de CO ate o CR que vem depois do RS
+DEFINE_PATCH_FUNCTION uv_sem_blocos STR_VAR marca = ~~ BEGIN
+  SET uv_p = INDEX_BUFFER (~%marca%~)
+  WHILE uv_p >= 0 BEGIN
+    SET uv_i = RINDEX_BUFFER (~CR[%WNL%]+CO[%WNL%]~ uv_p)
+    SET uv_f = INDEX_BUFFER (~RS[%WNL%]+CR[%WNL%]~ uv_p)
+    PATCH_IF uv_i < 0 OR uv_f < uv_p BEGIN PATCH_FAIL ~sem_blocos: bloco sem comeco ou fim em %uv_p%~ END
+    SET uv_f = INDEX_BUFFER (~CR[%WNL%]~ uv_f) + 2
+    READ_BYTE uv_f uv_c
+    SET uv_f += uv_c = 13 ? 2 : 1
+    DELETE_BYTES uv_i (uv_f - uv_i)
+    SET uv_p = INDEX_BUFFER (~%marca%~ uv_i)
+  END
+END

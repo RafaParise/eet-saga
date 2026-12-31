@@ -6,10 +6,10 @@ Duas etapas:
   lutas   a pessoa veste so o que se alcanca ate aquele jogo (armas_de_mao.alcance), memoriza magias da lista MAGIAS que a classe pode aprender, bebe, se prepara, luta.
           O guerreiro puro e o CONTROLE: a luta que ele tambem perde nao diz nada contra a classe
 Experiencia: quem viaja sozinho recebe a da equipe inteira, ate o teto de cada jogo.
-Dificuldade: Insano (5), a maior da tela de opcoes; o Legado de Bhaal, que se escolhe ao comecar o jogo, NAO foi medido.
+Dificuldade: Legado de Bhaal, a unica em que o Rafael joga (30/12, 21h: "Legado de Bhaal e Heart of Winter, eu so jogo nessa dificuldade"); --insano volta a de antes. A luta so conta se o jogo disser em qual estava.
 Piloto: gasta o que a ficha TEM (HaveSpellRES), primeiro o que protege, antes da luta; ataca com a arma; o BDDEFAI do proprio jogo cobre o resto. Um jogador de verdade faz melhor: vencer prova que da; perder pede olhar a luta.
 NAO VE: armadilha, fuga, descanso no meio, luta em que o lugar ajuda.
-Uso: python3 provar_sozinho.py COPIA DESTINO [--classes MONK,THIEF] [--lutas bg1-comeco] [--vezes 1] [--juntos 2] [--consumiveis] [--so-fichas | --so-comparar | --listar]      fichas ~6 min uma vez; luta ate ~6 min, duas por vez
+Uso: python3 provar_sozinho.py COPIA DESTINO [--classes MONK,THIEF] [--lutas bg1-comeco] [--vezes 1] [--juntos 2] [--consumiveis] [--insano] [--so-fichas | --so-comparar | --listar]      fichas ~6 min uma vez; luta ate ~6 min, duas por vez
 Saida 0 = cada classe venceu toda luta que o controle venceu; 1 = perdeu alguma que ele venceu; 2 = falta prova
 """
 import argparse
@@ -59,7 +59,9 @@ TIRA = {"bdashati": ("MINHP1",), "yaga01": ("SUREHP1", "INVULNER")}
 XPS = tuple(sorted({v[1] for v in LUTAS.values()}))
 GUARDA = 4  # o jogo so fica com as quatro ultimas gravacoes rapidas (30/12: dez degraus numa partida so deixaram quatro saves)
 DIFICULDADE = ("Game Options/Difficulty Level=5",)  # Insano. Sem a secao ela caia em Program Options, que o jogo nao le: as quatro primeiras lutas (30/12, 18h51) foram no nivel 2 e nao contam
-DIZ_DIFICULDADE = "uvLog('dificuldade ' .. tostring(Infinity_GetINIValue('Game Options','Difficulty Level',0))) "
+LEGADO = (*DIFICULDADE, "Game Options/BD_NIGHTMARE_MODE=1")
+TETO_LEGADO = 600  # segundos: la o inimigo tem o triplo da vida e mais
+DIZ_DIFICULDADE = "uvLog('dificuldade ' .. tostring(Infinity_GetINIValue('Game Options','Difficulty Level',0)) .. ' legado ' .. tostring(Infinity_GetINIValue('Game Options','BD_NIGHTMARE_MODE',0))) "
 # por circulo, na ordem de uso: primeiro as que protegem. Fora: Cadeia de Contingencia (abre janela) e Projetar Imagem (tira o comando da pessoa). O jogo diz quais a classe aprende; a que nao existe ou e de escola proibida sai da lista
 MAGIAS = {1: ("SPWI114", "SPWI112"), 2: ("SPWI212", "SPWI201"), 3: ("SPWI305", "SPWI304", "SPWI313"), 4: ("SPWI408", "SPWI405", "SPWI412"), 5: ("SPWI522", "SPWI503", "SPWI513"),
           6: ("SPWI611", "SPWI615", "SPWI608"), 7: ("SPWI714", "SPWI712"), 8: ("SPWI812", "SPWI803"), 9: ("SPWI909", "SPWI912")}
@@ -348,9 +350,17 @@ def inimigo(l, nome, interno):
     return bytes(b)
 
 
-def ler_luta(log):
+def marca_legado(gam, liga):
+    """a mesma marca nas globais da partida: o jogo grava la a dificuldade em que ela comecou"""
+    b = bytearray(gam)
+    for m in re.finditer(rb"BD_NIGHTMARE_MODE\0", bytes(b)):
+        struct.pack_into("<i", b, m.start() + 0x28, int(liga))
+    return bytes(b)
+
+
+def ler_luta(log, legado=True):
     """como a pca.ler, e so vale se o proprio jogo disse que esta na dificuldade pedida"""
-    return pca.ler(log) if re.search(r"UVREF dificuldade 5\b", log) else None
+    return pca.ler(log) if re.search(r"UVREF dificuldade 5 legado 1\b" if legado else r"UVREF dificuldade 5(?! legado 1)\b", log) else None
 
 
 def julgar(tudo, classes, controle=CONTROLE):
@@ -433,6 +443,7 @@ def main(argv=None):
     ap.add_argument("--vezes", type=int, default=1)
     ap.add_argument("--juntos", type=int, default=2)
     ap.add_argument("--consumiveis", action="store_true", help="outra medida: com a protecao e as bombas de fogo que as lojas vendem (use outro DESTINO)")
+    ap.add_argument("--insano", action="store_true", help="dificuldade 5 da tela de opcoes, sem o Legado de Bhaal")
     ap.add_argument("--so-fichas", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     ap.add_argument("--listar", action="store_true", help="mostra a roupa e as magias, sem lutar")
@@ -443,6 +454,8 @@ def main(argv=None):
         ap.error(f"nao conheco {ruins}")
     if not a.copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
+    if not a.insano:
+        pca.TETO = TETO_LEGADO
     casos = [(c, x, k) for x in lutas for c in classes for k in range(a.vezes)]
     pasta = lambda c, x, k: f"{x}-{c.lower()}-{k}"  # noqa: E731
     if not a.so_comparar:
@@ -508,19 +521,19 @@ def main(argv=None):
                     cenas[nome] = [(fs[0][0], DIZ_DIFICULDADE + fs[0][1]), *fs[1:]]
                     t.por_base(d, bases[nome])
                     gam = d.v.gam_de(bases[nome])
-                    g = bytearray(d.v.montar(gam.read_bytes(), []))
+                    g = bytearray(d.v.montar(marca_legado(gam.read_bytes(), not a.insano), []))
                     struct.pack_into("<II", g, struct.unpack_from("<I", g, 0x20)[0] + 4, len(g), len(f))
                     gam.write_bytes(bytes(g) + bytes(f))
         if a.listar:
             return 0
         passos = "log:UVREF.salvo0[.] " * 4 + "saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (pca.TETO // 45 + 3) + "foto:fim log:UVREF.fim saves:s1,0"
-        for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=a.juntos, extra=pca.LUA, ini=DIFICULDADE,
+        for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=a.juntos, extra=pca.LUA, ini=DIFICULDADE if a.insano else LEGADO,
                                      ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=pca.TETO + 420, postos={a.copia / "override" / n: b for n, b in postos.items()}).items():
             print(*(f"   {nome}: {y}" for y in ditas if y.startswith(("ERRO", "nao", "VENCEU", "TEMPO", "DERROTA"))), sep="\n", flush=True)
     tudo = {}
     for c, x, k in casos:
         f = a.destino / pasta(c, x, k) / "jogo.log"
-        tudo.setdefault((c, x), []).append(ler_luta(f.read_text(encoding="utf-8", errors="replace")) if f.is_file() else None)
+        tudo.setdefault((c, x), []).append(ler_luta(f.read_text(encoding="utf-8", errors="replace"), not a.insano) if f.is_file() else None)
     s, linhas = julgar(tudo, classes)
     print(*linhas, sep="\n")
     return s

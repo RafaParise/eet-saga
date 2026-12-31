@@ -74,6 +74,8 @@ leitura)
   tem 2570 && { r descanso python3 $F/descanso_variado.py conferir "$JOGO" & }
   tem 2580 && { r forca-duas-maos python3 $F/forca_duas_maos.py "$JOGO" & }
   tem 2600 && { r forca-no-arremesso python3 $F/forca_no_arremesso.py "$JOGO" & }
+  tem 2610 && { r itens-inflados python3 $F/itens_inflados.py "$JOGO" & }
+  tem 2630 && { r algoz python3 $F/algoz_iwd2.py "$JOGO" & }
   tem 2420 && { r armas-fora-da-curva python3 $F/armas_fora_da_curva.py "$JOGO" & }
   tem 2260 && { r poderes-vazios python3 $F/poderes_vazios.py "$JOGO" & }
   wait

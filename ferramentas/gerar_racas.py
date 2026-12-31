@@ -165,9 +165,11 @@ def da_pixie(nova, b):
     ho, hn, fo = struct.unpack_from("<IHI", b, 0x64)
     if nova == "UVPCON":  # so a habilidade do nivel mais baixo: alvo criatura, alcance de toque, sem projetil de area
         n, p = struct.unpack_from("<HH", b, ho + 0x1E)
-        assert p == 0 and hn > 1
-        b = b[:ho + 40] + b[fo:fo + 48 * n]
-        struct.pack_into("<HI", b, 0x68, 1, ho + 40)
+        cp, cn = struct.unpack_from("<HH", b, 0x6E)  # efeitos de quem conjura (o brilho da escola, posto por outro componente): ficam, na frente
+        assert hn > 1
+        b = b[:ho + 40] + b[fo + 48 * cp:fo + 48 * (cp + cn)] + b[fo + 48 * p:fo + 48 * (p + n)]
+        struct.pack_into("<HIHH", b, 0x68, 1, ho + 40, 0, cn)
+        struct.pack_into("<H", b, ho + 0x20, cn)
         b[ho + 0xC] = 1
         struct.pack_into("<H", b, ho + 0xE, 1)
         struct.pack_into("<H", b, ho + 0x26, 1)
@@ -335,18 +337,18 @@ def montar(jogo, mod=g.MOD):
     ids = {int(x.split()[0], 0): x.split()[1].upper() for x in f.k.pega("RACE", IDS).decode("latin1").splitlines() if re.match(r"\s*\d", x)}
     novos = {num: n for _, num, n, _, _ in RACAS.values() if num not in ids}
     assert all(ids.get(num, n) == n for _, num, n, _, _ in RACAS.values()), "numero de raca ja usado por outra"
-    estado = estados(f.k)
+    estado, casa = estados(f.k), g.da_casa(jogo, "spl") | g.da_casa(jogo, "itm")
     shutil.rmtree(d, ignore_errors=True)
     (d / "spl").mkdir(parents=True)
     for p in g.FONTE.iterdir():
         shutil.copy2(p, mod)
     for n, b in magias(f, racas, estado).items():
-        assert not f.tem(n, SPL), f"{n} ja existe no jogo"
+        assert n in casa or not f.tem(n, SPL), f"{n} ja existe no jogo"
         (d / "spl" / f"{n}.spl").write_bytes(b)
     (d / "natural").mkdir()
     for nome in NATURAL:
         for n, b in do_natural(nome).items():
-            assert not f.tem(n[:-4], SPL if n.endswith("spl") else 0x3ED), f"{n} ja existe no jogo"
+            assert n[:-4].upper() in casa or not f.tem(n[:-4], SPL if n.endswith("spl") else 0x3ED), f"{n} ja existe no jogo"
             (d / "natural" / n).write_bytes(b)
     (d / "natural" / "UVTCABB.bam").write_bytes(icone_da_cabecada(None))
     (d / "M_UVRACD.lua").write_text(lua(racas, g.degrades(f)), encoding="utf-8")

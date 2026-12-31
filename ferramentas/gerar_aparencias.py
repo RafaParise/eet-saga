@@ -237,7 +237,7 @@ def modelos(f):
     for num, nome in ESPECIAIS.items():
         rr = valor(f.ini(num), "resref")
         lista.append(dict(tinge=valor(f.ini(num), "false_color") == "1", id=num, nome=f"{nome}, sem armadura à vista", raca=-1, sexo=1, figura=None, corpo=("k", rr + "1G1") if f.tem(rr + "1G1", BAM) else None))
-    novos = {n for n in bams if (n, BAM) in f.k.r or f"{n}.BAM" in f.k.ov} if not instalado(f.k.j) else set()  # instalado, os nomes sao os nossos
+    novos = {n for n in bams if (n, BAM) in f.k.r or f"{n}.BAM" in f.k.ov} - nossos(f.k.j) if not instalado(f.k.j) else set()  # instalado, os nomes sao os nossos
     assert not novos, f"nome ja usado pelo jogo: {sorted(novos)[:5]}"
     return lista, inis, bams
 
@@ -519,6 +519,16 @@ def conferir(jogo):
     faltam = [f"UVK{p}{c:02X}" for p, _ in PARTES for c in range(256) if (f"UVK{p}{c:02X}", SPL) not in k.r]
     faltam += [f"UVF{c:02X}" for c in range(256) if (f"UVF{c:02X}", BAM) not in k.r]
     return falhas + ([f"{len(faltam)} magias ou bonecos de cor faltando"] if faltam else []) + ([] if ids else ["sem a lista de modelos"]), len(ids)
+
+
+def nossos(jogo):
+    """os desenhos que o pacote ja posto na pasta diz que sao nossos: tirado o mod, a municao (que vem por cima) ainda guarda na override os corpos que copiou dele (30/12)"""
+    return {p.stem.upper() for p in Path(jogo).glob("univo_aparencia/dados/bam*/*")} if jogo else set()
+
+
+def da_casa(jogo, ext):
+    """nomes que algum mod nosso (univo_*) leva prontos: copias que ele tirou dos feiticos das racas numa montagem anterior (30/12). As racas por cima os regravam, da magia ja consertada"""
+    return {p.stem.upper() for d in Path(jogo).glob("univo_*") for p in d.rglob(f"*.{ext}", case_sensitive=False)} if jogo else set()
 
 
 def instalado(jogo):

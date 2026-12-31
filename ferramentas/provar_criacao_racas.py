@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import classes_do_livro as cl  # noqa: E402
 import gerar_aparencias as ga  # noqa: E402
 import gerar_racas as gr  # noqa: E402
 import provar_volta as v  # noqa: E402
@@ -58,7 +59,7 @@ def conferir(caso, b):
     fora = [f"{n} {a}" for n, a, lo, hi in zip(("FOR", "DES", "CON", "INT", "SAB", "CAR"), x["atributos"], r["min"], r["max"], strict=True) if not lo <= a <= hi]
     exige("atributos fora da faixa", fora, [])
     exige("CA natural", [e[1:3] for e in x["efeitos"] if e[0] == 0], [(r["ca"], 16)] if r["ca"] < 10 else [])
-    exige("poderes", sorted(x["prontas"]), gr.natos(raca))
+    exige("poderes", sorted(cl.sem_os_da_classe(x["prontas"], 1)), gr.natos(raca))
     if gr.CLASSES[classe] in gr.COM_LADRAO:
         tem = {e[0] for e in x["efeitos"]}
         exige("ajuste de ladrao sem efeito", [n for n, op, a in zip(gr.NOME_LADRAO, gr.LADRAO, r["ladrao"], strict=False) if a and op not in tem], [])

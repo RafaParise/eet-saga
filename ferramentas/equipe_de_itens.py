@@ -11,23 +11,29 @@ Obrigatorio: a equipe que melhor se veste SEM ele fica abaixo de 95% da melhor, 
 Quem apanha: o golpe vai em quem a equipe puser na frente (tres quartos do dano), a magia em todos por igual (um quarto), e a equipe dura enquanto alguem de pe segura os golpes. O golpe acerta com a TAC0 e a Forca
 que os inimigos daquele jogo tem na ficha (o terco mais forte, como no armas_de_longe); a resistencia a magia so vale na parte das magias deles que a respeitam, contada nos feiticos que eles levam (ataque).
 LIMITES: imunidade, poder de apertar, dano so contra uma raca, defesa que a arma da e o que o item faz quando apanha ficam FORA da conta; quem atira nao apanha menos (o golpe vai em outro da equipe); preco nao entra;
-a classe e julgada com cada um vestido como quiser, sem disputar item. E conta de papel: escolhe o que ver em partida.
+a busca troca uma peca, uma pessoa ou um item entre duas pessoas por vez, de quatro ordens de partida, e depois desmancha e refaz pedacos da roupa (refinar): acha um topo bom, nao prova que e o maior. Vestir a mesma equipe em
+outra ordem variava 10%; com o refino, menos de 1% (medido no nivel 16 da _prova-2610, tres sementes): o que ficar a menos de 1 ponto do limite nao esta decidido. E conta de papel: escolhe o que ver em partida.
 Uso: python3 ferramentas/equipe_de_itens.py JOGO [--momentos 7,10,12,16,20,30] [--md ARQ]      so em copia sem o Luth; saida 0 = nada obrigatorio nem morto
 """
 import argparse
+import multiprocessing
+import os
+import random
 import re
 import struct
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
+from operator import le
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path.home() / "Projetos/univo-core/entregas-eet"))
 import itens_dominados as dom  # noqa: E402
 
-sys.modules.pop("armas_de_longe", None)  # o univo-core tem outro programa com este nome: o dom ja ficou com o dele, daqui em diante vale o nosso
+for _m in [m for m, x in sys.modules.items() if (AQUI / f"{m}.py").exists() and Path(x.__file__ or "").resolve().parent != AQUI]:  # o dom traz os do univo-core e os da pasta principal: ele fica com os dele, daqui em diante valem os desta pasta
+    del sys.modules[_m]
 sys.path.insert(0, str(AQUI))
 import armas_de_longe as al  # noqa: E402
 import armas_fora_da_curva as fc  # noqa: E402
@@ -35,13 +41,20 @@ import equipe_de_seis as e  # noqa: E402
 import juiz_classes as jc  # noqa: E402
 import medir_classes as mc  # noqa: E402
 from arremesso_variantes import jogo_da_area  # noqa: E402
-from balanco_armas import PERICIAS  # noqa: E402
+from balanco_armas import PERICIAS, o_que_larga, quem_entra  # noqa: E402
 from estilos_do_livro import CERTO  # noqa: E402
 from lojas_itens import ler_sto, res  # noqa: E402
 
 FOLGA = e.FOLGA
 VESTIR = ("armadura", "elmo", "amuleto", "cinto", "bota", "luva", "anel", "anel", "manto")
 ESTILOS = {"duas maos": ("TWOHANDED", 111), "escudo": ("SWORDANDSHIELD", 112), "arma unica": ("SINGLEWEAPON", 113), "duas armas": ("TWOWEAPON", 114)}
+PERTO = .98  # abaixo disto da melhor equipe, passar item de um para outro nao vira o jogo
+CHEGA = .96  # o limite e 1 ponto, o erro da busca: quem ja passa disto nao e obrigatorio nem morto: a busca dele para ai
+FINAIS = 3  # quantas das melhores equipes recebem o refino inteiro
+TENTA = 12  # quantas trocas de pessoa, das mais promissoras, se vestem de verdade em cada volta
+VOLTAS = 60  # quantas vezes o refino desmancha e refaz a equipe que decide alguma coisa; mais que isto ja nao mudava
+PERTO_VOLTAS = 12  # o mesmo, para uma pessoa nova que quase ganha a vaga
+FICHAS = 800  # quantas fichas medidas cada pessoa guarda
 POUCOS = 14  # quantos candidatos por pessoa e lugar entram na busca: os que mais somam sozinhos
 DUAS_MAOS, SEM_ESQUERDA = 2, 0x2000
 GENERICO = re.compile(r"^(.*?)(?: \+\d+(?:, \+\d+ contra .*)?|,? CA \d+)$")
@@ -93,6 +106,8 @@ class Pessoa:
         """a ficha com o que veste agora; a mesma roupa se pergunta centenas de vezes, entao guarda (os itens vivem ate o fim, o id nao se repete)"""
         k = (self.mao and (self.mao["estilo"], *(id(x) for x in self.mao["itens"])), *sorted(id(x) for x in self.veste if x))
         if k not in self.ja:
+            if len(self.ja) >= FICHAS:  # sem teto, um cenario passava de 1,5 GB e tirava a vaga das partidas
+                self.ja.clear()
             self.ja[k] = self.contar()
         return self.ja[k]
 
@@ -153,26 +168,51 @@ def acertam(tac0s, ca):
     return sum(q * mc.acerto(t, ca) for t, q in tac0s)
 
 
+def segura(m, armadura=0):
+    """(quanto aguenta so de magia, por pessoa da equipe; quanto aguenta so de golpe) com esta armadura a mais; guardado na ficha, que a busca pergunta milhoes de vezes"""
+    g = m.setdefault("segura", {})
+    k = armadura, m["pv"]
+    if k not in g:
+        g[k] = m["pv"] / max(m["leva_m"], 1e-6) * 4, m["pv"] / m["leva_g"] * (acertam(m["tac0s"], m["ca"]) / acertam(m["tac0s"], m["ca"] - armadura) if armadura else 1)
+    return g[k]
+
+
 def dura(ms, armadura=0):
     """quanto dano (em pontos antes da defesa) a equipe aguenta: T tal que o que resta de cada um, depois da sua parte da magia, segura os golpes: soma de F(1 - T/4/n/M) = 3T/4"""
-    v = sorted(((x["pv"] / max(x["leva_m"], 1e-6) * 4 * len(ms), x["pv"] / x["leva_g"] * (acertam(x["tac0s"], x["ca"]) / acertam(x["tac0s"], x["ca"] - armadura) if armadura else 1)) for x in ms), reverse=True)
+    n = len(ms)
+    v = sorted([segura(x, armadura) for x in ms], reverse=True)
     # quem cai primeiro na magia para de segurar: tira um a um ate a conta fechar com todos de pe
-    f, fm = sum(b for _, b in v), sum(b / a for a, b in v)
+    f = fm = 0
+    for a, b in v:
+        f += b
+        fm += b / (a * n)
     while True:
-        t = f / (.75 + fm)
-        if t <= v[-1][0] or len(v) == 1:
-            return min(t, v[-1][0])
-        a, b = v.pop()
+        t, a = f / (.75 + fm), v[-1][0] * n
+        if t <= a or len(v) == 1:
+            return min(t, a)
+        b = v.pop()[1]
         f, fm = f - b, fm - b / a
 
 
 def forca(ms):
     """raiz(dano x quanto dura), com o melhor cantor cantando se render mais"""
-    topo = sum(m["dano"] for m in ms) * dura(ms)
+    topo = sum([m["dano"] for m in ms]) * dura(ms)
     for m in ms if len(ms) > 1 else ():
-        for c in {tuple(c[k] for k in e.CANCAO) for c in m["cancoes"].values()}:
-            topo = max(topo, sum(e.com_cancao(x, c)[0] for x in ms if x is not m) * dura(ms, c[2]))
+        if m["cancoes"]:
+            if "sons" not in m:
+                m["sons"] = {tuple(c[k] for k in e.CANCAO) for c in m["cancoes"].values()}
+            for c in m["sons"]:
+                topo = max(topo, sum([e.com_cancao(x, c)[0] for x in ms if x is not m]) * dura(ms, c[2]))
     return topo ** .5
+
+
+def vetor(m, sons):
+    """tudo o que a forca da equipe le desta ficha, sem cancao e com cada uma: quem perde em todos nao pode render mais"""
+    v = m.setdefault("vetor", {})
+    k = sons, m["pv"]
+    if k not in v:
+        v[k] = (m["dano"], *segura(m), *(z for c in sons for z in (e.com_cancao(m, c)[0], *segura(m, c[2]))))
+    return v[k]
 
 
 def pode(x, p, lugar, usados, fora):
@@ -185,25 +225,32 @@ def pode(x, p, lugar, usados, fora):
 
 def maos_de(p, armas, escudos, usados, fora, tipo=None):
     """as melhores escolhas para as maos: cada estilo com a melhor arma livre, e cada uma das melhores armas"""
-    livre = [a for a in armas if pode(a, p, None, usados, fora) and (tipo is None or tipo in a["grupos"])]
+    uma, esquerda, duas, longe = [], [], [], []
+    for a in armas:  # vem da melhor para a pior: para quando ja tem as que se usam
+        cabe = [v for v, serve in ((uma, a["maos"] == 1), (esquerda, a["maos"] == 1 and a["esquerda"]), (duas, a["maos"] == 2), (longe, a["maos"] == 0)) if serve and len(v) < 4]
+        if cabe and (tipo is None or tipo in a["grupos"]) and pode(a, p, None, usados, fora):
+            for v in cabe:
+                v.append(a)
+        elif len(uma) + len(esquerda) + len(duas) + len(longe) == 16:
+            break
     esc = [x for x in escudos if pode(x, p, None, usados, fora)][:4]
-    out, uma = [], [a for a in livre if a["maos"] == 1][:4]
+    out = []
     so = lambda a, est, itens=(), outra=0: out.append({"estilo": est, "vale": a["vale"], "outra": outra, "itens": [a, *itens]})  # noqa: E731
     for a in uma:
         so(a, "arma unica")
         for x in esc:
             so(a, "escudo", [x])
-        for y in [y for y in livre if y["maos"] == 1 and y["esquerda"] and (y["nome"] != a["nome"] or usados.get(y["nome"], 0) + 2 <= y["ha"])][:2]:
+        for y in [y for y in esquerda if y["nome"] != a["nome"] or usados.get(y["nome"], 0) + 2 <= y["ha"]][:2]:
             so(a, "duas armas", [y], y["um"])
-    for a in [a for a in livre if a["maos"] == 2][:4]:
+    for a in duas:
         so(a, "duas maos")
-    for a in [a for a in livre if a["maos"] == 0][:4]:
+    for a in longe:
         so(a, "de longe")
     return [m for m in out if m["estilo"] not in fora]
 
 
-def vestir(time, listas, fora=frozenset(), presa=None, de=None):
-    """veste a equipe, do nada ou a partir de `de` = {kit: (mao, vestidos)}, sem o que esta em `fora`: cada um troca uma peca por vez enquanto a forca de todos crescer. presa = {kit: grupo que tem de ficar nas maos}. Devolve (forca, equipe medida)"""
+def vestir(time, listas, fora=frozenset(), presa=None, de=None, troca=True):
+    """veste a equipe, do nada ou a partir de `de` = {kit: (mao, vestidos)}, sem o que esta em `fora` (troca=False: sem passar item de um para outro, mais ligeiro): cada um troca uma peca por vez enquanto a forca de todos crescer. presa = {kit: grupo que tem de ficar nas maos}. Devolve (forca, equipe medida)"""
     fica = lambda x: x and not x["grupos"] & fora  # noqa: E731
     for p in time:
         mao, veste = de[p.kit] if de else (None, [None] * len(VESTIR))
@@ -218,12 +265,17 @@ def vestir(time, listas, fora=frozenset(), presa=None, de=None):
     def tentar(i, p, opcoes, por):
         nonlocal topo, mudou
         antes, melhor = por(None), None
+        sons = tuple(sorted({tuple(c[k] for k in e.CANCAO) for x in ms for c in x["cancoes"].values()}))
+        tem = vetor(ms[i], sons) if topo else None
         for o in opcoes:
             por(o)
             m = p.medir()
+            if tem and all(map(le, vetor(m, sons), tem)):
+                continue
             f = forca([*ms[:i], m, *ms[i + 1:]])
             if f > topo * 1.0005:
                 topo, melhor, ms[i] = f, o, m
+                tem = vetor(m, sons)
         por(melhor if melhor is not None else antes)
         mudou |= melhor is not None
 
@@ -248,7 +300,221 @@ def vestir(time, listas, fora=frozenset(), presa=None, de=None):
                     return a
                 u = usados([p.veste[s]])
                 tentar(i, p, [x for x in l[lugar] if pode(x, p, s, u, fora)], por)
+        if troca and not mudou and len(time) > 1 and not presa:
+            topo, mudou = passar(time, ms, listas, fora, topo)
     return forca(ms), ms
+
+
+def passar(time, ms, listas, fora, topo):
+    """o item unico que esta com um pode render mais com outro: quem o tem o entrega e fica com o melhor livre. (forca, mudou)"""
+    mudou = False
+
+    def valeu(i, k, antes):
+        """fica com a troca de i e k se a equipe toda ganha; senao desfaz"""
+        nonlocal topo, mudou
+        a, b = time[i].medir(), time[k].medir()
+        t = list(ms)
+        t[i], t[k] = a, b
+        f = forca(t)
+        if f > topo * 1.0005:
+            topo, ms[i], ms[k], mudou = f, a, b, True
+            return True
+        for p, mao, veste in antes:
+            p.mao, p.veste = mao, veste
+        return False
+
+    def nem_de_graca(i, p):
+        """se nem com os dois usando o mesmo item a equipe ganha, entregar tambem nao ganha: poupa procurar o que o outro poria no lugar"""
+        return forca([*ms[:i], p.medir(), *ms[i + 1:]]) <= topo * 1.0005
+
+    for i, p in enumerate(time):
+        for k, q in enumerate(time):
+            if i == k:
+                continue
+            for s, lugar in enumerate(VESTIR):
+                for t in [t for t, z in enumerate(VESTIR) if z == lugar and q.veste[t]]:
+                    x = next((x for x in listas[p.kit][lugar] if x["nome"] == q.veste[t]["nome"]), None)
+                    velho = p.veste[s]
+                    if not x or velho and velho["nome"] == x["nome"]:
+                        continue
+                    p.veste[s] = x
+                    a_toa = nem_de_graca(i, p)
+                    p.veste[s] = velho
+                    if a_toa:
+                        continue
+                    antes = [(p, p.mao, list(p.veste)), (q, q.mao, list(q.veste))]
+                    p.veste[s] = q.veste[t] = None
+                    usa = Counter(y["nome"] for z in time for y in z.itens())
+                    if not pode(x, p, s, usa, fora):
+                        p.veste, q.veste = antes[0][2], antes[1][2]
+                        continue
+                    p.veste[s] = x
+                    usa[x["nome"]] += 1
+                    q.veste[t] = next((y for y in listas[q.kit][lugar] if pode(y, q, t, usa, fora)), None)
+                    valeu(i, k, antes)
+            if "MONK" in (p.b["r"]["classe"], q.b["r"]["classe"]) or not q.mao:
+                continue
+            dele = {y["nome"] for y in q.mao["itens"]}
+            sem_ele = Counter(y["nome"] for z in time for y in (z.veste if z in (p, q) else z.itens()) if y)
+            quer = [m for m in maos_de(p, listas[p.kit]["armas"], listas[p.kit]["escudos"], sem_ele, fora) if dele & {y["nome"] for y in m["itens"]}]
+            for m in quer:
+                antes = [(p, p.mao, list(p.veste)), (q, q.mao, list(q.veste))]
+                p.mao = m
+                if nem_de_graca(i, p):
+                    p.mao = antes[0][1]
+                    continue
+                usa = sem_ele + Counter(y["nome"] for y in m["itens"])
+                q.mao, melhor = None, (0, None)
+                for o in maos_de(q, listas[q.kit]["armas"], listas[q.kit]["escudos"], usa, fora):
+                    q.mao = o
+                    f = q.medir()
+                    melhor = max(melhor, (f["dano"] * f["vida"], o), key=lambda z: z[0])
+                q.mao = melhor[1]
+                if valeu(i, k, antes):
+                    break
+    return topo, mudou
+
+
+def vestir_bem(time, listas):
+    """a melhor de varias partidas da busca: cada ordem de vestir para num topo diferente"""
+    n = len(time)
+    ordens = [list(range(n)), list(range(n))[::-1], [*range(n // 2, n), *range(n // 2)], [*range(0, n, 2), *range(1, n, 2)]]
+    achada = 0, None
+    for o in ordens[:n]:
+        t = [time[i] for i in o]
+        f, _ = vestir(t, listas)
+        if f > achada[0]:
+            achada = f, veste_de(time)
+    por_na_equipe(time, achada[1])
+    return achada
+
+
+def refinar(time, listas, usa, topo, voltas=VOLTAS, fora=frozenset(), chega=float("inf"), presa=None):
+    """(forca, roupa): desmancha um pedaco do que a equipe veste, veste de novo em outra ordem e fica com o que melhora. A semente e fixa: a mesma equipe da sempre o mesmo numero"""
+    r, nada = random.Random(1), [None] * len(VESTIR)
+    for _ in range(voltas if len(time) > 1 else 0):
+        if topo >= chega:
+            break
+        de = {k: (m, list(v)) for k, (m, v) in usa.items()}
+        o, sorte = r.sample(time, len(time)), r.random()
+        if sorte < .55:  # duas pessoas (ou uma) do nada, primeiro ou depois das outras
+            quem = o[:2 if sorte < .4 else 1]
+            de.update({p.kit: (None, nada) for p in quem})
+            if r.random() < .5:
+                o = o[len(quem):] + quem
+        elif sorte < .85:  # um lugar do corpo, ou as maos, de todos
+            lugar = r.choice((*VESTIR, "maos"))
+            de = {k: (None if lugar == "maos" else m, [None if z == lugar else x for z, x in zip(VESTIR, v)]) for k, (m, v) in de.items()}
+        else:  # um terco das pecas, ao acaso
+            de = {k: (None if r.random() < .3 else m, [None if r.random() < .3 else x for x in v]) for k, (m, v) in de.items()}
+        f, _ = vestir(o, listas, fora, presa, de, troca=False)
+        if topo * PERTO < f and not presa:
+            f, _ = vestir(o, listas, fora, de=veste_de(time))
+        if f > topo * 1.0002 and all(p.mao and presa[p.kit] in (p.mao["estilo"], *p.mao["itens"][0]["grupos"]) for p in time if presa and p.kit in presa):
+            topo, usa = f, veste_de(time)
+    por_na_equipe(time, usa)
+    return topo, usa
+
+
+def veste_de(time):
+    return {p.kit: (p.mao, list(p.veste)) for p in time}
+
+
+def por_na_equipe(time, usa):
+    for p in time:
+        p.mao, p.veste = usa[p.kit][0], list(usa[p.kit][1])
+
+
+class Busca:
+    """as equipes ja vestidas, cada uma medida uma vez so: toda pergunta ("sem fulano", "com fulano") aproveita as que outra pergunta achou"""
+
+    def __init__(self, ps, listas, fora=frozenset()):
+        self.ps, self.listas, self.fora = ps, listas, fora
+        self.vistas, self.topo = {}, 0  # {kits: [forca, equipe, roupa, voltas de refino]}
+
+    def medir(self, time, de=None):
+        """a equipe vestida (a partir de `de`), com um refino curto se ficou perto do topo; devolve a chave dela"""
+        k = frozenset(p.kit for p in time)
+        if k not in self.vistas:
+            f, _ = vestir(time, self.listas, self.fora, de={**{p.kit: (None, [None] * len(VESTIR)) for p in time}, **{x: v for x, v in de.items() if x in k}}, troca=False) if de else vestir_bem(time, self.listas)
+            self.vistas[k] = [f, list(time), veste_de(time), 0]
+            if f > PERTO * self.topo:
+                self.afinar(k, PERTO_VOLTAS)
+        return k
+
+    def afinar(self, k, voltas=VOLTAS, chega=float("inf")):
+        v = self.vistas[k]
+        if v[3] < voltas and v[0] < chega:
+            v[0], v[2] = refinar(v[1], self.listas, v[2], v[0], voltas, self.fora, chega)
+            v[3] = voltas
+        self.topo = max(self.topo, v[0])
+        return v[0]
+
+    def melhor(self, serve):
+        return max((k for k in self.vistas if serve(k)), key=lambda k: self.vistas[k][0], default=None)
+
+    def procurar(self, serve, chega=float("inf")):
+        """a melhor equipe que serve, trocando uma pessoa por vez a partir da melhor ja vista; para quando chega"""
+        olhadas = set()
+        while True:
+            k = self.melhor(serve)
+            if self.vistas[k][0] >= chega:
+                return k
+            if k in olhadas:  # ninguem de fora ganha a vaga: refina as primeiras, e so volta se a ordem mudar
+                for x in sorted((x for x in self.vistas if serve(x)), key=lambda x: -self.vistas[x][0])[:FINAIS]:
+                    self.afinar(x, chega=chega)
+                if (n := self.melhor(serve)) in olhadas:
+                    return n
+                continue
+            olhadas.add(k)
+            _, time, usa, _ = self.vistas[k]
+            por_na_equipe(time, usa)
+            ms = [p.medir() for p in time]
+            # vestido como quiser, sem disputar: um teto folgado, so para por em ordem
+            quem = sorted(((forca([*ms[:i], x.so, *ms[i + 1:]]), i, n) for i in range(len(time)) for n, x in enumerate(self.ps) if x.kit not in k and serve(k - {time[i].kit} | {x.kit})), reverse=True)
+            for _, i, n in quem[:TENTA]:
+                novo = self.medir([*time[:i], self.ps[n], *time[i + 1:]], usa)
+                if self.vistas[novo][0] >= chega:
+                    return novo
+
+
+def equipes(ps, listas):
+    """(topo, equipe, roupa, {grupo: (parte sem ele, parte com ele)}): a escolha de quem entra, com os itens disputados. O grupo e um kit ou uma classe inteira"""
+    b = Busca(ps, listas)
+    papel = lambda sem=(): b.medir([next(p for p in ps if p.kit == m["kit"]) for m in e.melhor([p.so for p in ps], sem, None)[1]])  # noqa: E731
+    papel()
+    grupos = {p.kit: {p.kit} for p in ps}
+    for c in {p.b["r"]["classe"] for p in ps}:
+        grupos["classe " + c] = {p.kit for p in ps if p.b["r"]["classe"] == c}
+    while True:
+        k = b.procurar(lambda _: True)
+        topo, time, usa, _ = b.vistas[k]
+        r = {}
+        for g, ks in sorted(grupos.items()):
+            sem, com = (lambda x, ks=ks: not ks & x), (lambda x, ks=ks: bool(ks & x))  # noqa: E731
+            m = b.melhor(sem)
+            if m is None or b.vistas[m][0] < CHEGA * topo:  # sem ele: a equipe do topo com os melhores no lugar de quem sai, e a melhor de papel sem o grupo
+                novos = [p for p in time if p.kit not in ks]
+                por_na_equipe(time, usa)
+                ms = [p.medir() for p in novos]
+                while len(novos) < len(time):
+                    x = max((p for p in ps if p.kit not in ks and p not in novos), key=lambda p: forca([*ms, p.so]))
+                    novos.append(x)
+                    ms.append(x.so)
+                b.medir(novos, usa)
+                papel(ks)
+                m = b.procurar(sem, CHEGA * topo)
+            n = b.melhor(com)
+            if n is None or b.vistas[n][0] < FOLGA * topo:  # com ele: no lugar de cada um da equipe do topo
+                por_na_equipe(time, usa)
+                ms = [p.medir() for p in time]
+                _, i, x = max((forca([*ms[:i], x.so, *ms[i + 1:]]), i, n) for n, x in enumerate(ps) if x.kit in ks for i in range(len(time)))
+                b.medir([*time[:i], ps[x], *time[i + 1:]], usa)
+                n = b.procurar(com, FOLGA * topo)
+            r[g] = b.vistas[m][0], b.vistas[n][0]
+        if b.topo <= topo * 1.002:
+            return topo, time, usa, {g: (min(1, x / topo), min(1, y / topo)) for g, (x, y) in r.items()}
+        # tirar alguem achou equipe melhor: ela e que e o topo
 
 
 def listas_de(p, itens, armas, fora=frozenset()):
@@ -349,7 +615,7 @@ def juntar_armas(j, m, kits, ha):
 
 def contar(l, alcancados, areas):
     """ha(nome, magico) = quantos existem ate este momento: o de nome proprio um; o comum e o generico, o que se conta em bau, criatura e loja"""
-    vezes, comuns, nome_de = Counter(), set(), {}
+    vezes, comuns, nome_de, entram = Counter(), set(), {}, quem_entra(l)
 
     def nome(n):
         if n not in nome_de:
@@ -371,8 +637,7 @@ def contar(l, alcancados, areas):
     for c in alcancados["cre"]:
         d = l.ler(c, "cre")
         if d[:8] == b"CRE V1.0":
-            o, q = struct.unpack_from("<II", d, 0x2BC)
-            vezes.update(nome(res(d[o + 20 * k:o + 20 * k + 8])) for k in range(q))
+            vezes.update(nome(i) for i in o_que_larga(d, entram))
     for s in alcancados["sto"]:
         d = l.ler(s, "sto")
         for i, q, inf in ler_sto(d)[2] if d[:8] == b"STORV1.0" else ():
@@ -411,19 +676,26 @@ def abrir(pasta, nivel):
     return e.abrir_jogo(pasta), fc.medir(pasta)[0], aqui["itm"], ha, ataque(l, aqui["cre"])
 
 
-def julgar(time, reserva, listas):
-    """(topo, {grupo: parte sem ele}, {tipo ou estilo: parte com ele}, {item: (parte que some de quem o usa sozinho, quem)}, o que cada um usa)"""
-    guarda = lambda: {p.kit: (p.mao, list(p.veste)) for p in time}  # noqa: E731
-    topo, _ = vestir(time, listas)
-    usa = guarda()
+def julgar(time, reserva, listas, de=None, ps=()):
+    """(topo, {grupo: parte sem ele, com outra pessoa no lugar de alguem (de ps) se ajudar}, {tipo ou estilo: parte com ele}, {item: (parte que some de quem o usa sozinho, quem)}, o que cada um usa)"""
+    guarda = lambda: veste_de(time)  # noqa: E731
+    topo, usa = de or vestir_bem(time, listas)
     while True:  # tirar um item e vestir de novo as vezes acha equipe melhor: entao ela e que e o topo
         grupos = {g for p in time for x in (*(usa[p.kit][0]["itens"] if usa[p.kit][0] else ()), *usa[p.kit][1]) if x for g in x["grupos"]} | {m["estilo"] for m, _ in usa.values() if m}
         sem, achou = {}, False
         for g in sorted(grupos):
-            sem[g], _ = vestir(time, listas, frozenset((g,)), de=usa)
+            f = frozenset((g,))
+            sem[g], _ = vestir(time, listas, f, de=usa)
+            if sem[g] < CHEGA * topo:
+                sem[g], _ = refinar(time, listas, guarda(), sem[g], fora=f, chega=CHEGA * topo)
             if sem[g] > topo * 1.002:
                 topo, usa, achou = sem[g], guarda(), True
                 break
+            if sem[g] < FOLGA * topo and ps:
+                b = Busca(ps, listas, f)
+                b.vistas[frozenset(p.kit for p in time)] = [sem[g], list(time), guarda(), VOLTAS]
+                b.topo = sem[g]
+                sem[g] = b.vistas[b.procurar(lambda _: True, FOLGA * topo)][0]
         if not achou:
             break
     sem = {g: min(1, x / topo) for g, x in sem.items()}
@@ -432,14 +704,17 @@ def julgar(time, reserva, listas):
         if g in grupos:
             com[g] = 1
             continue
-        com[g] = 0
+        com[g], perto = 0, None
         for p in [p for p in time if p.b["r"]["classe"] != "MONK"]:
             if g in ESTILOS or g == "de longe" or any(g in a["grupos"] for a in listas[p.kit]["armas"]):
                 f, _ = vestir(time, listas, presa={p.kit: g}, de=usa)
                 ficou = p.mao and (p.mao["estilo"] == g or g in p.mao["itens"][0]["grupos"])
-                com[g] = max(com[g], f / topo if ficou else 0)
+                if ficou and f / topo > com[g]:
+                    com[g], perto = f / topo, (p.kit, guarda())
                 if com[g] >= FOLGA:
                     break
+        if perto and com[g] < FOLGA:
+            com[g] = refinar(time, listas, perto[1], com[g] * topo, chega=FOLGA * topo, presa={perto[0]: g})[0] / topo
     so = {}
     for p in reserva:
         tudo, _ = vestir([p], listas)
@@ -460,8 +735,19 @@ def um(x):
     itens = [i for i in juntar_itens(j, dict.fromkeys(onde, nivel), kits, ha) if i["nivel"] <= nivel]
     armas = juntar_armas(j, m, kits, ha)
     prof = {int(r["ID"]): r for r in j.tab("weapprof").values()}
-    saida = []
-    for cenario in e.CENARIOS:
+    global DADO
+    DADO = j, nivel, tab, prof, itens, armas, inimigo, m["jogo"]
+    with ProcessPoolExecutor(len(e.CENARIOS), mp_context=FORK) as p:  # fork: o jogo ja aberto vai junto, sem abrir de novo
+        return list(p.map(um_cenario, e.CENARIOS))
+
+
+FORK = multiprocessing.get_context("fork")
+VAGAS = FORK.BoundedSemaphore(int(os.environ.get("EET_VAGAS") or max(2, (os.cpu_count() or 4) // 2)))  # metade da maquina livre: ha montagem e partida ao lado (EET_VAGAS=4 deixa mais)
+
+
+def um_cenario(cenario):
+    with VAGAS:
+        j, nivel, tab, prof, itens, armas, inimigo, jogo = DADO
         ps = []
         for q in j.classes():
             b = e.ler(j, q, nivel, cenario)
@@ -469,13 +755,12 @@ def um(x):
             pontos = {n: min(2, int(prof[i].get(q[0], prof[i].get(b["r"]["classe"], 0)))) for n, (_, i) in ESTILOS.items()}
             ps.append(Pessoa(b, tab, cenario[0], pontos, inimigo))
         listas = {p.kit: listas_de(p, itens, armas) for p in ps}
-        for p in ps:  # quem entra na equipe se escolhe ja vestido, cada um com o que quiser
+        for p in ps:  # quanto vale vestido como quiser, sem disputar: so para por em ordem quem vale a pena tentar
             vestir([p], listas)
             p.so = p.medir()
-        time = [next(p for p in ps if p.kit == m2["kit"]) for m2 in e.melhor([p.so for p in ps])[1]]
-        classes = {g: x for g, x in e.julgar([p.so for p in ps])[2].items() if not g.startswith("familia ")}
-        saida.append((cenario, nivel, m["jogo"], [p.kit for p in time], julgar(time, ps if cenario == e.CENARIOS[-1] else [], listas), classes, inimigo))
-    return saida
+        topo, time, usa, classes = equipes(ps, listas)
+        por_na_equipe(time, usa)
+        return cenario, nivel, jogo, [p.kit for p in time], julgar(time, ps if cenario == e.CENARIOS[-1] else [], listas, (topo, usa), ps), classes, inimigo
 
 
 def dizer(contas):
@@ -512,7 +797,7 @@ def main(argv=None):
     ap.add_argument("--momentos", default="7,10,12,16,20,30")
     ap.add_argument("--md", type=Path)
     a = ap.parse_args(argv)
-    with ProcessPoolExecutor(6) as p:
+    with ProcessPoolExecutor(6, mp_context=FORK) as p:
         contas = [c for cs in p.map(um, [(a.jogo, int(n)) for n in a.momentos.split(",")]) for c in cs]
     l, ruins = dizer(contas)
     print("\n".join(l))

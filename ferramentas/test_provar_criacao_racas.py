@@ -34,3 +34,9 @@ def test_juntar_poe_cada_uma_com_o_nome_da_raca():
     struct.pack_into("<II", base, 0x20, 0xB4, 1)
     g = p.juntar(bytes(base), [("orc:clerigo:f", b"A" * 0x300), ("ogro mago:mago:f", b"B" * 0x300)])
     assert [(r[0xC0:0xE0].rstrip(b"\0"), b[:1]) for r, b in v.criados(g)] == [(b"orc", b"A"), (b"ogro mago", b"B")]
+
+
+def test_poder_do_xama_no_nivel_1_e_da_classe_e_o_do_5_nao():
+    import classes_do_livro as cl
+    assert cl.sem_os_da_classe(["UVLGARS", "UVXA01"], 1) == ["UVLGARS"]
+    assert cl.sem_os_da_classe(["UVXA01", "UVXA02"], 1) == ["UVXA02"] and cl.sem_os_da_classe(["UVXA02"], 5) == []
