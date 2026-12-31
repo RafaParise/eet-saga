@@ -374,3 +374,12 @@ def test_contra_quem_bate_com_o_corpo_a_espada_vem_antes_de_todo_bicho():
     assert p.SO_ESPADA <= set(p.CHEFES) and p.REVELA["balthazar"] >= 2
     bichos = [m for m, q, _ in p.tl.magias_do_mago({"3": 2, "5": 2, "7": 3}) if q == "bicho"]
     assert bichos[0] == "SPWI716"
+
+
+def test_epicas_sao_uma_por_nivel_a_partir_do_20():
+    assert p.epicas(19) == (0, 0, 0) and p.epicas(20) == (1, 0, 0) and p.epicas(24) == (2, 1, 2) and sum(p.epicas(28)) == 9
+
+
+def test_ordens_caoticas_vao_em_cada_um_dos_quatro():
+    f = str(p.fases(lambda x: x, ["uvch30"], {}, ["x"], ["SPPR101", *((p.SERENO, q) for q in (1, 2, 3, 4))], legado=True, c="balthazar"))
+    assert all(f'ReallyForceSpellRES("SPPR508",Player{q})' in f for q in (1, 2, 3, 4)) and 'ReallyForceSpellRES("SPPR101",Player1)' in f

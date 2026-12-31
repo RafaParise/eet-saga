@@ -4,13 +4,24 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Instalar_na_prova: a reserva das linhas do splprot volta depois de copiar a pasta
+- Liga o 2660 (itens próprios dos seis, P379 a P382) no instalador e no veredito
+- Merge branch 'trab-objetos'
+- Merge branch 'trab-titulos'
+- P385 a P388: lista de título e toque dos seis e dos 49 recrutáveis, com fonte conferida no jogo (proposta para o Rafael ler)
+- P385 a P388: proposta de titulos dos seis e dos 47 recrutáveis, cada um com o trecho da biografia do jogo; conferente
 - P384: componente 2690, a biografia de cada um dos seis entregue pelo instalador (o bloco sumira do jogo em 28/12); conferente e prova da equipe criada clicando
+- 2660: provado dos Fossos Negros ao Baldur's Gate, 41 de 41 no lugar; texto @1661 porque o 2680 usa o @1660
+- Merge branch 'main' into trab-objetos
 - Liga o 2680 (corpos restantes, P377); teste das perícias não supõe mais lista vazia de bibliotecas
 - Junta trab-tel-corpos: componente 2680, o mesmo desenho nas 168 fichas que faltavam (P377)
 - Junta a main no trab-tel-corpos
 - P377: gigante do fogo e troll espectral no passo medido; todo par de corpos com o velho na copia medido em partida, saida 0
 - P377: Tazok, wraithsu e obsdem04 no passo medido em partida; a prova mede todo par de corpos
+- 2660: a prova dos montes deixa a arena parada (saida 0 nos dois casos) e o documento da entrega
+- P379 a P382: provas do 2660 em partida (montes e itens vestidos); o --instalado le o monte dos seis
 - P384: a biografia e da pessoa, não do lugar na equipe
+- P379 a P382: componente 2660 (itens_da_equipe.tph), 41 itens e o monte dos seis; falta a partida
 - P377: o yochlol do BG2 fica com a forma verdadeira; a prova mede o passo de todo par monster_old
 - Junta a main (2650 e 2670 ligados, golens com cor) no trab-tel-corpos
 - P377: corpos restantes provados em partida: 7 números refeitos (no monster_old o último digito escolhe o bicho) e os 34 corpos vistos em foto
@@ -26,11 +37,15 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - FALAS: classes dos recrutáveis
 - P387 (recrutáveis com classe própria) e P388 (mod do Deathbringer) registrados
 - Três perguntas esperando o Rafael
+- P380 e P382: ícones dos 41 itens nas cores das fichas (folha e cogumelos desenhados), cores dos elmos completas e conferidas
+- P381 e P382: 41 itens próprios dos seis e o monte calculado deles (47 no chão); biografias editadas pelo Rafael; conferidor compara com os comuns e com os mágicos
 - FALAS: classes variantes
+- P382 (rascunho): o conjunto de cada um dos seis, 38 itens, ainda sem o conferidor novo
 - P385 (classes variantes dos seis) e P386 (Sarevok com a mesma classe) registrados
 - FALAS: biografias e o bug das biografias
 - P383: biografias na versão do Rafael, clava da Valkyrja e as ervas com fonte; P384 (biografias que somem) registrado
 - Cajado ou clava espera o Rafael
+- P379 e P380: todo objeto citado nas 6 biografias com decisão, e a proposta de 13 itens com 6 capacetes; conferidor e testes
 - FALAS: itens próprios dos seis
 - P382 registrado; o anel de ferro e o Anel Escravo de todos os prisioneiros, não item do Rafael
 
@@ -86,7 +101,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Merge branch 'trab-tel-brilho'
 - Merge branch 'trab-tel-estilos'
 - Merge branch 'trab-armas-equipe'
-- P374 e P375: racas novas no padrão das classes; provas de luta no Legado de Bhaal
+- P374 e P375: racas novas no padrao das classes; provas de luta no Legado de Bhaal
 - Leva 17: equipe_de_racas aceita raça que a copia ainda não tem; motivo da Cota de Malha do Bufão
 - P19: componente 2630, Algoz e mata-gigantes com o bônus no dono e so contra o tipo certo; Faca da Chama com 5; conferidor e teste
 - Conferidores conhecem a leva 17: opções do alinhamento, marcas de Força do 2580 e 2600, cópias uvy do 2570
@@ -473,7 +488,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Régua das classes: linha de nome repetido apagava a anterior em 13 tabelas; so o clérigo puro e dominado em todos os níveis
 - P275 e BG1 em 0
 - P319/P322: juiz de dominancia entre classes e kits; clérigo puro e monge dos Alquebrados são os dois dominados em todos os níveis
-- P319/P322/P323: fichas do metamorfo, totêmico e vingador; animal do mestre das feras cresce até o 36; prova da bastarda com base padrão
+- P319/P322/P323: fichas do metamorfo, totêmico e vingador; animal do mestre das feras cresce até o 36; prova da bastarda com base padrao
 - Leitor: nome em maiusculas lia o arquivo velho; P326 fechado; leituras de P172, P195, P196 e P223 em 0 no jogo instalado
 - P323 a P325: números de hoje das formas de druida e dos animais do totêmico (so leitura)
 - P326: copia p78/certa analisada e registros guardados; P78 e P87 completos; ficha do mestre das feras

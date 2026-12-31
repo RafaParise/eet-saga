@@ -1,0 +1,211 @@
+// itens_da_equipe.tph - P379 a P382 (parise-linux, 31/12/2026): os 41 itens proprios dos seis e o monte deles no chao do Black Pits 1. Com outra equipe, o monte do 730 fica como era.
+// Tabelas, textos e roteiro: itens_da_equipe/ (gerar_itens_da_equipe.py, de docs/objetos). A base, as estatisticas e as cores da ficha se leem do jogo na hora. Preco 0: loja nao compra, para o monte nao virar ouro.
+// Quem sao os seis: a ficha pronta ganha a variavel UVSEIS (1 a 6), copia da UVBIO, que o roteiro do mundo zera ao entregar a biografia. O nome na tela nao conta.
+// Depois do 730 e do que muda as bases; as seis fichas em characters/. Rodar duas vezes da no mesmo. Confere: itens_da_equipe_certos.py. Prova: provar_monte_da_equipe.py
+INCLUDE ~univo_eet/itens_da_equipe/dados.tph~
+
+// 1. as fichas: a marca, e as sete cores de cada um (metal, menor, maior, pele, couro, armadura, cabelo)
+ACTION_PHP_EACH uv_ie_ficha AS uv_quem => uv_num BEGIN
+  ACTION_IF NOT FILE_EXISTS ~characters/%uv_quem%.chr~ BEGIN FAIL ~itens_da_equipe: falta a ficha %uv_quem%~ END
+  COPY ~characters/%uv_quem%.chr~ ~characters/%uv_quem%.chr~
+    READ_LONG 0x28 uv_o
+    READ_LONG (uv_o + 0x2c4) uv_e
+    READ_LONG (uv_o + 0x2c8) uv_n
+    FOR (uv_i = 0; uv_i < 7; ++uv_i) BEGIN
+      READ_BYTE (uv_o + 0x2c + uv_i) uv_cor
+      SET $uv_ie_cor(~%uv_num%~ ~%uv_i%~) = uv_cor BAND 0xff
+    END
+    SET uv_bio = 0 - 1
+    SET uv_ja = 0
+    FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+      SET uv_p = uv_o + uv_e + 264 * uv_i
+      PATCH_IF LONG_AT (uv_p + 8) = 187 BEGIN
+        READ_ASCII (uv_p + 0xa0) uv_var (32) NULL
+        PATCH_IF ~%uv_var%~ STRING_EQUAL_CASE ~UVBIO~ BEGIN SET uv_bio = uv_p END
+        PATCH_IF ~%uv_var%~ STRING_EQUAL_CASE ~UVSEIS~ BEGIN SET uv_ja = 1 WRITE_LONG (uv_p + 0x14) uv_num END
+      END
+    END
+    PATCH_IF NOT uv_ja BEGIN
+      PATCH_IF uv_bio < 0 BEGIN PATCH_FAIL ~itens_da_equipe: a ficha %uv_quem% nao tem a UVBIO (equipe_padrao.py)~ END
+      SET uv_fim = uv_o + uv_e + 264 * uv_n
+      INSERT_BYTES uv_fim 264
+      FOR (uv_i = 0; uv_i < 264; uv_i += 4) BEGIN WRITE_LONG (uv_fim + uv_i) (LONG_AT (uv_bio + uv_i)) END
+      WRITE_LONG (uv_fim + 0x14) uv_num
+      WRITE_ASCII (uv_fim + 0xa0) ~UVSEIS~ #32
+      WRITE_LONG (uv_o + 0x2c8) (uv_n + 1)
+      WRITE_LONG 0x2c (THIS + 264)
+      PATCH_FOR_EACH uv_t IN 0x2a0 0x2a8 0x2b0 0x2b8 0x2bc BEGIN // toda tabela que fica depois dos efeitos anda junto
+        PATCH_IF LONG_AT (uv_o + uv_t) >= uv_e + 264 * uv_n BEGIN WRITE_LONG (uv_o + uv_t) (THIS + 264) END
+      END
+    END
+  BUT_ONLY
+END
+
+// 2. os itens
+DEFINE_ACTION_FUNCTION uv_ie_item INT_VAR dono = 0 nome = 0 historia = 0 diz = 0 soma = 0 op = 0 valor = 0 sozinho = 0 lembranca = 0 metal = "-1" menor = "-1" maior = "-1" couro = "-1" armadura = "-1" STR_VAR arq = ~~ base = ~~ arte = ~~ figura = ~~ BEGIN
+  OUTER_SPRINT uv_icone ~%arq%~
+  OUTER_SPRINT uv_chao ~~
+  OUTER_SPRINT uv_foto ~%arq%~
+  ACTION_IF NOT ~%arte%~ STRING_EQUAL ~~ BEGIN
+    COPY_EXISTING - ~%arte%.itm~ ~override~ READ_ASCII 0x44 uv_chao (8) NULL READ_ASCII 0x58 uv_foto (8) NULL
+  END
+  COPY ~univo_eet/itens_da_equipe/%arq%.bam~ ~override~
+  COPY_EXISTING ~%base%.itm~ ~override/%arq%.itm~
+    READ_LONG 0x54 uv_ref
+    PATCH_IF uv_ref < 1 BEGIN READ_LONG 0x50 uv_ref END
+    READ_SHORT 0x1c uv_cat
+    READ_LONG 0x4c uv_peso
+    PATCH_IF sozinho BEGIN // a base e joia de companheiro: serve so de forma, nenhum poder dela fica
+      PATCH_IF SHORT_AT 0x68 != 0 BEGIN PATCH_FAIL ~itens_da_equipe: %base% ganhou um uso~ END
+      READ_LONG 0x6a uv_e
+      DELETE_BYTES uv_e (BUFFER_LENGTH - uv_e)
+      WRITE_SHORT 0x6e 0
+      WRITE_SHORT 0x70 0
+    END
+    // cor no corpo: a do dado; sem ela, a da mesma parte da ficha do dono
+    SPRINT $uv_ie_parte(~0~) ~%metal%~ SPRINT $uv_ie_parte(~1~) ~%menor%~ SPRINT $uv_ie_parte(~2~) ~%maior%~ SPRINT $uv_ie_parte(~4~) ~%couro%~ SPRINT $uv_ie_parte(~5~) ~%armadura%~
+    PATCH_FOR_EACH uv_k IN 0 1 2 3 4 5 6 BEGIN SET $uv_ie_tem(~%uv_k%~) = 0 END
+    READ_LONG 0x6a uv_e
+    READ_SHORT 0x6e uv_p
+    READ_SHORT 0x70 uv_n
+    FOR (uv_i = uv_p; uv_i < uv_p + uv_n; ++uv_i) BEGIN
+      SET uv_x = uv_e + 0x30 * uv_i
+      PATCH_IF SHORT_AT uv_x = 7 BEGIN
+        SET uv_k = LONG_AT (uv_x + 8) BAND 0xf
+        PATCH_IF uv_k < 7 BEGIN
+          SET $uv_ie_tem(~%uv_k%~) = 1
+          SET uv_c = 0 - 1
+          PATCH_IF uv_k != 3 AND uv_k != 6 BEGIN SET uv_c = $uv_ie_parte(~%uv_k%~) END
+          PATCH_IF uv_c < 0 BEGIN SET uv_c = $uv_ie_cor(~%dono%~ ~%uv_k%~) END
+          WRITE_LONG (uv_x + 4) uv_c
+        END
+      END
+    END
+    SET uv_lugar = (uv_cat = 7) ? 0x30 : (uv_cat = 12) ? 0x20 : 0x10
+    PATCH_FOR_EACH uv_k IN 0 1 2 4 5 BEGIN // parte com cor no dado que a base nao pintava
+      SET uv_c = $uv_ie_parte(~%uv_k%~)
+      PATCH_IF uv_c >= 0 AND NOT $uv_ie_tem(~%uv_k%~) BEGIN LPF ADD_ITEM_EQEFFECT INT_VAR opcode = 7 target = 1 timing = 2 parameter1 = uv_c parameter2 = uv_lugar + uv_k END END
+    END
+    PATCH_IF op > 0 BEGIN LPF ADD_ITEM_EQEFFECT INT_VAR opcode = op target = 1 timing = 2 parameter1 = valor parameter2 = 0 END END
+    PATCH_IF soma > 0 BEGIN
+      READ_LONG 0x64 uv_h
+      READ_SHORT 0x68 uv_n
+      PATCH_IF uv_n < 1 OR SHORT_AT (uv_h + 0x14) != 0 BEGIN PATCH_FAIL ~itens_da_equipe: %base% ja tem bonus no ataque~ END
+      FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN WRITE_SHORT (uv_h + 0x38 * uv_i + 0x14) soma END
+    END
+    WRITE_LONG 0x34 0
+    WRITE_ASCIIE 0x3a ~%uv_icone%~ #8
+    PATCH_IF NOT ~%uv_chao%~ STRING_EQUAL ~~ BEGIN WRITE_ASCIIE 0x44 ~%uv_chao%~ #8 END
+    WRITE_ASCIIE 0x58 ~%uv_foto%~ #8
+    PATCH_IF NOT ~%figura%~ STRING_EQUAL ~~ BEGIN WRITE_ASCIIE 0x22 ~%figura%~ #2 END
+    // o texto: a historia, e as estatisticas da base com o que mudou
+    SPRINT uv_hist (AT historia)
+    SPRINT uv_diz ~~
+    PATCH_IF diz > 0 BEGIN SPRINT uv_diz (AT diz) END
+    GET_STRREF uv_ref uv_est
+    INNER_PATCH_SAVE uv_est ~%uv_est%~ BEGIN
+      SET uv_z = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~ESTATÍSTICAS:~)
+      PATCH_IF lembranca OR sozinho BEGIN
+        DELETE_BYTES 0 BUFFER_LENGTH
+        SPRINT uv_novo ~ESTATÍSTICAS:
+
+Peso: %uv_peso%~
+        SET uv_t = STRING_LENGTH ~%uv_novo%~
+        INSERT_BYTES 0 uv_t
+        WRITE_ASCIIE 0 ~%uv_novo%~
+      END ELSE BEGIN
+        PATCH_IF uv_z < 0 BEGIN PATCH_FAIL ~itens_da_equipe: o texto de %base% nao tem as estatisticas~ END
+        DELETE_BYTES 0 uv_z
+      END
+      PATCH_IF soma > 0 BEGIN
+        PATCH_IF INDEX_BUFFER (CASE_SENSITIVE ~PACA0~) >= 0 BEGIN PATCH_FAIL ~itens_da_equipe: o texto de %base% ja diz o ataque~ END
+        REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~ESTATÍSTICAS:
+
+~ ~ESTATÍSTICAS:
+
+PACA0: +%soma%
+~
+      END
+      PATCH_IF diz > 0 BEGIN
+        PATCH_IF INDEX_BUFFER (CASE_SENSITIVE ~Habilidades Equipadas~) >= 0 BEGIN PATCH_FAIL ~itens_da_equipe: %base% ganhou habilidade~ END
+        REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~Peso:~ ~Habilidades Equipadas:
+- %uv_diz%
+
+Peso:~
+        PATCH_IF INDEX_BUFFER (CASE_SENSITIVE ~Habilidades Equipadas~) < 0 BEGIN PATCH_FAIL ~itens_da_equipe: o texto de %base% nao tem o peso~ END
+      END
+    END
+    SPRINT uv_texto ~%uv_hist%
+
+%uv_est%~
+    SPRINT uv_nome (AT nome)
+    SAY_EVALUATED 0x8 ~%uv_nome%~
+    SAY_EVALUATED 0xc ~%uv_nome%~
+    SAY_EVALUATED 0x50 ~%uv_texto%~
+    SAY_EVALUATED 0x54 ~%uv_texto%~
+END
+LAM uv_ie_itens
+
+// 3. o monte deles, no mesmo lugar do 730, desligado (bit 5): o roteiro da area troca um pelo outro quando os seis estao na equipe
+COPY_EXISTING ~oh9310.are~ ~override~
+  READ_LONG 0x70 uv_co
+  READ_SHORT 0x74 uv_cn
+  SET uv_velho = 0
+  SET uv_ja = 0
+  FOR (uv_i = 0; uv_i < uv_cn; ++uv_i) BEGIN
+    READ_ASCII (uv_co + uv_i * 0xc0) uv_nome (32) NULL
+    PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~UVARSEN~ BEGIN SET uv_velho += 1 END
+    PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~UVSEISMO~ BEGIN SET uv_ja = 1 END
+  END
+  PATCH_IF uv_velho != 1 BEGIN PATCH_FAIL ~itens_da_equipe: a oh9310 tem %uv_velho% montes do 730, e nao 1~ END
+  PATCH_IF NOT uv_ja BEGIN
+    LPF fj_are_structure
+      INT_VAR
+        fj_type = 4
+        fj_flags = 0x20
+        fj_loc_x = 950 fj_loc_y = 655 fj_trap_loc_x = 950 fj_trap_loc_y = 655
+        fj_box_left = 934 fj_box_top = 643 fj_box_right = 966 fj_box_bottom = 667
+        fj_vertex_0 = 934 + (643 << 16)
+        fj_vertex_1 = 966 + (643 << 16)
+        fj_vertex_2 = 966 + (667 << 16)
+        fj_vertex_3 = 934 + (667 << 16)
+      STR_VAR
+        fj_structure_type = container
+        fj_name = ~UVSEISMO~
+    END
+    READ_LONG 0x70 uv_co
+    READ_SHORT 0x74 uv_cn
+    READ_SHORT 0x76 uv_in
+    READ_LONG 0x78 uv_io
+    SET uv_c = 0 - 1
+    FOR (uv_i = 0; uv_i < uv_cn; ++uv_i) BEGIN
+      READ_ASCII (uv_co + uv_i * 0xc0) uv_nome (32) NULL
+      PATCH_IF ~%uv_nome%~ STRING_EQUAL_CASE ~UVSEISMO~ BEGIN SET uv_c = uv_co + uv_i * 0xc0 END
+    END
+    PATCH_IF uv_c < 0 BEGIN PATCH_FAIL ~itens_da_equipe: o monte nao entrou na area~ END
+    SET uv_p = uv_io + uv_in * 0x14
+    SET uv_q = 0
+    PHP_EACH uv_ie_monte AS uv_k => uv_carga BEGIN SET uv_q += 1 END
+    INSERT_BYTES uv_p (uv_q * 0x14)
+    PATCH_FOR_EACH uv_o IN 0x54 0x5c 0x60 0x68 0x70 0x7c 0x84 0x88 0x90 0xa0 0xa8 0xb0 0xb8 0xbc 0xc0 0xc4 0xcc BEGIN // as mesmas tabelas do 730
+      READ_LONG uv_o uv_v
+      PATCH_IF uv_v >= uv_p AND uv_v > 0 BEGIN WRITE_LONG uv_o (uv_v + uv_q * 0x14) END
+    END
+    PATCH_IF uv_c >= uv_p BEGIN SET uv_c += uv_q * 0x14 END
+    WRITE_LONG (uv_c + 0x40) uv_in
+    WRITE_LONG (uv_c + 0x44) uv_q
+    WRITE_SHORT 0x76 (uv_in + uv_q)
+    SET uv_k = 0
+    PHP_EACH uv_ie_monte AS uv_item => uv_carga BEGIN
+      WRITE_ASCIIE (uv_p + uv_k * 0x14) ~%uv_item_1%~ #8
+      WRITE_SHORT (uv_p + uv_k * 0x14 + 0xa) uv_carga
+      WRITE_LONG (uv_p + uv_k * 0x14 + 0x10) 1
+      SET uv_k += 1
+    END
+  END
+BUT_ONLY
+
+OUTER_SET uv_ja = 0
+COPY_EXISTING - ~oh9310.bcs~ ~override~
+  SET uv_ja = INDEX_BUFFER (CASE_INSENSITIVE ~UVSEISMO~) >= 0
+ACTION_IF NOT uv_ja BEGIN EXTEND_TOP ~oh9310.bcs~ ~univo_eet/itens_da_equipe/monte.baf~ END

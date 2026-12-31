@@ -119,3 +119,16 @@ def test_brecha_so_com_a_protecao_de_pe_e_um_mago_de_cada_vez():
     r = tl.roteiro_mago(m, ("hellslay",))
     assert 'ForceSpellRES("SPWI513","hellslay")' in r and "PROTECTION_FROM_MAGICAL_WEAPONS" in r and 'SetGlobalTimer("UVBRECHA","GLOBAL",3)' in r
     assert r.index("SPWI513") < r.index("SPWI501") and "SPWI513" not in tl.roteiro_mago(tl.magias_do_mago({"5": 5}), ("hellslay",))
+
+
+def test_epico_so_gasta_o_que_tem_e_o_furacao_espera_chegar_perto():
+    assert tl.epico(0, 0, 0) == ""
+    r = tl.epico(2, 1, 2, ("balth",))
+    assert r.count("ForceSpellRES") == 3 and 'GlobalLT("UVSPCL901","LOCALS",2)' in r and r.count('Range("balth",5)') == 2
+    assert "SPCL900" not in tl.epico(1, 0, 0)
+
+
+def test_so_um_planetario_de_cada_vez():
+    ms = tl.magias_do_mago({"9": 3}, {**tl.PLANO, **tl.COM_EPICA})
+    assert ("SPWI923", "astro", 1) in ms and ("SPWI907", "imune", 2) in ms
+    assert '"UVASTRO","GLOBAL",140' in tl.roteiro_mago(ms)

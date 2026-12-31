@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """provar_biografia_na_tela.py - P384, CLICANDO, numa COPIA: menu > campanha > Criar equipe > os seis do Rafael importados um a um > Jogar > salvar. Cada um fica com a biografia do .bio dele?
 
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_biografia_na_tela.py COPIA DESTINO [--campanhas bg1,bp1,iwd1] [--sem] [--so-comparar]     ~4 min, ate 3 partidas juntas
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_biografia_na_tela.py COPIA DESTINO [--campanhas bg1,bp1,iwd1] [--misto] [--sem] [--so-comparar]     ~4 min, ate 3 partidas juntas
+--misto = dois dos seis dele e quatro exportados por quem joga (characters do perfil, cada um com o seu .bio): estes nao tem o 2690, dependem da biblioteca
 --sem = sem a biblioteca (biografia.so): serve para ver se o defeito aparece por este caminho. Saida 0 = todos certos; 1 = alguem com texto errado; 2 = sem prova
 """
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -21,13 +23,14 @@ from provar_equipe import LUGAR  # noqa: E402
 CAMPANHAS = {"bg1": 4, "bp1": 6, "iwd1": 6}  # quantos Escape para passar a abertura
 
 
-def passos(campanha):
-    um = lambda i: (f"clique:IMPORTPARTY/OnCreateDeleteButtonClick#{i} espera:2 clique:CHARGEN/IMPORT_BUTTON espera:1.5 clique:640,435 espera:2 equipe:{i} {f.APARENCIA} "  # noqa: E731
+def passos(campanha, misto=False):
+    quem = [f"equipe:{i}" for i in range(1, 7)] if not misto else ["equipe:1", *(f"heroi:{i}" for i in range(1, 5)), "equipe:2"]  # os exportados vem logo depois dos seis
+    um = lambda i: (f"clique:IMPORTPARTY/OnCreateDeleteButtonClick#{i} espera:2 clique:CHARGEN/IMPORT_BUTTON espera:1.5 clique:640,435 espera:2 {quem[i - 1]} {f.APARENCIA} "  # noqa: E731
                     f"clique:CHARGEN_NAME/DONE_BUTTON espera:1.5 clique:CHARGEN/chargenAcceptOrExport espera:2.5")
     vai = "" if campanha == "bg1" else f.campanha(campanha)
     return (f"{f.MENU} {vai} clique:390,315 espera:4 clique:390,315 espera:5 clique:CHARGEN/CREATE_PARTY_BUTTON espera:2 {' '.join(map(um, range(1, 7)))} foto:equipe "
             f"clique:IMPORTPARTY/PLAY_IMPORT_BUTTON espera:3 foto:jogar clique:CHARGEN_DIFFICULTY/VENTURE_FORTH {'espera:5 tecla:Escape ' * CAMPANHAS[campanha]} espera:8 foto:jogo "
-            "tecla:q espera:4 foto:salvo saves:save,1").split()
+            f"{'tecla:1 espera:0.8 ' * 24 if campanha == 'iwd1' else ''}tecla:q espera:3 grava:4 foto:salvo saves:save,1").split()  # o Hrothgar fala logo ao comecar; na arena ja ha luta, e a tecla de salvar nao vale: vai pelo console
 
 
 def certos(copia):
@@ -36,6 +39,20 @@ def certos(copia):
     for x in (copia / "characters").iterdir():
         if x.suffix.lower() == ".chr" and x.stem in LUGAR:
             out[x.read_bytes()[8:0x28].split(b"\0")[0].decode("utf-8")] = q.texto_bio(x.with_suffix(".bio").read_bytes()).decode()
+    return out
+
+
+def exportados(copia, pasta):
+    """quatro personagens de quem joga, em pasta/characters, feitos das fichas da copia sem a marca dos seis; devolve {nome: biografia}"""
+    d, out = pasta / "characters", {}
+    shutil.rmtree(d, ignore_errors=True)
+    d.mkdir(parents=True)
+    for i, n in enumerate(("OGBERSER", "OFSORCER", "OEPRIEST", "ODSHADOW"), 1):
+        b_ = next(x for x in (copia / "characters").iterdir() if x.name.lower() == f"{n}.chr".lower()).read_bytes()
+        nome = f"Teste {i}"
+        (d / f"UVT{i}.chr").write_bytes(b_[:8] + nome.encode().ljust(32, b"\0") + b_[0x28:].replace(b"UVBIO\0", b"UVNAO\0"))
+        out[nome] = f"BIOGRAFIA {i} de quem joga"
+        (d / f"UVT{i}.bio").write_text(out[nome])
     return out
 
 
@@ -55,19 +72,24 @@ def main(argv=None):
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
     ap.add_argument("--campanhas", default=",".join(CAMPANHAS))
+    ap.add_argument("--misto", action="store_true")
     ap.add_argument("--sem", action="store_true")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     quais = a.campanhas.split(",")
     if set(quais) - set(CAMPANHAS):
         ap.error("campanhas: " + " ".join(CAMPANHAS))
+    certo, perfil = certos(a.copia), a.destino / "perfil"
+    if a.misto:
+        dois = {n: t for n, t in certo.items() if n in ("Rafael Parise", "Elowen Aster")}
+        certo = dois | exportados(a.copia, perfil)
     if not a.so_comparar:
         env = {k: v for k, v in os.environ.items() if k != "UVABRIU_SO"} | ({} if a.sem else {"UVABRIU_SO": f"{os.environ.get('UVABRIU_SO', '')} {biografia.compilar()}".strip()})
         with ThreadPoolExecutor(3) as fila:
-            list(fila.map(lambda k: subprocess.run([sys.executable, f.__file__, str(a.copia), str(a.destino / k), *passos(k)], env=env, stdout=subprocess.DEVNULL, timeout=560), quais))
+            list(fila.map(lambda k: subprocess.run([sys.executable, f.__file__, str(a.copia), str(a.destino / k), *passos(k, a.misto), *(["--perfil", str(perfil)] if a.misto else []), "--console", "C:Eval('SaveGame(1)')"], env=env, stdout=subprocess.DEVNULL, timeout=560), quais))
     falas = q.ler_tlk(a.copia / "lang/pt_BR/dialog.tlk")[1]
     tlk = lambda r: falas[r][1].decode("utf-8", "replace") if 0 <= r < len(falas) else ""  # noqa: E731
-    certo, fim = certos(a.copia), 0
+    fim = 0
     for k in quais:
         saves = [x.parent for x in (a.destino / k / "save").rglob("*") if x.name.lower() == "baldur.gam"]
         if not saves:

@@ -26,7 +26,7 @@ from armas_de_longe import SemLuth
 
 CONTROLE = "FIGHTER"
 CLASSES = ("MONK", "THIEF", "BEASTMASTER", "DIVINER", CONTROLE)
-DA_CLASSE = {"MONK": "monge", "THIEF": "ladrao", "BEASTMASTER": "patrulheiro", "DIVINER": "mago", "FIGHTER": "guerreiro"}
+DA_CLASSE = {"MONK": "monge", "THIEF": "ladrao", "BEASTMASTER": "patrulheiro", "DIVINER": "mago", "FIGHTER": "guerreiro", "RANGER": "patrulheiro", "PALADIN": "paladino", "CLERIC": "clerigo", "MAGE": "mago"}
 # forca, forca extra, inteligencia, sabedoria, destreza, constituicao, carisma
 ATRIBUTOS = {"MONK": (18, 0, 10, 18, 18, 16, 10), "THIEF": (18, 0, 16, 10, 18, 16, 10), "BEASTMASTER": (18, 75, 10, 16, 18, 18, 17), "DIVINER": (10, 0, 18, 16, 18, 16, 10), "FIGHTER": (18, 75, 10, 10, 18, 18, 10)}
 SARE = pca.CHEFES["sarevok"]

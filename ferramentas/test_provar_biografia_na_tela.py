@@ -15,4 +15,9 @@ def test_diz_de_quem_e_o_texto_trocado_e_quem_falta():
 def test_os_seis_passam_pela_tela_de_criar_equipe():
     for c in p.CAMPANHAS:
         t = " ".join(p.passos(c))
-        assert t.count("OnCreateDeleteButtonClick") == 6 and all(f"equipe:{i} " in t for i in range(1, 7)) and t.endswith("saves:save,1")
+        assert t.count("OnCreateDeleteButtonClick") == 6 and all(f"equipe:{i} " in t for i in range(1, 7)) and t.endswith("grava:4 foto:salvo saves:save,1")
+
+
+def test_misto_poe_quatro_exportados_entre_dois_dos_seis():
+    t = [x for x in p.passos("bg1", True) if x.startswith(("equipe:", "heroi:"))]
+    assert t == ["equipe:1", "heroi:1", "heroi:2", "heroi:3", "heroi:4", "equipe:2"]

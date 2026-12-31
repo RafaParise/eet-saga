@@ -29,8 +29,9 @@ PLANO = {
 }
 COM_TEIA = {**PLANO, 2: (("SPWI215", "trava"), ("SPWI212", "espelho"), ("SPWI212", "espelho"))}  # --teia: raio de 256 pontos, medido em 31/12
 COM_BRECHA = {5: (("SPWI513", "brecha"), ("SPWI501", "bicho"))}  # contra o chefe mago (31/12): o Irenicus lutou o tempo todo sob Protecao contra Armas Magicas, com Escudo de Feitico, e o piloto nao levava Brecha nenhuma
+COM_EPICA = {9: (("SPWI923", "astro"), ("SPWI907", "imune"), ("SPWI907", "imune"))}  # mago de nivel 18 em diante: o Planetario, um de cada vez (o jogo so aceita um)
 FORA_DA_TEIA = 10  # quem bate so ataca a esta distancia ou menos
-ORDEM = ("trava", "pele", "espelho", "imune", "arma", "manto", "brecha", "abre", "bicho", "ajuda", "dano")
+ORDEM = ("trava", "pele", "espelho", "imune", "arma", "manto", "brecha", "astro", "abre", "bicho", "ajuda", "dano")
 FALTA = {  # condicao para gastar
     "trava": ["See(NearestEnemyOf(Myself))", "!Range(NearestEnemyOf(Myself),18)", '!GlobalTimerNotExpired("UVTEIA","GLOBAL")'],  # longe, senao prende a equipe; um mago de cada vez
     "pele": ["CheckStat(Myself,0,STONESKINS)"],
@@ -40,6 +41,7 @@ FALTA = {  # condicao para gastar
     "arma": ["Range(NearestEnemyOf(Myself),12)", '!GlobalTimerNotExpired("UVESCUDO","LOCALS")'],
     "abre": ["See(NearestEnemyOf(Myself))"],
     "bicho": [f"NumCreatureLT([ALLY],{QUANTOS_BICHOS})", '!GlobalTimerNotExpired("UVBICHO","LOCALS")'],
+    "astro": ["See(NearestEnemyOf(Myself))", '!GlobalTimerNotExpired("UVASTRO","GLOBAL")'],
     "dano": ["See(NearestEnemyOf(Myself))"],
 }
 ESCUDO_S = 24  # Protecao contra Armas Magicas e os mantos: quatro rodadas
@@ -99,7 +101,7 @@ def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None):
                 v.append(_bloco([*conta, *FALTA[quando]], [*gasta, f'ForceSpellRES("{m}",Myself)']))
         else:
             alvo = "NearestEnemyOf(Myself)" if quando in ("abre", "trava") else "Myself"
-            v.append(_bloco([*conta, *FALTA[quando]], [*gasta, *(['SetGlobalTimer("UVESCUDO","LOCALS",%d)' % ESCUDO_S] if quando in ("arma", "manto", "imune") else ['SetGlobalTimer("UVTEIA","GLOBAL",12)'] if quando == "trava" else []), f'ForceSpellRES("{m}",{alvo})']))
+            v.append(_bloco([*conta, *FALTA[quando]], [*gasta, *(['SetGlobalTimer("UVESCUDO","LOCALS",%d)' % ESCUDO_S] if quando in ("arma", "manto", "imune") else ['SetGlobalTimer("UVTEIA","GLOBAL",12)'] if quando == "trava" else ['SetGlobalTimer("UVASTRO","GLOBAL",140)'] if quando == "astro" else []), f'ForceSpellRES("{m}",{alvo})']))
     return bebe + "".join(v)
 
 
@@ -107,6 +109,13 @@ def recua(pocoes, cura=50, perto=8):
     """ferido e com o inimigo colado: corre dois segundos, e a pocao sai longe dele. Uma corrida por rodada e meia, senao so corria"""
     return "".join(_bloco([f"HPPercentLT(Myself,{cura})", f'HasItem("{p}",Myself)', f"Range(NearestEnemyOf(Myself),{perto})", '!GlobalTimerNotExpired("UVCORRE","LOCALS")'],
                           ['SetGlobalTimer("UVCORRE","LOCALS",9)', "RunAwayFrom(NearestEnemyOf(Myself),30)"]) for p in pocoes)
+
+
+def epico(vigor, furacao, maior, alvos=()):
+    """de quem bate: Vigor (40% a menos de todo golpe, 90 s) com o inimigo a vista, e o Furacao so colado no alvo, porque dura uma rodada. alvos = os nomes internos, na ordem"""
+    perto = ["OR(%d)" % (len(alvos) or 1), *(f'  Range("{q}",5)' for q in alvos)] if alvos else ["Range(NearestEnemyOf(Myself),5)"]
+    return "".join(_bloco([f'GlobalLT("UV{m}","LOCALS",{n})', f'!GlobalTimerNotExpired("UVT{t}","LOCALS")', *cond], [f'SetGlobalTimer("UVT{t}","LOCALS",{s})', f'IncrementGlobal("UV{m}","LOCALS",1)', f'ForceSpellRES("{m}",Myself)'])
+                   for m, n, t, s, cond in (("SPCL907", vigor, "VIGOR", 90, ["See(NearestEnemyOf(Myself))"]), ("SPCL901", maior, "FURACAO", 7, perto), ("SPCL900", furacao, "FURACAO", 7, perto)) if n)
 
 
 def espera():

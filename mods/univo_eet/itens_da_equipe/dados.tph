@@ -1,0 +1,101 @@
+// gerado por ferramentas/gerar_itens_da_equipe.py: nao editar a mao
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ie_ficha BEGIN
+  ~OBBLADE~ => 1
+  ~OCTOTEMI~ => 2
+  ~ODSHADOW~ => 3
+  ~OEPRIEST~ => 4
+  ~OFSORCER~ => 5
+  ~OGBERSER~ => 6
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ie_monte BEGIN
+  ~001~, ~uv1estr~ => 0
+  ~002~, ~uv1mang~ => 0
+  ~003~, ~uv1arco~ => 0
+  ~004~, ~uv1capu~ => 0
+  ~005~, ~uv1bota~ => 0
+  ~006~, ~uv1brac~ => 0
+  ~007~, ~uv1cach~ => 0
+  ~008~, ~uv2clav~ => 0
+  ~009~, ~uv2fund~ => 0
+  ~010~, ~uv2escu~ => 0
+  ~011~, ~uv2elmo~ => 0
+  ~012~, ~uv2bota~ => 0
+  ~013~, ~uv2brac~ => 0
+  ~014~, ~uv2folh~ => 0
+  ~015~, ~uv2cart~ => 0
+  ~016~, ~uv2cach~ => 0
+  ~017~, ~uv3clav~ => 0
+  ~018~, ~uv3arco~ => 0
+  ~019~, ~uv3broq~ => 0
+  ~020~, ~uv3capu~ => 0
+  ~021~, ~uv3brac~ => 0
+  ~022~, ~uv3sapa~ => 0
+  ~023~, ~uv3cogu~ => 0
+  ~024~, ~uv4maca~ => 0
+  ~025~, ~uv4fund~ => 0
+  ~026~, ~uv4escu~ => 0
+  ~027~, ~uv4elmo~ => 0
+  ~028~, ~uv4bota~ => 0
+  ~029~, ~uv4brac~ => 0
+  ~030~, ~uv4ping~ => 0
+  ~031~, ~uv5caja~ => 0
+  ~032~, ~uv5fund~ => 0
+  ~033~, ~uv5tiar~ => 0
+  ~034~, ~uv5bota~ => 0
+  ~035~, ~uv5brac~ => 0
+  ~036~, ~uv5pedr~ => 0
+  ~037~, ~uv6mart~ => 0
+  ~038~, ~uv6escu~ => 0
+  ~039~, ~uv6elmo~ => 0
+  ~040~, ~uv6bota~ => 0
+  ~041~, ~uv6brac~ => 0
+  ~042~, ~arow01~ => 80
+  ~043~, ~bull01~ => 80
+  ~044~, ~arow01~ => 80
+  ~045~, ~bull01~ => 80
+  ~046~, ~bull01~ => 80
+  ~047~, ~bdhamm03~ => 40
+END
+DEFINE_ACTION_MACRO uv_ie_itens BEGIN
+  LAF uv_ie_item INT_VAR dono = 1 nome = 1001 historia = 2001 STR_VAR arq = ~uv1estr~ base = ~hqmstar~ arte = ~hqmstar~ END
+  LAF uv_ie_item INT_VAR dono = 1 nome = 1002 historia = 2002 STR_VAR arq = ~uv1mang~ base = ~z0flal99~ arte = ~z0flal99~ END
+  LAF uv_ie_item INT_VAR dono = 1 nome = 1003 historia = 2003 STR_VAR arq = ~uv1arco~ base = ~z0bowl02~ arte = ~z0bowl02~ END
+  LAF uv_ie_item INT_VAR dono = 1 nome = 1004 historia = 2004 metal = 57 menor = 57 maior = 57 couro = 57 STR_VAR arq = ~uv1capu~ base = ~band01~ arte = ~rogue~ figura = ~JB~ END
+  LAF uv_ie_item INT_VAR dono = 1 nome = 1005 historia = 2005 diz = 3005 op = 28 valor = 5 STR_VAR arq = ~uv1bota~ base = ~bdmisc35~ arte = ~bdmisc35~ END
+  LAF uv_ie_item INT_VAR dono = 1 nome = 1006 historia = 2006 diz = 3006 op = 92 valor = 10 STR_VAR arq = ~uv1brac~ base = ~brac05~ arte = ~brac05~ END
+  LAF uv_ie_item INT_VAR dono = 1 nome = 1007 historia = 2007 lembranca = 1 STR_VAR arq = ~uv1cach~ base = ~misc02~ arte = ~misc9m~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1008 historia = 2008 soma = 1 STR_VAR arq = ~uv2clav~ base = ~blun01~ arte = ~blun01~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1009 historia = 2009 STR_VAR arq = ~uv2fund~ base = ~z0slng95~ arte = ~z0slng95~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1010 historia = 2010 STR_VAR arq = ~uv2escu~ base = ~beetshld~ arte = ~beetshld~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1011 historia = 2011 metal = 32 menor = 98 maior = 114 couro = 98 armadura = 32 STR_VAR arq = ~uv2elmo~ base = ~elfhelm~ arte = ~helm02~ figura = ~H2~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1012 historia = 2012 diz = 3012 op = 28 valor = 5 STR_VAR arq = ~uv2bota~ base = ~bdmisc35~ arte = ~elfboot~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1013 historia = 2013 diz = 3013 op = 173 valor = 5 STR_VAR arq = ~uv2brac~ base = ~brac05~ arte = ~elfglov~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1014 historia = 2014 diz = 3014 op = 33 valor = 1 sozinho = 1 STR_VAR arq = ~uv2folh~ base = ~bdamul12~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1015 historia = 2015 lembranca = 1 STR_VAR arq = ~uv2cart~ base = ~bdscrl03~ arte = ~bdure2a~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1016 historia = 2016 lembranca = 1 STR_VAR arq = ~uv2cach~ base = ~misc02~ arte = ~misc9m~ END
+  LAF uv_ie_item INT_VAR dono = 3 nome = 1017 historia = 2017 soma = 1 STR_VAR arq = ~uv3clav~ base = ~blun01~ arte = ~blun01~ END
+  LAF uv_ie_item INT_VAR dono = 3 nome = 1018 historia = 2018 soma = 1 STR_VAR arq = ~uv3arco~ base = ~bow05~ arte = ~bow05~ END
+  LAF uv_ie_item INT_VAR dono = 3 nome = 1019 historia = 2019 STR_VAR arq = ~uv3broq~ base = ~shld09a~ arte = ~shld09a~ END
+  LAF uv_ie_item INT_VAR dono = 3 nome = 1020 historia = 2020 metal = 151 menor = 151 maior = 151 couro = 151 STR_VAR arq = ~uv3capu~ base = ~band01~ arte = ~helm29~ figura = ~JB~ END
+  LAF uv_ie_item INT_VAR dono = 3 nome = 1021 historia = 2021 diz = 3021 op = 91 valor = 10 STR_VAR arq = ~uv3brac~ base = ~brac05~ arte = ~brac05~ END
+  LAF uv_ie_item INT_VAR dono = 3 nome = 1022 historia = 2022 diz = 3022 op = 59 valor = 10 sozinho = 1 STR_VAR arq = ~uv3sapa~ base = ~bdmisc35~ arte = ~bdmisc35~ END
+  LAF uv_ie_item INT_VAR dono = 3 nome = 1023 historia = 2023 lembranca = 1 STR_VAR arq = ~uv3cogu~ base = ~misc02~ END
+  LAF uv_ie_item INT_VAR dono = 4 nome = 1024 historia = 2024 STR_VAR arq = ~uv4maca~ base = ~hqmace~ arte = ~hqmace~ END
+  LAF uv_ie_item INT_VAR dono = 4 nome = 1025 historia = 2025 STR_VAR arq = ~uv4fund~ base = ~z0slng95~ arte = ~z0slng95~ END
+  LAF uv_ie_item INT_VAR dono = 4 nome = 1026 historia = 2026 metal = 115 menor = 136 maior = 115 couro = 115 armadura = 115 STR_VAR arq = ~uv4escu~ base = ~shld02p~ arte = ~shld02p~ END
+  LAF uv_ie_item INT_VAR dono = 4 nome = 1027 historia = 2027 metal = 115 menor = 136 maior = 79 couro = 136 armadura = 115 STR_VAR arq = ~uv4elmo~ base = ~helm09~ arte = ~helm09~ figura = ~H3~ END
+  LAF uv_ie_item INT_VAR dono = 4 nome = 1028 historia = 2028 diz = 3028 op = 28 valor = 5 STR_VAR arq = ~uv4bota~ base = ~bdmisc35~ arte = ~bdmisc35~ END
+  LAF uv_ie_item INT_VAR dono = 4 nome = 1029 historia = 2029 diz = 3029 op = 87 valor = 5 STR_VAR arq = ~uv4brac~ base = ~brac05~ arte = ~brac05~ END
+  LAF uv_ie_item INT_VAR dono = 4 nome = 1030 historia = 2030 diz = 3030 op = 323 valor = 1 sozinho = 1 STR_VAR arq = ~uv4ping~ base = ~bdamul12~ arte = ~symhelm~ END
+  LAF uv_ie_item INT_VAR dono = 5 nome = 1031 historia = 2031 STR_VAR arq = ~uv5caja~ base = ~z0staf95~ arte = ~z0staf95~ END
+  LAF uv_ie_item INT_VAR dono = 5 nome = 1032 historia = 2032 STR_VAR arq = ~uv5fund~ base = ~z0slng95~ arte = ~z0slng95~ END
+  LAF uv_ie_item INT_VAR dono = 5 nome = 1033 historia = 2033 metal = 27 menor = 27 maior = 27 couro = 27 STR_VAR arq = ~uv5tiar~ base = ~band01~ arte = ~band02~ figura = ~JB~ END
+  LAF uv_ie_item INT_VAR dono = 5 nome = 1034 historia = 2034 diz = 3034 op = 28 valor = 5 STR_VAR arq = ~uv5bota~ base = ~bdmisc35~ arte = ~bdmisc35~ END
+  LAF uv_ie_item INT_VAR dono = 5 nome = 1035 historia = 2035 diz = 3035 op = 21 valor = 5 STR_VAR arq = ~uv5brac~ base = ~brac05~ arte = ~brac05~ END
+  LAF uv_ie_item INT_VAR dono = 5 nome = 1036 historia = 2036 diz = 3036 op = 37 valor = 1 sozinho = 1 STR_VAR arq = ~uv5pedr~ base = ~bdamul12~ arte = ~bdmisc05~ END
+  LAF uv_ie_item INT_VAR dono = 6 nome = 1037 historia = 2037 STR_VAR arq = ~uv6mart~ base = ~hqhamm~ arte = ~hqhamm~ END
+  LAF uv_ie_item INT_VAR dono = 6 nome = 1038 historia = 2038 STR_VAR arq = ~uv6escu~ base = ~shld02p~ arte = ~shld02p~ END
+  LAF uv_ie_item INT_VAR dono = 6 nome = 1039 historia = 2039 metal = 21 menor = 195 maior = 195 couro = 195 armadura = 136 STR_VAR arq = ~uv6elmo~ base = ~helm01~ arte = ~helm01~ figura = ~H1~ END
+  LAF uv_ie_item INT_VAR dono = 6 nome = 1040 historia = 2040 diz = 3040 op = 28 valor = 5 STR_VAR arq = ~uv6bota~ base = ~bdmisc35~ arte = ~bdmisc35~ END
+  LAF uv_ie_item INT_VAR dono = 6 nome = 1041 historia = 2041 diz = 3041 op = 30 valor = 5 STR_VAR arq = ~uv6brac~ base = ~brac05~ arte = ~brac05~ END
+END

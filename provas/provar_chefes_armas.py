@@ -85,6 +85,10 @@ PUXA = {"balthazar": ("balth",)}
 FOGE = {"balthazar": ("balth",)}  # quem ataca o protagonista por estar perto dele: fica a mais de 20 passos, e so cura quem se afastou do chefe
 # Medido e descartado (31/12): a equipe a 600 pontos por 36 s, com quatro esqueletos de isca. O Irenicus guarda o Parar o Tempo para a equipe: 0 em 2, e ninguem chegou a bater nele
 SO_ESPADA = {"balthazar", "irenicus"}  # batem com o corpo, e a Espada de Mordenkainen e imune a isso (diario de 31/12: 18 s cercado por elas sem ferir ninguem). O clerigo nao anima esqueleto, que tomava as vagas de invocado e atrasava as espadas para os 12 a 38 s
+# 31/12: contra eles a equipe entrava de placas +1, sem capa nem cinto, e no Trono (nivel 24 a 30) sem nenhuma habilidade epica: uma equipe que nao existe no jogo. Agora veste o que o caminho ate ali da,
+# uma peca de cada, igual para toda arma, e usa as epicas do nivel dela (lunumab.2da)
+BEM_VESTIDOS = {"balthazar", "irenicus"}
+SERENO, GUARDA_SERENO = "SPPR508", {"balthazar": 4}  # Ordens Caoticas nos tres que batem e no clerigo: o Balthazar atordoa e derruba, e um terco das mortes vinha logo depois
 MAGO_INIMIGO = {"irenicus"}  # os magos levam Brecha
 # um alvo por vez, como nos videos dele. Os gemeos (30/12) aguentaram 600 s com 607 de dano na Madae e 361 no Isair: os mesmos 968 num so passavam dos 870 que faltavam. Nos outros, o chefe antes de quem ele chama
 ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",)}
@@ -248,7 +252,21 @@ def alcanca_a_pe(bmp, de):
     return vistos
 
 
-def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=(), meio=MEIO, trava=False):
+def epicas(nivel, primeira=20):
+    """(Vigor, Ataque de Furacao, Furacao Maior) de quem bate: uma por nivel a partir do 20, e o Maior pede o outro antes. Dois Vigores cobrem tres minutos"""
+    n = max(0, nivel - primeira + 1)
+    return min(2, n), min(1, max(0, n - 2)), max(0, n - 3)
+
+
+def roupa_de(so, classe, arma, tem, usadas, ler, sozinhos):
+    """{lugar: item} que mais protege esta pessoa, sem repetir o que outra ja veste; usadas cresce. Sem anel melhor, tira o de sempre: a protecao de dois deles nao soma"""
+    nomes = {n for n in tem - usadas if n == arma or ler(n, "itm")[0x31:0x32] and ler(n, "itm")[0x31] not in fere.PERICIAS} | {arma}
+    v = {lugar: n for lugar, n in so.guarda_roupa(nomes, ler, classe, 0x4000, sozinhos, lambda b: True, lambda d: 1) if lugar != ARMA1}
+    usadas.update(v.values())
+    return {NO_ANEL: "", **{q: n.upper() for q, n in v.items()}}
+
+
+def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=(), meio=MEIO, trava=False, epico=(0, 0, 0)):
     """quem bate. trava = so ataca quem ja chegou perto: quem esta preso na Teia fica para depois. Quem esta sob Protecao contra Armas Magicas espera a vez (30/12: 11 golpes perdidos no Semaj numa luta so)"""
     livre = lambda q: f"  !CheckSpellState({q},PROTECTION_FROM_MAGICAL_WEAPONS)\n" if q[0] == '"' else ""  # noqa: E731
     ataca = "".join(f"""IF
@@ -258,7 +276,7 @@ def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=
     AttackReevaluate({q},30)
 END
 """ for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
-    antes = tl.reencontro(meio) + tl.espera() + tl.recua(sorted({p for p, _ in POCAO.values()}), cura) if legado else ""
+    antes = tl.reencontro(meio) + tl.espera() + tl.recua(sorted({p for p, _ in POCAO.values()}), cura) + tl.epico(*epico, primeiro) if legado else ""
     return acabou(fim) + antes + bebe_forca(forca) + (bebe_veloz() + bebe((*ANTES[1:], *seca), cura) if veloz else bebe((*ANTES, *seca), cura)) + ataca + (tl.segura(meio) if trava else "") + volta(*meio)
 
 
@@ -493,7 +511,7 @@ def fases(E, copias, globais, vence, preparo=(), goles=2, com_mago=False, legado
     if legado:
         lugares = (tl.ATRAS_TODOS if magos_atras else tl.LUGARES)((x, y), atras)
     junta = " ".join(E(f"ActionOverride(Player{i + 1},JumpToPoint([{a}.{b}]))") for i, (a, b) in enumerate(lugares))
-    reza = " ".join(E(f'ActionOverride(Player1,ReallyForceSpellRES("{m}",Player1))') for m in preparo) or "uvLog('sem preparo')"
+    reza = " ".join(E(f'ActionOverride(Player1,ReallyForceSpellRES("{m}",Player{q}))') for m, q in (z if isinstance(z, tuple) else (z, 1) for z in preparo)) or "uvLog('sem preparo')"
     poe = " ".join(E(f'SetGlobal("{k}","GLOBAL",{v})') for k, v in {"TalkedToGorion": 1, **globais}.items())
     olha = E(f"MoveViewPoint([{x}.{y}],INSTANT)") + " "  # a luta saia cortada no canto da foto
     nasce = [(z[2] if c in NASCE else 0, E(f'ActionOverride(Player1,CreateCreature("{q}",[{a}.{b}],0))')) for q, (a, b), z in zip(copias, lugares_dos_chefes(len(copias), c), NASCE.get(c, copias))]
@@ -662,17 +680,30 @@ def main(argv=None):
                     extra, preparo = 0, [m for m in preparo if m != ANIMAR]
             seca = SECA.get(c, ()) if novo else ()
             foge = FOGE.get(c, ()) if novo else ()
+            epico = epicas(min(nvs)) if novo and c in BEM_VESTIDOS else (0, 0, 0)
+            if c in GUARDA_SERENO and novo:
+                curas[5] -= GUARDA_SERENO[c]
+                preparo = [*preparo, *((SERENO, q) for q in (1, 2, 3, 4)[:GUARDA_SERENO[c]])]
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia))
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia, epico))
                 postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.some(santo) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras, foge))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             calca = VESTE_LEGADO.get(c, {}) if novo else {}
             veste = [{**v, **calca} for v in EQUIPE.get(c, ({},) * (len(GENTE) + 1))]
+            veste_mago = [COM_MAGO["sarevok"]] * 2
+            if novo and c in BEM_VESTIDOS:
+                import provar_sozinho as so
+                usadas, sozinhos = set(), so.travas(l)[1]
+                veste = [roupa_de(so, *z, alcanca, usadas, ler_, sozinhos) for z in [*((TABELA[q], x["arq"]) for q, x in zip(GENTE_, armas)), ("CLERIC", MACA.lower())]]
+                veste = [veste[-1], *veste[:-1]]
+                veste_mago = [{**COM_MAGO["sarevok"], **roupa_de(so, "MAGE", BASTAO.lower(), alcanca, usadas, ler_, sozinhos)} for _ in range(2)]
+                if k == 0:
+                    print("   veste: " + "; ".join(f"{q}: {' '.join(n for n in v.values() if n)}" for q, v in zip(tl.PAPEIS, [*veste, *veste_mago])) + f"; epicas de quem bate {epico}", flush=True)
             fichas = [ficha(CLERIGO, nc, {"arq": MACA, "duas": False}, ler_(MACA, "itm")[0x31], momento, salva_c, False, f"UVREZA{i}", veste[0], seca)]
             gente = list(zip(GENTE_, nvs, armas, veste[1:]))
             if novo:
                 nm = nivel_de(niveis, MAGO, xp)
-                magias = tl.magias_do_mago(vagas_m[str(nm)], {**(tl.COM_TEIA if a.teia else tl.PLANO), **(tl.COM_BRECHA if c in MAGO_INIMIGO else {})})
+                magias = tl.magias_do_mago(vagas_m[str(nm)], {**(tl.COM_TEIA if a.teia else tl.PLANO), **(tl.COM_BRECHA if c in MAGO_INIMIGO else {}), **(tl.COM_EPICA if c in BEM_VESTIDOS and nm >= 18 else {})})
                 if f"uvmago{i}.bcs" not in postos:
                     postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if a.magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.varas(PRIMEIRO.get(c, ())[1:]) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if a.magos_atras else None))
                     print(f"   dois magos {nm} {"atras" if a.magos_atras else "na frente"}: {magias}; esqueletos do clerigo na luta: {extra}", flush=True)
@@ -691,7 +722,7 @@ def main(argv=None):
                     trocada[c] = f, max(goles, 2 + max(0, min(leva, 90) - 16) // 6 + 1)
                     print(f"   no lugar do patrulheiro: {diz}; preparo {leva} s", flush=True)
                 fichas[2], goles = trocada[c]
-            for veste_m in ([COM_MAGO["sarevok"]] * 2 if novo else [COM_MAGO[c]] if c in COM_MAGO else []):
+            for veste_m in (veste_mago if novo else [COM_MAGO[c]] if c in COM_MAGO else []):
                 fichas.append(ficha(MAGO, nm, {"arq": BASTAO, "duas": True}, ler_(BASTAO, "itm")[0x31], momento, salva_m, False, f"UVMAGO{i}", {**veste_m, **calca}, seca if novo else (), 0, VARAS.get(c, ()) if novo else ()))
             cenas[nome], bases[nome] = fases(d.E, [f"uvch{list(CHEFES).index(c)}{j}" for j in range(len(quem))], globais, vence, preparo, goles, c in COM_MAGO, novo, a.magos_atras, c if novo else ""), a.destino / f"base-{nome}"
             if a.listar:

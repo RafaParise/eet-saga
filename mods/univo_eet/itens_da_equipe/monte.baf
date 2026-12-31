@@ -1,0 +1,376 @@
+// gerado por ferramentas/gerar_itens_da_equipe.py: nao editar a mao
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS1","OH9310",0)
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS1","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS1","OH9310",0)
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS1","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS1","OH9310",0)
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS1","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS1","OH9310",0)
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS1","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS1","OH9310",0)
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS1","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS1","OH9310",0)
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",1))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS1","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS2","OH9310",0)
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS2","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS2","OH9310",0)
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS2","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS2","OH9310",0)
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS2","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS2","OH9310",0)
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS2","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS2","OH9310",0)
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS2","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS2","OH9310",0)
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",2))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS2","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS3","OH9310",0)
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS3","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS3","OH9310",0)
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS3","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS3","OH9310",0)
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS3","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS3","OH9310",0)
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS3","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS3","OH9310",0)
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS3","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS3","OH9310",0)
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",3))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS3","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS4","OH9310",0)
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS4","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS4","OH9310",0)
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS4","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS4","OH9310",0)
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS4","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS4","OH9310",0)
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS4","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS4","OH9310",0)
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS4","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS4","OH9310",0)
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",4))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS4","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS5","OH9310",0)
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS5","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS5","OH9310",0)
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS5","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS5","OH9310",0)
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS5","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS5","OH9310",0)
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS5","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS5","OH9310",0)
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS5","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS5","OH9310",0)
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",5))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS5","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS6","OH9310",0)
+  TriggerOverride(Player1,Global("UVSEIS","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS6","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS6","OH9310",0)
+  TriggerOverride(Player2,Global("UVSEIS","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS6","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS6","OH9310",0)
+  TriggerOverride(Player3,Global("UVSEIS","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS6","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS6","OH9310",0)
+  TriggerOverride(Player4,Global("UVSEIS","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS6","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS6","OH9310",0)
+  TriggerOverride(Player5,Global("UVSEIS","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS6","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS6","OH9310",0)
+  TriggerOverride(Player6,Global("UVSEIS","LOCALS",6))
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEIS6","OH9310",1)
+    Continue()
+END
+
+IF
+  Global("UVSEISMO","OH9310",0)
+  Global("UVSEIS1","OH9310",1)
+  Global("UVSEIS2","OH9310",1)
+  Global("UVSEIS3","OH9310",1)
+  Global("UVSEIS4","OH9310",1)
+  Global("UVSEIS5","OH9310",1)
+  Global("UVSEIS6","OH9310",1)
+THEN
+  RESPONSE #100
+    SetGlobal("UVSEISMO","OH9310",1)
+    ContainerEnable("UVARSEN",FALSE)
+    ContainerEnable("UVSEISMO",TRUE)
+    Continue()
+END
