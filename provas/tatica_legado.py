@@ -29,11 +29,12 @@ PLANO = {
 }
 COM_TEIA = {**PLANO, 2: (("SPWI215", "trava"), ("SPWI212", "espelho"), ("SPWI212", "espelho"))}  # --teia: raio de 256 pontos, medido em 31/12
 COM_BRECHA = {5: (("SPWI513", "brecha"), ("SPWI501", "bicho"))}  # contra o chefe mago (31/12): o Irenicus lutou o tempo todo sob Protecao contra Armas Magicas, com Escudo de Feitico, e o piloto nao levava Brecha nenhuma
+COM_LIMPA = {3: (("SPWI326", "limpa"), ("SPWI309", "bicho"))}  # --limpa: Remover Magia, que e de area e nao precisa enxergar o alvo (FONTES-SEMAJ.md, 4 e 8); 39% por vez do mago 11 contra o 12, e leva todas as protecoes juntas
 COM_EPICA = {9: (("SPWI923", "astro"), ("SPWI907", "imune"), ("SPWI907", "imune"))}  # mago de nivel 18 em diante: o Planetario, um de cada vez (o jogo so aceita um)
 GUARDA_S = 0  # DESLIGADA: com 8, em 3 lutas (p115-guarda), a Brecha saiu em 1, o Semaj seguiu em 0 e as lutas duraram 44 a 58 s, contra 84 sem ela. 31/12: a Visao leva de 4 a 8 s para sair, e o mago gastava a vez num Projetil Magico 2 s antes; depois vinha o Caos do Semaj. Enquanto ela sai, quem tem Brecha guarda a vez
 GUARDA = '!GlobalTimerNotExpired("UVGUARDA","GLOBAL")'
 FORA_DA_TEIA = 10  # quem bate so ataca a esta distancia ou menos
-ORDEM = ("trava", "pele", "espelho", "imune", "arma", "manto", "brecha", "astro", "abre", "bicho", "ajuda", "dano")
+ORDEM = ("trava", "limpa", "pele", "espelho", "imune", "arma", "manto", "brecha", "astro", "abre", "bicho", "ajuda", "dano")
 FALTA = {  # condicao para gastar
     "trava": ["See(NearestEnemyOf(Myself))", "!Range(NearestEnemyOf(Myself),18)", '!GlobalTimerNotExpired("UVTEIA","GLOBAL")'],  # longe, senao prende a equipe; um mago de cada vez. NAO mandar para um ponto fixo longe dos magos: em 31/12 (Sarevok, 3 lutas) ela deixou de segurar o Tazok, e os dois magos morreram entre 10 e 32 s, contra 22 a 90
     "pele": ["CheckStat(Myself,0,STONESKINS)"],
@@ -81,7 +82,7 @@ VEZ = '!GlobalTimerNotExpired("UVREZA","LOCALS")'
 GASTA = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
 
 
-def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None):
+def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None, limpa=()):
     """uma magia por rodada; o que protege vem antes do que fere. Nao bate: o cajado nao fere chefe nenhum e toma o lugar de quem fere. Com atras = (x, y), o invocado nasce naquele ponto antes da luta e junto do inimigo durante ela"""
     v = []
     tem_brecha = any(q == "brecha" for _, q, _ in magias)
@@ -90,6 +91,10 @@ def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None):
         gasta = [GASTA, f'IncrementGlobal("UV{m}","LOCALS",1)']
         if quando == "ajuda":
             v += [_bloco([*conta, "See(NearestEnemyOf(Myself))", f'Global("UVAJUDA{p}","LOCALS",0)', f"!StateCheck(Player{p},STATE_REALLY_DEAD)"], [*gasta, f'SetGlobal("UVAJUDA{p}","LOCALS",1)', f'ForceSpellRES("{m}",Player{p})']) for p in quem_bate]
+        elif quando == "limpa":  # sem See: ele esta invisivel. Um mago de cada vez, e so com alguma protecao de pe
+            v += [_bloco([*conta, "See(NearestEnemyOf(Myself))", f'Exists("{x}")', f'!StateCheck("{x}",STATE_REALLY_DEAD)', "OR(3)", f'  StateCheck("{x}",STATE_IMPROVEDINVISIBILITY)',
+                          f'  CheckSpellState("{x}",PROTECTION_FROM_MAGICAL_WEAPONS)', f'  CheckStatGT("{x}",0,STONESKINS)', '!GlobalTimerNotExpired("UVLIMPA","GLOBAL")'],
+                         [*gasta, 'SetGlobalTimer("UVLIMPA","GLOBAL",3)', 'IncrementGlobal("UVLIMPOU","GLOBAL",1)', f'ForceSpellRES("{m}","{x}")']) for x in limpa]
         elif quando == "brecha":  # um mago de cada vez, e so com a protecao de pe; a primeira pode cair no Escudo de Feitico
             v += [_bloco([*conta, f'See("{x}")', "OR(2)", f'  CheckSpellState("{x}",PROTECTION_FROM_MAGICAL_WEAPONS)', f'  CheckStatGT("{x}",0,STONESKINS)', '!GlobalTimerNotExpired("UVBRECHA","GLOBAL")'],
                          [*gasta, 'SetGlobalTimer("UVBRECHA","GLOBAL",3)', f'ForceSpellRES("{m}","{x}")']) for x in primeiro]

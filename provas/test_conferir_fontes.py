@@ -45,3 +45,20 @@ def test_citacao_entre_aspas_angulares():
     md = "| O que | A | B | Nota |\n|---|---|---|---|\n| Kit | fraco: «It's by far   the worst 9» https://a.b/x | «never said» https://c.d/y | nada |\n"
     r = f.conferir(md, {"https://a.b/x": "well, it\u2019s by far the Worst 9 kit", "https://c.d/y": "something else"})
     assert [(x[1], x[3]) for x in r] == [("citacao fora da pagina: never said", "https://c.d/y")]
+
+
+def test_mesma_vale_como_idem_e_a_citacao_entre_aspas_e_que_conta():
+    """31/12: 104 das 216 linhas do arquivo de resistencias eram puladas sem aviso, e nas outras so a coluna 3 era lida"""
+    md = """| Ed. | Valor | A que | Frase | Link |
+|---|---|---|---|---|
+| 2 | 18 m | escuro | "see up to 60 feet ... in ''total'' darkness" | https://a.b/x |
+| 2 | +1 | arco | "gain a bonus of +9" | mesma |
+"""
+    r = f.conferir(md, {"https://a.b/x": "Elves see up to 60  feet, even in total darkness. They gain a bonus of +1"})
+    assert len(f.linhas(md)) == 2 and [(x[0], x[1]) for x in r] == [(4, "citacao fora da pagina: gain a bonus of +9")]
+
+
+def test_copia_aberta_do_srd():
+    assert f.copias("https://5e.d20srd.org/srd/races.htm") == [f.SRD5]
+    assert f.copias("https://www.d20srd.org/srd/monsters/gnome.htm") == [f.SRD35 + "monsters/monsters-g.html"]
+    assert len(f.copias("https://d20srd.org/srd/monsters/dwarf.htm#x")) == 3 and f.copias("https://a.b/srd/races.htm") == [] == f.copias("https://www.d20srd.org/srd/spells/mindFog.htm")

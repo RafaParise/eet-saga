@@ -439,3 +439,10 @@ def test_quem_atira_nao_espera_e_se_afasta():
 def test_quem_leva_brecha_contra_mago_invisivel_leva_tambem_a_visao():
     """Sarevok, 31/12: sem a Visao Verdadeira o See("SEMAJ") falha sob a Porta das Sombras, e tres lutas com Brecha nao lancaram nenhuma"""
     assert "sarevok" in p.MAGO_INIMIGO and p.REVELA["sarevok"] >= 1 and p.REVELA_DEPOIS["sarevok"] > 8  # o Remover Magia dele sai aos 8 s
+
+
+def test_mago_desnudado_passa_a_frente_da_fila():
+    assert p.na_frente(("diarmi", "Tazok", "SEMAJ", "Sarevok"), ("SEMAJ",)) == ("SEMAJ", "diarmi", "Tazok", "Sarevok")
+    assert p.na_frente(("a", "b"), ()) == ("a", "b")
+    r = p.roteiro(("SEMAJ", "Tazok"), arco=True, legado=True)
+    assert r.index('AttackReevaluate("SEMAJ"') < r.index('AttackReevaluate("Tazok"') and '!CheckSpellState("SEMAJ",PROTECTION_FROM_MAGICAL_WEAPONS)' in r

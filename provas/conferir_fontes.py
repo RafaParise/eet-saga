@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """conferir_fontes.py - as tabelas de fontes que o Duet entrega (FONTES-*.md): cada numero da linha esta na pagina que ela cita? (univo-core, 29/12/2026)
-Baixa cada pagina uma vez (guardada em ~/.cache/nucleo-kits/fontes) e procura nela os numeros da coluna do texto, em algarismo ou por extenso em ingles. "idem" = o link da linha de cima.
+Baixa cada pagina uma vez (guardada em ~/.cache/nucleo-kits/fontes) e procura nela os numeros da coluna do texto, em algarismo ou por extenso em ingles. "idem" ou "mesma" = o link da linha de cima.
 Tabela com um link em cada coluna (sem link na ultima): cada trecho e conferido no link que vem logo depois dele, e conta como uma linha.
-Trecho entre « » (citacao curta do original) tambem tem de estar na pagina, sem contar maiuscula, espaco e tipo de aspas.
+Trecho entre « » ou, na tabela com link na ultima coluna, entre aspas (citacao curta do original) tem de estar na pagina, contando so letras e algarismos; havendo citacao entre aspas, e ela que se confere.
+Pagina do SRD que recusa programa (d20srd.org): a citacao e procurada numa copia aberta do mesmo SRD (COPIAS), e a linha final diz quantas foram assim.
 O numero estar na pagina NAO prova que a frase esta certa; o que falta diz so onde olhar primeiro.
 Uso: python3 conferir_fontes.py ARQUIVO.md [...] [--todas]      saida 0 = todos achados; 1 = ha numero fora da pagina ou pagina que nao abriu
 """
@@ -22,7 +23,25 @@ ORDINAL = "zeroth first second third fourth fifth sixth seventh eighth ninth ten
 OUTROS = {"1": ("once", "a ", "an "), "2": ("twice", "double", "half", "both", "pair"), "3": ("thrice", "triple"), "4": ("quarter",)}
 
 
+SRD35, SRD5 = "https://olimot.github.io/srd-v3.5/", "https://raw.githubusercontent.com/BTMorton/dnd-5e-srd/HEAD/5esrd.md"
+MONSTROS = {"a": ("intro-a",), "bc": ("b-c",), "d": ("d-de", "di-do", "dr-dw"), "ef": ("e-f",), "g": ("g",), "hij": ("h-i",), "kl": ("k-l",), "mn": ("m-n",), "opqr": ("o-r",), "s": ("s",), "tuvwxyz": ("t-z",)}
+COPIAS = {"races": "basic-rules-and-legal/races.html", "specialAbilities": "basic-rules-and-legal/special-abilities-and-conditions.html"}
+
+
 LINK = re.compile(r"\[[^\]]*\]\((https?://[^\s|]+)\)|(https?://[^\s|>\]]+)")
+
+
+def copias(link):
+    """as paginas abertas com o mesmo texto do SRD; [] = nao ha"""
+    m = re.match(r"https?://(5e\.|www\.)?d20srd\.org/srd/(.*)", link)
+    if not m:
+        return []
+    if m[1] == "5e.":
+        return [SRD5]
+    cam = m[2].split("#")[0].removesuffix(".htm")
+    if cam.startswith("monsters/"):
+        return [f"{SRD35}monsters/monsters-{x}.html" for k, v in MONSTROS.items() if cam[9:10].lower() in k for x in v]
+    return [SRD35 + COPIAS[cam]] if cam in COPIAS else []
 
 
 def limpa(link):
@@ -55,21 +74,23 @@ def linhas(md):
         achado = re.search(r"https?://[^\s|>\]]+", cel[-1])
         if achado:
             link = limpa(achado[0])
-        elif not cel[-1].lower().startswith("idem"):
+        elif not cel[-1].lower().startswith(("idem", "mesma")):
             out += [(n, t, k) for t, k in por_coluna(cel)]
             continue
         if link and len(cel) >= 3:
-            out.append((n, cel[2] if len(cel) >= 5 else " ".join(cel[1:-1]), link))
+            aspas = [q for c in cel[:-1] for q in re.findall(r'"([^"]{8,})"', c)]
+            out.append((n, " ".join(f"«{q}»" for q in aspas) or (cel[2] if len(cel) >= 5 else " ".join(cel[1:-1])), link))
     return out
 
 
 def iguala(t):
-    """para comparar citacao: minuscula, um espaco so, aspas retas"""
-    return re.sub(r"\s+", " ", t.translate(str.maketrans("\u2018\u2019\u201c\u201d", "''\"\""))).strip().lower()
+    """para comparar citacao: so letras e algarismos, em minuscula"""
+    return re.sub(r"[\W_]+", "", t).lower()
 
 
 def citacoes(t):
-    return re.findall(r"«([^»]+)»", t)
+    """as citacoes, partidas nas reticencias, que marcam corte"""
+    return [p for q in re.findall(r"«([^»]+)»", t) for p in re.split(r"\[?(?:\.\.\.|…)\]?", re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", q.replace("\\|", "|"))) if iguala(p)]
 
 
 def numeros(t):
@@ -133,11 +154,18 @@ def main(argv):
     links = {k for m in mds.values() for _, _, k in linhas(m)}
     with concurrent.futures.ThreadPoolExecutor(6) as ex:
         paginas = dict(zip(links, ex.map(pagina, links)))
+    por_copia = set()
+    for k in links:
+        if paginas[k].startswith("\0") and (c := copias(k)):
+            t = [pagina(x) for x in c]
+            if not any(x.startswith("\0") for x in t):
+                paginas[k] = "\n".join(t)
+                por_copia.add(k)
     ruim = 0
     for a, m in mds.items():
         r, t = conferir(m, paginas), len(linhas(m))
         ruim += len(r)
-        print(f"== {Path(a).name}: {t - len(r)} de {t} linhas com todos os numeros na pagina")
+        print(f"== {Path(a).name}: {t - len(r)} de {t} linhas com todos os numeros e citacoes na pagina" + (f" ({n} por copia aberta do SRD)" if (n := sum(k in por_copia for _, _, k in linhas(m))) else ""))
         for n, motivo, texto, link in r if "--todas" in argv else r[:14]:
             print(f"  {n}: {motivo} | {texto[:150]} | {link}")
     return int(bool(ruim))

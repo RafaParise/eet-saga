@@ -131,6 +131,15 @@ def test_brecha_so_com_a_protecao_de_pe_e_um_mago_de_cada_vez():
     assert r.index("SPWI513") < r.index("SPWI501") and "SPWI513" not in tl.roteiro_mago(tl.magias_do_mago({"5": 5}), ("hellslay",))
 
 
+def test_remover_magia_nao_espera_enxergar_o_mago_e_so_sai_com_a_opcao():
+    m = tl.magias_do_mago({"3": 4}, {**tl.PLANO, **tl.COM_LIMPA})
+    assert m == [("SPWI326", "limpa", 2), ("SPWI309", "bicho", 2)]
+    r = tl.roteiro_mago(m, ("Tazok", "SEMAJ"), limpa=("SEMAJ",))
+    assert 'ForceSpellRES("SPWI326","SEMAJ")' in r and 'See("SEMAJ")' not in r and 'ForceSpellRES("SPWI326","Tazok")' not in r
+    assert "STATE_IMPROVEDINVISIBILITY" in r and 'SetGlobalTimer("UVLIMPA","GLOBAL",3)' in r and r.index("SPWI326") < r.index("SPWI309")
+    assert "SPWI326" not in tl.roteiro_mago(tl.magias_do_mago({"3": 4}), ("SEMAJ",))
+
+
 def test_epico_so_gasta_o_que_tem_e_o_furacao_espera_chegar_perto():
     assert tl.epico(0, 0, 0) == ""
     r = tl.epico(2, 1, 2, ("balth",))

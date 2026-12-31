@@ -103,6 +103,7 @@ GUARDA = {"balthazar": ((5, "SPPR508"), (4, "SPPR409"))}  # (circulo, magia) que
 # Protecao contra Morte: a Palma Tremenda (SPCL820, efeito 55) mata na hora; em 31/12 o clerigo caiu com 55 de dano sofrido e o paladino com 58, de uns 105
 HEROI_BATE = {"balthazar", "irenicus"}  # aqui o protagonista e o Guerreiro, e nao o clerigo: o roteiro deles caca o Player1, e a morte dele acaba a partida. 31/12: Balthazar com 1022 a 1134 de dano em quatro lutas,
 # guerreiro de pe batendo nele, e as quatro perdidas porque ele derrubou o clerigo em 2 a 6 s
+LIMPA = {"sarevok": ("SEMAJ",)}  # --limpa: em quem os magos jogam Remover Magia, sem precisar enxergar. DESLIGADA: 31/12, duas lutas (uma com ele a frente da fila dos arcos): o feitico pega, mas 994 e 902 de dano somado, 22 e 21 nele, contra 908 a 1029 so com arco. 0 em 2
 MAGO_INIMIGO = {"irenicus", "sarevok"}  # os magos levam Brecha. Sarevok, 31/12: em tres lutas o Semaj saiu com 0 de dano, sob Protecao contra Armas Magicas, e dele e dos elementais que conjura vieram 1124 dos 1926 que a equipe sofreu
 # um alvo por vez, como nos videos dele. Os gemeos (30/12) aguentaram 600 s com 607 de dano na Madae e 361 no Isair: os mesmos 968 num so passavam dos 870 que faltavam. Nos outros, o chefe antes de quem ele chama
 ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",)}
@@ -351,6 +352,11 @@ def preparo_de(tabela, nivel):
 
 def cena_vazia():
     return "IF\n  True()\nTHEN\n  RESPONSE #100\n    CutSceneId(Player1)\n    EndCutSceneMode()\nEND\n"
+
+
+def na_frente(alvos, antes):
+    """o mago desnudado pelo Remover Magia passa a frente da fila: com a protecao de pe, o roteiro de quem bate ja o pula (31/12: limpo aos 10 s, so levou a primeira flecha aos 60, porque a fila era Diarmid e Tazok)"""
+    return (*(q for q in alvos if q in antes), *(q for q in alvos if q not in antes))
 
 
 def nivel_de(tabela, classe, xp):
@@ -618,6 +624,7 @@ def main(argv=None):
     ap.add_argument("--piloto-antigo", action="store_true", help="no Legado, a equipe de cinco que batem (perdeu 12 de 12 em 30/12)")
     ap.add_argument("--magos-atras", action="store_true", help="no Legado, os magos atras com o clerigo, e so os invocados na frente")
     ap.add_argument("--invocados", type=int, default=tl.QUANTOS_BICHOS, help="no Legado, o teto de invocados ao mesmo tempo")
+    ap.add_argument("--limpa", action="store_true", help="no Legado, os magos jogam Remover Magia no mago inimigo invisivel (31/12, em medida no Sarevok)")
     ap.add_argument("--teia", action="store_true", help="no Legado, os magos travam o chao com Teia e quem bate so ataca quem chega perto (o jeito do Rafael)")
     ap.add_argument("--sem-santuario", action="store_true", help="no Legado, o clerigo sem Santuario (o piloto ate 31/12, 1h), para comparar")
     ap.add_argument("--heroi", choices=("guerreiro", "clerigo"), default="clerigo", help="quem e o protagonista contra o Balthazar e o Irenicus, que o cacam. 31/12: com o Guerreiro, 0 em 7 no Balthazar; com o clerigo, 1 em 4")
@@ -699,7 +706,7 @@ def main(argv=None):
             qual = mais_rapido([z[0] for z in contas_q])
             n, alvo, pericia, armas = contas_q[qual]
             alvos = (ALVO_LEGADO if novo else PRIMEIRO).get(c, ())
-            alvos = (*alvos[qual:qual + 1], *alvos[:qual], *alvos[qual + 1:])
+            alvos = na_frente((*alvos[qual:qual + 1], *alvos[:qual], *alvos[qual + 1:]), LIMPA.get(c, ()) if a.limpa else ())
             if k == 0 and w == ARCO:
                 print("   aljava: " + "; ".join(" ".join(f"{f} x{q}" for f, q in x["aljava"]) for x in armas if x), flush=True)
             if k == 0:
@@ -753,9 +760,9 @@ def main(argv=None):
             gente = list(zip(GENTE_, nvs, armas, veste[1:]))
             if novo:
                 nm = nivel_de(niveis, MAGO, xp)
-                magias = tl.magias_do_mago(vagas_m[str(nm)], {**(tl.COM_TEIA if a.teia else tl.PLANO), **(tl.COM_BRECHA if c in MAGO_INIMIGO else {}), **(tl.COM_EPICA if c in BEM_VESTIDOS and nm >= 18 else {})})
+                magias = tl.magias_do_mago(vagas_m[str(nm)], {**(tl.COM_TEIA if a.teia else tl.PLANO), **(tl.COM_BRECHA if c in MAGO_INIMIGO else {}), **(tl.COM_LIMPA if a.limpa and c in LIMPA else {}), **(tl.COM_EPICA if c in BEM_VESTIDOS and nm >= 18 else {})})
                 if f"uvmago{i}.bcs" not in postos:
-                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if a.magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.varas(PRENDE.get(c, ())) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if a.magos_atras else None, quem_bate=(1, 3, 4) if troca else (2, 3, 4)))
+                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if a.magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.varas(PRENDE.get(c, ())) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if a.magos_atras else None, quem_bate=(1, 3, 4) if troca else (2, 3, 4), limpa=LIMPA.get(c, ()) if a.limpa else ()))
                     print(f"   dois magos {nm} {"atras" if a.magos_atras else "na frente"}: {magias}; esqueletos do clerigo na luta: {extra}", flush=True)
             elif c in COM_MAGO:
                 nm = nivel_de(niveis, MAGO, xp)
