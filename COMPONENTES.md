@@ -234,3 +234,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2640 | Golens no passo do livro em todos os jogos, e carne, pedra, areia, cérebro e neve com cor de corpo própria |
 | 2650 | A mesma criatura com o mesmo desenho em todos os jogos, o do Baldur's Gate, no passo de sempre |
 | 2670 | Itens inventados por autor de mod com o número que tem fonte, e o texto igual ao que fazem |
+| 2680 | A mesma criatura com o mesmo desenho também dentro do Baldur's Gate e nos casos que faltavam do Icewind Dale, no passo de sempre |

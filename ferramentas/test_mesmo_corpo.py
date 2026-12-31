@@ -91,7 +91,7 @@ def test_o_que_o_gemeo_nao_desenha():
 def test_quem_fica_tem_motivo():
     motivos = json.loads(mc.MOTIVOS.read_text(encoding="utf-8"))
     ficam = {k[6:] for k in motivos if k.startswith("ficha:")}
-    assert ficam == {"61lothar", "61dlotha"} and not ficam & set(TROCA)
+    assert {"61lothar", "61dlotha"} <= ficam and not ficam & set(TROCA)  # os outros motivos por ficha sao do corpos_restantes.py
     x = {"a": (1, "A", [], []), "61lothar": (1, "L", [], ["SS"]), "b": (0x7F6D, "B", [], ["SS"]), "c": (0x7F6D, "C", [], [])}
     velho, gemeo = ({"move_scale": p, "ellipse": c, "personal_space": e, "resref": r, "tipo": "monster"} for p, c, e, r in (("7", "48", "3", "mgfi"), ("9", "32", "5", "mfig")))
     certo = {**velho, "resref": "mfig"}

@@ -5,7 +5,7 @@
 Mesma criatura = mesmo nome na tela, sem contar maiuscula nem o que vem entre parenteses. Nome em que a maioria das fichas e de raca de gente (humano, elfo, anao...) fica de fora: ali o nome e um oficio ou uma pessoa.
 Onde esta a diferenca: "IWD" = ficha do Icewind Dale com corpo que nenhuma do Baldur's Gate com o mesmo nome usa; "BG" = o proprio Baldur's Gate usa mais de um; "mod" = so ficha de mod.
 De que jogo e a ficha: IWD1 e IWD2 pelo registro do WeiDU de cada um; BG2 e ToB pelo .bif; BG1 e SoD pelo jogo de origem (--bgee); o resto e de mod.
-Certo = o corpo que as fichas do Baldur's Gate usam para aquele nome. Motivo de uma diferenca que fica: docs/mesma-aparencia-motivos.json, {"nome|CORPO": "motivo"}.
+Certo = o corpo que as fichas do Baldur's Gate usam para aquele nome. Motivo de uma diferenca que fica: docs/mesma-aparencia-motivos.json, {"nome|CORPO": "motivo"} ou {"ficha:NOME": "motivo"}.
 Nao ve: corpo trocado por roteiro ou por magia; nomes diferentes para o mesmo bicho (a tabela por raca, no .md, serve para achar esses).
 """
 import argparse
@@ -23,8 +23,13 @@ JOGOS = (*BG, "IWD1", "IWD2", "mod")
 RACAS_DE_GENTE = {"HUMAN", "ELF", "HALF_ELF", "DWARF", "HALFLING", "GNOME", "HALFORC", "HALF_ORC"}
 CORPO_DE_GENTE = re.compile(r"^(CLERIC|FIGHTER|MAGE|THIEF|MONK|BARBARIAN|PALADIN|RANGER|BARD|DRUID)_?(MALE|FEMALE)|^(NOBLE|PEASANT|CHILD|BOY|GIRL|SLAVE|BEGGAR|PROSTITUTE|SIRINE_WOMAN|WOMAN|MAN)|_(MAN|WOMAN|BOY|GIRL)(_|$)")
 REGISTROS = {"IWD1": "weidu_external/iwd1_eet/backup/1/UNINSTALL.1", "IWD2": "weidu_external/iwd2_eet/backup/0/UNINSTALL.0"}
-PASSO_PROPRIO = "UV_PASSO_"  # 2650: o corpo do Baldur's Gate com o passo e o porte do Icewind Dale; na tela e o mesmo desenho, e conta como ele
+PASSO_PROPRIO = "UV_PASSO_"  # UV_PASSO_X ou UV_PASSO_X__passo_circulo_espaco; 2650: o corpo do Baldur's Gate com o passo e o porte do Icewind Dale; na tela e o mesmo desenho, e conta como ele
 PINTA = {7: "cor", 8: "cor", 9: "cor", 50: "cor", 51: "cor", 52: "cor", 53: "corpo", 66: "transparencia"}
+
+
+def desenho(corpo):
+    """o corpo cujo desenho aparece na tela"""
+    return re.sub(r"__\d+_\d+_\d+$", "", corpo[len(PASSO_PROPRIO):]) if corpo.startswith(PASSO_PROPRIO) else corpo
 
 
 def chave(nome):
@@ -110,7 +115,7 @@ def julgar(fichas, motivos):
             jogos = sorted({f[2] for f in quem}, key=JOGOS.index)
             onde = "BG" if corpo in do_bg else "mod" if jogos == ["mod"] else "IWD"
             linha = (onde, fs[0][1], corpo, base if onde == "BG" else par(corpo, do_bg), jogos, sorted(f[0] for f in quem), do_bg.most_common())
-            (aceitas if f"{k}|{corpo}" in motivos else ruins).append(linha)
+            (aceitas if f"{k}|{corpo}" in motivos or all(f"ficha:{f[0]}" in motivos for f in quem) else ruins).append(linha)
     return grupos, ruins, aceitas, sem_base
 
 
@@ -146,7 +151,7 @@ def levantar(pasta, bgee):
                 if i not in pinta:
                     pinta[i] = pinta_o_item(l.ler(i, "itm"))
                 mexe += tuple(f"{o} pelo item {i}" for o in sorted(pinta[i]))
-            out.append((n, l.txt(ref), origem(n, registros, do_bg2, do_bg1), corpos.get(corpo, f"0x{corpo:04X}").removeprefix(PASSO_PROPRIO), cores, racas.get(raca, raca), classes.get(classe, classe), mexe))
+            out.append((n, l.txt(ref), origem(n, registros, do_bg2, do_bg1), desenho(corpos.get(corpo, f"0x{corpo:04X}")), cores, racas.get(raca, raca), classes.get(classe, classe), mexe))
     return out
 
 

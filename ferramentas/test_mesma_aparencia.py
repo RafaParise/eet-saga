@@ -53,3 +53,10 @@ def test_item_que_pinta():
     struct.pack_into("<II", c, 0x2BC, 0x2D4, 2)
     c[0x2D4:0x2DC], c[0x2E8:0x2F0] = b"RING95\0\0", b"GOLEMIMM"
     assert m.itens(bytes(c)) == {"ring95", "golemimm"}
+
+
+def test_motivo_por_ficha():
+    um = {"ficha:g": "x"}
+    assert not [x for x in m.julgar(CASO, um)[1] if x[2] == "GOBLIN_BOW"]  # a unica ficha da linha tem motivo
+    dois = CASO + [f("z", "Goblin", "SoD", "GOBLIN_BOW", "GOBLIN")]
+    assert [x[5] for x in m.julgar(dois, um)[1] if x[2] == "GOBLIN_BOW"] == [["g", "z"]]  # uma com motivo nao cobre a outra

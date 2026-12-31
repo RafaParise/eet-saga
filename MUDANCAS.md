@@ -4,7 +4,15 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Liga o 2680 (corpos restantes, P377); teste das perícias não supõe mais lista vazia de bibliotecas
+- Junta trab-tel-corpos: componente 2680, o mesmo desenho nas 168 fichas que faltavam (P377)
+- Junta a main no trab-tel-corpos
+- P377: gigante do fogo e troll espectral no passo medido; todo par de corpos com o velho na copia medido em partida, saida 0
+- P377: Tazok, wraithsu e obsdem04 no passo medido em partida; a prova mede todo par de corpos
 - P384: a biografia e da pessoa, não do lugar na equipe
+- P377: o yochlol do BG2 fica com a forma verdadeira; a prova mede o passo de todo par monster_old
+- Junta a main (2650 e 2670 ligados, golens com cor) no trab-tel-corpos
+- P377: corpos restantes provados em partida: 7 números refeitos (no monster_old o último digito escolhe o bicho) e os 34 corpos vistos em foto
 - P384: leitor das biografias do save; P376: golem de neve branco
 - Liga 2650 (mesmo corpo) e 2670 (itens de autor); golens conta no veredito; contas dos escudos e da Grande Unidade de Metal
 - Junta trab-tel-gemeos: componente 2650, o desenho do Baldur's Gate para as criaturas do Icewind Dale (P377)
@@ -13,6 +21,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P385 a P388: a regra da Jaheira vale para todos, aprovada por ele
 - FALAS: so a nomenclatura
 - P385 a P388: título próprio sem mudar a classe; onde mora o nome
+- P377: o que faltava depois do 2650: 169 fichas com o mesmo desenho, no passo de antes, e motivo escrito para as que ficam (falta a partida)
 - FALAS: classes dos recrutáveis
 - P387 (recrutáveis com classe própria) e P388 (mod do Deathbringer) registrados
 - Três perguntas esperando o Rafael

@@ -44,7 +44,7 @@ def test_lancador_so_liga_com_o_2150(tmp_path):
     (tmp_path / "override").mkdir()
     (tmp_path / "BaldursGateII").write_bytes(b"\x7fELF" + b"GNU\0" + convidados.build_id())
     with mock.patch.dict(os.environ, {"LD_PRELOAD": ""}):
-        assert crash_eet.com_convidados(tmp_path)["LD_PRELOAD"] == ""
+        assert "pericias.so" not in crash_eet.com_convidados(tmp_path)["LD_PRELOAD"]
         (tmp_path / "override" / pericias.MARCA).touch()
         assert "pericias.so" in crash_eet.com_convidados(tmp_path)["LD_PRELOAD"]
 
