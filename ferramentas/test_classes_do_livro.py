@@ -484,3 +484,46 @@ def test_a_loba_da_aparencia_nao_conta_e_o_resto_conta():
     assert c.sem_a_loba(com) == item((135, b"WEREWODR"), (18, b""), (12, b""))
     assert c.sem_a_loba(item((177, b"OUTRO"), (12, b""))) == item((177, b"OUTRO"), (12, b""))
     assert c.sem_a_loba(b"SPL " + com[4:]) == b"SPL " + com[4:]
+
+
+def _magia(*efs):
+    """um .spl minimo: so efeitos globais"""
+    b = bytearray(0x72)
+    b[:8] = b"SPL V1  "
+    struct.pack_into("<IHIHH", b, 0x64, 0x72, 0, 0x72, 0, len(efs))
+    return bytes(b) + b"".join(struct.pack("<H2xii", op, 0, 0) + bytes(8) + r.encode().ljust(8, b"\0") + bytes(20) for op, r in efs)
+
+
+def _posto(t, n, pasta, troca, apaga):
+    import json
+    (t / f"univo_eet/{pasta}").mkdir(parents=True, exist_ok=True)
+    (t / f"univo_eet/{pasta}/enxuga.json").write_text(json.dumps({"troca": troca, "apaga": apaga}))
+    with (t / "WeiDU.log").open("a") as f:
+        f.write(f"~UNIVO_EET/UNIVO_EET.TP2~ #0 #{n} // x: v0.1\n")
+
+
+def test_o_que_o_enxuga_juntou_nao_e_falta(tmp_path):
+    nada = c.DepoisDoEnxuga(tmp_path)
+    assert nada.celula("GA_UVBM10") == "GA_UVBM10" and nada.arquivo(_magia((146, "UVBM10")), "spl") == _magia((146, "UVBM10"))
+    _posto(tmp_path, 2750, "enxuga", {"uvbm10": "uvrn15"}, ["uvbm10", "uvsolto"])
+    _posto(tmp_path, 2770, "enxuga_itens", {"uvss01a": "cdbrbrp"}, ["uvss01a"])
+    e = c.DepoisDoEnxuga(tmp_path)
+    assert e.celula("GA_UVBM10") == "GA_UVRN15" and e.celula("AP_UVXX01") == "AP_UVXX01" and e.celula("****") == "****"
+    assert e.arquivo(_magia((146, "UVBM10"), (111, "UVSS01A"), (321, "UVSOLTO")), "spl") == _magia((146, "UVRN15"), (111, "CDBRBRP"))
+    assert e.arquivo(_magia((146, "UVXX01")), "spl") != e.arquivo(_magia((146, "UVBM10")), "spl")  # feitico errado continua errado
+
+
+def test_a_conta_e_a_do_jogo_da_instalacao(tmp_path):
+    from types import SimpleNamespace
+    (tmp_path / "override").mkdir()
+    for n, corpo in (("spwi531.spl", "novo"), ("spwi101.spl", "mudado"), ("antigo.spl", "antigo")):
+        (tmp_path / "override" / n).write_text(corpo)
+    (tmp_path / "WeiDU.log").write_text("".join(f"~UNIVO_EET/UNIVO_EET.TP2~ #0 #{n} // x: v0.1\n" for n in (2180, 2190, 2745)))
+    b = tmp_path / "univo_eet/backup/2745"
+    b.mkdir(parents=True)
+    (b / "UNINSTALL.2745").write_text("override/spwi531.spl\noverride/SPWI101.spl\nlang/pt_br/x.tra\n")
+    (b / "spwi101.spl").write_text("de antes")
+    l = SimpleNamespace(over={p.name.lower(): p for p in (tmp_path / "override").iterdir()})
+    antes = c.como_era(l, tmp_path)
+    assert {n: p.read_text() for n, p in antes.over.items()} == {"spwi101.spl": "de antes", "antigo.spl": "antigo"} and len(l.over) == 3
+    assert c.como_era(l, tmp_path, 9999) is l

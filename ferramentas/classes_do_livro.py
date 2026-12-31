@@ -8,11 +8,13 @@ Como funciona:
   - poder nato: GA_ em cada nivel que da um uso. Escolha: um menu do proprio motor (efeito 214).
   - classe sem kit (PURAS): as mesmas tabelas valem para o guerreiro/mago; ali o poder passa por uma pergunta de classe (326 com a linha CLASS=n da splprot).
 """
+import copy
 import json
 import re
 import struct
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import linhas_fixas  # noqa: E402
@@ -854,15 +856,76 @@ def por_cabeca(b):
 # as magias so de fogo e frio e as copias delas (o 321 cita a original): o 2290, que vem depois, muda nelas estes efeitos, e quem os confere e o conferir_magias_que_valem.py
 FOGO_E_FRIO = {b"sppr210", b"sppr223", b"spwi232", b"sppr749", b"spwi731", b"sppr306", b"spwi319", b"spwi320"}
 DESENHO_DEPOIS = {140, 141, 215}  # o que os componentes seguintes mudam no desenho. Outro nome de proposito: chamado DESENHO, apagava o de cima, e a Evasao anunciava "Ganhou Habilidade Passiva" a cada nivel (30/12)
+SO_CITA_OU_MOSTRA = DESENHO | DESENHO_DEPOIS | {172, 206, 318, 321, 324}  # dois feiticos juntados pelo 2750 podem diferir no aviso e em quem citam
 DO_2290 = {28, 30, 84, 85, 206, 321, 326}
 
 
-def conferir(l):
-    m, t, f, ruim = montar(l), tabelas(l), fichas(), []
+def como_era(l, jogo, componente=2190):
+    """o jogo como estava quando este componente entrou, pelas copias de seguranca do WeiDU: a conta do gerador sai igual a da instalacao.
+    31/12: o feitico novo do 2745 andava uma letra na lista do Escultor, e as linhas do mago saiam "falta" com o jogo certo"""
+    log = Path(jogo) / "WeiDU.log"
+    ordem = re.findall(r"^~UNIVO_EET/UNIVO_EET\.TP2~ #\d+ #(\d+)", log.read_text(encoding="utf-8", errors="replace"), re.M | re.I) if log.exists() else []
+    if str(componente) not in ordem:
+        return l
+    antes = copy.copy(l)
+    antes.over = dict(l.over)
+    for n in reversed(ordem[ordem.index(str(componente)) + 1:]):
+        pasta = Path(jogo) / "univo_eet/backup" / n
+        guardados = {x.name.lower(): x for x in pasta.iterdir()} if pasta.is_dir() else {}
+        lista = guardados.get(f"uninstall.{n}")
+        for f in lista.read_text(encoding="utf-8", errors="replace").lower().split("\n") if lista else ():
+            lugar, _, nome = f.strip().replace("\\", "/").rpartition("/")
+            if lugar == "override":
+                antes.over.pop(nome, None)
+                if nome in guardados:
+                    antes.over[nome] = guardados[nome]
+    return antes
+
+
+class DepoisDoEnxuga:
+    """o que o 2750 (feiticos) e o 2770 (itens) juntaram neste jogo, para comparar o que a ficha manda com o que ficou. Sem eles, nada muda"""
+
+    def __init__(self, jogo):
+        import enxuga
+        from itens_repetidos import DE_ITEM
+        self.e, self.de_item = enxuga, DE_ITEM
+        self.troca, self.tirados = (enxuga.trocados(jogo), enxuga.sairam(jogo)) if jogo else ({}, set())
+        self.itens, self.itens_fora = (enxuga.trocados(jogo, "enxuga_itens", 2770), enxuga.sairam(jogo, "enxuga_itens", 2770)) if jogo else ({}, set())
+        self.eff_fora = enxuga.sairam(jogo, "enxuga_efeitos", 2780) if jogo else set()  # .eff que ninguem chamava
+
+    def celula(self, c):
+        """GA_UVBM10 -> GA_UVRN15, quando o 2750 juntou os dois"""
+        return c[:3] + self.troca.get(c[3:].lower(), c[3:]).upper() if c[:3].upper() in ("GA_", "AP_") else c
+
+    def arquivo(self, b, ext):
+        """o arquivo com os nomes que ficaram"""
+        if not self.troca and not self.tirados and not self.itens or len(b) < 0x72:
+            return b
+        if ext == "eff":
+            return self.e.eff(b, self.troca)
+        if ext == "cre":
+            return self.e.ficha(b, self.troca)
+        b = bytearray(self.e.com_efeitos(b, 0x28 if ext == "spl" else 0x38, self.troca, self.tirados - self.troca.keys()))
+        for o in range(struct.unpack_from("<I", b, 0x6A)[0], len(b) - 47, 48):
+            n = bytes(b[o + 20:o + 28]).split(b"\0")[0].decode("latin1").lower()
+            if int.from_bytes(b[o:o + 2], "little") in self.de_item and n in self.itens:
+                b[o + 20:o + 28] = self.itens[n].upper().encode("latin1").ljust(8, b"\0")
+        return bytes(b)
+
+
+def conferir(l, jogo=None):
+    """a lista do que nao esta como a ficha manda. jogo = a pasta, para saber que nomes o 2750 juntou"""
+    antes = como_era(l, jogo) if jogo else l
+    m, t, f, ruim = montar(antes), tabelas(l), fichas(), []
+    contas = [m] if antes is l else [m, montar(l)]  # o que um componente posterior muda no molde E no que saiu dele so bate com a conta de hoje
+    for n, mae in m.copias.items() if antes is not l else ():  # a letra da copia pode ter andado: aqui, a mesma mae de hoje com o nome da instalacao
+        if len(l.ler(mae, "spl")) >= 0x72:
+            contas[1].copia(n, m.spl[n][1], mae.lower(), SimpleNamespace(vel=0))
+    enx = DepoisDoEnxuga(jogo)
     for kit, linhas in m.linhas.items():
         tab = l.ler(t[kit][0], "2da").decode("latin1").upper()
         vistas = {tuple(x.split()[1:1 + MAXIMO]) for x in tab.splitlines()}
-        ruim += [f"{kit}: falta a linha de {next(iter(li.values()))} em {t[kit][0]}" for li in linhas if tuple(li.get(n, "****") for n in range(1, MAXIMO + 1))[:max(map(len, vistas))] not in vistas]
+        ruim += [f"{kit}: falta a linha de {next(iter(li.values()))} em {t[kit][0]}" for li in linhas if tuple(enx.celula(li.get(n, "****")) for n in range(1, MAXIMO + 1))[:max(map(len, vistas))] not in vistas]
         ruim += [f"{kit}: {p.troca[0]} continua na tabela" for p in pl.PODERES if p.kit == kit and p.troca and p.jeito != "canto" and f"_{p.troca[0].upper()}" in tab]
         if texto(f, kit) not in l.txt(t[kit][1]):
             ruim.append(f"{kit}: a descricao nao tem os poderes dos livros")
@@ -874,9 +937,16 @@ def conferir(l):
         """sem o efeito que o componente poe nas magias do jogo: a copia de uma delas foi feita antes de ele entrar. O 324 e o 318 contam como um: o 2250, que vem depois, cala o que a aura repete. Desenho nao conta: o 2320 e o 2340, que vem depois, trocam o das magias copiadas e tem conferidor proprio"""
         efs = [b"\x3e\1" + e[2:] if e[:2] == b"\x44\1" else e for e in so_efeitos(b) if e[20:28].split(b"\0")[0].lower() not in postos and int.from_bytes(e[:2], "little") not in DESENHO_DEPOIS]
         return [e for e in efs if int.from_bytes(e[:2], "little") not in DO_2290] if any(e[:2] == b"\x41\1" and e[20:28].split(b"\0")[0].lower() in FOGO_E_FRIO for e in efs) else efs
-    for n, (b, _) in m.spl.items():
-        no = l.ler(n, "spl")
-        if len(no) < 0x72 or limpos(no) != limpos(b):
+    for n in m.spl:
+        if n in enx.tirados and n not in enx.troca:  # ninguem usava: saiu de vez
+            continue
+        no, junto = l.ler(enx.troca.get(n, n), "spl"), n in enx.troca
+
+        def faz(b):
+            """o que ficou no lugar foi julgado igual pela cadeia inteira (feiticos_repetidos.py), com outros nomes por dentro: ali basta que faca os mesmos efeitos"""
+            efs = limpos(enx.arquivo(b, "spl"))
+            return sorted(e[:2] for e in efs if int.from_bytes(e[:2], "little") not in SO_CITA_OU_MOSTRA) if junto else efs
+        if len(no) < 0x72 or faz(no) not in (faz(x.spl[n][0]) for x in contas if n in x.spl):
             ruim.append(f"{n}.spl: falta ou e outro")
     ruim += [f"{musica}: a magia nao leva {eu}" for musica, eu, _ in m.cantos if not all(any(e[20:28].split(b"\0")[0].lower() == eu.encode() for e in h) for h in por_cabeca(l.ler(musica, "spl")))]
     ruim += [f"{musica}: ainda da os numeros do jogo ({op})" for musica, ops in pl.NUMEROS_DA_CANCAO.items() for h in por_cabeca(l.ler(musica.lower(), "spl")) for op in ops if any(e[:2] == op.to_bytes(2, "little") for e in h)]
@@ -884,8 +954,15 @@ def conferir(l):
         v = l.over.get(arq)
         if not v or v.read_text(encoding="ascii") != certo:
             ruim.append(f"{arq}: falta ou e outro")
-    ruim += [f"{n}.eff: falta ou e outro" for n, b in m.eff.items() if l.ler(n, "eff") != b]
-    ruim += [f"{n}: falta ou e outro" for n, (b, _) in m.outros.items() if sem_a_loba(l.ler(*n.split(".")))[0x20:] != sem_a_loba(b)[0x20:]]
+    ruim += [f"{n}.eff: falta ou e outro" for n in m.eff if n not in enx.eff_fora and enx.arquivo(l.ler(n, "eff"), "eff") not in (enx.arquivo(x.eff[n], "eff") for x in contas if n in x.eff)]
+    for n in m.outros:
+        nome, ext = n.split(".")
+        if ext == "itm" and nome in enx.itens_fora | enx.itens.keys():  # juntado a um igual: basta que o igual exista
+            certo = nome not in enx.itens or bool(l.ler(enx.itens[nome], ext))
+        else:
+            certo = sem_a_loba(enx.arquivo(l.ler(nome, ext), ext))[0x20:] in (sem_a_loba(enx.arquivo(x.outros[n][0], ext))[0x20:] for x in contas if n in x.outros)
+        if not certo:
+            ruim.append(f"{n}: falta ou e outro")
     return ruim
 
 
@@ -899,8 +976,8 @@ def main(a):
         print(len(pl.PODERES), "poderes,", len(m.spl), "feiticos,", len(m.menus), "menus,", len(m.linhas), "classes e kits")
         return 0
     if len(a) == 2 and a[0] == "conferir":
-        ruim = conferir(Leitor(Path(a[1])))
-        print(*ruim[:40] or [f"{len(pl.PODERES)} poderes no lugar"], sep="\n")
+        ruim = conferir(Leitor(Path(a[1])), Path(a[1]))
+        print(*ruim or [f"{len(pl.PODERES)} poderes no lugar"], sep="\n")
         return int(bool(ruim))
     print(__doc__)
     return 2
