@@ -87,6 +87,7 @@ CORAGEM = 2  # Remover o Medo durante a luta: sai das curas do circulo 1
 SECA = dict.fromkeys(("balthazar", "irenicus", "belhifet-dragonspear"), ("POTN02",))
 SECA["irenicus"] = ("POTN02", "POTN02")  # 31/12: uma da 50%, e somam (efeito 30, incremento). O Sopro do Dragao, dobrado pelo Legado, ainda tirou 95 a 132 de cada um com uma so: quatro mortos num segundo, em 2 de 3 lutas
 PUXA = {"balthazar": ("balth",)}
+PERSEGUE = {"belhifet-vale": ("EEBELHI1",)}  # some a cada 20 s (Transferencia Infernal): quem bate vai atras em vez de esperar no meio
 FOGE = {"balthazar": ("balth",)}  # quem ataca o protagonista por estar perto dele: fica a mais de 20 passos, e so cura quem se afastou do chefe
 # Medido e descartado (31/12): a equipe a 600 pontos por 36 s, com quatro esqueletos de isca. O Irenicus guarda o Parar o Tempo para a equipe: 0 em 2, e ninguem chegou a bater nele
 SO_ESPADA = {"balthazar", "irenicus"}  # batem com o corpo, e a Espada de Mordenkainen e imune a isso (diario de 31/12: 18 s cercado por elas sem ferir ninguem). O clerigo nao anima esqueleto, que tomava as vagas de invocado e atrasava as espadas para os 12 a 38 s
@@ -275,7 +276,7 @@ def roupa_de(so, classe, arma, tem, usadas, ler, sozinhos):
     return {NO_ANEL: "", **{q: n.upper() for q, n in v.items()}}
 
 
-def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=(), meio=MEIO, trava=False, epico=()):
+def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=(), meio=MEIO, trava=False, epico=(), persegue=()):
     """quem bate. trava = so ataca quem ja chegou perto: quem esta preso na Teia fica para depois. Quem esta sob Protecao contra Armas Magicas espera a vez (30/12: 11 golpes perdidos no Semaj numa luta so)"""
     livre = lambda q: f"  !CheckSpellState({q},PROTECTION_FROM_MAGICAL_WEAPONS)\n" if q[0] == '"' else ""  # noqa: E731
     ataca = "".join(f"""IF
@@ -286,7 +287,7 @@ def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=
 END
 """ for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
     antes = tl.reencontro(meio) + tl.espera() + tl.recua(sorted({p for p, _ in POCAO.values()}), cura) + "".join(tl.epico(*tem, primeiro, classe) for classe, tem in epico) if legado else ""
-    return acabou(fim) + antes + bebe_forca(forca) + (bebe_veloz() + bebe((*ANTES[1:], *seca), cura) if veloz else bebe((*ANTES, *seca), cura)) + ataca + (tl.segura(meio) if trava else "") + volta(*meio)
+    return acabou(fim) + antes + bebe_forca(forca) + (bebe_veloz() + bebe((*ANTES[1:], *seca), cura) if veloz else bebe((*ANTES, *seca), cura)) + ataca + (tl.segura(meio) if trava else "") + tl.persegue(persegue) + volta(*meio)
 
 
 def roteiro_clerigo(curas, abaixo=50, esqueletos=0, seca=(), antes="", atras=ATRAS, foge=()):
@@ -702,7 +703,7 @@ def main(argv=None):
                 curas[circulo] -= 4
                 preparo = [*preparo, *((magia, q) for q in (1, 2, 3, 4))]
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia, epico))
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia, epico, PERSEGUE.get(c, ()) if novo else ()))
                 postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.fe(fe) + tl.some(santo) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras, foge))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             calca = VESTE_LEGADO.get(c, {}) if novo else {}

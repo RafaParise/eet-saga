@@ -6,6 +6,7 @@ A impressao digital e a do provar_final.sh, calculada uma vez so (~10 s; o "vale
 Placar: variavel Q; padrao, o da montagem que entrou em 28/12. Prova de outra sessao leva prefixo:
   pclx:NOME   aparencia (parise-linux), na montagem de referencia 366: vale por ESCOPO, porque o que entrou depois (Neera e corpos novos) foi julgado pelo vale_por_escopo.py
   nuc:NOME    companheiros e regras (univo-core), idem     tel:NOME   telemetria: vale se o WeiDU.log da copia era o da final
+  reg:NOME    provas_das_regras.py (aqui), a mesma regra do WeiDU.log
   pdf:NOME    provas_da_final.py (univo-core), a mesma regra do WeiDU.log     nf:NOME   nucleo_na_final.py: vale com a impressao digital de la igual a da final
 """
 import argparse
@@ -50,9 +51,9 @@ def de_fora(prova, cache, log):
         e.loader.exec_module(m)
         x = [json.loads(f.read_text()) for f in cache.glob(f"nucleo-final/*/{n}.json")]
         return None if any(r["saida"] == 0 and r["digital"] == _nf(m) for r in x) else f"{prova}: sem saida 0 nestes bytes"
-    if de in ("tel", "pdf"):
+    if de in ("tel", "pdf", "reg"):
         import json
-        x = [json.loads(f.read_text()).get(n) for f in cache.glob(("provas-da-telemetria" if de == "tel" else "provas-da-final") + "/*/resultado.json")]
+        x = [json.loads(f.read_text()).get(n) for f in cache.glob({"tel": "provas-da-telemetria", "pdf": "provas-da-final", "reg": "provas-das-regras"}[de] + "/*/resultado.json")]
         x = [r for r in x if r and log.startswith(r["jogo"])]
         return None if any(r["saida"] == 0 for r in x) else f"{prova}: sem saida 0 nesta montagem"
     if not log.startswith(MONTAGEM):

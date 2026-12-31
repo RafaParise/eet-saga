@@ -52,7 +52,11 @@ baixo() {
 }
 # repor um componente de baixo (690, 830...) tira e repoe os mods acima dele e desfaz o que os nossos scripts gravaram por cima: refaz aqui, antes do 975 em diante (28/12)
 [ ${#resto[@]} -eq 0 ] || { baixo "${resto[@]}" && bash "$AQUI/ferramentas/ajustes_da_pilha.sh" "$C"; } || exit 1
+# o que e de outro mod nosso e estava por cima volta sozinho, ou nao volta: em 31/12 tirar o 2190 derrubou a aparencia, que cita um item dele (UVSS01A), e a leva ia seguir sem os corpos
+alheios() { LC_ALL=C grep -a '^~' "$C/WeiDU.log" | LC_ALL=C grep -avi '^~univo_eet/' | LC_ALL=C sed -E 's/^(~[^~]+~ #[0-9]+ #[0-9]+).*/\L\1/' | sort; }
+antes=$(alheios)
 [ ${#tirar[@]} -eq 0 ] || W "${tirar[@]}" > ~/.cache/eet-audit/weidu-$(basename "$C")-tirar.log 2>&1 || { echo "nao tirou: ${tirar[*]}"; exit 1; }
+cairam=$(comm -23 <(echo "$antes") <(alheios)); [ -z "$cairam" ] || { echo "PAROU: ao tirar, cairam: $cairam"; echo "por o que falta deles antes de seguir (aparencia: refazer_aparencia.sh)"; exit 1; }
 for n in ${em_ordem[@]+"${em_ordem[@]}"}; do
   case $n in  # os numeros livres e os pares valem so para esta instalacao: geram-se na hora, com ele e os de depois ja tirados
     975) python3 "$AQUI/ferramentas/gerar_magias_iwd2.py" "$C" || exit 2;;

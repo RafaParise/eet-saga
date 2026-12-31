@@ -398,3 +398,11 @@ def test_cada_um_gasta_as_epicas_do_seu_nivel():
     r = p.roteiro(("balth",), legado=True, epico=[("FIGHTER", p.epicas(28)), ("RANGER", p.epicas(24)), ("PALADIN", p.epicas(19))])
     assert r.count("Class(Myself,FIGHTER)") == 3 and r.count("Class(Myself,RANGER)") == 3 and "PALADIN" not in r
     assert 'GlobalLT("UVSPCL901","LOCALS",6)' in r and 'GlobalLT("UVSPCL901","LOCALS",2)' in r
+
+
+def test_quem_bate_vai_atras_do_chefe_que_se_teletransporta():
+    r = p.roteiro(("EEBELHI1",), legado=True, persegue=("EEBELHI1",))
+    assert 'MoveToObject("EEBELHI1")' in r and '!Dead("EEBELHI1")' in r
+    assert r.index("AttackReevaluate") < r.index('MoveToObject("EEBELHI1")') < r.rindex("MoveToPoint")  # bate se ve; senao vai atras; so entao o meio
+    assert "MoveToObject" not in p.roteiro(("balth",), legado=True)
+    assert set(p.PERSEGUE) == {"belhifet-vale"}

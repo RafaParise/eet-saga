@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Bateria das regras novas: 103 provas em partida que nenhuma bateria chamava; teste reprova prova orfa
+- Fala de 31/12 triada
+- O instalador para quando um mod de fora cai ao tirar os nossos
 - Provador da tinta entra no git e conhece a troca que so vale na cor antiga
 - Univo_aparencia: a tinta sai igual antes ou depois do 1110, 1160 e 1970 (cópias UVJ, cor posta depois fica, três partes que se perdiam)
 - 2710 (P375): salvaguarda certa no Legado também na Caelar inimiga e no Sarevok do palácio

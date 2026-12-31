@@ -173,6 +173,14 @@ def reencontro(meio, puxa=(), para=(0, 0)):
                      [f'SetGlobalTimer("UVVISTO","LOCALS",{SEM_VER})', *(f'ActionOverride("{q}",JumpToPoint([{para[0]}.{para[1]}]))' for q in puxa), f"JumpToPoint([{meio[0]}.{meio[1]}])"]))
 
 
+def persegue(quem):
+    """de quem bate: chefe que se teletransporta sai da vista, e a volta ao meio deixava os tres parados. Belhifet do Vale, 31/12: ele some a cada 20 s, e dos 22 aos 60 s (numa luta, aos 100) ninguem deu um golpe, com os tres vivos. So depois de ter visto inimigo uma vez"""
+    if not quem:
+        return ""
+    return (_bloco(["See(NearestEnemyOf(Myself))", 'Global("UVACHOU","LOCALS",0)'], ['SetGlobal("UVACHOU","LOCALS",1)', "Continue()"])
+            + "".join(_bloco(["ActionListEmpty()", "!See(NearestEnemyOf(Myself))", 'Global("UVACHOU","LOCALS",1)', f'!Dead("{q}")'], [f'MoveToObject("{q}")']) for q in quem))
+
+
 def varas(alvos, bicho="WAND10", prende="WAND04", vezes=2):
     """do mago: a de Invocacao quando falta gente na frente, e a de Paralisacao em cada um de alvos que ainda se mexe, ate tantas vezes"""
     return (_bloco([VEZ, f'HasItem("{bicho}",Myself)', "See(NearestEnemyOf(Myself))", *FALTA["bicho"]], [GASTA, f'SetGlobalTimer("UVBICHO","LOCALS",{BICHO_S})', f'UseItem("{bicho}",NearestEnemyOf(Myself))'])
