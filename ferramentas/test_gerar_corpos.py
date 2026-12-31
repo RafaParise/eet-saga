@@ -143,3 +143,10 @@ def test_nome_que_ja_esta_no_jogo_nosso_refaz_dos_gigantes_fica_e_de_terceiro_re
     assert "ZGMB1G1" in feito and "ZRMB1G1" not in feito and "ZRMB1G1" in dict(c.tarefas(k()))
     with pytest.raises(AssertionError):
         c.tarefas(k("ZGFB1G1", "CHFB1G1"))
+
+
+def test_nenhuma_raca_nova_veste_a_figura_original_so_com_outra_cabeca():
+    """leva 18f: o homem-lagarto era a figura do humano, na mesma altura e com a mesma roupa, com outra cabeca (14 pares acima de 70%)"""
+    for nome, (base, roupa, sx, sy, *_) in c.FIGURAS.items():
+        if base in ("CHM", "CHF"):  # quem usa o corpo do humano quase do tamanho dele muda de roupa
+            assert all(roupa[k] != k for k in "FCT"), nome

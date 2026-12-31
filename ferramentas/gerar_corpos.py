@@ -194,6 +194,7 @@ FOCINHO = {"kobold": (cabecas.PELE, cabecas.PELE, 9.5, 11), "kobolda": (cabecas.
 # raca: (corpo do jogo que serve de base, {classe: classe do desenho}, largura, altura, rosto, escala do rosto, presas, fica com o cabelo, orelhas do goblin)
 # P119: cada raca sai de OUTRO desenho do jogo, na estatura dela; trocar so a cabeca deixava oito racas com o mesmo corpo. As largas nascem dos corpos baixos (tronco e maos grandes), crescidos
 TROCA, IGUAL = {"F": "C", "C": "F", "T": "C"}, {"F": "F", "C": "C", "T": "T", "W": "W"}
+RODA = {"F": "T", "C": "T", "T": "F"}  # leva 18f: com a roupa do humano, 14 figuras do lagarto passavam de 70%; com esta, a maior tem 62%
 FIGURAS = {"orc": ("COM", TROCA, 1.06, .98, "ogro", 1.15, 3, False, True), "orquisa": ("COF", TROCA, 1.06, .98, "ogro", 1.0, 2, True, True),
            "goblin": ("CIM", TROCA, .84, .9, "goblin", .92, 0, False, False), "goblina": ("CIF", TROCA, .82, .9, "goblin", .85, 0, True, False),
            "ogro": ("CDM", IGUAL, 1.42, 1.5, "ogro", 1.6, 4, False, False), "ogra": ("CDF", IGUAL, 1.34, 1.4, "ogro", 1.4, 3, True, False),
@@ -204,7 +205,7 @@ FIGURAS = {"orc": ("COM", TROCA, 1.06, .98, "ogro", 1.15, 3, False, True), "orqu
            "meio-ogro": ("CDM", TROCA, 1.22, 1.42, "ogro", 1.35, 3, False, False), "meia-ogra": ("CDF", TROCA, 1.18, 1.37, "ogro", 1.2, 2, True, False),
            "ogro mago": ("CGM", IGUAL, 1.36, 1.44, "ogro", 1.5, 4, False, False), "ogra maga": ("CGF", IGUAL, 1.3, 1.4, "ogro", 1.32, 3, True, False),
            "pixie": ("CEM", IGUAL, .74, .76, None, .8, 0, True, False), "pixie fêmea": ("CEF", IGUAL, .72, .75, None, .78, 0, True, False),
-           "homem-lagarto": ("CHM", IGUAL, 1.08, 1.0, "desenho", 1.08, 0, False, False), "mulher-lagarto": ("CHF", IGUAL, 1.05, .99, "desenho", 1.0, 0, False, False),
+           "homem-lagarto": ("CHM", RODA, 1.08, 1.0, "desenho", 1.08, 0, False, False), "mulher-lagarto": ("CHF", RODA, 1.05, .99, "desenho", 1.0, 0, False, False),
            "minotauro": ("COM", IGUAL, 1.24, 1.02, "desenho", 1.22, 0, False, False), "minotaura": ("COF", IGUAL, 1.18, 1.01, "desenho", 1.1, 0, False, False)}
 PELUDAS = {"bugbear", "bugbeara"}  # a pele do corpo tambem e pelo
 ARMAS_DA_FIGURA = {"CHM": "L", "COM": "L", "CHF": "N", "COF": "N", "CEM": "M", "CEF": "M", "CIM": "HS", "CIF": "HS", "CDM": "S", "CDF": "S", "CGM": "S", "CGF": "S"}  # letra das figuras de arma do jogo

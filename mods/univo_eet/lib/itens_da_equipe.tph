@@ -45,6 +45,7 @@ END
 DEFINE_ACTION_FUNCTION uv_ie_item INT_VAR dono = 0 nome = 0 historia = 0 diz = 0 soma = 0 op = 0 valor = 0 sozinho = 0 lembranca = 0 metal = "-1" menor = "-1" maior = "-1" couro = "-1" armadura = "-1" STR_VAR arq = ~~ base = ~~ arte = ~~ figura = ~~ BEGIN
   OUTER_SPRINT uv_icone ~%arq%~
   OUTER_SPRINT uv_chao ~~
+  ACTION_IF ~%base%~ STRING_EQUAL ~misc02~ BEGIN OUTER_SPRINT uv_chao ~GSACK01~ END // o misc02 comprado aponta para GMISC02, que nao existe em jogo nenhum: o cogumelo sumia no chao
   OUTER_SPRINT uv_foto ~%arq%~
   ACTION_IF NOT ~%arte%~ STRING_EQUAL ~~ BEGIN
     COPY_EXISTING - ~%arte%.itm~ ~override~ READ_ASCII 0x44 uv_chao (8) NULL READ_ASCII 0x58 uv_foto (8) NULL

@@ -23,6 +23,8 @@ Gerado por `ferramentas/racas_tracos.py`; a tabela mora em `docs/racas-tracos.js
 - **scag**: Sword Coast Adventurer's Guide, Ghostwise: +1 Sabedoria e fala silenciosa
 - **cbgh**: Complete Book of Gnomes and Halflings, Svirfneblin: 20% mais 5% por nível acima do 3º, +3 nas salvaguardas, Cegueira, Borrão e Alterar-se
 - **po**: Player's Option: Skills & Powers e docs/RACAS-JOGAVEIS.md
+- **sp**: Player's Option: Skills & Powers, ataque natural da raça (2ehero.app/races); docs/racas-jogaveis.json
+- **motm**: Monsters of the Multiverse (5ª ed.), página da raça (dnd-5e.fandom.com)
 
 ## Humano
 
@@ -625,3 +627,57 @@ Do livro, e não cabe: -3 na surpresa dos inimigos (o motor não tem surpresa; c
 | poderes por nível | +5 | cboh |
 
 Do livro, e não cabe: voo e metamorfose em bípede (o motor não tem; cboh).
+
+## Homem-lagarto
+
+| Característica | Valor | Fonte |
+|---|---|---|
+| ladrão: furtar bolsos | +10 | cbohbase |
+| ladrão: abrir fechaduras | +5 | cbohbase |
+| ladrão: achar armadilhas | +5 | cbohbase |
+| ladrão: mover-se em silêncio | +15 | cbohbase |
+| ladrão: esconder-se | +10 | cbohbase |
+| CA natural | +5 | cboh |
+| poder UVLGARS | +1 | sp |
+| faixa de Força | 8 a 18 | cboh |
+| faixa de Destreza | 3 a 18 | cboh |
+| faixa de Constituição | 6 a 18 | cboh |
+| faixa de Inteligência | 3 a 17 | cboh |
+| faixa de Sabedoria | 3 a 18 | cboh |
+| faixa de Carisma | 3 a 16 | cboh |
+
+Do livro, e não cabe: nado, passo 6 e pele que precisa ser molhada (o motor não cumpre; cboh).
+
+Do livro, e não cabe: prender o fôlego (o motor não tem afogamento; motm).
+
+## Minotauro
+
+| Característica | Valor | Fonte |
+|---|---|---|
+| ladrão: furtar bolsos | +10 | cbohbase |
+| ladrão: abrir fechaduras | +5 | cbohbase |
+| ladrão: achar armadilhas | +5 | cbohbase |
+| ladrão: mover-se em silêncio | +10 | cbohbase |
+| ladrão: esconder-se | +10 | cbohbase |
+| vida no nível 1 | +6 | cboh |
+| CA natural | +4 | cboh |
+| visão no escuro | +1 | cboh |
+| imune a labirinto | +1 | cboh |
+| moral | +3 | cboh |
+| poder UVTCABS | +1 | sp |
+| acerto pelo tamanho | -1 | srd |
+| armadura | -1 | srd |
+| Força | +2 | cboh |
+| Constituição | +2 | cboh |
+| Sabedoria | -2 | cboh |
+| Carisma | -2 | cboh |
+| faixa de Força | 12 a 20 | cboh |
+| faixa de Destreza | 5 a 14 | cboh |
+| faixa de Constituição | 12 a 20 | cboh |
+| faixa de Inteligência | 5 a 14 | cboh |
+| faixa de Sabedoria | 3 a 16 | cboh |
+| faixa de Carisma | 3 a 16 | cboh |
+
+Do livro, e não cabe: faro e bônus de surpresa (o motor não tem; cboh).
+
+Do livro, e não cabe: investida (Goring Rush) (o motor não tem ação de correr; motm).

@@ -52,3 +52,11 @@ def test_o_leitor_cobre_o_valor_mais_alto():
     r = m.roteiro()
     assert f'CheckStat("uvj01",{m.VIDA + m.N},MAXHITPOINTS)' in r
     assert 'CheckStat("uvj00",400,MAXHITPOINTS)' in r and "23,STR)" in r
+
+
+def test_nivel_so_em_efeito_sem_dado():
+    for g, atr, _, ef in m.grupos().values():
+        if ef and struct.unpack_from("<II", ef, 0x30) != (0, 0):
+            assert atr != m.VIDA_MAX and "nivel" in g
+    s, linhas = m.julgar(leitura(lambda g, i, k: 0 if "nivel" in g else k))
+    assert s == 0 and "NAO AGE" in linha(linhas, "292, nivel maximo 1")

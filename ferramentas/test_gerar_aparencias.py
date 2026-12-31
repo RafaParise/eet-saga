@@ -77,6 +77,8 @@ def test_flecha_do_corpo_que_a_propria_montagem_poe(monkeypatch):
         def tem(self, n, t):
             return n != "WHM24SA"
 
+    F.k, F.jogo = None, None
+    monkeypatch.setattr(fl, "elmos_de_fabrica", lambda k, jogo: None)
     monkeypatch.setattr(fl, "CORPO", {})
     monkeypatch.setattr(gc, "RACAS", {})
     monkeypatch.setattr(gc, "le_quadros", lambda b: b)

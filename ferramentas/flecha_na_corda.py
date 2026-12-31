@@ -172,6 +172,15 @@ def desenho(corpo, arco):
     return "\n".join("".join(x).rstrip() for x in t)
 
 
+def elmos_de_fabrica(k, jogo):
+    """a mao se acha pelo centro do elmo H0 de fabrica; o componente 1130 troca esse desenho por cima do .bif: a regua "perdia" a flecha que estava la (25/12) e,
+    com a aparencia refeita depois dele, o gerador punha a flecha fora do lugar (leva 18, 31/12: 68 quadros)"""
+    meus = {p.name.upper() for p in (jogo / "univo_eet/elmos").iterdir()} if (jogo / "univo_eet/elmos").is_dir() else set()
+    for n in [n for n in k.ov if n.upper().endswith(".BAM") and n[3:5].upper() == "H0"]:
+        if n.upper() in meus and (n[:-4].upper(), 0x3E8) in k.r:
+            del k.ov[n]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("jogo", type=Path)
@@ -189,11 +198,7 @@ def main(argv=None):
         from cobertura_bonecos import BAM, Jogo
         from gerar_corpos import RACAS, grava_bam, le_quadros
         j = Jogo(o.jogo, o.ferramentas)
-        # a mao se acha pelo centro do elmo H0 de fabrica; o componente 1130 troca esse desenho por cima do .bif e a regua "perdia" a flecha que estava la (25/12)
-        meus = o.jogo / "univo_eet/elmos"
-        for n in [n for n in j.k.ov if n.endswith(".BAM") and n[3:5] == "H0"]:
-            if (n[:-4], BAM) in j.k.r and next((True for p in (meus / n, meus / n.lower()) if p.is_file()), False):
-                del j.k.ov[n]
+        elmos_de_fabrica(j.k, o.jogo)
         nomes = j.nomes(BAM)
         alvos = {**{c: (c, 1.0, 1.0) for c in CORPO}, **{r[4]: (r[3], r[5], r[6]) for r in RACAS.values()}}
         so = [x for x in o.so.split(",") if x] or sorted(alvos)

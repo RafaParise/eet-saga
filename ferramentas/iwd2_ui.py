@@ -467,6 +467,9 @@ def sem_as_cores(menu):
     return menu
 
 
+NOMES_DE_ANTES = "{'Rafael Parise', 'Elowen Aster', 'Valkyrja Hilde', 'Astrid Siefried', 'Kaira Solveig', 'Boddil Gunnhildr',\n\t\t\t"
+
+
 def conferir(jogo):
     ov = {f.name.upper(): f for f in (jogo / "override").iterdir()}
     menu = ov["UI.MENU"].read_text(encoding="utf-8", errors="replace")
@@ -484,6 +487,8 @@ def conferir(jogo):
     com_1360 = re.search(r"^~UNIVO_EET/\S+ #0 #1360 ", (jogo / "WeiDU.log").read_text(errors="replace"), re.M | re.I)
     for f in sorted((FONTE / "menus").glob("*.menu")):
         texto = f.read_text(encoding="utf-8").strip()
+        if f.stem == "CHARGEN" and texto not in menu:  # a interface instalada antes de 30/12 so conhece os nomes de hoje da equipe: com o 2690 da a mesma ordem
+            texto = texto.replace(NOMES_DE_ANTES, "{").replace("lugar[v] = (k - 1) % 6 + 1 end", "lugar[v] = k end").replace("'Bodil Hornraven'}) do -- os nomes de antes e os de hoje", "'Bodil Hornraven'}) do")
         if f.stem == "UV_TALENTOS" and not com_1360 and not bloco(menu, f.stem):
             continue  # a janela dos talentos so existe com o 1360 do univo_eet, que entra depois da interface (26/12: parou a montagem por ela)
         if texto not in menu and sem_pintura(texto) != sem_pintura(bloco(menu, f.stem) or ""):

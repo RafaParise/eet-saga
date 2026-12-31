@@ -64,8 +64,10 @@ def main(argv=None):
     tabelas = {t: poderes((l.ler(t, "2da") or b"").decode("latin-1")) for t in {x["tabela"] for x in ps}}
     import classes_do_livro as cl
     for t, trocas in (cl.no_lugar(l) if cl.instalado(l) else {}).items():  # poder da ficha no lugar do poder do jogo: a promessa de quando e quantas vezes vale para ele
-        for velha, (_, ns) in trocas.items():
+        for velha, (p, ns) in trocas.items():
             tabelas.get(t, {}).setdefault("GA_" + velha, ns)
+            if p.troca[1] is None:  # saiu de vez: o numero e o nivel agora sao os da fonte da ficha (P341), e quem os cobra e o classes_do_livro.py
+                ps = [x for x in ps if (x["tabela"], x["poder"]) != (t, "AP_" + velha)]
     r = conferir(ps, tabelas, lambda n: bool(l.ler(n, "spl")))
     ruins = [x for x in r if x[2]]
     if a.md:

@@ -24,6 +24,7 @@ p, v, mm, r, E, pr = pt.p, pt.v, pt.mm, pt.r, pt.E, pt.pr
 N, VIDA = 100, 400
 VIDA_MAX, FORCA, PUNHALADA = "MAXHITPOINTS", "STR", "IMMUNITY_TO_BACKSTAB"
 FAIXA = {VIDA_MAX: range(VIDA - 5, VIDA + N + 6), FORCA: range(10, 26), PUNHALADA: range(0, 3)}
+NIVEIS = {"maximo 1": (1, 0), "minimo 50": (0, 50), "maximo 1 e minimo 50": (1, 50)}  # nao na vida: no efeito 18 o motor usa os dois campos como DADO (31/12/2026: 1 e 50 deram 1d50+1 por efeito)
 CASOS = ("nasce", "recarrega")
 
 
@@ -37,11 +38,11 @@ def efeito(op, p1, p2, chance, niveis=(0, 0)):
 
 def grupos():
     """{nome do bicho: (grupo, atributo, quantos efeitos, efeito)}"""
-    vida = lambda chance, niveis=(0, 0): (VIDA_MAX, N, efeito(18, 1, 0, chance, niveis))  # noqa: E731
-    lista = [("sem efeito", VIDA_MAX, 0, b""), ("0 a 100", *vida((0, 100))), *[("0 a 49", *vida((0, 49)))] * 6, *[("0 a 0", *vida((0, 0)))] * 6, ("100 a 0 (trocada)", *vida((100, 0))),
-             ("nivel maximo 1", *vida((0, 100), (1, 0))), ("nivel minimo 50", *vida((0, 100), (0, 50))), ("maximo 1 e minimo 50", *vida((0, 100), (1, 50)))]
+    vida = lambda chance: (VIDA_MAX, N, efeito(18, 1, 0, chance))  # noqa: E731
+    lista = [("sem efeito", VIDA_MAX, 0, b""), ("0 a 100", *vida((0, 100))), *[("0 a 49", *vida((0, 49)))] * 6, *[("0 a 0", *vida((0, 0)))] * 6, ("100 a 0 (trocada)", *vida((100, 0)))]
     for rotulo, atr, ef in (("Forca", FORCA, (44, 5, 0)), ("292", PUNHALADA, (292, 0, 1))):
         lista += [(f"{rotulo}, sem efeito", atr, 0, b""), (f"{rotulo}, 0 a 100", atr, 1, efeito(*ef, (0, 100))), (f"{rotulo}, 0 a 0", atr, 1, efeito(*ef, (0, 0)))]
+        lista += [(f"{rotulo}, nivel {diz}", atr, 1, efeito(*ef, (0, 100), z)) for diz, z in NIVEIS.items()]
     return {f"uvj{i:02d}": z for i, z in enumerate(lista)}
 
 

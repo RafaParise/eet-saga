@@ -292,7 +292,7 @@ def sem_cor(b):
 def decidido(n, b):
     """o item de antes do 1200 com os efeitos de vestir que o 2420 mudou depois, por decisao nossa (docs/ITENS-EM-EQUILIBRIO.md); o proprio 2420 se confere em equilibrio_de_itens.py"""
     from equilibrio_de_itens import MUDA
-    quer, b = MUDA.get(n.lower(), ({}, ""))[0], bytearray(b)
+    quer, b = {**MUDA.get(n.lower(), ({}, ""))[0], **({(op, 0): 5 for op in (86, 87, 88)} if n.lower() == "ushld3b" else {})}, bytearray(b)  # o 2670 pos o escudo em 5%
     pf, i, k = struct.unpack_from("<IHH", b, 0x6A)
     for o in range(pf + 48 * i, pf + 48 * (i + k), 48):
         c = struct.unpack_from("<H", b, o)[0], struct.unpack_from("<i", b, o + 8)[0]

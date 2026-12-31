@@ -155,3 +155,16 @@ def test_antigo_de_frente_nao_se_esconde_e_de_costas_sim():
     de_frente = f.trajeto(arco(), ELMO, TRONCO, 6, mao=mao, frente=f.FRENTE_ANTIGA)
     de_costas = f.trajeto(arco(), ELMO, TRONCO, 2, mao=mao, frente=f.FRENTE_ANTIGA)
     assert any(-6 <= x <= 6 for x, _ in de_frente) and not any(-6 <= x <= 6 for x, _ in de_costas)
+
+
+def test_elmo_trocado_pelo_1130_sai_da_medida(tmp_path):
+    """31/12: com a aparencia refeita depois do 1130, o gerador media a mao pelo elmo novo (68 quadros sem flecha na leva 18)"""
+    from types import SimpleNamespace
+
+    import flecha_na_corda as fl
+    (tmp_path / "univo_eet/elmos").mkdir(parents=True)
+    for n in ("wqlh0sa.bam", "WXXH0SA.BAM"):
+        (tmp_path / "univo_eet/elmos" / n).write_bytes(b"")
+    k = SimpleNamespace(ov=dict.fromkeys(("WQLH0SA.BAM", "WXXH0SA.BAM", "WQNH0SA.BAM", "WQLBWSA.BAM")), r={("WQLH0SA", 0x3E8): 1, ("WQNH0SA", 0x3E8): 1})
+    fl.elmos_de_fabrica(k, tmp_path)
+    assert sorted(k.ov) == ["WQLBWSA.BAM", "WQNH0SA.BAM", "WXXH0SA.BAM"]  # sai so o trocado que tem original no .bif

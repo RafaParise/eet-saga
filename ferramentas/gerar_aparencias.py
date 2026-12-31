@@ -118,6 +118,7 @@ def flechas(f, bams={}):  # noqa: B006
     """{arquivo: bytes}: os arcos com a flecha na corda ao mirar (P105, P117), dos quatro conjuntos do jogo e dos das racas. bams: o que esta montagem ainda vai por no jogo (WHM24, WEM24, WDM24 so existem depois dela)"""
     import flecha_na_corda as fl
     import gerar_corpos as gc
+    fl.elmos_de_fabrica(f.k, f.jogo)
     alvos = {**{c: (c, 1.0, 1.0) for c in fl.CORPO}, **{r[4]: (r[3], r[5], r[6]) for r in gc.RACAS.values() if f.tem(r[4] + "BWSA", BAM)}}
     base = {de: [gc.le_quadros(f.pega(n)) for n in (de + "BWSA", de + "H0SA", fl.CORPO[de] + "SA")] for de in fl.CORPO}
     out = {}
@@ -135,7 +136,7 @@ def flechas(f, bams={}):  # noqa: B006
 
 class Fonte:
     def __init__(self, jogo, corpos=True):
-        self.k = K(jogo)
+        self.k, self.jogo = K(jogo), Path(jogo)
         # os corpos proprios das racas (gerar_corpos.py montar): entram como se ja fossem do jogo
         self.corpos = {p.stem.upper(): p for p in (CORPOS / "bam").iterdir()} if corpos and (CORPOS / "bam").is_dir() else {}
         self.np = Path(jogo) / "NostalgiaPack"
@@ -207,6 +208,7 @@ def modelos(f):
                 velho = BG1.get(num) if r < 6 else None
                 if velho:
                     ini = (f.np / "bg1_ini" / f"{velho:04x}.ini").read_text(encoding="latin1")
+                    ini = re.sub(r"^height_code_shield=WPH", "height_code_shield=WPS", ini, flags=re.M | re.I)  # a altura WPH nao tem escudo em jogo nenhum (P126); o 1060 e o bonecos_certos.tph so consertam se vierem depois
                     rr = valor(ini, "resref")
                     if rr not in f.bg1:
                         rr = rr[:3] + "S"  # o 5635 do pacote pede COMW, que ele nao traz: e o COMS
