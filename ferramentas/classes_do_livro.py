@@ -829,6 +829,24 @@ def so_efeitos(b):
     return [b[i:i + 20] + b[i + 20:i + 28].upper() + b[i + 28:i + 48] for i in range(e, len(b), 48)]  # o motor nao separa maiuscula de minuscula no nome do recurso: o WeiDU grava como lhe vem
 
 
+def sem_a_loba(b):
+    """o item sem o 177 (UVLOBA*) que a aparencia, posta depois do 2190, acrescenta a toda transformacao em lobo (31/12: 22 itens reprovados a toa)"""
+    if b[:4] != b"ITM ":
+        return b
+    b, (e, _, n) = bytearray(b), struct.unpack_from("<IHH", b, 0x6A)
+    for k in reversed(range((len(b) - e) // 48)):
+        q = e + 48 * k
+        if b[q:q + 2] == b"\xb1\0" and b[q + 20:q + 26].upper() == b"UVLOBA":
+            del b[q:q + 48]
+            n -= 1
+            for j in range(struct.unpack_from("<H", b, 0x68)[0]):
+                c = struct.unpack_from("<I", b, 0x64)[0] + 56 * j + 0x20
+                i, = struct.unpack_from("<H", b, c)
+                struct.pack_into("<H", b, c, i - (i > k))
+    struct.pack_into("<H", b, 0x70, n)
+    return bytes(b)
+
+
 def por_cabeca(b):
     """os efeitos de cada cabecalho"""
     h, n, e = struct.unpack_from("<IHI", b, 0x64)
@@ -869,7 +887,7 @@ def conferir(l):
         if not v or v.read_text(encoding="ascii") != certo:
             ruim.append(f"{arq}: falta ou e outro")
     ruim += [f"{n}.eff: falta ou e outro" for n, b in m.eff.items() if l.ler(n, "eff") != b]
-    ruim += [f"{n}: falta ou e outro" for n, (b, _) in m.outros.items() if l.ler(*n.split("."))[0x20:] != b[0x20:]]
+    ruim += [f"{n}: falta ou e outro" for n, (b, _) in m.outros.items() if sem_a_loba(l.ler(*n.split(".")))[0x20:] != sem_a_loba(b)[0x20:]]
     return ruim
 
 

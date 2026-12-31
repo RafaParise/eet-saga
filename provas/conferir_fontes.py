@@ -5,6 +5,7 @@ Tabela com um link em cada coluna (sem link na ultima): cada trecho e conferido 
 Trecho entre « » ou, na tabela com link na ultima coluna, entre aspas (citacao curta do original) tem de estar na pagina, contando so letras e algarismos; havendo citacao entre aspas, e ela que se confere.
 Pagina do SRD que recusa programa (d20srd.org): a citacao e procurada numa copia aberta do mesmo SRD (COPIAS), e a linha final diz quantas foram assim.
 O numero estar na pagina NAO prova que a frase esta certa; o que falta diz so onde olhar primeiro.
+Lista numerada ("1. ... "citacao" link") tambem se le, so pelas citacoes; citacao em portugues ao lado de outra achada e traducao, e passa.
 Uso: python3 conferir_fontes.py ARQUIVO.md [...] [--todas]      saida 0 = todos achados; 1 = ha numero fora da pagina ou pagina que nao abriu
 """
 import concurrent.futures
@@ -14,6 +15,7 @@ import json
 import re
 import subprocess
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -31,6 +33,9 @@ COPIAS = {"races": "basic-rules-and-legal/races.html", "specialAbilities": "basi
 
 
 LINK = re.compile(r"\[[^\]]*\]\((https?://[^\s|]+)\)|(https?://[^\s|>\]]+)")
+
+
+CODIGO = re.compile(r"\.(tph|tpa|tpp|tp2|tra|baf|2da|ids|py|lua|c|cpp|h)$", re.I)
 
 
 def copias(link):
@@ -74,6 +79,9 @@ def linhas(md):
     for n, l in enumerate(md.splitlines(), 1):
         if l.startswith("#"):
             link = None
+        if re.match(r"\d+\. ", l) and (m := LINK.search(l)):   # lista numerada com o link na propria linha: so as citacoes
+            out.append((n, " ".join(f"«{q}»" for q in re.findall(r'"([^"]*)"', l[:m.start()]) if len(q) >= 8 and iguala(q)), limpa(m[1] or m[2])))
+            continue
         if not l.startswith("|") or re.match(r"^\|[\s:|-]+$", l):
             continue
         cel = [c.strip() for c in l.strip().strip("|").split("|")]
@@ -84,7 +92,7 @@ def linhas(md):
             out += [(n, t, k) for t, k in por_coluna(cel)]
             continue
         if link and len(cel) >= 3:
-            aspas = [q for c in cel[:-1] for q in re.findall(r'"([^"]{8,})"', c)]
+            aspas = [q for c in cel[:-1] for q in re.findall(r'"([^"]*)"', c) if len(q) >= 8 and iguala(q) or re.search(r"\d", q)]   # le todas, para a aspa que fecha uma nao abrir a seguinte; a curta sem numero e so enfase
             out.append((n, " ".join(f"«{q}»" for q in aspas) or (cel[2] if len(cel) >= 5 else " ".join(cel[1:-1])), link))
     return out
 
@@ -97,8 +105,15 @@ def puladas(md):
 
 
 def iguala(t):
-    """para comparar citacao: so letras e algarismos, em minuscula"""
-    return re.sub(r"[\W_]+", "", t).lower()
+    """para comparar citacao: so letras e algarismos, em minuscula; ½ vale 1/2 e × vale x"""
+    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", t.replace("×", "x"))).lower()
+
+
+def citada(c, pagina):
+    """a citacao esta na pagina? A curta ("8 lb.") tem de ser palavra inteira: 8lb tambem mora em 18 lb"""
+    if len(k := iguala(c)) >= 8:
+        return k in iguala(pagina)
+    return bool(re.search(r"(?<!\w)" + r"[\W_]*".join(map(re.escape, k)) + r"(?!\w)", unicodedata.normalize("NFKC", pagina.replace("×", "x")).lower()))
 
 
 def citacoes(t):
@@ -124,7 +139,7 @@ def tem(num, pagina):
 
 def pagina(link):
     GUARDA.mkdir(parents=True, exist_ok=True)
-    limpo = link.split("#")[0]
+    limpo = re.sub(r"^https://github\.com/([^/]+/[^/]+)/blob/", r"https://raw.githubusercontent.com/\1/", link.split("#")[0])   # a pagina do GitHub nao traz o texto do arquivo
     arq = GUARDA / (hashlib.sha256(limpo.encode()).hexdigest()[:20] + (".pdf.txt" if limpo.endswith(".pdf") else ".txt"))
     if arq.is_file():
         return arq.read_text(encoding="utf-8")
@@ -143,9 +158,16 @@ def pagina(link):
         t = json.loads(b)["parse"]["text"]["*"] if fandom else b
     except Exception as e:  # noqa: BLE001
         return f"\0{type(e).__name__} {e}"
-    t = html.unescape(re.sub(r"(?s)<(script|style)\b.*?</\1>|<[^>]+>", " ", t))
+    if not CODIGO.search(limpo):   # em codigo, "i < n ... >" nao e marcacao
+        t = html.unescape(re.sub(r"(?s)<(script|style)\b.*?</\1>|<[^>]+>", " ", t))
     arq.write_text(t, encoding="utf-8")
     return t
+
+
+def fora(cits, p):
+    """as que nao estao na pagina; com outra achada na linha, a que tem acento do portugues e a traducao dela"""
+    ruins = [c for c in cits if not citada(c, p)]
+    return ruins if len(ruins) == len(cits) else [c for c in ruins if not re.search("[ãõçáéíóúâêô]", c.lower())]
 
 
 def conferir(md, paginas):
@@ -157,7 +179,7 @@ def conferir(md, paginas):
             out.append((n, "pagina nao abriu: " + p[1:80], texto, link))
         elif falta := [x for x in numeros(texto) if not tem(x, p)]:
             out.append((n, "fora da pagina: " + " ".join(falta), texto, link))
-        elif falta := [c for c in citacoes(texto) if iguala(c) not in iguala(p)]:
+        elif falta := fora(citacoes(texto), p):
             out.append((n, "citacao fora da pagina: " + " / ".join(falta), texto, link))
     return out
 
@@ -182,8 +204,8 @@ def main(argv):
         r, t = conferir(m, paginas), len(linhas(m))
         ruim += len(r)
         print(f"== {Path(a).name}: {t - len(r)} de {t} linhas com todos os numeros e citacoes na pagina" + (f" ({n} por copia aberta do SRD)" if (n := sum(k in por_copia for _, _, k in linhas(m))) else ""))
-        if fora := puladas(m):
-            print(f"  ATENCAO: {len(fora)} linhas de tabela SEM CONFERENCIA (link abreviado ou nenhum): {', '.join(map(str, fora[:40]))}")
+        if sem := puladas(m):
+            print(f"  ATENCAO: {len(sem)} linhas de tabela SEM CONFERENCIA (link abreviado ou nenhum): {', '.join(map(str, sem[:40]))}")
         for n, motivo, texto, link in r if "--todas" in argv else r[:14]:
             print(f"  {n}: {motivo} | {texto[:150]} | {link}")
     return int(bool(ruim))

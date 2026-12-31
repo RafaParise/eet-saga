@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Provas de classes: o humano ganha 110% da experiência (2460) e so contam os reforcos do 1280; o UVDDAP saiu pelo 2190
+- Leva 18d: duas reguas velhas consertadas (a loba da aparencia nos itens de transformação; o texto da sub-raca padrao que o 2460 amplia)
 - P395: guia_monstros.py, feito no notebook e conferido no PC (1978 tipos, 0 em tudo); falta a partida e a versão final
 - P393: regra dos bonecos repetidos aceita, componente 2760
 - Terminais: cada aba com o seu arquivo de comando; P396 e P397 registrados

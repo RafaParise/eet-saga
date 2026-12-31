@@ -22,10 +22,12 @@ import provar_dupla as d  # noqa: E402
 import provar_reforma as r  # noqa: E402
 import provar_tela_dupla as t  # noqa: E402
 import provar_volta as v  # noqa: E402
+from lojas_itens import Leitor  # noqa: E402
 
 LADRAO, GUERREIRO_LADRAO, FEITICEIRO, MONGE = 4, 9, 19, 20
 ESPADACHIM, DISCIPULO = 0x400C0000, 0x40230000
 # (nome, classe, kit, niveis de saida, XP total por parada, e o esperado por parada: niveis, bonus de acerto e de dano dos poderes, ataques, efeitos do univo_eet)
+# o discipulo nao tem mais o UVDDAP: o 2190 o trocou pela Apoteose, que o provar_classes_do_livro.py mede
 # o Espadachim tem o bonus original dele, 1 a cada 5 niveis; a rajada do monge esta no punho (1a5): ataques 2, 2 e 2 nos niveis 1, 3 e 6, com -2 no acerto ate o 4 e -1 no 5
 CASOS = (("ladrao", LADRAO, 0, (1, 1), (5001, 2200001, 8800001),
           (((4,), 1, 0, "1", {"UVLBAC": 1}), ((20,), 5, 0, "2", {"UVLBAC": 5, "UVLBAT": 2}), ((50,), 5, 0, "2", {"UVLBAC": 5, "UVLBAT": 2}))),
@@ -36,7 +38,7 @@ CASOS = (("ladrao", LADRAO, 0, (1, 1), (5001, 2200001, 8800001),
          ("monge", MONGE, 0, (0, 1), (1, 4001, 20001),
           (((1,), -2, 0, "2", {}), ((3,), -2, 0, "2", {}), ((5,), -1, 0, "2", {}))),
          ("discipulo", FEITICEIRO, DISCIPULO, (1, 1), (60001, 3750001, 15000001),
-          (((7,), 0, 0, "1", {}), ((20,), 0, 0, "1", {"UVDDAP": 4}), ((50,), 0, 0, "1", {"UVDDAP": 4}))),
+          (((7,), 0, 0, "1", {}), ((20,), 0, 0, "1", {}), ((50,), 0, 0, "1", {}))),
          *((nome, MONGE, kit, (0, 1), (1, 2700001, 9450001), (((1,), -2, 0, "2", {}), ((20,), 0, 0, "4", {}), ((50,), 0, 0, "4", {})))
            for nome, kit in (("monge ate o 50", 0), ("lua sombria", 0x40240000), ("alma do sol", 0x40250000), ("velha ordem", 0x40320000), ("partidos", 0x40330000))),
          *((nome, LADRAO, kit, (0, 1), (160001, 2200001, 8800001),
@@ -52,6 +54,8 @@ def vida_monge(nivel):
 PARTIDAS = ((0, 1, 2), (3, 4), (5, 6, 7), (8, 9), (10, 11, 12))
 PARADAS = ("baixo", "meio", "fim", "recarga")
 CERTO = "o reforco vale em jogo, so para quem deve, e nao dobra ao recarregar"
+PCT_XP = 100  # quanto o heroi humano ganha de cada 100 de experiencia: o main le da copia (o 2460 da 110; 31/12: tudo saia no nivel 21 em vez do 20)
+DO_1280 = ("UVLBAC", "UVLBAT", "UVDDAP", "UVMOIN", "UVMOFI", "UVMOVI", "UVLAGO", "UVLAAT", "UVDDPA", "UVDDEN")  # os reforcos que esta prova julga e os velhos do 670; raca (2460) e fichas de classe (2190) tem prova propria
 GANCHOS = {**d.GANCHOS, "name 'CHARGEN_CHOOSE_SPELLS'": "uvTick()"}
 AJUDA = r"""
 uvVez = uvVez or 0
@@ -97,13 +101,26 @@ def nua(ficha, classe, kit, niveis):
     return bytes(b)
 
 
+def pct_xp(uvhumano):
+    """a experiencia do humano nesta copia, em %, lida do feitico do 2460 (efeito 104, parametro 2 = 2); sem ele, 100"""
+    if not uvhumano:
+        return 100
+    e = struct.unpack_from("<I", uvhumano, 0x6A)[0]
+    return next((p1 for op, p1, p2 in (struct.unpack_from("<H2xii", uvhumano, i) for i in range(e, len(uvhumano) - 47, 48)) if (op, p2) == (104, 2)), 100)
+
+
+def ganho(xp, p):
+    """o que somar na parada p para o total chegar a xp[p]. A 1a vai inteira, que o bonus pode ainda nao ter entrado: sobra ate 10% dela, longe do nivel seguinte"""
+    return xp[0] if not p else -(-(xp[p] - xp[p - 1]) * 100 // PCT_XP)
+
+
 def fases(casos):
     salva = r.eval_("SaveGame(1)")
     out = [(1000, "uvLog('comeca')")]
     for p, quando in enumerate(PARADAS[:3]):
         for vaga, i in enumerate(casos):
             xp = CASOS[i][4]
-            out.append((400, r.eval_(f'AddXPObject("{v.MARCA}{vaga}",{xp[p] - (xp[p - 1] if p else 0)})')))
+            out.append((400, r.eval_(f'AddXPObject("{v.MARCA}{vaga}",{ganho(xp, p)})')))
         for vaga, i in enumerate(casos):
             out += [(800, f"uvVai({vaga + 1})"), (1000, "uvLog('sobe ' .. tostring(characterScreen:IsLevelUpButtonClickable())) characterScreen:OnLevelUpButtonClick()"),
                     (600, "uvAnda()"), (800, f"uvVai({vaga + 1})"), (400, f"uvMede('{quando}', {i})")]
@@ -166,10 +183,10 @@ def conferir(i, p, med, ficha):
 
 
 def reforcos(ficha):
-    """{recurso do univo_eet: quantos efeitos gravados na ficha}"""
+    """{reforco do 1280 ou do 670: quantos efeitos gravados na ficha}"""
     out = collections.Counter()
     for (_, _, rec), n in d.c.ler_cre(ficha)["efeitos"].items():
-        if rec.startswith("UV"):
+        if rec.startswith(DO_1280):
             out[rec] += n
     return out
 
@@ -185,6 +202,8 @@ def main(argv=None):
     ap.add_argument("--juntas", type=int, default=2, help="partidas ao mesmo tempo; 1 com outras sessoes provando")
     ap.add_argument("--partidas", type=lambda x: [int(n) for n in x.split(",")], default=list(range(len(PARTIDAS))))
     a = ap.parse_args(argv)
+    global PCT_XP
+    PCT_XP = pct_xp(Leitor(a.copia.resolve()).ler("uvhumano", "spl"))
     if not a.so_comparar:
         if not a.copia.resolve().name.startswith("_prova"):
             sys.exit("so roda numa copia chamada _prova-*: mexe no override")

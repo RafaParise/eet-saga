@@ -460,3 +460,17 @@ def test_nao_numera_com_a_aparencia_por_baixo(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(c, "Leitor", lambda _: type("L", (), {"ler": lambda s, *_: tabela.encode()})())
     monkeypatch.setattr(c, "gravar", lambda *_: pytest.fail("gerou com a tabela inchada"))
     assert c.main(["montar", str(tmp_path), str(tmp_path / "x")]) == 1 and "--so-tirar" in capsys.readouterr().out
+
+
+def test_a_loba_da_aparencia_nao_conta_e_o_resto_conta():
+    def item(*ops):
+        cab = bytearray(0x72 + 56)
+        cab[:4] = b"ITM "
+        equipa = len(ops) - 1  # o ultimo efeito e do golpe
+        struct.pack_into("<IHIHH", cab, 0x64, 0x72, 1, 0x72 + 56, 0, equipa)
+        struct.pack_into("<HH", cab, 0x72 + 0x1E, 1, equipa)
+        return bytes(cab) + b"".join(struct.pack("<H18s8s20x", op, b"", rec) for op, rec in ops)
+    com = item((135, b"WEREWODR"), (177, b"uvloba1"), (18, b""), (12, b""))
+    assert c.sem_a_loba(com) == item((135, b"WEREWODR"), (18, b""), (12, b""))
+    assert c.sem_a_loba(item((177, b"OUTRO"), (12, b""))) == item((177, b"OUTRO"), (12, b""))
+    assert c.sem_a_loba(b"SPL " + com[4:]) == b"SPL " + com[4:]

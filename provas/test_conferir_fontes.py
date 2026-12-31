@@ -81,3 +81,33 @@ def test_pagina_em_pdf_vira_texto(monkeypatch, tmp_path):
     visto = []
     monkeypatch.setattr(f.subprocess, "run", lambda c, **k: visto.append((c[0], k["input"])) or type("R", (), {"stdout": b"no longer\nfreeze"}))
     assert f.pagina("https://a.b/r.pdf") == "no longer\nfreeze" == f.pagina("https://a.b/r.pdf") and visto == [("pdftotext", b"%PDF-1.4 x")]
+
+
+def test_varias_citacoes_na_mesma_celula_e_sinais_iguais():
+    """31/12, ARMAS-DE-GIGANTE: a aspa que fechava "8 lb." abria uma citacao falsa com o texto do meio; 10½ e ×3 contavam como diferenca"""
+    md = """| Arma | Peso | Nota | Link |
+|---|---|---|---|
+| Espada | Espada grande 2d6, "8 lb."; clava grande (greatclub) 1d10, "9 lb.", a "boa" | [Certo] | https://a.b/x |
+| Gigante | "about 10½ feet tall"; machado "3d6+13/×3" | [Certo] | idem |
+"""
+    pag = {"https://a.b/x": "Greatsword 8 lb. Greatclub 19 lb. about 10-1/2 feet tall, greataxe (3d6+13/x3)"}
+    assert [(x[0], x[1]) for x in f.conferir(md, pag)] == [(3, "citacao fora da pagina: 9 lb.")]
+    pag = {"https://a.b/x": pag["https://a.b/x"].replace("19 lb", "9 lb")}
+    assert f.conferir(md, pag) == []
+
+
+def test_arquivo_do_github_se_le_cru(monkeypatch, tmp_path):
+    """31/12, DUVIDAS-DO-MOTOR: 30 citacoes do IESDP caiam porque a pagina do GitHub nao traz o texto"""
+    monkeypatch.setattr(f, "GUARDA", tmp_path)
+    vistos = []
+    monkeypatch.setattr(f.urllib.request, "urlopen", lambda pede, timeout: vistos.append(pede.full_url) or io.BytesIO(b"<p>texto</p>"))
+    assert "texto" in f.pagina("https://github.com/A/b/blob/50e3/x/op1.html#L42") and vistos == ["https://raw.githubusercontent.com/A/b/50e3/x/op1.html"]
+    monkeypatch.setattr(f.urllib.request, "urlopen", lambda pede, timeout: io.BytesIO(b"FOR (i = 0; i < n; ++i) // nota\nIF a > b"))
+    assert "nota" in f.pagina("https://github.com/A/b/blob/50e3/x/a.tph#L2")
+
+
+def test_lista_numerada_e_traducao_ao_lado_da_citacao():
+    """31/12: APARENCIA-DE-ITENS vinha em lista e dava "0 de 0"; e a traducao entre aspas contava como citacao falsa"""
+    md = '1. **Gram** (ToB): serpente. "image of a snake"; "never said it". https://a.b/x [Provável]\n2. **Belm**: "mark of Kobe", "não é citação". https://a.b/x\n3. **Z**: "só tradução". https://a.b/x\n'
+    r = f.conferir(md, {"https://a.b/x": "the image of a snake; the mark of Kobe"})
+    assert len(f.linhas(md)) == 3 and [(x[0], x[1]) for x in r] == [(1, "citacao fora da pagina: never said it"), (3, "citacao fora da pagina: só tradução")]
