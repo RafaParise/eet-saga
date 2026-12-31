@@ -51,8 +51,33 @@ def no_nivel(formas, n):
     return next((e for minimo, e in reversed(formas or []) if minimo <= n), formas[0][1] if formas else [])
 
 
-def util(e):
-    return e["op"] not in MARCA or e["op"] == 328 and e["p2"] == EVASAO
+def util(e, lidos=frozenset()):
+    return e["op"] not in MARCA or e["op"] == 328 and (e["p2"] == EVASAO or e["p2"] in lidos)
+
+
+def estados_lidos(l):
+    """os estados que algum feitico pergunta (318, 324 ou 326 com uma linha SPLSTATE da splprot): quem poe um deles faz efeito pela mao desse feitico (o terreno predileto dos patrulheiros)"""
+    linha = {}
+    for i, x in enumerate((l.ler("splprot", "2da") or b"").decode("latin1").splitlines()[3:]):
+        y = x.split()
+        if len(y) > 3 and y[1].lower() in ("0x112", "0x103", "0x104"):
+            linha[i] = y[1].lower(), y[2], y[3]
+
+    def de(n, p1, fundo=0):
+        k = linha.get(n)
+        if not k or fundo > 4:
+            return set()
+        if k[0] == "0x112":
+            return {p1 if k[1] in ("-1", "*") else int(k[1], 0)}
+        return {e for z in k[1:] if z.isdigit() for e in de(int(z), p1, fundo + 1)}  # 0x103 e 0x104 juntam duas linhas
+
+    out = set()
+    for n in l.nomes("spl"):
+        for _, efs in efeitos(l, n) or []:
+            for e in efs:
+                if e["op"] in (318, 324, 326):
+                    out |= de(e["p2"], e["p1"])
+    return out
 
 
 def regra(e):
@@ -65,7 +90,7 @@ def diz(e):
     if op in (101,):
         return f"{n} {e['p2']} ({NOMES.get(e['p2'], 'sem nome aqui')})"
     if op == 328:
-        return "evasão"
+        return "evasão" if e["p2"] == EVASAO else f"estado {e['p2']}, que outro feitiço consulta"
     if op in (120,):
         return f"{n} +{e['p1']}"
     if op in (122, 146, 171, 177, 206, 248, 249, 251, 272):
@@ -132,7 +157,7 @@ def levantar(l):
     """{KIT: {'clab', 'pericias': [..], 'passivas': [(recurso, niveis, [efeitos])], 'olhar': [(recurso, fiscal, detalhe)]}}"""
     mae = {x[1].upper(): MAE.get(int(x[8])) for x in h.linhas(l.ler("kitlist", "2da"))[1:] if len(x) > 8 and x[8].isdigit()}
     ladrao = tabela_por_nome(l.ler("thiefscl", "2da"))
-    textos, out = descricoes(l), {}
+    textos, out, lidos = descricoes(l), {}, estados_lidos(l)
     kits = h.kits(l.ler("kitlist", "2da"))
     todos = {**{v: k for k, v in h.CLASSES.items() if k not in kits.values()}, **kits}  # a clabso01 e so do Discipulo do Dragao: o feiticeiro comum nao tem tabela
     for kit, clab in sorted(todos.items()):
@@ -152,8 +177,8 @@ def levantar(l):
                 continue
             formas = efeitos(l, rec)
             efs = no_nivel(formas, ns[0]) if formas else None
-            uteis = [e for e in efs or [] if util(e)]
-            alto = [e for e in no_nivel(formas, ns[-1]) if util(e)]
+            uteis = [e for e in efs or [] if util(e, lidos)]
+            alto = [e for e in no_nivel(formas, ns[-1]) if util(e, lidos)]
             muda = list(map(regra, alto)) != list(map(regra, uteis))  # a forma do nivel mais alto: o monge vai de +9 a -6 contra projeteis
             x["passivas"].append((rec, ns, uteis, alto if muda else []))
             if efs is None or not uteis:

@@ -37,6 +37,9 @@ class Jogo:
     def ler(self, nome, ext):
         return self.a.get((nome, ext))
 
+    def nomes(self, ext):
+        return sorted(n for n, e in self.a if e == ext)
+
     def txt(self, n):
         return self.texto if n == 7 else ""
 
@@ -61,6 +64,15 @@ def test_vazia_inexistente_e_repetida():
 def test_evasao_e_efeito_e_outro_estado_nao():
     assert olhar("", [["AP_X", "****", "****"]], x=spl((1, [ef(328, 0, 252)]))) == set()
     assert olhar("", [["AP_X", "****", "****"]], x=spl((1, [ef(328, 0, 251)]))) == {("x", "vazia")}
+
+
+def test_estado_que_outro_feitico_consulta_e_efeito():
+    j = Jogo("", clab=[["AP_X", "****", "****"]], x=spl((1, [ef(328, 0, 231)])), aura=spl((1, [ef(324, 231, 0)])))
+    assert p.levantar(j)["K"]["olhar"] == [("x", "vazia", "so aparencia ou marcador: 328")]  # sem a linha na splprot, ninguem pergunta
+    j.a["splprot", "2da"] = b"2DA V1.0\n*\n STAT VALUE RELATION\n0_SPLSTATE=n 0x112 -1 1\n1_SPLSTATE=7 0x112 7 1\n2_OU 0x103 0 1\n"
+    assert p.estados_lidos(j) == {231} and p.levantar(j)["K"]["olhar"] == []
+    j.a["aura", "spl"] = spl((1, [ef(324, 231, 2)]))
+    assert p.estados_lidos(j) == {231, 7}
 
 
 def test_texto_pelo_passo_pelo_total_e_pela_imunidade():
