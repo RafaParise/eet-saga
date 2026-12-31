@@ -2,7 +2,7 @@
 """biografias_no_jogo.py JOGO - P384: as seis fichas prontas recebem a biografia delas nesta instalacao? (so le, ~2 s)
 
 Em cada roteiro de mundo da CAMPAIGN.2DA: para cada ficha (UVBIO) e cada um dos seis lugares, o PRIMEIRO bloco que a atende tem de entregar o texto do characters/NOME.bio dela.
-De 28 a 31/12/2026 os blocos nao estavam no jogo instalado, e nada acusava: a equipe nascia sem biografia. Quem os poe e o componente 2690. Saida 0 = tudo entregue; 1 = o que falta.
+De 28 a 31/12/2026 os blocos nao estavam no jogo instalado, e nada acusava: a equipe nascia sem biografia. Em 31/12 ele ainda comparava o jogo com o .bio do proprio jogo, velho: agora o texto e o sobrenome tem de ser os de docs/biografias. Quem os poe e o componente 2690. Saida 0 = tudo entregue; 1 = o que falta.
 """
 import re
 import struct
@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import equipe_padrao as q  # noqa: E402
+import gerar_biografias as g  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
 FICHAS = "OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER".split()
@@ -36,10 +37,13 @@ def entregas(bcs):
     return out
 
 
-def faltas(jogo):
+def faltas(jogo, aprovadas=None):
     l, pasta = Leitor(jogo), {p.name.lower(): p for p in (jogo / "characters").iterdir()}
     falas = q.ler_tlk(jogo / "lang/pt_BR/dialog.tlk")[1]
     mundos = {m: entregas(l.ler(m, "bcs") or b"") for m in q.mundos(l.ler("campaign", "2da"))}
+    menu = "".join(p.read_text(encoding="utf-8", errors="replace") for p in (jogo / "override").iterdir() if p.name.lower() == "ui.menu")
+    if aprovadas and "function ui2EquipePrimeiro" in menu:
+        yield from (f"{n}: a tela Criar Equipe nao conhece {x!r}, e ele sai do topo da lista" for n, x in q.NOMES.items() if f"'{x}'" not in menu)
     for n in FICHAS:
         c, b = pasta.get(f"{n.lower()}.chr"), pasta.get(f"{n.lower()}.bio")
         if not c or not b:
@@ -49,6 +53,10 @@ def faltas(jogo):
         if not i:
             yield f"{n}: a ficha nao tem a marca UVBIO"
             continue
+        if aprovadas and certo != q.texto_bio(aprovadas[n]).split():
+            yield f"{n}: o characters/{n}.bio nao e o texto que o Rafael leu (docs/biografias)"
+        if aprovadas and n in q.NOMES and q.txt(c.read_bytes()[8:0x28]) != q.NOMES[n]:
+            yield f"{n}: a ficha se chama {q.txt(c.read_bytes()[8:0x28])!r}, e nao {q.NOMES[n]!r}"
         for m, e in mundos.items():
             ruins = [j for j in range(1, 7) if not (0 <= e.get((j, i), -1) < len(falas)) or falas[e[j, i]][1].split() != certo]
             if ruins:
@@ -58,7 +66,7 @@ def faltas(jogo):
 def main(argv):
     if len(argv) != 1:
         raise SystemExit(__doc__)
-    f = list(faltas(Path(argv[0])))
+    f = list(faltas(Path(argv[0]), g.certos()))
     print(*f, f"{len(f)} falta(s)", sep="\n")
     return int(bool(f))
 

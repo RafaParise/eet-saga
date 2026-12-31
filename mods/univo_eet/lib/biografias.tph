@@ -1,6 +1,32 @@
 // biografias.tph - P384, componente 2690 (31/12/2026): cada um dos seis do Rafael recebe a biografia dele ao entrar na equipe.
 // O equipe_padrao.py punha este bloco nos roteiros do mundo por FORA do WeiDU; a primeira montagem que desfez um componente que mexe neles o levou junto (28/12), e as seis nasciam sem texto.
-// O texto vem do characters/NOME.bio do jogo na hora de instalar. Ficha ausente: o bloco dela nunca vale. Rodar duas vezes repete o bloco, que nao acha mais ninguem para entregar. Confere: biografias_no_jogo.py COPIA; em partida: provar_biografia_na_tela.py
+// Ficha ausente: o bloco dela nunca vale. Rodar duas vezes repete o bloco, que nao acha mais ninguem para entregar. Confere: biografias_no_jogo.py COPIA; em partida: provar_biografia_na_tela.py
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_nomes BEGIN ODSHADOW => ~Valkyrja Seamfinder~ OEPRIEST => ~Astrid Ironthew~ OFSORCER => ~Kaira Underbough~ OGBERSER => ~Bodil Hornraven~ END
+// Os textos (P360 a P367, P383) sao os que o Rafael leu: univo_eet/biografias/NOME.bio, que o gerar_biografias.py tira de docs/biografias. Antes valia o .bio que estivesse no jogo, e era o velho.
+ACTION_FOR_EACH uv_ficha IN OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER BEGIN
+  ACTION_IF FILE_EXISTS ~characters/%uv_ficha%.bio~ BEGIN
+    COPY ~univo_eet/biografias/%uv_ficha%.bio~ ~characters/%uv_ficha%.bio~
+  END
+END
+// P362: o sobrenome de lista oficial, na ficha pronta e na lista das cores dos prontos (os dois se acham pelo nome)
+ACTION_PHP_EACH uv_nomes AS uv_ficha => uv_nome BEGIN
+  ACTION_IF FILE_EXISTS ~characters/%uv_ficha%.chr~ BEGIN
+    COPY ~characters/%uv_ficha%.chr~ ~characters/%uv_ficha%.chr~
+      READ_ASCII 8 uv_velho (32) NULL
+      WRITE_ASCIIE 8 ~%uv_nome%~ #32
+    ACTION_IF FILE_EXISTS_IN_GAME ~m_uvpron.lua~ BEGIN
+      COPY_EXISTING ~m_uvpron.lua~ ~override~
+        REPLACE_TEXTUALLY EXACT_MATCH ~["%uv_velho%"]~ ~["%uv_nome%"]~
+      BUT_ONLY
+    END
+    // a tela Criar Equipe poe os seis no topo pelo nome: com o menu de antes de 30/12 as quatro iam para o meio da lista
+    ACTION_IF FILE_EXISTS_IN_GAME ~ui.menu~ BEGIN
+      COPY_EXISTING ~ui.menu~ ~override~
+        REPLACE_TEXTUALLY EXACT_MATCH ~'%uv_velho%'~ ~'%uv_nome%'~
+      BUT_ONLY
+    END
+  END
+END
 OUTER_SET uv_n = 0
 ACTION_FOR_EACH uv_ficha IN OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER BEGIN
   OUTER_SET uv_n = uv_n + 1

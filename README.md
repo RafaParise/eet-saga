@@ -8,15 +8,15 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**46,4% concluído: 143 de 308 pedidos**
+**47,7% concluído: 147 de 308 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 143 | 46,4% |
+| ✅ Concluído | 147 | 47,7% |
 | 🧪 Provado em cópia | 30 | 9,7% |
-| 🔨 Em andamento | 124 | 40,2% |
+| 🔨 Em andamento | 120 | 38,9% |
 | 📋 Na fila | 8 | 2,5% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 31/12 | 143 | 308 | 46,4% |
+| 31/12 | 147 | 308 | 47,7% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
@@ -468,11 +468,11 @@ Ainda sem lugar nas seções acima.
 - P360 🔨 Biografias da equipe do Rafael reescritas como um profissional de literatura e de português, sem perder nenhuma informação ou fato da biografia atual
 - P361 🔨 Fatos das biografias corrigidos pelo oficial de D&D e Forgotten Realms (raça, classe, idade, deuses, lugares, datas)
 - P362 🔨 Nomes, sobrenomes e nomenclaturas das biografias melhorados com nomes que existem ou cabem nos Reinos Esquecidos, onde o de hoje puder melhorar
-- P363 🔨 Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele)
+- P363 ✅ Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele)
 - P364 🔨 Biografias: todo mundo que compõe as histórias tem nome (pais, mestres, amigos, inimigos), com referências e sub-raças do mundo
-- P365 🔨 Biografias: um motivo que faça sentido para os seis se encontrarem nos Fossos Negros (a ligação da Astrid com Baeloth ele aprovou: fica)
-- P366 🔨 Biografias: quem captura cada um dos seis é o Baeloth em pessoa; o djinni só onde o lugar é muito difícil de acessar, como a Fortaleza da Vela; as seis revistas e coerentes com a história e o contexto
-- P367 🔨 Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele
+- P365 ✅ Biografias: um motivo que faça sentido para os seis se encontrarem nos Fossos Negros (a ligação da Astrid com Baeloth ele aprovou: fica)
+- P366 ✅ Biografias: quem captura cada um dos seis é o Baeloth em pessoa; o djinni só onde o lugar é muito difícil de acessar, como a Fortaleza da Vela; as seis revistas e coerentes com a história e o contexto
+- P367 ✅ Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele
 - P368 ✅ Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto
 - P369 🧪 Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário
 - P370 🔨 Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha)
@@ -545,7 +545,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 388 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 223 componentes, um a um |
 
-Em números: 872 programas em Python e 3607 testes automáticos.
+Em números: 874 programas em Python e 3612 testes automáticos.
 
 ## Como o trabalho é conferido
 

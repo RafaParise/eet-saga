@@ -4,6 +4,12 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Teste do 2690: os nomes do menu saem das fichas, na grafia que estiver
+- 2690: a tela Criar Equipe também aprende os sobrenomes novos; sem isso as quatro saiam do topo da lista
+- Bloco 216: cada pedido aberto ligado as provas dele; clone e bateria das regras no fim da leva
+- Gitattributes entra no git: o .bio guarda o fim de linha
+- Biografias com o fim de linha intacto no git
+- 2690: as biografias que o Rafael leu e os sobrenomes novos entram pelo componente; o conferidor comparava o jogo com ele mesmo
 - Bateria das regras novas: 103 provas em partida que nenhuma bateria chamava; teste reprova prova orfa
 - Fala de 31/12 triada
 - O instalador para quando um mod de fora cai ao tirar os nossos

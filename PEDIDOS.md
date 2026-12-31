@@ -4,16 +4,16 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 
 | Situação | Quantidade |
 |---|---|
-| Concluído | 143 |
+| Concluído | 147 |
 | Provado em cópia | 30 |
-| Em andamento | 124 |
+| Em andamento | 120 |
 | Na fila | 8 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
 | **Total** | **388** |
 
-## ✅ Concluído (143)
+## ✅ Concluído (147)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -158,6 +158,10 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P300 | Toda arma de arremesso (martelo, faca, machado, lança, que hoje só tem a comum, e dardo) tem variantes, como +2 de fogo ou de gelo, para servir até o fim da saga contra todo tipo de inimigo, sem obrigar a trocar de arma | Tabela tipo x jogo x variante (encantamento e elemento) aprovada por ele, com a fonte de cada uma nos livros de AD&D ou nos jogos; na versão final: programa em 0 para inimigo da saga que algum tipo de arremesso não consiga ferir com o que se compra naquele ponto (encantamento exigido, resistência e imunidade), sem variante forte demais para o jogo; nome, descrição, ícone e projétil próprios; partida com cada tipo contra inimigo imune à arma comum |
 | P326 | Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada | Ele recebe a recomendação com o motivo e o que se perde; a cópia só sai com o sim dele |
 | P358 | Liberar espaço no disco do PC, começando pelas cópias de prova velhas da EET | Df do /var/home com 40 GB livres ou mais, sem apagar cópia de que prova ou teste depende, nem jogo comprado sem o sim dele |
+| P363 | Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele) | Cada biografia tem pelo menos uma ligação com lugar, povo, fé ou evento dos Reinos, com fonte, sem contradizer a história original dos jogos nem a das outras cinco |
+| P365 | Biografias: um motivo que faça sentido para os seis se encontrarem nos Fossos Negros (a ligação da Astrid com Baeloth ele aprovou: fica) | O motivo aparece nas 6 biografias sem se contradizer, apoiado no que o jogo diz dos Fossos, de Baeloth e do gênio Najim |
+| P366 | Biografias: quem captura cada um dos seis é o Baeloth em pessoa; o djinni só onde o lugar é muito difícil de acessar, como a Fortaleza da Vela; as seis revistas e coerentes com a história e o contexto | Nas 5 biografias fora da Fortaleza da Vela é Baeloth quem captura e Najim não aparece; na do Rafael é Najim, por ordem dele, com o motivo; cada captura diz por que Baeloth quis aquela pessoa; conferido por ferramentas/biografias.py |
+| P367 | Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele | Cada uma das 6 tem uma cena de contato com o deus patrono, com a manifestação que a fonte descreve, e o motivo dos atributos altos; lista do que não fazia sentido e como ficou, em docs/BIOGRAFIAS.md; ferramentas/biografias.py em 0 |
 | P368 | Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto | Tabela com cada característica da ficha, do retrato e do texto e o trecho da biografia que a desenvolve, para os 6; ele leu e aprovou |
 | P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
 
@@ -196,7 +200,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P372 | Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um | Para cada um dos 6: lista do que o retrato mostra (roupa, cabelo, pele, enfeites, olhos) e foto do corpo em jogo e do inventário com cada item da lista, ou o limite do motor escrito e dito a ele |
 | P384 | Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale | Causa provada no motor ou no save; na versão final, os seis com a biografia certa depois de criar, salvar, carregar, mudar de área, dispensar e chamar de volta, e de cada passagem entre jogos, conferido por programa que lê a biografia de cada um no save; vale também para equipe criada na tela e para personagem importado |
 
-## 🔨 Em andamento (124)
+## 🔨 Em andamento (120)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -307,11 +311,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P360 | Biografias da equipe do Rafael reescritas como um profissional de literatura e de português, sem perder nenhuma informação ou fato da biografia atual | Na versão final, as 6 biografias novas aparecem na ficha de cada um; lista de fatos da antiga, um a um, com o trecho da nova onde está (100%); revisão de português sem erro; cabe no campo de biografia do jogo |
 | P361 | Fatos das biografias corrigidos pelo oficial de D&D e Forgotten Realms (raça, classe, idade, deuses, lugares, datas) | Docs com cada afirmação de mundo das 6 biografias, a fonte (livro, manual ou jogo e página/endereço) e o que mudou; nenhuma sem fonte; bate com a ficha do personagem |
 | P362 | Nomes, sobrenomes e nomenclaturas das biografias melhorados com nomes que existem ou cabem nos Reinos Esquecidos, onde o de hoje puder melhorar | Docs com cada nome: o de hoje, o proposto, a regra de nome da raça/região com fonte e o motivo de ficar ou mudar; o nome trocado é o mesmo na ficha, na biografia, nas cenas e nos arquivos da equipe |
-| P363 | Biografias com referências do mundo que se encaixem na história de cada um e enredo ajustado onde melhora (liberdade total dada por ele) | Cada biografia tem pelo menos uma ligação com lugar, povo, fé ou evento dos Reinos, com fonte, sem contradizer a história original dos jogos nem a das outras cinco |
 | P364 | Biografias: todo mundo que compõe as histórias tem nome (pais, mestres, amigos, inimigos), com referências e sub-raças do mundo | Lista de cada pessoa citada nas 6 biografias com nome, povo ou sub-raça e a fonte do nome; nenhuma pessoa sem nome, salvo a que o mistério da história exige, com o motivo |
-| P365 | Biografias: um motivo que faça sentido para os seis se encontrarem nos Fossos Negros (a ligação da Astrid com Baeloth ele aprovou: fica) | O motivo aparece nas 6 biografias sem se contradizer, apoiado no que o jogo diz dos Fossos, de Baeloth e do gênio Najim |
-| P366 | Biografias: quem captura cada um dos seis é o Baeloth em pessoa; o djinni só onde o lugar é muito difícil de acessar, como a Fortaleza da Vela; as seis revistas e coerentes com a história e o contexto | Nas 5 biografias fora da Fortaleza da Vela é Baeloth quem captura e Najim não aparece; na do Rafael é Najim, por ordem dele, com o motivo; cada captura diz por que Baeloth quis aquela pessoa; conferido por ferramentas/biografias.py |
-| P367 | Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele | Cada uma das 6 tem uma cena de contato com o deus patrono, com a manifestação que a fonte descreve, e o motivo dos atributos altos; lista do que não fazia sentido e como ficou, em docs/BIOGRAFIAS.md; ferramentas/biografias.py em 0 |
 | P370 | Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha) | Cada um dos 6 com o seu poder ligado a um trecho da biografia, com fonte e conta (lei do equilíbrio, P341), provado em jogo; nenhum outro personagem o recebe |
 | P376 | Golens no passo do livro, em todos os jogos | Na versão final: programa lista 100% das fichas de golem de todos os jogos com o corpo e o passo; cada tipo anda no número do Monstrous Manual convertido pela escala do jogo (homem 12 no livro = 9 no jogo: carne 6, barro 5,25, pedra e ferro 4,5), 0 fora sem motivo escrito; o de barro guarda a aceleração do livro; passo visto em partida |
 | P377 | A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo) | Na versão final: programa lista 100% das criaturas que existem em mais de um jogo com o corpo de cada ficha; 0 criatura com corpos diferentes sem motivo escrito (enredo ou criatura de fato diferente); golem de carne sem o corpo do de barro nem o do ogrillon; fotos em partida para o Rafael ver |
