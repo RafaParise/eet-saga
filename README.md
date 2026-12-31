@@ -8,16 +8,16 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**47,7% concluído: 141 de 295 pedidos**
+**47,4% concluído: 141 de 297 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 141 | 47,7% |
-| 🧪 Provado em cópia | 27 | 9,1% |
-| 🔨 Em andamento | 113 | 38,3% |
-| 📋 Na fila | 9 | 3,0% |
+| ✅ Concluído | 141 | 47,4% |
+| 🧪 Provado em cópia | 27 | 9,0% |
+| 🔨 Em andamento | 114 | 38,3% |
+| 📋 Na fila | 10 | 3,3% |
 | 💬 Aguarda decisão | 5 | 1,6% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 30/12 | 141 | 295 | 47,7% |
+| 30/12 | 141 | 297 | 47,4% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
 | 27/12 | 121 | 215 | 56,2% |
@@ -481,6 +481,8 @@ Ainda sem lugar nas seções acima.
 - P373 📋 Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate
 - P374 📋 Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão
 - P375 📋 As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela
+- P376 🔨 Golens no passo do livro, em todos os jogos (fala de 30/12/2026, 22h37, dita na sessão do univo-core: 'golens no passo do livro por favor, em todos os jogos deve ter a mesma aparência pode ser a aparência do baldurs gate como base quando for reformular todos os modelos e animações')
+- P377 📋 A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo)
 - Componente aparencia:4: Retratos das racas novas
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
@@ -521,10 +523,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 375 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 377 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 215 componentes, um a um |
 
-Em números: 838 programas em Python e 3456 testes automáticos.
+Em números: 842 programas em Python e 3464 testes automáticos.
 
 ## Como o trabalho é conferido
 

@@ -4,9 +4,26 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Música: o instalador conserta as voltas e os finais depois de cada passo
+- Junta trab-tel-musica: finais e voltas das musicas do Icewind Dale abrem no Linux
+- Junta trab-tel-elementos: Proteção contra os Elementos vale so a maior com as Barreiras (2290)
+- Junta racas-junta: provas das racas novas consertadas (terreno do patrulheiro, inimigo racial depois das perícias, nível pela metade da experiência, criadas sem nome de recruta)
+- P318: a prova da subida deixa o nome None nas criadas; rebatizadas, o jogo as tomava por recrutas e dobrava o poder do nível 1
+- P318: com vaga na equipe, a Imoen da masmorra entra; a prova da passagem aceita so nesse caso
+- P318: a subida calcula o nível da pixie pela metade do XP da ficha; a passagem aceita a metade da furtividade fora da mata
+- Música: a prova das voltas vira sonda (dois trechos que não existem dizem se o jogo voltou, seguiu reto ou parou); sem ela, 11 das 12 não davam prova de nada
+- P318: a prova da subida compara os poderes com o nível da ficha, não com o 1
+- Música: a prova espera o jogo desengasgar antes da 1a música (o bp4 tocou 1 giro em vez de 11) e não da por certa a que tocou de menos no depois
 - P341: Anão Defensor pelo Pathfinder: postura com 2 de armadura em todo nível, resistência física 3% no 12, 9% no 14 e 15% no 17 (antes 4 e 5% a cada 5 níveis); a prova em partida sobe o anão ao 17
+- P318: a prova da criacao cobra o -1 de armadura do Grande, como a provar_racas_novas
+- P318: na criacao do patrulheiro o inimigo racial vem depois das perícias; o roteiro clicava antes e parava no alinhamento
+- Música: a prova da tempo ao final e um passo por música (o final abre 1 a 2 s depois de pedir a do dia); 18 testes
+- P336: Proteção contra os Elementos vale so a maior com a Barreira e as outras (2290), texto da poção z0potn72; conferidor em 0, partida na fila
 - Prova final conta os cinco conferidores da leva 18 (itens-inflados, algoz, itens-iwd2-texto, grafia, bandos-equilibrados)
 - P341: Armadura de Placa Sarevok no 2610, 30% para 10% de resistência a magia (item de autor de mod, sem fonte; SRD 3.5)
+- P336: Proteção contra os Elementos dura 1 turno por nível, até 20 (2290 parte 15); falta a regra de valer so a maior
+- Música: provar_musica.py (antes e depois na mesma copia) e musica_voltas.py, separado e desligado
+- Música: a etiqueta do @TAG em minuscula quando so o arquivo em minuscula existe (musica_etiquetas.py, 8 testes)
 - P341: os seis momentos medidos; seis obrigatorios, com a classe guerreiro na frente
 - Leva 18: 2590, 2620, 2630 novo e grafia, provados na copia; descanso julgado como era antes do 2620; trava da grafia no instalador
 - Descanso x 2620

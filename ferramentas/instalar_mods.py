@@ -45,6 +45,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from refazer_eet import TEXTO, normalizar_texto  # noqa: E402
 import consertar_shaders
+import musica_etiquetas
+import musica_voltas
 import traduzir_mods
 from telemetria_weidu import TelemetriaWeidu
 
@@ -644,6 +646,10 @@ def aplicar(base, downloads, reg, ate, executar=rodar, teste=testar, idioma="en_
             raise SystemExit(f"{nome}: {ruins} falas com acento quebrado no dialog.tlk (o iconv falhou?); --desfazer --passo {nome}")
         if mudou := musica_minuscula(eet):
             print(f"   {mudou} nome(s) em music/ postos em minuscula")
+        if voltas := musica_voltas.musica_voltas(eet):  # antes das etiquetas: a d4 so acha os finais com o cabecalho certo
+            print(f"   {len(voltas)} musica(s) de batalha voltam a repetir")
+        if mudou := musica_etiquetas.musica_etiquetas(eet)[0]:
+            print(f"   {mudou} final(is) de musica voltam a abrir")
         if (eet / "override").is_dir():
             consertar_shaders.main([str(eet), "--aplicar"])  # LightingPack: sem isto o jogo abre todo preto no Mesa
         tcod = teste(eet, base / f"teste-mods-{nome}-{h}.log")

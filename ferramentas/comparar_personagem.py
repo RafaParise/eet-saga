@@ -7,6 +7,7 @@ Uso: python3 ferramentas/comparar_personagem.py PASTA_DE_SAVES [--nome TRECHO]
 import argparse
 import collections
 import os
+import re
 import struct
 import sys
 from pathlib import Path
@@ -77,6 +78,14 @@ def diferencas(a, b):
         if mais or menos:
             out.append(f"{k}: +{dict(mais)} -{dict(menos)}")
     return out
+
+
+PERDA_DO_TERRENO = re.compile(r"UV(RN|FE|ST|BM)\d\dB")  # poderes_do_livro.terreno(): fora da mata o patrulheiro se esconde pela metade; o efeito entra e sai com o lugar
+
+
+def sem_terreno(x):
+    """a ficha sem a metade da furtividade que o patrulheiro perde fora da mata: comparar uma rua com uma masmorra acusava mudanca que e regra (P334, 30/12)"""
+    return {**x, "efeitos": collections.Counter({k: n for k, n in x["efeitos"].items() if not (k[0] in (59, 275) and k[1] in (50, -10, -7) and PERDA_DO_TERRENO.fullmatch(k[2]))})}
 
 
 PODER_DE_KIT = ("UVK", "UVG")  # poderes e magias de dominio dos kits do IWD2 (componentes 970 e 980)

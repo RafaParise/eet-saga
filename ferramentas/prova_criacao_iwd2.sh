@@ -43,10 +43,10 @@ case $M in
     P="$NOVO $(passo 1) $(w 148 "$([ "$S" = f ] && echo 324 || echo 128)") $(f genero) $PRONTO $PRONTO $(passo 2) $LR $(f raca) $PRONTO $(passo 3) $(l "$C") $(f classe) $PRONTO"
     [[ $K = *u* ]] && P+=" $(f kit) $PRONTO"
     P+=" $(passo 4) $(l 1) $PRONTO $(passo 5) $(w 248 108) $(f atributos) $PRONTO $(passo 6)"
-    [[ $K = *p* ]] && P+=" $(l 3) $(f inimigo) $PRONTO"  # o patrulheiro escolhe antes o inimigo racial
     P+=" $(n 2 248 108) $(n 2 248 144) $(n 2 248 181) $(n 2 248 218)"
     [[ $K = *l* ]] && P+=" $(n 10 248 340) $(n 10 248 377)"
     P+=" $(f pericias) $PRONTO"
+    [[ $K = *p* ]] && P+=" $(l 3) $(f inimigo) $PRONTO"  # o inimigo racial vem DEPOIS das pericias (passo 25 -> 10; visto nas fotos de 30/12, 22h22)
     [[ $K = *[mx]* ]] && P+=" $(w 148 453) $(f aprender) $PRONTO"
     [[ $K = *m* ]] && P+=" $(n 5 41 118) $(f memo_mago) $PRONTO"
     [[ $K = *c* ]] && P+=" $(n 6 41 118) $(f memo_clerigo) $PRONTO"

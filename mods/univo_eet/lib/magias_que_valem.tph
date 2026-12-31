@@ -1,29 +1,97 @@
 // magias_que_valem.tph - P336, componente 2290: docs/MAGIAS-PROPOSTA-P336-P337.md. Rodar duas vezes da no mesmo.
-// Fogo e frio, comuns e magicos, contra as seis magias que so protegem deles. Regra: SRD 5.2.1, p. 17, "No Stacking": contra cada dano vale a maior, senao passa de 100 e CURA.
+// Fogo e frio, comuns e magicos, contra as magias que so protegem deles, e o raio entre as duas que tambem o cobrem. Regra: SRD 5.2.1, p. 17, "No Stacking": contra cada dano vale a maior, senao passa de 100 e CURA.
 //   Barreira Elemental 75 e a Menor 20: no Icewind Dale 2 valem contra todo fogo e frio; aqui faltavam os MAGICOS (efeitos 84 e 85).
 //   A do mago e a do sacerdote sao a mesma magia: vale a ultima. A Menor continua somando com Resistir (20 + 50 = 70) e com a Barreira Elemental (95).
 //   Protecao contra Fogo ou Frio: 100 no comum; no magico, 80 a do sacerdote e 50 a do mago, que perde dos 75 da Barreira.
+//   Protecao contra os Elementos (75, com o raio) e a Barreira Elemental valem o mesmo: fica a que ja estava, parte por parte, e nenhuma derruba a outra (EET, 30/12/2026). Com as outras ela segue a Barreira.
 // O motor nao tem "a maior": ele soma. Por isso cada parte que pode perder vira um subfeitico (146 no nivel da forma da mae; o 326 usa o nivel de QUEM USA, e de pergaminho o prazo saia outro: medido em 29/12/2026), que a mais forte tira (321) e barra enquanto dura (206).
 // Copias da mesma magia (segredo magico do bardo, "lancado anteriormente") tem o 321 da original e entram junto.
 OUTER_SET uv_ineficaz = RESOLVE_STR_REF(~Feitiço Ineficaz~)
-ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_familia BEGIN sppr749 => e spwi731 => e sppr210 => r sppr223 => m spwi232 => m sppr306 => s spwi319 => f spwi320 => g END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_familia BEGIN sppr749 => e spwi731 => e sppr210 => r sppr223 => m spwi232 => m sppr306 => s spwi319 => f spwi320 => g spwi702 => x END
 // subfeitico, de quem nasce => os efeitos que leva
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_parte BEGIN
-  uvref30, sppr749 => ~30~ uvref84, sppr749 => ~84~ uvref28, sppr749 => ~28~ uvref85, sppr749 => ~85~
+  uvref30, sppr749 => ~30~ uvref84, sppr749 => ~84~ uvref28, sppr749 => ~28~ uvref85, sppr749 => ~85~ uvref29, sppr749 => ~29~
   uvrrfo, sppr210 => ~30 84~ uvrrfr, sppr210 => ~28 85~ uvrmfo, sppr223 => ~30 84~ uvrmfr, sppr223 => ~28 85~
   uvrpfo, spwi319 => ~84~ uvrpfr, spwi320 => ~85~
+  uvrxf30, spwi702 => ~30~ uvrxf84, spwi702 => ~84~ uvrxf28, spwi702 => ~28~ uvrxf85, spwi702 => ~85~ uvrxf29, spwi702 => ~29~
 END
+// o mesmo vale entre a Barreira e a dos Elementos, e desta contra Resistir: cada parte barra so a que lhe corresponde.
 // a trava contra a parte magica da Protecao do mago mora na parte magica da Barreira: sem ela (tirada pela do sacerdote), barrar deixaria o fogo magico em zero
-ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_parte_barra BEGIN uvref84 => uvrpfo uvref85 => uvrpfr END
-// familia => o que ela lanca, o que ela tira (alem das irmas) e o que ela barra; "R" = a Resistir ao Fogo/Frio e as copias dela
-ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_lanca BEGIN e => ~uvref30 uvref84 uvref28 uvref85~ r => ~uvrrfo uvrrfr~ m => ~uvrmfo uvrmfr~ s => ~~ f => ~uvrpfo~ g => ~uvrpfr~ END
-ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tira BEGIN
-  e => ~uvref30 uvref84 uvref28 uvref85 uvrrfo uvrrfr uvrpfo uvrpfr~ r => ~uvrrfo uvrrfr~ m => ~uvrmfo uvrmfr~
-  s => ~uvrpfo uvref30 uvref84 uvrrfo uvrmfo~ f => ~uvrpfo uvref30 uvrrfo uvrmfo~ g => ~uvrpfr uvref28 uvrrfr uvrmfr~
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_parte_barra BEGIN
+  uvref30 => ~uvrxf30~ uvref84 => ~uvrpfo uvrxf84~ uvref28 => ~uvrxf28~ uvref85 => ~uvrpfr uvrxf85~ uvref29 => ~uvrxf29~
+  uvrxf30 => ~uvref30~ uvrxf84 => ~uvrpfo uvref84 uvrrfo~ uvrxf28 => ~uvref28~ uvrxf85 => ~uvrpfr uvref85 uvrrfr~ uvrxf29 => ~uvref29~
 END
-ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_barra BEGIN e => ~~ r => ~~ m => ~~ s => ~uvref30 uvref84 uvrrfo uvrmfo~ f => ~uvref30 uvrrfo uvrmfo~ g => ~uvref28 uvrrfr uvrmfr~ END
+// familia => o que ela lanca, o que ela tira (alem das irmas) e o que ela barra; "R" = a Resistir ao Fogo/Frio e as copias dela
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_lanca BEGIN e => ~uvref30 uvref84 uvref28 uvref85 uvref29~ x => ~uvrxf30 uvrxf84 uvrxf28 uvrxf85 uvrxf29~ r => ~uvrrfo uvrrfr~ m => ~uvrmfo uvrmfr~ s => ~~ f => ~uvrpfo~ g => ~uvrpfr~ END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_tira BEGIN
+  e => ~uvref30 uvref84 uvref28 uvref85 uvref29 uvrrfo uvrrfr uvrpfo uvrpfr~ x => ~uvrxf30 uvrxf84 uvrxf28 uvrxf85 uvrxf29 uvrrfo uvrrfr uvrpfo uvrpfr~ r => ~uvrrfo uvrrfr~ m => ~uvrmfo uvrmfr~
+  s => ~uvrpfo uvref30 uvref84 uvrxf30 uvrxf84 uvrrfo uvrmfo~ f => ~uvrpfo uvref30 uvrxf30 uvrrfo uvrmfo~ g => ~uvrpfr uvref28 uvrxf28 uvrrfr uvrmfr~
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_barra BEGIN e => ~~ r => ~~ m => ~~ x => ~~ s => ~uvref30 uvref84 uvrxf30 uvrxf84 uvrrfo uvrmfo~ f => ~uvref30 uvrxf30 uvrrfo uvrmfo~ g => ~uvref28 uvrxf28 uvrrfr uvrmfr~ END
 
-// 1. quem e da familia: as oito e as copias. uv_membro(magia) = familia; uv_original(magia) = a que o 321 dela cita
+// 15 (corre antes da 1: as partes dela nascem com este prazo). Protecao contra os Elementos dura 1 turno por nivel, ate 20. Perdia em tudo para a Barreira Elemental, do mesmo circulo e do mesmo prazo, que ainda protege do acido (P336, parte 12 da proposta; sim da EET em 30/12/2026).
+//   Fonte: SRD 3.5, Protection from Energy e Resist Energy, 10 min./level = 1 turno por nivel. La cada uma cobre um tipo de energia: levar o prazo para a que cobre tres e conversao nossa. As quatro irmas de um elemento ja duram isso.
+//   So o prazo muda. Quem lanca pela dwsw702 (inimigos), pergaminho e pocao seguem a magia. A 1a forma vale para quem tem menos de 14 niveis, como ja era.
+ACTION_FOR_EACH uv_mag IN spwi702 dwsw702 BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_mag%.spl~ BEGIN
+    COPY_EXISTING ~%uv_mag%.spl~ ~override~
+      SET uv_feita15 = INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvrxf~) >= 0  // as resistencias ja moram nos subfeiticos
+      READ_LONG 0x64 uv_h
+      READ_SHORT 0x68 uv_n
+      READ_LONG 0x6a uv_f
+      FOR (uv_i = 0; uv_i < uv_n; ++uv_i) BEGIN
+        READ_SHORT (uv_h + 40 * uv_i + 0x10) uv_nivel
+        READ_SHORT (uv_h + 40 * uv_i + 0x1e) uv_q
+        READ_SHORT (uv_h + 40 * uv_i + 0x20) uv_p
+        SET uv_nivel = uv_nivel < 14 ? 14 : uv_nivel
+        SET uv_k = 0
+        FOR (uv_e = 0; uv_e < uv_q; ++uv_e) BEGIN
+          SET uv_o = uv_f + 48 * (uv_p + uv_e)
+          READ_BYTE (uv_o + 0x0c) uv_t
+          READ_LONG (uv_o + 0x0e) uv_d
+          PATCH_IF (uv_t = 0 || uv_t = 4) && (uv_d = 6 * uv_nivel || uv_d = 60 * uv_nivel) BEGIN
+            WRITE_LONG (uv_o + 0x0e) (60 * uv_nivel)
+            SET uv_k += 1
+          END
+        END
+        PATCH_IF uv_k < (uv_feita15 ? 3 : 8) BEGIN PATCH_FAIL ~2290: a duracao da %uv_mag% mudou (forma %uv_i%)~ END
+      END
+    BUT_ONLY
+  END
+END
+COPY_EXISTING ~spwi702.spl~ ~override~
+  READ_SLONG 0x50 uv_ref15
+BUT_ONLY
+ACTION_GET_STRREF uv_ref15 uv_texto
+ACTION_IF ~%uv_texto%~ STRING_CONTAINS_REGEXP ~Duração: 1 turno/nível~ BEGIN
+  OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+    PATCH_FOR_EACH uv_frase IN ~Duração: 1 rodada/nível~ ~(1 rodada por nível do lançador)~ BEGIN
+      COUNT_REGEXP_INSTANCES ~%uv_frase%~ uv_t
+      PATCH_IF uv_t != 1 BEGIN PATCH_FAIL ~2290: o texto da spwi702 mudou: %uv_frase%~ END
+    END
+    REPLACE_TEXTUALLY ~Duração: 1 rodada/nível~ ~Duração: 1 turno/nível (máximo de 20 turnos)~
+    REPLACE_TEXTUALLY ~(1 rodada por nível do lançador)~ ~(1 turno por nível do lançador, até 20 turnos)~
+  END
+  STRING_SET_EVALUATE uv_ref15 ~%uv_novo%~
+END
+// a pocao lanca a spwi702 no nivel 15, e o texto dela falava da Barreira Elemental Menor (EET, 30/12/2026)
+ACTION_IF FILE_EXISTS_IN_GAME ~z0potn72.itm~ BEGIN
+  COPY_EXISTING ~z0potn72.itm~ ~override~
+    READ_SLONG 0x54 uv_ref15
+    PATCH_IF INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~spwi702~) < 0 BEGIN PATCH_FAIL ~2290: a z0potn72 nao lanca mais a spwi702~ END
+  BUT_ONLY
+  ACTION_GET_STRREF uv_ref15 uv_texto
+  ACTION_IF ~%uv_texto%~ STRING_CONTAINS_REGEXP ~do feitiço "Proteção contra os Elementos"~ BEGIN
+    OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+      COUNT_REGEXP_INSTANCES ~do feitiço "Barreira Elemental Menor"\.~ uv_t
+      PATCH_IF uv_t != 1 BEGIN PATCH_FAIL ~2290: o texto da z0potn72 mudou~ END
+      REPLACE_TEXTUALLY ~do feitiço "Barreira Elemental Menor"\.~ ~do feitiço "Proteção contra os Elementos": 75% de resistência a fogo, frio e eletricidade, comuns ou mágicos, por 15 turnos.~
+    END
+    STRING_SET_EVALUATE uv_ref15 ~%uv_novo%~
+  END
+END
+
+// 1. quem e da familia: as nove e as copias. uv_membro(magia) = familia; uv_original(magia) = a que o 321 dela cita
 ACTION_CLEAR_ARRAY uv_membro
 ACTION_CLEAR_ARRAY uv_original
 ACTION_PHP_EACH uv_familia AS uv_mag => uv_fam BEGIN
@@ -63,7 +131,7 @@ BUT_ONLY
 ACTION_CLEAR_ARRAY uv_feita
 ACTION_PHP_EACH uv_membro AS uv_mag => uv_fam BEGIN
   COPY_EXISTING ~%uv_mag%.spl~ ~override~
-    SET $uv_feita(~%uv_mag%~) = INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvr[emrp]f~) >= 0 || INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvref[0-9]~) >= 0
+    SET $uv_feita(~%uv_mag%~) = INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvr[emrpx]f~) >= 0 || INDEX_BUFFER(CASE_INSENSITIVE EVALUATE_REGEXP ~uvref[0-9]~) >= 0
     PATCH_IF NOT $uv_feita(~%uv_mag%~) && (~%uv_fam%~ STRING_EQUAL ~e~ || ~%uv_fam%~ STRING_EQUAL ~m~) BEGIN
       LPF DELETE_EFFECT INT_VAR match_opcode = 84 END
       LPF DELETE_EFFECT INT_VAR match_opcode = 85 END
@@ -95,7 +163,11 @@ ACTION_PHP_EACH uv_parte AS uv_p => uv_ops BEGIN
       PATCH_PHP_EACH uv_sai AS uv_op => uv_1 BEGIN LPF DELETE_EFFECT INT_VAR match_opcode = uv_op END END
       PHP_EACH uv_parte_barra AS uv_quem => uv_fraca BEGIN
         PATCH_IF ~%uv_quem%~ STRING_EQUAL ~%uv_p_0%~ BEGIN
-          LPF CLONE_EFFECT INT_VAR match_opcode = "%uv_ops%" opcode = 206 parameter1 = 0 parameter2 = 0 STR_VAR resource = EVAL ~%uv_fraca%~ END
+          PATCH_FOR_EACH uv_r IN uvref30 uvref84 uvref28 uvref85 uvref29 uvrxf30 uvrxf84 uvrxf28 uvrxf85 uvrxf29 uvrrfo uvrrfr uvrpfo uvrpfr BEGIN
+            PATCH_IF ~ %uv_fraca% ~ STRING_CONTAINS_REGEXP ~ %uv_r% ~ = 0 BEGIN
+              LPF CLONE_EFFECT INT_VAR match_opcode = "%uv_ops%" opcode = 206 parameter1 = 0 parameter2 = 0 STR_VAR resource = EVAL ~%uv_r%~ END
+            END
+          END
         END
       END
   END
@@ -118,7 +190,7 @@ ACTION_PHP_EACH uv_membro AS uv_mag => uv_fam BEGIN
     END
     OUTER_SET uv_ref_op = ~%uv_fam%~ STRING_EQUAL ~g~ ? 28 : 30  // quem da o prazo
     COPY_EXISTING ~%uv_mag%.spl~ ~override~
-      PATCH_FOR_EACH uv_r IN uvref30 uvref84 uvref28 uvref85 uvrrfo uvrrfr uvrmfo uvrmfr uvrpfo uvrpfr BEGIN
+      PATCH_FOR_EACH uv_r IN uvref30 uvref84 uvref28 uvref85 uvref29 uvrxf30 uvrxf84 uvrxf28 uvrxf85 uvrxf29 uvrrfo uvrrfr uvrmfo uvrmfr uvrpfo uvrpfr BEGIN
         PATCH_IF ~ %uv_lista_lanca% ~ STRING_CONTAINS_REGEXP ~ %uv_r% ~ = 0 BEGIN
           LPF CLONE_EFFECT INT_VAR match_opcode = uv_ref_op opcode = 326 parameter1 = 0 parameter2 = 0 timing = 1 duration = 0 STR_VAR resource = EVAL ~%uv_r%~ END
         END
@@ -140,8 +212,8 @@ ACTION_PHP_EACH uv_membro AS uv_mag => uv_fam BEGIN
         END
       END
       // o que foi para o subfeitico sai da mae
-      PATCH_IF ~%uv_fam%~ STRING_MATCHES_REGEXP ~[erm]~ = 0 BEGIN
-        PATCH_FOR_EACH uv_op IN 30 84 28 85 BEGIN LPF DELETE_EFFECT INT_VAR match_opcode = uv_op END END
+      PATCH_IF ~%uv_fam%~ STRING_MATCHES_REGEXP ~[ermx]~ = 0 BEGIN
+        PATCH_FOR_EACH uv_op IN 30 84 28 85 29 BEGIN LPF DELETE_EFFECT INT_VAR match_opcode = uv_op END END
       END
       PATCH_IF ~%uv_fam%~ STRING_EQUAL ~f~ BEGIN LPF DELETE_EFFECT INT_VAR match_opcode = 84 END END
       PATCH_IF ~%uv_fam%~ STRING_EQUAL ~g~ BEGIN LPF DELETE_EFFECT INT_VAR match_opcode = 85 END END
@@ -153,7 +225,7 @@ ACTION_PHP_EACH uv_membro AS uv_mag => uv_fam BEGIN
         SET uv_nivel = SHORT_AT (uv_h + 0x10) > 1 ? SHORT_AT (uv_h + 0x10) : 1
         FOR (uv_k = uv_oe + 48 * SHORT_AT (uv_h + 0x20); uv_k < uv_oe + 48 * (SHORT_AT (uv_h + 0x20) + SHORT_AT (uv_h + 0x1e)); uv_k += 48) BEGIN
           READ_ASCII (uv_k + 0x14) uv_res (8) NULL
-          PATCH_IF SHORT_AT uv_k = 326 && ~%uv_res%~ STRING_MATCHES_REGEXP ~^uvr[ermp]f.+$~ = 0 BEGIN
+          PATCH_IF SHORT_AT uv_k = 326 && ~%uv_res%~ STRING_MATCHES_REGEXP ~^uvr[ermpx]f.+$~ = 0 BEGIN
             WRITE_SHORT uv_k 146
             WRITE_LONG (uv_k + 0x04) uv_nivel
             WRITE_LONG (uv_k + 0x08) 2
@@ -166,13 +238,15 @@ END
 
 // 5. o texto diz o que a magia faz
 OUTER_SPRINT uv_maior ~contra cada dano vale só a maior das duas, e a parte encerrada não volta quando a outra acaba.~
+OUTER_SPRINT uv_igual ~que protege igual, vale a que já estava ativa: a parte barrada da nova não começa quando a antiga acaba.~
 ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_diz BEGIN
-  e => ~ Também não acumula com Proteção contra Fogo ou contra Frio: %uv_maior%~
+  e => ~ Também não acumula com Proteção contra os Elementos, contra Fogo ou contra Frio: %uv_maior% Com Proteção contra os Elementos, %uv_igual%~
+  x => ~ Não acumula consigo mesma, com Resistir ao Fogo/Frio, com a Barreira Elemental nem com Proteção contra Fogo ou contra Frio: %uv_maior% Com a Barreira Elemental, %uv_igual%~
   m => ~ Não acumula com Proteção contra Fogo ou contra Frio: %uv_maior%~
-  r => ~ Não acumula com a Barreira Elemental nem com Proteção contra Fogo ou contra Frio: %uv_maior%~
-  s => ~ Não acumula com Resistir ao Fogo/Frio nem com as Barreiras Elementais: %uv_maior% Entre a do mago e a do sacerdote, vale a última lançada.~
-  f => ~ Não acumula com Resistir ao Fogo/Frio nem com as Barreiras Elementais: %uv_maior% Entre a do mago e a do sacerdote, vale a última lançada.~
-  g => ~ Não acumula com Resistir ao Fogo/Frio nem com as Barreiras Elementais: %uv_maior%~
+  r => ~ Não acumula com a Barreira Elemental, com Proteção contra os Elementos nem com Proteção contra Fogo ou contra Frio: %uv_maior%~
+  s => ~ Não acumula com Resistir ao Fogo/Frio, com Proteção contra os Elementos nem com as Barreiras Elementais: %uv_maior% Entre a do mago e a do sacerdote, vale a última lançada.~
+  f => ~ Não acumula com Resistir ao Fogo/Frio, com Proteção contra os Elementos nem com as Barreiras Elementais: %uv_maior% Entre a do mago e a do sacerdote, vale a última lançada.~
+  g => ~ Não acumula com Resistir ao Fogo/Frio, com Proteção contra os Elementos nem com as Barreiras Elementais: %uv_maior%~
 END
 ACTION_PHP_EACH uv_membro AS uv_mag => uv_fam BEGIN
   COPY_EXISTING ~%uv_mag%.spl~ ~override~

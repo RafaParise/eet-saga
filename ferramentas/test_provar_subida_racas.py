@@ -24,9 +24,26 @@ def test_pixie_recebe_o_dobro_para_chegar_ao_mesmo_nivel():
 
 def test_juiz(monkeypatch):
     monkeypatch.setattr(s.cria, "conferir", lambda caso, b: [])
-    c, lim = "pixie:ladrao:f", s.g.limiar(X, "THIEF", 5) + 1
+    c, lim = "homem-lagarto:ladrao:f", s.g.limiar(X, "THIEF", 5) + 1
     n = s.g.nivel_de(X, "THIEF", lim)
     assert s.conferir(X, c, 0, 0, ficha(lim, n)) == []
-    assert "XP ganho" in s.conferir(X, c, 0, 0, ficha(2 * lim, s.g.nivel_de(X, "THIEF", 2 * lim)))[0]  # nao pagou o dobro
+    pix = "pixie:ladrao:f"  # a ficha guarda o dobro e o nivel sai da metade (30/12, em partida)
+    assert s.conferir(X, pix, 0, 0, ficha(2 * lim, n)) == []
+    assert "nivel" in s.conferir(X, pix, 0, 0, ficha(2 * lim, s.g.nivel_de(X, "THIEF", 2 * lim)))[0]  # nao pagou o dobro
+    assert "XP ganho" in s.conferir(X, pix, 0, 0, ficha(lim, n))[0]
     assert "nivel 1" in s.conferir(X, c, 0, 0, ficha(lim, 1))[0]  # o botao nao subiu
     assert "THAC0" in s.conferir(X, c, 0, 0, ficha(lim, n, 20))[0]
+
+
+def test_quem_o_jogador_criou_continua_com_o_nome_none():
+    """o roteiro dos recrutas (classes_do_livro.ROTEIRO) pula quem se chama None: rebatizada, a pessoa ganha de novo os poderes que ja tinha"""
+    eu = struct.pack("<HHII", 0, 0, 0, 0) + bytes(340)
+    base = bytearray(0x40) + eu
+    struct.pack_into("<II", base, 0x20, 0x40, 1)
+    f = bytearray(ficha(0, 1))
+    f[0x280:0x284] = b"None"
+    equipe = [(bytes(0xC0) + n.ljust(32, b"\0") + bytes(128), bytes(f)) for n in (b"pixie", b"minotauro")]
+    gente = s.na_equipe(s.v.montar(bytes(base), equipe, marca=False))
+    assert sorted(gente) == [0, 1] and all(g[0x280:0x285] == b"None\0" for g in gente.values())
+    fala = " ".join(t for _, t in s.fases(X, ["homem-lagarto:ladrao:f", "homem-lagarto:ladrao:m"]))
+    assert "AddXPObject(Player2," in fala and "AddXPObject(Player3," in fala and s.v.MARCA not in fala

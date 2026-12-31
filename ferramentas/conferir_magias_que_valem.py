@@ -11,7 +11,9 @@ Invocar Aliado da Natureza VII, VIII e IX (SRD 3.5, 1 / 1d3 / 1d4+1 da mesma esp
 Incinerador, Toque Macabro, Lamina de Fogo, Jato de Espinhos, Causar Ferimentos Medios e as duas Muralhas de Fogo (PHB 172, 208, 260 e 286 e os compendios): simula o que sobra em cada alvo (da equipe, inimigo, morto-vivo, vulneravel ao fogo), do nivel 1 ao 40; quem nao e inimigo leva o de antes.
 Furia Virtuosa dos Fieis (Spells and Magic 175): +2 de dano no proprio sacerdote, se for da equipe, pelo prazo da magia; o texto diz isso.
 Clarividencia (PHB 190): lancada pela equipe, 1 rodada por nivel (40 niveis) vendo ao vivo um lugar ja explorado (239 tipo 0), e o mapa so 1 s depois; e Maldicao, Nuvem de Pestilencia, Devorador de Almas e Esfera Vitriolica dizem um raio so;
-A familia vem do jogo: as oito magias e as copias delas (o 321 da copia cita a original).
+Protecao contra os Elementos (SRD 3.5, 10 min./level): 1 turno por nivel, de 14 a 20; 75% nos cinco danos, na magia e na copia dos inimigos; o texto e o da pocao (nivel 15) dizem o prazo;
+  com a Barreira Elemental nao soma, nas duas ordens: a que ja corria fica inteira, e a nova so entra onde a outra nao esta.
+A familia vem do jogo: as nove magias e as copias delas (o 321 da copia cita a original).
 Uso: python3 ferramentas/conferir_magias_que_valem.py JOGO     ~20 s; saida 1 = falta alguma coisa
 """
 import itertools
@@ -23,12 +25,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lojas_itens import Leitor  # noqa: E402
 
-KINDS = (30, 84, 28, 85)  # fogo, fogo magico, frio, frio magico
-VALE = {"sppr210": (50, 50, 50, 50), "sppr223": (20,) * 4, "spwi232": (20,) * 4, "sppr749": (75,) * 4, "spwi731": (75,) * 4,
-        "sppr306": (100, 80, 0, 0), "spwi319": (100, 50, 0, 0), "spwi320": (0, 0, 100, 50)}
+KINDS = (30, 84, 28, 85, 29)  # fogo, fogo magico, frio, frio magico, eletricidade
+VALE = {"sppr210": (50, 50, 50, 50, 0), "sppr223": (20,) * 4 + (0,), "spwi232": (20,) * 4 + (0,), "sppr749": (75,) * 5, "spwi731": (75,) * 5, "spwi702": (75,) * 5,
+        "sppr306": (100, 80, 0, 0, 0), "spwi319": (100, 50, 0, 0, 0), "spwi320": (0, 0, 100, 50, 0)}
 BARREIRAS = {"sppr223": 20, "spwi232": 20, "sppr749": 75, "spwi731": 75}
 GEMEA = {"sppr223": "spwi232", "spwi232": "sppr223", "sppr749": "spwi731", "spwi731": "sppr749"}
-FORTE, MENOR, FOGO, RESISTIR = ("sppr749", "spwi731"), ("sppr223", "spwi232"), ("sppr306", "spwi319"), "sppr210"
+FORTE, MENOR, FOGO, RESISTIR, ELEMENTOS = ("sppr749", "spwi731"), ("sppr223", "spwi232"), ("sppr306", "spwi319"), "sppr210", "spwi702"
 FRASE, MAIOR, NAO_SOMA = "frio, comuns ou mágicos. Não acumula consigo mesma", "contra cada dano vale só a maior", "nem com Resistir ao Fogo/Frio"
 
 
@@ -93,11 +95,11 @@ def prazos(d):
 
 
 def familia(l):
-    """{magia: original} das oito e das copias: a que da fogo ou frio e tira uma das oito"""
+    """{magia: original} das nove e das copias: a que da fogo ou frio e tira uma das nove"""
     out = {n: n for n in VALE}
     for n in l.nomes("spl"):
         d = l.ler(n, "spl")
-        if n in VALE or len(d) < 0x9A or not any(x in d.lower() for x in (b"sppr210", b"sppr223", b"spwi232", b"sppr749", b"spwi731", b"sppr306", b"spwi319", b"spwi320")):
+        if n in VALE or len(d) < 0x9A or not any(x.encode() in d.lower() for x in VALE):
             continue
         es = niveis(d)[0] if niveis(d) else []
         cita = [res(e) for e in es if op(e) == 321 and res(e) in VALE]
@@ -151,6 +153,10 @@ def numeros(ler, base):
                 if errado != [meu]:
                     ruins.append(f"{m}, nivel {n}: prazos {errado}, e nao {meu}")
         for a, b in itertools.product(base, repeat=2):
+            if {base[a], base[b]} in ({ELEMENTOS, f} for f in FORTE):  # valem o mesmo: a nova nao derruba a que ainda corre
+                so = lancar({}, a, aberta[n][a])
+                if tirou := sorted(r for k, r in so.keys() - lancar(so, b, aberta[n][b]).keys()):
+                    ruins.append(f"{a} + {b}, nivel {n}: a nova derruba {tirou}, que ainda corria")
             if (tem := simular(aberta[n], (a, b))) != (q := quer(base, a, b)):
                 ruins.append(f"{a} + {b}, nivel {n}: {tuple(tem.values())}, e nao {tuple(q.values())}")
     topo = aberta[niv[-1]]
@@ -606,13 +612,46 @@ def aura(l):
     return ruins
 
 
+TEXTO_POCAO = 'feitiço "Proteção contra os Elementos": 75% de resistência a fogo, frio e eletricidade, comuns ou mágicos, por 15 turnos.'
+IGUAL = "que protege igual, vale a que já estava ativa: a parte barrada da nova não começa quando a antiga acaba."
+
+
+def elementos(l):
+    """[falta] da Protecao contra os Elementos: prazo de 1 turno por nivel (14 a 20) em tudo que dura; os 75% e a regra com as outras quem ve e numeros()"""
+    ruins = []
+    for n in ("spwi702", "dwsw702"):
+        b = l.ler(n, "spl")
+        if not b:
+            ruins += [f"{n}: nao existe"] if n == "spwi702" else []
+            continue
+        if [k for k, _ in cab(b)] != [1, *range(15, 21)]:
+            ruins.append(f"{n}: as formas por nivel mudaram")
+        for k, es in cab(b):
+            quer = 60 * max(k, 14)
+            duram = [e for e in es if e[12] in (0, 4) and op(e) != 215]
+            if {142, 233, 328} - {op(e) for e in duram}:
+                ruins.append(f"{n} nivel {k}: falta o icone, a imagem ou o estado")
+            if ruim := sorted({(op(e), struct.unpack_from("<I", e, 14)[0]) for e in duram if struct.unpack_from("<I", e, 14)[0] != quer}):
+                ruins.append(f"{n} nivel {k}: devia durar {quer} s: {ruim}")
+        texto = l.txt(struct.unpack_from("<i", b, 0x50)[0])
+        if texto.count("Duração: 1 turno/nível (máximo de 20 turnos)") != 1 or "(1 turno por nível do lançador, até 20 turnos)" not in texto or "rodada" in texto:
+            ruins.append(f"{n}: o texto nao diz a duracao nova")
+    if b := l.ler("z0potn72", "itm"):
+        f = struct.unpack_from("<I", b, 0x6A)[0]
+        if [vale(b[z:z + 48]) for z in range(f, len(b) - 47, 48) if op(b[z:]) == 146 and res(b[z:z + 48]) == "spwi702"] != [15]:
+            ruins.append("z0potn72: nao lanca a spwi702 no nivel 15")
+        if l.txt(struct.unpack_from("<i", b, 0x54)[0]).count(TEXTO_POCAO) != 1:
+            ruins.append("z0potn72: o texto nao diz a magia, os 75% e os 15 turnos")
+    return ruins
+
+
 def faltas(jogo):
     l, cache = Leitor(jogo), {}
     ler = lambda n: cache.setdefault(n, l.ler(n, "spl"))  # noqa: E731
     if fora := [n for n in VALE if not ler(n)]:
         return [f"{n}: nao existe" for n in fora]
     base = familia(l)
-    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l) + invocados(l) + aliados(l) + do_livro(l) + de_longe(l) + furia(l) + aura(l)
+    ruins = numeros(ler, base) + armadura(l) + detectar(l) + mal(l) + invocados(l) + aliados(l) + do_livro(l) + de_longe(l) + furia(l) + aura(l) + elementos(l)
     for m, o in base.items():
         r = struct.unpack_from("<i", ler(m), 0x50)[0]
         texto = l.txt(r) if r > 0 else None
@@ -622,6 +661,10 @@ def faltas(jogo):
             ruins.append(f"{m}: o texto nao diz que vale contra fogo e frio magicos")
         if (NAO_SOMA in texto) != (o in FORTE):
             ruins.append(f"{m}: o texto erra sobre somar com Resistir ao Fogo/Frio")
+        if (IGUAL in texto) != (o in (*FORTE, ELEMENTOS)):
+            ruins.append(f"{m}: o texto erra sobre a Barreira Elemental e a Protecao contra os Elementos juntas")
+        if o not in (*MENOR, ELEMENTOS) and "Proteção contra os Elementos" not in texto:
+            ruins.append(f"{m}: o texto nao cita a Protecao contra os Elementos")
         if texto.count(MAIOR) != 1:
             ruins.append(f"{m}: o texto diz {texto.count(MAIOR)} vez(es) que vale so a maior")
     if len(l.nomes("spl")) > 1000 and (outras := set(so_fogo_e_frio(l)) - set(base)):  # so o jogo inteiro tem as listas
@@ -645,7 +688,7 @@ def so_fogo_e_frio(l, magias=None):
                     efs += da_forma(l.ler(res(e), "spl"), vale(e))
                 elif op(e) not in g.ENFEITE["saga"]:
                     efs.append(e)
-        if efs and {op(e) for e in efs} <= set(KINDS) and min(v := [vale(e) for e in efs]) > 0:
+        if efs and {op(e) for e in efs} <= set(KINDS[:4]) and min(v := [vale(e) for e in efs]) > 0:
             out[n] = max(v)
     return out
 

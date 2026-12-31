@@ -7,7 +7,9 @@ Resistir lancada depois que uma Barreira de 6 segundos ("curta") acaba tem de va
 "real": o protagonista, no nivel 12, lanca a Barreira pela acao de conjurar; os subfeiticos tem de vencer junto com a mae.
 Controles: sem magia nenhuma (perde 100); a Barreira de antes do conserto ("velha"), que deixa o fogo magico passar inteiro e com a Resistir faz o fogo curar.
 "medida" = so mostra o numero, sem julgar: a Barreira com o anel e a pocao mais fortes, que o componente nao trata.
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_barreiras.py COPIA DESTINO [--so-comparar]     ~2 min; COPIA ja com o 2290
+"elem", a segunda partida: a Protecao contra os Elementos sozinha e com cada uma, nas duas ordens, nos cinco danos (com o raio): a que ja corria fica inteira, e a parte barrada da nova nao comeca quando a antiga acaba (EET, 30/12/2026).
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_barreiras.py COPIA DESTINO [--so bar|elem] [--arquivos PASTA] [--so-comparar]     ~2 min cada partida; COPIA ja com o 2290
+  --arquivos PASTA: COPIA sem o 2290 novo: as magias e os subfeiticos vem da PASTA, e entram so durante a prova
 Saida 0 = tudo como a regra; 1 = algo diferente; 2 = falta prova.
 """
 import argparse
@@ -21,7 +23,7 @@ import conferir_magias_que_valem as c  # noqa: E402
 import provar_resistencias as q  # noqa: E402
 from lojas_itens import Leitor  # noqa: E402
 
-E, NIVEL, RESISTIR, REAL = q.E, 20, c.RESISTIR, 12
+E, NIVEL, RESISTIR, REAL, X = q.E, 20, c.RESISTIR, 12, c.ELEMENTOS
 TIPOS = {"fogo": 30, "frio": 28, "fogo magico": 84, "frio magico": 85, "acido": 27, "eletricidade": 29}
 VELHA = {"uvbvel1": (20, (30, 28)), "uvbvel2": (75, (27, 28, 29, 30))}  # como eram: sem o magico e sem trava
 CURTA = {"uvbcur1": "sppr749", "uvbcur2": "spwi731"}  # a forma do nivel 1: 6 segundos
@@ -34,6 +36,7 @@ SO_FOGO_E_FRIO = (("spwi232",), *((x,) for x in (*FOGO, FRIO)), *duas((RESISTIR,
                   *((p, x) for p in (*FOGO, FRIO) for x in (B, M, RESISTIR))), (RESISTIR, M, "spwi319"), ("spwi319", B, M), (B, "spwi319", FRIO), ("sppr306", B, "spwi319"),
                   (RESISTIR, "uvbvel2"), *((x, "", RESISTIR) for x in CURTA), *((RESISTIR, x, "") for x in CURTA), ("spwi319", "uvbcur1", ""),
                   *duas(*((x, B) for x in BARDO)), ("uvba05dg", "spwi319"))  # "" = espera a curta acabar
+ELEM = ((X,), *duas(*((X, m) for m in (*c.FORTE, RESISTIR, *c.MENOR, *FOGO, FRIO))), (X, B, "sppr306"), (B, X, "spwi319"), (RESISTIR, X, M), ("uvbcur1", X, ""), (X, "uvbcur1", ""), ("uvbcur2", X, ""))
 MEDIDAS = (("uvbpoc", B), (B, "uvbpoc"), (ANEL, B), (ANEL, "spwi319"))
 
 
@@ -75,9 +78,10 @@ def no_fim(magias, juntas):
 
 
 def espera(tipo, juntas, magias):
-    """a resistencia pela regra; acido e eletricidade so a Barreira Elemental da, e elas trocam"""
-    if TIPOS[tipo] in (27, 29):
-        return 75 if {*juntas} & {*c.FORTE, "uvbvel2"} else 0
+    """a resistencia pela regra; acido so a Barreira Elemental da, e elas trocam"""
+    if TIPOS[tipo] == 27:
+        fica = {*juntas} - ({*CURTA} if "" in juntas else set())
+        return 75 if fica & {*c.FORTE, "uvbvel2"} else 0
     return min(q.TETO, sum(v.get(TIPOS[tipo], 0) for v in no_fim(magias, juntas).values()))
 
 
@@ -87,6 +91,16 @@ def da_pocao(d):
     n, i = struct.unpack_from("<HH", d, o + 0x1E)
     es = [d[f + 48 * e:f + 48 * e + 48] for e in range(i, i + n)]
     return [(c.op(e), *struct.unpack_from("<ii", e, 4), e[12], struct.unpack_from("<I", e, 14)[0], 0) for e in es if c.op(e) in (28, 30, 84, 85)]
+
+
+class Avulsos(Leitor):
+    """o jogo com os arquivos de uma pasta por cima"""
+    def __init__(self, copia, pasta=None):
+        super().__init__(copia)
+        self.pasta = {x.name.lower(): x.read_bytes() for x in pasta.iterdir()} if pasta else {}
+
+    def ler(self, n, ext):
+        return self.pasta.get(f"{n}.{ext}".lower()) or super().ler(n, ext)
 
 
 def montar(l, molde):
@@ -100,13 +114,13 @@ def montar(l, molde):
     real = bytearray(outro_nome(ler(B), "z"))  # com todos os niveis, como o jogador lanca
     struct.pack_into("<H", real, 0x1C, 4)
     arq |= {"uvbreal.spl": bytes(real)} | {f"uvz{r[3:]}.spl": ler(r) for r in partes}
-    gente = []
+    gente = {"bar": [], "elem": []}
     for i, tipo in enumerate(TIPOS):
         arq[f"uvbdan{i}.spl"] = q.magia([(12, q.GOLPE, q.DANO[tipo][1] << 16, 1, 0, 0)])
-        for j in JUNTAS + (SO_FOGO_E_FRIO + MEDIDAS if TIPOS[tipo] in c.KINDS else ()):
-            nome = f"uvb{len(gente):03}"
+        for caso, j in [("bar", j) for j in JUNTAS + (SO_FOGO_E_FRIO + MEDIDAS if TIPOS[tipo] in c.KINDS[:4] else ())] + [("elem", j) for j in ((), *ELEM)]:
+            nome = f"uv{caso[0]}{len(gente[caso]):03}"
             arq[nome + ".cre"] = q.bicho(molde, nome, item=(ANEL, 4) if ANEL in j else None)
-            gente.append((nome, tipo, j, f"uvbdan{i}", None if j in MEDIDAS else espera(tipo, j, magias), {r for _, r in no_fim(magias, j)}))
+            gente[caso].append((nome, tipo, j, f"uvbdan{i}", None if j in MEDIDAS else espera(tipo, j, magias), {r for _, r in no_fim(magias, j)}))
     arq["uvbreal.cre"] = q.bicho(molde, "uvbreal")
     return arq, gente
 
@@ -158,7 +172,7 @@ def julgar_real(antes, agora):
     if "uvbreal" not in fim:
         return None, f"conjurada: a mae nao entrou {fim}"
     falta = fim["uvbreal"] / 15 - agora
-    return len(fim) == 5 and len(set(fim.values())) == 1 and 6 * REAL - 30 < falta <= 6 * REAL, f"conjurada no nivel {REAL} ({6 * REAL} s): faltavam {falta:.0f} s no save; mae e subfeiticos vencem em {fim}"
+    return len(fim) == 6 and len(set(fim.values())) == 1 and 6 * REAL - 30 < falta <= 6 * REAL, f"conjurada no nivel {REAL} ({6 * REAL} s): faltavam {falta:.0f} s no save; mae e subfeiticos vencem em {fim}"
 
 
 def nivel_doze(gam):
@@ -173,30 +187,35 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
+    ap.add_argument("--so", choices=("bar", "elem"))
+    ap.add_argument("--arquivos", type=Path)
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia = a.copia.resolve()
     if not a.copia.name.startswith("_prova") or a.copia.name == "_prova-congelada":
         ap.error("so em copia _prova-*, nunca na congelada")
-    l = Leitor(a.copia)
-    if fs := c.faltas(a.copia):
+    l = Avulsos(a.copia, a.arquivos)
+    if fs := c.numeros(lambda n: l.ler(n, "spl"), {m: m for m in c.VALE}) if a.arquivos else c.faltas(a.copia):
         print(f"a copia nao tem o 2290: {fs[0]}")
         return 2
     arq, gente = montar(l, q.mm.alvo(q.mm.gm.Leitor(a.copia), "a"))
+    casos = [a.so] if a.so else list(gente)
     if not a.so_comparar:
         base, over = a.destino / "base", a.copia / "override"
         shutil.rmtree(base, ignore_errors=True)
         shutil.copytree(q.p.BASE, base)
         gam = q.v.gam_de(base)
         gam.write_bytes(nivel_doze(q.mm.forte(gam.read_bytes())))
-        for y in q.p.rodar(a.copia, a.destino, {"bar": fases(gente)}, {"bar": "log:UVREF.protegidos foto:antes log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"}, base=base, juntos=1, postos={over / n: b for n, b in arq.items()})["bar"]:
-            if y.startswith(("ERRO", "nao")):
-                print(y)
-    ss = q.dos_saves(a.destino / "bar")
-    if len(ss) != 2:
-        print(f"SEM PROVA: {len(ss)} saves de 2")
-        return 2
-    fim = [julgar(g, *ss) for g in gente] + [julgar_real(ss[0], min(struct.unpack_from("<I", q.v.gam_de(s).read_bytes(), 8)[0] for s in (a.destino / "bar").glob("s0/000000001-*")))]
+        passos = "log:UVREF.protegidos foto:antes log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
+        for ys in q.p.rodar(a.copia, a.destino, {k: fases(gente[k]) for k in casos}, dict.fromkeys(casos, passos), base=base, juntos=1, postos={over / n: b for n, b in arq.items()}).values():
+            print(*(y for y in ys if y.startswith(("ERRO", "nao"))), sep="\n", end="")
+    fim = []
+    for k in casos:
+        ss = q.dos_saves(a.destino / k)
+        if len(ss) != 2:
+            fim.append((None, f"{k}: {len(ss)} saves de 2"))
+            continue
+        fim += [julgar(g, *ss) for g in gente[k]] + [julgar_real(ss[0], min(struct.unpack_from("<I", q.v.gam_de(s).read_bytes(), 8)[0] for s in (a.destino / k).glob("s0/000000001-*")))]
     for ok, texto in fim:
         print(f"{'SEM PROVA' if ok is None else 'medida' if ok == 'medida' else 'certo' if ok else 'ERRADO':9} {texto}")
     print(f"{sum(ok is True for ok, _ in fim)} certas, {sum(ok is False for ok, _ in fim)} erradas, {sum(ok is None for ok, _ in fim)} sem prova")

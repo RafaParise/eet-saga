@@ -6,12 +6,12 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 141 |
 | Provado em cópia | 27 |
-| Em andamento | 113 |
-| Na fila | 9 |
+| Em andamento | 114 |
+| Na fila | 10 |
 | Aguarda decisão | 5 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
-| **Total** | **375** |
+| **Total** | **377** |
 
 ## ✅ Concluído (141)
 
@@ -191,7 +191,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P328 | Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras | Na versão final: Mover-se em Silêncio alto e baixo, com o mesmo Esconder-se, dão resultados diferentes e medidos em partida (o que cada um faz, pelo livro com página ou link); vale para toda classe que tem a perícia (ladrão, patrulheiro, monge e kits); texto da perícia igual ao efeito |
 | P329 | Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais | Na versão final: docs com toda classe e kit que acha armadilha (tirados do jogo por programa), como cada um acha e o que consegue fazer com ela, pelo livro com página ou link; diferença medida em partida com a mesma armadilha para ladrão, xamã e monge; texto igual ao efeito; sem quebrar o P275 (quem acha também tenta desarmar) |
 
-## 🔨 Em andamento (113)
+## 🔨 Em andamento (114)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -308,8 +308,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P366 | Biografias: quem captura cada um dos seis é o Baeloth em pessoa; o djinni só onde o lugar é muito difícil de acessar, como a Fortaleza da Vela; as seis revistas e coerentes com a história e o contexto | Nas 5 biografias fora da Fortaleza da Vela é Baeloth quem captura e Najim não aparece; na do Rafael é Najim, por ordem dele, com o motivo; cada captura diz por que Baeloth quis aquela pessoa; conferido por ferramentas/biografias.py |
 | P367 | Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele | Cada uma das 6 tem uma cena de contato com o deus patrono, com a manifestação que a fonte descreve, e o motivo dos atributos altos; lista do que não fazia sentido e como ficou, em docs/BIOGRAFIAS.md; ferramentas/biografias.py em 0 |
 | P370 | Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha) | Cada um dos 6 com o seu poder ligado a um trecho da biografia, com fonte e conta (lei do equilíbrio, P341), provado em jogo; nenhum outro personagem o recebe |
+| P376 | Golens no passo do livro, em todos os jogos | Na versão final: programa lista 100% das fichas de golem de todos os jogos com o corpo e o passo; cada tipo anda no número do Monstrous Manual convertido pela escala do jogo (homem 12 no livro = 9 no jogo: carne 6, barro 5,25, pedra e ferro 4,5), 0 fora sem motivo escrito; o de barro guarda a aceleração do livro; passo visto em partida |
 
-## 📋 Na fila (9)
+## 📋 Na fila (10)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -322,6 +323,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P373 | Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate | Foto de cada tela com os 6: rosto inteiro, centrado e nítido em cada tamanho, sem corte nem distorção; programa confere medida e arquivo dos três tamanhos |
 | P374 | Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão | Na versão final: docs com cada raça nova jogável, cada característica com fonte (livro e página, ou Baldur's Gate 3/5ª edição com a conta da conversão) e a história dela nos Reinos; programa em 0 para característica sem fonte; equipe_de_racas.py em 0 (nenhuma obrigatória nem morta); efeito de cada uma medido em jogo, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
+| P377 | A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo) | Na versão final: programa lista 100% das criaturas que existem em mais de um jogo com o corpo de cada ficha; 0 criatura com corpos diferentes sem motivo escrito (enredo ou criatura de fato diferente); golem de carne sem o corpo do de barro nem o do ogrillon; fotos em partida para o Rafael ver |
 
 ## 💬 Aguarda decisão (5)
 

@@ -58,8 +58,8 @@ def conferir(caso, b):
     exige("sexo", b[0x275], 1 if sexo == "m" else 2)
     fora = [f"{n} {a}" for n, a, lo, hi in zip(("FOR", "DES", "CON", "INT", "SAB", "CAR"), x["atributos"], r["min"], r["max"], strict=True) if not lo <= a <= hi]
     exige("atributos fora da faixa", fora, [])
-    exige("CA natural", [e[1:3] for e in x["efeitos"] if e[0] == 0], [(r["ca"], 16)] if r["ca"] < 10 else [])
-    exige("poderes", sorted(cl.sem_os_da_classe(x["prontas"], 1)), gr.natos(raca))
+    exige("CA natural", [e[1:3] for e in x["efeitos"] if e[0] == 0], ([(r["ca"], 16)] if r["ca"] < 10 else []) + ([(-1, 0)] if gr.grande(r) else []))  # o Grande paga -1 de armadura, como na provar_racas_novas.py
+    exige("poderes", sorted(cl.sem_os_da_classe(x["prontas"], b[0x234])), gr.natos(raca))
     if gr.CLASSES[classe] in gr.COM_LADRAO:
         tem = {e[0] for e in x["efeitos"]}
         exige("ajuste de ladrao sem efeito", [n for n, op, a in zip(gr.NOME_LADRAO, gr.LADRAO, r["ladrao"], strict=False) if a and op not in tem], [])

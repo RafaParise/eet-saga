@@ -120,12 +120,13 @@ def comparar(lidas):
             ruim.append(f"{nome}: a equipe esta em {d['area']}, esperava {area}")
         if nome == "bg1":
             continue
-        if list(d["fichas"]) != list(a["fichas"]):
+        novos = [q for q in d["fichas"] if q not in a["fichas"]]
+        if [q for q in d["fichas"] if q not in novos] != list(a["fichas"]) or novos not in ([], ["Imoen2"] if nome in ("masmorra", "saida") and len(a["fichas"]) < 6 else []):  # com vaga, a Imoen da masmorra entra na equipe, como na historia (30/12)
             ruim.append(f"{nome}: equipe {list(a['fichas'])} -> {list(d['fichas'])}")
         for q, x in a["fichas"].items():
             y = d["fichas"].get(q)
             if y:
-                ruim += [f"{nome} {q}: {t}" for t in c.diferencas(x, y) + [f"{k} {x[k]} -> {y[k]}" for k in ("xp", "feitos") if x[k] != y[k]]]
+                ruim += [f"{nome} {q}: {t}" for t in c.diferencas(c.sem_terreno(x), c.sem_terreno(y)) + [f"{k} {x[k]} -> {y[k]}" for k in ("xp", "feitos") if x[k] != y[k]]]
         falta = collections.Counter() if nome == "pegou" else perdidos(lidas["pegou"] if nome == "saida" else a, d, {"BD0103"} if nome == "palacio" else {"AR0700"} if nome == "saida" else set())
         if nome != "masmorra":  # la a historia deixa a equipe sem nada; a conta e na saida
             ruim += [f"{nome}: sumiu {dict(falta)}"] if falta else []

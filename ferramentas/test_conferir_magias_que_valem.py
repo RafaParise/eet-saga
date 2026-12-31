@@ -12,7 +12,7 @@ from lojas_itens import Leitor
 
 COPIA = Path(os.environ.get("EET_COPIA") or Path.home() / "Jogos/_prova-virtude")  # so le; sem o 2290
 LIB = Path(__file__).resolve().parent.parent / "mods/univo_eet/lib/magias_que_valem.tph"
-COPIAS = ("uvba05bn", "uvba05a4", "uvba05dg", "dwsp306", "dwsw319", "dwsw320")
+COPIAS = ("uvba05bn", "uvba05a4", "uvba05dg", "dwsp306", "dwsw319", "dwsw320", "dwsw702")
 FICA = ("spwi304", "uvpm04fi", "uvmg05z", "uvba05az")  # nada com isso, ou so citam as oito
 TOQUE = ("spwi102", "dwsw102")  # a Armadura e a copia
 VER = ("spwi203", "uvw203", "uvil03")  # a Detectar Invisibilidade, a do segredo magico e o poder nato
@@ -29,8 +29,9 @@ LIVRO_NOVO = {f"uv{x}.spl" for x in ("inci2", "toqv", "toqg", "toqf", "lamg", "l
 LONGE = (c.LONGE, *c.RAIO_TEXTO)  # a Clarividencia, e as quatro em que so o texto muda
 FURIA = ("sppr518", "sppr518a")  # a Furia Virtuosa dos Fieis
 AURA = ("spwi208", "sppr209", "uvba05a6", "sppr505")  # leem o alinhamento (parte 14)
+ELEMENTOS = ("spwi702", "dwsw702")  # a Protecao contra os Elementos e a dos inimigos (parte 15)
 AURA_FICA = ("spwi609", "spin633")
-PARTES = {"uvref30", "uvref84", "uvref28", "uvref85", "uvrrfo", "uvrrfr", "uvrmfo", "uvrmfr", "uvrpfo", "uvrpfr"}
+PARTES = {"uvref30", "uvref84", "uvref28", "uvref85", "uvrrfo", "uvrrfr", "uvrmfo", "uvrmfr", "uvrpfo", "uvrpfr", "uvref29", *(f"uvrxf{x}" for x in c.KINDS)}
 
 
 def instalar(t, k):
@@ -64,9 +65,9 @@ def jogo(tmp_path_factory):
     (t / "lang/en_US").symlink_to("pt_BR")
     if l.ler("uvref30", "spl"):
         pytest.skip("a copia ja tem o 2290")
-    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL, *INVOCA, *c.ALIADOS, *LIVRO, *LONGE, *FURIA, *AURA, *AURA_FICA):
+    for n in (*c.VALE, *COPIAS, *FICA, *TOQUE, *VER, *MAL, *SO_TEXTO, *OUTRO_MAL, *INVOCA, *c.ALIADOS, *LIVRO, *LONGE, *FURIA, *AURA, *AURA_FICA, *ELEMENTOS):
         (t / f"override/{n}.spl").write_bytes(l.ler(n, "spl"))
-    for n in ("scrl67", "z0ring78"):
+    for n in ("scrl67", "z0ring78", "z0potn72"):
         (t / f"override/{n}.itm").write_bytes(l.ler(n, "itm"))
     for n, e in (("statdesc", "2da"), ("splprot", "2da"), ("projectl", "ids"), ("bignarea", "pro"), ("ohdetevl", "pro")):
         (t / f"override/{n}.{e}").write_bytes(l.ler(n, e))
@@ -99,7 +100,7 @@ def test_as_copias_entram_na_familia(jogo):
 def test_instalar_de_novo_da_no_mesmo_e_so_mexe_no_que_deve(jogo):
     _, (antes, uma, duas), _ = jogo
     assert uma == duas
-    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO, *INVOCA, *c.ALIADOS, *(set(LIVRO) - {"sppr206"}))} | {f"{n}.spl" for n in (*AURA, "uvalin")} | {f"uval{x}.spl" for x in c.ALINHAMENTO.values()} | GRAUS | INVOCA_NOVO | LIVRO_NOVO | {"sppr518.spl", "uvfuria.spl", "spwi301.spl", "uvclari.spl"} | {"chillt.itm", "fblade.itm"} | {"projectl.ids", "uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
+    assert {n for n in uma if uma[n] != antes.get(n)} == {f"{n}.spl" for n in (*c.VALE, *COPIAS, *PARTES, *TOQUE, *VER, *MAL, *SO_TEXTO, *INVOCA, *c.ALIADOS, *(set(LIVRO) - {"sppr206"}))} | {f"{n}.spl" for n in (*AURA, "uvalin", *ELEMENTOS)} | {f"uval{x}.spl" for x in c.ALINHAMENTO.values()} | GRAUS | INVOCA_NOVO | LIVRO_NOVO | {"sppr518.spl", "uvfuria.spl", "spwi301.spl", "uvclari.spl"} | {"chillt.itm", "fblade.itm"} | {"projectl.ids", "uvdmale.eff", "uvdmald.bam", "scrl67.itm", "tlk", "statdesc.2da", "uvdinvp.spl", "uvdinvs.spl", "uvdinve.eff", "uvdinvd.bam"}
 
 
 def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
@@ -107,7 +108,8 @@ def test_os_outros_efeitos_seguem_na_mesma_ordem(jogo):
     limpa = lambda es: [e for e in es if c.op(e) not in (*c.KINDS, 206, 321) and not c.parte(e)]  # noqa: E731
     for n in (*c.VALE, *COPIAS):
         a, d = (c.cab(x[f"{n}.spl"]) for x in (antes, uma))
-        assert [(k, limpa(es)) for k, es in a] == [(k, limpa(es)) for k, es in d]
+        olha = (lambda es: [e[:14] + e[18:] for e in limpa(es)]) if n in ELEMENTOS else limpa  # a parte 15 muda o prazo destas; quem o confere e o elementos()
+        assert [(k, olha(es)) for k, es in a] == [(k, olha(es)) for k, es in d]
         for k, es in d:  # tirar vem antes de tudo, senao a magia levaria embora o que acabou de lancar
             ops = [c.op(e) for e in es]
             assert ops[:ops.count(321)] == [321] * ops.count(321)
@@ -203,7 +205,7 @@ def test_sem_uma_trava_o_conferidor_reprova(jogo):
 
 @pytest.mark.skipif(not (COPIA / "chitin.key").exists(), reason="precisa do jogo")
 def test_a_lista_das_que_so_dao_fogo_e_frio_sai_do_jogo():
-    assert c.so_fogo_e_frio(Leitor(COPIA)) == {n: max(v) for n, v in c.VALE.items() if n not in c.FORTE}
+    assert c.so_fogo_e_frio(Leitor(COPIA)) == {n: max(v) for n, v in c.VALE.items() if n not in (*c.FORTE, c.ELEMENTOS)}
 
 
 def test_detectar_o_mal_guarda_o_que_ja_fazia(jogo):
@@ -377,3 +379,41 @@ def test_aura_quebrada_reprova(jogo):
     assert com("uval1103.spl", lambda b: struct.pack_into("<I", b, ult(b) + 4, 1102))
     assert com("uvalin.spl", lambda b: struct.pack_into("<H", b, 0x9A + 48, 177))
     assert com("uval1106.spl", lambda b: struct.pack_into("<i", b, 0x9A + 8, 61))  # o ordeiro e neutro passaria
+
+
+def test_elementos_o_prazo_e_o_conferidor_acusa_cada_quebra(jogo):
+    t, (antes, uma, _), _ = jogo
+    Falso = falso(t)
+    assert c.elementos(Falso(uma)) == []
+    for n in ELEMENTOS:
+        assert c.elementos(Falso(uma | {f"{n}.spl": antes[f"{n}.spl"]}))
+        b = uma[f"{n}.spl"]
+        f, vistas = struct.unpack_from("<I", b, 0x6A)[0], 0
+        for z in range(f, len(b) - 47, 48):
+            if c.op(b[z:]) in (142, 233, 328):
+                vistas += 1
+                for onde in (0, 14):
+                    assert c.elementos(Falso(uma | {f"{n}.spl": b[:z + onde] + bytes([b[z + onde] ^ 1]) + b[z + onde + 1:]})), (n, z, onde)
+        assert vistas == 21  # as 7 formas
+    z = uma["z0potn72.itm"].index(b"SPWI702") - 16  # a pocao noutro nivel
+    assert c.elementos(Falso(uma | {"z0potn72.itm": uma["z0potn72.itm"][:z] + b"\x0e" + uma["z0potn72.itm"][z + 1:]}))
+
+
+def test_elementos_e_barreira_nas_duas_ordens(jogo):
+    """EET, 30/12/2026: juntas nunca passam de 75, a que ja corria fica inteira, e o acido da Barreira continua"""
+    arq = {n[:-4]: b for n, b in jogo[1][1].items() if n.endswith(".spl")}
+    ler = lambda n: arq.get(n, b"")  # noqa: E731
+    for x in ELEMENTOS:
+        for b in c.FORTE:
+            assert any(c.op(e) == 27 and c.vale(e) == 75 for e in c.da_forma(ler(b), 20))
+            for par in ((x, b), (b, x)):
+                m = {n: c.abrir(ler, n, 20) for n in par}
+                assert set(c.simular(m, par).values()) == {75}
+                so = c.lancar({}, par[0], m[par[0]])
+                assert so.items() <= c.lancar(so, par[1], m[par[1]]).items()
+    # se uma tirasse a outra, a conta continuaria em 75: quem tem de acusar e a regra de nao derrubar
+    b, base = bytearray(arq["sppr749"]), c.familia(Leitor(jogo[0]))
+    for z in range(struct.unpack_from("<I", b, 0x6A)[0], len(b) - 47, 48):
+        if c.op(b[z:]) == 321 and c.res(b[z:z + 48]) == "uvrrfo":
+            b[z + 20:z + 28] = b"uvrxf29\0"
+    assert any("derruba" in x for x in c.numeros(lambda n: bytes(b) if n == "sppr749" else ler(n), base))

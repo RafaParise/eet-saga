@@ -39,3 +39,22 @@ def test_comparar_acusa_so_o_que_se_perdeu():
 def test_toda_viagem_seleciona_a_equipe():
     viagens = [x for _, x in p.fases() if "MoveToArea" in x]
     assert viagens and all(x.count("game:SelectAll() uvC:MoveToArea(") == x.count("MoveToArea(") for x in viagens)
+
+
+def test_a_metade_da_furtividade_fora_da_mata_e_do_lugar():
+    ficha = lambda *e: {"vida max": 1, "niveis": 1, "atributos": 1, "sabe": collections.Counter(), "memo": collections.Counter(), "efeitos": collections.Counter(e)}  # noqa: E731
+    dif = lambda *e: p.c.diferencas(p.c.sem_terreno(ficha()), p.c.sem_terreno(ficha(*e)))  # noqa: E731
+    assert dif((275, 50, "UVRN11B"), (59, 50, "UVRN11B"), (59, -10, "UVST09B")) == []
+    assert dif((275, 50, "UVRN11A")) and dif((59, 25, "UVRN11B")) and dif((0, 50, "UVRN11B"))  # outro feitico, outro numero, outro efeito: acusa
+
+
+def test_a_imoen_da_masmorra_entra_se_houver_vaga():
+    x = {"vida max": 1, "niveis": 1, "atributos": 1, "sabe": collections.Counter(), "memo": collections.Counter(), "efeitos": collections.Counter(), "xp": 0, "feitos": 0}
+    def ruins(antes, na_masmorra, no_palacio=None):
+        l = {n: {**parada(a, []), "fichas": {q: x for q in antes}} for n, a in [("bg1", "BG2600"), *p.PARADAS] if n != "bg1"} | {"bg1": {**parada("BG2600", []), "fichas": {q: x for q in antes}}}
+        l["masmorra"]["fichas"] = l["saida"]["fichas"] = {q: x for q in na_masmorra}
+        l["palacio"]["fichas"] = {q: x for q in no_palacio or antes}
+        return [r for r in p.comparar(l) if "equipe [" in r]
+    assert ruins("AB", ["A", "B", "Imoen2"]) == []
+    assert len(ruins("AB", ["A", "Imoen2"])) == 2 and len(ruins("AB", ["A", "B", "Outra"])) == 2  # sumiu alguem, ou entrou quem nao devia
+    assert len(ruins("ABCDEF", [*"ABCDEF", "Imoen2"])) == 2 and len(ruins("AB", "AB", ["A", "B", "Imoen2"])) == 1  # sem vaga, ou cedo demais

@@ -182,4 +182,8 @@ DEPOIS DA LEVA 11: refazer o documento (`magias_que_valem.py COPIA --md docs/MAG
 - **Coerência com o jogo:** as quatro irmãs de um elemento só (`spwi319`, `spwi320`, `spwi512`, `spwi517`) já duram 1 turno por nível, 1200 s no nível 20.
 - **O papel de cada uma depois:** a Proteção se lança antes da viagem; a Barreira, na luta, e cobre o ácido.
 - **O preço:** 75% a três elementos por 20 minutos facilita masmorra de fogo e de dragão para quem gasta a vaga do 7º. O pergaminho e o inimigo que a lança precisam ser decididos junto.
-- **Não instalado nem visto em partida.** Falta o sim da sessão da EET.
+- **A EET disse sim (30/12/2026, recados 0476 e 0505).** No componente 2290: o prazo, e a regra das outras magias de fogo e frio.
+- **Juntas nunca passam de 75%.** Com a Barreira Elemental, que protege igual, vale a que já estava ativa, dano por dano: a nova não derruba a antiga, e a parte barrada não começa quando a antiga acaba. O ácido da Barreira continua. O texto das duas diz isso. O que custa: quem lança a Proteção em cima de uma Barreira que está no fim perde a magia.
+- **Com as outras, ela segue a Barreira:** encerra e barra Resistir ao Fogo/Frio (50), soma com a Barreira Menor (75 + 20 = 95), e as Proteções contra Fogo ou Frio (100 no comum) tiram só a parte que passam.
+- **Ficou de fora, como já era com a Barreira:** anel, poção de resistência e a Proteção contra Eletricidade (100) somam por cima, e o que passa de 100 cura.
+- **Poção `z0potn72`:** lança esta magia no nível 15, então dura 15 turnos; o texto dela falava da Barreira Elemental Menor e agora diz a magia certa, os 75% e o prazo.
