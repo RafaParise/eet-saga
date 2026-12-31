@@ -60,3 +60,14 @@ def test_a_tabela_inteira_e_duas_vezes_da_no_mesmo(tmp_path):
 def test_motivos_tem_texto():
     m = q.json.loads(q.MOTIVOS.read_text(encoding="utf-8"))
     assert m and all(len(v) > 25 for v in m.values())
+
+
+def test_item_juntado_pelo_enxuga_se_acha_pelo_que_ficou():
+    import struct
+    from types import SimpleNamespace
+
+    import equilibrio_de_itens as q
+    item = lambda n: bytes(12) + struct.pack("<i", n) + bytes(0x80)  # noqa: E731
+    pasta = {b: item(1000 + i) for i, b in enumerate(q.MUDA) if b != "rgcirc01"} | {"band03": item(77)}
+    l = SimpleNamespace(ler=lambda n, _: pasta.get(n, b""), nomes=lambda _: list(pasta))
+    assert q.copias(l, {"rgcirc01": "band03"})["band03"] == "rgcirc01"

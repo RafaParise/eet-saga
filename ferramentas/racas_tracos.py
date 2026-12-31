@@ -25,6 +25,21 @@ def arrumar(tracos):
     return out
 
 
+def nome_da_tabela(jogo, tabela, troca):
+    """o poder que o 2750 juntou a um igual volta ao nome que a tabela de fontes diz (tiefling: SRBLIND saiu, ficou SPDM101)"""
+    velhos = {}
+    for velho, novo in troca.items():
+        velhos.setdefault(f"poder {novo.upper()}", []).append(f"poder {velho.upper()}")
+    out = {}
+    for r, x in jogo.items():
+        quer = tabela["tracos"].get(r, {})
+
+        def nome(k):
+            return k if k in quer else next((v for v in velhos.get(k, ()) if v in quer or v.startswith("poder UV")), k)
+        out[r] = {nome(k): v for k, v in x.items()}
+    return out
+
+
 def comparar(jogo, tabela):
     """[o que esta errado]"""
     ruim = [f"{r}: raca do jogo fora da tabela" for r in jogo if r not in tabela["tracos"]] + [f"{r}: na tabela, e o jogo nao tem" for r in tabela["tracos"] if r not in jogo]
@@ -51,7 +66,8 @@ def main(argv=None):
     a = argv if argv is not None else sys.argv[1:]
     jogo, tabela = {}, json.loads((DOCS / "racas-tracos.json").read_text(encoding="utf-8"))
     juiz_racas.ler_jogo(Path(a[0]), jogo)
-    ruim = comparar(arrumar(jogo), tabela)
+    from enxuga import trocados
+    ruim = comparar(arrumar(nome_da_tabela(jogo, tabela, trocados(a[0]))), tabela)
     if "--md" in a:
         (DOCS / "RACAS-TRACOS.md").write_text(md(tabela), encoding="utf-8")
     print(*ruim, f"{len(jogo)} racas e sub-racas, {sum(map(len, tabela['tracos'].values()))} tracos na tabela, {len(ruim)} por resolver", sep="\n")

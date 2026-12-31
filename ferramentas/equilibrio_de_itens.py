@@ -72,9 +72,9 @@ def decapita(d):
     return sorted((op, d[k + 18], d[k + 19]) for k in range(e + 48 * i, e + 48 * (i + q), 48) if (op := struct.unpack_from("<H", d, k)[0]) in (13, 139, 141))
 
 
-def copias(l):
-    """cada item da tabela e as copias dele pelo nome: {arquivo: item da tabela}"""
-    de = {nome(l.ler(b, "itm")): b for b in MUDA}
+def copias(l, troca=None):
+    """cada item da tabela e as copias dele pelo nome: {arquivo: item da tabela}. troca = {item que o 2770 juntou: o igual que ficou}"""
+    de = {nome(l.ler(b, "itm") or l.ler((troca or {}).get(b, b), "itm")): b for b in MUDA}
     out = {}
     for n in l.nomes("itm"):
         d = l.ler(n, "itm")
@@ -136,7 +136,8 @@ def main(jogo):
         print("SEM PROVA: falta o itens_dominados.py")
         return 2
     l = Leitor(Path(jogo))
-    c = copias(l)
+    from enxuga import trocados
+    c = copias(l, trocados(jogo, "enxuga_itens", 2770))
     ruins = [f"{n} ({b}): {e}" for n, b in sorted(c.items()) for e in erros_do_item(l.ler(n, "itm"), b, descricao(l, n))]
     if b"clck31" in l.ler("highhedg", "sto").lower() or b"clck31" not in l.ler("ribald", "sto").lower():
         ruins.append("a Capa de Protecao Melhorada nao foi da Cerca Alta ao Ribald")

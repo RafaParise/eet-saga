@@ -204,13 +204,18 @@ def marca(dif):
     return hashlib.sha1(repr(dif).encode()).hexdigest()[:10]
 
 
+def cita_o_que_nao_ha(x, jogo):
+    """tirar, barrar ou perguntar por feitico ou item que este jogo nao tem"""
+    return len(x) > 14 and x[0] in (172, 206, 318, 321, 324) and x[14] not in ("", "ele mesmo") and not (jogo.l.ler(x[14], "spl") or jogo.l.ler(x[14], "itm"))
+
+
 def so_daqui(e, la):
     """tirar, barrar ou perguntar por coisa que o jogo de la nem tem nao muda o que o poder faz la"""
     x = e[1]
     if len(x) < 15:
         return False
-    op, p2, r = x[0], x[2], x[14]
-    if op in (172, 206, 318, 321, 324) and r not in ("", "ele mesmo") and not (la.l.ler(r, "spl") or la.l.ler(r, "itm")):
+    op, p2 = x[0], x[2]
+    if cita_o_que_nao_ha(x, la):
         return True
     la.nome_de("splstate", 0)
     tem = set(la.nomes["splstate"].values())
@@ -230,8 +235,8 @@ def sem_limpeza(c):
     return Counter({k: 1 if k[1][0] == "tira o estado" else v for k, v in c.items() if not (k[1][0] == 321 and k[1][14] != "ele mesmo")})
 
 
-def diferenca(aqui, la, jogo=None):
-    """{'sobra': [...], 'falta': [...], 'niveis': [...]} somando os niveis; vazio = iguais. jogo = o original, para descontar o que so existe na saga"""
+def diferenca(aqui, la, jogo=None, saga=None):
+    """{'sobra': [...], 'falta': [...], 'niveis': [...]} somando os niveis; vazio = iguais. jogo = o original, para descontar o que so existe na saga; saga = a saga, para descontar o que o original tira ou barra e ela nem tem (o 2780 tira esses efeitos)"""
     sobra, falta, onde = Counter(), Counter(), []
     for nv in sorted(set(aqui) | set(la)):
         a, b = aqui.get(nv, Counter()), la.get(nv, Counter())
@@ -240,6 +245,7 @@ def diferenca(aqui, la, jogo=None):
             if any(x[0] == 328 and x[2] == "HOLD_IMMUNITY" for _k, x in a):
                 b = Counter({k: v for k, v in b.items() if not (k[1][0] == 101 and k[1][2] == 185)})
             a = Counter({k: v for k, v in a.items() if k in b or not so_daqui(k, jogo)})
+            b = Counter({k: v for k, v in b.items() if k in a or not (saga and cita_o_que_nao_ha(k[1], saga))})
             a, b = sem_limpeza(a), sem_limpeza(b)
             if forma(a) is None or forma(b) is None:
                 a, b = (Counter({k: v for k, v in z.items() if k[1][0] != "poder dado"}) for z in (a, b))
@@ -288,6 +294,8 @@ def levantar(pasta, so=None):
             jogos[j] = Jogo(l)
     fontes = json.loads((g.EET / "docs/classes-fontes.json").read_text(encoding="utf-8"))  # so as linhas "igual", que o 2190 nao tem
     deles = {j: tabelas(x) for j, x in jogos.items()}
+    from enxuga import nomes_velhos
+    velhos = nomes_velhos(pasta)
     out = {}
     for parte, ps in zip(("classe", "alto nível"), tabelas(saga)):
         i = 0 if parte == "classe" else 1
@@ -296,11 +304,12 @@ def levantar(pasta, so=None):
             if so and so.lower() not in (p, n) or p in out:
                 continue
             aqui = saga.poder(n)
-            cand = [(j, n) for j in ("BG2", "BG1", "IWD1") if p in deles[j][i] and jogos[j].l.ler(n, "spl")]
+            cand = [(j, q) for q in (n, *velhos.get(n, ())) for j in ("BG2", "BG1", "IWD1") if p[:3] + q in deles[j][i] and jogos[j].l.ler(q, "spl")]
             igual = IGUAL_CERTO.get(p.upper()) or fontes.get(p.upper(), {}).get("igual")
             if igual and igual[0] in jogos:
                 cand.append((igual[0], igual[1][3:].lower()))
             difs = [(j, q, diferenca(aqui, jogos[j].poder(q), jogos[j])) for j, q in cand]
+            difs = [(j, q, dif and diferenca(aqui, jogos[j].poder(q), jogos[j], saga) and dif) for j, q, dif in difs]  # a segunda conta so perdoa a diferenca inteira: a marca dos motivos escritos e a da primeira
             certo = next((x for x in difs if not x[2]), None)
             perto = certo or min(difs, key=lambda x: len(x[2]["sobra"]) + len(x[2]["falta"]), default=None)
             d = saga.l.ler(n, "spl")
@@ -310,11 +319,12 @@ def levantar(pasta, so=None):
     return out
 
 
-def com_destino(r, motivos, instalados, fontes):
+def com_destino(r, motivos, instalados, fontes, velhos=None):
     """{poder: (ok, por que)}; o motivo de diferenca so vale para a mesma diferenca (marca), e o de poder que sai so enquanto o componente que o tira nao esta instalado"""
     out = {}
     for p, x in r.items():
-        n, m = p[3:], motivos.get(p, {})
+        n = p[3:]
+        m = motivos.get(p) or next((motivos[q] for v in (velhos or {}).get(n, ()) if (q := p[:3] + v) in motivos), {})
         if not x["arquivo"]:
             out[p] = False, "a tabela da um poder sem arquivo"
         elif x["veredito"] == "igual":
@@ -350,12 +360,13 @@ def main(argv=None):
     ap.add_argument("--md", type=Path)
     a = ap.parse_args(argv)
     r = levantar(a.jogo, a.ver)
+    from enxuga import nomes_velhos
     from fontes_classes import todas
     from lojas_itens import Leitor
     motivos = json.loads(MOTIVOS.read_text(encoding="utf-8"))
     log = (a.jogo / "WeiDU.log").read_text(encoding="utf-8", errors="replace")
     instalados = {int(x) for x in re.findall(r"(?mi)^~UNIVO_EET/[^~]*~ #\d+ #(\d+)", log)}
-    d = com_destino(r, motivos, instalados, todas(Leitor(a.jogo)))
+    d = com_destino(r, motivos, instalados, todas(Leitor(a.jogo), a.jogo), nomes_velhos(a.jogo))
     ruins = [p for p, (ok, _) in d.items() if not ok]
     print(len(r), "poderes:", dict(Counter(x["veredito"] for x in r.values())), "| sem motivo:", len(ruins))
     for p, x in r.items():

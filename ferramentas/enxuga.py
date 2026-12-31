@@ -317,6 +317,14 @@ def trocados(jogo, nome="enxuga", componente=2750):
     return json.loads(feito.read_text())["troca"]
 
 
+def nomes_velhos(jogo, nome="enxuga", componente=2750):
+    """{nome que ficou: [os que ele substituiu]}: o que os jogos comprados e as fontes ainda chamam pelo nome de antes"""
+    out = collections.defaultdict(list)
+    for velho, novo in trocados(jogo, nome, componente).items():
+        out[novo].append(velho)
+    return dict(out)
+
+
 def sairam(jogo, nome="enxuga", componente=2750):
     """os nomes que este componente tirou da override desta instalacao (juntados ou sem uso); vazio se nao entrou"""
     log, feito = Path(jogo) / "WeiDU.log", Path(jogo) / f"univo_eet/{nome}/enxuga.json"

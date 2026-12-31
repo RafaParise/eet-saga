@@ -110,3 +110,23 @@ def test_a_prova_passa_no_certo_e_reprova_cada_defeito():
     ss, *resto = saves()
     ss[3].popitem()
     assert any(ok is None for ok, _ in v.julgar(ss, *resto))
+
+
+def test_tirar_feitico_que_a_saga_nao_tem_nao_e_falta():
+    from collections import Counter
+    from types import SimpleNamespace
+
+    import poderes_de_classe as p
+    com = lambda *n: SimpleNamespace(l=SimpleNamespace(ler=lambda r, x: b"x" if x == "spl" and r in n else b""), nomes={}, nome_de=lambda *_: "")  # noqa: E731
+    tira = ((326,), (172, 0, 0, 1, 0, 0, 0, (0, 100), 0, 0, 0, 2, 0, 0, "spwi492"))
+    la = {1: Counter({tira: 1})}
+    assert p.diferenca({1: Counter()}, la, com("spwi492"), com("spwi492"))["falta"] == [tira]
+    assert p.diferenca({1: Counter()}, la, com("spwi492"), com()) == {}
+
+
+def test_o_motivo_do_nome_velho_vale_para_o_que_ficou():
+    import poderes_de_classe as p
+    r = {"ga_spin106": {"arquivo": True, "veredito": "diferente", "dif": {"sobra": [], "falta": [], "niveis": []}, "jogo": "BG2 spdm108"}}
+    motivos = {"ga_spdm108": {"marcas": [p.marca(r["ga_spin106"]["dif"])], "por": "igual"}}
+    assert p.com_destino(r, motivos, set(), {}) == {"ga_spin106": (False, "diferente sem motivo")}
+    assert p.com_destino(r, motivos, set(), {}, {"spin106": ["spdm108"]}) == {"ga_spin106": (True, "igual")}

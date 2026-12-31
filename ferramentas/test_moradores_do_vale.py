@@ -29,12 +29,12 @@ def brinquedo(t, tphs, cres=(), outros=()):
     (t / "WeiDU.log").touch()
 
 
-def instalar(t, *quais):
+def instalar(t, *quais, prazo=100):
     """[{arquivo: bytes}] da override depois de cada componente"""
     out = []
     for c in quais:
         r = subprocess.run(["weidu", "m/m.tp2", "--force-install", str(c), "--game", ".", "--use-lang", "pt_BR", "--no-exit-pause", "--noautoupdate", "--skip-at-view"],
-                           cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=100)
+                           cwd=t, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=prazo)
         assert r.returncode == 0 and "ERROR" not in r.stdout and "WARNING" not in r.stdout, r.stdout[-1500:]
         out.append({p.name.lower(): p.read_bytes() for p in (t / "override").iterdir()})
     return out

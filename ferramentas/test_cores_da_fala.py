@@ -37,7 +37,7 @@ def pronto(tmp_path_factory):
     brinquedo(t, [LIB / "virtude.tph", LIB / "virtude_troca.lua", LIB / "cores_da_fala.tph"], antes.items(), [(f"{n}.ids", l.ler(n, "ids")) for n in l.nomes("ids")])
     shutil.copy(v.ATOS, t / "m/lib")
     shutil.copy(LIB / "cores_da_fala.lua", t / "m/lib")
-    return t, antes, *instalar(t, 0, 1)
+    return t, antes, *instalar(t, 0, 1, prazo=600)  # todas as conversas do jogo: com uma leva montando ao lado passa dos 100 s
 
 
 def conversas(d):

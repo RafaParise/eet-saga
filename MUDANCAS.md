@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Conferidores que guardavam o nome antigo seguem o que o 2750 e o 2770 juntaram: poderes, racas-tracos, fontes, livros e equilibrio-de-itens, com teste; prazo maior no teste das cores da fala
 - Classes_do_livro conferir: conhece o que o 2750, o 2770 e o 2780 juntaram, e faz a conta com o jogo da instalação (o feitico novo do 2745 andava a letra)
 - A prova da biblioteca le a opção posta
 - Leva 19: bateria conta titulos, toques, magias do 2745, modelos e poderes dos seis; titulos com os números da própria copia; provas dos 110% do humano; compilar sem disputar o arquivo

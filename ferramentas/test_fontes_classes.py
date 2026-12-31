@@ -18,3 +18,16 @@ def test_so_reprova_o_que_nao_tem_fonte():
     assert f.sem_fonte(saga, orig, {"AP_NOVO": {"o_que": "x"}})  # linha vazia nao vale
     assert not f.sem_fonte({"kitnovo": {"AP_DELE": [1]}}, orig, {}, {"kitnovo": "claby"})  # o kit herda da classe
     assert f.sem_fonte({"kitnovo": {"AP_DELE": [2]}}, orig, {}, {"kitnovo": "claby"})
+
+
+def test_o_nome_que_ficou_herda_a_fonte_do_que_saiu():
+    from fontes_classes import com_o_nome_que_ficou
+    f = {"GA_UVBM10": {"livro": "a"}, "GA_UVRN15": {"livro": "b"}, "GA_SPDM108": {"livro": "c"}}
+    assert com_o_nome_que_ficou(f, {"uvbm10": "uvrn15", "spdm108": "spin106", "uvsemfonte": "uvxx01"}) == f | {"GA_SPIN106": {"livro": "c"}}
+
+
+def test_sem_fonte_olha_os_nomes_que_o_enxuga_juntou():
+    from fontes_classes import sem_fonte
+    saga, orig = {"clabmo02": {"GA_SPIN106": [7]}}, {"BG2": {"clabmo02": {"GA_SPDM108": [7]}}}
+    assert sem_fonte(saga, orig, {}) == [("clabmo02", "GA_SPIN106", [7], "sem fonte")]
+    assert sem_fonte(saga, orig, {}, velhos={"SPIN106": ["SPDM108"]}) == []

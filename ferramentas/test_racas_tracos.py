@@ -20,3 +20,11 @@ def test_a_tabela_tem_fonte_para_tudo():
 
 def test_poderes_do_ogro_mago_contam_juntos():
     assert t.arrumar({"Ogro mago": {"poder UVOGAS": 1, "poder Forma Gasosa (nível 1)": 1, "poder Dormir (nível 3)": 1, "a": 1}}) == {"Ogro mago": {"a": 1, "poderes por nível": 2}}
+
+
+def test_poder_que_o_enxuga_juntou_volta_ao_nome_da_tabela():
+    tab = {"tracos": {"tiefling": {"poder SRBLIND": [1, "f"]}, "gnomo": {"poder SPDM101": [1, "f"]}}}
+    troca = {"srblind": "spdm101", "uvogas": "bdgasfor"}
+    jogo = {"tiefling": {"poder SPDM101": 1}, "gnomo": {"poder SPDM101": 1}, "Ogro mago": {"poder BDGASFOR": 1}, "novo": {"poder SPWI101": 1}}
+    assert t.nome_da_tabela(jogo, tab, troca) == {"tiefling": {"poder SRBLIND": 1}, "gnomo": {"poder SPDM101": 1}, "Ogro mago": {"poder UVOGAS": 1}, "novo": {"poder SPWI101": 1}}
+    assert t.nome_da_tabela(jogo, tab, {}) == jogo
