@@ -1,6 +1,8 @@
 """provar_ida_ao_vale.py: o que a comparação cobra dos cinco, sem abrir o jogo"""
 import copy
 import struct
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -159,3 +161,20 @@ def test_aceite_novo_do_luth():
     assert t.aceitou(sim, novas)
     assert not t.aceitou(nao + "\n" + dito_por_outro, novas)
     assert not t.aceitou(sim, []), "frase que nao existe na copia nao vale"
+
+
+def test_so_salva_a_volta_depois_que_o_jogo_a_acaba():
+    """30/12, leva 16: o save caiu antes de o BG1001 tirar o IDIMBLTZ e a prova reprovou cinco pessoas. Roda o Lua de verdade, com relogio de mentira"""
+    lua = shutil.which("lua") or shutil.which("luajit") or pytest.skip("sem Lua no PC")
+    for n, cheia in ((1, False), (2, True)):
+        salva = [x for _, x in t.fases(t.vi.ROTAS[cheia]) if "uvLimpa" in x]
+        assert len(salva) == 1 and f"UVVOLTOU{n}'" in salva[0] and salva[0].index("uvLimpa") < salva[0].index("SaveGame")
+    for quando, espera in ((5000, "9000"), (10**9, "60000 avisou")):
+        prog = f"""hora, uvN, avisou = 0, 2, ''
+function Infinity_GetClockTicks() return hora end
+function Infinity_GetScriptVarInt(v) assert(v == 'UVVOLTOU1') return hora >= {quando} and 1 or 0 end
+function uvLog(x) avisou = ' avisou' end
+function fase() {t.VOLTOU % 1} salvou = true end
+while not salvou do uvN = 3 fase() if not salvou then assert(uvN == 2) hora = hora + 1000 end end
+io.write(hora, avisou)"""
+        assert subprocess.run([lua, "-e", prog], capture_output=True, text=True).stdout.replace(".0", "") == espera

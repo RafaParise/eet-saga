@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""itens_inflados.py - P341, componente 2610: as Faixas de Foco e o Amuleto de Barreiras, em toda copia, dao e dizem o numero da fonte (so le).
+"""itens_inflados.py - P341, componente 2610: as Faixas de Foco, o Amuleto de Barreiras e a Armadura de Placa Sarevok, em toda copia, dao e dizem o numero da fonte (so le).
 Uso: python3 ferramentas/itens_inflados.py JOGO     saida 0 = certo; 1 = ha diferenca
 """
 import sys
@@ -7,7 +7,8 @@ import sys
 from equilibrio_de_itens import ao_vestir, descricao, nome
 from lojas_itens import Leitor
 
-QUER = {"z0brachf": ({86: 5, 87: 5, 88: 5, 89: 5}, "- Resistência a corte, esmagamento, perfuração e projétil: +5%"), "fcaml01": ({166: 20}, "- Resistência à Magia: +20%")}
+QUER = {"z0brachf": ({86: 5, 87: 5, 88: 5, 89: 5}, "- Resistência a corte, esmagamento, perfuração e projétil: +5%"), "fcaml01": ({166: 20}, "- Resistência à Magia: +20%"),
+        "c#stsrva": ({166: 10}, "- Resistência à Magia: +10%")}
 
 
 def faltas(l):
@@ -27,5 +28,5 @@ if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
         raise SystemExit(__doc__)
     f = list(faltas(Leitor(sys.argv[1])))
-    print("\n".join(f) or "certo: os dois itens dao o numero da fonte e o texto diz")
+    print("\n".join(f) or "certo: os tres itens dao o numero da fonte e o texto diz")
     sys.exit(bool(f))

@@ -505,7 +505,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2580: Golpe com arma de duas mãos soma uma vez e meia a Força no dano
 - Componente 2590: Histórias dos itens do Icewind Dale 2 em português revisado
 - Componente 2600: Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite
-- Componente 2610: Faixas de Foco e Amuleto de Barreiras com o número da fonte, para nenhum dos dois ser obrigatório
+- Componente 2610: Faixas de Foco, Amuleto de Barreiras e Armadura de Placa Sarevok com o número da fonte, para nenhum dos três ser obrigatório
 - Componente 2620: Nenhum bando aparece sempre no mesmo ponto: quem já vive ali ou ao lado divide o sorteio
 - Componente 2630: Armas Algoz e mata-gigantes: o bônus vale para o dono, e só contra o inimigo que a descrição diz; Faca da Chama com 5%
 
@@ -524,7 +524,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 375 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 215 componentes, um a um |
 
-Em números: 835 programas em Python e 3438 testes automáticos.
+Em números: 837 programas em Python e 3452 testes automáticos.
 
 ## Como o trabalho é conferido
 

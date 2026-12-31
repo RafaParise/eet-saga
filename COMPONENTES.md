@@ -228,6 +228,6 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2580 | Golpe com arma de duas mãos soma uma vez e meia a Força no dano |
 | 2590 | Histórias dos itens do Icewind Dale 2 em português revisado |
 | 2600 | Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite |
-| 2610 | Faixas de Foco e Amuleto de Barreiras com o número da fonte, para nenhum dos dois ser obrigatório |
+| 2610 | Faixas de Foco, Amuleto de Barreiras e Armadura de Placa Sarevok com o número da fonte, para nenhum dos três ser obrigatório |
 | 2620 | Nenhum bando aparece sempre no mesmo ponto: quem já vive ali ou ao lado divide o sorteio |
 | 2630 | Armas Algoz e mata-gigantes: o bônus vale para o dono, e só contra o inimigo que a descrição diz; Faca da Chama com 5% |

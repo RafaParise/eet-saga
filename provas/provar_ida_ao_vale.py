@@ -103,6 +103,8 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False,
     cap = r.eval_(f'SetGlobal("Chapter","GLOBAL",{rota["capitulo"]})')
     assert cap in base[0][1]
     base[0] = (base[0][0], base[0][1].replace(cap, ""))
+    assert "SaveGame" in base[6][1], "a fase que salva na volta mudou de lugar na prova da EET"
+    base[6] = (base[6][0], VOLTOU % rota["tempo"] + base[6][1])
     marca = r.eval_(f'ActionOverride("uvfam2",GiveItemCreate("{MARCA}",Myself,1,0,0))')
     if not familiares:
         marca = ""
@@ -124,6 +126,12 @@ def fases(rota, mochila=False, convidados=True, familiares=True, deixados=False,
         marca += f" C:CreateCreature('{PARADO}4') " + em(PARADO, "MakeGlobalOverride()", "SetNumTimesTalkedTo(1)", "ClearActions(Myself)", *(f'ChangeAIScript("",{x})' for x in ("OVERRIDE", "CLASS", "RACE", "GENERAL", "DEFAULT")))
     tudo = [base[0], *extras(convidados, familiares, deixados, antes), base[1], (9000, marca), *base[2:5], (9000, "uvLog('sossega')"), *base[5:]]
     return tudo[:-1] + [(1000 * espera + 500, "uvLog('respira')")] + (PAUSA if recruta == "pausa" else RECRUTA) + tudo[-1:] if recruta else tudo
+
+
+# o save da volta so depois de o jogo acabar a volta (o bloco do BG1001 e do AR0406 que marca UVVOLTOU e manda cada um tirar o IDIMBLTZ), mais 3 s para as seis filas. Com o PC cheio o save caia antes e a prova
+# reprovava cinco pessoas com um efeito que o jogo ia tirar em seguida (vale-1 da leva 16, 30/12: save na linha 1167 do log, UVVOLTOU na 1427). Teto de 60 s: volta que nao acaba e salva assim mesmo, e reprova
+VOLTOU = ("local uvH = Infinity_GetClockTicks() uvDesde = uvDesde or uvH if not uvLimpa and Infinity_GetScriptVarInt('UVVOLTOU%d') == 1 then uvLimpa = uvH end "
+          "if uvH - uvDesde < 60000 and not (uvLimpa and uvH - uvLimpa > 3000) then uvN = uvN - 1 uvQ = uvH + 1000 return end if not uvLimpa then uvLog('a volta nao acabou em 60 s') end ")
 
 
 # esconde a interface logo depois de o conserto da EET rodar: o mesmo estado da partida que travou. Com ela escondida, o relógio da prova também para

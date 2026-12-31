@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Prova final conta os cinco conferidores da leva 18 (itens-inflados, algoz, itens-iwd2-texto, grafia, bandos-equilibrados)
+- P341: Armadura de Placa Sarevok no 2610, 30% para 10% de resistência a magia (item de autor de mod, sem fonte; SRD 3.5)
 - P341: os seis momentos medidos; seis obrigatorios, com a classe guerreiro na frente
 - Leva 18: 2590, 2620, 2630 novo e grafia, provados na copia; descanso julgado como era antes do 2620; trava da grafia no instalador
 - Descanso x 2620

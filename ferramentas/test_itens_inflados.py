@@ -27,12 +27,12 @@ def test_instala_duas_vezes_e_so_mexe_no_que_deve(tmp_path):
     (t / "lang/en_US").symlink_to("pt_BR")
     alvo = {nome(l.ler(b, "itm")) for b in f.QUER}
     mexe = [n for n in l.nomes("itm") if len(d := l.ler(n, "itm") or b"") > 0x71 and nome(d) in alvo]
-    assert len(mexe) >= 4  # o original e a copia que as lojas vendem, dos dois
+    assert len(mexe) >= 5  # o original e a copia que as lojas vendem, dos dois do norte; e a armadura
     for n in (*mexe, "leat25"):
         (t / f"override/{n}.itm").write_bytes(l.ler(n, "itm"))
     antes = {p.name: p.read_bytes() for p in (t / "override").iterdir()}
-    ja = "#2610 " in (COPIA / "WeiDU.log").read_text(encoding="utf-8", errors="replace")
-    assert ja or len(list(f.faltas(Leitor(t)))) == 2 * len(mexe)
+    faltavam = {x.split(":")[0].lower() for x in f.faltas(Leitor(t))}  # numa copia com o 2610 de antes, so a armadura
+    assert "c#stsrva" in faltavam
     shutil.copy(LIB / "itens_inflados.tph", t / "univo_eet/lib")
     inc = "INCLUDE ~univo_eet/lib/itens_inflados.tph~\n"
     (t / "m.tp2").write_text("BACKUP ~univo_eet/backup~\nAUTHOR ~u~\nBEGIN ~a~\n" + inc + "BEGIN ~b~\n" + inc)
@@ -45,4 +45,4 @@ def test_instala_duas_vezes_e_so_mexe_no_que_deve(tmp_path):
         voltas.append({p.name.lower(): p.read_bytes() for p in (t / "override").iterdir()} | {"tlk": (t / "lang/pt_BR/dialog.tlk").read_bytes()})
     assert voltas[0] == voltas[1]
     assert list(f.faltas(Leitor(t))) == []
-    assert ja or {n for n, d in antes.items() if voltas[0][n.lower()] != d} == {f"{n}.itm" for n in mexe}
+    assert {n.lower()[:-4] for n, d in antes.items() if voltas[0][n.lower()] != d} == faltavam
