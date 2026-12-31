@@ -30,10 +30,12 @@ PLANO = {
 COM_TEIA = {**PLANO, 2: (("SPWI215", "trava"), ("SPWI212", "espelho"), ("SPWI212", "espelho"))}  # --teia: raio de 256 pontos, medido em 31/12
 COM_BRECHA = {5: (("SPWI513", "brecha"), ("SPWI501", "bicho"))}  # contra o chefe mago (31/12): o Irenicus lutou o tempo todo sob Protecao contra Armas Magicas, com Escudo de Feitico, e o piloto nao levava Brecha nenhuma
 COM_EPICA = {9: (("SPWI923", "astro"), ("SPWI907", "imune"), ("SPWI907", "imune"))}  # mago de nivel 18 em diante: o Planetario, um de cada vez (o jogo so aceita um)
+GUARDA_S = 8  # 31/12: a Visao leva de 4 a 8 s para sair, e o mago gastava a vez num Projetil Magico 2 s antes; depois vinha o Caos do Semaj. Enquanto ela sai, quem tem Brecha guarda a vez
+GUARDA = '!GlobalTimerNotExpired("UVGUARDA","GLOBAL")'
 FORA_DA_TEIA = 10  # quem bate so ataca a esta distancia ou menos
 ORDEM = ("trava", "pele", "espelho", "imune", "arma", "manto", "brecha", "astro", "abre", "bicho", "ajuda", "dano")
 FALTA = {  # condicao para gastar
-    "trava": ["See(NearestEnemyOf(Myself))", "!Range(NearestEnemyOf(Myself),18)", '!GlobalTimerNotExpired("UVTEIA","GLOBAL")'],  # longe, senao prende a equipe; um mago de cada vez
+    "trava": ["See(NearestEnemyOf(Myself))", "!Range(NearestEnemyOf(Myself),18)", '!GlobalTimerNotExpired("UVTEIA","GLOBAL")'],  # longe, senao prende a equipe; um mago de cada vez. NAO mandar para um ponto fixo longe dos magos: em 31/12 (Sarevok, 3 lutas) ela deixou de segurar o Tazok, e os dois magos morreram entre 10 e 32 s, contra 22 a 90
     "pele": ["CheckStat(Myself,0,STONESKINS)"],
     "espelho": ["!StateCheck(Myself,STATE_MIRRORIMAGE)"],
     "imune": ["Range(NearestEnemyOf(Myself),12)", '!GlobalTimerNotExpired("UVESCUDO","LOCALS")'],
@@ -82,8 +84,9 @@ GASTA = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
 def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None):
     """uma magia por rodada; o que protege vem antes do que fere. Nao bate: o cajado nao fere chefe nenhum e toma o lugar de quem fere. Com atras = (x, y), o invocado nasce naquele ponto antes da luta e junto do inimigo durante ela"""
     v = []
+    tem_brecha = any(q == "brecha" for _, q, _ in magias)
     for m, quando, n in magias:
-        conta = [f'GlobalLT("UV{m}","LOCALS",{n})', VEZ]
+        conta = [f'GlobalLT("UV{m}","LOCALS",{n})', VEZ, *([GUARDA] if tem_brecha and quando in ("abre", "bicho", "ajuda", "dano") else [])]
         gasta = [GASTA, f'IncrementGlobal("UV{m}","LOCALS",1)']
         if quando == "ajuda":
             v += [_bloco([*conta, "See(NearestEnemyOf(Myself))", f'Global("UVAJUDA{p}","LOCALS",0)', f"!StateCheck(Player{p},STATE_REALLY_DEAD)"], [*gasta, f'SetGlobal("UVAJUDA{p}","LOCALS",1)', f'ForceSpellRES("{m}",Player{p})']) for p in quem_bate]
@@ -173,7 +176,7 @@ def revela(alvos, vezes, magia="SPPR505", depois=0):
     marca = _bloco(["See(NearestEnemyOf(Myself))", 'Global("UVREVIU","LOCALS",0)'], ['SetGlobal("UVREVIU","LOCALS",1)', f'SetGlobalTimer("UVREVELAR","LOCALS",{depois})', "Continue()"]) if depois else ""
     espera = ['Global("UVREVIU","LOCALS",1)', '!GlobalTimerNotExpired("UVREVELAR","LOCALS")'] if depois else []
     return marca + "".join(_bloco([f'GlobalLT("UVREVELA","LOCALS",{vezes})', VEZ, *espera, f'Exists("{q}")', "OR(2)", f'  StateCheck("{q}",STATE_INVISIBLE)', f'  StateCheck("{q}",STATE_IMPROVEDINVISIBILITY)'],
-                                  [GASTA, 'IncrementGlobal("UVREVELA","LOCALS",1)', 'SetGlobal("UVREVELOU","GLOBAL",1)', f'ForceSpellRES("{magia}",Myself)']) for q in alvos)
+                                  [GASTA, 'IncrementGlobal("UVREVELA","LOCALS",1)', 'SetGlobal("UVREVELOU","GLOBAL",1)', f'SetGlobalTimer("UVGUARDA","GLOBAL",{GUARDA_S})', f'ForceSpellRES("{magia}",Myself)']) for q in alvos)
 
 
 def reencontro(meio, puxa=(), para=(0, 0)):

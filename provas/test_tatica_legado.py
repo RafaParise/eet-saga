@@ -146,3 +146,14 @@ def test_so_um_planetario_de_cada_vez():
 
 def test_a_armadura_de_fe_so_se_repete_quando_acaba():
     assert tl.fe(0) == "" and '!GlobalTimerNotExpired("UVFEDURA","LOCALS")' in tl.fe(2) and 'GlobalLT("UVFE","LOCALS",2)' in tl.fe(2)
+
+
+def test_mago_com_brecha_guarda_a_vez_enquanto_a_visao_sai():
+    """31/12: a vez saia num Projetil Magico 2 s antes de o Semaj aparecer, e a Brecha nunca foi lancada"""
+    m = [("SPWI408", "pele", 1), ("SPWI513", "brecha", 2), ("SPWI312", "abre", 1), ("SPWI309", "bicho", 1), ("SPWI112", "dano", 4)]
+    blocos = {q: [b for b in tl.roteiro_mago(m, ("SEMAJ",)).split("IF\n") if f'"{q}"' in b] for q, _, _ in m}
+    assert all(tl.GUARDA in b for q in ("SPWI312", "SPWI309", "SPWI112") for b in blocos[q])
+    assert all(tl.GUARDA not in b for q in ("SPWI408", "SPWI513") for b in blocos[q])
+    assert "UVGUARDA" not in tl.roteiro_mago([x for x in m if x[1] != "brecha"], ("SEMAJ",))
+    v = tl.revela(("SEMAJ",), 1, depois=12)
+    assert v.index('SetGlobalTimer("UVGUARDA","GLOBAL",8)') < v.index("ForceSpellRES")

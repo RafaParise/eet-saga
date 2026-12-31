@@ -15,9 +15,9 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 147 | 46,3% |
-| 🧪 Provado em cópia | 32 | 10,0% |
+| 🧪 Provado em cópia | 33 | 10,4% |
 | 🔨 Em andamento | 123 | 38,8% |
-| 📋 Na fila | 12 | 3,7% |
+| 📋 Na fila | 11 | 3,4% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -475,7 +475,7 @@ Ainda sem lugar nas seções acima.
 - P367 ✅ Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele
 - P368 ✅ Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto
 - P369 🧪 Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário
-- P370 🔨 Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha)
+- P370 🧪 Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha)
 - P371 ✅ Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora
 - P372 🧪 Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um
 - P373 📋 Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate
@@ -498,7 +498,7 @@ Ainda sem lugar nas seções acima.
 - P390 📋 Pacotes de resistência, imunidade e traço (exemplos dele: as várias resistências ao frio e o de 50% de resistência à magia do mod de sub-raças) reestruturados e separados por tipo, como já se fez com os feitiços naturais, arcanos e divinos
 - P391 📋 Efeitos e flags que dizem uma coisa e fazem outra, ou que não funcionam: corrigir em todo o banco de dados, inclusive o que nem os jogos originais corrigiram
 - P392 🔨 Feitiços com nome e sem função (exemplo dele: o terremoto do nível 1) reaproveitados e reescritos com qualidade; o que não servir sai
-- P393 📋 Modelos de bonecos repetidos, quebrados ou pela metade: ver quem usa, juntar os repetidos, terminar os incompletos e descartar o que não dá
+- P393 🔨 Modelos de bonecos repetidos, quebrados ou pela metade: ver quem usa, juntar os repetidos, terminar os incompletos e descartar o que não dá
 - P394 📋 Item por item, código por código: itens repetidos, sem função ou mal escritos revistos e enxugados; o que fica é útil e bem escrito (amplia o P195 para os efeitos de dentro de cada item)
 - P395 📋 Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar
 - P396 🧪 Ver e controlar, num lugar só, os terminais de todas as frentes (PC, notebook e celular), e acompanhar o que cada uma faz
@@ -554,7 +554,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 397 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 223 componentes, um a um |
 
-Em números: 882 programas em Python e 3642 testes automáticos.
+Em números: 883 programas em Python e 3646 testes automáticos.
 
 ## Como o trabalho é conferido
 

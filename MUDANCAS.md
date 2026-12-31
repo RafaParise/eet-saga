@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P393: regra dos bonecos repetidos aceita, componente 2760
 - Terminais: cada aba com o seu arquivo de comando; P396 e P397 registrados
 - Terminais: ver e controlar as frentes do PC, do notebook e do celular numa janela
 - FALAS: a fala 89b3a459
