@@ -1,0 +1,227 @@
+// racas_livro.tph - P191 e P304 (31/12/2026): o que o capitulo das racas do livro diz e o jogo ainda fazia diferente. Roda no 2460, por ultimo: usa uv_racas_troca e uv_racas_fala. Rodar de novo nao soma.
+// Livro: Player's Handbook, 2a edicao, cap. 2 (discmaster.textfiles.com, webhelp/phb/dd01445 anao, dd01448 gnomo, dd01450 halfling). Prova em partida: provar_racas_livro.py.
+// 1. "+2 na CA contra gigantes" (219) pedia o tipo geral GIANTHUMANOID: golem, elemental e genio tem esse tipo e nao estao no livro; 88 trolls e 36 gigantes tem outro e ficavam de fora.
+//    Livro: o anao, contra "ogres, trolls, ogre magi, giants, or titans"; o gnomo, tambem gnolls e bugbears. Aqui, pela raca da ficha (RACE.IDS). Tita nao tem raca propria neste jogo; ettin e o gigante de duas cabecas.
+ACTION_FOR_EACH uv_m IN sr_dwgld sr_duerg uvs_escu uvs_roch BEGIN
+  COPY_EXISTING ~%uv_m%.spl~ ~override~
+    READ_LONG 0x64 ab
+    READ_LONG 0x6a fx
+    READ_SHORT (ab + 0x1e) quantos
+    SET uv_geral = 0
+    SET uv_raca = 0
+    FOR (i = 0; i < quantos; ++i) BEGIN
+      READ_SHORT (fx + i * 0x30) x
+      READ_LONG (fx + i * 0x30 + 8) p2
+      PATCH_IF x = 219 AND p2 = 4 BEGIN SET uv_raca += 1 END
+      PATCH_IF x = 219 AND p2 = 3 BEGIN
+        WRITE_LONG (fx + i * 0x30 + 4) 113 // ogro
+        WRITE_LONG (fx + i * 0x30 + 8) 4
+        SET uv_geral += 1
+      END
+    END
+    PATCH_IF uv_geral + uv_raca = 0 OR uv_geral > 1 BEGIN PATCH_FAIL ~racas_livro: %uv_m% com %uv_geral% efeitos contra gigantes, esperava 1~ END
+    PATCH_IF uv_geral = 1 BEGIN
+      PATCH_FOR_EACH uv_r IN 129 142 192 199 110 165 BEGIN // troll, gigante, ogro mago, ettin; so do gnomo: gnoll e bugbear
+        PATCH_IF (uv_r != 110 AND uv_r != 165) OR ~%uv_m%~ STRING_EQUAL ~uvs_roch~ BEGIN
+          LPF ADD_SPELL_EFFECT INT_VAR opcode = 219 target = 2 power = 1 parameter1 = uv_r parameter2 = 4 special = 2 timing = 9 insert_point = 0 END
+        END
+      END
+    END
+  BUT_ONLY
+END
+ACTION_FOR_EACH uv_n IN 5 6 15 BEGIN LAF uv_racas_troca INT_VAR numero = uv_n STR_VAR de = ~contra gigantes~ para = ~contra gigantes, ogros e trolls~ END END
+LAF uv_racas_troca INT_VAR numero = 17 STR_VAR de = ~contra gigantes~ para = ~contra gigantes, ogros, trolls, gnolls e bugbears~ END
+
+// 2. halfling coracao-forte: "In the Forgotten Realms, these halflings are called stronghearts" (Player's Handbook, 5a edicao, halfling, Stout), e o robusto puro tem infravisao de 60 pes (2a edicao, cap. 2).
+COPY_EXISTING ~sr_hlstr.spl~ ~override~
+  READ_LONG 0x64 ab
+  READ_LONG 0x6a fx
+  READ_SHORT (ab + 0x1e) quantos
+  SET ja = 0
+  FOR (i = 0; i < quantos; ++i) BEGIN READ_SHORT (fx + i * 0x30) x PATCH_IF x = 63 BEGIN SET ja = 1 END END
+  PATCH_IF ja = 0 BEGIN LPF ADD_SPELL_EFFECT INT_VAR opcode = 63 target = 2 power = 1 timing = 9 insert_point = 0 END END
+BUT_ONLY
+LAF uv_racas_troca INT_VAR numero = 7 STR_VAR de = ~ +1 Habilidade com Machado~ para = ~ +1 Habilidade com Machado
+ Visão no Escuro~ END
+
+//    halfling fantasma: sai o +5 em Achar Armadilhas, que nenhum livro da (Forgotten Realms Campaign Setting, Sword Coast Adventurer's Guide e Icewind Dale II lidos). Ficam a Sabedoria e a armadilha 1/dia.
+COPY_EXISTING ~sr_hlgho.spl~ ~override~
+  READ_LONG 0x64 ab
+  READ_LONG 0x6a fx
+  READ_SHORT (ab + 0x1e) quantos
+  FOR (i = quantos - 1; i >= 0; --i) BEGIN
+    READ_SHORT (fx + i * 0x30) x
+    PATCH_IF x = 91 BEGIN DELETE_BYTES (fx + i * 0x30) 0x30 SET quantos -= 1 WRITE_SHORT (ab + 0x1e) quantos END
+  END
+BUT_ONLY
+LAF uv_racas_troca INT_VAR numero = 8 STR_VAR de = ~ +1 Sabedoria
+ +5 Achar Armadilhas (para ladrões)
+ Armar~ para = ~ +1 Sabedoria
+ Armar~ END
+
+// 3. Humano: 110% da experiencia. A classe dupla era so dele e o CDTweaks 2371 a abriu a todos: sobrava uma raca sem nada, pior em tudo que o meio-elfo.
+//    Por que experiencia: Dungeon Master's Guide, 2a ed., "Racial Level Restrictions" (sem limite de nivel ninguem jogaria de humano) e "Slow Advancement" (nao humano paga mais experiencia por nivel). Nenhum dos dois limites vale aqui.
+//    Por que 10%: e o unico tamanho de bonus de experiencia que o Player's Handbook da a um personagem (cap. 3, requisito primario 16 ou mais). Aasimar e tiefling sao humanos para o motor e tem a conta deles: ficam fora.
+CREATE SPL ~uvhumano~
+CREATE SPL ~uvhumfim~
+ACTION_FOR_EACH uv_m IN uvhumano uvhumfim BEGIN
+  COPY_EXISTING ~%uv_m%.spl~ ~override~
+    WRITE_LONG 0x18 0
+    WRITE_SHORT 0x1c 4
+    WRITE_LONG 0x34 1
+    INSERT_BYTES 0x72 0x28 // a forma unica: este WeiDU nao tem ADD_SPELL_HEADER
+    WRITE_LONG 0x64 0x72
+    WRITE_SHORT 0x68 1
+    WRITE_LONG 0x6a 0x9a
+    WRITE_BYTE 0x72 1
+    WRITE_SHORT 0x74 4
+    WRITE_BYTE 0x7e 5 // em si mesmo
+    WRITE_SHORT 0x80 1
+    WRITE_SHORT 0x82 1
+    WRITE_SHORT 0x84 1
+    WRITE_SHORT 0x98 1
+    LPF ADD_SPELL_EFFECT INT_VAR opcode = 321 target = 1 timing = 1 STR_VAR resource = ~UVHUMANO~ END
+    PATCH_IF ~%uv_m%~ STRING_EQUAL ~uvhumano~ BEGIN LPF ADD_SPELL_EFFECT INT_VAR opcode = 104 target = 1 parameter1 = 110 parameter2 = 2 timing = 9 insert_point = 1 END END
+END
+// vale para toda a equipe, criada ou recrutada. As nove racas novas sao humanas para o motor ate chegar ao jogo, e a sub-raca chega logo depois: quem deixa de ser humano perde o bonus.
+OUTER_SPRINT uv_baf ~~
+OUTER_FOR (uv_i = 1; uv_i <= 6; ++uv_i) BEGIN
+  OUTER_SPRINT uv_baf ~%uv_baf%
+IF Race(Player%uv_i%,HUMAN) TriggerOverride(Player%uv_i%,Global("UVHUMANO","LOCALS",0)) !TriggerOverride(Player%uv_i%,Global("SUBRACE","LOCALS",1)) !TriggerOverride(Player%uv_i%,Global("SUBRACE","LOCALS",2)) THEN RESPONSE #100
+ActionOverride(Player%uv_i%,SetGlobal("UVHUMANO","LOCALS",1))
+ActionOverride(Player%uv_i%,ApplySpellRES("UVHUMANO",Myself))
+Continue() END~
+  ACTION_FOR_EACH uv_q IN ~!Race(Player%uv_i%,HUMAN)~ ~TriggerOverride(Player%uv_i%,Global("SUBRACE","LOCALS",1))~ ~TriggerOverride(Player%uv_i%,Global("SUBRACE","LOCALS",2))~ BEGIN
+    OUTER_SPRINT uv_baf ~%uv_baf%
+IF TriggerOverride(Player%uv_i%,Global("UVHUMANO","LOCALS",1)) %uv_q% THEN RESPONSE #100
+ActionOverride(Player%uv_i%,SetGlobal("UVHUMANO","LOCALS",0))
+ActionOverride(Player%uv_i%,ApplySpellRES("UVHUMFIM",Myself))
+Continue() END~
+  END
+END
+<<<<<<<< univo_eet/inline/racas_livro.baf
+%uv_baf%
+>>>>>>>>
+ACTION_FOR_EACH uv_b IN baldur baldur25 bdbaldur BEGIN
+  OUTER_SET uv_ja = 0 - 1
+  COPY_EXISTING - ~%uv_b%.bcs~ ~override~ SET uv_ja = INDEX_BUFFER (~UVHUMFIM~)
+  ACTION_IF uv_ja < 0 BEGIN EXTEND_TOP ~%uv_b%.bcs~ ~univo_eet/inline/racas_livro.baf~ EVALUATE_BUFFER END
+END
+
+// 4. textos que ja nao eram verdade: as multiclasses (CDTweaks 2357) e a classe dupla (2371) sao de todas as racas da tela
+DEFINE_ACTION_FUNCTION uv_fala_troca INT_VAR ref = 0 STR_VAR de = ~~ para = ~~ BEGIN
+  ACTION_GET_STRREF ref uv_velho
+  OUTER_SET uv_ja = 0 - 1
+  OUTER_SET uv_ha = 0 - 1
+  OUTER_PATCH_SAVE uv_novo ~%uv_velho%~ BEGIN
+    SET uv_ja = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%para%~)
+    PATCH_IF uv_ja < 0 BEGIN
+      SET uv_ha = INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%de%~)
+      REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~%de%~ ~%para%~
+    END
+  END
+  ACTION_IF uv_ja < 0 AND uv_ha < 0 BEGIN FAIL ~racas_livro: a fala %ref% mudou, falta "%de%"~ END
+  ACTION_IF uv_ja < 0 BEGIN STRING_SET_EVALUATE ref ~%uv_novo%~ END
+END
+OUTER_TEXT_SPRINT uv_bonus ~duplicar a classe e ser multiclasse.
+
+Vantagens:
+ 110% da experiência, para o humano sem sub-raça
+
+Desvantagens:
+ nenhuma~
+LAF uv_fala_troca INT_VAR ref = 9550 STR_VAR de = ~avançar como qualquer classe, e são a única raça que podem duplicar classes. Os .~ para = EVAL ~avançar em qualquer classe, %uv_bonus%~ END
+LAF uv_fala_troca INT_VAR ref = 209550 STR_VAR de = ~duplicar a classe e ser multiclasse.~ para = EVAL ~%uv_bonus%~ END
+OUTER_TEXT_SPRINT uv_todas ~Humanos, elfos, meio-elfos, anões, halflings, gnomos e meio-orcs podem duplicar a classe.~
+LAF uv_fala_troca INT_VAR ref = 10811 STR_VAR de = ~Apenas humanos podem duplicar classe.~ para = EVAL ~%uv_todas%~ END
+LAF uv_fala_troca INT_VAR ref = 210811 STR_VAR de = ~Apenas humanos podem duplicar a classe.~ para = EVAL ~%uv_todas%~ END
+ACTION_FOR_EACH uv_r IN 17244 217244 BEGIN
+  LAF uv_fala_troca INT_VAR ref = uv_r STR_VAR de = ~Apenas semi-humanos podem ser personagens de multiclasse.~ para = ~Humanos também podem ser personagens de multiclasse.~ END
+END
+LAF uv_fala_troca INT_VAR ref = 102502 STR_VAR de = ~se tornam lutadores/ilusionistas~ para = ~se tornam ladrões/ilusionistas~ END
+LAF uv_fala_troca INT_VAR ref = 102503 STR_VAR de = ~se tornam lutadores/ilusionistas~ para = ~se tornam clérigos/ilusionistas~ END
+
+// 5. recrutaveis: o 600 gravava a sub-raca e o icone, sem os tracos que entraram depois na magia dela. Ganham os mesmos, menos os atributos (o numero publicado ja inclui a raca). Quem recebe a magia inteira por roteiro (1, 2 e 3) fica fora.
+//    anao do escudo e gnomo das rochas: +1 no ataque contra os inimigos da raca e a defesa do item 1. elfo e meio-elfo da lua: Luzes Dancantes, e sai o +10 sem livro. meio-elfo do bosque: Passo Ligeiro. avariel: 85% da experiencia, como a Viconia paga os 80% do drow.
+DEFINE_PATCH_FUNCTION uv_racas_efeito INT_VAR opcode = 0 parameter1 = 0 parameter2 = 0 special = 0 BEGIN // o uv_efeito do 600, com o campo special; o ADD_CRE_EFFECT do WeiDU levava 1 s por efeito nestas fichas
+  READ_LONG 0x2c4 uv_eo
+  READ_LONG 0x2c8 uv_en
+  SET uv_fim = uv_eo + uv_en * 264
+  INSERT_BYTES uv_fim 264
+  PATCH_FOR_EACH uv_o IN 0x2a0 0x2a8 0x2b0 0x2b8 0x2bc BEGIN
+    READ_LONG uv_o uv_v
+    PATCH_IF uv_v >= uv_fim BEGIN WRITE_LONG uv_o (uv_v + 264) END
+  END
+  WRITE_LONG 0x2c8 (uv_en + 1)
+  WRITE_LONG (uv_fim + 0x08) opcode
+  WRITE_LONG (uv_fim + 0x0c) 2
+  WRITE_LONG (uv_fim + 0x14) parameter1
+  WRITE_LONG (uv_fim + 0x18) parameter2
+  WRITE_LONG (uv_fim + 0x1c) 9
+  WRITE_SHORT (uv_fim + 0x24) 100
+  WRITE_LONG (uv_fim + 0x40) special
+  WRITE_LONG (uv_fim + 0x80) (0 - 1)
+  WRITE_LONG (uv_fim + 0x84) (0 - 1)
+  WRITE_LONG (uv_fim + 0x9c) (0 - 1)
+  WRITE_LONG (uv_fim + 0xc4) 1
+END
+COPY_EXISTING_REGEXP GLOB ~^\(aerie\|coran\|xan\|kagain\|yeslic\|korgan\|quayle\|tiax\|glint\|jan\|khalid\|jaheir?\|neera\)[0-9_b]*\.cre$~ ~override~ // os do 600 (uv_quem) com estas sub-racas; o teste confere que nao falta nenhum
+  PATCH_IF SOURCE_SIZE > 0x2d4 AND BYTE_AT 0x33 = 1 AND INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~SUBRACE~) > 0 BEGIN
+    READ_LONG 0x2c4 uv_o
+    READ_LONG 0x2c8 uv_q
+    SET uv_s = 0
+    SET uv_ja = 0
+    FOR (i = 0; i < uv_q; ++i) BEGIN
+      READ_LONG (uv_o + i * 0x108 + 8) x
+      PATCH_IF x = 187 BEGIN
+        READ_ASCII (uv_o + i * 0x108 + 0xa0) uv_v (32) NULL
+        PATCH_IF ~%uv_v%~ STRING_EQUAL_CASE ~SUBRACE~ BEGIN READ_LONG (uv_o + i * 0x108 + 0x14) uv_s END
+      END
+      PATCH_IF x = 219 OR x = 104 BEGIN SET uv_ja = 1 END
+      PATCH_IF x = 59 OR x = 275 BEGIN
+        READ_LONG (uv_o + i * 0x108 + 0x14) uv_v1
+        SET $uv_dez(~%i%~) = uv_v1
+      END ELSE BEGIN SET $uv_dez(~%i%~) = 0 END
+    END
+    PATCH_IF uv_s = 11 BEGIN FOR (i = 0; i < uv_q; ++i) BEGIN PATCH_IF $uv_dez(~%i%~) = 10 BEGIN WRITE_LONG (uv_o + i * 0x108 + 0x14) 0 END END END
+    PATCH_IF (uv_s = 15 OR uv_s = 17) AND uv_ja = 0 BEGIN
+      PATCH_FOR_EACH uv_r IN 165 111 161 143 112 BEGIN // bugbear, hobgoblin, goblin; o orc e do anao, o kobold do gnomo
+        PATCH_IF !(uv_r = 143 AND uv_s = 17) AND !(uv_r = 112 AND uv_s = 15) BEGIN LPF uv_racas_efeito INT_VAR opcode = 178 parameter1 = uv_r parameter2 = 4 special = 1 END END
+      END
+      PATCH_FOR_EACH uv_r IN 113 129 142 192 199 110 165 BEGIN
+        PATCH_IF (uv_r != 110 AND uv_r != 165) OR uv_s = 17 BEGIN LPF uv_racas_efeito INT_VAR opcode = 219 parameter1 = uv_r parameter2 = 4 special = 2 END END
+      END
+    END
+    PATCH_IF uv_s = 14 AND uv_ja = 0 BEGIN LPF uv_racas_efeito INT_VAR opcode = 104 parameter1 = 85 parameter2 = 2 END END
+    PATCH_IF uv_s = 11 OR uv_s = 18 OR uv_s = 19 BEGIN
+      SPRINT uv_poder ~UVDLUZ~
+      PATCH_IF uv_s = 19 BEGIN SPRINT uv_poder ~UVPASSO~ END
+      PATCH_IF INDEX_BUFFER (EXACT_MATCH ~%uv_poder%~) < 0 BEGIN
+        ADD_KNOWN_SPELL ~%uv_poder%~ #0 ~innate~
+        ADD_MEMORIZED_SPELL ~%uv_poder%~ #0 ~innate~
+      END
+    END
+  END
+BUT_ONLY
+
+// 6. kobold: +1 de armadura natural (System Reference Document 3.5, Monsters, Kobold: "+1 natural armor bonus"). Perdia em tudo para o meio-elfo do bosque. O mesmo efeito do gerar_racas.py, no mesmo lugar: num jogo montado do zero a magia ja o traz.
+ACTION_IF FILE_EXISTS_IN_GAME ~uvrkob.spl~ BEGIN
+  COPY_EXISTING ~uvrkob.spl~ ~override~
+    READ_LONG 0x64 ab
+    READ_LONG 0x6a fx
+    READ_SHORT (ab + 0x1e) quantos
+    SET ja = 0
+    FOR (i = 0; i < quantos; ++i) BEGIN READ_SHORT (fx + i * 0x30) x PATCH_IF x = 0 BEGIN SET ja = 1 END END
+    PATCH_IF ja = 0 BEGIN LPF ADD_SPELL_EFFECT INT_VAR opcode = 0 target = 2 power = 1 parameter1 = 1 timing = 9 resist_dispel = 2 insert_point = quantos END END
+  BUT_ONLY
+  OUTER_SET uv_ref = 0 - 1
+  COPY_EXISTING - ~m_uvracd.lua~ ~override~
+    SET uv_o = INDEX_BUFFER (CASE_INSENSITIVE EVALUATE_REGEXP ~desc = [0-9]+, magia = 'uvrkob'~)
+    PATCH_IF uv_o >= 0 BEGIN
+      READ_ASCII uv_o uv_t (40)
+      INNER_PATCH ~%uv_t%~ BEGIN REPLACE_EVALUATE CASE_SENSITIVE ~^desc = \([0-9]+\)~ BEGIN SET uv_ref = %MATCH1% END ~~ END
+    END
+  ACTION_IF uv_ref < 0 BEGIN FAIL ~racas_livro: a m_uvracd.lua mudou, nao achei o texto do kobold~ END
+  LAF uv_fala_troca INT_VAR ref = uv_ref STR_VAR de = ~- Classes: ~ para = ~- Couro escamoso: +1 na classe de armadura.
+- Classes: ~ END
+END

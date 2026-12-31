@@ -50,7 +50,7 @@ def conferir(nome, nivel, dia, noite):
             out.append(f"{o_que}: {tem}, o certo e {quer}")
     exige("raca", dia["raca"], gr.RACAS[nome][1])
     exige("vida a mais", dia["vida"][1] - VIDA, r["vida_nivel_1"])  # o motor soma no maximo da ficha, nao deixa efeito
-    exige("CA natural", [e[1:3] for e in ops(dia, 0)], ([(r["ca"], 16)] if r["ca"] < 10 else []) + ([(-1, 0)] if gr.grande(r) else []))
+    exige("CA natural", [e[1:3] for e in ops(dia, 0)], ([(r["ca"], 16)] if r["ca"] < 10 else []) + ([(-1, 0)] if gr.grande(r) else [(1, 0)] if nome == "kobold" else []))
     exige("infravisao", len(ops(dia, 63)), int(any("infravisao" in x for x in r["outros"])))
     exige("experiencia", [e[1:3] for e in ops(dia, 104)], [(50, 2)] if nome in ("ogro mago", "pixie") else [])
     tamanho = [-1] if gr.grande(r) else []  # 2540: o preco do tamanho vale de dia e de noite

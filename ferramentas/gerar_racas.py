@@ -106,6 +106,8 @@ def da_raca(nome, r):
     out += [efeito(171, res=m.encode()) for m in natos(nome)]
     if grande(r):  # SRD 3.5, Size Modifiers: -1 no ataque e na armadura; o componente 2540 poe o mesmo nos jogos ja montados. O dano contra grandes e o 2110, pela raca
         out += [efeito(278, -1), efeito(0, -1)]
+    if nome == "kobold":  # SRD 3.5, Monsters, Kobold: "+1 natural armor bonus". Sem isso perdia em tudo para o meio-elfo do bosque (juiz_racas.py). O 2460 poe o mesmo nos jogos ja montados
+        out.append(efeito(0, 1))
     return out
 
 
@@ -269,6 +271,8 @@ def descricao(nome, r):
         t.append(f"- Como ladrão: {l}.")
     if grande(r):
         t.append("- Tamanho grande: -1 no ataque e na classe de armadura, e sofre o dano que as armas causam em criaturas grandes.")
+    if nome == "kobold":
+        t.append("- Couro escamoso: +1 na classe de armadura.")
     t += ["- Classes: " + ", ".join(bonito(c) for c in [*r["niveis"], *(m for m in r["multi"] if m not in SEM_MOTOR)]) + ".", "", "Fonte: The Complete Book of Humanoids" + (" e Player's Option: Skills & Powers." if nome in ("pixie", *NATURAL) else ".")]
     return "\n".join(t)
 

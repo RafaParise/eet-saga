@@ -186,9 +186,8 @@ LAF uv_racas_troca INT_VAR numero = 19 STR_VAR de = ~Vantagens:
  Passo Ligeiro 1/dia
  +5 Mover-se~ END
 LAF uv_racas_troca INT_VAR numero = 8 STR_VAR de = ~Vantagens:
- +5 Achar~ para = ~Vantagens:
- +1 Sabedoria
- +5 Achar~ END
+ +5 Achar Armadilhas (para ladrões)~ para = ~Vantagens:
+ +1 Sabedoria~ END
 LAF uv_racas_troca INT_VAR numero = 3 STR_VAR de = ~90% da experiência~ para = ~80% da experiência~ END
 LAF uv_racas_troca INT_VAR numero = 9 STR_VAR de = ~50% Resistência à Magia~ para = ~20% Resistência à Magia, mais 5% por nível acima do 3º, até 50%~ END
 

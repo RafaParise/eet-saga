@@ -213,7 +213,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2430 | Itens que nenhuma loja vendia passam a ser vendidos, cada um no jogo em que a força dele cabe |
 | 2440 | Itens dos drow também viram pó com o sétimo e o oitavo da equipe |
 | 2450 | Poderes de criaturas dados a um personagem aparecem no botão, com ícone |
-| 2460 | Meio-elfos, halflings, drow e gnomos das profundezas: nenhuma sub-raça pior em tudo que outra da mesma raça |
+| 2460 | Raças e sub-raças pelos livros: nenhuma pior em tudo que outra, o Humano com 110% da experiência e os companheiros com os traços da sub-raça deles |
 | 2470 | Preconceito de raça: quem estranha drow, duergar, meio-orc, goblin, ogro ou tiefling solta um comentário depois da conversa |
 | 2480 | O último gesto de conjurar do monge e dos elmos antigos aponta para o lado certo |
 | 2490 | Itens de usar: o preço da Essência Espiritual vale a cura que ela dá |

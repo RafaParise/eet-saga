@@ -4,6 +4,9 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Racas_livro: efeito nas fichas sem o ADD_CRE_EFFECT (1 s por efeito), so os uv de 6 letras no teste de encanto, e a prova da Sugestão
+- Provar_final: racas-tracos entra na conta
+- P191 e P304: Humano com 110% da experiência, defesa contra gigantes pela raça, companheiros com os tracos da sub-raca, kobold com couro, textos certos e a tabela de todas as características com fonte
 - Splprot: o gerador das classes recusa numerar com a aparencia por baixo e o conferente reprova tabela inchada; leva 18d
 - P191: elfos do sol, da lua, do bosque, avariel e meio-drow com o número do livro
 - P191: a Sugestão das classes testa elfo e meio-elfo, e o número contra gigantes dos dois anões diz o que o motor faz

@@ -503,7 +503,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2430: Itens que nenhuma loja vendia passam a ser vendidos, cada um no jogo em que a força dele cabe
 - Componente 2440: Itens dos drow também viram pó com o sétimo e o oitavo da equipe
 - Componente 2450: Poderes de criaturas dados a um personagem aparecem no botão, com ícone
-- Componente 2460: Meio-elfos, halflings, drow e gnomos das profundezas: nenhuma sub-raça pior em tudo que outra da mesma raça
+- Componente 2460: Raças e sub-raças pelos livros: nenhuma pior em tudo que outra, o Humano com 110% da experiência e os companheiros com os traços da sub-raça deles
 - Componente 2470: Preconceito de raça: quem estranha drow, duergar, meio-orc, goblin, ogro ou tiefling solta um comentário depois da conversa
 - Componente 2480: O último gesto de conjurar do monge e dos elmos antigos aponta para o lado certo
 - Componente 2490: Itens de usar: o preço da Essência Espiritual vale a cura que ela dá
@@ -545,7 +545,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 388 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 223 componentes, um a um |
 
-Em números: 875 programas em Python e 3620 testes automáticos.
+Em números: 880 programas em Python e 3632 testes automáticos.
 
 ## Como o trabalho é conferido
 

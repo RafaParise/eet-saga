@@ -10,12 +10,12 @@ ACTION_FOR_EACH m IN sr_dwgld sr_duerg BEGIN
       READ_SHORT (fx + i * 0x30) x
       PATCH_IF x = 219 BEGIN WRITE_LONG (fx + i * 0x30 + 0x2c) 2 SET uv_n += 1 END
     END
-    PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~racas_numeros: %m% com %uv_n% efeitos contra gigantes, esperava 1~ END
+    PATCH_IF uv_n < 1 BEGIN PATCH_FAIL ~racas_numeros: %m% sem efeito contra gigantes~ END // o racas_livro.tph troca o um por varios
   BUT_ONLY
 END
 
 // 2. poder de classe NOSSO que encanta (a Sugestao, nos kits do 2190): 90% do elfo e 30% do meio-elfo, como na SPWI506. O gerador ja o escreve assim; isto conserta a copia onde o 2190 e de antes
-COPY_EXISTING_REGEXP GLOB ~^uv.*\.spl$~ ~override~
+COPY_EXISTING_REGEXP GLOB ~^uv[a-z][a-z][0-9][0-9]\.spl$~ ~override~ // os poderes do gerador (uvje05); os outros 6 mil uv*.spl nao encantam ou ja testam a raca, e reler todos levava minutos
   PATCH_IF SOURCE_SIZE > 0x71 BEGIN
     READ_LONG 0x64 ab
     READ_SHORT 0x68 formas
