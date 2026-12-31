@@ -167,9 +167,23 @@ def protege(d):
     return base + soma
 
 
+CLASSE_IDS = {"FIGHTER": (2, 203), "MONK": (20,), "THIEF": (4, 205), "BEASTMASTER": (12, 209), "RANGER": (12, 209), "PALADIN": (6, 207), "CLERIC": (3, 204), "DIVINER": (1, 202), "MAGE": (1, 202)}  # CLASS.IDS: a classe e o grupo dela
+
+
 def pode(d, classe, mascara=0x4000):
-    """a trava do item deixa esta classe (e este kit) usar"""
-    return not struct.unpack_from("<I", d, 0x1E)[0] & fere.CLASSES[DA_CLASSE[classe]] and not (d[0x29] << 24 | d[0x2B] << 16 | d[0x2D] << 8 | d[0x2F]) & mascara
+    """a trava do item deixa esta classe (e este kit) usar. Conta tambem o efeito 319 (so o dono usa: a armadura da Caelar, a bota do Rasaad) e, no mago, o 145 (a armadura que cala a magia)"""
+    if struct.unpack_from("<I", d, 0x1E)[0] & fere.CLASSES[DA_CLASSE[classe]] or (d[0x29] << 24 | d[0x2B] << 16 | d[0x2D] << 8 | d[0x2F]) & mascara:
+        return False
+    efeitos, (primeiro, quantos) = struct.unpack_from("<I", d, 0x6A)[0], struct.unpack_from("<HH", d, 0x6E)
+    for o in range(efeitos + 48 * primeiro, efeitos + 48 * (primeiro + quantos), 48):
+        op, so_ele, valor, tabela = struct.unpack_from("<H", d, o)[0], d[o + 3], *struct.unpack_from("<iI", d, o + 4)
+        if op == 145 and tabela == 0 and DA_CLASSE[classe] == "mago":
+            return False
+        if op == 319:  # tabela 4 raca (1 humano), 5 classe, 9 kit; 10 e 11 sao uma pessoa pelo nome, nunca o heroi
+            sou = {4: valor == 1, 5: valor in CLASSE_IDS[classe], 9: valor == mascara}.get(tabela, False)
+            if sou != bool(so_ele):
+                return False
+    return True
 
 
 def maldito(d):

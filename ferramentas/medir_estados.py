@@ -2,7 +2,7 @@
 """medir_estados.py - P391, em partida: que estados da SPLSTATE.IDS o proprio motor poe com cada efeito, e se a marca "ja vi que e imune" chega a quem e imune.
 
 Uso: python3 ferramentas/medir_estados.py COPIA DESTINO      ~1 min; so le a copia, e os feiticos de medir saem no fim
-Escreve DESTINO/estados.json: {"motor": {efeito: [estados]}, "marca": {feitico: [estados]}}. Saida 0 = mediu; 2 = sem prova.
+Escreve DESTINO/estados.json: {"motor": {efeito: [estados]}, "marca": {feitico: [estados]}}. Saida 0 = mediu; 1 = quem o 2790 consertou nao pos o estado; 2 = sem prova.
 O estado se le por dentro: um feitico pergunta pelos 256 (326 com a linha SPLSTATE=n) e cada sim grava uma variavel global. O controle positivo e o 328.
 Cada caso numa criatura so dele: no heroi, sozinho na equipe, o sono encerra a partida (31/12).
 """
@@ -29,7 +29,10 @@ ESTATISTICAS = {58: "stat HELD", 62: "stat ENTANGLE", 63: "stat SANCTUARY", 66: 
 # feitico, estado de imunidade: lancados em quem tem a imunidade
 MARCAS = {"spwi104": "CHARM_IMMUNITY", "spwi205": "PANIC_IMMUNITY", "spwi306": "HOLD_IMMUNITY", "spwi312": "SLOW_IMMUNITY", "spwi612": "SILENCE_IMMUNITY", "spwi522": None, "spwi701": None, "spwi902": None}
 DURA, ESPERA = 4, 3500
-CASOS = [*EFEITOS, *MARCAS]
+# P391, componente 2790: quem voltou a por o seu estado (docs/estados-fontes.json), um de cada familia
+POSTOS = {"sppr313": ["DO_NOT_CURE_BLINDNESS"], "spin788": ["DO_NOT_TARGET_SPELLS"], "potn08": ["POTION_OF_HEALING"], "potn52": ["POTION_OF_HEALING"], "dw#ptn08": ["POTION_OF_HEALING"], "spcl238": ["FLAMING_FISTS"],
+          "spin646": ["DEAD_MAGIC_AREA"], "bdgasfor": ["GASEOUS_FORM"], "#reciteb": ["DETRIMENTAL_RECITATION"], "spwi213": ["NAUSEA"], "spin957": ["NAUSEA"], "spcl101": ["BARD_SONG"], "uvqcl1": ["BLADE_SONG"]}
+CASOS = [*EFEITOS, *MARCAS, *POSTOS]
 NEUTRO = 128
 
 
@@ -67,8 +70,13 @@ def fases(casos):
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end")]
     for n in casos:
         i = CASOS.index(n)
+        eu = lambda acao, i=i: E(f'ActionOverride("uvzc{i:02d}",{acao})')  # noqa: E731
         aplica = lambda r, i=i: E(f'ApplySpellRES("{r}","uvzc{i:02d}")')  # noqa: E731
         out.append((1000, E(f'ActionOverride(Player1,CreateCreatureObjectOffset("uvzc{i:02d}",Player1,[60.40]))')))
+        if n in POSTOS:
+            usa = [(300, eu(f'CreateItem("{n}",1,0,0)')), (2500, eu(f'UseItem("{n}",Myself)'))] if n[:4] in ("potn", "dw#p") else [(1500, aplica(n))]
+            out += [*usa, (1500, aplica("uvzsonda")), (500, le(n)), (300, eu("DestroySelf()"))]
+            continue
         out += [(ESPERA, aplica(f"uvze{i:02d}"))] if n in EFEITOS else [(300, aplica(f"uvzm{i - len(EFEITOS):02d}")), (6000, E(f'ActionOverride("uvzc{i:02d}",ReallyForceSpellRES("{n}",Myself))')) if n in EM_SI else (ESPERA, aplica(n))]
         out += [(500, le(n)), (300, E(f'ActionOverride("uvzc{i:02d}",DestroySelf())'))]
     return [*out, (400, "uvLog('fim')")]
@@ -106,13 +114,17 @@ def main(argv=None):
     v = {k: x for y in saiu.values() for k, x in ler(y).items()}
     sempre = set(v.get("nada", ()))
     d = {k: [nome.get(x, str(x)) for x in xs if x not in sempre] for k, xs in v.items()}
-    out = {"motor": {k: d.get(k) for k in EFEITOS if k in casos}, "marca": {k: d.get(k) for k in MARCAS if k in casos}, "ja tinha": [nome.get(x, str(x)) for x in sempre]}
+    out = {"motor": {k: d.get(k) for k in EFEITOS if k in casos}, "marca": {k: d.get(k) for k in MARCAS if k in casos}, "posto": {k: d.get(k) for k in POSTOS if k in casos}, "ja tinha": [nome.get(x, str(x)) for x in sempre]}
     (a.destino / "estados.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    for parte in ("motor", "marca"):
+    for parte in ("motor", "marca", "posto"):
         for k, x in out[parte].items():
             print(f"{parte} {k}: {'SEM PROVA' if x is None else ' '.join(x) or 'nenhum'}")
     print("ja tinha:", *out["ja tinha"])
-    return 0 if out["motor"]["controle"] == [nome.get(200, "200")] and None not in out["motor"].values() else 2
+    faltou = [k for k, xs in out["posto"].items() if xs is not None and not set(POSTOS[k]) <= set(xs)]
+    if faltou:
+        print("SEM O ESTADO:", *faltou)
+        return 1
+    return 0 if None not in out["posto"].values() and out["motor"]["controle"] == [nome.get(200, "200")] and None not in out["motor"].values() else 2
 
 
 if __name__ == "__main__":

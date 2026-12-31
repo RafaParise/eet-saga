@@ -1,0 +1,68 @@
+"""provar_estados.py (P391): a conta da memoria do mago, o contador do feitico e o julgamento, sem abrir o jogo"""
+import json
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import medir_estados as me  # noqa: E402
+import provar_estados as p  # noqa: E402
+
+
+def cre(vida=100, magias=()):
+    b = bytearray(0x2D4)
+    struct.pack_into("<HH", b, 0x24, vida, vida)
+    struct.pack_into("<II", b, 0x2B0, len(b), len(magias))
+    return bytes(b) + b"".join(n.encode().ljust(8, b"\0") + struct.pack("<I", f) for n, f in magias)
+
+
+def test_so_petrifica_e_a_conta_do_que_ele_lancou():
+    d = p.so_petrifica(cre(magias=[("SPWI104", 1), ("SPWI612", 1), ("SPWI605", 0)]))
+    assert [d[0x2D4 + 12 * i:0x2DC + 12 * i].rstrip(b"\0") for i in range(3)] == [b"SPWI104", b"SPWI604", b"SPWI604"]
+    assert [struct.unpack_from("<I", d, 0x2DC + 12 * i)[0] for i in range(3)] == [0, 1, 1] and p.lancou(d) == 0
+    gasto = bytearray(d)
+    struct.pack_into("<I", gasto, 0x2DC + 12, 0)
+    assert p.lancou(bytes(gasto)) == 1
+
+
+def test_o_contador_entra_no_fim_do_feitico():
+    spl = p.cl.cabeca([(1, me.ef(142))], alvo=5, alcance=1)
+    novo = p.com_conta(spl, "UVX")
+    oh = struct.unpack_from("<I", novo, 0x64)[0]
+    assert struct.unpack_from("<H", novo, oh + 0x1E)[0] == struct.unpack_from("<H", spl, oh + 0x1E)[0] + 1
+    assert struct.unpack_from("<HB", novo, len(novo) - 48) == (265, 1) and len(novo) == len(spl) + 48
+
+
+def cena(mago_v=4, mago_n=1, solto=4, nevoa=(3, 1), golpe=(20, 0), por_s=(4, 2), antes=(0, 0, 30), agora=(30, 0, 0), canta=5, cantando=10):
+    mem = lambda k: cre(400, [("SPWI604", int(i >= k)) for i in range(6)])  # noqa: E731
+    saves, linhas = {}, {}
+    for i, (v, m) in enumerate((("v", mago_v), ("n", mago_n))):
+        saves[v] = [(100, {f"uvqb{v}": cre(20)}), (130, {f"uvqb{v}": cre(20 + 30 * por_s[i]), f"uvqm{v}": mem(m), "uvqalvo": cre(3000)}), (145, {f"uvqg{v}": cre(30), "uvqalvo": cre(3000 - golpe[i])})]
+        linhas[v] = [f"nevoa {nevoa[i]}."]
+    hp, fila = [3000] * 3, []
+    for tirou in (antes, agora, (cantando, 0, 0)):
+        hp = [a - b for a, b in zip(hp, tirou)]
+        fila.append((0, {f"uvqi{k + 1}": cre(x) for k, x in enumerate(hp)}))
+    saves["c"], linhas["c"] = [(0, {"uvqmn": mem(solto)}), *fila], [f"cantou {canta}."]
+    return [x for x, _ in p.julgar(saves, linhas)]
+
+
+def test_julgar():
+    assert cena() == [True] * 5
+    assert cena(mago_n=3)[0] is False
+    assert cena(mago_v=1)[0] is None and cena(solto=0)[0] is None  # sem o defeito no velho, ou com o mago calado, nada se prova
+    assert cena(golpe=(20, 5))[1] is False and cena(nevoa=(3, 2))[1] is False and cena(nevoa=(3, 0))[1] is None
+    assert cena(por_s=(4, 4))[2] is False
+    assert cena(agora=(0, 0, 30))[3] is False and cena(antes=(0, 0, 0))[3] is None
+    assert cena(canta=0)[4] is False and cena(cantando=0)[4] is False
+
+
+def test_partida_incompleta_nao_prova():
+    assert {x for x, _ in p.julgar({"v": [], "n": [], "c": []}, {"v": [], "n": [], "c": []})} == {None}
+
+
+def test_todo_estado_que_voltou_e_medido():
+    """estado novo em docs/estados-fontes.json (volta e canta) sem caso no medir_estados.py reprova; os desvios sao medidos nas MARCAS"""
+    d = json.loads((Path(__file__).resolve().parent.parent / "docs/estados-fontes.json").read_text(encoding="utf-8"))
+    voltam = {x for r in d["volta"] if not set(r["arquivos"]) & set(me.MARCAS) for x in r["estados"]} | set(d["canta"])
+    assert voltam == {x for xs in me.POSTOS.values() for x in xs}

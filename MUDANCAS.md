@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P391: provar_estados.py e 13 estados a mais no medir_estados.py (partidas na fila, sem resultado ainda)
 - Cedilha em Retratos das raças novas
 - P391: 2790 provado em partida numa copia; motivo dos Punhos de Fogo
 - P391: componente 2790, estados que os roteiros perguntam voltam a existir, com fonte e teste (partida em curso)

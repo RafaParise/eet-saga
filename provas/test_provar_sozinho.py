@@ -308,3 +308,20 @@ def test_roteiro_de_espera_sozinho_nao_e_roteiro_de_luta():
     _, r = p.da_area(Areas(iw2001=d), "20orcchf")
     assert b"20TORAKC" in r
     assert p.da_area(Areas(iw2001=area(("20ORCCHF", {0x50: "IWHIDE1"}))), "20orcchf") is None
+
+
+def test_item_de_dono_e_armadura_que_cala_a_magia_ficam_fora():
+    """31/12: as quatro classes lutavam do BG2 em diante com a armadura da Caelar (efeito 319, so ela usa), e o adivinho nao lancava nada (145)"""
+    def com(op, so_ele, valor, tabela):
+        d = bytearray(0x72 + 48)
+        d[:3] = b"ITM"
+        p.struct.pack_into("<I", d, 0x6A, 0x72)
+        p.struct.pack_into("<HH", d, 0x6E, 0, 1)
+        p.struct.pack_into("<HBBiI", d, 0x72, op, 2, so_ele, valor, tabela)
+        return bytes(d)
+    todas = ("MONK", "THIEF", "BEASTMASTER", "DIVINER", "FIGHTER")
+    assert not any(p.pode(com(319, 1, 0, t), c) for t in (10, 11) for c in todas)
+    assert all(p.pode(com(319, 0, 0, 11), c) for c in todas)  # so aquela pessoa NAO usa
+    assert [c for c in todas if p.pode(com(319, 1, 202, 5), c)] == ["DIVINER"] and [c for c in todas if not p.pode(com(319, 0, 4, 5), c)] == ["THIEF"]
+    assert p.pode(com(319, 1, 1, 4), "FIGHTER") and not p.pode(com(319, 1, 2, 4), "FIGHTER")
+    assert [c for c in todas if not p.pode(com(145, 0, 0, 0), c)] == ["DIVINER"] and p.pode(com(145, 0, 0, 1), "DIVINER")
