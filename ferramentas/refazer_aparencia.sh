@@ -1,5 +1,6 @@
 #!/bin/bash
 # Refaz os corpos e os quatro componentes do univo_aparencia NA ORDEM: tira 3, 2, 1 e 0 de uma vez; corpos; poe 0, 1, 2, 3 (o 3 e sempre o ultimo).
+# refazer_aparencia.sh COPIA --so-tirar: so tira os quatro. ANTES de gerar o 2190: com ela por baixo, o numero das linhas do splprot cresce a cada volta (leva 18c, 31/12). Diz quem caiu junto (DEVOLVER da volta).
 # refazer_aparencia.sh COPIA [--sem-corpos]   (em systemd-run, sem limite de tempo: cortar o WeiDU no meio estraga a copia). Saida 0 = tudo instalado e conferido.
 # Quem depende dela cai junto e o WeiDU nao devolve (30/12: o univo_modelos quer o UVCORPO.spl do 3; o 2320 do univo_eet quer o UVOESC.spl do 2). Por isso o que havia e anotado antes e o que
 # faltar no fim volta por ultimo, na ordem do log; faltando um, reprova. Se a queda foi numa rodada anterior: DEVOLVER="mod.tp2:numero ..." diz o que ja nao esta no log.
@@ -17,6 +18,7 @@ fora=(); for n in 3 2 1 0; do if posto $n; then fora+=(--force-uninstall $n); fi
 echo "$(date +%T) tirar ${fora[*]}"
 [ ${#fora[@]} -eq 0 ] || (cd "$C" && ./weidu univo_aparencia/univo_aparencia.tp2 --game . --noautoupdate --no-exit-pause --skip-at-view --use-lang pt_BR --language 0 "${fora[@]}" </dev/null) > "${TIRAR_LOG:-/dev/null}" 2>&1 || true
 for n in 3 2 1 0; do if posto $n; then echo "nao tirou o $n"; exit 1; fi; done
+if [ "${2:-}" = --so-tirar ]; then echo "tirada; caiu junto: $(grep -vxFf <(outros) <<< "$tinha" | tr '\n' ';')"; exit 0; fi
 [ "${2:-}" = --sem-corpos ] || { echo "$(date +%T) corpos"; python3 gerar_corpos.py montar "$C" "$C"; }
 for x in aparencias tintas racas corpo_fica; do echo "$(date +%T) $x"; python3 gerar_$x.py instalar "$C" --aplicar; done
 for x in aparencias tintas racas corpo_fica; do python3 gerar_$x.py conferir "$C"; done

@@ -452,3 +452,11 @@ def test_p341_postura_furias_e_o_que_paladino_patrulheiro_e_ladrao_ganham():
         assert [p.forma(n)[1].dur for n in (1, 2)] == [pl.TURNO, pl.HORA] and {x.op for x in p.forma(2)} == {321, 248, 249}
     for kit in ("THIEF", "ASSASIN", "BOUNTY_HUNTER", "SWASHBUCKLER", "SHADOWDANCER"):
         assert {x.op: x.p1 for x in de(kit, "Esquiva instintiva").niveis[5]} == {86: 15, 87: 15, 88: 15, 89: 15}
+
+
+def test_nao_numera_com_a_aparencia_por_baixo(tmp_path, monkeypatch, capsys):
+    """31/12, leva 18c: a reserva da aparencia por baixo empurrou as linhas do 2190 de 235 para 247"""
+    tabela = "2DA V1.0\n*\n STAT VALUE RELATION\n" + "".join(f"{i}_UV_VAGA 0 0 0\n" for i in range(5))
+    monkeypatch.setattr(c, "Leitor", lambda _: type("L", (), {"ler": lambda s, *_: tabela.encode()})())
+    monkeypatch.setattr(c, "gravar", lambda *_: pytest.fail("gerou com a tabela inchada"))
+    assert c.main(["montar", str(tmp_path), str(tmp_path / "x")]) == 1 and "--so-tirar" in capsys.readouterr().out

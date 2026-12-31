@@ -21,6 +21,12 @@ def test_acusa_a_linha_fora_do_numero():
     assert lf.fora_do_lugar(tabela(2) + "3_UV_A 34 -1 3\n4_UV_B 34 -1 0\n") == [(2, "3_UV_A"), (3, "4_UV_B")]
 
 
+def test_acusa_a_tabela_inchada():
+    vaga = "".join(f"{i}_UV_VAGA 0 0 0\n" for i in range(3, 6))
+    assert lf.inchada(tabela(256)) == [] and lf.inchada(tabela(3) + "3_UV_VAGA 0 0 0\n") == []
+    assert len(lf.inchada(tabela(257))) == 1 and "3 vagas" in lf.inchada(tabela(3) + vaga)[0]
+
+
 def test_reserva_entra_uma_vez_e_antes_da_primeira():
     t = lf.com_reserva(FIXO)
     assert t.index(lf.MARCA) < t.index("3_UV_A") and lf.com_reserva(t) == t

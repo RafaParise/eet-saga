@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Splprot: o gerador das classes recusa numerar com a aparencia por baixo e o conferente reprova tabela inchada; leva 18d
 - P191: elfos do sol, da lua, do bosque, avariel e meio-drow com o número do livro
 - P191: a Sugestão das classes testa elfo e meio-elfo, e o número contra gigantes dos dois anões diz o que o motor faz
 - Teste do 2690: os nomes do menu saem das fichas, na grafia que estiver

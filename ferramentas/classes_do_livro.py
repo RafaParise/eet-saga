@@ -875,6 +875,10 @@ def conferir(l):
 
 def main(a):
     if len(a) == 3 and a[0] == "montar":
+        cheia = linhas_fixas.inchada(Leitor(Path(a[1])).ler("splprot", "2da").decode("latin1"))
+        if cheia:  # com a aparencia por baixo o primeiro numero nasceria 12 linhas adiante e a tabela estouraria la no 2280 (31/12)
+            print("splprot.2da:", *cheia, "Tire a aparencia antes: refazer_aparencia.sh COPIA --so-tirar")
+            return 1
         m = gravar(Path(a[1]), Path(a[2]))
         print(len(pl.PODERES), "poderes,", len(m.spl), "feiticos,", len(m.menus), "menus,", len(m.linhas), "classes e kits")
         return 0
