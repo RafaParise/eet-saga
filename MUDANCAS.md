@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- FALAS: a regra da Jaheira
+- P385 a P388: a regra da Jaheira vale para todos, aprovada por ele
+- FALAS: so a nomenclatura
+- P385 a P388: título próprio sem mudar a classe; onde mora o nome
 - FALAS: classes dos recrutáveis
 - P387 (recrutáveis com classe própria) e P388 (mod do Deathbringer) registrados
 - Três perguntas esperando o Rafael
