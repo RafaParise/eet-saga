@@ -590,7 +590,7 @@ def main(argv=None):
     ap.add_argument("--invocados", type=int, default=tl.QUANTOS_BICHOS, help="no Legado, o teto de invocados ao mesmo tempo")
     ap.add_argument("--teia", action="store_true", help="no Legado, os magos travam o chao com Teia e quem bate so ataca quem chega perto (o jeito do Rafael)")
     ap.add_argument("--sem-santuario", action="store_true", help="no Legado, o clerigo sem Santuario (o piloto ate 31/12, 1h), para comparar")
-    ap.add_argument("--heroi", choices=("guerreiro", "clerigo"), default="guerreiro", help="quem e o protagonista contra o Balthazar e o Irenicus, que o cacam")
+    ap.add_argument("--heroi", choices=("guerreiro", "clerigo"), default="clerigo", help="quem e o protagonista contra o Balthazar e o Irenicus, que o cacam. 31/12: com o Guerreiro, 0 em 7 no Balthazar; com o clerigo, 1 em 4")
     ap.add_argument("--classe", choices=sorted(NOME_DA_CLASSE), help="P113, no Legado: esta classe no lugar do patrulheiro (FIGHTER = o controle); use um DESTINO por classe")
     ap.add_argument("--fichas", type=Path, default=Path.home() / ".cache/nucleo-medidas/p324/legado-farta/fichas", help="as fichas subidas pela provar_sozinho.py")
     ap.add_argument("--so-comparar", action="store_true")
