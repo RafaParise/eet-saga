@@ -14,6 +14,7 @@ Uso: python3 provar_sozinho.py COPIA DESTINO [--classes MONK,THIEF] [--lutas bg1
 Saida 0 = cada classe venceu toda luta que o controle venceu; 1 = perdeu alguma que ele venceu; 2 = falta prova
 """
 import argparse
+import json
 import re
 import shutil
 import struct
@@ -382,6 +383,14 @@ def degraus():
     return [XPS[i:i + GUARDA] for i in range(0, len(XPS), GUARDA)]
 
 
+def conta_para_o_nivel(xp, raca, tabela=None):
+    """a experiencia que o motor usa para o nivel: a raca do livro soma ou tira (humano, 110% desde a leva 18), e a ficha guarda o numero sem a conta"""
+    if raca != 1:
+        sys.exit(f"SEM PROVA: a ficha da subida e da raca {raca}, e so sei a conta do humano")
+    tabela = tabela or json.loads((Path.home() / "Projetos/Enhanced Edition Trilogy (EET)/docs/racas-tracos.json").read_text(encoding="utf-8"))
+    return xp * tabela["tracos"]["Humano"].get("experiência", [100])[0] // 100
+
+
 def subir(copia, destino, classes):
     """{(classe, experiencia): ficha} pela tela do jogo; guarda em destino/fichas e so refaz o que faltar"""
     import provar_progressao as pp
@@ -420,8 +429,8 @@ def subir(copia, destino, classes):
             fs = {pp.v.c.txt(f[0x280:0x2A0]): f for _, f in pp.v.criados(pp.v.gam_de(s).read_bytes())}
             for i, c in enumerate(grupo):
                 f = fs[f"{pp.v.MARCA}{i}"]
-                if f[0x234] != pp.nivel_de(x, c[3][0], q):
-                    sys.exit(f"SEM PROVA: {c[0]} com {q} de experiencia ficou no nivel {f[0x234]}, a tabela da {pp.nivel_de(x, c[3][0], q)}")
+                if f[0x234] != (certo := pp.nivel_de(x, c[3][0], conta_para_o_nivel(q, f[0x272]))):
+                    sys.exit(f"SEM PROVA: {c[0]} com {q} de experiencia ficou no nivel {f[0x234]}, a tabela da {certo}")
                 arq(c[0], q).write_bytes(f)
     return {(c, x): arq(c, x).read_bytes() for c in classes for x in XPS}
 

@@ -1,6 +1,8 @@
 """provar_sozinho.py sem jogo: a ficha remontada, a roupa, o piloto e o julgamento"""
 import struct
 
+import pytest
+
 import provar_sozinho as p
 
 
@@ -253,3 +255,11 @@ def test_na_equipe_o_piloto_bate_na_ordem_dela():
     b = p.piloto([], "POTN52", (), alvos=("Isair2", "Madae2")).split("END\n")
     q = [i for i, x in enumerate(b) if "AttackReevaluate" in x]
     assert ['"Isair2"' in b[q[0]], '"Madae2"' in b[q[1]], "NearestEnemyOf" in b[q[2]], len(q)] == [True, True, True, 3]
+
+
+def test_o_nivel_conta_a_experiencia_da_raca():
+    """31/12: o monge humano com 214 mil saiu no 9o nivel (225 mil) e a prova parou: a conta era a de antes dos 110% do humano"""
+    t = {"tracos": {"Humano": {"experiência": [110, "dmg2"]}}}
+    assert p.conta_para_o_nivel(214000, 1, t) == 235400 and p.conta_para_o_nivel(214000, 1, {"tracos": {"Humano": {}}}) == 214000
+    with pytest.raises(SystemExit):
+        p.conta_para_o_nivel(214000, 2, t)
