@@ -6,6 +6,7 @@ Duas etapas:
   lutas   a pessoa veste so o que se alcanca ate aquele jogo (armas_de_mao.alcance), memoriza magias da lista MAGIAS que a classe pode aprender, bebe, se prepara, luta.
           O guerreiro puro e o CONTROLE: a luta que ele tambem perde nao diz nada contra a classe
 Experiencia: quem viaja sozinho recebe a da equipe inteira, ate o teto de cada jogo.
+  Desde 31/12 os numeros partem do save do Rafael (214 mil ao sair das Black Pits) e da metade do que cada jogo tem (experiencia_por_jogo.py), na ordem BG1, Vale, Dragonspear, BG2, Vale 2, Trono. E o MINIMO: e a parte de cada um numa equipe de seis; sozinho ganha mais. Placares de antes = gente abaixo do real.
 Dificuldade: Legado de Bhaal, a unica em que o Rafael joga (30/12, 21h: "Legado de Bhaal e Heart of Winter, eu so jogo nessa dificuldade"); --insano volta a de antes. A luta so conta se o jogo disser em qual estava.
 Piloto: gasta o que a ficha TEM (HaveSpellRES), primeiro o que protege, antes da luta; ataca com a arma; o BDDEFAI do proprio jogo cobre o resto. Um jogador de verdade faz melhor: vencer prova que da; perder pede olhar a luta.
 NAO VE: armadilha, fuga, descanso no meio, luta em que o lugar ajuda.
@@ -33,24 +34,24 @@ SARE = pca.CHEFES["sarevok"]
 # quem luta = o chefe e quem a area de verdade poe ao lado dele (ate 600 passos, ate quatro; lido nas .are em 30/12). O Mulahey grita por ajuda, e a area nao tem ninguem perto; a Ashatiel e duelo no proprio jogo
 # luta: (jogo do arsenal, experiencia de quem vem sozinho, quem luta, {globais}, quem tem de morrer)
 LUTAS = {
-    "bg1-comeco": ("BG1", 20000, ("mulahe",), {}, "Mulahey"),
-    "bg1-meio": ("BG1", 90000, ("davaeo", "dw#davho", "dw#davho"), {}, "Davaeorn"),
-    "bg1-fim": ("BG1", 161000, SARE[3], SARE[4], "Sarevok"),
-    "sod-comeco": ("Dragonspear", 161000, ("bdkorlas",), {}, "BDKORLAS"),
-    "sod-meio": ("Dragonspear", 300000, ("bdashati",), {}, "BDASHATI"),
-    "sod-fim": ("Dragonspear", 500000, ("bdbelhif",), {}, "BDBELHIF"),
-    "bg2-comeco": ("BG2", 500000, ("duecla01",), {}, "DuegarClanChief"),
-    "bg2-meio": ("BG2", 1800000, ("c6bodhi",), {}, "c6bodhi"),
+    "bg1-comeco": ("BG1", 214000, ("mulahe",), {}, "Mulahey"),
+    "bg1-meio": ("BG1", 300000, ("davaeo", "dw#davho", "dw#davho"), {}, "Davaeorn"),
+    "bg1-fim": ("BG1", 387000, SARE[3], SARE[4], "Sarevok"),
+    "sod-comeco": ("Dragonspear", 1500000, ("bdkorlas",), {}, "BDKORLAS"),
+    "sod-meio": ("Dragonspear", 1650000, ("bdashati",), {}, "BDASHATI"),
+    "sod-fim": ("Dragonspear", 1800000, ("bdbelhif",), {}, "BDBELHIF"),
+    "bg2-comeco": ("BG2", 1800000, ("duecla01",), {}, "DuegarClanChief"),
+    "bg2-meio": ("BG2", 2400000, ("c6bodhi",), {}, "c6bodhi"),
     "bg2-fim": ("BG2", 2950000, ("hellslay",), {}, None),
-    "tob-comeco": ("Trono de Bhaal", 2950000, ("illasera",), {}, "illasera"),
+    "tob-comeco": ("Trono de Bhaal", 4450000, ("illasera",), {}, "illasera"),
     "tob-meio": ("Trono de Bhaal", 5000000, ("yaga01",), {"YagaShuraHeart": 3}, "yaga01"),
     "tob-fim": ("Trono de Bhaal", 8000000, ("balth",), {}, "balth"),
-    "iwd1-comeco": ("Icewind Dale 1", 300000, ("tanarri",), {}, "Yxunomei"),
-    "iwd1-meio": ("Icewind Dale 1", 500000, ("malavon", "umberhlk", "umberhlk", "umberhlk"), {}, None),
-    "iwd1-fim": ("Icewind Dale 1", 1000000, ("belhif",), {}, None),
+    "iwd1-comeco": ("Icewind Dale 1", 387000, ("tanarri",), {}, "Yxunomei"),
+    "iwd1-meio": ("Icewind Dale 1", 950000, ("malavon", "umberhlk", "umberhlk", "umberhlk"), {}, None),
+    "iwd1-fim": ("Icewind Dale 1", 1500000, ("belhif",), {}, None),
     "iwd2-comeco": ("Icewind Dale 2", 2950000, ("20orcchf", "20orcach", "20orcach", "20orcwar", "20orcshm"), {}, None),
-    "iwd2-meio": ("Icewind Dale 2", 2950000, ("41sheri", "41priesf", "41priesf", "41barwar", "41barwar"), {}, None),
-    "iwd2-fim": ("Icewind Dale 2", 2950000, ("63isarn2", "63madan2"), {"SH_Teleported_To_6303": 2}, None),
+    "iwd2-meio": ("Icewind Dale 2", 3700000, ("41sheri", "41priesf", "41priesf", "41barwar", "41barwar"), {}, None),
+    "iwd2-fim": ("Icewind Dale 2", 4450000, ("63isarn2", "63madan2"), {"SH_Teleported_To_6303": 2}, None),
 }
 VENCE = {"bg2-fim": "DEFEATEDJON", "iwd1-fim": "IWDEET_IWD1_COMPLETE", "iwd2-fim": "UVFIM", "bg2-meio": "UVFIM"}  # quem cai de outro jeito que nao a morte
 QUASE = {"iwd2-fim": (pca.FIM["gemeos"], 25), "bg2-meio": (("c6bodhi",), 10)}  # quem, e abaixo de quantos % acaba. A Bodhi no Insano se cura INTEIRA abaixo de 10 de vida ate a conversa da fuga acontecer, e aqui nao ha conversa

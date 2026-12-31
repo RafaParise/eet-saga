@@ -406,3 +406,31 @@ def test_quem_bate_vai_atras_do_chefe_que_se_teletransporta():
     assert r.index("AttackReevaluate") < r.index('MoveToObject("EEBELHI1")') < r.rindex("MoveToPoint")  # bate se ve; senao vai atras; so entao o meio
     assert "MoveToObject" not in p.roteiro(("balth",), legado=True)
     assert set(p.PERSEGUE) == {"belhifet-vale"}
+
+
+def _linha(arma, flecha, rodada, dura, **mais):
+    return {"nivel": 1, "tipo": "arco longo", "pontos": 5, "arma": arma, "nome": arma, "municao": flecha, "dura": dura, "rodada": rodada, "chance": 0.5, "marca": "", **mais}
+
+
+def test_arco_um_por_pessoa_com_a_melhor_flecha_primeiro_e_a_que_nao_acaba_depois():
+    linhas = [_linha("a1", "boa", 30, False), _linha("a1", "comum", 20, True), _linha("a2", "comum", 25, True), _linha("raro", "boa", 90, False), _linha("longe", "comum", 80, True), _linha("efeito", "comum", 70, True, marca="*"),
+              _linha("curto", "comum", 60, True, tipo="arco curto"), _linha("nivel30", "comum", 99, True, nivel=30)]
+    v = p.arcos_de(linhas, 1, {"a1", "a2", "raro", "efeito", "curto", "nivel30"}, 3, lambda f: 40)
+    assert [x["arq"] for x in v] == ["a2", "a1"]
+    assert v[1]["aljava"] == (("boa", 40), ("comum", 40), ("comum", 40))
+
+
+def test_a_aljava_vai_para_os_tres_lugares_dela_com_a_quantidade():
+    nua = bytearray(0x2D4 + 80)
+    struct.pack_into("<I", nua, 0x2B8, 0x2D4)
+    b = p.pessoa(nua, lambda *_: bytes(264), 2, 9, {"arq": "bow07", "duas": True}, 104, 1, 12, (1, 2, 3, 4, 5), False, aljava=(("arow01", 40), ("arow02", 20), ("arow02", 20)))
+    onde, = struct.unpack_from("<I", b, 0x2BC)
+    vagas, = struct.unpack_from("<I", b, 0x2B8)
+    lidos = [struct.unpack_from("<8sHH", b, onde + 20 * struct.unpack_from("<H", b, vagas + 2 * (p.ALJAVA + i))[0]) for i in range(3)]
+    assert [(q.split(b"\0")[0], n) for q, _, n in lidos] == [(b"AROW01", 40), (b"AROW02", 20), (b"AROW02", 20)]
+
+
+def test_quem_atira_nao_espera_e_se_afasta():
+    com, sem = p.roteiro(("x",), legado=True, arco=True), p.roteiro(("x",), legado=True)
+    assert "UVESPERA" not in com and "RunAwayFrom(NearestEnemyOf(Myself),20)" in com and 'AttackReevaluate("x",30)' in com
+    assert "UVESPERA" in sem and "RunAwayFrom(NearestEnemyOf(Myself),20)" not in sem

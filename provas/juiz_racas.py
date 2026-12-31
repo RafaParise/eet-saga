@@ -61,7 +61,7 @@ def aplicar(olhos, ajuste, efeitos):
             mais("moral", p1)
         elif op == 104:
             olhos["experiência"] = p1
-        elif op == 171:
+        elif op == 171 or op == 326 and res == "UVRPORC":  # o vigor do orc vem por um feitico que o roteiro devolve no descanso (P374)
             mais(f"poder {res}", 1)
         elif op == 178:
             mais(f"acerto contra tipo {p1}", esp)

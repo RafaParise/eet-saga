@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Tabela de características com fonte
 - Racas_livro: efeito nas fichas sem o ADD_CRE_EFFECT (1 s por efeito), so os uv de 6 letras no teste de encanto, e a prova da Sugestão
 - Provar_final: racas-tracos entra na conta
 - P191 e P304: Humano com 110% da experiência, defesa contra gigantes pela raça, companheiros com os tracos da sub-raca, kobold com couro, textos certos e a tabela de todas as características com fonte

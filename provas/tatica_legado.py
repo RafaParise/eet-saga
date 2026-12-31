@@ -111,6 +111,11 @@ def recua(pocoes, cura=50, perto=8):
                           ['SetGlobalTimer("UVCORRE","LOCALS",9)', "RunAwayFrom(NearestEnemyOf(Myself),30)"]) for p in pocoes)
 
 
+def afasta(perto=9, passos=20, cada=5):
+    """de quem atira (o jeito do Rafael, TATICA-DO-RAFAEL.md): com o inimigo colado, anda um pouco e volta a atirar; a bota de velocidade ganha do passo dele. No maximo uma corrida a cada CADA segundos, senao so corria"""
+    return _bloco([f"Range(NearestEnemyOf(Myself),{perto})", '!GlobalTimerNotExpired("UVCORRE","LOCALS")'], [f'SetGlobalTimer("UVCORRE","LOCALS",{cada})', f"RunAwayFrom(NearestEnemyOf(Myself),{passos})"])
+
+
 def epico(vigor, furacao, maior, alvos=(), classe=""):
     """de quem bate: Vigor (40% a menos de todo golpe, 90 s) com o inimigo a vista, e o Furacao so colado no alvo, porque dura uma rodada. alvos = os nomes internos, na ordem; classe = so quem e dela (cada um tem as do seu nivel)"""
     perto = ["OR(%d)" % (len(alvos) or 1), *(f'  Range("{q}",5)' for q in alvos)] if alvos else ["Range(NearestEnemyOf(Myself),5)"]

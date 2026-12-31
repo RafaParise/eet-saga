@@ -93,3 +93,15 @@ def test_moral_e_labirinto_do_minotauro_tem_regra():
     olhos = {}
     jr.aplicar(olhos, {}, [(23, 3, 0, "", 0), (101, 0, 213, "", 0), (101, 0, 109, "", 0)])
     assert olhos == {"moral": 3, "imune a labirinto": 1, "imune a paralisia": 1}
+
+
+def test_o_vigor_do_orc_e_poder_e_outro_326_ainda_derruba():
+    import juiz_racas as j
+    olhos = {}
+    j.aplicar(olhos, {}, [(326, 0, 0, "UVRPORC", 0)])
+    assert olhos == {"poder UVRPORC": 1}
+    try:
+        j.aplicar(olhos, {}, [(326, 0, 0, "OUTRO", 0)])
+    except ValueError:
+        return
+    raise AssertionError("efeito sem regra passou")
