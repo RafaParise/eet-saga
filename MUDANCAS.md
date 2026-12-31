@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Descanso x 2620
 - Causa do WeiDU lento
 - P370: duração do Detect Invisibility lida no livro
 - P323: toda ficha com a linha do Baldur's Gate 3, lida na fonte, e o conferidor passa a cobrar
