@@ -78,7 +78,8 @@ class Crash(unittest.TestCase):
         with mock.patch.dict(os.environ, {"LD_PRELOAD": ""}):
             exe.write_bytes(b"\x7fELF" + b"GNU\0" + convidados.build_id())
             menu.write_text("name 'RIGHT_SIDEBAR'")
-            self.assertEqual(c.com_convidados(self.jogo)["LD_PRELOAD"], "")
+            self.assertNotIn("convidados.so", c.com_convidados(self.jogo)["LD_PRELOAD"])
+            self.assertIn("biografia.so", c.com_convidados(self.jogo)["LD_PRELOAD"])  # P384: conserto do motor, nao depende de componente
             menu.write_text("name 'UV_CONVIDADOS'")
             self.assertIn("convidados.so", c.com_convidados(self.jogo)["LD_PRELOAD"])
             exe.write_bytes(b"\x7fELF" + b"GNU\0" + bytes(20))

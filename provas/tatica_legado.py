@@ -28,8 +28,9 @@ PLANO = {
     9: (("SPWI907", "imune"),),
 }
 COM_TEIA = {**PLANO, 2: (("SPWI215", "trava"), ("SPWI212", "espelho"), ("SPWI212", "espelho"))}  # --teia: raio de 256 pontos, medido em 31/12
+COM_BRECHA = {5: (("SPWI513", "brecha"), ("SPWI501", "bicho"))}  # contra o chefe mago (31/12): o Irenicus lutou o tempo todo sob Protecao contra Armas Magicas, com Escudo de Feitico, e o piloto nao levava Brecha nenhuma
 FORA_DA_TEIA = 10  # quem bate so ataca a esta distancia ou menos
-ORDEM = ("trava", "pele", "espelho", "imune", "arma", "manto", "abre", "bicho", "ajuda", "dano")
+ORDEM = ("trava", "pele", "espelho", "imune", "arma", "manto", "brecha", "abre", "bicho", "ajuda", "dano")
 FALTA = {  # condicao para gastar
     "trava": ["See(NearestEnemyOf(Myself))", "!Range(NearestEnemyOf(Myself),18)", '!GlobalTimerNotExpired("UVTEIA","GLOBAL")'],  # longe, senao prende a equipe; um mago de cada vez
     "pele": ["CheckStat(Myself,0,STONESKINS)"],
@@ -84,6 +85,9 @@ def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None):
         gasta = [GASTA, f'IncrementGlobal("UV{m}","LOCALS",1)']
         if quando == "ajuda":
             v += [_bloco([*conta, "See(NearestEnemyOf(Myself))", f'Global("UVAJUDA{p}","LOCALS",0)', f"!StateCheck(Player{p},STATE_REALLY_DEAD)"], [*gasta, f'SetGlobal("UVAJUDA{p}","LOCALS",1)', f'ForceSpellRES("{m}",Player{p})']) for p in quem_bate]
+        elif quando == "brecha":  # um mago de cada vez, e so com a protecao de pe; a primeira pode cair no Escudo de Feitico
+            v += [_bloco([*conta, f'See("{x}")', "OR(2)", f'  CheckSpellState("{x}",PROTECTION_FROM_MAGICAL_WEAPONS)', f'  CheckStatGT("{x}",0,STONESKINS)', '!GlobalTimerNotExpired("UVBRECHA","GLOBAL")'],
+                         [*gasta, 'SetGlobalTimer("UVBRECHA","GLOBAL",3)', f'ForceSpellRES("{m}","{x}")']) for x in primeiro]
         elif quando == "dano":
             v += [_bloco([*conta, f"See({q})"], [*gasta, f'ForceSpellRES("{m}",{q})']) for q in (*(f'"{x}"' for x in primeiro), "NearestEnemyOf(Myself)")]
         elif quando == "bicho":
@@ -133,6 +137,11 @@ def some(vezes, magia="SPPR109"):
     return (_bloco([f'GlobalLT("UVSANTO","LOCALS",{vezes})', VEZ, "CheckStat(Myself,0,SANCTUARY)", "See(NearestEnemyOf(Myself))"], [GASTA, 'IncrementGlobal("UVSANTO","LOCALS",1)', f'ForceSpellRES("{magia}",Myself)'])
             + _bloco(["CheckStat(Myself,0,SANCTUARY)", "HPPercentLT(Myself,70)", "Range(NearestEnemyOf(Myself),8)", '!GlobalTimerNotExpired("UVCORRE","LOCALS")'],
                      ['SetGlobalTimer("UVCORRE","LOCALS",9)', "RunAwayFrom(NearestEnemyOf(Myself),30)"])) if vezes > 0 else ""
+
+
+def longe(quem, passos=22):
+    """do protagonista, antes de tudo: sai do raio em que o chefe troca de alvo por ele. O roteiro do Balthazar (balthft.bcs, lido em 31/12) manda atacar o Player1 a 20 passos ou menos, e a ficha dele ve o invisivel (efeito 193): o Santuario nao o segura"""
+    return "".join(_bloco([f'Range("{q}",{passos})', f'!StateCheck("{q}",STATE_REALLY_DEAD)', '!GlobalTimerNotExpired("UVCORRE","LOCALS")'], ['SetGlobalTimer("UVCORRE","LOCALS",3)', f'RunAwayFrom("{q}",30)']) for q in quem)
 
 
 def revela(alvos, vezes, magia="SPPR505"):

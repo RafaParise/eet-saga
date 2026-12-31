@@ -2,10 +2,11 @@
 """biografias_do_save.py SAVE... - P384: a biografia de cada um da equipe, lida do save (so le).
 
 A ficha guarda um numero (fala 74: 0xA4 + 4*74). De 0xF00000 para cima o texto e do usuario e mora no default.toh, dentro do BALDUR.SAV; abaixo, no dialog.tlk.
-SAVE = a pasta do save, ou uma pasta com varios. Saida 0 = cada um com texto proprio; 1 = numero sem texto, texto vazio ou o mesmo texto do usuario em duas pessoas.
+SAVE = a pasta do save, ou uma pasta com varios. Saida 0 = cada um com texto proprio; 1 = numero sem texto, texto vazio ou o mesmo texto do usuario (ou uma versao dele) em duas pessoas.
 default.toh das Enhanced Editions: 'TLK ', versao 2, soma, quantos, 0x14; pares (numero, onde comeca); os textos em UTF-8, com zero no fim.
 """
 import argparse
+import difflib
 import struct
 import sys
 import zlib
@@ -57,6 +58,14 @@ def ler(pasta):
     return [(nome, r, t.get(r, "") if r >= DO_USUARIO else None) for nome, r in equipe(arquivo(pasta, "baldur.gam"))]
 
 
+def iguais(a, b):
+    """a mesma, ou uma versao anterior dela: o texto que atropela e o do arquivo exportado, que pode ser de antes da ultima revisao (save dele de 22/07/2025)"""
+    if a == b:
+        return True
+    m = difflib.SequenceMatcher(None, a.split(), b.split(), autojunk=False)
+    return m.real_quick_ratio() > 0.9 and m.quick_ratio() > 0.9 and m.ratio() > 0.9
+
+
 def erros(gente):
     out, dono = [], {}
     for nome, r, t in gente:
@@ -64,8 +73,8 @@ def erros(gente):
             out.append(f"{nome or '(recrutado)'}: sem biografia")
         elif t is not None and not t.strip():
             out.append(f"{nome}: o numero {r} nao tem texto no save")
-        elif t is not None and t in dono:
-            out.append(f"{nome}: a mesma biografia de {dono[t]}")
+        elif t is not None and (de := next((d for x, d in dono.items() if iguais(x, t)), None)):
+            out.append(f"{nome}: a mesma biografia de {de}")
         elif t is not None:
             dono[t] = nome
     return out

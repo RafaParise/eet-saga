@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P384: a biografia e da pessoa, não do lugar na equipe
 - P384: leitor das biografias do save; P376: golem de neve branco
 - Liga 2650 (mesmo corpo) e 2670 (itens de autor); golens conta no veredito; contas dos escudos e da Grande Unidade de Metal
 - Junta trab-tel-gemeos: componente 2650, o desenho do Baldur's Gate para as criaturas do Icewind Dale (P377)

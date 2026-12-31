@@ -168,7 +168,7 @@ def quieto(copia):
     return {Path(copia) / "override/seeenemy.bcs": b"SC\nSC\n"}
 
 
-def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400, postos=None):
+def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extra="", ini=(), prazo=400, postos=None, perfil=None):
     """{caso: linhas UVREF}. base: a pasta do save, ou {caso: pasta}. passos: {caso: texto com os passos depois de entrar}. ini: 'CHAVE=N' a mais no perfil da prova. prazo: segundos por partida, contando a abertura. O override volta como estava, mesmo com erro.
     postos: {arquivo da copia: bytes} que so esta prova usa; entram e saem com a copia trancada, e o que havia no lugar volta. Pode ser uma funcao que devolve o dicionario: ela roda ja com a tranca (para quem le a copia antes de montar). Quem os grava por fora da tranca pisa na prova que esta rodando (29/12, duas vezes no mesmo dia)."""
     copia, destino = Path(copia).resolve(), Path(destino)
@@ -177,12 +177,12 @@ def rodar(copia, destino, casos, passos, base=BASE, ganchos=None, juntos=3, extr
     with tranca(copia):
         try:
             por(copia, postos() if callable(postos) else postos or {})
-            return _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo)
+            return _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo, perfil)
         finally:
             devolver(copia)
 
 
-def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo=400):
+def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, prazo=400, perfil=None):
     menu, alvo = copia / "override/ui.menu", copia / "override" / r.LUA
     if alvo.exists() and time.time() - alvo.stat().st_mtime < 600:  # prova das antigas, sem tranca, ou processo que morreu agora ha pouco
         sys.exit(f"outra prova esta usando esta copia ({alvo}); NAO apagar o arquivo: esperar, ou conferir que nenhum provar_*.py esta vivo")
@@ -202,6 +202,8 @@ def _rodar(copia, destino, casos, passos, base, ganchos, juntos, extra, ini, pra
         armar()
         shutil.rmtree(destino / nome, ignore_errors=True)
         with tempfile.TemporaryDirectory(prefix="uvrap-", dir=Path.home() / ".cache") as t:
+            for x in perfil or ():  # pastas que entram no perfil da prova, com o nome delas (ex.: characters)
+                shutil.copytree(x, Path(t) / Path(x).name)
             de = Path(base[nome] if isinstance(base, dict) else base)
             shutil.copytree(de, Path(t) / "save" / (de.name if de.name.startswith("0") else "000000007-Prova"))
             no_prazo = com_prazo([sys.executable, f.__file__, str(copia), str(destino / nome), "--perfil", t, f"--ini=UVPARTE={list(casos).index(nome)}", *(f"--ini={x}" for x in ini),

@@ -36,7 +36,7 @@ DIZ_DIFICULDADE = "uvLog('dificuldade ' .. tostring(Infinity_GetINIValue('Game O
 LADO = 220  # os inimigos nascem a leste: ao norte (y 480) e muralha, e o Sarevok e o Isair ficaram presos num beco (30/12)
 # No Legado, o palco de cada chefe como no jogo, onde ja foi medido. Sarevok (BG0125, lido em 31/12): a luta abre quando ele ENXERGA a equipe (Detect, uns 448 pontos), com Semaj e Tazok ao lado; Angelo e Diarmid
 # entram pelas portas, uns 390 pontos dele, 3 s depois. Os cinco juntos a 220 eram mais duros que o jogo: os magos morriam aos 10 e 14 s
-PALCO = {"sarevok": ((1800, 816), (1800, 976))}  # (meio, atras): a praca a leste, com 800 pontos livres
+PALCO = {"sarevok": ((1800, 816), (1800, 976)), "balthazar": (MEIO, (985, 760))}  # (meio, atras): a praca a leste, com 800 pontos livres
 NASCE = {"sarevok": ((420, 0, 0), (198, -317, 3000), (250, 230, 3000), (412, 57, 0), (378, 87, 0))}  # (x e y a partir do meio, ms de atraso), na ordem do CHEFES
 PAREDE = {0, 8, 10, 12, 13}  # cores do mapa de passagem por onde ninguem anda
 GENTE = (2, 12, 6, 2, 2)  # classe de quem bate; o protagonista e o clerigo
@@ -80,7 +80,11 @@ SANTUARIO = 3  # do circulo 1 do clerigo, antes do Remover o Medo: ele e o prota
 CORAGEM = 2  # Remover o Medo durante a luta: sai das curas do circulo 1
 # pocao de Resistir ao Fogo antes da luta: raio solar do Balthazar 28 a 34 em cada um dos seis de uma vez; chamas do Matador 114 e 125; do Belhifet 36 a 62
 SECA = dict.fromkeys(("balthazar", "irenicus", "belhifet-dragonspear"), ("POTN02",))
+SECA["irenicus"] = ("POTN02", "POTN02")  # 31/12: uma da 50%, e somam (efeito 30, incremento). O Sopro do Dragao, dobrado pelo Legado, ainda tirou 95 a 132 de cada um com uma so: quatro mortos num segundo, em 2 de 3 lutas
 PUXA = {"balthazar": ("balth",)}
+FOGE = {"balthazar": ("balth",)}  # quem ataca o protagonista por estar perto dele: fica a mais de 20 passos, e so cura quem se afastou do chefe
+# Medido e descartado (31/12): a equipe a 600 pontos por 36 s, com quatro esqueletos de isca. O Irenicus guarda o Parar o Tempo para a equipe: 0 em 2, e ninguem chegou a bater nele
+MAGO_INIMIGO = {"irenicus"}  # os magos levam Brecha
 # um alvo por vez, como nos videos dele. Os gemeos (30/12) aguentaram 600 s com 607 de dano na Madae e 361 no Isair: os mesmos 968 num so passavam dos 870 que faltavam. Nos outros, o chefe antes de quem ele chama
 ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",)}
 # marcadas para NAO cair do dono, e a conta de alcance da EET ainda as dava (30/12; consertado la no eba3e52, ramo trab-armas-equipe: com ele na main, esta linha nao muda nada)
@@ -257,14 +261,14 @@ END
     return acabou(fim) + antes + bebe_forca(forca) + (bebe_veloz() + bebe((*ANTES[1:], *seca), cura) if veloz else bebe((*ANTES, *seca), cura)) + ataca + (tl.segura(meio) if trava else "") + volta(*meio)
 
 
-def roteiro_clerigo(curas, abaixo=50, esqueletos=0, seca=(), antes="", atras=ATRAS):
+def roteiro_clerigo(curas, abaixo=50, esqueletos=0, seca=(), antes="", atras=ATRAS, foge=()):
     """cura quem esta abaixo da metade, a maior cura que ainda tiver, uma por rodada. curas = {circulo: quantas}"""
     v = [f"""IF
   GlobalLT("UVCURA{c}","LOCALS",{n})
   !GlobalTimerNotExpired("UVREZA","LOCALS")
   HPPercentLT(Player{p},{abaixo})
   !StateCheck(Player{p},STATE_REALLY_DEAD)
-THEN
+{"".join(f'  !TriggerOverride(Player{p},Range("{q}",22)){chr(10)}' for q in foge)}THEN
   RESPONSE #100
     SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)
     IncrementGlobal("UVCURA{c}","LOCALS",1)
@@ -616,7 +620,7 @@ def main(argv=None):
             i, nc = list(CHEFES).index(c), nivel_de(niveis, CLERIGO, xp)
             curas, preparo = com_esqueletos(curas_de(vagas_c, nc), preparo_de(vagas_c, nc), 9 if novo else ESQUELETOS.get(c, 0))
             extra = 0
-            santo = min(SANTUARIO, curas[1]) if novo and not a.sem_santuario else 0
+            santo = min(SANTUARIO, curas[1]) if novo and not a.sem_santuario and c not in FOGE else 0  # quem foge e de chefe que ve o invisivel
             medo = min(CORAGEM, curas[1] - santo) if novo else 0
             curas[1] -= medo + santo
             ve = min(REVELA.get(c, 0), curas[5]) if novo else 0
@@ -626,10 +630,11 @@ def main(argv=None):
                 extra = max(0, preparo.count(ANIMAR) - 2)
                 preparo = [m for m in preparo if m != ANIMAR] + [ANIMAR] * min(2, preparo.count(ANIMAR))
             seca = SECA.get(c, ()) if novo else ()
+            foge = FOGE.get(c, ()) if novo else ()
             alvos = (ALVO_LEGADO if novo else PRIMEIRO).get(c, ())
             if f"uvbate{i}.bcs" not in postos:
                 postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia))
-                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.some(santo) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras))
+                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.some(santo) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras, foge))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             calca = VESTE_LEGADO.get(c, {}) if novo else {}
             veste = [{**v, **calca} for v in EQUIPE.get(c, ({},) * (len(GENTE) + 1))]
@@ -637,7 +642,7 @@ def main(argv=None):
             gente = list(zip(GENTE_, nvs, armas, veste[1:]))
             if novo:
                 nm = nivel_de(niveis, MAGO, xp)
-                magias = tl.magias_do_mago(vagas_m[str(nm)], tl.COM_TEIA if a.teia else tl.PLANO)
+                magias = tl.magias_do_mago(vagas_m[str(nm)], {**(tl.COM_TEIA if a.teia else tl.PLANO), **(tl.COM_BRECHA if c in MAGO_INIMIGO else {})})
                 if f"uvmago{i}.bcs" not in postos:
                     postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if a.magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.varas(PRIMEIRO.get(c, ())[1:]) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if a.magos_atras else None))
                     print(f"   dois magos {nm} {"atras" if a.magos_atras else "na frente"}: {magias}; esqueletos do clerigo na luta: {extra}", flush=True)

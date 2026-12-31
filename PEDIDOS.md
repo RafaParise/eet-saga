@@ -6,8 +6,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 143 |
 | Provado em cópia | 27 |
-| Em andamento | 115 |
-| Na fila | 20 |
+| Em andamento | 116 |
+| Na fila | 19 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
@@ -193,7 +193,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P328 | Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras | Na versão final: Mover-se em Silêncio alto e baixo, com o mesmo Esconder-se, dão resultados diferentes e medidos em partida (o que cada um faz, pelo livro com página ou link); vale para toda classe que tem a perícia (ladrão, patrulheiro, monge e kits); texto da perícia igual ao efeito |
 | P329 | Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais | Na versão final: docs com toda classe e kit que acha armadilha (tirados do jogo por programa), como cada um acha e o que consegue fazer com ela, pelo livro com página ou link; diferença medida em partida com a mesma armadilha para ladrão, xamã e monge; texto igual ao efeito; sem quebrar o P275 (quem acha também tenta desarmar) |
 
-## 🔨 Em andamento (115)
+## 🔨 Em andamento (116)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -312,8 +312,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P370 | Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha) | Cada um dos 6 com o seu poder ligado a um trecho da biografia, com fonte e conta (lei do equilíbrio, P341), provado em jogo; nenhum outro personagem o recebe |
 | P376 | Golens no passo do livro, em todos os jogos | Na versão final: programa lista 100% das fichas de golem de todos os jogos com o corpo e o passo; cada tipo anda no número do Monstrous Manual convertido pela escala do jogo (homem 12 no livro = 9 no jogo: carne 6, barro 5,25, pedra e ferro 4,5), 0 fora sem motivo escrito; o de barro guarda a aceleração do livro; passo visto em partida |
 | P377 | A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo) | Na versão final: programa lista 100% das criaturas que existem em mais de um jogo com o corpo de cada ficha; 0 criatura com corpos diferentes sem motivo escrito (enredo ou criatura de fato diferente); golem de carne sem o corpo do de barro nem o do ogrillon; fotos em partida para o Rafael ver |
+| P384 | Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale | Causa provada no motor ou no save; na versão final, os seis com a biografia certa depois de criar, salvar, carregar, mudar de área, dispensar e chamar de volta, e de cada passagem entre jogos, conferido por programa que lê a biografia de cada um no save; vale também para equipe criada na tela e para personagem importado |
 
-## 📋 Na fila (20)
+## 📋 Na fila (19)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -332,7 +333,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P381 | Chão do Black Pits 1 só para a equipe dele: armas de qualidade das perícias de cada um com um pacote de munição cheio, escudos de qualidade, botas e braceletes comuns, o capacete de cada um e os poucos itens da biografia; SEM armaduras (muda o P7, que punha um de cada capacete) | Programa compara o monte com as perícias das 6 fichas: toda perícia com a sua arma de qualidade, toda arma de tiro ou arremesso com a pilha cheia, 0 armadura, 0 item fora da lista; foto do monte aberto em partida; com outra equipe o monte continua como hoje |
 | P382 | Itens próprios e personalizados para cada um dos seis: comuns, com efeitos simples, os melhores entre os itens comuns do jogo, que contem a história e combinem com as roupas deles | Cada um dos 6 com o seu conjunto (lista em docs, com o trecho da biografia e as cores da ficha); programa compara cada item com os comuns do mesmo tipo: nenhum comum melhor, e nenhum deles acima dos itens mágicos (lei do equilíbrio, P341); nome, descrição e ícone próprios; foto de cada um vestido, em jogo e no inventário |
 | P383 | Biografias, só isto sobre a versão editada por ele: Valkyrja com clava (o cajado era erro); Rafael e Elowen fumam cannabis ou a similar dos Reinos; Valkyrja usa cogumelos alucinógenos; as modificações dele ficam | Docs/biografias/*.txt = o arquivo dele de 30/12 23h40 mais essas mudanças e nada além (diferença mostrada a ele); fonte da erva escrita; ferramentas/biografias.py em 0; as seis vistas na ficha, em jogo |
-| P384 | Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale | Causa provada no motor ou no save; na versão final, os seis com a biografia certa depois de criar, salvar, carregar, mudar de área, dispensar e chamar de volta, e de cada passagem entre jogos, conferido por programa que lê a biografia de cada um no save; vale também para equipe criada na tela e para personagem importado |
 | P385 | Classe variante própria para cada um dos seis, só da equipe dele, como o Deathbringer do Sarevok: título tirado do deus, da fé, da classe, da biografia e do contexto dos Reinos (ex.: o Rafael deixa de ser só Espadachim) | Docs com as 6 variantes: nome, trecho da biografia, fonte do título nos livros, classe de origem e o que muda, com a conta de que a variante não é melhor que a original (P341); o nome aparece na ficha, na criação só para os seis e nas passagens entre jogos; os poderes de P370 e P378 moram nela; subida de nível e saga provadas em partida; ele leu e aprovou os nomes |
 | P386 | Sarevok chefe e Sarevok jogável são a mesma pessoa na ficha: a mesma classe (Deathbringer) nos dois, mudando só atributos, nível e aparência | Programa compara as fichas do Sarevok em todos os jogos: classe e kit iguais; ele recrutado no Trono de Bhaal mostra a classe na ficha, com os poderes dela e a conta do equilíbrio (P341); visto em partida |
 | P387 | Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico | Programa lista 100% dos recrutáveis da saga com a classe de hoje, a proposta, a fonte (fala do jogo, livro ou material cortado) e o veredito: muda ou fica, com motivo; nenhum fica melhor que a classe original (P341); cada mudado sobe de nível e atravessa os jogos em partida sem perder poder, perícia nem item; falas e enredo intactos; ele leu a lista antes |

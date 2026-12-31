@@ -209,8 +209,14 @@ def com_convidados(pasta):
     except Exception as e:  # noqa: BLE001
         print(f"sem a arma guardada no corpo: {e}")
         so5 = None
-    if so or so2 or so3 or so4 or so5:
-        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3, so4, so5) if x)
+    try:  # P384: a biografia de cada um e dele; conserto do motor, vale em todo jogo cujo executavel ela conhece
+        import biografia
+        so6 = biografia.compilar() if biografia.convidados.serve(pasta) else None
+    except Exception as e:  # noqa: BLE001
+        print(f"sem o conserto das biografias: {e}")
+        so6 = None
+    if so or so2 or so3 or so4 or so5 or so6:
+        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3, so4, so5, so6) if x)
     return amb
 
 

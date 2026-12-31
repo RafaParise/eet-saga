@@ -105,3 +105,17 @@ def test_o_protagonista_se_esconde_e_sai_de_perto():
     r = tl.some(3)
     assert 'GlobalLT("UVSANTO","LOCALS",3)' in r and "SPPR109" in r and "RunAwayFrom" in r and r.count("CheckStat(Myself,0,SANCTUARY)") == 2
     assert tl.some(0) == ""
+
+
+def test_o_protagonista_fica_fora_do_raio_em_que_o_chefe_o_escolhe():
+    r = tl.longe(("balth",))
+    assert 'Range("balth",22)' in r and 'RunAwayFrom("balth",30)' in r and tl.longe(()) == ""
+
+
+def test_brecha_so_com_a_protecao_de_pe_e_um_mago_de_cada_vez():
+    plano = {**tl.PLANO, **tl.COM_BRECHA}
+    m = tl.magias_do_mago({"5": 5}, plano)
+    assert m == [("SPWI513", "brecha", 3), ("SPWI501", "bicho", 2)]
+    r = tl.roteiro_mago(m, ("hellslay",))
+    assert 'ForceSpellRES("SPWI513","hellslay")' in r and "PROTECTION_FROM_MAGICAL_WEAPONS" in r and 'SetGlobalTimer("UVBRECHA","GLOBAL",3)' in r
+    assert r.index("SPWI513") < r.index("SPWI501") and "SPWI513" not in tl.roteiro_mago(tl.magias_do_mago({"5": 5}), ("hellslay",))

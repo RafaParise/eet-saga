@@ -339,3 +339,17 @@ def test_quantas_rodadas_a_equipe_leva_para_derrubar():
     assert p.rodadas(350, 100, [{"rodada": 1.3}] * 3) == 290
     assert p.rodadas(360, 75, [{"rodada": 16}, {"rodada": 13}, {"rodada": 8.5}]) == 23
     assert p.rodadas(360, 75, [{"rodada": 0}]) is None
+
+
+def test_cura_so_quem_se_afastou_do_chefe_que_caca_o_protagonista():
+    r = p.roteiro_clerigo({5: 1}, foge=("balth",))
+    assert '!TriggerOverride(Player2,Range("balth",22))' in r and "TriggerOverride" not in p.roteiro_clerigo({5: 1})
+
+
+def test_o_protagonista_nasce_a_mais_de_20_passos_do_balthazar():
+    (x, y), (a, b) = p.lugares_dos_chefes(1, "balthazar")[0], p.palco("balthazar")[1]
+    assert ((x - a) ** 2 + (y - b) ** 2) ** 0.5 > 22 * 16
+
+
+def test_duas_pocoes_de_fogo_contra_o_sopro_do_irenicus():
+    assert p.SECA["irenicus"] == ("POTN02", "POTN02")
