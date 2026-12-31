@@ -56,7 +56,9 @@ def aplicar(olhos, ajuste, efeitos):
             for s in ("morte", "varinhas", "magias", "sopro", "transformação"):
                 mais(f"salvamento contra {s}", p1)
         elif op == 101:
-            olhos["imune a paralisia"] = 1
+            olhos["imune a labirinto" if p2 == 213 else "imune a paralisia"] = 1
+        elif op == 23:  # do minotauro; nao fere nem protege: fica na tabela, fora da forca
+            mais("moral", p1)
         elif op == 104:
             olhos["experiência"] = p1
         elif op == 171:

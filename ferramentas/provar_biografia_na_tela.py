@@ -23,8 +23,13 @@ from provar_equipe import LUGAR  # noqa: E402
 CAMPANHAS = {"bg1": 4, "bp1": 6, "iwd1": 6}  # quantos Escape para passar a abertura
 
 
+def do_fim(n):
+    """importa o N-esimo de baixo para cima: a lista poe os seis no alto, depois os prontos do jogo, e os exportados no fim. Rolada ate o fim, a ultima linha acaba em 616 (area 145 a 657 de 768, em 720)"""
+    return f"desce:640,400 espera:1 clique:640,{595 - round(42.2 * (n - 1))} espera:0.8 clique:CHARACTER_SELECT/IMPORT_BUTTON"
+
+
 def passos(campanha, misto=False):
-    quem = [f"equipe:{i}" for i in range(1, 7)] if not misto else ["equipe:1", *(f"heroi:{i}" for i in range(1, 5)), "equipe:2"]  # os exportados vem logo depois dos seis
+    quem = [f"equipe:{i}" for i in range(1, 7)] if not misto else ["equipe:1", *map(do_fim, range(4, 0, -1)), "equipe:2"]
     um = lambda i: (f"clique:IMPORTPARTY/OnCreateDeleteButtonClick#{i} espera:2 clique:CHARGEN/IMPORT_BUTTON espera:1.5 clique:640,435 espera:2 {quem[i - 1]} {f.APARENCIA} "  # noqa: E731
                     f"clique:CHARGEN_NAME/DONE_BUTTON espera:1.5 clique:CHARGEN/chargenAcceptOrExport espera:2.5")
     vai = "" if campanha == "bg1" else f.campanha(campanha)

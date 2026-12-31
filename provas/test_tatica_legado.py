@@ -132,3 +132,7 @@ def test_so_um_planetario_de_cada_vez():
     ms = tl.magias_do_mago({"9": 3}, {**tl.PLANO, **tl.COM_EPICA})
     assert ("SPWI923", "astro", 1) in ms and ("SPWI907", "imune", 2) in ms
     assert '"UVASTRO","GLOBAL",140' in tl.roteiro_mago(ms)
+
+
+def test_a_armadura_de_fe_so_se_repete_quando_acaba():
+    assert tl.fe(0) == "" and '!GlobalTimerNotExpired("UVFEDURA","LOCALS")' in tl.fe(2) and 'GlobalLT("UVFE","LOCALS",2)' in tl.fe(2)

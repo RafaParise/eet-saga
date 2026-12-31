@@ -88,7 +88,9 @@ SO_ESPADA = {"balthazar", "irenicus"}  # batem com o corpo, e a Espada de Morden
 # 31/12: contra eles a equipe entrava de placas +1, sem capa nem cinto, e no Trono (nivel 24 a 30) sem nenhuma habilidade epica: uma equipe que nao existe no jogo. Agora veste o que o caminho ate ali da,
 # uma peca de cada, igual para toda arma, e usa as epicas do nivel dela (lunumab.2da)
 BEM_VESTIDOS = {"balthazar", "irenicus"}
-SERENO, GUARDA_SERENO = "SPPR508", {"balthazar": 4}  # Ordens Caoticas nos tres que batem e no clerigo: o Balthazar atordoa e derruba, e um terco das mortes vinha logo depois
+FE = {"balthazar": 2}  # Armadura de Fe (SPPR111, 25% de todo dano, 138 s) do clerigo em si: uma antes da luta, a outra quando acaba
+GUARDA = {"balthazar": ((5, "SPPR508"), (4, "SPPR409"))}  # (circulo, magia) que o clerigo poe antes da luta nele e nos tres que batem. Ordens Caoticas: ele atordoa e derruba, um terco das mortes vinha logo depois.
+# Protecao contra Morte: a Palma Tremenda (SPCL820, efeito 55) mata na hora; em 31/12 o clerigo caiu com 55 de dano sofrido e o paladino com 58, de uns 105
 MAGO_INIMIGO = {"irenicus"}  # os magos levam Brecha
 # um alvo por vez, como nos videos dele. Os gemeos (30/12) aguentaram 600 s com 607 de dano na Madae e 361 no Isair: os mesmos 968 num so passavam dos 870 que faltavam. Nos outros, o chefe antes de quem ele chama
 ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",)}
@@ -670,6 +672,8 @@ def main(argv=None):
             santo = min(SANTUARIO, curas[1]) if novo and not a.sem_santuario and c not in FOGE else 0  # quem foge e de chefe que ve o invisivel
             medo = min(CORAGEM, curas[1] - santo) if novo else 0
             curas[1] -= medo + santo
+            fe = min(FE.get(c, 0), curas[1]) if novo else 0
+            curas[1] -= fe
             ve = min(REVELA.get(c, 0), curas[5]) if novo else 0
             curas[5] -= ve
             forca, veloz = (FORCA_LEGADO, VELOZ_LEGADO) if novo else (FORCA.get(c, ()), VELOZ.get(c, 0))
@@ -681,12 +685,12 @@ def main(argv=None):
             seca = SECA.get(c, ()) if novo else ()
             foge = FOGE.get(c, ()) if novo else ()
             epico = epicas(min(nvs)) if novo and c in BEM_VESTIDOS else (0, 0, 0)
-            if c in GUARDA_SERENO and novo:
-                curas[5] -= GUARDA_SERENO[c]
-                preparo = [*preparo, *((SERENO, q) for q in (1, 2, 3, 4)[:GUARDA_SERENO[c]])]
+            for circulo, magia in GUARDA.get(c, ()) if novo else ():
+                curas[circulo] -= 4
+                preparo = [*preparo, *((magia, q) for q in (1, 2, 3, 4))]
             if f"uvbate{i}.bcs" not in postos:
                 postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia, epico))
-                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.some(santo) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras, foge))
+                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.fe(fe) + tl.some(santo) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras, foge))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             calca = VESTE_LEGADO.get(c, {}) if novo else {}
             veste = [{**v, **calca} for v in EQUIPE.get(c, ({},) * (len(GENTE) + 1))]

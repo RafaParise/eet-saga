@@ -75,7 +75,7 @@ def test_o_conserto_deixa_zero_dominada_e_nao_soma_na_segunda_vez(monkeypatch):
         return m
     monkeypatch.setattr(mc, "Medidor", com_conserto)
     racas = j.ler_jogo(COPIA)
-    assert len(racas) == 31 and [x[:2] for x in j.julgar(racas) if x[3]] == []
+    assert len(racas) == 33 and [x[:2] for x in j.julgar(racas) if x[3]] == []
     assert [x[:2] for x in j.julgar(racas, j.SO_LADRAO) if x[3]] == []
 
 
@@ -86,3 +86,10 @@ def test_a_prova_em_partida_reprova_quem_nao_ganhou():
     assert pr.julgar("drow", "", f(efeitos={(104, 80, ""): 1})) == [] and pr.julgar("drow", "", f(efeitos={(104, 90, ""): 1}))
     assert pr.julgar("gnomo-das-profundezas", "", f(efeitos={(166, 20, ""): 1}, passageiros={})) == []
     assert pr.julgar("gnomo-das-profundezas", "", f(efeitos={(166, 20, ""): 1}, passageiros={(166, 5, "UVSVR3"): 1}))
+
+
+def test_moral_e_labirinto_do_minotauro_tem_regra():
+    import juiz_racas as jr
+    olhos = {}
+    jr.aplicar(olhos, {}, [(23, 3, 0, "", 0), (101, 0, 213, "", 0), (101, 0, 109, "", 0)])
+    assert olhos == {"moral": 3, "imune a labirinto": 1, "imune a paralisia": 1}

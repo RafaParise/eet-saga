@@ -148,6 +148,12 @@ def some(vezes, magia="SPPR109"):
                      ['SetGlobalTimer("UVCORRE","LOCALS",9)', "RunAwayFrom(NearestEnemyOf(Myself),30)"])) if vezes > 0 else ""
 
 
+def fe(vezes, magia="SPPR111", dura=138):
+    """do clerigo, em si: tira 25% de todo dano; de novo quando acaba, se ainda houver"""
+    return _bloco([f'GlobalLT("UVFE","LOCALS",{vezes})', VEZ, '!GlobalTimerNotExpired("UVFEDURA","LOCALS")'],
+                  [GASTA, 'IncrementGlobal("UVFE","LOCALS",1)', f'SetGlobalTimer("UVFEDURA","LOCALS",{dura})', f'ForceSpellRES("{magia}",Myself)']) if vezes > 0 else ""
+
+
 def longe(quem, passos=22):
     """do protagonista, antes de tudo: sai do raio em que o chefe troca de alvo por ele. O roteiro do Balthazar (balthft.bcs, lido em 31/12) manda atacar o Player1 a 20 passos ou menos, e a ficha dele ve o invisivel (efeito 193): o Santuario nao o segura"""
     return "".join(_bloco([f'Range("{q}",{passos})', f'!StateCheck("{q}",STATE_REALLY_DEAD)', '!GlobalTimerNotExpired("UVCORRE","LOCALS")'], ['SetGlobalTimer("UVCORRE","LOCALS",3)', f'RunAwayFrom("{q}",30)']) for q in quem)

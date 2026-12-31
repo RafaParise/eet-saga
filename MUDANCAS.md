@@ -4,12 +4,18 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Prova da equipe mista: os exportados ficam no fim da lista, rolada
+- P370: nenhuma passiva proposta repete o que a ficha ou a classe ja da
+- P370 e P378: proposta dos 18 poderes dos seis, com frase da biografia, fonte e conta
+- P384: as provas de area e das passagens entram no veredito
+- Merge branch 'trab-tel-biografia'
 - Instalar_na_prova: a reserva das linhas do splprot volta depois de copiar a pasta
 - Liga o 2660 (itens próprios dos seis, P379 a P382) no instalador e no veredito
 - Merge branch 'trab-objetos'
 - Merge branch 'trab-titulos'
 - P385 a P388: lista de título e toque dos seis e dos 49 recrutáveis, com fonte conferida no jogo (proposta para o Rafael ler)
 - P385 a P388: proposta de titulos dos seis e dos 47 recrutáveis, cada um com o trecho da biografia do jogo; conferente
+- P384: prova da biografia ao mudar de area, carregar e passar entre os jogos; sem a biblioteca reprova
 - P384: componente 2690, a biografia de cada um dos seis entregue pelo instalador (o bloco sumira do jogo em 28/12); conferente e prova da equipe criada clicando
 - 2660: provado dos Fossos Negros ao Baldur's Gate, 41 de 41 no lugar; texto @1661 porque o 2680 usa o @1660
 - Merge branch 'main' into trab-objetos
@@ -701,7 +707,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P175: quatro relatos públicos medidos (Graxa, diário da Hexxat, MSFM, BGGO); sobra o do Jan
 - P289: lista dos itens do Norte por programa (proposta); P275: prova do desarme nos outros quatro jogos
 - Decisão dele de 26/12, 23h55 (P293): a equipe pede a volta ao Luth; seção 13 das falas
-- Fala 32e261af inteira no historico
+- Fala 32e261af inteira no histórico
 
 ## 26/12/2026
 
@@ -720,13 +726,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Bloco 91: 1780 e 1790 na fila; desenho do desarme sem ladrão (P275)
 - 1790 no mod (interface nos Vales); fim da comedia nas viagens; fala da Marali; titulos dos diarios (P19, P50, P82, P286)
 - Baú do Luth aprovado: falas, consequencia e requisitos (P282, P287)
-- Historico das falas em dia
+- Histórico das falas em dia
 - Livro a risca na volta dos Vales; P289 (itens do Norte nas lojas); proposta do baú do Luth
 - Saque do Vale: o que e regra do livro e o que e licença nossa; pergunta com o Rafael
 - Provar_volta_mapa: a própria area não e destino; provar_cena_chegada olha a barra por 20 s (P284, P50)
 - Defeito aberto: a interface some sozinha na volta do Icewind Dale 1; não congelar
 - Luth Hornraven: texto final aprovado e revisado, consequencias pelos livros; P281 pela regra do Time Conduit
-- P287: transmutador, nome e encontro em 1281 aprovados; fala no historico
+- P287: transmutador, nome e encontro em 1281 aprovados; fala no histórico
 - P286 a P288: falas, cartas e regras de Luth Hornraven, com fontes; espera aprovacao
 - P50: chegada_do_vale.tph provado, a interface sumida volta em 2 de 2 (sem ele, some em 2 de 2); o contador da prova mede o buraco
 - 1780 (convidados sem nada nos Vales) no mod; bloco 91 curto, no lugar da corrente 17 a 90
@@ -768,7 +774,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P275 = A; pedidos P276 a P280; 1690 aceita as duas redacoes da morte; bloco 87
 - Univo P232: foto_diario.py compara a tela do diario com o save e fotografa as abas (ainda sem partida)
 - Univo P233: livro deixado no baú do palácio conta como perdido; a prova aceitava baú onde não se volta
-- Fala do P275 no historico
+- Fala do P275 no histórico
 - Bloco 86: candidata do 1700 montando, P275 (armadilhas sem ladrão) com proposta pelos livros
 - 1660 (bandos), 1700 (familiar entre os jogos) e 1710 (baú do Dragonspear) no mod, com portões e testes
 - Univo P153: programa e documento dos feitiços iguais em dia, saida 0 na candidata
@@ -1071,7 +1077,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Triagem da fala de continuar
 - P136: projeto no NVMe
 - P135 provado
-- P135: copia dos pedidos e do historico em outro disco a cada commit
+- P135: copia dos pedidos e do histórico em outro disco a cada commit
 - P133 e P134: racas novas com corpo de personagem e itens na escala delas; medido que os corpos de monstro não mostram equipamento
 - P131 e P132: Rupert pinta na hora ou vende a tinta com previa; P128 corrigido
 - P130 e regra geral: todos os itens com ícone e boneco próprios; os casos citados são exemplos

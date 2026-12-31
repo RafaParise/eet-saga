@@ -104,7 +104,7 @@ jogo)
   tem 1650 && TODAS="$TODAS saida-convidado"  # 27/12: o convidado sai pelo botao da ficha; estava fora da lista
   tem 1310 && TODAS="$TODAS chefes-iwd"; tem 1440 && TODAS="$TODAS boo-jogo"; tem 1460 && TODAS="$TODAS foruns-jogo"; tem 1490 && TODAS="$TODAS sequenciadores"; tem 1510 && TODAS="$TODAS saidas-jogo"
   tem 2660 && TODAS="$TODAS fossos-equipe monte-jogo itens-equipe-jogo"
-  TODAS="$TODAS biografia biografia-tela"  # P384
+  TODAS="$TODAS biografia biografia-tela biografia-area biografia-bg2 biografia-iwd1 biografia-iwd2"  # P384
   if [ "${1:-}" = lista ]; then # so diz os nomes das que ainda nao valem
     agora=$(digital "$JOGO"); l=""
     for n in $TODAS; do [ "$(cat "$Q/$n.saida" 2>/dev/null)" = 0 ] && [ "$(cat "$Q/$n.digital" 2>/dev/null)" = "$agora" ] || l="$l $n"; done
@@ -184,6 +184,7 @@ jogo)
     monte-jogo) rj monte-jogo python3 $F/provar_monte_da_equipe.py "$COPIA" "$Q/monte-jogo" ;;
     itens-equipe-jogo) rj itens-equipe-jogo python3 $F/provar_itens_da_equipe.py "$COPIA" "$Q/itens-equipe-jogo" ;;
     biografia) rj biografia python3 $F/provar_biografia.py "$COPIA" "$Q/biografia" ;;  # P384: a lista e quem sai da equipe
+    biografia-area|biografia-bg2|biografia-iwd[12]) rj "$n" python3 $F/provar_biografia_viagem.py "$COPIA" "$Q/$n" "${n#biografia-}" ;;  # P384: mudar de area, carregar e as passagens
     biografia-tela) rj biografia-tela python3 $F/provar_biografia_na_tela.py "$COPIA" "$Q/biografia-tela" ;;  # P384: os seis criados clicando, em tres campanhas
     luta-arremesso) rj luta-arremesso python3 $F/provar_arremesso_luta.py "$COPIA" "$Q/luta-arremesso" --base "$BASE" --equipe "$EQ" ;;
     soltos) rj soltos python3 $F/provar_compra.py "$COPIA" "$Q/soltos" --base "$BASE" --soltos ;;

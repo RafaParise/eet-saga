@@ -19,5 +19,5 @@ def test_os_seis_passam_pela_tela_de_criar_equipe():
 
 
 def test_misto_poe_quatro_exportados_entre_dois_dos_seis():
-    t = [x for x in p.passos("bg1", True) if x.startswith(("equipe:", "heroi:"))]
-    assert t == ["equipe:1", "heroi:1", "heroi:2", "heroi:3", "heroi:4", "equipe:2"]
+    t = " ".join(p.passos("bg1", True))
+    assert t.count("desce:640,400") == 4 and t.index("equipe:1 ") < t.index("clique:640,468") < t.index("clique:640,595") < t.index("equipe:2 ")

@@ -68,6 +68,7 @@ Os olhos acesos são o fio que liga os seis: Kaira vê os cinco pares na visão,
 | Bodil | pele vermelha pintada de negro, tranças vermelhas e pretas, presas, olhos vermelhos | tudo, menos os brincos e a argola do nariz | ardem na fúria | venceu pela lei dos fortes, e a lei não valeu para ela |
 
 ### Habilidades próprias (P370): PROPOSTA com fonte e conta (30/12/2026); nada no jogo antes de ele ler as biografias
+**SUBSTITUÍDA em 31/12/2026 por `docs/PODERES-DOS-SEIS.md`** (um poder, uma passiva e um feitiço para cada um). A tabela abaixo fica como histórico.
 Limites: lei do equilíbrio (P341), então efeito pequeno, uma vez por dia ou só em certa situação; sem estado de feitiço novo (folga zero); só nas seis fichas (`equipe_padrao.py`), nunca na classe ou na raça. As letras C são as conversões de `docs/fichas-classes.json`.
 
 | Quem | Poder | O que faz | De onde no texto | Fonte e o que ela diz | Conta | No motor |
