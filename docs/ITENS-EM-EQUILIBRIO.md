@@ -51,7 +51,7 @@ Simulado: Martelo 1,81 para 1,29; Entusiasmo 1,71 para 1,22; Espigão 1,50 para 
 ## Régua consertada
 `armas_fora_da_curva.py` dava 5 pontos de perícia no nível 1; a criação só deixa 2. Agora usa 2.
 
-## Componente 2610 (30/12/2026): três itens que a equipe forte não podia dispensar
+## Componente 2610 (30 e 31/12/2026): seis itens que a equipe forte não podia dispensar
 O `equipe_de_itens.py`, na leva 16, deu os dois primeiros como obrigatórios no nível 16: sem o Amuleto de Barreiras a equipe ficava em 88%; sem as Faixas de Foco, em 93% (o limite é 95%). Nos dois, o número não era da fonte.
 
 | Item | Hoje | Fica | Fonte e conta |
@@ -59,7 +59,19 @@ O `equipe_de_itens.py`, na leva 16, deu os dois primeiros como obrigatórios no 
 | Faixas de Foco (`z0brachf`) | 15% contra os quatro tipos de golpe | 5% | Icewind Dale 2, texto do item: "Damage reduction 5/+1", ou seja, 5 pontos, e só contra golpe **sem** +1. 5% por ponto (a conta do Couro Rústico) dá 25%. Na 2ª edição, quem tem mais de 4 dados de vida já fere como +1 (Dungeon Master Guide, tabela 48, "4+1 or more": https://adnd2e.fandom.com/wiki/Immunity_to_Weapons_(DMG), transcrição de fã); medido na leva 16, dos inimigos só 16% no BG2 e 10% no Trono de Bhaal têm até 4 níveis e nenhuma arma +1. 25% x 16% = 4%, arredondado para 5% |
 | Amuleto de Barreiras (`fcaml01`) | 50% de resistência à magia | 20% | O item não existe no Icewind Dale 2: é do autor do conversor. SRD 3.5, Mantle of Spell Resistance: resistência 21. O conjurador joga 1d20 + nível contra 21; com nível 16, o do momento em que o item pesava, falha com 1 a 4: 4 em 20. O Reflexo Frio, do Icewind Dale 2, também dá 20%. CA +2, a proteção contra petrificação e o veto a lançar magia ficam |
 | Armadura de Placa Sarevok (`c#stsrva`) | 30% de resistência à magia, placa completa +2 | 10%, a mesma placa +2 | Não existe em nenhum dos jogos nem em livro: é do autor do Endless BG1. SRD 3.5, [Magic Armor](https://www.d20srd.org/srd/magicItems/magicArmor.htm), propriedade Spell Resistance: 13, 15, 17 ou 19. Mesma conta do amuleto, com a maior: 1d20 + 16 contra 19 falha com 1 e 2, 2 em 20 |
+| Escudo Torre +3 (`ushld3b`) | 15% contra corte, esmagamento e perfuração | 5% nos três; CA +4, -2 no ataque e 15% de fogo ficam | O número é do Icewind Dale, mas nenhum livro dá redução de golpe a escudo. Fica o menor degrau, 1/-, 5% por ponto (a conta do Couro Rústico). O -2 no ataque é o do escudo de corpo no SRD 3.5 |
+| Escudo Argent +2 (`argent`) | 25% de resistência à magia | 10%, o mesmo +3 | SRD 3.5, Spell Resistance em escudo: 13, 15, 17 ou 19. A conta da Armadura de Sarevok, com a maior |
+| Grande Unidade de Metal (`secret05`) | CA -10 | CA -4 | Placa completa é CA 1 (Player's Handbook) e o maior encanto de armadura do Dungeon Master Guide é +5. Golpe pelas costas, 5% de magia e os vetos (feitiço, esconder-se, ladrão) ficam. Empata com a Placas Completa Drow +5 |
 
 **A armadura, medida em 30/12 no nível 16** (conta de papel, equipe do topo fixa, Defensor já com a postura do Pathfinder; parte da força que sobra sem ela, em dois cenários): com 30%, 94 e 93%; com 20%, 96 e 95%; **com 10%, 98 e 97%**; com 0, 100 e 99%. Tirar também um ponto de armadura não muda a conta: fica o +2.
 
 O Amuleto de Diorito `chalcy3` (50% o tempo todo) não entra: só o Preferido de Cyric o leva, marcado para não cair. A conta o dava como da equipe; o `balanco_armas.py` passou a respeitar essa marca.
+
+**Escudos e Grande Unidade de Metal, medidos em 31/12/2026** (conta de papel; parte da força que sobra sem a peça, cenários 0 a 3; o limite é 95% e a busca erra até uns 2 pontos):
+
+| Sem o quê | Antes | Depois |
+|---|---|---|
+| escudo, nível 16 | 95 / 94 / 94 / 93% | 99 / 96 / 96 / 96% |
+| Grande Unidade de Metal, nível 30 | 98 / 91 / 94 / 92% | 98 / 97 / 97 / 98% |
+
+Só um dos dois escudos no número novo não bastava em todo cenário. No nível 30 os escudos já estavam com o número novo e o Kensai sem armadura (2560). Nada disto foi jogado.

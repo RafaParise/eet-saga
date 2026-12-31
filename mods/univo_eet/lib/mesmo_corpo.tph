@@ -1,0 +1,90 @@
+// mesmo_corpo.tph - P377, componente 2650 (telemetria, 30/12/2026): a mesma criatura com o mesmo desenho em todos os jogos, o do Baldur's Gate, no passo que ela ja tinha
+// GERADO por ferramentas/mesmo_corpo.py COPIA --gerar: nao editar a mao. Depois do 2640. Confere: mesmo_corpo.py COPIA --conferir. Pares, passo e porte: docs/MESMO-CORPO-2650.md
+// Na ficha, so o numero do corpo muda; a que outro ja mudou de corpo fica como esta. Rodar duas vezes da no mesmo.
+
+// corpo novo, gemeo, nome, passo, circulo => espaco: o ini do gemeo com o passo e o porte do corpo do Icewind Dale
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_corpo_novo BEGIN
+  ~7f6b~, ~7300~, ~UV_PASSO_ELEMENTAL_EARTH~, ~7~, ~36~ => 3
+  ~7f6c~, ~7310~, ~UV_PASSO_ELEMENTAL_FIRE~, ~7~, ~36~ => 3
+  ~7f6d~, ~7f3e~, ~UV_PASSO_GIANT_FIRE~, ~7~, ~48~ => 3
+  ~7f6e~, ~7f09~, ~UV_PASSO_SAHUAGIN~, ~8~, ~24~ => 3
+  ~7f6f~, ~7f23~, ~UV_PASSO_SAHUAGIN_LARGE~, ~8~, ~24~ => 3
+  ~e091~, ~e090~, ~UV_PASSO_MARILITH~, ~8~, ~16~ => 3
+END
+ACTION_PHP_EACH uv_corpo_novo AS uv_c => uv_espaco BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_c_0%.ini~ AND NOT FILE_CONTAINS_EVALUATED (~animate.ids~ ~%uv_c_2%[^A-Z_]~) BEGIN FAIL ~2650: o corpo %uv_c_0% ja e de outro~ END
+  COPY_EXISTING ~%uv_c_1%.ini~ ~override/%uv_c_0%.ini~
+    COUNT_REGEXP_INSTANCES ~^\(move_scale\|ellipse\|personal_space\)=[0-9]+~ uv_n
+    PATCH_IF uv_n != 3 BEGIN PATCH_FAIL ~2650: o %uv_c_1%.ini mudou de forma~ END
+    REPLACE_TEXTUALLY ~^move_scale=[0-9]+~ ~move_scale=%uv_c_3%~
+    REPLACE_TEXTUALLY ~^ellipse=[0-9]+~ ~ellipse=%uv_c_4%~
+    REPLACE_TEXTUALLY ~^personal_space=[0-9]+~ ~personal_space=%uv_espaco%~
+  ACTION_IF NOT FILE_CONTAINS_EVALUATED (~animate.ids~ ~%uv_c_2%[^A-Z_]~) BEGIN APPEND ~animate.ids~ ~0x%uv_c_0% %uv_c_2%~ END  // o UNLESS nao le variavel
+END
+
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_corpo BEGIN
+  // ELEMENTAL_EARTH_IWD -> UV_PASSO_ELEMENTAL_EARTH
+  ~41sear16~ => 0xe24b ~41sear20~ => 0xe24b ~41sear24~ => 0xe24b ~53eaelem~ => 0xe24b ~63eele~ => 0xe24b ~63eele2~ => 0xe24b
+  ~cyearthe~ => 0xe24b ~eele8013~ => 0xe24b ~elemeart~ => 0xe24b ~esmerth~ => 0xe24b ~uvmear16~ => 0xe24b ~uvmear20~ => 0xe24b
+  ~uvmear24~ => 0xe24b ~uvmlear~ => 0xe24b
+  // ELEMENTAL_FIRE_IWD -> UV_PASSO_ELEMENTAL_FIRE
+  ~41sfir16~ => 0xe24c ~41sfir24~ => 0xe24c ~61pyros~ => 0xe24c ~61pyrosd~ => 0xe24c ~cyfiree~ => 0xe24c ~elemfire~ => 0xe24c
+  ~uvmlfir~ => 0xe24c
+  // GIANT_FIRE_IWD -> UV_PASSO_GIANT_FIRE
+  ~giantfi2~ => 0xe24e ~giantfir~ => 0xe24e
+  // GOLEM_IRON_IWD -> GOLEM_IRON
+  ~52golir~ => 0xe250 ~53mgolem~ => 0xe250 ~61goliro~ => 0xe250 ~64igolem~ => 0xe250 ~cyirong~ => 0xe250 ~golemiro~ => 0xe250
+  // MARILITH_IWD -> UV_PASSO_MARILITH
+  ~tanarri~ => 0xe25c
+  // SAHUAGIN_IWD -> UV_PASSO_SAHUAGIN
+  ~bdgurgle~ => 0xe261 ~rndsawar~ => 0xe261 ~sacler~ => 0xe261 ~saclerbw~ => 0xe261 ~saclersp~ => 0xe261 ~saeguard~ => 0xe261
+  ~sawar~ => 0xe261 ~sawarbw~ => 0xe261 ~sawarsp~ => 0xe261 ~xactile~ => 0xe261
+  // SAHUAGIN_LARGE_IWD -> UV_PASSO_SAHUAGIN_LARGE
+  ~sagrdm~ => 0xe262 ~saking~ => 0xe262 ~saprince~ => 0xe262 ~sarguard~ => 0xe262 ~sarpries~ => 0xe262 ~sarunpr~ => 0xe262
+  // GOBLIN_AXE_IWD -> GOBLIN_AXE
+  ~00gob~ => 0xe401 ~00sgobln~ => 0xe401 ~00worgra~ => 0xe401 ~00worgrd~ => 0xe401 ~10gob~ => 0xe401 ~10gobc~ => 0xe401
+  ~10gobd~ => 0xe401 ~10gobf~ => 0xe401 ~10gobh~ => 0xe401 ~10gobsc~ => 0xe401 ~10gobw~ => 0xe401 ~11deadg~ => 0xe401
+  ~11gob~ => 0xe401 ~11gobs~ => 0xe401 ~12btdd27~ => 0xe401 ~12btdd28~ => 0xe401 ~12btdd29~ => 0xe401 ~12btdd30~ => 0xe401
+  ~12btdd31~ => 0xe401 ~12btdd32~ => 0xe401 ~12btdd33~ => 0xe401 ~12btdd34~ => 0xe401 ~12btdd35~ => 0xe401 ~12btdd36~ => 0xe401
+  ~12btdd37~ => 0xe401 ~12btdd38~ => 0xe401 ~12btdd39~ => 0xe401 ~12btdd40~ => 0xe401 ~12btdd41~ => 0xe401 ~12btdd42~ => 0xe401
+  ~12btdd43~ => 0xe401 ~12btdd44~ => 0xe401 ~12btdd45~ => 0xe401 ~12btdd46~ => 0xe401 ~12btdd47~ => 0xe401 ~12btdd48~ => 0xe401
+  ~12btdd49~ => 0xe401 ~12btdd50~ => 0xe401 ~12btdd51~ => 0xe401 ~12btdd52~ => 0xe401 ~12btdd53~ => 0xe401 ~12btdd54~ => 0xe401
+  ~12btdd55~ => 0xe401 ~12btdd56~ => 0xe401 ~12btdd57~ => 0xe401 ~12btdd58~ => 0xe401 ~12btdd59~ => 0xe401 ~12btdd60~ => 0xe401
+  ~12gob~ => 0xe401 ~12gobd~ => 0xe401 ~30dgob~ => 0xe401 ~30gbwlpr~ => 0xe401 ~30gobded~ => 0xe401 ~30gobhos~ => 0xe401
+  ~30gobpoh~ => 0xe401 ~30gobpon~ => 0xe401 ~30gobs~ => 0xe401 ~30gobwlp~ => 0xe401 ~30ilquag~ => 0xe401 ~30tequag~ => 0xe401
+  ~31gobho~ => 0xe401 ~41sgobln~ => 0xe401 ~53gobfod~ => 0xe401 ~64gobapr~ => 0xe401 ~65gobwlp~ => 0xe401 ~goblin~ => 0xe401
+  ~goblind~ => 0xe401 ~goboaxe~ => 0xe401 ~sdgobax1~ => 0xe401 ~ss1gob1~ => 0xe401 ~ss1gob2~ => 0xe401 ~ss1gob3~ => 0xe401
+  ~uvmgobln~ => 0xe401 ~weenog~ => 0xe401
+  // GOBLIN_BOW_IWD -> GOBLIN_BOW
+  ~00gobar~ => 0xe402 ~10gobar~ => 0xe402 ~10gobard~ => 0xe402 ~10gobarw~ => 0xe402 ~12gobar~ => 0xe402 ~30gobars~ => 0xe402
+  ~goblina~ => 0xe402 ~goblinad~ => 0xe402 ~gobobow~ => 0xe402 ~sdgobbw1~ => 0xe402
+  // GOBLIN_ELITE_AXE_IWD -> GOBLIN_ELITE_AXE
+  ~00gobe~ => 0xe403 ~10rukwu~ => 0xe403 ~10ulek~ => 0xe403 ~11rhaek~ => 0xe403 ~12gobe~ => 0xe403 ~30dekgob~ => 0xe403
+  ~30dgobe~ => 0xe403 ~30gobes~ => 0xe403 ~30gobhoe~ => 0xe403 ~31gobhoe~ => 0xe403 ~gobline~ => 0xe403 ~goblinsp~ => 0xe403
+  ~ms2gobe~ => 0xe403 ~rkpgobe~ => 0xe403 ~sdgobax2~ => 0xe403 ~sdgobtrn~ => 0xe403
+  // GOBLIN_ELITE_BOW_IWD -> GOBLIN_ELITE_BOW
+  ~00gobare~ => 0xe404 ~30gobaes~ => 0xe404 ~gobehq1~ => 0xe404 ~goblinea~ => 0xe404 ~rkpgobea~ => 0xe404 ~sdgobbw2~ => 0xe404
+END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_gemeo BEGIN
+  0xe24b => 0x7f6b 0xe24c => 0x7f6c 0xe24e => 0x7f6d 0xe250 => 0x7f04 0xe25c => 0xe091 0xe261 => 0x7f6e 0xe262 => 0x7f6f 0xe401 => 0xe400 0xe402 => 0xe410 0xe403 => 0xe420 0xe404 => 0xe430
+END
+ACTION_PHP_EACH uv_corpo AS uv_ficha => uv_de BEGIN
+  ACTION_IF FILE_EXISTS_IN_GAME ~%uv_ficha%.cre~ BEGIN
+    OUTER_SET uv_para = $uv_gemeo(~%uv_de%~)
+    COPY_EXISTING ~%uv_ficha%.cre~ ~override~
+      PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+        READ_LONG 0x28 uv_tem
+        PATCH_IF uv_tem = uv_de BEGIN WRITE_LONG 0x28 uv_para END
+      END
+    BUT_ONLY
+  END
+END
+// as copias que os bandos e as emboscadas fizeram (uvx, uvy, uvz) tem numero que muda a cada montagem: o corpo diz quais sao
+COPY_EXISTING_REGEXP GLOB ~^uv[xyz][0-9]+\.cre$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x2d3 BEGIN
+    READ_LONG 0x28 uv_tem
+    PATCH_PHP_EACH uv_gemeo AS uv_de => uv_para BEGIN  // a chave e o texto 0xe24b: comparar como numero, nao buscar
+      PATCH_IF uv_tem = uv_de BEGIN WRITE_LONG 0x28 uv_para END
+    END
+  END
+BUT_ONLY

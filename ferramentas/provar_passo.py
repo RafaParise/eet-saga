@@ -4,7 +4,7 @@
 Todos andam a mesma reta, juntos e a vista, e cada um poe uma variavel ao chegar; o tempo do homem dividido pelo dela, vezes 9, e o passo dela.
 A posicao gravada no save NAO serve (30/12): ela anda em degraus, e quem esta fora da tela anda menos; quatro corpos com passo 4 a 6 deram o mesmo numero.
 Caso = CORPO (o ini que a copia tem) ou NUMERO=CORPO:PASSO (um corpo novo, so durante a prova, com o ini do outro e o passo pedido), ou CORPO:PASSO (o proprio, com outro passo).
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_passo.py COPIA DESTINO CASO... [--so-comparar]     ~1 min e meio; ate 4 casos por partida
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_passo.py COPIA DESTINO CASO... [--so-comparar]     ~1 min e meio; ate 3 casos por partida
 Saida 0 = todos a menos de 8% do passo do ini; 1 = algum fora; 2 = sem prova (nao chegou).
 """
 import argparse
@@ -122,8 +122,8 @@ def main(argv=None):
     ap.add_argument("casos", nargs="+")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
-    if len(a.casos) > 4:
-        ap.error("ate 4 casos por partida: com mais, os corpos grandes se empurram e o numero sai errado (30/12)")
+    if len(a.casos) > 3:
+        ap.error("ate 3 casos por partida: com mais, os corpos grandes se empurram e o ultimo cai na encosta (30/12)")
     l = Leitor(a.copia.resolve())
     try:
         casos = [ler_caso(l, t) for t in (f"{HOMEM:04x}", *a.casos)]
@@ -139,7 +139,7 @@ def main(argv=None):
     area = q.v.c.txt(gam[struct.unpack_from("<I", gam, 0x20)[0] + 0x18:][:8]).lower()
     d = l.ler(area, "are")
     o, n = struct.unpack_from("<IH", d, 0x54)
-    retas = pistas(pl.ler_busca(l.ler(area + "sr", "bmp")), [struct.unpack_from("<HH", d, o + 272 * i + 0x20) for i in range(n)], len(casos))
+    retas = pistas(pl.ler_busca(l.ler(area + "sr", "bmp")), [struct.unpack_from("<HH", d, o + 272 * i + 0x20) for i in range(n)], 5)[:len(casos)]  # a 5a pista e encosta: ate um homem faz metade nela
     if not a.so_comparar:
         base = a.destino / "base"
         shutil.rmtree(base, ignore_errors=True)

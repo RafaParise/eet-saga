@@ -52,3 +52,17 @@ def test_o_programa_inteiro_le_uma_pasta(tmp_path, capsys):
     assert v.main([str(tmp_path)]) == 0
     fala = capsys.readouterr().out
     assert "Guerreiro 1 (de 6 a 6 s)" in fala and "Tazok aos 6 s" in fala
+
+
+def test_ca_medida_pelas_jogadas():
+    r = "UVREF DIARIO Guerreiro: Roll:{} +Luck:1 +SpecialAC:0 +HitMod:2 +Right:8 (+Weapon Bonus 2+Proficiency 2+STR 4) +Invisible Target:0"
+    dano = "UVREF DIARIO Guerreiro: Roll:7 +DamageMod:5 (+Proficiency 3) * +Strength:9"
+    log = "\n".join(("UVREF DIARIO Guerreiro: Atacando Belhifet", r.format(19), r.format(20), dano, r.format(1), "UVREF DIARIO Guerreiro: Atacando Tazok", r.format(5), dano, r.format(3)))
+    v = v_ca(log)
+    assert v["Belhifet"] == [3, 1, -20, None, 1]  # TAC0 11, 19 no dado e 11 de bonus: acertaria CA -19
+    assert v["Tazok"] == [2, 1, -4, -5, 0]
+
+
+def v_ca(log):
+    import ver_luta
+    return ver_luta.ca_medida(log, {"Guerreiro": 11})

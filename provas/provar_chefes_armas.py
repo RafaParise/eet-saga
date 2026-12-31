@@ -23,7 +23,7 @@ from pathlib import Path
 
 import arma_que_fere as fere
 import armas_de_mao as mao
-from armas_de_longe import SemLuth
+from armas_de_longe import SemLuth, chance
 import provar_poderes_lancados as t
 import tatica_legado as tl
 
@@ -41,6 +41,7 @@ NASCE = {"sarevok": ((420, 0, 0), (198, -317, 3000), (250, 230, 3000), (412, 57,
 PAREDE = {0, 8, 10, 12, 13}  # cores do mapa de passagem por onde ninguem anda
 GENTE = (2, 12, 6, 2, 2)  # classe de quem bate; o protagonista e o clerigo
 CLERIGO, MACA = 3, "BLUN04"
+NOME_DA_CLASSE = {"MONK": "Monge", "THIEF": "Ladrao", "BEASTMASTER": "Mestre das Feras", "DIVINER": "Adivinhador", "FIGHTER": "Guerreiro 2"}
 NOME = {1: "mago", 2: "guerreiro", 6: "paladino", 12: "patrulheiro"}
 TABELA = {1: "MAGE", 2: "FIGHTER", 3: "CLERIC", 6: "PALADIN", 12: "RANGER"}
 CURAS = {1: "SPPR103", 2: "SPPR215", 3: "SPPR315", 4: "SPPR401", 5: "SPPR502", 6: "SPPR607"}
@@ -73,7 +74,9 @@ VESTE_LEGADO = {"sarevok": {BOTAS: "BOOT01"}}
 VARAS = {"sarevok": (("WAND10", 10), ("WAND04", 10))}
 # A Crom Faeyr da Forca 25 a quem a leva, e foi ela que matou o Isair (663 dos 888 de dano, 30/12); os outros, com 18/75, erram por pouco a CA -12 do Belhifet. Sem isto a prova mede a Forca, nao a arma: as mesmas pocoes do Sarevok em todo chefe
 FORCA_LEGADO, VELOZ_LEGADO = ("POTN04", "POTN05"), 2
+FORCA_ACERTO = 3  # Forca 21 da +4 no acerto, 18 da +1 (diario de 31/12: "STR 4" com a pocao, "STR 1" sem)
 REVELA = {"belhifet-dragonspear": 2}  # vagas do circulo 5 do clerigo guardadas para a Visao da Verdade: so ele some (medido em 31/12 nos seis chefes)
+SANTUARIO = 3  # do circulo 1 do clerigo, antes do Remover o Medo: ele e o protagonista, e a morte dele acaba a partida
 CORAGEM = 2  # Remover o Medo durante a luta: sai das curas do circulo 1
 # pocao de Resistir ao Fogo antes da luta: raio solar do Balthazar 28 a 34 em cada um dos seis de uma vez; chamas do Matador 114 e 125; do Belhifet 36 a 62
 SECA = dict.fromkeys(("balthazar", "irenicus", "belhifet-dragonspear"), ("POTN02",))
@@ -82,6 +85,8 @@ PUXA = {"balthazar": ("balth",)}
 ALVO_LEGADO = {**PRIMEIRO, "gemeos": ("Isair2", "Madae2"), "irenicus": ("hellslay",), "balthazar": ("balth",), "belhifet-dragonspear": ("BDBELHIF",), "belhifet-vale": ("EEBELHI1",)}
 # marcadas para NAO cair do dono, e a conta de alcance da EET ainda as dava (30/12; consertado la no eba3e52, ramo trab-armas-equipe: com ele na main, esta linha nao muda nada)
 NAO_CAI = {"dwblun01", "dwsper01", "ohhphrey"}
+# CA de cada chefe no Legado, medida pelas jogadas das lutas (ver_luta.py, 31/12; a da ficha, com a Destreza, menos 5). Irenicus sem medida boa: e a conta. Sarevok: a do Diarmid, o primeiro que a equipe tem de matar
+CA_LEGADO = {"sarevok": -5, "belhifet-dragonspear": -19, "belhifet-vale": -17, "gemeos": -22, "balthazar": -22, "irenicus": -19}
 UMA = "arma unica"
 FRACAS = ("lanca", "clava", "bastarda", "alabarda", UMA)
 ESTILO = {"duas": 111, "escudo": 112, "uma": 113}
@@ -364,6 +369,43 @@ def fere_o_chefe(arma, alvo):
     return bool(arma["golpes"]) and arma["golpes"][0][0] == 1 and any(modo == 1 and tipos and fere.fere({"enc": arma["enc"], "flags": arma["flags"], "tipos": tipos}, alvo) for modo, tipos in arma["golpes"])
 
 
+def contra_ca(linhas, ca, nivel=0, forca=0):
+    """as mesmas armas com a chance e o dano por rodada refeitos contra esta CA. A conta de armas_de_mao.py usa a CA mediana dos inimigos comuns, onde quase tudo acerta: contra a do chefe o encanto pesa mais que o dado.
+    nivel = quanto o TAC0 da pessoa e melhor que o da conta (que no BG1 e a de nivel 1); forca = o que a pocao de gigante soma no acerto, menos na arma que ja da a Forca dela"""
+    if ca is None:
+        return linhas
+    out = []
+    for x in linhas:
+        c = chance(x["tac0"] - nivel - (0 if x.get("forca") else forca), ca)
+        out.append({**x, "chance": c, "rodada": round(x["ataques"] * c * x["golpe"] + x["fixo"] * (1 - (1 - c) ** x["ataques"]), 1)})
+    return out
+
+
+def da_classe(so, classe, f, tem, ler, alvo, momento, ca, travas, efeito, alvos, meio, forca, veloz, seca, vez="UVCLASSE"):
+    """P113: (ficha pronta, roteiro, texto do que leva, segundos de preparo) de quem entra no lugar do patrulheiro. so = provar_sozinho, que ja sabe vestir e jogar cada classe; aqui muda o que a equipe muda:
+    a arma se escolhe contra a CA deste chefe, os alvos vem na ordem da equipe, as pocoes sao as de todos, e ficam fora a bomba e a magia que explode em cima dos amigos"""
+    tac0 = struct.unpack_from("<b", f, 0x52)[0]
+    kit = travas[0].get(classe, 0x4000)
+    forca = tuple(q for q in forca if so.pode(ler(q.lower(), "itm"), classe, kit)) if classe != "DIVINER" else ()
+
+    def nota(d):
+        enc, = struct.unpack_from("<I", d, 0x60)
+        return (so.dano(d) - enc + 9) * chance(tac0 - enc - 4, ca) if so.dano(d) else 0
+    f, roupa, magias, antes, cura, _, rapidos, efs = so.montar_pessoa(classe, f, tem, ler, alvo, momento, *travas, efeito, nota=nota, fora=(*so.EXPLODE, "SPWI503"), bebidas=(*ANTES, *seca))
+    f = bytearray(so.com_itens(f, [*((q, n, 0) for q, n in roupa), *((q, n, 1 + veloz) if n == ANTES[0] else (q, n, k) for q, n, k in rapidos), *((RAPIDO + len(rapidos) + i, q, 1) for i, q in enumerate(forca))], efs))
+    f[0x248:0x270] = vez.encode().ljust(8, b"\0") + b"None\0\0\0\0" * 4
+    todas = [so.res(m[:8]) for v in so.tabelas_da_ficha(f)[1] for m in v[4]]
+    preparo = 6 * (sum(1 if z in ("eu", "uma") else todas.count(q) for q, z in magias if z in ("eu", "uma", "antes")) + len(antes)) + 4
+    joga = tl.reencontro(meio) + tl.espera() + tl.recua([cura]) + bebe_forca(forca) + so.piloto(magias, cura, antes, classe != "DIVINER", some=so.SOME[0] if classe == "THIEF" else None, alvos=alvos) + volta(*meio)
+    return bytes(f), joga, f"{classe} nivel {f[0x234]}, TAC0 {tac0}: {' '.join(n for _, n in roupa)} | {' '.join(f'{q}:{z}' for q, z in magias)}", preparo
+
+
+def rodadas(vida, parte, armas):
+    """quantas rodadas os que batem levam para tirar esta parte (%) da vida que o chefe tem no Legado (x 3 + 80), batendo sem parar. Passou das 100 do teto da prova = a arma nao decide esta luta, forte ou fraca"""
+    soma = sum(x["rodada"] for x in armas)
+    return round((vida * 3 + 80) * parte / 100 / soma) if soma else None
+
+
 def mais_forte(linhas, classes, serve):
     """a pericia de maior soma de dano para esta equipe, fora as fracas"""
     soma = {}
@@ -504,6 +546,9 @@ def main(argv=None):
     ap.add_argument("--magos-atras", action="store_true", help="no Legado, os magos atras com o clerigo, e so os invocados na frente")
     ap.add_argument("--invocados", type=int, default=tl.QUANTOS_BICHOS, help="no Legado, o teto de invocados ao mesmo tempo")
     ap.add_argument("--teia", action="store_true", help="no Legado, os magos travam o chao com Teia e quem bate so ataca quem chega perto (o jeito do Rafael)")
+    ap.add_argument("--sem-santuario", action="store_true", help="no Legado, o clerigo sem Santuario (o piloto ate 31/12, 1h), para comparar")
+    ap.add_argument("--classe", choices=sorted(NOME_DA_CLASSE), help="P113, no Legado: esta classe no lugar do patrulheiro (FIGHTER = o controle); use um DESTINO por classe")
+    ap.add_argument("--fichas", type=Path, default=Path.home() / ".cache/nucleo-medidas/p324/legado-farta/fichas", help="as fichas subidas pela provar_sozinho.py")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -516,10 +561,12 @@ def main(argv=None):
         global TETO
         TETO = TETO_LEGADO
     novo = not a.normal and not a.piloto_antigo
+    if a.classe and not novo:
+        ap.error("--classe so com a equipe do Legado")
     tl.com_invocados(a.invocados)
     GENTE_ = tl.GENTE[:tl.BATEM] if novo else GENTE
     casos = [(c, w, k) for c in chefes for w in quais for k in range(a.vezes)]
-    pasta = lambda c, w, k: f"{c}-{w.replace(' ', '-')}-{k}"  # noqa: E731
+    pasta = lambda c, w, k: f"{c}-{w.replace(' ', '-')}-{a.classe.lower() + '-' if a.classe else ''}{k}"  # noqa: E731
     if not a.so_comparar:
         import medir_classes as mc
         import provar_risco as r
@@ -537,7 +584,10 @@ def main(argv=None):
         chao = {c: alcanca_a_pe(ler_("bg2600sr", "bmp"), palco(c if novo else "")[0]) for c in chefes}
         if fora := [z for c in chefes for z in [palco(c if novo else "")[1], *lugares_dos_chefes(len(CHEFES[c][3]), c if novo else "")] if (z[0] // 16, z[1] // 12) not in chao[c]]:
             sys.exit(f"a equipe nao alcanca {fora}: lugar ruim na prova")
-        cenas, bases = {}, {}
+        cenas, bases, trocada = {}, {}, {}
+        if a.classe:
+            import provar_sozinho as so
+            travas = so.travas(l)
         for c, w, k in casos:
             jogo, momento, xp, quem, globais, vence = CHEFES[c]
             meio, atras = palco(c if novo else "")
@@ -551,20 +601,24 @@ def main(argv=None):
                 if x["arq"] not in memo:
                     memo[x["arq"]] = x["arq"] in alcanca and not enfurece(ler_(x["arq"], "itm")) and fere_o_chefe(fere.ler_arma(ler_(x["arq"], "itm")), alvo)
                 return memo[x["arq"]]
-            linhas = [{**x, "arq": x["arma"]} for x in contas if x["nivel"] == momento]
+            nvs = [nivel_de(niveis, z, xp) for z in GENTE_]
+            linhas = contra_ca([{**x, "arq": x["arma"]} for x in contas if x["nivel"] == momento], CA_LEGADO[c] if novo else None, int(tac0["FIGHTER"][str(momento)]) - int(tac0["FIGHTER"][str(min(nvs))]), FORCA_ACERTO)
             pericia = mais_forte(linhas, GENTE_, serve) if w == "forte" else w
             armas = melhores(linhas, pericia, GENTE_, serve)
-            nvs = [nivel_de(niveis, z, xp) for z in GENTE_]
             if k == 0:
-                print(f"{c}, {w}{' (' + pericia + ')' if w == 'forte' else ''}:", "; ".join(f"{NOME[z]} {n} {x['nome'] if x else 'SEM ARMA'} +{x['enc'] if x else 0}" for z, n, x in zip(GENTE_, nvs, armas)), flush=True)
+                print(f"{c}, {w}{' (' + pericia + ')' if w == 'forte' else ''}:", "; ".join(f"{NOME[z]} {n} {x['nome'] if x else 'SEM ARMA'} +{x['enc'] if x else 0}{f" ({x['chance']:.0%}, {x['rodada']:g} por rodada)" if x else ''}" for z, n, x in zip(GENTE_, nvs, armas)), flush=True)
             if not all(armas):
                 continue
+            if novo and k == 0:
+                n = rodadas(struct.unpack_from("<H", ler_(quem[0], "cre"), 0x24)[0], 75 if c in FIM else 100, armas)
+                print(f"   batendo sem parar, {n} rodadas para derrubar{': A ARMA NAO DECIDE esta luta, passa do tempo da prova' if n is None or n * 6 > TETO else ''}", flush=True)
             nome = pasta(c, w, k)
             i, nc = list(CHEFES).index(c), nivel_de(niveis, CLERIGO, xp)
             curas, preparo = com_esqueletos(curas_de(vagas_c, nc), preparo_de(vagas_c, nc), 9 if novo else ESQUELETOS.get(c, 0))
             extra = 0
-            medo = min(CORAGEM, curas[1]) if novo else 0
-            curas[1] -= medo
+            santo = min(SANTUARIO, curas[1]) if novo and not a.sem_santuario else 0
+            medo = min(CORAGEM, curas[1] - santo) if novo else 0
+            curas[1] -= medo + santo
             ve = min(REVELA.get(c, 0), curas[5]) if novo else 0
             curas[5] -= ve
             forca, veloz = (FORCA_LEGADO, VELOZ_LEGADO) if novo else (FORCA.get(c, ()), VELOZ.get(c, 0))
@@ -575,7 +629,7 @@ def main(argv=None):
             alvos = (ALVO_LEGADO if novo else PRIMEIRO).get(c, ())
             if f"uvbate{i}.bcs" not in postos:
                 postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia))
-                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras))
+                postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.some(santo) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             calca = VESTE_LEGADO.get(c, {}) if novo else {}
             veste = [{**v, **calca} for v in EQUIPE.get(c, ({},) * (len(GENTE) + 1))]
@@ -594,9 +648,17 @@ def main(argv=None):
                     print(f"   mago {nm} no lugar do ultimo: {MAGIAS_DO_MAGO}", flush=True)
                 gente.pop()
             fichas += [ficha(z, n, x, ler_(x["arq"], "itm")[0x31], momento, salva, w == UMA, f"UVBATE{i}", m, (*forca, *seca), veloz) for z, n, x, m in gente]
+            goles = 4 + len(seca) if novo else 3 if c in FORCA else 2
+            if a.classe:
+                if c not in trocada:
+                    f, joga, diz, leva = da_classe(so, a.classe, (a.fichas / f"{a.classe}-{xp}.cre").read_bytes(), alcanca, ler_, alvo, momento, CA_LEGADO[c], travas, efeito, alvos, meio, forca, veloz, seca, f"UVCLAS{i}")
+                    postos[f"uvclas{i}.bcs"] = d.compilar(a.copia, lambda: joga)
+                    trocada[c] = f, max(goles, 2 + max(0, min(leva, 90) - 16) // 6 + 1)
+                    print(f"   no lugar do patrulheiro: {diz}; preparo {leva} s", flush=True)
+                fichas[2], goles = trocada[c]
             for veste_m in ([COM_MAGO["sarevok"]] * 2 if novo else [COM_MAGO[c]] if c in COM_MAGO else []):
                 fichas.append(ficha(MAGO, nm, {"arq": BASTAO, "duas": True}, ler_(BASTAO, "itm")[0x31], momento, salva_m, False, f"UVMAGO{i}", {**veste_m, **calca}, seca if novo else (), 0, VARAS.get(c, ()) if novo else ()))
-            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, 4 + len(seca) if novo else 3 if c in FORCA else 2, c in COM_MAGO, novo, a.magos_atras, c if novo else ""), a.destino / f"base-{nome}"
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, goles, c in COM_MAGO, novo, a.magos_atras, c if novo else ""), a.destino / f"base-{nome}"
             if a.listar:
                 continue
             cenas[nome] = [(cenas[nome][0][0], DIZ_DIFICULDADE + cenas[nome][0][1]), *cenas[nome][1:]]
@@ -604,11 +666,11 @@ def main(argv=None):
             gam = d.v.gam_de(bases[nome])
             g = bytearray(d.v.montar(marca_legado(gam.read_bytes(), not a.normal), [(reg, f) for f in fichas[1:]]))
             struct.pack_into("<II", g, struct.unpack_from("<I", g, 0x20)[0] + 4, len(g), len(fichas[0]))
-            gam.write_bytes((tl.batiza(g) if novo else bytes(g)) + fichas[0])
+            gam.write_bytes((tl.batiza(g, [NOME_DA_CLASSE[a.classe] if a.classe and q == "Patrulheiro" else q for q in tl.PAPEIS]) if novo else bytes(g)) + fichas[0])
         if a.listar:
             return 0
         a.destino.mkdir(parents=True, exist_ok=True)
-        passos = receita(TETO)
+        passos = ("log:UVREF.salvo0[.] " * 2 if a.classe else "") + receita(TETO)
         for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=a.juntos, extra=LUA, ini=() if a.normal else LEGADO, ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=TETO + 240,
                                      postos={a.copia / "override" / n: b for n, b in postos.items()}).items():
             print(*(f"   {nome}: {y}" for y in ditas if y.startswith(("ERRO", "nao", "VENCEU", "TEMPO", "DERROTA"))), sep="\n", flush=True)
@@ -617,6 +679,10 @@ def main(argv=None):
         f = a.destino / pasta(c, w, k) / "jogo.log"
         x = f.read_text(encoding="utf-8", errors="replace") if f.is_file() else ""
         tudo.setdefault((c, w), []).append(ler(x) if a.normal or na_dificuldade(x, True) else None)
+    if a.classe:
+        for (c, w), v in tudo.items():
+            print(f"{c:22} {a.classe:11} venceu {v.count('venceu')} de {len(v)}" + (f", sem prova {v.count(None)}" if None in v else ""))
+        return 2 if any(None in v for v in tudo.values()) else 0
     s, linhas = julgar(tudo)
     print(*linhas, sep="\n")
     return s

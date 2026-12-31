@@ -197,7 +197,7 @@ def dano(d):
     return d[o + 0x18] * (d[o + 0x16] + 1) / 2 + struct.unpack_from("<h", d, o + 0x1A)[0] + 2 * struct.unpack_from("<I", d, 0x60)[0]
 
 
-def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve):
+def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve, nota=dano):
     """[(lugar, item)] o que mais protege em cada lugar, uma protecao so das que nao se somam, e a arma (o monge luta de punho)"""
     por, arma = {}, None
     for n in sorted(nomes):
@@ -205,7 +205,7 @@ def guarda_roupa(nomes, ler, classe, mascara, sozinhos, serve):
         if len(d) < 0x72 or d[:3] != b"ITM" or not pode(d, classe, mascara) or maldito(d):
             continue
         cat, = struct.unpack_from("<H", d, 0x1C)
-        if d[0x31] in fere.PERICIAS and serve(d) and (x := dano(d)) > (arma or (0,))[0]:
+        if d[0x31] in fere.PERICIAS and serve(d) and (x := nota(d)) > (arma or (0,))[0]:
             arma = (x, n, bool(struct.unpack_from("<I", d, 0x18)[0] & 2))
         elif cat in VAGA and (x := protege(d)) > 0:
             por.setdefault(cat, []).append((x, n))
@@ -247,8 +247,8 @@ def bloco(cond, acao):
     return "IF\n" + "".join(f"  {c}\n" for c in cond) + "THEN\n  RESPONSE #100\n" + "".join(f"    {a}\n" for a in acao) + "END\n"
 
 
-def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None):
-    """o roteiro da pessoa. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba"""
+def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None, alvos=()):
+    """o roteiro da pessoa. alvos = nomes internos a bater primeiro, na ordem (na equipe); sem eles, o mais perto. magias = [(nome, uso)] na ordem, uso de uso_da(); `perto` = ataca com a arma entre uma magia e outra; senao, so quando a magia de ataque acaba"""
     espera = ['!GlobalTimerNotExpired("UVREZA","LOCALS")']
     marca = 'SetGlobalTimer("UVREZA","LOCALS",ONE_ROUND)'
     out = pca.acabou(*fim)
@@ -278,6 +278,8 @@ def piloto(magias, cura, antes, perto=True, fim=((), 25), some=None, bomba=None)
         out += bloco([vejo, "!StateCheck(Myself,STATE_INVISIBLE)", f'HasItem("{bomba}",Myself)', *espera], [marca, f'UseItem("{bomba}",{ele})'])
     acabaram = [] if perto else [z for _, m in de("ele") for z in (("OR(2)", f'!HaveSpellRES("{m}")', LONGE[1:]) if m in EXPLODE else (f'!HaveSpellRES("{m}")',))]  # o mago so ataca com a arma quando a magia de ataque acaba (30/12: ele se escudou ate o tempo estourar)
     if perto or acabaram:
+        for q in alvos:
+            out += bloco([f'See("{q}")', f'!CheckSpellState("{q}",PROTECTION_FROM_MAGICAL_WEAPONS)', *acabaram], [f'AttackReevaluate("{q}",30)'])
         out += bloco([vejo, *acabaram], ["AttackReevaluate(NearestEnemyOf(Myself),30)"])
     return out
 
@@ -423,6 +425,38 @@ def subir(copia, destino, classes):
     return {(c, x): arq(c, x).read_bytes() for c in classes for x in XPS}
 
 
+def travas(l):
+    """(o que cada kit nao usa, itens que protegem e nao se somam)"""
+    kits = [z.split() for z in l.ler("kitlist", "2da").decode("latin1").splitlines()[2:] if z.split()]
+    col = kits[0].index("UNUSABLE") + 1
+    return ({z[1]: int(z[col], 0) for z in kits[1:] if len(z) > col and re.fullmatch(r"0x[0-9A-Fa-f]+|\d+", z[col])},
+            {z.split()[0].lower() for z in l.ler("itemexcl", "2da").decode("latin-1").splitlines()[3:] if z.split()})
+
+
+def montar_pessoa(c, f, tem, ler, alvo, momento, mascara, sozinhos, efeito, consumiveis=False, etapa="fim", nota=dano, fora=(), bebidas=None):
+    """(ficha com as magias, roupa, magias do piloto, pocoes de antes, cura, bomba, itens rapidos, efeitos) da classe c. fora = magias que nao entram; bebidas = as pocoes, no lugar das da luta sozinho (na equipe todos bebem o mesmo)"""
+    kit = mascara.get(c, 0x4000)
+    roupa = guarda_roupa(tem, ler, c, kit, sozinhos, lambda b: pca.fere_o_chefe(fere.ler_arma(b), alvo), nota)
+    livro = {z: [m for m in ms if m not in fora and (s := ler(m.lower(), "spl")) and s[0x25] != ESCOLA_PROIBIDA.get(c, -1)] for z, ms in MAGIAS.items()} if c == "DIVINER" else {}
+    f = com_magias(f, livro, DE_SACERDOTE if c == "BEASTMASTER" else {})
+    if c == "THIEF":
+        f = com_pontos(f)
+    magias = []
+    for v in sorted(tabelas_da_ficha(f)[1], key=lambda v: -v[0]):
+        for q in dict.fromkeys(res(m[:8]) for m in v[4]):
+            if q not in dict(magias) and q not in fora and (z := uso_da(q)):
+                magias.append((q, z))
+    cura, _ = pca.POCAO[momento]
+    forte = c in ("BEASTMASTER", CONTROLE)
+    antes = bebidas if bebidas is not None else ("POTN14", *(SO_GUERREIRO if forte else ()), *((FARTURA_GUERREIRO if forte else FARTURA) if consumiveis else ()))
+    antes = tuple(q for q in antes if pode(ler(q.lower(), "itm"), c, kit))  # o monge nao usa o oleo de velocidade
+    bomba = (BOMBA[0], BOMBA[1][etapa]) if consumiveis else None
+    arma = next((n for q, n in roupa if q == pca.ARMA1), None)
+    efs = [efeito(233, {"FIGHTER": 5, "BEASTMASTER": 2}.get(c, 1), ler(arma, "itm")[0x31])] if arma else []
+    rapidos = [(pca.RAPIDO, cura, 15), *((pca.RAPIDO + 1 + k, *q) for k, q in enumerate([*((q, 3 if q == "POTN14" else 1) for q in antes), *([SOME] if c == "THIEF" else []), *([bomba] if bomba else [])]))]
+    return f, roupa, magias, antes, cura, bomba, rapidos, efs
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
@@ -459,10 +493,7 @@ def main(argv=None):
         l = SemLuth(a.copia)
         ler = lambda n, x: l.ler(n, x) or b""  # noqa: E731
         alc = mao.alcance(l)
-        kits = [z.split() for z in l.ler("kitlist", "2da").decode("latin1").splitlines()[2:] if z.split()]
-        col = kits[0].index("UNUSABLE") + 1
-        mascara = {z[1]: int(z[col], 0) for z in kits[1:] if len(z) > col and re.fullmatch(r"0x[0-9A-Fa-f]+|\d+", z[col])}
-        sozinhos = {z.split()[0].lower() for z in l.ler("itemexcl", "2da").decode("latin-1").splitlines()[3:] if z.split()}
+        mascara, sozinhos = travas(l)
         postos, cenas, bases = {"eebelkil.bcs": d.compilar(a.copia, pca.cena_vazia)}, {}, {}
         chao = pca.alcanca_a_pe(ler("bg2600sr", "bmp"), pca.MEIO)
         for x in lutas:
@@ -477,25 +508,7 @@ def main(argv=None):
                 sys.exit(f"nao se alcanca {fora}: lugar ruim na prova")
             vence = VENCE.get(x) or f"SPRITE_IS_DEAD{morre or f'UVALVO{i}'}"
             for c in classes:
-                f = fichas[c, xp]
-                roupa = guarda_roupa(tem, ler, c, mascara.get(c, 0x4000), sozinhos, lambda b: pca.fere_o_chefe(fere.ler_arma(b), {**alvo, "res": {}} if x == "bg1-fim" else alvo))
-                livro = {z: [m for m in ms if (s := ler(m.lower(), "spl")) and s[0x25] != ESCOLA_PROIBIDA.get(c, -1)] for z, ms in MAGIAS.items()} if c == "DIVINER" else {}
-                f = com_magias(f, livro, DE_SACERDOTE if c == "BEASTMASTER" else {})
-                if c == "THIEF":
-                    f = com_pontos(f)
-                magias = []
-                for v in sorted(tabelas_da_ficha(f)[1], key=lambda v: -v[0]):
-                    for q in dict.fromkeys(res(m[:8]) for m in v[4]):
-                        if q not in dict(magias) and (z := uso_da(q)):
-                            magias.append((q, z))
-                cura, _ = pca.POCAO[momento]
-                forte = c in ("BEASTMASTER", CONTROLE)
-                antes = ("POTN14", *(SO_GUERREIRO if forte else ()), *((FARTURA_GUERREIRO if forte else FARTURA) if a.consumiveis else ()))
-                antes = tuple(q for q in antes if pode(ler(q.lower(), "itm"), c, mascara.get(c, 0x4000)))  # o monge nao usa o oleo de velocidade
-                bomba = (BOMBA[0], BOMBA[1][x.split("-")[1]]) if a.consumiveis else None
-                arma = next((n for q, n in roupa if q == pca.ARMA1), None)
-                efs = [efeito(233, {"FIGHTER": 5, "BEASTMASTER": 2}.get(c, 1), ler(arma, "itm")[0x31])] if arma else []
-                rapidos = [(pca.RAPIDO, cura, 15), *((pca.RAPIDO + 1 + k, *q) for k, q in enumerate([*((q, 3 if q == "POTN14" else 1) for q in antes), *([SOME] if c == "THIEF" else []), *([bomba] if bomba else [])]))]
+                f, roupa, magias, antes, cura, bomba, rapidos, efs = montar_pessoa(c, fichas[c, xp], tem, ler, {**alvo, "res": {}} if x == "bg1-fim" else alvo, momento, mascara, sozinhos, efeito, a.consumiveis, x.split("-")[1])
                 f = bytearray(com_itens(f, [*((q, n, 0) for q, n in roupa), *rapidos], efs))
                 f[0x248:0x270] = f"UVS{i:02d}{CLASSES.index(c)}".encode().ljust(8, b"\0") + b"None\0\0\0\0" * 3 + b"BDDEFAI\0"
                 if a.listar:

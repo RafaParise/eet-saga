@@ -1,4 +1,4 @@
-// golens.tph (2640) - P376, 30/12/2026: todo golem de todos os jogos no passo do Monstrous Manual, e carne, pedra, areia e cerebro com cor de corpo propria.
+// golens.tph (2640) - P376, 30/12/2026: todo golem de todos os jogos no passo do Monstrous Manual, e carne, pedra, areia, cerebro e neve com cor de corpo propria.
 // Homem 12 no livro = 9 no jogo; o motor so le numero inteiro (medido por provar_passo.py). A tabela, a fonte e a conta de cada tipo: ferramentas/golens.py. A lista de fichas e gerada por ele.
 // O corpo novo e o ini do velho com outro passo e, no desenho do barro, outra paleta (palette1/palette2, como o jogo faz com o elemental de fogo roxo). O desenho nao e copiado.
 // Confere: golens.py JOGO sai 0. Partida: provar_passo.py. Rodar duas vezes da no mesmo.
@@ -22,7 +22,7 @@ ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_golem_corpo BEGIN
   ~7f66~, ~7f07~, ~UV_GOLEM_BRAIN~ => 4
   ~7f67~, ~7f07~, ~UV_GOLEM_JUGGERNAUT~ => 6
   ~7f68~, ~7f04~, ~UV_GOLEM_JUGGERNAUT_IRON~ => 6
-  ~7f69~, ~7001~, ~UV_GOLEM_SNOW~ => 7
+  ~7f69~, ~7f07~, ~UV_GOLEM_SNOW~ => 7  // nao o do ogrillon: o [monster_old] ignora o move_scale (medido em 31/12)
   ~7f6a~, ~7312~, ~UV_GOLEM_MAGIC~ => 13
   ~eb30~, ~eb20~, ~UV_GOLEM_BONE~ => 9
 END
@@ -35,6 +35,8 @@ ACTION_PHP_EACH uv_golem_corpo AS uv_c => uv_passo BEGIN
       COUNT_REGEXP_INSTANCES ~^split_bams=1~ uv_n
       PATCH_IF uv_n != 1 BEGIN PATCH_FAIL ~2640: o %uv_c_1%.ini nao tem split_bams=1~ END
       REPLACE_TEXTUALLY ~^split_bams=1~ ~split_bams=1%WNL%palette1=uv%uv_c_0%g1%WNL%palette2=uv%uv_c_0%g2~
+      // sem o new_palette do [general] o motor nem olha as duas de cima: os cinco saiam marrons como o barro (visto em partida, 30/12/2026)
+      REPLACE_TEXTUALLY ~^\(move_scale=[0-9]+\)~ ~\1%WNL%new_palette=uv%uv_c_0%g1~
     END
   ACTION_IF NOT FILE_CONTAINS_EVALUATED (~animate.ids~ ~%uv_c_2%[^A-Z_]~) BEGIN APPEND ~animate.ids~ ~0x%uv_c_0% %uv_c_2%~ END  // o UNLESS nao le variavel
 END

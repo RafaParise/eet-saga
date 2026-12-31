@@ -1,3 +1,5 @@
+import struct
+
 import arma_que_fere as a
 
 CLAVA3 = {"enc": 3, "flags": a.MAGICA, "tipos": {"esm"}}
@@ -31,3 +33,23 @@ def test_pericia_pela_tabela_da_classe():
 
 def test_obrigatorio_junta_a_morte_direta_e_a_por_variavel():
     assert a.obrigatorios([{"mortes": ["Sarevok"], "por_variavel": []}, {"mortes": [], "por_variavel": ["yaga"]}]) == {"sarevok", "yaga"}
+
+
+def test_a_imunidade_que_vem_da_arma_na_mao_conta():
+    """31/12: a segunda arma do Belhifet de Dragonspear barra encanto ate +2, e a equipe foi com armas +2"""
+    itm = bytearray(0x72) + struct.pack("<HBBiI", 120, 2, 0, 2, 0).ljust(48, b"\0")
+    itm[:4] = b"ITM "
+    struct.pack_into("<I", itm, 0x6A, 0x72)
+    struct.pack_into("<HH", itm, 0x6E, 0, 1)
+    cre = bytearray(0x2D4 + 80) + b"ARMA2".ljust(20, b"\0")
+    cre[:8] = b"CRE V1.0"
+    cre[0x33] = 1
+    struct.pack_into("<I", cre, 0x14, 100)
+    struct.pack_into("<II", cre, 0x2B8, 0x2D4, 0x2D4 + 80)
+    for i in range(40):
+        struct.pack_into("<h", cre, 0x2D4 + 2 * i, 0 if i == 10 else -1)
+
+    class L:
+        def ler(self, n, x): return bytes(cre if x == "cre" else itm)
+        def txt(self, n): return "x"
+    assert (0, 2) in a.inimigos(L(), ["x"], {})["x"]["imune"]

@@ -113,9 +113,9 @@ def efeitos_da_ficha(d):
 
 
 def veste(l, d, cache):
-    """os efeitos do que o inimigo tem no corpo (nao na mochila nem na mao)"""
+    """os efeitos do que o inimigo tem no corpo e nas quatro armas (nao na mochila). A arma so vale na mao, mas ele troca de arma no meio da luta: conta como se valesse sempre (31/12: a segunda do Belhifet de Dragonspear barra ate +2)"""
     ps, pi = struct.unpack_from("<II", d, 0x2B8)
-    for s in [*range(0, 9), *range(17, 21), 38]:
+    for s in [*range(0, 13), *range(17, 21), 38]:
         if ps + 2 * s + 2 > len(d) or (k := struct.unpack_from("<h", d, ps + 2 * s)[0]) < 0 or pi + 20 * k + 8 > len(d):
             continue
         n = d[pi + 20 * k:pi + 20 * k + 8].split(b"\0")[0].decode("latin-1").lower()

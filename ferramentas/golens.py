@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""golens.py JOGO [--gerar] - P376 (componente 2640): todo golem de todos os jogos no passo do Monstrous Manual, e carne, pedra, areia e cerebro com cor de corpo propria.
+"""golens.py JOGO [--gerar] - P376 (componente 2640): todo golem de todos os jogos no passo do Monstrous Manual, e carne, pedra, areia, cerebro e neve com cor de corpo propria.
 
 Sem opcao CONFERE o jogo instalado: 0 golem fora do passo do seu tipo sem motivo escrito. Saida 0 = certo; 1 = lista o que falta. ~5 s. So le.
 --gerar escreve mods/univo_eet/lib/golens_lista.tph e mods/univo_eet/golens/*.bmp a partir do JOGO (de antes ou de depois do 2640: a regra olha nome e classe, nunca o corpo novo).
@@ -31,12 +31,12 @@ TIPOS = {
     "cerebro": (0x7F66, BARRO, "UV_GOLEM_BRAIN", 6, 4, "golebrai"),
     "colossal": (0x7F67, BARRO, "UV_GOLEM_JUGGERNAUT", 7.5, 6, "golem6"),  # 3 a 12, conforme embala: a media
     "colossal de ferro": (0x7F68, FERRO, "UV_GOLEM_JUGGERNAUT_IRON", 7.5, 6, "golem6"),
-    "neve": (0x7F69, 0x7001, "UV_GOLEM_SNOW", 9, 7, "golevsng"),
+    "neve": (0x7F69, BARRO, "UV_GOLEM_SNOW", 9, 7, "golevsng"),  # era o ogrillon (0x7001, [monster_old]), que ignora o move_scale: com 4, 7, 8 e 9 anda igual (medido em 31/12)
     "magia": (0x7F6A, 0x7312, "UV_GOLEM_MAGIC", 18, 13, "golemagi"),
     "ossos": (0xEB30, 0xEB20, "UV_GOLEM_BONE", 12, 9, "golem3"),
 }
 # paleta: (matiz, saturacao, brilho) de cada corpo que usa o desenho do barro
-CORES = {"carne": (0.03, 0.30, 1.18), "pedra": (0.60, 0.07, 1.05), "areia": (0.12, 0.50, 1.25), "cerebro": (0.93, 0.32, 1.10), "colossal": (0.60, 0.07, 0.80)}
+CORES = {"carne": (0.03, 0.30, 1.18), "pedra": (0.60, 0.07, 1.05), "areia": (0.12, 0.50, 1.25), "cerebro": (0.93, 0.32, 1.10), "colossal": (0.60, 0.07, 0.80), "neve": (0.58, 0.12, 3.2)}
 CLASSE = {182: "ferro", 183: "carne", 184: "pedra", 185: "barro"}
 GOLEM = 144
 NOMES = [(r"golem de barro menor", "barro menor"), (r"golem de carne|bdgolemf", "carne"), (r"golem de barro", "barro"), (r"golem de pedra", "pedra"), (r"golem de (ferro|adamantita)|golem mental", "ferro"),
@@ -99,6 +99,8 @@ def faltas(l, gente):
             ruins.append(f"{t}: o corpo 0x{num:04x} anda a {passo(ini):g}, e o livro ({livro:g}) da {p}")
         if t in CORES:
             ruins += [f"{t}: falta a paleta {x}" for x in paletas(t) if not l.ler(x, "bmp") or ini and x not in ini.lower()]
+            if ini and f"new_palette={paletas(t)[0]}" not in ini.lower():  # sem ela o motor ignora palette1 e palette2 (visto em partida, 30/12)
+                ruins.append(f"{t}: o corpo 0x{num:04x} nao tem new_palette, e sai com a cor do barro")
     for n, f, t, _ in gente:
         if t and f["corpo"] != TIPOS[t][0] and not (t == "ferro" and f["corpo"] == IWD_FERRO and passo(corpo(l, IWD_FERRO)) == TIPOS[t][4]):
             ruins.append(f"{n} ({f['nome'] or 'sem nome'}): e de {t} e usa o corpo 0x{f['corpo']:04x}")
@@ -129,8 +131,8 @@ def tingir(pal, matiz, saturacao, brilho):
 
 def bmp(pal):
     """BMP de 1 ponto e 8 bits: so a paleta importa, como o mfieg1b.bmp do jogo"""
-    cab = struct.pack("<2sIHHI", b"BM", 1084 - 2, 0, 0, 1078) + struct.pack("<IiiHHIIiiII", 40, 1, 1, 1, 8, 0, 0, 2835, 2835, 0, 0)
-    return cab + b"".join(bytes((b, g, r, 0)) for r, g, b in pal) + bytes(6)
+    cab = struct.pack("<2sIHHI", b"BM", 1082, 0, 0, 1078) + struct.pack("<IiiHHIIiiII", 40, 1, 1, 1, 8, 0, 0, 2835, 2835, 0, 0)
+    return cab + b"".join(bytes((b, g, r, 0)) for r, g, b in pal) + bytes(4)
 
 
 def lista_tph(gente):

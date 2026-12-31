@@ -1,0 +1,128 @@
+// itens_de_autor.tph - P341 (parise-linux, 30/12/2026; decisao da EET): seis itens inventados por autor de mod, no numero que tem fonte, e o texto deles diz o que o arquivo faz. Contas e fontes: ITENS-DE-AUTOR.md. Confere: itens_de_autor_certos.py. Teste: test_itens_de_autor_certos.py
+// O Atordoador: 3 rodadas sem salvamento viram 1 (Hammering, Icewind Dale). Chapeu de Mago: sai o Parar o Tempo diario (9o circulo; nenhum item original o da). Adaga de Meraera: 2 ataques fixos, como a Adaga de Arremesso +1 (bddagg04). Placas do Rei e do Anao Real: 70 libras, como a placa comum.
+// Coracao Frio e Martelo de Gethlun: so o texto. Acha pelo ARQUIVO; pelo nome, so entre as copias uvj*, e nunca o Chapeu de Mago (o bdhelm12, original de Dragonspear, tem o mesmo nome). Escreve o valor final: rodar duas vezes da no mesmo.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ia_nome BEGIN END
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_ia_texto BEGIN END
+ACTION_FOR_EACH uv_arq IN ax2hcm01 rgwhat01 t-dagg02 cmax03 t-hamm01 platcm03 platcm04 BEGIN
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%uv_arq%.itm~ BEGIN FAIL ~itens_de_autor: falta o item %uv_arq%~ END
+  ACTION_IF NOT ~%uv_arq%~ STRING_EQUAL ~rgwhat01~ BEGIN
+    COPY_EXISTING - ~%uv_arq%.itm~ ~override~ READ_LONG 0xc uv_nome SPRINT $uv_ia_nome(~%uv_nome%~) ~%uv_arq%~
+  END
+END
+
+COPY_EXISTING_REGEXP GLOB ~^\(uvj[0-9]+\|ax2hcm01\|rgwhat01\|t-dagg02\|cmax03\|t-hamm01\|platcm0[34]\)\.itm$~ ~override~
+  PATCH_IF SOURCE_SIZE > 0x71 BEGIN
+    SPRINT uv_caso ~~
+    READ_LONG 0xc uv_nome
+    PATCH_IF VARIABLE_IS_SET $uv_ia_nome(~%uv_nome%~) BEGIN SPRINT uv_caso $uv_ia_nome(~%uv_nome%~) END
+    PATCH_IF ~%SOURCE_RES%~ STRING_EQUAL_CASE ~rgwhat01~ BEGIN SPRINT uv_caso ~rgwhat01~ END
+    PATCH_IF NOT ~%uv_caso%~ STRING_EQUAL ~~ BEGIN
+      READ_LONG 0x64 uv_h
+      READ_SHORT 0x68 uv_hn
+      READ_LONG 0x6a uv_e
+      READ_SHORT 0x6e uv_p
+      READ_SHORT 0x70 uv_n
+      SET uv_achou = 0
+      SET uv_quer = 0
+      PATCH_MATCH ~%uv_caso%~ WITH
+        ~ax2hcm01~ BEGIN // o golpe: o atordoar (45) e o icone dele no retrato (142), de 18 para 6 segundos
+          SET uv_quer = 2
+          FOR (uv_i = 0; uv_i < uv_hn; ++uv_i) BEGIN
+            READ_SHORT (uv_h + 0x38 * uv_i + 0x1e) uv_c
+            READ_SHORT (uv_h + 0x38 * uv_i + 0x20) uv_x
+            FOR (uv_j = uv_x; uv_j < uv_x + uv_c; ++uv_j) BEGIN
+              SET uv_o = uv_e + 0x30 * uv_j
+              PATCH_IF SHORT_AT uv_o = 45 OR (SHORT_AT uv_o = 142 AND LONG_AT (uv_o + 8) = 55) BEGIN
+                SET uv_achou += 1
+                WRITE_LONG (uv_o + 0xe) 6
+              END
+            END
+          END
+        END
+        ~t-dagg02~ BEGIN // ao empunhar: +1 ataque (tipo 0) vira 2 fixos (tipo 1)
+          SET uv_quer = 1
+          FOR (uv_j = uv_p; uv_j < uv_p + uv_n; ++uv_j) BEGIN
+            SET uv_o = uv_e + 0x30 * uv_j
+            PATCH_IF SHORT_AT uv_o = 1 BEGIN
+              SET uv_achou += 1
+              WRITE_LONG (uv_o + 4) 2
+              WRITE_LONG (uv_o + 8) 1
+            END
+          END
+        END
+        ~platcm03~ ~platcm04~ BEGIN WRITE_LONG 0x4c 70 END
+        ~rgwhat01~ BEGIN // sai o poder: o cabecalho de usar e o efeito dele, os ultimos do arquivo
+          PATCH_IF uv_hn > 0 BEGIN
+            READ_SHORT (uv_h + 0x1e) uv_c
+            READ_SHORT (uv_h + 0x20) uv_x
+            SET uv_o = uv_e + 0x30 * uv_x
+            READ_ASCII (uv_o + 0x14) uv_s (8) NULL
+            PATCH_IF NOT (uv_hn = 1 AND BYTE_AT uv_h = 3 AND uv_c = 1 AND uv_p = 0 AND uv_x = uv_n AND uv_e = uv_h + 0x38 AND SHORT_AT uv_o = 146 AND ~%uv_s%~ STRING_EQUAL_CASE ~rgwhatts~) BEGIN PATCH_FAIL ~itens_de_autor: o poder do rgwhat01 mudou~ END
+            DELETE_BYTES uv_o 0x30
+            DELETE_BYTES uv_h 0x38
+            WRITE_SHORT 0x68 0
+            WRITE_LONG 0x6a uv_h
+          END
+        END
+        DEFAULT
+      END
+      PATCH_IF uv_achou != uv_quer BEGIN PATCH_FAIL ~itens_de_autor: %SOURCE_FILE% mudou (%uv_achou% efeitos, e nao %uv_quer%)~ END
+      READ_LONG 0x54 uv_ref
+      SPRINT $uv_ia_texto(~%uv_ref%~) ~%uv_caso%~
+    END
+  END
+BUT_ONLY
+
+ACTION_PHP_EACH uv_ia_texto AS uv_ref => uv_caso BEGIN
+  OUTER_SPRINT uv_de2 ~~
+  OUTER_SPRINT uv_diz2 ~~
+  ACTION_MATCH ~%uv_caso%~ WITH
+    ~ax2hcm01~ BEGIN
+      OUTER_SPRINT uv_de ~30% de chance de o alvo ficar atordoado por 3 rodadas~
+      OUTER_SPRINT uv_diz ~20% de chance de o alvo ficar atordoado por 1 rodada~
+    END
+    ~cmax03~ BEGIN
+      OUTER_SPRINT uv_de ~+2d6 de dano de frio~
+      OUTER_SPRINT uv_diz ~+1d6 de dano de frio~
+      OUTER_SPRINT uv_de2 ~30% de chance de o alvo ser completamente congelado~
+      OUTER_SPRINT uv_diz2 ~10% de chance de o alvo ser completamente congelado~
+    END
+    ~t-dagg02~ BEGIN
+      OUTER_SPRINT uv_de ~- 1 ataque adicional por rodada ao arremessar~
+      OUTER_SPRINT uv_diz ~- 2 ataques por rodada~
+    END
+    ~t-hamm01~ BEGIN
+      OUTER_SPRINT uv_de ~- Raio três vezes por dia~
+      OUTER_SPRINT uv_diz ~- Raio duas vezes por dia~
+      OUTER_SPRINT uv_de2 ~- Convocar Raios três vezes por dia~
+      OUTER_SPRINT uv_diz2 ~- Convocar Raios duas vezes por dia~
+    END
+    ~rgwhat01~ BEGIN
+      OUTER_SPRINT uv_de ~~ // tirado abaixo, pela linha: o corretor da EET, que mexe em "curto período", roda depois dos componentes
+      OUTER_SPRINT uv_diz ~- Resistência à Magia: +5%
+
+Peso: 1~
+    END
+    DEFAULT
+      OUTER_SPRINT uv_de ~Peso: 35~
+      OUTER_SPRINT uv_diz ~Peso: 70~
+  END
+  ACTION_GET_STRREF uv_ref uv_texto
+  OUTER_PATCH_SAVE uv_novo ~%uv_texto%~ BEGIN
+    PATCH_IF ~%uv_caso%~ STRING_EQUAL ~rgwhat01~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE ~Habilidades de Carga:
+- Parar o Tempo [^
+]*
+
+~ ~~
+    END ELSE BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~%uv_de%~ ~%uv_diz%~
+    END
+    PATCH_IF INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%uv_diz%~) < 0 BEGIN PATCH_FAIL ~itens_de_autor: o texto %uv_ref% (%uv_caso%) mudou~ END
+    PATCH_IF NOT ~%uv_de2%~ STRING_EQUAL ~~ BEGIN
+      REPLACE_TEXTUALLY CASE_SENSITIVE EXACT_MATCH ~%uv_de2%~ ~%uv_diz2%~
+      PATCH_IF INDEX_BUFFER (CASE_SENSITIVE EXACT_MATCH ~%uv_diz2%~) < 0 BEGIN PATCH_FAIL ~itens_de_autor: o texto %uv_ref% (%uv_caso%) mudou~ END
+    END
+  END
+  ACTION_IF NOT ~%uv_novo%~ STRING_EQUAL ~%uv_texto%~ BEGIN STRING_SET_EVALUATE uv_ref ~%uv_novo%~ END
+END

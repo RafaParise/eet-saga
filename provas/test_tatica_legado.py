@@ -16,7 +16,7 @@ def test_circulo_seis_reparte_entre_escudo_e_ajuda():
 
 def test_protecao_so_se_gasta_quando_acabou():
     r = tl.roteiro_mago([("SPWI408", "pele", 3), ("SPWI212", "espelho", 4), ("SPWI501", "bicho", 2)])
-    assert "CheckStat(Myself,0,STONESKINS)" in r and "!StateCheck(Myself,STATE_MIRRORIMAGE)" in r and "NumCreatureLT([ALLY],3)" in r
+    assert "CheckStat(Myself,0,STONESKINS)" in r and "!StateCheck(Myself,STATE_MIRRORIMAGE)" in r and f"NumCreatureLT([ALLY],{tl.QUANTOS_BICHOS})" in r
     assert r.index("SPWI408") < r.index("SPWI212") < r.index("SPWI501")
 
 
@@ -87,15 +87,21 @@ def test_coragem_volta_a_quem_entrou_em_panico_e_so_enquanto_houver():
 def test_teto_de_invocados_vale_para_mago_vara_e_clerigo():
     antes = tl.QUANTOS_BICHOS
     try:
-        tl.com_invocados(4)
+        tl.com_invocados(2)
         for r in (tl.roteiro_mago([("SPWI501", "bicho", 1)]), tl.varas(()), tl.esqueletos_na_luta("SPPR301", 1)):
-            assert "NumCreatureLT([ALLY],4)" in r and "NumCreatureLT([ALLY],3)" not in r
+            assert "NumCreatureLT([ALLY],2)" in r and f"NumCreatureLT([ALLY],{antes})" not in r
     finally:
         tl.com_invocados(antes)
-    assert "NumCreatureLT([ALLY],3)" in tl.roteiro_mago([("SPWI501", "bicho", 1)])
+    assert f"NumCreatureLT([ALLY],{antes})" in tl.roteiro_mago([("SPWI501", "bicho", 1)])
 
 
 def test_revela_so_com_alvo_invisivel_e_ate_acabar_a_vaga():
     r = tl.revela(("BDBELHIF",), 2)
     assert 'StateCheck("BDBELHIF",STATE_IMPROVEDINVISIBILITY)' in r and 'GlobalLT("UVREVELA","LOCALS",2)' in r and "SPPR505" in r
     assert tl.revela(("BDBELHIF",), 0) == ""
+
+
+def test_o_protagonista_se_esconde_e_sai_de_perto():
+    r = tl.some(3)
+    assert 'GlobalLT("UVSANTO","LOCALS",3)' in r and "SPPR109" in r and "RunAwayFrom" in r and r.count("CheckStat(Myself,0,SANCTUARY)") == 2
+    assert tl.some(0) == ""

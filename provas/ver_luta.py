@@ -13,6 +13,7 @@ from pathlib import Path
 
 PASSO = 2
 PAPEIS = ("Clerigo", "Guerreiro", "Patrulheiro", "Paladino", "Mago 1", "Mago 2")  # os da tatica_legado.py
+MEDIDAS = ("Monge", "Ladrao", "Mestre das Feras", "Adivinhador", "Guerreiro 2")  # --classe da prova dos chefes: entra no lugar do patrulheiro
 
 
 def texto(b):
@@ -62,9 +63,58 @@ def jogadas(log):
     for li in log.splitlines():
         if re.search(r"UVREF luta\b", li):
             t += PASSO
-        elif (m := re.search(r"UVREF DIARIO (.+?): Roll:.*SpecialAC", li)) and m[1] in v:
-            z = v[m[1]]
+        elif (m := re.search(r"UVREF DIARIO (.+?): Roll:.*SpecialAC", li)) and m[1] in (*v, *MEDIDAS):
+            z = v.setdefault(m[1], [0, None, None])
             z[0], z[1], z[2] = z[0] + 1, t if z[1] is None else z[1], t
+    return v
+
+
+def tac0_do_grupo(gam):
+    """{nome do papel: TAC0 da ficha} dos que entram na luta, do BALDUR.gam"""
+    o, n = struct.unpack_from("<II", gam, 0x20)
+    out = {}
+    for i in range(n):
+        r = gam[o + 352 * i:o + 352 * (i + 1)]
+        onde, = struct.unpack_from("<I", r, 4)
+        out[texto(r[0xC0:0xE0])] = struct.unpack_from("<b", gam, onde + 0x52)[0]
+    return out
+
+
+def ca_medida(log, tac0):
+    """{alvo: [jogadas, acertos, CA mais alta possivel, CA mais baixa possivel, acertos com 20]}: o que as jogadas dizem da CA de verdade (31/12: a da ficha nao conta o que o Legado soma).
+    Quem erra com total X diz que a CA e menor que TAC0 - X; quem acerta diz que e maior ou igual. O 1 e o 20 nao dizem nada. Limites cruzados = a CA mudou durante a luta"""
+    v, alvo, aberta = {}, {}, {}
+
+    def fecha(quem, acertou):
+        if quem not in aberta:
+            return
+        dado, ca, z = aberta.pop(quem)
+        z[1] += acertou
+        if dado == 20:
+            z[4] += 1
+        elif dado > 1:
+            if acertou:
+                z[3] = ca if z[3] is None else max(z[3], ca)
+            else:
+                z[2] = ca - 1 if z[2] is None else min(z[2], ca - 1)
+    for li in log.splitlines():
+        if not (m := re.search(r"UVREF DIARIO ([^:]+): (.*)", li)) or m[1] not in tac0:
+            continue
+        quem, diz = m[1], m[2]
+        if a := re.match(r"Atacando (.+)", diz):
+            fecha(quem, False)
+            alvo[quem] = a[1].strip()
+        elif re.match(r"Roll:\d+.*SpecialAC", diz):
+            fecha(quem, False)
+            if quem in alvo:
+                fora = re.sub(r"\([^)]*\)", "", diz)  # o que esta entre parenteses ja esta somado no Right
+                z = v.setdefault(alvo[quem], [0, 0, None, None, 0])
+                z[0] += 1
+                aberta[quem] = int(re.match(r"Roll:(\d+)", diz)[1]), tac0[quem] - sum(int(x) for x in re.findall(r":(-?\d+)", fora)), z
+        elif re.match(r"Roll:\d+.*(DamageMod|Strength)|Arma Sem Efeito", diz):
+            fecha(quem, True)
+    for q in list(aberta):
+        fecha(q, False)
     return v
 
 
@@ -109,6 +159,9 @@ def main(argv=None):
             print(f"   de {autor}: " + ", ".join(f"{n} em {q}" for q, n in sorted(v.items(), key=lambda x: -x[1])) + ("   FOGO AMIGO" if autor in PAPEIS and set(v) & set(PAPEIS) else ""))
         print("   jogadas de ataque:", "; ".join(f"{q} {n}" + (f" (de {a} a {b} s)" if n else "") for q, (n, a, b) in jogadas((p / "jogo.log").read_text(encoding="utf-8", errors="replace")).items()))
         print("   mortes:", "; ".join(f"{q} aos {s} s" for s, q in mortes) or "nenhuma")
+        if gams := sorted((p / "s0").glob("*/BALDUR.gam"), key=lambda f: f.stat().st_mtime):
+            for q, (n, bons, teto, piso, vinte) in ca_medida((p / "jogo.log").read_text(encoding="utf-8", errors="replace"), tac0_do_grupo(gams[-1].read_bytes())).items():
+                print(f"   CA de {q} pelas jogadas: {bons} acertos em {n} ({vinte} no 20); " + ", ".join(x for x in (f"no maximo {teto}" if teto is not None else "", f"no minimo {piso}" if piso is not None else "") if x))
         saves = sorted((p / "s1").glob("*/BALDUR.SAV"), key=lambda f: f.stat().st_mtime)
         for nome, b in arquivos(saves[-1].read_bytes()) if saves else ():
             if nome.endswith(".are"):

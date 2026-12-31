@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P384: leitor das biografias do save; P376: golem de neve branco
+- Liga 2650 (mesmo corpo) e 2670 (itens de autor); golens conta no veredito; contas dos escudos e da Grande Unidade de Metal
+- Junta trab-tel-gemeos: componente 2650, o desenho do Baldur's Gate para as criaturas do Icewind Dale (P377)
+- P376: a cor dos golens agora aparece (faltava new_palette) e o de neve usa o corpo de golem; P341: dois escudos e a Grande Unidade de Metal no 2610
 - FALAS: a regra da Jaheira
 - P385 a P388: a regra da Jaheira vale para todos, aprovada por ele
 - FALAS: so a nomenclatura
@@ -23,7 +27,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 - P239 a conferir
 - FALAS: a fala que aprova as biografias
+- P377: prova em partida do 2650 (seis corpos novos aparecem e andam como os de antes)
+- P377: 2650 muda a aparencia sem mudar o passo: seis corpos de número próprio, e as cópias numeradas pelo corpo
+- Merge branch 'main' into trab-tel-gemeos
 - P376: golens no passo do Monstrous Manual e com cor de corpo própria (2640), medida de passo em partida
+- P377: componente 2650, as fichas com corpo _IWD passam ao gêmeo do Baldur's Gate
 - Junta trab-tel-aparencia
 - Junta trab-tel-icone
 - 2190: a Ação Livre que o Encantador da mostra o ícone no retrato
@@ -760,7 +768,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Convidado: sobe para a vaga e não fica mais em dobro no save; provas da captura e do resgate; P251 a P257 (familiar ja evocado)
 - Convidado: o 9o entra no lugar de quem sai; subida so no jogo normal; captura trata os convidados; 1690 (preso conta como caído)
 - Univo P240: grupo so vale com RD no começo do nome; prova do descanso pelo botão (a ação de roteiro nunca sorteia)
-- Saida do convidado provada em parte; cenario com o Coran, botões no lugar
+- Saida do convidado provada em parte; cenário com o Coran, botões no lugar
 - P245 a P250 na versão 2
 - A : suprimentos, cansaço e viagem com descanso, para a versão 2
 - Convidado sai pela saida completa do motor e sobe para a vaga que abre (prova na fila); 1680 abertura do Dragonspear

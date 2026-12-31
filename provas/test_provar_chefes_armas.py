@@ -321,3 +321,21 @@ def test_com_teia_quem_bate_espera_quem_chega_perto():
     assert f'See("SEMAJ")\n  Range("SEMAJ",{p.tl.FORA_DA_TEIA})' in r and "Range(" not in p.roteiro(("SEMAJ",))
     m = p.tl.roteiro_mago(p.tl.magias_do_mago({"2": "3"}, p.tl.COM_TEIA))
     assert m.index("SPWI215") < m.index("SPWI212") and "UVTEIA" in m
+
+
+def test_a_arma_se_escolhe_contra_a_ca_do_chefe_no_legado():
+    """31/12: contra a CA mediana ganhava o golpe pesado; contra a do chefe, so o 20 acertava"""
+    pesada = {**arma("p", "martelo", 90), "tac0": 1, "ataques": 3, "golpe": 30, "fixo": 0}
+    certeira = {**arma("c", "martelo", 60), "tac0": -5, "ataques": 3, "golpe": 20, "fixo": 0}
+    a, b = p.contra_ca([pesada, certeira], -19)
+    assert (a["chance"], a["rodada"]) == (0.05, 4.5) and b["chance"] == 0.35 and b["rodada"] == 21.0
+    assert p.contra_ca([pesada], None) == [pesada]
+    cinto = {**pesada, "forca": 25}
+    assert [x["chance"] for x in p.contra_ca([pesada, cinto], -19, 4, 3)] == [0.4, 0.25]
+
+
+def test_quantas_rodadas_a_equipe_leva_para_derrubar():
+    """31/12: contra o Belhifet de Dragonspear os tres somam 4 por rodada; sao 1130 de vida no Legado"""
+    assert p.rodadas(350, 100, [{"rodada": 1.3}] * 3) == 290
+    assert p.rodadas(360, 75, [{"rodada": 16}, {"rodada": 13}, {"rodada": 8.5}]) == 23
+    assert p.rodadas(360, 75, [{"rodada": 0}]) is None

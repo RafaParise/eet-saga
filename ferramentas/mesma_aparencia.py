@@ -23,6 +23,7 @@ JOGOS = (*BG, "IWD1", "IWD2", "mod")
 RACAS_DE_GENTE = {"HUMAN", "ELF", "HALF_ELF", "DWARF", "HALFLING", "GNOME", "HALFORC", "HALF_ORC"}
 CORPO_DE_GENTE = re.compile(r"^(CLERIC|FIGHTER|MAGE|THIEF|MONK|BARBARIAN|PALADIN|RANGER|BARD|DRUID)_?(MALE|FEMALE)|^(NOBLE|PEASANT|CHILD|BOY|GIRL|SLAVE|BEGGAR|PROSTITUTE|SIRINE_WOMAN|WOMAN|MAN)|_(MAN|WOMAN|BOY|GIRL)(_|$)")
 REGISTROS = {"IWD1": "weidu_external/iwd1_eet/backup/1/UNINSTALL.1", "IWD2": "weidu_external/iwd2_eet/backup/0/UNINSTALL.0"}
+PASSO_PROPRIO = "UV_PASSO_"  # 2650: o corpo do Baldur's Gate com o passo e o porte do Icewind Dale; na tela e o mesmo desenho, e conta como ele
 PINTA = {7: "cor", 8: "cor", 9: "cor", 50: "cor", 51: "cor", 52: "cor", 53: "corpo", 66: "transparencia"}
 
 
@@ -145,7 +146,7 @@ def levantar(pasta, bgee):
                 if i not in pinta:
                     pinta[i] = pinta_o_item(l.ler(i, "itm"))
                 mexe += tuple(f"{o} pelo item {i}" for o in sorted(pinta[i]))
-            out.append((n, l.txt(ref), origem(n, registros, do_bg2, do_bg1), corpos.get(corpo, f"0x{corpo:04X}"), cores, racas.get(raca, raca), classes.get(classe, classe), mexe))
+            out.append((n, l.txt(ref), origem(n, registros, do_bg2, do_bg1), corpos.get(corpo, f"0x{corpo:04X}").removeprefix(PASSO_PROPRIO), cores, racas.get(raca, raca), classes.get(classe, classe), mexe))
     return out
 
 

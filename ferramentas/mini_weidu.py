@@ -10,8 +10,8 @@ from test_gerar_arremesso import COPIA
 MOD = Path(__file__).resolve().parent.parent / "mods/univo_eet"
 
 
-def instalar(t, tph, recursos=(), tipos=(), falas=""):
-    """t = pasta vazia; recursos = [(nome, tipo)]; tipos = extensoes levadas inteiras (ids, para mexer em roteiro). Devolve o Leitor da copia de origem"""
+def instalar(t, tph, recursos=(), tipos=(), falas="", prontos=None):
+    """t = pasta vazia; recursos = [(nome, tipo)]; tipos = extensoes levadas inteiras (ids, para mexer em roteiro); prontos = {arquivo: bytes} por cima. Devolve o Leitor da copia de origem"""
     for d in ("override", "lang/pt_BR", "m/lib"):
         (t / d).mkdir(parents=True)
     k = bytearray((COPIA / "chitin.key").read_bytes())  # sem recurso nenhum: so o que esta no override
@@ -22,6 +22,8 @@ def instalar(t, tph, recursos=(), tipos=(), falas=""):
     l = Leitor(COPIA)
     for n, x in (*recursos, *((n, x) for x in tipos for n in l.nomes(x))):
         (t / f"override/{n}.{x}").write_bytes(l.ler(n, x))
+    for f, b in (prontos or {}).items():
+        (t / "override" / f).write_bytes(b)
     shutil.copy(MOD / "lib" / tph, t / "m/lib")
     (t / "m/m.tra").write_text(falas + "\n", encoding="utf-8")
     (t / "m/m.tp2").write_text(f"BACKUP ~m/backup~\nAUTHOR ~u~\nAUTO_TRA ~m~\nLANGUAGE ~pt~ ~pt~ ~m/m.tra~\nBEGIN ~a~\nINCLUDE ~m/lib/{tph}~\n", encoding="utf-8")

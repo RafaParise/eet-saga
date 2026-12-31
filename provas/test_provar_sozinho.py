@@ -247,3 +247,9 @@ def test_bomba_so_depois_da_protecao_e_nunca_estraga_o_golpe_escondido():
     assert f'!HasItem("{p.BOMBA[0]}",Myself)' in usa("POTN10")
     assert b.index(usa(p.BOMBA[0])) < next(i for i, x in enumerate(b) if "AttackReevaluate" in x)
     assert p.BOMBA[0] not in p.piloto([], "POTN52", ("POTN14",))
+
+
+def test_na_equipe_o_piloto_bate_na_ordem_dela():
+    b = p.piloto([], "POTN52", (), alvos=("Isair2", "Madae2")).split("END\n")
+    q = [i for i, x in enumerate(b) if "AttackReevaluate" in x]
+    assert ['"Isair2"' in b[q[0]], '"Madae2"' in b[q[1]], "NearestEnemyOf" in b[q[2]], len(q)] == [True, True, True, 3]

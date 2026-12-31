@@ -155,10 +155,11 @@ def por_rodada(x, g, nivel, pontos, t, forca, alvo, extra):
     atq = min(5, x["ataques"] + x["mais"] + ataques_da_tabela(t["atk"][pontos][min(nivel, 50) - 1])) * (2 if x["dobra"] else 1)
     atq = atq if x["final"] is None else x["final"]
     golpe = max(0, g["dado"] + g["bonus"] + dam + f_dano) * (1 - alvo["res"].get(g["fere"], 0) / 100) + extra["dano"]
-    c = chance(t["thac0"][min(nivel, len(t["thac0"])) - 1] - hit - g["acerto"] - f_hit, alvo["ca"])
+    tac0 = t["thac0"][min(nivel, len(t["thac0"])) - 1] - hit - g["acerto"] - f_hit
+    c = chance(tac0, alvo["ca"])
     um = 1 - (1 - c) ** atq
     cai = 1 - (1 - c * (1 - _nenhum(extra["derruba"]))) ** atq
-    return {"rodada": round(atq * c * golpe + extra["fixo"] * um, 1), "ataques": atq, "chance": c, "golpe": round(golpe, 1), "derruba": round(100 * cai), "contra": round(atq * c * extra["contra"], 1)}
+    return {"rodada": round(atq * c * golpe + extra["fixo"] * um, 1), "ataques": atq, "chance": c, "golpe": round(golpe, 1), "tac0": tac0, "fixo": extra["fixo"], "derruba": round(100 * cai), "contra": round(atq * c * extra["contra"], 1)}
 
 
 def _nenhum(d):

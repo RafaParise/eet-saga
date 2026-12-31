@@ -42,7 +42,7 @@ def test_tinta_guarda_a_luz_e_as_cores_de_servico():
     luz = [sum(c) for c in novo[3:]]
     assert luz == sorted(luz)
     b = G.bmp(novo)
-    assert len(b) == 1084 and struct.unpack_from("<iiHH", b, 18) == (1, 1, 1, 8)
+    assert len(b) == 1082 and struct.unpack_from("<iiHH", b, 18) == (1, 1, 1, 8)
 
 
 def test_componente(tmp_path):
@@ -71,7 +71,8 @@ def test_componente(tmp_path):
     for tipo, (num, base, nome, _, p, _) in G.TIPOS.items():
         ini = (o / f"{num:04x}.ini").read_text()
         assert G.passo(ini) == p, tipo
-        assert ini.count("palette") == (2 if tipo in G.CORES else 0), tipo
+        assert ini.count("palette") == (3 if tipo in G.CORES else 0), tipo
+        assert tipo not in G.CORES or re.search(rf"\[general\][^\[]*new_palette={G.paletas(tipo)[0]}\b", ini), tipo  # sem ela o motor ignora as outras duas
         assert all(x in ini and (o / f"{x}.bmp").is_file() for x in (G.paletas(tipo) if tipo in G.CORES else ())), tipo
         assert not base or (o / "animate.ids").read_text().count(nome + "\n") == 1, tipo
     corpo = {n: struct.unpack_from("<I", (o / f"{n}.cre").read_bytes(), 0x28)[0] for n in ("golfle01", "stonec", "icbone01", "lobo", "uvy077", "uvx001")}

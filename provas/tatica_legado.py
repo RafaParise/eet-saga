@@ -14,7 +14,7 @@ e a protecao contra o medo, dissipada aos 6 s, nao voltava (coragem). Magos a fr
 """
 GENTE = (2, 12, 6, 1, 1)
 BATEM = 3
-QUANTOS_BICHOS = 3  # o motor aceita uns cinco invocados, mas a roda em volta do chefe tem de sobrar para os tres que batem
+QUANTOS_BICHOS = 4  # 31/12: 3 e 4 deram o mesmo, tres lutas cada (gemeos 2 em 3, Balthazar 0 em 3); fica o das filas ja medidas
 # circulo: ((magia, quando), ...), repartidas em roda ate acabarem as vagas. quando: espelho, pele, arma, bicho, dano, antes, ajuda
 PLANO = {
     1: (("SPWI112", "dano"),),
@@ -126,6 +126,13 @@ def coragem(quantas, gente=6, magia="SPPR108"):
     """do clerigo, antes da cura: Remover o Medo de novo em quem entrou em panico, porque a primeira se dissipa"""
     return "".join(_bloco([f'GlobalLT("UVCORAGEM","LOCALS",{quantas})', VEZ, f"StateCheck(Player{p},STATE_PANIC)", f"!StateCheck(Player{p},STATE_REALLY_DEAD)"],
                           [GASTA, 'IncrementGlobal("UVCORAGEM","LOCALS",1)', f'ForceSpellRES("{magia}",Player{p})']) for p in range(1, gente + 1)) if quantas > 0 else ""
+
+
+def some(vezes, magia="SPPR109"):
+    """do clerigo, o protagonista: Santuario, refeito quando cai, e distancia quando o inimigo cola. A cura e de toque e o levava ate o chefe: em 31/12, das 19 derrotas do Legado, 10 foram ele morto com gente da equipe de pe (as 5 do Balthazar, todas)"""
+    return (_bloco([f'GlobalLT("UVSANTO","LOCALS",{vezes})', VEZ, "CheckStat(Myself,0,SANCTUARY)", "See(NearestEnemyOf(Myself))"], [GASTA, 'IncrementGlobal("UVSANTO","LOCALS",1)', f'ForceSpellRES("{magia}",Myself)'])
+            + _bloco(["CheckStat(Myself,0,SANCTUARY)", "HPPercentLT(Myself,70)", "Range(NearestEnemyOf(Myself),8)", '!GlobalTimerNotExpired("UVCORRE","LOCALS")'],
+                     ['SetGlobalTimer("UVCORRE","LOCALS",9)', "RunAwayFrom(NearestEnemyOf(Myself),30)"])) if vezes > 0 else ""
 
 
 def revela(alvos, vezes, magia="SPPR505"):

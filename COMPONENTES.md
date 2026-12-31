@@ -228,7 +228,9 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2580 | Golpe com arma de duas mãos soma uma vez e meia a Força no dano |
 | 2590 | Histórias dos itens do Icewind Dale 2 em português revisado |
 | 2600 | Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite |
-| 2610 | Faixas de Foco, Amuleto de Barreiras e Armadura de Placa Sarevok com o número da fonte, para nenhum dos três ser obrigatório |
+| 2610 | Faixas de Foco, Amuleto de Barreiras, Armadura de Placa Sarevok, Escudo Torre +3, Escudo Argent +2 e Grande Unidade de Metal com o número da regra, para nenhum dos seis ser obrigatório |
 | 2620 | Nenhum bando aparece sempre no mesmo ponto: quem já vive ali ou ao lado divide o sorteio |
 | 2630 | Armas Algoz e mata-gigantes: o bônus vale para o dono, e só contra o inimigo que a descrição diz; Faca da Chama com 5% |
-| 2640 | Golens no passo do livro em todos os jogos, e carne, pedra, areia e cérebro com cor de corpo própria |
+| 2640 | Golens no passo do livro em todos os jogos, e carne, pedra, areia, cérebro e neve com cor de corpo própria |
+| 2650 | A mesma criatura com o mesmo desenho em todos os jogos, o do Baldur's Gate, no passo de sempre |
+| 2670 | Itens inventados por autor de mod com o número que tem fonte, e o texto igual ao que fazem |

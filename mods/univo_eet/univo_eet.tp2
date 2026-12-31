@@ -1824,6 +1824,13 @@ REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/golens/uv7f63g1.bmp~ @3
 INCLUDE ~univo_eet/lib/golens.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P377 (telemetria, 30/12): goblins, elementais, sahuagin, gigante do fogo, marilith e golem de ferro do Icewind Dale com o desenho do Baldur's Gate, no passo de antes. Depois do 2640, antes do 2570. Confere: mesmo_corpo.py JOGO --conferir sai 0
+BEGIN @1658 DESIGNATED 2650 LABEL ~univo_eet-mesmo-corpo~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/mesmo_corpo.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P239 (30/12): 149 dos 266 descansos traziam sempre a mesma criatura. Os arquivos saem do descanso_variado.py na montagem, na pasta descanso. Depois do 1660. Teste: test_descanso_variado.py
 BEGIN @1650 DESIGNATED 2570 LABEL ~univo_eet-descanso-variado~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
@@ -1846,12 +1853,19 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~univo_eet/lib/forca_no_arremesso.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// P341 (30/12): Faixas de Foco, Amuleto de Barreiras e Armadura de Placa Sarevok, que a equipe forte nao podia dispensar, com o numero da fonte. Depois do 2300 e do 2420. Confere: itens_inflados.py JOGO sai 0
+// P341 (30 e 31/12): Faixas de Foco, Amuleto de Barreiras, Armadura de Placa Sarevok, Escudo Torre +3, Escudo Argent +2 e Grande Unidade de Metal, que a equipe forte nao podia dispensar, com o numero da fonte. Depois do 2300 e do 2420. Confere: itens_inflados.py JOGO sai 0
 BEGIN @1653 DESIGNATED 2610 LABEL ~univo_eet-itens-inflados~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
-REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~z0brachf.itm~ AND FILE_EXISTS_IN_GAME ~fcaml01.itm~ AND FILE_EXISTS_IN_GAME ~c#stsrva.itm~ @3
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~z0brachf.itm~ AND FILE_EXISTS_IN_GAME ~fcaml01.itm~ AND FILE_EXISTS_IN_GAME ~c#stsrva.itm~ AND FILE_EXISTS_IN_GAME ~ushld3b.itm~ AND FILE_EXISTS_IN_GAME ~argent.itm~ AND FILE_EXISTS_IN_GAME ~secret05.itm~ @3
 
 INCLUDE ~univo_eet/lib/itens_inflados.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P341 (parise-linux, 30/12): itens inventados por autor de mod (Atordoador, Chapeu de Mago, Adaga de Meraera, placas do Rei e do Anao Real) no numero que tem fonte. Depois do 1970, do 2420, do 2430 e do 2610. Confere: itens_de_autor_certos.py JOGO (univo-core) sai 0
+BEGIN @1659 DESIGNATED 2670 LABEL ~univo_eet-itens-de-autor~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+
+INCLUDE ~univo_eet/lib/itens_de_autor.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P19 (parise-linux, 30/12): o conversor do Icewind Dale 2 dava os +2 de ataque das armas Algoz ao INIMIGO atingido, e a mata-gigantes feria mais a todos. Depois do 1020 e do 2610, antes do gerador dos textos (2590). Confere: algoz_iwd2.py JOGO sai 0
