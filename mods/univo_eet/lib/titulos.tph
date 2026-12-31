@@ -1,0 +1,28 @@
+// titulos.tph - P385 a P388 (31/12/2026), PROTOTIPO, fora do tp2 ate o Rafael ler os nomes: a placa da ficha e do inventario mostra o titulo da pessoa. Classe, kit e poderes nao mudam,
+// e a lista ao lado segue com a classe e os niveis. Depois do 2690: o numero da biografia dos seis nasce la. Gera: titulos_na_ficha.py JOGO; confere: titulos_na_ficha.py JOGO --conferir
+OUTER_SET uv_n = 0
+ACTION_FOR_EACH uv_ficha IN OBBLADE OCTOTEMI ODSHADOW OEPRIEST OFSORCER OGBERSER BEGIN
+  OUTER_SET uv_n = uv_n + 1
+  OUTER_SET EVAL ~uv_bio_%uv_n%~ = 0 - uv_n // sem biografia: numero que ninguem tem
+  ACTION_IF FILE_EXISTS ~characters/%uv_ficha%.bio~ BEGIN
+    COPY - ~characters/%uv_ficha%.bio~ ~characters~ // a mesma limpeza do biografias.tph: texto igual da o mesmo numero
+      PATCH_IF SOURCE_SIZE > 0 BEGIN
+        REPLACE_TEXTUALLY ~%WNL%~ ~%LNL%~
+        READ_BYTE 0 uv_c
+        WHILE uv_c = 32 OR uv_c = 10 OR uv_c = 9 BEGIN DELETE_BYTES 0 1 READ_BYTE 0 uv_c END
+        READ_ASCII 0 uv_texto (BUFFER_LENGTH)
+        SET EVAL ~uv_bio_%uv_n%~ = RESOLVE_STR_REF (~%uv_texto%~)
+      END
+  END
+END
+COPY ~univo_eet/lib/titulos.lua~ ~override/m_uvtitu.lua~ EVALUATE_BUFFER
+COPY_EXISTING ~ui.menu~ ~override~
+  COUNT_REGEXP_INSTANCES ~uvTitulo(~ uv_ja
+  PATCH_IF uv_ja = 0 BEGIN
+    COUNT_REGEXP_INSTANCES ~text lua "characters\[currentID\]\.class"~ uv_placas
+    COUNT_REGEXP_INSTANCES ~tooltip lua "characters\[id\]\.class"~ uv_dicas
+    PATCH_IF uv_placas != 2 OR uv_dicas != 1 BEGIN PATCH_FAIL ~ui.menu com outra ficha: %uv_placas% placas e %uv_dicas% dicas~ END
+    REPLACE_TEXTUALLY ~text lua "characters\[currentID\]\.class"~ ~text lua "uvTitulo(characters[currentID])"~
+    REPLACE_TEXTUALLY ~tooltip lua "characters\[id\]\.class"~ ~tooltip lua "uvTitulo(characters[id])"~
+  END
+BUT_ONLY

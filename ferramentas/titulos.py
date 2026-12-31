@@ -88,7 +88,7 @@ def conferir(dados, jogo, fala, poder=None, livro=pagina, bios=BIOS):
     for s in dados["seis"]:
         t = junto((bios / f"{s['ficha']}.txt").read_text(encoding="utf-8"))
         ruim += [f"{s['quem']}: a biografia não diz \"{x}\"" for x in s["trechos"] if x not in t]
-        if max(len(s["titulo"]), len(s["outra"])) > CABE:
+        if max(map(len, (s["titulo"], s["outra"], s.get("terceira", "")))) > CABE:
             ruim.append(f"{s['quem']}: título não cabe")
     return ruim
 
@@ -104,8 +104,8 @@ def escrever(dados, jogo, nome_do_poder):
          "Gerado por `ferramentas/titulos.py JOGO --escrever` a partir de `docs/titulos/titulos.json`. **Proposta: nada disto está no jogo.**", "",
          f"São {len(rec)} recrutáveis e os seis: {conta['título']} só com título, {conta['título e toque']} com título e um toque novo, {conta['muda a especialização']} que muda a especialização, {conta['fica']} que ficam como estão.", "",
          "Regra: a classe de base fica. Quem já tem poder só dele desde o original recebe apenas o título. Todo toque novo traz um ganho e uma perda, ou só vale algumas rodadas por dia. **As contas de equilíbrio (P341) não foram feitas:** entram depois que ele escolher.", "",
-         "## Os seis", "", "| Quem | Título | Outra opção | Por quê | No texto dele |", "|---|---|---|---|---|"]
-    s += [f"| {x['quem']} | **{x['titulo']}** | {x['outra']} | {x['porque']} | {'; '.join(chr(34) + t.replace(chr(34), chr(39)) + chr(34) for t in x['trechos'])} |" for x in dados["seis"]]
+         "## Os seis", "", "| Quem | Título | Outras opções | Por quê | No texto dele |", "|---|---|---|---|---|"]
+    s += [f"| {x['quem']} | **{x['titulo']}** | {'; '.join(filter(None, [x['outra'], x['terceira']]))} | {x['porque']} | {'; '.join(chr(34) + t.replace(chr(34), chr(39)) + chr(34) for t in x['trechos'])} |" for x in dados["seis"]]
     s += ["", "O toque dos seis são os poderes do P370 e o feitiço do P378.", ""]
 
     def nome(q):
@@ -115,10 +115,10 @@ def escrever(dados, jogo, nome_do_poder):
         return "; ".join([f"fala {n}" for n, _ in x["jogo"]] + ([link(x["livro"])] if x["livro"] else []))
 
     for v, titulo in (("muda a especialização", "Muda a especialização"), ("título e toque", "Título e um toque novo")):
-        s += [f"## {titulo}", "", "| Quem | Hoje | Título | Toque | De onde vem | Fonte |", "|---|---|---|---|---|---|"]
-        s += [f"| {nome(q)} | {', '.join(jogo[q]['classes'])} | **{x['titulo']}** | {x['toque']} | {x['toque_de']}{'. ' + x['obs'] if x['obs'] else ''} | {fonte(x)} |" for q, x in sorted(rec.items()) if x["veredito"] == v] + [""]
-    s += ["## Só o título", "", "| Quem | Hoje | Título | O que ele já tem de seu | Fonte |", "|---|---|---|---|---|"]
-    s += [f"| {nome(q)} | {', '.join(jogo[q]['classes'])} | **{x['titulo']}** | {'. '.join(filter(None, [', '.join(nome_do_poder(p) for p in x['ja_tem']), x['obs']]))} | {fonte(x)} |" for q, x in sorted(rec.items()) if x["veredito"] == "título"]
+        s += [f"## {titulo}", "", "| Quem | Hoje | Título | Outra opção | Toque | De onde vem | Fonte |", "|---|---|---|---|---|---|---|"]
+        s += [f"| {nome(q)} | {', '.join(jogo[q]['classes'])} | **{x['titulo']}** | {x['outra']} | {x['toque']} | {x['toque_de']}{'. ' + x['obs'] if x['obs'] else ''} | {fonte(x)} |" for q, x in sorted(rec.items()) if x["veredito"] == v] + [""]
+    s += ["## Só o título", "", "| Quem | Hoje | Título | Outra opção | O que ele já tem de seu | Fonte |", "|---|---|---|---|---|---|"]
+    s += [f"| {nome(q)} | {', '.join(jogo[q]['classes'])} | **{x['titulo']}** | {x['outra']} | {'. '.join(filter(None, [', '.join(nome_do_poder(p) for p in x['ja_tem']), x['obs']]))} | {fonte(x)} |" for q, x in sorted(rec.items()) if x["veredito"] == "título"]
     s += ["", "## Ficam como estão", ""] + [f"- **{nome(q)}:** {x['obs']}" for q, x in sorted(rec.items()) if x["veredito"] == "fica"]
     s += ["", (RAIZ / "docs/titulos/mods.md").read_text(encoding="utf-8").rstrip(), ""]
     return "\n".join(s)

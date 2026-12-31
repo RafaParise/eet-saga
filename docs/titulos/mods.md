@@ -13,7 +13,11 @@ O Sarevok do jogo já traz o essencial sem mod: a história dele o chama de "Ara
 
 ## Para quem for pôr no jogo
 
-- **Dá para trocar o nome por pessoa sem gastar kit.** A tela mostra a classe por `characters[currentID].class` no `ui.menu` (linhas 280, 791 e 20954 da `_prova-2660b`), por `characters[id].class` na dica da 5304 e por `char.class` na 147. Lido no arquivo, não testado em jogo. A sub-raça (740) já faz o mesmo na linha 147, com `zzSubraceString`.
+- **O título na ficha já funciona, em cópia (31/12):** 18 placas em três partidas, fotos olhadas. A placa do alto mostra o título; a lista ao lado segue com a classe e os níveis. Nenhum kit gasto. A tela reconhece a pessoa pelo número da biografia, nunca pelo nome: um protagonista chamado "Xan" ficou com a classe dele.
+  - Peças: `mods/univo_eet/lib/titulos.tph` e `titulos.lua` (gerada por `titulos_na_ficha.py JOGO`), 4 testes, `titulos_na_ficha.py JOGO --conferir` e `provar_titulos.py COPIA DESTINO`. **Fora do tp2 até ele ler os nomes.** Lugar: depois do 2690, que cria o número da biografia dos seis.
+  - Subida de nível: 44 de 44 companheiros, 1.100 fichas, do nível 1 ao 50, com o número certo (`titulos_na_ficha.py JOGO --saves PASTA`, nos saves da `recrutaveis-nivel`). Passagens: o número não muda dos Fossos ao Baldur's Gate nem na ida e volta aos dois Icewind Dale (Kivan e os seis, lido nos saves).
+  - Saves antigos dele: ali a biografia dos seis foi escrita na tela e tem número do próprio save. A placa reconhece pela abertura do texto mais o primeiro nome. Sem o nome, os saves em que o Rafael ficou com a biografia da Bodil (P384) mostrariam o título dela; com ele, mostram a classe.
+  - Limites: quem mudar a abertura da própria biografia volta a ver a classe; a tela de classe dupla continua com a classe; a dica do inventário foi trocada e não foi olhada.
 - **Sarevok, P386:** o chefe usa a classe 129 (`SAREVOK` no `class.ids`), e o jogável a 2, guerreiro. Igualar a classe do chefe à do jogável mexe na luta final; igualar só o título não mexe em nada. Proposta: só o título.
 - **Quem muda de título no caminho:** Anomen, pelo Teste. Conferir o Dorn, pela missão do patrono.
-- **O que esta lista não prova:** que o título aparece na ficha, na subida de nível e depois das passagens, e que os toques não desequilibram.
+- **Sem prova ainda:** 34 dos 44 companheiros só foram conferidos pelo número, não olhados na tela; e falta a conta de equilíbrio dos toques.

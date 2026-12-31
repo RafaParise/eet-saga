@@ -69,7 +69,7 @@ DEFINE_ACTION_MACRO uv_ie_itens BEGIN
   LAF uv_ie_item INT_VAR dono = 2 nome = 1010 historia = 2010 STR_VAR arq = ~uv2escu~ base = ~beetshld~ arte = ~beetshld~ END
   LAF uv_ie_item INT_VAR dono = 2 nome = 1011 historia = 2011 metal = 32 menor = 98 maior = 114 couro = 98 armadura = 32 STR_VAR arq = ~uv2elmo~ base = ~elfhelm~ arte = ~helm02~ figura = ~H2~ END
   LAF uv_ie_item INT_VAR dono = 2 nome = 1012 historia = 2012 diz = 3012 op = 28 valor = 5 STR_VAR arq = ~uv2bota~ base = ~bdmisc35~ arte = ~elfboot~ END
-  LAF uv_ie_item INT_VAR dono = 2 nome = 1013 historia = 2013 diz = 3013 op = 173 valor = 5 STR_VAR arq = ~uv2brac~ base = ~brac05~ arte = ~elfglov~ END
+  LAF uv_ie_item INT_VAR dono = 2 nome = 1013 historia = 2013 diz = 3013 op = 173 valor = 5 STR_VAR arq = ~uv2brac~ base = ~brac05~ arte = ~sash~ END
   LAF uv_ie_item INT_VAR dono = 2 nome = 1014 historia = 2014 diz = 3014 op = 33 valor = 1 sozinho = 1 STR_VAR arq = ~uv2folh~ base = ~bdamul12~ END
   LAF uv_ie_item INT_VAR dono = 2 nome = 1015 historia = 2015 lembranca = 1 STR_VAR arq = ~uv2cart~ base = ~bdscrl03~ arte = ~bdure2a~ END
   LAF uv_ie_item INT_VAR dono = 2 nome = 1016 historia = 2016 lembranca = 1 STR_VAR arq = ~uv2cach~ base = ~misc02~ arte = ~misc9m~ END

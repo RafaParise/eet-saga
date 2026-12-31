@@ -383,3 +383,12 @@ def test_epicas_sao_uma_por_nivel_a_partir_do_20():
 def test_as_guardas_vao_em_cada_um_dos_quatro():
     f = str(p.fases(lambda x: x, ["uvch30"], {}, ["x"], ["SPPR101", *((m, q) for _, m in p.GUARDA["balthazar"] for q in (1, 2, 3, 4))], legado=True, c="balthazar"))
     assert all(f'ReallyForceSpellRES("{m}",Player{q})' in f for m in ("SPPR508", "SPPR409") for q in (1, 2, 3, 4)) and 'ReallyForceSpellRES("SPPR101",Player1)' in f
+
+
+def test_com_o_guerreiro_de_protagonista_quem_reza_e_o_segundo_e_os_lugares_trocam():
+    faz = lambda h: str(p.fases(lambda x: x, ["uvch30"], {}, ["x"], ["SPPR101", ("SPPR409", 1)], legado=True, c="balthazar", heroi_bate=h))  # noqa: E731
+    velho, novo = faz(False), faz(True)
+    assert 'ActionOverride(Player1,ReallyForceSpellRES("SPPR101",Player1))' in velho
+    assert 'ActionOverride(Player2,ReallyForceSpellRES("SPPR101",Player2))' in novo and 'ActionOverride(Player2,ReallyForceSpellRES("SPPR409",Player1))' in novo
+    a, b = p.palco("balthazar")[1]
+    assert f"ActionOverride(Player1,JumpToPoint([{a}.{b}]))" in velho and f"ActionOverride(Player2,JumpToPoint([{a}.{b}]))" in novo

@@ -8,6 +8,7 @@ Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_biografia_na_tela.py COPIA 
 import argparse
 import os
 import shutil
+import struct
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -35,7 +36,7 @@ def passos(campanha, misto=False):
     vai = "" if campanha == "bg1" else f.campanha(campanha)
     return (f"{f.MENU} {vai} clique:390,315 espera:4 clique:390,315 espera:5 clique:CHARGEN/CREATE_PARTY_BUTTON espera:2 {' '.join(map(um, range(1, 7)))} foto:equipe "
             f"clique:IMPORTPARTY/PLAY_IMPORT_BUTTON espera:3 foto:jogar clique:CHARGEN_DIFFICULTY/VENTURE_FORTH {'espera:5 tecla:Escape ' * CAMPANHAS[campanha]} espera:8 foto:jogo "
-            f"{'tecla:1 espera:0.8 ' * 24 if campanha == 'iwd1' else ''}tecla:q espera:3 grava:4 foto:salvo saves:save,1").split()  # o Hrothgar fala logo ao comecar; na arena ja ha luta, e a tecla de salvar nao vale: vai pelo console
+            f"{('tecla:1 espera:0.8 ' * 15 + 'foto:conversa ') * 4 if campanha == 'iwd1' else ''}tecla:q espera:3 grava:4 foto:salvo saves:save,1").split()  # o Hrothgar fala logo ao comecar; na arena ja ha luta, e a tecla de salvar nao vale: vai pelo console
 
 
 def certos(copia):
@@ -55,7 +56,9 @@ def exportados(copia, pasta):
     for i, n in enumerate(("OGBERSER", "OFSORCER", "OEPRIEST", "ODSHADOW"), 1):
         b_ = next(x for x in (copia / "characters").iterdir() if x.name.lower() == f"{n}.chr".lower()).read_bytes()
         nome = f"Teste {i}"
-        (d / f"UVT{i}.chr").write_bytes(b_[:8] + nome.encode().ljust(32, b"\0") + b_[0x28:].replace(b"UVBIO\0", b"UVNAO\0"))
+        c = bytearray(b_[:8] + nome.encode().ljust(32, b"\0") + b_[0x28:].replace(b"UVBIO\0", b"UVNAO\0"))
+        struct.pack_into("<I", c, struct.unpack_from("<I", c, 0x28)[0] + b.BIO, 0xF0000D + i)  # a exportada leva o numero do lugar que a pessoa tinha
+        (d / f"UVT{i}.chr").write_bytes(c)
         out[nome] = f"BIOGRAFIA {i} de quem joga"
         (d / f"UVT{i}.bio").write_text(out[nome])
     return out

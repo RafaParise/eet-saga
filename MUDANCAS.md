@@ -4,12 +4,22 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Junta trab-titulos: placa do título na ficha (P385 a P388), prototipo desligado até a leitura
+- Junta trab-objetos: Faixas da Enfermaria com desenho de tira de linho
+- 2200: o nome do componente diz que a troca de alinhamento nasce ligada
+- Titulos na ficha: valem nos saves antigos (abertura do texto e primeiro nome); 44 companheiros conferidos do nível 1 ao 50; 24 placas em partida
+- P384: a biblioteca guarda a biografia importada no fim da aparencia e le o .bio também no Black Pits; ficha de teste com número de lugar, como a exportada
+- Titulos: faltam ver 34 companheiros na tela, não 38
+- P385 a P388: prototipo do título na placa da ficha, pelo número da biografia, visto em partida (fora do tp2)
 - Prova da equipe mista: os exportados ficam no fim da lista, rolada
 - P370: nenhuma passiva proposta repete o que a ficha ou a classe ja da
 - P370 e P378: proposta dos 18 poderes dos seis, com frase da biografia, fonte e conta
 - P384: as provas de area e das passagens entram no veredito
 - Merge branch 'trab-tel-biografia'
+- Merge branch 'main' into trab-titulos
 - Instalar_na_prova: a reserva das linhas do splprot volta depois de copiar a pasta
+- P385 a P388: a lista ganha os titulos da EET como segunda opção; Xzar e Montaron sem entregar o patrao
+- 2660: as Faixas da Enfermaria com desenho de tira de linho (reparo pedido na revisão)
 - Liga o 2660 (itens próprios dos seis, P379 a P382) no instalador e no veredito
 - Merge branch 'trab-objetos'
 - Merge branch 'trab-titulos'

@@ -186,7 +186,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2170 | No Icewind Dale a morte do protagonista encerra a partida, como no resto da saga, e a gravação automática por intervalo funciona |
 | 2180 | Trono de Bhaal: quem é mau ou mal-afamado também recebe o que Yoshimo deixou no templo de Ilmater |
 | 2190 | Classes e kits pelos livros: os poderes que cada um devia ter e não tinha, com a fonte de cada número em docs/FICHAS-CLASSES.md |
-| 2200 | Conta de virtude: o que o herói diz e faz soma pontos, com aviso na tela (a troca de alinhamento vem desligada) |
+| 2200 | Conta de virtude: o que o herói diz e faz soma pontos, com aviso na tela (a troca de alinhamento nasce ligada; a opção 'Alinhamento Pelos Atos' desliga) |
 | 2210 | Icewind Dale: matar morador inocente volta a pesar na reputação, como no jogo original |
 | 2220 | BG2: sete missões pagam ao lado mau perto do que pagam ao bom (valores do aTweaks, de aVENGER e Wisp, licença CC BY-NC-SA 3.0) |
 | 2230 | Todo poder lançado por criatura tem nome, ícone e descrição completa de feitiço |

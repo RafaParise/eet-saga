@@ -5,6 +5,8 @@
  *   - so ABRIR a lista "Arquivo de personagem" (CScreenCreateChar::ResetPrerollPanel) carrega cada ficha da pasta e grava a biografia de todas no lugar 0: o primeiro da equipe
  *     fica com a do ultimo arquivo (a outra lista, GetImportableCharacters, grava pela ordem na lista, do lugar 0 ao 5);
  *   - quem entra no lugar de quem saiu e escreve a sua (CInfGame::ChangeBiography) apaga a de quem saiu.
+ *   - quem e importado na criacao perde a dele: ao fechar a aparencia, CScreenCreateChar::CompleteCharacterSounds apaga o texto e poe o padrao da classe, SEMPRE (visto em 31/12/2026, equipe criada
+ *     clicando); e no Black Pits a CharacterImport nem le o .bio (a marca da campanha, CInfGame+0x9688, manda pular).
  * Aqui, antes de cada uma dessas gravacoes e antes de alguem sair da equipe, quem usa um dos seis numeros passa a um numero so dele, com o mesmo texto. O texto antigo
  * fica onde estava: o save que ja o citava continua certo. Texto do jogo (numero comum) nao muda.
  * Entra por LD_PRELOAD, ao lado das outras. So age no executavel do BuildID abaixo e so depois de conferir os bytes que troca; senao o jogo roda como sem ela.
@@ -40,6 +42,8 @@ static uintptr_t base;
 #define PRIMEIRO 0xF0000Du
 #define IMPORTA 0x2fbf90 /* CInfGame::CharacterImport */
 #define MUDA 0x3085f0    /* CInfGame::ChangeBiography */
+#define COMPLETA 0x35bbf0 /* CScreenCreateChar::CompleteCharacterSounds */
+#define FOSSOS 0x9688     /* em CInfGame: a campanha do Black Pits */
 #define TIRA 0x2eca90    /* CInfGame::RemoveCharacterFromParty */
 
 /* 0xF10000 a 0xFFFFFF, sorteado: a ficha exportada leva o numero dela para outra partida, e um numero em ordem cairia no texto de outra pessoa */
@@ -87,7 +91,11 @@ static void cada_um_com_o_seu(void) {
 static int (*importa_velha)(char *, void *, unsigned char *, unsigned char);
 static int importa_nova(char *j, void *nome, unsigned char *r, unsigned char lugar) {
     cada_um_com_o_seu();
-    return importa_velha(j, nome, r, lugar);
+    int fossos = EM(int, j + FOSSOS); /* la dentro a marca so serve para pular o .bio */
+    EM(int, j + FOSSOS) = 0;
+    int id = importa_velha(j, nome, r, lugar);
+    EM(int, j + FOSSOS) = fossos;
+    return id;
 }
 
 static void (*muda_velha)(char *, unsigned char, void *);
@@ -101,6 +109,30 @@ static long (*tira_velha)(char *, int, int *, int);
 static long tira_nova(char *j, int id, int *r, int x) {
     cada_um_com_o_seu();
     return tira_velha(j, id, r, x);
+}
+
+/* a biografia que a pessoa ja tem (do .bio) atravessa o fim da aparencia; quem nasce ali, sem texto, recebe o padrao, como sempre */
+static void (*completa_velha)(char *, char *);
+static void completa_nova(char *tela, char *s) {
+    lua_State *L = LUA;
+    unsigned minha = 0, n = BIO(s);
+    if (L && REDE && !EM(char, REDE + 0x2d1) && (n - PRIMEIRO <= 5 || (n >= 0xF10000u && n <= 0xFFFFFFu))) {
+        getglobal(L, "OverrideStrings");
+        if (tipo(L, -1) == 5 && (minha = n - PRIMEIRO <= 5 ? livre(L) : n)) {
+            pushnum(L, minha);
+            pushnum(L, n);
+            gettable(L, -3);
+            if (tipo(L, -1) != 4) {
+                settop(L, -3);
+                minha = 0;
+            } else
+                settable(L, -3);
+        }
+        settop(L, -2);
+    }
+    if (minha) BIO(s) = 0xFFFFFFFFu; /* senao a funcao apaga o texto desse numero */
+    completa_velha(tela, s);
+    if (minha) BIO(s) = minha;
 }
 
 static void salto(unsigned char *p, const void *alvo) { /* 13 bytes: movabs r11, alvo; jmp r11 */
@@ -137,9 +169,10 @@ static int acha(struct dl_phdr_info *i, size_t n, void *certo) { /* o primeiro e
 __attribute__((constructor)) static void entra(void) {
     static const unsigned char I[15] = {0xf3, 0x0f, 0x1e, 0xfa, 0x55, 0x48, 0x89, 0xe5, 0x41, 0x57, 0x41, 0x56, 0x49, 0x89, 0xd6}; /* ate mov r14,rdx */
     static const unsigned char M[13] = {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x55}; /* ate push rbp; ChangeBiography e RemoveCharacterFromParty comecam igual */
+    static const unsigned char C[16] = {0xf3, 0x0f, 0x1e, 0xfa, 0x41, 0x57, 0x49, 0x89, 0xf7, 0x48, 0x8d, 0xb6, 0x50, 0x4b, 0x00, 0x00}; /* ate lea rsi,[rsi+0x4b50] */
     int certo = 0;
     dl_iterate_phdr(acha, &certo);
-    if (!certo || memcmp((void *)(base + IMPORTA), I, 15) || memcmp((void *)(base + MUDA), M, 13) || memcmp((void *)(base + TIRA), M, 13)) return;
+    if (!certo || memcmp((void *)(base + IMPORTA), I, 15) || memcmp((void *)(base + MUDA), M, 13) || memcmp((void *)(base + TIRA), M, 13) || memcmp((void *)(base + COMPLETA), C, 16)) return;
     unsigned char *t = mmap(0, 4096, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (t == MAP_FAILED) return;
     memcpy(t, I, 15);
@@ -148,9 +181,12 @@ __attribute__((constructor)) static void entra(void) {
     salto(t + 77, (void *)(base + MUDA + 13));
     memcpy(t + 128, M, 13);
     salto(t + 141, (void *)(base + TIRA + 13));
+    memcpy(t + 192, C, 16);
+    salto(t + 208, (void *)(base + COMPLETA + 16));
     mprotect(t, 4096, PROT_READ | PROT_EXEC);
-    importa_velha = (void *)t, muda_velha = (void *)(t + 64), tira_velha = (void *)(t + 128);
+    importa_velha = (void *)t, muda_velha = (void *)(t + 64), tira_velha = (void *)(t + 128), completa_velha = (void *)(t + 192);
     troca(base + IMPORTA, (void *)importa_nova);
     troca(base + MUDA, (void *)muda_nova);
     troca(base + TIRA, (void *)tira_nova);
+    troca(base + COMPLETA, (void *)completa_nova);
 }
