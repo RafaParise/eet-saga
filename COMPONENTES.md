@@ -16,7 +16,7 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 1 | Rupert com a janela de cores |
 | 2 | Racas novas na criacao |
 | 3 | O corpo escolhido volta depois de ressuscitar |
-| 4 | Retratos das racas novas |
+| 4 | Retratos das raças novas |
 
 ## univo_eet
 

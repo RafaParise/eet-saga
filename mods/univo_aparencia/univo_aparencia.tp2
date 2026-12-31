@@ -140,7 +140,7 @@ COPY ~univo_aparencia/m_uvapar.lua~ ~override/M_UVAPAR.lua~
 INCLUDE ~univo_aparencia/dados/fica/fica.tpa~
 
 // P318: retratos das racas novas na lista da criacao. dados/retratos e montada por ferramentas/retratos_racas.py. Nao depende da ordem: so poe seis nomes no fim da lista.
-BEGIN ~Retratos das racas novas~ DESIGNATED 4 LABEL ~univo_aparencia-retratos~
+BEGIN ~Retratos das raças novas~ DESIGNATED 4 LABEL ~univo_aparencia-retratos~
 REQUIRE_COMPONENT ~univo_aparencia/univo_aparencia.tp2~ ~2~ ~Falta o componente 2~
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~M_ZZRET.lua~ ~Falta a lista de retratos: ferramentas/retratos.py~
 REQUIRE_PREDICATE FILE_EXISTS ~univo_aparencia/dados/retratos/lista.tpa~ ~Falta montar: ferramentas/retratos_racas.py~

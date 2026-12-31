@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Cedilha em Retratos das raças novas
 - P391: 2790 provado em partida numa copia; motivo dos Punhos de Fogo
 - P391: componente 2790, estados que os roteiros perguntam voltam a existir, com fonte e teste (partida em curso)
 - Conferidores que guardavam o nome antigo seguem o que o 2750 e o 2770 juntaram: poderes, racas-tracos, fontes, livros e equilibrio-de-itens, com teste; prazo maior no teste das cores da fala
