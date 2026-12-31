@@ -4,6 +4,10 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Terminais: cada aba com o seu arquivo de comando; P396 e P397 registrados
+- Terminais: ver e controlar as frentes do PC, do notebook e do celular numa janela
+- FALAS: a fala 89b3a459
+- P389 com ferramenta e tabela; estimativa da versão 1 e 2
 - FALAS: a fala 449f21ef
 - Tabela da 18d com 488 passivas e 0 a olhar
 - Componente 2740 dos poderes dos seis em prova

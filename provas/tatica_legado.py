@@ -165,10 +165,15 @@ def longe(quem, passos=22):
     return "".join(_bloco([f'Range("{q}",{passos})', f'!StateCheck("{q}",STATE_REALLY_DEAD)', '!GlobalTimerNotExpired("UVCORRE","LOCALS")'], ['SetGlobalTimer("UVCORRE","LOCALS",3)', f'RunAwayFrom("{q}",30)']) for q in quem)
 
 
-def revela(alvos, vezes, magia="SPPR505"):
-    """do clerigo, antes de tudo: Visao da Verdade quando um dos alvos some. Alvo invisivel tira 4 de toda jogada: contra a CA -12 do Belhifet o paladino precisava de 21 no d20 (31/12: 31 jogadas em 31 com o -4, zero de dano)"""
-    return "".join(_bloco([f'GlobalLT("UVREVELA","LOCALS",{vezes})', VEZ, f'Exists("{q}")', "OR(2)", f'  StateCheck("{q}",STATE_INVISIBLE)', f'  StateCheck("{q}",STATE_IMPROVEDINVISIBILITY)'],
-                          [GASTA, 'IncrementGlobal("UVREVELA","LOCALS",1)', f'ForceSpellRES("{magia}",Myself)']) for q in alvos) if vezes > 0 else ""
+def revela(alvos, vezes, magia="SPPR505", depois=0):
+    """do clerigo, antes de tudo: Visao da Verdade quando um dos alvos some. Alvo invisivel tira 4 de toda jogada: contra a CA -12 do Belhifet o paladino precisava de 21 no d20 (31/12: 31 jogadas em 31 com o -4, zero de dano).
+    depois = segundos a esperar desde o primeiro inimigo visto: o mago que nasce invisivel gastava a vaga na largada, e a dissipacao dele levava a magia (Semaj, 31/12, aos 8 s)"""
+    if vezes <= 0:
+        return ""
+    marca = _bloco(["See(NearestEnemyOf(Myself))", 'Global("UVREVIU","LOCALS",0)'], ['SetGlobal("UVREVIU","LOCALS",1)', f'SetGlobalTimer("UVREVELAR","LOCALS",{depois})', "Continue()"]) if depois else ""
+    espera = ['Global("UVREVIU","LOCALS",1)', '!GlobalTimerNotExpired("UVREVELAR","LOCALS")'] if depois else []
+    return marca + "".join(_bloco([f'GlobalLT("UVREVELA","LOCALS",{vezes})', VEZ, *espera, f'Exists("{q}")', "OR(2)", f'  StateCheck("{q}",STATE_INVISIBLE)', f'  StateCheck("{q}",STATE_IMPROVEDINVISIBILITY)'],
+                                  [GASTA, 'IncrementGlobal("UVREVELA","LOCALS",1)', 'SetGlobal("UVREVELOU","GLOBAL",1)', f'ForceSpellRES("{magia}",Myself)']) for q in alvos)
 
 
 def reencontro(meio, puxa=(), para=(0, 0)):

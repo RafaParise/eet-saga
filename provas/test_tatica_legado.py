@@ -101,6 +101,16 @@ def test_revela_so_com_alvo_invisivel_e_ate_acabar_a_vaga():
     assert tl.revela(("BDBELHIF",), 0) == ""
 
 
+def test_revela_espera_a_dissipacao_do_inimigo():
+    """Sarevok, 31/12: o Semaj nasce invisivel, a unica Visao saia ali, e o Remover Magia dele, aos 8 s, a levava: 0 Brechas em cinco lutas"""
+    r = tl.revela(("SEMAJ",), 1, depois=12)
+    marca, lanca = r.split("SPPR505")[0].split("END\n", 1)
+    assert "See(NearestEnemyOf(Myself))" in marca and 'SetGlobalTimer("UVREVELAR","LOCALS",12)' in marca and "Continue()" in marca
+    assert 'Global("UVREVIU","LOCALS",1)' in lanca and '!GlobalTimerNotExpired("UVREVELAR","LOCALS")' in lanca
+    assert "UVREVIU" not in tl.revela(("BDBELHIF",), 2)
+    assert 'SetGlobal("UVREVELOU","GLOBAL",1)' in r  # o motor escreve a global no diario: da para ver a hora em que saiu
+
+
 def test_o_protagonista_se_esconde_e_sai_de_perto():
     r = tl.some(3)
     assert 'GlobalLT("UVSANTO","LOCALS",3)' in r and "SPPR109" in r and "RunAwayFrom" in r and r.count("CheckStat(Myself,0,SANCTUARY)") == 2
