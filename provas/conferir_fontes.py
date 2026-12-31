@@ -83,6 +83,13 @@ def linhas(md):
     return out
 
 
+def puladas(md):
+    """numeros das linhas de tabela (fora cabecalho e risca) que linhas() nao le: sem link que se entenda"""
+    ls, risca = md.splitlines(), re.compile(r"^\|[\s:|-]+$")
+    lidas = {n for n, _, _ in linhas(md)}
+    return [n for n, l in enumerate(ls, 1) if l.startswith("|") and not risca.match(l) and not (n < len(ls) and risca.match(ls[n])) and n not in lidas]
+
+
 def iguala(t):
     """para comparar citacao: so letras e algarismos, em minuscula"""
     return re.sub(r"[\W_]+", "", t).lower()
@@ -166,6 +173,8 @@ def main(argv):
         r, t = conferir(m, paginas), len(linhas(m))
         ruim += len(r)
         print(f"== {Path(a).name}: {t - len(r)} de {t} linhas com todos os numeros e citacoes na pagina" + (f" ({n} por copia aberta do SRD)" if (n := sum(k in por_copia for _, _, k in linhas(m))) else ""))
+        if fora := puladas(m):
+            print(f"  ATENCAO: {len(fora)} linhas de tabela SEM CONFERENCIA (link abreviado ou nenhum): {', '.join(map(str, fora[:40]))}")
         for n, motivo, texto, link in r if "--todas" in argv else r[:14]:
             print(f"  {n}: {motivo} | {texto[:150]} | {link}")
     return int(bool(ruim))

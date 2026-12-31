@@ -6,8 +6,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 |---|---|
 | Concluído | 147 |
 | Provado em cópia | 33 |
-| Em andamento | 124 |
-| Na fila | 10 |
+| Em andamento | 126 |
+| Na fila | 8 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
@@ -58,7 +58,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P41 | Pacote de 400+ retratos para criação, sem os já usados por algum personagem | Lista de criação com o pacote e 0 em comum com os usados |
 | P43 | O BG:EE modificado do Windows rodando no Linux para ele terminar a saga | Aberto pelo atalho, com um save dele carregado |
 | P45 | Duet trabalhando no EET | Tarefas A a D entregues, conferidas e usadas |
-| P46 | Fichas completas: todo personagem com os campos que o EEKeeper mostra (scripts, marcas, resistências, atributos, biografia) preenchidos conforme a história, e biografias revisadas (traducao e digitacao) | Na versão final, auditoria de TODAS as fichas sem campo vazio indevido, com a lista do que mudou e a fonte de cada mudança |
+| P46 | Fichas completas: todo personagem com os campos que o EEKeeper mostra (scripts, marcas, resistências, atributos, biografia) preenchidos conforme a história, e biografias revisadas (tradução e digitacao) | Na versão final, auditoria de TODAS as fichas sem campo vazio indevido, com a lista do que mudou e a fonte de cada mudança |
 | P47 | EEKeeper como extensao do EET: editar personagem no meio do jogo sem quebrar atributos, magias e estados, depois de analisar os defeitos dele | Na versão final: editar um personagem num save, jogar, salvar e recarregar, e o comparar_personagem.py so mostra o que foi editado |
 | P48 | Icewind Dale (1 e 2): todos os mods de correções, pontas soltas, itens errados ou ocultos do original; nunca mod que inventa item; missão a mais só se fechar ponta solta | Docs com cada mod achado, sim ou não e motivo; os sim no WeiDU.log da versão final e o jogo passando no testar_jogo.py |
 | P52 | Colecao no fim da saga: juntar todos os itens acumulados em todos os jogos, livros e itens inúteis também | Na versão final, um lugar que guarda tudo sem limite que perca item, alcancavel em todos os jogos e no fim do Trono de Bhaal, com foto e contagem |
@@ -203,7 +203,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P384 | Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale | Causa provada no motor ou no save; na versão final, os seis com a biografia certa depois de criar, salvar, carregar, mudar de área, dispensar e chamar de volta, e de cada passagem entre jogos, conferido por programa que lê a biografia de cada um no save; vale também para equipe criada na tela e para personagem importado |
 | P396 | Ver e controlar, num lugar só, os terminais de todas as frentes (PC, notebook e celular), e acompanhar o que cada uma faz | O comando terminais lista todas e terminais abrir abre uma janela com uma aba ao vivo por frente, onde ele digita; ele viu funcionando |
 
-## 🔨 Em andamento (124)
+## 🔨 Em andamento (126)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -327,12 +327,14 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P387 | Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico | Programa lista 100% dos recrutáveis da saga com a classe de hoje, a proposta, a fonte (fala do jogo, livro ou material cortado) e o veredito: muda ou fica, com motivo; nenhum fica melhor que a classe original (P341); cada mudado sobe de nível e atravessa os jogos em partida sem perder poder, perícia nem item; falas e enredo intactos; ele leu a lista antes |
 | P388 | Mod público que torna o Sarevok Deathbringer (e os parecidos, de classe dos companheiros): achar, revisar contra as regras e os livros e aproveitar o que servir | Docs com cada mod achado (autor, endereço, versão, licença), o que faz, o que bate e o que não bate com os livros, e o veredito; o aproveitado instala na saga sem conflito com os nossos componentes, provado em partida |
 | P389 | Feitiços e poderes repetidos: um só de cada, sem cópia igual ou quase igual (originais, de monstro e trazidos por mods); a versão própria de um monstro só fica se for diferente de verdade, e diz de quem é e no que muda | Na versão final, por programa com saída 0: lista de 100% dos .spl agrupados pelo que fazem; cada grupo com decisão (fica, juntou, reescrito, saiu) e quem usa; 0 grupo igual ou quase igual sem motivo escrito; quem usava o repetido passa a usar o que ficou, provado em partida |
+| P390 | Pacotes de resistência, imunidade e traço (exemplos dele: as várias resistências ao frio e o de 50% de resistência à magia do mod de sub-raças) reestruturados e separados por tipo, como já se fez com os feitiços naturais, arcanos e divinos | Na versão final, por programa com saída 0: tabela de 100% dos pacotes que dão resistência, imunidade ou traço, com código, nome claro em português, tipo, valor e quem usa; um pacote por valor e finalidade; 0 com o mesmo efeito e nome diferente |
 | P392 | Feitiços com nome e sem função (exemplo dele: o terremoto do nível 1) reaproveitados e reescritos com qualidade; o que não servir sai | Na versão final, por programa com saída 0: lista de 100% dos feitiços com nome que não fazem nada, não são usados ou não se alcançam; cada um reescrito com fonte de livro e provado em partida, ou descartado com motivo; o terremoto de nível 1 decidido |
 | P393 | Modelos de bonecos repetidos, quebrados ou pela metade: ver quem usa, juntar os repetidos, terminar os incompletos e descartar o que não dá | Na versão final, por programa com saída 0: lista de 100% das animações com quem usa, se está inteira e se repete outra por imagem; 0 repetida, quebrada ou incompleta sem decisão; as terminadas vistas em partida com foto; as listas do EEKeeper iguais ao que ficou |
 | P394 | Item por item, código por código: itens repetidos, sem função ou mal escritos revistos e enxugados; o que fica é útil e bem escrito (amplia o P195 para os efeitos de dentro de cada item) | Na versão final, por programa com saída 0: 100% dos .itm com decisão, texto igual ao efeito, 0 repetido sem motivo e 0 efeito sem função; trocado em loja, baú, criatura e roteiro, com partida |
+| P395 | Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar | Na versão final, por programa com saída 0: guia em português com 100% dos tipos de monstro: poderes, resistências e ataques com código, nome e o que faz, tirado das fichas do jogo; um monstro montado como personagem só pelo guia, visto em partida |
 | P397 | Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também | Pelo menos 6 frentes vivas no EET, cada uma com tarefa própria que não disputa o jogo aberto, e a entrega de cada uma conferida; o celular com tarefa do EET ou o motivo medido de não valer |
 
-## 📋 Na fila (10)
+## 📋 Na fila (8)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -343,9 +345,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P373 | Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate | Foto de cada tela com os 6: rosto inteiro, centrado e nítido em cada tamanho, sem corte nem distorção; programa confere medida e arquivo dos três tamanhos |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |
 | P383 | Biografias, só isto sobre a versão editada por ele: Valkyrja com clava (o cajado era erro); Rafael e Elowen fumam cannabis ou a similar dos Reinos; Valkyrja usa cogumelos alucinógenos; as modificações dele ficam | Docs/biografias/*.txt = o arquivo dele de 30/12 23h40 mais essas mudanças e nada além (diferença mostrada a ele); fonte da erva escrita; ferramentas/biografias.py em 0; as seis vistas na ficha, em jogo |
-| P390 | Pacotes de resistência, imunidade e traço (exemplos dele: as várias resistências ao frio e o de 50% de resistência à magia do mod de sub-raças) reestruturados e separados por tipo, como já se fez com os feitiços naturais, arcanos e divinos | Na versão final, por programa com saída 0: tabela de 100% dos pacotes que dão resistência, imunidade ou traço, com código, nome claro em português, tipo, valor e quem usa; um pacote por valor e finalidade; 0 com o mesmo efeito e nome diferente |
 | P391 | Efeitos e flags que dizem uma coisa e fazem outra, ou que não funcionam: corrigir em todo o banco de dados, inclusive o que nem os jogos originais corrigiram | Na versão final, por programa com saída 0: cada efeito, marca e estado (opcode, flags, splstate, splprot) de 100% dos feitiços, itens, criaturas e .eff conferido contra o que o motor faz e contra o nome e o texto; 0 sem função, contraditório ou com recurso que falta, fora dos motivos escritos |
-| P395 | Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar | Na versão final, por programa com saída 0: guia em português com 100% dos tipos de monstro: poderes, resistências e ataques com código, nome e o que faz, tirado das fichas do jogo; um monstro montado como personagem só pelo guia, visto em partida |
 
 ## 💬 Aguarda decisão (3)
 

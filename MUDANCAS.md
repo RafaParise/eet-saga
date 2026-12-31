@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P395: guia_monstros.py, feito no notebook e conferido no PC (1978 tipos, 0 em tudo); falta a partida e a versão final
 - P393: regra dos bonecos repetidos aceita, componente 2760
 - Terminais: cada aba com o seu arquivo de comando; P396 e P397 registrados
 - Terminais: ver e controlar as frentes do PC, do notebook e do celular numa janela
@@ -1103,7 +1104,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P141: régua dos kits (urso, mago desvairado, discípulo do dragão); gerador de corpos por raça e sexo
 - P140: 49 duplas em 0; P119/P134/P143/P144: cabeças próprias por raça e sexo
 - P146: tabela do surto linha a linha e petrificação
-- P138: 21 números de item que so a traducao errava
+- P138: 21 números de item que so a tradução errava
 - P130: ficha de desenho de todos os itens visíveis
 - P145: prova das transformacoes do jogador; surtos com repintura pela janela
 - Itens: lista do que o texto diz e o arquivo não faz; surtos sem resistência
@@ -1184,7 +1185,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Defeitos do original: varredura de referencias quebradas com motivos, musicas mudas e caixote vazio (860)
 - Recrutáveis completos (850), magias por classe conferidas (P37), conferencias novas na bateria
 - Guia de missões no diario (820), unicos sem repetição na saga (830), provas de viagem e guia
-- Viagem ao Vale do Vento Gelado: traducao (104 textos), feitiço acidental (810), prova de ida e volta; compra provada em 5 lojas
+- Viagem ao Vale do Vento Gelado: tradução (104 textos), feitiço acidental (810), prova de ida e volta; compra provada em 5 lojas
 - Matriz mod x jogo, universo único (790) e pontas soltas do IWD2 (800); prova de compra; emboscada não e falha do mapa
 - Instalador: foto nova quando o passo ganha componente; convite na bateria; 780 na versão final
 

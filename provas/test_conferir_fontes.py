@@ -62,3 +62,8 @@ def test_copia_aberta_do_srd():
     assert f.copias("https://5e.d20srd.org/srd/races.htm") == [f.SRD5]
     assert f.copias("https://www.d20srd.org/srd/monsters/gnome.htm") == [f.SRD35 + "monsters/monsters-g.html"]
     assert len(f.copias("https://d20srd.org/srd/monsters/dwarf.htm#x")) == 3 and f.copias("https://a.b/srd/races.htm") == [] == f.copias("https://www.d20srd.org/srd/spells/mindFog.htm")
+
+
+def test_linha_que_nao_se_le_e_dita():
+    """31/12: "1 de 1 linhas" num arquivo de 80, porque os links vinham abreviados"""
+    assert f.puladas(MD) == [] and f.puladas(MD + "| 3 | Z | 5 de dano | 2e | `tra-bg1#L5` |\n") == [6]
