@@ -25,7 +25,7 @@ q, E = pi.q, pi.E
 EFEITOS = {"nada": (142, 0, 0), "controle": (328, 0, 200), "berserk": (3, 0, 0), "medo": (24, 0, 0), "veneno": (25, 1, 2), "silencio": (38, 0, 0), "sono": (39, 0, 0), "atordoar": (45, 1, 3), "cegueira": (74, 0, 0), "doenca": (78, 0, 0),
            "surdez": (80, 0, 0), "preso109": (109, 1, 3), "confusao": (128, 0, 0), "santuario": (153, 0, 0), "enredar": (154, 0, 0), "teia": (157, 0, 0), "graxa": (158, 0, 0), "preso175": (175, 1, 3), "preso185": (185, 1, 3), "gas": (66, 128, 1)}
 # feitico, estado de imunidade: lancados em quem tem a imunidade
-MARCAS = {"spwi104": "CHARM_IMMUNITY", "spwi205": "PANIC_IMMUNITY", "spwi306": "HOLD_IMMUNITY", "spwi312": "SLOW_IMMUNITY", "spwi612": "SILENCE_IMMUNITY", "spwi522": None}
+MARCAS = {"spwi104": "CHARM_IMMUNITY", "spwi205": "PANIC_IMMUNITY", "spwi306": "HOLD_IMMUNITY", "spwi312": "SLOW_IMMUNITY", "spwi612": "SILENCE_IMMUNITY", "spwi522": None, "spwi701": None, "spwi902": None}
 DURA, ESPERA = 4, 3500
 CASOS = [*EFEITOS, *MARCAS]
 NEUTRO = 128
@@ -43,7 +43,7 @@ def feiticos(num, linha):
     for i, (op, p1, p2) in enumerate(EFEITOS.values()):
         out[f"uvze{i:02d}.spl"] = um(ef(op, p1, p2, 0, DURA, esp=int(op == 328)), ef(146, 1, 1, 4, 2, "uvzsonda"))
     for i, x in enumerate(MARCAS.values()):  # a imunidade antes, a pergunta depois
-        out[f"uvzm{i:02d}.spl"] = um(*([ef(328, 0, num[x], 0, DURA, esp=1)] if x else []), ef(146, 1, 1, 4, 2, "uvzsonda"))
+        out[f"uvzm{i:02d}.spl"] = um(*([ef(328, 0, num[x], 0, DURA, esp=1)] if x else []), ef(146, 1, 1, 4, 2 if x else 5, "uvzsonda"))
     return out
 
 
@@ -57,6 +57,9 @@ def cobaias(molde):
     return out
 
 
+EM_SI = ("spwi522", "spwi701", "spwi902")  # quem age em si mesmo: lancado pela propria cobaia, porque pelo console o "em si" pode ser o heroi
+
+
 def fases(casos):
     le = lambda n: f"local t = '' for i = 0, 255 do if uvLe('UVZ' .. i) == 1 then t = t .. ' ' .. i uvA('SetGlobal(\"UVZ' .. i .. '\",\"GLOBAL\",0)') end end uvLog('estados {n}' .. t .. '.')"  # noqa: E731
     out = [(1500, "if not uvC then uvC = C or CLUAConsole:new() end")]
@@ -64,7 +67,7 @@ def fases(casos):
         i = CASOS.index(n)
         aplica = lambda r, i=i: E(f'ApplySpellRES("{r}","uvzc{i:02d}")')  # noqa: E731
         out.append((1000, E(f'ActionOverride(Player1,CreateCreatureObjectOffset("uvzc{i:02d}",Player1,[60.40]))')))
-        out += [(ESPERA, aplica(f"uvze{i:02d}"))] if n in EFEITOS else [(300, aplica(f"uvzm{i - len(EFEITOS):02d}")), (ESPERA, aplica(n))]
+        out += [(ESPERA, aplica(f"uvze{i:02d}"))] if n in EFEITOS else [(300, aplica(f"uvzm{i - len(EFEITOS):02d}")), (6000, E(f'ActionOverride("uvzc{i:02d}",ReallyForceSpellRES("{n}",Myself))')) if n in EM_SI else (ESPERA, aplica(n))]
         out += [(500, le(n)), (300, E(f'ActionOverride("uvzc{i:02d}",DestroySelf())'))]
     return [*out, (400, "uvLog('fim')")]
 
@@ -77,7 +80,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("copia", type=Path)
     ap.add_argument("destino", type=Path)
+    ap.add_argument("--so", nargs="*", default=CASOS, help="so estes casos, mais o nada e o controle")
     a = ap.parse_args(argv)
+    casos = [x for x in CASOS if x in ("nada", "controle", *a.so)]
     a.copia = a.copia.resolve()
     if not a.copia.name.startswith("_prova") or a.copia.name == "_prova-congelada":
         ap.error("so em copia _prova-*, nunca na congelada")
@@ -91,12 +96,12 @@ def main(argv=None):
     gam.write_bytes(q.mm.forte(gam.read_bytes()))
     postos = {a.copia / "override" / n: d for n, d in feiticos(num, min(ec.linhas_do_estado(ec.linhas(b)))).items()}
     postos |= {a.copia / "override" / n: d for n, d in cobaias(q.mm.alvo(q.mm.gm.Leitor(a.copia), "a")).items()}
-    partes = {"p1": CASOS[::2], "p2": CASOS[1::2]}
+    partes = {"p1": casos[::2], "p2": casos[1::2]}
     saiu = q.p.rodar(a.copia, a.destino, {k: fases(x) for k, x in partes.items()}, {k: " ".join(f"log:UVREF.estados.{n}" for n in x) + " log:UVREF.fim" for k, x in partes.items()}, base=base, juntos=2, postos=postos)
     v = {k: x for y in saiu.values() for k, x in ler(y).items()}
     sempre = set(v.get("nada", ()))
     d = {k: [nome.get(x, str(x)) for x in xs if x not in sempre] for k, xs in v.items()}
-    out = {"motor": {k: d.get(k) for k in EFEITOS}, "marca": {k: d.get(k) for k in MARCAS}, "ja tinha": [nome.get(x, str(x)) for x in sempre]}
+    out = {"motor": {k: d.get(k) for k in EFEITOS if k in casos}, "marca": {k: d.get(k) for k in MARCAS if k in casos}, "ja tinha": [nome.get(x, str(x)) for x in sempre]}
     (a.destino / "estados.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     for parte in ("motor", "marca"):
         for k, x in out[parte].items():
