@@ -72,3 +72,16 @@ Regra: com 0x60, a primeira da lista tem peso 1 ou mais, e é a mais barata. Con
 - Base para ter N criaturas de poder P com soma de níveis S: `teto(100 × N × P ÷ S)`. Para 6 gibberlings contra seis de nível 1: 400.
 - A equipe de uma pessoa já recebe menos sem fazer nada: a soma dela é menor.
 - Contar os 2 convidados o motor não faz: ou a base sobe em proporção (8/6), ou um roteiro põe os que faltam.
+
+## Quantos saem por ponto conforme a equipe (P240, em partida no notebook, leva 15, 30/12/2026)
+Equipe de nível 1. Área BG4900 (estrada: kobolds, xvarts, gibberlings, bandidos) e OH3000 (lobos do Norte). Todos os pontos deram o número exato da conta. Dados: `~/.cache/nucleo-medidas/nb/p240.txt` e `p241.txt`.
+
+| Pessoas | Bicho pequeno, por ponto | Lobo, por ponto | Por entrada na BG4900 (criaturas; experiência) | Por entrada na OH3000 |
+|---|---|---|---|---|
+| 1 | 1 ou 2 | 1 | 4 a 6; 24 a 51 | 3; 60 |
+| 3 | 3 ou 4 | 3 | 4 a 9; 76 a 228 | 9; 198 a 234 |
+| 6 | 6 a 8 | 4 | 6 a 20; 30 a 400 | 12; 294 a 548 |
+| 6 e 2 convidados | o mesmo de 6 | o mesmo de 6 | o mesmo de 6 | o mesmo de 6 |
+
+- Os 2 convidados não mudam a conta do motor (medido, acima). Por isso a base dos pontos já nasce multiplicada por 8/6 (`encontros_montar.py`, BASE 534): a equipe de 6 encontra o número pensado para 8.
+- Experiência média por ponto nos pontos mudados: de 252 para 482 no nível 1, de 357 para 1018 no 3, de 584 para 1288 no 7 (componente 1660, conta de papel). Nos descansos e pontos pobres do 2570: de 2249 para 2102 por descanso.

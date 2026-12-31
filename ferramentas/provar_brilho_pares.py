@@ -4,7 +4,8 @@
 pares:  dez conjuradores neutros em volta do heroi lancam, ao mesmo tempo, uma magia de cada par; duas fotos por lote.
 casos:  cinco conjuradores com a mesma magia de tempo 9 (Bola de Fogo sem efeito no alvo): normal; com o tempo de conjurar 6 menor (189); com -10 (instantanea); interrompida por dano; morta no meio. Uma foto por segundo.
 As magias da prova sao as DO JOGO, com o efeito que o componente pos; so perdem os efeitos do alvo e ganham tempo 9. Tudo sai da override no fim.
-Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_brilho_pares.py COPIA DESTINO pares|casos|par:evfr
+Uso: ~/.cache/eet-vaga.sh python3 ferramentas/provar_brilho_pares.py COPIA DESTINO pares|casos|par:evfr [DESENHOS]
+DESENHOS: pasta com .bam que so esta prova usa no lugar dos da copia (desenho novo, antes de instalar).
 par:SIGLA: ate dez magias diferentes do mesmo par, para saber se a falha e da magia ou do par.
 """
 import os
@@ -51,6 +52,11 @@ def junta(nome, folhas, rotulos=()):
             ImageDraw.Draw(W).text((10, y + 8), rotulos[i], fill=(255, 255, 255))
         y += im.height
     W.save(nome)
+
+
+def folhas(fotos, n=5):
+    """as fotos em grupos de n, sem deixar nenhuma: com 101 pares, a 11a foto ficava fora da folha e a prova saia 0 (30/12)"""
+    return [fotos[i:i + n] for i in range(0, len(fotos), n)]
 
 
 def decora(b, magia, circulo):
@@ -112,13 +118,12 @@ def main():
     destino.mkdir(parents=True, exist_ok=True)
     log.unlink(missing_ok=True)
     os.environ.update(UVABRIU_SO=f"{convidados.compilar()} {pericias.compilar()}", UVPERICIAS_LOG=str(log.resolve()))
-    try:
-        for n, d in novos.items():
-            (copia / "override" / n).write_bytes(d)
-        saida = p.rodar(copia, destino, {modo: fases}, {modo: passos.strip()})
-    finally:
-        for n in novos:
-            (copia / "override" / n).unlink(missing_ok=True)
+    if len(sys.argv) > 4:
+        bams = {f.name: f.read_bytes() for f in Path(sys.argv[4]).glob("*.bam")}
+        if not bams or any(not l.ler(n[:-4], "bam") for n in bams):
+            sys.exit("DESENHOS: pasta sem .bam, ou com .bam que a copia nao tem")
+        novos |= bams
+    saida = p.rodar(copia, destino, {modo: fases}, {modo: passos.strip()}, postos={copia.resolve() / "override" / n: d for n, d in novos.items()})
     ruim = [x for a in saida[modo] for x in a if "nao veio" in x or "rror" in x]
     print(*ruim, sep="\n")
     achar = lambda n: next(iter(destino.rglob(f"{n}*.png")), None)  # noqa: E731
@@ -128,10 +133,10 @@ def main():
                    for i in la.sumidos(vazia, achar(n + z), LUGARES[:len(r.split(" | "))])]
         faltam = [n + z for n, _ in fotos for z in "ab" if not achar(n + z)]
         for z in "ab":
-            for parte in (0, 5):
-                fs = [(achar(n + z), r) for n, r in fotos[parte:parte + 5] if achar(n + z)]
+            for parte, grupo in enumerate(folhas(fotos)):
+                fs = [(achar(n + z), r) for n, r in grupo if achar(n + z)]
                 if fs:
-                    junta(destino / f"pares-{z}{parte // 5}.png", *zip(*fs))
+                    junta(destino / f"pares-{z}{parte}.png", *zip(*fs))
     else:
         fs = sorted(destino.rglob("c[0-9][0-9]*.png"))
         ocultos = [f"{fs[0].name}: lugar {i}" for i in la.sumidos(vazia, fs[0], CASOS)] if vazia and fs else []

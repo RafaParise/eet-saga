@@ -4,16 +4,21 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- P370: proposta dos seis poderes com fonte e conta; P240: tabela do que nasce por tamanho de equipe
+- Merge branch 'trab-tel-brilho'
+- Merge branch 'trab-tel-estilos'
 - Merge branch 'trab-armas-equipe'
 - P374 e P375: racas novas no padrão das classes; provas de luta no Legado de Bhaal
 - Leva 17: equipe_de_racas aceita raça que a copia ainda não tem; motivo da Cota de Malha do Bufão
 - P19: componente 2630, Algoz e mata-gigantes com o bônus no dono e so contra o tipo certo; Faca da Chama com 5; conferidor e teste
 - Conferidores conhecem a leva 17: opções do alinhamento, marcas de Força do 2580 e 2600, cópias uvy do 2570
+- P343: documento com os 101 pares e a cor da pedra; visto em partida (rodada b2, saida 0)
 - Merge branch 'main' into trab-armas-equipe
 - P341: busca da equipe sem o ruido de vestir (10% para menos de 1%) e com memória por equipe
 - Biografia do Rafael: sai o nome Jondalar, que contradizia o prologo do jogo
 - BIOGRAFIAS: clero de Eilistraee e Jondalar conferidos
 - P360 a P368: biografias revistas e sobrenomes nas fichas, so depois de o Rafael ler (LIDAS.txt)
+- P343: pedra com cor de rocha (somada ao chão virava brasa); a folha dos pares mostra todas as fotos
 - P341: a busca da equipe com itens disputa os itens e a vaga; quatro ordens de partida e troca entre duas pessoas
 - Depois_da_leva: toda leva confere as linhas do splprot com número escrito a mão
 - Merge branch 'racas-junta' into trab-armas-equipe
@@ -31,6 +36,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Racas: a conta dos estados livres vem antes de tirar qualquer componente, e para com o número se faltar
 - Corpo_fica: a marca do corpo passa a nove bits (260 modelos e 16 antigos não cabiam em 255); número velho não muda
 - P239, 28 pontos com um bando dominante
+- Univo P313: nível 20 em partida, 27 de 28; a sobra do bônus se mede 12 s depois da ordem de trocar a arma
 - Racas: os blocos de uma instalação anterior saem do roteiro de mundo antes de entrarem os novos (o univo_eet guarda o baldur.bcs inteiro)
 - P314 com a lança suspensa em Dragonspear
 - Leva 17 montando
@@ -38,6 +44,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P341: componente 2610, Faixas de Foco (5%) e Amuleto de Barreiras (20%) com o número da fonte; a conta do que se alcança respeita a marca de não cair
 - Gerar_racas: a confusão da pixie aceita a magia com efeito de quem conjura, e feitiço nosso copiado por outro mod da casa pode ser regravado
 - Gerar_aparencias: a mesma regra de dono dos corpos (nossos), num lugar so
+- Univo P313: provar_estilos.py, os seis jeitos de lutar em partida contra a conta (níveis 1 e 10: 53 de 53; o 20 na fila)
 - Provar_bandos: com mais de uma pessoa toda segunda troca de area se perdia; agora vai um por um e o registro diz a area de verdade
 - Gerar_corpos: numa copia com o univo_eet por cima, os corpos dele ficam; refazer_aparencia le o WeiDU.log em latin-1
 - Refazer_aparencia: devolve tudo o que cai junto (2320 do univo_eet e univo_modelos), e o gerador aceita os corpos nossos que a munição guardou

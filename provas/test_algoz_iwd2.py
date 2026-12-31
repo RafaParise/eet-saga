@@ -66,7 +66,7 @@ def test_a_magia_propria_da_2d6_mais_2(tres):
 def test_o_mata_gigantes_so_fere_mais_a_gigante(tres):
     for n in GIGANTE:
         a, z = (t[f"{n}.itm"] for t in tres[:2])
-        assert [x[0] for x in efeitos(a, 0x38)].count(12) == 1 and not [x for x in efeitos(z, 0x38) if x[0] == 12], n
+        assert [x[0] for x in efeitos(a, 0x38)].count(12) == 1 and not [x for x in efeitos(z, 0x38) if x[0] in (12, 318)], n  # 318: o filtro de corpo grande
         o = next(o for o in range(struct.unpack_from("<I", z, 0x6a)[0], len(z), 48) if struct.unpack_from("<H", z, o)[0] == 326)
         assert (z[o + 2], *struct.unpack_from("<ii", z, o + 4), z[o + 0x14:o + 0x1a], z[o + 0x12]) == (2, 142, 104, b"UVALG2", 100), n
     s = tres[1]["uvalg2.spl"]

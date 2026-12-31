@@ -15,8 +15,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 141 | 47,7% |
-| 🧪 Provado em cópia | 25 | 8,4% |
-| 🔨 Em andamento | 115 | 38,9% |
+| 🧪 Provado em cópia | 26 | 8,8% |
+| 🔨 Em andamento | 114 | 38,6% |
 | 📋 Na fila | 9 | 3,0% |
 | 💬 Aguarda decisão | 5 | 1,6% |
 
@@ -340,7 +340,7 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | O que muda | No original | Nesta versão | Componente | Pedido |
 |---|---|---|---|---|
 | **A pior dificuldade, sem travar** | | Legado de Bhaal com a inteligência artificial do Sword Coast Stratagems | SCS | P23 ✅ |
-| **Inimigos variados** | Os mesmos grupos nos mesmos lugares | Sorteados em toda a saga e em número à altura da equipe | na fila | P239 🔨 P240 🔨 |
+| **Inimigos variados** | Os mesmos grupos nos mesmos lugares | Sorteados em toda a saga e em número à altura da equipe | na fila | P239 🔨 P240 🧪 |
 | **Luth Hornraven** | | Entre os chefes mais difíceis da saga, só com o que o livro dá ao transmutador, e com consequência pesada para quem o matar | em trabalho | P288 🔨 P292 🔨 |
 
 ## Conteúdo cortado que voltou
@@ -522,7 +522,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 375 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 213 componentes, um a um |
 
-Em números: 831 programas em Python e 3398 testes automáticos.
+Em números: 833 programas em Python e 3413 testes automáticos.
 
 ## Como o trabalho é conferido
 

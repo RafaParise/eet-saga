@@ -43,3 +43,12 @@ def test_volta_fecha_e_cada_um_e_um():
         assert cheio(cima[35]).sum() < 0.6 * cheio(cima[24]).sum(), el  # fecha sumindo
     nomes = list(vistos)
     assert all(np.abs(vistos[p] - vistos[q]).mean() > 0.3 for i, p in enumerate(nomes) for q in nomes[:i])
+
+
+def test_pedra_nao_parece_brasa():
+    """o motor SOMA a cor a do chao: o marrom de antes virava laranja vivo, igual ao fogo (visto em partida, 30/12)"""
+    chao = np.array((120, 95, 65))
+    vivo = lambda c: (lambda s: (s.max() - s.min()) / s.max())(np.minimum(chao + c, 255))  # noqa: E731
+    fogo = b.ELEMENTOS["fg"][2]
+    for k in (2, 3):
+        assert vivo(d.CORES["pedra"][k]) < 0.42 < 0.5 < vivo(fogo[k]), k

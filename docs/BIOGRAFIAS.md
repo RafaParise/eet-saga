@@ -67,16 +67,19 @@ Os olhos acesos são o fio que liga os seis: Kaira vê os cinco pares na visão,
 | Kaira | pele clara, cachos castanhos, tiara de prata, olhos claros | tudo, menos a espada nas costas (ela usa cajado e funda) | clareiam quando fala de mente a mente | a visão e a busca da origem; a tiara e a palavra de Solveig |
 | Bodil | pele vermelha pintada de negro, tranças vermelhas e pretas, presas, olhos vermelhos | tudo, menos os brincos e a argola do nariz | ardem na fúria | venceu pela lei dos fortes, e a lei não valeu para ela |
 
-### Habilidades próprias (P370): RASCUNHO, nada feito
-Limites: lei do equilíbrio (P341), então efeito pequeno, uma vez por dia ou só em certa situação; sem abrir estado de feitiço (folga zero); número só com fonte e conta; só nas seis fichas, nunca na classe ou na raça.
-| Quem | Ideia | De onde no texto |
-|---|---|---|
-| Rafael | Luz de prata: por poucas rodadas, um aliado reage primeiro | "um instante antes do perigo" |
-| Elowen | Folha que não seca: por poucas rodadas, um aliado não perde nível para morto-vivo | a folha de carvalho e a roda da vida |
-| Valkyrja | Ouvir a rocha (passiva): acha melhor as armadilhas | "a escuta de olhos fechados" |
-| Astrid | Olho na palma: por pouco tempo, vê o que está invisível | a manopla que a achou na galeria |
-| Kaira | Voz na mente: um aliado resiste melhor a encantamento | a voz de Yondalla e a telepatia |
-| Bodil | O olho observa (passiva): quase morta, bate mais forte | "Levanta ou morre" |
+### Habilidades próprias (P370): PROPOSTA com fonte e conta (30/12/2026); nada no jogo antes de ele ler as biografias
+Limites: lei do equilíbrio (P341), então efeito pequeno, uma vez por dia ou só em certa situação; sem estado de feitiço novo (folga zero); só nas seis fichas (`equipe_padrao.py`), nunca na classe ou na raça. As letras C são as conversões de `docs/fichas-classes.json`.
+
+| Quem | Poder | O que faz | De onde no texto | Fonte e o que ela diz | Conta | No motor |
+|---|---|---|---|---|---|---|
+| Rafael | Luz de prata, 1 vez por dia | um aliado age 2 pontos mais cedo por 5 rodadas | "um instante antes do perigo" | [Alerta, Baldur's Gate 3](https://bg3.wiki/wiki/Alert): +5 na iniciativa | C4: metade, para baixo | 190 no alvo |
+| Elowen | Folha que não seca, 1 vez por dia | por 5 rodadas, um aliado não perde nível para morto-vivo | a folha de carvalho em pleno inverno | [Negative Plane Protection, 2ª edição](https://adnd2e.fandom.com/wiki/Negative_Plane_Protection_(Priest_Spell)), 3º círculo: salvaguarda contra um só golpe, 1 turno por nível | o motor não conta "um golpe": a proteção é certa, mas dura 5 rodadas | 216 no alvo |
+| Valkyrja | Ouvir a rocha, passiva | +10 em achar armadilhas | "a rocha passou a tratá-la como filha: ela a escuta de olhos fechados" | [Stonecunning do svirfneblin, 3.5](https://www.d20srd.org/srd/monsters/gnome.htm): +2 em procurar obra de pedra | 2 em 20 são 10 em 100; o motor não separa pedra de madeira | 91 permanente |
+| Astrid | Olho na palma, 1 vez por dia | vê o que está invisível por 5 rodadas | "Uma manopla de aço surgiu no ar, com um olho aberto na palma. O olho a enxergou" | [Detect Invisibility, 2ª edição](https://adnd2e.fandom.com/wiki/Detect_Invisibility_(Wizard_Spell)) | falta conferir a duração do livro: a página não a traz | 193 em si |
+| Kaira | Voz na mente, 1 vez por dia | um aliado ganha +5 na salvaguarda contra feitiço por 3 rodadas | "Os ghostwise conversam de mente a mente" | [Countercharm, Baldur's Gate 3](https://bg3.wiki/wiki/Countercharm): vantagem contra encantamento e medo, a 9 m, por 3 turnos | C13: vantagem vale 5; o motor não separa encantamento do resto, por isso um aliado só e não a equipe | 37 no alvo |
+| Bodil | Levanta ou morre, passiva | uma vez por dia, abaixo de um quarto da vida, não cai por 1 rodada (fica com 1 ponto) | "A meio-humana continua de pé" | [Resistência Implacável do meio-orc, Baldur's Gate 3](https://bg3.wiki/wiki/Relentless_Endurance): uma vez por descanso, em 0 fica com 1 | o motor só avisa pela vida que sobra: golpe que a derruba de mais de um quarto ainda mata | 232 que chama 208; 206 em si por um dia |
+
+Falta: ele ler as biografias (os poderes saem delas), conferir se a sub-raça da Valkyrja já dá esse +2 (senão soma duas vezes), escrever os efeitos, medir com `equipe_de_seis.py` e provar em jogo.
 
 ## Os nomes
 Regra: o primeiro nome que ele escolheu fica; o segundo vira o nome de alguém da família (nada se perde), e o sobrenome vem de lista oficial.
