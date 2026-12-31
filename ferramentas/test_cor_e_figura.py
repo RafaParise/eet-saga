@@ -1,4 +1,5 @@
 """Testes da cor_e_figura.py com jogo inventado (nenhum arquivo de jogo)."""
+import re
 import struct
 import sys
 import zlib
@@ -248,6 +249,20 @@ def test_remendo_so_troca_7_8_e_9():
     s = c.tph({"X": (30.0, 1.0, "A", [(7, 5, 16, 1, 2), (9, -3, 16, 1, 2)])})
     assert s.count("DELETE_EFFECT") == 3 and "match_opcode = 9 " in s and "COPY_EXISTING ~X.itm~ ~override~" in s
     assert "opcode = 7 target = 1 timing = 2 parameter1 = 5 parameter2 = 16" in s and "opcode = 9 target = 1 timing = 2 parameter1 = (0 - 3) " in s
+
+
+def test_remendo_vale_para_a_copia_e_leva_a_parte_que_o_1160_preenche():
+    """31/12: com a aparência instalada por último, a cópia UVJ ficava com a tinta velha e três itens perdiam uma parte"""
+    s = c.tph({"DNTSHD1": (19.1, 10.7, "A", [(7, 47, 37, 1, 2)]), "SLNG04": (20.0, 9.0, "A", [(7, 160, 20, 1, 2)])})
+    blocos = {b.split("~")[1]: b for b in s.split("ACTION_IF ")[1:]}
+    assert set(blocos) == {"DNTSHD1.itm", "UVJ056.itm", "SLNG04.itm"} and blocos["UVJ056.itm"].replace("UVJ056", "DNTSHD1") == blocos["DNTSHD1.itm"]
+    assert "parameter1 = 43 parameter2 = 16" in blocos["SLNG04.itm"]
+
+
+def test_o_remendo_do_mod_e_o_que_o_gerador_escreve():
+    s = (Path(c.__file__).parent.parent / "mods/univo_aparencia/tinta_original.tph").read_text(encoding="utf-8")
+    itens = re.findall(r"COPY_EXISTING ~(.+?)\.itm~", s)
+    assert len(itens) == len(set(itens)) == 48 and all(set(c.gemeas.com_copias(n)) <= set(itens) for n in itens if not n.startswith("UVJ"))
 
 
 def test_a_sombra_do_icone_nao_e_cor_em_nenhuma_das_duas_paletas():

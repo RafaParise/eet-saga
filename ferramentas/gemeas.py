@@ -17,3 +17,8 @@ def original(item):
     """o item de onde a copia saiu, ou ele mesmo; da irma de duas maos, a bastarda (e, se ela for copia, o de onde veio)"""
     item = IRMA.get(item.lower(), item)
     return DE.get(item.lower(), item)
+
+
+def com_copias(item):
+    """[o item, as copias dele]: remendo escrito por nome vale para todas. No jogo em que o componente entra antes do 1970 elas ainda nao existem, e nascem ja certas (31/12: na leva 18 o univo_aparencia entrou por ultimo e cinco copias ficaram com a tinta velha)"""
+    return [item, *sorted(c.upper() for c, o in DE.items() if o == item.lower())]

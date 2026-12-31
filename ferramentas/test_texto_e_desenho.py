@@ -82,7 +82,7 @@ def test_figura_errada_ganha_tinta():
     a = roda(jogo(X=("AZ", 2), Y=("AZ", 1), **OUTROS), {"X": "lâmina azul", "Y": "lâmina azul", **MUDOS})[0]
     assert [(x["item"], x["onde"], x["estado"], x["tinta"][:3]) for x in a] == [("X", "FIGURA", "aberto", (0, 2, 1))]
     s = t.tph(a, {"X": "arma"})
-    assert re.search(r"match_parameter2 = 16 parameter1 = 1 END // era 2", s)
+    assert re.search(r"match_parameter1 = 2 match_parameter2 = 16 parameter1 = 1 END // era 2", s)
 
 
 def test_icone_errado_e_os_dois():
@@ -163,6 +163,11 @@ def test_o_provador_sabe_o_que_o_remendo_promete():
     antes = [(7, 2, 0x10, 1, 2), (7, 2, 0x20, 1, 2), (9, 2, 0x10, 1, 2)]
     assert esperado(s, "X", antes) == [(7, 1, 0x10, 1, 2), (7, 2, 0x20, 1, 2), (9, 2, 0x10, 1, 2)]
     assert esperado(s, "Y-1", antes)[1][1] == 1 and esperado(s, "Z", antes) is None
+
+
+def test_a_copia_leva_a_mesma_tinta_e_cor_posta_depois_fica():
+    s = t.tph([{"item": "Z0SWDBRC", "texto": "adamantina preta", "tinta": (5, 27, 29, 0.0)}], {"Z0SWDBRC": "arma"})
+    assert re.findall(r"COPY_EXISTING ~(.+?)\.itm~", s) == ["Z0SWDBRC", "UVJ601"] and s.count("match_parameter1 = 27 match_parameter2 = 21 parameter1 = 29 ") == 2
 
 
 def nu(letras="S1", tipo=20):

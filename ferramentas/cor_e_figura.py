@@ -408,10 +408,15 @@ def conserta(j, arte, fichas, jogos, originais, ganho=5):
     return out
 
 
+# a parte sem tinta no jogo comprado que o componente 1160 (cor própria em toda parte) preenche, com a cor que ele dá. Vai aqui também porque o remendo tira tudo antes de pôr:
+# instalado depois do 1160, a parte voltava a sair da cor de quem veste (31/12: três dos 45)
+FALTAM = {"BDSHLD01": [(7, 144, 0x24, 1, 2)], "SLNG04": [(7, 43, 0x10, 1, 2)], "SLNG06": [(7, 38, 0x10, 1, 2)]}
+
+
 def tph(trocas):
-    """o remendo WeiDU: tira tinta e brilho de quem veste o item e põe os do jogo comprado; nada mais do item muda"""
+    """o remendo WeiDU: tira tinta e brilho de quem veste o item (e das cópias UVJ dele) e põe os do jogo comprado; nada mais do item muda. Dá no mesmo antes ou depois dos componentes 1110, 1160 e 1970"""
     s = ["// Gerado por cor_e_figura.py; não editar à mão. Devolve a tinta original aos itens em que ela combina melhor com o ícone (P147).", ""]
-    for n, (antes, depois, _, bs) in sorted(trocas.items()):
+    for n, (antes, depois, bs) in ((c, (z[0], z[1], [*z[3], *FALTAM.get(n, ())])) for n, z in sorted(trocas.items()) for c in gemeas.com_copias(n)):
         s += [f"ACTION_IF FILE_EXISTS_IN_GAME ~{n}.itm~ THEN BEGIN // {antes} -> {depois}", f"  COPY_EXISTING ~{n}.itm~ ~override~"]
         s += [f"    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = {op} END" for op in (7, 8, 9)]
         s += [f"    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = {i} opcode = {op} target = {alvo} timing = {dura} parameter1 = {v if v >= 0 else f'(0 - {-v})'} parameter2 = {lugar} END" for i, (op, v, lugar, alvo, dura) in enumerate(bs)]

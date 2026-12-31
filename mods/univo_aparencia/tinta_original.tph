@@ -19,6 +19,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~BDSHLD01.itm~ THEN BEGIN // 33.3 -> 22.5
     LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 0 opcode = 7 target = 1 timing = 2 parameter1 = 123 parameter2 = 34 END
     LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 1 opcode = 7 target = 1 timing = 2 parameter1 = 245 parameter2 = 37 END
     LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 2 opcode = 7 target = 1 timing = 2 parameter1 = 215 parameter2 = 32 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 3 opcode = 7 target = 1 timing = 2 parameter1 = 144 parameter2 = 36 END
   BUT_ONLY
 END
 
@@ -143,8 +144,31 @@ ACTION_IF FILE_EXISTS_IN_GAME ~DNTSHD1.itm~ THEN BEGIN // 19.1 -> 10.7
   BUT_ONLY
 END
 
+ACTION_IF FILE_EXISTS_IN_GAME ~UVJ056.itm~ THEN BEGIN // 19.1 -> 10.7
+  COPY_EXISTING ~UVJ056.itm~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 8 END
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 9 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 0 opcode = 7 target = 1 timing = 2 parameter1 = 47 parameter2 = 37 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 1 opcode = 7 target = 1 timing = 2 parameter1 = 101 parameter2 = 32 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 2 opcode = 7 target = 1 timing = 2 parameter1 = 79 parameter2 = 34 END
+  BUT_ONLY
+END
+
 ACTION_IF FILE_EXISTS_IN_GAME ~DNTSHD2.itm~ THEN BEGIN // 19.0 -> 10.6
   COPY_EXISTING ~DNTSHD2.itm~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 8 END
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 9 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 0 opcode = 7 target = 1 timing = 2 parameter1 = 47 parameter2 = 37 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 1 opcode = 7 target = 1 timing = 2 parameter1 = 101 parameter2 = 32 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 2 opcode = 7 target = 1 timing = 2 parameter1 = 79 parameter2 = 34 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 3 opcode = 7 target = 1 timing = 2 parameter1 = 79 parameter2 = 33 END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~UVJ057.itm~ THEN BEGIN // 19.0 -> 10.6
+  COPY_EXISTING ~UVJ057.itm~ ~override~
     LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
     LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 8 END
     LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 9 END
@@ -294,6 +318,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~SLNG04.itm~ THEN BEGIN // 13.5 -> 7.3
     LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 9 END
     LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 0 opcode = 7 target = 1 timing = 2 parameter1 = 211 parameter2 = 21 END
     LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 1 opcode = 7 target = 1 timing = 2 parameter1 = 160 parameter2 = 20 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 2 opcode = 7 target = 1 timing = 2 parameter1 = 43 parameter2 = 16 END
   BUT_ONLY
 END
 
@@ -304,6 +329,7 @@ ACTION_IF FILE_EXISTS_IN_GAME ~SLNG06.itm~ THEN BEGIN // 20.3 -> 6.2
     LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 9 END
     LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 0 opcode = 7 target = 1 timing = 2 parameter1 = 208 parameter2 = 21 END
     LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 1 opcode = 7 target = 1 timing = 2 parameter1 = 238 parameter2 = 20 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 2 opcode = 7 target = 1 timing = 2 parameter1 = 38 parameter2 = 16 END
   BUT_ONLY
 END
 
@@ -509,6 +535,18 @@ END
 
 ACTION_IF FILE_EXISTS_IN_GAME ~WAUKEEN.itm~ THEN BEGIN // 21.9 -> 13.3
   COPY_EXISTING ~WAUKEEN.itm~ ~override~
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 8 END
+    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 9 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 0 opcode = 7 target = 1 timing = 2 parameter1 = 25 parameter2 = 37 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 1 opcode = 7 target = 1 timing = 2 parameter1 = 99 parameter2 = 32 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 2 opcode = 7 target = 1 timing = 2 parameter1 = 50 parameter2 = 34 END
+    LPF ADD_ITEM_EQEFFECT INT_VAR insert_point = 3 opcode = 7 target = 1 timing = 2 parameter1 = 50 parameter2 = 33 END
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~UVJ319.itm~ THEN BEGIN // 21.9 -> 13.3
+  COPY_EXISTING ~UVJ319.itm~ ~override~
     LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END
     LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 8 END
     LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 9 END

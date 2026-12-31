@@ -27,6 +27,7 @@ from pathlib import Path
 
 import cobertura_bonecos as cob
 import cor_e_figura as cf
+import gemeas
 
 PALAVRAS = {
     "preto": r"pret[oa]s?|negr[oa]s?", "branco": r"branc[oa]s?", "vermelho": r"vermelh[oa]s?|rubr[oa]s?|carmesim|escarlates?", "azul": r"azu(?:l|is)|azulad[oa]s?",
@@ -304,14 +305,15 @@ def sem_tinta(jogo, tabela=None):
 
 
 def tph(achados, classes, novas=()):
-    """remendo WeiDU: muda a cor de UMA parte do item, no efeito que já existe"""
+    """remendo WeiDU: muda a cor de UMA parte do item (e das cópias UVJ dele), no efeito que já existe, e só se ela ainda é a antiga: o componente 1110 pode ter posto outra depois (31/12: Z0SWDBRC, 250, voltava a 29 com a aparência instalada por último)"""
     s = ["// Gerado por texto_e_desenho.py; não editar à mão. Texto e ícone concordam, a figura não: troca a tinta de uma parte (P121).", ""]
     for a in achados:
         if "tinta" in a:
             q, velha, nova, _ = a["tinta"]
             lugar = cf.LUGAR[classes[a["item"]]] << 4 | q
-            s += [f"ACTION_IF FILE_EXISTS_IN_GAME ~{a['item']}.itm~ THEN BEGIN // {a['texto']}", f"  COPY_EXISTING ~{a['item']}.itm~ ~override~",
-                  f"    LPF ALTER_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter2 = {lugar} parameter1 = {nova} END // era {velha}", "  BUT_ONLY", "END", ""]
+            for n in gemeas.com_copias(a["item"]):
+                s += [f"ACTION_IF FILE_EXISTS_IN_GAME ~{n}.itm~ THEN BEGIN // {a['texto']}", f"  COPY_EXISTING ~{n}.itm~ ~override~",
+                      f"    LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter1 = {velha} match_parameter2 = {lugar} parameter1 = {nova} END // era {velha}", "  BUT_ONLY", "END", ""]
     for n, cores in sorted(dict(novas).items()):  # tira antes de pôr: aplicar duas vezes não dobra o efeito
         s += [f"ACTION_IF FILE_EXISTS_IN_GAME ~{n}.itm~ THEN BEGIN // não tinha tinta: saía da cor de quem veste", f"  COPY_EXISTING ~{n}.itm~ ~override~",
               "    LPF DELETE_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 END"]

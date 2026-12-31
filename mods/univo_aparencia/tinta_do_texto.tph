@@ -2,25 +2,37 @@
 
 ACTION_IF FILE_EXISTS_IN_GAME ~HAMM10.itm~ THEN BEGIN // aço negro
   COPY_EXISTING ~HAMM10.itm~ ~override~
-    LPF ALTER_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter2 = 21 parameter1 = 21 END // era 97
+    LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter1 = 97 match_parameter2 = 21 parameter1 = 21 END // era 97
   BUT_ONLY
 END
 
 ACTION_IF FILE_EXISTS_IN_GAME ~SHLD31A.itm~ THEN BEGIN // aço negro
   COPY_EXISTING ~SHLD31A.itm~ ~override~
-    LPF ALTER_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter2 = 37 parameter1 = 65 END // era 200
+    LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter1 = 200 match_parameter2 = 37 parameter1 = 65 END // era 200
   BUT_ONLY
 END
 
 ACTION_IF FILE_EXISTS_IN_GAME ~Z0SHLDMM.itm~ THEN BEGIN // escudo preto
   COPY_EXISTING ~Z0SHLDMM.itm~ ~override~
-    LPF ALTER_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter2 = 37 parameter1 = 254 END // era 28
+    LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter1 = 28 match_parameter2 = 37 parameter1 = 254 END // era 28
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~UVJ563.itm~ THEN BEGIN // escudo preto
+  COPY_EXISTING ~UVJ563.itm~ ~override~
+    LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter1 = 28 match_parameter2 = 37 parameter1 = 254 END // era 28
   BUT_ONLY
 END
 
 ACTION_IF FILE_EXISTS_IN_GAME ~Z0SWDBRC.itm~ THEN BEGIN // adamantina preta
   COPY_EXISTING ~Z0SWDBRC.itm~ ~override~
-    LPF ALTER_EFFECT INT_VAR check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter2 = 21 parameter1 = 29 END // era 27
+    LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter1 = 27 match_parameter2 = 21 parameter1 = 29 END // era 27
+  BUT_ONLY
+END
+
+ACTION_IF FILE_EXISTS_IN_GAME ~UVJ601.itm~ THEN BEGIN // adamantina preta
+  COPY_EXISTING ~UVJ601.itm~ ~override~
+    LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 1 check_headers = 0 match_opcode = 7 match_parameter1 = 27 match_parameter2 = 21 parameter1 = 29 END // era 27
   BUT_ONLY
 END
 

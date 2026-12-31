@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- Provador da tinta entra no git e conhece a troca que so vale na cor antiga
+- Univo_aparencia: a tinta sai igual antes ou depois do 1110, 1160 e 1970 (cópias UVJ, cor posta depois fica, três partes que se perdiam)
 - 2710 (P375): salvaguarda certa no Legado também na Caelar inimiga e no Sarevok do palácio
 - P369: olhos acesos dos seis (componente 2700), corpo próprio de cada um, biblioteca da cor e prova em partida
 - P384 provado em copia; prova do Trono aceita a forma do Matador so no herói; Trono e Fossos no veredito das biografias
