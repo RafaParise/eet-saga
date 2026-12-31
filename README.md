@@ -30,19 +30,19 @@ Um pedido que toca dois assuntos conta nos dois.
 |---|---|---|
 | Uma saga só | 19 de 33 | 57,5% |
 | A história avisa antes de fechar portas | 3 de 4 | 75,0% |
-| Companheiros | 18 de 24 | 75,0% |
-| Raças e sub-raças | 8 de 13 | 61,5% |
+| Companheiros | 18 de 31 | 58,0% |
+| Raças e sub-raças | 8 de 15 | 53,3% |
 | Classes, kits e progressão | 12 de 40 | 30,0% |
-| Magia | 10 de 23 | 43,4% |
-| Itens e lojas | 14 de 28 | 50,0% |
+| Magia | 10 de 27 | 37,0% |
+| Itens e lojas | 14 de 33 | 42,4% |
 | Defeitos do jogo original corrigidos | 5 de 8 | 62,5% |
 | Gatilhos e travas | 3 de 6 | 50,0% |
 | Defeitos de mods corrigidos | 2 de 8 | 25,0% |
-| Aparência e cores | 10 de 21 | 47,6% |
-| Movimento e combate | 3 de 22 | 13,6% |
+| Aparência e cores | 10 de 25 | 40,0% |
+| Movimento e combate | 3 de 23 | 13,0% |
 | Interface | 6 de 11 | 54,5% |
 | Som, vídeo, retratos e idioma | 8 de 11 | 72,7% |
-| Desafio | 1 de 5 | 20,0% |
+| Desafio | 1 de 7 | 14,2% |
 | Conteúdo cortado que voltou | 2 de 2 | 100,0% |
 | Revisões completas | 13 de 19 | 68,4% |
 | Bastidores | 11 de 12 | 91,6% |
@@ -143,6 +143,9 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **O familiar fica com o dono** | | Convidados e quem sai da equipe também lançam Encontrar Familiar, e mantêm o familiar e os benefícios dele | 1700 | P229 ✅ P236 ✅ |
 | **O convidado que morre** | | Pode ser levado e ressuscitado em qualquer jogo, por feitiço, pergaminho ou templo | em trabalho | P283 🔨 |
 | **Quem chega fala com o protagonista** | Quem vem conversar para no primeiro que encontra | Vai até o protagonista | 2060 | P302 🧪 |
+| **O título de cada um na ficha** |  | Os seis da equipe pronta e os companheiros com o título próprio | 2720 | P385 🔨 P388 🔨 |
+| **Um toque próprio** |  | Para dez companheiros: Aerie, Alora, Coran, Garrick, Glint, Khalid, Montaron, Shar-Teel, Skie e Xzar | 2730 | P385 🔨 P388 🔨 |
+| **A equipe pronta tem história** |  | Biografia entregue ao começar a partida; um poder, uma passiva e um feitiço só de cada um, tirados dela; itens próprios | 2690 2740 2660 | P384 🧪 P370 🧪 P378 🧪 P379 🔨 P382 🔨 |
 
 ## Raças e sub-raças
 
@@ -157,6 +160,9 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Raças pelos livros** | Traços do livro que o jogo não aplicava | A escola do gnomo mago, o dardo do halfling e a resistência dos elfos a sono e encanto | 1350 | P191 🔨 |
 | **Um membro de equipe que não existe no jogo** | | Uma fada, por exemplo, com os poderes dela prontos para atribuir | na fila | P318 🔨 |
 | **O mundo reage à raça** | Um drow ou um meio-orc é tratado como qualquer um | Comentários conforme a raça de quem fala, sem nunca tirar missão, registro ou informação | na fila | P301 🧪 P305 🧪 |
+| **Raças pelos livros** |  | Nenhuma pior em tudo que outra; o Humano com 110% da experiência; os companheiros com os traços da sub-raça deles | 2460 | P304 🔨 |
+| **Tamanho tem preço** |  | Ogro, meio-ogro, ogro mago, gnoll e bugbear com -1 no ataque e na armadura | 2540 | P341 🔨 |
+| **Preconceito de raça** |  | Quem estranha drow, duergar, meio-orc, goblin, ogro ou tiefling solta um comentário depois da conversa | 2470 | P301 🧪 P305 🧪 |
 
 ## Classes, kits e progressão
 
@@ -208,6 +214,10 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Nenhum poder sem feitiço completo** | Poderes de chefes e criaturas sem nome nem texto | Cada um com nome, ícone, regra e descrição, e utilizável por um personagem | 2230 | P315 🔨 P316 🔨 P317 🧪 |
 | **A escola e o elemento à vista** | | Ao conjurar, o elemento da magia aparece misturado ao brilho da escola, no estilo do Icewind Dale; projéteis, explosões e auras refeitos | 2320 2340 | P343 🔨 P344 🔨 |
 | **Criaturas evocadas** | | Limite conferido nos livros; estudo dos companheiros que evocam uma criatura só deles | revisão | P270 ✅ P258 ✅ |
+| **Um feitiço só de cada** | Cópias iguais convivem | As cópias saem, e quem as usava passa a usar o que ficou; efeito que nunca agia sai ou é consertado | 2750 2780 | P389 🔨 P392 🔨 P391 🔨 |
+| **Lançar mais rápido tem teto** |  | O que apressa o lançamento soma só até o limite do livro | 2400 | P340 🔨 |
+| **Três feitiços refeitos pelos livros** |  | Tremor de Terra, Matador Fantasmal e Neblina Mental, também com o brilho do elemento ao conjurar | 2745 2748 | P392 🔨 P343 🔨 |
+| **Poderes de criatura na mão do personagem** |  | Aparecem no botão, com ícone; duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz | 2450 2500 | P317 🧪 P315 🔨 |
 
 ## Itens e lojas
 
@@ -237,6 +247,11 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **Nenhuma arma obrigatória** | A espada longa e o arco levam os melhores itens | Itens mágicos equilibrados por tipo de arma; besta e funda à altura do arco | 2270 2280 2310 | P309 🔨 P321 🔨 P342 🔨 |
 | **Itens de uso e itens esquecidos** | | Poções, varinhas, pergaminhos e amuletos revistos, e todo item bem feito à venda | 2300 2020 | P338 🔨 P339 🔨 |
 | **Item forte demais** | Alguns decidem o jogo sozinhos | Reformulado para caber no equilíbrio, e o que era só de teste fora do jogo | 2350 | P340 🔨 |
+| **Nem inútil, nem obrigatório** |  | Itens que ninguém escolheria melhoram; os fortes demais voltam ao número da regra | 2420 2610 2670 | P321 🔨 P340 🔨 P341 🔨 |
+| **Tudo o que é bom está à venda** | Itens que nenhuma loja vendia | Vendidos no jogo em que a força deles cabe; Pergaminho de Liberdade nos templos e lojas que vendem o de Pedra para Carne | 2430 2510 | P339 🔨 P320 🔨 P341 🔨 |
+| **Má reputação dá desconto** | Só a boa dá | 5% por ponto abaixo de 8, até 35% | 2550 | P331 🔨 |
+| **Um item só de cada** | Cópias iguais convivem | As cópias saem, e efeito que não fazia nada é tirado ou consertado | 2770 | P394 🔨 |
+| **Armas Algoz e mata-gigantes** |  | O bônus vale para o dono, e só contra o inimigo que a descrição diz | 2630 | P19 🔨 |
 
 ## Defeitos do jogo original corrigidos
 
@@ -295,6 +310,9 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Todo corpo mostra todo item** | Corpos sem desenho para certos itens | Variantes por raça | 1050 1080 | P126 ✅ |
 | **O melhor de cada versão** | | Bonecos de papel e ícones da primeira versão, gráficos atuais | Nostalgia Pack e outros | P20 ✅ P104 🔨 |
 | **Munição à vista** | | Bala na funda, flecha no arco e virote na besta na cor do que vai ser atirado, com a corda em movimento | na fila | P295 🧪 P296 🧪 P297 🧪 |
+| **Mesma criatura, mesmo desenho** | Cada jogo tem o seu | O do Baldur's Gate em todos, no passo de sempre | 2650 2680 2760 | P377 🔨 P393 🔨 |
+| **Golens com cor e passo próprios** |  | No passo do livro em todos os jogos; carne, pedra, areia, cérebro e neve com cor de corpo própria | 2640 | P376 🔨 |
+| **Olhos acesos** |  | Nos seis da equipe pronta, no corpo em jogo e no boneco da mochila | 2700 | P369 🧪 |
 
 ## Movimento e combate
 
@@ -312,6 +330,9 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **Cada ação com o seu gesto** | Várias ações sem movimento nenhum | Soprar, procurar e desarmar armadilhas, abrir fechaduras e furtar | na fila | P352 🔨 P353 🔨 P354 🔨 P355 🔨 |
 | **Mãos livres ao conjurar** | A arma continua na mão | Vai para as costas ou a cintura e volta depois; em paz, fica guardada no corpo | 2380 | P356 🔨 P125 🔨 |
 | **O objeto usado aparece** | Varinha, poção e pergaminho não são mostrados | Na mão de quem usa; o pergaminho flutua embaixo do brilho | 2380 | P185 🔨 P186 🔨 P357 🔨 |
+| **Força nas armas pesadas** |  | Golpe com arma de duas mãos soma uma vez e meia a Força; machado, martelo, lança e azagaia arremessados somam a Força mais uma vez, com limite | 2580 2600 | P313 🔨 P342 🔨 |
+| **Arremesso variado** |  | A arma não some da mão e é jogada de cima, de revés ou de ponta | 2375 | P298 🔨 P347 🔨 |
+| **Projétil com o tipo de dano certo** |  | Flecha e virote contam como perfuração, bala de funda como esmagamento | 2390 | P310 🔨 |
 
 ## Interface
 
@@ -342,6 +363,9 @@ O que faz uma saga longa parar no meio. Cada caso é lido no roteiro do jogo e d
 | **A pior dificuldade, sem travar** | | Legado de Bhaal com a inteligência artificial do Sword Coast Stratagems | SCS | P23 ✅ |
 | **Inimigos variados** | Os mesmos grupos nos mesmos lugares | Sorteados em toda a saga e em número à altura da equipe | na fila | P239 🔨 P240 🧪 |
 | **Luth Hornraven** | | Entre os chefes mais difíceis da saga, só com o que o livro dá ao transmutador, e com consequência pesada para quem o matar | em trabalho | P288 🔨 P292 🔨 |
+| **Encontros do lugar** |  | No descanso e nas masmorras, sorteados entre os moradores dali, com magos e clérigos, em número à altura da equipe; nenhum bando aparece sempre no mesmo ponto | 2570 2620 | P239 🔨 |
+| **Inimigo que sabe o próprio estado** |  | Os estados que ele consulta voltam a existir: poção de cura, desvio de feitiço, canções, magia morta e a memória de quem é imune | 2790 | P391 🔨 |
+| **Legado de Bhaal certo para todos** |  | A salvaguarda certa também na Caelar inimiga e no Sarevok do palácio ducal | 2710 | P375 📋 |
 
 ## Conteúdo cortado que voltou
 
@@ -458,6 +482,15 @@ O que cada um faz, pelo número com que se instala. Cada componente traz no pró
 | 2170 | No Icewind Dale a morte do protagonista encerra a partida, como no resto da saga, e a gravação automática por intervalo funciona |
 | 2250 | Feitiço sem nome barrado numa aura ou armadilha não derruba mais o jogo |
 | 2360 | O Escudo de Fogo do Balor marca quem o tem |
+| 4 | Retratos das raças novas |
+| 2410 | Armadilhas de raio voltam a ferir, e o herói deixa de ser o Matador quando volta à forma humana |
+| 2440 | Itens dos drow também viram pó com o sétimo e o oitavo da equipe |
+| 2480 | O último gesto de conjurar do monge e dos elmos antigos aponta para o lado certo |
+| 2490 | Itens de usar: o preço da Essência Espiritual vale a cura que ela dá |
+| 2520 | Quem sorteia o que vai dizer conta primeiro o que vai para o diário |
+| 2530 | Cada pessoa diz cada fala sorteada uma vez, e termina numa frase final; loja e missão continuam abertas |
+| 2560 | Kensai sem armadura nem escudo, e as proibições de classe que nove itens do Baldur's Gate 1 perderam na fusão |
+| 2590 | Histórias dos itens do Icewind Dale 2 em português revisado |
 
 ## Chegaram agora
 
@@ -474,80 +507,19 @@ Ainda sem lugar nas seções acima.
 - P366 ✅ Biografias: quem captura cada um dos seis é o Baeloth em pessoa; o djinni só onde o lugar é muito difícil de acessar, como a Fortaleza da Vela; as seis revistas e coerentes com a história e o contexto
 - P367 ✅ Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele
 - P368 ✅ Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto
-- P369 🧪 Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário
-- P370 🧪 Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha)
 - P371 ✅ Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora
 - P372 🧪 Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um
 - P373 📋 Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate
 - P374 🔨 Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão
-- P375 📋 As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela
-- P376 🔨 Golens no passo do livro, em todos os jogos (fala de 30/12/2026, 22h37, dita na sessão do univo-core: 'golens no passo do livro por favor, em todos os jogos deve ter a mesma aparência pode ser a aparência do baldurs gate como base quando for reformular todos os modelos e animações')
-- P377 🔨 A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo)
-- P378 🧪 Feitiço único de cada um dos seis, só dele, que reflita a biografia (além da habilidade especial e da passiva do P370)
-- P379 🔨 Os itens citados nas biografias dos seis existem no jogo como itens únicos, mágicos ou não conforme o texto (exemplos dele: a carta da mãe do Rafael, que ficou com a Elowen; o martelo da Bodil), com bônus pequeno, como os itens que vêm com os companheiros
 - P380 🔨 Capacete personalizado para cada um dos seis
 - P381 🔨 Chão do Black Pits 1 só para a equipe dele: armas de qualidade das perícias de cada um com um pacote de munição cheio, escudos de qualidade, botas e braceletes comuns, o capacete de cada um e os poucos itens da biografia; SEM armaduras (muda o P7, que punha um de cada capacete)
-- P382 🔨 Itens próprios e personalizados para cada um dos seis: comuns, com efeitos simples, os melhores entre os itens comuns do jogo, que contem a história e combinem com as roupas deles
 - P383 📋 Biografias, só isto sobre a versão editada por ele: Valkyrja com clava (o cajado era erro); Rafael e Elowen fumam cannabis ou a similar dos Reinos; Valkyrja usa cogumelos alucinógenos; as modificações dele ficam
-- P384 🧪 Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale
-- P385 🔨 Classe variante própria para cada um dos seis, só da equipe dele, como o Deathbringer do Sarevok: título tirado do deus, da fé, da classe, da biografia e do contexto dos Reinos (ex.: o Rafael deixa de ser só Espadachim)
 - P386 🔨 Sarevok chefe e Sarevok jogável são a mesma pessoa na ficha: a mesma classe (Deathbringer) nos dois, mudando só atributos, nível e aparência
 - P387 🔨 Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico
-- P388 🔨 Mod público que torna o Sarevok Deathbringer (e os parecidos, de classe dos companheiros): achar, revisar contra as regras e os livros e aproveitar o que servir
-- P389 🔨 Feitiços e poderes repetidos: um só de cada, sem cópia igual ou quase igual (originais, de monstro e trazidos por mods); a versão própria de um monstro só fica se for diferente de verdade, e diz de quem é e no que muda
 - P390 🔨 Pacotes de resistência, imunidade e traço (exemplos dele: as várias resistências ao frio e o de 50% de resistência à magia do mod de sub-raças) reestruturados e separados por tipo, como já se fez com os feitiços naturais, arcanos e divinos
-- P391 🔨 Efeitos e flags que dizem uma coisa e fazem outra, ou que não funcionam: corrigir em todo o banco de dados, inclusive o que nem os jogos originais corrigiram
-- P392 🔨 Feitiços com nome e sem função (exemplo dele: o terremoto do nível 1) reaproveitados e reescritos com qualidade; o que não servir sai
-- P393 🔨 Modelos de bonecos repetidos, quebrados ou pela metade: ver quem usa, juntar os repetidos, terminar os incompletos e descartar o que não dá
-- P394 🔨 Item por item, código por código: itens repetidos, sem função ou mal escritos revistos e enxugados; o que fica é útil e bem escrito (amplia o P195 para os efeitos de dentro de cada item)
 - P395 🔨 Habilidades especiais de cada monstro explicadas, para quem quiser fazer dele um personagem jogável saber quais magias e poderes colocar
 - P396 🧪 Ver e controlar, num lugar só, os terminais de todas as frentes (PC, notebook e celular), e acompanhar o que cada uma faz
 - P397 🔨 Mais frentes em paralelo onde houver ganho real (até 5 ou 6 ao mesmo tempo), com o notebook e o celular trabalhando também
-- Componente aparencia:4: Retratos das racas novas
-- Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
-- Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
-- Componente 2400: O que apressa o lançamento de feitiços soma só até o limite do livro
-- Componente 2410: Armadilhas de raio voltam a ferir, e o herói deixa de ser o Matador quando volta à forma humana
-- Componente 2420: Itens que ninguém escolheria melhoram e itens fortes demais voltam ao que diz o livro
-- Componente 2430: Itens que nenhuma loja vendia passam a ser vendidos, cada um no jogo em que a força dele cabe
-- Componente 2440: Itens dos drow também viram pó com o sétimo e o oitavo da equipe
-- Componente 2450: Poderes de criaturas dados a um personagem aparecem no botão, com ícone
-- Componente 2460: Raças e sub-raças pelos livros: nenhuma pior em tudo que outra, o Humano com 110% da experiência e os companheiros com os traços da sub-raça deles
-- Componente 2470: Preconceito de raça: quem estranha drow, duergar, meio-orc, goblin, ogro ou tiefling solta um comentário depois da conversa
-- Componente 2480: O último gesto de conjurar do monge e dos elmos antigos aponta para o lado certo
-- Componente 2490: Itens de usar: o preço da Essência Espiritual vale a cura que ela dá
-- Componente 2500: Poderes de criaturas: duração em rodadas inteiras, e o que tem nome de magia faz o que ela faz
-- Componente 2510: Pergaminho de Liberdade que qualquer classe lê, nos templos e lojas que vendem o de Pedra para Carne
-- Componente 2520: Quem sorteia o que vai dizer conta primeiro o que vai para o diário
-- Componente 2530: Cada pessoa diz cada fala sorteada uma vez, e termina numa frase final; loja e missão continuam abertas
-- Componente 2540: Raças grandes pagam pelo tamanho: ogro, meio-ogro, ogro mago, gnoll e bugbear com -1 no ataque e na armadura
-- Componente 2550: Má reputação dá desconto nas lojas, como a boa: 5% por ponto abaixo de 8, até 35%
-- Componente 2560: Kensai sem armadura nem escudo, e as proibições de classe que nove itens do Baldur's Gate 1 perderam na fusão
-- Componente 2570: Encontros do descanso e das masmorras sorteados entre os moradores do lugar, com magos e clérigos, em número à altura da equipe
-- Componente 2580: Golpe com arma de duas mãos soma uma vez e meia a Força no dano
-- Componente 2590: Histórias dos itens do Icewind Dale 2 em português revisado
-- Componente 2600: Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite
-- Componente 2610: Faixas de Foco, Amuleto de Barreiras, Armadura de Placa Sarevok, Escudo Torre +3, Escudo Argent +2 e Grande Unidade de Metal com o número da regra, para nenhum dos seis ser obrigatório
-- Componente 2620: Nenhum bando aparece sempre no mesmo ponto: quem já vive ali ou ao lado divide o sorteio
-- Componente 2630: Armas Algoz e mata-gigantes: o bônus vale para o dono, e só contra o inimigo que a descrição diz; Faca da Chama com 5%
-- Componente 2640: Golens no passo do livro em todos os jogos, e carne, pedra, areia, cérebro e neve com cor de corpo própria
-- Componente 2650: A mesma criatura com o mesmo desenho em todos os jogos, o do Baldur's Gate, no passo de sempre
-- Componente 2660: Itens próprios da equipe pronta e o monte deles nos Fossos Negros
-- Componente 2670: Itens inventados por autor de mod com o número que tem fonte, e o texto igual ao que fazem
-- Componente 2680: A mesma criatura com o mesmo desenho também dentro do Baldur's Gate e nos casos que faltavam do Icewind Dale, no passo de sempre
-- Componente 2690: A biografia de cada personagem da equipe pronta, entregue ao começar a partida
-- Componente 2700: Olhos acesos dos seis personagens da equipe pronta, no corpo em jogo e no boneco da mochila
-- Componente 2710: Legado de Bhaal: a salvaguarda certa também na Caelar inimiga e no Sarevok do palácio ducal
-- Componente 2720: O título de cada personagem na ficha: os seis da equipe pronta e os companheiros
-- Componente 2730: Um toque próprio para dez companheiros: Aerie, Alora, Coran, Garrick, Glint, Khalid, Montaron, Shar-Teel, Skie e Xzar
-- Componente 2740: Os seis da equipe pronta: um poder, uma passiva e um feitiço só de cada um, tirados da biografia
-- Componente 2745: Tremor de Terra, Matador Fantasmal e Neblina Mental, refeitos pelos livros
-- Componente 2748: O brilho do elemento ao conjurar também no Tremor de Terra, no Matador Fantasmal e na Neblina Mental
-- Componente 2750: Um feitiço só de cada: as cópias iguais saem, e quem as usava passa a usar o que ficou
-- Componente 2760: Cada boneco com um número só e os svirfneblins escuros com o desenho que faltava
-- Componente 2770: Um item só de cada: as cópias iguais saem, e efeito que não fazia nada é tirado ou consertado
-- Componente 2780: Efeito que nunca agia sai dos feitiços e das criaturas, e o que tinha conserto é consertado
-- Componente 2790: Estados que os inimigos consultam voltam a existir: poção de cura, desvio de feitiço, canções, magia morta e a memória de quem é imune, inclusive à petrificação
 
 # Por dentro do projeto
 
