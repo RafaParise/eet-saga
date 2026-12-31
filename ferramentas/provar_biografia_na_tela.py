@@ -34,7 +34,7 @@ def passos(campanha, misto=False):
     um = lambda i: (f"clique:IMPORTPARTY/OnCreateDeleteButtonClick#{i} espera:2 clique:CHARGEN/IMPORT_BUTTON espera:1.5 clique:640,435 espera:2 {quem[i - 1]} {f.APARENCIA} "  # noqa: E731
                     f"clique:CHARGEN_NAME/DONE_BUTTON espera:1.5 clique:CHARGEN/chargenAcceptOrExport espera:2.5")
     vai = "" if campanha == "bg1" else f.campanha(campanha)
-    return (f"{f.MENU} {vai} clique:390,315 espera:4 clique:390,315 espera:5 clique:CHARGEN/CREATE_PARTY_BUTTON espera:2 {' '.join(map(um, range(1, 7)))} foto:equipe "
+    return (f"{f.MENU} {vai} clique:390,315 espera:4 clique:390,315 espera:5 clique:CHARGEN/CREATE_PARTY_BUTTON espera:6 {' '.join(map(um, range(1, 7)))} foto:equipe "
             f"clique:IMPORTPARTY/PLAY_IMPORT_BUTTON espera:3 foto:jogar clique:CHARGEN_DIFFICULTY/VENTURE_FORTH {'espera:5 tecla:Escape ' * CAMPANHAS[campanha]} espera:8 foto:jogo "
             f"{'tecla:1 espera:1 tecla:Return espera:1 ' * 20 + 'espera:6 foto:conversa ' if campanha == 'iwd1' else ''}tecla:q espera:3 grava:4 foto:salvo saves:save,1").split()  # o Hrothgar fala logo ao comecar (1 = a resposta, Enter = o botao Continuar); na arena ja ha luta, e a tecla de salvar nao vale: vai pelo console
 

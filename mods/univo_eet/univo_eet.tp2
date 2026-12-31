@@ -1739,6 +1739,8 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~uvs_leve.spl~ AND FILE_EXISTS_IN_GAME ~sr_svirf.spl~ @3
 
 INCLUDE ~univo_eet/lib/racas_sem_dominada.tph~
+INCLUDE ~univo_eet/lib/racas_numeros.tph~
+INCLUDE ~univo_eet/lib/racas_elfos.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // P301 e P305 (30/12): comentario de quem estranha a raca de quem falou, DEPOIS da conversa, num roteiro a parte; nenhuma conversa muda. Fontes: docs/PRECONCEITO.md. Gerado na montagem e conferido: preconceito.py JOGO. DEPOIS de quem poe gente ou roteiro nas fichas

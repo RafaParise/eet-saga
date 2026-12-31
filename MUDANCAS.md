@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P191: elfos do sol, da lua, do bosque, avariel e meio-drow com o número do livro
+- P191: a Sugestão das classes testa elfo e meio-elfo, e o número contra gigantes dos dois anões diz o que o motor faz
 - Teste do 2690: os nomes do menu saem das fichas, na grafia que estiver
 - 2690: a tela Criar Equipe também aprende os sobrenomes novos; sem isso as quatro saiam do topo da lista
 - Bloco 216: cada pedido aberto ligado as provas dele; clone e bateria das regras no fim da leva

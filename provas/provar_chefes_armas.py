@@ -110,12 +110,14 @@ UMA = "arma unica"
 FRACAS = ("lanca", "clava", "bastarda", "alabarda", UMA)
 ESTILO = {"duas": 111, "escudo": 112, "uma": 113}
 # chefe: (jogo do arsenal, momento da conta, experiencia de cada pessoa, quem luta, {globais}, [variaveis que dizem que venceu])
+# Experiencia, 31/12: era de memoria (161 mil no Sarevok), e a equipe do Rafael ja SAI das Black Pits com 214458 cada, no save dele. Agora e a conta do experiencia_por_jogo.py no Legado (a morte paga o dobro mais 1000), com metade
+# do que ha em cada jogo e o Vale entre o capitulo 7 do BG1 e Dragonspear. BG2 e Trono ja batiam com ela (2,98 e 5,0 milhoes). As lutas do Sarevok e dos dois Belhifet feitas ate aqui sao de uma equipe mais fraca: NAO comparar
 CHEFES = {
-    "sarevok": ("BG1", 1, 161000, ("sarevo", "galdor", "dw#diarm", "semaj", "tazok2"), {"DMWWSarevokFight": 4, "SarevokBehavior": 2, "DMWWMoveAngelo": 1}, ("SPRITE_IS_DEADSarevok",)),
-    "belhifet-dragonspear": ("Dragonspear", 10, 500000, ("bdbelhif",), {}, ("SPRITE_IS_DEADBDBELHIF",)),
+    "sarevok": ("BG1", 1, 387000, ("sarevo", "galdor", "dw#diarm", "semaj", "tazok2"), {"DMWWSarevokFight": 4, "SarevokBehavior": 2, "DMWWMoveAngelo": 1}, ("SPRITE_IS_DEADSarevok",)),
+    "belhifet-dragonspear": ("Dragonspear", 10, 1800000, ("bdbelhif",), {}, ("SPRITE_IS_DEADBDBELHIF",)),
     "irenicus": ("BG2", 20, 2950000, ("hellslay",), {}, ("DEFEATEDJON",)),
     "balthazar": ("Trono de Bhaal", 30, 5000000, ("balth",), {}, ("SPRITE_IS_DEADbalth",)),
-    "belhifet-vale": ("Icewind Dale 1", 10, 1000000, ("belhif",), {}, ("IWDEET_IWD1_COMPLETE",)),
+    "belhifet-vale": ("Icewind Dale 1", 10, 1500000, ("belhif",), {}, ("IWDEET_IWD1_COMPLETE",)),
     "gemeos": ("Icewind Dale 2", 20, 2950000, ("63isarn2", "63madan2"), {"SH_Teleported_To_6303": 2}, ("UVFIM",)),
 }
 # o Angelo (galdor) se apaga ao nascer enquanto DMWWMoveAngelo nao for 1, e sem a morte dele o Sarevok nao perde o anel de vida minima

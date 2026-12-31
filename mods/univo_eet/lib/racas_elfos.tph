@@ -1,0 +1,79 @@
+// racas_elfos.tph - P191 (31/12/2026): elfos e meio-drow com o numero do livro. Roda no 2460, depois do racas_sem_dominada.tph, que define uv_racas_troca. Rodar de novo nao soma.
+// Conta: o ajuste da 3a edicao pela metade (+2 vira +1, decisao de 24/12), e o que vale e RACA + SUB-RACA: o elfo do jogo ja da +1 Destreza e -1 Constituicao. Sol, lua e avariel cobravam a Constituicao de novo.
+// sol: Forgotten Realms Campaign Setting, p. 15, Sun Elf: +2 Int, -2 Con, sem a Destreza do elfo comum. Total: Int +1, Con -1.
+// lua: mesmo livro, Moon Elf: igual ao elfo comum. Os tres bonus que o mod Subrace dava nao tem livro. Luzes Dancantes 1/dia: um truque do mago, Baldur's Gate 3, High Elf (bg3.wiki/wiki/Elf), como no meio-elfo da lua.
+// bosque: mesmo livro, Wood Elf: +2 For, +2 Des, -2 Con, -2 Int, -2 Car. Faltava o Carisma. Furtividade: Baldur's Gate 3, Wood Elf, Stealth Proficiency.
+// avariel: Races of Faerun, p. 31: +4 Des, -2 Con, +2 Int, +2 Sab, tres niveis de atraso (5% de experiencia por nivel, como no gnomo das profundezas: 85%).
+// meio-drow: os tres poderes sao os de Baldur's Gate 3 (Drow Half-Elf). O +1 contra magias nao tem livro (Races of Faerun so da a visao e o sangue drow). Os 95% ficam: sao o preco dos tres poderes, para nao dominar o meio-elfo da lua.
+ACTION_DEFINE_ASSOCIATIVE_ARRAY uv_elfo BEGIN // magia, efeito, valor => efeito novo (0 = tira), valor novo
+  ~uvs_sol~, 10, ~-1~ => ~15 -1~
+  ~uvs_avar~, 10, ~-1~ => ~19 1~
+  ~uvs_avar~, 104, ~95~ => ~104 85~
+  ~sr_emoon~, 6, ~1~ => ~0 0~
+  ~sr_emoon~, 275, ~10~ => ~0 0~
+  ~sr_emoon~, 59, ~10~ => ~0 0~
+  ~sr_emoon~, 10, ~-1~ => ~171 0~
+  ~uvs_mdro~, 37, ~1~ => ~0 0~
+END
+ACTION_PHP_EACH uv_elfo AS uv_e => uv_para BEGIN
+  COPY_EXISTING ~%uv_e_0%.spl~ ~override~
+    INNER_PATCH_SAVE uv_op ~%uv_para%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+    INNER_PATCH_SAVE uv_v ~%uv_para%~ BEGIN REPLACE_TEXTUALLY ~^[0-9]+ ~ ~~ END
+    READ_LONG 0x64 ab
+    READ_LONG 0x6a fx
+    READ_SHORT (ab + 0x1e) quantos
+    FOR (i = quantos - 1; i >= 0; --i) BEGIN
+      SET o = fx + i * 0x30
+      READ_SHORT o x
+      READ_SLONG (o + 4) v
+      PATCH_IF x = uv_e_1 AND v = uv_e_2 BEGIN
+        PATCH_IF uv_op = 0 BEGIN
+          DELETE_BYTES o 0x30
+          SET quantos -= 1
+          WRITE_SHORT (ab + 0x1e) quantos
+        END ELSE BEGIN
+          WRITE_SHORT o uv_op
+          WRITE_LONG (o + 4) uv_v
+          PATCH_IF uv_op = 171 BEGIN WRITE_BYTE (o + 0xc) 9 WRITE_ASCIIE (o + 0x14) ~UVDLUZ~ #8 END
+        END
+      END
+    END
+  BUT_ONLY
+END
+COPY_EXISTING ~uvs_bosq.spl~ ~override~
+  READ_LONG 0x64 ab
+  READ_LONG 0x6a fx
+  READ_SHORT (ab + 0x1e) quantos
+  SET ja = 0
+  FOR (i = 0; i < quantos; ++i) BEGIN READ_SHORT (fx + i * 0x30) x PATCH_IF x = 6 BEGIN SET ja = 1 END END
+  PATCH_IF ja = 0 BEGIN LPF ADD_SPELL_EFFECT INT_VAR opcode = 6 target = 2 power = 1 parameter1 = ~-1~ timing = 1 insert_point = 0 END END
+BUT_ONLY
+
+LAF uv_racas_troca INT_VAR numero = 11 STR_VAR de = ~ +1 Carisma
+ +10 em Esconder-se nas Sombras
+ +10 em Mover-se em Silêncio
+
+Desvantagens:
+ -1 Constituição~ para = ~ Luzes Dançantes 1/dia
+
+Desvantagens:
+ nenhuma~ END
+LAF uv_racas_troca INT_VAR numero = 12 STR_VAR de = ~Desvantagens:
+ -1 Constituição~ para = ~Desvantagens:
+ -1 Destreza~ END
+LAF uv_racas_troca INT_VAR numero = 13 STR_VAR de = ~Desvantagens:
+ -1 Inteligência~ para = ~Desvantagens:
+ -1 Carisma
+ -1 Inteligência~ END
+LAF uv_racas_troca INT_VAR numero = 14 STR_VAR de = ~ +1 Sabedoria
+
+Desvantagens:
+ -1 Constituição~ para = ~ +1 Sabedoria
+ +1 Inteligência
+
+Desvantagens:~ END
+LAF uv_racas_troca INT_VAR numero = 14 STR_VAR de = ~95% da experiência~ para = ~85% da experiência~ END
+LAF uv_racas_troca INT_VAR numero = 20 STR_VAR de = ~Vantagens:
+ +1 nas Jogadas de Salvamento contra magias
+ Fogo das Fadas~ para = ~Vantagens:
+ Fogo das Fadas~ END

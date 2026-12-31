@@ -491,7 +491,8 @@ def furia_de_batalha(kit):
 
 
 def sugestao(kit, niveis=(1, 1, 1)):
-    dado(kit, "Sugestão", niveis, lambda n: [ef(5, 0, 1003, 5 * RODADA, salva=(FEITICO, 0), mr=1), ef(142, 0, 43, 5 * RODADA, salva=(FEITICO, 0), mr=1)], INIMIGO, 40, 1, True, "SPWI506", 3)
+    # 90% do elfo e 30% do meio-elfo resistem a sono e encanto (linhas 15 e 19 da splprot), como na SPWI506; o racas_numeros.tph poe o mesmo em copia de antes
+    dado(kit, "Sugestão", niveis, lambda n: [ef(324, 0, 15, 0, "*", prob=89), ef(324, 0, 19, 0, "*", prob=29), ef(5, 0, 1003, 5 * RODADA, salva=(FEITICO, 0), mr=1), ef(142, 0, 43, 5 * RODADA, salva=(FEITICO, 0), mr=1)], INIMIGO, 40, 1, True, "SPWI506", 3)
 
 
 for k, nivel in (("TALOS", 5), ("OHTYR", 3), ("OHTEMPUS", 5), ("OHSELUNE", 5), ("OHBANE", 1)):
