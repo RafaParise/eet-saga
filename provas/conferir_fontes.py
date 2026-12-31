@@ -12,6 +12,7 @@ import hashlib
 import html
 import json
 import re
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -25,7 +26,8 @@ OUTROS = {"1": ("once", "a ", "an "), "2": ("twice", "double", "half", "both", "
 
 SRD35, SRD5 = "https://olimot.github.io/srd-v3.5/", "https://raw.githubusercontent.com/BTMorton/dnd-5e-srd/HEAD/5esrd.md"
 MONSTROS = {"a": ("intro-a",), "bc": ("b-c",), "d": ("d-de", "di-do", "dr-dw"), "ef": ("e-f",), "g": ("g",), "hij": ("h-i",), "kl": ("k-l",), "mn": ("m-n",), "opqr": ("o-r",), "s": ("s",), "tuvwxyz": ("t-z",)}
-COPIAS = {"races": "basic-rules-and-legal/races.html", "specialAbilities": "basic-rules-and-legal/special-abilities-and-conditions.html"}
+COPIAS = {"races": "basic-rules-and-legal/races.html", "specialAbilities": "basic-rules-and-legal/special-abilities-and-conditions.html",
+          "magicItems/magicItemBasics": "magic-items/magic-items-i-basics-and-creation.html"}
 
 
 LINK = re.compile(r"\[[^\]]*\]\((https?://[^\s|]+)\)|(https?://[^\s|>\]]+)")
@@ -41,6 +43,10 @@ def copias(link):
     cam = m[2].split("#")[0].removesuffix(".htm")
     if cam.startswith("monsters/"):
         return [f"{SRD35}monsters/monsters-{x}.html" for k, v in MONSTROS.items() if cam[9:10].lower() in k for x in v]
+    if cam.startswith("classes/"):
+        return [f"{SRD35}basic-rules-and-legal/character-classes-{x}.html" for x in ("i", "ii")]
+    if cam.startswith("magicOverview/"):
+        return [SRD35 + "spells/magic-overview.html"]
     return [SRD35 + COPIAS[cam]] if cam in COPIAS else []
 
 
@@ -119,7 +125,7 @@ def tem(num, pagina):
 def pagina(link):
     GUARDA.mkdir(parents=True, exist_ok=True)
     limpo = link.split("#")[0]
-    arq = GUARDA / (hashlib.sha256(limpo.encode()).hexdigest()[:20] + ".txt")
+    arq = GUARDA / (hashlib.sha256(limpo.encode()).hexdigest()[:20] + (".pdf.txt" if limpo.endswith(".pdf") else ".txt"))
     if arq.is_file():
         return arq.read_text(encoding="utf-8")
     u = urllib.parse.urlsplit(limpo)
@@ -130,7 +136,10 @@ def pagina(link):
     try:
         pede = urllib.request.Request(urllib.parse.quote(limpo, safe=":/?&=%+(),'!;#"), headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(pede, timeout=25) as r:
-            b = r.read(8_000_000).decode("utf-8", "replace")
+            b = r.read(60_000_000 if limpo.endswith(".pdf") else 8_000_000)   # PDF cortado nao abre
+        if b.startswith(b"%PDF-"):   # notas de versao da Beamdog; as linhas quebradas nao atrapalham, a citacao so compara letras e algarismos
+            b = subprocess.run(["pdftotext", "-", "-"], input=b, capture_output=True, check=True, timeout=60).stdout
+        b = b.decode("utf-8", "replace")
         t = json.loads(b)["parse"]["text"]["*"] if fandom else b
     except Exception as e:  # noqa: BLE001
         return f"\0{type(e).__name__} {e}"

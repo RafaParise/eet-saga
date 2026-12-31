@@ -1,3 +1,5 @@
+import io
+
 import conferir_fontes as f
 
 MD = """## A
@@ -62,8 +64,20 @@ def test_copia_aberta_do_srd():
     assert f.copias("https://5e.d20srd.org/srd/races.htm") == [f.SRD5]
     assert f.copias("https://www.d20srd.org/srd/monsters/gnome.htm") == [f.SRD35 + "monsters/monsters-g.html"]
     assert len(f.copias("https://d20srd.org/srd/monsters/dwarf.htm#x")) == 3 and f.copias("https://a.b/srd/races.htm") == [] == f.copias("https://www.d20srd.org/srd/spells/mindFog.htm")
+    assert f.copias("https://www.d20srd.org/srd/magicOverview/spellDescriptions.htm") == [f.SRD35 + "spells/magic-overview.html"]
+    assert [c[-9:] for c in f.copias("https://www.d20srd.org/srd/classes/druid.htm")] == ["es-i.html", "s-ii.html"]
+    assert f.copias("https://www.d20srd.org/srd/magicItems/magicItemBasics.htm")[0].startswith(f.SRD35 + "magic-items/")
 
 
 def test_linha_que_nao_se_le_e_dita():
     """31/12: "1 de 1 linhas" num arquivo de 80, porque os links vinham abreviados"""
     assert f.puladas(MD) == [] and f.puladas(MD + "| 3 | Z | 5 de dano | 2e | `tra-bg1#L5` |\n") == [6]
+
+
+def test_pagina_em_pdf_vira_texto(monkeypatch, tmp_path):
+    """31/12: as notas de versao da Beamdog sao PDF e toda citacao delas caia como falsa"""
+    monkeypatch.setattr(f, "GUARDA", tmp_path)
+    monkeypatch.setattr(f.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(b"%PDF-1.4 x"))
+    visto = []
+    monkeypatch.setattr(f.subprocess, "run", lambda c, **k: visto.append((c[0], k["input"])) or type("R", (), {"stdout": b"no longer\nfreeze"}))
+    assert f.pagina("https://a.b/r.pdf") == "no longer\nfreeze" == f.pagina("https://a.b/r.pdf") and visto == [("pdftotext", b"%PDF-1.4 x")]
