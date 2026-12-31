@@ -11,7 +11,7 @@ Nivel pela experiencia de cada jogo (XP), vida media do dado, Forca 18/75, Destr
 Armadura completa comum, anel de protecao, escudo para quem usa uma mao (menos no caso arma unica, que e o estilo sem escudo) e pocoes de cura bebidas abaixo de metade da vida.
 Na copia do chefe muda so: nasce hostil; o Balthazar sem o roteiro da conversa; Isair e Madae com nome interno proprio e os roteiros que a area lhes da. A cena depois da morte do Belhifet do Vale so devolve o comando.
 NAO e a luta na area dele: sem armadilha, reforco da area nem conversa. O Matador nao morre: vence quem o leva ao fim (DEFEATEDJON). Isair e Madae tambem nao (anel de vida minima): no jogo a cena do fim (63cFB05) vem quando UM deles cai abaixo de 25% da vida.
-Uso: python3 provar_chefes_armas.py COPIA DESTINO [--chefes sarevok,balthazar] [--armas lanca,forte] [--vezes 1] [--listar] [--so-comparar]      ate ~6 min por luta, duas por vez
+Uso: python3 provar_chefes_armas.py COPIA DESTINO [--chefes sarevok,balthazar] [--armas lanca,forte] [--vezes 1] [--normal] [--listar] [--so-comparar]      ate ~6 min por luta, duas por vez
 Saida 0 = toda arma fraca venceu todo chefe ao menos uma vez; 1 = a forte venceu e alguma fraca nao; 2 = falta prova
 """
 import argparse
@@ -27,6 +27,10 @@ import provar_poderes_lancados as t
 
 ELMO, CORPO, ESCUDO, LUVAS, NO_ANEL, CINTO, ARMA1, RAPIDO = 0, 1, 2, 3, 4, 7, 9, 18
 TETO, MEIO, ATRAS = 300, (1155, 700), (1155, 860)
+DIFICULDADE = ("Game Options/Difficulty Level=5",)  # Insano. Sem a secao ela caia em Program Options, que o jogo nao le: as quatro primeiras lutas (30/12, 18h51) foram no nivel 2 e nao contam
+LEGADO = (*DIFICULDADE, "Game Options/BD_NIGHTMARE_MODE=1")
+TETO_LEGADO = 600  # segundos: la o inimigo tem o triplo da vida e mais
+DIZ_DIFICULDADE = "uvLog('dificuldade ' .. tostring(Infinity_GetINIValue('Game Options','Difficulty Level',0)) .. ' legado ' .. tostring(Infinity_GetINIValue('Game Options','BD_NIGHTMARE_MODE',0))) "
 LADO = 220  # os inimigos nascem a leste: ao norte (y 480) e muralha, e o Sarevok e o Isair ficaram presos num beco (30/12)
 PAREDE = {0, 8, 10, 12, 13}  # cores do mapa de passagem por onde ninguem anda
 GENTE = (2, 12, 6, 2, 2)  # classe de quem bate; o protagonista e o clerigo
@@ -402,6 +406,19 @@ def fases(E, copias, globais, vence, preparo=(), goles=2, com_mago=False):
             (3000, E("SaveGame(1)")), (1500, "uvLog('salvo1.')"), (400, "uvLog('fim')")]
 
 
+def marca_legado(gam, liga):
+    """a mesma marca nas globais da partida: o jogo grava la a dificuldade em que ela comecou"""
+    b = bytearray(gam)
+    for m in re.finditer(rb"BD_NIGHTMARE_MODE\0", bytes(b)):
+        struct.pack_into("<i", b, m.start() + 0x28, int(liga))
+    return bytes(b)
+
+
+def na_dificuldade(log, legado):
+    """o proprio jogo disse que estava na dificuldade pedida"""
+    return bool(re.search(r"UVREF dificuldade 5 legado 1\b" if legado else r"UVREF dificuldade 5(?! legado 1)\b", log))
+
+
 def ler(log):
     """'venceu', 'perdeu' ou None (sem prova). Protagonista morto e fim de jogo, ainda que o chefe caia depois (30/12, Balthazar: ele aos 54 s, o chefe aos 58)"""
     if re.search(r"UVREF (DERROTA|TEMPO)", log):
@@ -437,6 +454,7 @@ def main(argv=None):
     ap.add_argument("--vezes", type=int, default=1)
     ap.add_argument("--juntos", type=int, default=2, help="lutas ao mesmo tempo")
     ap.add_argument("--listar", action="store_true")
+    ap.add_argument("--normal", action="store_true", help="dificuldade do perfil da prova (2), como ate 30/12; sem isto, Legado de Bhaal, a unica em que o Rafael joga")
     ap.add_argument("--so-comparar", action="store_true")
     a = ap.parse_args(argv)
     a.copia, a.destino = a.copia.resolve(), a.destino.resolve()
@@ -445,6 +463,9 @@ def main(argv=None):
         ap.error(f"nao conheco {ruins}")
     if not a.copia.name.startswith("_prova"):
         sys.exit("so em copia _prova-*")
+    if not a.normal:
+        global TETO
+        TETO = TETO_LEGADO
     casos = [(c, w, k) for c in chefes for w in quais for k in range(a.vezes)]
     pasta = lambda c, w, k: f"{c}-{w.replace(' ', '-')}-{k}"  # noqa: E731
     if not a.so_comparar:
@@ -507,22 +528,24 @@ def main(argv=None):
             cenas[nome], bases[nome] = fases(d.E, [f"uvch{i}{j}" for j in range(len(quem))], globais, vence, preparo, 3 if c in FORCA else 2, c in COM_MAGO), a.destino / f"base-{nome}"
             if a.listar:
                 continue
+            cenas[nome] = [(cenas[nome][0][0], DIZ_DIFICULDADE + cenas[nome][0][1]), *cenas[nome][1:]]
             t.por_base(d, bases[nome])
             gam = d.v.gam_de(bases[nome])
-            g = bytearray(d.v.montar(gam.read_bytes(), [(reg, f) for f in fichas[1:]]))
+            g = bytearray(d.v.montar(marca_legado(gam.read_bytes(), not a.normal), [(reg, f) for f in fichas[1:]]))
             struct.pack_into("<II", g, struct.unpack_from("<I", g, 0x20)[0] + 4, len(g), len(fichas[0]))
             gam.write_bytes(bytes(g) + fichas[0])
         if a.listar:
             return 0
         a.destino.mkdir(parents=True, exist_ok=True)
         passos = "log:UVREF.salvo0[.] saves:s0,0 log:UVREF.luta espera:6 foto:luta " + "log:UVREF.(VENCEU|TEMPO|DERROTA) " * (TETO // 45 + 3) + "foto:fim log:UVREF.fim saves:s1,0"
-        for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=a.juntos, extra=LUA, ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=TETO + 240,
+        for nome, ditas in d.p.rodar(a.copia, a.destino, cenas, dict.fromkeys(cenas, passos), base=bases, juntos=a.juntos, extra=LUA, ini=() if a.normal else LEGADO, ganchos={"name 'WORLD_DEATH'": "uvCapitulo()", "name 'WORLD_DIALOG_CONFIRM'": "uvFala()"}, prazo=TETO + 240,
                                      postos={a.copia / "override" / n: b for n, b in postos.items()}).items():
             print(*(f"   {nome}: {y}" for y in ditas if y.startswith(("ERRO", "nao", "VENCEU", "TEMPO", "DERROTA"))), sep="\n", flush=True)
     tudo = {}
     for c, w, k in casos:
         f = a.destino / pasta(c, w, k) / "jogo.log"
-        tudo.setdefault((c, w), []).append(ler(f.read_text(encoding="utf-8", errors="replace")) if f.is_file() else None)
+        x = f.read_text(encoding="utf-8", errors="replace") if f.is_file() else ""
+        tudo.setdefault((c, w), []).append(ler(x) if a.normal or na_dificuldade(x, True) else None)
     s, linhas = julgar(tudo)
     print(*linhas, sep="\n")
     return s

@@ -197,3 +197,15 @@ def test_uma_pessoa_so_nao_enfrenta_o_bando_inteiro():
     x = s.mudar()["ar1 p1"]
     assert s.ficha("uvy000")["poder"] == 12  # 4 por nível: com poder 0 o motor soltaria os seis até contra um
     assert v.conta(534, 6, v.MISTURA, [60], [(12, 100)], 3, 100)[0] == 1 and x["novo_maximo"] == 6
+
+
+def test_o_2620_nao_muda_o_julgamento_do_2570(tmp_path):
+    assert v.antes_do_2620(tmp_path) == {}  # sem o 2620 no jogo, vale o jogo como esta
+    guarda = tmp_path / "univo_eet/backup/2620"
+    guarda.mkdir(parents=True)
+    (guarda / "AR1200.ARE").write_bytes(b"velha")
+    (guarda / "ARGS.2620").write_bytes(b"x")
+    assert v.antes_do_2620(tmp_path) == {"ar1200": b"velha"}
+    s = saga(a1=are(["orc"], ["orc"]))
+    t = v.Saga(s.l, {"a1": are(["gnoll"], ["orc"]), "fora": b""})
+    assert "gnoll" in t.mora["a1"] and "gnoll" not in s.mora["a1"] and "fora" not in t.are  # a vizinhanca sai da area velha

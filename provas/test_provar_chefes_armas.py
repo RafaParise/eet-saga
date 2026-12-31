@@ -258,3 +258,19 @@ def test_so_o_sarevok_tem_mago_e_ele_fica_atras():
     assert set(p.COM_MAGO) == {"sarevok"}
     salta = lambda m: next(t for _, t in p.fases(lambda x: x, ["a"], {}, ("V",), com_mago=m) if "Player6,JumpToPoint" in t)  # noqa: E731
     assert f"Player6,JumpToPoint([{p.ATRAS[0] + 60}.{p.ATRAS[1]}])" in salta(True) and f"{p.ATRAS[1]}])\") uv" not in salta(False)
+
+
+def test_no_legado_a_luta_sem_a_marca_do_jogo_nao_conta(tmp_path, capsys):
+    for k, diz in enumerate(("dificuldade 5 legado 1", "dificuldade 2 legado 0")):
+        d = tmp_path / f"sarevok-lanca-{k}"
+        d.mkdir()
+        (d / "jogo.log").write_text(f"UVREF {diz}\nUVREF VENCEU em 30 s\n")
+    teto = p.TETO
+    try:
+        p.main([str(tmp_path / "_prova-x"), str(tmp_path), "--chefes", "sarevok", "--armas", "lanca", "--vezes", "2", "--so-comparar"])
+        assert "1 de 2" in capsys.readouterr().out and p.TETO == p.TETO_LEGADO
+        p.TETO = teto
+        p.main([str(tmp_path / "_prova-x"), str(tmp_path), "--chefes", "sarevok", "--armas", "lanca", "--vezes", "2", "--so-comparar", "--normal"])
+        assert "2 de 2" in capsys.readouterr().out and p.TETO == teto
+    finally:
+        p.TETO = teto

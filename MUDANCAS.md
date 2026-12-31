@@ -4,6 +4,8 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- P341: os seis momentos medidos; seis obrigatorios, com a classe guerreiro na frente
+- Leva 18: 2590, 2620, 2630 novo e grafia, provados na copia; descanso julgado como era antes do 2620; trava da grafia no instalador
 - Descanso x 2620
 - Causa do WeiDU lento
 - P370: duração do Detect Invisibility lida no livro

@@ -31,6 +31,7 @@ TETO, ENTRAM, PESO, DOBRO = 60, 2, 10, 2
 NOSSO = re.compile(f"({'|'.join(sorted({b[:7].lower() for b in m.BANDOS}))})\\d")  # rdundea2 é do BG2
 MORTOS = ("rdundead", "rdundea2")  # os grupos do BG2 que o pesos_dos_bandos.py também conta
 SOMA_MENOR = 42  # seis pessoas no começo do BG2: daí para cima os grupos do jogo cabem todos na verba
+DECISOES = {"ar5202": "Fica, sem exceção (EET, 30/12/2026). O RDSHAD2 já vem no descanso da própria área, a experiência de 1,96 vez está dentro do teto de 2, e a alternativa era o mesmo bando 100% das vezes."}
 SO_ELE, PESADO = "ninguém mais mora ali nem ao lado", "os outros que moram ali dariam mais que o dobro da experiência"
 
 
@@ -252,7 +253,8 @@ def documento(jogo, feitos):
                       "Experiência = a esperada depois sobre a de antes, em cada soma de níveis com que a saga chega ali (1.00 = igual).", "",
                       "| Área | Ponto | Antes | Depois | Fonte de quem entra, ou o motivo | Experiência |", "|---|---|---|---|---|---|",
                       *(f"| {r['area']} | {r['ponto']} | {lin(r['antes'], r['antes_pesos'])} | " +
-                        (f"{lin(r['depois'], r['pesos'])} | {r['fonte']} | {razao(r)} |" if r["depois"] else f"fica | {r['motivo']} | |") for r in feitos)]) + "\n"
+                        (f"{lin(r['depois'], r['pesos'])} | {r['fonte']} | {razao(r)} |" if r["depois"] else f"fica | {r['motivo']} | |") for r in feitos),
+                      *(["", "## Pontos decididos", "", *linhas] if (linhas := [f"- **{a}**: {t}" for a, t in DECISOES.items() if any(r["area"] == a for r in feitos)]) else [])]) + "\n"
 
 
 def main(argv=None):

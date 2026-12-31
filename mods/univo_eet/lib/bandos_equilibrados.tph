@@ -1,0 +1,4 @@
+// bandos_equilibrados.tph (2620) - nenhum bando passa de 60% do sorteio de um ponto de surgimento; quem entra ja vive ali ou ao lado (P239; parise-linux, 30/12/2026)
+// univo_eet/bandos_equilibrados/ e gerado NA HORA, com o 1660 e o 2570 ja no jogo: python3 bandos_equilibrados.py montar JOGO JOGO/univo_eet/bandos_equilibrados (pasta vazia)
+// So areas (.are): nenhuma ficha, coluna do spawngrp.2da ou estado de feitico. Depois de tudo que mexe em area. Confere: bandos_equilibrados.py conferir JOGO sai 0
+COPY ~univo_eet/bandos_equilibrados~ ~override~

@@ -503,8 +503,10 @@ Ainda sem lugar nas seções acima.
 - Componente 2560: Kensai sem armadura nem escudo, e as proibições de classe que nove itens do Baldur's Gate 1 perderam na fusão
 - Componente 2570: Encontros do descanso e das masmorras sorteados entre os moradores do lugar, com magos e clérigos, em número à altura da equipe
 - Componente 2580: Golpe com arma de duas mãos soma uma vez e meia a Força no dano
+- Componente 2590: Histórias dos itens do Icewind Dale 2 em português revisado
 - Componente 2600: Machado, martelo, lança e azagaia arremessados somam a Força mais uma vez no dano, com limite
 - Componente 2610: Faixas de Foco e Amuleto de Barreiras com o número da fonte, para nenhum dos dois ser obrigatório
+- Componente 2620: Nenhum bando aparece sempre no mesmo ponto: quem já vive ali ou ao lado divide o sorteio
 - Componente 2630: Armas Algoz e mata-gigantes: o bônus vale para o dono, e só contra o inimigo que a descrição diz; Faca da Chama com 5%
 
 # Por dentro do projeto
@@ -520,9 +522,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 375 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 213 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 215 componentes, um a um |
 
-Em números: 833 programas em Python e 3427 testes automáticos.
+Em números: 835 programas em Python e 3438 testes automáticos.
 
 ## Como o trabalho é conferido
 

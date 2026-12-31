@@ -158,3 +158,9 @@ def test_a_prova_em_partida_nao_corta_o_grupo_do_bg2():
     from provar_bandos_equilibrados import inteiro
     q = inteiro(lambda dif, poderes, verba: 2)
     assert q(100, [20] * 5, 160) == 5 and q(1, [4] * 8, 32) == 2
+
+
+def test_a_decisao_da_area_sai_no_documento_so_quando_ela_esta_nele():
+    r = {"area": "ar5202", "ponto": 1, "antes": ["rdundead"], "antes_pesos": [1], "depois": None, "fonte": "", "motivo": "m"}
+    assert "**ar5202**: Fica, sem exceção" in b.documento(Path("x"), [r])
+    assert "Pontos decididos" not in b.documento(Path("x"), [r | {"area": "ar0001"}])

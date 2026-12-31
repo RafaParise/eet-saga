@@ -101,11 +101,12 @@ def itens(d):
 
 
 class Saga:
-    def __init__(self, leitor):
+    def __init__(self, leitor, velhas=()):
         self.l = leitor
         self.fichas, self.roteiros = ({n.lower() for n in leitor.nomes(x)} for x in ("cre", "bcs"))
         self.itens = {n.lower() for n in leitor.nomes("itm")}
         self.are = {n.lower(): d for n in leitor.nomes("are") if len(d := leitor.ler(n, "are")) >= 0x11C}
+        self.are.update({n: d for n, d in dict(velhas).items() if n in self.are})  # antes da vizinhança, que sai delas
         self.grupos = self._grupos()
         acoes = leitor.ler("action", "ids").decode("latin1")
         self.cria = self._acoes(acoes, "createcreature")
@@ -360,6 +361,11 @@ def documento(s, r):
     return "\n".join(ls)
 
 
+def antes_do_2620(jogo):
+    """{área: bytes} como o WeiDU as guardou antes do 2620 (bandos_equilibrados.tph), que entra depois: a bicharada que ele troca vira vizinha de outro ponto, e a conta daqui mudaria de ideia (AR1200, 30/12/2026). O que ele fez, quem confere é o bandos_equilibrados.py"""
+    return {x.stem.lower(): x.read_bytes() for x in (jogo / "univo_eet/backup/2620").glob("*") if x.suffix.lower() == ".are"}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     ap.add_argument("acao", choices=("medir", "montar", "conferir"))
@@ -370,7 +376,10 @@ def main(argv=None):
     if not (a.jogo / "chitin.key").is_file():
         print(f"{a.jogo}: não é pasta de jogo")
         return 2
-    s = Saga(lojas_itens.Leitor(a.jogo))
+    velhas = antes_do_2620(a.jogo) if a.acao == "conferir" else {}
+    if velhas:
+        print(f"{len(velhas)} áreas julgadas como eram antes do 2620")
+    s = Saga(lojas_itens.Leitor(a.jogo), velhas)
     r = s.mudar()
     muda = {n: x for n, x in r.items() if x["depois"]}
     if a.acao == "montar":

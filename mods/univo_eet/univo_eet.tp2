@@ -1854,6 +1854,23 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~effuhc1.spl~ AND FILE_EXISTS_IN_GAME ~zzl
 INCLUDE ~univo_eet/lib/algoz_iwd2.tph~
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P19 e P174 (parise-linux, 30/12): historia dos itens do Icewind Dale 2. O texto mora fora do git; o gerador casa pela historia no jogo como ele esta. Chamada propria, depois do 2610 e do 2630. Confere: gerar_itens_iwd2.py JOGO --salvamentos --instalado sai 0
+BEGIN @1655 DESIGNATED 2590 LABEL ~univo_eet-itens-iwd2-texto~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~univo_eet/itens_iwd2/itens_iwd2.tph~ AND FILE_EXISTS ~univo_eet/itens_iwd2/itens_iwd2.tra~ @3
+LOAD_TRA ~univo_eet/itens_iwd2/itens_iwd2.tra~
+
+INCLUDE ~univo_eet/itens_iwd2/itens_iwd2.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// P239 (parise-linux, 30/12): nenhum bando passa de 60% do sorteio de um ponto. Depois do 1660 e do 2570. Confere: bandos_equilibrados.py conferir JOGO sai 0
+BEGIN @1656 DESIGNATED 2620 LABEL ~univo_eet-bandos-equilibrados~
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE DIRECTORY_EXISTS ~univo_eet/bandos_equilibrados~ @3
+
+INCLUDE ~univo_eet/lib/bandos_equilibrados.tph~
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // parise-linux, 26/12: quem e aprisionado sai do mapa sem rodar o proprio roteiro, e 128 contas da saga so andam por ele. O ULTIMO que mexe em roteiro. Prova: provar_kuldahar.py (univo-core); lista: contas_pelo_roteiro.py JOGO --lista
 BEGIN @1508 DESIGNATED 1690 LABEL ~univo_eet-preso-conta~
 REQUIRE_PREDICATE GAME_IS ~eet~ @2

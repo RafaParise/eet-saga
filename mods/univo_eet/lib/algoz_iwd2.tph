@@ -45,10 +45,11 @@ COPY_EXISTING_REGEXP GLOB ~^.+\.itm$~ ~override~
       END
     END
     PATCH_IF uv_r >= 0 BEGIN
-      PATCH_IF uv_r = 0 AND uv_f = 2 BEGIN // o mata-gigantes pedia "qualquer um": o +2 valia contra todos, e o 1d6 tambem (decisao da EET, 30/12/2026: vale a descricao, so contra gigante)
+      PATCH_IF uv_r = 0 AND uv_f = 2 BEGIN // o mata-gigantes pedia "qualquer um": o +2 nao chegava a ninguem e o 1d6 feria todo corpo grande, gigante ou nao (visto em partida; decisao da EET, 30/12/2026: vale a descricao, so contra gigante)
         SET uv_r = 142
         SET uv_f = 4
         LPF ALTER_EFFECT INT_VAR silent = 1 check_globals = 0 match_opcode = 12 match_parameter1 = 0 opcode = 326 parameter1 = 142 parameter2 = 104 dicenumber = 0 dicesize = 0 STR_VAR resource = ~UVALG2~ END
+        LPF DELETE_EFFECT INT_VAR match_opcode = 318 END // o filtro de corpo grande (PERSONALSPACE > 3), que fazia as vezes de "gigante": calava o dano contra gigante de corpo menor
       END
       LPF DELETE_EFFECT INT_VAR match_opcode = 177 STR_VAR match_resource = ~ZZL6MA~ END
       LPF ALTER_EFFECT INT_VAR silent = 1 match_opcode = 326 STR_VAR match_resource = ~EFFUHC1~ resource = ~UVALG1~ END

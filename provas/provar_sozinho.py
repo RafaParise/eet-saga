@@ -58,10 +58,7 @@ QUASE = {"iwd2-fim": (pca.FIM["gemeos"], 25), "bg2-meio": (("c6bodhi",), 10)}  #
 TIRA = {"bdashati": ("MINHP1",), "yaga01": ("SUREHP1", "INVULNER")}
 XPS = tuple(sorted({v[1] for v in LUTAS.values()}))
 GUARDA = 4  # o jogo so fica com as quatro ultimas gravacoes rapidas (30/12: dez degraus numa partida so deixaram quatro saves)
-DIFICULDADE = ("Game Options/Difficulty Level=5",)  # Insano. Sem a secao ela caia em Program Options, que o jogo nao le: as quatro primeiras lutas (30/12, 18h51) foram no nivel 2 e nao contam
-LEGADO = (*DIFICULDADE, "Game Options/BD_NIGHTMARE_MODE=1")
-TETO_LEGADO = 600  # segundos: la o inimigo tem o triplo da vida e mais
-DIZ_DIFICULDADE = "uvLog('dificuldade ' .. tostring(Infinity_GetINIValue('Game Options','Difficulty Level',0)) .. ' legado ' .. tostring(Infinity_GetINIValue('Game Options','BD_NIGHTMARE_MODE',0))) "
+DIFICULDADE, LEGADO, TETO_LEGADO, DIZ_DIFICULDADE, marca_legado = pca.DIFICULDADE, pca.LEGADO, pca.TETO_LEGADO, pca.DIZ_DIFICULDADE, pca.marca_legado
 # por circulo, na ordem de uso: primeiro as que protegem. Fora: Cadeia de Contingencia (abre janela) e Projetar Imagem (tira o comando da pessoa). O jogo diz quais a classe aprende; a que nao existe ou e de escola proibida sai da lista
 MAGIAS = {1: ("SPWI114", "SPWI112"), 2: ("SPWI212", "SPWI201"), 3: ("SPWI305", "SPWI304", "SPWI313"), 4: ("SPWI408", "SPWI405", "SPWI412"), 5: ("SPWI522", "SPWI503", "SPWI513"),
           6: ("SPWI611", "SPWI615", "SPWI608"), 7: ("SPWI714", "SPWI712"), 8: ("SPWI812", "SPWI803"), 9: ("SPWI909", "SPWI912")}
@@ -350,17 +347,9 @@ def inimigo(l, nome, interno):
     return bytes(b)
 
 
-def marca_legado(gam, liga):
-    """a mesma marca nas globais da partida: o jogo grava la a dificuldade em que ela comecou"""
-    b = bytearray(gam)
-    for m in re.finditer(rb"BD_NIGHTMARE_MODE\0", bytes(b)):
-        struct.pack_into("<i", b, m.start() + 0x28, int(liga))
-    return bytes(b)
-
-
 def ler_luta(log, legado=True):
     """como a pca.ler, e so vale se o proprio jogo disse que esta na dificuldade pedida"""
-    return pca.ler(log) if re.search(r"UVREF dificuldade 5 legado 1\b" if legado else r"UVREF dificuldade 5(?! legado 1)\b", log) else None
+    return pca.ler(log) if pca.na_dificuldade(log, legado) else None
 
 
 def julgar(tudo, classes, controle=CONTROLE):
