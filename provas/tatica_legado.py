@@ -27,8 +27,11 @@ PLANO = {
     8: (("SPWI808", "manto"),),
     9: (("SPWI907", "imune"),),
 }
-ORDEM = ("pele", "espelho", "imune", "arma", "manto", "abre", "bicho", "ajuda", "dano")
+COM_TEIA = {**PLANO, 2: (("SPWI215", "trava"), ("SPWI212", "espelho"), ("SPWI212", "espelho"))}  # --teia: raio de 256 pontos, medido em 31/12
+FORA_DA_TEIA = 10  # quem bate so ataca a esta distancia ou menos
+ORDEM = ("trava", "pele", "espelho", "imune", "arma", "manto", "abre", "bicho", "ajuda", "dano")
 FALTA = {  # condicao para gastar
+    "trava": ["See(NearestEnemyOf(Myself))", "!Range(NearestEnemyOf(Myself),18)", '!GlobalTimerNotExpired("UVTEIA","GLOBAL")'],  # longe, senao prende a equipe; um mago de cada vez
     "pele": ["CheckStat(Myself,0,STONESKINS)"],
     "espelho": ["!StateCheck(Myself,STATE_MIRRORIMAGE)"],
     "imune": ["Range(NearestEnemyOf(Myself),12)", '!GlobalTimerNotExpired("UVESCUDO","LOCALS")'],
@@ -48,12 +51,19 @@ LUGARES = lambda meio, atras: [atras, (meio[0] - 90, meio[1] - 60), (meio[0] - 9
 ATRAS_TODOS = lambda meio, atras: [*LUGARES(meio, atras)[:4], (atras[0] - 60, atras[1]), (atras[0] + 60, atras[1])]  # noqa: E731
 
 
-def magias_do_mago(vagas):
+def com_invocados(n):
+    """muda o teto de invocados da rodada (--invocados), para medir quantos cabem em volta do chefe"""
+    global QUANTOS_BICHOS
+    QUANTOS_BICHOS = n
+    FALTA["bicho"][0] = f"NumCreatureLT([ALLY],{n})"
+
+
+def magias_do_mago(vagas, plano=PLANO):
     """[(magia, quando, quantas)] pelas vagas {circulo: n}, na ORDEM; dos circulos altos primeiro"""
     soma = {}
-    for c in sorted(PLANO, reverse=True):
+    for c in sorted(plano, reverse=True):
         for i in range(int(vagas.get(str(c), 0))):
-            k = PLANO[c][i % len(PLANO[c])]
+            k = plano[c][i % len(plano[c])]
             soma[k] = soma.get(k, 0) + 1
     return sorted(((m, q, n) for (m, q), n in soma.items()), key=lambda x: ORDEM.index(x[1]))
 
@@ -84,8 +94,8 @@ def roteiro_mago(magias, primeiro=(), bebe="", quem_bate=(2, 3, 4), atras=None):
             else:
                 v.append(_bloco([*conta, *FALTA[quando]], [*gasta, f'ForceSpellRES("{m}",Myself)']))
         else:
-            alvo = "NearestEnemyOf(Myself)" if quando == "abre" else "Myself"
-            v.append(_bloco([*conta, *FALTA[quando]], [*gasta, *(['SetGlobalTimer("UVESCUDO","LOCALS",%d)' % ESCUDO_S] if quando in ("arma", "manto", "imune") else []), f'ForceSpellRES("{m}",{alvo})']))
+            alvo = "NearestEnemyOf(Myself)" if quando in ("abre", "trava") else "Myself"
+            v.append(_bloco([*conta, *FALTA[quando]], [*gasta, *(['SetGlobalTimer("UVESCUDO","LOCALS",%d)' % ESCUDO_S] if quando in ("arma", "manto", "imune") else ['SetGlobalTimer("UVTEIA","GLOBAL",12)'] if quando == "trava" else []), f'ForceSpellRES("{m}",{alvo})']))
     return bebe + "".join(v)
 
 
@@ -101,6 +111,11 @@ def espera():
             + _bloco(['Global("UVVIU","LOCALS",1)', 'GlobalTimerNotExpired("UVESPERA","LOCALS")'], ["SmallWait(5)"]))
 
 
+def segura(meio):
+    """de quem bate, com a Teia no chao: ninguem perto, fica no lugar em vez de entrar nela"""
+    return _bloco(["See(NearestEnemyOf(Myself))", f"!Range(NearestEnemyOf(Myself),{FORA_DA_TEIA})"], [f"MoveToPoint([{meio[0] - 90}.{meio[1]}])"])
+
+
 def esqueletos_na_luta(magia, quantos):
     """do clerigo, no comeco do roteiro dele"""
     return _bloco([f'GlobalLT("UV{magia}","LOCALS",{quantos})', VEZ, "See(NearestEnemyOf(Myself))", f"NumCreatureLT([ALLY],{QUANTOS_BICHOS})"],
@@ -111,6 +126,12 @@ def coragem(quantas, gente=6, magia="SPPR108"):
     """do clerigo, antes da cura: Remover o Medo de novo em quem entrou em panico, porque a primeira se dissipa"""
     return "".join(_bloco([f'GlobalLT("UVCORAGEM","LOCALS",{quantas})', VEZ, f"StateCheck(Player{p},STATE_PANIC)", f"!StateCheck(Player{p},STATE_REALLY_DEAD)"],
                           [GASTA, 'IncrementGlobal("UVCORAGEM","LOCALS",1)', f'ForceSpellRES("{magia}",Player{p})']) for p in range(1, gente + 1)) if quantas > 0 else ""
+
+
+def revela(alvos, vezes, magia="SPPR505"):
+    """do clerigo, antes de tudo: Visao da Verdade quando um dos alvos some. Alvo invisivel tira 4 de toda jogada: contra a CA -12 do Belhifet o paladino precisava de 21 no d20 (31/12: 31 jogadas em 31 com o -4, zero de dano)"""
+    return "".join(_bloco([f'GlobalLT("UVREVELA","LOCALS",{vezes})', VEZ, f'Exists("{q}")', "OR(2)", f'  StateCheck("{q}",STATE_INVISIBLE)', f'  StateCheck("{q}",STATE_IMPROVEDINVISIBILITY)'],
+                          [GASTA, 'IncrementGlobal("UVREVELA","LOCALS",1)', f'ForceSpellRES("{magia}",Myself)']) for q in alvos) if vezes > 0 else ""
 
 
 def reencontro(meio, puxa=(), para=(0, 0)):

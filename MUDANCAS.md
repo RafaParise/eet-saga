@@ -4,6 +4,13 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- FALAS: classes dos recrutáveis
+- P387 (recrutáveis com classe própria) e P388 (mod do Deathbringer) registrados
+- Três perguntas esperando o Rafael
+- FALAS: classes variantes
+- P385 (classes variantes dos seis) e P386 (Sarevok com a mesma classe) registrados
+- FALAS: biografias e o bug das biografias
+- P383: biografias na versão do Rafael, clava da Valkyrja e as ervas com fonte; P384 (biografias que somem) registrado
 - Cajado ou clava espera o Rafael
 - FALAS: itens próprios dos seis
 - P382 registrado; o anel de ferro e o Anel Escravo de todos os prisioneiros, não item do Rafael
@@ -277,7 +284,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Regra estreita de root para o rebalanceamento do disco
 - Prova do brilho com magia decorada: o elemento nunca passa do brilho da escola
 - Brilho do elemento acompanha quem conjura depressa
-- Pedra e raizes aparecem por cima do brilho; prova de um par com dez magias
+- Pedra e raízes aparecem por cima do brilho; prova de um par com dez magias
 - Escultura de Feitiço alcança o subfeitico (146 e 326), menu so com o que ela muda, trava das bestas +3, escudo do Balor (2360) e conferidor que aceita desenho; 20 de 20 em partida
 - Proposta das magias: Detectar Invisibilidade e Detectar o Mal feitas
 - 2290: Detectar Invisibilidade e Detectar o Mal duram e dizem o que veem; de pergaminho a parte de fogo e frio dura o mesmo que o ícone (146 no lugar do 326); 339 de 339 em partida
@@ -715,7 +722,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P227: resgate da Dynaheir com 8 passa em 0 (Minsc de 7o, ela de 8a)
 - Univo P180: a gente da prova fica na area as 24 horas
 - Copia de ficha dos bandos não conta como fonte de item; remendo das bandidas agora no gerador
-- Maga e cleriga dos bandidos certas; conferencias conhecem o 1650; bloco 88
+- Maga e clériga dos bandidos certas; conferencias conhecem o 1650; bloco 88
 - Bandos em 0 na candidata: o defeito era do conferidor
 - Univo P232: foto_diario abre o último save da passagem, e não o do começo
 - Univo P232: história que o jogo reescreve como missão não conta como perda; as quatro passagens com o diario cheio em 0

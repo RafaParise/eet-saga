@@ -8,16 +8,16 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**47,3% concluído: 143 de 302 pedidos**
+**46,4% concluído: 143 de 308 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 143 | 47,3% |
-| 🧪 Provado em cópia | 27 | 8,9% |
-| 🔨 Em andamento | 115 | 38,0% |
-| 📋 Na fila | 14 | 4,6% |
+| ✅ Concluído | 143 | 46,4% |
+| 🧪 Provado em cópia | 27 | 8,7% |
+| 🔨 Em andamento | 115 | 37,3% |
+| 📋 Na fila | 20 | 6,4% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -53,7 +53,7 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
-| 31/12 | 143 | 302 | 47,3% |
+| 31/12 | 143 | 308 | 46,4% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
@@ -488,6 +488,12 @@ Ainda sem lugar nas seções acima.
 - P380 📋 Capacete personalizado para cada um dos seis
 - P381 📋 Chão do Black Pits 1 só para a equipe dele: armas de qualidade das perícias de cada um com um pacote de munição cheio, escudos de qualidade, botas e braceletes comuns, o capacete de cada um e os poucos itens da biografia; SEM armaduras (muda o P7, que punha um de cada capacete)
 - P382 📋 Itens próprios e personalizados para cada um dos seis: comuns, com efeitos simples, os melhores entre os itens comuns do jogo, que contem a história e combinem com as roupas deles
+- P383 📋 Biografias, só isto sobre a versão editada por ele: Valkyrja com clava (o cajado era erro); Rafael e Elowen fumam cannabis ou a similar dos Reinos; Valkyrja usa cogumelos alucinógenos; as modificações dele ficam
+- P384 📋 Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale
+- P385 📋 Classe variante própria para cada um dos seis, só da equipe dele, como o Deathbringer do Sarevok: título tirado do deus, da fé, da classe, da biografia e do contexto dos Reinos (ex.: o Rafael deixa de ser só Espadachim)
+- P386 📋 Sarevok chefe e Sarevok jogável são a mesma pessoa na ficha: a mesma classe (Deathbringer) nos dois, mudando só atributos, nível e aparência
+- P387 📋 Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico
+- P388 📋 Mod público que torna o Sarevok Deathbringer (e os parecidos, de classe dos companheiros): achar, revisar contra as regras e os livros e aproveitar o que servir
 - Componente aparencia:4: Retratos das racas novas
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
@@ -529,10 +535,10 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 382 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 388 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 216 componentes, um a um |
 
-Em números: 845 programas em Python e 3495 testes automáticos.
+Em números: 845 programas em Python e 3499 testes automáticos.
 
 ## Como o trabalho é conferido
 

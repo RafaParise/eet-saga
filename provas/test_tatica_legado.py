@@ -82,3 +82,20 @@ def test_coragem_volta_a_quem_entrou_em_panico_e_so_enquanto_houver():
     r = tl.coragem(2)
     assert r.count("STATE_PANIC") == 6 and 'GlobalLT("UVCORAGEM","LOCALS",2)' in r and 'ForceSpellRES("SPPR108",Player4)' in r
     assert tl.coragem(0) == ""
+
+
+def test_teto_de_invocados_vale_para_mago_vara_e_clerigo():
+    antes = tl.QUANTOS_BICHOS
+    try:
+        tl.com_invocados(4)
+        for r in (tl.roteiro_mago([("SPWI501", "bicho", 1)]), tl.varas(()), tl.esqueletos_na_luta("SPPR301", 1)):
+            assert "NumCreatureLT([ALLY],4)" in r and "NumCreatureLT([ALLY],3)" not in r
+    finally:
+        tl.com_invocados(antes)
+    assert "NumCreatureLT([ALLY],3)" in tl.roteiro_mago([("SPWI501", "bicho", 1)])
+
+
+def test_revela_so_com_alvo_invisivel_e_ate_acabar_a_vaga():
+    r = tl.revela(("BDBELHIF",), 2)
+    assert 'StateCheck("BDBELHIF",STATE_IMPROVEDINVISIBILITY)' in r and 'GlobalLT("UVREVELA","LOCALS",2)' in r and "SPPR505" in r
+    assert tl.revela(("BDBELHIF",), 0) == ""

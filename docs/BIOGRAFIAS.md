@@ -81,6 +81,12 @@ Limites: lei do equilíbrio (P341), então efeito pequeno, uma vez por dia ou s�
 
 Falta: ele ler as biografias (os poderes saem delas), conferir se a sub-raça da Valkyrja já dá esse +2 (senão soma duas vezes), escrever os efeitos, medir com `equipe_de_seis.py` e provar em jogo.
 
+## Versão do Rafael e as ervas (P383, 31/12/2026)
+A base passou a ser o arquivo editado por ele (`docs/biografias/EDITADAS-PELO-RAFAEL-2026-12-30.md`). Mudou só isto: Valkyrja com clava (cajado era erro de escrita), três erros de digitação dele (provavelmente, associadas, à prova) e as ervas:
+- **Rafael e Elowen: erva-de-cachimbo** (pipeweed), fumada em cachimbo, dá calma: [Pipeweed](https://forgottenrealms.fandom.com/wiki/Pipeweed) (Spinner of Lies; Dragon 117). A cannabis existe nos Reinos (hemp), mas adoece os elfos, com cólica, vômito e a sensação de sangue em fogo: [Hemp](https://forgottenrealms.fandom.com/wiki/Hemp_(plant)), que cita [Ed Greenwood, 19/12/2020](https://twitter.com/TheEdVerse/status/1340340410707808258). Os dois são elfos; por isso o texto a cita como o que eles não fumam.
+- **Valkyrja: cogumelos alucinógenos**, que a biografia já dava ao povo dela; agora ela os usa. Não achei os cogumelos no verbete dos svirfneblin (o vinho gogondy, sim): vêm do texto dele.
+- **Jondalar:** voltou na versão dele, e ficou. No prólogo o Jondalar fala como quem vai ensiná-lo a lutar pela primeira vez (`jondal.dlg`, estado 0): o Rafael foi avisado.
+
 ## Os nomes
 Regra: o primeiro nome que ele escolheu fica; o segundo vira o nome de alguém da família (nada se perde), e o sobrenome vem de lista oficial.
 | Hoje na ficha | Novo | Por quê |

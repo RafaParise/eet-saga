@@ -303,3 +303,21 @@ def test_a_receita_espera_o_preparo_mais_longo_e_a_luta_inteira():
     preparo = sum(ms for ms, _ in p.fases(lambda a: a, ["uvch00"], {}, ("X",), [], maior, False, True)[:7]) / 1000
     assert preparo < 40 * r.count("log:UVREF.salvo0[.]") - 20
     assert 40 * r.count("log:UVREF.(VENCEU|TEMPO|DERROTA)") > p.TETO_LEGADO + 60
+
+
+def test_no_legado_o_sarevok_abre_a_luta_de_longe_e_dois_entram_depois():
+    n = p.CHEFES["sarevok"][3]
+    v = p.lugares_dos_chefes(5, "sarevok")
+    meio = p.palco("sarevok")[0]
+    assert len(p.NASCE["sarevok"]) == len(n) == len(set(v)) and min(((x - meio[0]) ** 2 + (y - meio[1]) ** 2) ** .5 for x, y in v) > 300
+    fs = [t for _, t in p.fases(lambda x: x, list(n), {}, ("V",), legado=True, c="sarevok")]
+    juntos = next(t for t in fs if 'CreateCreature("sarevo"' in t)
+    assert "galdor" not in juntos and "tazok2" in juntos and any('CreateCreature("galdor"' in t and '"dw#diarm"' in t for t in fs)
+    assert p.palco("gemeos") == (p.MEIO, p.ATRAS)
+
+
+def test_com_teia_quem_bate_espera_quem_chega_perto():
+    r = p.roteiro(("SEMAJ",), legado=True, trava=True)
+    assert f'See("SEMAJ")\n  Range("SEMAJ",{p.tl.FORA_DA_TEIA})' in r and "Range(" not in p.roteiro(("SEMAJ",))
+    m = p.tl.roteiro_mago(p.tl.magias_do_mago({"2": "3"}, p.tl.COM_TEIA))
+    assert m.index("SPWI215") < m.index("SPWI212") and "UVTEIA" in m
