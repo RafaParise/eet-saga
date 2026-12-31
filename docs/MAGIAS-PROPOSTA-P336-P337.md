@@ -118,7 +118,7 @@ Emprestar o número de uma para a outra seria **conversão nossa**; o caminho li
 
 ## Ainda não lidas
 
-As outras magias com sinal (48 na contagem do medidor), por círculo, e todas as "sem sinal, não lida": falta de sinal não é prova de que a magia é boa.
+Nenhuma, desde 30/12/2026. As 48 com sinal estão na parte 11. As 389 "sem sinal, não lida" foram lidas na leva 16: `magias_que_valem.py` diz o papel de cada uma no círculo dela (o que só ela faz, ou no que passa de todas as que fazem o mesmo), e as que ficaram sem papel têm motivo escrito à mão.
 
 ## Parte 11: as 55 "a decidir", lidas contra o livro (29/12/2026)
 
@@ -172,3 +172,14 @@ DEPOIS DA LEVA 11: refazer o documento (`magias_que_valem.py COPIA --md docs/MAG
 ### O que a partida mudou no conserto
 - Projétil de muralha bate a cada instante em quem está dentro (1824 de dano em 4 s): uma trava de 6 s no próprio feitiço deixa um golpe por rodada, cinco ao todo (110 a 160 a do mago no nível 20; 120 a 180 a do sacerdote).
 - Lâmina de Fogo: o +2 entrou. Ferir o morto-vivo que só arma mágica fere ficou de FORA: 341 deles são imunes a arma sem a marca de mágica, e pôr a marca feriria também 327 vivos que o livro poupa.
+
+## Parte 12: a única que as 389 revelaram (30/12/2026)
+
+**Proteção contra os Elementos (`spwi702`, mago 7º) perde em tudo para a Barreira Elemental (`spwi731`, mesmo círculo).** As duas: toque, tempo 7, 75% a fogo, frio e eletricidade, comuns e mágicos, 1 rodada por nível. A Barreira dá ainda 75% a ácido e vai até 180 s no nível 30; a outra para em 120 s. O medidor não acusava porque no nível 13 a Proteção dura 84 s e a Barreira 78: agora ganhar menos de 10% de duração não conta como papel.
+
+- **Proposta:** a duração da `spwi702` passa a 1 turno por nível, até 20 turnos. Nada mais muda, e a Barreira fica como está.
+- **Fonte:** proteger de energia dura 10 minutos por nível no SRD 3.5 (`d20srd.org/srd/spells/resistEnergy.htm` e `protectionFromEnergy.htm`), que é 1 turno por nível na 2ª edição. Lá cada uma vale para um tipo de energia; levar o prazo para a que cobre três é **conversão nossa**.
+- **Coerência com o jogo:** as quatro irmãs de um elemento só (`spwi319`, `spwi320`, `spwi512`, `spwi517`) já duram 1 turno por nível, 1200 s no nível 20.
+- **O papel de cada uma depois:** a Proteção se lança antes da viagem; a Barreira, na luta, e cobre o ácido.
+- **O preço:** 75% a três elementos por 20 minutos facilita masmorra de fogo e de dragão para quem gasta a vaga do 7º. O pergaminho e o inimigo que a lança precisam ser decididos junto.
+- **Não instalado nem visto em partida.** Falta o sim da sessão da EET.

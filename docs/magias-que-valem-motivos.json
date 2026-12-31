@@ -64,5 +64,21 @@
  "spwi404": "fica: já fere mais que no livro e cobre mais área que a Muralha",
  "spwi119": "fica: não existe no livro (é do Baldur's Gate, 1998, 1 a 4 de dano); fere pouco, mas não erra, o Escudo não barra e devolve 4 de vida a quem lança",
  "spwi628": "fica: não existe no livro (é do Icewind Dale: Heart of Winter, 3d8, igual aqui); poupa dano porque cada morto vira esqueleto da equipe e dá +1 em três atributos",
- "sppr523": "fica: não existe no livro (é do Icewind Dale, 1d8 +1 por nível, metade com salvaguarda, igual aqui); é a única do círculo que só pega inimigo em volta"
+ "sppr523": "fica: não existe no livro (é do Icewind Dale, 1d8 +1 por nível, metade com salvaguarda, igual aqui); é a única do círculo que só pega inimigo em volta",
+ "spwi425": "fica: não é para bater; é o batedor do 4º círculo, um olho invisível que anda e mostra o que vê, como no Player's Handbook 209",
+ "spwi516": "fica: chama um elemental de 8 dados por um turno por nível, um círculo antes do elemental inteiro do 6º (texto da magia); o que muda entre as quatro é o elemento",
+ "spwi520": "fica: chama um elemental de 8 dados por um turno por nível, um círculo antes do elemental inteiro do 6º (texto da magia); o que muda entre as quatro é o elemento",
+ "spwi521": "fica: chama um elemental de 8 dados por um turno por nível, um círculo antes do elemental inteiro do 6º (texto da magia); o que muda entre as quatro é o elemento",
+ "spwi526": "fica: chama um elemental de 8 dados por um turno por nível, um círculo antes do elemental inteiro do 6º (texto da magia); o que muda entre as quatro é o elemento",
+ "spwi504": "fica: chama de 1 a 4 monstros de nível 3 (texto da magia); a conta não vê a tabela sorteada pelo motor",
+ "spwi619": "fica: a serpe ataca duas vezes por rodada com 63 de vida; perde do Elemental da Terra em vida e golpe, não em ataques nem em salvamentos",
+ "spwi620": "fica: empata com o Elemental da Terra em vida e quase no golpe (17 contra 18), e resiste ao fogo, o que o da Terra não faz",
+ "spwi634": "fica: sorteia um otyugh ou um monstro da úmbria e põe onde a vista alcança; é o 6º degrau da escada Invocar Monstro I a IX, do Icewind Dale",
+ "sppr330": "fica: sorteia uma de quatro criaturas (texto da magia); é o 3º degrau da escada Invocar Monstro, do Icewind Dale",
+ "spwi705": "fica: tira uma proteção por rodada, três ao todo; o Raio Rubi de Reversão tira uma, de círculo mais alto (texto das duas)",
+ "spwi719": "fica: 100% de resistência à magia e drena feitiços de mago; não é pelo golpe (texto da magia)",
+ "spwi730": "fica: a conta vê uma víbora, mas sai uma por rodada durante o feitiço inteiro, e cada uma luta 3 rodadas (texto da magia)",
+ "sppr649": "fica: deixa quem é tocado com 1 a 4 de vida, a única do 6º círculo que faz isso; é a forma inversa de Curar, Player's Handbook 289",
+ "sppr702": "fica: o elemental da terra do druida, 114 de vida e golpe 18, 1 a mais que o do fogo, do 6º círculo; no Player's Handbook 294 é do 7º",
+ "sppr715": "fica: é a Palavra Sagrada ao contrário, contra os bons (Player's Handbook 296); o sacerdote mau só lança esta, o bom só a outra, o neutro escolhe"
 }

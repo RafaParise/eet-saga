@@ -115,7 +115,7 @@ def test_guerra_certa_passa():
 @pytest.mark.parametrize("muda, frase", (
     (lambda s, t: (cena(6), t), "so "), (lambda s, t: (cena(24, ("UVGMAGIA", "UVGPOCAO")), t), "sem: contingencia, varinha"), (lambda s, t: (s, t.replace("UVREF venceu\n", "")), "nao foi vencida"),
     (lambda s, t: (s, t.replace("58.0 25", "12.0 25")), "abaixo de 30"), (lambda s, t: (s, t.replace("58.0 25", "58.0 1200")), "sem quadro novo"), (lambda s, t: (s, t + "UVREF salto e42 4000\n"), "buraco"),
-    (lambda s, t: (s, t.replace("UVGSOPRO=1", "UVGSOPRO=0")), "ninguem usou sopro"), (lambda s, t: ({**s, "gravou2": {**s["gravou2"], "sujo": True}}, t), "recarga nao aconteceu"),
+    (lambda s, t: ({**s, "gravou2": {**s["gravou2"], "sujo": True}}, t), "recarga nao aconteceu"),
     (lambda s, t: ({**s, "fim": {**s["fim"], "gente": {"x": {"efeitos": [(15, 1, 0, 0x1000, 1100 * 15, "SPWI304")], "estado": 0, "vida": 9, "ea": 4, "pos": None, "marcas": []}}}}, t), "efeito preso")))
 def test_cada_defeito_e_pego(muda, frase):
     s, t = muda(cena(), LOG)
@@ -169,7 +169,7 @@ function uvLog(t) if not t:find('^quadros') and not t:find('^contas') then log[#
 function uvA(t) if SOPRA and t:find('uvds04') and not sopro then sopro = agora + 2000 end if t:find('JumpToObject') then assert(t:find('UVT1')) hora.salto = agora end if t:find('MoveViewObject') then hora.camera = hora.camera or agora end end
 """.replace("SOPRA", str(sopra).lower()) + g.MOTOR + """
 uvMagias, uvVarinhas, uvSopro, uvGarras, uvNomes = {{}, {}, {}, {}, {}, {}}, {}, {'uvds04a'}, {'uvds13a'}, {'UVGSOPRO'}
-uvFogueira, uvQuando, uvAos, uvPrazo = {0, 0}, 42, 25000, 1400000
+uvFogueira, uvQuando, uvAos, uvPrazo, uvCedo = {0, 0}, 42, 25000, 1400000, 0
 for q = 1, 6000 do agora = agora + 33 uvTick() if q % 45 == 0 and uvN ~= 9 then uvLaco(8, 9, 18) end end
 print(table.concat(log, ' '), uvN, sopro and hora.soprou - sopro < 40, hora.soprou and hora.camera < hora.soprou and hora.garras >= 20000 and hora.garras < 20040 and hora.salto < hora.garras)
 """)
@@ -178,3 +178,86 @@ print(table.concat(log, ' '), uvN, sopro and hora.soprou - sopro < 40, hora.sopr
     log, n, no_quadro, camera = r.stdout.strip().split("\t")
     assert log == f"estado {fim}" and n == "9"
     assert not sopra or (no_quadro, camera) == ("true", "true")
+
+
+def test_o_pulo_para_e_o_save_de_cedo_sai_uma_vez(tmp_path):
+    """30/12, no PC: a garra nunca acertou e o discipulo pulou 224 vezes, cancelando o golpe em cada uma"""
+    luajit = shutil.which("luajit")
+    if not luajit:
+        pytest.skip("sem luajit")
+    (tmp_path / "t.lua").write_text("""
+local agora, log, n = 1000, {}, {pulo = 0, limpa = 0, save = 0, bate = 0}
+function Infinity_GetClockTicks() return agora end
+function uvTick() end
+function uvLe(x) if x == 'bd_battle' then return 42 end if x == 'NUVGSOPR' and agora > 9000 then return 1 end return 0 end
+function uvLog(t) if t:find('^gravou0') then log[#log + 1] = agora end end
+function uvA(t)
+  if t:find('JumpToObject') then n.pulo = n.pulo + 1 end
+  if t:find('UVT1') and t:find('ClearActions') then n.limpa = n.limpa + 1 end
+  if t == 'SaveGame(1)' then n.save = n.save + 1 assert(uvMede == nil) end
+  if t:find('UVT1') and t:find('AttackOneRound') then n.bate = n.bate + 1 end
+end
+""" + g.MOTOR + """
+uvMagias, uvVarinhas, uvSopro, uvGarras, uvNomes = {{}, {}, {}, {}, {}, {}}, {}, {'uvds04a'}, {'uvds13a'}, {'UVGSOPRO'}
+uvFogueira, uvQuando, uvAos, uvPrazo, uvCedo = {0, 0}, 42, 250000, 1400000, 12000
+for q = 1, 6000 do agora = agora + 33 uvTick() if q % 45 == 0 then uvLaco(8, 9, 18) end end
+print(n.pulo, n.limpa, n.save, #log, log[1] > 13000 and log[1] < 16000, n.bate > 20)
+""")
+    r = subprocess.run([luajit, tmp_path / "t.lua"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.split() == ["3", "3", "1", "1", "true", "true"]
+
+
+def test_com_save_de_cedo_a_recarga_e_a_do_meio():
+    assert sum("LoadGame('000000001-(Abdel)-Gravação-Rápida-2')" in x for _, x in g.fases([(1, "")], 12000)) == 1
+
+
+def test_quem_agiu_e_caiu_conta_e_ninguem_conta_duas_vezes():
+    f = lambda ea, *ms: {"efeitos": [], "estado": 0, "vida": 9, "ea": ea, "pos": None, "marcas": [(t, (s + g.DURA) * 15) for t, s in ms]}  # noqa: E731
+    cedo = {"hora": 1012, "equipe": {}, "gente": {"ORC#0": f(255, ("UVGPOCAO", 1005)), "ORC#1": f(255, ("UVGPOCAO", 1006)), "MAGO#2": f(255, ("UVGMAGIA", 1007)), "ALI#3": f(4)}}
+    # caiu o ORC#0; o ORC#1 virou #0 e bebeu de novo; o MAGO#2 virou #1; o ALI, que nada tinha feito, lancou
+    meio = {"hora": 1036, "equipe": {}, "gente": {"ORC#0": f(255, ("UVGPOCAO", 1006), ("UVGPOCAO", 1020)), "MAGO#1": f(255, ("UVGMAGIA", 1007), ("UVGMAGIA", 1021)), "ALI#2": f(4, ("UVGMAGIA", 1022))}}
+    us = g.com_os_caidos(cedo, meio)
+    assert len(us) == 6 and [u[3] for u in us] == sorted(u[3] for u in us)
+    assert {u[1] for u in us if u[0] == "inimigo"} == {"ORC#0", "ORC#1", "MAGO#2"} and len({u[1] for u in us if u[0] == "aliado"}) == 1
+
+
+def test_uso_no_segundo_do_save_nao_se_perde_e_a_equipe_guarda_o_nome():
+    """guerra g9, 30/12: a avariel bebeu no segundo em que o primeiro save saiu; ele nao a tinha e a conta a deixava fora ("a avariel nao lutou")"""
+    f = lambda ea, *ms: {"efeitos": [], "estado": 0, "vida": 9, "ea": ea, "pos": None, "marcas": [(t, (s + g.DURA) * 15) for t, s in ms]}  # noqa: E731
+    cedo = {"hora": 1012, "equipe": {"UVT0": f(2), "UVT1": f(2, ("UVGPODER", 1012))}, "gente": {}}
+    meio = {"hora": 1036, "equipe": {"UVT0": f(2, ("UVGPOCAO", 1012)), "UVT1": f(2, ("UVGPODER", 1012), ("UVGMAGIA", 1020))}, "gente": {}}
+    assert sorted(u[1:] for u in g.com_os_caidos(cedo, meio)) == [("UVT0", "pocao", 1012), ("UVT1", "magia", 1020), ("UVT1", "poder", 1012)]
+
+
+def test_sopro_e_garras_quem_prova_e_a_historia():
+    sem = LOG.replace("UVGSOPRO=1", "UVGSOPRO=0")
+    assert any("ninguem usou sopro" in x for x in g.julgar("historia", cena(), sem, 30)[0])
+    ruim, diz = g.julgar("tudo", cena(), sem, 30)
+    assert not any("sopro" in x for x in ruim) and any("ninguem usou sopro" in x and "a historia" in x for x in diz)
+
+
+def test_o_julgamento_soma_os_caidos():
+    s = cena(12)
+    outros = {f"{q}x#9": f for q, f in cena(12)["gravou1"]["gente"].items()}
+    assert any("so 12 pessoas do lado inimigo" in x for x in g.julgar("tudo", s, LOG, 30)[0])
+    cedo = {**s["gravou1"], "hora": 1025, "gente": {**s["gravou1"]["gente"], **outros}}
+    ruim, diz = g.julgar("tudo", s, LOG, 30, cedo)
+    assert not any("agiram nos melhores" in x for x in ruim) and any(x.startswith("agiram ate gravar: 51 pessoas, contra 27") for x in diz)
+
+
+def test_o_quinto_save_rapido_vai_por_cima_do_primeiro(tmp_path):
+    from provar_estresse_itens import novo_em
+
+    def etapa(nome, **saves):
+        for n, x in saves.items():
+            d = tmp_path / nome / f"000000001-(Abdel)-{n}"
+            d.mkdir(parents=True)
+            (d / "BALDUR.gam").write_bytes(x)
+        return tmp_path / nome
+    a = etapa("a", R=b"1", R2=b"2", R3=b"3")
+    b = etapa("b", R=b"1", R2=b"2", R3=b"3", R4=b"4")
+    c = etapa("c", R=b"5", R2=b"2", R3=b"3", R4=b"4")
+    assert novo_em(a, None).name.endswith("R3")
+    assert novo_em(b, a).name.endswith("R4") and novo_em(c, b).name.endswith("-R")
+    assert novo_em(c, c) is None

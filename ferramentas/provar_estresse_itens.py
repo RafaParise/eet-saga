@@ -239,9 +239,11 @@ def fases(gente, alvo):
 
 
 def novo_em(depois, antes):
-    """a pasta de save que ha em `depois` e nao havia em `antes`"""
-    tinha = {x.name for x in antes.glob("000000001-*")} if antes else set()
-    novos = [x for x in sorted(depois.glob("000000001-*")) if x.name not in tinha]
+    """a pasta de save que ha em `depois` e nao havia em `antes`, pelo conteudo: o motor guarda quatro saves rapidos, e o quinto vai por cima do primeiro, com o mesmo nome (P303, 30/12/2026)"""
+    def jogo(x):
+        return next((y.read_bytes() for y in sorted(x.iterdir()) if y.name.lower() == "baldur.gam"), b"")
+    tinha = {x.name: jogo(x) for x in antes.glob("000000001-*")} if antes else {}
+    novos = [x for x in sorted(depois.glob("000000001-*")) if tinha.get(x.name) != jogo(x)]
     return novos[-1] if novos else None
 
 

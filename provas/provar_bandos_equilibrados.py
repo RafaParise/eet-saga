@@ -20,4 +20,5 @@ if __name__ == "__main__":
     import provar_bandos as b
     b.quantos = inteiro(b.quantos)
     b.e.XP.setdefault(8, 125000)  # guerreiro de nível 8: seis somam 48, o começo do BG2
+    b.e.XP.setdefault(12, 1000000)  # nível 12: seis somam 72, a maior soma em que a AR5202 dá 1,96 vez a experiência
     sys.exit(b.main())

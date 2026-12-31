@@ -13,6 +13,7 @@ Saida 1 = ha magia que perde em tudo sem motivo em docs/magias-que-valem-motivos
 import argparse
 import collections
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -33,6 +34,7 @@ NO_INIMIGO = {(326, 255, 102)}  # filtro "o alvo e inimigo" (SPLPROT 102, EA 255
 PAGINA = {"spwi435": ("Player's Handbook page 208", "Wall of Fire (Wizard Spell)"), "sppr528": ("Player's Handbook page 286", "Wall of Fire (Priest Spell)"),
           "sppr328": ("Spells and Magic page 164", "Cure Moderate Wounds (Priest Spell)"), "sppr332": ("Faiths & Avatars", "Ice Blade (Priest Spell)"), "sppr221": ("Faiths & Avatars", "Ice Blade (Priest Spell)"),
           "sppr739": ("Player's Handbook", "Regenerate (Priest Spell)")}
+POUCO = 0.10  # ganhar so nisto de duracao nao e papel: 84 s contra 78 (Protecao contra os Elementos e Barreira Elemental, 30/12/2026)
 CURSO = 0.25  # magia de dano mais que isto abaixo da melhor do circulo: a mesma folga proposta no P342
 VER = {206, 318, 321, 324}  # enfeite para quem mede numero, mas protecao de verdade quando cita outra magia
 # nome curto do que nao e numero; conferido em gibberlings3.github.io/iesdp/opcodes/bgee.htm (29/12/2026); o que falta aqui sai "efeito N" e entra na conta do fim
@@ -213,22 +215,22 @@ def no_uso(a, b):
     return out + (["repetições"] if b["vezes"] < a["vezes"] else []) + (["rapidez"] if b["rapidez"] < a["rapidez"] else [])
 
 
-def motivos(a, b, teto=SEMPRE):
-    """[por que A nao perde de B]; lista vazia = B cobre A inteira. a e b = (perfil, uso); teto = duracao acima da qual tanto faz"""
+def motivos(a, b, teto=SEMPRE, folga=1):
+    """[por que A nao perde de B]; lista vazia = B cobre A inteira. a e b = (perfil, uso); teto = duracao acima da qual tanto faz; folga = parte da duracao de A que ja basta a B"""
     out = no_uso(a[1], b[1])
     for k, x in a[0].items():
         y = b[0].get(k)
         if y is None:
             out.append(("efeito", k))
         else:
-            out += [(m, k) for m, v in x.items() if y[m] < (min(v, teto) if m == "duração" else v)]
+            out += [(m, k) for m, v in x.items() if y[m] < (min(v, teto) * folga if m == "duração" else v)]
     return out
 
 
-def contra(a, b, teto=SEMPRE):
+def contra(a, b, teto=SEMPRE, folga=1):
     """motivos juntando todos os niveis medidos de A; None = nada para comparar"""
     nvs = [n for n in a if n in b and a[n][0]]
-    return list(dict.fromkeys(m for n in nvs for m in motivos(a[n], b[n], teto))) if nvs else None
+    return list(dict.fromkeys(m for n in nvs for m in motivos(a[n], b[n], teto, folga))) if nvs else None
 
 
 def parentes(a, b):
@@ -236,7 +238,7 @@ def parentes(a, b):
     return any(set(a[n][0]) & set(b[n][0]) for n in a if n in b)
 
 
-def pares(ms, m, menor=False, teto=SEMPRE):
+def pares(ms, m, menor=False, teto=SEMPRE, folga=1):
     """[(pior, melhor, motivos)] da mesma lista, com no maximo um motivo e algum efeito em comum; do mesmo circulo, ou (menor) a melhor de circulo mais baixo.
     Iguais dos dois lados no mesmo circulo = P153, fica fora"""
     out = []
@@ -246,8 +248,8 @@ def pares(ms, m, menor=False, teto=SEMPRE):
                 continue  # o ultimo: a melhor nao existe para uma das classes da pior
             if not parentes(ms[a], ms[b]):
                 continue
-            v = contra(ms[a], ms[b], teto)
-            if v is not None and len(v) < 2 and (v or menor or contra(ms[b], ms[a], teto) != []):
+            v = contra(ms[a], ms[b], teto, folga)
+            if v is not None and len(v) < 2 and (v or menor or contra(ms[b], ms[a], teto, folga) != []):
                 out.append((a, b, v))
     return sorted(out)
 
@@ -310,7 +312,9 @@ def faz(p):
         d = "" if d in (0, SEMPRE) else f" por {g.tempo(d)}"
         if k[0] in ("dano", "cura", "arma criada"):
             tipo = g.TIPO_DANO.get(k[2], "?") if k[0] == "dano" else g.TIPO_ARMA.get(k[2], "") if k[0] == "arma criada" else ""
-            if x["força"]:
+            if k[0] == "dano" and k[1] & 0xFFFF == 1:
+                out.append(f"deixa com {x['força']:.0f} de vida" + so)
+            elif x["força"]:
                 out.append(f"{k[0]} {x['força']:.0f} {tipo}".strip() + so)
         elif k[0] == "invoca":
             out.append(f"chama {x['quantos']:.1f} (vida {x['vida']:.0f}, nível {x['nível']}, golpe {x['golpe']:.0f}){d}{so}")
@@ -327,9 +331,48 @@ def faz(p):
     return "; ".join(dict.fromkeys(out)), sem
 
 
+# enfeite de outra coisa que a magia faz: so vale como papel dela se ela nao faz mais nada
+JUNTO = {"protege de magia ou a tira, pelo nome", "tira embriaguez", "trava botão", "tira poder", "dá poder", "vira criatura", "troca o alinhamento", "troca o sexo", "marca do roteiro", "tira item", "pausa o alvo", "deixa à vista",
+         "não lança magia", "falha ao lançar", "fadiga", "arma na mão", "figura dos olhos", "muda a forma", "expulsa invocado", "tira escola", "tira tipo de magia"}
+BOM = {"força": "mais forte", "já": "mais forte na 1ª rodada", "duração": "dura mais", "teste": "mais difícil de resistir", "chance": "mais certa", "vida": "chama quem aguenta mais", "golpe": "chama quem bate mais forte",
+       "quantos": "chama mais", "nível": "chama quem tem nível maior", "acerto": "chama quem acerta mais", "armadura": "chama quem tem armadura melhor", "ataques": "chama quem ataca mais", **{f"resistência a {r}": f"chama quem resiste mais a {r}" for r in RESISTE}}
+
+
+def coisa(k):
+    """o que o efeito e, sem forca nem alvo: para saber se outra magia do circulo faz o mesmo"""
+    return (k[0], k[2]) if k[0] in ("dano", "arma criada") else (k[0],) if isinstance(k[0], str) else (k[0], k[2], k[1] if k[0] in (0, 6, 10, 15, 19, 20, 44, 49, 101, 102, 120) else "")  # nos atributos, p2 separa somar de por o numero
+
+
+def curto(k, x):
+    """o nome do efeito, com o numero e o prazo dele"""
+    return faz({k: x})[0].replace(" (só em alguns alvos)", "")
+
+
+def papel(n, m, ms):
+    """(frase, prova?) do que so esta magia faz entre as do mesmo circulo e da mesma lista, ou do que ela faz melhor que TODAS as que fazem o mesmo; ("", False) = nada disso, e e preciso ler"""
+    nv = 20 if 20 in ms[n] else max(ms[n])
+    p, u = ms[n][nv]
+    outras = {y: ms[y][nv] for y in ms if y != n and m[y][:2] == m[n][:2] and nv in ms[y]}
+    nome = lambda k: re.sub(r" (por|vira|[-+]?\d).*", "", curto(k, p[k]))  # noqa: E731
+    vale = {k: x for k, x in p.items() if curto(k, x)}
+    vale = {k: x for k, x in vale.items() if nome(k) not in JUNTO} or vale
+    so = [k for k in vale if not any(coisa(k) == coisa(z) for q, _ in outras.values() for z in q)]
+    if so:
+        return "só ela no círculo: " + "; ".join(dict.fromkeys(curto(k, p[k]) for k in so[:3])), True
+    for k, x in vale.items():
+        iguais = [(max((q[z] for z in q if coisa(z) == coisa(k)), key=lambda y: y.get("força", y.get("vida", 0))), v) for q, v in outras.values() if any(coisa(z) == coisa(k) for z in q)]
+        ganha = [frase for c, frase in BOM.items() if c in x and all(x[c] > y.get(c, -SEMPRE) for y, _ in iguais)]
+        ganha += [frase for c, frase in (("área", "área maior"), ("rapidez", "sai mais depressa"), ("alcance", "alcança mais longe")) if all(u[c] > v[c] for _, v in iguais)]
+        if u["área"] and u["poupa"] == "só inimigos" and all(v["poupa"] != "só inimigos" for _, v in iguais):
+            ganha.append("a única que poupa a equipe")
+        if ganha:
+            return f"entre as {len(iguais) + 1} do círculo que fazem isto ({nome(k)}): {', '.join(ganha)}", True
+    return "", False
+
+
 def documento(m, ms, livro, ruins, menor, luta, motivo):
-    """(linhas do .md, efeitos sem nome, magias a decidir)"""
-    marca, sem, abertas = collections.defaultdict(list), set(), []
+    """(linhas do .md, efeitos sem nome, magias a decidir, magias sem papel achado e sem motivo escrito)"""
+    marca, sem, abertas, sem_papel = collections.defaultdict(list), set(), [], []
     for xs, frase in ((ruins, "perde em tudo para"), (menor, "perde para a de círculo menor"), (luta, "na mesma luta, perde para")):
         for a, b, _v in xs:
             marca[a].append(f"{frase} {m[b][2]} (`{b}`)")
@@ -346,12 +389,15 @@ def documento(m, ms, livro, ruins, menor, luta, motivo):
             for n in ns:
                 texto, s = faz(ms[n][20 if 20 in ms[n] else max(ms[n])][0])
                 sem |= s
-                d = motivo.get(n, "")
+                d, diz = motivo.get(n, ""), papel(n, m, ms)[0]
+                if not d and not marca[n]:
+                    d = f"fica: {diz}" if diz else ""
+                    sem_papel += [n] * (not diz)
                 if marca[n] and not d:
                     abertas.append(n)
                 t.append(f"| {m[n][2]} | {n} | {texto or 'só o que o motor faz'} | {livro.get(n, 'sem página na 2ª edição')} | {'; '.join(marca[n]) or 'nada contra'} | {d or ('a decidir' if marca[n] else 'sem sinal, não lida')} |")
             t.append("")
-    return t, sem, abertas
+    return t, sem, abertas, sem_papel
 
 
 def dito(v):
@@ -388,8 +434,8 @@ def main(argv=None):
     for x, y, v in ps if a.quase else ruins:
         print(f"{m[x][1]}º {'mago' if m[x][0] == 1 else 'sacerdote'}: {m[x][2]} ({x}) < {m[y][2]} ({y}): {dito(v)}")
     menor = [x for x in pares(ms, m, menor=True) if not x[2]]
-    luta = [x for x in pares(ms, m, teto=LUTA) if not x[2] and x not in ruins]
-    for titulo, xs in (("perde para círculo menor", menor), ("na luta (até 2 min) perde em tudo", luta)):
+    luta = [x for x in pares(ms, m, teto=LUTA, folga=1 - POUCO) if not x[2] and x not in ruins]
+    for titulo, xs in (("perde para círculo menor", menor), ("na luta (até 2 min, e com 10% de folga na duração) perde em tudo", luta)):
         for x, y, v in xs:
             print(f"{titulo}: {m[x][2]} ({x}, {m[x][1]}º) < {m[y][2]} ({y}, {m[y][1]}º)")
     if a.dano:
@@ -400,16 +446,16 @@ def main(argv=None):
         import magias_livro as ml
         livro = {c["arq"]: f"[{c['fonte'] or 'página'}]({ml.SITE}wiki/{ml.urllib.parse.quote(c['titulo'].replace(' ', '_'))})" for c in ml.levantar(a.jogo, ml.PASTA) if c["livro"]}
         livro.update({n: f"[{p}]({ml.SITE}wiki/{ml.urllib.parse.quote(t.replace(' ', '_'))})" for n, (p, t) in PAGINA.items() if n in ms})
-        corpo, semnome, abertas = documento(m, ms, livro, ruins, menor, luta, motivo)
+        corpo, semnome, abertas, sem_papel = documento(m, ms, livro, ruins, menor, luta, motivo)
         adiv = sorted((n for n in ms if l.ler(n, "spl")[0x25] == 3), key=lambda n: (m[n][0], m[n][1], m[n][2]))
         cab = ["# As magias que valem a pena (P336 e P337)", "", "Gerado por `ferramentas/magias_que_valem.py`; não editar à mão. Conta, não partida.", "",
                f"{len(ms)} magias que se aprendem, {len(livro)} com página no livro. Perdem em tudo para outra do mesmo círculo: {len({x[0] for x in ruins})}. Perdem para uma de círculo menor: {len({x[0] for x in menor})}. "
-               f"Só ganham em duração que a luta não usa: {len({x[0] for x in luta})}. Com algum sinal e sem decisão: {len(abertas)}. As outras não têm sinal, o que não é o mesmo que serem boas: falta ler uma a uma.", "",
+               f"Só ganham em duração que a luta não usa, ou em menos de 10% dela: {len({x[0] for x in luta})}. Com algum sinal e sem decisão: {len(abertas)}. As outras não têm sinal: a decisão delas é o papel que têm no círculo, tirado da conta (o que só elas fazem, ou no que passam de todas as que fazem o mesmo). Sem papel achado e sem motivo escrito: {len(sem_papel)}.", "",
                "Dano somado por até 2 minutos, como se o alvo ficasse na área até o fim, falhasse no teste e a arma criada acertasse todo golpe: serve para suspeitar, não para condenar. Conferido com a partida: `--regua`.", "",
                f"## Adivinhação ({len(adiv)})", "", "| Magia | Lista | O que faz | Livro |", "|---|---|---|---|",
                *(f"| {m[n][2]} (`{n}`) | {'mago' if m[n][0] == 1 else 'sacerdote'} {m[n][1]}º | {faz(ms[n][max(ms[n])][0])[0]} | {livro.get(n, 'sem página na 2ª edição')} |" for n in adiv), "", "## Todas", ""]
         a.md.write_text("\n".join(cab + corpo), encoding="utf-8")
-        print(f"{a.md}: {len(abertas)} a decidir; efeitos sem nome: {sorted(semnome)}")
+        print(f"{a.md}: {len(abertas)} a decidir; {len(sem_papel)} sem papel: {" ".join(sem_papel)}; efeitos sem nome: {sorted(semnome)}")
     vazias = [n for n, x in ms.items() if not any(p for p, _u in x.values())]
     sem = [x for x in ruins if f"{x[0]}|{x[1]}" not in motivo]
     print(f"{len(ms)} magias; {len({x[0] for x in ruins})} perdem em tudo; {len({x[0] for x in ps if x[2]} - {x[0] for x in ruins})} quase; {len(vazias)} que a conta nao ve: {' '.join(vazias)}; sem motivo {len(sem)}")

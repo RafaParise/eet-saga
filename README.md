@@ -15,8 +15,8 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 141 | 47,7% |
-| 🧪 Provado em cópia | 26 | 8,8% |
-| 🔨 Em andamento | 114 | 38,6% |
+| 🧪 Provado em cópia | 27 | 9,1% |
+| 🔨 Em andamento | 113 | 38,3% |
 | 📋 Na fila | 9 | 3,0% |
 | 💬 Aguarda decisão | 5 | 1,6% |
 
@@ -179,7 +179,7 @@ A seguir, assunto por assunto, tudo o que muda em relação aos jogos comprados:
 | **O druida soma os dois jogos** | Cada jogo com as suas formas | As formas e as resistências do Baldur's Gate com as do Icewind Dale | 1380 | P205 ✅ |
 | **Nenhuma classe original de fora** | | As dos quatro jogos continuam escolhíveis, e as novas só se somam | conferência | P206 🔨 |
 | **Tudo segue os livros** | Regras diferentes em cada jogo | Um livro de regras único para a saga, sem poder inventado e sem duas regras que se contradigam | em trabalho | P276 🔨 P325 🔨 |
-| **Classes e kits numa regra só** | | Cada poder que o livro dá e o jogo não dava, com a fonte de cada número em [FICHAS-CLASSES](docs/FICHAS-CLASSES.md); Baldur's Gate 3 e as edições novas também servem de fonte | 2190 2160 2260 | P319 🧪 P322 🔨 P323 🔨 P200 🔨 |
+| **Classes e kits numa regra só** | | Cada poder que o livro dá e o jogo não dava, com a fonte de cada número em [FICHAS-CLASSES](docs/FICHAS-CLASSES.md); Baldur's Gate 3 e as edições novas também servem de fonte | 2190 2160 2260 | P319 🧪 P322 🔨 P323 🧪 P200 🔨 |
 | **Nenhuma escolha obrigatória** | Algumas classes, armas e magias valem muito mais que as outras | Qualquer classe, raça e equipe chega ao fim da saga | em trabalho | P304 🔨 P314 🔨 P320 🔨 P341 🔨 |
 | **Forte o bastante para jogar só** | | Monge, ladrão, mestre das feras e adivinhador até o fim da saga, com regra de livro | em trabalho | P324 🔨 |
 | **Perícias que fazem diferença** | Mover-se em Silêncio só completava o Esconder-se | Cada uma com efeito próprio, armadilhas procuradas de um jeito em cada classe e Punga durante o combate | 2150 2130 | P327 🔨 P328 🧪 P329 🧪 P330 🔨 |
@@ -522,7 +522,7 @@ Ainda sem lugar nas seções acima.
 | [PEDIDOS.md](PEDIDOS.md) | Os 375 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 213 componentes, um a um |
 
-Em números: 833 programas em Python e 3413 testes automáticos.
+Em números: 833 programas em Python e 3427 testes automáticos.
 
 ## Como o trabalho é conferido
 

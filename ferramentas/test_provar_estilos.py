@@ -75,3 +75,17 @@ def test_limpo_e_fixo():
 
 def test_sabido_e_so_o_que_a_conta_da():
     assert {(n, *d) for n in conta.NIVEIS for d in conta.dominados({m: conta.conta(n, m, 2) for m in conta.MAOS})} == p.SABIDO
+
+
+def test_o_rotulo_depois_sai_12_s_depois_da_ordem():
+    """30/12/2026: a folga da fase vem depois dela, e o rotulo saia no instante da ordem; a prova passava por sorte"""
+    fs = p.fases(str, lambda E, cria, x: ["fim"], lambda k: [], [], 20)[:-1]
+    i, j = (next(k for k, (_, x) in enumerate(fs) if f"ETAPA {e}'" in x) for e in ("passa", "depois"))
+    assert sum(ms for ms, _ in fs[i:j]) >= 12000
+
+
+def test_espera_pelo_relogio_do_jogo():
+    g = lambda n: f"sAchieveID=NONE,m_sGlobalName=UVQGIRO,m_nValue={n}\n"  # noqa: E731
+    assert p.espera_no_jogo(g(100) + "UVREF ETAPA passa\nUVREF ETAPA depois\n" + g(400)) == 0
+    assert p.espera_no_jogo(g(100) + "UVREF ETAPA passa\n" + g(280) + "UVREF ETAPA depois\n") == 12
+    assert p.espera_no_jogo("UVREF ETAPA passa\n") is None

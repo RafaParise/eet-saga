@@ -149,6 +149,19 @@ def test_som_do_fim_do_feitico_que_tocou_nao_e_permanente_que_sumiu():
     assert not any("nao e a mesma" in x for x in e.conferir(s, {"A": [], "B": []}))
 
 
+def test_som_do_feitico_dissipado_sai_com_ele():
+    """guerra g9, 30/12: um inquisidor inimigo dissipou a equipe nos 6 s entre a recarga e o save; os efeitos sairam todos e o som do fim (174, modo 7) junto"""
+    efeito, som, outro = (0, 2, 0, 0x1000, 40000, "SPWI312"), (174, 0, 0, 7, 40000, "SPWI312"), (0, 2, 0, 0x1000, 40000, "SPPR101")
+    assert not e.outra_ficha(ficha(efeito, som, outro), ficha(outro), luta=True)
+    fica = (206, -1, 0, 0x1000, 90000, "SPWI312")                                               # a trava dele, que nao se dissipa e vence noutra hora
+    assert not e.outra_ficha(ficha(efeito, som, fica), ficha(fica), luta=True)
+    assert e.outra_ficha(ficha(efeito, som, som), ficha(), luta=True) is False                 # duas vezes lancado, dois sons
+    assert e.outra_ficha(ficha(efeito, som), ficha(), luta=False)                               # sem inimigo, quem dissipou?
+    assert e.outra_ficha(ficha(efeito, efeito, som), ficha(efeito), luta=True)                  # o feitico ficou, o som tinha de ficar
+    assert e.outra_ficha(ficha(som), ficha(), luta=True)                                       # som sozinho nao se dissipa
+    assert e.outra_ficha(ficha(efeito, (45, 0, 0, 7, 40000, "SPWI312")), ficha(), luta=True)    # outro efeito nesse modo fica para sempre
+
+
 def test_som_marcado_pelo_golpe_novo_vem_com_ele():
     """normal-resto, 28/12: um SPIN839 confundiu UVT2 depois da recarga; o golpe era perdoado, o som marcado para o fim dele (174, modo 7) nao"""
     golpe, som = (128, 0, 0, 0x1000, 170610, "SPIN839"), (174, 0, 0, 7, 170610, "SPIN839")

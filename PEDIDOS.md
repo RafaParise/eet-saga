@@ -5,8 +5,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 141 |
-| Provado em cópia | 26 |
-| Em andamento | 114 |
+| Provado em cópia | 27 |
+| Em andamento | 113 |
 | Na fila | 9 |
 | Aguarda decisão | 5 |
 | Guardado para a versão 2 | 77 |
@@ -159,7 +159,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P326 | Analisar se a cópia p78/certa (ensaio dos mods de personagens) serve ou pode ser apagada | Ele recebe a recomendação com o motivo e o que se perde; a cópia só sai com o sim dele |
 | P358 | Liberar espaço no disco do PC, começando pelas cópias de prova velhas da EET | Df do /var/home com 40 GB livres ou mais, sem apagar cópia de que prova ou teste depende, nem jogo comprado sem o sim dele |
 
-## 🧪 Provado em cópia (26)
+## 🧪 Provado em cópia (27)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -187,10 +187,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P311 | Martelo de arremesso com dano de esmagamento; machado de arremesso com o tipo de dano do livro (corte, ou perfurante se a regra der) | Na versão final: 100% dos martelos e machados de arremesso com o tipo de dano do livro no golpe e no arremesso, por programa em 0, com a fonte; um de cada arremessado em jogo contra alvo resistente, com o dano conferido |
 | P317 | Todo feitiço, poder nato e habilidade especial pode ser dado a um personagem pelo EEKeeper e funciona nele como feitiço perfeito | Na versão final: catálogo em português com 100% dos poderes atribuíveis (código, nome, tipo, nível, o que faz, quem usa no jogo), igual nas listas do EEKeeper; programa em 0 para poder que só funciona no dono original; em jogo, pelo menos um de cada família (chefe, sacerdote, nato, racial, monstro) dado a um personagem, lançado, com o efeito medido e o save gravado e reaberto |
 | P319 | Revisar todos os kits de magos (principalmente os especialistas e o adivinhador), sacerdotes e druidas, o mestre das feras e todas as classes mal desenvolvidas, partindo dos relatos da internet sobre problemas, defeitos e regras não seguidas | Na versão final: docs com 100% dos kits do kitlist.2da mais as classes sem kit, começando pelos 9 de mago, os de clérigo, os 3 de druida e o mestre das feras: relatos com link e data, cada um conferido no arquivo ou em jogo; o que o livro dá e tira (livro e página), o arquivo original, o que o jogo faz hoje e a decisão; programa em 0 para diferença do livro sem motivo escrito; cada kit revisado criado e jogado nos níveis 1, 10 e 20, com os poderes usados e o save conferido |
+| P323 | Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece | Na versão final: docs com 100% das classes e kits e, em cada um, a linha 'BG3 / 5ª edição' lida em fonte com link (subclasse equivalente, poder, nível, número), o que entrou, convertido para a 2ª edição com a conta escrita, ou o motivo de não entrar; programa em 0 para classe ou kit sem a linha |
 | P328 | Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras | Na versão final: Mover-se em Silêncio alto e baixo, com o mesmo Esconder-se, dão resultados diferentes e medidos em partida (o que cada um faz, pelo livro com página ou link); vale para toda classe que tem a perícia (ladrão, patrulheiro, monge e kits); texto da perícia igual ao efeito |
 | P329 | Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais | Na versão final: docs com toda classe e kit que acha armadilha (tirados do jogo por programa), como cada um acha e o que consegue fazer com ela, pelo livro com página ou link; diferença medida em partida com a mesma armadilha para ladrão, xamã e monge; texto igual ao efeito; sem quebrar o P275 (quem acha também tenta desarmar) |
 
-## 🔨 Em andamento (114)
+## 🔨 Em andamento (113)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -267,7 +268,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P320 | Nenhuma classe ou kit melhor que os outros nem obrigatório: qualquer escolha diverte a saga inteira | Na versão final: comparação medida de 100% das classes e kits nos níveis 1, 10 e 20 (dano dado, dano levado, controle, cura e utilidade), com nenhum dominado em tudo por outro da mesma função; lista do que hoje só uma classe resolve (armadilha, fechadura, ressurreição, dreno, remover proteção mágica) e o outro caminho para cada um, provado em jogo; o que se acrescentar vem de livro oficial, com página, e nenhum kit original perde força |
 | P321 | Nenhum item, arma ou estilo de luta melhor que todos os outros | Na versão final: além de armas (P308, P309) e estilos (P313), programa que compara armaduras, escudos, elmos, mantos, anéis, amuletos, cintos, botas, luvas, varinhas e munição, por jogo da saga e por classe que usa: 0 item dominado em tudo por outro do mesmo encanto e do mesmo momento da história, fora os comuns e os motivos escritos; nenhum item obrigatório para vencer; nenhum original perde força |
 | P322 | Unificar e reescrever todas as classes, kits e habilidades numa regra só, pelos livros, usando também as edições novas (exemplo dele: discípulo de dragão com apoteose, voo e poderes), para ninguém ficar preso a uma classe, arma ou estilo jogando sozinho ou na dificuldade máxima | Na versão final: docs com cada classe e kit: o que vem da 2ª edição, o que vem de edição mais nova (livro e página) e por quê, com o número convertido para a 2ª edição; programa em 0 para diferença sem motivo escrito; texto da classe igual ao efeito; em partida na dificuldade máxima, cada classe e kit sozinho e em equipe num trecho obrigatório de cada jogo, com o save conferido |
-| P323 | Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece | Na versão final: docs com 100% das classes e kits e, em cada um, a linha 'BG3 / 5ª edição' lida em fonte com link (subclasse equivalente, poder, nível, número), o que entrou, convertido para a 2ª edição com a conta escrita, ou o motivo de não entrar; programa em 0 para classe ou kit sem a linha |
 | P324 | Monge, ladrão no fim da saga, mestre das feras e adivinhador fortes o bastante para jogar solo até o fim, com regra de livro | Na versão final: cada um dos quatro (e os kits deles) medido nos níveis 1, 10, 20 e 30 sem ser dominado em tudo por outro da mesma função; em partida na dificuldade máxima, sozinho, vence uma luta obrigatória do começo, do meio e do fim de cada jogo da saga, sem trapaça, save conferido; cada poder acrescentado com livro e página |
 | P325 | Regras das classes que um mestre de mesa reconheça: um livro de regras único da saga, sem poder inventado e sem duas regras que se contradigam | Na versão final: docs/LIVRO-DE-REGRAS.md com cada classe, kit e poder: livro, edição, página e a conversão feita; programa em 0 para poder no jogo sem linha no livro, linha sem poder no jogo ou número diferente entre os dois; texto do jogo igual ao efeito |
 | P327 | Junto das classes, reformular TODAS as habilidades passivas e perícias (skills) do jogo pelos manuais, livros e regras: os três casos que ele citou se fazem ao pé da letra e valem de modelo para tudo que é parecido | Na versão final: lista tirada do jogo por programa com 100% das perícias de ladrão, furtividade, canções, busca, expulsão, conhecimento, rastreio e passivas de cada classe e kit; em cada uma: o que faz hoje, o que o livro diz (título e página ou link), o que passa a fazer e a conta da conversão, ou o motivo de ficar igual; programa em 0 para perícia que só repete outra, passiva sem efeito medido ou texto diferente do efeito; cada uma vista em partida com save ou registro conferido |

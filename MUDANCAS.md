@@ -4,6 +4,16 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 30/12/2026
 
+- Causa do WeiDU lento
+- P370: duração do Detect Invisibility lida no livro
+- P323: toda ficha com a linha do Baldur's Gate 3, lida na fonte, e o conferidor passa a cobrar
+- ROTEIRO-FINAL: univo_vidente por último, com a tabela dos livros refeita
+- Merge branch 'trab-tel-estilos2'
+- Merge branch 'trab-tel-magias'
+- Merge branch 'trab-tel-guerra2'
+- AR5202 decidida
+- 2590, 2620 e grafia em prova; Defensor em simulação
+- P313: o rotulo '12 s depois' saia no instante da ordem; agora espera de verdade e a prova cobra o relógio do jogo
 - P370: proposta dos seis poderes com fonte e conta; P240: tabela do que nasce por tamanho de equipe
 - Merge branch 'trab-tel-brilho'
 - Merge branch 'trab-tel-estilos'
@@ -28,6 +38,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P367: o contato de cada um com o deus patrono, os atributos explicados e o que não fazia sentido
 - P366: quem captura e Baeloth; o djinni so na Fortaleza da Vela; cada captura com o seu motivo
 - P360 a P365: as seis biografias reescritas, com fontes, nomes e um motivo para o encontro; conferidor de 265 fatos
+- P303: guerra em 0 no notebook (história e tudo); o quinto save rápido vai por cima do primeiro, uso no segundo do save conta, e som de feitiço dissipado sai com ele
 - Refazer_aparencia: o univo_modelos e montado de novo, porque o pacote velho tirava os corpos novos da janela
 - Corpo_fica: números dos 26 modelos das racas novas; os 250 de antes não mudaram
 - P360 a P363: biografias da equipe revisadas, fatos oficiais, nomes e referencias dos Reinos
@@ -37,9 +48,11 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - Corpo_fica: a marca do corpo passa a nove bits (260 modelos e 16 antigos não cabiam em 255); número velho não muda
 - P239, 28 pontos com um bando dominante
 - Univo P313: nível 20 em partida, 27 de 28; a sobra do bônus se mede 12 s depois da ordem de trocar a arma
+- Univo P336: as 389 magias não lidas ganham papel ou motivo; achada uma que perde em tudo (Proteção contra os Elementos), com proposta
 - Racas: os blocos de uma instalação anterior saem do roteiro de mundo antes de entrarem os novos (o univo_eet guarda o baldur.bcs inteiro)
 - P314 com a lança suspensa em Dragonspear
 - Leva 17 montando
+- Univo P303: a prova da guerra não pula para sempre (224 pulos, 0 garras no PC) e conta quem agiu e caiu antes de gravar
 - Docs: a página da tabela 48 do DMG
 - P341: componente 2610, Faixas de Foco (5%) e Amuleto de Barreiras (20%) com o número da fonte; a conta do que se alcança respeita a marca de não cair
 - Gerar_racas: a confusão da pixie aceita a magia com efeito de quem conjura, e feitiço nosso copiado por outro mod da casa pode ser regravado

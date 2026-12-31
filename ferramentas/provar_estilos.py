@@ -124,7 +124,8 @@ def fases(E, cena_de, salva, cria, nivel):
     if nivel == 20:
         a, b = n - 2, n - 1
         out += [(100, " ".join(E(x) for x in (f'ActionOverride("uvza{a:02}",SelectWeaponAbility(SLOT_WEAPON1,0))', f'ActionOverride("uvza{b:02}",ReallyForceSpellRES("{FRACO}",Myself))'))), (300, "uvLog('ETAPA passa')"),
-                (300, " ".join(E(f'ActionOverride("uvza{i:02}",Attack("uvzc{i:02}"))') for i in (a, b))), (12000, "uvLog('ETAPA depois')"), *((ESPERA, f"uvLog('fraca{k}.')") for k in range(3))]
+                # a folga da fase vem DEPOIS dela: ate 30/12 o rotulo saia junto com a ordem
+                (12000, " ".join(E(f'ActionOverride("uvza{i:02}",Attack("uvzc{i:02}"))') for i in (a, b))), (100, "uvLog('ETAPA depois')"), *((ESPERA, f"uvLog('fraca{k}.')") for k in range(3))]
     return [*out, fim]
 
 
@@ -138,6 +139,17 @@ def fixo(dano):
     """a parte do dano que nao e dado nem bonus contra o tamanho; o "Roll" ja traz o encanto da arma. As partes do parentese contam uma a uma: com uma arma so o motor escreve "Hand bonus:0" e soma as partes
     assim mesmo (30/12/2026: dado 5, Forca 10, pericia 4, 2580 5, estilo 1 e 5 contra grandes deram 30 de dano)"""
     return sum(v for k, v in dano.items() if k in ("DamageMod", "Proficiency", "Melee bonus", "Effects", "Strength", "Berserk", "Hated Race") or k.startswith("Estilo"))
+
+
+def espera_no_jogo(log):
+    """os segundos de jogo entre a ordem da troca e o rotulo 'depois', pelo relogio da partida (15 por segundo); None se nao da para saber"""
+    giro, onde = None, {}
+    for x in re.finditer(r"m_sGlobalName=UVQGIRO,m_nValue=(\d+)|UVREF ETAPA (passa|depois)\b", log):
+        if x[1]:
+            giro = int(x[1])
+        elif giro is not None:
+            onde[x[2]] = giro
+    return (onde["depois"] - onde["passa"]) / 15 if len(onde) == 2 else None
 
 
 def limpo(log):
@@ -229,7 +241,11 @@ def main(argv=None):
         nomes = {i: tuple(g.nome_na_tela(a.copia, x[i]) for x in (GENTE, INIMIGOS)) for i in range(len(casos(nivel)))}
         hora = {k: max((struct.unpack_from("<I", d.v.gam_de(s).read_bytes(), 8)[0] for s in aqui.glob(f"{k}/000000001-*")), default=0) for k in ("s1", "s2")}  # s2 guarda tambem o save anterior
         rodadas = (hora["s2"] - hora["s1"]) / 6 if all(hora.values()) else 0
-        golpes = mc.registro(limpo((aqui / "jogo.log").read_text(encoding="utf-8", errors="replace")), {q: q for par in nomes.values() for q in par})
+        log = (aqui / "jogo.log").read_text(encoding="utf-8", errors="replace")
+        golpes = mc.registro(limpo(log), {q: q for par in nomes.values() for q in par})
+        if nivel == 20:
+            s = espera_no_jogo(log)
+            linhas.append((True if s and s >= 10 else None, f"nivel 20: da ordem da troca ao primeiro golpe contado passaram {s} s de jogo (10 ou mais)"))
         linhas += julgar(nivel, golpes, nomes, rodadas)
         for x, y in conta.dominados({q: conta.conta(nivel, q, 2) for q in conta.MAOS}):
             linhas.append(((nivel, x, y) in SABIDO, f"nivel {nivel}: pela conta, {x} e dominado por {y}" + (" (sabido, com motivo escrito)" if (nivel, x, y) in SABIDO else "")))

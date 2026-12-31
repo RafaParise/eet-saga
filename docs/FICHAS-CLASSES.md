@@ -35,6 +35,8 @@ Mago que protege a si e aos seus. Nenhum outro mago faz a equipe inteira apanhar
 
 Paga com: Não aprende nem lança Alteração nem Ilusão (jogo original). -15% para aprender de outras escolas (jogo original).
 
+**BG3 / 5ª edição.** Par de lá: [Abjuration School](https://bg3.wiki/wiki/Arcane_Ward). O que dá: 2: cada abjuração lançada soma o círculo dela a uma barreira, até 2 por nível, que desconta esse tanto de cada dano e perde 1; 6: a barreira serve a um aliado; 10: o descanso curto soma o nível. Não entra: o motor não soma pontos por escola nem desconta um por golpe. O papel fica com o Campo de proteção, do Pathfinder, que também cobre os aliados.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Escola de Abjuração | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03391.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
@@ -58,6 +60,8 @@ Mago que sabe antes. Não ganha dano: age primeiro, não é surpreendido e decid
 
 Paga com: Não aprende nem lança Conjuração (Player's Handbook; jogo original). -15% para aprender de outras escolas (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Presságio (nível 2; lá, dois dados sorteados no descanso, um terceiro no 6; trocam a rolagem de ataque ou de salvaguarda de alguém por perto); Terceiro olho (nível 10; lá, no 10, visão no escuro e ver o invisível, uma vez por descanso cada). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Escola de Adivinhação | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03393.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
@@ -75,6 +79,8 @@ Paga com: Não aprende nem lança Conjuração (Player's Handbook; jogo original
 A porta fechada: ninguém passa e ninguém o derruba. A 2ª edição não tem esse kit (o mais perto é a Guardiã do Lar, do Complete Book of Dwarves); a escada é a da 3.5.
 
 Paga com: Só anão (jogo original e 3.5). Mestre, quatro pontos, só em machado e martelo de guerra; nas outras, dois (jogo original). Na postura anda pela metade; no livro não sai do lugar.
+
+**BG3 / 5ª edição.** Par de lá: [nenhuma: o guerreiro de lá tem Arcane Archer, Battle Master, Champion e Eldritch Knight](https://bg3.wiki/wiki/Fighter). O que dá: nenhuma das quatro é de postura ou de defesa parada. Não entra: não há o que converter. A escada é a da 3.5, com o Pathfinder.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -98,6 +104,8 @@ Paga com: Só anão (jogo original e 3.5). Mestre, quatro pontos, só em machado
 O dano à distância do grupo. Já é forte no começo, então o que ganha vem tarde: um golpe de área, flechas que ferem quem exige arma mágica e defesa contra outros atiradores.
 
 Paga com: No máximo um ponto em arma corpo a corpo (jogo original). Não usa armadura de metal (jogo original). Não encanta animais (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Marca do Caçador (nível 1; lá, 1d6 a mais em cada golpe de arma na criatura marcada, passando a marca à próxima quando ela cai. No SRD 5.2 (https://www.dndbeyond.com/sources/dnd/free-rules/character-classes) o patrulheiro a lança desde o nível 1, sem gastar espaço, 2, 3, 4, 5 e 6 vezes por dia nos níveis 1, 5, 9, 13 e 17). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -129,6 +137,8 @@ Um golpe, um morto. O resto do tempo ele some e envenena.
 
 Paga com: Só 15 pontos de perícia por nível (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Ataque furtivo (nível 1; lá, uma vez por rodada, 1d6 a mais, e mais 1d6 a cada 2 níveis, em alvo com desvantagem de posição ou com aliado perto); Esquiva instintiva (nível 5; lá, no 5, uma vez por rodada, o ataque que o acerta causa metade do dano). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Golpe pelas costas | Dano x2 a x5 como todo ladrão, x6 no 17 e x7 no 21. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01506.htm) | x5 do 13 em diante | números do jogo original | já existe | sim |
@@ -157,6 +167,8 @@ O que sabe de tudo um pouco: canta, identifica, rouba, conjura até o 6º círcu
 
 Paga com: Só um ponto por arma e por estilo (jogo original). Não conjura de armadura e não usa escudo maior que broquel (jogo original). Tem de ser neutro em algum eixo (jogo original e 2ª edição).
 
+**BG3 / 5ª edição.** Entrou: Inspiração (nível 3; lá, soma um dado a uma jogada de um aliado: d6 no 1, d8 no 5 e d10 no 10; 3 usos, 4 no 5 e 5 no 8); Segredos mágicos (nível 10; lá, no 10 aprende duas magias de qualquer classe). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Canções | As seis canções dos bardos, no 1, 3, 5, 7, 9 e 11. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01508.htm) | canta por 3 rodadas antes da luta: +1 para acertar, nas salvaguardas ou +2 de moral | números do Icewind Dale 1, que são maiores | já existe | sim |
@@ -179,6 +191,8 @@ O bobo que ninguém consegue levar a sério nem enganar: confunde o inimigo e te
 
 Paga com: A canção dele não ajuda os aliados (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Palavras cortantes (nível 3; lá, no 3, tira 1d6 do ataque ou do dano de um inimigo, gastando uma inspiração). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Canções | As seis canções dos bardos, no 1, 3, 5, 7, 9 e 11, e a do bufão, que confunde, deixa lento e derruba. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01508.htm) | canta por 3 rodadas antes da luta: +1 para acertar, nas salvaguardas ou +2 de moral | números do Icewind Dale 1, que são maiores | já existe | sim |
@@ -200,6 +214,8 @@ Paga com: A canção dele não ajuda os aliados (jogo original).
 Aguenta mais que qualquer guerreiro e, na fúria, bate como gigante. O kit da 2ª edição não tem poder nenhum depois do nível 1: a escada dele é a da 3.5.
 
 Paga com: Sem armadura de placas (jogo original). No máximo especialização, dois pontos, em arma (jogo original). Na fúria, a classe de armadura fica 2 pontos pior.
+
+**BG3 / 5ª edição.** Entrou: Fúria que não cai (nível 11; lá, uma vez por descanso curto, ao cair a 0 em fúria fica com 1). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -227,6 +243,8 @@ O paladino contra dragões e demônios: não treme, não queima e segura o moral
 
 Paga com: Não usa arma de projétil (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Destruição Divina (nível 2; lá, gasta um espaço de magia: 2d8 radiante, mais 1d8 por círculo acima do 1º, até 5d8, desde o nível 2). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Caçador de monstros | +3 para acertar e no dano contra demônios e dragões. | [jogo original](https://adnd2e.fandom.com/wiki/Wyrmslayer_(Character_Kit)) | o Matador de Dragões soma o nível ao dano contra a espécie jurada e +1 contra os outros dragões maus | números do jogo original | já existe | sim |
@@ -251,6 +269,8 @@ Paga com: Não usa arma de projétil (jogo original).
 O dono do campo: arma o terreno antes, segura a presa e não a deixa fugir.
 
 Paga com: Só 20 pontos de perícia por nível (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Ataque furtivo (nível 1; lá, uma vez por rodada, 1d6 a mais, e mais 1d6 a cada 2 níveis, em alvo com desvantagem de posição ou com aliado perto); Esquiva instintiva (nível 5; lá, no 5, uma vez por rodada, o ataque que o acerta causa metade do dano). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -279,6 +299,8 @@ Expulsa como clérigo, não paralisa, não perde nível, e termina o lich que os
 
 Paga com: Não cura pelas mãos (jogo original e 2ª edição).
 
+**BG3 / 5ª edição.** Entrou: Destruição Divina (nível 2; lá, gasta um espaço de magia: 2d8 radiante, mais 1d8 por círculo acima do 1º, até 5d8, desde o nível 2). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Inimigo dos mortos | +3 para acertar e no dano contra mortos-vivos. | [jogo original](https://www.d20pfsrd.com/classes/core-classes/paladin/archetypes/paizo-paladin-archetypes/undead-scourge/) | o golpe sagrado vale em dobro contra mortos-vivos | números do jogo original | já existe | sim |
@@ -305,6 +327,8 @@ Paga com: Não cura pelas mãos (jogo original e 2ª edição).
 O sacerdote que ninguém cura melhor e que segura a linha contra mortos-vivos e medo. Os sacerdotes de um deus têm as magias de domínio; ele tem o Domínio da Vida e as perícias da Eminência. Hoje perde para oito kits, que têm tudo o que ele tem e mais.
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Sem magia de domínio e sem o poder próprio de um deus: é o preço de não ter kit.
+
+**BG3 / 5ª edição.** Entrou: Discípulo da Vida (nível 1; lá, o alvo recupera 2 + o círculo da magia a mais); Preservar a Vida (nível 2; lá, gasta uma carga de Canalizar Divindade e devolve 3 pontos por nível aos aliados); Curandeiro abençoado (nível 6; lá, você recupera 2 + o círculo da magia ao curar outro). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -344,6 +368,8 @@ Mago dos aliados chamados: os dele ficam mais tempo em campo e os do inimigo som
 
 Paga com: Não aprende nem lança Invocação, nem Adivinhação do 5º círculo em diante (jogo original). -15% para aprender de outras escolas (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Transposição (nível 6; lá, no 6, teleporta ou troca de lugar com um aliado, 1 vez por descanso longo; volta ao lançar conjuração). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Escola de Conjuração | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03392.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
@@ -367,6 +393,8 @@ Paga com: Não aprende nem lança Invocação, nem Adivinhação do 5º círculo
 Some na frente do inimigo, para o tempo e aparece do outro lado.
 
 Paga com: Não pode ser ordeiro (jogo original e 3.5). Golpe pelas costas menor: x2, e x3 do 9 em diante (jogo original). Só 20 pontos de perícia por nível, e não arma armadilhas (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Ataque furtivo (nível 1; lá, uma vez por rodada, 1d6 a mais, e mais 1d6 a cada 2 níveis, em alvo com desvantagem de posição ou com aliado perto); Esquiva instintiva (nível 5; lá, no 5, uma vez por rodada, o ataque que o acerta causa metade do dano). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -396,6 +424,8 @@ Feiticeiro que luta de perto: troca uma magia por círculo por corpo de dragão.
 
 Paga com: Uma magia a menos por círculo por dia (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Escamas (nível 1; lá, CA base 13 sem armadura; não acumula com Mage Armour); Vigor dracônico (nível 1; lá, +1 de vida por nível de feiticeiro); Afinidade elemental (nível 6; lá, soma o Carisma ao dano do elemento). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Cor do dragão | Escolhe uma das dez cores. Ela decide o elemento e a forma do sopro: negro ácido em linha, azul e bronze eletricidade em linha, verde ácido em cone, vermelho e dourado fogo em cone, branco e prateado frio em cone, latão fogo em linha, cobre ácido em linha. | [D&D 3.5 (SRD)](https://www.dandwiki.com/wiki/SRD:Dragon_Disciple) | escolhe a variedade no 1º nível da classe de prestígio | C1 não se aplica: a escolha é da linhagem, que o feiticeiro tem desde o início (Pathfinder e BG3 também no 1) | 214 (menu de escolha) que aplica um feitiço por cor; os poderes seguintes leem a cor | não |
@@ -419,6 +449,8 @@ Paga com: Uma magia a menos por círculo por dia (jogo original).
 O druida inteiro: muda de forma, tem as magias da terra e recupera o que gastou. Os três kits trocam parte disto por uma coisa só.
 
 Paga com: Só armadura e escudo sem metal, e as armas da lista do jogo. Só neutro (jogo original). Não expulsa mortos-vivos (Player's Handbook).
+
+**BG3 / 5ª edição.** Entrou: Recuperação natural (nível 2; lá, repõe magia fora de combate; o maior círculo é 1 no 2, 2 no 3, 3 no 5, 4 no 7 e 5 no 9); Magias da terra (nível 3; lá, no 3, 5, 7 e 9 escolhe um terreno e ganha as duas magias dele, sempre prontas); Passo da terra (nível 6; lá, terreno difícil não o atrasa e tem vantagem contra planta mágica que prende); Guarda da natureza (nível 10; lá, imune a doença e veneno, e ao encanto e ao medo de fada e elemental). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -450,6 +482,8 @@ Druida que chama e comanda animais. O espírito tem de segurar a linha de frente
 
 Paga com: Não tem as formas do druida comum, só a do próprio totem (jogo original, afrouxado pelo livro, que dá as duas). A forma do totem não cura, e a ferida dela continua no corpo humano (Complete Druid's Handbook). O totem é escolhido uma vez e não muda.
 
+**BG3 / 5ª edição.** Par de lá: [nenhum círculo dos quatro (Land, Moon, Spores, Stars) chama animal de totem; o parente mais perto é o bárbaro Wildheart](https://bg3.wiki/wiki/Wildheart). O que dá: 3: escolhe um coração de bicho (urso, águia, alce, tigre ou lobo), que muda a fúria dele. Não entra: lá o totem é a fúria do bárbaro, e este druida não tem fúria. Os poderes da 5ª edição dele vêm do Círculo do Pastor, que o Baldur's Gate 3 não traz.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Animal espiritual | Chama por 6 turnos um urso, lobo, leão ou cobra espiritual, 1 vez por dia e mais 1 a cada 5 níveis. Cresce no 3, 5, 7 e 10. | [jogo original](https://regalgoblins.com/2erules/CDH/DD05057.htm) | não existe no livro: é do Baldur's Gate 2 | fica o do jogo original | 67 (SPCL621) | sim |
@@ -466,6 +500,8 @@ Paga com: Não tem as formas do druida comum, só a do próprio totem (jogo orig
 Mago que tira o inimigo da luta sem matá-lo. O bônus da escola some contra quem é imune à mente; por isso os poderes extras enfraquecem em vez de dominar.
 
 Paga com: Não aprende nem lança Invocação nem Necromancia (jogo original). -15% para aprender de outras escolas (jogo original).
+
+**BG3 / 5ª edição.** Par de lá: [Enchantment School](https://bg3.wiki/wiki/Split_Enchantment). O que dá: 2: olhar que encanta e incapacita uma criatura, 1 vez por descanso longo; 6: quem o ataca é encantado e procura outro alvo; 10: o encanto de um alvo pega dois. Não entra: o olhar faz o mesmo que o Toque que atordoa; o motor não desvia um golpe; e o encanto em dois alvos pede uma cópia de cada magia da escola.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -490,6 +526,8 @@ Paga com: Não aprende nem lança Invocação nem Necromancia (jogo original). -
 O bardo de guerra: canta e o grupo inteiro bate mais forte, aguenta mais e, no fim, levanta quem caiu.
 
 Paga com: Bater Carteiras é um quarto do normal (jogo original).
+
+**BG3 / 5ª edição.** Par de lá: [College of Valour](https://bg3.wiki/wiki/College_of_Valour). O que dá: 3: um aliado soma 1d6 ao próximo ataque, dano, salvaguarda ou armadura (1d8 no 5, 1d10 no 10), com armadura média, escudo e armas marciais; 6: um ataque a mais. Não entra: o Canto de guerra já dá acerto e dano ao grupo inteiro o tempo todo, e o ataque a mais, medido na equipe de seis, tornava o escaldo obrigatório (P341).
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -516,6 +554,8 @@ O bardo que briga na frente: gira, desvia e aprende a bater duas vezes.
 
 Paga com: Metade do Conhecimento e metade de Bater Carteiras (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Ataque extra (nível 7; lá, ataque extra no 6). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Canções | As seis canções dos bardos, no 1, 3, 5, 7, 9 e 11, e a própria do espadachim. | [jogo original](https://regalgoblins.com/2erules/PHB/DD01508.htm) | canta por 3 rodadas antes da luta: +1 para acertar, nas salvaguardas ou +2 de moral | números do Icewind Dale 1, que são maiores | já existe | sim |
@@ -537,6 +577,8 @@ Paga com: Metade do Conhecimento e metade de Bater Carteiras (jogo original).
 O ladrão que luta de frente, com graça e areia nos olhos.
 
 Paga com: O golpe pelas costas dele não multiplica o dano (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Ataque furtivo (nível 1; lá, uma vez por rodada, 1d6 a mais, e mais 1d6 a cada 2 níveis, em alvo com desvantagem de posição ou com aliado perto); Audácia (nível 3; lá, +2 de iniciativa no 3, +3 no 5 e +4 no 10); Golpe sujo (nível 4; lá, no 4: areia nos olhos, desarmar e zombaria); Esquiva instintiva (nível 5; lá, no 5, uma vez por rodada, o ataque que o acerta causa metade do dano). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -565,6 +607,8 @@ Poucas magias, dobradas à vontade dele: acelera, reforça e lança calado. Hoje
 
 Paga com: Aprende poucas magias e não copia de pergaminho (jogo original). Nenhuma armadura (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Magia acelerada (nível 3; lá, por 3 pontos, a magia sai como ação bônus, e sobra a ação para outra); Magia reforçada (nível 3; lá, por 3 pontos, o alvo tem desvantagem na primeira salvaguarda); Magia sutil (nível 10; lá, por 1 ponto, lança mesmo calado; terceira escolha no 10). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Magia no sangue | Lança sem decorar, qualquer magia que saiba, e mais vezes por dia que o mago. | [jogo original](https://regalgoblins.com/2erules/) | lança sem preparar (3.5) | números do jogo original | já existe | sim |
@@ -589,6 +633,8 @@ Paga com: Aprende poucas magias e não copia de pergaminho (jogo original). Nenh
 O paladino do outro lado: veneno, desespero e um servo do abismo.
 
 Paga com: Tem de ser mau (jogo original e 3.5). Não cura pelas mãos nem lança magia de paladino (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Destruição Divina (nível 2; lá, gasta um espaço de magia: 2d8 radiante, mais 1d8 por círculo acima do 1º, até 5d8, desde o nível 2); Aura do ódio (nível 7; lá, no 7, soma o Carisma ao dano corpo a corpo dele e dos mortos-vivos e demônios por perto). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -615,6 +661,8 @@ Paga com: Tem de ser mau (jogo original e 3.5). Não cura pelas mãos nem lança
 O melhor com qualquer arma e o único que serve de tanque, arqueiro ou duelista sem trocar de ficha. Os kits trocam essa liberdade por um poder só.
 
 Paga com: Nenhum poder de fúria, kai ou resistência: o que tem vem de treino, sempre ligado ou uma vez por descanso. Sem magia e sem perícias de ladrão (Player's Handbook).
+
+**BG3 / 5ª edição.** Entrou: Retomar o fôlego (nível 1; lá, recupera 1d10 + o nível; volta em descanso curto). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -648,6 +696,8 @@ Mago que não é achado. Perde as magias de matar e ganha sumir, cegar e desfaze
 
 Paga com: Não aprende nem lança Necromancia, Invocação nem Abjuração (jogo original). -15% para aprender de outras escolas (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Ver o invisível (nível 6; lá, no 6, See Invisibility, volta no descanso curto); Eu ilusório (nível 10; lá, no 10, uma cópia ilusória se põe diante do golpe e o faz errar; volta no descanso curto). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Escola de Ilusão | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03395.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
@@ -671,6 +721,8 @@ Paga com: Não aprende nem lança Necromancia, Invocação nem Abjuração (jogo
 O fim da magia dos outros: dissipa, enxerga o que é falso e julga.
 
 Paga com: Não cura pelas mãos (jogo original e 2ª edição). Não lança magia de sacerdote (jogo original e 2ª edição). Não expulsa mortos-vivos (jogo original e 2ª edição).
+
+**BG3 / 5ª edição.** Entrou: Destruição Divina (nível 2; lá, gasta um espaço de magia: 2d8 radiante, mais 1d8 por círculo acima do 1º, até 5d8, desde o nível 2). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -697,6 +749,8 @@ Mago de dano. É o único que bate mais forte com o elemento, e paga sem Encanta
 
 Paga com: Não aprende nem lança Encantamento nem Conjuração (jogo original). -15% para aprender de outras escolas (jogo original).
 
+**BG3 / 5ª edição.** Par de lá: [Evocation School](https://bg3.wiki/wiki/Empowered_Evocation). O que dá: 2: os aliados não sofrem dano das invocações dele; 6: truque que fere mesmo quem resiste; 10: soma o modificador de Inteligência ao dano da invocação. A do 10 já está na ficha pela versão do Pathfinder (Magia intensa, desde o 1), e as duas não se somam. A do 2 pede uma cópia de cada magia de área; truque não existe na 2ª edição.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Escola de Invocação | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03396.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
@@ -716,6 +770,8 @@ Paga com: Não aprende nem lança Encantamento nem Conjuração (jogo original).
 O golpe mais certo e mais forte do grupo, sem armadura para errar. Nem a 2ª edição nem o Baldur's Gate 3 têm esse kit nas páginas lidas: as fontes são o Duelista da 3.5 e o Kensai do Pathfinder.
 
 Paga com: Sem armadura, escudo, elmo de guerra, manoplas nem braçais (jogo original e Pathfinder). Sem arma de projétil (jogo original). Não pode ser caótico (jogo original).
+
+**BG3 / 5ª edição.** Par de lá: [nenhuma: nem no guerreiro (Arcane Archer, Battle Master, Champion, Eldritch Knight) nem no monge (Drunken Master, Four Elements, Open Hand, Shadow)](https://bg3.wiki/wiki/Monk). O que dá: nenhuma das oito luta com a espada e sem armadura como ele. Não entra: não há o que converter. As fontes são o Duelista da 3.5 e o Pathfinder.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -740,6 +796,8 @@ Paga com: Sem armadura, escudo, elmo de guerra, manoplas nem braçais (jogo orig
 O que faz de tudo: mais pontos de perícia que qualquer kit de ladrão, golpe pelas costas inteiro e, no fim da saga, os truques do High-Level Campaigns, que é onde a 2ª edição resolve o ladrão de nível alto.
 
 Paga com: Armadura de couro ou mais leve para usar as perícias; armas da lista do ladrão (Player's Handbook e jogo original). O golpe pelas costas pede estar escondido ou atrás do alvo, e não vale contra quem é imune. Bate como ladrão: THAC0 sobe 1 a cada 2 níveis.
+
+**BG3 / 5ª edição.** Entrou: Ataque furtivo (nível 1; lá, uma vez por rodada, 1d6 a mais, e mais 1d6 a cada 2 níveis, em alvo com desvantagem de posição ou com aliado perto); Esquiva instintiva (nível 5; lá, no 5, uma vez por rodada, o ataque que o acerta causa metade do dano). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -777,6 +835,8 @@ A fúria que protege a mente: entra na luta contra magos quando os outros são d
 
 Paga com: Ao sair da fúria, -2 para acertar, no dano e na classe de armadura, e perde os 5 pontos de vida (jogo original; o livro também cansa). Não se especializa em arma à distância (o livro nem deixa usá-la em fúria). Não pode ser ordeiro (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Frenesi (nível 6; lá, gasta uma fúria: +2 no dano (+3 no 9) e um ataque como ação bônus, por 10 turnos); Presença que intimida (nível 10; lá, ação: amedronta um inimigo, e pode manter o medo). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Enfurecer | Por 1 turno, +1 para acertar, +3 no dano, 5 pontos de vida até o fim da fúria, e imune a encantamento, confusão, imobilizar, imbecilidade, medo, labirinto, aprisionamento, atordoar, dreno de nível e sono. 1 vez por dia e mais 1 a cada 4 níveis. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CFH/DD05140.htm) | +1 para acertar, +3 no dano, 5 pontos de vida; imune a encanto, sono, medo, comando e mais uma dúzia de feitiços | nenhuma nos números: são os do livro. O jogo original dava +2, +2, armadura e 15 pontos de vida, que no nível 1 dobravam a vida dele (P341). As imunidades ficam as do jogo | já existe | parcial |
@@ -801,6 +861,8 @@ O único que não abre mão de escola nenhuma. Tem uma magia a menos por círcul
 
 Paga com: Nenhuma armadura (jogo original). Uma magia a menos por círculo que os especialistas.
 
+**BG3 / 5ª edição.** Entrou: Recuperação arcana (nível 1; lá, repõe magia fora de combate; o maior círculo é 1 no 1, 2 no 3, 3 no 5, 4 no 7 e 5 no 9). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Todas as escolas | Aprende e lança magia das oito escolas. | [jogo original](https://regalgoblins.com/2erules/) | o mago escolhe de qualquer escola | números do jogo original | já existe | sim |
@@ -823,6 +885,8 @@ Paga com: Nenhuma armadura (jogo original). Uma magia a menos por círculo que o
 A sorte é a escola dele: aposta, puxa a sorte do outro, e às vezes explode.
 
 Paga com: 5% das magias saem com surto (jogo original). O nível de cada magia varia até 5 para cima ou para baixo (Tome of Magic).
+
+**BG3 / 5ª edição.** Entrou: Marés do caos (nível 1; lá, vantagem na próxima jogada; a magia seguinte tem 50% de surto em vez de 5%, e volta no descanso curto); Dobrar a sorte (nível 6; lá, por 2 pontos, 1d4 a favor ou contra a jogada de alguém); Caos controlado (nível 11; lá, quando um inimigo lança magia, provoca nele um surto). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -848,6 +912,8 @@ Contra quem lança feitiço, ninguém é pior de enfrentar; contra o resto, é u
 
 Paga com: Nenhum objeto mágico além de arma e armadura (jogo original). Fora da luta contra conjuradores não tem poder nenhum a mais.
 
+**BG3 / 5ª edição.** Par de lá: [o talento Mage Slayer, de qualquer classe](https://bg3.wiki/wiki/Mage_Slayer). O que dá: vantagem na salvaguarda contra magia lançada ao lado dele; um ataque de reação em quem lança ao lado; quem ele fere tem desvantagem para manter a concentração. A terceira parte já é o Golpe que cala do jogo original, mais forte (25% de falha por acerto), e a primeira é a Superstição do Pathfinder, que vale a qualquer distância. Reação não existe no motor.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Golpe que cala | Cada acerto num conjurador soma 25% de falha nos feitiços dele. | [jogo original](https://bg3.wiki/wiki/Mage_Slayer) | quem ele acerta tem desvantagem para manter a concentração | números do jogo original | já existe | sim |
@@ -871,6 +937,8 @@ Patrulheiro que luta em dupla com um animal que cresce com ele. Sozinho tem de f
 
 Paga com: Nenhuma armadura acima de couro batido (jogo original; o livro diz que ele começa só com couro). Armas: as que ele mesmo faz, machado, clava, adaga, dardo, azagaia, bordão, funda e lança (Complete Ranger's Handbook), mais os arcos que o jogo já libera. Espada, alabarda, martelo e maça-estrela seguem proibidas. A proibição de todo metal, que o jogo tem, não é do livro e sai.
 
+**BG3 / 5ª edição.** Entrou: Marca do Caçador (nível 1; lá, 1d6 a mais em cada golpe de arma na criatura marcada, passando a marca à próxima quando ela cai. No SRD 5.2 (https://www.dndbeyond.com/sources/dnd/free-rules/character-classes) o patrulheiro a lança desde o nível 1, sem gastar espaço, 2, 3, 4, 5 e 6 vezes por dia nos níveis 1, 5, 9, 13 e 17); Laço de combate (nível 5; lá, no 5, o companheiro soma o bônus de proficiência à CA e ao dano); Fúria bestial (nível 11; lá, no 11, um ataque a mais para os companheiros). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Companheiro animal | Escolhe um animal que o acompanha: urso, javali, corvo atroz, lobo ou aranha-lobo. Se cair, volta depois do descanso. | [AD&D 2ª edição](https://regalgoblins.com/2erules/CRH/DD05709.htm) | animais comuns ou gigantes como companheiros em qualquer nível, em número pelo Carisma; o que morre se repõe | um só, para não encher a tela; a lista dos cinco é a do Baldur's Gate 3, que o dá no 3 | 214 (menu de escolha) e 67 (criatura chamada), uma ficha por animal e faixa de nível | não |
@@ -891,6 +959,8 @@ Druida que luta transformado. Na forma tem de chegar perto do guerreiro em dano 
 
 Paga com: Nenhuma armadura (jogo original). Só o lobisomem e o lobisomem maior: nenhuma outra forma (jogo original). Por isso as formas elementais do Baldur's Gate 3 ficam de fora. Transformado, não lança magia nem usa item. Mudar de forma não cura: só ao voltar ao corpo humano recupera 1d4 (Complete Druid's Handbook).
 
+**BG3 / 5ª edição.** Entrou: Transformação de combate (nível 2; lá, no 2, assume a forma com a ação bônus); Vida da fera (nível 2; lá, a forma tem vida própria, que sobe a cada 2 níveis: o lobo vai de 18 no 2 a 97 no 12); Cura lunar (nível 2; lá, no 2, gasta espaços de magia para recuperar 1d8 por círculo, na forma); Garras que crescem (nível 4; lá, no 4, o lobo dá 1d6 a mais; o dado sobe um tamanho no 8 e outro no 12); Golpe primitivo (nível 6; lá, no 6, os ataques na forma vencem resistência e imunidade a dano não mágico). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Lobisomem | Vira lobisomem 1 vez por dia, mais 1 a cada 2 níveis, até 6 no 11: CA 1, Força 19, 2 ataques de 1d6, 20% de resistência à magia. | [jogo original](https://regalgoblins.com/2erules/CDH/DD05056.htm) | formas desde o 1 em vez do 7, e o dobro de vezes por dia; até o 7, só criatura com metade dos dados de vida do druida | fica o do jogo original: uma forma só, mais forte que as do livro no começo | 111 e 146 (SPCL643) | sim |
@@ -907,6 +977,8 @@ Paga com: Nenhuma armadura (jogo original). Só o lobisomem e o lobisomem maior:
 O monge que queima: raio, punho e corpo de luz, e o terror dos mortos-vivos.
 
 Paga com: Não tem a Palma Vibrante nem o Golpe Atordoante (jogo original). Só leal e bom (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Evasão (nível 7; lá, evasão no 7; no 2 na 3.5); Punhos mais vezes (nível 9; lá, paga 1 ponto de ki, e ele tem 1 por nível); Sol Maior mais vezes (nível 18; lá, magias mais fortes custam 3 e 4 pontos de ki). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -931,6 +1003,8 @@ Paga com: Não tem a Palma Vibrante nem o Golpe Atordoante (jogo original). Só 
 O monge de Shar: enxerga o falso, congela, cega e bate de dentro do escuro.
 
 Paga com: Só leal e mau (jogo original). Não cura pelas mãos (jogo original). Não tem o Golpe Atordoante (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Manto de sombra (nível 5; lá, no 5, fica invisível na penumbra); Passo da sombra (nível 6; lá, no 6, salta 18 metros entre sombras e tem vantagem no golpe seguinte); Evasão (nível 7; lá, evasão no 7; no 2 na 3.5); Golpe da sombra (nível 11; lá, no 11, golpe com salto e +3d8 psíquico, por 3 pontos de ki). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -960,6 +1034,8 @@ Monge que não se deixa atingir. A Velha Ordem é 'voltada à defesa', e diz-se 
 
 Paga com: Só tendência leal (Icewind Dale 2). Não tem o Golpe Atordoante: os usos dele viram Postura paciente (C11).
 
+**BG3 / 5ª edição.** Entrou: Postura paciente (nível 2; lá, no 2, 1 ponto de ki e a ação bônus: por 1 turno, quem ataca tem desvantagem, e o monge tem vantagem em Destreza); Curar a si mesmo (nível 7; lá, no 6, cura 3 por nível, só em si, e devolve metade do ki); Tranquilidade (nível 11; lá, no 11, depois do descanso longo, santuário permanente até atacar). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 2 | Postura paciente | Por 1 rodada, +5 na classe de armadura e na salvaguarda contra sopro. 1 vez por dia no 2 e mais 1 no 5, no 9 e a cada 4 níveis. | [Baldur's Gate 3 (5ª edição)](https://bg3.wiki/wiki/Patient_Defence) | no 2, 1 ponto de ki e a ação bônus: por 1 turno, quem ataca tem desvantagem, e o monge tem vantagem em Destreza | C1, C2, C11 e C13 | 0 (classe de armadura) e 36 (sopro), por 6 s | não |
@@ -982,6 +1058,8 @@ Paga com: Só tendência leal (Icewind Dale 2). Não tem o Golpe Atordoante: os 
 Monge de Ilmater que toma para si a dor dos outros: cura cedo, não cai e fica mais perigoso ferido. Três fontes: os níveis próprios da ordem (Champions of Valor, 3.5, p. 36), o sacerdote de Ilmater da 2ª edição (Faiths & Avatars) e o Campeão Martirizado (Player's Guide to Faerûn, 3.5). As três foram lidas em transcrição de fã, não no livro: números prováveis. O Baldur's Gate 3 não tem monge do sofrimento.
 
 Paga com: Só Leal e Bom, Neutro e Bom ou Leal e Neutro (Icewind Dale 2). Não tem a Mente Serena, a proteção contra encantos do nível 9 (SPCL817): o livro da ordem a troca pela cura do 3. Não tem a cura própria do nível 7 (SPCL815): o livro da ordem também a troca. A do 3 fica no lugar, não se somam. Não tem a Palma Vibrante do 13 (SPCL820): os níveis do Campeão Martirizado não contam como de monge, e quem os toma no 6 não chega a ela até o 20.
+
+**BG3 / 5ª edição.** Par de lá: [Way of the Open Hand](https://bg3.wiki/wiki/Wholeness_of_Body). O que dá: 6: cura 3 pontos por nível de monge e devolve metade do ki, 1 vez por descanso longo; 11: até o primeiro ataque do dia ninguém o fere. Não entra: a cura dele já vem da ordem (Curar pelas mãos, 2 por nível no 3, três níveis antes), e as duas juntas dariam 5 por nível. Ki não existe no motor.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -1009,6 +1087,8 @@ Paga com: Só Leal e Bom, Neutro e Bom ou Leal e Neutro (Icewind Dale 2). Não t
 O corpo como arma. Fraco até o 11 e forte depois: o que ganha aqui vem cedo.
 
 Paga com: Não usa armadura nem escudo (jogo original e livros). Um ponto por arma, e só as de ladrão de uma mão (jogo original). Tem de ser leal (jogo original e livros).
+
+**BG3 / 5ª edição.** Entrou: Postura paciente (nível 2; lá, por 1 turno, os ataques contra ele têm desvantagem); Evasão (nível 7; lá, evasão no 7; no 2 na 3.5); Curar a si mesmo (nível 7; lá, cura 3 vezes o nível no 6). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -1039,6 +1119,8 @@ Mago da vida e da morte: manda em mortos-vivos, levanta os seus e não perde ní
 
 Paga com: Não aprende nem lança Ilusão nem Encantamento (jogo original). -15% para aprender de outras escolas (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Servos mortos (nível 6; lá, no 6, ganha Animate Dead, levanta um corpo a mais, e cada servo tem vida a mais igual ao nível); Acostumado à morte (nível 10; lá, no 10, a vida máxima não pode ser reduzida). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Escola de Necromancia | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03397.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
@@ -1063,6 +1145,8 @@ Paga com: Não aprende nem lança Ilusão nem Encantamento (jogo original). -15%
 A sentinela: ninguém o pega de surpresa, e a guarda dele vale para o grupo.
 
 Paga com: As de todo paladino: leal e bom, dois pontos por arma no máximo.
+
+**BG3 / 5ª edição.** Entrou: Destruição Divina (nível 2; lá, gasta um espaço de magia: 2d8 radiante, mais 1d8 por círculo acima do 1º, até 5d8, desde o nível 2). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -1089,6 +1173,8 @@ O que sofre no lugar dos outros: as mãos dele tiram qualquer mal, não só o fe
 
 Paga com: As de todo paladino: leal e bom, dois pontos por arma no máximo.
 
+**BG3 / 5ª edição.** Entrou: Destruição Divina (nível 2; lá, gasta um espaço de magia: 2d8 radiante, mais 1d8 por círculo acima do 1º, até 5d8, desde o nível 2). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Curar pelas Mãos | Cura 2 pontos por nível, 1 vez por dia. | [jogo original](https://adnd2e.fandom.com/wiki/Laying_On_Hands_(CPaH)) | 2 pontos por nível, 1 vez por dia | igual ao livro | já existe | sim |
@@ -1114,6 +1200,8 @@ O paladino que enfrenta mago: resiste à magia, dissipa e lança as dele mais de
 
 Paga com: As de todo paladino: leal e bom, dois pontos por arma no máximo.
 
+**BG3 / 5ª edição.** Entrou: Destruição Divina (nível 2; lá, gasta um espaço de magia: 2d8 radiante, mais 1d8 por círculo acima do 1º, até 5d8, desde o nível 2). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Curar pelas Mãos | Cura 2 pontos por nível, 1 vez por dia. | [jogo original](https://adnd2e.fandom.com/wiki/Laying_On_Hands_(CPaH)) | 2 pontos por nível, 1 vez por dia | igual ao livro | já existe | sim |
@@ -1137,6 +1225,8 @@ Paga com: As de todo paladino: leal e bom, dois pontos por arma no máximo.
 O paladino que mais vezes derruba um inimigo mau com um golpe só. Os kits trocam isso por uma especialidade.
 
 Paga com: Tem de ser leal e bom; se cair, perde os poderes (jogo original). Não passa de dois pontos em arma nenhuma (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Destruição Divina (nível 2; lá, gasta um espaço de magia: 2d8 radiante, mais 1d8 por círculo acima do 1º, até 5d8, desde o nível 2); Golpe divino maior (nível 11; lá, no 11, todo golpe corpo a corpo soma 1d8 radiante). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -1165,6 +1255,8 @@ Paga com: Tem de ser leal e bom; se cair, perde os poderes (jogo original). Não
 O caçador que conhece a presa: duas armas, furtividade, magia de druida e o melhor acerto do grupo contra quem ele escolheu caçar.
 
 Paga com: Tem de ser bom (jogo original). Não passa de dois pontos em arma nenhuma (jogo original). Só se esconde sem armadura ou com couro, até o cravejado (jogo original e 2ª edição).
+
+**BG3 / 5ª edição.** Entrou: Marca do Caçador (nível 1; lá, 1d6 a mais em cada golpe de arma na criatura marcada, passando a marca à próxima quando ela cai. No SRD 5.2 (https://www.dndbeyond.com/sources/dnd/free-rules/character-classes) o patrulheiro a lança desde o nível 1, sem gastar espaço, 2, 3, 4, 5 e 6 vezes por dia nos níveis 1, 5, 9, 13 e 17). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -1200,6 +1292,8 @@ O patrulheiro da cidade e da masmorra: some, abre a luta pelas costas, acha arma
 
 Paga com: Não usa armadura mais pesada que couro cravejado (jogo original). Golpe pelas costas menor que o do ladrão (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Marca do Caçador (nível 1; lá, 1d6 a mais em cada golpe de arma na criatura marcada, passando a marca à próxima quando ela cai. No SRD 5.2 (https://www.dndbeyond.com/sources/dnd/free-rules/character-classes) o patrulheiro a lança desde o nível 1, sem gastar espaço, 2, 3, 4, 5 e 6 vezes por dia nos níveis 1, 5, 9, 13 e 17); Mortalha umbral (nível 3; lá, no 3, some quando está na sombra; volta num descanso curto); Emboscador (nível 3; lá, no 3, +3 de iniciativa); Mente de ferro (nível 7; lá, no 7, proficiência nas salvaguardas de Sabedoria e Inteligência); Rajada do perseguidor (nível 11; lá, no 11, quando erra um golpe, dá outro de graça). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Passo de sombra | +20 em Esconder-se nas Sombras e em Mover-se em Silêncio. | [jogo original](https://regalgoblins.com/2erules/) | Complete Ranger's Handbook, Stalker: +10% nas duas, com a chance inteira também na cidade e na masmorra | números do jogo original | já existe | sim |
@@ -1230,6 +1324,8 @@ O tirano: não sente medo, e faz os outros sentirem desde o primeiro nível.
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Só mau, ou leal e neutro (jogo original).
 
+**BG3 / 5ª edição.** Par de lá: [nenhuma: Bane não está entre os 23 deuses que o clérigo de lá escolhe](https://bg3.wiki/wiki/Cleric). O que dá: os outros deuses maus da lista são Gruumsh, Laduguer, Lolth, Talos, Tiamat e Vlaakith. Não entra: não há domínio dele para converter. As fontes são o Complete Priest's Handbook e a 3.5.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
@@ -1250,6 +1346,8 @@ Paga com: Só armas de contusão (Player's Handbook e jogo original). Só mau, o
 A sentinela. Vê tudo, não é pego de surpresa e, de todos os sacerdotes, é o que mais golpeia.
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Só leal e bom, leal e neutro, leal e mau ou neutro (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Clarão protetor (nível 1; lá, por reação, um atacante tem desvantagem; no 6 vale para ataque contra aliado). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -1279,6 +1377,8 @@ O que aguenta por todos: a dor não o para, e o corpo de quem ele toca aguenta o
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Só bom sem ser caótico, ou leal e neutro (jogo original). Não veste armadura nem escudo e não expulsa mortos-vivos (Faiths & Avatars).
 
+**BG3 / 5ª edição.** Par de lá: [Life Domain, que lá é o de Ilmater](https://bg3.wiki/wiki/Life_Domain). O que dá: 1: cura 2 mais o círculo da magia a mais; 2: cura 3 por nível em aliados; 6: quem cura outro recupera 2 mais o círculo; 8: dano radiante no golpe. Não entra: estes poderes já são os do clérigo puro nestas fichas, e a dele tem onze, com Fôlego do mártir (dobra os pontos de vida) no lugar da cura em massa. Lá o domínio também dá armadura pesada, o contrário do voto de pobreza dele.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Magias de domínio | Uma magia por dia em cada círculo, escolhida entre duas do deus, do 1 ao 17, fora as memorizadas. | [D&D 3.5 (SRD)](https://cayzle.com/3Esrd/cleric.html) | uma magia de domínio em cada círculo que consegue lançar, além das outras | nenhuma: já é uma por círculo | inatas UVG, uma por círculo | sim |
@@ -1306,6 +1406,8 @@ O amanhecer contra o que é da noite: o melhor contra mortos-vivos, e a luz dele
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Só bom ou neutro (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Radiância do Amanhecer (nível 2; lá, 2d10 mais o nível em inimigos a até 9 metros, metade com Constituição). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
@@ -1331,6 +1433,8 @@ Paga com: Só armas de contusão (Player's Handbook e jogo original). Só bom ou
 O sacerdote dos ladrões: engana, some, e faz o ladrão do grupo sumir melhor.
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Nunca bom, nem leal e neutro (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Bênção do trapaceiro (nível 1; lá, um aliado por vez tem vantagem em furtividade, até o descanso longo); Duplicata (nível 2; lá, ilusão por 10 turnos; a até 3 metros dela os aliados atacam com vantagem); Manto de sombras (nível 6; lá, gasta uma carga e some na penumbra); Golpe divino (nível 8; lá, uma vez por turno, 1d8 a mais). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -1360,6 +1464,8 @@ O que sabe tudo: identifica, convence, e ninguém lhe confunde a cabeça.
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Só tendência com um lado neutro (jogo original).
 
+**BG3 / 5ª edição.** Par de lá: [Knowledge Domain, que lá é mesmo o de Oghma](https://bg3.wiki/wiki/Knowledge_Domain). O que dá: 1: proficiência dobrada em dois saberes; 2: proficiência em todas as perícias de um atributo; 6: ler pensamentos e falar com animais; 8: Sabedoria no dano do truque. Não entra: são testes de conversa e de perícia que a saga não faz, e truque não existe na 2ª edição. O Saber de Oghma (+5) e a Língua de todos já fazem esse papel.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
@@ -1387,6 +1493,8 @@ A lua sobre o grupo: ninguém dele fica preso, a magia escorrega, e ele enxerga 
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Só bom sem ser leal, ou caótico e neutro (jogo original).
 
+**BG3 / 5ª edição.** Par de lá: [Life Domain e Knowledge Domain, os dois que lá ela tem](https://bg3.wiki/wiki/Life_Domain). O que dá: Vida, 1: cura 2 mais o círculo da magia a mais; 2: cura 3 por nível em aliados; 6: quem cura outro recupera 2 mais o círculo; 8: dano radiante no golpe. Não entra: estes poderes de cura já são os do clérigo puro nestas fichas (Discípulo da Vida, Preservar a Vida, Curandeiro abençoado), e o papel dela é a lua (nada a prende, a magia escorrega). O Conhecimento são testes de conversa.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
@@ -1410,6 +1518,8 @@ Paga com: Só armas de contusão (Player's Handbook e jogo original). Só bom se
 A tempestade em pé. Quem o golpeia leva o raio de volta, e os raios dele batem mais forte.
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Só mau sem ser leal, ou caótico e neutro (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Ira da tempestade (nível 1; lá, reação: 2d8 de raio ou trovão em quem o ataca, metade com salvaguarda); Ira destrutiva (nível 2; lá, gasta uma carga e o dano de raio ou trovão sai no máximo); Golpe divino (nível 8; lá, uma vez por turno, 1d8 a mais). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -1439,6 +1549,8 @@ O sacerdote que luta na primeira fila e leva os guerreiros do grupo à fúria.
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Só caótico ou neutro (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Sacerdote da guerra (nível 1; lá, 3 ataques a mais por dia como ação bônus; 4 no 5, 5 no 8 e 6 no 11); Golpe divino (nível 8; lá, uma vez por turno, 1d8 a mais). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Expulsar Mortos-Vivos | Afasta mortos-vivos e, com nível bastante, destrói. | [jogo original](https://regalgoblins.com/2erules/SP/DD02953.htm) | os clérigos afastam mortos-vivos e, ao subir, destroem alguns | nenhuma: já é a regra da 2ª edição | tabela do jogo | sim |
@@ -1463,6 +1575,8 @@ Paga com: Só armas de contusão (Player's Handbook e jogo original). Só caóti
 A mão da justiça: acerta quando não pode errar, e ninguém do lado dele perde a coragem.
 
 Paga com: Só armas de contusão (Player's Handbook e jogo original). Só leal e bom, neutro e bom ou leal e neutro (jogo original).
+
+**BG3 / 5ª edição.** Entrou: Golpe guiado (nível 2; lá, gasta uma carga e soma 10 à jogada de ataque); Bênção do deus da guerra (nível 6; lá, dá os +10 ao ataque de um aliado próximo); Golpe divino (nível 8; lá, uma vez por turno, 1d8 a mais). Conta e link na tabela.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
@@ -1490,6 +1604,8 @@ Mago que muda o corpo, o seu e o dos outros. O mais versátil: cresce em atribut
 
 Paga com: Não aprende nem lança Abjuração nem Necromancia (jogo original). -15% para aprender de outras escolas (jogo original).
 
+**BG3 / 5ª edição.** Entrou: Pedra do transmutador (nível 6; lá, no 6, faz uma pedra que dá a quem a leva: visão no escuro, +3 m de passo, resistência a um elemento ou proficiência em Constituição; uma só por vez). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Escola de Alteração | Uma magia a mais por círculo; +15% para aprender da escola; +2 para resistir a ela; -2 na salvaguarda do alvo. | [jogo original](https://regalgoblins.com/2erules/SM/DD03398.htm) | vantagens normais do especialista | +2 e -2 são do jogo original; o livro dá +1 e -1, ou +2 e -2 com 8 pontos | tabelas do jogo | sim |
@@ -1513,6 +1629,8 @@ Druida que ataca com magia de mago e formas venenosas. Tem de ser o druida que m
 
 Paga com: Nenhuma armadura acima de couro (jogo original; é também a regra do druida no livro). -2 em Força e Constituição na criação (jogo original). O livro não tem esta pena, só -1 de reação: fica, porque sem ela o vingador teria tudo do druida comum e mais, sem pagar nada.
 
+**BG3 / 5ª edição.** Entrou: Recuperação natural (nível 2; lá, no 2, recupera espaços de magia fora de combate, com 1 carga; 2 no 3, 3 no 5, 4 no 7, 5 no 9 e 6 no 11); Passo da terra (nível 6; lá, no 6, terreno difícil não atrasa e há vantagem contra plantas mágicas que prendem); Proteção da natureza (nível 10; lá, no 10, imune a veneno e doença, e elementais e fadas não o encantam nem amedrontam). Conta e link na tabela.
+
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|
 | 1 | Magia da terra ferida | Ganha uma magia de mago por círculo, 1 vez por dia cada: Esfera Cromática no 1, Teia no 3, Raio no 5, Invisibilidade Melhorada no 7, Caos no 9 e Cadeia de Raios no 11. | [jogo original](https://bg3.wiki/wiki/Circle_of_the_Land) | círculo da Terra: do 3 ao 9, magias fora da lista do druida sempre prontas, entre elas Teia, Raio e Invisibilidade Maior | fica a lista do jogo original; o círculo da Terra só confirma que druida com magia de mago é regra de livro | 171 (SPDR101 a SPDR601) | sim |
@@ -1527,6 +1645,8 @@ Paga com: Nenhuma armadura acima de couro (jogo original; é também a regra do 
 Quem fala com os espíritos: chama-os dançando e, uma vez por dia, cada tipo deles lhe deve um favor.
 
 Paga com: Só armadura de couro ou pele, e escudo pequeno (jogo original). Aprende poucas magias, como o feiticeiro (jogo original).
+
+**BG3 / 5ª edição.** Par de lá: [nenhuma: não há xamã entre as classes](https://bg3.wiki/wiki/Classes). O que dá: a lista de classes de lá não o traz. Não entra: não há o que converter. As fontes são o Spells & Magic e o Complete Book of Humanoids.
 
 | Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |
 |---|---|---|---|---|---|---|---|

@@ -7,7 +7,9 @@ Duas partidas, na dificuldade dele (Legado de Bhaal):
 Quem usou o que sai do SAVE. Na copia, cada magia, pocao, varinha e poder de quem luta deixa em quem usa um marcador inofensivo (efeito 206) que vence DURA segundos depois: a hora de vencer
 menos DURA e o segundo do uso. A contingencia vai na ficha dos magos, dos dois lados, como o feitico a grava (efeito 232, ao ser atingido ou abaixo de metade da vida), e solta uma Pele de Pedra marcada.
 Mede quadros por segundo a cada segundo de luta e o maior buraco entre dois quadros (o tempo de resposta). Grava no meio da luta, RECARREGA e segue lutando; no fim passa o tempo e procura efeito preso.
-O que NAO e do jogo, e por que: a equipe tem vida de sobra e nao morre (sem o protagonista o jogo nao grava), a espera de 3 minutos entre as ondas e encurtada, e as ordens da equipe sao do programa, que tambem poe o discipulo ao lado do inimigo ate a primeira garra acertar.
+O que NAO e do jogo, e por que: a equipe tem vida de sobra e nao morre (sem o protagonista o jogo nao grava), a espera de 3 minutos entre as ondas e encurtada, e as ordens da equipe sao do programa, que tambem poe o discipulo ao lado do inimigo, ate a primeira garra acertar ou por 3 vezes: o pulo cancela o golpe em curso, e repetido para sempre ele nunca bate (30/12, no PC: 224 pulos, 0 garras,
+e os trolls da 1a onda, que so morrem de fogo ou acido, ficaram de pe quando a varinha acabou).
+No `tudo` ha mais um save, aos 12 s de luta: quem cai some do save com os usos dele, e contar so quem sobreviveu ate gravar media a morte, nao a luta (7 partidas: 104 vivos ao gravar, 27 inimigos contados; 81 vivos, 15).
 Uso: python3 ferramentas/provar_guerra.py COPIA DESTINO [--caso historia,tudo] [--minimo 20] [--normal] [--so-comparar] [--md ARQ]     (~5 min o `tudo`, ate 25 min a `historia`)
 Saida 0 = tudo certo; 1 = defeito; 2 = a partida nao acabou (queda ou trava: ver jogo.log).
 """
@@ -224,7 +226,7 @@ def lugares(l, quantos):
 
 
 MOTOR = r"""
-uvQd, uvPior, uvJan, uvUlt, uvMede = 0, 0, 0, nil, nil
+uvQd, uvPior, uvJan, uvUlt, uvMede, uvPulos = 0, 0, 0, nil, nil, 0
 local uvAntes = uvTick
 -- um quadro da tela do mundo = uma chamada. Buraco maior que 1,5 s com cena no meio nao e quadro lento: sai como 'salto', e quem julga e o programa
 function uvTick()
@@ -262,7 +264,7 @@ function uvLuta()
       local s = m[(uvR - 1) % #m + 1]
       uvEu(q, 'SpellRES("' .. s[1] .. '",' .. (s[2] == 'eu' and 'Myself' or 'NearestEnemyOf(Myself)') .. ')') feito = true
     end
-    if k == 3 and not feito and uvEspia < 3 then uvEu(q, 'ClearActions(Myself)') uvEu(q, 'JumpToObject(NearestEnemyOf(Myself))') end  -- como quem usa as Asas: a pe, 45 aliados tapam o caminho (30/12)
+    if k == 3 and not feito and uvEspia < 3 and uvPulos < 3 then uvPulos = uvPulos + 1 uvEu(q, 'ClearActions(Myself)') uvEu(q, 'JumpToObject(NearestEnemyOf(Myself))') end  -- como quem usa as Asas: a pe, 45 aliados tapam o caminho (30/12)
     uvEu(q, 'AttackOneRound(NearestEnemyOf(Myself))')
   end
   local t = {}
@@ -286,6 +288,7 @@ function uvLaco(laco, grava, depois)
     if b == 42 and uvVez == 1 and uvPortao then uvVao(uvPortao[1], uvPortao[2]) end
     if not uvMede then uvMede = 'e' .. b end
     if uvVez % 4 == 2 then uvLuta() end
+    if b == uvQuando and uvCedo > 0 and not uvGuardou and t - uvDesde > uvCedo then uvGuardou = true uvParaMedir() uvA('SaveGame(1)') uvLog('gravou0') end
     if b == uvQuando and not uvGravou and t - uvDesde > uvAos then
       if uvEspia == 1 then uvLog('sem_sopro') end
       if uvEspia < 3 then uvEspia = 3 uvLog('sem_garras') end
@@ -296,17 +299,17 @@ function uvPoe(nome, x) uvA('SetGlobal("' .. nome .. '","GLOBAL",' .. x .. ')') 
 """
 
 
-def extra(l, gente, quando, aos, prazo, portao):
+def extra(l, gente, quando, aos, prazo, portao, cedo=0):
     def tab(xs):
         return "{" + ",".join(xs) + "}"
     magias = ["{}"] + [tab(f"{{'{n}','{a}'}}" for n, a in ordens(l, f)) for _, f in gente]
     varinhas = ["false"] + [tab(f"'{n}'" for n in mochila(f) if n.startswith("wand")) if any(n.startswith("wand") for n in mochila(f)) else "false" for _, f in gente]
     return MOTOR + (f"uvMagias, uvVarinhas = {tab(magias)}, {tab(varinhas)}\nuvSopro, uvGarras = {tab(map(repr, SOPRO))}, {tab(map(repr, GARRAS))}\n"
                     f"uvNomes, uvFogueira, uvPortao = {tab(map(repr, TIPOS))}, {{{FOGUEIRA[0]},{FOGUEIRA[1]}}}, {f'{{{PORTAO[0]},{PORTAO[1]}}}' if portao else 'nil'}\n"
-                    f"uvQuando, uvAos, uvPrazo = {quando}, {aos}, {prazo}\n")
+                    f"uvQuando, uvAos, uvPrazo, uvCedo = {quando}, {aos}, {prazo}, {cedo}\n")
 
 
-def fases(chegada):
+def fases(chegada, cedo=0):
     """o comeco, a volta da luta (que se repete), a gravacao no meio com a recarga, e o fim. Os numeros das fases contam de 1"""
     salva = E("SaveGame(1)")
     ini = [(2000, " ".join(E(f'SetGlobal("{n}","GLOBAL",{x})') for n, x in (("Chapter", 10), ("bd_battle", 0), ("bd_plot", 391)))),
@@ -315,7 +318,7 @@ def fases(chegada):
     grava, depois = laco + 1, laco + 10
     meio = [(3000, "uvLog('pose') " + E(f'ActionOverride("{AVARIEL}",MoveViewObject(Myself,INSTANT))')),
             (3000, "uvLog('pose2') " + E(f'ActionOverride("{DISCIPULO}",MoveViewObject(Myself,INSTANT))') + f" for _, s in ipairs(uvSopro) do uvEu('\"{DISCIPULO}\"', 'SpellRES(\"' .. s .. '\",NearestEnemyOf(Myself))') end"), (6000, salva), (500, "uvLog('gravou1')"), (1000, E('SetGlobal("UVSUJO","GLOBAL",1)')),
-            (12000, "loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida')"), (6000, salva), (500, "uvLog('gravou2')"), (500, f"uvN = {laco}")]
+            (12000, f"loadScreen:LoadGame('000000001-(Abdel)-Gravação-Rápida{'-2' if cedo else ''}')"), (6000, salva), (500, "uvLog('gravou2')"), (500, f"uvN = {laco}")]
     fim = [(6000, "uvLog('acabou')"), (6000, salva), (500, "uvLog('gravou3')"), (ef.ASSENTA, E("AdvanceTime(9000)")), (ef.ASSENTA, ""), (6000, salva), (500, "uvLog('fim')")]
     return [(ms, pe.SOLTA + x) for ms, x in [*ini, (1500, f"uvLaco({laco},{grava},{depois})"), *meio, *fim]]
 
@@ -362,6 +365,24 @@ def usos(s):
     return sorted(out, key=lambda x: x[3])
 
 
+def com_os_caidos(cedo, meio):
+    """os usos de `meio` mais os de quem agiu ate o save de cedo e ja nao esta la. A mesma pessoa conta uma vez: quem tem o mesmo nome e os mesmos usos ate a hora do save de cedo e ela; na duvida, a de mesmo nome"""
+    ate, hora, sobra, quem = usos(cedo), cedo["hora"], {}, {}
+    de = lambda us: {q: (q.split("#")[0], sorted(u[2:] for u in us if u[1] == q and u[3] <= hora)) for q in sorted({u[1] for u in us})}  # noqa: E731
+    for q, x in de(ate).items():
+        sobra.setdefault(x[0], []).append((q, x[1]))
+    depois = usos(meio)
+    for q, (nome, antes) in de(depois).items():
+        if antes and (ha := sobra.get(nome)):
+            quem[q] = ha.pop(next((k for k, (_, x) in enumerate(ha) if x == antes), 0))[0]
+    ja = {}
+    for u in ate:
+        ja.setdefault(u[1], []).append(u[2:])
+    novo = lambda q, t, s: s > hora or s == hora and (t, s) not in ja.get(quem.get(q, q), ())  # noqa: E731  no segundo do save, o que ele nao tem veio depois dele
+    nome = lambda q: quem.get(q, f"{q} depois" if "#" in q else q)  # noqa: E731  so quem e da area tem numero que muda; o da equipe e um so
+    return sorted([*ate, *((lado, nome(q), t, s) for lado, q, t, s in depois if novo(q, t, s))], key=lambda x: x[3])
+
+
 def melhor(us, janela):
     """(quando, {lado: {pessoas}}, {lado: Counter dos tipos}) da janela com mais gente do lado que tem menos"""
     best = (-1, 0, {}, {})
@@ -388,7 +409,7 @@ def totais(log):
     return {TIPOS[k]: int(x) for k, x in re.findall(r"(\w+)=(\d+)", ult[-1])} if ult else {}
 
 
-def julgar(caso, snaps, log, minimo):
+def julgar(caso, snaps, log, minimo, cedo=None):
     """([defeitos], [linhas do relatorio])"""
     ruim, diz = [], []
     meio, voltou, acabou, depois = (snaps[k] for k in SNAPS)
@@ -399,6 +420,9 @@ def julgar(caso, snaps, log, minimo):
     if perdeu := sorted({13, 23, 33, 27, 37} & set(estados)):
         diz.append(f"uma onda passou pela equipe (estados {perdeu}), e a batalha seguiu pelo caminho da retirada")
     us = usos(meio)
+    if cedo:
+        so_vivos, us = {u[1] for u in us}, com_os_caidos(cedo, meio)
+        diz.append(f"agiram ate gravar: {len({u[1] for u in us})} pessoas, contra {len(so_vivos)} que o save do meio ainda guarda")
     for janela, exige in ((JANELA, caso == "tudo"), (RODADA, False)):
         quando, quem, tipos = melhor(us, janela)
         for q in ("aliado", "inimigo"):
@@ -412,7 +436,10 @@ def julgar(caso, snaps, log, minimo):
         diz.append("sem foto na hora certa: " + ", ".join(perdidas))
     tot = totais(log)
     diz.append("usos na partida inteira: " + ", ".join(f"{k} {x}" for k, x in tot.items()))
-    ruim += [f"ninguem usou {k} na partida inteira" for k in (*PEDIDOS, "sopro", "garras e mordida") if not tot.get(k)]
+    ruim += [f"ninguem usou {k} na partida inteira" for k in PEDIDOS if not tot.get(k)]
+    # o pedido e usar na luta, com foto: quem prova e a batalha do jogo (`historia`). No `tudo` o discipulo fica debaixo de dezenas de golpes, e dano interrompe o sopro
+    if falta := [k for k in ("sopro", "garras e mordida") if not tot.get(k)]:
+        (diz if caso == "tudo" else ruim).append("ninguem usou " + " nem ".join(falta) + " na partida inteira" + (": quem prova e a historia" if caso == "tudo" else ""))
     if DISCIPULO in meio["equipe"] and not any(e[5] == APOTEOSE for e in meio["equipe"][DISCIPULO]["efeitos"]):
         ruim.append("o discipulo de dragao esta sem a apoteose na ficha")
     if AVARIEL not in meio["equipe"] or not any(u[1] == AVARIEL for u in us):
@@ -490,12 +517,14 @@ def main(argv=None):
             for x in o.base.iterdir():
                 (base / x.name).write_bytes(gam if x.name.lower() == "baldur.gam" else x.read_bytes())
             prazo = 1400 if caso == "historia" else 420
-            fs = fases([(4000, VESTE)] if caso == "historia" else campo(l))
-            ajuda = extra(l, gente, 22 if caso == "historia" else 42, 25000 if caso == "historia" else 36000, prazo * 1000, caso == "historia")
+            cedo = 12000 if caso == "tudo" else 0
+            fs = fases([(4000, VESTE)] if caso == "historia" else campo(l), cedo)
+            ajuda = extra(l, gente, 22 if caso == "historia" else 42, 25000 if caso == "historia" else 36000, prazo * 1000, caso == "historia", cedo)
+            n = int(cedo > 0)
             espera = lambda n, k: f"log:UVREF.{n} " * k  # noqa: E731
             longe = prazo // 40 + 2
-            passos = (espera("chegou", 3) + "foto:chegou " + espera("(soprou|sem_sopro)", longe) + "foto:sopro foto:sopro2 " + espera("(garras|sem_garras)", longe) + "foto:garras " + espera("pose", longe) + "foto:avariel " + espera("pose2", 2) + "espera:1 foto:discipulo " + espera("gravou1", 2) + "saves:gravou1,1 " + espera("gravou2", 3) + "saves:gravou2,2 foto:luta2 "
-                      + espera("acabou", longe) + "foto:acabou " + espera("gravou3", 2) + "saves:gravou3,3 " + espera("fim", 4) + "saves:fim,4 foto:fim")
+            passos = (espera("chegou", 3) + "foto:chegou " + espera("(soprou|sem_sopro)", longe) + "foto:sopro foto:sopro2 " + espera("(garras|sem_garras)", longe) + "foto:garras " + espera("pose", longe) + "foto:avariel " + espera("pose2", 2) + "espera:1 foto:discipulo " + espera("gravou1", 2) + f"saves:gravou1,{1 + n} " + espera("gravou2", 3) + f"saves:gravou2,{2 + n} foto:luta2 "
+                      + espera("acabou", longe) + "foto:acabou " + espera("gravou3", 2) + f"saves:gravou3,{3 + n} " + espera("fim", 4) + f"saves:fim,{4 + n} foto:fim")
             r = p.rodar(o.copia, o.destino, {caso: fs}, {caso: passos}, base=base, extra=ajuda, ganchos=ef.CONVERSA, juntos=1, ini=(f"Game Options/BD_NIGHTMARE_MODE={int(not o.normal)}",),
                         prazo=2 * prazo + 300, postos=lambda: postos(o.copia.resolve(), l, [f for _, f in gente]))
             print(*(z for z in r[caso] if z.startswith(("ERRO", "PRAZO", "estado", "nao veio"))), sep="\n")
@@ -515,7 +544,12 @@ def main(argv=None):
             print(f"SEM PROVA: a partida nao chegou em '{SNAPS[len(snaps)]}'")
             pior = 2
             continue
-        ruim, diz = julgar(caso, snaps, log, o.minimo)
+        cedo = None
+        if "UVREF gravou0" in log:  # o primeiro dos saves rapidos do meio
+            cedo = ler(min((o.destino / caso / "gravou1").glob("000000001-*"), key=lambda x: x.name))
+        elif caso == "tudo":
+            print("aviso: sem o save de cedo, quem agiu e caiu fica fora da conta")
+        ruim, diz = julgar(caso, snaps, log, o.minimo, cedo)
         print(*diz, *(f"DEFEITO: {x}" for x in ruim), *([] if ruim else ["tudo certo"]), sep="\n")
         f = o.destino / caso / "rodada.json"
         r = json.loads(f.read_text()) if f.is_file() else {}

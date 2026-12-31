@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """fichas_classes.py - confere docs/fichas-classes.json e escreve docs/FICHAS-CLASSES.md. Pedidos P319, P322, P323, P325 (28/12/2026).
 
-Reprova: poder sem fonte, sem conversao, sem efeito do motor, nivel fora de 1 a 40, edicao desconhecida, poder repetido; e lista a classe ou kit que ainda
+Reprova: poder sem fonte, sem conversao, sem efeito do motor, nivel fora de 1 a 40, edicao desconhecida, poder repetido; classe sem a linha do
+Baldur's Gate 3 (P323: um poder com essa edicao, ou o campo "bg3" com o par de la, o que ele faz e por que nao entrou, com link); e lista a classe ou kit que ainda
 nao tem ficha (a lista vem de docs/CLASSES-TABELA.md, que sai do jogo instalado).
 Uso: python3 ferramentas/fichas_classes.py [--md]      sai 0 so quando 100% das classes e kits tiverem ficha sem defeito
 """
@@ -36,9 +37,24 @@ def defeitos(d):
             vistos.add(p.get("nome"))
         if not vistos:
             saida.append(f"{kit}: ficha sem poder")
+        b = c.get("bg3")
+        if not b and not any(p.get("edicao") == "BG3" for p in c.get("poderes", [])):
+            saida.append(f"{kit}: sem a linha do Baldur's Gate 3")
+        if b:
+            saida += [f"{kit}: a linha do Baldur's Gate 3 sem {k}" for k in ("par", "diz", "veredito") if not str(b.get(k, "")).strip()]
+            if not str(b.get("fonte", "")).startswith("https://bg3.wiki/"):
+                saida.append(f"{kit}: a linha do Baldur's Gate 3 sem link do bg3.wiki")
         if not c.get("desvantagens"):
             saida.append(f"{kit}: sem desvantagem escrita")
     return saida
+
+
+def linha_bg3(c):
+    """o que o Baldur's Gate 3 deu a esta classe, ou o motivo de nao dar (P323)"""
+    ps = [p for p in c["poderes"] if p["edicao"] == "BG3"]
+    b = c.get("bg3")
+    entrou = "Entrou: " + "; ".join(f"{p['nome']} (nível {p['nivel']}; lá, {p['livro']})" for p in sorted(ps, key=lambda x: x["nivel"])) + ". Conta e link na tabela." if ps else ""
+    return "**BG3 / 5ª edição.** " + " ".join(x for x in (entrou, f"Par de lá: [{b['par']}]({b['fonte']}). O que dá: {b['diz']}. {b['veredito']}" if b else "") if x)
 
 
 def do_jogo(tabela):
@@ -53,7 +69,7 @@ def md(d, faltam):
          f"Com ficha: {len(d['classes'])}. Sem ficha: {len(faltam)}.", "", "## Como se converte de uma edição para a outra", ""]
     s += [f"- **{k}.** {v}" for k, v in d["conversoes"].items()]
     for kit, c in sorted(d["classes"].items(), key=lambda x: x[1]["nome"]):
-        s += ["", f"## {c['nome']} (`{kit}`, {c['base']}): {c['estado']}", "", c["papel"], "", "Paga com: " + " ".join(c["desvantagens"]), "",
+        s += ["", f"## {c['nome']} (`{kit}`, {c['base']}): {c['estado']}", "", c["papel"], "", "Paga com: " + " ".join(c["desvantagens"]), "", linha_bg3(c), "",
               "| Nível | Poder | Regra | Fonte | O livro diz | Conversão | No motor | Hoje no jogo |", "|---|---|---|---|---|---|---|---|"]
         for p in sorted(c["poderes"], key=lambda x: x["nivel"]):
             s.append(f"| {p['nivel']} | {p['nome']} | {p['regra']} | [{EDICOES[p['edicao']]}]({p['fonte']}) | {p['livro']} | {p['conversao']} | {p['motor']} | {p['hoje'].replace('nao', 'não')} |")

@@ -179,3 +179,33 @@ def test_area_que_pulsa_soma_os_pulsos():
 def test_regua_da_partida():
     """a conta bate com o dano que a partida mediu (29/12/2026, nivel 20, um alvo que falha em tudo)"""
     assert q.regua(q.JOGO) == []
+
+
+def test_ganhar_poucos_segundos_nao_e_papel():
+    """30/12: Protecao contra os Elementos dura 84 s e a Barreira Elemental 78, que faz tudo o mais e protege do acido"""
+    curta, longa = m(ef(30, p1=75, quando=0, dur=78)), m(ef(30, p1=75, quando=0, dur=84))
+    assert q.motivos(longa, curta) and q.motivos(longa, curta, folga=1 - q.POUCO) == []
+    assert q.motivos(m(ef(30, p1=75, quando=0, dur=90)), curta, folga=1 - q.POUCO)
+
+
+def circulo(**xs):
+    return {n: (1, 7, n, 0) for n in xs}, {n: {20: x} for n, x in xs.items()}
+
+
+def test_papel_o_que_so_ela_faz_e_o_que_faz_melhor():
+    ma, ms = circulo(cega=m(ef(74, quando=0, dur=24)), raio=m(ef(dados=4, lados=6)), bola=m(ef(dados=6, lados=6)), copia=m(ef(dados=4, lados=6)))
+    assert q.papel("cega", ma, ms) == ("só ela no círculo: cega por 24 s", True)
+    frase, tem = q.papel("bola", ma, ms)
+    assert tem and "mais forte" in frase and "3 do círculo" in frase
+    assert q.papel("raio", ma, ms) == ("", False)  # empata com a copia e perde da bola
+
+
+def test_papel_nao_vale_por_enfeite_nem_confunde_somar_com_por():
+    ma, ms = circulo(a=m(ef(dados=1, lados=6), ef(145, quando=0, dur=6)), b=m(ef(dados=2, lados=6)))
+    assert q.papel("a", ma, ms) == ("", False)  # so ela impede de lancar magia, e isso e defeito, nao papel
+    ma, ms = circulo(soma=m(ef(44, p1=5, quando=0, dur=600)), poe=m(ef(44, p1=18, p2=1, quando=0, dur=600)))
+    assert q.papel("soma", ma, ms)[1] and q.papel("poe", ma, ms)[1]
+
+
+def test_dano_que_deixa_com_pouca_vida_sai_assim():
+    assert q.faz(m(ef(p1=3, p2=1))[0])[0] == "deixa com 3 de vida"

@@ -23,6 +23,16 @@ class Fichas(unittest.TestCase):
         for x in ("falta fonte", "C99 nao existe", "fora de 1 a 40"):
             self.assertIn(x, r)
 
+    def test_toda_classe_tem_a_linha_do_baldurs_gate_3(self):
+        d = copy.deepcopy(D)
+        del d["classes"]["KENSAI"]["bg3"]
+        d["classes"]["SHAMAN"]["bg3"]["fonte"] = "https://example.com"
+        r = " ".join(f.defeitos(d))
+        self.assertIn("KENSAI: sem a linha do Baldur's Gate 3", r)
+        self.assertIn("SHAMAN: a linha do Baldur's Gate 3 sem link do bg3.wiki", r)
+        self.assertIn("**BG3 / 5ª edição.**", f.linha_bg3(D["classes"]["KENSAI"]))
+        self.assertIn("(nível ", f.linha_bg3(D["classes"]["PALADIN"]))
+
     def test_le_a_classe_pura_e_o_kit_da_tabela(self):
         self.assertEqual(f.do_jogo("| Classe ou kit | Vida |\n| MAGE | 4 |\n| MAGE: DIVINER | 4 |\n| MAGE | 8 |\n"), ["MAGE", "DIVINER"])
 

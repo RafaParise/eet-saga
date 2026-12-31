@@ -378,7 +378,11 @@ def outra_ficha(a, b, luta=False, janela=(0, 0)):
     tem = lambda f: collections.Counter(e[:4] + e[5:] for e in f["efeitos"])  # noqa: E731
     # o que dispara uma vez so, marcado para o fim do feitico (modo 7), dispara e sai; janela: (hora de gravar, hora de reler). Outro efeito desse modo teria de ficar
     tocou = collections.Counter(e[:4] + e[5:] for e in a["efeitos"] if e[0] in UMA_VEZ and e[3] == 7 and janela[0] * BATIDAS < e[4] <= (janela[1] + 1) * BATIDAS)
-    sumiu = [e for e in tem(a) - tem(b) - tocou if e[3] not in (0, 0x1000) and e[0] != 333]
+    sumiu = [e for e in (tem(a) - tem(b) - tocou).elements() if e[3] not in (0, 0x1000) and e[0] != 333]
+    if luta:  # dissipado no meio da luta (inquisidor inimigo, 30/12): os efeitos com hora do feitico saem todos, e o som do fim dele junto. Se sobrou algum, o som tinha de ficar
+        tinha, tem_ainda = ({e[4:] for e in f["efeitos"] if e[3] in (0, 0x1000)} for f in (a, b))  # (hora, feitico): o que nao se dissipa vence noutra hora
+        foi = collections.Counter(e[:4] + e[5:] for e in a["efeitos"] if e[0] == 174 and e[3] == 7 and e[4:] in tinha - tem_ainda)
+        sumiu = list((collections.Counter(sumiu) - foi).elements())
     fogo = any(e[0] == 333 or e[3] in (0, 0x1000) for e in tem(a))
     return bool(sumiu or tem(b) - tem(a) - tem({"efeitos": golpe}) or a["estado"] != b["estado"] or a["vida"] != b["vida"] and not (fogo or luta and b["vida"] < a["vida"]))
 
