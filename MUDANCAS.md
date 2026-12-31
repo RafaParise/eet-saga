@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- P369: olhos acesos dos seis (componente 2700), corpo próprio de cada um, biblioteca da cor e prova em partida
 - P384 provado em copia; prova do Trono aceita a forma do Matador so no herói; Trono e Fossos no veredito das biografias
 - Junta trab-tel-biografia: P384 no Trono e do Black Pits ao Baldur's Gate; prova do Trono conhece o 2140
 - P384: a prova da biografia vai ao Trono e do Black Pits ao BG1; provar_trono aceita a Mudança para Matador do 2140, uma vez so
@@ -939,7 +940,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 - P205: os três feitiços do mago desvairado conferidos nos arquivos
 - P224: poderes de Bhaal voltam com a alma (1340, em prova); P199: kits do IWD2 so com o que tem fonte (1370, por instalar)
 - P89: espelho da escolha por vaga e dados da janela de talentos
-- P191: textos das racas como a tabela do jogo original (Carisma do anão, trancas do elfo, armadilhas do halfling, dardos)
+- P191: textos das racas como a tabela do jogo original (Carisma do anão, tranças do elfo, armadilhas do halfling, dardos)
 - P206, P169, P191: borda verde da escola nos geradores da interface; componentes 1330 (cena do Sarevok) e 1350 (racas pelos livros)
 - P89: segunda arma e inimigo perto lidos pela própria pessoa
 - Partes 1 a 3 do 1350 prontas para entrar

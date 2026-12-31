@@ -5,9 +5,9 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Situação | Quantidade |
 |---|---|
 | Concluído | 143 |
-| Provado em cópia | 28 |
+| Provado em cópia | 30 |
 | Em andamento | 124 |
-| Na fila | 10 |
+| Na fila | 8 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
@@ -161,7 +161,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P368 | Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto | Tabela com cada característica da ficha, do retrato e do texto e o trecho da biografia que a desenvolve, para os 6; ele leu e aprovou |
 | P371 | Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora | Cada uma das 6 tem causa, escolha e consequência da saída, coerente com o deus patrono, a captura por Baeloth e as outras cinco; ele leu e aprovou |
 
-## 🧪 Provado em cópia (28)
+## 🧪 Provado em cópia (30)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -192,6 +192,8 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P323 | Baldur's Gate 3 também é fonte das classes, junto de BG1, BG2, Icewind Dale 1 e 2, dos livros e das edições atuais: cada classe e kit refeito com o que a versão mais bem resolvida dele oferece | Na versão final: docs com 100% das classes e kits e, em cada um, a linha 'BG3 / 5ª edição' lida em fonte com link (subclasse equivalente, poder, nível, número), o que entrou, convertido para a 2ª edição com a conta escrita, ou o motivo de não entrar; programa em 0 para classe ou kit sem a linha |
 | P328 | Mover-se em Silêncio com efeito próprio, mais do que apenas complementar o Esconder-se nas Sombras | Na versão final: Mover-se em Silêncio alto e baixo, com o mesmo Esconder-se, dão resultados diferentes e medidos em partida (o que cada um faz, pelo livro com página ou link); vale para toda classe que tem a perícia (ladrão, patrulheiro, monge e kits); texto da perícia igual ao efeito |
 | P329 | Procurar armadilhas diferente em cada classe que tem a habilidade: o do ladrão, o do xamã e o do monge não são iguais | Na versão final: docs com toda classe e kit que acha armadilha (tirados do jogo por programa), como cada um acha e o que consegue fazer com ela, pelo livro com página ou link; diferença medida em partida com a mesma armadilha para ladrão, xamã e monge; texto igual ao efeito; sem quebrar o P275 (quem acha também tenta desarmar) |
+| P369 | Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário | Foto de cada um dos 6 em jogo e no inventário com os olhos acesos na cor da biografia; só os personagens dele têm |
+| P372 | Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um | Para cada um dos 6: lista do que o retrato mostra (roupa, cabelo, pele, enfeites, olhos) e foto do corpo em jogo e do inventário com cada item da lista, ou o limite do motor escrito e dito a ele |
 | P384 | Bug antigo do jogo: no meio da saga as biografias somem ou todas viram a da sexta personagem (a Bodil); acontece no Baldur's Gate e no Icewind Dale | Causa provada no motor ou no save; na versão final, os seis com a biografia certa depois de criar, salvar, carregar, mudar de área, dispensar e chamar de volta, e de cada passagem entre jogos, conferido por programa que lê a biografia de cada um no save; vale também para equipe criada na tela e para personagem importado |
 
 ## 🔨 Em andamento (124)
@@ -323,7 +325,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P387 | Recrutáveis com classe, kit ou especialização própria onde a história, os livros e as regras sustentarem (exemplos dele: Jaheira harpista, a meu critério; Montaron guerreiro e assassino, ou só assassino), inclusive especialização dentro da multiclasse, para não haver guerreiro genérico | Programa lista 100% dos recrutáveis da saga com a classe de hoje, a proposta, a fonte (fala do jogo, livro ou material cortado) e o veredito: muda ou fica, com motivo; nenhum fica melhor que a classe original (P341); cada mudado sobe de nível e atravessa os jogos em partida sem perder poder, perícia nem item; falas e enredo intactos; ele leu a lista antes |
 | P388 | Mod público que torna o Sarevok Deathbringer (e os parecidos, de classe dos companheiros): achar, revisar contra as regras e os livros e aproveitar o que servir | Docs com cada mod achado (autor, endereço, versão, licença), o que faz, o que bate e o que não bate com os livros, e o veredito; o aproveitado instala na saga sem conflito com os nossos componentes, provado em partida |
 
-## 📋 Na fila (10)
+## 📋 Na fila (8)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -331,8 +333,6 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P91 | Recrutáveis e equipe criada na saga toda, sem exceção | Na versão final: um recrutável e um criado levados por todos os jogos (BG1, SoD, BG2, ToB, IWD1, IWD2), provas de passagem e viagem em 0 |
 | P303 | Auditoria completa de fechamento usando a guerra de Siege of Dragonspear contra o exército da Caelar: dezenas de pessoas atacando ao mesmo tempo com magias, contingências, varinhas e poções, para testar desempenho, funcionamento e a luta, com a elfa Avariel entre os que lutam e as classes já corrigidas | Na versão final: a batalha de Dragonspear jogada do começo ao fim na dificuldade dele, com dezenas dos dois lados usando magia, contingência, varinha e poção no mesmo momento, contados no save; quadros por segundo e tempo de resposta medidos (mínimo e médio) e escritos em docs; sem queda, sem efeito preso, save grava e abre no meio; a elfa Avariel na equipe e um discípulo de dragão com a apoteose, o sopro, as garras e a mordida usados na luta, com foto; saída 0. É a última prova antes de fechar |
 | P359 | Todas as sessões, o notebook e o Claude Duet trabalham só no EET até terminar, sem pedir /clear | Pedidos pronto sai 0; até lá, nenhuma sessão nossa em outro projeto e o Duet com tarefa do EET na mão enquanto tiver crédito |
-| P369 | Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário | Foto de cada um dos 6 em jogo e no inventário com os olhos acesos na cor da biografia; só os personagens dele têm |
-| P372 | Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um | Para cada um dos 6: lista do que o retrato mostra (roupa, cabelo, pele, enfeites, olhos) e foto do corpo em jogo e do inventário com cada item da lista, ou o limite do motor escrito e dito a ele |
 | P373 | Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate | Foto de cada tela com os 6: rosto inteiro, centrado e nítido em cada tamanho, sem corte nem distorção; programa confere medida e arquivo dos três tamanhos |
 | P374 | Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão | Na versão final: docs com cada raça nova jogável, cada característica com fonte (livro e página, ou Baldur's Gate 3/5ª edição com a conta da conversão) e a história dela nos Reinos; programa em 0 para característica sem fonte; equipe_de_racas.py em 0 (nenhuma obrigatória nem morta); efeito de cada uma medido em jogo, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core |
 | P375 | As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela | Na versão final: as provas em jogo do P314 (chefes com as armas fracas) e do P324 (sozinho) refeitas no Legado de Bhaal, com a dificuldade lida do save ou do jogo no registro da prova, saída 0. Fala dele em 30/12/2026, 21h04, na sessão do univo-core: 'eu só jogo nessa dificuldade' |

@@ -215,8 +215,14 @@ def com_convidados(pasta):
     except Exception as e:  # noqa: BLE001
         print(f"sem o conserto das biografias: {e}")
         so6 = None
-    if so or so2 or so3 or so4 or so5 or so6:
-        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3, so4, so5, so6) if x)
+    try:  # P369: a cor dos olhos dos seis, so com o componente 2700
+        import olhos
+        so7 = olhos.compilar() if tem_marca(pasta, olhos.MARCA) and olhos.convidados.serve(pasta) else None
+    except Exception as e:  # noqa: BLE001
+        print(f"sem a cor dos olhos: {e}")
+        so7 = None
+    if so or so2 or so3 or so4 or so5 or so6 or so7:
+        amb["LD_PRELOAD"] = " ".join(str(x) for x in (amb.get("LD_PRELOAD"), so, so2, so3, so4, so5, so6, so7) if x)
     return amb
 
 

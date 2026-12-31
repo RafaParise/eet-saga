@@ -15,9 +15,9 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 | Situação | Pedidos | Parte |
 |---|---|---|
 | ✅ Concluído | 143 | 46,4% |
-| 🧪 Provado em cópia | 28 | 9,0% |
+| 🧪 Provado em cópia | 30 | 9,7% |
 | 🔨 Em andamento | 124 | 40,2% |
-| 📋 Na fila | 10 | 3,2% |
+| 📋 Na fila | 8 | 2,5% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -474,10 +474,10 @@ Ainda sem lugar nas seções acima.
 - P366 🔨 Biografias: quem captura cada um dos seis é o Baeloth em pessoa; o djinni só onde o lugar é muito difícil de acessar, como a Fortaleza da Vela; as seis revistas e coerentes com a história e o contexto
 - P367 🔨 Biografias: desenvolver o que torna cada um especial (como mostram os atributos) e o contato direto com o deus patrono; corrigir o que estiver errado, ruim ou sem sentido no texto dele
 - P368 ✅ Biografias: nova revisão; a história contempla e desenvolve as características de cada um (os olhos brilhantes, a aparência do retrato, os dons), e só isso por enquanto
-- P369 📋 Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário
+- P369 🧪 Olhos brilhantes dos seis nos modelos únicos deles: no avatar em jogo e no boneco do inventário
 - P370 🔨 Habilidades especiais ou passivas só dos personagens dele, tiradas da história de cada um (exemplo dele: a Valkyrja escuta o zumbido da rocha)
 - P371 ✅ Biografias: o melhor motivo e enredo para a saída de casa ou a tragédia que levou cada um para fora
-- P372 📋 Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um
+- P372 🧪 Roupas e características dos seis no corpo em jogo e no boneco do inventário idênticas às do retrato de cada um
 - P373 📋 Retratos dos seis nas versões pequena, média e grande perfeitamente enquadradas e alinhadas, a partir da imagem da biografia: inventário, ficha, barra da equipe e combate
 - P374 📋 Raças novas (ogro, orc, kobold e as demais) revistas e reescritas no mesmo padrão das classes: livro, história de Forgotten Realms e Baldur's Gate 3 de referência, como o Discípulo de Dragão
 - P375 📋 As provas de luta valem na dificuldade em que ele joga: Legado de Bhaal (e Heart of Winter no Icewind Dale); toda classe forte o bastante para não limitar as escolhas nela
@@ -527,6 +527,7 @@ Ainda sem lugar nas seções acima.
 - Componente 2670: Itens inventados por autor de mod com o número que tem fonte, e o texto igual ao que fazem
 - Componente 2680: A mesma criatura com o mesmo desenho também dentro do Baldur's Gate e nos casos que faltavam do Icewind Dale, no passo de sempre
 - Componente 2690: A biografia de cada personagem da equipe pronta, entregue ao começar a partida
+- Componente 2700: Olhos acesos dos seis personagens da equipe pronta, no corpo em jogo e no boneco da mochila
 
 # Por dentro do projeto
 
@@ -541,9 +542,9 @@ Ainda sem lugar nas seções acima.
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
 | [PEDIDOS.md](PEDIDOS.md) | Os 388 pedidos, com critério de aceite e estado |
-| [COMPONENTES.md](COMPONENTES.md) | Os 221 componentes, um a um |
+| [COMPONENTES.md](COMPONENTES.md) | Os 222 componentes, um a um |
 
-Em números: 866 programas em Python e 3594 testes automáticos.
+Em números: 869 programas em Python e 3601 testes automáticos.
 
 ## Como o trabalho é conferido
 

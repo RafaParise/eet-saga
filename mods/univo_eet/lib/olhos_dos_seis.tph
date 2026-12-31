@@ -1,0 +1,26 @@
+// olhos_dos_seis.tph - P369 (31/12/2026): os olhos acesos dos seis, no corpo em jogo e no boneco da mochila. Cada um ganha um corpo so dele (0x63E1, 0x60F1, 0x63F4, 0x60F2, 0x62F3, 0x61F5), igual ao que ja usava, com os olhos.
+// Os desenhos saem do jogo: olhos_dos_seis.py gerar JOGO --mod univo_eet (o instalar_na_prova.sh chama). A cor vem da olhos.so. Depois do 2380 (tabela das maos) e do que mexe nos corpos.
+// A janela de aparencia continua mostrando o modelo de antes e so troca o corpo se a pessoa mexer nele. Confere: olhos_dos_seis.py conferir JOGO
+COPY ~univo_eet/olhos~ ~override~
+
+DEFINE_ACTION_FUNCTION uv_od_corpo STR_VAR numero = ~~ ficha = ~~ molde = ~~ nome = ~~ BEGIN
+  APPEND ~animate.ids~ ~%numero% %nome%~ UNLESS ~^%numero%[^0-9A-Fa-f]~
+  OUTER_SPRINT uv_od_som ~~
+  ACTION_IF FILE_EXISTS_IN_GAME ~anisnd.ids~ BEGIN // o som do passo e da voz vai pelo numero do corpo
+    COPY_EXISTING - ~anisnd.ids~ ~override~
+      REPLACE_EVALUATE CASE_INSENSITIVE ~^%molde%[ %TAB%]+\([A-Z0-9_]+\)~ BEGIN SPRINT uv_od_som ~%MATCH1%~ END ~%MATCH0%~
+    ACTION_IF NOT ~%uv_od_som%~ STRING_EQUAL ~~ BEGIN APPEND ~anisnd.ids~ ~%numero% %uv_od_som% %nome%~ UNLESS ~^%numero%[^0-9A-Fa-f]~ END
+  END
+  ACTION_IF NOT FILE_EXISTS ~characters/%ficha%.chr~ BEGIN FAIL ~olhos_dos_seis: falta a ficha %ficha%~ END
+  COPY ~characters/%ficha%.chr~ ~characters/%ficha%.chr~
+    READ_LONG 0x28 uv_od_o
+    WRITE_LONG (uv_od_o + 0x28) %numero%
+  BUT_ONLY
+END
+
+LAF uv_od_corpo STR_VAR numero = ~0x63E1~ ficha = ~OBBLADE~ molde = ~0x6301~ nome = ~UV_OLHOS_RAFAEL~ END
+LAF uv_od_corpo STR_VAR numero = ~0x60F1~ ficha = ~OCTOTEMI~ molde = ~0x6011~ nome = ~UV_OLHOS_ELOWEN~ END
+LAF uv_od_corpo STR_VAR numero = ~0x63F4~ ficha = ~ODSHADOW~ molde = ~0x6314~ nome = ~UV_OLHOS_VALKYRJA~ END
+LAF uv_od_corpo STR_VAR numero = ~0x60F2~ ficha = ~OEPRIEST~ molde = ~0x6012~ nome = ~UV_OLHOS_ASTRID~ END
+LAF uv_od_corpo STR_VAR numero = ~0x62F3~ ficha = ~OFSORCER~ molde = ~0x6213~ nome = ~UV_OLHOS_KAIRA~ END
+LAF uv_od_corpo STR_VAR numero = ~0x61F5~ ficha = ~OGBERSER~ molde = ~0x6115~ nome = ~UV_OLHOS_BODIL~ END
