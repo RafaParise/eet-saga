@@ -25,6 +25,7 @@ import arma_que_fere as fere
 import armas_de_mao as mao
 from armas_de_longe import SemLuth, chance
 import provar_poderes_lancados as t
+import salvaguarda_bhaal as salvaguarda
 import tatica_legado as tl
 
 ELMO, CORPO, ESCUDO, LUVAS, NO_ANEL, CINTO, BOTAS, ARMA1, RAPIDO = 0, 1, 2, 3, 4, 7, 8, 9, 18
@@ -75,8 +76,7 @@ VARAS = {"sarevok": (("WAND10", 10), ("WAND04", 10))}
 PRENDE = {"sarevok": ("SEMAJ", "GALDOR")}  # a de Paralisacao atordoa: a ficha do Diarmid barra, o diario diz "Imune" no Tazok (2 ou 3 rodadas perdidas por luta) e o Sarevok resiste
 # Medido e descartado no Sarevok (31/12, uma luta cada): Protecao contra Magia (SCRL07) em quem bate nao segura o Remover Magia do Semaj (spwi326 tem poder 0, e o filtro por circulo so ve de 1 a 9) e tira as bencaos do clerigo: Guerreiro morto aos 10 s.
 # E a Bola de Fogo da Varinha do Fogo: 24 de dano no Tazok, que bebe Resistir ao Fogo, e uns 130 nos nossos invocados
-MAGOS_ATRAS = {"sarevok"}  # so o invocado a frente (o jeito do Rafael): os magos morriam aos 12 a 32 s, e com eles acabavam os invocados
-ESPERA = {"sarevok": 12}  # quem bate entra depois do Remover Magia, que sai aos 8 s em toda luta, e bebe de novo Velocidade e Forca
+# E os magos atras com quem bate entrando 12 s depois, passada a dissipacao: 42, 56 e 24 s de luta, contra 58, 64 e 86 com todos na frente
 # A Crom Faeyr da Forca 25 a quem a leva, e foi ela que matou o Isair (663 dos 888 de dano, 30/12); os outros, com 18/75, erram por pouco a CA -12 do Belhifet. Sem isto a prova mede a Forca, nao a arma: as mesmas pocoes do Sarevok em todo chefe
 FORCA_LEGADO, VELOZ_LEGADO = ("POTN04", "POTN05"), 2
 FORCA_ACERTO = 3  # Forca 21 da +4 no acerto, 18 da +1 (diario de 31/12: "STR 4" com a pocao, "STR 1" sem)
@@ -275,7 +275,7 @@ def roupa_de(so, classe, arma, tem, usadas, ler, sozinhos):
     return {NO_ANEL: "", **{q: n.upper() for q, n in v.items()}}
 
 
-def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=(), meio=MEIO, trava=False, epico=(), segundos=4, recuo=None):
+def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=(), meio=MEIO, trava=False, epico=()):
     """quem bate. trava = so ataca quem ja chegou perto: quem esta preso na Teia fica para depois. Quem esta sob Protecao contra Armas Magicas espera a vez (30/12: 11 golpes perdidos no Semaj numa luta so)"""
     livre = lambda q: f"  !CheckSpellState({q},PROTECTION_FROM_MAGICAL_WEAPONS)\n" if q[0] == '"' else ""  # noqa: E731
     ataca = "".join(f"""IF
@@ -285,7 +285,7 @@ def roteiro(primeiro=(), fim=(), forca=(), veloz=0, cura=50, legado=False, seca=
     AttackReevaluate({q},30)
 END
 """ for q in (*(f'"{n}"' for n in primeiro), "NearestEnemyOf(Myself)"))
-    antes = tl.reencontro(meio) + tl.espera(segundos, recuo) + tl.recua(sorted({p for p, _ in POCAO.values()}), cura) + "".join(tl.epico(*tem, primeiro, classe) for classe, tem in epico) if legado else ""
+    antes = tl.reencontro(meio) + tl.espera() + tl.recua(sorted({p for p, _ in POCAO.values()}), cura) + "".join(tl.epico(*tem, primeiro, classe) for classe, tem in epico) if legado else ""
     return acabou(fim) + antes + bebe_forca(forca) + (bebe_veloz() + bebe((*ANTES[1:], *seca), cura) if veloz else bebe((*ANTES, *seca), cura)) + ataca + (tl.segura(meio) if trava else "") + volta(*meio)
 
 
@@ -627,7 +627,8 @@ def main(argv=None):
         niveis, tac0, salva, salva_c, salva_m, vagas_c, vagas_m = ({k.upper(): v for k, v in med.tab(n).items()} for n in ("xplevel", "thac0", "savewar", "saveprs", "savewiz", "mxsplprs", "mxsplwiz"))
         contas, alc = mao.medir(a.copia, 18, 2, l)["linhas"], mao.alcance(l)
         reg, molde = next(z for z in d.v.criados(d.v.gam_de(r.equipe_padrao()).read_bytes()) if z[1][0x273] == 2)
-        postos = {f"uvch{i}{j}.cre": do_chefe(ler_(n, "cre"), n) for i, c in enumerate(CHEFES) for j, n in enumerate(CHEFES[c][3])}
+        # salvaguarda.consertar: ate a rodada z4 (31/12) o Sarevok lutou com a salvaguarda em 20 no Legado, porque o salvaguarda_bhaal.py o tomava por recrutavel (na EET, componente 2710). O placar dele ate ali vale so para esse Sarevok mais fraco
+        postos = {f"uvch{i}{j}.cre": do_chefe(salvaguarda.consertar(ler_(n, "cre")), n) for i, c in enumerate(CHEFES) for j, n in enumerate(CHEFES[c][3])}
         postos["eebelkil.bcs"] = d.compilar(a.copia, cena_vazia)
         ficha = lambda z, n, arma, prof, momento, sv, *resto: pessoa(d.mm.pc.nua(molde, z, 0, (n, 0)), efeito, z, n, arma, prof, momento, int(tac0[TABELA[z]][str(n)]), [int(sv[s][str(n)]) for s in ("DEATH", "WANDS", "POLY", "BREATH", "SPELL")], *resto)  # noqa: E731
         chao = {c: alcanca_a_pe(ler_("bg2600sr", "bmp"), palco(c if novo else "")[0]) for c in chefes}
@@ -694,7 +695,6 @@ def main(argv=None):
                 if c in SO_ESPADA:
                     extra, preparo = 0, [m for m in preparo if m != ANIMAR]
             seca = SECA.get(c, ()) if novo else ()
-            magos_atras = a.magos_atras or novo and c in MAGOS_ATRAS
             troca = novo and c in HEROI_BATE and a.heroi == "guerreiro"
             foge = FOGE.get(c, ()) if novo and not troca else ()
             epico = [(TABELA[z], epicas(q)) for z, q in zip(GENTE_, nvs)] if novo and c in BEM_VESTIDOS else ()
@@ -702,7 +702,7 @@ def main(argv=None):
                 curas[circulo] -= 4
                 preparo = [*preparo, *((magia, q) for q in (1, 2, 3, 4))]
             if f"uvbate{i}.bcs" not in postos:
-                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia, epico, ESPERA.get(c, 4), atras if c in ESPERA else None))
+                postos[f"uvbate{i}.bcs"] = d.compilar(a.copia, lambda: roteiro(alvos, FIM.get(c, ()), forca, veloz, BEBE_COM.get(c, 50), novo, seca, meio, novo and a.teia, epico))
                 postos[f"uvreza{i}.bcs"] = d.compilar(a.copia, lambda: roteiro_clerigo(curas, 60 if novo else 50, extra, seca, tl.reencontro(atras, PUXA.get(c, ()), (meio[0] + LADO, meio[1])) + tl.longe(foge) + tl.fe(fe) + tl.some(santo) + tl.revela(alvos, ve) + tl.coragem(medo) if novo else "", atras, foge))
                 print(f"   clerigo {nc}: curas {curas}, preparo {preparo}", flush=True)
             calca = VESTE_LEGADO.get(c, {}) if novo else {}
@@ -722,8 +722,8 @@ def main(argv=None):
                 nm = nivel_de(niveis, MAGO, xp)
                 magias = tl.magias_do_mago(vagas_m[str(nm)], {**(tl.COM_TEIA if a.teia else tl.PLANO), **(tl.COM_BRECHA if c in MAGO_INIMIGO else {}), **(tl.COM_EPICA if c in BEM_VESTIDOS and nm >= 18 else {})})
                 if f"uvmago{i}.bcs" not in postos:
-                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.varas(PRENDE.get(c, ())) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if magos_atras else None, quem_bate=(1, 3, 4) if troca else (2, 3, 4)))
-                    print(f"   dois magos {nm} {"atras" if magos_atras else "na frente"}: {magias}; esqueletos do clerigo na luta: {extra}", flush=True)
+                    postos[f"uvmago{i}.bcs"] = d.compilar(a.copia, lambda: tl.roteiro_mago(magias, alvos, tl.reencontro(atras if a.magos_atras else meio) + bebe((ANTES[0], *seca)) + (tl.varas(PRENDE.get(c, ())) if c in VARAS else ""), atras=(meio[0] + 60, meio[1]) if a.magos_atras else None, quem_bate=(1, 3, 4) if troca else (2, 3, 4)))
+                    print(f"   dois magos {nm} {"atras" if a.magos_atras else "na frente"}: {magias}; esqueletos do clerigo na luta: {extra}", flush=True)
             elif c in COM_MAGO:
                 nm = nivel_de(niveis, MAGO, xp)
                 if f"uvmago{i}.bcs" not in postos:
@@ -741,7 +741,7 @@ def main(argv=None):
                 fichas[2], goles = trocada[c]
             for veste_m in (veste_mago if novo else [COM_MAGO[c]] if c in COM_MAGO else []):
                 fichas.append(ficha(MAGO, nm, {"arq": BASTAO, "duas": True}, ler_(BASTAO, "itm")[0x31], momento, salva_m, False, f"UVMAGO{i}", {**veste_m, **calca}, seca if novo else (), 0, VARAS.get(c, ()) if novo else ()))
-            cenas[nome], bases[nome] = fases(d.E, [f"uvch{list(CHEFES).index(c)}{j}" for j in range(len(quem))], globais, vence, preparo, goles, c in COM_MAGO, novo, magos_atras, c if novo else "", troca), a.destino / f"base-{nome}"
+            cenas[nome], bases[nome] = fases(d.E, [f"uvch{list(CHEFES).index(c)}{j}" for j in range(len(quem))], globais, vence, preparo, goles, c in COM_MAGO, novo, a.magos_atras, c if novo else "", troca), a.destino / f"base-{nome}"
             if a.listar:
                 continue
             cenas[nome] = [(cenas[nome][0][0], DIZ_DIFICULDADE + cenas[nome][0][1]), *cenas[nome][1:]]

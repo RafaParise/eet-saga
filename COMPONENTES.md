@@ -238,3 +238,4 @@ Lidos dos instaladores (`.tp2`) dos mods deste repositório. O número é o que 
 | 2680 | A mesma criatura com o mesmo desenho também dentro do Baldur's Gate e nos casos que faltavam do Icewind Dale, no passo de sempre |
 | 2690 | A biografia de cada personagem da equipe pronta, entregue ao começar a partida |
 | 2700 | Olhos acesos dos seis personagens da equipe pronta, no corpo em jogo e no boneco da mochila |
+| 2710 | Legado de Bhaal: a salvaguarda certa também na Caelar inimiga e no Sarevok do palácio ducal |

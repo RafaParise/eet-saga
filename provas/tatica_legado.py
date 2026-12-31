@@ -119,11 +119,10 @@ def epico(vigor, furacao, maior, alvos=(), classe=""):
                    for m, n, t, s, cond in (("SPCL907", vigor, "VIGOR", 90, ["See(NearestEnemyOf(Myself))"]), ("SPCL901", maior, "FURACAO", 7, perto), ("SPCL900", furacao, "FURACAO", 7, perto)) if n)
 
 
-def espera(segundos=4, atras=None):
-    """os da frente chegam antes: marca a hora em que viu o inimigo e segura esse tempo. atras = (x, y): espera recuado, e so luta antes da hora se o inimigo colar"""
-    livre = ["!Range(NearestEnemyOf(Myself),6)"] if atras else []
-    return (_bloco(["See(NearestEnemyOf(Myself))", 'Global("UVVIU","LOCALS",0)'], ['SetGlobal("UVVIU","LOCALS",1)', f'SetGlobalTimer("UVESPERA","LOCALS",{segundos})'])
-            + _bloco(['Global("UVVIU","LOCALS",1)', 'GlobalTimerNotExpired("UVESPERA","LOCALS")', *livre], [f"MoveToPoint([{atras[0]}.{atras[1]}])" if atras else "SmallWait(5)"]))
+def espera():
+    """os da frente chegam antes: marca a hora em que viu o inimigo e segura quatro segundos"""
+    return (_bloco(["See(NearestEnemyOf(Myself))", 'Global("UVVIU","LOCALS",0)'], ['SetGlobal("UVVIU","LOCALS",1)', 'SetGlobalTimer("UVESPERA","LOCALS",4)'])
+            + _bloco(['Global("UVVIU","LOCALS",1)', 'GlobalTimerNotExpired("UVESPERA","LOCALS")'], ["SmallWait(5)"]))
 
 
 def segura(meio):

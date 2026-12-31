@@ -66,12 +66,6 @@ def test_vara_so_em_quem_ainda_se_mexe():
     assert r.count("STATE_HELPLESS") == 2 and 'UseItem("WAND04","Tazok")' in r and "NumCreatureLT" in r
 
 
-def test_espera_recuado_luta_se_colarem():
-    r = tl.espera(12, (5, 6))
-    assert '"UVESPERA","LOCALS",12' in r and "MoveToPoint([5.6])" in r and "!Range(NearestEnemyOf(Myself),6)" in r
-    assert "SmallWait(5)" in tl.espera() and "MoveToPoint" not in tl.espera()
-
-
 def test_cada_um_leva_o_nome_do_papel():
     g = bytearray(0x28 + 352 * 2)
     g[0x20:0x28] = (0x28).to_bytes(4, "little") + (2).to_bytes(4, "little")

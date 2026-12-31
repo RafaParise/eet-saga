@@ -4,6 +4,7 @@ Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` segui
 
 ## 31/12/2026
 
+- 2710 (P375): salvaguarda certa no Legado também na Caelar inimiga e no Sarevok do palácio
 - P369: olhos acesos dos seis (componente 2700), corpo próprio de cada um, biblioteca da cor e prova em partida
 - P384 provado em copia; prova do Trono aceita a forma do Matador so no herói; Trono e Fossos no veredito das biografias
 - Junta trab-tel-biografia: P384 no Trono e do Black Pits ao Baldur's Gate; prova do Trono conhece o 2140

@@ -90,3 +90,12 @@ def test_inimigo_com_nome_de_recrutavel_entra_e_o_recrutavel_nao():
                 return {"BDCAELAR": b'SetGlobal("x","GLOBAL",1) JoinParty()', "SAREVO": b"Enemy()"}[n]
             return gente.get(n) or {"pdialog": tab, "interdia": tab}[n]
     assert [n for n, _ in s.fichas(Jogo())] == ["bdcaela2", "sarevo", "sarevo2"]
+
+
+def test_a_ficha_do_jogo_vai_nua_e_com_a_salvaguarda_dela():
+    b = bytearray(cre([1] * 5) + b"\xAA" * 200)
+    struct.pack_into("<I", b, 0x2B8, len(b) - 100)
+    struct.pack_into("<I", b, 0x2C0, 3)
+    b[0x5D] = 100
+    z = p.nua(bytes(b), "uvs001")
+    assert list(z[0x54:0x59]) == [1] * 5 and z[0x5D] == 0 and struct.unpack_from("<I", z, 0x2C0)[0] == 0 and z[len(z) - 100:len(z) - 24] == b"\xff" * 76 and z[0x280:0x286] == b"uvs001"

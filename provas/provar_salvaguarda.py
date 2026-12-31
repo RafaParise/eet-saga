@@ -5,6 +5,7 @@ Um feitico de prova com cinco efeitos, um por tipo de salvaguarda, cai em criatu
   sem   a ficha como o jogo tem: no Legado, quem tem menos de 5 TEM de falhar quase sempre (o defeito); senao a prova nao mede nada
   com   a ficha consertada: no normal, a mesma parcela da ficha original; no Legado, melhor que no normal
 Uso: python3 provar_salvaguarda.py COPIA DESTINO [--casos normal,bhaal] [--so-comparar]      2 partidas, ~2 min cada
+     --fichas bdcaela2,sarevo   em vez das notas, as fichas do proprio jogo (sem conserto na COPIA), sem itens, sem conversa e sem resistencia a magia, para so a salvaguarda decidir
 Saida 0 = defeito visto e conserto certo; 1 = conserto errado; 2 = falta prova, ou o defeito nao apareceu.
 """
 import argparse
@@ -33,12 +34,29 @@ def feitico():
     return a.bytes()
 
 
+def nua(b, nome):
+    """a ficha do jogo parada e so com a salvaguarda dela: sem itens, conversa, roteiros nem resistencia a magia, com vida para aguentar"""
+    b = bytearray(b)
+    struct.pack_into("<HH", b, 0x24, d.NEUTRA, d.NEUTRA)
+    b[0x5D], b[0x270] = 0, 128
+    b[0x248:0x270] = b"None\0\0\0\0" * 5
+    b[0x280:0x2A0], b[0x2CC:0x2D4] = nome.encode().ljust(32, b"\0"), b"None\0\0\0\0"
+    lugares, = struct.unpack_from("<I", b, 0x2B8)
+    struct.pack_into("<I", b, 0x2C0, 0)
+    b[lugares:lugares + 76] = b"\xff" * 76
+    return bytes(b)
+
+
 def gente():
-    """[(nome, nota, consertada)]"""
+    """[(nome, nota, consertada)]; com --fichas, a nota e o nome da ficha"""
     return [(f"uvs{i:03}", n, com) for i, (n, com, _) in enumerate((n, com, x) for n in NOTAS for com in (False, True) for x in range(VEZES))]
 
 
-def ficha(molde, nome, nota, com):
+def ficha(molde, nome, nota, com, k=None):
+    if isinstance(nota, str):
+        b = k.ler(nota, "cre")
+        assert s.baixas(b), f"{nota} ja esta consertada nesta copia: a prova precisa da ficha original"
+        return nua(s.consertar(b) if com else b, nome)
     b = bytearray(d.ficha(molde, nome, 10))
     b[0x54:0x59] = bytes([nota]) * 5
     return s.consertar(bytes(b)) if com else bytes(b)
@@ -58,7 +76,7 @@ def julgar(m):
             continue
         ns, nc, bs, bc = x
         diz = f"nota {n}: normal {ns:.0%} (consertada {nc:.0%}); Legado {bs:.0%} (consertada {bc:.0%})"
-        if n < s.TIRA:
+        if isinstance(n, str) or n < s.TIRA:
             if bs > 0.35:
                 yield None, diz + ": o defeito nao apareceu"
             else:
@@ -68,12 +86,12 @@ def julgar(m):
 
 
 def jogar(o, casos):
-    molde = mm.alvo(mm.gm.Leitor(o.copia), "a")
+    molde, k = mm.alvo(mm.gm.Leitor(o.copia), "a"), g.Leitor(o.copia)
     quem = bytearray(d.ficha(molde, d.QUEM, d.NIVEL))
     quem[0x270] = 4
     struct.pack_into("<I", quem, 0x10, struct.unpack_from("<I", quem, 0x10)[0] | d.SOZINHA)
     todos = gente()
-    arq = {d.QUEM + ".cre": bytes(quem), FEITICO + ".spl": feitico(), **{n + ".cre": ficha(molde, n, nota, com) for n, nota, com in todos}}
+    arq = {d.QUEM + ".cre": bytes(quem), FEITICO + ".spl": feitico(), **{n + ".cre": ficha(molde, n, nota, com, k) for n, nota, com in todos}}
     assert not any((o.copia / "override" / n).exists() for n in arq), "sobrou arquivo de prova na copia"
     passos = "log:UVREF.postos log:UVREF.lancado foto:depois log:UVREF.salvo[.] saves:s0,0 log:UVREF.fim"
     for i, caso in enumerate(casos):
@@ -95,7 +113,10 @@ def main(argv=None):
     ap.add_argument("destino", type=Path)
     ap.add_argument("--casos", default="normal,bhaal")
     ap.add_argument("--so-comparar", action="store_true")
+    ap.add_argument("--fichas", default="")
     o = ap.parse_args(argv)
+    global NOTAS
+    NOTAS = tuple(o.fichas.split(",")) if o.fichas else NOTAS
     o.copia, o.destino = o.copia.resolve(), o.destino.resolve()
     if not o.copia.name.startswith("_prova"):
         ap.error("so em copia _prova-*")
