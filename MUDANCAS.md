@@ -2,6 +2,12 @@
 
 Gerado a partir do histórico do projeto, do mais novo ao mais antigo. `P` seguido de número é o pedido em [PEDIDOS.md](PEDIDOS.md).
 
+## 31/12/2026
+
+- Cajado ou clava espera o Rafael
+- FALAS: itens próprios dos seis
+- P382 registrado; o anel de ferro e o Anel Escravo de todos os prisioneiros, não item do Rafael
+
 ## 30/12/2026
 
 - P239 a conferir

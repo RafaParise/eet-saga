@@ -8,16 +8,16 @@ Este repositório reúne os **mods**, as **ferramentas** e as **provas automáti
 
 ## Em que pé está
 
-**47,5% concluído: 143 de 301 pedidos**
+**47,3% concluído: 143 de 302 pedidos**
 
 `█████████░░░░░░░░░░░`
 
 | Situação | Pedidos | Parte |
 |---|---|---|
-| ✅ Concluído | 143 | 47,5% |
+| ✅ Concluído | 143 | 47,3% |
 | 🧪 Provado em cópia | 27 | 8,9% |
-| 🔨 Em andamento | 115 | 38,2% |
-| 📋 Na fila | 13 | 4,3% |
+| 🔨 Em andamento | 115 | 38,0% |
+| 📋 Na fila | 14 | 4,6% |
 | 💬 Aguarda decisão | 3 | 0,9% |
 
 A conta é de pedidos, não de horas: um grande pesa o mesmo que um pequeno. Pedido novo entra na hora, e a porcentagem pode cair num dia de muito trabalho. Ficam fora 77 ideias guardadas para a versão 2 e 3 pedidos encerrados.
@@ -53,13 +53,13 @@ Um pedido que toca dois assuntos conta nos dois.
 
 | Dia | Concluídos | Pedidos na conta | Parte |
 |---|---|---|---|
+| 31/12 | 143 | 302 | 47,3% |
 | 30/12 | 143 | 301 | 47,5% |
 | 29/12 | 140 | 278 | 50,3% |
 | 28/12 | 140 | 242 | 57,8% |
 | 27/12 | 121 | 215 | 56,2% |
 | 26/12 | 105 | 207 | 50,7% |
 | 25/12 | 106 | 179 | 59,2% |
-| 24/12 | 78 | 141 | 55,3% |
 
 </details>
 
@@ -487,6 +487,7 @@ Ainda sem lugar nas seções acima.
 - P379 📋 Os itens citados nas biografias dos seis existem no jogo como itens únicos, mágicos ou não conforme o texto (exemplos dele: a carta da mãe do Rafael, que ficou com a Elowen; o martelo da Bodil), com bônus pequeno, como os itens que vêm com os companheiros
 - P380 📋 Capacete personalizado para cada um dos seis
 - P381 📋 Chão do Black Pits 1 só para a equipe dele: armas de qualidade das perícias de cada um com um pacote de munição cheio, escudos de qualidade, botas e braceletes comuns, o capacete de cada um e os poucos itens da biografia; SEM armaduras (muda o P7, que punha um de cada capacete)
+- P382 📋 Itens próprios e personalizados para cada um dos seis: comuns, com efeitos simples, os melhores entre os itens comuns do jogo, que contem a história e combinem com as roupas deles
 - Componente aparencia:4: Retratos das racas novas
 - Componente 2375: Arma de arremesso não some da mão, e é jogada de cima, de revés ou de ponta
 - Componente 2390: Flecha e virote contam como perfuração e bala de funda como esmagamento na resistência dos inimigos
@@ -528,7 +529,7 @@ Ainda sem lugar nas seções acima.
 | [`ferramentas`](ferramentas) | Leitura dos formatos do Infinity Engine, geração de conteúdo, auditoria e provas em jogo |
 | [`provas`](provas) | Provas por família: resistências, contrafeitiços, talentos, estresse de interface, cores e animações |
 | [`docs`](docs) | O que foi medido, as decisões e os motivos |
-| [PEDIDOS.md](PEDIDOS.md) | Os 381 pedidos, com critério de aceite e estado |
+| [PEDIDOS.md](PEDIDOS.md) | Os 382 pedidos, com critério de aceite e estado |
 | [COMPONENTES.md](COMPONENTES.md) | Os 216 componentes, um a um |
 
 Em números: 845 programas em Python e 3495 testes automáticos.

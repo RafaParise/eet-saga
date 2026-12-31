@@ -7,11 +7,11 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | Concluído | 143 |
 | Provado em cópia | 27 |
 | Em andamento | 115 |
-| Na fila | 13 |
+| Na fila | 14 |
 | Aguarda decisão | 3 |
 | Guardado para a versão 2 | 77 |
 | Encerrado | 3 |
-| **Total** | **381** |
+| **Total** | **382** |
 
 ## ✅ Concluído (143)
 
@@ -313,7 +313,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P376 | Golens no passo do livro, em todos os jogos | Na versão final: programa lista 100% das fichas de golem de todos os jogos com o corpo e o passo; cada tipo anda no número do Monstrous Manual convertido pela escala do jogo (homem 12 no livro = 9 no jogo: carne 6, barro 5,25, pedra e ferro 4,5), 0 fora sem motivo escrito; o de barro guarda a aceleração do livro; passo visto em partida |
 | P377 | A mesma criatura com a mesma aparência em todos os jogos, com a do Baldur's Gate como base (mesma fala de 30/12/2026, 22h37; os golens são o exemplo) | Na versão final: programa lista 100% das criaturas que existem em mais de um jogo com o corpo de cada ficha; 0 criatura com corpos diferentes sem motivo escrito (enredo ou criatura de fato diferente); golem de carne sem o corpo do de barro nem o do ogrillon; fotos em partida para o Rafael ver |
 
-## 📋 Na fila (13)
+## 📋 Na fila (14)
 
 | Nº | Pedido | Critério de aceite |
 |---|---|---|
@@ -330,6 +330,7 @@ Cada pedido tem um critério de aceite escrito antes do trabalho. **Concluído**
 | P379 | Os itens citados nas biografias dos seis existem no jogo como itens únicos, mágicos ou não conforme o texto (exemplos dele: a carta da mãe do Rafael, que ficou com a Elowen; o martelo da Bodil), com bônus pequeno, como os itens que vêm com os companheiros | Programa lista 100% dos objetos citados nas 6 biografias, cada um com o trecho e a decisão (item, já existe no jogo, ou fora com motivo escrito); cada item com nome, descrição tirada da biografia e ícone; nenhum melhor que o item comum de companheiro do mesmo nível (P341); vistos no inventário em partida |
 | P380 | Capacete personalizado para cada um dos seis | 6 capacetes, um por pessoa, com nome, descrição e aparência ligados à biografia (o da Bodil: chifres de touro), sem bônus acima do capacete comum; foto de cada um vestido, no jogo e no inventário |
 | P381 | Chão do Black Pits 1 só para a equipe dele: armas de qualidade das perícias de cada um com um pacote de munição cheio, escudos de qualidade, botas e braceletes comuns, o capacete de cada um e os poucos itens da biografia; SEM armaduras (muda o P7, que punha um de cada capacete) | Programa compara o monte com as perícias das 6 fichas: toda perícia com a sua arma de qualidade, toda arma de tiro ou arremesso com a pilha cheia, 0 armadura, 0 item fora da lista; foto do monte aberto em partida; com outra equipe o monte continua como hoje |
+| P382 | Itens próprios e personalizados para cada um dos seis: comuns, com efeitos simples, os melhores entre os itens comuns do jogo, que contem a história e combinem com as roupas deles | Cada um dos 6 com o seu conjunto (lista em docs, com o trecho da biografia e as cores da ficha); programa compara cada item com os comuns do mesmo tipo: nenhum comum melhor, e nenhum deles acima dos itens mágicos (lei do equilíbrio, P341); nome, descrição e ícone próprios; foto de cada um vestido, em jogo e no inventário |
 
 ## 💬 Aguarda decisão (3)
 
